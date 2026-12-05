@@ -1,0 +1,19 @@
+{
+ "statik": {
+  "SM_A9_K_K01_Yapi_Kabuk": 1647,
+  "SM_A9_K_K02_Pencereler": 1996,
+  "SM_A9_K_K10_Ayakta_Duzen": 4560,
+  "SM_A9_K_K03_On_Paneller": 9203,
+  "SM_A9_K_K05_FDAI_Gostergeler": 9880,
+  "SM_A9_K_K06_CRT": 2332,
+  "SM_A9_K_K04_DSKY": 4152,
+  "SM_A9_K_K07_Sol_Duvar_CDR": 24291,
+  "SM_A9_K_K08_Sag_Duvar_LMP": 24194,
+  "SM_A9_K_K09_Tavan": 2058,
+  "SM_A9_K_K11_Orta_Bolum": 12142,
+  "SM_A9_K_K12_Kablolama": 5712
+ },
+ "etkilesim": 214,
+ "nokta": 216,
+ "toplam_ucgen": 122563
+}

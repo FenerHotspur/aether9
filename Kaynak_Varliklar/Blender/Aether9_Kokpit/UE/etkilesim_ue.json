@@ -1,0 +1,6446 @@
+{
+ "parcalar": [
+  {
+   "mesh": "SM_A9_KE_On_Kapak_Kilit_Kolu",
+   "id": "On_Kapak_Kilit_Kolu",
+   "tur": "kapak_kolu",
+   "konum_cm": [
+    132.99999999999997,
+    -22.0,
+    400.0
+   ],
+   "eksen": [
+    1,
+    0,
+    0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_On_Kapak_Valf_Dugmesi",
+   "id": "On_Kapak_Valf_Dugmesi",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    135.5,
+    20.0,
+    430.0
+   ],
+   "eksen": [
+    -1,
+    0,
+    0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Pencere_Kilit_Kolu_Sol_CDR_0",
+   "id": "Pencere_Kilit_Kolu_Sol_CDR_0",
+   "tur": "pencere_kilidi",
+   "konum_cm": [
+    111.39999628067017,
+    -71.63658142089844,
+    517.0976638793945
+   ],
+   "eksen": [
+    1,
+    0,
+    0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Pencere_Kilit_Kolu_Sol_CDR_1",
+   "id": "Pencere_Kilit_Kolu_Sol_CDR_1",
+   "tur": "pencere_kilidi",
+   "konum_cm": [
+    111.39999628067017,
+    -65.49018621444702,
+    487.8953456878662
+   ],
+   "eksen": [
+    1,
+    0,
+    0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Pencere_Kilit_Kolu_Sag_LMP_0",
+   "id": "Pencere_Kilit_Kolu_Sag_LMP_0",
+   "tur": "pencere_kilidi",
+   "konum_cm": [
+    111.39999628067017,
+    71.63658142089844,
+    517.0976638793945
+   ],
+   "eksen": [
+    1,
+    0,
+    0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Pencere_Kilit_Kolu_Sag_LMP_1",
+   "id": "Pencere_Kilit_Kolu_Sag_LMP_1",
+   "tur": "pencere_kilidi",
+   "konum_cm": [
+    111.39999628067017,
+    65.49018621444702,
+    487.8953456878662
+   ],
+   "eksen": [
+    1,
+    0,
+    0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ACA_CDR_Tutamak",
+   "id": "ACA_CDR_Tutamak",
+   "tur": "aca_kumanda",
+   "konum_cm": [
+    92.0,
+    -16.0,
+    434.99999999999994
+   ],
+   "eksen": [
+    0,
+    0,
+    1
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_TTCA_CDR_T_Kol",
+   "id": "TTCA_CDR_T_Kol",
+   "tur": "ttca_kumanda",
+   "konum_cm": [
+    92.0,
+    -68.0,
+    434.0
+   ],
+   "eksen": [
+    0,
+    -1,
+    0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ACA_LMP_Tutamak",
+   "id": "ACA_LMP_Tutamak",
+   "tur": "aca_kumanda",
+   "konum_cm": [
+    92.0,
+    64.0,
+    434.99999999999994
+   ],
+   "eksen": [
+    0,
+    0,
+    1
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_TTCA_LMP_T_Kol",
+   "id": "TTCA_LMP_T_Kol",
+   "tur": "ttca_kumanda",
+   "konum_cm": [
+    92.0,
+    16.0,
+    434.0
+   ],
+   "eksen": [
+    0,
+    -1,
+    0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P1_Salter_0_Kol",
+   "id": "P1_Salter_0_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.20316886901855,
+    -77.99999713897705,
+    448.1621742248535
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P1_Salter_1_Kol",
+   "id": "P1_Salter_1_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    113.50103616714478,
+    -77.99999713897705,
+    452.1566390991211
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P1_Salter_2_Kol",
+   "id": "P1_Salter_2_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    114.798903465271,
+    -77.99999713897705,
+    456.15105628967285
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P1_Salter_3_Kol",
+   "id": "P1_Salter_3_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    116.09678268432617,
+    -77.99999713897705,
+    460.14552116394043
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P1_Alt_Salter_0_Kol",
+   "id": "P1_Alt_Salter_0_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    -54.99999523162842,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P1_Alt_Salter_1_Kol",
+   "id": "P1_Alt_Salter_1_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    -51.80000066757202,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P1_Alt_Salter_2_Kol",
+   "id": "P1_Alt_Salter_2_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    -48.60000014305115,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P1_Alt_Salter_3_Kol",
+   "id": "P1_Alt_Salter_3_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    -45.39999961853027,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P1_Alt_Salter_4_Kol",
+   "id": "P1_Alt_Salter_4_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    -42.1999990940094,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P1_Alt_Salter_5_Kol",
+   "id": "P1_Alt_Salter_5_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    -38.999998569488525,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P1_Alt_Salter_6_Kol",
+   "id": "P1_Alt_Salter_6_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    -35.79999804496765,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P1_Durum_Secici",
+   "id": "P1_Durum_Secici",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    120.0729489326477,
+    -66.49999618530273,
+    469.14682388305664
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P2_Salter_0_Kol",
+   "id": "P2_Salter_0_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.20316886901855,
+    37.99999952316284,
+    448.1621742248535
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P2_Salter_1_Kol",
+   "id": "P2_Salter_1_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    113.50103616714478,
+    37.99999952316284,
+    452.1566390991211
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P2_Salter_2_Kol",
+   "id": "P2_Salter_2_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    114.798903465271,
+    37.99999952316284,
+    456.15105628967285
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P2_Salter_3_Kol",
+   "id": "P2_Salter_3_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    116.09678268432617,
+    37.99999952316284,
+    460.14552116394043
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P2_Alt_Salter_0_Kol",
+   "id": "P2_Alt_Salter_0_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    43.99999976158142,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P2_Alt_Salter_1_Kol",
+   "id": "P2_Alt_Salter_1_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    47.200000286102295,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P2_Alt_Salter_2_Kol",
+   "id": "P2_Alt_Salter_2_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    50.40000081062317,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P2_Alt_Salter_3_Kol",
+   "id": "P2_Alt_Salter_3_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    53.60000133514404,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P2_Alt_Salter_4_Kol",
+   "id": "P2_Alt_Salter_4_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    56.80000185966492,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P2_Alt_Salter_5_Kol",
+   "id": "P2_Alt_Salter_5_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    59.99999642372131,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P2_Alt_Salter_6_Kol",
+   "id": "P2_Alt_Salter_6_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    112.14135885238647,
+    63.19999694824219,
+    447.9719638824463
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P2_Radar_Secici",
+   "id": "P2_Radar_Secici",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    113.46323490142822,
+    10.999999940395355,
+    448.8041877746582
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P2_Isitici_Secici",
+   "id": "P2_Isitici_Secici",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    113.46323490142822,
+    15.999999642372131,
+    448.8041877746582
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Abort_0",
+   "id": "Abort_0",
+   "tur": "abort_dugmesi",
+   "konum_cm": [
+    126.04333162307739,
+    -5.999999865889549,
+    483.03213119506836
+   ],
+   "eksen": [
+    -0.9902680516242981,
+    -0.0,
+    0.13917310535907745
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Abort_1",
+   "id": "Abort_1",
+   "tur": "abort_dugmesi",
+   "konum_cm": [
+    126.04333162307739,
+    6.000000983476639,
+    483.03213119506836
+   ],
+   "eksen": [
+    -0.9902680516242981,
+    -0.0,
+    0.13917310535907745
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Doner_Secici_Mod",
+   "id": "Doner_Secici_Mod",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    126.12897157669067,
+    -5.999999865889549,
+    476.4561653137207
+   ],
+   "eksen": [
+    -0.9902680516242981,
+    -0.0,
+    0.13917310535907745
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Doner_Secici_Radar",
+   "id": "Doner_Secici_Radar",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    126.12897157669067,
+    6.000000983476639,
+    476.4561653137207
+   ],
+   "eksen": [
+    -0.9902680516242981,
+    -0.0,
+    0.13917310535907745
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P3_Salter_0_Kol",
+   "id": "P3_Salter_0_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    127.06130743026733,
+    -7.999999821186066,
+    490.2754306793213
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P3_Salter_1_Kol",
+   "id": "P3_Salter_1_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    127.06130743026733,
+    -2.6000000536441803,
+    490.2754306793213
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P3_Salter_2_Kol",
+   "id": "P3_Salter_2_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    127.06130743026733,
+    2.8000004589557648,
+    490.2754306793213
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P3_Salter_3_Kol",
+   "id": "P3_Salter_3_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    127.06130743026733,
+    8.20000097155571,
+    490.2754306793213
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P5_Reosta_0",
+   "id": "P5_Reosta_0",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    97.74526357650757,
+    -64.49999809265137,
+    398.8757133483887
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P5_Reosta_1",
+   "id": "P5_Reosta_1",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    97.74526357650757,
+    -58.500003814697266,
+    398.8757133483887
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P5_Reosta_2",
+   "id": "P5_Reosta_2",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    97.74526357650757,
+    -52.49999761581421,
+    398.8757133483887
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P5_Reosta_3",
+   "id": "P5_Reosta_3",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    97.74526357650757,
+    -46.50000035762787,
+    398.8757133483887
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P5_Salter_0_Kol",
+   "id": "P5_Salter_0_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    93.66931915283203,
+    -65.00000357627869,
+    392.50102043151855
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P5_Salter_1_Kol",
+   "id": "P5_Salter_1_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    93.66931915283203,
+    -61.000001430511475,
+    392.50102043151855
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P5_Salter_2_Kol",
+   "id": "P5_Salter_2_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    93.66931915283203,
+    -56.99999928474426,
+    392.50102043151855
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P5_Salter_3_Kol",
+   "id": "P5_Salter_3_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    93.66931915283203,
+    -52.99999713897705,
+    392.50102043151855
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P5_Salter_4_Kol",
+   "id": "P5_Salter_4_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    93.66931915283203,
+    -49.000000953674316,
+    392.50102043151855
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P5_Salter_5_Kol",
+   "id": "P5_Salter_5_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    93.66931915283203,
+    -44.999998807907104,
+    392.50102043151855
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_FDAI_1_CDR_Top",
+   "id": "FDAI_1_CDR_Top",
+   "tur": "fdai_top",
+   "konum_cm": [
+    119.69395875930786,
+    -41.999998688697815,
+    456.2373161315918
+   ],
+   "eksen": [
+    0.30901700258255005,
+    -0.0,
+    0.9510565400123596
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_FDAI_1_CDR_Ibre_Yuvarlanma",
+   "id": "FDAI_1_CDR_Ibre_Yuvarlanma",
+   "tur": "ibre",
+   "konum_cm": [
+    115.1015043258667,
+    -41.999998688697815,
+    457.72953033447266
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_FDAI_1_CDR_Ibre_Yunuslama",
+   "id": "FDAI_1_CDR_Ibre_Yunuslama",
+   "tur": "ibre",
+   "konum_cm": [
+    115.1015043258667,
+    -41.999998688697815,
+    457.72953033447266
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_FDAI_1_CDR_Ibre_Sapma",
+   "id": "FDAI_1_CDR_Ibre_Sapma",
+   "tur": "ibre",
+   "konum_cm": [
+    115.1015043258667,
+    -41.999998688697815,
+    457.72953033447266
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_FDAI_1_CDR_Ayar_Dugmesi",
+   "id": "FDAI_1_CDR_Ayar_Dugmesi",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    113.67791891098022,
+    -33.69999825954437,
+    449.4649410247803
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Capraz_Gosterge_CDR_Ibre",
+   "id": "Capraz_Gosterge_CDR_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    117.46922731399536,
+    -66.49999618530273,
+    462.42780685424805
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Menzil_Gosterge_CDR_Ibre",
+   "id": "Menzil_Gosterge_CDR_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    114.22455310821533,
+    -66.49999618530273,
+    452.4416923522949
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_CDR_L00",
+   "id": "Uyari_Matrisi_CDR_L00",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    117.80674457550049,
+    -14.499998092651367,
+    463.7901782989502
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_CDR_L01",
+   "id": "Uyari_Matrisi_CDR_L01",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    117.80674457550049,
+    -11.100000143051147,
+    463.7901782989502
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_CDR_L10",
+   "id": "Uyari_Matrisi_CDR_L10",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    117.2814130783081,
+    -14.499998092651367,
+    462.17336654663086
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_CDR_L11",
+   "id": "Uyari_Matrisi_CDR_L11",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    117.2814130783081,
+    -11.100000143051147,
+    462.17336654663086
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_CDR_L20",
+   "id": "Uyari_Matrisi_CDR_L20",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    116.75609350204468,
+    -14.499998092651367,
+    460.55660247802734
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_CDR_L21",
+   "id": "Uyari_Matrisi_CDR_L21",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    116.75609350204468,
+    -11.100000143051147,
+    460.55660247802734
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_CDR_L30",
+   "id": "Uyari_Matrisi_CDR_L30",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    116.2307620048523,
+    -14.499998092651367,
+    458.939790725708
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_CDR_L31",
+   "id": "Uyari_Matrisi_CDR_L31",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    116.2307620048523,
+    -11.100000143051147,
+    458.939790725708
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_CDR_L40",
+   "id": "Uyari_Matrisi_CDR_L40",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    115.70543050765991,
+    -14.499998092651367,
+    457.3229789733887
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_CDR_L41",
+   "id": "Uyari_Matrisi_CDR_L41",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    115.70543050765991,
+    -11.100000143051147,
+    457.3229789733887
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Ana_Alarm_CDR",
+   "id": "Ana_Alarm_CDR",
+   "tur": "ana_alarm",
+   "konum_cm": [
+    118.65837574005127,
+    -77.99999713897705,
+    468.029260635376
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P1_Itki_Gostergesi_Ibre",
+   "id": "P1_Itki_Gostergesi_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    117.3147201538086,
+    -74.00000095367432,
+    461.95225715637207
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_FDAI_2_LMP_Top",
+   "id": "FDAI_2_LMP_Top",
+   "tur": "fdai_top",
+   "konum_cm": [
+    119.69395875930786,
+    42.000001668930054,
+    456.2373161315918
+   ],
+   "eksen": [
+    0.30901700258255005,
+    -0.0,
+    0.9510565400123596
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_FDAI_2_LMP_Ibre_Yuvarlanma",
+   "id": "FDAI_2_LMP_Ibre_Yuvarlanma",
+   "tur": "ibre",
+   "konum_cm": [
+    115.1015043258667,
+    42.000001668930054,
+    457.72953033447266
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_FDAI_2_LMP_Ibre_Yunuslama",
+   "id": "FDAI_2_LMP_Ibre_Yunuslama",
+   "tur": "ibre",
+   "konum_cm": [
+    115.1015043258667,
+    42.000001668930054,
+    457.72953033447266
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_FDAI_2_LMP_Ibre_Sapma",
+   "id": "FDAI_2_LMP_Ibre_Sapma",
+   "tur": "ibre",
+   "konum_cm": [
+    115.1015043258667,
+    42.000001668930054,
+    457.72953033447266
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_FDAI_2_LMP_Ayar_Dugmesi",
+   "id": "FDAI_2_LMP_Ayar_Dugmesi",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    113.67791891098022,
+    50.300002098083496,
+    449.4649410247803
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_RCS_Gosterge_0_Ibre",
+   "id": "RCS_Gosterge_0_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    117.7782416343689,
+    14.000000059604645,
+    463.3788585662842
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_RCS_Gosterge_1_Ibre",
+   "id": "RCS_Gosterge_1_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    114.68807458877563,
+    14.000000059604645,
+    453.86829376220703
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_RCS_Gosterge_2_Ibre",
+   "id": "RCS_Gosterge_2_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    117.7782416343689,
+    22.499999403953552,
+    463.3788585662842
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_RCS_Gosterge_3_Ibre",
+   "id": "RCS_Gosterge_3_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    114.68807458877563,
+    22.499999403953552,
+    453.86829376220703
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_LMP_L00",
+   "id": "Uyari_Matrisi_LMP_L00",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    117.80674457550049,
+    74.79999661445618,
+    463.7901782989502
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_LMP_L01",
+   "id": "Uyari_Matrisi_LMP_L01",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    117.80674457550049,
+    78.20000052452087,
+    463.7901782989502
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_LMP_L10",
+   "id": "Uyari_Matrisi_LMP_L10",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    117.2814130783081,
+    74.79999661445618,
+    462.17336654663086
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_LMP_L11",
+   "id": "Uyari_Matrisi_LMP_L11",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    117.2814130783081,
+    78.20000052452087,
+    462.17336654663086
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_LMP_L20",
+   "id": "Uyari_Matrisi_LMP_L20",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    116.75609350204468,
+    74.79999661445618,
+    460.55660247802734
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_LMP_L21",
+   "id": "Uyari_Matrisi_LMP_L21",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    116.75609350204468,
+    78.20000052452087,
+    460.55660247802734
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_LMP_L30",
+   "id": "Uyari_Matrisi_LMP_L30",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    116.2307620048523,
+    74.79999661445618,
+    458.939790725708
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_LMP_L31",
+   "id": "Uyari_Matrisi_LMP_L31",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    116.2307620048523,
+    78.20000052452087,
+    458.939790725708
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_LMP_L40",
+   "id": "Uyari_Matrisi_LMP_L40",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    115.70543050765991,
+    74.79999661445618,
+    457.3229789733887
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Uyari_Matrisi_LMP_L41",
+   "id": "Uyari_Matrisi_LMP_L41",
+   "tur": "uyari_lambasi",
+   "konum_cm": [
+    115.70543050765991,
+    78.20000052452087,
+    457.3229789733887
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Ana_Alarm_LMP",
+   "id": "Ana_Alarm_LMP",
+   "tur": "ana_alarm",
+   "konum_cm": [
+    118.65837574005127,
+    71.99999690055847,
+    468.029260635376
+   ],
+   "eksen": [
+    -0.9510565400123596,
+    -0.0,
+    0.30901700258255005
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_CRT_Sol_Ekran",
+   "id": "CRT_Sol_Ekran",
+   "tur": "crt_ekran",
+   "konum_cm": [
+    99.11383390426636,
+    -61.000001430511475,
+    429.60286140441895
+   ],
+   "eksen": [
+    -0.9781476259231567,
+    -0.0,
+    0.2079116851091385
+   ],
+   "kurgu": true,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_CRT_Sol_Dugme_Parlaklik",
+   "id": "CRT_Sol_Dugme_Parlaklik",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    97.78794050216675,
+    -67.00000166893005,
+    420.4792022705078
+   ],
+   "eksen": [
+    -0.9781476259231567,
+    -0.0,
+    0.2079116851091385
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_CRT_Sol_Dugme_Odak",
+   "id": "CRT_Sol_Dugme_Odak",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    97.78794050216675,
+    -62.99999952316284,
+    420.4792022705078
+   ],
+   "eksen": [
+    -0.9781476259231567,
+    -0.0,
+    0.2079116851091385
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_CRT_Sol_Dugme_X_Konum",
+   "id": "CRT_Sol_Dugme_X_Konum",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    97.78794050216675,
+    -59.00000333786011,
+    420.4792022705078
+   ],
+   "eksen": [
+    -0.9781476259231567,
+    -0.0,
+    0.2079116851091385
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_CRT_Sol_Dugme_Y_Konum",
+   "id": "CRT_Sol_Dugme_Y_Konum",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    97.78794050216675,
+    -55.000001192092896,
+    420.4792022705078
+   ],
+   "eksen": [
+    -0.9781476259231567,
+    -0.0,
+    0.2079116851091385
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_CRT_Sol_Guc_Kol",
+   "id": "CRT_Sol_Guc_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    96.80979251861572,
+    -50.999999046325684,
+    420.6871032714844
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_CRT_Sag_Ekran",
+   "id": "CRT_Sag_Ekran",
+   "tur": "crt_ekran",
+   "konum_cm": [
+    99.11383390426636,
+    61.000001430511475,
+    429.60286140441895
+   ],
+   "eksen": [
+    -0.9781476259231567,
+    -0.0,
+    0.2079116851091385
+   ],
+   "kurgu": true,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_CRT_Sag_Dugme_Parlaklik",
+   "id": "CRT_Sag_Dugme_Parlaklik",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    97.78794050216675,
+    54.99999523162842,
+    420.4792022705078
+   ],
+   "eksen": [
+    -0.9781476259231567,
+    -0.0,
+    0.2079116851091385
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_CRT_Sag_Dugme_Odak",
+   "id": "CRT_Sag_Dugme_Odak",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    97.78794050216675,
+    58.99999737739563,
+    420.4792022705078
+   ],
+   "eksen": [
+    -0.9781476259231567,
+    -0.0,
+    0.2079116851091385
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_CRT_Sag_Dugme_X_Konum",
+   "id": "CRT_Sag_Dugme_X_Konum",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    97.78794050216675,
+    62.99999952316284,
+    420.4792022705078
+   ],
+   "eksen": [
+    -0.9781476259231567,
+    -0.0,
+    0.2079116851091385
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_CRT_Sag_Dugme_Y_Konum",
+   "id": "CRT_Sag_Dugme_Y_Konum",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    97.78794050216675,
+    66.99999570846558,
+    420.4792022705078
+   ],
+   "eksen": [
+    -0.9781476259231567,
+    -0.0,
+    0.2079116851091385
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_CRT_Sag_Guc_Kol",
+   "id": "CRT_Sag_Guc_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    96.80979251861572,
+    70.99999785423279,
+    420.6871032714844
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_00",
+   "id": "DSKY_Lamba_00",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    109.12723541259766,
+    -7.249999791383743,
+    464.34617042541504
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "UPLINK",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_01",
+   "id": "DSKY_Lamba_01",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    109.12723541259766,
+    -3.8499996066093445,
+    464.34617042541504
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "TEMP",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_02",
+   "id": "DSKY_Lamba_02",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    108.51782560348511,
+    -7.249999791383743,
+    463.370943069458
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "NO ATT",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_03",
+   "id": "DSKY_Lamba_03",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    108.51782560348511,
+    -3.8499996066093445,
+    463.370943069458
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "GIMBAL",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_04",
+   "id": "DSKY_Lamba_04",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    107.90841579437256,
+    -7.249999791383743,
+    462.39566802978516
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "STBY",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_05",
+   "id": "DSKY_Lamba_05",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    107.90841579437256,
+    -3.8499996066093445,
+    462.39566802978516
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "PROG",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_06",
+   "id": "DSKY_Lamba_06",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    107.29901790618896,
+    -7.249999791383743,
+    461.4204406738281
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "KEY REL",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_07",
+   "id": "DSKY_Lamba_07",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    107.29901790618896,
+    -3.8499996066093445,
+    461.4204406738281
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "RESTART",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_08",
+   "id": "DSKY_Lamba_08",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    106.68960809707642,
+    -7.249999791383743,
+    460.4451656341553
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "OPR ERR",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_09",
+   "id": "DSKY_Lamba_09",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    106.68960809707642,
+    -3.8499996066093445,
+    460.4451656341553
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "TRACKER",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_10",
+   "id": "DSKY_Lamba_10",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    106.08019828796387,
+    -7.249999791383743,
+    459.4698905944824
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_11",
+   "id": "DSKY_Lamba_11",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    106.08019828796387,
+    -3.8499996066093445,
+    459.4698905944824
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "ALT",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_12",
+   "id": "DSKY_Lamba_12",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    105.47078847885132,
+    -7.249999791383743,
+    458.4946632385254
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Lamba_13",
+   "id": "DSKY_Lamba_13",
+   "tur": "dsky_lamba",
+   "konum_cm": [
+    105.47078847885132,
+    -3.8499996066093445,
+    458.4946632385254
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "VEL",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_EL_Pencere",
+   "id": "DSKY_EL_Pencere",
+   "tur": "dsky_ekran_rt",
+   "konum_cm": [
+    107.41031169891357,
+    4.500000923871994,
+    461.4098072052002
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_VERB",
+   "id": "DSKY_Tus_VERB",
+   "tur": "tus",
+   "konum_cm": [
+    102.82912254333496,
+    -7.9499997198581696,
+    454.4558048248291
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "VERB",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_NOUN",
+   "id": "DSKY_Tus_NOUN",
+   "tur": "tus",
+   "konum_cm": [
+    101.58381462097168,
+    -7.9499997198581696,
+    452.46286392211914
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "NOUN",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_Arti",
+   "id": "DSKY_Tus_Arti",
+   "tur": "tus",
+   "konum_cm": [
+    103.4517765045166,
+    -5.349999666213989,
+    455.4522514343262
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "+",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_7",
+   "id": "DSKY_Tus_7",
+   "tur": "tus",
+   "konum_cm": [
+    103.4517765045166,
+    -2.749999612569809,
+    455.4522514343262
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "7",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_8",
+   "id": "DSKY_Tus_8",
+   "tur": "tus",
+   "konum_cm": [
+    103.4517765045166,
+    -0.14999955892562866,
+    455.4522514343262
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "8",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_9",
+   "id": "DSKY_Tus_9",
+   "tur": "tus",
+   "konum_cm": [
+    103.4517765045166,
+    2.4500004947185516,
+    455.4522514343262
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "9",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_CLR",
+   "id": "DSKY_Tus_CLR",
+   "tur": "tus",
+   "konum_cm": [
+    103.4517765045166,
+    5.049999803304672,
+    455.4522514343262
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "CLR",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_Eksi",
+   "id": "DSKY_Tus_Eksi",
+   "tur": "tus",
+   "konum_cm": [
+    102.20646858215332,
+    -5.349999666213989,
+    453.45935821533203
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "-",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_4",
+   "id": "DSKY_Tus_4",
+   "tur": "tus",
+   "konum_cm": [
+    102.20646858215332,
+    -2.749999612569809,
+    453.45935821533203
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "4",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_5",
+   "id": "DSKY_Tus_5",
+   "tur": "tus",
+   "konum_cm": [
+    102.20646858215332,
+    -0.14999955892562866,
+    453.45935821533203
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "5",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_6",
+   "id": "DSKY_Tus_6",
+   "tur": "tus",
+   "konum_cm": [
+    102.20646858215332,
+    2.4500004947185516,
+    453.45935821533203
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "6",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_PRO",
+   "id": "DSKY_Tus_PRO",
+   "tur": "tus",
+   "konum_cm": [
+    102.20646858215332,
+    5.049999803304672,
+    453.45935821533203
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "PRO",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_0",
+   "id": "DSKY_Tus_0",
+   "tur": "tus",
+   "konum_cm": [
+    100.96116065979004,
+    -5.349999666213989,
+    451.46641731262207
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "0",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_1",
+   "id": "DSKY_Tus_1",
+   "tur": "tus",
+   "konum_cm": [
+    100.96116065979004,
+    -2.749999612569809,
+    451.46641731262207
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "1",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_2",
+   "id": "DSKY_Tus_2",
+   "tur": "tus",
+   "konum_cm": [
+    100.96116065979004,
+    -0.14999955892562866,
+    451.46641731262207
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "2",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_3",
+   "id": "DSKY_Tus_3",
+   "tur": "tus",
+   "konum_cm": [
+    100.96116065979004,
+    2.4500004947185516,
+    451.46641731262207
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "3",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_KEY_REL",
+   "id": "DSKY_Tus_KEY_REL",
+   "tur": "tus",
+   "konum_cm": [
+    100.96116065979004,
+    5.049999803304672,
+    451.46641731262207
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "KEY REL",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_ENTR",
+   "id": "DSKY_Tus_ENTR",
+   "tur": "tus",
+   "konum_cm": [
+    102.82912254333496,
+    7.650000602006912,
+    454.4558048248291
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "ENTR",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DSKY_Tus_RSET",
+   "id": "DSKY_Tus_RSET",
+   "tur": "tus",
+   "konum_cm": [
+    101.58381462097168,
+    7.650000602006912,
+    452.46286392211914
+   ],
+   "eksen": [
+    -0.8480480909347534,
+    -0.0,
+    0.5299192667007446
+   ],
+   "kurgu": false,
+   "etiket": "RSET",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_Arti",
+   "id": "DEDA_Tus_Arti",
+   "tur": "tus",
+   "konum_cm": [
+    98.49788546562195,
+    51.39999985694885,
+    401.9094467163086
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "+",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_7",
+   "id": "DEDA_Tus_7",
+   "tur": "tus",
+   "konum_cm": [
+    98.49788546562195,
+    53.79999876022339,
+    401.9094467163086
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "7",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_8",
+   "id": "DEDA_Tus_8",
+   "tur": "tus",
+   "konum_cm": [
+    98.49788546562195,
+    56.199997663497925,
+    401.9094467163086
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "8",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_9",
+   "id": "DEDA_Tus_9",
+   "tur": "tus",
+   "konum_cm": [
+    98.49788546562195,
+    58.59999656677246,
+    401.9094467163086
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "9",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_Eksi",
+   "id": "DEDA_Tus_Eksi",
+   "tur": "tus",
+   "konum_cm": [
+    97.65264987945557,
+    51.39999985694885,
+    400.09679794311523
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "-",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_4",
+   "id": "DEDA_Tus_4",
+   "tur": "tus",
+   "konum_cm": [
+    97.65264987945557,
+    53.79999876022339,
+    400.09679794311523
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "4",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_5",
+   "id": "DEDA_Tus_5",
+   "tur": "tus",
+   "konum_cm": [
+    97.65264987945557,
+    56.199997663497925,
+    400.09679794311523
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "5",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_6",
+   "id": "DEDA_Tus_6",
+   "tur": "tus",
+   "konum_cm": [
+    97.65264987945557,
+    58.59999656677246,
+    400.09679794311523
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "6",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_0",
+   "id": "DEDA_Tus_0",
+   "tur": "tus",
+   "konum_cm": [
+    96.8074083328247,
+    51.39999985694885,
+    398.2841968536377
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "0",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_1",
+   "id": "DEDA_Tus_1",
+   "tur": "tus",
+   "konum_cm": [
+    96.8074083328247,
+    53.79999876022339,
+    398.2841968536377
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "1",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_2",
+   "id": "DEDA_Tus_2",
+   "tur": "tus",
+   "konum_cm": [
+    96.8074083328247,
+    56.199997663497925,
+    398.2841968536377
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "2",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_3",
+   "id": "DEDA_Tus_3",
+   "tur": "tus",
+   "konum_cm": [
+    96.8074083328247,
+    58.59999656677246,
+    398.2841968536377
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "3",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_CLR",
+   "id": "DEDA_Tus_CLR",
+   "tur": "tus",
+   "konum_cm": [
+    95.96217274665833,
+    51.39999985694885,
+    396.47159576416016
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "CLR",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_READ",
+   "id": "DEDA_Tus_READ",
+   "tur": "tus",
+   "konum_cm": [
+    95.96217274665833,
+    53.79999876022339,
+    396.47159576416016
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "READ",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_HOLD",
+   "id": "DEDA_Tus_HOLD",
+   "tur": "tus",
+   "konum_cm": [
+    95.96217274665833,
+    56.199997663497925,
+    396.47159576416016
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "HOLD",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_DEDA_Tus_ENTR",
+   "id": "DEDA_Tus_ENTR",
+   "tur": "tus",
+   "konum_cm": [
+    95.96217274665833,
+    58.59999656677246,
+    396.47159576416016
+   ],
+   "eksen": [
+    -0.9063078165054321,
+    -0.0,
+    0.4226182699203491
+   ],
+   "kurgu": false,
+   "etiket": "ENTR",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Piroteknik_0_Kol",
+   "id": "P8_Piroteknik_0_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    37.99999952316284,
+    -92.47450828552246,
+    441.9999599456787
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Piroteknik_1_Kol",
+   "id": "P8_Piroteknik_1_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    45.500001311302185,
+    -92.47450828552246,
+    441.9999599456787
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Piroteknik_2_Kol",
+   "id": "P8_Piroteknik_2_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    53.00000309944153,
+    -92.47450828552246,
+    441.9999599456787
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Piroteknik_3_Kol",
+   "id": "P8_Piroteknik_3_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    60.50000190734863,
+    -92.47450828552246,
+    441.9999599456787
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Piroteknik_4_Kol",
+   "id": "P8_Piroteknik_4_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    68.00000071525574,
+    -92.47450828552246,
+    441.9999599456787
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Piroteknik_5_Kol",
+   "id": "P8_Piroteknik_5_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    75.49999952316284,
+    -92.47450828552246,
+    441.9999599456787
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Piroteknik_6_Kol",
+   "id": "P8_Piroteknik_6_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    82.99999833106995,
+    -92.47450828552246,
+    441.9999599456787
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Piroteknik_7_Kol",
+   "id": "P8_Piroteknik_7_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    90.50000309944153,
+    -92.47450828552246,
+    441.9999599456787
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Tekerlek_0",
+   "id": "P8_Ses_Tekerlek_0",
+   "tur": "basparmak_tekerlegi",
+   "konum_cm": [
+    42.000001668930054,
+    -91.67450666427612,
+    425.9999752044678
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Tekerlek_1",
+   "id": "P8_Ses_Tekerlek_1",
+   "tur": "basparmak_tekerlegi",
+   "konum_cm": [
+    50.999999046325684,
+    -91.67450666427612,
+    425.9999752044678
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Tekerlek_2",
+   "id": "P8_Ses_Tekerlek_2",
+   "tur": "basparmak_tekerlegi",
+   "konum_cm": [
+    60.00000238418579,
+    -91.67450666427612,
+    425.9999752044678
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Salter_0_Kol",
+   "id": "P8_Ses_Salter_0_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    72.00000286102295,
+    -92.47450828552246,
+    425.9999752044678
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Salter_1_Kol",
+   "id": "P8_Ses_Salter_1_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    78.50000262260437,
+    -92.47450828552246,
+    425.9999752044678
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Salter_2_Kol",
+   "id": "P8_Ses_Salter_2_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    85.00000238418579,
+    -92.47450828552246,
+    425.9999752044678
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Salter_3_Kol",
+   "id": "P8_Ses_Salter_3_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    91.50000214576721,
+    -92.47450828552246,
+    425.9999752044678
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Salter_4_Kol",
+   "id": "P8_Ses_Salter_4_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    98.00000190734863,
+    -92.47450828552246,
+    425.9999752044678
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Salter_5_Kol",
+   "id": "P8_Ses_Salter_5_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    104.50000762939453,
+    -92.47450828552246,
+    425.9999752044678
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Duzey_0",
+   "id": "P8_Ses_Duzey_0",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    37.99999952316284,
+    -93.47450733184814,
+    458.99996757507324
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Duzey_1",
+   "id": "P8_Ses_Duzey_1",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    45.500001311302185,
+    -93.47450733184814,
+    458.99996757507324
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Duzey_2",
+   "id": "P8_Ses_Duzey_2",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    53.00000309944153,
+    -93.47450733184814,
+    458.99996757507324
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Duzey_3",
+   "id": "P8_Ses_Duzey_3",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    60.50000190734863,
+    -93.47450733184814,
+    458.99996757507324
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Duzey_4",
+   "id": "P8_Ses_Duzey_4",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    68.00000071525574,
+    -93.47450733184814,
+    458.99996757507324
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Duzey_5",
+   "id": "P8_Ses_Duzey_5",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    75.49999952316284,
+    -93.47450733184814,
+    458.99996757507324
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Duzey_6",
+   "id": "P8_Ses_Duzey_6",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    82.99999833106995,
+    -93.47450733184814,
+    458.99996757507324
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P8_Ses_Duzey_7",
+   "id": "P8_Ses_Duzey_7",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    90.50000309944153,
+    -93.47450733184814,
+    458.99996757507324
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Voltmetre_1_Ibre",
+   "id": "P14_Voltmetre_1_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    55.9999942779541,
+    93.07450652122498,
+    486.9999885559082
+   ],
+   "eksen": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Ampermetre_2_Ibre",
+   "id": "P14_Ampermetre_2_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    41.999995708465576,
+    93.07450652122498,
+    486.9999885559082
+   ],
+   "eksen": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Salter_0_Kol",
+   "id": "P14_Salter_0_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    110.99998950958252,
+    92.47450828552246,
+    429.9999713897705
+   ],
+   "eksen": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Salter_1_Kol",
+   "id": "P14_Salter_1_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    103.49999666213989,
+    92.47450828552246,
+    429.9999713897705
+   ],
+   "eksen": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Salter_2_Kol",
+   "id": "P14_Salter_2_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    95.99999189376831,
+    92.47450828552246,
+    429.9999713897705
+   ],
+   "eksen": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Salter_3_Kol",
+   "id": "P14_Salter_3_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    88.49999904632568,
+    92.47450828552246,
+    429.9999713897705
+   ],
+   "eksen": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Salter_4_Kol",
+   "id": "P14_Salter_4_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    80.9999942779541,
+    92.47450828552246,
+    429.9999713897705
+   ],
+   "eksen": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Salter_5_Kol",
+   "id": "P14_Salter_5_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    73.499995470047,
+    92.47450828552246,
+    429.9999713897705
+   ],
+   "eksen": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Salter_6_Kol",
+   "id": "P14_Salter_6_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    110.99998950958252,
+    92.47450828552246,
+    422.49999046325684
+   ],
+   "eksen": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Salter_7_Kol",
+   "id": "P14_Salter_7_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    103.49999666213989,
+    92.47450828552246,
+    422.49999046325684
+   ],
+   "eksen": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Salter_8_Kol",
+   "id": "P14_Salter_8_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    95.99999189376831,
+    92.47450828552246,
+    422.49999046325684
+   ],
+   "eksen": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Salter_9_Kol",
+   "id": "P14_Salter_9_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    88.49999904632568,
+    92.47450828552246,
+    422.49999046325684
+   ],
+   "eksen": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Salter_10_Kol",
+   "id": "P14_Salter_10_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    80.9999942779541,
+    92.47450828552246,
+    422.49999046325684
+   ],
+   "eksen": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Salter_11_Kol",
+   "id": "P14_Salter_11_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    73.499995470047,
+    92.47450828552246,
+    422.49999046325684
+   ],
+   "eksen": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Voltmetre_3_Ibre",
+   "id": "P14_Voltmetre_3_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    55.9999942779541,
+    93.07450652122498,
+    464.99996185302734
+   ],
+   "eksen": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Ampermetre_4_Ibre",
+   "id": "P14_Ampermetre_4_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    41.999995708465576,
+    93.07450652122498,
+    464.99996185302734
+   ],
+   "eksen": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Secici_0",
+   "id": "P14_Secici_0",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    110.99998950958252,
+    93.47450733184814,
+    462.999963760376
+   ],
+   "eksen": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Secici_1",
+   "id": "P14_Secici_1",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    103.49999666213989,
+    93.47450733184814,
+    462.999963760376
+   ],
+   "eksen": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Secici_2",
+   "id": "P14_Secici_2",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    95.99999189376831,
+    93.47450733184814,
+    462.999963760376
+   ],
+   "eksen": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Secici_3",
+   "id": "P14_Secici_3",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    88.49999904632568,
+    93.47450733184814,
+    462.999963760376
+   ],
+   "eksen": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Secici_4",
+   "id": "P14_Secici_4",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    80.9999942779541,
+    93.47450733184814,
+    462.999963760376
+   ],
+   "eksen": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_P14_Secici_5",
+   "id": "P14_Secici_5",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    73.499995470047,
+    93.47450733184814,
+    462.999963760376
+   ],
+   "eksen": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_AOT_Dugme_Retikul",
+   "id": "AOT_Dugme_Retikul",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    124.00000095367432,
+    -7.500000298023224,
+    548.4745025634766
+   ],
+   "eksen": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_AOT_Dugme_Detent",
+   "id": "AOT_Dugme_Detent",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    115.99999666213989,
+    -7.500000298023224,
+    548.4745025634766
+   ],
+   "eksen": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Tunel_Kapagi_Kolu",
+   "id": "Tunel_Kapagi_Kolu",
+   "tur": "kapak_kolu",
+   "konum_cm": [
+    -30.0,
+    -0.0,
+    555.0
+   ],
+   "eksen": [
+    0,
+    0,
+    1
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Isik_Lensi_1",
+   "id": "Isik_Lensi_1",
+   "tur": "tavan_isigi",
+   "konum_cm": [
+    55.00000000000001,
+    -25.0,
+    552.4745076412642
+   ],
+   "eksen": [
+    0,
+    0,
+    -1
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Isik_Lensi_-1",
+   "id": "Isik_Lensi_-1",
+   "tur": "tavan_isigi",
+   "konum_cm": [
+    55.00000000000001,
+    25.0,
+    552.4745076412642
+   ],
+   "eksen": [
+    0,
+    0,
+    -1
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_LiOH_Kilit_0",
+   "id": "LiOH_Kilit_0",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    -78.50000262260437,
+    -60.00000238418579,
+    435.00003814697266
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_LiOH_Kilit_1",
+   "id": "LiOH_Kilit_1",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    -78.50000262260437,
+    -35.00000238418579,
+    435.00003814697266
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Gosterge_0_Ibre",
+   "id": "ECS_Gosterge_0_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    -78.1000018119812,
+    19.999992847442627,
+    500.0
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Gosterge_1_Ibre",
+   "id": "ECS_Gosterge_1_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    -78.1000018119812,
+    35.00000238418579,
+    500.0
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Gosterge_2_Ibre",
+   "id": "ECS_Gosterge_2_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    -78.1000018119812,
+    50.0,
+    500.0
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Gosterge_3_Ibre",
+   "id": "ECS_Gosterge_3_Ibre",
+   "tur": "ibre",
+   "konum_cm": [
+    -78.1000018119812,
+    64.99999761581421,
+    500.0
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Valf_0",
+   "id": "ECS_Valf_0",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    -78.50000262260437,
+    19.999992847442627,
+    467.00000762939453
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Valf_1",
+   "id": "ECS_Valf_1",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    -78.50000262260437,
+    39.99999761581421,
+    467.00000762939453
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Valf_2",
+   "id": "ECS_Valf_2",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    -78.50000262260437,
+    60.00000238418579,
+    467.00000762939453
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Valf_3",
+   "id": "ECS_Valf_3",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    -78.50000262260437,
+    19.999992847442627,
+    443.0000305175781
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Valf_4",
+   "id": "ECS_Valf_4",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    -78.50000262260437,
+    39.99999761581421,
+    443.0000305175781
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Valf_5",
+   "id": "ECS_Valf_5",
+   "tur": "dondurme_dugme",
+   "konum_cm": [
+    -78.50000262260437,
+    60.00000238418579,
+    443.0000305175781
+   ],
+   "eksen": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Salter_0_Kol",
+   "id": "ECS_Salter_0_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    -77.50000357627869,
+    16.999995708465576,
+    422.00002670288086
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Salter_1_Kol",
+   "id": "ECS_Salter_1_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    -77.50000357627869,
+    24.000000953674316,
+    422.00002670288086
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Salter_2_Kol",
+   "id": "ECS_Salter_2_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    -77.50000357627869,
+    30.9999942779541,
+    422.00002670288086
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Salter_3_Kol",
+   "id": "ECS_Salter_3_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    -77.50000357627869,
+    37.99999952316284,
+    422.00002670288086
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Salter_4_Kol",
+   "id": "ECS_Salter_4_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    -77.50000357627869,
+    44.99999284744263,
+    422.00002670288086
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Salter_5_Kol",
+   "id": "ECS_Salter_5_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    -77.50000357627869,
+    51.99999809265137,
+    422.00002670288086
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Salter_6_Kol",
+   "id": "ECS_Salter_6_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    -77.50000357627869,
+    59.00000333786011,
+    422.00002670288086
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_ECS_Salter_7_Kol",
+   "id": "ECS_Salter_7_Kol",
+   "tur": "toggle",
+   "konum_cm": [
+    -77.50000357627869,
+    65.99999666213989,
+    422.00002670288086
+   ],
+   "eksen": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Istif_Mandal_1_0",
+   "id": "Istif_Mandal_1_0",
+   "tur": "mandal",
+   "konum_cm": [
+    -60.00000000000001,
+    -101.50000000000001,
+    488.0
+   ],
+   "eksen": [
+    1,
+    0,
+    0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Istif_Mandal_1_1",
+   "id": "Istif_Mandal_1_1",
+   "tur": "mandal",
+   "konum_cm": [
+    -20.0,
+    -101.50000000000001,
+    488.0
+   ],
+   "eksen": [
+    1,
+    0,
+    0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Istif_Mandal_-1_0",
+   "id": "Istif_Mandal_-1_0",
+   "tur": "mandal",
+   "konum_cm": [
+    -60.00000000000001,
+    101.50000000000001,
+    488.0
+   ],
+   "eksen": [
+    1,
+    0,
+    0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  },
+  {
+   "mesh": "SM_A9_KE_Istif_Mandal_-1_1",
+   "id": "Istif_Mandal_-1_1",
+   "tur": "mandal",
+   "konum_cm": [
+    -20.0,
+    101.50000000000001,
+    488.0
+   ],
+   "eksen": [
+    1,
+    0,
+    0
+   ],
+   "kurgu": false,
+   "etiket": "",
+   "durum": ""
+  }
+ ],
+ "noktalar": [
+  {
+   "id": "P1_Talkback_0",
+   "tur": "talkback",
+   "konum_cm": [
+    119.88273859024048,
+    -54.99999523162842,
+    469.20862197875977
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P1_Talkback_1",
+   "tur": "talkback",
+   "konum_cm": [
+    119.88273859024048,
+    -51.499998569488525,
+    469.20862197875977
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P1_Talkback_2",
+   "tur": "talkback",
+   "konum_cm": [
+    119.88273859024048,
+    -47.999998927116394,
+    469.20862197875977
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P2_Talkback_0",
+   "tur": "talkback",
+   "konum_cm": [
+    119.88273859024048,
+    43.99999976158142,
+    469.20862197875977
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P2_Talkback_1",
+   "tur": "talkback",
+   "konum_cm": [
+    119.88273859024048,
+    47.50000238418579,
+    469.20862197875977
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P2_Talkback_2",
+   "tur": "talkback",
+   "konum_cm": [
+    119.88273859024048,
+    50.999999046325684,
+    469.20862197875977
+   ],
+   "durum": ""
+  },
+  {
+   "id": "Gorev_Zamanlayici",
+   "tur": "mekanik_sayac",
+   "konum_cm": [
+    129.30413484573364,
+    -0.0,
+    499.0486145019531
+   ],
+   "durum": ""
+  },
+  {
+   "id": "Olay_Zamanlayici",
+   "tur": "mekanik_sayac",
+   "konum_cm": [
+    128.67785692214966,
+    -0.0,
+    494.59242820739746
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P3_Talkback_0",
+   "tur": "talkback",
+   "konum_cm": [
+    127.3664116859436,
+    -3.999999910593033,
+    486.6981506347656
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P3_Talkback_1",
+   "tur": "talkback",
+   "konum_cm": [
+    127.3664116859436,
+    3.999999910593033,
+    486.6981506347656
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P11_K0000",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    44.999998807907104,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0001",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    49.049997329711914,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0002",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    53.1000018119812,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0003",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    57.15000033378601,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0004",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    61.19999885559082,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0005",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    65.25000333786011,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0006",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    69.29999589920044,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0007",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    73.35000038146973,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0008",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    77.39999890327454,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0009",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    81.44999742507935,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0010",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    85.50000190734863,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0011",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    89.54999446868896,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0012",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    93.59999895095825,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0013",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    97.65000343322754,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0014",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    101.69999599456787,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0015",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    105.75000047683716,
+    -61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0100",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    44.999998807907104,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0101",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    49.049997329711914,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0102",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    53.1000018119812,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0103",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    57.15000033378601,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0104",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    61.19999885559082,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "acik"
+  },
+  {
+   "id": "P11_K0105",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    65.25000333786011,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0106",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    69.29999589920044,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0107",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    73.35000038146973,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0108",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    77.39999890327454,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0109",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    81.44999742507935,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0110",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    85.50000190734863,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0111",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    89.54999446868896,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0112",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    93.59999895095825,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0113",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    97.65000343322754,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0114",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    101.69999599456787,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0115",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    105.75000047683716,
+    -65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0200",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    44.999998807907104,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "acik"
+  },
+  {
+   "id": "P11_K0201",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    49.049997329711914,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0202",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    53.1000018119812,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0203",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    57.15000033378601,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0204",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    61.19999885559082,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0205",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    65.25000333786011,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0206",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    69.29999589920044,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0207",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    73.35000038146973,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0208",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    77.39999890327454,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0209",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    81.44999742507935,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0210",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    85.50000190734863,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0211",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    89.54999446868896,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0212",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    93.59999895095825,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0213",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    97.65000343322754,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0214",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    101.69999599456787,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0215",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    105.75000047683716,
+    -68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "acik"
+  },
+  {
+   "id": "P11_K0300",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    44.999998807907104,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0301",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    49.049997329711914,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0302",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    53.1000018119812,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0303",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    57.15000033378601,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0304",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    61.19999885559082,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0305",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    65.25000333786011,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0306",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    69.29999589920044,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0307",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    73.35000038146973,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0308",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    77.39999890327454,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "acik"
+  },
+  {
+   "id": "P11_K0309",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    81.44999742507935,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0310",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    85.50000190734863,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0311",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    89.54999446868896,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0312",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    93.59999895095825,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0313",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    97.65000343322754,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0314",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    101.69999599456787,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P11_K0315",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    105.75000047683716,
+    -72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0000",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    37.00000047683716,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0001",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    41.00000262260437,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0002",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    45.00000178813934,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0003",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    49.000000953674316,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0004",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    53.00000309944153,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0005",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    57.00000524520874,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0006",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    61.000001430511475,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0007",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    64.99999761581421,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0008",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    68.99999976158142,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0009",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    73.00000190734863,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0010",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    76.99999809265137,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0011",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    81.00000023841858,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0012",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    85.00000238418579,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0013",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    88.99999856948853,
+    -92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0100",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    37.00000047683716,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0101",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    41.00000262260437,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0102",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    45.00000178813934,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0103",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    49.000000953674316,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0104",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    53.00000309944153,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0105",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    57.00000524520874,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0106",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    61.000001430511475,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0107",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    64.99999761581421,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0108",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    68.99999976158142,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0109",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    73.00000190734863,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0110",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    76.99999809265137,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0111",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    81.00000023841858,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0112",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    85.00000238418579,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0113",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    88.99999856948853,
+    -92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0200",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    37.00000047683716,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0201",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    41.00000262260437,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0202",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    45.00000178813934,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0203",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    49.000000953674316,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0204",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    53.00000309944153,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0205",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    57.00000524520874,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0206",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    61.000001430511475,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0207",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    64.99999761581421,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0208",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    68.99999976158142,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0209",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    73.00000190734863,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0210",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    76.99999809265137,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0211",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    81.00000023841858,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0212",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    85.00000238418579,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_K0213",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    88.99999856948853,
+    -92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P8_Talkback_0",
+   "tur": "talkback",
+   "konum_cm": [
+    37.99999952316284,
+    -93.2745099067688,
+    467.9999828338623
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P8_Talkback_1",
+   "tur": "talkback",
+   "konum_cm": [
+    45.500001311302185,
+    -93.2745099067688,
+    467.9999828338623
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P8_Talkback_2",
+   "tur": "talkback",
+   "konum_cm": [
+    53.00000309944153,
+    -93.2745099067688,
+    467.9999828338623
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P8_Talkback_3",
+   "tur": "talkback",
+   "konum_cm": [
+    60.50000190734863,
+    -93.2745099067688,
+    467.9999828338623
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P8_Talkback_4",
+   "tur": "talkback",
+   "konum_cm": [
+    68.00000071525574,
+    -93.2745099067688,
+    467.9999828338623
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P8_Talkback_5",
+   "tur": "talkback",
+   "konum_cm": [
+    75.49999952316284,
+    -93.2745099067688,
+    467.9999828338623
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P8_Talkback_6",
+   "tur": "talkback",
+   "konum_cm": [
+    82.99999833106995,
+    -93.2745099067688,
+    467.9999828338623
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P8_Talkback_7",
+   "tur": "talkback",
+   "konum_cm": [
+    90.50000309944153,
+    -93.2745099067688,
+    467.9999828338623
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P16_K0000",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    104.99999523162842,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0001",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    100.95000267028809,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0002",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    96.8999981880188,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0003",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    92.84999966621399,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0004",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    88.80000114440918,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0005",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    84.74999666213989,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0006",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    80.69999814033508,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0007",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    76.64999961853027,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0008",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    72.59999513626099,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0009",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    68.54999661445618,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0010",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    64.49999809265137,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "acik"
+  },
+  {
+   "id": "P16_K0011",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    60.44999957084656,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0012",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    56.39999508857727,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0013",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    52.34999656677246,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0014",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    48.29999804496765,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "acik"
+  },
+  {
+   "id": "P16_K0015",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    44.24999952316284,
+    61.78310513496399,
+    528.8039207458496
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0100",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    104.99999523162842,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0101",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    100.95000267028809,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0102",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    96.8999981880188,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0103",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    92.84999966621399,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0104",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    88.80000114440918,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0105",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    84.74999666213989,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0106",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    80.69999814033508,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0107",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    76.64999961853027,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0108",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    72.59999513626099,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0109",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    68.54999661445618,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0110",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    64.49999809265137,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0111",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    60.44999957084656,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0112",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    56.39999508857727,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0113",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    52.34999656677246,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0114",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    48.29999804496765,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0115",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    44.24999952316284,
+    65.31863808631897,
+    525.2684116363525
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0200",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    104.99999523162842,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0201",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    100.95000267028809,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0202",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    96.8999981880188,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0203",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    92.84999966621399,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0204",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    88.80000114440918,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "acik"
+  },
+  {
+   "id": "P16_K0205",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    84.74999666213989,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0206",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    80.69999814033508,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0207",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    76.64999961853027,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0208",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    72.59999513626099,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0209",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    68.54999661445618,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0210",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    64.49999809265137,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0211",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    60.44999957084656,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0212",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    56.39999508857727,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0213",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    52.34999656677246,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0214",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    48.29999804496765,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0215",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    44.24999952316284,
+    68.85417103767395,
+    521.7328548431396
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0300",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    104.99999523162842,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0301",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    100.95000267028809,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0302",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    96.8999981880188,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "acik"
+  },
+  {
+   "id": "P16_K0303",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    92.84999966621399,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0304",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    88.80000114440918,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0305",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    84.74999666213989,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0306",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    80.69999814033508,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0307",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    76.64999961853027,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0308",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    72.59999513626099,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0309",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    68.54999661445618,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0310",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    64.49999809265137,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "acik"
+  },
+  {
+   "id": "P16_K0311",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    60.44999957084656,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0312",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    56.39999508857727,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0313",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    52.34999656677246,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0314",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    48.29999804496765,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P16_K0315",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    44.24999952316284,
+    72.38970994949341,
+    518.1973457336426
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0000",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    110.99998950958252,
+    92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "acik"
+  },
+  {
+   "id": "P14_K0001",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    106.79999589920044,
+    92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0002",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    102.5999903678894,
+    92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0003",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    98.39999675750732,
+    92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0004",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    94.19999122619629,
+    92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "acik"
+  },
+  {
+   "id": "P14_K0005",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    89.99999761581421,
+    92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0006",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    85.79999208450317,
+    92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0007",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    81.5999984741211,
+    92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0008",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    77.39999294281006,
+    92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0009",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    73.1999933719635,
+    92.87450909614563,
+    489.99996185302734
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0100",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    110.99998950958252,
+    92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0101",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    106.79999589920044,
+    92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0102",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    102.5999903678894,
+    92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0103",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    98.39999675750732,
+    92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0104",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    94.19999122619629,
+    92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0105",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    89.99999761581421,
+    92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0106",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    85.79999208450317,
+    92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0107",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    81.5999984741211,
+    92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0108",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    77.39999294281006,
+    92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0109",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    73.1999933719635,
+    92.87450909614563,
+    484.99999046325684
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0200",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    110.99998950958252,
+    92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0201",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    106.79999589920044,
+    92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0202",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    102.5999903678894,
+    92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0203",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    98.39999675750732,
+    92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0204",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    94.19999122619629,
+    92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0205",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    89.99999761581421,
+    92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0206",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    85.79999208450317,
+    92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0207",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    81.5999984741211,
+    92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0208",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    77.39999294281006,
+    92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_K0209",
+   "tur": "devre_kesici",
+   "konum_cm": [
+    73.1999933719635,
+    92.87450909614563,
+    479.9999713897705
+   ],
+   "durum": "kapali"
+  },
+  {
+   "id": "P14_Talkback_0",
+   "tur": "talkback",
+   "konum_cm": [
+    110.99998950958252,
+    93.2745099067688,
+    435.50000190734863
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P14_Talkback_1",
+   "tur": "talkback",
+   "konum_cm": [
+    103.49999666213989,
+    93.2745099067688,
+    435.50000190734863
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P14_Talkback_2",
+   "tur": "talkback",
+   "konum_cm": [
+    95.99999189376831,
+    93.2745099067688,
+    435.50000190734863
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P14_Talkback_3",
+   "tur": "talkback",
+   "konum_cm": [
+    88.49999904632568,
+    93.2745099067688,
+    435.50000190734863
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P14_Talkback_4",
+   "tur": "talkback",
+   "konum_cm": [
+    80.9999942779541,
+    93.2745099067688,
+    435.50000190734863
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P14_Talkback_5",
+   "tur": "talkback",
+   "konum_cm": [
+    73.499995470047,
+    93.2745099067688,
+    435.50000190734863
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P14_Bara_Gosterge_0",
+   "tur": "talkback",
+   "konum_cm": [
+    110.99998950958252,
+    93.2745099067688,
+    471.00000381469727
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P14_Bara_Gosterge_1",
+   "tur": "talkback",
+   "konum_cm": [
+    103.49999666213989,
+    93.2745099067688,
+    471.00000381469727
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P14_Bara_Gosterge_2",
+   "tur": "talkback",
+   "konum_cm": [
+    95.99999189376831,
+    93.2745099067688,
+    471.00000381469727
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P14_Bara_Gosterge_3",
+   "tur": "talkback",
+   "konum_cm": [
+    88.49999904632568,
+    93.2745099067688,
+    471.00000381469727
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P14_Bara_Gosterge_4",
+   "tur": "talkback",
+   "konum_cm": [
+    80.9999942779541,
+    93.2745099067688,
+    471.00000381469727
+   ],
+   "durum": ""
+  },
+  {
+   "id": "P14_Bara_Gosterge_5",
+   "tur": "talkback",
+   "konum_cm": [
+    73.499995470047,
+    93.2745099067688,
+    471.00000381469727
+   ],
+   "durum": ""
+  }
+ ]
+}

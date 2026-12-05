@@ -1,0 +1,54 @@
+{
+ "ucgen_toplam": 133390,
+ "koleksiyon_ucgen": {
+  "K01_Yapi_Kabuk": 1751,
+  "K00_Kesiciler": 0,
+  "K02_Pencereler": 2108,
+  "K10_Ayakta_Duzen": 4752,
+  "K03_On_Paneller": 12347,
+  "K05_FDAI_Gostergeler": 18364,
+  "K06_CRT": 5076,
+  "K04_DSKY": 5872,
+  "K07_Sol_Duvar_CDR": 30145,
+  "K08_Sag_Duvar_LMP": 30147,
+  "K09_Tavan": 2606,
+  "K11_Orta_Bolum": 14510,
+  "K12_Kablolama": 5712
+ },
+ "sigma_testi": {
+  "kontrol_edilen_kose": 79553,
+  "disari_tasan_nesne": 0,
+  "ornekler": {}
+ },
+ "etkilesim_sayisi": 460,
+ "etkilesim_turleri": {
+  "abort_dugmesi": 2,
+  "aca_kumanda": 2,
+  "ana_alarm": 2,
+  "basparmak_tekerlegi": 3,
+  "crt_ekran": 2,
+  "devre_kesici": 200,
+  "dondurme_dugme": 44,
+  "dsky_ekran_rt": 1,
+  "dsky_lamba": 14,
+  "fdai_top": 2,
+  "ibre": 21,
+  "kapak_kolu": 2,
+  "mandal": 4,
+  "mekanik_sayac": 2,
+  "pencere_kilidi": 4,
+  "talkback": 28,
+  "tavan_isigi": 2,
+  "toggle": 68,
+  "ttca_kumanda": 2,
+  "tus": 35,
+  "uyari_lambasi": 20
+ },
+ "goz_CDR_m": [
+  0.72,
+  0.4,
+  5.220000000000001
+ ],
+ "zemin_z": 3.66,
+ "tavan_z": 5.585
+}
