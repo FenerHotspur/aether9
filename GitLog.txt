@@ -2,6 +2,7 @@
 ---
 
 ---
+606e376 RX560X Windows profili: %67 ic cozunurluk, DF golge/AO kapali; 1080p olcum 49.8 FPS
 8a8ce92 Hikaye dongusu, geri donus PP hacmi, sesler, kokpit v2, HDPI 1080p olcum
 9d8564e Kokpit v2 yogunluk, sesler, kanal-2 yan isiklar, hikaye dongusu kodu
 e6f02f4 Temel: Aether9 calisan durum (v1 kokpit, 26.9k ucgen)

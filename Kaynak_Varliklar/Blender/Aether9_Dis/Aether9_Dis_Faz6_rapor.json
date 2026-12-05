@@ -1,0 +1,132 @@
+{
+ "faz": 6,
+ "ucgen_toplam": 85228,
+ "koleksiyon_ucgen": {
+  "07_Mechanical_Assemblies": 19032,
+  "05_Landing_Gear": 10800,
+  "02_Ascent_Stage": 2836,
+  "09_External_Equipment": 14060,
+  "04_Exterior_Panels": 10572,
+  "01_Main_Structure": 2592,
+  "08_Thermal_Protection": 7276,
+  "06_Footpads": 12360,
+  "03_Descent_Stage": 440,
+  "10_Cables_And_Connectors": 5148,
+  "11_Cockpit_Architecture": 112
+ },
+ "olcum": {
+  "toplam_yukseklik_m": 7.0,
+  "en_alt_z": 0.0,
+  "ped_dis_capraz_m": 9.488
+ },
+ "hedef": {
+  "toplam_yukseklik": {
+   "deger": 7.0,
+   "tur": "BELGELI",
+   "kaynak": "22 ft 11 in-23 ft 1 in (Wikipedia/ALSJ)"
+  },
+  "ped_ped_capraz_dis": {
+   "deger": 9.4,
+   "tur": "BELGELI",
+   "kaynak": "31 ft (Wikipedia)"
+  },
+  "inis_kati_en_genis": {
+   "deger": 4.292,
+   "tur": "BELGELI",
+   "kaynak": "SP-4029"
+  },
+  "inis_kati_yukseklik_takimla": {
+   "deger": 3.226,
+   "tur": "BELGELI",
+   "kaynak": "SP-4029"
+  },
+  "kalkis_kati_yukseklik": {
+   "deger": 3.759,
+   "tur": "BELGELI",
+   "kaynak": "SP-4029"
+  },
+  "ped_merkez_yaricap": {
+   "deger": 4.256,
+   "tur": "BELGELI",
+   "kaynak": "TN D-6850 s.6"
+  },
+  "ped_cap": {
+   "deger": 0.94,
+   "tur": "BELGELI",
+   "kaynak": "SP-4029 (TN D-6850: ~3 ft)"
+  },
+  "ana_dikme_strok": {
+   "deger": 0.813,
+   "tur": "BELGELI",
+   "kaynak": "TN D-6850 s.19"
+  },
+  "ikincil_strok_bas": {
+   "deger": 0.305,
+   "tur": "BELGELI",
+   "kaynak": "TN D-6850 sek.9"
+  },
+  "ikincil_strok_cek": {
+   "deger": 0.406,
+   "tur": "BELGELI",
+   "kaynak": "TN D-6850 sek.9"
+  },
+  "motor_etegi_zemin": {
+   "deger": 0.483,
+   "tur": "BELGELI",
+   "kaynak": "TN D-6850 s.20"
+  },
+  "prob_boy": {
+   "deger": 1.727,
+   "tur": "BELGELI",
+   "kaynak": "SP-4029 (TN: 5.6 ft); +Z bacakta yok"
+  },
+  "inis_govde_alt_z": {
+   "deger": 1.55,
+   "tur": "TAHMIN",
+   "kaynak": "fotograf oranlari"
+  },
+  "inis_duz_kenar_yari": {
+   "deger": 2.0,
+   "tur": "TAHMIN",
+   "kaynak": "sekizgen; kose yaricapi 4.29/2'ye oturtuldu"
+  },
+  "kabin_cap": {
+   "deger": 2.34,
+   "tur": "TAHMIN",
+   "kaynak": "~92 in, belge dogrulanmadi"
+  },
+  "nozul_cikis_cap": {
+   "deger": 1.52,
+   "tur": "TAHMIN",
+   "kaynak": "fotograf orani"
+  },
+  "dikme_cap_dis": {
+   "deger": 0.17,
+   "tur": "TAHMIN",
+   "kaynak": ""
+  },
+  "dikme_cap_ic": {
+   "deger": 0.11,
+   "tur": "TAHMIN",
+   "kaynak": ""
+  },
+  "ped_kalinlik": {
+   "deger": 0.3,
+   "tur": "TAHMIN",
+   "kaynak": "mafsal dahil"
+  },
+  "outrigger_baglanti": {
+   "deger": [
+    2.3,
+    2.95
+   ],
+   "tur": "TAHMIN",
+   "kaynak": "r,z"
+  },
+  "ikincil_baglanti_t": {
+   "deger": 0.56,
+   "tur": "TAHMIN",
+   "kaynak": "ana dikme ustunden oran"
+  }
+ }
+}
