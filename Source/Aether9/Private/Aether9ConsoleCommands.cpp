@@ -220,6 +220,10 @@ namespace
 		FString Out;
 		Out += FString::Printf(TEXT("A9 BENCH | GPU: %s | RHI: %s | çözünürlük %dx%d\n"), *GRHIAdapterName, GDynamicRHI ? GDynamicRHI->GetName() : TEXT("?"),
 			GSystemResolution.ResX, GSystemResolution.ResY);
+		{
+			IConsoleVariable* SPct = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"));
+			Out += FString::Printf(TEXT("iç çözünürlük yüzdesi (r.ScreenPercentage): %.0f\n"), SPct ? SPct->GetFloat() : -1.f);
+		}
 		Out += FString::Printf(TEXT("kare: %d | ölçüm %.0f sn\n"), S.Num(), B.Duration);
 		Out += FString::Printf(TEXT("FPS ortalama %.1f | %%1 düşük %.1f | en düşük %.1f | en yüksek %.1f\n"),
 			1000.0 / AvgMs, 1000.0 / S[P99], 1000.0 / S.Last(), 1000.0 / S[0]);

@@ -1,0 +1,26 @@
+A9 PERFORMANS TARAMASI (1920x1080, VSync kapali)
+---- r.ScreenPercentage 100 ----
+﻿A9 BENCH | GPU: Radeon RX 560X Series | RHI: D3D12 | çözünürlük 1920x1080
+iç çözünürlük yüzdesi (r.ScreenPercentage): 100
+kare: 566 | ölçüm 25 sn
+FPS ortalama 22.6 | %1 düşük 21.5 | en düşük 20.8 | en yüksek 24.2
+kare süresi ort 44.17 ms | GPU ort 41.76 ms
+VRAM (adanmış) 4075 MB | doku+RT akışsız 403 MB | akış havuzu 70 MB | toplam grafik 3117 MB
+RAM işlem 980 MB (tepe 1017 MB)
+---- r.ScreenPercentage 80 ----
+﻿A9 BENCH | GPU: Radeon RX 560X Series | RHI: D3D12 | çözünürlük 1920x1080
+iç çözünürlük yüzdesi (r.ScreenPercentage): 80
+kare: 750 | ölçüm 25 sn
+FPS ortalama 30.0 | %1 düşük 28.3 | en düşük 14.3 | en yüksek 35.6
+kare süresi ort 33.34 ms | GPU ort 30.98 ms
+VRAM (adanmış) 4075 MB | doku+RT akışsız 480 MB | akış havuzu 70 MB | toplam grafik 3117 MB
+RAM işlem 968 MB (tepe 1012 MB)
+---- r.ScreenPercentage 67 ----
+﻿A9 BENCH | GPU: Radeon RX 560X Series | RHI: D3D12 | çözünürlük 1920x1080
+iç çözünürlük yüzdesi (r.ScreenPercentage): 67
+kare: 905 | ölçüm 25 sn
+FPS ortalama 36.2 | %1 düşük 34.0 | en düşük 17.1 | en yüksek 40.3
+kare süresi ort 27.63 ms | GPU ort 25.23 ms
+VRAM (adanmış) 4075 MB | doku+RT akışsız 381 MB | akış havuzu 62 MB | toplam grafik 3117 MB
+RAM işlem 974 MB (tepe 1016 MB)
+BITTI

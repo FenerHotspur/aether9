@@ -5,29 +5,11 @@ Determining max actions to execute in parallel (4 physical cores, 8 logical core
   Executing up to 4 processes, one per physical core
 Using 'git status' to determine working set for adaptive non-unity build (C:\Users\Fener\Documents\Projelerim\Oyunlarim\Aether9).
 UbaServer - Listening on 0.0.0.0:1345
-UHT compiled-in object format Default
-UHT processed Aether9Editor in 23.7463229 seconds (1 generated files written)
-Building Aether9Editor...
-===== Toolchain Information =====
-Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
-  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
-Using Visual Studio 14.44.35229 toolchain (C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
-[Adaptive Build] Excluded from Aether9 unity file: Aether9.cpp, Aether9ConsoleCommands.cpp, RadioComponent.cpp, SpacecraftAudioComponent.cpp, HullCameraDirectorComponent.cpp, BaseCockpitSwitch.cpp, CockpitAnnunciatorPanel.cpp, CockpitCRTDisplay.cpp, CockpitDSKYDisplay.cpp, CockpitDSKYKey.cpp, CockpitFDAI.cpp, CockpitGauge.cpp, CockpitGroundTrackGlobe.cpp, CockpitLightDriverComponent.cpp, Aether9CVars.cpp, InteractableInterface.cpp, A9StoryLoopSubsystem.cpp, LegacySaveGame.cpp, MissionDataAsset.cpp, MissionDirectorSubsystem.cpp, AstronautPawn.cpp, RenderBudgetDirectorComponent.cpp, CautionWarningComponent.cpp, FailureDirectorComponent.cpp, GuidanceComputerComponent.cpp, RegolithDustComponent.cpp, ShipSystemsComponent.cpp, SpacecraftActor.cpp, SpacecraftFlightComponent.cpp, SpacecraftTelemetryComponent.cpp
-===== End Toolchain Information =====
-Using Unreal Build Accelerator local executor to run 5 action(s)
-  CPU 4 physical cores, 8 logical cores
-  Memory 14.9 GB physical, 11.49 GB/22.65 GB committed
-  UBA Storage capacity 40 GB
-[1/5] Compile [x64] A9StoryLoopSubsystem.cpp
-[2/5] Compile [x64] Module.Aether9.cpp
-[3/5] Link [x64] UnrealEditor-Aether9.lib
-[4/5] Link [x64] UnrealEditor-Aether9.dll
-[5/5] WriteMetadata Aether9Editor.target [NoUba]
-
-Total time in Unreal Build Accelerator local executor: 25.75 seconds
+Target is up to date
+Using Unreal Build Accelerator local executor to run 0 action(s)
+Total time in Unreal Build Accelerator local executor: 0.20 seconds
 Output binary: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
 
 Result: Succeeded
-Total execution time: 53.47 seconds
-Trace written to file C:\Users\Fener\AppData\Local\UnrealBuildTool\Trace.uba with size 9.4kb
-BITTI
+Total execution time: 3.20 seconds
+Trace written to file C:\Users\Fener\AppData\Local\UnrealBuildTool\Trace.uba with size 2.8kb

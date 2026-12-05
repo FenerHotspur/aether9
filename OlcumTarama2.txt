@@ -1,0 +1,18 @@
+A9 TESHIS TARAMASI (1920x1080, %80, VSync kapali)
+---- hikaye 0 ----
+﻿A9 BENCH | GPU: Radeon RX 560X Series | RHI: D3D12 | çözünürlük 1920x1080
+iç çözünürlük yüzdesi (r.ScreenPercentage): 80
+kare: 742 | ölçüm 25 sn
+FPS ortalama 29.7 | %1 düşük 28.5 | en düşük 28.0 | en yüksek 31.1
+kare süresi ort 33.70 ms | GPU ort 31.53 ms
+VRAM (adanmış) 4075 MB | doku+RT akışsız 470 MB | akış havuzu 62 MB | toplam grafik 3117 MB
+RAM işlem 965 MB (tepe 1030 MB)
+---- hikaye 1 ----
+﻿A9 BENCH | GPU: Radeon RX 560X Series | RHI: D3D12 | çözünürlük 1920x1080
+iç çözünürlük yüzdesi (r.ScreenPercentage): 80
+kare: 749 | ölçüm 25 sn
+FPS ortalama 29.9 | %1 düşük 28.4 | en düşük 16.2 | en yüksek 33.1
+kare süresi ort 33.40 ms | GPU ort 30.99 ms
+VRAM (adanmış) 4075 MB | doku+RT akışsız 480 MB | akış havuzu 70 MB | toplam grafik 3117 MB
+RAM işlem 980 MB (tepe 1014 MB)
+BITTI
