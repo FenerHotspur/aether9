@@ -9,7 +9,7 @@ def git(*a):
     return (r.stdout + r.stderr).strip()
 dal = sys.argv[1]
 out = ["onceki_dal: " + git("branch", "--show-current"), "onceki_commit: " + git("rev-parse", "--short", "HEAD"),
-       git("status", "--short")[:1500], git("add", "-A"), git("commit", "-q", "-m", "Durum kaydi: M2 oncesi calisan hal"),
-       git("tag", "-f", "m2-oncesi"), git("checkout", "-b", dal), "aktif_dal: " + git("branch", "--show-current"),
+       git("status", "--short")[:1500], git("add", "-A"), git("commit", "-q", "-m", "Durum kaydi: " + dal + " oncesi calisan hal"),
+       git("tag", dal.split("/")[-1] + "-oncesi"), git("checkout", "-b", dal), "aktif_dal: " + git("branch", "--show-current"),
        git("log", "--oneline", "-3")]
 open(os.path.join(PROJ, "GitLog.txt"), "w", encoding="utf-8").write("\n---\n".join(out) + "\nBITTI\n")

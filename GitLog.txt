@@ -1,21 +1,14 @@
-onceki_dal: feat/aether9-complete-loop
----
-onceki_commit: a0886f2
----
-M GitLog.txt
-?? Tools/a9_git_dal.py
----
 
 ---
 
 ---
-
----
-Switched to a new branch 'feat/m2-lm-giydirme'
----
-aktif_dal: feat/m2-lm-giydirme
----
+62a8b74 M2 giydirme: katmanli MLI, ekipman, isaretler, iniş takimi detaylari, Blender bake normal haritalari, M_A9_Dis_PBR + 18 MI, LOD, carpisma (A9_Dis_Test)
 24c0608 Durum kaydi: M2 oncesi calisan hal
 a0886f2 Adim19: Blender Apollo LM dis govde (6 faz, 8 render) + UE5 import/test haritasi A9_Dis_Test
 606e376 RX560X Windows profili: %67 ic cozunurluk, DF golge/AO kapali; 1080p olcum 49.8 FPS
+8a8ce92 Hikaye dongusu, geri donus PP hacmi, sesler, kokpit v2, HDPI 1080p olcum
+---
+feat/m2-lm-giydirme
+---
+
 BITTI
