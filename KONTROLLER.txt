@@ -2,7 +2,11 @@ AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development
 ==============================================================================
 
 BASLATMA
-  Aether9.exe calistir. Arac pistte, P63 hazir.
+  Aether9.exe calistir. Hikaye dongusu kendiliginden baslar (karartmadan acilis, 900 m'den P63 alcalma).
+  Dongu: 1 Uyanis -> 2 Gerilim / 1202 kirilmasi (~380 m) -> 3 Geri donus (1957 Zarya-1, ~9 sn)
+         -> RSET ile alarmi sustur, P64/P66 ile in -> 4 Sonuc (yumusak / sert / kayip) -> otomatik yeniden baslar.
+  Dongu komutlari (~ konsolu):  a9.Hikaye 0 (kapat) | 1 (ac, bastan) | yeniden | geridonus | durum
+  Dongusuz serbest ucus:  Aether9.exe -A9Hikaye=0
   Hemen inis denemek icin: ~ (Esc'in altindaki tus) ile konsolu ac, yaz:
       a9.Inis            -> 900 m, -20 m/s, P63 baslar (500 m'de P64)
       a9.Inis 1500 -30   -> 1500 m, -30 m/s
@@ -91,6 +95,7 @@ ZORLUK VE TEST KOMUTLARI (~ konsolu)
                              busa | busb | itki | 1202
   a9.ArizaTemizle            Radar ve itki arizalarini temizle
   a9.Durum                   Program, irtifalar, uyarilar, ariza plani ve gunlugu ekrana
+  a9.Bench [sn] [quit]       FPS / %1 low / GPU ms / VRAM / RAM olcumu -> Saved\A9Bench.txt
 
 Kosullu arizalar (Standard / Apollo): sert gaz kullanimi -> kismi itki kaybi;
 P64'te radar acikken yogun izleme -> 1202; 300 m alti -> arazi yansimasi radar kesintisi.

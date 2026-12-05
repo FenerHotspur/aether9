@@ -6,7 +6,7 @@ set "G=%P%Aether9_Windows_Test\Windows"
 taskkill /IM UnrealEditor.exe /F >NUL 2>&1
 timeout /t 5 /nobreak >NUL
 del /Q "%G%\Aether9\Saved\A9Bench.txt" >NUL 2>&1
-start "" /wait "%G%\Aether9.exe" -fullscreen -ResX=1920 -ResY=1080 -ExecCmds="a9.Bench 30 quit"
+start "" /wait "%G%\Aether9.exe" -fullscreen -enablehighdpi -ResX=1920 -ResY=1080 -ExecCmds="r.SetRes 1920x1080f,a9.Bench 30 quit"
 copy /Y "%G%\Aether9\Saved\A9Bench.txt" "%P%OlcumSonuc.txt" >NUL
 copy /Y "%G%\Aether9\Saved\Logs\Aether9.log" "%P%OlcumOyunLog.txt" >NUL
 echo BITTI>> "%P%OlcumSonuc.txt"

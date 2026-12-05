@@ -8,6 +8,8 @@
 #include "Components/AudioComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "Engine/Engine.h"
+#include "Engine/PostProcessVolume.h"
+#include "HAL/PlatformTime.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
@@ -219,10 +221,18 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 		if (UCameraComponent* Cam = ResolveViewCamera())
 		{
 			FlashCamera = Cam;
-			SavedPP = Cam->PostProcessSettings;
-			SavedPPWeight = Cam->PostProcessBlendWeight;
 			SavedFOV = Cam->FieldOfView;
 			bPPSaved = true;
+		}
+		// sınırsız (unbound) post-process hacmi: hangi kamera aktif olursa olsun 1957 film görüntüsü uygulanır
+		FActorSpawnParameters SP;
+		SP.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		if (APostProcessVolume* V = World->SpawnActor<APostProcessVolume>(APostProcessVolume::StaticClass(), FTransform::Identity, SP))
+		{
+			V->bUnbound = true;
+			V->Priority = 1000.f;
+			V->BlendWeight = 1.f;
+			FlashVolume = V;
 		}
 		Fade(0.f, 0.85f, 0.35f, false);   // kısa karartma darbesi: kesme hissi
 		break;
@@ -304,11 +314,17 @@ void UA9StoryLoopSubsystem::StartDescent()
 	C->GetFailureDirector()->ClearAllFailures();
 	C->GetGuidanceComputer()->SetProgram(0);
 	C->GetGuidanceComputer()->SetProgram(63);
+	DescentStartTime = FPlatformTime::Seconds();
 	UE_LOG(LogA9Story, Display, TEXT("[A9] Alçalma: %.0f m, %.1f m/s, P63"), StartAltitudeM, StartVerticalSpeed);
 }
 
 void UA9StoryLoopSubsystem::HandleTouchdown(float VerticalSpeed, float HorizontalSpeed)
 {
+	// ışınlama anında yerdeki aracın verdiği sahte temas yok sayılır (uyanış ve alçalmanın ilk 3 sn'si)
+	if (Phase == EA9StoryPhase::Boot || FPlatformTime::Seconds() - DescentStartTime < 3.0)
+	{
+		return;
+	}
 	LastTouchdownVS = VerticalSpeed;
 	PlayOneShot(SndContact, 1.f);
 	if (bEnabled && Phase != EA9StoryPhase::Outcome && Phase != EA9StoryPhase::Restarting && Phase != EA9StoryPhase::Off)
@@ -409,33 +425,33 @@ void UA9StoryLoopSubsystem::TickAudio(float RealDt)
 
 void UA9StoryLoopSubsystem::TickFlashbackVisual(float Alpha)
 {
-	UCameraComponent* Cam = FlashCamera.Get();
-	if (!Cam || !bPPSaved)
-	{
-		return;
-	}
-	FPostProcessSettings PP = SavedPP;
 	const float A = FMath::Clamp(Alpha, 0.f, 1.f);
-	// 1957 film negatifi: sepya, düşük doygunluk, kalın gren, ağır vinyet, hafif renk kayması
-	PP.bOverride_ColorSaturation = true;
-	PP.ColorSaturation = FMath::Lerp(FVector4(1, 1, 1, 1), FVector4(0.18f, 0.18f, 0.18f, 1.f), A);
-	PP.bOverride_ColorGain = true;
-	PP.ColorGain = FMath::Lerp(FVector4(1, 1, 1, 1), FVector4(1.18f, 1.0f, 0.74f, 1.f), A);
-	PP.bOverride_ColorContrast = true;
-	PP.ColorContrast = FMath::Lerp(FVector4(1, 1, 1, 1), FVector4(1.25f, 1.25f, 1.25f, 1.f), A);
-	PP.bOverride_FilmGrainIntensity = true;
-	PP.FilmGrainIntensity = FMath::Lerp(0.f, 0.85f, A);
-	PP.bOverride_VignetteIntensity = true;
-	PP.VignetteIntensity = FMath::Lerp(SavedPP.VignetteIntensity, 1.1f, A);
-	PP.bOverride_SceneFringeIntensity = true;
-	PP.SceneFringeIntensity = FMath::Lerp(0.f, 2.5f, A);
-	// eski CRT titremesi: düşük frekanslı parlaklık dalgalanması
-	const float Flicker = 1.f - 0.08f * A * (0.5f + 0.5f * FMath::Sin(PhaseTime * 47.f) * FMath::Sin(PhaseTime * 13.f));
-	PP.bOverride_ColorGamma = true;
-	PP.ColorGamma = FVector4(Flicker, Flicker, Flicker, 1.f);
-	Cam->PostProcessSettings = PP;
-	Cam->PostProcessBlendWeight = 1.f;
-	Cam->SetFieldOfView(FMath::Lerp(SavedFOV, SavedFOV * 0.82f, A));
+	if (APostProcessVolume* V = FlashVolume.Get())
+	{
+		FPostProcessSettings& PP = V->Settings;
+		// 1957 film negatifi: sepya, düşük doygunluk, kalın gren, ağır vinyet, hafif renk kayması
+		PP.bOverride_ColorSaturation = true;
+		PP.ColorSaturation = FMath::Lerp(FVector4(1, 1, 1, 1), FVector4(0.15f, 0.15f, 0.15f, 1.f), A);
+		PP.bOverride_ColorGain = true;
+		PP.ColorGain = FMath::Lerp(FVector4(1, 1, 1, 1), FVector4(1.55f, 1.3f, 0.92f, 1.f), A);
+		PP.bOverride_ColorContrast = true;
+		PP.ColorContrast = FMath::Lerp(FVector4(1, 1, 1, 1), FVector4(1.12f, 1.12f, 1.12f, 1.f), A);
+		PP.bOverride_FilmGrainIntensity = true;
+		PP.FilmGrainIntensity = FMath::Lerp(0.f, 0.9f, A);
+		PP.bOverride_VignetteIntensity = true;
+		PP.VignetteIntensity = FMath::Lerp(0.4f, 1.15f, A);
+		PP.bOverride_SceneFringeIntensity = true;
+		PP.SceneFringeIntensity = FMath::Lerp(0.f, 2.5f, A);
+		// eski CRT/projeksiyon titremesi
+		const float Flicker = 1.f + 0.12f * A - 0.09f * A * (0.5f + 0.5f * FMath::Sin(PhaseTime * 47.f) * FMath::Sin(PhaseTime * 13.f));
+		PP.bOverride_ColorGamma = true;
+		PP.ColorGamma = FVector4(Flicker, Flicker, Flicker, 1.f);
+		V->BlendWeight = 1.f;
+	}
+	if (UCameraComponent* Cam = FlashCamera.Get())
+	{
+		Cam->SetFieldOfView(FMath::Lerp(SavedFOV, SavedFOV * 0.82f, A));
+	}
 }
 
 void UA9StoryLoopSubsystem::EndFlashback()
@@ -444,11 +460,14 @@ void UA9StoryLoopSubsystem::EndFlashback()
 	{
 		if (bPPSaved)
 		{
-			Cam->PostProcessSettings = SavedPP;
-			Cam->PostProcessBlendWeight = SavedPPWeight;
 			Cam->SetFieldOfView(SavedFOV);
 		}
 	}
+	if (APostProcessVolume* V = FlashVolume.Get())
+	{
+		V->Destroy();
+	}
+	FlashVolume.Reset();
 	bPPSaved = false;
 	FlashCamera.Reset();
 	UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1.f);

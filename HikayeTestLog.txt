@@ -1,0 +1,11 @@
+  0.02 sn  aşama: ?
+  0.02 sn  komut: a9.Hikaye 1
+  8.01 sn  komut: HighResShot 2
+  9.00 sn  komut: a9.Inis 420 -20
+ 11.01 sn  komut: HighResShot 2
+ 14.51 sn  komut: HighResShot 2
+ 19.01 sn  komut: HighResShot 2
+ 24.00 sn  komut: HighResShot 2
+ 26.00 sn  komut: a9.Inis 12 -1.2
+ 38.02 sn  komut: HighResShot 2
+BITTI

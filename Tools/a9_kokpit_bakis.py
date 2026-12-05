@@ -4,12 +4,8 @@
 #  4 sağ konsol (yaw +78, pitch -40)        Çıktı: KokpitBakisLog.txt
 import os, unreal
 PROJ = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
-w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
-p = unreal.GameplayStatics.get_player_pawn(w, 0)
 IA = unreal.load_asset("/Game/_Project/Input/IA_Look")
-subs = [s for s in unreal.ObjectIterator(unreal.EnhancedInputLocalPlayerSubsystem)
-        if not s.get_path_name().startswith("/Script") and "Default__" not in s.get_name()]
-sub = subs[-1]
+G = {"ready": False, "wait": 0.0}
 POSES = [("on", 0.0, -14.0), ("raf_kadran", 0.0, -34.0), ("sol_konsol", -75.0, -18.0), ("sag_konsol", 75.0, -18.0),
          ("sol_duvar_ust", -82.0, 14.0), ("sag_tavan_kenar", 70.0, 30.0)]
 S = {"t": 0.0, "i": 0, "t0": 0.0, "shot": False, "out": []}
@@ -17,6 +13,16 @@ def setpose(yaw, pitch):
     p.set_editor_property("min_head_pitch", pitch); p.set_editor_property("max_head_pitch", pitch)
     p.set_editor_property("max_head_yaw", abs(yaw))
 def tick(dt):
+    global w, p, sub
+    if not G["ready"]:
+        w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
+        if not w: return
+        G["wait"] += dt
+        if G["wait"] < 3.0: return
+        p = unreal.GameplayStatics.get_player_pawn(w, 0)
+        subs = [x for x in unreal.ObjectIterator(unreal.EnhancedInputLocalPlayerSubsystem)
+                if not x.get_path_name().startswith("/Script") and "Default__" not in x.get_name()]
+        sub = subs[-1]; G["ready"] = True
     S["t"] += dt
     if S["i"] >= len(POSES):
         unreal.unregister_slate_post_tick_callback(unreal._a9_bakis)

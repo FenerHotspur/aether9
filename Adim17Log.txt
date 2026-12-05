@@ -31,3 +31,7 @@ OK    Kokpit v2: Blender -> FBX -> sahne (adım 15)
       Kokpit_Konsol_Sol: araç yereli (30.0, -45.0, 62.0), 520 cd, yarıçap 85, yalnız kanal 2 (kabuk), gölgesiz
       Kokpit_Konsol_Sag: araç yereli (30.0, 45.0, 62.0), 520 cd, yarıçap 85, yalnız kanal 2 (kabuk), gölgesiz
 OK    Yan dolgu ışıkları (kanal 2: yalnız kabuk -> CRT/panel parlaması yok)
+      seviye kaydı: True
+      commit: ok
+OK    Kaydet + commit
+BITTI

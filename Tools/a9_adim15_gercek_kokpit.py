@@ -54,16 +54,7 @@ def blender():
     log("      %d üçgen | %s | görünürlük son tur: %s" % (rep["ucgen"], rep["yuva_ucgen"], rep["gorunurluk"][-1]))
 step("Blender (gerçek ölçüm)", blender)
 
-def alu_doku():
-    # painted_metal_shutter dokusu duvarlarda oluklu kepenk çizgisi veriyordu: düz plaka dokusuna geçilir, renk antrasit kalır
-    mel = unreal.MaterialEditingLibrary; mi = eal.load_asset(MAT + "M_A9_PaintedAluminum")
-    D = "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Celik_"
-    for prm, suf in (("BaseTex", "BaseColor"), ("NormalTex", "Normal"), ("ARMTex", "ARM")):
-        if eal.does_asset_exist(D + suf): mel.set_material_instance_texture_parameter_value(mi, prm, eal.load_asset(D + suf))
-    mel.set_material_instance_scalar_parameter_value(mi, "Tiling", 22.0)
-    mel.update_material_instance(mi); eal.save_loaded_asset(mi)
-    log("      M_A9_PaintedAluminum: düz plaka dokusu (metal_plate), Tiling 22, antrasit boya korunur")
-step("Alüminyum dokusu", alu_doku)
+# (alu_doku kaldırıldı: baklava desenli metal_plate dokusunu geri getiriyordu; fırçalanmış doku adım 16/18'de)
 
 def imp():
     MI = {k: eal.load_asset(MAT + k) for k in ("M_A9_PaintedAluminum", "M_A9_DarkSteel_Bakelite", "M_A9_Cables_Fabrics")}

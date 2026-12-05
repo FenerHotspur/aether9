@@ -1,0 +1,3 @@
+M_A9_PaintedAluminum: BaseTex=T_A9_LM_Firca_BaseColor
+M_A9_DarkSteel_Bakelite: BaseTex=T_A9_LM_Firca_BaseColor
+BITTI

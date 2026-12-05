@@ -2,4 +2,6 @@ on: yaw 0 pitch -14
 raf_kadran: yaw 0 pitch -34
 sol_konsol: yaw -75 pitch -18
 sag_konsol: yaw 75 pitch -18
+sol_duvar_ust: yaw -82 pitch 14
+sag_tavan_kenar: yaw 70 pitch 30
 BITTI

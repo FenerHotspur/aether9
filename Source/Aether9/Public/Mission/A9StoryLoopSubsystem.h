@@ -20,6 +20,7 @@
 #include "A9StoryLoopSubsystem.generated.h"
 
 class ASpacecraftActor;
+class APostProcessVolume;
 class UAudioComponent;
 class UCameraComponent;
 class USoundBase;
@@ -101,6 +102,8 @@ private:
 
 	TWeakObjectPtr<ASpacecraftActor> Craft;
 	TWeakObjectPtr<UCameraComponent> FlashCamera;
+	TWeakObjectPtr<APostProcessVolume> FlashVolume;
+	double DescentStartTime = 0.0;
 	FPostProcessSettings SavedPP;
 	float SavedPPWeight = 1.f;
 	float SavedFOV = 90.f;
