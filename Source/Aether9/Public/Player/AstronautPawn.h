@@ -422,6 +422,19 @@ private:
 	bool bQuickFocusReturning = false;
 	float SavedHeadYaw = 0.f;
 	float SavedHeadPitch = 0.f;
+
+	// Test yardimi (komut satiri): -A9BakisOdak [-A9BakisYaw=.. -A9BakisPitch=..]
+	bool bTestBakisBekliyor = false;
+	FVector2D TestBakisEk = FVector2D::ZeroVector;
+	float TestBakisZaman = 0.f;
+	// -A9BakisSira=DSKY_VERB+DSKY_1+...: her tik birakilinca bakis siradaki salter/tusa doner (yalnizca test).
+	TArray<FString> TestSira;
+	int32 TestSiraIdx = -1;
+	float TestSiraBekle = -1.f;
+	void TestSiraHedefeBak();
+	TWeakObjectPtr<AActor> TestHedef;
+	int32 TestNisanKare = 0;
+	FVector TestHedefNokta = FVector::ZeroVector;
 	TWeakObjectPtr<AActor> QuickFocusTarget;
 
 	// Uçuş girdileri

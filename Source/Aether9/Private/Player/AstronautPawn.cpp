@@ -18,8 +18,13 @@
 #include "InputActionValue.h"
 #include "InputMappingContext.h"
 #include "Interaction/InteractableInterface.h"
+#include "Cockpit/BaseCockpitSwitch.h"
+#include "EngineUtils.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "Misc/OutputDeviceRedirector.h"
 
 AAstronautPawn::AAstronautPawn()
 {
@@ -61,6 +66,22 @@ void AAstronautPawn::BeginPlay()
 	ControlMode = bPanelLocked ? EAstronautControlMode::Panel : EAstronautControlMode::Flight;
 	Camera->SetFieldOfView(DefaultFOV);
 
+	// Test yardimi: paket surumde bakisi DSKY'ye cevirerek baslat (oyunu degistirmez; yalnizca komut satiriyla).
+	bTestBakisBekliyor = FParse::Param(FCommandLine::Get(), TEXT("A9BakisOdak"));
+	// Not: FParse::Value virgulde durur; bu yuzden iki ayri sayi parametresi.
+	float EkYaw = 0.f, EkPitch = 0.f;
+	if (FParse::Value(FCommandLine::Get(), TEXT("A9BakisYaw="), EkYaw)) { bTestBakisBekliyor = true; }
+	if (FParse::Value(FCommandLine::Get(), TEXT("A9BakisPitch="), EkPitch)) { bTestBakisBekliyor = true; }
+	TestBakisEk = FVector2D(EkYaw, EkPitch);
+	FString SiraStr;
+	if (FParse::Value(FCommandLine::Get(), TEXT("A9BakisSira="), SiraStr))
+	{
+		SiraStr.ParseIntoArray(TestSira, TEXT("+"), true);
+		TestSiraIdx = 0;
+		TestSiraBekle = 2.0f;
+		bTestBakisBekliyor = false;
+	}
+
 	// Vizör: post-process MID
 	if (VisorPostProcessMaterial)
 	{
@@ -80,6 +101,47 @@ void AAstronautPawn::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 
 	UpdateModeSwitchGuards(DeltaSeconds);
+	if (bTestBakisBekliyor)
+	{
+		TestBakisZaman += DeltaSeconds;
+		if (TestBakisZaman > 1.5f)
+		{
+			bTestBakisBekliyor = false;
+			float Y = 0.f, P = RestHeadPitch;
+			if (AActor* T = FindQuickFocusTarget())
+			{
+				FVector O, E;
+				T->GetActorBounds(false, O, E);
+				ComputeHeadAnglesTo(O, Y, P);
+			}
+			HeadYaw = FMath::Clamp(Y + static_cast<float>(TestBakisEk.X), -MaxHeadYaw, MaxHeadYaw);
+			HeadPitch = FMath::Clamp(P + static_cast<float>(TestBakisEk.Y), MinHeadPitch, MaxHeadPitch);
+			bRecentering = false;
+			UE_LOG(LogTemp, Display, TEXT("[A9] Test bakisi: yaw %.1f pitch %.1f (ek %.1f, %.1f)"), HeadYaw, HeadPitch, TestBakisEk.X, TestBakisEk.Y);
+		}
+	}
+	if (TestNisanKare > 0 && TestHedef.IsValid())
+	{
+		--TestNisanKare;
+		float Y = 0.f, P = 0.f;
+		if (ComputeHeadAnglesTo(TestHedefNokta, Y, P))
+		{
+			HeadYaw = Y; HeadPitch = P; bRecentering = false; SmoothedLook = FVector2D::ZeroVector;
+		}
+		if (TestNisanKare == 0)
+		{
+			UE_LOG(LogTemp, Display, TEXT("[A9] Test nisani tamam: %s yaw %.1f pitch %.1f"), *TestHedef->GetName(), HeadYaw, HeadPitch);
+			GLog->Flush();
+		}
+	}
+	if (TestSiraBekle >= 0.f)
+	{
+		TestSiraBekle -= DeltaSeconds;
+		if (TestSiraBekle < 0.f)
+		{
+			TestSiraHedefeBak();
+		}
+	}
 	UpdateHeadLook(DeltaSeconds);
 	UpdateZoom(DeltaSeconds);
 	UpdateVisor(DeltaSeconds);
@@ -355,9 +417,16 @@ void AAstronautPawn::HandleInteractStarted(const FInputActionValue& Value)
 	AActor* Target = FocusedActor.Get();
 	if (!Target)
 	{
+		UE_LOG(LogTemp, Display, TEXT("[A9] Etkilesim: tik, odakta hedef yok (mod %d)"), static_cast<int32>(ControlMode));
+		GLog->Flush();
 		return;
 	}
 
+	{
+		const ABaseCockpitSwitch* Sw = Cast<ABaseCockpitSwitch>(Target);
+		UE_LOG(LogTemp, Display, TEXT("[A9] Etkilesim: basildi -> %s [%s]"), *Target->GetName(), Sw ? *Sw->GetSwitchId().ToString() : TEXT(""));
+		GLog->Flush();
+	}
 	PressedActor = Target;
 	IInteractableInterface::Execute_OnInteractPressed(Target, this);
 
@@ -370,8 +439,58 @@ void AAstronautPawn::HandleInteractStarted(const FInputActionValue& Value)
 	}
 }
 
+void AAstronautPawn::TestSiraHedefeBak()
+{
+	if (!TestSira.IsValidIndex(TestSiraIdx))
+	{
+		UE_LOG(LogTemp, Display, TEXT("[A9] Test sirasi bitti"));
+		return;
+	}
+	const FName Id(*TestSira[TestSiraIdx]);
+	for (TActorIterator<ABaseCockpitSwitch> It(GetWorld()); It; ++It)
+	{
+		if (It->GetSwitchId() == Id)
+		{
+			FVector O, E;
+			It->GetActorBounds(true, O, E);
+			// Gorunen parcalarin sinir kutusu merkezi (aktor pivotu tusun gorunen merkezinde olmayabilir).
+			FBox Kutu(ForceInit);
+			TArray<UStaticMeshComponent*> Parcalar;
+			It->GetComponents<UStaticMeshComponent>(Parcalar);
+			for (UStaticMeshComponent* Pc : Parcalar)
+			{
+				if (Pc && Pc->IsVisible() && Pc->GetStaticMesh())
+				{
+					Kutu += Pc->Bounds.GetBox();
+				}
+			}
+			const FVector L = Kutu.IsValid ? Kutu.GetCenter() : It->GetActorLocation();
+			TestHedefNokta = L;
+			UE_LOG(LogTemp, Display, TEXT("[A9] Test hedefi konum %s | sinir merkezi %s (yaricap %.1f) | kamera %s"), *L.ToString(), *O.ToString(), E.Size(), *Camera->GetComponentLocation().ToString());
+			float Y = 0.f, P = 0.f;
+			TestHedef = *It;
+			TestNisanKare = 6;
+			if (ComputeHeadAnglesTo(L, Y, P))
+			{
+				HeadYaw = Y;
+				HeadPitch = P;
+				bRecentering = false;
+				SmoothedLook = FVector2D::ZeroVector;
+			}
+			UE_LOG(LogTemp, Display, TEXT("[A9] Test hedefi %d: %s (%s) yaw %.1f pitch %.1f"), TestSiraIdx, *Id.ToString(), *It->GetName(), HeadYaw, HeadPitch);
+			return;
+		}
+	}
+	UE_LOG(LogTemp, Warning, TEXT("[A9] Test hedefi bulunamadi: %s"), *Id.ToString());
+}
+
 void AAstronautPawn::HandleInteractCompleted(const FInputActionValue& Value)
 {
+	if (TestSiraIdx >= 0 && TestSira.IsValidIndex(TestSiraIdx))
+	{
+		++TestSiraIdx;
+		TestSiraBekle = 0.6f;
+	}
 	bInteractHeld = false;
 	bSuppressInteract = false;
 	ReleasePressedInteractable();
@@ -660,26 +779,23 @@ void AAstronautPawn::UpdateFocusTrace()
 
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(CockpitFocusTrace), /*bTraceComplex*/ false, this);
 
-	FHitResult Hit;
-	const bool bHit = World->SweepSingleByChannel(
-		Hit,
-		Start,
-		End,
-		FQuat::Identity,
-		InteractionTraceChannel,
-		FCollisionShape::MakeSphere(InteractionTraceRadius),
-		Params);
-
-	AActor* NewFocus = nullptr;
-	if (bHit)
+	auto IsUsable = [this](AActor* A)
 	{
-		AActor* HitActor = Hit.GetActor();
-		if (HitActor
-			&& HitActor->Implements<UInteractableInterface>()
-			&& IInteractableInterface::Execute_CanInteract(HitActor, this))
-		{
-			NewFocus = HitActor;
-		}
+		return A && A->Implements<UInteractableInterface>() && IInteractableInterface::Execute_CanInteract(A, this);
+	};
+
+	// 1) Once tam nisan cizgisi: kucuk ve sik DSKY tuslarinda komsu tusun odagi calmasini onler.
+	AActor* NewFocus = nullptr;
+	FHitResult Hit;
+	if (World->LineTraceSingleByChannel(Hit, Start, End, InteractionTraceChannel, Params) && IsUsable(Hit.GetActor()))
+	{
+		NewFocus = Hit.GetActor();
+	}
+	// 2) Cizgi bir etkilesimli parcaya degmediyse: kure taramasi (nisan yardimi).
+	else if (World->SweepSingleByChannel(Hit, Start, End, FQuat::Identity, InteractionTraceChannel,
+		FCollisionShape::MakeSphere(InteractionTraceRadius), Params) && IsUsable(Hit.GetActor()))
+	{
+		NewFocus = Hit.GetActor();
 	}
 
 	SetFocusedActor(NewFocus);
@@ -699,6 +815,11 @@ void AAstronautPawn::SetFocusedActor(AActor* NewFocus)
 	}
 
 	FocusedActor = NewFocus;
+	{
+		const ABaseCockpitSwitch* Sw = Cast<ABaseCockpitSwitch>(NewFocus);
+		UE_LOG(LogTemp, Display, TEXT("[A9] Odak: %s [%s]"), NewFocus ? *NewFocus->GetName() : TEXT("-"), Sw ? *Sw->GetSwitchId().ToString() : TEXT(""));
+		GLog->Flush();
+	}
 
 	FText Prompt;
 	if (NewFocus)

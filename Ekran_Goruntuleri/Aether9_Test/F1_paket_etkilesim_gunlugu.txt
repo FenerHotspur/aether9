@@ -1,0 +1,41 @@
+[2026.12.05-21.15.24:358][  0]LogA9Story: Display: [A9] Hikâye: Kapalı -> Kapalı (döngü 0)
+[2026.12.05-21.15.26:448][117]LogTemp: Display: [A9] Test hedefi 0: DSKY_VERB (CockpitDSKYKey_0) yaw 35.2 pitch -43.6
+[2026.12.05-21.15.26:540][123]LogTemp: Display: [A9] Test nisani tamam: CockpitDSKYKey_0 yaw 29.4 pitch -42.3
+[2026.12.05-21.15.49:554][586]LogTemp: Display: [A9] Odak: CockpitDSKYKey_0 [DSKY_VERB]
+[2026.12.05-21.16.00:225][264]LogTemp: Display: [A9] Etkilesim: basildi -> CockpitDSKYKey_0 [DSKY_VERB]
+[2026.12.05-21.16.01:063][317]LogTemp: Display: [A9] Test hedefi 1: DSKY_1 (CockpitDSKYKey_7) yaw 35.4 pitch -43.4
+[2026.12.05-21.16.01:064][317]LogTemp: Display: [A9] Odak: CockpitDSKYKey_7 [DSKY_1]
+[2026.12.05-21.16.01:157][323]LogTemp: Display: [A9] Test nisani tamam: CockpitDSKYKey_7 yaw 34.1 pitch -43.3
+[2026.12.05-21.16.09:336][842]LogTemp: Display: [A9] Etkilesim: basildi -> CockpitDSKYKey_7 [DSKY_1]
+[2026.12.05-21.16.10:158][894]LogTemp: Display: [A9] Test hedefi 2: DSKY_6 (CockpitDSKYKey_12) yaw 37.8 pitch -40.0
+[2026.12.05-21.16.10:158][894]LogTemp: Display: [A9] Odak: CockpitDSKYKey_12 [DSKY_6]
+[2026.12.05-21.16.10:254][900]LogTemp: Display: [A9] Test nisani tamam: CockpitDSKYKey_12 yaw 37.1 pitch -40.4
+[2026.12.05-21.16.17:834][380]LogTemp: Display: [A9] Etkilesim: basildi -> CockpitDSKYKey_12 [DSKY_6]
+[2026.12.05-21.16.18:670][433]LogTemp: Display: [A9] Test hedefi 3: DSKY_NOUN (CockpitDSKYKey_1) yaw 28.0 pitch -44.3
+[2026.12.05-21.16.18:670][433]LogTemp: Display: [A9] Odak: CockpitDSKYKey_1 [DSKY_NOUN]
+[2026.12.05-21.16.18:765][439]LogTemp: Display: [A9] Test nisani tamam: CockpitDSKYKey_1 yaw 30.0 pitch -43.9
+[2026.12.05-21.16.31:457][227]LogTemp: Display: [A9] Etkilesim: basildi -> CockpitDSKYKey_1 [DSKY_NOUN]
+[2026.12.05-21.16.32:295][279]LogTemp: Display: [A9] Test hedefi 4: DSKY_6 (CockpitDSKYKey_12) yaw 38.8 pitch -39.9
+[2026.12.05-21.16.32:295][279]LogTemp: Display: [A9] Odak: CockpitDSKYKey_15 [DSKY_PRO]
+[2026.12.05-21.16.32:311][280]LogTemp: Display: [A9] Odak: CockpitDSKYKey_12 [DSKY_6]
+[2026.12.05-21.16.32:393][285]LogTemp: Display: [A9] Test nisani tamam: CockpitDSKYKey_12 yaw 37.1 pitch -40.4
+[2026.12.05-21.16.40:777][807]LogTemp: Display: [A9] Etkilesim: basildi -> CockpitDSKYKey_12 [DSKY_6]
+[2026.12.05-21.16.41:597][858]LogTemp: Display: [A9] Test hedefi 5: DSKY_8 (CockpitDSKYKey_8) yaw 34.2 pitch -39.5
+[2026.12.05-21.16.41:597][858]LogTemp: Display: [A9] Odak: CockpitDSKYKey_5 [DSKY_7]
+[2026.12.05-21.16.41:612][859]LogTemp: Display: [A9] Odak: CockpitDSKYKey_8 [DSKY_8]
+[2026.12.05-21.16.41:695][864]LogTemp: Display: [A9] Test nisani tamam: CockpitDSKYKey_8 yaw 34.7 pitch -39.6
+[2026.12.05-21.16.50:216][396]LogTemp: Display: [A9] Etkilesim: basildi -> CockpitDSKYKey_8 [DSKY_8]
+[2026.12.05-21.16.51:051][448]LogTemp: Display: [A9] Test hedefi 6: DSKY_ENTR (CockpitDSKYKey_17) yaw 41.2 pitch -38.1
+[2026.12.05-21.16.51:051][448]LogTemp: Display: [A9] Odak: CockpitDSKYKey_17 [DSKY_ENTR]
+[2026.12.05-21.16.51:147][454]LogTemp: Display: [A9] Test nisani tamam: CockpitDSKYKey_17 yaw 40.0 pitch -38.3
+[2026.12.05-21.16.59:211][958]LogTemp: Display: [A9] Etkilesim: basildi -> CockpitDSKYKey_17 [DSKY_ENTR]
+[2026.12.05-21.17.00:044][ 10]LogTemp: Display: [A9] Test hedefi 7: MainBusA (BaseCockpitSwitch_9) yaw -14.6 pitch -43.1
+[2026.12.05-21.17.00:044][ 10]LogTemp: Display: [A9] Odak: BaseCockpitSwitch_17 [CabinO2Recirc]
+[2026.12.05-21.17.00:059][ 11]LogTemp: Display: [A9] Odak: BaseCockpitSwitch_10 [MainBusB]
+[2026.12.05-21.17.00:075][ 12]LogTemp: Display: [A9] Odak: BaseCockpitSwitch_9 [MainBusA]
+[2026.12.05-21.17.00:138][ 16]LogTemp: Display: [A9] Test nisani tamam: BaseCockpitSwitch_9 yaw -4.7 pitch -44.9
+[2026.12.05-21.17.12:981][818]LogTemp: Display: [A9] Etkilesim: basildi -> BaseCockpitSwitch_9 [MainBusA]
+[2026.12.05-21.17.13:813][871]LogTemp: Display: [A9] Test hedefi 8: MainBusA (BaseCockpitSwitch_9) yaw -4.8 pitch -45.6
+[2026.12.05-21.17.13:907][877]LogTemp: Display: [A9] Test nisani tamam: BaseCockpitSwitch_9 yaw -4.7 pitch -45.5
+[2026.12.05-21.17.24:297][542]LogTemp: Display: [A9] Etkilesim: basildi -> BaseCockpitSwitch_9 [MainBusA]
+[2026.12.05-21.17.25:121][593]LogTemp: Display: [A9] Test sirasi bitti
