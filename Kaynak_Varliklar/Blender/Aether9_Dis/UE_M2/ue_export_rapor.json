@@ -1,0 +1,39 @@
+{
+ "once_ucgen": 119961,
+ "oran": 1.0,
+ "mesh": {
+  "SM_A9_LM_Bacak_On": 8814,
+  "SM_A9_LM_Bacak_Sol": 8454,
+  "SM_A9_LM_Bacak_Arka": 8453,
+  "SM_A9_LM_Bacak_Sag": 8455,
+  "SM_A9_LM_Govde": 85785,
+  "SM_A9_LM_Bacak_On_fbx": "SM_A9_LM_Bacak_On.fbx",
+  "SM_A9_LM_Bacak_Sol_fbx": "SM_A9_LM_Bacak_Sol.fbx",
+  "SM_A9_LM_Bacak_Arka_fbx": "SM_A9_LM_Bacak_Arka.fbx",
+  "SM_A9_LM_Bacak_Sag_fbx": "SM_A9_LM_Bacak_Sag.fbx",
+  "SM_A9_LM_Govde_fbx": "SM_A9_LM_Govde.fbx"
+ },
+ "pivot_m": {
+  "SM_A9_LM_Bacak_On": [
+   2.3,
+   0.0,
+   2.95
+  ],
+  "SM_A9_LM_Bacak_Sol": [
+   0.0,
+   2.3,
+   2.95
+  ],
+  "SM_A9_LM_Bacak_Arka": [
+   -2.3,
+   0.0,
+   2.95
+  ],
+  "SM_A9_LM_Bacak_Sag": [
+   0.0,
+   -2.3,
+   2.95
+  ]
+ },
+ "toplam_ucgen": 119961
+}
