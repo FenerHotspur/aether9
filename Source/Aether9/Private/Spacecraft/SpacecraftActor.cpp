@@ -9,6 +9,7 @@
 #include "Cockpit/CockpitLightDriverComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/PrimitiveComponent.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
@@ -190,6 +191,19 @@ void ASpacecraftActor::RegisterCockpitSwitches()
 		if (ABaseCockpitSwitch* Switch = Cast<ABaseCockpitSwitch>(Actor))
 		{
 			RegisterSwitchWithSystems(Switch);
+		}
+
+		// Demo kokpit: araca kaynakli ek temas govdeleri (ör. iniş ayakları, "A9_Temas" etiketli).
+		// Temas olayları gövdenin kendisi gibi işlenir. Etiket yoksa davranış değişmez (L_Test).
+		if (Actor && Actor->ActorHasTag(TEXT("A9_Temas")))
+		{
+			TArray<UPrimitiveComponent*> Prims;
+			Actor->GetComponents<UPrimitiveComponent>(Prims);
+			for (UPrimitiveComponent* Prim : Prims)
+			{
+				Prim->SetNotifyRigidBodyCollision(true);
+				Prim->OnComponentHit.AddUniqueDynamic(this, &ASpacecraftActor::HandleHullHit);
+			}
 		}
 	}
 

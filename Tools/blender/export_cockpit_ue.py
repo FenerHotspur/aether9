@@ -28,11 +28,15 @@ def run(blend, out):
     root = bpy.data.collections["11_Cockpit_Architecture"]
     exp = bpy.data.collections.new("UE_Kokpit"); bpy.context.scene.collection.children.link(exp)
     statics, inter, rep = [], [], {"statik": {}, "etkilesim": 0}
-    for c in list(root.children):
+    # Demo surumu: oyunun canli DSKY ekrani (CockpitDSKYDisplay) bu sabit EL hanelerinin yerine gecer
+    DEMO_HARIC = {"K04_DSKY": ("DSKY_PROG_", "DSKY_VERB_", "DSKY_NOUN_", "DSKY_R1_", "DSKY_R2_", "DSKY_R3_", "_DSKY_ayrac", "DSKY_Etiket_", "DSKY_COMP_ACTY", "_DSKY_COMP_ACTY")}
+    jobs = [(c, None) for c in list(root.children)] + [(root.children.get(k), v) for k, v in DEMO_HARIC.items() if root.children.get(k)]
+    for c, haric in jobs:
         if c.name in ("K00_Kesiciler", "K14_Kameralar"): continue
         bm_all = bmesh.new(); mats = []
         for o in list(c.all_objects):
             if o.type not in ('MESH', 'CURVE', 'FONT') or o.hide_render: continue
+            if haric and (o.name.startswith(haric) or o.name in ids): continue
             if o.name in ids:   # etkilesim parcasi: ayri, pivot orijinde
                 bm, ms = to_mesh_world(o, dg)
                 if bm is None: continue
@@ -52,7 +56,7 @@ def run(blend, out):
             m2 = bpy.data.meshes.new("_t"); bm.to_mesh(m2); bm.free(); bm_all.from_mesh(m2); bpy.data.meshes.remove(m2)
         if not bm_all.faces: bm_all.free(); continue
         bmesh.ops.triangulate(bm_all, faces=bm_all.faces); box_uv(bm_all)
-        nm = "SM_A9_K_" + c.name
+        nm = "SM_A9_K_" + c.name + ("_Demo" if haric else "")
         me = bpy.data.meshes.new(nm); bm_all.to_mesh(me); bm_all.free()
         for mn in mats: me.materials.append(bpy.data.materials.get(mn))
         ob = bpy.data.objects.new(nm, me); exp.objects.link(ob); statics.append(ob)
