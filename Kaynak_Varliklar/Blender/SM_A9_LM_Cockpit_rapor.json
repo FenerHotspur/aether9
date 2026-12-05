@@ -13,11 +13,11 @@
  ],
  "fbx": "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Kaynak_Varliklar\\Blender\\SM_A9_LM_Cockpit.fbx",
  "blend": "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Kaynak_Varliklar\\Blender\\SM_A9_LM_Cockpit.blend",
- "ucgen": 26908,
+ "ucgen": 33904,
  "yuva_ucgen": {
-  "M_A9_PaintedAluminum": 4076,
-  "M_A9_DarkSteel_Bakelite": 12208,
-  "M_A9_Cables_Fabrics": 10624
+  "M_A9_PaintedAluminum": 5404,
+  "M_A9_DarkSteel_Bakelite": 15604,
+  "M_A9_Cables_Fabrics": 12896
  },
  "blender": "5.3.0",
  "olcum_dosyasi": "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/cockpit_real_measurements.json",
@@ -84,7 +84,7 @@
  "gorunurluk": [
   {
    "tur": 1,
-   "ucgen_yaklasik": 26912,
+   "ucgen_yaklasik": 36944,
    "ortulen": 148,
    "hedef": 2755,
    "ortuculer": [
@@ -95,7 +95,7 @@
   },
   {
    "tur": 2,
-   "ucgen_yaklasik": 26912,
+   "ucgen_yaklasik": 36944,
    "ortulen": 128,
    "hedef": 2755,
    "ortuculer": [
@@ -106,7 +106,7 @@
   },
   {
    "tur": 3,
-   "ucgen_yaklasik": 26912,
+   "ucgen_yaklasik": 36944,
    "ortulen": 80,
    "hedef": 2755,
    "ortuculer": [
@@ -117,7 +117,7 @@
   },
   {
    "tur": 4,
-   "ucgen_yaklasik": 26912,
+   "ucgen_yaklasik": 36944,
    "ortulen": 0,
    "hedef": 2755,
    "ortuculer": []

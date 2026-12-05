@@ -1,0 +1,33 @@
+      init: (0, 'Initialized empty Git repository in C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/.git/')
+      temel commit: 0
+      dal: Switched to a new branch 'feat/aether9-complete-loop'
+      HEAD: feat/aether9-complete-loop | e6f02f4 Temel: Aether9 calisan durum (v1 kokpit, 26.9k ucgen)
+OK    Git: izole çalışma dalı feat/aether9-complete-loop
+      19 ses içe aktarıldı (/Game/_Project/Audio/A9), döngü: SW_A9_MasterAlarm, SW_A9_TelsizParazit, SW_A9_InisMotoru, SW_A9_KabinOrtam, SW_A9_ZaryaBip
+OK    Sesler (1957–1969 kaset-fütürizmi katmanı)
+      şalter sesleri: 9 şalter/devre kesici, 19 DSKY tuşu
+OK    Şalter, kapak ve DSKY tuş sesleri
+      Adim15Log:
+      silindi: ['K3D_LM_Kokpit'] ; /Game/Meshes/Cockpit/LM_Blender klasörü temizlendi
+OK    Önceki tahmini kabuk temizliği
+      33904 üçgen | {'M_A9_PaintedAluminum': 5404, 'M_A9_DarkSteel_Bakelite': 15604, 'M_A9_Cables_Fabrics': 12896} | görünürlük son tur: {'tur': 4, 'ucgen_yaklasik': 36944, 'ortulen': 0, 'hedef': 2755, 'ortuculer': []}
+OK    Blender (gerçek ölçüm)
+      M_A9_PaintedAluminum: düz plaka dokusu (metal_plate), Tiling 22, antrasit boya korunur
+OK    Alüminyum dokusu
+      SM_A9_LM_Cockpit: 33904 üçgen (LOD0), yuvalar ['0:M_A9_PaintedAluminum', '1:M_A9_DarkSteel_Bakelite', '2:M_A9_Cables_Fabrics']
+OK    FBX içe aktarma + PBR
+      mesh sınırı [[-71.13, -134.9, -13.0], [158.99, 120.0, 165.51]] / beklenen [[-71.13, -134.9, -13.0], [158.99, 120.0, 165.51]] / en büyük sapma 0.00 cm
+      K3D_LM_Kokpit araç yerelinde konum (0.000, 0.000, 0.000), dönüş <Struct 'Rotator' (0x00000252DDBE7800) {pitch: 0.000000, yaw: 0.000000, roll: -0.000000}>
+OK    Araç köküne birebir yerleştir
+      C: Kokpit_Dolgu 1900.0 lux, pencere 700.0 cd, Ay_Yansima 9000.0 lux
+OK    C aydınlatması
+      seviye kaydı: True
+OK    Kaydet
+BITTI
+
+OK    Kokpit v2: Blender -> FBX -> sahne (adım 15)
+      Kokpit_Yan_Sol: araç yereli (25.0, -78.0, 118.0), 1600 cd, yarıçap 175, yalnız kanal 2 (kabuk), gölgesiz
+      Kokpit_Yan_Sag: araç yereli (25.0, 78.0, 118.0), 1600 cd, yarıçap 175, yalnız kanal 2 (kabuk), gölgesiz
+      Kokpit_Konsol_Sol: araç yereli (30.0, -45.0, 62.0), 520 cd, yarıçap 85, yalnız kanal 2 (kabuk), gölgesiz
+      Kokpit_Konsol_Sag: araç yereli (30.0, 45.0, 62.0), 520 cd, yarıçap 85, yalnız kanal 2 (kabuk), gölgesiz
+OK    Yan dolgu ışıkları (kanal 2: yalnız kabuk -> CRT/panel parlaması yok)
