@@ -1,0 +1,6 @@
+M_A9_Boya: 1 maske düzeltildi
+M_A9_CRT: 2 maske düzeltildi
+M_A9_Uyari: 2 maske düzeltildi
+M_A9_DSKYEkran: 2 maske düzeltildi
+M_A9_Lamba: 2 maske düzeltildi
+BITTI

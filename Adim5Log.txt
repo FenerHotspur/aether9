@@ -1,0 +1,10 @@
+OK    Uyarı camı (kutucuk dizini UV'de)
+OK    M_A9_Uyari: kutucuk başına Custom Primitive Data
+OK    M_A9_Lamba: MASTER ALARM (CPD 0) + acil durum
+      8 uyarı kutucuğu: LOW_FUEL, SINK_RATE, CONTACT, PROG_ALARM, GIMBAL_LOCK, RCS_PRESS_LOW, BATT_LOW, O2_LOW | MASTER ALARM yanıp söner
+OK    Uyarı paneli ve MASTER ALARM -> ACockpitAnnunciatorPanel
+      DSKY açılış izlemesi kapalı (ekranı program ister), matris dolgu ışığı 2 cd
+OK    Diğer
+      seviye kaydı: True
+OK    Kaydet
+BITTI

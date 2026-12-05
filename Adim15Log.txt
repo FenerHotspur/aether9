@@ -1,0 +1,16 @@
+      silindi: ['K3D_LM_Kokpit'] ; /Game/Meshes/Cockpit/LM_Blender klasörü temizlendi
+OK    Önceki tahmini kabuk temizliği
+      26908 üçgen | {'M_A9_PaintedAluminum': 4076, 'M_A9_DarkSteel_Bakelite': 12208, 'M_A9_Cables_Fabrics': 10624} | görünürlük son tur: {'tur': 4, 'ucgen_yaklasik': 26912, 'ortulen': 0, 'hedef': 2755, 'ortuculer': []}
+OK    Blender (gerçek ölçüm)
+      M_A9_PaintedAluminum: düz plaka dokusu (metal_plate), Tiling 22, antrasit boya korunur
+OK    Alüminyum dokusu
+      SM_A9_LM_Cockpit: 26908 üçgen (LOD0), yuvalar ['0:M_A9_PaintedAluminum', '1:M_A9_DarkSteel_Bakelite', '2:M_A9_Cables_Fabrics']
+OK    FBX içe aktarma + PBR
+      mesh sınırı [[-71.13, -134.9, -13.0], [158.99, 120.0, 165.51]] / beklenen [[-71.13, -134.9, -13.0], [158.99, 120.0, 165.51]] / en büyük sapma 0.00 cm
+      K3D_LM_Kokpit araç yerelinde konum (0.000, 0.000, 0.000), dönüş <Struct 'Rotator' (0x0000013AA7A9DFA0) {pitch: 0.000000, yaw: 0.000000, roll: -0.000000}>
+OK    Araç köküne birebir yerleştir
+      C: Kokpit_Dolgu 1900.0 lux, pencere 700.0 cd, Ay_Yansima 9000.0 lux
+OK    C aydınlatması
+      seviye kaydı: True
+OK    Kaydet
+BITTI

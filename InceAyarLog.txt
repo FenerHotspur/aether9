@@ -1,0 +1,4 @@
+OK MI_A9_Duvar
+OK MI_A9_Uyari
+OK MI_A9_Panel
+kafa eğimi -> -24.0

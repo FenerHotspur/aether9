@@ -1,0 +1,12 @@
+OK    Araç Blueprint'ine yer tutucu gövde (1 m küp)
+OK    Seviye: /Game/_Project/Maps/L_Test
+      pozlama hacmi: EV100 9-14
+OK    Zemin, sütunlar, ışık, başlangıç noktası
+OK    Greybox materyalleri
+      kokpit kabuğu, panel, koltuk, 4 ekran/lamba, 3 ışık, 9 şalter
+OK    Araç ve greybox kokpit
+OK    World Settings: GameMode = GM_Aether9
+      save_current_level -> True
+      aktör sayısı: 56
+OK    Kaydet
+BITTI

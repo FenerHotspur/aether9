@@ -1,0 +1,28 @@
+OK    Kalibrasyon testini sil
+      33 mesh içe aktarıldı
+OK    Meshleri içe aktar
+      SM_A9_TavanPaneli LOD sayısı: 3
+      toplam 12416 üçgen (LOD0), Nanite kapalı
+OK    Mesh ayarları (Nanite kapalı, LOD, lightmap UV, çarpışma)
+      9 doku (Normal: TC_Normalmap, ARM: TC_Masks sRGB kapalı, en fazla 2048)
+OK    Dokuları içe aktar
+OK    Materyal M_A9_Boya
+OK    Materyal M_A9_CRT
+OK    Materyal M_A9_Uyari
+OK    Materyal M_A9_Lamba
+OK    Materyal M_A9_FDAI
+OK    Materyal M_A9_KadranYuz
+OK    Materyal M_A9_DSKYEkran
+OK    Materyal örnekleri
+      57 konum kaydedildi
+OK    Konumları kaydet
+      54 eski kokpit aktörü silindi
+OK    Eski kutuları sil
+      kabuk, panel cihazları, pencere çerçevesi ve DSKY yerleştirildi
+OK    Yeni kokpiti yerleştir
+      koruma kapağı: Salter_DescentEngineArm
+      9 şalter yeni gövde/kol ile
+OK    Şalterler
+      seviye kaydı: True
+OK    Kaydet
+BITTI

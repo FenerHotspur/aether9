@@ -1,0 +1,1462 @@
+[
+ {
+  "actor": "Salter_MainBusA",
+  "comp": "HousingMesh",
+  "mesh": "SM_A9_Salter_Govde",
+  "loc": [
+   55.0,
+   -64.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_MainBusA",
+  "comp": "MovingMesh",
+  "mesh": "SM_A9_Salter_Kol",
+  "loc": [
+   55.0,
+   -64.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_MainBusB",
+  "comp": "HousingMesh",
+  "mesh": "SM_A9_Salter_Govde",
+  "loc": [
+   55.0,
+   -48.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_MainBusB",
+  "comp": "MovingMesh",
+  "mesh": "SM_A9_Salter_Kol",
+  "loc": [
+   55.0,
+   -48.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_DescentEngineArm",
+  "comp": "HousingMesh",
+  "mesh": "SM_A9_Salter_Govde",
+  "loc": [
+   55.0,
+   -32.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_DescentEngineArm",
+  "comp": "MovingMesh",
+  "mesh": "SM_A9_Salter_Kol",
+  "loc": [
+   55.0,
+   -32.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_DescentEngineArm",
+  "comp": "GuardMesh",
+  "mesh": "SM_A9_Salter_Kapak",
+  "loc": [
+   57.6,
+   -32.0,
+   6.799999999999997
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_RCSQuad1",
+  "comp": "HousingMesh",
+  "mesh": "SM_A9_Salter_Govde",
+  "loc": [
+   55.0,
+   -16.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_RCSQuad1",
+  "comp": "MovingMesh",
+  "mesh": "SM_A9_Salter_Kol",
+  "loc": [
+   55.0,
+   -16.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_RCSQuad2",
+  "comp": "HousingMesh",
+  "mesh": "SM_A9_Salter_Govde",
+  "loc": [
+   55.0,
+   0.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_RCSQuad2",
+  "comp": "MovingMesh",
+  "mesh": "SM_A9_Salter_Kol",
+  "loc": [
+   55.0,
+   0.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_RCSQuad3",
+  "comp": "HousingMesh",
+  "mesh": "SM_A9_Salter_Govde",
+  "loc": [
+   55.0,
+   16.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_RCSQuad3",
+  "comp": "MovingMesh",
+  "mesh": "SM_A9_Salter_Kol",
+  "loc": [
+   55.0,
+   16.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_RCSQuad4",
+  "comp": "HousingMesh",
+  "mesh": "SM_A9_Salter_Govde",
+  "loc": [
+   55.0,
+   32.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_RCSQuad4",
+  "comp": "MovingMesh",
+  "mesh": "SM_A9_Salter_Kol",
+  "loc": [
+   55.0,
+   32.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_LandingRadar",
+  "comp": "HousingMesh",
+  "mesh": "SM_A9_Salter_Govde",
+  "loc": [
+   55.0,
+   48.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_LandingRadar",
+  "comp": "MovingMesh",
+  "mesh": "SM_A9_Salter_Kol",
+  "loc": [
+   55.0,
+   48.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_CabinO2Recirc",
+  "comp": "HousingMesh",
+  "mesh": "SM_A9_Salter_Govde",
+  "loc": [
+   55.0,
+   64.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "Salter_CabinO2Recirc",
+  "comp": "MovingMesh",
+  "mesh": "SM_A9_Salter_Kol",
+  "loc": [
+   55.0,
+   64.0,
+   8.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Zemin",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Zemin",
+  "loc": [
+   35.0,
+   0.0,
+   -12.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Tavan",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Tavan",
+  "loc": [
+   35.0,
+   0.0,
+   185.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_ArkaDuvar",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_ArkaDuvar",
+  "loc": [
+   -95.0,
+   0.0,
+   85.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_SolDuvar",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_SolDuvar",
+  "loc": [
+   35.0,
+   -115.0,
+   85.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_SagDuvar",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_SagDuvar",
+  "loc": [
+   35.0,
+   115.0,
+   85.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_OnAlt",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_OnAlt",
+  "loc": [
+   165.0,
+   0.0,
+   24.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_OnUst",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_OnUst",
+  "loc": [
+   165.0,
+   0.0,
+   161.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_OnSol",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_OnSol",
+  "loc": [
+   165.0,
+   -82.5,
+   97.5
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_OnSag",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_OnSag",
+  "loc": [
+   165.0,
+   82.5,
+   97.5
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_AnaPanel",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_AnaPanel",
+  "loc": [
+   80.0,
+   0.0,
+   38.0
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_SalterRafi",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_SalterRafi",
+  "loc": [
+   55.0,
+   0.0,
+   4.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_SolKonsol",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_YanKonsol",
+  "loc": [
+   35.0,
+   -95.0,
+   30.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_SagKonsol",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_YanKonsol",
+  "loc": [
+   35.0,
+   95.0,
+   30.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_TavanPaneli",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_TavanPaneli",
+  "loc": [
+   35.0,
+   0.0,
+   172.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_KoltukOturak",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_KoltukOturak",
+  "loc": [
+   -5.0,
+   0.0,
+   -2.0
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_KoltukSirt",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_KoltukSirt",
+  "loc": [
+   -38.0,
+   0.0,
+   45.0
+  ],
+  "rot_pyr": [
+   10.000000000000005,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_PencereCerceve",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_PencereCerceve",
+  "loc": [
+   165.0,
+   0.0,
+   97.5
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_CRT_Sol_Cerceve",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_CRT_Cerceve",
+  "loc": [
+   76.47010849712751,
+   -45.0,
+   43.90544399457663
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_CRT_Sol",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_CRT_Ekran",
+  "loc": [
+   76.853130718687,
+   -45.0,
+   43.58405018973336
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_CRT_Sag_Cerceve",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_CRT_Cerceve",
+  "loc": [
+   76.47010849712751,
+   45.0,
+   43.90544399457663
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_CRT_Sag",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_CRT_Ekran",
+  "loc": [
+   76.853130718687,
+   45.0,
+   43.58405018973336
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_UyariMatrisi_Cerceve",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Uyari_Cerceve",
+  "loc": [
+   88.3660420345202,
+   0.0,
+   58.39361029039836
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_UyariMatrisi",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Uyari_Lens",
+  "loc": [
+   88.3660420345202,
+   0.0,
+   58.39361029039836
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_AnaAlarm_Govde",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Alarm_Govde",
+  "loc": [
+   63.132738083526874,
+   0.0,
+   27.388295357664234
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_AnaAlarm",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Alarm_Lens",
+  "loc": [
+   63.132738083526874,
+   0.0,
+   27.388295357664234
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Kadran_0_Govde",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Kadran_Govde",
+  "loc": [
+   59.21078626569022,
+   -30.0,
+   24.114446632950305
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Kadran_1_Govde",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Kadran_Govde",
+  "loc": [
+   59.21078626569022,
+   30.0,
+   24.114446632950305
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Kadran_2_Govde",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Kadran_Govde",
+  "loc": [
+   59.21078626569022,
+   -48.0,
+   24.114446632950305
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Kadran_3_Govde",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Kadran_Govde",
+  "loc": [
+   59.21078626569022,
+   48.0,
+   24.114446632950305
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Kadran_4_Govde",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Kadran_Govde",
+  "loc": [
+   59.21078626569022,
+   -66.0,
+   24.114446632950305
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Kadran_5_Govde",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Kadran_Govde",
+  "loc": [
+   59.21078626569022,
+   66.0,
+   24.114446632950305
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Kadran_6_Govde",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Kadran_Govde",
+  "loc": [
+   74.6376888981672,
+   -84.0,
+   42.49951326780578
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Kadran_7_Govde",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_Kadran_Govde",
+  "loc": [
+   74.6376888981672,
+   84.0,
+   42.49951326780578
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_DSKY_Govde",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_DSKY_Govde",
+  "loc": [
+   47.0,
+   -95.0,
+   61.3
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_DSKY_Tus",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_DSKY_Tus",
+  "loc": [
+   47.0,
+   -95.0,
+   61.3
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_DSKY_Ekran",
+  "comp": "StaticMeshComponent0",
+  "mesh": "SM_A9_DSKY_Ekran",
+  "loc": [
+   47.0,
+   -95.0,
+   61.3
+  ],
+  "rot_pyr": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_0",
+  "comp": "FaceMesh",
+  "mesh": "SM_A9_Kadran_Yuz",
+  "loc": [
+   59.21078626569022,
+   -30.0,
+   24.114446632950305
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_0",
+  "comp": "IndicatorMesh",
+  "mesh": "SM_A9_Kadran_Ibre",
+  "loc": [
+   58.980972932754526,
+   -30.0,
+   24.307282915856263
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_1",
+  "comp": "FaceMesh",
+  "mesh": "SM_A9_Kadran_Yuz",
+  "loc": [
+   59.21078626569022,
+   30.0,
+   24.114446632950305
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_1",
+  "comp": "IndicatorMesh",
+  "mesh": "SM_A9_Kadran_Ibre",
+  "loc": [
+   58.980972932754526,
+   30.0,
+   24.307282915856263
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_2",
+  "comp": "FaceMesh",
+  "mesh": "SM_A9_Kadran_Yuz",
+  "loc": [
+   59.21078626569022,
+   -48.0,
+   24.114446632950305
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_2",
+  "comp": "IndicatorMesh",
+  "mesh": "SM_A9_Kadran_Ibre",
+  "loc": [
+   58.980972932754526,
+   -48.0,
+   24.307282915856263
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_3",
+  "comp": "FaceMesh",
+  "mesh": "SM_A9_Kadran_Yuz",
+  "loc": [
+   59.21078626569022,
+   48.0,
+   24.114446632950305
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_3",
+  "comp": "IndicatorMesh",
+  "mesh": "SM_A9_Kadran_Ibre",
+  "loc": [
+   58.980972932754526,
+   48.0,
+   24.307282915856263
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_4",
+  "comp": "FaceMesh",
+  "mesh": "SM_A9_Kadran_Yuz",
+  "loc": [
+   59.21078626569022,
+   -66.0,
+   24.114446632950305
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_4",
+  "comp": "IndicatorMesh",
+  "mesh": "SM_A9_Kadran_Ibre",
+  "loc": [
+   58.980972932754526,
+   -66.0,
+   24.307282915856263
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_5",
+  "comp": "FaceMesh",
+  "mesh": "SM_A9_Kadran_Yuz",
+  "loc": [
+   59.21078626569022,
+   66.0,
+   24.114446632950305
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_5",
+  "comp": "IndicatorMesh",
+  "mesh": "SM_A9_Kadran_Ibre",
+  "loc": [
+   58.980972932754526,
+   66.0,
+   24.307282915856263
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_6",
+  "comp": "FaceMesh",
+  "mesh": "SM_A9_Kadran_Yuz",
+  "loc": [
+   74.6376888981672,
+   -84.0,
+   42.49951326780578
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_6",
+  "comp": "IndicatorMesh",
+  "mesh": "SM_A9_Kadran_Ibre",
+  "loc": [
+   74.4078755652315,
+   -84.0,
+   42.69234955071174
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_7",
+  "comp": "FaceMesh",
+  "mesh": "SM_A9_Kadran_Yuz",
+  "loc": [
+   74.6376888981672,
+   84.0,
+   42.49951326780578
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_Gosterge_7",
+  "comp": "IndicatorMesh",
+  "mesh": "SM_A9_Kadran_Ibre",
+  "loc": [
+   74.4078755652315,
+   84.0,
+   42.69234955071174
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_FDAI",
+  "comp": "HousingMesh",
+  "mesh": "SM_A9_FDAI_Cerceve",
+  "loc": [
+   74.6376888981672,
+   0.0,
+   42.49951326780578
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "actor": "K3D_FDAI",
+  "comp": "BallMesh",
+  "mesh": "SM_A9_FDAI_Top",
+  "loc": [
+   78.0848888922026,
+   0.0,
+   39.606969024216355
+  ],
+  "rot_pyr": [
+   -40.00000000000001,
+   0.0,
+   -0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ }
+]

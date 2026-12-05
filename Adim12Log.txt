@@ -1,0 +1,18 @@
+OK    T_A9_Asinma (1024², maske, sRGB kapalı)
+      9 detay mesh, LOD0 26880 üçgen
+OK    Detay meshleri
+      M_A9_Boya: WearAmount, BrushAmount, SmudgeAmount, DustAmount, BareMetal, BareRough, WearTiling
+OK    Boya aşınma katmanı
+      CRT, uyarı matrisi, DSKY, alarm camı: GlassDust 0.35
+OK    Ekran camı toz/leke
+OK    M_A9_Cam
+      aşınma değerleri MI'lara yazıldı; yeni: MI_A9_Kablo, MI_A9_SigortaHalka, MI_A9_SigortaPanel, MI_A9_KadranCam
+OK    Materyal örnekleri
+      39 detay aktörü yerleştirildi (araca bağlı)
+OK    Yerleşim
+      271 kabin bileşeni ışık kanalı 1'e eklendi
+      Kokpit_Dolgu 650 lux sıcak (yalnız kanal 1), pencere yansıması 320 cd, Kokpit_Yansima 260 cm
+OK    C aydınlatması
+      seviye kaydı: True
+OK    Kaydet
+BITTI

@@ -1,0 +1,11 @@
+      T_A9_LM_Firca_BaseColor/Normal/ARM içe aktarıldı (desensiz fırçalanmış alüminyum, 2K)
+OK    Fırçalanmış alüminyum dokuları
+      alüminyum: antrasit, Tiling 22, Normal 1.3, pürüzlülük 0.65–0.85, çip BareRough 0.62 | çelik/bakalit: Tiling 34, RoughBias +0.04 | kumaş Normal 1.2
+OK    Materyaller: desensiz mat alüminyum + pürüzlülük dengesi
+      Kokpit_Yan_Sol: araç yereli (30, -62, 112), 55 cd, yarıçap 130, gölgesiz, speküler 0.25, kanal0=False kanal1=True
+      Kokpit_Yan_Sag: araç yereli (30, 62, 112), 55 cd, yarıçap 130, gölgesiz, speküler 0.25, kanal0=False kanal1=True
+OK    Yan duvar dolgu ışıkları
+      Build Lighting (Production) + yansıma yakalamaları: True (kokpit ışıkları hareketli/dinamik; ışık haritası yalnız statik ışıklarda pişer)
+      seviye kaydı: True
+OK    Işık oluşturma ve kayıt
+BITTI

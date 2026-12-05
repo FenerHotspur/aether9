@@ -1,0 +1,196 @@
+---- 21:15:20  oku
+araç z=50 cm  pitch=0.0 roll=-0.0 yaw=-0.0
+  CockpitGauge_8               VERTICAL_SPEED            -0.00
+  CockpitGauge_9               HORIZONTAL_SPEED           0.00
+  CockpitGauge_10              RADAR_ALTITUDE             0.00
+  CockpitGauge_11              MAIN_FUEL                  0.17
+  CockpitGauge_12              PITCH_DEG                  0.00
+  CockpitGauge_13              ROLL_DEG                  -0.00
+  CockpitGauge_14              ENGINE_THROTTLE            0.00
+  CockpitGauge_15              RCS_FUEL                   0.64
+  DSKY PROG 63 VERB 16 NOUN 60 | R1 +00000 R2 +00000 R3 +00000
+  8-Ball dünya yönelimi pitch=-40.0 roll=0.0 yaw=0.0 (sabit kalmalı)
+---- 21:15:23  gaz 1.0
+Traceback (most recent call last):
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_ucus_testi.py", line 70, in <module>
+    sub = input_sub(pc)
+          ^^^^^^^^^^^^^
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_ucus_testi.py", line 21, in input_sub
+    lib = unreal.SubsystemBlueprintLibrary
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'unreal' has no attribute 'SubsystemBlueprintLibrary'
+
+---- 21:15:29  oku
+araç z=50 cm  pitch=0.0 roll=-0.0 yaw=-0.0
+  CockpitGauge_8               VERTICAL_SPEED             0.00
+  CockpitGauge_9               HORIZONTAL_SPEED           0.00
+  CockpitGauge_10              RADAR_ALTITUDE             0.00
+  CockpitGauge_11              MAIN_FUEL                  0.17
+  CockpitGauge_12              PITCH_DEG                  0.00
+  CockpitGauge_13              ROLL_DEG                  -0.00
+  CockpitGauge_14              ENGINE_THROTTLE            0.00
+  CockpitGauge_15              RCS_FUEL                   0.64
+  DSKY PROG 63 VERB 16 NOUN 60 | R1 +00000 R2 +00000 R3 +00000
+  8-Ball dünya yönelimi pitch=-40.0 roll=0.0 yaw=0.0 (sabit kalmalı)
+---- 21:16:21  gaz 1.0
+Traceback (most recent call last):
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_ucus_testi.py", line 73, in <module>
+    inject(sub, "IA_ThrottleIncrease", unreal.Vector(float(args[1]), 0, 0))
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_ucus_testi.py", line 30, in inject
+    sub.start_continuous_input_injection_for_action(a, vec, [], [])
+TypeError: EnhancedInputLocalPlayerSubsystem: Failed to convert parameter 'raw_value' when calling function 'EnhancedInputSubsystemInterface.StartContinuousInputInjectionForAction' on 'EnhancedInputLocalPlayerSubsystem_0'
+  TypeError: NativizeProperty: Cannot nativize 'Vector' as 'RawValue' (StructProperty)
+    TypeError: NativizeStructInstance: Cannot nativize 'Vector' as 'InputActionValue'
+
+---- 21:16:26  oku
+araç z=50 cm  pitch=0.0 roll=-0.0 yaw=-0.0
+  CockpitGauge_8               VERTICAL_SPEED            -0.00
+  CockpitGauge_9               HORIZONTAL_SPEED           0.00
+  CockpitGauge_10              RADAR_ALTITUDE             0.00
+  CockpitGauge_11              MAIN_FUEL                  0.17
+  CockpitGauge_12              PITCH_DEG                  0.00
+  CockpitGauge_13              ROLL_DEG                  -0.00
+  CockpitGauge_14              ENGINE_THROTTLE            0.00
+  CockpitGauge_15              RCS_FUEL                   0.64
+  DSKY PROG 63 VERB 16 NOUN 60 | R1 +00000 R2 +00000 R3 +00000
+  8-Ball dünya yönelimi pitch=-40.0 roll=0.0 yaw=0.0 (sabit kalmalı)
+---- 21:16:45  gaz 1.0
+Traceback (most recent call last):
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_ucus_testi.py", line 73, in <module>
+    inject(sub, "IA_ThrottleIncrease", unreal.Vector(float(args[1]), 0, 0))
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_ucus_testi.py", line 30, in inject
+    sub.start_continuous_input_injection_for_action(a, vec, [], [])
+TypeError: EnhancedInputLocalPlayerSubsystem: Failed to convert parameter 'raw_value' when calling function 'EnhancedInputSubsystemInterface.StartContinuousInputInjectionForAction' on 'EnhancedInputLocalPlayerSubsystem_0'
+  TypeError: NativizeProperty: Cannot nativize 'Vector' as 'RawValue' (StructProperty)
+    TypeError: NativizeStructInstance: Cannot nativize 'Vector' as 'InputActionValue'
+
+---- 21:16:51  oku
+araç z=50 cm  pitch=0.0 roll=-0.0 yaw=-0.0
+  CockpitGauge_8               VERTICAL_SPEED             0.00
+  CockpitGauge_9               HORIZONTAL_SPEED           0.00
+  CockpitGauge_10              RADAR_ALTITUDE             0.00
+  CockpitGauge_11              MAIN_FUEL                  0.17
+  CockpitGauge_12              PITCH_DEG                  0.00
+  CockpitGauge_13              ROLL_DEG                  -0.00
+  CockpitGauge_14              ENGINE_THROTTLE            0.00
+  CockpitGauge_15              RCS_FUEL                   0.64
+  DSKY PROG 63 VERB 16 NOUN 60 | R1 +00000 R2 +00000 R3 +00000
+  8-Ball dünya yönelimi pitch=-40.0 roll=0.0 yaw=0.0 (sabit kalmalı)
+---- 21:17:11  gaz 1.0
+Traceback (most recent call last):
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_ucus_testi.py", line 33, in inject
+    val = L.make_input_action_value_of_type(vec.x, vec.y, vec.z, vt)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'EnhancedInputLibrary' has no attribute 'make_input_action_value_of_type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_ucus_testi.py", line 79, in <module>
+    inject(sub, "IA_ThrottleIncrease", unreal.Vector(float(args[1]), 0, 0))
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_ucus_testi.py", line 35, in inject
+    val = L.make_input_action_value(vec.x, vec.y, vec.z, unreal.InputActionValue())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'EnhancedInputLibrary' has no attribute 'make_input_action_value'
+
+---- 21:17:17  oku
+araç z=50 cm  pitch=0.0 roll=-0.0 yaw=-0.0
+  CockpitGauge_8               VERTICAL_SPEED            -0.00
+  CockpitGauge_9               HORIZONTAL_SPEED           0.00
+  CockpitGauge_10              RADAR_ALTITUDE             0.00
+  CockpitGauge_11              MAIN_FUEL                  0.17
+  CockpitGauge_12              PITCH_DEG                  0.00
+  CockpitGauge_13              ROLL_DEG                  -0.00
+  CockpitGauge_14              ENGINE_THROTTLE            0.00
+  CockpitGauge_15              RCS_FUEL                   0.64
+  DSKY PROG 63 VERB 16 NOUN 60 | R1 +00000 R2 +00000 R3 +00000
+  8-Ball dünya yönelimi pitch=-40.0 roll=0.0 yaw=0.0 (sabit kalmalı)
+---- 21:17:52  gaz 1.0
+basılı: IA_ThrottleIncrease = (1.00, 0.00, 0.00)
+araç z=50 cm  pitch=0.0 roll=-0.0 yaw=-0.0
+  CockpitGauge_8               VERTICAL_SPEED             0.00
+  CockpitGauge_9               HORIZONTAL_SPEED           0.00
+  CockpitGauge_10              RADAR_ALTITUDE             0.00
+  CockpitGauge_11              MAIN_FUEL                  0.17
+  CockpitGauge_12              PITCH_DEG                  0.00
+  CockpitGauge_13              ROLL_DEG                  -0.00
+  CockpitGauge_14              ENGINE_THROTTLE            0.00
+  CockpitGauge_15              RCS_FUEL                   0.64
+  DSKY PROG 63 VERB 16 NOUN 60 | R1 +00000 R2 +00000 R3 +00000
+  8-Ball dünya yönelimi pitch=-40.0 roll=0.0 yaw=0.0 (sabit kalmalı)
+---- 21:18:00  oku
+araç z=6116 cm  pitch=0.0 roll=-0.0 yaw=-0.0
+  CockpitGauge_8               VERTICAL_SPEED            20.88
+  CockpitGauge_9               HORIZONTAL_SPEED           0.00
+  CockpitGauge_10              RADAR_ALTITUDE            56.17
+  CockpitGauge_11              MAIN_FUEL                  0.16
+  CockpitGauge_12              PITCH_DEG                  0.00
+  CockpitGauge_13              ROLL_DEG                  -0.00
+  CockpitGauge_14              ENGINE_THROTTLE            1.00
+  CockpitGauge_15              RCS_FUEL                   0.64
+  DSKY PROG 63 VERB 16 NOUN 60 | R1 +00000 R2 +00183 R3 +00043
+  8-Ball dünya yönelimi pitch=-40.0 roll=0.0 yaw=0.0 (sabit kalmalı)
+---- 21:18:19  birak
+tüm girdiler bırakıldı
+araç z=120034 cm  pitch=0.0 roll=-0.0 yaw=-0.0
+  CockpitGauge_8               VERTICAL_SPEED            30.00
+  CockpitGauge_9               HORIZONTAL_SPEED           0.00
+  CockpitGauge_10              RADAR_ALTITUDE          1186.32
+  CockpitGauge_11              MAIN_FUEL                  0.13
+  CockpitGauge_12              PITCH_DEG                  0.00
+  CockpitGauge_13              ROLL_DEG                  -0.00
+  CockpitGauge_14              ENGINE_THROTTLE            1.00
+  CockpitGauge_15              RCS_FUEL                   0.64
+  DSKY PROG 63 VERB 16 NOUN 60 | R1 +00000 R2 +00963 R3 +01183
+  8-Ball dünya yönelimi pitch=-40.0 roll=0.0 yaw=0.0 (sabit kalmalı)
+---- 21:18:20  azalt 1.0
+basılı: IA_ThrottleDecrease = (1.00, 0.00, 0.00)
+araç z=131107 cm  pitch=0.0 roll=-0.0 yaw=-0.0
+  CockpitGauge_8               VERTICAL_SPEED            30.00
+  CockpitGauge_9               HORIZONTAL_SPEED           0.00
+  CockpitGauge_10              RADAR_ALTITUDE          1296.38
+  CockpitGauge_11              MAIN_FUEL                  0.12
+  CockpitGauge_12              PITCH_DEG                  0.00
+  CockpitGauge_13              ROLL_DEG                  -0.00
+  CockpitGauge_14              ENGINE_THROTTLE            1.00
+  CockpitGauge_15              RCS_FUEL                   0.64
+  DSKY PROG 63 VERB 16 NOUN 60 | R1 +00000 R2 +01003 R3 +01280
+  8-Ball dünya yönelimi pitch=-40.0 roll=0.0 yaw=0.0 (sabit kalmalı)
+---- 21:18:22  tutum 0.5 0.6
+basılı: IA_Attitude = (0.50, 0.60, 0.00)
+araç z=153950 cm  pitch=0.0 roll=-0.0 yaw=-0.0
+  CockpitGauge_8               VERTICAL_SPEED            30.00
+  CockpitGauge_9               HORIZONTAL_SPEED           0.00
+  CockpitGauge_10              RADAR_ALTITUDE          1524.18
+  CockpitGauge_11              MAIN_FUEL                  0.12
+  CockpitGauge_12              PITCH_DEG                  0.00
+  CockpitGauge_13              ROLL_DEG                  -0.00
+  CockpitGauge_14              ENGINE_THROTTLE            0.26
+  CockpitGauge_15              RCS_FUEL                   0.64
+  DSKY PROG 63 VERB 16 NOUN 60 | R1 +00000 R2 +01054 R3 +01485
+  8-Ball dünya yönelimi pitch=-40.0 roll=0.0 yaw=0.0 (sabit kalmalı)
+---- 21:18:26  birak
+tüm girdiler bırakıldı
+araç z=196911 cm  pitch=-29.9 roll=-29.0 yaw=8.0
+  CockpitGauge_8               VERTICAL_SPEED            30.00
+  CockpitGauge_9               HORIZONTAL_SPEED           0.00
+  CockpitGauge_10              RADAR_ALTITUDE          1954.41
+  CockpitGauge_11              MAIN_FUEL                  0.12
+  CockpitGauge_12              PITCH_DEG                -28.97
+  CockpitGauge_13              ROLL_DEG                 -24.16
+  CockpitGauge_14              ENGINE_THROTTLE            0.00
+  CockpitGauge_15              RCS_FUEL                   0.64
+  DSKY PROG 63 VERB 16 NOUN 60 | R1 +00000 R2 +01000 R3 +01898
+  8-Ball dünya yönelimi pitch=-40.0 roll=-0.0 yaw=0.0 (sabit kalmalı)
+---- 21:18:29  oku
+araç z=217799 cm  pitch=-33.1 roll=-33.0 yaw=10.3
+  CockpitGauge_8               VERTICAL_SPEED            30.00
+  CockpitGauge_9               HORIZONTAL_SPEED           0.00
+  CockpitGauge_10              RADAR_ALTITUDE          2163.95
+  CockpitGauge_11              MAIN_FUEL                  0.12
+  CockpitGauge_12              PITCH_DEG                -33.08
+  CockpitGauge_13              ROLL_DEG                 -27.12
+  CockpitGauge_14              ENGINE_THROTTLE            0.00
+  CockpitGauge_15              RCS_FUEL                   0.64
+  DSKY PROG 63 VERB 16 NOUN 60 | R1 +00000 R2 +00968 R3 +02094
+  8-Ball dünya yönelimi pitch=-40.0 roll=0.0 yaw=-0.0 (sabit kalmalı)

@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_etiket_guc.py", line 26, in <module>
+    lit = X(unreal.MaterialExpressionScalarParameter, -900, 300, parameter_name="Lit", use_custom_primitive_data=True, primitive_data_index=0, default_value=0.0)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_etiket_guc.py", line 21, in <lambda>
+    X = lambda cls, x, y, **kw: (lambda e: ([e.set_editor_property(k, v) for k, v in kw.items()], e)[1])(mel.create_material_expression(m, cls, x, y))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_etiket_guc.py", line 21, in <lambda>
+    X = lambda cls, x, y, **kw: (lambda e: ([e.set_editor_property(k, v) for k, v in kw.items()], e)[1])(mel.create_material_expression(m, cls, x, y))
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_etiket_guc.py", line 21, in <listcomp>
+    X = lambda cls, x, y, **kw: (lambda e: ([e.set_editor_property(k, v) for k, v in kw.items()], e)[1])(mel.create_material_expression(m, cls, x, y))
+                                             ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'set_editor_property'
+

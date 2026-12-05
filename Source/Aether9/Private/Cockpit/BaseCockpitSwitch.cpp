@@ -1,0 +1,445 @@
+// BaseCockpitSwitch.cpp  (v2 — diegetic odak parlaması + koruma kapağı)
+
+#include "Cockpit/BaseCockpitSwitch.h"
+
+#include "Components/SceneComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Curves/CurveFloat.h"
+#include "Kismet/GameplayStatics.h"
+#include "Sound/SoundAttenuation.h"
+#include "Sound/SoundBase.h"
+
+namespace
+{
+	void ConfigureQueryMesh(UStaticMeshComponent* Mesh)
+	{
+		Mesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+		Mesh->SetCollisionResponseToAllChannels(ECR_Ignore);
+		Mesh->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
+		Mesh->SetGenerateOverlapEvents(false);
+	}
+}
+
+ABaseCockpitSwitch::ABaseCockpitSwitch()
+{
+	// Tick yalnızca bir animasyon (hareket, kapak, parlama) sürerken açıktır.
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bStartWithTickEnabled = false;
+
+	SwitchRoot = CreateDefaultSubobject<USceneComponent>(TEXT("SwitchRoot"));
+	SwitchRoot->SetMobility(EComponentMobility::Movable); // Araçla birlikte hareket eder
+	SetRootComponent(SwitchRoot);
+
+	HousingMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("HousingMesh"));
+	HousingMesh->SetupAttachment(SwitchRoot);
+	ConfigureQueryMesh(HousingMesh);
+
+	MovingMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MovingMesh"));
+	MovingMesh->SetupAttachment(SwitchRoot);
+	ConfigureQueryMesh(MovingMesh);
+	MovingMesh->SetCastShadow(false); // Küçük hareketli parçalar: gölge maliyeti görünür katkı vermez
+
+	LabelMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("LabelMesh"));
+	LabelMesh->SetupAttachment(SwitchRoot);
+	ConfigureQueryMesh(LabelMesh);
+	LabelMesh->SetCastShadow(false);
+
+	GuardMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("GuardMesh"));
+	GuardMesh->SetupAttachment(SwitchRoot);
+	ConfigureQueryMesh(GuardMesh);
+	GuardMesh->SetCastShadow(false);
+}
+
+void ABaseCockpitSwitch::BeginPlay()
+{
+	Super::BeginPlay();
+
+	InitialRelativeLocation = MovingMesh->GetRelativeLocation();
+	InitialRelativeQuat = MovingMesh->GetRelativeRotation().Quaternion();
+	GuardInitialQuat = GuardMesh->GetRelativeRotation().Quaternion();
+
+	// Kullanılmayan bileşenleri yok et: araç her kare hareket ettiği için boş bileşenler de
+	// dönüşüm güncellemesi ödüyor. Yüzlerce şalterde bu fark edilir.
+	if (LabelMesh && !LabelMesh->GetStaticMesh())
+	{
+		LabelMesh->DestroyComponent();
+		LabelMesh = nullptr;
+	}
+	if (GuardMesh && (!bHasGuard || !GuardMesh->GetStaticMesh()))
+	{
+		GuardMesh->DestroyComponent();
+		GuardMesh = nullptr;
+		bHasGuard = false;
+	}
+
+	NumPositions = FMath::Max(NumPositions, 2);
+	CurrentPosition = FMath::Clamp(InitialPosition, 0, NumPositions - 1);
+
+	CurrentValue = ValueForPosition(CurrentPosition);
+	AnimStartValue = CurrentValue;
+	AnimTargetValue = CurrentValue;
+	ApplyVisual(CurrentValue);
+
+	// Şalter açık konumda başlıyorsa kapağı da açık başlat.
+	bGuardOpen = bHasGuard && CurrentPosition > 0;
+	GuardAlpha = bGuardOpen ? 1.f : 0.f;
+	ApplyGuardVisual();
+}
+
+void ABaseCockpitSwitch::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+
+	bool bStillActive = false;
+
+	// ---- Ana hareket ----
+	if (bAnimating)
+	{
+		AnimElapsed += DeltaSeconds;
+		const float Alpha = (AnimDuration > KINDA_SMALL_NUMBER)
+			? FMath::Clamp(AnimElapsed / AnimDuration, 0.f, 1.f)
+			: 1.f;
+
+		const float Eased = AnimCurve
+			? AnimCurve->GetFloatValue(Alpha)
+			: FMath::InterpEaseOut(0.f, 1.f, Alpha, 2.f);
+
+		CurrentValue = (Alpha >= 1.f) ? AnimTargetValue : FMath::Lerp(AnimStartValue, AnimTargetValue, Eased);
+		ApplyVisual(CurrentValue);
+
+		bAnimating = Alpha < 1.f;
+		bStillActive |= bAnimating;
+	}
+
+	// ---- Koruma kapağı ----
+	const float GuardTarget = bGuardOpen ? 1.f : 0.f;
+	if (bHasGuard && !FMath::IsNearlyEqual(GuardAlpha, GuardTarget))
+	{
+		GuardAlpha = FMath::FInterpConstantTo(GuardAlpha, GuardTarget, DeltaSeconds, 1.f / FMath::Max(GuardAnimDuration, 0.01f));
+		ApplyGuardVisual();
+		bStillActive |= !FMath::IsNearlyEqual(GuardAlpha, GuardTarget);
+	}
+
+	// ---- Odak parlaması ----
+	const float GlowTarget = bFocused ? 1.f : 0.f;
+	if (!FMath::IsNearlyEqual(GlowAlpha, GlowTarget, 0.005f))
+	{
+		GlowAlpha = FMath::FInterpTo(GlowAlpha, GlowTarget, DeltaSeconds, FocusGlowInterpSpeed);
+		if (FMath::IsNearlyEqual(GlowAlpha, GlowTarget, 0.005f))
+		{
+			GlowAlpha = GlowTarget;
+		}
+		ApplyFocusGlow();
+		bStillActive |= GlowAlpha != GlowTarget;
+	}
+
+	if (!bStillActive)
+	{
+		SetActorTickEnabled(false);
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Genel API
+// ---------------------------------------------------------------------------
+
+void ABaseCockpitSwitch::SetPosition(int32 NewPosition, bool bAnimate, bool bPlaySound)
+{
+	NewPosition = FMath::Clamp(NewPosition, 0, NumPositions - 1);
+	if (NewPosition == CurrentPosition)
+	{
+		return;
+	}
+
+	const bool bMovingUp = NewPosition > CurrentPosition;
+	CurrentPosition = NewPosition;
+
+	AnimStartValue = CurrentValue; // Yarıda kesilen animasyon kaldığı yerden devam eder
+	AnimTargetValue = ValueForPosition(CurrentPosition);
+	AnimElapsed = 0.f;
+
+	if (bAnimate && AnimDuration > KINDA_SMALL_NUMBER)
+	{
+		bAnimating = true;
+		SetActorTickEnabled(true);
+	}
+	else
+	{
+		bAnimating = false;
+		CurrentValue = AnimTargetValue;
+		ApplyVisual(CurrentValue);
+	}
+
+	if (bPlaySound)
+	{
+		USoundBase* Sound = (bMovingUp || !ReleaseSound) ? ActuateSound.Get() : ReleaseSound.Get();
+		PlaySwitchSound(Sound);
+	}
+
+	const float Normalized = GetNormalizedValue();
+	OnSwitchChanged.Broadcast(this, CurrentPosition, Normalized);
+	K2_OnPositionChanged(CurrentPosition, Normalized);
+}
+
+float ABaseCockpitSwitch::GetNormalizedValue() const
+{
+	return (NumPositions > 1)
+		? static_cast<float>(CurrentPosition) / static_cast<float>(NumPositions - 1)
+		: 0.f;
+}
+
+void ABaseCockpitSwitch::SetGuardOpen(bool bOpen, bool bPlaySound)
+{
+	if (!bHasGuard || bGuardOpen == bOpen)
+	{
+		return;
+	}
+
+	bGuardOpen = bOpen;
+	SetActorTickEnabled(true);
+
+	if (bPlaySound)
+	{
+		PlaySwitchSound(bOpen ? GuardOpenSound.Get() : GuardCloseSound.Get());
+	}
+}
+
+// ---------------------------------------------------------------------------
+// IInteractableInterface
+// ---------------------------------------------------------------------------
+
+void ABaseCockpitSwitch::OnFocusBegin_Implementation(APawn* Interactor)
+{
+	bFocused = true;
+	SetActorTickEnabled(true);
+	K2_OnFocusChanged(true);
+}
+
+void ABaseCockpitSwitch::OnFocusEnd_Implementation(APawn* Interactor)
+{
+	bFocused = false;
+	DialAccumulator = 0.f;
+	SetActorTickEnabled(true);
+
+	// Güvenli konumdaki şalterin kapağı kendiliğinden kapanır.
+	if (bHasGuard && bGuardOpen && bAutoCloseGuard && CurrentPosition == 0)
+	{
+		SetGuardOpen(false);
+	}
+
+	K2_OnFocusChanged(false);
+}
+
+void ABaseCockpitSwitch::OnInteractPressed_Implementation(APawn* Interactor)
+{
+	if (bLocked)
+	{
+		PlaySwitchSound(LockedSound);
+		return;
+	}
+
+	// Kapak kapalıysa bu basış yalnızca kapağı kaldırır.
+	if (bHasGuard && !bGuardOpen)
+	{
+		SetGuardOpen(true);
+		return;
+	}
+
+	const int32 LastPosition = NumPositions - 1;
+
+	switch (SwitchType)
+	{
+	case ECockpitSwitchType::ToggleSwitch:
+	case ECockpitSwitchType::PushButton:
+		if (bMomentary)
+		{
+			SetPosition(LastPosition);
+		}
+		else
+		{
+			// Kalıcı (latching): sıradaki konuma geç, sondan başa sar.
+			SetPosition((CurrentPosition + 1) % NumPositions);
+		}
+		break;
+
+	case ECockpitSwitchType::RotaryDial:
+		// Tuşla tek kademe ilerlet; sonda başa döner.
+		SetPosition((CurrentPosition + 1) % NumPositions);
+		break;
+	}
+}
+
+void ABaseCockpitSwitch::OnInteractReleased_Implementation(APawn* Interactor)
+{
+	if (bLocked)
+	{
+		return;
+	}
+
+	if (bMomentary && SwitchType != ECockpitSwitchType::RotaryDial)
+	{
+		SetPosition(0);
+	}
+}
+
+void ABaseCockpitSwitch::OnInteractAxis_Implementation(APawn* Interactor, float AxisValue)
+{
+	if (SwitchType != ECockpitSwitchType::RotaryDial || bLocked)
+	{
+		return;
+	}
+
+	const UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	// Analog girdiyi kademe adımlarına çevir.
+	DialAccumulator += AxisValue * DialStepsPerSecond * World->GetDeltaSeconds();
+
+	while (DialAccumulator >= 1.f)
+	{
+		DialAccumulator -= 1.f;
+		StepDial(+1);
+	}
+	while (DialAccumulator <= -1.f)
+	{
+		DialAccumulator += 1.f;
+		StepDial(-1);
+	}
+}
+
+bool ABaseCockpitSwitch::CanInteract_Implementation(const APawn* Interactor) const
+{
+	// Kilitli kontroller de odaklanabilir (LockedSound geri bildirimi için).
+	return !IsHidden();
+}
+
+FText ABaseCockpitSwitch::GetInteractionPrompt_Implementation() const
+{
+	return DisplayName;
+}
+
+// ---------------------------------------------------------------------------
+// İç yardımcılar
+// ---------------------------------------------------------------------------
+
+float ABaseCockpitSwitch::ValueForPosition(int32 Position) const
+{
+	const float Alpha = (NumPositions > 1)
+		? static_cast<float>(Position) / static_cast<float>(NumPositions - 1)
+		: 0.f;
+	return FMath::Lerp(RestValue, ActuatedValue, Alpha);
+}
+
+void ABaseCockpitSwitch::ApplyVisual(float Value)
+{
+	if (!MovingMesh)
+	{
+		return;
+	}
+
+	const FVector Axis = MotionAxis.GetSafeNormal(UE_SMALL_NUMBER, FVector::UpVector);
+
+	if (SwitchType == ECockpitSwitchType::PushButton)
+	{
+		// Yerel eksen boyunca öteleme (cm). Eksen, parçanın başlangıç yönelimine göre.
+		const FVector Offset = InitialRelativeQuat.RotateVector(Axis) * static_cast<double>(Value);
+		MovingMesh->SetRelativeLocation(InitialRelativeLocation + Offset);
+	}
+	else
+	{
+		// Yerel eksen etrafında dönüş (derece).
+		const FQuat Delta(Axis, FMath::DegreesToRadians(static_cast<double>(Value)));
+		MovingMesh->SetRelativeRotation(InitialRelativeQuat * Delta);
+	}
+}
+
+void ABaseCockpitSwitch::ApplyGuardVisual()
+{
+	if (!bHasGuard || !GuardMesh)
+	{
+		return;
+	}
+
+	// Hafif ease: kapak menteşede hızlanıp yavaşlar.
+	const float Eased = FMath::InterpEaseInOut(0.f, 1.f, GuardAlpha, 2.f);
+	const FVector Axis = GuardAxis.GetSafeNormal(UE_SMALL_NUMBER, FVector::RightVector);
+	const FQuat Delta(Axis, FMath::DegreesToRadians(static_cast<double>(GuardOpenAngle * Eased)));
+	GuardMesh->SetRelativeRotation(GuardInitialQuat * Delta);
+}
+
+void ABaseCockpitSwitch::ApplyFocusGlow()
+{
+	const float Value = GlowAlpha * FocusGlowIntensity;
+
+	auto Apply = [this, Value](UStaticMeshComponent* Mesh)
+	{
+		if (!Mesh || !Mesh->GetStaticMesh())
+		{
+			return;
+		}
+		if (bFocusGlowViaCustomPrimitiveData)
+		{
+			// Materyal örneği yok: çizim birleştirme (instancing) bozulmaz.
+			Mesh->SetCustomPrimitiveDataFloat(FocusGlowDataIndex, Value);
+		}
+		else
+		{
+			Mesh->SetScalarParameterValueOnMaterials(FocusGlowParameter, Value);
+		}
+	};
+
+	Apply(LabelMesh);
+	if (bGlowHousingToo)
+	{
+		Apply(HousingMesh);
+	}
+}
+
+void ABaseCockpitSwitch::SetCollisionActive(bool bActive)
+{
+	const ECollisionEnabled::Type Mode = bActive ? ECollisionEnabled::QueryOnly : ECollisionEnabled::NoCollision;
+	for (UStaticMeshComponent* Mesh : { HousingMesh.Get(), MovingMesh.Get(), LabelMesh.Get(), GuardMesh.Get() })
+	{
+		if (Mesh)
+		{
+			Mesh->SetCollisionEnabled(Mode);
+		}
+	}
+}
+
+void ABaseCockpitSwitch::StepDial(int32 Direction)
+{
+	int32 NewPosition = CurrentPosition + Direction;
+
+	if (bDialWraps)
+	{
+		NewPosition = ((NewPosition % NumPositions) + NumPositions) % NumPositions;
+	}
+	else
+	{
+		NewPosition = FMath::Clamp(NewPosition, 0, NumPositions - 1);
+	}
+
+	SetPosition(NewPosition);
+}
+
+void ABaseCockpitSwitch::PlaySwitchSound(USoundBase* Sound) const
+{
+	if (!Sound)
+	{
+		return;
+	}
+
+	const float Pitch = 1.f + FMath::FRandRange(-PitchVariance, PitchVariance);
+	UGameplayStatics::PlaySoundAtLocation(
+		this,
+		Sound,
+		MovingMesh ? MovingMesh->GetComponentLocation() : GetActorLocation(),
+		1.f,
+		Pitch,
+		0.f,
+		SoundAttenuation);
+}

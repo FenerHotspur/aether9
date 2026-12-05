@@ -1,0 +1,1 @@
+CockpitDSKYDisplay_1 yaw -70.2 pitch -1.5 mesafe 101 cm

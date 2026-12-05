@@ -1,0 +1,54 @@
+basılan: - (19 tuş bulundu)
+DSKY PROG 63 VERB 11 NOUN 66 | R1 +00000 R2 +00000 R3 +00000 | OPR ERR True
+Traceback (most recent call last):
+  File "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Tools/a9_dsky_testi.py", line 25, in <module>
+    out.append("  MPC %-16s %.2f" % (p, unreal.KismetMaterialLibrary.get_scalar_parameter_value(w, mpc, p)))
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'unreal' has no attribute 'KismetMaterialLibrary'
+
+----
+basılan: VERB 1 6 NOUN 6 1 ENTR (19 tuş bulundu)
+DSKY PROG 63 VERB 16 NOUN 61 | R1 +00000 R2 +00000 R3 +00000 | OPR ERR False
+  Bara A enerjili: True
+  ışık Kokpit_Isik_CRT          görünür=True yoğunluk=40.00 etiket=Light.BusA,Light.Essential
+  ışık Kokpit_Isik_Panel        görünür=True yoğunluk=15.00 etiket=Light.Backlight,Light.Essential
+  ışık Kokpit_Isik_Acil         görünür=False yoğunluk=1.41 etiket=Light.Emergency,Light.Essential
+  ışık K3D_Isik_UyariMatrisi    görünür=True yoğunluk=10.00 etiket=Light.BusA,Light.Essential
+  ışık K3D_Isik_AnaAlarm        görünür=False yoğunluk=0.38 etiket=Light.Emergency,Light.Essential
+----
+basılan: - (19 tuş bulundu)
+DSKY PROG 63 VERB 16 NOUN 61 | R1 +00017 R2 +00064 R3 +00316 | OPR ERR False
+  Bara A enerjili: True
+  ışık Kokpit_Isik_CRT          görünür=True yoğunluk=40.00 etiket=Light.BusA,Light.Essential
+  ışık Kokpit_Isik_Panel        görünür=True yoğunluk=15.00 etiket=Light.Backlight,Light.Essential
+  ışık Kokpit_Isik_Acil         görünür=False yoğunluk=1.41 etiket=Light.Emergency,Light.Essential
+  ışık K3D_Isik_UyariMatrisi    görünür=True yoğunluk=10.00 etiket=Light.BusA,Light.Essential
+  ışık K3D_Isik_AnaAlarm        görünür=False yoğunluk=0.38 etiket=Light.Emergency,Light.Essential
+----
+basılan: VERB 3 7 ENTR 6 4 ENTR (19 tuş bulundu)
+DSKY PROG 64 VERB 37 NOUN 61 | R1 +00017 R2 +00064 R3 +00316 | OPR ERR False
+  Bara A enerjili: True
+  ışık Kokpit_Isik_CRT          görünür=True yoğunluk=40.00 etiket=Light.BusA,Light.Essential
+  ışık Kokpit_Isik_Panel        görünür=True yoğunluk=15.00 etiket=Light.Backlight,Light.Essential
+  ışık Kokpit_Isik_Acil         görünür=False yoğunluk=1.41 etiket=Light.Emergency,Light.Essential
+  ışık K3D_Isik_UyariMatrisi    görünür=True yoğunluk=10.00 etiket=Light.BusA,Light.Essential
+  ışık K3D_Isik_AnaAlarm        görünür=False yoğunluk=0.38 etiket=Light.Emergency,Light.Essential
+----
+basılan: - (19 tuş bulundu)
+DSKY PROG  VERB  NOUN  | R1  R2  R3  | OPR ERR False
+  Bara A enerjili: False
+  ışık Kokpit_Isik_CRT          görünür=False yoğunluk=2.39 etiket=Light.BusA,Light.Essential
+  ışık Kokpit_Isik_Panel        görünür=False yoğunluk=15.00 etiket=Light.Backlight,Light.Essential
+  ışık Kokpit_Isik_Acil         görünür=True yoğunluk=30.00 etiket=Light.Emergency,Light.Essential
+  ışık K3D_Isik_UyariMatrisi    görünür=False yoğunluk=0.61 etiket=Light.BusA,Light.Essential
+  ışık K3D_Isik_AnaAlarm        görünür=True yoğunluk=8.00 etiket=Light.Emergency,Light.Essential
+----
+basılan: VERB 1 6 NOUN 6 1 ENTR (19 tuş bulundu)
+DSKY PROG 63 VERB 16 NOUN 61 | R1 +00017 R2 +00064 R3 +00316 | OPR ERR False
+  Bara A enerjili: True
+  ışık Kokpit_Isik_CRT          görünür=True yoğunluk=40.00 etiket=Light.BusA,Light.Essential
+  ışık Kokpit_Isik_Panel        görünür=True yoğunluk=15.00 etiket=Light.Backlight,Light.Essential
+  ışık Kokpit_Isik_Acil         görünür=False yoğunluk=1.25 etiket=Light.Emergency,Light.Essential
+  ışık K3D_Isik_UyariMatrisi    görünür=True yoğunluk=2.00 etiket=Light.BusA,Light.Essential
+  ışık K3D_Isik_AnaAlarm        görünür=False yoğunluk=0.33 etiket=Light.Emergency,Light.Essential
+----

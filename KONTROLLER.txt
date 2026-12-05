@@ -1,0 +1,103 @@
+AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development)
+==============================================================================
+
+BASLATMA
+  Aether9.exe calistir. Arac pistte, P63 hazir.
+  Hemen inis denemek icin: ~ (Esc'in altindaki tus) ile konsolu ac, yaz:
+      a9.Inis            -> 900 m, -20 m/s, P63 baslar (500 m'de P64)
+      a9.Inis 1500 -30   -> 1500 m, -30 m/s
+  Zorluk komut satirindan da secilebilir:  Aether9.exe -A9Zorluk=2
+
+------------------------------------------------------------------------------
+KONTROLLER                       XBOX KUMANDASI         KLAVYE / FARE
+------------------------------------------------------------------------------
+Bakis (bas)                      Sag cubuk              Fare
+Basi ortala                      R3 (sag cubuk bas)     C
+DSKY hizli odak (basili tut)     RB                     Sag tik  veya  F
+Panel modu (basili tut)          LB                     Space
+Panel modu kilitle / ac          Y                      Tab
+Dis kamera degistir              D-pad yukari           V
+Kokpite don                      D-pad asagi            B
+
+UCUS MODU
+  Pitch / Roll                   Sol cubuk              W/S  /  A/D
+  Yaw                            B (sag) / X (sol)      E (sag) / Q (sol)
+  Gaz kolu artir                 RT                     Sol Shift
+  Gaz kolu azalt                 LT                     Sol Ctrl
+  (P66'da RT/LT ve Shift/Ctrl gazi degil HEDEF ALCALMA HIZINI 0.1 m/s adimla degistirir)
+
+PANEL MODU (LB / Space basili ya da Y / Tab ile kilitli)
+  Salter / DSKY tusuna bas       RT                     Sol tik
+  Yakin bakis (zoom)             LT                     Z
+  Dugme cevir                    D-pad sag/sol, sol X   Fare tekerlegi, Sag/Sol ok
+  Not: panel modunda ucus girdileri kilitlidir, gaz kolu oldugu yerde kalir.
+  Inisten DSKY'ye tuslamak icin:  LB + RB (Space + Sag tik) birlikte tut.
+
+RCS: cubuk birakilinca yonelim tutulur (ATT HOLD, 0.3 derece olu bant).
+
+------------------------------------------------------------------------------
+DSKY TEMEL KULLANIM
+------------------------------------------------------------------------------
+  VERB nn NOUN nn ENTR             Komut. Veri girisinde once + ya da -, sonra en cok 5 hane, ENTR.
+  CLR  giris temizle   RSET  alarm / OPR ERR / RESTART sondur   PRO  devam
+  KEY REL  program ekran istiyorsa (KEY REL lambasi) ekrani programa verir;
+           program ekrani tutuyorsa sana birakir.
+
+  V37 ENTR 63 ENTR      Programa gec (63 frenleme, 64 yaklasma, 66 manuel son inis, 68 inis ozeti)
+  V16 N60 ENTR          Yatay hiz x10 | dusey hiz x10 | irtifa
+  V16 N61 ENTR          Ana yakit % | RCS yakit % | kalan yanma suresi (sn)
+  V16 N63 ENTR          Irtifa | dusey hiz x10 | yakit %          (P63 ekrani)
+  V16 N64 ENTR          Temasa sure | dusey hiz x10 | irtifa      (P64 ekrani)
+  V16 N66 ENTR          R1 BILGISAYAR irtifasi | R2 RADAR irtifasi (duzeltilmis) | R3 dH = radar - bilgisayar
+  V16 N68 ENTR          Temas dusey hiz x10 | yatay hiz x10 | kalan yakit %   (P68 ozeti)
+
+  V21 N66 ENTR +nnnnn ENTR   Bilgisayar irtifasini elle yukle (m)
+  V22 N66 ENTR -nnnnn ENTR   Radar ofset duzeltmesi (m)  -> radar kaymasini sifirlar
+  V25 N66 ENTR ...           R1 ve R2'yi sirayla yukle
+  V57 ENTR                   Radar verisinin bilgisayara katilmasini ac / kapat (kapaliyken "LR INH")
+
+  V25 N69 ENTR  R1 ENTR  R2 ENTR  R3 ENTR      Inis parametreleri:
+      R1  P66 hedef alcalma hizi x10   (-00025 = -2.5 m/s, aralik -10.0..0)
+      R2  P64 -> P66 gecis irtifasi m  (+00060 = 60 m)
+      R3  guvenli alcalma siniri x10   (-00050 = -5.0 m/s, SINK RATE lambasi)
+  V21/V22/V23 N69: tek bir kaydi yukle.
+
+DSKY LAMBALARI: COMP ACTY, KEY REL, OPR ERR, PROG, RESTART, ALT (radar verisi yok / reddedildi), LR INH
+
+------------------------------------------------------------------------------
+UYARI PANELI (12 lamba) ve ARIZA MUDAHALESI
+------------------------------------------------------------------------------
+  ENG THRST   Kismi itki kaybi           -> gazi artir; P66 otomatik gaz farki kapatir
+  BUS A       Bara A sigortasi           -> Bara A salterini KAPALI sonra ACIK. Bilgisayar
+                                            yeniden baslar (RESTART, P00): V37 ENTR 64 ENTR ile programi geri gir
+  BUS B       Bara B sigortasi           -> Bara B salterini KAPALI/ACIK (motor ve RCS gider, hizli ol!)
+  LR DATA     Radar verisi reddedildi    -> V16 N66 ile dH'ye bak:
+                 sabit buyuk dH  = radar kaymasi  -> V22 N66 ile -dH gir
+                 kesintili veri  = radar kesintisi -> bekle ya da V57 ile radari kapat, bilgisayara guven
+  PROG ALARM  1202 vb.                   -> RSET (P64'te radar acikken N66/N68 izlemek 1202 riski tasir)
+  SINK RATE   Dusey hiz siniri asildi    -> gazi artir
+  LOW FUEL    Rezerv yakit               -> inisi hizlandir
+  CONTACT     Temas sondasi degdi        -> motor otomatik kesilir
+  MASTER ALARM: MASTER ALARM salteri ile susturulur.
+
+------------------------------------------------------------------------------
+ZORLUK VE TEST KOMUTLARI (~ konsolu)
+------------------------------------------------------------------------------
+  a9.Zorluk 0      Training  - ariza yok, kusursuz seyir
+  a9.Zorluk 1      Standard  - 1 rastgele ariza, kucuk seyir hatasi   (varsayilan)
+  a9.Zorluk 2      Apollo    - 2-3 ariza (bara dahil), buyuk seyir hatasi
+  a9.Inis [m] [m/s]          Araci havaya al, P63 baslat (onceki arizalar temizlenir)
+  a9.Ariza <ad>              radar_kesinti | radar_kayma | radar_gurultu | radar_kayip |
+                             busa | busb | itki | 1202
+  a9.ArizaTemizle            Radar ve itki arizalarini temizle
+  a9.Durum                   Program, irtifalar, uyarilar, ariza plani ve gunlugu ekrana
+
+Kosullu arizalar (Standard / Apollo): sert gaz kullanimi -> kismi itki kaybi;
+P64'te radar acikken yogun izleme -> 1202; 300 m alti -> arazi yansimasi radar kesintisi.
+
+------------------------------------------------------------------------------
+IPUCLARI
+  - Inis profili: P63'te ~-20 m/s, P64'te ~-10 m/s, P66 gecisinde -5 m/s'nin ustune cik.
+  - Temas -5 m/s'den yavas olmali (P68 R1 = temas dusey hizi x10).
+  - Ani gaz degisimi yakiti calkalar ve burnu sallar; yakit azaldikca arac daha sert doner.
+  - Konsol: ~   |   Cikis: Alt+F4

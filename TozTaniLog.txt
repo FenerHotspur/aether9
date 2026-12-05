@@ -1,0 +1,11 @@
+toz yoğunluğu 0.00
+streak_mesh = <Object '/Engine/BasicShapes/Plane.Plane' (0x00000204E6CB1800) Class 'StaticMesh'>
+streak_material = <Object '/Game/_Project/Art/Materials/Ay/M_A9_Toz.M_A9_Toz' (0x00000204F557D200) Class 'Material'>
+max_particles = 1400
+spawn_rate = 1300.0
+ISM sayısı 1
+araç <Struct 'Vector' (0x000002051B08B990) {x: -99.585834, y: 114.973157, z: 4931.044720}>
+ISM RegolithDustInstances mesh=<Object '/Engine/BasicShapes/Plane.Plane' (0x00000204E6CB1800) Class 'StaticMesh'> mat=<Object '/Game/_Project/Art/Materials/Ay/M_A9_Toz.M_A9_Toz' (0x00000204F557D200) Class 'Material'> vis=True hidden=False abs=True
+  örnek 1400, canlı 1
+   <Struct 'Vector' (0x00000204F1ECE2D0) {x: 10916.731457, y: -4966.711246, z: -23.783108}> ölçek <Struct 'Vector' (0x00000204F1ECE2F0) {x: 1.929714, y: 0.537753, z: 1.000000}>
+kamera <Struct 'Vector' (0x000002051B08BA80) {x: -89.100386, y: 114.994908, z: 5010.679572}>

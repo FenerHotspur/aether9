@@ -1,0 +1,4 @@
+M_A9_TozPerde hazır
+toz bileşeni: SheetMaterial bağlandı, MaxParticles 2000
+seviye kaydı: True
+BITTI

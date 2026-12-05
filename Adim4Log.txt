@@ -1,0 +1,13 @@
+      33 mesh yeniden içe aktarıldı (köşe renginde pişirilmiş AO)
+OK    AO'lu meshler
+OK    Materyallere pişirilmiş AO (VertexAO, AOMin)
+OK    Ana alarm: kapalıyken koyu cam
+      19 DSKY tuşu (16 bilgisayara bağlı; +, -, KEY REL mekanik)
+OK    DSKY tuşları -> ACockpitDSKYKey
+      Pozlama: EV100 8..13, telafi -0.3, bloom 0.45, vinyet 0.45
+OK    Pozlama
+      dinlenme -14°, pitch -60..+35°, yaw ±110°
+OK    Kafa sınırları (BP_AstronautPawn)
+      seviye kaydı: True
+OK    Kaydet
+BITTI

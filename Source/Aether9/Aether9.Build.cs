@@ -1,0 +1,44 @@
+// Aether9.Build.cs
+// Proje sihirbazının ürettiği dosyanın yerine geçer (modül adı: Aether9).
+//
+// Derleme hızı (Ryzen 5 2500U, 4 çekirdek / 8 iş parçacığı, 16 GB):
+//   - Paylaşımlı PCH: motorun hazır önderlenmiş başlıkları kullanılır; modül kendi PCH'sini
+//     derlemez (kendi PCH'miz her başlık değişiminde ~50 dosyanın tamamını yeniden derletirdi).
+//   - Unity build açık: ~50 .cpp birkaç büyük birimde derlenir; tam derleme belirgin kısalır.
+//   - IWYU: her dosya yalnızca gerekeni içerir; artımlı derlemede daha az dosya etkilenir.
+// Makine genelindeki ayarlar (aynı anda kaç derleme işi, adaptif unity) BuildConfiguration.xml
+// dosyasındadır; PART6_KURULUM.md bölüm 8.7'ye bak.
+
+using UnrealBuildTool;
+
+public class Aether9 : ModuleRules
+{
+	public Aether9(ReadOnlyTargetRules Target) : base(Target)
+	{
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+		IWYUSupport = IWYUSupport.Full;
+
+		// Tam derlemede en hızlısı. Bir "başlık eksik" hatasını ayıklarken geçici olarak
+		// false yap: unity build eksik #include'ları gizleyebilir.
+		bUseUnity = true;
+
+		PublicDependencyModuleNames.AddRange(new string[]
+		{
+			"Core",
+			"CoreUObject",
+			"Engine",
+			"InputCore",
+			"EnhancedInput",
+			// Part 2: fizik iş parçacığı (async physics tick) erişimi
+			"PhysicsCore",
+			"Chaos",
+			// Part 4: kokpit ekranları (widget -> render target)
+			"UMG",
+			"Slate",
+			"SlateCore",
+			"RenderCore",
+			// a9.Bench: GPU zamanı ve video belleği istatistikleri
+			"RHI"
+		});
+	}
+}

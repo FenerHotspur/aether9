@@ -1,0 +1,12 @@
+OK  Panel    BaseColor     2543 KB  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_diff_2k.jpg
+OK  Panel    Normal       11763 KB  https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/metal_plate_02/metal_plate_02_nor_dx_2k.png
+OK  Panel    ARM          20908 KB  https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/metal_plate_02/metal_plate_02_arm_2k.png
+OK  Konsol   BaseColor      768 KB  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_diff_2k.jpg
+OK  Konsol   Normal       11339 KB  https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_nor_dx_2k.png
+OK  Konsol   ARM           4876 KB  https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_arm_2k.png
+OK  Duvar    BaseColor     2608 KB  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate/metal_plate_diff_2k.jpg
+OK  Duvar    Normal       20009 KB  https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/metal_plate/metal_plate_nor_dx_2k.png
+OK  Duvar    ARM          22275 KB  https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/metal_plate/metal_plate_arm_2k.png
+ithal: ['/Game/Meshes/Cockpit/_Test/SM_A9_Kalibrasyon/Textures/SM_A9_Kalibrasyon_texture_0.SM_A9_Kalibrasyon_texture_0', '/Game/Meshes/Cockpit/_Test/SM_A9_Kalibrasyon/Materials/SM_A9_Kalibrasyon_material_0.SM_A9_Kalibrasyon_material_0', '/Game/Meshes/Cockpit/_Test/SM_A9_Kalibrasyon/StaticMeshes/SM_A9_Kalibrasyon.SM_A9_Kalibrasyon']
+KALIBRE min=(0.00, -10.00, 0.00) max=(20.00, 0.00, 30.00)
+BITTI

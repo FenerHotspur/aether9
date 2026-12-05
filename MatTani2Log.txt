@@ -1,0 +1,34 @@
+== <MaterialProperty.MP_BASE_COLOR: 5>
+Add cb=1.0  [MaterialExpressionAdd_1]
+  <A>
+    Constant3Vector  [MaterialExpressionConstant3Vector_1]
+  <B>
+    Multiply cb=0.03500000014901161  [MaterialExpressionMultiply_7]
+      <A>
+        Multiply cb=1.0  [MaterialExpressionMultiply_5]
+          <A>
+            Saturate  [MaterialExpressionSaturate_0]
+              <None>
+                Add cb=1.0  [MaterialExpressionAdd_0]
+          <B>
+            ScalarParameter GlassDust  [MaterialExpressionScalarParameter_8]
+      <B>
+        -
+== <MaterialProperty.MP_ROUGHNESS: 8>
+LinearInterpolate  [MaterialExpressionLinearInterpolate_3]
+  <A>
+    ScalarParameter GlassRoughness  [MaterialExpressionScalarParameter_6]
+  <B>
+    Constant  [MaterialExpressionConstant_0]
+  <Alpha>
+    Multiply cb=1.0  [MaterialExpressionMultiply_5]
+      <A>
+        Saturate  [MaterialExpressionSaturate_0]
+          <None>
+            Add cb=1.0  [MaterialExpressionAdd_0]
+              <A>
+                Multiply cb=0.44999998807907104  [MaterialExpressionMultiply_3]
+              <B>
+                Multiply cb=0.8999999761581421  [MaterialExpressionMultiply_4]
+      <B>
+        ScalarParameter GlassDust  [MaterialExpressionScalarParameter_8]

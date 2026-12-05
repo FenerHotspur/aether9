@@ -1,0 +1,62 @@
+KURULUM: araç +700 m'ye ışınlandı, VS -20 m/s, P63. Yakıt 1400 kg (316 sn), LOW FUEL eşiği 286 sn'ye çekildi. 19 DSKY şalteri.
+[  0.0] OLAY  alt  697.3 m  VS -20.05  gaz 0.30 | PROG 63 V N R1  R2  R3  | uyarılar: - | MASTER ALARM sönük | motor kesik False | yerde False | otomatik gaz False
+[  1.0]       alt  677.4 m  VS -19.92  gaz 0.30  PROG 63 V N R1  R2  R3 
+[  3.0]       alt  637.9 m  VS -19.48  gaz 0.23  PROG 63 V25 N69 R1 - R2 +00150 R3 -00050
+[  5.0]       alt  598.9 m  VS -19.65  gaz 0.19  PROG 63 V25 N69 R1 -00010 R2 +00150 R3 -0
+[  5.6] V25 N69 girişi bitti -> PROG 63 V25 N69 R1 -00025 R2 +00060 R3 -00050
+[  7.0]       alt  559.0 m  VS -20.03  gaz 0.19  PROG 63 V25 N69 R1 -00025 R2 +00060 R3 -00050
+[  9.0]       alt  518.7 m  VS -20.21  gaz 0.22  PROG 63 V25 N69 R1 -00025 R2 +00060 R3 -00050
+[ 10.0] OLAY  alt  499.9 m  VS -20.20  gaz 0.72 | PROG 64 V25 N69 R1 -00025 R2 +00060 R3 -00050  [KEY REL] | uyarılar: SINK_RATE | MASTER ALARM YANIK | motor kesik False | yerde False | otomatik gaz False
+>> EKRAN GÖRÜNTÜSÜ: P64_sink_keyrel
+[ 11.0]       alt  486.2 m  VS -18.51  gaz 0.97  PROG 64 V25 N69 R1 -00025 R2 +00060 R3 -00050  [KEY REL]
+[ 12.5] KEY REL'e basıldı
+[ 12.5] OLAY  alt  463.2 m  VS -13.01  gaz 0.97 | PROG 64 V06 N64 R1 +00035 R2 -00131 R3 +00463 | uyarılar: SINK_RATE | MASTER ALARM YANIK | motor kesik False | yerde False | otomatik gaz False
+[ 13.0]       alt  456.5 m  VS -11.12  gaz 0.85  PROG 64 V06 N64 R1 +00035 R2 -00131 R3 +00463
+[ 15.0]       alt  438.6 m  VS  -7.65  gaz 0.27  PROG 64 V06 N64 R1 +00055 R2 -00080 R3 +00443
+[ 17.1]       alt  422.4 m  VS  -9.56  gaz 0.00  PROG 64 V06 N64 R1 +00050 R2 -00086 R3 +00428
+[ 19.1]       alt  399.9 m  VS -12.68  gaz 0.05  PROG 64 V06 N64 R1 +00034 R2 -00119 R3 +00407
+[ 21.1]       alt  373.4 m  VS -13.40  gaz 0.24  PROG 64 V06 N64 R1 +00028 R2 -00134 R3 +00381
+[ 23.1]       alt  347.2 m  VS -12.66  gaz 0.33  PROG 64 V06 N64 R1 +00027 R2 -00130 R3 +00355
+[ 24.9] OLAY  alt  324.4 m  VS -11.75  gaz 0.29 | PROG 64 V06 N64 R1 +00028 R2 -00119 R3 +00330 | uyarılar: LOW_FUEL,SINK_RATE | MASTER ALARM YANIK | motor kesik False | yerde False | otomatik gaz False
+[ 25.1]       alt  322.8 m  VS -11.70  gaz 0.29  PROG 64 V06 N64 R1 +00028 R2 -00119 R3 +00330
+[ 27.1]       alt  299.8 m  VS -11.41  gaz 0.21  PROG 64 V06 N64 R1 +00027 R2 -00114 R3 +00307
+[ 29.1]       alt  276.5 m  VS -11.73  gaz 0.17  PROG 64 V06 N64 R1 +00024 R2 -00116 R3 +00284
+[ 31.1]       alt  252.5 m  VS -12.13  gaz 0.19  PROG 64 V06 N64 R1 +00022 R2 -00120 R3 +00260
+[ 33.1]       alt  228.1 m  VS -12.24  gaz 0.22  PROG 64 V06 N64 R1 +00019 R2 -00122 R3 +00236
+[ 35.1]       alt  203.7 m  VS -12.10  gaz 0.24  PROG 64 V06 N64 R1 +00017 R2 -00122 R3 +00211
+[ 37.1]       alt  179.4 m  VS -11.94  gaz 0.23  PROG 64 V06 N64 R1 +00016 R2 -00120 R3 +00187
+[ 39.1]       alt  155.4 m  VS -11.90  gaz 0.21  PROG 64 V06 N64 R1 +00014 R2 -00119 R3 +00163
+[ 41.1]       alt  132.0 m  VS -10.55  gaz 0.77  PROG 64 V06 N64 R1 +00012 R2 -00119 R3 +00140
+[ 43.1]       alt  116.7 m  VS  -4.90  gaz 0.69  PROG 64 V06 N64 R1 +00018 R2 -00066 R3 +00120
+[ 43.3] OLAY  alt  115.8 m  VS  -4.48  gaz 0.65 | PROG 64 V06 N64 R1 +00018 R2 -00066 R3 +00120 | uyarılar: LOW_FUEL | MASTER ALARM YANIK | motor kesik False | yerde False | otomatik gaz False
+[ 45.2]       alt  110.2 m  VS  -2.25  gaz 0.25  PROG 64 V06 N64 R1 +00042 R2 -00026 R3 +00112
+[ 47.2]       alt  104.9 m  VS  -3.79  gaz 0.00  PROG 64 V06 N64 R1 +00039 R2 -00028 R3 +00107
+[ 47.9] OLAY  alt  101.6 m  VS  -5.01  gaz 0.03 | PROG 64 V06 N64 R1 +00024 R2 -00043 R3 +00104 | uyarılar: LOW_FUEL,SINK_RATE | MASTER ALARM YANIK | motor kesik False | yerde False | otomatik gaz False
+[ 49.2]       alt   94.7 m  VS  -6.02  gaz 0.10  PROG 64 V06 N64 R1 +00018 R2 -00055 R3 +00099
+[ 51.2]       alt   81.9 m  VS  -6.52  gaz 0.23  PROG 64 V06 N64 R1 +00013 R2 -00065 R3 +00086
+[ 53.2]       alt   69.3 m  VS  -5.94  gaz 0.29  PROG 64 V06 N64 R1 +00012 R2 -00062 R3 +00074
+[ 54.8] OLAY  alt   59.9 m  VS  -5.35  gaz 0.27 | PROG 66 V06 N60 R1 +00000 R2 -00053 R3 +00060 | uyarılar: LOW_FUEL,SINK_RATE | MASTER ALARM YANIK | motor kesik False | yerde False | otomatik gaz True
+[ 55.2]       alt   58.1 m  VS  -4.81  gaz 0.61  PROG 66 V06 N60 R1 +00000 R2 -00053 R3 +00060
+[ 55.4] OLAY  alt   57.2 m  VS  -4.47  gaz 0.59 | PROG 66 V06 N60 R1 +00000 R2 -00053 R3 +00060 | uyarılar: LOW_FUEL | MASTER ALARM YANIK | motor kesik False | yerde False | otomatik gaz True
+[ 57.2]       alt   51.5 m  VS  -2.17  gaz 0.35  PROG 66 V06 N60 R1 +00000 R2 -00025 R3 +00052
+[ 59.2]       alt   48.0 m  VS  -1.53  gaz 0.21  PROG 66 V06 N60 R1 +00000 R2 -00016 R3 +00049
+[ 61.2]       alt   44.8 m  VS  -1.77  gaz 0.17  PROG 66 V06 N60 R1 +00000 R2 -00017 R3 +00045
+[ 63.2]       alt   40.8 m  VS  -2.17  gaz 0.18  PROG 66 V06 N60 R1 +00000 R2 -00021 R3 +00042
+[ 65.2]       alt   36.1 m  VS  -2.43  gaz 0.19  PROG 66 V06 N60 R1 +00000 R2 -00024 R3 +00037
+[ 67.3]       alt   31.1 m  VS  -2.54  gaz 0.21  PROG 66 V06 N60 R1 +00000 R2 -00025 R3 +00032
+>> EKRAN GÖRÜNTÜSÜ: P66_son_inis
+[ 69.3]       alt   26.9 m  VS  -2.55  gaz 0.21  PROG 66 V06 N60 R1 +00000 R2 -00026 R3 +00028
+[ 71.3]       alt   21.9 m  VS  -2.53  gaz 0.21  PROG 66 V06 N60 R1 +00000 R2 -00025 R3 +00023
+[ 73.3]       alt   16.8 m  VS  -2.51  gaz 0.21  PROG 66 V06 N60 R1 +00000 R2 -00025 R3 +00018
+[ 75.3]       alt   11.8 m  VS  -2.50  gaz 0.21  PROG 66 V06 N60 R1 +00000 R2 -00025 R3 +00013
+[ 77.3]       alt    6.8 m  VS  -2.50  gaz 0.21  PROG 66 V06 N60 R1 +00000 R2 -00025 R3 +00008
+[ 79.3]       alt    1.8 m  VS  -2.50  gaz 0.21  PROG 66 V06 N60 R1 +00000 R2 -00025 R3 +00003
+[ 79.3] OLAY  alt    1.7 m  VS  -2.50  gaz 0.21 | PROG 66 V06 N60 R1 +00000 R2 -00025 R3 +00003 | uyarılar: CONTACT,LOW_FUEL | MASTER ALARM YANIK | motor kesik True | yerde False | otomatik gaz False
+[ 80.5] OLAY  alt    0.0 m  VS   1.30  gaz 0.00 | PROG 68 V06 N68 R1 -00041 R2 +00000 R3 +00012 | uyarılar: CONTACT,LOW_FUEL | MASTER ALARM YANIK | motor kesik True | yerde True | otomatik gaz False
+[ 80.5] İNİŞ: en yüksek alçalma hızı -20.24 m/s
+[ 81.3]       alt    0.0 m  VS  -0.06  gaz 0.00  PROG 68 V06 N68 R1 -00041 R2 +00000 R3 +00012
+[ 83.3]       alt    0.0 m  VS   0.00  gaz 0.00  PROG 68 V06 N68 R1 -00041 R2 +00000 R3 +00012
+>> EKRAN GÖRÜNTÜSÜ: P68_ozet
+[ 85.3]       alt    0.0 m  VS   0.00  gaz 0.00  PROG 68 V06 N68 R1 -00041 R2 +00000 R3 +00012
+[ 85.5] SON: PROG 68 V06 N68 R1 -00041 R2 +00000 R3 +00012 | motor kesik True | gaz 0.00 | uyarılar CONTACT,LOW_FUEL
+BITTI

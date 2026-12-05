@@ -1,0 +1,5 @@
+GokIsigi: şiddet 2.5, yeniden yakalandı
+Pozlama: pozlama 10.5..11.3 EV
+Ay_Yansima 9000 lux
+seviye kaydı: True
+BITTI

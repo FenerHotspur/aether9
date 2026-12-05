@@ -1,0 +1,145 @@
+LogInit: Display: Running engine for game: Aether9
+LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+LogTrace: Display: Control listening on port 1985
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-58902052"
+LogCsvProfiler: Display: Metadata set : engineversion="5.8.4-58902052+++UE5+Release-5.8"
+LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.4"
+LogCsvProfiler: Display: Metadata set : os="Windows 11 (26H2) [10.0.26300.10075] "
+LogCsvProfiler: Display: Metadata set : cpu="AuthenticAMD|AMD Ryzen 5 2500U with Radeon Vega Mobile Gfx"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+LogCsvProfiler: Display: Metadata set : compacttset="0"
+LogCsvProfiler: Display: Metadata set : commandline="" C:\Users\Fener\Documents\Projelerim\Oyunlarim\Aether9\Aether9.uproject -run=pythonscript -script=C:\Users\Fener\Documents\Projelerim\Oyunlarim\Aether9\Tools\kurulum_varliklari.py -unattended -nosplash -nullrhi -stdout""
+LogCsvProfiler: Display: Metadata set : loginid="4680895a4f932b9383428a8a5bb92269"
+LogCsvProfiler: Display: Metadata set : llm="0"
+LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogConfig: Display: Loading Android ini files took 0.10 seconds
+LogConfig: Display: Loading IOS ini files took 0.10 seconds
+LogConfig: Display: Loading Mac ini files took 0.10 seconds
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Aether9.uproject" -log="C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+LogConfig: Display: Loading Linux ini files took 0.18 seconds
+LogConfig: Display: Loading VulkanPC ini files took 0.10 seconds
+LogConfig: Display: Loading Unix ini files took 0.14 seconds
+LogConfig: Display: Loading TVOS ini files took 0.14 seconds
+LogConfig: Display: Loading Windows ini files took 0.12 seconds
+LogConfig: Display: Loading VisionOS ini files took 0.12 seconds
+Log file: C:\Users\Fener\Documents\Projelerim\Oyunlarim\Aether9\Saved\Logs\AutoSDKInfo.txt
+LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=258MiB, MaxMemoryAvailable=22940MiB
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+##PlatformValidate: Win64 VALID 10.0.22621.0
+##PlatformValidate: Mac INVALID 26.1.1
+##PlatformValidate: IOS INVALID 26.1.1
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 INVALID <UNKNOWN>
+##PlatformValidate: TVOS INVALID 26.1.1
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
+Trace written to file C:\Users\Fener\AppData\Local\UnrealBuildTool\Trace.uba with size 339b
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+[2026.12.04-16.44.32:858][  0]LogHAL: Display: Platform has ~ 15 GB [16001875968 / 17179869184 / 15], which maps to Larger [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.12.04-16.44.32:886][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.12.04-16.44.32:889][  0]LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.04-16.44.33:684][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.04-16.44.34:056][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+[2026.12.04-16.44.34:056][  0]LogCsvProfiler: Display: Metadata set : rhiname="Null"
+[2026.12.04-16.44.34:056][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.12.04-16.44.34:056][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.12.04-16.44.34:056][  0]LogCsvProfiler: Display: Metadata set : gpu=""
+[2026.12.04-16.44.34:056][  0]LogCsvProfiler: Display: Metadata set : gpudriver=""
+[2026.12.04-16.44.34:075][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+[2026.12.04-16.44.34:075][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.12.04-16.44.34:075][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.12.04-16.44.34:075][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.12.04-16.44.34:075][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.12.04-16.44.34:075][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+[2026.12.04-16.44.34:075][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+[2026.12.04-16.44.34:077][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.12.04-16.44.34:077][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.12.04-16.44.34:182][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+[2026.12.04-16.44.34:256][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+[2026.12.04-16.44.34:338][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+[2026.12.04-16.44.34:420][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+[2026.12.04-16.44.34:425][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+[2026.12.04-16.44.34:513][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.12.04-16.44.34:513][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.12.04-16.44.34:513][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.12.04-16.44.34:513][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.12.04-16.44.34:513][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.12.04-16.44.34:523][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.12.04-16.44.35:104][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1666 MiB)
+[2026.12.04-16.44.35:106][  0]LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+[2026.12.04-16.44.35:925][  0]LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/Fener/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+[2026.12.04-16.44.35:927][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Fener/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.12.04-16.44.35:928][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Fener/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.12.04-16.44.35:928][  0]LogZenServiceInstance: Display: Installed service at 'C:/Users/Fener/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+[2026.12.04-16.44.35:930][  0]LogZenServiceInstance: Display: Launching executable 'C:/Users/Fener/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe', working dir 'C:/Users/Fener/AppData/Local/UnrealEngine/Common/Zen/Install', data dir 'C:/Users/Fener/AppData/Local/UnrealEngine/Common/Zen/Data', args '--port 8558 --data-dir C:\Users\Fener\AppData\Local\UnrealEngine\Common\Zen\Data --http asio --gc-cache-duration-seconds 1209600 --gc-interval-seconds 21600 --gc-low-diskspace-threshold 2147483648 --cache-bucket-limit-overwrites --quiet --restrict-content-types --allow-external-oidctoken-exe=false --plugins-config "C:/Users/Fener/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugins_v1.json" --security-config-path "C:/Users/Fener/AppData/Local/UnrealEngine/Common/Zen/Install/security-config.json" --owner-pid 17616  --child-id Zen_17616_Startup'
+[2026.12.04-16.44.38:190][  0]LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+[2026.12.04-16.44.38:195][  0]LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
+[2026.12.04-16.44.38:220][  0]LogDerivedDataCache: Display: C:/Users/Fener/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.11ms. RandomReadSpeed=453.24MBs, RandomWriteSpeed=45.13MBs. Assigned SpeedClass 'Local'
+[2026.12.04-16.44.38:234][  0]LogUbaHorde: Display: UBA/Horde Configuration [Uba.Provider.Horde]: Not Enabled
+[2026.12.04-16.44.38:234][  0]LogShaderCompilers: Display: No distributed shader compiler controller found
+[2026.12.04-16.44.38:234][  0]LogShaderCompilers: Display: Using 5 local workers for shader compilation
+[2026.12.04-16.44.38:257][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../../Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.12.04-16.44.38:258][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.12.04-16.44.39:876][  0]LogEditorDomain: Display: EditorDomain is Disabled
+[2026.12.04-16.44.40:461][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.12.04-16.44.40:461][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.12.04-16.44.40:464][  0]LogDeviceProfileManager: Display: Deviceprofile XSX not found.
+[2026.12.04-16.44.40:569][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.12.04-16.44.40:575][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.04-16.44.40:617][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.12.04-16.44.40:617][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+[2026.12.04-16.44.40:617][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+[2026.12.04-16.44.40:668][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.12.04-16.44.40:668][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.12.04-16.44.40:668][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.12.04-16.44.40:668][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.12.04-16.44.40:951][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../../Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+[2026.12.04-16.44.40:952][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.12.04-16.44.40:952][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.12.04-16.44.40:952][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.12.04-16.44.41:138][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.12.04-16.44.41:141][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 4.030 ms
+[2026.12.04-16.44.41:647][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.12.04-16.44.41:652][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.12.04-16.44.42:695][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.04-16.44.42:695][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.04-16.44.43:834][  0]LogAssetRegistry: Display: No AssetDiscovery cache present at ../../../../../../Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Intermediate/CachedAssetRegistryDiscovery.bin. AssetRegistry discovery of files will be uncached.
+[2026.12.04-16.44.43:840][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 0 .ref files found, 0 referenced binaries
+[2026.12.04-16.44.43:840][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 0 total binaries, 0 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.12.04-16.44.43:841][  0]LogAssetRegistry: Display: FindShardedCacheFiles: 0 via .ref, 0 via migration fallback, 0 total
+[2026.12.04-16.44.43:841][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.001s loading caches from ../../../../../../Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Intermediate/CachedAssetRegistry.
+[2026.12.04-16.44.43:895][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.12.04-16.44.44:061][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.12.04-16.44.44:936][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
+[2026.12.04-16.44.45:282][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.12.04-16.44.45:317][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 35.011 ms
+[2026.12.04-16.44.45:317][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.12.04-16.44.45:371][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 53.757 ms (total: 88.769 ms)
+[2026.12.04-16.44.45:372][  0]LogPythonScriptCommandlet: Display: Running Python script: C:\Users\Fener\Documents\Projelerim\Oyunlarim\Aether9\Tools\kurulum_varliklari.py
+[2026.12.04-16.44.45:475][  0]LogSourceControl: Display: Uncontrolled Changelist persistency file loaded ../../../../../../Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Saved/SourceControl/UncontrolledChangelists.json
+[2026.12.04-16.44.45:956][  0]LogPythonScriptCommandlet: Display: Python script executed successfully
+[2026.12.04-16.44.45:956][  0]LogInit: Display: 
+[2026.12.04-16.44.45:956][  0]LogInit: Display: Success - 0 error(s), 0 warning(s)
+[2026.12.04-16.44.45:956][  0]LogInit: Display: 
+Execution of commandlet took:  0.67 seconds, PeakPhysMemoryMB=1581 MB, PeakVirtMemoryMB=1387 MB
+[2026.12.04-16.44.46:152][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 0 .ref files found, 0 referenced binaries
+[2026.12.04-16.44.46:153][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 0 total binaries, 0 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.12.04-16.44.46:402][  0]LogShaderCompilers: Display: Exiting ShaderCompilingThread

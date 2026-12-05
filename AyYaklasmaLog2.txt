@@ -1,0 +1,92 @@
+KURULUM: Training, a9.Inis 42 -3, bakış -8°. Toz bileşeni: True, ISM: True
+[  0.5] P66 gerçek   46.5 m radar   46.5 m VS  -2.93 gaz 0.58 | toz 0.00 örnek 2000 | kare 21.1 ms (~47 fps)
+[  1.5] P66 gerçek   44.3 m radar   44.3 m VS  -1.51 gaz 0.45 | toz 0.00 örnek 2000 | kare 19.4 ms (~52 fps)
+[  2.5] P66 gerçek   43.2 m radar   43.2 m VS  -0.65 gaz 0.35 | toz 0.00 örnek 2000 | kare 19.3 ms (~52 fps)
+[  3.5] P66 gerçek   42.8 m radar   42.8 m VS  -0.22 gaz 0.27 | toz 0.00 örnek 2000 | kare 19.4 ms (~52 fps)
+[  4.5] P66 gerçek   42.7 m radar   42.7 m VS  -0.10 gaz 0.22 | toz 0.00 örnek 2000 | kare 19.6 ms (~51 fps)
+[  5.5] P66 gerçek   42.6 m radar   42.6 m VS  -0.17 gaz 0.20 | toz 0.00 örnek 2000 | kare 19.4 ms (~52 fps)
+[  6.6] P66 gerçek   42.3 m radar   42.3 m VS  -0.33 gaz 0.19 | toz 0.00 örnek 2000 | kare 19.3 ms (~52 fps)
+[  7.6] P66 gerçek   41.9 m radar   41.9 m VS  -0.52 gaz 0.18 | toz 0.00 örnek 2000 | kare 19.4 ms (~52 fps)
+[  8.6] P66 gerçek   41.3 m radar   41.3 m VS  -0.70 gaz 0.19 | toz 0.00 örnek 2000 | kare 19.4 ms (~52 fps)
+[  9.6] P66 gerçek   40.5 m radar   40.5 m VS  -0.84 gaz 0.20 | toz 0.00 örnek 2000 | kare 19.3 ms (~52 fps)
+[ 10.6] P66 gerçek   39.6 m radar   39.6 m VS  -0.94 gaz 0.21 | toz 0.00 örnek 2000 | kare 19.4 ms (~52 fps)
+[ 11.6] P66 gerçek   38.6 m radar   38.6 m VS  -1.01 gaz 0.21 | toz 0.00 örnek 2000 | kare 19.4 ms (~52 fps)
+[ 12.6] P66 gerçek   37.6 m radar   37.6 m VS  -1.04 gaz 0.22 | toz 0.00 örnek 2000 | kare 19.4 ms (~52 fps)
+[ 13.6] P66 gerçek   36.5 m radar   36.5 m VS  -1.05 gaz 0.22 | toz 0.02 örnek 2000 | kare 19.4 ms (~52 fps)
+[ 14.6] P66 gerçek   35.4 m radar   35.4 m VS  -1.05 gaz 0.22 | toz 0.04 örnek 2000 | kare 19.4 ms (~52 fps)
+[ 15.6] P66 gerçek   34.4 m radar   34.4 m VS  -1.04 gaz 0.22 | toz 0.06 örnek 2000 | kare 19.5 ms (~51 fps)
+[ 16.6] P66 gerçek   33.4 m radar   33.4 m VS  -1.03 gaz 0.22 | toz 0.09 örnek 2000 | kare 20.5 ms (~49 fps)
+[ 17.6] P66 gerçek   32.3 m radar   32.3 m VS  -1.02 gaz 0.22 | toz 0.11 örnek 2000 | kare 20.5 ms (~49 fps)
+>> EKRAN GÖRÜNTÜSÜ: toz_baslangic_30m
+[ 18.7] P66 gerçek   31.7 m radar   31.7 m VS  -1.02 gaz 0.22 | toz 0.12 örnek 2000 | kare 20.6 ms (~49 fps)
+[ 19.7] P66 gerçek   30.6 m radar   30.6 m VS  -1.01 gaz 0.22 | toz 0.15 örnek 2000 | kare 22.5 ms (~44 fps)
+[ 20.7] P66 gerçek   29.6 m radar   29.6 m VS  -1.00 gaz 0.22 | toz 0.17 örnek 2000 | kare 22.4 ms (~45 fps)
+[ 21.7] P66 gerçek   28.6 m radar   28.6 m VS  -1.00 gaz 0.22 | toz 0.19 örnek 2000 | kare 22.4 ms (~45 fps)
+[ 22.7] P66 gerçek   27.6 m radar   27.6 m VS  -1.00 gaz 0.22 | toz 0.21 örnek 2000 | kare 22.4 ms (~45 fps)
+[ 23.7] P66 gerçek   26.6 m radar   26.6 m VS  -1.00 gaz 0.22 | toz 0.24 örnek 2000 | kare 22.6 ms (~44 fps)
+[ 24.7] P66 gerçek   25.6 m radar   25.6 m VS  -1.00 gaz 0.22 | toz 0.26 örnek 2000 | kare 22.4 ms (~45 fps)
+[ 25.7] P66 gerçek   24.6 m radar   24.6 m VS  -1.00 gaz 0.22 | toz 0.28 örnek 2000 | kare 20.6 ms (~48 fps)
+[ 26.7] P66 gerçek   23.6 m radar   23.6 m VS  -1.00 gaz 0.22 | toz 0.31 örnek 2000 | kare 20.7 ms (~48 fps)
+[ 27.8] P66 gerçek   22.6 m radar   22.6 m VS  -1.00 gaz 0.22 | toz 0.33 örnek 2000 | kare 20.5 ms (~49 fps)
+[ 28.8] P66 gerçek   21.6 m radar   21.6 m VS  -1.00 gaz 0.22 | toz 0.35 örnek 2000 | kare 20.6 ms (~49 fps)
+[ 29.8] P66 gerçek   20.6 m radar   20.6 m VS  -1.00 gaz 0.22 | toz 0.38 örnek 2000 | kare 20.7 ms (~48 fps)
+[ 30.8] P66 gerçek   19.6 m radar   19.6 m VS  -1.00 gaz 0.22 | toz 0.40 örnek 2000 | kare 20.8 ms (~48 fps)
+[ 31.8] P66 gerçek   18.5 m radar   18.5 m VS  -1.00 gaz 0.22 | toz 0.43 örnek 2000 | kare 20.7 ms (~48 fps)
+[ 32.8] P66 gerçek   17.5 m radar   17.5 m VS  -1.00 gaz 0.22 | toz 0.45 örnek 2000 | kare 20.7 ms (~48 fps)
+[ 33.8] P66 gerçek   16.5 m radar   16.5 m VS  -1.00 gaz 0.22 | toz 0.48 örnek 2000 | kare 20.6 ms (~48 fps)
+[ 34.9] P66 gerçek   15.5 m radar   15.5 m VS  -1.00 gaz 0.22 | toz 0.50 örnek 2000 | kare 20.7 ms (~48 fps)
+[ 35.9] P66 gerçek   14.5 m radar   14.5 m VS  -1.00 gaz 0.22 | toz 0.53 örnek 2000 | kare 20.7 ms (~48 fps)
+[ 36.9] P66 gerçek   13.5 m radar   13.5 m VS  -1.00 gaz 0.22 | toz 0.55 örnek 2000 | kare 20.8 ms (~48 fps)
+[ 37.9] P66 gerçek   12.5 m radar   12.5 m VS  -1.00 gaz 0.22 | toz 0.58 örnek 2000 | kare 20.7 ms (~48 fps)
+[ 38.9] P66 gerçek   11.4 m radar   11.4 m VS  -1.00 gaz 0.22 | toz 0.60 örnek 2000 | kare 20.7 ms (~48 fps)
+[ 39.9] P66 gerçek   10.4 m radar   10.4 m VS  -1.00 gaz 0.22 | toz 0.63 örnek 2000 | kare 20.7 ms (~48 fps)
+>> EKRAN GÖRÜNTÜSÜ: yogun_toz_8m
+[ 41.0] P66 gerçek    9.8 m radar    9.8 m VS  -1.00 gaz 0.22 | toz 0.64 örnek 2000 | kare 20.7 ms (~48 fps)
+[ 42.0] P66 gerçek    8.8 m radar    8.8 m VS  -1.00 gaz 0.22 | toz 0.67 örnek 2000 | kare 22.7 ms (~44 fps)
+[ 43.0] P66 gerçek    7.8 m radar    7.8 m VS  -1.00 gaz 0.22 | toz 0.70 örnek 2000 | kare 22.8 ms (~44 fps)
+[ 44.0] P66 gerçek    6.8 m radar    6.8 m VS  -1.00 gaz 0.22 | toz 0.72 örnek 2000 | kare 22.9 ms (~44 fps)
+[ 44.8] YAKLAŞMA konum (-120, 74, 848) cm  pitch -0.1° roll -0.1°
+[ 45.0] P66 gerçek    5.8 m radar    5.8 m VS  -1.00 gaz 0.22 | toz 0.75 örnek 2000 | kare 22.9 ms (~44 fps)
+[ 45.3] YAKLAŞMA konum (-124, 77, 798) cm  pitch -0.1° roll -0.1°
+[ 45.8] YAKLAŞMA konum (-128, 79, 747) cm  pitch -0.1° roll -0.1°
+[ 46.0] P66 gerçek    4.8 m radar    4.8 m VS  -1.00 gaz 0.22 | toz 0.77 örnek 2000 | kare 22.9 ms (~44 fps)
+[ 46.3] YAKLAŞMA konum (-132, 81, 697) cm  pitch -0.1° roll -0.2°
+[ 46.8] YAKLAŞMA konum (-135, 84, 646) cm  pitch -0.1° roll -0.2°
+[ 47.0] P66 gerçek    3.8 m radar    3.8 m VS  -1.00 gaz 0.22 | toz 0.80 örnek 2000 | kare 22.9 ms (~44 fps)
+[ 47.3] YAKLAŞMA konum (-139, 86, 600) cm  pitch -0.1° roll -0.2°
+[ 47.8] YAKLAŞMA konum (-142, 87, 551) cm  pitch -0.1° roll -0.2°
+[ 48.0] P66 gerçek    2.8 m radar    2.8 m VS  -1.00 gaz 0.22 | toz 0.82 örnek 2000 | kare 21.2 ms (~47 fps)
+[ 48.3] YAKLAŞMA konum (-146, 89, 501) cm  pitch -0.1° roll -0.2°
+[ 48.8] YAKLAŞMA konum (-149, 91, 448) cm  pitch -0.1° roll -0.2°
+[ 49.0] P66 gerçek    1.8 m radar    1.8 m VS  -1.00 gaz 0.22 | toz 0.85 örnek 2000 | kare 20.9 ms (~48 fps)
+[ 49.4] YAKLAŞMA konum (-152, 92, 395) cm  pitch -0.2° roll -0.3°
+[ 49.9] YAKLAŞMA konum (-156, 94, 313) cm  pitch -0.2° roll -0.3°
+[ 50.0] P66 gerçek    0.3 m radar    0.3 m VS  -2.25 gaz 0.00 | toz 0.01 örnek 2000 | kare 20.9 ms (~48 fps)
+[ 50.4] YAKLAŞMA konum (-159, 95, 191) cm  pitch -0.2° roll -0.3°
+[ 50.8] TEMAS: VS 1.10, P68
+[ 50.9] YAKLAŞMA konum (-162, 98, 55) cm  pitch -0.2° roll 0.8°
+[ 51.0] P68 gerçek    0.0 m radar    0.0 m VS   0.80 gaz 0.00 | toz 0.00 örnek 2000 | kare 20.8 ms (~48 fps)
+[ 51.4] YAKLAŞMA konum (-159, 108, 86) cm  pitch -0.8° roll 8.0°
+[ 51.9] YAKLAŞMA konum (-157, 118, 76) cm  pitch -0.7° roll 12.4°
+[ 52.0] P68 gerçek    0.0 m radar    0.0 m VS  -0.83 gaz 0.00 | toz 0.00 örnek 2000 | kare 21.1 ms (~47 fps)
+>> EKRAN GÖRÜNTÜSÜ: temas_sonrasi
+[ 52.8] YAKLAŞMA konum (-160, 117, 53) cm  pitch 0.1° roll 3.5°
+[ 53.0] P68 gerçek    0.0 m radar    0.0 m VS   0.02 gaz 0.00 | toz 0.00 örnek 2000 | kare 21.0 ms (~48 fps)
+[ 53.3] YAKLAŞMA konum (-162, 113, 50) cm  pitch -0.0° roll 0.0°
+[ 53.8] YAKLAŞMA konum (-162, 113, 50) cm  pitch -0.0° roll 0.0°
+[ 54.1] P68 gerçek    0.0 m radar    0.0 m VS   0.00 gaz 0.00 | toz 0.00 örnek 2000 | kare 22.1 ms (~45 fps)
+[ 54.3] YAKLAŞMA konum (-162, 113, 50) cm  pitch -0.0° roll 0.0°
+[ 54.8] YAKLAŞMA konum (-162, 113, 50) cm  pitch -0.0° roll 0.0°
+[ 55.1] P68 gerçek    0.0 m radar    0.0 m VS  -0.00 gaz 0.00 | toz 0.00 örnek 2000 | kare 21.0 ms (~48 fps)
+[ 55.3] YAKLAŞMA konum (-162, 113, 50) cm  pitch -0.0° roll 0.0°
+[ 55.8] YAKLAŞMA konum (-162, 113, 50) cm  pitch -0.0° roll 0.0°
+[ 56.1] P68 gerçek    0.0 m radar    0.0 m VS  -0.00 gaz 0.00 | toz 0.00 örnek 2000 | kare 20.6 ms (~48 fps)
+[ 56.3] YAKLAŞMA konum (-162, 113, 50) cm  pitch -0.0° roll 0.0°
+[ 56.8] YAKLAŞMA konum (-162, 113, 50) cm  pitch -0.0° roll 0.0°
+[ 57.1] P68 gerçek    0.0 m radar    0.0 m VS   0.00 gaz 0.00 | toz 0.00 örnek 2000 | kare 20.7 ms (~48 fps)
+[ 57.4] YAKLAŞMA konum (-162, 113, 50) cm  pitch -0.0° roll 0.0°
+[ 57.9] YAKLAŞMA konum (-162, 113, 50) cm  pitch -0.0° roll 0.0°
+[ 58.1] P68 gerçek    0.0 m radar    0.0 m VS  -0.00 gaz 0.00 | toz 0.00 örnek 2000 | kare 20.6 ms (~48 fps)
+[ 58.4] YAKLAŞMA konum (-162, 113, 50) cm  pitch -0.0° roll 0.0°
+radar - gerçek irtifa farkı (arazi üstünde): 0.0 .. 0.0 m
+BITTI

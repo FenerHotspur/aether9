@@ -1,0 +1,31 @@
+OK    Input Action'lar (13)
+      IMC_Cockpit_Base: 7 eşleme, özellik=default_key_mappings
+        IA_Look <- Gamepad_Right2D  mod=2 trig=0
+        IA_Interact <- Gamepad_FaceButton_Bottom  mod=0 trig=0
+        IA_HoldPanel <- Gamepad_LeftShoulder  mod=0 trig=0
+        IA_TogglePanelLock <- Gamepad_FaceButton_Top  mod=0 trig=1
+        IA_RecenterHead <- Gamepad_RightThumbstick  mod=0 trig=1
+        IA_CycleExternalCamera <- Gamepad_DPad_Up  mod=0 trig=1
+        IA_CockpitView <- Gamepad_DPad_Down  mod=0 trig=1
+      IMC_Cockpit_Flight: 5 eşleme, özellik=default_key_mappings
+        IA_Attitude <- Gamepad_Left2D  mod=1 trig=0
+        IA_Yaw <- Gamepad_FaceButton_Right  mod=0 trig=0
+        IA_Yaw <- Gamepad_FaceButton_Left  mod=1 trig=0
+        IA_ThrottleIncrease <- Gamepad_RightTriggerAxis  mod=1 trig=0
+        IA_ThrottleDecrease <- Gamepad_LeftTriggerAxis  mod=1 trig=0
+      IMC_Cockpit_Panel: 5 eşleme, özellik=default_key_mappings
+        IA_Interact <- Gamepad_RightTriggerAxis  mod=0 trig=1
+        IA_FocusZoom <- Gamepad_LeftTriggerAxis  mod=0 trig=1
+        IA_DialAdjust <- Gamepad_DPad_Right  mod=0 trig=0
+        IA_DialAdjust <- Gamepad_DPad_Left  mod=1 trig=0
+        IA_DialAdjust <- Gamepad_LeftX  mod=1 trig=0
+OK    Input Mapping Context'ler (3)
+OK    MPC_Cockpit (5 skaler)
+OK    BP_AstronautPawn
+      SystemsComponent.cockpit_parameter_collection = MPC_Cockpit
+      LightDriver.cockpit_parameter_collection = MPC_Cockpit
+OK    BP_Aether9_LunarModule
+OK    GM_Aether9
+OK    Klasörü kaydet
+VARLIKLAR: /Game/_Project/Art/Materials/MPC_Cockpit.MPC_Cockpit, /Game/_Project/Blueprints/BP_Aether9_LunarModule.BP_Aether9_LunarModule, /Game/_Project/Blueprints/BP_AstronautPawn.BP_AstronautPawn, /Game/_Project/Blueprints/GM_Aether9.GM_Aether9, /Game/_Project/Input/IA_Attitude.IA_Attitude, /Game/_Project/Input/IA_CockpitView.IA_CockpitView, /Game/_Project/Input/IA_CycleExternalCamera.IA_CycleExternalCamera, /Game/_Project/Input/IA_DialAdjust.IA_DialAdjust, /Game/_Project/Input/IA_FocusZoom.IA_FocusZoom, /Game/_Project/Input/IA_HoldPanel.IA_HoldPanel, /Game/_Project/Input/IA_Interact.IA_Interact, /Game/_Project/Input/IA_Look.IA_Look, /Game/_Project/Input/IA_RecenterHead.IA_RecenterHead, /Game/_Project/Input/IA_ThrottleDecrease.IA_ThrottleDecrease, /Game/_Project/Input/IA_ThrottleIncrease.IA_ThrottleIncrease, /Game/_Project/Input/IA_TogglePanelLock.IA_TogglePanelLock, /Game/_Project/Input/IA_Yaw.IA_Yaw, /Game/_Project/Input/IMC_Cockpit_Base.IMC_Cockpit_Base, /Game/_Project/Input/IMC_Cockpit_Flight.IMC_Cockpit_Flight, /Game/_Project/Input/IMC_Cockpit_Panel.IMC_Cockpit_Panel
+BITTI

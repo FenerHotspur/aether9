@@ -1,0 +1,7 @@
+      23 aktör 1.28 kat büyütüldü; gövde 'QuickFocus' etiketli
+OK    DSKY ölçeklendi
+      IA_QuickFocus -> IMC_Cockpit_Base (+Gamepad_RightShoulder, RightMouseButton, F), BP_AstronautPawn.QuickFocusAction atandı
+OK    Hızlı odak girdisi (RB / sağ tık / F)
+      seviye kaydı: True
+OK    Kaydet
+BITTI

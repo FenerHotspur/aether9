@@ -1,0 +1,4 @@
+Kokpit_Isik_Pencere 700 cd
+Kokpit_Dolgu 1900 lux
+seviye kaydı: True
+BITTI

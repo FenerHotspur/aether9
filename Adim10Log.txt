@@ -1,0 +1,43 @@
+      IMC_Cockpit_Base: 16 eşleme, özellik=default_key_mappings
+        IA_Look <- Gamepad_Right2D  mod=2 trig=0
+        IA_Interact <- Gamepad_FaceButton_Bottom  mod=0 trig=0
+        IA_HoldPanel <- Gamepad_LeftShoulder  mod=0 trig=0
+        IA_TogglePanelLock <- Gamepad_FaceButton_Top  mod=0 trig=1
+        IA_RecenterHead <- Gamepad_RightThumbstick  mod=0 trig=1
+        IA_CycleExternalCamera <- Gamepad_DPad_Up  mod=0 trig=1
+        IA_CockpitView <- Gamepad_DPad_Down  mod=0 trig=1
+        IA_QuickFocus <- Gamepad_RightShoulder  mod=0 trig=0
+        IA_Look <- Mouse2D  mod=1 trig=0
+        IA_HoldPanel <- SpaceBar  mod=0 trig=0
+        IA_TogglePanelLock <- Tab  mod=0 trig=1
+        IA_RecenterHead <- C  mod=0 trig=1
+        IA_CycleExternalCamera <- V  mod=0 trig=1
+        IA_CockpitView <- B  mod=0 trig=1
+        IA_QuickFocus <- RightMouseButton  mod=0 trig=0
+        IA_QuickFocus <- F  mod=0 trig=0
+      IMC_Cockpit_Flight: 13 eşleme, özellik=default_key_mappings
+        IA_Attitude <- Gamepad_Left2D  mod=1 trig=0
+        IA_Yaw <- Gamepad_FaceButton_Right  mod=0 trig=0
+        IA_Yaw <- Gamepad_FaceButton_Left  mod=1 trig=0
+        IA_ThrottleIncrease <- Gamepad_RightTriggerAxis  mod=1 trig=0
+        IA_ThrottleDecrease <- Gamepad_LeftTriggerAxis  mod=1 trig=0
+        IA_Attitude <- D  mod=0 trig=0
+        IA_Attitude <- A  mod=1 trig=0
+        IA_Attitude <- W  mod=1 trig=0
+        IA_Attitude <- S  mod=2 trig=0
+        IA_Yaw <- E  mod=0 trig=0
+        IA_Yaw <- Q  mod=1 trig=0
+        IA_ThrottleIncrease <- LeftShift  mod=0 trig=0
+        IA_ThrottleDecrease <- LeftControl  mod=0 trig=0
+      IMC_Cockpit_Panel: 10 eşleme, özellik=default_key_mappings
+        IA_Interact <- Gamepad_RightTriggerAxis  mod=0 trig=1
+        IA_FocusZoom <- Gamepad_LeftTriggerAxis  mod=0 trig=1
+        IA_DialAdjust <- Gamepad_DPad_Right  mod=0 trig=0
+        IA_DialAdjust <- Gamepad_DPad_Left  mod=1 trig=0
+        IA_DialAdjust <- Gamepad_LeftX  mod=1 trig=0
+        IA_Interact <- LeftMouseButton  mod=0 trig=0
+        IA_FocusZoom <- Z  mod=0 trig=0
+        IA_DialAdjust <- MouseWheelAxis  mod=0 trig=0
+        IA_DialAdjust <- Right  mod=0 trig=0
+        IA_DialAdjust <- Left  mod=1 trig=0
+BITTI

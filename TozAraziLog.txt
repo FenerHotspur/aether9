@@ -1,0 +1,6 @@
+MPC_A9_Toz: DustIntensity, DustCenter
+M_A9_Regolit: toz katmanı eklendi (emisif önceden yoktu)
+toz bileşeni: DustCollection bağlandı, düz örtü kapalı
+Kokpit_Isik_Pencere: 90 cd soğuk gri, panel ışığının +55 cm önünde
+seviye kaydı: True
+BITTI

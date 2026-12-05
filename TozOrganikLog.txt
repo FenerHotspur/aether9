@@ -1,0 +1,3 @@
+MI_A9_Regolit -> M_A9_Regolit2
+M_A9_Regolit2 kuruldu: organik toz (kutupsal kümeler + yarıçap iplikleri, tek bükük ışın)
+BITTI

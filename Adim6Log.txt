@@ -1,0 +1,11 @@
+      grup: 22 aktör (K3D_DSKY_Govde, K3D_DSKY_Ekran, K3D_DSKY_Yazi, DSKY_VERB, DSKY_NOUN, DSKY_PLUS ...)
+      DSKY 28° eğildi: yüz normali pilota doğru 28.0° (yukarıya göre 28.0°)
+OK    DSKY pilota doğru eğildi + kaide
+OK    M_A9_UyariEtiket (yanınca koyulaşan etiket)
+      yanık lens Strength: uyarı 700, alarm 560 (önceki 2600/1800)
+OK    Lens parlaklığı dengelendi
+      8 uyarı kutucuğu + MASTER ALARM etiketlerine bağlandı
+OK    Etiketler panele bağlandı
+      seviye kaydı: True
+OK    Kaydet
+BITTI

@@ -1,0 +1,21 @@
+      silindi (26): K3D_ArkaDuvar, K3D_Detay_Kablo_Sag, K3D_Detay_Kablo_Sol, K3D_Detay_Kelepce_Sag, K3D_Detay_Kelepce_Sol, K3D_Detay_SagKonsol_Percin, K3D_Detay_SagKonsol_SigortaBas_0, K3D_Detay_SagKonsol_SigortaBas_1, K3D_Detay_SagKonsol_SigortaHalka_0, K3D_Detay_SagKonsol_SigortaHalka_1, K3D_Detay_SagKonsol_Sigorta_0, K3D_Detay_SagKonsol_Sigorta_1, K3D_Detay_SolKonsol_Percin, K3D_Detay_SolKonsol_SigortaBas_0, K3D_Detay_SolKonsol_SigortaHalka_0, K3D_Detay_SolKonsol_Sigorta_0, K3D_OnAlt, K3D_OnSag, K3D_OnSol, K3D_OnUst, K3D_PencereCerceve, K3D_SagDuvar, K3D_SolDuvar, K3D_Tavan, K3D_TavanPaneli, K3D_Zemin
+OK    Sahne temizliği
+      C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Kaynak_Varliklar\Blender\SM_A9_LM_Cockpit.fbx  |  21924 üçgen  |  yuvalar {'M_A9_PaintedAluminum': 4040, 'M_A9_DarkSteel_Bakelite': 10008, 'M_A9_Cables_Fabrics': 7876}  |  Blender 5.3.0
+OK    Blender: build_cockpit.py -> SM_A9_LM_Cockpit.fbx
+      Alu: painted_metal_shutter (Poly Haven, CC0, 2K)
+      Celik: metal_plate (Poly Haven, CC0, 2K)
+      Kumas: denim_fabric (Poly Haven, CC0, 2K)
+OK    CC0 dokular
+      M_A9_PaintedAluminum, M_A9_DarkSteel_Bakelite, M_A9_Cables_Fabrics (BaseColor + Normal + ARM, aşınma katmanı)
+OK    PBR materyaller
+      mesh SM_A9_LM_Cockpit: 21924 üçgen, sınır min (-102, -119, -14) max (172, 119, 187), yuvalar ['0:M_A9_PaintedAluminum->alu', '1:M_A9_DarkSteel_Bakelite->steel', '2:M_A9_Cables_Fabrics->fab']
+OK    FBX içe aktarma
+      K3D_LM_Kokpit: düzeltme yaw 0, ölçek 1; sahne sınırı merkez (35, -0, 87) yarı (137, 119, 101)
+OK    Yerleştir
+      35 bileşen PBR materyallerde
+OK    Kalan parçaları giydir
+      C: 252 kabin bileşeni kanal 0+1; Kokpit_Dolgu 1900.0 lux (sıcak, yalnız kabin), pencere dolgusu 700.0 cd (soğuk gri)
+OK    C aydınlatması
+      seviye kaydı: True
+OK    Kaydet
+BITTI

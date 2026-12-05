@@ -1,0 +1,4 @@
+OK    DSKY pilota döndü: 23 aktör, yüz normali yukarıya göre 28.0°, pilota bakış bileşeni 0.47, ekran yönü pilottan uzak 0.88, -11 cm yaklaştı
+OK    lens Strength 1000 / alarm 800
+      seviye kaydı: True
+BITTI

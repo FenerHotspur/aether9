@@ -1,0 +1,827 @@
+// AstronautPawn.cpp  (v2 — hibrit Flight / Panel modu, kalıcı gaz kolu girdileri)
+
+#include "Player/AstronautPawn.h"
+
+#include "Camera/CameraComponent.h"
+#include "Camera/CameraShakeBase.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Components/InputComponent.h"
+#include "Components/SceneComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/LocalPlayer.h"
+#include "Engine/World.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "GameFramework/ForceFeedbackEffect.h"
+#include "GameFramework/PlayerController.h"
+#include "InputAction.h"
+#include "InputActionValue.h"
+#include "InputMappingContext.h"
+#include "Interaction/InteractableInterface.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialInterface.h"
+
+AAstronautPawn::AAstronautPawn()
+{
+	PrimaryActorTick.bCanEverTick = true;
+
+	// Kafa dönüşünü biz yönetiyoruz; controller rotasyonu kullanılmaz.
+	bUseControllerRotationPitch = false;
+	bUseControllerRotationYaw = false;
+	bUseControllerRotationRoll = false;
+
+	SeatRoot = CreateDefaultSubobject<USceneComponent>(TEXT("SeatRoot"));
+	SetRootComponent(SeatRoot);
+
+	// Boyun ekseni: koltuk referansından yaklaşık göz hizası altı.
+	HeadPivot = CreateDefaultSubobject<USceneComponent>(TEXT("HeadPivot"));
+	HeadPivot->SetupAttachment(SeatRoot);
+	HeadPivot->SetRelativeLocation(FVector(0.0, 0.0, 70.0));
+
+	// Gözler boyun ekseninin önünde/üstünde: kafa dönünce hafif paralaks oluşur.
+	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
+	Camera->SetupAttachment(HeadPivot);
+	Camera->SetRelativeLocation(FVector(9.0, 0.0, 11.0));
+	Camera->bUsePawnControlRotation = false;
+	Camera->SetFieldOfView(DefaultFOV);
+
+	VisorMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("VisorMesh"));
+	VisorMesh->SetupAttachment(Camera);
+	VisorMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	VisorMesh->SetGenerateOverlapEvents(false);
+	VisorMesh->SetCastShadow(false);
+}
+
+void AAstronautPawn::BeginPlay()
+{
+	Super::BeginPlay();
+
+	bPanelLocked = bStartWithPanelLocked;
+	HeadPitch = FMath::Clamp(RestHeadPitch, MinHeadPitch, MaxHeadPitch);
+	ControlMode = bPanelLocked ? EAstronautControlMode::Panel : EAstronautControlMode::Flight;
+	Camera->SetFieldOfView(DefaultFOV);
+
+	// Vizör: post-process MID
+	if (VisorPostProcessMaterial)
+	{
+		VisorPostProcessMID = UMaterialInstanceDynamic::Create(VisorPostProcessMaterial, this);
+		Camera->AddOrUpdateBlendable(VisorPostProcessMID, 1.f);
+	}
+
+	// Vizör: mesh MID (mesh ve materyal atanmışsa)
+	if (VisorMesh->GetStaticMesh() && VisorMesh->GetMaterial(0))
+	{
+		VisorMeshMID = VisorMesh->CreateDynamicMaterialInstance(0);
+	}
+}
+
+void AAstronautPawn::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+
+	UpdateModeSwitchGuards(DeltaSeconds);
+	UpdateHeadLook(DeltaSeconds);
+	UpdateZoom(DeltaSeconds);
+	UpdateVisor(DeltaSeconds);
+
+	if (IsLocallyControlled())
+	{
+		UpdateFocusTrace();
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Girdi kurulumu
+// ---------------------------------------------------------------------------
+
+void AAstronautPawn::PawnClientRestart()
+{
+	Super::PawnClientRestart();
+
+	UEnhancedInputLocalPlayerSubsystem* Subsystem = GetInputSubsystem();
+	if (!Subsystem)
+	{
+		return;
+	}
+
+	// Taban bağlamı yalnızca burada eklenir ve oyun boyunca kalır (öncelik 0).
+	if (BaseMappingContext)
+	{
+		Subsystem->RemoveMappingContext(BaseMappingContext);
+		Subsystem->AddMappingContext(BaseMappingContext, 0);
+	}
+
+	ApplyModeContext();
+}
+
+void AAstronautPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+	UEnhancedInputComponent* EIC = Cast<UEnhancedInputComponent>(PlayerInputComponent);
+	if (!ensureMsgf(EIC, TEXT("AstronautPawn: Project Settings > Input > Default Input Component Class = EnhancedInputComponent olmalı.")))
+	{
+		return;
+	}
+
+	// ---- Taban ----
+	if (LookAction)
+	{
+		EIC->BindAction(LookAction, ETriggerEvent::Triggered, this, &AAstronautPawn::HandleLook);
+		EIC->BindAction(LookAction, ETriggerEvent::Completed, this, &AAstronautPawn::HandleLook);
+	}
+	if (InteractAction)
+	{
+		EIC->BindAction(InteractAction, ETriggerEvent::Started, this, &AAstronautPawn::HandleInteractStarted);
+		EIC->BindAction(InteractAction, ETriggerEvent::Completed, this, &AAstronautPawn::HandleInteractCompleted);
+		EIC->BindAction(InteractAction, ETriggerEvent::Canceled, this, &AAstronautPawn::HandleInteractCompleted);
+	}
+	if (HoldPanelAction)
+	{
+		EIC->BindAction(HoldPanelAction, ETriggerEvent::Started, this, &AAstronautPawn::HandleHoldPanelStarted);
+		EIC->BindAction(HoldPanelAction, ETriggerEvent::Completed, this, &AAstronautPawn::HandleHoldPanelCompleted);
+		EIC->BindAction(HoldPanelAction, ETriggerEvent::Canceled, this, &AAstronautPawn::HandleHoldPanelCompleted);
+	}
+	if (TogglePanelLockAction)
+	{
+		EIC->BindAction(TogglePanelLockAction, ETriggerEvent::Started, this, &AAstronautPawn::HandleTogglePanelLock);
+	}
+	if (RecenterHeadAction)
+	{
+		EIC->BindAction(RecenterHeadAction, ETriggerEvent::Started, this, &AAstronautPawn::HandleRecenterHead);
+	}
+	if (CycleExternalCameraAction)
+	{
+		EIC->BindAction(CycleExternalCameraAction, ETriggerEvent::Started, this, &AAstronautPawn::HandleCycleExternalCamera);
+	}
+	if (CockpitViewAction)
+	{
+		EIC->BindAction(CockpitViewAction, ETriggerEvent::Started, this, &AAstronautPawn::HandleCockpitView);
+	}
+
+	// ---- Panel ----
+	if (DialAdjustAction)
+	{
+		EIC->BindAction(DialAdjustAction, ETriggerEvent::Triggered, this, &AAstronautPawn::HandleDialAdjust);
+	}
+	if (QuickFocusAction)
+	{
+		EIC->BindAction(QuickFocusAction, ETriggerEvent::Started, this, &AAstronautPawn::HandleQuickFocusStarted);
+		EIC->BindAction(QuickFocusAction, ETriggerEvent::Completed, this, &AAstronautPawn::HandleQuickFocusCompleted);
+		EIC->BindAction(QuickFocusAction, ETriggerEvent::Canceled, this, &AAstronautPawn::HandleQuickFocusCompleted);
+	}
+	if (FocusZoomAction)
+	{
+		EIC->BindAction(FocusZoomAction, ETriggerEvent::Started, this, &AAstronautPawn::HandleZoomStarted);
+		EIC->BindAction(FocusZoomAction, ETriggerEvent::Completed, this, &AAstronautPawn::HandleZoomCompleted);
+		EIC->BindAction(FocusZoomAction, ETriggerEvent::Canceled, this, &AAstronautPawn::HandleZoomCompleted);
+	}
+
+	// ---- Uçuş ----
+	if (AttitudeAction)
+	{
+		EIC->BindAction(AttitudeAction, ETriggerEvent::Triggered, this, &AAstronautPawn::HandleAttitude);
+		EIC->BindAction(AttitudeAction, ETriggerEvent::Completed, this, &AAstronautPawn::HandleAttitude);
+	}
+	if (YawAction)
+	{
+		EIC->BindAction(YawAction, ETriggerEvent::Triggered, this, &AAstronautPawn::HandleYaw);
+		EIC->BindAction(YawAction, ETriggerEvent::Completed, this, &AAstronautPawn::HandleYaw);
+	}
+	if (ThrottleIncreaseAction)
+	{
+		EIC->BindAction(ThrottleIncreaseAction, ETriggerEvent::Triggered, this, &AAstronautPawn::HandleThrottleIncrease);
+		EIC->BindAction(ThrottleIncreaseAction, ETriggerEvent::Completed, this, &AAstronautPawn::HandleThrottleIncrease);
+	}
+	if (ThrottleDecreaseAction)
+	{
+		EIC->BindAction(ThrottleDecreaseAction, ETriggerEvent::Triggered, this, &AAstronautPawn::HandleThrottleDecrease);
+		EIC->BindAction(ThrottleDecreaseAction, ETriggerEvent::Completed, this, &AAstronautPawn::HandleThrottleDecrease);
+	}
+}
+
+UEnhancedInputLocalPlayerSubsystem* AAstronautPawn::GetInputSubsystem() const
+{
+	const APlayerController* PC = Cast<APlayerController>(GetController());
+	if (!PC)
+	{
+		return nullptr;
+	}
+	return ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer());
+}
+
+APlayerCameraManager* AAstronautPawn::GetCameraManager() const
+{
+	const APlayerController* PC = Cast<APlayerController>(GetController());
+	return PC ? PC->PlayerCameraManager.Get() : nullptr;
+}
+
+// ---------------------------------------------------------------------------
+// Kontrol modu
+// ---------------------------------------------------------------------------
+
+void AAstronautPawn::ApplyModeContext()
+{
+	UEnhancedInputLocalPlayerSubsystem* Subsystem = GetInputSubsystem();
+	if (!Subsystem)
+	{
+		return;
+	}
+
+	// Basılı tuşlar yok SAYILMAZ: "Hold Panel" tuşu bu değişim sırasında basılıdır ve
+	// bırakıldığını görebilmemiz gerekir. Tetiklerin çift anlam kazanmasını ise
+	// aşağıdaki korumalar (bSuppressThrottle / bSuppressInteract) engeller.
+	FModifyContextOptions Options;
+	Options.bIgnoreAllPressedKeysUntilRelease = false;
+
+	if (FlightMappingContext) { Subsystem->RemoveMappingContext(FlightMappingContext, Options); }
+	if (PanelMappingContext)  { Subsystem->RemoveMappingContext(PanelMappingContext, Options); }
+
+	UInputMappingContext* ModeContext = (ControlMode == EAstronautControlMode::Panel)
+		? PanelMappingContext.Get()
+		: FlightMappingContext.Get();
+
+	if (ModeContext)
+	{
+		Subsystem->AddMappingContext(ModeContext, 1, Options); // Tabanın üstünde
+	}
+}
+
+void AAstronautPawn::RefreshControlMode()
+{
+	const EAstronautControlMode NewMode = (bPanelLocked || bPanelHeld)
+		? EAstronautControlMode::Panel
+		: EAstronautControlMode::Flight;
+
+	if (NewMode == ControlMode)
+	{
+		// Mod aynı ama kilit durumu değişmiş olabilir (ör. basılı tutarken Y).
+		OnControlModeChanged.Broadcast(ControlMode, bPanelLocked);
+		return;
+	}
+
+	// Değişim anındaki tetik durumlarını yakala.
+	const bool bThrottleTriggerHeld = ThrottleIncreaseRaw > KINDA_SMALL_NUMBER;
+	const bool bWasInteractHeld = bInteractHeld;
+
+	// Basılı kalan şalter bırakılmış sayılır; bağlam kalkınca "Completed" gelmeyebilir.
+	ReleasePressedInteractable();
+	bInteractHeld = false;
+	bZoomHeld = false;
+	ResetFlightInputs();
+
+	ControlMode = NewMode;
+
+	if (ControlMode == EAstronautControlMode::Panel)
+	{
+		// RT gaz verirken panele geçildiyse, aynı basış şaltere basmasın.
+		bSuppressInteract = bThrottleTriggerHeld;
+		InteractGuardRemaining = ModeSwitchGuardTime;
+	}
+	else
+	{
+		// RT ile şaltere basarken uçuşa dönüldüyse, aynı basış gazı artırmasın.
+		bSuppressThrottle = bWasInteractHeld;
+		ThrottleGuardRemaining = ModeSwitchGuardTime;
+	}
+
+	ApplyModeContext();
+	OnControlModeChanged.Broadcast(ControlMode, bPanelLocked);
+}
+
+void AAstronautPawn::UpdateModeSwitchGuards(float DeltaSeconds)
+{
+	// Koruma, süre dolduktan SONRA ilgili tetik bırakılmışsa kalkar.
+	if (bSuppressThrottle)
+	{
+		ThrottleGuardRemaining -= DeltaSeconds;
+		const bool bTriggersReleased = ThrottleIncreaseRaw <= KINDA_SMALL_NUMBER && ThrottleDecreaseRaw <= KINDA_SMALL_NUMBER;
+		if (ThrottleGuardRemaining <= 0.f && bTriggersReleased)
+		{
+			bSuppressThrottle = false;
+		}
+	}
+
+	if (bSuppressInteract)
+	{
+		InteractGuardRemaining -= DeltaSeconds;
+		if (InteractGuardRemaining <= 0.f && !bInteractHeld)
+		{
+			bSuppressInteract = false;
+		}
+	}
+}
+
+void AAstronautPawn::SetPanelLocked(bool bLocked)
+{
+	if (bPanelLocked == bLocked)
+	{
+		return;
+	}
+	bPanelLocked = bLocked;
+	RefreshControlMode();
+}
+
+void AAstronautPawn::ResetFlightInputs()
+{
+	AttitudeInput = FVector2D::ZeroVector;
+	YawInput = 0.f;
+	ThrottleIncreaseRaw = 0.f;
+	ThrottleDecreaseRaw = 0.f;
+}
+
+// ---------------------------------------------------------------------------
+// Girdi işleyicileri
+// ---------------------------------------------------------------------------
+
+void AAstronautPawn::HandleLook(const FInputActionValue& Value)
+{
+	LookInput = Value.Get<FVector2D>(); // Completed'da sıfır gelir
+	if (!LookInput.IsNearlyZero())
+	{
+		bRecentering = false; // Oyuncu kontrolü geri aldı
+	}
+}
+
+void AAstronautPawn::HandleInteractStarted(const FInputActionValue& Value)
+{
+	bInteractHeld = true;
+
+	if (bSuppressInteract)
+	{
+		return; // Bu basış mod değişiminden taşan tetik; bırakılana kadar yok say.
+	}
+
+	AActor* Target = FocusedActor.Get();
+	if (!Target)
+	{
+		return;
+	}
+
+	PressedActor = Target;
+	IInteractableInterface::Execute_OnInteractPressed(Target, this);
+
+	if (InteractForceFeedback)
+	{
+		if (APlayerController* PC = Cast<APlayerController>(GetController()))
+		{
+			PC->ClientPlayForceFeedback(InteractForceFeedback);
+		}
+	}
+}
+
+void AAstronautPawn::HandleInteractCompleted(const FInputActionValue& Value)
+{
+	bInteractHeld = false;
+	bSuppressInteract = false;
+	ReleasePressedInteractable();
+}
+
+void AAstronautPawn::ReleasePressedInteractable()
+{
+	if (AActor* Target = PressedActor.Get())
+	{
+		IInteractableInterface::Execute_OnInteractReleased(Target, this);
+	}
+	PressedActor.Reset();
+}
+
+void AAstronautPawn::HandleDialAdjust(const FInputActionValue& Value)
+{
+	if (AActor* Target = FocusedActor.Get())
+	{
+		IInteractableInterface::Execute_OnInteractAxis(Target, this, Value.Get<float>());
+	}
+}
+
+void AAstronautPawn::HandleZoomStarted(const FInputActionValue& Value)
+{
+	bZoomHeld = true;
+}
+
+void AAstronautPawn::HandleZoomCompleted(const FInputActionValue& Value)
+{
+	bZoomHeld = false;
+}
+
+void AAstronautPawn::HandleQuickFocusStarted(const FInputActionValue& Value)
+{
+	SetQuickFocusHeld(true);
+}
+
+void AAstronautPawn::HandleQuickFocusCompleted(const FInputActionValue& Value)
+{
+	SetQuickFocusHeld(false);
+}
+
+void AAstronautPawn::SetQuickFocusHeld(bool bHeld)
+{
+	if (bHeld == bQuickFocusHeld)
+	{
+		return;
+	}
+
+	if (bHeld)
+	{
+		AActor* Target = FindQuickFocusTarget();
+		if (!Target)
+		{
+			return;
+		}
+		QuickFocusTarget = Target;
+		// Geri dönüş yarıda kesildiyse ilk kaydedilen bakış korunur.
+		if (!bQuickFocusReturning)
+		{
+			SavedHeadYaw = HeadYaw;
+			SavedHeadPitch = HeadPitch;
+		}
+		bQuickFocusHeld = true;
+		bQuickFocusAiming = true;
+		bQuickFocusReturning = false;
+		bRecentering = false;
+	}
+	else
+	{
+		bQuickFocusHeld = false;
+		bQuickFocusAiming = false;
+		bQuickFocusReturning = true;
+	}
+}
+
+AActor* AAstronautPawn::FindQuickFocusTarget() const
+{
+	if (QuickFocusTarget.IsValid())
+	{
+		return QuickFocusTarget.Get();
+	}
+
+	// Koltuğun bağlı olduğu aracın en üst aktörü; aygıtlar ona bağlıdır.
+	AActor* Root = GetAttachParentActor();
+	while (Root && Root->GetAttachParentActor())
+	{
+		Root = Root->GetAttachParentActor();
+	}
+	if (!Root)
+	{
+		return nullptr;
+	}
+
+	TArray<AActor*> Attached;
+	Root->GetAttachedActors(Attached, /*bResetArray*/ true, /*bRecursivelyIncludeAttachedActors*/ true);
+	for (AActor* Actor : Attached)
+	{
+		if (Actor && Actor->ActorHasTag(QuickFocusTag))
+		{
+			return Actor;
+		}
+	}
+	return nullptr;
+}
+
+bool AAstronautPawn::ComputeHeadAnglesTo(const FVector& WorldPoint, float& OutYaw, float& OutPitch) const
+{
+	const USceneComponent* Parent = HeadPivot->GetAttachParent();
+	const FTransform ParentTransform = Parent ? Parent->GetComponentTransform() : GetActorTransform();
+	const FVector Local = ParentTransform.InverseTransformVectorNoScale(WorldPoint - Camera->GetComponentLocation());
+	if (Local.IsNearlyZero())
+	{
+		return false;
+	}
+	OutYaw = FMath::Clamp(FMath::RadiansToDegrees(FMath::Atan2(Local.Y, Local.X)), -MaxHeadYaw, MaxHeadYaw);
+	OutPitch = FMath::Clamp(FMath::RadiansToDegrees(FMath::Atan2(Local.Z, FVector2D(Local.X, Local.Y).Size())), MinHeadPitch, MaxHeadPitch);
+	return true;
+}
+
+void AAstronautPawn::HandleHoldPanelStarted(const FInputActionValue& Value)
+{
+	bPanelHeld = true;
+	RefreshControlMode();
+}
+
+void AAstronautPawn::HandleHoldPanelCompleted(const FInputActionValue& Value)
+{
+	bPanelHeld = false;
+	RefreshControlMode();
+}
+
+void AAstronautPawn::HandleTogglePanelLock(const FInputActionValue& Value)
+{
+	SetPanelLocked(!bPanelLocked);
+}
+
+void AAstronautPawn::HandleRecenterHead(const FInputActionValue& Value)
+{
+	RecenterHead();
+}
+
+void AAstronautPawn::HandleCycleExternalCamera(const FInputActionValue& Value)
+{
+	OnCycleExternalCameraRequested.Broadcast();
+}
+
+void AAstronautPawn::HandleCockpitView(const FInputActionValue& Value)
+{
+	OnCockpitViewRequested.Broadcast();
+}
+
+void AAstronautPawn::HandleAttitude(const FInputActionValue& Value)
+{
+	AttitudeInput = Value.Get<FVector2D>();
+}
+
+void AAstronautPawn::HandleYaw(const FInputActionValue& Value)
+{
+	YawInput = FMath::Clamp(Value.Get<float>(), -1.f, 1.f);
+}
+
+void AAstronautPawn::HandleThrottleIncrease(const FInputActionValue& Value)
+{
+	ThrottleIncreaseRaw = FMath::Clamp(Value.Get<float>(), 0.f, 1.f);
+}
+
+void AAstronautPawn::HandleThrottleDecrease(const FInputActionValue& Value)
+{
+	ThrottleDecreaseRaw = FMath::Clamp(Value.Get<float>(), 0.f, 1.f);
+}
+
+// ---------------------------------------------------------------------------
+// Kafa hareketi ve yakın bakış
+// ---------------------------------------------------------------------------
+
+void AAstronautPawn::RecenterHead()
+{
+	bRecentering = true;
+}
+
+void AAstronautPawn::UpdateHeadLook(float DeltaSeconds)
+{
+	// Hızlı odak: hedefe dönüş ya da önceki bakışa geri dönüş otomatik.
+	if (bQuickFocusAiming || bQuickFocusReturning)
+	{
+		float TargetYaw = SavedHeadYaw;
+		float TargetPitch = SavedHeadPitch;
+		bool bValid = true;
+		if (bQuickFocusAiming)
+		{
+			FVector Origin, Extent;
+			AActor* Target = QuickFocusTarget.Get();
+			bValid = Target != nullptr;
+			if (bValid)
+			{
+				Target->GetActorBounds(false, Origin, Extent);
+				bValid = ComputeHeadAnglesTo(Origin, TargetYaw, TargetPitch);
+			}
+		}
+
+		if (bValid)
+		{
+			HeadYaw = FMath::FInterpTo(HeadYaw, TargetYaw, DeltaSeconds, QuickFocusTurnSpeed);
+			HeadPitch = FMath::FInterpTo(HeadPitch, TargetPitch, DeltaSeconds, QuickFocusTurnSpeed);
+			SmoothedLook = FVector2D::ZeroVector;
+			if (FMath::IsNearlyEqual(HeadYaw, TargetYaw, 0.5f) && FMath::IsNearlyEqual(HeadPitch, TargetPitch, 0.5f))
+			{
+				bQuickFocusAiming = false;      // vardı: ince bakış serbest
+				bQuickFocusReturning = false;
+			}
+			HeadPivot->SetRelativeRotation(FRotator(HeadPitch, HeadYaw, 0.f));
+			return;
+		}
+		bQuickFocusAiming = false;
+		bQuickFocusReturning = false;
+	}
+
+	if (bRecentering)
+	{
+		HeadYaw = FMath::FInterpTo(HeadYaw, 0.f, DeltaSeconds, RecenterSpeed);
+		HeadPitch = FMath::FInterpTo(HeadPitch, RestHeadPitch, DeltaSeconds, RecenterSpeed);
+		SmoothedLook = FVector2D::ZeroVector;
+
+		if (FMath::IsNearlyZero(HeadYaw, 0.1f) && FMath::IsNearlyEqual(HeadPitch, RestHeadPitch, 0.1f))
+		{
+			bRecentering = false;
+		}
+	}
+	else
+	{
+		SmoothedLook = FMath::Vector2DInterpTo(SmoothedLook, LookInput, DeltaSeconds, LookSmoothing);
+
+		float Speed = HeadTurnSpeed;
+		// Nişan yardımı yalnızca Panel modunda; uçarken bakış hızı sabit kalsın.
+		if (ControlMode == EAstronautControlMode::Panel && FocusedActor.IsValid())
+		{
+			Speed *= FocusLookSlowdown;
+		}
+		if (bZoomHeld)
+		{
+			Speed *= ZoomLookSlowdown;
+		}
+		if (bQuickFocusHeld)
+		{
+			Speed *= QuickFocusLookSlowdown;
+		}
+
+		HeadYaw = FMath::Clamp(HeadYaw + static_cast<float>(SmoothedLook.X) * Speed * DeltaSeconds, -MaxHeadYaw, MaxHeadYaw);
+		HeadPitch = FMath::Clamp(HeadPitch + static_cast<float>(SmoothedLook.Y) * Speed * DeltaSeconds, MinHeadPitch, MaxHeadPitch);
+	}
+
+	// Koltuğa göreli dönüş: araç dünya uzayında nasıl dönerse dönsün geçerli.
+	HeadPivot->SetRelativeRotation(FRotator(HeadPitch, HeadYaw, 0.f));
+}
+
+void AAstronautPawn::UpdateZoom(float DeltaSeconds)
+{
+	const float TargetFOV = bQuickFocusHeld ? QuickFocusFOV : (bZoomHeld ? ZoomedFOV : DefaultFOV);
+	const float NewFOV = FMath::FInterpTo(Camera->FieldOfView, TargetFOV, DeltaSeconds, ZoomInterpSpeed);
+	Camera->SetFieldOfView(NewFOV);
+}
+
+// ---------------------------------------------------------------------------
+// Etkileşim odağı
+// ---------------------------------------------------------------------------
+
+void AAstronautPawn::UpdateFocusTrace()
+{
+	// Uçuş modunda odak yok: etiket parlamaz, kumanda titremez.
+	if (bFocusOnlyInPanelMode && ControlMode != EAstronautControlMode::Panel)
+	{
+		SetFocusedActor(nullptr);
+		return;
+	}
+
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	// FVector UE5'te çift duyarlıklıdır (LWC); dünya konumlarında float kullanılmaz.
+	const FVector Start = Camera->GetComponentLocation();
+	const FVector End = Start + Camera->GetForwardVector() * static_cast<double>(InteractionRange);
+
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(CockpitFocusTrace), /*bTraceComplex*/ false, this);
+
+	FHitResult Hit;
+	const bool bHit = World->SweepSingleByChannel(
+		Hit,
+		Start,
+		End,
+		FQuat::Identity,
+		InteractionTraceChannel,
+		FCollisionShape::MakeSphere(InteractionTraceRadius),
+		Params);
+
+	AActor* NewFocus = nullptr;
+	if (bHit)
+	{
+		AActor* HitActor = Hit.GetActor();
+		if (HitActor
+			&& HitActor->Implements<UInteractableInterface>()
+			&& IInteractableInterface::Execute_CanInteract(HitActor, this))
+		{
+			NewFocus = HitActor;
+		}
+	}
+
+	SetFocusedActor(NewFocus);
+}
+
+void AAstronautPawn::SetFocusedActor(AActor* NewFocus)
+{
+	AActor* OldFocus = FocusedActor.Get();
+	if (OldFocus == NewFocus)
+	{
+		return;
+	}
+
+	if (OldFocus)
+	{
+		IInteractableInterface::Execute_OnFocusEnd(OldFocus, this);
+	}
+
+	FocusedActor = NewFocus;
+
+	FText Prompt;
+	if (NewFocus)
+	{
+		IInteractableInterface::Execute_OnFocusBegin(NewFocus, this);
+		Prompt = IInteractableInterface::Execute_GetInteractionPrompt(NewFocus);
+
+		// Diegetic odak: kısa dokunsal darbe.
+		if (FocusForceFeedback)
+		{
+			if (APlayerController* PC = Cast<APlayerController>(GetController()))
+			{
+				PC->ClientPlayForceFeedback(FocusForceFeedback);
+			}
+		}
+	}
+
+	OnFocusedInteractableChanged.Broadcast(NewFocus, Prompt);
+}
+
+// ---------------------------------------------------------------------------
+// Kamera sarsıntısı
+// ---------------------------------------------------------------------------
+
+void AAstronautPawn::SetEngineVibration(float Intensity)
+{
+	APlayerCameraManager* CameraManager = GetCameraManager();
+	if (!CameraManager)
+	{
+		return;
+	}
+
+	Intensity = FMath::Clamp(Intensity, 0.f, 1.f);
+
+	if (Intensity <= KINDA_SMALL_NUMBER)
+	{
+		if (EngineShakeInstance)
+		{
+			CameraManager->StopCameraShake(EngineShakeInstance, /*bImmediately*/ false);
+			EngineShakeInstance = nullptr;
+		}
+		return;
+	}
+
+	if (!EngineVibrationShake)
+	{
+		return;
+	}
+
+	if (!EngineShakeInstance || EngineShakeInstance->IsFinished())
+	{
+		EngineShakeInstance = CameraManager->StartCameraShake(EngineVibrationShake, 1.f);
+	}
+
+	if (EngineShakeInstance)
+	{
+		EngineShakeInstance->ShakeScale = Intensity * EngineVibrationMaxScale;
+	}
+}
+
+void AAstronautPawn::PlayImpactShake(float Scale)
+{
+	if (!ImpactShake)
+	{
+		return;
+	}
+
+	if (APlayerCameraManager* CameraManager = GetCameraManager())
+	{
+		CameraManager->StartCameraShake(ImpactShake, Scale);
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Vizör
+// ---------------------------------------------------------------------------
+
+void AAstronautPawn::SetStressLevel(float NewStress)
+{
+	StressLevel = FMath::Clamp(NewStress, 0.f, 1.f);
+}
+
+void AAstronautPawn::SetGForceVignette(float NewAmount)
+{
+	GForceVignette = FMath::Clamp(NewAmount, 0.f, 1.f);
+}
+
+void AAstronautPawn::UpdateVisor(float DeltaSeconds)
+{
+	if (!VisorPostProcessMID && !VisorMeshMID)
+	{
+		return;
+	}
+
+	// Nefes döngüsü: stres arttıkça hızlanır ve buğu artar.
+	const float BreathRate = FMath::Lerp(
+		static_cast<float>(BreathRateRange.X),
+		static_cast<float>(BreathRateRange.Y),
+		StressLevel);
+
+	BreathPhase = FMath::Fmod(BreathPhase + DeltaSeconds * BreathRate * UE_TWO_PI, UE_TWO_PI);
+
+	const float BreathPulse = 0.5f + 0.5f * FMath::Sin(BreathPhase); // 0..1
+	const float Fog = FMath::Clamp(BaseFog + MaxBreathFog * StressLevel * BreathPulse, 0.f, 1.f);
+
+	// Vizöre kazınmış nişan: yalnızca Panel modunda, çok soluk.
+	float ReticleTarget = 0.f;
+	if (ControlMode == EAstronautControlMode::Panel)
+	{
+		ReticleTarget = ReticleOpacity * (FocusedActor.IsValid() ? ReticleFocusBoost : 1.f);
+	}
+	CurrentReticleOpacity = FMath::FInterpTo(CurrentReticleOpacity, FMath::Clamp(ReticleTarget, 0.f, 1.f), DeltaSeconds, ReticleInterpSpeed);
+	if (VisorPostProcessMID)
+	{
+		VisorPostProcessMID->SetScalarParameterValue(ReticleParameterName, CurrentReticleOpacity);
+	}
+
+	for (UMaterialInstanceDynamic* MID : { VisorPostProcessMID.Get(), VisorMeshMID.Get() })
+	{
+		if (MID)
+		{
+			MID->SetScalarParameterValue(FogParameterName, Fog);
+			MID->SetScalarParameterValue(VignetteParameterName, GForceVignette);
+		}
+	}
+}

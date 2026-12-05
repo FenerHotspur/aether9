@@ -1,0 +1,126 @@
+{
+ "sinir_ue_cm": [
+  [
+   -71.13,
+   -134.9,
+   -13.0
+  ],
+  [
+   158.99,
+   120.0,
+   165.51
+  ]
+ ],
+ "fbx": "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Kaynak_Varliklar\\Blender\\SM_A9_LM_Cockpit.fbx",
+ "blend": "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Kaynak_Varliklar\\Blender\\SM_A9_LM_Cockpit.blend",
+ "ucgen": 26908,
+ "yuva_ucgen": {
+  "M_A9_PaintedAluminum": 4076,
+  "M_A9_DarkSteel_Bakelite": 12208,
+  "M_A9_Cables_Fabrics": 10624
+ },
+ "blender": "5.3.0",
+ "olcum_dosyasi": "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/cockpit_real_measurements.json",
+ "goz": [
+  11.38,
+  0.02,
+  78.51
+ ],
+ "gorus_acisi_derece": -3.53,
+ "turetilen": {
+  "BX": 152.99,
+  "BZ": 60.36,
+  "win_bottom_z": 70.26,
+  "win_top_z": 147.51,
+  "ceil_z": 161.51,
+  "floor_z": -9.0,
+  "back_x": -66.13,
+  "wall0": 115.0,
+  "TILT": 0.14,
+  "YAWF": 0.24,
+  "MUL": 7.0
+ },
+ "pencere_yamuk_uv": [
+  [
+   13.0,
+   10.0
+  ],
+  [
+   67.0,
+   10.0
+  ],
+  [
+   58.0,
+   88.0
+  ],
+  [
+   22.0,
+   88.0
+  ]
+ ],
+ "parametreler": {
+  "BX": 152.99099731445312,
+  "tilt": 8.0,
+  "yawf": 14.0,
+  "mul": 7.0,
+  "win_h": 78.0,
+  "win_b": 54.0,
+  "win_t": 36.0,
+  "fr_w": 5.5,
+  "fr_d": 13.0,
+  "hood_crt": 6.0,
+  "lip_d": 16.0,
+  "cup_margin": 0.8,
+  "cup_w": 2.6,
+  "stick_h": 1.0,
+  "thr_h": 1.0,
+  "shield": 1.0,
+  "pro_CRT_Sol": 1.2959999999999998,
+  "pro_CRT_Sag": 1.2959999999999998,
+  "pro_FDAI": 1.2959999999999998,
+  "pro_UyariMatrisi": 6.0,
+  "pro_AnaAlarm": 6.0
+ },
+ "gorunurluk": [
+  {
+   "tur": 1,
+   "ucgen_yaklasik": 26912,
+   "ortulen": 148,
+   "hedef": 2755,
+   "ortuculer": [
+    "yuva_CRT_Sag",
+    "yuva_CRT_Sol",
+    "yuva_FDAI"
+   ]
+  },
+  {
+   "tur": 2,
+   "ucgen_yaklasik": 26912,
+   "ortulen": 128,
+   "hedef": 2755,
+   "ortuculer": [
+    "yuva_CRT_Sag",
+    "yuva_CRT_Sol",
+    "yuva_FDAI"
+   ]
+  },
+  {
+   "tur": 3,
+   "ucgen_yaklasik": 26912,
+   "ortulen": 80,
+   "hedef": 2755,
+   "ortuculer": [
+    "yuva_CRT_Sag",
+    "yuva_CRT_Sol",
+    "yuva_FDAI"
+   ]
+  },
+  {
+   "tur": 4,
+   "ucgen_yaklasik": 26912,
+   "ortulen": 0,
+   "hedef": 2755,
+   "ortuculer": []
+  }
+ ]
+}

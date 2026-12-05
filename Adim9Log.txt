@@ -1,0 +1,9 @@
+      SM_A9_Uyari_Lens: 24 üçgen
+      SM_A9_Uyari_Cerceve: 396 üçgen
+OK    Uyarı camı + çerçeve yeniden içe aktarıldı (3 sıra)
+OK    M_A9_Uyari: 12 kutucuk (BUS A acil durum devresinde)
+      panel: 12 kutucuk -> LOW_FUEL, SINK_RATE, CONTACT, PROG_ALARM, GIMBAL_LOCK, RCS_PRESS_LOW, BATT_LOW, O2_LOW, ENG_THRUST, BUS_A_FAIL, BUS_B_FAIL, LR_DATA
+OK    Panel: ENG THRST, BUS A, BUS B, LR DATA kutucukları ve etiketleri
+      seviye kaydı: True
+OK    Kaydet
+BITTI

@@ -1,0 +1,18 @@
+   M_A9_CRT: MaterialExpressionMultiply_3 x0.45 <- WearTex.G (True)
+   M_A9_CRT: MaterialExpressionMultiply_4 x0.90 <- WearTex.A (True)
+M_A9_CRT: 2 bağlantı
+   M_A9_Uyari: MaterialExpressionMultiply_6 x0.45 <- WearTex.G (True)
+   M_A9_Uyari: MaterialExpressionMultiply_8 x0.90 <- WearTex.A (True)
+M_A9_Uyari: 2 bağlantı
+   M_A9_DSKYEkran: MaterialExpressionMultiply_2 x0.45 <- WearTex.G (True)
+   M_A9_DSKYEkran: MaterialExpressionMultiply_3 x0.90 <- WearTex.A (True)
+M_A9_DSKYEkran: 2 bağlantı
+   M_A9_Lamba: MaterialExpressionMultiply_7 x0.45 <- WearTex.G (True)
+   M_A9_Lamba: MaterialExpressionMultiply_14 x0.90 <- WearTex.A (True)
+M_A9_Lamba: 2 bağlantı
+   M_A9_Cam: MaterialExpressionMultiply_1 x0.50 <- WearTex.G (True)
+   M_A9_Cam: MaterialExpressionMultiply_2 x0.90 <- WearTex.A (True)
+M_A9_Cam: 2 bağlantı
+   M_A9_Boya: MaterialExpressionMultiply_18 x1.00 <- WearTex.A (True)
+M_A9_Boya: 1 bağlantı
+BITTI

@@ -1,0 +1,13 @@
+OK    Boya master: Specular parametresi
+OK    Panel mat antrasit + ibre/DSKY zemin materyalleri
+OK    DSKY yazı materyali (M_A9_DSKYYazi)
+      8 kadran canlı (dikey hız, yatay hız, radar irtifa, ana yakıt, pitch, roll, gaz, RCS yakıt)
+OK    Kadranlar -> ACockpitGauge
+OK    8-Ball -> ACockpitFDAI
+OK    DSKY -> ACockpitDSKYDisplay
+      2 gölgesiz nokta ışık (uyarı matrisi: Bara A, ana alarm: Bara A kaybında)
+OK    Uyarı/alarm ışıkları
+OK    Aşınma: konsol/duvar daha mat, ince normal
+      seviye kaydı: True
+OK    Kaydet
+BITTI

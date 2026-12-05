@@ -1,0 +1,21 @@
+00:29.313  render           | Saved: 'C:\Users\Fener\Documents\Projelerim\Oyunlarim\Aether9\Kaynak_Varliklar\Blender\SM_A9_LM_Cockpit_onizleme.png'
+Info: Removed 290 vertices
+Info: Saved as "SM_A9_LM_Cockpit.blend"
+
+FBX export starting... 'C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Kaynak_Varliklar\\Blender\\SM_A9_LM_Cockpit.fbx'
+export finished in 0.0910 sec.
+A9_RAPOR {"ucgen": 26908, "yuva_ucgen": {"M_A9_PaintedAluminum": 4076, "M_A9_DarkSteel_Bakelite": 12208, "M_A9_Cables_Fabrics": 10624}, "gorunurluk": [{"tur": 1, "ucgen_yaklasik": 26912, "ortulen": 148, "hedef": 2755, "ortuculer": ["yuva_CRT_Sag", "yuva_CRT_Sol", "yuva_FDAI"]}, {"tur": 2, "ucgen_yaklasik": 26912, "ortulen": 128, "hedef": 2755, "ortuculer": ["yuva_CRT_Sag", "yuva_CRT_Sol", "yuva_FDAI"]}, {"tur": 3, "ucgen_yaklasik": 26912, "ortulen": 80, "hedef": 2755, "ortuculer": ["yuva_CRT_Sag", "yuva_CRT_Sol", "yuva_FDAI"]}, {"tur": 4, "ucgen_yaklasik": 26912, "ortulen": 0, "hedef": 2755, "ortuculer": []}]}
+A9_ONIZLEME C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Kaynak_Varliklar\Blender\SM_A9_LM_Cockpit_onizleme.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+
+---stderr---
+C:\Users\Fener\Documents\Projelerim\Oyunlarim\Aether9\Tools\blender\build_cockpit.py:397: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat = bpy.data.materials.get(name) or bpy.data.materials.new(name); mat.use_nodes = True
+C:\Users\Fener\Documents\Projelerim\Oyunlarim\Aether9\Tools\blender\build_cockpit.py:433: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  bpy.context.scene.collection.objects.link(o2); mt = bpy.data.materials.new("p"); mt.use_nodes = True
+C:\Users\Fener\Documents\Projelerim\Oyunlarim\Aether9\Tools\blender\build_cockpit.py:437: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gm = bpy.data.materials.new("ay"); gm.use_nodes = True; gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.45, 0.45, 0.43, 1)
+C:\Users\Fener\Documents\Projelerim\Oyunlarim\Aether9\Tools\blender\build_cockpit.py:444: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world = sc.world or bpy.data.worlds.new("w"); sc.world.use_nodes = True

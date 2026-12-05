@@ -1,0 +1,14 @@
+      doku: rocky_terrain_02 (Poly Haven, CC0)
+OK    Regolit dokusu
+OK    M_A9_Regolit (desatüre, iki ölçek, uzakta düz normal)
+OK    M_A9_Toz (yarı saydam şerit, örnek başına solma)
+      24 arazi parçası, LOD0 toplam 560096 üçgen
+OK    Arazi parçaları (LOD + tam çarpışma)
+      kaldırıldı: Zemin, Sutun_00, Sutun_01, Sutun_02, Sutun_03, Sutun_04, Sutun_05, Sutun_06, Sutun_07, Sutun_08, Sutun_09, Sutun_10, Sutun_11, Sutun_12, Sutun_13, Sutun_14, Sutun_15, Gokyuzu
+      güneş 12° (yaw 35), kaynak açısı 0.25°, CSM 300 m + DF gölge 4 km; yansıma 1800 lux soğuk gri
+OK    Vakum gökyüzü, sert güneş, yer yansıması
+      toz bileşeni: Plane + M_A9_Toz
+OK    Regolit tozu bağlandı
+      seviye kaydı: True
+OK    Kaydet
+BITTI

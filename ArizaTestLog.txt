@@ -1,0 +1,108 @@
+KURULUM: +700 m, VS -20, 28 şalter (MainBusB var)
+P63 başladı; V21 N69 -00025 (P66 hedef alçalma -2.5 m/s)
+[  0.0] P63 gerçek  697.3 AGC  731.5 radar  697.3 ΔH  -34.7 VS -20.05 gaz 0.30 itki 1.00 pitch  -0.0 roll  -0.0 | boz 0.00°/s² çalk 0.0 cm gimbal +0.00/+0.00 | DSKY V N    [] | -
+Arıza planı (Training -> boş olmalı): -
+== Sert gaz adımı: 2 sn tam gaz (çalkantı ve bozucu tork ölçümü)
+        [salınım] t 0.89 açısal hız -0.11/-0.15°/s boz 0.10°/s² çalk 16.4 cm
+        [salınım] t 1.14 açısal hız -0.11/-0.15°/s boz 0.07°/s² çalk 14.5 cm
+        [salınım] t 1.39 açısal hız -0.11/-0.15°/s boz 0.00°/s² çalk 15.0 cm
+        [salınım] t 1.64 açısal hız -0.11/-0.15°/s boz 0.03°/s² çalk 9.1 cm
+        [salınım] t 1.89 açısal hız -0.12/-0.15°/s boz 0.22°/s² çalk 1.7 cm
+[  2.0] P63 gerçek  658.8 AGC  669.3 radar  658.8 ΔH  -10.7 VS -16.47 gaz 1.00 itki 1.00 pitch  +0.3 roll  +0.2 | boz 0.32°/s² çalk 7.2 cm gimbal +0.35/-0.26 | DSKY V21 N69 -00025 +00150 -00050 [] | -
+        [salınım] t 2.14 açısal hız -0.13/-0.15°/s boz 0.35°/s² çalk 11.0 cm
+        [salınım] t 2.39 açısal hız -0.13/-0.06°/s boz 0.21°/s² çalk 13.7 cm
+        [salınım] t 2.64 açısal hız -0.13/0.04°/s boz 0.03°/s² çalk 8.7 cm
+        [salınım] t 2.89 açısal hız -0.12/0.07°/s boz 0.21°/s² çalk 1.1 cm
+        [salınım] t 3.14 açısal hız 0.04/0.11°/s boz 0.05°/s² çalk 4.0 cm
+        [salınım] t 3.39 açısal hız 0.04/0.11°/s boz 0.04°/s² çalk 6.5 cm
+        [salınım] t 3.64 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 25.9 cm
+        [salınım] t 3.89 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 38.2 cm
+[  4.0] P63 gerçek  631.5 AGC  635.0 radar  631.5 ΔH   -3.5 VS -13.29 gaz 0.00 itki 1.00 pitch  +0.2 roll  +0.3 | boz 0.00°/s² çalk 41.3 cm gimbal +0.38/-0.26 | DSKY V21 N69 -00025 +00150 -00050 [] | -
+        [salınım] t 4.14 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 42.4 cm
+        [salınım] t 4.39 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 42.4 cm
+        [salınım] t 4.64 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 42.4 cm
+== ARIZA: radar irtifa kayması +%25
+== ALT lambası yandı -> pilot V16 N66 ENTR, hızlı odak DSKY'ye
+[  4.9] P63 gerçek  619.7 AGC  621.9 radar  774.6 ΔH +152.7 VS -14.66 gaz 0.00 itki 1.00 pitch  +0.1 roll  +0.2 | boz 0.00°/s² çalk 42.4 cm gimbal +0.38/-0.26 | DSKY V21 N69 -00025 +00150 -00050 [ALT] | LR_DATA
+        [salınım] t 4.89 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 42.4 cm
+        [salınım] t 5.14 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 42.4 cm
+        [salınım] t 5.39 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 42.4 cm
+        [salınım] t 5.64 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 42.0 cm
+        [salınım] t 5.89 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 40.7 cm
+        [salınım] t 6.14 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 38.7 cm
+        [salınım] t 6.39 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 35.7 cm
+        [salınım] t 6.64 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 31.4 cm
+[  6.9] P63 gerçek  587.1 AGC  589.7 radar  742.0 ΔH +152.2 VS -17.90 gaz 0.00 itki 1.00 pitch  -0.1 roll  +0.2 | boz 0.00°/s² çalk 26.8 cm gimbal +0.38/-0.26 | DSKY V16 N66 +00593 +00745 +00152 [ALT] | LR_DATA
+        [salınım] t 6.89 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 26.3 cm
+        [salınım] t 7.14 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 20.6 cm
+>> EKRAN GÖRÜNTÜSÜ: DSKY_ALT_N66
+        [salınım] t 7.39 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 15.1 cm
+        [salınım] t 7.79 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 14.6 cm
+        [salınım] t 8.04 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 11.0 cm
+        [salınım] t 8.31 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 11.5 cm
+== ΔH +159 m okundu -> V22 N66 ENTR -00159 ENTR (radar ofset düzeltmesi)
+        [salınım] t 8.56 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 15.1 cm
+        [salınım] t 8.81 açısal hız 0.03/0.10°/s boz 0.00°/s² çalk 19.4 cm
+[  8.9] P63 gerçek  555.5 AGC  551.7 radar  710.4 ΔH +158.7 VS -20.55 gaz 0.04 itki 1.00 pitch  -0.3 roll  +0.1 | boz 0.15°/s² çalk 21.2 cm gimbal +0.37/-0.24 | DSKY V22 N +00555 +00714 +00159 [ALT] | LR_DATA
+[ 10.0] P63 gerçek  531.2 AGC  527.6 radar  686.1 ΔH   -0.5 VS -21.29 gaz 0.15 itki 1.00 pitch  -0.3 roll  -0.0 | boz 0.04°/s² çalk 17.9 cm gimbal +0.16/-0.12 | DSKY V22 N66 +00528 +00527 +00159 [] | -
+[ 11.3] P64 gerçek  503.6 AGC  499.9 radar  658.5 ΔH   -0.4 VS -21.37 gaz 0.75 itki 1.00 pitch  -0.2 roll  -0.1 | boz 0.08°/s² çalk 15.3 cm gimbal +0.42/-0.29 | DSKY V22 N66 +00516 +00516 +00000 [KEYREL] | SINK_RATE | MASTER ALARM
+>> EKRAN GÖRÜNTÜSÜ: DSKY_N66_duzeltildi
+[ 13.3] P64 gerçek  472.6 AGC  465.1 radar  627.5 ΔH   +3.5 VS -16.06 gaz 1.00 itki 1.00 pitch  -0.3 roll  -0.3 | boz 1.34°/s² çalk 28.4 cm gimbal +0.31/-0.19 | DSKY V22 N66 +00473 +00478 +00006 [KEYREL] | SINK_RATE | MASTER ALARM
+== ARIZA: kısmi itki kaybı -> %75
+[ 15.3] P64 gerçek  448.0 AGC  443.1 radar  602.9 ΔH   +0.8 VS  -9.21 gaz 0.74 itki 0.75 pitch  -0.3 roll  -0.3 | boz 0.70°/s² çalk 29.0 cm gimbal +0.30/-0.19 | DSKY V22 N66 +00450 +00452 +00001 [KEYREL] | ENG_THRUST,SINK_RATE | MASTER ALARM
+[ 17.3] P64 gerçek  431.3 AGC  427.3 radar  586.2 ΔH   -0.0 VS  -8.06 gaz 0.23 itki 0.75 pitch  -0.2 roll  -0.2 | boz 0.08°/s² çalk 2.8 cm gimbal +0.20/-0.10 | DSKY V22 N66 +00433 +00433 +00000 [KEYREL] | ENG_THRUST,SINK_RATE | MASTER ALARM
+[ 19.4] P64 gerçek  413.3 AGC  409.5 radar  568.3 ΔH   -0.3 VS -10.25 gaz 0.00 itki 0.75 pitch  -0.2 roll  -0.2 | boz 0.00°/s² çalk 33.2 cm gimbal +0.46/-0.35 | DSKY V22 N66 +00417 +00417 +00000 [KEYREL] | ENG_THRUST,SINK_RATE | MASTER ALARM
+[ 21.4] P64 gerçek  389.9 AGC  386.1 radar  544.8 ΔH   -0.3 VS -12.85 gaz 0.11 itki 0.75 pitch  -0.1 roll  -0.1 | boz 0.17°/s² çalk 23.1 cm gimbal +0.26/-0.14 | DSKY V22 N66 +00396 +00396 +00000 [KEYREL] | ENG_THRUST,SINK_RATE | MASTER ALARM
+[ 23.4] P64 gerçek  363.1 AGC  359.4 radar  518.0 ΔH   -0.4 VS -13.65 gaz 0.33 itki 0.75 pitch  -0.1 roll  -0.3 | boz 0.11°/s² çalk 16.6 cm gimbal +0.32/-0.20 | DSKY V22 N66 +00370 +00370 +00000 [KEYREL] | ENG_THRUST,SINK_RATE | MASTER ALARM
+[ 25.4] P64 gerçek  336.2 AGC  332.5 radar  491.1 ΔH   -0.4 VS -13.06 gaz 0.47 itki 0.75 pitch  -0.1 roll  -0.2 | boz 0.04°/s² çalk 3.6 cm gimbal +0.21/-0.14 | DSKY V22 N66 +00343 +00343 +00000 [KEYREL] | ENG_THRUST,SINK_RATE | MASTER ALARM
+[ 27.4] P64 gerçek  311.2 AGC  307.5 radar  466.1 ΔH   -0.4 VS -11.97 gaz 0.46 itki 0.75 pitch  -0.2 roll  -0.1 | boz 0.00°/s² çalk 10.5 cm gimbal +0.14/-0.05 | DSKY V22 N66 +00317 +00317 +00000 [KEYREL] | ENG_THRUST,SINK_RATE | MASTER ALARM
+== ARIZA: 1202
+[ 28.3] P64 gerçek  299.8 AGC  296.1 radar  454.8 ΔH   -0.4 VS -11.54 gaz 0.42 itki 0.75 pitch  -0.2 roll  -0.1 | boz 0.00°/s² çalk 11.3 cm gimbal +0.31/-0.14 | DSKY V22 N66 +01202 +00000 +00000 [PROG,KEYREL] | ENG_THRUST,PROG_ALARM,SINK_RATE | MASTER ALARM
+== Pilot RSET
+[ 30.3] P64 gerçek  277.2 AGC  273.5 radar  432.1 ΔH   -0.4 VS -11.21 gaz 0.32 itki 0.75 pitch  -0.2 roll  -0.0 | boz 0.00°/s² çalk 3.8 cm gimbal +0.18/-0.07 | DSKY V22 N66 +01202 +00000 +00000 [PROG,KEYREL] | ENG_THRUST,PROG_ALARM,SINK_RATE | MASTER ALARM
+[ 30.3] P64 gerçek  277.0 AGC  273.3 radar  431.9 ΔH   -0.4 VS -11.21 gaz 0.32 itki 0.75 pitch  -0.2 roll  -0.0 | boz 0.00°/s² çalk 3.6 cm gimbal +0.18/-0.08 | DSKY V22 N66 +01202 +00000 +00000 [KEYREL] | ENG_THRUST,SINK_RATE | MASTER ALARM
+[ 32.3] P64 gerçek  254.4 AGC  250.7 radar  409.3 ΔH   -0.4 VS -11.52 gaz 0.26 itki 0.75 pitch  -0.2 roll  +0.0 | boz 0.00°/s² çalk 5.2 cm gimbal +0.17/-0.03 | DSKY V22 N66 +00259 +00259 +00000 [KEYREL] | ENG_THRUST,SINK_RATE | MASTER ALARM
+[ 34.3] P64 gerçek  230.8 AGC  227.1 radar  385.7 ΔH   -0.4 VS -12.04 gaz 0.26 itki 0.75 pitch  -0.3 roll  +0.1 | boz 0.00°/s² çalk 6.8 cm gimbal +0.25/-0.08 | DSKY V22 N66 +00236 +00236 +00000 [KEYREL] | ENG_THRUST,SINK_RATE | MASTER ALARM
+== ARIZA: Bara B sigortası
+[ 36.3] P64 gerçek  205.6 AGC  201.9 radar  360.5 ΔH   -0.4 VS -13.83 gaz 0.44 itki 0.75 pitch  -0.3 roll  +0.2 | boz 0.00°/s² çalk 14.5 cm gimbal +0.19/-0.03 | DSKY V22 N66 +00212 +00211 +00000 [KEYREL] | BUS_B_FAIL,SINK_RATE | MASTER ALARM
+== Pilot: Bara B şalteri KAPALI
+== Pilot: Bara B şalteri AÇIK (sigorta sıfırlandı)
+[ 38.3] P64 gerçek  175.3 AGC  171.5 radar  330.2 ΔH   -0.4 VS -15.18 gaz 0.91 itki 0.75 pitch  -0.3 roll  +0.2 | boz 0.77°/s² çalk 28.2 cm gimbal +0.16/+0.01 | DSKY V22 N66 +00183 +00183 +00000 [KEYREL] | ENG_THRUST,SINK_RATE | MASTER ALARM
+[ 40.0] P66 gerçek  153.6 AGC  149.9 radar  308.5 ΔH   -0.4 VS -11.73 gaz 0.84 itki 0.75 pitch  -0.2 roll  +0.3 | boz 0.11°/s² çalk 5.9 cm gimbal +0.25/-0.03 | DSKY V22 N66 +00154 +00154 +00000 [KEYREL] | ENG_THRUST,SINK_RATE | MASTER ALARM
+[ 42.0] P66 gerçek  135.1 AGC  131.4 radar  290.0 ΔH   -0.4 VS  -6.70 gaz 1.00 itki 0.75 pitch  -0.2 roll  +0.2 | boz 0.14°/s² çalk 6.7 cm gimbal +0.23/-0.00 | DSKY V22 N66 +00134 +00134 +00000 [KEYREL] | ENG_THRUST,SINK_RATE | MASTER ALARM
+[ 44.0] P66 gerçek  125.6 AGC  121.9 radar  280.5 ΔH   -0.4 VS  -3.34 gaz 0.59 itki 0.75 pitch  -0.2 roll  +0.2 | boz 0.07°/s² çalk 9.4 cm gimbal +0.23/+0.02 | DSKY V22 N66 +00123 +00123 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 46.0] P66 gerçek  120.5 AGC  116.8 radar  275.4 ΔH   -0.4 VS  -2.00 gaz 0.42 itki 0.75 pitch  -0.3 roll  +0.1 | boz 0.12°/s² çalk 19.8 cm gimbal +0.20/+0.02 | DSKY V22 N66 +00118 +00117 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 48.0] P66 gerçek  117.0 AGC  113.2 radar  271.9 ΔH   -0.4 VS  -1.66 gaz 0.32 itki 0.75 pitch  -0.1 roll  +0.1 | boz 0.04°/s² çalk 1.0 cm gimbal +0.07/+0.07 | DSKY V22 N66 +00114 +00114 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 50.0] P66 gerçek  113.5 AGC  109.8 radar  268.4 ΔH   -0.4 VS  -1.84 gaz 0.28 itki 0.75 pitch  +0.1 roll  +0.0 | boz 0.03°/s² çalk 13.0 cm gimbal -0.00/+0.09 | DSKY V22 N66 +00110 +00110 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 52.0] P66 gerçek  109.5 AGC  105.8 radar  264.4 ΔH   -0.4 VS  -2.16 gaz 0.28 itki 0.75 pitch  +0.2 roll  -0.1 | boz 0.00°/s² çalk 10.1 cm gimbal +0.15/+0.06 | DSKY V22 N66 +00107 +00106 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 54.0] P66 gerçek  104.9 AGC  101.2 radar  259.8 ΔH   -0.4 VS  -2.42 gaz 0.29 itki 0.75 pitch  +0.3 roll  -0.1 | boz 0.00°/s² çalk 0.8 cm gimbal +0.07/+0.09 | DSKY V22 N66 +00102 +00102 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 56.0] P66 gerçek   99.9 AGC   96.2 radar  254.8 ΔH   -0.4 VS  -2.55 gaz 0.31 itki 0.75 pitch  +0.3 roll  -0.2 | boz 0.00°/s² çalk 8.0 cm gimbal -0.01/+0.11 | DSKY V22 N66 +00097 +00097 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 58.0] P66 gerçek   94.8 AGC   91.1 radar  249.7 ΔH   -0.4 VS  -2.59 gaz 0.32 itki 0.75 pitch  +0.2 roll  -0.2 | boz 0.00°/s² çalk 4.3 cm gimbal +0.08/+0.10 | DSKY V22 N66 +00092 +00092 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 60.0] P66 gerçek   89.6 AGC   85.9 radar  244.5 ΔH   -0.4 VS  -2.57 gaz 0.32 itki 0.75 pitch  +0.1 roll  -0.3 | boz 0.00°/s² çalk 3.3 cm gimbal +0.06/+0.12 | DSKY V22 N66 +00087 +00087 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 62.0] P66 gerçek   84.5 AGC   80.8 radar  239.4 ΔH   -0.4 VS  -2.53 gaz 0.32 itki 0.75 pitch  +0.1 roll  -0.3 | boz 0.00°/s² çalk 4.7 cm gimbal -0.01/+0.14 | DSKY V22 N66 +00082 +00081 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 64.0] P66 gerçek   79.5 AGC   75.8 radar  234.4 ΔH   -0.4 VS  -2.50 gaz 0.32 itki 0.75 pitch  -0.0 roll  -0.2 | boz 0.00°/s² çalk 0.1 cm gimbal +0.01/+0.15 | DSKY V22 N66 +00077 +00076 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 66.0] P66 gerçek   74.5 AGC   70.8 radar  229.4 ΔH   -0.4 VS  -2.49 gaz 0.31 itki 0.75 pitch  -0.1 roll  -0.2 | boz 0.00°/s² çalk 3.3 cm gimbal +0.03/+0.15 | DSKY V22 N66 +00072 +00071 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 68.0] P66 gerçek   69.5 AGC   65.8 radar  224.4 ΔH   -0.4 VS  -2.49 gaz 0.31 itki 0.75 pitch  -0.2 roll  -0.1 | boz 0.00°/s² çalk 1.7 cm gimbal -0.02/+0.17 | DSKY V22 N66 +00067 +00066 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 70.0] P66 gerçek   64.5 AGC   60.8 radar  219.4 ΔH   -0.4 VS  -2.49 gaz 0.31 itki 0.75 pitch  -0.2 roll  -0.1 | boz 0.00°/s² çalk 1.5 cm gimbal -0.03/+0.18 | DSKY V22 N66 +00062 +00061 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 72.0] P66 gerçek   59.5 AGC   55.8 radar  214.5 ΔH   -0.4 VS  -2.49 gaz 0.31 itki 0.75 pitch  -0.3 roll  -0.1 | boz 0.00°/s² çalk 1.9 cm gimbal -0.01/+0.19 | DSKY V22 N66 +00057 +00056 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 74.0] P66 gerçek   54.6 AGC   50.8 radar  209.5 ΔH   -0.4 VS  -2.50 gaz 0.31 itki 0.75 pitch  -0.3 roll  -0.0 | boz 0.00°/s² çalk 0.0 cm gimbal -0.04/+0.20 | DSKY V22 N66 +00052 +00051 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 76.0] P66 gerçek   49.6 AGC   45.9 radar  204.5 ΔH   -0.4 VS  -2.50 gaz 0.31 itki 0.75 pitch  -0.2 roll  +0.0 | boz 0.00°/s² çalk 1.4 cm gimbal -0.06/+0.21 | DSKY V22 N66 +00047 +00046 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 78.0] P66 gerçek   44.6 AGC   40.9 radar  199.5 ΔH   -0.4 VS  -2.50 gaz 0.31 itki 0.75 pitch  -0.2 roll  +0.1 | boz 0.00°/s² çalk 0.7 cm gimbal -0.05/+0.22 | DSKY V22 N66 +00042 +00041 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+>> EKRAN GÖRÜNTÜSÜ: P66_arizali_son_inis
+[ 80.2] P66 gerçek   39.9 AGC   35.4 radar  194.8 ΔH   +0.5 VS  -2.50 gaz 0.31 itki 0.75 pitch  -0.1 roll  +0.1 | boz 0.00°/s² çalk 0.4 cm gimbal -0.06/+0.24 | DSKY V22 N66 +00037 +00036 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 82.2] P66 gerçek   34.8 AGC   30.9 radar  189.8 ΔH   -0.2 VS  -2.50 gaz 0.31 itki 0.75 pitch  -0.1 roll  +0.1 | boz 0.00°/s² çalk 0.9 cm gimbal -0.08/+0.25 | DSKY V22 N66 +00032 +00032 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 84.2] P66 gerçek   29.8 AGC   26.0 radar  184.7 ΔH   -0.3 VS  -2.50 gaz 0.31 itki 0.75 pitch  -0.0 roll  +0.2 | boz 0.00°/s² çalk 0.2 cm gimbal -0.09/+0.26 | DSKY V22 N66 +00028 +00027 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 86.2] P66 gerçek   24.8 AGC   21.1 radar  179.7 ΔH   -0.4 VS  -2.50 gaz 0.31 itki 0.75 pitch  +0.0 roll  +0.2 | boz 0.00°/s² çalk 0.5 cm gimbal -0.09/+0.27 | DSKY V22 N66 +00023 +00022 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 88.3] P66 gerçek   19.8 AGC   16.1 radar  174.7 ΔH   -0.4 VS  -2.50 gaz 0.31 itki 0.75 pitch  +0.0 roll  +0.3 | boz 0.00°/s² çalk 0.4 cm gimbal -0.11/+0.28 | DSKY V22 N66 +00018 +00017 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 90.3] P66 gerçek   14.8 AGC   11.1 radar  169.8 ΔH   -0.4 VS  -2.50 gaz 0.31 itki 0.75 pitch  +0.1 roll  +0.3 | boz 0.00°/s² çalk 0.2 cm gimbal -0.12/+0.29 | DSKY V22 N66 +00013 +00012 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 92.3] P66 gerçek    9.8 AGC    6.1 radar  164.8 ΔH   -0.4 VS  -2.50 gaz 0.31 itki 0.75 pitch  +0.1 roll  +0.2 | boz 0.00°/s² çalk 0.4 cm gimbal -0.12/+0.30 | DSKY V22 N66 +00008 +00007 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 94.3] P66 gerçek    4.9 AGC    1.1 radar  159.8 ΔH   -0.4 VS  -2.50 gaz 0.31 itki 0.75 pitch  +0.2 roll  +0.2 | boz 0.00°/s² çalk 0.1 cm gimbal -0.14/+0.31 | DSKY V22 N66 +00003 +00002 +00000 [KEYREL] | ENG_THRUST | MASTER ALARM
+[ 96.3] P66 gerçek    0.0 AGC   -0.0 radar  154.9 ΔH   -4.1 VS  -3.48 gaz 0.00 itki 0.75 pitch  +0.2 roll  +0.1 | boz 0.00°/s² çalk 20.0 cm gimbal -0.15/+0.34 | DSKY V22 N66 +00000 -00003 -00003 [KEYREL] | CONTACT,ENG_THRUST | MASTER ALARM
+[ 96.7] P68 gerçek    0.0 AGC   -0.0 radar  154.9 ΔH   -4.1 VS  -4.12 gaz 0.00 itki 0.75 pitch  +0.2 roll  +0.1 | boz 0.00°/s² çalk 29.3 cm gimbal -0.15/+0.34 | DSKY V22 N66 +00000 -00004 -00004 [KEYREL] | CONTACT,ENG_THRUST | MASTER ALARM
+İNİŞ. Arıza günlüğü: RADAR_BIAS: 2>(test) P63 620m t5; PARTIAL_THRUST_LOSS: 7>(test) P64 450m t15; PROGRAM_ALARM1202: 8>(test) P64 300m t28; BUS_B_TRIP: 6>(test) P64 220m t35
+En büyük bozucu ivme 1.54°/s², en büyük çalkantı 42.4 cm, adım sırasında en büyük açısal hız 0.28°/s
+[ 98.7] P68 gerçek    0.0 AGC   -0.0 radar  154.9 ΔH   -4.1 VS  -0.00 gaz 0.00 itki 0.75 pitch  +0.0 roll  -0.0 | boz 0.00°/s² çalk 25.3 cm gimbal -0.15/+0.34 | DSKY V22 N66 +00000 -00004 -00004 [KEYREL] | CONTACT,ENG_THRUST | MASTER ALARM
+>> EKRAN GÖRÜNTÜSÜ: P68
+[100.7] P68 gerçek    0.0 AGC   -0.0 radar  154.9 ΔH   -4.1 VS   0.00 gaz 0.00 itki 0.75 pitch  +0.0 roll  -0.0 | boz 0.00°/s² çalk 11.7 cm gimbal -0.15/+0.34 | DSKY V22 N66 +00000 -00004 -00004 [KEYREL] | CONTACT,ENG_THRUST | MASTER ALARM
+[101.7] P68 gerçek    0.0 AGC   -0.0 radar  154.9 ΔH   -4.1 VS   0.00 gaz 0.00 itki 0.75 pitch  +0.0 roll  -0.0 | boz 0.00°/s² çalk 21.6 cm gimbal -0.15/+0.34 | DSKY V22 N66 +00000 -00004 -00004 [KEYREL] | CONTACT,ENG_THRUST | MASTER ALARM
+BITTI

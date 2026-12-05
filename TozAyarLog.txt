@@ -1,0 +1,6 @@
+DustDensity = 2.6
+DustGlow = 480.0
+DustReachM = 300.0
+24 arazi parçasına MI_A9_Regolit atandı
+seviye kaydı: True
+BITTI

@@ -1,0 +1,3 @@
+Kokpit_Yan_Sol: (5, -95, 112) 1300 cd, yarıçap 105 (CRT camlarına ulaşmaz)
+Kokpit_Yan_Sag: (5, 95, 112) 1300 cd, yarıçap 105 (CRT camlarına ulaşmaz)
+seviye kaydı: True
