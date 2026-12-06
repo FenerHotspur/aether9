@@ -63,7 +63,7 @@ def spawn_mesh(mesh, label, rel_loc, scale=V(1, 1, 1), collide=False):
     a.set_actor_enable_collision(collide); return a
 # onceki calismanin ekledikleri (tekrar calistirilabilir)
 for lab, a in list(acts.items()):
-    if "A9_Demo_Yeni" in [str(t) for t in a.tags]: eas.destroy_actor(a)
+    if "A9_Demo_Yeni" in [str(t) for t in a.tags] or lab == "A9F2_Kamera": eas.destroy_actor(a)
 acts = {a.get_actor_label(): a for a in eas.get_all_level_actors()}
 def tagnew(a): a.tags = list(a.tags) + ["A9_Demo_Yeni"]; return a
 # tekrar calistirilabilirlik: tasinan eski aktorleri once L_Test'teki ORIJINAL donusumlerine geri al (Saved/A9_Dok_L_Test.json)
@@ -72,18 +72,20 @@ def restore(a):
     d = ORJ.get(a.get_actor_label())
     if not d: rep["uyari"].append("orijinal yok " + a.get_actor_label()); return
     a.set_actor_transform(unreal.Transform(V(*d["konum"]), rr(d["rot"][0], d["rot"][1], d["rot"][2]), V(*d["olcek"])), False, True)
-for k in ("K3D_UyariPanel", "K3D_AnaAlarmPanel", "K3D_AlarmYazi", "K3D_Isik_AnaAlarm", "K3D_Isik_UyariMatrisi", "K3D_DSKY_Yazi") + tuple(f"K3D_UyariYazi_{i}" for i in range(12)):
+for k in ("K3D_CRT_Sol", "K3D_CRT_Sag", "K3D_UyariPanel", "K3D_AnaAlarmPanel", "K3D_AlarmYazi", "K3D_Isik_AnaAlarm", "K3D_Isik_UyariMatrisi", "K3D_DSKY_Yazi") + tuple(f"K3D_UyariYazi_{i}" for i in range(12)):
     if k in acts: restore(acts[k])
 
 # ---------------------------------------------------------------- 1) eski kokpit gorselleri: gizle (silme)
 ESKI_GORSEL = ("K3D_LM_Kokpit", "K3D_AnaPanel", "K3D_SalterRafi", "K3D_SolKonsol", "K3D_SagKonsol", "K3D_KoltukOturak", "K3D_KoltukSirt",
-               "K3D_CRT_Sol_Cerceve", "K3D_CRT_Sag_Cerceve", "K3D_CRT_Sol", "K3D_CRT_Sag", "K3D_UyariMatrisi_Cerceve", "K3D_AnaAlarm_Govde",
+               "K3D_CRT_Sol_Cerceve", "K3D_CRT_Sag_Cerceve", "K3D_UyariMatrisi_Cerceve", "K3D_AnaAlarm_Govde",
                "K3D_DSKY_Govde", "K3D_DSKY_Ekran", "K3D_DSKY_Kaide")
 crt_mat = None
 for lab, a in acts.items():
     if lab == "K3D_CRT_Sol":
         c = a.get_component_by_class(unreal.StaticMeshComponent); crt_mat = c.get_material(0) if c else None
-    if lab in ESKI_GORSEL or lab.startswith(("K3D_Kadran_", "K3D_Detay_")) or a.get_class().get_name() == "CockpitGauge":
+    if a.get_class().get_name() == "CockpitGauge":
+        continue   # FAZ 2: gostergeler gizlenmez, asagida yeni ibrelere gecirilir
+    if lab in ESKI_GORSEL or lab.startswith(("K3D_Kadran_", "K3D_Detay_")):
         hide(a, "eski gorsel")
 rep["crt_mat"] = crt_mat.get_path_name() if crt_mat else None
 
@@ -196,7 +198,8 @@ annun = acts.get("K3D_UyariPanel"); legends = [a for k, a in acts.items() if k.s
 cdr = [P[f"Uyari_Matrisi_CDR_L{r}{c}"]["konum_cm"] for r in range(5) for c in range(2)]
 cen = [sum(x[i] for x in cdr) / len(cdr) for i in range(3)]
 n_out = P["Uyari_Matrisi_CDR_L00"]["eksen"]
-move_group(annun, legends, lp([cen[0] + n_out[0] * 1.0, -20.0, cen[2] + n_out[2] * 1.0]), fit_rot(annun, annun.get_actor_location(), n_out) if annun else None, 15.0, "uyari_12")
+# BATCH 1: DSKY cercevesi/ust kiris arkasinda kalmasin -> bos CDR matris yuvalari (y -16..-9) ve FDAI (y<-31) arasina: y -24.5, 1.5 cm asagi, genislik 12 cm
+move_group(annun, legends, lp([cen[0] + n_out[0] * 1.0, -24.5, cen[2] + n_out[2] * 1.0 - 1.5]), fit_rot(annun, annun.get_actor_location(), n_out) if annun else None, 12.0, "uyari_12")
 for k in [k for k in P if k.startswith("Uyari_Matrisi_CDR_")]: kullanilan.add(k)   # yerini eski calisan panel aldi
 alarm = acts.get("K3D_AnaAlarmPanel"); amem = [acts[k] for k in ("K3D_AlarmYazi", "K3D_Isik_AnaAlarm") if k in acts]
 pa = P["Ana_Alarm_CDR"]
@@ -222,15 +225,34 @@ if disp:
     disp.tags = [t for t in disp.tags if str(t) != "QuickFocus"] + ["QuickFocus"]; rep["hizli_odak"] = disp.get_actor_label()
 else: rep["hata"].append("DSKY ekran aktoru yok")
 
-# CRT: yeni ekran yuzeyleri + eski calisan CRT materyali
-for pid in ("CRT_Sol_Ekran", "CRT_Sag_Ekran"):
-    m = ke_mesh(pid)
-    if m:
-        a = tagnew(spawn_mesh(m, "A9_Demo_" + pid, lp(P[pid]["konum_cm"]), V(100, 100, 100)))
-        if crt_mat:
-            c = a.get_component_by_class(unreal.StaticMeshComponent)
-            for i in range(c.get_num_materials()): c.set_material(i, crt_mat)
-        kullanilan.add(pid)
+# CRT (BATCH 1): yeni KE ekran yuzeyinin UV'si animasyonlu CRT materyalini gostermiyor (kara ekran).
+# Calisan eski CRT ekran aktorleri (SM_A9_CRT_Ekran + MI_A9_CRT) yeni CRT pencerelerine rijit tasinir ve olceklenir.
+for side, pid in (("Sol", "CRT_Sol_Ekran"), ("Sag", "CRT_Sag_Ekran")):
+    old = acts.get("K3D_CRT_" + side); m = ke_mesh(pid)
+    if not old or not m: rep["hata"].append("CRT yok " + side); continue
+    old.set_actor_hidden_in_game(False)
+    try: old.set_editor_property("hidden", False)
+    except Exception: pass
+    old.tags = [t for t in old.tags if str(t) != "A9_Demo_EskiGizli"]
+    bx = m.get_bounds().box_extent; w = 2.0 * 100.0 * min(bx.y, max(bx.x, bx.z)) * 0.95
+    eks = P[pid]["eksen"]; p = P[pid]["konum_cm"]
+    move_group(old, [], lp([p[0] + eks[0] * 0.25, p[1], p[2] + eks[2] * 0.25]), fit_rot(old, old.get_actor_location(), eks), w, "crt_" + side)
+    kullanilan.add(pid)
+
+# DSKY durum lambalari (14): grenli lamba malzemesi uzaktan sari cizgi gibi gorunuyordu -> temiz sonuk EL malzemesi
+dsky_lamba_mat = unreal.load_asset("/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_EL_Sonuk")
+DSKY_LAMBA = {pid for pid, p in P.items() if p.get("tur") == "dsky_lamba"}
+rep["dsky_lamba"] = len(DSKY_LAMBA)
+
+# BATCH 1: kabin zemini. Yeni kabugun "Zemin" yuzu tek tarafli ve icten gorunmuyor (hikaye kapaliyken ay yuzeyi gorunuyordu).
+# Geometriye dokunmadan ustune iki ince zemin plakasi (yeni koordinat: z=366 cm; arka x -80..15 y+-110, on x 15..131 y+-55).
+zmat = unreal.load_asset("/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Koyu_Metal") or unreal.load_asset("/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Yapi_Alu")
+plane = unreal.load_asset("/Engine/BasicShapes/Plane")
+for ad, (x0, x1, hw) in {"Arka": (-80.0, 15.0, 110.0), "On": (15.0, 131.0, 55.0)}.items():
+    a = tagnew(spawn_mesh(plane, "A9_Demo_Zemin_" + ad, lp([(x0 + x1) / 2.0, 0.0, 366.3]), V((x1 - x0) / 100.0, 2.0 * hw / 100.0, 1.0)))
+    if zmat: a.static_mesh_component.set_material(0, zmat)
+    a.static_mesh_component.set_cast_shadow(False)
+rep["zemin"] = zmat.get_path_name() if zmat else "malzeme yok"
 
 # geri kalan tum yeni parcalar: gorsel (etkilesimsiz) olarak yerinde
 n_dekor = 0
@@ -238,7 +260,10 @@ for pid, p in P.items():
     if pid in kullanilan: continue
     m = ke_mesh(pid)
     if not m: continue
-    tagnew(spawn_mesh(m, "A9_Demo_KE_" + pid, lp(p["konum_cm"]), V(100, 100, 100))); n_dekor += 1
+    d = tagnew(spawn_mesh(m, "A9_Demo_KE_" + pid, lp(p["konum_cm"]), V(100, 100, 100))); n_dekor += 1
+    if pid in DSKY_LAMBA and dsky_lamba_mat:
+        sc = d.static_mesh_component
+        for i in range(sc.get_num_materials()): sc.set_material(i, dsky_lamba_mat)
 rep["dekor_parca"] = n_dekor
 
 # ---------------------------------------------------------------- 4) isiklar: eski kokpit isiklarini yeni kabine tasi
