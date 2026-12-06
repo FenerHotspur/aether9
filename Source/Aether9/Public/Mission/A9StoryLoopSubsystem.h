@@ -99,6 +99,9 @@ private:
 	bool bTouchdownBound = false;
 	bool bFlashbackDone = false;
 	bool bAlarmLoopOn = false;
+	/** İlk turun başlangıç yakıtı (kg); her yeniden başlatmada buna dönülür. < 0 = henüz alınmadı. */
+	float LoopStartMainFuelKg = -1.f;
+	float LoopStartRCSFuelKg = -1.f;
 
 	TWeakObjectPtr<ASpacecraftActor> Craft;
 	TWeakObjectPtr<UCameraComponent> FlashCamera;

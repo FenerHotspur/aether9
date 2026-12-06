@@ -197,6 +197,19 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 		PlayOneShot(SndTubeWarm, 0.8f);
 		break;
 
+	case EA9StoryPhase::Descent:
+		// ilk turun başlangıç yakıtı: sonraki turlar buna döner
+		if (LoopStartMainFuelKg < 0.f && C && C->GetSystemsComponent())
+		{
+			const FShipSystemsState& St = C->GetSystemsComponent()->GetState();
+			if (St.MainFuelKg > 0.f)
+			{
+				LoopStartMainFuelKg = St.MainFuelKg;
+				LoopStartRCSFuelKg = St.RCSFuelKg;
+			}
+		}
+		break;
+
 	case EA9StoryPhase::Crisis:
 		if (C)
 		{
@@ -312,6 +325,17 @@ void UA9StoryLoopSubsystem::StartDescent()
 	}
 	C->ResetLandingState();
 	C->GetFailureDirector()->ClearAllFailures();
+	// Döngü bağlantısı: önceki turun kilitli MASTER ALARM'ı, gaz kolu ve yakıt tüketimi yeni tura taşınmaz
+	// (aksi halde 2. tur alarm lambası/sesi yanık ve eksik yakıtla başlar).
+	if (UCautionWarningComponent* CW = C->GetCautionWarningComponent())
+	{
+		CW->AcknowledgeMasterAlarm();
+	}
+	C->SetThrottleLever(0.f);
+	if (LoopStartMainFuelKg >= 0.f && C->GetSystemsComponent())
+	{
+		C->GetSystemsComponent()->SetResourceLevels(LoopStartMainFuelKg, LoopStartRCSFuelKg, -1.f, -1.f);
+	}
 	C->GetGuidanceComputer()->SetProgram(0);
 	C->GetGuidanceComputer()->SetProgram(63);
 	DescentStartTime = FPlatformTime::Seconds();
