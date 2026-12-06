@@ -42,7 +42,7 @@ namespace
 	TAutoConsoleVariable<FString> CVarBoard(TEXT("a9.MenuPano"), TEXT("42 -2 -13 -8 90"), TEXT("Pano: ileri sag yukari yaw kagit_yaw"));
 	// Menüde göz (baş ekseni) kayması, koltuk ekseninde cm: ileri sağ yukarı
 	TAutoConsoleVariable<FString> CVarEye(TEXT("a9.MenuGoz"), TEXT("-28 0 4"), TEXT("Menü göz kayması: ileri sag yukari (cm)"));
-	TAutoConsoleVariable<float> CVarLight(TEXT("a9.MenuIsik"), 6.f, TEXT("Menü sıcak dolgu ışığı (kandela)"));
+	TAutoConsoleVariable<float> CVarLight(TEXT("a9.MenuIsik"), 2.5f, TEXT("Menü sıcak dolgu ışığı (kandela)"));
 
 	const TCHAR* MenuRoot = TEXT("/Game/_Project/Menu/");
 

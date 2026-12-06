@@ -2,7 +2,9 @@ AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development
 ==============================================================================
 
 BASLATMA
-  Aether9.exe calistir. Hikaye dongusu kendiliginden baslar (karartmadan acilis, 900 m'den P63 alcalma).
+  Aether9_Yeni_Kokpit_Demo.bat ile baslat (A9_Demo_Kokpit haritasi). Once ANA MENU acilir:
+  NEW GAME hikayeyi baslatir. Menusuz dogrudan baslatmak icin:  Aether9.exe /Game/_Project/Maps/A9_Demo_Kokpit -A9Menu=0
+  (Aether9.exe tek basina eski L_Test haritasini acar.) Hikaye dongusu kendiliginden baslar (karartmadan acilis, 900 m'den P63 alcalma).
   Dongu: 1 Uyanis -> 2 Gerilim / 1202 kirilmasi (~380 m) -> 3 Geri donus (1957 Zarya-1, ~9 sn)
          -> RSET ile alarmi sustur, P64/P66 ile in -> 4 Sonuc (yumusak / sert / kayip) -> otomatik yeniden baslar.
   Dongu komutlari (~ konsolu):  a9.Hikaye 0 (kapat) | 1 (ac, bastan) | yeniden | geridonus | durum
@@ -22,6 +24,13 @@ Panel modu (basili tut)          LB                     Space
 Panel modu kilitle / ac          Y                      Tab
 Dis kamera degistir              D-pad yukari           V
 Kokpite don                      D-pad asagi            B
+
+ANA MENU / DURAKLATMA MENUSU
+  Menude gezin                   D-pad / Sol cubuk      Yukari/Asagi ok, W/S, fare
+  Sec                            A                      Enter / Bosluk / sol tik
+  Geri / oyuna don               B                      Esc / Backspace / sag tik
+  Ayar degistir                  D-pad sag/sol          Sag/Sol ok
+  Oyunu duraklat, menuyu ac      Menu (Start)           Esc veya M
 
 UCUS MODU
   Pitch / Roll                   Sol cubuk              W/S  /  A/D
