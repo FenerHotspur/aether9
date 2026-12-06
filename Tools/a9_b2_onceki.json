@@ -1,0 +1,211 @@
+{
+ "isik": {
+  "A9_Demo_Isik_0": {
+   "siddet": 192.0,
+   "renk": [
+    255,
+    239,
+    218
+   ],
+   "yaricap": 230.0
+  },
+  "A9_Demo_Isik_1": {
+   "siddet": 153.60000610351562,
+   "renk": [
+    255,
+    239,
+    218
+   ],
+   "yaricap": 230.0
+  },
+  "A9_Demo_Isik_2": {
+   "siddet": 168.0,
+   "renk": [
+    255,
+    239,
+    218
+   ],
+   "yaricap": 230.0
+  },
+  "A9_Demo_Isik_3": {
+   "siddet": 108.0,
+   "renk": [
+    255,
+    239,
+    218
+   ],
+   "yaricap": 220.0
+  },
+  "A9_Demo_Isik_4": {
+   "siddet": 108.0,
+   "renk": [
+    255,
+    239,
+    218
+   ],
+   "yaricap": 220.0
+  },
+  "A9_Demo_Isik_5": {
+   "siddet": 90.0,
+   "renk": [
+    255,
+    239,
+    218
+   ],
+   "yaricap": 200.0
+  },
+  "Kokpit_Yan_Sol": {
+   "siddet": 544.0,
+   "renk": [
+    231,
+    241,
+    255
+   ],
+   "yaricap": 175.0
+  },
+  "Kokpit_Yan_Sag": {
+   "siddet": 544.0,
+   "renk": [
+    231,
+    241,
+    255
+   ],
+   "yaricap": 175.0
+  },
+  "Kokpit_Konsol_Sol": {
+   "siddet": 234.0,
+   "renk": [
+    255,
+    234,
+    212
+   ],
+   "yaricap": 85.0
+  },
+  "Kokpit_Konsol_Sag": {
+   "siddet": 234.0,
+   "renk": [
+    255,
+    234,
+    212
+   ],
+   "yaricap": 85.0
+  },
+  "Kokpit_Dolgu": {
+   "siddet": 608.0,
+   "renk": [
+    255,
+    232,
+    204
+   ]
+  },
+  "Ay_Yansima": {
+   "siddet": 6750.0,
+   "renk": [
+    198,
+    208,
+    226
+   ]
+  },
+  "Kokpit_Isik_Pencere": {
+   "siddet": 805.0,
+   "renk": [
+    236,
+    243,
+    255
+   ],
+   "yaricap": 380.0
+  },
+  "Kokpit_Isik_Panel": {
+   "siddet": 70.0,
+   "renk": [
+    255,
+    191,
+    105
+   ],
+   "yaricap": 220.0
+  },
+  "Kokpit_Isik_CRT": {
+   "siddet": 75.0,
+   "renk": [
+    63,
+    255,
+    89
+   ],
+   "yaricap": 160.0
+  }
+ },
+ "ppv": {
+  "auto_exposure_bias": [
+   true,
+   -0.44999998807907104
+  ],
+  "bloom_intensity": [
+   true,
+   0.20000000298023224
+  ],
+  "bloom_threshold": [
+   true,
+   1.0
+  ],
+  "vignette_intensity": [
+   true,
+   0.6200000047683716
+  ],
+  "film_grain_intensity": [
+   true,
+   0.3199999928474426
+  ],
+  "scene_fringe_intensity": [
+   true,
+   0.30000001192092896
+  ],
+  "lens_flare_intensity": [
+   true,
+   0.10000000149011612
+  ],
+  "film_toe": [
+   true,
+   0.6200000047683716
+  ],
+  "film_slope": [
+   true,
+   0.8999999761581421
+  ],
+  "color_saturation": [
+   true,
+   [
+    0.86,
+    0.86,
+    0.86,
+    1.0
+   ]
+  ],
+  "color_contrast": [
+   true,
+   [
+    1.07,
+    1.07,
+    1.07,
+    1.0
+   ]
+  ]
+ },
+ "panel": {
+  "vektor": {
+   "ColorA": [
+    0.07000000029802322,
+    0.0729999989271164,
+    0.07999999821186066
+   ],
+   "ColorB": [
+    0.054999999701976776,
+    0.05700000002980232,
+    0.06300000101327896
+   ]
+  },
+  "skaler": {
+   "RoughMin": 0.7200000286102295,
+   "RoughMax": 0.8600000143051147
+  }
+ }
+}

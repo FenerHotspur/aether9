@@ -1,5 +1,5 @@
-1. BATCH 1 TAMAM (PIE, A9_Demo_Kokpit): kabin zemini kapatildi (iki ince zemin plakasi, MI_A9_Ic_Koyu_Metal); DSKY durum lambalarindaki sari cizgi artefakti giderildi (MI_A9_Ic_EL_Sonuk); DSKY haneleri V16 N68 ile okunur.
-2. CRT: calisan eski CRT ekranlari (MI_A9_CRT) yeni CRT pencerelerine tasindi, iki ekranda yesil iz animasyonu PIE'de goruldu. Iki FDAI kuresi gorunur; 12 uyari lambasi lamba testinde tamami gorunur (panel y -24.5, 12 cm).
-3. 8 analog gosterge acildi, yeni KE ibrelerine baglandi; PIE'de dikey hiz (-6 -> -12.5 m/s) ve radar irtifa (0 -> 211 m) ibreleri hareket etti; diger 6 kaynak inis testinde sabit (beklenen).
-4. Test: Tools/a9_faz2_pie.py (PIE + HighResShot -> Saved/Screenshots/WindowsEditor/A9F2_*.png). Paket yapilmadi; Demo_v3/v4/Aether9_Windows_Test ve L_Test dokunulmadi.
-5. SIRADAKI: BATCH 2 - sinematik isik ve parlama azaltma (PIE), yeni sohbette.
+1. BATCH 1 TAMAM (onceki oturum, commit 441f925): kabin zemini, DSKY lamba artefakti, CRT'ler yeni pencerelerde, 12 uyari lambasi, 8 analog gosterge.
+2. BATCH 2 TAMAM (PIE, A9_Demo_Kokpit): golgesiz dolgu isiklari kisildi (orijinalin yuzdesi olarak: 6 demo dolgu ~%60, Yan %68, Konsol %90, Kokpit_Dolgu %64, Ay_Yansima %75), sicak/soguk ayrimi; anahtar = pencere isigi (805 cd, soguk), pratikler: kehribar panel 150 cd, yesil CRT 90 cd. Yeni isik/golge EKLENMEDI.
+3. Parlama: ana panel MI_A9_Ic_Panel_Gri koyu mat antrasit (0.09, puruz 0.72-0.86); PPV Pozlama: bias -0.25, bloom 0.45->0.20 (esik 1.0), vinyet 0.62, 35mm grain 0.32, fringe 0.30, lens flare 0.10, doygunluk 0.86, kontrast 1.07, toe 0.62.
+4. Test: Tools/a9_b2_isik.py (once/sonra PIE + foto -> Saved/Screenshots/WindowsEditor/A9B2_*.png; rapor Saved/A9_B2.json). PIE FPS 52.4 -> 51.6 (%1 dusuk 45.6 -> ~44, editor penceresi; paket olcumu Batch 5'te). Geri al: py Tools/a9_b2_geri.py (Tools/a9_b2_onceki.json). Not: PIE "reflection captures need to be rebuilt (1)" uyarisi veriyor. Paket yapilmadi; Demo_v3/v4/Aether9_Windows_Test, L_Test ve kokpit geometrisi dokunulmadi.
+5. SIRADAKI: BATCH 3 - hikaye dongusu ve flashback (PIE), yeni sohbette.
