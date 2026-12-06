@@ -168,6 +168,7 @@ def ozet():
         if n > 20: out[ad] = {"kare": n, "ort_fps": round(n / max(sum(d), 1e-6), 1), "yuzde1_dusuk_fps": round(1.0 / max(d[int(n * 0.99) - 1 if n > 100 else -1], 1e-6), 1),
                               "not": "editor PIE penceresi, gercek zaman; paket olcumu Batch 5'te"}
 def fin():
+    unreal.SystemLibrary.execute_console_command(None, "a9.Menu 1")
     try: unreal.unregister_slate_post_tick_callback(st["h"])
     except Exception: pass
     try: ozet()
@@ -182,6 +183,7 @@ try:
     if ues.get_editor_world().get_name() != "A9_Demo_Kokpit": les.load_level("/Game/_Project/Maps/A9_Demo_Kokpit")
     if ues.get_editor_world().get_name() != "A9_Demo_Kokpit": raise RuntimeError("demo haritasi acilamadi")
     dump()
+    unreal.SystemLibrary.execute_console_command(None, "a9.Menu 0")   # BATCH 6: ana menu bu testte kapali
     les.editor_request_begin_play()
     st["h"] = unreal.register_slate_post_tick_callback(tick)
 except Exception:

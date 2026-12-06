@@ -672,8 +672,52 @@ void AAstronautPawn::RecenterHead()
 	bRecentering = true;
 }
 
+void AAstronautPawn::SetMenuLook(bool bActive, float Yaw, float Pitch, float FOV, FVector EyeOffset)
+{
+	if (!bActive)
+	{
+		if (bMenuLook)
+		{
+			HeadPivot->SetRelativeLocation(MenuPivotSaved);   // göz konumunu koltuğa geri al
+		}
+		bMenuLook = false;
+		RecenterHead();
+		return;
+	}
+	if (!bMenuLook)
+	{
+		MenuPivotSaved = HeadPivot->GetRelativeLocation();
+	}
+	bMenuLook = true;
+	// Menü kadrajı için göz koltukta geriye/yana kayabilir (ön plan objelerine derinlik).
+	HeadPivot->SetRelativeLocation(MenuPivotSaved + EyeOffset);
+	MenuYaw = FMath::Clamp(Yaw, -MaxHeadYaw, MaxHeadYaw);
+	MenuPitch = FMath::Clamp(Pitch, -89.f, 89.f);
+	MenuFOV = FMath::Clamp(FOV, 20.f, 120.f);
+	bRecentering = false;
+	bQuickFocusAiming = false;
+	bQuickFocusReturning = false;
+	// Oyun duraklatılmışsa (oyun içi menü) Tick çalışmaz: kadrajı hemen uygula.
+	if (GetWorld() && GetWorld()->IsPaused())
+	{
+		HeadYaw = MenuYaw;
+		HeadPitch = MenuPitch;
+		HeadPivot->SetRelativeRotation(FRotator(HeadPitch, HeadYaw, 0.f));
+		Camera->SetFieldOfView(MenuFOV);
+	}
+}
+
 void AAstronautPawn::UpdateHeadLook(float DeltaSeconds)
 {
+	if (bMenuLook)
+	{
+		HeadYaw = FMath::FInterpTo(HeadYaw, MenuYaw, DeltaSeconds, 2.5f);
+		HeadPitch = FMath::FInterpTo(HeadPitch, MenuPitch, DeltaSeconds, 2.5f);
+		SmoothedLook = FVector2D::ZeroVector;
+		HeadPivot->SetRelativeRotation(FRotator(HeadPitch, HeadYaw, 0.f));
+		return;
+	}
+
 	// Hızlı odak: hedefe dönüş ya da önceki bakışa geri dönüş otomatik.
 	if (bQuickFocusAiming || bQuickFocusReturning)
 	{
@@ -749,7 +793,7 @@ void AAstronautPawn::UpdateHeadLook(float DeltaSeconds)
 
 void AAstronautPawn::UpdateZoom(float DeltaSeconds)
 {
-	const float TargetFOV = bQuickFocusHeld ? QuickFocusFOV : (bZoomHeld ? ZoomedFOV : DefaultFOV);
+	const float TargetFOV = bMenuLook ? MenuFOV : (bQuickFocusHeld ? QuickFocusFOV : (bZoomHeld ? ZoomedFOV : DefaultFOV));
 	const float NewFOV = FMath::FInterpTo(Camera->FieldOfView, TargetFOV, DeltaSeconds, ZoomInterpSpeed);
 	Camera->SetFieldOfView(NewFOV);
 }

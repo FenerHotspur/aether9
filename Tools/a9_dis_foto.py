@@ -79,6 +79,7 @@ def asili_tut(dt):
     vz_hedef = max(-3.0, min(3.0, (HEDEF_IRTIFA_M - t.true_altitude) * 0.6))
     fl.set_main_throttle(max(0.0, min(1.0, G["asili"] * (1.0 + 0.25 * (vz_hedef - t.vertical_speed)))))
 def fin():
+    unreal.SystemLibrary.execute_console_command(None, "a9.Menu 1")
     dump()
     try: unreal.unregister_slate_post_tick_callback(st["h"])
     except Exception: pass
@@ -88,6 +89,7 @@ def fin():
 for a in eas.get_all_level_actors():
     if a.get_actor_label() == "A9DIS_Kamera": eas.destroy_actor(a)
 k = eas.spawn_actor_from_class(unreal.CameraActor, unreal.Vector(0, 0, 0), unreal.Rotator(0, 0, 0)); k.set_actor_label("A9DIS_Kamera")
+unreal.SystemLibrary.execute_console_command(None, "a9.Menu 0")   # BATCH 6: ana menu bu testte kapali
 les.editor_request_begin_play()
 st["h"] = unreal.register_slate_post_tick_callback(tick)
 dump()

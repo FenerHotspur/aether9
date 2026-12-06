@@ -98,6 +98,7 @@ def tick(dt):
     except Exception as e:
         import traceback; out["hata"].append(traceback.format_exc()); fin()
 def fin():
+    unreal.SystemLibrary.execute_console_command(None, "a9.Menu 1")
     dump()
     try: unreal.unregister_slate_post_tick_callback(st["h"])
     except Exception: pass
@@ -114,6 +115,7 @@ for a in eas.get_all_level_actors():
     if a.get_actor_label() == "A9F2_Kamera": eas.destroy_actor(a)
 _k = eas.spawn_actor_from_class(unreal.CameraActor, unreal.Vector(0, 0, 0), unreal.Rotator(0, 0, 0)); _k.set_actor_label("A9F2_Kamera")
 st["edkam"] = _k
+unreal.SystemLibrary.execute_console_command(None, "a9.Menu 0")   # BATCH 6: ana menu bu testte kapali
 les.editor_request_begin_play()
 st["h"] = unreal.register_slate_post_tick_callback(tick)
 dump()

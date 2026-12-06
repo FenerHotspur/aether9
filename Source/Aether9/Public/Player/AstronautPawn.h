@@ -99,6 +99,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Astronaut|Camera")
 	void RecenterHead();
 
+	/** Ana menü: baş sabit bir kadraja döner (bakış girdisi yok sayılır) ve FOV ayarlanır. false = normal bakışa dön. */
+	UFUNCTION(BlueprintCallable, Category = "Astronaut|Camera")
+	void SetMenuLook(bool bActive, float Yaw, float Pitch, float FOV, FVector EyeOffset = FVector::ZeroVector);
+
+	UFUNCTION(BlueprintPure, Category = "Astronaut|Camera")
+	bool IsMenuLookActive() const { return bMenuLook; }
+
 	/**
 	 * Hızlı odak (DSKY): basılı tutulduğu sürece baş QuickFocusTag etiketli kokpit aygıtına döner ve
 	 * FOV daralır; aygıta varınca ince bakış serbesttir. Bırakınca baş önceki bakışına geri döner.
@@ -414,6 +421,11 @@ private:
 	float HeadYaw = 0.f;
 	float HeadPitch = 0.f;
 	bool bRecentering = false;
+	bool bMenuLook = false;
+	float MenuYaw = 0.f;
+	float MenuPitch = 0.f;
+	float MenuFOV = 70.f;
+	FVector MenuPivotSaved = FVector::ZeroVector;
 	bool bZoomHeld = false;
 
 	// Hızlı odak

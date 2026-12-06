@@ -1,0 +1,115 @@
+// A9MenuSubsystem.h
+// Ana menü akışı (yalnızca A9_Demo_Kokpit haritası, oyun/PIE). Oyun açılınca pilotun kendi kamerası
+// LM penceresine çevrilir (gerçek kokpit, gerçek ay yüzeyi), dünya ve ön plan objeleri (kontrol listesi
+// panosu, kurgusal amblemli kupa, sıcak dolgu ışığı) çalışma zamanında yerleştirilir ve UMG menü gösterilir.
+//
+//   CONTINUE : oyun içinde açılan menüde oturuma döner; ilk açılışta yalnızca kalıcı kayıt (Aether9_Legacy) varsa açıktır
+//   NEW GAME : hikâye döngüsünü baştan başlatır (a9.Hikaye 1 ile aynı)
+//   SETTINGS : grafik kalitesi / kare sınırı / ana ses
+//   CREDITS  : jenerik
+//   QUIT     : oyundan çık (PIE'de oturumu bitirir)
+//
+// Oyun sırasında Esc, M ya da gamepad Start menüyü duraklatarak açar (PIE'de Esc editörde oyunu durdurur: M kullanın).
+// Konsol: a9.Menu 0|1|2 (0 = gösterme, 2 = her haritada), komut satırı -A9Menu=0 (paket ölçümleri için).
+// Kadraj ayarı (çalışırken): a9.MenuBakis "yaw pitch fov", a9.MenuDunya "yaw pitch çap° mesafe_m",
+// a9.MenuKupa / a9.MenuPano "ileri sağ yukarı yaw", a9.MenuIsik "kandela".
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "A9MenuSubsystem.generated.h"
+
+class AActor;
+class AStaticMeshActor;
+class APointLight;
+class UA9MainMenuWidget;
+class UMaterialInterface;
+class USoundBase;
+class UStaticMesh;
+
+UCLASS()
+class AETHER9_API UA9MenuSubsystem : public UTickableWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+	virtual void OnWorldBeginPlay(UWorld& InWorld) override;
+	virtual void Deinitialize() override;
+	virtual void Tick(float DeltaTime) override;
+	virtual TStatId GetStatId() const override;
+	virtual bool IsTickableWhenPaused() const override { return true; }
+
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
+	void ShowMenu(bool bPauseGame);
+
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
+	void HideMenu();
+
+	UFUNCTION(BlueprintPure, Category = "Aether9|Menu")
+	bool IsMenuOpen() const;
+
+	UFUNCTION(BlueprintPure, Category = "Aether9|Menu")
+	bool IsSessionActive() const { return bSessionActive; }
+
+	UFUNCTION(BlueprintPure, Category = "Aether9|Menu")
+	bool CanContinue() const;
+
+	UFUNCTION(BlueprintPure, Category = "Aether9|Menu")
+	UA9MainMenuWidget* GetMenuWidget() const { return Widget; }
+
+	/** Test: 0 devam, 1 yeni oyun, 2 çıkış eylemi kaç kez çalıştı. */
+	UFUNCTION(BlueprintPure, Category = "Aether9|Menu")
+	int32 GetActionCount(int32 Which) const { return ActionCounts.IsValidIndex(Which) ? ActionCounts[Which] : 0; }
+
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
+	void ActionContinue();
+
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
+	void ActionNewGame();
+
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
+	void ActionQuit();
+
+	// ---- Ayarlar ----
+	FString GetQualityLabel() const;
+	FString GetFrameLimitLabel() const;
+	FString GetVolumeLabel() const;
+	void CycleQuality(int32 Direction);
+	void CycleFrameLimit(int32 Direction);
+	void CycleVolume(int32 Direction);
+
+	/** Menü geri bildirimi: gezinmede kısa tık, onayda DSKY tuşu. */
+	void NotifyUISound(bool bConfirm);
+
+private:
+	bool ShouldShowForWorld(const UWorld& World) const;
+	void ApplyLook();
+	void SpawnScene();
+	void DestroyProps();
+	void UpdateScene();
+	AStaticMeshActor* SpawnMeshActor(UStaticMesh* Mesh, UMaterialInterface* Mat, bool bShadow);
+
+	UPROPERTY(Transient) TObjectPtr<UA9MainMenuWidget> Widget;
+	UPROPERTY(Transient) TObjectPtr<AStaticMeshActor> Earth;
+	UPROPERTY(Transient) TObjectPtr<AStaticMeshActor> Mug;
+	UPROPERTY(Transient) TObjectPtr<AStaticMeshActor> Board;
+	UPROPERTY(Transient) TObjectPtr<AStaticMeshActor> Paper;
+	UPROPERTY(Transient) TObjectPtr<AStaticMeshActor> Clip;
+	UPROPERTY(Transient) TObjectPtr<APointLight> WarmLight;
+	UPROPERTY(Transient) TObjectPtr<USoundBase> SndMove;
+	UPROPERTY(Transient) TObjectPtr<USoundBase> SndConfirm;
+
+	TWeakObjectPtr<AActor> Craft;
+	FVector EyeLocal = FVector::ZeroVector;
+	bool bEyeCaptured = false;
+	bool bPendingShow = false;
+	float PendingTime = 0.f;
+	bool bSessionActive = false;
+	bool bPausedMenu = false;
+	TArray<int32> ActionCounts = { 0, 0, 0 };
+
+	static int32 VolumeStep;      // 0..10
+	static int32 FrameLimitIndex; // 0 = 60, 1 = 30, 2 = sınırsız
+};

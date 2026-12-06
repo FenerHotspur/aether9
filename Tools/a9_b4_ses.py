@@ -73,12 +73,14 @@ def tick(dt):
     except Exception:
         import traceback; out["hata"].append(traceback.format_exc()); fin()
 def fin():
+    unreal.SystemLibrary.execute_console_command(None, "a9.Menu 1")
     dump()
     try: unreal.unregister_slate_post_tick_callback(st["h"])
     except Exception: pass
     try: les.editor_request_end_play()
     except Exception: pass
     unreal.log("A9_B4_SES_BITTI")
+unreal.SystemLibrary.execute_console_command(None, "a9.Menu 0")   # BATCH 6: ana menu bu testte kapali
 les.editor_request_begin_play()
 st["h"] = unreal.register_slate_post_tick_callback(tick)
 dump()
