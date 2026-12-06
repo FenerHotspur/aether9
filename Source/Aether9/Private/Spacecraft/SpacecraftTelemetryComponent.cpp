@@ -109,6 +109,20 @@ void USpacecraftTelemetryComponent::TickComponent(float DeltaTime, ELevelTick Ti
 	}
 	UpdateRadar(BodyTransform.GetLocation(), Down);
 
+	// Yörünge yaklaşması: araç sahnede sabit, sayılar yörünge modelinden (bkz. A9StoryLoopSubsystem).
+	if (bOrbitOverride)
+	{
+		Telemetry.VerticalSpeed = OrbitVerticalSpeed;
+		Telemetry.HorizontalSpeed = OrbitHorizontalSpeed;
+		Telemetry.ForwardDrift = OrbitHorizontalSpeed;
+		Telemetry.LateralDrift = 0.f;
+		Telemetry.TrueAltitude = OrbitAltitudeM;
+		if (bRadarPowered)
+		{
+			Telemetry.RadarAltitude = OrbitAltitudeM;
+		}
+	}
+
 	// ---- Yayın ----
 	OnTelemetryUpdated.Broadcast(Telemetry);
 
@@ -205,6 +219,26 @@ void USpacecraftTelemetryComponent::SetRadarFault(ERadarFault Fault, float Magni
 		FaultRng.Initialize(FMath::Rand());
 	}
 	UE_LOG(LogTemp, Log, TEXT("Aether9 radar arızası: %d (büyüklük %.2f, süre %.1f sn)"), static_cast<int32>(Fault), Magnitude, DurationSeconds);
+}
+
+void USpacecraftTelemetryComponent::SetOrbitOverride(bool bActive, float AltitudeM, float VerticalSpeedMs, float HorizontalSpeedMs)
+{
+	if (bOrbitOverride && !bActive)
+	{
+		// Kapanış anında gerçek değerlere dön: aynı karede okuyanlar (a9.Inis, hikâye) eski yörünge irtifasını görmesin.
+		Telemetry.TrueAltitude = bSurfaceHit ? static_cast<float>(SurfaceDistanceCm * 0.01) : -1.f;
+		if (bSurfaceHit && bRadarPowered)
+		{
+			Telemetry.RadarAltitude = Telemetry.TrueAltitude;
+		}
+		Telemetry.VerticalSpeed = 0.f;
+		Telemetry.HorizontalSpeed = 0.f;
+		Telemetry.ForwardDrift = 0.f;
+	}
+	bOrbitOverride = bActive;
+	OrbitAltitudeM = AltitudeM;
+	OrbitVerticalSpeed = VerticalSpeedMs;
+	OrbitHorizontalSpeed = HorizontalSpeedMs;
 }
 
 bool USpacecraftTelemetryComponent::GetSurfacePoint(FVector& OutLocation, FVector& OutNormal, float& OutDistanceMeters) const

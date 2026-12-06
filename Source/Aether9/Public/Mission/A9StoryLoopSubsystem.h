@@ -9,6 +9,11 @@
 //  Aşama 4  Sonuç       : temas düşey hızına göre YUMUŞAK / SERT / KAYIP; P68 özeti DSKY'de. Ardından
 //                         karartma ve döngü baştan başlar (yeniden başlatma, kesintisiz).
 //
+//  O1 (Yörünge yaklaşması): NEW GAME artık Ay yörüngesinde başlar (P62). Pencerede siyah uzayda Ay küresi
+//  görünür; araç döndürülerek / bakılarak kraterler izlenir. Ana motor (ve RCS) yörünge hızını düşürür,
+//  irtifa 15 km'den yumuşakça alçalır, Ay büyür; fren bitince kısa karartmayla yüzey sahnesine (P63) geçilir.
+//  Yüzey zaten aynı haritada yüklü olduğu için akış (streaming) sıçraması yoktur. a9.Yorunge 0|1|atla|durum
+//
 // Sıfır HUD kuralı korunur: durum yalnız ışık, ses, DSKY ve kamera ile anlatılır.
 // Konsol: a9.Hikaye 0|1|yeniden|geridonus   CVar: a9.Hikaye.Otomatik (0 = döngü kapalı)   Komut satırı: -A9Hikaye=0
 
@@ -21,6 +26,8 @@
 
 class ASpacecraftActor;
 class APostProcessVolume;
+class AStaticMeshActor;
+class UMaterialInstanceDynamic;
 class UAudioComponent;
 class UCameraComponent;
 class USoundBase;
@@ -35,7 +42,13 @@ enum class EA9StoryPhase : uint8
 	Flashback,
 	Recovery,
 	Outcome,
-	Restarting
+	Restarting,
+	/** O1: Ay yörüngesi, motor kapalı (gözlem). */
+	Orbit,
+	/** O1: yörüngeden çıkış / fren yanması sürüyor. */
+	Deorbit,
+	/** O1: küreden yüzey sahnesine geçiş (kısa karartma). */
+	Handoff
 };
 
 UCLASS()
@@ -74,6 +87,65 @@ public:
 
 	static const TCHAR* PhaseName(EA9StoryPhase P);
 
+	// ---- O1: yörünge yaklaşması ----
+	/** NEW GAME yörüngede mi başlasın (true) yoksa eski gibi doğrudan alçalmada mı (false). */
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Orbit")
+	void SetOrbitStartEnabled(bool bEnable) { bOrbitStart = bEnable; }
+
+	UFUNCTION(BlueprintPure, Category = "Aether9|Orbit")
+	bool IsOrbitStartEnabled() const { return bOrbitStart; }
+
+	UFUNCTION(BlueprintPure, Category = "Aether9|Orbit")
+	bool IsOrbitActive() const { return bOrbitActive; }
+
+	/** Test / sabırsız oyuncu: freni tamamlanmış say, yüzey sahnesine geç. */
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Orbit")
+	void SkipOrbit();
+
+	/** Uzak ufuk: alçalmada Ay küresi arazinin altında dev zemin olarak kalsın mı (a9.Yorunge zemin0|zemin1). */
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Orbit")
+	void SetMoonBackdropEnabled(bool bEnable);
+
+	/** Yörüngeyi iptal eder, aracı gerçek fiziğe bırakır (a9.Inis ve hikâye kapatma için). */
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Orbit")
+	void AbortOrbit();
+
+	/**
+	 * Test: [0 irtifa m, 1 yatay hız m/s, 2 düşey hız m/s, 3 ilerleme 0..1, 4 Ay açısal yarıçapı derece,
+	 *        5 gizlenen yüzey aktörü, 6 ana yakıt kg, 7 iniş bölgesi (-1 kapalı / 0 güvensiz / 1 güvenli),
+	 *        8 zemin eğimi derece, 9 yörünge aktif 0/1, 10 Ay küresi var 0/1, 11 iniş bölgesi ses sayacı,
+	 *        12 güneş lux, 13 evre cos (1 = dolunay), 14 Ay malzemesi yüklendi 0/1, 15 uzağa itilen gök cismi sayısı].
+	 */
+	UFUNCTION(BlueprintPure, Category = "Aether9|Orbit")
+	TArray<float> GetOrbitDebug() const { return OrbitDebug; }
+
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float OrbitStartAltitudeM = 15000.f;
+	/** m/s: 15 km'de dairesel Ay yörüngesi hızı. */
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float OrbitSpeedMs = 1673.f;
+	/** m: frenin bittiği ve yüzey sahnesinin (P63) devraldığı irtifa. */
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float OrbitHandoffAltitudeM = 2500.f;
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float OrbitHandoffVerticalSpeed = -25.f;
+	/** m/s²: tam gazda yörünge hızının düşüşü (zaman sıkıştırmalı: tam gazda fren ~76 sn). */
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float OrbitBrakeAccel = 22.f;
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float OrbitRCSBrakeAccel = 3.f;
+	/** kg: yörünge freni için ek yakıt; fren bitince tank eski iniş başlangıç değerine iner. */
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float OrbitFuelBudgetKg = 1200.f;
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonRadiusCm = 200000.f;
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonStartAngularRadiusDeg = 8.f;
+	/** cm: yüzeye inildiğinde kürenin vardığı yarıçap (arazinin altında dev zemin = uzak ufuk). 300 km. */
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonBackdropRadiusCm = 30000000.f;
+	/** cm: dev zeminin tepesi, aracın altındaki arazi noktasının bu kadar altında durur (araziyi delmesin). */
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonBackdropDepthCm = 15000.f;
+	/** Derece: Ay merkezi başlangıçta pilotun bakış yönünün bu kadar altında durur (eksi = üstünde; pencere ortası). */
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonViewOffsetDeg = -3.f;
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonSpinDegPerSec = 0.8f;
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonBrightness = 0.08f;
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonAmbient = 0.0004f;
+	// ---- O1: iniş bölgesi ipuçları ----
+	UPROPERTY(EditAnywhere, Category = "Aether9|LandingZone") float LZCueAltitudeM = 150.f;
+	UPROPERTY(EditAnywhere, Category = "Aether9|LandingZone") float LZMaxSlopeDeg = 8.f;
+	UPROPERTY(EditAnywhere, Category = "Aether9|LandingZone") float LZMaxHorizontalSpeed = 2.f;
+
 	/** Başlangıç irtifası ve düşey hız (gerçek iniş profili: P63 ~-20 m/s). */
 	UPROPERTY(EditAnywhere, Category = "Aether9|Story") float StartAltitudeM = 900.f;
 	UPROPERTY(EditAnywhere, Category = "Aether9|Story") float StartVerticalSpeed = -20.f;
@@ -96,6 +168,19 @@ private:
 	void Fade(float From, float To, float Seconds, bool bHold);
 	void LoadSounds();
 
+	// O1
+	void StartOrbit();
+	void TickOrbit(float GameDt, bool bAllowBraking);
+	void FinishHandoff();
+	void EndOrbit(bool bKeepBackdrop);
+	void SpawnMoon();
+	void UpdateMoon(float GameDt, float E);
+	void HideSurface(bool bHide);
+	void TickLandingZone(float RealDt);
+	void UpdateOrbitDebug();
+	void PushSkyBodies();
+	void RestoreSkyBodies();
+
 	UFUNCTION()
 	void HandleTouchdown(float VerticalSpeed, float HorizontalSpeed);
 
@@ -110,6 +195,38 @@ private:
 	/** İlk turun başlangıç yakıtı (kg); her yeniden başlatmada buna dönülür. < 0 = henüz alınmadı. */
 	float LoopStartMainFuelKg = -1.f;
 	float LoopStartRCSFuelKg = -1.f;
+
+	// O1 durum
+	bool bOrbitStart = true;
+	bool bOrbitNextBoot = true;
+	bool bOrbitActive = false;
+	bool bMoonDirCaptured = false;
+	FVector OrbitParkLocation = FVector::ZeroVector;
+	FVector MoonDirStart = FVector::ForwardVector;
+	FVector MoonSpinAxis = FVector::RightVector;
+	FQuat MoonBaseRotation = FQuat::Identity;
+	float OrbitAltM = 0.f;
+	float OrbitVh = 0.f;
+	float OrbitVv = 0.f;
+	float OrbitProgress = 0.f;
+	float MoonSpinDeg = 0.f;
+	float MoonAngularRadiusDeg = 0.f;
+	float MoonSunLux = 10.f;
+	float MoonMeshRadius = 100.f;
+	bool bMoonBackdrop = true;
+	FVector MoonGround = FVector::ZeroVector;
+	FVector MoonToSunReal = FVector::UpVector;
+	float MoonPhaseCos = 0.f;
+	FVector MoonToSun = FVector::UpVector;
+	int32 LZState = -1;
+	float LZTimer = 0.f;
+	int32 LZCueCount = 0;
+	TArray<float> OrbitDebug;
+	TArray<TWeakObjectPtr<AActor>> HiddenSurface;
+	/** Uzak ufuk açıkken sonsuza itilen gök cisimleri (ör. Dünya) ve özgün dönüşümleri. */
+	TArray<TPair<TWeakObjectPtr<AActor>, FTransform>> SkyBodies;
+	UPROPERTY(Transient) TObjectPtr<AStaticMeshActor> MoonActor;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> MoonMID;
 
 	TWeakObjectPtr<ASpacecraftActor> Craft;
 	TWeakObjectPtr<UCameraComponent> FlashCamera;

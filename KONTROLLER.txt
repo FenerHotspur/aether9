@@ -8,6 +8,19 @@ BASLATMA
   Dongu: 1 Uyanis -> 2 Gerilim / 1202 kirilmasi (~380 m) -> 3 Geri donus (1957 Zarya-1, ~9 sn)
          -> RSET ile alarmi sustur, P64/P66 ile in -> 4 Sonuc (yumusak / sert / kayip) -> otomatik yeniden baslar.
   Dongu komutlari (~ konsolu):  a9.Hikaye 0 (kapat) | 1 (ac, bastan) | yeniden | geridonus | durum
+
+  YORUNGE YAKLASMASI (O1): NEW GAME artik AY YORUNGESINDE baslar (PROG 62, 15 000 m, 1673 m/s yatay).
+    - Pencerede siyah uzayda Ay kuresi gorunur. Sag cubuk / fare ile bak, sol cubuk + X/B ile araci dondur:
+      kraterleri incele. Motor kapaliyken yorunge sabittir, acele yok.
+    - Hazir olunca RT (Sol Shift) ile gaz ver: yatay hiz duser, irtifa yumusakca alcalir, Ay buyur.
+      Gazi kesersen alcalma durur (yorunge o irtifada kalir). RCS kullanimi da az miktarda fren yapar.
+    - DSKY: V16 N60 = yatay hiz x10 | dusey hiz x10 | irtifa.  Yakit: V16 N61 ya da yakit gostergeleri.
+    - Yatay hiz bitince (tam gazda ~76 sn) kisa karartmayla yuzey sahnesine gecilir: 2500 m, -25 m/s, PROG 63.
+    - Sonuctan sonraki otomatik tekrar dogrudan 900 m alcalmadan baslar (hizli yeniden deneme); NEW GAME yine yorunge.
+  Yorunge komutlari:  a9.Yorunge 0 (kapali) | 1 (acik, bastan) | atla (hemen yuzeye gec) | durum
+  Yorungesiz baslatma (eski davranis, olcum icin):  Aether9.exe ... -A9Yorunge=0
+  INIS BOLGESI: 150 m altinda zemin egimi 8 dereceden az ve yatay kayma 2 m/s'den azsa kisa yuksek bir ton (guvenli);
+    degilse alcak uyari tonu 4 sn'de bir yinelenir.  V16 N67 = zemin egimi x10 (derece) | yatay hiz x10 | irtifa.
   Dongusuz serbest ucus:  Aether9.exe -A9Hikaye=0
   Hemen inis denemek icin: ~ (Esc'in altindaki tus) ile konsolu ac, yaz:
       a9.Inis            -> 900 m, -20 m/s, P63 baslar (500 m'de P64)
@@ -66,6 +79,7 @@ DSKY TEMEL KULLANIM
   V16 N63 ENTR          Irtifa | dusey hiz x10 | yakit %          (P63 ekrani)
   V16 N64 ENTR          Temasa sure | dusey hiz x10 | irtifa      (P64 ekrani)
   V16 N66 ENTR          R1 BILGISAYAR irtifasi | R2 RADAR irtifasi (duzeltilmis) | R3 dH = radar - bilgisayar
+  V16 N67 ENTR          Zemin egimi x10 (derece) | yatay hiz x10 | irtifa   (inis bolgesi)
   V16 N68 ENTR          Temas dusey hiz x10 | yatay hiz x10 | kalan yakit %   (P68 ozeti)
 
   V21 N66 ENTR +nnnnn ENTR   Bilgisayar irtifasini elle yukle (m)

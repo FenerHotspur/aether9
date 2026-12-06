@@ -27,6 +27,7 @@ namespace
 	constexpr int32 Noun_Braking = 63;
 	constexpr int32 Noun_Approach = 64;
 	constexpr int32 Noun_AltitudeCheck = 66;
+	constexpr int32 Noun_LandingZone = 67;
 	constexpr int32 Noun_Touchdown = 68;
 	constexpr int32 Noun_LandingParams = 69;
 }
@@ -330,7 +331,8 @@ bool UGuidanceComputerComponent::CommitEntry()
 bool UGuidanceComputerComponent::IsDisplayNoun(int32 InNoun)
 {
 	return InNoun == Noun_Velocity || InNoun == Noun_Propellant || InNoun == Noun_Braking
-		|| InNoun == Noun_Approach || InNoun == Noun_AltitudeCheck || InNoun == Noun_Touchdown || InNoun == Noun_LandingParams;
+		|| InNoun == Noun_Approach || InNoun == Noun_AltitudeCheck || InNoun == Noun_LandingZone
+		|| InNoun == Noun_Touchdown || InNoun == Noun_LandingParams;
 }
 
 void UGuidanceComputerComponent::ExecuteVerb()
@@ -466,6 +468,28 @@ void UGuidanceComputerComponent::SetProgram(int32 NewProgram)
 		OnProgramChanged.Broadcast(Program);
 	}
 	RebuildDisplay();
+}
+
+void UGuidanceComputerComponent::ShowProgramDisplay(int32 InVerb, int32 InNoun)
+{
+	if (!IsDisplayNoun(InNoun))
+	{
+		return;
+	}
+	RequestProgramDisplay(InVerb, InNoun);
+	RebuildDisplay();
+}
+
+float UGuidanceComputerComponent::GetSurfaceSlopeDeg() const
+{
+	FVector Location, Normal;
+	float DistanceM = 0.f;
+	if (!Telemetry || !Telemetry->GetSurfacePoint(Location, Normal, DistanceM))
+	{
+		return -1.f;
+	}
+	const FVector Up = Flight ? -Flight->GetGravityDirection() : FVector::UpVector;
+	return FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(static_cast<float>(FVector::DotProduct(Normal.GetSafeNormal(), Up)), -1.f, 1.f)));
 }
 
 void UGuidanceComputerComponent::TriggerProgramAlarm(int32 AlarmCode)
@@ -793,6 +817,16 @@ void UGuidanceComputerComponent::UpdateMonitor()
 		Registers[1] = T->bRadarLock ? FMath::RoundToInt(T->RadarAltitude) + RadarBiasCorrM : 0;
 		Registers[2] = T->bRadarLock ? FMath::RoundToInt(DeltaH) : 0;
 		break;
+
+	case Noun_LandingZone:
+	{
+		if (!T) { bRegistersValid = false; break; }
+		const float Slope = GetSurfaceSlopeDeg();
+		Registers[0] = Slope >= 0.f ? FMath::RoundToInt(Slope * 10.f) : 99999;
+		Registers[1] = FMath::RoundToInt(T->HorizontalSpeed * 10.f);
+		Registers[2] = AltM;
+		break;
+	}
 
 	case Noun_Touchdown:
 		Registers[0] = TouchdownSummary[0];

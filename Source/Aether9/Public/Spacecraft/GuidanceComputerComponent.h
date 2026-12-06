@@ -20,6 +20,7 @@
 // İsimler (NOUN):
 //   60 yatay hız, düşey hız (0.1 m/s), irtifa (m)      61 ana yakıt %, RCS %, yanma süresi (sn)
 //   63 irtifa (m), düşey hız (0.1 m/s), ana yakıt %    64 temasa süre (sn), düşey hız, irtifa
+//   67 iniş bölgesi: zemin eğimi (0.1°), yatay hız (0.1 m/s), irtifa (m)   [O1]
 //   68 iniş özeti: temas düşey hızı, yatay hız (0.1 m/s), kalan yakıt %
 //   69 iniş parametreleri (yüklenebilir): P66 hedef alçalma hızı (0.1 m/s), P66 geçiş irtifası (m),
 //      güvenli alçalma sınırı (0.1 m/s)
@@ -116,6 +117,14 @@ public:
 	/** Programı doğrudan ayarlar (sekanslar için). */
 	UFUNCTION(BlueprintCallable, Category = "DSKY")
 	void SetProgram(int32 NewProgram);
+
+	/** Program adına ekran ister (ör. 16, 60). Operatör ekranı tutuyorsa KEY REL lambası yanar. */
+	UFUNCTION(BlueprintCallable, Category = "DSKY")
+	void ShowProgramDisplay(int32 InVerb, int32 InNoun);
+
+	/** Derece: aracın altındaki zeminin eğimi (N67 R1). Yüzey menzil dışındaysa -1. */
+	UFUNCTION(BlueprintPure, Category = "Descent")
+	float GetSurfaceSlopeDeg() const;
 
 	UFUNCTION(BlueprintPure, Category = "DSKY")
 	int32 GetProgram() const { return Program; }

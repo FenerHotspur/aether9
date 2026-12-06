@@ -121,6 +121,16 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Telemetry|Radar")
 	ERadarFault GetRadarFault() const { return RadarFault; }
 
+	/**
+	 * Yörünge yaklaşması (O1): araç sahnede sabit tutulurken irtifa ve hızlar yörünge modelinden gelir.
+	 * Açıkken göstergeler, DSKY ve ses bu değerleri görür; kapanınca gerçek fizik değerlerine dönülür.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Telemetry|Orbit")
+	void SetOrbitOverride(bool bActive, float AltitudeM = 0.f, float VerticalSpeedMs = 0.f, float HorizontalSpeedMs = 0.f);
+
+	UFUNCTION(BlueprintPure, Category = "Telemetry|Orbit")
+	bool IsOrbitOverrideActive() const { return bOrbitOverride; }
+
 	/** Her karede (analog ibreler). */
 	UPROPERTY(BlueprintAssignable, Category = "Telemetry")
 	FOnTelemetryUpdated OnTelemetryUpdated;
@@ -165,6 +175,12 @@ private:
 	FSpacecraftTelemetry Telemetry;
 
 	bool bRadarPowered = true;
+
+	// Yörünge yaklaşması (O1)
+	bool bOrbitOverride = false;
+	float OrbitAltitudeM = 0.f;
+	float OrbitVerticalSpeed = 0.f;
+	float OrbitHorizontalSpeed = 0.f;
 
 	// Radar arızası
 	ERadarFault RadarFault = ERadarFault::None;

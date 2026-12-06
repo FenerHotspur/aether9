@@ -9,6 +9,15 @@
 #include "Components/PrimitiveComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/PostProcessVolume.h"
+#include "Components/LightComponent.h"
+#include "Components/LightComponentBase.h"
+#include "Components/MeshComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/DirectionalLight.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/StaticMeshActor.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialInterface.h"
 #include "HAL/PlatformTime.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -34,6 +43,11 @@ namespace
 	TAutoConsoleVariable<int32> CVarStoryAuto(
 		TEXT("a9.Hikaye.Otomatik"), 1,
 		TEXT("Hikâye döngüsü oyun başında kendiliğinden başlasın mı (1) / kapalı (0)."),
+		ECVF_Default);
+
+	TAutoConsoleVariable<int32> CVarOrbitStart(
+		TEXT("a9.Yorunge.Baslangic"), 1,
+		TEXT("NEW GAME Ay yörüngesinde başlasın (1) / doğrudan alçalma (0). Komut satırı: -A9Yorunge=0"),
 		ECVF_Default);
 
 	const TCHAR* AudioRoot = TEXT("/Game/_Project/Audio/A9/");
@@ -73,6 +87,28 @@ namespace
 			else if (A == TEXT("geridonus")) { S->ForceFlashback(); }
 			UE_LOG(LogA9Story, Display, TEXT("[A9] Hikâye aşaması: %s"), UA9StoryLoopSubsystem::PhaseName(S->GetPhase()));
 		}));
+
+	FAutoConsoleCommandWithWorldAndArgs CmdOrbit(
+		TEXT("a9.Yorunge"),
+		TEXT("Yörünge yaklaşması: a9.Yorunge 0 (kapalı) | 1 (açık, baştan) | atla (yüzeye geç) | zemin0 / zemin1 (uzak ufuk küresi) | durum"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			UA9StoryLoopSubsystem* S = FindStory(World);
+			if (!S)
+			{
+				return;
+			}
+			const FString A = Args.Num() ? Args[0].ToLower() : TEXT("durum");
+			if (A == TEXT("0")) { S->SetOrbitStartEnabled(false); S->AbortOrbit(); }
+			else if (A == TEXT("zemin0")) { S->SetMoonBackdropEnabled(false); }
+			else if (A == TEXT("zemin1")) { S->SetMoonBackdropEnabled(true); }
+			else if (A == TEXT("1")) { S->SetOrbitStartEnabled(true); S->SetEnabled(true); S->RestartLoop(); }
+			else if (A == TEXT("atla")) { S->SkipOrbit(); }
+			const TArray<float> D = S->GetOrbitDebug();
+			UE_LOG(LogA9Story, Display, TEXT("[A9] Yörünge: %s | aşama %s | irtifa %.0f m | yatay %.0f m/s | düşey %.1f m/s | ilerleme %.2f"),
+				S->IsOrbitActive() ? TEXT("aktif") : TEXT("kapalı"), UA9StoryLoopSubsystem::PhaseName(S->GetPhase()),
+				D.Num() > 3 ? D[0] : 0.f, D.Num() > 3 ? D[1] : 0.f, D.Num() > 3 ? D[2] : 0.f, D.Num() > 3 ? D[3] : 0.f);
+		}));
 }
 
 const TCHAR* UA9StoryLoopSubsystem::PhaseName(EA9StoryPhase P)
@@ -87,6 +123,9 @@ const TCHAR* UA9StoryLoopSubsystem::PhaseName(EA9StoryPhase P)
 	case EA9StoryPhase::Recovery:   return TEXT("2 Toparlanma");
 	case EA9StoryPhase::Outcome:    return TEXT("4 Sonuç");
 	case EA9StoryPhase::Restarting: return TEXT("4 Yeniden başlatma");
+	case EA9StoryPhase::Orbit:      return TEXT("0 Yörünge (gözlem)");
+	case EA9StoryPhase::Deorbit:    return TEXT("0 Yörüngeden çıkış (fren)");
+	case EA9StoryPhase::Handoff:    return TEXT("0 Yüzeye geçiş");
 	default:                        return TEXT("?");
 	}
 }
@@ -106,12 +145,22 @@ void UA9StoryLoopSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		CVarStoryAuto->Set(CmdValue, ECVF_SetByCommandline);
 	}
 	bEnabled = CVarStoryAuto.GetValueOnGameThread() != 0;
+	int32 OrbitValue = 1;
+	if (FParse::Value(FCommandLine::Get(), TEXT("A9Yorunge="), OrbitValue))
+	{
+		CVarOrbitStart->Set(OrbitValue, ECVF_SetByCommandline);
+	}
+	bOrbitStart = CVarOrbitStart.GetValueOnGameThread() != 0;
 	LoadSounds();
 	SetPhase(bEnabled ? EA9StoryPhase::Boot : EA9StoryPhase::Off);
 }
 
 void UA9StoryLoopSubsystem::Deinitialize()
 {
+	HiddenSurface.Reset();
+	SkyBodies.Reset();
+	MoonActor = nullptr;
+	MoonMID = nullptr;
 	if (UWorld* World = GetWorld())
 	{
 		UGameplayStatics::SetGlobalTimeDilation(World, 1.f);
@@ -151,6 +200,7 @@ void UA9StoryLoopSubsystem::SetEnabled(bool bEnable)
 		{
 			EndFlashback();
 		}
+		EndOrbit(false);   // O1: küre kalkar, yüzey geri gelir, araç gerçek fiziğe döner
 		UGameplayStatics::SetGlobalTimeDilation(GetWorld(), 1.f);
 		Fade(0.f, 0.f, 0.01f, false);   // olası karartmayı kaldır
 		if (AlarmLoop) { AlarmLoop->Stop(); }
@@ -165,12 +215,18 @@ void UA9StoryLoopSubsystem::RestartLoop()
 	{
 		EndFlashback();
 	}
+	EndOrbit(true);
 	bEnabled = true;
+	bOrbitNextBoot = true;   // NEW GAME / a9.Hikaye 1: yörüngeden başla
 	SetPhase(EA9StoryPhase::Boot);
 }
 
 void UA9StoryLoopSubsystem::ForceFlashback()
 {
+	if (bOrbitActive)
+	{
+		return;   // yörüngede kırılma yok
+	}
 	if (Phase != EA9StoryPhase::Flashback && Phase != EA9StoryPhase::Off)
 	{
 		SetPhase(EA9StoryPhase::Flashback);
@@ -254,6 +310,15 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 
 	case EA9StoryPhase::Recovery:
 		PlayOneShot(SndQuindarOpen, 0.7f);
+		break;
+
+	case EA9StoryPhase::Deorbit:
+		// fren başladı: telsiz kanalı açılır, kısa nabız sıçraması
+		PlayOneShot(SndQuindarOpen, 0.6f);
+		if (C && C->GetAudio())
+		{
+			C->GetAudio()->AddStressImpulse(0.25f);
+		}
 		break;
 
 	case EA9StoryPhase::Outcome:
@@ -340,13 +405,21 @@ void UA9StoryLoopSubsystem::StartDescent()
 	C->GetGuidanceComputer()->SetProgram(0);
 	C->GetGuidanceComputer()->SetProgram(63);
 	DescentStartTime = FPlatformTime::Seconds();
+	// O1: uzak ufuk (Ay küresi arazinin altında dev zemin olarak durur; pencerede siyah boşluk yerine ufuk)
+	if (bMoonBackdrop)
+	{
+		MoonGround = FVector(Location.X, Location.Y, Location.Z - StartAltitudeM * 100.0 - 250.0);
+		PushSkyBodies();
+		SpawnMoon();
+		UpdateMoon(0.f, 1.f);
+	}
 	UE_LOG(LogA9Story, Display, TEXT("[A9] Alçalma: %.0f m, %.1f m/s, P63"), StartAltitudeM, StartVerticalSpeed);
 }
 
 void UA9StoryLoopSubsystem::HandleTouchdown(float VerticalSpeed, float HorizontalSpeed)
 {
 	// ışınlama anında yerdeki aracın verdiği sahte temas yok sayılır (uyanış ve alçalmanın ilk 3 sn'si)
-	if (Phase == EA9StoryPhase::Boot || FPlatformTime::Seconds() - DescentStartTime < 3.0)
+	if (Phase == EA9StoryPhase::Boot || bOrbitActive || FPlatformTime::Seconds() - DescentStartTime < 3.0)
 	{
 		return;
 	}
@@ -565,10 +638,12 @@ void UA9StoryLoopSubsystem::Tick(float DeltaTime)
 
 	ASpacecraftActor* C = ResolveCraft();
 	TickAudio(RealDt);
+	UpdateOrbitDebug();
 	if (!bEnabled || !C)
 	{
 		return;
 	}
+	TickLandingZone(RealDt);
 
 	const FSpacecraftTelemetry& T = C->GetTelemetryComponent()->GetTelemetry();
 	switch (Phase)
@@ -577,17 +652,32 @@ void UA9StoryLoopSubsystem::Tick(float DeltaTime)
 		// 1.2 sn siyah: araç irtifaya alınır; sonra 3.5 sn'de açılır, telsiz kanalı açılır
 		if (PhaseTime > 0.4f && PhaseTime - RealDt <= 0.4f)
 		{
-			StartDescent();
+			if (bOrbitStart && bOrbitNextBoot) { StartOrbit(); }
+			else { StartDescent(); }
+			bOrbitNextBoot = false;   // sonuçtan sonraki otomatik tekrar doğrudan alçalmadan başlar (hızlı yeniden deneme)
 		}
 		if (PhaseTime > 1.2f && PhaseTime - RealDt <= 1.2f)
 		{
 			Fade(1.f, 0.f, 3.5f, false);
 			PlayOneShot(SndQuindarOpen, 0.7f);
 		}
+		if (bOrbitActive)
+		{
+			TickOrbit(DeltaTime, false);
+		}
 		if (PhaseTime > 4.8f)
 		{
-			SetPhase(EA9StoryPhase::Descent);
+			SetPhase(bOrbitActive ? EA9StoryPhase::Orbit : EA9StoryPhase::Descent);
 		}
+		break;
+
+	case EA9StoryPhase::Orbit:
+	case EA9StoryPhase::Deorbit:
+		TickOrbit(DeltaTime, true);
+		break;
+
+	case EA9StoryPhase::Handoff:
+		FinishHandoff();   // (eski sürüm uyumu) geçiş artık kesintisiz, bu aşamada beklenmez
 		break;
 
 	case EA9StoryPhase::Descent:
@@ -648,4 +738,529 @@ void UA9StoryLoopSubsystem::Tick(float DeltaTime)
 	default:
 		break;
 	}
+}
+
+// ---------------------------------------------------------------------------
+// O1: yörünge yaklaşması, Ay küresi, iniş bölgesi ipuçları
+// ---------------------------------------------------------------------------
+
+void UA9StoryLoopSubsystem::SetMoonBackdropEnabled(bool bEnable)
+{
+	bMoonBackdrop = bEnable;
+	if (!bEnable && !bOrbitActive && MoonActor)
+	{
+		MoonActor->Destroy();
+		MoonActor = nullptr;
+		MoonMID = nullptr;
+		RestoreSkyBodies();
+	}
+}
+
+void UA9StoryLoopSubsystem::StartOrbit()
+{
+	ASpacecraftActor* C = ResolveCraft();
+	UWorld* World = GetWorld();
+	if (!C || !World)
+	{
+		return;
+	}
+	USpacecraftTelemetryComponent* Tel = C->GetTelemetryComponent();
+	Tel->SetOrbitOverride(false);
+	const float CurrentAlt = FMath::Max(Tel->GetTelemetry().TrueAltitude, 0.f);
+
+	// Araç, yüzey sahnesinin devralacağı noktada (geçiş irtifasında) sabit tutulur: geçişte ışınlama yoktur.
+	FVector Location = C->GetActorLocation();
+	Location.Z += (OrbitHandoffAltitudeM - CurrentAlt) * 100.f;
+	const FRotator Level(0.f, C->GetActorRotation().Yaw, 0.f);
+	C->SetActorLocationAndRotation(Location, Level, false, nullptr, ETeleportType::TeleportPhysics);
+	if (UPrimitiveComponent* Root = Cast<UPrimitiveComponent>(C->GetRootComponent()))
+	{
+		Root->SetPhysicsLinearVelocity(FVector::ZeroVector);
+		Root->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
+	}
+	C->ResetLandingState();
+	C->GetFailureDirector()->ClearAllFailures();
+	if (UCautionWarningComponent* CW = C->GetCautionWarningComponent())
+	{
+		CW->AcknowledgeMasterAlarm();
+	}
+	C->SetThrottleLever(0.f);
+
+	if (UShipSystemsComponent* Sys = C->GetSystemsComponent())
+	{
+		if (LoopStartMainFuelKg < 0.f && Sys->GetState().MainFuelKg > 0.f)
+		{
+			LoopStartMainFuelKg = Sys->GetState().MainFuelKg;
+			LoopStartRCSFuelKg = Sys->GetState().RCSFuelKg;
+		}
+		if (LoopStartMainFuelKg >= 0.f)
+		{
+			Sys->SetResourceLevels(LoopStartMainFuelKg + OrbitFuelBudgetKg, LoopStartRCSFuelKg, -1.f, -1.f);
+		}
+	}
+
+	OrbitParkLocation = Location;
+	MoonGround = FVector(Location.X, Location.Y, Location.Z - OrbitHandoffAltitudeM * 100.0 - 250.0);
+	OrbitAltM = OrbitStartAltitudeM;
+	OrbitVh = OrbitSpeedMs;
+	OrbitVv = 0.f;
+	OrbitProgress = 0.f;
+	MoonSpinDeg = 0.f;
+	MoonAngularRadiusDeg = MoonStartAngularRadiusDeg;
+	bMoonDirCaptured = false;
+	bOrbitActive = true;
+	LZState = -1;
+
+	// P62: yörünge / fren hazırlığı. Ekran: V16 N60 (yatay hız, düşey hız, irtifa).
+	C->GetGuidanceComputer()->SetProgram(0);
+	C->GetGuidanceComputer()->SetProgram(62);
+	C->GetGuidanceComputer()->ShowProgramDisplay(16, 60);
+	Tel->SetOrbitOverride(true, OrbitAltM, OrbitVv, OrbitVh);
+
+	PushSkyBodies();
+	HideSurface(true);
+	SpawnMoon();
+	DescentStartTime = FPlatformTime::Seconds();
+	UE_LOG(LogA9Story, Display, TEXT("[A9] Yörünge: %.0f m, %.0f m/s, P62 (gizlenen yüzey aktörü: %d)"), OrbitAltM, OrbitVh, HiddenSurface.Num());
+}
+
+void UA9StoryLoopSubsystem::TickOrbit(float GameDt, bool bAllowBraking)
+{
+	ASpacecraftActor* C = Craft.Get();
+	if (!C || !bOrbitActive)
+	{
+		return;
+	}
+	// Araç sahnede sabit: her kare doğrusal hız sıfırlanır (dönme serbest: pilot Ay'a doğru döner / bakar).
+	// Işınlama yalnız kayma 1 m'yi aşarsa yapılır; her kare ışınlamak RCS dönüşünü bozuyordu.
+	if (UPrimitiveComponent* Root = Cast<UPrimitiveComponent>(C->GetRootComponent()))
+	{
+		Root->SetPhysicsLinearVelocity(FVector::ZeroVector);
+	}
+	if (FVector::DistSquared(C->GetActorLocation(), OrbitParkLocation) > 100.0 * 100.0)
+	{
+		C->SetActorLocation(OrbitParkLocation, false, nullptr, ETeleportType::TeleportPhysics);
+	}
+	UGuidanceComputerComponent* GC = C->GetGuidanceComputer();
+	if (GC->GetProgram() != 62 && GC->IsPoweredUp())
+	{
+		GC->SetProgram(62);   // fren bitene kadar yörünge programı kilitli
+	}
+
+	float Thrust = 0.f;
+	float RCS = 0.f;
+	if (const USpacecraftFlightComponent* F = C->GetFlightComponent())
+	{
+		Thrust = FMath::Clamp(F->GetActualThrottle() * F->GetThrustScale(), 0.f, 1.f);
+		RCS = FMath::Clamp(F->GetRCSActivity(), 0.f, 1.f);
+	}
+	if (bAllowBraking)
+	{
+		if (Phase == EA9StoryPhase::Orbit && Thrust > 0.05f)
+		{
+			SetPhase(EA9StoryPhase::Deorbit);
+		}
+		const float Accel = OrbitBrakeAccel * Thrust + OrbitRCSBrakeAccel * FMath::Max(RCS - 0.2f, 0.f);
+		OrbitVh = FMath::Max(OrbitVh - Accel * GameDt, 0.f);
+	}
+	OrbitProgress = 1.f - OrbitVh / FMath::Max(OrbitSpeedMs, 1.f);
+
+	// İrtifa profili: fren ilerledikçe yumuşak S eğrisi; uçlarda küçük eğim (geçişte ~-25 m/s).
+	const float K = 0.15f;
+	const float S = K * OrbitProgress + (1.f - K) * SmoothStep01(OrbitProgress);
+	const float TargetAlt = FMath::Lerp(OrbitStartAltitudeM, OrbitHandoffAltitudeM, S);
+	const float NewAlt = FMath::FInterpTo(OrbitAltM, TargetAlt, GameDt, 2.f);
+	if (GameDt > KINDA_SMALL_NUMBER)
+	{
+		OrbitVv = FMath::FInterpTo(OrbitVv, (NewAlt - OrbitAltM) / GameDt, GameDt, 3.f);
+	}
+	OrbitAltM = NewAlt;
+	C->GetTelemetryComponent()->SetOrbitOverride(true, OrbitAltM, OrbitVv, OrbitVh);
+
+	// Yakıt: fren bütçesi ilerlemeyle erir; fren bitince tank eski iniş başlangıç değerindedir.
+	if (LoopStartMainFuelKg >= 0.f && C->GetSystemsComponent())
+	{
+		C->GetSystemsComponent()->SetResourceLevels(LoopStartMainFuelKg + OrbitFuelBudgetKg * (1.f - OrbitProgress), -1.f, -1.f, -1.f);
+	}
+
+	const float AltSpan = FMath::Max(OrbitStartAltitudeM - OrbitHandoffAltitudeM, 1.f);
+	UpdateMoon(GameDt, FMath::Clamp(1.f - (OrbitAltM - OrbitHandoffAltitudeM) / AltSpan, 0.f, 1.f));
+
+	// Yüzey aktörleri geçişten önce KARE BAŞINA BİR TANE geri açılır (frenin son %15'i): hepsini tek karede açmak
+	// geçiş anında ~100 ms'lik bir takılma yapıyordu. Bu aşamada araziyi zaten büyümüş küre / kokpit tabanı örter.
+	if (OrbitProgress > 0.85f && HiddenSurface.Num() > 0)
+	{
+		if (AActor* A = HiddenSurface.Pop(EAllowShrinking::No).Get())
+		{
+			A->SetActorHiddenInGame(false);
+		}
+	}
+
+	if (bAllowBraking && OrbitProgress >= 0.995f)
+	{
+		FinishHandoff();
+	}
+}
+
+void UA9StoryLoopSubsystem::FinishHandoff()
+{
+	ASpacecraftActor* C = Craft.Get();
+	if (!bOrbitActive)
+	{
+		return;
+	}
+	// Kesintisiz geçiş: küre zaten arazinin altındaki dev zemin konumuna büyümüştür; yalnız yüzey aktörleri
+	// görünür olur (aynı haritada yüklüler: akış / yükleme yok) ve araç gerçek fiziğe bırakılır.
+	EndOrbit(true);
+	if (C)
+	{
+		if (UPrimitiveComponent* Root = Cast<UPrimitiveComponent>(C->GetRootComponent()))
+		{
+			Root->SetPhysicsLinearVelocity(FVector(0.f, 0.f, OrbitHandoffVerticalSpeed * 100.f));
+		}
+		C->ResetLandingState();
+		C->GetFailureDirector()->ClearAllFailures();
+		if (LoopStartMainFuelKg >= 0.f && C->GetSystemsComponent())
+		{
+			C->GetSystemsComponent()->SetResourceLevels(LoopStartMainFuelKg, -1.f, -1.f, -1.f);
+		}
+		C->GetGuidanceComputer()->SetProgram(0);
+		C->GetGuidanceComputer()->SetProgram(63);
+	}
+	DescentStartTime = FPlatformTime::Seconds();
+	PlayOneShot(SndQuindarClose, 0.6f);
+	UE_LOG(LogA9Story, Display, TEXT("[A9] Yüzeye geçiş: %.0f m, %.1f m/s, P63"), OrbitHandoffAltitudeM, OrbitHandoffVerticalSpeed);
+	SetPhase(EA9StoryPhase::Descent);
+}
+
+void UA9StoryLoopSubsystem::EndOrbit(bool bKeepBackdrop)
+{
+	HideSurface(false);
+	if (bOrbitActive)
+	{
+		if (ASpacecraftActor* C = Craft.Get())
+		{
+			C->GetTelemetryComponent()->SetOrbitOverride(false);
+		}
+	}
+	bOrbitActive = false;
+	if (MoonActor && bKeepBackdrop && bMoonBackdrop)
+	{
+		UpdateMoon(0.f, 1.f);   // uzak ufuk konumu
+	}
+	else if (MoonActor)
+	{
+		MoonActor->Destroy();
+		MoonActor = nullptr;
+		MoonMID = nullptr;
+		RestoreSkyBodies();
+	}
+}
+
+void UA9StoryLoopSubsystem::SkipOrbit()
+{
+	if (bOrbitActive && (Phase == EA9StoryPhase::Orbit || Phase == EA9StoryPhase::Deorbit))
+	{
+		OrbitVh = 0.f;
+		OrbitProgress = 1.f;
+		OrbitAltM = OrbitHandoffAltitudeM;
+		FinishHandoff();
+	}
+}
+
+void UA9StoryLoopSubsystem::AbortOrbit()
+{
+	if (!bOrbitActive)
+	{
+		return;
+	}
+	const bool bWasOrbitPhase = Phase == EA9StoryPhase::Orbit || Phase == EA9StoryPhase::Deorbit || Phase == EA9StoryPhase::Handoff;
+	EndOrbit(true);
+	if (bWasOrbitPhase && bEnabled)
+	{
+		SetPhase(EA9StoryPhase::Descent);
+	}
+}
+
+void UA9StoryLoopSubsystem::HideSurface(bool bHide)
+{
+	if (!bHide)
+	{
+		for (const TWeakObjectPtr<AActor>& W : HiddenSurface)
+		{
+			if (AActor* A = W.Get())
+			{
+				A->SetActorHiddenInGame(false);
+			}
+		}
+		HiddenSurface.Reset();
+		return;
+	}
+	UWorld* World = GetWorld();
+	ASpacecraftActor* C = Craft.Get();
+	if (!World || !C || HiddenSurface.Num() > 0)
+	{
+		return;
+	}
+	// Aracın en az 300 m altında kalan, araca bağlı olmayan tüm görünür mesh aktörleri = yüzey (arazi, kaya, krater).
+	// Işıklar, gökyüzü ve yıldız küresi (sınırı aracın üstüne taşar) dokunulmaz. Çarpışma açık kalır (radar ışını için).
+	const double LimitZ = C->GetActorLocation().Z - 30000.0;
+	for (TActorIterator<AActor> It(World); It; ++It)
+	{
+		AActor* A = *It;
+		if (!A || A == C || A == MoonActor.Get() || A->IsHidden() || A->IsAttachedTo(C) || A->FindComponentByClass<ULightComponentBase>())
+		{
+			continue;
+		}
+		if (!A->FindComponentByClass<UMeshComponent>() && !A->GetClass()->GetName().Contains(TEXT("Landscape")))
+		{
+			continue;
+		}
+		FVector Origin, Extent;
+		A->GetActorBounds(false, Origin, Extent);
+		if (Extent.IsNearlyZero() || Origin.Z + Extent.Z > LimitZ)
+		{
+			continue;
+		}
+		A->SetActorHiddenInGame(true);
+		HiddenSurface.Add(A);
+	}
+}
+
+void UA9StoryLoopSubsystem::PushSkyBodies()
+{
+	// Haritadaki gök cisimleri (ör. Dünya) birkaç km uzakta duran kürelerdir; siyah boşlukta sorun değildi ama
+	// uzak ufuk küresi gelince yüksek irtifadan ufkun ÖNÜNDE görünürler. Yerden görünen yönleri ve açısal boyutları
+	// korunarak 3000 km öteye itilirler (göz noktası etrafında ölçekleme): ufuk onları doğru keser, paralaks kalmaz.
+	UWorld* World = GetWorld();
+	ASpacecraftActor* C = Craft.Get();
+	if (!World || !C || SkyBodies.Num() > 0)
+	{
+		return;
+	}
+	const FVector Eye = MoonGround + FVector(0.0, 0.0, 400.0);
+	for (TActorIterator<AActor> It(World); It; ++It)
+	{
+		AActor* A = *It;
+		if (!A || A == C || A == MoonActor.Get() || A->IsHidden() || A->IsAttachedTo(C) || !A->GetRootComponent()
+			|| !A->FindComponentByClass<UMeshComponent>() || A->FindComponentByClass<ULightComponentBase>())
+		{
+			continue;
+		}
+		FVector Origin, Extent;
+		A->GetActorBounds(false, Origin, Extent);
+		const double MaxE = Extent.GetMax();
+		const double Dist = FVector::Dist(Origin, Eye);
+		// büyük (>= 50 m), küremsi, yerden yukarıda asılı, gözden en az 1 km uzakta ve gözü içine almayan (yıldız kubbesi değil)
+		if (MaxE < 5000.0 || Extent.GetMin() < 0.6 * MaxE || Dist < 100000.0 || Dist < MaxE * 1.5 || Dist > 1.0e8
+			|| Origin.Z - Extent.Z < MoonGround.Z + 5000.0)
+		{
+			continue;
+		}
+		const double ElevDeg = FMath::RadiansToDegrees(FMath::Asin((Origin.Z - Eye.Z) / Dist));
+		if (ElevDeg < 3.0)
+		{
+			continue;
+		}
+		if (A->GetRootComponent()->Mobility != EComponentMobility::Movable)
+		{
+			A->GetRootComponent()->SetMobility(EComponentMobility::Movable);
+		}
+		const double K = 3.0e8 / Dist;
+		SkyBodies.Emplace(A, A->GetActorTransform());
+		A->SetActorScale3D(A->GetActorScale3D() * K);
+		A->SetActorLocation(Eye + (A->GetActorLocation() - Eye) * K, false, nullptr, ETeleportType::TeleportPhysics);
+		UE_LOG(LogA9Story, Display, TEXT("[A9] Gök cismi uzağa itildi: %s (%.1f km -> 3000 km, yükseklik açısı %.1f°)"), *A->GetName(), Dist / 100000.0, ElevDeg);
+	}
+}
+
+void UA9StoryLoopSubsystem::RestoreSkyBodies()
+{
+	for (const TPair<TWeakObjectPtr<AActor>, FTransform>& B : SkyBodies)
+	{
+		if (AActor* A = B.Key.Get())
+		{
+			A->SetActorTransform(B.Value, false, nullptr, ETeleportType::TeleportPhysics);
+		}
+	}
+	SkyBodies.Reset();
+}
+
+void UA9StoryLoopSubsystem::SpawnMoon()
+{
+	UWorld* World = GetWorld();
+	if (!World || MoonActor)
+	{
+		return;
+	}
+	UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/_Project/Orbit/SM_A9_Ay_Kure.SM_A9_Ay_Kure"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	MoonMeshRadius = 100.f;
+	if (!Mesh)
+	{
+		Mesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+		MoonMeshRadius = 50.f;
+	}
+	UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/_Project/Orbit/M_A9_Ay_Yorunge.M_A9_Ay_Yorunge"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!Mesh)
+	{
+		UE_LOG(LogA9Story, Warning, TEXT("[A9] Ay küresi mesh'i bulunamadı"));
+		return;
+	}
+	FActorSpawnParameters SP;
+	SP.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	AStaticMeshActor* A = World->SpawnActor<AStaticMeshActor>(AStaticMeshActor::StaticClass(), FTransform::Identity, SP);
+	if (!A)
+	{
+		return;
+	}
+	UStaticMeshComponent* SM = A->GetStaticMeshComponent();
+	SM->SetMobility(EComponentMobility::Movable);
+	SM->SetStaticMesh(Mesh);
+	SM->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	SM->SetCastShadow(false);
+	SM->bAffectDistanceFieldLighting = false;
+	SM->SetGenerateOverlapEvents(false);
+	if (Mat)
+	{
+		MoonMID = UMaterialInstanceDynamic::Create(Mat, this);
+		SM->SetMaterial(0, MoonMID);
+	}
+	else
+	{
+		UE_LOG(LogA9Story, Warning, TEXT("[A9] Ay malzemesi yok: /Game/_Project/Orbit/M_A9_Ay_Yorunge (py Tools/a9_o1_ay_kur.py)"));
+	}
+	A->Tags.Add(TEXT("A9_Ay_Yorunge"));
+	MoonActor = A;
+	bMoonDirCaptured = false;
+}
+
+void UA9StoryLoopSubsystem::UpdateMoon(float GameDt, float E)
+{
+	ASpacecraftActor* C = Craft.Get();
+	UWorld* World = GetWorld();
+	if (!MoonActor || !C || !World)
+	{
+		return;
+	}
+	FVector Down = FVector::DownVector;
+	if (!bMoonDirCaptured)
+	{
+		// Ay, pilotun varsayılan bakış yönünde (pencerenin ortasında) başlar.
+		FRotator View(-14.f, C->GetActorRotation().Yaw, 0.f);
+		if (const APlayerCameraManager* PCM = UGameplayStatics::GetPlayerCameraManager(World, 0))
+		{
+			View = PCM->GetCameraRotation();
+			View.Roll = 0.f;
+		}
+		View.Pitch = FMath::Clamp<double>(View.Pitch - MoonViewOffsetDeg, -80.0, 10.0);
+		MoonDirStart = View.Vector();
+		const FVector ForwardFlat = FRotator(0.f, View.Yaw, 0.f).Vector();
+		MoonSpinAxis = -FVector::CrossProduct(FVector::UpVector, ForwardFlat).GetSafeNormal();
+		MoonBaseRotation = FRotator(18.f, View.Yaw + 40.f, 6.f).Quaternion();
+
+		// Güneş: sahnenin en parlak yönlü ışığı (zayıf dolgu ışıkları sayılmaz). Yörüngede Ay çok ince hilal
+		// kalacaksa en az yarım evre görünecek kadar kaydırılır; yüzeye inildikçe gerçek güneş yönüne dönülür.
+		FVector ToSun = FVector(-0.5, -0.6, 0.62).GetSafeNormal();
+		float Lux = -1.f;
+		for (TActorIterator<ADirectionalLight> It(World); It; ++It)
+		{
+			const ULightComponent* LC = It->GetLightComponent();
+			if (LC && LC->IsVisible() && LC->Intensity > Lux)
+			{
+				Lux = LC->Intensity;
+				ToSun = -It->GetActorForwardVector();
+			}
+		}
+		if (Lux <= 0.f)
+		{
+			Lux = 10.f;
+		}
+		MoonToSunReal = ToSun;
+		const float RawPhaseCos = static_cast<float>(FVector::DotProduct(ToSun, -MoonDirStart));
+		if (RawPhaseCos < 0.3f)
+		{
+			ToSun = (ToSun + (-MoonDirStart) * 0.9).GetSafeNormal();
+		}
+		MoonSunLux = Lux;
+		MoonToSun = ToSun;
+		MoonPhaseCos = static_cast<float>(FVector::DotProduct(ToSun, -MoonDirStart));
+		UE_LOG(LogA9Story, Display, TEXT("[A9] Ay küresi: güneş %.0f lux, evre cos %.2f (ham %.2f), yön %s"), Lux, MoonPhaseCos, RawPhaseCos, *MoonDirStart.ToCompactString());
+		bMoonDirCaptured = true;
+	}
+
+	// E = 0: pencerede küçük küre.  E = 1: arazinin altında dev zemin (uzak ufuk).  Arada tek bir sürekli büyüme:
+	// yarıçap (log), açısal yarıçap ve merkez yönü birlikte ilerler; üst kenar pencere ortasının hep üstünde kalır.
+	const float S = SmoothStep01(E);
+	const FVector CraftLoc = bOrbitActive ? OrbitParkLocation : C->GetActorLocation();
+	const double HeightCm = FMath::Max(CraftLoc.Z - MoonGround.Z, 100.0);
+	const double EndDist = static_cast<double>(MoonBackdropRadiusCm) + static_cast<double>(MoonBackdropDepthCm) + HeightCm;
+	const float EndAngular = FMath::RadiansToDegrees(FMath::Asin(static_cast<float>(MoonBackdropRadiusCm / EndDist)));
+	MoonAngularRadiusDeg = FMath::Lerp(MoonStartAngularRadiusDeg, EndAngular, S);
+	const double Radius = FMath::Exp(FMath::Lerp(FMath::Loge(static_cast<double>(MoonRadiusCm)), FMath::Loge(static_cast<double>(MoonBackdropRadiusCm)), static_cast<double>(S)));
+	FVector DirA = MoonDirStart;
+	const FVector Dir = FVector::SlerpNormals(DirA, Down, static_cast<double>(S)).GetSafeNormal();
+	const double Dist = (S >= 1.f) ? EndDist : Radius / FMath::Max(FMath::Sin(FMath::DegreesToRadians(static_cast<double>(MoonAngularRadiusDeg))), 0.05);
+	MoonSpinDeg += MoonSpinDegPerSec * (bOrbitActive ? OrbitVh / FMath::Max(OrbitSpeedMs, 1.f) : 0.f) * GameDt;
+	const FQuat Spin(MoonSpinAxis, static_cast<double>(FMath::DegreesToRadians(MoonSpinDeg)));
+	MoonActor->SetActorScale3D(FVector(Radius / static_cast<double>(MoonMeshRadius)));
+	MoonActor->SetActorLocationAndRotation(CraftLoc + Dir * Dist, Spin * MoonBaseRotation, false, nullptr, ETeleportType::TeleportPhysics);
+
+	if (MoonMID)
+	{
+		const FVector Sun = FMath::Lerp(MoonToSun, MoonToSunReal, static_cast<double>(S)).GetSafeNormal();
+		MoonMID->SetVectorParameterValue(TEXT("SunDir"), FLinearColor(static_cast<float>(Sun.X), static_cast<float>(Sun.Y), static_cast<float>(Sun.Z), 0.f));
+		MoonMID->SetScalarParameterValue(TEXT("Brightness"), MoonBrightness * MoonSunLux / UE_PI);
+		MoonMID->SetScalarParameterValue(TEXT("Ambient"), MoonAmbient * MoonSunLux / UE_PI);
+		// ayrıntı dokusu: küre büyüdükçe döşeme sıklaşır (yakın zeminde krater ölçeği makul kalsın)
+		MoonMID->SetScalarParameterValue(TEXT("DetailTiling"), FMath::Lerp(5.f, 400.f, S * S));
+	}
+}
+
+void UA9StoryLoopSubsystem::TickLandingZone(float RealDt)
+{
+	ASpacecraftActor* C = Craft.Get();
+	const bool bPhaseOk = Phase == EA9StoryPhase::Descent || Phase == EA9StoryPhase::Crisis || Phase == EA9StoryPhase::Recovery;
+	if (!C || !bPhaseOk || bOrbitActive || C->HasLanded())
+	{
+		LZState = -1;
+		return;
+	}
+	const FSpacecraftTelemetry& T = C->GetTelemetryComponent()->GetTelemetry();
+	if (T.TrueAltitude <= 0.5f || T.TrueAltitude > LZCueAltitudeM)
+	{
+		LZState = -1;
+		return;
+	}
+	const float Slope = C->GetGuidanceComputer()->GetSurfaceSlopeDeg();
+	const int32 NewState = (Slope >= 0.f && Slope <= LZMaxSlopeDeg && T.HorizontalSpeed <= LZMaxHorizontalSpeed) ? 1 : 0;
+	LZTimer -= RealDt;
+	if (NewState != LZState)
+	{
+		LZState = NewState;
+		LZTimer = 4.f;
+		++LZCueCount;
+		// güvenli bölge: kısa, yüksek perdeli tek ton; güvensiz (eğim / yatay kayma): alçak uyarı tonu
+		if (NewState == 1) { PlayOneShot(SndQuindarOpen, 0.3f, 1.35f); }
+		else               { PlayOneShot(SndCaution, 0.35f, 0.8f); }
+	}
+	else if (NewState == 0 && LZTimer <= 0.f)
+	{
+		LZTimer = 4.f;
+		++LZCueCount;
+		PlayOneShot(SndCaution, 0.28f, 0.8f);
+	}
+}
+
+void UA9StoryLoopSubsystem::UpdateOrbitDebug()
+{
+	float Fuel = 0.f;
+	float Slope = -1.f;
+	if (ASpacecraftActor* C = Craft.Get())
+	{
+		if (C->GetSystemsComponent()) { Fuel = C->GetSystemsComponent()->GetState().MainFuelKg; }
+		if (C->GetGuidanceComputer()) { Slope = C->GetGuidanceComputer()->GetSurfaceSlopeDeg(); }
+	}
+	OrbitDebug = { OrbitAltM, OrbitVh, OrbitVv, OrbitProgress, MoonAngularRadiusDeg, static_cast<float>(HiddenSurface.Num()), Fuel,
+		static_cast<float>(LZState), Slope, bOrbitActive ? 1.f : 0.f, MoonActor ? 1.f : 0.f, static_cast<float>(LZCueCount),
+		MoonSunLux, MoonPhaseCos, MoonMID ? 1.f : 0.f, static_cast<float>(SkyBodies.Num()) };
 }

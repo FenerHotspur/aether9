@@ -26,6 +26,7 @@
 #include "Framework/Application/SlateApplication.h"
 #include "Widgets/SWindow.h"
 #include "Components/PrimitiveComponent.h"
+#include "Mission/A9StoryLoopSubsystem.h"
 #include "Spacecraft/CautionWarningComponent.h"
 #include "Spacecraft/FailureDirectorComponent.h"
 #include "Spacecraft/GuidanceComputerComponent.h"
@@ -91,6 +92,11 @@ namespace
 			if (!Craft)
 			{
 				return;
+			}
+			// O1: yörünge aktifse önce gerçek fiziğe dön (irtifa okuması yörünge modelinden gelmesin)
+			if (UA9StoryLoopSubsystem* Story = World->GetSubsystem<UA9StoryLoopSubsystem>())
+			{
+				Story->AbortOrbit();
 			}
 			const float AltM = Args.Num() > 0 ? FMath::Clamp(FCString::Atof(*Args[0]), 50.f, 3000.f) : 900.f;
 			const float VS = Args.Num() > 1 ? FMath::Clamp(FCString::Atof(*Args[1]), -60.f, 10.f) : -20.f;
