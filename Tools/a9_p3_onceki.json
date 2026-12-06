@@ -1,0 +1,52 @@
+{
+ "mat": {
+  "/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Cam": {
+   "ebeveyn": "/Game/_Project/Cockpit/v3/Malzeme/M_A9_Ic_Cam",
+   "skaler": {
+    "Opacity": 0.10000000149011612
+   },
+   "vektor": {},
+   "doku": {}
+  },
+  "/Game/_Project/Art/Materials/Kokpit/MI_A9_KadranCam": {
+   "ebeveyn": "/Game/_Project/Art/Materials/Kokpit/M_A9_Cam",
+   "skaler": {
+    "GlassDust": 0.4000000059604645,
+    "BaseOpacity": 0.07000000029802322
+   },
+   "vektor": {
+    "Tint": [
+     0.019999999552965164,
+     0.02199999988079071,
+     0.024000000208616257
+    ]
+   },
+   "doku": {
+    "WearTex": "/Game/_Project/Art/Cockpit/Dokular/Asinma/T_A9_Asinma"
+   }
+  },
+  "/Game/_Project/Art/Materials/Kokpit/MI_A9_CRT": {
+   "ebeveyn": "/Game/_Project/Art/Materials/Kokpit/M_A9_CRT",
+   "skaler": {
+    "ScanDepth": 0.3499999940395355,
+    "Strength": 2200.0,
+    "UsePower": 1.0,
+    "GlassRoughness": 0.07999999821186066,
+    "Specular": 0.8999999761581421,
+    "AOMin": 0.02500000037252903,
+    "VertexAO": 1.0,
+    "GlassDust": 0.3499999940395355
+   },
+   "vektor": {
+    "Phosphor": [
+     0.20000000298023224,
+     1.0,
+     0.30000001192092896
+    ]
+   },
+   "doku": {
+    "WearTex": "/Game/_Project/Art/Cockpit/Dokular/Asinma/T_A9_Asinma"
+   }
+  }
+ }
+}
