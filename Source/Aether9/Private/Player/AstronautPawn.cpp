@@ -19,6 +19,8 @@
 #include "InputMappingContext.h"
 #include "Interaction/InteractableInterface.h"
 #include "Cockpit/BaseCockpitSwitch.h"
+#include "Spacecraft/SpacecraftActor.h"
+#include "InputCoreTypes.h"
 #include "EngineUtils.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
@@ -101,6 +103,7 @@ void AAstronautPawn::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 
 	UpdateModeSwitchGuards(DeltaSeconds);
+	UpdateDskyKeyboard();
 	if (bTestBakisBekliyor)
 	{
 		TestBakisZaman += DeltaSeconds;
@@ -635,6 +638,11 @@ void AAstronautPawn::HandleRecenterHead(const FInputActionValue& Value)
 
 void AAstronautPawn::HandleCycleExternalCamera(const FInputActionValue& Value)
 {
+	// Panel modu kokpit işidir (araç zaten kokpite geri döndürür); klavyede V burada DSKY VERB tuşudur.
+	if (ControlMode == EAstronautControlMode::Panel)
+	{
+		return;
+	}
 	OnCycleExternalCameraRequested.Broadcast();
 }
 
@@ -987,6 +995,112 @@ void AAstronautPawn::UpdateVisor(float DeltaSeconds)
 		{
 			MID->SetScalarParameterValue(FogParameterName, Fog);
 			MID->SetScalarParameterValue(VignetteParameterName, GForceVignette);
+		}
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Klavyeden DSKY girişi (Panel modu)
+// ---------------------------------------------------------------------------
+
+namespace
+{
+	struct FA9DskyKeyRow
+	{
+		FKey Key;
+		FKey AltKey;
+		const TCHAR* SwitchId;
+	};
+
+	const TArray<FA9DskyKeyRow>& GetA9DskyKeyRows()
+	{
+		static const TArray<FA9DskyKeyRow> Rows = {
+			{ EKeys::Zero,      EKeys::NumPadZero,  TEXT("DSKY_0") },
+			{ EKeys::One,       EKeys::NumPadOne,   TEXT("DSKY_1") },
+			{ EKeys::Two,       EKeys::NumPadTwo,   TEXT("DSKY_2") },
+			{ EKeys::Three,     EKeys::NumPadThree, TEXT("DSKY_3") },
+			{ EKeys::Four,      EKeys::NumPadFour,  TEXT("DSKY_4") },
+			{ EKeys::Five,      EKeys::NumPadFive,  TEXT("DSKY_5") },
+			{ EKeys::Six,       EKeys::NumPadSix,   TEXT("DSKY_6") },
+			{ EKeys::Seven,     EKeys::NumPadSeven, TEXT("DSKY_7") },
+			{ EKeys::Eight,     EKeys::NumPadEight, TEXT("DSKY_8") },
+			{ EKeys::Nine,      EKeys::NumPadNine,  TEXT("DSKY_9") },
+			{ EKeys::V,         EKeys::Invalid,     TEXT("DSKY_VERB") },
+			{ EKeys::N,         EKeys::Invalid,     TEXT("DSKY_NOUN") },
+			{ EKeys::Enter,     EKeys::Invalid,     TEXT("DSKY_ENTR") },
+			{ EKeys::BackSpace, EKeys::Delete,      TEXT("DSKY_CLR") },
+			{ EKeys::R,         EKeys::Invalid,     TEXT("DSKY_RSET") },
+			{ EKeys::P,         EKeys::Invalid,     TEXT("DSKY_PRO") },
+			{ EKeys::K,         EKeys::Invalid,     TEXT("DSKY_KEYREL") },
+			{ EKeys::Add,       EKeys::Equals,      TEXT("DSKY_PLUS") },
+			{ EKeys::Subtract,  EKeys::Hyphen,      TEXT("DSKY_MINUS") },
+		};
+		return Rows;
+	}
+}
+
+void AAstronautPawn::ReleaseDskyKeyboardKeys()
+{
+	for (const TPair<int32, TWeakObjectPtr<AActor>>& Pair : DskyKeyboardHeld)
+	{
+		if (AActor* Target = Pair.Value.Get())
+		{
+			IInteractableInterface::Execute_OnInteractReleased(Target, this);
+		}
+	}
+	DskyKeyboardHeld.Reset();
+}
+
+void AAstronautPawn::UpdateDskyKeyboard()
+{
+	const APlayerController* PC = Cast<APlayerController>(GetController());
+	if (!PC || !IsLocallyControlled() || ControlMode != EAstronautControlMode::Panel || bMenuLook)
+	{
+		// Mod değişti / menü açıldı: basılı kalan tuş takılı kalmasın.
+		if (DskyKeyboardHeld.Num() > 0)
+		{
+			ReleaseDskyKeyboardKeys();
+		}
+		return;
+	}
+
+	const ASpacecraftActor* Craft = nullptr;
+	const TArray<FA9DskyKeyRow>& Rows = GetA9DskyKeyRows();
+	for (int32 Index = 0; Index < Rows.Num(); ++Index)
+	{
+		const FA9DskyKeyRow& Row = Rows[Index];
+		const bool bDown = PC->IsInputKeyDown(Row.Key) || (Row.AltKey.IsValid() && PC->IsInputKeyDown(Row.AltKey));
+		// Düşük kare hızında kısa bir dokunuş aynı kare içinde basılıp bırakılabilir; "az önce basıldı"
+		// olay sayacı bunu kaçırmaz. Tuş en az bir kare basılı görünür, sonraki karede bırakılır.
+		const bool bJustPressed = PC->WasInputKeyJustPressed(Row.Key) || (Row.AltKey.IsValid() && PC->WasInputKeyJustPressed(Row.AltKey));
+		const bool bHeld = DskyKeyboardHeld.Contains(Index);
+
+		if ((bDown || bJustPressed) && !bHeld)
+		{
+			if (!Craft)
+			{
+				Craft = ASpacecraftActor::FindOwningSpacecraft(this);
+				if (!Craft)
+				{
+					return; // Koltukta değil: DSKY yok.
+				}
+			}
+			ABaseCockpitSwitch* Switch = Craft->FindSwitchById(FName(Row.SwitchId));
+			// Tuş bulunamasa da "basılı" kaydı tutulur ki her karede yeniden aranmasın.
+			DskyKeyboardHeld.Add(Index, Switch);
+			if (Switch)
+			{
+				UE_LOG(LogTemp, Display, TEXT("[A9] DSKY klavye: %s"), Row.SwitchId);
+				IInteractableInterface::Execute_OnInteractPressed(Switch, this);
+			}
+		}
+		else if (!bDown && bHeld)
+		{
+			if (AActor* Target = DskyKeyboardHeld[Index].Get())
+			{
+				IInteractableInterface::Execute_OnInteractReleased(Target, this);
+			}
+			DskyKeyboardHeld.Remove(Index);
 		}
 	}
 }

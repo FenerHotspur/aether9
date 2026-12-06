@@ -44,6 +44,10 @@ PANEL MODU (LB / Space basili ya da Y / Tab ile kilitli)
   Yakin bakis (zoom)             LT                     Z
   Dugme cevir                    D-pad sag/sol, sol X   Fare tekerlegi, Sag/Sol ok
   Not: panel modunda ucus girdileri kilitlidir, gaz kolu oldugu yerde kalir.
+  DSKY klavyeden (yalniz panel modunda; tus fiziksel olarak iner, klik + bip calar):
+      0-9 / NumPad = rakam    V = VERB    N = NOUN    Enter = ENTR    Backspace / Delete = CLR
+      R = RSET    P = PRO    K = KEY REL    NumPad + (veya =) = +    NumPad - (veya -) = -
+      Ornek: Tab (panel kilidi), sonra  V 1 6 N 6 8 Enter.  Panel modunda V dis kamerayi degistirmez.
   Inisten DSKY'ye tuslamak icin:  LB + RB (Space + Sag tik) birlikte tut.
 
 RCS: cubuk birakilinca yonelim tutulur (ATT HOLD, 0.3 derece olu bant).

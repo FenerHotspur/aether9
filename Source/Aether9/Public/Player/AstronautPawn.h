@@ -401,6 +401,14 @@ private:
 	void UpdateVisor(float DeltaSeconds);
 	void UpdateModeSwitchGuards(float DeltaSeconds);
 
+	/**
+	 * Panel modunda klavyeden doğrudan DSKY girişi: 0-9 / NumPad, V = VERB, N = NOUN, Enter = ENTR,
+	 * Backspace/Delete = CLR, R = RSET, P = PRO, K = KEY REL, + / - (NumPad ya da = / -).
+	 * Fiziksel tuşa basılmış gibi işler (tuş iner, ses çalar, OnSwitchChanged bilgisayara gider).
+	 */
+	void UpdateDskyKeyboard();
+	void ReleaseDskyKeyboardKeys();
+
 	/** Kilit ve basılı tutma durumundan etkin modu hesaplar; değiştiyse uygular. */
 	void RefreshControlMode();
 	/** Yalnızca mod bağlamını (Flight/Panel) değiştirir; taban bağlamına dokunmaz. */
@@ -466,6 +474,9 @@ private:
 	TWeakObjectPtr<AActor> FocusedActor;
 	/** Basılı tutulan nesne; bakış kaysa bile "released" aynı nesneye gider. */
 	TWeakObjectPtr<AActor> PressedActor;
+
+	/** Klavyeden basılı tutulan DSKY tuşları (tablo dizini -> fiziksel tuş). */
+	TMap<int32, TWeakObjectPtr<AActor>> DskyKeyboardHeld;
 
 	// Kamera sarsıntısı
 	UPROPERTY(Transient)
