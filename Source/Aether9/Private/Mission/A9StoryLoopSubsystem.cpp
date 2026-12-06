@@ -24,6 +24,7 @@
 #include "Spacecraft/GuidanceComputerComponent.h"
 #include "Spacecraft/ShipSystemsComponent.h"
 #include "Spacecraft/SpacecraftActor.h"
+#include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Story, Log, All);
@@ -411,12 +412,58 @@ void UA9StoryLoopSubsystem::TickAudio(float RealDt)
 		bFlying = !C->HasLanded() && T.TrueAltitude > 0.3f;
 		bMaster = C->GetCautionWarningComponent() && C->GetCautionWarningComponent()->IsMasterAlarmActive();
 	}
+	// ---- BATCH 4: itki = gerçek gaz x itki ölçeği (motor tüyüyle aynı formül) ----
+	float RCS = 0.f;
+	float Muffle = 0.f;
+	bool bExternal = false;
+	if (C)
+	{
+		if (const USpacecraftFlightComponent* F = C->GetFlightComponent())
+		{
+			Throttle = FMath::Clamp(F->GetActualThrottle() * F->GetThrustScale(), 0.f, 1.f);
+			RCS = FMath::Clamp(F->GetRCSActivity(), 0.f, 1.f);
+		}
+		if (const USpacecraftAudioComponent* Au = C->GetAudio())
+		{
+			Muffle = Au->GetMuffle();
+			bExternal = Au->IsExternalView();
+		}
+	}
+	if (ExternalOverride >= 0) { bExternal = ExternalOverride > 0; }
+	SmoothedThrust = FMath::FInterpTo(SmoothedThrust, (bFlying && !bFlash) ? Throttle : 0.f, RealDt, 4.f);
+	const float Th = SmoothedThrust;
+
+	// Vakum: dışarıda hava yok. Kokpitte motor yalnızca yapıdan iletilir (alçak geçiren),
+	// gövde kamerasında daha da boğuk ve kabin havası (havalandırma) hiç duyulmaz.
+	const float EngineCutHz = bExternal ? 380.f : FMath::Lerp(1500.f, 2600.f, Th);
+	const float CabinCutHz = FMath::Exp(FMath::Lerp(FMath::Loge(16000.f), FMath::Loge(900.f), Muffle));
+	if (!RumbleLoop) { RumbleLoop = MakeLoop(SndEngine, 0.001f); if (RumbleLoop) { RumbleLoop->SetLowPassFilterEnabled(true); RumbleLoop->SetLowPassFilterFrequency(160.f); } }
+	if (!RCSLoop) { RCSLoop = MakeLoop(SndEngine, 0.001f); if (RCSLoop) { RCSLoop->SetLowPassFilterEnabled(true); RCSLoop->SetLowPassFilterFrequency(3200.f); } }
+
+	float EngineVol = 0.001f, RumbleVol = 0.001f, RCSVol = 0.001f, CabinVol = 0.001f;
 	if (EngineLoop)
 	{
-		const float Target = (bFlying && !bFlash) ? 0.12f + 0.75f * Throttle : 0.001f;
+		const float Target = (bFlying && !bFlash) ? (0.10f + 0.70f * Th) * (bExternal ? 0.55f : 1.f) : 0.001f;
 		const float Cur = EngineLoop->VolumeMultiplier;
-		EngineLoop->SetVolumeMultiplier(FMath::Max(FMath::FInterpTo(Cur, Target, RealDt, 3.f), 0.001f));
-		EngineLoop->SetPitchMultiplier(0.9f + 0.25f * Throttle);
+		EngineVol = FMath::Max(FMath::FInterpTo(Cur, Target, RealDt, 3.f), 0.001f);
+		EngineLoop->SetVolumeMultiplier(EngineVol);
+		EngineLoop->SetPitchMultiplier(0.88f + 0.28f * Th);
+		EngineLoop->SetLowPassFilterEnabled(true);
+		EngineLoop->SetLowPassFilterFrequency(EngineCutHz);
+	}
+	if (RumbleLoop)
+	{
+		// Gövde rezonansı: kalın, perdesi düşük, itkiyle karesel büyür; hafif nabız.
+		const float Pulse = 1.f + 0.08f * FMath::Sin(PhaseTime * 9.3f) * Th;
+		RumbleVol = FMath::Max((bFlying && !bFlash) ? 0.85f * Th * Th * Pulse : 0.f, 0.001f);
+		RumbleLoop->SetVolumeMultiplier(RumbleVol);
+		RumbleLoop->SetPitchMultiplier(0.5f + 0.1f * Th);
+	}
+	if (RCSLoop)
+	{
+		RCSVol = FMath::Max((!bFlash && RCS > 0.02f) ? 0.30f * RCS * (bExternal ? 0.4f : 1.f) : 0.f, 0.001f);
+		RCSLoop->SetVolumeMultiplier(RCSVol);
+		RCSLoop->SetPitchMultiplier(2.1f);
 	}
 	if (StaticLoop)
 	{
@@ -424,8 +471,12 @@ void UA9StoryLoopSubsystem::TickAudio(float RealDt)
 	}
 	if (CabinLoop)
 	{
-		CabinLoop->SetVolumeMultiplier(bFlash ? 0.06f : 0.22f);
+		CabinVol = bFlash ? 0.06f : (bExternal ? 0.001f : 0.20f);
+		CabinLoop->SetVolumeMultiplier(CabinVol);
+		CabinLoop->SetLowPassFilterEnabled(true);
+		CabinLoop->SetLowPassFilterFrequency(CabinCutHz);
 	}
+	AudioDebug = { EngineVol, RumbleVol, RCSVol, CabinVol, EngineCutHz, CabinCutHz, Th, bExternal ? 1.f : 0.f };
 	// MASTER ALARM sesi uyarı bileşenine bağlı; geri dönüş sırasında bastırılır (zaman donmuş gibi)
 	const bool bWantAlarm = bMaster && !bFlash;
 	if (bWantAlarm != bAlarmLoopOn)

@@ -48,6 +48,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Spacecraft Audio")
 	float GetHypoxia() const { return Hypoxia; }
 
+	/** Gövde kamerası (dış görünüm) aktif mi? Dışarıda hava yok: yalnızca gövdeden iletilen ses. */
+	UFUNCTION(BlueprintPure, Category = "Spacecraft Audio")
+	bool IsExternalView() const { return bExternal; }
+
 	UFUNCTION(BlueprintPure, Category = "Spacecraft Audio")
 	float GetHeartRateBPM() const { return HeartRateBPM; }
 

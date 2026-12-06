@@ -8,9 +8,28 @@
 #include "Kismet/GameplayStatics.h"
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
+#include "TimerManager.h"
+#include "Engine/World.h"
 
 namespace
 {
+	// BATCH 4 test sayaçları: 0 = şalter, 1 = röle, 2 = DSKY bip
+	int32 GA9SoundCounts[3] = { 0, 0, 0 };
+
+	USoundBase* LoadA9SwitchSound(const TCHAR* Name)
+	{
+		static TMap<FName, TWeakObjectPtr<USoundBase>> Cache;
+		const FName Key(Name);
+		if (const TWeakObjectPtr<USoundBase>* Found = Cache.Find(Key))
+		{
+			if (Found->IsValid()) { return Found->Get(); }
+		}
+		const FString Path = FString::Printf(TEXT("/Game/_Project/Audio/A9/%s.%s"), Name, Name);
+		USoundBase* S = LoadObject<USoundBase>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
+		Cache.Add(Key, S);
+		return S;
+	}
+
 	void ConfigureQueryMesh(UStaticMeshComponent* Mesh)
 	{
 		Mesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
@@ -79,6 +98,8 @@ void ABaseCockpitSwitch::BeginPlay()
 	AnimStartValue = CurrentValue;
 	AnimTargetValue = CurrentValue;
 	ApplyVisual(CurrentValue);
+
+	LoadDefaultSounds();
 
 	// Şalter açık konumda başlıyorsa kapağı da açık başlat.
 	bGuardOpen = bHasGuard && CurrentPosition > 0;
@@ -174,6 +195,18 @@ void ABaseCockpitSwitch::SetPosition(int32 NewPosition, bool bAnimate, bool bPla
 	{
 		USoundBase* Sound = (bMovingUp || !ReleaseSound) ? ActuateSound.Get() : ReleaseSound.Get();
 		PlaySwitchSound(Sound);
+		if (Sound) { ++GA9SoundCounts[0]; }
+
+		// Panel arkasındaki röle: kollu şalterde ~70 ms sonra, daha kalın ve boğuk.
+		if (bRelayClick && SwitchType == ECockpitSwitchType::ToggleSwitch && RelaySound)
+		{
+			PlayDelayed(RelaySound, 0.07f, 0.32f, bMovingUp ? 0.62f : 0.56f, 1);
+		}
+		// DSKY: kabul edilen komutta kısa bilgisayar bip'i.
+		if (bMovingUp && ConfirmBeepSound)
+		{
+			PlayDelayed(ConfirmBeepSound, 0.11f, 0.16f, 1.85f, 2);
+		}
 	}
 
 	const float Normalized = GetNormalizedValue();
@@ -426,19 +459,88 @@ void ABaseCockpitSwitch::StepDial(int32 Direction)
 	SetPosition(NewPosition);
 }
 
-void ABaseCockpitSwitch::PlaySwitchSound(USoundBase* Sound) const
+FVector ABaseCockpitSwitch::GetDebugSoundCounts()
+{
+	return FVector(GA9SoundCounts[0], GA9SoundCounts[1], GA9SoundCounts[2]);
+}
+
+void ABaseCockpitSwitch::ResetDebugSoundCounts()
+{
+	GA9SoundCounts[0] = GA9SoundCounts[1] = GA9SoundCounts[2] = 0;
+}
+
+void ABaseCockpitSwitch::LoadDefaultSounds()
+{
+	if (!bUseDefaultA9Sounds)
+	{
+		return;
+	}
+	const bool bDSKY = SwitchId.ToString().StartsWith(TEXT("DSKY_"));
+	const bool bPush = SwitchType == ECockpitSwitchType::PushButton;
+	if (!ActuateSound)
+	{
+		ActuateSound = LoadA9SwitchSound((bPush || bDSKY) ? TEXT("SW_A9_DSKYTus") : TEXT("SW_A9_SalterKlik"));
+	}
+	if (!ReleaseSound && !bPush && !bDSKY)
+	{
+		ReleaseSound = LoadA9SwitchSound(TEXT("SW_A9_SalterBirak"));
+	}
+	if (!LockedSound)
+	{
+		LockedSound = LoadA9SwitchSound(TEXT("SW_A9_SalterBirak"));
+	}
+	if (bHasGuard)
+	{
+		if (!GuardOpenSound)  { GuardOpenSound = LoadA9SwitchSound(TEXT("SW_A9_KapakAc")); }
+		if (!GuardCloseSound) { GuardCloseSound = LoadA9SwitchSound(TEXT("SW_A9_KapakKapa")); }
+	}
+	if (!RelaySound && SwitchType == ECockpitSwitchType::ToggleSwitch)
+	{
+		RelaySound = LoadA9SwitchSound(TEXT("SW_A9_SalterKlik"));
+	}
+	if (!ConfirmBeepSound && bDSKY)
+	{
+		const FString Id = SwitchId.ToString().ToUpper();
+		if (Id.Contains(TEXT("ENTR")) || Id.Contains(TEXT("PRO")) || Id.Contains(TEXT("RSET")) || Id.Contains(TEXT("KEY")))
+		{
+			ConfirmBeepSound = LoadA9SwitchSound(TEXT("SW_A9_UyariTonu"));
+		}
+	}
+}
+
+void ABaseCockpitSwitch::PlayDelayed(USoundBase* Sound, float Delay, float Volume, float Pitch, int32 CounterSlot)
+{
+	UWorld* World = GetWorld();
+	if (!Sound || !World)
+	{
+		return;
+	}
+	TWeakObjectPtr<ABaseCockpitSwitch> WeakThis(this);
+	TWeakObjectPtr<USoundBase> WeakSound(Sound);
+	FTimerHandle Handle;
+	World->GetTimerManager().SetTimer(Handle, [WeakThis, WeakSound, Volume, Pitch, CounterSlot]()
+	{
+		if (WeakThis.IsValid() && WeakSound.IsValid())
+		{
+			WeakThis->PlaySwitchSound(WeakSound.Get(), Volume, Pitch);
+			++GA9SoundCounts[FMath::Clamp(CounterSlot, 0, 2)];
+		}
+	}, Delay, false);
+}
+
+void ABaseCockpitSwitch::PlaySwitchSound(USoundBase* Sound, float Volume, float PitchScale) const
 {
 	if (!Sound)
 	{
 		return;
 	}
 
-	const float Pitch = 1.f + FMath::FRandRange(-PitchVariance, PitchVariance);
+	const float Pitch = PitchScale * (1.f + FMath::FRandRange(-PitchVariance, PitchVariance));
 	UGameplayStatics::PlaySoundAtLocation(
 		this,
 		Sound,
 		MovingMesh ? MovingMesh->GetComponentLocation() : GetActorLocation(),
-		1.f,
+		Volume,
 		Pitch,
 		0.f,
 		SoundAttenuation);

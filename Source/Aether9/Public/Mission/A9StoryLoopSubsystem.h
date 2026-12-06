@@ -64,6 +64,14 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Aether9|Story")
 	EA9StoryPhase GetPhase() const { return Phase; }
 
+	/** BATCH 4 test: [motor ses, gumbur, RCS, kabin ses, motor kesim Hz, kabin kesim Hz, itki 0..1, dis gorunum 0/1]. */
+	UFUNCTION(BlueprintPure, Category = "Aether9|Audio")
+	TArray<float> GetAudioDebug() const { return AudioDebug; }
+
+	/** Test: dış (gövde kamerası) akustiğini zorla (-1 = kameraya göre, 0 = kokpit, 1 = dış). */
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Audio")
+	void SetExternalOverride(int32 Mode) { ExternalOverride = Mode; }
+
 	static const TCHAR* PhaseName(EA9StoryPhase P);
 
 	/** Başlangıç irtifası ve düşey hız (gerçek iniş profili: P63 ~-20 m/s). */
@@ -114,6 +122,11 @@ private:
 
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> CabinLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> EngineLoop;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> RumbleLoop;   // BATCH 4: gövdeden iletilen alçak gümbürtü
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> RCSLoop;      // BATCH 4: RCS itici tıslaması
+	TArray<float> AudioDebug;
+	int32 ExternalOverride = -1;
+	float SmoothedThrust = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> StaticLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> AlarmLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> ZaryaLoop;

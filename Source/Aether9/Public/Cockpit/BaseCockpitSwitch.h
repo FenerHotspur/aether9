@@ -230,6 +230,28 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Cockpit|Audio", meta = (ClampMin = "0.0", ClampMax = "0.5"))
 	float PitchVariance = 0.04f;
 
+	/** BATCH 4: ses atanmamış kontrollere /Game/_Project/Audio/A9 varsayılanlarını yükle. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Cockpit|Audio")
+	bool bUseDefaultA9Sounds = true;
+
+	/** Kollu şalterlerde panel arkasındaki rölenin gecikmeli, boğuk "tık"ı. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Cockpit|Audio")
+	bool bRelayClick = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Cockpit|Audio")
+	TObjectPtr<USoundBase> RelaySound;
+
+	/** DSKY ENTR/PRO/RSET/KEY REL: bilgisayarın kabul bip'i (boşsa yok). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Cockpit|Audio")
+	TObjectPtr<USoundBase> ConfirmBeepSound;
+
+	/** Test: PIE boyunca çalınan şalter / röle / bip ses sayısı (X, Y, Z). */
+	UFUNCTION(BlueprintPure, Category = "Cockpit|Audio")
+	static FVector GetDebugSoundCounts();
+
+	UFUNCTION(BlueprintCallable, Category = "Cockpit|Audio")
+	static void ResetDebugSoundCounts();
+
 	// ---- Diegetic odak ----
 	/** Etiket materyalindeki skaler parametre. 0 = normal, 1 = odakta. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Cockpit|Focus")
@@ -264,7 +286,9 @@ private:
 	void ApplyGuardVisual();
 	void ApplyFocusGlow();
 	void StepDial(int32 Direction);
-	void PlaySwitchSound(USoundBase* Sound) const;
+	void PlaySwitchSound(USoundBase* Sound, float Volume = 1.f, float PitchScale = 1.f) const;
+	void LoadDefaultSounds();
+	void PlayDelayed(USoundBase* Sound, float Delay, float Volume, float Pitch, int32 CounterSlot);
 
 	int32 CurrentPosition = 0;
 
