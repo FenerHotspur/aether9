@@ -1,0 +1,177 @@
+{
+ "isik": {
+  "A9_Demo_Isik_0": {
+   "siddet": 384.0,
+   "renk": [
+    255,
+    239,
+    218
+   ],
+   "gorunur": true,
+   "spec": 1.0,
+   "bilesen_etiket": [],
+   "yaricap": 230.0
+  },
+  "A9_Demo_Isik_1": {
+   "siddet": 307.20001220703125,
+   "renk": [
+    255,
+    239,
+    218
+   ],
+   "gorunur": true,
+   "spec": 1.0,
+   "bilesen_etiket": [],
+   "yaricap": 230.0
+  },
+  "A9_Demo_Isik_2": {
+   "siddet": 336.0,
+   "renk": [
+    255,
+    239,
+    218
+   ],
+   "gorunur": true,
+   "spec": 1.0,
+   "bilesen_etiket": [],
+   "yaricap": 230.0
+  },
+  "A9_Demo_Isik_3": {
+   "siddet": 216.0,
+   "renk": [
+    255,
+    239,
+    218
+   ],
+   "gorunur": true,
+   "spec": 1.0,
+   "bilesen_etiket": [],
+   "yaricap": 220.0
+  },
+  "A9_Demo_Isik_4": {
+   "siddet": 216.0,
+   "renk": [
+    255,
+    239,
+    218
+   ],
+   "gorunur": true,
+   "spec": 1.0,
+   "bilesen_etiket": [],
+   "yaricap": 220.0
+  },
+  "Kokpit_Dolgu": {
+   "siddet": 1216.0,
+   "renk": [
+    255,
+    232,
+    204
+   ],
+   "gorunur": true,
+   "spec": 0.6000000238418579,
+   "bilesen_etiket": []
+  },
+  "Kokpit_Yan_Sol": {
+   "siddet": 1088.0,
+   "renk": [
+    231,
+    241,
+    255
+   ],
+   "gorunur": true,
+   "spec": 0.20000000298023224,
+   "bilesen_etiket": [],
+   "yaricap": 175.0
+  },
+  "Kokpit_Yan_Sag": {
+   "siddet": 1088.0,
+   "renk": [
+    231,
+    241,
+    255
+   ],
+   "gorunur": true,
+   "spec": 0.20000000298023224,
+   "bilesen_etiket": [],
+   "yaricap": 175.0
+  },
+  "Kokpit_Konsol_Sol": {
+   "siddet": 468.0,
+   "renk": [
+    255,
+    234,
+    212
+   ],
+   "gorunur": true,
+   "spec": 0.20000000298023224,
+   "bilesen_etiket": [],
+   "yaricap": 85.0
+  },
+  "Kokpit_Konsol_Sag": {
+   "siddet": 468.0,
+   "renk": [
+    255,
+    234,
+    212
+   ],
+   "gorunur": true,
+   "spec": 0.20000000298023224,
+   "bilesen_etiket": [],
+   "yaricap": 85.0
+  },
+  "A9_Demo_Isik_5": {
+   "siddet": 180.0,
+   "renk": [
+    255,
+    239,
+    218
+   ],
+   "gorunur": true,
+   "spec": 1.0,
+   "bilesen_etiket": [],
+   "yaricap": 200.0
+  },
+  "Kokpit_Isik_Pencere": {
+   "siddet": 805.0,
+   "renk": [
+    236,
+    243,
+    255
+   ],
+   "gorunur": true,
+   "spec": 1.0,
+   "bilesen_etiket": [],
+   "yaricap": 380.0
+  },
+  "Kokpit_Isik_Panel": {
+   "siddet": 150.0,
+   "renk": [
+    255,
+    191,
+    105
+   ],
+   "gorunur": true,
+   "spec": 1.0,
+   "bilesen_etiket": [
+    "Light.Backlight",
+    "Light.Essential"
+   ],
+   "yaricap": 220.0
+  },
+  "Kokpit_Isik_CRT": {
+   "siddet": 90.0,
+   "renk": [
+    63,
+    255,
+    89
+   ],
+   "gorunur": true,
+   "spec": 1.0,
+   "bilesen_etiket": [
+    "Light.BusA",
+    "Light.Essential"
+   ],
+   "yaricap": 160.0
+  }
+ }
+}
