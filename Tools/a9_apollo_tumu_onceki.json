@@ -1,0 +1,343 @@
+{
+ "plan": [
+  {
+   "aktor": "A9_Demo_K_K01_Yapi_Kabuk",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_882.StaticMeshComponent0",
+   "yuva": 0,
+   "yuva_adi": "Ic_Panel_Gri",
+   "yeni": "MI_A9_Apollo_Panel",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K01_Yapi_Kabuk",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_882.StaticMeshComponent0",
+   "yuva": 1,
+   "yuva_adi": "Ic_Yapi_Alu",
+   "yeni": "MI_A9_Apollo_Alu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K01_Yapi_Kabuk",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_882.StaticMeshComponent0",
+   "yuva": 3,
+   "yuva_adi": "Ic_Koyu_Metal",
+   "yeni": "MI_A9_Apollo_Koyu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K02_Pencereler",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_883.StaticMeshComponent0",
+   "yuva": 1,
+   "yuva_adi": "Ic_Yapi_Alu",
+   "yeni": "MI_A9_Apollo_Alu",
+   "eski": "/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Yapi_Alu_Pencere"
+  },
+  {
+   "aktor": "A9_Demo_K_K02_Pencereler",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_883.StaticMeshComponent0",
+   "yuva": 4,
+   "yuva_adi": "Ic_Koyu_Metal",
+   "yeni": "MI_A9_Apollo_Koyu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K03_On_Paneller",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_884.StaticMeshComponent0",
+   "yuva": 0,
+   "yuva_adi": "Ic_Panel_Gri",
+   "yeni": "MI_A9_Apollo_Panel",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K03_On_Paneller",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_884.StaticMeshComponent0",
+   "yuva": 1,
+   "yuva_adi": "Ic_Koyu_Metal",
+   "yeni": "MI_A9_Apollo_Koyu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K03_On_Paneller",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_884.StaticMeshComponent0",
+   "yuva": 2,
+   "yuva_adi": "Ic_Yapi_Alu",
+   "yeni": "MI_A9_Apollo_Alu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K03_On_Paneller",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_884.StaticMeshComponent0",
+   "yuva": 4,
+   "yuva_adi": "Ic_Yuz_Siyah",
+   "yeni": "MI_A9_Apollo_Siyah",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K04_DSKY_Demo",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_885.StaticMeshComponent0",
+   "yuva": 0,
+   "yuva_adi": "Ic_Panel_Gri",
+   "yeni": "MI_A9_Apollo_Panel_DSKY",
+   "eski": "/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Panel_Gri_DSKY"
+  },
+  {
+   "aktor": "A9_Demo_K_K04_DSKY_Demo",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_885.StaticMeshComponent0",
+   "yuva": 1,
+   "yuva_adi": "Ic_Yapi_Alu",
+   "yeni": "MI_A9_Apollo_Alu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K04_DSKY_Demo",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_885.StaticMeshComponent0",
+   "yuva": 2,
+   "yuva_adi": "Ic_Koyu_Metal",
+   "yeni": "MI_A9_Apollo_Koyu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K04_DSKY_Demo",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_885.StaticMeshComponent0",
+   "yuva": 4,
+   "yuva_adi": "Ic_Yuz_Siyah",
+   "yeni": "MI_A9_Apollo_Siyah",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K05_FDAI_Gostergeler",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_886.StaticMeshComponent0",
+   "yuva": 0,
+   "yuva_adi": "Ic_Koyu_Metal",
+   "yeni": "MI_A9_Apollo_Koyu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K05_FDAI_Gostergeler",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_886.StaticMeshComponent0",
+   "yuva": 1,
+   "yuva_adi": "Ic_Yuz_Siyah",
+   "yeni": "MI_A9_Apollo_Siyah",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K05_FDAI_Gostergeler",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_886.StaticMeshComponent0",
+   "yuva": 2,
+   "yuva_adi": "Ic_Yapi_Alu",
+   "yeni": "MI_A9_Apollo_Alu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K06_CRT",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_887.StaticMeshComponent0",
+   "yuva": 0,
+   "yuva_adi": "Ic_Koyu_Metal",
+   "yeni": "MI_A9_Apollo_Koyu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K06_CRT",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_887.StaticMeshComponent0",
+   "yuva": 1,
+   "yuva_adi": "Ic_Panel_Gri",
+   "yeni": "MI_A9_Apollo_Panel",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K06_CRT",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_887.StaticMeshComponent0",
+   "yuva": 2,
+   "yuva_adi": "Ic_Yuz_Siyah",
+   "yeni": "MI_A9_Apollo_Siyah",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K07_Sol_Duvar_CDR",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_888.StaticMeshComponent0",
+   "yuva": 0,
+   "yuva_adi": "Ic_Panel_Gri",
+   "yeni": "MI_A9_Apollo_Panel",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K07_Sol_Duvar_CDR",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_888.StaticMeshComponent0",
+   "yuva": 1,
+   "yuva_adi": "Ic_Koyu_Metal",
+   "yeni": "MI_A9_Apollo_Koyu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K07_Sol_Duvar_CDR",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_888.StaticMeshComponent0",
+   "yuva": 2,
+   "yuva_adi": "Ic_Yapi_Alu",
+   "yeni": "MI_A9_Apollo_Alu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K07_Sol_Duvar_CDR",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_888.StaticMeshComponent0",
+   "yuva": 4,
+   "yuva_adi": "Ic_Yuz_Siyah",
+   "yeni": "MI_A9_Apollo_Siyah",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K07_Sol_Duvar_CDR",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_888.StaticMeshComponent0",
+   "yuva": 6,
+   "yuva_adi": "Ic_Bakelit_Siyah",
+   "yeni": "MI_A9_Apollo_Bakalit_Siyah",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K08_Sag_Duvar_LMP",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_889.StaticMeshComponent0",
+   "yuva": 0,
+   "yuva_adi": "Ic_Panel_Gri",
+   "yeni": "MI_A9_Apollo_Panel",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K08_Sag_Duvar_LMP",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_889.StaticMeshComponent0",
+   "yuva": 1,
+   "yuva_adi": "Ic_Koyu_Metal",
+   "yeni": "MI_A9_Apollo_Koyu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K08_Sag_Duvar_LMP",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_889.StaticMeshComponent0",
+   "yuva": 2,
+   "yuva_adi": "Ic_Yapi_Alu",
+   "yeni": "MI_A9_Apollo_Alu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K08_Sag_Duvar_LMP",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_889.StaticMeshComponent0",
+   "yuva": 4,
+   "yuva_adi": "Ic_Yuz_Siyah",
+   "yeni": "MI_A9_Apollo_Siyah",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K08_Sag_Duvar_LMP",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_889.StaticMeshComponent0",
+   "yuva": 6,
+   "yuva_adi": "Ic_Bakelit_Siyah",
+   "yeni": "MI_A9_Apollo_Bakalit_Siyah",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K09_Tavan",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_890.StaticMeshComponent0",
+   "yuva": 0,
+   "yuva_adi": "Ic_Panel_Gri",
+   "yeni": "MI_A9_Apollo_Panel",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K09_Tavan",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_890.StaticMeshComponent0",
+   "yuva": 1,
+   "yuva_adi": "Ic_Koyu_Metal",
+   "yeni": "MI_A9_Apollo_Koyu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K09_Tavan",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_890.StaticMeshComponent0",
+   "yuva": 4,
+   "yuva_adi": "Ic_Yapi_Alu",
+   "yeni": "MI_A9_Apollo_Alu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K10_Ayakta_Duzen",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_891.StaticMeshComponent0",
+   "yuva": 0,
+   "yuva_adi": "Ic_Yapi_Alu",
+   "yeni": "MI_A9_Apollo_Alu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K10_Ayakta_Duzen",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_891.StaticMeshComponent0",
+   "yuva": 4,
+   "yuva_adi": "Ic_Panel_Gri",
+   "yeni": "MI_A9_Apollo_Panel",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K10_Ayakta_Duzen",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_891.StaticMeshComponent0",
+   "yuva": 6,
+   "yuva_adi": "Ic_Koyu_Metal",
+   "yeni": "MI_A9_Apollo_Koyu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K11_Orta_Bolum",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_892.StaticMeshComponent0",
+   "yuva": 2,
+   "yuva_adi": "Ic_Panel_Gri",
+   "yeni": "MI_A9_Apollo_Panel",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K11_Orta_Bolum",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_892.StaticMeshComponent0",
+   "yuva": 3,
+   "yuva_adi": "Ic_Koyu_Metal",
+   "yeni": "MI_A9_Apollo_Koyu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K11_Orta_Bolum",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_892.StaticMeshComponent0",
+   "yuva": 4,
+   "yuva_adi": "Ic_Yapi_Alu",
+   "yeni": "MI_A9_Apollo_Alu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K11_Orta_Bolum",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_892.StaticMeshComponent0",
+   "yuva": 6,
+   "yuva_adi": "Ic_Yuz_Siyah",
+   "yeni": "MI_A9_Apollo_Siyah",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K12_Kablolama",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_893.StaticMeshComponent0",
+   "yuva": 0,
+   "yuva_adi": "Ic_Yapi_Alu",
+   "yeni": "MI_A9_Apollo_Alu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_K_K12_Kablolama",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_893.StaticMeshComponent0",
+   "yuva": 4,
+   "yuva_adi": "Ic_Koyu_Metal",
+   "yeni": "MI_A9_Apollo_Koyu",
+   "eski": null
+  },
+  {
+   "aktor": "A9_Demo_Zemin_On",
+   "bilesen": "/Game/_Project/Maps/A9_Demo_Kokpit.A9_Demo_Kokpit:PersistentLevel.StaticMeshActor_900.StaticMeshComponent0",
+   "yuva": 0,
+   "yuva_adi": "zemin_duzlemi",
+   "yeni": "MI_A9_Apollo_Velcro_Zemin_On",
+   "olcek": 4.64,
+   "eski": "/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Koyu_Metal"
+  }
+ ],
+ "harita_yedek": "C:/Users/Fener/Documents/Projelerim/Oyunlarim/Aether9/Kaynak_Varliklar\\Yedek\\2026-12-07_apollo\\A9_Demo_Kokpit.umap.orig",
+ "harita_sha1": "dffc028ce757ed4d4c70082d63022a7fa43a4b14"
+}
