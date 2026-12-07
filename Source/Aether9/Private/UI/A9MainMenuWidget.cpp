@@ -26,7 +26,7 @@ namespace
 	const FLinearColor ColText(0.86f, 0.82f, 0.74f, 1.f);        // sıcak kırık beyaz
 	const FLinearColor ColTextSel(0.075f, 0.062f, 0.045f, 1.f);  // altın çubuk üstünde koyu
 	const FLinearColor ColDim(0.55f, 0.50f, 0.42f, 1.f);         // sürüm / ikincil yazı
-	const TCHAR* MainLabels[] = { TEXT("CONTINUE"), TEXT("NEW GAME"), TEXT("SETTINGS"), TEXT("CREDITS"), TEXT("QUIT") };
+	const TCHAR* MainLabels[] = { TEXT("CONTINUE"), TEXT("NEW GAME"), TEXT("SETTINGS"), TEXT("CONTROLS"), TEXT("CREDITS"), TEXT("QUIT") };
 
 	bool IsKey(const FKey& K, std::initializer_list<FKey> Keys)
 	{
@@ -123,7 +123,7 @@ void UA9MainMenuWidget::BuildTree()
 
 	// ---- Menü yığını ----
 	UVerticalBox* Stack = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass(), TEXT("MenuYigini"));
-	AddAt(Stack, FVector2D(145.f, 497.f), FVector2D(360.f, 320.f));
+	AddAt(Stack, FVector2D(145.f, 497.f), FVector2D(360.f, 384.f));
 	for (const TCHAR* L : MainLabels)
 	{
 		MainRows.Add(MakeRow(Stack, L, 360.f, 50.f, 12.f));
@@ -155,6 +155,39 @@ void UA9MainMenuWidget::BuildTree()
 	Cred->SetAutoWrapText(true);
 	if (UVerticalBoxSlot* S = CredBody->AddChildToVerticalBox(Cred)) { S->SetPadding(FMargin(4.f, 4.f, 4.f, 22.f)); }
 	CreditsRows.Add(MakeRow(CredBody, TEXT("BACK"), 548.f, 46.f, 0.f));
+
+	// ---- Kontroller paneli (ekran ustu ipucu yok kurali: eslemeler yalniz burada, menude gosterilir) ----
+	UVerticalBox* CtlBody = nullptr;
+	ControlsPanel = MakePanel(TEXT("CONTROLS"), CtlBody);
+	AddAt(ControlsPanel, FVector2D(760.f, 190.f), FVector2D(760.f, 720.f));
+	UTextBlock* Ctl = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("KontrolYazi"));
+	Ctl->SetText(FText::FromString(TEXT(
+		"XBOX CONTROLLER  -  FLIGHT\n"
+		"LEFT STICK  -  attitude hand controller (pitch / roll)\n"
+		"X  /  B  -  hand controller twist (yaw left / right)\n"
+		"RT  /  LT  -  throttle handle up / down (analog)\n"
+		"A  -  MASTER ALARM push button\n"
+		"D-PAD LEFT  /  RIGHT  -  DSKY RSET  /  PRO key\n"
+		"VIEW  -  DSKY readout: N60 > N61 > N67\n"
+		"RB (hold)  -  look at DSKY\n"
+		"D-PAD UP  /  DOWN  -  hull camera  /  cockpit\n"
+		"R3  -  recentre head          MENU  -  pause\n\n"
+		"XBOX CONTROLLER  -  PANEL  (hold LB, or Y to lock)\n"
+		"RIGHT STICK  -  look          LEFT STICK  -  jump to next control\n"
+		"A  /  RT  -  flip switch  /  press key\n"
+		"X  -  safety guard          D-PAD LEFT  /  RIGHT  -  turn knob\n"
+		"LT  -  zoom\n\n"
+		"KEYBOARD AND MOUSE\n"
+		"W S A D  -  pitch / roll          Q  /  E  -  yaw\n"
+		"SHIFT  /  CTRL  -  throttle          MOUSE  -  look\n"
+		"SPACE (hold)  -  panel          TAB  -  lock panel\n"
+		"LEFT CLICK  -  press          Z  -  zoom          F  -  DSKY\n"
+		"V  /  B  -  hull camera  /  cockpit          C  -  recentre")));
+	Ctl->SetFont(Font(12, TEXT("Regular"), 100));
+	Ctl->SetColorAndOpacity(FSlateColor(ColText));
+	Ctl->SetAutoWrapText(true);
+	if (UVerticalBoxSlot* S2 = CtlBody->AddChildToVerticalBox(Ctl)) { S2->SetPadding(FMargin(4.f, 4.f, 4.f, 18.f)); }
+	ControlsRows.Add(MakeRow(CtlBody, TEXT("BACK"), 548.f, 46.f, 0.f));
 
 	// ---- Sol alt sürüm ----
 	UTextBlock* Ver = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("Surum"));
@@ -272,27 +305,27 @@ UBorder* UA9MainMenuWidget::MakePanel(const FString& Title, UVerticalBox*& OutBo
 
 TArray<FA9MenuRow>& UA9MainMenuWidget::ActiveRows()
 {
-	return Panel == EA9MenuPanel::Settings ? SettingsRows : (Panel == EA9MenuPanel::Credits ? CreditsRows : MainRows);
+	return Panel == EA9MenuPanel::Settings ? SettingsRows : (Panel == EA9MenuPanel::Credits ? CreditsRows : (Panel == EA9MenuPanel::Controls ? ControlsRows : MainRows));
 }
 
 const TArray<FA9MenuRow>& UA9MainMenuWidget::ActiveRows() const
 {
-	return Panel == EA9MenuPanel::Settings ? SettingsRows : (Panel == EA9MenuPanel::Credits ? CreditsRows : MainRows);
+	return Panel == EA9MenuPanel::Settings ? SettingsRows : (Panel == EA9MenuPanel::Credits ? CreditsRows : (Panel == EA9MenuPanel::Controls ? ControlsRows : MainRows));
 }
 
 int32& UA9MainMenuWidget::ActiveIndexRef()
 {
-	return Panel == EA9MenuPanel::Settings ? SettingsIndex : (Panel == EA9MenuPanel::Credits ? CreditsIndex : MainIndex);
+	return Panel == EA9MenuPanel::Settings ? SettingsIndex : (Panel == EA9MenuPanel::Credits ? CreditsIndex : (Panel == EA9MenuPanel::Controls ? ControlsIndex : MainIndex));
 }
 
 int32 UA9MainMenuWidget::GetSelectedIndex() const
 {
-	return Panel == EA9MenuPanel::Settings ? SettingsIndex : (Panel == EA9MenuPanel::Credits ? CreditsIndex : MainIndex);
+	return Panel == EA9MenuPanel::Settings ? SettingsIndex : (Panel == EA9MenuPanel::Credits ? CreditsIndex : (Panel == EA9MenuPanel::Controls ? ControlsIndex : MainIndex));
 }
 
 void UA9MainMenuWidget::ResetState(bool bContinueEnabled)
 {
-	if (MainRows.Num() == 5)
+	if (MainRows.Num() == 6)
 	{
 		MainRows[0].bEnabled = bContinueEnabled;
 	}
@@ -300,6 +333,7 @@ void UA9MainMenuWidget::ResetState(bool bContinueEnabled)
 	MainIndex = bContinueEnabled ? 0 : 1;
 	SettingsIndex = 0;
 	CreditsIndex = 0;
+	ControlsIndex = 0;
 	RefreshSettingsLabels();
 	Refresh();
 }
@@ -334,6 +368,11 @@ void UA9MainMenuWidget::Refresh()
 	}
 	if (SettingsPanel) { SettingsPanel->SetVisibility(Panel == EA9MenuPanel::Settings ? ESlateVisibility::Visible : ESlateVisibility::Collapsed); }
 	if (CreditsPanel) { CreditsPanel->SetVisibility(Panel == EA9MenuPanel::Credits ? ESlateVisibility::Visible : ESlateVisibility::Collapsed); }
+	for (int32 i = 0; i < ControlsRows.Num(); ++i)
+	{
+		Style(ControlsRows[i], i == ControlsIndex, 1.f, false);
+	}
+	if (ControlsPanel) { ControlsPanel->SetVisibility(Panel == EA9MenuPanel::Controls ? ESlateVisibility::Visible : ESlateVisibility::Collapsed); }
 }
 
 void UA9MainMenuWidget::RefreshSettingsLabels()
@@ -358,6 +397,7 @@ void UA9MainMenuWidget::OpenPanel(EA9MenuPanel NewPanel)
 	Panel = NewPanel;
 	if (Panel == EA9MenuPanel::Settings) { SettingsIndex = 0; RefreshSettingsLabels(); }
 	if (Panel == EA9MenuPanel::Credits) { CreditsIndex = 0; }
+	if (Panel == EA9MenuPanel::Controls) { ControlsIndex = 0; }
 	Refresh();
 }
 
@@ -366,7 +406,7 @@ FString UA9MainMenuWidget::GetDebugState() const
 	const TArray<FA9MenuRow>& Rows = ActiveRows();
 	const int32 Idx = GetSelectedIndex();
 	const FString RowText = Rows.IsValidIndex(Idx) && Rows[Idx].Label ? Rows[Idx].Label->GetText().ToString() : TEXT("?");
-	const TCHAR* PanelName = Panel == EA9MenuPanel::Settings ? TEXT("Settings") : (Panel == EA9MenuPanel::Credits ? TEXT("Credits") : TEXT("Main"));
+	const TCHAR* PanelName = Panel == EA9MenuPanel::Settings ? TEXT("Settings") : (Panel == EA9MenuPanel::Credits ? TEXT("Credits") : (Panel == EA9MenuPanel::Controls ? TEXT("Controls") : TEXT("Main")));
 	return FString::Printf(TEXT("panel=%s sec=%d satir=%s devam=%d"), PanelName, Idx, *RowText, MainRows.Num() ? (MainRows[0].bEnabled ? 1 : 0) : -1);
 }
 
@@ -410,8 +450,9 @@ void UA9MainMenuWidget::ActivateSelected()
 		case 0: if (O) { O->ActionContinue(); } break;
 		case 1: if (O) { O->ActionNewGame(); } break;
 		case 2: OpenPanel(EA9MenuPanel::Settings); break;
-		case 3: OpenPanel(EA9MenuPanel::Credits); break;
-		case 4: if (O) { O->ActionQuit(); } break;
+		case 3: OpenPanel(EA9MenuPanel::Controls); break;
+		case 4: OpenPanel(EA9MenuPanel::Credits); break;
+		case 5: if (O) { O->ActionQuit(); } break;
 		default: break;
 		}
 		if (O) { O->NotifyUISound(true); }
@@ -445,7 +486,7 @@ void UA9MainMenuWidget::Back()
 {
 	if (Panel != EA9MenuPanel::Main)
 	{
-		const int32 Return = Panel == EA9MenuPanel::Settings ? 2 : 3;
+		const int32 Return = Panel == EA9MenuPanel::Settings ? 2 : (Panel == EA9MenuPanel::Controls ? 3 : 4);
 		Panel = EA9MenuPanel::Main;
 		MainIndex = Return;
 		if (UA9MenuSubsystem* O = Owner.Get()) { O->NotifyUISound(false); }

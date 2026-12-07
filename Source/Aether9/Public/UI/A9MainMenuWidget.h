@@ -23,7 +23,8 @@ enum class EA9MenuPanel : uint8
 {
 	Main,
 	Settings,
-	Credits
+	Credits,
+	Controls
 };
 
 USTRUCT()
@@ -101,8 +102,10 @@ private:
 	UPROPERTY(Transient) TArray<FA9MenuRow> MainRows;
 	UPROPERTY(Transient) TArray<FA9MenuRow> SettingsRows;
 	UPROPERTY(Transient) TArray<FA9MenuRow> CreditsRows;
+	UPROPERTY(Transient) TArray<FA9MenuRow> ControlsRows;
 	UPROPERTY(Transient) TObjectPtr<UBorder> SettingsPanel;
 	UPROPERTY(Transient) TObjectPtr<UBorder> CreditsPanel;
+	UPROPERTY(Transient) TObjectPtr<UBorder> ControlsPanel;
 	UPROPERTY(Transient) TObjectPtr<UImage> Scanlines;
 	UPROPERTY(Transient) TObjectPtr<UImage> StarFlare;
 
@@ -111,6 +114,7 @@ private:
 	int32 MainIndex = 0;
 	int32 SettingsIndex = 0;
 	int32 CreditsIndex = 0;
+	int32 ControlsIndex = 0;
 	float Time = 0.f;
 	FVector2D LastMousePos = FVector2D(-1.f, -1.f);
 };

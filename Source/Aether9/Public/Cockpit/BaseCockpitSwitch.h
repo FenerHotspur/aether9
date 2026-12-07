@@ -96,6 +96,20 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Cockpit|Guard")
 	bool IsGuardOpen() const { return !bHasGuard || bGuardOpen; }
 
+	/**
+	 * Analog tetik on-izlemesi (kumanda): basmali butonda, tetik esigine kadar tus kismen iner (0..1 -> yolun en cok %45'i).
+	 * Yalniz dinlenme konumunda ve animasyon yokken etkilidir; gercek basis (SetPosition) kaldigi yerden devam eder. Ses calmaz.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Cockpit|Switch")
+	void SetPressPreview(float Alpha01);
+
+	UFUNCTION(BlueprintPure, Category = "Cockpit|Switch")
+	ECockpitSwitchType GetSwitchType() const { return SwitchType; }
+
+	/** Hareketli parcanin su anki degeri (derece ya da cm) - test ve dogrulama icin. */
+	UFUNCTION(BlueprintPure, Category = "Cockpit|Switch")
+	float GetVisualValue() const { return CurrentValue; }
+
 	/** Konum her değiştiğinde yayınlanır (uzay aracı sistemleri buna bağlanır). */
 	UPROPERTY(BlueprintAssignable, Category = "Cockpit|Switch")
 	FOnCockpitSwitchChanged OnSwitchChanged;

@@ -99,6 +99,18 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Astronaut|Camera")
 	void RecenterHead();
 
+	/** Bas acilari (yaw, pitch; derece, koltuk cercevesi). Kumanda odak atlamasi icin. */
+	UFUNCTION(BlueprintPure, Category = "Astronaut|Camera")
+	FVector2D GetHeadAngles() const { return FVector2D(HeadYaw, HeadPitch); }
+
+	/** Dunya noktasina bakmak icin gereken bas acilari (sinirlara kirpilir). */
+	UFUNCTION(BlueprintPure, Category = "Astronaut|Camera")
+	bool GetHeadAnglesTo(const FVector& WorldPoint, float& OutYaw, float& OutPitch) const { return ComputeHeadAnglesTo(WorldPoint, OutYaw, OutPitch); }
+
+	/** Basi verilen acilara hemen cevirir (panel modunda sol cubukla komsu kontrole atlama). */
+	UFUNCTION(BlueprintCallable, Category = "Astronaut|Camera")
+	void SnapHeadTo(float Yaw, float Pitch);
+
 	/** Ana menü: baş sabit bir kadraja döner (bakış girdisi yok sayılır) ve FOV ayarlanır. false = normal bakışa dön. */
 	UFUNCTION(BlueprintCallable, Category = "Astronaut|Camera")
 	void SetMenuLook(bool bActive, float Yaw, float Pitch, float FOV, FVector EyeOffset = FVector::ZeroVector);
@@ -473,6 +485,8 @@ private:
 	float ThrottleGuardRemaining = 0.f;
 	float InteractGuardRemaining = 0.f;
 	bool bInteractHeld = false;
+	/** Panel modunda RT yaridan az cekilmisken gelen basis ertelenir; tetik %50'yi gecince uygulanir (yavas cekiste cift basis olmasin). */
+	bool bInteractDeferred = false;
 
 	// Etkileşim
 	TWeakObjectPtr<AActor> FocusedActor;

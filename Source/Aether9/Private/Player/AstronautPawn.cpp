@@ -105,6 +105,18 @@ void AAstronautPawn::Tick(float DeltaSeconds)
 
 	UpdateModeSwitchGuards(DeltaSeconds);
 	UpdateDskyKeyboard();
+	if (bInteractDeferred)
+	{
+		const APlayerController* TrigPC = Cast<APlayerController>(GetController());
+		if (!bInteractHeld || !TrigPC || ControlMode != EAstronautControlMode::Panel)
+		{
+			bInteractDeferred = false;
+		}
+		else if (TrigPC->GetInputAnalogKeyState(EKeys::Gamepad_RightTriggerAxis) >= 0.5f)
+		{
+			HandleInteractStarted(FInputActionValue(true)); // tetik yarıyı geçti: ertelenen basışı şimdi uygula
+		}
+	}
 	if (bTestBakisBekliyor)
 	{
 		TestBakisZaman += DeltaSeconds;
@@ -418,6 +430,23 @@ void AAstronautPawn::HandleInteractStarted(const FInputActionValue& Value)
 		return; // Bu basış mod değişiminden taşan tetik; bırakılana kadar yok say.
 	}
 
+	// Analog tetik: panel modunda RT yarıdan az çekilmişken gelen basış ertelenir (tuş yalnızca kısmen iner, PadSync ön-izlemesi).
+	// Tetik %50'yi geçince Tick basışı uygular. A tuşu ve fare bu kuraldan etkilenmez.
+	if (ControlMode == EAstronautControlMode::Panel)
+	{
+		if (const APlayerController* TrigPC = Cast<APlayerController>(GetController()))
+		{
+			const float RT = TrigPC->GetInputAnalogKeyState(EKeys::Gamepad_RightTriggerAxis);
+			const bool bOtherSource = TrigPC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom) || TrigPC->IsInputKeyDown(EKeys::LeftMouseButton);
+			if (!bOtherSource && RT > KINDA_SMALL_NUMBER && RT < 0.5f)
+			{
+				bInteractDeferred = true;
+				return;
+			}
+		}
+	}
+	bInteractDeferred = false;
+
 	AActor* Target = FocusedActor.Get();
 	if (!Target)
 	{
@@ -496,6 +525,7 @@ void AAstronautPawn::HandleInteractCompleted(const FInputActionValue& Value)
 		TestSiraBekle = 0.6f;
 	}
 	bInteractHeld = false;
+	bInteractDeferred = false;
 	bSuppressInteract = false;
 	ReleasePressedInteractable();
 }
@@ -679,6 +709,18 @@ void AAstronautPawn::HandleThrottleDecrease(const FInputActionValue& Value)
 void AAstronautPawn::RecenterHead()
 {
 	bRecentering = true;
+}
+
+void AAstronautPawn::SnapHeadTo(float Yaw, float Pitch)
+{
+	if (bMenuLook || bQuickFocusAiming || bQuickFocusReturning)
+	{
+		return; // menu bakisi / hizli odak donusu surerken bas kilitli
+	}
+	HeadYaw = FMath::Clamp(Yaw, -MaxHeadYaw, MaxHeadYaw);
+	HeadPitch = FMath::Clamp(Pitch, MinHeadPitch, MaxHeadPitch);
+	bRecentering = false;
+	SmoothedLook = FVector2D::ZeroVector;
 }
 
 void AAstronautPawn::SetMenuLook(bool bActive, float Yaw, float Pitch, float FOV, FVector EyeOffset)

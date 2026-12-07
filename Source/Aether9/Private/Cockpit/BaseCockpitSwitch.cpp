@@ -431,6 +431,22 @@ void ABaseCockpitSwitch::ApplyFocusGlow()
 	}
 }
 
+void ABaseCockpitSwitch::SetPressPreview(float Alpha01)
+{
+	if (SwitchType != ECockpitSwitchType::PushButton || bLocked || bAnimating || CurrentPosition != 0)
+	{
+		return;
+	}
+	const float Rest = ValueForPosition(0);
+	const float Full = ValueForPosition(NumPositions - 1);
+	const float Target = FMath::Lerp(Rest, Full, 0.45f * FMath::Clamp(Alpha01, 0.f, 1.f));
+	if (!FMath::IsNearlyEqual(Target, CurrentValue, 1.e-4f))
+	{
+		CurrentValue = Target;
+		ApplyVisual(CurrentValue);
+	}
+}
+
 void ABaseCockpitSwitch::SetCollisionActive(bool bActive)
 {
 	const ECollisionEnabled::Type Mode = bActive ? ECollisionEnabled::QueryOnly : ECollisionEnabled::NoCollision;

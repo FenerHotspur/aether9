@@ -45,17 +45,26 @@ ANA MENU / DURAKLATMA MENUSU
   Ayar degistir                  D-pad sag/sol          Sag/Sol ok
   Oyunu duraklat, menuyu ac      Menu (Start)           Esc veya M
 
-UCUS MODU
+UCUS MODU   (kumanda girdisi kokpitteki FIZIKSEL kontrolu oynatir: el kumandasi egilir/burulur, gaz kolu gider)
   Pitch / Roll                   Sol cubuk              W/S  /  A/D
   Yaw                            B (sag) / X (sol)      E (sag) / Q (sol)
   Gaz kolu artir                 RT                     Sol Shift
   Gaz kolu azalt                 LT                     Sol Ctrl
   (P66'da RT/LT ve Shift/Ctrl gazi degil HEDEF ALCALMA HIZINI 0.1 m/s adimla degistirir)
+  MASTER ALARM butonu (susturur)  A                      -
+  DSKY RSET tusu                 D-pad sol              (panel modunda R)
+  DSKY PRO tusu                  D-pad sag              (panel modunda P)
+  DSKY okuma sayfasi             View (Back)            (panel modunda V16 N60 / N61 / N67)
+     View her basista sirayla V16 N60 > N61 > N67 komutunu DSKY tuslarina fiziksel olarak basar.
+  Gaz kolu: durus acisi gercek gaz degerini gosterir; RT/LT basinci kadar ek sapar, birakinca gaz degerine oturur.
 
 PANEL MODU (LB / Space basili ya da Y / Tab ile kilitli)
   Salter / DSKY tusuna bas       RT                     Sol tik
   Yakin bakis (zoom)             LT                     Z
   Dugme cevir                    D-pad sag/sol, sol X   Fare tekerlegi, Sag/Sol ok
+  Komsu kontrole atla            Sol cubuk              -
+  Emniyet kapagi ac / kapa       X                      (sol tik: once kapak, sonra salter)
+  RT analog: odaktaki basmali tus tetik basinciyla kismen iner, yari basista tam basilir.
   Not: panel modunda ucus girdileri kilitlidir, gaz kolu oldugu yerde kalir.
   DSKY klavyeden (yalniz panel modunda; tus fiziksel olarak iner, klik + bip calar):
       0-9 / NumPad = rakam    V = VERB    N = NOUN    Enter = ENTR    Backspace / Delete = CLR
@@ -64,6 +73,8 @@ PANEL MODU (LB / Space basili ya da Y / Tab ile kilitli)
   Inisten DSKY'ye tuslamak icin:  LB + RB (Space + Sag tik) birlikte tut.
 
 RCS: cubuk birakilinca yonelim tutulur (ATT HOLD, 0.3 derece olu bant).
+Kumanda-kokpit eslemesini kapatmak icin (~ konsolu):  a9.PadSync 0   (ac: a9.PadSync 1)
+Eslemelerin ozeti duraklatma menusunde: CONTROLS. Ekranda tus ipucu gosterilmez.
 
 ------------------------------------------------------------------------------
 DSKY TEMEL KULLANIM
