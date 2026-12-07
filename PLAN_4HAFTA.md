@@ -4,7 +4,7 @@ Her gun: DURUM.md son satiri -> bugunun maddesi -> zaten bittiyse [x] isaretle v
 
 ## Hafta 1 — Kokpit ve gostergeler
 - [x] Pzt 12-07: denetim + koruma + oncelik listesi (asagida)
-- [ ] Sal 12-08: canli salterleri oyun islevlerine bagla, kokpit durum senkronu, yaniltici kontrolleri duzelt
+- [x] Sal 12-08 (12-07'de yapildi): canli salterler. PIE testi (Tools/a9_h1_salter.py): ayri aktor olan 9 salterin 9'u canli ve dogru sisteme bagli (Bus A -> aviyonik+arka isik 0; Bus B -> RCS yetkisi 0 + O2 pompasi; RCS Quad 1-4 -> yetki 0.75; Engine Arm, Radar, O2 -> guc cekisi); 19 DSKY tusu canli. Ayri aktor olan dekor/islevsiz salter YOK: kalan salterler kokpit meshine gomulu (canlandirmak geometri degisikligi ister -> yapilmadi). ShipSystems'te karsiligi olup salteri olmayan tek islev: InstrumentBacklight (karar bekliyor).
 - [ ] Car 12-09: Xbox kumanda <-> fiziksel kontrol senkronu, cakisan eslemeler, DSKY islevleri
 - [ ] Per 12-10: gostergeler: radar irtifa, dikey/yatay hiz, tutum, yakit, motor, RCS, elektrik
 - [ ] Cum 12-11: gosterge-veri baglantisi, uyarilar, okunurluk, eksik fizik verisi listesi, DURUM.md
@@ -28,7 +28,7 @@ Her gun: DURUM.md son satiri -> bugunun maddesi -> zaten bittiyse [x] isaretle v
 - [ ] Cum 01-01: kararlilik, gerileme, demolarin saglamligi, tamam/eksik/test edilmemis listesi, DURUM.md
 (Tatil gunlerini SefBlood kaydirabilir.)
 
-## Pzt 12-07 denetim sonucu (salt okuma; oyun dosyasi degismedi)
+## Pzt 12-07 denetim sonucu (dal birlestirme yapildi: dev/aether9-ana, yedek etiketler yedek/2026-12-07/*) (salt okuma; oyun dosyasi degismedi)
 Mevcut omurga (C++): 6-DOF ucus + Ay yercekimi 162 cm/s2 + atalet/CG/gimbal/calkanti (SpacecraftFlightComponent); cift bara, 4 RCS grubu, yakit/Isp/kutle, batarya, O2, isi (ShipSystemsComponent); radar irtifa (ariza modlu), dikey/yatay hiz, suruklenme, pitch/roll (SpacecraftTelemetryComponent); 14 uyari + MASTER ALARM (CautionWarning; SINK_RATE, ENG_THRUST, BUS_A/B_FAIL dahil); 16 kaynakli analog gosterge (CockpitGauge); DSKY, FDAI, PadSync, hikaye dongusu, menu.
 Sonuc: Hafta 1-2 cogunlukla YENI SISTEM degil, demo kokpitinde BAGLAMA + DOGRULAMA isi.
 Oncelik listesi:
