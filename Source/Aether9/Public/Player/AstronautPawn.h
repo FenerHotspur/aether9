@@ -304,6 +304,10 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction", meta = (ClampMin = "0.0"))
 	float InteractionTraceRadius = 2.5f;
 
+	/** K2: hızlı odak (DSKY) ya da yakın bakışta nişan yardımı yarıçapı çarpanı (sık tuşlarda komşuya kaymasın). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction", meta = (ClampMin = "0.1", ClampMax = "1.0"))
+	float PrecisionTraceRadiusScale = 0.4f;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction")
 	TEnumAsByte<ECollisionChannel> InteractionTraceChannel = ECC_Visibility;
 

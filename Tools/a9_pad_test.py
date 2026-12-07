@@ -92,7 +92,40 @@ P3 = [
  (3.5, lambda: snap("sonra")),
  (0.3, lambda: pad("Gamepad_Special_Right")), (0.8, lambda: pad("Gamepad_DPad_Up")), (0.6, lambda: pad("Gamepad_FaceButton_Bottom")), (3.0, lambda: fin()),
 ]
+# K2: RB hizli odak + sag cubukla ENTR'e ince nisan (yeni olu bolge 0.12 + ussel egri), sonra RT
+def nisan2():
+    if "hedef" not in G:
+        hs = [a for a in unreal.GameplayStatics.get_all_actors_of_class(G["gw"], unreal.BaseCockpitSwitch) if str(a.get_switch_id()) == "DSKY_ENTR"]
+        G["hedef"] = hs[0]; G["nisan_t0"] = time.time(); out["hedef"] = "DSKY_ENTR"; out["odak_gecmisi"] = []
+    pcm = unreal.GameplayStatics.get_player_camera_manager(G["gw"], 0)
+    d = G["hedef"].get_actor_location() - pcm.get_camera_location()
+    l = unreal.MathLibrary.less_less_vector_rotator(d, pcm.get_camera_rotation())
+    ye = math.degrees(math.atan2(l.y, l.x)); pe = math.degrees(math.atan2(l.z, math.hypot(l.x, l.y)))
+    f = G["pc"].get_controlled_pawn().get_focused_interactable()
+    fid = str(f.get_switch_id()) if f else None
+    if not out["odak_gecmisi"] or out["odak_gecmisi"][-1][1] != fid: out["odak_gecmisi"].append([round(time.time() - G["nisan_t0"], 2), fid, round(ye, 2), round(pe, 2)])
+    G["nisan_son"] = [round(ye, 2), round(pe, 2), fid, round(time.time() - G["nisan_t0"], 2)]
+    if (abs(ye) < 0.35 and abs(pe) < 0.35) or time.time() - G["nisan_t0"] > 15: return True
+    u = lambda e: (math.copysign(min(0.75, 0.30 + 0.05 * abs(e)), e) if abs(e) > 0.35 else 0.0)
+    if u(ye): pad("Gamepad_RightX", round(u(ye), 3), 0.08)
+    if u(pe): pad("Gamepad_RightY", round(-u(pe), 3), 0.08)
+    return False
+def odak_id():
+    f = G["pc"].get_controlled_pawn().get_focused_interactable(); return str(f.get_switch_id()) if f else None
+P4 = [
+ (0.0, lambda: snap("baslangic_menu")),
+ (0.2, lambda: pad("Gamepad_FaceButton_Bottom")), (3.0, lambda: (cmd("a9.Hikaye 0"), snap("oyun_hikaye_kapali"))),
+ (2.0, lambda: (unreal.BaseCockpitSwitch.reset_debug_sound_counts(), pad("Gamepad_LeftShoulder", 1.0, 25.0))),
+ (0.4, lambda: pad("Gamepad_RightShoulder", 1.0, 23.0)), (2.5, lambda: snap("LB_RB_dsky")),
+ (0.1, "NISAN2"),
+ (0.3, lambda: (out.__setitem__("nisan_sonuc", G.get("nisan_son")), out.__setitem__("basmadan_once_odak", odak_id()), snap("nisan_bitti"))),
+ (0.1, lambda: (pad("Gamepad_RightTriggerAxis", 1.0, 0.25), pad("Gamepad_RightTrigger", 1.0, 0.25))), (0.9, lambda: snap("RT_bas")),
+ (0.2, lambda: out.__setitem__("ses_sayac_salter_role_bip", list(out["adim"][-1]["salter_sesleri"]))),
+ (4.0, lambda: snap("sonra")),
+ (0.3, lambda: pad("Gamepad_Special_Right")), (0.8, lambda: pad("Gamepad_DPad_Up")), (0.6, lambda: pad("Gamepad_FaceButton_Bottom")), (3.0, lambda: fin()),
+]
 if MOD == "dsky": P = P2
+if MOD == "entr": P = P4
 if MOD == "salter": P = P3
 def tick(dt):
     try:
@@ -112,10 +145,10 @@ def tick(dt):
             st["next"] = time.time()
         if time.time() >= st["next"] and st["i"] < len(P):
             d, f = P[st["i"]]
-            if f == "NISAN":
+            if f in ("NISAN", "NISAN2"):
                 if st.get("nt", 0) > time.time(): return
-                st["nt"] = time.time() + 0.12
-                if not nisan(): return
+                st["nt"] = time.time() + (0.12 if f == "NISAN" else 0.15)
+                if not (nisan() if f == "NISAN" else nisan2()): return
             else: f()
             st["i"] += 1
             if st["i"] < len(P): st["next"] = time.time() + P[st["i"]][0]

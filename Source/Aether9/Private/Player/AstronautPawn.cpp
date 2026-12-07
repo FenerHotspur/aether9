@@ -27,6 +27,7 @@
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "Misc/OutputDeviceRedirector.h"
+#include "Engine/OverlapResult.h"
 
 AAstronautPawn::AAstronautPawn()
 {
@@ -776,20 +777,23 @@ void AAstronautPawn::UpdateHeadLook(float DeltaSeconds)
 	{
 		SmoothedLook = FMath::Vector2DInterpTo(SmoothedLook, LookInput, DeltaSeconds, LookSmoothing);
 
-		float Speed = HeadTurnSpeed;
+		// K2: yavaşlatmalar çarpılmaz, en güçlüsü uygulanır. Hızlı odak + odaklı tuş birlikte
+		// 0.3 x 0.55 = 0.165'e düşüp başı yanlış (komşu) tuşa "yapıştırıyordu".
+		float Slow = 1.f;
 		// Nişan yardımı yalnızca Panel modunda; uçarken bakış hızı sabit kalsın.
 		if (ControlMode == EAstronautControlMode::Panel && FocusedActor.IsValid())
 		{
-			Speed *= FocusLookSlowdown;
+			Slow = FMath::Min(Slow, FocusLookSlowdown);
 		}
 		if (bZoomHeld)
 		{
-			Speed *= ZoomLookSlowdown;
+			Slow = FMath::Min(Slow, ZoomLookSlowdown);
 		}
 		if (bQuickFocusHeld)
 		{
-			Speed *= QuickFocusLookSlowdown;
+			Slow = FMath::Min(Slow, QuickFocusLookSlowdown);
 		}
+		const float Speed = HeadTurnSpeed * Slow;
 
 		HeadYaw = FMath::Clamp(HeadYaw + static_cast<float>(SmoothedLook.X) * Speed * DeltaSeconds, -MaxHeadYaw, MaxHeadYaw);
 		HeadPitch = FMath::Clamp(HeadPitch + static_cast<float>(SmoothedLook.Y) * Speed * DeltaSeconds, MinHeadPitch, MaxHeadPitch);
@@ -839,15 +843,54 @@ void AAstronautPawn::UpdateFocusTrace()
 	// 1) Once tam nisan cizgisi: kucuk ve sik DSKY tuslarinda komsu tusun odagi calmasini onler.
 	AActor* NewFocus = nullptr;
 	FHitResult Hit;
-	if (World->LineTraceSingleByChannel(Hit, Start, End, InteractionTraceChannel, Params) && IsUsable(Hit.GetActor()))
+	const bool bLineHit = World->LineTraceSingleByChannel(Hit, Start, End, InteractionTraceChannel, Params);
+	if (bLineHit && IsUsable(Hit.GetActor()))
 	{
 		NewFocus = Hit.GetActor();
 	}
-	// 2) Cizgi bir etkilesimli parcaya degmediyse: kure taramasi (nisan yardimi).
-	else if (World->SweepSingleByChannel(Hit, Start, End, FQuat::Identity, InteractionTraceChannel,
-		FCollisionShape::MakeSphere(InteractionTraceRadius), Params) && IsUsable(Hit.GetActor()))
+	else
 	{
-		NewFocus = Hit.GetActor();
+		// 2) Nisan yardimi (K2). Hizli odak / yakin bakista yaricap kuculur. Cizgi bir yuzeye (panel,
+		//    tus arasi bosluk) degdiyse, o noktanin cevresindeki etkilesimli parcalardan MERKEZI nisan
+		//    cizgisine EN YAKIN olani secilir: tarama yolunda ilk degen komsu tus artik kazanmaz.
+		const float Radius = InteractionTraceRadius * ((bQuickFocusHeld || bZoomHeld) ? PrecisionTraceRadiusScale : 1.f);
+		const FVector Dir = Camera->GetForwardVector();
+		FVector Probe = FVector::ZeroVector;
+		bool bHaveProbe = false;
+		if (bLineHit)
+		{
+			Probe = Hit.ImpactPoint;
+			bHaveProbe = true;
+		}
+		else
+		{
+			FHitResult SweepHit;
+			if (World->SweepSingleByChannel(SweepHit, Start, End, FQuat::Identity, InteractionTraceChannel,
+				FCollisionShape::MakeSphere(Radius), Params))
+			{
+				Probe = SweepHit.ImpactPoint;
+				bHaveProbe = true;
+			}
+		}
+		if (bHaveProbe)
+		{
+			TArray<FOverlapResult> Overlaps;
+			World->OverlapMultiByChannel(Overlaps, Probe, FQuat::Identity, InteractionTraceChannel,
+				FCollisionShape::MakeSphere(Radius), Params);
+			double BestDist = TNumericLimits<double>::Max();
+			for (const FOverlapResult& O : Overlaps)
+			{
+				AActor* A = O.GetActor();
+				if (!IsUsable(A)) { continue; }
+				const FVector C = O.Component.IsValid() ? O.Component->Bounds.Origin : A->GetActorLocation();
+				const double D = FMath::PointDistToLine(C, Dir, Start);
+				if (D < BestDist)
+				{
+					BestDist = D;
+					NewFocus = A;
+				}
+			}
+		}
 	}
 
 	SetFocusedActor(NewFocus);
