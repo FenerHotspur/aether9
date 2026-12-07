@@ -1212,7 +1212,15 @@ void UA9StoryLoopSubsystem::UpdateMoon(float GameDt, float E)
 		MoonMID->SetScalarParameterValue(TEXT("Brightness"), MoonBrightness * MoonSunLux / UE_PI);
 		MoonMID->SetScalarParameterValue(TEXT("Ambient"), MoonAmbient * MoonSunLux / UE_PI);
 		// ayrıntı dokusu: küre büyüdükçe döşeme sıklaşır (yakın zeminde krater ölçeği makul kalsın)
-		MoonMID->SetScalarParameterValue(TEXT("DetailTiling"), FMath::Lerp(5.f, 400.f, S * S));
+		// AYFIX: döşeme artık her kare kaymaz. Hedef sıklık aynı (5 -> 400) ama doku iki SABİT oktavdan örneklenir
+		// (A = 5 * 2^k, B = 2A) ve yalnız karışım oranı değişir: desen yüzeye çakılı kalır (TSR bulanıklığı / kayma yok).
+		const float TargetTiling = FMath::Lerp(5.f, 400.f, S * S);
+		const float Octave = FMath::Max(FMath::Log2(TargetTiling / 5.f), 0.f);
+		const float OctaveFloor = FMath::FloorToFloat(Octave);
+		const float TilingA = 5.f * FMath::Pow(2.f, OctaveFloor);
+		MoonMID->SetScalarParameterValue(TEXT("DetailTiling"), TilingA);
+		MoonMID->SetScalarParameterValue(TEXT("DetailTilingB"), TilingA * 2.f);
+		MoonMID->SetScalarParameterValue(TEXT("DetailBlend"), Octave - OctaveFloor);
 	}
 }
 
