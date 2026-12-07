@@ -21,3 +21,14 @@
 - Baseline (packaged, 1920x1080 HDPI, story loop running): avg 49.8 FPS, 1% low 45.6, GPU 17.9 ms, ~402 MB committed RHI memory, RAM ~963 MB.
 - Measurement: `Olcum.bat` -> `OlcumSonuc.txt`; sweeps: `Olcum_Tarama*.bat`. Launch .bat files from the editor with `py Tools/a9_bat.py <file>.bat`.
 - Git commits from the editor: `py Tools/a9_git_commit.py "message"`.
+
+## Skills (account Skills, `anthropic-skills:` prefix; added 2026-12-07)
+Load the matching Skill before the work; the main Skill always applies, the others add one workflow each. Do not copy Skill contents here.
+**Applies every Aether9 session (autonomous selection):** load `aether9-unreal-oyun` first, read CLAUDE.md + DURUM.md, then choose and combine the needed Skills yourself using its section 0 table. Never ask the user which Skill to use; report honestly if a needed Skill is missing. Approval rules, protected files, backups and one-batch-per-session still apply.
+- `aether9-unreal-oyun` – main project rules: locked decisions, art direction, controls, VRAM profile, editor/PIE/package/git method, known pitfalls. Use for every Aether9 task.
+- `a9-guvenli-degisiklik` – before any change: backups + sha256 hashes, changed-file list, onceki.json/geri.py, rollback order (never `git reset --hard`), restore verification.
+- `a9-unreal-python-sorun` – when writing or debugging editor Python scripts: slate tick-callback PIE flow, ObjectIterator for the PIE world, MaterialEditingLibrary limits, known errors.
+- `a9-paket-performans` – only when packaging is explicitly requested: Paketle/Olcum_vN.bat, 3 benchmark scenarios, parse OlcumSonuc, regression thresholds vs previous demo.
+- `a9-paket-gorsel-dogrulama` – after a packaged build, only when explicitly requested: 6 fixed camera poses, screenshot metrics (exposure, DSKY/Moon sharpness, Moon flicker), compare with previous version, DEFECT vs PREFERENCE report.
+Typical chain: guvenli-degisiklik (backup) -> change (+ unreal-python-sorun) -> PIE check -> paket-performans -> paket-gorsel-dogrulama -> commit + DURUM.md.
+Note: the Reference section above is from 2026-12-05; current values (r.ScreenPercentage, latest demo, measurements) are in DURUM.md.

@@ -5,3 +5,10 @@
 5. SIRADAKI (SefBlood onayi ile): Demo_v8 paketi (Paketle_Demo_v7.bat kopyasi) + Olcum_v8 + gercek kumanda ile elle deneme. Acik: gaz kolu / ACA donus ekseni mesh pivotuna gore; goruntu yanlis gelirse aci/eksen ayari A9PadSyncSubsystem.h ayarlarindan.
 
 - AYFIX (dal fix/aether9-moon-stable, 2026-12-07): yorunge Ay ayrinti dokusu artik kaymiyor: M_A9_Ay_Yorunge iki sabit doseme (DetailTiling / DetailTilingB) + DetailBlend, UpdateMoon oktav hesabi. PIE: fren 37.0 -> 37.0 FPS. Geri al: AyFix\Geri_Al.bat (yedek Kaynak_Varliklar/Yedek/2026-12-07_ay). ONAY BEKLEYEN (yapilmadi): daha sik kure mesh, zemin kuresi derinligi. Paketli olcum yapilmadi.
+- DEMO_v8 (2026-12-07, dal fix/aether9-moon-stable): Aether9_Windows_Demo_v8\Windows\Aether9.exe (PadSync + AyFix). Paketli: menu 51.7, yorunge 54.4, alcalma 51.6 FPS (v7: 51.1 / 54.2 / 51.3), ~323 MB. Canli yaklasma: doku kaymasi/titreme gorulmedi, ufuk sabit. Acik (v7de de var): kokpit paketli oyunda cok acik/beyaz, gecis sonrasi yuzey cok karanlik. Ac: AyFix\7_Oyun_Ac_Yorunge.bat
+
+- SKILLS (2026-12-07): hesap skill'lerine 4 yeni A9 skill eklendi, ana skill aether9-unreal-oyun guncellendi (tuzaklar + yontem); hepsi kayitli ve bulunabilir, kullanim CLAUDE.md "Skills" bolumunde. Yedek: Tools/skill_yedek/, Tools/yedek/faz4_dokuman/.
+- a9-paket-performans (paket + FPS/VRAM + gerileme), a9-guvenli-degisiklik (yedek/hash/geri alma), a9-unreal-python-sorun (editor Python sinirlari ve cozumler), a9-paket-gorsel-dogrulama (paketli EXE 6 sabit poz + gorsel gerileme raporu).
+- ACIK: Demo_v9 (%80 cozunurluk) paketli performans olcumu yapilmadi; gercek Xbox kumandasi ile elle test yapilmadi; paketli oyunda kokpit parlakligi hala sorunlu.
+- ACIK (gorsel dogrulama): kamera pozlari (Tools/a9_gorsel_pozlar.json) kalibre edilmedi; paketli build'de oyun ici konsolun acilip acilmadigi test edilmedi.
+- 4 HAFTA PLANI (2026-12-07): PLAN_4HAFTA.md (gunluk kontrol listesi). H1 Pzt denetim bitti (salt okuma): fizik/sistem/telemetri/uyari/gosterge C++ omurgasi zaten var -> H1-2 baglama+dogrulama. ONCE KARAR: 3 dal (cockpit / padsync / moon-stable=HEAD) tek dalda birlestirilsin mi. Siradaki: Sal 12-08 canli salterler.
