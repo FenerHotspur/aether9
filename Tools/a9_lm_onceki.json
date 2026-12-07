@@ -1,0 +1,445 @@
+{
+ "mat": {
+  "/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Panel_Gri": {
+   "ebeveyn": "/Game/_Project/Art/Materials/Kokpit/M_A9_Boya",
+   "skaler": {
+    "Tiling": 24.0,
+    "Variation": 0.30000001192092896,
+    "Contrast": 2.5999999046325684,
+    "RustMix": 0.0,
+    "RoughScale": 1.0,
+    "RoughBias": 0.11999999731779099,
+    "MetalScale": 0.0,
+    "MetalBias": 0.03999999910593033,
+    "NormalStrength": 0.800000011920929,
+    "Specular": 0.3499999940395355,
+    "AOMin": 0.02500000037252903,
+    "VertexAO": 0.0,
+    "WearTiling": 36.0,
+    "WearAmount": 0.10000000149011612,
+    "DustAmount": 0.05000000074505806,
+    "BrushAmount": 0.07999999821186066,
+    "SmudgeAmount": 0.11999999731779099,
+    "BareRough": 0.5
+   },
+   "vektor": {
+    "PaintColor": [
+     0.08100000023841858,
+     0.08349999785423279,
+     0.09000000357627869
+    ],
+    "BareMetal": [
+     0.30000001192092896,
+     0.30000001192092896,
+     0.28999999165534973
+    ],
+    "DustTint": [
+     0.1599999964237213,
+     0.1550000011920929,
+     0.15000000596046448
+    ]
+   },
+   "doku": {
+    "BaseTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_BaseColor",
+    "ARMTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_ARM",
+    "NormalTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_Normal",
+    "WearTex": "/Game/_Project/Art/Cockpit/Dokular/Asinma/T_A9_Asinma"
+   }
+  },
+  "/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Panel_Gri_DSKY": {
+   "ebeveyn": "/Game/_Project/Art/Materials/Kokpit/M_A9_Boya",
+   "skaler": {
+    "Tiling": 24.0,
+    "Variation": 0.30000001192092896,
+    "Contrast": 2.5999999046325684,
+    "RustMix": 0.0,
+    "RoughScale": 1.0,
+    "RoughBias": 0.11999999731779099,
+    "MetalScale": 0.0,
+    "MetalBias": 0.03999999910593033,
+    "NormalStrength": 0.800000011920929,
+    "Specular": 0.3499999940395355,
+    "AOMin": 0.02500000037252903,
+    "VertexAO": 0.0,
+    "WearTiling": 36.0,
+    "WearAmount": 0.18000000715255737,
+    "DustAmount": 0.05000000074505806,
+    "BrushAmount": 0.07999999821186066,
+    "SmudgeAmount": 0.4000000059604645,
+    "BareRough": 0.5
+   },
+   "vektor": {
+    "PaintColor": [
+     0.08100000023841858,
+     0.08349999785423279,
+     0.09000000357627869
+    ],
+    "BareMetal": [
+     0.30000001192092896,
+     0.30000001192092896,
+     0.28999999165534973
+    ],
+    "DustTint": [
+     0.1599999964237213,
+     0.1550000011920929,
+     0.15000000596046448
+    ]
+   },
+   "doku": {
+    "BaseTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_BaseColor",
+    "ARMTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_ARM",
+    "NormalTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_Normal",
+    "WearTex": "/Game/_Project/Art/Cockpit/Dokular/Asinma/T_A9_Asinma"
+   }
+  },
+  "/Game/_Project/Art/Materials/Kokpit/M_A9_PaintedAluminum": {
+   "ebeveyn": "/Game/_Project/Art/Materials/Kokpit/M_A9_Boya",
+   "skaler": {
+    "Tiling": 22.0,
+    "Variation": 0.3499999940395355,
+    "Contrast": 2.5999999046325684,
+    "RustMix": 0.0,
+    "RoughScale": 1.0,
+    "RoughBias": 0.0,
+    "MetalScale": 0.0,
+    "MetalBias": 0.44999998807907104,
+    "NormalStrength": 1.2999999523162842,
+    "Specular": 0.5,
+    "AOMin": 0.02500000037252903,
+    "VertexAO": 1.0,
+    "WearTiling": 30.0,
+    "WearAmount": 0.1599999964237213,
+    "DustAmount": 0.18000000715255737,
+    "BrushAmount": 0.11999999731779099,
+    "SmudgeAmount": 0.11999999731779099,
+    "BareRough": 0.6200000047683716
+   },
+   "vektor": {
+    "PaintColor": [
+     0.06199999898672104,
+     0.06499999761581421,
+     0.07000000029802322
+    ],
+    "BareMetal": [
+     0.30000001192092896,
+     0.30000001192092896,
+     0.28999999165534973
+    ],
+    "DustTint": [
+     0.1599999964237213,
+     0.1550000011920929,
+     0.15000000596046448
+    ]
+   },
+   "doku": {
+    "BaseTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_BaseColor",
+    "ARMTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_ARM",
+    "NormalTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_Normal",
+    "WearTex": "/Game/_Project/Art/Cockpit/Dokular/Asinma/T_A9_Asinma"
+   }
+  },
+  "/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Yuz_Siyah": {
+   "ebeveyn": "/Game/_Project/Art/Materials/Kokpit/M_A9_Boya",
+   "skaler": {
+    "Tiling": 24.0,
+    "Variation": 0.30000001192092896,
+    "Contrast": 2.5999999046325684,
+    "RustMix": 0.0,
+    "RoughScale": 0.8500000238418579,
+    "RoughBias": 0.0,
+    "MetalScale": 0.0,
+    "MetalBias": 0.019999999552965164,
+    "NormalStrength": 0.6000000238418579,
+    "Specular": 0.3499999940395355,
+    "AOMin": 0.02500000037252903,
+    "VertexAO": 0.0,
+    "WearTiling": 36.0,
+    "WearAmount": 0.05999999865889549,
+    "DustAmount": 0.07999999821186066,
+    "BrushAmount": 0.05000000074505806,
+    "SmudgeAmount": 0.15000000596046448,
+    "BareRough": 0.5
+   },
+   "vektor": {
+    "PaintColor": [
+     0.02500000037252903,
+     0.02500000037252903,
+     0.027000000700354576
+    ],
+    "BareMetal": [
+     0.25999999046325684,
+     0.25999999046325684,
+     0.25
+    ],
+    "DustTint": [
+     0.1599999964237213,
+     0.1550000011920929,
+     0.15000000596046448
+    ]
+   },
+   "doku": {
+    "BaseTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_BaseColor",
+    "ARMTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_ARM",
+    "NormalTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_Normal",
+    "WearTex": "/Game/_Project/Art/Cockpit/Dokular/Asinma/T_A9_Asinma"
+   }
+  },
+  "/Game/_Project/Art/Materials/Kokpit/M_A9_DarkSteel_Bakelite": {
+   "ebeveyn": "/Game/_Project/Art/Materials/Kokpit/M_A9_Boya",
+   "skaler": {
+    "Tiling": 34.0,
+    "Variation": 0.30000001192092896,
+    "Contrast": 2.5999999046325684,
+    "RustMix": 0.0,
+    "RoughScale": 1.0,
+    "RoughBias": 0.03999999910593033,
+    "MetalScale": 0.0,
+    "MetalBias": 0.3499999940395355,
+    "NormalStrength": 1.0,
+    "Specular": 0.5,
+    "AOMin": 0.02500000037252903,
+    "VertexAO": 1.0,
+    "WearTiling": 40.0,
+    "WearAmount": 0.11999999731779099,
+    "DustAmount": 0.07999999821186066,
+    "BrushAmount": 0.10000000149011612,
+    "SmudgeAmount": 0.15000000596046448,
+    "BareRough": 0.6499999761581421
+   },
+   "vektor": {
+    "PaintColor": [
+     0.026000000536441803,
+     0.026000000536441803,
+     0.02800000086426735
+    ],
+    "BareMetal": [
+     0.23999999463558197,
+     0.23999999463558197,
+     0.23999999463558197
+    ],
+    "DustTint": [
+     0.1599999964237213,
+     0.1550000011920929,
+     0.15000000596046448
+    ]
+   },
+   "doku": {
+    "BaseTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_BaseColor",
+    "ARMTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_ARM",
+    "NormalTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_Normal",
+    "WearTex": "/Game/_Project/Art/Cockpit/Dokular/Asinma/T_A9_Asinma"
+   }
+  },
+  "/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Koyu_Metal": {
+   "ebeveyn": "/Game/_Project/Art/Materials/Kokpit/M_A9_Boya",
+   "skaler": {
+    "Tiling": 24.0,
+    "Variation": 0.15000000596046448,
+    "Contrast": 2.5999999046325684,
+    "RustMix": 0.0,
+    "RoughScale": 0.6200000047683716,
+    "RoughBias": 0.0,
+    "MetalScale": 0.0,
+    "MetalBias": 0.8500000238418579,
+    "NormalStrength": 0.6000000238418579,
+    "Specular": 0.3499999940395355,
+    "AOMin": 0.02500000037252903,
+    "VertexAO": 0.0,
+    "WearTiling": 36.0,
+    "WearAmount": 0.05999999865889549,
+    "DustAmount": 0.029999999329447746,
+    "BrushAmount": 0.30000001192092896,
+    "SmudgeAmount": 0.07999999821186066,
+    "BareRough": 0.41999998688697815
+   },
+   "vektor": {
+    "PaintColor": [
+     0.07000000029802322,
+     0.07000000029802322,
+     0.07999999821186066
+    ],
+    "BareMetal": [
+     0.2800000011920929,
+     0.2800000011920929,
+     0.2800000011920929
+    ],
+    "DustTint": [
+     0.1599999964237213,
+     0.1550000011920929,
+     0.15000000596046448
+    ]
+   },
+   "doku": {
+    "BaseTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_BaseColor",
+    "ARMTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_ARM",
+    "NormalTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_Normal",
+    "WearTex": "/Game/_Project/Art/Cockpit/Dokular/Asinma/T_A9_Asinma"
+   }
+  },
+  "/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Yapi_Alu": {
+   "ebeveyn": "/Game/_Project/Art/Materials/Kokpit/M_A9_Boya",
+   "skaler": {
+    "Tiling": 24.0,
+    "Variation": 0.11999999731779099,
+    "Contrast": 2.5999999046325684,
+    "RustMix": 0.0,
+    "RoughScale": 0.6600000262260437,
+    "RoughBias": 0.0,
+    "MetalScale": 0.0,
+    "MetalBias": 0.800000011920929,
+    "NormalStrength": 0.5,
+    "Specular": 0.3499999940395355,
+    "AOMin": 0.02500000037252903,
+    "VertexAO": 0.0,
+    "WearTiling": 36.0,
+    "WearAmount": 0.0,
+    "DustAmount": 0.0,
+    "BrushAmount": 0.3499999940395355,
+    "SmudgeAmount": 0.05999999865889549,
+    "BareRough": 0.44999998807907104
+   },
+   "vektor": {
+    "PaintColor": [
+     0.4699999988079071,
+     0.47999998927116394,
+     0.49000000953674316
+    ],
+    "BareMetal": [
+     0.5199999809265137,
+     0.5199999809265137,
+     0.5
+    ],
+    "DustTint": [
+     0.1599999964237213,
+     0.1550000011920929,
+     0.15000000596046448
+    ]
+   },
+   "doku": {
+    "BaseTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_BaseColor",
+    "ARMTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_ARM",
+    "NormalTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_Normal",
+    "WearTex": "/Game/_Project/Art/Cockpit/Dokular/Asinma/T_A9_Asinma"
+   }
+  },
+  "/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Yapi_Alu_Pencere": {
+   "ebeveyn": "/Game/_Project/Art/Materials/Kokpit/M_A9_Boya",
+   "skaler": {
+    "Tiling": 24.0,
+    "Variation": 0.11999999731779099,
+    "Contrast": 2.5999999046325684,
+    "RustMix": 0.0,
+    "RoughScale": 0.6600000262260437,
+    "RoughBias": 0.0,
+    "MetalScale": 0.0,
+    "MetalBias": 0.800000011920929,
+    "NormalStrength": 0.5,
+    "Specular": 0.3499999940395355,
+    "AOMin": 0.02500000037252903,
+    "VertexAO": 0.0,
+    "WearTiling": 36.0,
+    "WearAmount": 0.0,
+    "DustAmount": 0.0,
+    "BrushAmount": 0.3499999940395355,
+    "SmudgeAmount": 0.1599999964237213,
+    "BareRough": 0.44999998807907104
+   },
+   "vektor": {
+    "PaintColor": [
+     0.4699999988079071,
+     0.47999998927116394,
+     0.49000000953674316
+    ],
+    "BareMetal": [
+     0.5199999809265137,
+     0.5199999809265137,
+     0.5
+    ],
+    "DustTint": [
+     0.1599999964237213,
+     0.1550000011920929,
+     0.15000000596046448
+    ]
+   },
+   "doku": {
+    "BaseTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_BaseColor",
+    "ARMTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_ARM",
+    "NormalTex": "/Game/_Project/Art/Cockpit/Dokular/LM/T_A9_LM_Firca_Normal",
+    "WearTex": "/Game/_Project/Art/Cockpit/Dokular/Asinma/T_A9_Asinma"
+   }
+  },
+  "/Game/_Project/Art/Materials/Kokpit/MI_A9_TusGri": {
+   "ebeveyn": "/Game/_Project/Art/Materials/Kokpit/M_A9_Boya",
+   "skaler": {
+    "Tiling": 5.0,
+    "Variation": 0.25,
+    "Contrast": 2.5999999046325684,
+    "RustMix": 0.0,
+    "RoughScale": 1.0,
+    "RoughBias": 0.3499999940395355,
+    "MetalScale": 0.0,
+    "MetalBias": 0.0,
+    "NormalStrength": 0.20000000298023224,
+    "Specular": 0.30000001192092896,
+    "AOMin": 0.02500000037252903,
+    "VertexAO": 1.0,
+    "WearTiling": 0.699999988079071,
+    "WearAmount": 0.0,
+    "DustAmount": 0.0,
+    "BrushAmount": 0.0,
+    "SmudgeAmount": 0.30000001192092896,
+    "BareRough": 0.30000001192092896
+   },
+   "vektor": {
+    "PaintColor": [
+     0.30000001192092896,
+     0.30000001192092896,
+     0.2800000011920929
+    ],
+    "BareMetal": [
+     0.5199999809265137,
+     0.5199999809265137,
+     0.5
+    ],
+    "DustTint": [
+     0.1599999964237213,
+     0.1550000011920929,
+     0.15000000596046448
+    ]
+   },
+   "doku": {
+    "BaseTex": "/Game/_Project/Art/Cockpit/Dokular/Panel/T_Panel_BaseColor",
+    "ARMTex": "/Game/_Project/Art/Cockpit/Dokular/Panel/T_Panel_ARM",
+    "NormalTex": "/Game/_Project/Art/Cockpit/Dokular/Panel/T_Panel_Normal",
+    "WearTex": "/Game/_Project/Art/Cockpit/Dokular/Asinma/T_A9_Asinma"
+   }
+  },
+  "/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Kaucuk": {
+   "ebeveyn": "/Game/_Project/Exterior/LM/Malzeme/M_A9_Dis_PBR",
+   "skaler": {
+    "Tiling": 4.0,
+    "NormalStrength": 0.10000000149011612,
+    "Cavity": 0.10000000149011612,
+    "RoughMin": 0.75,
+    "RoughMax": 0.8999999761581421,
+    "Metallic": 0.0
+   },
+   "vektor": {
+    "ColorA": [
+     0.014999999664723873,
+     0.014999999664723873,
+     0.014999999664723873
+    ],
+    "ColorB": [
+     0.019999999552965164,
+     0.019999999552965164,
+     0.019999999552965164
+    ]
+   },
+   "doku": {
+    "NormalTex": "/Game/_Project/Exterior/LM/Dokular/T_A9_Alu_N",
+    "MaskTex": "/Game/_Project/Exterior/LM/Dokular/T_A9_Alu_M"
+   }
+  }
+ }
+}
