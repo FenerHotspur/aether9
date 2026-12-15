@@ -1,3 +1,12 @@
+# YENI TEK HEDEF (2026-12-15, SefBlood karari) — 4 haftalik plan ASKIDA
+Hedef: "iyi hissettiren, oynanabilir bir Ay inisi". Gun takvimi yok; her oturum bir adim, sirayla.
+- [~] A0 KOLAY MOD (2026-12-15): a9.Kolay=1 varsayilan -> cubuk serbestken arac duz tutulur + yercekimi yarim; derleme BASARILI. KALAN: SefBlood oynayip his; sonra Houston rehber sesi + siradaki kontrolu yakip sondurme.
+- [~] A1 (2026-12-15: otomatik test GECTI — PadSync PIE testi 59 adim, 0 hata, kod ayni; KALAN: SefBlood gercek kumanda ile 5 dk his testi): Inis kontrol hissi — kumanda ile gaz (TTCA) + RCS tepkisi PIE'de akici; cakisan tus yok.
+- [ ] A2: Inise gereken 3 gosterge dogru — radar irtifa, dikey hiz, yakit (C++ omurgasi var, yalniz dogrula/bagla).
+- [ ] A3: Inis sonucu — yumusak temas = basari, sert temas / yakit biterse = basarisiz (diegetic: CONTACT LIGHT, alarm, DSKY).
+- [ ] A4: Paketli kokpit parlakligi duzelt + tek paket (Demo_v10) + olcum (SefBlood onayiyla).
+Gerisi (tam fizik, gorev hazirligi, ses, Ay titremesi...) SONRA. Asagidaki eski plan referans olarak duruyor.
+
 # Aether9 — 4 Haftalik Plan (gercek uzay simulasyonu)
 Baslangic: Pzt 2026-12-07. Gun basina TEK hedef; ileri gune gecme; hafta sonu calisma yok; paketleme yalniz SefBlood onayi ile.
 Her gun: DURUM.md son satiri -> bugunun maddesi -> zaten bittiyse [x] isaretle ve gec.

@@ -1,6 +1,7 @@
 // SpacecraftFlightComponent.cpp
 
 #include "Spacecraft/SpacecraftFlightComponent.h"
+#include "Core/Aether9CVars.h"
 
 #include "Components/PrimitiveComponent.h"
 #include "GameFramework/Actor.h"
@@ -223,7 +224,8 @@ void USpacecraftFlightComponent::StepFlight(float DeltaTime, const FQuat& Rotati
 	const double ThrustAccel = ThrustN / MassKg * 100.0;
 
 	// ---- Doğrusal ivme (dünya uzayı, cm/s²) ----
-	FVector LinearAccel = GravityDirection.GetSafeNormal(UE_SMALL_NUMBER, FVector::DownVector) * static_cast<double>(GravityAccel);
+	const bool bKolay = Aether9CVars::IsEasyMode();
+	FVector LinearAccel = GravityDirection.GetSafeNormal(UE_SMALL_NUMBER, FVector::DownVector) * static_cast<double>(GravityAccel) * (bKolay ? 0.5 : 1.0);
 	LinearAccel += Rotation.RotateVector(MainThrustAxis.GetSafeNormal(UE_SMALL_NUMBER, FVector::UpVector)) * ThrustAccel;
 
 	// Kapalı RCS grupları ve düşük basınç tepkiyi ağırlaştırır.
@@ -255,7 +257,13 @@ void USpacecraftFlightComponent::StepFlight(float DeltaTime, const FQuat& Rotati
 
 		// Yönelim tutma: çubuk serbest ve dönüş durmuşsa yönelimi kaydet; sapınca geri döndür.
 		const bool bStickActive = !Input.Rotation.IsNearlyZero(0.02);
-		if (!bAttitudeHold || bStickActive)
+		if (bKolay && !bStickActive)
+		{
+			// Kolay mod: cubuk serbestse araci dik tut (pitch/roll 0), yonu (yaw) koru.
+			HoldAttitude = FRotator(0.0, Rotation.Rotator().Yaw, 0.0).Quaternion();
+			bHoldValid = true;
+		}
+		else if (!bAttitudeHold || bStickActive)
 		{
 			bHoldValid = false;
 		}

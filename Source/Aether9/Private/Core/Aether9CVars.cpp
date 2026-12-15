@@ -28,8 +28,19 @@ static TAutoConsoleVariable<int32> CVarA9CockpitRealLights(
 	TEXT("Kokpitteki gerçek ışık bileşenleri: 0 = hiçbiri (pişirilmiş maske + emissive), 1 = yalnızca Light.Essential etiketliler (gölgesiz), 2 = hepsi."),
 	ECVF_Scalability);
 
+static TAutoConsoleVariable<int32> CVarA9Kolay(
+	TEXT("a9.Kolay"),
+	1,
+	TEXT("Kolay mod: 1 = arac kendini duz tutar (cubuk serbestken) ve yercekimi yarim (yavas inis), 0 = gercek simulasyon. Komut satiri: -ExecCmds=\"a9.Kolay 0\"."),
+	ECVF_Default);
+
 namespace Aether9CVars
 {
+	bool IsEasyMode()
+	{
+		return CVarA9Kolay.GetValueOnAnyThread() != 0;
+	}
+
 	bool AllowConvolutionBloom()
 	{
 		return CVarA9ConvolutionBloom.GetValueOnGameThread() != 0;

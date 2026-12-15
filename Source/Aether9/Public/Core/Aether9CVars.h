@@ -19,4 +19,6 @@ namespace Aether9CVars
 	AETHER9_API float GetCRTRefreshScale();
 	AETHER9_API float GetGaugeTickHz();
 	AETHER9_API int32 GetCockpitRealLightLevel();
+	/** Kolay mod (a9.Kolay, varsayilan 1): yonelim otomatik duz tutulur, Ay yercekimi yarim -> yavas, affedici inis. Fizik/fiziksel thread'den guvenli. */
+	AETHER9_API bool IsEasyMode();
 }
