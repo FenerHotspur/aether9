@@ -1,0 +1,3 @@
+@echo off
+rem GECICI TEST (paket ve proje degismez; ayarlar yalniz bu oturum icin): Demo_v8, High (scalability 2), ic cozunurluk %60, TSR. Yorungeden menusuz baslar.
+start "" "%~dp0..\..\Aether9_Windows_Demo_v8\Windows\Aether9.exe" /Game/_Project/Maps/A9_Demo_Kokpit -A9Menu=0 -fullscreen -enablehighdpi -ResX=1920 -ResY=1080 -ExecCmds="r.SetRes 1920x1080f,scalability 2,r.ScreenPercentage 60,r.AntiAliasingMethod 4,r.ScreenPercentage,r.AntiAliasingMethod,r.Streaming.MipBias,r.MaxAnisotropy,sg.TextureQuality,sg.AntiAliasingQuality,r.TSR.ShadingRejection.Flickering,r.TemporalAA.Upsampling,a9.Bench 60"

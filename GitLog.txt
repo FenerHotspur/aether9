@@ -2,11 +2,11 @@
 ---
 
 ---
+8f62119 Demo: A9_Demo_Kokpit (L_Test kopyasi) yeni kokpit + dis govde, DSKY/salter/FDAI/uyari baglantisi, ayak temasi (A9_Temas etiketi)
 66d98ad Kokpit v3: Blender ic mekan + UE5 A9_Kokpit_Ic_Test (230 etkilesim parcasi, 10 render, birinci sahis konum testi)
 48831b8 Durum kaydi: feat/aether9-cockpit oncesi calisan hal
 62a8b74 M2 giydirme: katmanli MLI, ekipman, isaretler, iniş takimi detaylari, Blender bake normal haritalari, M_A9_Dis_PBR + 18 MI, LOD, carpisma (A9_Dis_Test)
 24c0608 Durum kaydi: M2 oncesi calisan hal
-a0886f2 Adim19: Blender Apollo LM dis govde (6 faz, 8 render) + UE5 import/test haritasi A9_Dis_Test
 ---
 feat/aether9-cockpit
 ---
