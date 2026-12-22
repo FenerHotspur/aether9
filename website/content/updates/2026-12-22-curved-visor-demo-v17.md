@@ -5,7 +5,7 @@ milestone: Demo_v17
 category: COCKPIT
 summary: A new helmet with a domed visor that reflects the real cabin, lettering on every panel, a real map of the Moon and Earth, and landing dust that behaves as it did in 1969.
 media: helmet-worn, helmet-shelf, dust-landing, canyon
-commit: 0000000
+commit: be2be03
 order: 5
 ---
 The old helmet had a problem anyone could see: its opening was a rectangle with round corners. The new one is a **true oval**, and the glass is an ellipsoid that curves both ways.

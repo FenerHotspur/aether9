@@ -9,7 +9,9 @@
   "Spacecraft",
   "Menu",
   "Helmet",
-  "Opening film"
+  "Opening film",
+  "Launch",
+  "Surface"
  ],
  "items": [
   {
@@ -426,6 +428,69 @@
    "build": "Demo_v17",
    "caption": "1969. The lander over the Moon, rendered live in the opening film.",
    "alt": "Gold and silver lander in front of the cratered Moon"
+  },
+  {
+   "id": "launch-pad",
+   "category": "Launch",
+   "kind": "In-game capture",
+   "date": "2026-12-22",
+   "build": "Demo_v18",
+   "caption": "The launch platform now stands on land, with the coast to the east.",
+   "alt": "White and black rocket beside a red launch tower under a cloudy sky"
+  },
+  {
+   "id": "launch-lift-off",
+   "category": "Launch",
+   "kind": "In-game capture",
+   "date": "2026-12-22",
+   "build": "Demo_v18",
+   "caption": "Engine start. The rocket is held down until all five engines run.",
+   "alt": "Smoke and flame under a red launch platform"
+  },
+  {
+   "id": "launch-staging",
+   "category": "Launch",
+   "kind": "In-game capture",
+   "date": "2026-12-22",
+   "build": "Demo_v18",
+   "caption": "First stage separation, 160 seconds after lift-off, 57 km up.",
+   "alt": "Two parts of a rocket drift apart above the edge of Earth"
+  },
+  {
+   "id": "surface-station",
+   "category": "Surface",
+   "kind": "In-game capture",
+   "date": "2026-12-22",
+   "build": "Demo_v18",
+   "caption": "The science station, set down by hand. The helmet limits the view.",
+   "alt": "View from inside a helmet over grey lunar ground with an antenna mast"
+  },
+  {
+   "id": "surface-lander",
+   "category": "Surface",
+   "kind": "In-game capture",
+   "date": "2026-12-22",
+   "build": "Demo_v18",
+   "caption": "The way back. A walk on the surface is about 280 metres.",
+   "alt": "Gold lander on a grey plain, seen through a round helmet opening"
+  },
+  {
+   "id": "surface-earth",
+   "category": "Surface",
+   "kind": "In-game capture",
+   "date": "2026-12-22",
+   "build": "Demo_v18",
+   "caption": "Home, over the horizon.",
+   "alt": "Small blue Earth above the grey lunar horizon"
+  },
+  {
+   "id": "surface-lift-off",
+   "category": "Surface",
+   "kind": "In-game capture",
+   "date": "2026-12-22",
+   "build": "Demo_v18",
+   "caption": "The upper half leaves. The lower half stays.",
+   "alt": "Lander on the Moon at the moment its upper stage starts"
   }
  ]
 }

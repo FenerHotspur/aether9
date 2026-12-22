@@ -8,9 +8,9 @@
   "developer": "FenerHotspur — independent, one-person studio in Copenhagen",
   "status": {
     "phase": "In development",
-    "label": "Moon and Home playable",
-    "detail": "The internal development build joins the landing and the return into one mission, with six challenges, a wearable helmet and three flight models. Launch, surface work and lunar ascent do not exist yet. No public build has been released.",
-    "latest_build": "Demo_v16",
+    "label": "Launch to splashdown in development",
+    "detail": "The internal development build now covers the journey from the launch pad to recovery at sea. Every part has been flown by an automatic test pilot. No person and no real controller has flown it yet, and no public build has been released.",
+    "latest_build": "Demo_v18",
     "latest_build_date": "2026-12-22",
     "latest_build_kind": "Internal Windows development build"
   },

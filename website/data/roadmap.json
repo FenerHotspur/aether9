@@ -37,8 +37,8 @@
         },
         {
           "task": "Real orbital mechanics",
-          "status": "Planned",
-          "note": "The orbit is a scripted profile today."
+          "status": "Verified",
+          "note": "Launch, Earth orbit, the trip to the Moon and lunar orbit are calculated from gravity and thrust. The last 15 km above the landing site is a scripted profile (Demo_v18)."
         }
       ]
     },
@@ -65,8 +65,8 @@
         },
         {
           "task": "English labels on every breaker",
-          "status": "Planned",
-          "note": "Some labels are still in Turkish."
+          "status": "Verified",
+          "note": "All panels carry English lettering since Demo_v17."
         }
       ]
     },
@@ -88,18 +88,28 @@
         },
         {
           "task": "Power-up checklist before leaving orbit",
-          "status": "Planned",
-          "note": "The flight starts in orbit with systems on."
+          "status": "Implemented",
+          "note": "The Expedition has a checklist before launch and one before undocking."
         },
         {
           "task": "Save in the middle of a flight",
-          "status": "Planned",
-          "note": "Only results and settings persist."
+          "status": "Verified",
+          "note": "The Expedition saves at every stage in two files with a checksum. Save, load and a damaged file are part of the self-test."
         },
         {
           "task": "A second landing site",
           "status": "Planned",
           "note": "Both missions use the same site."
+        },
+        {
+          "task": "Launch from Earth and staging",
+          "status": "Verified",
+          "note": "Packaged run: staging at 160 s, 57 km, 2,867 m/s (Demo_v18)."
+        },
+        {
+          "task": "Work on the lunar surface",
+          "status": "Verified",
+          "note": "Packaged run: 284 m on foot, five samples, four experiments, no person has played it (Demo_v18)."
         }
       ]
     },
@@ -111,13 +121,13 @@
       "items": [
         {
           "task": "Ascent from the surface",
-          "status": "Planned",
-          "note": ""
+          "status": "Verified",
+          "note": "Lift-off in the upper stage ran in the packaged build (Demo_v18)."
         },
         {
           "task": "Trans-Earth injection and course corrections",
-          "status": "Planned",
-          "note": "The entry corridor is simulated; the burns that aim for it are not."
+          "status": "Implemented",
+          "note": "Docking, the home burn and the correction ran in the editor. The packaged run is still being checked."
         },
         {
           "task": "Re-entry flight: lift, load, heating, skip-out and overload",

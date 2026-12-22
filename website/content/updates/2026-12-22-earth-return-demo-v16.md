@@ -5,7 +5,7 @@ milestone: Demo_v16
 category: MISSIONS
 summary: A new mission flies the way home. Drop the service module, turn the heat shield forward, ride out the plasma, and hang under three parachutes until the sea.
 media: er-plasma-window, er-heatshield, er-mains, er-helicopter
-commit: 0000000
+commit: be2be03
 order: 3
 ---
 Until today, a flight in AETHER9 ended at contact light. Now there is a way home. **Earth Return** starts 20,000 km out, with Earth growing in the window, and ends with a helicopter over a floating capsule. It takes about five minutes.

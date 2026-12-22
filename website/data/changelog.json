@@ -1,185 +1,239 @@
 {
- "note": "Internal development builds are named Demo_vN. They are not public releases and carry no semantic version until a public build exists.",
- "source": "AETHER9_CHANGELOG.md, CHANGELOG.md, DURUM.md and the Git history of FenerHotspur/aether9",
- "entries": [
-  {
-   "build": "Demo_v16",
-   "date": "2026-12-22",
-   "commit": "0000000",
-   "added": [
-    "Earth Return mission: approach, service module separation, re-entry, parachutes, splashdown, flotation collar and helicopter recovery",
-    "Re-entry flight code: standard atmosphere, lifting capsule, heat flux and heat load, skip-out and g limits",
-    "Heat shield that glows with heat flux and chars with heat load; shock layer and wake effects",
-    "Reefed parachutes whose shape follows the simulated opening",
-    "Ocean, cloud layers and an atmosphere that work from 20,000 km down to the waves",
-    "20 radio lines with captions, nine new sounds",
-    "Outside camera that follows the mission, and a cabin view for the whole flight",
-    "Earth Return results in the flight records"
-   ],
-   "changed": [
-    "Mission Select has a third mission"
-   ],
-   "fixed": [],
-   "performance": [
-    "Re-entry seen from the cabin 54.0 FPS (1 % low 50.9); outside views 91 to 94 FPS on the RX 560X, 1080p",
-    "Lunar descent unchanged at 52.1 FPS"
-   ],
-   "known": [
-    "Helicopter and recovery ship are placeholder models",
-    "The cabin is the lander cockpit, not a command module interior",
-    "Rescue swimmers and the crew hoist are missing",
-    "Never flown with a real controller or by anyone but automated tests"
-   ]
-  },
-  {
-   "build": "Demo_v12 – v14",
-   "date": "2026-12-22",
-   "commit": "e0a5e12",
-   "added": [
-    "Cinematic main menu: Play Game, Options, Mission Select, Flight Records, Exit Program — keyboard, mouse and controller; 16:9 and 21:9",
-    "Flight records kept between sessions",
-    "Final Approach mission, starting at 900 m",
-    "Video settings: three quality levels, resolution, window mode, frame limit",
-    "Radio captions (off by default), invert pitch, look speed",
-    "Breathing that follows stress"
-   ],
-   "changed": [
-    "The cockpit is no longer drawn behind the menu; the menu is capped at 60 FPS"
-   ],
-   "fixed": [
-    "The menu ignored keyboard and controller when the window was not active at launch",
-    "Graphics quality always read \"Custom\" and stepping it cut the resolution to 50 %",
-    "Changing the resolution did nothing in borderless mode",
-    "The ground was dark after leaving orbit, depending on how long the orbit lasted",
-    "Engine warning text was visible to the player"
-   ],
-   "performance": [
-    "Menu GPU time 17.5 ms → 0.9 ms",
-    "Orbit 56.0 FPS, descent 52.0 FPS on the RX 560X (1 % lows 52.3 / 48.6)"
-   ],
-   "known": [
-    "Never tested with a real Xbox controller",
-    "Some breaker labels are in Turkish"
-   ]
-  },
-  {
-   "build": "Demo_v10 – v11",
-   "date": "2026-12-22",
-   "commit": "d7d0f21",
-   "added": [
-    "Landing verdict — soft, hard or failed — from contact speed, drift and tilt",
-    "Fuel exhaustion, tip-over and retry",
-    "Mission guide: message unit under the window, 19 radio lines, highlighted control",
-    "Instrument backlight dial; settings for flight model and guide, saved between sessions"
-   ],
-   "changed": [],
-   "fixed": [
-    "White, washed-out cockpit in v7–v10: a single sun-shadow cascade let sunlight through the hull",
-    "Horizon sphere far darker than the terrain",
-    "A bus trip survived a retry and left the engine dead"
-   ],
-   "performance": [
-    "Self-test 54 of 54 in the editor and in the packaged game"
-   ],
-   "known": []
-  },
-  {
-   "build": "Easy mode",
-   "date": "2026-12-15",
-   "commit": "28de7b8",
-   "added": [
-    "Easy mode, on by default: the craft holds itself level when the stick is released, and lunar gravity is halved"
-   ],
-   "changed": [
-    "Development refocused on one goal: a good-feeling, playable Moon landing"
-   ],
-   "fixed": [],
-   "performance": [],
-   "known": []
-  },
-  {
-   "build": "Demo_v8",
-   "date": "2026-12-07",
-   "commit": "b6d2974",
-   "added": [
-    "Xbox controller mapped to the physical cockpit: hand controller, throttle lever, Master Alarm, DSKY reset and proceed, verb/noun macro"
-   ],
-   "changed": [],
-   "fixed": [
-    "Lunar surface texture no longer swims or flickers on close approach"
-   ],
-   "performance": [
-    "Menu 51.7, orbit 54.4, descent 51.6 FPS, ~323 MB"
-   ],
-   "known": [
-    "Cockpit too bright in packaged builds (fixed in v11)"
-   ]
-  },
-  {
-   "build": "Demo_v7",
-   "date": "2026-12-07",
-   "commit": "618fd15",
-   "added": [
-    "Apollo-era cockpit materials: warm grey matte paint, brushed aluminium, handling wear — 42 material slots on 13 actors"
-   ],
-   "changed": [
-    "Internal resolution 67 % → 60 % (Demo_v6)"
-   ],
-   "fixed": [],
-   "performance": [
-    "Menu 51.1, orbit 54.2, descent 51.3 FPS, ~321 MB"
-   ],
-   "known": []
-  },
-  {
-   "build": "Lunar orbit start",
-   "date": "2026-12-07",
-   "commit": "4f76bc9",
-   "added": [
-    "New Game starts in lunar orbit at 15 km; braking brings the Moon up in the window and hands over seamlessly to the surface",
-    "Guidance computer nouns 60, 63 and a new 67 for the landing area"
-   ],
-   "changed": [],
-   "fixed": [],
-   "performance": [],
-   "known": []
-  },
-  {
-   "build": "Demo_v5",
-   "date": "2026-12-06",
-   "commit": "b9b28af",
-   "added": [
-    "Main menu (UMG) with keyboard, mouse and gamepad navigation",
-    "Switch, relay and DSKY sound feedback; thrust-driven engine and hull rumble; filtered cabin ambience",
-    "Cinematic lighting pass: practical lamps, anthracite main panel, film grain and vignette",
-    "Story loop: landing crisis and 1957 flashback tied to the cockpit instruments"
-   ],
-   "changed": [
-    "Xbox Series S|X device profiles with Lumen, Nanite and virtual shadow maps off"
-   ],
-   "fixed": [
-    "Caution lamps and analog gauges drawn correctly in the new cockpit"
-   ],
-   "performance": [
-    "Menu 45.3, in flight 45.2 FPS"
-   ],
-   "known": []
-  },
-  {
-   "build": "Foundation",
-   "date": "2026-12-05",
-   "commit": "e6f02f4",
-   "added": [
-    "First working cockpit (26.9 k triangles)",
-    "Lunar Module exterior modelled in Blender",
-    "Windows profile for the RX 560X: 67 % internal resolution, distance-field shadows and AO off"
-   ],
-   "changed": [],
-   "fixed": [],
-   "performance": [
-    "49.8 FPS at 1080p, ~402 MB"
-   ],
-   "known": []
-  }
- ]
+  "note": "Internal development builds are named Demo_vN. They are not public releases and carry no semantic version until a public build exists.",
+  "source": "AETHER9_CHANGELOG.md, CHANGELOG.md, DURUM.md and the Git history of FenerHotspur/aether9",
+  "entries": [
+    {
+      "build": "Demo_v18",
+      "date": "2026-12-22",
+      "commit": "be2be03",
+      "added": [
+        "Expedition: launch, Earth orbit, trans-lunar burn, course correction, lunar arrival, landing, surface work, lunar lift-off, docking and the burn for home",
+        "Career with ten flights from 1957 to 1969",
+        "Mission save at every stage, in two files with a checksum",
+        "Launch complex, crew access and recovery assets on Earth",
+        "Historical Missions archive with a timeline from 1957 to 2026. The missions in it are not playable"
+      ],
+      "changed": [
+        "The lander parks on its feet when it stands still",
+        "The launch site shows the real coastline"
+      ],
+      "fixed": [
+        "Stutter during the whole descent",
+        "Lander buried when a mission starts on the surface",
+        "Launch platform in open ocean",
+        "Trembling after touchdown",
+        "Outside camera jumps near the ground"
+      ],
+      "performance": [],
+      "known": [
+        "Self-test 112 of 113: arrival at the Moon without a correction burn fails. Corrected in the source, not in this build",
+        "The cabin is the lander cockpit for the whole trip",
+        "Never flown with a real controller or by anyone but automated tests"
+      ]
+    },
+    {
+      "build": "Demo_v17",
+      "date": "2026-12-22",
+      "commit": "be2be03",
+      "added": [
+        "Opening film, rendered live by the game",
+        "Film archive with nine short films. Their pictures are AI-generated",
+        "Helmet with a curved visor that reflects the cabin",
+        "English lettering on every panel",
+        "Lunar globe and Earth from NASA maps",
+        "Landing dust that moves as measured in the Apollo films",
+        "Camera director for outside views"
+      ],
+      "changed": [
+        "The landing area follows a Lunar Reconnaissance Orbiter terrain model"
+      ],
+      "fixed": [],
+      "performance": [
+        "Orbit 60.6 FPS, descent 55.6 FPS, low over the ground 45.3 FPS on the RX 560X, 1080p"
+      ],
+      "known": [
+        "1 % lows are worse than in Demo_v16",
+        "Earth is drawn larger than its real size in the lunar sky"
+      ]
+    },
+    {
+      "build": "Demo_v16",
+      "date": "2026-12-22",
+      "commit": "be2be03",
+      "added": [
+        "Earth Return mission: approach, service module separation, re-entry, parachutes, splashdown, flotation collar and helicopter recovery",
+        "Re-entry flight code: standard atmosphere, lifting capsule, heat flux and heat load, skip-out and g limits",
+        "Heat shield that glows with heat flux and chars with heat load; shock layer and wake effects",
+        "Reefed parachutes whose shape follows the simulated opening",
+        "Ocean, cloud layers and an atmosphere that work from 20,000 km down to the waves",
+        "20 radio lines with captions, nine new sounds",
+        "Outside camera that follows the mission, and a cabin view for the whole flight",
+        "Earth Return results in the flight records"
+      ],
+      "changed": [
+        "Mission Select has a third mission"
+      ],
+      "fixed": [],
+      "performance": [
+        "Re-entry seen from the cabin 54.0 FPS (1 % low 50.9); outside views 91 to 94 FPS on the RX 560X, 1080p",
+        "Lunar descent unchanged at 52.1 FPS"
+      ],
+      "known": [
+        "Helicopter and recovery ship are placeholder models",
+        "The cabin is the lander cockpit, not a command module interior",
+        "Rescue swimmers and the crew hoist are missing",
+        "Never flown with a real controller or by anyone but automated tests"
+      ]
+    },
+    {
+      "build": "Demo_v12 – v14",
+      "date": "2026-12-22",
+      "commit": "e0a5e12",
+      "added": [
+        "Cinematic main menu: Play Game, Options, Mission Select, Flight Records, Exit Program — keyboard, mouse and controller; 16:9 and 21:9",
+        "Flight records kept between sessions",
+        "Final Approach mission, starting at 900 m",
+        "Video settings: three quality levels, resolution, window mode, frame limit",
+        "Radio captions (off by default), invert pitch, look speed",
+        "Breathing that follows stress"
+      ],
+      "changed": [
+        "The cockpit is no longer drawn behind the menu; the menu is capped at 60 FPS"
+      ],
+      "fixed": [
+        "The menu ignored keyboard and controller when the window was not active at launch",
+        "Graphics quality always read \"Custom\" and stepping it cut the resolution to 50 %",
+        "Changing the resolution did nothing in borderless mode",
+        "The ground was dark after leaving orbit, depending on how long the orbit lasted",
+        "Engine warning text was visible to the player"
+      ],
+      "performance": [
+        "Menu GPU time 17.5 ms → 0.9 ms",
+        "Orbit 56.0 FPS, descent 52.0 FPS on the RX 560X (1 % lows 52.3 / 48.6)"
+      ],
+      "known": [
+        "Never tested with a real Xbox controller",
+        "Some breaker labels are in Turkish"
+      ]
+    },
+    {
+      "build": "Demo_v10 – v11",
+      "date": "2026-12-22",
+      "commit": "d7d0f21",
+      "added": [
+        "Landing verdict — soft, hard or failed — from contact speed, drift and tilt",
+        "Fuel exhaustion, tip-over and retry",
+        "Mission guide: message unit under the window, 19 radio lines, highlighted control",
+        "Instrument backlight dial; settings for flight model and guide, saved between sessions"
+      ],
+      "changed": [],
+      "fixed": [
+        "White, washed-out cockpit in v7–v10: a single sun-shadow cascade let sunlight through the hull",
+        "Horizon sphere far darker than the terrain",
+        "A bus trip survived a retry and left the engine dead"
+      ],
+      "performance": [
+        "Self-test 54 of 54 in the editor and in the packaged game"
+      ],
+      "known": []
+    },
+    {
+      "build": "Easy mode",
+      "date": "2026-12-15",
+      "commit": "28de7b8",
+      "added": [
+        "Easy mode, on by default: the craft holds itself level when the stick is released, and lunar gravity is halved"
+      ],
+      "changed": [
+        "Development refocused on one goal: a good-feeling, playable Moon landing"
+      ],
+      "fixed": [],
+      "performance": [],
+      "known": []
+    },
+    {
+      "build": "Demo_v8",
+      "date": "2026-12-07",
+      "commit": "b6d2974",
+      "added": [
+        "Xbox controller mapped to the physical cockpit: hand controller, throttle lever, Master Alarm, DSKY reset and proceed, verb/noun macro"
+      ],
+      "changed": [],
+      "fixed": [
+        "Lunar surface texture no longer swims or flickers on close approach"
+      ],
+      "performance": [
+        "Menu 51.7, orbit 54.4, descent 51.6 FPS, ~323 MB"
+      ],
+      "known": [
+        "Cockpit too bright in packaged builds (fixed in v11)"
+      ]
+    },
+    {
+      "build": "Demo_v7",
+      "date": "2026-12-07",
+      "commit": "618fd15",
+      "added": [
+        "Apollo-era cockpit materials: warm grey matte paint, brushed aluminium, handling wear — 42 material slots on 13 actors"
+      ],
+      "changed": [
+        "Internal resolution 67 % → 60 % (Demo_v6)"
+      ],
+      "fixed": [],
+      "performance": [
+        "Menu 51.1, orbit 54.2, descent 51.3 FPS, ~321 MB"
+      ],
+      "known": []
+    },
+    {
+      "build": "Lunar orbit start",
+      "date": "2026-12-07",
+      "commit": "4f76bc9",
+      "added": [
+        "New Game starts in lunar orbit at 15 km; braking brings the Moon up in the window and hands over seamlessly to the surface",
+        "Guidance computer nouns 60, 63 and a new 67 for the landing area"
+      ],
+      "changed": [],
+      "fixed": [],
+      "performance": [],
+      "known": []
+    },
+    {
+      "build": "Demo_v5",
+      "date": "2026-12-06",
+      "commit": "b9b28af",
+      "added": [
+        "Main menu (UMG) with keyboard, mouse and gamepad navigation",
+        "Switch, relay and DSKY sound feedback; thrust-driven engine and hull rumble; filtered cabin ambience",
+        "Cinematic lighting pass: practical lamps, anthracite main panel, film grain and vignette",
+        "Story loop: landing crisis and 1957 flashback tied to the cockpit instruments"
+      ],
+      "changed": [
+        "Xbox Series S|X device profiles with Lumen, Nanite and virtual shadow maps off"
+      ],
+      "fixed": [
+        "Caution lamps and analog gauges drawn correctly in the new cockpit"
+      ],
+      "performance": [
+        "Menu 45.3, in flight 45.2 FPS"
+      ],
+      "known": []
+    },
+    {
+      "build": "Foundation",
+      "date": "2026-12-05",
+      "commit": "e6f02f4",
+      "added": [
+        "First working cockpit (26.9 k triangles)",
+        "Lunar Module exterior modelled in Blender",
+        "Windows profile for the RX 560X: 67 % internal resolution, distance-field shadows and AO off"
+      ],
+      "changed": [],
+      "fixed": [],
+      "performance": [
+        "49.8 FPS at 1080p, ~402 MB"
+      ],
+      "known": []
+    }
+  ]
 }

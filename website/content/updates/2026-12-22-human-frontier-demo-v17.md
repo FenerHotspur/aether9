@@ -5,7 +5,7 @@ milestone: Demo_v17
 category: MISSIONS
 summary: The game now begins with a 99-second film about twelve years in space, from the first signal in 1957 to the Moon in 1969. Nine short films join the archive.
 media: opening-satellite, opening-moon
-commit: 0000000
+commit: be2be03
 order: 4
 ---
 Before the menu, before the first switch, a voice looks back at twelve years. **The Human Frontier** has five acts: the first satellite, the race, the price, the unknown and the Moon. It plays once. After that it waits in the menu as Watch Intro.
