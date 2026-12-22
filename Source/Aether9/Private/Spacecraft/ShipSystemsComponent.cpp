@@ -103,6 +103,12 @@ void UShipSystemsComponent::TripBus(int32 BusIndex, bool bPermanent)
 	UE_LOG(LogTemp, Log, TEXT("Aether9: Bara %s sigortası attı%s"), BusIndex == 0 ? TEXT("A") : TEXT("B"), bPermanent ? TEXT(" (kalıcı)") : TEXT(""));
 	RefreshDerivedState();
 }
+void UShipSystemsComponent::ResetBusTrips()
+{
+	bBusATripped = bBusAPermanent = false;
+	bBusBTripped = bBusBPermanent = false;
+	RefreshDerivedState();
+}
 void UShipSystemsComponent::SetO2Recirc(bool bOn)     { bO2RecircSwitch = bOn;  RefreshDerivedState(); }
 void UShipSystemsComponent::SetEngineArmed(bool bOn)  { bEngineArmSwitch = bOn; RefreshDerivedState(); }
 void UShipSystemsComponent::SetRadarEnabled(bool bOn) { bRadarSwitch = bOn;     RefreshDerivedState(); }

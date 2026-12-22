@@ -132,8 +132,8 @@ void UA9MainMenuWidget::BuildTree()
 	// ---- Ayarlar paneli ----
 	UVerticalBox* SetBody = nullptr;
 	SettingsPanel = MakePanel(TEXT("SETTINGS"), SetBody);
-	AddAt(SettingsPanel, FVector2D(760.f, 440.f), FVector2D(620.f, 380.f));
-	for (int32 i = 0; i < 4; ++i)
+	AddAt(SettingsPanel, FVector2D(760.f, 380.f), FVector2D(620.f, 492.f));
+	for (int32 i = 0; i < 6; ++i)
 	{
 		SettingsRows.Add(MakeRow(SetBody, TEXT(""), 548.f, 46.f, 10.f));
 	}
@@ -182,6 +182,7 @@ void UA9MainMenuWidget::BuildTree()
 		"SHIFT  /  CTRL  -  throttle          MOUSE  -  look\n"
 		"SPACE (hold)  -  panel          TAB  -  lock panel\n"
 		"LEFT CLICK  -  press          Z  -  zoom          F  -  DSKY\n"
+		"R  -  silence alarm / DSKY RSET          ENTER  -  DSKY PRO\n"
 		"V  /  B  -  hull camera  /  cockpit          C  -  recentre")));
 	Ctl->SetFont(Font(12, TEXT("Regular"), 100));
 	Ctl->SetColorAndOpacity(FSlateColor(ColText));
@@ -191,7 +192,7 @@ void UA9MainMenuWidget::BuildTree()
 
 	// ---- Sol alt sürüm ----
 	UTextBlock* Ver = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("Surum"));
-	Ver->SetText(FText::FromString(TEXT("/  AETHER9   v1.0.0")));
+	Ver->SetText(FText::FromString(TEXT("/  AETHER9   DEMO 11")));
 	Ver->SetFont(Font(10, TEXT("Regular"), 180));
 	Ver->SetColorAndOpacity(FSlateColor(ColDim));
 	UCanvasPanelSlot* VS = Root->AddChildToCanvas(Ver);
@@ -377,7 +378,7 @@ void UA9MainMenuWidget::Refresh()
 
 void UA9MainMenuWidget::RefreshSettingsLabels()
 {
-	if (SettingsRows.Num() < 4)
+	if (SettingsRows.Num() < 6)
 	{
 		return;
 	}
@@ -389,7 +390,9 @@ void UA9MainMenuWidget::RefreshSettingsLabels()
 	SettingsRows[0].Label->SetText(Line(TEXT("GRAPHICS"), O ? O->GetQualityLabel() : TEXT("-")));
 	SettingsRows[1].Label->SetText(Line(TEXT("FRAME LIMIT"), O ? O->GetFrameLimitLabel() : TEXT("-")));
 	SettingsRows[2].Label->SetText(Line(TEXT("MASTER VOLUME"), O ? O->GetVolumeLabel() : TEXT("-")));
-	SettingsRows[3].Label->SetText(FText::FromString(TEXT("BACK")));
+	SettingsRows[3].Label->SetText(Line(TEXT("FLIGHT MODEL"), O ? O->GetAssistLabel() : TEXT("-")));
+	SettingsRows[4].Label->SetText(Line(TEXT("MISSION GUIDE"), O ? O->GetGuideLabel() : TEXT("-")));
+	SettingsRows[5].Label->SetText(FText::FromString(TEXT("BACK")));
 }
 
 void UA9MainMenuWidget::OpenPanel(EA9MenuPanel NewPanel)
@@ -460,7 +463,7 @@ void UA9MainMenuWidget::ActivateSelected()
 	}
 	if (Panel == EA9MenuPanel::Settings)
 	{
-		if (SettingsIndex == 3) { Back(); return; }
+		if (SettingsIndex == 5) { Back(); return; }
 		AdjustSetting(+1);
 		return;
 	}
@@ -476,6 +479,8 @@ void UA9MainMenuWidget::AdjustSetting(int32 Direction)
 	case 0: O->CycleQuality(Direction); break;
 	case 1: O->CycleFrameLimit(Direction); break;
 	case 2: O->CycleVolume(Direction); break;
+	case 3: O->ToggleAssist(); break;
+	case 4: O->ToggleGuide(); break;
 	default: return;
 	}
 	O->NotifyUISound(true);

@@ -101,6 +101,7 @@ void UA9MenuSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	}
 	SndMove = LoadObject<USoundBase>(nullptr, TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik.SW_A9_SalterKlik"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 	SndConfirm = LoadObject<USoundBase>(nullptr, TEXT("/Game/_Project/Audio/A9/SW_A9_DSKYTus.SW_A9_DSKYTus"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	LoadGameplaySettings();
 	bPendingShow = ShouldShowForWorld(InWorld);
 	PendingTime = 0.f;
 }
@@ -318,6 +319,8 @@ void UA9MenuSubsystem::CycleQuality(int32 Direction)
 	const int32 Cur = GS->GetOverallScalabilityLevel() < 0 ? 1 : FMath::Min(GS->GetOverallScalabilityLevel(), 2);
 	const int32 Next = (Cur + (Direction >= 0 ? 1 : -1) + 3) % 3;
 	GS->SetOverallScalabilityLevel(Next);
+	// Gölge hiçbir düzeyde kapanmaz: kapanırsa güneş gövdeden sızar ve kokpit bembeyaz olur.
+	GS->SetShadowQuality(1);
 	GS->ApplyNonResolutionSettings();
 	if (!GIsEditor) { GS->SaveSettings(); }
 }
@@ -367,6 +370,63 @@ void UA9MenuSubsystem::CycleVolume(int32 Direction)
 			Device->SetTransientPrimaryVolume(VolumeStep / 10.f);
 		}
 	}
+	SaveGameplaySettings();
+}
+
+namespace
+{
+	const TCHAR* A9SettingsSection = TEXT("Aether9.Settings");
+
+	int32 ReadCVar(const TCHAR* Name, int32 Fallback)
+	{
+		const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(Name);
+		return V ? V->GetInt() : Fallback;
+	}
+
+	void ToggleCVar(const TCHAR* Name)
+	{
+		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(Name))
+		{
+			V->Set(V->GetInt() != 0 ? 0 : 1, ECVF_SetByConsole);
+		}
+	}
+}
+
+FString UA9MenuSubsystem::GetAssistLabel() const { return ReadCVar(TEXT("a9.Kolay"), 1) != 0 ? TEXT("ASSISTED") : TEXT("FULL SIMULATION"); }
+FString UA9MenuSubsystem::GetGuideLabel() const { return ReadCVar(TEXT("a9.Rehber"), 1) != 0 ? TEXT("ON") : TEXT("OFF"); }
+void UA9MenuSubsystem::ToggleAssist() { ToggleCVar(TEXT("a9.Kolay")); SaveGameplaySettings(); }
+void UA9MenuSubsystem::ToggleGuide() { ToggleCVar(TEXT("a9.Rehber")); SaveGameplaySettings(); }
+
+void UA9MenuSubsystem::LoadGameplaySettings()
+{
+	if (GIsEditor || !GConfig) { return; }
+	int32 Value = 0;
+	if (GConfig->GetInt(A9SettingsSection, TEXT("Assist"), Value, GGameUserSettingsIni))
+	{
+		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Kolay"))) { V->Set(Value != 0 ? 1 : 0, ECVF_SetByGameSetting); }
+	}
+	if (GConfig->GetInt(A9SettingsSection, TEXT("Guide"), Value, GGameUserSettingsIni))
+	{
+		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Rehber"))) { V->Set(Value != 0 ? 1 : 0, ECVF_SetByGameSetting); }
+	}
+	if (GConfig->GetInt(A9SettingsSection, TEXT("Volume"), Value, GGameUserSettingsIni))
+	{
+		VolumeStep = FMath::Clamp(Value, 0, 10);
+		if (UWorld* World = GetWorld())
+		{
+			FAudioDeviceHandle Device = World->GetAudioDevice();
+			if (Device) { Device->SetTransientPrimaryVolume(VolumeStep / 10.f); }
+		}
+	}
+}
+
+void UA9MenuSubsystem::SaveGameplaySettings() const
+{
+	if (GIsEditor || !GConfig) { return; }
+	GConfig->SetInt(A9SettingsSection, TEXT("Assist"), ReadCVar(TEXT("a9.Kolay"), 1), GGameUserSettingsIni);
+	GConfig->SetInt(A9SettingsSection, TEXT("Guide"), ReadCVar(TEXT("a9.Rehber"), 1), GGameUserSettingsIni);
+	GConfig->SetInt(A9SettingsSection, TEXT("Volume"), VolumeStep, GGameUserSettingsIni);
+	GConfig->Flush(false, GGameUserSettingsIni);
 }
 
 // ---------------------------------------------------------------------------

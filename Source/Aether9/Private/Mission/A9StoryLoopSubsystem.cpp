@@ -6,6 +6,7 @@
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
+#include "Core/Aether9CVars.h"
 #include "Components/PrimitiveComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/PostProcessVolume.h"
@@ -35,6 +36,7 @@
 #include "Spacecraft/SpacecraftActor.h"
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
+#include "Spacecraft/SpacecraftWarnings.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Story, Log, All);
 
@@ -43,6 +45,13 @@ namespace
 	TAutoConsoleVariable<int32> CVarStoryAuto(
 		TEXT("a9.Hikaye.Otomatik"), 1,
 		TEXT("Hikâye döngüsü oyun başında kendiliğinden başlasın mı (1) / kapalı (0)."),
+		ECVF_Default);
+
+	// Ufuk küresi (arazinin ötesindeki zemin) alçak güneşte araziden çok daha koyu kalıyordu ("geçişten sonra karanlık yüzey").
+	// Küre zemine dönüşürken güneş kazancı ve taban ışığı araziye eşitlenir. Yörüngedeki Ay görünümü değişmez.
+	TAutoConsoleVariable<FString> CVarHorizonLook(
+		TEXT("a9.AyZemin"), TEXT("0.5 0.014"),
+		TEXT("Ufuk kuresinin zemin hali: <gunes kazanci> <taban isigi>. Eski gorunum: 1 0.0004"),
 		ECVF_Default);
 
 	TAutoConsoleVariable<int32> CVarOrbitStart(
@@ -244,6 +253,7 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 	switch (NewPhase)
 	{
 	case EA9StoryPhase::Boot:
+		ResetVerdict();
 		bFlashbackDone = false;
 		++LoopCount;
 		Fade(1.f, 1.f, 0.05f, true);   // siyahta başla
@@ -323,12 +333,13 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 
 	case EA9StoryPhase::Outcome:
 	{
-		const float VS = FMath::Abs(LastTouchdownVS);
-		if (VS <= 3.f)      { PlayOneShot(SndSuccess, 0.8f); }
-		else if (VS <= 5.f) { PlayOneShot(SndCaution, 0.8f); }
-		else                { PlayOneShot(SndCrash, 1.f); Fade(0.f, 1.f, 0.6f, true); }
-		UE_LOG(LogA9Story, Display, TEXT("[A9] Sonuç: temas %.2f m/s -> %s"), VS,
-			VS <= 3.f ? TEXT("YUMUŞAK İNİŞ") : (VS <= 5.f ? TEXT("SERT İNİŞ") : TEXT("KAYIP (kaza)")));
+		if (Verdict == EA9LandingVerdict::Soft)      { PlayOneShot(SndSuccess, 0.8f); }
+		else if (Verdict == EA9LandingVerdict::Hard) { PlayOneShot(SndCaution, 0.8f); }
+		else                                        { ApplyFailureEffects(); }
+		UE_LOG(LogA9Story, Display, TEXT("[A9] Sonuç: düşey %.2f, yatay %.2f m/s, eğim %.1f, yakıt %%%.0f -> %s (sebep %d)"),
+			LastTouchdownVS, LastTouchdownHS, LastTouchdownTilt, LastTouchdownFuel * 100.f,
+			Verdict == EA9LandingVerdict::Soft ? TEXT("YUMUŞAK İNİŞ") : (Verdict == EA9LandingVerdict::Hard ? TEXT("SERT İNİŞ") : TEXT("BAŞARISIZ")),
+			static_cast<int32>(VerdictReason));
 		break;
 	}
 
@@ -390,11 +401,14 @@ void UA9StoryLoopSubsystem::StartDescent()
 		Root->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
 	}
 	C->ResetLandingState();
+	ApplyEasyDifficulty();
 	C->GetFailureDirector()->ClearAllFailures();
+	C->GetSystemsComponent()->ResetBusTrips();   // önceki denemede atan sigorta yeni turu kilitlemesin
 	// Döngü bağlantısı: önceki turun kilitli MASTER ALARM'ı, gaz kolu ve yakıt tüketimi yeni tura taşınmaz
 	// (aksi halde 2. tur alarm lambası/sesi yanık ve eksik yakıtla başlar).
 	if (UCautionWarningComponent* CW = C->GetCautionWarningComponent())
 	{
+		CW->SetWarning(Aether9Warnings::EngineThrust, false);
 		CW->AcknowledgeMasterAlarm();
 	}
 	C->SetThrottleLever(0.f);
@@ -423,7 +437,6 @@ void UA9StoryLoopSubsystem::HandleTouchdown(float VerticalSpeed, float Horizonta
 	{
 		return;
 	}
-	LastTouchdownVS = VerticalSpeed;
 	PlayOneShot(SndContact, 1.f);
 	if (bEnabled && Phase != EA9StoryPhase::Outcome && Phase != EA9StoryPhase::Restarting && Phase != EA9StoryPhase::Off)
 	{
@@ -431,7 +444,131 @@ void UA9StoryLoopSubsystem::HandleTouchdown(float VerticalSpeed, float Horizonta
 		{
 			EndFlashback();
 		}
+		RecordTouchdown(VerticalSpeed, HorizontalSpeed);
+		Verdict = JudgeLanding(LastTouchdownVS, LastTouchdownHS, LastTouchdownTilt, VerdictReason);
+		if (bFuelOut && Verdict == EA9LandingVerdict::Failed)
+		{
+			VerdictReason = EA9LandingReason::FuelOut;
+		}
 		SetPhase(EA9StoryPhase::Outcome);
+	}
+}
+
+// ---------------------------------------------------------------------------
+// İniş sonucu
+// ---------------------------------------------------------------------------
+
+EA9LandingVerdict UA9StoryLoopSubsystem::JudgeLanding(float VerticalSpeed, float HorizontalSpeed, float TiltDeg, EA9LandingReason& OutReason)
+{
+	// Sınırlar: yumuşak 3 / 1.5 m/s / 12 derece; iniş takımının dayanabildiği en fazla 5 / 3.5 m/s / 25 derece.
+	const float V = FMath::Abs(VerticalSpeed);
+	const float H = FMath::Abs(HorizontalSpeed);
+	const float A = FMath::Abs(TiltDeg);
+	OutReason = EA9LandingReason::None;
+	if (V > 5.f)  { OutReason = EA9LandingReason::SinkRate; return EA9LandingVerdict::Failed; }
+	if (H > 3.5f) { OutReason = EA9LandingReason::Drift;    return EA9LandingVerdict::Failed; }
+	if (A > 25.f) { OutReason = EA9LandingReason::Tilt;     return EA9LandingVerdict::Failed; }
+	if (V > 3.f)  { OutReason = EA9LandingReason::SinkRate; return EA9LandingVerdict::Hard; }
+	if (H > 1.5f) { OutReason = EA9LandingReason::Drift;    return EA9LandingVerdict::Hard; }
+	if (A > 12.f) { OutReason = EA9LandingReason::Tilt;     return EA9LandingVerdict::Hard; }
+	return EA9LandingVerdict::Soft;
+}
+
+void UA9StoryLoopSubsystem::ApplyEasyDifficulty()
+{
+	// Kolay mod: rastgele arıza ve seyir hatası yok (Training). Normal modda projenin zorluk ayarı aynen kullanılır.
+	UFailureDirectorComponent* FD = Craft.IsValid() ? Craft->GetFailureDirector() : nullptr;
+	if (!FD)
+	{
+		return;
+	}
+	if (Aether9CVars::IsEasyMode() && !bEasyDifficultyApplied && FD->GetDifficulty() == EA9Difficulty::Standard)
+	{
+		FD->SetDifficulty(EA9Difficulty::Training);
+		bEasyDifficultyApplied = true;
+	}
+	else if (!Aether9CVars::IsEasyMode() && bEasyDifficultyApplied)
+	{
+		FD->SetDifficulty(EA9Difficulty::Standard);
+		bEasyDifficultyApplied = false;
+	}
+}
+
+void UA9StoryLoopSubsystem::ResetVerdict()
+{
+	Verdict = EA9LandingVerdict::None;
+	VerdictReason = EA9LandingReason::None;
+	bFuelOut = false;
+	FuelOutTime = 0.f;
+}
+
+void UA9StoryLoopSubsystem::RecordTouchdown(float VerticalSpeed, float HorizontalSpeed)
+{
+	LastTouchdownVS = VerticalSpeed;
+	LastTouchdownHS = HorizontalSpeed;
+	if (const ASpacecraftActor* C = Craft.Get())
+	{
+		LastTouchdownTilt = C->GetTelemetryComponent()->GetTelemetry().TiltDeg;
+		LastTouchdownFuel = C->GetSystemsComponent()->GetState().MainFuelFraction;
+	}
+}
+
+void UA9StoryLoopSubsystem::ApplyFailureEffects()
+{
+	// Kısa kararma darbesi, sonra karanlık kabinde MASTER ALARM: sonuç mesaj ünitesinden okunabilsin diye görüntü geri gelir.
+	PlayOneShot(SndCrash, 1.f);
+	Fade(1.f, 0.f, 2.2f, false);
+	if (ASpacecraftActor* C = Craft.Get())
+	{
+		if (UCautionWarningComponent* CW = C->GetCautionWarningComponent())
+		{
+			CW->SetWarning(Aether9Warnings::EngineThrust, true);
+		}
+		if (USpacecraftAudioComponent* Au = C->GetAudio())
+		{
+			Au->AddStressImpulse(1.f);
+		}
+	}
+}
+
+bool UA9StoryLoopSubsystem::TickFuelExhaustion(float RealDt)
+{
+	ASpacecraftActor* C = Craft.Get();
+	if (!C || bOrbitActive || C->HasLanded() || C->GetSystemsComponent()->GetState().TotalMassKg <= 0.f)
+	{
+		return false;
+	}
+	if (C->GetSystemsComponent()->GetState().MainFuelKg > 0.01f)
+	{
+		bFuelOut = false;
+		FuelOutTime = 0.f;
+		return false;
+	}
+	if (!bFuelOut)
+	{
+		bFuelOut = true;
+		PlayOneShot(SndCaution, 1.f);
+		UE_LOG(LogA9Story, Display, TEXT("[A9] Ana yakıt bitti: %.0f m"), C->GetTelemetryComponent()->GetTelemetry().TrueAltitude);
+	}
+	FuelOutTime += RealDt;
+	const FSpacecraftTelemetry& T = C->GetTelemetryComponent()->GetTelemetry();
+	// Alçaktaysa temas belirler (yumuşak düşerse hâlâ iniştir); yüksekteyse uzun düşüş beklenmez.
+	if (FuelOutTime >= FuelOutVerdictDelay && T.TrueAltitude > 30.f)
+	{
+		RecordTouchdown(T.VerticalSpeed, T.HorizontalSpeed);
+		Verdict = EA9LandingVerdict::Failed;
+		VerdictReason = EA9LandingReason::FuelOut;
+		SetPhase(EA9StoryPhase::Outcome);
+		return true;
+	}
+	return false;
+}
+
+void UA9StoryLoopSubsystem::RequestRetry()
+{
+	if (Phase == EA9StoryPhase::Outcome && PhaseTime > 2.5f)
+	{
+		SetPhase(EA9StoryPhase::Restarting);
 	}
 }
 
@@ -639,6 +776,17 @@ void UA9StoryLoopSubsystem::Tick(float DeltaTime)
 	ASpacecraftActor* C = ResolveCraft();
 	TickAudio(RealDt);
 	UpdateOrbitDebug();
+	if (MoonActor && !bOrbitActive && C)
+	{
+		// a9.AyZemin canlı değişirse ufuk küresine uygula.
+		static FString LastHorizonLook;
+		const FString Look = CVarHorizonLook.GetValueOnGameThread();
+		if (Look != LastHorizonLook)
+		{
+			LastHorizonLook = Look;
+			UpdateMoon(0.f, 1.f);
+		}
+	}
 	if (!bEnabled || !C)
 	{
 		return;
@@ -646,6 +794,10 @@ void UA9StoryLoopSubsystem::Tick(float DeltaTime)
 	TickLandingZone(RealDt);
 
 	const FSpacecraftTelemetry& T = C->GetTelemetryComponent()->GetTelemetry();
+	if ((Phase == EA9StoryPhase::Descent || Phase == EA9StoryPhase::Recovery) && TickFuelExhaustion(RealDt))
+	{
+		return;
+	}
 	switch (Phase)
 	{
 	case EA9StoryPhase::Boot:
@@ -722,6 +874,15 @@ void UA9StoryLoopSubsystem::Tick(float DeltaTime)
 		break;   // oyuncu RSET + P64/P66 ile iner; temas HandleTouchdown'da
 
 	case EA9StoryPhase::Outcome:
+		// Eğimli zemine inip sonradan devrilme: iniş başarısızlığa döner.
+		if (Verdict != EA9LandingVerdict::Failed && C->HasLanded() && T.TiltDeg > TipOverVerdictTiltDeg)
+		{
+			Verdict = EA9LandingVerdict::Failed;
+			VerdictReason = EA9LandingReason::TipOver;
+			LastTouchdownTilt = T.TiltDeg;
+			ApplyFailureEffects();
+			UE_LOG(LogA9Story, Display, TEXT("[A9] Sonuç değişti: araç devrildi (%.0f derece)"), T.TiltDeg);
+		}
 		if (PhaseTime > OutcomeHoldSeconds)
 		{
 			SetPhase(EA9StoryPhase::Restarting);
@@ -779,9 +940,12 @@ void UA9StoryLoopSubsystem::StartOrbit()
 		Root->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
 	}
 	C->ResetLandingState();
+	ApplyEasyDifficulty();
 	C->GetFailureDirector()->ClearAllFailures();
+	C->GetSystemsComponent()->ResetBusTrips();   // önceki denemede atan sigorta yeni turu kilitlemesin
 	if (UCautionWarningComponent* CW = C->GetCautionWarningComponent())
 	{
+		CW->SetWarning(Aether9Warnings::EngineThrust, false);
 		CW->AcknowledgeMasterAlarm();
 	}
 	C->SetThrottleLever(0.f);
@@ -923,6 +1087,11 @@ void UA9StoryLoopSubsystem::FinishHandoff()
 		if (LoopStartMainFuelKg >= 0.f && C->GetSystemsComponent())
 		{
 			C->GetSystemsComponent()->SetResourceLevels(LoopStartMainFuelKg, -1.f, -1.f, -1.f);
+		}
+		// Fren tam gazda biter: kol olduğu gibi kalırsa araç alçalmak yerine yükselir. Kolay modda gaz askı değerine çekilir.
+		if (Aether9CVars::IsEasyMode())
+		{
+			C->SetThrottleLever(0.06f);
 		}
 		C->GetGuidanceComputer()->SetProgram(0);
 		C->GetGuidanceComputer()->SetProgram(63);
@@ -1209,8 +1378,17 @@ void UA9StoryLoopSubsystem::UpdateMoon(float GameDt, float E)
 	{
 		const FVector Sun = FMath::Lerp(MoonToSun, MoonToSunReal, static_cast<double>(S)).GetSafeNormal();
 		MoonMID->SetVectorParameterValue(TEXT("SunDir"), FLinearColor(static_cast<float>(Sun.X), static_cast<float>(Sun.Y), static_cast<float>(Sun.Z), 0.f));
-		MoonMID->SetScalarParameterValue(TEXT("Brightness"), MoonBrightness * MoonSunLux / UE_PI);
-		MoonMID->SetScalarParameterValue(TEXT("Ambient"), MoonAmbient * MoonSunLux / UE_PI);
+		float HorizonGain = 1.f;
+		float HorizonAmbient = MoonAmbient;
+		{
+			TArray<FString> Parts;
+			CVarHorizonLook.GetValueOnGameThread().ParseIntoArrayWS(Parts);
+			if (Parts.Num() > 0) { HorizonGain = FMath::Clamp(FCString::Atof(*Parts[0]), 0.1f, 20.f); }
+			if (Parts.Num() > 1) { HorizonAmbient = FMath::Clamp(FCString::Atof(*Parts[1]), 0.f, 1.f); }
+		}
+		const float Zemin = S * S;
+		MoonMID->SetScalarParameterValue(TEXT("Brightness"), MoonBrightness * FMath::Lerp(1.f, HorizonGain, Zemin) * MoonSunLux / UE_PI);
+		MoonMID->SetScalarParameterValue(TEXT("Ambient"), FMath::Lerp(MoonAmbient, HorizonAmbient, Zemin) * MoonSunLux / UE_PI);
 		// ayrıntı dokusu: küre büyüdükçe döşeme sıklaşır (yakın zeminde krater ölçeği makul kalsın)
 		// AYFIX: döşeme artık her kare kaymaz. Hedef sıklık aynı (5 -> 400) ama doku iki SABİT oktavdan örneklenir
 		// (A = 5 * 2^k, B = 2A) ve yalnız karışım oranı değişir: desen yüzeye çakılı kalır (TSR bulanıklığı / kayma yok).

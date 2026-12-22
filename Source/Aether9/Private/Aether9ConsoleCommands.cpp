@@ -26,7 +26,9 @@
 #include "Framework/Application/SlateApplication.h"
 #include "Widgets/SWindow.h"
 #include "Components/PrimitiveComponent.h"
+#include "GameFramework/PlayerController.h"
 #include "Mission/A9StoryLoopSubsystem.h"
+#include "Player/AstronautPawn.h"
 #include "Spacecraft/CautionWarningComponent.h"
 #include "Spacecraft/FailureDirectorComponent.h"
 #include "Spacecraft/GuidanceComputerComponent.h"
@@ -269,6 +271,76 @@ namespace
 			}
 			GBench->Handle = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateStatic(&BenchTick));
 			Say(FString::Printf(TEXT("a9.Bench: 6 sn ısınma + %.0f sn ölçüm"), GBench->Duration));
+		}));
+
+	// ---- a9.Sira: zamanlı komut listesi (paketli EXE'nin elle dokunmadan denenmesi için) ----
+	// Dosya satırı: "<saniye> <konsol komutu>"  (saniye komutun verildiği andan sayılır; # yorum)
+	struct FA9Script
+	{
+		TArray<TPair<float, FString>> Steps;
+		float T = 0.f;
+		int32 Next = 0;
+	};
+	TSharedPtr<FA9Script> GScript;
+
+	bool ScriptTick(float)
+	{
+		if (!GScript.IsValid()) { return false; }
+		FA9Script& S = *GScript;
+		S.T += FApp::GetDeltaTime();
+		while (S.Next < S.Steps.Num() && S.T >= S.Steps[S.Next].Key)
+		{
+			const FString Command = S.Steps[S.Next++].Value;
+			UE_LOG(LogTemp, Display, TEXT("[A9] Sira %.1f sn: %s"), S.T, *Command);
+			UWorld* World = GEngine && GEngine->GameViewport ? GEngine->GameViewport->GetWorld() : nullptr;
+			// HighResShot gibi görüntü komutları oyuncu denetleyicisi üzerinden gider.
+			APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+			if (PC) { PC->ConsoleCommand(Command); }
+			else if (GEngine) { GEngine->Exec(World, *Command); }
+		}
+		if (S.Next >= S.Steps.Num())
+		{
+			GScript.Reset();
+			return false;
+		}
+		return true;
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs CmdSira(
+		TEXT("a9.Sira"),
+		TEXT("Zamanlı komut listesi: a9.Sira <Saved altındaki dosya>  (satır: saniye komut)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+		{
+			TArray<FString> FileLines;
+			const FString Path = FPaths::Combine(FPaths::ProjectSavedDir(), FPaths::GetCleanFilename(Args.Num() ? Args[0] : FString(TEXT("a9_sira.txt"))));
+			if (!FFileHelper::LoadFileToStringArray(FileLines, *Path))
+			{
+				UE_LOG(LogTemp, Warning, TEXT("[A9] Sira dosyası yok: %s"), *Path);
+				return;
+			}
+			GScript = MakeShared<FA9Script>();
+			for (const FString& L : FileLines)
+			{
+				FString When, What;
+				const FString Clean = L.TrimStartAndEnd();
+				if (Clean.IsEmpty() || Clean.StartsWith(TEXT("#")) || !Clean.Split(TEXT(" "), &When, &What)) { continue; }
+				GScript->Steps.Emplace(FCString::Atof(*When), What);
+			}
+			UE_LOG(LogTemp, Display, TEXT("[A9] Sira başladı: %d adım"), GScript->Steps.Num());
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateStatic(&ScriptTick));
+		}));
+
+	// a9.Bakis <yaw> <pitch>: pilotun başını sabit bir açıya çevirir (tekrarlanabilir ekran görüntüsü pozları).
+	FAutoConsoleCommandWithWorldAndArgs CmdBakis(
+		TEXT("a9.Bakis"),
+		TEXT("Pilotun başını çevirir: a9.Bakis <yaw> <pitch>"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+			if (AAstronautPawn* Pilot = PC ? Cast<AAstronautPawn>(PC->GetPawn()) : nullptr; Pilot && Args.Num() >= 2)
+			{
+				Pilot->SnapHeadTo(FCString::Atof(*Args[0]), FCString::Atof(*Args[1]));
+			}
 		}));
 
 	// Paketli oyun bazen başka bir pencerenin arkasında açılıyor (kısayoldan başlatınca görünmüyor).

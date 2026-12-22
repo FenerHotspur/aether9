@@ -2,9 +2,9 @@ AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development
 ==============================================================================
 
 BASLATMA
-  Aether9_Yeni_Kokpit_Demo.bat ile baslat (A9_Demo_Kokpit haritasi). Once ANA MENU acilir:
+  Aether9.exe dosyasina cift tikla (A9_Demo_Kokpit haritasi). Once ANA MENU acilir:
   NEW GAME hikayeyi baslatir. Menusuz dogrudan baslatmak icin:  Aether9.exe /Game/_Project/Maps/A9_Demo_Kokpit -A9Menu=0
-  (Aether9.exe tek basina eski L_Test haritasini acar.) Hikaye dongusu kendiliginden baslar (karartmadan acilis, 900 m'den P63 alcalma).
+  Hikaye dongusu kendiliginden baslar (karartmadan acilis, 900 m'den P63 alcalma).
   Dongu: 1 Uyanis -> 2 Gerilim / 1202 kirilmasi (~380 m) -> 3 Geri donus (1957 Zarya-1, ~9 sn)
          -> RSET ile alarmi sustur, P64/P66 ile in -> 4 Sonuc (yumusak / sert / kayip) -> otomatik yeniden baslar.
   Dongu komutlari (~ konsolu):  a9.Hikaye 0 (kapat) | 1 (ac, bastan) | yeniden | geridonus | durum
@@ -52,8 +52,8 @@ UCUS MODU   (kumanda girdisi kokpitteki FIZIKSEL kontrolu oynatir: el kumandasi 
   Gaz kolu azalt                 LT                     Sol Ctrl
   (P66'da RT/LT ve Shift/Ctrl gazi degil HEDEF ALCALMA HIZINI 0.1 m/s adimla degistirir)
   MASTER ALARM butonu (susturur)  A                      -
-  DSKY RSET tusu                 D-pad sol              (panel modunda R)
-  DSKY PRO tusu                  D-pad sag              (panel modunda P)
+  DSKY RSET tusu                 D-pad sol              R  (master alarmi da susturur)
+  DSKY PRO tusu / tekrar dene    D-pad sag              Enter
   DSKY okuma sayfasi             View (Back)            (panel modunda V16 N60 / N61 / N67)
      View her basista sirayla V16 N60 > N61 > N67 komutunu DSKY tuslarina fiziksel olarak basar.
   Gaz kolu: durus acisi gercek gaz degerini gosterir; RT/LT basinci kadar ek sapar, birakinca gaz degerine oturur.
@@ -75,6 +75,23 @@ PANEL MODU (LB / Space basili ya da Y / Tab ile kilitli)
 RCS: cubuk birakilinca yonelim tutulur (ATT HOLD, 0.3 derece olu bant).
 Kumanda-kokpit eslemesini kapatmak icin (~ konsolu):  a9.PadSync 0   (ac: a9.PadSync 1)
 Eslemelerin ozeti duraklatma menusunde: CONTROLS. Ekranda tus ipucu gosterilmez.
+
+------------------------------------------------------------------------------
+GOREV REHBERI, INIS SONUCU VE KOLAY MOD
+------------------------------------------------------------------------------
+  Pencerenin altindaki ekran o anki adimi soyler (STEP 1/4 ... 4/4) ve hangi tusa basilacagini yazar;
+  telsizdeki ses ayni talimati okur, ilgili kol ya da tus kokpitte yanip soner.
+  Kapatmak:  SETTINGS > MISSION GUIDE > OFF   (ya da -A9Rehber=0 / a9.Rehber 0)
+
+  Sonuc temas anindaki gercek hizla belirlenir:
+    MISSION SUCCESS   dusey <= 3 m/s, yatay <= 1.5 m/s, egim <= 12 derece
+    HARD LANDING      dusey <= 5 m/s, yatay <= 3.5 m/s, egim <= 25 derece
+    MISSION FAILED    daha hizli / egik temas, devrilme ya da yakitin bitmesi (sebep ekranda yazar)
+  Tekrar denemek icin PRO (D-pad sag / Enter); basilmazsa 25 sn sonra kendiliginden baslar.
+
+  SETTINGS > FLIGHT MODEL:  ASSISTED (kolay: arac dik durur, yercekimi yarim, ariza yok)
+                            FULL SIMULATION (gercek Ay yercekimi 1.62 m/s2, rastgele ariza)
+  INSTRUMENT BACKLIGHT kadrani (sol alt panel): panel modunda D-pad sag/sol ya da fare tekerlegi.
 
 ------------------------------------------------------------------------------
 DSKY TEMEL KULLANIM

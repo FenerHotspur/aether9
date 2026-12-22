@@ -51,6 +51,28 @@ enum class EA9StoryPhase : uint8
 	Handoff
 };
 
+/** Temas / iniş kararı (Sonuç aşamasında geçerli). */
+UENUM(BlueprintType)
+enum class EA9LandingVerdict : uint8
+{
+	None,
+	Soft,
+	Hard,
+	Failed
+};
+
+/** Kararın sebebi (sert iniş ve başarısızlıkta gösterilir). */
+UENUM(BlueprintType)
+enum class EA9LandingReason : uint8
+{
+	None,
+	SinkRate,
+	Drift,
+	Tilt,
+	FuelOut,
+	TipOver
+};
+
 UCLASS()
 class AETHER9_API UA9StoryLoopSubsystem : public UTickableWorldSubsystem
 {
@@ -76,6 +98,32 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Aether9|Story")
 	EA9StoryPhase GetPhase() const { return Phase; }
+
+	// ---- İniş sonucu ----
+	UFUNCTION(BlueprintPure, Category = "Aether9|Landing")
+	EA9LandingVerdict GetVerdict() const { return Verdict; }
+
+	UFUNCTION(BlueprintPure, Category = "Aether9|Landing")
+	EA9LandingReason GetVerdictReason() const { return VerdictReason; }
+
+	/** [0 düşey hız m/s, 1 yatay hız m/s, 2 eğim derece, 3 kalan yakıt 0..1]. */
+	UFUNCTION(BlueprintPure, Category = "Aether9|Landing")
+	TArray<float> GetTouchdownReport() const { return { LastTouchdownVS, LastTouchdownHS, LastTouchdownTilt, LastTouchdownFuel }; }
+
+	/** Ana tank uçuşta bitti mi? */
+	UFUNCTION(BlueprintPure, Category = "Aether9|Landing")
+	bool IsFuelExhausted() const { return bFuelOut; }
+
+	UFUNCTION(BlueprintPure, Category = "Aether9|Orbit")
+	float GetOrbitProgress() const { return OrbitProgress; }
+
+	/** Sonuç aşamasındaysa beklemeden yeni denemeye geçer. */
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Landing")
+	void RequestRetry();
+
+	/** Temas değerlerinden karar üretir (saf fonksiyon; test edilebilir). */
+	UFUNCTION(BlueprintPure, Category = "Aether9|Landing")
+	static EA9LandingVerdict JudgeLanding(float VerticalSpeed, float HorizontalSpeed, float TiltDeg, EA9LandingReason& OutReason);
 
 	/** BATCH 4 test: [motor ses, gumbur, RCS, kabin ses, motor kesim Hz, kabin kesim Hz, itki 0..1, dis gorunum 0/1]. */
 	UFUNCTION(BlueprintPure, Category = "Aether9|Audio")
@@ -153,7 +201,10 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Aether9|Story") float CrisisAltitudeM = 380.f;
 	UPROPERTY(EditAnywhere, Category = "Aether9|Story") float FlashbackSeconds = 9.f;
 	UPROPERTY(EditAnywhere, Category = "Aether9|Story") float FlashbackTimeDilation = 0.06f;
-	UPROPERTY(EditAnywhere, Category = "Aether9|Story") float OutcomeHoldSeconds = 11.f;
+	UPROPERTY(EditAnywhere, Category = "Aether9|Story") float OutcomeHoldSeconds = 25.f;
+	/** Yakıt bittikten sonra hâlâ yüksekteyse sonucun ilan edilmesine kadar geçen süre (sn). */
+	UPROPERTY(EditAnywhere, Category = "Aether9|Landing") float FuelOutVerdictDelay = 9.f;
+	UPROPERTY(EditAnywhere, Category = "Aether9|Landing") float TipOverVerdictTiltDeg = 35.f;
 
 private:
 	void SetPhase(EA9StoryPhase NewPhase);
@@ -188,6 +239,19 @@ private:
 	bool bEnabled = true;
 	float PhaseTime = 0.f;   // gerçek (genişletilmemiş) saniye
 	float LastTouchdownVS = 0.f;
+	float LastTouchdownHS = 0.f;
+	float LastTouchdownTilt = 0.f;
+	float LastTouchdownFuel = 0.f;
+	EA9LandingVerdict Verdict = EA9LandingVerdict::None;
+	EA9LandingReason VerdictReason = EA9LandingReason::None;
+	bool bFuelOut = false;
+	float FuelOutTime = 0.f;
+	void ResetVerdict();
+	void ApplyEasyDifficulty();
+	bool bEasyDifficultyApplied = false;
+	void RecordTouchdown(float VerticalSpeed, float HorizontalSpeed);
+	void ApplyFailureEffects();
+	bool TickFuelExhaustion(float RealDt);
 	int32 LoopCount = 0;
 	bool bTouchdownBound = false;
 	bool bFlashbackDone = false;

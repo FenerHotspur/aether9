@@ -3,11 +3,21 @@
 #include "Cockpit/CockpitLightDriverComponent.h"
 
 #include "Components/LightComponent.h"
+#include "Components/LocalLightComponent.h"
 #include "Core/Aether9CVars.h"
 #include "GameFramework/Actor.h"
+#include "HAL/IConsoleManager.h"
 #include "Kismet/KismetMaterialLibrary.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Spacecraft/ShipSystemsComponent.h"
+
+// Kabin içi etiketsiz dolgu ışıkları. Güneş sızıntısı (tek CSM kademesi) kapatılınca kabin gerçek karanlığına döndü;
+// paneller okunur kalsın diye haritadaki değerlerin çarpanı. Harita değişmez.
+static TAutoConsoleVariable<float> CVarA9KabinDolgu(
+	TEXT("a9.KabinDolgu"),
+	4.5f,
+	TEXT("Kabin ici dolgu isiklarinin carpani (1 = haritadaki deger). Canli degisir."),
+	ECVF_Default);
 
 UCockpitLightDriverComponent::UCockpitLightDriverComponent()
 {
@@ -69,7 +79,15 @@ void UCockpitLightDriverComponent::BeginPlay()
 		else if (Light->ComponentHasTag(EmergencyTag))  { Entry.Group = ELightGroup::Emergency; }
 		else
 		{
-			continue; // Etiketsiz ışıklara dokunma
+			// Etiketsiz ışık: yalnızca kabin içi küçük yarıçaplı yerel ışıklar dolgu sayılır; dış ışıklara dokunma.
+			const ULocalLightComponent* Local = Cast<ULocalLightComponent>(Light);
+			if (Local && Local->AttenuationRadius <= 300.f)
+			{
+				Entry.Group = ELightGroup::Fill;
+				Entry.LastFactor = 1.f;
+				DrivenLights.Add(Entry);
+			}
+			continue;
 		}
 
 		// Düşük donanım: sekmeyi pişirilmiş maske taşır; gerçek ışıkları azalt.
@@ -125,6 +143,9 @@ void UCockpitLightDriverComponent::TickComponent(float DeltaTime, ELevelTick Tic
 			break;
 		case ELightGroup::Emergency:
 			Factor = EmergencyLevel;
+			break;
+		case ELightGroup::Fill:
+			Factor = FMath::Clamp(CVarA9KabinDolgu.GetValueOnGameThread(), 0.05f, 20.f);
 			break;
 		}
 

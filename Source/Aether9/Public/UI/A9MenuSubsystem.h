@@ -78,6 +78,15 @@ public:
 	FString GetVolumeLabel() const;
 	void CycleQuality(int32 Direction);
 	void CycleFrameLimit(int32 Direction);
+	/** Kolay mod (a9.Kolay): ASSISTED / FULL SIMULATION. */
+	FString GetAssistLabel() const;
+	void ToggleAssist();
+	/** Görev rehberi (a9.Rehber): ON / OFF. */
+	FString GetGuideLabel() const;
+	void ToggleGuide();
+	/** Ses, kolay mod ve rehber seçimini GameUserSettings.ini'den okur / yazar. */
+	void LoadGameplaySettings();
+	void SaveGameplaySettings() const;
 	void CycleVolume(int32 Direction);
 
 	/** Menü geri bildirimi: gezinmede kısa tık, onayda DSKY tuşu. */

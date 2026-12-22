@@ -1,0 +1,2 @@
+12 HighResShot 1920x1080 filename=A9H_0_menu
+15 quit

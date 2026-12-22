@@ -1,0 +1,19 @@
+12.0 Shot showui
+14.0 a9.Pad Gamepad_DPad_Down
+14.6 a9.Pad Gamepad_DPad_Down
+15.2 a9.Pad Gamepad_FaceButton_Bottom
+16.4 Shot showui
+18.4 a9.Pad Gamepad_DPad_Down
+19.0 a9.Pad Gamepad_DPad_Down
+19.6 a9.Pad Gamepad_DPad_Down
+20.2 a9.Pad Gamepad_DPad_Right
+21.2 a9.Kolay
+21.5 Shot showui
+23.5 a9.Pad Gamepad_DPad_Right
+24.5 a9.Kolay
+24.8 a9.Pad Gamepad_DPad_Down
+25.4 a9.Pad Gamepad_DPad_Right
+26.2 a9.Rehber
+26.5 a9.Pad Gamepad_DPad_Right
+27.3 a9.Rehber
+27.8 quit

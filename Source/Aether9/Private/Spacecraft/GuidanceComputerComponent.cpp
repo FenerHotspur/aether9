@@ -3,6 +3,7 @@
 #include "Spacecraft/GuidanceComputerComponent.h"
 
 #include "Cockpit/BaseCockpitSwitch.h"
+#include "Core/Aether9CVars.h"
 #include "GameFramework/Actor.h"
 #include "Spacecraft/CautionWarningComponent.h"
 #include "Spacecraft/ShipSystemsComponent.h"
@@ -633,7 +634,12 @@ void UGuidanceComputerComponent::UpdateDescent(float DeltaTime)
 	}
 
 	// Güvenli alçalma sınırı: yaklaşma ve son inişte
-	const float Limit = LoadParams[2] * 0.1f;
+	// Kolay modda yaklaşma (P64) hızlıdır: sınır gevşek, son inişte (P66) N69 değeri aynen geçerli.
+	float Limit = LoadParams[2] * 0.1f;
+	if (Program == 64 && Aether9CVars::IsEasyMode())
+	{
+		Limit = FMath::Min(Limit, -14.f);
+	}
 	const bool bSinkActive = CautionWarning && CautionWarning->IsWarningActive(Aether9Warnings::SinkRate);
 	const float Threshold = bSinkActive ? Limit + SinkWarningHysteresis : Limit;
 	SetCaution(Aether9Warnings::SinkRate, (Program == 64 || Program == 66) && T.VerticalSpeed < Threshold);

@@ -129,6 +129,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Systems|Faults")
 	bool IsBusTripped(int32 BusIndex) const { return BusIndex == 0 ? bBusATripped : bBusBTripped; }
 
+	/** Yeni deneme: atmış (kalıcı dâhil) bara sigortalarını eski hâline getirir. Şalter konumlarına dokunmaz. */
+	UFUNCTION(BlueprintCallable, Category = "Systems|Power")
+	void ResetBusTrips();
+
 	UFUNCTION(BlueprintPure, Category = "Systems")
 	bool IsBusAPowered() const { return State.bBusAPowered; }
 

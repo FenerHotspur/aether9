@@ -77,7 +77,7 @@ protected:
 	float WarmupFlicker = 0.12f;
 
 private:
-	enum class ELightGroup : uint8 { BusA, Backlight, Emergency };
+	enum class ELightGroup : uint8 { BusA, Backlight, Emergency, Fill };
 
 	struct FDrivenLight
 	{

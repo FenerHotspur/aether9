@@ -79,6 +79,23 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Cockpit|Gauge")
 	float GetDisplayedValue() const { return DisplayedValue; }
 
+	// ---- Öz-test (a9.OzTest) ----
+	ECockpitGaugeSource GetSource() const { return Source; }
+
+	/** Kaynağın kadran aralığına sıkıştırılmış anlık değeri (ibrenin varması gereken yer). */
+	float GetSourceValueClamped() const
+	{
+		bool bValid = false;
+		float V = ReadSourceValue(bValid);
+		if (!bValid || (bRequiresPower && !CachedSystems.bBusAPowered)) { V = UnpoweredValue; }
+		const bool bScale = ScalePoints.Num() >= 2 && Output != ECockpitGaugeOutput::MaterialParameter;
+		const float Low = bScale ? ScalePoints[0].Input : FMath::Min(InputMin, InputMax);
+		const float High = bScale ? ScalePoints.Last().Input : FMath::Max(InputMin, InputMax);
+		return FMath::Clamp(V, Low, High);
+	}
+
+	float GetInputSpan() const { return FMath::Abs(InputMax - InputMin); }
+
 protected:
 	virtual void BeginPlay() override;
 

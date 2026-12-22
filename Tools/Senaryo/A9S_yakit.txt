@@ -1,0 +1,4 @@
+1 a9.TestPilot 2
+9 a9.Inis 800 -20
+13 a9.Yakit 0
+90 quit
