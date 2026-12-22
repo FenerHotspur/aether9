@@ -98,7 +98,7 @@ def commits():
 
 def kind_of(c):
     files = c["files"]
-    site = [f for f in files if f != "README.md"]
+    site = [f for f in files if not ("/" not in f and f.endswith(".md"))]   # root docs (README, CLAUDE.md) ride along
     if site and all(f.startswith("website/") or f == ".github/workflows/website.yml" for f in site):
         return "website"
     if RE_SNAPSHOT.search(c["subject"]):
