@@ -6,7 +6,6 @@ category: GAMEPLAY
 summary: Touchdown is now judged — soft, hard or failed — and the cockpit can guide you through your first descent with a radio voice and a highlighted control.
 media: approach, breaker-panel
 commit: d7d0f21
-order: 1
 ---
 This is the build where Aether-9 became a game rather than a cockpit. Every landing is judged on contact speed, drift and tilt, and the panel tells you exactly what went wrong.
 

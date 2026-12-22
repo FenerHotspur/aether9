@@ -40,6 +40,7 @@
   }
   setupFilter(".log", ".log-item", { search: "#log-q", count: "#log-count", empty: "#log-empty" });
   setupFilter("#gallery", "li", {});
+  setupFilter(".audit-rows", "tr", { search: "#log-q", empty: "#log-empty" });
 
   // ---- lightbox -----------------------------------------------------------------
   var links = [].slice.call(document.querySelectorAll("a[data-lightbox]"));

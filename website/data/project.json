@@ -1,8 +1,8 @@
 {
   "name": "AETHER9",
   "tagline": "Space is not your destination. It's your responsibility.",
-  "summary": "Leave Earth. Explore the unknown. Bring your crew home. An alternate-history lunar simulation with the hardware, the numbers and the nerves of the Apollo era.",
-  "description": "AETHER9 puts you at the controls of a lunar lander in an alternate 1969, with a crew that depends on you. There is no floating interface: what you need to know is on the panel in front of you — needles, lamps, green phosphor and a radio. Leave lunar orbit, brake, handle a program alarm, settle on the surface, then ride a burning capsule home.",
+  "summary": "An alternate-history lunar simulation inspired by the engineering ambition of the Apollo era.",
+  "description": "AETHER9 puts you at the controls of a lunar lander in an alternate 1969, with a crew that depends on you. What you need to know is on the panel in front of you: needles, lamps, green phosphor and a radio. Leave lunar orbit, brake, handle a program alarm, settle on the surface, then ride a burning capsule home.",
   "engine": "Unreal Engine 5.8",
   "platforms": "Windows PC (in development). Xbox Series X|S is a target, not yet tested on hardware.",
   "developer": "FenerHotspur — independent, one-person studio in Copenhagen",

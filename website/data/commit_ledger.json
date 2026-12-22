@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "about": "Reviewed record per commit on dev/aether9-ana. 'verification' lists only what the commit or a committed report shows. physical-hardware requires written evidence. Website-only commits are not listed. Edit by hand; the audit adds new commits as unreviewed.",
+  "commits": {
+    "e6f02f4": {
+      "date": "2026-12-05",
+      "kind": "game",
+      "area": "COCKPIT",
+      "summary": "First working state: v1 cockpit (26.9 k triangles), RX 560X benchmark tooling.",
+      "verification": [
+        "packaged"
+      ],
+      "evidence": "Benchmark result and packaging log committed (59.0 FPS at 1536x864).",
+      "limits": "Early benchmark at a lower resolution than later builds.",
+      "update": "foundation",
+      "reviewed": true
+    },
+    "9d8564e": {
+      "date": "2026-12-05",
+      "kind": "game",
+      "area": "COCKPIT",
+      "summary": "Cockpit v2 density, first sounds, side lights and story-loop code.",
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "update": "foundation",
+      "reviewed": true
+    },
+    "8a8ce92": {
+      "date": "2026-12-05",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "summary": "Story loop, flashback post-process volume, sounds, cockpit v2 and a 1080p HDPI measurement setup.",
+      "verification": [],
+      "evidence": "",
+      "limits": "Measurement script changed; no result is committed with it.",
+      "update": "foundation",
+      "reviewed": true
+    },
+    "606e376": {
+      "date": "2026-12-05",
+      "kind": "game",
+      "area": "PERFORMANCE",
+      "summary": "Windows profile for the RX 560X: 67 % internal resolution, distance-field shadows and AO off.",
+      "verification": [
+        "packaged"
+      ],
+      "evidence": "Benchmark result and packaging log committed: 49.8 FPS at 1080p.",
+      "limits": "Single 30-second benchmark scene.",
+      "update": "foundation",
+      "reviewed": true
+    },
+    "a0886f2": {
+      "date": "2026-12-05",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "summary": "Lunar Module exterior modelled in Blender in six phases and imported into Unreal (test map).",
+      "verification": [],
+      "evidence": "",
+      "limits": "Model and renders only; no in-game test stated.",
+      "update": "foundation",
+      "reviewed": true
+    },
+    "24c0608": {
+      "date": "2026-12-05",
+      "kind": "snapshot",
+      "area": null,
+      "summary": "Working-state snapshot before the exterior dressing pass.",
+      "verification": [],
+      "evidence": "",
+      "limits": "",
+      "update": null,
+      "reviewed": true
+    },
+    "62a8b74": {
+      "date": "2026-12-05",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "summary": "Lander exterior dressing: layered MLI foil, equipment, markings, landing-gear detail, baked normal maps, 18 material instances, LODs and collision.",
+      "verification": [],
+      "evidence": "",
+      "limits": "Checked on an exterior test map; no measured test is stated.",
+      "update": "lander-exterior-dressing",
+      "reviewed": true
+    },
+    "48831b8": {
+      "date": "2026-12-05",
+      "kind": "snapshot",
+      "area": null,
+      "summary": "Working-state snapshot before the cockpit branch.",
+      "verification": [],
+      "evidence": "",
+      "limits": "",
+      "update": null,
+      "reviewed": true
+    },
+    "66d98ad": {
+      "date": "2026-12-05",
+      "kind": "game",
+      "area": "COCKPIT",
+      "summary": "Cockpit v3: new Blender interior with 230 interactive parts, imported into Unreal; first-person position test.",
+      "verification": [],
+      "evidence": "",
+      "limits": "Position test on a test map; no measured test is stated.",
+      "update": "cockpit-v3-demo-v3",
+      "reviewed": true,
+      "group": "2026-12-05-cockpit-v3-demo"
+    },
+    "8f62119": {
+      "date": "2026-12-05",
+      "kind": "game",
+      "area": "COCKPIT",
+      "summary": "Demo map with the new cockpit and exterior: guidance computer, switches, attitude ball and warning lamps wired; landing-leg contact.",
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "update": "cockpit-v3-demo-v3",
+      "reviewed": true,
+      "group": "2026-12-05-cockpit-v3-demo"
+    },
+    "086a03c": {
+      "date": "2026-12-05",
+      "kind": "game",
+      "area": "PERFORMANCE",
+      "summary": "First packaging script for the Windows demo (Demo_v3), keeping the previous package.",
+      "verification": [],
+      "evidence": "",
+      "limits": "A packaged build was made; no test of it is recorded in this commit.",
+      "update": "cockpit-v3-demo-v3",
+      "reviewed": true,
+      "group": "2026-12-05-cockpit-v3-demo"
+    },
+    "7722267": {
+      "date": "2026-12-06",
+      "kind": "game",
+      "area": "CONTROLS",
+      "summary": "Mouse interaction confirmed in the packaged EXE; gaze focus checks a line before a sphere so neighbouring DSKY keys no longer steal focus; Demo_v4 packaged.",
+      "verification": [
+        "packaged"
+      ],
+      "evidence": "Commit reports mouse interaction verified in the packaged EXE.",
+      "limits": "Mouse only; no controller test in this commit.",
+      "update": "clickable-cockpit-demo-v4",
+      "reviewed": true
+    },
+    "441f925": {
+      "date": "2026-12-06",
+      "kind": "game",
+      "area": "COCKPIT",
+      "summary": "Batch 1: cabin floor, DSKY lamp artefact fixed, CRT animation in new windows, 12 warning lamps visible, 8 analog gauges with new needles.",
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Commit message: PIE verified.",
+      "limits": "Editor only.",
+      "update": "sound-light-story",
+      "reviewed": true
+    },
+    "6cfa891": {
+      "date": "2026-12-06",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "summary": "Batch 2: cinematic lighting and less glare — dimmer fills, practical lamps, anthracite main panel, bloom/grain/vignette.",
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Commit message: PIE verified.",
+      "limits": "Editor only.",
+      "update": "sound-light-story",
+      "reviewed": true
+    },
+    "7d16933": {
+      "date": "2026-12-06",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "summary": "Batch 3: story loop and flashback driven by the cockpit instruments; a new round resets master alarm, throttle and fuel.",
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Commit message: PIE verified.",
+      "limits": "Editor only.",
+      "update": "sound-light-story",
+      "reviewed": true
+    },
+    "918a0bc": {
+      "date": "2026-12-06",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "summary": "Exterior: engine plume actor and material, regolith dust, sun/fill light balance, exterior photo tool.",
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Commit message: regolith dust verified in PIE.",
+      "limits": "Editor only; the plume itself has no stated test.",
+      "update": "engine-plume-dust",
+      "reviewed": true
+    },
+    "472a052": {
+      "date": "2026-12-06",
+      "kind": "game",
+      "area": "AUDIO",
+      "summary": "Batch 4: switch, relay and DSKY feedback sounds; engine, hull rumble and RCS tied to thrust; filtered cabin ambience; vacuum muffling outside.",
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Commit message: PIE verified.",
+      "limits": "Editor only.",
+      "update": "sound-light-story",
+      "reviewed": true
+    },
+    "062002e": {
+      "date": "2026-12-06",
+      "kind": "game",
+      "area": "UI",
+      "summary": "First main menu (UMG): C++ widget and menu subsystem; Continue/New Game/Settings/Credits/Quit; keyboard, mouse and gamepad navigation.",
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Commit message: PIE verified.",
+      "limits": "Editor only. Never tested with a physical controller.",
+      "update": "sound-light-story",
+      "reviewed": true
+    },
+    "b9b28af": {
+      "date": "2026-12-06",
+      "kind": "game",
+      "area": "PERFORMANCE",
+      "summary": "Batch 5: controller check with injected input, Series S/X profiles without Lumen/Nanite/VSM, Demo_v5 packaged and measured (menu 45.3 / flight 45.2 FPS).",
+      "verification": [
+        "packaged",
+        "simulated-input"
+      ],
+      "evidence": "Packaged measurement files committed; controller input injected via a9.Pad.",
+      "limits": "Controller input was simulated. Never tested with a physical controller. Series S/X profiles were not run on a console.",
+      "update": "sound-light-story",
+      "reviewed": true
+    },
+    "d6edea4": {
+      "date": "2026-12-06",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "summary": "Part 1/3: cockpit interior lighting — fill dimmed, cold grey moonlight bounce, three narrow amber spots.",
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Commit message: PIE only.",
+      "limits": "Editor only; no packaged build.",
+      "update": "cockpit-interior-light",
+      "reviewed": true
+    },
+    "4fee72d": {
+      "date": "2026-12-06",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "summary": "Part 2/3: panel and frame surfaces — matte paint, brushed lines, light wear, smudges.",
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Commit message: PIE only.",
+      "limits": "Editor only; no packaged build.",
+      "update": "cockpit-interior-light",
+      "reviewed": true
+    },
+    "bfd27d0": {
+      "date": "2026-12-06",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "summary": "Part 3/3: window and instrument glass — grey veil removed, space reads black, less CRT dust and glare.",
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Commit message: PIE only.",
+      "limits": "Editor only; no packaged build.",
+      "update": "cockpit-interior-light",
+      "reviewed": true
+    },
+    "cbd157d": {
+      "date": "2026-12-06",
+      "kind": "game",
+      "area": "CONTROLS",
+      "summary": "Keyboard entry for the DSKY in panel mode; V no longer spins the outside camera; control test of throttle, engine arm and DSKY input.",
+      "verification": [
+        "editor",
+        "simulated-input"
+      ],
+      "evidence": "Commit message: PIE control test.",
+      "limits": "Editor only; controller input simulated. Never tested with a physical controller.",
+      "update": "keyboard-dsky-demo-v6",
+      "reviewed": true
+    },
+    "66fabcd": {
+      "date": "2026-12-07",
+      "kind": "game",
+      "area": "PERFORMANCE",
+      "summary": "Internal resolution 67 % to 60 %, stricter DSKY aim (0.1° to Enter); Demo_v6 packaged measurement: menu 52.4, orbit 54.7, descent 51.9 FPS.",
+      "verification": [
+        "packaged"
+      ],
+      "evidence": "Packaged measurement files committed.",
+      "limits": "30-second runs on one laptop.",
+      "update": "keyboard-dsky-demo-v6",
+      "reviewed": true
+    },
+    "4f76bc9": {
+      "date": "2026-12-07",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "summary": "New Game starts in lunar orbit at 15 km; braking to P63 at 2,500 m; DSKY nouns 60/63/67 with landing zones.",
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Commit message: PIE orbit-to-touchdown test, 0 errors.",
+      "limits": "Editor only; no packaged build.",
+      "update": "lunar-orbit-start",
+      "reviewed": true
+    },
+    "6f5865c": {
+      "date": "2026-12-07",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "summary": "Apollo LM interior look from reference photos: warm grey matte paint, wear, dust, dark rubber floor (parameters only).",
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Commit message: PIE only, FPS 42.6 to 43.1 in editor.",
+      "limits": "Editor only; no packaged build.",
+      "update": "apollo-materials-demo-v7",
+      "reviewed": true
+    },
+    "618fd15": {
+      "date": "2026-12-07",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "summary": "Cockpit materials on 42 slots / 13 actors with fine tuning; Demo_v7 measured: menu 51.1, orbit 54.2, descent 51.3 FPS.",
+      "verification": [
+        "packaged"
+      ],
+      "evidence": "Packaged measurement files committed.",
+      "limits": "Performance measured; visual result judged by screenshots.",
+      "update": "apollo-materials-demo-v7",
+      "reviewed": true
+    },
+    "d48b295": {
+      "date": "2026-12-07",
+      "kind": "game",
+      "area": "CONTROLS",
+      "summary": "PadSync: controller inputs move the physical cockpit controls (hand controller, throttle, master alarm, DSKY); Controls page in the menu.",
+      "verification": [
+        "editor",
+        "simulated-input"
+      ],
+      "evidence": "Commit message: PIE test, 0 errors; site entry states injected input.",
+      "limits": "Controller input was simulated. Never tested with a physical controller.",
+      "update": "controller-cockpit-sync",
+      "reviewed": true
+    },
+    "b6d2974": {
+      "date": "2026-12-07",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "summary": "Moon detail texture no longer swims in orbit (two fixed tilings with a cross-fade).",
+      "verification": [
+        "packaged"
+      ],
+      "evidence": "DURUM.md records Demo_v8 packaged: menu 51.7, orbit 54.4, descent 51.6 FPS; no swimming on a live approach.",
+      "limits": "Visual check by eye on one approach.",
+      "update": "moon-stable-demo-v8",
+      "reviewed": true
+    },
+    "f934651": {
+      "date": "2026-12-07",
+      "kind": "tooling",
+      "area": null,
+      "summary": "Three branches merged into dev/aether9-ana (no conflicts, backup tags); four-week plan; read-only git status script.",
+      "verification": [],
+      "evidence": "",
+      "limits": "",
+      "update": null,
+      "reviewed": true
+    },
+    "0b6783b": {
+      "date": "2026-12-07",
+      "kind": "game",
+      "area": "COCKPIT",
+      "summary": "Switch inventory and live test: 9/9 separate switches and 19 DSKY keys wired to the right systems.",
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Commit: scripted PIE test (Tools/a9_h1_salter.py).",
+      "limits": "Editor only. Switches moulded into the cockpit mesh were not made interactive.",
+      "update": "every-switch-checked",
+      "reviewed": true
+    },
+    "28de7b8": {
+      "date": "2026-12-15",
+      "kind": "game",
+      "area": "PHYSICS",
+      "summary": "Easy mode (default on): the craft holds itself level when the stick is released; lunar gravity halved.",
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "update": "easy-mode",
+      "reviewed": true
+    },
+    "c6aaf2a": {
+      "date": "2026-12-17",
+      "kind": "docs",
+      "area": null,
+      "summary": "Handover documentation, PR/issue templates and CI for the move to GitHub.",
+      "verification": [],
+      "evidence": "",
+      "limits": "",
+      "update": "github-migration",
+      "reviewed": true
+    },
+    "525e7bc": {
+      "date": "2026-12-21",
+      "kind": "docs",
+      "area": null,
+      "summary": "README, links and repository status.",
+      "verification": [],
+      "evidence": "",
+      "limits": "",
+      "update": null,
+      "reviewed": true
+    },
+    "d7d0f21": {
+      "date": "2026-12-22",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "summary": "Landing verdict (soft/hard/failed), in-cockpit guide with 19 radio lines, backlight dial, sun-shadow leak fix; Demo_v10 and Demo_v11 packaged.",
+      "verification": [
+        "editor",
+        "packaged"
+      ],
+      "evidence": "Self-test 54/54 in editor -game and in the packaged EXE; packaged measurement files committed.",
+      "limits": "Self-test uses scripted input. Never tested with a physical controller.",
+      "update": "playable-landing-demo-v11",
+      "reviewed": true
+    },
+    "e0a5e12": {
+      "date": "2026-12-22",
+      "kind": "game",
+      "area": "UI",
+      "summary": "Cinematic main menu, flight records, captions, video settings and the horizon fix; Demo_v14 packaged.",
+      "verification": [
+        "packaged",
+        "simulated-input"
+      ],
+      "evidence": "Packaged Demo_v14: self-test 57/57, full flight lands at 1.71 m/s, 56.0 FPS in orbit; measurement files committed.",
+      "limits": "Menu input by controller was simulated. Never tested with a physical controller.",
+      "update": "cinematic-menu-demo-v14",
+      "reviewed": true
+    }
+  }
+}
