@@ -17,6 +17,10 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+import pages_experience  # noqa: E402  (website/pages_experience.py)
+import pages_mission  # noqa: E402  (website/pages_mission.py)
+
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_site"
 CATEGORIES = ["ENGINEERING", "GAMEPLAY", "FLIGHT SYSTEMS", "COCKPIT", "GRAPHICS", "AUDIO", "MISSIONS",
@@ -125,6 +129,14 @@ def read_updates(media_ids):
 
 
 def validate(project, roadmap, changelog, media):
+    ids = {m["id"] for m in media["items"]}
+    for s in load("earth_return.json")["stages"]:
+        if s["status"] not in STATUSES:
+            err(f"earth_return {s['id']}: bad status {s['status']}")
+        if s["kind"] == "media" and s["media"] not in ids:
+            err(f"earth_return {s['id']}: media '{s['media']}' is not in data/media.json")
+        if s["kind"] == "illustration" and s["status"] != "Planned":
+            err(f"earth_return {s['id']}: a built stage must show a real capture")
     for ph in roadmap["phases"]:
         if ph["status"] not in STATUSES:
             err(f"roadmap {ph['id']}: bad status {ph['status']}")
@@ -141,13 +153,16 @@ def validate(project, roadmap, changelog, media):
                 err(f"media {m['id']}: assets/media/{m['id']}-{size}.webp missing")
         if not m.get("alt") or not m.get("caption") or not m.get("kind"):
             err(f"media {m['id']}: alt, caption and kind are required")
+        if m.get("ai") and "AI" not in m["kind"]:
+            err(f"media {m['id']}: AI artwork must say so in its kind")
         if m["category"] not in media["categories"]:
             err(f"media {m['id']}: unknown category")
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [("project/", "Project"), ("devlog/", "Dev Log"), ("roadmap/", "Roadmap"), ("media/", "Media"),
-       ("technology/", "Technology"), ("press/", "Press")]
+NAV = [("project/", "Project"), ("experience/", "Experience"), ("earth-return/", "Earth Return"), ("spacecraft/", "Spacecraft"), ("devlog/", "Dev Log"),
+       ("roadmap/", "Roadmap"), ("media/", "Media"), ("technology/", "Technology")]
+NAV_MORE = [("manual/", "Flight Manual"), ("changelog/", "Changelog"), ("press/", "Press")]
 
 
 def shell(path, title, description, body, project, og_image="assets/brand/og-image.jpg", schema=None, active=""):
@@ -156,6 +171,7 @@ def shell(path, title, description, body, project, og_image="assets/brand/og-ima
     canonical = project["site_url"] + path.replace("index.html", "")
     full_title = title if title.startswith("AETHER9") else f"{title} — AETHER9"
     nav = "".join(f'<li><a href="{up}{href}"{" aria-current=\"page\"" if active == href else ""}>{e(label)}</a></li>' for href, label in NAV)
+    more = "".join(f'<li><a href="{up}{href}"{" aria-current=\"page\"" if active == href else ""}>{e(label)}</a></li>' for href, label in NAV_MORE)
     st = project["status"]
     ld = f'\n<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace("</", "<\\/")}</script>' if schema else ""
     return f"""<!doctype html>
@@ -187,7 +203,7 @@ def shell(path, title, description, body, project, og_image="assets/brand/og-ima
     <a class="brand" href="{up}" aria-label="AETHER9 home"><img src="{up}assets/brand/aether9-logo.webp" width="160" height="50" alt="AETHER9"></a>
     <nav class="nav" aria-label="Main"><ul>{nav}</ul></nav>
     <span class="status-chip" title="{e(st['detail'])}"><span class="dot" aria-hidden="true"></span>{e(st['phase'])} · {e(st['latest_build'])}</span>
-    <details class="menu"><summary>Menu</summary><nav aria-label="Main (mobile)"><ul>{nav}</ul></nav></details>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Main (mobile)"><ul>{nav}{more}</ul></nav></details>
   </div>
 </header>
 <main id="main">
@@ -199,7 +215,7 @@ def shell(path, title, description, body, project, og_image="assets/brand/og-ima
       <img src="{up}assets/brand/aether9-logo.webp" width="128" height="40" alt="AETHER9" loading="lazy">
       <p class="mono small">{e(project['engine'])} · {e(project['developer'])}</p>
     </div>
-    <nav aria-label="Footer"><ul>{nav}<li><a href="{up}changelog/">Changelog</a></li><li><a href="{up}devlog/feed.xml">Feed</a></li><li><a href="{REPO}">GitHub</a></li></ul></nav>
+    <nav aria-label="Footer"><ul>{nav}{more}<li><a href="{up}devlog/feed.xml">Feed</a></li><li><a href="{REPO}">GitHub</a></li></ul></nav>
     <p class="small muted disclaimer">{e(project['disclaimer'])}</p>
   </div>
 </footer>
@@ -234,7 +250,7 @@ def page_home(p, roadmap, updates, media):
     up = ""
     latest = updates[0]
     st = p["status"]
-    shots = "".join(fig(M[i], up) for i in ("orbit", "dsky-console", "approach", "dsky-v16n68"))
+    shots = "".join(fig(M[i], up) for i in ("moon-window", "panel-labels", "er-mains", "window-scale"))
     eras = "".join(f'<li class="era"><span class="era-year">{e(x["year"])}</span><b>{e(x["name"])}</b><p>{e(x["text"])}</p>{pill(x["status"])}</li>' for x in p["eras"])
     phases = "".join(f'<li><a href="roadmap/#{ph["id"]}"><span>{e(ph["name"])}</span>{pill(ph["status"])}</a></li>' for ph in roadmap["phases"])
     lm = M.get(latest["media"][0]) if latest["media"] else None
@@ -244,8 +260,8 @@ def page_home(p, roadmap, updates, media):
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <p class="kicker">Alternate history · 1957–1969 · Unreal Engine 5</p>
-    <h1 id="hero-title">The Moon was never the end.</h1>
-    <p class="lead">{e(p['summary'])}</p>
+    <h1 id="hero-title">Space is not your destination. It’s your responsibility.</h1>
+    <p class="lead">Leave Earth. Explore the unknown. Bring your crew home.</p>
     <div class="actions"><a class="btn btn-primary" href="project/">Explore the Project</a><a class="btn" href="devlog/">Read the Dev Log</a></div>
     <p class="hero-note mono">Image: Aether-9 lander, editor render — not gameplay</p>
   </div>
@@ -258,7 +274,7 @@ def page_home(p, roadmap, updates, media):
       <div><dt>Phase</dt><dd>{e(st['phase'])}</dd></div>
       <div><dt>Milestone</dt><dd>{e(st['label'])}</dd></div>
       <div><dt>Latest build</dt><dd>{e(st['latest_build'])} <small>{e(st['latest_build_kind'])}</small></dd></div>
-      <div><dt>Measured</dt><dd>56.0 FPS orbit · 52.0 FPS descent <small>RX 560X 4 GB, 1080p</small></dd></div>
+      <div><dt>Measured</dt><dd>54.0 FPS re-entry · 52.1 FPS descent <small>RX 560X 4 GB, 1080p</small></dd></div>
     </dl>
     <p class="term-foot">{e(st['detail'])}</p>
   </div>
@@ -280,6 +296,18 @@ def page_home(p, roadmap, updates, media):
   </article>
 </section>
 
+<section class="wrap" aria-labelledby="exp-title">
+  <div class="sec-head"><div><p class="kicker">New in this build</p><h2 id="exp-title">Through a curved visor</h2></div><a class="link" href="experience/">The Experience →</a></div>
+  <div class="grid-4 exp-home">{"".join(fig(M[i], up) for i in ("helmet-worn", "helmet-shelf", "dust-landing", "canyon"))}</div>
+</section>
+
+<section class="er-band" aria-labelledby="erb-title">
+  {picture(M["er-plasma-window"], up, cls="er-band-img", sizes="100vw")}
+  <div class="wrap er-band-in"><p class="kicker">New mission · Earth Return</p><h2 id="erb-title">Eleven kilometres per second. Heat shield first.</h2>
+  <p>Separate, turn, burn, and wait for the parachutes. The new mission flies the whole way from 20,000 km out to a helicopter over the sea.</p>
+  <div class="actions"><a class="btn btn-primary" href="earth-return/">Follow the mission</a><a class="btn" href="manual/#earth-return">Flight manual</a></div></div>
+</section>
+
 <section class="wrap" aria-labelledby="shots-title">
   <div class="sec-head"><div><p class="kicker">From the build</p><h2 id="shots-title">Latest screenshots</h2></div><a class="link" href="media/">Full gallery →</a></div>
   <div class="grid-4">{shots}</div>
@@ -298,7 +326,7 @@ def page_home(p, roadmap, updates, media):
     schema = {"@context": "https://schema.org", "@type": "VideoGame", "name": "AETHER9", "description": p["summary"], "url": p["site_url"],
               "gamePlatform": "PC", "applicationCategory": "Game", "genre": ["Simulation"], "author": {"@type": "Person", "name": "FenerHotspur"},
               "image": p["site_url"] + "assets/brand/og-image.jpg"}
-    return shell("index.html", "AETHER9 — The Moon was never the end", p["summary"] + " In development in Unreal Engine 5.", body, p, schema=schema)
+    return shell("index.html", "AETHER9 — Bring your crew home", p["summary"] + " In development in Unreal Engine 5.", body, p, schema=schema)
 
 
 def page_project(p, roadmap):
@@ -320,8 +348,8 @@ def page_project(p, roadmap):
     <p>Everything you need is on the panel. Flip guarded switches, set main buses, type verbs and nouns on the guidance computer and watch analog needles read the simulation: thrust, changing mass, fuel slosh, battery, oxygen and heat. When you move the stick or the triggers, the hand controller and throttle lever in the cockpit move with you.</p>
     <h2>Mission procedures and navigation</h2>
     <p>A message unit under the window and a radio voice can guide a first flight step by step, with the next control lighting up. Turn them off and fly by the instruments alone. The guidance computer shows altitude and rates (noun 60/63) and a landing-area display with safe and unsafe zones (noun 67).</p>
-    <h2>Surface operations, ascent and re-entry</h2>
-    <p>Today a flight ends at contact light. Surface operations, ascent, atmospheric re-entry and Earth recovery are <strong>planned, not built</strong>. They will appear here only when they work.</p>
+    <h2>The way home</h2>
+    <p>The second chapter of the 1969 mission is now playable: <a href="{up}earth-return/">Earth Return</a> runs from the approach to Earth through re-entry, parachutes and splashdown to recovery. Surface operations, ascent from the Moon and the burn for home are <strong>planned, not built</strong>. They will appear here only when they work.</p>
     <h2>Simulation philosophy</h2>
     <p>Easy mode is on by default: the craft levels itself when you let go and lunar gravity is halved. The full simulation uses real lunar gravity, a 45 kN engine with a specific impulse of 311 s, a shifting centre of mass and propellant slosh. Nothing on this site is called finished until the packaged game has proven it.</p>
   </article>
@@ -426,7 +454,7 @@ def page_media(p, media):
     chips = '<button type="button" class="chip" aria-pressed="true" data-cat="">All</button>' + "".join(
         f'<button type="button" class="chip" aria-pressed="false" data-cat="{e(c)}">{e(c)}</button>' for c in media["categories"])
     items = "".join(f'<li data-cat="{e(m["category"])}">{fig(m, up, sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw")}</li>' for m in media["items"])
-    body = f"""<section class="page-head wrap"><p class="kicker">Media</p><h1>From the build.</h1><p class="lead">{e(media['note'])} Mission control, Earth re-entry and surface walks are not in the game yet, so there are no images of them.</p></section>
+    body = f"""<section class="page-head wrap"><p class="kicker">Media</p><h1>From the build.</h1><p class="lead">{e(media['note'])} Mission control and surface walks are not in the game yet, so there are no images of them.</p></section>
 <section class="wrap"><div class="chips" role="group" aria-label="Filter by category">{chips}</div><ul class="gallery" id="gallery">{items}</ul></section>"""
     return shell("media/index.html", "Media Gallery", "AETHER9 screenshots from development builds: cockpit, guidance computer, instruments and the lunar approach.", body, p, active="media/")
 
@@ -439,6 +467,8 @@ def page_tech(p):
 <p>A C++ game module holds the simulation: a 6-degree-of-freedom flight component, a ship-systems component for buses, RCS, fuel, battery, oxygen and heat, telemetry, a caution-and-warning system with 14 warnings and a Master Alarm, cockpit gauges and the guidance computer. Input uses Unreal's Enhanced Input, designed controller-first with keyboard and mouse kept.</p>
 <h2>Flight model</h2>
 <p>Constant lunar gravity of 1.62 m/s² (halved in easy mode). Main engine thrust is throttle × 45 kN with a rate-limited response and a 10 % minimum; propellant flow follows thrust ÷ (Isp × g₀) with Isp 311 s, so the craft gets lighter as it burns. The centre of mass moves with propellant use, the gimbal trims slowly after it, and propellant slosh is modelled as a damped pendulum at 0.35 Hz.</p>
+<h2>Re-entry model</h2>
+<p>Earth Return uses its own flight code. Air density follows the 1976 US Standard Atmosphere. The capsule is a lifting body with a drag coefficient of 1.29 and a lift-to-drag ratio of 0.30, and rolling it is the only way to steer. Stagnation-point heating uses the Sutton–Graves relation. The equations are solved in steps of 0.02 s, also when time is compressed, and the parachutes enter as growing drag areas with a ten-second reefed stage. Winds aloft and Earth's rotation are not modelled.</p>
 <h2>Touchdown verdict</h2>
 <div class="table"><table><caption class="sr">Landing verdict limits</caption><thead><tr><th scope="col">Verdict</th><th scope="col">Vertical</th><th scope="col">Horizontal</th><th scope="col">Tilt</th></tr></thead><tbody>
 <tr><th scope="row">Success</th><td>≤ 3 m/s</td><td>≤ 1.5 m/s</td><td>≤ 12°</td></tr>
@@ -447,16 +477,16 @@ def page_tech(p):
 <h2>Cockpit instrumentation</h2>
 <p>No head-up display. The guidance computer is rendered into the physical screen so a phosphor shader treats it like the rest of the glass; the attitude ball, drum counters, needles and caution lamps all read live simulation values. Focus feedback is a faint glow on the control itself and a short controller pulse.</p>
 <h2>Rendering</h2>
-<p>On PC, Lumen, Nanite and virtual shadow maps are off. The cockpit uses static and stationary lighting with three sun-shadow cascades, 80 % internal resolution and temporal anti-aliasing. A self-test inside the packaged game checks 57 conditions, including the lighting settings, on every quality level.</p>
+<p>On PC, Lumen, Nanite and virtual shadow maps are off. The cockpit uses static and stationary lighting with three sun-shadow cascades, 80 % internal resolution and temporal anti-aliasing. A self-test inside the packaged game checks 67 conditions, including the lighting settings, on every quality level.</p>
 <h2>Known limits</h2>
 <ul><li>Gravity is constant: right below about 15 km, wrong for real orbits. The orbit is a scripted profile.</li><li>Only one PC has been measured.</li><li>Xbox Series S performance has not been measured; it needs a development kit.</li></ul>
 </article>
 <aside class="panel">
 <p class="kicker">Measured vs target</p>
-<p class="small muted">Demo_v14 · packaged Development build · 1920×1080 · 80 % internal resolution · Ryzen 5 2500U, 16 GB, Radeon RX 560X 4 GB</p>
+<p class="small muted">Demo_v16 · packaged Development build · 1920×1080 · 80 % internal resolution · Ryzen 5 2500U, 16 GB, Radeon RX 560X 4 GB</p>
 <div class="table"><table><thead><tr><th scope="col">Scene</th><th scope="col">Avg FPS</th><th scope="col">1 % low</th><th scope="col">GPU ms</th></tr></thead><tbody>
-<tr><th scope="row">Orbit</th><td>56.0</td><td>52.3</td><td>15.9</td></tr><tr><th scope="row">Descent</th><td>52.0</td><td>48.6</td><td>17.2</td></tr><tr><th scope="row">Menu (capped)</th><td>60.0</td><td>59.9</td><td>1.5</td></tr></tbody></table></div>
-<ul class="status-list"><li><span class="pill pill-verified">Measured</span><span>Game video memory 257–267 MB</span></li><li><span class="pill pill-verified">Measured</span><span>Process RAM about 1.0 GB</span></li><li><span class="pill pill-planned">Target</span><span>47–60 FPS and under 450 MB on the RX 560X — met</span></li><li><span class="pill pill-blocked">Target</span><span>60 FPS on Xbox Series S — not measured</span></li></ul>
+<tr><th scope="row">Orbit</th><td>56.4</td><td>53.5</td><td>15.9</td></tr><tr><th scope="row">Descent</th><td>52.1</td><td>48.4</td><td>17.2</td></tr><tr><th scope="row">Re-entry, cabin</th><td>54.0</td><td>50.9</td><td>16.4</td></tr><tr><th scope="row">Re-entry, outside</th><td>93.0</td><td>75.9</td><td>8.9</td></tr><tr><th scope="row">Parachutes</th><td>93.8</td><td>83.6</td><td>8.8</td></tr><tr><th scope="row">Splashdown</th><td>91.3</td><td>82.1</td><td>9.1</td></tr><tr><th scope="row">Menu (capped)</th><td>60.0</td><td>59.9</td><td>1.5</td></tr></tbody></table></div>
+<ul class="status-list"><li><span class="pill pill-verified">Measured</span><span>Game video memory 235–264 MB</span></li><li><span class="pill pill-verified">Measured</span><span>Process RAM about 1.0 GB</span></li><li><span class="pill pill-planned">Target</span><span>47–60 FPS and under 450 MB on the RX 560X — met</span></li><li><span class="pill pill-blocked">Target</span><span>60 FPS on Xbox Series S — not measured</span></li></ul>
 </aside>
 </section>"""
     return shell("technology/index.html", "Technology & Simulation", "How AETHER9 is built: Unreal Engine 5.8, a C++ flight and systems simulation, and measured performance on a Radeon RX 560X 4 GB.", body, p, active="technology/")
@@ -465,7 +495,7 @@ def page_tech(p):
 def page_press(p, media):
     up = "../"
     M = {m["id"]: m for m in media["items"]}
-    shots = "".join(f'<li><a href="{up}assets/media/{i}-l.webp" download>{e(M[i]["caption"])}</a> <span class="mono small muted">{e(M[i]["kind"])}</span></li>' for i in ("orbit", "dsky-console", "approach", "breaker-panel", "alarm-1202", "lander-render"))
+    shots = "".join(f'<li><a href="{up}assets/media/{i}-l.webp" download>{e(M[i]["caption"])}</a> <span class="mono small muted">{e(M[i]["kind"])}</span></li>' for i in ("er-hero", "er-mains", "er-plasma-window", "er-helicopter", "orbit", "dsky-console", "approach", "breaker-panel", "alarm-1202", "lander-render"))
     st = p["status"]
     body = f"""<section class="page-head wrap"><p class="kicker">Downloads &amp; Press</p><h1>Press kit.</h1><p class="lead">Facts, description and approved material for writing about AETHER9.</p></section>
 <section class="wrap prose-grid">
@@ -486,7 +516,7 @@ def page_press(p, media):
 </article>
 <aside class="panel">
 <p class="kicker">Fact sheet</p>
-<dl class="facts"><dt>Title</dt><dd>AETHER9</dd><dt>Developer</dt><dd>{e(p['developer'])}</dd><dt>Engine</dt><dd>{e(p['engine'])}</dd><dt>Platforms</dt><dd>{e(p['platforms'])}</dd><dt>Status</dt><dd>{e(st['phase'])} — {e(st['label'])}</dd><dt>Latest build</dt><dd>{e(st['latest_build'])}, {fmt(st['latest_build_date'])}</dd><dt>Release date</dt><dd>Not announced</dd><dt>Price</dt><dd>Not announced</dd><dt>AI content</dt><dd>Radio voices are synthetic speech; the menu backdrop is cut from an AI-generated image. Both will be declared on any store page.</dd></dl>
+<dl class="facts"><dt>Title</dt><dd>AETHER9</dd><dt>Developer</dt><dd>{e(p['developer'])}</dd><dt>Engine</dt><dd>{e(p['engine'])}</dd><dt>Platforms</dt><dd>{e(p['platforms'])}</dd><dt>Status</dt><dd>{e(st['phase'])} — {e(st['label'])}</dd><dt>Latest build</dt><dd>{e(st['latest_build'])}, {fmt(st['latest_build_date'])}</dd><dt>Release date</dt><dd>Not announced</dd><dt>Price</dt><dd>Not announced</dd><dt>AI content</dt><dd>Radio voices are synthetic speech. The menu backdrop, the Earth Return surface textures and its mission photographs are AI-generated images. All of this will be declared on any store page.</dd></dl>
 </aside>
 </section>"""
     return shell("press/index.html", "Downloads & Press", "AETHER9 press kit: fact sheet, description, logo and screenshots. No public build is available yet.", body, p, active="press/")
@@ -494,7 +524,9 @@ def page_press(p, media):
 
 def page_404(p):
     body = """<section class="wrap page-head notfound"><p class="kicker mono">PROG ALARM 404</p><h1>Signal lost.</h1><p class="lead">This page is not on the panel. It may have moved, or never existed.</p><p><a class="btn btn-primary" href="/aether9/">Return to the home page</a></p></section>"""
-    return shell("404.html", "Page not found", "Page not found.", body, p).replace('href="assets/', 'href="/aether9/assets/').replace('src="assets/', 'src="/aether9/assets/').replace('href="project/', 'href="/aether9/project/').replace('href="devlog/', 'href="/aether9/devlog/').replace('href="roadmap/', 'href="/aether9/roadmap/').replace('href="media/', 'href="/aether9/media/').replace('href="technology/', 'href="/aether9/technology/').replace('href="press/', 'href="/aether9/press/').replace('href="changelog/', 'href="/aether9/changelog/').replace('href="" aria-label', 'href="/aether9/" aria-label')
+    page = shell("404.html", "Page not found", "Page not found.", body, p)
+    # 404.html is served for any path, so every internal link must be absolute.
+    return re.sub(r'((?:href|src)=")(?!https?:|/|#|mailto:)([^"]*)', r"\1/aether9/\2", page)
 
 
 def feed(p, updates):
@@ -543,6 +575,7 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "assets", OUT / "assets")
+    H = sys.modules[__name__]
     pages = {
         "index.html": page_home(project, roadmap, updates, media),
         "project/index.html": page_project(project, roadmap),
@@ -552,6 +585,10 @@ def main():
         "media/index.html": page_media(project, media),
         "technology/index.html": page_tech(project),
         "press/index.html": page_press(project, media),
+        "earth-return/index.html": pages_mission.page_earth_return(H, project, load("earth_return.json"), media, load("reentry_profile.json")),
+        "spacecraft/index.html": pages_mission.page_spacecraft(H, project),
+        "experience/index.html": pages_experience.page_experience(H, project, media),
+        "manual/index.html": pages_mission.page_manual(H, project),
         "404.html": page_404(project),
     }
     for i, u in enumerate(updates):

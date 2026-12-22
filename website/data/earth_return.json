@@ -1,0 +1,355 @@
+{
+ "stages": [
+  {
+   "id": "lunar-departure",
+   "name": "Lunar departure",
+   "status": "Planned",
+   "kind": "illustration",
+   "media": "moon",
+   "figures": [
+    [
+     "Lunar orbit",
+     "about 110 km (Apollo)"
+    ],
+    [
+     "Orbital speed",
+     "about 1.6 km/s"
+    ]
+   ],
+   "text": "The landing crew is back aboard and the lander is left behind. The craft coasts around the Moon, out of radio contact on every far-side pass, while the crew aligns the guidance platform on the stars. Any error left in the platform now becomes a miss distance at Earth.",
+   "game": "Not in the game yet. The current Lunar Descent mission ends at touchdown, and Earth Return begins later on the way home."
+  },
+  {
+   "id": "trans-earth-injection",
+   "name": "Trans-Earth injection",
+   "status": "Planned",
+   "kind": "illustration",
+   "media": "tei",
+   "figures": [
+    [
+     "Speed change",
+     "about 1 km/s"
+    ],
+    [
+     "Burn time",
+     "about 2.5 minutes (Apollo 11)"
+    ]
+   ],
+   "text": "One engine, one burn, behind the Moon and out of sight of the ground. The service module engine adds roughly a kilometre per second and turns a closed lunar orbit into a path that ends at Earth. If it does not light, there is no second engine.",
+   "game": "Not in the game yet. It is the natural next step after ascent from the surface."
+  },
+  {
+   "id": "navigation-corrections",
+   "name": "Navigation corrections",
+   "status": "Planned",
+   "kind": "illustration",
+   "media": "correction",
+   "figures": [
+    [
+     "Typical correction",
+     "a few metres per second"
+    ],
+    [
+     "Corridor width",
+     "about 2 degrees"
+    ]
+   ],
+   "text": "The coast home lasts about two and a half days. Star sightings and ground tracking show how far the path has drifted, and short burns trim it. The target is narrow: too shallow and the capsule skips off the atmosphere, too steep and the deceleration is more than a crew can survive.",
+   "game": "The burns are not in the game yet. The corridor itself is real in the flight code: change the entry angle and the capsule skips out or breaks its g limit."
+  },
+  {
+   "id": "earth-approach",
+   "name": "Earth approach",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-earth-window",
+   "figures": [
+    [
+     "Altitude",
+     "20,000 to 2,500 km"
+    ],
+    [
+     "Speed",
+     "5.4 to 9.4 km/s"
+    ]
+   ],
+   "text": "Earth stops being a marble and becomes a place. Falling from 20,000 km, the capsule more than doubles its speed with the engine off. Gravity does all the work.",
+   "game": "The mission starts here. Earth grows in the cockpit window while the message unit shows altitude, speed and how much time is being compressed."
+  },
+  {
+   "id": "service-module-separation",
+   "name": "Service module separation",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-separation",
+   "figures": [
+    [
+     "Altitude",
+     "about 2,200 km"
+    ],
+    [
+     "Backup",
+     "separates at 900 km"
+    ]
+   ],
+   "text": "The service module carried the engine, the oxygen and the power. None of it can survive re-entry, so it is cut loose. From this moment the command module lives on its own batteries and has only small thrusters to turn itself.",
+   "game": "In Assisted mode it happens on its own. In Full Simulation the pilot gives the order, and a backup timer acts at 900 km."
+  },
+  {
+   "id": "atmospheric-interface",
+   "name": "Atmospheric interface",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-turn",
+   "figures": [
+    [
+     "Altitude",
+     "121.9 km"
+    ],
+    [
+     "Speed",
+     "11.0 km/s"
+    ],
+    [
+     "Angle",
+     "-6.5 degrees"
+    ]
+   ],
+   "text": "There is no edge to the atmosphere, so mission planners drew one: 400,000 feet. The capsule must arrive with its blunt end first. The shape is the trick: a blunt body pushes a shock wave ahead of it, and most of the heat stays in the gas instead of the shield.",
+   "game": "The capsule turns through 180 degrees with thruster puffs. In Full Simulation you turn it yourself, and arriving sideways burns through."
+  },
+  {
+   "id": "plasma-formation",
+   "name": "Plasma formation",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-plasma-window",
+   "figures": [
+    [
+     "Starts at",
+     "about 100 km"
+    ],
+    [
+     "Trigger",
+     "8 W/cm² at the stagnation point"
+    ]
+   ],
+   "text": "Air that cannot get out of the way is compressed until it glows. The ionised layer around the capsule blocks radio, and the crew flies the next minutes alone.",
+   "game": "Seen from the cabin, the glow streams past the window toward the wake. The radio goes quiet until the heating falls."
+  },
+  {
+   "id": "peak-heating",
+   "name": "Peak heating",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-heatshield",
+   "figures": [
+    [
+     "Peak heat flux",
+     "170 W/cm²"
+    ],
+    [
+     "Altitude",
+     "about 57 km"
+    ],
+    [
+     "Heat load by the end",
+     "17,400 J/cm²"
+    ]
+   ],
+   "text": "The shield is designed to be destroyed slowly. Its resin chars, melts and blows away, and carries the heat with it. This is ablation: the shield protects the crew by leaving.",
+   "game": "The shield brightens with the simulated heat flux and chars with the total heat load. The marks stay for the rest of the mission."
+  },
+  {
+   "id": "deceleration",
+   "name": "Deceleration",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-wake",
+   "figures": [
+    [
+     "Peak load",
+     "6.8 g"
+    ],
+    [
+     "Speed lost",
+     "11 km/s to 0.1 km/s"
+    ],
+    [
+     "Range flown",
+     "about 2,600 km"
+    ]
+   ],
+   "text": "The capsule is a poor wing, but it is a wing. Its centre of mass is offset, so it flies slightly tilted and makes lift: about a third of its drag. Rolling the capsule points that lift up or down. That is the only steering there is.",
+   "game": "An automatic pilot rolls the capsule in Assisted mode. In Full Simulation you roll it: lift up too long skips out, lift down reaches 15 g."
+  },
+  {
+   "id": "drogue-deployment",
+   "name": "Drogue deployment",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-drogue",
+   "figures": [
+    [
+     "Altitude",
+     "7.3 km"
+    ],
+    [
+     "Speed",
+     "114 m/s"
+    ],
+    [
+     "Canopies",
+     "2"
+    ]
+   ],
+   "text": "Two small parachutes come first. They steady the capsule and slow it enough for the big ones to survive opening.",
+   "game": "Lines pull out, the canopies fill in about two seconds, and the capsule swings. Open them above 220 m/s and they tear."
+  },
+  {
+   "id": "main-parachute-reefing",
+   "name": "Main parachute reefing",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-reefed",
+   "figures": [
+    [
+     "Altitude",
+     "3.3 km"
+    ],
+    [
+     "Reefed for",
+     "10 seconds"
+    ],
+    [
+     "Open area",
+     "9 percent"
+    ]
+   ],
+   "text": "If three huge canopies opened at once, the shock would tear them apart. A line around each skirt holds it nearly closed for a few seconds, then small cutters release it.",
+   "game": "The three canopies hang narrow and tall while the message unit counts down to release."
+  },
+  {
+   "id": "full-deployment",
+   "name": "Full parachute deployment",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-mains",
+   "figures": [
+    [
+     "Altitude",
+     "2.8 km"
+    ],
+    [
+     "Canopies",
+     "3"
+    ],
+    [
+     "Final speed",
+     "about 10 m/s"
+    ]
+   ],
+   "text": "The cutters fire, the canopies bloom, and the fall becomes a descent. Two good canopies are enough to live. Three are comfortable.",
+   "game": "The shape of each canopy is computed from the same opening ratio the flight code uses for drag. A fault test with two canopies hits the water at 12.5 m/s: hard, but survivable."
+  },
+  {
+   "id": "ocean-approach",
+   "name": "Ocean approach",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-ocean",
+   "figures": [
+    [
+     "Below",
+     "450 m"
+    ],
+    [
+     "Time from release",
+     "about 4 minutes"
+    ]
+   ],
+   "text": "Below the cloud deck the sea fills the view. There is nothing left to fly. The crew braces.",
+   "game": "The capsule passes through the cloud layer and the real ocean surface takes over from the distant one."
+  },
+  {
+   "id": "splashdown",
+   "name": "Splashdown",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-splash",
+   "figures": [
+    [
+     "Impact",
+     "10.2 m/s"
+    ],
+    [
+     "Success limit",
+     "11 m/s"
+    ],
+    [
+     "Survivable limit",
+     "15 m/s"
+    ]
+   ],
+   "text": "Water is hard at ten metres per second. The capsule hits at a slight angle, goes under, and comes back up. The parachutes are released at once so that the wind cannot drag it.",
+   "game": "The result comes from the simulated impact speed. Hit too fast and the mission is lost, however good the rest of the flight was."
+  },
+  {
+   "id": "flotation-collar",
+   "name": "Flotation collar",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-collar",
+   "figures": [
+    [
+     "Righting balloons",
+     "3"
+    ],
+    [
+     "Inflation",
+     "about 5 seconds"
+    ]
+   ],
+   "text": "Balloons on the nose keep the capsule upright. Swimmers then fasten an inflatable collar around it, so that it cannot sink with the hatch open.",
+   "game": "The balloons, the collar and a raft inflate and ride the same waves as the capsule. The swimmers are not modelled yet."
+  },
+  {
+   "id": "helicopter-recovery",
+   "name": "Helicopter recovery",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-helicopter",
+   "figures": [
+    [
+     "Approach",
+     "from about 560 m out"
+    ],
+    [
+     "Ship",
+     "on the horizon"
+    ]
+   ],
+   "text": "A naval helicopter finds the capsule, holds in its own rotor wind, and lifts the crew. The capsule follows later by crane.",
+   "game": "The helicopter flies in and holds station. Its model and the ship are placeholders built for this project. The hoist itself is not animated yet."
+  },
+  {
+   "id": "mission-complete",
+   "name": "Mission complete",
+   "status": "Verified",
+   "kind": "media",
+   "media": "er-archive",
+   "figures": [
+    [
+     "From entry to water",
+     "14.6 minutes"
+    ],
+    [
+     "Playing time",
+     "about five minutes"
+    ]
+   ],
+   "text": "The crew is home. What remains is a scorched cone, a stack of film and the numbers.",
+   "game": "The result is written to your flight records, and a short set of printed mission photographs closes the film. The photographs are AI-generated artwork and are labelled as such on this site."
+  }
+ ]
+}

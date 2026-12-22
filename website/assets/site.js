@@ -88,4 +88,66 @@
     document.addEventListener("click", function (ev) { if (menu.open && !menu.contains(ev.target)) menu.open = false; });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
   }
+
+  // ---- Earth Return: flight profile scrubber --------------------------------------
+  var dataEl = document.getElementById("profile-data"), scrub = document.getElementById("scrub");
+  if (dataEl && scrub) {
+    var rows = JSON.parse(dataEl.textContent), svg = document.getElementById("profile"), cur = document.getElementById("cursor");
+    var L = +svg.getAttribute("data-l"), R = +svg.getAttribute("data-r"), W = svg.viewBox.baseVal.width;
+    var peakI = 0; rows.forEach(function (r, i) { if (r[4] > rows[peakI][4]) peakI = i; });
+    var put = function (id, t) { document.getElementById(id).textContent = t; };
+    var stage = function (r, i) {
+      var a = r[1], t = r[0];
+      if (i === rows.length - 1) return "Splashdown";
+      if (a > 2200) return "Earth approach";
+      if (a > 500) return "Service module separation";
+      if (r[4] < 8 && i < peakI) return "Atmospheric interface";
+      if (r[4] < 100 && i < peakI) return "Plasma formation";
+      if (r[4] >= 60 && i <= peakI + 60 && a > 40) return "Peak heating";
+      if (a > 7.3) return "Deceleration";
+      if (a > 3.26) return "Drogue deployment";
+      if (a > 2.84) return "Main parachute reefing";
+      if (a > 0.45) return "Full parachute deployment";
+      return "Ocean approach";
+    };
+    var upd = function () {
+      var i = +scrub.value, r = rows[i], x = L + (W - L - R) * i / (rows.length - 1), t = r[0], s = stage(r, i);
+      cur.setAttribute("d", "M" + x.toFixed(1) + " 20V" + (svg.viewBox.baseVal.height - 40));
+      put("r-t", Math.abs(t) >= 600 ? (t / 60).toFixed(1) + " min" : t + " s");
+      put("r-a", r[1] >= 10 ? Math.round(r[1]).toLocaleString("en") + " km" : Math.round(r[1] * 1000).toLocaleString("en") + " m");
+      put("r-v", r[2] >= 1000 ? (r[2] / 1000).toFixed(1) + " km/s" : r[2] + " m/s");
+      put("r-g", r[3].toFixed(1) + " g"); put("r-q", Math.round(r[4]) + " W/cm\u00b2"); put("r-s", s);
+      scrub.setAttribute("aria-valuetext", s + ", " + document.getElementById("r-a").textContent);
+    };
+    scrub.addEventListener("input", upd);
+    svg.addEventListener("pointerdown", function (ev) {
+      var b = svg.getBoundingClientRect(), f = ((ev.clientX - b.left) / b.width * W - L) / (W - L - R);
+      scrub.value = Math.round(Math.max(0, Math.min(1, f)) * (rows.length - 1)); upd();
+    });
+    upd();
+  }
+
+  // ---- Earth Return: highlight the stage in view -----------------------------------
+  var rail = [].slice.call(document.querySelectorAll(".rail a"));
+  if (rail.length && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        rail.forEach(function (a) { if (a.getAttribute("data-stage") === x.target.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    [].forEach.call(document.querySelectorAll(".stage"), function (s) { io.observe(s); });
+  }
+
+  // ---- Spacecraft diagram ----------------------------------------------------------
+  var parts = [].slice.call(document.querySelectorAll(".part")), hots = [].slice.call(document.querySelectorAll(".hot"));
+  if (parts.length) {
+    var pick = function (id, scroll) {
+      parts.forEach(function (b) { var on = b.getAttribute("data-part") === id; b.setAttribute("aria-pressed", String(on)); if (on && scroll) b.scrollIntoView({ block: "nearest" }); });
+      hots.forEach(function (h) { h.classList.toggle("on", h.getAttribute("data-part") === id); });
+    };
+    parts.forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-part")); }); b.addEventListener("mouseenter", function () { pick(b.getAttribute("data-part")); }); });
+    hots.forEach(function (h) { h.addEventListener("click", function () { pick(h.getAttribute("data-part"), true); }); });
+    pick("shield");
+  }
 })();
