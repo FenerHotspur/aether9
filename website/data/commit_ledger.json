@@ -451,6 +451,37 @@
       "limits": "Menu input by controller was simulated. Never tested with a physical controller.",
       "update": "cinematic-menu-demo-v14",
       "reviewed": true
+    },
+    "cee51de": {
+      "date": "2026-12-22",
+      "kind": "website",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "",
+      "summary": "Merge of two lines of website work. No game change.",
+      "update": null,
+      "reviewed": true
+    },
+    "be2be03": {
+      "date": "2026-12-22",
+      "kind": "game",
+      "area": "PHYSICS",
+      "areas": [
+        "PHYSICS",
+        "GAMEPLAY"
+      ],
+      "verification": [
+        "editor",
+        "packaged",
+        "simulated-input"
+      ],
+      "evidence": "Packaged Demo_v18: self-test 112 of 113, launch to staging, surface visit and eight drop tests (Documentation/PHYSICS_WORLD_INTEGRITY_REPORT.md).",
+      "limits": "The arrival at the Moon without a correction burn fails in this build. No physical controller, no human test flight. Binary assets are committed separately.",
+      "summary": "Demo_v15 to v18 source: Earth return, opening film, helmet, lunar and Earth environments, expedition from launch to docking, career, historical archive and twelve physics fixes.",
+      "update": "leave-earth-demo-v18",
+      "reviewed": true
     }
   }
 }
