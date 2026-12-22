@@ -1,0 +1,33 @@
+10 a9.Bakis 0 -14
+13 HighResShot 960x540 filename=A9E_00_temel
+14 ShowFlag.DirectionalLights 0
+17 HighResShot 960x540 filename=A9E_01_gunes_yok
+18 ShowFlag.DirectionalLights 2
+18 ShowFlag.PointLights 0
+21 HighResShot 960x540 filename=A9E_02_nokta_yok
+22 ShowFlag.PointLights 2
+22 ShowFlag.SpotLights 0
+25 HighResShot 960x540 filename=A9E_03_spot_yok
+26 ShowFlag.SpotLights 2
+26 ShowFlag.RectLights 0
+29 HighResShot 960x540 filename=A9E_04_rect_yok
+30 ShowFlag.RectLights 2
+30 sg.ShadowQuality 3
+33 HighResShot 960x540 filename=A9E_05_golge3
+34 r.Shadow.CSM.MaxCascades 4
+37 HighResShot 960x540 filename=A9E_06_kaskad4
+38 sg.ShadowQuality 1
+38 ShowFlag.PostProcessing 0
+41 HighResShot 960x540 filename=A9E_07_pp_yok
+42 ShowFlag.PostProcessing 2
+42 ShowFlag.PostProcessMaterial 0
+45 HighResShot 960x540 filename=A9E_08_ppmat_yok
+46 ShowFlag.PostProcessMaterial 2
+46 r.ExposureOffset -3
+49 HighResShot 960x540 filename=A9E_09_ofset
+50 r.ExposureOffset 0
+50 sg.GlobalIlluminationQuality 3
+50 sg.PostProcessQuality 3
+53 HighResShot 960x540 filename=A9E_10_gi3pp3
+54 DumpConsoleCommands r.ExposureOffset
+56 quit

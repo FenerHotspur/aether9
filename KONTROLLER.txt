@@ -3,7 +3,7 @@ AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development
 
 BASLATMA
   Aether9.exe dosyasina cift tikla (A9_Demo_Kokpit haritasi). Once ANA MENU acilir:
-  NEW GAME hikayeyi baslatir. Menusuz dogrudan baslatmak icin:  Aether9.exe /Game/_Project/Maps/A9_Demo_Kokpit -A9Menu=0
+  Play Game > New Mission gorevi yorungeden baslatir; Mission Select > Final Approach 900 m'den baslatir. Menusuz dogrudan baslatmak icin:  Aether9.exe /Game/_Project/Maps/A9_Demo_Kokpit -A9Menu=0
   Hikaye dongusu kendiliginden baslar (karartmadan acilis, 900 m'den P63 alcalma).
   Dongu: 1 Uyanis -> 2 Gerilim / 1202 kirilmasi (~380 m) -> 3 Geri donus (1957 Zarya-1, ~9 sn)
          -> RSET ile alarmi sustur, P64/P66 ile in -> 4 Sonuc (yumusak / sert / kayip) -> otomatik yeniden baslar.
@@ -74,14 +74,14 @@ PANEL MODU (LB / Space basili ya da Y / Tab ile kilitli)
 
 RCS: cubuk birakilinca yonelim tutulur (ATT HOLD, 0.3 derece olu bant).
 Kumanda-kokpit eslemesini kapatmak icin (~ konsolu):  a9.PadSync 0   (ac: a9.PadSync 1)
-Eslemelerin ozeti duraklatma menusunde: CONTROLS. Ekranda tus ipucu gosterilmez.
+Eslemelerin ozeti menude: Options > Controls. Ekranda tus ipucu gosterilmez.
 
 ------------------------------------------------------------------------------
 GOREV REHBERI, INIS SONUCU VE KOLAY MOD
 ------------------------------------------------------------------------------
   Pencerenin altindaki ekran o anki adimi soyler (STEP 1/4 ... 4/4) ve hangi tusa basilacagini yazar;
   telsizdeki ses ayni talimati okur, ilgili kol ya da tus kokpitte yanip soner.
-  Kapatmak:  SETTINGS > MISSION GUIDE > OFF   (ya da -A9Rehber=0 / a9.Rehber 0)
+  Kapatmak:  Options > Flight > Mission Guide > Off   (ya da -A9Rehber=0 / a9.Rehber 0)
 
   Sonuc temas anindaki gercek hizla belirlenir:
     MISSION SUCCESS   dusey <= 3 m/s, yatay <= 1.5 m/s, egim <= 12 derece
@@ -89,8 +89,11 @@ GOREV REHBERI, INIS SONUCU VE KOLAY MOD
     MISSION FAILED    daha hizli / egik temas, devrilme ya da yakitin bitmesi (sebep ekranda yazar)
   Tekrar denemek icin PRO (D-pad sag / Enter); basilmazsa 25 sn sonra kendiliginden baslar.
 
-  SETTINGS > FLIGHT MODEL:  ASSISTED (kolay: arac dik durur, yercekimi yarim, ariza yok)
-                            FULL SIMULATION (gercek Ay yercekimi 1.62 m/s2, rastgele ariza)
+  Options > Flight > Flight Model:  Assisted (kolay: arac dik durur, yercekimi yarim, ariza yok)
+                                   Full Simulation (gercek Ay yercekimi 1.62 m/s2, rastgele ariza)
+  Options > Audio > Radio Captions   telsiz konusmalarini ekranin altinda yazar (varsayilan kapali)
+  Options > Controls                 Invert Pitch (ters egim), Look Speed (bakis hizi)
+  Flight Records                     onceki inisler: tarih, sonuc, hiz, yakit
   INSTRUMENT BACKLIGHT kadrani (sol alt panel): panel modunda D-pad sag/sol ya da fare tekerlegi.
 
 ------------------------------------------------------------------------------

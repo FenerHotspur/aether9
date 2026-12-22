@@ -100,7 +100,7 @@ namespace
 			{
 				Story->AbortOrbit();
 			}
-			const float AltM = Args.Num() > 0 ? FMath::Clamp(FCString::Atof(*Args[0]), 50.f, 3000.f) : 900.f;
+			const float AltM = Args.Num() > 0 ? FMath::Clamp(FCString::Atof(*Args[0]), 3.f, 3000.f) : 900.f;
 			const float VS = Args.Num() > 1 ? FMath::Clamp(FCString::Atof(*Args[1]), -60.f, 10.f) : -20.f;
 
 			const float CurrentAlt = FMath::Max(Craft->GetTelemetryComponent()->GetTelemetry().TrueAltitude, 0.f);

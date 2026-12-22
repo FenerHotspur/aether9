@@ -1,0 +1,24 @@
+10 a9.Bakis 0 -14
+10 a9.Yorunge atla
+14 a9.AyZemin 1 0.0004
+15.5 HighResShot 960x540 filename=A9Y_0_2300m
+17.0 a9.AyZemin 2 0.012
+18.5 HighResShot 960x540 filename=A9Y_1_2300m
+20.0 a9.AyZemin 3 0.02
+21.5 HighResShot 960x540 filename=A9Y_2_2300m
+23.0 a9.AyZemin 1.5 0.03
+24.5 HighResShot 960x540 filename=A9Y_3_2300m
+26.0 a9.AyZemin 1 0.045
+27.5 HighResShot 960x540 filename=A9Y_4_2300m
+29.0 a9.AyZemin 2 0.06
+30.5 HighResShot 960x540 filename=A9Y_5_2300m
+32.0 a9.Inis 900 -15
+36.0 a9.AyZemin 2 0.012
+37.5 HighResShot 960x540 filename=A9Y_6_900m
+39.0 a9.AyZemin 3 0.02
+40.5 HighResShot 960x540 filename=A9Y_7_900m
+42.0 a9.AyZemin 1.5 0.03
+43.5 HighResShot 960x540 filename=A9Y_8_900m
+45.0 a9.AyZemin 1 0.045
+46.5 HighResShot 960x540 filename=A9Y_9_900m
+48.0 quit

@@ -1,0 +1,14 @@
+10 a9.Bakis 0 -14
+10 a9.Yorunge atla
+15 Shot
+16 HighResShot 1280x720 filename=A9UF_1
+18 a9.AyZemin 0.7 0.11
+19.5 Shot
+20.5 HighResShot 1280x720 filename=A9UF_2
+22 a9.AyZemin 4 0.02
+23.5 Shot
+25 a9.AyZemin 0.7 0.02
+25 a9.TestPilot 1
+40 Shot
+55 Shot
+56 quit

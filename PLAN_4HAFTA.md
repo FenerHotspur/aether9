@@ -2,9 +2,9 @@
 Hedef: "iyi hissettiren, oynanabilir bir Ay inisi". Gun takvimi yok; her oturum bir adim, sirayla.
 - [~] A0 KOLAY MOD (2026-12-15): a9.Kolay=1 varsayilan -> cubuk serbestken arac duz tutulur + yercekimi yarim; derleme BASARILI. KALAN: SefBlood oynayip his; sonra Houston rehber sesi + siradaki kontrolu yakip sondurme.
 - [~] A1 (2026-12-15: otomatik test GECTI — PadSync PIE testi 59 adim, 0 hata, kod ayni; KALAN: SefBlood gercek kumanda ile 5 dk his testi): Inis kontrol hissi — kumanda ile gaz (TTCA) + RCS tepkisi PIE'de akici; cakisan tus yok.
-- [ ] A2: Inise gereken 3 gosterge dogru — radar irtifa, dikey hiz, yakit (C++ omurgasi var, yalniz dogrula/bagla).
-- [ ] A3: Inis sonucu — yumusak temas = basari, sert temas / yakit biterse = basarisiz (diegetic: CONTACT LIGHT, alarm, DSKY).
-- [ ] A4: Paketli kokpit parlakligi duzelt + tek paket (Demo_v10) + olcum (SefBlood onayiyla).
+- [x] A2 (2026-12-22, oz-test + paketli ucus): Inise gereken 3 gosterge dogru — radar irtifa, dikey hiz, yakit (C++ omurgasi var, yalniz dogrula/bagla).
+- [x] A3 (2026-12-22, dort sonuc paketli oyunda dogrulandi): Inis sonucu — yumusak temas = basari, sert temas / yakit biterse = basarisiz (diegetic: CONTACT LIGHT, alarm, DSKY).
+- [x] A4 (2026-12-22, Demo_v14): Paketli kokpit parlakligi duzelt + tek paket (Demo_v10) + olcum (SefBlood onayiyla).
 Gerisi (tam fizik, gorev hazirligi, ses, Ay titremesi...) SONRA. Asagidaki eski plan referans olarak duruyor.
 
 # Aether9 — 4 Haftalik Plan (gercek uzay simulasyonu)

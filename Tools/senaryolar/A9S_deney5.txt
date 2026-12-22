@@ -1,0 +1,19 @@
+10 a9.Bakis 0 -14
+10 a9.Yorunge atla
+14 HighResShot 960x540 filename=A9Z_0_temel
+15.5 ShowFlag.DynamicShadows 0
+17.0 HighResShot 960x540 filename=A9Z_1_golgesiz
+18.5 ShowFlag.DynamicShadows 2
+19.5 viewmode unlit
+21.0 HighResShot 960x540 filename=A9Z_2_unlit
+22.5 viewmode lit
+23.5 a9.Bakis 0 -40
+25.0 HighResShot 960x540 filename=A9Z_3_asagi
+26.5 a9.Bakis 0 -14
+26.5 a9.Inis 2300 -25
+31.5 HighResShot 960x540 filename=A9Z_4_inis2300
+33.0 a9.Inis 1500 -25
+37.0 HighResShot 960x540 filename=A9Z_5_inis1500
+38.5 a9.Inis 1000 -20
+42.5 HighResShot 960x540 filename=A9Z_6_inis1000
+44.0 quit

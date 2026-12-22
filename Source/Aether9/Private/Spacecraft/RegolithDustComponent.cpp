@@ -94,7 +94,8 @@ void URegolithDustComponent::TickComponent(float DeltaTime, ELevelTick TickType,
 	const USpacecraftFlightComponent* Flight = Owner->FindComponentByClass<USpacecraftFlightComponent>();
 
 	// ---- Kaynak yoğunluğu: itki × yakınlık ----
-	FVector Surface, Normal;
+	FVector Surface = FVector::ZeroVector;
+	FVector Normal = FVector::UpVector;
 	float DistanceM = 1.0e6f;
 	const bool bSurface = Telemetry && Telemetry->GetSurfacePoint(Surface, Normal, DistanceM);
 	const float Thrust = Flight ? Flight->GetActualThrottle() * Flight->GetThrustScale() : 0.f;

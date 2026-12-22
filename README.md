@@ -8,9 +8,11 @@ First-person lunar-lander cockpit game in Unreal Engine 5.8 (C++ + Blueprints/Ed
 1. Install Unreal Engine 5.8 (Epic Games Launcher) and Visual Studio 2022 with "Game development with C++".
 2. Right-click Aether9.uproject → Generate Visual Studio project files, or run Derle.bat / Kolay_Derle.bat (edit the engine path inside if UE is not in the default location).
 3. Open Aether9.uproject in the editor; Play In Editor (PIE).
-4. Package: Paketle_Demo_v9.bat (copy to a new version number first; packaging only with owner approval).
+4. Package: Paketle_Demo_v14.bat (copy to a new version number first; packaging only with owner approval).
 
 ## Handover documentation
 Start with **AI_HANDOVER.md**. Also: PROJECT_STATUS.md · ARCHITECTURE.md · BUILD_INSTRUCTIONS.md · TESTING.md · DEVELOPMENT_GUIDE.md · ROADMAP.md · CHANGELOG.md · CONTRIBUTING.md.
+
+Current state: **AETHER9_MASTER_COMPLETION_REGISTER.md** · AETHER9_TECHNICAL_AUDIT.md · AETHER9_QA_REPORT.md · AETHER9_PERFORMANCE_REPORT.md · AETHER9_BLOCKERS.md · AETHER9_CHANGELOG.md. Design and simulation: `Documentation/`. Store material: `Steam/`.
 
 Licence: all rights reserved by the owner (FenerHotspur). Public repository.

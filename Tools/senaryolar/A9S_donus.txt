@@ -1,0 +1,64 @@
+3 DisableAllScreenMessages
+9 a9.Bakis 0 -14
+10 a9.Yorunge atla
+14.0 a9.AyZeminDonus 0
+14.8 HighResShot 960x540 filename=A9SQ_000
+15.4 a9.AyZeminDonus 12
+16.2 HighResShot 960x540 filename=A9SQ_012
+16.8 a9.AyZeminDonus 24
+17.6 HighResShot 960x540 filename=A9SQ_024
+18.2 a9.AyZeminDonus 36
+19.0 HighResShot 960x540 filename=A9SQ_036
+19.6 a9.AyZeminDonus 48
+20.4 HighResShot 960x540 filename=A9SQ_048
+21.0 a9.AyZeminDonus 60
+21.8 HighResShot 960x540 filename=A9SQ_060
+22.4 a9.AyZeminDonus 72
+23.2 HighResShot 960x540 filename=A9SQ_072
+23.8 a9.AyZeminDonus 84
+24.6 HighResShot 960x540 filename=A9SQ_084
+25.2 a9.AyZeminDonus 96
+26.0 HighResShot 960x540 filename=A9SQ_096
+26.6 a9.AyZeminDonus 108
+27.4 HighResShot 960x540 filename=A9SQ_108
+28.0 a9.AyZeminDonus 120
+28.8 HighResShot 960x540 filename=A9SQ_120
+29.4 a9.AyZeminDonus 132
+30.2 HighResShot 960x540 filename=A9SQ_132
+30.8 a9.AyZeminDonus 144
+31.6 HighResShot 960x540 filename=A9SQ_144
+32.2 a9.AyZeminDonus 156
+33.0 HighResShot 960x540 filename=A9SQ_156
+33.6 a9.AyZeminDonus 168
+34.4 HighResShot 960x540 filename=A9SQ_168
+35.0 a9.AyZeminDonus 180
+35.8 HighResShot 960x540 filename=A9SQ_180
+36.4 a9.AyZeminDonus 192
+37.2 HighResShot 960x540 filename=A9SQ_192
+37.8 a9.AyZeminDonus 204
+38.6 HighResShot 960x540 filename=A9SQ_204
+39.2 a9.AyZeminDonus 216
+40.0 HighResShot 960x540 filename=A9SQ_216
+40.6 a9.AyZeminDonus 228
+41.4 HighResShot 960x540 filename=A9SQ_228
+42.0 a9.AyZeminDonus 240
+42.8 HighResShot 960x540 filename=A9SQ_240
+43.4 a9.AyZeminDonus 252
+44.2 HighResShot 960x540 filename=A9SQ_252
+44.8 a9.AyZeminDonus 264
+45.6 HighResShot 960x540 filename=A9SQ_264
+46.2 a9.AyZeminDonus 276
+47.0 HighResShot 960x540 filename=A9SQ_276
+47.6 a9.AyZeminDonus 288
+48.4 HighResShot 960x540 filename=A9SQ_288
+49.0 a9.AyZeminDonus 300
+49.8 HighResShot 960x540 filename=A9SQ_300
+50.4 a9.AyZeminDonus 312
+51.2 HighResShot 960x540 filename=A9SQ_312
+51.8 a9.AyZeminDonus 324
+52.6 HighResShot 960x540 filename=A9SQ_324
+53.2 a9.AyZeminDonus 336
+54.0 HighResShot 960x540 filename=A9SQ_336
+54.6 a9.AyZeminDonus 348
+55.4 HighResShot 960x540 filename=A9SQ_348
+57.0 quit

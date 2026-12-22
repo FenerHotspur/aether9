@@ -147,6 +147,7 @@ private:
 	TMap<FName, float> SaidAt;
 	TArray<FName> SpokenLog;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Voice;
+	UPROPERTY(Transient) TObjectPtr<class UA9CaptionWidget> Caption;
 	float RadioBusyUntil = 0.f;
 
 	// Klavye kısayolu (R = RSET, Enter = PRO): bırakma zamanı

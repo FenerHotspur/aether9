@@ -29,6 +29,12 @@
 #include "Misc/OutputDeviceRedirector.h"
 #include "Engine/OverlapResult.h"
 
+namespace
+{
+	TAutoConsoleVariable<float> CVarLookSpeed(TEXT("a9.BakisHizi"), 1.f, TEXT("Bakış hızı çarpanı (0.25 - 3). Menü: Options > Controls."));
+	TAutoConsoleVariable<int32> CVarInvertPitch(TEXT("a9.EgimTers"), 0, TEXT("Yunuslama ekseni: 0 = normal, 1 = ters. Menü: Options > Controls."));
+}
+
 AAstronautPawn::AAstronautPawn()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -414,7 +420,7 @@ void AAstronautPawn::ResetFlightInputs()
 
 void AAstronautPawn::HandleLook(const FInputActionValue& Value)
 {
-	LookInput = Value.Get<FVector2D>(); // Completed'da sıfır gelir
+	LookInput = Value.Get<FVector2D>() * FMath::Clamp(CVarLookSpeed.GetValueOnGameThread(), 0.25f, 3.f); // Completed'da sıfır gelir
 	if (!LookInput.IsNearlyZero())
 	{
 		bRecentering = false; // Oyuncu kontrolü geri aldı
@@ -685,6 +691,7 @@ void AAstronautPawn::HandleCockpitView(const FInputActionValue& Value)
 void AAstronautPawn::HandleAttitude(const FInputActionValue& Value)
 {
 	AttitudeInput = Value.Get<FVector2D>();
+	if (CVarInvertPitch.GetValueOnGameThread() != 0) { AttitudeInput.Y = -AttitudeInput.Y; }
 }
 
 void AAstronautPawn::HandleYaw(const FInputActionValue& Value)

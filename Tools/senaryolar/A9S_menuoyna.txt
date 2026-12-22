@@ -1,0 +1,24 @@
+2.0 DisableAllScreenMessages
+9.0 a9.MenuDurum bas
+9.0 a9.Pad Gamepad_FaceButton_Bottom
+9.6 a9.MenuDurum play
+9.6 a9.Pad Gamepad_FaceButton_Bottom
+12.3 a9.MenuDurum oyunda
+20.3 Shot showui
+21.3 a9.Pad Gamepad_Special_Right
+22.5 a9.MenuDurum duraklat
+22.5 a9.Pad Gamepad_FaceButton_Bottom
+23.1 a9.MenuDurum duraklat_play
+23.9 Shot showui
+24.9 a9.Pad Gamepad_FaceButton_Bottom
+25.9 a9.MenuDurum devam_edildi
+27.9 a9.Pad Gamepad_Special_Right
+29.4 a9.Pad Gamepad_DPad_Down
+29.8 a9.Pad Gamepad_DPad_Down
+30.2 a9.Pad Gamepad_FaceButton_Bottom
+30.8 a9.Pad Gamepad_DPad_Down
+31.2 a9.MenuDurum approach
+31.2 a9.Pad Gamepad_FaceButton_Bottom
+34.2 a9.MenuDurum approach_basladi
+43.2 Shot showui
+44.7 quit

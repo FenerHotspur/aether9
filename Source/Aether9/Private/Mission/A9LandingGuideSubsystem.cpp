@@ -29,6 +29,8 @@
 #include "Misc/Parse.h"
 #include "Mission/A9StoryLoopSubsystem.h"
 #include "Player/AstronautPawn.h"
+#include "Blueprint/UserWidget.h"
+#include "UI/A9CaptionWidget.h"
 #include "Sound/SoundBase.h"
 #include "Spacecraft/CautionWarningComponent.h"
 #include "Spacecraft/GuidanceComputerComponent.h"
@@ -46,6 +48,8 @@ namespace
 	TAutoConsoleVariable<FString> CVarUnit(TEXT("a9.RehberEkran"), TEXT("46 -27 0 23"),
 		TEXT("Mesaj ünitesi (pilot gözüne göre): mesafe_cm pitch yaw genislik_cm"));
 
+	TAutoConsoleVariable<int32> CVarCaptions(TEXT("a9.Altyazi"), 0,
+		TEXT("Telsiz altyazısı: 0 = kapalı (varsayılan), 1 = açık. Menü: Options > Audio."));
 	TAutoConsoleVariable<int32> CVarPilot(TEXT("a9.TestPilot"), 0,
 		TEXT("Test: rehberin yazdığı talimatı kendisi uygular (1). Oynanış doğrulaması içindir; gerçek kumanda testi değildir."));
 
@@ -360,6 +364,7 @@ void UA9LandingGuideSubsystem::StopRadio()
 {
 	Queue.Reset();
 	if (Voice) { Voice->Stop(); }
+	if (Caption) { Caption->HideLine(); }
 	RadioBusyUntil = Clock + 0.15f;
 }
 
@@ -382,6 +387,14 @@ void UA9LandingGuideSubsystem::TickRadio()
 	}
 	Voice = UGameplayStatics::SpawnSound2D(this, S, 1.f);
 	RadioBusyUntil = Clock + S->GetDuration() + 0.5f;
+	if (CVarCaptions.GetValueOnGameThread() != 0)
+	{
+		APlayerController* PC = GetWorld()->GetFirstPlayerController();
+		if (!Caption && PC) { Caption = CreateWidget<UA9CaptionWidget>(PC, UA9CaptionWidget::StaticClass()); }
+		if (Caption && !Caption->IsInViewport()) { Caption->AddToViewport(10); }
+		const bool bShown = Caption && Caption->ShowLine(Line, S->GetDuration() + 0.4f);
+		UE_LOG(LogA9Guide, Display, TEXT("[A9] Altyazı: %s"), bShown ? *UA9CaptionWidget::TextFor(Line) : TEXT("METIN YOK"));
+	}
 }
 
 // ---------------------------------------------------------------------------

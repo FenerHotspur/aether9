@@ -1,0 +1,26 @@
+10 a9.Bakis 0 -14
+12 HighResShot 960x540 filename=A9D_a0_temel
+13 r.SkylightIntensityMultiplier 0
+16 HighResShot 960x540 filename=A9D_a1_gok0
+17 r.SkylightIntensityMultiplier 0.05
+20 HighResShot 960x540 filename=A9D_a2_gok005
+21 r.SkylightIntensityMultiplier 1
+21.5 r.DistanceFieldAO 1
+25 HighResShot 960x540 filename=A9D_a3_dfao
+26 r.DistanceFieldAO 0
+26.5 r.EyeAdaptationQuality 0
+29 HighResShot 960x540 filename=A9D_a4_adapt0
+30 r.EyeAdaptationQuality 2
+31 a9.Yorunge atla
+35 HighResShot 960x540 filename=A9D_b0_temel
+36 r.SkylightIntensityMultiplier 0
+39 HighResShot 960x540 filename=A9D_b1_gok0
+40 a9.Bakis 20 -45
+42 HighResShot 960x540 filename=A9D_b2_gok0_dsky
+43 a9.Bakis 0 -14
+43.5 a9.Inis 60 -2
+47 HighResShot 960x540 filename=A9D_c1_gok0_alcak
+48 r.SkylightIntensityMultiplier 1
+49 r.DistanceFieldAO 1
+52 HighResShot 960x540 filename=A9D_c2_dfao_alcak
+56 quit

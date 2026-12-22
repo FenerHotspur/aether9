@@ -1,0 +1,24 @@
+10 a9.Bakis 0 -14
+10 r.Shadow.CSM.MaxCascades 2
+13 HighResShot 960x540 filename=A9G_00_k2
+14 r.Shadow.CSM.MaxCascades 3
+17 HighResShot 960x540 filename=A9G_01_k3
+18 a9.KabinDolgu 3
+21 HighResShot 960x540 filename=A9G_02_k3_d3
+22 a9.KabinDolgu 6
+25 HighResShot 960x540 filename=A9G_03_k3_d6
+26 a9.KabinDolgu 12
+29 HighResShot 960x540 filename=A9G_04_k3_d12
+30 a9.KabinDolgu 6
+30 a9.Bakis 20 -45
+33 HighResShot 960x540 filename=A9G_05_d6_dsky
+34 a9.Bakis -60 -20
+37 HighResShot 960x540 filename=A9G_06_d6_sol
+38 a9.Bakis 0 -14
+38 a9.Yorunge atla
+42 HighResShot 960x540 filename=A9G_07_d6_2500m
+43 a9.Inis 500 -12
+47 HighResShot 960x540 filename=A9G_08_d6_500m
+48 r.Shadow.CSM.MaxCascades 2
+51 HighResShot 960x540 filename=A9G_09_k2_d6
+53 quit

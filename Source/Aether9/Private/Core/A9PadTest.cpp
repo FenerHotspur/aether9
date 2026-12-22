@@ -11,9 +11,21 @@
 
 #include "CoreMinimal.h"
 #include "Containers/Ticker.h"
+#include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
+#include "Engine/World.h"
+#include "Engine/TextureRenderTarget2D.h"
+#include "HAL/FileManager.h"
+#include "ImageUtils.h"
+#include "Misc/Paths.h"
+#include "Slate/WidgetRenderer.h"
 #include "Framework/Application/SlateApplication.h"
 #include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
+#include "UI/A9MainMenuWidget.h"
+#include "Engine/UserInterfaceSettings.h"
+#include "UI/A9MenuSubsystem.h"
+#include "Widgets/SWindow.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Pad, Log, All);
 
@@ -82,5 +94,66 @@ namespace
 				}), static_cast<float>(Hold));
 			}
 			UE_LOG(LogA9Pad, Display, TEXT("[A9] a9.Pad %s %.2f %.2fs"), *Key.ToString(), Value, Hold);
+		}));
+
+	// a9.Fare <x 0..1> <y 0..1> [sol|sag]  : fareyi pencere oranıyla taşır, istenirse tıklar (Slate'in gerçek fare yolu).
+	FAutoConsoleCommand CmdMouse(
+		TEXT("a9.Fare"),
+		TEXT("Test: fare hareketi / tiklamasi. a9.Fare <x 0..1> <y 0..1> [sol|sag]"),
+		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args)
+		{
+			TSharedPtr<SWindow> Window = GEngine && GEngine->GameViewport ? GEngine->GameViewport->GetWindow() : nullptr;
+			if (Args.Num() < 2 || !Window.IsValid()) { return; }
+			const FSlateRect R = Window->GetClientRectInScreen();
+			const FVector2D Pos(R.Left + (R.Right - R.Left) * FCString::Atof(*Args[0]), R.Top + (R.Bottom - R.Top) * FCString::Atof(*Args[1]));
+			FSlateApplication& App = FSlateApplication::Get();
+			const FVector2D Last = App.GetCursorPos();
+			App.SetCursorPos(Pos);
+			const TSet<FKey> None;
+			App.ProcessMouseMoveEvent(FPointerEvent(0, Pos - FVector2D(6.0, 0.0), Last, None, EKeys::Invalid, 0.f, FModifierKeysState()));
+			App.ProcessMouseMoveEvent(FPointerEvent(0, Pos, Pos - FVector2D(6.0, 0.0), None, EKeys::Invalid, 0.f, FModifierKeysState()));
+			if (Args.Num() > 2)
+			{
+				const FKey Button = Args[2] == TEXT("sag") ? EKeys::RightMouseButton : EKeys::LeftMouseButton;
+				TSet<FKey> Down;
+				Down.Add(Button);
+				App.ProcessMouseButtonDownEvent(Window->GetNativeWindow(), FPointerEvent(0, Pos, Pos, Down, Button, 0.f, FModifierKeysState()));
+				App.ProcessMouseButtonUpEvent(FPointerEvent(0, Pos, Pos, None, Button, 0.f, FModifierKeysState()));
+			}
+			UE_LOG(LogA9Pad, Display, TEXT("[A9] a9.Fare %.0f %.0f %s"), Pos.X, Pos.Y, Args.Num() > 2 ? *Args[2] : TEXT("-"));
+		}));
+
+	// a9.MenuCiz <en> <boy> <ad> : menüyü ekrandan bağımsız boyutta (1440p, 4K, 21:9) dokuya çizer ve PNG kaydeder.
+	FAutoConsoleCommandWithWorldAndArgs CmdMenuDraw(
+		TEXT("a9.MenuCiz"),
+		TEXT("Test: menuyu istenen boyutta PNG olarak cizer. a9.MenuCiz <en> <boy> <ad>"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			const UA9MenuSubsystem* S = World ? World->GetSubsystem<UA9MenuSubsystem>() : nullptr;
+			UA9MainMenuWidget* W = S && S->IsMenuOpen() ? S->GetMenuWidget() : nullptr;
+			if (Args.Num() < 3 || !W) { return; }
+			const FIntPoint Size(FCString::Atoi(*Args[0]), FCString::Atoi(*Args[1]));
+			const float Scale = GetDefault<UUserInterfaceSettings>()->GetDPIScaleBasedOnSize(Size);
+			UTextureRenderTarget2D* RT = NewObject<UTextureRenderTarget2D>();
+			RT->RenderTargetFormat = RTF_RGBA8;
+			RT->ClearColor = FLinearColor::Black;
+			RT->InitAutoFormat(Size.X, Size.Y);
+			RT->UpdateResourceImmediate(true);
+			FWidgetRenderer Renderer(true, true);
+			for (int32 i = 0; i < 3; ++i) { Renderer.DrawWidget(RT, W->TakeWidget(), Scale, FVector2D(Size), 0.016f); }
+			FlushRenderingCommands();
+			const FString Path = FPaths::ScreenShotDir() / (Args[2] + TEXT(".png"));
+			if (TUniquePtr<FArchive> Ar{ IFileManager::Get().CreateFileWriter(*Path) }) { FImageUtils::ExportRenderTarget2DAsPNG(RT, *Ar); }
+			UE_LOG(LogA9Pad, Display, TEXT("[A9] MENU cizim %dx%d olcek %.3f -> %s"), Size.X, Size.Y, Scale, *Path);
+		}));
+
+	FAutoConsoleCommandWithWorldAndArgs CmdMenuState(
+		TEXT("a9.MenuDurum"),
+		TEXT("Menu durumunu gunluge yazar: panel, secim, deger."),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			const UA9MenuSubsystem* S = World ? World->GetSubsystem<UA9MenuSubsystem>() : nullptr;
+			const UA9MainMenuWidget* W = S && S->IsMenuOpen() ? S->GetMenuWidget() : nullptr;
+			UE_LOG(LogA9Pad, Display, TEXT("[A9] MENU %s | %s"), Args.Num() ? *FString::Join(Args, TEXT(" ")) : TEXT("-"), W ? *W->GetDebugState() : TEXT("kapali"));
 		}));
 }

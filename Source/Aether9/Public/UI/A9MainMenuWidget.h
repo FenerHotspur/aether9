@@ -1,8 +1,13 @@
 // A9MainMenuWidget.h
-// Ana menü (UMG, tamamen C++ ile kurulur; tasarımcı varlığı gerekmez). Sol üstte yay + yıldız parlaması
-// ve geniş aralıklı AETHER9 logosu, sol hizalı menü yığını (CONTINUE / NEW GAME / SETTINGS / CREDITS / QUIT),
-// seçili satırda sağa doğru sönen kum/altın çubuk ve ▶ işareti, sol altta sürüm yazısı.
-// Klavye, gamepad ve fare ile gezilir; eylemler UA9MenuSubsystem'e iletilir.
+// Sinematik ana menü (UMG, tamamen C++ ile kurulur). Katmanlar: dev Ay plakası + ayrı sürüklenen komuta modülü +
+// yıldız uzantısı (21:9) + tek ucuz CRT/film greni malzemesi; üstünde SafeZone içinde sol-alt ızgara.
+// Klavye, gamepad ve fare aynı tek seçimi yönetir; eylemler UA9MenuSubsystem'e iletilir.
+//
+//   Play Game      -> Continue / New Mission
+//   Options        -> Video / Audio / Controls / Flight / Credits
+//   Mission Select -> Lunar Descent / Final Approach
+//   Flight Records -> Aether9_FlightLog kayıtları
+//   Exit Program
 
 #pragma once
 
@@ -10,13 +15,16 @@
 #include "Blueprint/UserWidget.h"
 #include "A9MainMenuWidget.generated.h"
 
-class UBorder;
+class UCanvasPanel;
+class UCanvasPanelSlot;
 class UImage;
+class UMaterialInstanceDynamic;
 class USizeBox;
 class UTextBlock;
 class UTexture2D;
 class UVerticalBox;
 class UA9MenuSubsystem;
+struct FStandaloneCompositeFont;
 
 UENUM(BlueprintType)
 enum class EA9MenuPanel : uint8
@@ -24,8 +32,31 @@ enum class EA9MenuPanel : uint8
 	Main,
 	Settings,
 	Credits,
-	Controls
+	Controls,
+	Play,
+	Missions,
+	Records,
+	Video,
+	Audio,
+	Flight
 };
+
+enum class EA9MenuItem : uint8
+{
+	Info,
+	// Ana
+	Play, Options, Missions, Records, Exit,
+	// Play Game
+	Continue, NewMission,
+	// Mission Select
+	MissionDescent, MissionApproach,
+	// Options
+	Video, Audio, Controls, Flight, Credits,
+	// Değerler
+	Quality, Resolution, WindowMode, FrameLimit, Volume, FlightModel, Guide, Device, Captions, InvertPitch, LookSpeed
+};
+
+enum class EA9MenuRowKind : uint8 { Action, Stepper, Slider, Info };
 
 USTRUCT()
 struct FA9MenuRow
@@ -34,10 +65,18 @@ struct FA9MenuRow
 
 	UPROPERTY() TObjectPtr<USizeBox> Box;
 	UPROPERTY() TObjectPtr<UImage> Bar;
-	UPROPERTY() TObjectPtr<UImage> Arrow;
-	UPROPERTY() TObjectPtr<UImage> Divider;
 	UPROPERTY() TObjectPtr<UTextBlock> Label;
+	UPROPERTY() TObjectPtr<UTextBlock> Value;
+	UPROPERTY() TObjectPtr<UTextBlock> ArrowL;
+	UPROPERTY() TObjectPtr<UTextBlock> ArrowR;
+	UPROPERTY() TObjectPtr<USizeBox> Track;
+	UPROPERTY() TObjectPtr<USizeBox> Fill;
+	EA9MenuItem Item = EA9MenuItem::Info;
+	EA9MenuRowKind Kind = EA9MenuRowKind::Action;
+	FString Description;
 	bool bEnabled = true;
+
+	bool IsSelectable() const { return bEnabled && Kind != EA9MenuRowKind::Info; }
 };
 
 UCLASS()
@@ -61,7 +100,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
 	void ActivateSelected();
 
-	/** Ayarlar panelinde değeri değiştirir (-1 / +1). */
+	/** Seçili değeri değiştirir (-1 / +1). */
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
 	void AdjustSetting(int32 Direction);
 
@@ -69,12 +108,12 @@ public:
 	void Back();
 
 	UFUNCTION(BlueprintPure, Category = "Aether9|Menu")
-	int32 GetSelectedIndex() const;
+	int32 GetSelectedIndex() const { return Index; }
 
 	UFUNCTION(BlueprintPure, Category = "Aether9|Menu")
 	EA9MenuPanel GetPanel() const { return Panel; }
 
-	/** Test: "panel=Main sec=1 satir=NEW GAME devam=0 ..." */
+	/** Test: "panel=Main sec=0 satir=Play Game deger= aygit=klavye" */
 	UFUNCTION(BlueprintPure, Category = "Aether9|Menu")
 	FString GetDebugState() const;
 
@@ -84,37 +123,62 @@ protected:
 	virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
 	virtual FReply NativeOnMouseMove(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
 	virtual FReply NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
+	virtual FReply NativeOnMouseButtonUp(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
 
 private:
 	void BuildTree();
-	FA9MenuRow MakeRow(UVerticalBox* Parent, const FString& Text, float Width, float Height, float Gap);
-	UBorder* MakePanel(const FString& Title, UVerticalBox*& OutBody);
-	void Refresh();
-	void RefreshSettingsLabels();
+	void BuildRows();
+	void AddRow(EA9MenuItem Item, EA9MenuRowKind Kind, const FString& Label, const FString& Description, bool bEnabled = true, const FString& Value = FString());
 	void OpenPanel(EA9MenuPanel NewPanel);
-	TArray<FA9MenuRow>& ActiveRows();
-	const TArray<FA9MenuRow>& ActiveRows() const;
-	int32& ActiveIndexRef();
+	void Refresh();
+	void RefreshValues();
+	void RefreshPrompt();
+	void SetGamepad(bool bInGamepad);
+	void RunAfterFade(TFunction<void()> Action);
+	void SetVolumeFromMouse(const FPointerEvent& InMouseEvent);
+	void UpdateBackground(const FGeometry& MyGeometry);
 	int32 HitRow(const FPointerEvent& InMouseEvent) const;
+	FString ValueFor(EA9MenuItem Item) const;
 	UTexture2D* Tex(const TCHAR* Name) const;
-	FSlateFontInfo Font(int32 Size, const TCHAR* Face, int32 Spacing) const;
+	FSlateFontInfo Font(float Size, bool bMedium = false, int32 Spacing = 0) const;
+	UTextBlock* MakeText(const FString& Text, const FSlateFontInfo& InFont, const FLinearColor& Color);
+	UImage* MakeBlock(const FLinearColor& Color);
 
-	UPROPERTY(Transient) TArray<FA9MenuRow> MainRows;
-	UPROPERTY(Transient) TArray<FA9MenuRow> SettingsRows;
-	UPROPERTY(Transient) TArray<FA9MenuRow> CreditsRows;
-	UPROPERTY(Transient) TArray<FA9MenuRow> ControlsRows;
-	UPROPERTY(Transient) TObjectPtr<UBorder> SettingsPanel;
-	UPROPERTY(Transient) TObjectPtr<UBorder> CreditsPanel;
-	UPROPERTY(Transient) TObjectPtr<UBorder> ControlsPanel;
-	UPROPERTY(Transient) TObjectPtr<UImage> Scanlines;
-	UPROPERTY(Transient) TObjectPtr<UImage> StarFlare;
+	// ---- Arka plan ----
+	UPROPERTY(Transient) TObjectPtr<UImage> Moon;
+	UPROPERTY(Transient) TObjectPtr<UImage> Module;
+	UPROPERTY(Transient) TObjectPtr<UImage> Stars;
+	UPROPERTY(Transient) TObjectPtr<UImage> Dim;
+	UPROPERTY(Transient) TObjectPtr<UImage> Crt;
+	UPROPERTY(Transient) TObjectPtr<UImage> BlackOut;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> CrtMID;
+	// ---- İçerik ----
+	UPROPERTY(Transient) TObjectPtr<UCanvasPanel> Content;
+	UPROPERTY(Transient) TObjectPtr<UWidget> TitleBlock;
+	UPROPERTY(Transient) TObjectPtr<UVerticalBox> RowStack;
+	UPROPERTY(Transient) TObjectPtr<UTextBlock> Header;
+	UPROPERTY(Transient) TObjectPtr<UImage> Divider;
+	UPROPERTY(Transient) TObjectPtr<UTextBlock> DescriptionText;
+	UPROPERTY(Transient) TObjectPtr<UWidget> PromptBox;
+	UPROPERTY(Transient) TObjectPtr<UTextBlock> PromptGlyph;
+	UPROPERTY(Transient) TArray<FA9MenuRow> Rows;
 
+	TSharedPtr<FStandaloneCompositeFont> MenuFont;
 	TWeakObjectPtr<UA9MenuSubsystem> Owner;
 	EA9MenuPanel Panel = EA9MenuPanel::Main;
-	int32 MainIndex = 0;
-	int32 SettingsIndex = 0;
-	int32 CreditsIndex = 0;
-	int32 ControlsIndex = 0;
+	TMap<uint8, int32> LastIndex;
+	int32 Index = 0;
+	bool bContinue = false;
+	bool bGamepad = false;
+	bool bControlsGamepad = true;
+	bool bDraggingVolume = false;
 	float Time = 0.f;
+	float PanelFade = 1.f;
+	float BlackAlpha = 1.f;
+	float BlackTarget = 0.f;
+	float BlackSpeed = 1.f;
+	float DimAlpha = 0.f;
+	float FlickerAt = 7.f;
+	TFunction<void()> PendingAction;
 	FVector2D LastMousePos = FVector2D(-1.f, -1.f);
 };

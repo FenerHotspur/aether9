@@ -1,0 +1,54 @@
+2.0 DisableAllScreenMessages
+9.0 a9.MenuCiz 1920 1080 A9V13_menu
+10.0 a9.Pad Gamepad_DPad_Down
+10.4 a9.MenuDurum >Options
+10.5 a9.Pad Gamepad_FaceButton_Bottom
+11.0 a9.MenuDurum Options
+11.1 a9.Pad Gamepad_FaceButton_Bottom
+11.5 a9.MenuDurum Video
+11.6 a9.Pad Gamepad_DPad_Left
+12.1 a9.MenuDurum kalite_low
+12.2 a9.MenuCiz 1920 1080 A9V13_video
+13.2 a9.Pad Gamepad_FaceButton_Right
+13.6 a9.MenuDurum geri
+13.7 a9.Pad Gamepad_DPad_Down
+14.2 a9.MenuDurum >Audio
+14.3 a9.Pad Gamepad_FaceButton_Bottom
+14.7 a9.MenuDurum Audio
+14.8 a9.Pad Gamepad_DPad_Left
+15.3 a9.MenuDurum ses90
+15.4 a9.Pad Gamepad_DPad_Down
+15.8 a9.MenuDurum >Captions
+15.9 a9.Pad Gamepad_DPad_Right
+16.4 a9.MenuDurum altyazi_acik
+16.5 a9.MenuCiz 1920 1080 A9V13_audio
+17.5 a9.Pad Gamepad_FaceButton_Right
+17.9 a9.MenuDurum geri
+18.0 a9.Pad Gamepad_DPad_Down
+18.5 a9.MenuDurum >Controls
+18.6 a9.Pad Gamepad_FaceButton_Bottom
+19.0 a9.MenuDurum Controls
+19.1 a9.Pad Gamepad_DPad_Right
+19.6 a9.MenuDurum ters_acik
+19.7 a9.Pad Gamepad_DPad_Down
+20.1 a9.MenuDurum >LookSpeed
+20.2 a9.Pad Gamepad_DPad_Right
+20.7 a9.MenuDurum bakis125
+20.8 a9.Pad Gamepad_DPad_Down
+21.2 a9.MenuDurum >Layout
+21.3 a9.Pad Gamepad_DPad_Right
+21.8 a9.MenuDurum klavye
+21.9 a9.MenuCiz 1920 1080 A9V13_controls
+22.9 a9.Pad Gamepad_FaceButton_Right
+23.3 a9.MenuDurum geri
+23.4 a9.Pad Gamepad_DPad_Down
+23.9 a9.MenuDurum >Flight
+24.0 a9.Pad Gamepad_FaceButton_Bottom
+24.4 a9.MenuDurum Flight
+24.6 a9.Pad Gamepad_DPad_Right
+25.0 a9.MenuDurum tam_sim
+25.1 a9.Pad Gamepad_DPad_Down
+25.6 a9.MenuDurum >Guide
+25.7 a9.Pad Gamepad_DPad_Right
+26.1 a9.MenuDurum rehber_kapali
+27.2 quit

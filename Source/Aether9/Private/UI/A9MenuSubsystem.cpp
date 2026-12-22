@@ -4,9 +4,12 @@
 
 #include "AudioDevice.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Components/AudioComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/Console.h"
 #include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
 #include "Engine/PointLight.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/StaticMeshActor.h"
@@ -18,6 +21,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Materials/MaterialInterface.h"
+#include "Misc/App.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "Mission/A9StoryLoopSubsystem.h"
@@ -100,14 +104,20 @@ void UA9MenuSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		CVarMenu->Set(CmdValue, ECVF_SetByCommandline);
 	}
 	SndMove = LoadObject<USoundBase>(nullptr, TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik.SW_A9_SalterKlik"), nullptr, LOAD_NoWarn | LOAD_Quiet);
-	SndConfirm = LoadObject<USoundBase>(nullptr, TEXT("/Game/_Project/Audio/A9/SW_A9_DSKYTus.SW_A9_DSKYTus"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	SndConfirm = LoadObject<USoundBase>(nullptr, TEXT("/Game/_Project/Audio/A9/SW_A9_KapakKapa.SW_A9_KapakKapa"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	SndBack = LoadObject<USoundBase>(nullptr, TEXT("/Game/_Project/Audio/A9/SW_A9_SalterBirak.SW_A9_SalterBirak"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	SndHum = LoadObject<USoundBase>(nullptr, TEXT("/Game/_Project/Audio/A9/SW_A9_KabinOrtam.SW_A9_KabinOrtam"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	SndStatic = LoadObject<USoundBase>(nullptr, TEXT("/Game/_Project/Audio/A9/SW_A9_TelsizParazit.SW_A9_TelsizParazit"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 	LoadGameplaySettings();
+	// Motorun geliştirme uyarıları (ör. "REFLECTION CAPTURES NEED TO BE REBUILT") oyuncunun ekranında görünmesin.
+	if (!GIsEditor) { GAreScreenMessagesEnabled = false; }
 	bPendingShow = ShouldShowForWorld(InWorld);
 	PendingTime = 0.f;
 }
 
 void UA9MenuSubsystem::Deinitialize()
 {
+	SetWorldRendering(true);
 	if (GIsEditor && GEditorSettingsTouched)
 	{
 		Scalability::SetQualityLevels(GOrigQuality);
@@ -128,7 +138,9 @@ bool UA9MenuSubsystem::IsMenuOpen() const
 
 bool UA9MenuSubsystem::CanContinue() const
 {
-	return bSessionActive || UGameplayStatics::DoesSaveGameExist(TEXT("Aether9_Legacy"), 0);
+	return bSessionActive || UGameplayStatics::DoesSaveGameExist(TEXT("Aether9_Legacy"), 0)
+		|| UGameplayStatics::DoesSaveGameExist(TEXT("Aether9_FlightLog"), 0)
+		|| (FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit")) && UGameplayStatics::DoesSaveGameExist(TEXT("Aether9_FlightLog_Test"), 0));
 }
 
 // ---------------------------------------------------------------------------
@@ -185,6 +197,8 @@ void UA9MenuSubsystem::ShowMenu(bool bPauseGame)
 		Widget->AddToViewport(50);
 	}
 	Widget->ResetState(CanContinue());
+	SetWorldRendering(false);   // menü tam ekranı kaplar: arkadaki kokpit çizilmez (GPU boşa çalışmasın)
+	NextStatic = FMath::FRandRange(6.f, 14.f);
 
 	FInputModeUIOnly Mode;
 	Mode.SetWidgetToFocus(Widget->TakeWidget());
@@ -210,6 +224,12 @@ void UA9MenuSubsystem::HideMenu()
 {
 	UWorld* World = GetWorld();
 	APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+	SetWorldRendering(true);
+	if (Hum)
+	{
+		Hum->FadeOut(0.4f, 0.f);
+		Hum = nullptr;
+	}
 	if (Widget)
 	{
 		Widget->RemoveFromParent();
@@ -249,27 +269,33 @@ void UA9MenuSubsystem::ActionContinue()
 		HideMenu();     // oturuma kaldığı yerden dön
 		return;
 	}
-	// İlk açılış + kalıcı kayıt: görev döngüsü kaydedilmiş tarihin üstüne devam eder.
+	// İlk açılış + kayıt: yörünge daha önce uçuldu, motorlu alçalmadan devam edilir.
+	StartSession(false);
+}
+
+void UA9MenuSubsystem::StartSession(bool bFromOrbit)
+{
 	HideMenu();
 	if (UA9StoryLoopSubsystem* Story = GetWorld()->GetSubsystem<UA9StoryLoopSubsystem>())
 	{
 		Story->SetEnabled(true);
-		Story->RestartLoop();
+		if (bFromOrbit) { Story->RestartLoop(); }
+		else { Story->RestartFromDescent(); }
 	}
 	bSessionActive = true;
+	UE_LOG(LogA9Menu, Display, TEXT("[A9] Görev başladı: %s"), bFromOrbit ? TEXT("yörünge") : TEXT("900 m alçalma"));
+}
+
+void UA9MenuSubsystem::ActionFinalApproach()
+{
+	++ActionCounts[1];
+	StartSession(false);
 }
 
 void UA9MenuSubsystem::ActionNewGame()
 {
 	++ActionCounts[1];
-	HideMenu();
-	if (UA9StoryLoopSubsystem* Story = GetWorld()->GetSubsystem<UA9StoryLoopSubsystem>())
-	{
-		Story->SetEnabled(true);
-		Story->RestartLoop();
-	}
-	bSessionActive = true;
-	UE_LOG(LogA9Menu, Display, TEXT("[A9] Yeni oyun: hikâye döngüsü başladı"));
+	StartSession(true);
 }
 
 void UA9MenuSubsystem::ActionQuit()
@@ -280,11 +306,70 @@ void UA9MenuSubsystem::ActionQuit()
 	UKismetSystemLibrary::QuitGame(World, World ? World->GetFirstPlayerController() : nullptr, EQuitPreference::Quit, false);
 }
 
-void UA9MenuSubsystem::NotifyUISound(bool bConfirm)
+void UA9MenuSubsystem::PlayUISound(EA9UISound Which)
 {
-	if (USoundBase* S = bConfirm ? SndConfirm.Get() : SndMove.Get())
+	switch (Which)
 	{
-		UGameplayStatics::PlaySound2D(this, S, bConfirm ? 0.55f : 0.28f, bConfirm ? 1.f : 1.45f);
+	case EA9UISound::Focus:   if (SndMove) { UGameplayStatics::PlaySound2D(this, SndMove, 0.22f, FMath::FRandRange(1.28f, 1.36f)); } break;
+	case EA9UISound::Confirm: if (SndConfirm) { UGameplayStatics::PlaySound2D(this, SndConfirm, 0.6f, 0.72f); } break;
+	case EA9UISound::Back:    if (SndBack) { UGameplayStatics::PlaySound2D(this, SndBack, 0.3f, 0.95f); } break;
+	}
+}
+
+void UA9MenuSubsystem::SetWorldRendering(bool bEnable)
+{
+	if (UGameViewportClient* V = GetWorld() ? GetWorld()->GetGameViewport() : nullptr) { V->bDisableWorldRendering = !bEnable; }
+	if (bEnable) { CapMenuFrameRate(false); }
+}
+
+void UA9MenuSubsystem::CapMenuFrameRate(bool bMenu)
+{
+	// Menü çok hafif (GPU < 1 ms): sınırsız bırakılırsa yüzlerce FPS ile boşuna ısıtır.
+	if (GIsEditor || !GEngine) { return; }
+	const UGameUserSettings* GS = GEngine->GetGameUserSettings();
+	const float User = GS ? GS->GetFrameRateLimit() : 0.f;
+	const float Want = bMenu ? (User > 0.f ? FMath::Min(User, 60.f) : 60.f) : User;
+	if (!FMath::IsNearlyEqual(GEngine->GetMaxFPS(), Want)) { GEngine->SetMaxFPS(Want); }
+}
+
+void UA9MenuSubsystem::KeepFocus()
+{
+	// Pencere açılışta etkin değilse ya da Alt+Tab yapılırsa Slate odağı menüden düşer; klavye ve kumanda o zaman ölür.
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	const UGameViewportClient* V = GetWorld()->GetGameViewport();
+	const bool bConsole = V && V->ViewportConsole && V->ViewportConsole->ConsoleActive();
+	if (PC && Widget && !bConsole && !Widget->HasUserFocus(PC) && !Widget->HasUserFocusedDescendants(PC))
+	{
+		Widget->SetUserFocus(PC);
+		if (!bFocusLogged)
+		{
+			bFocusLogged = true;
+			UE_LOG(LogA9Menu, Display, TEXT("[A9] Menü odağı geri alındı: %d"), Widget->HasUserFocus(PC) ? 1 : 0);
+		}
+	}
+}
+
+void UA9MenuSubsystem::TickMenuAudio(float RealDt)
+{
+	// Havalandırma uğultusu: açılışta hikâye sisteminin kabin döngüsü zaten çalar; duraklatılmış oyunda dünya sesleri durur, menü kendi uğultusunu çalar.
+	if (bPausedMenu && !Hum && SndHum)
+	{
+		Hum = UGameplayStatics::CreateSound2D(GetWorld(), SndHum, 0.2f, 0.92f, 0.f, nullptr, false, false);
+		if (Hum) { Hum->bIsUISound = true; Hum->FadeIn(1.2f, 1.f); }
+	}
+	// Seyrek, uzak telsiz paraziti
+	NextStatic -= RealDt;
+	if (NextStatic <= 0.f && SndStatic)
+	{
+		NextStatic = FMath::FRandRange(16.f, 38.f);
+		if (UAudioComponent* A = UGameplayStatics::CreateSound2D(GetWorld(), SndStatic, 0.09f, FMath::FRandRange(0.8f, 1.1f), FMath::FRandRange(0.f, 1.f), nullptr, false, true))
+		{
+			A->bIsUISound = true;
+			A->SetLowPassFilterEnabled(true);
+			A->SetLowPassFilterFrequency(1700.f);
+			A->FadeIn(0.05f, 1.f);
+			A->StopDelayed(FMath::FRandRange(0.35f, 1.3f));
+		}
 	}
 }
 
@@ -294,15 +379,40 @@ void UA9MenuSubsystem::NotifyUISound(bool bConfirm)
 
 FString UA9MenuSubsystem::GetQualityLabel() const
 {
+	static const TCHAR* Names[3] = { TEXT("Low"), TEXT("Medium"), TEXT("High") };
+	return Names[FMath::Clamp(QualityStep, 0, 2)];
+}
+
+namespace
+{
+	// Oyunun kendi üç düzeyi. Motorun hazır düzeyleri kullanılmaz: gölgeyi kapatır (güneş gövdeden sızar) ve
+	// çözünürlüğü %50'ye indirir. Medium = ölçülen ve yayınlanan ayar (RX 560X, 1080p).
+	struct FA9Quality { int32 View, AA, GI, Reflection, Post, Texture, Effects, Foliage, Shading; float ScreenPercent; };
+	const FA9Quality Qualities[3] = {
+		{ 2, 1, 1, 1, 0, 2, 1, 0, 2, 60.f },
+		{ 3, 2, 2, 2, 1, 3, 2, 1, 3, 80.f },
+		{ 3, 3, 2, 2, 2, 3, 3, 2, 3, 100.f } };
+}
+
+void UA9MenuSubsystem::ApplyQuality()
+{
 	UGameUserSettings* GS = GEngine ? GEngine->GetGameUserSettings() : nullptr;
-	switch (GS ? GS->GetOverallScalabilityLevel() : -1)
-	{
-	case 0: return TEXT("LOW");
-	case 1: return TEXT("MEDIUM");
-	case 2: return TEXT("HIGH");
-	case 3: return TEXT("EPIC");
-	default: return TEXT("CUSTOM");
-	}
+	if (!GS) { return; }
+	const FA9Quality& Q = Qualities[FMath::Clamp(QualityStep, 0, 2)];
+	GS->SetViewDistanceQuality(Q.View);
+	GS->SetAntiAliasingQuality(Q.AA);
+	GS->SetShadowQuality(1);   // hiçbir düzeyde kapanmaz: kapanırsa kokpit bembeyaz olur
+	GS->SetGlobalIlluminationQuality(Q.GI);
+	GS->SetReflectionQuality(Q.Reflection);
+	GS->SetPostProcessingQuality(Q.Post);
+	GS->SetTextureQuality(Q.Texture);
+	GS->SetVisualEffectQuality(Q.Effects);
+	GS->SetFoliageQuality(Q.Foliage);
+	GS->SetShadingQuality(Q.Shading);
+	GS->SetResolutionScaleValueEx(Q.ScreenPercent);
+	GS->ApplyNonResolutionSettings();
+	if (IConsoleVariable* SP = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) { SP->SetWithCurrentPriority(Q.ScreenPercent); }
+	UE_LOG(LogA9Menu, Display, TEXT("[A9] Grafik düzeyi: %s (%%%.0f)"), *GetQualityLabel(), Q.ScreenPercent);
 }
 
 void UA9MenuSubsystem::CycleQuality(int32 Direction)
@@ -315,21 +425,17 @@ void UA9MenuSubsystem::CycleQuality(int32 Direction)
 		GOrigFrameLimit = GS->GetFrameRateLimit();
 		GEditorSettingsTouched = true;
 	}
-	// RX 560X: en fazla HIGH (EPIC bütçeyi aşar).
-	const int32 Cur = GS->GetOverallScalabilityLevel() < 0 ? 1 : FMath::Min(GS->GetOverallScalabilityLevel(), 2);
-	const int32 Next = (Cur + (Direction >= 0 ? 1 : -1) + 3) % 3;
-	GS->SetOverallScalabilityLevel(Next);
-	// Gölge hiçbir düzeyde kapanmaz: kapanırsa güneş gövdeden sızar ve kokpit bembeyaz olur.
-	GS->SetShadowQuality(1);
-	GS->ApplyNonResolutionSettings();
+	QualityStep = (QualityStep + (Direction >= 0 ? 1 : -1) + 3) % 3;
+	ApplyQuality();
 	if (!GIsEditor) { GS->SaveSettings(); }
+	SaveGameplaySettings();
 }
 
 FString UA9MenuSubsystem::GetFrameLimitLabel() const
 {
 	UGameUserSettings* GS = GEngine ? GEngine->GetGameUserSettings() : nullptr;
 	const float L = GS ? GS->GetFrameRateLimit() : 0.f;
-	return L <= 0.f ? FString(TEXT("OFF")) : FString::Printf(TEXT("%d FPS"), FMath::RoundToInt(L));
+	return L <= 0.f ? FString(TEXT("Off")) : FString::Printf(TEXT("%d FPS"), FMath::RoundToInt(L));
 }
 
 void UA9MenuSubsystem::CycleFrameLimit(int32 Direction)
@@ -359,18 +465,118 @@ FString UA9MenuSubsystem::GetVolumeLabel() const
 	return FString::Printf(TEXT("%d%%"), VolumeStep * 10);
 }
 
-void UA9MenuSubsystem::CycleVolume(int32 Direction)
+void UA9MenuSubsystem::ApplyVolume()
 {
-	VolumeStep = (VolumeStep + (Direction >= 0 ? 1 : -1) + 11) % 11;
 	if (UWorld* World = GetWorld())
 	{
 		FAudioDeviceHandle Device = World->GetAudioDevice();
-		if (Device)
-		{
-			Device->SetTransientPrimaryVolume(VolumeStep / 10.f);
-		}
+		if (Device) { Device->SetTransientPrimaryVolume(VolumeStep / 10.f); }
 	}
+}
+
+void UA9MenuSubsystem::CycleVolume(int32 Direction)
+{
+	// Kaydırıcı: uçlarda durur, başa sarmaz.
+	SetVolume01((VolumeStep + (Direction >= 0 ? 1 : -1)) / 10.f);
+}
+
+void UA9MenuSubsystem::SetVolume01(float Value)
+{
+	const int32 Step = FMath::Clamp(FMath::RoundToInt(Value * 10.f), 0, 10);
+	if (Step == VolumeStep) { return; }
+	VolumeStep = Step;
+	ApplyVolume();
 	SaveGameplaySettings();
+}
+
+namespace
+{
+	const EWindowMode::Type WindowModes[3] = { EWindowMode::Fullscreen, EWindowMode::WindowedFullscreen, EWindowMode::Windowed };
+
+	int32 CurrentWindowIndex(const UGameUserSettings* GS)
+	{
+		for (int32 i = 0; i < 3; ++i) { if (GS && GS->GetFullscreenMode() == WindowModes[i]) { return i; } }
+		return 0;
+	}
+
+	/** Kenarlıksız pencere her zaman masaüstü çözünürlüğündedir. */
+	FIntPoint EffectiveResolution(const UGameUserSettings* GS)
+	{
+		if (!GS) { return FIntPoint::ZeroValue; }
+		return GS->GetFullscreenMode() == EWindowMode::WindowedFullscreen ? GS->GetDesktopResolution() : GS->GetScreenResolution();
+	}
+
+	TArray<FIntPoint> DisplayModes(const FIntPoint& Current)
+	{
+		TArray<FIntPoint> Out;
+		UKismetSystemLibrary::GetSupportedFullscreenResolutions(Out);
+		Out.RemoveAll([](const FIntPoint& P) { return P.Y < 720; });
+		Out.AddUnique(Current);
+		Out.Sort([](const FIntPoint& A, const FIntPoint& B) { return A.X != B.X ? A.X < B.X : A.Y < B.Y; });
+		return Out;
+	}
+}
+
+FString UA9MenuSubsystem::GetResolutionLabel() const
+{
+	const UGameUserSettings* GS = GEngine ? GEngine->GetGameUserSettings() : nullptr;
+	const FIntPoint R = PendingRes.X > 0 ? PendingRes : EffectiveResolution(GS);
+	return FString::Printf(TEXT("%d x %d%s"), R.X, R.Y, PendingRes.X > 0 ? TEXT(" *") : TEXT(""));
+}
+
+FString UA9MenuSubsystem::GetWindowModeLabel() const
+{
+	static const TCHAR* Names[3] = { TEXT("Full Screen"), TEXT("Borderless"), TEXT("Window") };
+	const int32 I = PendingWindow >= 0 ? PendingWindow : CurrentWindowIndex(GEngine ? GEngine->GetGameUserSettings() : nullptr);
+	return FString::Printf(TEXT("%s%s"), Names[I], PendingWindow >= 0 ? TEXT(" *") : TEXT(""));
+}
+
+void UA9MenuSubsystem::CycleResolution(int32 Direction)
+{
+	const UGameUserSettings* GS = GEngine ? GEngine->GetGameUserSettings() : nullptr;
+	if (!GS) { return; }
+	const FIntPoint Now = EffectiveResolution(GS);
+	const TArray<FIntPoint> Modes = DisplayModes(Now);
+	const int32 I = Modes.IndexOfByKey(PendingRes.X > 0 ? PendingRes : Now);
+	const FIntPoint Next = Modes[(FMath::Max(I, 0) + (Direction >= 0 ? 1 : -1) + Modes.Num()) % Modes.Num()];
+	PendingRes = Next == Now ? FIntPoint::ZeroValue : Next;
+}
+
+void UA9MenuSubsystem::CycleWindowMode(int32 Direction)
+{
+	const int32 Now = CurrentWindowIndex(GEngine ? GEngine->GetGameUserSettings() : nullptr);
+	const int32 Next = ((PendingWindow >= 0 ? PendingWindow : Now) + (Direction >= 0 ? 1 : -1) + 3) % 3;
+	PendingWindow = Next == Now ? -1 : Next;
+}
+
+bool UA9MenuSubsystem::ApplyDisplay()
+{
+	UGameUserSettings* GS = GEngine ? GEngine->GetGameUserSettings() : nullptr;
+	if (!GS || (PendingRes.X <= 0 && PendingWindow < 0)) { return false; }
+	if (PendingRes.X > 0) { GS->SetScreenResolution(PendingRes); }
+	if (PendingWindow >= 0) { GS->SetFullscreenMode(WindowModes[PendingWindow]); }
+	else if (PendingRes.X > 0 && GS->GetFullscreenMode() == EWindowMode::WindowedFullscreen) { GS->SetFullscreenMode(EWindowMode::Fullscreen); }
+	PendingRes = FIntPoint::ZeroValue;
+	PendingWindow = -1;
+	if (!GIsEditor)
+	{
+		GS->ApplyResolutionSettings(false);
+		GS->SaveSettings();
+	}
+	UE_LOG(LogA9Menu, Display, TEXT("[A9] Görüntü: %s, %s"), *GetResolutionLabel(), *GetWindowModeLabel());
+	return true;
+}
+
+void UA9MenuSubsystem::DiscardDisplay()
+{
+	PendingRes = FIntPoint::ZeroValue;
+	PendingWindow = -1;
+}
+
+bool UA9MenuSubsystem::IsAssistOn() const
+{
+	const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Kolay"));
+	return !V || V->GetInt() != 0;
 }
 
 namespace
@@ -392,9 +598,27 @@ namespace
 	}
 }
 
-FString UA9MenuSubsystem::GetAssistLabel() const { return ReadCVar(TEXT("a9.Kolay"), 1) != 0 ? TEXT("ASSISTED") : TEXT("FULL SIMULATION"); }
-FString UA9MenuSubsystem::GetGuideLabel() const { return ReadCVar(TEXT("a9.Rehber"), 1) != 0 ? TEXT("ON") : TEXT("OFF"); }
+FString UA9MenuSubsystem::GetAssistLabel() const { return ReadCVar(TEXT("a9.Kolay"), 1) != 0 ? TEXT("Assisted") : TEXT("Full Simulation"); }
+FString UA9MenuSubsystem::GetGuideLabel() const { return ReadCVar(TEXT("a9.Rehber"), 1) != 0 ? TEXT("On") : TEXT("Off"); }
 void UA9MenuSubsystem::ToggleAssist() { ToggleCVar(TEXT("a9.Kolay")); SaveGameplaySettings(); }
+FString UA9MenuSubsystem::GetCaptionsLabel() const { return ReadCVar(TEXT("a9.Altyazi"), 0) != 0 ? TEXT("On") : TEXT("Off"); }
+FString UA9MenuSubsystem::GetInvertPitchLabel() const { return ReadCVar(TEXT("a9.EgimTers"), 0) != 0 ? TEXT("On") : TEXT("Off"); }
+FString UA9MenuSubsystem::GetLookSpeedLabel() const
+{
+	const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.BakisHizi"));
+	return FString::Printf(TEXT("%d%%"), FMath::RoundToInt((V ? V->GetFloat() : 1.f) * 100.f));
+}
+void UA9MenuSubsystem::ToggleCaptions() { ToggleCVar(TEXT("a9.Altyazi")); SaveGameplaySettings(); }
+void UA9MenuSubsystem::ToggleInvertPitch() { ToggleCVar(TEXT("a9.EgimTers")); SaveGameplaySettings(); }
+void UA9MenuSubsystem::CycleLookSpeed(int32 Direction)
+{
+	if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.BakisHizi")))
+	{
+		const int32 Step = FMath::Clamp(FMath::RoundToInt(V->GetFloat() * 4.f) + (Direction >= 0 ? 1 : -1), 2, 10);   // %50 - %250, %25 adım
+		V->Set(Step / 4.f, ECVF_SetByConsole);
+	}
+	SaveGameplaySettings();
+}
 void UA9MenuSubsystem::ToggleGuide() { ToggleCVar(TEXT("a9.Rehber")); SaveGameplaySettings(); }
 
 void UA9MenuSubsystem::LoadGameplaySettings()
@@ -409,14 +633,21 @@ void UA9MenuSubsystem::LoadGameplaySettings()
 	{
 		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Rehber"))) { V->Set(Value != 0 ? 1 : 0, ECVF_SetByGameSetting); }
 	}
+	auto LoadInt = [](const TCHAR* Key, const TCHAR* CVar, float Scale)
+	{
+		int32 I = 0;
+		IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(CVar);
+		if (V && GConfig->GetInt(A9SettingsSection, Key, I, GGameUserSettingsIni)) { V->Set(I * Scale, ECVF_SetByGameSetting); }
+	};
+	LoadInt(TEXT("Captions"), TEXT("a9.Altyazi"), 1.f);
+	LoadInt(TEXT("InvertPitch"), TEXT("a9.EgimTers"), 1.f);
+	LoadInt(TEXT("LookSpeed"), TEXT("a9.BakisHizi"), 0.01f);
+	if (GConfig->GetInt(A9SettingsSection, TEXT("Quality"), Value, GGameUserSettingsIni)) { QualityStep = FMath::Clamp(Value, 0, 2); }
+	if (!FParse::Param(FCommandLine::Get(), TEXT("A9HamAyar"))) { ApplyQuality(); }
 	if (GConfig->GetInt(A9SettingsSection, TEXT("Volume"), Value, GGameUserSettingsIni))
 	{
 		VolumeStep = FMath::Clamp(Value, 0, 10);
-		if (UWorld* World = GetWorld())
-		{
-			FAudioDeviceHandle Device = World->GetAudioDevice();
-			if (Device) { Device->SetTransientPrimaryVolume(VolumeStep / 10.f); }
-		}
+		ApplyVolume();
 	}
 }
 
@@ -426,6 +657,13 @@ void UA9MenuSubsystem::SaveGameplaySettings() const
 	GConfig->SetInt(A9SettingsSection, TEXT("Assist"), ReadCVar(TEXT("a9.Kolay"), 1), GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("Guide"), ReadCVar(TEXT("a9.Rehber"), 1), GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("Volume"), VolumeStep, GGameUserSettingsIni);
+	GConfig->SetInt(A9SettingsSection, TEXT("Quality"), QualityStep, GGameUserSettingsIni);
+	GConfig->SetInt(A9SettingsSection, TEXT("Captions"), ReadCVar(TEXT("a9.Altyazi"), 0), GGameUserSettingsIni);
+	GConfig->SetInt(A9SettingsSection, TEXT("InvertPitch"), ReadCVar(TEXT("a9.EgimTers"), 0), GGameUserSettingsIni);
+	if (const IConsoleVariable* Look = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.BakisHizi")))
+	{
+		GConfig->SetInt(A9SettingsSection, TEXT("LookSpeed"), FMath::RoundToInt(Look->GetFloat() * 100.f), GGameUserSettingsIni);
+	}
 	GConfig->Flush(false, GGameUserSettingsIni);
 }
 
@@ -590,6 +828,9 @@ void UA9MenuSubsystem::Tick(float DeltaTime)
 	}
 	if (IsMenuOpen())
 	{
+		KeepFocus();
+		CapMenuFrameRate(true);
+		TickMenuAudio(FMath::Min(FApp::GetDeltaTime(), 0.1));
 		if (!bPausedMenu)
 		{
 			ApplyLook();     // a9.MenuBakis çalışırken de ayarlanabilsin

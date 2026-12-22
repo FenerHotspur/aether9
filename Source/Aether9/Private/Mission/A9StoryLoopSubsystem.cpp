@@ -1,6 +1,7 @@
 // A9StoryLoopSubsystem.cpp — bkz. A9StoryLoopSubsystem.h
 
 #include "Mission/A9StoryLoopSubsystem.h"
+#include "Mission/A9FlightLog.h"
 
 #include "Audio/SpacecraftAudioComponent.h"
 #include "Camera/CameraComponent.h"
@@ -48,10 +49,18 @@ namespace
 		ECVF_Default);
 
 	// Ufuk küresi (arazinin ötesindeki zemin) alçak güneşte araziden çok daha koyu kalıyordu ("geçişten sonra karanlık yüzey").
-	// Küre zemine dönüşürken güneş kazancı ve taban ışığı araziye eşitlenir. Yörüngedeki Ay görünümü değişmez.
+	// Küre zemine dönüşürken taban ışığı araziye eşitlenir, güneş kazancı azaltılır: aksi halde sonuç, kürenin o an hangi
+	// yüzünün (gölgeli / güneşli kabartma) denk geldiğine bağlıydı. Yörüngedeki Ay görünümü değişmez.
 	TAutoConsoleVariable<FString> CVarHorizonLook(
-		TEXT("a9.AyZemin"), TEXT("0.5 0.014"),
+		TEXT("a9.AyZemin"), TEXT("0.7 0.02"),
 		TEXT("Ufuk kuresinin zemin hali: <gunes kazanci> <taban isigi>. Eski gorunum: 1 0.0004"),
+		ECVF_Default);
+
+	// Kürenin yüzü koyu denizler ve açık yaylalar içerir: inişe geçildiğinde hangi yüzü denk gelirse ufuk o parlaklıkta kalıyordu.
+	// Zemine dönüşürken en kısa yoldan hep aynı, araziyle eşleşen yüze getirilir.
+	TAutoConsoleVariable<float> CVarHorizonSpin(
+		TEXT("a9.AyZeminDonus"), 204.f,
+		TEXT("Ufuk kuresinin zemin halindeki sabit donus acisi (derece)."),
 		ECVF_Default);
 
 	TAutoConsoleVariable<int32> CVarOrbitStart(
@@ -188,6 +197,7 @@ void UA9StoryLoopSubsystem::LoadSounds()
 	SndEngine = LoadA9Sound(TEXT("SW_A9_InisMotoru"));
 	SndStatic = LoadA9Sound(TEXT("SW_A9_TelsizParazit"));
 	SndAlarm = LoadA9Sound(TEXT("SW_A9_MasterAlarm"));
+	SndBreath = LoadA9Sound(TEXT("SW_A9_Nefes"));
 	SndQuindarOpen = LoadA9Sound(TEXT("SW_A9_QuindarAc"));
 	SndQuindarClose = LoadA9Sound(TEXT("SW_A9_QuindarKapa"));
 	SndZarya = LoadA9Sound(TEXT("SW_A9_ZaryaBip"));
@@ -228,6 +238,12 @@ void UA9StoryLoopSubsystem::RestartLoop()
 	bEnabled = true;
 	bOrbitNextBoot = true;   // NEW GAME / a9.Hikaye 1: yörüngeden başla
 	SetPhase(EA9StoryPhase::Boot);
+}
+
+void UA9StoryLoopSubsystem::RestartFromDescent()
+{
+	RestartLoop();
+	bOrbitNextBoot = false;
 }
 
 void UA9StoryLoopSubsystem::ForceFlashback()
@@ -340,6 +356,16 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 			LastTouchdownVS, LastTouchdownHS, LastTouchdownTilt, LastTouchdownFuel * 100.f,
 			Verdict == EA9LandingVerdict::Soft ? TEXT("YUMUŞAK İNİŞ") : (Verdict == EA9LandingVerdict::Hard ? TEXT("SERT İNİŞ") : TEXT("BAŞARISIZ")),
 			static_cast<int32>(VerdictReason));
+		FA9FlightLogEntry Entry;
+		Entry.When = FDateTime::Now();
+		Entry.Verdict = static_cast<uint8>(Verdict);
+		Entry.Reason = static_cast<uint8>(VerdictReason);
+		Entry.VerticalSpeed = LastTouchdownVS;
+		Entry.HorizontalSpeed = LastTouchdownHS;
+		Entry.TiltDeg = LastTouchdownTilt;
+		Entry.FuelFraction = LastTouchdownFuel;
+		Entry.bAssisted = Aether9CVars::IsEasyMode();
+		A9FlightLog::Add(Entry);
 		break;
 	}
 
@@ -610,6 +636,7 @@ void UA9StoryLoopSubsystem::TickAudio(float RealDt)
 	if (!CabinLoop) { CabinLoop = MakeLoop(SndCabin, 0.22f); }
 	if (!EngineLoop) { EngineLoop = MakeLoop(SndEngine, 0.001f); }
 	if (!StaticLoop) { StaticLoop = MakeLoop(SndStatic, 0.05f); }
+	if (!BreathLoop) { BreathLoop = MakeLoop(SndBreath, 0.001f); }
 
 	const bool bFlash = Phase == EA9StoryPhase::Flashback;
 	float Throttle = 0.f;
@@ -685,6 +712,15 @@ void UA9StoryLoopSubsystem::TickAudio(float RealDt)
 		CabinLoop->SetVolumeMultiplier(CabinVol);
 		CabinLoop->SetLowPassFilterEnabled(true);
 		CabinLoop->SetLowPassFilterFrequency(CabinCutHz);
+	}
+	if (BreathLoop)
+	{
+		// Kask içi nefes: sakin yörüngede neredeyse duyulmaz, stres arttıkça (alçalma hızı, alarm, düşük O2) sıklaşır ve yaklaşır.
+		const USpacecraftAudioComponent* Au = C ? C->GetAudio() : nullptr;
+		const float S = Au ? FMath::Clamp(Au->GetStress(), 0.f, 1.f) : 0.f;
+		const float Target = bFlash ? 0.12f : (Au ? 0.035f + 0.16f * S : 0.001f);
+		BreathLoop->SetVolumeMultiplier(FMath::Max(FMath::FInterpTo(BreathLoop->VolumeMultiplier, Target, RealDt, 1.5f), 0.001f));
+		BreathLoop->SetPitchMultiplier(FMath::Lerp(0.9f, 1.45f, S));
 	}
 	AudioDebug = { EngineVol, RumbleVol, RCSVol, CabinVol, EngineCutHz, CabinCutHz, Th, bExternal ? 1.f : 0.f };
 	// MASTER ALARM sesi uyarı bileşenine bağlı; geri dönüş sırasında bastırılır (zaman donmuş gibi)
@@ -780,7 +816,7 @@ void UA9StoryLoopSubsystem::Tick(float DeltaTime)
 	{
 		// a9.AyZemin canlı değişirse ufuk küresine uygula.
 		static FString LastHorizonLook;
-		const FString Look = CVarHorizonLook.GetValueOnGameThread();
+		const FString Look = CVarHorizonLook.GetValueOnGameThread() + FString::SanitizeFloat(CVarHorizonSpin.GetValueOnGameThread());
 		if (Look != LastHorizonLook)
 		{
 			LastHorizonLook = Look;
@@ -1370,7 +1406,9 @@ void UA9StoryLoopSubsystem::UpdateMoon(float GameDt, float E)
 	const FVector Dir = FVector::SlerpNormals(DirA, Down, static_cast<double>(S)).GetSafeNormal();
 	const double Dist = (S >= 1.f) ? EndDist : Radius / FMath::Max(FMath::Sin(FMath::DegreesToRadians(static_cast<double>(MoonAngularRadiusDeg))), 0.05);
 	MoonSpinDeg += MoonSpinDegPerSec * (bOrbitActive ? OrbitVh / FMath::Max(OrbitSpeedMs, 1.f) : 0.f) * GameDt;
-	const FQuat Spin(MoonSpinAxis, static_cast<double>(FMath::DegreesToRadians(MoonSpinDeg)));
+	if (S <= 0.001f) { MoonSpinAtDescent = MoonSpinDeg; }
+	const float SpinGoal = MoonSpinAtDescent + FMath::FindDeltaAngleDegrees(MoonSpinAtDescent, CVarHorizonSpin.GetValueOnGameThread());
+	const FQuat Spin(MoonSpinAxis, static_cast<double>(FMath::DegreesToRadians(FMath::Lerp(MoonSpinDeg, SpinGoal, S))));
 	MoonActor->SetActorScale3D(FVector(Radius / static_cast<double>(MoonMeshRadius)));
 	MoonActor->SetActorLocationAndRotation(CraftLoc + Dir * Dist, Spin * MoonBaseRotation, false, nullptr, ETeleportType::TeleportPhysics);
 

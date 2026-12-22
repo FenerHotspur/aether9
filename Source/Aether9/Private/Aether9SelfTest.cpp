@@ -20,6 +20,9 @@
 #include "Misc/Paths.h"
 #include "Mission/A9LandingGuideSubsystem.h"
 #include "Mission/A9StoryLoopSubsystem.h"
+#include "HAL/FileManager.h"
+#include "UI/A9CaptionWidget.h"
+#include "UI/A9MenuSubsystem.h"
 #include "Spacecraft/CautionWarningComponent.h"
 #include "Spacecraft/FailureDirectorComponent.h"
 #include "Spacecraft/GuidanceComputerComponent.h"
@@ -295,6 +298,36 @@ namespace
 				const int32 K = Kademe ? Kademe->GetInt() : 0;
 				const int32 G = Golge ? Golge->GetInt() : 0;
 				X.Check(TEXT("gunes golgesi kokpiti ortecek duzeyde (kademe >= 3, golge acik)"), K >= 3 && G > 0, FString::Printf(TEXT("kademe %d, r.ShadowQuality %d"), K, G));
+			}
+			if (UA9MenuSubsystem* Menu = W->GetSubsystem<UA9MenuSubsystem>())
+			{
+				// Grafik düzeyleri: hiçbiri gölgeyi kapatmamalı, üç adımda başa dönmeli.
+				const FString First = Menu->GetQualityLabel(); FString Seen; bool bShadow = true;
+				const IConsoleVariable* Kademe = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Shadow.CSM.MaxCascades"));
+				const IConsoleVariable* Golge = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ShadowQuality"));
+				for (int32 i = 0; i < 3; ++i)
+				{
+					Menu->CycleQuality(+1); Seen += Menu->GetQualityLabel() + TEXT(" ");
+					bShadow = bShadow && Kademe && Golge && Kademe->GetInt() >= 3 && Golge->GetInt() > 0;
+				}
+				X.Check(TEXT("grafik duzeyleri: Low/Medium/High doner, golge hep acik"), bShadow && Menu->GetQualityLabel() == First && Seen.Contains(TEXT("Low")) && Seen.Contains(TEXT("Medium")) && Seen.Contains(TEXT("High")), Seen);
+			}
+			{
+				int32 Var = 0, Toplam = 0; FString Eksik;
+				for (const TCHAR* L : { TEXT("OrbitGo"), TEXT("OrbitHalf"), TEXT("P63"), TEXT("Fast"), TEXT("Slow"), TEXT("Alarm"), TEXT("P64"), TEXT("P66"), TEXT("Drift"), TEXT("Alt100"), TEXT("Alt50"), TEXT("Alt20"), TEXT("Fuel60"), TEXT("Fuel30"), TEXT("FuelOut"), TEXT("Contact"), TEXT("Soft"), TEXT("Hard"), TEXT("Crash") })
+				{
+					++Toplam;
+					const FString Yol = FString::Printf(TEXT("/Game/_Project/Audio/A9/Telsiz/SW_A9_T_%s.SW_A9_T_%s"), L, L);
+					if (!UA9CaptionWidget::TextFor(L).IsEmpty() && LoadObject<UObject>(nullptr, *Yol, nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++Var; } else { Eksik += FString(L) + TEXT(" "); }
+				}
+				X.Check(TEXT("her telsiz satirinin sesi ve altyazisi var"), Var == Toplam, FString::Printf(TEXT("%d / %d %s"), Var, Toplam, *Eksik));
+				int32 M = 0;
+				for (const TCHAR* A : { TEXT("T_A9_Menu_Ay"), TEXT("T_A9_Menu_Modul"), TEXT("T_A9_Menu_Yildiz"), TEXT("T_A9_Menu_Cubuk"), TEXT("M_A9_Menu_Crt") })
+				{
+					M += LoadObject<UObject>(nullptr, *FString::Printf(TEXT("/Game/_Project/UI/Menu/%s.%s"), A, A), nullptr, LOAD_NoWarn | LOAD_Quiet) ? 1 : 0;
+				}
+				const bool bFont = IFileManager::Get().FileExists(*(FPaths::ProjectContentDir() / TEXT("Slate/Fonts/Archivo-Regular.ttf")));
+				X.Check(TEXT("menu varliklari ve fontu pakette"), M == 5 && bFont, FString::Printf(TEXT("varlik %d / 5, font %d"), M, bFont ? 1 : 0));
 			}
 			Keys(GC, TEXT("R")); CW->AcknowledgeMasterAlarm();
 			Next();

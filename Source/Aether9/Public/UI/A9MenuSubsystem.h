@@ -27,6 +27,10 @@ class UA9MainMenuWidget;
 class UMaterialInterface;
 class USoundBase;
 class UStaticMesh;
+class UAudioComponent;
+
+/** Menü sesleri: odak = röle tıkı, onay = mandal, geri = yumuşak bırakma. */
+enum class EA9UISound : uint8 { Focus, Confirm, Back };
 
 UCLASS()
 class AETHER9_API UA9MenuSubsystem : public UTickableWorldSubsystem
@@ -69,6 +73,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
 	void ActionNewGame();
 
+	/** Yörüngeyi atlar: 900 m'den motorlu alçalma. */
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
+	void ActionFinalApproach();
+
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
 	void ActionQuit();
 
@@ -89,8 +97,25 @@ public:
 	void SaveGameplaySettings() const;
 	void CycleVolume(int32 Direction);
 
-	/** Menü geri bildirimi: gezinmede kısa tık, onayda DSKY tuşu. */
-	void NotifyUISound(bool bConfirm);
+	FString GetCaptionsLabel() const;
+	void ToggleCaptions();
+	FString GetInvertPitchLabel() const;
+	void ToggleInvertPitch();
+	FString GetLookSpeedLabel() const;
+	void CycleLookSpeed(int32 Direction);
+	float GetVolume01() const { return VolumeStep / 10.f; }
+	void SetVolume01(float Value);
+	bool IsAssistOn() const;
+	/** Çözünürlük ve pencere kipi: önce seçilir (bekleyen), onayla uygulanır, geri dönülürse atılır. */
+	FString GetResolutionLabel() const;
+	FString GetWindowModeLabel() const;
+	void CycleResolution(int32 Direction);
+	void CycleWindowMode(int32 Direction);
+	/** Bekleyen değişiklik varsa uygular ve kaydeder; yoksa false. */
+	bool ApplyDisplay();
+	void DiscardDisplay();
+
+	void PlayUISound(EA9UISound Which);
 
 private:
 	bool ShouldShowForWorld(const UWorld& World) const;
@@ -109,6 +134,23 @@ private:
 	UPROPERTY(Transient) TObjectPtr<APointLight> WarmLight;
 	UPROPERTY(Transient) TObjectPtr<USoundBase> SndMove;
 	UPROPERTY(Transient) TObjectPtr<USoundBase> SndConfirm;
+	UPROPERTY(Transient) TObjectPtr<USoundBase> SndBack;
+	UPROPERTY(Transient) TObjectPtr<USoundBase> SndHum;
+	UPROPERTY(Transient) TObjectPtr<USoundBase> SndStatic;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Hum;
+
+	void SetWorldRendering(bool bEnable);
+	void KeepFocus();
+	void CapMenuFrameRate(bool bMenu);
+	void ApplyQuality();
+	int32 QualityStep = 1;
+	void TickMenuAudio(float RealDt);
+	bool bFocusLogged = false;
+	void StartSession(bool bFromOrbit);
+	void ApplyVolume();
+	float NextStatic = 9.f;
+	FIntPoint PendingRes = FIntPoint::ZeroValue;
+	int32 PendingWindow = -1;
 
 	TWeakObjectPtr<AActor> Craft;
 	FVector EyeLocal = FVector::ZeroVector;

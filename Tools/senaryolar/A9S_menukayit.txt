@@ -1,0 +1,24 @@
+9 a9.Pad Gamepad_DPad_Down
+9.4 a9.Pad Gamepad_DPad_Down
+9.8 a9.Pad Gamepad_DPad_Down
+10.2 a9.Pad Gamepad_FaceButton_Bottom
+12 a9.MenuDurum kayitlar
+12.2 a9.MenuCiz 1920 1080 A9V13_kayitlar
+14 a9.Pad Gamepad_FaceButton_Right
+14.6 a9.Pad Gamepad_DPad_Up
+14.9 a9.Pad Gamepad_DPad_Up
+15.2 a9.Pad Gamepad_DPad_Up
+15.6 a9.Pad Gamepad_FaceButton_Bottom
+16.2 a9.MenuDurum play_continue_acik
+16.6 a9.Pad Gamepad_FaceButton_Bottom
+19 a9.MenuDurum devam
+24 Shot
+26 a9.Pad Gamepad_Special_Right
+27 a9.Pad Gamepad_DPad_Down
+27.4 a9.Pad Gamepad_DPad_Down
+27.8 a9.Pad Gamepad_DPad_Down
+28.2 a9.Pad Gamepad_DPad_Down
+28.6 a9.MenuDurum exit
+29 a9.Pad Gamepad_FaceButton_Bottom
+36 a9.MenuDurum CIKMADI
+37 quit

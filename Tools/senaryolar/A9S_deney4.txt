@@ -1,0 +1,16 @@
+10 a9.Bakis 0 -14
+13 HighResShot 1920x1080 filename=A9H_1_yorunge
+15 a9.Bakis 20 -45
+18 HighResShot 1920x1080 filename=A9H_2_dsky
+20 a9.Bakis -60 -20
+23 HighResShot 1920x1080 filename=A9H_3_sol
+25 a9.Bakis 0 -14
+25 a9.Yorunge atla
+31 HighResShot 1920x1080 filename=A9H_4_2500m
+33 a9.Inis 500 -12
+39 HighResShot 1920x1080 filename=A9H_5_500m
+41 Shot
+43 a9.Inis 60 -2
+48 HighResShot 1920x1080 filename=A9H_6_60m
+50 Shot
+52 quit

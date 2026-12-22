@@ -1,0 +1,21 @@
+3 DisableAllScreenMessages
+9 a9.Bakis 0 -14
+30 a9.Yorunge atla
+35 a9.AyZemin 0.25 0.04
+36.2 HighResShot 960x540 filename=A9UZ_b0
+37.4 a9.AyZemin 0.25 0.046
+38.6 HighResShot 960x540 filename=A9UZ_b1
+39.8 a9.AyZemin 0.25 0.052
+41.0 HighResShot 960x540 filename=A9UZ_b2
+42.199999999999996 a9.AyZemin 0.15 0.05
+43.4 HighResShot 960x540 filename=A9UZ_b3
+45.599999999999994 a9.Inis 1500 -20
+49.6 a9.AyZemin 0.25 0.04
+50.8 HighResShot 960x540 filename=A9UZ_b4
+52.0 a9.AyZemin 0.25 0.046
+53.2 HighResShot 960x540 filename=A9UZ_b5
+54.4 a9.AyZemin 0.25 0.052
+55.6 HighResShot 960x540 filename=A9UZ_b6
+56.8 a9.AyZemin 0.15 0.05
+58.0 HighResShot 960x540 filename=A9UZ_b7
+60.2 quit

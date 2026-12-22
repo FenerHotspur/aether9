@@ -1,0 +1,16 @@
+10 a9.Bakis 0 -14
+12 HighResShot 1920x1080 filename=A9F_P2_pilot
+14 a9.Bakis 20 -45
+16 HighResShot 1920x1080 filename=A9F_P3_dsky
+18 a9.Bakis -35 -20
+20 HighResShot 1920x1080 filename=A9F_P6_sol_panel
+22 a9.Bakis 0 -40
+24 HighResShot 1920x1080 filename=A9F_P7_fdai
+26 a9.Bakis -10 -60
+28 HighResShot 1920x1080 filename=A9F_P8_alt
+30 a9.Yorunge atla
+31 a9.Bakis 0 -14
+36 HighResShot 1920x1080 filename=A9F_P5_alcalma
+38 a9.Inis 60 -2
+44 HighResShot 1920x1080 filename=A9F_P9_alcak
+50 quit

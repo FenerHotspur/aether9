@@ -1,0 +1,4 @@
+1 a9.TestPilot 2
+2 a9.Altyazi 1
+14 Shot showui
+560 quit

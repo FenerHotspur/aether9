@@ -1,0 +1,24 @@
+2.0 DisableAllScreenMessages
+9 a9.MenuCiz 2560 1440 A9U_1440
+11 a9.MenuCiz 3840 2160 A9U_2160
+13 a9.MenuCiz 2560 1080 A9U_2560x1080
+15 a9.MenuCiz 3440 1440 A9U_3440x1440
+17 a9.Pad Gamepad_DPad_Down
+17.5 a9.Pad Gamepad_FaceButton_Bottom
+18 a9.Pad Gamepad_FaceButton_Bottom
+18.6 a9.MenuDurum v0
+19 a9.Pad Gamepad_DPad_Right
+19.4 a9.MenuDurum v1
+20 a9.Pad Gamepad_DPad_Right
+20.4 a9.MenuDurum v2
+21 a9.Pad Gamepad_DPad_Right
+21.4 a9.MenuDurum v3
+22 a9.MenuCiz 3440 1440 A9U_Video
+23 a9.Pad Gamepad_DPad_Down
+23.5 a9.Pad Gamepad_DPad_Right
+24 a9.Pad Gamepad_FaceButton_Bottom
+26 a9.MenuDurum uygulandi
+26.5 a9.Pad Gamepad_DPad_Left
+27 a9.Pad Gamepad_FaceButton_Bottom
+29 a9.MenuDurum geri_alindi
+30 quit

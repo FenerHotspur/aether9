@@ -1,0 +1,32 @@
+2.0 DisableAllScreenMessages
+9.0 a9.Pad Gamepad_DPad_Down
+9.4 a9.MenuDurum >Options
+9.5 a9.Pad Gamepad_FaceButton_Bottom
+10.0 a9.MenuDurum Options
+10.1 a9.Pad Gamepad_FaceButton_Bottom
+10.5 a9.MenuDurum Video_kalici
+10.6 a9.Pad Gamepad_FaceButton_Right
+11.1 a9.MenuDurum g
+11.2 a9.Pad Gamepad_DPad_Down
+11.6 a9.MenuDurum >Audio
+11.7 a9.Pad Gamepad_FaceButton_Bottom
+12.2 a9.MenuDurum Ses_kalici
+12.3 a9.Pad Gamepad_DPad_Down
+12.7 a9.MenuDurum Altyazi_kalici
+12.8 a9.Pad Gamepad_FaceButton_Right
+13.3 a9.MenuDurum g
+13.4 a9.Pad Gamepad_DPad_Down
+13.8 a9.MenuDurum >Controls
+13.9 a9.Pad Gamepad_FaceButton_Bottom
+14.4 a9.MenuDurum Ters_kalici
+14.5 a9.Pad Gamepad_DPad_Down
+14.9 a9.MenuDurum Bakis_kalici
+15.0 a9.Pad Gamepad_FaceButton_Right
+15.5 a9.MenuDurum g
+15.6 a9.Pad Gamepad_DPad_Down
+16.0 a9.MenuDurum >Flight
+16.1 a9.Pad Gamepad_FaceButton_Bottom
+16.6 a9.MenuDurum Model_kalici
+16.7 a9.Pad Gamepad_DPad_Down
+17.1 a9.MenuDurum Rehber_kalici
+18.2 quit

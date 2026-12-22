@@ -92,6 +92,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Story")
 	void RestartLoop();
 
+	/** Yörüngeyi atlayıp doğrudan motorlu alçalmadan (900 m) başlatır. */
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Story")
+	void RestartFromDescent();
+
 	/** Test: geri dönüşü hemen başlatır. */
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Story")
 	void ForceFlashback();
@@ -274,6 +278,7 @@ private:
 	float OrbitVv = 0.f;
 	float OrbitProgress = 0.f;
 	float MoonSpinDeg = 0.f;
+	float MoonSpinAtDescent = 0.f;
 	float MoonAngularRadiusDeg = 0.f;
 	float MoonSunLux = 10.f;
 	float MoonMeshRadius = 100.f;
@@ -309,12 +314,14 @@ private:
 	int32 ExternalOverride = -1;
 	float SmoothedThrust = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> StaticLoop;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> BreathLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> AlarmLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> ZaryaLoop;
 
 	UPROPERTY(Transient) TObjectPtr<USoundBase> SndCabin;
 	UPROPERTY(Transient) TObjectPtr<USoundBase> SndEngine;
 	UPROPERTY(Transient) TObjectPtr<USoundBase> SndStatic;
+	UPROPERTY(Transient) TObjectPtr<USoundBase> SndBreath;
 	UPROPERTY(Transient) TObjectPtr<USoundBase> SndAlarm;
 	UPROPERTY(Transient) TObjectPtr<USoundBase> SndQuindarOpen;
 	UPROPERTY(Transient) TObjectPtr<USoundBase> SndQuindarClose;
