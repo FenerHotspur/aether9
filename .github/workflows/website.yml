@@ -4,8 +4,7 @@ name: Website
 
 on:
   push:
-    branches: [dev/aether9-ana]
-    paths: ["website/**", ".github/workflows/website.yml"]
+    branches: [dev/aether9-ana]   # every push: game commits must show up in the commit audit
   pull_request:
     paths: ["website/**", ".github/workflows/website.yml"]
   workflow_dispatch:
@@ -23,12 +22,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0            # full history for the commit audit
+          filter: blob:none         # history without downloading game binaries
           sparse-checkout: website
           sparse-checkout-cone-mode: true
+      - name: Commit audit (git history vs dev log)
+        run: python3 website/tools/audit_commits.py
       - name: Validate content (categories, dates, statuses, commits, media)
         run: python3 website/build.py --check
       - name: Build site and check internal links
         run: python3 website/build.py
+        env:
+          GITHUB_SHA: ${{ github.sha }}
       - name: Refuse to publish secrets or private build files
         run: |
           if grep -rIiE "(api[_-]?key|secret|password|token)\s*[:=]\s*['\"][A-Za-z0-9_\-]{12,}" website/_site; then
@@ -53,3 +58,21 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  verify:
+    if: github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: website
+          sparse-checkout-cone-mode: true
+      - name: Rebuild to know what should be live
+        run: python3 website/build.py
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+      - name: Verify the real URL
+        run: python3 website/tools/verify_live.py https://fenerhotspur.github.io/aether9/ ${{ github.sha }}

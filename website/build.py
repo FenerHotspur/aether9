@@ -20,7 +20,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_site"
 CATEGORIES = ["ENGINEERING", "GAMEPLAY", "FLIGHT SYSTEMS", "COCKPIT", "GRAPHICS", "AUDIO", "MISSIONS",
-              "ENVIRONMENTS", "PERFORMANCE", "BUG FIXES", "RELEASES"]
+              "ENVIRONMENTS", "PERFORMANCE", "BUG FIXES", "RELEASES",
+              "PHYSICS", "CONTROLS", "UI", "OPTIMIZATION"]
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+import audit_commits  # noqa: E402  (commit audit: git history vs dev log)
+AUDIT = None
+VER_LABEL = audit_commits.VERIFICATION
+VER_SHORT = {"editor": "Editor", "packaged": "Packaged build", "simulated-input": "Simulated input", "physical-hardware": "Physical hardware"}
+BUILD_SHA = __import__("os").environ.get("GITHUB_SHA", "")[:7] or "local"
 STATUSES = ["Planned", "In Progress", "Implemented", "Verified", "Blocked"]
 REPO = "https://github.com/FenerHotspur/aether9"
 ERRORS = []
@@ -167,6 +174,7 @@ def shell(path, title, description, body, project, og_image="assets/brand/og-ima
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{e(canonical)}">
 <meta name="theme-color" content="#0b0b0a">
+<meta name="a9-build" content="{BUILD_SHA}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AETHER9">
 <meta property="og:title" content="{e(full_title)}">
@@ -367,9 +375,71 @@ def page_devlog(p, updates, media):
     <ol class="log">{items}</ol>
     <p class="empty" id="log-empty" hidden>No updates match. Try another word or category.</p>
   </div>
-  <aside class="panel versions" aria-labelledby="vh"><p class="kicker" id="vh">Version history</p><ol>{versions}</ol><p class="small"><a href="{up}changelog/">Structured changelog →</a></p><p class="small"><a href="{up}devlog/feed.xml">Atom feed</a></p></aside>
+  <aside class="panel versions" aria-labelledby="vh"><p class="kicker" id="vh">Version history</p><ol>{versions}</ol><p class="small"><a href="{up}changelog/">Structured changelog →</a></p><p class="small"><a href="{up}devlog/feed.xml">Atom feed</a></p><p class="small"><a href="{up}devlog/commits/">Commit audit →</a> <span class="muted mono">{AUDIT['totals']['covered']}/{AUDIT['totals']['game']} commits covered</span></p></aside>
 </section>"""
     return shell("devlog/index.html", "Development Log", "The AETHER9 development log: engineering, cockpit, flight systems, graphics and audio updates, based on the project's Git history.", body, p, active="devlog/")
+
+
+def badges(vs):
+    if not vs:
+        return '<span class="vbadge vb-none">No test stated</span>'
+    return "".join(f'<span class="vbadge vb-{v}" title="{e(VER_LABEL[v])}">{e(VER_SHORT[v])}</span>' for v in vs)
+
+
+def verification_panel(u, up):
+    rows = [r for r in AUDIT["commits"] if r["update"] == u["slug"]]
+    if not rows:
+        return ""
+    lis = "".join(
+        f'<li><p class="vc-head"><a class="mono" href="{REPO}/commit/{e(r["full"])}">{e(r["hash"])}</a> <time class="mono muted" datetime="{r["date"]}">{e(r["date"])}</time> <span class="cat">{e(r["area"] or r["kind"].upper())}</span></p>'
+        f'<p>{e(r["summary"])}</p><p class="vc-ver">{badges(r["verification"])}</p>'
+        + (f'<p class="small muted"><b>Evidence:</b> {e(r["evidence"])}</p>' if r["evidence"] else "")
+        + (f'<p class="small muted"><b>Limits:</b> {e(r["limits"])}</p>' if r["limits"] else "") + "</li>"
+        for r in sorted(rows, key=lambda r: r.get("time") or r["date"]))
+    return (f'<section class="verify" aria-labelledby="vf"><h2 id="vf">Commits and verification</h2>'
+            f'<p class="small muted">Every commit behind this update, how it was checked, and what the check did not cover. '
+            f'<a href="{up}devlog/commits/">Full commit audit →</a></p><ol class="vc">{lis}</ol></section>')
+
+
+def page_commits(p):
+    a = AUDIT
+    t = a["totals"]
+    rows = sorted(a["commits"], key=lambda r: (r["date"], r["hash"]), reverse=True)
+    up = "../../"
+    trs = []
+    for r in rows:
+        if r["kind"] == "game":
+            where = (f'<a href="{up}devlog/{e(r["update"])}/">In the dev log</a>' if r["update"]
+                     else '<span class="pending">Not yet written up</span>')
+        else:
+            link = f' — <a href="{up}devlog/{e(r["update"])}/">dev log</a>' if r["update"] else ""
+            where = f'<span class="muted">{e(r["kind"].capitalize())}</span>{link}'
+        text = e(r["summary"]) if r["summary"] else f'<span class="muted">Commit message (original):</span> {e(r["subject"])}'
+        review = "" if r["reviewed"] else ' <span class="vbadge vb-auto">Auto-classified</span>'
+        trs.append(f'<tr data-cat="{e(r["area"] or r["kind"].upper())}" data-text="{e((r["summary"] + " " + r["subject"] + " " + r["hash"] + " " + " ".join(r["verification"]) + " " + (r["area"] or "")).lower())}">'
+                   f'<td class="mono nowrap"><time datetime="{r["date"]}">{r["date"]}</time></td>'
+                   f'<td class="mono"><a href="{REPO}/commit/{e(r["full"])}">{e(r["hash"])}</a></td>'
+                   f'<td class="mono small">{e(r["area"] or r["kind"])}</td>'
+                   f'<td>{text}{review}' + (f'<br><span class="small muted">Limits: {e(r["limits"])}</span>' if r["limits"] else "") + '</td>'
+                   f'<td>{badges(r["verification"]) if r["kind"] == "game" else ""}</td><td class="small">{where}</td></tr>')
+    legend = "".join(f'<li><span class="vbadge vb-{k}">{e(VER_SHORT[k])}</span> {e(v)}</li>' for k, v in VER_LABEL.items())
+    body = f"""
+<section class="page-head wrap"><p class="kicker"><a href="{up}devlog/">Development Log</a> / Commit audit</p><h1>Every commit, accounted for.</h1>
+<p class="lead">This page is rebuilt from the Git history on every deploy. Each game-development commit is listed with what changed, how it was checked and what that check did not cover — whether or not it has its own dev log entry yet.</p></section>
+<section class="wrap">
+  <dl class="term-grid audit-stats">
+    <div><dt>Game commits</dt><dd>{t['game']}</dd></div>
+    <div><dt>In the dev log</dt><dd>{t['covered']}</dd></div>
+    <div><dt>Not yet written up</dt><dd>{t['pending']}</dd></div>
+    <div><dt>Audited at</dt><dd class="mono">{e(a['head'])}</dd><small>{e(a['generated'])}</small></div>
+  </dl>
+  <ul class="legend vlegend">{legend}<li><span class="vbadge vb-none">No test stated</span> The commit does not say how it was checked.</li></ul>
+  <div class="log-tools" role="search"><label class="sr" for="log-q">Search commits</label><input id="log-q" type="search" placeholder="Search commits…" autocomplete="off"></div>
+  <div class="table audit-table"><table><thead><tr><th>Date</th><th>Commit</th><th>Area</th><th>What changed</th><th>Verification</th><th>Dev log</th></tr></thead><tbody class="audit-rows">{"".join(trs)}</tbody></table></div>
+  <p class="empty" id="log-empty" hidden>No commits match.</p>
+  <p class="small muted">Website-only commits are not listed. "Simulated input" means scripted or injected input — no physical controller was involved. Nothing is marked "Physical hardware" without written evidence.</p>
+</section>"""
+    return shell("devlog/commits/index.html", "Commit audit", "Every AETHER9 game-development commit with what changed, how it was verified and the limits of each test.", body, p, active="devlog/")
 
 
 def page_update(p, u, prev_u, next_u, media):
@@ -391,6 +461,7 @@ def page_update(p, u, prev_u, next_u, media):
   </header>
   {('<div class="gallery-2">' + gal + '</div>') if gal else ''}
   <div class="prose">{u['body']}</div>
+  {verification_panel(u, up)}
   {nav}
 </article>"""
     og = f"assets/media/{u['media'][0]}-l.webp" if u["media"] else "assets/brand/og-image.jpg"
@@ -530,6 +601,20 @@ def main():
     project, roadmap, changelog, media = (load(n) for n in ("project.json", "roadmap.json", "changelog.json", "media.json"))
     validate(project, roadmap, changelog, media)
     updates = read_updates({m["id"] for m in media["items"]})
+    global AUDIT
+    try:
+        AUDIT = audit_commits.audit()
+    except SystemExit as ex:
+        err(f"commit audit: {ex}")
+        AUDIT = {"commits": [], "totals": {"game": 0, "covered": 0, "pending": 0}, "problems": [], "head": "-", "generated": "-", "pending_groups": {}}
+    for pr in AUDIT["problems"]:
+        err("commit audit: " + pr)
+    # chronological order inside a day: by the time of each update's primary commit
+    ctime = {r["hash"]: r.get("time", "") for r in AUDIT["commits"]}
+    def tkey(u):
+        c = u.get("commit", "")
+        return next((t for h, t in ctime.items() if c and (h.startswith(c) or c.startswith(h))), "")
+    updates.sort(key=lambda u: (u["date"], tkey(u), int(u.get("order") or 0)), reverse=True)
     if not updates:
         err("no updates in content/updates")
     if ERRORS and check_only:
@@ -554,6 +639,7 @@ def main():
         "technology/index.html": page_tech(project),
         "press/index.html": page_press(project, media),
         "404.html": page_404(project),
+        "devlog/commits/index.html": page_commits(project),
     }
     for i, u in enumerate(updates):
         older = updates[i + 1] if i + 1 < len(updates) else None
@@ -572,6 +658,9 @@ def main():
     if ERRORS:
         print("\n".join("ERROR " + x for x in ERRORS))
         sys.exit(1)
+    (OUT / "devlog" / "audit.json").write_text(json.dumps({k: AUDIT[k] for k in ("generated", "head", "totals", "pending_groups", "languages", "update_order")} | {"build": BUILD_SHA, "updates": [u["slug"] for u in updates]}, indent=1), encoding="utf-8")
+    t = AUDIT["totals"]
+    print(f"Audit: {t['game']} game commits, {t['covered']} in the dev log, {t['pending']} not yet written up")
     print(f"Built {len(pages)} pages into {OUT.relative_to(ROOT.parent)} ({len(updates)} updates)")
 
 

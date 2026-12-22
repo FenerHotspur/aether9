@@ -6,7 +6,6 @@ category: COCKPIT
 summary: An inventory of the cockpit switches and a live test — all 9 separate switches and all 19 DSKY keys are wired to the right systems.
 media: breaker-panel
 commit: 0b6783b
-order: 2
 ---
 A full count of the switches in the cockpit, and a test that each one does something real.
 

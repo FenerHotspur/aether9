@@ -6,7 +6,6 @@ category: COCKPIT
 summary: The guidance computer can be operated from the keyboard, aiming at its keys got stricter, and Demo_v6 was measured as a packaged build on the RX 560X.
 media: dsky-v16n68, dsky-console
 commit: 66fabcd
-order: 1
 ---
 The guidance computer (the DSKY) no longer needs a mouse.
 

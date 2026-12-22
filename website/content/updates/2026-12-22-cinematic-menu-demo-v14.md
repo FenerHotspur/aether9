@@ -6,7 +6,6 @@ category: RELEASES
 summary: The game now opens on the Moon itself. A new menu, saved flight records, captions and video settings — and the dark-ground bug after leaving orbit is gone at the root.
 media: main-menu, orbit
 commit: e0a5e12
-order: 2
 ---
 The first thing you see is no longer the cockpit behind a list of words. The new menu shows a huge Moon with a small 1960s command module, and a quiet text list on the left: **Play Game, Options, Mission Select, Flight Records, Exit Program**. It works with keyboard, mouse and controller, at 16:9 and 21:9.
 

@@ -32,3 +32,9 @@ Load the matching Skill before the work; the main Skill always applies, the othe
 - `a9-paket-gorsel-dogrulama` – after a packaged build, only when explicitly requested: 6 fixed camera poses, screenshot metrics (exposure, DSKY/Moon sharpness, Moon flicker), compare with previous version, DEFECT vs PREFERENCE report.
 Typical chain: guvenli-degisiklik (backup) -> change (+ unreal-python-sorun) -> PIE check -> paket-performans -> paket-gorsel-dogrulama -> commit + DURUM.md.
 Note: the Reference section above is from 2026-12-05; current values (r.ScreenPercentage, latest demo, measurements) are in DURUM.md.
+
+## Development log (website/)
+After committing game work: run `python3 website/tools/audit_commits.py --write`, review the new
+records in `website/data/commit_ledger.json` (summary, area, verification, limits — never claim a
+test that did not happen; physical hardware only with written evidence), write one dev log update
+per group, then push. CI rebuilds, deploys and verifies https://fenerhotspur.github.io/aether9/.
