@@ -244,8 +244,9 @@ def page_home(p, roadmap, updates, media):
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <p class="kicker">Alternate history · 1957–1969 · Unreal Engine 5</p>
-    <h1 id="hero-title">The Moon was never the end.</h1>
-    <p class="lead">{e(p['summary'])}</p>
+    <h1 id="hero-title">Space is not your destination. <span class="h1-accent">It's your responsibility.</span></h1>
+    <p class="lead lead-strong">Leave Earth. Explore the unknown. Bring your crew home.</p>
+    <p class="hero-sub">{e(p['summary'])}</p>
     <div class="actions"><a class="btn btn-primary" href="project/">Explore the Project</a><a class="btn" href="devlog/">Read the Dev Log</a></div>
     <p class="hero-note mono">Image: Aether-9 lander, editor render — not gameplay</p>
   </div>
@@ -298,7 +299,7 @@ def page_home(p, roadmap, updates, media):
     schema = {"@context": "https://schema.org", "@type": "VideoGame", "name": "AETHER9", "description": p["summary"], "url": p["site_url"],
               "gamePlatform": "PC", "applicationCategory": "Game", "genre": ["Simulation"], "author": {"@type": "Person", "name": "FenerHotspur"},
               "image": p["site_url"] + "assets/brand/og-image.jpg"}
-    return shell("index.html", "AETHER9 — The Moon was never the end", p["summary"] + " In development in Unreal Engine 5.", body, p, schema=schema)
+    return shell("index.html", "AETHER9 — Space is not your destination. It's your responsibility.", p["summary"] + " In development in Unreal Engine 5.", body, p, schema=schema)
 
 
 def page_project(p, roadmap):
