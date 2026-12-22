@@ -1,0 +1,55 @@
+# Builds, validates and deploys the official AETHER9 website (website/) to GitHub Pages.
+# Only the website/ folder is checked out — game sources and binaries are never part of the site.
+name: Website
+
+on:
+  push:
+    branches: [dev/aether9-ana]
+    paths: ["website/**", ".github/workflows/website.yml"]
+  pull_request:
+    paths: ["website/**", ".github/workflows/website.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: website
+          sparse-checkout-cone-mode: true
+      - name: Validate content (categories, dates, statuses, commits, media)
+        run: python3 website/build.py --check
+      - name: Build site and check internal links
+        run: python3 website/build.py
+      - name: Refuse to publish secrets or private build files
+        run: |
+          if grep -rIiE "(api[_-]?key|secret|password|token)\s*[:=]\s*['\"][A-Za-z0-9_\-]{12,}" website/_site; then
+            echo "Possible secret in site output"; exit 1; fi
+          if find website/_site -iname "*.exe" -o -iname "*.pak" -o -iname "*.zip" -o -iname "*.ini" | grep .; then
+            echo "Build or config files must not be published"; exit 1; fi
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/_site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

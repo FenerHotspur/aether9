@@ -1,0 +1,27 @@
+{
+  "name": "AETHER9",
+  "tagline": "The Moon was never the end.",
+  "summary": "An alternate-history lunar simulation inspired by the engineering ambition of the Apollo era.",
+  "description": "AETHER9 puts you at the controls of a lunar lander in an alternate 1969. There is no floating interface: what you need to know is on the panel in front of you — needles, lamps, green phosphor and a radio. Leave lunar orbit, brake, handle a program alarm, find a safe place and settle on the surface.",
+  "engine": "Unreal Engine 5.8",
+  "platforms": "Windows PC (in development). Xbox Series X|S is a target, not yet tested on hardware.",
+  "developer": "FenerHotspur — independent, one-person studio in Copenhagen",
+  "status": {
+    "phase": "In development",
+    "label": "Playable landing milestone",
+    "detail": "Orbit to touchdown works in internal development builds. No public build has been released.",
+    "latest_build": "Demo_v14",
+    "latest_build_date": "2026-12-22",
+    "latest_build_kind": "Internal Windows development build"
+  },
+  "repository": "https://github.com/FenerHotspur/aether9",
+  "contact": "https://github.com/FenerHotspur/aether9/issues",
+  "disclaimer": "AETHER9 is an independent project. All agencies, spacecraft and people in the game are fictional. It is not affiliated with, endorsed by or connected to NASA or any other space agency.",
+  "site_url": "https://fenerhotspur.github.io/aether9/",
+  "eras": [
+    {"year": "1957", "name": "Zarya-1", "text": "An orbital capsule from the fictional Krasnograd agency. In the game today: a short flashback. A full chapter is planned.", "status": "Planned"},
+    {"year": "1969", "name": "Aether-9", "text": "The lunar landing at the heart of the current build: orbit, braking, powered descent and contact light.", "status": "Implemented"},
+    {"year": "1988", "name": "Horizont Station", "text": "An orbital station chapter. Design only.", "status": "Planned"},
+    {"year": "2029", "name": "Odyssey-1", "text": "Mars. The 1969 lander is meant to be found where you left it. Design only.", "status": "Planned"}
+  ]
+}

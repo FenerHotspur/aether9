@@ -1,0 +1,97 @@
+{
+  "updated": "2026-12-22",
+  "source": "AETHER9_MASTER_COMPLETION_REGISTER.md, AETHER9_BLOCKERS.md, Documentation/Steam_Release_Roadmap.md",
+  "statuses": {
+    "Planned": "Designed or intended; no working code yet.",
+    "In Progress": "Some of it works in the build; the missing part is named.",
+    "Implemented": "In the project, but not yet checked by running the game.",
+    "Verified": "In the project and checked by running the packaged game.",
+    "Blocked": "Needs something outside the project, such as hardware or an account."
+  },
+  "phases": [
+    {
+      "id": "core-simulation", "name": "Core Simulation", "status": "In Progress",
+      "summary": "A complete flight from lunar orbit to touchdown, judged on the result.",
+      "items": [
+        {"task": "Orbit to touchdown in one flight", "status": "Verified", "note": "Soft landing measured at 1.71 m/s down, 0.18 m/s drift, 11 % fuel (Demo_v14)."},
+        {"task": "Success, hard landing and failure, each with a reason", "status": "Verified", "note": "Soft 0.9 m/s, hard 3.3 m/s, failed 14.8 m/s in packaged builds."},
+        {"task": "Fuel exhaustion stops the engine and fails the mission", "status": "Verified", "note": "Dry at 749 m, impact at 21 m/s, reported as failed."},
+        {"task": "Full simulation mode can be landed", "status": "In Progress", "note": "One landing by the test pilot in the editor with 2 % fuel left. No human has flown it."},
+        {"task": "Real orbital mechanics", "status": "Planned", "note": "The orbit is a scripted profile today."}
+      ]
+    },
+    {
+      "id": "spacecraft-systems", "name": "Spacecraft Systems", "status": "In Progress",
+      "summary": "Switches, breakers, guidance computer and instruments that read the simulation.",
+      "items": [
+        {"task": "Live switches and guidance-computer keys", "status": "Verified", "note": "9 of 9 switches and 19 DSKY keys respond in the build."},
+        {"task": "Controller moves the physical cockpit controls", "status": "Implemented", "note": "Hand controller, throttle and Master Alarm follow injected input. Never tried with a real pad."},
+        {"task": "Power, fuel, oxygen and heat systems", "status": "Verified", "note": "Bus trip, fuel slosh and changing mass are part of the flight code."},
+        {"task": "English labels on every breaker", "status": "Planned", "note": "Some labels are still in Turkish."}
+      ]
+    },
+    {
+      "id": "lunar-mission", "name": "Lunar Mission Experience", "status": "In Progress",
+      "summary": "Guided first flights, a second mission and preparation before the burn.",
+      "items": [
+        {"task": "Cockpit guide: message unit, radio voice, highlighted control", "status": "Verified", "note": "19 radio lines with text and sound."},
+        {"task": "Final Approach mission (starts at 900 m)", "status": "Verified", "note": "Selectable in Mission Select."},
+        {"task": "Power-up checklist before leaving orbit", "status": "Planned", "note": "The flight starts in orbit with systems on."},
+        {"task": "Save in the middle of a flight", "status": "Planned", "note": "Only results and settings persist."},
+        {"task": "A second landing site", "status": "Planned", "note": "Both missions use the same site."}
+      ]
+    },
+    {
+      "id": "earth-return", "name": "Earth Return & Recovery", "status": "Planned",
+      "summary": "Ascent, re-entry and recovery.",
+      "items": [
+        {"task": "Ascent from the surface", "status": "Planned", "note": "Design only."},
+        {"task": "Atmospheric re-entry and recovery", "status": "Planned", "note": "Design only. Nothing to show yet."}
+      ]
+    },
+    {
+      "id": "audio-atmosphere", "name": "Audio and Atmosphere", "status": "In Progress",
+      "summary": "A cockpit you hear through your suit: engine, hull, radio and breath.",
+      "items": [
+        {"task": "Engine, hull, RCS, cabin, alarm and contact sounds", "status": "Verified", "note": "All loops run. The mix has not been judged on real speakers."},
+        {"task": "Breathing that follows stress", "status": "Implemented", "note": "Driven by the stress value; nobody has listened to it yet."},
+        {"task": "Radio captions", "status": "Verified", "note": "Off by default."}
+      ]
+    },
+    {
+      "id": "optimization", "name": "Optimization and Stability", "status": "In Progress",
+      "summary": "A sharp picture on a 4 GB laptop GPU.",
+      "items": [
+        {"task": "47 FPS or more on the RX 560X, under 450 MB game VRAM", "status": "Verified", "note": "Demo_v14: orbit 56.0 FPS, descent 52.0 FPS, 257–267 MB."},
+        {"task": "Self-test inside the packaged game", "status": "Verified", "note": "57 of 57 checks pass in Demo_v14."},
+        {"task": "Xbox Series S performance", "status": "Blocked", "note": "Needs a development kit."}
+      ]
+    },
+    {
+      "id": "qa", "name": "Quality Assurance", "status": "In Progress",
+      "summary": "Automated checks pass; human testing has barely started.",
+      "items": [
+        {"task": "Automated landing, menu and settings tests", "status": "Verified", "note": "See AETHER9_QA_REPORT.md in the repository."},
+        {"task": "Flight with a real Xbox controller", "status": "Blocked", "note": "Needs the developer and a pad."},
+        {"task": "Playtest by people other than the developer", "status": "Planned", "note": "Goal: five strangers land without help."}
+      ]
+    },
+    {
+      "id": "steam", "name": "Steam Store Preparation", "status": "In Progress",
+      "summary": "Store text and art drafts exist. No store page is live.",
+      "items": [
+        {"task": "Store text and art drafts", "status": "In Progress", "note": "Capsules need a native render and a final choice."},
+        {"task": "Steamworks: App ID, achievements, cloud saves", "status": "Blocked", "note": "Needs the developer's Steamworks account."}
+      ]
+    },
+    {
+      "id": "release", "name": "Release Readiness", "status": "Planned",
+      "summary": "A Shipping build, rebindable controls and longer sessions.",
+      "items": [
+        {"task": "Shipping build", "status": "Planned", "note": "All builds so far are Development builds."},
+        {"task": "Rebindable controls", "status": "Planned", "note": "Invert pitch and look speed already exist."},
+        {"task": "Sessions longer than 10 minutes", "status": "Planned", "note": ""}
+      ]
+    }
+  ]
+}

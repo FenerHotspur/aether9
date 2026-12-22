@@ -4,6 +4,8 @@ First-person lunar-lander cockpit game in Unreal Engine 5.8 (C++ + Blueprints/Ed
 
 **Stack:** Unreal Engine 5.8 (EngineAssociation 5.8), C++ module `Aether9` (Source/Aether9), plugins PythonScriptPlugin, EditorScriptingUtilities, EnhancedInput; Blender for meshes (Kaynak_Varliklar/Blender, Tools/blender); Windows batch files for build/package/measure.
 
+**Official website:** https://fenerhotspur.github.io/aether9/ — source in [`website/`](website/README.md).
+
 ## Quick start
 1. Install Unreal Engine 5.8 (Epic Games Launcher) and Visual Studio 2022 with "Game development with C++".
 2. Right-click Aether9.uproject → Generate Visual Studio project files, or run Derle.bat / Kolay_Derle.bat (edit the engine path inside if UE is not in the default location).
