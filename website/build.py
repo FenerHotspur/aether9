@@ -77,6 +77,8 @@ def markdown(text):
             if para:
                 flush()
             items.append(s[2:])
+        elif items and line.startswith("  ") and s.strip():
+            items[-1] += " " + s.strip()   # wrapped list item
         else:
             if items:
                 flush()
