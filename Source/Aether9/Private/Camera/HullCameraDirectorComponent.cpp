@@ -2,6 +2,9 @@
 
 #include "Camera/HullCameraDirectorComponent.h"
 
+#include "Camera/A9CameraManager.h"
+#include "Engine/World.h"
+
 #include "GameFramework/Actor.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
@@ -62,6 +65,8 @@ void UHullCameraDirectorComponent::PlayerCycleCamera()
 {
 	if (!bPlayerControlLocked)
 	{
+		UA9CameraManager* M = GetWorld() ? GetWorld()->GetSubsystem<UA9CameraManager>() : nullptr;
+		if (M && ActiveIndex == INDEX_NONE && M->HandleCycleRequest()) { return; }
 		CycleCamera();
 	}
 }
@@ -70,6 +75,8 @@ void UHullCameraDirectorComponent::PlayerReturnToCockpit()
 {
 	if (!bPlayerControlLocked)
 	{
+		UA9CameraManager* M = GetWorld() ? GetWorld()->GetSubsystem<UA9CameraManager>() : nullptr;
+		if (M && ActiveIndex == INDEX_NONE && M->HandleCockpitRequest()) { return; }
 		ReturnToCockpit();
 	}
 }
@@ -132,7 +139,23 @@ bool UHullCameraDirectorComponent::ShowCameraById(FName CameraId)
 	return false;
 }
 
+void UHullCameraDirectorComponent::SetManagedExternal(bool bExternal, FName Id)
+{
+	if (bManagedExternal == bExternal) { return; }
+	bManagedExternal = bExternal;
+	OnViewChanged.Broadcast(bExternal, bExternal ? Id : NAME_None);
+}
+
 void UHullCameraDirectorComponent::ReturnToCockpit()
+{
+	if (UA9CameraManager* M = GetWorld() ? GetWorld()->GetSubsystem<UA9CameraManager>() : nullptr; M && M->GetMode() != EA9CameraMode::Cockpit)
+	{
+		M->SetMode(EA9CameraMode::Cockpit, true);
+	}
+	ReturnFromHull();
+}
+
+void UHullCameraDirectorComponent::ReturnFromHull()
 {
 	if (ActiveIndex == INDEX_NONE)
 	{

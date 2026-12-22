@@ -48,7 +48,9 @@ enum class EA9GuideTarget : uint8
 	Throttle,
 	Stick,
 	DskyReset,
-	DskyProceed
+	DskyProceed,
+	/** TargetSwitch kimliğindeki şalter (kokpit açılışı). */
+	Switch
 };
 
 UCLASS()
@@ -76,6 +78,12 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Aether9|Guide")
 	static float GetProfileSinkRate(float AltitudeM);
 
+	/** Başka bir görev (Dünya'ya dönüş) mesaj ünitesini ve telsizi kullanır; ClearExternal ile geri verir. */
+	void SetExternal(const FString& Line1, const FString& Line2, const FString& Line3, const FColor& Color, const FString& Arrow = FString());
+	void ClearExternal();
+	/** Satır görev başına bir kez söylenir. */
+	void ExternalSay(FName Line, bool bUrgent);
+
 private:
 	struct FScreen
 	{
@@ -83,7 +91,12 @@ private:
 		FString Line2;
 		FString Line3;
 		FColor Color = FColor(110, 255, 140);
+		/** Full rehber: ünitenin üstünde büyük yön oku ("> > >"). */
+		FString Arrow;
 	};
+
+	bool bExternal = false;
+	FScreen ExternalScreen;
 
 	ASpacecraftActor* ResolveCraft();
 	void EnsureUnit(const AAstronautPawn* Pilot);
@@ -100,6 +113,8 @@ private:
 	void TickTestPilot(float Dt);
 
 	void SetTarget(EA9GuideTarget NewTarget);
+	void BuildPowerUp(AAstronautPawn* Pilot, FScreen& Out);
+	FName TargetSwitch;
 	void ApplyHighlight(EA9GuideTarget Which, bool bOn);
 	void CollectMeshes(EA9GuideTarget Which, TArray<UMeshComponent*>& Out);
 
@@ -119,8 +134,8 @@ private:
 
 	// Mesaj ünitesi
 	TWeakObjectPtr<AStaticMeshActor> Unit;
-	TArray<TWeakObjectPtr<UTextRenderComponent>> Lines;
-	FString ShownText[3];
+	TArray<TWeakObjectPtr<UTextRenderComponent>> Lines;   // 3 satır + ok
+	FString ShownText[4];
 	FColor ShownColor = FColor::Black;
 	bool bUnitVisible = false;
 	FString UnitSetting;

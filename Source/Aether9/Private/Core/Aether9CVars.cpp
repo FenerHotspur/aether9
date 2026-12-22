@@ -34,8 +34,19 @@ static TAutoConsoleVariable<int32> CVarA9Kolay(
 	TEXT("Kolay mod: 1 = arac kendini duz tutar (cubuk serbestken) ve yercekimi yarim (yavas inis), 0 = gercek simulasyon. Komut satiri: -ExecCmds=\"a9.Kolay 0\"."),
 	ECVF_Default);
 
+static TAutoConsoleVariable<int32> CVarA9Random(
+	TEXT("a9.RastgeleAriza"),
+	1,
+	TEXT("a9.Kolay 0 iken: 1 = Advanced (rastgele arıza, seyir hatası), 0 = Standard (arızasız gerçek fizik)."),
+	ECVF_Default);
+
 namespace Aether9CVars
 {
+	int32 GetRealism()
+	{
+		return IsEasyMode() ? 0 : (CVarA9Random.GetValueOnGameThread() != 0 ? 2 : 1);
+	}
+
 	bool IsEasyMode()
 	{
 		return CVarA9Kolay.GetValueOnAnyThread() != 0;

@@ -240,6 +240,9 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spacecraft|Pilot Feedback", meta = (ClampMin = "0.1"))
 	float TouchdownShakeReferenceSpeed = 2.f;
 
+	/** Süzülmüş gövde titreşimi: RCS darbeleri kamerayı kare kare sarsmasın. */
+	float SmoothVibration = 0.f;
+
 	/** Bu radar irtifasının (m) üstüne çıkınca "yerde" durumu ve CONTACT lambası silinir. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spacecraft|Pilot Feedback", meta = (ClampMin = "0.5"))
 	float LiftoffResetAltitudeM = 3.f;

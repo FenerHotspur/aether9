@@ -824,7 +824,7 @@ void AAstronautPawn::UpdateHeadLook(float DeltaSeconds)
 	}
 	else
 	{
-		SmoothedLook = FMath::Vector2DInterpTo(SmoothedLook, LookInput, DeltaSeconds, LookSmoothing);
+		SmoothedLook = FMath::Vector2DInterpTo(SmoothedLook, bOutsideLook ? FVector2D::ZeroVector : LookInput, DeltaSeconds, LookSmoothing);
 
 		// K2: yavaşlatmalar çarpılmaz, en güçlüsü uygulanır. Hızlı odak + odaklı tuş birlikte
 		// 0.3 x 0.55 = 0.165'e düşüp başı yanlış (komşu) tuşa "yapıştırıyordu".
@@ -866,7 +866,7 @@ void AAstronautPawn::UpdateZoom(float DeltaSeconds)
 void AAstronautPawn::UpdateFocusTrace()
 {
 	// Uçuş modunda odak yok: etiket parlamaz, kumanda titremez.
-	if (bFocusOnlyInPanelMode && ControlMode != EAstronautControlMode::Panel)
+	if (bOutsideLook || (bFocusOnlyInPanelMode && ControlMode != EAstronautControlMode::Panel))
 	{
 		SetFocusedActor(nullptr);
 		return;

@@ -4,6 +4,7 @@
 
 #include "Blueprint/WidgetTree.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
+#include "Cinematics/A9FilmSubsystem.h"
 #include "Components/Border.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
@@ -26,6 +27,9 @@
 #include "Materials/MaterialInterface.h"
 #include "Misc/Paths.h"
 #include "Mission/A9FlightLog.h"
+#include "Mission/A9MissionProgram.h"
+#include "MediaTexture.h"
+#include "UI/A9ArchiveWidget.h"
 #include "UI/A9MenuSubsystem.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9MenuUI, Log, All);
@@ -73,7 +77,14 @@ namespace
 		case EA9MenuPanel::Audio:
 		case EA9MenuPanel::Controls:
 		case EA9MenuPanel::Flight:
+		case EA9MenuPanel::Helmet:
+		case EA9MenuPanel::Cameras:
 		case EA9MenuPanel::Credits: return EA9MenuPanel::Settings;
+		case EA9MenuPanel::Display: return EA9MenuPanel::Video;
+		case EA9MenuPanel::Challenges: return EA9MenuPanel::Missions;
+		case EA9MenuPanel::Statistics:
+		case EA9MenuPanel::Qualifications: return EA9MenuPanel::Records;
+		case EA9MenuPanel::Career: return EA9MenuPanel::Play;
 		default: return EA9MenuPanel::Main;
 		}
 	}
@@ -91,6 +102,17 @@ namespace
 		case EA9MenuPanel::Video: return TEXT("Video");
 		case EA9MenuPanel::Audio: return TEXT("Audio");
 		case EA9MenuPanel::Flight: return TEXT("Flight");
+		case EA9MenuPanel::Helmet: return TEXT("Helmet");
+		case EA9MenuPanel::Cameras: return TEXT("Cameras");
+		case EA9MenuPanel::Display: return TEXT("Advanced Video");
+		case EA9MenuPanel::Challenges: return TEXT("Challenges");
+		case EA9MenuPanel::Briefing: return TEXT("Mission Briefing");
+		case EA9MenuPanel::Debrief: return TEXT("Mission Evaluation");
+		case EA9MenuPanel::Qualifications: return TEXT("Qualifications");
+		case EA9MenuPanel::Films: return TEXT("Film Archive");
+		case EA9MenuPanel::Archive: return TEXT("Historical Missions");
+		case EA9MenuPanel::Career: return TEXT("Career, 1957 to 1969");
+		case EA9MenuPanel::Statistics: return TEXT("Statistics");
 		default: return TEXT("Main");
 		}
 	}
@@ -241,14 +263,17 @@ void UA9MainMenuWidget::BuildTree()
 	UCanvasPanel* TB = WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), TEXT("BaslikBlogu"));
 	TB->SetVisibility(ESlateVisibility::HitTestInvisible);
 	{
-		UCanvasPanelSlot* S = AddBottom(TB, 98.f, -524.f, FVector2D(0.f, 0.f));
+		UCanvasPanelSlot* S = AddBottom(TB, 98.f, -703.f, FVector2D(0.f, 0.f));   // sekiz satırlık ana liste için
 		S->SetAutoSize(false);
-		S->SetSize(FVector2D(520.f, 110.f));
+		S->SetSize(FVector2D(700.f, 140.f));
 		UCanvasPanelSlot* A = TB->AddChildToCanvas(MakeText(TEXT("AETHER9"), Font(51.f, true, 58), ColIvory));
 		A->SetAutoSize(true);
 		UCanvasPanelSlot* B = TB->AddChildToCanvas(MakeText(TEXT("LUNAR EXPLORATION PROGRAM"), Font(14.f, false, 134), ColMuted));
 		B->SetPosition(FVector2D(3.f, 71.f));
 		B->SetAutoSize(true);
+		UCanvasPanelSlot* C = TB->AddChildToCanvas(MakeText(TEXT("Space is not your destination. It\u2019s your responsibility."), Font(16.f), ColIvory));
+		C->SetPosition(FVector2D(3.f, 101.f));
+		C->SetAutoSize(true);
 	}
 	TitleBlock = TB;
 
@@ -285,6 +310,34 @@ void UA9MainMenuWidget::BuildTree()
 	}
 	AddBottom(Prompt, -100.f, -110.f, FVector2D(1.f, 0.5f), true);
 	PromptBox = Prompt;
+
+	// ---- Klip kutusu: sağ üst, 16:9, ince çerçeve ----
+	InsetFrame = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("KlipCerceve"));
+	InsetFrame->SetBrushColor(FLinearColor(0.30f, 0.28f, 0.24f, 1.f));
+	InsetFrame->SetPadding(FMargin(1.f));
+	InsetFrame->SetVisibility(ESlateVisibility::HitTestInvisible);
+	InsetFrame->SetRenderOpacity(0.f);
+	InsetImage = WidgetTree->ConstructWidget<UImage>(UImage::StaticClass(), TEXT("Klip"));
+	InsetImage->SetColorAndOpacity(FLinearColor::White);
+	InsetFrame->SetContent(InsetImage);
+	{
+		UCanvasPanelSlot* S = Content->AddChildToCanvas(InsetFrame);
+		S->SetAnchors(FAnchors(1.f, 0.f, 1.f, 0.f));
+		S->SetAlignment(FVector2D(1.f, 0.f));
+		S->SetPosition(FVector2D(-100.f, 120.f));
+		S->SetSize(FVector2D(722.f, 407.f));
+	}
+
+	// ---- Tarih arşivi: panel açılınca menünün üstünü kaplar ----
+	Archive = CreateWidget<UA9ArchiveWidget>(this, UA9ArchiveWidget::StaticClass());
+	if (Archive)
+	{
+		Archive->Setup(MenuFont, [this](int32 Which)
+		{
+			if (UA9MenuSubsystem* O = Owner.Get()) { O->PlayUISound(Which == 0 ? EA9UISound::Focus : (Which == 1 ? EA9UISound::Confirm : EA9UISound::Back)); }
+		});
+		AddFull(Archive);
+	}
 
 	// ---- Geçiş karartması: her şeyin üstünde ----
 	BlackOut = MakeBlock(FLinearColor::Black);
@@ -425,25 +478,129 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::Options, K::Action, TEXT("Options"), TEXT("Video, Audio, Controls and Flight Settings"));
 		AddRow(I::Missions, K::Action, TEXT("Mission Select"), TEXT("Choose Where the Flight Begins"));
 		AddRow(I::Records, K::Action, TEXT("Flight Records"), TEXT("Review Previous Landings"));
+		AddRow(I::WatchIntro, K::Action, TEXT("Watch Intro"), O && !O->CanWatchIntro() ? TEXT("Available When No Flight Is in Progress") : TEXT("The Human Frontier, 1957 to 1969"), !O || O->CanWatchIntro());
+		AddRow(I::Films, K::Action, TEXT("Film Archive"), TEXT("Nine Short Films From the Program"));
+		AddRow(I::Archive, K::Action, TEXT("Historical Missions"), TEXT("Real Missions From 1957 to 2026. Coming Soon"));
 		AddRow(I::Exit, K::Action, TEXT("Exit Program"), TEXT("Return to Desktop"));
 		break;
 
 	case EA9MenuPanel::Play:
 		AddRow(I::Continue, K::Action, bInFlight ? TEXT("Resume Flight") : TEXT("Continue"),
 			bInFlight ? TEXT("Return to the Flight in Progress") : (bContinue ? TEXT("Begin at Powered Descent, 900 m") : TEXT("Available After Your First Landing")), bContinue);
-		AddRow(I::NewMission, K::Action, TEXT("New Mission"), bInFlight ? TEXT("Abandon This Flight and Start in Lunar Orbit") : TEXT("Start in Lunar Orbit, 15,000 m"));
+		{
+			FA9ExpeditionRecord Saved;
+			if (A9ExpeditionSave::Read(Saved)) { AddRow(I::ContinueExpedition, K::Action, TEXT("Continue Expedition"), FString::Printf(TEXT("From %s, %s Into the Mission"), FA9ExpeditionRecord::PhaseTitle(Saved.Phase), *Saved.TimeText())); }
+		}
+		AddRow(I::Expedition, K::Action, TEXT("New Expedition"), bInFlight ? TEXT("Abandon This Flight and Start From the Launch Pad") : TEXT("Leave Earth, Land on the Moon, Walk on It, and Come Home"));
+		AddRow(I::NewMission, K::Action, TEXT("Moon and Home"), bInFlight ? TEXT("Abandon This Flight and Start in Lunar Orbit") : TEXT("The Short Mission: Land on the Moon, Then Bring Your Crew Home"));
+		AddRow(I::Career, K::Action, TEXT("Career"), FString::Printf(TEXT("Ten Flights Through the Space Race, 1957 to 1969. %d Complete"), UA9MissionProgram::CareerProgress()));
+		AddRow(I::Missions, K::Action, TEXT("Single Mission"), TEXT("Fly One Part of the Journey, or a Challenge"));
 		break;
 
 	case EA9MenuPanel::Missions:
-		AddRow(I::MissionDescent, K::Action, TEXT("Lunar Descent"), TEXT("Orbit to Touchdown. About Six Minutes"));
-		AddRow(I::MissionApproach, K::Action, TEXT("Final Approach"), TEXT("Start at 900 m, Already Descending. About Three Minutes"));
+		for (int32 m = 0; m < UA9MissionProgram::All().Num(); ++m) { if (!UA9MissionProgram::All()[m].bChallenge && !UA9MissionProgram::All()[m].bCareer) { AddMissionRow(m); } }
+		AddRow(I::Challenges, K::Action, TEXT("Challenges"), TEXT("Six Flights Where Something Is Already Wrong"));
 		break;
+
+	case EA9MenuPanel::Films:
+		for (const FA9Film& F : UA9FilmSubsystem::All()) { AddRow(I::Film, K::Action, F.Title, F.Summary); Rows.Last().Param = F.No; }
+		break;
+
+	case EA9MenuPanel::Challenges:
+		for (int32 m = 0; m < UA9MissionProgram::All().Num(); ++m) { if (UA9MissionProgram::All()[m].bChallenge) { AddMissionRow(m); } }
+		break;
+
+	case EA9MenuPanel::Career:
+	{
+		const int32 Done = UA9MissionProgram::CareerProgress();
+		for (int32 c = 0; c < UA9MissionProgram::Career().Num(); ++c)
+		{
+			const FA9CareerStep& Q = UA9MissionProgram::Career()[c];
+			const FA9MissionSpec& S = UA9MissionProgram::All()[FMath::Max(UA9MissionProgram::Find(Q.MissionId), 0)];
+			const int32 Best = A9FlightLog::GetBest(Q.MissionId);
+			const bool bOpen = c <= Done || Best > 0;
+			AddRow(I::CareerStep, K::Action, FString::Printf(TEXT("%d   %s"), Q.Year, S.Title), FString::Printf(TEXT("%s      %s"), S.Summary, Best > 0 ? UA9MissionProgram::GradeName(Best) : TEXT("Next Flight")), bOpen);
+			Rows.Last().Param = c;
+		}
+		break;
+	}
+
+	case EA9MenuPanel::Statistics:
+	{
+		auto Num = [](const TCHAR* Name, const TCHAR* Format)
+		{
+			const float V = A9FlightLog::GetStat(Name);
+			const FString F(Format);
+			return V < 0.f ? FString(TEXT("-")) : F.Replace(TEXT("#"), *((F.Contains(TEXT("m/s")) || F.Contains(TEXT(" g"))) ? FString::Printf(TEXT("%.2f"), V) : FString::Printf(TEXT("%.0f"), V)));
+		};
+		const float Tries = FMath::Max(A9FlightLog::GetStat(TEXT("LandingTries")), 0.f), Good = FMath::Max(A9FlightLog::GetStat(TEXT("Landings")), 0.f);
+		AddRow(I::Info, K::Info, TEXT("Career"), TEXT(""), true, FString::Printf(TEXT("%d of %d flights"), UA9MissionProgram::CareerProgress(), UA9MissionProgram::Career().Num()));
+		AddRow(I::Info, K::Info, TEXT("Moon landings"), TEXT(""), true, FString::Printf(TEXT("%.0f of %.0f tries"), Good, Tries));
+		AddRow(I::Info, K::Info, TEXT("Softest landing"), TEXT(""), true, Num(TEXT("SoftestMs"), TEXT("# m/s")));
+		AddRow(I::Info, K::Info, TEXT("Closest to the beacons"), TEXT(""), true, Num(TEXT("ClosestM"), TEXT("# m")));
+		{
+			const float Fuel = A9FlightLog::GetStat(TEXT("MostFuel"));
+			AddRow(I::Info, K::Info, TEXT("Most fuel left"), TEXT(""), true, Fuel < 0.f ? FString(TEXT("-")) : FString::Printf(TEXT("%.0f%%"), Fuel * 100.f));
+		}
+		AddRow(I::Info, K::Info, TEXT("Launches to orbit"), TEXT(""), true, Num(TEXT("Launches"), TEXT("#")));
+		AddRow(I::Info, K::Info, TEXT("Dockings"), TEXT(""), true, Num(TEXT("Dockings"), TEXT("#")));
+		AddRow(I::Info, K::Info, TEXT("Softest docking"), TEXT(""), true, Num(TEXT("SoftestDock"), TEXT("# m/s")));
+		AddRow(I::Info, K::Info, TEXT("Splashdowns"), TEXT(""), true, Num(TEXT("Splashdowns"), TEXT("#")));
+		AddRow(I::Info, K::Info, TEXT("Gentlest re-entry"), TEXT(""), true, Num(TEXT("LowestPeakG"), TEXT("# g")));
+		AddRow(I::Info, K::Info, TEXT("Lunar samples"), TEXT(""), true, Num(TEXT("Samples"), TEXT("#")));
+		AddRow(I::Info, K::Info, TEXT("Walked on the Moon"), TEXT(""), true, Num(TEXT("Walked"), TEXT("# m")));
+		AddRow(I::Info, K::Info, TEXT("Faults handled"), TEXT(""), true, Num(TEXT("Faults"), TEXT("#")));
+		break;
+	}
+
+	case EA9MenuPanel::Briefing:
+	{
+		const FA9MissionSpec& S = UA9MissionProgram::All()[BriefIndex];
+		if (Header) { Header->SetText(FText::FromString(S.Title)); }
+		if (UA9MissionProgram::Career().IsValidIndex(CareerIndex))
+		{
+			const FA9CareerStep& Q = UA9MissionProgram::Career()[CareerIndex];
+			AddRow(I::Info, K::Info, TEXT("In real history"), TEXT(""), true, Q.RealDate);
+			AddRow(I::Info, K::Info, TEXT(""), TEXT(""), true, Q.RealEvent);
+			AddRow(I::Info, K::Info, TEXT("This flight"), TEXT(""), true, TEXT("Fiction, set in the alternate history of Aether9"));
+		}
+		AddRow(I::Info, K::Info, TEXT("Situation"), TEXT(""), true, S.Situation);
+		AddRow(I::Info, K::Info, TEXT("Your task"), TEXT(""), true, S.Objective);
+		AddRow(I::Info, K::Info, TEXT("Limits"), TEXT(""), true, S.Limits);
+		AddRow(I::Info, K::Info, TEXT("Best result"), TEXT(""), true, UA9MissionProgram::GradeName(A9FlightLog::GetBest(S.Id)));
+		AddRow(I::FlightModel, K::Stepper, TEXT("Flight Model"), TEXT(""));
+		AddRow(I::Begin, K::Action, bInFlight ? TEXT("Abandon Flight and Begin") : TEXT("Begin Mission"), S.bReturnHome ? TEXT("Leave Earth. Explore the Unknown. Bring Your Crew Home.") : TEXT("You Are Go"));
+		break;
+	}
+
+	case EA9MenuPanel::Debrief:
+	{
+		UA9MissionProgram* Program = GetWorld() ? GetWorld()->GetSubsystem<UA9MissionProgram>() : nullptr;
+		if (Program) { for (const TPair<FString, FString>& Row : Program->GetDebrief()) { AddRow(I::Info, K::Info, Row.Key, TEXT(""), true, Row.Value); } }
+		if (Program && Program->GetActive() && Program->GetActive()->bCareer) { AddRow(I::Career, K::Action, TEXT("Continue Career"), TEXT("See the Next Flight")); }
+		AddRow(I::Missions, K::Action, TEXT("Next Mission"), TEXT("Choose Another Flight"));
+		AddRow(I::Qualifications, K::Action, TEXT("Qualifications"), TEXT("What You Have Proved, and What Is Left"));
+		break;
+	}
+
+	case EA9MenuPanel::Qualifications:
+	{
+		const TArray<FString> Have = A9FlightLog::GetQualifications();
+		AddRow(I::Info, K::Info, TEXT("Rank"), TEXT(""), true, FString::Printf(TEXT("%s      %d of %d"), UA9MissionProgram::RankName(Have.Num()), Have.Num(), UA9MissionProgram::Qualifications().Num()));
+		for (const UA9MissionProgram::FQualification& Q : UA9MissionProgram::Qualifications())
+		{
+			AddRow(I::Info, K::Info, Q.Name, TEXT(""), true, FString::Printf(TEXT("%s%s"), Have.Contains(Q.Id) ? TEXT("Earned      ") : TEXT("Open      "), Q.How));
+		}
+		break;
+	}
 
 	case EA9MenuPanel::Settings:
 		AddRow(I::Video, K::Action, TEXT("Video"), TEXT("Graphics Quality, Resolution and Window"));
 		AddRow(I::Audio, K::Action, TEXT("Audio"), TEXT("Volume and Radio Captions"));
 		AddRow(I::Controls, K::Action, TEXT("Controls"), TEXT("Controller and Keyboard"));
 		AddRow(I::Flight, K::Action, TEXT("Flight"), TEXT("Flight Model and Mission Guide"));
+		AddRow(I::Helmet, K::Action, TEXT("Helmet"), TEXT("Wear the Helmet, Visor Reflections and Effects"));
+		AddRow(I::Cameras, K::Action, TEXT("Cameras"), TEXT("Camera Keys, Speed, Distance and the Window Sight"));
 		AddRow(I::Credits, K::Action, TEXT("Credits"), TEXT("The People and Tools Behind AETHER9"));
 		break;
 
@@ -452,6 +609,31 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::Resolution, K::Stepper, TEXT("Resolution"), TEXT("Confirm to Apply. Borderless Always Uses the Desktop Resolution"));
 		AddRow(I::WindowMode, K::Stepper, TEXT("Window Mode"), TEXT("Confirm to Apply"));
 		AddRow(I::FrameLimit, K::Stepper, TEXT("Frame Limit"), TEXT("Limit the Frame Rate to Reduce Heat and Noise"));
+		AddRow(I::VSync, K::Stepper, TEXT("VSync"), TEXT("Removes Tearing. May Lower the Frame Rate"));
+		AddRow(I::Display, K::Action, TEXT("Advanced"), TEXT("Anti-Aliasing, Textures, Shadows, Effects and Post-Processing"));
+		break;
+
+	case EA9MenuPanel::Display:
+		AddRow(I::AntiAliasing, K::Stepper, TEXT("Anti-Aliasing"), TEXT("Smoother Edges"));
+		AddRow(I::Textures, K::Stepper, TEXT("Texture Quality"), TEXT("Higher Uses More Graphics Memory"));
+		AddRow(I::Shadows, K::Stepper, TEXT("Shadow Quality"), TEXT("Sharper Sunlight Edges"));
+		AddRow(I::Effects, K::Stepper, TEXT("Effects Quality"), TEXT("Dust, Plasma and Spray"));
+		AddRow(I::PostProcess, K::Stepper, TEXT("Post-Processing"), TEXT("Bloom, Grain and Lens Effects"));
+		break;
+
+	case EA9MenuPanel::Helmet:
+		AddRow(I::HelmetOn, K::Stepper, TEXT("Helmet"), TEXT("Also H on the Keyboard, or Press the Left Stick"));
+		AddRow(I::Reflections, K::Stepper, TEXT("Visor Reflections"), TEXT("The Cabin, Faintly Mirrored in the Glass"));
+		AddRow(I::HelmetEffects, K::Stepper, TEXT("Visor Effects"), TEXT("Scratches, Breath Fog and Glare"));
+		break;
+
+	case EA9MenuPanel::Cameras:
+		AddRow(I::CameraKey, K::Stepper, TEXT("Camera Key"), TEXT("Next Camera. F1 to F5 and F7 Choose One Directly, B Returns to the Cockpit"));
+		AddRow(I::CameraPad, K::Stepper, TEXT("Controller Button"), TEXT("Next Camera. The Opposite Direction Returns to the Cockpit"));
+		AddRow(I::CameraSpeed, K::Stepper, TEXT("Camera Speed"), TEXT("Window and Outside Views. The Cockpit Has Its Own Look Speed"));
+		AddRow(I::CameraDistance, K::Stepper, TEXT("Outside Distance"), TEXT("Zoom With the Wheel, or Hold RB and Use the Right Stick"));
+		AddRow(I::CameraBlend, K::Stepper, TEXT("Transitions"), TEXT("Glide Between Views, or Cut"));
+		AddRow(I::WindowSight, K::Stepper, TEXT("Window Sight"), TEXT("Guided Shows Everything, Standard the Essentials, Advanced Leaves the Glass Clear"));
 		break;
 
 	case EA9MenuPanel::Audio:
@@ -461,7 +643,8 @@ void UA9MainMenuWidget::BuildRows()
 
 	case EA9MenuPanel::Flight:
 		AddRow(I::FlightModel, K::Stepper, TEXT("Flight Model"), TEXT(""));
-		AddRow(I::Guide, K::Stepper, TEXT("Mission Guide"), TEXT("Step-by-Step Instructions in the Cockpit and on the Radio"));
+		AddRow(I::Guide, K::Stepper, TEXT("Mission Guide"), TEXT("Minimal: Cockpit Text and Radio. Full: Direction Arrows as Well"));
+		AddRow(I::Cinematics, K::Stepper, TEXT("Cinematic Moments"), TEXT("Short Outside Views at Key Moments. Skip With Enter, Space or A"));
 		break;
 
 	case EA9MenuPanel::Controls:
@@ -470,12 +653,12 @@ void UA9MainMenuWidget::BuildRows()
 			{ TEXT("Left Stick"), TEXT("Pitch and roll") }, { TEXT("X  /  B"), TEXT("Yaw left / right") }, { TEXT("RT  /  LT"), TEXT("Throttle up / down") },
 			{ TEXT("A"), TEXT("Silence master alarm") }, { TEXT("D-Pad Left  /  Right"), TEXT("Computer RSET / PRO") }, { TEXT("View"), TEXT("Next computer readout") },
 			{ TEXT("RB  (hold)"), TEXT("Look at the computer") }, { TEXT("LB  (hold)   Y  (lock)"), TEXT("Panel mode: stick to choose, A to use, X for guards") },
-			{ TEXT("D-Pad Up  /  Down"), TEXT("Hull camera / cockpit") }, { TEXT("R3"), TEXT("Recentre view") }, { TEXT("Menu"), TEXT("Pause") } };
+			{ TEXT("D-Pad Up  /  Down"), TEXT("Next camera / cockpit") }, { TEXT("L3  /  R3"), TEXT("Helmet on or off / recentre view") }, { TEXT("Menu"), TEXT("Pause") } };
 		static const TCHAR* Key[11][2] = {
 			{ TEXT("W  S  A  D"), TEXT("Pitch and roll") }, { TEXT("Q  /  E"), TEXT("Yaw left / right") }, { TEXT("Shift  /  Ctrl"), TEXT("Throttle up / down") },
 			{ TEXT("R"), TEXT("Silence alarm and computer RSET") }, { TEXT("Enter"), TEXT("Computer PRO") }, { TEXT("Mouse"), TEXT("Look") },
 			{ TEXT("Right Mouse  /  F"), TEXT("Look at the computer") }, { TEXT("Space  (hold)   Tab  (lock)"), TEXT("Panel mode: click a switch, wheel turns a knob") },
-			{ TEXT("V  /  B"), TEXT("Hull camera / cockpit") }, { TEXT("C"), TEXT("Recentre view") }, { TEXT("Esc  /  M"), TEXT("Pause") } };
+			{ TEXT("V  /  B     F1 - F5, F7"), TEXT("Next camera / cockpit     choose") }, { TEXT("H  /  C"), TEXT("Helmet on or off / recentre view") }, { TEXT("Esc  /  M"), TEXT("Pause") } };
 		AddRow(I::InvertPitch, K::Stepper, TEXT("Invert Pitch"), TEXT("Reverse Forward and Back on the Flight Stick"));
 		AddRow(I::LookSpeed, K::Stepper, TEXT("Look Speed"), TEXT("How Fast the View Turns"));
 		AddRow(I::Device, K::Stepper, TEXT("Layout"), TEXT("Show Controller or Keyboard"));
@@ -490,12 +673,15 @@ void UA9MainMenuWidget::BuildRows()
 	case EA9MenuPanel::Records:
 	{
 		const TArray<FA9FlightLogEntry> Log = A9FlightLog::Load();
+		const int32 Earned = A9FlightLog::GetQualifications().Num();
+		AddRow(I::Qualifications, K::Action, TEXT("Qualifications"), FString::Printf(TEXT("%s. %d of %d Earned"), UA9MissionProgram::RankName(Earned), Earned, UA9MissionProgram::Qualifications().Num()));
+		AddRow(I::Statistics, K::Action, TEXT("Statistics"), TEXT("Totals and Personal Records"));
 		int32 Count[4] = { 0, 0, 0, 0 };
 		float Best = -1.f;
 		for (const FA9FlightLogEntry& E : Log)
 		{
 			++Count[FMath::Clamp<int32>(E.Verdict, 0, 3)];
-			if (E.Verdict == 1 && (Best < 0.f || FMath::Abs(E.VerticalSpeed) < Best)) { Best = FMath::Abs(E.VerticalSpeed); }
+			if (E.Mission == 0 && E.Verdict == 1 && (Best < 0.f || FMath::Abs(E.VerticalSpeed) < Best)) { Best = FMath::Abs(E.VerticalSpeed); }
 		}
 		if (Log.Num() == 0)
 		{
@@ -509,10 +695,18 @@ void UA9MainMenuWidget::BuildRows()
 		for (int32 n = 0; n < 7 && n < Log.Num(); ++n)
 		{
 			const FA9FlightLogEntry& E = Log[Log.Num() - 1 - n];
+			if (E.Mission == 1)
+			{
+				static const TCHAR* Fates[] = { TEXT(""), TEXT(""), TEXT(", skipped out"), TEXT(", g limit"), TEXT(", heat shield"), TEXT(", chutes torn") };
+				AddRow(I::Info, K::Info, E.When.ToFormattedString(TEXT("%d %b %Y   %H:%M")), TEXT(""), true,
+					FString::Printf(TEXT("Earth Return, %s%s      %.1f m/s      Peak %.1f g      %s"), E.Verdict == 1 ? TEXT("success") : (E.Verdict == 2 ? TEXT("hard splashdown") : TEXT("failed")),
+						Fates[FMath::Clamp<int32>(E.Reason, 0, 5)], FMath::Abs(E.VerticalSpeed), E.HorizontalSpeed, E.bAssisted ? TEXT("Guided") : TEXT("Unassisted")));
+				continue;
+			}
 			const FString Reason = Reasons[FMath::Clamp<int32>(E.Reason, 0, 5)];
 			AddRow(I::Info, K::Info, E.When.ToFormattedString(TEXT("%d %b %Y   %H:%M")), TEXT(""), true,
 				FString::Printf(TEXT("%s%s%s      %.1f m/s      Fuel %.0f %%      %s"), Verdicts[FMath::Clamp<int32>(E.Verdict, 0, 3)],
-					Reason.IsEmpty() ? TEXT("") : TEXT(", "), *Reason, FMath::Abs(E.VerticalSpeed), E.FuelFraction * 100.f, E.bAssisted ? TEXT("Assisted") : TEXT("Full simulation")));
+					Reason.IsEmpty() ? TEXT("") : TEXT(", "), *Reason, FMath::Abs(E.VerticalSpeed), E.FuelFraction * 100.f, E.bAssisted ? TEXT("Guided") : TEXT("Unassisted")));
 		}
 		break;
 	}
@@ -521,19 +715,30 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::Info, K::Info, TEXT("Direction and design"), TEXT(""), true, TEXT("SefBlood"));
 		AddRow(I::Info, K::Info, TEXT("Systems, art and audio"), TEXT(""), true, TEXT("Built with Claude (Anthropic)"));
 		AddRow(I::Info, K::Info, TEXT("Menu artwork"), TEXT(""), true, TEXT("AI-generated image, directed by SefBlood"));
-		AddRow(I::Info, K::Info, TEXT("Radio voices"), TEXT(""), true, TEXT("Synthetic speech, Kokoro (Apache 2.0)"));
+		AddRow(I::Info, K::Info, TEXT("Narrator and radio voices"), TEXT(""), true, TEXT("Synthetic speech, Kokoro (Apache 2.0)"));
+		AddRow(I::Info, K::Info, TEXT("Film pictures"), TEXT(""), true, TEXT("AI-generated with Google Gemini, directed by SefBlood"));
+		AddRow(I::Info, K::Info, TEXT("Moon and Earth data"), TEXT(""), true, TEXT("NASA, NASA/GSFC/Arizona State University (LROC), LOLA"));
+		AddRow(I::Info, K::Info, TEXT("Archive models and pictures"), TEXT(""), true, TEXT("NASA 3D Resources, and drawings made for this game"));
 		AddRow(I::Info, K::Info, TEXT("Typeface"), TEXT(""), true, TEXT("Archivo (SIL Open Font License)"));
 		AddRow(I::Info, K::Info, TEXT("Engine"), TEXT(""), true, TEXT("Unreal Engine 5.8"));
-		AddRow(I::Info, K::Info, TEXT("Notice"), TEXT(""), true, TEXT("All agencies, craft and people in this game are fictional"));
+		AddRow(I::Info, K::Info, TEXT("Notice"), TEXT(""), true, TEXT("The story is fictional. Historical Missions describes real flights"));
 		break;
 	}
 
+	const bool bArchive = Panel == EA9MenuPanel::Archive;
+	if (Archive && bArchive != Archive->IsVisible())
+	{
+		if (bArchive) { Archive->Open(); } else { Archive->Close(); }
+	}
+	if (Content) { Content->SetVisibility(bArchive ? ESlateVisibility::Collapsed : ESlateVisibility::SelfHitTestInvisible); }
 	if (TitleBlock) { TitleBlock->SetVisibility(bMain ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed); }
 	if (UCanvasPanelSlot* S = Divider ? Cast<UCanvasPanelSlot>(Divider->Slot) : nullptr) { S->SetSize(FVector2D(bMain ? 358.f : 760.f, 1.f)); }
 
 	// Panelde son seçilen satır; yoksa ilk seçilebilir satır
 	const int32* Saved = LastIndex.Find(static_cast<uint8>(Panel));
 	Index = Saved && Rows.IsValidIndex(*Saved) && Rows[*Saved].IsSelectable() ? *Saved : INDEX_NONE;
+	if (Index == INDEX_NONE && Panel == EA9MenuPanel::Briefing) { Index = Rows.IndexOfByPredicate([](const FA9MenuRow& R) { return R.Item == EA9MenuItem::Begin; }); }
+	if (Index == INDEX_NONE && Panel == EA9MenuPanel::Career) { Index = FMath::Min(UA9MissionProgram::CareerProgress(), Rows.Num() - 1); }
 	for (int32 i = 0; i < Rows.Num() && Index == INDEX_NONE; ++i) { if (Rows[i].IsSelectable()) { Index = i; } }
 	RefreshValues();
 	Refresh();
@@ -554,12 +759,36 @@ void UA9MainMenuWidget::ResetState(bool bContinueEnabled)
 	BlackTarget = 0.f;
 	BlackSpeed = (Owner.IsValid() && Owner->IsSessionActive()) ? 4.f : 1.1f;
 	PanelFade = 1.f;
+	if (const UA9MissionProgram* Program = GetWorld() ? GetWorld()->GetSubsystem<UA9MissionProgram>() : nullptr; Program && Program->HasDebrief() && Owner.IsValid() && !Owner->IsSessionActive())
+	{
+		Panel = EA9MenuPanel::Debrief;   // görevden dönüldü: önce değerlendirme
+	}
 	BuildRows();
+}
+
+void UA9MainMenuWidget::AddMissionRow(int32 MissionIndex)
+{
+	const FA9MissionSpec& S = UA9MissionProgram::All()[MissionIndex];
+	const int32 Best = A9FlightLog::GetBest(S.Id);
+	AddRow(EA9MenuItem::Mission, EA9MenuRowKind::Action, S.Title, Best > 0 ? FString::Printf(TEXT("%s      Best: %s"), S.Summary, UA9MissionProgram::GradeName(Best)) : FString(S.Summary));
+	Rows.Last().Param = MissionIndex;
+}
+
+EA9MenuPanel UA9MainMenuWidget::ParentPanel() const
+{
+	if (Panel == EA9MenuPanel::Briefing && CareerIndex >= 0) { return EA9MenuPanel::Career; }
+	if (Panel == EA9MenuPanel::Briefing) { return UA9MissionProgram::All()[BriefIndex].bChallenge ? EA9MenuPanel::Challenges : EA9MenuPanel::Missions; }
+	return ParentOf(Panel);
 }
 
 void UA9MainMenuWidget::OpenPanel(EA9MenuPanel NewPanel)
 {
+	if (Panel == EA9MenuPanel::Debrief)
+	{
+		if (UA9MissionProgram* Program = GetWorld() ? GetWorld()->GetSubsystem<UA9MissionProgram>() : nullptr) { Program->ClearDebrief(); }
+	}
 	LastIndex.Add(static_cast<uint8>(Panel), Index);
+	if (NewPanel != EA9MenuPanel::Briefing) { CareerIndex = -1; }
 	Panel = NewPanel;
 	PanelFade = 0.f;
 	bDraggingVolume = false;
@@ -584,6 +813,22 @@ FString UA9MainMenuWidget::ValueFor(EA9MenuItem Item) const
 	case EA9MenuItem::Captions: return O->GetCaptionsLabel();
 	case EA9MenuItem::InvertPitch: return O->GetInvertPitchLabel();
 	case EA9MenuItem::LookSpeed: return O->GetLookSpeedLabel();
+	case EA9MenuItem::CameraKey: return O->GetCameraLabel(0);
+	case EA9MenuItem::CameraPad: return O->GetCameraLabel(1);
+	case EA9MenuItem::CameraSpeed: return O->GetCameraLabel(2);
+	case EA9MenuItem::CameraDistance: return O->GetCameraLabel(3);
+	case EA9MenuItem::CameraBlend: return O->GetCameraLabel(4);
+	case EA9MenuItem::WindowSight: return O->GetCameraLabel(5);
+	case EA9MenuItem::HelmetOn: return O->GetHelmetLabel(0);
+	case EA9MenuItem::Cinematics: return O->GetHelmetLabel(3);
+	case EA9MenuItem::Reflections: return O->GetHelmetLabel(1);
+	case EA9MenuItem::HelmetEffects: return O->GetHelmetLabel(2);
+	case EA9MenuItem::AntiAliasing: return O->GetDetailLabel(0);
+	case EA9MenuItem::Textures: return O->GetDetailLabel(1);
+	case EA9MenuItem::Shadows: return O->GetDetailLabel(2);
+	case EA9MenuItem::Effects: return O->GetDetailLabel(3);
+	case EA9MenuItem::PostProcess: return O->GetDetailLabel(4);
+	case EA9MenuItem::VSync: return O->GetDetailLabel(5);
 	default: return FString();
 	}
 }
@@ -602,7 +847,8 @@ void UA9MainMenuWidget::RefreshValues()
 		}
 		if (R.Item == EA9MenuItem::FlightModel && Owner.IsValid())
 		{
-			R.Description = Owner->IsAssistOn() ? TEXT("Craft Levels Itself, Half Lunar Gravity, No Failures") : TEXT("Real Lunar Gravity, Manual Attitude, Random Failures");
+			static const TCHAR* About[3] = { TEXT("Craft Levels Itself, Half Lunar Gravity, No Failures"), TEXT("Real Lunar Gravity, You Hold the Attitude, No Random Failures"), TEXT("Standard, Plus Random Failures and Navigation Error") };
+			R.Description = About[FMath::Clamp(Owner->GetRealism(), 0, 2)];
 		}
 	}
 }
@@ -713,20 +959,60 @@ void UA9MainMenuWidget::ActivateSelected()
 		O->PlayUISound(EA9UISound::Confirm);
 		RunAfterFade([W]() { if (W.IsValid()) { W->ActionQuit(); } });
 		break;
+	case I::Films: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Films); break;
+	case I::Career: O->PlayUISound(EA9UISound::Confirm); LastIndex.Remove(static_cast<uint8>(EA9MenuPanel::Career)); OpenPanel(EA9MenuPanel::Career); break;
+	case I::Statistics: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Statistics); break;
+	case I::CareerStep:
+		O->PlayUISound(EA9UISound::Confirm);
+		CareerIndex = FMath::Clamp(Rows[Index].Param, 0, UA9MissionProgram::Career().Num() - 1);
+		BriefIndex = FMath::Max(UA9MissionProgram::Find(UA9MissionProgram::Career()[CareerIndex].MissionId), 0);
+		OpenPanel(EA9MenuPanel::Briefing);
+		break;
+	case I::Archive: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Archive); break;
+	case I::Film:
+		O->PlayUISound(EA9UISound::Confirm);
+		O->ActionFilm(Rows[Index].Param);
+		break;
+	case I::WatchIntro:
+		O->PlayUISound(EA9UISound::Confirm);
+		RunAfterFade([W]() { if (W.IsValid()) { W->ActionWatchIntro(); } });
+		break;
 	case I::Continue:
 		O->PlayUISound(EA9UISound::Confirm);
 		if (O->IsSessionActive()) { O->ActionContinue(); }
 		else { RunAfterFade([W]() { if (W.IsValid()) { W->ActionContinue(); } }); }
 		break;
+	case I::ContinueExpedition:
+		O->PlayUISound(EA9UISound::Confirm);
+		RunAfterFade([W]() { if (W.IsValid()) { W->ActionContinueExpedition(); } });
+		break;
+	case I::Expedition:
+		O->PlayUISound(EA9UISound::Confirm);
+		BriefIndex = FMath::Max(UA9MissionProgram::Find(TEXT("Expedition")), 0);
+		OpenPanel(EA9MenuPanel::Briefing);
+		break;
 	case I::NewMission:
-	case I::MissionDescent:
 		O->PlayUISound(EA9UISound::Confirm);
-		RunAfterFade([W]() { if (W.IsValid()) { W->ActionNewGame(); } });
+		BriefIndex = FMath::Max(UA9MissionProgram::Find(TEXT("MoonHome")), 0);
+		OpenPanel(EA9MenuPanel::Briefing);
 		break;
-	case I::MissionApproach:
+	case I::Mission:
 		O->PlayUISound(EA9UISound::Confirm);
-		RunAfterFade([W]() { if (W.IsValid()) { W->ActionFinalApproach(); } });
+		BriefIndex = FMath::Clamp(Rows[Index].Param, 0, UA9MissionProgram::All().Num() - 1);
+		OpenPanel(EA9MenuPanel::Briefing);
 		break;
+	case I::Begin:
+	{
+		O->PlayUISound(EA9UISound::Confirm);
+		const int32 Which = BriefIndex;
+		RunAfterFade([W, Which]() { if (W.IsValid()) { W->ActionMission(Which); } });
+		break;
+	}
+	case I::Challenges: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Challenges); break;
+	case I::Qualifications: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Qualifications); break;
+	case I::Helmet: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Helmet); break;
+	case I::Cameras: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Cameras); break;
+	case I::Display: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Display); break;
 	case I::Resolution:
 	case I::WindowMode:
 		if (O->ApplyDisplay()) { O->PlayUISound(EA9UISound::Confirm); RefreshValues(); Refresh(); }
@@ -749,11 +1035,27 @@ void UA9MainMenuWidget::AdjustSetting(int32 Direction)
 	case EA9MenuItem::WindowMode: O->CycleWindowMode(Direction); break;
 	case EA9MenuItem::FrameLimit: O->CycleFrameLimit(Direction); break;
 	case EA9MenuItem::Volume: O->CycleVolume(Direction); break;
-	case EA9MenuItem::FlightModel: O->ToggleAssist(); break;
-	case EA9MenuItem::Guide: O->ToggleGuide(); break;
+	case EA9MenuItem::FlightModel: O->CycleRealism(Direction); break;
+	case EA9MenuItem::Guide: O->CycleGuide(Direction); break;
 	case EA9MenuItem::Captions: O->ToggleCaptions(); break;
 	case EA9MenuItem::InvertPitch: O->ToggleInvertPitch(); break;
 	case EA9MenuItem::LookSpeed: O->CycleLookSpeed(Direction); break;
+	case EA9MenuItem::CameraKey: O->CycleCamera(0, Direction); break;
+	case EA9MenuItem::CameraPad: O->CycleCamera(1, Direction); break;
+	case EA9MenuItem::CameraSpeed: O->CycleCamera(2, Direction); break;
+	case EA9MenuItem::CameraDistance: O->CycleCamera(3, Direction); break;
+	case EA9MenuItem::CameraBlend: O->CycleCamera(4, Direction); break;
+	case EA9MenuItem::WindowSight: O->CycleCamera(5, Direction); break;
+	case EA9MenuItem::HelmetOn: O->CycleHelmet(0, Direction); break;
+	case EA9MenuItem::Cinematics: O->CycleHelmet(3, Direction); break;
+	case EA9MenuItem::Reflections: O->CycleHelmet(1, Direction); break;
+	case EA9MenuItem::HelmetEffects: O->CycleHelmet(2, Direction); break;
+	case EA9MenuItem::AntiAliasing: O->CycleDetail(0, Direction); break;
+	case EA9MenuItem::Textures: O->CycleDetail(1, Direction); break;
+	case EA9MenuItem::Shadows: O->CycleDetail(2, Direction); break;
+	case EA9MenuItem::Effects: O->CycleDetail(3, Direction); break;
+	case EA9MenuItem::PostProcess: O->CycleDetail(4, Direction); break;
+	case EA9MenuItem::VSync: O->CycleDetail(5, Direction); break;
 	case EA9MenuItem::Device: bControlsGamepad = !bControlsGamepad; LastIndex.Add(static_cast<uint8>(Panel), Index); BuildRows(); break;
 	default: return;
 	}
@@ -784,13 +1086,18 @@ void UA9MainMenuWidget::Back()
 		O->DiscardDisplay();   // onaylanmamış çözünürlük seçimi geri alınır
 		O->PlayUISound(EA9UISound::Back);
 	}
-	OpenPanel(ParentOf(Panel));
+	OpenPanel(ParentPanel());
 }
 
 FReply UA9MainMenuWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)
 {
 	const FKey K = InKeyEvent.GetKey();
 	SetGamepad(K.IsGamepadKey());
+	if (Panel == EA9MenuPanel::Archive && Archive)
+	{
+		if (!Archive->HandleKey(K, InKeyEvent.IsRepeat())) { OpenPanel(ParentPanel()); }
+		return FReply::Handled();
+	}
 	if (IsKey(K, { EKeys::Up, EKeys::W, EKeys::Gamepad_DPad_Up, EKeys::Gamepad_LeftStick_Up })) { MoveSelection(-1); return FReply::Handled(); }
 	if (IsKey(K, { EKeys::Down, EKeys::S, EKeys::Gamepad_DPad_Down, EKeys::Gamepad_LeftStick_Down })) { MoveSelection(+1); return FReply::Handled(); }
 	if (IsKey(K, { EKeys::Left, EKeys::A, EKeys::Gamepad_DPad_Left, EKeys::Gamepad_LeftStick_Left })) { AdjustSetting(-1); return FReply::Handled(); }
@@ -811,6 +1118,18 @@ FReply UA9MainMenuWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKe
 		return FReply::Handled();
 	}
 	return Super::NativeOnKeyDown(InGeometry, InKeyEvent);
+}
+
+FReply UA9MainMenuWidget::NativeOnKeyChar(const FGeometry& InGeometry, const FCharacterEvent& InCharEvent)
+{
+	if (Panel == EA9MenuPanel::Archive && Archive) { Archive->HandleChar(InCharEvent.GetCharacter()); return FReply::Handled(); }
+	return Super::NativeOnKeyChar(InGeometry, InCharEvent);
+}
+
+FReply UA9MainMenuWidget::NativeOnMouseWheel(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
+{
+	if (Panel == EA9MenuPanel::Archive && Archive) { Archive->HandleWheel(InMouseEvent.GetWheelDelta()); return FReply::Handled(); }
+	return Super::NativeOnMouseWheel(InGeometry, InMouseEvent);
 }
 
 int32 UA9MainMenuWidget::HitRow(const FPointerEvent& InMouseEvent) const
@@ -841,6 +1160,7 @@ FReply UA9MainMenuWidget::NativeOnMouseMove(const FGeometry& InGeometry, const F
 	if (bMoved)
 	{
 		SetGamepad(false);
+		if (Panel == EA9MenuPanel::Archive && Archive) { Archive->HandleHover(Pos); return FReply::Handled(); }
 		if (bDraggingVolume) { SetVolumeFromMouse(InMouseEvent); return FReply::Handled(); }
 		SelectIndex(HitRow(InMouseEvent));
 	}
@@ -850,6 +1170,12 @@ FReply UA9MainMenuWidget::NativeOnMouseMove(const FGeometry& InGeometry, const F
 FReply UA9MainMenuWidget::NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
 {
 	SetGamepad(false);
+	if (Panel == EA9MenuPanel::Archive && Archive)
+	{
+		const bool bStay = InMouseEvent.GetEffectingButton() == EKeys::RightMouseButton ? Archive->Back() : (InMouseEvent.GetEffectingButton() != EKeys::LeftMouseButton || Archive->HandleClick(InMouseEvent.GetScreenSpacePosition()));
+		if (!bStay) { OpenPanel(ParentPanel()); }
+		return FReply::Handled();
+	}
 	if (InMouseEvent.GetEffectingButton() == EKeys::RightMouseButton)
 	{
 		Back();
@@ -948,12 +1274,40 @@ void UA9MainMenuWidget::UpdateBackground(const FGeometry& MyGeometry)
 	}
 }
 
+void UA9MainMenuWidget::UpdateInset(float Dt)
+{
+	UA9FilmSubsystem* Films = GetWorld() ? GetWorld()->GetSubsystem<UA9FilmSubsystem>() : nullptr;
+	if (!Films || !InsetFrame || !InsetImage) { return; }
+	int32 Want = 0;
+	if (Panel == EA9MenuPanel::Briefing) { Want = UA9FilmSubsystem::ForMission(UA9MissionProgram::All()[BriefIndex].Id); }
+	else if (Panel == EA9MenuPanel::Films && Rows.IsValidIndex(Index)) { Want = Rows[Index].Param; }
+	if (PendingAction) { Want = 0; }
+	if (Want != InsetWant) { InsetWant = Want; InsetHold = 0.f; }
+	InsetHold += Dt;
+	// Listede hızla gezerken her satır için dosya açılmaz: seçim 0.3 sn durunca açılır.
+	UMediaTexture* T = nullptr;
+	if (Want <= 0) { Films->HideInset(); }
+	else if (InsetHold > 0.3f) { T = Films->ShowInset(Want); }
+	if (T && InsetImage->GetBrush().GetResourceObject() != T)
+	{
+		FSlateBrush B;
+		B.SetResourceObject(T);
+		B.ImageSize = FVector2D(720.f, 405.f);
+		InsetImage->SetBrush(B);
+		InsetAlpha = 0.f;
+	}
+	InsetAlpha = FMath::FInterpConstantTo(InsetAlpha, T ? 1.f : 0.f, Dt, T ? 2.5f : 20.f);
+	if (!T && InsetAlpha <= 0.f && InsetImage->GetBrush().GetResourceObject()) { FSlateBrush Empty; Empty.TintColor = FSlateColor(FLinearColor::Black); InsetImage->SetBrush(Empty); }
+	InsetFrame->SetRenderOpacity(InsetAlpha);
+}
+
 void UA9MainMenuWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
 	Super::NativeTick(MyGeometry, InDeltaTime);
 	const float Dt = FMath::Min(InDeltaTime, 0.1f);
 	Time += Dt;
 	UpdateBackground(MyGeometry);
+	UpdateInset(Dt);
 
 	PanelFade = FMath::Min(PanelFade + Dt * 5.5f, 1.f);
 	if (Content) { Content->SetRenderOpacity(FMath::InterpEaseOut(0.f, 1.f, PanelFade, 2.f)); }

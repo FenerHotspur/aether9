@@ -1,0 +1,104 @@
+{
+ "perde": [
+  0.0,
+  19.6,
+  34.6,
+  51.6,
+  66.6
+ ],
+ "baslik": 91.6,
+ "son": 99.0,
+ "satir": [
+  {
+   "n": 1,
+   "perde": 1,
+   "bas": 9.0,
+   "son": 12.42,
+   "yazi": "In 1957, humanity looked up..."
+  },
+  {
+   "n": 2,
+   "perde": 1,
+   "bas": 13.6,
+   "son": 17.75,
+   "yazi": "For the first time, the silence above our world was broken."
+  },
+  {
+   "n": 3,
+   "perde": 2,
+   "bas": 22.6,
+   "son": 24.72,
+   "yazi": "Nations became rivals."
+  },
+  {
+   "n": 4,
+   "perde": 2,
+   "bas": 25.6,
+   "son": 27.69,
+   "yazi": "Science became strategy."
+  },
+  {
+   "n": 5,
+   "perde": 2,
+   "bas": 28.8,
+   "son": 31.38,
+   "yazi": "And the heavens became the next frontier."
+  },
+  {
+   "n": 6,
+   "perde": 3,
+   "bas": 37.6,
+   "son": 40.55,
+   "yazi": "Every calculation carried a consequence."
+  },
+  {
+   "n": 7,
+   "perde": 3,
+   "bas": 41.6,
+   "son": 43.57,
+   "yazi": "Every launch carried a risk."
+  },
+  {
+   "n": 8,
+   "perde": 3,
+   "bas": 45.0,
+   "son": 48.62,
+   "yazi": "Every astronaut carried the weight of a world watching."
+  },
+  {
+   "n": 9,
+   "perde": 4,
+   "bas": 55.0,
+   "son": 57.43,
+   "yazi": "We learned to navigate the darkness."
+  },
+  {
+   "n": 10,
+   "perde": 4,
+   "bas": 58.8,
+   "son": 62.85,
+   "yazi": "To trust machines, instruments... and one another."
+  },
+  {
+   "n": 11,
+   "perde": 5,
+   "bas": 70.4,
+   "son": 74.09,
+   "yazi": "The Moon was no longer a distant light in the sky."
+  },
+  {
+   "n": 12,
+   "perde": 5,
+   "bas": 74.8,
+   "son": 81.5,
+   "yazi": "It was a place. A destination. A responsibility."
+  },
+  {
+   "n": 13,
+   "perde": 5,
+   "bas": 85.0,
+   "son": 89.6,
+   "yazi": "But reaching the Moon... was only the beginning."
+  }
+ ]
+}

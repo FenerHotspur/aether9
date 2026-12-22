@@ -1,0 +1,744 @@
+// A9ExpeditionScene.cpp : sahne, gökyüzü, duman, kamera ve ses. Kurallar: A9ExpeditionController.cpp
+//
+// Yerel çerçeve = dünya eksenleri: X ilerleme yönü, Z en yakın gök cisminden yukarı. Sahne iniş haritasının 50 km üstünde kurulur.
+
+#include "Expedition/A9ExpeditionController.h"
+
+#include "Camera/CameraComponent.h"
+#include "Cinematics/A9CinematicDirector.h"
+#include "Components/AudioComponent.h"
+#include "Components/DirectionalLightComponent.h"
+#include "Components/HierarchicalInstancedStaticMeshComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/DirectionalLight.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "Expedition/A9SurfaceAstronaut.h"
+#include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetMaterialLibrary.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialParameterCollection.h"
+#include "Mission/A9StoryLoopSubsystem.h"
+#include "Misc/Paths.h"
+#include "Player/AstronautPawn.h"
+#include "Sound/SoundWave.h"
+#include "Spacecraft/A9LandingGear.h"
+#include "Spacecraft/SpacecraftActor.h"
+#include "Spacecraft/SpacecraftFlightComponent.h"
+#include "Spacecraft/SpacecraftTelemetryComponent.h"
+
+using FSim = FA9TrajectorySimulation;
+
+namespace
+{
+	const TCHAR* ExRoot = TEXT("/Game/Aether9/Expedition/");
+	const TCHAR* EdMesh = TEXT("/Game/Aether9/EarthSide/Meshes/");
+	constexpr double DeckM = 28.8;              // roketin tabanı, saha sıfırından
+	constexpr double PivotM = 50.0;             // roketin dönme noktası, tabandan
+	constexpr double MoonDist = 3.0e6;          // cm: Ay küresinin kameraya uzaklığı
+	constexpr int32 MaxPuffs = 84;
+	const double PartZ[6] = { 0.0, 42.57, 73.14, 88.12, 94.93, 98.17 };
+
+	FString Asset(const FString& Path) { return Path + TEXT(".") + FPaths::GetBaseFilename(Path); }
+	double Dip(double AltM, double R) { return FMath::RadiansToDegrees(FMath::Acos(R / (R + FMath::Max(AltM, 1.0)))); }
+	FVector Inertial(const FA9Vec2& V) { return FVector(V.X, V.Y, 0.0); }
+}
+
+AA9ExpeditionController::AA9ExpeditionController()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.TickGroup = TG_PostUpdateWork;
+	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+	SetRootComponent(Root);
+	Site = CreateDefaultSubobject<USceneComponent>(TEXT("Site"));
+	Site->SetupAttachment(Root);
+	Stack = CreateDefaultSubobject<USceneComponent>(TEXT("Stack"));
+	Stack->SetupAttachment(Root);
+	TargetShip = CreateDefaultSubobject<USceneComponent>(TEXT("TargetShip"));
+	TargetShip->SetupAttachment(Root);
+	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("CinematicCamera"));
+	Camera->SetupAttachment(Root);
+	Camera->SetUsingAbsoluteLocation(true);
+	Camera->SetUsingAbsoluteRotation(true);
+}
+
+UStaticMeshComponent* AA9ExpeditionController::AddMesh(const FString& Path, USceneComponent* Parent, const FTransform& T, bool bShadow)
+{
+	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *Asset(Path), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!M) { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK VARLIK: %s"), *Path); }
+	UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+	C->SetMobility(EComponentMobility::Movable);
+	C->SetStaticMesh(M);
+	C->SetupAttachment(Parent);
+	C->SetRelativeTransform(T);
+	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	C->SetCastShadow(bShadow);
+	C->bReceivesDecals = false;
+	C->SetLightingChannels(true, true, false);
+	C->RegisterComponent();
+	return C;
+}
+
+UAudioComponent* AA9ExpeditionController::AddLoop(const TCHAR* Path)
+{
+	USoundWave* W = LoadObject<USoundWave>(nullptr, *Asset(Path), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!W) { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK SES: %s"), Path); }
+	UAudioComponent* C = NewObject<UAudioComponent>(this);
+	C->bAllowSpatialization = false;
+	C->bAutoDestroy = false;
+	if (W) { W->bLooping = true; C->SetSound(W); }
+	C->SetupAttachment(Root);
+	C->RegisterComponent();
+	C->SetVolumeMultiplier(0.001f);
+	C->Play();
+	return C;
+}
+
+void AA9ExpeditionController::PlayOne(const TCHAR* Path, float Volume, float Pitch) const
+{
+	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *Asset(Path), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, Volume, Pitch); }
+	else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK SES: %s"), Path); }
+}
+
+void AA9ExpeditionController::SetParam(FName N, float V) const { if (Params) { UKismetMaterialLibrary::SetScalarParameterValue(const_cast<AA9ExpeditionController*>(this), Params, N, V); } }
+void AA9ExpeditionController::SetParam(FName N, const FLinearColor& V) const { if (Params) { UKismetMaterialLibrary::SetVectorParameterValue(const_cast<AA9ExpeditionController*>(this), Params, N, V); } }
+
+void AA9ExpeditionController::Fade(float From, float To, float Seconds) const
+{
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(From, To, Seconds, FLinearColor::Black, false, To > 0.f); }
+}
+
+void AA9ExpeditionController::AutoShot(float Seconds)
+{
+	if (!UA9CinematicDirector::IsEnabled() || (bCinematic && !bShotAuto)) { return; }
+	ShotUntil = Clock + Seconds;
+	if (!bShotAuto) { bShotAuto = true; SetCinematicView(true); }
+}
+
+// ---------------------------------------------------------------------------
+// Kurulum
+// ---------------------------------------------------------------------------
+
+void AA9ExpeditionController::BuildStage()
+{
+	Params = LoadObject<UMaterialParameterCollection>(nullptr, TEXT("/Game/Aether9/EarthReturn/Data/MPC_EarthReturn.MPC_EarthReturn"));
+	double Best = -1.0;
+	for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It)
+	{
+		const ULightComponent* L = It->GetLightComponent();
+		if (L && L->IsVisible() && L->Intensity > Best) { Best = L->Intensity; SunL = -L->GetForwardVector(); }
+	}
+	FPostProcessSettings& PP = Camera->PostProcessSettings;
+	PP.bOverride_MotionBlurAmount = true; PP.MotionBlurAmount = 0.f;
+	PP.bOverride_VignetteIntensity = true; PP.VignetteIntensity = 0.22f;
+	Camera->PostProcessBlendWeight = 1.f;
+	RocketLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Roket"));
+	CabinRocketLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_RoketKabin"));
+	EngineLoop = AddLoop(TEXT("/Game/_Project/Audio/A9/SW_A9_InisMotoru"));
+	ShoreLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kiyi"));
+	Flame = AddMesh(FString(ExRoot) + TEXT("Meshes/SM_EX_AlevRoket"), Stack, FTransform::Identity, false);
+	Plume = AddMesh(FString(ExRoot) + TEXT("Meshes/SM_EX_AlevVakum"), Stack, FTransform::Identity, false);
+	FlameMID = Flame->CreateDynamicMaterialInstance(0);
+	PlumeMID = Plume->CreateDynamicMaterialInstance(0);
+	Flame->SetVisibility(false);
+	Plume->SetVisibility(false);
+	Stack->SetWorldLocation(Stage);
+}
+
+void AA9ExpeditionController::EnterSpace()
+{
+	if (bSpace) { return; }
+	bSpace = true;
+	// Kalkıştan geçerken araç evine döner; kabin orada kalır, dışarısı bu sahnedir.
+	if (UA9StoryLoopSubsystem* Story = GetWorld()->GetSubsystem<UA9StoryLoopSubsystem>()) { Story->SetHeld(false); Story->SetEnabled(false); }
+	if (Craft.IsValid()) { Craft->SetActorTransform(CraftHome, false, nullptr, ETeleportType::TeleportPhysics); }
+	Dome = AddMesh(TEXT("/Engine/BasicShapes/Sphere"), Root, FTransform::Identity, false);
+	Dome->SetUsingAbsoluteLocation(true); Dome->SetUsingAbsoluteRotation(true); Dome->SetUsingAbsoluteScale(true);
+	Dome->SetWorldScale3D(FVector(80000.0));
+	Dome->SetMaterial(0, LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthReturn/Materials/Master/M_ER_AtmosphereDome.M_ER_AtmosphereDome")));
+	Moon = AddMesh(TEXT("/Game/_Project/Orbit/SM_A9_Ay_Kure"), Root, FTransform::Identity, false);
+	Moon->SetUsingAbsoluteLocation(true); Moon->SetUsingAbsoluteRotation(true); Moon->SetUsingAbsoluteScale(true);
+	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/_Project/Orbit/M_A9_Ay_Yorunge.M_A9_Ay_Yorunge"))) { MoonMID = UMaterialInstanceDynamic::Create(M, this); Moon->SetMaterial(0, MoonMID); }
+	FPostProcessSettings& PP = Camera->PostProcessSettings;
+	PP.bOverride_AutoExposureMinBrightness = PP.bOverride_AutoExposureMaxBrightness = true;
+	PP.AutoExposureMinBrightness = PP.AutoExposureMaxBrightness = 14.2f;
+	PP.bOverride_AutoExposureBias = true; PP.AutoExposureBias = 0.f;
+	for (const TCHAR* N : { TEXT("Plasma"), TEXT("Dark"), TEXT("Downwash") }) { SetParam(N, 0.f); }
+	SetParam(TEXT("SplashTime"), -1.f);
+	HideWorld(true);
+	if (Phase == EA9ExPhase::LunarAscent) { BuildCruise(false); }
+}
+
+void AA9ExpeditionController::HideWorld(bool bHide)
+{
+	if (!bHide)
+	{
+		for (const TWeakObjectPtr<AActor>& W : HiddenActors) { if (AActor* A = W.Get()) { A->SetActorHiddenInGame(false); } }
+		HiddenActors.Reset();
+		return;
+	}
+	const ASpacecraftActor* C = Craft.Get();
+	for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+	{
+		AActor* A = *It;
+		if (!A || A == this || A == C || A->IsHidden() || (C && A->IsAttachedTo(C)) || !A->FindComponentByClass<UMeshComponent>()) { continue; }
+		A->SetActorHiddenInGame(true);
+		HiddenActors.Add(A);
+	}
+}
+
+void AA9ExpeditionController::HoldCraft()
+{
+	ASpacecraftActor* C = Craft.Get();
+	if (!C) { return; }
+	C->SetThrottleLever(0.f);
+	if (USpacecraftFlightComponent* Fl = C->GetFlightComponent()) { Fl->SetHold(USpacecraftFlightComponent::EHold::Full); }
+	if (UPrimitiveComponent* R = Cast<UPrimitiveComponent>(C->GetRootComponent()))
+	{
+		R->SetPhysicsLinearVelocity(FVector::ZeroVector);
+		R->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
+	}
+	if (Phase == EA9ExPhase::LunarAscent && bBurning && !bSpace)
+	{
+		// Gerçek arazinin üstünde yükselir: kabin, pencere ve dış görünüm aynı araçtır.
+		const FVector Fwd = FRotator(0.0, CraftHome.Rotator().Yaw, 0.0).Vector();
+		const FVector P = CraftHome.GetLocation() + Fwd * Lunar.DownrangeM * 100.0 + FVector(0, 0, Lunar.AltitudeM * 100.0);
+		const double Tilt = 90.0 - FMath::RadiansToDegrees(Lunar.Pitch);
+		const FQuat Over(FVector::CrossProduct(FVector::UpVector, Fwd), FMath::DegreesToRadians(Tilt * FMath::Clamp((Lunar.Time - 10.0) / 6.0, 0.0, 1.0)));
+		C->SetActorLocationAndRotation(P, Over * CraftHome.GetRotation(), false, nullptr, ETeleportType::TeleportPhysics);
+		return;
+	}
+	if (FVector::DistSquared(C->GetActorLocation(), CraftHome.GetLocation()) > 2500.0 || C->GetActorQuat().AngularDistance(CraftHome.GetRotation()) > 0.03f)
+	{
+		C->SetActorTransform(CraftHome, false, nullptr, ETeleportType::TeleportPhysics);
+	}
+}
+
+void AA9ExpeditionController::BuildSite()
+{
+	auto Put = [this](const TCHAR* N, double X, double Y, double Z, double Yaw = 0.0, bool bShadow = true, double Scale = 1.0)
+	{
+		return AddMesh(FString(EdMesh) + TEXT("SM_ED_") + N, Site, FTransform(FRotator(0.0, Yaw, 0.0), FVector(X, Y, Z) * 100.0, FVector(Scale)), bShadow);
+	};
+	Put(TEXT("Zemin"), 0, 0, 0, 0, false);
+	Put(TEXT("Kule"), 0, 0, 12);
+	Arm = Put(TEXT("Kol"), 0.245 * 56, -0.12 * 56, 12 + 1.95 * 56 + 9.0);
+	Put(TEXT("Montaj"), -5400, 330, 0, 90, false);
+	Put(TEXT("Kontrol"), -5150, -260, 0, 0, false);
+	Put(TEXT("Paletli"), -900, 0, 0);
+	Put(TEXT("Kure"), 260, -330, 0); Put(TEXT("Kure"), 300, 340, 0, 40);
+	Put(TEXT("SuKulesi"), -150, -230, 0);
+	for (int32 i = 0; i < 4; ++i) { const double Sx = i & 1 ? 1 : -1, Sy = i & 2 ? 1 : -1; Put(TEXT("Projektor"), Sx * 98, Sy * 92, 12, FMath::RadiansToDegrees(FMath::Atan2(-Sy, -Sx)), false); }
+	// Geri çekilmiş yer araçları: kalkışta rampada kimse kalmaz, araçlar çevre yolundadır.
+	Put(TEXT("Itfaiye"), -285, 96, 0, 70); Put(TEXT("Itfaiye"), -291, 76, 0, 75); Put(TEXT("Tanker"), 212, -214, 0, 130); Put(TEXT("Tanker"), 246, 262, 0, -140);
+	Put(TEXT("Minibus"), -297, 40, 0, 88); Put(TEXT("Minibus"), -240, -180, 0, 40); Put(TEXT("Vinc"), -205, -222, 0, 45); Put(TEXT("Vinc"), 120, 276, 0, 200); Put(TEXT("Minibus"), -520, 34, 0, 0); Put(TEXT("Tanker"), -640, -33, 0, 180);
+
+	FRandomStream Rng(39);
+	for (int32 k = 0; k < 2; ++k)
+	{
+		UHierarchicalInstancedStaticMeshComponent* H = NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
+		H->SetMobility(EComponentMobility::Movable);
+		H->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + (k ? TEXT("SM_ED_Cali2") : TEXT("SM_ED_Cali1"))), nullptr, LOAD_NoWarn | LOAD_Quiet));
+		H->SetupAttachment(Site);
+		H->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		H->SetCastShadow(false);
+		H->SetCullDistances(60000, 110000);
+		H->RegisterComponent();
+		TArray<FTransform> T;
+		for (int32 i = 0; i < 700; ++i)
+		{
+			const double A = Rng.FRand() * UE_TWO_PI, D = 205.0 + 620.0 * FMath::Square(Rng.FRand());
+			const FVector2D P(FMath::Cos(A) * D, FMath::Sin(A) * D);
+			if (FMath::Abs(D - 300.0) < 9.0 || (P.X < 0.0 && FMath::Abs(P.Y) < 26.0)) { continue; }
+			T.Add(FTransform(FRotator(0, Rng.FRand() * 360.0, 0), FVector(P.X, P.Y, 0.0) * 100.0, FVector(Rng.FRandRange(0.9f, 2.3f))));
+		}
+		H->AddInstances(T, false);
+	}
+
+	Smoke = NewObject<UInstancedStaticMeshComponent>(this);
+	Smoke->SetMobility(EComponentMobility::Movable);
+	Smoke->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane")));
+	Smoke->SetNumCustomDataFloats(3);
+	Smoke->SetupAttachment(Root);
+	Smoke->SetUsingAbsoluteLocation(true); Smoke->SetUsingAbsoluteRotation(true);
+	Smoke->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Smoke->SetCastShadow(false);
+	Smoke->SetTranslucentSortPriority(5);
+	SmokeMID = UMaterialInstanceDynamic::Create(LoadObject<UMaterialInterface>(nullptr, *Asset(FString(ExRoot) + TEXT("Materials/M_EX_Duman"))), this);
+	SmokeMID->SetVectorParameterValue(TEXT("IsikYon"), FLinearColor(0.35f, 0.6f, 0.55f));
+	Smoke->SetMaterial(0, SmokeMID);
+	Smoke->RegisterComponent();
+	Smoke->SetWorldLocation(Stage);
+	Puffs.SetNum(MaxPuffs);
+	for (int32 i = 0; i < MaxPuffs; ++i) { Smoke->AddInstance(FTransform(FQuat::Identity, FVector::ZeroVector, FVector(0.0001)), true); }
+}
+
+void AA9ExpeditionController::BuildRocket()
+{
+	if (RocketParts.Num() > 0) { return; }
+	static const TCHAR* N[] = { TEXT("Kademe1"), TEXT("Kademe2"), TEXT("Kademe3"), TEXT("Adaptor"), TEXT("Gemi"), TEXT("KacisKulesi") };
+	for (int32 i = 0; i < 6; ++i) { RocketParts.Add(AddMesh(FString(EdMesh) + TEXT("SM_ED_") + N[i], Stack, FTransform(FVector(0, 0, (PartZ[i] - PivotM) * 100.0)))); }
+}
+
+void AA9ExpeditionController::BuildCruise(bool bLander)
+{
+	for (UStaticMeshComponent* C : RocketParts) { if (C) { C->SetVisibility(false); } }
+	if (CruiseParts.Num() == 0)
+	{
+		CruiseParts.Add(AddMesh(TEXT("/Game/Aether9/EarthReturn/Environments/Meshes/SM_ER_Kapsul"), Stack));
+		CruiseParts.Add(AddMesh(TEXT("/Game/Aether9/EarthReturn/Environments/Meshes/SM_ER_ServisModulu"), Stack));
+	}
+	if (LanderParts.Num() == 0)
+	{
+		LanderParts.Add(AddMesh(FString(ExRoot) + TEXT("Meshes/SM_EX_LM_Cikis"), Stack));
+		LanderParts.Add(AddMesh(FString(ExRoot) + TEXT("Meshes/SM_EX_LM_Alt"), Stack));
+		for (const TCHAR* L : { TEXT("On"), TEXT("Arka"), TEXT("Sol"), TEXT("Sag") }) { LanderParts.Add(AddMesh(FString(TEXT("/Game/_Project/Exterior/LM/SM_A9_LM_Bacak_")) + L, Stack)); }
+	}
+	// Kapsülün ucu iniş aracının tepesine kenetli: iniş aracı ters durur.
+	const bool bSelfAscent = Phase == EA9ExPhase::LunarAscent || Phase == EA9ExPhase::Docking;
+	const FTransform Docked(FRotator(0, 0, 180), FVector(0, 0, 995.0));
+	for (int32 i = 0; i < LanderParts.Num(); ++i)
+	{
+		LanderParts[i]->SetVisibility(bSelfAscent ? i == 0 : bLander);
+		LanderParts[i]->SetRelativeTransform(bSelfAscent ? FTransform(FVector(0, 0, -450.0)) : Docked);
+	}
+	USceneComponent* Parent = Phase == EA9ExPhase::Docking ? TargetShip : Stack;
+	for (UStaticMeshComponent* C : CruiseParts)
+	{
+		C->AttachToComponent(Parent, FAttachmentTransformRules::KeepRelativeTransform);
+		C->SetRelativeTransform(FTransform::Identity);
+		C->SetVisibility(Phase != EA9ExPhase::LunarAscent);
+	}
+}
+
+void AA9ExpeditionController::DropPart(UStaticMeshComponent* C, const FVector& Vel, const FRotator& Spin)
+{
+	if (!C || !C->IsVisible()) { return; }
+	C->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
+	FDebris D;
+	D.Mesh = C;
+	D.Vel = Stack->GetComponentQuat().RotateVector(Vel);
+	D.Spin = Spin;
+	Debris.Add(D);
+}
+
+// ---------------------------------------------------------------------------
+// Kare
+// ---------------------------------------------------------------------------
+
+FQuat AA9ExpeditionController::LocalFrame(bool& bMoon) const
+{
+	bMoon = Phase == EA9ExPhase::LunarAscent || Phase == EA9ExPhase::Docking || Sim.MoonRange() < 6.6e7;
+	const FA9Vec2 Up = (bMoon ? Sim.P - Sim.MoonPos(Sim.Time) : Sim.P).Unit();
+	const FA9Vec2 Vel = bMoon ? Sim.V - Sim.MoonVel(Sim.Time) : Sim.V;
+	const FA9Vec2 Along = Up.Perp() * (Vel.Dot(Up.Perp()) >= 0.0 ? 1.0 : -1.0);
+	return FRotationMatrix::MakeFromXZ(Inertial(Along), Inertial(Up)).ToQuat();
+}
+
+void AA9ExpeditionController::TickScene(float Dt)
+{
+	if (Phase == EA9ExPhase::LunarAscent && bSpace) { Sim.PlaceInLunarOrbit(FMath::Max(Lunar.AltitudeM, 1500.0), 1.0 - Lunar.DownrangeM / FSim::MoonR); }
+	if (Phase == EA9ExPhase::Docking) { Sim.PlaceInLunarOrbit(FSim::LunarOrbitM, 1.0 - PhaseTime * 0.0009); }
+
+	for (FDebris& D : Debris)
+	{
+		UStaticMeshComponent* C = D.Mesh.Get();
+		if (!C) { continue; }
+		D.Age += Dt;
+		if (Sim.Throttle > 0.0 && Phase == EA9ExPhase::Ascent) { D.Vel -= Stack->GetUpVector() * Sim.Accel() * 100.0 * Dt; }   // roket ivmelenip uzaklaşır
+		C->AddWorldOffset(D.Vel * Dt);
+		C->AddWorldRotation(D.Spin * Dt);
+		if (D.Age > 22.f) { C->SetVisibility(false); }
+	}
+
+	// Yığının yönü: itki / hareket yönü yerel çerçevede.
+	if (bSpace)
+	{
+		bool bMoon = false;
+		const FQuat L = LocalFrame(bMoon);
+		FVector Nose = FVector::UpVector;
+		if (Phase <= EA9ExPhase::Ascent && !(Sim.Stage >= 2 && Sim.Throttle <= 0.0)) { Nose = FVector(FMath::Cos(Sim.Pitch), 0.0, FMath::Sin(Sim.Pitch)); }
+		else if (Phase == EA9ExPhase::LunarAscent) { Nose = FVector(FMath::Cos(Lunar.Pitch), 0.0, FMath::Sin(Lunar.Pitch)); }
+		else if (Phase == EA9ExPhase::Docking) { Nose = FVector::ForwardVector; }
+		else
+		{
+			const FA9Vec2 V = bMoon ? Sim.V - Sim.MoonVel(Sim.Time) : Sim.V;
+			Nose = L.UnrotateVector(Inertial(V)).GetSafeNormal();
+			if (Phase == EA9ExPhase::OrbitInsertion) { Nose = -Nose; }
+			Nose = FRotator(AttError.Y, AttError.X, 0.0).RotateVector(Nose);
+		}
+		const FVector Side = FMath::Abs(Nose.Y) > 0.9 ? FVector::UpVector : FVector::RightVector;
+		const FQuat Want = FRotationMatrix::MakeFromZY(Nose.GetSafeNormal(), Side).ToQuat();
+		Stack->SetWorldRotation(PhaseTime < 0.1f ? Want : FQuat::Slerp(Stack->GetComponentQuat(), Want, 1.f - FMath::Exp(-Dt * 5.f)));
+		const bool bRocket = Phase <= EA9ExPhase::TransLunarBurn;
+		Stack->SetWorldLocation(bRocket ? Stage + FVector(0, 0, PivotM * 100.0) : Stage);
+		if (Arm) { Arm->SetRelativeRotation(FRotator(0.0, ArmAngle, 0.0)); }
+
+		const double AltCm = Phase <= EA9ExPhase::Ascent ? FMath::Max(Sim.EarthAltitude(), 0.0) * 100.0 : 1.0e9;
+		if (Phase >= EA9ExPhase::Ascent && Phase <= EA9ExPhase::TransLunarBurn) { RangeM += (Sim.EarthOrbit().HorizontalSpeed - 408.0) * Dt * Warp; }
+		const bool bSiteOn = AltCm < 1.0e6;
+		if (bSiteOn) { Site->SetWorldLocation(Stage - FVector(RangeM * 100.0, 0.0, DeckM * 100.0 + AltCm)); }
+		else if (Site->IsVisible()) { Site->SetVisibility(false, true); }
+
+		// Alev
+		const bool bFirst = Phase <= EA9ExPhase::Ascent && Sim.Stage == 0;
+		const float Power = static_cast<float>(Phase == EA9ExPhase::LunarAscent ? Lunar.Throttle : (Phase == EA9ExPhase::Docking ? 0.0 : Sim.Throttle));
+		const float Flick = 0.94f + 0.06f * FMath::PerlinNoise1D(Clock * 23.f);
+		Flame->SetVisibility(bFirst && Power > 0.02f);
+		Plume->SetVisibility(!bFirst && Power > 0.02f);
+		if (bFirst)
+		{
+			const double Thin = FMath::Clamp(Sim.EarthAltitude() / 45000.0, 0.0, 1.0);   // ince havada alev genişler
+			Flame->SetRelativeLocation(FVector(0, 0, (-PivotM - 1.0) * 100.0));
+			Flame->SetRelativeScale3D(FVector(1.0 + 2.2 * Thin, 1.0 + 2.2 * Thin, (0.35 + 0.65 * Power) * Flick * (1.0 + 0.5 * Thin)));
+			FlameMID->SetScalarParameterValue(TEXT("Saat"), Clock);
+			FlameMID->SetScalarParameterValue(TEXT("Guc"), Power * FMath::Lerp(1.35f, 0.10f, static_cast<float>(Thin)));
+		}
+		else
+		{
+			double Z = -6.6, S = 0.55;   // servis modülü memesi
+			if (Phase <= EA9ExPhase::TransLunarBurn) { Z = PartZ[FMath::Clamp(Sim.Stage, 1, 2)] - PivotM - 1.7; S = Sim.Stage == 1 ? 2.4 : 1.4; }
+			else if (Phase == EA9ExPhase::LunarAscent) { Z = -2.0; S = 0.42; }
+			Plume->SetRelativeLocation(FVector(0, 0, Z * 100.0));
+			Plume->SetRelativeScale3D(FVector(S, S, S * Flick));
+			PlumeMID->SetScalarParameterValue(TEXT("Saat"), Clock);
+			PlumeMID->SetScalarParameterValue(TEXT("Guc"), Power * (Phase <= EA9ExPhase::TransLunarBurn ? 1.f : 0.7f));
+		}
+
+		if (Phase == EA9ExPhase::Docking && Craft.IsValid() && Pilot.IsValid())
+		{
+			// Hedef gemi: dışarıda sahnede, kabinden bakınca gerçek pencerenin önünde; uzaklık benzetimindir.
+			const bool bIn = !bCinematic;
+			const FVector X = bIn ? FRotator(-3.0, CraftHome.Rotator().Yaw, 0.0).Vector() : FVector::ForwardVector;
+			const FVector Y = FVector::CrossProduct(FVector::UpVector, X).GetSafeNormal(), Z = FVector::CrossProduct(X, Y);
+			const FVector Port = bIn ? Pilot->GetViewCamera()->GetComponentLocation() + X * 190.0 : Stage + FVector(250.0, 0, 0);
+			TargetShip->SetWorldLocationAndRotation(Port + (X * (Dock.Range() + 2.95) - Y * Dock.Y - Z * Dock.Z) * 100.0, FRotationMatrix::MakeFromZY(-X, Y).ToQuat());
+		}
+		TickSmoke(Dt);
+	}
+	else if (Phase == EA9ExPhase::LunarAscent && Craft.IsValid())
+	{
+		// Alt kademe yerinde kalır: gövde ağı iki yarıya ayrılmış kopyalarla değiştirilir.
+		if (bBurning && LeftBehind.Num() == 0)
+		{
+			TArray<AActor*> All;
+			Craft->GetAttachedActors(All, true, true);
+			All.Add(Craft.Get());
+			for (AActor* A : All)
+			{
+				TInlineComponentArray<UStaticMeshComponent*> Cs(A);
+				bool bHull = false;
+				for (UStaticMeshComponent* C : Cs)
+				{
+					const UStaticMesh* M = C->GetStaticMesh();
+					if (!M || !C->IsVisible()) { continue; }
+					const FString N = M->GetName();
+					if (N == TEXT("SM_A9_LM_Govde"))
+					{
+						bHull = true;
+						LeftBehind.Add(AddMesh(FString(ExRoot) + TEXT("Meshes/SM_EX_LM_Alt"), Root));
+						LeftBehind.Last()->SetWorldTransform(C->GetComponentTransform());
+						UStaticMeshComponent* Up = AddMesh(FString(ExRoot) + TEXT("Meshes/SM_EX_LM_Cikis"), Root);
+						Up->SetWorldTransform(C->GetComponentTransform());
+						Up->AttachToComponent(Craft->GetRootComponent(), FAttachmentTransformRules::KeepWorldTransform);
+						LanderParts.Add(Up);
+						HullBase = C->GetComponentLocation();
+					}
+					else if (N.StartsWith(TEXT("SM_A9_LM_Bacak")))
+					{
+						bHull = true;
+						LeftBehind.Add(AddMesh(M->GetPathName().Left(M->GetPathName().Find(TEXT("."))), Root));
+						LeftBehind.Last()->SetWorldTransform(C->GetComponentTransform());
+					}
+				}
+				if (bHull && A != Craft.Get()) { A->SetActorHiddenInGame(true); HiddenHull.Add(A); }
+			}
+			UE_LOG(LogA9Expedition, Display, TEXT("[A9] Kademe ayrımı: yüzeyde kalan parça %d, gizlenen gövde aktörü %d"), LeftBehind.Num(), HiddenHull.Num());
+		}
+		Plume->SetVisibility(Lunar.Throttle > 0.0);
+		Plume->SetWorldLocationAndRotation(Craft->GetActorTransform().TransformPosition(CraftHome.InverseTransformPosition(HullBase)) + Craft->GetActorQuat().GetUpVector() * 250.0, Craft->GetActorQuat());
+		Plume->SetWorldScale3D(FVector(0.42));
+		PlumeMID->SetScalarParameterValue(TEXT("Saat"), Clock);
+		PlumeMID->SetScalarParameterValue(TEXT("Guc"), 0.7f);
+	}
+	TickCamera(Dt);
+	if (bSpace) { TickSky(Dt); }
+	TickSound(Dt);
+
+	if (ASpacecraftActor* C = Craft.Get(); C && Phase != EA9ExPhase::Surface)
+	{
+		float Alt = 0.f, Vs = 0.f, Hs = 0.f;
+		if (Phase == EA9ExPhase::LunarAscent) { Alt = Lunar.AltitudeM; Vs = Lunar.VerticalSpeed; Hs = Lunar.HorizontalSpeed; }
+		else { bool bMoon = false; LocalFrame(bMoon); const FA9Orbit O = bMoon ? Sim.MoonOrbit() : Sim.EarthOrbit(); Alt = O.AltitudeM; Vs = O.VerticalSpeed; Hs = O.HorizontalSpeed; }
+		C->GetTelemetryComponent()->SetOrbitOverride(true, Alt, Vs, Hs);
+	}
+}
+
+void AA9ExpeditionController::TickSky(float Dt)
+{
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (!PC || !PC->PlayerCameraManager || !Dome) { return; }
+	const FVector Cam = bCinematic ? Camera->GetComponentLocation() : PC->PlayerCameraManager->GetCameraLocation();
+	Dome->SetWorldLocation(Cam);
+
+	bool bMoon = false;
+	const FQuat L = LocalFrame(bMoon);
+	if (bWindowValid && bMoon != bLastMoonFrame) { WindowBasis = L.Inverse() * LastFrame * WindowBasis; Shot = -1; }   // çerçeve değişti, pencere aynı yıldızlara bakar
+	bLastMoonFrame = bMoon;
+	LastFrame = L;
+	const FQuat E = FRotationMatrix::MakeFromXZ(Inertial(Sim.P.Unit().Perp()), Inertial(Sim.P.Unit())).ToQuat();
+	const FVector ToMoon = L.UnrotateVector(Inertial((Sim.MoonPos(Sim.Time) - Sim.P).Unit()));
+	const FVector ToEarth = L.UnrotateVector(Inertial(Sim.P.Unit() * -1.0));
+	const double Alt = bMoon ? Sim.MoonAltitude() : FMath::Max(Sim.EarthAltitude(), 0.0);
+	const double D = Dip(Alt, bMoon ? FSim::MoonR : FSim::EarthR);
+
+	FQuat Q = FQuat::Identity;
+	if (!bCinematic && Craft.IsValid())
+	{
+		FVector F = FVector::ForwardVector, Hint = FVector::UpVector;
+		if (Phase <= EA9ExPhase::Countdown) { F = FRotator(34.0, 8.0, 0.0).Vector(); }
+		else if (Phase == EA9ExPhase::Ascent) { F = FRotator(FMath::Lerp(34.0, 7.0 - D, FMath::Clamp(Alt / 140000.0, 0.0, 1.0)), 8.0, 0.0).Vector(); }
+		else if (Phase == EA9ExPhase::Outbound || Phase == EA9ExPhase::Inbound)
+		{
+			// Yolda: önce geride kalan, sonra yaklaşan gök cismi pencerededir.
+			const bool bLookMoon = (Phase == EA9ExPhase::Outbound) == (Sim.EarthAltitude() > 1.9e8);
+			F = bLookMoon ? ToMoon : ToEarth;
+			Hint = FVector::RightVector;
+			F = (F + FVector::CrossProduct(F, Hint) * 0.10).GetSafeNormal();
+		}
+		else if (Phase == EA9ExPhase::LunarAscent) { F = FRotator(-FMath::Clamp(D + 24.0, 0.0, 70.0), 0.0, 0.0).Vector(); }
+		else { F = FRotator((Phase == EA9ExPhase::OrbitInsertion ? 3.0 : 7.0) - D, 6.0, 0.0).Vector(); }
+		const FQuat Trim = FRotator(-AttError.Y, -AttError.X, 0.0).Quaternion();
+		const FQuat Want = FRotationMatrix::MakeFromXZ(F, Hint).ToQuat() * Trim;
+		WindowBasis = bWindowValid ? FQuat::Slerp(WindowBasis, Want, 1.f - FMath::Exp(-Dt * (AttitudeError() > 0.5 ? 6.f : 0.9f))) : Want;
+		bWindowValid = true;
+		Q = WindowBasis * CraftHome.GetRotation().Inverse();
+	}
+
+	const double CamAlt = FMath::Max(Sim.EarthAltitude() + (bCinematic && Phase <= EA9ExPhase::Ascent ? (Cam.Z - Stage.Z) * 0.01 + DeckM : (Phase <= EA9ExPhase::Countdown ? 120.0 : 0.0)), 1.5);
+	SetParam(TEXT("AltKm"), static_cast<float>(CamAlt * 0.001));
+	SetParam(TEXT("RangeKm"), static_cast<float>(FMath::Fmod((Phase <= EA9ExPhase::TransLunarBurn ? RangeM : RangeM + Sim.Time * 7400.0) * 0.001, 35180.0)));
+	SetParam(TEXT("Kara"), Phase <= EA9ExPhase::TransLunarBurn ? 1.f : 0.f);   // kalkış ve Dünya yörüngesi: gerçek kıyılar
+	SetParam(TEXT("Clock"), Clock);
+	SetParam(TEXT("Nit"), bCinematic ? 17000.f : 1500.f);
+	SetParam(TEXT("Cockpit"), bCinematic ? 0.f : 1.f);
+	auto ToSky = [&](const FVector& W) { return E.UnrotateVector(L.RotateVector(Q.RotateVector(W))); };
+	const FVector X = ToSky(FVector::ForwardVector), Y = ToSky(FVector::RightVector), Z = ToSky(FVector::UpVector);
+	SetParam(TEXT("BasisX"), FLinearColor(X.X, X.Y, X.Z)); SetParam(TEXT("BasisY"), FLinearColor(Y.X, Y.Y, Y.Z)); SetParam(TEXT("BasisZ"), FLinearColor(Z.X, Z.Y, Z.Z));
+	const FVector SunE = E.UnrotateVector(L.RotateVector(SunL));
+	SetParam(TEXT("SunDir"), FLinearColor(SunE.X, SunE.Y, SunE.Z));
+
+	// Ay: gerçek açısal büyüklük ve yön.
+	if (Moon)
+	{
+		const double Range = FMath::Max(Sim.MoonRange(), FSim::MoonR * 1.0006);
+		const double R = MoonDist * FMath::Min(FSim::MoonR / Range, 0.9994);
+		const FVector Dir = Q.UnrotateVector(ToMoon);
+		const FQuat Body = FQuat(FVector::UpVector, Sim.MoonAngle0 + FSim::MoonRate * Sim.Time) * FRotator(18.0, 40.0, 96.0).Quaternion();
+		Moon->SetWorldLocationAndRotation(Cam + Dir * MoonDist, Q.Inverse() * L.Inverse() * Body);
+		Moon->SetWorldScale3D(FVector(R / 100.0));
+		Moon->SetVisibility(!(Phase <= EA9ExPhase::Ascent && Sim.EarthAltitude() < 60000.0));
+		if (MoonMID)
+		{
+			FVector S = SunL;
+			if (FVector::DotProduct(S, -ToMoon) < 0.3) { S = (S - ToMoon * 0.9).GetSafeNormal(); }   // Ay hilale düşmesin (yörünge sahnesiyle aynı kural)
+			S = Q.UnrotateVector(S);
+			MoonMID->SetVectorParameterValue(TEXT("SunDir"), FLinearColor(S.X, S.Y, S.Z, 0.f));
+			const float Bright = bCinematic ? 5200.f : 460.f;
+			MoonMID->SetScalarParameterValue(TEXT("Brightness"), Bright);
+			MoonMID->SetScalarParameterValue(TEXT("Ambient"), Bright * 0.005f);
+			const double Near = 1.0 - FMath::Clamp(Sim.MoonAltitude() / 400000.0, 0.0, 1.0);
+			const float Oct = FMath::Log2(FMath::Lerp(5.0, 200.0, Near * Near * Near) / 5.0), Fl = FMath::FloorToFloat(Oct), T = 5.f * FMath::Pow(2.f, Fl);
+			MoonMID->SetScalarParameterValue(TEXT("DetailTiling"), T);
+			MoonMID->SetScalarParameterValue(TEXT("DetailTilingB"), T * 2.f);
+			MoonMID->SetScalarParameterValue(TEXT("DetailBlend"), Oct - Fl);
+			MoonMID->SetScalarParameterValue(TEXT("DelikCm"), 0.f);
+		}
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Duman, buhar, su
+// ---------------------------------------------------------------------------
+
+void AA9ExpeditionController::Puff(const FVector& P, const FVector& V, float Life, float R0, float R1, float Alpha, float Heat, bool bSite)
+{
+	if (Puffs.Num() == 0) { return; }
+	FPuff& N = Puffs[NextPuff];
+	NextPuff = (NextPuff + 1) % Puffs.Num();
+	N.P = P; N.V = V; N.Age = 0.f; N.Life = Life; N.R0 = R0; N.R1 = R1; N.Alpha = Alpha; N.Heat = Heat; N.bSite = bSite; N.Seed = FMath::FRand();
+}
+
+void AA9ExpeditionController::TickSmoke(float Dt)
+{
+	if (!Smoke) { return; }
+	const double Alt = Sim.EarthAltitude();
+	const bool bOn = Phase <= EA9ExPhase::Ascent && Alt < 30000.0;
+	Smoke->SetVisibility(bOn && bCinematic);
+	if (!bOn) { return; }
+	PuffClock += Dt;
+	const float T = Phase == EA9ExPhase::Countdown ? PhaseTime - 20.f : (Phase == EA9ExPhase::Ascent ? PhaseTime : -100.f);
+	const FVector Base(0, 0, DeckM * 100.0);
+	// Konumlar saha çerçevesindedir (cm). Yayım: buhar, su perdesi, alev kanalı, iz.
+	if (T < -3.f && PuffClock > 0.42f)
+	{
+		PuffClock = 0.f;
+		const double A = FMath::FRand() * UE_TWO_PI, Z = FMath::RandBool() ? 46.0 : 78.0;
+		Puff(Base + FVector(FMath::Cos(A) * 520.0, FMath::Sin(A) * 520.0, Z * 100.0), FVector(120.0 + 60.0 * FMath::FRand(), 160.0, -110.0), 5.f, 130.f, 900.f, 0.40f, 0.f, true);
+		if (T > -8.f) { for (int32 i = 0; i < 3; ++i) { const double B = FMath::FRand() * UE_TWO_PI; Puff(Base + FVector(FMath::Cos(B) * 900.0, FMath::Sin(B) * 900.0, -300.0), FVector(FMath::Cos(B) * 700.0, FMath::Sin(B) * 700.0, 250.0), 2.6f, 260.f, 1100.f, 0.55f, 0.f, true); } }
+	}
+	else if (T >= -3.f && T < 7.f && PuffClock > 0.085f)
+	{
+		PuffClock = 0.f;
+		// Kanaldan iki yana kabaran bulut; ilk anlarda alevle aydınlanır.
+		const double Side = NextPuff & 1 ? 1.0 : -1.0, J = FMath::FRandRange(-0.45f, 0.45f);
+		Puff(FVector(J * 1500.0, Side * 1500.0, 1700.0), FVector(J * 3600.0, Side * FMath::FRandRange(2600.f, 5200.f), FMath::FRandRange(300.f, 1300.f)), 15.f, 900.f, FMath::FRandRange(4200.f, 7000.f), 0.92f, 0.9f, true);
+	}
+	else if (T >= 7.f && PuffClock > 0.16f)
+	{
+		PuffClock = 0.f;
+		const FVector Tail = Stack->GetComponentLocation() - Stack->GetUpVector() * (PivotM * 100.0 + 7600.0) - Site->GetComponentLocation();
+		Puff(Tail, FVector(FMath::FRandRange(-300.f, 300.f), FMath::FRandRange(-300.f, 300.f), -500.0), 9.f, 900.f, 3600.f, 0.62f * static_cast<float>(FMath::Clamp(1.4 - Alt / 22000.0, 0.0, 1.0)), 0.35f, true);
+	}
+	if (!bCinematic) { return; }
+	const FVector Eye = Camera->GetComponentLocation(), Origin = Site->GetComponentLocation(), Zero = Smoke->GetComponentLocation();
+	for (int32 i = 0; i < Puffs.Num(); ++i)
+	{
+		FPuff& P = Puffs[i];
+		P.Age += Dt;
+		FTransform X(FQuat::Identity, FVector::ZeroVector, FVector(0.0001));
+		float Al = 0.f, He = 0.f;
+		if (P.Age < P.Life)
+		{
+			const float K = P.Age / P.Life;
+			P.V *= FMath::Exp(-Dt * 0.55f);
+			P.P += (P.V + FVector(90.0, 60.0, 130.0) * K) * Dt;
+			const FVector W = Origin + P.P;
+			const FVector N = (Eye - W).GetSafeNormal();
+			const float R = FMath::Lerp(P.R0, P.R1, 1.f - FMath::Square(1.f - K));
+			X = FTransform(FRotationMatrix::MakeFromZX(N, FVector::UpVector).ToQuat(), W - Zero, FVector(R * 2.0 / 100.0));
+			Al = P.Alpha * FMath::Min(P.Age * 5.f, 1.f) * FMath::Square(1.f - K);
+			He = P.Heat * FMath::Exp(-P.Age * 0.75f);
+		}
+		Smoke->UpdateInstanceTransform(i, X, false, false, true);
+		Smoke->SetCustomDataValue(i, 0, P.Seed); Smoke->SetCustomDataValue(i, 1, Al); Smoke->SetCustomDataValue(i, 2, He);
+	}
+	Smoke->MarkRenderStateDirty();
+	SmokeMID->SetScalarParameterValue(TEXT("Saat"), Clock);
+}
+
+// ---------------------------------------------------------------------------
+// Kamera
+// ---------------------------------------------------------------------------
+
+void AA9ExpeditionController::SetCinematicView(bool bEnable)
+{
+	if (Phase == EA9ExPhase::Surface && Astronaut) { bEnable = false; }
+	bCinematic = bEnable;
+	Shot = -1;
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (!PC) { return; }
+	AActor* Target = Phase == EA9ExPhase::Surface && Astronaut ? static_cast<AActor*>(Astronaut) : (bEnable ? static_cast<AActor*>(this) : static_cast<AActor*>(Pilot.Get()));
+	if (Target) { PC->SetViewTargetWithBlend(Target, 0.f); }
+	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); }
+}
+
+void AA9ExpeditionController::SetMenuOpen(bool bOpen)
+{
+	if (Clock <= 0.f) { return; }
+	if (bOpen) { bCinematicBeforeMenu = bCinematic; }
+	SetCinematicView(!bOpen && bCinematicBeforeMenu);
+	if (Dome) { Dome->SetVisibility(!bOpen); }
+	if (Moon) { Moon->SetVisibility(!bOpen); }
+}
+
+void AA9ExpeditionController::TickCamera(float Dt)
+{
+	if (!bCinematic) { return; }
+	const FVector C = Stack->GetComponentLocation();
+	const FVector S0 = Site->GetComponentLocation();
+	FVector Pos = C, Look = C;
+	float Fov = 50.f, Shake = 0.06f;
+	int32 Want = 0;
+	const double Alt = Sim.EarthAltitude();
+	switch (Phase)
+	{
+	case EA9ExPhase::Preflight: Want = static_cast<int32>(PhaseTime / 14.f) % 3; break;
+	case EA9ExPhase::Countdown: Want = PhaseTime < 10.5f ? 1 : (PhaseTime < 16.6f ? 0 : 3); break;
+	case EA9ExPhase::Ascent: Want = PhaseTime < 2.2f ? 3 : (PhaseTime < 13.f ? 4 : (StageCoast >= 0.f || Step == 2 ? 6 : (Alt < 9000.0 ? 5 : 7))); break;
+	case EA9ExPhase::EarthOrbit: case EA9ExPhase::TransLunarBurn: Want = 8; break;
+	case EA9ExPhase::LunarAscent: Want = bSpace ? 10 : 9; break;
+	case EA9ExPhase::Docking: Want = 11; break;
+	default: Want = 12; break;
+	}
+	const bool bCut = Want != Shot;
+	if (bCut) { Shot = Want; ShotTime = 0.f; }
+	ShotTime += Dt;
+	auto Around = [&](const FVector& Center, double Yaw, double Pitch, double DistM) { Look = Center; Pos = Center - FRotator(Pitch, Yaw, 0.0).Vector() * DistM * 100.0; };
+	const FVector Mid = Stack->GetComponentLocation() + Stack->GetUpVector() * (Sim.Stage == 0 ? 0.0 : (Sim.Stage == 1 ? 2200.0 : 3700.0));
+	switch (Shot)
+	{
+	case 0: Pos = S0 + FVector(23000.0 - ShotTime * 90.0, -17500.0, 1500.0); Look = S0 + FVector(0, 0, 8200.0); Fov = 48.f; break;                                       // geniş, alçak
+	case 1: Pos = S0 + FVector(-2900.0, -5600.0 + ShotTime * 40.0, 13900.0); Look = S0 + FVector(150.0, 0.0, 12900.0); Fov = 42.f; break;                                // erişim kolu
+	case 2: Pos = S0 + FVector(-29500.0, 11800.0 - ShotTime * 60.0, 420.0); Look = S0 + FVector(-6000.0, 3000.0, 5200.0); Fov = 38.f; break;                              // yer araçları, arkada roket
+	case 3: Pos = S0 + FVector(9500.0, -7600.0, 3300.0); Look = S0 + FVector(0, 0, 3600.0); Fov = 56.f; Shake = 0.9f * static_cast<float>(Sim.Throttle); break;           // ateşleme
+	case 4: Pos = S0 + FVector(40500.0, -30500.0, 500.0); Look = Mid; Fov = FMath::Lerp(40.f, 22.f, FMath::Clamp(ShotTime / 11.f, 0.f, 1.f)); Shake = 0.35f; break;      // sahadan izleme
+	case 5: Around(Mid, 38.0 + ShotTime * 0.8, 26.0, 185.0); Fov = 50.f; Shake = 0.25f; break;
+	case 6: Around(Mid - Stack->GetUpVector() * 1500.0, 64.0 + ShotTime * 1.2, 2.0, Sim.Stage == 0 ? 120.0 : 95.0); Fov = 52.f; Shake = 0.12f; break;                      // kademe ayrılması
+	case 7: Around(Mid, 72.0 + ShotTime * 0.7, -6.0, Sim.Stage == 0 ? 190.0 : 100.0); Fov = 50.f; Shake = 0.12f; break;
+	case 8: Around(Mid + FVector(0, 0, 400.0), 128.0 + ShotTime * 1.1, -9.0, 62.0); Fov = 52.f; break;
+	case 9:
+	{
+		const FVector H = CraftHome.GetLocation(), F = FRotator(0, CraftHome.Rotator().Yaw, 0).Vector(), R = FVector::CrossProduct(FVector::UpVector, F);
+		Pos = H - F * 1500.0 - R * 2600.0 + FVector(0, 0, 180.0);
+		Look = Craft.IsValid() ? Craft->GetActorLocation() + FVector(0, 0, 150.0) : H;
+		Fov = 46.f; Shake = 0.2f;
+		break;
+	}
+	case 10: Around(C, 118.0 + ShotTime * 1.0, -16.0, 17.0); Fov = 50.f; break;
+	case 11: { const double D = Dock.Range() * 100.0 + 900.0; Look = Stage + FVector(D * 0.45, 0, 0); Pos = Look + FVector(-D * 0.35 - 700.0, -D * 0.55 - 1100.0, D * 0.16 + 260.0); Fov = 46.f; break; }
+	default: Around(C + Stack->GetUpVector() * 250.0, 132.0 + ShotTime * 0.9, -12.0, 27.0); Fov = 50.f; break;
+	}
+	FRotator R = (Look - Pos).Rotation();
+	const float F = 2.f + 9.f * Shake;
+	R += FRotator(FMath::PerlinNoise1D(Clock * F) * Shake, FMath::PerlinNoise1D(Clock * F + 50.f) * Shake, FMath::PerlinNoise1D(Clock * F + 95.f) * Shake * 0.5f);
+	Camera->SetWorldLocationAndRotation(Pos, R);
+	Camera->SetFieldOfView(Fov);
+	if (bCut) { if (APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); } }
+}
+
+// ---------------------------------------------------------------------------
+// Ses ve titreşim
+// ---------------------------------------------------------------------------
+
+void AA9ExpeditionController::TickSound(float Dt)
+{
+	auto Set = [Dt](UAudioComponent* C, float V, float Pitch, float Rate = 5.f)
+	{
+		if (!C) { return; }
+		C->SetVolumeMultiplier(FMath::Max(FMath::FInterpTo(C->VolumeMultiplier, V, Dt, Rate), 0.001f));
+		C->SetPitchMultiplier(Pitch);
+	};
+	const double Alt = Sim.EarthAltitude();
+	const float P = static_cast<float>(Phase == EA9ExPhase::LunarAscent ? Lunar.Throttle : (Phase == EA9ExPhase::Docking ? 0.0 : Sim.Throttle));
+	const bool bRocket = Phase <= EA9ExPhase::TransLunarBurn;
+	const float Air = Phase <= EA9ExPhase::Ascent ? static_cast<float>(FMath::Clamp(FSim::Density(Alt) / 1.225, 0.0, 1.0)) : 0.f;   // dışarıda yalnız hava varken ses
+	const float First = Phase <= EA9ExPhase::Ascent && Sim.Stage == 0 ? 1.f : 0.f;
+	Set(RocketLoop, bCinematic ? P * First * FMath::Sqrt(Air) * (Shot == 4 ? 0.85f : 1.f) : 0.f, 1.f);
+	Set(CabinRocketLoop, bCinematic ? 0.f : P * (First > 0.f ? 0.95f : (bRocket ? 0.42f : 0.f)), First > 0.f ? 1.f : 0.86f);
+	Set(EngineLoop, !bRocket || First == 0.f ? P * (bCinematic ? 0.20f : 0.55f) : 0.f, Phase == EA9ExPhase::LunarAscent ? 1.08f : 0.92f);
+	Set(ShoreLoop, Phase <= EA9ExPhase::Countdown ? (bCinematic ? 0.8f : 0.05f) : 0.f, 1.f);
+
+	ThrustShake = FMath::Max(0.f, ThrustShake - Dt * 1.6f);
+	if (AAstronautPawn* A = Pilot.Get(); A && Phase != EA9ExPhase::Surface)
+	{
+		const float G = Phase == EA9ExPhase::Ascent ? static_cast<float>(Sim.GLoad) : 0.f;
+		const float Q = Phase == EA9ExPhase::Ascent ? static_cast<float>(Sim.DynamicQ / 55000.0) : 0.f;
+		A->SetEngineVibration(FMath::Clamp(P * (First > 0.f ? 0.42f : 0.13f) + Q * 0.30f + ThrustShake, 0.f, 0.85f));
+		A->SetGForceVignette(FMath::Clamp((G - 3.f) / 5.f, 0.f, 0.5f));
+		A->SetStressLevel(FMath::Clamp(G / 8.f + (bBusFault ? 0.35f : 0.f) + (Phase == EA9ExPhase::Failed ? 0.8f : 0.f), 0.f, 1.f));
+	}
+}

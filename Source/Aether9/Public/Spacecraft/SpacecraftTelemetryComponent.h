@@ -93,6 +93,9 @@ class AETHER9_API USpacecraftTelemetryComponent : public UActorComponent
 	GENERATED_BODY()
 
 public:
+	/** cm: araç merkezinden ayak tabanına. */
+	double GetFootpadOffsetCm() const { return static_cast<double>(RadarOriginToFootpadCm); }
+
 	USpacecraftTelemetryComponent();
 
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;

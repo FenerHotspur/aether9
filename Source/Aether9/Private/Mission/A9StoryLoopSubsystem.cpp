@@ -2,6 +2,10 @@
 
 #include "Mission/A9StoryLoopSubsystem.h"
 #include "Mission/A9FlightLog.h"
+#include "Cinematics/A9CinematicDirector.h"
+#include "Mission/A9MissionProgram.h"
+#include "Player/A9HelmetSubsystem.h"
+#include "Player/AstronautPawn.h"
 
 #include "Audio/SpacecraftAudioComponent.h"
 #include "Camera/CameraComponent.h"
@@ -246,6 +250,22 @@ void UA9StoryLoopSubsystem::RestartFromDescent()
 	bOrbitNextBoot = false;
 }
 
+void UA9StoryLoopSubsystem::PrepareLanded(const FTransform& Where)
+{
+	EndOrbit(true);
+	bEnabled = true;
+	bOrbitNextBoot = false;
+	Phase = EA9StoryPhase::Boot;   // StartDescent'in sahte teması yok sayılsın
+	StartDescent();
+	if (ASpacecraftActor* C = ResolveCraft())
+	{
+		C->SetActorTransform(Where, false, nullptr, ETeleportType::TeleportPhysics);
+		if (UPrimitiveComponent* R = Cast<UPrimitiveComponent>(C->GetRootComponent())) { R->SetPhysicsLinearVelocity(FVector::ZeroVector); R->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector); }
+	}
+	UpdateMoon(0.f, 1.f);
+	PhaseTime = 0.f;
+}
+
 void UA9StoryLoopSubsystem::ForceFlashback()
 {
 	if (bOrbitActive)
@@ -266,6 +286,18 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 	UE_LOG(LogA9Story, Display, TEXT("[A9] Hikâye: %s -> %s (döngü %d)"), PhaseName(Old), PhaseName(NewPhase), LoopCount);
 
 	ASpacecraftActor* C = ResolveCraft();
+	UA9CinematicDirector* Cine = GetWorld()->GetSubsystem<UA9CinematicDirector>();
+	const APlayerController* CinePC = GetWorld()->GetFirstPlayerController();
+	AAstronautPawn* Pilot = CinePC ? Cast<AAstronautPawn>(CinePC->GetPawn()) : nullptr;
+	if (Old == EA9StoryPhase::Crisis && Pilot) { Pilot->SetQuickFocusHeld(false); }
+	if (Cine && Cine->IsBusy()) { Cine->Stop(TEXT("aşama değişti")); }
+	if (Cine)
+	{
+		if (NewPhase == EA9StoryPhase::Orbit && !(GetWorld()->GetSubsystem<UA9MissionProgram>() && GetWorld()->GetSubsystem<UA9MissionProgram>()->IsPowerUpActive())) { Cine->Play(TEXT("Orbit"), 0.6f); }
+		else if (NewPhase == EA9StoryPhase::Deorbit) { Cine->Play(TEXT("Ignition"), 0.5f); }
+		else if (NewPhase == EA9StoryPhase::Descent && (Old == EA9StoryPhase::Orbit || Old == EA9StoryPhase::Deorbit)) { Cine->Play(TEXT("Surface"), 0.5f); }
+		else if (NewPhase == EA9StoryPhase::Flashback) { Cine->Play(TEXT("Zarya"), 0.42f); }
+	}
 	switch (NewPhase)
 	{
 	case EA9StoryPhase::Boot:
@@ -303,6 +335,8 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 			}
 		}
 		PlayOneShot(SndCaution, 0.9f);
+		// Bakış alarm veren bilgisayara döner (var olan hızlı odak); kumanda ve alarm işleyişi değişmez.
+		if (Pilot && UA9CinematicDirector::IsEnabled() && CinePC->GetViewTarget() == Pilot) { Pilot->SetQuickFocusHeld(true); }
 		break;
 
 	case EA9StoryPhase::Flashback:
@@ -352,6 +386,9 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 		if (Verdict == EA9LandingVerdict::Soft)      { PlayOneShot(SndSuccess, 0.8f); }
 		else if (Verdict == EA9LandingVerdict::Hard) { PlayOneShot(SndCaution, 0.8f); }
 		else                                        { ApplyFailureEffects(); }
+		// Temas anında kısa sessizlik kokpitte yaşanır, sonra dışarıdan bakılır. Başarısız inişte sinematik yoktur.
+		if (Cine && Verdict == EA9LandingVerdict::Soft) { Cine->Play(TEXT("SoftLanding"), 2.2f); }
+		else if (Cine && Verdict == EA9LandingVerdict::Hard) { Cine->Play(TEXT("HardLanding"), 1.6f); }
 		UE_LOG(LogA9Story, Display, TEXT("[A9] Sonuç: düşey %.2f, yatay %.2f m/s, eğim %.1f, yakıt %%%.0f -> %s (sebep %d)"),
 			LastTouchdownVS, LastTouchdownHS, LastTouchdownTilt, LastTouchdownFuel * 100.f,
 			Verdict == EA9LandingVerdict::Soft ? TEXT("YUMUŞAK İNİŞ") : (Verdict == EA9LandingVerdict::Hard ? TEXT("SERT İNİŞ") : TEXT("BAŞARISIZ")),
@@ -366,6 +403,7 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 		Entry.FuelFraction = LastTouchdownFuel;
 		Entry.bAssisted = Aether9CVars::IsEasyMode();
 		A9FlightLog::Add(Entry);
+		if (UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>()) { Program->OnLunarResult(Entry); }
 		break;
 	}
 
@@ -409,6 +447,27 @@ UCameraComponent* UA9StoryLoopSubsystem::ResolveViewCamera() const
 	return VT ? VT->FindComponentByClass<UCameraComponent>() : nullptr;
 }
 
+FVector UA9StoryLoopSubsystem::HomeAbove(ASpacecraftActor* C, float AltitudeM, float CurrentAltM)
+{
+	FVector L = C->GetActorLocation();
+	if (!bHomeKnown) { HomeLocation = L; bHomeKnown = true; }
+	if (FVector::Dist2D(L, HomeLocation) > 3000.0)
+	{
+		FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Home), true, C);
+		TArray<AActor*> Attached;
+		C->GetAttachedActors(Attached, true, true);
+		Q.AddIgnoredActors(Attached);
+		FHitResult H;
+		if (GetWorld()->LineTraceSingleByChannel(H, FVector(HomeLocation.X, HomeLocation.Y, 1.0e6), FVector(HomeLocation.X, HomeLocation.Y, -1.0e6), ECC_Visibility, Q))
+		{
+			UE_LOG(LogA9Story, Display, TEXT("[A9] Araç başlangıç bölgesine alındı (%.0f m sürüklenmişti)"), FVector::Dist2D(L, HomeLocation) * 0.01);
+			return FVector(HomeLocation.X, HomeLocation.Y, H.ImpactPoint.Z + C->GetTelemetryComponent()->GetFootpadOffsetCm() + AltitudeM * 100.0);
+		}
+	}
+	L.Z += (AltitudeM - CurrentAltM) * 100.0;
+	return L;
+}
+
 void UA9StoryLoopSubsystem::StartDescent()
 {
 	ASpacecraftActor* C = ResolveCraft();
@@ -417,8 +476,7 @@ void UA9StoryLoopSubsystem::StartDescent()
 		return;
 	}
 	const float CurrentAlt = FMath::Max(C->GetTelemetryComponent()->GetTelemetry().TrueAltitude, 0.f);
-	FVector Location = C->GetActorLocation();
-	Location.Z += (StartAltitudeM - CurrentAlt) * 100.f;
+	const FVector Location = HomeAbove(C, StartAltitudeM, CurrentAlt);
 	const FRotator Level(0.f, C->GetActorRotation().Yaw, 0.f);
 	C->SetActorLocationAndRotation(Location, Level, false, nullptr, ETeleportType::TeleportPhysics);
 	if (UPrimitiveComponent* Root = Cast<UPrimitiveComponent>(C->GetRootComponent()))
@@ -442,6 +500,7 @@ void UA9StoryLoopSubsystem::StartDescent()
 	{
 		C->GetSystemsComponent()->SetResourceLevels(LoopStartMainFuelKg, LoopStartRCSFuelKg, -1.f, -1.f);
 	}
+	if (UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>()) { Program->OnDescentStart(C, LoopStartMainFuelKg); }
 	C->GetGuidanceComputer()->SetProgram(0);
 	C->GetGuidanceComputer()->SetProgram(63);
 	DescentStartTime = FPlatformTime::Seconds();
@@ -508,12 +567,13 @@ void UA9StoryLoopSubsystem::ApplyEasyDifficulty()
 	{
 		return;
 	}
-	if (Aether9CVars::IsEasyMode() && !bEasyDifficultyApplied && FD->GetDifficulty() == EA9Difficulty::Standard)
+	const bool bCalm = Aether9CVars::GetRealism() < 2;   // Guided ve Standard: rastgele arıza yok
+	if (bCalm && !bEasyDifficultyApplied && FD->GetDifficulty() == EA9Difficulty::Standard)
 	{
 		FD->SetDifficulty(EA9Difficulty::Training);
 		bEasyDifficultyApplied = true;
 	}
-	else if (!Aether9CVars::IsEasyMode() && bEasyDifficultyApplied)
+	else if (!bCalm && bEasyDifficultyApplied)
 	{
 		FD->SetDifficulty(EA9Difficulty::Standard);
 		bEasyDifficultyApplied = false;
@@ -590,11 +650,19 @@ bool UA9StoryLoopSubsystem::TickFuelExhaustion(float RealDt)
 	return false;
 }
 
+void UA9StoryLoopSubsystem::LeaveOutcome()
+{
+	// "Moon and Home": başarılı inişten sonra Dünya'ya dönüş gelir (bu döngüyü o kapatır); diğerlerinde yeni deneme.
+	UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
+	if (!Program || !Program->TryContinueHome()) { SetPhase(EA9StoryPhase::Restarting); }
+}
+
 void UA9StoryLoopSubsystem::RequestRetry()
 {
+	if (const UA9CinematicDirector* Cine = GetWorld()->GetSubsystem<UA9CinematicDirector>(); Cine && Cine->BlocksProceed()) { return; }
 	if (Phase == EA9StoryPhase::Outcome && PhaseTime > 2.5f)
 	{
-		SetPhase(EA9StoryPhase::Restarting);
+		LeaveOutcome();
 	}
 }
 
@@ -717,8 +785,12 @@ void UA9StoryLoopSubsystem::TickAudio(float RealDt)
 	{
 		// Kask içi nefes: sakin yörüngede neredeyse duyulmaz, stres arttıkça (alçalma hızı, alarm, düşük O2) sıklaşır ve yaklaşır.
 		const USpacecraftAudioComponent* Au = C ? C->GetAudio() : nullptr;
-		const float S = Au ? FMath::Clamp(Au->GetStress(), 0.f, 1.f) : 0.f;
-		const float Target = bFlash ? 0.12f : (Au ? 0.035f + 0.16f * S : 0.001f);
+		const APlayerController* BreathPC = GetWorld()->GetFirstPlayerController();
+		const AAstronautPawn* Pilot = BreathPC ? Cast<AAstronautPawn>(BreathPC->GetPawn()) : nullptr;
+		const float S = Au ? FMath::Clamp(FMath::Max(Au->GetStress(), Pilot ? Pilot->GetStressLevel() : 0.f), 0.f, 1.f) : 0.f;
+		// Kask takılıyken nefes camın içinde döner: daha yakın ve daha yüksek. Dış kamerada kısılır.
+		const float Helmet = UA9HelmetSubsystem::IsHelmetOn() ? 1.9f : 1.f;
+		const float Target = bFlash ? 0.12f : (Au ? (0.035f + 0.16f * S) * Helmet * (bExternal ? 0.35f : 1.f) : 0.001f);
 		BreathLoop->SetVolumeMultiplier(FMath::Max(FMath::FInterpTo(BreathLoop->VolumeMultiplier, Target, RealDt, 1.5f), 0.001f));
 		BreathLoop->SetPitchMultiplier(FMath::Lerp(0.9f, 1.45f, S));
 	}
@@ -768,6 +840,13 @@ void UA9StoryLoopSubsystem::TickFlashbackVisual(float Alpha)
 		PP.bOverride_ColorGamma = true;
 		PP.ColorGamma = FVector4(Flicker, Flicker, Flicker, 1.f);
 		V->BlendWeight = 1.f;
+		const UA9CinematicDirector* Cine = GetWorld()->GetSubsystem<UA9CinematicDirector>();
+		const float EV = Cine ? Cine->GetSetExposure() : 0.f;
+		PP.bOverride_AutoExposureMinBrightness = PP.bOverride_AutoExposureMaxBrightness = EV > 0.f;
+		PP.AutoExposureMinBrightness = PP.AutoExposureMaxBrightness = EV;
+		PP.bOverride_AutoExposureBias = EV > 0.f;
+		PP.AutoExposureBias = 0.f;
+		if (EV > 0.f) { PP.ColorSaturation = FVector4(0.55f, 0.55f, 0.55f, 1.f); }   // gerçek set: renk biraz kalsın
 	}
 	if (UCameraComponent* Cam = FlashCamera.Get())
 	{
@@ -810,6 +889,13 @@ void UA9StoryLoopSubsystem::Tick(float DeltaTime)
 	PhaseTime += RealDt;
 
 	ASpacecraftActor* C = ResolveCraft();
+	if (bHeld)
+	{
+		if (EngineLoop) { EngineLoop->SetVolumeMultiplier(0.001f); }
+		if (RumbleLoop) { RumbleLoop->SetVolumeMultiplier(0.001f); }
+		if (RCSLoop) { RCSLoop->SetVolumeMultiplier(0.001f); }
+		return;
+	}
 	TickAudio(RealDt);
 	UpdateOrbitDebug();
 	if (MoonActor && !bOrbitActive && C)
@@ -840,7 +926,11 @@ void UA9StoryLoopSubsystem::Tick(float DeltaTime)
 		// 1.2 sn siyah: araç irtifaya alınır; sonra 3.5 sn'de açılır, telsiz kanalı açılır
 		if (PhaseTime > 0.4f && PhaseTime - RealDt <= 0.4f)
 		{
-			if (bOrbitStart && bOrbitNextBoot) { StartOrbit(); }
+			if (bOrbitStart && bOrbitNextBoot)
+			{
+				StartOrbit();
+				if (UA9MissionProgram* Program = World->GetSubsystem<UA9MissionProgram>()) { Program->OnOrbitStart(C); }
+			}
 			else { StartDescent(); }
 			bOrbitNextBoot = false;   // sonuçtan sonraki otomatik tekrar doğrudan alçalmadan başlar (hızlı yeniden deneme)
 		}
@@ -861,7 +951,7 @@ void UA9StoryLoopSubsystem::Tick(float DeltaTime)
 
 	case EA9StoryPhase::Orbit:
 	case EA9StoryPhase::Deorbit:
-		TickOrbit(DeltaTime, true);
+		TickOrbit(DeltaTime, !(World->GetSubsystem<UA9MissionProgram>() && World->GetSubsystem<UA9MissionProgram>()->IsPowerUpActive()));
 		break;
 
 	case EA9StoryPhase::Handoff:
@@ -916,12 +1006,13 @@ void UA9StoryLoopSubsystem::Tick(float DeltaTime)
 			Verdict = EA9LandingVerdict::Failed;
 			VerdictReason = EA9LandingReason::TipOver;
 			LastTouchdownTilt = T.TiltDeg;
+			if (UA9CinematicDirector* Cine = World->GetSubsystem<UA9CinematicDirector>()) { Cine->Stop(TEXT("araç devrildi")); }
 			ApplyFailureEffects();
 			UE_LOG(LogA9Story, Display, TEXT("[A9] Sonuç değişti: araç devrildi (%.0f derece)"), T.TiltDeg);
 		}
 		if (PhaseTime > OutcomeHoldSeconds)
 		{
-			SetPhase(EA9StoryPhase::Restarting);
+			LeaveOutcome();
 		}
 		break;
 
@@ -966,8 +1057,7 @@ void UA9StoryLoopSubsystem::StartOrbit()
 	const float CurrentAlt = FMath::Max(Tel->GetTelemetry().TrueAltitude, 0.f);
 
 	// Araç, yüzey sahnesinin devralacağı noktada (geçiş irtifasında) sabit tutulur: geçişte ışınlama yoktur.
-	FVector Location = C->GetActorLocation();
-	Location.Z += (OrbitHandoffAltitudeM - CurrentAlt) * 100.f;
+	const FVector Location = HomeAbove(C, OrbitHandoffAltitudeM, CurrentAlt);
 	const FRotator Level(0.f, C->GetActorRotation().Yaw, 0.f);
 	C->SetActorLocationAndRotation(Location, Level, false, nullptr, ETeleportType::TeleportPhysics);
 	if (UPrimitiveComponent* Root = Cast<UPrimitiveComponent>(C->GetRootComponent()))
@@ -1037,6 +1127,7 @@ void UA9StoryLoopSubsystem::TickOrbit(float GameDt, bool bAllowBraking)
 	{
 		Root->SetPhysicsLinearVelocity(FVector::ZeroVector);
 	}
+	if (USpacecraftFlightComponent* F = C->GetFlightComponent()) { F->SetHold(USpacecraftFlightComponent::EHold::Position); }
 	if (FVector::DistSquared(C->GetActorLocation(), OrbitParkLocation) > 100.0 * 100.0)
 	{
 		C->SetActorLocation(OrbitParkLocation, false, nullptr, ETeleportType::TeleportPhysics);
@@ -1124,6 +1215,7 @@ void UA9StoryLoopSubsystem::FinishHandoff()
 		{
 			C->GetSystemsComponent()->SetResourceLevels(LoopStartMainFuelKg, -1.f, -1.f, -1.f);
 		}
+		if (UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>()) { Program->OnDescentStart(C, LoopStartMainFuelKg); }
 		// Fren tam gazda biter: kol olduğu gibi kalırsa araç alçalmak yerine yükselir. Kolay modda gaz askı değerine çekilir.
 		if (Aether9CVars::IsEasyMode())
 		{
@@ -1145,6 +1237,7 @@ void UA9StoryLoopSubsystem::EndOrbit(bool bKeepBackdrop)
 	{
 		if (ASpacecraftActor* C = Craft.Get())
 		{
+			if (USpacecraftFlightComponent* F = C->GetFlightComponent()) { F->SetHold(USpacecraftFlightComponent::EHold::None); }
 			C->GetTelemetryComponent()->SetOrbitOverride(false);
 		}
 	}
@@ -1437,6 +1530,8 @@ void UA9StoryLoopSubsystem::UpdateMoon(float GameDt, float E)
 		MoonMID->SetScalarParameterValue(TEXT("DetailTiling"), TilingA);
 		MoonMID->SetScalarParameterValue(TEXT("DetailTilingB"), TilingA * 2.f);
 		MoonMID->SetScalarParameterValue(TEXT("DetailBlend"), Octave - OctaveFloor);
+		// Yüzey sahnesi açıkken arazinin altındaki küre parçası çizilmez (arazi ±6144 m; kenarı küre yüzeyine iner).
+		MoonMID->SetScalarParameterValue(TEXT("DelikCm"), HiddenSurface.Num() == 0 && !bOrbitActive ? 608000.f : 0.f);
 	}
 }
 

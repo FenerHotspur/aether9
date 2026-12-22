@@ -38,6 +38,29 @@ Panel modu kilitle / ac          Y                      Tab
 Dis kamera degistir              D-pad yukari           V
 Kokpite don                      D-pad asagi            B
 
+KAMERALAR (ayarlar: Options > Cameras)
+  Sonraki kamera                 D-pad yukari           V
+  Kokpite don                    D-pad asagi            B  veya  F1
+  Pencere / Dis / Serbest        -                      F2 / F3 / F4
+  Sinematik                      -                      F5   (gorev anina uyan cekim)
+  Inis kamerasi                  -                      F7   (ayak tabani, zemin ve toz; yalniz inis sirasinda)
+  Eski govde kameralari          -                      F6
+  Yakinlas / uzaklas             RB + sag cubuk         Fare tekeri, PageUp / PageDown
+  Kamerayi ortala                R3                     C
+
+ACILIS FILMI VE FILMLER
+  Ilk acilista film kendiliginden oynar. Atla: A / B  |  Enter / Bosluk / Esc
+  Yeniden izle: ana menu > Watch Intro.  Dokuz kisa film: ana menu > Film Archive
+  Aydan donuste kisa "Earthrise" filmi oynar; kapatmak icin konsol: a9.Filmler 0
+
+DUNYA'YA DONUS (menu: Mission Select > Earth Return)
+  Sonraki adim (ayrilma,         A                      Enter
+   parasut, yeniden dene)
+  Isi kalkanini one cevir        Sol cubuk ileri        W      (yalniz Full Simulation)
+  Yatis (kaldirma yonu)          Sol cubuk sag/sol      D / A  (yalniz Full Simulation)
+  Sinema / kokpit gorunumu       D-pad yukari / asagi   V / B
+  Assisted modunda her sey kendiliginden olur. Ekrandaki TIME X.. zaman hizlandirmasini gosterir.
+
 ANA MENU / DURAKLATMA MENUSU
   Menude gezin                   D-pad / Sol cubuk      Yukari/Asagi ok, W/S, fare
   Sec                            A                      Enter / Bosluk / sol tik
@@ -157,6 +180,43 @@ ZORLUK VE TEST KOMUTLARI (~ konsolu)
 
 Kosullu arizalar (Standard / Apollo): sert gaz kullanimi -> kismi itki kaybi;
 P64'te radar acikken yogun izleme -> 1202; 300 m alti -> arazi yansimasi radar kesintisi.
+
+------------------------------------------------------------------------------
+GOREVLER, KASK, REHBER, SINEMATIK (Demo_v16)
+------------------------------------------------------------------------------
+  MENU > Play Game > Moon and Home     Tam gorev: Ay'a in, sonra murettebati eve getir
+  MENU > Mission Select                Tek gorevler ve Challenges (6 zorlu ucus)
+  Ucus modeli:  Guided (yardimli) / Standard (gercek fizik) / Advanced (+ ariza ve seyir hatasi)
+  H  ya da  sol cubuga bas (L3)        Kask tak / cikar      (Options > Helmet: yansima, cizik, bugu)
+  Options > Flight > Mission Guide     Off / Minimal / Full (yon oklari)
+  Options > Flight > Cinematic Moments Kisa dis cekimler ac / kapat
+  Enter, Bosluk ya da A                Sinematigi atla (ucus arkada surer)
+  Cold Cockpit gorevi                  Tab (kumanda: Y) panel modu; salterlere bakip tikla, sonra PRO
+
+------------------------------------------------------------------------------
+SEFER, YUZEY YURUYUSU, KARIYER, TARIH ARSIVI (Demo_v18)
+------------------------------------------------------------------------------
+  MENU > Play Game > New Expedition      Rampadan Ay'a, yuzeyde yuruyus ve eve donus. Her asamada kaydedilir
+  MENU > Play Game > Continue Expedition Kaldigin asamadan surer
+  MENU > Play Game > Career              1957-1969, on ucus. Gercek olay ile kurgu ucus ayri yazilir
+  MENU > Mission Select > Free Flight    Puansiz serbest ucus, yakit yenilenir
+  MENU > Flight Records > Statistics     Toplamlar ve kisisel rekorlar
+  MENU > Historical Missions             234 gercek gorevlik arsiv (yalniz okunur, COMING SOON)
+      Oklar: gez / yil atla   Enter: dosyayi ac   Tab: suzgecler   Yazmaya basla: ara   Esc: geri
+      Kumanda: D-pad gez, A ac, Y suzgecler, LB / RB program, B geri
+
+  Sefer sirasinda
+      Enter / A                Onay: ateslemeler, kademe adimlari, devam
+      W / S (sol cubuk)        Burun ya da hiz; pencerenin altindaki ok yonu gosterir
+      V / B                    Dis gorunum / kabin
+      Kenetlenme               Shift ya da RT yaklas, Ctrl ya da LT yavasla, sol cubuk ortala
+      Telsiz kesilirse         Sol cubukla anteni Dunya'ya cevir, sinyal %100 olana dek tut
+      Bara B duserse           Tab ile panel modu, MAIN BUS B salterini yeniden ac
+
+  Ay yuzeyinde
+      W A S D / sol cubuk      Yuru            Shift / LB        Hizli adim
+      Bosluk / Y               Zipla           E, Enter ya da A  Ornek al, cihaz kur, iceri gir
+      Fare / sag cubuk         Bak             Oksijen uyarisi gelince araca don
 
 ------------------------------------------------------------------------------
 IPUCLARI

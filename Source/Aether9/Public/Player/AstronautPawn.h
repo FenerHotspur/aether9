@@ -69,7 +69,22 @@ public:
 	// ---- Uçuş girdileri (araç okur; Panel modunda hepsi sıfırdır) ----
 	/** Sol çubuk: X = roll, Y = pitch (-1..1). */
 	UFUNCTION(BlueprintPure, Category = "Astronaut|Flight")
-	FVector2D GetAttitudeInput() const { return AttitudeInput; }
+	FVector2D GetAttitudeInput() const { return AttitudeInput + TestAttitude; }
+
+	/** Test pilotu: çubuğa eklenir (oyuncu girdisi değildir). */
+	void SetTestAttitude(const FVector2D& In) { TestAttitude = In; }
+	/** Pencere ya da dış kamera açık: bakış girdisi başı çevirmez, kokpit odağı kapanır. Uçuş girdisi etkilenmez. */
+	void SetOutsideLook(bool bOutside) { bOutsideLook = bOutside; }
+	FVector2D GetLookInput() const { return LookInput; }
+
+	UFUNCTION(BlueprintPure, Category = "Astronaut|Visor")
+	float GetStressLevel() const { return StressLevel; }
+
+	UFUNCTION(BlueprintPure, Category = "Astronaut|Camera")
+	UCameraComponent* GetViewCamera() const { return Camera; }
+
+	UFUNCTION(BlueprintPure, Category = "Astronaut|Camera")
+	float GetDefaultFOV() const { return DefaultFOV; }
 
 	/** -1 (sol) .. +1 (sağ). */
 	UFUNCTION(BlueprintPure, Category = "Astronaut|Flight")
@@ -441,6 +456,7 @@ private:
 
 	// Kafa durumu (koltuğa göreli, derece)
 	FVector2D LookInput = FVector2D::ZeroVector;
+	bool bOutsideLook = false;
 	FVector2D SmoothedLook = FVector2D::ZeroVector;
 	float HeadYaw = 0.f;
 	float HeadPitch = 0.f;
@@ -475,6 +491,7 @@ private:
 
 	// Uçuş girdileri
 	FVector2D AttitudeInput = FVector2D::ZeroVector;
+	FVector2D TestAttitude = FVector2D::ZeroVector;
 	float YawInput = 0.f;
 	float ThrottleIncreaseRaw = 0.f;
 	float ThrottleDecreaseRaw = 0.f;

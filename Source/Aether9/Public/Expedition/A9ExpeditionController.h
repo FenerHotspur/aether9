@@ -1,0 +1,220 @@
+// A9ExpeditionController.h
+// Tam sefer: fırlatma hazırlığı, geri sayım, kalkış, Dünya yörüngesi, Ay'a gidiş, Ay yörüngesine giriş; inişten sonra yüzey görevi,
+// Ay'dan kalkış, kenetlenme, eve dönüş yanması ve yolculuk. Var olan iniş (hikâye döngüsü) ve Dünya'ya dönüş olduğu gibi kullanılır;
+// bu aktör onların önünü ve arasını doldurur. Geçişler FA9TrajectorySimulation'ın gerçek değerlerine bağlıdır; ışınlama yoktur,
+// yalnız zaman hızlandırılır (ekranda yazar).
+//
+// Kabin her aşamada aynı iniş aracı kabinidir (belgelenmiş sınır).
+// Konsol: a9.Sefer basla | <aşama no> | devam | durum | gec | kokpit | sinema | ariza bus|sapma
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Expedition/A9ExpeditionSave.h"
+#include "Expedition/A9TrajectorySimulation.h"
+#include "GameFramework/Actor.h"
+#include "A9ExpeditionController.generated.h"
+
+DECLARE_LOG_CATEGORY_EXTERN(LogA9Expedition, Log, All);
+
+class AA9SurfaceAstronaut;
+class AAstronautPawn;
+class ABaseCockpitSwitch;
+class ASpacecraftActor;
+class UAudioComponent;
+class UCameraComponent;
+class UInstancedStaticMeshComponent;
+class UMaterialInstanceDynamic;
+class UMaterialParameterCollection;
+class UStaticMeshComponent;
+
+UCLASS()
+class AETHER9_API AA9ExpeditionController : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AA9ExpeditionController();
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+	virtual void Tick(float DeltaSeconds) override;
+
+	/** Aşamayı programdaki kayıttan başlatır. */
+	static AA9ExpeditionController* Launch(UWorld* World, EA9ExPhase Phase);
+	static AA9ExpeditionController* Find(const UWorld* World);
+	/** Sefer ya da Dünya'ya dönüş kendi kamerasını / göğünü kullanıyor mu? */
+	static bool IsExternalMission(const UWorld* World);
+	/** Harita gizli mi (uzay sahnesi)? Yüzey görevinde harita açıktır. */
+	static bool IsSpaceStage(const UWorld* World);
+
+	EA9ExPhase GetPhase() const { return Phase; }
+	bool IsCinematicView() const { return bCinematic; }
+	void SetCinematicView(bool bEnable);
+	void SetMenuOpen(bool bOpen);
+	void Proceed();
+	void InjectFault(const FString& Name);
+	/** Test: aşamayı hızla bitirir (gerçek benzetimi hızlandırır, atlamaz). */
+	void SetHurry(bool bOn) { bHurry = bOn; }
+	FString DebugText() const;
+	const FA9TrajectorySimulation& GetSim() const { return Sim; }
+
+private:
+	struct FDebris { TWeakObjectPtr<UStaticMeshComponent> Mesh; FVector Vel = FVector::ZeroVector; FRotator Spin = FRotator::ZeroRotator; float Age = 0.f; };
+	struct FPuff { FVector P = FVector::ZeroVector, V = FVector::ZeroVector; float Age = 1000.f, Life = 1.f, R0 = 1.f, R1 = 1.f, Alpha = 1.f, Heat = 0.f, Seed = 0.f; bool bSite = true; };
+	struct FLines { FString L1, L2, L3, Arrow; FColor Color = FColor(110, 255, 140); };
+
+	void SetPhase(EA9ExPhase New);
+	void Checkpoint(EA9ExPhase At);
+	void Fail(const TCHAR* Reason, const TCHAR* Advice);
+	void HandOffToLanding();
+	void HandOffToEarthReturn();
+
+	void TickPreflight(float Dt, FLines& Out);
+	void TickCountdown(float Dt, FLines& Out);
+	void TickAscent(float Dt, FLines& Out);
+	void TickEarthOrbit(float Dt, FLines& Out);
+	void TickBurn(float Dt, FLines& Out);
+	void TickCoast(float Dt, FLines& Out);
+	void TickInsertion(float Dt, FLines& Out);
+	void TickLunarOrbit(float Dt, FLines& Out);
+	void TickSurface(float Dt, FLines& Out);
+	void TickLunarAscent(float Dt, FLines& Out);
+	void TickDocking(float Dt, FLines& Out);
+	void TickHomeBurn(float Dt, FLines& Out);
+	void TickFailed(float Dt, FLines& Out);
+	/** Kariyer: tek bölümlük uçuş bitti. */
+	void FinishSegment();
+	void TickSegmentDone(FLines& Out);
+	bool TickAntenna(float Dt, FLines& Out);
+
+	void BuildStage();
+	void BuildSite();
+	void BuildRocket();
+	void BuildCruise(bool bLander);
+	void EnterSpace();
+	void HideWorld(bool bHide);
+	void HoldCraft();
+	void DropPart(UStaticMeshComponent* C, const FVector& Vel, const FRotator& Spin);
+	void TickScene(float Dt);
+	void TickSky(float Dt);
+	void TickSmoke(float Dt);
+	void TickCamera(float Dt);
+	void TickSound(float Dt);
+	void Puff(const FVector& P, const FVector& V, float Life, float R0, float R1, float Alpha, float Heat, bool bSite);
+	/** Yerel çerçeve (dünya eksenleri) -> eylemsiz: X ilerleme, Z referans cisimden yukarı. */
+	FQuat LocalFrame(bool& bMoon) const;
+	bool NeedSwitch(const TCHAR* Id, const TCHAR* Title, FLines& Out, float& Timer, int32 OnPosition = 1);
+	FString PointAt(const ABaseCockpitSwitch* Sw) const;
+	/** Yanma yönü hatası: elle uçuşta çubukla sıfırlanır; derece. */
+	void TickAttitude(float Dt, bool bActive);
+	double AttitudeError() const { return FMath::Sqrt(AttError.X * AttError.X + AttError.Y * AttError.Y); }
+	FString AttitudeArrow() const;
+	void ConsumeResources(double SimSeconds);
+	void Advance(double SimSeconds);
+	bool Auto() const;            // Guided ya da test pilotu
+	bool TestPilot() const;
+	bool ProceedPressed();
+	FVector2D Stick() const;
+	void Say(const TCHAR* Line, bool bUrgent = false) const;
+	void Fade(float From, float To, float Seconds) const;
+	void AutoShot(float Seconds);
+	void PlayOne(const TCHAR* Path, float Volume = 1.f, float Pitch = 1.f) const;
+	UStaticMeshComponent* AddMesh(const FString& Path, USceneComponent* Parent, const FTransform& T = FTransform::Identity, bool bShadow = true);
+	UAudioComponent* AddLoop(const TCHAR* Path);
+	void SetParam(FName Name, float V) const;
+	void SetParam(FName Name, const FLinearColor& V) const;
+	FA9ExpeditionRecord& Rec() const;
+
+	UFUNCTION() void HandleCinematicRequest() { bShotAuto = false; SetCinematicView(true); }
+	UFUNCTION() void HandleCockpitRequest() { bShotAuto = false; SetCinematicView(false); }
+
+	UPROPERTY() TObjectPtr<USceneComponent> Root;
+	UPROPERTY() TObjectPtr<USceneComponent> Site;
+	UPROPERTY() TObjectPtr<USceneComponent> Stack;
+	UPROPERTY() TObjectPtr<USceneComponent> TargetShip;
+	UPROPERTY() TObjectPtr<UCameraComponent> Camera;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Dome;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Moon;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> MoonMID;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> RocketParts;   // 0-2 kademeler, 3 adaptör, 4 gemi, 5 kaçış kulesi
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> CruiseParts;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> LanderParts;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> LeftBehind;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Arm;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Flame;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Plume;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> FlameMID;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> PlumeMID;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> SmokeMID;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Smoke;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> RocketLoop;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> CabinRocketLoop;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> EngineLoop;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> ShoreLoop;
+	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> Params;
+	UPROPERTY(Transient) TObjectPtr<AA9SurfaceAstronaut> Astronaut;
+
+	TWeakObjectPtr<ASpacecraftActor> Craft;
+	TWeakObjectPtr<AAstronautPawn> Pilot;
+	FTransform CraftHome;
+	FVector Stage = FVector::ZeroVector;
+	TArray<TWeakObjectPtr<AActor>> HiddenActors;
+	TArray<TWeakObjectPtr<AActor>> HiddenHull;
+	TArray<FDebris> Debris;
+	TArray<FPuff> Puffs;
+
+	FA9TrajectorySimulation Sim;
+	FA9AscentSimulation Lunar;
+	FA9DockingSimulation Dock;
+	FA9Prediction Predict;
+	float PredictTime = 0.f;
+
+	EA9ExPhase Phase = EA9ExPhase::Preflight;
+	EA9ExPhase FailedPhase = EA9ExPhase::Preflight;
+	FString FailReason, FailAdvice;
+	float PhaseTime = 0.f;
+	float Clock = 0.f;
+	double Warp = 1.0;
+	bool bSpace = false;
+	bool bOnPad = false;
+	bool bCinematic = false;
+	bool bCinematicBeforeMenu = false;
+	bool bShotAuto = false;
+	float ShotUntil = -1.f;
+	bool bProceed = false;
+	bool bHurry = false;
+	bool bFilmHold = false;
+
+	int32 Step = 0;
+	float StepTime = 0.f;
+	float SwitchTimer = 0.f;
+	float ArmAngle = 0.f;
+	double IgnitionIn = 0.0;        // benzetim saniyesi
+	bool bBurning = false;
+	bool bIgnitionSaid = false;
+	double BurnDv = 0.0, BurnTarget = 0.0;
+	FVector2D AttError = FVector2D::ZeroVector;
+	double ManualPitch = 0.0;
+	double RangeM = 0.0;
+	double SecoTime = -1.0;
+	float StageCoast = -1.f;
+	bool bBusFault = false, bBusDone = false, bCorrecting = false, bCorrected = false, bVented = false;
+	float BusTime = 0.f;
+	/** Telsiz kesintisi: anten Dünya'dan sapar; oyuncu çubukla geri çevirir. */
+	bool bCommFault = false, bCommDone = false;
+	float CommTime = 0.f, CommHold = 0.f;
+	double Lead = 190.0;
+	FVector SunL = FVector(0.8, 0.56, 0.2);
+	FQuat WindowBasis = FQuat::Identity;
+	bool bWindowValid = false;
+	bool bLastMoonFrame = false;
+	FQuat LastFrame = FQuat::Identity;
+	int32 Shot = -1;
+	float ShotTime = 0.f;
+	float ThrustShake = 0.f;
+	double SaidFastAt = -100.0;
+	bool bSaidRange = false;
+	int32 NextPuff = 0;
+	float PuffClock = 0.f;
+	FVector HullBase = FVector::ZeroVector;
+};

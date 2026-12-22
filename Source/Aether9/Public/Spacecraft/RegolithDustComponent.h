@@ -106,8 +106,24 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UMaterialInstanceDynamic> SheetMID;
 
+	/** Immersion görünümü: ikinci (yüksek) ışınsal katman. */
+	UPROPERTY(Transient)
+	TObjectPtr<UStaticMeshComponent> SheetHigh;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UMaterialInstanceDynamic> SheetHighMID;
+
+	bool bFine = false;
+
 	TArray<FGrain> Grains;
 	TArray<FTransform> Scratch;
+	/** Bacak teması: ayakların altından alçak, yavaş, kısa bir regolit saçılması (vakumda balistik düşer). */
+	UFUNCTION()
+	void HandleTouchdown(float VerticalSpeed, float HorizontalSpeed);
+	void Emit(const FVector& Origin, float GroundZ, const FVector& Dir, float RadialMs, float UpMs, float Width);
+
+	float ContactScale = 0.f;
+	bool bContactPending = false;
 	float SpawnAccumulator = 0.f;
 	float Intensity = 0.f;
 	int32 NextSlot = 0;

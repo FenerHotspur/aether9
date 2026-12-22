@@ -204,7 +204,7 @@ protected:
 
 	/** Eksen yönü ters hissedilirse ilgili bileşeni -1 yapın (X roll, Y pitch, Z yaw). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Flight|RCS")
-	FVector RotationInputSign = FVector(1.0, 1.0, 1.0);
+	FVector RotationInputSign = FVector(-1.0, 1.0, 1.0);   // UE: +X ekseninde artı dönüş sola yatırır; çubuk sağ = sağa yatış
 
 	// ---- Gelişmiş dinamik (atalet, ağırlık merkezi, gimbal, çalkantı) ----
 	/** Kapalıysa eski ivme tabanlı basit model. */
@@ -257,6 +257,15 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Flight|RCS", meta = (ClampMin = "0.0"))
 	float RCSTranslationAccel = 25.f;
 
+public:
+	/** Aracın tutulma biçimi. Sinematik / yörünge sahneleri aracı böyle sabitler; her kare hız sıfırlamak yerçekimi yüzünden kayma ve sıçrama yapıyordu. */
+	enum class EHold : uint8 { None, Position, Full };
+	void SetHold(EHold InHold) { HoldMode.store(static_cast<uint8>(InHold), std::memory_order_relaxed); }
+
+	/** İniş takımı yüzeyde: RCS yönelim tutmayı bırakır, takım sönümler, araç durulunca park eder. Gaz verilince çözülür. */
+	void SetSurfaceContact(bool bContact) { bSurfaceContact.store(bContact, std::memory_order_relaxed); if (!bContact) { bParked.store(false, std::memory_order_relaxed); } }
+	bool IsParked() const { return bParked.load(std::memory_order_relaxed); }
+
 private:
 	/** Tek bir fizik adımı için kuvvet ve tork üretir (dünya uzayı). */
 	void StepFlight(float DeltaTime, const FQuat& Rotation, const FVector& AngularVelocityWorld,
@@ -292,8 +301,12 @@ private:
 	FVector PrevAngularAccel = FVector::ZeroVector;
 	FQuat HoldAttitude = FQuat::Identity;
 	bool bHoldValid = false;
+	float QuietTime = 0.f;
 
 	// Fizik adımı yazar, oyun iş parçacığı okur.
 	std::atomic<float> ActualThrottle{ 0.f };
 	std::atomic<float> RCSActivity{ 0.f };
+	std::atomic<uint8> HoldMode{ 0 };
+	std::atomic<bool> bSurfaceContact{ false };
+	std::atomic<bool> bParked{ false };
 };

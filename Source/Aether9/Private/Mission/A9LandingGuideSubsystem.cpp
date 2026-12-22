@@ -17,6 +17,7 @@
 #include "EngineUtils.h"
 #include "Framework/Application/SlateApplication.h"
 #include "GameFramework/PlayerController.h"
+#include "Expedition/A9ExpeditionController.h"
 #include "HAL/IConsoleManager.h"
 #include "HAL/PlatformMisc.h"
 #include "InputCoreTypes.h"
@@ -27,24 +28,27 @@
 #include "Misc/App.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
+#include "Mission/A9MissionProgram.h"
 #include "Mission/A9StoryLoopSubsystem.h"
 #include "Player/AstronautPawn.h"
 #include "Blueprint/UserWidget.h"
 #include "UI/A9CaptionWidget.h"
 #include "Sound/SoundBase.h"
+#include "Navigation/A9NavigationSubsystem.h"
 #include "Spacecraft/CautionWarningComponent.h"
 #include "Spacecraft/GuidanceComputerComponent.h"
 #include "Spacecraft/ShipSystemsComponent.h"
 #include "Spacecraft/SpacecraftActor.h"
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
+#include "Spacecraft/SpacecraftWarnings.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Guide, Log, All);
 
 namespace
 {
 	TAutoConsoleVariable<int32> CVarGuide(TEXT("a9.Rehber"), 1,
-		TEXT("İniş rehberi: 0 = kapalı, 1 = mesaj ünitesi + telsiz + kontrol vurgusu."));
+		TEXT("Görev rehberi: 0 = kapalı, 1 = Minimal (mesaj ünitesi + telsiz + kontrol vurgusu), 2 = Full (+ yön okları)."));
 	TAutoConsoleVariable<FString> CVarUnit(TEXT("a9.RehberEkran"), TEXT("46 -27 0 23"),
 		TEXT("Mesaj ünitesi (pilot gözüne göre): mesafe_cm pitch yaw genislik_cm"));
 
@@ -106,6 +110,12 @@ ASpacecraftActor* UA9LandingGuideSubsystem::ResolveCraft()
 
 void UA9LandingGuideSubsystem::HandleProceed()
 {
+	if (AA9ExpeditionController* Expedition = AA9ExpeditionController::Find(GetWorld())) { Expedition->Proceed(); return; }
+	if (UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>(); Program && Program->IsPowerUpActive())
+	{
+		if (Program->ConfirmPowerUp()) { Say(TEXT("OrbitGo")); }
+		return;
+	}
 	if (Step == EA9GuideStep::Result)
 	{
 		if (UA9StoryLoopSubsystem* Story = GetWorld()->GetSubsystem<UA9StoryLoopSubsystem>())
@@ -207,9 +217,9 @@ void UA9LandingGuideSubsystem::EnsureUnit(const AAstronautPawn* Pilot)
 		}
 	}
 
-	const float Size[3] = { Width * 0.040f, Width * 0.062f, Width * 0.046f };
-	const float Z[3] = { Height * 0.30f, Height * 0.01f, -Height * 0.31f };
-	for (int32 i = 0; i < 3; ++i)
+	const float Size[4] = { Width * 0.040f, Width * 0.062f, Width * 0.046f, Width * 0.13f };
+	const float Z[4] = { Height * 0.30f, Height * 0.01f, -Height * 0.31f, Height * 0.5f + Width * 0.085f };
+	for (int32 i = 0; i < 4; ++i)
 	{
 		UTextRenderComponent* T = NewObject<UTextRenderComponent>(A);
 		T->SetMobility(EComponentMobility::Movable);
@@ -247,13 +257,14 @@ void UA9LandingGuideSubsystem::ShowUnit(bool bShow)
 
 void UA9LandingGuideSubsystem::SetScreen(const FScreen& S)
 {
-	const FString* New[3] = { &S.Line1, &S.Line2, &S.Line3 };
+	const FString Arrow = CVarGuide.GetValueOnGameThread() >= 2 ? S.Arrow : FString();
+	const FString* New[4] = { &S.Line1, &S.Line2, &S.Line3, &Arrow };
 	if (ShownText[1] != S.Line2 || ShownText[0] != S.Line1)
 	{
 		UE_LOG(LogA9Guide, Verbose, TEXT("[A9] Ekran: %s | %s | %s"), *S.Line1, *S.Line2, *S.Line3);
 		if (CVarPilot.GetValueOnGameThread() != 0) { UE_LOG(LogA9Guide, Display, TEXT("[A9] Ekran: %s | %s | %s"), *S.Line1, *S.Line2, *S.Line3); }
 	}
-	for (int32 i = 0; i < 3 && i < Lines.Num(); ++i)
+	for (int32 i = 0; i < 4 && i < Lines.Num(); ++i)
 	{
 		UTextRenderComponent* T = Lines[i].Get();
 		if (!T) { continue; }
@@ -265,7 +276,7 @@ void UA9LandingGuideSubsystem::SetScreen(const FScreen& S)
 		if (ShownColor != S.Color)
 		{
 			const FColor Dim(static_cast<uint8>(S.Color.R * 6 / 10), static_cast<uint8>(S.Color.G * 6 / 10), static_cast<uint8>(S.Color.B * 6 / 10));
-			T->SetTextRenderColor(i == 1 ? S.Color : Dim);
+			T->SetTextRenderColor(i == 1 || i == 3 ? S.Color : Dim);
 		}
 	}
 	ShownColor = S.Color;
@@ -280,9 +291,9 @@ void UA9LandingGuideSubsystem::CollectMeshes(EA9GuideTarget Which, TArray<UMeshC
 	ASpacecraftActor* C = Craft.Get();
 	if (!C) { return; }
 
-	if (Which == EA9GuideTarget::DskyReset || Which == EA9GuideTarget::DskyProceed)
+	if (Which == EA9GuideTarget::DskyReset || Which == EA9GuideTarget::DskyProceed || Which == EA9GuideTarget::Switch)
 	{
-		if (const ABaseCockpitSwitch* Sw = C->FindSwitchById(Which == EA9GuideTarget::DskyReset ? TEXT("DSKY_RSET") : TEXT("DSKY_PRO")))
+		if (const ABaseCockpitSwitch* Sw = UA9MissionProgram::FindSwitch(C, Which == EA9GuideTarget::Switch ? TargetSwitch : Which == EA9GuideTarget::DskyReset ? TEXT("DSKY_RSET") : TEXT("DSKY_PRO")))
 		{
 			TInlineComponentArray<UStaticMeshComponent*> Parts;
 			Sw->GetComponents(Parts);
@@ -358,6 +369,30 @@ void UA9LandingGuideSubsystem::Say(FName Line, float Cooldown, bool bUrgent)
 		return;   // telsiz dolu: gecikmiş çağrı yanıltır
 	}
 	Queue.Add(Line);
+}
+
+void UA9LandingGuideSubsystem::SetExternal(const FString& Line1, const FString& Line2, const FString& Line3, const FColor& Color, const FString& Arrow)
+{
+	bExternal = true;
+	ExternalScreen.Line1 = Line1;
+	ExternalScreen.Line2 = Line2;
+	ExternalScreen.Line3 = Line3;
+	ExternalScreen.Color = Color;
+	ExternalScreen.Arrow = Arrow;
+	if (CVarGuide.GetValueOnGameThread() == 0) { ExternalScreen.Line3.Reset(); }   // rehber kapalı: yalnız aygıt değerleri
+}
+
+void UA9LandingGuideSubsystem::ClearExternal()
+{
+	bExternal = false;
+	StopRadio();
+	SaidAt.Reset();
+	ShowUnit(false);
+}
+
+void UA9LandingGuideSubsystem::ExternalSay(FName Line, bool bUrgent)
+{
+	Say(Line, -1.f, bUrgent);
 }
 
 void UA9LandingGuideSubsystem::StopRadio()
@@ -439,6 +474,19 @@ void UA9LandingGuideSubsystem::Tick(float DeltaTime)
 	}
 	TickKeyboard(Pilot);
 
+	if (bExternal)
+	{
+		SetTarget(EA9GuideTarget::None);
+		if (!Pilot->IsMenuLookActive())
+		{
+			EnsureUnit(Pilot);
+			ShowUnit(true);
+			SetScreen(ExternalScreen);
+		}
+		TickRadio();
+		return;
+	}
+
 	const EA9StoryPhase Phase = Story->GetPhase();
 	const bool bActive = CVarGuide.GetValueOnGameThread() != 0 && Phase != EA9StoryPhase::Off && !Pilot->IsMenuLookActive();
 	if (static_cast<uint8>(Phase) != LastPhase)
@@ -454,6 +502,17 @@ void UA9LandingGuideSubsystem::Tick(float DeltaTime)
 	}
 
 	EnsureUnit(Pilot);
+	const UA9MissionProgram* Program = World->GetSubsystem<UA9MissionProgram>();
+	if (Program && Program->IsPowerUpActive() && Phase == EA9StoryPhase::Orbit)
+	{
+		// Karanlık kabin: ünite kendi pilinden kısık beslenir; açılış listesini gösterir.
+		FScreen P;
+		BuildPowerUp(Pilot, P);
+		ShowUnit(true);
+		SetScreen(P);
+		TickRadio();
+		return;
+	}
 	const bool bPowered = C->GetSystemsComponent()->IsBusAPowered();
 	ShowUnit(bPowered);
 	if (!bPowered)
@@ -470,6 +529,48 @@ void UA9LandingGuideSubsystem::Tick(float DeltaTime)
 	SetScreen(S);
 	TickRadio();
 	if (CVarPilot.GetValueOnGameThread() != 0) { TickTestPilot(Dt); }
+}
+
+void UA9LandingGuideSubsystem::BuildPowerUp(AAstronautPawn* Pilot, FScreen& Out)
+{
+	const UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
+	const TArray<UA9MissionProgram::FPowerStep>& Steps = UA9MissionProgram::PowerSteps();
+	const int32 I = FMath::Clamp(Program->GetPowerStep(), 0, Steps.Num() - 1);
+	Out.Line1 = FString::Printf(TEXT("COLD COCKPIT   %d / %d   %s"), I + 1, Steps.Num(), Steps[I].Where);
+	Out.Line2 = Steps[I].Title;
+	const bool bLast = I == Steps.Num() - 1;
+	const bool bPanel = Pilot->GetControlMode() == EAstronautControlMode::Panel;
+	Out.Line3 = bLast ? (bLastInputPad ? TEXT("D-PAD RIGHT: PRO") : TEXT("ENTER: PRO"))
+		: (bPanel ? (bLastInputPad ? TEXT("STICK: CHOOSE   A: USE") : TEXT("LOOK AT IT AND CLICK")) : (bLastInputPad ? TEXT("PRESS Y FOR PANEL MODE") : TEXT("PRESS TAB FOR PANEL MODE")));
+	Out.Color = ColAmber;
+	// Yön: şalter bakış alanının neresinde?
+	if (const ABaseCockpitSwitch* Sw = UA9MissionProgram::FindSwitch(Craft.Get(), Steps[I].SwitchId))
+	{
+		FVector O, E;
+		Sw->GetActorBounds(false, O, E);
+		float Y = 0.f, P = 0.f;
+		if (Pilot->GetHeadAnglesTo(O, Y, P))
+		{
+			const FVector2D H = Pilot->GetHeadAngles();
+			const double DY = Y - H.X, DP = P - H.Y;
+			if (FMath::Abs(DY) > 14.0) { Out.Arrow = DY > 0.0 ? TEXT("> > >") : TEXT("< < <"); if (!bPanel && !bLast) { Out.Line3 += DY > 0.0 ? TEXT("   LOOK RIGHT") : TEXT("   LOOK LEFT"); } }
+			else if (FMath::Abs(DP) > 12.0) { Out.Arrow = DP > 0.0 ? TEXT("^") : TEXT("v"); if (!bPanel && !bLast) { Out.Line3 += DP > 0.0 ? TEXT("   LOOK UP") : TEXT("   LOOK DOWN"); } }
+		}
+	}
+	if (TargetSwitch != FName(Steps[I].SwitchId))
+	{
+		SetTarget(EA9GuideTarget::None);
+		TargetSwitch = Steps[I].SwitchId;
+	}
+	SetTarget(EA9GuideTarget::Switch);
+	// Test pilotu şalteri oyuncunun yaptığı gibi basarak çevirir.
+	if (CVarPilot.GetValueOnGameThread() != 0 && StepTime > 1.5f)
+	{
+		StepTime = 0.f;
+		if (bLast) { Craft->GetGuidanceComputer()->PressKey(EDSKYKey::Proceed); }
+		else if (ABaseCockpitSwitch* Sw = UA9MissionProgram::FindSwitch(Craft.Get(), Steps[I].SwitchId)) { Sw->SetPosition(I == 2 ? 6 : 1); }
+	}
+	StepTime += FMath::Min(static_cast<float>(FApp::GetDeltaTime()), 0.1f);
 }
 
 void UA9LandingGuideSubsystem::TickSteps(float Dt, AAstronautPawn* Pilot, FScreen& Out)
@@ -581,6 +682,11 @@ void UA9LandingGuideSubsystem::TickSteps(float Dt, AAstronautPawn* Pilot, FScree
 		}
 		TickEasyFinal(T.TrueAltitude);
 		BuildFlightAdvice(Dt, T, GC->GetTargetSinkRate(), GC->HasThrottleAuthority(), Out);
+		if (!Aether9CVars::IsEasyMode() && T.TrueAltitude < 45.f && GC->HasThrottleAuthority() && GC->GetTargetSinkRate() < -1.6f)
+		{
+			Out.Line2 = bPad ? TEXT("RT: SLOW TO 1.5 M/S") : TEXT("SHIFT: SLOW TO 1.5 M/S");
+			SetTarget(EA9GuideTarget::Throttle);
+		}
 		TickCalls(T, C->GetSystemsComponent()->GetState().FuelSecondsRemaining);
 		break;
 
@@ -615,6 +721,24 @@ void UA9LandingGuideSubsystem::TickTestPilot(float Dt)
 	ASpacecraftActor* C = Craft.Get();
 	UGuidanceComputerComponent* GC = C->GetGuidanceComputer();
 	const float Lever = C->GetThrottleLever();
+	if (APlayerController* StickPC = GetWorld()->GetFirstPlayerController())
+	{
+		if (AAstronautPawn* P = Cast<AAstronautPawn>(StickPC->GetPawn()))
+		{
+			// İşaretli inişte rehberin yön önerisini çubukla uygular.
+			FVector2D Stick = FVector2D::ZeroVector;
+			const UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
+			const bool bSteer = Program && Program->HasPad() && (Step == EA9GuideStep::Braking || Step == EA9GuideStep::Approach || Step == EA9GuideStep::Final);
+			if (bSteer && Advice >= Adv_Right) { Stick = Advice == Adv_Right ? FVector2D(0.6, 0) : (Advice == Adv_Left ? FVector2D(-0.6, 0) : (Advice == Adv_Fwd ? FVector2D(0, 0.6) : FVector2D(0, -0.6))); }
+			if (CVarPilot.GetValueOnGameThread() == 3)
+			{
+				// Flight director'ı uçar: halkayı haça getirir (güdümün doğruluk testi).
+				const UA9NavigationSubsystem* Nav = GetWorld()->GetSubsystem<UA9NavigationSubsystem>();
+				Stick = Nav && Nav->GetState().bDirector ? (Nav->GetState().Director / 9.0).GetClampedToMaxSize(1.0) : FVector2D::ZeroVector;
+			}
+			P->SetTestAttitude(Stick);
+		}
+	}
 
 	// Kanıt: her adımdan (3 sn sonra) bir ekran görüntüsü.
 	if (StepTime > 3.f && StepTime - Dt <= 3.f)
@@ -640,6 +764,13 @@ void UA9LandingGuideSubsystem::TickTestPilot(float Dt)
 		FPlatformMisc::RequestExit(false);
 	}
 
+	if (Step != EA9GuideStep::Alarm && Step != EA9GuideStep::Result && C->GetCautionWarningComponent()->IsMasterAlarmActive() && StepTime > 2.f)
+	{
+		UE_LOG(LogA9Guide, Display, TEXT("[A9] Test pilotu MASTER ALARM susturdu: yakıt %d, RCS %d, kalan %.0f sn"), C->GetCautionWarningComponent()->IsWarningActive(Aether9Warnings::LowFuel) ? 1 : 0,
+			C->GetCautionWarningComponent()->IsWarningActive(Aether9Warnings::RCSPressLow) ? 1 : 0, C->GetSystemsComponent()->GetState().FuelSecondsRemaining);
+		C->GetCautionWarningComponent()->AcknowledgeMasterAlarm();
+	}
+
 	switch (Step)
 	{
 	case EA9GuideStep::OrbitBurn:
@@ -657,6 +788,9 @@ void UA9LandingGuideSubsystem::TickTestPilot(float Dt)
 		if (Advice == Adv_Up)        { C->SetThrottleLever(Lever + 0.4f * Dt); }
 		else if (Advice == Adv_Down) { C->SetThrottleLever(Lever - 0.4f * Dt); }
 		break;
+	case EA9GuideStep::Final:
+		if (!Aether9CVars::IsEasyMode() && T.TrueAltitude < 40.f && GC->GetTargetSinkRate() < -1.5f) { GC->NudgeTargetSinkRate(0.6f * Dt); }
+		break;
 	case EA9GuideStep::Result:
 		if (StepTime > 12.f) { GC->PressKey(EDSKYKey::Proceed); }
 		break;
@@ -671,6 +805,15 @@ void UA9LandingGuideSubsystem::BuildFlightAdvice(float Dt, const FSpacecraftTele
 	const float Want = FMath::Max(-TargetVS, 0.5f);
 	const float Sink = -VS;
 	const bool bPad = bLastInputPad;
+
+	// Yatay hata: normalde kaymanın kendisi; iniş işaretleri varsa hedefe götüren hıza göre sapma.
+	float PadF = 0.f, PadR = 0.f, PadD = 0.f;
+	const UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
+	const bool bPad2 = Program && Program->GetPadOffset(PadF, PadR, PadD);
+	const float WantF = bPad2 ? FMath::Clamp(PadF / 9.f, -5.f, 5.f) : 0.f;
+	const float WantL = bPad2 ? FMath::Clamp(PadR / 9.f, -5.f, 5.f) : 0.f;
+	const float ErrF = T.ForwardDrift - WantF;
+	const float ErrL = T.LateralDrift - WantL;
 
 	// Öncelik: gaz artır (hız tehlikesi) > yatay kayma (alçakta) > gaz azalt
 	int32 A = Adv_Hold;
@@ -693,10 +836,14 @@ void UA9LandingGuideSubsystem::BuildFlightAdvice(float Dt, const FSpacecraftTele
 	{
 		A = Adv_Up;
 	}
-	else if (T.TrueAltitude < 300.f && T.HorizontalSpeed > (Advice >= Adv_Right ? 0.7f : 1.3f))
+	else if (!bAuto && Sink < Want * 0.35f && Lever > WantLever + 0.03f)
 	{
-		if (FMath::Abs(T.LateralDrift) > FMath::Abs(T.ForwardDrift)) { A = T.LateralDrift > 0.f ? Adv_Left : Adv_Right; }
-		else                                                       { A = T.ForwardDrift > 0.f ? Adv_Back : Adv_Fwd; }
+		A = Adv_Down;   // neredeyse asılı ya da yükseliyor: önce gaz, sonra yatay düzeltme (yakıt boşa gitmesin)
+	}
+	else if (T.TrueAltitude < (bPad2 ? 700.f : 300.f) && FMath::Sqrt(ErrF * ErrF + ErrL * ErrL) > (Advice >= Adv_Right ? 0.7f : 1.3f))
+	{
+		if (FMath::Abs(ErrL) > FMath::Abs(ErrF)) { A = ErrL > 0.f ? Adv_Left : Adv_Right; }
+		else                                     { A = ErrF > 0.f ? Adv_Back : Adv_Fwd; }
 	}
 	else if (!bAuto && Lever > WantLever + LeverBand)
 	{
@@ -735,10 +882,14 @@ void UA9LandingGuideSubsystem::BuildFlightAdvice(float Dt, const FSpacecraftTele
 	{
 		static const TCHAR* PadText[] = { TEXT("DRIFTING LEFT - STICK RIGHT"), TEXT("DRIFTING RIGHT - STICK LEFT"), TEXT("DRIFTING BACK - STICK FORWARD"), TEXT("DRIFTING FORWARD - STICK BACK") };
 		static const TCHAR* KeyText[] = { TEXT("DRIFTING LEFT - HOLD D"), TEXT("DRIFTING RIGHT - HOLD A"), TEXT("DRIFTING BACK - HOLD W"), TEXT("DRIFTING FORWARD - HOLD S") };
-		Out.Line2 = (bPad ? PadText : KeyText)[Advice - Adv_Right];
+		static const TCHAR* GoPad[] = { TEXT("BEACONS RIGHT - STICK RIGHT"), TEXT("BEACONS LEFT - STICK LEFT"), TEXT("BEACONS AHEAD - STICK FORWARD"), TEXT("EASE OFF - STICK BACK") };
+		static const TCHAR* GoKey[] = { TEXT("BEACONS RIGHT - HOLD D"), TEXT("BEACONS LEFT - HOLD A"), TEXT("BEACONS AHEAD - HOLD W"), TEXT("EASE OFF - HOLD S") };
+		static const TCHAR* Arrows[] = { TEXT("> > >"), TEXT("< < <"), TEXT("^"), TEXT("v") };
+		Out.Line2 = (bPad2 ? (bPad ? GoPad : GoKey) : (bPad ? PadText : KeyText))[Advice - Adv_Right];
+		Out.Arrow = Arrows[Advice - Adv_Right];
 		Out.Color = ColAmber;
 		SetTarget(EA9GuideTarget::Stick);
-		if (AdviceTime > 2.f) { Say(TEXT("Drift"), 18.f); }
+		if (AdviceTime > 2.f && !bPad2) { Say(TEXT("Drift"), 18.f); }
 		break;
 	}
 	default:
@@ -746,7 +897,12 @@ void UA9LandingGuideSubsystem::BuildFlightAdvice(float Dt, const FSpacecraftTele
 		SetTarget(EA9GuideTarget::None);
 		break;
 	}
-	const int32 AltM = FMath::RoundToInt(FMath::Max(T.TrueAltitude, 0.f));
+	const UGuidanceComputerComponent* Agc = Craft->GetGuidanceComputer();
+	// Radar kilidi yoksa ünite de bilgisayarın tahminini gösterir: gerçek irtifa sızdırılmaz.
+	const bool bEst = !T.bRadarLock && T.TrueAltitude < 650.f && Agc;
+	const int32 AltM = FMath::RoundToInt(FMath::Max(bEst ? Agc->GetAgcAltitude() : T.TrueAltitude, 0.f));
+	if (bPad2) { Out.Line1 = FString::Printf(TEXT("BEACONS %.0f M   %s %.0f   %s %.0f"), PadD, PadF >= 0.f ? TEXT("AHEAD") : TEXT("BEHIND"), FMath::Abs(PadF), PadR >= 0.f ? TEXT("RIGHT") : TEXT("LEFT"), FMath::Abs(PadR)); }
+	if (bEst) { Out.Line1 = TEXT("RADAR LOST - ALTITUDE ESTIMATED"); }
 	Out.Line3 = T.TrueAltitude < 300.f
 		? FString::Printf(TEXT("ALT %d M   DOWN %.1f   DRIFT %.1f M/S"), AltM, FMath::Max(Sink, 0.f), T.HorizontalSpeed)
 		: FString::Printf(TEXT("ALT %d M   DOWN %.0f M/S   THROTTLE %d %%"), AltM, FMath::Max(Sink, 0.f), FMath::RoundToInt(Lever * 100.f));
@@ -757,6 +913,13 @@ void UA9LandingGuideSubsystem::TickEasyFinal(float AltitudeM)
 	// Kolay mod: P66 hedef alçalma hızı irtifa bantlarında bir kez ayarlanır; pilot tetiklerle yine değiştirebilir.
 	if (!Aether9CVars::IsEasyMode())
 	{
+		// Gerçek modda bilgisayar yüksekte 1 m/s'ye takılıp dakikalarca süzülmesin: devirde bir kez 3 m/s istenir, gerisi pilotun.
+		if (FinalBand < 0)
+		{
+			FinalBand = 2;
+			UGuidanceComputerComponent* Computer = Craft->GetGuidanceComputer();
+			if (AltitudeM > 50.f && Computer->GetTargetSinkRate() > -3.f) { Computer->NudgeTargetSinkRate(-3.f - Computer->GetTargetSinkRate()); }
+		}
 		return;
 	}
 	const int32 Band = AltitudeM > 60.f ? 0 : (AltitudeM > 20.f ? 1 : 2);
@@ -809,7 +972,15 @@ void UA9LandingGuideSubsystem::BuildResult(FScreen& Out)
 	default:                      Out.Line2 = TEXT("MISSION FAILED"); Out.Color = ColRed; break;
 	}
 	Out.Line1 = Why;
-	Out.Line3 = StepTime > 3.f ? Retry : FString();
+	const UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
+	if (Program && V != EA9LandingVerdict::Failed && Program->GetActive())
+	{
+		const FString Grade = Program->GetResultText();
+		if (Program->HasPad() && Grade.IsEmpty()) { Out.Line2 = TEXT("DOWN SAFE - TOO FAR FROM THE BEACONS"); Out.Color = ColAmber; }
+		else if (V == EA9LandingVerdict::Soft && !Grade.IsEmpty()) { Out.Line2 += TEXT(" - ") + Grade; }
+	}
+	const bool bHome = Program && Program->WillContinueHome();
+	Out.Line3 = StepTime <= 3.f ? FString() : (bHome ? FString(bLastInputPad ? TEXT("D-PAD RIGHT (PRO): TAKE THE CREW HOME") : TEXT("ENTER (PRO): TAKE THE CREW HOME")) : Retry);
 }
 
 // ---------------------------------------------------------------------------

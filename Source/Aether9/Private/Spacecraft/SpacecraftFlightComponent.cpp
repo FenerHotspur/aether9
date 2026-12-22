@@ -2,11 +2,18 @@
 
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Core/Aether9CVars.h"
+#include "HAL/IConsoleManager.h"
 
 #include "Components/PrimitiveComponent.h"
 #include "GameFramework/Actor.h"
 #include "PhysicsEngine/BodyInstance.h"
 #include "PhysicsProxy/SingleParticlePhysicsProxy.h"
+
+namespace
+{
+	int32 GStable = 1;
+	FAutoConsoleVariableRef CVarStable(TEXT("a9.Denge"), GStable, TEXT("1 = kararlı temas, tutma ve RCS (varsayılan), 0 = eski davranış (karşılaştırma ölçümü için)."));
+}
 
 USpacecraftFlightComponent::USpacecraftFlightComponent()
 {
@@ -195,6 +202,34 @@ void USpacecraftFlightComponent::AsyncPhysicsTickComponent(float DeltaTime, floa
 	FVector Force, Torque;
 	StepFlight(DeltaTime, Rotation, AngularVelocity, Force, Torque);
 
+	const EHold Held = GStable ? static_cast<EHold>(HoldMode.load(std::memory_order_relaxed)) : EHold::None;
+	if (Held != EHold::None)
+	{
+		RigidHandle->SetV(FVector::ZeroVector);
+		if (Held == EHold::Full) { RigidHandle->SetW(FVector::ZeroVector); } else { RigidHandle->AddTorque(Torque); }
+		return;
+	}
+	if (GStable && bSurfaceContact.load(std::memory_order_relaxed) && SimThrottle <= 0.01f)
+	{
+		// Yerde: ezilen takım enerjiyi yutar (sekme ve yatay kayma söner, araç serbestçe dört ayağına oturur). Araç durulunca park eder; itki gelene kadar kuvvet uygulanmaz.
+		const FVector V = RigidHandle->V();
+		QuietTime = V.Size() < 2.0 && AngularVelocity.Size() < 0.0026 ? QuietTime + DeltaTime : 0.f;
+		if (QuietTime > 0.8f) { bParked.store(true, std::memory_order_relaxed); }
+		if (bParked.load(std::memory_order_relaxed))
+		{
+			RigidHandle->SetV(FVector::ZeroVector);
+			RigidHandle->SetW(FVector::ZeroVector);
+			return;
+		}
+		Force -= FVector(V.X, V.Y, FMath::Max(V.Z, 0.0)) * (1.2 * static_cast<double>(BodyMassKg));
+		Torque -= Rotation.RotateVector(BodyInertia * Rotation.UnrotateVector(AngularVelocity)) * 0.6;
+	}
+	else
+	{
+		QuietTime = 0.f;
+		bParked.store(false, std::memory_order_relaxed);
+	}
+
 	RigidHandle->AddForce(Force);
 	RigidHandle->AddTorque(Torque);
 }
@@ -230,7 +265,10 @@ void USpacecraftFlightComponent::StepFlight(float DeltaTime, const FQuat& Rotati
 
 	// Kapalı RCS grupları ve düşük basınç tepkiyi ağırlaştırır.
 	const double Authority = static_cast<double>(RCSAuthority.load(std::memory_order_relaxed));
-	const bool bRCSUsable = Input.bRCSAvailable && Authority > UE_KINDA_SMALL_NUMBER;
+	// Ayaklar yerde ve motor kapalıyken RCS eğimli zeminle savaşmaz (sürekli titremenin nedeniydi).
+	const bool bGrounded = GStable && bSurfaceContact.load(std::memory_order_relaxed) && SimThrottle <= 0.01f;
+	const bool bRCSUsable = Input.bRCSAvailable && Authority > UE_KINDA_SMALL_NUMBER && !bGrounded;
+	if (bGrounded) { bHoldValid = false; }
 
 	float TranslationUse = 0.f;
 	if (bRCSUsable && !Input.Translation.IsNearlyZero())
@@ -257,10 +295,14 @@ void USpacecraftFlightComponent::StepFlight(float DeltaTime, const FQuat& Rotati
 
 		// Yönelim tutma: çubuk serbest ve dönüş durmuşsa yönelimi kaydet; sapınca geri döndür.
 		const bool bStickActive = !Input.Rotation.IsNearlyZero(0.02);
-		if (bKolay && !bStickActive)
+		if (bKolay)
 		{
-			// Kolay mod: cubuk serbestse araci dik tut (pitch/roll 0), yonu (yaw) koru.
-			HoldAttitude = FRotator(0.0, Rotation.Rotator().Yaw, 0.0).Quaternion();
+			// Guided: çubuk eğim açısı ister (tam basışta 20 derece), bırakınca araç doğrulur. Basılı tutmak aracı deviremez.
+			const FVector Tilt = FVector(Input.Rotation.X, Input.Rotation.Y, 0.0) * RotationInputSign * FMath::DegreesToRadians(20.0);
+			const FVector Up = Rotation.GetUpVector();
+			const FVector FwdFlat = FVector::VectorPlaneProject(Rotation.GetForwardVector(), FVector::UpVector).GetSafeNormal(UE_SMALL_NUMBER, FVector::ForwardVector);
+			const FQuat YawOnly = Up.Z > 0.1 ? FRotationMatrix::MakeFromZX(FVector::UpVector, FwdFlat).ToQuat() : FRotator(0.0, Rotation.Rotator().Yaw, 0.0).Quaternion();
+			HoldAttitude = YawOnly * FQuat::MakeFromRotationVector(Tilt);
 			bHoldValid = true;
 		}
 		else if (!bAttitudeHold || bStickActive)
@@ -289,9 +331,10 @@ void USpacecraftFlightComponent::StepFlight(float DeltaTime, const FQuat& Rotati
 			{
 				const double E = ErrorVec[Axis3];
 				TargetRateLocal[Axis3] = FMath::Abs(E) > DeadbandRad
-					? FMath::Clamp(E * static_cast<double>(AttitudeHoldGain), -MaxHoldRate, MaxHoldRate)
+					? FMath::Clamp((GStable ? E - FMath::Sign(E) * DeadbandRad : E) * static_cast<double>(AttitudeHoldGain), -MaxHoldRate, MaxHoldRate)
 					: 0.0;
 			}
+			if (bKolay && FMath::Abs(Input.Rotation.Z) > 0.02) { TargetRateLocal.Z = Input.Rotation.Z * RotationInputSign.Z * MaxRate; }   // sapma hız komutu olarak kalır
 		}
 		const FVector RateError = TargetRateLocal - CurrentRateLocal;
 
@@ -300,7 +343,7 @@ void USpacecraftFlightComponent::StepFlight(float DeltaTime, const FQuat& Rotati
 			const double Error = RateError[Axis];
 			if (FMath::Abs(Error) > Deadband)
 			{
-				AngularAccelLocal[Axis] = FMath::Clamp(Error * static_cast<double>(RateGain), -MaxAccel, MaxAccel);
+				AngularAccelLocal[Axis] = FMath::Clamp((GStable ? Error - FMath::Sign(Error) * Deadband : Error) * static_cast<double>(RateGain), -MaxAccel, MaxAccel);
 			}
 		}
 

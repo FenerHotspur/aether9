@@ -5,8 +5,14 @@
 #include "AudioDevice.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
+#include "Core/Aether9CVars.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Cinematics/A9FilmSubsystem.h"
+#include "Cinematics/A9PrologueDirector.h"
+#include "EarthReturn/A9EarthReturnController.h"
+#include "Expedition/A9ExpeditionController.h"
+#include "Environment/A9EarthSubsystem.h"
 #include "Engine/Console.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
@@ -24,7 +30,9 @@
 #include "Misc/App.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
+#include "Mission/A9MissionProgram.h"
 #include "Mission/A9StoryLoopSubsystem.h"
+#include "Player/A9HelmetSubsystem.h"
 #include "Player/AstronautPawn.h"
 #include "Scalability.h"
 #include "Sound/SoundBase.h"
@@ -160,6 +168,8 @@ void UA9MenuSubsystem::ShowMenu(bool bPauseGame)
 		for (TActorIterator<ASpacecraftActor> It(World); It; ++It) { Craft = *It; break; }
 	}
 
+	if (AA9EarthReturnController* Return = AA9EarthReturnController::Find(World)) { Return->SetMenuOpen(true); }
+	if (AA9ExpeditionController* Expedition = AA9ExpeditionController::Find(World)) { Expedition->SetMenuOpen(true); }
 	if (bPauseGame)
 	{
 		UGameplayStatics::SetGamePaused(World, true);
@@ -225,6 +235,7 @@ void UA9MenuSubsystem::HideMenu()
 	UWorld* World = GetWorld();
 	APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
 	SetWorldRendering(true);
+	if (UA9FilmSubsystem* Films = World ? World->GetSubsystem<UA9FilmSubsystem>() : nullptr) { Films->HideInset(); }
 	if (Hum)
 	{
 		Hum->FadeOut(0.4f, 0.f);
@@ -246,6 +257,8 @@ void UA9MenuSubsystem::HideMenu()
 		}
 	}
 	DestroyProps();
+	if (AA9EarthReturnController* Return = AA9EarthReturnController::Find(World)) { Return->SetMenuOpen(false); }
+	if (AA9ExpeditionController* Expedition = AA9ExpeditionController::Find(World)) { Expedition->SetMenuOpen(false); }
 	if (bPausedMenu && World)
 	{
 		UGameplayStatics::SetGamePaused(World, false);
@@ -270,11 +283,61 @@ void UA9MenuSubsystem::ActionContinue()
 		return;
 	}
 	// İlk açılış + kayıt: yörünge daha önce uçuldu, motorlu alçalmadan devam edilir.
+	if (UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>()) { Program->Select(UA9MissionProgram::Find(TEXT("Approach"))); }
 	StartSession(false);
+}
+
+void UA9MenuSubsystem::ActionContinueExpedition()
+{
+	FA9ExpeditionRecord R;
+	UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
+	if (!Program || !A9ExpeditionSave::Read(R)) { return; }
+	++ActionCounts[1];
+	Program->Select(UA9MissionProgram::Find(TEXT("Expedition")));
+	Program->Expedition() = R;
+	StartExpeditionAt(R.Phase);
+}
+
+void UA9MenuSubsystem::StartExpeditionAt(EA9ExPhase Phase)
+{
+	UWorld* World = GetWorld();
+	UA9MissionProgram* Program = World->GetSubsystem<UA9MissionProgram>();
+	UA9StoryLoopSubsystem* Story = World->GetSubsystem<UA9StoryLoopSubsystem>();
+	if (!Program || !Story) { return; }
+	if (!Program->IsExpedition() && !Program->IsSegment()) { Program->Select(UA9MissionProgram::Find(TEXT("Expedition"))); }
+	UE_LOG(LogA9Menu, Display, TEXT("[A9] Sefer aşaması başlıyor: %s"), FA9ExpeditionRecord::PhaseTitle(Phase));
+	if (Phase == EA9ExPhase::Landing) { StartSession(true); return; }
+	if (AA9EarthReturnController* Return = AA9EarthReturnController::Find(World)) { Return->Destroy(); }
+	if (AA9ExpeditionController* Old = AA9ExpeditionController::Find(World)) { Old->Destroy(); }
+	HideMenu();
+	if (Phase == EA9ExPhase::EarthReturn) { bSessionActive = AA9EarthReturnController::Launch(World) != nullptr; return; }
+	if (Phase == EA9ExPhase::Surface || Phase == EA9ExPhase::LunarAscent)
+	{
+		const FA9ExpeditionRecord& R = Program->Expedition();
+		FTransform Where(R.LandingRotation, R.LandingLocation);
+		if (!R.bLanded)
+		{
+			// Kayıtsız (test) başlangıç: evin altındaki zemin.
+			for (TActorIterator<ASpacecraftActor> It(World); It; ++It)
+			{
+				FCollisionQueryParams Q(SCENE_QUERY_STAT(A9ExGround), true, *It);
+				TArray<AActor*> A; It->GetAttachedActors(A, true, true); Q.AddIgnoredActors(A);
+				FHitResult H;
+				const FVector P = It->GetActorLocation();
+				if (World->LineTraceSingleByChannel(H, P, P - FVector(0, 0, 1.0e6), ECC_Visibility, Q)) { Where = FTransform(FRotator(0, It->GetActorRotation().Yaw, 0), FVector(H.ImpactPoint) + FVector(0, 0, 25.0)); }
+				Program->Expedition().LandingLocation = Where.GetLocation(); Program->Expedition().LandingRotation = Where.Rotator(); Program->Expedition().bLanded = true; Program->Expedition().LandingVS = -1.2f; Program->Expedition().LandingTilt = 2.f; Program->Expedition().LandingFuel = 0.1f;
+				break;
+			}
+		}
+		Story->PrepareLanded(Where);
+	}
+	bSessionActive = AA9ExpeditionController::Launch(World, Phase) != nullptr;
 }
 
 void UA9MenuSubsystem::StartSession(bool bFromOrbit)
 {
+	if (AA9ExpeditionController* Expedition = AA9ExpeditionController::Find(GetWorld())) { Expedition->Destroy(); }
+	if (AA9EarthReturnController* Return = AA9EarthReturnController::Find(GetWorld())) { Return->Destroy(); }
 	HideMenu();
 	if (UA9StoryLoopSubsystem* Story = GetWorld()->GetSubsystem<UA9StoryLoopSubsystem>())
 	{
@@ -286,16 +349,62 @@ void UA9MenuSubsystem::StartSession(bool bFromOrbit)
 	UE_LOG(LogA9Menu, Display, TEXT("[A9] Görev başladı: %s"), bFromOrbit ? TEXT("yörünge") : TEXT("900 m alçalma"));
 }
 
-void UA9MenuSubsystem::ActionFinalApproach()
+void UA9MenuSubsystem::ActionMission(int32 Index)
 {
+	UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
+	if (!Program || !UA9MissionProgram::All().IsValidIndex(Index)) { return; }
 	++ActionCounts[1];
-	StartSession(false);
+	Program->Select(Index);
+	const EA9MissionStart Start = UA9MissionProgram::All()[Index].Start;
+	if (Start == EA9MissionStart::Expedition) { Program->Expedition() = FA9ExpeditionRecord(); StartExpeditionAt(EA9ExPhase::Preflight); return; }
+	if (Start == EA9MissionStart::Segment) { Program->Expedition() = FA9ExpeditionRecord(); StartExpeditionAt(UA9MissionProgram::All()[Index].SegFrom); return; }
+	if (AA9ExpeditionController* Expedition = AA9ExpeditionController::Find(GetWorld())) { Expedition->Destroy(); }
+	if (Start != EA9MissionStart::EarthReturn) { StartSession(Start == EA9MissionStart::Orbit); return; }
+	HideMenu();
+	bSessionActive = AA9EarthReturnController::Launch(GetWorld()) != nullptr;
+	UE_LOG(LogA9Menu, Display, TEXT("[A9] Görev başladı: Dünya'ya dönüş (%d)"), bSessionActive ? 1 : 0);
+}
+
+void UA9MenuSubsystem::ActionFinalApproach() { ActionMission(UA9MissionProgram::Find(TEXT("Approach"))); }
+void UA9MenuSubsystem::ActionEarthReturn() { ActionMission(UA9MissionProgram::Find(TEXT("Return"))); }
+
+void UA9MenuSubsystem::ReturnFromEarthReturn()
+{
+	bSessionActive = false;
+	ShowMenu(false);
 }
 
 void UA9MenuSubsystem::ActionNewGame()
 {
-	++ActionCounts[1];
-	StartSession(true);
+	ActionMission(UA9MissionProgram::Find(TEXT("Descent")));
+}
+
+void UA9MenuSubsystem::ActionWatchIntro()
+{
+	UA9PrologueDirector* Prologue = GetWorld() ? GetWorld()->GetSubsystem<UA9PrologueDirector>() : nullptr;
+	if (!Prologue || !CanWatchIntro() || Prologue->IsPlaying()) { return; }
+	HideMenu();
+	if (!Prologue->Start(true)) { ShowMenu(false); }
+}
+
+void UA9MenuSubsystem::ActionFilm(int32 No)
+{
+	UA9FilmSubsystem* Films = GetWorld() ? GetWorld()->GetSubsystem<UA9FilmSubsystem>() : nullptr;
+	if (!Films) { return; }
+	if (Hum) { Hum->SetPaused(true); }
+	TWeakObjectPtr<UA9MenuSubsystem> Me = this;
+	auto Back = [Me]()
+	{
+		UA9MenuSubsystem* M = Me.Get();
+		APlayerController* PC = M && M->GetWorld() ? M->GetWorld()->GetFirstPlayerController() : nullptr;
+		if (!PC || !M->Widget) { return; }
+		if (M->Hum) { M->Hum->SetPaused(false); }
+		FInputModeUIOnly Mode;
+		Mode.SetWidgetToFocus(M->Widget->TakeWidget());
+		PC->SetInputMode(Mode);
+		PC->SetShowMouseCursor(true);
+	};
+	if (!Films->PlayFilm(No, Back)) { Back(); }
 }
 
 void UA9MenuSubsystem::ActionQuit()
@@ -379,39 +488,51 @@ void UA9MenuSubsystem::TickMenuAudio(float RealDt)
 
 FString UA9MenuSubsystem::GetQualityLabel() const
 {
-	static const TCHAR* Names[3] = { TEXT("Low"), TEXT("Medium"), TEXT("High") };
-	return Names[FMath::Clamp(QualityStep, 0, 2)];
+	static const TCHAR* Names[4] = { TEXT("Low"), TEXT("Medium"), TEXT("High"), TEXT("Cinematic") };
+	for (int32 V : Detail) { if (V >= 0) { return FString(Names[FMath::Clamp(QualityStep, 0, 3)]) + TEXT(" (custom)"); } }
+	return Names[FMath::Clamp(QualityStep, 0, 3)];
 }
 
 namespace
 {
-	// Oyunun kendi üç düzeyi. Motorun hazır düzeyleri kullanılmaz: gölgeyi kapatır (güneş gövdeden sızar) ve
+	// Oyunun kendi dört düzeyi (Cinematic güçlü kartlar içindir; RX 560X hedefi Medium). Motorun hazır düzeyleri kullanılmaz: gölgeyi kapatır (güneş gövdeden sızar) ve
 	// çözünürlüğü %50'ye indirir. Medium = ölçülen ve yayınlanan ayar (RX 560X, 1080p).
 	struct FA9Quality { int32 View, AA, GI, Reflection, Post, Texture, Effects, Foliage, Shading; float ScreenPercent; };
-	const FA9Quality Qualities[3] = {
+	const FA9Quality Qualities[4] = {
 		{ 2, 1, 1, 1, 0, 2, 1, 0, 2, 60.f },
 		{ 3, 2, 2, 2, 1, 3, 2, 1, 3, 80.f },
-		{ 3, 3, 2, 2, 2, 3, 3, 2, 3, 100.f } };
+		{ 3, 3, 2, 2, 2, 3, 3, 2, 3, 100.f },
+		{ 3, 3, 3, 3, 3, 3, 3, 3, 3, 125.f } };
+	const TCHAR* DetailKeys[5] = { TEXT("AntiAliasing"), TEXT("Textures"), TEXT("Shadows"), TEXT("Effects"), TEXT("PostProcess") };
+}
+
+int32 UA9MenuSubsystem::DetailValue(int32 Which) const
+{
+	if (Detail[Which] >= 0) { return Detail[Which]; }
+	const FA9Quality& Q = Qualities[FMath::Clamp(QualityStep, 0, 3)];
+	const int32 V[5] = { Q.AA, Q.Texture, QualityStep >= 3 ? 3 : 1, Q.Effects, Q.Post };
+	return V[Which];
 }
 
 void UA9MenuSubsystem::ApplyQuality()
 {
 	UGameUserSettings* GS = GEngine ? GEngine->GetGameUserSettings() : nullptr;
 	if (!GS) { return; }
-	const FA9Quality& Q = Qualities[FMath::Clamp(QualityStep, 0, 2)];
+	const FA9Quality& Q = Qualities[FMath::Clamp(QualityStep, 0, 3)];
 	GS->SetViewDistanceQuality(Q.View);
-	GS->SetAntiAliasingQuality(Q.AA);
-	GS->SetShadowQuality(1);   // hiçbir düzeyde kapanmaz: kapanırsa kokpit bembeyaz olur
+	GS->SetAntiAliasingQuality(DetailValue(0));
+	GS->SetShadowQuality(FMath::Max(DetailValue(2), 1));   // hiçbir düzeyde kapanmaz: kapanırsa kokpit bembeyaz olur
 	GS->SetGlobalIlluminationQuality(Q.GI);
 	GS->SetReflectionQuality(Q.Reflection);
-	GS->SetPostProcessingQuality(Q.Post);
-	GS->SetTextureQuality(Q.Texture);
-	GS->SetVisualEffectQuality(Q.Effects);
+	GS->SetPostProcessingQuality(DetailValue(4));
+	GS->SetTextureQuality(DetailValue(1));
+	GS->SetVisualEffectQuality(DetailValue(3));
 	GS->SetFoliageQuality(Q.Foliage);
 	GS->SetShadingQuality(Q.Shading);
 	GS->SetResolutionScaleValueEx(Q.ScreenPercent);
 	GS->ApplyNonResolutionSettings();
 	if (IConsoleVariable* SP = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) { SP->SetWithCurrentPriority(Q.ScreenPercent); }
+	if (IConsoleVariable* VS = IConsoleManager::Get().FindConsoleVariable(TEXT("r.VSync"))) { VS->SetWithCurrentPriority(VSync); }
 	UE_LOG(LogA9Menu, Display, TEXT("[A9] Grafik düzeyi: %s (%%%.0f)"), *GetQualityLabel(), Q.ScreenPercent);
 }
 
@@ -425,9 +546,31 @@ void UA9MenuSubsystem::CycleQuality(int32 Direction)
 		GOrigFrameLimit = GS->GetFrameRateLimit();
 		GEditorSettingsTouched = true;
 	}
-	QualityStep = (QualityStep + (Direction >= 0 ? 1 : -1) + 3) % 3;
+	QualityStep = (QualityStep + (Direction >= 0 ? 1 : -1) + 4) % 4;
+	for (int32& V : Detail) { V = -1; }   // hazır düzey seçilince ayrıntılar ona döner
 	ApplyQuality();
 	if (!GIsEditor) { GS->SaveSettings(); }
+	SaveGameplaySettings();
+}
+
+FString UA9MenuSubsystem::GetDetailLabel(int32 Which) const
+{
+	if (Which == 5) { return VSync ? TEXT("On") : TEXT("Off"); }
+	static const TCHAR* Names[4] = { TEXT("Low"), TEXT("Medium"), TEXT("High"), TEXT("Ultra") };
+	return Names[FMath::Clamp(DetailValue(Which), 0, 3)];
+}
+
+void UA9MenuSubsystem::CycleDetail(int32 Which, int32 Direction)
+{
+	if (Which == 5) { VSync = VSync ? 0 : 1; }
+	else
+	{
+		const int32 Min = Which == 2 ? 1 : 0;   // gölge kapatılamaz: güneş gövdeden sızar
+		const int32 Count = 4 - Min;
+		Detail[Which] = Min + (DetailValue(Which) - Min + (Direction >= 0 ? 1 : -1) + Count) % Count;
+	}
+	ApplyQuality();
+	if (!GIsEditor && GEngine && GEngine->GetGameUserSettings()) { GEngine->GetGameUserSettings()->SaveSettings(); }
 	SaveGameplaySettings();
 }
 
@@ -598,9 +741,88 @@ namespace
 	}
 }
 
-FString UA9MenuSubsystem::GetAssistLabel() const { return ReadCVar(TEXT("a9.Kolay"), 1) != 0 ? TEXT("Assisted") : TEXT("Full Simulation"); }
-FString UA9MenuSubsystem::GetGuideLabel() const { return ReadCVar(TEXT("a9.Rehber"), 1) != 0 ? TEXT("On") : TEXT("Off"); }
-void UA9MenuSubsystem::ToggleAssist() { ToggleCVar(TEXT("a9.Kolay")); SaveGameplaySettings(); }
+FString UA9MenuSubsystem::GetAssistLabel() const { return ReadCVar(TEXT("a9.Kolay"), 1) != 0 ? TEXT("Guided") : (Aether9CVars::GetRealism() < 2 ? TEXT("Standard") : TEXT("Advanced")); }
+int32 UA9MenuSubsystem::GetRealism() const { return Aether9CVars::GetRealism(); }
+void UA9MenuSubsystem::CycleRealism(int32 Direction)
+{
+	const int32 Next = (GetRealism() + (Direction >= 0 ? 1 : -1) + 3) % 3;
+	if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Kolay"))) { V->Set(Next == 0 ? 1 : 0, ECVF_SetByConsole); }
+	if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.RastgeleAriza"))) { V->Set(Next == 2 ? 1 : 0, ECVF_SetByConsole); }
+	SaveGameplaySettings();
+}
+
+FString UA9MenuSubsystem::GetGuideLabel() const
+{
+	static const TCHAR* Names[3] = { TEXT("Off"), TEXT("Minimal"), TEXT("Full") };
+	return Names[FMath::Clamp(ReadCVar(TEXT("a9.Rehber"), 1), 0, 2)];
+}
+
+void UA9MenuSubsystem::CycleGuide(int32 Direction)
+{
+	if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Rehber")))
+	{
+		V->Set((FMath::Clamp(V->GetInt(), 0, 2) + (Direction >= 0 ? 1 : -1) + 3) % 3, ECVF_SetByConsole);
+	}
+	SaveGameplaySettings();
+}
+
+namespace
+{
+	struct FA9CameraSetting { const TCHAR* CVar; const TCHAR* Key; int32 Count; const TCHAR* Names[4]; };
+	const FA9CameraSetting CameraSettings[6] = {
+		{ TEXT("a9.KameraTus"), TEXT("CameraKey"), 4, { TEXT("V"), TEXT("T"), TEXT("G"), TEXT("X") } },
+		{ TEXT("a9.KameraPad"), TEXT("CameraPad"), 2, { TEXT("D-Pad Up"), TEXT("D-Pad Down") } },
+		{ TEXT("a9.KameraHizi"), TEXT("CameraSpeed"), 0, {} },
+		{ TEXT("a9.KameraMesafe"), TEXT("CameraDistance"), 3, { TEXT("Near"), TEXT("Normal"), TEXT("Far") } },
+		{ TEXT("a9.KameraGecis"), TEXT("CameraBlend"), 2, { TEXT("Cut"), TEXT("Smooth") } },
+		{ TEXT("a9.Nisangah"), TEXT("WindowSight"), 3, { TEXT("Off"), TEXT("By Flight Model"), TEXT("Full") } } };
+}
+
+FString UA9MenuSubsystem::GetCameraLabel(int32 Which) const
+{
+	const FA9CameraSetting& S = CameraSettings[FMath::Clamp(Which, 0, 5)];
+	const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(S.CVar);
+	if (!V) { return TEXT("-"); }
+	return S.Count == 0 ? FString::Printf(TEXT("%d%%"), FMath::RoundToInt(V->GetFloat() * 100.f)) : FString(S.Names[FMath::Clamp(V->GetInt(), 0, S.Count - 1)]);
+}
+
+void UA9MenuSubsystem::CycleCamera(int32 Which, int32 Direction)
+{
+	const FA9CameraSetting& S = CameraSettings[FMath::Clamp(Which, 0, 5)];
+	const int32 Step = Direction >= 0 ? 1 : -1;
+	if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(S.CVar))
+	{
+		if (S.Count == 0) { V->Set(FMath::Clamp(FMath::RoundToInt(V->GetFloat() * 4.f) + Step, 1, 10) / 4.f, ECVF_SetByConsole); }
+		else { V->Set((FMath::Clamp(V->GetInt(), 0, S.Count - 1) + Step + S.Count) % S.Count, ECVF_SetByConsole); }
+	}
+	SaveGameplaySettings();
+}
+
+FString UA9MenuSubsystem::GetHelmetLabel(int32 Which) const
+{
+	if (Which == 0) { return UA9HelmetSubsystem::IsHelmetOn() ? TEXT("On") : TEXT("Off"); }
+	if (Which == 3) { return ReadCVar(TEXT("a9.Sinematik"), 1) != 0 ? TEXT("On") : TEXT("Off"); }
+	if (Which == 1)
+	{
+		static const TCHAR* Names[3] = { TEXT("Off"), TEXT("Low"), TEXT("High") };
+		return Names[FMath::Clamp(ReadCVar(TEXT("a9.KaskYansima"), 1), 0, 2)];
+	}
+	const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.KaskEtki"));
+	return FString::Printf(TEXT("%d%%"), FMath::RoundToInt((V ? V->GetFloat() : 0.75f) * 100.f));
+}
+
+void UA9MenuSubsystem::CycleHelmet(int32 Which, int32 Direction)
+{
+	const int32 Step = Direction >= 0 ? 1 : -1;
+	if (Which == 0) { UA9HelmetSubsystem::SetHelmetOn(!UA9HelmetSubsystem::IsHelmetOn()); }
+	else if (Which == 3) { ToggleCVar(TEXT("a9.Sinematik")); }
+	else if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(Which == 1 ? TEXT("a9.KaskYansima") : TEXT("a9.KaskEtki")))
+	{
+		if (Which == 1) { V->Set((FMath::Clamp(V->GetInt(), 0, 2) + Step + 3) % 3, ECVF_SetByConsole); }
+		else { V->Set(((FMath::RoundToInt(V->GetFloat() * 4.f) + Step + 5) % 5) * 0.25f, ECVF_SetByConsole); }
+	}
+	SaveGameplaySettings();
+}
 FString UA9MenuSubsystem::GetCaptionsLabel() const { return ReadCVar(TEXT("a9.Altyazi"), 0) != 0 ? TEXT("On") : TEXT("Off"); }
 FString UA9MenuSubsystem::GetInvertPitchLabel() const { return ReadCVar(TEXT("a9.EgimTers"), 0) != 0 ? TEXT("On") : TEXT("Off"); }
 FString UA9MenuSubsystem::GetLookSpeedLabel() const
@@ -619,7 +841,6 @@ void UA9MenuSubsystem::CycleLookSpeed(int32 Direction)
 	}
 	SaveGameplaySettings();
 }
-void UA9MenuSubsystem::ToggleGuide() { ToggleCVar(TEXT("a9.Rehber")); SaveGameplaySettings(); }
 
 void UA9MenuSubsystem::LoadGameplaySettings()
 {
@@ -631,7 +852,7 @@ void UA9MenuSubsystem::LoadGameplaySettings()
 	}
 	if (GConfig->GetInt(A9SettingsSection, TEXT("Guide"), Value, GGameUserSettingsIni))
 	{
-		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Rehber"))) { V->Set(Value != 0 ? 1 : 0, ECVF_SetByGameSetting); }
+		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Rehber"))) { V->Set(FMath::Clamp(Value, 0, 2), ECVF_SetByGameSetting); }
 	}
 	auto LoadInt = [](const TCHAR* Key, const TCHAR* CVar, float Scale)
 	{
@@ -642,7 +863,15 @@ void UA9MenuSubsystem::LoadGameplaySettings()
 	LoadInt(TEXT("Captions"), TEXT("a9.Altyazi"), 1.f);
 	LoadInt(TEXT("InvertPitch"), TEXT("a9.EgimTers"), 1.f);
 	LoadInt(TEXT("LookSpeed"), TEXT("a9.BakisHizi"), 0.01f);
-	if (GConfig->GetInt(A9SettingsSection, TEXT("Quality"), Value, GGameUserSettingsIni)) { QualityStep = FMath::Clamp(Value, 0, 2); }
+	LoadInt(TEXT("RandomFailures"), TEXT("a9.RastgeleAriza"), 1.f);
+	LoadInt(TEXT("Helmet"), TEXT("a9.Kask"), 1.f);
+	for (const FA9CameraSetting& S : CameraSettings) { LoadInt(S.Key, S.CVar, S.Count == 0 ? 0.01f : 1.f); }
+	LoadInt(TEXT("Cinematics"), TEXT("a9.Sinematik"), 1.f);
+	LoadInt(TEXT("VisorReflections"), TEXT("a9.KaskYansima"), 1.f);
+	LoadInt(TEXT("HelmetEffects"), TEXT("a9.KaskEtki"), 0.01f);
+	GConfig->GetInt(A9SettingsSection, TEXT("VSync"), VSync, GGameUserSettingsIni);
+	for (int32 i = 0; i < 5; ++i) { if (GConfig->GetInt(A9SettingsSection, DetailKeys[i], Value, GGameUserSettingsIni)) { Detail[i] = FMath::Clamp(Value, -1, 3); } }
+	if (GConfig->GetInt(A9SettingsSection, TEXT("Quality"), Value, GGameUserSettingsIni)) { QualityStep = FMath::Clamp(Value, 0, 3); }
 	if (!FParse::Param(FCommandLine::Get(), TEXT("A9HamAyar"))) { ApplyQuality(); }
 	if (GConfig->GetInt(A9SettingsSection, TEXT("Volume"), Value, GGameUserSettingsIni))
 	{
@@ -658,6 +887,14 @@ void UA9MenuSubsystem::SaveGameplaySettings() const
 	GConfig->SetInt(A9SettingsSection, TEXT("Guide"), ReadCVar(TEXT("a9.Rehber"), 1), GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("Volume"), VolumeStep, GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("Quality"), QualityStep, GGameUserSettingsIni);
+	GConfig->SetInt(A9SettingsSection, TEXT("RandomFailures"), ReadCVar(TEXT("a9.RastgeleAriza"), 1), GGameUserSettingsIni);
+	GConfig->SetInt(A9SettingsSection, TEXT("Cinematics"), ReadCVar(TEXT("a9.Sinematik"), 1), GGameUserSettingsIni);
+	for (const FA9CameraSetting& S : CameraSettings) { if (const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(S.CVar)) { GConfig->SetInt(A9SettingsSection, S.Key, S.Count == 0 ? FMath::RoundToInt(V->GetFloat() * 100.f) : V->GetInt(), GGameUserSettingsIni); } }
+	GConfig->SetInt(A9SettingsSection, TEXT("Helmet"), ReadCVar(TEXT("a9.Kask"), 1), GGameUserSettingsIni);
+	GConfig->SetInt(A9SettingsSection, TEXT("VisorReflections"), ReadCVar(TEXT("a9.KaskYansima"), 1), GGameUserSettingsIni);
+	if (const IConsoleVariable* Fx = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.KaskEtki"))) { GConfig->SetInt(A9SettingsSection, TEXT("HelmetEffects"), FMath::RoundToInt(Fx->GetFloat() * 100.f), GGameUserSettingsIni); }
+	GConfig->SetInt(A9SettingsSection, TEXT("VSync"), VSync, GGameUserSettingsIni);
+	for (int32 i = 0; i < 5; ++i) { GConfig->SetInt(A9SettingsSection, DetailKeys[i], Detail[i], GGameUserSettingsIni); }
 	GConfig->SetInt(A9SettingsSection, TEXT("Captions"), ReadCVar(TEXT("a9.Altyazi"), 0), GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("InvertPitch"), ReadCVar(TEXT("a9.EgimTers"), 0), GGameUserSettingsIni);
 	if (const IConsoleVariable* Look = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.BakisHizi")))
@@ -700,7 +937,8 @@ void UA9MenuSubsystem::SpawnScene()
 	UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
 	UStaticMesh* Plane = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"));
 
-	if (!Earth)
+	UA9EarthSubsystem* RealEarth = GetWorld() ? GetWorld()->GetSubsystem<UA9EarthSubsystem>() : nullptr;
+	if (!Earth && !(RealEarth && RealEarth->IsReady()))
 	{
 		Earth = SpawnMeshActor(Sphere, LoadMenuAsset<UMaterialInterface>(TEXT("MI_A9_Menu_Dunya")), false);
 	}
@@ -769,6 +1007,11 @@ void UA9MenuSubsystem::UpdateScene()
 	}
 	auto CamPoint = [&](float F, float R, float U) { return Eye + CamQ.RotateVector(FVector(F, R, U)); };
 
+	if (UA9EarthSubsystem* RealEarth = GetWorld() ? GetWorld()->GetSubsystem<UA9EarthSubsystem>() : nullptr; RealEarth && !Earth)
+	{
+		const TArray<float> E = ParseFloats(CVarEarth.GetValueOnGameThread(), 4);
+		RealEarth->SetMenuFraming(CamQ.RotateVector(FRotator(E[1], E[0], 0.f).Vector()), FMath::Max(E[2], 0.5f));
+	}
 	if (Earth)
 	{
 		const TArray<float> E = ParseFloats(CVarEarth.GetValueOnGameThread(), 4);
@@ -822,10 +1065,13 @@ void UA9MenuSubsystem::Tick(float DeltaTime)
 		if (PendingTime > 0.5f && PC && PC->GetPawn())
 		{
 			bPendingShow = false;
+			UA9PrologueDirector* Prologue = World->GetSubsystem<UA9PrologueDirector>();
+			if (Prologue && UA9PrologueDirector::ShouldAutoPlay() && Prologue->Start(false)) { return; }   // bitince menüyü kendisi açar
 			ShowMenu(false);
 		}
 		return;
 	}
+	if (const UA9FilmSubsystem* Films = World->GetSubsystem<UA9FilmSubsystem>(); Films && Films->IsPlaying()) { return; }   // odak filmde
 	if (IsMenuOpen())
 	{
 		KeepFocus();

@@ -1,0 +1,232 @@
+[
+ {
+  "no": 1,
+  "ad": "FIRST LIGHT",
+  "asil": "gemini_generated_video_65f12e0e.mp4",
+  "film": "A9_Film_01.mp4",
+  "satir": [
+   {
+    "bas": 1.3,
+    "son": 4.02,
+    "metin": "Dawn finds the edge of the world."
+   },
+   {
+    "bas": 4.3,
+    "son": 7.58,
+    "metin": "Below it, great storms turn without a sound."
+   },
+   {
+    "bas": 8.0,
+    "son": 9.47,
+    "metin": "This is home."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 12.3
+ },
+ {
+  "no": 2,
+  "ad": "THE PAD",
+  "asil": "gemini_generated_video_a4c5e4fc.mp4",
+  "film": "A9_Film_02.mp4",
+  "satir": [
+   {
+    "bas": 0.7,
+    "son": 2.87,
+    "metin": "Dawn, at the edge of the sea."
+   },
+   {
+    "bas": 3.3,
+    "son": 5.74,
+    "metin": "Cold vapour drifts from the lines."
+   },
+   {
+    "bas": 6.1,
+    "son": 7.97,
+    "metin": "The rocket is ready."
+   },
+   {
+    "bas": 8.1,
+    "son": 9.83,
+    "metin": "For now, it waits."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 15.2
+ },
+ {
+  "no": 3,
+  "ad": "THE ROOM",
+  "asil": "gemini_generated_video_08bc0ad0.mp4",
+  "film": "A9_Film_03.mp4",
+  "satir": [
+   {
+    "bas": 0.35,
+    "son": 3.05,
+    "metin": "Paper. Pencils. Green light on glass."
+   },
+   {
+    "bas": 4.65,
+    "son": 6.73,
+    "metin": "Every number is read by someone."
+   },
+   {
+    "bas": 8.75,
+    "son": 9.68,
+    "metin": "And again."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 18.3
+ },
+ {
+  "no": 4,
+  "ad": "THE SEAL",
+  "asil": "gemini_generated_video_85c68b5c.mp4",
+  "film": "A9_Film_04.mp4",
+  "satir": [
+   {
+    "bas": 0.9,
+    "son": 2.85,
+    "metin": "He checks the seal himself."
+   },
+   {
+    "bas": 3.6,
+    "son": 5.58,
+    "metin": "Then he checks it again."
+   },
+   {
+    "bas": 6.2,
+    "son": 9.24,
+    "metin": "Out there, small things decide who comes home."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 13.1
+ },
+ {
+  "no": 5,
+  "ad": "ALONE",
+  "asil": "gemini_generated_video_e568e463.mp4",
+  "film": "A9_Film_05.mp4",
+  "satir": [
+   {
+    "bas": 0.9,
+    "son": 3.61,
+    "metin": "A small machine, alone in the dark."
+   },
+   {
+    "bas": 4.0,
+    "son": 6.56,
+    "metin": "Beside it, the Moon, half in shadow."
+   },
+   {
+    "bas": 7.2,
+    "son": 9.35,
+    "metin": "Nothing here forgives haste."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 13.7
+ },
+ {
+  "no": 6,
+  "ad": "THE GROUND",
+  "asil": "gemini_generated_video_2dbdaa00.mp4",
+  "film": "A9_Film_06.mp4",
+  "satir": [
+   {
+    "bas": 0.8,
+    "son": 3.57,
+    "metin": "No wind has ever crossed this ground."
+   },
+   {
+    "bas": 3.9,
+    "son": 6.24,
+    "metin": "Every stone lies where it fell."
+   },
+   {
+    "bas": 6.9,
+    "son": 9.26,
+    "metin": "And ahead, the ground drops away."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 14.7
+ },
+ {
+  "no": 7,
+  "ad": "ORBIT",
+  "asil": "gemini_generated_video_20e44f41.mp4",
+  "film": "A9_Film_07.mp4",
+  "satir": [
+   {
+    "bas": 0.8,
+    "son": 2.37,
+    "metin": "Lunar orbit."
+   },
+   {
+    "bas": 2.6,
+    "son": 5.55,
+    "metin": "The craters pass below, one after another."
+   },
+   {
+    "bas": 5.8,
+    "son": 8.65,
+    "metin": "From here, every choice belongs to the crew."
+   }
+  ],
+  "telsiz": [
+   {
+    "bas": 8.75,
+    "metin": "Nine, Houston. We read you."
+   }
+  ],
+  "ses_uste_dB": 13.5
+ },
+ {
+  "no": 8,
+  "ad": "EARTHRISE",
+  "asil": "gemini_generated_video_febfad9c.mp4",
+  "film": "A9_Film_08.mp4",
+  "satir": [
+   {
+    "bas": 0.9,
+    "son": 5.29,
+    "metin": "Beyond a silent crater, something blue begins to rise."
+   },
+   {
+    "bas": 5.6,
+    "son": 9.36,
+    "metin": "The longer you look, the smaller every distance becomes."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 12.1
+ },
+ {
+  "no": 9,
+  "ad": "DUST AND LIGHT",
+  "asil": "gemini_generated_video_1451cd22.mp4",
+  "film": "A9_Film_09.mp4",
+  "satir": [
+   {
+    "bas": 0.8,
+    "son": 2.83,
+    "metin": "There was only the dark."
+   },
+   {
+    "bas": 3.3,
+    "son": 6.92,
+    "metin": "And in the dark, a little dust, holding a little light."
+   },
+   {
+    "bas": 8.0,
+    "son": 9.46,
+    "metin": "We followed it."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 16.3
+ }
+]

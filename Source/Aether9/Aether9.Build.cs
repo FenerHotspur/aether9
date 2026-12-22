@@ -37,6 +37,16 @@ public class Aether9 : ModuleRules
 			"Slate",
 			"SlateCore",
 			"RenderCore",
+			// Tarih arşivi: Content/Data/HistoricalMissions.json
+			"Json",
+			// Dünya'ya dönüş: plazma, RCS, sıçrama parçacıkları
+			"Niagara",
+			"LevelSequence",
+			"MovieScene",
+			"CinematicCamera",
+			// Content/Movies: filmler, brifing klipleri, açılış filmi
+			"MediaAssets",
+			"AudioMixer",
 			// a9.Bench: GPU zamanı ve video belleği istatistikleri
 			"RHI"
 		});

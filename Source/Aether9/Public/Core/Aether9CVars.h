@@ -21,4 +21,6 @@ namespace Aether9CVars
 	AETHER9_API int32 GetCockpitRealLightLevel();
 	/** Kolay mod (a9.Kolay, varsayilan 1): yonelim otomatik duz tutulur, Ay yercekimi yarim -> yavas, affedici inis. Fizik/fiziksel thread'den guvenli. */
 	AETHER9_API bool IsEasyMode();
+	/** 0 = Guided (yardımlı), 1 = Standard (gerçek fizik, arıza yok), 2 = Advanced (gerçek fizik + rastgele arıza ve seyir hatası). */
+	AETHER9_API int32 GetRealism();
 }

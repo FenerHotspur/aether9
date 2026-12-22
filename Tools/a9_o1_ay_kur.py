@@ -1,8 +1,8 @@
 # O1 (Yorunge yaklasmasi): Ay kuresi varliklarini kurar. Harita DEGISMEZ (kure calisma aninda C++'tan dogar).
-#   Kaynak_Varliklar/09_Yorunge/{T_A9_Ay_Albedo,T_A9_Ay_Normal,T_A9_Ay_Detay}.png + SM_A9_Ay_Kure.obj  ->  /Game/_Project/Orbit
+#   Kaynak_Varliklar/09_Yorunge/{T_A9_Ay_Albedo.jpg,T_A9_Ay_Normal.png,T_A9_Ay_Detay.png} + SM_A9_Ay_Kure.obj  ->  /Game/_Project/Orbit
 #   Malzeme M_A9_Ay_Yorunge: UNLIT, isik malzemede hesaplanir (Lambert: normal haritasi . SunDir) -> golge/isik maliyeti yok,
 #   Lumen/Nanite gerekmez. Parametreler: SunDir (vektor), Brightness, Ambient (C++ sahnenin yonlu isigindan ayarlar).
-# Dokular prosedurel uretildi (Tools/a9_o1_ay_doku_uret.py), ucuncu taraf gorsel yok. Azami 2048 (4 GB VRAM kurali).
+# Albedo ve normal: NASA SVS CGI Moon Kit (LROC + LOLA), Tools/a9_ay_nasa_uret.py. Detay: prosedurel (Tools/a9_o1_ay_doku_uret.py).
 # Kullanim: py a9_o1_ay_kur.py     Cikti: Saved/A9_O1_Kur.json     Geri al: /Game/_Project/Orbit klasorunu sil.
 import unreal, os, json, traceback
 PROJ = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
@@ -23,7 +23,7 @@ def sp(o, k, v):
     except Exception as e: out["hata"].append("%s.%s: %s" % (o.get_name(), k, e)); return False
 
 try:
-    for fn in ("T_A9_Ay_Albedo.png", "T_A9_Ay_Normal.png", "T_A9_Ay_Detay.png"): imp(fn)
+    for fn in ("T_A9_Ay_Albedo.jpg", "T_A9_Ay_Normal.png", "T_A9_Ay_Detay.png"): imp(fn)
     mesh_yol = imp("SM_A9_Ay_Kure.obj")
     alb = unreal.load_asset(DEST + "/T_A9_Ay_Albedo"); nrm = unreal.load_asset(DEST + "/T_A9_Ay_Normal"); det = unreal.load_asset(DEST + "/T_A9_Ay_Detay")
     sp(alb, "srgb", True); sp(alb, "compression_settings", unreal.TextureCompressionSettings.TC_DEFAULT)
@@ -66,13 +66,25 @@ try:
     s_alb = E(unreal.MaterialExpressionTextureSample, -900, -300); sp(s_alb, "texture", alb); sp(s_alb, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
     s_nrm = E(unreal.MaterialExpressionTextureSample, -900, 100); sp(s_nrm, "texture", nrm); sp(s_nrm, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
     uvd = E(unreal.MaterialExpressionTextureCoordinate, -1400, -600); sp(uvd, "u_tiling", 1.0); sp(uvd, "v_tiling", 0.5)
-    dt = E(unreal.MaterialExpressionScalarParameter, -1400, -480); sp(dt, "parameter_name", "DetailTiling"); sp(dt, "default_value", 5.0)
+    dt = E(unreal.MaterialExpressionScalarParameter, -1400, -480); sp(dt, "parameter_name", "DetailTiling"); sp(dt, "default_value", 11.0)
     uvm = E(unreal.MaterialExpressionMultiply, -1150, -600); C(uvd, "", uvm, "A"); C(dt, "", uvm, "B")
     s_det = E(unreal.MaterialExpressionTextureSample, -900, -600); sp(s_det, "texture", det); sp(s_det, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
     C(uvm, "", s_det, "UVs")
     two = E(unreal.MaterialExpressionConstant, -700, -500); sp(two, "r", 2.0)
     detm = E(unreal.MaterialExpressionMultiply, -550, -600); C(s_det, "R", detm, "A"); C(two, "", detm, "B")
-    col = E(unreal.MaterialExpressionMultiply, -400, -350); C(s_alb, "RGB", col, "A"); C(detm, "", col, "B")
+    # İkinci, orantısız döşeme: tekrar deseni görünmez, alçalırken ince ayrıntı kalır.
+    kat = E(unreal.MaterialExpressionConstant, -1150, -760); sp(kat, "r", 4.37)
+    uv2 = E(unreal.MaterialExpressionMultiply, -1020, -760); C(uvm, "", uv2, "A"); C(kat, "", uv2, "B")
+    s_de2 = E(unreal.MaterialExpressionTextureSample, -900, -820); sp(s_de2, "texture", det); sp(s_de2, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+    C(uv2, "", s_de2, "UVs")
+    de2m = E(unreal.MaterialExpressionMultiply, -550, -800); C(s_de2, "R", de2m, "A"); C(two, "", de2m, "B")
+    detc = E(unreal.MaterialExpressionMultiply, -470, -700); C(detm, "", detc, "A"); C(de2m, "", detc, "B")
+    # Kutuplarda döşeme sıkışır (ışınsal çizgi): ayrıntı orada söner
+    pk = E(unreal.MaterialExpressionCustom, -600, -960); pk.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT1); pk.set_editor_property("code", "return lerp(1.,D,smoothstep(.10,.42,sin(saturate(UV.y)*3.14159)));")
+    gk = []
+    for ad in ("UV", "D"): q = unreal.CustomInput(); q.set_editor_property("input_name", ad); gk.append(q)
+    pk.set_editor_property("inputs", gk); uvh = E(unreal.MaterialExpressionTextureCoordinate, -800, -1000); C(uvh, "", pk, "UV"); C(detc, "", pk, "D")
+    col = E(unreal.MaterialExpressionMultiply, -400, -350); C(s_alb, "RGB", col, "A"); C(pk, "", col, "B")
     sun = E(unreal.MaterialExpressionVectorParameter, -900, 400); sp(sun, "parameter_name", "SunDir"); sp(sun, "default_value", unreal.LinearColor(-0.5, -0.6, 0.62, 0.0))
     ndl = E(unreal.MaterialExpressionDotProduct, -400, 200)
     yontem = "normal haritasi (teget->dunya)"
@@ -95,6 +107,14 @@ try:
     lit = E(unreal.MaterialExpressionMultiply, -100, 250); C(sat, "", lit, "A"); C(br, "", lit, "B")
     tot = E(unreal.MaterialExpressionAdd, 50, 300); C(lit, "", tot, "A"); C(am, "", tot, "B")
     fin = E(unreal.MaterialExpressionMultiply, 200, -50); C(col, "", fin, "A"); C(tot, "", fin, "B")
+    # Yüzey sahnesinde arazinin kapladığı kare küreden kesilir (gerçek kanyon tabanı kürenin altında kalır): DelikCm = 0 ise kesik yok
+    sp(mat, "blend_mode", unreal.BlendMode.BLEND_MASKED)
+    wp = E(unreal.MaterialExpressionWorldPosition, -400, 700); dl = E(unreal.MaterialExpressionScalarParameter, -400, 820); sp(dl, "parameter_name", "DelikCm"); sp(dl, "default_value", 0.0)
+    cu = E(unreal.MaterialExpressionCustom, -100, 700); cu.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT1); cu.set_editor_property("code", "return max(abs(P.x),abs(P.y))<D?0.:1.;")
+    gi = []
+    for ad in ("P", "D"): q = unreal.CustomInput(); q.set_editor_property("input_name", ad); gi.append(q)
+    cu.set_editor_property("inputs", gi); C(wp, "", cu, "P"); C(dl, "", cu, "D")
+    if not MEL.connect_material_property(cu, "", unreal.MaterialProperty.MP_OPACITY_MASK): out["hata"].append("maske baglanamadi")
     if not MEL.connect_material_property(fin, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR): out["hata"].append("emissive baglanamadi")
     MEL.recompile_material(mat); EAL.save_loaded_asset(mat)
     out["malzeme"] = {"yol": mp, "aydinlatma": yontem, "dugum": MEL.get_num_material_expressions(mat)}

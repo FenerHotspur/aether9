@@ -1,6 +1,37 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
+## 2026-12-22 - Demo_v18
+### Added
+- The complete expedition: launch, orbit, departure burn, cruise, lunar orbit, landing, surface walk, ascent, docking, way home, re-entry. Saved at each stage.
+- Surface work: five samples, science station, seismometer, pennant, inspection, oxygen.
+- Career 1957 to 1969 (ten flights), Free Flight, statistics, personal records, optional goals, radio loss.
+- Historical Missions: 234 real missions from 1957 on, read only.
+- Launch site with tower, platform, assembly building and vehicles, on the real coastline.
+- Test commands `a9.Fizik`, `a9.Birak`, `a9.Ayak`, `a9.Denge`, `a9.Sefer`, `a9.Gorev`, `a9.Arsiv`.
+
+### Fixed
+- Stutter of the lander during descent: the picture now runs four physics steps behind instead of two.
+- Trembling after touchdown: thrusters no longer hold attitude against the ground; the craft parks.
+- Lander buried 4 m when an expedition started or resumed at the surface.
+- Launch platform in open ocean.
+- Outside camera jumped at rocks and bumps.
+- Drift and jump of the held spacecraft in orbit.
+- Astronaut could walk through the lander.
+- A film that never started left a black screen; it is now reopened, then skipped.
+
+## 2026-12-22 - Demo_v17
+### Added
+- Domed helmet with live reflections, panel lettering, NASA Moon and Earth maps, dust in thin flat sheets, landing camera, opening film "The Human Frontier", nine films with an archive.
+
+### Known at release
+- The Earthrise film between landing and return could stay black until skipped (fixed in v18).
+- 1 % lows fell in the cabin views, probably from the visor reflections.
+
+## 2026-12-22 - Demo_v15, v16
+### Added
+- Earth Return: re-entry, parachutes, splashdown, recovery. Moon and Home mission, six challenges, helmet, three flight models, cold cockpit, mission guide, short outside shots.
+
 ## 2026-12-22 - Demo_v12, v13, v14
 ### Added
 - New cinematic main menu: Play Game, Options, Mission Select, Flight Records, Exit Program. Keyboard, mouse and controller; 16:9 and 21:9; UI scale 1.0 / 1.333 / 2.0 at 1080 / 1440 / 2160 lines.

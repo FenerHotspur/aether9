@@ -61,7 +61,12 @@ public:
 	void ReturnToCockpit();
 
 	UFUNCTION(BlueprintPure, Category = "Hull Camera")
-	bool IsExternalViewActive() const { return ActiveIndex != INDEX_NONE; }
+	bool IsExternalViewActive() const { return ActiveIndex != INDEX_NONE || bManagedExternal; }
+
+	/** Gövde kamerası açıksa kapatır; kamera yöneticisinin kendi görüşüne dokunmaz. */
+	void ReturnFromHull();
+	/** Kamera yöneticisi dış görüşe geçti / döndü: ses ve gösterge mantığı gövde kamerasıyla aynı olur. */
+	void SetManagedExternal(bool bExternal, FName Id);
 
 	/** Oyuncunun D-pad istekleri (kilitliyken yok sayılır). Senaryo çağrıları kilitten etkilenmez. */
 	UFUNCTION()
@@ -105,4 +110,5 @@ private:
 	int32 ActiveIndex = INDEX_NONE;
 	int32 MaxCameras = MAX_int32;
 	bool bPlayerControlLocked = false;
+	bool bManagedExternal = false;
 };

@@ -18,12 +18,14 @@
 class UCanvasPanel;
 class UCanvasPanelSlot;
 class UImage;
+class UBorder;
 class UMaterialInstanceDynamic;
 class USizeBox;
 class UTextBlock;
 class UTexture2D;
 class UVerticalBox;
 class UA9MenuSubsystem;
+class UA9ArchiveWidget;
 struct FStandaloneCompositeFont;
 
 UENUM(BlueprintType)
@@ -38,22 +40,35 @@ enum class EA9MenuPanel : uint8
 	Records,
 	Video,
 	Audio,
-	Flight
+	Flight,
+	Helmet,
+	Cameras,
+	Display,
+	Challenges,
+	Briefing,
+	Debrief,
+	Qualifications,
+	Films,
+	Archive,
+	Career,
+	Statistics
 };
 
 enum class EA9MenuItem : uint8
 {
 	Info,
 	// Ana
-	Play, Options, Missions, Records, Exit,
+	Play, Options, Missions, Records, WatchIntro, Films, Film, Archive, Exit,
 	// Play Game
-	Continue, NewMission,
+	Continue, NewMission, Expedition, ContinueExpedition,
 	// Mission Select
-	MissionDescent, MissionApproach,
+	Mission, Challenges, Begin, Qualifications, Career, CareerStep, Statistics,
 	// Options
-	Video, Audio, Controls, Flight, Credits,
+	Video, Audio, Controls, Flight, Credits, Helmet, Display,
 	// Değerler
-	Quality, Resolution, WindowMode, FrameLimit, Volume, FlightModel, Guide, Device, Captions, InvertPitch, LookSpeed
+	Quality, Resolution, WindowMode, FrameLimit, Volume, FlightModel, Guide, Device, Captions, InvertPitch, LookSpeed,
+	Cameras, CameraKey, CameraPad, CameraSpeed, CameraDistance, CameraBlend, WindowSight,
+	HelmetOn, Reflections, HelmetEffects, AntiAliasing, Textures, Shadows, Effects, PostProcess, VSync, Cinematics
 };
 
 enum class EA9MenuRowKind : uint8 { Action, Stepper, Slider, Info };
@@ -74,6 +89,7 @@ struct FA9MenuRow
 	EA9MenuItem Item = EA9MenuItem::Info;
 	EA9MenuRowKind Kind = EA9MenuRowKind::Action;
 	FString Description;
+	int32 Param = -1;   // görev sırası
 	bool bEnabled = true;
 
 	bool IsSelectable() const { return bEnabled && Kind != EA9MenuRowKind::Info; }
@@ -121,6 +137,8 @@ protected:
 	virtual TSharedRef<SWidget> RebuildWidget() override;
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 	virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
+	virtual FReply NativeOnKeyChar(const FGeometry& InGeometry, const FCharacterEvent& InCharEvent) override;
+	virtual FReply NativeOnMouseWheel(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
 	virtual FReply NativeOnMouseMove(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
 	virtual FReply NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
 	virtual FReply NativeOnMouseButtonUp(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
@@ -130,6 +148,11 @@ private:
 	void BuildRows();
 	void AddRow(EA9MenuItem Item, EA9MenuRowKind Kind, const FString& Label, const FString& Description, bool bEnabled = true, const FString& Value = FString());
 	void OpenPanel(EA9MenuPanel NewPanel);
+	void AddMissionRow(int32 MissionIndex);
+	EA9MenuPanel ParentPanel() const;
+	int32 BriefIndex = 0;
+	/** Brifing kariyerden açıldıysa basamak sırası. */
+	int32 CareerIndex = -1;
 	void Refresh();
 	void RefreshValues();
 	void RefreshPrompt();
@@ -137,6 +160,7 @@ private:
 	void RunAfterFade(TFunction<void()> Action);
 	void SetVolumeFromMouse(const FPointerEvent& InMouseEvent);
 	void UpdateBackground(const FGeometry& MyGeometry);
+	void UpdateInset(float Dt);
 	int32 HitRow(const FPointerEvent& InMouseEvent) const;
 	FString ValueFor(EA9MenuItem Item) const;
 	UTexture2D* Tex(const TCHAR* Name) const;
@@ -151,6 +175,14 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UImage> Dim;
 	UPROPERTY(Transient) TObjectPtr<UImage> Crt;
 	UPROPERTY(Transient) TObjectPtr<UImage> BlackOut;
+	/** Tarih arşivi terminali: Archive panelinde menünün üstünü kaplar. */
+	UPROPERTY(Transient) TObjectPtr<UA9ArchiveWidget> Archive;
+	/** Brifing ve arşivde sessiz klip kutusu. */
+	UPROPERTY(Transient) TObjectPtr<UBorder> InsetFrame;
+	UPROPERTY(Transient) TObjectPtr<UImage> InsetImage;
+	int32 InsetWant = 0;
+	float InsetHold = 0.f;
+	float InsetAlpha = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> CrtMID;
 	// ---- İçerik ----
 	UPROPERTY(Transient) TObjectPtr<UCanvasPanel> Content;

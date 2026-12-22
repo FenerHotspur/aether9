@@ -89,6 +89,11 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Story")
 	void SetEnabled(bool bEnable);
 
+	/** Sefer yüzeydeyken döngü bekler: ufuk küresi, arazi ve sonuç olduğu gibi kalır. */
+	void SetHeld(bool bHold) { bHeld = bHold; }
+	/** Kayıttan: aracı inmiş olarak verilen yere koyar (ufuk küresi kurulur). */
+	void PrepareLanded(const FTransform& Where);
+
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Story")
 	void RestartLoop();
 
@@ -149,6 +154,8 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Aether9|Orbit")
 	bool IsOrbitActive() const { return bOrbitActive; }
+	/** Yörüngede görünen Ay küresi (yoksa null). */
+	AStaticMeshActor* GetMoonActor() const { return MoonActor; }
 
 	/** Test / sabırsız oyuncu: freni tamamlanmış say, yüzey sahnesine geç. */
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Orbit")
@@ -241,6 +248,7 @@ private:
 
 	EA9StoryPhase Phase = EA9StoryPhase::Off;
 	bool bEnabled = true;
+	bool bHeld = false;
 	float PhaseTime = 0.f;   // gerçek (genişletilmemiş) saniye
 	float LastTouchdownVS = 0.f;
 	float LastTouchdownHS = 0.f;
@@ -252,6 +260,11 @@ private:
 	float FuelOutTime = 0.f;
 	void ResetVerdict();
 	void ApplyEasyDifficulty();
+	void LeaveOutcome();
+	/** Yeni tur hep aynı bölgede başlar: önceki turda uzağa sürüklenen araç başlangıç noktasının üstüne alınır. */
+	FVector HomeAbove(ASpacecraftActor* C, float AltitudeM, float CurrentAltM);
+	FVector HomeLocation = FVector::ZeroVector;
+	bool bHomeKnown = false;
 	bool bEasyDifficultyApplied = false;
 	void RecordTouchdown(float VerticalSpeed, float HorizontalSpeed);
 	void ApplyFailureEffects();

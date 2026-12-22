@@ -22,6 +22,8 @@ struct FA9FlightLogEntry
 	UPROPERTY() float TiltDeg = 0.f;
 	UPROPERTY() float FuelFraction = 0.f;
 	UPROPERTY() bool bAssisted = true;
+	/** 0 = Ay inişi, 1 = Dünya'ya dönüş (HorizontalSpeed = tepe g, Reason = EA9ReentryFate). */
+	UPROPERTY() uint8 Mission = 0;
 };
 
 UCLASS()
@@ -33,6 +35,11 @@ public:
 	UPROPERTY() int32 Version = 1;
 	/** En yeni sonda; en fazla 50 kayıt. */
 	UPROPERTY() TArray<FA9FlightLogEntry> Entries;
+	/** Görev kimliği -> en iyi derece (1..3). Kayıt sayısı sınırından etkilenmez. */
+	UPROPERTY() TMap<FString, uint8> Best;
+	UPROPERTY() TArray<FString> Qualifications;
+	/** Kalıcı istatistikler: sayaçlar ve rekorlar. Eski kayıtlarda boştur. */
+	UPROPERTY() TMap<FString, float> Stats;
 };
 
 namespace A9FlightLog
@@ -41,4 +48,15 @@ namespace A9FlightLog
 	AETHER9_API void Add(const FA9FlightLogEntry& Entry);
 	/** Tüm kayıtlar (en yeni sonda). -A9TestKayit ile test yuvası okunur. */
 	AETHER9_API TArray<FA9FlightLogEntry> Load();
+	AETHER9_API void SetBest(const FString& MissionId, int32 Grade);
+	AETHER9_API int32 GetBest(const FString& MissionId);
+	/** Yeni ise ekler ve true döner. */
+	AETHER9_API bool AddQualification(const FString& Id);
+	AETHER9_API TArray<FString> GetQualifications();
+	/** Sayaca ekler. */
+	AETHER9_API void AddStat(const FString& Name, float Amount = 1.f);
+	/** Rekor: bLower ise küçük olan, değilse büyük olan kalır. */
+	AETHER9_API void SetRecord(const FString& Name, float Value, bool bLower);
+	/** Yoksa -1. */
+	AETHER9_API float GetStat(const FString& Name);
 }

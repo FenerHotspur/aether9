@@ -177,6 +177,7 @@ void ASpacecraftActor::ApplyMissionProfile(const UMissionDataAsset* Mission)
 	ThrottleLever = FMath::Clamp(Mission->InitialThrottleLever, 0.f, 1.f);
 	HullMesh->SetPhysicsLinearVelocity(Mission->InitialVelocity);
 	bHasLanded = false;
+	FlightComponent->SetSurfaceContact(false);
 
 	K2_OnMissionProfileApplied(Mission);
 }
@@ -301,6 +302,7 @@ void ASpacecraftActor::Tick(float DeltaSeconds)
 		{
 			bTipOverReported = false;
 			bHasLanded = false;
+			FlightComponent->SetSurfaceContact(false);
 			CautionWarningComponent->SetWarning(Aether9Warnings::Contact, false);
 		}
 	}
@@ -336,6 +338,7 @@ void ASpacecraftActor::SeatPilot(AAstronautPawn* Pilot)
 void ASpacecraftActor::ResetLandingState()
 {
 	bHasLanded = false;
+	FlightComponent->SetSurfaceContact(false);
 	CautionWarningComponent->SetWarning(Aether9Warnings::Contact, false);
 	if (GuidanceComputer)
 	{
@@ -424,7 +427,8 @@ void ASpacecraftActor::UpdatePilotFeedback()
 	// Gövde titreşimi: ana motor baskın, RCS ince bir katkı.
 	const float Vibration = FMath::Clamp(
 		FlightComponent->GetActualThrottle() + FlightComponent->GetRCSActivity() * 0.12f, 0.f, 1.f);
-	SeatedPilot->SetEngineVibration(Vibration);
+	SmoothVibration = FMath::FInterpTo(SmoothVibration, Vibration, GetWorld()->GetDeltaSeconds(), Vibration > SmoothVibration ? 4.f : 2.5f);
+	SeatedPilot->SetEngineVibration(SmoothVibration < 0.004f ? 0.f : SmoothVibration);
 
 	// Stres tek kaynaktan gelir (ses bileşeni): oksijen, alçalma tehlikesi, alarmlar.
 	// Aynı değer nefes sesini, vizör buğusunu ve kalp atışını birlikte sürer.
@@ -443,6 +447,7 @@ void ASpacecraftActor::HandleHullHit(UPrimitiveComponent* HitComponent, AActor* 
 	}
 
 	bHasLanded = true;
+	FlightComponent->SetSurfaceContact(true);
 
 	// CONTACT LIGHT: iniş takımı yüzeye değdi. Motoru kesmek pilotun işidir.
 	CautionWarningComponent->SetWarning(Aether9Warnings::Contact, true);

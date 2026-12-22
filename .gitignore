@@ -7,3 +7,12 @@ Aether9_Windows_Test/
 *.sln
 *.blend1
 Kaynak_Varliklar/Yedek/
+
+# NASA asıl verileri (büyük; indirme adresleri EARTH_/LUNAR_ belgelerinde)
+Kaynak_Varliklar/09_Yorunge/NASA/
+Kaynak_Varliklar/Dunya/NASA/
+
+# Filmler: asıl videolar ve ses parçaları yalnız bilgisayarda (görüntü akışı A9_Klip dosyalarında aynen durur)
+Kaynak_Varliklar/Filmler/Asil/*.mp4
+Kaynak_Varliklar/Filmler/Ses/
+Kaynak_Varliklar/EarthSide/NASA/*.glb

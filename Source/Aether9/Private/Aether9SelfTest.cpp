@@ -4,11 +4,13 @@
 // Sonuç: Saved/A9_OzTest.txt (satır başına GECTI / KALDI). Bu bir YAZILIM testidir; gerçek kumanda testi değildir.
 
 #include "CoreMinimal.h"
+#include "Archive/A9HistoricalArchive.h"
 #include "Cockpit/BaseCockpitSwitch.h"
 #include "Cockpit/CockpitGauge.h"
 #include "Components/PrimitiveComponent.h"
 #include "Containers/Ticker.h"
 #include "Core/Aether9CVars.h"
+#include "Environment/A9CabinSubsystem.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -19,14 +21,29 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Mission/A9LandingGuideSubsystem.h"
+#include "Mission/A9FlightLog.h"
+#include "Expedition/A9ExpeditionSave.h"
+#include "Expedition/A9TrajectorySimulation.h"
+#include "Mission/A9MissionProgram.h"
 #include "Mission/A9StoryLoopSubsystem.h"
+#include "Navigation/A9NavigationSubsystem.h"
+#include "Player/A9HelmetSubsystem.h"
+#include "Engine/StaticMesh.h"
 #include "HAL/FileManager.h"
+#include "Cinematics/A9FilmSubsystem.h"
+#include "Cinematics/A9PrologueDirector.h"
+#include "HAL/FileManager.h"
+#include "Misc/Paths.h"
+#include "Sound/SoundBase.h"
 #include "UI/A9CaptionWidget.h"
 #include "UI/A9MenuSubsystem.h"
 #include "Spacecraft/CautionWarningComponent.h"
 #include "Spacecraft/FailureDirectorComponent.h"
 #include "Spacecraft/GuidanceComputerComponent.h"
 #include "Spacecraft/ShipSystemsComponent.h"
+#include "EarthReturn/A9EarthReturnController.h"
+#include "EarthReturn/A9ReentrySimulation.h"
+#include "Spacecraft/A9LandingGear.h"
 #include "Spacecraft/SpacecraftActor.h"
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
@@ -76,8 +93,58 @@ namespace
 		}
 	}
 
+	/** Dünya'ya dönüş uçuşunu baştan sona hesaplar (sahne gerekmez). */
+	FA9ReentrySimulation FlyEntry(double EntryAngle, bool bAuto, double Bank, bool bChutes, int32 Mains = 3)
+	{
+		FA9ReentrySimulation S;
+		S.EntryAngleDeg = EntryAngle; S.bAutoBank = bAuto; S.GoodMains = Mains;
+		S.Reset(20.0e6);
+		S.BankCommandDeg = Bank;
+		while (S.Fate == EA9ReentryFate::Flying && S.SimTime < 4000.0)
+		{
+			S.Advance(0.1);
+			if (bChutes && S.DrogueTime < 0.0 && S.AltitudeM < FA9ReentrySimulation::DrogueAltitudeM) { S.DeployDrogue(); }
+			if (bChutes && S.MainTime < 0.0 && S.AltitudeM < FA9ReentrySimulation::MainAltitudeM) { S.DeployMains(); }
+		}
+		return S;
+	}
+
+	void EarthReturnChecks(FA9SelfTest& X)
+	{
+		const FA9ReentrySimulation Ok = FlyEntry(-6.5, true, 0.0, true);
+		X.Check(TEXT("donus: otomatik ucus suya iner"), Ok.Fate == EA9ReentryFate::Splashed && Ok.SplashSpeed > 8.0 && Ok.SplashSpeed < 11.0, FString::Printf(TEXT("%.1f m/s"), Ok.SplashSpeed));
+		X.Check(TEXT("donus: tepe g Apollo araliginda (6-8.5)"), Ok.PeakG > 6.0 && Ok.PeakG < 8.5, FString::Printf(TEXT("%.1f g"), Ok.PeakG));
+		X.Check(TEXT("donus: tepe isi akisi 120-260 W/cm2"), Ok.PeakHeat > 120.0 && Ok.PeakHeat < 260.0, FString::Printf(TEXT("%.0f"), Ok.PeakHeat));
+		const FA9ReentrySimulation Down = FlyEntry(-6.5, false, 180.0, true);
+		X.Check(TEXT("donus: kaldirma asagi -> g siniri"), Down.Fate == EA9ReentryFate::Overload, FString::Printf(TEXT("%.1f g"), Down.PeakG));
+		const FA9ReentrySimulation Up = FlyEntry(-6.5, false, 0.0, true);
+		X.Check(TEXT("donus: kaldirma hep yukari -> sekme"), Up.Fate == EA9ReentryFate::SkippedOut, FString::Printf(TEXT("%.0f km"), Up.AltitudeM / 1000.0));
+		X.Check(TEXT("donus: dik giris -> g siniri"), FlyEntry(-9.5, true, 0.0, true).Fate == EA9ReentryFate::Overload, TEXT("-9.5"));
+		X.Check(TEXT("donus: sig giris -> sekme"), FlyEntry(-4.5, true, 0.0, true).Fate == EA9ReentryFate::SkippedOut, TEXT("-4.5"));
+		const FA9ReentrySimulation Bare = FlyEntry(-6.5, true, 0.0, false);
+		X.Check(TEXT("donus: parasutsuz carpma basari sayilmaz (>15 m/s)"), Bare.Fate == EA9ReentryFate::Splashed && Bare.SplashSpeed > 50.0, FString::Printf(TEXT("%.0f m/s"), Bare.SplashSpeed));
+		const FA9ReentrySimulation Two = FlyEntry(-6.5, true, 0.0, true, 2);
+		X.Check(TEXT("donus: iki ana parasut -> sert ama kurtulur"), Two.SplashSpeed > 11.0 && Two.SplashSpeed < 15.0, FString::Printf(TEXT("%.1f m/s"), Two.SplashSpeed));
+		int32 N = 0, Total = 0; FString Missing;
+		for (const TCHAR* A : { TEXT("Blueprints/BP_EarthReturnController"), TEXT("Blueprints/BP_HeatShieldController"), TEXT("Blueprints/BP_ParachuteController"), TEXT("Blueprints/BP_SplashdownController"), TEXT("Blueprints/BP_RecoveryController") })
+		{
+			++Total;
+			const FString Name = FPaths::GetBaseFilename(A);
+			if (LoadObject<UClass>(nullptr, *FString::Printf(TEXT("/Game/Aether9/EarthReturn/%s.%s_C"), A, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++N; } else { Missing += Name + TEXT(" "); }
+		}
+		for (const TCHAR* A : { TEXT("Data/DA_EarthReturn"), TEXT("Data/MPC_EarthReturn"), TEXT("Niagara/NS_ReEntryPlasma"), TEXT("Niagara/NS_RCSPlume"), TEXT("Niagara/NS_Splashdown"), TEXT("Niagara/NS_SplashdownRing"), TEXT("Niagara/NS_AtmosphericParticles"), TEXT("Niagara/NS_RotorWash"),
+			TEXT("Materials/HeatShield/M_HeatShield_Ablative"), TEXT("Materials/HeatShield/MI_HeatShield_PreEntry"), TEXT("Materials/HeatShield/MI_HeatShield_DuringEntry"), TEXT("Materials/HeatShield/MI_HeatShield_PostEntry"), TEXT("Materials/Ocean/M_Ocean_Base"), TEXT("Materials/Fabric/M_Parachute_Fabric"),
+			TEXT("Environments/Meshes/SM_ER_Kapsul"), TEXT("Environments/Meshes/SM_ER_ServisModulu"), TEXT("Environments/Meshes/SM_ER_Parasut"), TEXT("Environments/Meshes/SM_ER_Helikopter"), TEXT("Audio/SW_ER_Plazma"), TEXT("Audio/SW_ER_Suya_Inis") })
+		{
+			++Total;
+			if (AA9EarthReturnController::LoadPack(A)) { ++N; } else { Missing += FString(A) + TEXT(" "); }
+		}
+		X.Check(TEXT("donus: varliklar yukleniyor"), N == Total, FString::Printf(TEXT("%d / %d %s"), N, Total, *Missing));
+	}
+
 	void StaticChecks(FA9SelfTest& X)
 	{
+		EarthReturnChecks(X);
 		struct FCase { const TCHAR* Name; float V, H, A; EA9LandingVerdict Want; EA9LandingReason Why; };
 		const FCase Cases[] = {
 			{ TEXT("yumusak"), -1.2f, 0.3f, 2.f, EA9LandingVerdict::Soft, EA9LandingReason::None },
@@ -305,16 +372,18 @@ namespace
 				const FString First = Menu->GetQualityLabel(); FString Seen; bool bShadow = true;
 				const IConsoleVariable* Kademe = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Shadow.CSM.MaxCascades"));
 				const IConsoleVariable* Golge = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ShadowQuality"));
-				for (int32 i = 0; i < 3; ++i)
+				for (int32 i = 0; i < 4; ++i)
 				{
 					Menu->CycleQuality(+1); Seen += Menu->GetQualityLabel() + TEXT(" ");
 					bShadow = bShadow && Kademe && Golge && Kademe->GetInt() >= 3 && Golge->GetInt() > 0;
 				}
-				X.Check(TEXT("grafik duzeyleri: Low/Medium/High doner, golge hep acik"), bShadow && Menu->GetQualityLabel() == First && Seen.Contains(TEXT("Low")) && Seen.Contains(TEXT("Medium")) && Seen.Contains(TEXT("High")), Seen);
+				X.Check(TEXT("grafik duzeyleri: Low/Medium/High/Cinematic doner, golge hep acik"), bShadow && Seen.Contains(TEXT("Cinematic")) && Menu->GetQualityLabel() == First && Seen.Contains(TEXT("Low")) && Seen.Contains(TEXT("Medium")) && Seen.Contains(TEXT("High")), Seen);
 			}
 			{
 				int32 Var = 0, Toplam = 0; FString Eksik;
-				for (const TCHAR* L : { TEXT("OrbitGo"), TEXT("OrbitHalf"), TEXT("P63"), TEXT("Fast"), TEXT("Slow"), TEXT("Alarm"), TEXT("P64"), TEXT("P66"), TEXT("Drift"), TEXT("Alt100"), TEXT("Alt50"), TEXT("Alt20"), TEXT("Fuel60"), TEXT("Fuel30"), TEXT("FuelOut"), TEXT("Contact"), TEXT("Soft"), TEXT("Hard"), TEXT("Crash") })
+				for (const TCHAR* L : { TEXT("OrbitGo"), TEXT("OrbitHalf"), TEXT("P63"), TEXT("Fast"), TEXT("Slow"), TEXT("Alarm"), TEXT("P64"), TEXT("P66"), TEXT("Drift"), TEXT("Alt100"), TEXT("Alt50"), TEXT("Alt20"), TEXT("Fuel60"), TEXT("Fuel30"), TEXT("FuelOut"), TEXT("Contact"), TEXT("Soft"), TEXT("Hard"), TEXT("Crash"),
+					TEXT("EX_Welcome"), TEXT("EX_PreCrew"), TEXT("EX_Checks"), TEXT("EX_Count"), TEXT("EX_Tower"), TEXT("EX_MaxQ"), TEXT("EX_Stage1"), TEXT("EX_StageCrew"), TEXT("EX_Stage2"), TEXT("EX_Pitch"), TEXT("EX_Orbit"), TEXT("EX_OrbitCrew"), TEXT("EX_TliGo"), TEXT("EX_TliBurn"), TEXT("EX_TliCut"), TEXT("EX_BusTrip"), TEXT("EX_BusOk"), TEXT("EX_BusGround"), TEXT("EX_Mcc"), TEXT("EX_MccOk"), TEXT("EX_LoiGo"), TEXT("EX_LoiCrew"), TEXT("EX_LoiOk"), TEXT("EX_Undock"), TEXT("EX_Eva"), TEXT("EX_EvaCrew"), TEXT("EX_Sample"), TEXT("EX_Station"), TEXT("EX_Seismo"), TEXT("EX_Flag"), TEXT("EX_Inspect"), TEXT("EX_Oxygen"), TEXT("EX_OxygenLow"), TEXT("EX_EvaDone"), TEXT("EX_AscentGo"), TEXT("EX_AscentCrew"), TEXT("EX_AscentOk"), TEXT("EX_Range"), TEXT("EX_Fast"), TEXT("EX_Docked"), TEXT("EX_TeiGo"), TEXT("EX_TeiOk"), TEXT("EX_Vent"), TEXT("EX_VentOk"), TEXT("EX_CommCrew"), TEXT("EX_CommOk"), TEXT("EX_Lost"),
+					TEXT("ER_Coast"), TEXT("ER_Sep"), TEXT("ER_SepCrew"), TEXT("ER_Align"), TEXT("ER_Interface"), TEXT("ER_Blackout"), TEXT("ER_Reacquire"), TEXT("ER_ReadCrew"), TEXT("ER_HighG"), TEXT("ER_Skip"), TEXT("ER_Drogue"), TEXT("ER_DrogueCall"), TEXT("ER_Mains"), TEXT("ER_MainsCrew"), TEXT("ER_Ocean"), TEXT("ER_Splash"), TEXT("ER_Collar"), TEXT("ER_Heli"), TEXT("ER_Home"), TEXT("ER_Lost") })
 				{
 					++Toplam;
 					const FString Yol = FString::Printf(TEXT("/Game/_Project/Audio/A9/Telsiz/SW_A9_T_%s.SW_A9_T_%s"), L, L);
@@ -328,6 +397,205 @@ namespace
 				}
 				const bool bFont = IFileManager::Get().FileExists(*(FPaths::ProjectContentDir() / TEXT("Slate/Fonts/Archivo-Regular.ttf")));
 				X.Check(TEXT("menu varliklari ve fontu pakette"), M == 5 && bFont, FString::Printf(TEXT("varlik %d / 5, font %d"), M, bFont ? 1 : 0));
+			}
+			{
+				// Görev programı: puan kuralları ve liste tutarlılığı
+				FA9FlightLogEntry E; E.Verdict = 1; E.VerticalSpeed = -0.8f; E.HorizontalSpeed = 0.1f; E.TiltDeg = 1.f; E.bAssisted = false;
+				X.Check(TEXT("puan: yardimsiz yumusak inis = Exceptional"), UA9MissionProgram::GradeOf(UA9MissionProgram::ScoreLanding(E, -1.f)) == 3, TEXT(""));
+				E.bAssisted = true;
+				X.Check(TEXT("puan: yardimli inis en fazla Skilled"), UA9MissionProgram::GradeOf(UA9MissionProgram::ScoreLanding(E, -1.f)) == 2, TEXT(""));
+				X.Check(TEXT("puan: isaretten 60 m uzak = basarisiz"), UA9MissionProgram::GradeOf(UA9MissionProgram::ScoreLanding(E, 60.f)) == 0, TEXT(""));
+				E.Verdict = 3;
+				X.Check(TEXT("puan: kaza = 0"), UA9MissionProgram::GradeOf(UA9MissionProgram::ScoreLanding(E, -1.f)) == 0, TEXT(""));
+				{
+					// Tam sefer: yörünge benzetimi uçtan uca, kayıt ve varlıklar
+					using FSim = FA9TrajectorySimulation;
+					FSim T; T.ResetOnPad(); T.Throttle = 1.0; double PeakG = 0.0;
+					while (T.Time < 900.0 && !T.bImpact)
+					{
+						if (T.Prop <= 0.0) { if (T.Stage >= 2) { break; } T.DropStage(); T.Throttle = 1.0; }
+						if (T.Stage == 2 && T.EarthOrbit().HorizontalSpeed >= FMath::Sqrt(FSim::EarthMu / T.P.Len())) { break; }
+						T.Pitch = T.LaunchGuidance(); T.Advance(0.1); PeakG = FMath::Max(PeakG, T.GLoad);
+					}
+					T.Throttle = 0.0;
+					const FA9Orbit O = T.EarthOrbit();
+					X.Check(TEXT("sefer: kalkis 170-210 km yorungeye varir, 6 g altinda"), O.PeriapsisM > 170000.0 && O.ApoapsisM < 210000.0 && PeakG < 6.0, FString::Printf(TEXT("%.0f x %.0f km, %.1f g, %.0f s"), O.PeriapsisM / 1000.0, O.ApoapsisM / 1000.0, PeakG, T.Time));
+					T.Advance(1500.0);
+					const bool bAim = T.AimMoon(FSim::LunarOrbitM);
+					T.bPitchFromVelocity = true; T.Pitch = 0.0; T.Throttle = 1.0;
+					while (T.Throttle > 0.0 && T.EarthOrbit().bClosed && T.EarthOrbit().ApoapsisM < 5.6e8) { T.Advance(0.25); }
+					T.Throttle = 0.0; T.DropStage(); T.Advance(20.0 * 3600.0);
+					double Lo = -20.0, Hi = 20.0;
+					for (int32 i = 0; i < 34; ++i) { const double M = 0.5 * (Lo + Hi); FSim Q = T; Q.Impulse(Q.V, M); (Q.PredictMoon().PeriluneM > FSim::LunarOrbitM ? Hi : Lo) = M; }
+					T.Impulse(T.V, Lo);
+					const FA9Prediction Pm = T.PredictMoon();
+					T.Advance(Pm.PeriluneTime - 190.0);
+					T.bMoonRetro = true; T.Throttle = 1.0;
+					while (T.Throttle > 0.0 && !T.bImpact) { const FA9Orbit M = T.MoonOrbit(); if (M.HorizontalSpeed <= FMath::Sqrt(FSim::MoonMu / (FSim::MoonR + M.AltitudeM))) { break; } T.Pitch = T.InsertionGuidance(); T.Advance(0.25); }
+					T.Throttle = 0.0; T.bMoonRetro = false;
+					const FA9Orbit Mo = T.MoonOrbit();
+					X.Check(TEXT("sefer: Ay'a varir ve yorungeye girer"), bAim && Mo.bClosed && Mo.PeriapsisM > 90000.0 && Mo.ApoapsisM < 130000.0 && FMath::Abs(Lo) < 15.0, FString::Printf(TEXT("duzeltme %.1f m/s, %.0f x %.0f km, yakit %.0f kg"), Lo, Mo.PeriapsisM / 1000.0, Mo.ApoapsisM / 1000.0, T.Prop));
+					FA9AscentSimulation A; A.Throttle = 1.0; while (!A.bCrashed && A.Prop > 0.0 && A.HorizontalSpeed < A.TargetSpeed) { A.Pitch = A.Guidance(); A.Advance(0.1); }
+					FA9DockingSimulation D; double Dt_ = 0.0; while (!D.bDocked && !D.bCollision && Dt_ < 900.0) { double Fw, Rt, Up_; D.AutoInput(Fw, Rt, Up_); D.Advance(0.05, Fw, Rt, Up_); Dt_ += 0.05; }
+					X.Check(TEXT("sefer: Ay'dan kalkis yorungeye varir, kenetlenme yumusak"), A.IsInOrbit() && D.bDocked && D.ContactSpeed < 0.45, FString::Printf(TEXT("%.1f km, %.2f m/s"), A.PeriluneM() / 1000.0, D.ContactSpeed));
+					T.SetCruise(T.Prop, false); T.PlaceInLunarOrbit(FSim::LunarOrbitM, 0.0);
+					double WaitS = 0.0, Dv = 0.0; const bool bPlan = T.PlanReturn(-6.5, WaitS, Dv);
+					T.Advance(WaitS); T.bPitchFromVelocity = true; T.Pitch = 0.0; T.Throttle = 1.0;
+					for (double Got = 0.0; Got < Dv && T.Throttle > 0.0;) { Got += T.Accel() * 0.1; T.Advance(0.1); }
+					T.Throttle = 0.0;
+					const FA9Prediction Pe = T.PredictEarth();
+					X.Check(TEXT("sefer: eve donus yanmasi atmosfere ulasir, yakit yeter"), bPlan && T.Prop > 200.0 && Pe.EntryAngleDeg < -4.0 && Pe.EntryAngleDeg > -11.0, FString::Printf(TEXT("aci %.2f, kalan %.0f kg, %.0f saat"), Pe.EntryAngleDeg, T.Prop, Pe.EntryTime / 3600.0));
+					FString SaveText; const bool bSave = A9ExpeditionSave::SelfTest(SaveText);
+					X.Check(TEXT("sefer kaydi: yaz, oku, bozuk yuvadan kurtul"), bSave, SaveText);
+					int32 Have = 0, Want = 0; FString Miss;
+					for (const TCHAR* N : { TEXT("Expedition/Meshes/SM_EX_LM_Cikis"), TEXT("Expedition/Meshes/SM_EX_LM_Alt"), TEXT("Expedition/Meshes/SM_EX_Istasyon"), TEXT("Expedition/Meshes/SM_EX_Sismometre"), TEXT("Expedition/Meshes/SM_EX_Paket"), TEXT("Expedition/Meshes/SM_EX_Flama"),
+						TEXT("Expedition/Meshes/SM_EX_Tas_1"), TEXT("Expedition/Meshes/SM_EX_Tas_5"), TEXT("Expedition/Meshes/SM_EX_AlevRoket"), TEXT("Expedition/Meshes/SM_EX_AlevVakum"), TEXT("Expedition/Materials/M_EX_Duman"), TEXT("Expedition/Materials/M_EX_Ayakizi"), TEXT("Expedition/Audio/SW_EX_Roket"), TEXT("Expedition/Audio/SW_EX_Atesleme"),
+						TEXT("EarthSide/Meshes/SM_ED_Kademe1"), TEXT("EarthSide/Meshes/SM_ED_Kademe2"), TEXT("EarthSide/Meshes/SM_ED_Kademe3"), TEXT("EarthSide/Meshes/SM_ED_Gemi"), TEXT("EarthSide/Meshes/SM_ED_Kule"), TEXT("EarthSide/Meshes/SM_ED_Montaj"), TEXT("EarthSide/Meshes/SM_ED_Zemin"), TEXT("EarthSide/Meshes/SM_ED_Paletli"), TEXT("EarthSide/Meshes/SM_ED_Tanker") })
+					{
+						++Want; const FString Pth = FString(TEXT("/Game/Aether9/")) + N;
+						if (LoadObject<UObject>(nullptr, *(Pth + TEXT(".") + FPaths::GetBaseFilename(Pth)), nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++Have; } else { Miss += FString(N) + TEXT(" "); }
+					}
+					X.Check(TEXT("sefer ve firlatma alani varliklari pakette"), Have == Want, FString::Printf(TEXT("%d / %d %s"), Have, Want, *Miss));
+				}
+				bool bIds = UA9MissionProgram::All().Num() == 22;
+				for (int32 i = 0; i < UA9MissionProgram::All().Num(); ++i) { bIds = bIds && UA9MissionProgram::Find(UA9MissionProgram::All()[i].Id) == i; }
+				X.Check(TEXT("gorev listesi: 12 gorev, kimlikler tekil"), bIds, TEXT(""));
+				// Koridor meydan okumaları otomatik uçuşla kurtarılabilir olmalı; sınırın dışı olmamalı.
+				auto Fate = [](double Angle) { FA9ReentrySimulation S; S.EntryAngleDeg = Angle; S.Reset(499000.0); for (int32 i = 0; i < 200000 && S.Fate == EA9ReentryFate::Flying; ++i) { S.Advance(0.05); if (S.AltitudeM < 7300.0) { S.DeployDrogue(); } if (S.AltitudeM < 3260.0) { S.DeployMains(); } } return S.Fate; };
+				X.Check(TEXT("koridor: -7.3 ve -5.6 derece kurtarilabilir"), Fate(-7.3) == EA9ReentryFate::Splashed && Fate(-5.6) == EA9ReentryFate::Splashed, TEXT(""));
+				X.Check(TEXT("koridor: -5.2 seker, -8.0 g siniri"), Fate(-5.2) == EA9ReentryFate::SkippedOut && Fate(-8.0) == EA9ReentryFate::Overload, TEXT(""));
+				int32 V = 0;
+				for (const TCHAR* A : { TEXT("SM_VE_KaskIci"), TEXT("SM_VE_Vizor"), TEXT("SM_VE_Isaret") }) { V += LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/VisualEvolution/Meshes/%s.%s"), A, A), nullptr, LOAD_NoWarn | LOAD_Quiet) ? 1 : 0; }
+				X.Check(TEXT("kask ve isaret modelleri pakette"), V == 3, FString::Printf(TEXT("%d / 3"), V));
+				V = 0;
+				for (const TCHAR* A : { TEXT("SM_IM_KaskIci"), TEXT("SM_IM_Vizor"), TEXT("SM_IM_Kask_Kabuk"), TEXT("SM_IM_Kask_Vizor"), TEXT("SM_IM_Raf"), TEXT("SM_IM_KokpitEk") }) { V += LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Immersion/Meshes/%s.%s"), A, A), nullptr, LOAD_NoWarn | LOAD_Quiet) ? 1 : 0; }
+				{
+					const IConsoleVariable* Lag = IConsoleManager::Get().FindConsoleVariable(TEXT("p.AsyncInterpolationMultiplier"));
+					X.Check(TEXT("fizik: ekran ara degeri 4 adim gerisinden (alcalmada takilma olmaz)"), Lag && Lag->GetFloat() >= 3.9f, FString::Printf(TEXT("%.1f"), Lag ? Lag->GetFloat() : -1.f));
+					FVector GearPads[4];
+					X.Check(TEXT("inis takimi: dort ayak tabani bulunur, taban payi 429 cm"), A9LandingGear::Pads(C, GearPads) == 4 && FMath::IsNearlyEqual(C->GetTelemetryComponent()->GetFootpadOffsetCm(), 429.0, 1.0), FString::Printf(TEXT("%.0f cm"), C->GetTelemetryComponent()->GetFootpadOffsetCm()));
+				}
+				X.Check(TEXT("yeni kask ve kokpit ek modelleri pakette"), V == 6, FString::Printf(TEXT("%d / 6"), V));
+				X.Check(TEXT("gunes isini: pencereden girer, duvardan girmez"), UA9CabinSubsystem::RayThroughWindow(FVector(60, -40, 505), FVector(1, 0, 0)) && !UA9CabinSubsystem::RayThroughWindow(FVector(60, -40, 505), FVector(0, 1, 0)) && !UA9CabinSubsystem::RayThroughWindow(FVector(60, 0, 505), FVector(1, 0, 0)), TEXT(""));
+				const bool bHelmet = UA9HelmetSubsystem::IsHelmetOn();
+				UA9HelmetSubsystem::SetHelmetOn(!bHelmet); const bool bFlip = UA9HelmetSubsystem::IsHelmetOn() != bHelmet; UA9HelmetSubsystem::SetHelmetOn(bHelmet);
+				X.Check(TEXT("kask acilip kapanir"), bFlip && UA9HelmetSubsystem::IsHelmetOn() == bHelmet, TEXT(""));
+
+				// Seyrüsefer işareti: 1920x1080, 90 derece yatay görüş, kamera orijinde +X'e bakar.
+				const TArray<FVector2D> Box = { FVector2D(96, 54), FVector2D(1824, 54), FVector2D(1824, 1026), FVector2D(96, 1026) };
+				auto Mark = [&Box](const FVector& W, const FRotator& R) { return UA9NavigationSubsystem::Solve(W, FVector::ZeroVector, R.Quaternion(), 90.f, FVector2D(1920, 1080), Box); };
+				const FRotator Fwd = FRotator::ZeroRotator;
+				FA9MarkerSolution M = Mark(FVector(1000, 0, 0), Fwd);
+				X.Check(TEXT("isaret: tam onde -> ekran ortasi"), M.bInside && M.Position.Equals(FVector2D(960, 540), 0.5), M.Position.ToString());
+				M = Mark(FVector(1000, 500, 0), Fwd);
+				X.Check(TEXT("isaret: sag onde -> x 1440"), M.bInside && M.Position.Equals(FVector2D(1440, 540), 0.5), M.Position.ToString());
+				M = Mark(FVector(100, 1000, 0), Fwd);
+				X.Check(TEXT("isaret: sagda kadraj disi -> sag kenar"), !M.bInside && FMath::IsNearlyEqual(M.Position.X, 1824.0, 1.0) && M.Direction.X > 0.99, M.Position.ToString());
+				M = Mark(FVector(100, -1000, 0), Fwd);
+				X.Check(TEXT("isaret: solda kadraj disi -> sol kenar"), !M.bInside && FMath::IsNearlyEqual(M.Position.X, 96.0, 1.0), M.Position.ToString());
+				M = Mark(FVector(100, 0, 1000), Fwd);
+				X.Check(TEXT("isaret: yukarida -> ust kenar"), !M.bInside && FMath::IsNearlyEqual(M.Position.Y, 54.0, 1.0), M.Position.ToString());
+				M = Mark(FVector(100, 0, -1000), Fwd);
+				X.Check(TEXT("isaret: asagida -> alt kenar"), !M.bInside && FMath::IsNearlyEqual(M.Position.Y, 1026.0, 1.0), M.Position.ToString());
+				M = Mark(FVector(-1000, 300, 0), Fwd);
+				X.Check(TEXT("isaret: arkada saga yakin -> sag kenar, ters donmez"), !M.bInFront && !M.bInside && M.Direction.X > 0.99, M.Position.ToString());
+				M = Mark(FVector(0, 1000, 0), FRotator(0, 90, 0));
+				X.Check(TEXT("isaret: kamera hedefe donunce ortada"), M.bInside && M.Position.Equals(FVector2D(960, 540), 0.5), M.Position.ToString());
+				// 89 ve 91 derecede (kamera duzlemi) sicrama yok.
+				const FA9MarkerSolution Ma = Mark(FRotator(0, 89, 0).RotateVector(FVector(1000, 0, 0)), Fwd), Mb = Mark(FRotator(0, 91, 0).RotateVector(FVector(1000, 0, 0)), Fwd);
+				X.Check(TEXT("isaret: 90 derece gecisinde sicrama yok"), (Ma.Position - Mb.Position).Size() < 2.0, FString::Printf(TEXT("%.2f px"), (Ma.Position - Mb.Position).Size()));
+				X.Check(TEXT("yon: -10 -> 350, 725 -> 5"), FMath::IsNearlyEqual(UA9NavigationSubsystem::NormalizeHeading(-10.f), 350.f, 0.01f) && FMath::IsNearlyEqual(UA9NavigationSubsystem::NormalizeHeading(725.f), 5.f, 0.01f), TEXT(""));
+				const FVector2D Da = UA9NavigationSubsystem::ComputeDirector(FVector(0, 100, 0), FVector::ZeroVector, FQuat::Identity, 200.f, 8.f);
+				X.Check(TEXT("direktor: hedef sagda -> saga yat"), Da.X > 2.0 && FMath::Abs(Da.Y) < 0.1, Da.ToString());
+				const FVector2D Db = UA9NavigationSubsystem::ComputeDirector(FVector(0, 100, 0), FVector::ZeroVector, FRotator(0, 90, 0).Quaternion(), 200.f, 8.f);
+				X.Check(TEXT("direktor: arac hedefe donukse -> ileri yat"), Db.Y > 2.0 && FMath::Abs(Db.X) < 0.1, Db.ToString());
+				const FVector2D Dc = UA9NavigationSubsystem::ComputeDirector(FVector::ZeroVector, FVector(3, 0, 0), FQuat::Identity, 5.f, 1.f);
+				X.Check(TEXT("direktor: ileri suruklenme -> geri yat"), Dc.Y < -2.0, Dc.ToString());
+				// ---- Açılış filmi ve filmler
+				{
+					const TArray<FA9PrologueLine>& Script = UA9PrologueDirector::Lines();
+					bool bOrder = Script.Num() == 13;
+					for (int32 i = 0; i < Script.Num(); ++i) { bOrder &= Script[i].End > Script[i].Start && (i == 0 || Script[i].Start > Script[i - 1].End) && Script[i].End < UA9PrologueDirector::TitleTime; }
+					X.Check(TEXT("prolog: 13 anlatici satiri ust uste binmez"), bOrder, FString::FromInt(Script.Num()));
+					bool bVoices = LoadObject<USoundBase>(nullptr, TEXT("/Game/_Project/Audio/A9/Prolog/SW_A9_PR_Muzik.SW_A9_PR_Muzik")) != nullptr;
+					FString Late;
+					for (int32 i = 0; i < Script.Num(); ++i)
+					{
+						const FString Id = FString::Printf(TEXT("SW_A9_PR_N%02d"), i + 1);
+						const USoundBase* Take = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/_Project/Audio/A9/Prolog/%s.%s"), *Id, *Id));
+						bVoices &= Take != nullptr;
+						// Dosyada konuşmadan sonra 0.9 sn yankı kuyruğu vardır; altyazı süresi konuşmayla aynı olmalı
+						if (Take && FMath::Abs(const_cast<USoundBase*>(Take)->GetDuration() - 0.9f - (Script[i].End - Script[i].Start)) > 0.08f) { Late += Id + TEXT(" "); }
+					}
+					X.Check(TEXT("prolog: muzik ve 13 ses paketli"), bVoices, TEXT(""));
+					X.Check(TEXT("prolog: altyazi suresi sesle esit"), Late.IsEmpty(), Late);
+					bool bClips = true, bFilms = true, bInRange = true;
+					for (const FA9PrologueClip& Shot : UA9PrologueDirector::Clips()) { bInRange &= Shot.Offset + Shot.End - Shot.Start <= 10.6f && Shot.No >= 1 && Shot.No <= 9; }
+					for (const FA9Film& Reel : UA9FilmSubsystem::All())
+					{
+						const FString Dir = FPaths::ProjectContentDir() / TEXT("Movies");
+						bFilms &= IFileManager::Get().FileSize(*(Dir / UA9FilmSubsystem::FilmFile(Reel.No))) > 1000000;
+						bClips &= IFileManager::Get().FileSize(*(Dir / UA9FilmSubsystem::ClipFile(Reel.No))) > 500000;
+					}
+					X.Check(TEXT("film: dokuz anlatimli film diskte"), bFilms, TEXT(""));
+					X.Check(TEXT("film: dokuz sessiz klip diskte"), bClips, TEXT(""));
+					X.Check(TEXT("prolog: klip araliklari dosya icinde"), bInRange, TEXT(""));
+					bool bBrief = true;
+					for (const FA9MissionSpec& Spec : UA9MissionProgram::All()) { const int32 No = UA9FilmSubsystem::ForMission(Spec.Id); bBrief &= No >= 1 && No <= 9; }
+					X.Check(TEXT("film: her gorevin brifing klibi var"), bBrief, TEXT(""));
+				}
+			}
+			{
+				// Tarih arşivi: veri tam, her kayıt COMING SOON, hiçbiri başlatılamaz, arama ve süzgeç doğru
+				const FA9HistoricalArchive& Ar = FA9HistoricalArchive::Get();
+				bool bSoon = true, bFields = true, bArt = true, bOrder = true, bLinked = true;
+				TSet<FString> Ids, Used;
+				for (int32 i = 0; i < Ar.Missions.Num(); ++i)
+				{
+					const FA9HistoricalMission& H = Ar.Missions[i];
+					bSoon &= H.Status == EA9ArchiveStatus::ComingSoon && !H.CanLaunch();
+					bFields &= !H.Name.IsEmpty() && !H.Country.IsEmpty() && !H.Agency.IsEmpty() && !H.Vehicle.IsEmpty() && !H.Craft.IsEmpty() && !H.Headline.IsEmpty() && !H.Objective.IsEmpty()
+						&& !H.Significance.IsEmpty() && !H.Outcome.IsEmpty() && !H.Result.IsEmpty() && !H.ProgramTitle.IsEmpty() && H.Year >= 1957 && H.Year <= 2026 && H.Date.StartsWith(FString::FromInt(H.Year));
+					bArt &= FPaths::FileExists(FA9HistoricalArchive::ImagePath(H.Art)) && (H.Photo.IsEmpty() || FPaths::FileExists(FA9HistoricalArchive::ImagePath(H.Photo)));
+					bOrder &= i == 0 || Ar.Missions[i - 1].Date <= H.Date;
+					bLinked &= H.Simulation.IsEmpty();
+					Ids.Add(H.Id);
+					Used.Add(H.Program);
+				}
+				X.Check(TEXT("arsiv: gorev sayisi ve programlar"), Ar.Missions.Num() >= 200 && Ids.Num() == Ar.Missions.Num() && Used.Num() == Ar.Programs.Num(), FString::Printf(TEXT("%d gorev, %d program"), Ar.Missions.Num(), Used.Num()));
+				X.Check(TEXT("arsiv: her gorev COMING SOON, hicbiri baslatilamaz"), bSoon && bLinked && Ar.Missions.Num() > 0, TEXT(""));
+				X.Check(TEXT("arsiv: zorunlu alanlar dolu, tarih sirasi dogru"), bFields && bOrder, TEXT(""));
+				{
+					// Kariyer: her basamak var olan bir göreve bağlı, yıllar artıyor, sefer bölümleri geçerli
+					bool bCareer = UA9MissionProgram::Career().Num() == 10;
+					int32 Year = 1957;
+					for (const FA9CareerStep& Q : UA9MissionProgram::Career())
+					{
+						const int32 At = UA9MissionProgram::Find(Q.MissionId);
+						bCareer &= At >= 0 && Q.Year >= Year && Q.Year <= 1969;
+						Year = Q.Year;
+						if (At >= 0 && UA9MissionProgram::All()[At].Start == EA9MissionStart::Segment) { bCareer &= UA9MissionProgram::All()[At].SegTo >= UA9MissionProgram::All()[At].SegFrom && UA9MissionProgram::All()[At].SegTo < EA9ExPhase::EarthReturn; }
+					}
+					X.Check(TEXT("kariyer: on basamak, 1957-1969, hepsi oynanabilir goreve bagli"), bCareer, FString::Printf(TEXT("ilerleme %d"), UA9MissionProgram::CareerProgress()));
+				}
+				X.Check(TEXT("arsiv: her resim diskte"), bArt, TEXT(""));
+				FA9ArchiveFilter Flt;
+				Flt.Search = TEXT("apollo 11");
+				const TArray<int32> One = Ar.Query(Flt);
+				Flt = FA9ArchiveFilter(); Flt.Search = TEXT("armstrong");
+				const int32 Crew = Ar.Query(Flt).Num();
+				Flt.Search = TEXT("qzx");
+				const int32 None = Ar.Query(Flt).Num();
+				Flt = FA9ArchiveFilter(); Flt.Program = TEXT("APOLLO");
+				const int32 Apollo = Ar.Query(Flt).Num();
+				Flt.Year = 1969;
+				const int32 Apollo69 = Ar.Query(Flt).Num();
+				Flt = FA9ArchiveFilter(); Flt.Country = TEXT("India");
+				const int32 India = Ar.Query(Flt).Num();
+				Flt = FA9ArchiveFilter(); Flt.Agency = TEXT("ESA");
+				const int32 Esa = Ar.Query(Flt).Num();
+				X.Check(TEXT("arsiv: arama"), One.Num() >= 1 && Ar.Missions[One[0]].Id == TEXT("apollo-11") && Crew == 2 && None == 0, FString::Printf(TEXT("apollo 11 %d, armstrong %d"), One.Num(), Crew));
+				X.Check(TEXT("arsiv: suzgecler"), Apollo == 15 && Apollo69 == 4 && India == 5 && Esa >= 7, FString::Printf(TEXT("Apollo %d, 1969 %d, Hindistan %d, ESA %d"), Apollo, Apollo69, India, Esa));
 			}
 			Keys(GC, TEXT("R")); CW->AcknowledgeMasterAlarm();
 			Next();

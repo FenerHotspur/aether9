@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Expedition/A9ExpeditionSave.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "A9MenuSubsystem.generated.h"
 
@@ -77,8 +78,28 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
 	void ActionFinalApproach();
 
+	/** Dünya'ya dönüş görevi. */
+	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
+	void ActionEarthReturn();
+
+	/** Görev programından bir görev (UA9MissionProgram::All sırası). */
+	void ActionMission(int32 Index);
+	/** Tam sefere kayıtlı aşamadan devam. */
+	void ActionContinueExpedition();
+	void StartExpeditionAt(EA9ExPhase Phase);
+	void StartSession(bool bFromOrbit);
+
+	/** Dünya'ya dönüş bitti: ana menüye dön. */
+	void ReturnFromEarthReturn();
+
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
 	void ActionQuit();
+
+	/** Açılış filmini yeniden oynatır (yalnız ana menüden; süren görevin üstüne açılmaz). */
+	void ActionWatchIntro();
+	/** Anlatımlı film (Film Archive). Menü altta açık kalır. */
+	void ActionFilm(int32 No);
+	bool CanWatchIntro() const { return !bSessionActive; }
 
 	// ---- Ayarlar ----
 	FString GetQualityLabel() const;
@@ -88,10 +109,21 @@ public:
 	void CycleFrameLimit(int32 Direction);
 	/** Kolay mod (a9.Kolay): ASSISTED / FULL SIMULATION. */
 	FString GetAssistLabel() const;
-	void ToggleAssist();
 	/** Görev rehberi (a9.Rehber): ON / OFF. */
 	FString GetGuideLabel() const;
-	void ToggleGuide();
+	void CycleGuide(int32 Direction);
+	/** Guided / Standard / Advanced. */
+	int32 GetRealism() const;
+	void CycleRealism(int32 Direction);
+	/** Kamera ve cam nişangâhı: 0 tuş, 1 kumanda, 2 hız, 3 uzaklık, 4 geçiş, 5 nişangâh. */
+	FString GetCameraLabel(int32 Which) const;
+	void CycleCamera(int32 Which, int32 Direction);
+	/** Kask ve vizör. */
+	FString GetHelmetLabel(int32 Which) const;
+	void CycleHelmet(int32 Which, int32 Direction);
+	/** Ayrıntılı görüntü ayarları: 0 kenar yumuşatma, 1 doku, 2 gölge, 3 efekt, 4 son işlem, 5 VSync. */
+	FString GetDetailLabel(int32 Which) const;
+	void CycleDetail(int32 Which, int32 Direction);
 	/** Ses, kolay mod ve rehber seçimini GameUserSettings.ini'den okur / yazar. */
 	void LoadGameplaySettings();
 	void SaveGameplaySettings() const;
@@ -144,9 +176,12 @@ private:
 	void CapMenuFrameRate(bool bMenu);
 	void ApplyQuality();
 	int32 QualityStep = 1;
+	/** Hazır düzeyin üstüne yazılan ayrıntılar; -1 = düzeyin kendi değeri. */
+	int32 Detail[5] = { -1, -1, -1, -1, -1 };
+	int32 VSync = 0;
+	int32 DetailValue(int32 Which) const;
 	void TickMenuAudio(float RealDt);
 	bool bFocusLogged = false;
-	void StartSession(bool bFromOrbit);
 	void ApplyVolume();
 	float NextStatic = 9.f;
 	FIntPoint PendingRes = FIntPoint::ZeroValue;
