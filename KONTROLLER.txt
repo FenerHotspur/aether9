@@ -277,7 +277,7 @@ IPUCLARI
   - Konsol: ~   |   Cikis: Alt+F4
 
 YENI: PERSONEL DOSYASI (v22)
-  Ana menu > Personnel File. Q / E ya da LB / RB: sayfa   Oklar ya da yon tuslari: sec   Enter ya da A: ac, imzala
+  Ana menu > Archive > Personnel File. Q / E ya da LB / RB: sayfa   Oklar ya da yon tuslari: sec   Enter ya da A: ac, imzala
   Sertifikalar oynadikca acilir; bazilari icin alti soruluk yazili sinav vardir (5 dogru yeter).
 
 YENI: KUMANDA (v22)
