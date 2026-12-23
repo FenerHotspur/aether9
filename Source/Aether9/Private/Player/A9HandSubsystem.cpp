@@ -397,8 +397,8 @@ void UA9HandSubsystem::Walk(int32 Side, AA9SurfaceAstronaut* Walker, float Dt)
 	else if (const double Since = Walker->GetWorld()->GetTimeSeconds() - Walker->GetUsedAt(); Side == 0 && Since < 0.75)
 	{
 		const double Out = FMath::Sin(FMath::Clamp(Since / 0.75, 0.0, 1.0) * UE_DOUBLE_PI);
-		P = FMath::Lerp(P, FVector(58.0, 8.0, -20.0), Out);
-		Q = FQuat::Slerp(Q, Basis(FVector(0.96, -0.10, -0.12).GetSafeNormal(), FVector(0.1, 0.2, 0.95).GetSafeNormal()), Out);
+		P = FMath::Lerp(P, FVector(46.0, 13.0, -27.0), Out);
+		Q = FQuat::Slerp(Q, Basis(FVector(0.80, -0.32, 0.46).GetSafeNormal(), FVector(-0.45, 0.10, 0.88).GetSafeNormal()), Out);
 		Grip = EA9Grip::Press;
 		bWork = true;
 		Half = 0.04f;
