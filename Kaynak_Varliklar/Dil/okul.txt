@@ -68,3 +68,5 @@ D-PAD UP: COCKPIT|D-PAD OP: COCKPIT|D-PAD YUKARI: KOKPİT
 THE MOON|MÅNEN|AY
 DISTANCE|AFSTAND|UZAKLIK
 LEFT STICK: STEER   RT / LT: SPEED|VENSTRE STIK: STYR   RT / LT: FART|SOL ÇUBUK: YÖN VER   RT / LT: HIZ
+Breathe|Træk vejret|Nefes al
+Hold the button until the red goes away.|Hold knappen, til det røde forsvinder.|Kırmızı çekilene kadar düğmeyi basılı tut.

@@ -311,6 +311,15 @@ void UA9CinematicDirector::TickExternalZarya(const FVector& At, float Seconds)
 	TickZaryaSet(0.f);
 }
 
+AActor* UA9CinematicDirector::TickMemorySet(float Seconds)
+{
+	if (Player) { return nullptr; }
+	if (!SetActor.IsValid()) { BuildZaryaSet(); }
+	Elapsed = Seconds;
+	TickZaryaSet(0.f);
+	return SetActor.Get();
+}
+
 void UA9CinematicDirector::EndExternalZarya() { if (!Player && SetActor.IsValid()) { DestroyZaryaSet(); } }
 
 void UA9CinematicDirector::DestroyZaryaSet()

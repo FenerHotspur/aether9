@@ -3081,6 +3081,8 @@ THE SHIP DOCKS BY ITSELF	GEMİ KENDİ KENETLENİYOR
 D-PAD UP: COCKPIT	D-PAD YUKARI: KOKPİT
 DISTANCE	UZAKLIK
 LEFT STICK: STEER   RT / LT: SPEED	SOL ÇUBUK: YÖN VER   RT / LT: HIZ
+Breathe	Nefes al
+Hold the button until the red goes away.	Kırmızı çekilene kadar düğmeyi basılı tut.
 SKY MAP	gök haritası
 LOGBOOK	defter
 CALCULATOR	hesap makinesi

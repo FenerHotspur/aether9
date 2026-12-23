@@ -84,6 +84,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Carried;
 	/** Yakıt panosu: 5 ibre, 6 kol, 3 lamba. Hepsi gerçek değeri gösterir. */
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Dial;
+	/** Bütün panoların ortak malzemesi: istasyon saati (UTC) buradan yürür. */
+	UPROPERTY(Transient) TObjectPtr<class UMaterialInstanceDynamic> PanelMID;
+	void PanelClock();
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Lever;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Lamp;
 	void FuelPanel(float Dt);

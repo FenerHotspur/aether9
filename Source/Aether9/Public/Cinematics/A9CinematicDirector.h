@@ -49,6 +49,8 @@ public:
 	/** Açılış filmi aynı 1957 setini kullanır: verilen yere kurar, verilen saate getirir. */
 	void TickExternalZarya(const FVector& At, float Seconds);
 	void EndExternalZarya();
+	/** Panik anısı: seti pilotun üstünde kurar (varsa saatini ilerletir) ve döndürür. */
+	AActor* TickMemorySet(float Seconds);
 
 	float GetSetExposure() const { return SetActor.IsValid() ? 5.9f : 0.f; }
 

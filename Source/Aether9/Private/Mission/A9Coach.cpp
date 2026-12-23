@@ -375,6 +375,10 @@ void UA9CoachSubsystem::Flight(float Dt, ASpacecraftActor* Craft, AAstronautPawn
 		else if (T.TrueAltitude > 25.f) { Show(TEXT("Choose your place"), TEXT("Left stick: move. Let go and the ship lands there. Avoid big rocks and slopes."), EA9Glyph::LeftStick, 12.f); }
 		else { Show(TEXT("Almost down"), TEXT("Hands off. The computer does the rest."), EA9Glyph::Hands, 20.f); }
 		break;
+	case EA9StoryPhase::Flashback:
+		if (Story->WantsBreath()) { Show(TEXT("Breathe"), TEXT("Hold the button until the red goes away."), EA9Glyph::A); Card->Hold = Story->GetCalm(); Cooldown = 0.8f; }
+		else { LastKey.Reset(); ShowLeft = 0.f; }
+		break;
 	case EA9StoryPhase::Outcome:
 	{
 		if (Tail < 3.f) { LastKey.Reset(); ShowLeft = 0.f; break; }

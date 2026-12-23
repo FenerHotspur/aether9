@@ -3,7 +3,7 @@
 //
 //  Aşama 1  Uyanış      : karartmadan açılış, vakum tüpü/CRT ısınması, telsiz quindar + parazit, P63 alçalma başlar.
 //  Aşama 2  Gerilim     : irtifa düştükçe stres; ~P64 bölgesinde 1202 yürütücü aşırı yükü + MASTER ALARM (kırılma).
-//  Aşama 3  Geri dönüş  : zaman yavaşlar (0.06x), görüntü sepya/grenli/vinyetli 1957 filmine döner, Zarya-1
+//  Aşama 3  Geri dönüş  : zaman yavaşlar (0.06x), görüş daralır, kabin kırmızıya döner, 1957 anı kalp atışıyla araya girer; oyuncu nefesiyle çıkar, Zarya-1
 //                         "bip-bip" sinyali parazitin içinden gelir; ~9 sn sonra sert kesmeyle kokpite dönüş.
 //                         1202 hâlâ aktiftir: pilot RSET ile susturup inişi sürdürür (oynanış korunur).
 //  Aşama 4  Sonuç       : temas düşey hızına göre YUMUŞAK / SERT / KAYIP; P68 özeti DSKY'de. Ardından
@@ -104,6 +104,10 @@ public:
 	/** Test: geri dönüşü hemen başlatır. */
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Story")
 	void ForceFlashback();
+	/** Panik doruğu geçti: oyuncu nefesini toplayabilir (A basılı). */
+	bool WantsBreath() const { return Phase == EA9StoryPhase::Flashback && !bMemory && PhaseTime > PanicMemoryEnd && Calm < 1.f; }
+	float GetCalm() const { return Calm; }
+	static constexpr float PanicMemoryEnd = 8.9f;
 
 	UFUNCTION(BlueprintPure, Category = "Aether9|Story")
 	EA9StoryPhase GetPhase() const { return Phase; }
@@ -210,7 +214,6 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Aether9|Story") float StartVerticalSpeed = -20.f;
 	/** 1202 kırılmasının tetiklendiği gerçek irtifa (m). */
 	UPROPERTY(EditAnywhere, Category = "Aether9|Story") float CrisisAltitudeM = 380.f;
-	UPROPERTY(EditAnywhere, Category = "Aether9|Story") float FlashbackSeconds = 9.f;
 	UPROPERTY(EditAnywhere, Category = "Aether9|Story") float FlashbackTimeDilation = 0.06f;
 	UPROPERTY(EditAnywhere, Category = "Aether9|Story") float OutcomeHoldSeconds = 25.f;
 	/** Yakıt bittikten sonra hâlâ yüksekteyse sonucun ilan edilmesine kadar geçen süre (sn). */
@@ -223,7 +226,8 @@ private:
 	UCameraComponent* ResolveViewCamera() const;
 	void StartDescent();
 	void TickAudio(float RealDt);
-	void TickFlashbackVisual(float Alpha);
+	void TickPanic(float RealDt);
+	void ShowMemory(bool bShow, int32 View, float Seconds);
 	void EndFlashback();
 	void PlayOneShot(USoundBase* Sound, float Volume = 1.f, float Pitch = 1.f);
 	UAudioComponent* MakeLoop(USoundBase* Sound, float Volume);
@@ -314,6 +318,17 @@ private:
 	TWeakObjectPtr<ASpacecraftActor> Craft;
 	TWeakObjectPtr<UCameraComponent> FlashCamera;
 	TWeakObjectPtr<APostProcessVolume> FlashVolume;
+	/** Panik (1202): 0..1 şiddet, oyuncunun nefesiyle iner; kalp fazı atımda bir kez 1'i geçer. */
+	float Panic = 0.f;
+	float Calm = 0.f;
+	float HeartPhase = 0.f;
+	float HeartKick = 0.f;
+	float BreathHeld = 0.f;
+	bool bMemory = false;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> PanicMID;
+	UPROPERTY(Transient) TObjectPtr<USoundBase> SndHeart;
+	TWeakObjectPtr<AActor> MemoryCamera;
+	TWeakObjectPtr<AActor> PanicSavedView;
 	double DescentStartTime = 0.0;
 	FPostProcessSettings SavedPP;
 	float SavedPPWeight = 1.f;

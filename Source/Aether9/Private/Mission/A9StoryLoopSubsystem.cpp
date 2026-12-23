@@ -10,8 +10,11 @@
 #include "Player/AstronautPawn.h"
 
 #include "Audio/SpacecraftAudioComponent.h"
+#include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
+#include "Camera/HullCameraDirectorComponent.h"
 #include "Camera/PlayerCameraManager.h"
+#include "InputCoreTypes.h"
 #include "Components/AudioComponent.h"
 #include "Core/Aether9CVars.h"
 #include "Components/PrimitiveComponent.h"
@@ -208,6 +211,7 @@ void UA9StoryLoopSubsystem::LoadSounds()
 	SndQuindarOpen = LoadA9Sound(TEXT("SW_A9_QuindarAc"));
 	SndQuindarClose = LoadA9Sound(TEXT("SW_A9_QuindarKapa"));
 	SndZarya = LoadA9Sound(TEXT("SW_A9_ZaryaBip"));
+	SndHeart = LoadA9Sound(TEXT("SW_A9_Kalp"));
 	SndFlashIn = LoadA9Sound(TEXT("SW_A9_GeriDonusGiris"));
 	SndFlashOut = LoadA9Sound(TEXT("SW_A9_GeriDonusCikis"));
 	SndTubeWarm = LoadA9Sound(TEXT("SW_A9_TupIsinma"));
@@ -299,7 +303,6 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 		if (NewPhase == EA9StoryPhase::Orbit && !(GetWorld()->GetSubsystem<UA9MissionProgram>() && GetWorld()->GetSubsystem<UA9MissionProgram>()->IsPowerUpActive())) { Cine->Play(TEXT("Orbit"), 0.6f); }
 		else if (NewPhase == EA9StoryPhase::Deorbit) { Cine->Play(TEXT("Ignition"), 0.5f); }
 		else if (NewPhase == EA9StoryPhase::Descent && (Old == EA9StoryPhase::Orbit || Old == EA9StoryPhase::Deorbit)) { Cine->Play(TEXT("Surface"), 0.5f); }
-		else if (NewPhase == EA9StoryPhase::Flashback) { Cine->Play(TEXT("Zarya"), 0.42f); }
 	}
 	switch (NewPhase)
 	{
@@ -346,7 +349,7 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 	{
 		UWorld* World = GetWorld();
 		UGameplayStatics::SetGlobalTimeDilation(World, FlashbackTimeDilation);
-		PlayOneShot(SndFlashIn, 1.f);
+		Calm = BreathHeld = 0.f;
 		if (!ZaryaLoop)
 		{
 			ZaryaLoop = MakeLoop(SndZarya, 0.f);
@@ -357,7 +360,13 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 			SavedFOV = Cam->FieldOfView;
 			bPPSaved = true;
 		}
-		// sınırsız (unbound) post-process hacmi: hangi kamera aktif olursa olsun 1957 film görüntüsü uygulanır
+		if (APlayerController* PC = World->GetFirstPlayerController(); PC && Pilot && PC->GetViewTarget() != Pilot)
+		{
+			PanicSavedView = PC->GetViewTarget();   // panik hep pilotun gözünden yaşanır
+			PC->SetViewTargetWithBlend(Pilot, 0.f);
+		}
+		if (UHullCameraDirectorComponent* D = C ? C->FindComponentByClass<UHullCameraDirectorComponent>() : nullptr) { D->SetPlayerControlLocked(true); }
+		// sınırsız (unbound) post-process hacmi: 1957 karelerinin pozu ve soğuk rengi
 		FActorSpawnParameters SP;
 		SP.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 		if (APostProcessVolume* V = World->SpawnActor<APostProcessVolume>(APostProcessVolume::StaticClass(), FTransform::Identity, SP))
@@ -367,7 +376,6 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 			V->BlendWeight = 1.f;
 			FlashVolume = V;
 		}
-		Fade(0.f, 0.85f, 0.35f, false);   // kısa karartma darbesi: kesme hissi
 		break;
 	}
 
@@ -782,11 +790,11 @@ void UA9StoryLoopSubsystem::TickAudio(float RealDt)
 	}
 	if (StaticLoop)
 	{
-		StaticLoop->SetVolumeMultiplier(bFlash ? 0.45f : 0.05f);
+		StaticLoop->SetVolumeMultiplier(FMath::Max(0.05f * (1.f - Panic), 0.001f));
 	}
 	if (CabinLoop)
 	{
-		CabinVol = bFlash ? 0.06f : (bExternal ? 0.001f : 0.20f);
+		CabinVol = bFlash ? 0.02f : (bExternal ? 0.001f : 0.20f);
 		CabinLoop->SetVolumeMultiplier(FMath::Max(CabinVol * UA9RadioSubsystem::Ambient(this) * UA9SoundscapeSubsystem::Bed(this), 0.001f));
 		CabinLoop->SetLowPassFilterEnabled(true);
 		CabinLoop->SetLowPassFilterFrequency(CabinCutHz);
@@ -800,9 +808,9 @@ void UA9StoryLoopSubsystem::TickAudio(float RealDt)
 		const float S = Au ? FMath::Clamp(FMath::Max(Au->GetStress(), Pilot ? Pilot->GetStressLevel() : 0.f), 0.f, 1.f) : 0.f;
 		// Kask takılıyken nefes camın içinde döner: daha yakın ve daha yüksek. Dış kamerada kısılır.
 		const float Helmet = UA9HelmetSubsystem::IsHelmetOn() ? 1.9f : 1.f;
-		const float Target = bFlash ? 0.12f : (Au ? (0.035f + 0.16f * S) * Helmet * (bExternal ? 0.35f : 1.f) : 0.001f);
-		BreathLoop->SetVolumeMultiplier(FMath::Max(FMath::FInterpTo(BreathLoop->VolumeMultiplier, Target * UA9RadioSubsystem::Breath(this), RealDt, 1.5f), 0.0001f));
-		BreathLoop->SetPitchMultiplier(FMath::Lerp(0.9f, 1.45f, S));
+		const float Target = Panic > 0.02f ? (bMemory ? 0.05f : 0.10f + 0.34f * Panic) : (Au ? (0.035f + 0.16f * S) * Helmet * (bExternal ? 0.35f : 1.f) : 0.001f);
+		BreathLoop->SetVolumeMultiplier(FMath::Max(FMath::FInterpTo(BreathLoop->VolumeMultiplier, Target * UA9RadioSubsystem::Breath(this), RealDt, Panic > 0.02f ? 7.f : 1.5f), 0.0001f));
+		BreathLoop->SetPitchMultiplier(FMath::Lerp(0.9f, 1.75f, FMath::Max(S * 0.8f, Panic)));
 	}
 	AudioDebug = { EngineVol, RumbleVol, RCSVol, CabinVol, EngineCutHz, CabinCutHz, Th, bExternal ? 1.f : 0.f };
 	// MASTER ALARM sesi uyarı bileşenine bağlı; geri dönüş sırasında bastırılır (zaman donmuş gibi)
@@ -822,50 +830,121 @@ void UA9StoryLoopSubsystem::TickAudio(float RealDt)
 	}
 	if (ZaryaLoop)
 	{
-		ZaryaLoop->SetVolumeMultiplier(bFlash ? FMath::Max(SmoothStep01(PhaseTime / 1.5f) * 0.7f, 0.001f) : 0.001f);
+		ZaryaLoop->SetVolumeMultiplier(bMemory ? 0.75f : 0.001f);   // "bip" yalnız 1957'de duyulur
 	}
 }
 
-void UA9StoryLoopSubsystem::TickFlashbackVisual(float Alpha)
+void UA9StoryLoopSubsystem::ShowMemory(bool bShow, int32 View, float Seconds)
 {
-	const float A = FMath::Clamp(Alpha, 0.f, 1.f);
+	UWorld* World = GetWorld();
+	APlayerController* PC = World->GetFirstPlayerController();
+	UA9CinematicDirector* Cine = World->GetSubsystem<UA9CinematicDirector>();
+	if (!PC || !PC->GetPawn() || !Cine) { return; }
+	AActor* Set = bShow ? Cine->TickMemorySet(Seconds) : nullptr;
+	if (!Set) { bShow = false; }
+	if (bShow)
+	{
+		if (!MemoryCamera.IsValid())
+		{
+			FActorSpawnParameters SP;
+			SP.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+			ACameraActor* Cam = World->SpawnActor<ACameraActor>(ACameraActor::StaticClass(), Set->GetActorTransform(), SP);
+			if (!Cam) { return; }
+			Cam->GetCameraComponent()->bConstrainAspectRatio = false;
+			MemoryCamera = Cam;
+		}
+		// Zarya-1 koltuğundan üç bakış (cm, setin çerçevesi): osiloskop, yuvarlak pencere, şalterler
+		static const FVector Eye[3] = { FVector(-14, -2, -14), FVector(-8, 14, 4), FVector(2, -26, -2) };
+		static const FVector At[3] = { FVector(74, -1, -30), FVector(62, -49, 40), FVector(73, -35, -9) };
+		const int32 V = FMath::Clamp(View, 0, 2);
+		const float B = FMath::Sin(Seconds * 1.7f);   // nefesle oynayan omuzlar
+		const FVector E = Eye[V] + FVector(Seconds * 0.7f, 0.5f * FMath::PerlinNoise1D(Seconds * 1.3f), 0.6f * B);
+		FRotator R = (At[V] - E).Rotation();
+		R.Pitch += 0.5f * B; R.Roll = 1.2f * FMath::PerlinNoise1D(Seconds * 0.9f + 5.f);
+		MemoryCamera->SetActorTransform(FTransform(R, E) * Set->GetActorTransform());
+		CastChecked<ACameraActor>(MemoryCamera.Get())->GetCameraComponent()->SetFieldOfView(58.f);
+	}
+	AActor* Want = bShow ? MemoryCamera.Get() : static_cast<AActor*>(PC->GetPawn());
+	if (bShow != bMemory || (bShow && PC->GetViewTarget() != Want))
+	{
+		bMemory = bShow;
+		PC->SetViewTargetWithBlend(Want, 0.f);
+		if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); }
+	}
 	if (APostProcessVolume* V = FlashVolume.Get())
 	{
+		// 1957: kırmızı yok, soğuk ve sessiz. Poz sete sabitlenir, geri dönünce sahnenin kendi pozu konuşur.
 		FPostProcessSettings& PP = V->Settings;
-		// 1957 film negatifi: sepya, düşük doygunluk, kalın gren, ağır vinyet, hafif renk kayması
-		PP.bOverride_ColorSaturation = true;
-		PP.ColorSaturation = FMath::Lerp(FVector4(1, 1, 1, 1), FVector4(0.15f, 0.15f, 0.15f, 1.f), A);
-		PP.bOverride_ColorGain = true;
-		PP.ColorGain = FMath::Lerp(FVector4(1, 1, 1, 1), FVector4(1.55f, 1.3f, 0.92f, 1.f), A);
-		PP.bOverride_ColorContrast = true;
-		PP.ColorContrast = FMath::Lerp(FVector4(1, 1, 1, 1), FVector4(1.12f, 1.12f, 1.12f, 1.f), A);
-		PP.bOverride_FilmGrainIntensity = true;
-		PP.FilmGrainIntensity = FMath::Lerp(0.f, 0.9f, A);
-		PP.bOverride_VignetteIntensity = true;
-		PP.VignetteIntensity = FMath::Lerp(0.4f, 1.15f, A);
-		PP.bOverride_SceneFringeIntensity = true;
-		PP.SceneFringeIntensity = FMath::Lerp(0.f, 2.5f, A);
-		// eski CRT/projeksiyon titremesi
-		const float Flicker = 1.f + 0.12f * A - 0.09f * A * (0.5f + 0.5f * FMath::Sin(PhaseTime * 47.f) * FMath::Sin(PhaseTime * 13.f));
-		PP.bOverride_ColorGamma = true;
-		PP.ColorGamma = FVector4(Flicker, Flicker, Flicker, 1.f);
-		V->BlendWeight = 1.f;
-		const UA9CinematicDirector* Cine = GetWorld()->GetSubsystem<UA9CinematicDirector>();
-		const float EV = Cine ? Cine->GetSetExposure() : 0.f;
-		PP.bOverride_AutoExposureMinBrightness = PP.bOverride_AutoExposureMaxBrightness = EV > 0.f;
+		const float EV = Cine->GetSetExposure();
+		PP.bOverride_AutoExposureMinBrightness = PP.bOverride_AutoExposureMaxBrightness = PP.bOverride_AutoExposureBias = bShow;
 		PP.AutoExposureMinBrightness = PP.AutoExposureMaxBrightness = EV;
-		PP.bOverride_AutoExposureBias = EV > 0.f;
 		PP.AutoExposureBias = 0.f;
-		if (EV > 0.f) { PP.ColorSaturation = FVector4(0.55f, 0.55f, 0.55f, 1.f); }   // gerçek set: renk biraz kalsın
+		PP.bOverride_ColorSaturation = PP.bOverride_ColorGain = PP.bOverride_VignetteIntensity = bShow;
+		PP.ColorSaturation = FVector4(0.50f, 0.50f, 0.50f, 1.f);
+		PP.ColorGain = FVector4(0.86f, 0.98f, 1.12f, 1.f);
+		PP.VignetteIntensity = 0.7f;
 	}
-	if (UCameraComponent* Cam = FlashCamera.Get())
+}
+
+void UA9StoryLoopSubsystem::TickPanic(float RealDt)
+{
+	UWorld* World = GetWorld();
+	const bool bFlash = Phase == EA9StoryPhase::Flashback;
+	// Şiddet: alarmla başlar, anıda doruğa çıkar, nefesle iner. İniş sürerken de kısa bir kuyruğu kalır.
+	const float Want = Phase == EA9StoryPhase::Crisis ? 0.45f : (bFlash ? FMath::Lerp(FMath::Lerp(0.6f, 1.f, SmoothStep01(PhaseTime / 4.f)), 0.12f, SmoothStep01(Calm)) : 0.f);
+	Panic = FMath::FInterpTo(Panic, Want, RealDt, Want > Panic ? 2.4f : 1.6f);
+	if (Panic < 0.01f && Want <= 0.f)
 	{
-		Cam->SetFieldOfView(FMath::Lerp(SavedFOV, SavedFOV * 0.82f, A));
+		Panic = 0.f;
+		if (PanicMID) { PanicMID->SetScalarParameterValue(TEXT("Guc"), 0.f); }
+		if (const APlayerController* PC = World->GetFirstPlayerController(); PC && PanicMID)
+		{
+			if (UCameraComponent* Cam = PC->GetPawn() ? PC->GetPawn()->FindComponentByClass<UCameraComponent>() : nullptr) { Cam->PostProcessSettings.RemoveBlendable(PanicMID.Get()); }
+			PanicMID = nullptr;
+		}
+		return;
+	}
+	// Kalp: 95 -> 165 atım/dk. Kırmızı da bu atımla yumuşakça kabarır (saniyede 3'ten az, düşük genlik).
+	const float Hz = FMath::Lerp(95.f, 165.f, Panic) / 60.f;
+	HeartPhase += RealDt * Hz;
+	HeartKick = FMath::Max(HeartKick - RealDt * 3.2f, 0.f);
+	if (HeartPhase >= 1.f)
+	{
+		HeartPhase -= FMath::FloorToFloat(HeartPhase);
+		HeartKick = 1.f;
+		PlayOneShot(SndHeart, bMemory ? 0.25f : 0.35f + 0.65f * Panic, FMath::Lerp(0.95f, 1.08f, Panic));
+	}
+	const APlayerController* PC = World->GetFirstPlayerController();
+	UCameraComponent* Cam = PC && PC->GetPawn() ? PC->GetPawn()->FindComponentByClass<UCameraComponent>() : nullptr;
+	if (!Cam) { return; }
+	if (!PanicMID)
+	{
+		if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Cinematics/M_A9_Panik.M_A9_Panik"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { PanicMID = UMaterialInstanceDynamic::Create(M, this); Cam->PostProcessSettings.AddBlendable(PanicMID.Get(), 1.f); }
+	}
+	if (PanicMID)
+	{
+		PanicMID->SetScalarParameterValue(TEXT("Guc"), Panic);
+		PanicMID->SetScalarParameterValue(TEXT("Nabiz"), SmoothStep01(HeartKick));
+		// Buğu nefesle gelir gider: hızlı ve sığ
+		const float BreathHz = FMath::Lerp(0.28f, 0.95f, Panic);
+		BreathHeld = FMath::Frac(BreathHeld + RealDt * BreathHz);
+		PanicMID->SetScalarParameterValue(TEXT("Bugu"), Panic * (0.55f + 0.45f * FMath::Sin(BreathHeld * 2.f * UE_PI)));
+	}
+	if (bFlash && bPPSaved)
+	{
+		Cam->SetFieldOfView(SavedFOV * (1.f - 0.10f * Panic - 0.012f * SmoothStep01(HeartKick) * Panic));
 	}
 }
 
 void UA9StoryLoopSubsystem::EndFlashback()
 {
+	ShowMemory(false, 0, 0.f);
+	if (UA9CinematicDirector* Cine = GetWorld()->GetSubsystem<UA9CinematicDirector>()) { Cine->EndExternalZarya(); }
+	if (AActor* A = MemoryCamera.Get()) { A->Destroy(); }
+	MemoryCamera.Reset();
+	if (ASpacecraftActor* C = ResolveCraft()) { if (UHullCameraDirectorComponent* D = C->FindComponentByClass<UHullCameraDirectorComponent>()) { D->SetPlayerControlLocked(false); } }
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PanicSavedView.IsValid()) { PC->SetViewTargetWithBlend(PanicSavedView.Get(), 0.f); }
+	PanicSavedView.Reset();
 	if (UCameraComponent* Cam = FlashCamera.Get())
 	{
 		if (bPPSaved)
@@ -897,6 +976,7 @@ void UA9StoryLoopSubsystem::Tick(float DeltaTime)
 	}
 	const float RealDt = FMath::Min(FApp::GetDeltaTime(), 0.1f);
 	PhaseTime += RealDt;
+	if (Panic > 0.f || Phase == EA9StoryPhase::Crisis || Phase == EA9StoryPhase::Flashback) { TickPanic(RealDt); }
 
 	ASpacecraftActor* C = ResolveCraft();
 	if (bHeld)
@@ -985,22 +1065,23 @@ void UA9StoryLoopSubsystem::Tick(float DeltaTime)
 
 	case EA9StoryPhase::Flashback:
 	{
-		const float In = SmoothStep01(PhaseTime / 1.2f);
-		const float Out = SmoothStep01((FlashbackSeconds - PhaseTime) / 0.6f);
-		TickFlashbackVisual(FMath::Min(In, Out));
-		if (PhaseTime > 0.35f && PhaseTime - RealDt <= 0.35f)
+		// Anı kalp atışıyla gelir: önce bir an, sonra daha uzun. Araları saniyede 2'yi geçmez.
+		struct FCut { float At, Long; int32 View; float Clock; };
+		static const FCut Cuts[] = { { 1.30f, 0.10f, 0, 0.5f }, { 2.20f, 0.13f, 1, 0.9f }, { 3.00f, 0.18f, 2, 1.3f }, { 3.75f, 0.28f, 0, 1.7f }, { 4.50f, PanicMemoryEnd - 4.50f, 1, 2.2f } };
+		const FCut* Now = nullptr;
+		for (const FCut& K : Cuts) { if (PhaseTime >= K.At && PhaseTime < K.At + K.Long) { Now = &K; } }
+		if (Now || bMemory) { ShowMemory(Now != nullptr, Now ? Now->View : 0, Now ? Now->Clock + PhaseTime - Now->At : 0.f); }
+		if (PhaseTime > PanicMemoryEnd)
 		{
-			Fade(0.85f, 0.f, 0.9f, false);
+			// Nefes: A (ya da boşluk) basılıyken 2,6 sn'de toparlanır; basılmazsa 7 sn'de kendiliğinden.
+			const APlayerController* PC = World->GetFirstPlayerController();
+			const bool bHold = PC && (PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom) || PC->IsInputKeyDown(EKeys::SpaceBar) || PC->IsInputKeyDown(EKeys::E));
+			Calm = FMath::Min(Calm + RealDt / (bHold ? 2.6f : 7.f), 1.f);
 		}
-		if (PhaseTime >= FlashbackSeconds)
+		if (Calm >= 1.f)
 		{
 			EndFlashback();
-			PlayOneShot(SndFlashOut, 1.f);
-			Fade(1.f, 0.f, 0.45f, false);   // sert kesme: kokpite dönüş
-			if (USpacecraftAudioComponent* Au = C->GetAudio())
-			{
-				Au->AddStressImpulse(0.8f);
-			}
+			PlayOneShot(SndQuindarOpen, 0.7f);
 			SetPhase(EA9StoryPhase::Recovery);
 		}
 		break;

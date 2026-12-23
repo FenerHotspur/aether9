@@ -14,7 +14,7 @@ def doku(yol,ad,c,srgb,mx):
     eal.save_loaded_asset(x);R.setdefault('doku',[]).append([ad,x.blueprint_get_size_x(),mx]);return x
 @adim('Istasyon dokulari')
 def _():
-    doku(KI+'Dokular/T_IS_Pano.png','T_IS_Pano',T.TC_DEFAULT,True,4096);doku(KI+'Dokular/T_IS_Pano_I.png','T_IS_Pano_I',T.TC_DEFAULT,True,2048)
+    doku(KI+'Dokular/T_IS_Pano.png','T_IS_Pano',T.TC_DEFAULT,True,4096);doku(KI+'Dokular/T_IS_Pano_I.png','T_IS_Pano_I',T.TC_DEFAULT,True,2048);doku(KI+'Dokular/T_IS_Pano_M.png','T_IS_Pano_M',T.TC_MASKS,False,2048);doku(KI+'Dokular/T_IS_Pano_N.png','T_IS_Pano_N',T.TC_NORMALMAP,False,2048)
     # ambientCG (CC0), kaynak 2K; oyunda 1K
     for k,ad in(('Fabric030','Kumas'),('Rubber004','Kaucuk'),('Metal009','Metal')):
         for ek,c,s in(('NormalDX',T.TC_NORMALMAP,False),('Roughness',T.TC_MASKS,False)):
@@ -50,8 +50,13 @@ def _():
     ic('M_IS_Beyaz',BOY('.62,.60,.53'),'.52+.14*q.n(lp*.08)');ic('M_IS_Zeytin',BOY('.135,.155,.092'),'.56+.12*q.n(lp*.08)');ic('M_IS_Koyu',BOY('.040,.040,.041'),'.60');ic('M_IS_Sari',BOY('.60,.36,.030'),'.46');ic('M_IS_Turuncu',BOY('.50,.150,.018'),'.55')
     ic('M_IS_Kirmizi',BOY('.36,.030,.018'),'.42');ic('M_IS_Mavi',BOY('.040,.105,.25'),'.42');ic('M_IS_Yesil',BOY('.040,.14,.085'),'.40');ic('M_IS_Kagit',BOY('.70,.67,.58'),'.9')
     ic('M_IS_Kumas','return float3(.36,.135,.036)*(.86+.24*q.n(float3(uv*9.,1.)));','.92',ndoku=KN,olcek=5.);ic('M_IS_Kumas2','return float3(.17,.185,.125)*(.86+.24*q.n(float3(uv*9.,1.)));','.92',ndoku=KN,olcek=5.)
-    m=Mat('M_IS_Pano','Materials',two_sided=True);uv=m.n('TextureCoordinate');a=m.tp('Pano',PA);b=m.tp('PanoIsik',PI);k=m.h('return P.Sample(PSampler,uv).rgb*.86;',uv=uv,P=a);m.cik(k,'MP_BASE_COLOR');m.cik(m.n('Constant',r=.42),'MP_ROUGHNESS')
-    m.cik(m.h('return (c*float3(1.,.93,.82)*.020+I.Sample(ISampler,uv).rgb*1.15)'+PE+';',c=k,uv=uv,I=b),'MP_EMISSIVE_COLOR');m.bit()
+    m=Mat('M_IS_Pano','Materials',two_sided=True);uv=m.n('TextureCoordinate');a=m.tp('Pano',PA);b=m.tp('PanoIsik',PI);sa=m.n('ScalarParameter',parameter_name='Saat',default_value=0.);PM,PN=var('T_IS_Pano_M'),var('T_IS_Pano_N')
+    # Hücre 12'deki altı tambur penceresine hücre 43'ün rakam şeridi oturur (Tools/a9_is_doku.py SAAT); Saat = günün saniyesi, oyunun saatinden gelir.
+    TAM='float2 q=uv*4096.-float2(2048.,512.);if(q.y>136.&&q.y<250.&&q.x>50.&&q.x<460.){float X[6]={58.,118.,200.,260.,342.,402.};float s=floor(Saat),h=floor(s/3600.),d=floor(fmod(s,3600.)/60.),n=fmod(s,60.);float R[6]={floor(h/10.),fmod(h,10.),floor(d/10.),fmod(d,10.),floor(n/10.),fmod(n,10.)};for(int i=0;i<6;i++){float x=q.x-X[i];if(x>=2.&&x<52.)uv=(float2(1536.+R[i]*50.+x-2.,2560.+q.y-136.))/4096.;}}'
+    k=m.h('float2 ax=ddx(uv),ay=ddy(uv);'+TAM+'return P.SampleGrad(PSampler,uv,ax,ay).rgb*.86;',uv=uv,P=a,Saat=sa);m.cik(k,'MP_BASE_COLOR')
+    mr=m.h('return M.Sample(MSampler,uv).rgb;',uv=uv,M=m.tp('PanoMaske',PM,msk=True));m.cik(m.h('return clamp(m.r,.08,.95);',M1,m=mr),'MP_ROUGHNESS');m.cik(m.h('return m.g;',M1,m=mr),'MP_METALLIC')
+    m.cik(m.h('float3 a=D.Sample(DSampler,uv).rgb;float2 q=a.rg;if(max(q.x,q.y)<=1.01&&a.b>=0.)q=q*2.-1.;return normalize(float3(q,1.));',uv=uv,D=m.tp('PanoYuzey',PN,nrm=True)),'MP_NORMAL')
+    m.cik(m.h('float2 ax=ddx(uv),ay=ddy(uv);'+TAM+'return (c*float3(1.,.93,.82)*.020+I.SampleGrad(ISampler,uv,ax,ay).rgb*1.15)'+PE+';',c=k,uv=uv,I=b,Saat=sa),'MP_EMISSIVE_COLOR');m.bit()
     m=Mat('M_IS_Isik','Materials',shading_model=UL);m.cik(m.h('return float3(1.,.90,.74)*1.7'+PE+';'),'MP_EMISSIVE_COLOR');m.bit()
     m=Mat('M_IS_Cam','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);n=m.n('VertexNormalWS');v=m.n('CameraVectorWS')
     m.cik(m.h('float f=pow(1.-saturate(abs(dot(normalize(n),normalize(v)))),3.);return lerp(float3(.004,.006,.007),float3(.11,.13,.14),f)'+PE+';',n=n,v=v),'MP_EMISSIVE_COLOR');m.cik(m.h('return .035+.30*pow(1.-saturate(abs(dot(normalize(n),normalize(v)))),3.);',M1,n=n,v=v),'MP_OPACITY');m.bit()

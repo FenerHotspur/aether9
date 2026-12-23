@@ -16,8 +16,10 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Living/A9LunarMemory.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Mission/A9LandingGuideSubsystem.h"
 #include "Mission/A9MissionProgram.h"
+#include "Operations/A9Operations.h"
 #include "Player/AstronautPawn.h"
 #include "Sound/SoundWave.h"
 #include "UI/A9BaseBoardWidget.h"
@@ -118,6 +120,29 @@ UStaticMeshComponent* AA9OrbitalStation::Part(const TCHAR* Name, USceneComponent
 	C->bReceivesDecals = false;
 	C->RegisterComponent();
 	return C;
+}
+
+void AA9OrbitalStation::PanelClock()
+{
+	if (!PanelMID)
+	{
+		TArray<UStaticMeshComponent*> All;
+		GetComponents(All);
+		for (UStaticMeshComponent* C : All)
+		{
+			for (int32 i = 0; i < C->GetNumMaterials(); ++i)
+			{
+				UMaterialInterface* M = C->GetMaterial(i);
+				if (!M || M->GetFName() != FName(TEXT("M_IS_Pano"))) { continue; }
+				if (!PanelMID) { PanelMID = UMaterialInstanceDynamic::Create(M, this); }
+				C->SetMaterial(i, PanelMID);
+			}
+		}
+		if (!PanelMID) { return; }
+	}
+	// Oyunun tek takvimi (gün, J2000'den beri: öğlen başlar) + istasyonda geçen gerçek saniyeler
+	const double Days = A9Ops::Today(A9LunarMemory::Get().Base) + 0.5;
+	PanelMID->SetScalarParameterValue(TEXT("Saat"), static_cast<float>(FMath::Fmod((Days - FMath::FloorToDouble(Days)) * 86400.0 + Clock, 86400.0)));
 }
 
 void AA9OrbitalStation::FuelPanel(float Dt)
@@ -612,6 +637,7 @@ void AA9OrbitalStation::Tick(float DeltaSeconds)
 		}
 	}
 	FuelPanel(Dt);
+	PanelClock();
 	if (ServiceT >= 0.f)
 	{
 		ServiceT += Dt / 6.f;

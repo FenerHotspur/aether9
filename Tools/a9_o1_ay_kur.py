@@ -31,6 +31,7 @@ try:
     sp(det, "srgb", False); sp(det, "compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
     for t in (alb, nrm, det):
         sp(t, "lod_group", unreal.TextureGroup.TEXTUREGROUP_WORLD)
+        sp(t, "never_stream", True)      # ilk kareden tam çözünürlük: ara sahne bulanık kopyayla açılmaz (üçü birlikte ~36 MB)
         EAL.save_loaded_asset(t)
         out["adim"].append({"doku": t.get_name(), "boyut": [t.blueprint_get_size_x(), t.blueprint_get_size_y()]})
 

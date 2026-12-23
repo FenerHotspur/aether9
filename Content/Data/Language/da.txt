@@ -3081,6 +3081,8 @@ THE SHIP DOCKS BY ITSELF	SKIBET KOBLER SIG SELV TIL
 D-PAD UP: COCKPIT	D-PAD OP: COCKPIT
 DISTANCE	AFSTAND
 LEFT STICK: STEER   RT / LT: SPEED	VENSTRE STIK: STYR   RT / LT: FART
+Breathe	Træk vejret
+Hold the button until the red goes away.	Hold knappen, til det røde forsvinder.
 SKY MAP	himmelkort
 LOGBOOK	logbog
 CALCULATOR	lommeregner
