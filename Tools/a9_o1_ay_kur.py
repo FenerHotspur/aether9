@@ -73,17 +73,21 @@ try:
         c.set_editor_property("inputs", L)
         for ad, (n, o) in girdi.items(): C(n, o, c, ad)
         return c
-    uvh = E(unreal.MaterialExpressionTextureCoordinate, -1500, -900); dok = E(unreal.MaterialExpressionTextureObject, -1500, -760); sp(dok, "texture", det); sp(dok, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+    yer = E(unreal.MaterialExpressionLocalPosition, -1500, -900); dok = E(unreal.MaterialExpressionTextureObject, -1500, -760); sp(dok, "texture", det); sp(dok, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
     # Altigen ornekleme (uc komsu hucre, her biri kaydirilmis ve dondurulmus): doseme gorunmez. Donen hucrede egim de geri dondurulur.
     s_det = H("""struct K{float2 h(float2 p){return frac(sin(float2(dot(p,float2(127.1,311.7)),dot(p,float2(269.5,183.3))))*43758.5453);}
 float3 t(Texture2D T,SamplerState S,float2 uv,float2 dx,float2 dy,float2 c){float2 r=h(c);float a=r.x*6.2831853;float2x2 m=float2x2(cos(a),-sin(a),sin(a),cos(a));float3 q=T.SampleGrad(S,mul(m,uv)+r*13.7,mul(m,dx),mul(m,dy)).rgb;return float3(mul((q.xy-.5)*1.2,m),q.z-.5);}
 float3 s(Texture2D T,SamplerState S,float2 uv,float2 dx,float2 dy){float2 k=float2(uv.x-uv.y*.57735,uv.y*1.1547)*1.7;float2 b=floor(k);float3 f=float3(frac(k),0.);f.z=1.-f.x-f.y;float o=step(0.,-f.z),g=2.*o-1.;float3 w=float3(-f.z*g,o-f.y*g,o-f.x*g);w=w*w;w*=w;w/=w.x+w.y+w.z;
 float2 v0=b+o,v1=b+float2(o,1.-o),v2=b+float2(1.-o,o);return w.x*t(T,S,uv,dx,dy,v0)+w.y*t(T,S,uv,dx,dy,v1)+w.z*t(T,S,uv,dx,dy,v2);}};
-K z;float2 u=UV*float2(1.,.5);float kut=smoothstep(.10,.42,sin(saturate(UV.y)*3.14159));float2 dx=ddx(u),dy=ddy(u);
-float3 A=z.s(D,DSampler,u*TA,dx*TA,dy*TA),B=z.s(D,DSampler,u*TB+.37,dx*TB,dy*TB);float3 r=(A*(1.-Bl)+B*Bl)/sqrt((1.-Bl)*(1.-Bl)+Bl*Bl);
-float TC=TB*4.37;r+=z.s(D,DSampler,u*TC+.71,dx*TC,dy*TC)*.55;return r*Guc*kut;""", unreal.CustomMaterialOutputType.CMOT_FLOAT3, {"UV": (uvh, ""), "D": (dok, ""), "TA": (P("DetailTiling", 60.0, -1500, -640), ""), "TB": (P("DetailTilingB", 120.0, -1500, -540), ""), "Bl": (P("DetailBlend", 0.0, -1500, -440), ""), "Guc": (P("EgimGuc", 0.8, -1500, -340), "")}, -1150, -700)
-    egik = H("return normalize(float3(N.xy-E.xy,N.z));", unreal.CustomMaterialOutputType.CMOT_FLOAT3, {"N": (s_nrm, "RGB"), "E": (s_det, "")}, -760, 60)
-    col = H("return C*(1.+2.*E.z);", unreal.CustomMaterialOutputType.CMOT_FLOAT3, {"C": (s_alb, "RGB"), "E": (s_det, "")}, -400, -350)
+K z;float3 p=normalize(P);float3 pa=abs(p);float3 px=ddx(p),py=ddy(p);float tc=TB*4.37;
+float3 w3=pow(pa,10.);w3/=w3.x+w3.y+w3.z;float4 r=0.;float k=.1591549;float no=sqrt((1.-Bl)*(1.-Bl)+Bl*Bl);
+[unroll]for(int i=0;i<3;i++){float w=i==0?w3.x:(i==1?w3.y:w3.z);[branch]if(w>.02){float2 u=(i==0?p.yz:(i==1?p.zx:p.xy))*k,dx=(i==0?px.yz:(i==1?px.zx:px.xy))*k,dy=(i==0?py.yz:(i==1?py.zx:py.xy))*k;u+=i*.31;
+float3 q=(z.s(D,DSampler,u*TA,dx*TA,dy*TA)*(1.-Bl)+z.s(D,DSampler,u*TB+.37,dx*TB,dy*TB)*Bl)/no+z.s(D,DSampler,u*tc+.71,dx*tc,dy*tc)*.55;
+r+=w*float4(i==0?float3(0.,q.x,q.y):(i==1?float3(q.y,0.,q.x):float3(q.x,q.y,0.)),q.z);}}
+return r*Guc;""", unreal.CustomMaterialOutputType.CMOT_FLOAT4, {"P": (yer, ""), "D": (dok, ""), "TA": (P("DetailTiling", 60.0, -1500, -640), ""), "TB": (P("DetailTilingB", 120.0, -1500, -540), ""), "Bl": (P("DetailBlend", 0.0, -1500, -440), ""), "Guc": (P("EgimGuc", 0.8, -1500, -340), "")}, -1150, -700)
+    egim_y = H("return E.xyz;", unreal.CustomMaterialOutputType.CMOT_FLOAT3, {"E": (s_det, "")}, -950, -500)
+    # yüzey eğimi küre çerçevesinde bulunur (kutup ve ek yeri yok), dünyaya çevrilip gerçek haritanın normaline eklenir
+    col = H("return C*(1.+2.*E.w);", unreal.CustomMaterialOutputType.CMOT_FLOAT3, {"C": (s_alb, "RGB"), "E": (s_det, "")}, -400, -350)
     sun = E(unreal.MaterialExpressionVectorParameter, -900, 400); sp(sun, "parameter_name", "SunDir"); sp(sun, "default_value", unreal.LinearColor(-0.5, -0.6, 0.62, 0.0))
     ndl = E(unreal.MaterialExpressionDotProduct, -400, 200)
     yontem = "normal haritasi (teget->dunya)"
@@ -95,7 +99,9 @@ float TC=TB*4.37;r+=z.s(D,DSampler,u*TC+.71,dx*TC,dy*TC)*.55;return r*Guc*kut;""
             return getattr(cls, sorted(ad, key=len)[0])
         tr.set_editor_property("transform_source_type", en(unreal.MaterialVectorCoordTransformSource, "TANGENT"))
         tr.set_editor_property("transform_type", en(unreal.MaterialVectorCoordTransform, "WORLD", ("TRANSLATED", "CAMERA", "PERIODIC", "INSTANCE", "ABSOLUTE")))
-        C(egik, "", tr, ""); C(tr, "", ndl, "A")
+        C(s_nrm, "RGB", tr, "")
+        te = E(unreal.MaterialExpressionTransform, -760, -500); te.set_editor_property("transform_source_type", unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL); te.set_editor_property("transform_type", en(unreal.MaterialVectorCoordTransform, "WORLD", ("TRANSLATED", "CAMERA", "PERIODIC", "INSTANCE", "ABSOLUTE"))); C(egim_y, "", te, "")
+        egik = H("float l=length(L);float3 g=l>1e-5?normalize(W)*l:float3(0.,0.,0.);float3 n=normalize(N);return normalize(n-(g-n*dot(g,n)));", unreal.CustomMaterialOutputType.CMOT_FLOAT3, {"N": (tr, ""), "W": (te, ""), "L": (egim_y, "")}, -500, 60); C(egik, "", ndl, "A")
     except Exception:
         out["hata"].append("transform dugumu: " + traceback.format_exc()); yontem = "kose normali (yedek)"
         vn = E(unreal.MaterialExpressionVertexNormalWS, -650, 250); C(vn, "", ndl, "A")
