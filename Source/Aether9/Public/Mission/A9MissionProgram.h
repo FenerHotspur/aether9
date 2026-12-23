@@ -42,6 +42,7 @@ struct FA9MissionSpec
 	bool bBase = false;        // ay üssü: ziyaret kuralları + A9BaseSite
 	bool bVisit = false;       // eski iniş yerini ziyaret: menüde LUNAR LOG başlatır, puan yok
 	bool bHorizon = false;     // Dark Horizon: on şart kalıcı kayıtta tutmadan başlamaz
+	bool bSchool = false;      // uçuş okulu: alçakta asılı başlar, alarm ve geri dönüş yok (A9Coach)
 	bool bFree = false;        // serbest uçuş: yakıt yenilenir, puan ve kayıt yok
 	EA9ExPhase SegFrom = EA9ExPhase::Preflight;   // Start == Segment: seferin bu aşamasıyla başlar,
 	EA9ExPhase SegTo = EA9ExPhase::Complete;      // bu aşama başarıyla bitince görev biter

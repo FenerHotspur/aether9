@@ -1,6 +1,17 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
+## 2026-12-24 - Demo_v26
+### Added
+- Easy Drive, the new default flight model: the computer balances, throttles and lands. The left stick only says where to go. Gravity, mass, thrust and fuel are the same as in the other levels.
+- Flight School, the first row of Play Game for a new player: seven lessons, one button at a time, with a large card and a picture of the button (Xbox, PlayStation or keyboard).
+- One button for everything the card asks: switches, alarms, go on, fly again. No panel mode and no button combinations in Easy Drive.
+- Every switch of the dark cockpit says what it is for. Houston flips it after 30 seconds without input.
+
+### Known limits
+- Landing, the dark cockpit and the school were tested by scripts with an injected gamepad, not by a person with a real controller.
+- Docking, moon walks and the Moonbase keep their own controls.
+
 ## 2026-12-23 - Demo_v25
 ### Added
 - The first three rooms of the Mars ship ITV-01 can be entered and floated through.

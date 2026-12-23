@@ -260,6 +260,8 @@ protected:
 public:
 	/** Aracın tutulma biçimi. Sinematik / yörünge sahneleri aracı böyle sabitler; her kare hız sıfırlamak yerçekimi yüzünden kayma ve sıçrama yapıyordu. */
 	enum class EHold : uint8 { None, Position, Full };
+	/** Easy Drive: bilgisayar eğimi daha çabuk kurar (itici gücü değişmez, yalnız istenen dönüş hızı). */
+	void SetQuickTilt(bool bOn) { bQuickTilt.store(bOn, std::memory_order_relaxed); }
 	void SetHold(EHold InHold) { HoldMode.store(static_cast<uint8>(InHold), std::memory_order_relaxed); }
 
 	/** İniş takımı yüzeyde: RCS yönelim tutmayı bırakır, takım sönümler, araç durulunca park eder. Gaz verilince çözülür. */
@@ -307,6 +309,7 @@ private:
 	std::atomic<float> ActualThrottle{ 0.f };
 	std::atomic<float> RCSActivity{ 0.f };
 	std::atomic<uint8> HoldMode{ 0 };
+	std::atomic<bool> bQuickTilt{ false };
 	std::atomic<bool> bSurfaceContact{ false };
 	std::atomic<bool> bParked{ false };
 };

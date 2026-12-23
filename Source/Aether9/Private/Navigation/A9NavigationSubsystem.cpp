@@ -63,6 +63,7 @@ int32 UA9NavigationSubsystem::GetLevel() const
 {
 	const int32 Mode = CVarSight.GetValueOnGameThread();
 	if (Mode <= 0) { return 0; }
+	if (Mode == 1 && Aether9CVars::IsSimpleMode()) { return 0; }      // Easy Drive: bilgisayar uçurur; yön talimatı kafa karıştırır
 	if (Mode >= 2 || Aether9CVars::IsEasyMode()) { return 3; }
 	if (Aether9CVars::GetRealism() < 2) { return 2; }
 	const UA9CameraManager* Cam = GetWorld()->GetSubsystem<UA9CameraManager>();

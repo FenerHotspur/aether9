@@ -481,12 +481,15 @@ void UA9StoryLoopSubsystem::StartDescent()
 		return;
 	}
 	const float CurrentAlt = FMath::Max(C->GetTelemetryComponent()->GetTelemetry().TrueAltitude, 0.f);
-	const FVector Location = HomeAbove(C, StartAltitudeM, CurrentAlt);
+	const UA9MissionProgram* Plan = GetWorld()->GetSubsystem<UA9MissionProgram>();
+	const bool bSchool = Plan && Plan->GetActive() && Plan->GetActive()->bSchool;
+	const float FromM = bSchool ? 120.f : StartAltitudeM, FromVS = bSchool ? 0.f : StartVerticalSpeed;
+	const FVector Location = HomeAbove(C, FromM, CurrentAlt);
 	const FRotator Level(0.f, C->GetActorRotation().Yaw, 0.f);
 	C->SetActorLocationAndRotation(Location, Level, false, nullptr, ETeleportType::TeleportPhysics);
 	if (UPrimitiveComponent* Root = Cast<UPrimitiveComponent>(C->GetRootComponent()))
 	{
-		Root->SetPhysicsLinearVelocity(FVector(0.f, 0.f, StartVerticalSpeed * 100.f));
+		Root->SetPhysicsLinearVelocity(FVector(0.f, 0.f, FromVS * 100.f));
 		Root->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
 	}
 	C->ResetLandingState();
@@ -508,16 +511,17 @@ void UA9StoryLoopSubsystem::StartDescent()
 	if (UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>()) { Program->OnDescentStart(C, LoopStartMainFuelKg); }
 	C->GetGuidanceComputer()->SetProgram(0);
 	C->GetGuidanceComputer()->SetProgram(63);
+	if (bSchool) { bFlashbackDone = true; }
 	DescentStartTime = FPlatformTime::Seconds();
 	// O1: uzak ufuk (Ay küresi arazinin altında dev zemin olarak durur; pencerede siyah boşluk yerine ufuk)
 	if (bMoonBackdrop)
 	{
-		MoonGround = FVector(Location.X, Location.Y, Location.Z - StartAltitudeM * 100.0 - 250.0);
+		MoonGround = FVector(Location.X, Location.Y, Location.Z - FromM * 100.0 - 250.0);
 		PushSkyBodies();
 		SpawnMoon();
 		UpdateMoon(0.f, 1.f);
 	}
-	UE_LOG(LogA9Story, Display, TEXT("[A9] Alçalma: %.0f m, %.1f m/s, P63"), StartAltitudeM, StartVerticalSpeed);
+	UE_LOG(LogA9Story, Display, TEXT("[A9] Alçalma: %.0f m, %.1f m/s, P63"), FromM, FromVS);
 }
 
 void UA9StoryLoopSubsystem::HandleTouchdown(float VerticalSpeed, float HorizontalSpeed)

@@ -922,7 +922,7 @@ Faults	Arızalar
 Retries	Yeniden deneme
 #, # points each	#, her biri # puan
 Not completed	Tamamlanmadı
-Skilled	Usta
+SKILLED	ustaca
 Exceptional	Olağanüstü
 Pilot	Pilot
 Senior Pilot	Kıdemli pilot
@@ -3009,6 +3009,61 @@ Dansk	Dansk
 Türkçe	Türkçe
 Xbox	Xbox
 PlayStation	PlayStation
+Easy Drive	Kolay Sürüş
+The Computer Flies and Lands. You Only Choose Where to Go	Bilgisayar uçurur ve indirir. Sen yalnız nereye gideceğini seçersin
+Learn to Fly	Uçmayı Öğren
+Start Here. Four Minutes, One Button at a Time. Nothing Can Go Wrong	Buradan başla. Dört dakika, her seferinde tek düğme. Hiçbir şey ters gidemez
+Flight School	Uçuş Okulu
+Learn the Controls in Four Minutes. Nothing Can Go Wrong	Kumandayı dört dakikada öğren. Hiçbir şey ters gidemez
+120 m above a quiet plain. The computer holds the ship still.	Sakin bir ovanın 120 m üstü. Gemiyi bilgisayar sabit tutuyor.
+Do what the card on the screen says, one button at a time	Ekrandaki kart ne diyorsa onu yap, her seferinde tek düğme
+Welcome aboard	Gemiye hoş geldin
+You are 120 m above the Moon. The computer holds the ship still, so nothing can go wrong. Press the button.	Ay'ın 120 m üstündesin. Gemiyi bilgisayar sabit tutuyor, hiçbir şey ters gidemez. Düğmeye bas.
+Look around	Etrafına bak
+Move the right stick. Find the Moon through the window.	Sağ çubuğu oynat. Pencereden Ay'ı bul.
+Go forward	İleri git
+Push the left stick forward and keep it there. The ship is heavy. She needs a few seconds.	Sol çubuğu ileri it ve öyle tut. Gemi ağırdır, hızlanması birkaç saniye sürer.
+You are flying	Uçuyorsun
+Let go	Bırak
+Take your thumb off the stick. The ship stops by herself.	Parmağını çubuktan çek. Gemi kendi kendine durur.
+She stopped	Gemi durdu
+Left and right	Sağa ve sola
+Now push the left stick to one side.	Şimdi sol çubuğu bir yana it.
+Land	İniş
+Press the button. The computer goes down and lands. Use the left stick if you want another place.	Düğmeye bas. Bilgisayar alçalır ve iner. Başka bir yere inmek istersen sol çubuğu kullan.
+Going down	Alçalıyoruz
+Nothing to press. The engine gets louder near the ground, and dust will hide it.	Basman gereken bir şey yok. Yere yaklaşınca motorun sesi artar, toz zemini gizler.
+You landed on the Moon	Ay'a indin
+That was too hard	Çok sert oldu
+That is all you need: the left stick to go, one button to say yes. Press it to see your missions.	Gereken hepsi bu: gitmek için sol çubuk, evet demek için tek düğme. Görevlerini görmek için düğmeye bas.
+It happens. Press the button to try again.	Olur böyle şeyler. Yeniden denemek için düğmeye bas.
+The ship's first power line. It wakes the computer, the radar and the displays.	Geminin birinci elektrik hattı. Bilgisayarı, radarı ve ekranları uyandırır.
+The second power line, beside the first. It feeds the engine, the thrusters and the air pump.	İkinci elektrik hattı, birincinin yanında. Motoru, iticileri ve hava pompasını besler.
+The light behind the instruments, so you can read them.	Göstergelerin arkasındaki ışık. Onları okuyabilmen için.
+Four groups of small thrusters turn the ship. This opens the first one.	Gemiyi dört grup küçük itici döndürür. Bu, ilk grubu açar.
+The second group of small thrusters.	Küçük iticilerin ikinci grubu.
+The third group of small thrusters.	Küçük iticilerin üçüncü grubu.
+The last group of small thrusters.	Küçük iticilerin son grubu.
+Makes the big landing engine ready. The red guard stops you from doing it by accident.	Büyük iniş motorunu hazırlar. Kırmızı kapak yanlışlıkla basılmasını önler.
+Tells the computer that you are ready to fly.	Bilgisayara uçmaya hazır olduğunu söyler.
+The computer starts the engine and brakes. Look around with the right stick.	Bilgisayar motoru çalıştırıp frenler. Sağ çubukla etrafına bak.
+The computer has too much to do	Bilgisayarın işi başından aşkın
+Alarm 1202. Houston says you can go on. Press the button to clear it.	1202 alarmı. Houston devam edebileceğini söylüyor. Kapatmak için düğmeye bas.
+The computer flies and lands. Push the left stick only if you want another place.	Bilgisayar uçurur ve indirir. Yalnız başka bir yere inmek istersen sol çubuğu it.
+Choose your place	Yerini seç
+Left stick: move. Let go and the ship lands there. Avoid big rocks and slopes.	Sol çubuk: git. Bırakınca gemi oraya iner. Büyük kayalardan ve yokuşlardan uzak dur.
+Almost down	İndik sayılır
+Hands off. The computer does the rest.	Elini çek. Gerisini bilgisayar yapar.
+Press the button to take the crew home.	Ekibi eve götürmek için düğmeye bas.
+Press the button to fly again.	Yeniden uçmak için düğmeye bas.
+THE COMPUTER IS FLYING	bilgisayar uçuruyor
+THE COMPUTER WILL START THE ENGINE	motoru bilgisayar çalıştıracak
+THE COMPUTER IS BRAKING	bilgisayar frenliyor
+THE COMPUTER WILL CLEAR IT	bilgisayar kapatacak
+E: SWITCH IT ON	E: aç
+E: CHANGE TO FAN 2	E: 2. fana geç
+E: READY TO FLY	E: uçmaya hazır
+MISSION SUCCESS - *	görev başarılı - *
 SKY MAP	gök haritası
 LOGBOOK	defter
 CALCULATOR	hesap makinesi

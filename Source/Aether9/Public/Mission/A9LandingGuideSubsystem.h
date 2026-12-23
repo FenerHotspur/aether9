@@ -88,6 +88,9 @@ public:
 	/** Mesaj ünitesinde şu an yazan görev satırı. */
 	FString TaskText() const { return ShownText[1].IsEmpty() ? ShownText[0] : ShownText[1]; }
 	void ExternalSay(FName Line, bool bUrgent);
+	/** Başka görevin ekrana yazdığı görev ve düğme satırı (kokpit dışındaki büyük kart için). */
+	bool External(FString& OutTask, FString& OutHow) const { OutTask = ExternalScreen.Line2; OutHow = ExternalScreen.Line3; return bExternal; }
+	float GetStepTime() const { return StepTime; }
 
 private:
 	struct FScreen
@@ -116,6 +119,7 @@ private:
 	void TickEasyFinal(float AltitudeM);
 	void TickKeyboard(AAstronautPawn* Pilot);
 	void TickTestPilot(float Dt);
+	void TickHelper(float Dt);
 
 	void SetTarget(EA9GuideTarget NewTarget);
 	void BuildPowerUp(AAstronautPawn* Pilot, FScreen& Out);

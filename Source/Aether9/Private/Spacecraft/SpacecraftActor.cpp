@@ -2,6 +2,7 @@
 
 #include "Spacecraft/SpacecraftActor.h"
 
+#include "Mission/A9Coach.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Audio/RadioComponent.h"
 #include "Audio/SpacecraftAudioComponent.h"
@@ -383,6 +384,20 @@ void ASpacecraftActor::UpdatePilotInput(float DeltaSeconds)
 	const float Increase = SeatedPilot->GetThrottleIncreaseInput();
 	const float Decrease = SeatedPilot->GetThrottleDecreaseInput();
 
+	// Easy Drive: gaz ve denge bilgisayarda. Oyuncunun çubuğu "nereye", tetikleri "yukarı / aşağı" demektir.
+	UA9CoachSubsystem* Coach = GetWorld()->GetSubsystem<UA9CoachSubsystem>();
+	FVector2D Tilt;
+	float Lever = 0.f;
+	const bool bDrive = ControlScheme == ESpacecraftControlScheme::Landing && !bEngineStopped && Coach && Coach->Drive(this, DeltaSeconds, Stick, Increase, Decrease, Tilt, Lever);
+	FlightComponent->SetQuickTilt(bDrive);
+	if (bDrive)
+	{
+		ThrottleLever = Lever;
+		FlightComponent->SetMainThrottle(ThrottleLever);
+		FlightComponent->SetRotationInput(FVector(Tilt.X, Tilt.Y, Yaw * 0.7f));
+		FlightComponent->SetTranslationInput(FVector::ZeroVector);
+		return;
+	}
 	if (ControlScheme == ESpacecraftControlScheme::Landing)
 	{
 		if (bEngineStopped)

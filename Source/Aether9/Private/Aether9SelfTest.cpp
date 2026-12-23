@@ -4,6 +4,7 @@
 // Sonuç: Saved/A9_OzTest.txt (satır başına GECTI / KALDI). Bu bir YAZILIM testidir; gerçek kumanda testi değildir.
 
 #include "CoreMinimal.h"
+#include "Mission/A9Coach.h"
 #include "Codex/A9Codex.h"
 #include "Health/A9Health.h"
 #include "Player/A9HandSubsystem.h"
@@ -566,6 +567,8 @@ namespace
 						if (LoadObject<UObject>(nullptr, *(Pth + TEXT(".") + FPaths::GetBaseFilename(Pth)), nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++Have; } else { Miss += FString(N) + TEXT(" "); }
 					}
 					{
+						FString DriveText; const bool bDriveOk = A9Drive::SelfTest(DriveText);
+						X.Check(TEXT("Easy Drive: el degmeden iner, duz yeri bulur, birakinca durur"), bDriveOk, DriveText);
 						FString MemoryText; const bool bMemory = A9LunarMemory::SelfTest(MemoryText);
 						X.Check(TEXT("ay hafizasi: yaz, oku, bozuk yuvadan kurtul, iz paketleme"), bMemory, MemoryText);
 						int32 Rd = 0, RdAll = 1, World = 0, WithTrack = 0;
@@ -682,7 +685,7 @@ namespace
 					}
 					X.Check(TEXT("sefer ve firlatma alani varliklari pakette"), Have == Want, FString::Printf(TEXT("%d / %d %s"), Have, Want, *Miss));
 				}
-				bool bIds = UA9MissionProgram::All().Num() == 26;
+				bool bIds = UA9MissionProgram::All().Num() == 27;
 				for (int32 i = 0; i < UA9MissionProgram::All().Num(); ++i) { bIds = bIds && UA9MissionProgram::Find(UA9MissionProgram::All()[i].Id) == i; }
 				X.Check(TEXT("gorev listesi: 26 gorev, kimlikler tekil"), bIds, TEXT(""));
 				X.Check(TEXT("Dark Horizon hazir olmadan baslatilamaz, diger gorevler acik"), UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("DarkHorizon"))).IsEmpty() == (A9LunarMemory::Get().Horizon.bAuthorized && A9Horizon::IsPlayable()) && UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("Descent"))).IsEmpty(), UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("DarkHorizon"))));

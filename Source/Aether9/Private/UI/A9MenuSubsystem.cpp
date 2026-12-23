@@ -820,13 +820,15 @@ namespace
 	}
 }
 
-FString UA9MenuSubsystem::GetAssistLabel() const { return ReadCVar(TEXT("a9.Kolay"), 1) != 0 ? TEXT("Guided") : (Aether9CVars::GetRealism() < 2 ? TEXT("Standard") : TEXT("Advanced")); }
+FString UA9MenuSubsystem::GetAssistLabel() const { return Aether9CVars::IsSimpleMode() ? TEXT("Easy Drive") : ReadCVar(TEXT("a9.Kolay"), 1) != 0 ? TEXT("Guided") : (Aether9CVars::GetRealism() < 2 ? TEXT("Standard") : TEXT("Advanced")); }
 int32 UA9MenuSubsystem::GetRealism() const { return Aether9CVars::GetRealism(); }
+int32 UA9MenuSubsystem::GetFlightLevel() const { return Aether9CVars::IsSimpleMode() ? 0 : 1 + GetRealism(); }
 void UA9MenuSubsystem::CycleRealism(int32 Direction)
 {
-	const int32 Next = (GetRealism() + (Direction >= 0 ? 1 : -1) + 3) % 3;
-	if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Kolay"))) { V->Set(Next == 0 ? 1 : 0, ECVF_SetByConsole); }
-	if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.RastgeleAriza"))) { V->Set(Next == 2 ? 1 : 0, ECVF_SetByConsole); }
+	// 0 Easy Drive, 1 Guided, 2 Standard, 3 Advanced
+	const int32 Next = (GetFlightLevel() + (Direction >= 0 ? 1 : -1) + 4) % 4;
+	if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Kolay"))) { V->Set(Next == 0 ? 2 : (Next == 1 ? 1 : 0), ECVF_SetByConsole); }
+	if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.RastgeleAriza"))) { V->Set(Next == 3 ? 1 : 0, ECVF_SetByConsole); }
 	SaveGameplaySettings();
 }
 
@@ -927,7 +929,12 @@ void UA9MenuSubsystem::LoadGameplaySettings()
 	int32 Value = 0;
 	if (GConfig->GetInt(A9SettingsSection, TEXT("Assist"), Value, GGameUserSettingsIni))
 	{
-		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Kolay"))) { V->Set(Value != 0 ? 1 : 0, ECVF_SetByGameSetting); }
+		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Kolay"))) { 
+			// Easy Drive'dan önceki kayıtta 1 "en kolay" demekti: bir kez yeni en kolaya taşınır.
+			int32 Known = 0;
+			GConfig->GetInt(A9SettingsSection, TEXT("EasyDrive"), Known, GGameUserSettingsIni);
+			V->Set(Known == 0 && Value == 1 ? 2 : FMath::Clamp(Value, 0, 2), ECVF_SetByGameSetting);
+		}
 	}
 	if (GConfig->GetInt(A9SettingsSection, TEXT("Guide"), Value, GGameUserSettingsIni))
 	{
@@ -964,6 +971,7 @@ void UA9MenuSubsystem::SaveGameplaySettings() const
 	if (GIsEditor || !GConfig) { return; }
 	if (A9Save::IsTest()) { return; }      // denemeler oyuncunun ayarlarını değiştirmez
 	GConfig->SetInt(A9SettingsSection, TEXT("Assist"), ReadCVar(TEXT("a9.Kolay"), 1), GGameUserSettingsIni);
+	GConfig->SetInt(A9SettingsSection, TEXT("EasyDrive"), 1, GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("Guide"), ReadCVar(TEXT("a9.Rehber"), 1), GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("Volume"), VolumeStep, GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("Quality"), QualityStep, GGameUserSettingsIni);

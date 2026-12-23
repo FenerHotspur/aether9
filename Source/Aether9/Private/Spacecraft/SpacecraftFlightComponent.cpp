@@ -328,12 +328,14 @@ void USpacecraftFlightComponent::StepFlight(float DeltaTime, const FQuat& Rotati
 			Error.ToAxisAndAngle(Axis, Angle);
 			const FVector ErrorVec = Axis * Angle;
 			const double DeadbandRad = FMath::DegreesToRadians(static_cast<double>(AttitudeDeadbandDeg));
-			const double MaxHoldRate = FMath::DegreesToRadians(static_cast<double>(AttitudeHoldMaxRateDeg));
+			const bool bQuick = bTilt && bQuickTilt.load(std::memory_order_relaxed);
+			const double MaxHoldRate = FMath::DegreesToRadians(bQuick ? 7.0 : static_cast<double>(AttitudeHoldMaxRateDeg));
+			const double Gain = bQuick ? 1.1 : static_cast<double>(AttitudeHoldGain);
 			for (int32 Axis3 = 0; Axis3 < 3; ++Axis3)
 			{
 				const double E = ErrorVec[Axis3];
 				TargetRateLocal[Axis3] = FMath::Abs(E) > DeadbandRad
-					? FMath::Clamp((GStable ? E - FMath::Sign(E) * DeadbandRad : E) * static_cast<double>(AttitudeHoldGain), -MaxHoldRate, MaxHoldRate)
+					? FMath::Clamp((GStable ? E - FMath::Sign(E) * DeadbandRad : E) * Gain, -MaxHoldRate, MaxHoldRate)
 					: 0.0;
 			}
 			if (bTilt && FMath::Abs(Input.Rotation.Z) > 0.02) { TargetRateLocal.Z = Input.Rotation.Z * RotationInputSign.Z * MaxRate; }   // sapma hız komutu olarak kalır

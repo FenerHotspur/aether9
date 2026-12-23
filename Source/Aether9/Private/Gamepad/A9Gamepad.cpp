@@ -92,7 +92,7 @@ namespace A9Gamepad
 		const int32 C = CVarControl.GetValueOnAnyThread();
 		return C >= 1 && C <= 3 ? C : (Aether9CVars::IsEasyMode() ? 1 : 2);
 	}
-	bool IsTiltCommand() { return FlightControl() == 1; }
+	bool IsTiltCommand() { return FlightControl() == 1 || Aether9CVars::IsSimpleMode(); }
 	float RotationScale() { return (FlightControl() == 3 ? 0.35f : 1.f) * FMath::Clamp(Pct(CVarThruster), 0.3f, 1.5f); }
 	float ThrottleScale() { return FlightControl() == 3 ? 0.4f : 1.f; }
 	float TranslationScale() { return FlightControl() == 3 ? 0.4f : 1.f; }

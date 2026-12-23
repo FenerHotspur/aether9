@@ -2,6 +2,7 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Mission/A9Coach.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Crew/A9CrewGrowth.h"
 #include "Camera/CameraComponent.h"
@@ -472,7 +473,7 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 	if (APlayerController* View = GetWorld()->GetFirstPlayerController()) { View->UpdateCameraManager(0.f); }
 }
 
-bool AA9ExpeditionController::ProceedPressed() { const bool b = bProceed; bProceed = false; return b; }
+bool AA9ExpeditionController::ProceedPressed() { const bool b = bProceed; bProceed = false; return b || UA9CoachSubsystem::Use(this); }
 void AA9ExpeditionController::Proceed() { bProceed = true; if (Astronaut) { Astronaut->PressUse(); } }
 
 /** Uçuşta geçen gerçek süre bedene ve dozimetreye işlenir. Apollo gemisinde ağır egzersiz aleti yoktur. */
@@ -562,7 +563,8 @@ bool AA9ExpeditionController::NeedSwitch(const TCHAR* Id, const TCHAR* Title, FL
 	Out.L3 = bPanel ? TEXT("LOOK AT IT AND CLICK") : TEXT("PRESS TAB FOR PANEL MODE");
 	Out.Arrow = PointAt(Sw);
 	Out.Color = ExAmber;
-	if (TestPilot() && Timer > 1.6f) { Timer = 0.f; Sw->SetPosition(OnPosition); }   // oyuncunun yaptığı gibi basar
+	if (Aether9CVars::IsSimpleMode()) { Out.L3 = TEXT("E: SWITCH IT ON"); }
+	if ((TestPilot() && Timer > 1.6f) || UA9CoachSubsystem::Use(this)) { Timer = 0.f; Sw->SetPosition(OnPosition); }   // oyuncunun yaptığı gibi basar
 	return false;
 }
 
@@ -762,6 +764,7 @@ void AA9ExpeditionController::TickCoast(float Dt, FLines& Out)
 		Warp = 1.0;
 		Advance(Dt);
 		if (Air && !Air->GetPosition()) { bFanOff = true; }
+		if (Air && FanSign > 0.5f && UA9CoachSubsystem::Use(this)) { bFanOff = true; Air->SetPosition(1); }      // Easy Drive: tek düğme kapatıp açar
 		if (Air && bFanOff && Air->GetPosition())
 		{
 			bBusDone = true; ++R.FaultsHandled;
@@ -771,7 +774,7 @@ void AA9ExpeditionController::TickCoast(float Dt, FLines& Out)
 		}
 		if (FanSign >= FanWait && bFanOff) { FanWait += Dt; }      // şalter kapalıyken fan durur: süre işlemez
 		Out.L1 = FanName.IsEmpty() ? FString(TEXT("FAN 1 DRAWS TOO MUCH CURRENT")) : FanName.ToUpper() + TEXT(": FAN 1 DRAWS TOO MUCH CURRENT");
-		Out.L2 = Aether9CVars::GetRealism() >= 2 ? FString() : FString(bFanOff ? TEXT("CABIN O2 RECIRC ON: FAN 2") : TEXT("CABIN O2 RECIRC OFF, THEN ON: FAN 2"));
+		Out.L2 = Aether9CVars::GetRealism() >= 2 ? FString() : FString(Aether9CVars::IsSimpleMode() ? TEXT("E: CHANGE TO FAN 2") : bFanOff ? TEXT("CABIN O2 RECIRC ON: FAN 2") : TEXT("CABIN O2 RECIRC OFF, THEN ON: FAN 2"));
 		Out.L3 = TEXT("OR WAIT: THE BREAKER WILL OPEN");
 		if (Air && Aether9CVars::GetRealism() < 2) { Out.Arrow = PointAt(Air); }
 		Out.Color = ExAmber;

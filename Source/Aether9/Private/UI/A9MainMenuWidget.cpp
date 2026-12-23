@@ -614,6 +614,12 @@ void UA9MainMenuWidget::BuildRows()
 		break;
 
 	case EA9MenuPanel::Play:
+		if (!bInFlight && A9FlightLog::GetStat(TEXT("School")) < 1.f)
+		{
+			// Hiç uçmamış oyuncu: önce okul. Bitince satır Single Mission sayfasında kalır.
+			AddRow(I::School, K::Action, TEXT("Learn to Fly"), TEXT("Start Here. Four Minutes, One Button at a Time. Nothing Can Go Wrong"));
+			Rows.Last().Param = FMath::Max(UA9MissionProgram::Find(TEXT("School")), 0);
+		}
 		if (!bInFlight && A9FlightLog::GetStat(TEXT("Landings")) < 1.f)
 		{
 			// Yeni kariyerin sırası: karanlık kokpit, sonra kısa bir iniş. İlk inişten sonra yerini "Continue" alır.
@@ -1150,8 +1156,8 @@ void UA9MainMenuWidget::RefreshValues()
 		}
 		if (R.Item == EA9MenuItem::FlightModel && Owner.IsValid())
 		{
-			static const TCHAR* About[3] = { TEXT("Real Lunar Gravity, Craft Levels Itself, No Failures"), TEXT("Real Lunar Gravity, You Hold the Attitude, No Random Failures"), TEXT("Standard, Plus Random Failures and Navigation Error") };
-			R.Description = About[FMath::Clamp(Owner->GetRealism(), 0, 2)];
+			static const TCHAR* About[4] = { TEXT("The Computer Flies and Lands. You Only Choose Where to Go"), TEXT("Real Lunar Gravity, Craft Levels Itself, No Failures"), TEXT("Real Lunar Gravity, You Hold the Attitude, No Random Failures"), TEXT("Standard, Plus Random Failures and Navigation Error") };
+			R.Description = About[FMath::Clamp(Owner->GetFlightLevel(), 0, 3)];
 		}
 	}
 }
@@ -1270,7 +1276,14 @@ void UA9MainMenuWidget::ActivateSelected()
 	if (ActivateCampaign(Rows[Index].Item)) { return; }
 	switch (Rows[Index].Item)
 	{
-	case I::Play: O->PlayUISound(EA9UISound::Confirm); OpenPanel(!O->IsSessionActive() && A9Career::NeedsForm() ? EA9MenuPanel::Join : EA9MenuPanel::Play); break;
+	case I::Play: O->PlayUISound(EA9UISound::Confirm); OpenPanel(!O->IsSessionActive() && A9Career::NeedsForm() && (A9FlightLog::GetStat(TEXT("School")) > 0.f || A9FlightLog::GetStat(TEXT("Landings")) > 0.f) ? EA9MenuPanel::Join : EA9MenuPanel::Play); break;
+	case I::School:
+	{
+		O->PlayUISound(EA9UISound::Confirm);
+		const int32 Which = Rows[Index].Param;
+		RunAfterFade([W, Which]() { if (W.IsValid()) { W->ActionMission(Which); } });
+		break;
+	}
 	case I::NextStep: O->PlayUISound(EA9UISound::Confirm); BriefIndex = FMath::Clamp(Rows[Index].Param, 0, UA9MissionProgram::All().Num() - 1); OpenPanel(EA9MenuPanel::Briefing); break;
 	case I::Options: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Settings); break;
 	case I::Missions: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Missions); break;

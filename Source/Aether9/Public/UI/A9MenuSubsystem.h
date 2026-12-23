@@ -122,6 +122,8 @@ public:
 	void CycleGuide(int32 Direction);
 	/** Guided / Standard / Advanced. */
 	int32 GetRealism() const;
+	/** 0 Easy Drive, 1 Guided, 2 Standard, 3 Advanced. */
+	int32 GetFlightLevel() const;
 	void CycleRealism(int32 Direction);
 	/** Kamera ve cam nişangâhı: 0 tuş, 1 kumanda, 2 hız, 3 uzaklık, 4 geçiş, 5 nişangâh. */
 	FString GetCameraLabel(int32 Which) const;

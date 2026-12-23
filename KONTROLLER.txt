@@ -1,7 +1,14 @@
 AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development)
 ==============================================================================
 
-YENI: DEMO v25 (23 ARALIK 2026)
+YENI: DEMO v26 (24 ARALIK 2026)  -  ILK KEZ OYNUYORSAN YALNIZ BUNU OKU
+  1. Play Game > Learn to Fly (Ucmayi Ogren). Dort dakika surer, her seferinde tek dugme ogretir.
+  2. Sol cubuk = git.   A = ekrandaki kart ne diyorsa onu yap.   Sag cubuk = etrafa bak.
+  Klavyede: W A S D = git, E = karttaki is, fare = bak.
+  Kolay Surus varsayilandir: denge, gaz ve inis bilgisayardadir. Istersen RT yukari, LT daha hizli asagi.
+  Zorlugu degistirmek: Options > Flight > Flight Model (Easy Drive, Guided, Standard, Advanced).
+
+ONCEKI: DEMO v25 (23 ARALIK 2026)
   Mars gemisi    Ay ussu kurulup gemi yorungede tamamlaninca icine girilir (E). Ucus guvertesi, mutfak, gecit: W A S D, Bosluk / C ile suzul.
   Sohbet         Ekip gemide kendi arasinda konusur. Sana soz gelince 1 ya da 2 ile yanit ver; susmak da yanittir. Hatirlarlar.
                  Turkce bilgisayar sesi kurulu degilse Ingilizce konusurlar, altyazi Turkce kalir.

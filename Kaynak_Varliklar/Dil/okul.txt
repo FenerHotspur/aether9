@@ -1,0 +1,59 @@
+; Easy Drive ve uçuş okulu (A9Coach)
+Easy Drive|Let kørsel|Kolay Sürüş
+The Computer Flies and Lands. You Only Choose Where to Go|Computeren flyver og lander. Du vælger kun, hvor I skal hen|Bilgisayar uçurur ve indirir. Sen yalnız nereye gideceğini seçersin
+Learn to Fly|Lær at flyve|Uçmayı Öğren
+Start Here. Four Minutes, One Button at a Time. Nothing Can Go Wrong|Start her. Fire minutter, én knap ad gangen. Intet kan gå galt|Buradan başla. Dört dakika, her seferinde tek düğme. Hiçbir şey ters gidemez
+Flight School|Flyveskole|Uçuş Okulu
+Learn the Controls in Four Minutes. Nothing Can Go Wrong|Lær styringen på fire minutter. Intet kan gå galt|Kumandayı dört dakikada öğren. Hiçbir şey ters gidemez
+120 m above a quiet plain. The computer holds the ship still.|120 m over en stille slette. Computeren holder skibet stille.|Sakin bir ovanın 120 m üstü. Gemiyi bilgisayar sabit tutuyor.
+Do what the card on the screen says, one button at a time|Gør det, kortet på skærmen siger, én knap ad gangen|Ekrandaki kart ne diyorsa onu yap, her seferinde tek düğme
+None. Results are not recorded|Ingen. Resultater gemmes ikke|Yok. Sonuç kaydedilmez
+Welcome aboard|Velkommen om bord|Gemiye hoş geldin
+You are 120 m above the Moon. The computer holds the ship still, so nothing can go wrong. Press the button.|I er 120 m over Månen. Computeren holder skibet stille, så intet kan gå galt. Tryk på knappen.|Ay'ın 120 m üstündesin. Gemiyi bilgisayar sabit tutuyor, hiçbir şey ters gidemez. Düğmeye bas.
+Good|Godt|Güzel
+Look around|Se dig omkring|Etrafına bak
+Move the right stick. Find the Moon through the window.|Bevæg højre stik. Find Månen gennem vinduet.|Sağ çubuğu oynat. Pencereden Ay'ı bul.
+Go forward|Fremad|İleri git
+Push the left stick forward and keep it there. The ship is heavy. She needs a few seconds.|Skub venstre stik frem, og hold det der. Skibet er tungt. Det tager et par sekunder.|Sol çubuğu ileri it ve öyle tut. Gemi ağırdır, hızlanması birkaç saniye sürer.
+You are flying|Du flyver|Uçuyorsun
+Let go|Slip|Bırak
+Take your thumb off the stick. The ship stops by herself.|Tag tommelfingeren væk fra stikket. Skibet stopper selv.|Parmağını çubuktan çek. Gemi kendi kendine durur.
+She stopped|Skibet står stille|Gemi durdu
+Left and right|Venstre og højre|Sağa ve sola
+Now push the left stick to one side.|Skub nu venstre stik til den ene side.|Şimdi sol çubuğu bir yana it.
+Land|Land|İniş
+Press the button. The computer goes down and lands. Use the left stick if you want another place.|Tryk på knappen. Computeren går ned og lander. Brug venstre stik, hvis du vil et andet sted hen.|Düğmeye bas. Bilgisayar alçalır ve iner. Başka bir yere inmek istersen sol çubuğu kullan.
+Going down|På vej ned|Alçalıyoruz
+Nothing to press. The engine gets louder near the ground, and dust will hide it.|Du skal ikke trykke på noget. Motoren larmer mere tæt på jorden, og støv skjuler den.|Basman gereken bir şey yok. Yere yaklaşınca motorun sesi artar, toz zemini gizler.
+You landed on the Moon|Du landede på Månen|Ay'a indin
+That was too hard|Det var for hårdt|Çok sert oldu
+That is all you need: the left stick to go, one button to say yes. Press it to see your missions.|Mere skal du ikke bruge: venstre stik for at flyve, én knap for at sige ja. Tryk for at se dine missioner.|Gereken hepsi bu: gitmek için sol çubuk, evet demek için tek düğme. Görevlerini görmek için düğmeye bas.
+It happens. Press the button to try again.|Det sker. Tryk på knappen for at prøve igen.|Olur böyle şeyler. Yeniden denemek için düğmeye bas.
+The ship's first power line. It wakes the computer, the radar and the displays.|Skibets første strømskinne. Den vækker computeren, radaren og skærmene.|Geminin birinci elektrik hattı. Bilgisayarı, radarı ve ekranları uyandırır.
+The second power line, beside the first. It feeds the engine, the thrusters and the air pump.|Den anden strømskinne ved siden af den første. Den forsyner motoren, styreraketterne og luftpumpen.|İkinci elektrik hattı, birincinin yanında. Motoru, iticileri ve hava pompasını besler.
+The light behind the instruments, so you can read them.|Lyset bag instrumenterne, så du kan læse dem.|Göstergelerin arkasındaki ışık. Onları okuyabilmen için.
+Four groups of small thrusters turn the ship. This opens the first one.|Fire grupper små styreraketter drejer skibet. Den her åbner den første.|Gemiyi dört grup küçük itici döndürür. Bu, ilk grubu açar.
+The second group of small thrusters.|Den anden gruppe små styreraketter.|Küçük iticilerin ikinci grubu.
+The third group of small thrusters.|Den tredje gruppe små styreraketter.|Küçük iticilerin üçüncü grubu.
+The last group of small thrusters.|Den sidste gruppe små styreraketter.|Küçük iticilerin son grubu.
+Makes the big landing engine ready. The red guard stops you from doing it by accident.|Gør den store landingsmotor klar. Den røde skærm forhindrer, at det sker ved et uheld.|Büyük iniş motorunu hazırlar. Kırmızı kapak yanlışlıkla basılmasını önler.
+Tells the computer that you are ready to fly.|Fortæller computeren, at du er klar til at flyve.|Bilgisayara uçmaya hazır olduğunu söyler.
+The computer starts the engine and brakes. Look around with the right stick.|Computeren starter motoren og bremser. Se dig omkring med højre stik.|Bilgisayar motoru çalıştırıp frenler. Sağ çubukla etrafına bak.
+The computer has too much to do|Computeren har for meget at lave|Bilgisayarın işi başından aşkın
+Alarm 1202. Houston says you can go on. Press the button to clear it.|Alarm 1202. Houston siger, at I kan fortsætte. Tryk på knappen for at slukke den.|1202 alarmı. Houston devam edebileceğini söylüyor. Kapatmak için düğmeye bas.
+The computer flies and lands. Push the left stick only if you want another place.|Computeren flyver og lander. Skub kun til venstre stik, hvis du vil et andet sted hen.|Bilgisayar uçurur ve indirir. Yalnız başka bir yere inmek istersen sol çubuğu it.
+Choose your place|Vælg dit sted|Yerini seç
+Left stick: move. Let go and the ship lands there. Avoid big rocks and slopes.|Venstre stik: flyt. Slip, og skibet lander der. Undgå store sten og skråninger.|Sol çubuk: git. Bırakınca gemi oraya iner. Büyük kayalardan ve yokuşlardan uzak dur.
+Almost down|Næsten nede|İndik sayılır
+Hands off. The computer does the rest.|Slip styringen. Computeren klarer resten.|Elini çek. Gerisini bilgisayar yapar.
+Press the button to take the crew home.|Tryk på knappen for at tage besætningen hjem.|Ekibi eve götürmek için düğmeye bas.
+Press the button to fly again.|Tryk på knappen for at flyve igen.|Yeniden uçmak için düğmeye bas.
+THE COMPUTER IS FLYING|computeren flyver|bilgisayar uçuruyor
+THE COMPUTER WILL START THE ENGINE|computeren starter motoren|motoru bilgisayar çalıştıracak
+THE COMPUTER IS BRAKING|computeren bremser|bilgisayar frenliyor
+THE COMPUTER WILL CLEAR IT|computeren slukker den|bilgisayar kapatacak
+E: SWITCH IT ON|E: tænd den|E: aç
+E: CHANGE TO FAN 2|E: skift til blæser 2|E: 2. fana geç
+E: READY TO FLY|E: klar til at flyve|E: uçmaya hazır
+MISSION SUCCESS - *|missionen lykkedes - *|görev başarılı - *
+SKILLED|dygtigt|ustaca

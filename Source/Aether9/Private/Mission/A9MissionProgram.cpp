@@ -121,6 +121,10 @@ const TArray<FA9MissionSpec>& UA9MissionProgram::All()
 			TEXT("One main parachute is damaged."), TEXT("Bring the crew down on the other two"), TEXT("12 g for the crew, 15 m/s into the water"), EA9MissionStart::EarthReturn);
 		S->bChallenge = true; S->Fault = TEXT("ana1");
 
+		S = &Add(TEXT("School"), TEXT("Flight School"), TEXT("Learn the Controls in Four Minutes. Nothing Can Go Wrong"),
+			TEXT("120 m above a quiet plain. The computer holds the ship still."), TEXT("Do what the card on the screen says, one button at a time"), TEXT("None. Results are not recorded"), EA9MissionStart::Approach);
+		S->bFree = true; S->bSchool = true;
+
 		// ---- Kariyer uçuşları: kurgu. Gerçek olaylar Career() listesinde.
 		S = &Add(TEXT("CFirstOrbit"), TEXT("First Climb"), TEXT("From the Launch Pad to Earth Orbit"), TEXT("A cold rocket on the pad. Nobody in this program has flown one yet."),
 			TEXT("Power the cabin, ride three stages and reach a stable orbit"), TEXT("Stay close to the line in thick air. Low point above 120 km"), EA9MissionStart::Segment);

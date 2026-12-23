@@ -261,7 +261,7 @@ void UA9LandingGuideSubsystem::ShowUnit(bool bShow)
 void UA9LandingGuideSubsystem::SetScreen(const FScreen& S)
 {
 	const FString Arrow = CVarGuide.GetValueOnGameThread() >= 2 ? S.Arrow : FString();
-	const FString Line2 = A9Gamepad::Names(S.Line2).ToUpper(), Line3 = A9Gamepad::Names(S.Line3).ToUpper();   // PlayStation kumandasında düğme adları
+	const FString Line2 = A9Gamepad::Names(S.Line2).ToUpper(), Line3 = (S.Line3.StartsWith(TEXT("E: ")) ? A9Gamepad::Prompt(S.Line3) : A9Gamepad::Names(S.Line3)).ToUpper();   // PlayStation kumandasında düğme adları
 	const FString* New[4] = { &S.Line1, &Line2, &Line3, &Arrow };
 	if (ShownText[1] != S.Line2 || ShownText[0] != S.Line1)
 	{
@@ -539,6 +539,16 @@ void UA9LandingGuideSubsystem::Tick(float DeltaTime)
 	SetScreen(S);
 	TickRadio();
 	if (CVarPilot.GetValueOnGameThread() != 0) { TickTestPilot(Dt); }
+	else if (Aether9CVars::IsSimpleMode()) { TickHelper(Dt); }
+}
+
+/** Easy Drive: yörünge freni, bilgisayar alarmı ve uyarı sesi oyuncudan beklenmez. */
+void UA9LandingGuideSubsystem::TickHelper(float Dt)
+{
+	ASpacecraftActor* C = Craft.Get();
+	if (Step == EA9GuideStep::OrbitBurn && StepTime > 6.f) { C->SetThrottleLever(C->GetThrottleLever() + 0.3f * Dt); }
+	if (Step == EA9GuideStep::Alarm && StepTime > 5.f) { C->GetGuidanceComputer()->PressKey(EDSKYKey::Reset); C->GetCautionWarningComponent()->AcknowledgeMasterAlarm(); }
+	if (Step != EA9GuideStep::Alarm && Step != EA9GuideStep::Result && StepTime > 3.f && C->GetCautionWarningComponent()->IsMasterAlarmActive()) { C->GetCautionWarningComponent()->AcknowledgeMasterAlarm(); }
 }
 
 void UA9LandingGuideSubsystem::BuildPowerUp(AAstronautPawn* Pilot, FScreen& Out)
@@ -552,6 +562,7 @@ void UA9LandingGuideSubsystem::BuildPowerUp(AAstronautPawn* Pilot, FScreen& Out)
 	const bool bPanel = Pilot->GetControlMode() == EAstronautControlMode::Panel;
 	Out.Line3 = bLast ? (bLastInputPad ? TEXT("D-PAD RIGHT: PRO") : TEXT("ENTER: PRO"))
 		: (bPanel ? (bLastInputPad ? TEXT("STICK: CHOOSE   A: USE") : TEXT("LOOK AT IT AND CLICK")) : (bLastInputPad ? TEXT("PRESS Y FOR PANEL MODE") : TEXT("PRESS TAB FOR PANEL MODE")));
+	if (Aether9CVars::IsSimpleMode()) { Out.Line3 = bLast ? TEXT("E: READY TO FLY") : TEXT("E: SWITCH IT ON"); }
 	Out.Color = ColAmber;
 	// Yön: şalter bakış alanının neresinde?
 	if (const ABaseCockpitSwitch* Sw = UA9MissionProgram::FindSwitch(Craft.Get(), Steps[I].SwitchId))
@@ -563,18 +574,20 @@ void UA9LandingGuideSubsystem::BuildPowerUp(AAstronautPawn* Pilot, FScreen& Out)
 		{
 			const FVector2D H = Pilot->GetHeadAngles();
 			const double DY = Y - H.X, DP = P - H.Y;
-			if (FMath::Abs(DY) > 14.0) { Out.Arrow = DY > 0.0 ? TEXT("> > >") : TEXT("< < <"); if (!bPanel && !bLast) { Out.Line3 += DY > 0.0 ? TEXT("   LOOK RIGHT") : TEXT("   LOOK LEFT"); } }
-			else if (FMath::Abs(DP) > 12.0) { Out.Arrow = DP > 0.0 ? TEXT("^") : TEXT("v"); if (!bPanel && !bLast) { Out.Line3 += DP > 0.0 ? TEXT("   LOOK UP") : TEXT("   LOOK DOWN"); } }
+			if (FMath::Abs(DY) > 14.0) { Out.Arrow = DY > 0.0 ? TEXT("> > >") : TEXT("< < <"); if (!bPanel && !bLast && !Aether9CVars::IsSimpleMode()) { Out.Line3 += DY > 0.0 ? TEXT("   LOOK RIGHT") : TEXT("   LOOK LEFT"); } }
+			else if (FMath::Abs(DP) > 12.0) { Out.Arrow = DP > 0.0 ? TEXT("^") : TEXT("v"); if (!bPanel && !bLast && !Aether9CVars::IsSimpleMode()) { Out.Line3 += DP > 0.0 ? TEXT("   LOOK UP") : TEXT("   LOOK DOWN"); } }
 		}
 	}
 	if (TargetSwitch != FName(Steps[I].SwitchId))
 	{
 		SetTarget(EA9GuideTarget::None);
 		TargetSwitch = Steps[I].SwitchId;
+		if (CVarPilot.GetValueOnGameThread() == 0) { StepTime = 0.f; }
 	}
 	SetTarget(EA9GuideTarget::Switch);
 	// Test pilotu şalteri oyuncunun yaptığı gibi basarak çevirir.
-	if (CVarPilot.GetValueOnGameThread() != 0 && StepTime > 1.5f)
+	// Easy Drive: 30 sn dokunulmazsa Houston uzaktan çevirir.
+	if ((CVarPilot.GetValueOnGameThread() != 0 && StepTime > 1.5f) || (Aether9CVars::IsSimpleMode() && StepTime > 30.f))
 	{
 		StepTime = 0.f;
 		if (bLast) { Craft->GetGuidanceComputer()->PressKey(EDSKYKey::Proceed); }
@@ -716,6 +729,15 @@ void UA9LandingGuideSubsystem::TickSteps(float Dt, AAstronautPawn* Pilot, FScree
 	default:
 		SetTarget(EA9GuideTarget::None);
 		break;
+	}
+
+	if (Aether9CVars::IsSimpleMode() && CVarPilot.GetValueOnGameThread() == 0)
+	{
+		// Bilgisayar uçuruyor: gaz ve kayma talimatı verilmez.
+		if (Step == EA9GuideStep::Braking || Step == EA9GuideStep::Approach || (Step == EA9GuideStep::Final && !GC->IsEngineStopLatched())) { Out.Line2 = TEXT("THE COMPUTER IS FLYING"); Out.Color = ColGreen; }
+		else if (Step == EA9GuideStep::OrbitBurn) { Out.Line2 = StepTime < 6.f ? TEXT("THE COMPUTER WILL START THE ENGINE") : TEXT("THE COMPUTER IS BRAKING"); }
+		else if (Step == EA9GuideStep::Alarm) { Out.Line2 = TEXT("THE COMPUTER WILL CLEAR IT"); }
+		if (Step != EA9GuideStep::Result && Step != EA9GuideStep::FuelOut) { Out.Arrow.Reset(); SetTarget(EA9GuideTarget::None); return; }
 	}
 
 	// 1202 silindi ama MASTER ALARM hâlâ çalıyorsa nasıl susturulacağını söyle.

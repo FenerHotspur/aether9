@@ -76,7 +76,7 @@ enum class EA9MenuItem : uint8
 {
 	Info,
 	// Ana
-	Play, Options, Missions, Records, WatchIntro, Films, Film, Archive, Photo, Exit, Letters, Letter, Personnel, Codex, Library, Crew, NextStep,
+	Play, Options, Missions, Records, WatchIntro, Films, Film, Archive, Photo, Exit, Letters, Letter, Personnel, Codex, Library, Crew, NextStep, School,
 	// Play Game
 	Continue, NewMission, Expedition, ContinueExpedition,
 	// Mission Select

@@ -30,8 +30,8 @@ static TAutoConsoleVariable<int32> CVarA9CockpitRealLights(
 
 static TAutoConsoleVariable<int32> CVarA9Kolay(
 	TEXT("a9.Kolay"),
-	1,
-	TEXT("Kolay mod: 1 = arac kendini duz tutar (cubuk serbestken) ve yercekimi yarim (yavas inis), 0 = gercek simulasyon. Komut satiri: -ExecCmds=\"a9.Kolay 0\"."),
+	2,
+	TEXT("2 = Easy Drive (bilgisayar uçurur, oyuncu yön verir). Kolay mod: 1 = arac kendini duz tutar (cubuk serbestken) ve yercekimi yarim (yavas inis), 0 = gercek simulasyon. Komut satiri: -ExecCmds=\"a9.Kolay 0\"."),
 	ECVF_Default);
 
 static TAutoConsoleVariable<int32> CVarA9Random(
@@ -45,6 +45,11 @@ namespace Aether9CVars
 	int32 GetRealism()
 	{
 		return IsEasyMode() ? 0 : (CVarA9Random.GetValueOnGameThread() != 0 ? 2 : 1);
+	}
+
+	bool IsSimpleMode()
+	{
+		return CVarA9Kolay.GetValueOnAnyThread() == 2;
 	}
 
 	bool IsEasyMode()
