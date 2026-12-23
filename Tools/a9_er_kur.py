@@ -16,10 +16,10 @@ def iceri(dosya,hedef,ad):
     at.import_asset_tasks([t]);return eal.load_asset(G+hedef+'/'+ad)
 # ------------------------------------------------ dokular
 def klasor(n):
-    for a,b in (('HeatShield','HeatShield'),('Atmosphere','Atmosphere'),('StormClouds','Atmosphere'),('StormDeck','Atmosphere'),('Parachute','Parachutes'),('Plasma','Plasma'),('RCSPlume','Plasma'),('Ocean','Ocean'),('RECOVERY','Recovery')):
+    for a,b in (('HeatShield','HeatShield'),('Atmosphere','Atmosphere'),('StormClouds','Atmosphere'),('StormDeck','Atmosphere'),('Atmosfer','Atmosphere'),('Parachute','Parachutes'),('Plasma','Plasma'),('RCSPlume','Plasma'),('Ocean','Ocean'),('RECOVERY','Recovery')):
         if a in n: return b
     return 'Spacecraft'
-KAHRAMAN=('Atmosphere_01','StormDeck')
+KAHRAMAN=('Atmosphere_01','StormDeck','Atmosfer_Dikissiz')
 @adim('Dokular')
 def _():
     TC=unreal.TextureCompressionSettings;W=unreal.TextureAddress
@@ -30,8 +30,8 @@ def _():
         s={'flip_green_channel':nrm,'srgb':not(nrm or msk),'compression_settings':TC.TC_NORMALMAP if nrm else TC.TC_MASKS if msk else TC.TC_BC7 if alfa else TC.TC_DEFAULT,
            'max_texture_size':2048 if any(k in ad for k in KAHRAMAN) else 1024,'never_stream':False,'mip_gen_settings':unreal.TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP,
            'lod_group':unreal.TextureGroup.TEXTUREGROUP_WORLD_NORMAL_MAP if nrm else unreal.TextureGroup.TEXTUREGROUP_WORLD}
-        adr=W.TA_WRAP if doseme or 'PlasmaPlume' in ad else W.TA_MIRROR if 'StormDeck' in ad or 'Atmosphere_01' in ad else W.TA_CLAMP
-        s['address_x']=adr;s['address_y']=W.TA_CLAMP if 'Atmosphere_01' in ad else adr
+        adr=W.TA_WRAP if doseme or 'Dikissiz' in ad or 'PlasmaPlume' in ad else W.TA_MIRROR if 'StormDeck' in ad or 'Atmosphere_01' in ad else W.TA_CLAMP
+        s['address_x']=adr;s['address_y']=W.TA_CLAMP if 'Atmosphere_01' in ad or 'Atmosfer_' in ad else adr
         if alfa: s['compression_no_alpha']=False
         for k,v in s.items():
             try: x.set_editor_property(k,v)
@@ -111,6 +111,7 @@ def dogrusal(e): e.set_editor_property('sampler_type',unreal.MaterialSamplerType
 def _():
     m=Mat('M_ER_AtmosphereDome','Materials/Master',shading_model=SM.MSM_UNLIT,two_sided=True)
     c=m.h(r'''
+#define KAR(p,l) lerp(Storm.SampleLevel(StormSampler,p,l),Storm.SampleLevel(StormSampler,float2(dot(p,float2(.616,-.788)),dot(p,float2(.788,.616)))*.871+float2(.37,.61),l),smoothstep(.36,.64,f.vn(float3((p)*1.7,5.))))
 struct FF{
  float hash(float3 p){p=frac(p*.3183099+.1);p*=17.;return frac(p.x*p.y*p.z*(p.x+p.y+p.z));}
  float vn(float3 p){float3 i=floor(p),q=frac(p);q=q*q*(3.-2.*q);return lerp(lerp(lerp(hash(i),hash(i+float3(1,0,0)),q.x),lerp(hash(i+float3(0,1,0)),hash(i+float3(1,1,0)),q.x),q.y),lerp(lerp(hash(i+float3(0,0,1)),hash(i+float3(1,0,1)),q.x),lerp(hash(i+float3(0,1,1)),hash(i+1.),q.x),q.y),q.z);}
@@ -128,8 +129,8 @@ float3 col=st*st*.8*(1.-skyT)+sky*skyT;
 if(!hit){
  if(d.z<0.){float p=max(-disc/(2.*R),0.);float w=smoothstep(12.,70.,h);col+=w*(exp(-p/15.)*float3(.16,.38,.95)*.9+exp(-p/4.)*float3(.6,.72,.8)*.55);}
  if(inside<.5) col+=(smoothstep(.99990,.99997,sd)*14.+pow(sd,1500.)*2.+pow(sd,90.)*.18)*float3(1.,.93,.82);
- if(h<8.8&&d.z>0.){float t=(9.-h)/max(d.z,.04);float4 q=Storm.SampleLevel(StormSampler,(d.xy*t+float2(RangeKm.x,3.))/70.,clamp(log2(t/20.),0.,6.));col=lerp(col,float3(.86,.88,.90),smoothstep(.45,.95,q.g)*.42*exp(-t/70.));}
- if(h<2.2&&d.z>0.){float t=(2.2-h)/max(d.z,.02);float2 q=(d.xy*t+float2(RangeKm.x,0.));float n=Storm.SampleLevel(StormSampler,q/9.,clamp(log2(t/5.),0.,6.)).g*.6+Storm.SampleLevel(StormSampler,q/31.,2.).g*.45+(Storm.SampleLevel(StormSampler,q/2.1,clamp(log2(t/1.2),0.,7.)).g-.5)*.22+.06;float k=smoothstep(.56,.86,n);col=lerp(col,lerp(float3(.62,.66,.71),float3(.95,.93,.90),smoothstep(.7,1.,n))+float3(.25,.15,.05)*pow(sd,5.),k*exp(-t/26.)*.9);}
+ if(h<8.8&&d.z>0.){float t=(9.-h)/max(d.z,.04);float4 q=KAR((d.xy*t+float2(RangeKm.x,3.))/70.,clamp(log2(t/20.),0.,6.));col=lerp(col,float3(.86,.88,.90),smoothstep(.45,.95,q.g)*.42*exp(-t/70.));}
+ if(h<2.2&&d.z>0.){float t=(2.2-h)/max(d.z,.02);float2 q=(d.xy*t+float2(RangeKm.x,0.));float n=KAR(q/9.,clamp(log2(t/5.),0.,6.)).g*.6+KAR(q/31.,2.).g*.45+(KAR(q/2.1,clamp(log2(t/1.2),0.,7.)).g-.5)*.22+.06;float k=smoothstep(.56,.86,n);col=lerp(col,lerp(float3(.62,.66,.71),float3(.95,.93,.90),smoothstep(.7,1.,n))+float3(.25,.15,.05)*pow(sd,5.),k*exp(-t/26.)*.9);}
 }else{
  float3 G=f.ground(d,h);float2 org=float2(RangeKm.x,0.);
  float3 n=normalize(d*G.z+float3(0,0,R+h));float gz=saturate(dot(-d,n));
@@ -152,7 +153,7 @@ if(!hit){
  if(h>2.2){
   float3 C=h<80.?f.ground(d,max(h-2.2,.01)):G;float2 q=C.xy+org;
   float l=log2(max(h,1.4))*.5;float s0=exp2(2.*floor(l))*7.;float fr=frac(l);float mp=clamp(log2(max(C.z,.1)/max(gz,.06)/s0*1.1),0.,8.);
-  float3 a=Storm.SampleLevel(StormSampler,q/s0,mp).rgb;float3 bb=Storm.SampleLevel(StormSampler,q/(s0*4.),max(mp-2.,0.)).rgb;float3 big=Storm.SampleLevel(StormSampler,q/(s0*16.)+.31,max(mp-4.,0.)).rgb;
+  float3 a=KAR(q/s0,mp).rgb;float3 bb=KAR(q/(s0*4.),max(mp-2.,0.)).rgb;float3 big=KAR(q/(s0*16.)+.31,max(mp-4.,0.)).rgb;
   float3 cl=lerp(a,bb,fr);float cov=lerp(bb.g,big.g,fr);float mk=smoothstep(.30,.80,cl.g*.65+cov*.55);
   s=lerp(oc,lerp(cl,cl*cov*1.8,.35)*1.12+.04,mk);
   float w=smoothstep(40.,95.,h)*(1.-smoothstep(420.,800.,h));
@@ -174,7 +175,7 @@ if(inside>.5&&Plasma.x>.01){
  col+=p*(float3(1.,.36,.13)*(.14+.42*ra+.22*n1)+st*lerp(float3(1.,.40,.14),float3(1.,.80,.66),n2*n2)*2.4+float3(1.,.78,.55)*exp(-ra*8.)*.5);
 }
 return max(col,0.)*Nit.x;''',V=m.n('CameraVectorWS'),mp=('AltKm','RangeKm','Clock','Nit','Plasma','Cockpit','Dark','Kara','BasisX','BasisY','BasisZ','SunDir','WakeDir'),
-     Storm=m.tp('Storm',tx('T_ER_StormDeck_Turetilmis')),Atmos=m.tp('Atmos',tx('A9_REENTRY_Atmosphere_01')),Ocean=m.tp('Ocean',tx('T_ER_OceanSurface_Dikissiz_Albedo')),Earth=m.tp('Earth',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Yuzey')),EarthM=dogrusal(m.tp('EarthM',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Maske'))),Flame=m.tp('Flame',tx('A9_REENTRY_PlasmaPlume_Alpha_01')))
+     Storm=m.tp('Storm',tx('T_ER_StormDeck_Dikissiz')),Atmos=m.tp('Atmos',tx('T_ER_Atmosfer_Dikissiz')),Ocean=m.tp('Ocean',tx('T_ER_OceanSurface_Dikissiz_Albedo')),Earth=m.tp('Earth',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Yuzey')),EarthM=dogrusal(m.tp('EarthM',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Maske'))),Flame=m.tp('Flame',tx('A9_REENTRY_PlasmaPlume_Alpha_01')))
     m.cik(c,'MP_EMISSIVE_COLOR');m.bit()
 # ------------------------------------------------ okyanus
 DALGA='''float fd=exp(-length(P.xy)/90000.);float t=Clock.x;'''

@@ -1835,7 +1835,7 @@ Leave *	Afgang *
 The Sun	Solen
 Mercury	Merkur
 Asteroids	Asteroider
-The Moon	Månen
+THE MOON	MÅNEN
 Paths Between Worlds	Veje mellem verdener
 Planetary Environments	Planeternes miljøer
 Gravity and Air	Tyngde og luft
@@ -3075,6 +3075,9 @@ THE COMMAND SHIP	KOMMANDOSKIBET
 E: DOCK	E: kobl til
 # M   LEFT STICK: STEER   RT / LT: SPEED	# M   VENSTRE STIK: STYR   RT / LT: FART
 TRAVEL SPEED # OF 4   RT / LT	REJSEFART # AF 4   RT / LT
+THE SHIP DOCKS BY ITSELF	SKIBET KOBLER SIG SELV TIL
+D-PAD UP: COCKPIT	D-PAD OP: COCKPIT
+DISTANCE	AFSTAND
 SKY MAP	himmelkort
 LOGBOOK	logbog
 CALCULATOR	lommeregner

@@ -4,6 +4,10 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Expedition/A9ChaseHud.h"
+#include "InputCoreTypes.h"
+#include "UI/A9MenuSubsystem.h"
+
 #include "Camera/CameraComponent.h"
 #include "Cinematics/A9CinematicDirector.h"
 #include "Components/AudioComponent.h"
@@ -369,7 +373,7 @@ void AA9ExpeditionController::TickScene(float Dt)
 		FVector Nose = FVector::UpVector;
 		if (Phase <= EA9ExPhase::Ascent && !(Sim.Stage >= 2 && Sim.Throttle <= 0.0)) { Nose = FVector(FMath::Cos(Sim.Pitch), 0.0, FMath::Sin(Sim.Pitch)); }
 		else if (Phase == EA9ExPhase::LunarAscent) { Nose = FVector(FMath::Cos(Lunar.Pitch), 0.0, FMath::Sin(Lunar.Pitch)); }
-		else if (Phase == EA9ExPhase::Docking || Phase == EA9ExPhase::Station) { Nose = FVector::ForwardVector; }
+		else if (Phase == EA9ExPhase::Docking || Phase == EA9ExPhase::Station) { Nose = FRotator(NoseSeen.Y, NoseSeen.X, 0.0).Vector(); }
 		else
 		{
 			const FA9Vec2 V = bMoon ? Sim.V - Sim.MoonVel(Sim.Time) : Sim.V;
@@ -479,6 +483,7 @@ void AA9ExpeditionController::TickScene(float Dt)
 	TickCamera(Dt);
 	if (bSpace) { TickSky(Dt); }
 	TickSound(Dt);
+	TickHud();
 
 	if (ASpacecraftActor* C = Craft.Get(); C && Phase != EA9ExPhase::Surface)
 	{
@@ -487,6 +492,57 @@ void AA9ExpeditionController::TickScene(float Dt)
 		else { bool bMoon = false; LocalFrame(bMoon); const FA9Orbit O = bMoon ? Sim.MoonOrbit() : Sim.EarthOrbit(); Alt = O.AltitudeM; Vs = O.VerticalSpeed; Hs = O.HorizontalSpeed; }
 		C->GetTelemetryComponent()->SetOrbitOverride(true, Alt, Vs, Hs);
 	}
+}
+
+void AA9ExpeditionController::TickHud()
+{
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	const bool bShow = bCinematic && bChase && !bShotAuto && CanChase() && !IsMenuUp();
+	if (!Hud)
+	{
+		if (!bShow || !PC) { return; }
+		Hud = CreateWidget<UA9ChaseHud>(PC, UA9ChaseHud::StaticClass());
+		if (!Hud) { return; }
+		Hud->SetVisibility(ESlateVisibility::HitTestInvisible);
+		Hud->AddToViewport(6);
+	}
+	FA9ChaseInfo& I = Hud->Info;
+	I.bOn = bShow;
+	if (!bShow) { return; }
+	const FVector Ship = Stack->GetComponentLocation(), Ahead = Stack->GetUpVector();
+	I.Nose = Ship + Ahead * 60000.0;
+	I.bHurry = bHurryNow;
+	I.Want = -1.0;
+	I.bDocking = false;
+	if (Phase == EA9ExPhase::Docking || (Phase == EA9ExPhase::Station && Step == 1))
+	{
+		I.bTarget = true; I.bLocked = true;
+		I.bDocking = bAssist;
+		I.Target = Meridian && Phase == EA9ExPhase::Station ? Meridian->GetActorLocation() : TargetShip->GetComponentLocation();
+		I.TargetRadius = Phase == EA9ExPhase::Station ? 1500.0 : 520.0;
+		I.Name = Phase == EA9ExPhase::Station ? TEXT("MERIDIAN STATION") : TEXT("THE COMMAND SHIP");
+		I.Range = Dock.Range(); I.RangeFull = Phase == EA9ExPhase::Station ? 420.0 : 230.0;
+		I.RangeText = FString::Printf(TEXT("%.0f m"), I.Range);
+		I.Speed = FVector(Dock.VX, Dock.VY, Dock.VZ).Size(); I.SpeedFull = 7.0;
+		I.SpeedText = FString::Printf(TEXT("%.1f m/s"), I.Speed);
+		if (!bAssist) { I.Want = SetSpeed * FMath::Min(7.0, FMath::Sqrt(2.0 * 0.085 * 0.55 * FMath::Max(I.Range - 10.0, 0.0)) + 0.3); }
+		I.Hint = bAssist ? TEXT("THE SHIP DOCKS BY ITSELF") : TEXT("E: DOCK      D-PAD UP: COCKPIT");
+		return;
+	}
+	bool bMoonFrame = false;
+	const FQuat L = LocalFrame(bMoonFrame);
+	const bool bToMoon = Phase == EA9ExPhase::TransLunarBurn || Phase == EA9ExPhase::Outbound || Phase == EA9ExPhase::OrbitInsertion;
+	const FVector Dir = L.UnrotateVector(Inertial(bToMoon ? (Sim.MoonPos(Sim.Time) - Sim.P).Unit() : Sim.P.Unit() * -1.0));
+	I.bTarget = Phase != EA9ExPhase::EarthOrbit && Phase != EA9ExPhase::LunarOrbit;
+	I.bLocked = true;
+	I.Target = Camera->GetComponentLocation() + Dir * 1.0e7;
+	I.Range = bToMoon ? Sim.MoonAltitude() : Sim.EarthAltitude(); I.RangeFull = 3.9e8;
+	I.TargetRadius = 1.0e7 * FMath::Clamp((bToMoon ? FSim::MoonR : FSim::EarthR) / FMath::Max(I.Range + (bToMoon ? FSim::MoonR : FSim::EarthR), 1.0), 0.0, 0.5);
+	I.Name = bToMoon ? TEXT("THE MOON") : TEXT("EARTH");
+	I.RangeText = FString::Printf(TEXT("%s km"), *FString::FormatAsNumber(FMath::RoundToInt32(I.Range / 1000.0)));
+	I.Speed = (bMoonFrame ? Sim.V - Sim.MoonVel(Sim.Time) : Sim.V).Len(); I.SpeedFull = 11200.0;
+	I.SpeedText = FString::Printf(TEXT("%.2f km/s"), I.Speed / 1000.0);
+	I.Hint = TEXT("D-PAD UP: COCKPIT");
 }
 
 void AA9ExpeditionController::TickSky(float Dt)
@@ -694,6 +750,7 @@ void AA9ExpeditionController::TickCamera(float Dt)
 	case EA9ExPhase::Station: Want = Step == 0 ? 8 : (Step == 1 ? (Dock.Range() > 60.0 ? 13 : 14) : (Step >= 5 ? 13 : 15 + static_cast<int32>(PhaseTime / 9.f) % 3)); break;
 	default: Want = 12; break;
 	}
+	if (bChase && !bShotAuto && CanChase()) { Want = 20; }
 	const bool bCut = Want != Shot;
 	if (bCut) { Shot = Want; ShotTime = 0.f; }
 	ShotTime += Dt;
@@ -726,6 +783,28 @@ void AA9ExpeditionController::TickCamera(float Dt)
 	case 15: { const FVector M = Meridian ? Meridian->GetActorLocation() : C; Pos = M + FVector(2900.0, 2700.0 - ShotTime * 60.0, 1500.0); Look = M + FVector(400.0, 0, 0); Fov = 50.f; break; }
 	case 16: { const FVector M = Meridian ? Meridian->GetActorLocation() : C; Pos = M + FVector(500.0 + ShotTime * 50.0, -1900.0, -900.0); Look = M + FVector(300.0, 0, 0); Fov = 58.f; break; }
 	case 17: { const FVector M = Meridian ? Meridian->GetActorLocation() : C; Pos = M + FVector(-1500.0, -900.0, 1500.0 + ShotTime * 20.0); Look = M + FVector(500.0, 300.0, -100.0); Fov = 62.f; break; }
+	case 20:
+	{
+		// Takip: geminin arkasında ve üstünde; burnu yumuşak izler, bırakılınca arkaya döner.
+		if (const APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && !IsMenuUp())
+		{
+			const FVector2D In(PC->GetInputAnalogKeyState(EKeys::Gamepad_RightX), PC->GetInputAnalogKeyState(EKeys::Gamepad_RightY));
+			float MX = 0.f, MY = 0.f;
+			PC->GetInputMouseDelta(MX, MY);
+			if (In.Size() > 0.12) { Orbit += FVector2D(In.X * 120.0, In.Y * 80.0) * Dt; } else if (FMath::Abs(MX) + FMath::Abs(MY) > 0.01f) { Orbit += FVector2D(MX * 1.6, MY * 1.6); } else if (Phase == EA9ExPhase::Docking || Phase == EA9ExPhase::Station) { Orbit = FMath::Vector2DInterpTo(Orbit, FVector2D::ZeroVector, Dt, 0.7f); }
+			Orbit.X = FRotator::NormalizeAxis(Orbit.X); Orbit.Y = FMath::Clamp(Orbit.Y, -70.0, 70.0);
+		}
+		const FRotator Fly = Stack->GetUpVector().Rotation();
+		ChaseAim = bCut ? FVector2D(Fly.Yaw, Fly.Pitch) : FVector2D(ChaseAim.X + FRotator::NormalizeAxis(Fly.Yaw - ChaseAim.X) * (1.f - FMath::Exp(-Dt * 2.6f)), ChaseAim.Y + (Fly.Pitch - ChaseAim.Y) * (1.f - FMath::Exp(-Dt * 2.6f)));
+		const bool bLong = OnRocket(Phase) || Phase == EA9ExPhase::Station;
+		const FVector Ship = bLong ? Mid + (Phase == EA9ExPhase::Station ? Stack->GetUpVector() * 600.0 : FVector::ZeroVector) : C + Stack->GetUpVector() * 150.0;
+		const double D = bLong ? 5200.0 : 2100.0;
+		const FVector Dir = FRotator(FMath::Clamp(ChaseAim.Y - 13.0 + Orbit.Y, -85.0, 85.0), ChaseAim.X + Orbit.X, 0.0).Vector();
+		Pos = Ship - Dir * D;
+		Look = Ship + Dir * D * 0.8 + FVector(0, 0, D * 0.10);
+		Fov = 62.f; Shake = 0.03f + 0.25f * ThrustShake;
+		break;
+	}
 	default: Around(C + Stack->GetUpVector() * 250.0, 132.0 + ShotTime * 0.9, -12.0, 27.0); Fov = 50.f; break;
 	}
 	FRotator R = (Look - Pos).Rotation();

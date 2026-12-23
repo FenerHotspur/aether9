@@ -2,6 +2,8 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Expedition/A9ChaseHud.h"
+
 #include "Mission/A9Coach.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Crew/A9CrewGrowth.h"
@@ -170,6 +172,7 @@ void AA9ExpeditionController::EndPlay(const EEndPlayReason::Type Reason)
 		if (Astronaut) { Astronaut->Destroy(); Astronaut = nullptr; }
 		if (AA9HorizonSite* FarSite = AA9HorizonSite::Find(World)) { FarSite->Destroy(); }
 		EndStation();
+		if (Hud) { Hud->RemoveFromParent(); Hud = nullptr; }
 		HideWorld(false);
 		for (const TWeakObjectPtr<AActor>& W : HiddenHull) { if (W.IsValid()) { W->SetActorHiddenInGame(false); } }
 		APlayerController* PC = World->GetFirstPlayerController();
@@ -439,7 +442,14 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 	PhaseTime += Dt;
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	if (Phase != EA9ExPhase::Surface && PC && (PC->WasInputKeyJustPressed(EKeys::Enter) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom))) { bProceed = true; }
-	if (bShotAuto && Clock > ShotUntil) { bShotAuto = false; SetCinematicView(false); }
+	if (bShotAuto && Clock > ShotUntil) { bShotAuto = false; SetCinematicView(bChase && CanChase()); }
+	if (PC && !IsMenuUp() && Phase != EA9ExPhase::Surface && !(Meridian && Meridian->IsInside()) && (PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Up) || PC->WasInputKeyJustPressed(EKeys::V)))
+	{
+		bChase = !bCinematic;
+		bShotAuto = false;
+		Orbit = FVector2D::ZeroVector;
+		SetCinematicView(bChase);
+	}
 	HoldCraft();
 
 	FLines L;
@@ -464,6 +474,7 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 	}
 	if (IsActorBeingDestroyed()) { return; }
 	bProceed = false;
+	if (Phase != EA9ExPhase::Docking && Phase != EA9ExPhase::Station) { bHurryNow = Warp > 3000.0; }
 	if (Phase < EA9ExPhase::Surface || Phase > EA9ExPhase::LunarAscent) { Rec().MissionTime = Sim.Time; }
 	TickBody();
 	if (const float Push = FMath::Max3(static_cast<float>(Sim.Throttle), static_cast<float>(Lunar.Throttle), ThrustShake); Push > 0.05f && Phase != EA9ExPhase::Failed) { A9Gamepad::SetHum(this, Push); }
@@ -1050,11 +1061,28 @@ void AA9ExpeditionController::TurnTarget(const FVector& Port, const FVector& X, 
 	Turn = R * Turn;
 }
 
+bool AA9ExpeditionController::CanChase() const
+{
+	switch (Phase)
+	{
+	case EA9ExPhase::EarthOrbit: case EA9ExPhase::TransLunarBurn: case EA9ExPhase::Outbound: case EA9ExPhase::Inbound: case EA9ExPhase::OrbitInsertion: case EA9ExPhase::LunarOrbit: case EA9ExPhase::Docking: case EA9ExPhase::HomeBurn: return true;
+	case EA9ExPhase::Station: return Step <= 1;
+	case EA9ExPhase::LunarAscent: return bSpace;
+	default: return false;
+	}
+}
+
+bool AA9ExpeditionController::IsMenuUp() const
+{
+	const UA9MenuSubsystem* M = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
+	return M && M->IsMenuOpen();
+}
+
 bool AA9ExpeditionController::SteerDock(float Dt, FLines& Out, const TCHAR* Name)
 {
 	if (!Aether9CVars::IsSimpleMode() || TestPilot()) { return false; }
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
-	if (bCinematic && !Dock.bDocked && PhaseTime > 0.2f) { bShotAuto = false; SetCinematicView(false); }
+	if (bShotAuto) { bShotAuto = false; SetCinematicView(bChase); }
 	const double Range = Dock.Range();
 	const FVector2D In = Stick();
 	// Hedefin yönü: sağ ve yukarı, derece.
@@ -1062,7 +1090,7 @@ bool AA9ExpeditionController::SteerDock(float Dt, FLines& Out, const TCHAR* Name
 	if (!bAssist && UA9CoachSubsystem::Use(this)) { bAssist = true; }
 	if (Range < 28.0) { bAssist = true; }
 	if (Pilot.IsValid()) { SetSpeed = FMath::Clamp(SetSpeed + (Pilot->GetThrottleIncreaseInput() - Pilot->GetThrottleDecreaseInput()) * 0.7f * Dt, 0.f, 1.f); }
-	const bool bBoost = PC && (PC->IsInputKeyDown(EKeys::Gamepad_LeftThumbstick) || PC->IsInputKeyDown(EKeys::SpaceBar));
+	const bool bBoost = bHurryNow = PC && (PC->IsInputKeyDown(EKeys::Gamepad_LeftThumbstick) || PC->IsInputKeyDown(EKeys::SpaceBar));
 	HandsOff = In.Size() > 0.08 ? 0.f : HandsOff + Dt;
 	if (bAssist) { NoseDeg = FMath::Vector2DInterpTo(NoseDeg, FVector2D::ZeroVector, Dt, 1.6f); }
 	else if (HandsOff > 0.8f) { NoseDeg = FMath::Vector2DInterpConstantTo(NoseDeg, To, Dt, 9.f); }      // bırakınca burun hedefe döner

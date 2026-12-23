@@ -1835,7 +1835,7 @@ Leave *	Ayrılış *
 The Sun	Güneş
 Mercury	Merkür
 Asteroids	Asteroitler
-The Moon	Ay
+THE MOON	AY
 Paths Between Worlds	Dünyalar arası yollar
 Planetary Environments	Gezegen ortamları
 Gravity and Air	Yerçekimi ve hava
@@ -3075,6 +3075,9 @@ THE COMMAND SHIP	KOMUTA GEMİSİ
 E: DOCK	E: kenetlen
 # M   LEFT STICK: STEER   RT / LT: SPEED	# M   SOL ÇUBUK: YÖN VER   RT / LT: HIZ
 TRAVEL SPEED # OF 4   RT / LT	YOLCULUK HIZI # / 4   RT / LT
+THE SHIP DOCKS BY ITSELF	GEMİ KENDİ KENETLENİYOR
+D-PAD UP: COCKPIT	D-PAD YUKARI: KOKPİT
+DISTANCE	UZAKLIK
 SKY MAP	gök haritası
 LOGBOOK	defter
 CALCULATOR	hesap makinesi

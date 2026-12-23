@@ -98,7 +98,7 @@ private:
 	bool SteerDock(float Dt, FLines& Out, const TCHAR* Name);
 	/** Hedefi, burnun baktığı yöne göre döndürür (kabin görüntüsü). */
 	void TurnTarget(const FVector& Port, const FVector& X, const FVector& Z, FVector& At, FQuat& Turn) const;
-	void ResetSteer() { NoseDeg = NoseSeen = FVector2D::ZeroVector; SetSpeed = 0.75f; HandsOff = 0.f; Cruise = 1; }
+	void ResetSteer() { NoseDeg = NoseSeen = FVector2D::ZeroVector; SetSpeed = 0.75f; HandsOff = 0.f; Cruise = 1; bChase = true; bShotAuto = false; SetCinematicView(true); }
 	void TickHomeBurn(float Dt, FLines& Out);
 	void TickFailed(float Dt, FLines& Out);
 	/** Kariyer: tek bölümlük uçuş bitti. */
@@ -226,6 +226,14 @@ private:
 	bool bAssist = false;            // kenetlenmede otomatik pilot
 	FVector2D NoseDeg = FVector2D::ZeroVector, NoseSeen = FVector2D::ZeroVector;      // sağ, yukarı
 	float SetSpeed = 0.75f, HandsOff = 0.f;
+	/** Takip kamerası: gemiyi arkadan izler, sağ çubukla çevresinde dönülür. D-pad yukarı / V ile kokpit ve dış görünüş arasında geçilir. */
+	bool bChase = false;
+	FVector2D Orbit = FVector2D::ZeroVector, ChaseAim = FVector2D::ZeroVector;
+	bool CanChase() const;
+	bool IsMenuUp() const;
+	void TickHud();
+	UPROPERTY(Transient) TObjectPtr<class UA9ChaseHud> Hud;
+	bool bHurryNow = false;
 	int32 Cruise = 1;                // yolculuk hızı: 0-3
 	double RangeM = 0.0;
 	double SecoTime = -1.0;
