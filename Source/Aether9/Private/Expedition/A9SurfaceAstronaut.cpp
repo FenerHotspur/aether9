@@ -184,7 +184,7 @@ UStaticMeshComponent* AA9SurfaceAstronaut::Put(const TCHAR* MeshName, const FTra
 void AA9SurfaceAstronaut::PlaceSites()
 {
 	const FA9ExpeditionRecord& R = ExRecord(this);
-	const double Base = Craft.IsValid() ? Craft->GetActorRotation().Yaw : 0.0;
+	const double CraftYaw = Craft.IsValid() ? Craft->GetActorRotation().Yaw : 0.0;
 	const double Angle[5] = { 28.0, 84.0, 158.0, 236.0, 312.0 }, Dist[5] = { 17.0, 31.0, 44.0, 36.0, 24.0 };
 	FRandomStream Rng(1969);
 	for (int32 i = 0; i < 5; ++i)
@@ -194,7 +194,7 @@ void AA9SurfaceAstronaut::PlaceSites()
 		for (int32 k = 0; k < 9; ++k)
 		{
 			FVector P, N;
-			const double A = Base + Angle[i] + (k % 3 - 1) * 9.0, D = (Dist[i] + (k / 3 - 1) * 4.0) * 100.0;
+			const double A = CraftYaw + Angle[i] + (k % 3 - 1) * 9.0, D = (Dist[i] + (k / 3 - 1) * 4.0) * 100.0;
 			if (!Ground(CraftGround + FRotator(0, A, 0).Vector() * D, P, N)) { continue; }
 			const double S = (1.0 - N.Z) * 100.0 + FMath::Abs(P.Z - CraftGround.Z) * 0.02;
 			if (S < Score) { Score = S; Best = P; BestN = N; }
@@ -206,18 +206,18 @@ void AA9SurfaceAstronaut::PlaceSites()
 		Rocks.Add(C);
 	}
 	FVector N;
-	const FVector Rear = FRotator(0, Base + 135.0, 0).Vector();   // iki bacağın arası
+	const FVector Rear = FRotator(0, CraftYaw + 135.0, 0).Vector();   // iki bacağın arası
 	if (!Ground(CraftGround + Rear * 520.0, PackageAt, N)) { PackageAt = CraftGround + Rear * 520.0; }
-	Package = Put(TEXT("SM_EX_Paket"), FTransform(FRotator(0, Base, 0), PackageAt + FVector(0, 0, 15)));
+	Package = Put(TEXT("SM_EX_Paket"), FTransform(FRotator(0, CraftYaw, 0), PackageAt + FVector(0, 0, 15)));
 	Package->SetVisibility(!(R.Experiments & 1));
-	if (!Ground(CraftGround + FRotator(0, Base - 45.0, 0).Vector() * 500.0, InspectAt, N)) { InspectAt = CraftGround; }
+	if (!Ground(CraftGround + FRotator(0, CraftYaw - 45.0, 0).Vector() * 500.0, InspectAt, N)) { InspectAt = CraftGround; }
 	// Önerilen düz yer (oyuncu koşula uyan her yere kurabilir).
 	FVector Flat;
 	float Slope = 0.f;
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9EvaFlat), true, this);
 	if (Craft.IsValid()) { TArray<AActor*> A; Craft->GetAttachedActors(A, true, true); Q.AddIgnoredActors(A); Q.AddIgnoredActor(Craft.Get()); }
-	const FVector Nominal = CraftGround + FRotator(0, Base + 124.0, 0).Vector() * 3400.0;
-	StationAt = UA9NavigationSubsystem::FindFlatSite(GetWorld(), Q, Nominal, static_cast<float>(Base), 4, Flat, Slope) ? Flat : Nominal;
+	const FVector Nominal = CraftGround + FRotator(0, CraftYaw + 124.0, 0).Vector() * 3400.0;
+	StationAt = UA9NavigationSubsystem::FindFlatSite(GetWorld(), Q, Nominal, static_cast<float>(CraftYaw), 4, Flat, Slope) ? Flat : Nominal;
 	Ground(StationAt, StationAt, N);
 	// Önerilen yer kurma koşullarına uymak zorunda: uymuyorsa izinli halkada en düz noktayı ara.
 	const double Found = FVector::Dist2D(StationAt, CraftGround);
@@ -229,14 +229,14 @@ void AA9SurfaceAstronaut::PlaceSites()
 			for (int32 Step = -6; Step <= 6; ++Step)
 			{
 				FVector P, PN;
-				if (!Ground(CraftGround + FRotator(0, Base + 124.0 + Step * 12.0, 0).Vector() * (2500.0 + Ring * 600.0), P, PN)) { continue; }
+				if (!Ground(CraftGround + FRotator(0, CraftYaw + 124.0 + Step * 12.0, 0).Vector() * (2500.0 + Ring * 600.0), P, PN)) { continue; }
 				const double S = PN.Z - FMath::Abs(P.Z - CraftGround.Z) * 0.00004 - FMath::Abs(Step) * 0.0004;
 				if (S > Flattest) { Flattest = S; StationAt = P; Slope = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(PN.Z, -1.0, 1.0))); }
 			}
 		}
 	}
 	if (const FA9MoonSite* Old = UA9LivingMoonSubsystem_SiteOf(this)) { if (Old->Left & 1) { StationAt = FVector(Old->Station.X, Old->Station.Y, StationAt.Z); Ground(StationAt, StationAt, N); } }
-	if ((R.Experiments & 1) && !bVisitFlag(this)) { Put(TEXT("SM_EX_Istasyon"), FTransform(FRotator(0, Base, 0), StationAt)); }
+	if ((R.Experiments & 1) && !bVisitFlag(this)) { Put(TEXT("SM_EX_Istasyon"), FTransform(FRotator(0, CraftYaw, 0), StationAt)); }
 	UE_LOG(LogA9Expedition, Display, TEXT("[A9] Yüzey noktaları: istasyon %.0f m, eğim %.1f; taşlar %.0f %.0f %.0f %.0f %.0f m"), FVector::Dist2D(StationAt, CraftGround) * 0.01, Slope,
 		FVector::Dist2D(RockAt[0], CraftGround) * 0.01, FVector::Dist2D(RockAt[1], CraftGround) * 0.01, FVector::Dist2D(RockAt[2], CraftGround) * 0.01, FVector::Dist2D(RockAt[3], CraftGround) * 0.01, FVector::Dist2D(RockAt[4], CraftGround) * 0.01);
 }
@@ -844,13 +844,25 @@ bool AA9SurfaceAstronaut::TickExplore(float Dt, FVector2D& Move, bool& bRun)
 	};
 	auto DriveTo = [&](const FVector& To, double StopM) -> bool
 	{
-		const FVector D = To - Rover->GetActorLocation();
-		const double M = D.Size2D() * 0.01;
+		const FVector From = Rover->GetActorLocation();
+		const double M = FVector::Dist2D(To, From) * 0.01;
+		// Yolda yasak çember varsa kenarından geçen bir ara noktaya sürer.
+		FVector Via = To;
+		double Near = 1.0e12;
+		for (const TPair<FVector, double>& K : Rover->KeepOut)
+		{
+			const FVector Line = (To - From).GetSafeNormal2D();
+			const double Along = FVector::DotProduct(K.Key - From, Line), Side = FVector::DotProduct(K.Key - From, FVector::CrossProduct(FVector::UpVector, Line));
+			if (FVector::Dist2D(K.Key, To) < K.Value + 100.0 || Along < -K.Value * 0.5 || Along > M * 100.0 || FMath::Abs(Side) > K.Value + 170.0 || Along > Near) { continue; }
+			Near = Along;
+			Via = K.Key - FVector::CrossProduct(FVector::UpVector, Line) * (Side >= 0.0 ? 1.0 : -1.0) * (K.Value + 420.0);
+		}
+		const FVector D = Via - From;
 		const float Off = FMath::FindDeltaAngleDegrees(static_cast<float>(Rover->GetHeading()), static_cast<float>(D.Rotation().Yaw));
 		const double Want = FMath::Clamp((M - StopM) * 40.0, 0.0, FMath::Abs(Off) > 35.f ? 150.0 : 360.0);
 		// Engel: 2 s geri çık, sonra yana kırarak dene.
-		if (Rover->WasBlocked()) { Stuck = 2.6f; }
-		if (Stuck > 0.f) { Stuck -= Dt; Move = FVector2D(Stuck > 1.2f ? -0.9 : 0.9, Stuck > 1.2f ? 0.0 : (FMath::Fmod(ExploreTime, 16.f) < 8.f ? 1.0 : -1.0)); return false; }
+		if (Rover->WasBlocked() && Stuck <= 0.f) { Stuck = 6.f; UE_LOG(LogA9Expedition, Display, TEXT("[A9] Ay aracı durdu: %s"), *Rover->BlockText); }
+		if (Stuck > 0.f) { Stuck -= Dt; Move = FVector2D(Stuck > 2.6f ? -0.9 : 0.9, Stuck > 2.6f ? 0.0 : (FMath::Fmod(ExploreTime, 40.f) < 20.f ? 1.0 : -1.0)); return false; }
 		Move = FVector2D(FMath::Clamp((Want - Rover->GetSpeed()) / 60.0, -1.0, 1.0), FMath::Clamp(Off / 22.f, -1.f, 1.f));
 		return M < StopM + 0.6 && FMath::Abs(Rover->GetSpeed()) < 35.0;
 	};
@@ -859,7 +871,7 @@ bool AA9SurfaceAstronaut::TickExplore(float Dt, FVector2D& Move, bool& bRun)
 	case 0: Next(Rover ? 2 : 1); break;
 	case 1: if (Walk(StowAt + (StowAt - CraftGround).GetSafeNormal2D() * 90.0, 1.2) || ExploreTime > 40.f) { if (ExploreTime > 40.f) { ++Teleports; FVector P, N; if (Ground(StowAt, P, N)) { TeleportTo(P + FVector(0, 0, 110), GetActorRotation(), false, true); } } DeployRover(); Next(2); } break;
 	case 2: if (Rover && Rover->IsReady() && (Walk(Rover->GetActorLocation(), 2.3) || ExploreTime > 40.f)) { if (ExploreTime > 40.f) { ++Teleports; } EnterRover(); double M; ExploreTo = ExploreGot < Goal ? NearestFind(true, M) : -1; Next(ExploreTo >= 0 ? 3 : 6); } break;
-	case 3: if (!bDriving) { Next(2); break; } if (DriveTo(Moon->FindPlaces()[ExploreTo], 5.2)) { LeaveRover(); Next(4); } else if (ExploreTo >= 0 && ExploreTime > 240.f) { UE_LOG(LogA9Expedition, Warning, TEXT("[A9] Keşif: hedefe 240 s'de varılamadı")); Move = FVector2D::ZeroVector; if (FMath::Abs(Rover->GetSpeed()) < 35.0) { LeaveRover(); ExploreGot = Goal; Next(2); } } break;
+	case 3: if (!bDriving) { Next(2); break; } if (DriveTo(Moon->FindPlaces()[ExploreTo], 5.2)) { LeaveRover(); Next(4); } else if (ExploreTo >= 0 && ExploreTime > 240.f) { if (ExploreTime - Dt <= 240.f) { UE_LOG(LogA9Expedition, Warning, TEXT("[A9] Keşif: hedefe 240 s'de varılamadı")); } Move = FVector2D::ZeroVector; if (FMath::Abs(Rover->GetSpeed()) < 35.0) { LeaveRover(); ExploreGot = Goal; Next(2); } } break;
 	case 4: if (Walk(Moon->FindPlaces()[ExploreTo], 2.2) || ExploreTime > 30.f) { bUse = true; Next(5); } break;
 	case 5: if (ExploreTime > 6.f) { ++ExploreGot; Next(2); } break;
 	case 6: if (!bDriving) { Next(9); break; } if (DriveTo(CraftGround + (Rover->GetActorLocation() - CraftGround).GetSafeNormal2D() * 1300.0, 1.0) || ExploreTime > 240.f) { Move = FVector2D::ZeroVector; if (FMath::Abs(Rover->GetSpeed()) < 35.0) { LeaveRover(); Next(9); } } break;

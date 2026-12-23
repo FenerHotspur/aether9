@@ -32,3 +32,11 @@ t = z(.22); yaz('SW_EX_Bip', np.sin(2*np.pi*1180*t)*np.minimum(t/.006, 1)*np.exp
 t = z(3.2); x = np.zeros_like(t)
 for i in range(46): s_ = .12 + i*.062; f0 = r.choice([1200, 1600, 2000, 2400]); g = (t >= s_)*(t < s_+.045); x += g*np.sin(2*np.pi*f0*t)
 yaz('SW_EX_Kayit', f_(x, 'band', [700, 3000]) + .10*f_(r.standard_normal(len(t)), 'band', [400, 3000]), -12)
+
+# ---- Meridian istasyonu: havalandırma uğultusu (dikişsiz) ve yakıt pompası -> Kaynak_Varliklar/Station/Ses
+O = os.path.join(O, '..', '..', 'Station', 'Ses'); os.makedirs(O, exist_ok=True)
+t = z(12); n = r.standard_normal(len(t)); x = .9*f_(n, 'band', [90, 420]) + .30*f_(n, 'band', [420, 1800]) + sum(a*np.sin(2*np.pi*q*t+q) for q, a in ((98, .05), (147, .035), (294, .02), (392, .012)))
+for s_ in (2.1, 5.6, 8.3): k = np.maximum(t-s_, 0); x += (t >= s_)*.10*np.sin(2*np.pi*640*k)*np.exp(-k/.02)   # röle
+yaz('SW_IS_Hava', dongu(x, 2*SR), -14)
+t = z(8); n = r.standard_normal(len(t)); x = sum(a*np.sin(2*np.pi*q*t+q)*(1+.10*np.sin(2*np.pi*3*t)) for q, a in ((73, .8), (146, .5), (219, .25), (438, .10))) + .8*f_(n, 'band', [200, 900])*(1+.4*np.sin(2*np.pi*6*t)) + .25*f_(n, 'band', [1500, 4200])
+yaz('SW_IS_Pompa', dongu(x, 1*SR), -9)

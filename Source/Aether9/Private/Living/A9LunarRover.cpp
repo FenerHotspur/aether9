@@ -4,6 +4,7 @@
 
 #include "Components/AudioComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -36,6 +37,17 @@ AA9LunarRover::AA9LunarRover()
 		Wheel[i]->SetupAttachment(Root);
 		Wheel[i]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	}
+	Lamp = CreateDefaultSubobject<USpotLightComponent>(TEXT("Lamp"));
+	Lamp->SetupAttachment(Root);
+	Lamp->SetRelativeLocationAndRotation(FVector(158.0, 0.0, 78.0), FRotator(-7.0, 0.0, 0.0));
+	Lamp->SetIntensityUnits(ELightUnits::Candelas);
+	Lamp->SetIntensity(0.f);
+	Lamp->SetLightColor(FLinearColor(1.f, 0.93f, 0.82f));
+	Lamp->SetInnerConeAngle(16.f);
+	Lamp->SetOuterConeAngle(38.f);
+	Lamp->SetAttenuationRadius(5200.f);
+	Lamp->SetCastShadows(false);
+	Lamp->SetVisibility(false);
 }
 
 void AA9LunarRover::Place(const FVector& Where, double InYaw, bool bUnfold)
@@ -149,12 +161,12 @@ void AA9LunarRover::Tick(float DeltaSeconds)
 		for (const double Y : { -WheelY, 0.0, WheelY })
 		{
 			const FVector At = GetActorLocation() + FRotator(0, Yaw, 0).RotateVector(FVector(Ahead, Y, 0.0));
-			if (!Moon || !Moon->GroundAt(At, G, N) || G.Z - Height > 62.0 || N.Z < 0.80) { bBlocked = true; }
+			if (!Moon || !Moon->GroundAt(At, G, N) || G.Z - Height > 62.0 || N.Z < 0.80) { bBlocked = true; BlockText = FString::Printf(TEXT("zemin %.0f cm, eğim %.2f"), G.Z - Height, N.Z); }
 		}
 		for (const TPair<FVector, double>& K : KeepOut)
 		{
 			const double D = FVector::Dist2D(To, K.Key);
-			if (D < K.Value && D < FVector::Dist2D(GetActorLocation(), K.Key)) { bBlocked = true; }
+			if (D < K.Value && D < FVector::Dist2D(GetActorLocation(), K.Key)) { bBlocked = true; BlockText = FString::Printf(TEXT("yasak çember %.0f cm, merkeze %.0f"), K.Value, D); }
 		}
 		if (bBlocked) { Speed = FMath::Abs(Speed) > 60.0 ? -Speed * 0.12 : 0.0; }
 		else
@@ -178,6 +190,9 @@ void AA9LunarRover::Tick(float DeltaSeconds)
 	Pose(Dt, false);
 	Dust(Dt);
 	if (Motor) { Motor->SetVolumeMultiplier(FMath::Max(0.001f, bDriven ? 0.10f + 0.35f * static_cast<float>(FMath::Abs(Speed) / TopSpeed) : 0.001f)); Motor->SetPitchMultiplier(0.7f + 0.7f * static_cast<float>(FMath::Abs(Speed) / TopSpeed)); }
+	LampOn = FMath::FInterpConstantTo(LampOn, bDriven ? 1.f : 0.f, Dt, 1.6f);
+	Lamp->SetVisibility(LampOn > 0.01f);
+	Lamp->SetIntensity(LampOn * 110000.f);   // pozlama güneşe göredir; gölgede okunur kalması için gerçek fardan güçlüdür
 	bDriven = false;
 }
 

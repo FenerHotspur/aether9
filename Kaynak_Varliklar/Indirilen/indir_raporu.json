@@ -1,0 +1,762 @@
+{
+ "model": {
+  "vintage_spacecraft_instrument": {
+   "coz": "2k",
+   "dosya": [
+    "vintage_spacecraft_instrument.gltf",
+    "textures/vintage_spacecraft_instrument_nor_gl_2k.jpg",
+    "textures/vintage_spacecraft_instrument_diff_2k.jpg",
+    "textures/vintage_spacecraft_instrument_arm_2k.jpg",
+    "vintage_spacecraft_instrument.bin"
+   ],
+   "bayt": 8231337,
+   "yazar": [
+    "Micha\u0142 Wi\u015bniewski"
+   ],
+   "ad": "Vintage Spacecraft Instrument",
+   "ucgen": 13279,
+   "boyut_mm": [
+    410.28693318367004,
+    204.4019252061844,
+    269.28550004959106
+   ],
+   "url": "https://polyhaven.com/a/vintage_spacecraft_instrument",
+   "lisans": "CC0"
+  },
+  "vintage_radio_transceiver": {
+   "coz": "2k",
+   "dosya": [
+    "vintage_radio_transceiver.gltf",
+    "textures/vintage_radio_transceiver_nor_gl_2k.jpg",
+    "textures/vintage_radio_transceiver_diff_2k.jpg",
+    "textures/vintage_radio_transceiver_arm_2k.jpg",
+    "textures/vintage_radio_transceiver_accessories_nor_gl_2k.jpg",
+    "textures/vintage_radio_transceiver_accessories_diff_2k.jpg",
+    "textures/vintage_radio_transceiver_accessories_arm_2k.jpg",
+    "vintage_radio_transceiver.bin"
+   ],
+   "bayt": 18355724,
+   "yazar": [
+    "Mateusz Sadek"
+   ],
+   "ad": "Vintage Radio Transceiver",
+   "ucgen": 42350,
+   "boyut_mm": [
+    618.1803643703461,
+    417.8741127252579,
+    434.39279100857675
+   ],
+   "url": "https://polyhaven.com/a/vintage_radio_transceiver",
+   "lisans": "CC0"
+  },
+  "television_02": {
+   "coz": "2k",
+   "dosya": [
+    "television_02.gltf",
+    "textures/television_02_nor_gl_2k.jpg",
+    "textures/television_02_diff_2k.jpg",
+    "textures/television_02_arm_2k.jpg",
+    "television_02.bin"
+   ],
+   "bayt": 3873381,
+   "yazar": [
+    "Benny Weimer"
+   ],
+   "ad": "Television 02",
+   "ucgen": 2310,
+   "boyut_mm": [
+    399.74847435951233,
+    350.19391775131226,
+    411.41476929375244
+   ],
+   "url": "https://polyhaven.com/a/television_02",
+   "lisans": "CC0"
+  },
+  "retro_multimeter": {
+   "coz": "2k",
+   "dosya": [
+    "retro_multimeter.gltf",
+    "textures/retro_multimeter_nor_gl_2k.jpg",
+    "textures/retro_multimeter_diff_2k.jpg",
+    "textures/retro_multimeter_arm_2k.jpg",
+    "retro_multimeter.bin"
+   ],
+   "bayt": 4246131,
+   "yazar": [
+    "elli moeller"
+   ],
+   "ad": "Retro Multimeter",
+   "ucgen": 13356,
+   "boyut_mm": [
+    215.97424149513245,
+    202.6422657072544,
+    278.6375405266881
+   ],
+   "url": "https://polyhaven.com/a/retro_multimeter",
+   "lisans": "CC0"
+  },
+  "metal_tool_chest": {
+   "coz": "2k",
+   "dosya": [
+    "metal_tool_chest.gltf",
+    "textures/metal_tool_chest_diff_2k.jpg",
+    "textures/metal_tool_chest_arm_2k.jpg",
+    "metal_tool_chest.bin",
+    "textures/metal_tool_chest_nor_gl_2k.jpg"
+   ],
+   "bayt": 7747891,
+   "yazar": [
+    "Yann Kervran",
+    "John Hutcheson"
+   ],
+   "ad": "Metal Tool Chest",
+   "ucgen": 14576,
+   "boyut_mm": [
+    685.3884160518646,
+    407.15324878692627,
+    651.8355906009674
+   ],
+   "url": "https://polyhaven.com/a/metal_tool_chest",
+   "lisans": "CC0"
+  },
+  "metal_toolbox": {
+   "coz": "2k",
+   "dosya": [
+    "metal_toolbox.gltf",
+    "textures/metal_toolbox_nor_gl_2k.jpg",
+    "textures/metal_toolbox_diff_2k.jpg",
+    "textures/metal_toolbox_arm_2k.jpg",
+    "metal_toolbox.bin"
+   ],
+   "bayt": 10121533,
+   "yazar": [
+    "Mateusz Sadek"
+   ],
+   "ad": "Metal Toolbox",
+   "ucgen": 14228,
+   "boyut_mm": [
+    400.0099003314972,
+    292.32875257730484,
+    347.10586071014404
+   ],
+   "url": "https://polyhaven.com/a/metal_toolbox",
+   "lisans": "CC0"
+  },
+  "fire_alarm": {
+   "coz": "2k",
+   "dosya": [
+    "fire_alarm.gltf",
+    "textures/fire_alarm_nor_gl_2k.jpg",
+    "textures/fire_alarm_diff_2k.jpg",
+    "textures/fire_alarm_arm_2k.jpg",
+    "fire_alarm.bin"
+   ],
+   "bayt": 6735071,
+   "yazar": [
+    "Slinc"
+   ],
+   "ad": "Fire Alarm",
+   "ucgen": 2705,
+   "boyut_mm": [
+    99.44874793291092,
+    26.374715380370617,
+    143.64254474639893
+   ],
+   "url": "https://polyhaven.com/a/fire_alarm",
+   "lisans": "CC0"
+  },
+  "korean_fire_extinguisher_01": {
+   "coz": "2k",
+   "dosya": [
+    "korean_fire_extinguisher_01.gltf",
+    "textures/korean_fire_extinguisher_01_body_nor_gl_2k.jpg",
+    "textures/korean_fire_extinguisher_01_paper_arm_2k.jpg",
+    "textures/korean_fire_extinguisher_01_body_arm_2k.jpg",
+    "textures/korean_fire_extinguisher_01_body_diff_2k.jpg",
+    "textures/korean_fire_extinguisher_01_paper_nor_gl_2k.jpg",
+    "textures/korean_fire_extinguisher_01_glass_arm_2k.jpg",
+    "textures/korean_fire_extinguisher_01_paper_diff_2k.jpg",
+    "textures/korean_fire_extinguisher_01_glass_nor_gl_2k.jpg",
+    "korean_fire_extinguisher_01.bin",
+    "textures/korean_fire_extinguisher_01_glass_diff_2k.jpg"
+   ],
+   "bayt": 5477207,
+   "yazar": [
+    "UM JOORIN"
+   ],
+   "ad": "Korean Fire Extinguisher 01",
+   "ucgen": 9913,
+   "boyut_mm": [
+    279.957577586174,
+    367.44324862957,
+    659.2507164176169
+   ],
+   "url": "https://polyhaven.com/a/korean_fire_extinguisher_01",
+   "lisans": "CC0"
+  },
+  "modular_industrial_pipes_01": {
+   "coz": "2k",
+   "dosya": [
+    "modular_industrial_pipes_01.gltf",
+    "textures/modular_industrial_pipes_01_group01_nor_gl_2k.jpg",
+    "textures/modular_industrial_pipes_01_group01_arm_2k.jpg",
+    "modular_industrial_pipes_01.bin",
+    "textures/modular_industrial_pipes_01_group02_nor_gl_2k.jpg",
+    "textures/modular_industrial_pipes_01_group02_arm_2k.jpg",
+    "textures/modular_industrial_pipes_01_group02_diff_2k.jpg",
+    "textures/modular_industrial_pipes_01_group01_diff_2k.jpg"
+   ],
+   "bayt": 16617148,
+   "yazar": [
+    "Jorge Camacho"
+   ],
+   "ad": "Modular Industrial Pipes 01",
+   "ucgen": 12340,
+   "boyut_mm": [
+    1402.8016328811646,
+    307.5956106185913,
+    1954.6396136283875
+   ],
+   "url": "https://polyhaven.com/a/modular_industrial_pipes_01",
+   "lisans": "CC0"
+  },
+  "modular_electric_cables": {
+   "coz": "2k",
+   "dosya": [
+    "modular_electric_cables.gltf",
+    "textures/modular_electric_cables_nor_gl_2k.jpg",
+    "textures/modular_electric_cables_diff_2k.jpg",
+    "textures/modular_electric_cables_arm_2k.jpg",
+    "textures/modular_electric_cables_boxes_nor_gl_2k.jpg",
+    "textures/modular_electric_cables_boxes_diff_2k.jpg",
+    "textures/modular_electric_cables_boxes_arm_2k.jpg",
+    "modular_electric_cables.bin"
+   ],
+   "bayt": 17661265,
+   "yazar": [
+    "Kuutti Siitonen"
+   ],
+   "ad": "Modular Electric Cables",
+   "ucgen": 42078,
+   "boyut_mm": [
+    2076.6327381134033,
+    214.5041599869728,
+    757.2520458308203
+   ],
+   "url": "https://polyhaven.com/a/modular_electric_cables",
+   "lisans": "CC0"
+  },
+  "industrial_pastic_container": {
+   "coz": "2k",
+   "dosya": [
+    "industrial_pastic_container.gltf",
+    "textures/industrial_pastic_container_nor_gl_2k.jpg",
+    "textures/industrial_pastic_container_diff_2k.jpg",
+    "textures/industrial_pastic_container_arm_2k.jpg",
+    "industrial_pastic_container.bin"
+   ],
+   "bayt": 4470594,
+   "yazar": [
+    "Galo Benivegna"
+   ],
+   "ad": "Industrial Plastic Container",
+   "ucgen": 7118,
+   "boyut_mm": [
+    475.95515847206116,
+    631.4878165721893,
+    423.1307804584503
+   ],
+   "url": "https://polyhaven.com/a/industrial_pastic_container",
+   "lisans": "CC0"
+  },
+  "ammo_box": {
+   "coz": "2k",
+   "dosya": [
+    "ammo_box.gltf",
+    "textures/ammo_box_nor_gl_2k.jpg",
+    "textures/ammo_box_diff_2k.jpg",
+    "textures/ammo_box_arm_2k.jpg",
+    "ammo_box.bin"
+   ],
+   "bayt": 4967030,
+   "yazar": [
+    "DanKit"
+   ],
+   "ad": "Ammo Box",
+   "ucgen": 4382,
+   "boyut_mm": [
+    86.56343817710876,
+    257.8783482313156,
+    177.47706174850464
+   ],
+   "url": "https://polyhaven.com/a/ammo_box",
+   "lisans": "CC0"
+  },
+  "small_lpg_tank": {
+   "coz": "2k",
+   "dosya": [
+    "small_lpg_tank.gltf",
+    "textures/small_lpg_tank_nor_gl_2k.jpg",
+    "textures/small_lpg_tank_diff_2k.jpg",
+    "textures/small_lpg_tank_arm_2k.jpg",
+    "small_lpg_tank.bin"
+   ],
+   "bayt": 9665615,
+   "yazar": [
+    "Ulan Cabanilla"
+   ],
+   "ad": "Small Lpg Tank",
+   "ucgen": 15042,
+   "boyut_mm": [
+    410.0192189216614,
+    409.1912806034088,
+    641.9749736785434
+   ],
+   "url": "https://polyhaven.com/a/small_lpg_tank",
+   "lisans": "CC0"
+  },
+  "adjustable_wrench": {
+   "coz": "2k",
+   "dosya": [
+    "adjustable_wrench.gltf",
+    "textures/adjustable_wrench_nor_gl_2k.jpg",
+    "textures/adjustable_wrench_diff_2k.jpg",
+    "textures/adjustable_wrench_arm_2k.jpg",
+    "adjustable_wrench.bin"
+   ],
+   "bayt": 9691628,
+   "yazar": [
+    "Mateusz Sadek"
+   ],
+   "ad": "Adjustable Wrench",
+   "ucgen": 5390,
+   "boyut_mm": [
+    68.34418512880802,
+    30.590344220399857,
+    254.1303038597107
+   ],
+   "url": "https://polyhaven.com/a/adjustable_wrench",
+   "lisans": "CC0"
+  },
+  "combination_wrench": {
+   "coz": "2k",
+   "dosya": [
+    "combination_wrench.gltf",
+    "textures/combination_wrench_nor_gl_2k.jpg",
+    "textures/combination_wrench_diff_2k.jpg",
+    "textures/combination_wrench_arm_2k.jpg",
+    "combination_wrench.bin"
+   ],
+   "bayt": 5300364,
+   "yazar": [
+    "BKS"
+   ],
+   "ad": "Combination Wrench",
+   "ucgen": 1986,
+   "boyut_mm": [
+    56.58109299838543,
+    336.9841277599335,
+    21.513011306524277
+   ],
+   "url": "https://polyhaven.com/a/combination_wrench",
+   "lisans": "CC0"
+  },
+  "security_light": {
+   "coz": "2k",
+   "dosya": [
+    "security_light.gltf",
+    "textures/security_light_arm_2k.jpg",
+    "security_light.bin",
+    "textures/security_light_nor_gl_2k.jpg",
+    "textures/security_light_diff_2k.jpg"
+   ],
+   "bayt": 8485595,
+   "yazar": [
+    "Maximilian Schuster"
+   ],
+   "ad": "Security Light",
+   "ucgen": 4668,
+   "boyut_mm": [
+    323.14473390579224,
+    417.2230511903763,
+    530.9766530990601
+   ],
+   "url": "https://polyhaven.com/a/security_light",
+   "lisans": "CC0"
+  },
+  "binoculars": {
+   "coz": "2k",
+   "dosya": [
+    "binoculars.gltf",
+    "textures/binoculars_nor_gl_2k.jpg",
+    "textures/binoculars_diff_2k.jpg",
+    "textures/binoculars_arm_2k.jpg",
+    "binoculars.bin"
+   ],
+   "bayt": 5203254,
+   "yazar": [
+    "Derek Wight"
+   ],
+   "ad": "Binoculars",
+   "ucgen": 19248,
+   "boyut_mm": [
+    166.93278402090073,
+    288.1428301334381,
+    76.575618237257
+   ],
+   "url": "https://polyhaven.com/a/binoculars",
+   "lisans": "CC0"
+  },
+  "Camera_01": {
+   "coz": "2k",
+   "dosya": [
+    "Camera_01.gltf",
+    "textures/Camera_01_body_nor_gl_2k.jpg",
+    "textures/Camera_01_lens_body_diff_2k.jpg",
+    "Camera_01.bin",
+    "textures/Camera_01_lens_body_nor_gl_2k.jpg",
+    "textures/Camera_01_strap_nor_gl_2k.jpg",
+    "textures/Camera_01_strap_arm_2k.jpg",
+    "textures/Camera_01_lens_body_arm_2k.jpg",
+    "textures/Camera_01_strap_diff_2k.jpg",
+    "textures/Camera_01_body_diff_2k.jpg",
+    "textures/Camera_01_body_arm_2k.jpg"
+   ],
+   "bayt": 6187969,
+   "yazar": [
+    "Rajil Jose Macatangay"
+   ],
+   "ad": "Camera 01",
+   "ucgen": 26987,
+   "boyut_mm": [
+    213.90153467655182,
+    262.82382383942604,
+    77.84665003418922
+   ],
+   "url": "https://polyhaven.com/a/Camera_01",
+   "lisans": "CC0"
+  },
+  "cassette_player": {
+   "coz": "2k",
+   "dosya": [
+    "cassette_player.gltf",
+    "textures/cassette_player_body_arm_2k.jpg",
+    "textures/cassette_player_tape_arm_2k.jpg",
+    "textures/cassette_player_body_nor_gl_2k.jpg",
+    "cassette_player.bin",
+    "textures/cassette_player_tape_orangeblue_diff_2k.jpg",
+    "textures/cassette_player_body_diff_2k.jpg",
+    "textures/cassette_player_tape_nor_gl_2k.jpg"
+   ],
+   "bayt": 2596341,
+   "yazar": [
+    "Oday Abuzaeed"
+   ],
+   "ad": "Cassette Player",
+   "ucgen": 4830,
+   "boyut_mm": [
+    129.46044653654099,
+    48.87990656585117,
+    236.81782186031342
+   ],
+   "url": "https://polyhaven.com/a/cassette_player",
+   "lisans": "CC0"
+  },
+  "industrial_microscope": {
+   "coz": "2k",
+   "dosya": [
+    "industrial_microscope.gltf",
+    "textures/industrial_microscope_nor_gl_2k.jpg",
+    "textures/industrial_microscope_diff_2k.jpg",
+    "textures/industrial_microscope_arm_2k.jpg",
+    "industrial_microscope.bin"
+   ],
+   "bayt": 6755929,
+   "yazar": [
+    "Lukas Walzer"
+   ],
+   "ad": "Industrial Microscope",
+   "ucgen": 16598,
+   "boyut_mm": [
+    214.53481912612915,
+    498.0906546115875,
+    461.7440301226452
+   ],
+   "url": "https://polyhaven.com/a/industrial_microscope",
+   "lisans": "CC0"
+  },
+  "ratchet_wrench": {
+   "coz": "2k",
+   "dosya": [
+    "ratchet_wrench.gltf",
+    "textures/ratchet_wrench_diff_2k.jpg",
+    "textures/ratchet_wrench_nor_gl_2k.jpg",
+    "ratchet_wrench.bin",
+    "textures/ratchet_wrench_arm_2k.jpg"
+   ],
+   "bayt": 4607002,
+   "yazar": [
+    "John Hutcheson"
+   ],
+   "ad": "Ratchet Wrench",
+   "ucgen": 8796,
+   "boyut_mm": [
+    44.089458882808685,
+    43.394144624471664,
+    246.20076268911362
+   ],
+   "url": "https://polyhaven.com/a/ratchet_wrench",
+   "lisans": "CC0"
+  },
+  "pastic_torch_6v": {
+   "coz": "2k",
+   "dosya": [
+    "pastic_torch_6v.gltf",
+    "textures/pastic_torch_6v_nor_gl_2k.jpg",
+    "textures/pastic_torch_6v_diff_2k.jpg",
+    "textures/pastic_torch_6v_arm_2k.jpg",
+    "pastic_torch_6v.bin"
+   ],
+   "bayt": 5371380,
+   "yazar": [
+    "James Cocks"
+   ],
+   "ad": "Plastic Torch 6V",
+   "ucgen": 4352,
+   "boyut_mm": [
+    136.91972941160202,
+    224.21807795763016,
+    141.70978963375092
+   ],
+   "url": "https://polyhaven.com/a/pastic_torch_6v",
+   "lisans": "CC0"
+  },
+  "old_military_compressor": {
+   "coz": "2k",
+   "dosya": [
+    "old_military_compressor.gltf",
+    "textures/old_military_compressor_nor_gl_2k.jpg",
+    "textures/old_military_compressor_diff_2k.jpg",
+    "textures/old_military_compressor_arm_2k.jpg",
+    "old_military_compressor.bin"
+   ],
+   "bayt": 9672871,
+   "yazar": [
+    "Brian Speight"
+   ],
+   "ad": "Old Military Compressor",
+   "ucgen": 79042,
+   "boyut_mm": [
+    598.2826352119446,
+    1675.544261932373,
+    1179.0863703936338
+   ],
+   "url": "https://polyhaven.com/a/old_military_compressor",
+   "lisans": "CC0"
+  },
+  "power_box_01": {
+   "coz": "2k",
+   "dosya": [
+    "power_box_01.gltf",
+    "textures/power_box_01_nor_gl_2k.jpg",
+    "textures/power_box_01_arm_2k.jpg",
+    "power_box_01.bin",
+    "textures/power_box_01_diff_2k.jpg"
+   ],
+   "bayt": 8415922,
+   "yazar": [
+    "Rico Cilliers",
+    "Yann Kervran"
+   ],
+   "ad": "Power Box 01",
+   "ucgen": 21272,
+   "boyut_mm": [
+    377.4920701980591,
+    418.45703125,
+    503.142774105072
+   ],
+   "url": "https://polyhaven.com/a/power_box_01",
+   "lisans": "CC0"
+  },
+  "utility_box_01": {
+   "coz": "2k",
+   "dosya": [
+    "utility_box_01.gltf",
+    "textures/utility_box_01_nor_gl_2k.jpg",
+    "utility_box_01.bin",
+    "textures/utility_box_01_arm_2k.jpg",
+    "textures/utility_box_01_diff_2k.jpg"
+   ],
+   "bayt": 7054676,
+   "yazar": [
+    "James Ray Cock"
+   ],
+   "ad": "Utility Box 01",
+   "ucgen": 4404,
+   "boyut_mm": [
+    520.0002193450928,
+    431.999996304512,
+    1120.3334331512451
+   ],
+   "url": "https://polyhaven.com/a/utility_box_01",
+   "lisans": "CC0"
+  },
+  "bench_vice_01": {
+   "coz": "2k",
+   "dosya": [
+    "bench_vice_01.gltf",
+    "bench_vice_01.bin",
+    "textures/bench_vice_01_nor_gl_2k.jpg",
+    "textures/bench_vice_01_arm_2k.jpg",
+    "textures/bench_vice_01_diff_2k.jpg"
+   ],
+   "bayt": 9243262,
+   "yazar": [
+    "Yann Kervran",
+    "Antanas Kep"
+   ],
+   "ad": "Bench Vice 01",
+   "ucgen": 2864,
+   "boyut_mm": [
+    200.48236846923828,
+    395.7868218421936,
+    271.6780751943588
+   ],
+   "url": "https://polyhaven.com/a/bench_vice_01",
+   "lisans": "CC0"
+  },
+  "Drill_01": {
+   "coz": "2k",
+   "dosya": [
+    "Drill_01.gltf",
+    "textures/Drill_01_nor_gl_2k.jpg",
+    "textures/Drill_01_arm_2k.jpg",
+    "Drill_01.bin",
+    "textures/Drill_01_diff_2k.jpg"
+   ],
+   "bayt": 1350005,
+   "yazar": [
+    "Fernando Quinn"
+   ],
+   "ad": "Drill 01",
+   "ucgen": 2926,
+   "boyut_mm": [
+    182.8799918293953,
+    52.41549015045166,
+    185.06235629320145
+   ],
+   "url": "https://polyhaven.com/a/Drill_01",
+   "lisans": "CC0"
+  },
+  "measuring_tape_01": {
+   "coz": "2k",
+   "dosya": [
+    "measuring_tape_01.gltf",
+    "measuring_tape_01.bin",
+    "textures/measuring_tape_01_diff_2k.jpg",
+    "textures/measuring_tape_01_arm_2k.jpg",
+    "textures/measuring_tape_01_nor_gl_2k.jpg"
+   ],
+   "bayt": 1267350,
+   "yazar": [
+    "Kuutti Siitonen"
+   ],
+   "ad": "Measuring Tape 01",
+   "ucgen": 2868,
+   "boyut_mm": [
+    40.56626558303833,
+    169.41863298416138,
+    73.41387253836729
+   ],
+   "url": "https://polyhaven.com/a/measuring_tape_01",
+   "lisans": "CC0"
+  }
+ },
+ "doku": {
+  "Metal032": {
+   "dosya": [
+    "Metal032_2K-JPG_Color.jpg",
+    "Metal032_2K-JPG_Displacement.jpg",
+    "Metal032_2K-JPG_Metalness.jpg",
+    "Metal032_2K-JPG_NormalDX.jpg",
+    "Metal032_2K-JPG_NormalGL.jpg",
+    "Metal032_2K-JPG_Roughness.jpg"
+   ],
+   "url": "https://ambientcg.com/view?id=Metal032",
+   "lisans": "CC0"
+  },
+  "Metal009": {
+   "dosya": [
+    "Metal009_2K-JPG_Color.jpg",
+    "Metal009_2K-JPG_Displacement.jpg",
+    "Metal009_2K-JPG_Metalness.jpg",
+    "Metal009_2K-JPG_NormalDX.jpg",
+    "Metal009_2K-JPG_NormalGL.jpg",
+    "Metal009_2K-JPG_Roughness.jpg"
+   ],
+   "url": "https://ambientcg.com/view?id=Metal009",
+   "lisans": "CC0"
+  },
+  "Rubber004": {
+   "dosya": [
+    "Rubber004_2K-JPG_Color.jpg",
+    "Rubber004_2K-JPG_Displacement.jpg",
+    "Rubber004_2K-JPG_NormalDX.jpg",
+    "Rubber004_2K-JPG_NormalGL.jpg",
+    "Rubber004_2K-JPG_Roughness.jpg"
+   ],
+   "url": "https://ambientcg.com/view?id=Rubber004",
+   "lisans": "CC0"
+  },
+  "Fabric030": {
+   "dosya": [
+    "Fabric030_2K-JPG_AmbientOcclusion.jpg",
+    "Fabric030_2K-JPG_Color.jpg",
+    "Fabric030_2K-JPG_Displacement.jpg",
+    "Fabric030_2K-JPG_NormalDX.jpg",
+    "Fabric030_2K-JPG_NormalGL.jpg",
+    "Fabric030_2K-JPG_Roughness.jpg"
+   ],
+   "url": "https://ambientcg.com/view?id=Fabric030",
+   "lisans": "CC0"
+  },
+  "Fabric061": {
+   "dosya": [
+    "Fabric061_2K-JPG_AmbientOcclusion.jpg",
+    "Fabric061_2K-JPG_Color.jpg",
+    "Fabric061_2K-JPG_Displacement.jpg",
+    "Fabric061_2K-JPG_NormalDX.jpg",
+    "Fabric061_2K-JPG_NormalGL.jpg",
+    "Fabric061_2K-JPG_Roughness.jpg"
+   ],
+   "url": "https://ambientcg.com/view?id=Fabric061",
+   "lisans": "CC0"
+  },
+  "Fabric036": {
+   "dosya": [
+    "Fabric036_2K-JPG_AmbientOcclusion.jpg",
+    "Fabric036_2K-JPG_Color.jpg",
+    "Fabric036_2K-JPG_Displacement.jpg",
+    "Fabric036_2K-JPG_NormalDX.jpg",
+    "Fabric036_2K-JPG_NormalGL.jpg",
+    "Fabric036_2K-JPG_Roughness.jpg"
+   ],
+   "url": "https://ambientcg.com/view?id=Fabric036",
+   "lisans": "CC0"
+  },
+  "Metal050A": {
+   "dosya": [
+    "Metal050A_2K-JPG_Color.jpg",
+    "Metal050A_2K-JPG_Displacement.jpg",
+    "Metal050A_2K-JPG_Metalness.jpg",
+    "Metal050A_2K-JPG_NormalDX.jpg",
+    "Metal050A_2K-JPG_NormalGL.jpg",
+    "Metal050A_2K-JPG_Roughness.jpg"
+   ],
+   "url": "https://ambientcg.com/view?id=Metal050A",
+   "lisans": "CC0"
+  }
+ },
+ "hata": [],
+ "bitti": true
+}

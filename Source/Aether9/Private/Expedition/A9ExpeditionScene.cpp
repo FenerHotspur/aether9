@@ -29,6 +29,7 @@
 #include "Spacecraft/SpacecraftActor.h"
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
+#include "Station/A9OrbitalStation.h"
 
 using FSim = FA9TrajectorySimulation;
 
@@ -368,7 +369,7 @@ void AA9ExpeditionController::TickScene(float Dt)
 		FVector Nose = FVector::UpVector;
 		if (Phase <= EA9ExPhase::Ascent && !(Sim.Stage >= 2 && Sim.Throttle <= 0.0)) { Nose = FVector(FMath::Cos(Sim.Pitch), 0.0, FMath::Sin(Sim.Pitch)); }
 		else if (Phase == EA9ExPhase::LunarAscent) { Nose = FVector(FMath::Cos(Lunar.Pitch), 0.0, FMath::Sin(Lunar.Pitch)); }
-		else if (Phase == EA9ExPhase::Docking) { Nose = FVector::ForwardVector; }
+		else if (Phase == EA9ExPhase::Docking || Phase == EA9ExPhase::Station) { Nose = FVector::ForwardVector; }
 		else
 		{
 			const FA9Vec2 V = bMoon ? Sim.V - Sim.MoonVel(Sim.Time) : Sim.V;
@@ -379,12 +380,12 @@ void AA9ExpeditionController::TickScene(float Dt)
 		const FVector Side = FMath::Abs(Nose.Y) > 0.9 ? FVector::UpVector : FVector::RightVector;
 		const FQuat Want = FRotationMatrix::MakeFromZY(Nose.GetSafeNormal(), Side).ToQuat();
 		Stack->SetWorldRotation(PhaseTime < 0.1f ? Want : FQuat::Slerp(Stack->GetComponentQuat(), Want, 1.f - FMath::Exp(-Dt * 5.f)));
-		const bool bRocket = Phase <= EA9ExPhase::TransLunarBurn;
+		const bool bRocket = OnRocket(Phase);
 		Stack->SetWorldLocation(bRocket ? Stage + FVector(0, 0, PivotM * 100.0) : Stage);
 		if (Arm) { Arm->SetRelativeRotation(FRotator(0.0, ArmAngle, 0.0)); }
 
 		const double AltCm = Phase <= EA9ExPhase::Ascent ? FMath::Max(Sim.EarthAltitude(), 0.0) * 100.0 : 1.0e9;
-		if (Phase >= EA9ExPhase::Ascent && Phase <= EA9ExPhase::TransLunarBurn) { RangeM += (Sim.EarthOrbit().HorizontalSpeed - 408.0) * Dt * Warp; }
+		if (Phase >= EA9ExPhase::Ascent && OnRocket(Phase)) { RangeM += (Sim.EarthOrbit().HorizontalSpeed - 408.0) * Dt * Warp; }
 		const bool bSiteOn = AltCm < 1.0e6;
 		if (bSiteOn) { Site->SetWorldLocation(Stage - FVector(RangeM * 100.0, 0.0, DeckM * 100.0 + AltCm)); }
 		else if (Site->IsVisible()) { Site->SetVisibility(false, true); }
@@ -406,12 +407,12 @@ void AA9ExpeditionController::TickScene(float Dt)
 		else
 		{
 			double Z = -6.6, S = 0.55;   // servis modülü memesi
-			if (Phase <= EA9ExPhase::TransLunarBurn) { Z = PartZ[FMath::Clamp(Sim.Stage, 1, 2)] - PivotM - 1.7; S = Sim.Stage == 1 ? 2.4 : 1.4; }
+			if (OnRocket(Phase)) { Z = PartZ[FMath::Clamp(Sim.Stage, 1, 2)] - PivotM - 1.7; S = Sim.Stage == 1 ? 2.4 : 1.4; }
 			else if (Phase == EA9ExPhase::LunarAscent) { Z = -2.0; S = 0.42; }
 			Plume->SetRelativeLocation(FVector(0, 0, Z * 100.0));
 			Plume->SetRelativeScale3D(FVector(S, S, S * Flick));
 			PlumeMID->SetScalarParameterValue(TEXT("Saat"), Clock);
-			PlumeMID->SetScalarParameterValue(TEXT("Guc"), Power * (Phase <= EA9ExPhase::TransLunarBurn ? 1.f : 0.7f));
+			PlumeMID->SetScalarParameterValue(TEXT("Guc"), Power * (OnRocket(Phase) ? 1.f : 0.7f));
 		}
 
 		if (Phase == EA9ExPhase::Docking && Craft.IsValid() && Pilot.IsValid())
@@ -423,6 +424,7 @@ void AA9ExpeditionController::TickScene(float Dt)
 			const FVector Port = bIn ? Pilot->GetViewCamera()->GetComponentLocation() + X * 190.0 : Stage + FVector(250.0, 0, 0);
 			TargetShip->SetWorldLocationAndRotation(Port + (X * (Dock.Range() + 2.95) - Y * Dock.Y - Z * Dock.Z) * 100.0, FRotationMatrix::MakeFromZY(-X, Y).ToQuat());
 		}
+		if (Phase == EA9ExPhase::Station) { PoseStation(); }
 		TickSmoke(Dt);
 	}
 	else if (Phase == EA9ExPhase::LunarAscent && Craft.IsValid())
@@ -502,7 +504,8 @@ void AA9ExpeditionController::TickSky(float Dt)
 	const double D = Dip(Alt, bMoon ? FSim::MoonR : FSim::EarthR);
 
 	FQuat Q = FQuat::Identity;
-	if (!bCinematic && Craft.IsValid())
+	const bool bInStation = Meridian && Meridian->IsInside();   // istasyonda pencere gerçek yöne bakar
+	if (!bCinematic && !bInStation && Craft.IsValid())
 	{
 		FVector F = FVector::ForwardVector, Hint = FVector::UpVector;
 		if (Phase <= EA9ExPhase::Countdown) { F = FRotator(34.0, 8.0, 0.0).Vector(); }
@@ -526,8 +529,8 @@ void AA9ExpeditionController::TickSky(float Dt)
 
 	const double CamAlt = FMath::Max(Sim.EarthAltitude() + (bCinematic && Phase <= EA9ExPhase::Ascent ? (Cam.Z - Stage.Z) * 0.01 + DeckM : (Phase <= EA9ExPhase::Countdown ? 120.0 : 0.0)), 1.5);
 	SetParam(TEXT("AltKm"), static_cast<float>(CamAlt * 0.001));
-	SetParam(TEXT("RangeKm"), static_cast<float>(FMath::Fmod((Phase <= EA9ExPhase::TransLunarBurn ? RangeM : RangeM + Sim.Time * 7400.0) * 0.001, 35180.0)));
-	SetParam(TEXT("Kara"), Phase <= EA9ExPhase::TransLunarBurn ? 1.f : 0.f);   // kalkış ve Dünya yörüngesi: gerçek kıyılar
+	SetParam(TEXT("RangeKm"), static_cast<float>(FMath::Fmod((OnRocket(Phase) ? RangeM : RangeM + Sim.Time * 7400.0) * 0.001, 35180.0)));
+	SetParam(TEXT("Kara"), OnRocket(Phase) ? 1.f : 0.f);   // kalkış ve Dünya yörüngesi: gerçek kıyılar
 	SetParam(TEXT("Clock"), Clock);
 	SetParam(TEXT("Nit"), bCinematic ? 17000.f : 1500.f);
 	SetParam(TEXT("Cockpit"), bCinematic ? 0.f : 1.f);
@@ -647,7 +650,7 @@ void AA9ExpeditionController::SetCinematicView(bool bEnable)
 	Shot = -1;
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	if (!PC) { return; }
-	AActor* Target = Phase == EA9ExPhase::Surface && Astronaut ? static_cast<AActor*>(Astronaut) : (bEnable ? static_cast<AActor*>(this) : static_cast<AActor*>(Pilot.Get()));
+	AActor* Target = Phase == EA9ExPhase::Surface && Astronaut ? static_cast<AActor*>(Astronaut) : (bEnable ? static_cast<AActor*>(this) : (Meridian && Meridian->IsInside() ? static_cast<AActor*>(Meridian) : static_cast<AActor*>(Pilot.Get())));
 	if (Target) { PC->SetViewTargetWithBlend(Target, 0.f); }
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); }
 }
@@ -678,6 +681,7 @@ void AA9ExpeditionController::TickCamera(float Dt)
 	case EA9ExPhase::EarthOrbit: case EA9ExPhase::TransLunarBurn: Want = 8; break;
 	case EA9ExPhase::LunarAscent: Want = bSpace ? 10 : 9; break;
 	case EA9ExPhase::Docking: Want = 11; break;
+	case EA9ExPhase::Station: Want = Step == 0 ? 8 : (Step == 1 ? (Dock.Range() > 60.0 ? 13 : 14) : (Step >= 5 ? 13 : 15 + static_cast<int32>(PhaseTime / 9.f) % 3)); break;
 	default: Want = 12; break;
 	}
 	const bool bCut = Want != Shot;
@@ -706,6 +710,12 @@ void AA9ExpeditionController::TickCamera(float Dt)
 	}
 	case 10: Around(C, 118.0 + ShotTime * 1.0, -16.0, 17.0); Fov = 50.f; break;
 	case 11: { const double D = Dock.Range() * 100.0 + 900.0; Look = Stage + FVector(D * 0.45, 0, 0); Pos = Look + FVector(-D * 0.35 - 700.0, -D * 0.55 - 1100.0, D * 0.16 + 260.0); Fov = 46.f; break; }
+	// Istasyon: yanaşma, kapı, ve üç denetim kamerası
+	case 13: { const FVector M = Meridian ? Meridian->GetActorLocation() : C; Pos = M + FVector(2600.0, -4200.0 - ShotTime * 40.0, 1700.0); Look = M + FVector(-900.0, 0, 0); Fov = 55.f; break; }
+	case 14: { const FVector N = C + FVector(4830.0, 0, 0); Pos = N + FVector(-500.0, -1300.0, 420.0 - ShotTime * 12.0); Look = N + FVector(420.0, 0, 0); Fov = 46.f; break; }
+	case 15: { const FVector M = Meridian ? Meridian->GetActorLocation() : C; Pos = M + FVector(2900.0, 2700.0 - ShotTime * 60.0, 1500.0); Look = M + FVector(400.0, 0, 0); Fov = 50.f; break; }
+	case 16: { const FVector M = Meridian ? Meridian->GetActorLocation() : C; Pos = M + FVector(500.0 + ShotTime * 50.0, -1900.0, -900.0); Look = M + FVector(300.0, 0, 0); Fov = 58.f; break; }
+	case 17: { const FVector M = Meridian ? Meridian->GetActorLocation() : C; Pos = M + FVector(-1500.0, -900.0, 1500.0 + ShotTime * 20.0); Look = M + FVector(500.0, 300.0, -100.0); Fov = 62.f; break; }
 	default: Around(C + Stack->GetUpVector() * 250.0, 132.0 + ShotTime * 0.9, -12.0, 27.0); Fov = 50.f; break;
 	}
 	FRotator R = (Look - Pos).Rotation();
@@ -730,7 +740,7 @@ void AA9ExpeditionController::TickSound(float Dt)
 	};
 	const double Alt = Sim.EarthAltitude();
 	const float P = static_cast<float>(Phase == EA9ExPhase::LunarAscent ? Lunar.Throttle : (Phase == EA9ExPhase::Docking ? 0.0 : Sim.Throttle));
-	const bool bRocket = Phase <= EA9ExPhase::TransLunarBurn;
+	const bool bRocket = OnRocket(Phase);
 	const float Air = Phase <= EA9ExPhase::Ascent ? static_cast<float>(FMath::Clamp(FSim::Density(Alt) / 1.225, 0.0, 1.0)) : 0.f;   // dışarıda yalnız hava varken ses
 	const float First = Phase <= EA9ExPhase::Ascent && Sim.Stage == 0 ? 1.f : 0.f;
 	Set(RocketLoop, bCinematic ? P * First * FMath::Sqrt(Air) * (Shot == 4 ? 0.85f : 1.f) : 0.f, 1.f);

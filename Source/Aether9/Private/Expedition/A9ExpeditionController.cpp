@@ -21,6 +21,8 @@
 #include "Mission/A9MissionProgram.h"
 #include "Mission/A9StoryLoopSubsystem.h"
 #include "Player/AstronautPawn.h"
+#include "Station/A9OrbitalStation.h"
+#include "Station/A9StationSim.h"
 #include "Spacecraft/ShipSystemsComponent.h"
 #include "Spacecraft/A9LandingGear.h"
 #include "Spacecraft/SpacecraftActor.h"
@@ -157,6 +159,7 @@ void AA9ExpeditionController::EndPlay(const EEndPlayReason::Type Reason)
 	{
 		UWorld* World = GetWorld();
 		if (Astronaut) { Astronaut->Destroy(); Astronaut = nullptr; }
+		EndStation();
 		HideWorld(false);
 		for (const TWeakObjectPtr<AActor>& W : HiddenHull) { if (W.IsValid()) { W->SetActorHiddenInGame(false); } }
 		APlayerController* PC = World->GetFirstPlayerController();
@@ -203,6 +206,7 @@ void AA9ExpeditionController::SetPhase(EA9ExPhase New)
 	Warp = 1.0;
 	bBurning = bIgnitionSaid = false;
 	Shot = -1;
+	if (Old == EA9ExPhase::Station && New != EA9ExPhase::Station) { EndStation(); }
 	UE_LOG(LogA9Expedition, Display, TEXT("[A9] Sefer: %s -> %s | görev %s, oyun %.0f s | Dünya'dan %.0f km, Ay'dan %.0f km, hız %.0f m/s, yakıt %.0f kg, pil %.0f%%"),
 		FA9ExpeditionRecord::PhaseTitle(Old), FA9ExpeditionRecord::PhaseTitle(New), *Rec().TimeText(), Clock, Sim.EarthAltitude() / 1000.0, Sim.MoonAltitude() / 1000.0, Sim.V.Len(), Sim.Prop, Rec().Battery * 100.f);
 
@@ -231,7 +235,7 @@ void AA9ExpeditionController::SetPhase(EA9ExPhase New)
 		break;
 	case EA9ExPhase::EarthOrbit:
 	{
-		if (Sim.Stage != 2 || Old == EA9ExPhase::Complete) { Sim.PlaceInParkingOrbit(); BuildRocket(); for (int32 i = 0; i < 2; ++i) { RocketParts[i]->SetVisibility(false); } RocketParts[5]->SetVisibility(false); }
+		if (Sim.Stage != 2 || Old == EA9ExPhase::Complete) { Sim.ShipProp = Rec().ShipTank > 0.f ? Rec().ShipTank : FSim::CruisePropKg; Sim.PlaceInParkingOrbit(Rec().bStation ? A9Station::OrbitM : FSim::ParkingM); BuildRocket(); for (int32 i = 0; i < 2; ++i) { RocketParts[i]->SetVisibility(false); } RocketParts[5]->SetVisibility(false); }
 		Sim.Throttle = 0.0;
 		IgnitionIn = 1500.0;
 		// Fırlatma penceresi: Ay, ateşleme anındaki anma yanması 110 km'den geçecek konumdadır (gerçekte kalkış saatiyle seçilir).
@@ -241,9 +245,13 @@ void AA9ExpeditionController::SetPhase(EA9ExPhase New)
 		else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] Sefer: Ay penceresi bulunamadı")); }
 		AttError = Auto() ? FVector2D::ZeroVector : FVector2D(14.0, -9.0);
 		if (Old == EA9ExPhase::Ascent) { Say(TEXT("EX_Orbit")); Say(TEXT("EX_OrbitCrew")); }
+		// İstasyondan gelindiyse sahnedeki yığın aynıdır; yalnız ateşleme penceresi yeniden kurulur.
 		Checkpoint(New);
 		break;
 	}
+	case EA9ExPhase::Station:
+		BeginStation(Old == EA9ExPhase::Complete);
+		break;
 	case EA9ExPhase::TransLunarBurn:
 		Sim.bPitchFromVelocity = true;
 		Sim.Pitch = FMath::DegreesToRadians(AttitudeError() * 0.15);   // yön hatasının bir bölümü rotaya geçer
@@ -258,7 +266,8 @@ void AA9ExpeditionController::SetPhase(EA9ExPhase New)
 			if (Old == EA9ExPhase::Complete)
 			{
 				// Kayıttan: anma yanması yeniden hesaplanır.
-				Sim.PlaceInParkingOrbit();
+				Sim.ShipProp = Rec().ShipTank > 0.f ? Rec().ShipTank : FSim::CruisePropKg;
+				Sim.PlaceInParkingOrbit(Rec().bStation ? A9Station::OrbitM : FSim::ParkingM);
 				Sim.AimMoon(FSim::LunarOrbitM);
 				Sim.bPitchFromVelocity = true; Sim.Pitch = 0.0; Sim.Throttle = 1.0;
 				while (Sim.Throttle > 0.0 && Sim.EarthOrbit().bClosed && Sim.EarthOrbit().ApoapsisM < 5.6e8) { Sim.Advance(0.25); }
@@ -316,6 +325,7 @@ void AA9ExpeditionController::SetPhase(EA9ExPhase New)
 		break;
 	case EA9ExPhase::Docking:
 		Dock = FA9DockingSimulation();
+		bAssist = false;
 		Dock.X = -230.0;
 		Dock.VX = 1.2;
 		SaidFastAt = -100.0; bSaidRange = false;
@@ -428,6 +438,7 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 	case EA9ExPhase::Surface: TickSurface(Dt, L); break;
 	case EA9ExPhase::LunarAscent: TickLunarAscent(Dt, L); break;
 	case EA9ExPhase::Docking: TickDocking(Dt, L); break;
+	case EA9ExPhase::Station: TickStation(Dt, L); break;
 	case EA9ExPhase::HomeBurn: TickHomeBurn(Dt, L); break;
 	case EA9ExPhase::Failed: TickFailed(Dt, L); break;
 	case EA9ExPhase::Complete: TickSegmentDone(L); break;
@@ -635,7 +646,13 @@ void AA9ExpeditionController::TickEarthOrbit(float Dt, FLines& Out)
 	Out.L1 = FString::Printf(TEXT("EARTH ORBIT   %.0f X %.0f KM"), O.PeriapsisM / 1000.0, O.ApoapsisM / 1000.0);
 	Out.L2 = FString::Printf(TEXT("%s   FUEL %.0f%%   BATT %.0f%%"), *Kms(O.Speed), Sim.Prop / FSim::Launch[2].PropKg * 100.0, Rec().Battery * 100.f);
 	const bool bAligned = AttitudeError() < 3.0;
-	if (IgnitionIn > 500.0) { Out.L3 = TEXT("DEPARTURE BURN IN ") + Clocked(IgnitionIn); return; }
+	if (IgnitionIn > 500.0)
+	{
+		const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+		Out.L3 = Rec().bStation || TestPilot() ? TEXT("DEPARTURE BURN IN ") + Clocked(IgnitionIn) : FString(TEXT("M: VISIT THE STATION FIRST"));
+		if (!Rec().bStation && PC && (PC->WasInputKeyJustPressed(EKeys::M) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Down))) { SetPhase(EA9ExPhase::Station); }
+		return;
+	}
 	if (!bAligned) { Out.L3 = TEXT("TURN TO THE BURN ATTITUDE"); Out.Arrow = AttitudeArrow(); Out.Color = ExAmber; }
 	else { Out.L3 = IgnitionIn > 12.0 ? TEXT("ALIGNED   BURN IN ") + Clocked(IgnitionIn) : (IgnitionIn > 0.0 ? FString::Printf(TEXT("ENTER AT ZERO   %.0f"), FMath::CeilToDouble(IgnitionIn)) : FString(TEXT("ENTER: IGNITE NOW"))); }
 	if (IgnitionIn <= 0.0 && (Auto() || ProceedPressed())) { SetPhase(EA9ExPhase::TransLunarBurn); return; }
@@ -652,10 +669,10 @@ void AA9ExpeditionController::TickBurn(float Dt, FLines& Out)
 	// Kesim hassas olsun: hedefe yaklaşınca zaman gerçek akar.
 	if (Before.bClosed && Before.ApoapsisM > 1.6e8) { Warp = FMath::Min(Warp, 2.0); }
 	// Son saniyelerde 0.05 s: 0.25 s'lik adım kesimi birkaç m/s kaydırıyordu.
-	const double Step = Before.bClosed && Before.ApoapsisM < 3.6e8 ? 0.25 : 0.05;
-	for (double Left = Dt * Warp; Left > 0.0 && Sim.Throttle > 0.0; Left -= Step)
+	const double Slice = Before.bClosed && Before.ApoapsisM < 3.6e8 ? 0.25 : 0.05;
+	for (double Left = Dt * Warp; Left > 0.0 && Sim.Throttle > 0.0; Left -= Slice)
 	{
-		Advance(FMath::Min(Left, Step));
+		Advance(FMath::Min(Left, Slice));
 		const FA9Orbit O = Sim.EarthOrbit();
 		if (!O.bClosed || O.ApoapsisM >= 5.6e8) { Sim.Throttle = 0.0; }
 	}
@@ -897,7 +914,7 @@ void AA9ExpeditionController::TickLunarAscent(float Dt, FLines& Out)
 		if (ProceedPressed() || (TestPilot() && StepTime > 2.f))
 		{
 			bBurning = true;
-			if (UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>()) { Moon->StageLeftBehind(CraftHome.GetLocation()); }
+			if (UA9LivingMoonSubsystem* Living = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>()) { Living->StageLeftBehind(CraftHome.GetLocation()); }
 			Lunar.Reset();
 			Lunar.Throttle = 1.0;
 			Say(TEXT("EX_AscentCrew"));
@@ -937,13 +954,15 @@ void AA9ExpeditionController::TickDocking(float Dt, FLines& Out)
 {
 	double F = 0.0, R = 0.0, U = 0.0;
 	Warp = 1.0;
-	if (Auto()) { Dock.AutoInput(F, R, U); if (bHurry) { Warp = 5.0; } }
+	if (const APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && (PC->WasInputKeyJustPressed(EKeys::P) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right))) { bAssist = !bAssist; }
+	const bool bAuto = Auto() || bAssist;
+	if (bAuto) { Dock.AutoInput(F, R, U); if (bHurry) { Warp = 5.0; } }
 	else if (Pilot.IsValid()) { F = Pilot->GetThrottleIncreaseInput() - Pilot->GetThrottleDecreaseInput(); R = Stick().X; U = Stick().Y; }
 	if (FMath::Abs(F) + FMath::Abs(R) + FMath::Abs(U) > 0.25) { ThrustShake = FMath::Max(ThrustShake, 0.16f); }
-	for (double Left = Dt * Warp; Left > 0.0; Left -= 0.05) { if (Auto()) { Dock.AutoInput(F, R, U); } Dock.Advance(FMath::Min(Left, 0.05), F, R, U); }
+	for (double Left = Dt * Warp; Left > 0.0; Left -= 0.05) { if (bAuto) { Dock.AutoInput(F, R, U); } Dock.Advance(FMath::Min(Left, 0.05), F, R, U); }
 	Sim.Time += Dt * Warp;
 	const double Range = Dock.Range(), V = Dock.VX;
-	Out.L1 = TEXT("DOCKING");
+	Out.L1 = bAssist ? TEXT("DOCKING   AUTOPILOT") : TEXT("DOCKING");
 	Out.L2 = FString::Printf(TEXT("RANGE %.0f M   CLOSING %.2f M/S"), Range, V);
 	if (Range < 10.0) { Out.L2 = FString::Printf(TEXT("RANGE %.1f M   CLOSING %.2f M/S"), Range, V); }
 	const double Limit = Range > 60.0 ? 7.0 : FMath::Max(0.40, Range / 16.0);
@@ -1117,6 +1136,16 @@ void AA9ExpeditionController::FinishSegment()
 		Rows.Emplace(TEXT("Radio restored"), FString::Printf(TEXT("After %.0f s"), CommTime));
 		Rows.Emplace(TEXT("Course correction"), FString::Printf(TEXT("%.1f m/s"), R.CorrectionDv));
 		break;
+	case EA9ExPhase::Station:
+	{
+		const FA9StationRecord& M = A9LunarMemory::Get().Station;
+		P -= FMath::Max(0.0, Dock.ContactSpeed - 0.15) * 90.0 + (ShipTank < FSim::CruisePropKg - 200.0 ? 25.0 : 0.0) + (M.Arrived.Num() ? 15.0 : 0.0);
+		Rows.Emplace(TEXT("Contact"), FString::Printf(TEXT("%.2f m/s, %.2f m off center"), Dock.ContactSpeed, Dock.ContactOffset));
+		Rows.Emplace(TEXT("Ship tank"), FString::Printf(TEXT("%.0f of %.0f kg"), ShipTank, FSim::CruisePropKg));
+		Rows.Emplace(TEXT("Supplies"), M.Arrived.Num() ? TEXT("Not all stowed") : TEXT("Three crates stowed"));
+		Rows.Emplace(TEXT("Station"), FString::Printf(TEXT("%d complete deliveries"), M.Deliveries));
+		break;
+	}
 	case EA9ExPhase::OrbitInsertion:
 	{
 		const FA9Orbit O = Sim.MoonOrbit();

@@ -18,6 +18,7 @@
 #include "Mission/A9FlightLog.h"
 #include "Mission/A9StoryLoopSubsystem.h"
 #include "Living/A9LivingMoon.h"
+#include "Living/A9LunarMemory.h"
 #include "Navigation/A9NavigationSubsystem.h"
 #include "Spacecraft/FailureDirectorComponent.h"
 #include "Spacecraft/ShipSystemsComponent.h"
@@ -74,6 +75,13 @@ const TArray<FA9MissionSpec>& UA9MissionProgram::All()
 		Add(TEXT("Return"), TEXT("Earth Return"), TEXT("Re-entry, Parachutes and Splashdown. About Five Minutes"),
 			TEXT("20,000 km out and falling toward the entry corridor."), TEXT("Separate, turn the heat shield forward, ride it down"), ReturnLimits, EA9MissionStart::EarthReturn);
 
+		{
+			FA9MissionSpec& V = Add(TEXT("Station"), TEXT("Meridian Station"), TEXT("Dock in Earth Orbit, Go Inside, Refuel and Stow Supplies. About Ten Minutes"),
+				TEXT("Earth orbit, 185 km. Meridian Station flies 400 km up."), TEXT("Dock, fill the ship's tank, stow three supply crates and return to the ship"), TEXT("Contact below 0.45 m/s, within 0.45 m of center"), EA9MissionStart::Segment);
+			V.SegFrom = EA9ExPhase::Station; V.SegTo = EA9ExPhase::Station;
+		}
+		Add(TEXT("DarkHorizon"), TEXT("Operation Dark Horizon"), TEXT("A Crewed Expedition to the Far Side of the Moon"),
+			TEXT("1969, alternate history. The South Pole-Aitken basin, where Earth is never in the sky."), TEXT("Lose sight of Earth, set up a relay, find out what the seismometer hears, choose what to bring home"), TEXT("Needs everything you have built on the Moon and in orbit"), EA9MissionStart::Segment).bHorizon = true;
 		Add(TEXT("Free"), TEXT("Free Flight"), TEXT("Fly Over the Landing Site as Long as You Like. Nothing Is Scored"),
 			TEXT("900 m above the surface. The tanks refill while you fly."), TEXT("Explore, practise, or simply look around"), TEXT("None. Results are not recorded"), EA9MissionStart::Approach).bFree = true;
 
@@ -84,7 +92,7 @@ const TArray<FA9MissionSpec>& UA9MissionProgram::All()
 		}
 		{
 			FA9MissionSpec& V = Add(TEXT("Moonbase"), TEXT("Moonbase"), TEXT("Build a Settlement From Lunar Soil and Cargo"),
-				TEXT("You are down on an empty plain. The first robots are still on Earth."), TEXT("Three phases, ten buildings: outpost, research base, settlement"), TEXT("Suit oxygen fills up at the lander and indoors"), EA9MissionStart::Segment);
+				TEXT("You are down on an empty plain. The first robots are still on Earth."), TEXT("Five stages, ten buildings: from a landing site to an advanced outpost"), TEXT("Suit oxygen fills up at the lander and indoors"), EA9MissionStart::Segment);
 			V.bVisit = true; V.bBase = true; V.SegFrom = EA9ExPhase::Surface; V.SegTo = EA9ExPhase::Surface;
 		}
 		FA9MissionSpec* S = &Add(TEXT("Pinpoint"), TEXT("Pinpoint Landing"), TEXT("Set Down Beside the Landing Beacons"),
@@ -199,6 +207,14 @@ bool UA9MissionProgram::ShouldCreateSubsystem(UObject* Outer) const
 }
 
 TStatId UA9MissionProgram::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UA9MissionProgram, STATGROUP_Tickables); }
+
+FString UA9MissionProgram::LockReason(int32 Index)
+{
+	if (!All().IsValidIndex(Index) || !All()[Index].bHorizon) { return FString(); }
+	const FA9LunarMemoryRecord& M = A9LunarMemory::Get();
+	if (!M.Horizon.bAuthorized) { return FString::Printf(TEXT("Locked: %d of %d requirements ready"), A9Horizon::Met(M), A9Horizon::Count); }
+	return A9Horizon::bPlayable ? FString() : FString(TEXT("Authorized. The expedition itself is still being built"));
+}
 
 void UA9MissionProgram::Select(int32 Index)
 {

@@ -12,6 +12,7 @@
 #include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
 #include "Living/A9LivingMoon.h"
+#include "Living/A9LunarMemory.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "UI/A9BaseBoardWidget.h"
@@ -77,7 +78,7 @@ void AA9BaseSite::BeginDescent()
 	ShipV = In * 3700.0 + FVector(0, 0, -900.0);
 	ShipQ = FQuat::Identity;
 	ShipYaw = (Centre - Aim).Rotation().Yaw;      // rampa üsse bakar
-	bShip = true; bShipDown = bLeaving = bFlying = false;
+	bShip = true; bShipDown = bLeaving = bFlying = bFinal = false;
 	FlyTime = 0.0; FlyRate = -20.0; FlyTilt = FVector2D::ZeroVector; ShipThrust = 0.0;
 	if (Ship) { Ship->DestroyComponent(); Ship = nullptr; }
 	Ship = Part(ShipMesh[B.Flight.Vehicle]);
@@ -170,7 +171,10 @@ void AA9BaseSite::TickDescent(float Dt)
 		{
 			// Sıfır etkili sapma güdümü; son 25 m'de dikey sabit hız.
 			const double Gate = 2500.0;
-			if (Alt > Gate + 50.0 || FVector::Dist2D(ShipP, Aim) > 900.0)
+			// Süre bittiğinde güdüm bir daha geri dönmez: yoksa araç 29 m'de asılı kalıyordu (düşey terimler birbirini götürür).
+			const double Off = FVector::Dist2D(ShipP, Aim);
+			bFinal = bFinal || FlyTime > 54.5 || (Alt < Gate + 50.0 && Off < 900.0);
+			if (!bFinal)
 			{
 				const double Go = FMath::Max(3.0, 58.0 - FlyTime);
 				const FVector Rt = Aim + FVector(0, 0, Gate) - ShipP, Vt = FVector(0, 0, -420.0) - ShipV;
@@ -178,7 +182,8 @@ void AA9BaseSite::TickDescent(float Dt)
 			}
 			else
 			{
-				const double Want = -FMath::Clamp(Alt * 0.17, 130.0, 420.0);
+				double Want = -FMath::Clamp(Alt * 0.17, 130.0, 1500.0);
+				if (Off > 900.0) { Want = FMath::Max(Want, -FMath::Max(130.0, Alt * 0.17) * FMath::Clamp(1.6 - Off / 2500.0, 0.25, 1.0)); }   // önce ortalan
 				const FVector E(Aim.X - ShipP.X, Aim.Y - ShipP.Y, 0.0);
 				Acc = E * 0.16 - FVector(ShipV.X, ShipV.Y, 0.0) * 0.85;
 				Acc.Z = (Want - ShipV.Z) * 1.1;
@@ -349,6 +354,8 @@ void AA9BaseSite::FillPanel()
 		Add(TEXT("Systems"), FString::Printf(TEXT("%.0f of %.0f kW used"), A9Base::PowerUsed(B), A9Base::PowerMade(B)), true, static_cast<int32>(EPanel::Systems));
 		Add(TEXT("Stock"), FString::Printf(TEXT("%.0f t of soil ready"), B.FeedT), true, static_cast<int32>(EPanel::Stock));
 		Add(TEXT("Base Log"), TEXT(""), true, static_cast<int32>(EPanel::Log));
+		Add(TEXT("Operation Dark Horizon"), A9LunarMemory::Get().Horizon.bAuthorized ? FString(TEXT("Authorized")) : FString::Printf(TEXT("Locked, %d of %d"), A9Horizon::Met(A9LunarMemory::Get()), A9Horizon::Count), true, static_cast<int32>(EPanel::Horizon));
+		Add(TEXT("Project Ares Gate"), TEXT("From the Moon to Mars"), true, static_cast<int32>(EPanel::Ares));
 		Add(TEXT("Rest until something happens"), TEXT("Time runs fast"), !(bShip && !bShipDown), 100);
 		S.Add(TEXT("#Next step"));
 		S.Add(A9Base::NextStep(B));
@@ -490,6 +497,35 @@ void AA9BaseSite::FillPanel()
 		S.Add(TEXT(""));
 		S.Add(FString::Printf(TEXT("So far: %.0f t local, %.1f t imported"), B.DugT, B.ImportedKg * 0.001f));
 		break;
+	case EPanel::Horizon:
+	{
+		Board->Title = TEXT("Operation Dark Horizon");
+		TArray<FA9Requirement> Need;
+		A9Horizon::Requirements(A9LunarMemory::Get(), Need);
+		Head(TEXT("REQUIREMENTS"));
+		for (const FA9Requirement& X : Need) { Add(X.Name, X.bMet ? FString(TEXT("Ready")) : FString::Printf(TEXT("%.0f%%"), FMath::FloorToFloat(X.Progress * 100.f)), true, -1); }
+		Head(TEXT("EQUIPMENT TESTS"));
+		const TCHAR* Kits[] = { TEXT("Test the relay satellite"), TEXT("Test the science set") };
+		for (int32 k = 0; k < 2; ++k) { const FString Why = A9Base::CanTestKit(B, k); Add(Kits[k], Why.IsEmpty() ? FString::Printf(TEXT("%.0f hours"), k ? A9Horizon::ScienceHours : A9Horizon::RelayHours) : Why, Why.IsEmpty(), 200 + k); }
+		const int32 At = Pick - 1;
+		if (Need.IsValidIndex(At)) { S.Add(FString(TEXT("#")) + Need[At].Name); S.Add(Need[At].Now); S.Add(TEXT("")); }
+		S.Add(TEXT("#The expedition"));
+		S.Add(TEXT("A crewed landing on the far side of the Moon, out of sight of Earth."));
+		S.Add(A9LunarMemory::Get().Horizon.bAuthorized ? TEXT("Authorized.") : TEXT("Locked until all ten requirements are ready."));
+		break;
+	}
+	case EPanel::Ares:
+	{
+		Board->Title = TEXT("Project Ares Gate");
+		TArray<FA9AresStep> Steps;
+		A9Horizon::Ares(A9LunarMemory::Get(), Steps);
+		for (const FA9AresStep& X : Steps) { Add(X.Name, X.bDone ? FString(TEXT("Done")) : X.Now, !X.bFuture, -1); }
+		S.Add(TEXT("#From the Moon to Mars"));
+		S.Add(TEXT("Each step needs the one before it. The oxygen plant and the storage turn spare power into liquid oxygen."));
+		S.Add(FString::Printf(TEXT("Power to spare: %.0f kW"), A9Base::PowerMade(B) - A9Base::PowerUsed(B)));
+		S.Add(TEXT("Steps marked COMING SOON cannot be played yet."));
+		break;
+	}
 	case EPanel::Log:
 		Board->Title = TEXT("Base Log");
 		for (int32 i = B.Log.Num() - 1; i >= 0; --i) { Add(B.Log[i], TEXT(""), true, -1); }
@@ -527,6 +563,7 @@ void AA9BaseSite::PanelUse()
 		}
 		else if (P >= 0 && Board->Rows[Pick].bEnabled && Load.Num() < 12 && !(Load.Contains(P) && A9Base::Items()[P].For >= 0) && !(P == 0 && Load.Contains(0))) { Load.Add(P); }
 		break;
+	case EPanel::Horizon: if (P >= 200 && A9Base::TestKit(B, P - 200)) { Save(true); } break;
 	default: break;
 	}
 }

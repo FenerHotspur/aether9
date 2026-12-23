@@ -197,7 +197,7 @@ int32 UA9FilmSubsystem::ForMission(const FString& Id)
 	if (Id == TEXT("Expedition") || Id == TEXT("CFirstOrbit")) { return 2; }
 	if (Id == TEXT("CReturn") || Id == TEXT("CSteep")) { return 1; }
 	if (Id == TEXT("CEmergency")) { return 3; }
-	if (Id == TEXT("CDocking") || Id == TEXT("CRehearsal")) { return 5; }
+	if (Id == TEXT("CDocking") || Id == TEXT("CRehearsal") || Id == TEXT("Station")) { return 5; }
 	if (Id == TEXT("CFarSide")) { return 8; }
 	if (Id == TEXT("CLanding")) { return 7; }
 	if (Id == TEXT("MoonHome")) { return 5; }

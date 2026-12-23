@@ -16,6 +16,7 @@
 #include "Containers/Ticker.h"
 #include "DynamicRHI.h"
 #include "RHI.h"
+#include "RenderTimer.h"
 #include "HAL/PlatformMemory.h"
 #include "Misc/App.h"
 #include "Misc/FileHelper.h"
@@ -193,6 +194,7 @@ namespace
 		float Warmup = 6.f, Duration = 25.f, T = 0.f;
 		bool bQuit = false;
 		TArray<float> FrameMs, GpuMs;
+		double GameMs = 0.0, DrawMs = 0.0, RhiMs = 0.0;
 		FTSTicker::FDelegateHandle Handle;
 	};
 	TSharedPtr<FA9Bench> GBench;
@@ -209,6 +211,9 @@ namespace
 		{
 			B.FrameMs.Add(FApp::GetDeltaTime() * 1000.f);
 			B.GpuMs.Add(FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles(0)));
+			B.GameMs += FPlatformTime::ToMilliseconds(GGameThreadTime);
+			B.DrawMs += FPlatformTime::ToMilliseconds(GRenderThreadTime);
+			B.RhiMs += FPlatformTime::ToMilliseconds(GRHIThreadTime);
 			return true;
 		}
 		TArray<float> S = B.FrameMs; S.Sort();
@@ -236,6 +241,7 @@ namespace
 		Out += FString::Printf(TEXT("FPS ortalama %.1f | %%1 düşük %.1f | en düşük %.1f | en yüksek %.1f\n"),
 			1000.0 / AvgMs, 1000.0 / S[P99], 1000.0 / S.Last(), 1000.0 / S[0]);
 		Out += FString::Printf(TEXT("kare süresi ort %.2f ms | GPU ort %.2f ms\n"), AvgMs, GSum / FMath::Max(B.GpuMs.Num(), 1));
+		Out += FString::Printf(TEXT("oyun iş parçacığı %.2f ms | çizim iş parçacığı %.2f ms | RHI %.2f ms\n"), B.GameMs / N, B.DrawMs / N, B.RhiMs / N);
 		Out += FString::Printf(TEXT("VRAM (adanmış) %.0f MB | doku+RT akışsız %.0f MB | akış havuzu %.0f MB | toplam grafik %.0f MB\n"),
 			TM.DedicatedVideoMemory / MB, TM.NonStreamingMemorySize / MB, TM.StreamingMemorySize / MB, TM.TotalGraphicsMemory / MB);
 		Out += FString::Printf(TEXT("RAM işlem %.0f MB (tepe %.0f MB)\n"), PM.UsedPhysical / MB, PM.PeakUsedPhysical / MB);

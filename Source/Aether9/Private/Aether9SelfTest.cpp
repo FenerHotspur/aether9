@@ -46,6 +46,7 @@
 #include "EarthReturn/A9ReentrySimulation.h"
 #include "Spacecraft/A9LandingGear.h"
 #include "Spacecraft/SpacecraftActor.h"
+#include "Station/A9StationSim.h"
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 #include "Spacecraft/SpacecraftWarnings.h"
@@ -383,7 +384,7 @@ namespace
 			{
 				int32 Var = 0, Toplam = 0; FString Eksik;
 				for (const TCHAR* L : { TEXT("OrbitGo"), TEXT("OrbitHalf"), TEXT("P63"), TEXT("Fast"), TEXT("Slow"), TEXT("Alarm"), TEXT("P64"), TEXT("P66"), TEXT("Drift"), TEXT("Alt100"), TEXT("Alt50"), TEXT("Alt20"), TEXT("Fuel60"), TEXT("Fuel30"), TEXT("FuelOut"), TEXT("Contact"), TEXT("Soft"), TEXT("Hard"), TEXT("Crash"),
-					TEXT("MB_Order"), TEXT("MB_Cargo"), TEXT("MB_Down"), TEXT("MB_Lost"), TEXT("MB_Robots"), TEXT("MB_Staked"), TEXT("MB_Shell"), TEXT("MB_Works"), TEXT("MB_Leak"), TEXT("MB_Phase1"), TEXT("MB_Phase2"), TEXT("MB_Phase3"), TEXT("EX_QuietGround"), TEXT("EX_QuietCrew"), TEXT("EX_RoverOut"), TEXT("EX_OldSite"), TEXT("EX_FindScout"), TEXT("EX_FindZarya"), TEXT("EX_FindMirror"), TEXT("EX_FindQuake"), TEXT("EX_FindWreck"), TEXT("EX_FindPlaque"), TEXT("EX_Welcome"), TEXT("EX_PreCrew"), TEXT("EX_Checks"), TEXT("EX_Count"), TEXT("EX_Tower"), TEXT("EX_MaxQ"), TEXT("EX_Stage1"), TEXT("EX_StageCrew"), TEXT("EX_Stage2"), TEXT("EX_Pitch"), TEXT("EX_Orbit"), TEXT("EX_OrbitCrew"), TEXT("EX_TliGo"), TEXT("EX_TliBurn"), TEXT("EX_TliCut"), TEXT("EX_BusTrip"), TEXT("EX_BusOk"), TEXT("EX_BusGround"), TEXT("EX_Mcc"), TEXT("EX_MccOk"), TEXT("EX_LoiGo"), TEXT("EX_LoiCrew"), TEXT("EX_LoiOk"), TEXT("EX_Undock"), TEXT("EX_Eva"), TEXT("EX_EvaCrew"), TEXT("EX_Sample"), TEXT("EX_Station"), TEXT("EX_Seismo"), TEXT("EX_Flag"), TEXT("EX_Inspect"), TEXT("EX_Oxygen"), TEXT("EX_OxygenLow"), TEXT("EX_EvaDone"), TEXT("EX_AscentGo"), TEXT("EX_AscentCrew"), TEXT("EX_AscentOk"), TEXT("EX_Range"), TEXT("EX_Fast"), TEXT("EX_Docked"), TEXT("EX_TeiGo"), TEXT("EX_TeiOk"), TEXT("EX_Vent"), TEXT("EX_VentOk"), TEXT("EX_CommCrew"), TEXT("EX_CommOk"), TEXT("EX_Lost"),
+					TEXT("IS_Go"), TEXT("IS_Range"), TEXT("IS_Docked"), TEXT("IS_Welcome"), TEXT("IS_Pump"), TEXT("IS_Full"), TEXT("IS_Stowed"), TEXT("IS_Grown"), TEXT("IS_EarthCrew"), TEXT("IS_Undock"), TEXT("MB_Order"), TEXT("MB_Cargo"), TEXT("MB_Down"), TEXT("MB_Lost"), TEXT("MB_Robots"), TEXT("MB_Staked"), TEXT("MB_Shell"), TEXT("MB_Works"), TEXT("MB_Leak"), TEXT("MB_Phase1"), TEXT("MB_Phase2"), TEXT("MB_Phase3"), TEXT("EX_QuietGround"), TEXT("EX_QuietCrew"), TEXT("EX_RoverOut"), TEXT("EX_OldSite"), TEXT("EX_FindScout"), TEXT("EX_FindZarya"), TEXT("EX_FindMirror"), TEXT("EX_FindQuake"), TEXT("EX_FindWreck"), TEXT("EX_FindPlaque"), TEXT("EX_Welcome"), TEXT("EX_PreCrew"), TEXT("EX_Checks"), TEXT("EX_Count"), TEXT("EX_Tower"), TEXT("EX_MaxQ"), TEXT("EX_Stage1"), TEXT("EX_StageCrew"), TEXT("EX_Stage2"), TEXT("EX_Pitch"), TEXT("EX_Orbit"), TEXT("EX_OrbitCrew"), TEXT("EX_TliGo"), TEXT("EX_TliBurn"), TEXT("EX_TliCut"), TEXT("EX_BusTrip"), TEXT("EX_BusOk"), TEXT("EX_BusGround"), TEXT("EX_Mcc"), TEXT("EX_MccOk"), TEXT("EX_LoiGo"), TEXT("EX_LoiCrew"), TEXT("EX_LoiOk"), TEXT("EX_Undock"), TEXT("EX_Eva"), TEXT("EX_EvaCrew"), TEXT("EX_Sample"), TEXT("EX_Station"), TEXT("EX_Seismo"), TEXT("EX_Flag"), TEXT("EX_Inspect"), TEXT("EX_Oxygen"), TEXT("EX_OxygenLow"), TEXT("EX_EvaDone"), TEXT("EX_AscentGo"), TEXT("EX_AscentCrew"), TEXT("EX_AscentOk"), TEXT("EX_Range"), TEXT("EX_Fast"), TEXT("EX_Docked"), TEXT("EX_TeiGo"), TEXT("EX_TeiOk"), TEXT("EX_Vent"), TEXT("EX_VentOk"), TEXT("EX_CommCrew"), TEXT("EX_CommOk"), TEXT("EX_Lost"),
 					TEXT("ER_Coast"), TEXT("ER_Sep"), TEXT("ER_SepCrew"), TEXT("ER_Align"), TEXT("ER_Interface"), TEXT("ER_Blackout"), TEXT("ER_Reacquire"), TEXT("ER_ReadCrew"), TEXT("ER_HighG"), TEXT("ER_Skip"), TEXT("ER_Drogue"), TEXT("ER_DrogueCall"), TEXT("ER_Mains"), TEXT("ER_MainsCrew"), TEXT("ER_Ocean"), TEXT("ER_Splash"), TEXT("ER_Collar"), TEXT("ER_Heli"), TEXT("ER_Home"), TEXT("ER_Lost") })
 				{
 					++Toplam;
@@ -459,6 +460,18 @@ namespace
 					{
 						FString MemoryText; const bool bMemory = A9LunarMemory::SelfTest(MemoryText);
 						X.Check(TEXT("ay hafizasi: yaz, oku, bozuk yuvadan kurtul, iz paketleme"), bMemory, MemoryText);
+						FString HorizonText; const bool bHorizon = A9Horizon::SelfTest(HorizonText);
+						X.Check(TEXT("Dark Horizon: on sart gercek kayittan okunur, eksikken kapali"), bHorizon, HorizonText);
+						FString StationText; const bool bStation = A9Station::SelfTest(StationText);
+						X.Check(TEXT("istasyon: yakit kutlesi korunur, dort ugrama, teslimat ve buyume"), bStation, StationText);
+						int32 Is = 0, IsAll = 0; FString IsMiss;
+						for (const TCHAR* N : { TEXT("Dis"), TEXT("KubbeDis"), TEXT("Tunel"), TEXT("Panel"), TEXT("Depo"), TEXT("KapakIc"), TEXT("KapakDis"), TEXT("Ic_Dugum"), TEXT("Ic_Kilit"), TEXT("Ic_Komuta"), TEXT("Ic_Yasam"), TEXT("Ic_Yakit"), TEXT("Ic_Kargo"), TEXT("Ic_Atolye"), TEXT("Ic_Kubbe"), TEXT("Esya_Komuta"), TEXT("Esya_Yasam"), TEXT("Esya_Yakit"), TEXT("Esya_Kargo"), TEXT("Esya_Atolye"), TEXT("Esya_Kubbe"), TEXT("Kasa1"), TEXT("Kasa2"), TEXT("Kasa3"), TEXT("Kasa4"), TEXT("Kasa5") })
+						{
+							++IsAll;
+							if (LoadObject<UObject>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Station/Meshes/SM_IS_%s.SM_IS_%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++Is; } else { IsMiss += FString(N) + TEXT(" "); }
+						}
+						for (const TCHAR* N : { TEXT("SW_IS_Hava"), TEXT("SW_IS_Pompa") }) { ++IsAll; if (LoadObject<UObject>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Station/Audio/%s.%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++Is; } else { IsMiss += FString(N) + TEXT(" "); } }
+						X.Check(TEXT("istasyon varliklari pakette"), Is == IsAll, FString::Printf(TEXT("%d / %d %s"), Is, IsAll, *IsMiss));
 						FString BaseText; const bool bBase = A9Base::SelfTest(BaseText);
 						X.Check(TEXT("us: uc evre bastan sona kurulur, kutle ve butce tutar"), bBase, BaseText);
 						int32 Mb = 0, MbAll = 0; FString MbMiss;
@@ -480,9 +493,10 @@ namespace
 					}
 					X.Check(TEXT("sefer ve firlatma alani varliklari pakette"), Have == Want, FString::Printf(TEXT("%d / %d %s"), Have, Want, *Miss));
 				}
-				bool bIds = UA9MissionProgram::All().Num() == 24;
+				bool bIds = UA9MissionProgram::All().Num() == 26;
 				for (int32 i = 0; i < UA9MissionProgram::All().Num(); ++i) { bIds = bIds && UA9MissionProgram::Find(UA9MissionProgram::All()[i].Id) == i; }
-				X.Check(TEXT("gorev listesi: 12 gorev, kimlikler tekil"), bIds, TEXT(""));
+				X.Check(TEXT("gorev listesi: 26 gorev, kimlikler tekil"), bIds, TEXT(""));
+				X.Check(TEXT("Dark Horizon hazir olmadan baslatilamaz, diger gorevler acik"), !UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("DarkHorizon"))).IsEmpty() && UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("Descent"))).IsEmpty(), UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("DarkHorizon"))));
 				// Koridor meydan okumaları otomatik uçuşla kurtarılabilir olmalı; sınırın dışı olmamalı.
 				auto Fate = [](double Angle) { FA9ReentrySimulation S; S.EntryAngleDeg = Angle; S.Reset(499000.0); for (int32 i = 0; i < 200000 && S.Fate == EA9ReentryFate::Flying; ++i) { S.Advance(0.05); if (S.AltitudeM < 7300.0) { S.DeployDrogue(); } if (S.AltitudeM < 3260.0) { S.DeployMains(); } } return S.Fate; };
 				X.Check(TEXT("koridor: -7.3 ve -5.6 derece kurtarilabilir"), Fate(-7.3) == EA9ReentryFate::Splashed && Fate(-5.6) == EA9ReentryFate::Splashed, TEXT(""));

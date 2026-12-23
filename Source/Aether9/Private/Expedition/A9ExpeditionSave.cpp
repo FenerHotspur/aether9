@@ -23,7 +23,7 @@ int32 FA9ExpeditionRecord::Science() const
 const TCHAR* FA9ExpeditionRecord::PhaseTitle(EA9ExPhase P)
 {
 	static const TCHAR* N[] = { TEXT("Launch Preparation"), TEXT("Countdown"), TEXT("Launch"), TEXT("Earth Orbit"), TEXT("Departure Burn"), TEXT("Outbound Journey"), TEXT("Lunar Orbit Insertion"),
-		TEXT("Lunar Orbit"), TEXT("Lunar Landing"), TEXT("Lunar Surface"), TEXT("Lunar Ascent"), TEXT("Rendezvous and Docking"), TEXT("Homeward Burn"), TEXT("Journey Home"), TEXT("Earth Return"), TEXT("Complete"), TEXT("Failed") };
+		TEXT("Lunar Orbit"), TEXT("Lunar Landing"), TEXT("Lunar Surface"), TEXT("Lunar Ascent"), TEXT("Rendezvous and Docking"), TEXT("Homeward Burn"), TEXT("Journey Home"), TEXT("Earth Return"), TEXT("Complete"), TEXT("Failed"), TEXT("Meridian Station") };
 	return N[FMath::Clamp(static_cast<int32>(P), 0, static_cast<int32>(UE_ARRAY_COUNT(N)) - 1)];
 }
 

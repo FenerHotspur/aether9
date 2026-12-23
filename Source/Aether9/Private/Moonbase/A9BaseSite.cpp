@@ -156,9 +156,9 @@ FVector AA9BaseSite::Local(int32 I, const FVector& P) const { return Place(I).In
 
 FVector AA9BaseSite::Service(int32 I) const
 {
-	static const FVector S[A9Base::N] = { { 0, 0, 0 }, { 0, 0, 0 }, { 345, 0, 0 }, { 360, -400, 0 }, { 255, -170, 0 }, { 320, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 450, 180, 0 }, { 1560, 0, 0 } };
+	static const FVector S[A9Base::N] = { { 0, 0, 0 }, { 0, 0, 0 }, { 345, 0, 0 }, { 360, 400, 0 }, { 255, 170, 0 }, { 320, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 450, -180, 0 }, { 1560, 0, 0 } };
 	const double D = A9Base::Buildings()[I].DoorM * 100.0;
-	return D > 0.0 ? FVector(D + 75.0, 175.0, 0.0) : S[I];
+	return D > 0.0 ? FVector(D + 75.0, -175.0, 0.0) : S[I];   // model betiğindeki +Y, motorda -Y
 }
 
 void AA9BaseSite::Tell(const FString& T, float S) { NoticeText = T; NoticeLeft = S; }
@@ -939,6 +939,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	TArray<FString> Events;
 	const bool bDescending = bShip && !bShipDown;
 	if (!bDescending) { A9Base::Tick(B, Dt * (bResting ? RestRate : NormalRate), Events); }
+	if (A9Horizon::Authorize(A9LunarMemory::Get())) { Tell(TEXT("OPERATION DARK HORIZON   AUTHORIZED"), 14.f); Sound(TEXT("SW_EX_Bip"), 0.7f); Save(true); UE_LOG(LogTemp, Display, TEXT("[A9] Dark Horizon yetkisi verildi")); }
 	for (const FString& E : Events)
 	{
 		Tell(E, 7.f);

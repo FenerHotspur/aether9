@@ -226,13 +226,39 @@ def modul_landing():
 # ================================================= kapak, robotlar, kasalar, kargo araçları
 def parcalar():
     yeni(); k((0, 0, 1.2), (.10, 1.86, 2.42), 'EX_Beyaz'); [k((.06, 0, z), (.03, 1.6, .08), AL) for z in (.35, 1.2, 2.05)]; k((.07, 0, 1.72), (.02, .46, .34), CA); torus('v', .16, .02, 18, 6, [TU]).rotation_euler = (0, pi/2, 0); bpy.context.scene.objects['v'].location = (.12, 0, 1.15); yaz('SM_MB_Kapak')
-    # robot şasisi (tekerlek: SM_EX_Arac_Teker, x ±1.14, y ±.92)
-    def sasi():
-        k((0, 0, .72), (2.5, 1.15, .34), 'EX_Beyaz'); k((0, 0, .53), (2.7, 1.0, .06), AL); k((-1.0, 0, 1.0), (.5, .9, .24), FO)
-        for x in (-1.14, 1.14):
-            for s in (-1, 1): boru((x, s*.5, .6), (x, s*.80, .42), .04)
-        boru((.9, .42, .9), (.9, .42, 1.6), .025); k((.95, .42, 1.66), (.16, .30, .12), KO); k((1.035, .42, 1.66), (.01, .22, .06), CA); k((-1.24, 0, .72), (.02, .8, .10), IS)
-    yeni(); sasi(); lathe('tabla', [(.0001, .89, 0), (.46, .89, 0), (.46, 1.15, 1), (.0001, 1.15, 1)], 20, [TU]); k((-.5, 0, 1.1), (.7, .9, .45), AL); yaz('SM_MB_Yazici')
+    # robot şasisi (tekerlek: SM_EX_Arac_Teker, x ±1.14, y ±.92). Ölçüler oyun koduna bağlıdır: tabla z 1.15, tambur (1.95, 0, .42), kasa yatağı z .95
+    def civata(P, r=.014, eks='z'):
+        for p in P:
+            o = lathe('cv%d' % random.randrange(9**9), [(r, 0, 0), (r, r*.8, .6), (.0001, r*.9, 1)], 6, [AL], x0=(0, 0, 0)); o.rotation_euler = {'z': (0, 0, 0), 'y': (-pi/2, 0, 0), '-y': (pi/2, 0, 0), 'x': (0, pi/2, 0), '-x': (0, -pi/2, 0)}[eks]; o.location = p
+    def hortum(P, r=.013, m=KO, n=7):   # Catmull-Rom
+        Q = [Vector(P[0])]+[Vector(p) for p in P]+[Vector(P[-1])]; L = []
+        for i in range(1, len(Q)-2):
+            for t in [j/5 for j in range(5)]: a, b_, c, d = Q[i-1:i+3]; L.append(.5*((2*b_)+(c-a)*t+(2*a-5*b_+4*c-d)*t*t+(3*b_-a-3*c+d)*t**3))
+        L.append(Q[-1]); [boru(tuple(u), tuple(v), r, m, n) for u, v in zip(L, L[1:])]
+    def silindir(p, q, r=.034):   # hidrolik/elektrikli itici: gövde ve parlak mil
+        p, q = Vector(p), Vector(q); m_ = p.lerp(q, .56); boru(tuple(p), tuple(m_), r, KO, 12); boru(tuple(m_), tuple(q), r*.5, AL, 10); boru(tuple(p.lerp(q, .53)), tuple(p.lerp(q, .58)), r*1.18, AL, 12); [kure_(tuple(v), r*.9) for v in (p, q)]
+    def kure_(c, r, m=AL): bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=r, location=c); o = bpy.context.object; o.data.materials.append(bpy.data.materials.get(m) or bpy.data.materials.new(m)); return o
+    def far(x, y, z, r=.06):
+        o = lathe('far%d' % random.randrange(9**9), [(r*.6, -.09, 0), (r, -.04, .3), (r, .015, .6), (r*.86, .018, .7), (r*.84, .0, .8), (.0001, .0, 1)], 16, [KO]); o.rotation_euler = (0, pi/2, 0); o.location = (x, y, z); o = lathe('fc%d' % random.randrange(9**9), [(r*.8, .006, 0), (.0001, .010, 1)], 16, [IS]); o.rotation_euler = (0, pi/2, 0); o.location = (x, y, z)
+    def sasi(kutu=True):
+        k((0, 0, .72), (2.42, .98, .30), 'EX_Beyaz'); [k((0, s*.52, .60), (2.62, .09, .13), AL) for s in (-1, 1)]; [k((x, 0, .56), (.12, 1.0, .10), AL) for x in (-1.14, -.4, .4, 1.14)]
+        for s in (-1, 1):   # yan paneller, kapak çizgileri, cıvatalar, hortumlar
+            for i, (x, w) in enumerate(((-.78, .62), (-.08, .70), (.68, .62))): k((x, s*.497, .735), (w, .018, .20), 'EX_Beyaz' if i != 1 else KO); civata([(x+a*(w/2-.03), s*.507, .735+e*.075) for a in (-1, 1) for e in (-1, 1)], eks='-y' if s < 0 else 'y')
+            [k((-.08, s*.512, .665+j*.030), (.60, .016, .010), AL) for j in range(6)]; hortum([(-1.02, s*.56, .69), (-.55, s*.585, .645), (.1, s*.57, .68), (.7, s*.59, .64), (1.02, s*.56, .69)]); [k((x, s*.572, .665), (.03, .035, .06), AL) for x in (-.6, 0, .6)]
+            for x in (-1.14, 1.14):   # çift salıncak kolu, yay-amortisör, tekerlek motoru
+                [boru((x+e*.13, s*.50, z0), (x+e*.035, s*.80, z1), .021, AL, 8) for e in (-1, 1) for z0, z1 in ((.60, .37), (.70, .50))]; k((x, s*.805, .43), (.12, .05, .22), AL); boru((x, s*.77, .42), (x, s*.90, .42), .092, KO, 18); boru((x, s*.79, .42), (x, s*.83, .42), .108, AL, 18); silindir((x, s*.54, .90), (x, s*.77, .53), .026)
+                for j in range(6): t = j/6; c = Vector((x, s*.54, .90)).lerp(Vector((x, s*.77, .53)), .12+t*.42); o = torus('yay%d' % random.randrange(9**9), .040, .006, 14, 5, [TU]); o.rotation_euler = (s*-.55, 0, 0); o.location = c
+                k((x, s*.50, .92), (.14, .10, .06), AL); hortum([(x*.92, s*.52, .74), (x*.95, s*.66, .68), (x, s*.80, .54)], .010); k((x, s*.94, .885), (.86, .26, .012), 'EX_Beyaz'); [k((x+e*.46, s*.94, .845), (.012, .26, .085), 'EX_Beyaz', ry=e*.35) for e in (-1, 1)]
+        # arka: elektronik kutusu folyoda, ısı yayıcı kanatçıkları, stop ışıkları
+        if kutu: k((-1.0, 0, 1.0), (.46, .84, .24), FO); k((-1.0, 0, 1.13), (.50, .88, .02), AL); [k((-1.0, -.36+i*.09, 1.165), (.42, .008, .06), AL) for i in range(9)]
+        k((-1.23, 0, .72), (.02, .62, .20), KO); [k((-1.243, s*.36, .72), (.012, .10, .05), IS) for s in (-1, 1)]; civata([(-1.243, y, z) for y in (-.28, .28) for z in (.65, .79)], eks='-x')
+        # ön: algılayıcı direği, iki gözlü kamera, lambalar, tampon
+        boru((.98, .40, .87), (.98, .40, 1.58), .024, AL, 10); boru((.98, .40, .87), (.98, .40, .95), .045, KO, 12); hortum([(.955, .40, .92), (.935, .415, 1.2), (.95, .40, 1.5)], .008); k((.98, .40, 1.62), (.10, .11, .08), KO); k((.99, .40, 1.72), (.15, .34, .13), 'EX_Beyaz'); [far(1.075, .40+e*.105, 1.72, .042) for e in (-1, 1)]; k((1.068, .40, 1.72), (.012, .07, .05), CA); k((.99, .40, 1.79), (.17, .36, .012), AL)
+        k((1.235, 0, .72), (.02, .70, .20), KO); [far(1.27, s*.27, .74, .055) for s in (-1, 1)]; k((1.30, 0, .57), (.06, 1.06, .09), TU); [k((1.332, -.45+i*.18, .57), (.006, .07, .088), KO) for i in range(6)]; boru((.98, -.40, .87), (.98, -.40, 1.86), .008, KO, 6); boru((.98, -.40, .87), (.98, -.40, .95), .022, AL, 8)
+        [boru((x, s*.44, .87), (x, s*.44, .93), .013, TU, 8) for x in (-.62, .62) for s in (-1, 1)]; [boru((-.62, s*.44, .93), (.62, s*.44, .93), .013, TU, 8) for s in (-1, 1)]
+    yeni(); sasi(); lathe('tabla', [(.0001, .87, 0), (.52, .87, .1), (.52, .93, .2), (.46, .94, .3), (.46, 1.06, .6), (.50, 1.07, .7), (.50, 1.15, .9), (.0001, 1.15, 1)], 36, [TU]); civata([(.485*C(a), .485*S(a), 1.15) for a in [2*pi*i/16 for i in range(16)]], .013); lathe('disli', [(.535, .89, 0), (.555, .89, .3), (.555, .925, .6), (.535, .925, 1)], 48, [AL])   # yazıcı: dönen tabla, toprak hunisi, besleme burgusu
+    lathe('huni', [(.10, 1.0, 0), (.30, 1.22, .3), (.36, 1.24, .4), (.36, 1.40, .8), (.34, 1.40, .85), (.32, 1.24, .95), (.0001, 1.20, 1)], 24, ['EX_Beyaz'], x0=(-.78, -.02, .10)); k((-.78, -.02, 1.02), (.34, .34, .10), KO); boru((-.62, -.02, 1.06), (-.30, 0, 1.12), .07, AL, 14); [boru((-.60+i*.055, -.02, 1.065+i*.01), (-.585+i*.055, -.02, 1.067+i*.01), .082, KO, 14) for i in range(5)]
+    hortum([(-.6, .34, 1.12), (-.42, .42, 1.32), (-.12, .34, 1.30), (0, .2, 1.18)], .024, KO, 9); hortum([(-.7, .30, 1.12), (-.45, .50, 1.25), (-.10, .42, 1.24), (.05, .25, 1.18)], .015, TU, 8); k((-.42, -.40, 1.02), (.34, .20, .26), KO); [k((-.42, -.505, .94+j*.035), (.28, .008, .012), AL) for j in range(5)]; yaz('SM_MB_Yazici')
     yeni(); boru((0, 0, -.3), (0, 0, .95), .018, TU); k((0, .09, .86), (.008, .18, .11), TU); lathe('kt', [(.0001, .95, 0), (.03, .95, 0), (.03, 1.0, 1), (.0001, 1.0, 1)], 10, [IS]); yaz('SM_MB_Kazik')
     yeni(); n = 28; V = [(0, 0, 1.0)]; F = []   # elenmiş toprak yığını: taban yarıçapı 1.62, yükseklik 1 (33 derece)
     for j in range(1, 7):
@@ -241,11 +267,32 @@ def parcalar():
     F += [(0, 1+i, 1+(i+1) % n) for i in range(n)]
     for j in range(5): F += [(1+j*n+i, 1+(j+1)*n+i, 1+(j+1)*n+(i+1) % n, 1+j*n+(i+1) % n) for i in range(n)]
     mesh('yigin', V, F, [[(V[a][0], V[a][1]) for a in f] for f in F], 0, ['MB_Toprak']); yaz('SM_MB_Yigin')
-    yeni(); boru((0, 0, 0), (0, 0, 5.2), .11, 'EX_Turuncu', 12); [boru((s*.16, 0, .4), (s*.06, 0, 5.0), .03) for s in (-1, 1)]; dondur('m', [(.0001, -.2, 0), (.2, -.2, 0), (.2, .2, 1), (.0001, .2, 1)], 16, [KO]); yaz('SM_MB_Kol')
-    yeni(); boru((0, 0, 0), (0, 0, -.75), .06, KO, 12); lathe('uc', [(.12, -.45, 0), (.16, -.75, .5), (.07, -1.0, 1), (.0001, -1.0, 1)], 14, ['EX_Folyo']); k((0, 0, -.2), (.4, .3, .3), 'EX_Beyaz'); yaz('SM_MB_Uc')
-    yeni(); sasi(); k((-.2, 0, 1.18), (1.5, 1.3, .7), 'EX_Turuncu'); k((-.2, 0, 1.55), (1.3, 1.1, .06), KO); [boru((1.1, s*.62, .75), (1.95, s*.62, .40), .05) for s in (-1, 1)]; yaz('SM_MB_Kazici')
-    yeni(); dondur('tambur', [(.0001, -.62, 0), (.33, -.62, 0), (.33, .62, 1), (.0001, .62, 1)], 20, [AL], 'y'); [k((.36*C(a), 0, .36*S(a)), (.10, 1.2, .05), KO, ry=-a) for a in [2*pi*i/8 for i in range(8)]]; yaz('SM_MB_Tambur')
-    yeni(); sasi(); k((-.1, 0, .95), (3.0, 1.9, .08), AL); [k((-.1, s*.93, 1.03), (3.0, .05, .12), TU) for s in (-1, 1)]; boru((1.3, 0, .95), (1.3, 0, 2.5), .08, TU, 12); boru((1.3, 0, 2.45), (-.4, 0, 2.7), .06, TU, 10); boru((-.4, 0, 2.7), (-.4, 0, 2.3), .012, KO); yaz('SM_MB_Tasiyici')
+    yeni()   # yazıcı kolu: kutu kesitli kafes, mafsal, itici, kablo
+    [boru((sx*(.13-.05*(z/5.2)), sy*(.11-.04*(z/5.2)), z), (sx*(.13-.05*((z+.65)/5.2)), sy*(.11-.04*((z+.65)/5.2)), z+.65), .021, 'EX_Turuncu', 8) for sx in (-1, 1) for sy in (-1, 1) for z in [i*.65 for i in range(8)]]
+    for i in range(8):
+        z = i*.65; f = lambda q: (.13-.05*q/5.2, .11-.04*q/5.2); (a0, b0), (a1, b1) = f(z), f(z+.65)
+        for e in (-1, 1): boru((-a0, e*b0, z), (a1, e*b1, z+.65), .010, AL, 6); boru((e*a0, -b0, z), (e*a1, b1, z+.65), .010, AL, 6)
+        k((0, 0, z+.65), (a1*2+.03, b1*2+.03, .025), AL)
+    dondur('m', [(.0001, -.21, 0), (.15, -.21, 0), (.20, -.17, 0), (.20, .17, 1), (.15, .21, 1), (.0001, .21, 1)], 28, [KO]); dondur('m2', [(.205, -.05, 0), (.225, -.05, 0), (.225, .05, 1), (.205, .05, 1)], 28, [AL]); silindir((.24, 0, .10), (.12, 0, 1.75), .042); hortum([(-.18, .06, .1), (-.17, .09, 1.2), (-.13, .08, 2.6), (-.12, .09, 3.9), (-.10, .06, 5.1)], .018); hortum([(-.18, -.02, .1), (-.16, -.05, 1.3), (-.13, -.03, 2.7), (-.11, -.05, 4.0), (-.10, -.02, 5.1)], .012, TU); yaz('SM_MB_Kol')
+    yeni(); boru((0, 0, 0), (0, 0, -.75), .06, KO, 16); lathe('uc', [(.12, -.45, 0), (.17, -.56, .2), (.17, -.74, .5), (.09, -.92, .8), (.07, -1.0, 1), (.0001, -1.0, 1)], 24, ['EX_Folyo']); k((0, 0, -.2), (.38, .28, .28), 'EX_Beyaz'); [k((0, e*.146, -.2), (.30, .012, .20), KO) for e in (-1, 1)]; [lathe('ind%d' % i, [(.178, -.60-i*.045, 0), (.194, -.61-i*.045, .3), (.194, -.625-i*.045, .6), (.178, -.635-i*.045, 1)], 24, [TU]) for i in range(3)]   # ısıtıcı sargıları
+    civata([(x, y, -.06) for x in (-.16, .16) for y in (-.11, .11)]); hortum([(.12, .10, -.05), (.24, .14, -.25), (.20, .08, -.55)], .015, TU); hortum([(-.12, .10, -.05), (-.25, .12, -.28), (-.19, .06, -.60)], .015); [far(.20, e*.08, -.27, .03) for e in (-1, 1)]; yaz('SM_MB_Uc')
+    yeni(); sasi()   # kazıcı: eğimli toprak kasası, taşıma kolları, iticiler
+    H = [(-.88, 1.52), (-.70, .90), (.38, .90), (.62, 1.52)]; Y_ = .64
+    for s in (-1, 1): mesh('hy%d' % s, [(x, s*Y_, z) for x, z in H], [(0, 1, 2, 3) if s < 0 else (3, 2, 1, 0)], [[(x, z) for x, z in H]], 0, ['EX_Turuncu'], smooth=False); [k((x, s*(Y_+.02), 1.20), (.05, .04, .60), 'EX_Turuncu') for x in (-.62, -.28, .06, .38)]; k((-.13, s*(Y_+.015), 1.52), (1.54, .07, .07), AL)
+    for (x0, z0), (x1, z1) in ((H[0], H[1]), (H[2], H[3])): mesh('hx%d' % random.randrange(9**9), [(x0, -Y_, z0), (x1, -Y_, z1), (x1, Y_, z1), (x0, Y_, z0)], [(0, 1, 2, 3)], [[(0, 0), (.6, 0), (.6, 1.3), (0, 1.3)]], 0, ['EX_Turuncu'], smooth=False)
+    k((-.13, 0, .91), (1.10, 1.24, .03), KO); [k((x, 0, 1.52), (.07, 1.35, .07), AL) for x in (-.88, .62)]; k((-.13, 0, 1.36), (1.34, 1.24, .03), 'MB_Toprak'); [k((-.13+i*.28, 0, 1.53), (.02, 1.28, .02), AL) for i in (-2, -1, 0, 1, 2)]
+    for s in (-1, 1): k((1.52, s*.68, .575), (1.02, .07, .13), 'EX_Turuncu', ry=.386); k((1.08, s*.68, .77), (.16, .12, .18), AL); boru((1.95, s*.60, .42), (1.95, s*.76, .42), .10, KO, 18); boru((1.95, s*.75, .42), (1.95, s*.775, .42), .075, AL, 18); silindir((.92, s*.76, .98), (1.62, s*.76, .60), .036); hortum([(.9, s*.62, .86), (1.25, s*.62, .80), (1.6, s*.625, .62), (1.88, s*.64, .50)], .013)
+    yaz('SM_MB_Kazici')
+    yeni(); dondur('tambur', [(.0001, -.62, 0), (.33, -.62, 0), (.33, .62, 1), (.0001, .62, 1)], 20, [AL], 'y'); [lathe('yf%d' % 0, [(.0001, 0, 0)]*2, 3, [AL]) for _ in ()]
+    for j in range(5):   # helis dizili kepçeler, dişleriyle
+        for i in range(6): a = 2*pi*i/6+j*.21; y = -.48+j*.24; k((.365*C(a), y, .365*S(a)), (.11, .21, .035), KO, ry=-a); [k((.43*C(a+.05), y+e*.07, .43*S(a+.05)), (.06, .022, .022), AL, ry=-a-.5) for e in (-1, 0, 1)]
+    [dondur('yn%d' % i, [(.12, e*.63, 0), (.30, e*.63, 0), (.30, e*.645, 1), (.12, e*.645, 1)], 24, [KO], 'y') for i, e in enumerate((-1, 1))]; yaz('SM_MB_Tambur')
+    yeni(); sasi(False)   # taşıyıcı: ızgara yatak, bağlama halkaları, mafsallı vinç
+    [k((-.1, s*.92, .955), (3.0, .09, .09), AL) for s in (-1, 1)]; [k((-1.56+i*.417, 0, .955), (.07, 1.76, .08), AL) for i in range(8)]; [k((-1.40+i*.217, 0, .984), (.17, 1.74, .012), KO if i % 2 else AL) for i in range(13)]; [k((-.1, s*.955, 1.03), (3.0, .03, .10), TU) for s in (-1, 1)]; [k((-1.5+i*.28, s*.972, 1.03), (.10, .006, .098), KO) for i in range(11) for s in (-1, 1)]
+    for x in (-1.3, -.6, .1, .8):
+        for s in (-1, 1): o = torus('hl%d' % random.randrange(9**9), .045, .009, 14, 6, [AL]); o.rotation_euler = (0, pi/2, 0); o.location = (x, s*.86, 1.02)
+    boru((1.30, 0, .92), (1.30, 0, 1.10), .15, KO, 20); civata([(1.30+.125*C(a), .125*S(a), 1.10) for a in [2*pi*i/8 for i in range(8)]]); boru((1.30, 0, 1.10), (1.30, 0, 2.44), .085, TU, 18); k((1.30, 0, 2.47), (.24, .22, .20), KO); boru((1.30, -.13, 2.47), (1.30, .13, 2.47), .06, AL, 16)
+    k((.86, 0, 2.535), (.90, .13, .15), TU, ry=.145); k((.10, 0, 2.645), (.86, .085, .10), 'EX_Beyaz', ry=.145); k((-.36, 0, 2.70), (.14, .15, .15), KO); silindir((1.30, .0, 1.75), (.66, 0, 2.48), .045); boru((-.4, 0, 2.66), (-.4, 0, 2.36), .010, KO); lathe('mak', [(.03, 2.30, 0), (.06, 2.33, .5), (.03, 2.38, 1)], 12, [TU], x0=(-.4, 0, 0)); boru((1.42, -.10, 1.32), (1.42, .10, 1.32), .085, AL, 18); hortum([(1.42, 0, 1.40), (1.41, .02, 1.9), (1.36, .02, 2.4), (1.2, .02, 2.58), (.4, .02, 2.70), (-.34, .02, 2.79)], .008); far(1.42, 0, 2.30, .05); yaz('SM_MB_Tasiyici')
     for ad, sx, sy, sz, m in (('S', .9, .7, .6, 'EX_Beyaz'), ('M', 1.7, 1.2, 1.1, 'EX_Beyaz'), ('L', 2.5, 1.8, 1.9, 'EX_Alu')):
         yeni(); k((0, 0, sz/2+.06), (sx, sy, sz), m); [k((x*(sx/2-.02), y*(sy/2-.02), sz/2+.06), (.10, .10, sz+.06), KO) for x in (-1, 1) for y in (-1, 1)]; [k((0, 0, z), (sx+.05, sy+.05, .06), AL) for z in (.06, sz+.06)]; k((sx/2+.012, 0, sz*.55), (.01, sy*.5, sz*.28), TU); k((0, -sy/2-.012, sz*.55), (sx*.4, .01, sz*.3), TU); yaz('SM_MB_Kasa_' + ad)
     # kargo araçları (kurgu): Courier 0,5 t, Hauler 4 t, Percheron 12 t

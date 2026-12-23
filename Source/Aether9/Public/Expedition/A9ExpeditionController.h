@@ -17,6 +17,7 @@
 
 DECLARE_LOG_CATEGORY_EXTERN(LogA9Expedition, Log, All);
 
+class AA9OrbitalStation;
 class AA9SurfaceAstronaut;
 class AAstronautPawn;
 class ABaseCockpitSwitch;
@@ -46,6 +47,8 @@ public:
 	static bool IsExternalMission(const UWorld* World);
 	/** Harita gizli mi (uzay sahnesi)? Yüzey görevinde harita açıktır. */
 	static bool IsSpaceStage(const UWorld* World);
+	/** Roket hâlâ geminin altında mı (kalkış, Dünya yörüngesi, istasyon, ayrılış yanması)? */
+	static bool OnRocket(EA9ExPhase P) { return P <= EA9ExPhase::TransLunarBurn || P == EA9ExPhase::Station; }
 
 	EA9ExPhase GetPhase() const { return Phase; }
 	bool IsCinematicView() const { return bCinematic; }
@@ -80,6 +83,10 @@ private:
 	void TickSurface(float Dt, FLines& Out);
 	void TickLunarAscent(float Dt, FLines& Out);
 	void TickDocking(float Dt, FLines& Out);
+	void BeginStation(bool bFresh);
+	void EndStation();
+	void TickStation(float Dt, FLines& Out);
+	void PoseStation();
 	void TickHomeBurn(float Dt, FLines& Out);
 	void TickFailed(float Dt, FLines& Out);
 	/** Kariyer: tek bölümlük uçuş bitti. */
@@ -153,6 +160,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> ShoreLoop;
 	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> Params;
 	UPROPERTY(Transient) TObjectPtr<AA9SurfaceAstronaut> Astronaut;
+	UPROPERTY(Transient) TObjectPtr<AA9OrbitalStation> Meridian;
 
 	TWeakObjectPtr<ASpacecraftActor> Craft;
 	TWeakObjectPtr<AAstronautPawn> Pilot;
@@ -195,6 +203,9 @@ private:
 	double BurnDv = 0.0, BurnTarget = 0.0;
 	FVector2D AttError = FVector2D::ZeroVector;
 	double ManualPitch = 0.0;
+	float ShipTank = 0.f;            // istasyonda dolan gemi deposu, kg
+	double ClimbKg = 0.0;
+	bool bAssist = false;            // kenetlenmede otomatik pilot
 	double RangeM = 0.0;
 	double SecoTime = -1.0;
 	float StageCoast = -1.f;

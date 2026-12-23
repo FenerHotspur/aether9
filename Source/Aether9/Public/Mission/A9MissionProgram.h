@@ -40,6 +40,7 @@ struct FA9MissionSpec
 	bool bCareer = false;      // yalnız Career listesinde görünür
 	bool bBase = false;        // ay üssü: ziyaret kuralları + A9BaseSite
 	bool bVisit = false;       // eski iniş yerini ziyaret: menüde LUNAR LOG başlatır, puan yok
+	bool bHorizon = false;     // Dark Horizon: on şart kalıcı kayıtta tutmadan başlamaz
 	bool bFree = false;        // serbest uçuş: yakıt yenilenir, puan ve kayıt yok
 	EA9ExPhase SegFrom = EA9ExPhase::Preflight;   // Start == Segment: seferin bu aşamasıyla başlar,
 	EA9ExPhase SegTo = EA9ExPhase::Complete;      // bu aşama başarıyla bitince görev biter
@@ -76,6 +77,8 @@ public:
 
 	static const TArray<FA9MissionSpec>& All();
 	static int32 Find(const FString& Id);
+	/** Boş = uçulabilir. Dolu = kilidin sebebi; hiçbir başlatma yolu bunu atlayamaz. */
+	static FString LockReason(int32 Index);
 
 	/** Görevi seçer (uçuşu menü başlatır). */
 	void Select(int32 Index);

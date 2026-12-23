@@ -2,6 +2,8 @@
 
 #include "Moonbase/A9BaseSim.h"
 
+#include "Horizon/A9HorizonSim.h"
+
 DEFINE_LOG_CATEGORY_STATIC(LogA9Base, Log, All);
 
 namespace
@@ -52,7 +54,10 @@ const TArray<FA9ItemSpec>& A9Base::Items()
 		{ TEXT("Water, 200 kg"), TEXT("For the crew and the greenhouse"), 225.f, 0.4f, 6.f, 0, -1, 200.f, 0, 0, 0 },
 		{ TEXT("Oxygen, 100 kg"), TEXT("For breathing and filling rooms"), 165.f, 0.6f, 6.f, 0, -1, 0, 100.f, 0, 0 },
 		{ TEXT("Food, 30 days"), TEXT("Dry food for one person"), 60.f, 0.3f, 4.f, 0, -1, 0, 0, 30.f, 0 },
-		{ TEXT("Spare parts, 4"), TEXT("Needed for repairs"), 160.f, 0.5f, 10.f, 0, -1, 0, 0, 0, 4.f } };
+		{ TEXT("Spare parts, 4"), TEXT("Needed for repairs"), 160.f, 0.5f, 10.f, 0, -1, 0, 0, 0, 4.f },
+		{ TEXT("Relay satellite"), TEXT("For the far side of the Moon. Test it at COMMS-06"), 380.f, 2.4f, 45.f, 1, -1, 0, 0, 0, 0 },
+		{ TEXT("Far-side science set"), TEXT("Radio antennas, seismometer, drill. Test it at SCI-02"), 1250.f, 9.f, 60.f, 2, -1, 0, 0, 0, 0 },
+		{ TEXT("Field camp"), TEXT("Small shelter, solar panel, storage for the far side"), 900.f, 7.f, 35.f, 2, -1, 0, 0, 0, 0 } };
 	return L;
 }
 
@@ -76,7 +81,7 @@ FVector A9Base::NozzleAt(int32 I, float Progress)
 	const float U = (L - Layer) * 16.f;
 	const int32 J = FMath::Min(FMath::FloorToInt(U), 15);
 	const int16* P = R.P + (Layer * 17 + J) * 3;
-	return FMath::Lerp(FVector(P[0], P[1], P[2]), FVector(P[3], P[4], P[5]), static_cast<double>(U - J));
+	return FMath::Lerp(FVector(P[0], -P[1], P[2]), FVector(P[3], -P[4], P[5]), static_cast<double>(U - J));   // FBX içe aktarımı Y işaretini çevirir
 }
 
 void A9Base::Init(FA9BaseRecord& B) { while (B.Buildings.Num() < N) { B.Buildings.AddDefaulted(); } }
@@ -236,6 +241,14 @@ bool A9Base::Order(FA9BaseRecord& B, int32 V, const TArray<int32>& L)
 	B.Flight.State = static_cast<uint8>(EA9CargoState::Loading);
 	B.Flight.Vehicle = V;
 	B.Flight.Items = L;
+	// İstasyonun kasaları, araçta yer kaldıysa bu uçuşla iner.
+	while (B.Freight > 0 && Kg + Items()[14].Kg <= S.Kg)
+	{
+		--B.Freight;
+		B.Flight.Items.Add(14);
+		Kg += Items()[14].Kg;
+		BaseLog(B, nullptr, TEXT("One crate from Meridian Station joins this flight"));
+	}
 	B.Flight.LaunchKg = Kg;
 	++B.Flights;
 	BaseLog(B, nullptr, FString::Printf(TEXT("%s ordered: %d items, %.0f kg, %.0f M"), S.Name, L.Num(), Kg, Cost));
@@ -295,6 +308,14 @@ bool A9Base::Register(FA9BaseRecord& B, int32 Id)
 	B.Parts += S.Parts;
 	C->State = static_cast<uint8>(S.For >= 0 ? EA9CrateState::Registered : EA9CrateState::Used);
 	if (C->Item == 0) { B.bRobots = true; }
+	if (C->Item >= A9Horizon::RelayItem && C->Item <= A9Horizon::CampItem)
+	{
+		// Hassas donanım: sert inişte zarar görmüşse kabul edilmez, yenisi gerekir.
+		if (C->Condition < 0.7f) { BaseLog(B, nullptr, FString::Printf(TEXT("%s: damaged in the landing. Order a new one"), S.Name)); }
+		else if (C->Item == A9Horizon::RelayItem) { B.bRelayHere = true; }
+		else if (C->Item == A9Horizon::ScienceItem) { B.bScienceHere = true; }
+		else { B.bCampHere = true; }
+	}
 	BaseLog(B, nullptr, FString::Printf(TEXT("Checked in: %s, %.0f%% good"), S.Name, C->Condition * 100.f));
 	// Teslimat: son kasa da kayda girince yük doğrulanır ve ödenir.
 	FA9CargoFlight& F = B.Flight;
@@ -306,6 +327,24 @@ bool A9Base::Register(FA9BaseRecord& B, int32 Id)
 		B.Budget += Pay;
 		BaseLog(B, nullptr, FString::Printf(TEXT("Delivery %d complete: %d of %d crates, %.0f%% good, %.0f m from the mark. Funding +%.0f M"), B.Deliveries, F.Items.Num(), F.Items.Num(), F.Good * 100.f, F.MissM, Pay));
 	}
+	return true;
+}
+
+FString A9Base::CanTestKit(const FA9BaseRecord& B, int32 Kit)
+{
+	const bool bRelay = Kit == 0;
+	if (bRelay ? !B.bRelayHere : !B.bScienceHere) { return TEXT("Not delivered"); }
+	if ((bRelay ? B.RelayTest : B.ScienceTest) >= 0.f) { return (bRelay ? B.RelayTest >= A9Horizon::RelayHours : B.ScienceTest >= A9Horizon::ScienceHours) ? TEXT("Ready") : TEXT("Test running"); }
+	const EA9Building Where = bRelay ? EA9Building::Comms : EA9Building::Science;
+	if (!Running(B, Where)) { return FString::Printf(TEXT("Needs %s"), Buildings()[static_cast<int32>(Where)].Code); }
+	return FString();
+}
+
+bool A9Base::TestKit(FA9BaseRecord& B, int32 Kit)
+{
+	if (!CanTestKit(B, Kit).IsEmpty()) { return false; }
+	(Kit == 0 ? B.RelayTest : B.ScienceTest) = 0.f;
+	BaseLog(B, nullptr, Kit == 0 ? TEXT("Relay satellite: test started at COMMS-06") : TEXT("Far-side science set: test started at SCI-02"));
 	return true;
 }
 
@@ -443,6 +482,12 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 				X.PressureKpa = FMath::Max(0.f, X.PressureKpa);
 			}
 		}
+		// ---- Dark Horizon donanım denemeleri: yalnız ilgili yapı çalışırken ve elektrik varken ilerler
+		auto Try = [&](float& T, float Need, EA9Building Where, const TCHAR* Done) { if (T >= 0.f && T < Need && bPower && Running(B, Where)) { T += H; if (T >= Need) { BaseLog(B, &Out, Done); } } };
+		Try(B.RelayTest, A9Horizon::RelayHours, EA9Building::Comms, TEXT("Relay satellite: test passed"));
+		Try(B.ScienceTest, A9Horizon::ScienceHours, EA9Building::Science, TEXT("Far-side science set: test passed"));
+		// ---- Ares Gate: elektrik ve depo yeterse oksijenin fazlası sıvılaştırılır (en çok 20 t)
+		if (Running(B, EA9Building::Isru) && Running(B, EA9Building::Storage) && Made - Used >= 4.f) { B.LoxKg = FMath::Min(20000.f, B.LoxKg + 6.f * H); }
 		// ---- insan ve üretim
 		if (Running(B, EA9Building::Habitat)) { B.Oxygen = FMath::Max(0.f, B.Oxygen - 0.035f * H); B.Water = FMath::Max(0.f, B.Water - 0.03f * H); B.Food = FMath::Max(0.f, B.Food - H / 24.f); }
 		if (bPower && Running(B, EA9Building::Isru)) { B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.40f * H); }

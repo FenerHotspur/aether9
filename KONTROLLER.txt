@@ -219,6 +219,31 @@ SEFER, YUZEY YURUYUSU, KARIYER, TARIH ARSIVI (Demo_v18)
       Fare / sag cubuk         Bak             Oksijen uyarisi gelince araca don
 
 ------------------------------------------------------------------------------
+ISTASYON, AY USSU, YASAYAN AY (Demo_v19)
+------------------------------------------------------------------------------
+  MENU > Mission Select > Meridian Station   Dunya yorungesindeki istasyon: kenetlen, iceri gir, yakit al
+  Tam seferde Dunya yorungesinde  M (D-pad asagi)  once istasyona gider
+      Kenetlenme               P (D-pad sag) otomatik pilot ac / kapat
+      Enter / A                Kapaktan gec, ayril
+  Istasyonda (agirliksiz)
+      W A S D / sol cubuk      Baktigin yone suzul
+      Bosluk, Ctrl / RB, LB    Yukari, asagi
+      E ya da A                Kapak, kasa al / koy, yakit panosu, servis, gemiye don
+      V ya da C / X            Dis denetim kameralari (yeniden basinca iceri)
+      Turuncu kasalar Ay ussune gider: hava kilidinde gemiye bagla
+
+  MENU > Play Game > Moonbase
+      B (D-pad sol)            Us panosu: yapi, kargo, sistemler, stok, gunluk
+      Cargo > Choose the landing place   Kargo aracinin inecegi yeri sen sec
+      E / A                    Yer isaretle, kasa kaydet, donanim, kablo, deneme, onarim, hava kilidi
+      F / X                    Inen kargo aracini kendin ucur
+
+  Ay yuzeyinde
+      R (D-pad sag)            El alicisi: eski cihazlarin sinyali, yerler
+      O                        Dunya'yi izle
+      E                        Ay aracini indir, bin, in      W S A D / sol cubuk  sur
+
+------------------------------------------------------------------------------
 IPUCLARI
   - Inis profili: P63'te ~-20 m/s, P64'te ~-10 m/s, P66 gecisinde -5 m/s'nin ustune cik.
   - Temas -5 m/s'den yavas olmali (P68 R1 = temas dusey hizi x10).

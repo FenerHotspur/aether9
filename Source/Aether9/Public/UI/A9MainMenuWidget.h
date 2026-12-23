@@ -134,6 +134,8 @@ public:
 	/** Test: "panel=Main sec=0 satir=Play Game deger= aygit=klavye" */
 	UFUNCTION(BlueprintPure, Category = "Aether9|Menu")
 	FString GetDebugState() const;
+	/** Test: görev brifingini açar. */
+	void ShowBriefing(int32 MissionIndex);
 
 protected:
 	virtual TSharedRef<SWidget> RebuildWidget() override;

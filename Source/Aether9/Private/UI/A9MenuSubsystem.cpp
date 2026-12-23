@@ -406,6 +406,7 @@ void UA9MenuSubsystem::ActionMission(int32 Index)
 {
 	UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
 	if (!Program || !UA9MissionProgram::All().IsValidIndex(Index)) { return; }
+	if (const FString Why = UA9MissionProgram::LockReason(Index); !Why.IsEmpty()) { UE_LOG(LogA9Menu, Display, TEXT("[A9] Görev kilitli: %s (%s)"), UA9MissionProgram::All()[Index].Id, *Why); return; }
 	++ActionCounts[1];
 	Program->Select(Index);
 	if (UA9MissionProgram::All()[Index].bBase) { ActionMoonbase(); return; }

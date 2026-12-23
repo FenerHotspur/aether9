@@ -70,6 +70,7 @@ struct AETHER9_API FA9TrajectorySimulation
 	FA9Vec2 P, V;
 	double MoonAngle0 = 0.0;
 	double Mass = 0.0, Prop = 0.0;
+	double ShipProp = CruisePropKg;   // roket üstündeyken komuta gemisinin deposu
 	int32 Stage = 0;            // 0-2 roket, 3 komuta gemisi
 	double Throttle = 0.0;      // 0 ya da 1
 	/** İtki yönü: yerel yataydan (doğuya) yukarı açı, rad. Seyirde: hız yönünden sapma. */
@@ -115,7 +116,9 @@ struct AETHER9_API FA9TrajectorySimulation
 	/** Ay çevresinde dairesel yörüngeye koyar (kayıttan devam ve kontrol noktaları). */
 	void PlaceInLunarOrbit(double AltitudeM, double PhaseRad);
 	/** Dünya çevresinde park yörüngesine koyar. */
-	void PlaceInParkingOrbit();
+	void PlaceInParkingOrbit(double AltitudeM = ParkingM);
+	/** Bulunduğu yörüngeyi yeni yükseklikte daireye çevirir (kademe ve yakıt aynı kalır). */
+	void RaiseOrbit(double AltitudeM);
 
 	static double Density(double AltM);
 

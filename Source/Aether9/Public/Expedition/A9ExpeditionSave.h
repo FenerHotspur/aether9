@@ -15,7 +15,8 @@ enum class EA9ExPhase : uint8
 	Landing,        // var olan 15 km yörünge + iniş (hikâye döngüsü)
 	Surface, LunarAscent, Docking, HomeBurn, Inbound,
 	EarthReturn,    // var olan Dünya'ya dönüş
-	Complete, Failed
+	Complete, Failed,
+	Station         // Dünya yörüngesinde Meridian istasyonuna uğrama (EarthOrbit ile TransLunarBurn arası)
 };
 
 USTRUCT()
@@ -27,6 +28,9 @@ struct AETHER9_API FA9ExpeditionRecord
 	UPROPERTY() EA9ExPhase Phase = EA9ExPhase::Preflight;
 	UPROPERTY() double MissionTime = 0.0;       // s, kalkıştan
 	UPROPERTY() float CruiseProp = 0.f;         // kg, komuta gemisi
+	/** Komuta gemisinin deposu, kg: istasyona tırmanış harcar, istasyon doldurur. 0 = dolu. */
+	UPROPERTY() float ShipTank = 0.f;
+	UPROPERTY() bool bStation = false;          // istasyona uğrandı
 	UPROPERTY() float Battery = 1.f;
 	UPROPERTY() float Oxygen = 1.f;
 	UPROPERTY() double MoonAngle = 0.0;

@@ -54,7 +54,7 @@ The archive is a selection, not a full launch list. It includes failures and acc
 
 ## Tests
 
-@@TEST@@
+Packaged v18: the archive opens with 234 missions, 25 programs and 11 countries. The run ended normally with no errors in the log. 60.0 FPS (capped), 288 MB. No mission in it can be started.
 
 ## Files
 

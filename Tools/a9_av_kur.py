@@ -17,7 +17,7 @@ def _():
 SIL='float ang=atan2(lp.y,lp.x);float3 T3=float3(-sin(ang),cos(ang),0.);float3 B3=float3(0.,0.,-1.);float2 uv=float2(ang*Yaricap,-lp.z)/400.;float2 gx=float2(dot(T3,ddx(lp)),-ddx(lp).z)/400.;float2 gy=float2(dot(T3,ddy(lp)),-ddy(lp).z)/400.;'
 KIR='float ks=max(smoothstep(Kiris.x,Kiris.x+3.,lp.z)*smoothstep(Kiris.y,Kiris.y-3.,lp.z),smoothstep(Kiris.z,Kiris.z+3.,lp.z)*smoothstep(Kiris.w,Kiris.w-3.,lp.z));float kf=frac(ang*Yaricap/15.)*6.28318;float kn=saturate(1.-length(float2(ddx(ang*Yaricap),ddy(ang*Yaricap)))/6.);'
 def yz(i): return 'yaz=max(yaz,Isaret(Yazi,YaziSampler,lp,ang,Yaricap,Yer%d,Huc%d));'%(i,i)
-ISR='struct I{float f(Texture2D t,SamplerState s,float3 lp,float ang,float R,float4 y,float4 h){float da=ang-y.x;da-=6.2831853*round(da/6.2831853);float2 p=float2(da*R/y.z+.5,.5-(lp.z-y.y)/y.w);if(any(p<0.)||any(p>1.))return 0.;float2 gx=float2(ddx(da*R)/y.z,-ddx(lp.z)/y.w)*h.zw,gy=float2(ddy(da*R)/y.z,-ddy(lp.z)/y.w)*h.zw;return t.SampleGrad(s,h.xy+p*h.zw,gx,gy).r;}};I isr;float yaz=0.;'
+ISR='struct I{float f(Texture2D t,SamplerState s,float3 lp,float ang,float R,float4 y,float4 h){float da=ang-y.x;da-=6.2831853*round(da/6.2831853);float2 p=float2(.5-da*R/y.z,.5-(lp.z-y.y)/y.w);if(any(p<0.)||any(p>1.))return 0.;float2 gx=float2(-ddx(da*R)/y.z,-ddx(lp.z)/y.w)*h.zw,gy=float2(-ddy(da*R)/y.z,-ddy(lp.z)/y.w)*h.zw;return t.SampleGrad(s,h.xy+p*h.zw,gx,gy).r;}};I isr;float yaz=0.;'
 @adim('Arac malzemesi')
 def _():
     TN,TM,TY=[eal.load_asset(G+'Textures/'+n) for n in('T_AV_Kaplama_N','T_AV_Kaplama_M','T_AV_Yazi')]

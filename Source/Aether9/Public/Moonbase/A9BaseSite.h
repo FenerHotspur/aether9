@@ -53,7 +53,7 @@ public:
 	FA9BaseRecord& Rec() const;
 
 private:
-	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log };
+	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares };
 	struct FBot
 	{
 		USceneComponent* Root = nullptr;
@@ -109,7 +109,10 @@ private:
 	void Save(bool bNow);
 
 	UPROPERTY() TObjectPtr<USceneComponent> Root;
-	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Shell, Fit, HatchOut, HatchIn;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Shell;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Fit;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HatchOut;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HatchIn;
 	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> ShellMat;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Arrays;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Dish;
@@ -151,7 +154,7 @@ private:
 	bool bHint = false;
 
 	// kargo inişi
-	bool bShip = false, bShipDown = false, bLeaving = false, bFlying = false, bPadMark = false;
+	bool bShip = false, bShipDown = false, bLeaving = false, bFlying = false, bFinal = false, bPadMark = false;
 	FVector ShipP = FVector::ZeroVector, ShipV = FVector::ZeroVector, Mark = FVector::ZeroVector, Aim = FVector::ZeroVector;
 	FQuat ShipQ = FQuat::Identity;
 	double ShipThrust = 0.0, FlyRate = -20.0, FlyTime = 0.0, LeaveT = 0.0, ShipYaw = 0.0, SinceDown = 0.0;

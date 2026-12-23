@@ -21,7 +21,12 @@
 #include "Slate/WidgetRenderer.h"
 #include "Framework/Application/SlateApplication.h"
 #include "HAL/IConsoleManager.h"
+#include "Horizon/A9HorizonSim.h"
 #include "InputCoreTypes.h"
+#include "Living/A9LunarMemory.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "Mission/A9MissionProgram.h"
 #include "UI/A9MainMenuWidget.h"
 #include "Engine/UserInterfaceSettings.h"
 #include "UI/A9MenuSubsystem.h"
@@ -145,6 +150,27 @@ namespace
 			const FString Path = FPaths::ScreenShotDir() / (Args[2] + TEXT(".png"));
 			if (TUniquePtr<FArchive> Ar{ IFileManager::Get().CreateFileWriter(*Path) }) { FImageUtils::ExportRenderTarget2DAsPNG(RT, *Ar); }
 			UE_LOG(LogA9Pad, Display, TEXT("[A9] MENU cizim %dx%d olcek %.3f -> %s"), Size.X, Size.Y, Scale, *Path);
+		}));
+
+	FAutoConsoleCommandWithWorldAndArgs CmdHorizon(
+		TEXT("a9.Ufuk"),
+		TEXT("Dark Horizon: durum | brif | gorevler; yalnız -A9TestKayit ile: doldur | eksik | sil"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			const FString A = Args.Num() ? Args[0] : TEXT("durum");
+			FA9LunarMemoryRecord& M = A9LunarMemory::Get();
+			const UA9MenuSubsystem* S = World ? World->GetSubsystem<UA9MenuSubsystem>() : nullptr;
+			UA9MainMenuWidget* W = S && S->IsMenuOpen() ? S->GetMenuWidget() : nullptr;
+			if (A == TEXT("brif") && W) { W->ShowBriefing(UA9MissionProgram::Find(TEXT("DarkHorizon"))); }
+			if (FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit")))
+			{
+				if (A == TEXT("sil")) { A9LunarMemory::ResetTest(); }
+				if (A == TEXT("doldur") || A == TEXT("eksik")) { M = FA9LunarMemoryRecord(); A9Horizon::FillForTest(M); if (A == TEXT("eksik")) { M.Base.RelayTest = 3.f; M.Station.PumpedKg = 2200.f; M.Base.BatteryKwh = 1.f; } A9Horizon::Authorize(M); A9LunarMemory::Save(); }
+			}
+			TArray<FA9Requirement> R;
+			A9Horizon::Requirements(M, R);
+			for (const FA9Requirement& X : R) { UE_LOG(LogA9Pad, Display, TEXT("[A9] UFUK %s | %s | %.0f%%"), *X.Name, *X.Now, X.Progress * 100.f); }
+			UE_LOG(LogA9Pad, Display, TEXT("[A9] UFUK %d / 10, yetki %d, baslatma: %s"), A9Horizon::Met(M), M.Horizon.bAuthorized ? 1 : 0, *UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("DarkHorizon"))));
 		}));
 
 	FAutoConsoleCommandWithWorldAndArgs CmdMenuState(

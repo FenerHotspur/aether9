@@ -590,6 +590,28 @@ void UA9MainMenuWidget::BuildRows()
 	{
 		const FA9MissionSpec& S = UA9MissionProgram::All()[BriefIndex];
 		if (Header) { Header->SetText(FText::FromString(S.Title)); }
+		if (S.bHorizon)
+		{
+			// Kilit ekranı: her satır kalıcı kayıttan okunan gerçek durum.
+			const FA9LunarMemoryRecord& M = A9LunarMemory::Get();
+			if (M.Horizon.bAuthorized)
+			{
+				if (Header) { Header->SetText(FText::FromString(TEXT("Operation Dark Horizon: Authorized"))); }
+				AddRow(I::Info, K::Info, TEXT("Classified"), TEXT(""), true, TEXT("Everything you built made this possible"));
+				AddRow(I::Info, K::Info, TEXT("Where"), TEXT(""), true, S.Situation);
+				AddRow(I::Info, K::Info, TEXT("Why"), TEXT(""), true, TEXT("A radio telescope that Earth's noise cannot reach, and ground nobody has seen up close"));
+				AddRow(I::Info, K::Info, TEXT("Your task"), TEXT(""), true, S.Objective);
+			}
+			else
+			{
+				TArray<FA9Requirement> Need;
+				A9Horizon::Requirements(M, Need);
+				for (const FA9Requirement& X : Need) { AddRow(I::Info, K::Info, X.Name, TEXT(""), true, (X.bMet ? FString(TEXT("READY   ")) : FString::Printf(TEXT("%.0f%%   "), FMath::FloorToFloat(X.Progress * 100.f))) + X.Now); }
+			}
+			const FString Why = UA9MissionProgram::LockReason(BriefIndex);
+			AddRow(I::Begin, K::Action, TEXT("Begin Mission"), Why.IsEmpty() ? FString(TEXT("You Are Go")) : Why, Why.IsEmpty());
+			break;
+		}
 		if (UA9MissionProgram::Career().IsValidIndex(CareerIndex))
 		{
 			const FA9CareerStep& Q = UA9MissionProgram::Career()[CareerIndex];
@@ -797,13 +819,29 @@ void UA9MainMenuWidget::ResetState(bool bContinueEnabled)
 	{
 		Panel = EA9MenuPanel::Debrief;   // görevden dönüldü: önce değerlendirme
 	}
+	else if (FA9LunarMemoryRecord& Memory = A9LunarMemory::Get(); Memory.Horizon.bAuthorized && !Memory.Horizon.bBriefed && Owner.IsValid() && !Owner->IsSessionActive())
+	{
+		// Yetki verildikten sonraki ilk menü: gizli görev brifingi bir kez kendiliğinden açılır.
+		Memory.Horizon.bBriefed = true;
+		A9LunarMemory::Save();
+		BriefIndex = FMath::Max(UA9MissionProgram::Find(TEXT("DarkHorizon")), 0);
+		CareerIndex = INDEX_NONE;
+		Panel = EA9MenuPanel::Briefing;
+	}
 	BuildRows();
+}
+
+void UA9MainMenuWidget::ShowBriefing(int32 MissionIndex)
+{
+	BriefIndex = FMath::Clamp(MissionIndex, 0, UA9MissionProgram::All().Num() - 1);
+	OpenPanel(EA9MenuPanel::Briefing);
 }
 
 void UA9MainMenuWidget::AddMissionRow(int32 MissionIndex)
 {
 	const FA9MissionSpec& S = UA9MissionProgram::All()[MissionIndex];
 	const int32 Best = A9FlightLog::GetBest(S.Id);
+	if (const FString Why = UA9MissionProgram::LockReason(MissionIndex); !Why.IsEmpty()) { AddRow(EA9MenuItem::Mission, EA9MenuRowKind::Action, S.Title, Why); Rows.Last().Param = MissionIndex; return; }
 	AddRow(EA9MenuItem::Mission, EA9MenuRowKind::Action, S.Title, Best > 0 ? FString::Printf(TEXT("%s      Best: %s"), S.Summary, UA9MissionProgram::GradeName(Best)) : FString(S.Summary));
 	Rows.Last().Param = MissionIndex;
 }

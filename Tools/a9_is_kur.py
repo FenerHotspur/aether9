@@ -1,0 +1,107 @@
+# Meridian istasyonu varlık hattı: dokular, malzemeler, modeller, sesler, telsiz. Tekrar çalıştırılabilir. Rapor: Saved/A9_IS_Kur.json
+# UnrealEditor-Cmd ... -ExecutePythonScript=Tools/a9_is_kur.py
+import unreal
+_p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_e=open(_p+'Tools/a9_ex_kur.py',encoding='utf-8').read()
+exec(_e.split("@adim('Dunya malzemeleri')")[0]);exec('def modeller('+_e.split('def modeller(')[1].split("@adim(")[0])
+def kaydet(): json.dump(R,open(P+'Saved/A9_IS_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
+G='/Game/Aether9/Station/';KI=P+'Kaynak_Varliklar/Station/';AV='/Game/Aether9/Vehicles/';IND=P+'Kaynak_Varliklar/Indirilen/ambientCG/'
+T=unreal.TextureCompressionSettings
+def doku(yol,ad,c,srgb,mx):
+    x=iceri(yol,'Textures',ad)
+    if not x: R['hata'].append('doku '+ad);return None
+    for k,v in dict(srgb=srgb,compression_settings=c,max_texture_size=mx,never_stream=False).items(): x.set_editor_property(k,v)
+    if c==T.TC_NORMALMAP: x.set_editor_property('flip_green_channel',False)
+    eal.save_loaded_asset(x);R.setdefault('doku',[]).append([ad,x.blueprint_get_size_x(),mx]);return x
+@adim('Istasyon dokulari')
+def _():
+    doku(KI+'Dokular/T_IS_Pano.png','T_IS_Pano',T.TC_DEFAULT,True,4096);doku(KI+'Dokular/T_IS_Pano_I.png','T_IS_Pano_I',T.TC_DEFAULT,True,2048)
+    # ambientCG (CC0), kaynak 2K; oyunda 1K
+    for k,ad in(('Fabric030','Kumas'),('Rubber004','Kaucuk'),('Metal009','Metal')):
+        for ek,c,s in(('NormalDX',T.TC_NORMALMAP,False),('Roughness',T.TC_MASKS,False)):
+            y=IND+'%s/%s_2K-JPG_%s.jpg'%(k,k,ek)
+            if os.path.exists(y): doku(y,'T_IS_%s_%s'%(ad,ek[0]),c,s,1024)
+            else: R.setdefault('indirilmemis',[]).append(y)
+@adim('Istasyon malzemeleri')
+def _():
+    var=lambda n: eal.load_asset(G+'Textures/'+n) if eal.does_asset_exist(G+'Textures/'+n) else None
+    PA,PI=var('T_IS_Pano'),var('T_IS_Pano_I')
+    # iç yüzeyler: UV metre cinsinden. Isık yoksa bile okunur kalsın diye çok az dolgu ışığı (Dolgu).
+    DOL='return c*float3(1.,.93,.82)*.022'+PE+';'
+    def ic(ad,renk,puruz,metal=0.,nk='',ndoku=None,olcek=1.,gucu=1.,dolgu=True,rdoku=None):
+        m=Mat(ad,'Materials',two_sided=True);uv=m.n('TextureCoordinate');lp=m.n('LocalPosition')
+        c=m.h(GUR+renk,uv=uv,lp=lp);m.cik(c,'MP_BASE_COLOR');m.cik(m.n('Constant',r=metal),'MP_METALLIC')
+        if rdoku: m.cik(m.h('return saturate(%s+(DR.Sample(DRSampler,uv*%s).r-.5)*.5);'%(puruz,olcek),M1,uv=uv,DR=m.tp('Puruzluluk',rdoku,msk=True)),'MP_ROUGHNESS')
+        else: m.cik(m.h(GUR+'return %s;'%puruz,M1,lp=lp,uv=uv),'MP_ROUGHNESS')
+        if ndoku: m.cik(m.h('float3 a=DN.Sample(DNSampler,uv*%s).rgb;float2 q=a.rg;if(max(q.x,q.y)<=1.01&&a.b>=0.)q=q*2.-1.;float2 k=float2(0.,0.);%s q=q*%s+k;return normalize(float3(q,1.));'%(olcek,nk,gucu),uv=uv,DN=m.tp('Yuzey',ndoku,nrm=True)),'MP_NORMAL')
+        elif nk: m.cik(m.h('float2 q=float2(0.,0.),k=float2(0.,0.);%s q+=k;return normalize(float3(q,1.));'%nk,uv=uv),'MP_NORMAL')
+        if dolgu: m.cik(m.h(DOL,c=c),'MP_EMISSIVE_COLOR')
+        m.bit()
+    KN,KR,CN,CR,MN,MR=[var('T_IS_'+a) for a in('Kumas_N','Kumas_R','Kaucuk_N','Kaucuk_R','Metal_N','Metal_R')]
+    # duvar: 0,60 x 0,75 m kapitone paneller, dikişli
+    KAP='float2 g=float2(uv.x/.60,uv.y/.75);float2 f=frac(g)-.5;'
+    ic('M_IS_Duvar',KAP+'float2 e=abs(f);float d=max(e.x,e.y);float s=smoothstep(.472,.488,d);float dk=smoothstep(.444,.449,d)*(1.-smoothstep(.451,.456,d))*step(.45,frac((e.x>e.y?uv.y:uv.x)*55.));float n=q.n(float3(floor(g),3.));float3 c=float3(.66,.63,.55)*(.93+.11*n)*(.94+.08*q.n(float3(uv*7.,1.)));c=lerp(c,float3(.12,.12,.11),s);return lerp(c,c*.72,dk);','.82',nk=KAP+'k+=-f*pow(saturate(max(abs(f.x),abs(f.y))*2.),5.)*1.5;',ndoku=KN,olcek=3.,gucu=.55)
+    ic('M_IS_Zemin','float k=q.n(float3(uv*2.3,1.));return float3(.115,.125,.092)*(.80+.36*k);','.72',ndoku=CN,rdoku=CR,olcek=1.6,gucu=.9);ic('M_IS_Zemin2','float k=q.n(float3(uv*2.3,1.));return float3(.170,.150,.115)*(.80+.36*k);','.72',ndoku=CN,rdoku=CR,olcek=1.6,gucu=.9)
+    ic('M_IS_Alu','return float3(.50,.50,.49)*(.88+.18*q.n(float3(uv.x*2.,uv.y*140.,1.)));','.40+.16*q.n(float3(uv.x*1.5,uv.y*90.,2.))',.88);ic('M_IS_Kaucuk','return float3(.022,.022,.022)*(.8+.4*q.n(lp*.3));','.86')
+    BOY=lambda r: 'float k=q.n(lp*.03)*.6+q.n(lp*.35)*.4;return float3(%s)*(.88+.18*k);'%r
+    ic('M_IS_Beyaz',BOY('.62,.60,.53'),'.52+.14*q.n(lp*.08)');ic('M_IS_Zeytin',BOY('.135,.155,.092'),'.56+.12*q.n(lp*.08)');ic('M_IS_Koyu',BOY('.040,.040,.041'),'.60');ic('M_IS_Sari',BOY('.60,.36,.030'),'.46');ic('M_IS_Turuncu',BOY('.50,.150,.018'),'.55')
+    ic('M_IS_Kirmizi',BOY('.36,.030,.018'),'.42');ic('M_IS_Mavi',BOY('.040,.105,.25'),'.42');ic('M_IS_Yesil',BOY('.040,.14,.085'),'.40');ic('M_IS_Kagit',BOY('.70,.67,.58'),'.9')
+    ic('M_IS_Kumas','return float3(.36,.135,.036)*(.86+.24*q.n(float3(uv*9.,1.)));','.92',ndoku=KN,olcek=5.);ic('M_IS_Kumas2','return float3(.17,.185,.125)*(.86+.24*q.n(float3(uv*9.,1.)));','.92',ndoku=KN,olcek=5.)
+    m=Mat('M_IS_Pano','Materials',two_sided=True);uv=m.n('TextureCoordinate');a=m.tp('Pano',PA);b=m.tp('PanoIsik',PI);k=m.h('return P.Sample(PSampler,uv).rgb*.86;',uv=uv,P=a);m.cik(k,'MP_BASE_COLOR');m.cik(m.n('Constant',r=.42),'MP_ROUGHNESS')
+    m.cik(m.h('return (c*float3(1.,.93,.82)*.020+I.Sample(ISampler,uv).rgb*1.15)'+PE+';',c=k,uv=uv,I=b),'MP_EMISSIVE_COLOR');m.bit()
+    m=Mat('M_IS_Isik','Materials',shading_model=UL);m.cik(m.h('return float3(1.,.90,.74)*1.7'+PE+';'),'MP_EMISSIVE_COLOR');m.bit()
+    m=Mat('M_IS_Cam','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);n=m.n('VertexNormalWS');v=m.n('CameraVectorWS')
+    m.cik(m.h('float f=pow(1.-saturate(abs(dot(normalize(n),normalize(v)))),3.);return lerp(float3(.004,.006,.007),float3(.11,.13,.14),f)'+PE+';',n=n,v=v),'MP_EMISSIVE_COLOR');m.cik(m.h('return .035+.30*pow(1.-saturate(abs(dot(normalize(n),normalize(v)))),3.);',M1,n=n,v=v),'MP_OPACITY');m.bit()
+    # dış yüzeyler: araç kaplama malzemesi (4K panel çizgileri), yörüngedeki gök dolgusu onun içindedir
+    ana=eal.load_asset(AV+'Materials/M_AV_Kaplama')
+    def ornek(ad,**kw):
+        i=mi(ad,'Materials',ana)
+        for k,v in kw.items():
+            if isinstance(v,tuple): mel.set_material_instance_vector_parameter_value(i,k,unreal.LinearColor(*(v+(1,)*(4-len(v)))))
+            else: mel.set_material_instance_scalar_parameter_value(i,k,v)
+        mel.update_material_instance(i);eal.save_loaded_asset(i)
+    dis=[('M_IS_DisAlu','return float3(.50,.50,.50)*(.8+.3*q.n(lp*.05));',.85,'.38'),('M_IS_DisBeyaz','return float3(.55,.54,.52)*(.90+.12*q.n(lp*.03));',0.,'.42'),
+         ('M_IS_Dis','float2 g=float2(uv.x/.90,uv.y/.62);float2 f=abs(frac(g)-.5);float s=smoothstep(.482,.494,max(f.x,f.y));float2 v=frac(uv/.09)-.5;float vd=(1.-smoothstep(.10,.16,length(v)))*smoothstep(.440,.446,max(f.x,f.y))*(1.-s);float n=q.n(float3(floor(g),5.));float k=q.b(lp*.012);return float3(.47,.465,.43)*(.86+.17*n)*(.82+.26*k)*(1.-.62*s)*(1.-.25*vd);',0.,'.48+.14*q.n(lp*.03)'),
+         ('M_IS_Gunes','return float3(.012,.018,.055);',.25,'.16')]
+    exec(_e.split("# Ortak aydınlatma")[1].split('\n',1)[1].split("@adim('Dunya malzemeleri')")[0],globals())   # HAVA ve dunya()
+    for ad,kod,me,pu in dis[:3]: dunya(ad,kod,me,pu,two=ad=='M_IS_Dis')
+    m=Mat('M_IS_Gunes','Materials',two_sided=True);uv=m.n('TextureCoordinate');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');k=m.h('return P.Sample(PSampler,uv).rgb;',uv=uv,P=m.tp('Pano',PA));m.cik(k,'MP_BASE_COLOR');m.cik(m.n('Constant',r=.18),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.30),'MP_METALLIC')
+    m.cik(m.h(HAVA+'return c*am*Nit.x;',c=k,wp=wp,cam=cam,nw=nw,mp=('Nit',)),'MP_EMISSIVE_COLOR');m.bit()
+# Poly Haven (CC0) eşyaları: kaynak 2K, oyunda 1K ya da 512. Paketlenmiş ARM dokusu: R örtme, G pürüz, B metal
+PH=P+'Kaynak_Varliklar/Indirilen/PolyHaven/'
+ESYA=[(m,mx) for mx,L in((1024,'vintage_radio_transceiver vintage_spacecraft_instrument television_02 metal_tool_chest industrial_microscope'),(512,'vintage_radio_transceiver_accessories power_box_01 industrial_pastic_container small_lpg_tank metal_toolbox korean_fire_extinguisher_01_body retro_multimeter bench_vice_01 Drill_01 adjustable_wrench combination_wrench measuring_tape_01 pastic_torch_6v fire_alarm binoculars Camera_01_body Camera_01_lens_body Camera_01_strap cassette_player_body cassette_player_tape')) for m in L.split()]
+@adim('Istasyon esyalari')
+def _():
+    V={}
+    for r,_d,fs in os.walk(PH):
+        for f in fs: V[f]=os.path.join(r,f)
+    D={}
+    for ad,mx in ESYA:
+        L=[]
+        for ek,c,s in(('diff',T.TC_DEFAULT,True),('nor_gl',T.TC_NORMALMAP,False),('arm',T.TC_MASKS,False)):
+            y=V.get('%s_%s_2k.jpg'%(ad,ek)) or V.get('%s_orangeblue_%s_2k.jpg'%(ad,ek))
+            if not y: R['hata'].append('esya dokusu %s %s'%(ad,ek));L.append(None);continue
+            x=doku(y,'T_PH_%s_%s'%(ad,ek[0].upper()),c,s,mx)
+            if ek=='nor_gl': x.set_editor_property('flip_green_channel',True);eal.save_loaded_asset(x)
+            L.append(x)
+        D[ad]=L
+    a,b,c=D[ESYA[0][0]]
+    m=Mat('M_PH_Ana','Materials');uv=m.n('TextureCoordinate');k=m.h('return P.Sample(PSampler,uv).rgb;',uv=uv,P=m.tp('Renk',a));m.cik(k,'MP_BASE_COLOR')
+    q=m.h('return A.Sample(ASampler,uv).rgb;',uv=uv,A=m.tp('ARM',c,msk=True));m.cik(m.h('return clamp(q.g,.12,1.);',M1,q=q),'MP_ROUGHNESS');m.cik(m.h('return q.b;',M1,q=q),'MP_METALLIC')
+    m.cik(m.h('float3 a=DN.Sample(DNSampler,uv).rgb;float2 q=a.rg;if(max(q.x,q.y)<=1.01&&a.b>=0.)q=q*2.-1.;return normalize(float3(q,1.));',uv=uv,DN=m.tp('Yuzey',b,nrm=True)),'MP_NORMAL')
+    m.cik(m.h('return c*q.r*float3(1.,.93,.82)*.022'+PE+';',c=k,q=q),'MP_EMISSIVE_COLOR');m.bit()
+    for ad,mx in ESYA:
+        if all(D[ad]): mi('M_PH_'+ad,'Materials',m.m,te=dict(Renk=D[ad][0],Yuzey=D[ad][1],ARM=D[ad][2]))
+    R['esya']=len(D)
+@adim('Istasyon modelleri')
+def _():
+    Y={'IS_Folyo':eal.load_asset(EX+'Materials/M_EX_Folyo'),'IS_Altin':eal.load_asset('/Game/Aether9/Immersion/Materials/M_IM_AltinVizor')};R['eksik']=[k for k,v in Y.items() if not v]
+    modeller(KI+'Modeller/','M_','IS_',Y)
+@adim('Istasyon sesleri')
+def _():
+    R['ses']=[]
+    L=[(KI+'Ses/'+f,G+'Audio') for f in sorted(os.listdir(KI+'Ses')) if f.endswith('.wav')]+[(P+'Kaynak_Varliklar/08_Ses/Telsiz/'+f,'/Game/_Project/Audio/A9/Telsiz') for f in sorted(os.listdir(P+'Kaynak_Varliklar/08_Ses/Telsiz')) if f.startswith('SW_A9_T_IS_')]
+    for y,D in L:
+        t=unreal.AssetImportTask()
+        for k,v in dict(filename=y,destination_path=D,automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
+        at.import_asset_tasks([t]);n=os.path.basename(y)[:-4];R['ses'].append([n,bool(eal.load_asset(D+'/'+n))])
+R['bitti']=True;kaydet()

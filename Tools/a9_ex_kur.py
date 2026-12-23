@@ -75,7 +75,7 @@ def _():
         eal.save_loaded_asset(x)
 @adim('Sefer malzemeleri')
 def _():
-    lit('M_EX_Folyo','return float3(.95,.62,.22)*(.70+.45*q.n(lp*.35)+.25*q.n(lp*1.1));',1.,'.22+.30*q.n(lp*.5)');lit('M_EX_Beyaz','return float3(.70,.69,.66)*(.85+.2*q.n(lp*.2));',0.,'.55');lit('M_EX_Alu','return float3(.62,.62,.61)*(.8+.3*q.n(lp*.3));',1.,'.40')
+    lit('M_EX_Folyo','return float3(.95,.62,.22)*(.70+.45*q.n(lp*.35)+.25*q.n(lp*1.1));',1.,'.22+.30*q.n(lp*.5)');lit('M_EX_Beyaz','return float3(.56,.55,.525)*(.85+.2*q.n(lp*.2));',0.,'.55');lit('M_EX_Alu','return float3(.62,.62,.61)*(.8+.3*q.n(lp*.3));',1.,'.40')
     lit('M_EX_Panel','float2 g=abs(frac(lp.xy/6.2)-.5);float d=smoothstep(.45,.48,max(g.x,g.y));return lerp(float3(.012,.016,.045),float3(.30,.30,.30),d);',.2,'.20')
     for i,(a,b,s) in enumerate((('.115,.108,.098','.36,.34,.31',.55),('.055,.054,.052','.10,.098,.094',.75),('.40,.39,.37','.62,.61,.58',.35),('.030,.028,.026','.16,.10,.045',.62),('.085,.088,.060','.20,.22,.12',.60))):
         lit('M_EX_Tas_%d'%(i+1),'float k=q.b(lp*.16+%d.);float m=q.n(lp*1.3+%d.);float ç=0.;return lerp(float3(%s),float3(%s),smoothstep(%f,%f,k*.7+m*.3))*(.75+.5*q.n(lp*3.1));'.replace('float ç=0.;','')%(i*7,i*3,a,b,s-.10,s+.08),0.,'.88' if i!=3 else '.35')

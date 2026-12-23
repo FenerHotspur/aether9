@@ -5,7 +5,9 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/SaveGame.h"
+#include "Horizon/A9HorizonSim.h"
 #include "Moonbase/A9BaseSim.h"
+#include "Station/A9StationSim.h"
 #include "A9LunarMemory.generated.h"
 
 USTRUCT()
@@ -58,6 +60,10 @@ struct AETHER9_API FA9LunarMemoryRecord
 	UPROPERTY() int32 EarthLooks = 0;
 	/** Ay üssü: aynı kayıt, aynı sağlama. */
 	UPROPERTY() FA9BaseRecord Base;
+	/** Meridian yörünge istasyonu. */
+	UPROPERTY() FA9StationRecord Station;
+	/** Dark Horizon ve Ares Gate programları. */
+	UPROPERTY() FA9HorizonRecord Horizon;
 };
 
 UCLASS()

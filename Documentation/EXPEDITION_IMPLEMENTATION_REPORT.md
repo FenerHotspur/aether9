@@ -39,8 +39,8 @@ The spacecraft is never moved to Earth by script: the entry angle comes from the
 | Ascent, docking | Packaged v18: lift-off, docking at 0.18 m/s with no offset, 262 kg of propellant left |
 | Way home and entry | Packaged v18: home burn to 1,581 m/s, hand-over to the re-entry flight, splashdown at 10 m/s, recovery |
 | Failures and recovery | Bus fault and radio loss handled in flight (editor); entry failures packaged in v17 |
-| Existing missions still work | @@D9@@ |
-| Performance | @@D10@@ |
+| Existing missions still work | Packaged v18: five career flights completed (First Orbit, Steep Corridor, Docking, Rehearsal, Landing; 79 points each). Return, Emergency, Soft and Far Side were cut off by the test script and are **not verified** in v18 |
+| Performance | Packaged v18: 16 of 17 scenes average 47 FPS or more, up to 387 MB. **The surface near the lander does not meet the target: 42.8 FPS** |
 
 ## Not finished, stated plainly
 - The cabin is the lander cockpit during launch and cruise. There is no command module interior.
@@ -52,4 +52,26 @@ The spacecraft is never moved to Earth by script: the entry angle comes from the
 - Controller input was injected by the test pilot. Nobody has flown this with a real controller, and no one has judged the sound by ear.
 
 ## Results
-@@SONUC@@
+Packaged v18 on the RX 560X, 1920 x 1080, 30 s per scene:
+
+| Scene | Average / 1 % low FPS | GPU ms | Game VRAM, MB |
+|---|---|---|---|
+| Main menu (capped at 60) | 59.6 / 59.1 | 1.6 | 305 |
+| Lunar orbit | 58.3 / 46.7 | 14.8 | 277 |
+| Descent | 56.0 / 41.7 | 15.6 | 332 |
+| Earth entry, high | 90.9 / 82.5 | 9.0 | 350 |
+| Main parachutes | 93.6 / 82.6 | 8.8 | 349 |
+| Sea and recovery | 91.2 / 83.0 | 9.2 | 352 |
+| Entry from the cockpit | 48.8 / 40.3 | 18.2 | 361 |
+| Canyon walk | 65.5 / 61.7 | 12.5 | 321 |
+| Surface near the lander | 42.8 / 33.6 | 19.6 | 331 |
+| Landing dust | 62.0 / 57.0 | 13.8 | 305 |
+| Prologue | 121.8 / 73.8 | 5.2 | 387 |
+| Video panel | 59.3 / 41.4 | 14.6 | 283 |
+| Launch pad | 76.3 / 66.3 | 11.3 | 341 |
+| Launch | 64.2 / 48.1 | 13.6 | 341 |
+| Earth orbit | 50.9 / 47.4 | 17.4 | 340 |
+| Moon walk | 78.5 / 69.6 | 10.6 | 305 |
+| Historical archive (capped at 60) | 60.0 / 59.9 | 1.6 | 288 |
+
+Self-test 112 of 113. The failed check is the Moon arrival without a correction burn.

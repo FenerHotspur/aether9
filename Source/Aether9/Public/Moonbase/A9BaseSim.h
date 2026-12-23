@@ -108,7 +108,10 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() float FeedT = 0.f;           // elenmiş regolit
 	UPROPERTY() float DugT = 0.f;            // toplam yerel malzeme
 	UPROPERTY() float ImportedKg = 0.f;
-	UPROPERTY() float Water = 60.f, Oxygen = 40.f, Food = 12.f, Parts = 1.f;
+	UPROPERTY() float Water = 60.f;
+	UPROPERTY() float Oxygen = 40.f;
+	UPROPERTY() float Food = 12.f;
+	UPROPERTY() float Parts = 1.f;
 	UPROPERTY() float BatteryKwh = 0.f;
 	UPROPERTY() float ArrayDust = 0.f;       // 0..1 verim kaybı
 	UPROPERTY() float Science = 0.f;
@@ -120,6 +123,16 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() float NextFault = 150.f;
 	UPROPERTY() int32 StagesDone = 0;
 	UPROPERTY() int32 Deliveries = 0;
+	/** Meridian istasyonundan yola çıkan kasalar: sıradaki uçuşa ücretsiz eklenir (yedek parça). */
+	UPROPERTY() int32 Freight = 0;
+	/** Dark Horizon donanımı: teslim alındı mı, deneme saati (-1 = başlamadı). */
+	UPROPERTY() bool bRelayHere = false;
+	UPROPERTY() bool bScienceHere = false;
+	UPROPERTY() bool bCampHere = false;
+	UPROPERTY() float RelayTest = -1.f;
+	UPROPERTY() float ScienceTest = -1.f;
+	/** Motorlar için sıvı oksijen, kg (Ares Gate). */
+	UPROPERTY() float LoxKg = 0.f;
 	UPROPERTY() bool bDrop = false;          // oyuncunun seçtiği kargo iniş yeri
 	UPROPERTY() FVector Drop = FVector::ZeroVector;
 	UPROPERTY() TArray<FA9BaseBuilding> Buildings;
@@ -168,6 +181,9 @@ namespace A9Base
 	AETHER9_API FString CanUnpack(const FA9BaseRecord& B, int32 Building);
 	AETHER9_API bool Unpack(FA9BaseRecord& B, int32 Building);
 	AETHER9_API bool Register(FA9BaseRecord& B, int32 CrateId);
+	/** Dark Horizon donanım denemesi (0 röle, 1 bilim seti). Boş = başlatılabilir / başladı; dolu = sebep. */
+	AETHER9_API FString CanTestKit(const FA9BaseRecord& B, int32 Kit);
+	AETHER9_API bool TestKit(FA9BaseRecord& B, int32 Kit);
 	/** İniş bitti: kasaları oluşturur. Sert iniş kargoya zarar verir. */
 	AETHER9_API void Touchdown(FA9BaseRecord& B, const FVector& Where, float Ms, float MissM, float TiltDeg);
 	/** Test: basınç ve sistem denemesi bitti. */

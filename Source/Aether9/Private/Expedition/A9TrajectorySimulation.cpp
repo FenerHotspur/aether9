@@ -81,7 +81,7 @@ bool FA9TrajectorySimulation::DropStage()
 	++Stage;
 	Throttle = 0.0;
 	if (Stage < 3) { Prop = Launch[Stage].PropKg; }
-	else { Mass = PayloadKg; Prop = CruisePropKg; bPitchFromVelocity = true; Pitch = 0.0; }
+	else { Mass = PayloadKg - (CruisePropKg - ShipProp); Prop = ShipProp; bPitchFromVelocity = true; Pitch = 0.0; }
 	return true;
 }
 
@@ -371,14 +371,23 @@ bool FA9TrajectorySimulation::AimMoon(double Target)
 	return false;
 }
 
-void FA9TrajectorySimulation::PlaceInParkingOrbit()
+void FA9TrajectorySimulation::RaiseOrbit(double Alt)
+{
+	const double R = EarthR + Alt;
+	const FA9Vec2 U = P.Unit();
+	const double Way = V.Dot(U.Perp()) >= 0.0 ? 1.0 : -1.0;
+	P = U * R;
+	V = U.Perp() * (Way * FMath::Sqrt(EarthMu / R));
+}
+
+void FA9TrajectorySimulation::PlaceInParkingOrbit(double AltitudeM)
 {
 	Stage = 2;
-	const double R = EarthR + ParkingM;
+	const double R = EarthR + AltitudeM;
 	P = FA9Vec2(-R * 0.62, R * FMath::Sqrt(1.0 - 0.62 * 0.62));
 	V = P.Unit().Perp() * FMath::Sqrt(EarthMu / R);
 	Prop = 74000.0;
-	Mass = PayloadKg + Launch[2].DryKg + Prop;
+	Mass = PayloadKg - (CruisePropKg - ShipProp) + Launch[2].DryKg + Prop;
 	Throttle = 0.0;
 	bImpact = false;
 }

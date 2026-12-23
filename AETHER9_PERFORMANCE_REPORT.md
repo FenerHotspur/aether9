@@ -1,4 +1,4 @@
-# Performance report - 22 December 2026
+# Performance report - 23 December 2026
 
 **Machine:** Acer Nitro 5, Ryzen 5 2500U, 16 GB RAM, Radeon RX 560X 4 GB, Windows.
 **Method:** packaged Development build, 1920 x 1080 full screen, `a9.Bench 30`, one run per scene. 80 % internal resolution and TAA, confirmed in the log as set by the device profile.
@@ -12,7 +12,30 @@
 | Game VRAM, MB | 317-381 | 228-237 | 253-262 | 257-267 |
 | Process RAM, MB | - | 1,019-1,032 | 1,039-1,057 | 995-1,044 |
 
-## Against the targets
+## v18, 17 scenes, 22 December 2026
+| Scene | Average / 1 % low FPS | GPU ms | Game VRAM, MB |
+|---|---|---|---|
+| Main menu (capped at 60) | 59.6 / 59.1 | 1.6 | 305 |
+| Lunar orbit | 58.3 / 46.7 | 14.8 | 277 |
+| Descent | 56.0 / 41.7 | 15.6 | 332 |
+| Earth entry, high | 90.9 / 82.5 | 9.0 | 350 |
+| Main parachutes | 93.6 / 82.6 | 8.8 | 349 |
+| Sea and recovery | 91.2 / 83.0 | 9.2 | 352 |
+| Entry from the cockpit | 48.8 / 40.3 | 18.2 | 361 |
+| Canyon walk | 65.5 / 61.7 | 12.5 | 321 |
+| Surface near the lander | 42.8 / 33.6 | 19.6 | 331 |
+| Landing dust | 62.0 / 57.0 | 13.8 | 305 |
+| Prologue | 121.8 / 73.8 | 5.2 | 387 |
+| Video panel | 59.3 / 41.4 | 14.6 | 283 |
+| Launch pad | 76.3 / 66.3 | 11.3 | 341 |
+| Launch | 64.2 / 48.1 | 13.6 | 341 |
+| Earth orbit | 50.9 / 47.4 | 17.4 | 340 |
+| Moon walk | 78.5 / 69.6 | 10.6 | 305 |
+| Historical archive (capped at 60) | 60.0 / 59.9 | 1.6 | 288 |
+
+**Below target: the surface near the lander, 42.8 FPS average and 33.6 at 1 % low.** v17 gave 45.3 / 41.6 in the same scene, so v18 is slower there. All other scenes average 47 FPS or more. Highest game VRAM is 387 MB. One run per scene.
+
+## v8 to v14 against the targets
 | Target | Result |
 |---|---|
 | 47-60 FPS | Average met in all three scenes; 1 % lows 48-52 |

@@ -9,6 +9,7 @@
 
 class UAudioComponent;
 class UInstancedStaticMeshComponent;
+class USpotLightComponent;
 class UStaticMeshComponent;
 
 UCLASS()
@@ -24,7 +25,7 @@ public:
 	void Place(const FVector& Where, double Yaw, bool bUnfold);
 	bool IsReady() const { return Unfold >= 1.f; }
 	/** Gaz ve direksiyon -1..1. Sürücü yoksa çağrılmaz; araç yavaşlayıp durur. */
-	void Drive(float Throttle, float Steer) { InThrottle = Throttle; InSteer = Steer; bDriven = true; }
+	void Drive(float Throttle, float Wheels) { InThrottle = Throttle; InSteer = Wheels; bDriven = true; }
 	/** Sürücünün gözü (dünya) ve bakış tabanı. */
 	FVector SeatEye() const;
 	/** İnilecek yer: sol yan. */
@@ -35,6 +36,8 @@ public:
 	bool WasBlocked() const { return bBlocked; }
 	/** Yaklaşılmayacak yerler: iniş aracı, eski kademeler (merkez, yarıçap cm). */
 	TArray<TPair<FVector, double>> KeepOut;
+	/** Son durduran şey (test günlüğü). */
+	FString BlockText;
 	/** İz noktaları buraya da yazılır (kalıcı kayıt). */
 	TFunction<void(const FVector&, bool)> OnTrack;
 
@@ -45,6 +48,9 @@ private:
 	UPROPERTY() TObjectPtr<USceneComponent> Root;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Body;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Wheel[4];
+	/** Farlar: yalnız sürülürken yanar; krater gölgesinde yolu gösterir. */
+	UPROPERTY() TObjectPtr<USpotLightComponent> Lamp;
+	float LampOn = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Tracks;
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Puffs;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Motor;
