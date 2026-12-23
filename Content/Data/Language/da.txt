@@ -740,6 +740,320 @@ Arrays, batteries, small night reactor, radiator	Solpaneler, batterier, lille na
 Carbon dioxide	Kuldioxid
 MAIN BUS B OFF   CABIN FAN STOPPED   CO2 # MMHG	hovedskinne B ude   kabineblæser stoppet   CO2 # mmHg
 CARBON DIOXIDE IN THE CABIN	kuldioxid i kabinen
+Down # m/s, drift # m/s, tilt # degrees	Ned # m/s, drift # m/s, hældning # grader
+# g for the crew, # m/s into the water	# g for besætningen, # m/s ned i vandet
+The Complete Expedition	Hele ekspeditionen
+Launch, Travel, Land, Explore, Come Home. About Forty Minutes, Saved at Every Stage	Opsendelse, rejse, landing, udforskning og hjem. Omkring fyrre minutter, gemmes ved hvert trin
+Launch pad, before dawn's work begins. The rocket is fuelled and every system is off.	Rampen, før daggry. Raketten er tanket, og alt er slukket.
+Fly the whole mission: Earth orbit, the Moon, a walk on the surface, and the journey home	Flyv hele missionen: kredsløb, Månen, en tur på overfladen og rejsen hjem
+Land on the Moon, Then Bring the Crew Home. About Twelve Minutes	Land på Månen, og bring besætningen hjem. Omkring tolv minutter
+Lunar orbit, # m. The landing site is ahead.	Månebane, # m. Landingsstedet er forude.
+Land safely, then survive re-entry and reach the recovery ship	Land sikkert, overlev turen gennem atmosfæren og nå redningsskibet
+Wake a Dark Lander by Hand, Then Fly It. About Nine Minutes	Væk et mørkt fartøj med hånden, og flyv det. Omkring ni minutter
+Lunar orbit. Every system is off to save the batteries.	Månebane. Alt er slukket for at spare på batterierne.
+Power the cockpit switch by switch, then brake and land	Tænd cockpittet kontakt for kontakt, brems og land
+Lunar Descent	Nedstigning til Månen
+Orbit to Touchdown. About Six Minutes	Fra bane til landing. Omkring seks minutter
+Lunar orbit, # m, # m/s.	Månebane, # m, # m/s.
+Brake out of orbit and land	Brems ud af banen, og land
+Final Approach	Sidste indflyvning
+Start at # m, Already Descending. About Three Minutes	Start ved # m, allerede på vej ned. Omkring tre minutter
+# m above the surface, falling at # m/s.	# m over overfladen, falder med # m/s.
+Take the throttle and land	Tag gassen, og land
+Re-entry, Parachutes and Splashdown. About Five Minutes	Atmosfæren, faldskærme og landing i havet. Omkring fem minutter
+# km out and falling toward the entry corridor.	# km ude og på vej mod korridoren.
+Separate, turn the heat shield forward, ride it down	Adskil, vend varmeskjoldet frem, og følg den ned
+Meridian Station	Meridian-stationen
+Dock in Earth Orbit, Go Inside, Refuel and Stow Supplies. About Ten Minutes	Dok i kredsløb, gå ind, tank op og stuv forsyninger. Omkring ti minutter
+Dock, fill the ship's tank, stow three supply crates and return to the ship	Dok, fyld skibets tank, stuv tre kasser, og gå tilbage til skibet
+Contact below # m/s, within # m of center	Kontakt under # m/s, inden for # m fra midten
+A Crewed Expedition to the Far Side of the Moon	En bemandet ekspedition til Månens bagside
+#, alternate history. The South Pole-Aitken basin, where Earth is never in the sky.	#, alternativ historie. Sydpol-Aitken-bassinet, hvor Jorden aldrig er på himlen.
+Lose sight of Earth, set up a relay, find out what the seismometer hears, choose what to bring home	Mist Jorden af syne, sæt et relæ op, find ud af, hvad seismometeret hører, vælg, hvad du tager med hjem
+Free Flight	Fri flyvning
+Fly Over the Landing Site as Long as You Like. Nothing Is Scored	Flyv over landingsstedet, så længe du vil. Intet tæller
+# m above the surface. The tanks refill while you fly.	# m over overfladen. Tankene fyldes, mens du flyver.
+Explore, practise, or simply look around	Udforsk, øv dig, eller se dig om
+None. Results are not recorded	Ingen. Resultater gemmes ikke
+Return to a Landing Site	Tilbage til et landingssted
+Walk or Drive Where You Have Been Before	Gå eller kør, hvor du har været før
+You are down near one of your earlier landing sites.	Du er landet nær et af dine tidligere steder.
+Look around, find old signals, visit what you left	Se dig om, find gamle signaler, besøg det, du efterlod
+# minutes of oxygen	ilt til # minutter
+Build a Settlement From Lunar Soil and Cargo	Byg en bosættelse af månejord og fragt
+You are down on an empty plain. The first robots are still on Earth.	Du er på en tom slette. De første robotter er stadig på Jorden.
+Five stages, ten buildings: from a landing site to an advanced outpost	Fem trin, ti bygninger: fra landingsplads til avanceret base
+Suit oxygen fills up at the lander and indoors	Dragtens ilt fyldes ved fartøjet og indendørs
+Pinpoint Landing	Præcisionslanding
+Set Down Beside the Landing Beacons	Land ved siden af fyrene
+A supply sled is already down: four beacons, # m ahead and # m right.	En forsyningsslæde er allerede nede: fire fyr, # m frem og # m til højre.
+Touch down within # m of the beacons. Closer scores higher	Land inden for # m fra fyrene. Tættere giver flere point
+Short Tanks	Små tanke
+Less Descent Fuel. No Time to Hover	Mindre brændstof. Ingen tid til at svæve
+A leak in orbit cost you part of the descent fuel.	En lækage i bane kostede en del af brændstoffet.
+Land before the tanks run dry	Land, før tankene er tomme
+Radar Silence	Radarstilhed
+The Landing Radar Dies Below # m	Landingsradaren dør under # m
+The landing radar is unreliable. Expect to lose it.	Landingsradaren er upålidelig. Regn med at miste den.
+Land on the window view and the computer's estimate	Land efter vinduet og computerens skøn
+Steep Corridor	Stejl korridor
+Too Steep Into the Atmosphere. Heavy g	For stejlt ind i atmosfæren. Hård g
+A late correction left you at # degrees, near the steep edge.	En sen korrektion gav # grader, nær den stejle kant.
+Keep the lift up and hold the load below # g	Hold opdriften op og belastningen under # g
+Shallow Corridor	Flad korridor
+Too Flat. The Capsule Wants to Skip Back Into Space	For fladt. Kapslen vil springe tilbage i rummet
+You are at # degrees, near the shallow edge.	Du er ved # grader, nær den flade kant.
+Roll the lift down in time to stay in the atmosphere	Rul opdriften ned i tide for at blive i atmosfæren
+Two Good Mains	To gode skærme
+One Main Parachute Fails to Open	Én hovedskærm åbner ikke
+One main parachute is damaged.	Én hovedskærm er beskadiget.
+Bring the crew down on the other two	Bring besætningen ned med de to andre
+First Climb	Første opstigning
+From the Launch Pad to Earth Orbit	Fra rampen til kredsløb om Jorden
+A cold rocket on the pad. Nobody in this program has flown one yet.	En kold raket på rampen. Ingen i programmet har fløjet en endnu.
+Power the cabin, ride three stages and reach a stable orbit	Tænd kabinen, rid på tre trin og nå en stabil bane
+Stay close to the line in thick air. Low point above # km	Bliv tæt på linjen i den tætte luft. Laveste punkt over # km
+The Long Fall	Det lange fald
+Bring a Capsule Down Through the Air	Bring en kapsel ned gennem luften
+Survive re-entry and splash down	Overlev atmosfæren, og land i havet
+Heavy Air	Tung luft
+A Steeper Entry, With More Load on the Crew	En stejlere indtræden, mere belastning på besætningen
+A small error has made the entry steeper than planned: # degrees.	En lille fejl har gjort indtræden stejlere end planlagt: # grader.
+Hold the lift up and keep the load below # g	Hold opdriften op og belastningen under # g
+Close Company	Tæt selskab
+Find Another Ship and Join It	Find et andet skib, og dok med det
+The other ship is # m ahead and waiting.	Det andet skib er # m forude og venter.
+Dock slowly and on center	Dok langsomt og i midten
+Dark Bus	Mørk bus
+Lose Power and Radio, and Keep the Course	Mist strøm og radio, og hold kursen
+On the way to the Moon. The electrical load has been unsteady since launch.	På vej til Månen. Belastningen har været ustabil siden opsendelsen.
+Handle what fails, then correct the course	Klar det, der svigter, og ret kursen
+Soft Ground	Blød jord
+Land Close to a Marked Site	Land tæt på et markeret sted
+Four beacons mark firm ground, # m ahead and # m right.	Fire fyr markerer fast grund, # m frem og # m til højre.
+Touch down gently within # m of the beacons	Land blødt inden for # m fra fyrene
+Brake Into Lunar Orbit, Out of Contact	Brems ind i månebane, uden kontakt
+Falling past the Moon. The engine must fire on the far side, with no radio.	Falder forbi Månen. Motoren skal tænde på bagsiden, uden radio.
+Turn the engine forward, ignite on time and hold the attitude	Vend motoren frem, tænd til tiden, og hold stillingen
+Orbit near # km. A late burn means no capture	Bane nær # km. For sen brænding, og Månen fanger dig ikke
+Up Again	Op igen
+Lift Off From the Moon and Reach Orbit	Let fra Månen, og nå kredsløb
+On the surface. The ascent engine has one chance to work.	På overfladen. Opstigningsmotoren har én chance.
+Arm the engine, lift off and follow the line to orbit	Armér motoren, let, og følg linjen til bane
+Down to the Plain	Ned til sletten
+From Lunar Orbit to the Surface	Fra månebane til overfladen
+Lunar orbit, # m. The site lies beside a canyon.	Månebane, # m. Stedet ligger ved en kløft.
+Brake out of orbit and land safely	Brems ud af banen, og land sikkert
+Boots on the Moon	Støvler på Månen
+Land and walk away	Land, og gå fra det
+Feather Touch	Fjerlet
+Touch down at # m/s or less	Land med # m/s eller mindre
+Hands On	Egne hænder
+On the Mark	Lige på pletten
+Land within # m of the beacons	Land inden for # m fra fyrene
+Fumes	På dampene
+Complete Short Tanks	Gennemfør Små tanke
+By Eye	På øjemål
+Complete Radar Silence	Gennemfør Radarstilhed
+Cold Start	Koldstart
+Splashdown	Landing i havet
+Home Again	Hjemme igen
+Bring a crew back to Earth	Bring en besætning tilbage til Jorden
+Corridor Pilot	Korridorpilot
+Fly re-entry without assistance	Flyv gennem atmosfæren uden hjælp
+Edge of the Air	Luftens kant
+There and Back	Frem og tilbage
+Complete Moon and Home	Gennemfør Månen og hjem
+The Whole Way	Hele vejen
+Complete the full expedition	Gennemfør hele ekspeditionen
+Above the Sky	Over himlen
+Two Ships	To skibe
+Dock at # m/s or less	Dok med # m/s eller mindre
+Careful Hands	Forsigtige hænder
+Land safely with # % of the fuel left	Land sikkert med # % brændstof tilbage
+# October #	#. oktober #
+Sputnik #, a Soviet satellite, becomes the first object in orbit. It carries no crew	Sputnik #, en sovjetisk satellit, bliver det første i kredsløb. Ingen besætning
+# April #	#. april #
+Yuri Gagarin circles Earth once in Vostok #, the first human in space	Jurij Gagarin flyver én gang rundt om Jorden i Vostok #, det første menneske i rummet
+# February #	#. februar #
+John Glenn flies three orbits. A false heat shield warning makes his return tense	John Glenn flyver tre omløb. En falsk advarsel om varmeskjoldet gør hjemturen spændt
+# December #	#. december #
+Gemini VI-A meets Gemini VII: the first rendezvous of two crewed ships	Gemini VI-A møder Gemini VII: det første møde mellem to bemandede skibe
+# March #	#. marts #
+Gemini VIII makes the first docking, then spins out of control. The crew recovers	Gemini VIII laver den første dokning og spinner så ud af kontrol. Besætningen klarer sig
+# June #	#. juni #
+Surveyor # makes the first American soft landing on the Moon, without a crew	Surveyor # laver den første amerikanske bløde landing på Månen, uden besætning
+Apollo # enters lunar orbit with the first people to see the far side	Apollo # går i månebane med de første mennesker, der ser bagsiden
+# May #	#. maj #
+Apollo # flies its lander to about # km above the Moon and climbs back	Apollo # flyver sit fartøj ned til omkring # km over Månen og stiger igen
+# July #	#. juli #
+Apollo # lands. Neil Armstrong and Buzz Aldrin walk on the Moon	Apollo # lander. Neil Armstrong og Buzz Aldrin går på Månen
+# November #	#. november #
+Apollo # leaves for a precise landing beside Surveyor #	Apollo # rejser mod en præcis landing ved Surveyor #
+Locked: # of # requirements ready	Låst: # af # krav er klar
+Authorized. The expedition itself is still being built	Godkendt. Selve ekspeditionen er stadig under arbejde
+MAIN BUS A - ON	MAIN BUS A - TIL
+COMPUTER, RADAR, DISPLAYS	COMPUTER, RADAR, SKÆRME
+MAIN BUS B - ON	MAIN BUS B - TIL
+ENGINE, THRUSTERS, PUMPS	MOTOR, STYREDYSER, PUMPER
+INSTRUMENT LIGHT - UP	INSTRUMENTLYS - OP
+TURN THE KNOB	DREJ KNAPPEN
+RCS QUAD # - OPEN	RCS QUAD # - ÅBN
+ATTITUDE THRUSTERS	STYREDYSER
+DESCENT ENGINE - ARM	DESCENT ENGINE - ARMÉR
+LIFT THE RED GUARD FIRST	LØFT DET RØDE DÆKSEL FØRST
+COMPUTER - PRESS PRO	COMPUTER - TRYK PRO
+GO FOR POWERED FLIGHT	KLAR TIL FLYVNING MED MOTOR
+*, # points	*, # point
+Touchdown	Landing
+Down # m/s      Drift # m/s      Tilt # degrees	Ned # m/s      Drift # m/s      Hældning # grader
+Optional goals	Frivillige mål
+Distance to beacons	Afstand til fyrene
+New qualification	Ny kvalifikation
+Walked	Gået
+Evaluation	Evaluering
+Crew lost	Besætningen omkom
+Corrections # m/s      Entry angle # degrees	Korrektioner # m/s      Vinkel # grader
+Contact at # m/s	Kontakt ved # m/s
+Lander #%      Command ship # kg	Fartøj #%      Kommandoskib # kg
+#      Retries #	#      Nye forsøg #
+Peak # g      Splashdown # m/s	Højeste # g      Landing i havet # m/s
+Faults	Fejl
+Retries	Nye forsøg
+#, # points each	#, # point hver
+Not completed	Ikke gennemført
+Skilled	Dygtig
+Exceptional	Enestående
+Pilot	Pilot
+Senior Pilot	Seniorpilot
+Commander	Kaptajn
+Chief Astronaut	Chefastronaut
+CLIMB TO MERIDIAN STATION	STIG TIL MERIDIAN-STATIONEN
+SHIP ENGINE USED # KG   TANK #%	SKIBETS MOTOR BRUGTE # KG   TANK #%
+# KM TO # KM	# KM TIL # KM
+MERIDIAN   PORT #   AUTOPILOT	MERIDIAN   PORT #   AUTOPILOT
+MERIDIAN   PORT #	MERIDIAN   PORT #
+CLOSING # M/S	NÆRMER # M/S
+OFF CENTER # M*	FRA MIDTEN # M*
+RANGE # M   CLOSING # M/S	afstand # m   nærmer sig # m/s
+P: AUTOPILOT	P: AUTOPILOT
+HIT THE STATION	RAMTE STATIONEN
+DOCKED AT MERIDIAN	DOKKET VED MERIDIAN
+SHIP TANK # KG   #%	SKIBETS TANK # KG   #%
+ENTER: GO THROUGH THE HATCH	ENTER: GÅ GENNEM LUGEN
+LATCHES CLOSED	LÅSENE ER LUKKET
+BACK ABOARD   HATCH CLOSED	OM BORD IGEN   LUGEN LUKKET
+ENTER: UNDOCK	ENTER: KOBL FRA
+NOT ENOUGH FUEL FOR THE MOON	IKKE NOK BRÆNDSTOF TIL MÅNEN
+ENTER: UNDOCK   E: GO BACK INSIDE	ENTER: KOBL FRA   E: GÅ IND IGEN
+LEAVING MERIDIAN	FORLADER MERIDIAN
+RANGE # M   OPENING # M/S	AFSTAND # M   FJERNER # M/S
+Ship tank #%	Skibets tank #%
+# crates on their way to the Moon base	# kasser på vej til månebasen
+E: Return to your ship	E: Tilbage til skibet
+E: Tie the crate down for the trip to the Moon	E: Spænd kassen fast til turen til Månen
+There is no room for more	Der er ikke plads til flere
+E: Stow   *	E: Stuv   *
+E: Take   *	E: Tag   *
+E: Open the propellant panel   TRANSFER RUNNING	E: Åbn brændstofpanelet   PUMPER
+E: Open the propellant panel	E: Åbn brændstofpanelet
+E: Read the station log	E: Læs stationens logbog
+SERVICE #%	SERVICE #%
+The ship is serviced	Skibet er serviceret
+E: Service the ship's batteries and air   Parts #	E: Servicér skibets batterier og luft   Dele #
+No spare parts left	Ingen reservedele tilbage
+Put the crate down first	Sæt kassen fra dig først
+Stop the propellant transfer first	Stop pumpningen først
+Loaded into the ship: *	Lastet i skibet: *
+Loaded. The next cargo lander takes it down to the Moon base	Lastet. Den næste fragtlander tager det ned til månebasen
+Delivery complete. The station has new solar wings	Levering færdig. Stationen har nye solvinger
+Delivery complete. The station has two more tanks	Levering færdig. Stationen har to tanke mere
+Delivery complete	Levering færdig
+Take it to the airlock	Tag den med til luftslusen
+Up / Down: choose      E or Enter: confirm      Q or Backspace: close	Op / Ned: vælg      E eller Enter: bekræft      Q eller Backspace: luk
+SHIP TANK # OF # KG      STATION # KG	SKIBETS TANK # AF # KG      STATION # KG
+STORABLE PROPELLANT, SHIP ENGINE	LAGERFAST BRÆNDSTOF, SKIBETS MOTOR
+Fill the tank	Fyld tanken
+Transfer # kg	Pump # kg
+Stop the transfer	Stop pumpningen
+# kg to go	# kg tilbage
+Not running	Kører ikke
+OTHER	ANDET
+Third stage: liquid hydrogen	Tredje trin: flydende brint
+Not stored here	Findes ikke her
+Transfer	Pumpning
+Running: # kg/s	Kører: # kg/s
+Lines sealed, pumps off	Ledninger lukket, pumper slukket
+Taken this visit: # kg	Taget ved dette besøg: # kg
+Why refuel	Hvorfor tanke
+The third stage can restart only once, and that burn is for the Moon. The ship's own engine climbed to the station. Without a full tank it cannot enter lunar orbit and come home.	Tredje trin kan kun starte igen én gang, og den brænding er til Månen. Skibets egen motor løftede os til stationen. Uden fuld tank kan det ikke gå i månebane og komme hjem.
+ORBIT # KM      VISIT #      DELIVERIES #	BANE # KM      BESØG #      LEVERINGER #
+Solar wings	Solvinger
+CARGO MODULE	LASTMODUL
+# crates	# kasser
+Waiting for the Moon base	Venter på månebasen
+Next step	Næste skridt
+Growth	Vækst
+# delivery: two more solar wings	# levering: to solvinger mere
+# deliveries: two more tanks	# leveringer: to tanke mere
+The station has its full size	Stationen har sin fulde størrelse
+Log	Logbog
+Transferred # kg of propellant	Pumpede # kg brændstof
+Transfer finished. Ship tank # of # kg	Pumpning færdig. Skibets tank # af # kg
+Ship serviced: batteries charged, air tanks full	Skib serviceret: batterier ladet, lufttanke fyldt
+Service finished. Batteries and air tanks are full	Service færdig. Batterier og lufttanke er fyldt
+MERIDIAN STATION   SHIP TANK #%*	MERIDIAN-STATIONEN   SKIBETS TANK #%*
+TRANSFER RUNNING	PUMPER
+Air filters	Luftfiltre
+Spare pumps	Reservepumper
+Ship docked at port # with three supply crates	Skib dokket ved port # med tre kasser forsyninger
+Delivery # stowed: three crates	Levering # stuvet: tre kasser
+New solar wings are working. The pumps run faster	Nye solvinger virker. Pumperne kører hurtigere
+Two more tanks are in service	To tanke mere er i brug
+Fill the ship's tank in the propellant module	Fyld skibets tank i brændstofmodulet
+Carry the supply crates to the cargo module: # left	Bær kasserne til lastmodulet: # tilbage
+Load an orange crate for the Moon base, or go back to your ship	Last en orange kasse til månebasen, eller gå tilbage til skibet
+Everything is done. Go back to your ship	Alt er gjort. Gå tilbage til skibet
+SKIPPED OUT OF ATMOSPHERE	SPRANG UD AF ATMOSFÆREN
+G LIMIT EXCEEDED	G-GRÆNSEN OVERSKREDET
+HEAT SHIELD NOT FORWARD	VARMESKJOLDET VENDTE IKKE FREM
+CHUTES OPENED TOO FAST	SKÆRMENE ÅBNET FOR HURTIGT
+WATER IMPACT TOO FAST	RAMTE VANDET FOR HURTIGT
+SM SEPARATION	ADSKILLELSE FRA SERVICEMODUL
+ENTRY INTERFACE	ATMOSFÆRENS GRÆNSE
+ENTRY	INDTRÆDEN
+PEAK HEATING	HØJESTE VARME
+DECELERATION	OPBREMSNING
+DROGUE CHUTES	BREMSESKÆRME
+MAINS REEFED	HOVEDSKÆRME DELVIST ÅBNE
+MAINS FULL	HOVEDSKÆRME ÅBNE
+OCEAN APPROACH	NED MOD HAVET
+FLOTATION COLLAR	FLYDEKRAVE
+HELICOPTER RECOVERY	HELIKOPTER HENTER
+CAPSULE LOST	KAPSLEN TABT
+SEPARATION CONFIRMED	ADSKILLELSE BEKRÆFTET
+ENTER: SEPARATE	ENTER: ADSKIL
+ON CORRIDOR	I KORRIDOREN
+TURNING HEAT SHIELD FORWARD	VENDER VARMESKJOLDET FREM
+HOLD W: HEAT SHIELD FORWARD	HOLD W: VARMESKJOLD FREM
+HEAT SHIELD FORWARD	VARMESKJOLD FREM
+# G   ROLL #*	# G   RUL #*
+AUTO	AUTO
+ENTER: DEPLOY DROGUES	ENTER: UDLØS BREMSESKÆRME
+ENTER: DEPLOY MAINS	ENTER: UDLØS HOVEDSKÆRME
+DROGUES GOOD	BREMSESKÆRME GODE
+DISREEF IN #	HELT ÅBNE OM #
+NO CHUTES	INGEN SKÆRME
+THREE GOOD MAINS	TRE GODE HOVEDSKÆRME
+TWO MAINS ONLY	KUN TO HOVEDSKÆRME
+IMPACT # M/S	NEDSLAG # M/S
+MAINS RELEASED	HOVEDSKÆRME FRIGJORT
+SWIMMERS IN THE WATER	DYKKERE I VANDET
+STAND BY	VENT
+RECOVERY ONE INBOUND	HELIKOPTEREN ER PÅ VEJ
+PEAK # G   IMPACT # M/S	HØJESTE # G   NEDSLAG # M/S
+ENTER: MENU	ENTER: MENU
+ENTER: TRY AGAIN	ENTER: PRØV IGEN
 Smooth dark ground	Jævn, mørk jord
 Old mare soil	Gammel havjord
 Billions of years of small impacts ground the lava here to powder.	Milliarder af år med små nedslag har malet lavaen til pulver.
@@ -2942,7 +3256,6 @@ KEEP THE NOSE UP UNTIL 2 KM	hold næsen oppe til 2 km
 DID NOT REACH ORBIT	nåede ikke kredsløb
 FOLLOW THE ARROW DURING THE CLIMB	følg pilen under opstigningen
 DOCKING   AUTOPILOT	sammenkobling   autopilot
-RANGE # M   CLOSING # M/S	afstand # m   nærmer sig # m/s
 TOO FAST   CTRL: SLOW DOWN	for hurtigt   Ctrl: brems
 OFF CENTER # M	skævt # m
 SHIFT: MOVE CLOSER	Shift: kom tættere på
@@ -3086,7 +3399,6 @@ Project Ares Gate	Projekt Ares Gate
 From the Moon to Mars	Fra Månen til Mars
 Rest until something happens	Hvil, til der sker noget
 Time runs fast	Tiden går hurtigt
-Next step	Næste skridt
 This stage	Dette trin
 *: done	*: klaret
 *: layer # of #	*: lag # af #

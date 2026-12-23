@@ -1,0 +1,128 @@
+; Meridian istasyonu ve Dünya'ya dönüş (23 Aralık 2026). Anadili olan biri henüz okumadı.
+CLIMB TO MERIDIAN STATION|STIG TIL MERIDIAN-STATIONEN|MERIDIAN İSTASYONUNA TIRMANIŞ
+SHIP ENGINE USED # KG   TANK #%|SKIBETS MOTOR BRUGTE # KG   TANK #%|GEMİ MOTORU # KG HARCADI   DEPO %#
+# KM TO # KM|# KM TIL # KM|# KM'DEN # KM'YE
+MERIDIAN   PORT #   AUTOPILOT|MERIDIAN   PORT #   AUTOPILOT|MERIDIAN   KAPI #   OTOPİLOT
+MERIDIAN   PORT #|MERIDIAN   PORT #|MERIDIAN   KAPI #
+CLOSING # M/S|NÆRMER # M/S|YAKLAŞMA # M/S
+OFF CENTER # M*|FRA MIDTEN # M*|MERKEZDEN # M*
+RANGE # M   CLOSING # M/S|AFSTAND # M   NÆRMER # M/S|UZAKLIK # M   YAKLAŞMA # M/S
+P: AUTOPILOT|P: AUTOPILOT|P: OTOPİLOT
+HIT THE STATION|RAMTE STATIONEN|İSTASYONA ÇARPTI
+DOCKED AT MERIDIAN|DOKKET VED MERIDIAN|MERIDIAN'A KENETLENDİ
+SHIP TANK # KG   #%|SKIBETS TANK # KG   #%|GEMİ DEPOSU # KG   %#
+ENTER: GO THROUGH THE HATCH|ENTER: GÅ GENNEM LUGEN|ENTER: KAPAKTAN GEÇ
+LATCHES CLOSED|LÅSENE ER LUKKET|KİLİTLER KAPANDI
+BACK ABOARD   HATCH CLOSED|OM BORD IGEN   LUGEN LUKKET|GEMİDESİN   KAPAK KAPALI
+ENTER: UNDOCK|ENTER: KOBL FRA|ENTER: AYRIL
+NOT ENOUGH FUEL FOR THE MOON|IKKE NOK BRÆNDSTOF TIL MÅNEN|AY İÇİN YAKIT YETMEZ
+ENTER: UNDOCK   E: GO BACK INSIDE|ENTER: KOBL FRA   E: GÅ IND IGEN|ENTER: AYRIL   E: İÇERİ DÖN
+LEAVING MERIDIAN|FORLADER MERIDIAN|MERIDIAN'DAN AYRILIYOR
+RANGE # M   OPENING # M/S|AFSTAND # M   FJERNER # M/S|UZAKLIK # M   AÇILMA # M/S
+SHIP TANK #%|SKIBETS TANK #%|GEMİ DEPOSU %#
+# crates on their way to the Moon base|# kasser på vej til månebasen|# sandık Ay üssüne gidiyor
+E: Return to your ship|E: Tilbage til skibet|E: Gemine dön
+E: Tie the crate down for the trip to the Moon|E: Spænd kassen fast til turen til Månen|E: Sandığı Ay yolculuğu için bağla
+There is no room for more|Der er ikke plads til flere|Daha fazlasına yer yok
+E: Stow   *|E: Stuv   *|E: Yerleştir   *
+E: Take   *|E: Tag   *|E: Al   *
+E: Open the propellant panel   TRANSFER RUNNING|E: Åbn brændstofpanelet   PUMPER|E: Yakıt panelini aç   AKTARIM SÜRÜYOR
+E: Open the propellant panel|E: Åbn brændstofpanelet|E: Yakıt panelini aç
+E: Read the station log|E: Læs stationens logbog|E: İstasyon defterini oku
+SERVICE #%|SERVICE #%|BAKIM %#
+The ship is serviced|Skibet er serviceret|Geminin bakımı tamam
+E: Service the ship's batteries and air   Parts #|E: Servicér skibets batterier og luft   Dele #|E: Geminin akülerine ve havasına bakım yap   Parça #
+No spare parts left|Ingen reservedele tilbage|Yedek parça kalmadı
+Put the crate down first|Sæt kassen fra dig først|Önce sandığı bırak
+Stop the propellant transfer first|Stop pumpningen først|Önce yakıt aktarımını durdur
+Loaded into the ship: *|Lastet i skibet: *|Gemiye yüklendi: *
+Loaded. The next cargo lander takes it down to the Moon base|Lastet. Den næste fragtlander tager det ned til månebasen|Yüklendi. Sıradaki yük aracı Ay üssüne indirecek
+Delivery complete. The station has new solar wings|Levering færdig. Stationen har nye solvinger|Teslimat tamam. İstasyonun yeni güneş kanatları var
+Delivery complete. The station has two more tanks|Levering færdig. Stationen har to tanke mere|Teslimat tamam. İstasyonun iki deposu daha var
+Delivery complete|Levering færdig|Teslimat tamam
+Take it to the airlock|Tag den med til luftslusen|Hava kilidine götür
+Up / Down: choose      E or Enter: confirm      Q or Backspace: close|Op / Ned: vælg      E eller Enter: bekræft      Q eller Backspace: luk|Yukarı / Aşağı: seç      E ya da Enter: onayla      Q ya da Backspace: kapat
+SHIP TANK # OF # KG      STATION # KG|SKIBETS TANK # AF # KG      STATION # KG|GEMİ DEPOSU # / # KG      İSTASYON # KG
+STORABLE PROPELLANT, SHIP ENGINE|LAGERFAST BRÆNDSTOF, SKIBETS MOTOR|DEPOLANABİLİR YAKIT, GEMİ MOTORU
+Fill the tank|Fyld tanken|Depoyu doldur
+Transfer # kg|Pump # kg|# kg aktar
+Stop the transfer|Stop pumpningen|Aktarımı durdur
+# kg to go|# kg tilbage|# kg kaldı
+Not running|Kører ikke|Çalışmıyor
+OTHER|ANDET|DİĞER
+Third stage: liquid hydrogen|Tredje trin: flydende brint|Üçüncü kademe: sıvı hidrojen
+Not stored here|Findes ikke her|Burada depolanmıyor
+Transfer|Pumpning|Aktarım
+Running: # kg/s|Kører: # kg/s|Çalışıyor: # kg/s
+Lines sealed, pumps off|Ledninger lukket, pumper slukket|Hatlar kapalı, pompalar durdu
+Ship tank #%|Skibets tank #%|Gemi deposu %#
+Taken this visit: # kg|Taget ved dette besøg: # kg|Bu ziyarette alınan: # kg
+Why refuel|Hvorfor tanke|Neden yakıt almalı
+The third stage can restart only once, and that burn is for the Moon. The ship's own engine climbed to the station. Without a full tank it cannot enter lunar orbit and come home.|Tredje trin kan kun starte igen én gang, og den brænding er til Månen. Skibets egen motor løftede os til stationen. Uden fuld tank kan det ikke gå i månebane og komme hjem.|Üçüncü kademe yalnız bir kez yeniden çalışır; o ateşleme Ay içindir. İstasyona geminin kendi motoruyla çıkıldı. Depo dolmadan gemi Ay yörüngesine girip eve dönemez.
+ORBIT # KM      VISIT #      DELIVERIES #|BANE # KM      BESØG #      LEVERINGER #|YÖRÜNGE # KM      ZİYARET #      TESLİMAT #
+Solar wings|Solvinger|Güneş kanatları
+CARGO MODULE|LASTMODUL|YÜK MODÜLÜ
+# crates|# kasser|# sandık
+Waiting for the Moon base|Venter på månebasen|Ay üssünü bekliyor
+Next step|Næste skridt|Sıradaki adım
+Growth|Vækst|Büyüme
+# delivery: two more solar wings|# levering: to solvinger mere|# teslimat: iki güneş kanadı daha
+# deliveries: two more tanks|# leveringer: to tanke mere|# teslimat: iki depo daha
+The station has its full size|Stationen har sin fulde størrelse|İstasyon tam boyuna ulaştı
+Log|Logbog|Kayıt defteri
+Transferred # kg of propellant|Pumpede # kg brændstof|# kg yakıt aktarıldı
+Transfer finished. Ship tank # of # kg|Pumpning færdig. Skibets tank # af # kg|Aktarım bitti. Gemi deposu # / # kg
+Ship serviced: batteries charged, air tanks full|Skib serviceret: batterier ladet, lufttanke fyldt|Gemi bakımı: aküler dolu, hava tankları dolu
+Service finished. Batteries and air tanks are full|Service færdig. Batterier og lufttanke er fyldt|Bakım bitti. Aküler ve hava tankları dolu
+MERIDIAN STATION   SHIP TANK #%*|MERIDIAN-STATIONEN   SKIBETS TANK #%*|MERIDIAN İSTASYONU   GEMİ DEPOSU %#*
+TRANSFER RUNNING|PUMPER|AKTARIM SÜRÜYOR
+Air filters|Luftfiltre|Hava filtreleri
+Spare pumps|Reservepumper|Yedek pompalar
+Ship docked at port # with three supply crates|Skib dokket ved port # med tre kasser forsyninger|Gemi üç malzeme sandığıyla kapı #'e kenetlendi
+Delivery # stowed: three crates|Levering # stuvet: tre kasser|Teslimat # yerleştirildi: üç sandık
+New solar wings are working. The pumps run faster|Nye solvinger virker. Pumperne kører hurtigere|Yeni güneş kanatları çalışıyor. Pompalar hızlandı
+Two more tanks are in service|To tanke mere er i brug|İki depo daha hizmette
+Fill the ship's tank in the propellant module|Fyld skibets tank i brændstofmodulet|Yakıt modülünde geminin deposunu doldur
+Carry the supply crates to the cargo module: # left|Bær kasserne til lastmodulet: # tilbage|Sandıkları yük modülüne taşı: # kaldı
+Load an orange crate for the Moon base, or go back to your ship|Last en orange kasse til månebasen, eller gå tilbage til skibet|Ay üssü için turuncu bir sandık yükle ya da gemine dön
+Everything is done. Go back to your ship|Alt er gjort. Gå tilbage til skibet|Her şey tamam. Gemine dön
+SKIPPED OUT OF ATMOSPHERE|SPRANG UD AF ATMOSFÆREN|ATMOSFERDEN SEKTİ
+G LIMIT EXCEEDED|G-GRÆNSEN OVERSKREDET|G SINIRI AŞILDI
+HEAT SHIELD NOT FORWARD|VARMESKJOLDET VENDTE IKKE FREM|ISI KALKANI ÖNDE DEĞİLDİ
+CHUTES OPENED TOO FAST|SKÆRMENE ÅBNET FOR HURTIGT|PARAŞÜTLER FAZLA HIZLIYKEN AÇILDI
+WATER IMPACT TOO FAST|RAMTE VANDET FOR HURTIGT|SUYA FAZLA HIZLI ÇARPTI
+SM SEPARATION|ADSKILLELSE FRA SERVICEMODUL|SERVİS MODÜLÜNDEN AYRILMA
+ENTRY INTERFACE|ATMOSFÆRENS GRÆNSE|ATMOSFER SINIRI
+ENTRY|INDTRÆDEN|GİRİŞ
+PEAK HEATING|HØJESTE VARME|EN YÜKSEK ISI
+DECELERATION|OPBREMSNING|YAVAŞLAMA
+DROGUE CHUTES|BREMSESKÆRME|FREN PARAŞÜTLERİ
+MAINS REEFED|HOVEDSKÆRME DELVIST ÅBNE|ANA PARAŞÜTLER YARI AÇIK
+MAINS FULL|HOVEDSKÆRME ÅBNE|ANA PARAŞÜTLER AÇIK
+OCEAN APPROACH|NED MOD HAVET|OKYANUSA YAKLAŞMA
+FLOTATION COLLAR|FLYDEKRAVE|YÜZDÜRME YAKASI
+HELICOPTER RECOVERY|HELIKOPTER HENTER|HELİKOPTERLE KURTARMA
+CAPSULE LOST|KAPSLEN TABT|KAPSÜL KAYBEDİLDİ
+SEPARATION CONFIRMED|ADSKILLELSE BEKRÆFTET|AYRILMA ONAYLANDI
+ENTER: SEPARATE|ENTER: ADSKIL|ENTER: AYIR
+ON CORRIDOR|I KORRIDOREN|KORİDORDA
+TURNING HEAT SHIELD FORWARD|VENDER VARMESKJOLDET FREM|ISI KALKANI ÖNE DÖNÜYOR
+HOLD W: HEAT SHIELD FORWARD|HOLD W: VARMESKJOLD FREM|W BASILI: ISI KALKANI ÖNE
+HEAT SHIELD FORWARD|VARMESKJOLD FREM|ISI KALKANI ÖNDE
+# G   ROLL #*|# G   RUL #*|# G   YUVARLANMA #*
+AUTO|AUTO|OTOMATİK
+ENTER: DEPLOY DROGUES|ENTER: UDLØS BREMSESKÆRME|ENTER: FREN PARAŞÜTLERİNİ AÇ
+ENTER: DEPLOY MAINS|ENTER: UDLØS HOVEDSKÆRME|ENTER: ANA PARAŞÜTLERİ AÇ
+DROGUES GOOD|BREMSESKÆRME GODE|FREN PARAŞÜTLERİ İYİ
+DISREEF IN #|HELT ÅBNE OM #|TAM AÇILMA #
+NO CHUTES|INGEN SKÆRME|PARAŞÜT YOK
+THREE GOOD MAINS|TRE GODE HOVEDSKÆRME|ÜÇ ANA PARAŞÜT SAĞLAM
+TWO MAINS ONLY|KUN TO HOVEDSKÆRME|YALNIZ İKİ ANA PARAŞÜT
+IMPACT # M/S|NEDSLAG # M/S|ÇARPMA # M/S
+MAINS RELEASED|HOVEDSKÆRME FRIGJORT|ANA PARAŞÜTLER BIRAKILDI
+SWIMMERS IN THE WATER|DYKKERE I VANDET|DALGIÇLAR SUDA
+STAND BY|VENT|BEKLEYİN
+RECOVERY ONE INBOUND|HELIKOPTEREN ER PÅ VEJ|KURTARMA HELİKOPTERİ YOLDA
+PEAK # G   IMPACT # M/S|HØJESTE # G   NEDSLAG # M/S|EN ÇOK # G   ÇARPMA # M/S
+ENTER: MENU|ENTER: MENU|ENTER: MENÜ
+ENTER: TRY AGAIN|ENTER: PRØV IGEN|ENTER: YENİDEN DENE

@@ -740,6 +740,320 @@ Arrays, batteries, small night reactor, radiator	Paneller, aküler, küçük gec
 Carbon dioxide	Karbondioksit
 MAIN BUS B OFF   CABIN FAN STOPPED   CO2 # MMHG	ana bara B kapalı   kabin fanı durdu   CO2 # mmHg
 CARBON DIOXIDE IN THE CABIN	kabinde karbondioksit
+Down # m/s, drift # m/s, tilt # degrees	İniş # m/s, kayma # m/s, eğim # derece
+# g for the crew, # m/s into the water	Ekibe # g, suya # m/s
+The Complete Expedition	Tam sefer
+Launch, Travel, Land, Explore, Come Home. About Forty Minutes, Saved at Every Stage	Kalk, yolculuk et, in, keşfet, eve dön. Yaklaşık kırk dakika, her aşamada kaydedilir
+Launch pad, before dawn's work begins. The rocket is fuelled and every system is off.	Kalkış rampası, şafaktan önce. Roketin yakıtı dolu, bütün sistemler kapalı.
+Fly the whole mission: Earth orbit, the Moon, a walk on the surface, and the journey home	Bütün görevi uç: Dünya yörüngesi, Ay, yüzeyde yürüyüş ve eve dönüş
+Land on the Moon, Then Bring the Crew Home. About Twelve Minutes	Ay'a in, sonra ekibi eve getir. Yaklaşık on iki dakika
+Lunar orbit, # m. The landing site is ahead.	Ay yörüngesi, # m. İniş yeri ileride.
+Land safely, then survive re-entry and reach the recovery ship	Güvenle in, atmosfere girişi atlat ve kurtarma gemisine ulaş
+Wake a Dark Lander by Hand, Then Fly It. About Nine Minutes	Karanlık bir aracı elle uyandır, sonra uçur. Yaklaşık dokuz dakika
+Lunar orbit. Every system is off to save the batteries.	Ay yörüngesi. Aküleri korumak için her şey kapalı.
+Power the cockpit switch by switch, then brake and land	Kokpiti şalter şalter çalıştır, sonra frenle ve in
+Lunar Descent	Ay'a alçalış
+Orbit to Touchdown. About Six Minutes	Yörüngeden temasa. Yaklaşık altı dakika
+Lunar orbit, # m, # m/s.	Ay yörüngesi, # m, # m/s.
+Brake out of orbit and land	Yörüngeden frenleyip in
+Final Approach	Son yaklaşma
+Start at # m, Already Descending. About Three Minutes	# m'de başla, alçalıyorsun. Yaklaşık üç dakika
+# m above the surface, falling at # m/s.	Yüzeyin # m üstünde, # m/s ile düşüyorsun.
+Take the throttle and land	Gaz kolunu al ve in
+Re-entry, Parachutes and Splashdown. About Five Minutes	Atmosfere girişi, paraşütler ve suya iniş. Yaklaşık beş dakika
+# km out and falling toward the entry corridor.	# km uzakta, giriş koridoruna düşüyorsun.
+Separate, turn the heat shield forward, ride it down	Ayrıl, ısı kalkanını öne çevir, aşağı in
+Meridian Station	Meridian İstasyonu
+Dock in Earth Orbit, Go Inside, Refuel and Stow Supplies. About Ten Minutes	Dünya yörüngesinde kenetlen, içeri gir, yakıt al, malzemeyi yerleştir. Yaklaşık on dakika
+Dock, fill the ship's tank, stow three supply crates and return to the ship	Kenetlen, geminin deposunu doldur, üç sandığı yerleştir ve gemiye dön
+Contact below # m/s, within # m of center	Temas # m/s altında, merkeze # m içinde
+A Crewed Expedition to the Far Side of the Moon	Ay'ın uzak yüzüne insanlı sefer
+#, alternate history. The South Pole-Aitken basin, where Earth is never in the sky.	#, alternatif tarih. Güney Kutbu-Aitken havzası; burada Dünya hiç görünmez.
+Lose sight of Earth, set up a relay, find out what the seismometer hears, choose what to bring home	Dünya'yı gözden yitir, aktarıcı kur, sismometrenin ne duyduğunu bul, eve ne götüreceğini seç
+Free Flight	Serbest uçuş
+Fly Over the Landing Site as Long as You Like. Nothing Is Scored	İniş yerinin üstünde dilediğin kadar uç. Puan yok
+# m above the surface. The tanks refill while you fly.	Yüzeyin # m üstünde. Depolar uçarken dolar.
+Explore, practise, or simply look around	Keşfet, alıştırma yap ya da yalnız etrafa bak
+None. Results are not recorded	Yok. Sonuç kaydedilmez
+Return to a Landing Site	Bir iniş yerine dönüş
+Walk or Drive Where You Have Been Before	Daha önce bulunduğun yerde yürü ya da sür
+You are down near one of your earlier landing sites.	Eski iniş yerlerinden birinin yakınındasın.
+Look around, find old signals, visit what you left	Etrafa bak, eski sinyalleri bul, bıraktıklarını ziyaret et
+# minutes of oxygen	# dakikalık oksijen
+Build a Settlement From Lunar Soil and Cargo	Ay toprağı ve yükle bir yerleşim kur
+You are down on an empty plain. The first robots are still on Earth.	Boş bir düzlüktesin. İlk robotlar henüz Dünya'da.
+Five stages, ten buildings: from a landing site to an advanced outpost	Beş aşama, on yapı: iniş yerinden gelişmiş karakola
+Suit oxygen fills up at the lander and indoors	Elbise oksijeni araçta ve içeride dolar
+Pinpoint Landing	Tam isabet iniş
+Set Down Beside the Landing Beacons	İniş fenerlerinin yanına in
+A supply sled is already down: four beacons, # m ahead and # m right.	Bir malzeme kızağı inmiş: dört fener, # m ileride ve # m sağda.
+Touch down within # m of the beacons. Closer scores higher	Fenerlere # m içinde in. Yakın olan çok puan alır
+Short Tanks	Az yakıt
+Less Descent Fuel. No Time to Hover	Daha az iniş yakıtı. Havada durmaya vakit yok
+A leak in orbit cost you part of the descent fuel.	Yörüngedeki bir sızıntı iniş yakıtının bir bölümünü götürdü.
+Land before the tanks run dry	Depolar bitmeden in
+Radar Silence	Radar sessizliği
+The Landing Radar Dies Below # m	İniş radarı # m altında ölür
+The landing radar is unreliable. Expect to lose it.	İniş radarına güvenilmez. Kaybetmeye hazır ol.
+Land on the window view and the computer's estimate	Pencereye ve bilgisayarın tahminine bakarak in
+Steep Corridor	Dik koridor
+Too Steep Into the Atmosphere. Heavy g	Atmosfere fazla dik giriş. Ağır g
+A late correction left you at # degrees, near the steep edge.	Geç bir düzeltme seni # dereceye, dik kenarın yakınına getirdi.
+Keep the lift up and hold the load below # g	Kaldırmayı yukarıda tut, yükü # g altında tut
+Shallow Corridor	Yatık koridor
+Too Flat. The Capsule Wants to Skip Back Into Space	Fazla yatık. Kapsül uzaya sekmek istiyor
+You are at # degrees, near the shallow edge.	# derecedesin, yatık kenarın yakınında.
+Roll the lift down in time to stay in the atmosphere	Atmosferde kalmak için kaldırmayı zamanında aşağı çevir
+Two Good Mains	İki sağlam paraşüt
+One Main Parachute Fails to Open	Bir ana paraşüt açılmıyor
+One main parachute is damaged.	Bir ana paraşüt hasarlı.
+Bring the crew down on the other two	Ekibi öteki ikisiyle indir
+First Climb	İlk tırmanış
+From the Launch Pad to Earth Orbit	Kalkış rampasından Dünya yörüngesine
+A cold rocket on the pad. Nobody in this program has flown one yet.	Rampada soğuk bir roket. Bu programda kimse henüz birini uçurmadı.
+Power the cabin, ride three stages and reach a stable orbit	Kabini çalıştır, üç kademeyle yüksel ve kararlı yörüngeye ulaş
+Stay close to the line in thick air. Low point above # km	Yoğun havada çizgiye yakın kal. En alçak nokta # km üstünde
+The Long Fall	Uzun düşüş
+Bring a Capsule Down Through the Air	Bir kapsülü havadan aşağı indir
+Survive re-entry and splash down	Atmosfere girişi atlat ve suya in
+Heavy Air	Ağır hava
+A Steeper Entry, With More Load on the Crew	Daha dik giriş, ekibe daha çok yük
+A small error has made the entry steeper than planned: # degrees.	Küçük bir hata girişi planlanandan dik yaptı: # derece.
+Hold the lift up and keep the load below # g	Kaldırmayı yukarıda tut, yükü # g altında tut
+Close Company	Yakın arkadaşlık
+Find Another Ship and Join It	Başka bir gemi bul ve ona bağlan
+The other ship is # m ahead and waiting.	Öteki gemi # m ileride bekliyor.
+Dock slowly and on center	Yavaşça ve ortadan kenetlen
+Dark Bus	Karanlık bara
+Lose Power and Radio, and Keep the Course	Gücü ve telsizi yitir, rotayı koru
+On the way to the Moon. The electrical load has been unsteady since launch.	Ay yolunda. Elektrik yükü kalkıştan beri düzensiz.
+Handle what fails, then correct the course	Bozulanı hallet, sonra rotayı düzelt
+Soft Ground	Yumuşak zemin
+Land Close to a Marked Site	İşaretli yere yakın in
+Four beacons mark firm ground, # m ahead and # m right.	Dört fener sağlam zemini gösterir, # m ileride ve # m sağda.
+Touch down gently within # m of the beacons	Fenerlere # m içinde yumuşak in
+Brake Into Lunar Orbit, Out of Contact	Temas yokken Ay yörüngesine fren yap
+Falling past the Moon. The engine must fire on the far side, with no radio.	Ay'ın yanından düşüyorsun. Motor uzak yüzde, telsizsiz ateşlenmeli.
+Turn the engine forward, ignite on time and hold the attitude	Motoru öne çevir, zamanında ateşle ve duruşu koru
+Orbit near # km. A late burn means no capture	Yörünge # km dolayında. Geç ateşlersen Ay seni tutmaz
+Up Again	Yeniden yukarı
+Lift Off From the Moon and Reach Orbit	Ay'dan kalk ve yörüngeye ulaş
+On the surface. The ascent engine has one chance to work.	Yüzeydesin. Kalkış motorunun tek şansı var.
+Arm the engine, lift off and follow the line to orbit	Motoru hazırla, kalk ve çizgiyi yörüngeye kadar izle
+Down to the Plain	Düzlüğe iniş
+From Lunar Orbit to the Surface	Ay yörüngesinden yüzeye
+Lunar orbit, # m. The site lies beside a canyon.	Ay yörüngesi, # m. Yer bir kanyonun yanında.
+Brake out of orbit and land safely	Yörüngeden frenle ve güvenle in
+Boots on the Moon	Ay'da ayak izi
+Land and walk away	İn ve sağ salim çık
+Feather Touch	Tüy gibi
+Touch down at # m/s or less	# m/s ya da daha yavaş in
+Hands On	Kendi elinle
+On the Mark	Tam yerinde
+Land within # m of the beacons	Fenerlere # m içinde in
+Fumes	Son damla
+Complete Short Tanks	Az yakıt görevini tamamla
+By Eye	Göz kararı
+Complete Radar Silence	Radar sessizliğini tamamla
+Cold Start	Soğuk başlangıç
+Splashdown	Suya iniş
+Home Again	Yeniden evde
+Bring a crew back to Earth	Bir ekibi Dünya'ya getir
+Corridor Pilot	Koridor pilotu
+Fly re-entry without assistance	Atmosfere girişini yardımsız uç
+Edge of the Air	Havanın kıyısı
+There and Back	Gidiş dönüş
+Complete Moon and Home	Ay ve eve dönüşü tamamla
+The Whole Way	Bütün yol
+Complete the full expedition	Tam seferi tamamla
+Above the Sky	Göğün üstünde
+Two Ships	İki gemi
+Dock at # m/s or less	# m/s ya da daha yavaş kenetlen
+Careful Hands	Dikkatli eller
+Land safely with # % of the fuel left	Yakıtın % #'i kalmışken güvenle in
+# October #	# Ekim #
+Sputnik #, a Soviet satellite, becomes the first object in orbit. It carries no crew	Sovyet uydusu Sputnik #, yörüngedeki ilk cisim olur. İnsan taşımaz
+# April #	# Nisan #
+Yuri Gagarin circles Earth once in Vostok #, the first human in space	Yuri Gagarin Vostok # ile Dünya'yı bir kez dolanır; uzaydaki ilk insan
+# February #	# Şubat #
+John Glenn flies three orbits. A false heat shield warning makes his return tense	John Glenn üç tur atar. Yanlış bir ısı kalkanı uyarısı dönüşü gerginleştirir
+# December #	# Aralık #
+Gemini VI-A meets Gemini VII: the first rendezvous of two crewed ships	Gemini VI-A, Gemini VII ile buluşur: iki insanlı geminin ilk buluşması
+# March #	# Mart #
+Gemini VIII makes the first docking, then spins out of control. The crew recovers	Gemini VIII ilk kenetlenmeyi yapar, sonra denetimsiz döner. Ekip toparlar
+# June #	# Haziran #
+Surveyor # makes the first American soft landing on the Moon, without a crew	Surveyor #, Ay'a ilk Amerikan yumuşak inişini yapar, insansız
+Apollo # enters lunar orbit with the first people to see the far side	Apollo #, uzak yüzü gören ilk insanlarla Ay yörüngesine girer
+# May #	# Mayıs #
+Apollo # flies its lander to about # km above the Moon and climbs back	Apollo #, iniş aracını Ay'ın yaklaşık # km üstüne indirip geri çıkarır
+# July #	# Temmuz #
+Apollo # lands. Neil Armstrong and Buzz Aldrin walk on the Moon	Apollo # iner. Neil Armstrong ve Buzz Aldrin Ay'da yürür
+# November #	# Kasım #
+Apollo # leaves for a precise landing beside Surveyor #	Apollo #, Surveyor #'ün yanına hassas iniş için yola çıkar
+Locked: # of # requirements ready	Kilitli: # / # koşul hazır
+Authorized. The expedition itself is still being built	Onaylandı. Seferin kendisi hâlâ yapım aşamasında
+MAIN BUS A - ON	MAIN BUS A - AÇ
+COMPUTER, RADAR, DISPLAYS	BİLGİSAYAR, RADAR, EKRANLAR
+MAIN BUS B - ON	MAIN BUS B - AÇ
+ENGINE, THRUSTERS, PUMPS	MOTOR, İTİCİLER, POMPALAR
+INSTRUMENT LIGHT - UP	GÖSTERGE IŞIĞI - ARTIR
+TURN THE KNOB	DÜĞMEYİ ÇEVİR
+RCS QUAD # - OPEN	RCS QUAD # - AÇ
+ATTITUDE THRUSTERS	DURUŞ İTİCİLERİ
+DESCENT ENGINE - ARM	DESCENT ENGINE - HAZIRLA
+LIFT THE RED GUARD FIRST	ÖNCE KIRMIZI KAPAĞI KALDIR
+COMPUTER - PRESS PRO	BİLGİSAYAR - PRO'YA BAS
+GO FOR POWERED FLIGHT	MOTORLU UÇUŞA HAZIR
+*, # points	*, # puan
+Touchdown	Temas
+Down # m/s      Drift # m/s      Tilt # degrees	İniş # m/s      Kayma # m/s      Eğim # derece
+Optional goals	İsteğe bağlı hedefler
+Distance to beacons	Fenerlere uzaklık
+New qualification	Yeni yeterlik
+Walked	Yürünen
+Evaluation	Değerlendirme
+Crew lost	Ekip kaybedildi
+Corrections # m/s      Entry angle # degrees	Düzeltmeler # m/s      Giriş açısı # derece
+Contact at # m/s	Temas # m/s
+Lander #%      Command ship # kg	Araç %#      Komuta gemisi # kg
+#      Retries #	#      Yeniden deneme #
+Peak # g      Splashdown # m/s	En çok # g      Suya iniş # m/s
+Faults	Arızalar
+Retries	Yeniden deneme
+#, # points each	#, her biri # puan
+Not completed	Tamamlanmadı
+Skilled	Usta
+Exceptional	Olağanüstü
+Pilot	Pilot
+Senior Pilot	Kıdemli pilot
+Commander	Komutan
+Chief Astronaut	Baş astronot
+CLIMB TO MERIDIAN STATION	MERIDIAN İSTASYONUNA TIRMANIŞ
+SHIP ENGINE USED # KG   TANK #%	GEMİ MOTORU # KG HARCADI   DEPO %#
+# KM TO # KM	# KM'DEN # KM'YE
+MERIDIAN   PORT #   AUTOPILOT	MERIDIAN   KAPI #   OTOPİLOT
+MERIDIAN   PORT #	MERIDIAN   KAPI #
+CLOSING # M/S	YAKLAŞMA # M/S
+OFF CENTER # M*	MERKEZDEN # M*
+RANGE # M   CLOSING # M/S	uzaklık # m   yaklaşma # m/s
+P: AUTOPILOT	P: OTOPİLOT
+HIT THE STATION	İSTASYONA ÇARPTI
+DOCKED AT MERIDIAN	MERIDIAN'A KENETLENDİ
+SHIP TANK # KG   #%	GEMİ DEPOSU # KG   %#
+ENTER: GO THROUGH THE HATCH	ENTER: KAPAKTAN GEÇ
+LATCHES CLOSED	KİLİTLER KAPANDI
+BACK ABOARD   HATCH CLOSED	GEMİDESİN   KAPAK KAPALI
+ENTER: UNDOCK	ENTER: AYRIL
+NOT ENOUGH FUEL FOR THE MOON	AY İÇİN YAKIT YETMEZ
+ENTER: UNDOCK   E: GO BACK INSIDE	ENTER: AYRIL   E: İÇERİ DÖN
+LEAVING MERIDIAN	MERIDIAN'DAN AYRILIYOR
+RANGE # M   OPENING # M/S	UZAKLIK # M   AÇILMA # M/S
+Ship tank #%	Gemi deposu %#
+# crates on their way to the Moon base	# sandık Ay üssüne gidiyor
+E: Return to your ship	E: Gemine dön
+E: Tie the crate down for the trip to the Moon	E: Sandığı Ay yolculuğu için bağla
+There is no room for more	Daha fazlasına yer yok
+E: Stow   *	E: Yerleştir   *
+E: Take   *	E: Al   *
+E: Open the propellant panel   TRANSFER RUNNING	E: Yakıt panelini aç   AKTARIM SÜRÜYOR
+E: Open the propellant panel	E: Yakıt panelini aç
+E: Read the station log	E: İstasyon defterini oku
+SERVICE #%	BAKIM %#
+The ship is serviced	Geminin bakımı tamam
+E: Service the ship's batteries and air   Parts #	E: Geminin akülerine ve havasına bakım yap   Parça #
+No spare parts left	Yedek parça kalmadı
+Put the crate down first	Önce sandığı bırak
+Stop the propellant transfer first	Önce yakıt aktarımını durdur
+Loaded into the ship: *	Gemiye yüklendi: *
+Loaded. The next cargo lander takes it down to the Moon base	Yüklendi. Sıradaki yük aracı Ay üssüne indirecek
+Delivery complete. The station has new solar wings	Teslimat tamam. İstasyonun yeni güneş kanatları var
+Delivery complete. The station has two more tanks	Teslimat tamam. İstasyonun iki deposu daha var
+Delivery complete	Teslimat tamam
+Take it to the airlock	Hava kilidine götür
+Up / Down: choose      E or Enter: confirm      Q or Backspace: close	Yukarı / Aşağı: seç      E ya da Enter: onayla      Q ya da Backspace: kapat
+SHIP TANK # OF # KG      STATION # KG	GEMİ DEPOSU # / # KG      İSTASYON # KG
+STORABLE PROPELLANT, SHIP ENGINE	DEPOLANABİLİR YAKIT, GEMİ MOTORU
+Fill the tank	Depoyu doldur
+Transfer # kg	# kg aktar
+Stop the transfer	Aktarımı durdur
+# kg to go	# kg kaldı
+Not running	Çalışmıyor
+OTHER	DİĞER
+Third stage: liquid hydrogen	Üçüncü kademe: sıvı hidrojen
+Not stored here	Burada depolanmıyor
+Transfer	Aktarım
+Running: # kg/s	Çalışıyor: # kg/s
+Lines sealed, pumps off	Hatlar kapalı, pompalar durdu
+Taken this visit: # kg	Bu ziyarette alınan: # kg
+Why refuel	Neden yakıt almalı
+The third stage can restart only once, and that burn is for the Moon. The ship's own engine climbed to the station. Without a full tank it cannot enter lunar orbit and come home.	Üçüncü kademe yalnız bir kez yeniden çalışır; o ateşleme Ay içindir. İstasyona geminin kendi motoruyla çıkıldı. Depo dolmadan gemi Ay yörüngesine girip eve dönemez.
+ORBIT # KM      VISIT #      DELIVERIES #	YÖRÜNGE # KM      ZİYARET #      TESLİMAT #
+Solar wings	Güneş kanatları
+CARGO MODULE	YÜK MODÜLÜ
+# crates	# sandık
+Waiting for the Moon base	Ay üssünü bekliyor
+Next step	Sıradaki adım
+Growth	Büyüme
+# delivery: two more solar wings	# teslimat: iki güneş kanadı daha
+# deliveries: two more tanks	# teslimat: iki depo daha
+The station has its full size	İstasyon tam boyuna ulaştı
+Log	Kayıt defteri
+Transferred # kg of propellant	# kg yakıt aktarıldı
+Transfer finished. Ship tank # of # kg	Aktarım bitti. Gemi deposu # / # kg
+Ship serviced: batteries charged, air tanks full	Gemi bakımı: aküler dolu, hava tankları dolu
+Service finished. Batteries and air tanks are full	Bakım bitti. Aküler ve hava tankları dolu
+MERIDIAN STATION   SHIP TANK #%*	MERIDIAN İSTASYONU   GEMİ DEPOSU %#*
+TRANSFER RUNNING	AKTARIM SÜRÜYOR
+Air filters	Hava filtreleri
+Spare pumps	Yedek pompalar
+Ship docked at port # with three supply crates	Gemi üç malzeme sandığıyla kapı #'e kenetlendi
+Delivery # stowed: three crates	Teslimat # yerleştirildi: üç sandık
+New solar wings are working. The pumps run faster	Yeni güneş kanatları çalışıyor. Pompalar hızlandı
+Two more tanks are in service	İki depo daha hizmette
+Fill the ship's tank in the propellant module	Yakıt modülünde geminin deposunu doldur
+Carry the supply crates to the cargo module: # left	Sandıkları yük modülüne taşı: # kaldı
+Load an orange crate for the Moon base, or go back to your ship	Ay üssü için turuncu bir sandık yükle ya da gemine dön
+Everything is done. Go back to your ship	Her şey tamam. Gemine dön
+SKIPPED OUT OF ATMOSPHERE	ATMOSFERDEN SEKTİ
+G LIMIT EXCEEDED	G SINIRI AŞILDI
+HEAT SHIELD NOT FORWARD	ISI KALKANI ÖNDE DEĞİLDİ
+CHUTES OPENED TOO FAST	PARAŞÜTLER FAZLA HIZLIYKEN AÇILDI
+WATER IMPACT TOO FAST	SUYA FAZLA HIZLI ÇARPTI
+SM SEPARATION	SERVİS MODÜLÜNDEN AYRILMA
+ENTRY INTERFACE	ATMOSFER SINIRI
+ENTRY	GİRİŞ
+PEAK HEATING	EN YÜKSEK ISI
+DECELERATION	YAVAŞLAMA
+DROGUE CHUTES	FREN PARAŞÜTLERİ
+MAINS REEFED	ANA PARAŞÜTLER YARI AÇIK
+MAINS FULL	ANA PARAŞÜTLER AÇIK
+OCEAN APPROACH	OKYANUSA YAKLAŞMA
+FLOTATION COLLAR	YÜZDÜRME YAKASI
+HELICOPTER RECOVERY	HELİKOPTERLE KURTARMA
+CAPSULE LOST	KAPSÜL KAYBEDİLDİ
+SEPARATION CONFIRMED	AYRILMA ONAYLANDI
+ENTER: SEPARATE	ENTER: AYIR
+ON CORRIDOR	KORİDORDA
+TURNING HEAT SHIELD FORWARD	ISI KALKANI ÖNE DÖNÜYOR
+HOLD W: HEAT SHIELD FORWARD	W BASILI: ISI KALKANI ÖNE
+HEAT SHIELD FORWARD	ISI KALKANI ÖNDE
+# G   ROLL #*	# G   YUVARLANMA #*
+AUTO	OTOMATİK
+ENTER: DEPLOY DROGUES	ENTER: FREN PARAŞÜTLERİNİ AÇ
+ENTER: DEPLOY MAINS	ENTER: ANA PARAŞÜTLERİ AÇ
+DROGUES GOOD	FREN PARAŞÜTLERİ İYİ
+DISREEF IN #	TAM AÇILMA #
+NO CHUTES	PARAŞÜT YOK
+THREE GOOD MAINS	ÜÇ ANA PARAŞÜT SAĞLAM
+TWO MAINS ONLY	YALNIZ İKİ ANA PARAŞÜT
+IMPACT # M/S	ÇARPMA # M/S
+MAINS RELEASED	ANA PARAŞÜTLER BIRAKILDI
+SWIMMERS IN THE WATER	DALGIÇLAR SUDA
+STAND BY	BEKLEYİN
+RECOVERY ONE INBOUND	KURTARMA HELİKOPTERİ YOLDA
+PEAK # G   IMPACT # M/S	EN ÇOK # G   ÇARPMA # M/S
+ENTER: MENU	ENTER: MENÜ
+ENTER: TRY AGAIN	ENTER: YENİDEN DENE
 Smooth dark ground	Düz, koyu zemin
 Old mare soil	Eski deniz toprağı
 Billions of years of small impacts ground the lava here to powder.	Milyarlarca yıllık küçük çarpmalar buradaki lavı toza çevirdi.
@@ -2942,7 +3256,6 @@ KEEP THE NOSE UP UNTIL 2 KM	2 km'ye kadar burnu yukarıda tut
 DID NOT REACH ORBIT	yörüngeye ulaşamadı
 FOLLOW THE ARROW DURING THE CLIMB	tırmanırken oku izle
 DOCKING   AUTOPILOT	kenetlenme   otopilot
-RANGE # M   CLOSING # M/S	uzaklık # m   yaklaşma # m/s
 TOO FAST   CTRL: SLOW DOWN	çok hızlı   Ctrl: yavaşla
 OFF CENTER # M	merkezden # m
 SHIFT: MOVE CLOSER	Shift: yaklaş
@@ -3086,7 +3399,6 @@ Project Ares Gate	Ares Gate Projesi
 From the Moon to Mars	Ay'dan Mars'a
 Rest until something happens	Bir şey olana kadar dinlen
 Time runs fast	Zaman hızlı akar
-Next step	Sıradaki adım
 This stage	Bu aşama
 *: done	*: tamam
 *: layer # of #	*: katman # / #
