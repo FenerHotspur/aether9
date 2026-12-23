@@ -26,8 +26,8 @@ struct AETHER9_API FA9TalkNote
 /** Oyunun o anki hâli. bCraft false ise uçuş değerleri bilinmiyor demektir. */
 struct AETHER9_API FA9TalkFacts
 {
-	bool bCraft = false, bBusA = false, bBusB = false, bPump = false, bLanded = false, bAltitude = false, bBase = false;
-	float FuelKg = 0.f, FuelPart = 0.f, FuelSeconds = 0.f, RcsPart = 0.f, Battery = 0.f, Watts = 0.f, TankO2 = 0.f, O2Hours = 0.f, CabinO2 = 1.f, CabinCO2 = 0.f, HullC = 20.f;
+	bool bCraft = false, bBusA = false, bBusB = false, bPump = false, bLanded = false, bAltitude = false, bBase = false, bOverload = false;
+	float FuelKg = 0.f, FuelPart = 0.f, FuelSeconds = 0.f, RcsPart = 0.f, Battery = 0.f, Watts = 0.f, TankO2 = 0.f, O2Hours = 0.f, CabinO2 = 1.f, CabinCO2 = 0.f, PumpWatts = 0.f, BusBWatts = 0.f, HullC = 20.f;
 	float AltitudeM = 0.f, SinkMs = 0.f, SpeedMs = 0.f;
 	FString Objective;                   // oyunun kendi görev yazısı (İngilizce)
 	double Date = 0.0;                   // J2000 gün
@@ -51,6 +51,8 @@ namespace A9Talk
 {
 	enum class ENote : uint8 { None, BusALost, BusBLost, PumpStopped, LowFuel, Landing, PieceJoined };
 	AETHER9_API const TCHAR* Name(EA9Speaker S, EA9Tongue T);
+	/** Zorlanan pompa ve aşırı yük için öğüt. Help: 0 yalnız bilgi, 1 ipucu, 2 adım adım. */
+	AETHER9_API FString PumpAdvice(const FA9TalkFacts& F, EA9Tongue T, int32 Help);
 	/** Sözcüklere bakarak dili bulur; emin değilse Fallback. */
 	AETHER9_API EA9Tongue Guess(const FString& Said, EA9Tongue Fallback);
 	AETHER9_API EA9Topic TopicOf(const FString& Said, EA9Tongue T);

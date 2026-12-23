@@ -63,6 +63,11 @@ private:
 	void Show(const FString& Who, const FString& Line, const FString& Heard, float Seconds);
 	void Watch(float Dt);
 	void Note(A9Talk::ENote Kind, float Value);
+	/** Yanıtı hazırlar: gecikme, seslendirme. Said boşsa soru satırı çizilmez. */
+	void Send(const FA9TalkReply& R, const FA9TalkFacts& F, const FString& Said);
+	/** Sorulmadan: yer telemetride aşırı yük ya da zorlanan pompa gördü. */
+	void Call(EA9Speaker Who, int32 Help);
+	bool bToldTrip = false, bToldPump = false;
 	UShipSystemsComponent* Ship() const;
 
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Voice;

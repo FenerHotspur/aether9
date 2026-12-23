@@ -4,6 +4,7 @@
 
 #include "Language/A9Language.h"
 #include "Async/Async.h"
+#include "Core/Aether9CVars.h"
 #include "Components/AudioComponent.h"
 #include "Engine/World.h"
 #include "Fonts/FontMeasure.h"
@@ -25,6 +26,7 @@
 #include "Radio/A9RadioSubsystem.h"
 #include "Rendering/DrawElements.h"
 #include "Sound/SoundWaveProcedural.h"
+#include "Spacecraft/FailureDirectorComponent.h"
 #include "Spacecraft/ShipSystemsComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 #include "Styling/CoreStyle.h"
@@ -238,7 +240,7 @@ FA9TalkFacts UA9TalkSubsystem::Facts() const
 	F.bCraft = true;
 	F.bBusA = T.bBusAPowered; F.bBusB = T.bBusBPowered; F.bPump = T.bO2PumpRunning;
 	F.FuelKg = T.MainFuelKg; F.FuelPart = T.MainFuelFraction; F.FuelSeconds = T.FuelSecondsRemaining; F.RcsPart = T.RCSFuelFraction;
-	F.Battery = T.BatteryFraction; F.Watts = T.PowerDrawWatts; F.TankO2 = T.O2TankFraction; F.CabinO2 = T.CabinO2Level; F.CabinCO2 = T.CabinCO2; F.HullC = T.HullTempC;
+	F.Battery = T.BatteryFraction; F.Watts = T.PowerDrawWatts; F.TankO2 = T.O2TankFraction; F.CabinO2 = T.CabinO2Level; F.CabinCO2 = T.CabinCO2; F.PumpWatts = T.PumpWatts; F.BusBWatts = T.BusBWatts; F.bOverload = S->WasOverload(); F.HullC = T.HullTempC;
 	F.O2Hours = S->GetO2EnduranceHours();
 	if (const USpacecraftTelemetryComponent* Tm = S->GetOwner()->FindComponentByClass<USpacecraftTelemetryComponent>())
 	{
@@ -326,11 +328,16 @@ void UA9TalkSubsystem::Ask(const FString& Said, TOptional<EA9Tongue> Heard)
 	if (Force && static_cast<int32>(R.Tongue) != Force - 1) { FA9TalkMind Other = Mind; R = Other.Repeat(R, F, static_cast<EA9Tongue>(Force - 1)); }
 	LastLine = R.Text;
 	UE_LOG(LogA9Talk, Display, TEXT("[A9] SORU \"%s\" -> %s: \"%s\" (konu %d, dil %d, veri %d)"), *Said, A9Talk::Name(R.Who, R.Tongue), *R.Text, static_cast<int32>(R.Topic), static_cast<int32>(R.Tongue), R.bKnown);
+	Send(R, F, Said);
+}
+
+void UA9TalkSubsystem::Send(const FA9TalkReply& R, const FA9TalkFacts& F, const FString& Said)
+{
 	Pending = R;
 	bPending = true;
 	// Ses Dünya'ya gidip gelir; Ay'da bu iki buçuk saniyedir. Telsiz görev sesiyle meşgulse sıra beklenir.
 	Delay = F.bLink ? FMath::Clamp(F.LinkDelaySec * 2.f, 0.4f, 2.6f) : 0.6f;
-	Show(FString(), FString(), Said, 16.f);
+	if (!Said.IsEmpty()) { Show(FString(), FString(), Said, 16.f); }
 	if (A9Talk::Settings().Voice)
 	{
 		if (const FA9VoiceToken* V = A9Voice::Pick(R.Tongue, R.Who))
@@ -350,6 +357,21 @@ void UA9TalkSubsystem::Ask(const FString& Said, TOptional<EA9Tongue> Heard)
 		}
 		else { LastProblem = TEXT("no voice for this language"); }
 	}
+}
+
+void UA9TalkSubsystem::Call(EA9Speaker Who, int32 Help)
+{
+	const FA9TalkFacts F = Facts();
+	FA9TalkReply R;
+	R.Who = Who;
+	const int32 Force = A9Talk::Settings().Answer;
+	R.Tongue = Force ? static_cast<EA9Tongue>(Force - 1) : Mind.Tongue;
+	R.Topic = EA9Topic::Power;
+	R.Text = A9Talk::PumpAdvice(F, R.Tongue, Help);
+	R.bKnown = true;
+	if (R.Text.IsEmpty() || bPending) { return; }
+	UE_LOG(LogA9Talk, Display, TEXT("[A9] YERDEN: %s"), *R.Text);
+	Send(R, F, FString());
 }
 
 void UA9TalkSubsystem::Reply(const FA9TalkReply& R)
@@ -401,6 +423,13 @@ void UA9TalkSubsystem::Watch(float Dt)
 	const float Down = Story->GetTouchdownReport().Num() ? FMath::Abs(Story->GetTouchdownReport()[0]) : 0.f;
 	if (bWatching)
 	{
+		// Yer, telemetriden görür ve kendiliğinden söyler. Kolayda adım adım, Standart'ta ipucu, Apollo'da yalnız bilgi.
+		const UFailureDirectorComponent* D = S->GetOwner() ? S->GetOwner()->FindComponentByClass<UFailureDirectorComponent>() : nullptr;
+		const int32 Help = Aether9CVars::IsEasyMode() || (D && D->GetDifficulty() == EA9Difficulty::Training) ? 2 : (D && D->GetDifficulty() == EA9Difficulty::Apollo ? 0 : 1);
+		if (S->WasOverload() && !bToldTrip) { bToldTrip = true; Call(EA9Speaker::Engineer, Help); }
+		else if (!S->WasOverload() && T.PumpWatts > 270.f && !bToldPump) { bToldPump = true; Call(EA9Speaker::Engineer, Help); }
+		if (!S->WasOverload()) { bToldTrip = false; }
+		if (T.PumpDrag < 1.05f) { bToldPump = false; }
 		if (bWasA && !T.bBusAPowered) { Note(A9Talk::ENote::BusALost, 0.f); }
 		if (bWasB && !T.bBusBPowered) { Note(A9Talk::ENote::BusBLost, 0.f); }
 		else if (bWasPump && !T.bO2PumpRunning && T.bBusBPowered) { Note(A9Talk::ENote::PumpStopped, 0.f); }

@@ -270,7 +270,7 @@ void UA9SoundscapeSubsystem::Tick(float DeltaTime)
 	Unsteady = FMath::FInterpTo(Unsteady, 1.f + 0.22f * FMath::Sin(Clock * 5.1f) * FMath::Sin(Clock * 1.7f) + 0.10f * FMath::Sin(Clock * 13.3f), Dt, 9.f);
 	float Want[Machines], Rate[Machines];
 	Want[Fan] = S.bBusBPowered ? 1.f : 0.f;               Rate[Fan] = Volts;
-	Want[Oxygen] = S.bO2PumpRunning ? 1.f : 0.f;          Rate[Oxygen] = Volts * (1.f + 0.18f * Air) * FMath::Lerp(1.f, Unsteady, Air);
+	Want[Oxygen] = S.bO2PumpRunning ? 1.f : 0.f;          Rate[Oxygen] = Volts * (1.f + 0.18f * Air) * FMath::Lerp(1.f, Unsteady, Air) * FMath::Lerp(1.f, 0.72f * Unsteady, FMath::Clamp((S.PumpDrag - 1.f) * 0.5f, 0.f, 1.f));   // bozuk yatak: devir düşer ve dalgalanır
 	Want[Coolant] = S.bBusBPowered ? 0.8f + 0.5f * Hot : 0.f; Rate[Coolant] = Volts * (1.f + 0.22f * Hot);
 	Want[Inverter] = S.bBusAPowered || S.bBusBPowered ? 0.6f + FMath::Clamp(S.PowerDrawWatts / 2500.f, 0.f, 0.8f) : 0.f; Rate[Inverter] = 1.f;
 	Want[Gyro] = S.bBusAPowered ? 1.f : 0.f;              Rate[Gyro] = 1.f;

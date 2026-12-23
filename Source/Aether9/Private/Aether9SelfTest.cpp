@@ -268,7 +268,19 @@ namespace
 					X.Check(TEXT("kabin havasi: CO2 once tehlikeli olur, fan temizler"), C1 > 5.f && C1 < 8.f && C3 > 14.f && C3 < 18.f && L1 > 0.95f && L3 < 0.65f && L3 > 0.4f && (!bRuns || C4 < 2.f),
 						FString::Printf(TEXT("1 sa %.1f, 3 sa %.1f mmHg (kalite %.2f), fandan sonra %.1f, fan %d"), C1, C3, L3, C4, bRuns ? 1 : 0));
 				}
-				X.Check(TEXT("govde isisi makul", Sys->GetState().HullTempC > -150.f && Sys->GetState().HullTempC < 200.f, FString::Printf(TEXT("%.1f C"), Sys->GetState().HullTempC));
+				{
+					// Aşırı yük: sağlam pompayla sigorta atmaz; bozuk yatakla atar; yük azaltılmadan açılırsa yine atar; pompa kapalıyken tutar.
+					auto Run = [Sys](float Sec) { for (float t = 0.f; t < Sec && !Sys->IsBusTripped(1); t += 0.25f) { Sys->AdvancePower(0.25f); Sys->SetRadarEnabled(true); } };
+					Sys->SetMainBusB(true); Sys->SetO2Recirc(true); Sys->SetEngineArmed(true);
+					Run(120.f); const bool bHolds = !Sys->IsBusTripped(1); const float Full = Sys->GetState().BusBWatts;
+					Sys->WearPump(3.f); Run(120.f); const bool bTrips = Sys->IsBusTripped(1) && Sys->WasOverload(); const float Over = Sys->GetState().BusBWatts;
+					Sys->SetMainBusB(false); Sys->SetMainBusB(true); Run(60.f); const bool bAgain = Sys->IsBusTripped(1);
+					Sys->SetO2Recirc(false); Sys->SetMainBusB(false); Sys->SetMainBusB(true); Run(120.f); const bool bShed = !Sys->IsBusTripped(1) && Sys->IsBusBPowered();
+					Sys->SetO2Recirc(true); Sys->SetEngineArmed(false); Run(120.f); const bool bEither = !Sys->IsBusTripped(1) && Sys->GetState().PumpWatts > 500.f;
+					Sys->SetEngineArmed(true); Sys->ResetBusTrips(); Sys->AdvancePower(0.1f);
+					X.Check(TEXT("asiri yuk: sigorta yukten atar, yuk azalinca tutar"), bHolds && bTrips && bAgain && bShed && bEither, FString::Printf(TEXT("tam yuk %.0f W, bozuk %.0f W | %d %d %d %d %d"), Full, Over, bHolds, bTrips, bAgain, bShed, bEither));
+				}
+				X.Check(TEXT("govde isisi makul"), Sys->GetState().HullTempC > -150.f && Sys->GetState().HullTempC < 200.f, FString::Printf(TEXT("%.1f C"), Sys->GetState().HullTempC));
 				Keys(GC, TEXT("RV16N60E"));
 				Next();
 			}

@@ -50,6 +50,13 @@ struct FShipSystemsState
 	UPROPERTY(BlueprintReadOnly, Category = "Systems") float BatteryFraction = 0.f;
 	/** Anlık toplam yük (Watt). Ampermetre için. */
 	UPROPERTY(BlueprintReadOnly, Category = "Systems") float PowerDrawWatts = 0.f;
+	/** Bara B'nin yükü ve oksijen pompasının çektiği güç, W. */
+	UPROPERTY(BlueprintReadOnly, Category = "Systems") float BusBWatts = 0.f;
+	UPROPERTY(BlueprintReadOnly, Category = "Systems") float PumpWatts = 0.f;
+	/** Pompa motorunun zorlanması: 1 = sağlam yatak. */
+	UPROPERTY(BlueprintReadOnly, Category = "Systems") float PumpDrag = 1.f;
+	/** Bara B termik sigortasının ısısı: 1'de atar. */
+	UPROPERTY(BlueprintReadOnly, Category = "Systems") float BreakerHeat = 0.f;
 	/** 0..1: panel arkası aydınlatma (Bara A yoksa 0). */
 	UPROPERTY(BlueprintReadOnly, Category = "Systems") float BacklightLevel = 0.f;
 
@@ -134,6 +141,16 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Systems|Faults")
 	bool IsBusTripped(int32 BusIndex) const { return BusIndex == 0 ? bBusATripped : bBusBTripped; }
+
+	/**
+	 * Oksijen pompasının yatağı bozulur: motor zorlanır ve yarım dakikada To katı akım çekmeye başlar.
+	 * Sigortayı bu fonksiyon attırmaz; yük anma değerini aşınca termik sigorta kendi atar. 1 = onarıldı.
+	 */
+	void WearPump(float To) { PumpDragTo = FMath::Max(1.f, To); }
+	/** Yük, batarya ve termik sigorta: bu kadar saniye ilerlet. Sınama da bunu çağırır. */
+	void AdvancePower(float Seconds);
+	/** Bara B aşırı yükten attı ve henüz sıfırlanmadı. */
+	bool WasOverload() const { return bBusBOverload; }
 
 	/** Yeni deneme: atmış (kalıcı dâhil) bara sigortalarını eski hâline getirir. Şalter konumlarına dokunmaz. */
 	UFUNCTION(BlueprintCallable, Category = "Systems|Power")
@@ -280,6 +297,14 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Systems|Power", meta = (ClampMin = "0.0"))
 	float RCSQuadLoadWatts = 40.f;
 
+	/** Bara B sigortasının anma gücü. Bütün cihazlar açıkken yük 750 W'tır; pay az bırakılmıştır (tasarım değeri). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Systems|Power", meta = (ClampMin = "1.0"))
+	float BusBRatingWatts = 900.f;
+
+	/** Termik sigortanın zaman sabiti, sn. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Systems|Power", meta = (ClampMin = "1.0"))
+	float BreakerSeconds = 20.f;
+
 	// ---- Oksijen ----
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Systems|Oxygen", meta = (ClampMin = "0.1"))
 	float O2TankCapacityKg = 22.f;
@@ -379,6 +404,8 @@ private:
 	bool bBusBTripped = false;
 	bool bBusAPermanent = false;
 	bool bBusBPermanent = false;
+	bool bBusBOverload = false;
+	float PumpDragTo = 1.f;
 	bool bO2RecircSwitch = false;
 	bool bEngineArmSwitch = false;
 	bool bRadarSwitch = false;

@@ -79,7 +79,7 @@ void UShipSystemsComponent::HandleSwitchChanged(ABaseCockpitSwitch* Switch, int3
 	const int32 QuadIndex = RCSQuadSwitchIds.IndexOfByKey(Id);
 
 	if (Id == MainBusASwitchId)          { bBusASwitch = bOn; if (!bOn && !bBusAPermanent) { bBusATripped = false; } }
-	else if (Id == MainBusBSwitchId)     { bBusBSwitch = bOn; if (!bOn && !bBusBPermanent) { bBusBTripped = false; } }
+	else if (Id == MainBusBSwitchId)     { bBusBSwitch = bOn; if (!bOn && !bBusBPermanent) { bBusBTripped = bBusBOverload = false; } }
 	else if (Id == EngineArmSwitchId)    { bEngineArmSwitch = bOn; }
 	else if (Id == O2RecircSwitchId)     { bO2RecircSwitch = bOn; }
 	else if (Id == RadarSwitchId)        { bRadarSwitch = bOn; }
@@ -94,7 +94,7 @@ void UShipSystemsComponent::HandleSwitchChanged(ABaseCockpitSwitch* Switch, int3
 }
 
 void UShipSystemsComponent::SetMainBusA(bool bOn)     { bBusASwitch = bOn; if (!bOn && !bBusAPermanent) { bBusATripped = false; } RefreshDerivedState(); }
-void UShipSystemsComponent::SetMainBusB(bool bOn)     { bBusBSwitch = bOn; if (!bOn && !bBusBPermanent) { bBusBTripped = false; } RefreshDerivedState(); }
+void UShipSystemsComponent::SetMainBusB(bool bOn)     { bBusBSwitch = bOn; if (!bOn && !bBusBPermanent) { bBusBTripped = bBusBOverload = false; } RefreshDerivedState(); }
 
 void UShipSystemsComponent::TripBus(int32 BusIndex, bool bPermanent)
 {
@@ -106,7 +106,8 @@ void UShipSystemsComponent::TripBus(int32 BusIndex, bool bPermanent)
 void UShipSystemsComponent::ResetBusTrips()
 {
 	bBusATripped = bBusAPermanent = false;
-	bBusBTripped = bBusBPermanent = false;
+	bBusBTripped = bBusBPermanent = bBusBOverload = false;
+	State.PumpDrag = PumpDragTo = 1.f; State.BreakerHeat = 0.f;      // yeni araç
 	State.CabinCO2 = 1.f; CabinO2Kg = FullCabinO2Kg();      // yeni deneme: temiz kabin
 	RefreshDerivedState();
 }
@@ -257,20 +258,7 @@ void UShipSystemsComponent::TickComponent(float DeltaTime, ELevelTick TickType, 
 	}
 
 	// ---- Güç ----
-	float LoadWatts = 0.f;
-	if (State.bBusAPowered)
-	{
-		LoadWatts += BusABaseLoadWatts;
-		if (bRadarSwitch) { LoadWatts += RadarLoadWatts; }
-	}
-	if (State.bBusBPowered)
-	{
-		LoadWatts += BusBBaseLoadWatts;
-		if (State.bO2PumpRunning) { LoadWatts += O2PumpLoadWatts; }
-		if (bEngineArmSwitch)     { LoadWatts += EngineArmLoadWatts; }
-		LoadWatts += RCSQuadLoadWatts * static_cast<float>(State.RCSQuadsOpen);
-	}
-	BatteryWh = FMath::Max(BatteryWh - LoadWatts * DeltaTime / 3600.f, 0.f);
+	AdvancePower(DeltaTime);
 
 	// ---- Oksijen ----
 	if (State.bO2PumpRunning)
@@ -301,7 +289,6 @@ void UShipSystemsComponent::TickComponent(float DeltaTime, ELevelTick TickType, 
 	State.RCSFuelFraction = RCSFuelKg / FMath::Max(RCSFuelCapacityKg, 0.1f);
 	State.RCSFuelKg = RCSFuelKg;
 	State.BatteryFraction = BatteryWh / FMath::Max(BatteryCapacityWh, 1.f);
-	State.PowerDrawWatts = LoadWatts;
 	State.O2TankFraction = O2TankKg / FMath::Max(O2TankCapacityKg, 0.1f);
 	State.TotalMassKg = DryMassKg + MainFuelKg + RCSFuelKg;
 
@@ -321,6 +308,25 @@ void UShipSystemsComponent::TickComponent(float DeltaTime, ELevelTick TickType, 
 	{
 		BroadcastAccumulator = FMath::Fmod(BroadcastAccumulator, Interval);
 		OnSystemsUpdated.Broadcast(State);
+	}
+}
+
+void UShipSystemsComponent::AdvancePower(float Seconds)
+{
+	State.PumpDrag = FMath::FInterpConstantTo(State.PumpDrag, PumpDragTo, Seconds, 0.08f);
+	State.PumpWatts = State.bO2PumpRunning ? O2PumpLoadWatts * State.PumpDrag : 0.f;
+	const float LoadA = State.bBusAPowered ? BusABaseLoadWatts + (bRadarSwitch ? RadarLoadWatts : 0.f) : 0.f;
+	State.BusBWatts = State.bBusBPowered ? BusBBaseLoadWatts + State.PumpWatts + (bEngineArmSwitch ? EngineArmLoadWatts : 0.f) + RCSQuadLoadWatts * static_cast<float>(State.RCSQuadsOpen) : 0.f;
+	State.PowerDrawWatts = LoadA + State.BusBWatts;
+	BatteryWh = FMath::Max(BatteryWh - State.PowerDrawWatts * Seconds / 3600.f, 0.f);
+
+	// Termik sigorta: ısı akımın karesine gider, zaman sabitiyle yaklaşır. Kısa tepe attırmaz, süren aşırı yük attırır.
+	State.BreakerHeat = FMath::Lerp(FMath::Square(State.BusBWatts / FMath::Max(BusBRatingWatts, 1.f)), State.BreakerHeat, FMath::Exp(-Seconds / FMath::Max(BreakerSeconds, 1.f)));
+	if (State.BreakerHeat >= 1.f && State.bBusBPowered && !bBusBTripped)
+	{
+		UE_LOG(LogTemp, Display, TEXT("[A9] Bara B aşırı yükten attı: %.0f W (anma %.0f), pompa %.0f W"), State.BusBWatts, BusBRatingWatts, State.PumpWatts);
+		bBusBOverload = true;
+		TripBus(1, false);
 	}
 }
 

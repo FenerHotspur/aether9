@@ -157,7 +157,8 @@ void UFailureDirectorComponent::TriggerFailure(EA9Failure Failure, float Magnitu
 		if (Systems) { Systems->TripBus(0, false); }
 		break;
 	case EA9Failure::BusBTrip:
-		if (Systems) { Systems->TripBus(1, false); }
+		// Sigorta kendi kendine atmaz: oksijen pompasının yatağı bozulur, motor üç kat akım çeker, termik sigorta aşırı yükten atar.
+		if (Systems) { Systems->WearPump(Magnitude >= 1.f ? Magnitude : 3.f); }
 		break;
 	case EA9Failure::PartialThrustLoss:
 		if (Flight) { Flight->SetThrustScale(Magnitude >= 0.f ? Magnitude : Rng.FRandRange(0.70f, 0.82f)); }

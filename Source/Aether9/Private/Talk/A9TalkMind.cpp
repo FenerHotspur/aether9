@@ -175,6 +175,7 @@ FString FA9TalkMind::Tell(EA9Topic T, EA9Tongue G, const FA9TalkFacts& F, bool b
 			+ (!F.bPump && !F.bBusB ? Say(G, TEXT(" The pump runs from bus B, and bus B is off."), TEXT(" Pumpen får strøm fra bus B, og bus B er slukket."), TEXT(" Pompa B barasından beslenir ve B barası kapalı.")) : TEXT(""));
 	case EA9Topic::Power:
 		if (!F.bCraft) { bKnown = false; return NoCraft; }
+		if (F.bOverload || F.PumpWatts > 270.f) { return A9Talk::PumpAdvice(F, G, 1); }
 		if (bSimple) { return Put(Say(G, TEXT("Two lines carry the power. Line A feeds the screens and the computer and is {1}. Line B feeds the engine and the air pump and is {2}."), TEXT("To ledninger fører strømmen. A driver skærme og computer og er {1}. B driver motor og luftpumpe og er {2}."), TEXT("Elektriği iki hat taşır. A hattı ekranları ve bilgisayarı besler, şu an {1}. B hattı motoru ve hava pompasını besler, şu an {2}.")), { OnOffA, OnOffB }); }
 		return Put(Say(G, TEXT("Bus A is {1}, bus B is {2}. Battery {3}, load {4} watts."), TEXT("Bus A er {1}, bus B er {2}. Batteri {3}, belastning {4} watt."), TEXT("A barası {1}, B barası {2}. Akü {3}, yük {4} vat.")), { OnOffA, OnOffB, Pct(F.Battery, G), Num(F.Watts, 0, G) });
 	case EA9Topic::LoseA: return Say(G, TEXT("Without bus A you lose the screens, the gauges, the computer and the radar. The engine, the thrusters and the oxygen pump keep running from bus B. Fly by the window and close the breaker again."), TEXT("Uden bus A mister I skærmene, instrumenterne, computeren og radaren. Motor, styredyser og iltpumpe kører videre på bus B. Flyv efter vinduet, og slå afbryderen til igen."), TEXT("A barası giderse ekranları, göstergeleri, bilgisayarı ve radarı kaybedersiniz. Motor, iticiler ve oksijen pompası B barasından çalışmaya devam eder. Pencereye bakarak uçun ve şalteri yeniden kapatın."));
@@ -297,6 +298,18 @@ FA9TalkReply FA9TalkMind::Repeat(const FA9TalkReply& R, const FA9TalkFacts& F, E
 	N.Tongue = T;
 	N.Text = Tell(R.Topic, T, F, false, N.bKnown);
 	return N;
+}
+
+FString A9Talk::PumpAdvice(const FA9TalkFacts& F, EA9Tongue G, int32 Help)
+{
+	const FString W = Num(F.PumpWatts, 0, G);
+	if (!F.bOverload)
+	{
+		return Help > 0 ? Put(Say(G, TEXT("Your oxygen pump draws {1} watts. Normal is 180. The motor is working too hard."), TEXT("Iltpumpen trækker {1} watt. Normalt er 180. Motoren arbejder for hårdt."), TEXT("Oksijen pompası {1} watt çekiyor. Normali 180. Motor zorlanıyor.")), { W }) : FString();
+	}
+	if (Help > 1) { return Say(G, TEXT("Bus B tripped from overload. The pump motor is failing. Turn CABIN O2 RECIRC off, then switch bus B off and on. The cabin air lasts more than an hour."), TEXT("Bus B faldt ud på grund af overbelastning. Pumpens motor er ved at gå i stykker. Slå CABIN O2 RECIRC fra, og slå så bus B fra og til. Luften i kabinen rækker i over en time."), TEXT("B barası aşırı yükten attı. Pompanın motoru bozuluyor. CABIN O2 RECIRC şalterini kapat, sonra B barasını kapatıp aç. Kabin havası bir saatten uzun yeter.")); }
+	if (Help > 0) { return Say(G, TEXT("Bus B tripped from overload. Take some load off before you reset it. The pump motor drew three times its normal current."), TEXT("Bus B faldt ud på grund af overbelastning. Sluk for noget, før du slår den til igen. Pumpens motor trak tre gange så meget strøm som normalt."), TEXT("B barası aşırı yükten attı. Yeniden açmadan önce yükü azalt. Pompa motoru normalin üç katı akım çekiyordu.")); }
+	return Say(G, TEXT("We see bus B off line."), TEXT("Vi kan se, at bus B er ude."), TEXT("B barasının düştüğünü görüyoruz."));
 }
 
 bool A9Talk::SelfTest(FString& Out)
