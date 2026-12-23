@@ -23,15 +23,27 @@ The candidate order is the portrait order and is stored in saves: never reorder,
 - Fact (NASA History; NASA fact sheet FS-2011-11-057-JSC): 1959 criteria, 508 files, 110 qualified, 7 chosen; June 1965 first scientist-astronauts; 1978 first women, 6 of 35.
 - Fiction: every candidate, the age limit of 50, international and mixed selection in the 1960s, the post requirements.
 
-## Next stages
-1. **Calendar and training.** Courses take days of campaign time. A person in a course cannot fly.
-2. **Experience ledger.** One list of events: day, person, skill, what happened, result. Every number on screen is computed from this list, so it can be checked and never disagrees with the history. Sources are real game events only (landing, docking, fault repaired, sample analysed, EVA), never time spent. The same action again counts less each time.
-3. **Proficiency.** Experience never falls. Readiness falls slowly for skills that are not used, and a refresher restores it.
-4. **Mentors.** Speed depends on the mentor's real level. Takes weeks.
-5. **Certificates and careers.** From training + assessment + practical proof. Several paths; not everyone becomes a commander.
-6. **Debriefs and history.** Written from the ledger after each mission.
-7. **Five playable tests.** First one: the bus B overload.
-8. **Consequences.** Repair time, health care, sample value and how early the crew reports a fault. Skills never fly the ship for the player.
+## Careers (`Crew/A9CrewGrowth.*`)
+All numbers in this section are game rules (estimates chosen for play), not a real training plan.
 
-## Not done yet
-Stages 1 to 8. Today the signed crew is stored, but it does not change flights.
+| Topic | Rule |
+|---|---|
+| Calendar | One program day. The Moonbase clock drives it when a base exists. Without a base the player lets weeks pass. Flights add their own hours |
+| Common training | Basic 28 days, mission 21 days, for both crews |
+| Course | One skill, one level: 14, 21 or 42 days. Four places at a time. No course leads to Expert |
+| Mentor | Crew member who works at Qualified or higher and above the student. 15 % or 30 % shorter. Both are busy. The mentor learns a little and stays current |
+| Experience | Only from tasks that really happened: launch, docking, landing, return, samples, faults, health and air watch. Failed work counts half, clean work one and a half. The same task again within 90 days counts less. Flight time alone gives nothing |
+| Expert | At least three completed tasks in real flights |
+| Readiness | Piloting, repair and medical care: refresher due after 120 days, lapsed after 180. Other skills: 240 and 360. A lapsed skill works one level lower. A refresher takes 3 days. Experience never falls |
+| Certificate | Both crews signed, common training complete, main skills trained and not lapsed, nobody in a course |
+| Backup | Takes the seat when the prime person is in a course on the day of the flight |
+| Titles | Flight experienced, Senior specialist, Proven commander, Exploration veteran: from flights, commands and expert skills |
+| Debriefing | Written from the ledger: tasks, skills practised, lesson, recommended training |
+
+Effect on flight today: with a certified crew in Easy, the engineer closes the bus B breaker after 30 to 90 seconds, depending on electrical skill (60 without a crew).
+
+## Next
+1. Five playable tests, first the bus B overload.
+2. More consequences: how early a fault is reported, sample value, health care, people at the Moonbase.
+3. Named certificates (EVA, lunar operations, Mars), isolation training, work at the Moonbase in the ledger.
+4. Relations between people that change with shared flights.
