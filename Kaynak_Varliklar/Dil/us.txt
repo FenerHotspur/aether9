@@ -1,0 +1,516 @@
+; Ay üssü: pano, yapılar, kargo, mürettebat, seyir odası, tersane
+Base Board|Basetavle|Üs panosu
+DAY # #:# *|Dag # kl. #:# *|#. gün #:# *
+DAY #|Dag #|#. gün
+FUNDING # M|midler # M|bütçe # M
+LUNAR OUTPOST|måneforpost|Ay karakolu
+RESEARCH BASE|forskningsbase|araştırma üssü
+PERMANENT SETTLEMENT|fast bosættelse|kalıcı yerleşim
+STAGE 1   INITIAL LANDING SITE|trin 1   det første landingssted|aşama 1   ilk iniş yeri
+STAGE 2   SURVIVAL INFRASTRUCTURE|trin 2   det nødvendige for at overleve|aşama 2   hayatta kalma altyapısı
+STAGE 3   INDUSTRIAL DEVELOPMENT|trin 3   industri|aşama 3   sanayi
+STAGE 4   PERMANENT SETTLEMENT|trin 4   fast bosættelse|aşama 4   kalıcı yerleşim
+STAGE 5   ADVANCED OUTPOST|trin 5   udbygget forpost|aşama 5   gelişmiş karakol
+ALL FIVE STAGES COMPLETE|alle fem trin er færdige|beş aşama da tamam
+Up / Down: choose|Op / Ned: vælg|Yukarı / Aşağı: seç
+D-pad: choose|D-pad: vælg|Yön tuşları: seç
+E or Enter: open|E eller Enter: åbn|E ya da Enter: aç
+Q or Backspace: back|Q eller Backspace: tilbage|Q ya da Backspace: geri
+B: close|B: luk|B: kapat
+D-pad left: close|D-pad venstre: luk|Yön tuşu sol: kapat
+A: open|A: åbn|A: aç
+B: back|B: tilbage|B: geri
+Build|Byg|İnşa et
+# of 10 working|# af 10 i drift|# / 10 çalışıyor
+Cargo from Earth|Fragt fra Jorden|Dünya'dan kargo
+Systems|Systemer|Sistemler
+# of # kW used|# af # kW i brug|# / # kW kullanılıyor
+Stock|Lager|Depo
+# t of soil ready|# t jord klar|# t toprak hazır
+Geology|Geologi|Jeoloji
+# of # sites known|# af # steder kendt|# / # yer biliniyor
+Survey can start|Opmålingen kan begynde|Tarama başlayabilir
+Processing plant|Forarbejdning|İşleme tesisi
+Needs ISRU-04 and STORAGE-09|Kræver ISRU-04 og STORAGE-09|ISRU-04 ve STORAGE-09 gerekir
+Stopped|Standset|Durdu
+Base Log|Baselog|Üs günlüğü
+Operation Dark Horizon|Operation Dark Horizon|Dark Horizon Harekâtı
+Authorized|Godkendt|Onaylandı
+Locked, # of #|Låst, # af #|Kilitli, # / #
+Project Ares Gate|Projekt Ares Gate|Ares Gate Projesi
+From the Moon to Mars|Fra Månen til Mars|Ay'dan Mars'a
+Rest until something happens|Hvil, til der sker noget|Bir şey olana kadar dinlen
+Time runs fast|Tiden går hurtigt|Zaman hızlı akar
+Next step|Næste skridt|Sıradaki adım
+This stage|Dette trin|Bu aşama
+*: done|*: klaret|*: tamam
+*: layer # of #|*: lag # af #|*: katman # / #
+Made here: # t of printed soil|Lavet her: # t printet jord|Burada yapılan: # t basılmış toprak
+Brought from Earth: # t|Hentet fra Jorden: # t|Dünya'dan gelen: # t
+Printing #%|Printer #%|Basılıyor %#
+LOCAL: # t of printed soil, # layers|HER: # t printet jord, # lag|YEREL: # t basılmış toprak, # katman
+FROM EARTH: *, # t|FRA JORDEN: *, # t|DÜNYA'DAN: *, # t
+Uses # kW|Bruger # kW|# kW harcar
+Makes up to 62 kW|Laver op til 62 kW|62 kW'a kadar üretir
+Funding when it works: # M|Midler, når den kører: # M|Çalışınca bütçe: # M
+E: choose a place on the ground|E: vælg en plads på jorden|E: yerde bir yer seç
+under way|undervejs|yolda
+Tracking|Følges|İzleme
+Landing in # hours|Lander om # timer|# saat sonra inecek
+Manifest|Fragtliste|Yük listesi
+Total # kg|I alt # kg|Toplam # kg
+CHOOSE A CARGO LANDER|Vælg et fragtfartøj|Kargo aracı seç
+LANDING PLACE|Landingsplads|İniş yeri
+Choose the landing place|Vælg landingspladsen|İniş yerini seç
+LANDING-10 is used|LANDING-10 bruges|LANDING-10 kullanılıyor
+Your place is set|Din plads er valgt|Yerin belirlendi
+The computer picks flat ground|Computeren vælger flad jord|Bilgisayar düz bir yer seçer
+Walk to a flat place and check it. The circle must be level and clear of buildings|Gå til et fladt sted, og tjek det. Cirklen skal være plan og fri for bygninger|Düz bir yere yürü ve bak. Daire düz olmalı, içinde yapı olmamalı
+A landing within 5 m of the mark earns the full delivery bonus|En landing inden for 5 m af mærket giver fuld bonus|İşarete 5 m'den yakın iniş tam ikramiye getirir
+Carries # kg and # m3|Bærer # kg og # m3|# kg ve # m3 taşır
+Loading 18 h, launch, 74 h to the Moon, 6 h in orbit|Lastning 18 t, start, 74 t til Månen, 6 t i kredsløb|Yükleme 18 sa, fırlatma, Ay'a 74 sa, yörüngede 6 sa
+A touchdown above 2.5 m/s damages the cargo|En landing over 2,5 m/s skader lasten|2,5 m/s üstünde temas yüke zarar verir
+Courier, Hauler and Percheron are vehicles of the Aether9 story. No such landers exist today|Courier, Hauler og Percheron hører til historien i Aether9. De findes ikke i dag|Courier, Hauler ve Percheron, Aether9 hikâyesinin araçlarıdır. Bugün böyle araçlar yok
+Manifest   *|Fragtliste   *|Yük listesi   *
+E or Enter: load one|E eller Enter: last én|E ya da Enter: bir tane yükle
+X or Delete: take one off|X eller Delete: tag én af|X ya da Delete: birini çıkar
+LAUNCH|start|kalkış
+CARGO|last|yük
+Already on the Moon|Er allerede på Månen|Zaten Ay'da
+Load|Last|Yük
+Weight # of # kg|Vægt # af # kg|Ağırlık # / # kg
+Volume # of # m3|Rumfang # af # m3|Hacim # / # m3
+Cost # M, funding # M|Pris # M, midler # M|Ücret # M, bütçe # M
+Route # h, *|Rute # t, *|Yol # sa, *
+your plan (# M)|din plan (# M)|senin planın (# M)
+For *|Til *|İçin: *
+Ready to launch|Klar til start|Kalkışa hazır
+equipment #%|udstyr #%|donanım %#
+Nothing works yet|Intet kører endnu|Henüz hiçbir şey çalışmıyor
+Power|Strøm|Elektrik
+Made # kW, used # kW|Lavet # kW, brugt # kW|Üretilen # kW, harcanan # kW
+Batteries # of # kWh|Batterier # af # kWh|Aküler # / # kWh
+Dust on the arrays: #% lost|Støv på panelerne: #% tabt|Panellerde toz: %# kayıp
+Shell #%, equipment #%|Skal #%, udstyr #%|Kabuk %#, donanım %#
+Repair it at its panel|Reparer den ved dens panel|Kendi panelinden onar
+No action needed|Intet at gøre|Yapılacak bir şey yok
+FROM THE MOON|Fra Månen|Ay'dan
+Sieved soil for printing|Sigtet jord til printning|Baskı için elenmiş toprak
+Soil already printed|Jord, der er printet|Basılmış toprak
+OXYGEN, WATER AND FOOD|Ilt, vand og mad|Oksijen, su ve yiyecek
+Oxygen|Ilt|Oksijen
+Water|Vand|Su
+Food|Mad|Yiyecek
+# days|# dage|# gün
+FROM EARTH|Fra Jorden|Dünya'dan
+Spare parts|Reservedele|Yedek parça
+on the lander|på fartøjet|araçta
+on the ground|på jorden|yerde
+being moved|flyttes|taşınıyor
+waits for check-in|venter på registrering|kayıt bekliyor
+checked in|registreret|kayıtlı
+* #% good|* #% i orden|* %# sağlam
+Two sources|To kilder|İki kaynak
+Walls, pads and dust shields are printed from lunar soil. Everything that must hold air, make power or think comes from Earth.|Vægge, pladser og støvskærme printes af månejord. Alt, der skal holde på luft, lave strøm eller tænke, kommer fra Jorden.|Duvarlar, pistler ve toz kalkanları Ay toprağından basılır. Hava tutan, elektrik üreten ya da düşünen her şey Dünya'dan gelir.
+So far: # t local, # t imported|Indtil nu: # t herfra, # t fra Jorden|Şimdiye dek: # t yerel, # t Dünya'dan
+REQUIREMENTS|Krav|Gerekenler
+EQUIPMENT TESTS|Prøver af udstyr|Donanım denemeleri
+Test the relay satellite|Prøv relæsatellitten|Aktarma uydusunu dene
+Test the science set|Prøv måleudstyret|Bilim setini dene
+# hours|# timer|# saat
+The expedition|Ekspeditionen|Sefer
+A crewed landing on the far side of the Moon, out of sight of Earth.|En bemandet landing på Månens bagside, uden for Jordens syn.|Ay'ın arka yüzüne, Dünya'nın göremediği yere insanlı iniş.
+Locked until all ten requirements are ready.|Låst, til alle ti krav er klar.|On şartın hepsi hazır olana kadar kilitli.
+Done|Klaret|Tamam
+Each step needs the one before it. The oxygen plant and the storage turn spare power into liquid oxygen.|Hvert trin kræver det forrige. Iltanlægget og lageret gør overskydende strøm til flydende ilt.|Her adım bir öncekini gerektirir. Oksijen tesisi ve depo, artan elektriği sıvı oksijene çevirir.
+Power to spare: # kW|Strøm i overskud: # kW|Artan elektrik: # kW
+Steps marked COMING SOON cannot be played yet.|Trin mærket KOMMER SENERE kan ikke spilles endnu.|YAKINDA yazan adımlar henüz oynanamaz.
+COMING SOON|kommer senere|yakında
+Lunar exploration|Udforskning af Månen|Ay keşfi
+# landing places on record|# landingssteder gemt|# iniş yeri kayıtlı
+Permanent lunar base|Fast månebase|Kalıcı Ay üssü
+Stage # of 5|Trin # af 5|Aşama # / 5
+Industry|Industri|Sanayi
+# of 4 works running|# af 4 anlæg kører|# / 4 tesis çalışıyor
+Mining|Minedrift|Madencilik
+# of # t of soil dug|# af # t jord gravet|# / # t toprak kazıldı
+Liquid oxygen for engines|Flydende ilt til motorer|Motorlar için sıvı oksijen
+# of # kg stored|# af # kg på lager|# / # kg depoda
+Orbital shipyard|Værft i kredsløb|Yörünge tersanesi
+Mars transfer vehicle|Skib til Mars|Mars yolculuk gemisi
+Uncrewed cargo to Mars|Ubemandet fragt til Mars|Mars'a insansız kargo
+First crew to Mars|Første besætning til Mars|Mars'a ilk mürettebat
+Orbital shipyard, ITV-01|Værft i kredsløb, ITV-01|Yörünge tersanesi, ITV-01
+NOW|nu|şimdi
+Fly to the ship|Flyv til skibet|Gemiye uç
+# tonnes in lunar orbit|# ton i kredsløb om Månen|Ay yörüngesinde # ton
+Nothing in orbit yet|Intet i kredsløb endnu|Yörüngede henüz bir şey yok
+Nothing is in orbit yet|Der er intet i kredsløb endnu|Yörüngede henüz bir şey yok
+Join it by hand: *|Saml den selv: *|Elle birleştir: *
+Start the ship: *|Begynd skibet: *|Gemiyi başlat: *
+You fly it|Du flyver|Sen uçurursun
+Leave it to the robot arm|Lad robotarmen gøre det|Robot kola bırak
+Order: *|Bestil: *|Sipariş ver: *
+PIECES|dele|parçalar
+Joined|Samlet|Birleşti
+PROPELLANT|drivmiddel|yakıt
+On board|Ombord|Gemide
+TESTS|prøver|denemeler
+Start, # h|Start, # t|Başlat, # sa
+Start, # hours|Start, # timer|Başlat, # saat
+Running, # h left|Kører, # t tilbage|Sürüyor, # sa kaldı
+Running|Kører|Sürüyor
+Passed|Bestået|Geçti
+# M, # h|# M, # t|# M, # sa
+# h|# t|# sa
+The ship|Skibet|Gemi
+128 metres, 459 tonnes with full tanks. It never lands: it stays in space and carries a landing craft.|128 meter, 459 ton med fulde tanke. Det lander aldrig: det bliver i rummet og bærer et landingsfartøj.|128 metre, tanklar doluyken 459 ton. Hiç inmez: uzayda kalır ve bir iniş aracı taşır.
+Now: # tonnes, # of # pieces|Nu: # ton, # af # dele|Şimdi: # ton, # / # parça
+Joined by you: #. Softest contact # m/s|Samlet af dig: #. Blødeste kontakt # m/s|Senin birleştirdiğin: #. En yumuşak temas # m/s
+Metal from the Moon in the truss: # kg|Metal fra Månen i gitteret: # kg|Kafesteki Ay metali: # kg
+Oxygen from the Moon in the tanks: # kg|Ilt fra Månen i tankene: # kg|Tanklardaki Ay oksijeni: # kg
+A concept based on NASA studies. No ship like this has been built. The flight to Mars comes later.|Et koncept efter NASA-studier. Intet skib som dette er bygget. Rejsen til Mars kommer senere.|NASA çalışmalarına dayanan bir tasarım. Böyle bir gemi yapılmadı. Mars uçuşu daha sonra gelecek.
+Command module|Kommandomodul|Komuta modülü
+Three docking ports, the flight deck and the radio room.|Tre koblingsporte, styrehuset og radiorummet.|Üç kenetlenme kapısı, uçuş güvertesi ve telsiz odası.
+Habitat|Beboelsesmodul|Yaşam modülü
+Cabins, galley and exercise room. The storm shelter is in the middle, inside the water tanks.|Kahytter, køkken og motionsrum. Stormlyet ligger i midten, omgivet af vandtankene.|Kamaralar, mutfak ve spor odası. Fırtına sığınağı ortada, su tanklarının içinde.
+Laboratory|Laboratorium|Laboratuvar
+Science and medical module, with the telescope outside.|Modul til forskning og læge, med teleskopet udenpå.|Bilim ve sağlık modülü, teleskobu dışında.
+Airlock and robot arm|Luftsluse og robotarm|Hava kilidi ve robot kol
+The way outside, stores and the long arm.|Vejen ud, lagre og den lange arm.|Dışarı çıkış, depolar ve uzun kol.
+Methane stage|Metantrin|Metan kademesi
+Two engines for the large burns. The tanks arrive empty.|To motorer til de store forbrændinger. Tankene kommer tomme.|Büyük ateşlemeler için iki motor. Tanklar boş gelir.
+Truss|Gitterdrager|Kafes gövde
+55 metres that keep the crew away from the reactor. It carries the xenon tanks and twenty electric thrusters. Metal made on the Moon goes into it.|55 meter, der holder besætningen væk fra reaktoren. Den bærer xenontankene og tyve elektriske dyser. Metal lavet på Månen går ind i den.|Mürettebatı reaktörden uzak tutan 55 metre. Ksenon tanklarını ve yirmi elektrikli iticiyi taşır. Ay'da yapılan metal burada kullanılır.
+Generators and radiators|Generatorer og radiatorer|Üreteçler ve radyatörler
+Four turbines and 1,600 square metres of radiator panel, folded for the trip.|Fire turbiner og 1.600 kvadratmeter radiatorpanel, foldet til rejsen.|Dört türbin ve yolculuk için katlanmış 1.600 metrekare radyatör paneli.
+Reactor|Reaktor|Reaktör
+The reactor and its shield. It stays cold until departure.|Reaktoren og dens skjold. Den er kold indtil afgang.|Reaktör ve kalkanı. Ayrılışa kadar soğuk kalır.
+Xenon|Xenon|Ksenon
+124 tonnes for the electric thrusters. All of it comes from Earth.|124 ton til de elektriske dyser. Det hele kommer fra Jorden.|Elektrikli iticiler için 124 ton. Hepsi Dünya'dan gelir.
+Methane|Metan|Metan
+35 tonnes of fuel for the two engines, from Earth.|35 ton brændstof til de to motorer, fra Jorden.|İki motor için 35 ton yakıt, Dünya'dan.
+125 tonnes. Every kilogram stored at the base is one that Earth does not have to launch.|125 ton. Hvert kilo på lager ved basen er et, som Jorden ikke skal sende op.|125 ton. Üste biriken her kilogram, Dünya'nın fırlatmasına gerek kalmayan bir kilogramdır.
+Leak test|Tæthedsprøve|Sızdırmazlık denemesi
+Every room is filled with air and watched for a day.|Hvert rum fyldes med luft og holdes øje med i et døgn.|Her oda havayla doldurulur ve bir gün izlenir.
+Radio with delay|Radio med forsinkelse|Gecikmeli telsiz
+Messages are held back for 20 minutes, as they will be at Mars.|Beskeder holdes tilbage i 20 minutter, som de bliver det ved Mars.|İletiler 20 dakika bekletilir; Mars'ta da böyle olacak.
+Open the radiators|Fold radiatorerne ud|Radyatörleri aç
+Sixty-four panels unfold along the truss.|Fireogtres paneler folder sig ud langs gitteret.|Kafes boyunca altmış dört panel açılır.
+Emergency power|Nødstrøm|Acil durum elektriği
+The ship runs without the reactor.|Skibet kører uden reaktoren.|Gemi reaktörsüz çalışır.
+Shelter drill|Øvelse i stormlyet|Sığınak tatbikatı
+The crew moves into the storm shelter and stays there.|Besætningen går i stormlyet og bliver der.|Mürettebat fırtına sığınağına geçer ve orada kalır.
+Electric thrusters|Elektriske dyser|Elektrikli iticiler
+All twenty run at low power. Needs xenon.|Alle tyve kører ved lav effekt. Kræver xenon.|Yirmisi de düşük güçte çalışır. Ksenon gerekir.
+Needs # kg of oxygen for engines|Kræver # kg ilt til motorer|Motorlar için # kg oksijen gerekir
+The last delivery is not finished|Den sidste leverance er ikke færdig|Son teslimat bitmedi
+Nothing left to order|Intet mere at bestille|Sipariş edilecek bir şey kalmadı
+# M over budget|# M over budgettet|Bütçeyi # M aşıyor
+After the last piece|Efter den sidste del|Son parçadan sonra
+Another test is running|En anden prøve er i gang|Başka bir deneme sürüyor
+Needs xenon|Kræver xenon|Ksenon gerekir
+ITV-01: * joined, # of #|ITV-01: * er samlet, #2 af #3|ITV-01: * birleşti, #2 / #3
+ITV-01: the * tanker is at the ship|ITV-01: tankskibet er ved skibet (*)|ITV-01: tanker geminin yanında (*)
+ITV-01: * is in lunar orbit and waits for you|ITV-01: * er i kredsløb om Månen og venter på dig|ITV-01: * Ay yörüngesinde, seni bekliyor
+ITV-01: * on board|ITV-01: * er ombord|ITV-01: * gemide
+ITV-01: * passed|ITV-01: bestået: *|ITV-01: geçti: *
+ITV-01 is ready|ITV-01 er klar|ITV-01 hazır
+*: # h away|*: # t væk|*: # sa uzakta
+* waits to be joined|* venter på at blive samlet|* birleştirilmeyi bekliyor
+*: # h left|*: # t tilbage|*: # sa kaldı
+# of # pieces|# af # dele|# / # parça
+# of # propellant loads|# af # ladninger drivmiddel|# / # yakıt yükü
+Tests remain|Der mangler prøver|Denemeler kaldı
+Ready|Klar|Hazır
+*: bring it to the ship|*: bring den hen til skibet|*: gemiye getir
+W / S: closer, slower|W / S: tættere på, langsommere|W / S: yaklaş, yavaşla
+A / D, Space / C: sideways|A / D, mellemrum / C: til siden|A / D, boşluk / C: yana
+V: docking camera|V: koblingskamera|V: yanaşma kamerası
+Q: Leave|Q: Forlad|Q: Çık
+E: Leave|E: Forlad|E: Çık
+W A S D, Space / C: move|W A S D, mellemrum / C: flyv|W A S D, boşluk / C: hareket
+Mouse: look|Mus: se|Fare: bak
+X: stop|X: stop|X: dur
+ITV-01, # tonnes, lunar orbit|ITV-01, #2 ton, kredsløb om Månen|ITV-01, #2 ton, Ay yörüngesi
+* joined at # m/s|* samlet ved # m/s|* birleşti, # m/s
+# of # pieces, # tonnes|# af # dele, # ton|# / # parça, # ton
+Too fast: # m/s, the limit is #|For hurtigt: # m/s, grænsen er #|Çok hızlı: # m/s, sınır #
+Off centre: the rings did not hold|Skævt: ringene greb ikke|Merkezde değil: halkalar tutmadı
+The springs pushed the piece away. Line it up and try again|Fjedrene skubbede delen væk. Ret den ind, og prøv igen|Yaylar parçayı geri itti. Hizala ve yeniden dene
+right # m|højre # m|sağ # m
+up # m|op # m|yukarı # m
+contact below # m/s|kontakt under # m/s|temas # m/s altında
+Living Quarters|Beboelse|Yaşam alanı
+Beds, a galley and air for the crew|Senge, køkken og luft til besætningen|Mürettebata yatak, mutfak ve hava
+Research Laboratory|Forskningslaboratorium|Araştırma laboratuvarı
+Turns samples into funding|Gør prøver til midler|Örnekleri bütçeye çevirir
+Power Station|Kraftværk|Elektrik santrali
+Solar arrays and batteries for everything|Solpaneler og batterier til det hele|Her şey için güneş panelleri ve aküler
+Resource Plant|Ressourceanlæg|Kaynak tesisi
+Makes oxygen from lunar soil and sieves it faster|Laver ilt af månejord og sigter den hurtigere|Ay toprağından oksijen yapar, toprağı daha hızlı eler
+Vehicle Garage|Garage|Araç garajı
+Keeps the robots working faster, with fewer faults|Får robotterne til at arbejde hurtigere med færre fejl|Robotlar daha hızlı ve daha az arızayla çalışır
+Communications Center|Kommunikationscenter|İletişim merkezi
+Guides cargo landers down more exactly|Leder fragtfartøjer mere præcist ned|Kargo araçlarını daha isabetli indirir
+Medical Module|Lægemodul|Sağlık modülü
+Treatment room for a permanent crew|Behandlingsrum til en fast besætning|Kalıcı mürettebat için tedavi odası
+Lunar Greenhouse|Drivhus|Ay serası
+Grows food, returns water and oxygen|Dyrker mad, giver vand og ilt tilbage|Yiyecek yetiştirir, su ve oksijen geri verir
+Material Storage|Materialelager|Malzeme deposu
+Room for 300 tonnes of sieved soil|Plads til 300 ton sigtet jord|300 ton elenmiş toprak için yer
+Cargo Landing Zone|Landingsplads til fragt|Kargo iniş alanı
+Hard surface and dust wall for heavy landers|Fast grund og støvvold til tunge fartøjer|Ağır araçlar için sert zemin ve toz duvarı
+Construction robots|Byggerobotter|İnşaat robotları
+Printer, digger and carrier|Printer, graver og transportør|Yazıcı, kazıcı ve taşıyıcı
+Power equipment|Strømudstyr|Elektrik donanımı
+Arrays, batteries, radiator|Paneler, batterier, radiator|Paneller, aküler, radyatör
+Landing lights and beacon|Landingslys og fyr|İniş ışıkları ve işaret
+Twelve lamps, one beacon|Tolv lamper, ét fyr|On iki lamba, bir işaret
+Mast and dish|Mast og parabol|Direk ve çanak
+Lattice mast, dish, consoles|Gittermast, parabol, konsoller|Kafes direk, çanak, konsollar
+Habitat core|Beboelseskerne|Yaşam çekirdeği
+Pressure liner, airlock, life support|Trykskal, luftsluse, livsopretholdelse|Basınç astarı, hava kilidi, yaşam desteği
+Racks and roof net|Reoler og tagnet|Raflar ve çatı ağı
+Shelves, lamps, roof net|Hylder, lamper, tagnet|Raflar, lambalar, çatı ağı
+Oxygen plant|Iltanlæg|Oksijen tesisi
+Two reactors, tanks, conveyor|To reaktorer, tanke, bånd|İki reaktör, tanklar, bant
+Garage equipment|Garageudstyr|Garaj donanımı
+Hoist, tools, charger|Hejs, værktøj, oplader|Vinç, aletler, şarj aygıtı
+Laboratory core|Laboratoriekerne|Laboratuvar çekirdeği
+Pressure liner, benches, telescope|Trykskal, borde, teleskop|Basınç astarı, tezgâhlar, teleskop
+Medical core|Lægekerne|Sağlık çekirdeği
+Pressure liner, table, scanner|Trykskal, leje, scanner|Basınç astarı, masa, tarayıcı
+Greenhouse core|Drivhuskerne|Sera çekirdeği
+Glass vault, racks, lamps, seeds|Glashvælving, reoler, lamper, frø|Cam kubbe, raflar, lambalar, tohumlar
+Water, 200 kg|Vand, 200 kg|Su, 200 kg
+For the crew and the greenhouse|Til besætningen og drivhuset|Mürettebat ve sera için
+Oxygen, 100 kg|Ilt, 100 kg|Oksijen, 100 kg
+For breathing and filling rooms|Til at ånde og fylde rum|Solumak ve odaları doldurmak için
+Food, 30 days|Mad, 30 dage|Yiyecek, 30 gün
+Dry food for one person|Tør mad til én person|Bir kişilik kuru gıda
+Spare parts, 4|Reservedele, 4|Yedek parça, 4
+Needed for repairs|Bruges til reparationer|Onarım için gerekir
+Relay satellite|Relæsatellit|Aktarma uydusu
+For the far side of the Moon. Test it at COMMS-06|Til Månens bagside. Prøv den ved COMMS-06|Ay'ın arka yüzü için. COMMS-06'da dene
+Far-side science set|Måleudstyr til bagsiden|Arka yüz bilim seti
+Radio antennas, seismometer, drill. Test it at SCI-02|Radioantenner, seismometer, bor. Prøv det ved SCI-02|Radyo antenleri, sismometre, matkap. SCI-02'de dene
+Field camp|Feltlejr|Saha kampı
+Small shelter, solar panel, storage for the far side|Lille ly, solpanel og lager til bagsiden|Arka yüz için küçük sığınak, güneş paneli, depo
+Observation lounge|Udsigtsrum|Seyir odası
+Folded room with a wide window, two seats and a radio|Foldet rum med et bredt vindue, to sæder og en radio|Geniş pencereli, iki koltuklu, radyolu katlanır oda
+Small lander. Lands on open ground|Lille fartøj. Lander på åben jord|Küçük araç. Açık araziye iner
+Medium lander. Lands on open ground|Mellemstort fartøj. Lander på åben jord|Orta boy araç. Açık araziye iner
+Heavy lander. Needs LANDING-10|Tungt fartøj. Kræver LANDING-10|Ağır araç. LANDING-10 gerekir
+Receive the first cargo lander|Modtag det første fragtfartøj|İlk kargo aracını karşıla
+Check in the construction robots|Registrer byggerobotterne|İnşaat robotlarını kaydet
+Oxygen in store: # of 250 kg|Ilt på lager: # af 250 kg|Depoda oksijen: # / 250 kg
+Food in store: # of 60 days|Mad på lager: # af 60 dage|Depoda yiyecek: # / 60 gün
+Science: # of 300|Videnskab: # af 300|Bilim: # / 300
+No open faults|Ingen åbne fejl|Açık arıza yok
+Construction robots must land first|Byggerobotterne skal lande først|Önce inşaat robotları inmeli
+Already marked out|Allerede afsat|Zaten işaretlendi
+Finish the earlier buildings first|Gør de tidligere bygninger færdige først|Önce önceki yapıları bitir
+One plan is already waiting for the printer|Én plan venter allerede på printeren|Yazıcıyı bekleyen bir plan zaten var
+A cargo flight is already under way|En fragtflyvning er allerede undervejs|Bir kargo uçuşu zaten yolda
+The manifest is empty|Fragtlisten er tom|Yük listesi boş
+# kg too heavy|# kg for tung|# kg fazla ağır
+# m3 too large|# m3 for stor|# m3 fazla büyük
+The * needs LANDING-10|* kræver LANDING-10|* için LANDING-10 gerekir
+One crate from Meridian Station joins this flight|En kasse fra Meridian-stationen kommer med|Meridian İstasyonu'ndan bir kasa bu uçuşa katılıyor
+* ordered: # items, # kg, # M|* bestilt: # dele, # kg, # M|* sipariş edildi: # parça, # kg, # M
+* marked out|* er afsat|* işaretlendi
+The shell is not finished|Skallen er ikke færdig|Kabuk bitmedi
+Its crate is here but not checked in yet|Kassen er her, men ikke registreret endnu|Kasası burada ama henüz kaydedilmedi
+Needs from Earth: *|Mangler fra Jorden: *|Dünya'dan gerekli: *
+*: equipment goes in|*: udstyret kommer ind|*: donanım içeri giriyor
+*: damaged in the landing. Order a new one|*: beskadiget i landingen. Bestil en ny|*: inişte hasar gördü. Yenisini iste
+Checked in: *, #% good|Registreret: *, #% i orden|Kaydedildi: *, %# sağlam
+Delivery # complete: # of # crates, #% good, # m from the mark. Funding +# M|Leverance # færdig: # af # kasser, #% i orden, # m fra mærket. Midler +# M|#. teslimat tamam: # / # kasa, %# sağlam, işaretten # m. Bütçe +# M
+Not delivered|Ikke leveret|Teslim edilmedi
+Test running|Prøven kører|Deneme sürüyor
+Needs *|Kræver *|Gerekli: *
+Relay satellite: test started at COMMS-06|Relæsatellit: prøven er begyndt ved COMMS-06|Aktarma uydusu: deneme COMMS-06'da başladı
+Far-side science set: test started at SCI-02|Måleudstyr til bagsiden: prøven er begyndt ved SCI-02|Arka yüz bilim seti: deneme SCI-02'de başladı
+Cargo lander lost: # m/s, # degrees|Fragtfartøj tabt: # m/s, # grader|Kargo aracı kayboldu: # m/s, # derece
+The cargo lander is lost, and its load with it|Fragtfartøjet er tabt, og lasten med det|Kargo aracı kayboldu, yükü de onunla
+* down: # m/s, # m from the mark, cargo #% good|* nede: # m/s, # m fra mærket, last #% i orden|* indi: # m/s, işaretten # m, yük %# sağlam
+* works. Funding +# M|* kører. Midler +# M|* çalışıyor. Bütçe +# M
+The outpost is complete|Forposten er færdig|Karakol tamamlandı
+The research base is complete|Forskningsbasen er færdig|Araştırma üssü tamamlandı
+The settlement is complete|Bosættelsen er færdig|Yerleşim tamamlandı
+Nothing to repair|Intet at reparere|Onarılacak bir şey yok
+Needs one spare part. Order more from Earth|Kræver en reservedel. Bestil flere fra Jorden|Bir yedek parça gerekir. Dünya'dan iste
+* repaired|* er repareret|* onarıldı
+*: cargo loaded, lift off|*: lasten er ombord, start|*: yük tamam, kalkış
+*: on the way to the Moon|*: på vej til Månen|*: Ay yolunda
+*: in lunar orbit|*: i kredsløb om Månen|*: Ay yörüngesinde
+*: coming down now. Look up|*: på vej ned nu. Se op|*: şimdi iniyor. Yukarı bak
+*: # layers printed, # t of local soil|*: # lag printet, # t jord herfra|*: # katman basıldı, # t yerel toprak
+*: equipment in place|*: udstyret er på plads|*: donanım yerinde
+Relay satellite: test passed|Relæsatellit: prøven er bestået|Aktarma uydusu: deneme geçti
+Far-side science set: test passed|Måleudstyr til bagsiden: prøven er bestået|Arka yüz bilim seti: deneme geçti
+*: complete. Funding +# M|*: færdig. Midler +# M|*: tamam. Bütçe +# M
+no fault|ingen fejl|arıza yok
+air is leaking from the door seal|der siver luft fra dørens pakning|kapı contasından hava kaçıyor
+dust covers the solar arrays|støv dækker solpanelerne|güneş panellerini toz kapladı
+a moonquake moved the dish|et måneskælv flyttede parabolen|Ay sarsıntısı çanağı oynattı
+a drive unit is worn out|en drivenhed er slidt op|bir tahrik birimi aşındı
+Not started|Ikke begyndt|Başlamadı
+Marked out|Afsat|İşaretlendi
+Printing|Printes|Basılıyor
+Shell ready|Skallen er klar|Kabuk hazır
+Fitting out|Indrettes|Donatılıyor
+Needs cable|Mangler kabel|Kablo gerekir
+Ready for test|Klar til prøve|Denemeye hazır
+Working|Kører|Çalışıyor
+No flight|Ingen flyvning|Uçuş yok
+Loading on Earth|Lastes på Jorden|Dünya'da yükleniyor
+On the way to the Moon|På vej til Månen|Ay yolunda
+In lunar orbit|I kredsløb om Månen|Ay yörüngesinde
+Landing|Lander|İniyor
+Landed, unloading|Landet, losses|İndi, boşaltılıyor
+Unloaded|Losset|Boşaltıldı
+Lost|Tabt|Kayıp
+A cargo lander is coming down. Watch it, or fly it from the base board|Et fragtfartøj er på vej ned. Se på, eller flyv det fra basetavlen|Bir kargo aracı iniyor. İzle ya da üs panosundan kendin uçur
+Check in the crate: *|Registrer kassen: *|Kasayı kaydet: *
+The carrier is unloading the lander|Transportøren losser fartøjet|Taşıyıcı aracı boşaltıyor
+Repair *: *|Reparer *|Onar: *
+Test * at its panel|Prøv * ved panelet|Panelinden dene: *
+Run a cable from POWER-03 to *|Træk et kabel fra POWER-03 til *|POWER-03'ten kablo çek: *
+POWER-03 must work before other buildings get a cable|POWER-03 skal køre, før andre bygninger får kabel|Öbür yapılara kablo için önce POWER-03 çalışmalı
+Bring the equipment into *|Sæt udstyret ind i *|Donanımı içeri al: *
+The robots are on their way. Rest until they arrive|Robotterne er på vej. Hvil, til de kommer|Robotlar yolda. Gelene kadar dinlen
+Order a Hauler with the construction robots|Bestil en Hauler med byggerobotterne|İnşaat robotlarıyla bir Hauler iste
+* waits for: *|* venter på en leverance|* teslimat bekliyor
+Choose a place for *|Vælg en plads til *|Yer seç: *
+All ten buildings work. Build up stores and science for the last stage|Alle ti bygninger kører. Fyld lagrene, og saml videnskab til det sidste trin|On yapının hepsi çalışıyor. Son aşama için stok ve bilim biriktir
+All ten buildings work. The settlement is yours to look after|Alle ti bygninger kører. Bosættelsen er din at passe på|On yapının hepsi çalışıyor. Yerleşim sana emanet
+* is being printed. Rest, or look around|* bliver printet. Hvil, eller se dig om|* basılıyor. Dinlen ya da çevreni gez
+This plain is yours. Press B for the base board|Sletten er din. Tryk B for basetavlen|Bu ova senin. Üs panosu için B
+Welcome back to the base|Velkommen tilbage til basen|Üsse yeniden hoş geldin
+No ground data here|Ingen data om jorden her|Burada zemin verisi yok
+Too close to your lander|For tæt på dit fartøj|Kendi aracına çok yakın
+Too far from the base|For langt fra basen|Üsse çok uzak
+Move # m away from *|Gå # m væk fra *|# m uzaklaş: *
+The solar arrays stand here|Her står solpanelerne|Burada güneş panelleri var
+A cargo lander stands here|Her står et fragtfartøj|Burada bir kargo aracı var
+Too uneven: # cm. The limit is 62|For ujævnt: # cm. Grænsen er 62|Çok engebeli: # cm. Sınır 62
+Walk to the place where cargo landers should come down. The stakes show the safe circle|Gå derhen, hvor fragtfartøjer skal lande. Pælene viser den sikre cirkel|Kargo araçlarının ineceği yere yürü. Kazıklar güvenli daireyi gösterir
+*: walk to the place you want. The stakes show its size, the door faces you|*: gå derhen, hvor den skal stå. Pælene viser størrelsen, døren vender mod dig|*: istediğin yere yürü. Kazıklar boyunu gösterir, kapı sana bakar
+The lander is empty. Check in every crate|Fartøjet er tomt. Registrer hver kasse|Araç boşaldı. Her kasayı kaydet
+The robots are on the ground. Check in their crate|Robotterne er på jorden. Registrer deres kasse|Robotlar yerde. Kasalarını kaydet
+E: Hand over the cores   #|E: Aflever kernerne   #|E: Karotları teslim et   #
+SAFE TO LAND|sikkert at lande|iniş güvenli
+E: Set the cargo landing place|E: Sæt landingspladsen til fragt|E: Kargo iniş yerini belirle
+NOT SAFE   *|Ikke sikkert   *|Güvenli değil   *
+E: Mark out * here|E: Afsæt * her|E: Burayı işaretle: *
+E: Check in   *, # kg|E: Registrer   *, # kg|E: Kaydet   *, # kg
+E: Close the hatch and let the air in|E: Luk lugen, og luk luft ind|E: Kapağı kapat, havayı içeri al
+E: Close the hatch and let the air out|E: Luk lugen, og luk luften ud|E: Kapağı kapat, havayı boşalt
+AIRLOCK # KPA|luftsluse # kPa|hava kilidi # kPa
+E: Open the inner hatch|E: Åbn den indre luge|E: İç kapağı aç
+E: Open the outer hatch|E: Åbn den ydre luge|E: Dış kapağı aç
+TEST RUNNING #%|prøven kører #%|deneme sürüyor %#
+E: Repair   *|E: Reparer   *|E: Onar   *
+E: Bring the equipment in|E: Sæt udstyret ind|E: Donanımı içeri al
+E: Connect the cable|E: Tilslut kablet|E: Kabloyu bağla
+Bring a cable from POWER-03|Hent et kabel ved POWER-03|POWER-03'ten kablo getir
+E: Pressure test|E: Trykprøve|E: Basınç denemesi
+E: System test|E: Systemprøve|E: Sistem denemesi
+E: Take a cable reel|E: Tag en kabeltromle|E: Kablo makarası al
+# cores in the laboratory. Choose a test at the base board, page Geology|# kerner i laboratoriet. Vælg en prøve på basetavlen under Geologi|Laboratuvarda # karot. Üs panosunda Jeoloji sayfasından inceleme seç
+Cargo landing place set|Landingspladsen til fragt er valgt|Kargo iniş yeri belirlendi
+* marked out. The printer needs # tonnes of soil|* er afsat. Printeren skal bruge # ton jord|* işaretlendi. Yazıcıya # ton toprak gerekiyor
+* checked in. It belongs to *|* er registreret|* kaydedildi
+* checked in|* er registreret|* kaydedildi
+The equipment unfolds inside the shell. Six hours|Udstyret folder sig ud i skallen. Seks timer|Donanım kabuğun içinde açılıyor. Altı saat
+Take a cable reel at POWER-03 first|Tag først en kabeltromle ved POWER-03|Önce POWER-03'ten kablo makarası al
+* has power and data. Test it now|* har strøm og data. Prøv den nu|* elektrik ve veri aldı. Şimdi dene
+Filling the room needs 18 kg of oxygen. Order more|Der skal 18 kg ilt til at fylde rummet. Bestil mere|Odayı doldurmaya 18 kg oksijen gerekir. Daha iste
+Cable reel in hand. Walk to the building without power|Du har kabeltromlen. Gå til bygningen uden strøm|Kablo makarası elinde. Elektriksiz yapıya yürü
+Suggested place. You may choose another|Forslag til plads. Du kan vælge en anden|Önerilen yer. Başkasını seçebilirsin
+Find a flat place|Find et fladt sted|Düz bir yer bul
+Connect the cable at *|Tilslut kablet ved *|Kabloyu bağla: *
+Take a cable reel at POWER-03|Tag en kabeltromle ved POWER-03|POWER-03'ten kablo makarası al
+Take the cores to SCI-02|Bring kernerne til SCI-02|Karotları SCI-02'ye götür
+* works. *|* kører. *|* çalışıyor. *
+TIME X#|tid x#|zaman x#
+* LAYER # OF #|* lag # af #|* katman # / #
+Any key: stop resting|En tast: stop hvilen|Bir tuş: dinlenmeyi bitir
+HEIGHT # M|højde # m|yükseklik # m
+DOWN # M/S|ned # m/s|aşağı # m/s
+SIDE # M/S|til siden # m/s|yana # m/s
+TO THE MARK # M|til mærket # m|işarete # m
+W A S D: tilt|W A S D: hæld|W A S D: eğ
+Left stick: tilt|Venstre stik: hæld|Sol çubuk: eğ
+Up / Down: slower / faster|Op / Ned: langsommere / hurtigere|Yukarı / Aşağı: yavaş / hızlı
+LT / RT: slower / faster|LT / RT: langsommere / hurtigere|LT / RT: yavaş / hızlı
+B: give it back to the computer|B: giv det tilbage til computeren|B: bilgisayara geri ver
+* ON FINAL APPROACH|* på sidste indflyvning|* son yaklaşmada
+F: fly it yourself|F: flyv det selv|F: kendin uçur
+X: fly it yourself|X: flyv det selv|X: kendin uçur
+Tomas tops up your suit oxygen|Tomas fylder ilt på din dragt|Tomas giysi oksijenini tamamlıyor
+Mira: If it hums, leave it alone. If it stops humming, call me.|Mira: Hvis den brummer, så lad den være. Hvis den holder op, så kald på mig.|Mira: Vınlıyorsa dokunma. Vınlaması kesilirse beni çağır.
+Mira: I labelled every valve. Somebody has turned the labels round. I will find out who.|Mira: Jeg satte etiket på hver ventil. Nogen har vendt dem om. Jeg finder ud af hvem.|Mira: Her vanaya etiket taktım. Biri etiketleri ters çevirmiş. Kim olduğunu bulacağım.
+Mira: That printer has laid forty tonnes and it still asks me if I am sure.|Mira: Den printer har lagt fyrre ton og spørger stadig, om jeg er sikker.|Mira: Bu yazıcı kırk ton döktü, hâlâ emin misin diye soruyor.
+Mira: Dust in the bearings again. The Moon wants all of this back.|Mira: Støv i lejerne igen. Månen vil have det hele tilbage.|Mira: Rulmanlarda yine toz. Ay bunların hepsini geri istiyor.
+Mira: You can lend a hand, or you can stand in my light. Both is not possible.|Mira: Du kan give en hånd med, eller du kan stå i lyset. Ikke begge dele.|Mira: Ya yardım et ya da ışığımı kes. İkisi birden olmaz.
+Tomas: Drink something. That was a medical opinion.|Tomas: Drik noget. Det var lægens ord.|Tomas: Bir şeyler iç. Bu tıbbi bir görüştü.
+Tomas: Your pulse is on my screen, you know. You enjoy driving too much.|Tomas: Jeg har din puls på skærmen, ved du nok. Du er lidt for glad for at køre.|Tomas: Nabzın ekranımda, biliyorsun. Araba sürmeyi fazla seviyorsun.
+Tomas: Nobody has been ill for a week. I have started to look at the plants.|Tomas: Ingen har været syg i en uge. Jeg er begyndt at se til planterne.|Tomas: Bir haftadır kimse hasta olmadı. Bitkilere bakmaya başladım.
+Tomas: In one sixth gravity my knees are twenty years old. The rest of me is not.|Tomas: Ved en sjettedel tyngde er mine knæ tyve år. Resten af mig er ikke.|Tomas: Altıda bir yerçekiminde dizlerim yirmi yaşında. Gerisi değil.
+Tomas: If Mira says she is fine, tell me at once.|Tomas: Hvis Mira siger, at hun har det fint, så sig det til mig med det samme.|Tomas: Mira iyiyim derse hemen bana haber ver.
+Ines: Walk around that one, please. It has been lying there for three billion years.|Ines: Gå udenom den der, tak. Den har ligget der i tre milliarder år.|Ines: Şunun çevresinden dolaş lütfen. Üç milyar yıldır orada duruyor.
+Ines: Grey, you say. There are eleven greys here. I have named them.|Ines: Gråt, siger du. Her er elleve slags gråt. Jeg har givet dem navne.|Ines: Gri diyorsun. Burada on bir gri var. Hepsine ad verdim.
+Ines: I found a boot print next to my best sample. Size forty four. Yours?|Ines: Jeg fandt et støvleaftryk ved siden af min bedste prøve. Størrelse fireogfyrre. Dit?|Ines: En iyi örneğimin yanında bir bot izi buldum. Kırk dört numara. Senin mi?
+Ines: Listen. Nothing. I never get used to it, and I hope I never do.|Ines: Hør. Ingenting. Jeg vænner mig aldrig til det, og det håber jeg heller ikke, jeg gør.|Ines: Dinle. Hiçbir şey yok. Buna hiç alışamadım, umarım alışmam da.
+Ines: If you see a flash on the plain, mark the direction. New crater, new rocks.|Ines: Ser du et glimt på sletten, så husk retningen. Nyt krater, nye sten.|Ines: Ovada bir parıltı görürsen yönünü aklında tut. Yeni krater, yeni taşlar.
+Mira: Mira Solberg, engineer. If something breaks, I am already walking.|Mira: Mira Solberg, ingeniør. Går noget i stykker, er jeg allerede på vej.|Mira: Mira Solberg, mühendis. Bir şey bozulursa ben çoktan yola çıkmışımdır.
+Tomas: Tomas Okafor, doctor. Stand close if your air runs low. I carry a spare.|Tomas: Tomas Okafor, læge. Kom tæt på, hvis du mangler luft. Jeg har en ekstra med.|Tomas: Tomas Okafor, doktor. Havan azalırsa yanıma gel. Yedeğim var.
+Ines: Ines Duarte, geologist. I will be out on the plain most days. Wave, and I will wave back.|Ines: Ines Duarte, geolog. Jeg er ude på sletten de fleste dage. Vink, så vinker jeg igen.|Ines: Ines Duarte, jeolog. Çoğu gün ovada olurum. El salla, ben de sallarım.
+Mira: # metres a second. I heard that one through my boots.|Mira: # meter i sekundet. Den kunne jeg høre gennem støvlerne.|Mira: Saniyede # metre. Bunu botlarımdan duydum.
+Tomas: Come and see me about your back. That was not a landing, that was an arrival.|Tomas: Kom forbi med din ryg. Det var ikke en landing, det var en ankomst.|Tomas: Sırtın için bana uğra. O bir iniş değildi, bir varıştı.
+Ines: You made a very interesting hole. I may publish it.|Ines: Du lavede et meget interessant hul. Måske skriver jeg en artikel om det.|Ines: Çok ilginç bir çukur açtın. Yayımlayabilirim.
+Mira: Under one metre a second. I checked the log twice. Nicely done.|Mira: Under en meter i sekundet. Jeg tjekkede loggen to gange. Flot klaret.|Mira: Saniyede bir metrenin altında. Kayda iki kez baktım. Güzel işti.
+Tomas: I did not feel you land. I want that in writing.|Tomas: Jeg mærkede ikke, at du landede. Det vil jeg have på skrift.|Tomas: İndiğini hissetmedim. Bunu yazılı isterim.
+Ines: You hardly moved the dust. Thank you.|Ines: Du flyttede næsten ikke støvet. Tak.|Ines: Tozu neredeyse hiç oynatmadın. Teşekkürler.
+Mira: * is down and the parts shelf is empty. Order some, would you?|Mira: * står stille, og reservedelshylden er tom. Vil du bestille nogle?|Mira: * durdu, parça rafı da boş. Biraz ısmarlar mısın?
+Mira: * is acting up. I am on it.|Mira: * driller. Jeg er på sagen.|Mira: * huysuzlanıyor. Ben hallederim.
+Tomas: Oxygen stock is low. I would like that fixed before I start to count breaths.|Tomas: Der er ikke meget ilt på lager. Få det ordnet, før jeg begynder at tælle åndedrag.|Tomas: Oksijen stoku az. Nefes saymaya başlamadan düzelsin isterim.
+Tomas: We are down to the lentils. Morale is a medical matter.|Tomas: Vi er nede ved linserne. Humør er et lægeligt anliggende.|Tomas: Elimizde mercimek kaldı. Moral tıbbi bir konudur.
+J: World radio|J: Verdensradio|J: Dünya radyosu
+L: Lights|L: Lys|L: Işıklar
+A / D: Other chair|A / D: Den anden stol|A / D: Öbür koltuk
+OBSERVATION LOUNGE|udsigtsrum|seyir odası
+The robots are setting it up, #%|Robotterne stiller det op, #%|Robotlar kuruyor, %#
+Needs power from POWER-03|Mangler strøm fra POWER-03|POWER-03'ten elektrik gerekir
+Needs air from HAB-01|Mangler luft fra HAB-01|HAB-01'den hava gerekir
+E: Go in and sit down|E: Gå ind, og sæt dig|E: Gir ve otur
+E: Go into OPS-01|E: Gå ind i OPS-01|E: OPS-01'e gir
+Click: Let go|Klik: Slip|Tıkla: Bırak
+Click: Pick up|Klik: Tag op|Tıkla: Al
+Right click: Push|Højreklik: Skub|Sağ tık: İt
+Engineer|Ingeniør|Mühendis
+Doctor|Læge|Doktor
+Geologist|Geolog|Jeolog
+Order sent. The lander is being loaded on Earth|Bestillingen er sendt. Fartøjet lastes på Jorden|Sipariş gönderildi. Araç Dünya'da yükleniyor
+Order sent. It launches from Earth|Bestillingen er sendt. Den sendes op fra Jorden|Sipariş gönderildi. Dünya'dan fırlatılacak
+Planning stopped|Planlægningen er stoppet|Planlama durdu
+Totals|I alt|Toplam
+# cargo flights|# fragtflyvninger|# kargo uçuşu
+# repairs|# reparationer|# onarım
+Science #|Videnskab #|Bilim #
+MISSIONS|missioner|görevler
+Funding # M, science #|Midler # M, videnskab #|Bütçe # M, bilim #
+On|Til|Açık
+Listening|Lytter|Dinliyor
+One moment|Et øjeblik|Bir saniye
+The microphone is off. Turn it on in Options, Audio, Talk to Houston|Mikrofonen er slukket. Slå den til under Indstillinger, Lyd, Tal med Houston|Mikrofon kapalı. Ayarlar, Ses, Houston ile konuş bölümünden aç
+No microphone found|Ingen mikrofon fundet|Mikrofon bulunamadı
+Another program is using the microphone|Et andet program bruger mikrofonen|Mikrofonu başka bir program kullanıyor
+Windows does not allow the microphone|Windows tillader ikke mikrofonen|Windows mikrofona izin vermiyor
+The microphone is silent. Check it in Windows|Mikrofonen er tavs. Tjek den i Windows|Mikrofon sessiz. Windows'tan denetle
+Windows has no offline speech recognition for English on this computer|Windows har ingen talegenkendelse uden internet til engelsk på denne computer|Bu bilgisayarda Windows'un İngilizce için internetsiz konuşma tanıması yok
+Windows has no offline speech recognition for Danish on this computer|Windows har ingen talegenkendelse uden internet til dansk på denne computer|Bu bilgisayarda Windows'un Danca için internetsiz konuşma tanıması yok
+Windows has no offline speech recognition for Turkish on this computer|Windows har ingen talegenkendelse uden internet til tyrkisk på denne computer|Bu bilgisayarda Windows'un Türkçe için internetsiz konuşma tanıması yok

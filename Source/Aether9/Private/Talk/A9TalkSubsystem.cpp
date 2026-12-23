@@ -2,6 +2,7 @@
 
 #include "Talk/A9TalkSubsystem.h"
 
+#include "Language/A9Language.h"
 #include "Async/Async.h"
 #include "Components/AudioComponent.h"
 #include "Engine/World.h"
@@ -223,7 +224,8 @@ void UA9TalkSubsystem::Show(const FString& InWho, const FString& InLine, const F
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	if (!Panel && PC) { Panel = CreateWidget<UA9TalkWidget>(PC, UA9TalkWidget::StaticClass()); if (Panel) { Panel->SetVisibility(ESlateVisibility::HitTestInvisible); Panel->AddToViewport(12); } }
 	if (!Panel) { return; }
-	Panel->Who = InWho; Panel->Line = InLine; Panel->Heard = InHeard;
+	// Yanıt kendi dilindedir; sistem yazıları (kişi adı yoksa) arayüz dilinde.
+	Panel->Who = InWho; Panel->Line = InWho.IsEmpty() ? A9Language::T(InLine) : InLine; Panel->Heard = InLine.IsEmpty() && InHeard != LastHeard ? A9Language::T(InHeard) : InHeard;
 	ShowLeft = Seconds;
 	Panel->Invalidate(EInvalidateWidgetReason::Paint);
 }

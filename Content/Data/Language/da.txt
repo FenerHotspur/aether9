@@ -104,7 +104,7 @@ Where	Hvor
 Why	Hvorfor
 A radio telescope that Earth's noise cannot reach, and ground nobody has seen up close	Et radioteleskop, som Jordens støj ikke kan nå, og en jord, ingen har set tæt på
 Your task	Din opgave
-READY	KLAR
+Ready	Klar
 Begin Mission	Begynd missionen
 You Are Go	Du har grønt lys
 This flight	Denne flyvning
@@ -424,3 +424,808 @@ Dansk	Dansk
 Türkçe	Türkçe
 Xbox	Xbox
 PlayStation	PlayStation
+COLD COCKPIT	koldt cockpit
+COLD COCKPIT # / # *	koldt cockpit # / # *
+D-PAD RIGHT: PRO	D-pad højre: PRO
+ENTER: PRO	Enter: PRO
+STICK: CHOOSE	stik: vælg
+A: USE	A: brug
+LOOK AT IT AND CLICK	se på den og klik
+PRESS Y FOR PANEL MODE	tryk Y for paneltilstand
+PRESS TAB FOR PANEL MODE	tryk Tab for paneltilstand
+LOOK RIGHT	se til højre
+LOOK LEFT	se til venstre
+LOOK UP	se op
+LOOK DOWN	se ned
+Contact	Kontakt
+Hard	Hård
+Crash	Styrt
+STEP 1/4   LEAVE ORBIT	trin 1/4   forlad kredsløbet
+STEP 2/4   BRAKING   P63	trin 2/4   opbremsning   P63
+STEP 3/4   APPROACH   P64	trin 3/4   indflyvning   P64
+STEP 4/4   LANDING   P66	trin 4/4   landing   P66
+HOLD RT: FULL THROTTLE	hold RT: fuld gas
+HOLD SHIFT: FULL THROTTLE	hold Shift: fuld gas
+BURNING - KEEP IT THERE	motoren brænder - hold den der
+BURN # %	forbrænding # %
+ALT # M	højde # m
+PROGRAM ALARM   1202	programalarm   1202
+D-PAD LEFT: PRESS RSET	D-pad venstre: tryk RSET
+R KEY: PRESS RSET	R: tryk RSET
+COMPUTER OVERLOAD - WE ARE STILL GO	computeren er overbelastet - vi fortsætter
+Alarm	Alarm
+CONTACT LIGHT - ENGINE STOP	kontaktlys - stop motoren
+HANDS OFF	slip styringen
+RT: SLOW TO 1.5 M/S	RT: brems til 1,5 m/s
+SHIFT: SLOW TO 1.5 M/S	Shift: brems til 1,5 m/s
+DESCENT FUEL	brændstof til nedstigning
+DESCENT FUEL   0 %	brændstof til nedstigning   0 %
+TANKS DRY - KEEP HER LEVEL	tankene er tomme - hold hende vandret
+ALT # M   DOWN # M/S	højde # m   ned # m/s
+ALT # M   DOWN #   DRIFT # M/S	højde # m   ned #   drev # m/s
+ALT # M   DOWN # M/S   THROTTLE # %	højde # m   ned # m/s   gas # %
+A BUTTON: SILENCE MASTER ALARM	A: sluk alarmen
+R KEY: SILENCE MASTER ALARM	R: sluk alarmen
+*: THROTTLE UP TO # %	*: giv gas op til # %
+*: THROTTLE DOWN TO # %	*: tag gassen ned til # %
+SHIFT	Shift
+CTRL	Ctrl
+Fast	Hurtig
+Slow	Langsom
+LT: THROTTLE DOWN TO IDLE	LT: gas ned i tomgang
+CTRL: THROTTLE DOWN TO IDLE	Ctrl: gas ned i tomgang
+DRIFTING LEFT - STICK RIGHT	driver til venstre - stik til højre
+DRIFTING RIGHT - STICK LEFT	driver til højre - stik til venstre
+DRIFTING BACK - STICK FORWARD	driver bagud - stik frem
+DRIFTING FORWARD - STICK BACK	driver frem - stik tilbage
+DRIFTING LEFT - HOLD D	driver til venstre - hold D
+DRIFTING RIGHT - HOLD A	driver til højre - hold A
+DRIFTING BACK - HOLD W	driver bagud - hold W
+DRIFTING FORWARD - HOLD S	driver frem - hold S
+BEACONS RIGHT - STICK RIGHT	pejlemærker til højre - stik til højre
+BEACONS LEFT - STICK LEFT	pejlemærker til venstre - stik til venstre
+BEACONS AHEAD - STICK FORWARD	pejlemærker forude - stik frem
+BEACONS RIGHT - HOLD D	pejlemærker til højre - hold D
+BEACONS LEFT - HOLD A	pejlemærker til venstre - hold A
+BEACONS AHEAD - HOLD W	pejlemærker forude - hold W
+EASE OFF - STICK BACK	tag farten af - stik tilbage
+EASE OFF - HOLD S	tag farten af - hold S
+Drift	Drev
+COMPUTER HAS THROTTLE - STAY LEVEL	computeren styrer gassen - hold dig vandret
+ON PROFILE - HOLD THIS RATE	på kurven - hold farten
+BEACONS # M	pejlemærker # m
+AHEAD	forude
+BEHIND	bagude
+RIGHT	til højre
+LEFT	til venstre
+AHEAD #	frem #
+BEHIND #	bag #
+RIGHT #	højre #
+LEFT #	venstre #
+RIGHT >	højre >
+< LEFT	< venstre
+RADAR LOST - ALTITUDE ESTIMATED	radar væk - højden er et skøn
+D-PAD RIGHT (PRO): FLY AGAIN	D-pad højre (PRO): flyv igen
+ENTER (PRO): FLY AGAIN	Enter (PRO): flyv igen
+D-PAD RIGHT (PRO): TAKE THE CREW HOME	D-pad højre (PRO): bring besætningen hjem
+ENTER (PRO): TAKE THE CREW HOME	Enter (PRO): bring besætningen hjem
+TOUCHED DOWN AT # M/S - LIMIT #	landede med # m/s - grænsen er #
+DRIFTING # M/S - LIMIT #	drev # m/s - grænsen er #
+TILTED # DEG - LIMIT #	hældte # grader - grænsen er #
+DESCENT FUEL EXHAUSTED	brændstoffet slap op
+LANDER TIPPED OVER ON THE SLOPE	fartøjet væltede på skråningen
+DOWN # M/S   DRIFT #   FUEL # %	ned # m/s   drev #   brændstof # %
+MISSION SUCCESS	missionen lykkedes
+HARD LANDING - CREW SAFE	hård landing - besætningen er uskadt
+MISSION FAILED	missionen mislykkedes
+DOWN SAFE - TOO FAR FROM THE BEACONS	sikkert nede - for langt fra pejlemærkerne
+LAUNCH CHECKLIST	tjekliste før start
+LAUNCH CHECKLIST # / # *	tjekliste før start # / # *
+ALL SYSTEMS READY	alle systemer klar
+ENTER: GO FOR LAUNCH	Enter: klar til start
+COUNTDOWN	nedtælling
+T MINUS #	T minus #
+ACCESS ARM CLEAR	adgangsarmen er væk
+WATER IS ON	vandet kører
+IGNITION	tænding
+FIRST STAGE	første trin
+SECOND STAGE	andet trin
+THIRD STAGE	tredje trin
+LAUNCH	start
+W / S: FOLLOW THE ARROW	W / S: følg pilen
+ON THE LINE	på linjen
+# G   GUIDANCE FLYING	# g   computeren flyver
+FUEL #%   GUIDANCE FLYING	brændstof #%   computeren flyver
+BROKE UP IN THICK AIR	brød sammen i den tætte luft
+KEEP THE ARROW SMALL BELOW 30 KM	hold pilen lille under 30 km
+FELL BACK TO EARTH	faldt tilbage til Jorden
+RAISE THE NOSE WHEN THE ARROW POINTS UP	løft næsen, når pilen peger op
+FUEL GONE BEFORE ORBIT	brændstoffet slap op før kredsløb
+STAY CLOSER TO THE LINE	bliv tættere på linjen
+ORBIT TOO LOW	kredsløbet er for lavt
+CLIMB HIGHER BEFORE SHUTDOWN	stig højere, før motoren slukkes
+EARTH ORBIT # X # KM	kredsløb om Jorden # x # km
+FUEL #%	brændstof #%
+BATT #%	batteri #%
+O2 #%	ilt #%
+DEPARTURE BURN IN	afgang om
+M: VISIT THE STATION FIRST	M: besøg først stationen
+TURN TO THE BURN ATTITUDE	drej til stillingen for forbrænding
+ALIGNED   BURN IN	på plads   forbrænding om
+ENTER AT ZERO	Enter ved nul
+ENTER: IGNITE NOW	Enter: tænd nu
+MISSED THE DEPARTURE WINDOW	vinduet for afgang er forpasset
+PRESS ENTER WHEN THE COUNT REACHES ZERO	tryk Enter, når tællingen når nul
+DEPARTURE BURN	afgang
+HIGH POINT *	højeste punkt *
+ESCAPE	fri af Jorden
+HOLD THE ATTITUDE	hold stillingen
+THRUST GOOD   FUEL #%	god skubkraft   brændstof #%
+THRUST GOOD	god skubkraft
+NOT ENOUGH SPEED FOR THE MOON	ikke fart nok til Månen
+HOLD THE BURN ATTITUDE	hold stillingen under forbrændingen
+OUTBOUND TO THE MOON	på vej til Månen
+HOMEWARD BOUND	på vej hjem
+EARTH *	Jorden *
+MOON *	Månen *
+EARTH *   MOON *	Jorden og Månen
+MAIN BUS B OFF   BATT #%	bus B slukket   batteri #%
+MAIN BUS B - RESET ON	bus B - slå til igen
+BATTERIES RAN DOWN	batterierne løb tør
+SWITCH MAIN BUS B BACK ON	slå bus B til igen
+COURSE CORRECTION	kursrettelse
+ENTRY ANGLE TRIM	finjuster vinklen for indtrædning
+MOON PASS # KM   WANT 110	forbi Månen # km   mål 110
+NO MOON PASS   WANT 110 KM	passerer ikke Månen   mål 110 km
+ENTRY # DEG   WANT -6.50	indtrædning # grader   mål -6,50
+GOOD   ENTER: CONTINUE	godt   Enter: fortsæt
+HOLD W: SPEED UP	hold W: sæt farten op
+HOLD S: SLOW DOWN	hold S: sæt farten ned
+HIT THE MOON	ramte Månen
+HIT THE ATMOSPHERE	ramte atmosfæren
+CORRECT THE COURSE WITH W AND S	ret kursen med W og S
+FLEW PAST THE MOON	fløj forbi Månen
+SET THE MOON PASS TO 110 KM	sæt passagen til 110 km
+MISSED THE ENTRY CORRIDOR	ramte ikke korridoren ned
+TRIM THE ENTRY ANGLE TO -6.5	juster vinklen til -6,5
+MISSED EARTH	ramte ikke Jorden
+LUNAR ORBIT INSERTION	ind i kredsløb om Månen
+TURN ENGINE FORWARD	vend motoren fremad
+NO CAPTURE. SWUNG AROUND THE MOON	ikke fanget. slynget rundt om Månen
+IGNITE WHEN THE COUNT REACHES ZERO	tænd, når tællingen når nul
+INSERTION BURN   FUEL #%	bremser ind i kredsløb   brændstof #%
+CAPTURED   HIGH POINT	fanget   højeste punkt
+BRAKING   NO SIGNAL FROM EARTH	bremser   intet signal fra Jorden
+FUEL GONE BEFORE CAPTURE	brændstoffet slap op før kredsløb
+LUNAR ORBIT # X # KM	kredsløb om Månen # x # km
+LUNAR ORBIT # KM	kredsløb om Månen # km
+MISSION *	mission *
+PREPARING THE LANDER	gør landingsfartøjet klar
+ENTER: UNDOCK AND DESCEND	Enter: kobl fra og gå ned
+SURFACE OPERATIONS	arbejde på overfladen
+CREW OUTSIDE	besætningen er ude
+SUIT OXYGEN GONE	dragtens ilt er brugt
+TURN BACK WHEN THE WARNING SOUNDS	vend om, når advarslen lyder
+LUNAR ASCENT	opstigning fra Månen
+HATCH CLOSED   CABIN SEALED	lugen er lukket   kabinen er tæt
+ASCENT ENGINE - ARM	opstigningsmotor - armer
+ENGINE ARMED	motoren er armeret
+ENTER: LIFT OFF	Enter: løft af
+CRASHED AFTER LIFT OFF	styrtede efter start
+KEEP THE NOSE UP UNTIL 2 KM	hold næsen oppe til 2 km
+DID NOT REACH ORBIT	nåede ikke kredsløb
+FOLLOW THE ARROW DURING THE CLIMB	følg pilen under opstigningen
+DOCKING   AUTOPILOT	sammenkobling   autopilot
+DOCKING	sammenkobling
+RANGE # M   CLOSING # M/S	afstand # m   nærmer sig # m/s
+TOO FAST   CTRL: SLOW DOWN	for hurtigt   Ctrl: brems
+OFF CENTER # M	skævt # m
+SHIFT: MOVE CLOSER	Shift: kom tættere på
+CENTERED   HOLD THIS SPEED	centreret   hold farten
+HIT THE COMMAND SHIP	ramte kommandoskibet
+STAY UNDER 0.45 M/S AT CONTACT	hold dig under 0,45 m/s ved kontakt
+THRUSTER FUEL GONE	dysernes brændstof er brugt
+USE SHORT BURSTS	brug korte stød
+FUEL # KG	brændstof # kg
+HOMEWARD BURN IN	hjemrejse om
+MISSED THE WINDOW HOME	vinduet hjem er forpasset
+HOMEWARD BURN	hjemrejse
+# OF # M/S   FUEL # KG	# af # m/s   brændstof # kg
+NOT ENOUGH FUEL TO GO HOME	ikke brændstof nok til at komme hjem
+KEEP CORRECTIONS SMALL	hold rettelserne små
+ENTER: TRY AGAIN FROM HERE	Enter: prøv igen herfra
+NO RADIO CONTACT	ingen radiokontakt
+SIGNAL FROM EARTH #%	signal fra Jorden #%
+HOLD IT THERE	hold den der
+TURN THE ANTENNA TO EARTH	drej antennen mod Jorden
+Orbit	Kredsløb
+# x # km      Planned 185 x 185	# x # km      Planlagt # x #
+Peak load	Største belastning
+Places	Steder
+# landing sites on record	# landingssteder gemt
+# m/s, # m off center	# m/s, # m fra midten
+Moon pass	Forbi Månen
+# km from plan	# km fra planen
+Power restored	Strøm tilbage
+Radio restored	Radio tilbage
+After # s	Efter # sek.
+Ship tank	Skibets tank
+# of # kg	# af # kg
+Supplies	Forsyninger
+Not all stowed	Ikke alt er stuvet
+Three crates stowed	Tre kasser stuvet
+Station	Station
+# complete deliveries	# hele leverancer
+Lunar orbit	Kredsløb om Månen
+Fuel left	Brændstof tilbage
+FLIGHT COMPLETE	flyvningen er slut
+ENTER: EVALUATION	Enter: vurdering
+Breccia	breccie
+Basalt	basalt
+Anorthosite	anorthosit
+Impact glass	nedslagsglas
+Olivine	olivin
+Breccia. Broken pieces, welded together by an old impact.	Breccie. Knuste stykker, svejset sammen af et gammelt nedslag.
+Basalt. Cooled lava, dark and heavy, full of tiny bubbles.	Basalt. Størknet lava, mørk og tung, fuld af små bobler.
+Anorthosite. Pale rock from the Moon's first crust.	Anorthosit. Lys sten fra Månens første skorpe.
+Impact glass. Soil that melted in a flash, with orange beads.	Nedslagsglas. Støv, der smeltede på et øjeblik, med orange kugler.
+Olivine. Green crystals that formed deep below the surface.	Olivin. Grønne krystaller, dannet dybt under overfladen.
+Carry it # m farther. Lift-off would blow it over here	Bær den # m længere væk. Her ville starten vælte den
+Too far. The cable will not reach	For langt væk. Kablet kan ikke nå
+Find flatter ground. Slope # degrees	Find fladere jord. Hældning # grader
+E: Set up the station here	E: Stil stationen op her
+Carry the science station to flat ground	Bær målestationen til flad jord
+Fill the suit at the lander or the shelter	Fyld dragten ved fartøjet eller lyet
+Fill the suit at the lander or inside a building	Fyld dragten ved fartøjet eller inde i en bygning
+Look around. Return to the ladder when you are done	Se dig om. Gå tilbage til stigen, når du er færdig
+Collect the first sample, in case you must leave early	Tag den første prøve, hvis du må af sted før tid
+Plant the mission pennant	Sæt missionens vimpel
+Pick up the science station beside the lander	Hent målestationen ved siden af fartøjet
+Place the seismometer near the station	Sæt seismometeret nær stationen
+Inspect the landing gear and the engine	Se på landingsbenene og motoren
+Collect samples   # of 5	Saml prøver   # af 5
+All work done. Return to the ladder	Alt arbejde er gjort. Gå tilbage til stigen
+Low oxygen. Return to the ladder	Lidt ilt. Gå tilbage til stigen
+Science station running. It will keep sending data after you leave.	Målestationen kører. Den sender data, også når du er rejst.
+It would weigh 70 kg on Earth. Here it feels like 12.	På Jorden ville den veje 70 kg. Her føles den som 12.
+Seismometer level and covered. It can feel a footstep from here.	Seismometeret står lige og er dækket. Det kan mærke et fodtrin.
+Touchdown # m/s, tilt # degrees. *	Landing # m/s, hældning # grader. *
+The gear struts are crushed but holding.	Benene er trykket sammen, men holder.
+The gear struts are barely compressed.	Benene er næsten ikke trykket sammen.
+She leans, but the ascent stage can correct for it.	Hun hælder, men opstigningstrinnet kan rette det op.
+The engine bell is clear of the ground.	Motorens klokke er fri af jorden.
+No wind will ever move it. The folds are from the journey.	Ingen vind vil nogensinde flytte den. Folderne er fra rejsen.
+E: Collect the *	E: Tag prøve: *
+E: Pick up the station	E: Tag stationen op
+E: Place the seismometer	E: Sæt seismometeret
+E: Plant the pennant	E: Sæt vimplen
+E: Inspect the lander	E: Se på fartøjet
+E: Climb aboard	E: Gå ombord
+E: Climb aboard and end the surface work	E: Gå ombord, og slut arbejdet på overfladen
+E: Step off	E: Stig af
+Filling the suit	Dragten fyldes
+E: End this visit	E: Slut besøget
+OXYGEN #%	ilt #%
+LANDER # M	fartøj # m
+Science #	Videnskab #
+The rover unfolds by its own springs. 210 kg on Earth, 35 here.	Roveren folder sig ud med sine egne fjedre. 210 kg på Jorden, 35 her.
+E: Look at the landing leg	E: Se på landingsbenet
+E: Drive the rover	E: Kør roveren
+E: Unfold the rover	E: Fold roveren ud
+E: Check your old station	E: Tjek din gamle station
+LANDER # M *	fartøj # m *
+ROVER # M *	rover # m *
+RECEIVER   NO UNKNOWN SIGNALS	modtager   ingen ukendte signaler
+RECEIVER	modtager
+B: Base board	B: Basetavle
+D-pad left: Base board	D-pad venstre: Basetavle
+Base Board	Basetavle
+DAY # #:# *	Dag # kl. #:# *
+DAY #	Dag #
+FUNDING # M	midler # M
+LUNAR OUTPOST	måneforpost
+RESEARCH BASE	forskningsbase
+PERMANENT SETTLEMENT	fast bosættelse
+STAGE 1   INITIAL LANDING SITE	trin 1   det første landingssted
+STAGE 2   SURVIVAL INFRASTRUCTURE	trin 2   det nødvendige for at overleve
+STAGE 3   INDUSTRIAL DEVELOPMENT	trin 3   industri
+STAGE 4   PERMANENT SETTLEMENT	trin 4   fast bosættelse
+STAGE 5   ADVANCED OUTPOST	trin 5   udbygget forpost
+ALL FIVE STAGES COMPLETE	alle fem trin er færdige
+Up / Down: choose	Op / Ned: vælg
+D-pad: choose	D-pad: vælg
+E or Enter: open	E eller Enter: åbn
+Q or Backspace: back	Q eller Backspace: tilbage
+B: close	B: luk
+D-pad left: close	D-pad venstre: luk
+A: open	A: åbn
+B: back	B: tilbage
+Build	Byg
+# of 10 working	# af 10 i drift
+Cargo from Earth	Fragt fra Jorden
+Systems	Systemer
+# of # kW used	# af # kW i brug
+Stock	Lager
+# t of soil ready	# t jord klar
+Geology	Geologi
+# of # sites known	# af # steder kendt
+Survey can start	Opmålingen kan begynde
+Processing plant	Forarbejdning
+Needs ISRU-04 and STORAGE-09	Kræver ISRU-04 og STORAGE-09
+Stopped	Standset
+Base Log	Baselog
+Operation Dark Horizon	Operation Dark Horizon
+Authorized	Godkendt
+Locked, # of #	Låst, # af #
+Project Ares Gate	Projekt Ares Gate
+From the Moon to Mars	Fra Månen til Mars
+Rest until something happens	Hvil, til der sker noget
+Time runs fast	Tiden går hurtigt
+Next step	Næste skridt
+This stage	Dette trin
+*: done	*: klaret
+*: layer # of #	*: lag # af #
+Made here: # t of printed soil	Lavet her: # t printet jord
+Brought from Earth: # t	Hentet fra Jorden: # t
+Printing #%	Printer #%
+LOCAL: # t of printed soil, # layers	HER: # t printet jord, # lag
+FROM EARTH: *, # t	FRA JORDEN: *, # t
+Uses # kW	Bruger # kW
+Makes up to 62 kW	Laver op til 62 kW
+Funding when it works: # M	Midler, når den kører: # M
+E: choose a place on the ground	E: vælg en plads på jorden
+under way	undervejs
+Tracking	Følges
+Landing in # hours	Lander om # timer
+Manifest	Fragtliste
+Total # kg	I alt # kg
+CHOOSE A CARGO LANDER	Vælg et fragtfartøj
+LANDING PLACE	Landingsplads
+Choose the landing place	Vælg landingspladsen
+LANDING-10 is used	LANDING-10 bruges
+Your place is set	Din plads er valgt
+The computer picks flat ground	Computeren vælger flad jord
+Walk to a flat place and check it. The circle must be level and clear of buildings	Gå til et fladt sted, og tjek det. Cirklen skal være plan og fri for bygninger
+A landing within 5 m of the mark earns the full delivery bonus	En landing inden for 5 m af mærket giver fuld bonus
+Carries # kg and # m3	Bærer # kg og # m3
+Loading 18 h, launch, 74 h to the Moon, 6 h in orbit	Lastning 18 t, start, 74 t til Månen, 6 t i kredsløb
+A touchdown above 2.5 m/s damages the cargo	En landing over 2,5 m/s skader lasten
+Courier, Hauler and Percheron are vehicles of the Aether9 story. No such landers exist today	Courier, Hauler og Percheron hører til historien i Aether9. De findes ikke i dag
+Manifest   *	Fragtliste   *
+E or Enter: load one	E eller Enter: last én
+X or Delete: take one off	X eller Delete: tag én af
+CARGO	last
+Already on the Moon	Er allerede på Månen
+Load	Last
+Weight # of # kg	Vægt # af # kg
+Volume # of # m3	Rumfang # af # m3
+Cost # M, funding # M	Pris # M, midler # M
+Route # h, *	Rute # t, *
+your plan (# M)	din plan (# M)
+For *	Til *
+Ready to launch	Klar til start
+equipment #%	udstyr #%
+Nothing works yet	Intet kører endnu
+Power	Strøm
+Made # kW, used # kW	Lavet # kW, brugt # kW
+Batteries # of # kWh	Batterier # af # kWh
+Dust on the arrays: #% lost	Støv på panelerne: #% tabt
+Shell #%, equipment #%	Skal #%, udstyr #%
+Repair it at its panel	Reparer den ved dens panel
+No action needed	Intet at gøre
+FROM THE MOON	Fra Månen
+Sieved soil for printing	Sigtet jord til printning
+Soil already printed	Jord, der er printet
+OXYGEN, WATER AND FOOD	Ilt, vand og mad
+Oxygen	Ilt
+Water	Vand
+Food	Mad
+# days	# dage
+FROM EARTH	Fra Jorden
+Spare parts	Reservedele
+on the lander	på fartøjet
+on the ground	på jorden
+being moved	flyttes
+waits for check-in	venter på registrering
+checked in	registreret
+* #% good	* #% i orden
+Two sources	To kilder
+Walls, pads and dust shields are printed from lunar soil. Everything that must hold air, make power or think comes from Earth.	Vægge, pladser og støvskærme printes af månejord. Alt, der skal holde på luft, lave strøm eller tænke, kommer fra Jorden.
+So far: # t local, # t imported	Indtil nu: # t herfra, # t fra Jorden
+REQUIREMENTS	Krav
+EQUIPMENT TESTS	Prøver af udstyr
+Test the relay satellite	Prøv relæsatellitten
+Test the science set	Prøv måleudstyret
+# hours	# timer
+The expedition	Ekspeditionen
+A crewed landing on the far side of the Moon, out of sight of Earth.	En bemandet landing på Månens bagside, uden for Jordens syn.
+Locked until all ten requirements are ready.	Låst, til alle ti krav er klar.
+Done	Klaret
+Each step needs the one before it. The oxygen plant and the storage turn spare power into liquid oxygen.	Hvert trin kræver det forrige. Iltanlægget og lageret gør overskydende strøm til flydende ilt.
+Power to spare: # kW	Strøm i overskud: # kW
+Steps marked COMING SOON cannot be played yet.	Trin mærket KOMMER SENERE kan ikke spilles endnu.
+COMING SOON	kommer senere
+Lunar exploration	Udforskning af Månen
+# landing places on record	# landingssteder gemt
+Permanent lunar base	Fast månebase
+Stage # of 5	Trin # af 5
+Industry	Industri
+# of 4 works running	# af 4 anlæg kører
+Mining	Minedrift
+# of # t of soil dug	# af # t jord gravet
+Liquid oxygen for engines	Flydende ilt til motorer
+# of # kg stored	# af # kg på lager
+Orbital shipyard	Værft i kredsløb
+Mars transfer vehicle	Skib til Mars
+Uncrewed cargo to Mars	Ubemandet fragt til Mars
+First crew to Mars	Første besætning til Mars
+Orbital shipyard, ITV-01	Værft i kredsløb, ITV-01
+NOW	nu
+Fly to the ship	Flyv til skibet
+# tonnes in lunar orbit	# ton i kredsløb om Månen
+Nothing in orbit yet	Intet i kredsløb endnu
+Nothing is in orbit yet	Der er intet i kredsløb endnu
+Join it by hand: *	Saml den selv: *
+Start the ship: *	Begynd skibet: *
+You fly it	Du flyver
+Leave it to the robot arm	Lad robotarmen gøre det
+Order: *	Bestil: *
+PIECES	dele
+Joined	Samlet
+PROPELLANT	drivmiddel
+On board	Ombord
+TESTS	prøver
+Start, # h	Start, # t
+Start, # hours	Start, # timer
+Running, # h left	Kører, # t tilbage
+Running	Kører
+Passed	Bestået
+# M, # h	# M, # t
+# h	# t
+The ship	Skibet
+128 metres, 459 tonnes with full tanks. It never lands: it stays in space and carries a landing craft.	128 meter, 459 ton med fulde tanke. Det lander aldrig: det bliver i rummet og bærer et landingsfartøj.
+Now: # tonnes, # of # pieces	Nu: # ton, # af # dele
+Joined by you: #. Softest contact # m/s	Samlet af dig: #. Blødeste kontakt # m/s
+Metal from the Moon in the truss: # kg	Metal fra Månen i gitteret: # kg
+Oxygen from the Moon in the tanks: # kg	Ilt fra Månen i tankene: # kg
+A concept based on NASA studies. No ship like this has been built. The flight to Mars comes later.	Et koncept efter NASA-studier. Intet skib som dette er bygget. Rejsen til Mars kommer senere.
+Command module	Kommandomodul
+Three docking ports, the flight deck and the radio room.	Tre koblingsporte, styrehuset og radiorummet.
+Habitat	Beboelsesmodul
+Cabins, galley and exercise room. The storm shelter is in the middle, inside the water tanks.	Kahytter, køkken og motionsrum. Stormlyet ligger i midten, omgivet af vandtankene.
+Laboratory	Laboratorium
+Science and medical module, with the telescope outside.	Modul til forskning og læge, med teleskopet udenpå.
+Airlock and robot arm	Luftsluse og robotarm
+The way outside, stores and the long arm.	Vejen ud, lagre og den lange arm.
+Methane stage	Metantrin
+Two engines for the large burns. The tanks arrive empty.	To motorer til de store forbrændinger. Tankene kommer tomme.
+Truss	Gitterdrager
+55 metres that keep the crew away from the reactor. It carries the xenon tanks and twenty electric thrusters. Metal made on the Moon goes into it.	55 meter, der holder besætningen væk fra reaktoren. Den bærer xenontankene og tyve elektriske dyser. Metal lavet på Månen går ind i den.
+Generators and radiators	Generatorer og radiatorer
+Four turbines and 1,600 square metres of radiator panel, folded for the trip.	Fire turbiner og 1.600 kvadratmeter radiatorpanel, foldet til rejsen.
+Reactor	Reaktor
+The reactor and its shield. It stays cold until departure.	Reaktoren og dens skjold. Den er kold indtil afgang.
+Xenon	Xenon
+124 tonnes for the electric thrusters. All of it comes from Earth.	124 ton til de elektriske dyser. Det hele kommer fra Jorden.
+Methane	Metan
+35 tonnes of fuel for the two engines, from Earth.	35 ton brændstof til de to motorer, fra Jorden.
+125 tonnes. Every kilogram stored at the base is one that Earth does not have to launch.	125 ton. Hvert kilo på lager ved basen er et, som Jorden ikke skal sende op.
+Leak test	Tæthedsprøve
+Every room is filled with air and watched for a day.	Hvert rum fyldes med luft og holdes øje med i et døgn.
+Radio with delay	Radio med forsinkelse
+Messages are held back for 20 minutes, as they will be at Mars.	Beskeder holdes tilbage i 20 minutter, som de bliver det ved Mars.
+Open the radiators	Fold radiatorerne ud
+Sixty-four panels unfold along the truss.	Fireogtres paneler folder sig ud langs gitteret.
+Emergency power	Nødstrøm
+The ship runs without the reactor.	Skibet kører uden reaktoren.
+Shelter drill	Øvelse i stormlyet
+The crew moves into the storm shelter and stays there.	Besætningen går i stormlyet og bliver der.
+Electric thrusters	Elektriske dyser
+All twenty run at low power. Needs xenon.	Alle tyve kører ved lav effekt. Kræver xenon.
+Needs # kg of oxygen for engines	Kræver # kg ilt til motorer
+The last delivery is not finished	Den sidste leverance er ikke færdig
+Nothing left to order	Intet mere at bestille
+# M over budget	# M over budgettet
+After the last piece	Efter den sidste del
+Another test is running	En anden prøve er i gang
+Needs xenon	Kræver xenon
+ITV-01: * joined, # of #	ITV-01: * er samlet, #2 af #3
+ITV-01: the * tanker is at the ship	ITV-01: tankskibet er ved skibet (*)
+ITV-01: * is in lunar orbit and waits for you	ITV-01: * er i kredsløb om Månen og venter på dig
+ITV-01: * on board	ITV-01: * er ombord
+ITV-01: * passed	ITV-01: bestået: *
+ITV-01 is ready	ITV-01 er klar
+*: # h away	*: # t væk
+* waits to be joined	* venter på at blive samlet
+*: # h left	*: # t tilbage
+# of # pieces	# af # dele
+# of # propellant loads	# af # ladninger drivmiddel
+Tests remain	Der mangler prøver
+*: bring it to the ship	*: bring den hen til skibet
+W / S: closer, slower	W / S: tættere på, langsommere
+A / D, Space / C: sideways	A / D, mellemrum / C: til siden
+V: docking camera	V: koblingskamera
+Q: Leave	Q: Forlad
+E: Leave	E: Forlad
+W A S D, Space / C: move	W A S D, mellemrum / C: flyv
+Mouse: look	Mus: se
+X: stop	X: stop
+ITV-01, # tonnes, lunar orbit	ITV-01, #2 ton, kredsløb om Månen
+* joined at # m/s	* samlet ved # m/s
+# of # pieces, # tonnes	# af # dele, # ton
+Too fast: # m/s, the limit is #	For hurtigt: # m/s, grænsen er #
+Off centre: the rings did not hold	Skævt: ringene greb ikke
+The springs pushed the piece away. Line it up and try again	Fjedrene skubbede delen væk. Ret den ind, og prøv igen
+right # m	højre # m
+up # m	op # m
+contact below # m/s	kontakt under # m/s
+Living Quarters	Beboelse
+Beds, a galley and air for the crew	Senge, køkken og luft til besætningen
+Research Laboratory	Forskningslaboratorium
+Turns samples into funding	Gør prøver til midler
+Power Station	Kraftværk
+Solar arrays and batteries for everything	Solpaneler og batterier til det hele
+Resource Plant	Ressourceanlæg
+Makes oxygen from lunar soil and sieves it faster	Laver ilt af månejord og sigter den hurtigere
+Vehicle Garage	Garage
+Keeps the robots working faster, with fewer faults	Får robotterne til at arbejde hurtigere med færre fejl
+Communications Center	Kommunikationscenter
+Guides cargo landers down more exactly	Leder fragtfartøjer mere præcist ned
+Medical Module	Lægemodul
+Treatment room for a permanent crew	Behandlingsrum til en fast besætning
+Lunar Greenhouse	Drivhus
+Grows food, returns water and oxygen	Dyrker mad, giver vand og ilt tilbage
+Material Storage	Materialelager
+Room for 300 tonnes of sieved soil	Plads til 300 ton sigtet jord
+Cargo Landing Zone	Landingsplads til fragt
+Hard surface and dust wall for heavy landers	Fast grund og støvvold til tunge fartøjer
+Construction robots	Byggerobotter
+Printer, digger and carrier	Printer, graver og transportør
+Power equipment	Strømudstyr
+Arrays, batteries, radiator	Paneler, batterier, radiator
+Landing lights and beacon	Landingslys og fyr
+Twelve lamps, one beacon	Tolv lamper, ét fyr
+Mast and dish	Mast og parabol
+Lattice mast, dish, consoles	Gittermast, parabol, konsoller
+Habitat core	Beboelseskerne
+Pressure liner, airlock, life support	Trykskal, luftsluse, livsopretholdelse
+Racks and roof net	Reoler og tagnet
+Shelves, lamps, roof net	Hylder, lamper, tagnet
+Oxygen plant	Iltanlæg
+Two reactors, tanks, conveyor	To reaktorer, tanke, bånd
+Garage equipment	Garageudstyr
+Hoist, tools, charger	Hejs, værktøj, oplader
+Laboratory core	Laboratoriekerne
+Pressure liner, benches, telescope	Trykskal, borde, teleskop
+Medical core	Lægekerne
+Pressure liner, table, scanner	Trykskal, leje, scanner
+Greenhouse core	Drivhuskerne
+Glass vault, racks, lamps, seeds	Glashvælving, reoler, lamper, frø
+Water, 200 kg	Vand, 200 kg
+For the crew and the greenhouse	Til besætningen og drivhuset
+Oxygen, 100 kg	Ilt, 100 kg
+For breathing and filling rooms	Til at ånde og fylde rum
+Food, 30 days	Mad, 30 dage
+Dry food for one person	Tør mad til én person
+Spare parts, 4	Reservedele, 4
+Needed for repairs	Bruges til reparationer
+Relay satellite	Relæsatellit
+For the far side of the Moon. Test it at COMMS-06	Til Månens bagside. Prøv den ved COMMS-06
+Far-side science set	Måleudstyr til bagsiden
+Radio antennas, seismometer, drill. Test it at SCI-02	Radioantenner, seismometer, bor. Prøv det ved SCI-02
+Field camp	Feltlejr
+Small shelter, solar panel, storage for the far side	Lille ly, solpanel og lager til bagsiden
+OBSERVATION LOUNGE	udsigtsrum
+Folded room with a wide window, two seats and a radio	Foldet rum med et bredt vindue, to sæder og en radio
+Small lander. Lands on open ground	Lille fartøj. Lander på åben jord
+Medium lander. Lands on open ground	Mellemstort fartøj. Lander på åben jord
+Heavy lander. Needs LANDING-10	Tungt fartøj. Kræver LANDING-10
+Receive the first cargo lander	Modtag det første fragtfartøj
+Check in the construction robots	Registrer byggerobotterne
+Oxygen in store: # of 250 kg	Ilt på lager: # af 250 kg
+Food in store: # of 60 days	Mad på lager: # af 60 dage
+Science: # of 300	Videnskab: # af 300
+No open faults	Ingen åbne fejl
+Construction robots must land first	Byggerobotterne skal lande først
+Already marked out	Allerede afsat
+Finish the earlier buildings first	Gør de tidligere bygninger færdige først
+One plan is already waiting for the printer	Én plan venter allerede på printeren
+A cargo flight is already under way	En fragtflyvning er allerede undervejs
+The manifest is empty	Fragtlisten er tom
+# kg too heavy	# kg for tung
+# m3 too large	# m3 for stor
+The * needs LANDING-10	* kræver LANDING-10
+One crate from Meridian Station joins this flight	En kasse fra Meridian-stationen kommer med
+* ordered: # items, # kg, # M	* bestilt: # dele, # kg, # M
+* marked out	* er afsat
+The shell is not finished	Skallen er ikke færdig
+Its crate is here but not checked in yet	Kassen er her, men ikke registreret endnu
+Needs from Earth: *	Mangler fra Jorden: *
+*: equipment goes in	*: udstyret kommer ind
+*: damaged in the landing. Order a new one	*: beskadiget i landingen. Bestil en ny
+Checked in: *, #% good	Registreret: *, #% i orden
+Delivery # complete: # of # crates, #% good, # m from the mark. Funding +# M	Leverance # færdig: # af # kasser, #% i orden, # m fra mærket. Midler +# M
+Not delivered	Ikke leveret
+Test running	Prøven kører
+Needs *	Kræver *
+Relay satellite: test started at COMMS-06	Relæsatellit: prøven er begyndt ved COMMS-06
+Far-side science set: test started at SCI-02	Måleudstyr til bagsiden: prøven er begyndt ved SCI-02
+Cargo lander lost: # m/s, # degrees	Fragtfartøj tabt: # m/s, # grader
+The cargo lander is lost, and its load with it	Fragtfartøjet er tabt, og lasten med det
+* down: # m/s, # m from the mark, cargo #% good	* nede: # m/s, # m fra mærket, last #% i orden
+* works. Funding +# M	* kører. Midler +# M
+The outpost is complete	Forposten er færdig
+The research base is complete	Forskningsbasen er færdig
+The settlement is complete	Bosættelsen er færdig
+Nothing to repair	Intet at reparere
+Needs one spare part. Order more from Earth	Kræver en reservedel. Bestil flere fra Jorden
+* repaired	* er repareret
+*: cargo loaded, lift off	*: lasten er ombord, start
+*: on the way to the Moon	*: på vej til Månen
+*: in lunar orbit	*: i kredsløb om Månen
+*: coming down now. Look up	*: på vej ned nu. Se op
+*: # layers printed, # t of local soil	*: # lag printet, # t jord herfra
+*: equipment in place	*: udstyret er på plads
+Relay satellite: test passed	Relæsatellit: prøven er bestået
+Far-side science set: test passed	Måleudstyr til bagsiden: prøven er bestået
+*: complete. Funding +# M	*: færdig. Midler +# M
+no fault	ingen fejl
+air is leaking from the door seal	der siver luft fra dørens pakning
+dust covers the solar arrays	støv dækker solpanelerne
+a moonquake moved the dish	et måneskælv flyttede parabolen
+a drive unit is worn out	en drivenhed er slidt op
+Not started	Ikke begyndt
+Marked out	Afsat
+Printing	Printes
+Shell ready	Skallen er klar
+Fitting out	Indrettes
+Needs cable	Mangler kabel
+Ready for test	Klar til prøve
+Working	Kører
+No flight	Ingen flyvning
+Loading on Earth	Lastes på Jorden
+On the way to the Moon	På vej til Månen
+In lunar orbit	I kredsløb om Månen
+Landing	Lander
+Landed, unloading	Landet, losses
+Unloaded	Losset
+Lost	Tabt
+A cargo lander is coming down. Watch it, or fly it from the base board	Et fragtfartøj er på vej ned. Se på, eller flyv det fra basetavlen
+Check in the crate: *	Registrer kassen: *
+The carrier is unloading the lander	Transportøren losser fartøjet
+Repair *: *	Reparer *
+Test * at its panel	Prøv * ved panelet
+Run a cable from POWER-03 to *	Træk et kabel fra POWER-03 til *
+POWER-03 must work before other buildings get a cable	POWER-03 skal køre, før andre bygninger får kabel
+Bring the equipment into *	Sæt udstyret ind i *
+The robots are on their way. Rest until they arrive	Robotterne er på vej. Hvil, til de kommer
+Order a Hauler with the construction robots	Bestil en Hauler med byggerobotterne
+* waits for: *	* venter på en leverance
+Choose a place for *	Vælg en plads til *
+All ten buildings work. Build up stores and science for the last stage	Alle ti bygninger kører. Fyld lagrene, og saml videnskab til det sidste trin
+All ten buildings work. The settlement is yours to look after	Alle ti bygninger kører. Bosættelsen er din at passe på
+* is being printed. Rest, or look around	* bliver printet. Hvil, eller se dig om
+This plain is yours. Press B for the base board	Sletten er din. Tryk B for basetavlen
+Welcome back to the base	Velkommen tilbage til basen
+No ground data here	Ingen data om jorden her
+Too close to your lander	For tæt på dit fartøj
+Too far from the base	For langt fra basen
+Move # m away from *	Gå # m væk fra *
+The solar arrays stand here	Her står solpanelerne
+A cargo lander stands here	Her står et fragtfartøj
+Too uneven: # cm. The limit is 62	For ujævnt: # cm. Grænsen er 62
+Walk to the place where cargo landers should come down. The stakes show the safe circle	Gå derhen, hvor fragtfartøjer skal lande. Pælene viser den sikre cirkel
+*: walk to the place you want. The stakes show its size, the door faces you	*: gå derhen, hvor den skal stå. Pælene viser størrelsen, døren vender mod dig
+The lander is empty. Check in every crate	Fartøjet er tomt. Registrer hver kasse
+The robots are on the ground. Check in their crate	Robotterne er på jorden. Registrer deres kasse
+E: Hand over the cores   #	E: Aflever kernerne   #
+SAFE TO LAND	sikkert at lande
+E: Set the cargo landing place	E: Sæt landingspladsen til fragt
+NOT SAFE   *	Ikke sikkert   *
+E: Mark out * here	E: Afsæt * her
+E: Check in   *, # kg	E: Registrer   *, # kg
+E: Close the hatch and let the air in	E: Luk lugen, og luk luft ind
+E: Close the hatch and let the air out	E: Luk lugen, og luk luften ud
+AIRLOCK # KPA	luftsluse # kPa
+E: Open the inner hatch	E: Åbn den indre luge
+E: Open the outer hatch	E: Åbn den ydre luge
+TEST RUNNING #%	prøven kører #%
+E: Repair   *	E: Reparer   *
+E: Bring the equipment in	E: Sæt udstyret ind
+E: Connect the cable	E: Tilslut kablet
+Bring a cable from POWER-03	Hent et kabel ved POWER-03
+E: Pressure test	E: Trykprøve
+E: System test	E: Systemprøve
+E: Take a cable reel	E: Tag en kabeltromle
+# cores in the laboratory. Choose a test at the base board, page Geology	# kerner i laboratoriet. Vælg en prøve på basetavlen under Geologi
+Cargo landing place set	Landingspladsen til fragt er valgt
+* marked out. The printer needs # tonnes of soil	* er afsat. Printeren skal bruge # ton jord
+* checked in. It belongs to *	* er registreret
+* checked in	* er registreret
+The equipment unfolds inside the shell. Six hours	Udstyret folder sig ud i skallen. Seks timer
+Take a cable reel at POWER-03 first	Tag først en kabeltromle ved POWER-03
+* has power and data. Test it now	* har strøm og data. Prøv den nu
+Filling the room needs 18 kg of oxygen. Order more	Der skal 18 kg ilt til at fylde rummet. Bestil mere
+Cable reel in hand. Walk to the building without power	Du har kabeltromlen. Gå til bygningen uden strøm
+Suggested place. You may choose another	Forslag til plads. Du kan vælge en anden
+Find a flat place	Find et fladt sted
+Connect the cable at *	Tilslut kablet ved *
+Take a cable reel at POWER-03	Tag en kabeltromle ved POWER-03
+Take the cores to SCI-02	Bring kernerne til SCI-02
+* works. *	* kører. *
+TIME X#	tid x#
+* LAYER # OF #	* lag # af #
+Any key: stop resting	En tast: stop hvilen
+HEIGHT # M	højde # m
+DOWN # M/S	ned # m/s
+SIDE # M/S	til siden # m/s
+TO THE MARK # M	til mærket # m
+W A S D: tilt	W A S D: hæld
+Left stick: tilt	Venstre stik: hæld
+Up / Down: slower / faster	Op / Ned: langsommere / hurtigere
+LT / RT: slower / faster	LT / RT: langsommere / hurtigere
+B: give it back to the computer	B: giv det tilbage til computeren
+* ON FINAL APPROACH	* på sidste indflyvning
+F: fly it yourself	F: flyv det selv
+X: fly it yourself	X: flyv det selv
+Tomas tops up your suit oxygen	Tomas fylder ilt på din dragt
+Mira: If it hums, leave it alone. If it stops humming, call me.	Mira: Hvis den brummer, så lad den være. Hvis den holder op, så kald på mig.
+Mira: I labelled every valve. Somebody has turned the labels round. I will find out who.	Mira: Jeg satte etiket på hver ventil. Nogen har vendt dem om. Jeg finder ud af hvem.
+Mira: That printer has laid forty tonnes and it still asks me if I am sure.	Mira: Den printer har lagt fyrre ton og spørger stadig, om jeg er sikker.
+Mira: Dust in the bearings again. The Moon wants all of this back.	Mira: Støv i lejerne igen. Månen vil have det hele tilbage.
+Mira: You can lend a hand, or you can stand in my light. Both is not possible.	Mira: Du kan give en hånd med, eller du kan stå i lyset. Ikke begge dele.
+Tomas: Drink something. That was a medical opinion.	Tomas: Drik noget. Det var lægens ord.
+Tomas: Your pulse is on my screen, you know. You enjoy driving too much.	Tomas: Jeg har din puls på skærmen, ved du nok. Du er lidt for glad for at køre.
+Tomas: Nobody has been ill for a week. I have started to look at the plants.	Tomas: Ingen har været syg i en uge. Jeg er begyndt at se til planterne.
+Tomas: In one sixth gravity my knees are twenty years old. The rest of me is not.	Tomas: Ved en sjettedel tyngde er mine knæ tyve år. Resten af mig er ikke.
+Tomas: If Mira says she is fine, tell me at once.	Tomas: Hvis Mira siger, at hun har det fint, så sig det til mig med det samme.
+Ines: Walk around that one, please. It has been lying there for three billion years.	Ines: Gå udenom den der, tak. Den har ligget der i tre milliarder år.
+Ines: Grey, you say. There are eleven greys here. I have named them.	Ines: Gråt, siger du. Her er elleve slags gråt. Jeg har givet dem navne.
+Ines: I found a boot print next to my best sample. Size forty four. Yours?	Ines: Jeg fandt et støvleaftryk ved siden af min bedste prøve. Størrelse fireogfyrre. Dit?
+Ines: Listen. Nothing. I never get used to it, and I hope I never do.	Ines: Hør. Ingenting. Jeg vænner mig aldrig til det, og det håber jeg heller ikke, jeg gør.
+Ines: If you see a flash on the plain, mark the direction. New crater, new rocks.	Ines: Ser du et glimt på sletten, så husk retningen. Nyt krater, nye sten.
+Mira: Mira Solberg, engineer. If something breaks, I am already walking.	Mira: Mira Solberg, ingeniør. Går noget i stykker, er jeg allerede på vej.
+Tomas: Tomas Okafor, doctor. Stand close if your air runs low. I carry a spare.	Tomas: Tomas Okafor, læge. Kom tæt på, hvis du mangler luft. Jeg har en ekstra med.
+Ines: Ines Duarte, geologist. I will be out on the plain most days. Wave, and I will wave back.	Ines: Ines Duarte, geolog. Jeg er ude på sletten de fleste dage. Vink, så vinker jeg igen.
+Mira: # metres a second. I heard that one through my boots.	Mira: # meter i sekundet. Den kunne jeg høre gennem støvlerne.
+Tomas: Come and see me about your back. That was not a landing, that was an arrival.	Tomas: Kom forbi med din ryg. Det var ikke en landing, det var en ankomst.
+Ines: You made a very interesting hole. I may publish it.	Ines: Du lavede et meget interessant hul. Måske skriver jeg en artikel om det.
+Mira: Under one metre a second. I checked the log twice. Nicely done.	Mira: Under en meter i sekundet. Jeg tjekkede loggen to gange. Flot klaret.
+Tomas: I did not feel you land. I want that in writing.	Tomas: Jeg mærkede ikke, at du landede. Det vil jeg have på skrift.
+Ines: You hardly moved the dust. Thank you.	Ines: Du flyttede næsten ikke støvet. Tak.
+Mira: * is down and the parts shelf is empty. Order some, would you?	Mira: * står stille, og reservedelshylden er tom. Vil du bestille nogle?
+Mira: * is acting up. I am on it.	Mira: * driller. Jeg er på sagen.
+Tomas: Oxygen stock is low. I would like that fixed before I start to count breaths.	Tomas: Der er ikke meget ilt på lager. Få det ordnet, før jeg begynder at tælle åndedrag.
+Tomas: We are down to the lentils. Morale is a medical matter.	Tomas: Vi er nede ved linserne. Humør er et lægeligt anliggende.
+J: World radio	J: Verdensradio
+L: Lights	L: Lys
+A / D: Other chair	A / D: Den anden stol
+The robots are setting it up, #%	Robotterne stiller det op, #%
+Needs power from POWER-03	Mangler strøm fra POWER-03
+Needs air from HAB-01	Mangler luft fra HAB-01
+E: Go in and sit down	E: Gå ind, og sæt dig
+E: Go into OPS-01	E: Gå ind i OPS-01
+Click: Let go	Klik: Slip
+Click: Pick up	Klik: Tag op
+Right click: Push	Højreklik: Skub
+Engineer	Ingeniør
+Doctor	Læge
+Geologist	Geolog
+Order sent. The lander is being loaded on Earth	Bestillingen er sendt. Fartøjet lastes på Jorden
+Order sent. It launches from Earth	Bestillingen er sendt. Den sendes op fra Jorden
+Planning stopped	Planlægningen er stoppet
+Totals	I alt
+# cargo flights	# fragtflyvninger
+# repairs	# reparationer
+MISSIONS	missioner
+Funding # M, science #	Midler # M, videnskab #
+Listening	Lytter
+One moment	Et øjeblik
+The microphone is off. Turn it on in Options, Audio, Talk to Houston	Mikrofonen er slukket. Slå den til under Indstillinger, Lyd, Tal med Houston
+No microphone found	Ingen mikrofon fundet
+Another program is using the microphone	Et andet program bruger mikrofonen
+Windows does not allow the microphone	Windows tillader ikke mikrofonen
+The microphone is silent. Check it in Windows	Mikrofonen er tavs. Tjek den i Windows
+Windows has no offline speech recognition for English on this computer	Windows har ingen talegenkendelse uden internet til engelsk på denne computer
+Windows has no offline speech recognition for Danish on this computer	Windows har ingen talegenkendelse uden internet til dansk på denne computer
+Windows has no offline speech recognition for Turkish on this computer	Windows har ingen talegenkendelse uden internet til tyrkisk på denne computer

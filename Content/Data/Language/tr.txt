@@ -104,7 +104,7 @@ Where	Nerede
 Why	Neden
 A radio telescope that Earth's noise cannot reach, and ground nobody has seen up close	Dünya'nın gürültüsünün ulaşamadığı bir radyo teleskobu ve kimsenin yakından görmediği bir zemin
 Your task	Görevin
-READY	HAZIR
+Ready	Hazır
 Begin Mission	Göreve başla
 You Are Go	Kalkışa hazırsın
 This flight	Bu uçuş
@@ -424,3 +424,808 @@ Dansk	Dansk
 Türkçe	Türkçe
 Xbox	Xbox
 PlayStation	PlayStation
+COLD COCKPIT	soğuk kokpit
+COLD COCKPIT # / # *	soğuk kokpit # / # *
+D-PAD RIGHT: PRO	yön tuşu sağ: PRO
+ENTER: PRO	Enter: PRO
+STICK: CHOOSE	çubuk: seç
+A: USE	A: kullan
+LOOK AT IT AND CLICK	ona bak ve tıkla
+PRESS Y FOR PANEL MODE	panel modu için Y
+PRESS TAB FOR PANEL MODE	panel modu için Tab
+LOOK RIGHT	sağa bak
+LOOK LEFT	sola bak
+LOOK UP	yukarı bak
+LOOK DOWN	aşağı bak
+Contact	Temas
+Hard	Sert
+Crash	Çakılma
+STEP 1/4   LEAVE ORBIT	adım 1/4   yörüngeden ayrıl
+STEP 2/4   BRAKING   P63	adım 2/4   frenleme   P63
+STEP 3/4   APPROACH   P64	adım 3/4   yaklaşma   P64
+STEP 4/4   LANDING   P66	adım 4/4   iniş   P66
+HOLD RT: FULL THROTTLE	RT basılı tut: tam gaz
+HOLD SHIFT: FULL THROTTLE	Shift basılı tut: tam gaz
+BURNING - KEEP IT THERE	motor yanıyor - öyle tut
+BURN # %	yanma % #
+ALT # M	irtifa # m
+PROGRAM ALARM   1202	program alarmı   1202
+D-PAD LEFT: PRESS RSET	yön tuşu sol: RSET'e bas
+R KEY: PRESS RSET	R tuşu: RSET'e bas
+COMPUTER OVERLOAD - WE ARE STILL GO	bilgisayar aşırı yüklü - devam ediyoruz
+Alarm	Alarm
+CONTACT LIGHT - ENGINE STOP	temas ışığı - motoru durdur
+HANDS OFF	elini çek
+RT: SLOW TO 1.5 M/S	RT: 1,5 m/s'ye yavaşla
+SHIFT: SLOW TO 1.5 M/S	Shift: 1,5 m/s'ye yavaşla
+DESCENT FUEL	alçalma yakıtı
+DESCENT FUEL   0 %	alçalma yakıtı   % 0
+TANKS DRY - KEEP HER LEVEL	tanklar boş - aracı düz tut
+ALT # M   DOWN # M/S	irtifa # m   aşağı # m/s
+ALT # M   DOWN #   DRIFT # M/S	irtifa # m   aşağı #   kayma # m/s
+ALT # M   DOWN # M/S   THROTTLE # %	irtifa # m   aşağı # m/s   gaz % #
+A BUTTON: SILENCE MASTER ALARM	A: ana alarmı sustur
+R KEY: SILENCE MASTER ALARM	R tuşu: ana alarmı sustur
+*: THROTTLE UP TO # %	*: gazı % # yap, artır
+*: THROTTLE DOWN TO # %	*: gazı % # yap, azalt
+SHIFT	Shift
+CTRL	Ctrl
+Fast	Hızlı
+Slow	Yavaş
+LT: THROTTLE DOWN TO IDLE	LT: gazı rölantiye indir
+CTRL: THROTTLE DOWN TO IDLE	Ctrl: gazı rölantiye indir
+DRIFTING LEFT - STICK RIGHT	sola kayıyor - çubuk sağa
+DRIFTING RIGHT - STICK LEFT	sağa kayıyor - çubuk sola
+DRIFTING BACK - STICK FORWARD	geri kayıyor - çubuk ileri
+DRIFTING FORWARD - STICK BACK	ileri kayıyor - çubuk geri
+DRIFTING LEFT - HOLD D	sola kayıyor - D basılı tut
+DRIFTING RIGHT - HOLD A	sağa kayıyor - A basılı tut
+DRIFTING BACK - HOLD W	geri kayıyor - W basılı tut
+DRIFTING FORWARD - HOLD S	ileri kayıyor - S basılı tut
+BEACONS RIGHT - STICK RIGHT	işaretler sağda - çubuk sağa
+BEACONS LEFT - STICK LEFT	işaretler solda - çubuk sola
+BEACONS AHEAD - STICK FORWARD	işaretler ileride - çubuk ileri
+BEACONS RIGHT - HOLD D	işaretler sağda - D basılı tut
+BEACONS LEFT - HOLD A	işaretler solda - A basılı tut
+BEACONS AHEAD - HOLD W	işaretler ileride - W basılı tut
+EASE OFF - STICK BACK	hızı kes - çubuk geri
+EASE OFF - HOLD S	hızı kes - S basılı tut
+Drift	Kayma
+COMPUTER HAS THROTTLE - STAY LEVEL	gaz bilgisayarda - düz kal
+ON PROFILE - HOLD THIS RATE	doğru hızda - böyle devam
+BEACONS # M	işaretler # m
+AHEAD	ileride
+BEHIND	geride
+RIGHT	sağda
+LEFT	solda
+AHEAD #	ileri #
+BEHIND #	geri #
+RIGHT #	sağ #
+LEFT #	sol #
+RIGHT >	sağ >
+< LEFT	< sol
+RADAR LOST - ALTITUDE ESTIMATED	radar yok - irtifa tahminî
+D-PAD RIGHT (PRO): FLY AGAIN	yön tuşu sağ (PRO): yeniden uç
+ENTER (PRO): FLY AGAIN	Enter (PRO): yeniden uç
+D-PAD RIGHT (PRO): TAKE THE CREW HOME	yön tuşu sağ (PRO): mürettebatı eve götür
+ENTER (PRO): TAKE THE CREW HOME	Enter (PRO): mürettebatı eve götür
+TOUCHED DOWN AT # M/S - LIMIT #	# m/s ile kondu - sınır #
+DRIFTING # M/S - LIMIT #	# m/s kayma - sınır #
+TILTED # DEG - LIMIT #	# derece eğim - sınır #
+DESCENT FUEL EXHAUSTED	alçalma yakıtı bitti
+LANDER TIPPED OVER ON THE SLOPE	araç yamaçta devrildi
+DOWN # M/S   DRIFT #   FUEL # %	aşağı # m/s   kayma #   yakıt % #
+MISSION SUCCESS	görev başarılı
+HARD LANDING - CREW SAFE	sert iniş - mürettebat güvende
+MISSION FAILED	görev başarısız
+DOWN SAFE - TOO FAR FROM THE BEACONS	güvenle indi - işaretlere çok uzak
+LAUNCH CHECKLIST	fırlatma listesi
+LAUNCH CHECKLIST # / # *	fırlatma listesi # / # *
+ALL SYSTEMS READY	bütün sistemler hazır
+ENTER: GO FOR LAUNCH	Enter: kalkış onayı
+COUNTDOWN	geri sayım
+T MINUS #	T eksi #
+ACCESS ARM CLEAR	köprü çekildi
+WATER IS ON	su açıldı
+IGNITION	ateşleme
+FIRST STAGE	birinci kademe
+SECOND STAGE	ikinci kademe
+THIRD STAGE	üçüncü kademe
+LAUNCH	kalkış
+W / S: FOLLOW THE ARROW	W / S: oku izle
+ON THE LINE	hat üzerinde
+# G   GUIDANCE FLYING	# g   bilgisayar uçuruyor
+FUEL #%   GUIDANCE FLYING	yakıt %#   bilgisayar uçuruyor
+BROKE UP IN THICK AIR	yoğun havada parçalandı
+KEEP THE ARROW SMALL BELOW 30 KM	30 km'nin altında oku küçük tut
+FELL BACK TO EARTH	Dünya'ya geri düştü
+RAISE THE NOSE WHEN THE ARROW POINTS UP	ok yukarı bakınca burnu kaldır
+FUEL GONE BEFORE ORBIT	yörüngeden önce yakıt bitti
+STAY CLOSER TO THE LINE	hatta daha yakın kal
+ORBIT TOO LOW	yörünge çok alçak
+CLIMB HIGHER BEFORE SHUTDOWN	motor durmadan önce daha yükseğe çık
+EARTH ORBIT # X # KM	Dünya yörüngesi # x # km
+FUEL #%	yakıt %#
+BATT #%	akü %#
+O2 #%	O2 %#
+DEPARTURE BURN IN	ayrılışa
+M: VISIT THE STATION FIRST	M: önce istasyona uğra
+TURN TO THE BURN ATTITUDE	ateşleme yönüne dön
+ALIGNED   BURN IN	hizalı   ateşlemeye
+ENTER AT ZERO	sıfırda Enter
+ENTER: IGNITE NOW	Enter: şimdi ateşle
+MISSED THE DEPARTURE WINDOW	ayrılış penceresi kaçtı
+PRESS ENTER WHEN THE COUNT REACHES ZERO	sayım sıfıra gelince Enter'a bas
+DEPARTURE BURN	ayrılış ateşlemesi
+HIGH POINT *	en yüksek nokta *
+ESCAPE	kurtuldu
+HOLD THE ATTITUDE	duruşu koru
+THRUST GOOD   FUEL #%	itki iyi   yakıt %#
+THRUST GOOD	itki iyi
+NOT ENOUGH SPEED FOR THE MOON	Ay için hız yetmedi
+HOLD THE BURN ATTITUDE	ateşleme boyunca duruşu koru
+OUTBOUND TO THE MOON	Ay'a gidiş
+HOMEWARD BOUND	eve dönüş
+EARTH *	Dünya *
+MOON *	Ay *
+EARTH *   MOON *	Dünya ve Ay
+MAIN BUS B OFF   BATT #%	B barası kapalı   akü %#
+MAIN BUS B - RESET ON	B barası - yeniden aç
+BATTERIES RAN DOWN	aküler bitti
+SWITCH MAIN BUS B BACK ON	B barasını yeniden aç
+COURSE CORRECTION	rota düzeltmesi
+ENTRY ANGLE TRIM	giriş açısı ayarı
+MOON PASS # KM   WANT 110	Ay geçişi # km   hedef 110
+NO MOON PASS   WANT 110 KM	Ay geçişi yok   hedef 110 km
+ENTRY # DEG   WANT -6.50	giriş # derece   hedef -6,50
+GOOD   ENTER: CONTINUE	iyi   Enter: devam
+HOLD W: SPEED UP	W basılı tut: hızlan
+HOLD S: SLOW DOWN	S basılı tut: yavaşla
+HIT THE MOON	Ay'a çarptı
+HIT THE ATMOSPHERE	atmosfere çarptı
+CORRECT THE COURSE WITH W AND S	rotayı W ve S ile düzelt
+FLEW PAST THE MOON	Ay'ı geçip gitti
+SET THE MOON PASS TO 110 KM	Ay geçişini 110 km'ye ayarla
+MISSED THE ENTRY CORRIDOR	giriş koridorunu kaçırdı
+TRIM THE ENTRY ANGLE TO -6.5	giriş açısını -6,5'e ayarla
+MISSED EARTH	Dünya'yı kaçırdı
+LUNAR ORBIT INSERTION	Ay yörüngesine giriş
+TURN ENGINE FORWARD	motoru öne çevir
+NO CAPTURE. SWUNG AROUND THE MOON	yakalanmadı. Ay'ın çevresinden savruldu
+IGNITE WHEN THE COUNT REACHES ZERO	sayım sıfıra gelince ateşle
+INSERTION BURN   FUEL #%	yörünge ateşlemesi   yakıt %#
+CAPTURED   HIGH POINT	yakalandı   en yüksek nokta
+BRAKING   NO SIGNAL FROM EARTH	frenleme   Dünya'dan sinyal yok
+FUEL GONE BEFORE CAPTURE	yakalanmadan yakıt bitti
+LUNAR ORBIT # X # KM	Ay yörüngesi # x # km
+LUNAR ORBIT # KM	Ay yörüngesi # km
+MISSION *	görev *
+PREPARING THE LANDER	iniş aracı hazırlanıyor
+ENTER: UNDOCK AND DESCEND	Enter: ayrıl ve alçal
+SURFACE OPERATIONS	yüzey çalışması
+CREW OUTSIDE	mürettebat dışarıda
+SUIT OXYGEN GONE	giysi oksijeni bitti
+TURN BACK WHEN THE WARNING SOUNDS	uyarı sesi gelince geri dön
+LUNAR ASCENT	Ay'dan kalkış
+HATCH CLOSED   CABIN SEALED	kapak kapalı   kabin sızdırmaz
+ASCENT ENGINE - ARM	kalkış motoru - hazırla
+ENGINE ARMED	motor hazır
+ENTER: LIFT OFF	Enter: kalk
+CRASHED AFTER LIFT OFF	kalkıştan sonra çakıldı
+KEEP THE NOSE UP UNTIL 2 KM	2 km'ye kadar burnu yukarıda tut
+DID NOT REACH ORBIT	yörüngeye ulaşamadı
+FOLLOW THE ARROW DURING THE CLIMB	tırmanırken oku izle
+DOCKING   AUTOPILOT	kenetlenme   otopilot
+DOCKING	kenetlenme
+RANGE # M   CLOSING # M/S	uzaklık # m   yaklaşma # m/s
+TOO FAST   CTRL: SLOW DOWN	çok hızlı   Ctrl: yavaşla
+OFF CENTER # M	merkezden # m
+SHIFT: MOVE CLOSER	Shift: yaklaş
+CENTERED   HOLD THIS SPEED	ortada   bu hızı koru
+HIT THE COMMAND SHIP	komuta gemisine çarptı
+STAY UNDER 0.45 M/S AT CONTACT	temasta 0,45 m/s'nin altında kal
+THRUSTER FUEL GONE	itici yakıtı bitti
+USE SHORT BURSTS	kısa kısa ateşle
+FUEL # KG	yakıt # kg
+HOMEWARD BURN IN	eve dönüş ateşlemesine
+MISSED THE WINDOW HOME	eve dönüş penceresi kaçtı
+HOMEWARD BURN	eve dönüş ateşlemesi
+# OF # M/S   FUEL # KG	# / # m/s   yakıt # kg
+NOT ENOUGH FUEL TO GO HOME	eve dönecek yakıt yok
+KEEP CORRECTIONS SMALL	düzeltmeleri küçük tut
+ENTER: TRY AGAIN FROM HERE	Enter: buradan yeniden dene
+NO RADIO CONTACT	telsiz bağlantısı yok
+SIGNAL FROM EARTH #%	Dünya'dan sinyal %#
+HOLD IT THERE	öyle tut
+TURN THE ANTENNA TO EARTH	anteni Dünya'ya çevir
+Orbit	Yörünge
+# x # km      Planned 185 x 185	# x # km      Plan # x #
+Peak load	En yüksek yük
+Places	Yerler
+# landing sites on record	# iniş yeri kayıtlı
+# m/s, # m off center	# m/s, merkezden # m
+Moon pass	Ay geçişi
+# km from plan	plandan # km sapma
+Power restored	Elektrik geri geldi
+Radio restored	Telsiz geri geldi
+After # s	# saniye sonra
+Ship tank	Gemi tankı
+# of # kg	# / # kg
+Supplies	Malzeme
+Not all stowed	Hepsi yerleştirilmedi
+Three crates stowed	Üç kasa yerleştirildi
+Station	İstasyon
+# complete deliveries	# eksiksiz teslimat
+Lunar orbit	Ay yörüngesi
+Fuel left	Kalan yakıt
+FLIGHT COMPLETE	uçuş tamamlandı
+ENTER: EVALUATION	Enter: değerlendirme
+Breccia	breş
+Basalt	bazalt
+Anorthosite	anortozit
+Impact glass	çarpma camı
+Olivine	olivin
+Breccia. Broken pieces, welded together by an old impact.	Breş. Eski bir çarpmanın birbirine kaynattığı kırık parçalar.
+Basalt. Cooled lava, dark and heavy, full of tiny bubbles.	Bazalt. Soğumuş lav; koyu, ağır, minik kabarcıklarla dolu.
+Anorthosite. Pale rock from the Moon's first crust.	Anortozit. Ay'ın ilk kabuğundan açık renkli kaya.
+Impact glass. Soil that melted in a flash, with orange beads.	Çarpma camı. Bir anda eriyen toprak, içinde turuncu boncuklar.
+Olivine. Green crystals that formed deep below the surface.	Olivin. Yüzeyin çok altında oluşmuş yeşil kristaller.
+Carry it # m farther. Lift-off would blow it over here	# m daha uzağa taşı. Burada kalkış onu devirir
+Too far. The cable will not reach	Çok uzak. Kablo yetişmez
+Find flatter ground. Slope # degrees	Daha düz bir yer bul. Eğim # derece
+E: Set up the station here	E: İstasyonu buraya kur
+Carry the science station to flat ground	Bilim istasyonunu düz bir yere taşı
+Fill the suit at the lander or the shelter	Giysiyi araçta ya da sığınakta doldur
+Fill the suit at the lander or inside a building	Giysiyi araçta ya da bir yapının içinde doldur
+Look around. Return to the ladder when you are done	Çevrene bak. İşin bitince merdivene dön
+Collect the first sample, in case you must leave early	Erken ayrılman gerekirse diye ilk örneği topla
+Plant the mission pennant	Görev flamasını dik
+Pick up the science station beside the lander	Aracın yanındaki bilim istasyonunu al
+Place the seismometer near the station	Sismometreyi istasyonun yakınına koy
+Inspect the landing gear and the engine	İniş takımını ve motoru incele
+Collect samples   # of 5	Örnek topla   # / 5
+All work done. Return to the ladder	Bütün iş bitti. Merdivene dön
+Low oxygen. Return to the ladder	Oksijen az. Merdivene dön
+Science station running. It will keep sending data after you leave.	Bilim istasyonu çalışıyor. Sen gidince de veri gönderecek.
+It would weigh 70 kg on Earth. Here it feels like 12.	Dünya'da 70 kg gelirdi. Burada 12 gibi.
+Seismometer level and covered. It can feel a footstep from here.	Sismometre düz ve örtülü. Buradan bir adımı bile duyar.
+Touchdown # m/s, tilt # degrees. *	Temas # m/s, eğim # derece. *
+The gear struts are crushed but holding.	İniş ayakları ezilmiş ama taşıyor.
+The gear struts are barely compressed.	İniş ayakları neredeyse hiç sıkışmamış.
+She leans, but the ascent stage can correct for it.	Yan yatıyor ama kalkış kademesi bunu düzeltir.
+The engine bell is clear of the ground.	Motor çanı yere değmiyor.
+No wind will ever move it. The folds are from the journey.	Onu hiçbir rüzgâr oynatmayacak. Kıvrımlar yolculuktan kalma.
+E: Collect the *	E: Topla: *
+E: Pick up the station	E: İstasyonu al
+E: Place the seismometer	E: Sismometreyi koy
+E: Plant the pennant	E: Flamayı dik
+E: Inspect the lander	E: Aracı incele
+E: Climb aboard	E: Araca bin
+E: Climb aboard and end the surface work	E: Araca bin ve yüzey çalışmasını bitir
+E: Step off	E: İn
+Filling the suit	Giysi doluyor
+E: End this visit	E: Ziyareti bitir
+OXYGEN #%	oksijen %#
+LANDER # M	araç # m
+Science #	Bilim #
+The rover unfolds by its own springs. 210 kg on Earth, 35 here.	Gezici kendi yaylarıyla açılıyor. Dünya'da 210 kg, burada 35.
+E: Look at the landing leg	E: İniş ayağına bak
+E: Drive the rover	E: Geziciyi sür
+E: Unfold the rover	E: Geziciyi aç
+E: Check your old station	E: Eski istasyonuna bak
+LANDER # M *	araç # m *
+ROVER # M *	gezici # m *
+RECEIVER   NO UNKNOWN SIGNALS	alıcı   bilinmeyen sinyal yok
+RECEIVER	alıcı
+B: Base board	B: Üs panosu
+D-pad left: Base board	Yön tuşu sol: Üs panosu
+Base Board	Üs panosu
+DAY # #:# *	#. gün #:# *
+DAY #	#. gün
+FUNDING # M	bütçe # M
+LUNAR OUTPOST	Ay karakolu
+RESEARCH BASE	araştırma üssü
+PERMANENT SETTLEMENT	kalıcı yerleşim
+STAGE 1   INITIAL LANDING SITE	aşama 1   ilk iniş yeri
+STAGE 2   SURVIVAL INFRASTRUCTURE	aşama 2   hayatta kalma altyapısı
+STAGE 3   INDUSTRIAL DEVELOPMENT	aşama 3   sanayi
+STAGE 4   PERMANENT SETTLEMENT	aşama 4   kalıcı yerleşim
+STAGE 5   ADVANCED OUTPOST	aşama 5   gelişmiş karakol
+ALL FIVE STAGES COMPLETE	beş aşama da tamam
+Up / Down: choose	Yukarı / Aşağı: seç
+D-pad: choose	Yön tuşları: seç
+E or Enter: open	E ya da Enter: aç
+Q or Backspace: back	Q ya da Backspace: geri
+B: close	B: kapat
+D-pad left: close	Yön tuşu sol: kapat
+A: open	A: aç
+B: back	B: geri
+Build	İnşa et
+# of 10 working	# / 10 çalışıyor
+Cargo from Earth	Dünya'dan kargo
+Systems	Sistemler
+# of # kW used	# / # kW kullanılıyor
+Stock	Depo
+# t of soil ready	# t toprak hazır
+Geology	Jeoloji
+# of # sites known	# / # yer biliniyor
+Survey can start	Tarama başlayabilir
+Processing plant	İşleme tesisi
+Needs ISRU-04 and STORAGE-09	ISRU-04 ve STORAGE-09 gerekir
+Stopped	Durdu
+Base Log	Üs günlüğü
+Operation Dark Horizon	Dark Horizon Harekâtı
+Authorized	Onaylandı
+Locked, # of #	Kilitli, # / #
+Project Ares Gate	Ares Gate Projesi
+From the Moon to Mars	Ay'dan Mars'a
+Rest until something happens	Bir şey olana kadar dinlen
+Time runs fast	Zaman hızlı akar
+Next step	Sıradaki adım
+This stage	Bu aşama
+*: done	*: tamam
+*: layer # of #	*: katman # / #
+Made here: # t of printed soil	Burada yapılan: # t basılmış toprak
+Brought from Earth: # t	Dünya'dan gelen: # t
+Printing #%	Basılıyor %#
+LOCAL: # t of printed soil, # layers	YEREL: # t basılmış toprak, # katman
+FROM EARTH: *, # t	DÜNYA'DAN: *, # t
+Uses # kW	# kW harcar
+Makes up to 62 kW	62 kW'a kadar üretir
+Funding when it works: # M	Çalışınca bütçe: # M
+E: choose a place on the ground	E: yerde bir yer seç
+under way	yolda
+Tracking	İzleme
+Landing in # hours	# saat sonra inecek
+Manifest	Yük listesi
+Total # kg	Toplam # kg
+CHOOSE A CARGO LANDER	Kargo aracı seç
+LANDING PLACE	İniş yeri
+Choose the landing place	İniş yerini seç
+LANDING-10 is used	LANDING-10 kullanılıyor
+Your place is set	Yerin belirlendi
+The computer picks flat ground	Bilgisayar düz bir yer seçer
+Walk to a flat place and check it. The circle must be level and clear of buildings	Düz bir yere yürü ve bak. Daire düz olmalı, içinde yapı olmamalı
+A landing within 5 m of the mark earns the full delivery bonus	İşarete 5 m'den yakın iniş tam ikramiye getirir
+Carries # kg and # m3	# kg ve # m3 taşır
+Loading 18 h, launch, 74 h to the Moon, 6 h in orbit	Yükleme 18 sa, fırlatma, Ay'a 74 sa, yörüngede 6 sa
+A touchdown above 2.5 m/s damages the cargo	2,5 m/s üstünde temas yüke zarar verir
+Courier, Hauler and Percheron are vehicles of the Aether9 story. No such landers exist today	Courier, Hauler ve Percheron, Aether9 hikâyesinin araçlarıdır. Bugün böyle araçlar yok
+Manifest   *	Yük listesi   *
+E or Enter: load one	E ya da Enter: bir tane yükle
+X or Delete: take one off	X ya da Delete: birini çıkar
+CARGO	yük
+Already on the Moon	Zaten Ay'da
+Load	Yük
+Weight # of # kg	Ağırlık # / # kg
+Volume # of # m3	Hacim # / # m3
+Cost # M, funding # M	Ücret # M, bütçe # M
+Route # h, *	Yol # sa, *
+your plan (# M)	senin planın (# M)
+For *	İçin: *
+Ready to launch	Kalkışa hazır
+equipment #%	donanım %#
+Nothing works yet	Henüz hiçbir şey çalışmıyor
+Power	Elektrik
+Made # kW, used # kW	Üretilen # kW, harcanan # kW
+Batteries # of # kWh	Aküler # / # kWh
+Dust on the arrays: #% lost	Panellerde toz: %# kayıp
+Shell #%, equipment #%	Kabuk %#, donanım %#
+Repair it at its panel	Kendi panelinden onar
+No action needed	Yapılacak bir şey yok
+FROM THE MOON	Ay'dan
+Sieved soil for printing	Baskı için elenmiş toprak
+Soil already printed	Basılmış toprak
+OXYGEN, WATER AND FOOD	Oksijen, su ve yiyecek
+Oxygen	Oksijen
+Water	Su
+Food	Yiyecek
+# days	# gün
+FROM EARTH	Dünya'dan
+Spare parts	Yedek parça
+on the lander	araçta
+on the ground	yerde
+being moved	taşınıyor
+waits for check-in	kayıt bekliyor
+checked in	kayıtlı
+* #% good	* %# sağlam
+Two sources	İki kaynak
+Walls, pads and dust shields are printed from lunar soil. Everything that must hold air, make power or think comes from Earth.	Duvarlar, pistler ve toz kalkanları Ay toprağından basılır. Hava tutan, elektrik üreten ya da düşünen her şey Dünya'dan gelir.
+So far: # t local, # t imported	Şimdiye dek: # t yerel, # t Dünya'dan
+REQUIREMENTS	Gerekenler
+EQUIPMENT TESTS	Donanım denemeleri
+Test the relay satellite	Aktarma uydusunu dene
+Test the science set	Bilim setini dene
+# hours	# saat
+The expedition	Sefer
+A crewed landing on the far side of the Moon, out of sight of Earth.	Ay'ın arka yüzüne, Dünya'nın göremediği yere insanlı iniş.
+Locked until all ten requirements are ready.	On şartın hepsi hazır olana kadar kilitli.
+Done	Tamam
+Each step needs the one before it. The oxygen plant and the storage turn spare power into liquid oxygen.	Her adım bir öncekini gerektirir. Oksijen tesisi ve depo, artan elektriği sıvı oksijene çevirir.
+Power to spare: # kW	Artan elektrik: # kW
+Steps marked COMING SOON cannot be played yet.	YAKINDA yazan adımlar henüz oynanamaz.
+COMING SOON	yakında
+Lunar exploration	Ay keşfi
+# landing places on record	# iniş yeri kayıtlı
+Permanent lunar base	Kalıcı Ay üssü
+Stage # of 5	Aşama # / 5
+Industry	Sanayi
+# of 4 works running	# / 4 tesis çalışıyor
+Mining	Madencilik
+# of # t of soil dug	# / # t toprak kazıldı
+Liquid oxygen for engines	Motorlar için sıvı oksijen
+# of # kg stored	# / # kg depoda
+Orbital shipyard	Yörünge tersanesi
+Mars transfer vehicle	Mars yolculuk gemisi
+Uncrewed cargo to Mars	Mars'a insansız kargo
+First crew to Mars	Mars'a ilk mürettebat
+Orbital shipyard, ITV-01	Yörünge tersanesi, ITV-01
+NOW	şimdi
+Fly to the ship	Gemiye uç
+# tonnes in lunar orbit	Ay yörüngesinde # ton
+Nothing in orbit yet	Yörüngede henüz bir şey yok
+Nothing is in orbit yet	Yörüngede henüz bir şey yok
+Join it by hand: *	Elle birleştir: *
+Start the ship: *	Gemiyi başlat: *
+You fly it	Sen uçurursun
+Leave it to the robot arm	Robot kola bırak
+Order: *	Sipariş ver: *
+PIECES	parçalar
+Joined	Birleşti
+PROPELLANT	yakıt
+On board	Gemide
+TESTS	denemeler
+Start, # h	Başlat, # sa
+Start, # hours	Başlat, # saat
+Running, # h left	Sürüyor, # sa kaldı
+Running	Sürüyor
+Passed	Geçti
+# M, # h	# M, # sa
+# h	# sa
+The ship	Gemi
+128 metres, 459 tonnes with full tanks. It never lands: it stays in space and carries a landing craft.	128 metre, tanklar doluyken 459 ton. Hiç inmez: uzayda kalır ve bir iniş aracı taşır.
+Now: # tonnes, # of # pieces	Şimdi: # ton, # / # parça
+Joined by you: #. Softest contact # m/s	Senin birleştirdiğin: #. En yumuşak temas # m/s
+Metal from the Moon in the truss: # kg	Kafesteki Ay metali: # kg
+Oxygen from the Moon in the tanks: # kg	Tanklardaki Ay oksijeni: # kg
+A concept based on NASA studies. No ship like this has been built. The flight to Mars comes later.	NASA çalışmalarına dayanan bir tasarım. Böyle bir gemi yapılmadı. Mars uçuşu daha sonra gelecek.
+Command module	Komuta modülü
+Three docking ports, the flight deck and the radio room.	Üç kenetlenme kapısı, uçuş güvertesi ve telsiz odası.
+Habitat	Yaşam modülü
+Cabins, galley and exercise room. The storm shelter is in the middle, inside the water tanks.	Kamaralar, mutfak ve spor odası. Fırtına sığınağı ortada, su tanklarının içinde.
+Laboratory	Laboratuvar
+Science and medical module, with the telescope outside.	Bilim ve sağlık modülü, teleskobu dışında.
+Airlock and robot arm	Hava kilidi ve robot kol
+The way outside, stores and the long arm.	Dışarı çıkış, depolar ve uzun kol.
+Methane stage	Metan kademesi
+Two engines for the large burns. The tanks arrive empty.	Büyük ateşlemeler için iki motor. Tanklar boş gelir.
+Truss	Kafes gövde
+55 metres that keep the crew away from the reactor. It carries the xenon tanks and twenty electric thrusters. Metal made on the Moon goes into it.	Mürettebatı reaktörden uzak tutan 55 metre. Ksenon tanklarını ve yirmi elektrikli iticiyi taşır. Ay'da yapılan metal burada kullanılır.
+Generators and radiators	Üreteçler ve radyatörler
+Four turbines and 1,600 square metres of radiator panel, folded for the trip.	Dört türbin ve yolculuk için katlanmış 1.600 metrekare radyatör paneli.
+Reactor	Reaktör
+The reactor and its shield. It stays cold until departure.	Reaktör ve kalkanı. Ayrılışa kadar soğuk kalır.
+Xenon	Ksenon
+124 tonnes for the electric thrusters. All of it comes from Earth.	Elektrikli iticiler için 124 ton. Hepsi Dünya'dan gelir.
+Methane	Metan
+35 tonnes of fuel for the two engines, from Earth.	İki motor için 35 ton yakıt, Dünya'dan.
+125 tonnes. Every kilogram stored at the base is one that Earth does not have to launch.	125 ton. Üste biriken her kilogram, Dünya'nın fırlatmasına gerek kalmayan bir kilogramdır.
+Leak test	Sızdırmazlık denemesi
+Every room is filled with air and watched for a day.	Her oda havayla doldurulur ve bir gün izlenir.
+Radio with delay	Gecikmeli telsiz
+Messages are held back for 20 minutes, as they will be at Mars.	İletiler 20 dakika bekletilir; Mars'ta da böyle olacak.
+Open the radiators	Radyatörleri aç
+Sixty-four panels unfold along the truss.	Kafes boyunca altmış dört panel açılır.
+Emergency power	Acil durum elektriği
+The ship runs without the reactor.	Gemi reaktörsüz çalışır.
+Shelter drill	Sığınak tatbikatı
+The crew moves into the storm shelter and stays there.	Mürettebat fırtına sığınağına geçer ve orada kalır.
+Electric thrusters	Elektrikli iticiler
+All twenty run at low power. Needs xenon.	Yirmisi de düşük güçte çalışır. Ksenon gerekir.
+Needs # kg of oxygen for engines	Motorlar için # kg oksijen gerekir
+The last delivery is not finished	Son teslimat bitmedi
+Nothing left to order	Sipariş edilecek bir şey kalmadı
+# M over budget	Bütçeyi # M aşıyor
+After the last piece	Son parçadan sonra
+Another test is running	Başka bir deneme sürüyor
+Needs xenon	Ksenon gerekir
+ITV-01: * joined, # of #	ITV-01: * birleşti, #2 / #3
+ITV-01: the * tanker is at the ship	ITV-01: tanker geminin yanında (*)
+ITV-01: * is in lunar orbit and waits for you	ITV-01: * Ay yörüngesinde, seni bekliyor
+ITV-01: * on board	ITV-01: * gemide
+ITV-01: * passed	ITV-01: geçti: *
+ITV-01 is ready	ITV-01 hazır
+*: # h away	*: # sa uzakta
+* waits to be joined	* birleştirilmeyi bekliyor
+*: # h left	*: # sa kaldı
+# of # pieces	# / # parça
+# of # propellant loads	# / # yakıt yükü
+Tests remain	Denemeler kaldı
+*: bring it to the ship	*: gemiye getir
+W / S: closer, slower	W / S: yaklaş, yavaşla
+A / D, Space / C: sideways	A / D, boşluk / C: yana
+V: docking camera	V: yanaşma kamerası
+Q: Leave	Q: Çık
+E: Leave	E: Çık
+W A S D, Space / C: move	W A S D, boşluk / C: hareket
+Mouse: look	Fare: bak
+X: stop	X: dur
+ITV-01, # tonnes, lunar orbit	ITV-01, #2 ton, Ay yörüngesi
+* joined at # m/s	* birleşti, # m/s
+# of # pieces, # tonnes	# / # parça, # ton
+Too fast: # m/s, the limit is #	Çok hızlı: # m/s, sınır #
+Off centre: the rings did not hold	Merkezde değil: halkalar tutmadı
+The springs pushed the piece away. Line it up and try again	Yaylar parçayı geri itti. Hizala ve yeniden dene
+right # m	sağ # m
+up # m	yukarı # m
+contact below # m/s	temas # m/s altında
+Living Quarters	Yaşam alanı
+Beds, a galley and air for the crew	Mürettebata yatak, mutfak ve hava
+Research Laboratory	Araştırma laboratuvarı
+Turns samples into funding	Örnekleri bütçeye çevirir
+Power Station	Elektrik santrali
+Solar arrays and batteries for everything	Her şey için güneş panelleri ve aküler
+Resource Plant	Kaynak tesisi
+Makes oxygen from lunar soil and sieves it faster	Ay toprağından oksijen yapar, toprağı daha hızlı eler
+Vehicle Garage	Araç garajı
+Keeps the robots working faster, with fewer faults	Robotlar daha hızlı ve daha az arızayla çalışır
+Communications Center	İletişim merkezi
+Guides cargo landers down more exactly	Kargo araçlarını daha isabetli indirir
+Medical Module	Sağlık modülü
+Treatment room for a permanent crew	Kalıcı mürettebat için tedavi odası
+Lunar Greenhouse	Ay serası
+Grows food, returns water and oxygen	Yiyecek yetiştirir, su ve oksijen geri verir
+Material Storage	Malzeme deposu
+Room for 300 tonnes of sieved soil	300 ton elenmiş toprak için yer
+Cargo Landing Zone	Kargo iniş alanı
+Hard surface and dust wall for heavy landers	Ağır araçlar için sert zemin ve toz duvarı
+Construction robots	İnşaat robotları
+Printer, digger and carrier	Yazıcı, kazıcı ve taşıyıcı
+Power equipment	Elektrik donanımı
+Arrays, batteries, radiator	Paneller, aküler, radyatör
+Landing lights and beacon	İniş ışıkları ve işaret
+Twelve lamps, one beacon	On iki lamba, bir işaret
+Mast and dish	Direk ve çanak
+Lattice mast, dish, consoles	Kafes direk, çanak, konsollar
+Habitat core	Yaşam çekirdeği
+Pressure liner, airlock, life support	Basınç astarı, hava kilidi, yaşam desteği
+Racks and roof net	Raflar ve çatı ağı
+Shelves, lamps, roof net	Raflar, lambalar, çatı ağı
+Oxygen plant	Oksijen tesisi
+Two reactors, tanks, conveyor	İki reaktör, tanklar, bant
+Garage equipment	Garaj donanımı
+Hoist, tools, charger	Vinç, aletler, şarj aygıtı
+Laboratory core	Laboratuvar çekirdeği
+Pressure liner, benches, telescope	Basınç astarı, tezgâhlar, teleskop
+Medical core	Sağlık çekirdeği
+Pressure liner, table, scanner	Basınç astarı, masa, tarayıcı
+Greenhouse core	Sera çekirdeği
+Glass vault, racks, lamps, seeds	Cam kubbe, raflar, lambalar, tohumlar
+Water, 200 kg	Su, 200 kg
+For the crew and the greenhouse	Mürettebat ve sera için
+Oxygen, 100 kg	Oksijen, 100 kg
+For breathing and filling rooms	Solumak ve odaları doldurmak için
+Food, 30 days	Yiyecek, 30 gün
+Dry food for one person	Bir kişilik kuru gıda
+Spare parts, 4	Yedek parça, 4
+Needed for repairs	Onarım için gerekir
+Relay satellite	Aktarma uydusu
+For the far side of the Moon. Test it at COMMS-06	Ay'ın arka yüzü için. COMMS-06'da dene
+Far-side science set	Arka yüz bilim seti
+Radio antennas, seismometer, drill. Test it at SCI-02	Radyo antenleri, sismometre, matkap. SCI-02'de dene
+Field camp	Saha kampı
+Small shelter, solar panel, storage for the far side	Arka yüz için küçük sığınak, güneş paneli, depo
+OBSERVATION LOUNGE	seyir odası
+Folded room with a wide window, two seats and a radio	Geniş pencereli, iki koltuklu, radyolu katlanır oda
+Small lander. Lands on open ground	Küçük araç. Açık araziye iner
+Medium lander. Lands on open ground	Orta boy araç. Açık araziye iner
+Heavy lander. Needs LANDING-10	Ağır araç. LANDING-10 gerekir
+Receive the first cargo lander	İlk kargo aracını karşıla
+Check in the construction robots	İnşaat robotlarını kaydet
+Oxygen in store: # of 250 kg	Depoda oksijen: # / 250 kg
+Food in store: # of 60 days	Depoda yiyecek: # / 60 gün
+Science: # of 300	Bilim: # / 300
+No open faults	Açık arıza yok
+Construction robots must land first	Önce inşaat robotları inmeli
+Already marked out	Zaten işaretlendi
+Finish the earlier buildings first	Önce önceki yapıları bitir
+One plan is already waiting for the printer	Yazıcıyı bekleyen bir plan zaten var
+A cargo flight is already under way	Bir kargo uçuşu zaten yolda
+The manifest is empty	Yük listesi boş
+# kg too heavy	# kg fazla ağır
+# m3 too large	# m3 fazla büyük
+The * needs LANDING-10	* için LANDING-10 gerekir
+One crate from Meridian Station joins this flight	Meridian İstasyonu'ndan bir kasa bu uçuşa katılıyor
+* ordered: # items, # kg, # M	* sipariş edildi: # parça, # kg, # M
+* marked out	* işaretlendi
+The shell is not finished	Kabuk bitmedi
+Its crate is here but not checked in yet	Kasası burada ama henüz kaydedilmedi
+Needs from Earth: *	Dünya'dan gerekli: *
+*: equipment goes in	*: donanım içeri giriyor
+*: damaged in the landing. Order a new one	*: inişte hasar gördü. Yenisini iste
+Checked in: *, #% good	Kaydedildi: *, %# sağlam
+Delivery # complete: # of # crates, #% good, # m from the mark. Funding +# M	#. teslimat tamam: # / # kasa, %# sağlam, işaretten # m. Bütçe +# M
+Not delivered	Teslim edilmedi
+Test running	Deneme sürüyor
+Needs *	Gerekli: *
+Relay satellite: test started at COMMS-06	Aktarma uydusu: deneme COMMS-06'da başladı
+Far-side science set: test started at SCI-02	Arka yüz bilim seti: deneme SCI-02'de başladı
+Cargo lander lost: # m/s, # degrees	Kargo aracı kayboldu: # m/s, # derece
+The cargo lander is lost, and its load with it	Kargo aracı kayboldu, yükü de onunla
+* down: # m/s, # m from the mark, cargo #% good	* indi: # m/s, işaretten # m, yük %# sağlam
+* works. Funding +# M	* çalışıyor. Bütçe +# M
+The outpost is complete	Karakol tamamlandı
+The research base is complete	Araştırma üssü tamamlandı
+The settlement is complete	Yerleşim tamamlandı
+Nothing to repair	Onarılacak bir şey yok
+Needs one spare part. Order more from Earth	Bir yedek parça gerekir. Dünya'dan iste
+* repaired	* onarıldı
+*: cargo loaded, lift off	*: yük tamam, kalkış
+*: on the way to the Moon	*: Ay yolunda
+*: in lunar orbit	*: Ay yörüngesinde
+*: coming down now. Look up	*: şimdi iniyor. Yukarı bak
+*: # layers printed, # t of local soil	*: # katman basıldı, # t yerel toprak
+*: equipment in place	*: donanım yerinde
+Relay satellite: test passed	Aktarma uydusu: deneme geçti
+Far-side science set: test passed	Arka yüz bilim seti: deneme geçti
+*: complete. Funding +# M	*: tamam. Bütçe +# M
+no fault	arıza yok
+air is leaking from the door seal	kapı contasından hava kaçıyor
+dust covers the solar arrays	güneş panellerini toz kapladı
+a moonquake moved the dish	Ay sarsıntısı çanağı oynattı
+a drive unit is worn out	bir tahrik birimi aşındı
+Not started	Başlamadı
+Marked out	İşaretlendi
+Printing	Basılıyor
+Shell ready	Kabuk hazır
+Fitting out	Donatılıyor
+Needs cable	Kablo gerekir
+Ready for test	Denemeye hazır
+Working	Çalışıyor
+No flight	Uçuş yok
+Loading on Earth	Dünya'da yükleniyor
+On the way to the Moon	Ay yolunda
+In lunar orbit	Ay yörüngesinde
+Landing	İniyor
+Landed, unloading	İndi, boşaltılıyor
+Unloaded	Boşaltıldı
+Lost	Kayıp
+A cargo lander is coming down. Watch it, or fly it from the base board	Bir kargo aracı iniyor. İzle ya da üs panosundan kendin uçur
+Check in the crate: *	Kasayı kaydet: *
+The carrier is unloading the lander	Taşıyıcı aracı boşaltıyor
+Repair *: *	Onar: *
+Test * at its panel	Panelinden dene: *
+Run a cable from POWER-03 to *	POWER-03'ten kablo çek: *
+POWER-03 must work before other buildings get a cable	Öbür yapılara kablo için önce POWER-03 çalışmalı
+Bring the equipment into *	Donanımı içeri al: *
+The robots are on their way. Rest until they arrive	Robotlar yolda. Gelene kadar dinlen
+Order a Hauler with the construction robots	İnşaat robotlarıyla bir Hauler iste
+* waits for: *	* teslimat bekliyor
+Choose a place for *	Yer seç: *
+All ten buildings work. Build up stores and science for the last stage	On yapının hepsi çalışıyor. Son aşama için stok ve bilim biriktir
+All ten buildings work. The settlement is yours to look after	On yapının hepsi çalışıyor. Yerleşim sana emanet
+* is being printed. Rest, or look around	* basılıyor. Dinlen ya da çevreni gez
+This plain is yours. Press B for the base board	Bu ova senin. Üs panosu için B
+Welcome back to the base	Üsse yeniden hoş geldin
+No ground data here	Burada zemin verisi yok
+Too close to your lander	Kendi aracına çok yakın
+Too far from the base	Üsse çok uzak
+Move # m away from *	# m uzaklaş: *
+The solar arrays stand here	Burada güneş panelleri var
+A cargo lander stands here	Burada bir kargo aracı var
+Too uneven: # cm. The limit is 62	Çok engebeli: # cm. Sınır 62
+Walk to the place where cargo landers should come down. The stakes show the safe circle	Kargo araçlarının ineceği yere yürü. Kazıklar güvenli daireyi gösterir
+*: walk to the place you want. The stakes show its size, the door faces you	*: istediğin yere yürü. Kazıklar boyunu gösterir, kapı sana bakar
+The lander is empty. Check in every crate	Araç boşaldı. Her kasayı kaydet
+The robots are on the ground. Check in their crate	Robotlar yerde. Kasalarını kaydet
+E: Hand over the cores   #	E: Karotları teslim et   #
+SAFE TO LAND	iniş güvenli
+E: Set the cargo landing place	E: Kargo iniş yerini belirle
+NOT SAFE   *	Güvenli değil   *
+E: Mark out * here	E: Burayı işaretle: *
+E: Check in   *, # kg	E: Kaydet   *, # kg
+E: Close the hatch and let the air in	E: Kapağı kapat, havayı içeri al
+E: Close the hatch and let the air out	E: Kapağı kapat, havayı boşalt
+AIRLOCK # KPA	hava kilidi # kPa
+E: Open the inner hatch	E: İç kapağı aç
+E: Open the outer hatch	E: Dış kapağı aç
+TEST RUNNING #%	deneme sürüyor %#
+E: Repair   *	E: Onar   *
+E: Bring the equipment in	E: Donanımı içeri al
+E: Connect the cable	E: Kabloyu bağla
+Bring a cable from POWER-03	POWER-03'ten kablo getir
+E: Pressure test	E: Basınç denemesi
+E: System test	E: Sistem denemesi
+E: Take a cable reel	E: Kablo makarası al
+# cores in the laboratory. Choose a test at the base board, page Geology	Laboratuvarda # karot. Üs panosunda Jeoloji sayfasından inceleme seç
+Cargo landing place set	Kargo iniş yeri belirlendi
+* marked out. The printer needs # tonnes of soil	* işaretlendi. Yazıcıya # ton toprak gerekiyor
+* checked in. It belongs to *	* kaydedildi
+* checked in	* kaydedildi
+The equipment unfolds inside the shell. Six hours	Donanım kabuğun içinde açılıyor. Altı saat
+Take a cable reel at POWER-03 first	Önce POWER-03'ten kablo makarası al
+* has power and data. Test it now	* elektrik ve veri aldı. Şimdi dene
+Filling the room needs 18 kg of oxygen. Order more	Odayı doldurmaya 18 kg oksijen gerekir. Daha iste
+Cable reel in hand. Walk to the building without power	Kablo makarası elinde. Elektriksiz yapıya yürü
+Suggested place. You may choose another	Önerilen yer. Başkasını seçebilirsin
+Find a flat place	Düz bir yer bul
+Connect the cable at *	Kabloyu bağla: *
+Take a cable reel at POWER-03	POWER-03'ten kablo makarası al
+Take the cores to SCI-02	Karotları SCI-02'ye götür
+* works. *	* çalışıyor. *
+TIME X#	zaman x#
+* LAYER # OF #	* katman # / #
+Any key: stop resting	Bir tuş: dinlenmeyi bitir
+HEIGHT # M	yükseklik # m
+DOWN # M/S	aşağı # m/s
+SIDE # M/S	yana # m/s
+TO THE MARK # M	işarete # m
+W A S D: tilt	W A S D: eğ
+Left stick: tilt	Sol çubuk: eğ
+Up / Down: slower / faster	Yukarı / Aşağı: yavaş / hızlı
+LT / RT: slower / faster	LT / RT: yavaş / hızlı
+B: give it back to the computer	B: bilgisayara geri ver
+* ON FINAL APPROACH	* son yaklaşmada
+F: fly it yourself	F: kendin uçur
+X: fly it yourself	X: kendin uçur
+Tomas tops up your suit oxygen	Tomas giysi oksijenini tamamlıyor
+Mira: If it hums, leave it alone. If it stops humming, call me.	Mira: Vınlıyorsa dokunma. Vınlaması kesilirse beni çağır.
+Mira: I labelled every valve. Somebody has turned the labels round. I will find out who.	Mira: Her vanaya etiket taktım. Biri etiketleri ters çevirmiş. Kim olduğunu bulacağım.
+Mira: That printer has laid forty tonnes and it still asks me if I am sure.	Mira: Bu yazıcı kırk ton döktü, hâlâ emin misin diye soruyor.
+Mira: Dust in the bearings again. The Moon wants all of this back.	Mira: Rulmanlarda yine toz. Ay bunların hepsini geri istiyor.
+Mira: You can lend a hand, or you can stand in my light. Both is not possible.	Mira: Ya yardım et ya da ışığımı kes. İkisi birden olmaz.
+Tomas: Drink something. That was a medical opinion.	Tomas: Bir şeyler iç. Bu tıbbi bir görüştü.
+Tomas: Your pulse is on my screen, you know. You enjoy driving too much.	Tomas: Nabzın ekranımda, biliyorsun. Araba sürmeyi fazla seviyorsun.
+Tomas: Nobody has been ill for a week. I have started to look at the plants.	Tomas: Bir haftadır kimse hasta olmadı. Bitkilere bakmaya başladım.
+Tomas: In one sixth gravity my knees are twenty years old. The rest of me is not.	Tomas: Altıda bir yerçekiminde dizlerim yirmi yaşında. Gerisi değil.
+Tomas: If Mira says she is fine, tell me at once.	Tomas: Mira iyiyim derse hemen bana haber ver.
+Ines: Walk around that one, please. It has been lying there for three billion years.	Ines: Şunun çevresinden dolaş lütfen. Üç milyar yıldır orada duruyor.
+Ines: Grey, you say. There are eleven greys here. I have named them.	Ines: Gri diyorsun. Burada on bir gri var. Hepsine ad verdim.
+Ines: I found a boot print next to my best sample. Size forty four. Yours?	Ines: En iyi örneğimin yanında bir bot izi buldum. Kırk dört numara. Senin mi?
+Ines: Listen. Nothing. I never get used to it, and I hope I never do.	Ines: Dinle. Hiçbir şey yok. Buna hiç alışamadım, umarım alışmam da.
+Ines: If you see a flash on the plain, mark the direction. New crater, new rocks.	Ines: Ovada bir parıltı görürsen yönünü aklında tut. Yeni krater, yeni taşlar.
+Mira: Mira Solberg, engineer. If something breaks, I am already walking.	Mira: Mira Solberg, mühendis. Bir şey bozulursa ben çoktan yola çıkmışımdır.
+Tomas: Tomas Okafor, doctor. Stand close if your air runs low. I carry a spare.	Tomas: Tomas Okafor, doktor. Havan azalırsa yanıma gel. Yedeğim var.
+Ines: Ines Duarte, geologist. I will be out on the plain most days. Wave, and I will wave back.	Ines: Ines Duarte, jeolog. Çoğu gün ovada olurum. El salla, ben de sallarım.
+Mira: # metres a second. I heard that one through my boots.	Mira: Saniyede # metre. Bunu botlarımdan duydum.
+Tomas: Come and see me about your back. That was not a landing, that was an arrival.	Tomas: Sırtın için bana uğra. O bir iniş değildi, bir varıştı.
+Ines: You made a very interesting hole. I may publish it.	Ines: Çok ilginç bir çukur açtın. Yayımlayabilirim.
+Mira: Under one metre a second. I checked the log twice. Nicely done.	Mira: Saniyede bir metrenin altında. Kayda iki kez baktım. Güzel işti.
+Tomas: I did not feel you land. I want that in writing.	Tomas: İndiğini hissetmedim. Bunu yazılı isterim.
+Ines: You hardly moved the dust. Thank you.	Ines: Tozu neredeyse hiç oynatmadın. Teşekkürler.
+Mira: * is down and the parts shelf is empty. Order some, would you?	Mira: * durdu, parça rafı da boş. Biraz ısmarlar mısın?
+Mira: * is acting up. I am on it.	Mira: * huysuzlanıyor. Ben hallederim.
+Tomas: Oxygen stock is low. I would like that fixed before I start to count breaths.	Tomas: Oksijen stoku az. Nefes saymaya başlamadan düzelsin isterim.
+Tomas: We are down to the lentils. Morale is a medical matter.	Tomas: Elimizde mercimek kaldı. Moral tıbbi bir konudur.
+J: World radio	J: Dünya radyosu
+L: Lights	L: Işıklar
+A / D: Other chair	A / D: Öbür koltuk
+The robots are setting it up, #%	Robotlar kuruyor, %#
+Needs power from POWER-03	POWER-03'ten elektrik gerekir
+Needs air from HAB-01	HAB-01'den hava gerekir
+E: Go in and sit down	E: Gir ve otur
+E: Go into OPS-01	E: OPS-01'e gir
+Click: Let go	Tıkla: Bırak
+Click: Pick up	Tıkla: Al
+Right click: Push	Sağ tık: İt
+Engineer	Mühendis
+Doctor	Doktor
+Geologist	Jeolog
+Order sent. The lander is being loaded on Earth	Sipariş gönderildi. Araç Dünya'da yükleniyor
+Order sent. It launches from Earth	Sipariş gönderildi. Dünya'dan fırlatılacak
+Planning stopped	Planlama durdu
+Totals	Toplam
+# cargo flights	# kargo uçuşu
+# repairs	# onarım
+MISSIONS	görevler
+Funding # M, science #	Bütçe # M, bilim #
+Listening	Dinliyor
+One moment	Bir saniye
+The microphone is off. Turn it on in Options, Audio, Talk to Houston	Mikrofon kapalı. Ayarlar, Ses, Houston ile konuş bölümünden aç
+No microphone found	Mikrofon bulunamadı
+Another program is using the microphone	Mikrofonu başka bir program kullanıyor
+Windows does not allow the microphone	Windows mikrofona izin vermiyor
+The microphone is silent. Check it in Windows	Mikrofon sessiz. Windows'tan denetle
+Windows has no offline speech recognition for English on this computer	Bu bilgisayarda Windows'un İngilizce için internetsiz konuşma tanıması yok
+Windows has no offline speech recognition for Danish on this computer	Bu bilgisayarda Windows'un Danca için internetsiz konuşma tanıması yok
+Windows has no offline speech recognition for Turkish on this computer	Bu bilgisayarda Windows'un Türkçe için internetsiz konuşma tanıması yok

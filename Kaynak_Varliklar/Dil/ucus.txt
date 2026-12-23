@@ -1,0 +1,296 @@
+; Kokpit mesaj ünitesi, sefer, Ay yüzeyi. Kaynağı büyük harfli satırlar çeviride de büyük harfe döner
+COLD COCKPIT|koldt cockpit|soğuk kokpit
+COLD COCKPIT # / # *|koldt cockpit # / # *|soğuk kokpit # / # *
+D-PAD RIGHT: PRO|D-pad højre: PRO|yön tuşu sağ: PRO
+ENTER: PRO|Enter: PRO|Enter: PRO
+STICK: CHOOSE|stik: vælg|çubuk: seç
+A: USE|A: brug|A: kullan
+LOOK AT IT AND CLICK|se på den og klik|ona bak ve tıkla
+PRESS Y FOR PANEL MODE|tryk Y for paneltilstand|panel modu için Y
+PRESS TAB FOR PANEL MODE|tryk Tab for paneltilstand|panel modu için Tab
+LOOK RIGHT|se til højre|sağa bak
+LOOK LEFT|se til venstre|sola bak
+LOOK UP|se op|yukarı bak
+LOOK DOWN|se ned|aşağı bak
+Contact|Kontakt|Temas
+Hard|Hård|Sert
+Crash|Styrt|Çakılma
+STEP 1/4   LEAVE ORBIT|trin 1/4   forlad kredsløbet|adım 1/4   yörüngeden ayrıl
+STEP 2/4   BRAKING   P63|trin 2/4   opbremsning   P63|adım 2/4   frenleme   P63
+STEP 3/4   APPROACH   P64|trin 3/4   indflyvning   P64|adım 3/4   yaklaşma   P64
+STEP 4/4   LANDING   P66|trin 4/4   landing   P66|adım 4/4   iniş   P66
+HOLD RT: FULL THROTTLE|hold RT: fuld gas|RT basılı tut: tam gaz
+HOLD SHIFT: FULL THROTTLE|hold Shift: fuld gas|Shift basılı tut: tam gaz
+BURNING - KEEP IT THERE|motoren brænder - hold den der|motor yanıyor - öyle tut
+BURN # %|forbrænding # %|yanma % #
+ALT # M|højde # m|irtifa # m
+PROGRAM ALARM   1202|programalarm   1202|program alarmı   1202
+D-PAD LEFT: PRESS RSET|D-pad venstre: tryk RSET|yön tuşu sol: RSET'e bas
+R KEY: PRESS RSET|R: tryk RSET|R tuşu: RSET'e bas
+COMPUTER OVERLOAD - WE ARE STILL GO|computeren er overbelastet - vi fortsætter|bilgisayar aşırı yüklü - devam ediyoruz
+Alarm|Alarm|Alarm
+CONTACT LIGHT - ENGINE STOP|kontaktlys - stop motoren|temas ışığı - motoru durdur
+HANDS OFF|slip styringen|elini çek
+RT: SLOW TO 1.5 M/S|RT: brems til 1,5 m/s|RT: 1,5 m/s'ye yavaşla
+SHIFT: SLOW TO 1.5 M/S|Shift: brems til 1,5 m/s|Shift: 1,5 m/s'ye yavaşla
+DESCENT FUEL|brændstof til nedstigning|alçalma yakıtı
+DESCENT FUEL   0 %|brændstof til nedstigning   0 %|alçalma yakıtı   % 0
+TANKS DRY - KEEP HER LEVEL|tankene er tomme - hold hende vandret|tanklar boş - aracı düz tut
+ALT # M   DOWN # M/S|højde # m   ned # m/s|irtifa # m   aşağı # m/s
+ALT # M   DOWN #   DRIFT # M/S|højde # m   ned #   drev # m/s|irtifa # m   aşağı #   kayma # m/s
+ALT # M   DOWN # M/S   THROTTLE # %|højde # m   ned # m/s   gas # %|irtifa # m   aşağı # m/s   gaz % #
+A BUTTON: SILENCE MASTER ALARM|A: sluk alarmen|A: ana alarmı sustur
+R KEY: SILENCE MASTER ALARM|R: sluk alarmen|R tuşu: ana alarmı sustur
+*: THROTTLE UP TO # %|*: giv gas op til # %|*: gazı % # yap, artır
+*: THROTTLE DOWN TO # %|*: tag gassen ned til # %|*: gazı % # yap, azalt
+SHIFT|Shift|Shift
+CTRL|Ctrl|Ctrl
+Fast|Hurtig|Hızlı
+Slow|Langsom|Yavaş
+LT: THROTTLE DOWN TO IDLE|LT: gas ned i tomgang|LT: gazı rölantiye indir
+CTRL: THROTTLE DOWN TO IDLE|Ctrl: gas ned i tomgang|Ctrl: gazı rölantiye indir
+DRIFTING LEFT - STICK RIGHT|driver til venstre - stik til højre|sola kayıyor - çubuk sağa
+DRIFTING RIGHT - STICK LEFT|driver til højre - stik til venstre|sağa kayıyor - çubuk sola
+DRIFTING BACK - STICK FORWARD|driver bagud - stik frem|geri kayıyor - çubuk ileri
+DRIFTING FORWARD - STICK BACK|driver frem - stik tilbage|ileri kayıyor - çubuk geri
+DRIFTING LEFT - HOLD D|driver til venstre - hold D|sola kayıyor - D basılı tut
+DRIFTING RIGHT - HOLD A|driver til højre - hold A|sağa kayıyor - A basılı tut
+DRIFTING BACK - HOLD W|driver bagud - hold W|geri kayıyor - W basılı tut
+DRIFTING FORWARD - HOLD S|driver frem - hold S|ileri kayıyor - S basılı tut
+BEACONS RIGHT - STICK RIGHT|pejlemærker til højre - stik til højre|işaretler sağda - çubuk sağa
+BEACONS LEFT - STICK LEFT|pejlemærker til venstre - stik til venstre|işaretler solda - çubuk sola
+BEACONS AHEAD - STICK FORWARD|pejlemærker forude - stik frem|işaretler ileride - çubuk ileri
+BEACONS RIGHT - HOLD D|pejlemærker til højre - hold D|işaretler sağda - D basılı tut
+BEACONS LEFT - HOLD A|pejlemærker til venstre - hold A|işaretler solda - A basılı tut
+BEACONS AHEAD - HOLD W|pejlemærker forude - hold W|işaretler ileride - W basılı tut
+EASE OFF - STICK BACK|tag farten af - stik tilbage|hızı kes - çubuk geri
+EASE OFF - HOLD S|tag farten af - hold S|hızı kes - S basılı tut
+Drift|Drev|Kayma
+COMPUTER HAS THROTTLE - STAY LEVEL|computeren styrer gassen - hold dig vandret|gaz bilgisayarda - düz kal
+ON PROFILE - HOLD THIS RATE|på kurven - hold farten|doğru hızda - böyle devam
+BEACONS # M|pejlemærker # m|işaretler # m
+AHEAD|forude|ileride
+BEHIND|bagude|geride
+RIGHT|til højre|sağda
+LEFT|til venstre|solda
+AHEAD #|frem #|ileri #
+BEHIND #|bag #|geri #
+RIGHT #|højre #|sağ #
+LEFT #|venstre #|sol #
+RIGHT >|højre >|sağ >
+< LEFT|< venstre|< sol
+RADAR LOST - ALTITUDE ESTIMATED|radar væk - højden er et skøn|radar yok - irtifa tahminî
+D-PAD RIGHT (PRO): FLY AGAIN|D-pad højre (PRO): flyv igen|yön tuşu sağ (PRO): yeniden uç
+ENTER (PRO): FLY AGAIN|Enter (PRO): flyv igen|Enter (PRO): yeniden uç
+D-PAD RIGHT (PRO): TAKE THE CREW HOME|D-pad højre (PRO): bring besætningen hjem|yön tuşu sağ (PRO): mürettebatı eve götür
+ENTER (PRO): TAKE THE CREW HOME|Enter (PRO): bring besætningen hjem|Enter (PRO): mürettebatı eve götür
+TOUCHED DOWN AT # M/S - LIMIT #|landede med # m/s - grænsen er #|# m/s ile kondu - sınır #
+DRIFTING # M/S - LIMIT #|drev # m/s - grænsen er #|# m/s kayma - sınır #
+TILTED # DEG - LIMIT #|hældte # grader - grænsen er #|# derece eğim - sınır #
+DESCENT FUEL EXHAUSTED|brændstoffet slap op|alçalma yakıtı bitti
+LANDER TIPPED OVER ON THE SLOPE|fartøjet væltede på skråningen|araç yamaçta devrildi
+DOWN # M/S   DRIFT #   FUEL # %|ned # m/s   drev #   brændstof # %|aşağı # m/s   kayma #   yakıt % #
+MISSION SUCCESS|missionen lykkedes|görev başarılı
+HARD LANDING - CREW SAFE|hård landing - besætningen er uskadt|sert iniş - mürettebat güvende
+MISSION FAILED|missionen mislykkedes|görev başarısız
+DOWN SAFE - TOO FAR FROM THE BEACONS|sikkert nede - for langt fra pejlemærkerne|güvenle indi - işaretlere çok uzak
+LAUNCH CHECKLIST|tjekliste før start|fırlatma listesi
+LAUNCH CHECKLIST # / # *|tjekliste før start # / # *|fırlatma listesi # / # *
+ALL SYSTEMS READY|alle systemer klar|bütün sistemler hazır
+ENTER: GO FOR LAUNCH|Enter: klar til start|Enter: kalkış onayı
+COUNTDOWN|nedtælling|geri sayım
+T MINUS #|T minus #|T eksi #
+ACCESS ARM CLEAR|adgangsarmen er væk|köprü çekildi
+WATER IS ON|vandet kører|su açıldı
+IGNITION|tænding|ateşleme
+FIRST STAGE|første trin|birinci kademe
+SECOND STAGE|andet trin|ikinci kademe
+THIRD STAGE|tredje trin|üçüncü kademe
+LAUNCH|start|kalkış
+W / S: FOLLOW THE ARROW|W / S: følg pilen|W / S: oku izle
+ON THE LINE|på linjen|hat üzerinde
+# G   GUIDANCE FLYING|# g   computeren flyver|# g   bilgisayar uçuruyor
+FUEL #%   GUIDANCE FLYING|brændstof #%   computeren flyver|yakıt %#   bilgisayar uçuruyor
+BROKE UP IN THICK AIR|brød sammen i den tætte luft|yoğun havada parçalandı
+KEEP THE ARROW SMALL BELOW 30 KM|hold pilen lille under 30 km|30 km'nin altında oku küçük tut
+FELL BACK TO EARTH|faldt tilbage til Jorden|Dünya'ya geri düştü
+RAISE THE NOSE WHEN THE ARROW POINTS UP|løft næsen, når pilen peger op|ok yukarı bakınca burnu kaldır
+FUEL GONE BEFORE ORBIT|brændstoffet slap op før kredsløb|yörüngeden önce yakıt bitti
+STAY CLOSER TO THE LINE|bliv tættere på linjen|hatta daha yakın kal
+ORBIT TOO LOW|kredsløbet er for lavt|yörünge çok alçak
+CLIMB HIGHER BEFORE SHUTDOWN|stig højere, før motoren slukkes|motor durmadan önce daha yükseğe çık
+EARTH ORBIT # X # KM|kredsløb om Jorden # x # km|Dünya yörüngesi # x # km
+FUEL #%|brændstof #%|yakıt %#
+BATT #%|batteri #%|akü %#
+O2 #%|ilt #%|O2 %#
+DEPARTURE BURN IN|afgang om|ayrılışa
+M: VISIT THE STATION FIRST|M: besøg først stationen|M: önce istasyona uğra
+TURN TO THE BURN ATTITUDE|drej til stillingen for forbrænding|ateşleme yönüne dön
+ALIGNED   BURN IN|på plads   forbrænding om|hizalı   ateşlemeye
+ENTER AT ZERO|Enter ved nul|sıfırda Enter
+ENTER: IGNITE NOW|Enter: tænd nu|Enter: şimdi ateşle
+MISSED THE DEPARTURE WINDOW|vinduet for afgang er forpasset|ayrılış penceresi kaçtı
+PRESS ENTER WHEN THE COUNT REACHES ZERO|tryk Enter, når tællingen når nul|sayım sıfıra gelince Enter'a bas
+DEPARTURE BURN|afgang|ayrılış ateşlemesi
+HIGH POINT *|højeste punkt *|en yüksek nokta *
+ESCAPE|fri af Jorden|kurtuldu
+HOLD THE ATTITUDE|hold stillingen|duruşu koru
+THRUST GOOD   FUEL #%|god skubkraft   brændstof #%|itki iyi   yakıt %#
+THRUST GOOD|god skubkraft|itki iyi
+NOT ENOUGH SPEED FOR THE MOON|ikke fart nok til Månen|Ay için hız yetmedi
+HOLD THE BURN ATTITUDE|hold stillingen under forbrændingen|ateşleme boyunca duruşu koru
+OUTBOUND TO THE MOON|på vej til Månen|Ay'a gidiş
+HOMEWARD BOUND|på vej hjem|eve dönüş
+EARTH *|Jorden *|Dünya *
+MOON *|Månen *|Ay *
+EARTH *   MOON *|Jorden og Månen|Dünya ve Ay
+MAIN BUS B OFF   BATT #%|bus B slukket   batteri #%|B barası kapalı   akü %#
+MAIN BUS B - RESET ON|bus B - slå til igen|B barası - yeniden aç
+BATTERIES RAN DOWN|batterierne løb tør|aküler bitti
+SWITCH MAIN BUS B BACK ON|slå bus B til igen|B barasını yeniden aç
+COURSE CORRECTION|kursrettelse|rota düzeltmesi
+ENTRY ANGLE TRIM|finjuster vinklen for indtrædning|giriş açısı ayarı
+MOON PASS # KM   WANT 110|forbi Månen # km   mål 110|Ay geçişi # km   hedef 110
+NO MOON PASS   WANT 110 KM|passerer ikke Månen   mål 110 km|Ay geçişi yok   hedef 110 km
+ENTRY # DEG   WANT -6.50|indtrædning # grader   mål -6,50|giriş # derece   hedef -6,50
+GOOD   ENTER: CONTINUE|godt   Enter: fortsæt|iyi   Enter: devam
+HOLD W: SPEED UP|hold W: sæt farten op|W basılı tut: hızlan
+HOLD S: SLOW DOWN|hold S: sæt farten ned|S basılı tut: yavaşla
+HIT THE MOON|ramte Månen|Ay'a çarptı
+HIT THE ATMOSPHERE|ramte atmosfæren|atmosfere çarptı
+CORRECT THE COURSE WITH W AND S|ret kursen med W og S|rotayı W ve S ile düzelt
+FLEW PAST THE MOON|fløj forbi Månen|Ay'ı geçip gitti
+SET THE MOON PASS TO 110 KM|sæt passagen til 110 km|Ay geçişini 110 km'ye ayarla
+MISSED THE ENTRY CORRIDOR|ramte ikke korridoren ned|giriş koridorunu kaçırdı
+TRIM THE ENTRY ANGLE TO -6.5|juster vinklen til -6,5|giriş açısını -6,5'e ayarla
+MISSED EARTH|ramte ikke Jorden|Dünya'yı kaçırdı
+LUNAR ORBIT INSERTION|ind i kredsløb om Månen|Ay yörüngesine giriş
+TURN ENGINE FORWARD|vend motoren fremad|motoru öne çevir
+NO CAPTURE. SWUNG AROUND THE MOON|ikke fanget. slynget rundt om Månen|yakalanmadı. Ay'ın çevresinden savruldu
+IGNITE WHEN THE COUNT REACHES ZERO|tænd, når tællingen når nul|sayım sıfıra gelince ateşle
+INSERTION BURN   FUEL #%|bremser ind i kredsløb   brændstof #%|yörünge ateşlemesi   yakıt %#
+CAPTURED   HIGH POINT|fanget   højeste punkt|yakalandı   en yüksek nokta
+BRAKING   NO SIGNAL FROM EARTH|bremser   intet signal fra Jorden|frenleme   Dünya'dan sinyal yok
+FUEL GONE BEFORE CAPTURE|brændstoffet slap op før kredsløb|yakalanmadan yakıt bitti
+LUNAR ORBIT # X # KM|kredsløb om Månen # x # km|Ay yörüngesi # x # km
+LUNAR ORBIT # KM|kredsløb om Månen # km|Ay yörüngesi # km
+MISSION *|mission *|görev *
+PREPARING THE LANDER|gør landingsfartøjet klar|iniş aracı hazırlanıyor
+ENTER: UNDOCK AND DESCEND|Enter: kobl fra og gå ned|Enter: ayrıl ve alçal
+SURFACE OPERATIONS|arbejde på overfladen|yüzey çalışması
+CREW OUTSIDE|besætningen er ude|mürettebat dışarıda
+SUIT OXYGEN GONE|dragtens ilt er brugt|giysi oksijeni bitti
+TURN BACK WHEN THE WARNING SOUNDS|vend om, når advarslen lyder|uyarı sesi gelince geri dön
+LUNAR ASCENT|opstigning fra Månen|Ay'dan kalkış
+HATCH CLOSED   CABIN SEALED|lugen er lukket   kabinen er tæt|kapak kapalı   kabin sızdırmaz
+ASCENT ENGINE - ARM|opstigningsmotor - armer|kalkış motoru - hazırla
+ENGINE ARMED|motoren er armeret|motor hazır
+ENTER: LIFT OFF|Enter: løft af|Enter: kalk
+CRASHED AFTER LIFT OFF|styrtede efter start|kalkıştan sonra çakıldı
+KEEP THE NOSE UP UNTIL 2 KM|hold næsen oppe til 2 km|2 km'ye kadar burnu yukarıda tut
+DID NOT REACH ORBIT|nåede ikke kredsløb|yörüngeye ulaşamadı
+FOLLOW THE ARROW DURING THE CLIMB|følg pilen under opstigningen|tırmanırken oku izle
+DOCKING   AUTOPILOT|sammenkobling   autopilot|kenetlenme   otopilot
+DOCKING|sammenkobling|kenetlenme
+RANGE # M   CLOSING # M/S|afstand # m   nærmer sig # m/s|uzaklık # m   yaklaşma # m/s
+TOO FAST   CTRL: SLOW DOWN|for hurtigt   Ctrl: brems|çok hızlı   Ctrl: yavaşla
+OFF CENTER # M|skævt # m|merkezden # m
+SHIFT: MOVE CLOSER|Shift: kom tættere på|Shift: yaklaş
+CENTERED   HOLD THIS SPEED|centreret   hold farten|ortada   bu hızı koru
+HIT THE COMMAND SHIP|ramte kommandoskibet|komuta gemisine çarptı
+STAY UNDER 0.45 M/S AT CONTACT|hold dig under 0,45 m/s ved kontakt|temasta 0,45 m/s'nin altında kal
+THRUSTER FUEL GONE|dysernes brændstof er brugt|itici yakıtı bitti
+USE SHORT BURSTS|brug korte stød|kısa kısa ateşle
+FUEL # KG|brændstof # kg|yakıt # kg
+HOMEWARD BURN IN|hjemrejse om|eve dönüş ateşlemesine
+MISSED THE WINDOW HOME|vinduet hjem er forpasset|eve dönüş penceresi kaçtı
+HOMEWARD BURN|hjemrejse|eve dönüş ateşlemesi
+# OF # M/S   FUEL # KG|# af # m/s   brændstof # kg|# / # m/s   yakıt # kg
+NOT ENOUGH FUEL TO GO HOME|ikke brændstof nok til at komme hjem|eve dönecek yakıt yok
+KEEP CORRECTIONS SMALL|hold rettelserne små|düzeltmeleri küçük tut
+ENTER: TRY AGAIN FROM HERE|Enter: prøv igen herfra|Enter: buradan yeniden dene
+NO RADIO CONTACT|ingen radiokontakt|telsiz bağlantısı yok
+SIGNAL FROM EARTH #%|signal fra Jorden #%|Dünya'dan sinyal %#
+HOLD IT THERE|hold den der|öyle tut
+TURN THE ANTENNA TO EARTH|drej antennen mod Jorden|anteni Dünya'ya çevir
+Orbit|Kredsløb|Yörünge
+# x # km      Planned 185 x 185|# x # km      Planlagt # x #|# x # km      Plan # x #
+Peak load|Største belastning|En yüksek yük
+Places|Steder|Yerler
+# landing sites on record|# landingssteder gemt|# iniş yeri kayıtlı
+# m/s, # m off center|# m/s, # m fra midten|# m/s, merkezden # m
+Moon pass|Forbi Månen|Ay geçişi
+# km from plan|# km fra planen|plandan # km sapma
+Power restored|Strøm tilbage|Elektrik geri geldi
+Radio restored|Radio tilbage|Telsiz geri geldi
+After # s|Efter # sek.|# saniye sonra
+Ship tank|Skibets tank|Gemi tankı
+# of # kg|# af # kg|# / # kg
+Supplies|Forsyninger|Malzeme
+Not all stowed|Ikke alt er stuvet|Hepsi yerleştirilmedi
+Three crates stowed|Tre kasser stuvet|Üç kasa yerleştirildi
+Station|Station|İstasyon
+# complete deliveries|# hele leverancer|# eksiksiz teslimat
+Lunar orbit|Kredsløb om Månen|Ay yörüngesi
+Fuel left|Brændstof tilbage|Kalan yakıt
+FLIGHT COMPLETE|flyvningen er slut|uçuş tamamlandı
+ENTER: EVALUATION|Enter: vurdering|Enter: değerlendirme
+Breccia|breccie|breş
+Basalt|basalt|bazalt
+Anorthosite|anorthosit|anortozit
+Impact glass|nedslagsglas|çarpma camı
+Olivine|olivin|olivin
+Breccia. Broken pieces, welded together by an old impact.|Breccie. Knuste stykker, svejset sammen af et gammelt nedslag.|Breş. Eski bir çarpmanın birbirine kaynattığı kırık parçalar.
+Basalt. Cooled lava, dark and heavy, full of tiny bubbles.|Basalt. Størknet lava, mørk og tung, fuld af små bobler.|Bazalt. Soğumuş lav; koyu, ağır, minik kabarcıklarla dolu.
+Anorthosite. Pale rock from the Moon's first crust.|Anorthosit. Lys sten fra Månens første skorpe.|Anortozit. Ay'ın ilk kabuğundan açık renkli kaya.
+Impact glass. Soil that melted in a flash, with orange beads.|Nedslagsglas. Støv, der smeltede på et øjeblik, med orange kugler.|Çarpma camı. Bir anda eriyen toprak, içinde turuncu boncuklar.
+Olivine. Green crystals that formed deep below the surface.|Olivin. Grønne krystaller, dannet dybt under overfladen.|Olivin. Yüzeyin çok altında oluşmuş yeşil kristaller.
+Carry it # m farther. Lift-off would blow it over here|Bær den # m længere væk. Her ville starten vælte den|# m daha uzağa taşı. Burada kalkış onu devirir
+Too far. The cable will not reach|For langt væk. Kablet kan ikke nå|Çok uzak. Kablo yetişmez
+Find flatter ground. Slope # degrees|Find fladere jord. Hældning # grader|Daha düz bir yer bul. Eğim # derece
+E: Set up the station here|E: Stil stationen op her|E: İstasyonu buraya kur
+Carry the science station to flat ground|Bær målestationen til flad jord|Bilim istasyonunu düz bir yere taşı
+Fill the suit at the lander or the shelter|Fyld dragten ved fartøjet eller lyet|Giysiyi araçta ya da sığınakta doldur
+Fill the suit at the lander or inside a building|Fyld dragten ved fartøjet eller inde i en bygning|Giysiyi araçta ya da bir yapının içinde doldur
+Look around. Return to the ladder when you are done|Se dig om. Gå tilbage til stigen, når du er færdig|Çevrene bak. İşin bitince merdivene dön
+Collect the first sample, in case you must leave early|Tag den første prøve, hvis du må af sted før tid|Erken ayrılman gerekirse diye ilk örneği topla
+Plant the mission pennant|Sæt missionens vimpel|Görev flamasını dik
+Pick up the science station beside the lander|Hent målestationen ved siden af fartøjet|Aracın yanındaki bilim istasyonunu al
+Place the seismometer near the station|Sæt seismometeret nær stationen|Sismometreyi istasyonun yakınına koy
+Inspect the landing gear and the engine|Se på landingsbenene og motoren|İniş takımını ve motoru incele
+Collect samples   # of 5|Saml prøver   # af 5|Örnek topla   # / 5
+All work done. Return to the ladder|Alt arbejde er gjort. Gå tilbage til stigen|Bütün iş bitti. Merdivene dön
+Low oxygen. Return to the ladder|Lidt ilt. Gå tilbage til stigen|Oksijen az. Merdivene dön
+Science station running. It will keep sending data after you leave.|Målestationen kører. Den sender data, også når du er rejst.|Bilim istasyonu çalışıyor. Sen gidince de veri gönderecek.
+It would weigh 70 kg on Earth. Here it feels like 12.|På Jorden ville den veje 70 kg. Her føles den som 12.|Dünya'da 70 kg gelirdi. Burada 12 gibi.
+Seismometer level and covered. It can feel a footstep from here.|Seismometeret står lige og er dækket. Det kan mærke et fodtrin.|Sismometre düz ve örtülü. Buradan bir adımı bile duyar.
+Touchdown # m/s, tilt # degrees. *|Landing # m/s, hældning # grader. *|Temas # m/s, eğim # derece. *
+The gear struts are crushed but holding.|Benene er trykket sammen, men holder.|İniş ayakları ezilmiş ama taşıyor.
+The gear struts are barely compressed.|Benene er næsten ikke trykket sammen.|İniş ayakları neredeyse hiç sıkışmamış.
+She leans, but the ascent stage can correct for it.|Hun hælder, men opstigningstrinnet kan rette det op.|Yan yatıyor ama kalkış kademesi bunu düzeltir.
+The engine bell is clear of the ground.|Motorens klokke er fri af jorden.|Motor çanı yere değmiyor.
+No wind will ever move it. The folds are from the journey.|Ingen vind vil nogensinde flytte den. Folderne er fra rejsen.|Onu hiçbir rüzgâr oynatmayacak. Kıvrımlar yolculuktan kalma.
+E: Collect the *|E: Tag prøve: *|E: Topla: *
+E: Pick up the station|E: Tag stationen op|E: İstasyonu al
+E: Place the seismometer|E: Sæt seismometeret|E: Sismometreyi koy
+E: Plant the pennant|E: Sæt vimplen|E: Flamayı dik
+E: Inspect the lander|E: Se på fartøjet|E: Aracı incele
+E: Climb aboard|E: Gå ombord|E: Araca bin
+E: Climb aboard and end the surface work|E: Gå ombord, og slut arbejdet på overfladen|E: Araca bin ve yüzey çalışmasını bitir
+E: Step off|E: Stig af|E: İn
+Filling the suit|Dragten fyldes|Giysi doluyor
+E: End this visit|E: Slut besøget|E: Ziyareti bitir
+OXYGEN #%|ilt #%|oksijen %#
+LANDER # M|fartøj # m|araç # m
+SCIENCE #|videnskab #|bilim #
+The rover unfolds by its own springs. 210 kg on Earth, 35 here.|Roveren folder sig ud med sine egne fjedre. 210 kg på Jorden, 35 her.|Gezici kendi yaylarıyla açılıyor. Dünya'da 210 kg, burada 35.
+E: Look at the landing leg|E: Se på landingsbenet|E: İniş ayağına bak
+E: Drive the rover|E: Kør roveren|E: Geziciyi sür
+E: Unfold the rover|E: Fold roveren ud|E: Geziciyi aç
+E: Check your old station|E: Tjek din gamle station|E: Eski istasyonuna bak
+LANDER # M *|fartøj # m *|araç # m *
+ROVER # M *|rover # m *|gezici # m *
+RECEIVER   NO UNKNOWN SIGNALS|modtager   ingen ukendte signaler|alıcı   bilinmeyen sinyal yok
+RECEIVER|modtager|alıcı
+B: Base board|B: Basetavle|B: Üs panosu
+D-pad left: Base board|D-pad venstre: Basetavle|Yön tuşu sol: Üs panosu
