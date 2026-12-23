@@ -2887,13 +2887,13 @@ Direction and design	Yönetim ve tasarım
 Systems, art and audio	Sistemler, görsel ve ses
 Built with Claude (Anthropic)	Claude (Anthropic) ile yapıldı
 Menu artwork	Menü resmi
-AI-generated image, directed by SefBlood	Yapay zekâ üretimi resim, yöneten SefBlood
+AI-generated image, directed by Alpis Bayram	Yapay zekâ üretimi resim, yöneten Alpis Bayram
 Narrator and radio voices	Anlatıcı ve telsiz sesleri
 Synthetic speech, Kokoro (Apache 2.0)	Yapay ses, Kokoro (Apache 2.0)
 Music	Müzik
 Written and recorded for Aether9 with VSCO 2 Community Edition samples (CC0). Bach and Debussy scores: Mutopia Project (CC0)	Aether9 için VSCO 2 Community Edition örnekleriyle (CC0) yazıldı ve kaydedildi. Bach ve Debussy notaları: Mutopia Project (CC0)
 Film pictures	Film görüntüleri
-AI-generated with Google Gemini, directed by SefBlood	Google Gemini ile yapay zekâ üretimi, yöneten SefBlood
+AI-generated with Google Gemini, directed by Alpis Bayram	Google Gemini ile yapay zekâ üretimi, yöneten Alpis Bayram
 Moon and Earth data	Ay ve Dünya verileri
 Archive models and pictures	Arşiv modelleri ve resimler
 NASA 3D Resources, and drawings made for this game	NASA 3D Resources ve bu oyun için yapılan çizimler

@@ -302,13 +302,13 @@ Direction and design|Instruktion og design|Yönetim ve tasarım
 Systems, art and audio|Systemer, grafik og lyd|Sistemler, görsel ve ses
 Built with Claude (Anthropic)|Bygget med Claude (Anthropic)|Claude (Anthropic) ile yapıldı
 Menu artwork|Menubillede|Menü resmi
-AI-generated image, directed by SefBlood|AI-genereret billede, instrueret af SefBlood|Yapay zekâ üretimi resim, yöneten SefBlood
+AI-generated image, directed by Alpis Bayram|AI-genereret billede, instrueret af Alpis Bayram|Yapay zekâ üretimi resim, yöneten Alpis Bayram
 Narrator and radio voices|Fortæller og radiostemmer|Anlatıcı ve telsiz sesleri
 Synthetic speech, Kokoro (Apache 2.0)|Syntetisk tale, Kokoro (Apache 2.0)|Yapay ses, Kokoro (Apache 2.0)
 Music|Musik|Müzik
 Written and recorded for Aether9 with VSCO 2 Community Edition samples (CC0). Bach and Debussy scores: Mutopia Project (CC0)|Skrevet og indspillet til Aether9 med VSCO 2 Community Edition (CC0). Noder af Bach og Debussy: Mutopia Project (CC0)|Aether9 için VSCO 2 Community Edition örnekleriyle (CC0) yazıldı ve kaydedildi. Bach ve Debussy notaları: Mutopia Project (CC0)
 Film pictures|Filmbilleder|Film görüntüleri
-AI-generated with Google Gemini, directed by SefBlood|AI-genereret med Google Gemini, instrueret af SefBlood|Google Gemini ile yapay zekâ üretimi, yöneten SefBlood
+AI-generated with Google Gemini, directed by Alpis Bayram|AI-genereret med Google Gemini, instrueret af Alpis Bayram|Google Gemini ile yapay zekâ üretimi, yöneten Alpis Bayram
 Moon and Earth data|Data om Månen og Jorden|Ay ve Dünya verileri
 Archive models and pictures|Arkivmodeller og billeder|Arşiv modelleri ve resimler
 NASA 3D Resources, and drawings made for this game|NASA 3D Resources og tegninger lavet til spillet|NASA 3D Resources ve bu oyun için yapılan çizimler

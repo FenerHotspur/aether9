@@ -1,6 +1,6 @@
 # Nine films: production and integration
 
-Pictures: AI-generated with Google Gemini by SefBlood. Narration: Kokoro (Apache 2.0). Text: `FILM_NARRATION_SCRIPTS.md`.
+Pictures: AI-generated with Google Gemini by Alpis Bayram. Narration: Kokoro (Apache 2.0). Text: `FILM_NARRATION_SCRIPTS.md`.
 
 | No. | Title | Where it plays in the game |
 |---|---|---|

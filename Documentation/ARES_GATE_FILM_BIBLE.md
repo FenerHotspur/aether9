@@ -1,6 +1,6 @@
 # AETHER9: Project Ares Gate, director’s production bible
 
-Dec 23, 2026 · @SefBlood
+Dec 23, 2026 · @Alpis Bayram
 
 **This film shows the future Aether9 is working toward. It does not show features that can be played today.** Say so on screen in the first five seconds and in every video description.
 

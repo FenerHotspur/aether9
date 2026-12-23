@@ -11,7 +11,7 @@ order: 4
 Before the menu, before the first switch, a voice looks back at twelve years. **The Human Frontier** has five acts: the first satellite, the race, the price, the unknown and the Moon. It plays once. After that it waits in the menu as Watch Intro.
 
 ## Half film, half game
-The clips of mission control, the launch pad and the astronaut were **made with a video generator** (Google Gemini) and directed by SefBlood. The satellite, the engine test, the launch and every shot of our lander are rendered live by the game. If a clip cannot be opened, the game shows its own version of the shot instead.
+The clips of mission control, the launch pad and the astronaut were **made with a video generator** (Google Gemini) and directed by Alpis Bayram. The satellite, the engine test, the launch and every shot of our lander are rendered live by the game. If a clip cannot be opened, the game shows its own version of the shot instead.
 
 The narrator is a synthetic voice, blended from two stock voices so that it is nobody's. The music and sound effects were generated for this project by our own scripts.
 

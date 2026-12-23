@@ -971,13 +971,13 @@ void UA9MainMenuWidget::BuildRows()
 	}
 
 	case EA9MenuPanel::Credits:
-		AddRow(I::Info, K::Info, TEXT("Direction and design"), TEXT(""), true, TEXT("SefBlood"));
+		AddRow(I::Info, K::Info, TEXT("Direction and design"), TEXT(""), true, TEXT("Alpis Bayram"));
 		AddRow(I::Info, K::Info, TEXT("Systems, art and audio"), TEXT(""), true, TEXT("Built with Claude (Anthropic)"));
-		AddRow(I::Info, K::Info, TEXT("Menu artwork"), TEXT(""), true, TEXT("AI-generated image, directed by SefBlood"));
+		AddRow(I::Info, K::Info, TEXT("Menu artwork"), TEXT(""), true, TEXT("AI-generated image, directed by Alpis Bayram"));
 		AddRow(I::Info, K::Info, TEXT("Narrator and radio voices"), TEXT(""), true, TEXT("Synthetic speech, Kokoro (Apache 2.0)"));
 		AddRow(I::Info, K::Info, TEXT("Music"), TEXT(""), true, TEXT("Written and recorded for Aether9 with VSCO 2 Community Edition samples (CC0). Bach and Debussy scores: Mutopia Project (CC0)"));
 		AddRow(I::Info, K::Info, TEXT("Offline speech recognition"), TEXT(""), true, TEXT("whisper.cpp, The ggml authors (MIT)"));
-		AddRow(I::Info, K::Info, TEXT("Film pictures"), TEXT(""), true, TEXT("AI-generated with Google Gemini, directed by SefBlood"));
+		AddRow(I::Info, K::Info, TEXT("Film pictures"), TEXT(""), true, TEXT("AI-generated with Google Gemini, directed by Alpis Bayram"));
 		AddRow(I::Info, K::Info, TEXT("Moon and Earth data"), TEXT(""), true, TEXT("NASA, NASA/GSFC/Arizona State University (LROC), LOLA"));
 		AddRow(I::Info, K::Info, TEXT("Archive models and pictures"), TEXT(""), true, TEXT("NASA 3D Resources, and drawings made for this game"));
 		AddRow(I::Info, K::Info, TEXT("Typeface"), TEXT(""), true, TEXT("Archivo (SIL Open Font License)"));

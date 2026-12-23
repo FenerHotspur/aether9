@@ -1,14 +1,14 @@
-# YENI TEK HEDEF (2026-12-15, SefBlood karari) — 4 haftalik plan ASKIDA
+# YENI TEK HEDEF (2026-12-15, Alpis Bayram karari) — 4 haftalik plan ASKIDA
 Hedef: "iyi hissettiren, oynanabilir bir Ay inisi". Gun takvimi yok; her oturum bir adim, sirayla.
-- [~] A0 KOLAY MOD (2026-12-15): a9.Kolay=1 varsayilan -> cubuk serbestken arac duz tutulur + yercekimi yarim; derleme BASARILI. KALAN: SefBlood oynayip his; sonra Houston rehber sesi + siradaki kontrolu yakip sondurme.
-- [~] A1 (2026-12-15: otomatik test GECTI — PadSync PIE testi 59 adim, 0 hata, kod ayni; KALAN: SefBlood gercek kumanda ile 5 dk his testi): Inis kontrol hissi — kumanda ile gaz (TTCA) + RCS tepkisi PIE'de akici; cakisan tus yok.
+- [~] A0 KOLAY MOD (2026-12-15): a9.Kolay=1 varsayilan -> cubuk serbestken arac duz tutulur + yercekimi yarim; derleme BASARILI. KALAN: Alpis Bayram oynayip his; sonra Houston rehber sesi + siradaki kontrolu yakip sondurme.
+- [~] A1 (2026-12-15: otomatik test GECTI — PadSync PIE testi 59 adim, 0 hata, kod ayni; KALAN: Alpis Bayram gercek kumanda ile 5 dk his testi): Inis kontrol hissi — kumanda ile gaz (TTCA) + RCS tepkisi PIE'de akici; cakisan tus yok.
 - [x] A2 (2026-12-22, oz-test + paketli ucus): Inise gereken 3 gosterge dogru — radar irtifa, dikey hiz, yakit (C++ omurgasi var, yalniz dogrula/bagla).
 - [x] A3 (2026-12-22, dort sonuc paketli oyunda dogrulandi): Inis sonucu — yumusak temas = basari, sert temas / yakit biterse = basarisiz (diegetic: CONTACT LIGHT, alarm, DSKY).
-- [x] A4 (2026-12-22, Demo_v14): Paketli kokpit parlakligi duzelt + tek paket (Demo_v10) + olcum (SefBlood onayiyla).
+- [x] A4 (2026-12-22, Demo_v14): Paketli kokpit parlakligi duzelt + tek paket (Demo_v10) + olcum (Alpis Bayram onayiyla).
 Gerisi (tam fizik, gorev hazirligi, ses, Ay titremesi...) SONRA. Asagidaki eski plan referans olarak duruyor.
 
 # Aether9 — 4 Haftalik Plan (gercek uzay simulasyonu)
-Baslangic: Pzt 2026-12-07. Gun basina TEK hedef; ileri gune gecme; hafta sonu calisma yok; paketleme yalniz SefBlood onayi ile.
+Baslangic: Pzt 2026-12-07. Gun basina TEK hedef; ileri gune gecme; hafta sonu calisma yok; paketleme yalniz Alpis Bayram onayi ile.
 Her gun: DURUM.md son satiri -> bugunun maddesi -> zaten bittiyse [x] isaretle ve gec.
 
 ## Hafta 1 — Kokpit ve gostergeler
@@ -35,7 +35,7 @@ Her gun: DURUM.md son satiri -> bugunun maddesi -> zaten bittiyse [x] isaretle v
 - [ ] Car 12-30: performans (RX 560X + Series S, 47-60 FPS, <450 MB); gercek olcum
 - [ ] Per 12-31: tam oynanis testi, kritik hatalar
 - [ ] Cum 01-01: kararlilik, gerileme, demolarin saglamligi, tamam/eksik/test edilmemis listesi, DURUM.md
-(Tatil gunlerini SefBlood kaydirabilir.)
+(Tatil gunlerini Alpis Bayram kaydirabilir.)
 
 ## Pzt 12-07 denetim sonucu (dal birlestirme yapildi: dev/aether9-ana, yedek etiketler yedek/2026-12-07/*) (salt okuma; oyun dosyasi degismedi)
 Mevcut omurga (C++): 6-DOF ucus + Ay yercekimi 162 cm/s2 + atalet/CG/gimbal/calkanti (SpacecraftFlightComponent); cift bara, 4 RCS grubu, yakit/Isp/kutle, batarya, O2, isi (ShipSystemsComponent); radar irtifa (ariza modlu), dikey/yatay hiz, suruklenme, pitch/roll (SpacecraftTelemetryComponent); 14 uyari + MASTER ALARM (CautionWarning; SINK_RATE, ENG_THRUST, BUS_A/B_FAIL dahil); 16 kaynakli analog gosterge (CockpitGauge); DSKY, FDAI, PadSync, hikaye dongusu, menu.
