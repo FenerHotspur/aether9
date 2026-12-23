@@ -16,7 +16,7 @@ Bu bölüm aşağıdaki 18:50 taramasının üstündedir. "Editörde denendi" pa
 | D | Demo v25 | Betikler | Paket, denemeler, ölçüm. Bugünün hiçbir işi pakette denenmedi |
 | E | Ares Gate filmi | 50 sn'lik ilk kurgu | 23 planın 3'ü var |
 
-**Yarım, sırada:** 2, 4 (yalıtım ve Mars eğitimi), 7, 8 (arıza sesleri), 9, 10, 11 (12 mektup), 12, 13, 14, 15, 16, 17, 19, 20, 21, 22.
+**Yarım, sırada:** 2, 4 (yalıtım ve Mars eğitimi), 7, 8 (arıza sesleri), 9, 10, 11 (birkaç satır), 12, 13, 14, 15, 16, 17, 19, 20, 21, 22.
 **Başlamamış:** 23, 25-34. **Sahibinin kararı:** 41-47.
 
 ## 1. Yarım kalanlar: başladı, bitmedi
