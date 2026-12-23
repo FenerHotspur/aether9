@@ -474,16 +474,16 @@ void AA9ExpeditionController::Proceed() { bProceed = true; if (Astronaut) { Astr
 /** Uçuşta geçen gerçek süre bedene ve dozimetreye işlenir. Apollo gemisinde ağır egzersiz aleti yoktur. */
 void AA9ExpeditionController::TickBody()
 {
-	const double Now = Rec().MissionTime, Step = Now - BodyAt;
+	const double Now = Rec().MissionTime, Passed = Now - BodyAt;
 	const double High = Sim.EarthAltitude();
-	if (BodyAt < 0.0 || Step < 0.0 || Step > 86400.0) { BodyAt = Now; BodyHigh = High; return; }
-	if (Step < 60.0) { return; }
+	if (BodyAt < 0.0 || Passed < 0.0 || Passed > 86400.0) { BodyAt = Now; BodyHigh = High; return; }
+	if (Passed < 60.0) { return; }
 	BodyAt = Now;
 	FA9HealthRecord& H = A9LunarMemory::Get().Health;
 	A9Health::Init(H);
 	const bool bMoon = Phase >= EA9ExPhase::Surface && Phase < EA9ExPhase::LunarAscent;
 	const EA9Place Where = bMoon ? EA9Place::MoonLander : (High < 2.0e6 ? EA9Place::LowOrbit : EA9Place::DeepSpace);
-	A9Health::Live(H.Crew[0], Where, static_cast<float>(Step / 3600.0), 0.25f, 7.f);
+	A9Health::Live(H.Crew[0], Where, static_cast<float>(Passed / 3600.0), 0.25f, 7.f);
 	constexpr double Belt = 2.0e7;
 	if ((BodyHigh < Belt) != (High < Belt))
 	{
