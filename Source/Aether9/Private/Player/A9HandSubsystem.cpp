@@ -185,6 +185,7 @@ bool UA9HandSubsystem::Build(APawn* Body, UCameraComponent* View, bool bOuter)
 
 void UA9HandSubsystem::Try(const FString& SwitchId, bool bPress)
 {
+	if (AA9SurfaceAstronaut* Walker = Cast<AA9SurfaceAstronaut>(Owner.Get())) { Walker->FacePitch(FCString::Atof(*SwitchId)); return; }      // yüzeyde: a9.ElDene -40 = aşağı bak
 	for (TActorIterator<ABaseCockpitSwitch> It(GetWorld()); It; ++It)
 	{
 		if (It->GetSwitchId() == FName(*SwitchId))

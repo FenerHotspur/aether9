@@ -55,6 +55,7 @@ public:
 	float LookYawDeg() const { return Yaw; }
 	/** Test: bakışı çevirir. */
 	void FaceYaw(float InYaw) { Yaw = InYaw; Pitch = -10.f; }
+	void FacePitch(float InPitch) { Pitch = InPitch; }
 
 private:
 	enum class EGoal : uint8 { Sample, TakePackage, PlaceStation, PlaceSeismo, PlaceFlag, Inspect, Return };
