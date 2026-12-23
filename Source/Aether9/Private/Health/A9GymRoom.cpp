@@ -58,7 +58,7 @@ void A9Gym::Advance(FState& S, const FInput& In, float Dt, float Age, float Fitn
 	if (S.Gear == EGear::Resistance)
 	{
 		const float Strong = 130.f * Able, Spare = Strong - S.Load;
-		const float Want = In.bPush ? FMath::Clamp(0.35f + Spare / 130.f, -0.2f, 0.95f) : (In.bEase ? -0.42f : -1.6f);
+		const float Want = In.bPush ? (Spare <= 0.f ? -0.15f : FMath::Clamp(0.25f + Spare / 110.f, 0.25f, 0.95f)) : (In.bEase ? -0.42f : -1.6f);
 		S.BarV += (Want - S.BarV) * (1.f - FMath::Exp(-Dt * 7.f));
 		const float Was = S.Bar;
 		S.Bar = FMath::Clamp(S.Bar + S.BarV * Dt, 0.f, 1.f);
@@ -157,14 +157,14 @@ bool A9Gym::SelfTest(FString& Out)
 // ---------------------------------------------------------------- oda
 namespace
 {
-	// Tools/a9_gy_mesh.py ile aynı ölçüler, cm. Baş yeri, bakış, aletin yanında durma noktası.
+	// Tools/a9_gy_mesh.py ile aynı ölçüler, cm; Blender'ın +Y'si burada -Y. Baş yeri, bakış, aletin yanında durma noktası.
 	struct FPlace { FVector Head, Stand; float Yaw, Pitch; const TCHAR* Name; };
 	const FPlace Spots[3] = {
-		{ FVector(-90, -108, 48), FVector(-60, -20, 30), 90.f, -4.f, TEXT("Resistance machine") },
-		{ FVector(135, 0, 52), FVector(20, 0, 34), 0.f, -6.f, TEXT("Treadmill") },
-		{ FVector(-72, 118, 8), FVector(-90, 30, 28), 0.f, -8.f, TEXT("Bicycle") } };
+		{ FVector(-90, 62, 50), FVector(-60, 0, 30), 90.f, -24.f, TEXT("Resistance machine") },
+		{ FVector(128, 0, 54), FVector(20, 0, 34), 0.f, -17.f, TEXT("Treadmill") },
+		{ FVector(-84, -118, 12), FVector(-90, 0, 28), 0.f, -14.f, TEXT("Bicycle") } };
 	constexpr float Squat = 52.f;                                                   // barın yolu, cm
-	const FVector Axle(-55, 118, -130 + 9.5 + 42);
+	const FVector Axle(-55, -118, -130 + 9.5 + 42);
 
 	FAutoConsoleCommandWithWorldAndArgs CmdGym(TEXT("a9.Spor"), TEXT("Spor odasi: gemi | us | alet <0-2> | oto <0|1> | bak <x y z yaw pitch> | durum | cik"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
@@ -327,8 +327,8 @@ void AA9GymRoom::Pose(float Dt)
 	const FPlace& P = Spots[Spot];
 	FVector Head = bOn ? P.Head : P.Stand;
 	FRotator Q(P.Pitch + Pitch, P.Yaw + Yaw, 0.f);
-	if (!bOn) { Q = (FVector(Spot == 1 ? 150.0 : (Spot == 0 ? -90.0 : -55.0), Spot == 1 ? 0.0 : (Spot == 0 ? -150.0 : 130.0), -30.0) - P.Stand).Rotation() + FRotator(Pitch, Yaw, 0.f); if (bShip) { Head.Z += 3.0 * FMath::Sin(Clock * 0.5); } }
-	else if (S.Gear == A9Gym::EGear::Resistance) { Head.Z -= Squat * (1.f - FMath::SmoothStep(0.f, 1.f, S.Bar)); }
+	if (!bOn) { Q = (FVector(Spot == 1 ? 150.0 : (Spot == 0 ? -90.0 : -55.0), Spot == 1 ? 0.0 : (Spot == 0 ? 150.0 : -130.0), -30.0) - P.Stand).Rotation() + FRotator(Pitch, Yaw, 0.f); if (bShip) { Head.Z += 3.0 * FMath::Sin(Clock * 0.5); } }
+	else if (S.Gear == A9Gym::EGear::Resistance) { Head.Z -= 14.0 * (1.f - FMath::SmoothStep(0.f, 1.f, S.Bar)); }      // bar ellerde iner çıkar, dizler az bükülür
 	else if (S.Gear == A9Gym::EGear::Treadmill)
 	{
 		// Adımın yarısında baş yükselir; ritim yoksa durgun.
@@ -364,6 +364,8 @@ void AA9GymRoom::Tick(float DeltaSeconds)
 	const FA9HealthRecord& H = A9LunarMemory::Get().Health;
 	const float Today = (H.DoneToday * 60.f + S.Minutes - Paid);
 	Note->Strip.Reset();
+	const UA9ShipTalkSubsystem* Heard = GetWorld()->GetSubsystem<UA9ShipTalkSubsystem>();
+	Note->Lift = bShip && Heard && Heard->IsTalking() ? 0.12f : 0.f;       // altyazının üstünde dursun
 	FString One, Two;
 	UA9ShipTalkSubsystem* Life = bShip ? GetWorld()->GetSubsystem<UA9ShipTalkSubsystem>() : nullptr;
 	if (Life && !bOn && Life->Options(One, Two))

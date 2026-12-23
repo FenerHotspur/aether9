@@ -770,7 +770,7 @@ bool AA9BaseSite::AtGym(const FVector& P) const
 	if (!A9Base::Running(Rec(), EA9Building::Habitat)) { return false; }
 	const FVector L = Local(H, P);
 	const double D = A9Base::Buildings()[H].DoorM * 100.0;
-	return L.X < 0.35 * D - LockLen * 0.5 && FMath::Abs(L.X) < D && FMath::Abs(L.Y) < 220.0 && L.X < -0.25 * D;
+	return L.X < -230.0 && L.X > -D && FMath::Abs(L.Y) < 110.0;      // iki yatak bölmesinin arasındaki geçit
 }
 
 void AA9BaseSite::OpenOrbit(bool bJoin)
@@ -1068,10 +1068,18 @@ void AA9BaseSite::GeoTest(const TArray<FString>& Args)
 		Who->TeleportTo(At + FVector(0, 0, 110), (Look - At).GetSafeNormal2D().Rotation(), false, true);
 		Who->FaceYaw((Look - At).Rotation().Yaw);
 	}
-	else if (Who.IsValid() && (A == TEXT("git") || A == TEXT("lab")))
+	else if (Who.IsValid() && (A == TEXT("git") || A == TEXT("lab") || A == TEXT("spor")))
 	{
 		FVector At = Centre, Look = Centre, N;
 		if (A == TEXT("lab")) { const int32 Lab = static_cast<int32>(EA9Building::Science); At = Place(Lab).TransformPosition(Service(Lab)); Look = B.Buildings[Lab].At; }
+		else if (A == TEXT("spor"))
+		{
+			constexpr int32 Hab = static_cast<int32>(EA9Building::Habitat);
+			const FVector In = Place(Hab).TransformPosition(FVector(-300, 0, FloorZ)), End = Place(Hab).TransformPosition(FVector(-460, 0, FloorZ));
+			Who->TeleportTo(In + FVector(0, 0, 110), (End - In).GetSafeNormal2D().Rotation(), false, true);
+			Who->FaceYaw((End - In).Rotation().Yaw);
+			return;
+		}
 		else if (B.Industry.Sites.IsValidIndex(n)) { Look = B.Industry.Sites[n].At; At = Look + (Lander - Look).GetSafeNormal2D() * 330.0; }
 		Ground(At, At, N);
 		Who->TeleportTo(At + FVector(0, 0, 110), (Look - At).GetSafeNormal2D().Rotation(), false, true);

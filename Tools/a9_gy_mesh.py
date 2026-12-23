@@ -84,7 +84,7 @@ bx = 1.45; k((bx, 0, zf+.07), (1.75, .95, .12), BEYAZ, pah=.025, seg=2); k((bx, 
 for s in (-1, 1): [o_ for o_ in [torus('yay%d%d' % (s, i), .045, .009, 16, 6, [ALU]) for i in range(3)] if setattr(o_, 'matrix_world', Matrix.Translation((bx-.55, s*.44, zf+.02)) @ Matrix.Rotation(pi/2, 4, 'X'))]; tutamak((bx+.05, s*.55, zf+1.0), (bx+.75, s*.55, zf+1.0), (0, 0, 1)); [boru((bx+x_, s*.55, zf+.12), (bx+x_, s*.55, zf+1.0), .018, ALU) for x_ in (.05, .75)]; boru((bx-.05, s*.40, zf+.15), (bx-.05, s*.23, zf+.86), .008, TUR, 6); k((bx-.05, s*.40, zf+.16), (.06, .05, .05), ALU, pah=.008)
 k((bx-.05, 0, zf+.93), (.16, .50, .12), KUMAS, pah=.035, seg=3); [k((bx-.05, s*.16, zf+1.16), (.05, .06, .42), KUMAS, pah=.018) for s in (-1, 1)]; k((bx+.03, 0, zf+.93), (.02, .08, .07), ALU, pah=.006)
 def hiz(M): ekran(M @ T(0, .06), .30, .15); gosterge(M @ T(-.22, .05), .055, .7); gosterge(M @ T(.22, .05), .055, -.5); [salter(M @ T(-.10+i*.05, -.10)) for i in range(5)]
-pano((B-.42, 0, .22), .62, .36, (0, -pi/2+.25, 0), hiz); boru((B-.38, 0, .05), (B-.38, 0, zf), .030, ALU)
+pano((B-.42, 0, .22), .62, .36, (pi/2-.25, 0, -pi/2), hiz); boru((B-.38, 0, .05), (B-.38, 0, zf), .030, ALU)
 # ---- 3) bisiklet: selesiz; göğüs yastığı, kolluk, pedal kutusu (merkez x -.7, y +1.25)
 cx, cy = -.55, 1.18; k((cx, cy+.10, zf+.05), (.90, .55, .06), ALU, pah=.015); k((cx, cy, zf+.38), (.42, .26, .40), BEYAZ, pah=.05, seg=3); o = lathe('volan', [(.0001, .05, 0), (.19, .045, .4), (.21, 0, .5), (.19, -.045, .6), (.0001, -.05, 1)], 36, [KOYU]); o.matrix_world = Matrix.Translation((cx, cy-.02, zf+.42)) @ Matrix.Rotation(pi/2, 4, 'X')
 _o = set(bpy.context.scene.objects)
@@ -93,7 +93,7 @@ for s, a in ((-1, .6), (1, .6+pi)):
 KRANK = [o for o in bpy.context.scene.objects if o not in _o]   # pedal kolu volan ekseninde döner
 boru((cx-.36, cy+.12, zf+.06), (cx-.30, cy+.12, zf+.98), .032, ALU, 14); k((cx-.26, cy, zf+.98), (.10, .34, .20), KUMAS, pah=.04, seg=3); boru((cx+.34, cy+.12, zf+.06), (cx+.40, cy+.12, zf+1.06), .032, ALU, 14); boru((cx+.40, cy-.20, zf+1.06), (cx+.40, cy+.24, zf+1.06), .016, MAVI, 12)
 def nabiz(M): ekran(M @ T(0, .03), .20, .12); [salter(M @ T(-.05+i*.05, -.09)) for i in range(3)]
-pano((cx+.62, cy+.10, .18), .32, .28, (0, -pi/2+.3, 0), nabiz); boru((cx+.66, cy+.12, .04), (cx+.44, cy+.12, zf+.60), .018, ALU)
+pano((cx+.62, cy+.10, .18), .32, .28, (pi/2-.3, 0, -pi/2), nabiz); boru((cx+.66, cy+.12, .04), (cx+.44, cy+.12, zf+.60), .018, ALU)
 # ---- duvarlar: havlu askısı, su torbası, program panosu, hava üfleci (terin ve ısının gitmesi için), dolaplar
 yb = -W2/2+.10
 k((.75, yb-.01, .42), (.86, .03, .58), AHSAP, pah=.008); random.seed(11)

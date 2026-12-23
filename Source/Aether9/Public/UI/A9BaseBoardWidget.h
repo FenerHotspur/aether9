@@ -23,6 +23,8 @@ public:
 	TArray<FString> Strip;
 	/** Açık renk duvarlı odalarda satırların altına altyazıdaki gibi koyu şerit. */
 	bool bPlate = false;
+	/** Şeridi yukarı alır (ekran boyunun payı): altyazı varken üst üste binmesin. */
+	float Lift = 0.f;
 	void Redraw() { Invalidate(EInvalidateWidgetReason::Paint); }
 
 protected:

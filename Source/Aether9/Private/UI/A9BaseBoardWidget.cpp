@@ -32,7 +32,7 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 	};
 	if (!bOpen)
 	{
-		double Y = S.Y * 0.80;
+		double Y = S.Y * (0.80 - Lift);
 		bool bAny = false;
 		for (const FString& Row : Strip) { bAny |= !Row.IsEmpty(); }
 		if (bPlate && bAny) { const bool bHead = !Strip[0].IsEmpty(); Box(S.X * 0.5 - 470.0 * K, Y + (bHead ? -6.0 : 28.0) * K, 940.0 * K, (bHead ? 76.0 : 40.0) * K, FLinearColor(0.f, 0.f, 0.f, 0.55f)); }

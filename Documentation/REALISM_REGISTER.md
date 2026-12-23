@@ -25,5 +25,6 @@ The owner's rule of 23 December 2026: evidence, model, simplifications, limits, 
 | Crew health, radiation | `HEALTH_AND_RADIATION.md` | see there | see there | self-test | simplified |
 | ITV-01 | NASA and ORNL studies, `ITV01_RESEARCH.md` | masses, two engines, numerical path | a concept; nothing like it was built | self-test | story, on real studies |
 | Water recovery | [98 % on the station](https://www.nasa.gov/wp-content/uploads/2025/08/g-657270-59-hp-environmental-control-and-life-support-system-eclss.pdf) | small steady loss | equipment is not shown | - | simplified |
+| Exercise room | [Station practice, about two hours a day](https://www.nasa.gov/missions/station/iss-research/astronaut-exercise): piston resistance machine, treadmill with harness, bicycle; Tanaka 2001 for highest pulse | pulse follows effort; minutes count only with good load, rhythm or pulse; result feeds `A9Health::Live` | the clock in the room runs 20 times faster; strength (130 kg) and step rates are round figures; the same machines are used in one-sixth gravity | self-test | simplified |
 
 Every row marked wrong or decorative is work, not a feature.

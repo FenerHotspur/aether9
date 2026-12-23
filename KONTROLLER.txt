@@ -1,7 +1,19 @@
 AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development)
 ==============================================================================
 
-YENI: DEMO v24 (23 ARALIK 2026)
+YENI: DEMO v25 (23 ARALIK 2026)
+  Mars gemisi    Ay ussu kurulup gemi yorungede tamamlaninca icine girilir (E). Ucus guvertesi, mutfak, gecit: W A S D, Bosluk / C ile suzul.
+  Sohbet         Ekip gemide kendi arasinda konusur. Sana soz gelince 1 ya da 2 ile yanit ver; susmak da yanittir. Hatirlarlar.
+                 Turkce bilgisayar sesi kurulu degilse Ingilizce konusurlar, altyazi Turkce kalir.
+  Spor odasi     Gemide mutfagin ucundaki yuvarlak kapak, Ay ussunde yasam modulunun arka geciti: E.
+                 A / D alet sec, E basla. Agirlik: W kaldir, S yavas indir. Bant: A / D adim. Bisiklet: W. Yuk ya da hiz: 1 / 2. Q cik.
+                 Odanin saati 20 kat hizlidir; yapilan sure sagliga islenir.
+  Arizalar       Radar, bilgisayar ve itki arizalarinin artik nedeni ve onceden belirtisi var.
+  Elbise         Sogutma suyu, donus siniri, gezici bataryasi.
+  Dil            Turkce ve Danca: menuler, gorevler, istasyon, donus, arsiv, filmler, mektuplar.
+  Film arsivi    Project Ares Gate (konsept film, oynanis degildir).
+
+ONCEKI: DEMO v24 (23 ARALIK 2026)
   Yeni kariyer   Play Game: basvuru formu (ad, ulke, gecmis), sonra ilk gun (karanlik kokpit). Acelesi olan: Quick Start.
   Murettebat     Play Game > Crew Selection Center. Q / E (LB / RB) sayfa. Sec, imzala, egit, sertifika ver; sonra ekip seninle ucar.
                  F (X) suzgec, bosalt ya da usta. Enter (A) onayla. Us kuruluysa gunleri us ilerletir.

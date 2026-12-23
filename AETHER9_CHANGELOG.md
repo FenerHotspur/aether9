@@ -1,6 +1,22 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
+## 2026-12-23 - Demo_v25
+### Added
+- The first three rooms of the Mars ship ITV-01 can be entered and floated through.
+- The crew talk among themselves on the ship: 36 scenes with word lists, 121 different talks in a simulated 210-day trip, first repeat after 30 days. They remember, argue and make up. The player may answer.
+- Exercise room on the ship and at the Moonbase: resistance machine, treadmill with harness, bicycle. Minutes done feed the health record.
+- Faults have causes and early signs: radar heat, stolen computer time, worn fan and injector.
+- Suit cooling water, walk-back limit, rover battery. Named certificates. The certified crew works at the base.
+- Danish and Turkish for missions, station, return, archive, films and Nora's letters.
+- Project Ares Gate, a 50-second concept film, marked as not gameplay.
+- Hopper scouts are announced on the Geology page as COMING SOON.
+
+### Known limits
+- The crew on the ship are voices only: no bodies, no faces yet. Computer voices, not actors.
+- Danish and Turkish were not read by a native speaker.
+- No test yet with a real controller, headset, microphone or a human voice.
+
 ## 2026-12-23 - Demo_v24
 ### Added
 - A new career starts with an application form (name, country, background), a first day in a dark cockpit and a greeting from Houston. Quick start skips the form.
