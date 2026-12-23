@@ -2,6 +2,7 @@
 
 #include "Camera/HullCameraDirectorComponent.h"
 
+#include "Expedition/A9ExpeditionController.h"
 #include "Camera/A9CameraManager.h"
 #include "Engine/World.h"
 
@@ -63,6 +64,8 @@ void UHullCameraDirectorComponent::DeactivateAll()
 
 void UHullCameraDirectorComponent::PlayerCycleCamera()
 {
+	// Seferde dış görünümü sefer yönetir (D-pad yukarı); gövde kameraları araya girmez.
+	if (AA9ExpeditionController::IsExternalMission(GetWorld())) { return; }
 	if (!bPlayerControlLocked)
 	{
 		UA9CameraManager* M = GetWorld() ? GetWorld()->GetSubsystem<UA9CameraManager>() : nullptr;

@@ -241,6 +241,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> JetMID;
 	FVector JetWant = FVector::ZeroVector;   // iticilerin ittiği yön: ileri, sağ, yukarı
 	float RushFx = 0.f, JetFx = 0.f;
+	FString HudTitle, HudNote, HudAsk;
 	bool bRushTried = false;
 	int32 Cruise = 1;                // yolculuk hızı: 0-3
 	double RangeM = 0.0;

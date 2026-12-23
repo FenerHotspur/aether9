@@ -13,7 +13,7 @@ struct FA9ChaseInfo
 	FVector Target = FVector::ZeroVector, Nose = FVector::ZeroVector;      // dünyada
 	double TargetRadius = 0.0;       // cm, çerçevenin boyu için
 	double Range = 0.0, RangeFull = 1.0, Speed = 0.0, SpeedFull = 1.0, Want = -1.0;      // Want: istenen hız; <0 yok
-	FString Name, RangeText, SpeedText, Hint;
+	FString Name, RangeText, SpeedText, Hint, Title, Note;
 };
 
 UCLASS()

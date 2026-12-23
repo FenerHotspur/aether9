@@ -576,6 +576,8 @@ void AA9ExpeditionController::TickHud()
 		I.SpeedText = FString::Printf(TEXT("%.1f m/s"), I.Speed);
 		if (!bAssist) { I.Want = SetSpeed * FMath::Min(7.0, FMath::Sqrt(2.0 * 0.085 * 0.55 * FMath::Max(I.Range - 10.0, 0.0)) + 0.3); }
 		I.Hint = bAssist ? TEXT("THE SHIP DOCKS BY ITSELF") : TEXT("E: DOCK      D-PAD UP: COCKPIT");
+		I.Title.Reset();
+		I.Note = !bAssist && StepTime < 12.f ? FString(TEXT("LEFT STICK: STEER   RT / LT: SPEED")) : FString();
 		return;
 	}
 	bool bMoonFrame = false;
@@ -591,7 +593,8 @@ void AA9ExpeditionController::TickHud()
 	I.RangeText = FString::Printf(TEXT("%s km"), *FString::FormatAsNumber(FMath::RoundToInt32(I.Range / 1000.0)));
 	I.Speed = (bMoonFrame ? Sim.V - Sim.MoonVel(Sim.Time) : Sim.V).Len(); I.SpeedFull = 11200.0;
 	I.SpeedText = FString::Printf(TEXT("%.2f km/s"), I.Speed / 1000.0);
-	I.Hint = TEXT("D-PAD UP: COCKPIT");
+	I.Title = HudTitle; I.Note = HudNote;
+	I.Hint = HudAsk.IsEmpty() ? FString(TEXT("D-PAD UP: COCKPIT")) : HudAsk + TEXT("      D-PAD UP: COCKPIT");
 }
 
 void AA9ExpeditionController::TickSky(float Dt)

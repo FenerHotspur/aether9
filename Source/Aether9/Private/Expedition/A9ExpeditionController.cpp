@@ -449,6 +449,7 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 		bShotAuto = false;
 		Orbit = FVector2D::ZeroVector;
 		SetCinematicView(bChase);
+		if (Pilot.IsValid()) { Pilot->ResetHead(); }      // dışarıda sağ çubuk kamerayı çevirir; kabine dönünce baş önüne bakar
 	}
 	HoldCraft();
 
@@ -479,7 +480,13 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 	TickBody();
 	if (const float Push = FMath::Max3(static_cast<float>(Sim.Throttle), static_cast<float>(Lunar.Throttle), ThrustShake); Push > 0.05f && Phase != EA9ExPhase::Failed) { A9Gamepad::SetHum(this, Push); }
 	if (Warp > 1.05 && Phase != EA9ExPhase::Failed) { L.L1 += FString::Printf(TEXT("   TIME X%.0f"), FMath::Max(Warp, 2.0)); }
-	if (UA9LandingGuideSubsystem* G = GetWorld()->GetSubsystem<UA9LandingGuideSubsystem>()) { G->SetExternal(L.L1, L.L2, L.L3, L.Color, L.Arrow); }
+	if (UA9LandingGuideSubsystem* G = GetWorld()->GetSubsystem<UA9LandingGuideSubsystem>()) 
+	{
+		// Dış kamerada aynı satırları uçuş göstergesi verir; alttaki yönlendirme ikinci kez yazmaz.
+		const bool bOut = bCinematic && bChase && !bShotAuto && CanChase();
+		HudTitle = L.L1; HudNote = L.L2; HudAsk = L.L3;
+		if (bOut) { G->SetExternal(FString(), FString(), FString(), L.Color, FString()); } else { G->SetExternal(L.L1, L.L2, L.L3, L.Color, L.Arrow); }
+	}
 	TickScene(Dt);
 	// Bu aktör PostUpdateWork'te çalışır: kamera görünümü bu kareden önce hesaplanmıştır. Araç hızlıyken bir kare geride kalan göz kabinin dışına düşer; yeniden hesapla.
 	if (APlayerController* View = GetWorld()->GetFirstPlayerController()) { View->UpdateCameraManager(0.f); }
