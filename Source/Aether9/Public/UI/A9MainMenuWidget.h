@@ -51,7 +51,9 @@ enum class EA9MenuPanel : uint8
 	Films,
 	Archive,
 	Career,
-	Statistics
+	Statistics,
+	LunarLog,
+	Signals
 };
 
 enum class EA9MenuItem : uint8
@@ -62,7 +64,7 @@ enum class EA9MenuItem : uint8
 	// Play Game
 	Continue, NewMission, Expedition, ContinueExpedition,
 	// Mission Select
-	Mission, Challenges, Begin, Qualifications, Career, CareerStep, Statistics,
+	Mission, Challenges, Begin, Qualifications, Career, CareerStep, Statistics, LunarLog, Signals, Site, Moonbase,
 	// Options
 	Video, Audio, Controls, Flight, Credits, Helmet, Display,
 	// Değerler

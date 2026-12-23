@@ -23,3 +23,12 @@ for i in range(4):   # ay adımı: giysiden iletilen, boğuk
     t = z(.5); yaz(f'SW_EX_Adim_{i+1}', f_(r.standard_normal(len(t)), 'band', [70, 330 + 40*i])*np.exp(-t/.06)*np.minimum(t/.01, 1) + .5*np.sin(2*np.pi*(58+4*i)*t)*np.exp(-t/.05) + .10*f_(r.standard_normal(len(t)), 'band', [800, 2600])*np.exp(-t/.05), -9)
 t = z(.9); yaz('SW_EX_Ornek', f_(r.standard_normal(len(t)), 'band', [300, 1900])*np.exp(-t/.12) + .5*np.sin(2*np.pi*190*t)*np.exp(-t/.05), -9)
 t = z(12); n = r.standard_normal(len(t)); yaz('SW_EX_Kiyi', dongu(f_(n, 'band', [120, 900])*(1 + .6*np.sin(2*np.pi*t/6)) + .25*f_(n, 'band', [1500, 5000])*(1+.8*np.sin(2*np.pi*t/4+1)), 3*SR), -14)
+
+# ---- Yaşayan Ay: araç motoru (gövdeden iletilen elektrik motoru uğultusu, dikişsiz), alıcı bipi, kayıt okuma
+t = z(6); m = np.zeros_like(t)
+for h, a in ((1, 1.), (2, .55), (3, .30), (5, .18), (8, .10)): m += a*np.sin(2*np.pi*62*h*t + h)*(1 + .06*np.sin(2*np.pi*(h % 3 + 1)*t))
+m += .35*np.sin(2*np.pi*744*t)*(.5 + .5*np.sin(2*np.pi*8*t)) + 1.1*f_(r.standard_normal(len(t)), 'band', [60, 260]); yaz('SW_EX_AracMotor', dongu(m, SR), -9)
+t = z(.22); yaz('SW_EX_Bip', np.sin(2*np.pi*1180*t)*np.minimum(t/.006, 1)*np.exp(-np.maximum(t-.09, 0)/.018), -8)
+t = z(3.2); x = np.zeros_like(t)
+for i in range(46): s_ = .12 + i*.062; f0 = r.choice([1200, 1600, 2000, 2400]); g = (t >= s_)*(t < s_+.045); x += g*np.sin(2*np.pi*f0*t)
+yaz('SW_EX_Kayit', f_(x, 'band', [700, 3000]) + .10*f_(r.standard_normal(len(t)), 'band', [400, 3000]), -12)

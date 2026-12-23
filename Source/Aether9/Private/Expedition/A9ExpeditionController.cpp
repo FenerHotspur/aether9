@@ -15,6 +15,8 @@
 #include "Expedition/A9SurfaceAstronaut.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "Living/A9LivingMoon.h"
+#include "Living/A9LunarMemory.h"
 #include "Mission/A9LandingGuideSubsystem.h"
 #include "Mission/A9MissionProgram.h"
 #include "Mission/A9StoryLoopSubsystem.h"
@@ -649,9 +651,11 @@ void AA9ExpeditionController::TickBurn(float Dt, FLines& Out)
 	const FA9Orbit Before = Sim.EarthOrbit();
 	// Kesim hassas olsun: hedefe yaklaşınca zaman gerçek akar.
 	if (Before.bClosed && Before.ApoapsisM > 1.6e8) { Warp = FMath::Min(Warp, 2.0); }
-	for (double Left = Dt * Warp; Left > 0.0 && Sim.Throttle > 0.0; Left -= 0.25)
+	// Son saniyelerde 0.05 s: 0.25 s'lik adım kesimi birkaç m/s kaydırıyordu.
+	const double Step = Before.bClosed && Before.ApoapsisM < 3.6e8 ? 0.25 : 0.05;
+	for (double Left = Dt * Warp; Left > 0.0 && Sim.Throttle > 0.0; Left -= Step)
 	{
-		Advance(FMath::Min(Left, 0.25));
+		Advance(FMath::Min(Left, Step));
 		const FA9Orbit O = Sim.EarthOrbit();
 		if (!O.bClosed || O.ApoapsisM >= 5.6e8) { Sim.Throttle = 0.0; }
 	}
@@ -893,6 +897,7 @@ void AA9ExpeditionController::TickLunarAscent(float Dt, FLines& Out)
 		if (ProceedPressed() || (TestPilot() && StepTime > 2.f))
 		{
 			bBurning = true;
+			if (UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>()) { Moon->StageLeftBehind(CraftHome.GetLocation()); }
 			Lunar.Reset();
 			Lunar.Throttle = 1.0;
 			Say(TEXT("EX_AscentCrew"));
@@ -1097,6 +1102,10 @@ void AA9ExpeditionController::FinishSegment()
 		Rows.Emplace(TEXT("Peak load"), FString::Printf(TEXT("%.1f g"), R.PeakG));
 		break;
 	}
+	case EA9ExPhase::Surface:
+		Rows.Emplace(TEXT("Old signals"), FString::Printf(TEXT("%d of %d found"), A9LunarMemory::FoundCount(), A9LunarMemory::Finds().Num()));
+		Rows.Emplace(TEXT("Places"), FString::Printf(TEXT("%d landing sites on record"), A9LunarMemory::Get().Sites.Num()));
+		break;
 	case EA9ExPhase::Docking:
 		P -= FMath::Max(0.0, Dock.ContactSpeed - 0.15) * 130.0 + FMath::Abs(Dock.ContactOffset) * 60.0;
 		Rows.Emplace(TEXT("Contact"), FString::Printf(TEXT("%.2f m/s, %.2f m off center"), Dock.ContactSpeed, Dock.ContactOffset));

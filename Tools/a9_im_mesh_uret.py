@@ -1,6 +1,6 @@
 # Immersion modelleri ve etiket dokusu (Blender bpy). Tamami bu projede uretildi; hazir varlik yoktur.
 #   python3 Tools/a9_im_mesh_uret.py Kaynak_Varliklar/Immersion      Olculer metre, kokpit v3 koordinati (+X ileri, +Y sol, +Z yukari).
-# SM_IM_KaskIci   : kask ici. Aciklik GERCEK elips (eski SM_VE_KaskIci us 0.45 superelips = yuvarlatilmis dikdortgendi).
+# SM_IM_KaskIci   : kask ici. Aciklik koseleri yuvarlatilmis dikdortgen (superelips). v17-v18'de elipsti; sahibinin istegiyle v19'da geri dondu.
 # SM_IM_Vizor     : elipsoid kubbe; iki yonde de kavisli, normaller yuzeyden.
 # SM_IM_Kask_*    : Apollo A7L/LEVA oranlarinda dis kask (kabuk, altin vizor, boyun halkasi) ve katlanir raf.
 # SM_IM_KokpitEk  : mevcut kokpitin USTUNE konan ek: kabartma etiketler, ceyrek donuslu baglantilar, kablo demetleri, kart, LPD olcegi.
@@ -14,12 +14,14 @@ C, S = math.cos, math.sin
 def M_(n): return bpy.data.materials.get(n) or bpy.data.materials.new(n)
 N = 128
 # ------------------------------------------------------------------ KASK ICI
-# Yumurta bicimi: yanlarda en genis, altta (cene) daralan elips. Eksenler goz uzayinda tanjant; ekran koseleri icin disari surer.
-TY, TU, TA, DZ = 1.045, .640, .622, -.004
+# Koseleri yuvarlatilmis dikdortgen, altta (cene) cok hafif daralir. Eksenler goz uzayinda tanjant; ekran koseleri icin disari surer.
+TY, TU, TA, DZ = 1.000, .585, .570, -.004
+US = .50   # superelips ussu: 1 = elips, 0 = dikdortgen
+def kose(a): c, s = C(a), S(a); return math.copysign(abs(c)**US, c), math.copysign(abs(s)**US, s)
 def halka(x, k, ek=0.):
     r = []
     for i in range(N):
-        a = 2*pi*i/N; c, s = C(a), S(a); tz = TU if s > 0 else TA; dar = 1. - (.055*max(0., -s)**1.5)
+        a = 2*pi*i/N; c, s = kose(a); tz = TU if s > 0 else TA; dar = 1. - (.025*max(0., -s)**1.5)
         r.append((x, x*(TY*k + ek)*c*dar, x*((tz*k + ek)*s + DZ)))
     return r
 def serit(ad, hs, mat):
@@ -60,7 +62,7 @@ V.append(isin(0, DZ)); uv = [(.5, .5)]
 for j in range(1, K+1):
     r = j/K
     for i in range(N):
-        a = 2*pi*i/N; c, s = C(a), S(a); tz = TU if s > 0 else TA; dar = 1. - (.055*max(0., -s)**1.5)
+        a = 2*pi*i/N; c, s = kose(a); tz = TU if s > 0 else TA; dar = 1. - (.025*max(0., -s)**1.5)
         V.append(isin(TY*.985*r*c*dar, tz*.985*r*s + DZ)); uv.append((.5 + r*c*.5, .5 + r*s*.5))
 for i in range(N): F.append((0, 1+i, 1+(i+1) % N))
 for j in range(K-1):
@@ -74,8 +76,8 @@ def yuzey(ad, f, nt, nf, mat, uvs=1.):
     return mesh(ad, V, F, U, 0, [mat])
 def yon(th, f, ax, ay, az, pay=0.):   # th: yuz ekseninden aci
     d = Vector((C(th), S(th)*C(f), S(th)*S(f))); r = 1/math.sqrt((d.x/ax)**2 + (d.y/ay)**2 + (d.z/az)**2) + pay; return d*r
-def ac(f):   # aciklik: oval, ustte alnina kadar, altta cene
-    c, s = C(f), S(f); b = math.radians(56 if s > 0 else 50); a = math.radians(74); return a*b/math.sqrt((b*c)**2 + (a*s)**2)
+def ac(f):   # aciklik: koseleri yuvarlatilmis dikdortgen, ustte alnina kadar, altta cene
+    c, s = C(f), S(f); b = math.radians(50 if s > 0 else 45); a = math.radians(68); return a*b/((b*abs(c))**4 + (a*abs(s))**4)**.25
 AX, AY, AZ = .172, .150, .176; TABAN = -.128
 def duz(p):   # boyun: alt yarim boyun halkasina iner
     if p.z < TABAN: p = p*(TABAN/p.z)

@@ -2,6 +2,7 @@
 
 #include "EarthReturn/A9EarthReturnComponents.h"
 
+#include "HAL/IConsoleManager.h"
 #include "Components/AudioComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "EarthReturn/A9EarthReturnController.h"
@@ -245,10 +246,13 @@ void UA9RecoveryController::Build(AA9EarthReturnController* InOwner)
 	Collar = Owner->AddMesh(TEXT("SM_ER_Yaka"), Owner->GetCapsule());
 	Collar->SetRelativeLocation(FVector(0, 0, 48));
 	Raft = Owner->AddMesh(TEXT("SM_ER_Sal"), Owner->GetRootComponent());
-	Heli = Owner->AddMesh(TEXT("SM_ER_Helikopter"), Owner->GetRootComponent());
-	Rotor = Owner->AddMesh(TEXT("SM_ER_Rotor"), Heli, false);
+	// Yenilenen araçlar; a9.AracEski 1 = eski yer tutucular.
+	const IConsoleVariable* Old = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.AracEski"));
+	const bool bNew = !Old || Old->GetInt() == 0;
+	Heli = Owner->AddMesh(bNew ? TEXT("/Game/Aether9/Vehicles/Meshes/SM_AV_Helikopter.SM_AV_Helikopter") : TEXT("SM_ER_Helikopter"), Owner->GetRootComponent());
+	Rotor = Owner->AddMesh(bNew ? TEXT("/Game/Aether9/Vehicles/Meshes/SM_AV_Rotor.SM_AV_Rotor") : TEXT("SM_ER_Rotor"), Heli, false);
 	Rotor->SetRelativeLocation(FVector(60, 0, 292));
-	Ship = Owner->AddMesh(TEXT("SM_ER_Gemi"), Owner->GetRootComponent(), false);
+	Ship = Owner->AddMesh(bNew ? TEXT("/Game/Aether9/Vehicles/Meshes/SM_AV_KurtarmaGemisi.SM_AV_KurtarmaGemisi") : TEXT("SM_ER_Gemi"), Owner->GetRootComponent(), false);
 	Spray = Owner->AddFx(TEXT("NS_RotorWash"), Owner->GetRootComponent());
 	for (UStaticMeshComponent* M : { Balls.Get(), Collar.Get(), Raft.Get(), Heli.Get(), Rotor.Get(), Ship.Get() }) { M->SetVisibility(false); }
 }

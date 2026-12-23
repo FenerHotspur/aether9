@@ -264,6 +264,7 @@ private:
 	/** Yeni tur hep aynı bölgede başlar: önceki turda uzağa sürüklenen araç başlangıç noktasının üstüne alınır. */
 	FVector HomeAbove(ASpacecraftActor* C, float AltitudeM, float CurrentAltM);
 	FVector HomeLocation = FVector::ZeroVector;
+	FVector HomeBase = FVector::ZeroVector;   // haritadaki ilk yer
 	bool bHomeKnown = false;
 	bool bEasyDifficultyApplied = false;
 	void RecordTouchdown(float VerticalSpeed, float HorizontalSpeed);

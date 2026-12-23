@@ -86,6 +86,10 @@ public:
 	void ActionMission(int32 Index);
 	/** Tam sefere kayıtlı aşamadan devam. */
 	void ActionContinueExpedition();
+	/** Eski iniş yerinin yanına iner (LUNAR LOG). */
+	void ActionVisitSite(int32 SiteId);
+	/** Ay üssüne gider (ilk kez: düz bir ova seçilir). */
+	void ActionMoonbase();
 	void StartExpeditionAt(EA9ExPhase Phase);
 	void StartSession(bool bFromOrbit);
 

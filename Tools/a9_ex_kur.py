@@ -69,8 +69,8 @@ def _(): modeller(KD_+'Modeller/','M_','ED_')
 G=EX
 @adim('Sefer dokulari')
 def _():
-    for ad in('T_EX_Flama','T_EX_Ayakizi'):
-        x=iceri(KX+'Dokular/%s.png'%ad,'Textures',ad);iz='Ayak' in ad
+    for ad in('T_EX_Flama','T_EX_Ayakizi','T_EX_Tekerizi'):
+        x=iceri(KX+'Dokular/%s.png'%ad,'Textures',ad);iz='izi' in ad
         for k,v in dict(srgb=not iz,compression_settings=unreal.TextureCompressionSettings.TC_MASKS if iz else unreal.TextureCompressionSettings.TC_DEFAULT,max_texture_size=512 if iz else 1024).items(): x.set_editor_property(k,v)
         eal.save_loaded_asset(x)
 @adim('Sefer malzemeleri')
@@ -81,8 +81,9 @@ def _():
         lit('M_EX_Tas_%d'%(i+1),'float k=q.b(lp*.16+%d.);float m=q.n(lp*1.3+%d.);float ç=0.;return lerp(float3(%s),float3(%s),smoothstep(%f,%f,k*.7+m*.3))*(.75+.5*q.n(lp*3.1));'.replace('float ç=0.;','')%(i*7,i*3,a,b,s-.10,s+.08),0.,'.88' if i!=3 else '.35')
     m=Mat('M_EX_Flama','Materials',two_sided=True);uv=m.n('TextureCoordinate');m.cik(m.h('return T.Sample(TSampler,float2(uv.x,uv.y)).rgb*.8;',uv=uv,T=m.tp('T',eal.load_asset(EX+'Textures/T_EX_Flama'))),'MP_BASE_COLOR');m.cik(m.n('Constant',r=.8),'MP_ROUGHNESS');m.bit()
     # ayak izi: altındaki tozu gerçek güneş yönüyle açar/koyultur (çarpma harmanı; ışık hesabı yok)
-    m=Mat('M_EX_Ayakizi','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_MODULATE);uv=m.n('TextureCoordinate');m.m.set_editor_property('used_with_instanced_static_meshes',True)
-    m.cik(m.h('float2 e=float2(1./256.,1./512.)*1.5;float h0=T.Sample(TSampler,uv).r;float hx=T.Sample(TSampler,uv+float2(e.x,0)).r-T.Sample(TSampler,uv-float2(e.x,0)).r;float hy=T.Sample(TSampler,uv+float2(0,e.y)).r-T.Sample(TSampler,uv-float2(0,e.y)).r;float a=T.Sample(TSampler,uv).g;float3 L=normalize(Gunes.xyz);float3 N=normalize(tx*(-hx*2.4)+ty*(-hy*2.4)+tz);float s=saturate(dot(N,L))/max(dot(tz,L),.06);s=lerp(s,.35,saturate((.5-h0)*1.6));return lerp(1.,clamp(s,.22,1.7),a).xxx;',uv=uv,T=m.tp('T',eal.load_asset(EX+'Textures/T_EX_Ayakizi'),msk=True),Gunes=m.vp('Gunes',(.5,.5,.4)),tx=m.n('TransformPosition') if False else m.n('VertexTangentWS'),ty=m.h('return normalize(cross(n,t));',n=m.n('VertexNormalWS'),t=m.n('VertexTangentWS')),tz=m.n('VertexNormalWS')),'MP_EMISSIVE_COLOR');m.bit()
+    for IZ in('Ayakizi','Tekerizi'):
+     m=Mat('M_EX_'+IZ,'Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_MODULATE);uv=m.n('TextureCoordinate');m.m.set_editor_property('used_with_instanced_static_meshes',True)
+     m.cik(m.h('float2 e=float2(1./256.,1./512.)*1.5;float h0=T.Sample(TSampler,uv).r;float hx=T.Sample(TSampler,uv+float2(e.x,0)).r-T.Sample(TSampler,uv-float2(e.x,0)).r;float hy=T.Sample(TSampler,uv+float2(0,e.y)).r-T.Sample(TSampler,uv-float2(0,e.y)).r;float a=T.Sample(TSampler,uv).g;float3 L=normalize(Gunes.xyz);float3 N=normalize(tx*(-hx*2.4)+ty*(-hy*2.4)+tz);float s=saturate(dot(N,L))/max(dot(tz,L),.06);s=lerp(s,.35,saturate((.5-h0)*1.6));return lerp(1.,clamp(s,.22,1.7),a).xxx;',uv=uv,T=m.tp('T',eal.load_asset(EX+'Textures/T_EX_'+IZ),msk=True),Gunes=m.vp('Gunes',(.5,.5,.4)),tx=m.n('TransformPosition') if False else m.n('VertexTangentWS'),ty=m.h('return normalize(cross(n,t));',n=m.n('VertexNormalWS'),t=m.n('VertexTangentWS')),tz=m.n('VertexNormalWS')),'MP_EMISSIVE_COLOR');m.bit()
     # roket alevi: çıkışta akkor, aşağıda türbülanslı turuncu; ekran parlaklığına bağlı (PE)
     m=Mat('M_EX_Alev','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_ADDITIVE,two_sided=True)
     m.cik(m.h(GUR+'float t=saturate(1.-(uv.y>1.?frac(uv.y):uv.y));t=lerp(t,1.-t,Ters);float f=saturate(abs(dot(normalize(n),normalize(v))));float a=uv.x*6.28318;float3 cs=float3(cos(a),sin(a),0.);float tr=q.b(cs*2.6+float3(0,0,t*7.-Saat*6.))*.6+q.b(cs*7.+float3(0,0,t*19.-Saat*11.))*.4;float s=pow(saturate(1.-t),.85)*smoothstep(.0,.015,t+.01);float kn=smoothstep(.18+t*.42,.62+t*.2,tr*.75+f*.55);float3 c=lerp(float3(1.,.30,.05),float3(1.,.86,.62),saturate(pow(f,1.2)*1.3-t*.75));return c*s*kn*pow(f,1.7)*Guc*(1.6+2.2*exp(-t*6.))'+PE+';',uv=m.n('TextureCoordinate'),n=m.n('VertexNormalWS'),v=m.n('CameraVectorWS'),Saat=m.sp('Saat',0),Guc=m.sp('Guc',1),Ters=m.sp('Ters',0)),'MP_EMISSIVE_COLOR');m.bit()
@@ -94,6 +95,15 @@ def _():
     KD='float2 c=(uv-.5)*2.;float r=length(c);float nz=q.b(float3(uv*2.4,sd*37.+Saat*.10));float nz2=q.b(float3(uv*6.+sd*11.,Saat*.22+sd*5.));float a=saturate((1.-r)*1.5)*smoothstep(.26,.62,nz*.7+nz2*.38-r*.12);'
     m.cik(m.h(GUR+KD+'float3 dn=normalize(float3(c.x+(nz2-.5)*.9,-c.y+(nz-.5)*.9,.75));float l=saturate(dot(dn,normalize(IsikYon.xyz))*.55+.5);float3 k=lerp(float3(.30,.33,.38),float3(.96,.93,.87),l*l)*(.70+.5*nz2);k=lerp(k,float3(1.6,.72,.26),saturate(sc)*(.35+.65*nz));return k*.92'+PE+';',uv=uv,sd=D[0],sc=D[2],Saat=m.sp('Saat',0),IsikYon=m.vp('IsikYon',(.4,.6,.5))),'MP_EMISSIVE_COLOR')
     m.cik(m.h(GUR+KD+'return saturate(a*al);',M1,uv=uv,sd=D[0],al=D[1],Saat=m.sp('Saat',0)),'MP_OPACITY');m.bit()
+    # Yaşayan Ay: ay aracı, eski cihazlar
+    lit('M_EX_Turuncu','return float3(.52,.17,.035)*(.70+.40*q.n(lp*.12))*(.80+.25*q.n(lp*.9));',0.,'.62');lit('M_EX_Koyu','return float3(.030,.030,.032)*(.7+.6*q.n(lp*.25));',.1,'.55')
+    lit('M_EX_Tel','float3 w=lp*1.6;float g=abs(frac(w.x+w.z)-.5)+abs(frac(w.y-w.z)-.5);return lerp(float3(.050,.050,.052),float3(.42,.42,.43),smoothstep(.30,.62,g));',.8,'.45')
+    lit('M_EX_Cam','return float3(.05,.07,.11);',.9,'.06');lit('M_EX_Plaka','float2 g=abs(frac(float2(lp.y/34.,(lp.z+lp.x*.25)/3.2))-.5);float s=smoothstep(.30,.36,g.y)*step(q.n(float3(floor(lp.y*1.2),floor(lp.z/3.2),3.)),.62)*step(abs(lp.y),14.);return lerp(float3(.58,.57,.54),float3(.10,.10,.10),s)*(.85+.2*q.n(lp*.3));',.9,'.34')
+    m=Mat('M_EX_Supurme','Materials',material_domain=unreal.MaterialDomain.MD_DEFERRED_DECAL,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT);uv=m.n('TextureCoordinate')
+    m.cik(m.n('Constant3Vector',constant=unreal.LinearColor(.27,.262,.25,1)),'MP_BASE_COLOR');m.cik(m.n('Constant',r=.95),'MP_ROUGHNESS')
+    m.cik(m.h(GUR+'float2 c=(uv-.5)*2.;float r=length(c);float a=atan2(c.y,c.x);float isin=q.n(float3(cos(a)*6.,sin(a)*6.,1.))*.6+q.n(float3(cos(a)*19.,sin(a)*19.,r*3.))*.4;return saturate(1.-smoothstep(.18,.95,r+(isin-.5)*.55))*(.35+.65*isin)*.42;',M1,uv=uv),'MP_OPACITY');m.bit()
+    m=Mat('M_EX_AracTozu','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);m.m.set_editor_property('used_with_instanced_static_meshes',True);uv=m.n('TextureCoordinate');al=m.n('PerInstanceCustomData',data_index=0)
+    m.cik(m.h('return float3(.44,.43,.41)'+PE+';',uv=uv),'MP_EMISSIVE_COLOR');m.cik(m.h(GUR+'float2 c=(uv-.5)*2.;float r=length(c);return saturate((1.-r)*(1.-r)*(.6+.8*q.n(float3(uv*7.,al*9.)))*al*.55);',M1,uv=uv,al=al),'MP_OPACITY');m.bit()
 @adim('Sefer modelleri')
 def _():
     gv=eal.load_asset('/Game/_Project/Exterior/LM/SM_A9_LM_Govde');Y={}

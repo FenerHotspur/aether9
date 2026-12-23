@@ -1,0 +1,28 @@
+// A9BaseBoardWidget.h
+// Üs panosu: solda satırlar, sağda ayrıntı. Yalnız çizer; girdiyi AA9BaseSite okur.
+#pragma once
+
+#include "Blueprint/UserWidget.h"
+#include "CoreMinimal.h"
+#include "A9BaseBoardWidget.generated.h"
+
+struct FA9BoardRow { FString Text, Value; bool bEnabled = true; bool bHead = false; };
+
+UCLASS()
+class AETHER9_API UA9BaseBoardWidget : public UUserWidget
+{
+	GENERATED_BODY()
+
+public:
+	FString Title, Sub, Foot;
+	TArray<FA9BoardRow> Rows;
+	TArray<FString> Side;
+	int32 Selected = 0;
+	bool bOpen = false;
+	/** Pano kapalıyken kargo inişinin ve dinlenmenin kısa yazıları. */
+	TArray<FString> Strip;
+	void Redraw() { Invalidate(EInvalidateWidgetReason::Paint); }
+
+protected:
+	virtual int32 NativePaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Cull, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const override;
+};

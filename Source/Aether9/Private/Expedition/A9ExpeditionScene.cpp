@@ -37,6 +37,9 @@ namespace
 	const TCHAR* ExRoot = TEXT("/Game/Aether9/Expedition/");
 	const TCHAR* EdMesh = TEXT("/Game/Aether9/EarthSide/Meshes/");
 	constexpr double DeckM = 28.8;              // roketin tabanı, saha sıfırından
+	/** Yenilenen araç modelleri (Tools/a9_av_mesh.py). 1 = karşılaştırma için eski modeller. */
+	const TCHAR* const AvMesh = TEXT("/Game/Aether9/Vehicles/Meshes/SM_AV_");
+	TAutoConsoleVariable<int32> CVarOldVehicles(TEXT("a9.AracEski"), 0, TEXT("1 = roket ve kapsülün eski modelleri (önce / sonra karşılaştırması). Sahne kurulmadan önce ayarlanır."));
 	constexpr double PivotM = 50.0;             // roketin dönme noktası, tabandan
 	constexpr double MoonDist = 3.0e6;          // cm: Ay küresinin kameraya uzaklığı
 	constexpr int32 MaxPuffs = 84;
@@ -221,7 +224,8 @@ void AA9ExpeditionController::BuildSite()
 {
 	auto Put = [this](const TCHAR* N, double X, double Y, double Z, double Yaw = 0.0, bool bShadow = true, double Scale = 1.0)
 	{
-		return AddMesh(FString(EdMesh) + TEXT("SM_ED_") + N, Site, FTransform(FRotator(0.0, Yaw, 0.0), FVector(X, Y, Z) * 100.0, FVector(Scale)), bShadow);
+		const bool bNew = CVarOldVehicles.GetValueOnGameThread() == 0 && FCString::Strcmp(N, TEXT("Minibus")) == 0;
+		return AddMesh((bNew ? FString(AvMesh) : FString(EdMesh) + TEXT("SM_ED_")) + N, Site, FTransform(FRotator(0.0, Yaw, 0.0), FVector(X, Y, Z) * 100.0, FVector(Scale)), bShadow);
 	};
 	Put(TEXT("Zemin"), 0, 0, 0, 0, false);
 	Put(TEXT("Kule"), 0, 0, 12);
@@ -280,7 +284,8 @@ void AA9ExpeditionController::BuildRocket()
 {
 	if (RocketParts.Num() > 0) { return; }
 	static const TCHAR* N[] = { TEXT("Kademe1"), TEXT("Kademe2"), TEXT("Kademe3"), TEXT("Adaptor"), TEXT("Gemi"), TEXT("KacisKulesi") };
-	for (int32 i = 0; i < 6; ++i) { RocketParts.Add(AddMesh(FString(EdMesh) + TEXT("SM_ED_") + N[i], Stack, FTransform(FVector(0, 0, (PartZ[i] - PivotM) * 100.0)))); }
+	const bool bNew = CVarOldVehicles.GetValueOnGameThread() == 0;
+	for (int32 i = 0; i < 6; ++i) { RocketParts.Add(AddMesh(bNew ? FString(AvMesh) + N[i] : FString(EdMesh) + TEXT("SM_ED_") + N[i], Stack, FTransform(FVector(0, 0, (PartZ[i] - PivotM) * 100.0)))); }
 }
 
 void AA9ExpeditionController::BuildCruise(bool bLander)
@@ -290,6 +295,7 @@ void AA9ExpeditionController::BuildCruise(bool bLander)
 	{
 		CruiseParts.Add(AddMesh(TEXT("/Game/Aether9/EarthReturn/Environments/Meshes/SM_ER_Kapsul"), Stack));
 		CruiseParts.Add(AddMesh(TEXT("/Game/Aether9/EarthReturn/Environments/Meshes/SM_ER_ServisModulu"), Stack));
+		if (CVarOldVehicles.GetValueOnGameThread() == 0) { AddMesh(FString(AvMesh) + TEXT("KapsulEk"), CruiseParts[0], FTransform::Identity); }
 	}
 	if (LanderParts.Num() == 0)
 	{
@@ -310,7 +316,7 @@ void AA9ExpeditionController::BuildCruise(bool bLander)
 	{
 		C->AttachToComponent(Parent, FAttachmentTransformRules::KeepRelativeTransform);
 		C->SetRelativeTransform(FTransform::Identity);
-		C->SetVisibility(Phase != EA9ExPhase::LunarAscent);
+		C->SetVisibility(Phase != EA9ExPhase::LunarAscent, true);
 	}
 }
 

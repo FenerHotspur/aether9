@@ -31,13 +31,13 @@ The spacecraft is never moved to Earth by script: the entry angle comes from the
 ## Definition of done
 | Item | State |
 |---|---|
-| Whole mission from pad to recovery in one session | @@D1@@ |
+| Whole mission from pad to recovery in one session | Packaged v18, one session, test pilot: pad to recovery at sea. Landing 1.52 m/s, score 63; return score 79 |
 | Each stage can be resumed from the save | Editor: started at stages 0, 8 and 9. Save write, read and damaged-file recovery pass in the self-test |
-| Launch and staging | @@D3@@ |
-| Navigation and burns | @@D4@@ |
-| Surface work with goals | @@D5@@ |
-| Ascent, docking | @@D6@@ |
-| Way home and entry | @@D7@@ |
+| Launch and staging | Packaged v18: stages at 160 s (57 km, 2,865 m/s) and 529 s (185 km, 7,168 m/s); orbit at 7,800 m/s |
+| Navigation and burns | Packaged v18: departure burn to 10,864 m/s, arrival after 2 d 18 h at 186 km, orbit at 110 km. The self-test case without a correction burn fails; corrected in the source after this build |
+| Surface work with goals | Packaged v18: 272 m, 111 s, 5 of 5 samples, 4 of 4 experiments, no teleports |
+| Ascent, docking | Packaged v18: lift-off, docking at 0.18 m/s with no offset, 262 kg of propellant left |
+| Way home and entry | Packaged v18: home burn to 1,581 m/s, hand-over to the re-entry flight, splashdown at 10 m/s, recovery |
 | Failures and recovery | Bus fault and radio loss handled in flight (editor); entry failures packaged in v17 |
 | Existing missions still work | @@D9@@ |
 | Performance | @@D10@@ |

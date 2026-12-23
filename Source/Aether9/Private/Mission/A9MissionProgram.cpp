@@ -17,6 +17,7 @@
 #include "Materials/MaterialInterface.h"
 #include "Mission/A9FlightLog.h"
 #include "Mission/A9StoryLoopSubsystem.h"
+#include "Living/A9LivingMoon.h"
 #include "Navigation/A9NavigationSubsystem.h"
 #include "Spacecraft/FailureDirectorComponent.h"
 #include "Spacecraft/ShipSystemsComponent.h"
@@ -76,6 +77,16 @@ const TArray<FA9MissionSpec>& UA9MissionProgram::All()
 		Add(TEXT("Free"), TEXT("Free Flight"), TEXT("Fly Over the Landing Site as Long as You Like. Nothing Is Scored"),
 			TEXT("900 m above the surface. The tanks refill while you fly."), TEXT("Explore, practise, or simply look around"), TEXT("None. Results are not recorded"), EA9MissionStart::Approach).bFree = true;
 
+		{
+			FA9MissionSpec& V = Add(TEXT("Visit"), TEXT("Return to a Landing Site"), TEXT("Walk or Drive Where You Have Been Before"),
+				TEXT("You are down near one of your earlier landing sites."), TEXT("Look around, find old signals, visit what you left"), TEXT("25 minutes of oxygen"), EA9MissionStart::Segment);
+			V.bVisit = true; V.SegFrom = EA9ExPhase::Surface; V.SegTo = EA9ExPhase::Surface;
+		}
+		{
+			FA9MissionSpec& V = Add(TEXT("Moonbase"), TEXT("Moonbase"), TEXT("Build a Settlement From Lunar Soil and Cargo"),
+				TEXT("You are down on an empty plain. The first robots are still on Earth."), TEXT("Three phases, ten buildings: outpost, research base, settlement"), TEXT("Suit oxygen fills up at the lander and indoors"), EA9MissionStart::Segment);
+			V.bVisit = true; V.bBase = true; V.SegFrom = EA9ExPhase::Surface; V.SegTo = EA9ExPhase::Surface;
+		}
 		FA9MissionSpec* S = &Add(TEXT("Pinpoint"), TEXT("Pinpoint Landing"), TEXT("Set Down Beside the Landing Beacons"),
 			TEXT("A supply sled is already down: four beacons, 70 m ahead and 30 m right."), TEXT("Touch down within 50 m of the beacons. Closer scores higher"), Limits, EA9MissionStart::Approach);
 		S->bChallenge = true; S->PadForwardM = 70.f; S->PadRightM = 30.f;
@@ -478,8 +489,15 @@ bool UA9MissionProgram::TryContinueHome()
 		if (Craft.IsValid()) { ExpeditionRecord.LandingLocation = Craft->GetActorLocation(); ExpeditionRecord.LandingRotation = Craft->GetActorRotation(); }
 		ExpeditionRecord.LandingVS = R[0]; ExpeditionRecord.LandingHS = R[1]; ExpeditionRecord.LandingTilt = R[2]; ExpeditionRecord.LandingFuel = R[3];
 		ExpeditionRecord.MissionTime += 2.6 * 3600.0;   // ayrılma, yörünge alçaltma ve iniş
+		if (UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>()) { Moon->SiteAt(ExpeditionRecord.LandingLocation, ExpeditionRecord.LandingRotation, TEXT("Expedition"), R[0]); }
 		UE_LOG(LogA9Mission, Display, TEXT("[A9] Sefer: iniş tamam (%.2f m/s), yüzey görevi başlıyor"), R[0]);
 		return AA9ExpeditionController::Launch(GetWorld(), EA9ExPhase::Surface) != nullptr;
+	}
+	if (UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>(); Moon && Craft.IsValid())
+	{
+		// Mürettebat eve döner, alt kademe kalır.
+		Moon->SiteAt(Craft->GetActorLocation(), Craft->GetActorRotation(), TEXT("Moon and Home"), GetWorld()->GetSubsystem<UA9StoryLoopSubsystem>()->GetTouchdownReport()[0]);
+		Moon->StageLeftBehind(Craft->GetActorLocation());
 	}
 	if (Films && UA9FilmSubsystem::TransitionsEnabled() && UA9CinematicDirector::IsEnabled())
 	{
@@ -571,6 +589,13 @@ void UA9MissionProgram::OnSegmentResult(int32 Points, const TArray<TPair<FString
 {
 	const FA9MissionSpec* S = GetActive();
 	if (!S || S->Start != EA9MissionStart::Segment) { return; }
+	if (S->bVisit)
+	{
+		Debrief.Reset();
+		Debrief.Emplace(TEXT("Mission"), S->Title);
+		Debrief.Append(Rows);
+		return;
+	}
 	const FA9ExpeditionRecord& X = ExpeditionRecord;
 	FA9Score Score;
 	Score.bPassed = true;

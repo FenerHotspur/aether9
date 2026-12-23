@@ -26,12 +26,15 @@
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "Living/A9LivingMoon.h"
+#include "Living/A9LunarMemory.h"
 #include "Materials/MaterialInterface.h"
 #include "Misc/App.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "Mission/A9MissionProgram.h"
 #include "Mission/A9StoryLoopSubsystem.h"
+#include "Moonbase/A9BaseSite.h"
 #include "Player/A9HelmetSubsystem.h"
 #include "Player/AstronautPawn.h"
 #include "Scalability.h"
@@ -334,6 +337,56 @@ void UA9MenuSubsystem::StartExpeditionAt(EA9ExPhase Phase)
 	bSessionActive = AA9ExpeditionController::Launch(World, Phase) != nullptr;
 }
 
+void UA9MenuSubsystem::ActionMoonbase()
+{
+	UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
+	if (!Program) { return; }
+	Program->Select(UA9MissionProgram::Find(TEXT("Moonbase")));
+	const FTransform Where = AA9BaseSite::FindGround(GetWorld());
+	FA9ExpeditionRecord R;
+	R.bLanded = true;
+	R.LandingLocation = Where.GetLocation();
+	R.LandingRotation = Where.Rotator();
+	R.LandingVS = -1.f; R.LandingFuel = 0.1f; R.Samples = 31; R.Experiments = 15;
+	R.bAssisted = Aether9CVars::IsEasyMode();
+	Program->Expedition() = R;
+	StartExpeditionAt(EA9ExPhase::Surface);
+}
+
+void UA9MenuSubsystem::ActionVisitSite(int32 SiteId)
+{
+	UWorld* World = GetWorld();
+	UA9MissionProgram* Program = World->GetSubsystem<UA9MissionProgram>();
+	const UA9LivingMoonSubsystem* Moon = World->GetSubsystem<UA9LivingMoonSubsystem>();
+	FA9MoonSite* Site = A9LunarMemory::Find(SiteId);
+	if (!Program || !Moon || !Site) { return; }
+	if (Site->Mission == TEXT("Moonbase")) { ActionMoonbase(); return; }
+	++Site->Visits;
+	Program->Select(UA9MissionProgram::Find(TEXT("Visit")));
+	FA9ExpeditionRecord R;
+	// Eski yerin 38 m yanına, başka kalıntıdan uzak ve düz bir noktaya.
+	FVector Best = Site->Location;
+	double Score = 1.0e12;
+	for (int32 i = 0; i < 12; ++i)
+	{
+		const FVector At = Site->Location + FRotator(0, i * 30.0, 0).Vector() * 3800.0;
+		double Bad = 0.0, Lo = 1.0e12, Hi = -1.0e12;
+		for (const FA9MoonSite& Other : A9LunarMemory::Get().Sites) { if (FVector::Dist2D(Other.Location, At) < 2200.0) { Bad += 1.0e6; } }
+		for (int32 k = 0; k < 6; ++k) { FVector G, N; if (Moon->GroundAt(At + FRotator(0, k * 60.0, 0).Vector() * 500.0, G, N)) { Lo = FMath::Min(Lo, G.Z); Hi = FMath::Max(Hi, G.Z); } else { Bad += 1.0e6; } }
+		Bad += Hi - Lo;
+		if (Bad < Score) { Score = Bad; Best = FVector(At.X, At.Y, (Lo + Hi) * 0.5 + 429.0); }
+	}
+	R.bLanded = true;
+	R.LandingLocation = Best;
+	R.LandingRotation = FRotator(0, (Site->Location - Best).Rotation().Yaw, 0);
+	R.LandingVS = -1.f; R.LandingFuel = 0.1f; R.Samples = 31; R.Experiments = 15;
+	R.bAssisted = Aether9CVars::IsEasyMode();
+	Program->Expedition() = R;
+	UE_LOG(LogA9Menu, Display, TEXT("[A9] Eski iniş yerine dönüş: %s, ziyaret %d"), *Site->Title(), Site->Visits);
+	A9LunarMemory::Save();
+	StartExpeditionAt(EA9ExPhase::Surface);
+}
+
 void UA9MenuSubsystem::StartSession(bool bFromOrbit)
 {
 	if (AA9ExpeditionController* Expedition = AA9ExpeditionController::Find(GetWorld())) { Expedition->Destroy(); }
@@ -355,6 +408,7 @@ void UA9MenuSubsystem::ActionMission(int32 Index)
 	if (!Program || !UA9MissionProgram::All().IsValidIndex(Index)) { return; }
 	++ActionCounts[1];
 	Program->Select(Index);
+	if (UA9MissionProgram::All()[Index].bBase) { ActionMoonbase(); return; }
 	const EA9MissionStart Start = UA9MissionProgram::All()[Index].Start;
 	if (Start == EA9MissionStart::Expedition) { Program->Expedition() = FA9ExpeditionRecord(); StartExpeditionAt(EA9ExPhase::Preflight); return; }
 	if (Start == EA9MissionStart::Segment) { Program->Expedition() = FA9ExpeditionRecord(); StartExpeditionAt(UA9MissionProgram::All()[Index].SegFrom); return; }

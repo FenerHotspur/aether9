@@ -242,6 +242,8 @@ void AA9EarthReturnController::BeginPlay()
 
 	Body = AddMesh(TEXT("SM_ER_Kapsul"), Capsule);
 	ServiceModule = AddMesh(TEXT("SM_ER_ServisModulu"), Capsule);
+	// Kapsülün pencereleri, kapağı, iticileri (yenilenen araçlar). a9.AracEski 1 = eski görünüm.
+	if (const IConsoleVariable* Old = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.AracEski")); !Old || Old->GetInt() == 0) { AddMesh(TEXT("/Game/Aether9/Vehicles/Meshes/SM_AV_KapsulEk.SM_AV_KapsulEk"), Body); }
 	Dome = AddMesh(TEXT("/Engine/BasicShapes/Sphere.Sphere"), Root, false);
 	Dome->SetUsingAbsoluteLocation(true); Dome->SetUsingAbsoluteRotation(true); Dome->SetUsingAbsoluteScale(true);
 	Dome->SetWorldScale3D(FVector(80000.0));   // 40 km yarıçap

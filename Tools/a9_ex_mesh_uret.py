@@ -91,6 +91,10 @@ b = im.filter(ImageFilter.GaussianBlur(2.0)); kenar = m.filter(ImageFilter.MaxFi
 import numpy as np
 A = np.asarray(m2, float)/255; K = np.clip(np.asarray(kenar, float)/255 - A, 0, 1); h_ = np.asarray(b, float)/255*A + (.5+.42*K)*(1-A)
 Image.fromarray(np.dstack([(h_*255).astype(np.uint8), ((A*.9 + K*.55)*255).clip(0, 255).astype(np.uint8), np.zeros((H, W), np.uint8)])).save(OUT + '/Dokular/T_EX_Ayakizi.png')
+# ---- tekerlek izi: V dişler, boyuna döşenir (kenarlar yumuşak, uçlar kesintisiz)
+yy, xx = np.mgrid[0:H, 0:W].astype(float); u = xx/W*2-1; dis = (yy/H*8 + np.abs(u)*1.6) % 1; yk = np.clip((.80-np.abs(u))/.10, 0, 1); sirt = np.exp(-((np.abs(u)-.86)/.07)**2)
+h2 = .5 + yk*(-.20 + .16*np.where(dis < .45, -1., .35)) + sirt*.20; h2 = np.asarray(Image.fromarray((h2.clip(0, 1)*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.2)), float); a2 = np.clip((.97-np.abs(u))/.12, 0, 1)*.85
+Image.fromarray(np.dstack([h2.astype(np.uint8), (a2*255).astype(np.uint8), np.zeros((H, W), np.uint8)])).save(OUT + '/Dokular/T_EX_Tekerizi.png')
 # ---- flama dokusu
 from PIL import ImageFont
 S_ = 2; im = Image.new('RGB', (1200*S_, 800*S_), (222, 216, 200)); d = ImageDraw.Draw(im); d.rectangle([0, 0, 1200*S_, 800*S_], fill=(16, 22, 36)); d.rectangle([0, 640*S_, 1200*S_, 670*S_], fill=(196, 92, 40)); d.rectangle([0, 685*S_, 1200*S_, 700*S_], fill=(222, 216, 200))

@@ -30,6 +30,7 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "Living/A9LivingMoon.h"
 #include "Misc/App.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
@@ -387,7 +388,8 @@ void UA9StoryLoopSubsystem::SetPhase(EA9StoryPhase NewPhase)
 		else if (Verdict == EA9LandingVerdict::Hard) { PlayOneShot(SndCaution, 0.8f); }
 		else                                        { ApplyFailureEffects(); }
 		// Temas anında kısa sessizlik kokpitte yaşanır, sonra dışarıdan bakılır. Başarısız inişte sinematik yoktur.
-		if (Cine && Verdict == EA9LandingVerdict::Soft) { Cine->Play(TEXT("SoftLanding"), 2.2f); }
+		if (UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>(); Verdict == EA9LandingVerdict::Soft && Moon && Moon->StartQuietMoment(C, 2.2f)) {}
+		else if (Cine && Verdict == EA9LandingVerdict::Soft) { Cine->Play(TEXT("SoftLanding"), 2.2f); }
 		else if (Cine && Verdict == EA9LandingVerdict::Hard) { Cine->Play(TEXT("HardLanding"), 1.6f); }
 		UE_LOG(LogA9Story, Display, TEXT("[A9] Sonuç: düşey %.2f, yatay %.2f m/s, eğim %.1f, yakıt %%%.0f -> %s (sebep %d)"),
 			LastTouchdownVS, LastTouchdownHS, LastTouchdownTilt, LastTouchdownFuel * 100.f,
@@ -450,7 +452,8 @@ UCameraComponent* UA9StoryLoopSubsystem::ResolveViewCamera() const
 FVector UA9StoryLoopSubsystem::HomeAbove(ASpacecraftActor* C, float AltitudeM, float CurrentAltM)
 {
 	FVector L = C->GetActorLocation();
-	if (!bHomeKnown) { HomeLocation = L; bHomeKnown = true; }
+	if (!bHomeKnown) { HomeBase = L; bHomeKnown = true; }
+	if (UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>()) { HomeLocation = Moon->PickHome(HomeBase); } else { HomeLocation = HomeBase; }
 	if (FVector::Dist2D(L, HomeLocation) > 3000.0)
 	{
 		FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Home), true, C);
@@ -660,6 +663,7 @@ void UA9StoryLoopSubsystem::LeaveOutcome()
 void UA9StoryLoopSubsystem::RequestRetry()
 {
 	if (const UA9CinematicDirector* Cine = GetWorld()->GetSubsystem<UA9CinematicDirector>(); Cine && Cine->BlocksProceed()) { return; }
+	if (const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>(); Moon && Moon->IsQuiet()) { return; }
 	if (Phase == EA9StoryPhase::Outcome && PhaseTime > 2.5f)
 	{
 		LeaveOutcome();

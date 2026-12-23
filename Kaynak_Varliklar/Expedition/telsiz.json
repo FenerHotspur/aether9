@@ -43,5 +43,17 @@
  "EX_TeiOk": "Good burn. You are coming home, nine.",
  "EX_Vent": "Nine, venting has pushed you off the corridor. Trim your entry angle.",
  "EX_VentOk": "Entry angle looks good. The corridor is yours.",
+ "EX_CommCrew": "Houston, you're breaking up. Houston, do you read?",
+ "EX_CommOk": "There you are, nine. We lost you for a while. Reading you loud and clear.",
+ "EX_QuietGround": "We see you down safely, nine. Nothing on the flight plan for a minute. Look around.",
+ "EX_QuietCrew": "It's so quiet here. I can see the whole Earth.",
+ "EX_RoverOut": "The rover is down and open. All four wheels look good.",
+ "EX_OldSite": "Nine, one of our old landing sites is close to you. Your tracks should still be there.",
+ "EX_FindScout": "Scout three. Nobody has touched it since it landed. Read us the last page of the log.",
+ "EX_FindZarya": "That is not one of ours, nine. Krasnograd never told anyone about it.",
+ "EX_FindMirror": "Thank you, nine. The laser station already sees a stronger return.",
+ "EX_FindQuake": "Three years of tape. The geologists here are cheering, nine.",
+ "EX_FindWreck": "Poor Scout one. Bring the recorder home, nine.",
+ "EX_FindPlaque": "We read you, nine. A few people in this room built that lander.",
  "EX_Lost": "Aether 9, Houston. We've lost your data. Nine, please respond."
 }

@@ -1,6 +1,6 @@
 // A9HelmetSubsystem.h
 // Astronot kaskı: pilot kamerasının çevresinde gerçek 3B bir kask içi (çerçeve, conta, dolgu, mikrofon kolları) ve kavisli vizör camı.
-// Açıklık gerçek bir ovaldir, cam iki yönde kavisli bir elipsoiddir. Yansıma oyunun kendisinden gelir: pilotun başından alınan
+// Açıklık köşeleri yuvarlatılmış dikdörtgendir, cam iki yönde kavisli bir elipsoiddir. Yansıma oyunun kendisinden gelir: pilotun başından alınan
 // iki küçük sahne çekimi (kokpit, pencereler, Ay, Dünya) camın eğrisine göre bükülür. Baş kaskın içinde döner: bakış hızlanınca çerçeve bir an geride kalır. Cam; kabin yansıması, güneşe bakınca beliren ince
 // çizikler, yüksek eforda nefes buğusu ve pencereden gelen plazma ışığını taşır. Uçuş benzetimini ve girdileri etkilemez.
 //

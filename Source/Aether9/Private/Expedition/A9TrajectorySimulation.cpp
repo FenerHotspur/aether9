@@ -321,7 +321,7 @@ bool FA9TrajectorySimulation::AimMoon(double Target)
 	Burn.Pitch = 0.0;
 	Burn.Throttle = 1.0;
 	const double Start = Burn.Time;
-	while (Burn.EarthOrbit().ApoapsisM < 5.6e8 && Burn.EarthOrbit().bClosed && Burn.Throttle > 0.0 && Burn.Time - Start < 900.0) { Burn.Step(0.5); }
+	while (Burn.EarthOrbit().ApoapsisM < 5.6e8 && Burn.EarthOrbit().bClosed && Burn.Throttle > 0.0 && Burn.Time - Start < 900.0) { Burn.Step(Burn.EarthOrbit().ApoapsisM > 3.6e8 ? 0.05 : 0.5); }   // kesme anı duyarlı: 0,5 s adım hedefi Ay'ın merkezine kaydırıyordu
 	if (Burn.Prop <= 0.0) { return false; }
 	auto Miss = [&Burn](double Angle)
 	{

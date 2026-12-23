@@ -26,6 +26,7 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "Misc/Paths.h"
+#include "Living/A9LunarMemory.h"
 #include "Mission/A9FlightLog.h"
 #include "Mission/A9MissionProgram.h"
 #include "MediaTexture.h"
@@ -82,6 +83,8 @@ namespace
 		case EA9MenuPanel::Credits: return EA9MenuPanel::Settings;
 		case EA9MenuPanel::Display: return EA9MenuPanel::Video;
 		case EA9MenuPanel::Challenges: return EA9MenuPanel::Missions;
+		case EA9MenuPanel::Signals: return EA9MenuPanel::LunarLog;
+		case EA9MenuPanel::LunarLog:
 		case EA9MenuPanel::Statistics:
 		case EA9MenuPanel::Qualifications: return EA9MenuPanel::Records;
 		case EA9MenuPanel::Career: return EA9MenuPanel::Play;
@@ -113,6 +116,8 @@ namespace
 		case EA9MenuPanel::Archive: return TEXT("Historical Missions");
 		case EA9MenuPanel::Career: return TEXT("Career, 1957 to 1969");
 		case EA9MenuPanel::Statistics: return TEXT("Statistics");
+		case EA9MenuPanel::LunarLog: return TEXT("Lunar Log");
+		case EA9MenuPanel::Signals: return TEXT("Old Signals");
 		default: return TEXT("Main");
 		}
 	}
@@ -493,12 +498,16 @@ void UA9MainMenuWidget::BuildRows()
 		}
 		AddRow(I::Expedition, K::Action, TEXT("New Expedition"), bInFlight ? TEXT("Abandon This Flight and Start From the Launch Pad") : TEXT("Leave Earth, Land on the Moon, Walk on It, and Come Home"));
 		AddRow(I::NewMission, K::Action, TEXT("Moon and Home"), bInFlight ? TEXT("Abandon This Flight and Start in Lunar Orbit") : TEXT("The Short Mission: Land on the Moon, Then Bring Your Crew Home"));
+		{
+			const FA9BaseRecord& Base = A9LunarMemory::Get().Base;
+			AddRow(I::Moonbase, K::Action, TEXT("Moonbase"), Base.bFounded ? FString::Printf(TEXT("Day %d. %d of 10 Buildings Work"), 1 + FMath::FloorToInt(Base.Hours / 24.f), A9Base::RunningCount(Base)) : FString(TEXT("Print a Settlement From Lunar Soil. Land the Rest From Earth")));
+		}
 		AddRow(I::Career, K::Action, TEXT("Career"), FString::Printf(TEXT("Ten Flights Through the Space Race, 1957 to 1969. %d Complete"), UA9MissionProgram::CareerProgress()));
 		AddRow(I::Missions, K::Action, TEXT("Single Mission"), TEXT("Fly One Part of the Journey, or a Challenge"));
 		break;
 
 	case EA9MenuPanel::Missions:
-		for (int32 m = 0; m < UA9MissionProgram::All().Num(); ++m) { if (!UA9MissionProgram::All()[m].bChallenge && !UA9MissionProgram::All()[m].bCareer) { AddMissionRow(m); } }
+		for (int32 m = 0; m < UA9MissionProgram::All().Num(); ++m) { if (!UA9MissionProgram::All()[m].bChallenge && !UA9MissionProgram::All()[m].bCareer && !UA9MissionProgram::All()[m].bVisit) { AddMissionRow(m); } }
 		AddRow(I::Challenges, K::Action, TEXT("Challenges"), TEXT("Six Flights Where Something Is Already Wrong"));
 		break;
 
@@ -524,6 +533,30 @@ void UA9MainMenuWidget::BuildRows()
 		}
 		break;
 	}
+
+	case EA9MenuPanel::LunarLog:
+	{
+		const FA9LunarMemoryRecord& M = A9LunarMemory::Get();
+		AddRow(I::Signals, K::Action, TEXT("Old Signals"), FString::Printf(TEXT("%d of %d Found"), A9LunarMemory::FoundCount(), A9LunarMemory::Finds().Num()));
+		if (M.Sites.Num() == 0) { AddRow(I::Info, K::Info, TEXT("No landing sites yet"), TEXT(""), true, TEXT("Finish a landing in the Expedition or Moon and Home")); }
+		for (int32 n = M.Sites.Num() - 1, Shown = 0; n >= 0 && Shown < 8; --n, ++Shown)
+		{
+			const FA9MoonSite& Q = M.Sites[n];
+			AddRow(I::Site, K::Action, FString::Printf(TEXT("%s   %s"), *Q.Title(), *Q.When.ToString(TEXT("%d.%m.%Y"))), FString::Printf(TEXT("Go Back.   %s   %d Samples   %.0f m Walked   %.0f m Driven"), *Q.Coordinates(), Q.Samples, Q.WalkedM, Q.DroveM));
+			Rows.Last().Param = Q.Id;
+		}
+		break;
+	}
+
+	case EA9MenuPanel::Signals:
+		for (int32 f = 0; f < A9LunarMemory::Finds().Num(); ++f)
+		{
+			const FA9Find& F = A9LunarMemory::Finds()[f];
+			const bool bHave = (A9LunarMemory::Get().Found & (1 << f)) != 0;
+			AddRow(I::Info, K::Info, bHave ? FString(F.Name) : FString::Printf(TEXT("Signal %d"), f + 1), TEXT(""), true, bHave ? FString(F.Story) : FString(TEXT("Not found. Use the receiver on the surface")));
+			if (bHave) { AddRow(I::Info, K::Info, TEXT("In real history"), TEXT(""), true, F.History); }
+		}
+		break;
 
 	case EA9MenuPanel::Statistics:
 	{
@@ -676,6 +709,7 @@ void UA9MainMenuWidget::BuildRows()
 		const int32 Earned = A9FlightLog::GetQualifications().Num();
 		AddRow(I::Qualifications, K::Action, TEXT("Qualifications"), FString::Printf(TEXT("%s. %d of %d Earned"), UA9MissionProgram::RankName(Earned), Earned, UA9MissionProgram::Qualifications().Num()));
 		AddRow(I::Statistics, K::Action, TEXT("Statistics"), TEXT("Totals and Personal Records"));
+		AddRow(I::LunarLog, K::Action, TEXT("Lunar Log"), FString::Printf(TEXT("%d Landing Sites. The Moon Keeps What You Leave"), A9LunarMemory::Get().Sites.Num()));
 		int32 Count[4] = { 0, 0, 0, 0 };
 		float Best = -1.f;
 		for (const FA9FlightLogEntry& E : Log)
@@ -961,6 +995,15 @@ void UA9MainMenuWidget::ActivateSelected()
 		break;
 	case I::Films: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Films); break;
 	case I::Career: O->PlayUISound(EA9UISound::Confirm); LastIndex.Remove(static_cast<uint8>(EA9MenuPanel::Career)); OpenPanel(EA9MenuPanel::Career); break;
+	case I::LunarLog: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::LunarLog); break;
+	case I::Signals: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Signals); break;
+	case I::Site:
+	{
+		O->PlayUISound(EA9UISound::Confirm);
+		const int32 Id = Rows[Index].Param;
+		RunAfterFade([W, Id]() { if (W.IsValid()) { W->ActionVisitSite(Id); } });
+		break;
+	}
 	case I::Statistics: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Statistics); break;
 	case I::CareerStep:
 		O->PlayUISound(EA9UISound::Confirm);
@@ -985,6 +1028,10 @@ void UA9MainMenuWidget::ActivateSelected()
 	case I::ContinueExpedition:
 		O->PlayUISound(EA9UISound::Confirm);
 		RunAfterFade([W]() { if (W.IsValid()) { W->ActionContinueExpedition(); } });
+		break;
+	case I::Moonbase:
+		O->PlayUISound(EA9UISound::Confirm);
+		RunAfterFade([W]() { if (W.IsValid()) { W->ActionMoonbase(); } });
 		break;
 	case I::Expedition:
 		O->PlayUISound(EA9UISound::Confirm);

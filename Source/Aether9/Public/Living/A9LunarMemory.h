@@ -1,0 +1,104 @@
+// A9LunarMemory.h
+// Ay'ın hafızası: her iniş yeri, geride kalan donanım, ayak ve tekerlek izleri, bulunan kayıtlar. Sefer kaydıyla aynı düzen:
+// iki yuvaya sırayla yazılır (A/B), sağlama toplamı tutan en yeni yuva okunur. Yükseklikler saklanmaz; zeminden yeniden ölçülür.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/SaveGame.h"
+#include "Moonbase/A9BaseSim.h"
+#include "A9LunarMemory.generated.h"
+
+USTRUCT()
+struct AETHER9_API FA9MoonSite
+{
+	GENERATED_BODY()
+
+	UPROPERTY() int32 Id = 0;
+	UPROPERTY() FDateTime When = FDateTime(0);
+	UPROPERTY() FString Mission;
+	UPROPERTY() FVector Location = FVector::ZeroVector;   // araç merkezi, dünya (cm)
+	UPROPERTY() FRotator Rotation = FRotator::ZeroRotator;
+	/** Kalkıştan sonra alt kademe burada kalır. */
+	UPROPERTY() bool bStageLeft = false;
+	UPROPERTY() float TouchdownMs = 0.f;
+	UPROPERTY() int32 Samples = 0;
+	UPROPERTY() int32 Science = 0;
+	/** 1 istasyon, 2 sismometre, 4 flama, 8 ay aracı. Konum: X, Y (dünya cm), Z = yön (derece). */
+	UPROPERTY() int32 Left = 0;
+	UPROPERTY() FVector Station = FVector::ZeroVector;
+	UPROPERTY() FVector Seismo = FVector::ZeroVector;
+	UPROPERTY() FVector Pennant = FVector::ZeroVector;
+	UPROPERTY() FVector Rover = FVector::ZeroVector;
+	UPROPERTY() float WalkedM = 0.f;
+	UPROPERTY() float DroveM = 0.f;
+	UPROPERTY() int32 Visits = 1;
+	/** Araçtan 2 cm'lik adımlarla iki int16; en yeni sonda. */
+	UPROPERTY() TArray<int32> Steps;
+	UPROPERTY() TArray<uint8> StepYaw;
+	/** Aracın yolu; MIN_int32 = kesinti. */
+	UPROPERTY() TArray<int32> Tracks;
+
+	FString Title() const { return FString::Printf(TEXT("Site %d"), Id); }
+	/** Arazi modelinin dayandığı bölgeye göre yaklaşık koordinat (Apollo 15 bölgesi, 26.1 K 3.6 D). */
+	FString Coordinates() const;
+	int32 Pack(const FVector& P) const;
+	FVector Unpack(int32 V) const;
+};
+
+USTRUCT()
+struct AETHER9_API FA9LunarMemoryRecord
+{
+	GENERATED_BODY()
+
+	UPROPERTY() int32 NextId = 1;
+	UPROPERTY() TArray<FA9MoonSite> Sites;      // en çok 12; en eski düşer
+	/** Bulunan kayıtlar (A9LunarMemory::Finds sırası, bit başına bir). */
+	UPROPERTY() int32 Found = 0;
+	UPROPERTY() int32 QuietMoments = 0;
+	UPROPERTY() int32 EarthLooks = 0;
+	/** Ay üssü: aynı kayıt, aynı sağlama. */
+	UPROPERTY() FA9BaseRecord Base;
+};
+
+UCLASS()
+class AETHER9_API UA9LunarMemorySave : public USaveGame
+{
+	GENERATED_BODY()
+
+public:
+	UPROPERTY() int32 Version = 1;
+	UPROPERTY() int32 Sequence = 0;
+	UPROPERTY() uint32 Check = 0;
+	UPROPERTY() FA9LunarMemoryRecord Record;
+	uint32 ComputeCheck() const;
+};
+
+/** Yüzeyde bulunabilen eski cihaz. Kurgusal kayıt ile gerçek tarih ayrı alanlardadır. */
+struct FA9Find
+{
+	const TCHAR* Name;
+	const TCHAR* Mesh;
+	double BearingDeg;
+	double DistanceM;
+	float BeatSeconds;          // sinyalin aralığı
+	const TCHAR* Prompt;
+	const TCHAR* Story;         // Aether9 kurgusu
+	const TCHAR* History;       // gerçek olay
+	const TCHAR* Line;          // telsiz
+};
+
+namespace A9LunarMemory
+{
+	constexpr int32 MaxSites = 12, MaxSteps = 1400, MaxTrack = 2600;
+
+	AETHER9_API const TArray<FA9Find>& Finds();
+	/** Bellekteki kayıt; ilk çağrıda diskten okunur. */
+	AETHER9_API FA9LunarMemoryRecord& Get();
+	AETHER9_API bool Save();
+	/** Test yuvasını siler (yalnız -A9TestKayit). */
+	AETHER9_API void ResetTest();
+	AETHER9_API FA9MoonSite& AddSite(const FString& Mission, const FVector& Location, const FRotator& Rotation);
+	AETHER9_API FA9MoonSite* Find(int32 Id);
+	AETHER9_API int32 FoundCount();
+	AETHER9_API bool SelfTest(FString& OutText);
+}

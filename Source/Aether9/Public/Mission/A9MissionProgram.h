@@ -38,6 +38,8 @@ struct FA9MissionSpec
 	bool bPowerUp = false;     // karanlık kabin: gerçek şalterlerle açılış listesi
 
 	bool bCareer = false;      // yalnız Career listesinde görünür
+	bool bBase = false;        // ay üssü: ziyaret kuralları + A9BaseSite
+	bool bVisit = false;       // eski iniş yerini ziyaret: menüde LUNAR LOG başlatır, puan yok
 	bool bFree = false;        // serbest uçuş: yakıt yenilenir, puan ve kayıt yok
 	EA9ExPhase SegFrom = EA9ExPhase::Preflight;   // Start == Segment: seferin bu aşamasıyla başlar,
 	EA9ExPhase SegTo = EA9ExPhase::Complete;      // bu aşama başarıyla bitince görev biter

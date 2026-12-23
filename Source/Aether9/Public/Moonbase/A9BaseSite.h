@@ -1,0 +1,175 @@
+// A9BaseSite.h
+// Üssün dünyadaki yüzü: basılan kabuklar, robotlar, kargo inişi, kasalar, kablolar, hava kilitleri ve pano. Kurallar A9BaseSim içindedir.
+//
+// Konsol: a9.Us durum | sil | saat <sa> | dinlen | pano | kamera <yapı> | kapat    a9.UsPilot 1 (test: üssü baştan sona kurar)
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "Moonbase/A9BaseSim.h"
+#include "A9BaseSite.generated.h"
+
+class AA9SurfaceAstronaut;
+class ACameraActor;
+class UA9BaseBoardWidget;
+class UInstancedStaticMeshComponent;
+class UMaterialInstanceDynamic;
+class UPointLightComponent;
+class UStaticMeshComponent;
+
+UCLASS()
+class AETHER9_API AA9BaseSite : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AA9BaseSite();
+	virtual void Tick(float DeltaSeconds) override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+
+	/** İlk kez: çevrede düz bir yer seçer. Dönüş: iniş aracının yeri. */
+	static FTransform FindGround(UWorld* World);
+	static AA9BaseSite* Find(const UWorld* World);
+	void Begin(AA9SurfaceAstronaut* InWho, const FVector& InLander);
+
+	// ---- astronot sorar ----
+	FString Prompt(const FVector& P) const;
+	bool Use(const FVector& P);
+	/** Basınçlı ve kapalı bir yerde mi? */
+	bool IsBreathable(const FVector& P) const;
+	bool IsOnFloor(const FVector& P) const;
+	/** Pano, dinlenme ya da kargo uçuşu girdiyi alıyor mu? */
+	bool HasInput() const { return Panel != EPanel::Closed || bResting || bFlying; }
+	bool HidesSuit() const { return bResting || bFlying || ViewHold > 0.f; }
+	FString GoalText(FVector& OutWhere, bool& bOutHere) const;
+	void AddKeepOut(TArray<TPair<FVector, double>>& Out) const;
+	FString Notice() const { return NoticeLeft > 0.f ? NoticeText : FString(); }
+	/** Test pilotu: gidilecek yer ve orada E'ye basılsın mı. false = bekle. */
+	bool PilotTick(float Dt, FVector& OutWhere, bool& bOutUse);
+
+	void ToggleBoard();
+	void SetResting(bool bOn);
+	void DebugCamera(int32 Building);
+	FA9BaseRecord& Rec() const;
+
+private:
+	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log };
+	struct FBot
+	{
+		USceneComponent* Root = nullptr;
+		UStaticMeshComponent* Body = nullptr;
+		UStaticMeshComponent* Wheel[4] = {};
+		FVector P = FVector::ZeroVector;
+		double Yaw = 0.0, Speed = 0.0, Roll = 0.0;
+	};
+	struct FCarry { int32 Crate = -1; int32 Step = 0; float T = 0.f; FVector To = FVector::ZeroVector; };
+
+	UStaticMeshComponent* Part(const TCHAR* Mesh, USceneComponent* Parent = nullptr, bool bSolid = false);
+	bool Ground(const FVector& At, FVector& P, FVector& N) const;
+	double GroundZ(const FVector& At) const;
+	FTransform Place(int32 I) const;
+	FVector Local(int32 I, const FVector& P) const;
+	/** Servis paneli: yapı yerelinde durulacak nokta. */
+	FVector Service(int32 I) const;
+	FString CheckPlan(int32 I, const FVector& At, float Yaw, FVector& OutAt) const;
+	bool Suggest(int32 I, FVector& OutAt, float& OutYaw) const;
+	/** I = A9Base::N: kargo iniş yeri. */
+	void BeginPlan(int32 I);
+	static double PlanRadius(int32 I);
+	void DrawPlan();
+	void BuildVisual(int32 I);
+	void RefreshVisual(int32 I, float Dt);
+	void BuildBots(const FVector& Near);
+	bool MoveBot(FBot& B, const FVector& To, float Dt, double Stop, double Max);
+	void PoseBot(FBot& B, float Dt);
+	void TickPrinter(float Dt);
+	void TickDigger(float Dt);
+	void TickCarrier(float Dt);
+	void SpawnCrate(const FA9Crate& C);
+	FVector DropFor(const FA9Crate& C) const;
+	void TickLocks(float Dt);
+	void DrawCable(int32 I);
+
+	void BeginDescent();
+	void TickDescent(float Dt);
+	void EndDescent(double Vs, double Hs);
+	void PoseShip();
+	void Dust(float Dt);
+	FVector LandingMark(bool& bOutPad);
+
+	void OpenPanel(EPanel P);
+	void FillPanel();
+	void PanelInput(float Dt);
+	void PanelUse();
+	void ShowView(bool bOn, const FVector& Eye, const FVector& At, float Fov = 60.f);
+	void Tell(const FString& T, float Seconds = 6.f);
+	bool AtLeastState(int32 I, EA9BuildState S) const;
+	void Say(const TCHAR* Line) const;
+	void Sound(const TCHAR* Name, float Volume) const;
+	void Save(bool bNow);
+
+	UPROPERTY() TObjectPtr<USceneComponent> Root;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Shell, Fit, HatchOut, HatchIn;
+	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> ShellMat;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Arrays;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Dish;
+	UPROPERTY(Transient) TArray<TObjectPtr<UPointLightComponent>> Lights;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Stakes;
+	UPROPERTY(Transient) TMap<int32, TObjectPtr<UStaticMeshComponent>> CrateMesh;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Arm1;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Arm2;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Nozzle;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Drum;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Heap;
+	UPROPERTY(Transient) TObjectPtr<UPointLightComponent> Glow;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Ship;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Flame;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Puffs;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Cable;
+	UPROPERTY(Transient) TArray<TObjectPtr<UObject>> Keep;
+	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Board;
+	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
+	TWeakObjectPtr<AA9SurfaceAstronaut> Who;
+	TWeakObjectPtr<AActor> ViewBefore;
+
+	FVector Centre = FVector::ZeroVector, Lander = FVector::ZeroVector, Heading = FVector::ForwardVector;
+	FBot Printer, Digger, Carrier;
+	bool bBots = false;
+	int32 DigStep = 0;
+	float DigT = 0.f;
+	FCarry Carry;
+	float Lock[A9Base::N] = {}, OutOpen[A9Base::N] = {}, InOpen[A9Base::N] = {};
+	bool WantOut[A9Base::N] = {}, WantIn[A9Base::N] = {};
+	int32 TestJob = -1;
+	float TestT = 0.f;
+	bool bReel = false;
+
+	int32 PlanFor = -1;
+	FString PlanWhy;
+	FVector PlanAt = FVector::ZeroVector, HintAt = FVector::ZeroVector;
+	float PlanYaw = 0.f, HintYaw = 0.f;
+	bool bHint = false;
+
+	// kargo inişi
+	bool bShip = false, bShipDown = false, bLeaving = false, bFlying = false, bPadMark = false;
+	FVector ShipP = FVector::ZeroVector, ShipV = FVector::ZeroVector, Mark = FVector::ZeroVector, Aim = FVector::ZeroVector;
+	FQuat ShipQ = FQuat::Identity;
+	double ShipThrust = 0.0, FlyRate = -20.0, FlyTime = 0.0, LeaveT = 0.0, ShipYaw = 0.0, SinceDown = 0.0;
+	FVector2D FlyTilt = FVector2D::ZeroVector;
+	struct FPuff { FVector P, V; float Age = 9.f, Life = 1.f, Size = 1.f; };
+	TArray<FPuff> Pool;
+	int32 PuffAt = 0;
+	float PuffLeft = 0.f;
+
+	EPanel Panel = EPanel::Closed;
+	int32 Pick = 0, PickVehicle = 1;
+	TArray<int32> Load;
+	TArray<int32> RowParam;
+	float RepeatIn = 0.f;
+	bool bResting = false;
+	float RestAngle = 0.f, ViewHold = 0.f;
+	FString NoticeText;
+	float NoticeLeft = 0.f, SaveIn = 30.f, Clock = 0.f;
+	int32 PilotWait = 0;
+	float PilotT = 0.f;
+};

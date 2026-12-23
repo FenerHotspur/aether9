@@ -1,0 +1,185 @@
+// A9BaseSim.h
+// Ay üssünün kuralları (dünyadan bağımsız): yapılar, kargo, stok, güç, hava, bakım. Zaman saat cinsindendir.
+// Basım hızı ve robotlar Aether9'un kurgusal teknolojisidir; gerçekte kanıtlananlar Documentation/MOONBASE_REPORT.md içindedir.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "A9BaseSim.generated.h"
+
+/** Sıra dokuların, meshlerin ve A9BasePaths.inl dizisinin sırasıdır; değiştirme. */
+enum class EA9Building : uint8 { Habitat, Science, Power, Isru, Garage, Comms, Medical, Greenhouse, Storage, Landing, Count };
+
+enum class EA9BuildState : uint8 { None, Staked, Printing, Shell, Unpacking, Fitted, Connected, Running };
+
+enum class EA9Fault : uint8 { None, Leak, Dust, Drift, Wear };
+
+enum class EA9CargoState : uint8 { None, Loading, Launch, Transfer, Orbit, Descent, Landed, Unloaded, Lost };
+
+enum class EA9CrateState : uint8 { Aboard, OnGround, Moving, Delivered, Registered, Used };
+
+struct FA9BuildingSpec
+{
+	const TCHAR* Code;
+	const TCHAR* Name;
+	const TCHAR* Purpose;
+	int32 Phase;
+	float RadiusM;          // yer seçiminde boş kalması gereken yarıçap
+	float DoorM;            // merkezden kapının dışına (0 = kapı yok)
+	bool bPressurised;
+	int32 Module;           // gereken ithal kalem
+	float UsesKw;
+	float Reward;           // ilk çalıştırmada bütçeye eklenen
+};
+
+struct FA9ItemSpec
+{
+	const TCHAR* Name;
+	const TCHAR* What;
+	float Kg, M3, Cost;
+	int32 Crate;            // 0 küçük, 1 orta, 2 büyük
+	int32 For;              // yapı ya da -1
+	float Water, Oxygen, Food, Parts;
+};
+
+struct FA9VehicleSpec
+{
+	const TCHAR* Name;
+	const TCHAR* What;
+	float Kg, M3, Cost;
+	bool bNeedsPad;
+	float DryKg, DeckCm, LegCm;
+};
+
+USTRUCT()
+struct AETHER9_API FA9Crate
+{
+	GENERATED_BODY()
+	UPROPERTY() int32 Id = 0;
+	UPROPERTY() int32 Item = 0;
+	UPROPERTY() uint8 State = 0;             // EA9CrateState
+	UPROPERTY() FVector At = FVector::ZeroVector;
+	UPROPERTY() float Yaw = 0.f;
+	UPROPERTY() float Condition = 1.f;
+};
+
+USTRUCT()
+struct AETHER9_API FA9CargoFlight
+{
+	GENERATED_BODY()
+	UPROPERTY() uint8 State = 0;             // EA9CargoState
+	UPROPERTY() int32 Vehicle = 0;
+	UPROPERTY() TArray<int32> Items;
+	UPROPERTY() float Hours = 0.f;           // bu aşamada geçen
+	UPROPERTY() FVector Target = FVector::ZeroVector;
+	UPROPERTY() float TouchdownMs = 0.f;
+	UPROPERTY() float MissM = 0.f;
+	UPROPERTY() float LaunchKg = 0.f;
+	UPROPERTY() bool bPaid = false;          // teslimat kapandı
+	UPROPERTY() float Good = 1.f;            // en kötü kasanın durumu
+};
+
+USTRUCT()
+struct AETHER9_API FA9BaseBuilding
+{
+	GENERATED_BODY()
+	UPROPERTY() uint8 State = 0;             // EA9BuildState
+	UPROPERTY() FVector At = FVector::ZeroVector;
+	UPROPERTY() float Yaw = 0.f;
+	UPROPERTY() float Printed = 0.f;         // 0..1
+	UPROPERTY() float Unpacked = 0.f;        // 0..1
+	UPROPERTY() float Integrity = 1.f;
+	UPROPERTY() float Condition = 1.f;       // donanım
+	UPROPERTY() float PressureKpa = 0.f;
+	UPROPERTY() float TempC = -20.f;
+	UPROPERTY() uint8 Fault = 0;             // EA9Fault
+	UPROPERTY() bool bCabled = false;
+};
+
+/** Üssün kalıcı kaydı: Ay hafızasının (FA9LunarMemoryRecord) içinde saklanır, ayrı kayıt sistemi yoktur. */
+USTRUCT()
+struct AETHER9_API FA9BaseRecord
+{
+	GENERATED_BODY()
+	UPROPERTY() bool bFounded = false;
+	UPROPERTY() FVector Lander = FVector::ZeroVector;
+	UPROPERTY() float LanderYaw = 0.f;
+	UPROPERTY() float Hours = 0.f;
+	UPROPERTY() float Budget = 700.f;
+	UPROPERTY() float FeedT = 0.f;           // elenmiş regolit
+	UPROPERTY() float DugT = 0.f;            // toplam yerel malzeme
+	UPROPERTY() float ImportedKg = 0.f;
+	UPROPERTY() float Water = 60.f, Oxygen = 40.f, Food = 12.f, Parts = 1.f;
+	UPROPERTY() float BatteryKwh = 0.f;
+	UPROPERTY() float ArrayDust = 0.f;       // 0..1 verim kaybı
+	UPROPERTY() float Science = 0.f;
+	UPROPERTY() bool bRobots = false;
+	UPROPERTY() int32 NextCrate = 1;
+	UPROPERTY() int32 Flights = 0;
+	UPROPERTY() int32 Events = 0;
+	UPROPERTY() int32 Repairs = 0;
+	UPROPERTY() float NextFault = 150.f;
+	UPROPERTY() int32 StagesDone = 0;
+	UPROPERTY() int32 Deliveries = 0;
+	UPROPERTY() bool bDrop = false;          // oyuncunun seçtiği kargo iniş yeri
+	UPROPERTY() FVector Drop = FVector::ZeroVector;
+	UPROPERTY() TArray<FA9BaseBuilding> Buildings;
+	UPROPERTY() TArray<FA9Crate> Crates;
+	UPROPERTY() FA9CargoFlight Flight;
+	UPROPERTY() TArray<FString> Log;
+};
+
+namespace A9Base
+{
+	constexpr int32 N = static_cast<int32>(EA9Building::Count);
+	constexpr float PrintTph = 4.f, DigTph = 4.6f, UnpackHours = 6.f, WorkKpa = 34.5f;
+	AETHER9_API const TArray<FA9BuildingSpec>& Buildings();
+	AETHER9_API const TArray<FA9ItemSpec>& Items();
+	AETHER9_API const TArray<FA9VehicleSpec>& Vehicles();
+	/** Basılacak kütle: modelin kordon hacmi x 2.0 t/m3. */
+	AETHER9_API float ShellTonnes(int32 Building);
+	AETHER9_API int32 ShellLayers(int32 Building);
+	/** Yazıcı ucu, yapı yerelinde (cm). Progress 0..1. */
+	AETHER9_API FVector NozzleAt(int32 Building, float Progress);
+
+	AETHER9_API void Init(FA9BaseRecord& B);
+	AETHER9_API FA9BaseBuilding& At(FA9BaseRecord& B, EA9Building I);
+	AETHER9_API bool Running(const FA9BaseRecord& B, EA9Building I);
+	AETHER9_API int32 RunningCount(const FA9BaseRecord& B);
+	/** 1 karakol, 2 araştırma üssü, 3 yerleşim, 4 tamam */
+	AETHER9_API int32 Phase(const FA9BaseRecord& B);
+	/** Beş aşamalı gelişim. 1 iniş yeri, 2 yaşam, 3 sanayi, 4 yerleşim, 5 ileri karakol, 6 hepsi tamam. */
+	AETHER9_API int32 Stage(const FA9BaseRecord& B);
+	AETHER9_API const TCHAR* StageName(int32 S);
+	/** Aşamanın hedefleri: metin ve bitti mi. */
+	AETHER9_API void StageGoals(const FA9BaseRecord& B, int32 S, TArray<TPair<FString, bool>>& Out);
+	/** Kargonun inmesine kalan saat; uçuş yoksa -1. */
+	AETHER9_API float HoursToLanding(const FA9BaseRecord& B);
+	AETHER9_API int32 PrintJob(const FA9BaseRecord& B);
+
+	AETHER9_API float PowerMade(const FA9BaseRecord& B);
+	AETHER9_API float PowerUsed(const FA9BaseRecord& B);
+	AETHER9_API float BatteryMax(const FA9BaseRecord& B);
+
+	/** Boş = verilebilir; dolu = sebep. */
+	AETHER9_API FString CanStake(const FA9BaseRecord& B, int32 Building);
+	AETHER9_API FString CanOrder(const FA9BaseRecord& B, int32 Vehicle, const TArray<int32>& Load);
+	AETHER9_API bool Order(FA9BaseRecord& B, int32 Vehicle, const TArray<int32>& Load);
+	AETHER9_API void Stake(FA9BaseRecord& B, int32 Building, const FVector& Where, float Yaw);
+	AETHER9_API FString CanUnpack(const FA9BaseRecord& B, int32 Building);
+	AETHER9_API bool Unpack(FA9BaseRecord& B, int32 Building);
+	AETHER9_API bool Register(FA9BaseRecord& B, int32 CrateId);
+	/** İniş bitti: kasaları oluşturur. Sert iniş kargoya zarar verir. */
+	AETHER9_API void Touchdown(FA9BaseRecord& B, const FVector& Where, float Ms, float MissM, float TiltDeg);
+	/** Test: basınç ve sistem denemesi bitti. */
+	AETHER9_API bool Commission(FA9BaseRecord& B, int32 Building);
+	AETHER9_API bool Repair(FA9BaseRecord& B, int32 Building, FString& OutWhy);
+
+	/** Olay metinleri (yeni kayıtlar) OutEvents'e eklenir. */
+	AETHER9_API void Tick(FA9BaseRecord& B, float Hours, TArray<FString>& OutEvents);
+	AETHER9_API FString NextStep(const FA9BaseRecord& B);
+	AETHER9_API const TCHAR* StateText(uint8 S);
+	AETHER9_API const TCHAR* FaultText(uint8 F);
+	AETHER9_API const TCHAR* CargoText(uint8 S);
+	/** On yapıyı da kuran hızlı oyun: kazanılabilir mi, kütle ve bütçe tutarlı mı? */
+	AETHER9_API bool SelfTest(FString& OutText);
+}

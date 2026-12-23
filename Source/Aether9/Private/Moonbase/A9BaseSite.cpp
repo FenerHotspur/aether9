@@ -1,0 +1,1017 @@
+// A9BaseSite.cpp: kuruluş, yapılar, robotlar, kasalar, kilitler, astronotla etkileşim
+
+#include "Moonbase/A9BaseSite.h"
+
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Core/Aether9CVars.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "Expedition/A9SurfaceAstronaut.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/IConsoleManager.h"
+#include "InputCoreTypes.h"
+#include "Kismet/GameplayStatics.h"
+#include "Living/A9LivingMoon.h"
+#include "Living/A9LunarMemory.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Mission/A9LandingGuideSubsystem.h"
+#include "Misc/Paths.h"
+#include "Sound/SoundBase.h"
+#include "Spacecraft/SpacecraftActor.h"
+#include "UI/A9BaseBoardWidget.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogA9BaseSite, Log, All);
+
+namespace
+{
+	const TCHAR* const MeshRoot = TEXT("/Game/Aether9/Moonbase/Meshes/");
+	const TCHAR* const ShortName[A9Base::N] = { TEXT("HAB"), TEXT("SCI"), TEXT("POWER"), TEXT("ISRU"), TEXT("GARAGE"), TEXT("COMMS"), TEXT("MED"), TEXT("GREEN"), TEXT("STORAGE"), TEXT("LANDING") };
+	constexpr double ArmLen = 520.0, FloorZ = 30.0, LockLen = 230.0;
+	constexpr float NormalRate = 1.f / 60.f, RestRate = 2.f;       // üs saati / gerçek saniye
+	constexpr float TestSeconds = 9.f, LockSeconds = 4.f;
+
+	TAutoConsoleVariable<int32> CVarBasePilot(TEXT("a9.UsPilot"), 0, TEXT("Test: üssü baştan sona kuran pilot."));
+	TAutoConsoleVariable<float> CVarBaseLight(TEXT("a9.UsIsik"), 34.f, TEXT("Üs iç ışıkları (kandela)."));
+
+	bool Is(const FA9BaseBuilding& B, EA9BuildState S) { return B.State == static_cast<uint8>(S); }
+	bool AtLeast(const FA9BaseBuilding& B, EA9BuildState S) { return B.State >= static_cast<uint8>(S); }
+
+	FAutoConsoleCommandWithWorldAndArgs CmdBase(TEXT("a9.Us"), TEXT("Ay üssü: durum | sil | saat <sa> | dinlen | pano | kamera <yapi>"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			AA9BaseSite* S = AA9BaseSite::Find(World);
+			const FString A = Args.Num() ? Args[0] : TEXT("durum");
+			FA9BaseRecord& B = A9LunarMemory::Get().Base;
+			if (A == TEXT("sil")) { B = FA9BaseRecord(); }
+			else if (S && A == TEXT("saat") && Args.Num() > 1) { TArray<FString> E; A9Base::Tick(B, FCString::Atof(*Args[1]), E); }
+			else if (S && A == TEXT("dinlen")) { S->SetResting(true); }
+			else if (S && A == TEXT("pano")) { S->ToggleBoard(); }
+			else if (S && A == TEXT("kamera")) { S->DebugCamera(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : -1); }
+			UE_LOG(LogA9BaseSite, Display, TEXT("[A9] US: %.0f sa, evre %d, %d/10 çalışıyor, bütçe %.0f, güç %.0f/%.0f kW, akü %.0f kWh, O2 %.0f, su %.0f, besin %.0f, parça %.0f, regolit %.0f t, kargo %s"),
+				B.Hours, A9Base::Phase(B), A9Base::RunningCount(B), B.Budget, A9Base::PowerMade(B), A9Base::PowerUsed(B), B.BatteryKwh, B.Oxygen, B.Water, B.Food, B.Parts, B.FeedT, A9Base::CargoText(B.Flight.State));
+			for (int32 i = 0; i < B.Buildings.Num(); ++i) { const FA9BaseBuilding& X = B.Buildings[i]; if (X.State) { UE_LOG(LogA9BaseSite, Display, TEXT("[A9] US %s: %s, basım %%%.0f, basınç %.1f kPa, %.0f C, arıza %s"), A9Base::Buildings()[i].Code, A9Base::StateText(X.State), X.Printed * 100.f, X.PressureKpa, X.TempC, A9Base::FaultText(X.Fault)); } }
+		}));
+}
+
+AA9BaseSite::AA9BaseSite()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.TickGroup = TG_PostPhysics;
+	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+	RootComponent = Root;
+	Root->SetMobility(EComponentMobility::Movable);
+}
+
+AA9BaseSite* AA9BaseSite::Find(const UWorld* World)
+{
+	if (World) { for (TActorIterator<AA9BaseSite> It(World); It; ++It) { return *It; } }
+	return nullptr;
+}
+
+FA9BaseRecord& AA9BaseSite::Rec() const { return A9LunarMemory::Get().Base; }
+
+bool AA9BaseSite::Ground(const FVector& At, FVector& P, FVector& N) const
+{
+	const UA9LivingMoonSubsystem* M = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
+	return M && M->GroundAt(At, P, N);
+}
+
+double AA9BaseSite::GroundZ(const FVector& At) const { FVector P, N; return Ground(At, P, N) ? P.Z : Centre.Z; }
+
+FTransform AA9BaseSite::FindGround(UWorld* World)
+{
+	FA9BaseRecord& B = A9LunarMemory::Get().Base;
+	if (B.bFounded) { return FTransform(FRotator(0, B.LanderYaw, 0), B.Lander); }
+	const UA9LivingMoonSubsystem* M = World->GetSubsystem<UA9LivingMoonSubsystem>();
+	FVector Home = FVector::ZeroVector;
+	for (TActorIterator<ASpacecraftActor> It(World); It; ++It) { Home = It->GetActorLocation(); break; }
+	if (const UA9LivingMoonSubsystem* L = M) { Home = L->GetBaseHome(); }
+	// 420-700 m uzaklıkta, 65 m yarıçapında en düz alan.
+	FVector Best = Home + FVector(50000, 0, 0);
+	double Score = 1.0e12;
+	for (int32 a = 0; a < 24; ++a)
+	{
+		for (int32 r = 0; r < 4; ++r)
+		{
+			const FVector At = Home + FRotator(0, a * 15.0, 0).Vector() * (42000.0 + r * 9000.0);
+			double Sum = 0.0, Z0 = 0.0;
+			bool bOk = true;
+			for (int32 k = 0; k < 25 && bOk; ++k)
+			{
+				FVector G, N;
+				bOk = M && M->GroundAt(At + (k == 0 ? FVector::ZeroVector : FRotator(0, k * 45.0, 0).Vector() * (2200.0 * (1 + (k - 1) / 8))), G, N);
+				if (k == 0) { Z0 = G.Z; }
+				Sum += FMath::Abs(G.Z - Z0) + (1.0 - N.Z) * 9000.0;
+			}
+			if (bOk && Sum < Score) { Score = Sum; Best = FVector(At.X, At.Y, Z0); }
+		}
+	}
+	// Araç, üssün 48 m kenarında.
+	FVector G = Best, N;
+	double Flat = 1.0e12;
+	for (int32 a = 0; a < 16; ++a)
+	{
+		const FVector At = Best + FRotator(0, a * 22.5, 0).Vector() * 4800.0;
+		double Lo = 1.0e12, Hi = -1.0e12;
+		for (int32 k = 0; k < 6; ++k) { FVector P; if (M && M->GroundAt(At + FRotator(0, k * 60.0, 0).Vector() * 500.0, P, N)) { Lo = FMath::Min(Lo, P.Z); Hi = FMath::Max(Hi, P.Z); } }
+		if (Hi - Lo < Flat) { Flat = Hi - Lo; G = FVector(At.X, At.Y, (Hi + Lo) * 0.5 + 429.0); }
+	}
+	B.bFounded = true;
+	B.Lander = G;
+	B.LanderYaw = static_cast<float>((Best - G).Rotation().Yaw);
+	A9Base::Init(B);
+	UE_LOG(LogA9BaseSite, Display, TEXT("[A9] Üs yeri seçildi: %.0f m doğu, %.0f m kuzey, düzlük puanı %.0f"), (Best.X - Home.X) * 0.01, (Best.Y - Home.Y) * 0.01, Score);
+	A9LunarMemory::Save();
+	return FTransform(FRotator(0, B.LanderYaw, 0), G);
+}
+
+UStaticMeshComponent* AA9BaseSite::Part(const TCHAR* Mesh, USceneComponent* Parent, bool bSolid)
+{
+	const FString Path = Mesh[0] == TEXT('/') ? FString(Mesh) : FString(MeshRoot) + Mesh;
+	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *(Path + TEXT(".") + FPaths::GetBaseFilename(Path)), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!M) { UE_LOG(LogA9BaseSite, Error, TEXT("[A9] EKSIK VARLIK: %s"), *Path); }
+	UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+	C->SetMobility(EComponentMobility::Movable);
+	C->SetStaticMesh(M);
+	C->SetupAttachment(Parent ? Parent : Root.Get());
+	// Görünürlük kanalı zemini ölçer: üs parçaları o ışınlara görünmez, yürüyene katıdır.
+	C->SetCollisionEnabled(bSolid ? ECollisionEnabled::QueryOnly : ECollisionEnabled::NoCollision);
+	C->SetCollisionObjectType(ECC_WorldDynamic);
+	C->SetCollisionResponseToAllChannels(ECR_Ignore);
+	if (bSolid) { C->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block); }
+	C->SetLightingChannels(true, true, false);
+	C->RegisterComponent();
+	Keep.Add(C);
+	return C;
+}
+
+FTransform AA9BaseSite::Place(int32 I) const { const FA9BaseBuilding& B = Rec().Buildings[I]; return FTransform(FRotator(0, B.Yaw, 0), B.At); }
+FVector AA9BaseSite::Local(int32 I, const FVector& P) const { return Place(I).InverseTransformPosition(P); }
+
+FVector AA9BaseSite::Service(int32 I) const
+{
+	static const FVector S[A9Base::N] = { { 0, 0, 0 }, { 0, 0, 0 }, { 345, 0, 0 }, { 360, -400, 0 }, { 255, -170, 0 }, { 320, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 450, 180, 0 }, { 1560, 0, 0 } };
+	const double D = A9Base::Buildings()[I].DoorM * 100.0;
+	return D > 0.0 ? FVector(D + 75.0, 175.0, 0.0) : S[I];
+}
+
+void AA9BaseSite::Tell(const FString& T, float S) { NoticeText = T; NoticeLeft = S; }
+void AA9BaseSite::Say(const TCHAR* L) const { if (UA9LandingGuideSubsystem* G = GetWorld()->GetSubsystem<UA9LandingGuideSubsystem>()) { G->ExternalSay(L, false); } }
+void AA9BaseSite::Sound(const TCHAR* Name, float V) const
+{
+	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/%s.%s"), Name, Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, V, FMath::FRandRange(0.95f, 1.05f)); }
+}
+void AA9BaseSite::Save(bool bNow) { if (bNow) { SaveIn = 45.f; A9LunarMemory::Save(); } else { SaveIn = FMath::Min(SaveIn, 3.f); } }
+
+void AA9BaseSite::Begin(AA9SurfaceAstronaut* InWho, const FVector& InLander)
+{
+	Who = InWho;
+	Lander = InLander;
+	FA9BaseRecord& B = Rec();
+	A9Base::Init(B);
+	Heading = FRotator(0, B.LanderYaw, 0).Vector();
+	Centre = Lander + Heading * 4800.0;
+	Centre.Z = GroundZ(Centre);
+	SetActorLocation(Centre);
+	Shell.SetNum(A9Base::N); Fit.SetNum(A9Base::N); HatchOut.SetNum(A9Base::N); HatchIn.SetNum(A9Base::N); ShellMat.SetNum(A9Base::N);
+	for (int32 i = 0; i < A9Base::N; ++i) { Lock[i] = 1.f; BuildVisual(i); }
+	Heap = Part(TEXT("SM_MB_Yigin"));
+	Heap->SetVisibility(false);
+	for (const FA9Crate& C : B.Crates) { SpawnCrate(C); }
+	if (B.bRobots) { BuildBots(Centre); }
+	if (B.Flight.State == static_cast<uint8>(EA9CargoState::Landed) || B.Flight.State == static_cast<uint8>(EA9CargoState::Unloaded))
+	{
+		// Kayıtta yerde bekleyen kargo aracı.
+		bShip = bShipDown = true;
+		ShipP = B.Flight.Target;
+		ShipYaw = B.LanderYaw;
+		ShipQ = FQuat(FRotator(0, ShipYaw, 0));
+		SinceDown = B.Flight.State == static_cast<uint8>(EA9CargoState::Unloaded) ? 1.0e6 : 0.0;
+		PoseShip();
+	}
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+	{
+		Board = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
+		if (Board) { Board->SetVisibility(ESlateVisibility::HitTestInvisible); Board->AddToViewport(9); }
+	}
+	Tell(B.Flights == 0 ? TEXT("This plain is yours. Press B for the base board") : TEXT("Welcome back to the base"), 8.f);
+	UE_LOG(LogA9BaseSite, Display, TEXT("[A9] Üs açıldı: %.0f sa, %d yapı çalışıyor, %d kasa"), B.Hours, A9Base::RunningCount(B), B.Crates.Num());
+}
+
+void AA9BaseSite::EndPlay(const EEndPlayReason::Type Reason)
+{
+	if (Board) { Board->RemoveFromParent(); Board = nullptr; }
+	if (Reason == EEndPlayReason::Destroyed) { A9LunarMemory::Save(); }
+	Super::EndPlay(Reason);
+}
+
+// ---------------------------------------------------------------------------
+// Yapılar
+// ---------------------------------------------------------------------------
+
+void AA9BaseSite::BuildVisual(int32 I)
+{
+	const FA9BaseBuilding& B = Rec().Buildings[I];
+	if (!B.State) { return; }
+	const FTransform T = Place(I);
+	const FA9BuildingSpec& S = A9Base::Buildings()[I];
+	if (!Shell[I])
+	{
+		Shell[I] = Part(*FString::Printf(TEXT("SM_MB_%s_Kabuk"), ShortName[I]), nullptr, true);
+		Shell[I]->SetWorldTransform(T);
+		ShellMat[I] = Shell[I]->CreateDynamicMaterialInstance(0);
+	}
+	if (!Fit[I] && AtLeast(B, EA9BuildState::Unpacking))
+	{
+		Fit[I] = Part(*FString::Printf(TEXT("SM_MB_%s_Modul"), ShortName[I]), nullptr, true);
+		Fit[I]->SetWorldTransform(T);
+		const TArray<FName> Slots = Fit[I]->GetMaterialSlotNames();
+		for (int32 k = 0; k < Slots.Num(); ++k)
+		{
+			if (Slots[k].ToString().Contains(TEXT("MB_Isik")) || Slots[k].ToString().Contains(TEXT("MB_Ekran"))) { Fit[I]->CreateDynamicMaterialInstance(k); }
+		}
+		if (S.bPressurised)
+		{
+			HatchOut[I] = Part(TEXT("SM_MB_Kapak"), nullptr, true);
+			HatchIn[I] = Part(TEXT("SM_MB_Kapak"), nullptr, true);
+			const double Long = I == static_cast<int32>(EA9Building::Greenhouse) ? 380.0 : 0.0;
+			for (int32 k = 0; k < 2; ++k)
+			{
+				UPointLightComponent* L = NewObject<UPointLightComponent>(this);
+				L->SetupAttachment(Root);
+				L->SetMobility(EComponentMobility::Movable);
+				L->SetIntensityUnits(ELightUnits::Candelas);
+				L->SetIntensity(0.f);
+				L->SetLightColor(I == static_cast<int32>(EA9Building::Greenhouse) ? FLinearColor(1.f, 0.86f, 0.90f) : FLinearColor(1.f, 0.90f, 0.76f));
+				L->SetAttenuationRadius(Long > 0.0 ? 900.f : 760.f);
+				L->SetCastShadows(false);
+				L->SetLightingChannels(true, true, false);
+				L->ComponentTags.Add(FName(ShortName[I]));
+				L->RegisterComponent();
+				L->SetWorldLocation(T.TransformPosition(FVector(k ? 170.0 + Long : -190.0 - Long, 0.0, 262.0)));
+				Lights.Add(L);
+			}
+		}
+		if (I == static_cast<int32>(EA9Building::Power))
+		{
+			// Dizi: güneşe dönük altı panel, yapının güneş alan yanında.
+			FVector Sun(1, 0, 0.3);
+			if (const UA9LivingMoonSubsystem* M = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>()) { Sun = M->SunDirection(); }
+			const FVector Away = Sun.GetSafeNormal2D(), Side(-Away.Y, Away.X, 0);
+			for (int32 k = 0; k < 6; ++k)
+			{
+				const FVector At = B.At + Away * 1150.0 + Side * ((k - 2.5) * 390.0);
+				UStaticMeshComponent* A = Part(TEXT("SM_MB_Gunes"), nullptr, true);
+				A->SetWorldLocationAndRotation(FVector(At.X, At.Y, GroundZ(At)), FRotator(0, Away.Rotation().Yaw, 0));
+				Arrays.Add(A);
+			}
+		}
+		if (I == static_cast<int32>(EA9Building::Comms)) { Dish = Part(TEXT("SM_MB_Canak")); }
+	}
+	RefreshVisual(I, 0.f);
+	if (B.bCabled) { DrawCable(I); }
+}
+
+void AA9BaseSite::RefreshVisual(int32 I, float Dt)
+{
+	const FA9BaseBuilding& B = Rec().Buildings[I];
+	if (!Shell[I]) { return; }
+	const FA9BuildingSpec& S = A9Base::Buildings()[I];
+	const bool bShell = AtLeast(B, EA9BuildState::Shell), bRun = Is(B, EA9BuildState::Running);
+	Shell[I]->SetVisibility(B.Printed > 0.0005f);
+	if (ShellMat[I]) { ShellMat[I]->SetScalarParameterValue(TEXT("Kesim"), bShell ? 9999.f : B.Printed * A9Base::ShellLayers(I)); ShellMat[I]->SetScalarParameterValue(TEXT("Sicak"), bShell ? 0.f : 1.f); }
+	Shell[I]->SetCollisionEnabled(bShell ? ECollisionEnabled::QueryOnly : ECollisionEnabled::NoCollision);
+	if (Fit[I])
+	{
+		// Kasadan açılır: önce yana, sonra yukarı şişer.
+		const float U = B.Unpacked;
+		const double Flat = FMath::SmoothStep(0.0, 0.55, static_cast<double>(U)), Tall = FMath::SmoothStep(0.35, 1.0, static_cast<double>(U));
+		Fit[I]->SetWorldScale3D(FVector(FMath::Lerp(0.16, 1.0, Flat), FMath::Lerp(0.16, 1.0, Flat), FMath::Lerp(0.05, 1.0, Tall)));
+		Fit[I]->SetCollisionEnabled(U >= 1.f ? ECollisionEnabled::QueryOnly : ECollisionEnabled::NoCollision);
+		const bool bLit = bRun && (A9Base::PowerMade(Rec()) > 0.f || Rec().BatteryKwh > 1.f);
+		for (int32 k = 0; k < Fit[I]->GetNumMaterials(); ++k) { if (UMaterialInstanceDynamic* D = Cast<UMaterialInstanceDynamic>(Fit[I]->GetMaterial(k))) { D->SetScalarParameterValue(TEXT("Guc"), bLit ? 1.f : (TestJob == I ? FMath::Frac(TestT * 3.f) * 0.6f : 0.f)); } }
+		for (UPointLightComponent* L : Lights) { if (L->ComponentTags.Contains(FName(ShortName[I]))) { L->SetIntensity(FMath::FInterpTo(L->Intensity, bLit ? CVarBaseLight.GetValueOnGameThread() : 0.f, FMath::Max(Dt, 0.02f), 2.5f)); } }
+	}
+	if (HatchOut[I])
+	{
+		const FTransform T = Place(I);
+		const double X = S.DoorM * 100.0;
+		HatchOut[I]->SetWorldTransform(FTransform(FVector(X + 9.0, -196.0 * FMath::SmoothStep(0.f, 1.f, OutOpen[I]), FloorZ)) * T);
+		HatchIn[I]->SetWorldTransform(FTransform(FVector(X - LockLen - 9.0, -196.0 * FMath::SmoothStep(0.f, 1.f, InOpen[I]), FloorZ)) * T);
+		const bool bShow = B.Unpacked >= 1.f;
+		HatchOut[I]->SetVisibility(bShow); HatchIn[I]->SetVisibility(bShow);
+		for (UStaticMeshComponent* H : { HatchOut[I].Get(), HatchIn[I].Get() }) { H->SetCollisionEnabled(bShow ? ECollisionEnabled::QueryOnly : ECollisionEnabled::NoCollision); }
+	}
+	if (Dish && I == static_cast<int32>(EA9Building::Comms))
+	{
+		// Çanak Dünya'ya bakar; arızada yana kaymıştır.
+		FVector Earth(0.6, 0, 0.8);
+		if (const UA9LivingMoonSubsystem* M = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>()) { Earth = M->EarthDirection(); }
+		if (B.Fault) { Earth = FRotator(-38, 55, 0).RotateVector(Earth); }
+		const FQuat Want = FRotationMatrix::MakeFromZ(Earth).ToQuat();
+		Dish->SetWorldLocationAndRotation(Place(I).TransformPosition(FVector(-340, 0, 1290)), Dt > 0.f ? FMath::QInterpTo(Dish->GetComponentQuat(), Want, Dt, 0.8f) : Want);
+		Dish->SetVisibility(B.Unpacked >= 1.f);
+	}
+}
+
+void AA9BaseSite::DrawCable(int32 I)
+{
+	const FA9BaseBuilding& P = Rec().Buildings[static_cast<int32>(EA9Building::Power)];
+	if (I == static_cast<int32>(EA9Building::Power) || !P.State) { return; }
+	if (!Cable)
+	{
+		Cable = NewObject<UInstancedStaticMeshComponent>(this);
+		Cable->SetMobility(EComponentMobility::Movable);
+		Cable->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder")));
+		if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Expedition/Materials/M_EX_Koyu.M_EX_Koyu"))) { Cable->SetMaterial(0, M); }
+		Cable->SetupAttachment(Root);
+		Cable->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Cable->SetCullDistances(9000, 12000);
+		Cable->RegisterComponent();
+	}
+	const FVector A = Place(static_cast<int32>(EA9Building::Power)).TransformPosition(FVector(260, 0, 0)), B = Place(I).TransformPosition(Service(I) - FVector(40, 40, 0));
+	const int32 N = FMath::Clamp(FMath::CeilToInt32(FVector::Dist2D(A, B) / 180.0), 2, 90);
+	FVector Last = A;
+	Last.Z = GroundZ(A) + 3.0;
+	const FVector Side = FVector::CrossProduct((B - A).GetSafeNormal2D(), FVector::UpVector);
+	for (int32 k = 1; k <= N; ++k)
+	{
+		const double U = static_cast<double>(k) / N;
+		FVector Q = FMath::Lerp(A, B, U) + Side * FMath::Sin(U * 9.0 + I) * 38.0 * FMath::Sin(U * UE_DOUBLE_PI);
+		Q.Z = GroundZ(Q) + 3.0;
+		const FVector D = Q - Last;
+		Cable->AddInstance(FTransform(FRotationMatrix::MakeFromZ(D).ToQuat(), (Q + Last) * 0.5, FVector(0.045, 0.045, D.Size() * 0.0103)), true);
+		Last = Q;
+	}
+}
+
+double AA9BaseSite::PlanRadius(int32 I) { return I < A9Base::N ? A9Base::Buildings()[I].RadiusM * 100.0 : 900.0; }
+
+FString AA9BaseSite::CheckPlan(int32 I, const FVector& At, float Yaw, FVector& OutAt) const
+{
+	const double R = PlanRadius(I);
+	const bool bDropPlan = I == A9Base::N;
+	double Lo = 1.0e12, Hi = -1.0e12;
+	const double Foot = FMath::Min(R, I == static_cast<int32>(EA9Building::Landing) ? 1100.0 : R - 60.0);
+	for (int32 k = 0; k < 17; ++k)
+	{
+		FVector G, N;
+		if (!Ground(At + (k == 0 ? FVector::ZeroVector : FRotator(0, k * 45.0, 0).Vector() * (k > 8 ? Foot : Foot * 0.55)), G, N)) { return TEXT("No ground data here"); }
+		Lo = FMath::Min(Lo, G.Z); Hi = FMath::Max(Hi, G.Z);
+	}
+	OutAt = FVector(At.X, At.Y, Hi - FMath::Min(6.0, (Hi - Lo) * 0.2));
+	if (FVector::Dist2D(At, Lander) < (bDropPlan ? 4200.0 : R + 1600.0)) { return TEXT("Too close to your lander"); }
+	if (FVector::Dist2D(At, Centre) > 16000.0) { return TEXT("Too far from the base"); }
+	for (int32 k = 0; k < A9Base::N; ++k)
+	{
+		const FA9BaseBuilding& B = Rec().Buildings[k];
+		if (!B.State || k == I) { continue; }
+		const bool bPad = bDropPlan || I == static_cast<int32>(EA9Building::Landing) || k == static_cast<int32>(EA9Building::Landing);
+		const double Need = R + A9Base::Buildings()[k].RadiusM * 100.0 + (bPad ? 3200.0 : 650.0);
+		if (FVector::Dist2D(At, B.At) < Need) { return FString::Printf(TEXT("Move %.0f m away from %s"), (Need - FVector::Dist2D(At, B.At)) * 0.01 + 1.0, A9Base::Buildings()[k].Code); }
+		if (k == static_cast<int32>(EA9Building::Power) && B.State >= static_cast<uint8>(EA9BuildState::Staked))
+		{
+			FVector Sun(1, 0, 0);
+			if (const UA9LivingMoonSubsystem* M = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>()) { Sun = M->SunDirection().GetSafeNormal2D(); }
+			if (FVector::Dist2D(At, B.At + Sun * 1150.0) < R + 1150.0) { return TEXT("The solar arrays stand here"); }
+		}
+	}
+	if (bShip && bShipDown && !bLeaving && FVector::Dist2D(At, ShipP) < R + 900.0) { return TEXT("A cargo lander stands here"); }
+	if (Hi - Lo > 62.0) { return FString::Printf(TEXT("Too uneven: %.0f cm. The limit is 62"), Hi - Lo); }
+	return FString();
+}
+
+bool AA9BaseSite::Suggest(int32 I, FVector& OutAt, float& OutYaw) const
+{
+	double Best = 1.0e12;
+	const bool bPad = I == static_cast<int32>(EA9Building::Landing) || I == A9Base::N;
+	for (int32 r = bPad ? 7 : 0; r < 15; ++r)
+	{
+		for (int32 a = 0; a < 20; ++a)
+		{
+			const FVector At = Centre + FRotator(0, a * 18.0 + r * 7.0, 0).Vector() * (r * 850.0);
+			const float Yaw = static_cast<float>((Centre - At).IsNearlyZero(10.0) ? (-Heading).Rotation().Yaw : (Centre - At).Rotation().Yaw);
+			FVector Q;
+			if (!CheckPlan(I, At, Yaw, Q).IsEmpty()) { continue; }
+			const double S = r * 850.0 + (Q.Z - GroundZ(At)) * 20.0;
+			if (S < Best) { Best = S; OutAt = Q; OutYaw = Yaw; }
+		}
+		if (Best < 1.0e11) { return true; }
+	}
+	return false;
+}
+
+void AA9BaseSite::BeginPlan(int32 I)
+{
+	PlanFor = I;
+	bHint = Suggest(I, HintAt, HintYaw);
+	OpenPanel(EPanel::Closed);
+	if (I == A9Base::N) { Tell(TEXT("Walk to the place where cargo landers should come down. The stakes show the safe circle"), 8.f); return; }
+	Tell(FString::Printf(TEXT("%s: walk to the place you want. The stakes show its size, the door faces you"), A9Base::Buildings()[I].Code), 8.f);
+}
+
+void AA9BaseSite::DrawPlan()
+{
+	while (Stakes.Num() < 16) { UStaticMeshComponent* C = Part(TEXT("SM_MB_Kazik")); C->SetVisibility(false); Stakes.Add(C); }
+	const bool bMark = bShip && !bShipDown && !bPadMark;
+	const bool bPlan = PlanFor >= 0;
+	int32 Staked = -1;
+	for (int32 i = 0; i < A9Base::N; ++i) { if (Is(Rec().Buildings[i], EA9BuildState::Staked)) { Staked = i; } }
+	for (int32 k = 0; k < Stakes.Num(); ++k)
+	{
+		const bool bOn = bPlan || bMark || Staked >= 0;
+		Stakes[k]->SetVisibility(bOn);
+		if (!bOn) { continue; }
+		const FVector C = bPlan ? PlanAt : (Staked >= 0 ? Rec().Buildings[Staked].At : Mark);
+		const double R = bPlan ? PlanRadius(PlanFor) : (Staked >= 0 ? A9Base::Buildings()[Staked].RadiusM * 100.0 : 900.0);
+		const FVector P = C + FRotator(0, k * 22.5 + (bPlan ? PlanYaw : 0.f), 0).Vector() * R;
+		Stakes[k]->SetWorldLocationAndRotation(FVector(P.X, P.Y, GroundZ(P)), FRotator(0, k * 22.5, 0));
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Robotlar
+// ---------------------------------------------------------------------------
+
+void AA9BaseSite::BuildBots(const FVector& Near)
+{
+	if (bBots) { return; }
+	bBots = true;
+	const TCHAR* Names[] = { TEXT("SM_MB_Yazici"), TEXT("SM_MB_Kazici"), TEXT("SM_MB_Tasiyici") };
+	FBot* L[] = { &Printer, &Digger, &Carrier };
+	for (int32 i = 0; i < 3; ++i)
+	{
+		FBot& B = *L[i];
+		B.Root = NewObject<USceneComponent>(this);
+		B.Root->SetMobility(EComponentMobility::Movable);
+		B.Root->SetupAttachment(Root);
+		B.Root->RegisterComponent();
+		Keep.Add(B.Root);
+		B.Body = Part(Names[i], B.Root);
+		for (int32 w = 0; w < 4; ++w) { B.Wheel[w] = Part(TEXT("/Game/Aether9/Expedition/Meshes/SM_EX_Arac_Teker"), B.Root); }
+		B.P = Near + FRotator(0, B.Yaw + i * 120.0, 0).Vector() * 420.0;
+		B.P.Z = GroundZ(B.P);
+		PoseBot(B, 0.f);
+	}
+	Arm1 = Part(TEXT("SM_MB_Kol"));
+	Arm2 = Part(TEXT("SM_MB_Kol"));
+	Nozzle = Part(TEXT("SM_MB_Uc"));
+	Drum = Part(TEXT("SM_MB_Tambur"), Digger.Root);
+	Drum->SetRelativeLocation(FVector(195, 0, 42));
+	Glow = NewObject<UPointLightComponent>(this);
+	Glow->SetupAttachment(Root);
+	Glow->SetMobility(EComponentMobility::Movable);
+	Glow->SetIntensityUnits(ELightUnits::Candelas);
+	Glow->SetLightColor(FLinearColor(1.f, 0.42f, 0.10f));
+	Glow->SetAttenuationRadius(320.f);
+	Glow->SetCastShadows(false);
+	Glow->SetIntensity(0.f);
+	Glow->RegisterComponent();
+}
+
+void AA9BaseSite::PoseBot(FBot& B, float Dt)
+{
+	const FQuat Y(FVector::UpVector, FMath::DegreesToRadians(B.Yaw));
+	double Z[4];
+	for (int32 w = 0; w < 4; ++w) { Z[w] = GroundZ(B.P + Y.RotateVector(FVector(w & 1 ? 114.0 : -114.0, w & 2 ? 92.0 : -92.0, 0.0))); }
+	const double Mean = (Z[0] + Z[1] + Z[2] + Z[3]) * 0.25;
+	B.P.Z = Dt > 0.f ? FMath::FInterpTo(B.P.Z, Mean, static_cast<double>(Dt), 7.0) : Mean;
+	const double Pitch = FMath::Atan2((Z[1] + Z[3] - Z[0] - Z[2]) * 0.5, 228.0), RollA = FMath::Atan2((Z[2] + Z[3] - Z[0] - Z[1]) * 0.5, 184.0);
+	B.Root->SetWorldLocationAndRotation(B.P, FRotator(FMath::RadiansToDegrees(Pitch), B.Yaw, FMath::RadiansToDegrees(RollA)));
+	B.Roll += B.Speed * Dt / 41.0;
+	for (int32 w = 0; w < 4; ++w) { B.Wheel[w]->SetRelativeLocationAndRotation(FVector(w & 1 ? 114.0 : -114.0, w & 2 ? 92.0 : -92.0, 41.0), FQuat(FVector::RightVector, B.Roll)); }
+}
+
+bool AA9BaseSite::MoveBot(FBot& B, const FVector& To, float Dt, double Stop, double Max)
+{
+	FVector D(To.X - B.P.X, To.Y - B.P.Y, 0.0);
+	const double Dist = D.Size();
+	if (Dist < Stop) { B.Speed = FMath::FInterpTo(B.Speed, 0.0, static_cast<double>(Dt), 6.0); PoseBot(B, Dt); return true; }
+	D /= Dist;
+	// Yapılar, araçlar ve öteki robotlar: yanından dolaş.
+	FVector Push = FVector::ZeroVector;
+	auto Avoid = [&](const FVector& C, double R)
+	{
+		const FVector A(C.X - B.P.X, C.Y - B.P.Y, 0.0);
+		const double Along = FVector::DotProduct(A, D), Full = A.Size();
+		if (FVector::Dist2D(To, C) < R || Along < 0.0 || Along > Dist || Along > R + 900.0) { return; }
+		const FVector Off = A - D * Along;
+		if (Off.Size() > R) { return; }
+		const FVector S = Off.IsNearlyZero(5.0) ? FVector(-D.Y, D.X, 0) : -Off.GetSafeNormal();
+		Push += S * (Full < R ? 3.0 : 1.4) - (Full < R ? A.GetSafeNormal() * 1.5 : FVector::ZeroVector);
+	};
+	for (int32 i = 0; i < A9Base::N; ++i) { const FA9BaseBuilding& X = Rec().Buildings[i]; if (X.State && !(X.State < static_cast<uint8>(EA9BuildState::Shell) && &B == &Printer)) { Avoid(X.At, A9Base::Buildings()[i].RadiusM * 100.0 + 190.0); } }
+	Avoid(Lander, 800.0);
+	if (bShip && bShipDown && !bLeaving) { Avoid(ShipP, A9Base::Vehicles()[Rec().Flight.Vehicle].LegCm + 160.0); }
+	D = (D + Push).GetSafeNormal2D();
+	const double Off = FMath::FindDeltaAngleDegrees(B.Yaw, D.Rotation().Yaw);
+	const double Fast = Max / 260.0;     // dinlenirken robotlar da hızlı akar
+	B.Yaw += FMath::Clamp(Off, -70.0 * Dt * Fast, 70.0 * Dt * Fast);
+	const double Want = FMath::Abs(Off) > 40.0 ? Max * 0.12 : FMath::Min(Max, Dist * 1.6 + 25.0);
+	B.Speed = FMath::FInterpTo(B.Speed, Want, static_cast<double>(Dt), 3.0);
+	B.P += FRotator(0, B.Yaw, 0).Vector() * FMath::Min(B.Speed * Dt, Dist);
+	PoseBot(B, Dt);
+	return false;
+}
+
+void AA9BaseSite::TickPrinter(float Dt)
+{
+	if (!bBots) { return; }
+	const double Max = bResting ? 2600.0 : 260.0;
+	const int32 Job = A9Base::PrintJob(Rec());
+	FVector Tip;
+	bool bLay = false;
+	if (Job >= 0)
+	{
+		const FA9BaseBuilding& B = Rec().Buildings[Job];
+		const FTransform T = Place(Job);
+		const FVector N = A9Base::NozzleAt(Job, B.Printed);
+		const double R = FVector2D(N).Size(), Stand = Job == static_cast<int32>(EA9Building::Landing) ? R + 430.0 : FMath::Max(A9Base::Buildings()[Job].RadiusM * 100.0 + 90.0, R + 330.0);
+		const FVector Dir = R > 20.0 ? FVector(N.X, N.Y, 0) / R : FVector(1, 0, 0);
+		const FVector To = T.TransformPosition(Dir * Stand);
+		const bool bThere = MoveBot(Printer, To, Dt, 70.0, Max);
+		Tip = T.TransformPosition(N);
+		bLay = FVector::Dist2D(Printer.P, Tip) < ArmLen * 1.9 && (bThere || FVector::Dist2D(Printer.P, To) < 420.0);
+	}
+	else { MoveBot(Printer, Centre + FRotator(0, 200, 0).Vector() * 1500.0, Dt, 260.0, Max); }
+	const FVector Base = Printer.Root->GetComponentTransform().TransformPosition(FVector(0, 0, 112));
+	if (!bLay) { Tip = Printer.Root->GetComponentTransform().TransformPosition(FVector(330, 0, 235)); }
+	// İki parçalı kol: dirsek yukarıda.
+	FVector Wrist = Tip + FVector(0, 0, 100);
+	FVector D = Wrist - Base;
+	const double L = FMath::Clamp(D.Size(), 80.0, ArmLen * 1.985);
+	D = D.GetSafeNormal() * L;
+	Wrist = Base + D;
+	const double A = FMath::Acos(FMath::Clamp(L * 0.5 / ArmLen, -1.0, 1.0));
+	const FVector Axis = FVector::CrossProduct(D, FVector::UpVector).GetSafeNormal(1.0e-6, FVector::RightVector);
+	const FVector Up = FQuat(Axis, A).RotateVector(D.GetSafeNormal());
+	const FVector Elbow = Base + (Up.Z >= FQuat(Axis, -A).RotateVector(D.GetSafeNormal()).Z ? Up : FQuat(Axis, -A).RotateVector(D.GetSafeNormal())) * ArmLen;
+	Arm1->SetWorldLocationAndRotation(Base, FRotationMatrix::MakeFromZX(Elbow - Base, Axis).ToQuat());
+	Arm2->SetWorldLocationAndRotation(Elbow, FRotationMatrix::MakeFromZX(Wrist - Elbow, Axis).ToQuat());
+	Nozzle->SetWorldLocationAndRotation(Wrist, FRotator(0, Printer.Yaw, 0));
+	const bool bHot = bLay && Rec().Buildings[Job].Printed > 0.f;
+	Glow->SetWorldLocation(Tip + FVector(0, 0, 14));
+	Glow->SetIntensity(bHot ? 7.f + 2.f * FMath::Sin(Clock * 23.f) : 0.f);
+}
+
+void AA9BaseSite::TickDigger(float Dt)
+{
+	if (!bBots) { return; }
+	const double Max = bResting ? 2600.0 : 260.0;
+	const FVector Pit = Centre + FRotator(0, 215, 0).Vector() * 6200.0 + FRotator(0, DigT * 9.0, 0).Vector() * 500.0;
+	const FVector Pile = Centre + FRotator(0, 215, 0).Vector() * 3300.0;
+	const bool bWork = Rec().FeedT < 39.f || A9Base::PrintJob(Rec()) >= 0;
+	const float Fast = bResting ? 9.f : 1.f;
+	if (DigStep == 0) { if (MoveBot(Digger, Pit, Dt, 120.0, Max)) { DigStep = 1; DigT = 0.f; } }
+	else if (DigStep == 1) { DigT += Dt * Fast; if (bWork) { Digger.Speed = 0.0; Digger.P += FRotator(0, Digger.Yaw, 0).Vector() * 9.0 * Dt; PoseBot(Digger, Dt); Drum->SetRelativeRotation(FQuat(FVector::RightVector, DigT * 3.2)); } if (DigT > 14.f && bWork) { DigStep = 2; } }
+	else if (DigStep == 2) { if (MoveBot(Digger, Pile, Dt, 420.0, Max)) { DigStep = 3; DigT = 0.f; } }
+	else { DigT += Dt * Fast; Digger.Speed = 0.0; PoseBot(Digger, Dt); Drum->SetRelativeRotation(FQuat(FVector::RightVector, -DigT * 3.2)); if (DigT > 6.f) { DigStep = 0; } }
+	const float T = Rec().FeedT;
+	Heap->SetVisibility(T > 0.2f);
+	const double S = FMath::Pow(FMath::Max(static_cast<double>(T), 0.2) / 1.7 / 0.9, 1.0 / 3.0);
+	Heap->SetWorldLocationAndRotation(FVector(Pile.X, Pile.Y, GroundZ(Pile) - 4.0), FQuat::Identity);
+	Heap->SetWorldScale3D(FVector(S));
+}
+
+void AA9BaseSite::SpawnCrate(const FA9Crate& C)
+{
+	if (C.State == static_cast<uint8>(EA9CrateState::Used) || CrateMesh.Contains(C.Id)) { return; }
+	static const TCHAR* Size[] = { TEXT("SM_MB_Kasa_S"), TEXT("SM_MB_Kasa_M"), TEXT("SM_MB_Kasa_L") };
+	UStaticMeshComponent* M = Part(Size[A9Base::Items()[C.Item].Crate], nullptr, true);
+	M->SetWorldLocationAndRotation(C.At, FRotator(0, C.Yaw, 0));
+	CrateMesh.Add(C.Id, M);
+}
+
+FVector AA9BaseSite::DropFor(const FA9Crate& C) const
+{
+	const int32 For = A9Base::Items()[C.Item].For;
+	FVector At;
+	if (For >= 0 && Rec().Buildings[For].State)
+	{
+		// Yapının kapı tarafı, servis panelinin karşı yanı.
+		const double R = A9Base::Buildings()[For].RadiusM * 100.0;
+		At = Place(For).TransformPosition(FVector(R * 0.80 + 260.0, -R * 0.55 - 160.0, 0.0));
+	}
+	else
+	{
+		const int32 k = C.Id % 12;
+		At = Centre + FRotator(0, 150, 0).Vector() * 2100.0 + FVector((k % 4) * 340.0 - 500.0, (k / 4) * 300.0 - 300.0, 0.0);
+	}
+	At.Z = GroundZ(At);
+	return At;
+}
+
+void AA9BaseSite::TickCarrier(float Dt)
+{
+	FA9BaseRecord& B = Rec();
+	const double Max = bResting ? 2600.0 : 330.0;
+	const float Fast = bResting ? 8.f : 1.f;
+	const FA9VehicleSpec& V = A9Base::Vehicles()[B.Flight.Vehicle];
+	const FTransform ShipT(FRotator(0, ShipYaw, 0), ShipP);
+	const FVector Deck = ShipT.TransformPosition(FVector(V.DeckCm * 0.30, 0, V.DeckCm)), Foot = ShipT.TransformPosition(FVector(V.LegCm + V.DeckCm * 1.05, 0, 0));
+	auto Find_ = [&B](int32 Id) { return B.Crates.FindByPredicate([Id](const FA9Crate& C) { return C.Id == Id; }); };
+	FA9Crate* C = Carry.Crate >= 0 ? Find_(Carry.Crate) : nullptr;
+	if (!C)
+	{
+		if (Carry.Crate >= 0) { Carry = FCarry(); }
+		if (bShip && bShipDown && !bLeaving)
+		{
+			// Robotlar henüz kasadaysa önce onlar iner; taşıyıcı olmadan başka kasa inmez.
+			for (FA9Crate& X : B.Crates) { if (X.State == static_cast<uint8>(EA9CrateState::Aboard) && (B.bRobots || X.Item == 0)) { Carry.Crate = X.Id; Carry.Step = 0; Carry.T = 0.f; SpawnCrate(X); return; } }
+			if (!B.bRobots) { return; }
+		}
+		if (bBots) { MoveBot(Carrier, Centre + FRotator(0, 165, 0).Vector() * 1500.0, Dt, 260.0, Max); }
+		if (B.Flight.State == static_cast<uint8>(EA9CargoState::Landed) && !B.Crates.ContainsByPredicate([](const FA9Crate& X) { return X.State == static_cast<uint8>(EA9CrateState::Aboard) || X.State == static_cast<uint8>(EA9CrateState::Moving); }))
+		{
+			B.Flight.State = static_cast<uint8>(EA9CargoState::Unloaded);
+			SinceDown = 0.0;
+			Tell(TEXT("The lander is empty. Check in every crate"), 6.f);
+			Save(true);
+		}
+		return;
+	}
+	UStaticMeshComponent* M = CrateMesh.FindRef(C->Id);
+	if (!M) { SpawnCrate(*C); M = CrateMesh.FindRef(C->Id); }
+	const bool bAlone = !B.bRobots;
+	const FVector Bed = bBots ? Carrier.Root->GetComponentTransform().TransformPosition(FVector(-20, 0, 100)) : Foot;
+	const FQuat BedQ = bBots ? Carrier.Root->GetComponentQuat() : FQuat(FRotator(0, ShipYaw, 0));
+	Carry.T += Dt * Fast;
+	switch (Carry.Step)
+	{
+	case 0:   // taşıyıcı rampaya yanaşır
+		M->SetWorldLocationAndRotation(Deck, FRotator(0, ShipYaw, 0));
+		if (bAlone || MoveBot(Carrier, Foot + (Foot - ShipP).GetSafeNormal2D() * 230.0, Dt, 130.0, Max)) { Carry.Step = 1; Carry.T = 0.f; C->State = static_cast<uint8>(EA9CrateState::Moving); Sound(TEXT("SW_EX_Kenetlenme"), 0.35f); }
+		break;
+	case 1:   // rampadan kayar
+	{
+		const double U = FMath::SmoothStep(0.0, 1.0, static_cast<double>(FMath::Min(1.f, Carry.T / 7.f)));
+		const FVector End = bAlone ? FVector(Foot.X, Foot.Y, GroundZ(Foot)) : Bed;
+		const FVector Slide = FVector(Foot.X, Foot.Y, GroundZ(Foot) + 40.0);
+		M->SetWorldLocationAndRotation(U < 0.7 ? FMath::Lerp(Deck, Slide, U / 0.7) : FMath::Lerp(Slide, End, (U - 0.7) / 0.3), FRotator(U < 0.7 ? -38.0 * FMath::Sin(U / 0.7 * UE_DOUBLE_PI) : 0.0, ShipYaw, 0));
+		if (bBots) { Carrier.Speed = 0.0; PoseBot(Carrier, Dt); }
+		if (Carry.T >= 7.f)
+		{
+			if (bAlone) { C->State = static_cast<uint8>(EA9CrateState::OnGround); C->At = End; C->Yaw = static_cast<float>(ShipYaw); Carry = FCarry(); Tell(TEXT("The robots are on the ground. Check in their crate"), 8.f); Save(true); break; }
+			Carry.Step = 2;
+			Carry.To = DropFor(*C);
+		}
+		break;
+	}
+	case 2:   // hedefe sürer
+		M->SetWorldLocationAndRotation(Bed, BedQ);
+		if (MoveBot(Carrier, Carry.To, Dt, 260.0, Max)) { Carry.Step = 3; Carry.T = 0.f; }
+		break;
+	default:  // indirir
+	{
+		const double U = FMath::SmoothStep(0.0, 1.0, static_cast<double>(FMath::Min(1.f, Carry.T / 4.f)));
+		const FVector Out = Carrier.P - FRotator(0, Carrier.Yaw, 0).Vector() * 330.0;
+		const FVector End(Out.X, Out.Y, GroundZ(Out));
+		M->SetWorldLocationAndRotation(FMath::Lerp(Bed, End, U) + FVector(0, 0, 60.0 * FMath::Sin(U * UE_DOUBLE_PI)), BedQ);
+		Carrier.Speed = 0.0;
+		PoseBot(Carrier, Dt);
+		if (Carry.T >= 4.f) { C->State = static_cast<uint8>(EA9CrateState::Delivered); C->At = End; C->Yaw = static_cast<float>(Carrier.Yaw); M->SetWorldLocationAndRotation(End, FRotator(0, C->Yaw, 0)); UE_LOG(LogA9BaseSite, Display, TEXT("[A9] Kasa %d indirildi: %s"), C->Id, A9Base::Items()[C->Item].Name); Carry = FCarry(); Save(false); }
+		break;
+	}
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Hava kilidi
+// ---------------------------------------------------------------------------
+
+void AA9BaseSite::TickLocks(float Dt)
+{
+	for (int32 i = 0; i < A9Base::N; ++i)
+	{
+		if (!HatchOut[i]) { continue; }
+		const bool bRun = Is(Rec().Buildings[i], EA9BuildState::Running);
+		// İki kapak aynı anda açılamaz: önce diğeri kapanır, sonra basınç değişir.
+		const float WantP = WantOut[i] ? 0.f : (WantIn[i] ? 1.f : Lock[i]);
+		if (OutOpen[i] <= 0.f && InOpen[i] <= 0.f && Lock[i] != WantP) { const float Was = Lock[i]; Lock[i] = FMath::FInterpConstantTo(Lock[i], WantP, Dt, 1.f / LockSeconds); if (Was == 1.f || Was == 0.f) { Sound(TEXT("SW_EX_Kademe"), 0.12f); } }
+		OutOpen[i] = FMath::FInterpConstantTo(OutOpen[i], bRun && WantOut[i] && Lock[i] <= 0.f ? 1.f : 0.f, Dt, 0.9f);
+		InOpen[i] = FMath::FInterpConstantTo(InOpen[i], bRun && WantIn[i] && Lock[i] >= 1.f ? 1.f : 0.f, Dt, 0.9f);
+	}
+}
+
+bool AA9BaseSite::IsOnFloor(const FVector& P) const
+{
+	for (int32 i = 0; i < A9Base::N; ++i)
+	{
+		const FA9BaseBuilding& B = Rec().Buildings[i];
+		if (B.Unpacked < 1.f && !(i == static_cast<int32>(EA9Building::Landing) && AtLeast(B, EA9BuildState::Shell))) { continue; }
+		if (FVector::Dist2D(P, B.At) < (A9Base::Buildings()[i].RadiusM + 0.9) * 100.0) { return true; }
+	}
+	return false;
+}
+
+bool AA9BaseSite::IsBreathable(const FVector& P) const
+{
+	for (int32 i = 0; i < A9Base::N; ++i)
+	{
+		const FA9BuildingSpec& S = A9Base::Buildings()[i];
+		const FA9BaseBuilding& B = Rec().Buildings[i];
+		if (!S.bPressurised || !Is(B, EA9BuildState::Running) || B.PressureKpa < 20.f) { continue; }
+		const FVector L = Local(i, P);
+		const double X = S.DoorM * 100.0;
+		if (FVector2D(L).Size() < S.RadiusM * 100.0 && L.X < X - LockLen) { return true; }
+		if (L.X >= X - LockLen && L.X < X && FMath::Abs(L.Y) < 110.0) { return Lock[i] > 0.6f; }
+	}
+	return false;
+}
+
+void AA9BaseSite::AddKeepOut(TArray<TPair<FVector, double>>& Out) const
+{
+	for (int32 i = 0; i < A9Base::N; ++i) { if (AtLeast(Rec().Buildings[i], EA9BuildState::Printing) && i != static_cast<int32>(EA9Building::Landing)) { Out.Emplace(Rec().Buildings[i].At, A9Base::Buildings()[i].RadiusM * 100.0 + 150.0); } }
+}
+
+// ---------------------------------------------------------------------------
+// Astronotla etkileşim
+// ---------------------------------------------------------------------------
+
+FString AA9BaseSite::Prompt(const FVector& P) const
+{
+	if (HasInput()) { return FString(); }
+	const FA9BaseRecord& B = Rec();
+	if (PlanFor == A9Base::N) { return PlanWhy.IsEmpty() ? FString(TEXT("SAFE TO LAND   E: Set the cargo landing place")) : FString::Printf(TEXT("NOT SAFE   %s"), *PlanWhy); }
+	if (PlanFor >= 0) { return PlanWhy.IsEmpty() ? FString::Printf(TEXT("E: Mark out %s here"), A9Base::Buildings()[PlanFor].Code) : PlanWhy; }
+	for (const FA9Crate& C : B.Crates)
+	{
+		if ((C.State == static_cast<uint8>(EA9CrateState::Delivered) || C.State == static_cast<uint8>(EA9CrateState::OnGround)) && FVector::Dist2D(P, C.At) < 300.0) { return FString::Printf(TEXT("E: Check in   %s, %.0f kg"), A9Base::Items()[C.Item].Name, A9Base::Items()[C.Item].Kg); }
+	}
+	for (int32 i = 0; i < A9Base::N; ++i)
+	{
+		const FA9BaseBuilding& X = B.Buildings[i];
+		if (!AtLeast(X, EA9BuildState::Shell)) { continue; }
+		const FA9BuildingSpec& S = A9Base::Buildings()[i];
+		const FVector L = Local(i, P);
+		if (S.bPressurised && Is(X, EA9BuildState::Running))
+		{
+			const double D = S.DoorM * 100.0;
+			const bool bTunnel = L.X > D - LockLen && L.X < D + 8.0 && FMath::Abs(L.Y) < 110.0;
+			if (bTunnel) { return FMath::IsNearlyEqual(Lock[i], WantOut[i] ? 0.f : 1.f, 0.01f) || OutOpen[i] > 0.f || InOpen[i] > 0.f ? (Lock[i] < 0.5f ? TEXT("E: Close the hatch and let the air in") : TEXT("E: Close the hatch and let the air out")) : FString::Printf(TEXT("AIRLOCK %.0f KPA"), Lock[i] * X.PressureKpa); }
+			if (L.X < D - LockLen && L.X > D - LockLen - 230.0 && FMath::Abs(L.Y) < 160.0) { return InOpen[i] > 0.5f ? FString() : FString(TEXT("E: Open the inner hatch")); }
+			if (L.X > D && L.X < D + 330.0 && FMath::Abs(L.Y) < 230.0 && !X.Fault) { return OutOpen[i] > 0.5f ? FString() : (Lock[i] > 0.f && WantOut[i] ? FString::Printf(TEXT("AIRLOCK %.0f KPA"), Lock[i] * X.PressureKpa) : FString(TEXT("E: Open the outer hatch"))); }
+		}
+		if (FVector::Dist2D(L, Service(i)) > 230.0) { continue; }
+		if (TestJob == i) { return FString::Printf(TEXT("TEST RUNNING %.0f%%"), TestT / TestSeconds * 100.f); }
+		if (X.Fault) { return FString::Printf(TEXT("E: Repair   %s"), A9Base::FaultText(X.Fault)); }
+		if (Is(X, EA9BuildState::Shell)) { const FString W = A9Base::CanUnpack(B, i); return W.IsEmpty() ? FString(TEXT("E: Bring the equipment in")) : W; }
+		if (Is(X, EA9BuildState::Fitted)) { return bReel ? TEXT("E: Connect the cable") : TEXT("Bring a cable from POWER-03"); }
+		if (Is(X, EA9BuildState::Connected)) { return S.bPressurised ? TEXT("E: Pressure test") : TEXT("E: System test"); }
+		if (i == static_cast<int32>(EA9Building::Power) && Is(X, EA9BuildState::Running) && !bReel) { for (const FA9BaseBuilding& O : B.Buildings) { if (Is(O, EA9BuildState::Fitted)) { return TEXT("E: Take a cable reel"); } } }
+	}
+	return FString();
+}
+
+bool AA9BaseSite::Use(const FVector& P)
+{
+	FA9BaseRecord& B = Rec();
+	if (PlanFor >= 0)
+	{
+		if (!PlanWhy.IsEmpty()) { Tell(PlanWhy, 3.f); return true; }
+		if (PlanFor == A9Base::N)
+		{
+			B.bDrop = true;
+			B.Drop = FVector(PlanAt.X, PlanAt.Y, GroundZ(PlanAt));
+			Tell(TEXT("Cargo landing place set"), 5.f);
+			Sound(TEXT("SW_EX_Ornek"), 0.6f);
+			PlanFor = -1;
+			Save(true);
+			return true;
+		}
+		A9Base::Stake(B, PlanFor, PlanAt, PlanYaw);
+		BuildVisual(PlanFor);
+		Tell(FString::Printf(TEXT("%s marked out. The printer needs %.0f tonnes of soil"), A9Base::Buildings()[PlanFor].Code, A9Base::ShellTonnes(PlanFor)), 6.f);
+		Sound(TEXT("SW_EX_Ornek"), 0.6f);
+		Say(TEXT("MB_Staked"));
+		PlanFor = -1;
+		Save(true);
+		return true;
+	}
+	for (FA9Crate& C : B.Crates)
+	{
+		if ((C.State != static_cast<uint8>(EA9CrateState::Delivered) && C.State != static_cast<uint8>(EA9CrateState::OnGround)) || FVector::Dist2D(P, C.At) >= 300.0) { continue; }
+		const FA9ItemSpec& S = A9Base::Items()[C.Item];
+		const FVector At = C.At;
+		const int32 Id = C.Id, Item = C.Item;
+		if (!A9Base::Register(B, Id)) { return true; }
+		Sound(TEXT("SW_EX_Bip"), 0.5f);
+		Tell(S.For >= 0 ? FString::Printf(TEXT("%s checked in. It belongs to %s"), S.Name, A9Base::Buildings()[S.For].Code) : FString::Printf(TEXT("%s checked in"), S.Name), 5.f);
+		if (S.For < 0) { if (UStaticMeshComponent* M = CrateMesh.FindRef(Id)) { M->SetVisibility(false); M->SetCollisionEnabled(ECollisionEnabled::NoCollision); } }
+		if (Item == 0) { BuildBots(At); Sound(TEXT("SW_EX_Kenetlenme"), 0.6f); Say(TEXT("MB_Robots")); }
+		Save(true);
+		return true;
+	}
+	for (int32 i = 0; i < A9Base::N; ++i)
+	{
+		FA9BaseBuilding& X = B.Buildings[i];
+		if (!AtLeast(X, EA9BuildState::Shell)) { continue; }
+		const FA9BuildingSpec& S = A9Base::Buildings()[i];
+		const FVector L = Local(i, P);
+		if (S.bPressurised && Is(X, EA9BuildState::Running))
+		{
+			const double D = S.DoorM * 100.0;
+			if (L.X > D - LockLen && L.X < D + 8.0 && FMath::Abs(L.Y) < 110.0) { const bool bToAir = Lock[i] < 0.5f; WantIn[i] = bToAir; WantOut[i] = !bToAir; return true; }
+			if (L.X <= D - LockLen && L.X > D - LockLen - 230.0 && FMath::Abs(L.Y) < 160.0) { WantIn[i] = true; WantOut[i] = false; return true; }
+			if (L.X > D && L.X < D + 330.0 && FMath::Abs(L.Y) < 230.0 && !X.Fault) { WantOut[i] = true; WantIn[i] = false; return true; }
+		}
+		if (FVector::Dist2D(L, Service(i)) > 230.0 || TestJob == i) { continue; }
+		if (X.Fault) { FString Why; if (A9Base::Repair(B, i, Why)) { Sound(TEXT("SW_EX_Kayit"), 0.4f); } Tell(Why, 5.f); Save(true); return true; }
+		if (Is(X, EA9BuildState::Shell))
+		{
+			if (!A9Base::Unpack(B, i)) { Tell(A9Base::CanUnpack(B, i), 4.f); return true; }
+			for (const FA9Crate& C : B.Crates) { if (C.State == static_cast<uint8>(EA9CrateState::Used)) { if (UStaticMeshComponent* M = CrateMesh.FindRef(C.Id)) { M->SetVisibility(false); M->SetCollisionEnabled(ECollisionEnabled::NoCollision); } } }
+			BuildVisual(i);
+			Sound(TEXT("SW_EX_Kenetlenme"), 0.5f);
+			Tell(TEXT("The equipment unfolds inside the shell. Six hours"), 5.f);
+			Save(true);
+			return true;
+		}
+		if (Is(X, EA9BuildState::Fitted))
+		{
+			if (!bReel) { Tell(TEXT("Take a cable reel at POWER-03 first"), 4.f); return true; }
+			bReel = false;
+			X.bCabled = true;
+			X.State = static_cast<uint8>(EA9BuildState::Connected);
+			DrawCable(i);
+			Sound(TEXT("SW_EX_Kenetlenme"), 0.4f);
+			Tell(FString::Printf(TEXT("%s has power and data. Test it now"), S.Code), 5.f);
+			Save(true);
+			return true;
+		}
+		if (Is(X, EA9BuildState::Connected))
+		{
+			if (S.bPressurised && B.Oxygen < 18.f) { Tell(TEXT("Filling the room needs 18 kg of oxygen. Order more"), 5.f); return true; }
+			TestJob = i;
+			TestT = 0.f;
+			Sound(TEXT("SW_EX_Bip"), 0.5f);
+			return true;
+		}
+		if (i == static_cast<int32>(EA9Building::Power) && Is(X, EA9BuildState::Running)) { for (const FA9BaseBuilding& O : B.Buildings) { if (Is(O, EA9BuildState::Fitted)) { bReel = true; Tell(TEXT("Cable reel in hand. Walk to the building without power"), 5.f); Sound(TEXT("SW_EX_Ornek"), 0.5f); return true; } } }
+	}
+	return false;
+}
+
+FString AA9BaseSite::GoalText(FVector& Where, bool& bHere) const
+{
+	const FA9BaseRecord& B = Rec();
+	bHere = false;
+	Where = Centre;
+	if (PlanFor >= 0) { if (bHint) { Where = HintAt + FRotator(0, HintYaw, 0).Vector() * (PlanRadius(PlanFor) + 350.0); return TEXT("Suggested place. You may choose another"); } bHere = true; return TEXT("Find a flat place"); }
+	const FVector P = Who.IsValid() ? Who->GetActorLocation() : Centre;
+	double Best = 1.0e12;
+	for (const FA9Crate& C : B.Crates) { if (C.State == static_cast<uint8>(EA9CrateState::Delivered) || C.State == static_cast<uint8>(EA9CrateState::OnGround)) { const double D = FVector::Dist2D(P, C.At); if (D < Best) { Best = D; Where = C.At; } } }
+	if (Best < 1.0e11) { return A9Base::NextStep(B); }
+	const bool bPower = A9Base::Running(B, EA9Building::Power);
+	for (int32 i = 0; i < A9Base::N; ++i)
+	{
+		const FA9BaseBuilding& X = B.Buildings[i];
+		if (X.Fault || Is(X, EA9BuildState::Connected) || (Is(X, EA9BuildState::Shell) && A9Base::CanUnpack(B, i).IsEmpty())) { Where = Place(i).TransformPosition(Service(i)); return A9Base::NextStep(B); }
+		if (Is(X, EA9BuildState::Fitted) && bPower) { Where = bReel ? Place(i).TransformPosition(Service(i)) : Place(static_cast<int32>(EA9Building::Power)).TransformPosition(Service(static_cast<int32>(EA9Building::Power))); return bReel ? FString::Printf(TEXT("Connect the cable at %s"), A9Base::Buildings()[i].Code) : FString(TEXT("Take a cable reel at POWER-03")); }
+	}
+	bHere = true;
+	return A9Base::NextStep(B) + TEXT("      B: Base board");
+}
+
+void AA9BaseSite::SetResting(bool bOn)
+{
+	if (bOn == bResting || (bOn && (bShip && !bShipDown))) { return; }
+	bResting = bOn;
+	RestAngle = 0.f;
+	if (bOn) { OpenPanel(EPanel::Closed); PlanFor = -1; }
+	else { ShowView(false, FVector::ZeroVector, FVector::ZeroVector); Save(true); }
+}
+
+void AA9BaseSite::ShowView(bool bOn, const FVector& E, const FVector& At, float Fov)
+{
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (!PC) { return; }
+	if (!bOn)
+	{
+		if (Eye && PC->GetViewTarget() == Eye.Get()) { PC->SetViewTargetWithBlend(Who.IsValid() ? Who.Get() : ViewBefore.Get(), 0.f); if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); } }
+		return;
+	}
+	if (!Eye)
+	{
+		Eye = GetWorld()->SpawnActor<ACameraActor>();
+		if (!Eye) { return; }
+		Eye->GetCameraComponent()->bConstrainAspectRatio = false;
+		if (Who.IsValid()) { if (const UCameraComponent* C = Who->FindComponentByClass<UCameraComponent>()) { Eye->GetCameraComponent()->PostProcessSettings = C->PostProcessSettings; } }
+	}
+	FVector Q = E;
+	Q.Z = FMath::Max(Q.Z, GroundZ(E) + 60.0);
+	Eye->SetActorLocationAndRotation(Q, (At - Q).Rotation());
+	Eye->GetCameraComponent()->SetFieldOfView(Fov);
+	if (PC->GetViewTarget() != Eye.Get()) { ViewBefore = PC->GetViewTarget(); PC->SetViewTargetWithBlend(Eye, 0.f); if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); } }
+}
+
+void AA9BaseSite::DebugCamera(int32 I)
+{
+	ViewHold = I == -1 ? 0.f : 7.f;
+	if (I == -1) { ShowView(false, FVector::ZeroVector, FVector::ZeroVector); return; }
+	if (I >= 100)   // iç mekân
+	{
+		const FTransform T = Place(I - 100);
+		const double D = A9Base::Buildings()[I - 100].DoorM * 100.0 - LockLen;
+		ShowView(true, T.TransformPosition(FVector(D - 60.0, 40.0, FloorZ + 165.0)), T.TransformPosition(FVector(-300.0, 0.0, FloorZ + 105.0)), 82.f);
+	}
+	else if (I >= 0 && I < A9Base::N) { const FTransform T = Place(I); const double R = A9Base::Buildings()[I].RadiusM * 100.0; ShowView(true, T.TransformPosition(FVector(R * 1.9 + 300.0, -R * 1.1, 330.0)), T.TransformPosition(FVector(0, 0, 190.0)), 55.f); }
+	else { ShowView(true, Centre + FRotator(0, I * 35.0, 0).Vector() * 7200.0 + FVector(0, 0, 2300), Centre, 52.f); }
+}
+
+// ---------------------------------------------------------------------------
+
+void AA9BaseSite::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	if (!Who.IsValid() || Shell.Num() == 0) { return; }
+	const float Dt = FMath::Min(DeltaSeconds, 0.1f);
+	Clock += Dt;
+	NoticeLeft -= Dt;
+	FA9BaseRecord& B = Rec();
+	PanelInput(Dt);
+	TArray<FString> Events;
+	const bool bDescending = bShip && !bShipDown;
+	if (!bDescending) { A9Base::Tick(B, Dt * (bResting ? RestRate : NormalRate), Events); }
+	for (const FString& E : Events)
+	{
+		Tell(E, 7.f);
+		if (E.Contains(TEXT("layers printed"))) { Say(TEXT("MB_Shell")); }
+		if (E.Contains(TEXT("leaking"))) { Say(TEXT("MB_Leak")); }
+	}
+	if (B.Flight.State == static_cast<uint8>(EA9CargoState::Descent) && !bDescending) { SetResting(false); BeginDescent(); }
+	else if (Events.Num() && bResting && !CVarBasePilot.GetValueOnGameThread() && !Events[0].Contains(TEXT("way to the Moon")) && !Events[0].Contains(TEXT("lunar orbit")) && !Events[0].Contains(TEXT("lift off"))) { SetResting(false); }
+	TickDescent(Dt);
+	Dust(Dt);
+	TickPrinter(Dt);
+	TickDigger(Dt);
+	if (!bDescending) { TickCarrier(Dt); }
+	TickLocks(Dt);
+	if (TestJob >= 0)
+	{
+		TestT += Dt;
+		if (A9Base::Buildings()[TestJob].bPressurised) { B.Buildings[TestJob].PressureKpa = A9Base::WorkKpa * FMath::Clamp(TestT / TestSeconds, 0.f, 1.f); }
+		if (TestT >= TestSeconds)
+		{
+			const int32 i = TestJob, Was = A9Base::Phase(B);
+			TestJob = -1;
+			if (A9Base::Commission(B, i))
+			{
+				Lock[i] = 1.f;
+				Tell(FString::Printf(TEXT("%s works. %s"), A9Base::Buildings()[i].Code, A9Base::Buildings()[i].Purpose), 8.f);
+				Say(A9Base::Phase(B) > Was ? (Was == 1 ? TEXT("MB_Phase1") : (Was == 2 ? TEXT("MB_Phase2") : TEXT("MB_Phase3"))) : TEXT("MB_Works"));
+				Sound(TEXT("SW_EX_Kayit"), 0.5f);
+			}
+			Save(true);
+		}
+	}
+	for (int32 i = 0; i < A9Base::N; ++i) { if (B.Buildings[i].State) { if (!Shell[i] || (!Fit[i] && AtLeast(B.Buildings[i], EA9BuildState::Unpacking))) { BuildVisual(i); } RefreshVisual(i, Dt); } }
+	if (PlanFor >= 0)
+	{
+		const FVector P = Who->GetActorLocation(), F = FRotator(0, Who->LookYawDeg(), 0).Vector();
+		PlanYaw = Who->LookYawDeg() + 180.f;
+		PlanWhy = CheckPlan(PlanFor, P + F * (PlanRadius(PlanFor) + 350.0), PlanYaw, PlanAt);
+	}
+	DrawPlan();
+	if (bResting)
+	{
+		RestAngle += Dt * 5.f;
+		const int32 Job = A9Base::PrintJob(B);
+		const FVector At = Job >= 0 ? B.Buildings[Job].At : Centre;
+		const double R = Job >= 0 ? A9Base::Buildings()[Job].RadiusM * 100.0 : 2200.0;
+		ShowView(true, At + FRotator(0, B.LanderYaw + 150.0 + RestAngle, 0).Vector() * (R * 1.7 + 900.0) + FVector(0, 0, R * 0.55 + 260.0), At + FVector(0, 0, 120.0), 58.f);
+	}
+	else if (ViewHold > 0.f) { ViewHold -= Dt; if (ViewHold <= 0.f) { ShowView(false, FVector::ZeroVector, FVector::ZeroVector); } }
+	SaveIn -= Dt;
+	if (SaveIn <= 0.f) { Save(true); }
+	if (Board)
+	{
+		Board->Strip.Reset();
+		if (bResting)
+		{
+			Board->Strip.Add(FString::Printf(TEXT("DAY %d   %02d:00      TIME X7200"), 1 + FMath::FloorToInt(B.Hours / 24.f), FMath::FloorToInt(FMath::Fmod(B.Hours, 24.f))));
+			const int32 Job = A9Base::PrintJob(B);
+			Board->Strip.Add(Job >= 0 ? FString::Printf(TEXT("%s   LAYER %d OF %d"), A9Base::Buildings()[Job].Code, FMath::Min(A9Base::ShellLayers(Job), 1 + FMath::FloorToInt(B.Buildings[Job].Printed * A9Base::ShellLayers(Job))), A9Base::ShellLayers(Job)) : FString(A9Base::CargoText(B.Flight.State)));
+			Board->Strip.Add(TEXT("Any key: stop resting"));
+		}
+		else if (bFlying)
+		{
+			const FVector D = Aim - ShipP;
+			Board->Strip.Add(FString::Printf(TEXT("HEIGHT %.0f M      DOWN %.1f M/S      SIDE %.1f M/S      TO THE MARK %.0f M"), FMath::Max(0.0, -D.Z * 0.01), -ShipV.Z * 0.01, ShipV.Size2D() * 0.01, D.Size2D() * 0.01));
+			Board->Strip.Add(TEXT("W A S D: tilt      Up / Down: slower / faster      B: give it back to the computer"));
+		}
+		else if (bDescending)
+		{
+			Board->Strip.Add(FString::Printf(TEXT("%s ON FINAL APPROACH      %.0f M      %.0f M/S"), *FString(A9Base::Vehicles()[B.Flight.Vehicle].Name).ToUpper(), FMath::Max(0.0, (ShipP.Z - Aim.Z) * 0.01), ShipV.Size() * 0.01));
+			Board->Strip.Add(TEXT("F: fly it yourself"));
+		}
+		Board->bOpen = Panel != EPanel::Closed;
+		Board->Redraw();
+	}
+}

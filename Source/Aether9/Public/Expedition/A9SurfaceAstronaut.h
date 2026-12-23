@@ -14,6 +14,9 @@ class AA9ExpeditionController;
 class ASpacecraftActor;
 class UA9SurfaceWidget;
 class UCameraComponent;
+class AA9BaseSite;
+class AA9LunarRover;
+class UA9LivingMoonSubsystem;
 class UInstancedStaticMeshComponent;
 class UStaticMeshComponent;
 
@@ -38,6 +41,10 @@ public:
 	static const FSampleKind Kinds[5];
 	/** Giysi oksijeni (s). */
 	static constexpr float SuitSeconds = 780.f;
+	/** Eski yeri ziyarette keşif süresi uzundur. */
+	float SuitLife() const { return bVisit ? 1500.f : SuitSeconds; }
+	bool IsDriving() const { return bDriving; }
+	float LookYawDeg() const { return Yaw; }
 
 private:
 	enum class EGoal : uint8 { Sample, TakePackage, PlaceStation, PlaceSeismo, PlaceFlag, Inspect, Return };
@@ -87,4 +94,30 @@ private:
 	int32 LastGoalKey = -1;
 	FVector LastPilotAt = FVector::ZeroVector;
 	int32 Teleports = 0;
+
+	// ---- Yaşayan Ay: ay aracı, alıcı, kalıcı iz ----
+	enum class EReceiver : uint8 { Off, Signals, Places };
+	void SyncSite();
+	void SetupLiving();
+	void DeployRover();
+	void EnterRover();
+	void LeaveRover();
+	bool UseLiving();
+	void TickReceiver(float Dt);
+	void TickDrive(float Dt, float Throttle, float Steer);
+	bool TickExplore(float Dt, FVector2D& Move, bool& bRun);
+	int32 NearestFind(bool bUnfoundOnly, double& OutM) const;
+	int32 FindInReach() const;
+	FString LivingPrompt() const;
+	UPROPERTY(Transient) TObjectPtr<AA9LunarRover> Rover;
+	UPROPERTY(Transient) TObjectPtr<AA9BaseSite> Base;
+	int32 SiteId = -1;
+	bool bVisit = false, bDriving = false;
+	EReceiver Receiver = EReceiver::Off;
+	float BeatIn = 0.f, SignalLevel = 0.f;
+	FString ReceiverText;
+	FVector StowAt = FVector::ZeroVector;
+	float LookYaw = 0.f;
+	int32 ExploreStep = 0, ExploreGot = 0, ExploreTo = -1;
+	float ExploreTime = 0.f, SyncIn = 20.f;
 };
