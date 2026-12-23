@@ -11,6 +11,7 @@
 #include "Expedition/A9SurfaceAstronaut.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "Industry/A9Geology.h"
 #include "InputCoreTypes.h"
 #include "Living/A9LivingMoon.h"
 #include "Living/A9LunarMemory.h"
@@ -354,6 +355,11 @@ void AA9BaseSite::FillPanel()
 		Add(TEXT("Cargo from Earth"), A9Base::CargoText(B.Flight.State), true, static_cast<int32>(EPanel::Cargo));
 		Add(TEXT("Systems"), FString::Printf(TEXT("%.0f of %.0f kW used"), A9Base::PowerUsed(B), A9Base::PowerMade(B)), true, static_cast<int32>(EPanel::Systems));
 		Add(TEXT("Stock"), FString::Printf(TEXT("%.0f t of soil ready"), B.FeedT), true, static_cast<int32>(EPanel::Stock));
+		{
+			int32 Known = 0;
+			for (const FA9GeoSite& X : B.Industry.Sites) { Known += X.Steps & A9Geo::Mass ? 1 : 0; }
+			Add(TEXT("Geology"), B.Industry.Sites.Num() ? FString::Printf(TEXT("%d of %d sites known"), Known, B.Industry.Sites.Num()) : A9Geo::CanSurvey(B).IsEmpty() ? FString(TEXT("Survey can start")) : A9Geo::CanSurvey(B), true, static_cast<int32>(EPanel::Geology));
+		}
 		Add(TEXT("Base Log"), TEXT(""), true, static_cast<int32>(EPanel::Log));
 		Add(TEXT("Operation Dark Horizon"), A9LunarMemory::Get().Horizon.bAuthorized ? FString(TEXT("Authorized")) : FString::Printf(TEXT("Locked, %d of %d"), A9Horizon::Met(A9LunarMemory::Get()), A9Horizon::Count), true, static_cast<int32>(EPanel::Horizon));
 		Add(TEXT("Project Ares Gate"), TEXT("From the Moon to Mars"), true, static_cast<int32>(EPanel::Ares));
@@ -528,6 +534,47 @@ void AA9BaseSite::FillPanel()
 		S.Add(TEXT("Steps marked COMING SOON cannot be played yet."));
 		break;
 	}
+	case EPanel::Geology:
+	{
+		const FA9IndustryRecord& I = B.Industry;
+		Board->Title = TEXT("Geology");
+		if (I.Sites.Num() == 0)
+		{
+			const FString Why = A9Geo::CanSurvey(B);
+			Head(TEXT("FROM ORBIT"));
+			Add(TEXT("Orbital survey"), Why.IsEmpty() ? FString::Printf(TEXT("Start, %.0f hours"), A9Geo::SurveyHours) : Why, Why.IsEmpty(), 300);
+		}
+		else
+		{
+			Head(TEXT("SITES"));
+			for (int32 k = 0; k < I.Sites.Num(); ++k) { Add(FString::Printf(TEXT("%d   %s"), k + 1, *A9Geo::Title(I.Sites[k])), A9Geo::StateText(B, k), true, 310 + k); }
+		}
+		Head(TEXT("TOOLS"));
+		Add(FString::Printf(TEXT("Core tubes: %d"), I.Tubes), B.Parts >= 1.f ? FString::Printf(TEXT("Make %d from a spare part"), A9Geo::TubesPerPart) : FString(TEXT("Needs a spare part")), B.Parts >= 1.f, 330);
+		Head(TEXT("MISSIONS"));
+		for (int32 m = 0; m < A9Geo::MissionCount; ++m) { float Part = 0.f; const FString T = A9Geo::MissionState(B, m, Part); Add(A9Geo::Missions()[m].Name, T, !T.StartsWith(TEXT("After")), 340 + m); }
+		const int32 Row = RowParam.IsValidIndex(Pick) ? RowParam[Pick] : -1;
+		if (Row >= 310 && Row < 310 + I.Sites.Num())
+		{
+			const int32 k = Row - 310;
+			A9Geo::Report(I.Sites[k], S);
+			S.Add(TEXT(""));
+			S.Add(FString::Printf(TEXT("%.0f m from the lander"), FVector::Dist2D(I.Sites[k].At, Lander) * 0.01));
+			const int32 T = A9Geo::NextTest(I.Sites[k]);
+			if (I.LabSite == k) { S.Add(FString::Printf(TEXT("%s is running"), A9Geo::TestName(T))); }
+			else if (I.Sites[k].Steps & A9Geo::InLab) { const FString Why = A9Geo::CanAnalyse(B, k); S.Add(Why.IsEmpty() ? FString::Printf(TEXT("E: %s, %.0f hours, %.0f kW"), A9Geo::TestName(T), A9Geo::TestHours(T), A9Geo::LabKw) : Why); }
+			else if (!(I.Sites[k].Steps & A9Geo::Core)) { S.Add(I.Track == k ? TEXT("E: forget this destination") : TEXT("E: show the way")); }
+		}
+		else if (Row >= 340) { const FA9GeoMission& M = A9Geo::Missions()[Row - 340]; S.Add(FString(TEXT("#")) + M.Name); S.Add(M.Order); S.Add(FString::Printf(TEXT("Funding %.0f M, science %.0f"), M.Reward, M.Science)); if (Row == 342) { S.Add(TEXT("")); S.Add(TEXT("In real history: Apollo 15 brought home a meteorite grain from this region in 1971. It weighs 3 milligrams.")); } }
+		else
+		{
+			S.Add(TEXT("#Know the ground first"));
+			S.Add(TEXT("A satellite sees colour and weak magnetic fields. Only a sample tells what a place is made of."));
+			S.Add(TEXT("The sites belong to the story. Their chemistry comes from real Apollo 15 samples."));
+			S.Add(TEXT("There is no ice here. Ice needs the dark craters at the poles."));
+		}
+		break;
+	}
 	case EPanel::Log:
 		Board->Title = TEXT("Base Log");
 		for (int32 i = B.Log.Num() - 1; i >= 0; --i) { Add(B.Log[i], TEXT(""), true, -1); }
@@ -564,6 +611,16 @@ void AA9BaseSite::PanelUse()
 			if (A9Base::Order(B, PickVehicle, Load)) { OpenPanel(EPanel::Closed); Tell(TEXT("Order sent. The lander is being loaded on Earth"), 7.f); Say(TEXT("MB_Order")); Save(true); }
 		}
 		else if (P >= 0 && Board->Rows[Pick].bEnabled && Load.Num() < 12 && !(Load.Contains(P) && A9Base::Items()[P].For >= 0) && !(P == 0 && Load.Contains(0))) { Load.Add(P); }
+		break;
+	case EPanel::Geology:
+		if (P == 300) { if (A9Geo::StartSurvey(B)) { Save(true); } }
+		else if (P >= 310 && P < 310 + B.Industry.Sites.Num())
+		{
+			const int32 k = P - 310;
+			if (A9Geo::Analyse(B, k)) { Save(true); }
+			else if (!(B.Industry.Sites[k].Steps & A9Geo::Core)) { B.Industry.Track = B.Industry.Track == k ? -1 : k; Save(true); }
+		}
+		else if (P == 330 && A9Geo::MakeTubes(B)) { Save(true); }
 		break;
 	case EPanel::Horizon: if (P >= 200 && A9Base::TestKit(B, P - 200)) { Save(true); } break;
 	default: break;

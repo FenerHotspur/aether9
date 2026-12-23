@@ -37,6 +37,7 @@
 #include "Navigation/A9NavigationSubsystem.h"
 #include "Player/A9HelmetSubsystem.h"
 #include "Engine/StaticMesh.h"
+#include "Industry/A9Geology.h"
 #include "HAL/FileManager.h"
 #include "Cinematics/A9FilmSubsystem.h"
 #include "Cinematics/A9PrologueDirector.h"
@@ -386,7 +387,7 @@ namespace
 					Menu->CycleQuality(+1); Seen += Menu->GetQualityLabel() + TEXT(" ");
 					bShadow = bShadow && Kademe && Golge && Kademe->GetInt() >= 3 && Golge->GetInt() > 0;
 				}
-				X.Check(TEXT("grafik duzeyleri: Low/Medium/High/Cinematic doner, golge hep acik"), bShadow && Seen.Contains(TEXT("Cinematic")) && Menu->GetQualityLabel() == First && Seen.Contains(TEXT("Low")) && Seen.Contains(TEXT("Medium")) && Seen.Contains(TEXT("High")), Seen);
+				X.Check(TEXT("grafik duzeyleri: Low/Medium/High/Ultra doner, golge hep acik"), bShadow && Seen.Contains(TEXT("Ultra")) && Menu->GetQualityLabel() == First && Seen.Contains(TEXT("Low")) && Seen.Contains(TEXT("Medium")) && Seen.Contains(TEXT("High")), Seen);
 			}
 			{
 				int32 Var = 0, Toplam = 0; FString Eksik;
@@ -531,6 +532,8 @@ namespace
 							}
 						}
 						X.Check(TEXT("gorev merkezi: ekran ve pano malzemesi adiyla bulunur"), OcLive == 2, FString::Printf(TEXT("%d / 2"), OcLive));
+						FString GeoText; const bool bGeoOk = A9Geo::SelfTest(GeoText);
+						X.Check(TEXT("jeoloji: tarama, olcum, karot, laboratuvar ve dort gorev"), bGeoOk, GeoText);
 						FString BaseText; const bool bBase = A9Base::SelfTest(BaseText);
 						X.Check(TEXT("us: uc evre bastan sona kurulur, kutle ve butce tutar"), bBase, BaseText);
 						int32 Mb = 0, MbAll = 0; FString MbMiss;
@@ -555,7 +558,7 @@ namespace
 				bool bIds = UA9MissionProgram::All().Num() == 26;
 				for (int32 i = 0; i < UA9MissionProgram::All().Num(); ++i) { bIds = bIds && UA9MissionProgram::Find(UA9MissionProgram::All()[i].Id) == i; }
 				X.Check(TEXT("gorev listesi: 26 gorev, kimlikler tekil"), bIds, TEXT(""));
-				X.Check(TEXT("Dark Horizon hazir olmadan baslatilamaz, diger gorevler acik"), !UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("DarkHorizon"))).IsEmpty() && UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("Descent"))).IsEmpty(), UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("DarkHorizon"))));
+				X.Check(TEXT("Dark Horizon hazir olmadan baslatilamaz, diger gorevler acik"), UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("DarkHorizon"))).IsEmpty() == (A9LunarMemory::Get().Horizon.bAuthorized && A9Horizon::IsPlayable()) && UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("Descent"))).IsEmpty(), UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("DarkHorizon"))));
 				// Koridor meydan okumaları otomatik uçuşla kurtarılabilir olmalı; sınırın dışı olmamalı.
 				auto Fate = [](double Angle) { FA9ReentrySimulation S; S.EntryAngleDeg = Angle; S.Reset(499000.0); for (int32 i = 0; i < 200000 && S.Fate == EA9ReentryFate::Flying; ++i) { S.Advance(0.05); if (S.AltitudeM < 7300.0) { S.DeployDrogue(); } if (S.AltitudeM < 3260.0) { S.DeployMains(); } } return S.Fate; };
 				X.Check(TEXT("koridor: -7.3 ve -5.6 derece kurtarilabilir"), Fate(-7.3) == EA9ReentryFate::Splashed && Fate(-5.6) == EA9ReentryFate::Splashed, TEXT(""));

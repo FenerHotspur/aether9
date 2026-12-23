@@ -3,6 +3,7 @@
 #include "Moonbase/A9BaseSim.h"
 
 #include "Horizon/A9HorizonSim.h"
+#include "Industry/A9Geology.h"
 #include "Operations/A9Operations.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Base, Log, All);
@@ -201,7 +202,7 @@ float A9Base::PowerUsed(const FA9BaseRecord& B)
 	float K = 0.f;
 	for (int32 i = 0; i < B.Buildings.Num(); ++i) { if (Running(B, static_cast<EA9Building>(i))) { K += Buildings()[i].UsesKw; } }
 	if (B.bRobots && Running(B, EA9Building::Power) && PrintJob(B) >= 0) { K += 16.f; }
-	return K;
+	return K + A9Geo::PowerUsed(B);
 }
 
 float A9Base::BatteryMax(const FA9BaseRecord& B) { return Running(B, EA9Building::Power) ? 400.f : 0.f; }
@@ -494,6 +495,10 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		Try(B.ScienceTest, A9Horizon::ScienceHours, EA9Building::Science, TEXT("Far-side science set: test passed"));
 		// ---- Ares Gate: elektrik ve depo yeterse oksijenin fazlası sıvılaştırılır (en çok 5 t)
 		if (Running(B, EA9Building::Isru) && Running(B, EA9Building::Storage) && Made > Used) { B.LoxKg = FMath::Min(5000.f, B.LoxKg + FMath::Min(Made - Used, LoxPlantKw) / LoxKwhPerKg * H); }
+		// ---- jeoloji: tarama ve laboratuvar
+		TArray<FString> GeoNews;
+		A9Geo::Tick(B, H, bPower, GeoNews);
+		for (const FString& T : GeoNews) { BaseLog(B, &Out, T); }
 		// ---- insan ve üretim
 		if (Running(B, EA9Building::Habitat)) { B.Oxygen = FMath::Max(0.f, B.Oxygen - 0.035f * H); B.Water = FMath::Max(0.f, B.Water - 0.03f * H); B.Food = FMath::Max(0.f, B.Food - H / 24.f); }
 		if (bPower && Running(B, EA9Building::Isru)) { B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.40f * H); }

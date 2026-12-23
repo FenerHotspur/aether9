@@ -567,7 +567,7 @@ void UA9MenuSubsystem::TickMenuAudio(float RealDt)
 
 FString UA9MenuSubsystem::GetQualityLabel() const
 {
-	static const TCHAR* Names[4] = { TEXT("Low"), TEXT("Medium"), TEXT("High"), TEXT("Cinematic") };
+	static const TCHAR* Names[4] = { TEXT("Low"), TEXT("Medium"), TEXT("High"), TEXT("Ultra") };
 	for (int32 V : Detail) { if (V >= 0) { return FString(Names[FMath::Clamp(QualityStep, 0, 3)]) + TEXT(" (custom)"); } }
 	return Names[FMath::Clamp(QualityStep, 0, 3)];
 }

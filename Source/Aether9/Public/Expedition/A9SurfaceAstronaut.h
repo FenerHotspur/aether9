@@ -48,6 +48,8 @@ public:
 	/** Dışarıdan hava (doktorun yedek şişesi). %80 üstünde vermez. true = verildi. */
 	bool GiveAir(float Amount) { if (!bActive || bDriving || Oxygen > 0.8f) { return false; } Oxygen = FMath::Min(1.f, Oxygen + Amount); if (Oxygen > 0.4f) { bWarned = bWarnedLow = false; } return true; }
 	float LookYawDeg() const { return Yaw; }
+	/** Test: bakışı çevirir. */
+	void FaceYaw(float InYaw) { Yaw = InYaw; Pitch = -10.f; }
 
 private:
 	enum class EGoal : uint8 { Sample, TakePackage, PlaceStation, PlaceSeismo, PlaceFlag, Inspect, Return };

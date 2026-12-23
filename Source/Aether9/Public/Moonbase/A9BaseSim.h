@@ -4,6 +4,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Industry/A9IndustryRecord.h"
 #include "Operations/A9OpsRecord.h"
 #include "A9BaseSim.generated.h"
 
@@ -139,6 +140,8 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() float LoungeYaw = 0.f;
 	/** Görev merkezi: planlar, defter, oda aşaması. */
 	UPROPERTY() FA9OpsRecord Ops;
+	/** Sanayi: jeoloji taraması, örnekler, laboratuvar. */
+	UPROPERTY() FA9IndustryRecord Industry;
 	/** Motorlar için sıvı oksijen, kg (Ares Gate). */
 	UPROPERTY() float LoxKg = 0.f;
 	UPROPERTY() bool bDrop = false;          // oyuncunun seçtiği kargo iniş yeri

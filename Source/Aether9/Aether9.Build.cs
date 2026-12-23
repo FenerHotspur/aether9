@@ -4,7 +4,7 @@
 // Derleme hızı (Ryzen 5 2500U, 4 çekirdek / 8 iş parçacığı, 16 GB):
 //   - Paylaşımlı PCH: motorun hazır önderlenmiş başlıkları kullanılır; modül kendi PCH'sini
 //     derlemez (kendi PCH'miz her başlık değişiminde ~50 dosyanın tamamını yeniden derletirdi).
-//   - Unity build açık: ~50 .cpp birkaç büyük birimde derlenir; tam derleme belirgin kısalır.
+//   - Unity build kapalı (23.12.2026): adsız alanlardaki eş adlar (Root, Ease, Red) birleşik derlemede çakışıyor;
 //   - IWYU: her dosya yalnızca gerekeni içerir; artımlı derlemede daha az dosya etkilenir.
 // Makine genelindeki ayarlar (aynı anda kaç derleme işi, adaptif unity) BuildConfiguration.xml
 // dosyasındadır; PART6_KURULUM.md bölüm 8.7'ye bak.
@@ -20,7 +20,7 @@ public class Aether9 : ModuleRules
 
 		// Tam derlemede en hızlısı. Bir "başlık eksik" hatasını ayıklarken geçici olarak
 		// false yap: unity build eksik #include'ları gizleyebilir.
-		bUseUnity = true;
+		bUseUnity = false;   // dosyalar arası ad çakışması: her .cpp kendi başına derlenir (artımlı derleme yine hızlı)
 
 		PublicDependencyModuleNames.AddRange(new string[]
 		{

@@ -17,6 +17,8 @@
 #include "Expedition/A9SurfaceAstronaut.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "Industry/A9GeoField.h"
+#include "Industry/A9Geology.h"
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
 #include "Living/A9LivingMoon.h"
@@ -62,6 +64,7 @@ namespace
 			else if (S && A == TEXT("bak") && S->GetLounge() && Args.Num() > 2) { S->GetLounge()->Look(FCString::Atof(*Args[1]), FCString::Atof(*Args[2])); }
 			else if (S && A == TEXT("seyirkamera") && S->GetLounge()) { S->GetLounge()->OutsideView(); }
 			else if (S && A == TEXT("ops") && S->GetOps() && A9Save::IsTest()) { TArray<FString> Rest = Args; Rest.RemoveAt(0); UE_LOG(LogA9BaseSite, Display, TEXT("[A9] OPS %s"), *S->GetOps()->Debug(Rest)); }
+			else if (S && A == TEXT("jeoloji") && A9Save::IsTest()) { TArray<FString> Rest = Args; Rest.RemoveAt(0); S->GeoTest(Rest); }
 			else if (S && A == TEXT("kamera")) { S->DebugCamera(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : -1); }
 			UE_LOG(LogA9BaseSite, Display, TEXT("[A9] US: %.0f sa, evre %d, %d/10 çalışıyor, bütçe %.0f, güç %.0f/%.0f kW, akü %.0f kWh, O2 %.0f, su %.0f, besin %.0f, parça %.0f, regolit %.0f t, kargo %s"),
 				B.Hours, A9Base::Phase(B), A9Base::RunningCount(B), B.Budget, A9Base::PowerMade(B), A9Base::PowerUsed(B), B.BatteryKwh, B.Oxygen, B.Water, B.Food, B.Parts, B.FeedT, A9Base::CargoText(B.Flight.State));
@@ -802,6 +805,8 @@ FString AA9BaseSite::Prompt(const FVector& P) const
 	const FA9BaseRecord& B = Rec();
 	if (Lounge && PlanFor < 0) { if (const FString T = Lounge->Prompt(P); !T.IsEmpty()) { return T; } }
 	if (Ops && PlanFor < 0) { if (const FString T = Ops->Prompt(P); !T.IsEmpty()) { return T; } }
+	if (Geo && PlanFor < 0) { if (const FString T = Geo->Prompt(P); !T.IsEmpty()) { return T; } }
+	if (PlanFor < 0 && AtLab(P)) { return FString::Printf(TEXT("E: Hand over the cores   %d"), A9Geo::Carried(B)); }
 	if (PlanFor == A9Base::N) { return PlanWhy.IsEmpty() ? FString(TEXT("SAFE TO LAND   E: Set the cargo landing place")) : FString::Printf(TEXT("NOT SAFE   %s"), *PlanWhy); }
 	if (PlanFor >= 0) { return PlanWhy.IsEmpty() ? FString::Printf(TEXT("E: Mark out %s here"), A9Base::Buildings()[PlanFor].Code) : PlanWhy; }
 	for (const FA9Crate& C : B.Crates)
@@ -840,6 +845,15 @@ bool AA9BaseSite::Use(const FVector& P)
 	FA9BaseRecord& B = Rec();
 	if (Lounge && PlanFor < 0 && Lounge->Use(P)) { return true; }
 	if (Ops && PlanFor < 0 && Ops->Use(P)) { return true; }
+	if (Geo && PlanFor < 0 && Geo->Use(P)) { Sound(TEXT("SW_EX_Bip"), 0.35f); return true; }
+	if (PlanFor < 0 && AtLab(P))
+	{
+		const int32 Cores = A9Geo::HandOver(B);
+		Sound(TEXT("SW_EX_Ornek"), 0.6f);
+		Tell(FString::Printf(TEXT("%d cores in the laboratory. Choose a test at the base board, page Geology"), Cores), 8.f);
+		Save(true);
+		return true;
+	}
 	if (PlanFor >= 0)
 	{
 		if (!PlanWhy.IsEmpty()) { Tell(PlanWhy, 3.f); return true; }
@@ -935,6 +949,7 @@ FString AA9BaseSite::GoalText(FVector& Where, bool& bHere) const
 	Where = Centre;
 	if (PlanFor >= 0) { if (bHint) { Where = HintAt + FRotator(0, HintYaw, 0).Vector() * (PlanRadius(PlanFor) + 350.0); return TEXT("Suggested place. You may choose another"); } bHere = true; return TEXT("Find a flat place"); }
 	const FVector P = Who.IsValid() ? Who->GetActorLocation() : Centre;
+	if (FString GeoText; Geo && Geo->Goal(GeoText, Where)) { return GeoText; }
 	double Best = 1.0e12;
 	for (const FA9Crate& C : B.Crates) { if (C.State == static_cast<uint8>(EA9CrateState::Delivered) || C.State == static_cast<uint8>(EA9CrateState::OnGround)) { const double D = FVector::Dist2D(P, C.At); if (D < Best) { Best = D; Where = C.At; } } }
 	if (Best < 1.0e11) { return A9Base::NextStep(B); }
@@ -945,6 +960,7 @@ FString AA9BaseSite::GoalText(FVector& Where, bool& bHere) const
 		if (X.Fault || Is(X, EA9BuildState::Connected) || (Is(X, EA9BuildState::Shell) && A9Base::CanUnpack(B, i).IsEmpty())) { Where = Place(i).TransformPosition(Service(i)); return A9Base::NextStep(B); }
 		if (Is(X, EA9BuildState::Fitted) && bPower) { Where = bReel ? Place(i).TransformPosition(Service(i)) : Place(static_cast<int32>(EA9Building::Power)).TransformPosition(Service(static_cast<int32>(EA9Building::Power))); return bReel ? FString::Printf(TEXT("Connect the cable at %s"), A9Base::Buildings()[i].Code) : FString(TEXT("Take a cable reel at POWER-03")); }
 	}
+	if (A9Geo::Carried(B) > 0 && A9Base::Running(B, EA9Building::Science)) { const int32 Lab = static_cast<int32>(EA9Building::Science); Where = Place(Lab).TransformPosition(Service(Lab)); return TEXT("Take the cores to SCI-02"); }
 	bHere = true;
 	return A9Base::NextStep(B) + TEXT("      B: Base board");
 }
@@ -981,6 +997,31 @@ void AA9BaseSite::ShowView(bool bOn, const FVector& E, const FVector& At, float 
 	if (PC->GetViewTarget() != Eye.Get()) { ViewBefore = PC->GetViewTarget(); PC->SetViewTargetWithBlend(Eye, 0.f); if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); } }
 }
 
+bool AA9BaseSite::AtLab(const FVector& P) const
+{
+	const int32 Lab = static_cast<int32>(EA9Building::Science);
+	return A9Geo::Carried(Rec()) > 0 && A9Base::Running(Rec(), EA9Building::Science) && !Rec().Buildings[Lab].Fault && FVector::Dist2D(Local(Lab, P), Service(Lab)) < 230.0;
+}
+
+void AA9BaseSite::GeoTest(const TArray<FString>& Args)
+{
+	FA9BaseRecord& B = Rec();
+	const FString A = Args.Num() ? Args[0] : TEXT("durum");
+	const int32 n = Args.Num() > 1 ? FCString::Atoi(*Args[1]) - 1 : -1;
+	if (A == TEXT("tara")) { A9Geo::StartSurvey(B); TArray<FString> E; A9Geo::Tick(B, A9Geo::SurveyHours, true, E); }
+	else if (A == TEXT("hedef")) { B.Industry.Track = n; }
+	else if (Who.IsValid() && (A == TEXT("git") || A == TEXT("lab")))
+	{
+		FVector At = Centre, Look = Centre, N;
+		if (A == TEXT("lab")) { const int32 Lab = static_cast<int32>(EA9Building::Science); At = Place(Lab).TransformPosition(Service(Lab)); Look = B.Buildings[Lab].At; }
+		else if (B.Industry.Sites.IsValidIndex(n)) { Look = B.Industry.Sites[n].At; At = Look + (Lander - Look).GetSafeNormal2D() * 330.0; }
+		Ground(At, At, N);
+		Who->TeleportTo(At + FVector(0, 0, 110), (Look - At).GetSafeNormal2D().Rotation(), false, true);
+		Who->FaceYaw((Look - At).Rotation().Yaw);
+	}
+	UE_LOG(LogA9BaseSite, Display, TEXT("[A9] JEOLOJI %s"), Geo ? *Geo->Debug() : TEXT("saha yok"));
+}
+
 void AA9BaseSite::DebugCamera(int32 I)
 {
 	ViewHold = I == -1 ? 0.f : 7.f;
@@ -1012,6 +1053,8 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	if (A9Horizon::Authorize(A9LunarMemory::Get())) { Tell(TEXT("OPERATION DARK HORIZON   AUTHORIZED"), 14.f); Sound(TEXT("SW_EX_Bip"), 0.7f); Save(true); UE_LOG(LogTemp, Display, TEXT("[A9] Dark Horizon yetkisi verildi")); }
 	if (B.bLoungeHere && !Lounge) { Lounge = GetWorld()->SpawnActor<AA9Lounge>(); if (Lounge) { Lounge->Begin(this); } }
 	if (!Ops && Clock > 0.5f) { Ops = GetWorld()->SpawnActor<AA9OpsRoom>(); if (Ops) { Ops->Begin(this); } }
+	if (!Geo && Clock > 0.7f) { Geo = GetWorld()->SpawnActor<AA9GeoField>(); if (Geo) { Geo->Begin(this); } }
+	if (Geo) { if (const FString T = Geo->Work(Dt, Who->GetActorLocation()); !T.IsEmpty()) { Tell(T, 7.f); Sound(TEXT("SW_EX_Kayit"), 0.4f); Save(true); } }
 	if (Lounge) { Lounge->Work(Dt * (bResting ? RestRate : NormalRate)); }
 	for (const FString& E : Events)
 	{
