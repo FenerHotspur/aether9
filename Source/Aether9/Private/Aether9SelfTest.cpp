@@ -4,6 +4,7 @@
 // Sonuç: Saved/A9_OzTest.txt (satır başına GECTI / KALDI). Bu bir YAZILIM testidir; gerçek kumanda testi değildir.
 
 #include "CoreMinimal.h"
+#include "Operations/A9Calendar.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Operations/A9Operations.h"
 #include "Horizon/A9FarSide.h"
@@ -371,6 +372,26 @@ namespace
 			X.Check(TEXT("salter ve tuslar konum degistirip geri doner"), All > 0 && Ok == All, FString::Printf(TEXT("%d / %d %s"), Ok, All, *Bad));
 			X.Check(TEXT("INSTRUMENT BACKLIGHT kadrani kurulu"), [W]() { for (TActorIterator<ABaseCockpitSwitch> It(W); It; ++It) { if (It->GetSwitchId() == FName(TEXT("InstrumentBacklight")) && !It->IsHidden()) { return true; } } return false; }(), TEXT("Panel 5"));
 			X.Check(TEXT("kolay mod varsayilan acik"), Aether9CVars::IsEasyMode(), TEXT("a9.Kolay"));
+			{
+				// Uzay saati: NASA Mars24 örneği, Ay günü, ışık süresi, uzun süre kayma.
+				const double D0 = A9Orbit::DaysFromDate(2000, 1, 6);
+				const A9Time::FMars M0 = A9Time::Mars(D0, 0.0, 0.0);
+				X.Check(TEXT("saat: Mars24 ornegi (Ls, Mars saati)"), FMath::IsNearlyEqual(M0.Ls, 277.18758, 3.0e-4) && FMath::IsNearlyEqual(M0.Mtc, 23.99425, 3.0e-5) && FMath::IsNearlyEqual(M0.True, 23.6484, 3.0e-5), FString::Printf(TEXT("Ls %.5f saat %.5f"), M0.Ls, M0.Mtc));
+				const double S0 = A9Orbit::DaysFromDate(2029, 3, 1), Up = A9Time::NextMoonSun(S0, A9Calendar::BaseLon, A9Calendar::BaseLat, true), Dn = A9Time::NextMoonSun(Up, A9Calendar::BaseLon, A9Calendar::BaseLat, false), Up2 = A9Time::NextMoonSun(Up + 1.0, A9Calendar::BaseLon, A9Calendar::BaseLat, true);
+				X.Check(TEXT("saat: Ay gunu 29,3-29,8 gun, gunduz yarisi"), Up2 - Up > 29.2 && Up2 - Up < 29.9 && Dn - Up > 14.4 && Dn - Up < 15.1, FString::Printf(TEXT("%.2f gun, gunduz %.2f"), Up2 - Up, Dn - Up));
+				const A9Time::FLink L = A9Time::EarthMars(A9Orbit::DaysFromDate(2021, 10, 8));
+				X.Check(TEXT("saat: 2021 kavusumunda Mars baglantisi kesik, 21,9 dakika"), L.bBlocked && FMath::IsNearlyEqual(L.OneWay / 60.0, 21.86, 0.1), FString::Printf(TEXT("%.1f dk %.2f derece"), L.OneWay / 60.0, L.SunAngle));
+				FA9BaseRecord Long;
+				Long.Hours = 70000.0;   // sekiz yıl sonra bile kare kare adım kaybolmaz
+				for (int32 i = 0; i < 36000; ++i) { Long.Hours += 1.0 / 3600.0; }
+				X.Check(TEXT("saat: 8 yil sonra saniyelik adimlar kaybolmaz"), FMath::IsNearlyEqual(Long.Hours, 70010.0, 1.0e-3), FString::Printf(TEXT("%.5f"), Long.Hours));
+				FA9BaseRecord Cal;
+				A9Base::Init(Cal);
+				const TArray<A9Calendar::FEvent> Ev = A9Calendar::Collect(Cal, true);
+				bool bSorted = Ev.Num() >= 6;
+				for (int32 i = 1; i < Ev.Num(); ++i) { bSorted = bSorted && Ev[i].Day >= Ev[i - 1].Day; }
+				X.Check(TEXT("takvim: olaylar hesaplanir ve siralidir"), bSorted, FString::Printf(TEXT("%d olay"), Ev.Num()));
+			}
 			{
 				// Kumanda: ölü bölge, eğri, tetik, Sony raporu, düğme adları.
 				FA9StickTune T; T.Inner = 0.12f; T.Outer = 0.05f; T.Power = 1.5f;

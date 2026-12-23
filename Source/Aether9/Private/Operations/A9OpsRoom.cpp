@@ -289,6 +289,7 @@ void AA9OpsRoom::DrawScreen(float Dt)
 {
 	if (!TubeRT) { return; }
 	Term.Tick(Dt);
+	Term.TimeRefresh(A9LunarMemory::Get().Base);
 	DrawIn -= Dt;
 	if (DrawIn > 0.f) { return; }
 	DrawIn = View == EView::Screen ? 1.f / 12.f : 0.5f;
@@ -391,6 +392,7 @@ FString AA9OpsRoom::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("bak")) { Yaw = static_cast<float>(Num(1)); Pitch = static_cast<float>(Num(2)); }
 	else if (A == TEXT("yer")) { Stand = FVector2D(Num(1), Num(2)); }
 	else if (A == TEXT("yaz") && Args.Num() > 1) { for (const TCHAR C : Args[1]) { Term.Type(C); } }
+	else if (A == TEXT("zaman")) { Term.DebugTime(FMath::Clamp(static_cast<int32>(Num(1)), 0, 4)); }
 	else if (A == TEXT("plan")) { Term.DebugPlan(B, static_cast<int32>(Num(1)) - 1, Num(2), Num(3), Num(4)); }
 	else if (A == TEXT("dis")) { if (!bInside) { Enter(true); } bOutside = !bOutside; }
 	else if (A == TEXT("asama")) { B.Ops.Stage = FMath::Clamp(static_cast<int32>(Num(1)), 1, A9Ops::LastStage); Second->SetVisibility(B.Ops.Stage >= 2); Drawn = 0; }

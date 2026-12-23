@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Operations/A9Calendar.h"
 #include "Operations/A9Operations.h"
 
 class FA9VectorPen;
@@ -14,7 +15,7 @@ class FA9OpsTerminal
 {
 public:
 	static constexpr float W = 1024.f, H = 768.f;
-	enum class EPage : uint8 { Missions, Sky, Book, Calc, Brief, Plan, Ask, Result };
+	enum class EPage : uint8 { Missions, Sky, Book, Calc, Time, Brief, Plan, Ask, Result };
 
 	void Start(const FA9BaseRecord& B);
 	/** true: tuş işlendi. false + Back: oyuncu ekrandan kalkar. */
@@ -32,6 +33,10 @@ public:
 	void DebugPlan(const FA9BaseRecord& B, int32 M, double A, double C, double D);
 	FString State() const;
 	EPage GetPage() const { return Page; }
+	/** TIME sayfasının olaylarını gerektiğinde yeniler; sayfa kapalıyken hiçbir şey yapmaz. */
+	void TimeRefresh(const FA9BaseRecord& B);
+	/** Test: TIME sayfasını bu görünümde açar. */
+	void DebugTime(int32 View) { Open(EPage::Time); TimeView = View; }
 	/** Yazıcıdan çıkan son şerit. */
 	const TArray<FString>& Tape() const { return Paper; }
 
@@ -48,6 +53,8 @@ private:
 	void DrawPlanMap(FA9VectorPen& P) const;
 	void DrawSky(FA9VectorPen& P, const FVector2D& O, float Px, double Day, bool bTrip) const;
 	void DrawSkyPage(FA9VectorPen& P, const FA9BaseRecord& B) const;
+	bool TimeKey(EA9OpsKey K, const FA9BaseRecord& B);
+	void DrawTimePage(FA9VectorPen& P, const FA9BaseRecord& B) const;
 
 	EPage Page = EPage::Missions;
 	int32 Row = 0, Mission = 0, Mode = 0, Noise = 0;
@@ -66,4 +73,8 @@ private:
 	int32 SkyPick = 3;
 	bool bSkyRun = false;
 	float Paid = 0.f;
+	int32 TimeView = 0;
+	double TimeShift = 0.0, EventsAt = -1.0, SkyAt = -1.0;
+	TArray<A9Calendar::FEvent> Events, SkyEvents;
+	TArray<A9Orbit::FMarsTrip> Trips;
 };
