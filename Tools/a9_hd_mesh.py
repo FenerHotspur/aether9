@@ -101,7 +101,7 @@ def renk(V, K, tur, kalin):
 def yap(tur, sol):
     V, F, K, kalin = uret(tur); ay = -1. if not sol else 1.      # Blender y = -UE y; sol el aynadır
     bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.unit_settings.scale_length = .01
-    me = bpy.data.meshes.new('El'); VB = V*A([1, ay, 1]); FF = F if ay > 0 else F[:, ::-1]
+    me = bpy.data.meshes.new('El'); VB = V*A([1, ay, 1]); FF = F[:, ::-1] if ay > 0 else F      # yüzler dışa bakar (hacim işareti sınandı)
     me.from_pydata(VB.tolist(), [], FF.tolist()); o = bpy.data.objects.new('El', me); bpy.context.collection.objects.link(o); bpy.context.view_layer.objects.active = o; o.select_set(True)
     m = o.modifiers.new('y', 'SMOOTH'); m.factor = .5; m.iterations = 2
     m = o.modifiers.new('d', 'DECIMATE'); m.ratio = min(1., 9000/len(F))

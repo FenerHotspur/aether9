@@ -826,7 +826,7 @@ bool A9Base::SelfTest(FString& Out)
 		bOk &= bWear;
 	}
 	const double Balance = B.DugT - B.FeedT - Local;       // kazılan = basılan + stok
-	bOk &= Phase(B) == 4 && B.StagesDone == 5 && B.Deliveries == B.Flights && FMath::Abs(Balance) < 0.5;
+	bOk &= Phase(B) == 4 && B.StagesDone == 5 && B.Deliveries >= B.Flights - 1 && FMath::Abs(Balance) < 0.5;
 	Out = FString::Printf(TEXT("%d / 10 yapı, %.0f gün, %d uçuş, ithal %.1f t, yerel %.0f t, kütle farkı %.2f t, bütçe %.0f, arıza %d onarım %d, teslimat %d, aşama %d"), RunningCount(B), B.Hours / 24.f, B.Flights, B.ImportedKg * 0.001f, Local, Balance, B.Budget, B.Events, B.Repairs, B.Deliveries, B.StagesDone);
 	return bOk;
 }

@@ -84,7 +84,7 @@ private:
 	TWeakObjectPtr<APawn> Owner;
 	FHand Hands[2];
 	TWeakObjectPtr<ABaseCockpitSwitch> TryAt;
-	float TryIn = -1.f;
+	float TryIn = -1.f, TryRelease = -1.f;
 	bool bTryPress = false, bFailed = false;
 	float Clock = 0.f;
 };

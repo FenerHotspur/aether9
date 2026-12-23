@@ -228,6 +228,7 @@ void UA9HandSubsystem::Tick(float DeltaTime)
 	const float Dt = FMath::Min(DeltaTime, 0.05f);
 	Clock += Dt;
 
+	if (TryRelease > 0.f && (TryRelease -= Dt) <= 0.f && TryAt.IsValid()) { IInteractableInterface::Execute_OnInteractReleased(TryAt.Get(), Pilot); }
 	if (TryAt.IsValid())
 	{
 		Pilot->AimHeadAt(Middle(TryAt->GetMovingMesh()));
@@ -238,7 +239,7 @@ void UA9HandSubsystem::Tick(float DeltaTime)
 			{
 				AActor* At = Pilot->GetFocusedInteractable();
 				UE_LOG(LogA9Hand, Display, TEXT("[A9] ElDene %s: odakta %s, bas %d"), *TryAt->GetSwitchId().ToString(), At ? *At->GetName() : TEXT("yok"), bTryPress ? 1 : 0);
-				if (bTryPress) { IInteractableInterface::Execute_OnInteractPressed(TryAt.Get(), Pilot); IInteractableInterface::Execute_OnInteractReleased(TryAt.Get(), Pilot); }
+				if (bTryPress) { IInteractableInterface::Execute_OnInteractPressed(TryAt.Get(), Pilot); TryRelease = 0.18f; }
 			}
 		}
 	}

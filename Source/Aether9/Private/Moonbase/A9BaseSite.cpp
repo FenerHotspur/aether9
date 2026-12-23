@@ -49,7 +49,7 @@ namespace
 	constexpr float TestSeconds = 9.f, LockSeconds = 4.f;
 
 	TAutoConsoleVariable<int32> CVarBasePilot(TEXT("a9.UsPilot"), 0, TEXT("Test: üssü baştan sona kuran pilot."));
-	TAutoConsoleVariable<float> CVarEarthshine(TEXT("a9.DunyaIsigi"), 0.022f, TEXT("Ay gecesinde Dünya ışığı, güneşe oran. Gerçek oran yaklaşık on binde birdir; burada göz alışması yerine geçer."));
+	TAutoConsoleVariable<float> CVarEarthshine(TEXT("a9.DunyaIsigi"), 0.15f, TEXT("Ay gecesinde Dünya ışığı, güneşe oran. Gerçek oran yaklaşık on binde birdir; burada göz alışması yerine geçer."));
 	TAutoConsoleVariable<float> CVarBaseLight(TEXT("a9.UsIsik"), 16000.f, TEXT("Üs iç ışıkları (lüks)."));
 
 	bool Is(const FA9BaseBuilding& B, EA9BuildState S) { return B.State == static_cast<uint8>(S); }
