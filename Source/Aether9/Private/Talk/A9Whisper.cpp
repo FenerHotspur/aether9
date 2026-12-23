@@ -83,7 +83,7 @@ namespace
 			P.n_threads = GThreads > 0 ? GThreads : FMath::Clamp(FPlatformMisc::NumberOfCores(), 2, 6);
 			P.language = Codes[L];
 			P.initial_prompt = Hints[L];
-			P.translate = false; P.no_context = true; P.no_timestamps = true; P.single_segment = true; P.suppress_nst = true;
+			P.carry_initial_prompt = true; P.translate = false; P.no_context = true; P.no_timestamps = true; P.single_segment = true; P.suppress_nst = true;
 			P.print_progress = false; P.print_realtime = false; P.print_timestamps = false; P.print_special = false;
 			P.max_tokens = 64;
 			P.temperature_inc = 0.f; P.greedy.best_of = 1;      // yeniden deneme yok: süre kestirilebilir kalır
