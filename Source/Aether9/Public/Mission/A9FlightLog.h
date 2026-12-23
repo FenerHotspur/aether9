@@ -5,6 +5,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Career/A9CareerFile.h"
 #include "GameFramework/SaveGame.h"
 #include "A9FlightLog.generated.h"
 
@@ -40,6 +41,8 @@ public:
 	UPROPERTY() TArray<FString> Qualifications;
 	/** Kalıcı istatistikler: sayaçlar ve rekorlar. Eski kayıtlarda boştur. */
 	UPROPERTY() TMap<FString, float> Stats;
+	/** Personel dosyası: ad, belgeler, tulum (A9Career). */
+	UPROPERTY() FA9CareerFile File;
 };
 
 namespace A9FlightLog

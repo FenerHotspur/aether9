@@ -27,6 +27,7 @@ class UVerticalBox;
 class UA9MenuSubsystem;
 class UA9ArchiveWidget;
 class UA9LetterWidget;
+class UA9CareerWidget;
 struct FStandaloneCompositeFont;
 
 UENUM(BlueprintType)
@@ -40,6 +41,7 @@ enum class EA9MenuPanel : uint8
 	Missions,
 	Records,
 	Letters,
+	Personnel,
 	Video,
 	Audio,
 	Flight,
@@ -66,7 +68,7 @@ enum class EA9MenuItem : uint8
 {
 	Info,
 	// Ana
-	Play, Options, Missions, Records, WatchIntro, Films, Film, Archive, Photo, Exit, Letters, Letter,
+	Play, Options, Missions, Records, WatchIntro, Films, Film, Archive, Photo, Exit, Letters, Letter, Personnel,
 	// Play Game
 	Continue, NewMission, Expedition, ContinueExpedition,
 	// Mission Select
@@ -208,6 +210,7 @@ private:
 	/** Tarih arşivi terminali: Archive panelinde menünün üstünü kaplar. */
 	UPROPERTY(Transient) TObjectPtr<UA9ArchiveWidget> Archive;
 	UPROPERTY(Transient) TObjectPtr<UA9LetterWidget> Letter;
+	UPROPERTY(Transient) TObjectPtr<UA9CareerWidget> Personnel;
 	/** Brifing ve arşivde sessiz klip kutusu. */
 	UPROPERTY(Transient) TObjectPtr<UBorder> InsetFrame;
 	UPROPERTY(Transient) TObjectPtr<UImage> InsetImage;

@@ -2,6 +2,7 @@
 
 #include "Mission/A9MissionProgram.h"
 
+#include "Career/A9Career.h"
 #include "Cockpit/BaseCockpitSwitch.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/Aether9CVars.h"
@@ -13,6 +14,8 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Expedition/A9ExpeditionController.h"
+#include "Expedition/A9SurfaceAstronaut.h"
+#include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Horizon/A9FarTerrain.h"
 #include "Materials/MaterialInterface.h"
@@ -424,6 +427,7 @@ void UA9MissionProgram::CommitLunar()
 	if (S->bFree) { Debrief.Reset(); return; }
 	if (Story->GetVerdict() == EA9LandingVerdict::Failed) { Lunar.bPassed = false; Lunar.Points = 0; }
 	A9FlightLog::AddStat(TEXT("LandingTries"));
+	A9Career::CountResult(Lunar.bPassed);
 	const TArray<float> R = Story->GetTouchdownReport();
 	if (Lunar.bPassed)
 	{
@@ -441,6 +445,7 @@ void UA9MissionProgram::CommitLunar()
 	}
 	if (!S->bReturnHome && !S->bHorizon) { A9FlightLog::SetBest(S->Id, GradeOf(Lunar)); }
 	if (S->bCareer) { CheckCareer(); }
+	const TArray<FString> Earned = A9Career::Refresh();
 
 	Debrief.Reset();
 	Debrief.Emplace(TEXT("Mission"), S->Title);
@@ -453,12 +458,20 @@ void UA9MissionProgram::CommitLunar()
 		Debrief.Emplace(TEXT("Optional goals"), FString::Printf(TEXT("1 m/s or less: %s      Drift below 0.3 m/s: %s      25%% fuel left: %s"), Mark(FMath::Abs(R[0]) <= 1.f), Mark(R[1] <= 0.3f), Mark(LastFuel >= 0.25f)));
 	}
 	if (PadDistance >= 0.f) { Debrief.Emplace(TEXT("Distance to beacons"), FString::Printf(TEXT("%.0f m"), PadDistance)); }
+	for (const FString& E : Earned) { Debrief.Emplace(TEXT("Personnel file"), E); }
 	for (const FString& A : NewAwards) { Debrief.Emplace(TEXT("New qualification"), A); }
 }
 
 void UA9MissionProgram::Tick(float DeltaTime)
 {
 	TickPowerUp(DeltaTime);
+	// Uçuş ve yüzey saatleri: menü kapalıyken geçen gerçek oyun süresi.
+	if (const APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && GetActive())
+	{
+		const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
+		const bool bSurface = Cast<AA9SurfaceAstronaut>(PC->GetPawn()) != nullptr;
+		if ((!Menu || !Menu->IsMenuOpen()) && (bSurface || (Menu && Menu->IsSessionActive()))) { A9Career::AddTime(bSurface, FMath::Min(DeltaTime, 0.25f)); }
+	}
 	if (bLunarPending)
 	{
 		PendingTime += DeltaTime;
@@ -562,7 +575,7 @@ void UA9MissionProgram::OnReturnResult(const FA9FlightLogEntry& Entry, bool bRec
 	{
 		A9FlightLog::AddStat(TEXT("Splashdowns"));
 		A9FlightLog::SetRecord(TEXT("LowestPeakG"), Entry.HorizontalSpeed, true);
-		if (IsExpedition()) { A9FlightLog::AddStat(TEXT("Samples"), ExpeditionRecord.SampleCount()); A9FlightLog::AddStat(TEXT("Walked"), ExpeditionRecord.EvaDistance); }
+		if (IsExpedition()) { A9FlightLog::AddStat(TEXT("Launches")); A9FlightLog::AddStat(TEXT("Dockings")); A9FlightLog::AddStat(TEXT("Samples"), ExpeditionRecord.SampleCount()); A9FlightLog::AddStat(TEXT("Walked"), ExpeditionRecord.EvaDistance); }
 		Award(TEXT("Splashdown"));
 		if (!Home.bAssisted) { Award(TEXT("ManualEntry")); }
 		if (bChain && !IsExpedition()) { Award(TEXT("MoonHome")); }
@@ -577,6 +590,8 @@ void UA9MissionProgram::OnReturnResult(const FA9FlightLogEntry& Entry, bool bRec
 	if (S->Start == EA9MissionStart::EarthReturn || bChain) { A9FlightLog::SetBest(S->Id, GradeOf(Total)); CheckCareer(); }
 	if (A9FlightLog::GetBest(TEXT("Steep")) > 0 && A9FlightLog::GetBest(TEXT("Shallow")) > 0) { Award(TEXT("EdgeOfAir")); }
 
+	A9Career::CountResult(Home.bPassed);
+	const TArray<FString> Earned = A9Career::Refresh();
 	const TArray<TPair<FString, FString>> LunarRows = Debrief;
 	Debrief.Reset();
 	Debrief.Emplace(TEXT("Mission"), S->Title);
@@ -600,6 +615,7 @@ void UA9MissionProgram::OnReturnResult(const FA9FlightLogEntry& Entry, bool bRec
 	Debrief.Emplace(TEXT("Re-entry"), FString::Printf(TEXT("Peak %.1f g      Splashdown %.1f m/s"), Entry.HorizontalSpeed, FMath::Abs(Entry.VerticalSpeed)));
 	Debrief.Emplace(TEXT("Flight model"), Entry.bAssisted ? TEXT("Guided") : (Aether9CVars::GetRealism() < 2 ? TEXT("Standard") : TEXT("Advanced")));
 	for (const FString& A : NewAwards) { Debrief.Emplace(TEXT("New qualification"), A); }
+	for (const FString& E : Earned) { Debrief.Emplace(TEXT("Personnel file"), E); }
 	Debrief.Emplace(TEXT("Rank"), RankName(A9FlightLog::GetQualifications().Num()));
 	UE_LOG(LogA9Mission, Display, TEXT("[A9] Görev puanı (dönüş): %d, toplam %d, %s"), Home.Points, Total.Points, GradeName(GradeOf(Total)));
 }
@@ -626,12 +642,14 @@ void UA9MissionProgram::OnSegmentResult(int32 Points, const TArray<TPair<FString
 	if (X.FaultsHandled > 0) { A9FlightLog::AddStat(TEXT("Faults"), X.FaultsHandled); }
 	A9FlightLog::SetBest(S->Id, GradeOf(Score));
 	CheckCareer();
+	const TArray<FString> Earned = A9Career::Refresh();
 	Debrief.Reset();
 	Debrief.Emplace(TEXT("Mission"), S->Title);
 	Debrief.Emplace(TEXT("Evaluation"), FString::Printf(TEXT("%s, %d points"), GradeName(GradeOf(Score)), Score.Points));
 	Debrief.Append(Rows);
 	if (X.Retries > 0) { Debrief.Emplace(TEXT("Retries"), FString::Printf(TEXT("%d, 5 points each"), X.Retries)); }
 	for (const FString& A : NewAwards) { Debrief.Emplace(TEXT("New qualification"), A); }
+	for (const FString& E : Earned) { Debrief.Emplace(TEXT("Personnel file"), E); }
 	const int32 Done = CareerProgress();
 	Debrief.Emplace(TEXT("Career"), FString::Printf(TEXT("%d of %d"), Done, Career().Num()));
 	UE_LOG(LogA9Mission, Display, TEXT("[A9] Bölüm puanı: %s %d, %s, kariyer %d/%d"), S->Id, Score.Points, GradeName(GradeOf(Score)), Done, Career().Num());
