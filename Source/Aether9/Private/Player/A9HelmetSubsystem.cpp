@@ -18,6 +18,7 @@
 #include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
+#include "Living/A9LivingMoon.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/App.h"
 #include "Player/AstronautPawn.h"
@@ -251,7 +252,7 @@ void UA9HelmetSubsystem::Tick(float DeltaTime)
 		GlassMID->SetScalarParameterValue(TEXT("YansimaNetlik"), Refl == 2 ? 1.f : 0.f);
 		GlassMID->SetScalarParameterValue(TEXT("Etki"), Effects);
 		GlassMID->SetScalarParameterValue(TEXT("Bugu"), Fog * Effects);
-		GlassMID->SetScalarParameterValue(TEXT("Gunes"), bNew ? Sun * SunOnVisor : Sun);
+		GlassMID->SetScalarParameterValue(TEXT("Gunes"), (bNew ? Sun * SunOnVisor : Sun) * GA9SunNow);
 		GlassMID->SetVectorParameterValue(TEXT("Parilti"), OutsideGlow);
 		GlassMID->SetVectorParameterValue(TEXT("Bas"), FLinearColor(static_cast<float>(Head.X) / 90.f, static_cast<float>(Head.Y) / 90.f, 0.f, 0.f));
 	}

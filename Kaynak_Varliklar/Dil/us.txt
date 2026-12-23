@@ -305,7 +305,7 @@ Heavy lander. Needs LANDING-10|Tungt fartøj. Kræver LANDING-10|Ağır araç. L
 Receive the first cargo lander|Modtag det første fragtfartøj|İlk kargo aracını karşıla
 Check in the construction robots|Registrer byggerobotterne|İnşaat robotlarını kaydet
 Oxygen in store: # of 250 kg|Ilt på lager: # af 250 kg|Depoda oksijen: # / 250 kg
-Food in store: # of 60 days|Mad på lager: # af 60 dage|Depoda yiyecek: # / 60 gün
+Food in store: # of 15 days|Mad på lager: # af 15 dage|Depoda yiyecek: # / 15 gün
 Science: # of 300|Videnskab: # af 300|Bilim: # / 300
 No open faults|Ingen åbne fejl|Açık arıza yok
 Construction robots must land first|Byggerobotterne skal lande først|Önce inşaat robotları inmeli

@@ -158,6 +158,15 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UObject>> Keep;
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Board;
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
+	/** Sahnenin güneşi ve gök ışığı üssün saatini izler; kapanışta eski hâline döner. */
+	void TickSun(float Dt);
+	void RestoreSun();
+	UPROPERTY(Transient) TObjectPtr<class UDirectionalLightComponent> SunLight;
+	UPROPERTY(Transient) TObjectPtr<class USkyLightComponent> SkyFill;
+	FRotator SunRot0 = FRotator::ZeroRotator;
+	float SunPower0 = 0.f, SkyPower0 = 0.f;
+	FLinearColor SunColor0 = FLinearColor::White;
+	bool bSunFound = false;
 	UPROPERTY(Transient) TObjectPtr<class AA9Lounge> Lounge;
 	UPROPERTY(Transient) TObjectPtr<class AA9OpsRoom> Ops;
 	UPROPERTY(Transient) TObjectPtr<class AA9ItvOrbit> Orbit;

@@ -68,6 +68,9 @@ private:
 	FString SlopeText(float& OutSlope) const;
 
 	UPROPERTY() TObjectPtr<UCameraComponent> Eye;
+	/** Kask lambası: yalnız Ay gecesinde yanar. */
+	UPROPERTY() TObjectPtr<class USpotLightComponent> HeadLamp;
+	float LampOn = 0.f;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Helmet;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Carried;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Rocks;

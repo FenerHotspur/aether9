@@ -8,9 +8,12 @@
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/DirectionalLightComponent.h"
 #include "Components/PointLightComponent.h"
+#include "Components/SkyLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/Aether9CVars.h"
+#include "Engine/DirectionalLight.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -29,7 +32,10 @@
 #include "Misc/Paths.h"
 #include "Sound/SoundBase.h"
 #include "Spacecraft/SpacecraftActor.h"
+#include "Operations/A9Calendar.h"
+#include "Operations/A9Operations.h"
 #include "Operations/A9OpsRoom.h"
+#include "UObject/UObjectIterator.h"
 #include "UI/A9BaseBoardWidget.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9BaseSite, Log, All);
@@ -43,6 +49,7 @@ namespace
 	constexpr float TestSeconds = 9.f, LockSeconds = 4.f;
 
 	TAutoConsoleVariable<int32> CVarBasePilot(TEXT("a9.UsPilot"), 0, TEXT("Test: üssü baştan sona kuran pilot."));
+	TAutoConsoleVariable<float> CVarEarthshine(TEXT("a9.DunyaIsigi"), 0.012f, TEXT("Ay gecesinde Dünya ışığı, güneşe oran. Gerçek oran yaklaşık on binde birdir; burada göz alışması yerine geçer."));
 	TAutoConsoleVariable<float> CVarBaseLight(TEXT("a9.UsIsik"), 16000.f, TEXT("Üs iç ışıkları (lüks)."));
 
 	bool Is(const FA9BaseBuilding& B, EA9BuildState S) { return B.State == static_cast<uint8>(S); }
@@ -244,6 +251,7 @@ void AA9BaseSite::EndPlay(const EEndPlayReason::Type Reason)
 	if (Ops) { Ops->Destroy(); Ops = nullptr; }
 	if (IsValid(Orbit)) { Orbit->Destroy(); Orbit = nullptr; }
 	EndCrew();
+	RestoreSun();
 	A9LunarMemory::Save();   // çıkışta da: son 45 saniye kaybolmasın
 	Super::EndPlay(Reason);
 }
@@ -1074,6 +1082,50 @@ void AA9BaseSite::DebugCamera(int32 I)
 
 // ---------------------------------------------------------------------------
 
+void AA9BaseSite::TickSun(float Dt)
+{
+	if (!bSunFound)
+	{
+		bSunFound = true;
+		for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It)
+		{
+			UDirectionalLightComponent* L = Cast<UDirectionalLightComponent>(It->GetLightComponent());
+			if (L && L->IsVisible() && L->Intensity > SunPower0) { SunLight = L; SunPower0 = L->Intensity; }
+		}
+		for (TObjectIterator<USkyLightComponent> It; It; ++It) { if (It->GetWorld() == GetWorld() && It->IsVisible() && It->Intensity > SkyPower0) { SkyFill = *It; SkyPower0 = It->Intensity; } }
+		if (SunLight) { SunRot0 = SunLight->GetComponentRotation(); SunColor0 = SunLight->GetLightColor(); SunLight->SetMobility(EComponentMobility::Movable); }
+		if (SkyFill) { SkyFill->SetMobility(EComponentMobility::Movable); }
+		UE_LOG(LogA9BaseSite, Display, TEXT("[A9] Üs ışığı: güneş %.0f lüks, yön %s, gök %.2f"), SunPower0, *SunRot0.ToCompactString(), SkyPower0);
+	}
+	if (!SunLight) { return; }
+	// Yükseklik gerçektir; ufuktaki yön sahnenin kurulduğu yöndür (diziler ve pişmiş gölgeler ona göre durur). Öğlen de sahnenin yüksekliğini aşmaz.
+	const double Up = A9Time::Moon(A9Ops::Today(Rec()), A9Calendar::BaseLon, A9Calendar::BaseLat).SunUp;
+	const float Day = static_cast<float>(FMath::SmoothStep(-0.27, 0.9, Up));
+	GA9SunNow = Day;
+	if (Day > 0.f)
+	{
+		SunLight->SetWorldRotation(FRotator(-FMath::Min(FMath::Max(Up, 0.12), -SunRot0.Pitch), SunRot0.Yaw, 0.0));
+		SunLight->SetIntensity(SunPower0 * Day);
+		SunLight->SetLightColor(SunColor0);
+	}
+	else
+	{
+		const UA9LivingMoonSubsystem* M = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
+		const FVector Earth = M ? M->EarthDirection() : FVector(0.6, 0.0, 0.8);
+		SunLight->SetWorldRotation((-Earth).Rotation());
+		SunLight->SetIntensity(SunPower0 * CVarEarthshine.GetValueOnGameThread() * static_cast<float>(FMath::SmoothStep(0.0, 1.5, -0.27 - Up)));
+		SunLight->SetLightColor(FLinearColor(0.66f, 0.80f, 1.f));
+	}
+	if (SkyFill) { SkyFill->SetIntensity(SkyPower0 * FMath::Lerp(0.03f, 1.f, Day)); }
+}
+
+void AA9BaseSite::RestoreSun()
+{
+	GA9SunNow = 1.f;
+	if (IsValid(SunLight)) { SunLight->SetWorldRotation(SunRot0); SunLight->SetIntensity(SunPower0); SunLight->SetLightColor(SunColor0); }
+	if (IsValid(SkyFill)) { SkyFill->SetIntensity(SkyPower0); }
+}
+
 void AA9BaseSite::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
@@ -1086,6 +1138,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	TArray<FString> Events;
 	const bool bDescending = bShip && !bShipDown;
 	if (!bDescending) { A9Base::Tick(B, Dt * (bResting ? RestRate : NormalRate), Events); }
+	TickSun(Dt);
 	if (A9Horizon::Authorize(A9LunarMemory::Get())) { Tell(TEXT("OPERATION DARK HORIZON   AUTHORIZED"), 14.f); Sound(TEXT("SW_EX_Bip"), 0.7f); Save(true); UE_LOG(LogTemp, Display, TEXT("[A9] Dark Horizon yetkisi verildi")); }
 	if (B.bLoungeHere && !Lounge) { Lounge = GetWorld()->SpawnActor<AA9Lounge>(); if (Lounge) { Lounge->Begin(this); } }
 	if (!Ops && Clock > 0.5f) { Ops = GetWorld()->SpawnActor<AA9OpsRoom>(); if (Ops) { Ops->Begin(this); } }

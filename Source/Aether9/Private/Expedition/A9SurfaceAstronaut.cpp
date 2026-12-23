@@ -6,6 +6,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/StaticMesh.h"
@@ -51,6 +52,7 @@ namespace
 		static const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.TestPilot"));
 		return V && V->GetInt() != 0;
 	}
+	TAutoConsoleVariable<float> CVarHeadLamp(TEXT("a9.KaskLambasi"), 9000.f, TEXT("Kask lambası, kandela (yalnız Ay gecesinde)."));
 	TAutoConsoleVariable<int32> CVarExplore(TEXT("a9.PilotKesif"), 0, TEXT("Test pilotu ay aracını açar, sürer ve bu kadar eski cihazı bulur (0 = kapalı)."));
 	constexpr float StationMin = 2000.f, StationMax = 6000.f;   // cm: kalkış alevinden uzak, kablo boyundan yakın
 }
@@ -75,6 +77,17 @@ AA9SurfaceAstronaut::AA9SurfaceAstronaut()
 	Eye->SetupAttachment(GetCapsuleComponent());
 	Eye->SetRelativeLocation(FVector(4, 0, 78));
 	Eye->SetFieldOfView(85.f);
+	HeadLamp = CreateDefaultSubobject<USpotLightComponent>(TEXT("KaskLambasi"));
+	HeadLamp->SetupAttachment(Eye);
+	HeadLamp->SetRelativeLocationAndRotation(FVector(6.0, 17.0, 12.0), FRotator(-9.0, -2.0, 0.0));
+	HeadLamp->SetIntensityUnits(ELightUnits::Candelas);
+	HeadLamp->SetIntensity(0.f);
+	HeadLamp->SetLightColor(FLinearColor(1.f, 0.95f, 0.86f));
+	HeadLamp->SetInnerConeAngle(12.f);
+	HeadLamp->SetOuterConeAngle(40.f);
+	HeadLamp->SetAttenuationRadius(3600.f);
+	HeadLamp->SetCastShadows(false);
+	HeadLamp->SetVisibility(false);
 	Helmet = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Kask"));
 	Helmet->SetupAttachment(Eye);
 	Helmet->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -581,6 +594,12 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 	TickSteps(Dt);
 	// Efor arttıkça oksijen hızlanır.
 	const bool bAir = (Base && Base->IsBreathable(GetActorLocation())) || (Far && FVector::Dist2D(Far->NearestAir(GetActorLocation()), GetActorLocation()) < 380.0);
+	{
+		const float Want = bAir ? 0.f : FMath::Clamp(1.f - GA9SunNow * 4.f, 0.f, 1.f);
+		LampOn = FMath::FInterpConstantTo(LampOn, Want, Dt, 1.2f);
+		HeadLamp->SetVisibility(LampOn > 0.01f);
+		HeadLamp->SetIntensity(LampOn * CVarHeadLamp.GetValueOnGameThread());
+	}
 	if (bAir) { Oxygen = FMath::Min(1.f, Oxygen + Dt * 0.06f); if (Oxygen > 0.4f) { bWarned = bWarnedLow = false; } }
 	else if (Base && FVector::Dist2D(GetActorLocation(), Ladder) < 300.0) { Oxygen = FMath::Min(1.f, Oxygen + Dt * 0.03f); if (Oxygen > 0.4f) { bWarned = bWarnedLow = false; } }   // merdivendeki hortum
 	else if (!(Base && Base->HasInput()) && !(Far && Far->HasInput())) { Oxygen = FMath::Max(0.f, Oxygen - Dt / SuitLife() * (GetVelocity().Size2D() > 230.0 ? 1.35f : 1.f)); }

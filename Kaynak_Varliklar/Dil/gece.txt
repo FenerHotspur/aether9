@@ -1,0 +1,67 @@
+; Ay gecesi ve elektrik sırası (23.12.2026)
+Night reactor, 20 kW|Natreaktor, 20 kW|Gece reaktörü, 20 kW
+Keeps more of the base awake in the lunar night. Stays in its shielded container|Holder mere af basen vågen i månenatten. Bliver i sin afskærmede container|Ay gecesinde üssün daha çoğunu açık tutar. Korumalı kabında kalır
+Food for four, 60 days|Mad til fire, 60 dage|Dört kişilik yemek, 60 gün
+Dry food for the whole crew|Tørmad til hele besætningen|Bütün mürettebat için kuru yemek
+Laboratory first|Laboratoriet først|Önce laboratuvar
+Greenhouse first|Drivhuset først|Önce sera
+Oxygen plant first|Iltanlægget først|Önce oksijen tesisi
+The Sun has set. # kW until sunrise in 14 days|Solen er gået ned. # kW indtil solopgang om 14 dage|Güneş battı. 14 gün sonraki gün doğumuna kadar # kW
+Sunrise at the base. The arrays wake up|Solopgang ved basen. Solpanelerne vågner|Üste gün doğdu. Paneller uyanıyor
+Not enough power. Living quarters and radio come first, the rest waits|For lidt strøm. Beboelse og radio kommer først, resten venter|Elektrik yetmiyor. Önce yaşam alanı ve telsiz, kalanlar bekliyor
+Enough power again. Every building is back to work|Strøm nok igen. Alle bygninger arbejder igen|Elektrik yine yeterli. Bütün yapılar çalışıyor
+waits for power|venter på strøm|elektrik bekliyor
+When power is short|Når strømmen er knap|Elektrik azalınca
+Sunrise in # days|Solopgang om # dage|Gün doğumuna # gün
+Sunset in # days|Solnedgang om # dage|Gün batımına # gün
+At night: # kW from the reactor|Om natten: # kW fra reaktoren|Gece: reaktörden # kW
+Living quarters and radio have power. The rest waits|Beboelse og radio har strøm. Resten venter|Yaşam alanında ve telsizde elektrik var. Kalanlar bekliyor
+Every building has power|Alle bygninger har strøm|Her yapıda elektrik var
+; Dark Horizon, kalanlar
+Root|Bunden|Dip
+Drilling   # of 2.4 m|Borer   # af #2 m|Deliniyor   # / #2 m
+E: Point the antenna   Signal #%|E: Ret antennen   Signal #%|E: Anteni yönelt   Sinyal %#
+Set up the solar panel|Stil solpanelet op|Güneş panelini kur
+Collect the first soil sample|Tag den første jordprøve|İlk toprak örneğini al
+Set up the first seismometer|Stil det første seismometer op|İlk sismometreyi kur
+Set up the radio telescope|Stil radioteleskopet op|Radyo teleskobu kur
+Raise the shelter|Rejs lyet|Sığınağı kur
+Set up the sample chest|Stil prøvekassen op|Örnek sandığını kur
+Take the rover and set up the second seismometer|Tag månebilen, og stil det andet seismometer op|Ay aracıyla git, ikinci sismometreyi kur
+Set up the third seismometer, off to the side|Stil det tredje seismometer op, ude til siden|Üçüncü sismometreyi yan tarafa kur
+Find the source of the beat, within # m of the mark|Find kilden til slagene, inden for # m fra mærket|Vuruşların kaynağını işaretin # m çevresinde bul
+Take a sample of the layered rock|Tag en prøve af den lagdelte sten|Katmanlı kayadan örnek al
+Set up the drill beside the slab|Stil boret op ved siden af pladen|Matkabı levhanın yanına kur
+Drill a core|Bor en kerne|Karot al
+Collect the marked samples|Saml de markerede prøver|İşaretli örnekleri topla
+Optional: second telescope antenna|Valgfrit: anden teleskopantenne|İsteğe bağlı: ikinci teleskop anteni
+Optional: third telescope antenna|Valgfrit: tredje teleskopantenne|İsteğe bağlı: üçüncü teleskop anteni
+Back to the ladder. Choose what to bring home|Tilbage til stigen. Vælg, hvad der skal med hjem|Merdivene dön. Eve götürüleceği seç
+Climb aboard|Kravl om bord|Araca bin
+NO LINK TO EARTH|ingen forbindelse til Jorden|Dünya bağlantısı yok
+Relay Antenna|Relæantenne|Aktarma anteni
+NO LINK|ingen forbindelse|bağlantı yok
+WEAK LINK|svag forbindelse|zayıf bağlantı
+GOOD LINK|god forbindelse|iyi bağlantı
+A / D: turn      W / S: tilt      E or Q: close|A / D: drej      W / S: vip      E eller Q: luk|A / D: çevir      W / S: eğ      E ya da Q: kapat
+Direction, from north|Retning, fra nord|Yön, kuzeyden
+# degrees|# grader|# derece
+Height above the horizon|Højde over horisonten|Ufuktan yükseklik
+Signal|Signal|Sinyal
+Data sent|Data sendt|Gönderilen veri
+Data waiting|Data venter|Bekleyen veri
+Why a relay|Hvorfor et relæ|Neden aktarma
+It drifts on a wide loop, so the antenna needs a new direction from time to time.|Det driver i en stor bane, så antennen skal rettes ind af og til.|Geniş bir yolda sürüklenir, bu yüzden anten ara sıra yeniden yöneltilir.
+Start at -36 degrees, northwest, about 41 degrees high.|Begynd ved -36 grader, nordvest, cirka 41 grader oppe.|-36 dereceden başla: kuzeybatı, yaklaşık 41 derece yukarı.
+What Comes Home|Hvad der kommer med hjem|Eve ne gidecek
+# OF # KG      SCIENCE #|# af # kg      videnskab #|# / # kg      bilim #
+Up / Down: choose      E: take or leave      Q: close without deciding|Op / Ned: vælg      E: tag med eller lad ligge      Q: luk uden at vælge|Yukarı / Aşağı: seç      E: al ya da bırak      Q: karar vermeden kapat
+Not collected|Ikke samlet|Toplanmadı
+TAKE|tag med|al
+Seal the boxes|Forsegl kasserne|Kutuları mühürle
+# kg, science #|# kg, videnskab #|# kg, bilim #
+The limit|Grænsen|Sınır
+The ascent stage can lift 45 kg of extra weight. What stays here, stays for good.|Startdelen kan løfte 45 kg ekstra. Det, der bliver her, bliver her for altid.|Kalkış bölümü 45 kg ek yük kaldırabilir. Burada kalan sonsuza dek kalır.
+Boxes sealed and aboard|Kasserne er forseglet og om bord|Kutular mühürlendi ve araçta
+Seismometer: a knock, every 41 seconds. Two waves # s apart, source # m away|Seismometer: et bank hvert 41. sekund. To bølger med # s imellem, kilden er # m væk|Sismometre: 41 saniyede bir vuruş. İki dalga arası # sn, kaynak # m uzakta
+Core out: 2.4 m, every layer in order. 14 kg|Kernen er oppe: 2,4 m, hvert lag i rækkefølge. 14 kg|Karot çıktı: 2,4 m, bütün katmanlar sırasında. 14 kg

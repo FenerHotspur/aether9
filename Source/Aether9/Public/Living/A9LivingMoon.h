@@ -17,6 +17,9 @@ class UMaterialInstanceDynamic;
 class UStaticMeshComponent;
 struct FA9MoonSite;
 
+/** Üste Ay gecesi: 1 gündüz, 0 gece. Üs ayarlar ve kapanırken 1'e döndürür; vizör ve kask lambası okur. */
+inline float GA9SunNow = 1.f;
+
 UCLASS()
 class AETHER9_API UA9LivingMoonSubsystem : public UTickableWorldSubsystem
 {

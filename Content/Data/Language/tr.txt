@@ -1,4 +1,162 @@
 ; Tools/a9_dil.py uretir
+Night reactor, 20 kW	Gece reaktörü, 20 kW
+Keeps more of the base awake in the lunar night. Stays in its shielded container	Ay gecesinde üssün daha çoğunu açık tutar. Korumalı kabında kalır
+Food for four, 60 days	Dört kişilik yemek, 60 gün
+Dry food for the whole crew	Bütün mürettebat için kuru yemek
+Laboratory first	Önce laboratuvar
+Greenhouse first	Önce sera
+Oxygen plant first	Önce oksijen tesisi
+The Sun has set. # kW until sunrise in 14 days	Güneş battı. 14 gün sonraki gün doğumuna kadar # kW
+Sunrise at the base. The arrays wake up	Üste gün doğdu. Paneller uyanıyor
+Not enough power. Living quarters and radio come first, the rest waits	Elektrik yetmiyor. Önce yaşam alanı ve telsiz, kalanlar bekliyor
+Enough power again. Every building is back to work	Elektrik yine yeterli. Bütün yapılar çalışıyor
+waits for power	elektrik bekliyor
+When power is short	Elektrik azalınca
+Sunrise in # days	Gün doğumuna # gün
+Sunset in # days	Gün batımına # gün
+At night: # kW from the reactor	Gece: reaktörden # kW
+Living quarters and radio have power. The rest waits	Yaşam alanında ve telsizde elektrik var. Kalanlar bekliyor
+Every building has power	Her yapıda elektrik var
+Root	Dip
+Drilling   # of 2.4 m	Deliniyor   # / #2 m
+E: Point the antenna   Signal #%	E: Anteni yönelt   Sinyal %#
+Set up the solar panel	Güneş panelini kur
+Collect the first soil sample	İlk toprak örneğini al
+Set up the first seismometer	İlk sismometreyi kur
+Set up the radio telescope	Radyo teleskobu kur
+Raise the shelter	Sığınağı kur
+Set up the sample chest	Örnek sandığını kur
+Take the rover and set up the second seismometer	Ay aracıyla git, ikinci sismometreyi kur
+Set up the third seismometer, off to the side	Üçüncü sismometreyi yan tarafa kur
+Find the source of the beat, within # m of the mark	Vuruşların kaynağını işaretin # m çevresinde bul
+Take a sample of the layered rock	Katmanlı kayadan örnek al
+Set up the drill beside the slab	Matkabı levhanın yanına kur
+Drill a core	Karot al
+Collect the marked samples	İşaretli örnekleri topla
+Optional: second telescope antenna	İsteğe bağlı: ikinci teleskop anteni
+Optional: third telescope antenna	İsteğe bağlı: üçüncü teleskop anteni
+Back to the ladder. Choose what to bring home	Merdivene dön. Eve götürüleceği seç
+Climb aboard	Araca bin
+NO LINK TO EARTH	Dünya bağlantısı yok
+Relay Antenna	Aktarma anteni
+NO LINK	bağlantı yok
+WEAK LINK	zayıf bağlantı
+GOOD LINK	iyi bağlantı
+A / D: turn      W / S: tilt      E or Q: close	A / D: çevir      W / S: eğ      E ya da Q: kapat
+Direction, from north	Yön, kuzeyden
+# degrees	# derece
+Height above the horizon	Ufuktan yükseklik
+Signal	Sinyal
+Data sent	Gönderilen veri
+Data waiting	Bekleyen veri
+Why a relay	Neden aktarma
+It drifts on a wide loop, so the antenna needs a new direction from time to time.	Geniş bir yolda sürüklenir, bu yüzden anten ara sıra yeniden yöneltilir.
+Start at -36 degrees, northwest, about 41 degrees high.	-36 dereceden başla: kuzeybatı, yaklaşık 41 derece yukarı.
+What Comes Home	Eve ne gidecek
+# OF # KG      SCIENCE #	# / # kg      bilim #
+Up / Down: choose      E: take or leave      Q: close without deciding	Yukarı / Aşağı: seç      E: al ya da bırak      Q: karar vermeden kapat
+Not collected	Toplanmadı
+TAKE	al
+Seal the boxes	Kutuları mühürle
+# kg, science #	# kg, bilim #
+The limit	Sınır
+The ascent stage can lift 45 kg of extra weight. What stays here, stays for good.	Kalkış bölümü 45 kg ek yük kaldırabilir. Burada kalan sonsuza dek kalır.
+Boxes sealed and aboard	Kutular mühürlendi ve araçta
+Seismometer: a knock, every 41 seconds. Two waves # s apart, source # m away	Sismometre: 41 saniyede bir vuruş. İki dalga arası # sn, kaynak # m uzakta
+Core out: 2.4 m, every layer in order. 14 kg	Karot çıktı: 2,4 m, bütün katmanlar sırasında. 14 kg
+Smooth dark ground	Düz, koyu zemin
+Old mare soil	Eski deniz toprağı
+Billions of years of small impacts ground the lava here to powder.	Milyarlarca yıllık küçük çarpmalar buradaki lavı toza çevirdi.
+Pyroxene 23 %, plagioclase 9 %, ilmenite 0.6 %, the rest glass and fused grains	Piroksen %23, plajiyoklaz %9, ilmenit %0,6, kalanı cam ve kaynaşmış taneler
+About 1 % came from space as fine dust	Yaklaşık %1'i uzaydan ince toz olarak geldi
+Good for printing walls. Its oxygen needs a melting process: too little ilmenite for hydrogen	Duvar basmak için iyi. Oksijeni eritme ister: hidrojen yöntemi için ilmenit çok az
+Apollo 15 soil 15221	Apollo 15 toprak örneği 15221
+Blocky ground, dark rocks	Bloklu zemin, koyu kayalar
+Mare basalt	Deniz bazaltı
+Lava that filled the basin and cooled. Small impacts broke it loose again.	Havzayı doldurup soğuyan lav. Küçük çarpmalar onu yeniden kopardı.
+Pyroxene 64 %, plagioclase 22 %, olivine 7 %, ilmenite and other dark grains 6 %	Piroksen %64, plajiyoklaz %22, olivin %7, ilmenit ve öbür koyu taneler %6
+Nickel 72 ppm, cobalt 55 ppm: normal for lava	Nikel 72 ppm, kobalt 55 ppm: lav için olağan
+Richest iron here, and the best place to look for ilmenite	Buradaki en çok demir; ilmenit aramak için en iyi yer
+Apollo 15 rock 15386	Apollo 15 kayası 15386
+Very bright patch on a slope	Yamaçta çok parlak bir leke
+Light crystals that floated up when the young Moon was molten. This is the first crust.	Genç Ay erimişken yüzeye çıkan hafif kristaller. Bu, ilk kabuktur.
+Plagioclase 97 %, pyroxene 3 %	Plajiyoklaz %97, piroksen %3
+Almost no nickel. Nothing from space in it	Neredeyse hiç nikel yok. İçinde uzaydan gelen bir şey yok
+Best source of aluminium here. Taking the metal out needs molten salt and much power	Buradaki en iyi alüminyum kaynağı. Metali çıkarmak erimiş tuz ve çok elektrik ister
+Apollo 15 grain 15223 and rock 15415	Apollo 15 tanesi 15223 ve kayası 15415
+Faint green colour in the soil	Toprakta belli belirsiz yeşil
+Green volcanic glass	Yeşil volkan camı
+Drops from a fire fountain. The melt came from deep inside the Moon.	Bir ateş fıskiyesinin damlaları. Eriyik Ay'ın derininden geldi.
+Mostly glass beads, thinner than a pin	Çoğu cam boncuk, iğneden ince
+A thin coat of zinc and sulphur on the beads. It was volcanic gas	Boncukların üstünde ince çinko ve kükürt tabakası. Volkan gazıydı
+Rich in iron and easy to dig. A good feed for oxygen tests	Demiri bol, kazması kolay. Oksijen denemeleri için iyi hammadde
+Glass in Apollo 15 rock 15015	Apollo 15 kayası 15015'teki cam
+Grey rubble, a little radioactive	Gri moloz, biraz radyoaktif
+KREEP basalt	KREEP bazaltı
+The last liquid of the cooling Moon. It kept the elements that fit in no crystal.	Soğuyan Ay'ın son sıvısı. Hiçbir kristale uymayan elementleri tuttu.
+Plagioclase and pyroxene, with small potassium and phosphate grains	Plajiyoklaz ve piroksen, küçük potasyum ve fosfat taneleriyle
+Thorium about 12 ppm. Potassium, phosphorus and rare earths are raised	Toryum yaklaşık 12 ppm. Potasyum, fosfor ve nadir toprak elementleri yüksek
+Not an ore. Phosphorus and potassium may help the greenhouse one day	Cevher değil. Fosfor ve potasyum bir gün seraya yarayabilir
+Young crater, weak magnetic signal	Genç krater, zayıf manyetik sinyal
+Impact melt	Çarpma eriyiği
+Rock that melted in one second and froze as a sheet on the crater floor.	Bir saniyede eriyip krater tabanında levha olarak donan kaya.
+Fine plagioclase and pyroxene, broken pieces of older rock	İnce plajiyoklaz ve piroksen, eski kaya kırıkları
+Nickel is raised a little. A trace of the body that struck	Nikel biraz yüksek. Çarpan cismin izi
+Hard and dense. Useful as filling below a landing pad	Sert ve yoğun. İniş alanının altına dolgu olur
+Apollo 15 grain 15223, impact melt	Apollo 15 tanesi 15223, çarpma eriyiği
+Soil with meteorite metal	Göktaşı metalli toprak
+A small iron-rich body struck here. Most of it became vapour. Some grains survived in the soil.	Buraya demirce zengin küçük bir cisim çarptı. Çoğu buharlaştı. Bazı taneler toprakta kaldı.
+Normal soil with grains of iron-nickel metal	Demir-nikel taneli olağan toprak
+Nickel far above the soil around it. Cobalt is raised. Iridium: a few parts in a billion	Nikel çevredeki toprağın çok üstünde. Kobalt yüksek. İridyum: milyarda birkaç
+A magnet can collect the metal grains. The platinum metals are a clue, not an ore	Mıknatıs metal tanelerini toplayabilir. Platin metalleri cevher değil, ipucudur
+Soil 15201. The extra metal belongs to the story	Toprak 15201. Fazladan metal hikâyeye aittir
+Highland soil	Yayla toprağı
+Dust from the mountain front, mixed by impacts.	Dağ eteğinden gelen, çarpmalarla karışmış toz.
+Plagioclase 12 %, pyroxene 14 %, ilmenite 0.4 %, the rest glass and fused grains	Plajiyoklaz %12, piroksen %14, ilmenit %0,4, kalanı cam ve kaynaşmış taneler
+Normal for old soil	Eski toprak için olağan
+More aluminium than mare soil, less iron. Fine for walls and blocks	Deniz toprağından çok alüminyum, az demir. Duvar ve blok için uygun
+Geological Survey Alpha	Jeoloji taraması Alfa
+Read the rock at four sites	Dört yerde kayayı oku
+First Core Samples	İlk karotlar
+Bring three cores to SCI-02	SCI-02'ye üç karot getir
+First Meteorite Analysis	İlk göktaşı incelemesi
+Find metal from space and finish all three tests on it	Uzaydan gelen metali bul ve üç denemeyi de bitir
+Know the minerals of the basalt and the anorthosite	Bazaltın ve anortozitin minerallerini öğren
+CONFIRMED: measured in samples from the Moon	Doğrulandı: Ay örneklerinde ölçüldü
+PLAUSIBLE: expected, not yet found as a deposit	Olası: bekleniyor, yatak olarak henüz bulunmadı
+EXPERIMENTAL: shown in tests on Earth	Deneysel: Dünya'daki denemelerde gösterildi
+SPECULATIVE: invented for this story	Kurgu: bu hikâye için uyduruldu
+# of # h	# / # sa
+X-ray fluorescence	X ışını floresansı
+X-ray diffraction	X ışını kırınımı
+Mass spectrometer	Kütle spektrometresi
+Bring a core first	Önce karot getir
+All tests done	Bütün denemeler bitti
+The laboratory is busy	Laboratuvar meşgul
+Orbital survey complete: # places to look at	Yörünge taraması bitti: bakılacak # yer
+SCI-02: * finished for site #	SCI-02: * bitti, yer #
+Known	Biliniyor
+Next: # h test	Sırada: # sa deneme
+Core in hand	Karot elde
+Field data	Saha verisi
+Going there	Oraya gidiliyor
+Not visited	Gidilmedi
+Seen from orbit only. Go there and measure	Yalnız yörüngeden görüldü. Git ve ölç
+Silicon oxide	Silisyum oksit
+Titanium oxide	Titanyum oksit
+Calcium oxide	Kalsiyum oksit
+Chemistry, laboratory	Kimya, laboratuvar
+Chemistry, field reading	Kimya, saha ölçümü
+Iron oxide about # %	Demir oksit yaklaşık %#
+Aluminium oxide about # %	Alüminyum oksit yaklaşık %#
+Titanium oxide about # %	Titanyum oksit yaklaşık %#
+Titanium: below the limit of the instrument	Titanyum: aletin sınırının altında
+Magnetic field: # nT above the ground around it	Manyetik alan: çevredeki zeminden # nT fazla
+Minerals	Mineraller
+Traces	İzler
+What it is good for	Neye yarar
+Numbers from: *	Sayıların kaynağı: *
+# of #	# / #
 CODEX	Bilgi arşivi
 Space, Your Ship, and What the Program Has Learned	Uzay, gemin ve programın öğrendikleri
 What the program knows about space, its ship and its people. It grows with your flights.	Programın uzay, gemisi ve insanları hakkında bildikleri. Uçuşlarınla büyür.
@@ -2107,7 +2265,7 @@ Heavy lander. Needs LANDING-10	Ağır araç. LANDING-10 gerekir
 Receive the first cargo lander	İlk kargo aracını karşıla
 Check in the construction robots	İnşaat robotlarını kaydet
 Oxygen in store: # of 250 kg	Depoda oksijen: # / 250 kg
-Food in store: # of 60 days	Depoda yiyecek: # / 60 gün
+Food in store: # of 15 days	Depoda yiyecek: # / 15 gün
 Science: # of 300	Bilim: # / 300
 No open faults	Açık arıza yok
 Construction robots must land first	Önce inşaat robotları inmeli

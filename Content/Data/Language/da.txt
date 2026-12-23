@@ -1,4 +1,162 @@
 ; Tools/a9_dil.py uretir
+Night reactor, 20 kW	Natreaktor, 20 kW
+Keeps more of the base awake in the lunar night. Stays in its shielded container	Holder mere af basen vågen i månenatten. Bliver i sin afskærmede container
+Food for four, 60 days	Mad til fire, 60 dage
+Dry food for the whole crew	Tørmad til hele besætningen
+Laboratory first	Laboratoriet først
+Greenhouse first	Drivhuset først
+Oxygen plant first	Iltanlægget først
+The Sun has set. # kW until sunrise in 14 days	Solen er gået ned. # kW indtil solopgang om 14 dage
+Sunrise at the base. The arrays wake up	Solopgang ved basen. Solpanelerne vågner
+Not enough power. Living quarters and radio come first, the rest waits	For lidt strøm. Beboelse og radio kommer først, resten venter
+Enough power again. Every building is back to work	Strøm nok igen. Alle bygninger arbejder igen
+waits for power	venter på strøm
+When power is short	Når strømmen er knap
+Sunrise in # days	Solopgang om # dage
+Sunset in # days	Solnedgang om # dage
+At night: # kW from the reactor	Om natten: # kW fra reaktoren
+Living quarters and radio have power. The rest waits	Beboelse og radio har strøm. Resten venter
+Every building has power	Alle bygninger har strøm
+Root	Bunden
+Drilling   # of 2.4 m	Borer   # af #2 m
+E: Point the antenna   Signal #%	E: Ret antennen   Signal #%
+Set up the solar panel	Stil solpanelet op
+Collect the first soil sample	Tag den første jordprøve
+Set up the first seismometer	Stil det første seismometer op
+Set up the radio telescope	Stil radioteleskopet op
+Raise the shelter	Rejs lyet
+Set up the sample chest	Stil prøvekassen op
+Take the rover and set up the second seismometer	Tag månebilen, og stil det andet seismometer op
+Set up the third seismometer, off to the side	Stil det tredje seismometer op, ude til siden
+Find the source of the beat, within # m of the mark	Find kilden til slagene, inden for # m fra mærket
+Take a sample of the layered rock	Tag en prøve af den lagdelte sten
+Set up the drill beside the slab	Stil boret op ved siden af pladen
+Drill a core	Bor en kerne
+Collect the marked samples	Saml de markerede prøver
+Optional: second telescope antenna	Valgfrit: anden teleskopantenne
+Optional: third telescope antenna	Valgfrit: tredje teleskopantenne
+Back to the ladder. Choose what to bring home	Tilbage til stigen. Vælg, hvad der skal med hjem
+Climb aboard	Kravl om bord
+NO LINK TO EARTH	ingen forbindelse til Jorden
+Relay Antenna	Relæantenne
+NO LINK	ingen forbindelse
+WEAK LINK	svag forbindelse
+GOOD LINK	god forbindelse
+A / D: turn      W / S: tilt      E or Q: close	A / D: drej      W / S: vip      E eller Q: luk
+Direction, from north	Retning, fra nord
+# degrees	# grader
+Height above the horizon	Højde over horisonten
+Signal	Signal
+Data sent	Data sendt
+Data waiting	Data venter
+Why a relay	Hvorfor et relæ
+It drifts on a wide loop, so the antenna needs a new direction from time to time.	Det driver i en stor bane, så antennen skal rettes ind af og til.
+Start at -36 degrees, northwest, about 41 degrees high.	Begynd ved -36 grader, nordvest, cirka 41 grader oppe.
+What Comes Home	Hvad der kommer med hjem
+# OF # KG      SCIENCE #	# af # kg      videnskab #
+Up / Down: choose      E: take or leave      Q: close without deciding	Op / Ned: vælg      E: tag med eller lad ligge      Q: luk uden at vælge
+Not collected	Ikke samlet
+TAKE	tag med
+Seal the boxes	Forsegl kasserne
+# kg, science #	# kg, videnskab #
+The limit	Grænsen
+The ascent stage can lift 45 kg of extra weight. What stays here, stays for good.	Startdelen kan løfte 45 kg ekstra. Det, der bliver her, bliver her for altid.
+Boxes sealed and aboard	Kasserne er forseglet og om bord
+Seismometer: a knock, every 41 seconds. Two waves # s apart, source # m away	Seismometer: et bank hvert 41. sekund. To bølger med # s imellem, kilden er # m væk
+Core out: 2.4 m, every layer in order. 14 kg	Kernen er oppe: 2,4 m, hvert lag i rækkefølge. 14 kg
+Smooth dark ground	Jævn, mørk jord
+Old mare soil	Gammel havjord
+Billions of years of small impacts ground the lava here to powder.	Milliarder af år med små nedslag har malet lavaen til pulver.
+Pyroxene 23 %, plagioclase 9 %, ilmenite 0.6 %, the rest glass and fused grains	Pyroxen 23 %, plagioklas 9 %, ilmenit 0,6 %, resten glas og sammensmeltede korn
+About 1 % came from space as fine dust	Cirka 1 % kom fra rummet som fint støv
+Good for printing walls. Its oxygen needs a melting process: too little ilmenite for hydrogen	God til at printe vægge. Ilten kræver smeltning: for lidt ilmenit til brint
+Apollo 15 soil 15221	Apollo 15, jordprøve 15221
+Blocky ground, dark rocks	Jord med blokke, mørke sten
+Mare basalt	Havbasalt
+Lava that filled the basin and cooled. Small impacts broke it loose again.	Lava, der fyldte bassinet og størknede. Små nedslag brød den løs igen.
+Pyroxene 64 %, plagioclase 22 %, olivine 7 %, ilmenite and other dark grains 6 %	Pyroxen 64 %, plagioklas 22 %, olivin 7 %, ilmenit og andre mørke korn 6 %
+Nickel 72 ppm, cobalt 55 ppm: normal for lava	Nikkel 72 ppm, kobolt 55 ppm: normalt for lava
+Richest iron here, and the best place to look for ilmenite	Mest jern her, og det bedste sted at lede efter ilmenit
+Apollo 15 rock 15386	Apollo 15, sten 15386
+Very bright patch on a slope	Meget lys plet på en skråning
+Light crystals that floated up when the young Moon was molten. This is the first crust.	Lette krystaller, der flød op, da den unge Måne var smeltet. Det er den første skorpe.
+Plagioclase 97 %, pyroxene 3 %	Plagioklas 97 %, pyroxen 3 %
+Almost no nickel. Nothing from space in it	Næsten intet nikkel. Intet fra rummet i den
+Best source of aluminium here. Taking the metal out needs molten salt and much power	Den bedste kilde til aluminium her. At få metallet ud kræver smeltet salt og meget strøm
+Apollo 15 grain 15223 and rock 15415	Apollo 15, korn 15223 og sten 15415
+Faint green colour in the soil	Svag grøn farve i jorden
+Green volcanic glass	Grønt vulkansk glas
+Drops from a fire fountain. The melt came from deep inside the Moon.	Dråber fra et ildspringvand. Smelten kom dybt inde fra Månen.
+Mostly glass beads, thinner than a pin	Mest glasperler, tyndere end en nål
+A thin coat of zinc and sulphur on the beads. It was volcanic gas	En tynd hinde af zink og svovl på perlerne. Det var vulkansk gas
+Rich in iron and easy to dig. A good feed for oxygen tests	Rig på jern og let at grave. Godt råstof til iltforsøg
+Glass in Apollo 15 rock 15015	Glas i Apollo 15, sten 15015
+Grey rubble, a little radioactive	Gråt brokkegrus, lidt radioaktivt
+KREEP basalt	KREEP-basalt
+The last liquid of the cooling Moon. It kept the elements that fit in no crystal.	Den sidste væske i den kølende Måne. Den beholdt de stoffer, der ikke passer i nogen krystal.
+Plagioclase and pyroxene, with small potassium and phosphate grains	Plagioklas og pyroxen med små korn af kalium og fosfat
+Thorium about 12 ppm. Potassium, phosphorus and rare earths are raised	Thorium cirka 12 ppm. Kalium, fosfor og sjældne jordarter er forhøjet
+Not an ore. Phosphorus and potassium may help the greenhouse one day	Ikke en malm. Fosfor og kalium kan måske hjælpe drivhuset en dag
+Young crater, weak magnetic signal	Ungt krater, svagt magnetisk signal
+Impact melt	Nedslagssmelte
+Rock that melted in one second and froze as a sheet on the crater floor.	Sten, der smeltede på et sekund og størknede som en plade på kraterets bund.
+Fine plagioclase and pyroxene, broken pieces of older rock	Fint plagioklas og pyroxen, brudstykker af ældre sten
+Nickel is raised a little. A trace of the body that struck	Nikkel er lidt forhøjet. Et spor af det legeme, der ramte
+Hard and dense. Useful as filling below a landing pad	Hård og tæt. God som fyld under en landingsplads
+Apollo 15 grain 15223, impact melt	Apollo 15, korn 15223, nedslagssmelte
+Soil with meteorite metal	Jord med meteoritmetal
+A small iron-rich body struck here. Most of it became vapour. Some grains survived in the soil.	Et lille, jernrigt legeme ramte her. Det meste blev til damp. Nogle korn overlevede i jorden.
+Normal soil with grains of iron-nickel metal	Almindelig jord med korn af jern og nikkel
+Nickel far above the soil around it. Cobalt is raised. Iridium: a few parts in a billion	Nikkel langt over jorden omkring. Kobolt er forhøjet. Iridium: nogle få milliardtedele
+A magnet can collect the metal grains. The platinum metals are a clue, not an ore	En magnet kan samle metalkornene. Platinmetallerne er et spor, ikke en malm
+Soil 15201. The extra metal belongs to the story	Jordprøve 15201. Det ekstra metal hører til historien
+Highland soil	Højlandsjord
+Dust from the mountain front, mixed by impacts.	Støv fra bjergsiden, blandet af nedslag.
+Plagioclase 12 %, pyroxene 14 %, ilmenite 0.4 %, the rest glass and fused grains	Plagioklas 12 %, pyroxen 14 %, ilmenit 0,4 %, resten glas og sammensmeltede korn
+Normal for old soil	Normalt for gammel jord
+More aluminium than mare soil, less iron. Fine for walls and blocks	Mere aluminium end havjord, mindre jern. God til vægge og blokke
+Geological Survey Alpha	Geologisk undersøgelse Alfa
+Read the rock at four sites	Aflæs stenen fire steder
+First Core Samples	De første borekerner
+Bring three cores to SCI-02	Bring tre kerner til SCI-02
+First Meteorite Analysis	Den første meteoritanalyse
+Find metal from space and finish all three tests on it	Find metal fra rummet, og lav alle tre prøver på det
+Know the minerals of the basalt and the anorthosite	Kend mineralerne i basalten og anorthositten
+CONFIRMED: measured in samples from the Moon	Bekræftet: målt i prøver fra Månen
+PLAUSIBLE: expected, not yet found as a deposit	Sandsynligt: ventet, endnu ikke fundet som forekomst
+EXPERIMENTAL: shown in tests on Earth	Eksperimentelt: vist i forsøg på Jorden
+SPECULATIVE: invented for this story	Spekulativt: opfundet til denne historie
+# of # h	# af # t
+X-ray fluorescence	Røntgenfluorescens
+X-ray diffraction	Røntgendiffraktion
+Mass spectrometer	Massespektrometer
+Bring a core first	Bring først en kerne
+All tests done	Alle prøver er lavet
+The laboratory is busy	Laboratoriet er optaget
+Orbital survey complete: # places to look at	Undersøgelsen fra kredsløb er færdig: # steder at se på
+SCI-02: * finished for site #	SCI-02: * er færdig for sted #
+Known	Kendt
+Next: # h test	Næste: prøve på # t
+Core in hand	Kerne i hånden
+Field data	Feltdata
+Going there	På vej derhen
+Not visited	Ikke besøgt
+Seen from orbit only. Go there and measure	Kun set fra kredsløb. Tag derhen, og mål
+Silicon oxide	Siliciumoxid
+Titanium oxide	Titanoxid
+Calcium oxide	Calciumoxid
+Chemistry, laboratory	Kemi, laboratorium
+Chemistry, field reading	Kemi, feltmåling
+Iron oxide about # %	Jernoxid cirka # %
+Aluminium oxide about # %	Aluminiumoxid cirka # %
+Titanium oxide about # %	Titanoxid cirka # %
+Titanium: below the limit of the instrument	Titan: under instrumentets grænse
+Magnetic field: # nT above the ground around it	Magnetfelt: # nT over jorden omkring
+Minerals	Mineraler
+Traces	Spor
+What it is good for	Hvad det kan bruges til
+Numbers from: *	Tal fra: *
+# of #	# af #
 CODEX	Codex
 Space, Your Ship, and What the Program Has Learned	Rummet, dit skib og det, programmet har lært
 What the program knows about space, its ship and its people. It grows with your flights.	Det, programmet ved om rummet, sit skib og sine folk. Det vokser med dine flyvninger.
@@ -2107,7 +2265,7 @@ Heavy lander. Needs LANDING-10	Tungt fartøj. Kræver LANDING-10
 Receive the first cargo lander	Modtag det første fragtfartøj
 Check in the construction robots	Registrer byggerobotterne
 Oxygen in store: # of 250 kg	Ilt på lager: # af 250 kg
-Food in store: # of 60 days	Mad på lager: # af 60 dage
+Food in store: # of 15 days	Mad på lager: # af 15 dage
 Science: # of 300	Videnskab: # af 300
 No open faults	Ingen åbne fejl
 Construction robots must land first	Byggerobotterne skal lande først
