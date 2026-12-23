@@ -1,0 +1,92 @@
+; Radyo, film adları, giriş filmi (23 Aralık 2026). İstasyon ve eser adları çevrilmez. Anadili olan biri henüz okumadı.
+Written for Aether9|Skrevet til Aether9|Aether9 için yazıldı
+AETHER9 SOUNDTRACK|MUSIK FRA AETHER9|AETHER9 MÜZİĞİ
+TAPE A|BÅND A|BANT A
+TAPE B|BÅND B|BANT B
+Eight pieces written for this program|Otte stykker skrevet til programmet|Bu program için yazılmış sekiz parça
+Night Shift|Nattevagt|Gece vardiyası
+The Long Road Up|Den lange vej op|Yukarı giden uzun yol
+Three Days Out|Tre dage ude|Üç gün uzakta
+LUNAR TRANSIT|PÅ VEJ TIL MÅNEN|AY YOLUNDA
+DEEP SPACE|DET DYBE RUM|DERİN UZAY
+Home Is Waiting|Hjemmet venter|Ev bekliyor
+The Red Distance|Den røde afstand|Kızıl uzaklık
+MARS INITIATIVE|MARS-INITIATIVET|MARS GİRİŞİMİ
+CONCERT HALL|KONCERTSAL|KONSER SALONU
+Bach and Debussy, played for this game|Bach og Debussy, spillet til dette spil|Bu oyun için çalınmış Bach ve Debussy
+AETHER EARTH SERVICE|AETHER JORDTJENESTE|AETHER DÜNYA SERVİSİ
+Earth, #|Jorden, #|Dünya, #
+Fictional broadcast. Needs a radio path to Earth|Opdigtet udsendelse. Kræver radioforbindelse til Jorden|Kurgusal yayın. Dünya'ya telsiz yolu gerekir
+Evening program for crews|Aftenprogram for besætninger|Ekipler için akşam programı
+Fictional, made for Aether9|Opdigtet, lavet til Aether9|Kurgusal, Aether9 için yapıldı
+Danish public radio. Classical music|Danmarks Radio. Klassisk musik|Danimarka kamu radyosu. Klasik müzik
+New York. Classical music|New York. Klassisk musik|New York. Klasik müzik
+Russia|Rusland|Rusya
+Moscow. Classical music since #|Moskva. Klassisk musik siden #|Moskova. #'tan beri klasik müzik
+Shanghai. Classical music|Shanghai. Klassisk musik|Şanghay. Klasik müzik
+Cape Town. Classical music and jazz|Cape Town. Klassisk musik og jazz|Cape Town. Klasik müzik ve caz
+Japanese public radio. Its live stream is for listeners in Japan|Japansk public service-radio. Livestreamen er for lyttere i Japan|Japon kamu radyosu. Canlı yayını Japonya'daki dinleyiciler içindir
+British public radio. Classical music|Britisk public service-radio. Klassisk musik|İngiliz kamu radyosu. Klasik müzik
+French public radio. Classical music and jazz|Fransk public service-radio. Klassisk musik og jazz|Fransız kamu radyosu. Klasik müzik ve caz
+Bavarian public radio. Classical music|Bayersk public service-radio. Klassisk musik|Bavyera kamu radyosu. Klasik müzik
+Australian public radio. Classical music|Australsk public service-radio. Klassisk musik|Avustralya kamu radyosu. Klasik müzik
+NOT LICENSED FOR THIS GAME|INGEN TILLADELSE TIL DETTE SPIL|BU OYUN İÇİN İZNİ YOK
+PLAYING FROM TAPE|SPILLER FRA BÅND|BANTTAN ÇALIYOR
+WEAK SIGNAL|SVAGT SIGNAL|ZAYIF SİNYAL
+RECEIVING|MODTAGER|ALINIYOR
+Direct Earth uplink|Direkte forbindelse til Jorden|Dünya'ya doğrudan bağlantı
+Lunar relay, surface antenna|Månerelæ, antenne på overfladen|Ay aktarıcısı, yüzey anteni
+Lunar relay, suit antenna|Månerelæ, dragtens antenne|Ay aktarıcısı, elbise anteni
+No path to Earth|Ingen vej til Jorden|Dünya'ya yol yok
+COMMS-# dish, deep space network|COMMS-# parabol, dybrumsnetværket|COMMS-# çanağı, derin uzay ağı
+Direct Earth uplink, small antenna|Direkte forbindelse til Jorden, lille antenne|Dünya'ya doğrudan bağlantı, küçük anten
+Lunar relay|Månerelæ|Ay aktarıcısı
+Launch range|Opsendelsesområde|Fırlatma alanı
+Re-entry blackout|Radiotavshed i atmosfæren|Atmosfere girişinde sessizlik
+D-pad  tape and volume     A  on or off|D-pad  bånd og lydstyrke     A  til eller fra|D-pad  bant ve ses     A  aç ya da kapat
+Arrows  tape and volume     Enter  on or off|Pile  bånd og lydstyrke     Enter  til eller fra|Oklar  bant ve ses     Enter  aç ya da kapat
+no license to play.  O  opens its website|ingen tilladelse.  O  åbner hjemmesiden|çalma izni yok.  O  sitesini açar
+no license to play|ingen tilladelse|çalma izni yok
+no signal|intet signal|sinyal yok
+ENTER  /  A     SKIP|ENTER  /  A     SPRING OVER|ENTER  /  A     GEÇ
+First Light|Første lys|İlk ışık
+Dawn Over the Edge of the World|Daggry over verdens kant|Dünyanın kıyısında şafak
+The Pad|Rampen|Rampa
+A Rocket Waits Beside the Sea|En raket venter ved havet|Deniz kıyısında bir roket bekliyor
+The Room|Rummet|Oda
+The People Who Read Every Number|Dem, der læser hvert tal|Her sayıyı okuyan insanlar
+The Seal|Tætningen|Conta
+A Check, and Then Another|Et tjek, og så ét til|Bir denetim, sonra bir daha
+Alone|Alene|Yalnız
+A Small Machine Beside the Moon|En lille maskine ved Månen|Ay'ın yanında küçük bir makine
+The Ground|Jorden nedenunder|Zemin
+Low Over the Lunar Surface|Lavt over Månens overflade|Ay yüzeyinin hemen üstünde
+The Craters Pass Below|Kraterne glider forbi nedenunder|Kraterler alttan geçiyor
+Earthrise|Jordopgang|Dünya'nın doğuşu
+Something Blue Begins to Rise|Noget blåt begynder at stige|Mavi bir şey yükselmeye başlıyor
+Dust and Light|Støv og lys|Toz ve ışık
+Before Everything, the Dark|Før alt, mørket|Her şeyden önce karanlık
+In #, humanity looked up...|I # så menneskeheden op...|#'de insanlık başını kaldırdı...
+Nations became rivals.|Nationer blev rivaler.|Uluslar rakip oldu.
+Science became strategy.|Videnskab blev strategi.|Bilim strateji oldu.
+And the heavens became the next frontier.|Og himlen blev den næste grænse.|Ve gökyüzü yeni sınır oldu.
+Every calculation carried a consequence.|Hver beregning havde en følge.|Her hesabın bir sonucu vardı.
+Every launch carried a risk.|Hver opsendelse var en risiko.|Her kalkış bir riskti.
+Every astronaut carried the weight of a world watching.|Hver astronaut bar vægten af en verden, der så på.|Her astronot, izleyen bir dünyanın ağırlığını taşıdı.
+We learned to navigate the darkness.|Vi lærte at finde vej i mørket.|Karanlıkta yol bulmayı öğrendik.
+To trust machines, instruments... and one another.|At stole på maskiner, instrumenter... og hinanden.|Makinelere, aletlere... ve birbirimize güvenmeyi.
+The Moon was no longer a distant light in the sky.|Månen var ikke længere et fjernt lys på himlen.|Ay artık gökte uzak bir ışık değildi.
+It was a place. A destination. A responsibility.|Den var et sted. Et mål. Et ansvar.|Bir yerdi. Bir hedef. Bir sorumluluk.
+But reaching the Moon... was only the beginning.|Men at nå Månen... var kun begyndelsen.|Ama Ay'a ulaşmak... yalnızca başlangıçtı.
+THE BEGINNING OF THE SPACE AGE|RUMALDERENS BEGYNDELSE|UZAY ÇAĞININ BAŞLANGICI
+THE RACE BEGINS|KAPLØBET BEGYNDER|YARIŞ BAŞLIYOR
+THE PRICE OF PROGRESS|FREMSKRIDTETS PRIS|İLERLEMENİN BEDELİ
+THE UNKNOWN|DET UKENDTE|BİLİNMEYEN
+THE FRONTIER|GRÆNSEN|SINIR
+SPACE IS NOT YOUR DESTINATION.|RUMMET ER IKKE DIT MÅL.|UZAY SENİN HEDEFİN DEĞİL.
+IT'S YOUR RESPONSIBILITY.|DET ER DIT ANSVAR.|SENİN SORUMLULUĞUN.
+A   SKIP INTRO|A   SPRING INTRO OVER|A   GİRİŞİ GEÇ
+ENTER   SKIP INTRO|ENTER   SPRING INTRO OVER|ENTER   GİRİŞİ GEÇ
+COLD COCKPIT   # / #   *|KOLDT COCKPIT   # / #   *|SOĞUK KOKPİT   # / #   *
+STICK: CHOOSE   A: USE|PIND: VÆLG   A: BRUG|ÇUBUK: SEÇ   A: KULLAN
+BURN # %   ALT # M|BRÆNDING # %   HØJDE # M|ATEŞLEME % #   YÜKSEKLİK # M

@@ -1295,6 +1295,97 @@ Press Right to Level	Tryk Højre for at rette op
 PHOTO FOLDER CANNOT BE CREATED	FOTOMAPPEN KAN IKKE LAVES
 PHOTO SAVED   *	BILLEDE GEMT   *
 PHOTO COULD NOT BE SAVED	BILLEDET KUNNE IKKE GEMMES
+Written for Aether9	Skrevet til Aether9
+AETHER9 SOUNDTRACK	MUSIK FRA AETHER9
+TAPE A	BÅND A
+TAPE B	BÅND B
+Eight pieces written for this program	Otte stykker skrevet til programmet
+Night Shift	Nattevagt
+The Long Road Up	Den lange vej op
+Three Days Out	Tre dage ude
+LUNAR TRANSIT	PÅ VEJ TIL MÅNEN
+DEEP SPACE	DET DYBE RUM
+Home Is Waiting	Hjemmet venter
+The Red Distance	Den røde afstand
+MARS INITIATIVE	MARS-INITIATIVET
+CONCERT HALL	KONCERTSAL
+Bach and Debussy, played for this game	Bach og Debussy, spillet til dette spil
+AETHER EARTH SERVICE	AETHER JORDTJENESTE
+Earth, #	Jorden, #
+Fictional broadcast. Needs a radio path to Earth	Opdigtet udsendelse. Kræver radioforbindelse til Jorden
+Evening program for crews	Aftenprogram for besætninger
+Fictional, made for Aether9	Opdigtet, lavet til Aether9
+Danish public radio. Classical music	Danmarks Radio. Klassisk musik
+New York. Classical music	New York. Klassisk musik
+Russia	Rusland
+Moscow. Classical music since #	Moskva. Klassisk musik siden #
+Shanghai. Classical music	Shanghai. Klassisk musik
+Cape Town. Classical music and jazz	Cape Town. Klassisk musik og jazz
+Japanese public radio. Its live stream is for listeners in Japan	Japansk public service-radio. Livestreamen er for lyttere i Japan
+British public radio. Classical music	Britisk public service-radio. Klassisk musik
+French public radio. Classical music and jazz	Fransk public service-radio. Klassisk musik og jazz
+Bavarian public radio. Classical music	Bayersk public service-radio. Klassisk musik
+Australian public radio. Classical music	Australsk public service-radio. Klassisk musik
+NOT LICENSED FOR THIS GAME	INGEN TILLADELSE TIL DETTE SPIL
+PLAYING FROM TAPE	SPILLER FRA BÅND
+WEAK SIGNAL	SVAGT SIGNAL
+RECEIVING	MODTAGER
+Direct Earth uplink	Direkte forbindelse til Jorden
+Lunar relay, surface antenna	Månerelæ, antenne på overfladen
+Lunar relay, suit antenna	Månerelæ, dragtens antenne
+No path to Earth	Ingen vej til Jorden
+COMMS-# dish, deep space network	COMMS-# parabol, dybrumsnetværket
+Direct Earth uplink, small antenna	Direkte forbindelse til Jorden, lille antenne
+Lunar relay	Månerelæ
+Launch range	Opsendelsesområde
+Re-entry blackout	Radiotavshed i atmosfæren
+D-pad  tape and volume     A  on or off	D-pad  bånd og lydstyrke     A  til eller fra
+Arrows  tape and volume     Enter  on or off	Pile  bånd og lydstyrke     Enter  til eller fra
+no license to play.  O  opens its website	ingen tilladelse.  O  åbner hjemmesiden
+no license to play	ingen tilladelse
+no signal	intet signal
+ENTER  /  A     SKIP	ENTER  /  A     SPRING OVER
+First Light	Første lys
+Dawn Over the Edge of the World	Daggry over verdens kant
+The Pad	Rampen
+A Rocket Waits Beside the Sea	En raket venter ved havet
+The Room	Rummet
+The People Who Read Every Number	Dem, der læser hvert tal
+The Seal	Tætningen
+A Check, and Then Another	Et tjek, og så ét til
+Alone	Alene
+A Small Machine Beside the Moon	En lille maskine ved Månen
+The Ground	Jorden nedenunder
+Low Over the Lunar Surface	Lavt over Månens overflade
+The Craters Pass Below	Kraterne glider forbi nedenunder
+Earthrise	Jordopgang
+Something Blue Begins to Rise	Noget blåt begynder at stige
+Dust and Light	Støv og lys
+Before Everything, the Dark	Før alt, mørket
+In #, humanity looked up...	I # så menneskeheden op...
+Nations became rivals.	Nationer blev rivaler.
+Science became strategy.	Videnskab blev strategi.
+And the heavens became the next frontier.	Og himlen blev den næste grænse.
+Every calculation carried a consequence.	Hver beregning havde en følge.
+Every launch carried a risk.	Hver opsendelse var en risiko.
+Every astronaut carried the weight of a world watching.	Hver astronaut bar vægten af en verden, der så på.
+We learned to navigate the darkness.	Vi lærte at finde vej i mørket.
+To trust machines, instruments... and one another.	At stole på maskiner, instrumenter... og hinanden.
+The Moon was no longer a distant light in the sky.	Månen var ikke længere et fjernt lys på himlen.
+It was a place. A destination. A responsibility.	Den var et sted. Et mål. Et ansvar.
+But reaching the Moon... was only the beginning.	Men at nå Månen... var kun begyndelsen.
+THE BEGINNING OF THE SPACE AGE	RUMALDERENS BEGYNDELSE
+THE RACE BEGINS	KAPLØBET BEGYNDER
+THE PRICE OF PROGRESS	FREMSKRIDTETS PRIS
+THE UNKNOWN	DET UKENDTE
+THE FRONTIER	GRÆNSEN
+SPACE IS NOT YOUR DESTINATION.	RUMMET ER IKKE DIT MÅL.
+IT'S YOUR RESPONSIBILITY.	DET ER DIT ANSVAR.
+A   SKIP INTRO	A   SPRING INTRO OVER
+ENTER   SKIP INTRO	ENTER   SPRING INTRO OVER
+COLD COCKPIT   # / #   *	KOLDT COCKPIT   # / #   *
+STICK: CHOOSE   A: USE	PIND: VÆLG   A: BRUG
+BURN # %   ALT # M	BRÆNDING # %   HØJDE # M
 Written paper:	Skriftlig prøve:
 Pinpoint	Præcision
 Steep	Stejl

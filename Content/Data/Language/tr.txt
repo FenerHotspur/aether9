@@ -1295,6 +1295,97 @@ Press Right to Level	Düzeltmek için Sağ'a bas
 PHOTO FOLDER CANNOT BE CREATED	FOTOĞRAF KLASÖRÜ AÇILAMADI
 PHOTO SAVED   *	FOTOĞRAF KAYDEDİLDİ   *
 PHOTO COULD NOT BE SAVED	FOTOĞRAF KAYDEDİLEMEDİ
+Written for Aether9	Aether9 için yazıldı
+AETHER9 SOUNDTRACK	AETHER9 MÜZİĞİ
+TAPE A	BANT A
+TAPE B	BANT B
+Eight pieces written for this program	Bu program için yazılmış sekiz parça
+Night Shift	Gece vardiyası
+The Long Road Up	Yukarı giden uzun yol
+Three Days Out	Üç gün uzakta
+LUNAR TRANSIT	AY YOLUNDA
+DEEP SPACE	DERİN UZAY
+Home Is Waiting	Ev bekliyor
+The Red Distance	Kızıl uzaklık
+MARS INITIATIVE	MARS GİRİŞİMİ
+CONCERT HALL	KONSER SALONU
+Bach and Debussy, played for this game	Bu oyun için çalınmış Bach ve Debussy
+AETHER EARTH SERVICE	AETHER DÜNYA SERVİSİ
+Earth, #	Dünya, #
+Fictional broadcast. Needs a radio path to Earth	Kurgusal yayın. Dünya'ya telsiz yolu gerekir
+Evening program for crews	Ekipler için akşam programı
+Fictional, made for Aether9	Kurgusal, Aether9 için yapıldı
+Danish public radio. Classical music	Danimarka kamu radyosu. Klasik müzik
+New York. Classical music	New York. Klasik müzik
+Russia	Rusya
+Moscow. Classical music since #	Moskova. #'tan beri klasik müzik
+Shanghai. Classical music	Şanghay. Klasik müzik
+Cape Town. Classical music and jazz	Cape Town. Klasik müzik ve caz
+Japanese public radio. Its live stream is for listeners in Japan	Japon kamu radyosu. Canlı yayını Japonya'daki dinleyiciler içindir
+British public radio. Classical music	İngiliz kamu radyosu. Klasik müzik
+French public radio. Classical music and jazz	Fransız kamu radyosu. Klasik müzik ve caz
+Bavarian public radio. Classical music	Bavyera kamu radyosu. Klasik müzik
+Australian public radio. Classical music	Avustralya kamu radyosu. Klasik müzik
+NOT LICENSED FOR THIS GAME	BU OYUN İÇİN İZNİ YOK
+PLAYING FROM TAPE	BANTTAN ÇALIYOR
+WEAK SIGNAL	ZAYIF SİNYAL
+RECEIVING	ALINIYOR
+Direct Earth uplink	Dünya'ya doğrudan bağlantı
+Lunar relay, surface antenna	Ay aktarıcısı, yüzey anteni
+Lunar relay, suit antenna	Ay aktarıcısı, elbise anteni
+No path to Earth	Dünya'ya yol yok
+COMMS-# dish, deep space network	COMMS-# çanağı, derin uzay ağı
+Direct Earth uplink, small antenna	Dünya'ya doğrudan bağlantı, küçük anten
+Lunar relay	Ay aktarıcısı
+Launch range	Fırlatma alanı
+Re-entry blackout	Atmosfere girişinde sessizlik
+D-pad  tape and volume     A  on or off	D-pad  bant ve ses     A  aç ya da kapat
+Arrows  tape and volume     Enter  on or off	Oklar  bant ve ses     Enter  aç ya da kapat
+no license to play.  O  opens its website	çalma izni yok.  O  sitesini açar
+no license to play	çalma izni yok
+no signal	sinyal yok
+ENTER  /  A     SKIP	ENTER  /  A     GEÇ
+First Light	İlk ışık
+Dawn Over the Edge of the World	Dünyanın kıyısında şafak
+The Pad	Rampa
+A Rocket Waits Beside the Sea	Deniz kıyısında bir roket bekliyor
+The Room	Oda
+The People Who Read Every Number	Her sayıyı okuyan insanlar
+The Seal	Conta
+A Check, and Then Another	Bir denetim, sonra bir daha
+Alone	Yalnız
+A Small Machine Beside the Moon	Ay'ın yanında küçük bir makine
+The Ground	Zemin
+Low Over the Lunar Surface	Ay yüzeyinin hemen üstünde
+The Craters Pass Below	Kraterler alttan geçiyor
+Earthrise	Dünya'nın doğuşu
+Something Blue Begins to Rise	Mavi bir şey yükselmeye başlıyor
+Dust and Light	Toz ve ışık
+Before Everything, the Dark	Her şeyden önce karanlık
+In #, humanity looked up...	#'de insanlık başını kaldırdı...
+Nations became rivals.	Uluslar rakip oldu.
+Science became strategy.	Bilim strateji oldu.
+And the heavens became the next frontier.	Ve gökyüzü yeni sınır oldu.
+Every calculation carried a consequence.	Her hesabın bir sonucu vardı.
+Every launch carried a risk.	Her kalkış bir riskti.
+Every astronaut carried the weight of a world watching.	Her astronot, izleyen bir dünyanın ağırlığını taşıdı.
+We learned to navigate the darkness.	Karanlıkta yol bulmayı öğrendik.
+To trust machines, instruments... and one another.	Makinelere, aletlere... ve birbirimize güvenmeyi.
+The Moon was no longer a distant light in the sky.	Ay artık gökte uzak bir ışık değildi.
+It was a place. A destination. A responsibility.	Bir yerdi. Bir hedef. Bir sorumluluk.
+But reaching the Moon... was only the beginning.	Ama Ay'a ulaşmak... yalnızca başlangıçtı.
+THE BEGINNING OF THE SPACE AGE	UZAY ÇAĞININ BAŞLANGICI
+THE RACE BEGINS	YARIŞ BAŞLIYOR
+THE PRICE OF PROGRESS	İLERLEMENİN BEDELİ
+THE UNKNOWN	BİLİNMEYEN
+THE FRONTIER	SINIR
+SPACE IS NOT YOUR DESTINATION.	UZAY SENİN HEDEFİN DEĞİL.
+IT'S YOUR RESPONSIBILITY.	SENİN SORUMLULUĞUN.
+A   SKIP INTRO	A   GİRİŞİ GEÇ
+ENTER   SKIP INTRO	ENTER   GİRİŞİ GEÇ
+COLD COCKPIT   # / #   *	SOĞUK KOKPİT   # / #   *
+STICK: CHOOSE   A: USE	ÇUBUK: SEÇ   A: KULLAN
+BURN # %   ALT # M	ATEŞLEME % #   YÜKSEKLİK # M
 Written paper:	Yazılı sınav:
 Pinpoint	Tam isabet
 Steep	Dik
