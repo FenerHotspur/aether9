@@ -1386,6 +1386,8 @@ ENTER   SKIP INTRO	ENTER   GİRİŞİ GEÇ
 COLD COCKPIT   # / #   *	SOĞUK KOKPİT   # / #   *
 STICK: CHOOSE   A: USE	ÇUBUK: SEÇ   A: KULLAN
 BURN # %   ALT # M	ATEŞLEME % #   YÜKSEKLİK # M
+Project Ares Gate	Ares Gate Projesi
+Concept Film: Where Aether9 Is Heading	Konsept filmi: Aether9 nereye gidiyor
 Written paper:	Yazılı sınav:
 Pinpoint	Tam isabet
 Steep	Dik
@@ -3630,7 +3632,6 @@ Base Log	Üs günlüğü
 Operation Dark Horizon	Dark Horizon Harekâtı
 Authorized	Onaylandı
 Locked, # of #	Kilitli, # / #
-Project Ares Gate	Ares Gate Projesi
 Rest until something happens	Bir şey olana kadar dinlen
 Time runs fast	Zaman hızlı akar
 *: done	*: tamam

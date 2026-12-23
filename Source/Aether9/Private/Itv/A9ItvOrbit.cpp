@@ -29,6 +29,7 @@
 #include "Moonbase/A9BaseSim.h"
 #include "Moonbase/A9BaseSite.h"
 #include "Sound/SoundBase.h"
+#include "Talk/A9ShipTalk.h"
 #include "UI/A9BaseBoardWidget.h"
 #include "UI/A9MenuSubsystem.h"
 
@@ -439,6 +440,18 @@ void AA9ItvOrbit::Cabin(float Dt)
 		N[a] += Step[a];
 		if (Free(N)) { HeadP = N; }
 		else { if (FMath::Abs(HeadV[a]) > 45.0) { Sound(TEXT("/Game/Aether9/Immersion/Audio/SW_IM_Citirti_1"), 0.14f, 1.2f); } HeadV[a] *= -0.15; }
+	}
+	// Gemideki hayat: ekip kendi arasında konuşur; söz oyuncuya gelirse iki yanıt, susmak da yanıttır.
+	if (UA9ShipTalkSubsystem* Life = GetWorld()->GetSubsystem<UA9ShipTalkSubsystem>())
+	{
+		Life->At(HeadP.X > -60.0 ? TEXT("deck") : TEXT("galley"));
+		FString One, Two;
+		if (Life->Options(One, Two))
+		{
+			Say(TEXT("1   ") + One, TEXT("2   ") + Two, 0.3f);
+			if (Hit({ EKeys::One, EKeys::Gamepad_DPad_Left })) { Life->Answer(1); }
+			else if (Hit({ EKeys::Two, EKeys::Gamepad_DPad_Right })) { Life->Answer(2); }
+		}
 	}
 	if (!Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { return; }
 	if (HeadP.X > 230.0)

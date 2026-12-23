@@ -54,7 +54,9 @@ public:
 	FString State() const;
 	/** Başvurudan sonraki ilk uçuşta bir kez: adıyla ve geçmişine göre. */
 	void Greet();
-	bool IsSpeaking() const { return Talking > 0.f; }
+	bool IsSpeaking() const { return Talking > 0.f || bPending; }
+	/** Gemide duyulan söz: yalnız altyazı. */
+	void Overhear(const FString& Who, const FString& Line, float Seconds) { if (Talking <= 0.f && !bPending && !Ear.IsOpen()) { Show(Who, Line, FString(), Seconds); } }
 
 private:
 	struct FJob { TAtomic<bool> bDone{ false }; bool bOk = false; FString Text; TOptional<EA9Tongue> Tongue; float Sure = 0.f; double Seconds = 0.0; FA9Speech Speech; };

@@ -90,3 +90,5 @@ ENTER   SKIP INTRO|ENTER   SPRING INTRO OVER|ENTER   GİRİŞİ GEÇ
 COLD COCKPIT   # / #   *|KOLDT COCKPIT   # / #   *|SOĞUK KOKPİT   # / #   *
 STICK: CHOOSE   A: USE|PIND: VÆLG   A: BRUG|ÇUBUK: SEÇ   A: KULLAN
 BURN # %   ALT # M|BRÆNDING # %   HØJDE # M|ATEŞLEME % #   YÜKSEKLİK # M
+Project Ares Gate|Project Ares Gate|Project Ares Gate
+Concept Film: Where Aether9 Is Heading|Konceptfilm: hvor Aether9 er på vej hen|Konsept filmi: Aether9 nereye gidiyor

@@ -67,6 +67,37 @@ struct AETHER9_API FA9CrewFlight
 	UPROPERTY() TArray<int32> Crew;
 };
 
+/** Gemide geçen bir konuşma: kimler, hangi gün, oyuncu ne dedi. Her konuşmanın yalnız sonuncusu saklanır. */
+USTRUCT()
+struct AETHER9_API FA9ShipMoment
+{
+	GENERATED_BODY()
+	UPROPERTY() FString Scene;
+	UPROPERTY() FString Topic;
+	UPROPERTY() FString Roles;
+	UPROPERTY() TArray<int32> Cast;
+	UPROPERTY() float Day = 0.f;
+	UPROPERTY() uint8 Choice = 0;
+};
+
+/** İki kişi arasındaki yakınlık, -10..10; -1 oyuncu. Ekranda sayı olarak gösterilmez. */
+USTRUCT()
+struct AETHER9_API FA9ShipBond
+{
+	GENERATED_BODY()
+	UPROPERTY() int32 A = -1;
+	UPROPERTY() int32 B = -1;
+	UPROPERTY() float Value = 0.f;
+};
+
+USTRUCT()
+struct AETHER9_API FA9ShipLife
+{
+	GENERATED_BODY()
+	UPROPERTY() TArray<FA9ShipMoment> Moments;
+	UPROPERTY() TArray<FA9ShipBond> Bonds;
+};
+
 USTRUCT()
 struct AETHER9_API FA9CrewFile
 {
@@ -87,4 +118,5 @@ struct AETHER9_API FA9CrewFile
 	UPROPERTY() TArray<FA9CrewEvent> Events;
 	UPROPERTY() TArray<FA9CrewFlight> Flights;
 	UPROPERTY() int32 FlightCount = 0;
+	UPROPERTY() FA9ShipLife Life;
 };

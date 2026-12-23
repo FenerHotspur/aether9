@@ -188,7 +188,8 @@ const TArray<FA9Film>& UA9FilmSubsystem::All()
 		{ 6, TEXT("The Ground"), TEXT("Low Over the Lunar Surface") },
 		{ 7, TEXT("Orbit"), TEXT("The Craters Pass Below") },
 		{ 8, TEXT("Earthrise"), TEXT("Something Blue Begins to Rise") },
-		{ 9, TEXT("Dust and Light"), TEXT("Before Everything, the Dark") } };
+		{ 9, TEXT("Dust and Light"), TEXT("Before Everything, the Dark") },
+		{ 10, TEXT("Project Ares Gate"), TEXT("Concept Film: Where Aether9 Is Heading") } };
 	return F;
 }
 

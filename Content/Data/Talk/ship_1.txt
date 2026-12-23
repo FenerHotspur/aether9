@@ -1,0 +1,236 @@
+; Gemi sohbetleri 1. Biçim: @ad | yer (any deck galley gym night) | konu | koşul (- , mem:ad , mem:ad.N , bond<0 , bond>1 , trip , dock , fault) | bağ etkisi A-B
+; Satır: rol|English|Dansk|Türkçe   Roller: E mühendis, D doktor, S bilim, L pilot, O yaşam desteği, A B serbest. {A} {E}.. soyadı, {P} oyuncu.
+; Oyuncu: ?1|..  ?2|..  sonra >1 rol|.. ve >2 rol|..  ; *1 ya da *2: oyuncuya güven +1; seçim hafızaya ad.N olarak yazılır.
+@coffee|galley|everyday|-|1
+D|Who made this coffee?|Hvem har lavet den kaffe?|Bu kahveyi kim yaptı?
+E|Why?|Hvorfor?|Neden sordun?
+D|Medical interest.|Lægefaglig interesse.|Tıbbi merak.
+E|It is hot, it is brown, and it is in a bag. That is three out of four.|Den er varm, den er brun, og den er i en pose. Det er tre ud af fire.|Sıcak, kahverengi ve torbada. Dörtte üçü tamam.
+D|What is the fourth?|Hvad er det fjerde?|Dördüncüsü ne?
+E|Coffee.|Kaffe.|Kahve olması.
+D|My mother boiled hers three times. You could stand a spoon in it. I complained every morning for eighteen years.|Min mor kogte sin tre gange. Man kunne stille en ske i den. Jeg brokkede mig hver morgen i atten år.|Annem üç kere kaynatırdı. Kaşığı diksen dururdu. On sekiz yıl her sabah söylendim.
+E|And now?|Og nu?|Şimdi?
+D|Now I would pay a month of salary for one cup.|Nu ville jeg give en måneds løn for én kop.|Şimdi bir fincanına bir aylık maaş veririm.
+?1|I will make the next one. Tell me how she did it.|Jeg laver den næste. Fortæl, hvordan hun gjorde.|Sıradakini ben yaparım. Annen nasıl yapıyordu, anlat.
+?2|It is only coffee.|Det er kun kaffe.|Altı üstü kahve.
+>1 D|Three times, and you never walk away from it. That was the rule. For the coffee, and I think for us.|Tre gange, og man går aldrig fra den. Det var reglen. For kaffen, og jeg tror også for os.|Üç kere, ve başından hiç ayrılmazsın. Kural buydu. Kahve için; galiba bizim için de.
+>2 D|Yes. That is what I said too, when I was eighteen.|Ja. Det sagde jeg også, da jeg var atten.|Evet. On sekiz yaşındayken ben de öyle derdim.
+*1
+@coffee2|galley|everyday|mem:coffee.1|1
+D|Three times. I can smell it from the tunnel. You remembered.|Tre gange. Jeg kan lugte det fra tunnelen. Du huskede det.|Üç kere kaynamış. Kokusu tünelden geliyor. Hatırlamışsın.
+E|It is terrible.|Den er forfærdelig.|Berbat olmuş.
+D|It is exactly as terrible as it should be. Leave me alone with it for a minute.|Den er præcis så forfærdelig, som den skal være. Lad mig være alene med den et øjeblik.|Tam olması gerektiği kadar berbat. Bir dakika bizi yalnız bırak.
+@noise|deck|work|-|0
+E|Be quiet for a moment.|Vær stille et øjeblik.|Bir saniye sessiz ol.
+S|What is it?|Hvad er der?|Ne oldu?
+E|Nothing. That is the problem. There is a fan behind this wall that always clicks. It has stopped clicking.|Ingenting. Det er problemet. Der sidder en ventilator bag væggen, som altid klikker. Den er holdt op.|Hiçbir şey. Sorun da bu. Bu duvarın arkasında hep tıklayan bir fan var. Tıklamayı kesti.
+S|Is that not good?|Er det ikke godt?|İyi bir şey değil mi?
+E|Machines do not get better by themselves. Wait. There. Click.|Maskiner bliver ikke raske af sig selv. Vent. Der. Klik.|Makine kendi kendine iyileşmez. Dur. İşte. Tık.
+S|You are smiling.|Du smiler.|Gülümsüyorsun.
+E|I am not. It is a very ugly sound.|Det gør jeg ikke. Det er en meget grim lyd.|Gülümsemiyorum. Çok çirkin bir ses.
+S|You named it, did you not?|Du har givet den et navn, ikke?|Ona ad taktın, değil mi?
+E|That is none of your business. His name is Otto.|Det kommer ikke dig ved. Han hedder Otto.|Seni ilgilendirmez. Adı Otto.
+@otto2|any|work|mem:noise|1
+S|How is Otto today?|Hvordan har Otto det i dag?|Otto bugün nasıl?
+E|Clicking.|Han klikker.|Tıklıyor.
+S|I wrote to my sister about him. She has asked for a photograph.|Jeg skrev til min søster om ham. Hun vil gerne have et billede.|Kız kardeşime yazdım onu. Fotoğrafını istiyor.
+E|He is a bearing. In a tube. In the dark.|Han er et leje. I et rør. I mørket.|O bir rulman. Bir borunun içinde. Karanlıkta.
+S|She said he sounds lonely.|Hun sagde, han lyder ensom.|Yalnız birine benziyor dedi.
+E|Tell her he has company.|Sig til hende, at han har selskab.|Söyle ona, yalnız değil.
+@window|deck|earth|-|1
+S|Come here. You have to see this before it goes.|Kom her. Du må se det, før det forsvinder.|Gel buraya. Kaybolmadan görmen lazım.
+L|I have looked out of windows for a living for years.|Jeg har levet af at se ud ad vinduer i årevis.|Ben yıllardır pencereden bakarak para kazanıyorum.
+S|You looked at instruments. The window was beside them. Look.|Du så på instrumenter. Vinduet sad ved siden af. Se.|Sen göstergelere bakıyordun. Pencere yanlarındaydı. Bak.
+L|All right. It is small.|Godt så. Den er lille.|Peki. Küçükmüş.
+S|Everyone you ever met is in there. Everyone who was ever rude to you.|Alle, du nogensinde har mødt, er derinde. Alle, der har været uforskammet over for dig.|Tanıdığın herkes orada. Sana kabalık eden herkes de.
+L|I can cover the lot with my thumb.|Jeg kan dække dem alle med tommelfingeren.|Hepsini başparmağımla kapatabiliyorum.
+S|Everybody does that. Nobody keeps the thumb there for long.|Det gør alle. Ingen holder tommelfingeren der ret længe.|Herkes bunu yapıyor. Kimse parmağını orada uzun tutmuyor.
+L|No. You are right. You want to see if it is still there.|Nej. Du har ret. Man vil se, om den stadig er der.|Evet. Haklısın. İnsan hâlâ yerinde mi diye bakmak istiyor.
+@fear|night|deep|-|2
+A|Are you awake?|Er du vågen?|Uyanık mısın?
+B|No.|Nej.|Hayır.
+A|Good. Do you ever think about it? The wall is as thick as my hand, and after that there is nothing.|Godt. Tænker du nogensinde på det? Væggen er så tyk som min hånd, og bagefter er der ingenting.|İyi. Hiç düşünüyor musun? Duvar elim kadar kalın, ondan sonrası hiçlik.
+B|I think about it when I clean my teeth. Never when I work.|Jeg tænker på det, når jeg børster tænder. Aldrig når jeg arbejder.|Diş fırçalarken düşünüyorum. Çalışırken hiç.
+A|What do you do then?|Hvad gør du så?|O zaman ne yapıyorsun?
+B|I finish my teeth.|Jeg børster færdig.|Dişimi fırçalamayı bitiriyorum.
+A|That is not much of an answer.|Det er ikke meget af et svar.|Pek bir cevap sayılmaz.
+B|It is the only one I have. My father was a diver. He said the fear is a dog. You do not send it away. You teach it where to sit.|Det er det eneste, jeg har. Min far var dykker. Han sagde, at frygten er en hund. Man jager den ikke væk. Man lærer den, hvor den skal sidde.|Elimdeki tek cevap bu. Babam dalgıçtı. Korku bir köpektir, derdi. Kovmazsın, nerede oturacağını öğretirsin.
+A|And yours sits?|Og sidder din?|Seninki oturuyor mu?
+B|Mostly. Tonight it is beside your bed, I think.|For det meste. I nat ligger den vist ved din seng.|Çoğu zaman. Bu gece galiba senin yatağının yanında.
+A|Then leave it there. I do not mind the company.|Så lad den ligge. Jeg har ikke noget imod selskabet.|Kalsın o zaman. Yanımda olması kötü değil.
+@fear2|any|deep|mem:fear|1
+B|How did you sleep?|Hvordan sov du?|Nasıl uyudun?
+A|The dog snored.|Hunden snorkede.|Köpek horladı.
+B|He does that. It means he likes you.|Det gør han. Det betyder, at han kan lide dig.|Huyudur. Seni sevdi demektir.
+@potato|galley|science|-|0
+S|If you could grow one thing on Mars, what would it be?|Hvis du kunne dyrke én ting på Mars, hvad skulle det være?|Mars'ta tek bir şey yetiştirebilsen ne olurdu?
+O|Beans. Protein, and they put nitrogen back into the soil.|Bønner. Protein, og de giver kvælstof tilbage til jorden.|Fasulye. Protein verir, toprağa azot da kazandırır.
+S|I did not ask for a report. What would you grow?|Jeg bad ikke om en rapport. Hvad ville du dyrke?|Rapor istemedim. Sen ne yetiştirirdin?
+O|Strawberries.|Jordbær.|Çilek.
+S|There. Was that so hard?|Der kom det. Var det så svært?|İşte. Zor muydu bu kadar?
+O|They need light, warm roots and somebody to brush the flowers, because there are no bees. It would be a silly amount of work.|De skal have lys, varme rødder og en, der børster blomsterne, for der er ingen bier. Det ville være tåbeligt meget arbejde.|Işık ister, köküne sıcak ister, arı olmadığı için çiçeği tek tek fırçalayacak biri ister. Saçma sapan bir emek.
+S|I will brush the flowers.|Jeg børster blomsterne.|Çiçekleri ben fırçalarım.
+O|You will eat them before they are ripe.|Du spiser dem, før de er modne.|Olgunlaşmadan yersin sen onları.
+S|That is a separate experiment.|Det er et andet forsøg.|O ayrı bir deney.
+@argue|deck|dispute|-|-2
+E|You moved my checklist.|Du har flyttet min tjekliste.|Kontrol listemin yerini değiştirmişsin.
+L|It was floating across the throttle.|Den svævede hen over gashåndtaget.|Gaz kolunun üstünde uçuyordu.
+E|It was clipped to the rail. I clipped it. I know what I clip.|Den sad fast på skinnen. Jeg satte den fast. Jeg ved, hvad jeg sætter fast.|Raya takılıydı. Ben taktım. Ne taktığımı bilirim.
+L|Then the clip is bad. Do you want to discuss the clip or do you want the list?|Så er klemmen dårlig. Vil du diskutere klemmen, eller vil du have listen?|O zaman mandal bozuk. Mandalı mı konuşalım, listeyi mi istiyorsun?
+E|I want people to ask before they touch things I will need in the dark.|Jeg vil have, at folk spørger, før de rører ting, jeg får brug for i mørke.|Karanlıkta elimi uzatacağım şeylere dokunmadan önce sorulmasını istiyorum.
+L|Fine.|Fint.|Peki.
+E|Fine.|Fint.|Peki.
+?1|{E} is right. In the dark, things must be where you left them.|{E} har ret. I mørke skal tingene være, hvor man lagde dem.|{E} haklı. Karanlıkta her şey bırakıldığı yerde olmalı.
+?2|{L} is right. Nothing may float near the throttle.|{L} har ret. Intet må svæve nær gashåndtaget.|{L} haklı. Gaz kolunun yanında hiçbir şey uçamaz.
+>1 L|Understood. Next time I ask. And I will find you a better clip.|Forstået. Næste gang spørger jeg. Og jeg finder en bedre klemme til dig.|Anlaşıldı. Bir dahakine sorarım. Sana daha iyi bir mandal da bulurum.
+>2 E|Then I need a better clip. You could have said that first.|Så skal jeg have en bedre klemme. Det kunne du have sagt først.|O zaman bana daha iyi bir mandal lazım. Baştan bunu söyleseydin ya.
+@sorry|any|repair|mem:argue|3
+L|I made you something.|Jeg har lavet noget til dig.|Sana bir şey yaptım.
+E|What is it?|Hvad er det?|Nedir bu?
+L|A clip. I tested it for an hour. I shook it, I kicked it, I put it in front of the fan.|En klemme. Jeg testede den i en time. Jeg rystede den, sparkede til den og satte den foran ventilatoren.|Mandal. Bir saat denedim. Salladım, tekmeledim, fanın önüne koydum.
+E|You drilled the edges smooth.|Du har slebet kanterne glatte.|Kenarlarını yuvarlatmışsın.
+L|You have gloves on in the dark. I thought they might catch.|Du har handsker på i mørke. Jeg tænkte, de kunne hænge fast.|Karanlıkta eldivenin oluyor. Takılır diye düşündüm.
+E|I was tired the other day. That is a reason. It is not an excuse.|Jeg var træt forleden. Det er en grund. Det er ikke en undskyldning.|Geçen gün yorgundum. Bu bir sebep, mazeret değil.
+L|I moved your list without asking. That is neither.|Jeg flyttede din liste uden at spørge. Det er ingen af delene.|Ben de sormadan listeni aldım. Bu ikisi de değil.
+E|Thank you. It is a good clip.|Tak. Det er en god klemme.|Sağ ol. İyi mandal.
+@radiation|galley|science|-|0
+S|Close your eyes. In the dark, do you ever see a small flash?|Luk øjnene. Ser du nogensinde et lille glimt i mørket?|Gözlerini kapat. Karanlıkta hiç küçük bir çakma görüyor musun?
+D|Yes. A streak, sometimes. I thought I was tired.|Ja. En stribe, nogle gange. Jeg troede, jeg var træt.|Evet. Bazen bir çizgi. Yorgunum sandım.
+S|Cosmic rays. A nucleus from some dead star goes through your eye. The Apollo crews reported the same.|Kosmisk stråling. En atomkerne fra en død stjerne går gennem dit øje. Apollo-besætningerne fortalte det samme.|Kozmik ışın. Ölmüş bir yıldızdan gelen bir çekirdek gözünden geçiyor. Apollo ekipleri de aynısını anlatmıştı.
+D|That is beautiful and I would like it to stop.|Det er smukt, og jeg vil gerne have, at det holder op.|Çok güzel ve dursun istiyorum.
+S|It travelled for millions of years and it ended in you.|Den rejste i millioner af år og endte i dig.|Milyonlarca yıl yol geldi ve sende bitti.
+D|As a doctor I find that rude.|Som læge synes jeg, det er uhøfligt.|Bir doktor olarak bunu kabalık sayıyorum.
+S|We count them. You get a number every month.|Vi tæller dem. Du får et tal hver måned.|Sayıyoruz zaten. Her ay sana bir sayı veriliyor.
+D|I know the number. I write it into five files, and one of them is mine.|Jeg kender tallet. Jeg skriver det i fem journaler, og én af dem er min egen.|Sayıyı biliyorum. Beş dosyaya yazıyorum, biri benimki.
+@letters|night|family|-|2
+A|You write every evening. Who to?|Du skriver hver aften. Til hvem?|Her akşam yazıyorsun. Kime?
+B|My daughter. She is seven. She asks practical questions.|Min datter. Hun er syv. Hun stiller praktiske spørgsmål.|Kızıma. Yedi yaşında. Pratik sorular soruyor.
+A|Such as?|Som for eksempel?|Mesela?
+B|If a tear falls, where does it go. I had to go and find out.|Hvis man græder, hvor falder tåren så hen. Jeg måtte finde ud af det.|Ağlarsan gözyaşı nereye düşer. Gidip öğrenmem gerekti.
+A|And where does it go?|Og hvor falder den hen?|Nereye düşüyormuş?
+B|Nowhere. It stays on your eye and grows, until you wipe it off yourself.|Ingen steder. Den bliver på øjet og vokser, til man selv tørrer den væk.|Hiçbir yere. Gözünde kalıp büyüyor, sen silene kadar.
+A|Did you tell her how you know?|Fortalte du hende, hvor du ved det fra?|Nereden bildiğini söyledin mi?
+B|I told her it was science.|Jeg sagde, det var videnskab.|Bilim dedim.
+?1|She will know. Children do. Write her the true one too.|Hun ved det godt. Det gør børn. Skriv også det sande brev.|Anlar. Çocuklar anlar. Doğrusunu da yaz ona.
+?2|It was science.|Det var videnskab.|Bilimdi zaten.
+>1 B|Perhaps tomorrow. When she is a day older.|Måske i morgen. Når hun er en dag ældre.|Belki yarın. Bir gün daha büyüyünce.
+>2 B|Yes. A very small experiment. One person, one night.|Ja. Et meget lille forsøg. Én person, én nat.|Evet. Çok küçük bir deney. Bir kişi, bir gece.
+*1
+@letters2|galley|family|mem:letters.1|2
+B|I sent her the true one.|Jeg sendte hende det sande brev.|Doğrusunu gönderdim.
+A|And?|Og?|Ne dedi?
+B|She answered in one line. She says I should keep a towel by the bed, because then it is not a problem.|Hun svarede på én linje. Hun siger, jeg skal have et håndklæde ved sengen, for så er det ikke noget problem.|Tek satır yazmış. Yatağın yanına havlu koy, o zaman sorun olmaz, diyor.
+A|She should have your job.|Hun burde have dit arbejde.|Senin işini o yapmalı.
+B|In twenty years she will. I am keeping the seat warm.|Det får hun om tyve år. Jeg holder bare sædet varmt.|Yirmi yıla yapar. Ben koltuğu sıcak tutuyorum.
+@exercise|gym|health|-|1
+D|Two more.|To mere.|İki tane daha.
+E|You said two more four minutes ago.|Du sagde to mere for fire minutter siden.|Dört dakika önce de iki tane daha demiştin.
+D|I am a doctor. My numbers are encouraging, not exact.|Jeg er læge. Mine tal er opmuntrende, ikke nøjagtige.|Ben doktorum. Sayılarım kesin değil, teşvik edicidir.
+E|I am an engineer. I counted fourteen.|Jeg er ingeniør. Jeg talte fjorten.|Ben mühendisim. On dört saydım.
+D|Your hip does not care what you counted. It wants load. Without it you lose bone every month.|Din hofte er ligeglad med, hvad du talte. Den vil have belastning. Uden den mister du knogle hver måned.|Kalçan ne saydığına bakmaz. Yük ister. Yük yoksa her ay kemik kaybedersin.
+E|Does it work, all this?|Virker det, alt det her?|Bütün bunlar işe yarıyor mu?
+D|People who did it walked away from the capsule. People who did not were carried.|De, der gjorde det, gik væk fra kapslen. De, der ikke gjorde, blev båret.|Yapanlar kapsülden yürüyerek çıktı. Yapmayanlar taşındı.
+E|Two more.|To mere.|İki tane daha.
+D|That is my patient.|Sådan en patient vil jeg have.|İşte benim hastam.
+@sweat|gym|joke|-|0
+L|There is a ball of sweat on your back the size of an egg.|Der sidder en svedkugle på størrelse med et æg på din ryg.|Sırtında yumurta kadar bir ter topu var.
+O|Do not touch it. That is tomorrow's tea.|Rør den ikke. Det er i morgens te.|Dokunma. O yarının çayı.
+L|You say that to everyone who joins the ship.|Det siger du til alle, der kommer om bord.|Bunu gemiye her gelene söylüyorsun.
+O|Because it is true for everyone who joins the ship. The water goes round. There is no other water.|Fordi det gælder for alle, der kommer om bord. Vandet går i ring. Der er ikke andet vand.|Çünkü gemiye her gelen için doğru. Su dönüp duruyor. Başka su yok.
+L|I was happier before I knew you.|Jeg var gladere, før jeg kendte dig.|Seni tanımadan önce daha mutluydum.
+O|You were drinking the same water. You were only less informed.|Du drak det samme vand. Du var bare dårligere oplyst.|Aynı suyu içiyordun. Sadece haberin yoktu.
+@map|deck|navigation|-|0
+S|Show me where Mars is.|Vis mig, hvor Mars er.|Mars'ın yerini göster.
+L|There. And that is where it is no use to us.|Der. Og der har vi ingen brug for den.|Şurada. Orada olması da işimize yaramıyor.
+S|Why not?|Hvorfor ikke?|Neden?
+L|Because it will not be there when we arrive. We aim at an empty place, and the planet comes to meet us.|Fordi den ikke er der, når vi kommer. Vi sigter mod et tomt sted, og planeten kommer os i møde.|Vardığımızda orada olmayacak. Boş bir yere nişan alıyoruz, gezegen bizi karşılamaya geliyor.
+S|You make it sound like an appointment.|Du får det til at lyde som en aftale.|Randevu gibi anlatıyorsun.
+L|It is. And it never waits.|Det er det. Og den venter aldrig.|Öyle zaten. Ve hiç beklemez.
+S|Have you ever missed one?|Er du nogensinde kommet for sent?|Hiç kaçırdığın oldu mu?
+L|My own wedding, by forty minutes. There was fog.|Til mit eget bryllup, fyrre minutter. Der var tåge.|Kendi düğünümü, kırk dakikayla. Sis vardı.
+@meaning|night|philosophy|-|2
+B|Why did you say yes to this?|Hvorfor sagde du ja til det her?|Buna neden evet dedin?
+A|The form had a box. Yes or no.|Der var en rubrik i skemaet. Ja eller nej.|Formda bir kutu vardı. Evet ya da hayır.
+B|I am asking.|Jeg spørger rigtigt.|Ciddi soruyorum.
+A|When I was a child I saw a light move across the sky, and my grandmother said there were people in it. She said it as if she was telling me it would rain.|Som barn så jeg et lys bevæge sig over himlen, og min bedstemor sagde, at der var mennesker i det. Hun sagde det, som om hun fortalte, at det blev regnvejr.|Çocukken gökte kayan bir ışık gördüm. Ninem içinde insanlar var dedi. Yağmur yağacak der gibi söyledi.
+B|And you wanted to be in the light.|Og du ville være inde i lyset.|Sen de o ışığın içinde olmak istedin.
+A|No. I wanted to know if they could see us. I have wondered for thirty years.|Nej. Jeg ville vide, om de kunne se os. Det har jeg tænkt på i tredive år.|Hayır. Bizi görüyorlar mı, onu merak ettim. Otuz yıldır merak ediyorum.
+B|And can they?|Og kan de?|Görüyorlar mıymış?
+A|Not one person. Not one house. But I wave. Every time we pass, I wave.|Ikke et eneste menneske. Ikke et eneste hus. Men jeg vinker. Hver gang vi passerer, vinker jeg.|Tek bir insanı bile göremiyorsun. Tek bir evi bile. Ama el sallıyorum. Her geçişte sallıyorum.
+@wave2|deck|philosophy|mem:meaning|1
+B|I waved this morning.|Jeg vinkede i morges.|Bu sabah el salladım.
+A|Who to?|Til hvem?|Kime?
+B|I did not know. I just did it. Then I felt foolish, and then I did it again.|Det vidste jeg ikke. Jeg gjorde det bare. Så følte jeg mig dum, og så gjorde jeg det igen.|Bilmiyorum. Salladım işte. Sonra kendimi aptal hissettim, sonra bir daha salladım.
+A|That is how it starts.|Sådan begynder det.|İşte böyle başlıyor.
+@chess|galley|joke|-|1
+L|You cannot move the bishop like that.|Du kan ikke flytte løberen sådan.|Fili öyle oynatamazsın.
+D|I did not. It drifted.|Det gjorde jeg ikke. Den drev.|Ben oynatmadım. Kaydı.
+L|The pieces have magnets.|Brikkerne har magneter.|Taşların altında mıknatıs var.
+D|Then it wanted to go.|Så ville den gerne selv.|O zaman kendi gitmek istemiş.
+L|You have cheated at every game since we met.|Du har snydt i hvert spil, siden vi mødtes.|Tanıştığımızdan beri her oyunda hile yaptın.
+D|I have lost at every game since we met. If I am cheating, I am also a very poor cheat.|Jeg har tabt hvert spil, siden vi mødtes. Hvis jeg snyder, er jeg også en meget dårlig snyder.|Tanıştığımızdan beri her oyunu kaybettim. Hile yapıyorsam onu da beceremiyorum.
+L|Put the bishop back.|Sæt løberen tilbage.|Fili yerine koy.
+D|It likes it there.|Den kan lide at stå der.|Orayı sevdi.
+@tired|any|health|-|1
+D|When did you last sleep a whole night?|Hvornår sov du sidst en hel nat?|En son ne zaman bütün gece uyudun?
+E|Define whole.|Definer hel.|Bütünü tanımla.
+D|I see. And how often do you check the panel instead of sleeping?|Jeg forstår. Og hvor tit tjekker du panelet i stedet for at sove?|Anladım. Uyumak yerine paneli kaç kere kontrol ediyorsun?
+E|Twice. Three times. It is on my way.|To gange. Tre. Det ligger på vejen.|İki. Üç. Yolumun üstünde.
+D|It is not on your way to anything. You sleep on the other side.|Det ligger ikke på vejen til noget. Du sover i den anden ende.|Hiçbir yolun üstünde değil. Sen öbür uçta uyuyorsun.
+E|If I look, I know. If I do not look, I lie there and build faults in my head.|Hvis jeg kigger, ved jeg det. Hvis jeg ikke kigger, ligger jeg og bygger fejl i hovedet.|Bakarsam biliyorum. Bakmazsam yatıp kafamda arıza üretiyorum.
+?1|I will take the night check this week. Sleep.|Jeg tager nattjekket i denne uge. Sov.|Bu hafta gece kontrolü bende. Sen uyu.
+?2|You know the panel best. Keep an eye on it.|Du kender panelet bedst. Hold øje med det.|Paneli en iyi sen bilirsin. Gözün üstünde olsun.
+>1 E|You will write down the bus voltage?|Skriver du busspændingen ned?|Bara gerilimini yazacak mısın?
+>1 D|{P} will write down the bus voltage. Go to bed.|{P} skriver busspændingen ned. Gå i seng.|{P} yazar. Hadi yatağa.
+>2 D|That was not the help I was hoping for.|Det var ikke den hjælp, jeg håbede på.|Beklediğim yardım bu değildi.
+*1
+@tired2|any|health|mem:tired.1|2
+E|I slept six hours.|Jeg sov seks timer.|Altı saat uyudum.
+D|Say it again. I want to write it down slowly.|Sig det igen. Jeg vil skrive det langsomt ned.|Bir daha söyle. Yavaş yavaş yazmak istiyorum.
+E|Six. And your handwriting is unreadable, {P}, but the voltage was right.|Seks. Og din håndskrift kan ikke læses, {P}, men spændingen passede.|Altı. Ve el yazın okunmuyor {P}, ama gerilim doğruydu.
+@music|galley|everyday|-|1
+O|What is that you are humming?|Hvad er det, du nynner?|Ne mırıldanıyorsun?
+S|Was I humming?|Nynnede jeg?|Mırıldanıyor muydum?
+O|For two hours. The same four notes.|I to timer. De samme fire toner.|İki saattir. Aynı dört nota.
+S|I do not know the rest. My grandfather whistled it when he repaired nets. He always stopped there.|Jeg kender ikke resten. Min farfar fløjtede den, når han reparerede net. Han stoppede altid der.|Gerisini bilmiyorum. Dedem ağ onarırken ıslıkla çalardı. Hep orada keserdi.
+O|Perhaps he did not know the rest either.|Måske kendte han heller ikke resten.|Belki o da gerisini bilmiyordu.
+S|I had never thought of that.|Det har jeg aldrig tænkt på.|Bunu hiç düşünmemiştim.
+O|Go on, then. I had got used to it.|Så fortsæt bare. Jeg var ved at vænne mig til det.|Devam et hadi. Alışmıştım.
+@return|night|deep|bond>1|2
+A|What will you do on the first day back?|Hvad vil du gøre den første dag hjemme?|Döndüğün ilk gün ne yapacaksın?
+B|Stand in the rain without a coat. And you?|Stå i regnen uden frakke. Og du?|Paltosuz yağmurda duracağım. Sen?
+A|I will drop something. A cup. I miss things falling.|Jeg vil tabe noget. En kop. Jeg savner, at ting falder.|Bir şey düşüreceğim. Bir fincan. Nesnelerin düşmesini özledim.
+B|They will think you are ill.|De tror, du er syg.|Hasta sanacaklar.
+A|They will bring me another cup.|De henter en ny kop til mig.|Yeni bir fincan getirecekler.
+B|Will we still talk, do you think? Afterwards?|Tror du, vi stadig taler sammen? Bagefter?|Sence yine konuşur muyuz? Sonrasında?
+A|I know how you breathe when you are asleep. I do not think you get rid of a person after that.|Jeg ved, hvordan du trækker vejret, når du sover. Jeg tror ikke, man slipper af med et menneske efter det.|Uyurken nasıl nefes aldığını biliyorum. Bundan sonra insan insandan kurtulamaz bence.
+@silence|any|friction|bond<0|1
+A|You have not said a word since breakfast.|Du har ikke sagt et ord siden morgenmaden.|Kahvaltıdan beri tek kelime etmedin.
+B|I have nothing to say.|Jeg har ikke noget at sige.|Söyleyecek bir şeyim yok.
+A|In a house I would go for a walk now. Here I can go eleven metres.|I et hus ville jeg gå en tur nu. Her kan jeg komme elleve meter.|Evde olsak şimdi yürüyüşe çıkardım. Burada on bir metre gidebiliyorum.
+B|Then go eleven metres.|Så gå elleve meter.|O zaman on bir metre git.
+A|I did. I came back.|Det gjorde jeg. Jeg kom tilbage.|Gittim. Geri geldim.
+B|I am not angry with you. I am tired of the same four walls, and you are standing in front of one of them.|Jeg er ikke vred på dig. Jeg er træt af de samme fire vægge, og du står foran den ene.|Sana kızgın değilim. Aynı dört duvardan bıktım, sen de birinin önünde duruyorsun.
+A|I can stand in front of another one.|Jeg kan stille mig foran en anden.|Başka birinin önünde durabilirim.
+B|That was almost funny. Stay. I will make tea.|Det var næsten sjovt. Bliv her. Jeg laver te.|Neredeyse komikti. Kal. Çay yapayım.
+; T: konuşulan üçüncü kişi. {past} {good} {seen} onun dosyasından gelir; her kişi için bir kez kurulur.
+@file|any|gossip|third|0
+A|Have you read {T}'s file?|Har du læst {T}s mappe?|{T} hakkındaki dosyayı okudun mu?
+B|We are not supposed to talk about each other's files.|Vi må ikke tale om hinandens mapper.|Birbirimizin dosyasını konuşmamamız gerekiyor.
+A|I know. {past}|Det ved jeg godt. {past}|Biliyorum. {past}
+B|Nobody ever says that at dinner.|Det nævner ingen over aftensmaden.|Bunu yemekte hiç anlatmadı.
+A|Would you?|Ville du?|Sen olsan anlatır mıydın?
+B|No. I would wait until somebody asked.|Nej. Jeg ville vente, til nogen spurgte.|Hayır. Biri sorana kadar beklerdim.
+A|Then ask.|Så spørg.|Sor o zaman.
+@seen|any|gossip|third|1
+B|What do you make of {T}, honestly?|Hvad synes du ærligt talt om {T}?|{T} hakkında dürüstçe ne düşünüyorsun?
+A|One thing stayed with me from the selection. {seen}|Én ting fra udvælgelsen blev hængende. {seen}|Seçmelerden aklımda bir şey kaldı. {seen}
+B|Is that good or bad?|Er det godt eller skidt?|Bu iyi mi, kötü mü?
+A|It is a person. I have stopped sorting them.|Det er et menneske. Jeg er holdt op med at sortere dem.|İnsan işte. İyi kötü diye ayırmayı bıraktım.
+@trust|deck|work|third|1
+A|If it goes wrong tonight, who do you want beside you?|Hvis det går galt i nat, hvem vil du så have ved siden af dig?|Bu gece bir şey ters giderse yanında kimi istersin?
+B|Is this a test?|Er det en prøve?|Sınav mı bu?
+A|It is a long shift.|Det er en lang vagt.|Uzun bir nöbet.
+B|{T}. {good}|{T}. {good}|{T}. {good}
+A|Not me?|Ikke mig?|Ben değil yani?
+B|You are already here.|Du er her jo allerede.|Sen zaten buradasın.

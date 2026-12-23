@@ -1386,6 +1386,8 @@ ENTER   SKIP INTRO	ENTER   SPRING INTRO OVER
 COLD COCKPIT   # / #   *	KOLDT COCKPIT   # / #   *
 STICK: CHOOSE   A: USE	PIND: VÆLG   A: BRUG
 BURN # %   ALT # M	BRÆNDING # %   HØJDE # M
+Project Ares Gate	Projekt Ares Gate
+Concept Film: Where Aether9 Is Heading	Konceptfilm: hvor Aether9 er på vej hen
 Written paper:	Skriftlig prøve:
 Pinpoint	Præcision
 Steep	Stejl
@@ -3630,7 +3632,6 @@ Base Log	Baselog
 Operation Dark Horizon	Operation Dark Horizon
 Authorized	Godkendt
 Locked, # of #	Låst, # af #
-Project Ares Gate	Projekt Ares Gate
 Rest until something happens	Hvil, til der sker noget
 Time runs fast	Tiden går hurtigt
 *: done	*: klaret
