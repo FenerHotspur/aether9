@@ -33,3 +33,23 @@ No way to Mars found|Ingen vej til Mars fundet|Mars'a yol bulunamadı
 Four places, nobody yet|Fire pladser, ingen endnu|Dört yer var, henüz kimse yok
 Certify a crew in the Crew Selection Center|Godkend et hold i Crew Selection Center|Mürettebat merkezinde bir ekibi sertifikalandır
 Your certified crew|Dit godkendte hold|Sertifikalı ekibin
+COOLING WATER #%|kølevand #%|soğutma suyu %#
+SUIT BATTERY #%|dragtbatteri #%|elbise aküsü %#
+ROVER BATTERY #%|månebilens batteri #%|gezici aküsü %#
+No cooling: emergency oxygen flow. Walk, do not run|Ingen køling: nødstrøm af ilt. Gå, løb ikke|Soğutma yok: acil oksijen akışı. Yürü, koşma
+Walk-back limit: turn around now|Grænsen for at gå hjem: vend om nu|Yürüyerek dönüş sınırı: şimdi geri dön
+CERTIFICATES|CERTIFIKATER|SERTİFİKALAR
+Spacecraft crew member|Besætningsmedlem|Uzay aracı mürettebatı
+Finish mission training|Afslut missionstræningen|Görev eğitimini bitir
+Lunar landing pilot|Månelandingspilot|Ay iniş pilotu
+Land on the Moon as pilot or commander|Land på Månen som pilot eller kaptajn|Pilot ya da komutan olarak Ay'a in
+Rendezvous pilot|Rendezvouspilot|Kenetlenme pilotu
+Dock once as pilot or commander|Dok én gang som pilot eller kaptajn|Pilot ya da komutan olarak bir kez kenetlen
+Qualified flight engineer|Godkendt flyingeniør|Yetkili uçuş mühendisi
+Solve one fault in flight or at the base|Løs én fejl i rummet eller på basen|Uçuşta ya da üste bir arıza çöz
+Flight surgeon in space|Rumlæge|Uzay hekimi
+Look after a crew on one flight|Pas på et hold på én flyvning|Bir uçuşta ekibe bak
+Lunar field geologist|Feltgeolog på Månen|Ay saha jeoloğu
+Bring back samples from the Moon|Bring prøver hjem fra Månen|Ay'dan örnek getir
+Mars expedition qualified|Godkendt til Mars|Mars seferine uygun
+Three safe flights, life support at working level, full medical clearance|Tre sikre flyvninger, livsstøtte på brugsniveau, fuld lægegodkendelse|Üç güvenli uçuş, yeterli yaşam desteği, tam sağlık onayı

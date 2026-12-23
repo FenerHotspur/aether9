@@ -19,7 +19,8 @@ The owner's rule of 23 December 2026: evidence, model, simplifications, limits, 
 | Greenhouse | light energy of 9 kW | feeds about 1.8 people | yield is an estimate, no crop failure | self-test | simplified |
 | Oxygen from soil | published laboratory tests | about 30 to 45 kWh a kg | scale is a guess | self-test | simplified |
 | Printed buildings | laboratory and field demonstrations | mass and time for each layer | speed and robots are invented | self-test | story, on real research |
-| Suit | Apollo, about seven hours | 25 minutes of oxygen | time is shortened for play | automatic walks | simplified, must be said in the game |
+| Suit | Apollo, about seven hours; an emergency oxygen flow also cooled the astronaut | 25 minutes of oxygen, cooling water and battery. Running uses water fastest. Without cooling the emergency flow uses oxygen 2.5 times as fast. A warning comes when the way back on foot takes more oxygen than is left | time is shortened for play; the rates are game values | automatic walks | simplified, the shortened time must be said in the game |
+| Rover battery | Apollo rover: 92 km design range | 9 km, uphill costs up to four times more, slow below 10 %, charges at the lander or base | range shortened with the suit time; the Apollo rover could not be charged | to be tested in the game | simplified |
 | Wear and faults at the base | - | life of a part, condition, cold, dust, landings | part lives are guesses | self-test | simplified |
 | Crew health, radiation | `HEALTH_AND_RADIATION.md` | see there | see there | self-test | simplified |
 | ITV-01 | NASA and ORNL studies, `ITV01_RESEARCH.md` | masses, two engines, numerical path | a concept; nothing like it was built | self-test | story, on real studies |

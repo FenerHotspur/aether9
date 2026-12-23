@@ -58,6 +58,8 @@ public:
 	void FacePitch(float InPitch) { Pitch = InPitch; }
 	/** Yalnız sınama: eline paket ver ya da kullanma hareketi yaptır. */
 	void TestHands(bool bLoad);
+	/** Yalnız sınama: elbisenin değerleri; dönüş durum satırı. */
+	FString TestSuit(const TArray<FString>& Args);
 
 private:
 	enum class EGoal : uint8 { Sample, TakePackage, PlaceStation, PlaceSeismo, PlaceFlag, Inspect, Return };
@@ -97,6 +99,11 @@ private:
 	FVector InspectAt = FVector::ZeroVector;
 	float Yaw = 0.f, Pitch = -6.f;
 	float Oxygen = 1.f;
+	/** Soğutma suyu ve elbise aküsü. Biri bitince acil oksijen akışı soğutur: oksijen 2,5 kat hızlı biter (Apollo'nun acil oksijen paketi gibi). */
+	float Cooling = 1.f, SuitCell = 1.f;
+	bool bPurge = false, bTurnBack = false;
+	/** En yakın hava, cm. */
+	double AirAway() const;
 	float Used = 0.f;
 	float Clock = 0.f;
 	float Stride = 0.f;

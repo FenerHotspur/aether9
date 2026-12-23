@@ -462,8 +462,17 @@ void UA9CrewWidget::PaintDossier(FPen& P) const
 		Y = P.Head(R, Y + 14.f, 490.f, TEXT("CAREER"));
 		P.Text(R, Y, FString::Printf(TEXT("Flights: %d, safe: %d"), Flown, A9Crew::FlightsOf(*F, Person, true)), 17.f, EkInk);
 		P.Text(R + 490.f, Y, A9Crew::RankName(*F, Person), 17.f, EkGood, 1.f, 0, 0, 260.f);
+		Y += 27.f;
 	}
 	const float By = EkY + EkH - 150.f;
+	if (F->Prime.Contains(Person) || F->Backup.Contains(Person))
+	{
+		// Kazanılmış belgeler ve bir sonrakinin koşulu; sığmayan yazılmaz.
+		const TArray<A9Crew::FPaper> All = A9Crew::Papers(*F, Person);
+		if (Y + 90.f < By - 40.f) { Y = P.Head(R, Y + 14.f, 490.f, TEXT("CERTIFICATES")); }
+		for (const A9Crew::FPaper& X : All) { if (X.bHeld && Y + 46.f < By - 40.f) { P.Text(R, Y, X.Name, 16.f, EkGood, 0.f, 0, 0, 490.f); Y += 24.f; } }
+		for (const A9Crew::FPaper& X : All) { if (!X.bHeld) { if (Y + 22.f < By - 36.f) { P.Text(R, Y, X.Name, 15.f, EkSoft, 0.f, 0, 0, 200.f); P.Text(R + 490.f, Y, X.Need, 13.f, EkSoft, 1.f, 0, 0, 280.f); } break; } }
+	}
 	P.Text(R, By - 34.f, A9Crew::StatusOf(*F, Person), 18.f, EkRed, 0.f, 1, 40, 490.f);
 	P.Rect(R, By, 490.f, 52.f, EkPick);
 	P.Text(R + 245.f, By + 15.f, F->Prime.Contains(Person) || F->Backup.Contains(Person) ? TEXT("Propose for one more post") : TEXT("Propose for a free post"), 19.f, EkInk, 0.5f, 1, 30, 470.f);

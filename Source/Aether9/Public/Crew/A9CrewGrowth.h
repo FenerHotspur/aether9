@@ -70,6 +70,9 @@ namespace A9Crew
 	AETHER9_API const TCHAR* StageName(const FA9CrewFile& F, int32 Person);
 	/** Uçuş geçmişinden çıkan meslek unvanı; yoksa boş. */
 	AETHER9_API const TCHAR* RankName(const FA9CrewFile& F, int32 Person);
+	/** Adlı sertifikalar: kayıttan çıkar, ayrıca saklanmaz. Süre değil, eğitim + yapılmış iş ister. */
+	struct FPaper { const TCHAR* Name; bool bHeld; const TCHAR* Need; };
+	AETHER9_API TArray<FPaper> Papers(const FA9CrewFile& F, int32 Person);
 	/** Kolay düzeyde yardımcı pilotun sigortayı kapatma süresi, sn. */
 	AETHER9_API float BreakerSeconds();
 	/** Görev başındaki kişinin soyadı; sertifikalı ekip yoksa boş. */

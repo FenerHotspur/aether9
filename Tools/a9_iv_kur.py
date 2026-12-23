@@ -25,7 +25,7 @@ def _():
             if ek: i=m.h('float e=u1.x*u1.x*%s;float s=saturate(1.-u1.y);return e*float3(1.+.12*s,1.-.02*s,1.-.35*s);'%UST,u1=u1)
             else: i=m.h('float3 q=I.Sample(ISampler,uv).rgb;return q*q*%s;'%UST,uv=u1,I=m.n('TextureObjectParameter',parameter_name='Isik',texture=D['isik'],sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR))
             m.cik(c,'MP_BASE_COLOR');m.cik(m.n('Constant',r=metal),'MP_METALLIC');m.cik(m.h(GUR+'return %s;'%puruz,M1,lp=lp),'MP_ROUGHNESS')
-            m.cik(m.h('return c*i*Guc*Olcek'+PE+';',c=c,i=i,Guc=m.sp('Guc',1),Olcek=m.sp('Olcek',1.75)),'MP_EMISSIVE_COLOR');m.bit()
+            m.cik(m.h('return c*i*Guc*Olcek'+PE+';',c=c,i=i,Guc=m.sp('Guc',1),Olcek=m.sp('Olcek',.40)),'MP_EMISSIVE_COLOR');m.bit()
     for ad,renk,g in(('Isik','float3(1.,.93,.82)','1.15'),('Sicak','float3(1.,.62,.30)','1.6')):
         for ek in('','E'): m=Mat('M_IV_'+ad+ek,'Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT);m.cik(m.h('return %s*(.02+Guc*%s)'%(renk,g)+PE+';',Guc=m.sp('Guc',1)),'MP_EMISSIVE_COLOR');m.bit()
     # ekranlar: yeşil fosfor, satırlar; içerik oyuncunun konsol satırındadır

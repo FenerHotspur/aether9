@@ -33,6 +33,9 @@ public:
 	double GetSpeed() const { return Speed; }        // cm/s
 	double GetHeading() const { return Yaw; }
 	float GetDroveM() const { return DroveM; }
+	/** Akü, 0..1. Apollo aracının menzili 92 km idi; elbise süresi kısaltıldığı için burada 9 km. Yokuş çok yer. */
+	float GetCharge() const { return Cell; }
+	void Charge(float Part) { Cell = FMath::Min(1.f, Cell + Part); }
 	bool WasBlocked() const { return bBlocked; }
 	/** Bu yönde (derece) engelsiz yol, cm; en çok Far. */
 	double ClearAhead(double Heading, double Far) const;
@@ -63,6 +66,6 @@ private:
 	double Yaw = 0.0, Speed = 0.0, Steer = 0.0, Height = 0.0, Rise = 0.0, Roll = 0.0, TrackLeft = 0.0, SaveLeft = 0.0, PuffLeft = 0.0;
 	double WheelZ[4] = { 0, 0, 0, 0 };
 	FQuat Tilt = FQuat::Identity;
-	float InThrottle = 0.f, InSteer = 0.f, Unfold = 1.f, DroveM = 0.f;
+	float InThrottle = 0.f, InSteer = 0.f, Unfold = 1.f, DroveM = 0.f, Cell = 1.f;
 	bool bDriven = false, bBlocked = false, bPlaced = false;
 };

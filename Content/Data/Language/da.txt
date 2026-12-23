@@ -833,6 +833,370 @@ Traces	Spor
 What it is good for	Hvad det kan bruges til
 Numbers from: *	Tal fra: *
 # of #	# af #
+Written paper:	Skriftlig prøve:
+Pinpoint	Præcision
+Steep	Stejl
+Shallow	Flad
+Student	Elev
+Student Pilot	Pilotelev
+may train in the program's vehicles with guidance	må træne i programmets fartøjer med vejledning
+In the United States today a student pilot must be # and hold a medical certificate to fly alone.	I USA skal en pilotelev i dag være # år og have lægegodkendelse for at flyve alene.
+Private	Privat
+Private Pilot	Privatpilot
+may fly a landing craft without an instructor	må flyve et landingsfartøj uden instruktør
+The real licence needs at least # flight hours in an aircraft and a flight test.	Det rigtige certifikat kræver mindst # flyvetimer og en flyveprøve.
+Safe Moon landings	Sikre månelandinger
+Landings	Landinger
+Instrument	Instrument
+Instrument Rating	Instrumentbevis
+may land when the view or the radar is lost	må lande, når udsyn eller radar er væk
+The real rating needs # hours of instrument flying, part of it in a simulator.	Det rigtige bevis kræver # timers instrumentflyvning, en del i simulator.
+Commercial	Erhverv
+Commercial Pilot	Erhvervspilot
+may carry crew and paid cargo	må føre besætning og betalt last
+The real licence usually needs # flight hours.	Det rigtige certifikat kræver som regel # flyvetimer.
+Advanced Flight Operations	Avanceret flyvning
+may fly at the edge of the flight envelope	må flyve på grænsen af det mulige
+Land safely without assistance	Land sikkert uden hjælp
+Complete Steep and Shallow Corridor	Gennemfør den stejle og den flade korridor
+Spacecraft Pilot	Rumskibspilot
+may command a ship from launch to docking	må føre et skib fra opsendelse til dokning
+Fly a rocket from the pad to orbit	Flyv en raket fra rampen til kredsløb
+Power up a dark cockpit by hand	Tænd et mørkt cockpit med hånden
+Candidate	Kandidat
+Astronaut Candidate	Astronautkandidat
+has been accepted into astronaut training	er optaget på astronautuddannelsen
+EVA Qualified	Godkendt til rumvandring
+may work outside in a pressure suit	må arbejde ude i trykdragt
+Time on the surface	Tid på overfladen
+Specialist	Specialist
+may lead scientific work on a mission	må lede det videnskabelige arbejde
+Drill cores or samples in the laboratory	Borekerner eller prøver i laboratoriet
+Samples	Prøver
+Flight plans filed at OPS-#	Flyveplaner indleveret i OPS-#
+Flight-Ready Astronaut	Flyveklar astronaut
+may be assigned to any crew	må indgå i ethvert hold
+Certificate: Spacecraft Pilot or Flight Planner	Certifikat: Rumskibspilot eller Flyveplanlægger
+Planner	Planlægger
+Veteran	Veteran
+Veteran Astronaut	Erfaren astronaut
+may command an expedition and train others	må lede en ekspedition og oplære andre
+Different missions completed	Forskellige missioner gennemført
+Time in flight and on the surface	Tid i luften og på overfladen
+Lunar Site Engineer	Måne-byggeleder
+may direct building work on the Moon	må lede byggeri på Månen
+Buildings in service	Bygninger i drift
+Complete cargo deliveries	Gennemførte fragtleveringer
+may choose sites for mining	må vælge steder til minedrift
+Geology missions completed	Geologiopgaver gennemført
+Moonbase Chief	Leder af månebasen
+holds responsibility for everyone at the base	har ansvar for alle på basen
+Repairs	Reparationer
+Flight Planner	Flyveplanlægger
+may sign flight plans at OPS-#	må underskrive flyveplaner i OPS-#
+Different flight plans filed	Forskellige flyveplaner indleveret
+Metallurgist	Metallurg
+Lunar Process Engineer	Procesingeniør på Månen
+may run the processing plant	må drive forarbejdningsanlægget
+Processing missions completed	Forarbejdningsopgaver gennemført
+Dynamics	Dynamik
+Flight Dynamics Officer	Flyvedynamiker
+may calculate a flight without the computer's help	må beregne en flyvning uden computerens hjælp
+Plans solved in Flight Dynamics mode	Planer løst i Flight Dynamics
+Director	Leder
+Flight Director	Flyveleder
+has the final word in mission control	har det sidste ord i kontrolcentret
+Mars Mission Planner	Mars-planlægger
+may plan departures to Mars	må planlægge afrejser til Mars
+Mars plans filed: transfer window, supply network	Mars-planer indleveret: rejsevindue, forsyningsnet
+Mars Logistics Officer	Mars-logistiker
+may supply a ship to Mars from the Moon	må forsyne et skib til Mars fra Månen
+Lunar oxygen for engines	Måneilt til motorer
+Fuel pumped at Meridian Station	Brændstof pumpet på Meridian
+Solar panels built on the Moon	Solpaneler bygget på Månen
+Safety	Sikkerhed
+Flight Safety Medal	Medalje for flyvesikkerhed
+Safe landings and returns in a row	Sikre landinger og hjemkomster i træk
+Service	Tjeneste
+Distinguished Mission Service	Fremragende missionstjeneste
+Lunar Exploration Medal	Medalje for måneudforskning
+Old signals found	Gamle signaler fundet
+EVA Excellence	Fremragende rumvandring
+Bring home all five samples and run both experiments	Tag alle fem prøver med hjem og udfør begge forsøg
+Discovery	Opdagelse
+Scientific Discovery Award	Pris for videnskabelig opdagelse
+Founder	Grundlægger
+Lunar Base Founder	Månebasens grundlægger
+First Shelter	Det første ly
+Three buildings of the moonbase in service	Tre af månebasens bygninger i drift
+Ten Buildings	Ti bygninger
+The whole moonbase in service	Hele månebasen i drift
+Lunar Survey	Månens kortlægning
+All four geology missions	Alle fire geologiopgaver
+Lunar Metal	Månemetal
+All four missions of the processing plant	Alle fire opgaver på anlægget
+Flight Plans	Flyveplaner
+All eight plans of OPS-#	Alle otte planer i OPS-#
+Twelve Years	Tolv år
+The ten career flights from # to #	De ti karriereflyvninger fra # til #
+Complete the career, # to #	Gennemfør karrieren, # til #
+Every old machine found by its radio signal	Hver gammel maskine fundet via radiosignal
+FLIGHT OPERATIONS	FLYVNING
+ASTRONAUT QUALIFICATION	ASTRONAUTGODKENDELSE
+LUNAR OPERATIONS	ARBEJDE PÅ MÅNEN
+ENGINEERING AND MISSION CONTROL	TEKNIK OG KONTROLCENTER
+MARS EXPLORATION	UDFORSKNING AF MARS
+Right chest	Højre bryst
+Left chest	Venstre bryst
+Right sleeve	Højre ærme
+Left sleeve	Venstre ærme
+Metal insignia	Metalemblem
+Midnight	Midnat
+Gold	Guld
+Cream	Creme
+Brick red	Teglrød
+Navy	Marineblå
+Orange	Orange
+Field green	Feltgrøn
+Sky	Himmelblå
+Grey	Grå
+Violet	Violet
+Flight blue	Flyveblå
+Undyed cotton	Ufarvet bomuld
+Recovery orange	Redningsorange
+Field olive	Oliven
+An aircraft flies level at a steady speed. The lift of its wings equals	Et fly flyver vandret med jævn fart. Vingernes opdrift er lig med
+its weight	flyets vægt
+its drag	luftmodstanden
+the thrust of the engine	motorens trækkraft
+In level flight the forces up and down are in balance.	I vandret flyvning er kræfterne op og ned i balance.
+A wing stalls when it passes its critical	En vinge staller, når den overskrider sin kritiske
+angle of attack	indfaldsvinkel
+The angle to the air decides, at any speed.	Vinklen til luften afgør det, ved enhver fart.
+You raise the nose and leave the power alone. The airspeed	Du løfter næsen og lader gassen være. Farten
+stays the same	er uændret
+Speed is traded for height.	Fart byttes til højde.
+The rudder of an aircraft controls	Et flys sideror styrer
+It turns the nose left and right.	Det drejer næsen til venstre og højre.
+Why would wings be useless on the Moon?	Hvorfor er vinger nytteløse på Månen?
+There is no air to lift them	Der er ingen luft at løfte dem
+The gravity is too weak	Tyngden er for svag
+The ground is too cold	Jorden er for kold
+Lift comes from moving air downward.	Opdrift kommer af at flytte luft nedad.
+A lunar lander drifts to the right. To stop it, you	Et månefartøj driver til højre. For at stoppe det skal du
+tilt so that the engine pushes left	hælde, så motoren skubber til venstre
+turn the nose to the left	dreje næsen til venstre
+switch the engine off	slukke motoren
+Only the engine can change the path. There is nothing else to push against.	Kun motoren kan ændre banen. Der er intet andet at skubbe imod.
+Flying by Numbers	Flyvning efter tal
+Radar and computer differ by # m near the ground. The radar data are steady. You trust	Radar og computer er # m uenige nær jorden. Radarens tal er stabile. Du stoler på
+the radar	radaren
+the computer	computeren
+the average of both	gennemsnittet af begge
+The radar measures the ground below. The computer only estimates it.	Radaren måler jorden nedenunder. Computeren skønner den kun.
+Height # m, falling at a steady # m/s. The ground is	Højde # m, fald med jævne # m/s. Jorden er
+# seconds away	# sekunder væk
+# divided by #.	# divideret med #.
+Heading # means that the nose points	Kurs # betyder, at næsen peger mod
+Headings count clockwise from north.	Kurser tælles med uret fra nord.
+The attitude ball shows the nose # degrees below the horizon. For certain you are	Kuglen viser næsen # grader under horisonten. Helt sikkert er du
+pitched down	vippet nedad
+losing height	på vej ned
+Attitude is not motion. Over the Moon a craft can pitch down and still climb.	Stilling er ikke bevægelse. Over Månen kan et fartøj pege ned og stadig stige.
+Which instrument works with no view outside and no radio?	Hvilket instrument virker uden udsyn og uden radio?
+The inertial platform	Inertiplatformen
+The star telescope	Stjernekikkerten
+The landing radar	Landingsradaren
+Its gyros and accelerometers need nothing from outside.	Dens gyroer og accelerometre behøver intet udefra.
+You fall from rest for # seconds near the Moon, # m/s#. Your speed is about	Du falder fra stilstand i # sekunder ved Månen, # m/s#. Din fart er omkring
+# times #.	# gange #.
+Astronaut Candidate, Flight Director	Astronautkandidat, Flyveleder
+Program alarm # during the descent means	Programalarm # under nedstigningen betyder
+the computer has too much to do and drops the less important jobs	computeren har for meget at lave og dropper det mindre vigtige
+the fuel is low	der er lidt brændstof
+the landing radar has failed	landingsradaren er svigtet
+The computer restarts its list and keeps flying.	Computeren starter sin liste forfra og flyver videre.
+Main bus A goes dark. The first action is to	Hovedbus A går ud. Det første, du gør, er at
+reset its breaker	nulstille sikringen
+fire the ascent engine	tænde opstigningsmotoren
+switch off bus B as well	slukke bus B også
+Open the breaker, close it, then restart the computer program.	Slå sikringen fra, slå den til, og start så computerens program igen.
+Cabin pressure falls. What comes first?	Kabinetrykket falder. Hvad kommer først?
+Close the visors and check suit oxygen	Luk visirerne og tjek dragtens ilt
+Look for the hole without a helmet	Led efter hullet uden hjelm
+Finish the checklist page	Gør siden på tjeklisten færdig
+Protect the crew, then look for the leak.	Beskyt besætningen, og find så lækagen.
+The low fuel light comes on at # m. The worst choice is to	Lampen for lavt brændstof tænder ved # m. Det værste valg er at
+hover and think	svæve og tænke
+land at once	lande med det samme
+abort at once	afbryde med det samme
+Hovering burns the fuel that both other choices need.	At svæve bruger det brændstof, som de to andre valg kræver.
+Fuel cells join hydrogen and oxygen. Besides power they give	Brændselsceller forener brint og ilt. Ud over strøm giver de
+Apollo crews drank it.	Apollos besætninger drak det.
+One of three main parachutes fails. The capsule	En af tre hovedskærme svigter. Kapslen
+hits the water harder, but was designed for it	rammer vandet hårdere, men er bygget til det
+must use its engine	må bruge sin motor
+cannot be saved	kan ikke reddes
+It happened to Apollo # in #. The crew was safe.	Det skete for Apollo #1 i #2. Besætningen klarede sig.
+Suit and Survival	Dragt og overlevelse
+Suit pressure is kept far below sea level pressure because	Trykket i dragten holdes langt under havniveau, fordi
+a stiffer suit would be hard to bend	en stivere dragt er svær at bøje
+oxygen is expensive	ilt er dyrt
+the visor would fog	visiret ville dugge
+A suit is a balloon. Low pressure lets the joints move.	En dragt er en ballon. Lavt tryk lader leddene bevæge sig.
+Breathing pure oxygen before going out	At indånde ren ilt, før man går ud
+washes nitrogen out of the blood	skyller kvælstof ud af blodet
+warms the body	varmer kroppen
+saves suit oxygen	sparer dragtens ilt
+Nitrogen could form bubbles when the pressure falls.	Kvælstof kan danne bobler, når trykket falder.
+Far from the lander, suit oxygen shows # %. You	Langt fra fartøjet viser dragtens ilt # %. Du
+walk back now	går tilbage nu
+finish the sample first	gør prøven færdig først
+sit down to save air	sætter dig for at spare luft
+The way back needs air too.	Vejen tilbage kræver også luft.
+On the Moon an astronaut with suit weighs, compared with Earth,	På Månen vejer en astronaut i dragt, sammenlignet med Jorden,
+about one sixth	omkring en sjettedel
+about one half	omkring halvdelen
+The mass stays the same. It is still hard to stop.	Massen er den samme. Det er stadig svært at standse.
+Lunar dust is dangerous because its grains are	Månestøv er farligt, fordi kornene er
+sharp and stick to everything	skarpe og hænger ved alt
+magnetic only	kun magnetiske
+No wind or water has ever rounded them.	Hverken vind eller vand har slebet dem runde.
+After a splashdown in high waves, the crew first	Efter landing i høje bølger skal besætningen først
+keeps the capsule upright and waits for recovery	holde kapslen oprejst og vente på hjælp
+swims to the ship	svømme til skibet
+opens every hatch	åbne alle luger
+A sealed capsule is the best lifeboat.	En lukket kapsel er den bedste redningsbåd.
+Spacecraft Pilot, Flight Dynamics Officer	Rumskibspilot, Flyvedynamiker
+A ship is ahead of you in the same round orbit. To catch it you first	Et skib er foran dig i samme runde bane. For at nå det skal du først
+drop to a lower orbit	gå ned i en lavere bane
+speed up and climb	øge farten og stige
+wait where you are	vente, hvor du er
+Lower orbits go around faster.	Lavere baner er hurtigere rundt.
+A burn forward at the lowest point of an orbit raises	En fremadrettet brænding i banens laveste punkt hæver
+the highest point	det højeste punkt
+the lowest point	det laveste punkt
+the tilt of the orbit	banens hældning
+A burn changes the height on the opposite side most.	En brænding ændrer mest højden på den modsatte side.
+The speed in a low orbit around the Moon is about	Farten i lav bane om Månen er omkring
+# is a low Earth orbit. # is escape from Earth.	# er lav bane om Jorden. # er flugt fra Jorden.
+A capsule enters the atmosphere at too flat an angle. It may	En kapsel rammer atmosfæren for fladt. Den kan
+skip back into space	springe tilbage ud i rummet
+stop in the air	standse i luften
+burn faster than on a steep path	brænde hurtigere end på en stejl vej
+The corridor has two edges. The steep edge means too much load.	Korridoren har to kanter. Den stejle betyder for stor belastning.
+Ships brake into lunar orbit behind the Moon because	Skibe bremser ind i månebane bag Månen, fordi
+their path is closest to the Moon there	deres bane er tættest på Månen der
+it is colder there	der er koldere der
+the radio must be off	radioen skal være slukket
+Braking at the lowest point costs the least fuel.	At bremse i det laveste punkt koster mindst brændstof.
+Good departure windows to Mars come about every	Gode afrejsevinduer til Mars kommer omkring hver
+# months	#. måned
+# years	#. år
+Applicant	Ansøger
+Custom	Eget
+Custom#	Eget#
+Failures	Mislykkede
+SERVICE RECORD	TJENESTEBOG
+MEDALS	MEDALJER
+FLIGHT SUIT	FLYVEDRAGT
+PATCH WORKSHOP	MÆRKEVÆRKSTED
+Design	Design
+Shape	Form
+Cloth	Stof
+Border	Kant
+Symbol	Symbol
+Thread	Tråd
+Words	Ord
+Round	Rund
+Shield	Skjold
+Triangle	Trekant
+Hexagon	Sekskant
+Oval	Oval
+Arch	Bue
+Rocket	Raket
+Capsule	Kapsel
+Star	Stjerne
+Parachute	Faldskærm
+Antenna	Antenne
+Lightning	Lyn
+Rock	Sten
+January	januar
+February	februar
+March	marts
+April	april
+May	maj
+June	juni
+July	juli
+August	august
+September	september
+October	oktober
+November	november
+December	december
+# h # min	# t # min
+Up / Down: line      Left / Right: change      A: next      B: back	Op / Ned: linje      Venstre / Højre: skift      A: næste      B: tilbage
+Up / Down: choose      Enter: answer      Esc: leave the examination	Op / Ned: vælg      Enter: svar      Esc: forlad prøven
+LB / RB: page      D-pad: choose      A: open or sign      B: close the file	LB / RB: side      D-pad: vælg      A: åbn eller underskriv      B: luk mappen
+Q / E: page      Arrows: choose      Enter: open or sign      Esc: close the file	Q / E: side      Pile: vælg      Enter: åbn eller underskriv      Esc: luk mappen
+NO NAME	INTET NAVN
+ASTRONAUT PERSONNEL FILE	ASTRONAUTENS PERSONALEMAPPE
+FILE  A#-#	MAPPE  A#-#
+AETHER# PROGRAM, FLIGHT CREW OFFICE	AETHER#-PROGRAMMET, BESÆTNINGSKONTORET
+Press A	Tryk A
+ENTERED THE PROGRAM	INDTRÅDT I PROGRAMMET
+GRADE FROM FLIGHTS	KARAKTER FRA FLYVNINGER
+Time in flight	Tid i luften
+Launches	Opsendelser
+Flight plans filed	Flyveplaner indleveret
+Cores and samples	Kerner og prøver
+Safe flights in a row	Sikre flyvninger i træk
+#, best #	#, bedste #
+Moonbase buildings	Månebasens bygninger
+Written papers	Skriftlige prøver
+# of #, # tries	# af #, # forsøg
+LAST ENTRIES	SENESTE NOTATER
+Certificate	Certifikat
+Medal	Medalje
+Patch	Mærke
+(sign it)	(underskriv)
+None yet. The first paper waits under Certificates.	Ingen endnu. Det første papir venter under Certifikater.
+see Certificates and Medals	se Certifikater og Medaljer
+# of # *	# af # *
+The holder	Indehaveren
+This is to certify that	Hermed bekræftes, at
+Signature of the holder	Indehaverens underskrift
+APPROVED	GODKENDT
+Flight Crew Office	Besætningskontoret
+Press A to sign	Tryk A for at underskrive
+Press Enter to sign	Tryk Enter for at underskrive
+Press Enter	Tryk Enter
+Real world:	Virkeligheden:
+This certificate is valid only in the game.	Dette certifikat gælder kun i spillet.
+Fictional qualification of the Aether# story.	Opdigtet godkendelse fra historien om Aether#.
+on the suit	på dragten
+A: sew it on the suit, or take it off	A: sy det på dragten, eller tag det af
+Enter: sew it on the suit, or take it off	Enter: sy det på dragten, eller tag det af
+NOT EARNED YET	IKKE OPTJENT ENDNU
+A patch is given for a completed mission, never for a launch. It stays in this file for good.	Et mærke gives for en gennemført mission, aldrig for en opsendelse. Det bliver i mappen for altid.
+Awarded	Tildelt
+Press A to accept	Tryk A for at modtage
+Press Enter to accept	Tryk Enter for at modtage
+Medals of the Aether# story. Accepted medals appear as ribbon bars on the suit.	Medaljer fra historien om Aether#. Modtagne medaljer ses som bånd på dragten.
+Everything on this suit was earned. Left and right change what is sewn on.	Alt på dragten er optjent. Venstre og højre skifter, hvad der er syet på.
+Own design #	Eget design #
+The name tag comes from the service record. Medals appear as ribbon bars by themselves.	Navneskiltet kommer fra tjenestebogen. Medaljer vises selv som bånd.
+Three patches of your own. They can be worn on the suit, but they are not awards.	Tre mærker, du selv laver. De kan bæres på dragten, men er ikke belønninger.
+Enter to write	Enter for at skrive
+WRITTEN EXAMINATION	SKRIFTLIG PRØVE
+For: *. Five of six right answers are needed.	Til: *. Fem af seks rigtige svar kræves.
+NOT PASSED	IKKE BESTÅET
+entered in the personnel file	noteret i personalemappen
+it may be repeated at any time	den kan tages om når som helst
+A: back to the file	A: tilbage til mappen
+Enter: back to the file	Enter: tilbage til mappen
+Question # of #	Spørgsmål # af #
+# right	# rigtige
+A: next	A: næste
 CODEX	Codex
 Space, Your Ship, and What the Program Has Learned	Rummet, dit skib og det, programmet har lært
 What the program knows about space, its ship and its people. It grows with your flights.	Det, programmet ved om rummet, sit skib og sine folk. Det vokser med dine flyvninger.
@@ -1588,6 +1952,15 @@ Base	Base
 Farthest point	Fjerneste punkt
 You must be able to walk this	Du skal kunne gå hertil og tilbage
 The way back sets the limit	Vejen tilbage sætter grænsen
+In this game the sunlight on a panel is worked out from the real distance to the Sun on that date. At the base the Sun rises and sets. A lunar night lasts almost 15 days, and then the batteries and the reactor must carry the load.	I spillet regnes sollyset på et panel ud fra den rigtige afstand til Solen på datoen. Ved basen står Solen op og går ned. En månenat varer næsten 15 døgn, og så skal batterier og reaktor klare det hele.
+On a long trip a fan bearing can wear out. First the current rises, and that is the sign. Change to the second fan, CABIN O2 RECIRC off and on, before the breaker opens. How long a bearing lasts is a value of this game.	På en lang tur kan et ventilatorleje blive slidt. Først stiger strømmen, og det er tegnet. Skift til den anden ventilator, CABIN O2 RECIRC fra og til, før sikringen slår fra. Hvor længe et leje holder, er spillets egen værdi.
+A suit is a second, smaller ship. Real Apollo suits worked for about seven hours. In this game the time is shortened: 13 minutes on a landing mission, 25 minutes on a visit to the base.	En dragt er et lille skib nummer to. Rigtige Apollo-dragter virkede i omkring syv timer. I spillet er tiden forkortet: 13 minutter på en landing, 25 minutter på et besøg ved basen.
+Oxygen is not the only limit. Water carries away the heat of your body, and a battery runs the pump. Running uses the water fastest. Without cooling the suit opens an emergency flow, and the oxygen goes two and a half times as fast.	Ilt er ikke den eneste grænse. Vand fører kroppens varme væk, og et batteri driver pumpen. Løb bruger vandet hurtigst. Uden køling åbner dragten en nødstrøm, og ilten forsvinder to en halv gange så hurtigt.
+In your lander the same thing can happen. If the radar link steals time and you keep an extra display open, noun 66 or 68, the computer runs late and shows 1202. Close the display and it recovers. The 13 percent of stolen time is measured, the other loads are values of this game.	Det samme kan ske i jeres fartøj. Hvis radarforbindelsen stjæler tid, og I holder en ekstra visning åben, noun 66 eller 68, bliver computeren forsinket og viser 1202. Luk visningen, så kommer den sig. De 13 procent stjålet tid er målt, resten er spillets egne værdier.
+Radar noisy or lost: its transmitter is too hot. Turn LANDING RADAR off for half a minute. Use the window and the estimate of the computer, and come down more slowly.	Radar med støj eller helt væk: senderen er for varm. Sluk LANDING RADAR i et halvt minut. Brug vinduet og computerens skøn, og gå langsommere ned.
+The first rooms are ready. You can go aboard from the yard: the flight deck, the passage and the galley. Nothing falls in there, so push off from a wall and drift.	De første rum er klar. I kan gå om bord fra værftet: cockpittet, gangen og kabyssen. Intet falder derinde, så skub fra ved en væg og svæv.
+Your suit warns you at that walk-back limit. The rover battery lasts about 9 km here, less uphill. The Apollo rover was built for 92 km.	Dragten advarer jer ved den grænse. Månebilens batteri rækker til omkring 9 km her, mindre op ad bakke. Apollos bil var bygget til 92 km.
+13 or 25 minutes	13 eller 25 minutter
 Options	Indstillinger
 Credits	Medvirkende
 Controls	Styring
@@ -3369,3 +3742,23 @@ No way to Mars found	Ingen vej til Mars fundet
 Four places, nobody yet	Fire pladser, ingen endnu
 Certify a crew in the Crew Selection Center	Godkend et hold i Crew Selection Center
 Your certified crew	Dit godkendte hold
+COOLING WATER #%	kølevand #%
+SUIT BATTERY #%	dragtbatteri #%
+ROVER BATTERY #%	månebilens batteri #%
+No cooling: emergency oxygen flow. Walk, do not run	Ingen køling: nødstrøm af ilt. Gå, løb ikke
+Walk-back limit: turn around now	Grænsen for at gå hjem: vend om nu
+CERTIFICATES	CERTIFIKATER
+Spacecraft crew member	Besætningsmedlem
+Finish mission training	Afslut missionstræningen
+Lunar landing pilot	Månelandingspilot
+Land on the Moon as pilot or commander	Land på Månen som pilot eller kaptajn
+Rendezvous pilot	Rendezvouspilot
+Dock once as pilot or commander	Dok én gang som pilot eller kaptajn
+Qualified flight engineer	Godkendt flyingeniør
+Solve one fault in flight or at the base	Løs én fejl i rummet eller på basen
+Flight surgeon in space	Rumlæge
+Look after a crew on one flight	Pas på et hold på én flyvning
+Lunar field geologist	Feltgeolog på Månen
+Bring back samples from the Moon	Bring prøver hjem fra Månen
+Mars expedition qualified	Godkendt til Mars
+Three safe flights, life support at working level, full medical clearance	Tre sikre flyvninger, livsstøtte på brugsniveau, fuld lægegodkendelse

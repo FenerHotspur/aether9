@@ -161,7 +161,7 @@ void AA9LunarRover::Tick(float DeltaSeconds)
 	if (!bPlaced) { return; }
 	const float Dt = FMath::Min(DeltaSeconds, 0.05f);
 	if (Unfold < 1.f) { Unfold = FMath::Min(1.f, Unfold + Dt / 3.2f); Pose(Dt, false); return; }
-	const double Gas = bDriven ? FMath::Clamp(InThrottle, -1.f, 1.f) : 0.0;
+	const double Gas = bDriven && Cell > 0.f ? FMath::Clamp(InThrottle, -1.f, 1.f) : 0.0;
 	const double WantSteer = bDriven ? FMath::Clamp(InSteer, -1.f, 1.f) * FMath::Lerp(24.0, 11.0, FMath::Abs(Speed) / TopSpeed) : 0.0;
 	Steer = FMath::FInterpTo(Steer, WantSteer, Dt, 3.2);
 	const FVector Fwd = GetActorForwardVector();
@@ -171,7 +171,9 @@ void AA9LunarRover::Tick(float DeltaSeconds)
 	double Next = Speed + Accel * Dt;
 	if (FMath::Abs(Gas) < 0.02 && Speed * Next <= 0.0) { Next = 0.0; }
 	if (!bDriven && FMath::Abs(Next) < 12.0) { Next = 0.0; }   // el freni
-	Speed = FMath::Clamp(Next, -TopSpeed * 0.35, TopSpeed);
+	const double Most = Cell > 0.10f ? TopSpeed : TopSpeed * 0.45;                                    // az akü: motor sürücüsü akımı kısar
+	Speed = FMath::Clamp(Next, -TopSpeed * 0.35, FMath::Max(Most, Speed - 60.0 * Dt));
+	if (FMath::Abs(Gas) > 0.02) { Cell = FMath::Max(0.f, Cell - static_cast<float>(FMath::Abs(Speed) * 0.01 * Dt / 9000.0 * FMath::Clamp(1.0 + Grade * FMath::Sign(Speed) * 7.0, 0.25, 4.0))); }
 	bBlocked = false;
 	if (FMath::Abs(Speed) > 0.5)
 	{

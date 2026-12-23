@@ -68,6 +68,7 @@ def cerceve_cam(cx, cy, cz, w, h, rz=0., ry=0.):
     M = Matrix.Translation((cx, cy, cz)) @ Matrix.Rotation(rz, 4, 'Z') @ Matrix.Rotation(ry, 4, 'Y')
     def yz(w_, h_, r_, x): return [tuple(M @ Vector((x, y, z))) for y, z in kose(w_, h_, r_)]
     serit([yz(w+.26, h+.26, .20, .02), yz(w+.26, h+.26, .20, -.05), yz(w+.20, h+.20, .18, -.08), yz(w+.04, h+.04, .13, -.08), yz(w, h, .12, -.03), yz(w, h, .12, .16)], BEYAZ); mesh('c%d' % random.randrange(9**9), yz(w, h, .12, .10), [tuple(range(28))], [[(0, 0)]*28], 0, [CAM], smooth=False)
+    dis = yz(w+.255, h+.255, .20, .0); serit([dis, [(L+.01, y, z) for _, y, z in dis]], KREM)      # çerçeveyi duvara bağlayan yanak
     for i in range(8): a = i*pi/4+.39; p = M @ Vector((-.085, (w/2+.075)*max(-1, min(1, 1.35*C(a))), (h/2+.075)*max(-1, min(1, 1.35*S(a))))); kure(p, .011, ALU, 8)
 duvar(L, W1, H1, R1, .02, .02, .008, KREM)
 cerceve_cam(L-.10, 0, .52, 1.25, .92); [cerceve_cam(L-.22, s*1.44, .50, .86, .80, -s*.34) for s in (-1, 1)]
@@ -201,7 +202,7 @@ if not ON:   # PISIR
     w = bpy.data.worlds.new('w'); SC.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0, 0, 0, 1)
     for m in bpy.data.materials:
         m.use_nodes = True; N = m.node_tree; N.nodes.clear(); o = N.nodes.new('ShaderNodeOutputMaterial')
-        if m.name in (ISIK, SICAK): b = N.nodes.new('ShaderNodeEmission'); b.inputs[0].default_value = (1., .93, .82, 1) if m.name == ISIK else (1., .62, .30, 1); b.inputs[1].default_value = 9. if m.name == ISIK else 110.
+        if m.name in (ISIK, SICAK): b = N.nodes.new('ShaderNodeEmission'); b.inputs[0].default_value = (1., .93, .82, 1) if m.name == ISIK else (1., .62, .30, 1); b.inputs[1].default_value = 40. if m.name == ISIK else 420.
         else: b = N.nodes.new('ShaderNodeBsdfDiffuse'); b.inputs[0].default_value = (*RENK.get(m.name, (.5, .5, .5)), 1)
         N.links.new(b.outputs[0], o.inputs[0])
     def ad0(o): return o.data.materials[0].name if o.data.materials else ''
@@ -224,6 +225,30 @@ if not ON:   # PISIR
                 c = M @ f.calc_center_median(); ic = Vector((max(.6, min(4., c.x)) if c.x > 0 else (max(-1.5, min(-.1, c.x)) if c.x > -1.6 else max(-6.6, min(-2.2, c.x))), 0, 0)); q += (M.to_3x3() @ f.normal).normalized().dot((ic-c).normalized())*f.calc_area()
             if q < 0: bmesh.ops.reverse_faces(b, faces=b.faces[:])
         b.to_mesh(o.data); b.free()
+    # Pencere boşlukları: duvar ve panel, açıklığın kenar düzlemleriyle kesilir, içi silinir (camın arkası uzaydır).
+    def delik(o, M, P):
+        """M: açıklığın çerçevesi (yerel Z duvardan dışarı), P: yerel XY'de saat yönünün tersine dışbükey çokgen"""
+        W = o.matrix_world; b = bmesh.new(); b.from_mesh(o.data); b.transform(W); N3 = M.to_3x3()
+        for i in range(len(P)):
+            a, c = Vector((*P[i], 0)), Vector((*P[(i+1) % len(P)], 0)); d = c-a; n = Vector((d.y, -d.x, 0)).normalized()
+            G_ = [f for f in b.faces if (M.inverted() @ f.calc_center_median()).to_2d().length < 4.0]; E_ = list({e for f in G_ for e in f.edges}); V_ = list({v for f in G_ for v in f.verts})
+            bmesh.ops.bisect_plane(b, geom=V_+E_+G_, plane_co=M @ a, plane_no=N3 @ n, dist=1e-5)
+        I = M.inverted(); sil = []
+        for f in b.faces:
+            q = I @ f.calc_center_median(); ic = all((Vector((*P[(i+1) % len(P)], 0))-Vector((*P[i], 0))).cross(Vector((q.x, q.y, 0))-Vector((*P[i], 0))).z > 0 for i in range(len(P)))
+            if ic and abs(q.z) < .45: sil.append(f)
+        bmesh.ops.delete(b, geom=sil, context='FACES'); b.transform(W.inverted()); b.to_mesh(o.data); b.free(); return len(sil)
+    DUVAR = [o for o in KAL if ad0(o) in (KREM, KOYU) and len(o.data.polygons) < 80]
+    YX = Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))                              # yerel X = dünya Y, yerel Y = dünya Z, yerel Z = dünya X
+    KUT = lambda w, h: [(-w/2, -h/2), (w/2, -h/2), (w/2, h/2), (-w/2, h/2)]
+    sayi = []
+    for o in DUVAR:
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]; x0, x1 = min(p.x for p in bb), max(p.x for p in bb); yy = min(p.y for p in bb)
+        if x0 > 4.55 and x1 < 4.70:                                                                   # ön duvar
+            sayi += [delik(o, Matrix.Translation((4.6, y, z)) @ YX, KUT(w_, h_)) for y, z, w_, h_ in ((0, .52, 1.33, 1.00), (1.40, .50, .90, .88), (-1.40, .50, .90, .88))]
+        for lx in (-5.55, -3.25):
+            if yy < -2.3 and x0 < lx+.4 and x1 > lx-.4: sayi.append(delik(o, Matrix.Translation((lx, -2.4, .35)) @ Matrix.Rotation(pi/2, 4, 'X'), [(.30*C(2*pi*i/20), .30*S(2*pi*i/20)) for i in range(20)]))
+    print('açılan yüzler', sayi)
     [yonlendir(o) for o in KAL]
     kb = birles(BUYUK, 'SM_IV_Kabuk'); es = birles(KUCUK, 'SM_IV_Esya'); cm = birles(CAMLAR, 'SM_IV_Cam')
     bpy.data.objects['SM_IV_Cam'].hide_render = True
@@ -235,7 +260,9 @@ if not ON:   # PISIR
     SC.cycles.samples = int(os.environ.get('IV_ORNEK', 40)); SC.cycles.use_denoising = False; SC.cycles.max_bounces = 8; SC.cycles.diffuse_bounces = 8; SC.cycles.sample_clamp_indirect = 4
     bk = SC.render.bake; bk.use_pass_direct = True; bk.use_pass_indirect = True; bk.use_pass_color = False; bk.margin = 6; bk.margin_type = 'EXTEND'
     t0 = time.time(); bpy.ops.object.bake(type='DIFFUSE'); print('kabuk pişti %.0f sn' % (time.time()-t0), flush=True)
-    A = np.array(im.pixels[:], dtype=np.float32).reshape(BOY, BOY, -1)[..., :3]; exec(open(os.path.join(BURA, 'a9_ln_suz.py'), encoding='utf-8').read()); suz(A, UST, OUT+'/Ic/Dokular/T_IV_Isik.png'); print('ışık ort %.2f, %%99 %.2f' % (A[A.sum(2) > 0].mean(), np.percentile(A, 99)))
+    A = np.array(im.pixels[:], dtype=np.float32).reshape(BOY, BOY, -1)[..., :3]; exec(open(os.path.join(BURA, 'a9_ln_suz.py'), encoding='utf-8').read()); np.save('/tmp/iv_ham.npy', A)
+    # ada içinde kalan pütür: karekök uzayda iki geniş süzgeç, sonra ortak süzgeç
+    H = np.sqrt(np.clip(A, 0, UST*2)).astype(np.float32); [H := cv2.bilateralFilter(H, 13, .22, 5, borderType=cv2.BORDER_REPLICATE) for _ in range(2)]; A = np.where(A.sum(2, keepdims=True) > 1e-5, H*H, A).astype(np.float32); suz(A, UST, OUT+'/Ic/Dokular/T_IV_Isik.png'); print('ışık ort %.2f, %%99 %.2f' % (A[A.sum(2) > 0].mean(), np.percentile(A, 99)))
     ca = es.data.color_attributes.new('isik', 'FLOAT_COLOR', 'POINT'); es.data.color_attributes.active_color = ca; bk.target = 'VERTEX_COLORS'; SC.cycles.samples = int(os.environ.get('IV_ORNEK', 40))*6
     [o.select_set(False) for o in bpy.context.selected_objects]; es.select_set(True); bpy.context.view_layer.objects.active = es; t0 = time.time(); bpy.ops.object.bake(type='DIFFUSE'); print('eşya pişti %.0f sn' % (time.time()-t0), flush=True)
     q = np.zeros(len(es.data.vertices)*4, dtype=np.float32); ca.data.foreach_get('color', q); q = q.reshape(-1, 4)[:, :3]; L_ = q @ np.array([.3, .59, .11]); sic = np.clip(q[:, 0]/np.maximum(q[:, 2], 1e-4)-1, 0, 2)/2; E1 = np.clip(np.sqrt(L_/UST), 0, 1)

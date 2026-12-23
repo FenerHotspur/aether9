@@ -4,7 +4,7 @@
 S The Sun holds almost all the mass of the Solar System. Its gravity bends every path in this archive, and its light runs every solar panel.
 S Hydrogen turns into helium in the core. The light we see leaves a surface at about 5,500 degrees Celsius and needs a little over eight minutes to reach the Earth.
 S Sunlight weakens with the square of the distance. A panel at Mars receives less than half of what it would receive at the Earth.
-E In this game the sunlight on a panel is worked out from the real distance to the Sun on that date. The base on the Moon still has light at all times. A real lunar night of about 14 days is not built yet.
+E In this game the sunlight on a panel is worked out from the real distance to the Sun on that date. At the base the Sun rises and sets. A lunar night lasts almost 15 days, and then the batteries and the reactor must carry the load.
 V Diameter = 1,392,000 km
 V Mass = 333,000 Earths
 V Light at the Earth = 1,361 W/m2

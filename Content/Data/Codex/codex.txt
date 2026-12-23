@@ -2,7 +2,7 @@
 S The Sun holds almost all the mass of the Solar System. Its gravity bends every path in this archive, and its light runs every solar panel.
 S Hydrogen turns into helium in the core. The light we see leaves a surface at about 5,500 degrees Celsius and needs a little over eight minutes to reach the Earth.
 S Sunlight weakens with the square of the distance. A panel at Mars receives less than half of what it would receive at the Earth.
-E In this game the sunlight on a panel is worked out from the real distance to the Sun on that date. The base on the Moon still has light at all times. A real lunar night of about 14 days is not built yet.
+E In this game the sunlight on a panel is worked out from the real distance to the Sun on that date. At the base the Sun rises and sets. A lunar night lasts almost 15 days, and then the batteries and the reactor must carry the load.
 V Diameter = 1,392,000 km
 V Mass = 333,000 Earths
 V Light at the Earth = 1,361 W/m2
@@ -161,6 +161,7 @@ L power
 E A pump on MAIN BUS B moves cabin air through the filter and adds oxygen from the tank. The fan noise you hear is this pump. If the sound stops, something is wrong.
 S A person uses about 0.84 kg of oxygen a day and breathes out about 1 kg of carbon dioxide. In a closed cabin the carbon dioxide becomes dangerous long before the oxygen runs out.
 H The crew of Apollo 13 built an adapter from tape, plastic and a flight plan cover to fit square filters into a round opening.
+E On a long trip a fan bearing can wear out. First the current rises, and that is the sign. Change to the second fan, CABIN O2 RECIRC off and on, before the breaker opens. How long a bearing lasts is a value of this game.
 ? note_pump>=1
 E Your oxygen pump has stopped during a flight. Check the switch and MAIN BUS B before you open a visor.
 L air
@@ -170,11 +171,12 @@ L air
 @ oxygen | B | Oxygen | How long it lasts | open | | tank
 E The tank holds up to 22 kg. The figure to watch is not the tank but the hours that it lasts at the present use.
 S The lunar lander of Apollo used pure oxygen at about one third of sea level pressure. At that low pressure the lungs receive as much oxygen as on the ground, and the cabin walls can be thin.
-E A suit is a second, smaller ship. In this game its oxygen lasts 13 minutes, which is much less than the hours of a real suit. It keeps a walk tense without taking your evening.
+E A suit is a second, smaller ship. Real Apollo suits worked for about seven hours. In this game the time is shortened: 13 minutes on a landing mission, 25 minutes on a visit to the base.
+E Oxygen is not the only limit. Water carries away the heat of your body, and a battery runs the pump. Running uses the water fastest. Without cooling the suit opens an emergency flow, and the oxygen goes two and a half times as fast.
 ? buildings>=3
 E The base makes its own oxygen when ISRU-04 works. The pages on lunar soil explain where it comes from.
 V Tank = 22 kg
-V Suit in the game = 13 minutes
+V Suit in the game = 13 or 25 minutes
 L air
 > lifesupport, regolith, marsoxygen
 # Biomedical Results of Apollo, NASA SP-368, 1975
@@ -190,6 +192,7 @@ L hull
 @ computer | B | Guidance Computer | A very small memory, and it landed | open | | agc
 H The Apollo Guidance Computer had 2,048 words of working memory and 36,864 words of fixed memory. The fixed part was woven by hand from wire and small magnetic rings.
 H During the landing of Apollo 11 it showed the alarms 1202 and 1201. A radar switch gave it work that it did not need. It dropped the less important jobs and kept flying the ship.
+E In your lander the same thing can happen. If the radar link steals time and you keep an extra display open, noun 66 or 68, the computer runs late and shows 1202. Close the display and it recovers. The 13 percent of stolen time is measured, the other loads are values of this game.
 E Your keyboard works in the same way. VERB says what to do, NOUN says with what. Program 63 brakes, 64 shows the landing site, 66 lets you fly by hand.
 E The computer estimates height from its own sensors. The radar measures it. If they differ near the ground and the radar is steady, trust the radar.
 V Working memory = 2,048 words
@@ -250,7 +253,7 @@ E Cabin pressure falls: close the visors first. Look for the leak after that.
 E Main bus dead: open its breaker, wait, close it. Restart the computer program.
 E Program alarm 1202: the computer has too much to do. Watch the numbers. If they still move, keep flying.
 E Low fuel: land at once or abort. Do not hover.
-E Radar lost: use the window and the estimate of the computer, and come down more slowly.
+E Radar noisy or lost: its transmitter is too hot. Turn LANDING RADAR off for half a minute. Use the window and the estimate of the computer, and come down more slowly.
 E Thruster leak: close the switch of that quad.
 > electrical, fuel, lifesupport, computer
 # Rules of this simulation
@@ -260,6 +263,8 @@ E It has two kinds of engine. Two methane engines make a few strong burns near a
 S The electric push is far too weak to feel. At 459 tonnes it adds about 16 metres a second each day. In months that becomes several kilometres a second.
 H NASA studied ships of this kind and published masses and drawings. None has been built, and no agency has decided to build one.
 F The ship, its yard and its crew belong to the story of Aether9.
+? itv>=2
+E The first rooms are ready. You can go aboard from the yard: the flight deck, the passage and the galley. Nothing falls in there, so push off from a wall and drift.
 ? itv>=8
 E All eight pieces are joined. The reactor stays cold until departure, and its shield protects only a cone. Everything the crew uses is inside that cone.
 V Length = 128 m
@@ -582,6 +587,7 @@ E The printed walls of your lunar base serve the same purpose.
 # D. Hassler and others, Science 343, 2014
 @ transport | G | Travel on the Surface | How far is too far | rover>=1 | Drive the lunar rover | rover
 H The lunar rover of Apollo carried two people at about 13 km/h. The rule was never to drive farther than the crew could walk back.
+E Your suit warns you at that walk-back limit. The rover battery lasts about 9 km here, less uphill. The Apollo rover was built for 92 km.
 H Opportunity drove 45 kilometres on Mars, more than any other machine on another world. It took 14 years.
 E A vehicle with air inside changes the rule. Then the limit is not oxygen in a suit but power, food and the chance of repair.
 > materials, habitat, environments

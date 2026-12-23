@@ -833,6 +833,370 @@ Traces	İzler
 What it is good for	Neye yarar
 Numbers from: *	Sayıların kaynağı: *
 # of #	# / #
+Written paper:	Yazılı sınav:
+Pinpoint	Tam isabet
+Steep	Dik
+Shallow	Yatık
+Student	Öğrenci
+Student Pilot	Öğrenci pilot
+may train in the program's vehicles with guidance	programın araçlarında rehberle çalışabilir
+In the United States today a student pilot must be # and hold a medical certificate to fly alone.	Bugün ABD'de öğrenci pilotun tek başına uçması için # yaşında olması ve sağlık belgesi taşıması gerekir.
+Private	Özel
+Private Pilot	Özel pilot
+may fly a landing craft without an instructor	iniş aracını eğitmensiz uçurabilir
+The real licence needs at least # flight hours in an aircraft and a flight test.	Gerçek lisans en az # uçuş saati ve bir uçuş sınavı ister.
+Safe Moon landings	Güvenli Ay inişi
+Landings	İniş
+Instrument	Alet
+Instrument Rating	Alet uçuşu yetkisi
+may land when the view or the radar is lost	görüş ya da radar yokken inebilir
+The real rating needs # hours of instrument flying, part of it in a simulator.	Gerçek yetki, bir bölümü simülatörde olmak üzere # saat alet uçuşu ister.
+Commercial	Ticari
+Commercial Pilot	Ticari pilot
+may carry crew and paid cargo	mürettebat ve ücretli yük taşıyabilir
+The real licence usually needs # flight hours.	Gerçek lisans genelde # uçuş saati ister.
+Advanced Flight Operations	İleri uçuş harekâtı
+may fly at the edge of the flight envelope	uçuş sınırlarının ucunda uçabilir
+Land safely without assistance	Yardımsız güvenle in
+Complete Steep and Shallow Corridor	Dik ve Yatık Koridor'u tamamla
+Spacecraft Pilot	Uzay aracı pilotu
+may command a ship from launch to docking	bir gemiyi kalkıştan kenetlenmeye kadar yönetebilir
+Fly a rocket from the pad to orbit	Bir roketi rampadan yörüngeye uçur
+Power up a dark cockpit by hand	Karanlık bir kokpiti elle çalıştır
+Candidate	Aday
+Astronaut Candidate	Astronot adayı
+has been accepted into astronaut training	astronot eğitimine kabul edildi
+EVA Qualified	Araç dışı yetkili
+may work outside in a pressure suit	basınçlı elbiseyle dışarıda çalışabilir
+Time on the surface	Yüzeyde geçen süre
+Specialist	Uzman
+may lead scientific work on a mission	görevde bilim çalışmasını yönetebilir
+Drill cores or samples in the laboratory	Laboratuvarda karot ya da örnek
+Samples	Örnek
+Flight plans filed at OPS-#	OPS-#'e verilen uçuş planı
+Flight-Ready Astronaut	Uçuşa hazır astronot
+may be assigned to any crew	her ekibe atanabilir
+Certificate: Spacecraft Pilot or Flight Planner	Belge: Uzay aracı pilotu ya da Uçuş plancısı
+Planner	Plancı
+Veteran	Kıdemli
+Veteran Astronaut	Kıdemli astronot
+may command an expedition and train others	bir seferi yönetebilir ve başkalarını eğitebilir
+Different missions completed	Tamamlanan farklı görev
+Time in flight and on the surface	Uçuşta ve yüzeyde geçen süre
+Lunar Site Engineer	Ay şantiye mühendisi
+may direct building work on the Moon	Ay'da inşaatı yönetebilir
+Buildings in service	Çalışan yapı
+Complete cargo deliveries	Tamamlanan yük teslimatı
+may choose sites for mining	maden yeri seçebilir
+Geology missions completed	Tamamlanan jeoloji görevi
+Moonbase Chief	Ay üssü şefi
+holds responsibility for everyone at the base	üsteki herkesten sorumludur
+Repairs	Onarım
+Flight Planner	Uçuş plancısı
+may sign flight plans at OPS-#	OPS-#'de uçuş planı imzalayabilir
+Different flight plans filed	Verilen farklı uçuş planı
+Metallurgist	Metalurji uzmanı
+Lunar Process Engineer	Ay süreç mühendisi
+may run the processing plant	işleme tesisini çalıştırabilir
+Processing missions completed	Tamamlanan işleme görevi
+Dynamics	Dinamik
+Flight Dynamics Officer	Uçuş dinamiği görevlisi
+may calculate a flight without the computer's help	bir uçuşu bilgisayarsız hesaplayabilir
+Plans solved in Flight Dynamics mode	Flight Dynamics kipinde çözülen plan
+Director	Yönetici
+Flight Director	Uçuş direktörü
+has the final word in mission control	görev merkezinde son söz onundur
+Mars Mission Planner	Mars görev plancısı
+may plan departures to Mars	Mars'a kalkış planlayabilir
+Mars plans filed: transfer window, supply network	Verilen Mars planları: geçiş penceresi, ikmal ağı
+Mars Logistics Officer	Mars ikmal görevlisi
+may supply a ship to Mars from the Moon	Mars gemisine Ay'dan ikmal yapabilir
+Lunar oxygen for engines	Motorlar için Ay oksijeni
+Fuel pumped at Meridian Station	Meridian'da basılan yakıt
+Solar panels built on the Moon	Ay'da yapılan güneş paneli
+Safety	Güvenlik
+Flight Safety Medal	Uçuş güvenliği madalyası
+Safe landings and returns in a row	Art arda güvenli iniş ve dönüş
+Service	Hizmet
+Distinguished Mission Service	Üstün görev hizmeti
+Lunar Exploration Medal	Ay keşif madalyası
+Old signals found	Bulunan eski sinyal
+EVA Excellence	Üstün araç dışı çalışma
+Bring home all five samples and run both experiments	Beş örneğin hepsini getir ve iki deneyi de yap
+Discovery	Keşif
+Scientific Discovery Award	Bilimsel keşif ödülü
+Founder	Kurucu
+Lunar Base Founder	Ay üssü kurucusu
+First Shelter	İlk barınak
+Three buildings of the moonbase in service	Ay üssünün üç yapısı çalışıyor
+Ten Buildings	On yapı
+The whole moonbase in service	Ay üssünün tamamı çalışıyor
+Lunar Survey	Ay taraması
+All four geology missions	Dört jeoloji görevinin hepsi
+Lunar Metal	Ay metali
+All four missions of the processing plant	İşleme tesisinin dört görevi
+Flight Plans	Uçuş planları
+All eight plans of OPS-#	OPS-#'in sekiz planı
+Twelve Years	On iki yıl
+The ten career flights from # to #	#'den #'a on kariyer uçuşu
+Complete the career, # to #	Kariyeri tamamla, #-#
+Every old machine found by its radio signal	Bütün eski araçlar telsiz sinyaliyle bulundu
+FLIGHT OPERATIONS	UÇUŞ HAREKÂTI
+ASTRONAUT QUALIFICATION	ASTRONOT YETERLİĞİ
+LUNAR OPERATIONS	AY HAREKÂTI
+ENGINEERING AND MISSION CONTROL	MÜHENDİSLİK VE GÖREV MERKEZİ
+MARS EXPLORATION	MARS KEŞFİ
+Right chest	Sağ göğüs
+Left chest	Sol göğüs
+Right sleeve	Sağ kol
+Left sleeve	Sol kol
+Metal insignia	Metal rozet
+Midnight	Gece mavisi
+Gold	Altın
+Cream	Krem
+Brick red	Tuğla kırmızısı
+Navy	Lacivert
+Orange	Turuncu
+Field green	Haki yeşil
+Sky	Gök mavisi
+Grey	Gri
+Violet	Mor
+Flight blue	Uçuş mavisi
+Undyed cotton	Boyasız pamuk
+Recovery orange	Kurtarma turuncusu
+Field olive	Zeytin yeşili
+An aircraft flies level at a steady speed. The lift of its wings equals	Bir uçak sabit hızla düz uçuyor. Kanatların kaldırma kuvveti neye eşittir?
+its weight	ağırlığına
+its drag	sürüklemeye
+the thrust of the engine	motorun itkisine
+In level flight the forces up and down are in balance.	Düz uçuşta yukarı ve aşağı kuvvetler dengededir.
+A wing stalls when it passes its critical	Bir kanat hangi kritik değeri aşınca tutunmayı yitirir?
+angle of attack	hücum açısı
+The angle to the air decides, at any speed.	Belirleyen, her hızda havayla yapılan açıdır.
+You raise the nose and leave the power alone. The airspeed	Burnu kaldırıp güce dokunmuyorsun. Hava hızı
+stays the same	aynı kalır
+Speed is traded for height.	Hız, yüksekliğe dönüşür.
+The rudder of an aircraft controls	Uçağın istikamet dümeni neyi denetler?
+It turns the nose left and right.	Burnu sola ve sağa çevirir.
+Why would wings be useless on the Moon?	Kanatlar Ay'da neden işe yaramaz?
+There is no air to lift them	Onları kaldıracak hava yoktur
+The gravity is too weak	Yerçekimi çok zayıftır
+The ground is too cold	Zemin çok soğuktur
+Lift comes from moving air downward.	Kaldırma, havayı aşağı itmekten gelir.
+A lunar lander drifts to the right. To stop it, you	İniş aracı sağa kayıyor. Durdurmak için
+tilt so that the engine pushes left	motor sola itecek biçimde yatır
+turn the nose to the left	burnu sola çevir
+switch the engine off	motoru kapat
+Only the engine can change the path. There is nothing else to push against.	Yolu yalnız motor değiştirir. Güç alınacak başka bir şey yoktur.
+Flying by Numbers	Sayılarla uçmak
+Radar and computer differ by # m near the ground. The radar data are steady. You trust	Yere yakın radar ile bilgisayar arasında # m fark var. Radar verisi düzgün. Hangisine güvenirsin?
+the radar	radara
+the computer	bilgisayara
+the average of both	ikisinin ortalamasına
+The radar measures the ground below. The computer only estimates it.	Radar alttaki zemini ölçer. Bilgisayar yalnız tahmin eder.
+Height # m, falling at a steady # m/s. The ground is	Yükseklik # m, saniyede sabit # m düşüyorsun. Zemin ne kadar uzakta?
+# seconds away	# saniye
+# divided by #.	# bölü #.
+Heading # means that the nose points	Baş # ise burun nereye bakar?
+Headings count clockwise from north.	Baş açıları kuzeyden saat yönünde sayılır.
+The attitude ball shows the nose # degrees below the horizon. For certain you are	Duruş küresi burnu ufkun # derece altında gösteriyor. Kesin olan nedir?
+pitched down	burun aşağıda
+losing height	yükseklik kaybediyorsun
+Attitude is not motion. Over the Moon a craft can pitch down and still climb.	Duruş, hareket değildir. Ay'da burnu aşağıda bir araç yine de yükselebilir.
+Which instrument works with no view outside and no radio?	Dışarısı görünmezken ve telsiz yokken hangi alet çalışır?
+The inertial platform	Atalet platformu
+The star telescope	Yıldız dürbünü
+The landing radar	İniş radarı
+Its gyros and accelerometers need nothing from outside.	Cayroları ve ivmeölçerleri dışarıdan bir şeye gerek duymaz.
+You fall from rest for # seconds near the Moon, # m/s#. Your speed is about	Ay yakınında durgun hâlden # saniye düşüyorsun, # m/s#. Hızın yaklaşık kaçtır?
+# times #.	# çarpı #.
+Astronaut Candidate, Flight Director	Astronot adayı, Uçuş direktörü
+Program alarm # during the descent means	Alçalmada # program alarmı ne demektir?
+the computer has too much to do and drops the less important jobs	bilgisayarın işi çok, daha önemsiz işleri bırakıyor
+the fuel is low	yakıt azaldı
+the landing radar has failed	iniş radarı bozuldu
+The computer restarts its list and keeps flying.	Bilgisayar iş listesini yeniden başlatır ve uçmayı sürdürür.
+Main bus A goes dark. The first action is to	Ana bara A karardı. İlk iş nedir?
+reset its breaker	sigortasını sıfırlamak
+fire the ascent engine	kalkış motorunu ateşlemek
+switch off bus B as well	bara B'yi de kapatmak
+Open the breaker, close it, then restart the computer program.	Sigortayı aç, kapat, sonra bilgisayar programını yeniden başlat.
+Cabin pressure falls. What comes first?	Kabin basıncı düşüyor. Önce ne yapılır?
+Close the visors and check suit oxygen	Vizörleri kapat, elbise oksijenine bak
+Look for the hole without a helmet	Kasksız deliği ara
+Finish the checklist page	Kontrol listesi sayfasını bitir
+Protect the crew, then look for the leak.	Önce ekibi koru, sonra sızıntıyı ara.
+The low fuel light comes on at # m. The worst choice is to	# m'de az yakıt lambası yandı. En kötü seçim hangisidir?
+hover and think	havada durup düşünmek
+land at once	hemen inmek
+abort at once	hemen vazgeçmek
+Hovering burns the fuel that both other choices need.	Havada durmak, öteki iki seçeneğin gerektirdiği yakıtı yakar.
+Fuel cells join hydrogen and oxygen. Besides power they give	Yakıt hücreleri hidrojenle oksijeni birleştirir. Elektrikten başka ne verir?
+Apollo crews drank it.	Apollo ekipleri onu içti.
+One of three main parachutes fails. The capsule	Üç ana paraşütten biri açılmadı. Kapsül
+hits the water harder, but was designed for it	suya daha sert iner ama buna göre yapılmıştır
+must use its engine	motorunu kullanmak zorundadır
+cannot be saved	kurtarılamaz
+It happened to Apollo # in #. The crew was safe.	#2'de Apollo #1'in başına geldi. Ekip güvendeydi.
+Suit and Survival	Elbise ve hayatta kalma
+Suit pressure is kept far below sea level pressure because	Elbise basıncı neden deniz düzeyinin çok altında tutulur?
+a stiffer suit would be hard to bend	daha sert elbise zor bükülür
+oxygen is expensive	oksijen pahalıdır
+the visor would fog	vizör buğulanırdı
+A suit is a balloon. Low pressure lets the joints move.	Elbise bir balondur. Düşük basınç eklemleri serbest bırakır.
+Breathing pure oxygen before going out	Dışarı çıkmadan önce saf oksijen solumak
+washes nitrogen out of the blood	kandaki azotu atar
+warms the body	vücudu ısıtır
+saves suit oxygen	elbise oksijenini korur
+Nitrogen could form bubbles when the pressure falls.	Basınç düşünce azot kabarcık yapabilir.
+Far from the lander, suit oxygen shows # %. You	Araçtan uzaktasın, elbise oksijeni % #. Ne yaparsın?
+walk back now	hemen geri yürürüm
+finish the sample first	önce örneği bitiririm
+sit down to save air	hava kazanmak için otururum
+The way back needs air too.	Dönüş yolu da hava ister.
+On the Moon an astronaut with suit weighs, compared with Earth,	Ay'da elbiseli bir astronotun ağırlığı Dünya'dakinin ne kadarıdır?
+about one sixth	yaklaşık altıda biri
+about one half	yaklaşık yarısı
+The mass stays the same. It is still hard to stop.	Kütle aynıdır. Durmak yine zordur.
+Lunar dust is dangerous because its grains are	Ay tozu neden tehlikelidir? Taneleri
+sharp and stick to everything	keskindir ve her şeye yapışır
+magnetic only	yalnız mıknatıslıdır
+No wind or water has ever rounded them.	Onları hiçbir rüzgâr ya da su yuvarlamamıştır.
+After a splashdown in high waves, the crew first	Yüksek dalgada suya indikten sonra ekip önce
+keeps the capsule upright and waits for recovery	kapsülü dik tutar ve kurtarmayı bekler
+swims to the ship	gemiye yüzer
+opens every hatch	bütün kapakları açar
+A sealed capsule is the best lifeboat.	Kapalı bir kapsül en iyi can filikasıdır.
+Spacecraft Pilot, Flight Dynamics Officer	Uzay aracı pilotu, Uçuş dinamiği görevlisi
+A ship is ahead of you in the same round orbit. To catch it you first	Aynı yuvarlak yörüngede önünde bir gemi var. Yetişmek için önce
+drop to a lower orbit	daha alçak yörüngeye in
+speed up and climb	hızlan ve yüksel
+wait where you are	olduğun yerde bekle
+Lower orbits go around faster.	Alçak yörüngeler daha hızlı döner.
+A burn forward at the lowest point of an orbit raises	Yörüngenin en alçak noktasında ileri ateşleme neyi yükseltir?
+the highest point	en yüksek noktayı
+the lowest point	en alçak noktayı
+the tilt of the orbit	yörüngenin eğimini
+A burn changes the height on the opposite side most.	Ateşleme en çok karşı taraftaki yüksekliği değiştirir.
+The speed in a low orbit around the Moon is about	Ay çevresinde alçak yörüngedeki hız yaklaşık kaçtır?
+# is a low Earth orbit. # is escape from Earth.	# alçak Dünya yörüngesidir. # Dünya'dan kurtulma hızıdır.
+A capsule enters the atmosphere at too flat an angle. It may	Kapsül atmosfere fazla yatık giriyor. Ne olabilir?
+skip back into space	sekip uzaya dönebilir
+stop in the air	havada durabilir
+burn faster than on a steep path	dik yoldakinden hızlı yanabilir
+The corridor has two edges. The steep edge means too much load.	Koridorun iki kenarı vardır. Dik kenar aşırı yük demektir.
+Ships brake into lunar orbit behind the Moon because	Gemiler neden Ay'ın arkasında frenleyip yörüngeye girer?
+their path is closest to the Moon there	yolları orada Ay'a en yakındır
+it is colder there	orası daha soğuktur
+the radio must be off	telsiz kapalı olmalıdır
+Braking at the lowest point costs the least fuel.	En alçak noktada frenlemek en az yakıtı harcar.
+Good departure windows to Mars come about every	Mars'a iyi kalkış pencereleri yaklaşık ne sıklıkta açılır?
+# months	# ayda bir
+# years	# yılda bir
+Applicant	Başvuran
+Custom	Özel tasarım
+Custom#	Özel tasarım #
+Failures	Başarısız
+SERVICE RECORD	HİZMET KAYDI
+MEDALS	MADALYALAR
+FLIGHT SUIT	UÇUŞ TULUMU
+PATCH WORKSHOP	ARMA ATÖLYESİ
+Design	Tasarım
+Shape	Biçim
+Cloth	Kumaş
+Border	Kenar
+Symbol	Simge
+Thread	İplik
+Words	Yazı
+Round	Yuvarlak
+Shield	Kalkan
+Triangle	Üçgen
+Hexagon	Altıgen
+Oval	Oval
+Arch	Kemer
+Rocket	Roket
+Capsule	Kapsül
+Star	Yıldız
+Parachute	Paraşüt
+Antenna	Anten
+Lightning	Şimşek
+Rock	Kaya
+January	Ocak
+February	Şubat
+March	Mart
+April	Nisan
+May	Mayıs
+June	Haziran
+July	Temmuz
+August	Ağustos
+September	Eylül
+October	Ekim
+November	Kasım
+December	Aralık
+# h # min	# sa # dk
+Up / Down: line      Left / Right: change      A: next      B: back	Yukarı / Aşağı: satır      Sol / Sağ: değiştir      A: sonraki      B: geri
+Up / Down: choose      Enter: answer      Esc: leave the examination	Yukarı / Aşağı: seç      Enter: yanıtla      Esc: sınavdan çık
+LB / RB: page      D-pad: choose      A: open or sign      B: close the file	LB / RB: sayfa      D-pad: seç      A: aç ya da imzala      B: dosyayı kapat
+Q / E: page      Arrows: choose      Enter: open or sign      Esc: close the file	Q / E: sayfa      Oklar: seç      Enter: aç ya da imzala      Esc: dosyayı kapat
+NO NAME	ADSIZ
+ASTRONAUT PERSONNEL FILE	ASTRONOT PERSONEL DOSYASI
+FILE  A#-#	DOSYA  A#-#
+AETHER# PROGRAM, FLIGHT CREW OFFICE	AETHER# PROGRAMI, UÇUŞ EKİBİ BÜROSU
+Press A	A'ya bas
+ENTERED THE PROGRAM	PROGRAMA GİRİŞ
+GRADE FROM FLIGHTS	UÇUŞLARDAN GELEN DERECE
+Time in flight	Uçuş süresi
+Launches	Kalkış
+Flight plans filed	Verilen uçuş planı
+Cores and samples	Karot ve örnek
+Safe flights in a row	Art arda güvenli uçuş
+#, best #	#, en iyi #
+Moonbase buildings	Ay üssü yapıları
+Written papers	Yazılı sınavlar
+# of #, # tries	#'te #, # deneme
+LAST ENTRIES	SON KAYITLAR
+Certificate	Belge
+Medal	Madalya
+Patch	Arma
+(sign it)	(imzala)
+None yet. The first paper waits under Certificates.	Henüz yok. İlk belge Belgeler sayfasında bekliyor.
+see Certificates and Medals	Belgeler ve Madalyalar'a bak
+# of # *	# / # *
+The holder	Belge sahibi
+This is to certify that	Bu belge ile onaylanır ki
+Signature of the holder	Belge sahibinin imzası
+APPROVED	ONAYLANDI
+Flight Crew Office	Uçuş Ekibi Bürosu
+Press A to sign	İmzalamak için A'ya bas
+Press Enter to sign	İmzalamak için Enter'a bas
+Press Enter	Enter'a bas
+Real world:	Gerçek dünya:
+This certificate is valid only in the game.	Bu belge yalnız oyunda geçerlidir.
+Fictional qualification of the Aether# story.	Aether# öyküsünün kurgusal yeterliği.
+on the suit	tulumda
+A: sew it on the suit, or take it off	A: tuluma dik ya da sök
+Enter: sew it on the suit, or take it off	Enter: tuluma dik ya da sök
+NOT EARNED YET	HENÜZ KAZANILMADI
+A patch is given for a completed mission, never for a launch. It stays in this file for good.	Arma tamamlanan görev için verilir, kalkış için asla. Bu dosyada hep kalır.
+Awarded	Verildi
+Press A to accept	Kabul etmek için A'ya bas
+Press Enter to accept	Kabul etmek için Enter'a bas
+Medals of the Aether# story. Accepted medals appear as ribbon bars on the suit.	Aether# öyküsünün madalyaları. Kabul edilenler tulumda şerit olarak görünür.
+Everything on this suit was earned. Left and right change what is sewn on.	Bu tulumdaki her şey kazanıldı. Sol ve sağ, dikili olanı değiştirir.
+Own design #	Kendi tasarımın #
+The name tag comes from the service record. Medals appear as ribbon bars by themselves.	İsimlik hizmet kaydından gelir. Madalyalar kendiliğinden şerit olur.
+Three patches of your own. They can be worn on the suit, but they are not awards.	Sana ait üç arma. Tuluma dikilebilir ama ödül değildir.
+Enter to write	Yazmak için Enter
+WRITTEN EXAMINATION	YAZILI SINAV
+For: *. Five of six right answers are needed.	Belge: *. Altı sorudan beşi doğru olmalı.
+NOT PASSED	GEÇEMEDİN
+entered in the personnel file	personel dosyasına işlendi
+it may be repeated at any time	istediğin zaman yineleyebilirsin
+A: back to the file	A: dosyaya dön
+Enter: back to the file	Enter: dosyaya dön
+Question # of #	Soru # / #
+# right	# doğru
+A: next	A: sonraki
 CODEX	Bilgi arşivi
 Space, Your Ship, and What the Program Has Learned	Uzay, gemin ve programın öğrendikleri
 What the program knows about space, its ship and its people. It grows with your flights.	Programın uzay, gemisi ve insanları hakkında bildikleri. Uçuşlarınla büyür.
@@ -1588,6 +1952,15 @@ Base	Üs
 Farthest point	En uzak nokta
 You must be able to walk this	Bunu yürüyebilmelisin
 The way back sets the limit	Sınırı dönüş yolu koyar
+In this game the sunlight on a panel is worked out from the real distance to the Sun on that date. At the base the Sun rises and sets. A lunar night lasts almost 15 days, and then the batteries and the reactor must carry the load.	Bu oyunda panele düşen ışık, o tarihteki gerçek Güneş uzaklığından hesaplanır. Üste Güneş doğar ve batar. Ay gecesi yaklaşık 15 gün sürer; o zaman yükü aküler ve reaktör taşır.
+On a long trip a fan bearing can wear out. First the current rises, and that is the sign. Change to the second fan, CABIN O2 RECIRC off and on, before the breaker opens. How long a bearing lasts is a value of this game.	Uzun yolculukta fanın yatağı aşınabilir. Önce akım yükselir; belirti budur. Sigorta atmadan ikinci fana geç: CABIN O2 RECIRC kapat, sonra aç. Yatağın ömrü bu oyunun değeridir.
+A suit is a second, smaller ship. Real Apollo suits worked for about seven hours. In this game the time is shortened: 13 minutes on a landing mission, 25 minutes on a visit to the base.	Elbise ikinci, küçük bir gemidir. Gerçek Apollo elbiseleri yaklaşık yedi saat çalışırdı. Bu oyunda süre kısaltıldı: iniş görevinde 13, üs ziyaretinde 25 dakika.
+Oxygen is not the only limit. Water carries away the heat of your body, and a battery runs the pump. Running uses the water fastest. Without cooling the suit opens an emergency flow, and the oxygen goes two and a half times as fast.	Tek sınır oksijen değildir. Vücudun ısısını su taşır, pompayı bir akü çalıştırır. Suyu en hızlı koşmak bitirir. Soğutma biterse elbise acil akışı açar ve oksijen iki buçuk kat hızlı tükenir.
+In your lander the same thing can happen. If the radar link steals time and you keep an extra display open, noun 66 or 68, the computer runs late and shows 1202. Close the display and it recovers. The 13 percent of stolen time is measured, the other loads are values of this game.	Aynısı senin aracında da olabilir. Radar bağlantısı zaman çalarken ek bir ekranı, noun 66 ya da 68'i, açık tutarsan bilgisayar yetişemez ve 1202 gösterir. Ekranı kapatınca düzelir. Çalınan yüzde 13 ölçülmüş değerdir, öteki yükler bu oyunun değerleridir.
+Radar noisy or lost: its transmitter is too hot. Turn LANDING RADAR off for half a minute. Use the window and the estimate of the computer, and come down more slowly.	Radar gürültülü ya da yok: vericisi fazla ısınmıştır. LANDING RADAR'ı yarım dakika kapat. Pencereyi ve bilgisayarın tahminini kullan, daha yavaş alçal.
+The first rooms are ready. You can go aboard from the yard: the flight deck, the passage and the galley. Nothing falls in there, so push off from a wall and drift.	İlk odalar hazır. Tersaneden gemiye girebilirsin: uçuş güvertesi, geçit ve yemek odası. İçeride hiçbir şey düşmez; duvardan güç al ve süzül.
+Your suit warns you at that walk-back limit. The rover battery lasts about 9 km here, less uphill. The Apollo rover was built for 92 km.	Elbisen bu dönüş sınırında seni uyarır. Gezicinin aküsü burada yaklaşık 9 km yeter, yokuşta daha az. Apollo aracı 92 km için yapılmıştı.
+13 or 25 minutes	13 ya da 25 dakika
 Options	Ayarlar
 Credits	Emeği geçenler
 Controls	Kontroller
@@ -3369,3 +3742,23 @@ No way to Mars found	Mars'a yol bulunamadı
 Four places, nobody yet	Dört yer var, henüz kimse yok
 Certify a crew in the Crew Selection Center	Mürettebat merkezinde bir ekibi sertifikalandır
 Your certified crew	Sertifikalı ekibin
+COOLING WATER #%	soğutma suyu %#
+SUIT BATTERY #%	elbise aküsü %#
+ROVER BATTERY #%	gezici aküsü %#
+No cooling: emergency oxygen flow. Walk, do not run	Soğutma yok: acil oksijen akışı. Yürü, koşma
+Walk-back limit: turn around now	Yürüyerek dönüş sınırı: şimdi geri dön
+CERTIFICATES	SERTİFİKALAR
+Spacecraft crew member	Uzay aracı mürettebatı
+Finish mission training	Görev eğitimini bitir
+Lunar landing pilot	Ay iniş pilotu
+Land on the Moon as pilot or commander	Pilot ya da komutan olarak Ay'a in
+Rendezvous pilot	Kenetlenme pilotu
+Dock once as pilot or commander	Pilot ya da komutan olarak bir kez kenetlen
+Qualified flight engineer	Yetkili uçuş mühendisi
+Solve one fault in flight or at the base	Uçuşta ya da üste bir arıza çöz
+Flight surgeon in space	Uzay hekimi
+Look after a crew on one flight	Bir uçuşta ekibe bak
+Lunar field geologist	Ay saha jeoloğu
+Bring back samples from the Moon	Ay'dan örnek getir
+Mars expedition qualified	Mars seferine uygun
+Three safe flights, life support at working level, full medical clearance	Üç güvenli uçuş, yeterli yaşam desteği, tam sağlık onayı

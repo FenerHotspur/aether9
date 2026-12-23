@@ -303,6 +303,23 @@ const TCHAR* A9Crew::RankName(const FA9CrewFile& F, int32 P)
 	return N >= 1 ? TEXT("Flight experienced") : TEXT("");
 }
 
+TArray<A9Crew::FPaper> A9Crew::Papers(const FA9CrewFile& F, int32 P)
+{
+	const int32 Stage = GrowthAt(F, P) ? GrowthAt(F, P)->Stage : 0, Safe = FlightsOf(F, P, true);
+	auto Lv = [&](EA9Skill S) { return Working(F, P, static_cast<int32>(S)); };
+	auto Did = [&](EA9CrewDeed D) { int32 N = 0; for (const FA9CrewEvent& E : F.Events) { N += E.Person == P && E.Deed == static_cast<uint8>(D) && E.Result > 0 && E.Flight != 0 ? 1 : 0; } return N; };
+	bool bFresh = true;
+	for (int32 S = 0; S < Skills; ++S) { bFresh &= Level(F, P, S) < 3 || Ready(F, P, S) != EA9Ready::Lapsed; }
+	TArray<FPaper> R;
+	R.Add({ TEXT("Spacecraft crew member"), Stage >= 2, TEXT("Finish mission training") });
+	if (Lv(EA9Skill::Pilot) >= 2) { R.Add({ TEXT("Lunar landing pilot"), Stage >= 2 && Lv(EA9Skill::Pilot) >= 3 && Did(EA9CrewDeed::Landing) >= 1, TEXT("Land on the Moon as pilot or commander") }); R.Add({ TEXT("Rendezvous pilot"), Stage >= 2 && Lv(EA9Skill::Pilot) >= 3 && Did(EA9CrewDeed::Docking) >= 1, TEXT("Dock once as pilot or commander") }); }
+	if (Lv(EA9Skill::Electrical) >= 2 || Lv(EA9Skill::Mechanical) >= 2) { R.Add({ TEXT("Qualified flight engineer"), Stage >= 2 && FMath::Max(Lv(EA9Skill::Electrical), Lv(EA9Skill::Mechanical)) >= 3 && Did(EA9CrewDeed::Fault) >= 1, TEXT("Solve one fault in flight or at the base") }); }
+	if (Lv(EA9Skill::Medical) >= 2) { R.Add({ TEXT("Flight surgeon in space"), Stage >= 2 && Lv(EA9Skill::Medical) >= 3 && Did(EA9CrewDeed::HealthWatch) >= 1, TEXT("Look after a crew on one flight") }); }
+	if (Lv(EA9Skill::Science) >= 2) { R.Add({ TEXT("Lunar field geologist"), Stage >= 2 && Lv(EA9Skill::Science) >= 3 && Did(EA9CrewDeed::Samples) >= 1, TEXT("Bring back samples from the Moon") }); }
+	R.Add({ TEXT("Mars expedition qualified"), Stage >= 2 && Safe >= 3 && bFresh && People()[P].Medical < 2 && Lv(EA9Skill::LifeSupport) >= 2, TEXT("Three safe flights, life support at working level, full medical clearance") });
+	return R;
+}
+
 float A9Crew::BreakerSeconds()
 {
 	const FA9CrewFile* F = File();
@@ -379,6 +396,14 @@ bool A9Crew::GrowthTest(FString& Out)
 	FlightDone(F, TEXT("T"), 70, true, 24.f, Land); const float G2 = F.Growth[Pilot].Learned[SkP] - E0 - G1;
 	Need(G1 > 0.f && G2 > 0.f && G2 < G1 && F.Growth[Lead].Learned[SkN] > N0, TEXT("deneyim"));
 	const int32 Before = F.Events.Num(); FlightDone(F, TEXT("T"), 0, false, 500.f, {}); Need(F.Events.Num() == Before && F.Flights.Num() == 3, TEXT("sure-ogretmez"));
+	{
+		int32 Held = 0, Land = 0;
+		for (const FPaper& X : Papers(F, Pilot)) { Held += X.bHeld ? 1 : 0; Land += X.bHeld && FCString::Strcmp(X.Name, TEXT("Lunar landing pilot")) == 0 ? 1 : 0; }
+		FA9CrewFile Blank;
+		int32 None = 0;
+		for (const FPaper& X : Papers(Blank, Pilot)) { None += X.bHeld ? 1 : 0; }
+		Need(Held >= 1 && None == 0 && (Land == 1 || Working(F, Pilot, static_cast<int32>(EA9Skill::Pilot)) < 3), TEXT("belge"));
+	}
 	Need(FCString::Strcmp(RankName(F, Pilot), TEXT("Flight experienced")) == 0 && Lesson(F, F.Flights[0], Pilot).Len() > 0, TEXT("unvan"));
 	// Tazelik: deneyim kalır, hazırlık düşer, tazeleme geri getirir.
 	const int32 L0 = Level(F, Pilot, SkP);

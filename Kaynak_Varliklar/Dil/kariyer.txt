@@ -1,0 +1,365 @@
+; Kariyer dosyası: belgeler, madalyalar, armalar, sınavlar (23 Aralık 2026). Anadili olan biri henüz okumadı.
+Written paper:|Skriftlig prøve:|Yazılı sınav:
+Pinpoint|Præcision|Tam isabet
+Steep|Stejl|Dik
+Shallow|Flad|Yatık
+Student|Elev|Öğrenci
+Student Pilot|Pilotelev|Öğrenci pilot
+may train in the program's vehicles with guidance|må træne i programmets fartøjer med vejledning|programın araçlarında rehberle çalışabilir
+In the United States today a student pilot must be # and hold a medical certificate to fly alone.|I USA skal en pilotelev i dag være # år og have lægegodkendelse for at flyve alene.|Bugün ABD'de öğrenci pilotun tek başına uçması için # yaşında olması ve sağlık belgesi taşıması gerekir.
+Private|Privat|Özel
+Private Pilot|Privatpilot|Özel pilot
+may fly a landing craft without an instructor|må flyve et landingsfartøj uden instruktør|iniş aracını eğitmensiz uçurabilir
+The real licence needs at least # flight hours in an aircraft and a flight test.|Det rigtige certifikat kræver mindst # flyvetimer og en flyveprøve.|Gerçek lisans en az # uçuş saati ve bir uçuş sınavı ister.
+Safe Moon landings|Sikre månelandinger|Güvenli Ay inişi
+Landings|Landinger|İniş
+Instrument|Instrument|Alet
+Instrument Rating|Instrumentbevis|Alet uçuşu yetkisi
+may land when the view or the radar is lost|må lande, når udsyn eller radar er væk|görüş ya da radar yokken inebilir
+The real rating needs # hours of instrument flying, part of it in a simulator.|Det rigtige bevis kræver # timers instrumentflyvning, en del i simulator.|Gerçek yetki, bir bölümü simülatörde olmak üzere # saat alet uçuşu ister.
+Commercial|Erhverv|Ticari
+Commercial Pilot|Erhvervspilot|Ticari pilot
+may carry crew and paid cargo|må føre besætning og betalt last|mürettebat ve ücretli yük taşıyabilir
+The real licence usually needs # flight hours.|Det rigtige certifikat kræver som regel # flyvetimer.|Gerçek lisans genelde # uçuş saati ister.
+Advanced Flight Operations|Avanceret flyvning|İleri uçuş harekâtı
+may fly at the edge of the flight envelope|må flyve på grænsen af det mulige|uçuş sınırlarının ucunda uçabilir
+Land safely without assistance|Land sikkert uden hjælp|Yardımsız güvenle in
+Complete Steep and Shallow Corridor|Gennemfør den stejle og den flade korridor|Dik ve Yatık Koridor'u tamamla
+Spacecraft Pilot|Rumskibspilot|Uzay aracı pilotu
+may command a ship from launch to docking|må føre et skib fra opsendelse til dokning|bir gemiyi kalkıştan kenetlenmeye kadar yönetebilir
+Fly a rocket from the pad to orbit|Flyv en raket fra rampen til kredsløb|Bir roketi rampadan yörüngeye uçur
+Power up a dark cockpit by hand|Tænd et mørkt cockpit med hånden|Karanlık bir kokpiti elle çalıştır
+Candidate|Kandidat|Aday
+Astronaut Candidate|Astronautkandidat|Astronot adayı
+has been accepted into astronaut training|er optaget på astronautuddannelsen|astronot eğitimine kabul edildi
+EVA Qualified|Godkendt til rumvandring|Araç dışı yetkili
+may work outside in a pressure suit|må arbejde ude i trykdragt|basınçlı elbiseyle dışarıda çalışabilir
+Time on the surface|Tid på overfladen|Yüzeyde geçen süre
+Specialist|Specialist|Uzman
+may lead scientific work on a mission|må lede det videnskabelige arbejde|görevde bilim çalışmasını yönetebilir
+Drill cores or samples in the laboratory|Borekerner eller prøver i laboratoriet|Laboratuvarda karot ya da örnek
+Samples|Prøver|Örnek
+Flight plans filed at OPS-#|Flyveplaner indleveret i OPS-#|OPS-#'e verilen uçuş planı
+Flight-Ready Astronaut|Flyveklar astronaut|Uçuşa hazır astronot
+may be assigned to any crew|må indgå i ethvert hold|her ekibe atanabilir
+Certificate: Spacecraft Pilot or Flight Planner|Certifikat: Rumskibspilot eller Flyveplanlægger|Belge: Uzay aracı pilotu ya da Uçuş plancısı
+Planner|Planlægger|Plancı
+Veteran|Veteran|Kıdemli
+Veteran Astronaut|Erfaren astronaut|Kıdemli astronot
+may command an expedition and train others|må lede en ekspedition og oplære andre|bir seferi yönetebilir ve başkalarını eğitebilir
+Different missions completed|Forskellige missioner gennemført|Tamamlanan farklı görev
+Time in flight and on the surface|Tid i luften og på overfladen|Uçuşta ve yüzeyde geçen süre
+Lunar Site Engineer|Måne-byggeleder|Ay şantiye mühendisi
+may direct building work on the Moon|må lede byggeri på Månen|Ay'da inşaatı yönetebilir
+Buildings in service|Bygninger i drift|Çalışan yapı
+Complete cargo deliveries|Gennemførte fragtleveringer|Tamamlanan yük teslimatı
+may choose sites for mining|må vælge steder til minedrift|maden yeri seçebilir
+Geology missions completed|Geologiopgaver gennemført|Tamamlanan jeoloji görevi
+Moonbase Chief|Leder af månebasen|Ay üssü şefi
+holds responsibility for everyone at the base|har ansvar for alle på basen|üsteki herkesten sorumludur
+Repairs|Reparationer|Onarım
+Flight Planner|Flyveplanlægger|Uçuş plancısı
+may sign flight plans at OPS-#|må underskrive flyveplaner i OPS-#|OPS-#'de uçuş planı imzalayabilir
+Different flight plans filed|Forskellige flyveplaner indleveret|Verilen farklı uçuş planı
+Metallurgist|Metallurg|Metalurji uzmanı
+Lunar Process Engineer|Procesingeniør på Månen|Ay süreç mühendisi
+may run the processing plant|må drive forarbejdningsanlægget|işleme tesisini çalıştırabilir
+Processing missions completed|Forarbejdningsopgaver gennemført|Tamamlanan işleme görevi
+Dynamics|Dynamik|Dinamik
+Flight Dynamics Officer|Flyvedynamiker|Uçuş dinamiği görevlisi
+may calculate a flight without the computer's help|må beregne en flyvning uden computerens hjælp|bir uçuşu bilgisayarsız hesaplayabilir
+Plans solved in Flight Dynamics mode|Planer løst i Flight Dynamics|Flight Dynamics kipinde çözülen plan
+Director|Leder|Yönetici
+Flight Director|Flyveleder|Uçuş direktörü
+has the final word in mission control|har det sidste ord i kontrolcentret|görev merkezinde son söz onundur
+Mars Mission Planner|Mars-planlægger|Mars görev plancısı
+may plan departures to Mars|må planlægge afrejser til Mars|Mars'a kalkış planlayabilir
+Mars plans filed: transfer window, supply network|Mars-planer indleveret: rejsevindue, forsyningsnet|Verilen Mars planları: geçiş penceresi, ikmal ağı
+Mars Logistics Officer|Mars-logistiker|Mars ikmal görevlisi
+may supply a ship to Mars from the Moon|må forsyne et skib til Mars fra Månen|Mars gemisine Ay'dan ikmal yapabilir
+Lunar oxygen for engines|Måneilt til motorer|Motorlar için Ay oksijeni
+Fuel pumped at Meridian Station|Brændstof pumpet på Meridian|Meridian'da basılan yakıt
+Solar panels built on the Moon|Solpaneler bygget på Månen|Ay'da yapılan güneş paneli
+Safety|Sikkerhed|Güvenlik
+Flight Safety Medal|Medalje for flyvesikkerhed|Uçuş güvenliği madalyası
+Safe landings and returns in a row|Sikre landinger og hjemkomster i træk|Art arda güvenli iniş ve dönüş
+Service|Tjeneste|Hizmet
+Distinguished Mission Service|Fremragende missionstjeneste|Üstün görev hizmeti
+Lunar Exploration Medal|Medalje for måneudforskning|Ay keşif madalyası
+Old signals found|Gamle signaler fundet|Bulunan eski sinyal
+EVA Excellence|Fremragende rumvandring|Üstün araç dışı çalışma
+Bring home all five samples and run both experiments|Tag alle fem prøver med hjem og udfør begge forsøg|Beş örneğin hepsini getir ve iki deneyi de yap
+Discovery|Opdagelse|Keşif
+Scientific Discovery Award|Pris for videnskabelig opdagelse|Bilimsel keşif ödülü
+Founder|Grundlægger|Kurucu
+Lunar Base Founder|Månebasens grundlægger|Ay üssü kurucusu
+First Shelter|Det første ly|İlk barınak
+Three buildings of the moonbase in service|Tre af månebasens bygninger i drift|Ay üssünün üç yapısı çalışıyor
+Ten Buildings|Ti bygninger|On yapı
+The whole moonbase in service|Hele månebasen i drift|Ay üssünün tamamı çalışıyor
+Lunar Survey|Månens kortlægning|Ay taraması
+All four geology missions|Alle fire geologiopgaver|Dört jeoloji görevinin hepsi
+Lunar Metal|Månemetal|Ay metali
+All four missions of the processing plant|Alle fire opgaver på anlægget|İşleme tesisinin dört görevi
+Flight Plans|Flyveplaner|Uçuş planları
+All eight plans of OPS-#|Alle otte planer i OPS-#|OPS-#'in sekiz planı
+Twelve Years|Tolv år|On iki yıl
+The ten career flights from # to #|De ti karriereflyvninger fra # til #|#'den #'a on kariyer uçuşu
+Complete the career, # to #|Gennemfør karrieren, # til #|Kariyeri tamamla, #-#
+Every old machine found by its radio signal|Hver gammel maskine fundet via radiosignal|Bütün eski araçlar telsiz sinyaliyle bulundu
+FLIGHT OPERATIONS|FLYVNING|UÇUŞ HAREKÂTI
+ASTRONAUT QUALIFICATION|ASTRONAUTGODKENDELSE|ASTRONOT YETERLİĞİ
+LUNAR OPERATIONS|ARBEJDE PÅ MÅNEN|AY HAREKÂTI
+ENGINEERING AND MISSION CONTROL|TEKNIK OG KONTROLCENTER|MÜHENDİSLİK VE GÖREV MERKEZİ
+MARS EXPLORATION|UDFORSKNING AF MARS|MARS KEŞFİ
+Right chest|Højre bryst|Sağ göğüs
+Left chest|Venstre bryst|Sol göğüs
+Right sleeve|Højre ærme|Sağ kol
+Left sleeve|Venstre ærme|Sol kol
+Metal insignia|Metalemblem|Metal rozet
+Midnight|Midnat|Gece mavisi
+Gold|Guld|Altın
+Cream|Creme|Krem
+Brick red|Teglrød|Tuğla kırmızısı
+Navy|Marineblå|Lacivert
+Orange|Orange|Turuncu
+Field green|Feltgrøn|Haki yeşil
+Sky|Himmelblå|Gök mavisi
+Grey|Grå|Gri
+Violet|Violet|Mor
+Flight blue|Flyveblå|Uçuş mavisi
+Undyed cotton|Ufarvet bomuld|Boyasız pamuk
+Recovery orange|Redningsorange|Kurtarma turuncusu
+Field olive|Oliven|Zeytin yeşili
+An aircraft flies level at a steady speed. The lift of its wings equals|Et fly flyver vandret med jævn fart. Vingernes opdrift er lig med|Bir uçak sabit hızla düz uçuyor. Kanatların kaldırma kuvveti neye eşittir?
+its weight|flyets vægt|ağırlığına
+its drag|luftmodstanden|sürüklemeye
+the thrust of the engine|motorens trækkraft|motorun itkisine
+In level flight the forces up and down are in balance.|I vandret flyvning er kræfterne op og ned i balance.|Düz uçuşta yukarı ve aşağı kuvvetler dengededir.
+A wing stalls when it passes its critical|En vinge staller, når den overskrider sin kritiske|Bir kanat hangi kritik değeri aşınca tutunmayı yitirir?
+angle of attack|indfaldsvinkel|hücum açısı
+The angle to the air decides, at any speed.|Vinklen til luften afgør det, ved enhver fart.|Belirleyen, her hızda havayla yapılan açıdır.
+You raise the nose and leave the power alone. The airspeed|Du løfter næsen og lader gassen være. Farten|Burnu kaldırıp güce dokunmuyorsun. Hava hızı
+stays the same|er uændret|aynı kalır
+Speed is traded for height.|Fart byttes til højde.|Hız, yüksekliğe dönüşür.
+The rudder of an aircraft controls|Et flys sideror styrer|Uçağın istikamet dümeni neyi denetler?
+It turns the nose left and right.|Det drejer næsen til venstre og højre.|Burnu sola ve sağa çevirir.
+Why would wings be useless on the Moon?|Hvorfor er vinger nytteløse på Månen?|Kanatlar Ay'da neden işe yaramaz?
+There is no air to lift them|Der er ingen luft at løfte dem|Onları kaldıracak hava yoktur
+The gravity is too weak|Tyngden er for svag|Yerçekimi çok zayıftır
+The ground is too cold|Jorden er for kold|Zemin çok soğuktur
+Lift comes from moving air downward.|Opdrift kommer af at flytte luft nedad.|Kaldırma, havayı aşağı itmekten gelir.
+A lunar lander drifts to the right. To stop it, you|Et månefartøj driver til højre. For at stoppe det skal du|İniş aracı sağa kayıyor. Durdurmak için
+tilt so that the engine pushes left|hælde, så motoren skubber til venstre|motor sola itecek biçimde yatır
+turn the nose to the left|dreje næsen til venstre|burnu sola çevir
+switch the engine off|slukke motoren|motoru kapat
+Only the engine can change the path. There is nothing else to push against.|Kun motoren kan ændre banen. Der er intet andet at skubbe imod.|Yolu yalnız motor değiştirir. Güç alınacak başka bir şey yoktur.
+Flying by Numbers|Flyvning efter tal|Sayılarla uçmak
+Radar and computer differ by # m near the ground. The radar data are steady. You trust|Radar og computer er # m uenige nær jorden. Radarens tal er stabile. Du stoler på|Yere yakın radar ile bilgisayar arasında # m fark var. Radar verisi düzgün. Hangisine güvenirsin?
+the radar|radaren|radara
+the computer|computeren|bilgisayara
+the average of both|gennemsnittet af begge|ikisinin ortalamasına
+The radar measures the ground below. The computer only estimates it.|Radaren måler jorden nedenunder. Computeren skønner den kun.|Radar alttaki zemini ölçer. Bilgisayar yalnız tahmin eder.
+Height # m, falling at a steady # m/s. The ground is|Højde # m, fald med jævne # m/s. Jorden er|Yükseklik # m, saniyede sabit # m düşüyorsun. Zemin ne kadar uzakta?
+# seconds away|# sekunder væk|# saniye
+# divided by #.|# divideret med #.|# bölü #.
+Heading # means that the nose points|Kurs # betyder, at næsen peger mod|Baş # ise burun nereye bakar?
+Headings count clockwise from north.|Kurser tælles med uret fra nord.|Baş açıları kuzeyden saat yönünde sayılır.
+The attitude ball shows the nose # degrees below the horizon. For certain you are|Kuglen viser næsen # grader under horisonten. Helt sikkert er du|Duruş küresi burnu ufkun # derece altında gösteriyor. Kesin olan nedir?
+pitched down|vippet nedad|burun aşağıda
+losing height|på vej ned|yükseklik kaybediyorsun
+Attitude is not motion. Over the Moon a craft can pitch down and still climb.|Stilling er ikke bevægelse. Over Månen kan et fartøj pege ned og stadig stige.|Duruş, hareket değildir. Ay'da burnu aşağıda bir araç yine de yükselebilir.
+Which instrument works with no view outside and no radio?|Hvilket instrument virker uden udsyn og uden radio?|Dışarısı görünmezken ve telsiz yokken hangi alet çalışır?
+The inertial platform|Inertiplatformen|Atalet platformu
+The star telescope|Stjernekikkerten|Yıldız dürbünü
+The landing radar|Landingsradaren|İniş radarı
+Its gyros and accelerometers need nothing from outside.|Dens gyroer og accelerometre behøver intet udefra.|Cayroları ve ivmeölçerleri dışarıdan bir şeye gerek duymaz.
+You fall from rest for # seconds near the Moon, # m/s#. Your speed is about|Du falder fra stilstand i # sekunder ved Månen, # m/s#. Din fart er omkring|Ay yakınında durgun hâlden # saniye düşüyorsun, # m/s#. Hızın yaklaşık kaçtır?
+# times #.|# gange #.|# çarpı #.
+Astronaut Candidate, Flight Director|Astronautkandidat, Flyveleder|Astronot adayı, Uçuş direktörü
+Program alarm # during the descent means|Programalarm # under nedstigningen betyder|Alçalmada # program alarmı ne demektir?
+the computer has too much to do and drops the less important jobs|computeren har for meget at lave og dropper det mindre vigtige|bilgisayarın işi çok, daha önemsiz işleri bırakıyor
+the fuel is low|der er lidt brændstof|yakıt azaldı
+the landing radar has failed|landingsradaren er svigtet|iniş radarı bozuldu
+The computer restarts its list and keeps flying.|Computeren starter sin liste forfra og flyver videre.|Bilgisayar iş listesini yeniden başlatır ve uçmayı sürdürür.
+Main bus A goes dark. The first action is to|Hovedbus A går ud. Det første, du gør, er at|Ana bara A karardı. İlk iş nedir?
+reset its breaker|nulstille sikringen|sigortasını sıfırlamak
+fire the ascent engine|tænde opstigningsmotoren|kalkış motorunu ateşlemek
+switch off bus B as well|slukke bus B også|bara B'yi de kapatmak
+Open the breaker, close it, then restart the computer program.|Slå sikringen fra, slå den til, og start så computerens program igen.|Sigortayı aç, kapat, sonra bilgisayar programını yeniden başlat.
+Cabin pressure falls. What comes first?|Kabinetrykket falder. Hvad kommer først?|Kabin basıncı düşüyor. Önce ne yapılır?
+Close the visors and check suit oxygen|Luk visirerne og tjek dragtens ilt|Vizörleri kapat, elbise oksijenine bak
+Look for the hole without a helmet|Led efter hullet uden hjelm|Kasksız deliği ara
+Finish the checklist page|Gør siden på tjeklisten færdig|Kontrol listesi sayfasını bitir
+Protect the crew, then look for the leak.|Beskyt besætningen, og find så lækagen.|Önce ekibi koru, sonra sızıntıyı ara.
+The low fuel light comes on at # m. The worst choice is to|Lampen for lavt brændstof tænder ved # m. Det værste valg er at|# m'de az yakıt lambası yandı. En kötü seçim hangisidir?
+hover and think|svæve og tænke|havada durup düşünmek
+land at once|lande med det samme|hemen inmek
+abort at once|afbryde med det samme|hemen vazgeçmek
+Hovering burns the fuel that both other choices need.|At svæve bruger det brændstof, som de to andre valg kræver.|Havada durmak, öteki iki seçeneğin gerektirdiği yakıtı yakar.
+Fuel cells join hydrogen and oxygen. Besides power they give|Brændselsceller forener brint og ilt. Ud over strøm giver de|Yakıt hücreleri hidrojenle oksijeni birleştirir. Elektrikten başka ne verir?
+Apollo crews drank it.|Apollos besætninger drak det.|Apollo ekipleri onu içti.
+One of three main parachutes fails. The capsule|En af tre hovedskærme svigter. Kapslen|Üç ana paraşütten biri açılmadı. Kapsül
+hits the water harder, but was designed for it|rammer vandet hårdere, men er bygget til det|suya daha sert iner ama buna göre yapılmıştır
+must use its engine|må bruge sin motor|motorunu kullanmak zorundadır
+cannot be saved|kan ikke reddes|kurtarılamaz
+It happened to Apollo # in #. The crew was safe.|Det skete for Apollo #1 i #2. Besætningen klarede sig.|#2'de Apollo #1'in başına geldi. Ekip güvendeydi.
+Suit and Survival|Dragt og overlevelse|Elbise ve hayatta kalma
+Suit pressure is kept far below sea level pressure because|Trykket i dragten holdes langt under havniveau, fordi|Elbise basıncı neden deniz düzeyinin çok altında tutulur?
+a stiffer suit would be hard to bend|en stivere dragt er svær at bøje|daha sert elbise zor bükülür
+oxygen is expensive|ilt er dyrt|oksijen pahalıdır
+the visor would fog|visiret ville dugge|vizör buğulanırdı
+A suit is a balloon. Low pressure lets the joints move.|En dragt er en ballon. Lavt tryk lader leddene bevæge sig.|Elbise bir balondur. Düşük basınç eklemleri serbest bırakır.
+Breathing pure oxygen before going out|At indånde ren ilt, før man går ud|Dışarı çıkmadan önce saf oksijen solumak
+washes nitrogen out of the blood|skyller kvælstof ud af blodet|kandaki azotu atar
+warms the body|varmer kroppen|vücudu ısıtır
+saves suit oxygen|sparer dragtens ilt|elbise oksijenini korur
+Nitrogen could form bubbles when the pressure falls.|Kvælstof kan danne bobler, når trykket falder.|Basınç düşünce azot kabarcık yapabilir.
+Far from the lander, suit oxygen shows # %. You|Langt fra fartøjet viser dragtens ilt # %. Du|Araçtan uzaktasın, elbise oksijeni % #. Ne yaparsın?
+walk back now|går tilbage nu|hemen geri yürürüm
+finish the sample first|gør prøven færdig først|önce örneği bitiririm
+sit down to save air|sætter dig for at spare luft|hava kazanmak için otururum
+The way back needs air too.|Vejen tilbage kræver også luft.|Dönüş yolu da hava ister.
+On the Moon an astronaut with suit weighs, compared with Earth,|På Månen vejer en astronaut i dragt, sammenlignet med Jorden,|Ay'da elbiseli bir astronotun ağırlığı Dünya'dakinin ne kadarıdır?
+about one sixth|omkring en sjettedel|yaklaşık altıda biri
+about one half|omkring halvdelen|yaklaşık yarısı
+The mass stays the same. It is still hard to stop.|Massen er den samme. Det er stadig svært at standse.|Kütle aynıdır. Durmak yine zordur.
+Lunar dust is dangerous because its grains are|Månestøv er farligt, fordi kornene er|Ay tozu neden tehlikelidir? Taneleri
+sharp and stick to everything|skarpe og hænger ved alt|keskindir ve her şeye yapışır
+magnetic only|kun magnetiske|yalnız mıknatıslıdır
+No wind or water has ever rounded them.|Hverken vind eller vand har slebet dem runde.|Onları hiçbir rüzgâr ya da su yuvarlamamıştır.
+After a splashdown in high waves, the crew first|Efter landing i høje bølger skal besætningen først|Yüksek dalgada suya indikten sonra ekip önce
+keeps the capsule upright and waits for recovery|holde kapslen oprejst og vente på hjælp|kapsülü dik tutar ve kurtarmayı bekler
+swims to the ship|svømme til skibet|gemiye yüzer
+opens every hatch|åbne alle luger|bütün kapakları açar
+A sealed capsule is the best lifeboat.|En lukket kapsel er den bedste redningsbåd.|Kapalı bir kapsül en iyi can filikasıdır.
+Spacecraft Pilot, Flight Dynamics Officer|Rumskibspilot, Flyvedynamiker|Uzay aracı pilotu, Uçuş dinamiği görevlisi
+A ship is ahead of you in the same round orbit. To catch it you first|Et skib er foran dig i samme runde bane. For at nå det skal du først|Aynı yuvarlak yörüngede önünde bir gemi var. Yetişmek için önce
+drop to a lower orbit|gå ned i en lavere bane|daha alçak yörüngeye in
+speed up and climb|øge farten og stige|hızlan ve yüksel
+wait where you are|vente, hvor du er|olduğun yerde bekle
+Lower orbits go around faster.|Lavere baner er hurtigere rundt.|Alçak yörüngeler daha hızlı döner.
+A burn forward at the lowest point of an orbit raises|En fremadrettet brænding i banens laveste punkt hæver|Yörüngenin en alçak noktasında ileri ateşleme neyi yükseltir?
+the highest point|det højeste punkt|en yüksek noktayı
+the lowest point|det laveste punkt|en alçak noktayı
+the tilt of the orbit|banens hældning|yörüngenin eğimini
+A burn changes the height on the opposite side most.|En brænding ændrer mest højden på den modsatte side.|Ateşleme en çok karşı taraftaki yüksekliği değiştirir.
+The speed in a low orbit around the Moon is about|Farten i lav bane om Månen er omkring|Ay çevresinde alçak yörüngedeki hız yaklaşık kaçtır?
+# is a low Earth orbit. # is escape from Earth.|# er lav bane om Jorden. # er flugt fra Jorden.|# alçak Dünya yörüngesidir. # Dünya'dan kurtulma hızıdır.
+A capsule enters the atmosphere at too flat an angle. It may|En kapsel rammer atmosfæren for fladt. Den kan|Kapsül atmosfere fazla yatık giriyor. Ne olabilir?
+skip back into space|springe tilbage ud i rummet|sekip uzaya dönebilir
+stop in the air|standse i luften|havada durabilir
+burn faster than on a steep path|brænde hurtigere end på en stejl vej|dik yoldakinden hızlı yanabilir
+The corridor has two edges. The steep edge means too much load.|Korridoren har to kanter. Den stejle betyder for stor belastning.|Koridorun iki kenarı vardır. Dik kenar aşırı yük demektir.
+Ships brake into lunar orbit behind the Moon because|Skibe bremser ind i månebane bag Månen, fordi|Gemiler neden Ay'ın arkasında frenleyip yörüngeye girer?
+their path is closest to the Moon there|deres bane er tættest på Månen der|yolları orada Ay'a en yakındır
+it is colder there|der er koldere der|orası daha soğuktur
+the radio must be off|radioen skal være slukket|telsiz kapalı olmalıdır
+Braking at the lowest point costs the least fuel.|At bremse i det laveste punkt koster mindst brændstof.|En alçak noktada frenlemek en az yakıtı harcar.
+Good departure windows to Mars come about every|Gode afrejsevinduer til Mars kommer omkring hver|Mars'a iyi kalkış pencereleri yaklaşık ne sıklıkta açılır?
+# months|#. måned|# ayda bir
+# years|#. år|# yılda bir
+Applicant|Ansøger|Başvuran
+Custom|Eget|Özel tasarım
+Custom#|Eget#|Özel tasarım #
+Failures|Mislykkede|Başarısız
+SERVICE RECORD|TJENESTEBOG|HİZMET KAYDI
+MEDALS|MEDALJER|MADALYALAR
+FLIGHT SUIT|FLYVEDRAGT|UÇUŞ TULUMU
+PATCH WORKSHOP|MÆRKEVÆRKSTED|ARMA ATÖLYESİ
+Design|Design|Tasarım
+Shape|Form|Biçim
+Cloth|Stof|Kumaş
+Border|Kant|Kenar
+Symbol|Symbol|Simge
+Thread|Tråd|İplik
+Words|Ord|Yazı
+Round|Rund|Yuvarlak
+Shield|Skjold|Kalkan
+Triangle|Trekant|Üçgen
+Hexagon|Sekskant|Altıgen
+Oval|Oval|Oval
+Arch|Bue|Kemer
+Rocket|Raket|Roket
+Capsule|Kapsel|Kapsül
+Star|Stjerne|Yıldız
+Parachute|Faldskærm|Paraşüt
+Antenna|Antenne|Anten
+Lightning|Lyn|Şimşek
+Rock|Sten|Kaya
+January|januar|Ocak
+February|februar|Şubat
+March|marts|Mart
+April|april|Nisan
+May|maj|Mayıs
+June|juni|Haziran
+July|juli|Temmuz
+August|august|Ağustos
+September|september|Eylül
+October|oktober|Ekim
+November|november|Kasım
+December|december|Aralık
+# h # min|# t # min|# sa # dk
+Up / Down: line      Left / Right: change      A: next      B: back|Op / Ned: linje      Venstre / Højre: skift      A: næste      B: tilbage|Yukarı / Aşağı: satır      Sol / Sağ: değiştir      A: sonraki      B: geri
+Up / Down: choose      Enter: answer      Esc: leave the examination|Op / Ned: vælg      Enter: svar      Esc: forlad prøven|Yukarı / Aşağı: seç      Enter: yanıtla      Esc: sınavdan çık
+LB / RB: page      D-pad: choose      A: open or sign      B: close the file|LB / RB: side      D-pad: vælg      A: åbn eller underskriv      B: luk mappen|LB / RB: sayfa      D-pad: seç      A: aç ya da imzala      B: dosyayı kapat
+Q / E: page      Arrows: choose      Enter: open or sign      Esc: close the file|Q / E: side      Pile: vælg      Enter: åbn eller underskriv      Esc: luk mappen|Q / E: sayfa      Oklar: seç      Enter: aç ya da imzala      Esc: dosyayı kapat
+NO NAME|INTET NAVN|ADSIZ
+ASTRONAUT PERSONNEL FILE|ASTRONAUTENS PERSONALEMAPPE|ASTRONOT PERSONEL DOSYASI
+FILE  A#-#|MAPPE  A#-#|DOSYA  A#-#
+AETHER# PROGRAM, FLIGHT CREW OFFICE|AETHER#-PROGRAMMET, BESÆTNINGSKONTORET|AETHER# PROGRAMI, UÇUŞ EKİBİ BÜROSU
+Press A|Tryk A|A'ya bas
+ENTERED THE PROGRAM|INDTRÅDT I PROGRAMMET|PROGRAMA GİRİŞ
+GRADE FROM FLIGHTS|KARAKTER FRA FLYVNINGER|UÇUŞLARDAN GELEN DERECE
+Time in flight|Tid i luften|Uçuş süresi
+Launches|Opsendelser|Kalkış
+Flight plans filed|Flyveplaner indleveret|Verilen uçuş planı
+Cores and samples|Kerner og prøver|Karot ve örnek
+Safe flights in a row|Sikre flyvninger i træk|Art arda güvenli uçuş
+#, best #|#, bedste #|#, en iyi #
+Moonbase buildings|Månebasens bygninger|Ay üssü yapıları
+Written papers|Skriftlige prøver|Yazılı sınavlar
+# of #, # tries|# af #, # forsøg|#'te #, # deneme
+LAST ENTRIES|SENESTE NOTATER|SON KAYITLAR
+Certificate|Certifikat|Belge
+Medal|Medalje|Madalya
+Patch|Mærke|Arma
+(sign it)|(underskriv)|(imzala)
+None yet. The first paper waits under Certificates.|Ingen endnu. Det første papir venter under Certifikater.|Henüz yok. İlk belge Belgeler sayfasında bekliyor.
+see Certificates and Medals|se Certifikater og Medaljer|Belgeler ve Madalyalar'a bak
+# of # *|# af # *|# / # *
+The holder|Indehaveren|Belge sahibi
+This is to certify that|Hermed bekræftes, at|Bu belge ile onaylanır ki
+Signature of the holder|Indehaverens underskrift|Belge sahibinin imzası
+APPROVED|GODKENDT|ONAYLANDI
+Flight Crew Office|Besætningskontoret|Uçuş Ekibi Bürosu
+Press A to sign|Tryk A for at underskrive|İmzalamak için A'ya bas
+Press Enter to sign|Tryk Enter for at underskrive|İmzalamak için Enter'a bas
+Press Enter|Tryk Enter|Enter'a bas
+Real world:|Virkeligheden:|Gerçek dünya:
+This certificate is valid only in the game.|Dette certifikat gælder kun i spillet.|Bu belge yalnız oyunda geçerlidir.
+Fictional qualification of the Aether# story.|Opdigtet godkendelse fra historien om Aether#.|Aether# öyküsünün kurgusal yeterliği.
+on the suit|på dragten|tulumda
+A: sew it on the suit, or take it off|A: sy det på dragten, eller tag det af|A: tuluma dik ya da sök
+Enter: sew it on the suit, or take it off|Enter: sy det på dragten, eller tag det af|Enter: tuluma dik ya da sök
+NOT EARNED YET|IKKE OPTJENT ENDNU|HENÜZ KAZANILMADI
+A patch is given for a completed mission, never for a launch. It stays in this file for good.|Et mærke gives for en gennemført mission, aldrig for en opsendelse. Det bliver i mappen for altid.|Arma tamamlanan görev için verilir, kalkış için asla. Bu dosyada hep kalır.
+Awarded|Tildelt|Verildi
+Press A to accept|Tryk A for at modtage|Kabul etmek için A'ya bas
+Press Enter to accept|Tryk Enter for at modtage|Kabul etmek için Enter'a bas
+Medals of the Aether# story. Accepted medals appear as ribbon bars on the suit.|Medaljer fra historien om Aether#. Modtagne medaljer ses som bånd på dragten.|Aether# öyküsünün madalyaları. Kabul edilenler tulumda şerit olarak görünür.
+Everything on this suit was earned. Left and right change what is sewn on.|Alt på dragten er optjent. Venstre og højre skifter, hvad der er syet på.|Bu tulumdaki her şey kazanıldı. Sol ve sağ, dikili olanı değiştirir.
+Own design #|Eget design #|Kendi tasarımın #
+The name tag comes from the service record. Medals appear as ribbon bars by themselves.|Navneskiltet kommer fra tjenestebogen. Medaljer vises selv som bånd.|İsimlik hizmet kaydından gelir. Madalyalar kendiliğinden şerit olur.
+Three patches of your own. They can be worn on the suit, but they are not awards.|Tre mærker, du selv laver. De kan bæres på dragten, men er ikke belønninger.|Sana ait üç arma. Tuluma dikilebilir ama ödül değildir.
+Enter to write|Enter for at skrive|Yazmak için Enter
+WRITTEN EXAMINATION|SKRIFTLIG PRØVE|YAZILI SINAV
+For: *. Five of six right answers are needed.|Til: *. Fem af seks rigtige svar kræves.|Belge: *. Altı sorudan beşi doğru olmalı.
+NOT PASSED|IKKE BESTÅET|GEÇEMEDİN
+entered in the personnel file|noteret i personalemappen|personel dosyasına işlendi
+it may be repeated at any time|den kan tages om når som helst|istediğin zaman yineleyebilirsin
+A: back to the file|A: tilbage til mappen|A: dosyaya dön
+Enter: back to the file|Enter: tilbage til mappen|Enter: dosyaya dön
+Question # of #|Spørgsmål # af #|Soru # / #
+# right|# rigtige|# doğru
+A: next|A: næste|A: sonraki

@@ -67,6 +67,7 @@ E The printed walls of your lunar base serve the same purpose.
 # D. Hassler and others, Science 343, 2014
 @ transport | G | Travel on the Surface | How far is too far | rover>=1 | Drive the lunar rover | rover
 H The lunar rover of Apollo carried two people at about 13 km/h. The rule was never to drive farther than the crew could walk back.
+E Your suit warns you at that walk-back limit. The rover battery lasts about 9 km here, less uphill. The Apollo rover was built for 92 km.
 H Opportunity drove 45 kilometres on Mars, more than any other machine on another world. It took 14 years.
 E A vehicle with air inside changes the rule. Then the limit is not oxygen in a suit but power, food and the chance of repair.
 > materials, habitat, environments
