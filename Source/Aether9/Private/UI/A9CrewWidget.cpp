@@ -104,7 +104,7 @@ struct UA9CrewWidget::FPen
 	{
 		FLinearColor C = EkRed;
 		C.A = 0.86f * K;
-		const float W = FMath::Max(Width(A9Language::T(T), Font(28.f, 1, 80)), Width(A9Language::T(T2), Font(16.f, 0))) + 40.f, Zoom = 1.f + (1.f - K) * 0.6f, H = 80.f, X0 = X - W * Zoom * 0.5f, Y0 = Y - H * Zoom * 0.5f;
+		const float W = FMath::Max(Width(A9Language::T(T), Font(28.f, 1, 80)), Width(A9Language::T(T2), Font(16.f, 0))) + 72.f, Zoom = 1.f + (1.f - K) * 0.6f, H = 80.f, X0 = X - W * Zoom * 0.5f, Y0 = Y - H * Zoom * 0.5f;
 		Frame(X0, Y0, W * Zoom, H * Zoom, C, 4.f, 3);
 		Frame(X0 + 7.f, Y0 + 7.f, W * Zoom - 14.f, H * Zoom - 14.f, C, 1.5f, 3);
 		Text(X, Y0 + 13.f * Zoom, T, 28.f, C, 0.5f, 1, 80, 0.f, 3);
