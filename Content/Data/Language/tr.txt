@@ -2312,3 +2312,4 @@ The microphone is silent. Check it in Windows	Mikrofon sessiz. Windows'tan denet
 Windows has no offline speech recognition for English on this computer	Bu bilgisayarda Windows'un İngilizce için internetsiz konuşma tanıması yok
 Windows has no offline speech recognition for Danish on this computer	Bu bilgisayarda Windows'un Danca için internetsiz konuşma tanıması yok
 Windows has no offline speech recognition for Turkish on this computer	Bu bilgisayarda Windows'un Türkçe için internetsiz konuşma tanıması yok
+Walk to the computer or to the board	Bilgisayara ya da panoya yürü

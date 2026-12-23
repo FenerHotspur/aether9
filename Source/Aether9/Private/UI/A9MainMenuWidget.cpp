@@ -306,15 +306,15 @@ void UA9MainMenuWidget::BuildTree()
 	UCanvasPanel* TB = WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), TEXT("BaslikBlogu"));
 	TB->SetVisibility(ESlateVisibility::HitTestInvisible);
 	{
-		UCanvasPanelSlot* S = AddBottom(TB, 98.f, -799.f, FVector2D(0.f, 0.f));   // on satırlık ana liste için
+		UCanvasPanelSlot* S = AddBottom(TB, 98.f, -505.f, FVector2D(0.f, 0.f));   // dört başlıklı ana liste için
 		S->SetAutoSize(false);
 		S->SetSize(FVector2D(700.f, 140.f));
 		UCanvasPanelSlot* A = TB->AddChildToCanvas(MakeText(TEXT("AETHER9"), Font(51.f, true, 58), ColIvory));
 		A->SetAutoSize(true);
-		UCanvasPanelSlot* B = TB->AddChildToCanvas(MakeText(TEXT("LUNAR EXPLORATION PROGRAM"), Font(14.f, false, 134), ColMuted));
+		UCanvasPanelSlot* B = TB->AddChildToCanvas(Fix(MakeText(TEXT("LUNAR EXPLORATION PROGRAM"), Font(14.f, false, 134), ColMuted), TEXT("LUNAR EXPLORATION PROGRAM")));
 		B->SetPosition(FVector2D(3.f, 71.f));
 		B->SetAutoSize(true);
-		UCanvasPanelSlot* C = TB->AddChildToCanvas(MakeText(TEXT("Space is not your destination. It\u2019s your responsibility."), Font(16.f), ColIvory));
+		UCanvasPanelSlot* C = TB->AddChildToCanvas(Fix(MakeText(TEXT("Space is not your destination. It\u2019s your responsibility."), Font(16.f), ColIvory), TEXT("Space is not your destination. It\u2019s your responsibility.")));
 		C->SetPosition(FVector2D(3.f, 101.f));
 		C->SetAutoSize(true);
 	}
@@ -335,7 +335,7 @@ void UA9MainMenuWidget::BuildTree()
 	// ---- Sağ alt: Back + yuvarlak tuş işareti ----
 	UHorizontalBox* Prompt = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass(), TEXT("GeriIpucu"));
 	{
-		UTextBlock* T = MakeText(TEXT("Back"), Font(15.f), ColMuted);
+		UTextBlock* T = Fix(MakeText(TEXT("Back"), Font(15.f), ColMuted), TEXT("Back"));
 		if (UHorizontalBoxSlot* S = Prompt->AddChildToHorizontalBox(T)) { S->SetVerticalAlignment(VAlign_Center); S->SetPadding(FMargin(0.f, 0.f, 13.f, 0.f)); }
 		UBorder* Ring = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass());
 		FLinearColor Outline = ColMuted;
@@ -445,6 +445,7 @@ void UA9MainMenuWidget::AddRow(EA9MenuItem Item, EA9MenuRowKind Kind, const FStr
 	Row.Item = Item;
 	Row.Kind = Kind;
 	Row.Description = Description;
+	Row.Key = Label;
 	Row.bEnabled = bEnabled;
 	Row.Box = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass());
 	Row.Box->SetHeightOverride(bInfo ? RowHDense : RowH);
@@ -548,6 +549,7 @@ void UA9MainMenuWidget::BuildRows()
 	Rows.Reset();
 	Header = nullptr;
 
+	for (const TPair<TWeakObjectPtr<UTextBlock>, FString>& X : Standing) { if (X.Key.IsValid()) { X.Key->SetText(FText::FromString(A9Language::T(X.Value))); } }   // dil değişmiş olabilir
 	const bool bMain = Panel == EA9MenuPanel::Main;
 	const UA9MenuSubsystem* O = Owner.Get();
 	const bool bInFlight = O && O->IsSessionActive();
@@ -1215,7 +1217,7 @@ void UA9MainMenuWidget::RunAfterFade(TFunction<void()> Action)
 
 bool UA9MainMenuWidget::OpenByName(const FString& Start)
 {
-	for (int32 i = 0; i < Rows.Num(); ++i) { if (Rows[i].Label && Rows[i].Label->GetText().ToString().StartsWith(Start)) { SelectIndex(i); ActivateSelected(); return true; } }
+	for (int32 i = 0; i < Rows.Num(); ++i) { if (Rows[i].Label && (Rows[i].Key.StartsWith(Start) || Rows[i].Label->GetText().ToString().StartsWith(Start))) { SelectIndex(i); ActivateSelected(); return true; } }
 	if (Panel != EA9MenuPanel::Main) { return false; }
 	// Sınama: ana başlıklarda yoksa Arşiv'e, sonra Oyna'ya bakılır.
 	for (const EA9MenuPanel P : { EA9MenuPanel::Library, EA9MenuPanel::Play }) { OpenPanel(P); if (OpenByName(Start)) { return true; } }

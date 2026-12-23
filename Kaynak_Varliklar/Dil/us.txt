@@ -514,3 +514,4 @@ The microphone is silent. Check it in Windows|Mikrofonen er tavs. Tjek den i Win
 Windows has no offline speech recognition for English on this computer|Windows har ingen talegenkendelse uden internet til engelsk på denne computer|Bu bilgisayarda Windows'un İngilizce için internetsiz konuşma tanıması yok
 Windows has no offline speech recognition for Danish on this computer|Windows har ingen talegenkendelse uden internet til dansk på denne computer|Bu bilgisayarda Windows'un Danca için internetsiz konuşma tanıması yok
 Windows has no offline speech recognition for Turkish on this computer|Windows har ingen talegenkendelse uden internet til tyrkisk på denne computer|Bu bilgisayarda Windows'un Türkçe için internetsiz konuşma tanıması yok
+Walk to the computer or to the board|Gå hen til computeren eller tavlen|Bilgisayara ya da panoya yürü

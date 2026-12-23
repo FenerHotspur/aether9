@@ -8,6 +8,9 @@
 ## Material & Light
 - New rooms, vehicles and props follow `Documentation/MATERIAL_AND_LIGHT_GUIDE.md` (owner's decision, 2026-12-23): baked bounce light in closed rooms, one shared material table for look and sound, touchable small props, wear with a cause.
 
+## Menu
+- The main menu has at most four headings (owner's decision, 2026-12-23): Play Game, Archive, Options, Exit Program. New sections go inside Play Game or Archive.
+
 ## Workflow & Safety
 - Always inspect existing files/scene state before editing.
 - Work in a dedicated git branch for non-trivial changes; never overwrite working systems silently.

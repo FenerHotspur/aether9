@@ -111,6 +111,7 @@ struct FA9MenuRow
 	EA9MenuItem Item = EA9MenuItem::Info;
 	EA9MenuRowKind Kind = EA9MenuRowKind::Action;
 	FString Description;
+	FString Key;        // İngilizce adı
 	int32 Param = -1;   // görev sırası
 	bool bEnabled = true;
 
@@ -219,6 +220,9 @@ private:
 	/** Tarih arşivi terminali: Archive panelinde menünün üstünü kaplar. */
 	UPROPERTY(Transient) TObjectPtr<UA9ArchiveWidget> Archive;
 	UPROPERTY(Transient) TObjectPtr<UA9CodexWidget> Codex;
+	/** Bir kez kurulan yazılar: dil değişince yeniden çevrilir. */
+	TArray<TPair<TWeakObjectPtr<UTextBlock>, FString>> Standing;
+	UTextBlock* Fix(UTextBlock* T, const TCHAR* English) { Standing.Emplace(T, English); return T; }
 	UPROPERTY(Transient) TObjectPtr<UA9LetterWidget> Letter;
 	UPROPERTY(Transient) TObjectPtr<UA9CareerWidget> Personnel;
 	/** Brifing ve arşivde sessiz klip kutusu. */
