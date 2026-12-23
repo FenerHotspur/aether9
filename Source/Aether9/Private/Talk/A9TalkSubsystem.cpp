@@ -39,6 +39,39 @@ namespace
 	{
 		if (UA9TalkSubsystem* T = World ? World->GetSubsystem<UA9TalkSubsystem>() : nullptr) { T->Ask(FString::Join(Args, TEXT(" "))); }
 	}));
+	/** Sınama: Windows'un sesi cümleyi söyler, tanıyıcı yazıya çevirir. İnsan sesiyle ve mikrofonla yapılan denemenin yerini tutmaz. */
+	FAutoConsoleCommand CmdTalkHear(TEXT("a9.KonusDuy"), TEXT("Tanıma sınaması: kurulu seslerle üç dilde cümle"), FConsoleCommandDelegate::CreateLambda([]()
+	{
+		A9Voice::Installed();
+		Async(EAsyncExecution::Thread, []()
+		{
+			struct FTry { EA9Tongue T; const TCHAR* Say; };
+			static const FTry Tries[] = {
+				{ EA9Tongue::English, TEXT("Houston, how much fuel do we have left?") }, { EA9Tongue::English, TEXT("What happens if I turn off main bus B?") },
+				{ EA9Tongue::Danish, TEXT("Hvor meget ilt har vi tilbage?") }, { EA9Tongue::Danish, TEXT("Hvor h\u00F8jt er vi nu?") },
+				{ EA9Tongue::Turkish, TEXT("Houston, ne kadar yak\u0131t\u0131m kald\u0131?") }, { EA9Tongue::Turkish, TEXT("Oksijen seviyesi nedir?") } };
+			for (const FTry& X : Tries)
+			{
+				const TSharedPtr<A9Voice::IRecogniser> R = A9Voice::Best(X.T);
+				const FA9VoiceToken* V = A9Voice::Pick(X.T, EA9Speaker::Houston);
+				if (!V || !R || !R->Knows(X.T)) { UE_LOG(LogA9Talk, Display, TEXT("[A9] DUY dil %d: ses %d, tanıyıcı %d"), static_cast<int32>(X.T), V ? 1 : 0, R && R->Knows(X.T) ? 1 : 0); continue; }
+				const FA9Speech Sp = A9Voice::Speak(X.Say, *V, 0, 0.f);
+				TArray<int16> Ear;
+				Ear.SetNumUninitialized(static_cast<int32>(static_cast<int64>(Sp.Pcm.Num()) * A9Voice::EarRate / A9Voice::SpeechRate));
+				for (int32 i = 0; i < Ear.Num(); ++i)
+				{
+					const float At = static_cast<float>(i) * A9Voice::SpeechRate / A9Voice::EarRate;
+					const int32 k = FMath::Min(static_cast<int32>(At), Sp.Pcm.Num() - 2);
+					Ear[i] = static_cast<int16>(FMath::Lerp(static_cast<float>(Sp.Pcm[k]), static_cast<float>(Sp.Pcm[k + 1]), At - k));
+				}
+				FString Got; TOptional<EA9Tongue> Tongue; float Sure = 0.f;
+				const double Start = FPlatformTime::Seconds();
+				const bool bOk = R->Hear(Ear, X.T, Got, Tongue, Sure);
+				UE_LOG(LogA9Talk, Display, TEXT("[A9] DUY %s dil %d (%.1f sn ses, %.2f sn hesap, güven %.2f) %d: \"%s\" -> \"%s\""), *R->Name(), static_cast<int32>(X.T), Ear.Num() / 16000.f, FPlatformTime::Seconds() - Start, Sure, bOk ? 1 : 0, X.Say, *Got);
+			}
+			UE_LOG(LogA9Talk, Display, TEXT("[A9] DUY bitti"));
+		});
+	}));
 	FAutoConsoleCommandWithWorld CmdTalkState(TEXT("a9.KonusDurum"), TEXT("Konuşma sisteminin durumu."), FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
 	{
 		if (const UA9TalkSubsystem* T = World ? World->GetSubsystem<UA9TalkSubsystem>() : nullptr) { UE_LOG(LogA9Talk, Display, TEXT("[A9] KONUSMA %s"), *T->State()); }
@@ -246,6 +279,7 @@ void UA9TalkSubsystem::Press()
 	FString Problem;
 	if (!Ear.Open(S.Device, Problem)) { LastProblem = Problem; Show(FString(), Problem, FString(), 4.f); return; }
 	Show(FString(), FString(), TEXT("Listening"), 20.f);
+	if (const TSharedPtr<A9Voice::IRecogniser> R = A9Voice::Best(Mind.Tongue)) { Async(EAsyncExecution::Thread, [R]() { R->Warm(); }); }
 	if (Panel) { Panel->Level = 0.f; }
 }
 
@@ -261,7 +295,7 @@ void UA9TalkSubsystem::Release()
 	if (Peak < 260) { LastProblem = TEXT("silent"); Show(FString(), TEXT("The microphone is silent. Check it in Windows"), FString(), 4.f); return; }
 	const int32 Want = A9Talk::Settings().Ask;
 	const EA9Tongue Prefer = Want ? static_cast<EA9Tongue>(Want - 1) : Mind.Tongue;
-	const TSharedPtr<A9Voice::IRecogniser> R = A9Voice::Windows();
+	const TSharedPtr<A9Voice::IRecogniser> R = A9Voice::Best(Prefer);
 	if (!R || !R->Knows(Prefer))
 	{
 		static const TCHAR* const N[] = { TEXT("English"), TEXT("Danish"), TEXT("Turkish") };
@@ -424,8 +458,8 @@ void UA9TalkSubsystem::Tick(float DeltaTime)
 
 FString UA9TalkSubsystem::State() const
 {
-	const TSharedPtr<A9Voice::IRecogniser> R = A9Voice::Windows();
-	FString D;
+	const TSharedPtr<A9Voice::IRecogniser> R = A9Voice::Best(EA9Tongue::English);
+	FString D = R ? TEXT(" ") + R->Name() : FString();
 	for (const FString& X : FA9Ear::Devices()) { D += TEXT(" [") + X + TEXT("]"); }
 	return FString::Printf(TEXT("soru %d | konuşuyor %.1f | tanıma %.2f sn, seslendirme %.2f sn | ses var en %d da %d tr %d | tanıyıcı en %d da %d tr %d | mikrofon%s | not %d | sorun %s"), Asked, Talking, LastHear, LastSpeak,
 		A9Voice::Pick(EA9Tongue::English, EA9Speaker::Houston) ? 1 : 0, A9Voice::Pick(EA9Tongue::Danish, EA9Speaker::Houston) ? 1 : 0, A9Voice::Pick(EA9Tongue::Turkish, EA9Speaker::Houston) ? 1 : 0,

@@ -31,11 +31,17 @@ namespace A9Voice
 		virtual ~IRecogniser() = default;
 		virtual FString Name() const = 0;
 		virtual bool Knows(EA9Tongue T) const = 0;
+		/** İsteğe bağlı: mikrofon açılırken iş parçacığında çağrılır, bekleme kısalır. */
+		virtual void Warm() {}
 		/** İş parçacığında çağrılır. Pcm: 16 kHz, tek kanal. */
 		virtual bool Hear(const TArray<int16>& Pcm, EA9Tongue Prefer, FString& OutText, TOptional<EA9Tongue>& OutTongue, float& OutSure) = 0;
 	};
 	/** Windows konuşma tanıma; yalnız kurulu diller için. */
 	AETHER9_API TSharedPtr<IRecogniser> Windows();
+	/** whisper.cpp: üç dilde, internetsiz; dosyaları bilgisayarda varsa. */
+	AETHER9_API TSharedPtr<IRecogniser> Whisper();
+	/** Bu dil için en iyisi: önce Whisper, yoksa Windows. */
+	AETHER9_API TSharedPtr<IRecogniser> Best(EA9Tongue T);
 }
 
 /** Mikrofon: Open ile kayıt başlar, Close ile biter ve cihaz bırakılır. */

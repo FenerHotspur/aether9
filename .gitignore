@@ -16,3 +16,6 @@ Kaynak_Varliklar/Dunya/NASA/
 Kaynak_Varliklar/Filmler/Asil/*.mp4
 Kaynak_Varliklar/Filmler/Ses/
 Kaynak_Varliklar/EarthSide/NASA/*.glb
+
+# Whisper: program ve model bilgisayarda durur (190 MB; Tools/a9_whisper_indir.py indirir)
+/ThirdParty/Whisper/

@@ -9,6 +9,7 @@
 // Makine genelindeki ayarlar (aynı anda kaç derleme işi, adaptif unity) BuildConfiguration.xml
 // dosyasındadır; PART6_KURULUM.md bölüm 8.7'ye bak.
 
+using System.IO;
 using UnrealBuildTool;
 
 public class Aether9 : ModuleRules
@@ -52,5 +53,13 @@ public class Aether9 : ModuleRules
 			// a9.Bench: GPU zamanı ve video belleği istatistikleri
 			"RHI"
 		});
+
+		// Çevrimdışı konuşma tanıma (whisper.cpp, MIT). Başlık her zaman var; program ve model bilgisayarda varsa pakete girer.
+		PrivateIncludePaths.Add(Path.Combine(ModuleDirectory, "..", "ThirdParty", "Whisper", "include"));
+		string Whisper = Path.GetFullPath(Path.Combine(ModuleDirectory, "..", "..", "ThirdParty", "Whisper"));
+		if (Target.Platform == UnrealTargetPlatform.Win64 && Directory.Exists(Whisper))
+		{
+			foreach (string One in Directory.GetFiles(Whisper)) { RuntimeDependencies.Add(One, StagedFileType.NonUFS); }
+		}
 	}
 }
