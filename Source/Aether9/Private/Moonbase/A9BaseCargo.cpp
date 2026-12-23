@@ -18,6 +18,7 @@
 #include "InputCoreTypes.h"
 #include "Living/A9LivingMoon.h"
 #include "Living/A9LunarMemory.h"
+#include "Moonbase/A9CrewMember.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "UI/A9BaseBoardWidget.h"
@@ -364,6 +365,7 @@ void AA9BaseSite::FillPanel()
 			Add(TEXT("Geology"), B.Industry.Sites.Num() ? FString::Printf(TEXT("%d of %d sites known"), Known, B.Industry.Sites.Num()) : A9Geo::CanSurvey(B).IsEmpty() ? FString(TEXT("Survey can start")) : A9Geo::CanSurvey(B), true, static_cast<int32>(EPanel::Geology));
 		}
 		Add(TEXT("Processing plant"), !A9Works::Ready(B) ? FString(TEXT("Needs ISRU-04 and STORAGE-09")) : A9Works::CanRun(B, B.Industry.Works.Process).IsEmpty() ? FString(A9Works::Name(B.Industry.Works.Process)) : FString(TEXT("Stopped")), true, static_cast<int32>(EPanel::Works));
+		Add(TEXT("Crew health"), FString::Printf(TEXT("Your badge %.1f mSv"), A9LunarMemory::Get().Health.Crew.Num() ? A9LunarMemory::Get().Health.Crew[0].EquivalentMSv : 0.f), true, static_cast<int32>(EPanel::Health));
 		Add(TEXT("Base Log"), TEXT(""), true, static_cast<int32>(EPanel::Log));
 		Add(TEXT("Operation Dark Horizon"), A9LunarMemory::Get().Horizon.bAuthorized ? FString(TEXT("Authorized")) : FString::Printf(TEXT("Locked, %d of %d"), A9Horizon::Met(A9LunarMemory::Get()), A9Horizon::Count), true, static_cast<int32>(EPanel::Horizon));
 		Add(TEXT("Project Ares Gate"), TEXT("From the Moon to Mars"), true, static_cast<int32>(EPanel::Ares));
@@ -500,6 +502,40 @@ void AA9BaseSite::FillPanel()
 		S.Add(TEXT(""));
 		if (RowParam.IsValidIndex(Pick) && B.Buildings.IsValidIndex(RowParam[Pick])) { const FA9BaseBuilding& X = B.Buildings[RowParam[Pick]]; S.Add(FString(TEXT("#")) + A9Base::Buildings()[RowParam[Pick]].Code); S.Add(FString::Printf(TEXT("Shell %.0f%%, equipment %.0f%%"), X.Integrity * 100.f, X.Condition * 100.f)); S.Add(X.Fault ? TEXT("Repair it at its panel") : TEXT("No action needed")); }
 		break;
+	case EPanel::Health:
+	{
+		Board->Title = TEXT("Crew Health");
+		FA9HealthRecord& H = A9LunarMemory::Get().Health;
+		A9Health::Init(H);
+		const float Ex = H.ExerciseHalfHours * 0.5f, Sleep = H.SleepHours;
+		Head(TEXT("CREW"));
+		Add(TEXT("You"), A9Health::Advice(H.Crew[0], Ex, Sleep), true, 700);
+		for (int32 i = 0; i < 3; ++i) { if (CrewBelongs(i)) { Add(FString(AA9CrewMember::NameOf(i)), A9Health::Advice(H.Crew[i + 1], Ex, Sleep), true, 701 + i); } }
+		Head(TEXT("DAILY PLAN"));
+		Add(TEXT("Exercise each day"), FString::Printf(TEXT("%.1f h"), Ex), true, 710);
+		Add(TEXT("Time for sleep"), FString::Printf(TEXT("%d h"), H.SleepHours), true, 711);
+		const int32 Row = RowParam.IsValidIndex(Pick) ? RowParam[Pick] : 700;
+		const FA9Body& X = H.Crew[Row >= 700 && Row < 704 ? Row - 700 : 0];
+		if (Row >= 710)
+		{
+			S.Add(Row == 710 ? TEXT("#Exercise") : TEXT("#Sleep"));
+			S.Add(Row == 710 ? TEXT("Station crews train about ten hours a week with heavy loads. It slows the loss of bone and muscle. It does not stop it.") : TEXT("Crews in space sleep about six hours of the eight and a half that are planned. The debt makes work slower."));
+			break;
+		}
+		S.Add(TEXT("#Body, change since launch"));
+		S.Add(FString::Printf(TEXT("Hip bone: -%.1f%%"), X.Bone));
+		S.Add(FString::Printf(TEXT("Leg strength: -%.0f%%"), X.Muscle));
+		S.Add(FString::Printf(TEXT("Oxygen capacity: -%.0f%%"), X.Fitness));
+		S.Add(FString::Printf(TEXT("Sleep debt: %.0f h"), X.SleepDebt));
+		if (A9Health::FaintRisk(X)) { S.Add(TEXT("Less blood plasma. Standing up on the Earth can make you faint")); }
+		S.Add(TEXT("#Radiation badge"));
+		S.Add(FString::Printf(TEXT("Absorbed dose: %.1f mGy"), X.AbsorbedMGy));
+		S.Add(FString::Printf(TEXT("Dose equivalent: %.1f mSv"), X.EquivalentMSv));
+		S.Add(FString::Printf(TEXT("Solar storms, blood-forming organs: %.0f mGy-Eq"), X.StormMGyEq));
+		S.Add(TEXT("NASA career limit: 600 mSv effective dose. One storm: 250 mSv"));
+		S.Add(TEXT("How fast bodies change in one sixth gravity is not known. These numbers are estimates."));
+		break;
+	}
 	case EPanel::Stock:
 		Board->Title = TEXT("Stock");
 		Head(TEXT("FROM THE MOON"));
@@ -716,6 +752,13 @@ void AA9BaseSite::PanelUse()
 		else if (P == 504) { if (A9Yard::Order(B)) { Tell(TEXT("Order sent. It launches from Earth"), 6.f); Save(true); } }
 		else if (P >= 540) { if (A9Yard::StartTest(B, P - 540)) { Save(true); } }
 		break;
+	case EPanel::Health:
+	{
+		FA9HealthRecord& H = A9LunarMemory::Get().Health;
+		if (P == 710) { H.ExerciseHalfHours = static_cast<uint8>((H.ExerciseHalfHours + 1) % 6); Save(true); }
+		else if (P == 711) { H.SleepHours = static_cast<uint8>(H.SleepHours >= 9 ? 5 : H.SleepHours + 1); Save(true); }
+		break;
+	}
 	case EPanel::Systems: if (P == 600) { B.NightFirst = static_cast<uint8>((B.NightFirst + 1) % 3); Save(true); } break;
 	case EPanel::Horizon: if (P >= 200 && A9Base::TestKit(B, P - 200)) { Save(true); } break;
 	default: break;

@@ -5,6 +5,7 @@
 
 #include "CoreMinimal.h"
 #include "Codex/A9Codex.h"
+#include "Health/A9Health.h"
 #include "Moonbase/A9BaseSim.h"
 #include "Operations/A9Calendar.h"
 #include "Gamepad/A9Gamepad.h"
@@ -616,6 +617,8 @@ namespace
 						X.Check(TEXT("dil: kurallar ve iki sozluk"), bLangOk, LangText);
 						FString CodexText; const bool bCodexOk = A9Codex::SelfTest(CodexText);
 						X.Check(TEXT("Codex: sayfalar, kosullar, baglar, cizimler"), bCodexOk, CodexText);
+						FString HealthText; const bool bHealthOk = A9Health::SelfTest(HealthText);
+						X.Check(TEXT("saglik: kemik, kas, kondisyon, uyku, doz, firtina ve siginak"), bHealthOk, HealthText);
 						FString YardText; const bool bYardOk = A9Yard::SelfTest(YardText);
 						X.Check(TEXT("ITV-01: sekiz parca, yakit, denemeler, elle birlestirme"), bYardOk, YardText);
 						FString WorksText; const bool bWorksOk = A9Works::SelfTest(WorksText);

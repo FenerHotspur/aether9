@@ -58,6 +58,8 @@ public:
 	void SetMenuOpen(bool bOpen);
 	void Proceed();
 	void InjectFault(const FString& Name);
+	void TickBody();
+	double BodyAt = -1.0, BodyHigh = 0.0;
 	/** Test: aşamayı hızla bitirir (gerçek benzetimi hızlandırır, atlamaz). */
 	void SetHurry(bool bOn) { bHurry = bOn; }
 	FString DebugText() const;

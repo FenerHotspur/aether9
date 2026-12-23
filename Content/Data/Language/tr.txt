@@ -1423,7 +1423,7 @@ On	Açık
 Off	Kapalı
 Historical	Tarihî
 Modern	Modern
-Craft Levels Itself, Half Lunar Gravity, No Failures	Araç kendini düzeltir, yarım Ay çekimi, arıza yok
+Real Lunar Gravity, Craft Levels Itself, No Failures	Gerçek Ay çekimi, araç kendini düzeltir, arıza yok
 Real Lunar Gravity, You Hold the Attitude, No Random Failures	Gerçek Ay çekimi, duruşu sen korursun, rastgele arıza yok
 Standard, Plus Random Failures and Navigation Error	Standart, ayrıca rastgele arızalar ve seyir hatası
 Most Recent Flights	Son uçuşlar
@@ -1854,6 +1854,46 @@ FUEL NEEDED	gereken yakıt
 LUNAR OXYGEN TO DIG	kazılacak Ay oksijeni
 THE BASE CAN MAKE	üssün yapabileceği
 LEAVES EARTH	Dünya'dan kalkan
+CREW HEALTH	mürettebat sağlığı
+Your badge # mSv	Dozimetren # mSv
+DAILY PLAN	günlük plan
+Exercise each day	Günlük egzersiz
+Time for sleep	Uykuya ayrılan süre
+# h	# sa
+Exercise	Egzersiz
+Sleep	Uyku
+Station crews train about ten hours a week with heavy loads. It slows the loss of bone and muscle. It does not stop it.	İstasyon ekipleri haftada yaklaşık on saat ağır yükle çalışır. Bu, kemik ve kas kaybını yavaşlatır. Durdurmaz.
+Crews in space sleep about six hours of the eight and a half that are planned. The debt makes work slower.	Uzayda ekipler, ayrılan sekiz buçuk saatin yaklaşık altısını uyur. Uyku açığı işi yavaşlatır.
+Body, change since launch	Beden, fırlatmadan beri değişim
+Hip bone: -#%	Kalça kemiği: -%#
+Leg strength: -#%	Bacak gücü: -%#
+Oxygen capacity: -#%	Oksijen kapasitesi: -%#
+Sleep debt: # h	Uyku açığı: # sa
+Less blood plasma. Standing up on the Earth can make you faint	Kan plazması azaldı. Dünya'da ayağa kalkınca bayılabilirsin
+Radiation badge	Dozimetre
+Absorbed dose: # mGy	Emilen doz: # mGy
+Dose equivalent: # mSv	Doz eşdeğeri: # mSv
+Solar storms, blood-forming organs: # mGy-Eq	Güneş fırtınaları, kan yapıcı organlar: # mGy-Eq
+NASA career limit: 600 mSv effective dose. One storm: 250 mSv	NASA kariyer sınırı: 600 mSv etkin doz. Tek fırtına: 250 mSv
+How fast bodies change in one sixth gravity is not known. These numbers are estimates.	Altıda bir çekimde bedenin ne hızla değiştiği bilinmiyor. Bu sayılar tahmindir.
+Above the limit for one storm. Blood tests now, no work outside	Tek fırtına sınırı aşıldı. Hemen kan testi, dışarıda iş yok
+Career radiation limit reached. No new flights	Kariyer radyasyon sınırına ulaşıldı. Yeni uçuş yok
+Tired. Reactions are slower. Plan more sleep	Yorgun. Tepkiler yavaş. Daha çok uyku planla
+Bones and muscles need load. Plan at least one and a half hours a day	Kemik ve kas yük ister. Günde en az bir buçuk saat planla
+Half of the career radiation limit is used	Kariyer radyasyon sınırının yarısı kullanıldı
+Short nights add up. Nobody gets used to them	Kısa geceler birikir. Kimse buna alışmaz
+Fit for duty	Göreve uygun
+SOLAR FLARE   Protons in half an hour. Go inside HAB-01 and stay there	Güneş parlaması   Yarım saat sonra protonlar. HAB-01'e gir ve orada kal
+SOLAR FLARE   Protons in half an hour. The lander walls are thin. Leave the surface if you can	Güneş parlaması   Yarım saat sonra protonlar. Aracın duvarları ince. Olabiliyorsa yüzeyden ayrıl
+RADIATION STORM   Your badge: # mGy-Eq so far. Shelter behind thick walls	Radyasyon fırtınası   Dozimetren: şimdiye dek # mGy-Eq. Kalın duvarların ardına sığın
+The storm is over. Your badge: # mGy-Eq. In a suit outside: #	Fırtına bitti. Dozimetren: # mGy-Eq. Dışarıda, giysiyle: #
+Solar flare. The crew goes into the shelter	Güneş parlaması. Mürettebat sığınağa giriyor
+Hip bone	Kalça kemiği
+Leg strength	Bacak gücü
+Sleep debt	Uyku açığı
+Absorbed dose	Emilen doz
+Dose equivalent	Doz eşdeğeri
+Solar storms	Güneş fırtınaları
 COLD COCKPIT	soğuk kokpit
 COLD COCKPIT # / # *	soğuk kokpit # / # *
 D-PAD RIGHT: PRO	yön tuşu sağ: PRO
@@ -2309,7 +2349,6 @@ Running, # h left	Sürüyor, # sa kaldı
 Running	Sürüyor
 Passed	Geçti
 # M, # h	# M, # sa
-# h	# sa
 The ship	Gemi
 128 metres, 459 tonnes with full tanks. It never lands: it stays in space and carries a landing craft.	128 metre, tanklar doluyken 459 ton. Hiç inmez: uzayda kalır ve bir iniş aracı taşır.
 Now: # tonnes, # of # pieces	Şimdi: # ton, # / # parça

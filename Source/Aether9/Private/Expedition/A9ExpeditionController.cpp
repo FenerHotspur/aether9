@@ -457,6 +457,7 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 	if (IsActorBeingDestroyed()) { return; }
 	bProceed = false;
 	if (Phase < EA9ExPhase::Surface || Phase > EA9ExPhase::LunarAscent) { Rec().MissionTime = Sim.Time; }
+	TickBody();
 	if (const float Push = FMath::Max3(static_cast<float>(Sim.Throttle), static_cast<float>(Lunar.Throttle), ThrustShake); Push > 0.05f && Phase != EA9ExPhase::Failed) { A9Gamepad::SetHum(this, Push); }
 	if (Warp > 1.05 && Phase != EA9ExPhase::Failed) { L.L1 += FString::Printf(TEXT("   TIME X%.0f"), FMath::Max(Warp, 2.0)); }
 	if (UA9LandingGuideSubsystem* G = GetWorld()->GetSubsystem<UA9LandingGuideSubsystem>()) { G->SetExternal(L.L1, L.L2, L.L3, L.Color, L.Arrow); }
@@ -467,6 +468,29 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 
 bool AA9ExpeditionController::ProceedPressed() { const bool b = bProceed; bProceed = false; return b; }
 void AA9ExpeditionController::Proceed() { bProceed = true; if (Astronaut) { Astronaut->PressUse(); } }
+
+/** Uçuşta geçen gerçek süre bedene ve dozimetreye işlenir. Apollo gemisinde ağır egzersiz aleti yoktur. */
+void AA9ExpeditionController::TickBody()
+{
+	const double Now = Rec().MissionTime, Step = Now - BodyAt;
+	const double High = Sim.EarthAltitude();
+	if (BodyAt < 0.0 || Step < 0.0 || Step > 86400.0) { BodyAt = Now; BodyHigh = High; return; }
+	if (Step < 60.0) { return; }
+	BodyAt = Now;
+	FA9HealthRecord& H = A9LunarMemory::Get().Health;
+	A9Health::Init(H);
+	const bool bMoon = Phase >= EA9ExPhase::Surface && Phase < EA9ExPhase::LunarAscent;
+	const EA9Place Where = bMoon ? EA9Place::MoonLander : (High < 2.0e6 ? EA9Place::LowOrbit : EA9Place::DeepSpace);
+	A9Health::Live(H.Crew[0], Where, static_cast<float>(Step / 3600.0), 0.25f, 7.f);
+	constexpr double Belt = 2.0e7;
+	if ((BodyHigh < Belt) != (High < Belt))
+	{
+		A9Health::Belts(H.Crew[0]);
+		A9LunarMemory::Save();
+		UE_LOG(LogA9Expedition, Display, TEXT("[A9] Radyasyon kuşağı geçildi: %.2f mGy, %.2f mSv, plazma -%.1f%%"), H.Crew[0].AbsorbedMGy, H.Crew[0].EquivalentMSv, H.Crew[0].Plasma);
+	}
+	BodyHigh = High;
+}
 
 void AA9ExpeditionController::InjectFault(const FString& Name)
 {

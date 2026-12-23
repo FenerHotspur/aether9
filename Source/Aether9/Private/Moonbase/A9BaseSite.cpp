@@ -63,6 +63,7 @@ namespace
 			FA9BaseRecord& B = A9LunarMemory::Get().Base;
 			if (A == TEXT("sil")) { B = FA9BaseRecord(); }
 			else if (S && A == TEXT("saat") && Args.Num() > 1) { TArray<FString> E; A9Base::Tick(B, FCString::Atof(*Args[1]), E); }
+			else if (S && A == TEXT("saglik") && A9Save::IsTest()) { S->HealthTest(Args); }
 			else if (S && A == TEXT("dinlen")) { S->SetResting(true); }
 			else if (S && A == TEXT("pano")) { S->ToggleBoard(); }
 			else if (S && A == TEXT("seyir") && A9Save::IsTest()) { B.bLoungeHere = true; B.LoungeWork = Args.Num() > 1 ? FCString::Atof(*Args[1]) : 1.f; }
@@ -1121,6 +1122,66 @@ void AA9BaseSite::TickSun(float Dt)
 	if (SkyFill) { SkyFill->SetIntensity(SkyPower0 * FMath::Lerp(0.03f, 1.f, Day)); }
 }
 
+void AA9BaseSite::TickHealth(float Hours)
+{
+	FA9BaseRecord& B = Rec();
+	FA9HealthRecord& H = A9LunarMemory::Get().Health;
+	A9Health::Init(H);
+	const float Ex = H.ExerciseHalfHours * 0.5f, Sleep = H.SleepHours;
+	const bool bHome = A9Base::Running(B, EA9Building::Habitat);
+	const bool bInside = bHome && (bResting || (Who.IsValid() && IsBreathable(Who->GetActorLocation())));
+	const EA9Place Mine = bInside ? EA9Place::MoonBase : (bResting ? EA9Place::MoonLander : EA9Place::MoonOutside);
+	A9Health::Live(H.Crew[0], Mine, Hours, Ex, Sleep);
+	for (int32 i = 0; i < 3; ++i) { if (CrewBelongs(i)) { A9Health::Live(H.Crew[i + 1], EA9Place::MoonBase, Hours, Ex, Sleep); } }
+
+	// Güneş fırtınası. Küçükleri yalnız dozimetrede görünür; giyside 20 mGy-Eq'i aşacak olan haber verilir.
+	const double Now = A9Ops::Today(B);
+	const A9Health::FStorm S = A9Health::StormAt(Now);
+	const float T = static_cast<float>((Now - S.Start) * 24.0);
+	if (S.Id < 0 || T < 0.f) { return; }
+	if (H.StormId != S.Id) { H.StormId = S.Id; H.StormTold = 0; for (FA9Body& X : H.Crew) { X.LastStormMGyEq = 0.f; } }
+	const float From = FMath::Max(0.f, T - Hours);
+	A9Health::Storm(H.Crew[0], S, From, T, A9Health::Place(Mine).Shield);
+	for (int32 i = 0; i < 3; ++i) { if (CrewBelongs(i)) { A9Health::Storm(H.Crew[i + 1], S, From, T, A9Health::Place(EA9Place::MoonBase).Shield); } }
+	const float Suit = A9Health::StormTotal(S, A9Health::Place(EA9Place::MoonOutside).Shield);
+	if (Suit < 20.f) { return; }
+	if (H.StormTold == 0)
+	{
+		H.StormTold = 1;
+		if (bResting && !bInside) { SetResting(false); }
+		Tell(bHome ? TEXT("SOLAR FLARE   Protons in half an hour. Go inside HAB-01 and stay there") : TEXT("SOLAR FLARE   Protons in half an hour. The lander walls are thin. Leave the surface if you can"), 14.f);
+		Sound(TEXT("SW_EX_Bip"), 0.8f);
+		B.Log.Add(FString::Printf(TEXT("DAY %d  %s"), 1 + FMath::FloorToInt32(B.Hours / 24.0), TEXT("Solar flare. The crew goes into the shelter")));
+		Save(true);
+		UE_LOG(LogA9BaseSite, Display, TEXT("[A9] FIRTINA %d: boy %.3f, giyside toplam %.0f mGy-Eq"), S.Id, S.Size, Suit);
+	}
+	else if (H.StormTold == 1 && T > 2.f && !bInside)
+	{
+		H.StormTold = 2;
+		Tell(FString::Printf(TEXT("RADIATION STORM   Your badge: %.0f mGy-Eq so far. Shelter behind thick walls"), H.Crew[0].LastStormMGyEq), 10.f);
+		Sound(TEXT("SW_EX_Bip"), 0.8f);
+	}
+	else if (H.StormTold < 3 && T > 30.f)
+	{
+		H.StormTold = 3;
+		Tell(FString::Printf(TEXT("The storm is over. Your badge: %.0f mGy-Eq. In a suit outside: %.0f"), H.Crew[0].LastStormMGyEq, Suit), 12.f);
+		Save(true);
+		UE_LOG(LogA9BaseSite, Display, TEXT("[A9] FIRTINA bitti: oyuncu %.1f mGy-Eq"), H.Crew[0].LastStormMGyEq);
+	}
+}
+
+void AA9BaseSite::HealthTest(const TArray<FString>& Args)
+{
+	FA9HealthRecord& H = A9LunarMemory::Get().Health;
+	A9Health::Init(H);
+	if (Args.Num() > 2 && Args[1] == TEXT("firtina")) { A9Health::ForceStorm(A9Ops::Today(Rec()) + 0.01, FCString::Atof(*Args[2])); }
+	else if (Args.Num() > 2 && Args[1] == TEXT("gun")) { const float D = FCString::Atof(*Args[2]); for (FA9Body& X : H.Crew) { A9Health::Live(X, EA9Place::MoonBase, D * 24.f, H.ExerciseHalfHours * 0.5f, H.SleepHours); } }
+	else if (Args.Num() > 1 && Args[1] == TEXT("sayfa")) { OpenPanel(EPanel::Health); }
+	const FA9Body& X = H.Crew[0];
+	UE_LOG(LogA9BaseSite, Display, TEXT("[A9] SAGLIK: %.1f gün, kemik %.2f kas %.2f kondisyon %.2f plazma %.2f uyku %.1f | %.2f mGy %.2f mSv | fırtına %.1f (son %.1f) mGy-Eq | egzersiz %.1f uyku %d"),
+		X.SpaceDays, X.Bone, X.Muscle, X.Fitness, X.Plasma, X.SleepDebt, X.AbsorbedMGy, X.EquivalentMSv, X.StormMGyEq, X.LastStormMGyEq, H.ExerciseHalfHours * 0.5f, H.SleepHours);
+}
+
 void AA9BaseSite::RestoreSun()
 {
 	GA9SunNow = 1.f;
@@ -1141,6 +1202,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	const bool bDescending = bShip && !bShipDown;
 	if (!bDescending) { A9Base::Tick(B, Dt * (bResting ? RestRate : NormalRate), Events); }
 	TickSun(Dt);
+	if (!bDescending) { TickHealth(Dt * (bResting ? RestRate : NormalRate)); }
 	if (A9Horizon::Authorize(A9LunarMemory::Get())) { Tell(TEXT("OPERATION DARK HORIZON   AUTHORIZED"), 14.f); Sound(TEXT("SW_EX_Bip"), 0.7f); Save(true); UE_LOG(LogTemp, Display, TEXT("[A9] Dark Horizon yetkisi verildi")); }
 	if (B.bLoungeHere && !Lounge) { Lounge = GetWorld()->SpawnActor<AA9Lounge>(); if (Lounge) { Lounge->Begin(this); } }
 	if (!Ops && Clock > 0.5f) { Ops = GetWorld()->SpawnActor<AA9OpsRoom>(); if (Ops) { Ops->Begin(this); } }

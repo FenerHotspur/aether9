@@ -1423,7 +1423,7 @@ On	Til
 Off	Fra
 Historical	Historisk
 Modern	Moderne
-Craft Levels Itself, Half Lunar Gravity, No Failures	Fartøjet retter sig selv op, halv månetyngde, ingen fejl
+Real Lunar Gravity, Craft Levels Itself, No Failures	Rigtig månetyngde, fartøjet retter sig selv op, ingen fejl
 Real Lunar Gravity, You Hold the Attitude, No Random Failures	Rigtig månetyngde, du holder stillingen, ingen tilfældige fejl
 Standard, Plus Random Failures and Navigation Error	Standard plus tilfældige fejl og navigationsfejl
 Most Recent Flights	De seneste flyvninger
@@ -1854,6 +1854,46 @@ FUEL NEEDED	krævet brændstof
 LUNAR OXYGEN TO DIG	ilt, der skal graves
 THE BASE CAN MAKE	basen kan lave
 LEAVES EARTH	forlader Jorden
+CREW HEALTH	besætningens helbred
+Your badge # mSv	Dit dosimeter # mSv
+DAILY PLAN	dagsplan
+Exercise each day	Træning hver dag
+Time for sleep	Tid til søvn
+# h	# t
+Exercise	Træning
+Sleep	Søvn
+Station crews train about ten hours a week with heavy loads. It slows the loss of bone and muscle. It does not stop it.	Besætninger på rumstationen træner cirka ti timer om ugen med tung belastning. Det bremser tabet af knogle og muskel. Det stopper det ikke.
+Crews in space sleep about six hours of the eight and a half that are planned. The debt makes work slower.	I rummet sover folk cirka seks af de otte en halv time, der er sat af. Søvngælden gør arbejdet langsommere.
+Body, change since launch	Kroppen, ændring siden opsendelsen
+Hip bone: -#%	Hofteknogle: -#%
+Leg strength: -#%	Benstyrke: -#%
+Oxygen capacity: -#%	Iltoptagelse: -#%
+Sleep debt: # h	Søvngæld: # t
+Less blood plasma. Standing up on the Earth can make you faint	Mindre blodplasma. Du kan besvime, når du rejser dig på Jorden
+Radiation badge	Dosimeter
+Absorbed dose: # mGy	Absorberet dosis: # mGy
+Dose equivalent: # mSv	Dosisækvivalent: # mSv
+Solar storms, blood-forming organs: # mGy-Eq	Solstorme, bloddannende organer: # mGy-Eq
+NASA career limit: 600 mSv effective dose. One storm: 250 mSv	NASA's grænse for hele karrieren: 600 mSv effektiv dosis. Én storm: 250 mSv
+How fast bodies change in one sixth gravity is not known. These numbers are estimates.	Ingen ved, hvor hurtigt kroppen ændrer sig i en sjettedel tyngde. Tallene er skøn.
+Above the limit for one storm. Blood tests now, no work outside	Over grænsen for én storm. Blodprøver nu, intet arbejde udenfor
+Career radiation limit reached. No new flights	Karrierens strålegrænse er nået. Ingen nye flyvninger
+Tired. Reactions are slower. Plan more sleep	Træt. Reaktionerne er langsommere. Planlæg mere søvn
+Bones and muscles need load. Plan at least one and a half hours a day	Knogler og muskler skal belastes. Planlæg mindst halvanden time om dagen
+Half of the career radiation limit is used	Halvdelen af karrierens strålegrænse er brugt
+Short nights add up. Nobody gets used to them	Korte nætter hober sig op. Ingen vænner sig til dem
+Fit for duty	Klar til tjeneste
+SOLAR FLARE   Protons in half an hour. Go inside HAB-01 and stay there	Soludbrud   Protoner om en halv time. Gå ind i HAB-01, og bliv der
+SOLAR FLARE   Protons in half an hour. The lander walls are thin. Leave the surface if you can	Soludbrud   Protoner om en halv time. Fartøjets vægge er tynde. Forlad overfladen, hvis du kan
+RADIATION STORM   Your badge: # mGy-Eq so far. Shelter behind thick walls	Strålingsstorm   Dit dosimeter: # mGy-Eq indtil nu. Søg ly bag tykke vægge
+The storm is over. Your badge: # mGy-Eq. In a suit outside: #	Stormen er ovre. Dit dosimeter: # mGy-Eq. I dragt udenfor: #
+Solar flare. The crew goes into the shelter	Soludbrud. Besætningen går i ly
+Hip bone	Hofteknogle
+Leg strength	Benstyrke
+Sleep debt	Søvngæld
+Absorbed dose	Absorberet dosis
+Dose equivalent	Dosisækvivalent
+Solar storms	Solstorme
 COLD COCKPIT	koldt cockpit
 COLD COCKPIT # / # *	koldt cockpit # / # *
 D-PAD RIGHT: PRO	D-pad højre: PRO
@@ -2309,7 +2349,6 @@ Running, # h left	Kører, # t tilbage
 Running	Kører
 Passed	Bestået
 # M, # h	# M, # t
-# h	# t
 The ship	Skibet
 128 metres, 459 tonnes with full tanks. It never lands: it stays in space and carries a landing craft.	128 meter, 459 ton med fulde tanke. Det lander aldrig: det bliver i rummet og bærer et landingsfartøj.
 Now: # tonnes, # of # pieces	Nu: # ton, # af # dele

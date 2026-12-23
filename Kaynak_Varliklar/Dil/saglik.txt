@@ -1,0 +1,43 @@
+; Mürettebat sağlığı ve radyasyon (23.12.2026). Birimler çevrilmez.
+Crew health|Besætningens helbred|Mürettebat sağlığı
+Your badge # mSv|Dit dosimeter # mSv|Dozimetren # mSv
+You|Dig|Sen
+CREW HEALTH|besætningens helbred|mürettebat sağlığı
+DAILY PLAN|dagsplan|günlük plan
+Exercise each day|Træning hver dag|Günlük egzersiz
+Time for sleep|Tid til søvn|Uykuya ayrılan süre
+# h|# t|# sa
+Exercise|Træning|Egzersiz
+Sleep|Søvn|Uyku
+Station crews train about ten hours a week with heavy loads. It slows the loss of bone and muscle. It does not stop it.|Besætninger på rumstationen træner cirka ti timer om ugen med tung belastning. Det bremser tabet af knogle og muskel. Det stopper det ikke.|İstasyon ekipleri haftada yaklaşık on saat ağır yükle çalışır. Bu, kemik ve kas kaybını yavaşlatır. Durdurmaz.
+Crews in space sleep about six hours of the eight and a half that are planned. The debt makes work slower.|I rummet sover folk cirka seks af de otte en halv time, der er sat af. Søvngælden gør arbejdet langsommere.|Uzayda ekipler, ayrılan sekiz buçuk saatin yaklaşık altısını uyur. Uyku açığı işi yavaşlatır.
+Body, change since launch|Kroppen, ændring siden opsendelsen|Beden, fırlatmadan beri değişim
+Hip bone: -#%|Hofteknogle: -#%|Kalça kemiği: -%#
+Leg strength: -#%|Benstyrke: -#%|Bacak gücü: -%#
+Oxygen capacity: -#%|Iltoptagelse: -#%|Oksijen kapasitesi: -%#
+Sleep debt: # h|Søvngæld: # t|Uyku açığı: # sa
+Less blood plasma. Standing up on the Earth can make you faint|Mindre blodplasma. Du kan besvime, når du rejser dig på Jorden|Kan plazması azaldı. Dünya'da ayağa kalkınca bayılabilirsin
+Radiation badge|Dosimeter|Dozimetre
+Absorbed dose: # mGy|Absorberet dosis: # mGy|Emilen doz: # mGy
+Dose equivalent: # mSv|Dosisækvivalent: # mSv|Doz eşdeğeri: # mSv
+Solar storms, blood-forming organs: # mGy-Eq|Solstorme, bloddannende organer: # mGy-Eq|Güneş fırtınaları, kan yapıcı organlar: # mGy-Eq
+NASA career limit: 600 mSv effective dose. One storm: 250 mSv|NASA's grænse for hele karrieren: 600 mSv effektiv dosis. Én storm: 250 mSv|NASA kariyer sınırı: 600 mSv etkin doz. Tek fırtına: 250 mSv
+How fast bodies change in one sixth gravity is not known. These numbers are estimates.|Ingen ved, hvor hurtigt kroppen ændrer sig i en sjettedel tyngde. Tallene er skøn.|Altıda bir çekimde bedenin ne hızla değiştiği bilinmiyor. Bu sayılar tahmindir.
+Above the limit for one storm. Blood tests now, no work outside|Over grænsen for én storm. Blodprøver nu, intet arbejde udenfor|Tek fırtına sınırı aşıldı. Hemen kan testi, dışarıda iş yok
+Career radiation limit reached. No new flights|Karrierens strålegrænse er nået. Ingen nye flyvninger|Kariyer radyasyon sınırına ulaşıldı. Yeni uçuş yok
+Tired. Reactions are slower. Plan more sleep|Træt. Reaktionerne er langsommere. Planlæg mere søvn|Yorgun. Tepkiler yavaş. Daha çok uyku planla
+Bones and muscles need load. Plan at least one and a half hours a day|Knogler og muskler skal belastes. Planlæg mindst halvanden time om dagen|Kemik ve kas yük ister. Günde en az bir buçuk saat planla
+Half of the career radiation limit is used|Halvdelen af karrierens strålegrænse er brugt|Kariyer radyasyon sınırının yarısı kullanıldı
+Short nights add up. Nobody gets used to them|Korte nætter hober sig op. Ingen vænner sig til dem|Kısa geceler birikir. Kimse buna alışmaz
+Fit for duty|Klar til tjeneste|Göreve uygun
+SOLAR FLARE   Protons in half an hour. Go inside HAB-01 and stay there|Soludbrud   Protoner om en halv time. Gå ind i HAB-01, og bliv der|Güneş parlaması   Yarım saat sonra protonlar. HAB-01'e gir ve orada kal
+SOLAR FLARE   Protons in half an hour. The lander walls are thin. Leave the surface if you can|Soludbrud   Protoner om en halv time. Fartøjets vægge er tynde. Forlad overfladen, hvis du kan|Güneş parlaması   Yarım saat sonra protonlar. Aracın duvarları ince. Olabiliyorsa yüzeyden ayrıl
+RADIATION STORM   Your badge: # mGy-Eq so far. Shelter behind thick walls|Strålingsstorm   Dit dosimeter: # mGy-Eq indtil nu. Søg ly bag tykke vægge|Radyasyon fırtınası   Dozimetren: şimdiye dek # mGy-Eq. Kalın duvarların ardına sığın
+The storm is over. Your badge: # mGy-Eq. In a suit outside: #|Stormen er ovre. Dit dosimeter: # mGy-Eq. I dragt udenfor: #|Fırtına bitti. Dozimetren: # mGy-Eq. Dışarıda, giysiyle: #
+Solar flare. The crew goes into the shelter|Soludbrud. Besætningen går i ly|Güneş parlaması. Mürettebat sığınağa giriyor
+Hip bone|Hofteknogle|Kalça kemiği
+Leg strength|Benstyrke|Bacak gücü
+Sleep debt|Søvngæld|Uyku açığı
+Absorbed dose|Absorberet dosis|Emilen doz
+Dose equivalent|Dosisækvivalent|Doz eşdeğeri
+Solar storms|Solstorme|Güneş fırtınaları

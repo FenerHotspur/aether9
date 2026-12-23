@@ -4,6 +4,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Health/A9Health.h"
 #include "GameFramework/SaveGame.h"
 #include "Horizon/A9HorizonSim.h"
 #include "Moonbase/A9BaseSim.h"
@@ -69,6 +70,8 @@ struct AETHER9_API FA9LunarMemoryRecord
 	UPROPERTY() FA9HorizonRecord Horizon;
 	/** Houston'ın aklında kalan olaylar: dilden bağımsız, en çok 24. */
 	UPROPERTY() TArray<FA9TalkNote> Talk;
+	/** Oyuncunun ve üs mürettebatının bedeni, dozimetreleri ve günlük sağlık planı. */
+	UPROPERTY() FA9HealthRecord Health;
 };
 
 UCLASS()

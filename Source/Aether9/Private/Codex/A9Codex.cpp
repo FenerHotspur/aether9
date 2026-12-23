@@ -349,6 +349,14 @@ void A9Codex::Live(const FString& Block, const UWorld* World, TArray<TPair<FStri
 		Row(TEXT("Flight time"), FString::Printf(TEXT("%.1f h"), F.Stat(TEXT("FlightSec")) / 3600.f));
 		Row(TEXT("Certificates"), FString::FromInt(A9Career::CountHeld(EA9CareerKind::Certificate)));
 	}
+	if (Block == TEXT("health") || Block == TEXT("dose"))
+	{
+		FA9HealthRecord H = M.Health;
+		A9Health::Init(H);
+		const FA9Body& X = H.Crew[0];
+		if (Block == TEXT("health")) { Row(TEXT("Hip bone"), FString::Printf(TEXT("-%.1f %%"), X.Bone)); Row(TEXT("Leg strength"), FString::Printf(TEXT("-%.0f %%"), X.Muscle)); Row(TEXT("Sleep debt"), FString::Printf(TEXT("%.0f h"), X.SleepDebt)); }
+		else { Row(TEXT("Absorbed dose"), FString::Printf(TEXT("%.1f mGy"), X.AbsorbedMGy)); Row(TEXT("Dose equivalent"), FString::Printf(TEXT("%.1f mSv"), X.EquivalentMSv)); Row(TEXT("Solar storms"), FString::Printf(TEXT("%.0f mGy-Eq"), X.StormMGyEq)); }
+	}
 	if (Block == TEXT("repairs")) { Row(TEXT("Repairs at the base"), FString::FromInt(B.Repairs)); Row(TEXT("Spare parts"), Num(B.Parts)); }
 	if (Block == TEXT("window"))
 	{

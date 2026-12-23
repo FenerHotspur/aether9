@@ -325,6 +325,7 @@ H Curiosity measured 1.8 millisieverts a day on the way to Mars and about 0.64 o
 H A strong solar storm in August 1972 fell between the flights of Apollo 16 and 17. No crew was on the way.
 ? itvtests>=1
 E The storm shelter of ITV-01 lies in the middle of the habitat, inside the water tanks. The water is needed anyway. Here it also saves lives.
+L dose
 > marsradiation, medicine, sun
 # D. Hassler and others, Science 343, 2014
 # C. Zeitlin and others, Science 340, 2013
@@ -357,6 +358,7 @@ S Muscles shrink. Bones that carry weight lose about 1 to 1.5 percent of their m
 S Nobody knows yet what one sixth of a g, or 38 percent, does over years. No one has lived in it for much longer than three days.
 ? b_med>=1
 F Doctor Okafor keeps the medical module of your base. He will tell you to drink more water.
+L health
 > radiation, lifesupport, crewdoctor
 # Biomedical Results of Apollo, NASA SP-368, 1975
 # Human Research Program, NASA

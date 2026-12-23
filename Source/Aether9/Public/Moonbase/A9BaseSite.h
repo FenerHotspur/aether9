@@ -65,7 +65,7 @@ public:
 	void GeoTest(const TArray<FString>& Args);
 
 private:
-	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares, Geology, Works, Yard };
+	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares, Geology, Works, Yard, Health };
 	struct FBot
 	{
 		USceneComponent* Root = nullptr;
@@ -158,6 +158,9 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UObject>> Keep;
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Board;
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
+	/** Mürettebatın bedeni ve dozu, Güneş fırtınası uyarıları. */
+	void TickHealth(float Hours);
+	void HealthTest(const TArray<FString>& Args);
 	/** Sahnenin güneşi ve gök ışığı üssün saatini izler; kapanışta eski hâline döner. */
 	void TickSun(float Dt);
 	void RestoreSun();
