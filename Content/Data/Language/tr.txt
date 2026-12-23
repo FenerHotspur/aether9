@@ -669,7 +669,7 @@ Height above the horizon	Ufuktan yükseklik
 Signal	Sinyal
 Data sent	Gönderilen veri
 Data waiting	Bekleyen veri
-Why a relay	Neden aktarma
+Why a relay	Neden aktarıcı
 It drifts on a wide loop, so the antenna needs a new direction from time to time.	Geniş bir yolda sürüklenir, bu yüzden anten ara sıra yeniden yöneltilir.
 Start at -36 degrees, northwest, about 41 degrees high.	-36 dereceden başla: kuzeybatı, yaklaşık 41 derece yukarı.
 What Comes Home	Eve ne gidecek
@@ -1147,6 +1147,154 @@ Traces	İzler
 What it is good for	Neye yarar
 Numbers from: *	Sayıların kaynağı: *
 # of #	# / #
+SEARCH	ARA
+PROGRAM	PROGRAM
+AGENCY	KURUM
+SHOW EVERYTHING	HEPSİNİ GÖSTER
+All programs	Bütün programlar
+All countries	Bütün ülkeler
+All agencies	Bütün kurumlar
+# to #	# - #
+Experience humanity’s greatest space exploration missions. Coming to Aether9.	İnsanlığın en büyük uzay görevlerini yaşa. Aether9'a gelecek.
+FILTERS	SÜZGEÇLER
+Mission, craft or crew	Görev, araç ya da ekip
+Type a mission, craft or crew	Görev, araç ya da ekip yaz
+IN THIS VIEW	BU GÖRÜNÜMDE
+# missions, # with crew	# görev, # insanlı
+None can be flown yet	Henüz hiçbiri uçulamaz
+No record matches.	Eşleşen kayıt yok.
+Change a filter, or go back to clear them.	Bir süzgeci değiştir ya da temizlemek için geri dön.
+STATUS: COMING SOON	DURUM: YAKINDA
+OPEN FILE	DOSYAYI AÇ
+SCHEMATIC FROM A NASA #D MODEL	NASA #B MODELİNDEN ÇİZİM
+REPRESENTATIVE SCHEMATIC, NOT TO SCALE	TEMSİLİ ÇİZİM, ÖLÇEKSİZ
+LAUNCH VEHICLE	FIRLATMA ARACI
+No crew	İnsansız
+SIGNIFICANCE	ÖNEMİ
+OUTCOME	SONUÇ
+RESULT	SONUÇ
+HISTORICAL SIMULATION IN DEVELOPMENT	TARİHSEL SİMÜLASYON GELİŞTİRİLİYOR
+LAUNCH UNAVAILABLE	BAŞLATILAMAZ
+This record is history, not a playable mission.	Bu kayıt tarihtir, oynanabilir görev değildir.
+D-Pad  Next record      B  Back	D-pad  Sonraki kayıt      B  Geri
+Arrows  Next record      Esc  Back	Oklar  Sonraki kayıt      Esc  Geri
+Left / Right  Letter      A  Add      X  Delete      Y  To the list	Sol / Sağ  Harf      A  Ekle      X  Sil      Y  Listeye
+Left / Right  Change      A or Y  To the list      B  Back	Sol / Sağ  Değiştir      A ya da Y  Listeye      B  Geri
+Left / Right  Change      Enter or Tab  To the list      Esc  Back	Sol / Sağ  Değiştir      Enter ya da Tab  Listeye      Esc  Geri
+D-Pad  Browse, by year      A  Open      Y  Filters      LB / RB  Program      B  Back	D-pad  Gez, yıla göre      A  Aç      Y  Süzgeçler      LB / RB  Program      B  Geri
+Up / Down  Browse      Left / Right  Year      Enter  Open      Tab  Filters      Type  Search      Esc  Back	Yukarı / Aşağı  Gez      Sol / Sağ  Yıl      Enter  Aç      Tab  Süzgeçler      Yaz  Ara      Esc  Geri
+Return to the Earth	Dünya'ya dönüş
+LB / RB: page      D-pad: choose      A: open the dossier      X: filter by post      B: close	LB / RB: sayfa      D-pad: seç      A: dosyayı aç      X: göreve göre süz      B: kapat
+LB / RB: page      D-pad: next person      A: propose for a free post      B: back	LB / RB: sayfa      D-pad: sonraki kişi      A: boş göreve öner      B: geri
+LB / RB: page      Up / Down: post      Left / Right: change the person      A: open the dossier or sign      X: clear      B: close	LB / RB: sayfa      Yukarı / Aşağı: görev      Sol / Sağ: kişiyi değiştir      A: dosyayı aç ya da imzala      X: boşalt      B: kapat
+Q / E: page      Up / Down: person      Left / Right: subject      F: mentor      Enter: start      Esc: close	Q / E: sayfa      Yukarı / Aşağı: kişi      Sol / Sağ: ders      F: usta      Enter: başlat      Esc: kapat
+LB / RB: page      Up / Down: person      Left / Right: subject      X: mentor      A: start      B: close	LB / RB: sayfa      Yukarı / Aşağı: kişi      Sol / Sağ: ders      X: usta      A: başlat      B: kapat
+Q / E: page      Up / Down: flight      F: show one person      Esc: close	Q / E: sayfa      Yukarı / Aşağı: uçuş      F: tek kişiyi göster      Esc: kapat
+LB / RB: page      Up / Down: flight      X: show one person      B: close	LB / RB: sayfa      Yukarı / Aşağı: uçuş      X: tek kişiyi göster      B: kapat
+LB / RB: page      B: close	LB / RB: sayfa      B: kapat
+Recommended next	Sırada önerilen
+Esc: Put the letter away	Esc: Mektubu kaldır
+* # of #	* # / #
+Next computer readout     hold: world radio	Sonraki bilgisayar ekranı     basılı tut: dünya radyosu
+(hold)	(basılı tut)
+(lock)	(kilitle)
+Mouse	Fare
+Next camera / cockpit     choose	Sonraki kamera / kokpit     seç
+*. # of # Earned	*. # / # kazanıldı
+# Success #      Hard #      Failed #	# Başarılı #      Sert #      Başarısız #
+, skipped out	, sekti
+, g limit	, g sınırı
+, heat shield	, ısı kalkanı
+, chutes torn	, paraşüt yırtıldı
+(custom)	(özel)
+Textures	Dokular
+Shadows	Gölgeler
+Effects	Efektler
+Captions	Altyazılar
+Cinematics	Filmler
+* down. # m/s, # m from the mark*	* indi. # m/s, işaretten # m*
+, flown by you	, sen uçurdun
+Up / Down: choose      E or Enter: open      Q or Backspace: back      B: close	Yukarı / Aşağı: seç      E ya da Enter: aç      Q ya da Backspace: geri      B: kapat
+This stage	Bu aşama
+Tracking	İzleme
+Manifest	Yük listesi
+LANDING PLACE	İniş yeri
+Load	Yük
+Power	Elektrik
+Exercise	Egzersiz
+Sleep	Uyku
+Body, change since launch	Beden, fırlatmadan beri değişim
+Radiation badge	Dozimetre
+Two sources	İki kaynak
+The expedition	Sefer
+From the Moon to Mars	Ay'dan Mars'a
+The ship	Gemi
+service soon	bakım yakın
+*: the * need service soon	*: * yakında bakım ister
+layers printed	katman basıldı
+J: World radio      L: Lights      A / D: Other chair      E: Leave	J: Dünya radyosu      L: Işıklar      A / D: Öteki koltuk      E: Ayrıl
+OBSERVATION LOUNGE   The robots are setting it up, #%	SEYİR ODASI   Robotlar kuruyor, %#
+OBSERVATION LOUNGE   Needs power from POWER-#	SEYİR ODASI   POWER-#'ten güç gerekir
+OBSERVATION LOUNGE   Needs air from HAB-#	SEYİR ODASI   HAB-#'den hava gerekir
+Click: Let go      Right click: Push	Tık: Bırak      Sağ tık: İt
+BUILDING	YAPIM
+TEST	DENEME
+IN # H	# SA SONRA
+* LANDS	* İNİYOR
+* WALLS PRINTED, #% NOW	* DUVARLARI BASILDI, ŞİMDİ %#
+* EQUIPMENT IN PLACE	* DONANIMI YERİNDE
+NEW EQUIPMENT IN THIS ROOM	BU ODADA YENİ DONANIM
+Radar console, plotting desk, radio rack	Radar konsolu, çizim masası, telsiz rafı
+Walk to the computer or to the board      Q: Leave	Bilgisayara ya da panoya yürü      Q: Çık
+E: Use the computer	E: Bilgisayarı kullan
+E: Look at the board	E: Panoya bak
+PLAN *  *	PLAN *  *
+UP DOWN: CHOOSE     ENTER: OPEN     TAB: NEXT PAGE     BACKSPACE: STAND UP	YUKARI AŞAĞI: SEÇ     ENTER: AÇ     TAB: SONRAKİ SAYFA     BACKSPACE: KALK
+UP DOWN: SCROLL     TAB: NEXT PAGE     BACKSPACE: STAND UP	YUKARI AŞAĞI: KAYDIR     TAB: SONRAKİ SAYFA     BACKSPACE: KALK
+TYPE A FORMULA     ENTER: WORK IT OUT     TAB: NEXT PAGE     BACKSPACE: STAND UP	FORMÜL YAZ     ENTER: HESAPLA     TAB: SONRAKİ SAYFA     BACKSPACE: KALK
+LEFT RIGHT: VIEW     UP DOWN: DAY OR LINE     ENTER: TODAY     TAB: PAGE	SOL SAĞ: GÖRÜNÜM     YUKARI AŞAĞI: GÜN YA DA SATIR     ENTER: BUGÜN     TAB: SAYFA
+PLANS FILED #     MISSIONS SOLVED # OF #     IDEAS LEARNED #     ATTEMPTS #	VERİLEN PLAN #     ÇÖZÜLEN GÖREV # / #     ÖĞRENİLEN FİKİR #     DENEME #
+LEFT RIGHT: CHANGE MODE     ENTER: START     BACKSPACE: BACK	SOL SAĞ: KİPİ DEĞİŞTİR     ENTER: BAŞLA     BACKSPACE: GERİ
+TYPE A NUMBER OR A FORMULA     ENTER: CHECK     BACKSPACE: CHANGE THE PLAN	SAYI YA DA FORMÜL YAZ     ENTER: DENETLE     BACKSPACE: PLANI DEĞİŞTİR
+RADIO TO MARS   # MIN ONE WAY, # MIN FOR AN ANSWER*	MARS'A TELSİZ   TEK YÖN # DK, YANIT # DK*
+.  BLOCKED BY THE SUN	.  GÜNEŞ KAPATIYOR
+# AU,  SUNLIGHT # W/M#	# AU,  GÜNEŞ IŞIĞI # W/M#
+W / S: closer, slower      A / D, Space / C: sideways      V: docking camera      Q: Leave	W / S: yaklaş, yavaşla      A / D, Boşluk / C: yana      V: yanaşma kamerası      Q: Çık
+W A S D, Space / C: move      Mouse: look      X: stop      Q: Leave	W A S D, Boşluk / C: hareket      Fare: bak      X: dur      Q: Çık
+right # m     up # m     contact below # m/s	sağ # m     yukarı # m     temas # m/s altında
+Day #: *	Gün #: *
+ITV-#, * ordered	ITV-#, * sipariş edildi
+Unknown test	Bilinmeyen deneme
+RELAY *   DATA # MB	AKTARICI *   VERİ # MB
+SIGNAL #%      *	SİNYAL %#      *
+X: Other chair	X: Öteki koltuk
+Hold View: World radio	View basılı: Dünya radyosu
+Y: Lights	Y: Işıklar
+Natural	Doğal
+Faded Slide	Solmuş slayt
+Black and White	Siyah beyaz
+Everything Sharp	Her şey net
+Center, Soft Background	Orta net, arka yumuşak
+Center, Very Soft	Orta net, çok yumuşak
+Wide Film #	Geniş film #
+Square	Kare
+Lens	Mercek
+Film	Film
+Focus	Netlik
+Level Horizon	Ufku düzelt
+A  Take photo     Y  Hide this panel     B  Leave	A  Fotoğraf çek     Y  Paneli gizle     B  Çık
+Enter  Take photo     Tab  Hide this panel     Esc  Leave	Enter  Fotoğraf çek     Tab  Paneli gizle     Esc  Çık
+Left stick  Move     Right stick  Look     LB / RB  Down / Up	Sol çubuk  Hareket     Sağ çubuk  Bak     LB / RB  Aşağı / Yukarı
+W A S D  Move     Mouse  Look     Ctrl / Space  Down / Up	W A S D  Hareket     Fare  Bak     Ctrl / Boşluk  Aşağı / Yukarı
+LT / RT  Tilt     D-pad  Settings	LT / RT  Eğ     D-pad  Ayarlar
+Q / E  Tilt     Arrows  Settings     Shift  Faster	Q / E  Eğ     Oklar  Ayarlar     Shift  Daha hızlı
+The flight is stopped. Nothing here changes it.	Uçuş durdu. Buradaki hiçbir şey onu değiştirmez.
+As Seen	Göründüğü gibi
+# Stops	# durak
+Press Right to Level	Düzeltmek için Sağ'a bas
+PHOTO FOLDER CANNOT BE CREATED	FOTOĞRAF KLASÖRÜ AÇILAMADI
+PHOTO SAVED   *	FOTOĞRAF KAYDEDİLDİ   *
+PHOTO COULD NOT BE SAVED	FOTOĞRAF KAYDEDİLEMEDİ
 Written paper:	Yazılı sınav:
 Pinpoint	Tam isabet
 Steep	Dik
@@ -3029,17 +3177,13 @@ DAILY PLAN	günlük plan
 Exercise each day	Günlük egzersiz
 Time for sleep	Uykuya ayrılan süre
 # h	# sa
-Exercise	Egzersiz
-Sleep	Uyku
 Station crews train about ten hours a week with heavy loads. It slows the loss of bone and muscle. It does not stop it.	İstasyon ekipleri haftada yaklaşık on saat ağır yükle çalışır. Bu, kemik ve kas kaybını yavaşlatır. Durdurmaz.
 Crews in space sleep about six hours of the eight and a half that are planned. The debt makes work slower.	Uzayda ekipler, ayrılan sekiz buçuk saatin yaklaşık altısını uyur. Uyku açığı işi yavaşlatır.
-Body, change since launch	Beden, fırlatmadan beri değişim
 Hip bone: -#%	Kalça kemiği: -%#
 Leg strength: -#%	Bacak gücü: -%#
 Oxygen capacity: -#%	Oksijen kapasitesi: -%#
 Sleep debt: # h	Uyku açığı: # sa
 Less blood plasma. Standing up on the Earth can make you faint	Kan plazması azaldı. Dünya'da ayağa kalkınca bayılabilirsin
-Radiation badge	Dozimetre
 Absorbed dose: # mGy	Emilen doz: # mGy
 Dose equivalent: # mSv	Doz eşdeğeri: # mSv
 Solar storms, blood-forming organs: # mGy-Eq	Güneş fırtınaları, kan yapıcı organlar: # mGy-Eq
@@ -3396,10 +3540,8 @@ Operation Dark Horizon	Dark Horizon Harekâtı
 Authorized	Onaylandı
 Locked, # of #	Kilitli, # / #
 Project Ares Gate	Ares Gate Projesi
-From the Moon to Mars	Ay'dan Mars'a
 Rest until something happens	Bir şey olana kadar dinlen
 Time runs fast	Zaman hızlı akar
-This stage	Bu aşama
 *: done	*: tamam
 *: layer # of #	*: katman # / #
 Made here: # t of printed soil	Burada yapılan: # t basılmış toprak
@@ -3412,12 +3554,9 @@ Makes up to 62 kW	62 kW'a kadar üretir
 Funding when it works: # M	Çalışınca bütçe: # M
 E: choose a place on the ground	E: yerde bir yer seç
 under way	yolda
-Tracking	İzleme
 Landing in # hours	# saat sonra inecek
-Manifest	Yük listesi
 Total # kg	Toplam # kg
 CHOOSE A CARGO LANDER	Kargo aracı seç
-LANDING PLACE	İniş yeri
 Choose the landing place	İniş yerini seç
 LANDING-10 is used	LANDING-10 kullanılıyor
 Your place is set	Yerin belirlendi
@@ -3433,7 +3572,6 @@ E or Enter: load one	E ya da Enter: bir tane yükle
 X or Delete: take one off	X ya da Delete: birini çıkar
 CARGO	yük
 Already on the Moon	Zaten Ay'da
-Load	Yük
 Weight # of # kg	Ağırlık # / # kg
 Volume # of # m3	Hacim # / # m3
 Cost # M, funding # M	Ücret # M, bütçe # M
@@ -3443,7 +3581,6 @@ For *	İçin: *
 Ready to launch	Kalkışa hazır
 equipment #%	donanım %#
 Nothing works yet	Henüz hiçbir şey çalışmıyor
-Power	Elektrik
 Made # kW, used # kW	Üretilen # kW, harcanan # kW
 Batteries # of # kWh	Aküler # / # kWh
 Dust on the arrays: #% lost	Panellerde toz: %# kayıp
@@ -3466,7 +3603,6 @@ being moved	taşınıyor
 waits for check-in	kayıt bekliyor
 checked in	kayıtlı
 * #% good	* %# sağlam
-Two sources	İki kaynak
 Walls, pads and dust shields are printed from lunar soil. Everything that must hold air, make power or think comes from Earth.	Duvarlar, pistler ve toz kalkanları Ay toprağından basılır. Hava tutan, elektrik üreten ya da düşünen her şey Dünya'dan gelir.
 So far: # t local, # t imported	Şimdiye dek: # t yerel, # t Dünya'dan
 REQUIREMENTS	Gerekenler
@@ -3474,7 +3610,6 @@ EQUIPMENT TESTS	Donanım denemeleri
 Test the relay satellite	Aktarma uydusunu dene
 Test the science set	Bilim setini dene
 # hours	# saat
-The expedition	Sefer
 A crewed landing on the far side of the Moon, out of sight of Earth.	Ay'ın arka yüzüne, Dünya'nın göremediği yere insanlı iniş.
 Locked until all ten requirements are ready.	On şartın hepsi hazır olana kadar kilitli.
 Done	Tamam
@@ -3518,7 +3653,6 @@ Running, # h left	Sürüyor, # sa kaldı
 Running	Sürüyor
 Passed	Geçti
 # M, # h	# M, # sa
-The ship	Gemi
 128 metres, 459 tonnes with full tanks. It never lands: it stays in space and carries a landing craft.	128 metre, tanklar doluyken 459 ton. Hiç inmez: uzayda kalır ve bir iniş aracı taşır.
 Now: # tonnes, # of # pieces	Şimdi: # ton, # / # parça
 Joined by you: #. Softest contact # m/s	Senin birleştirdiğin: #. En yumuşak temas # m/s

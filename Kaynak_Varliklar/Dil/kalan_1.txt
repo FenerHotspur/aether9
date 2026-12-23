@@ -1,0 +1,155 @@
+; Arşiv, menü, fotoğraf, görev merkezi, ekip alt satırları (23 Aralık 2026). Anadili olan biri henüz okumadı.
+SEARCH|SØG|ARA
+PROGRAM|PROGRAM|PROGRAM
+AGENCY|ORGANISATION|KURUM
+SHOW EVERYTHING|VIS ALT|HEPSİNİ GÖSTER
+All programs|Alle programmer|Bütün programlar
+All countries|Alle lande|Bütün ülkeler
+All agencies|Alle organisationer|Bütün kurumlar
+# to #|# til #|# - #
+Experience humanity’s greatest space exploration missions. Coming to Aether9.|Oplev menneskehedens største rumrejser. På vej til Aether9.|İnsanlığın en büyük uzay görevlerini yaşa. Aether9'a gelecek.
+FILTERS|FILTRE|SÜZGEÇLER
+Mission, craft or crew|Mission, fartøj eller besætning|Görev, araç ya da ekip
+Type a mission, craft or crew|Skriv en mission, et fartøj eller et navn|Görev, araç ya da ekip yaz
+IN THIS VIEW|I DENNE VISNING|BU GÖRÜNÜMDE
+# missions, # with crew|# missioner, # med besætning|# görev, # insanlı
+None can be flown yet|Ingen kan flyves endnu|Henüz hiçbiri uçulamaz
+No record matches.|Intet passer.|Eşleşen kayıt yok.
+Change a filter, or go back to clear them.|Skift et filter, eller gå tilbage for at rydde dem.|Bir süzgeci değiştir ya da temizlemek için geri dön.
+STATUS: COMING SOON|STATUS: PÅ VEJ|DURUM: YAKINDA
+OPEN FILE|ÅBN MAPPE|DOSYAYI AÇ
+SCHEMATIC FROM A NASA #D MODEL|TEGNING EFTER EN NASA #D-MODEL|NASA #B MODELİNDEN ÇİZİM
+REPRESENTATIVE SCHEMATIC, NOT TO SCALE|EKSEMPELTEGNING, IKKE I MÅLESTOK|TEMSİLİ ÇİZİM, ÖLÇEKSİZ
+LAUNCH VEHICLE|RAKET|FIRLATMA ARACI
+No crew|Ingen besætning|İnsansız
+SIGNIFICANCE|BETYDNING|ÖNEMİ
+OUTCOME|UDFALD|SONUÇ
+RESULT|RESULTAT|SONUÇ
+HISTORICAL SIMULATION IN DEVELOPMENT|HISTORISK SIMULATION UNDER UDVIKLING|TARİHSEL SİMÜLASYON GELİŞTİRİLİYOR
+LAUNCH UNAVAILABLE|KAN IKKE STARTES|BAŞLATILAMAZ
+This record is history, not a playable mission.|Dette er historie, ikke en mission, man kan spille.|Bu kayıt tarihtir, oynanabilir görev değildir.
+D-Pad  Next record      B  Back|D-pad  Næste      B  Tilbage|D-pad  Sonraki kayıt      B  Geri
+Arrows  Next record      Esc  Back|Pile  Næste      Esc  Tilbage|Oklar  Sonraki kayıt      Esc  Geri
+Left / Right  Letter      A  Add      X  Delete      Y  To the list|Venstre / Højre  Bogstav      A  Tilføj      X  Slet      Y  Til listen|Sol / Sağ  Harf      A  Ekle      X  Sil      Y  Listeye
+Left / Right  Change      A or Y  To the list      B  Back|Venstre / Højre  Skift      A eller Y  Til listen      B  Tilbage|Sol / Sağ  Değiştir      A ya da Y  Listeye      B  Geri
+Left / Right  Change      Enter or Tab  To the list      Esc  Back|Venstre / Højre  Skift      Enter eller Tab  Til listen      Esc  Tilbage|Sol / Sağ  Değiştir      Enter ya da Tab  Listeye      Esc  Geri
+D-Pad  Browse, by year      A  Open      Y  Filters      LB / RB  Program      B  Back|D-pad  Bladr, efter år      A  Åbn      Y  Filtre      LB / RB  Program      B  Tilbage|D-pad  Gez, yıla göre      A  Aç      Y  Süzgeçler      LB / RB  Program      B  Geri
+Up / Down  Browse      Left / Right  Year      Enter  Open      Tab  Filters      Type  Search      Esc  Back|Op / Ned  Bladr      Venstre / Højre  År      Enter  Åbn      Tab  Filtre      Skriv  Søg      Esc  Tilbage|Yukarı / Aşağı  Gez      Sol / Sağ  Yıl      Enter  Aç      Tab  Süzgeçler      Yaz  Ara      Esc  Geri
+Return to the Earth|Tilbage til Jorden|Dünya'ya dönüş
+LB / RB: page      D-pad: choose      A: open the dossier      X: filter by post      B: close|LB / RB: side      D-pad: vælg      A: åbn mappen      X: filtrér efter post      B: luk|LB / RB: sayfa      D-pad: seç      A: dosyayı aç      X: göreve göre süz      B: kapat
+LB / RB: page      D-pad: next person      A: propose for a free post      B: back|LB / RB: side      D-pad: næste person      A: foreslå til en ledig post      B: tilbage|LB / RB: sayfa      D-pad: sonraki kişi      A: boş göreve öner      B: geri
+LB / RB: page      Up / Down: post      Left / Right: change the person      A: open the dossier or sign      X: clear      B: close|LB / RB: side      Op / Ned: post      Venstre / Højre: skift person      A: åbn mappen eller underskriv      X: ryd      B: luk|LB / RB: sayfa      Yukarı / Aşağı: görev      Sol / Sağ: kişiyi değiştir      A: dosyayı aç ya da imzala      X: boşalt      B: kapat
+Q / E: page      Up / Down: person      Left / Right: subject      F: mentor      Enter: start      Esc: close|Q / E: side      Op / Ned: person      Venstre / Højre: fag      F: mentor      Enter: start      Esc: luk|Q / E: sayfa      Yukarı / Aşağı: kişi      Sol / Sağ: ders      F: usta      Enter: başlat      Esc: kapat
+LB / RB: page      Up / Down: person      Left / Right: subject      X: mentor      A: start      B: close|LB / RB: side      Op / Ned: person      Venstre / Højre: fag      X: mentor      A: start      B: luk|LB / RB: sayfa      Yukarı / Aşağı: kişi      Sol / Sağ: ders      X: usta      A: başlat      B: kapat
+Q / E: page      Up / Down: flight      F: show one person      Esc: close|Q / E: side      Op / Ned: flyvning      F: vis én person      Esc: luk|Q / E: sayfa      Yukarı / Aşağı: uçuş      F: tek kişiyi göster      Esc: kapat
+LB / RB: page      Up / Down: flight      X: show one person      B: close|LB / RB: side      Op / Ned: flyvning      X: vis én person      B: luk|LB / RB: sayfa      Yukarı / Aşağı: uçuş      X: tek kişiyi göster      B: kapat
+LB / RB: page      B: close|LB / RB: side      B: luk|LB / RB: sayfa      B: kapat
+Recommended next|Anbefales som det næste|Sırada önerilen
+Esc: Put the letter away|Esc: Læg brevet væk|Esc: Mektubu kaldır
+* # of #|* # af #|* # / #
+Next computer readout     hold: world radio|Næste computervisning     hold: verdensradio|Sonraki bilgisayar ekranı     basılı tut: dünya radyosu
+(hold)|(hold)|(basılı tut)
+(lock)|(lås)|(kilitle)
+Mouse|Mus|Fare
+Next camera / cockpit     choose|Næste kamera / cockpit     vælg|Sonraki kamera / kokpit     seç
+*. # of # Earned|*. # af # optjent|*. # / # kazanıldı
+# Success #      Hard #      Failed #|# Vellykket #      Hård #      Mislykket #|# Başarılı #      Sert #      Başarısız #
+, skipped out|, sprang ud|, sekti
+, g limit|, g-grænse|, g sınırı
+, heat shield|, varmeskjold|, ısı kalkanı
+, chutes torn|, skærme revet|, paraşüt yırtıldı
+(custom)|(egen)|(özel)
+Textures|Teksturer|Dokular
+Shadows|Skygger|Gölgeler
+Effects|Effekter|Efektler
+Captions|Undertekster|Altyazılar
+Cinematics|Film|Filmler
+* down. # m/s, # m from the mark*|* er nede. # m/s, # m fra mærket*|* indi. # m/s, işaretten # m*
+, flown by you|, fløjet af dig|, sen uçurdun
+Up / Down: choose      E or Enter: open      Q or Backspace: back      B: close|Op / Ned: vælg      E eller Enter: åbn      Q eller Backspace: tilbage      B: luk|Yukarı / Aşağı: seç      E ya da Enter: aç      Q ya da Backspace: geri      B: kapat
+This stage|Dette trin|Bu aşama
+Tracking|Sporing|İzleme
+Manifest|Lasteliste|Yük listesi
+Landing place|Landingssted|İniş yeri
+Load|Last|Yük
+Power|Strøm|Güç
+Exercise|Træning|Egzersiz
+Sleep|Søvn|Uyku
+Body, change since launch|Kroppen, ændring siden start|Beden, kalkıştan beri değişim
+Radiation badge|Strålingsmåler|Radyasyon rozeti
+Two sources|To kilder|İki kaynak
+The expedition|Ekspeditionen|Sefer
+From the Moon to Mars|Fra Månen til Mars|Ay'dan Mars'a
+The ship|Skibet|Gemi
+Know the ground first|Kend jorden først|Önce zemini tanı
+Choose the ore|Vælg malmen|Cevheri seç
+In store|På lager|Depoda
+Totals|I alt|Toplamlar
+Why a relay|Hvorfor et relæ|Neden aktarıcı
+The limit|Grænsen|Sınır
+service soon|service snart|bakım yakın
+*: the * need service soon|*: * skal snart serviceres|*: * yakında bakım ister
+layers printed|lag printet|katman basıldı
+J: World radio      L: Lights      A / D: Other chair      E: Leave|J: Verdensradio      L: Lys      A / D: Anden stol      E: Gå|J: Dünya radyosu      L: Işıklar      A / D: Öteki koltuk      E: Ayrıl
+OBSERVATION LOUNGE   The robots are setting it up, #%|UDSIGTSRUM   Robotterne indretter det, #%|SEYİR ODASI   Robotlar kuruyor, %#
+OBSERVATION LOUNGE   Needs power from POWER-#|UDSIGTSRUM   Mangler strøm fra POWER-#|SEYİR ODASI   POWER-#'ten güç gerekir
+OBSERVATION LOUNGE   Needs air from HAB-#|UDSIGTSRUM   Mangler luft fra HAB-#|SEYİR ODASI   HAB-#'den hava gerekir
+Click: Let go      Right click: Push|Klik: Slip      Højreklik: Skub|Tık: Bırak      Sağ tık: İt
+BUILDING|BYGNING|YAPIM
+TEST|PRØVE|DENEME
+IN # H|OM # T|# SA SONRA
+* LANDS|* LANDER|* İNİYOR
+* WALLS PRINTED, #% NOW|* VÆGGE PRINTET, #% NU|* DUVARLARI BASILDI, ŞİMDİ %#
+* EQUIPMENT IN PLACE|* UDSTYR PÅ PLADS|* DONANIMI YERİNDE
+NEW EQUIPMENT IN THIS ROOM|NYT UDSTYR I DETTE RUM|BU ODADA YENİ DONANIM
+Radar console, plotting desk, radio rack|Radarkonsol, kortbord, radioreol|Radar konsolu, çizim masası, telsiz rafı
+Walk to the computer or to the board      Q: Leave|Gå til computeren eller tavlen      Q: Forlad|Bilgisayara ya da panoya yürü      Q: Çık
+E: Use the computer|E: Brug computeren|E: Bilgisayarı kullan
+E: Look at the board|E: Se på tavlen|E: Panoya bak
+PLAN *  *|PLAN *  *|PLAN *  *
+UP DOWN: CHOOSE     ENTER: OPEN     TAB: NEXT PAGE     BACKSPACE: STAND UP|OP NED: VÆLG     ENTER: ÅBN     TAB: NÆSTE SIDE     BACKSPACE: REJS DIG|YUKARI AŞAĞI: SEÇ     ENTER: AÇ     TAB: SONRAKİ SAYFA     BACKSPACE: KALK
+UP DOWN: SCROLL     TAB: NEXT PAGE     BACKSPACE: STAND UP|OP NED: RUL     TAB: NÆSTE SIDE     BACKSPACE: REJS DIG|YUKARI AŞAĞI: KAYDIR     TAB: SONRAKİ SAYFA     BACKSPACE: KALK
+TYPE A FORMULA     ENTER: WORK IT OUT     TAB: NEXT PAGE     BACKSPACE: STAND UP|SKRIV EN FORMEL     ENTER: REGN UD     TAB: NÆSTE SIDE     BACKSPACE: REJS DIG|FORMÜL YAZ     ENTER: HESAPLA     TAB: SONRAKİ SAYFA     BACKSPACE: KALK
+LEFT RIGHT: VIEW     UP DOWN: DAY OR LINE     ENTER: TODAY     TAB: PAGE|VENSTRE HØJRE: VISNING     OP NED: DAG ELLER LINJE     ENTER: I DAG     TAB: SIDE|SOL SAĞ: GÖRÜNÜM     YUKARI AŞAĞI: GÜN YA DA SATIR     ENTER: BUGÜN     TAB: SAYFA
+PLANS FILED #     MISSIONS SOLVED # OF #     IDEAS LEARNED #     ATTEMPTS #|PLANER # INDLEVERET     OPGAVER LØST # AF #     IDEER LÆRT #     FORSØG #|VERİLEN PLAN #     ÇÖZÜLEN GÖREV # / #     ÖĞRENİLEN FİKİR #     DENEME #
+LEFT RIGHT: CHANGE MODE     ENTER: START     BACKSPACE: BACK|VENSTRE HØJRE: SKIFT TILSTAND     ENTER: START     BACKSPACE: TILBAGE|SOL SAĞ: KİPİ DEĞİŞTİR     ENTER: BAŞLA     BACKSPACE: GERİ
+TYPE A NUMBER OR A FORMULA     ENTER: CHECK     BACKSPACE: CHANGE THE PLAN|SKRIV ET TAL ELLER EN FORMEL     ENTER: TJEK     BACKSPACE: RET PLANEN|SAYI YA DA FORMÜL YAZ     ENTER: DENETLE     BACKSPACE: PLANI DEĞİŞTİR
+RADIO TO MARS   # MIN ONE WAY, # MIN FOR AN ANSWER*|RADIO TIL MARS   # MIN HVER VEJ, # MIN TIL ET SVAR*|MARS'A TELSİZ   TEK YÖN # DK, YANIT # DK*
+.  BLOCKED BY THE SUN|.  SPÆRRET AF SOLEN|.  GÜNEŞ KAPATIYOR
+# AU,  SUNLIGHT # W/M#|# AU,  SOLLYS # W/M#|# AU,  GÜNEŞ IŞIĞI # W/M#
+W / S: closer, slower      A / D, Space / C: sideways      V: docking camera      Q: Leave|W / S: tættere, langsommere      A / D, Mellemrum / C: sidelæns      V: dokkekamera      Q: Forlad|W / S: yaklaş, yavaşla      A / D, Boşluk / C: yana      V: yanaşma kamerası      Q: Çık
+W A S D, Space / C: move      Mouse: look      X: stop      Q: Leave|W A S D, Mellemrum / C: bevæg      Mus: se      X: stop      Q: Forlad|W A S D, Boşluk / C: hareket      Fare: bak      X: dur      Q: Çık
+right # m     up # m     contact below # m/s|højre # m     op # m     kontakt under # m/s|sağ # m     yukarı # m     temas # m/s altında
+Day #: *|Dag #: *|Gün #: *
+ITV-#, * ordered|ITV-#, * bestilt|ITV-#, * sipariş edildi
+Unknown test|Ukendt prøve|Bilinmeyen deneme
+RELAY *   DATA # MB|RELÆ *   DATA # MB|AKTARICI *   VERİ # MB
+SIGNAL #%      *|SIGNAL #%      *|SİNYAL %#      *
+X: Other chair|X: Anden stol|X: Öteki koltuk
+Hold View: World radio|Hold View: Verdensradio|View basılı: Dünya radyosu
+Y: Lights|Y: Lys|Y: Işıklar
+Natural|Naturlig|Doğal
+Faded Slide|Falmet dias|Solmuş slayt
+Black and White|Sort-hvid|Siyah beyaz
+Everything Sharp|Alt skarpt|Her şey net
+Center, Soft Background|Midten, blød baggrund|Orta net, arka yumuşak
+Center, Very Soft|Midten, meget blød|Orta net, çok yumuşak
+Wide Film #|Bred film #|Geniş film #
+Square|Kvadrat|Kare
+Lens|Objektiv|Mercek
+Film|Film|Film
+Focus|Fokus|Netlik
+Level Horizon|Ret horisont|Ufku düzelt
+A  Take photo     Y  Hide this panel     B  Leave|A  Tag billede     Y  Skjul panel     B  Forlad|A  Fotoğraf çek     Y  Paneli gizle     B  Çık
+Enter  Take photo     Tab  Hide this panel     Esc  Leave|Enter  Tag billede     Tab  Skjul panel     Esc  Forlad|Enter  Fotoğraf çek     Tab  Paneli gizle     Esc  Çık
+Left stick  Move     Right stick  Look     LB / RB  Down / Up|Venstre pind  Bevæg     Højre pind  Se     LB / RB  Ned / Op|Sol çubuk  Hareket     Sağ çubuk  Bak     LB / RB  Aşağı / Yukarı
+W A S D  Move     Mouse  Look     Ctrl / Space  Down / Up|W A S D  Bevæg     Mus  Se     Ctrl / Mellemrum  Ned / Op|W A S D  Hareket     Fare  Bak     Ctrl / Boşluk  Aşağı / Yukarı
+LT / RT  Tilt     D-pad  Settings|LT / RT  Hæld     D-pad  Indstillinger|LT / RT  Eğ     D-pad  Ayarlar
+Q / E  Tilt     Arrows  Settings     Shift  Faster|Q / E  Hæld     Pile  Indstillinger     Shift  Hurtigere|Q / E  Eğ     Oklar  Ayarlar     Shift  Daha hızlı
+The flight is stopped. Nothing here changes it.|Flyvningen er stoppet. Intet her ændrer den.|Uçuş durdu. Buradaki hiçbir şey onu değiştirmez.
+As Seen|Som set|Göründüğü gibi
+# Stops|# blændere|# durak
+Press Right to Level|Tryk Højre for at rette op|Düzeltmek için Sağ'a bas
+PHOTO FOLDER CANNOT BE CREATED|FOTOMAPPEN KAN IKKE LAVES|FOTOĞRAF KLASÖRÜ AÇILAMADI
+PHOTO SAVED   *|BILLEDE GEMT   *|FOTOĞRAF KAYDEDİLDİ   *
+PHOTO COULD NOT BE SAVED|BILLEDET KUNNE IKKE GEMMES|FOTOĞRAF KAYDEDİLEMEDİ

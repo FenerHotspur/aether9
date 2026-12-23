@@ -1147,6 +1147,154 @@ Traces	Spor
 What it is good for	Hvad det kan bruges til
 Numbers from: *	Tal fra: *
 # of #	# af #
+SEARCH	SØG
+PROGRAM	PROGRAM
+AGENCY	ORGANISATION
+SHOW EVERYTHING	VIS ALT
+All programs	Alle programmer
+All countries	Alle lande
+All agencies	Alle organisationer
+# to #	# til #
+Experience humanity’s greatest space exploration missions. Coming to Aether9.	Oplev menneskehedens største rumrejser. På vej til Aether9.
+FILTERS	FILTRE
+Mission, craft or crew	Mission, fartøj eller besætning
+Type a mission, craft or crew	Skriv en mission, et fartøj eller et navn
+IN THIS VIEW	I DENNE VISNING
+# missions, # with crew	# missioner, # med besætning
+None can be flown yet	Ingen kan flyves endnu
+No record matches.	Intet passer.
+Change a filter, or go back to clear them.	Skift et filter, eller gå tilbage for at rydde dem.
+STATUS: COMING SOON	STATUS: PÅ VEJ
+OPEN FILE	ÅBN MAPPE
+SCHEMATIC FROM A NASA #D MODEL	TEGNING EFTER EN NASA #D-MODEL
+REPRESENTATIVE SCHEMATIC, NOT TO SCALE	EKSEMPELTEGNING, IKKE I MÅLESTOK
+LAUNCH VEHICLE	RAKET
+No crew	Ingen besætning
+SIGNIFICANCE	BETYDNING
+OUTCOME	UDFALD
+RESULT	RESULTAT
+HISTORICAL SIMULATION IN DEVELOPMENT	HISTORISK SIMULATION UNDER UDVIKLING
+LAUNCH UNAVAILABLE	KAN IKKE STARTES
+This record is history, not a playable mission.	Dette er historie, ikke en mission, man kan spille.
+D-Pad  Next record      B  Back	D-pad  Næste      B  Tilbage
+Arrows  Next record      Esc  Back	Pile  Næste      Esc  Tilbage
+Left / Right  Letter      A  Add      X  Delete      Y  To the list	Venstre / Højre  Bogstav      A  Tilføj      X  Slet      Y  Til listen
+Left / Right  Change      A or Y  To the list      B  Back	Venstre / Højre  Skift      A eller Y  Til listen      B  Tilbage
+Left / Right  Change      Enter or Tab  To the list      Esc  Back	Venstre / Højre  Skift      Enter eller Tab  Til listen      Esc  Tilbage
+D-Pad  Browse, by year      A  Open      Y  Filters      LB / RB  Program      B  Back	D-pad  Bladr, efter år      A  Åbn      Y  Filtre      LB / RB  Program      B  Tilbage
+Up / Down  Browse      Left / Right  Year      Enter  Open      Tab  Filters      Type  Search      Esc  Back	Op / Ned  Bladr      Venstre / Højre  År      Enter  Åbn      Tab  Filtre      Skriv  Søg      Esc  Tilbage
+Return to the Earth	Tilbage til Jorden
+LB / RB: page      D-pad: choose      A: open the dossier      X: filter by post      B: close	LB / RB: side      D-pad: vælg      A: åbn mappen      X: filtrér efter post      B: luk
+LB / RB: page      D-pad: next person      A: propose for a free post      B: back	LB / RB: side      D-pad: næste person      A: foreslå til en ledig post      B: tilbage
+LB / RB: page      Up / Down: post      Left / Right: change the person      A: open the dossier or sign      X: clear      B: close	LB / RB: side      Op / Ned: post      Venstre / Højre: skift person      A: åbn mappen eller underskriv      X: ryd      B: luk
+Q / E: page      Up / Down: person      Left / Right: subject      F: mentor      Enter: start      Esc: close	Q / E: side      Op / Ned: person      Venstre / Højre: fag      F: mentor      Enter: start      Esc: luk
+LB / RB: page      Up / Down: person      Left / Right: subject      X: mentor      A: start      B: close	LB / RB: side      Op / Ned: person      Venstre / Højre: fag      X: mentor      A: start      B: luk
+Q / E: page      Up / Down: flight      F: show one person      Esc: close	Q / E: side      Op / Ned: flyvning      F: vis én person      Esc: luk
+LB / RB: page      Up / Down: flight      X: show one person      B: close	LB / RB: side      Op / Ned: flyvning      X: vis én person      B: luk
+LB / RB: page      B: close	LB / RB: side      B: luk
+Recommended next	Anbefales som det næste
+Esc: Put the letter away	Esc: Læg brevet væk
+* # of #	* # af #
+Next computer readout     hold: world radio	Næste computervisning     hold: verdensradio
+(hold)	(hold)
+(lock)	(lås)
+Mouse	Mus
+Next camera / cockpit     choose	Næste kamera / cockpit     vælg
+*. # of # Earned	*. # af # optjent
+# Success #      Hard #      Failed #	# Vellykket #      Hård #      Mislykket #
+, skipped out	, sprang ud
+, g limit	, g-grænse
+, heat shield	, varmeskjold
+, chutes torn	, skærme revet
+(custom)	(egen)
+Textures	Teksturer
+Shadows	Skygger
+Effects	Effekter
+Captions	Undertekster
+Cinematics	Film
+* down. # m/s, # m from the mark*	* er nede. # m/s, # m fra mærket*
+, flown by you	, fløjet af dig
+Up / Down: choose      E or Enter: open      Q or Backspace: back      B: close	Op / Ned: vælg      E eller Enter: åbn      Q eller Backspace: tilbage      B: luk
+This stage	Dette trin
+Tracking	Følges
+Manifest	Fragtliste
+LANDING PLACE	Landingsplads
+Load	Last
+Power	Strøm
+Exercise	Træning
+Sleep	Søvn
+Body, change since launch	Kroppen, ændring siden opsendelsen
+Radiation badge	Dosimeter
+Two sources	To kilder
+The expedition	Ekspeditionen
+From the Moon to Mars	Fra Månen til Mars
+The ship	Skibet
+service soon	service snart
+*: the * need service soon	*: * skal snart serviceres
+layers printed	lag printet
+J: World radio      L: Lights      A / D: Other chair      E: Leave	J: Verdensradio      L: Lys      A / D: Anden stol      E: Gå
+OBSERVATION LOUNGE   The robots are setting it up, #%	UDSIGTSRUM   Robotterne indretter det, #%
+OBSERVATION LOUNGE   Needs power from POWER-#	UDSIGTSRUM   Mangler strøm fra POWER-#
+OBSERVATION LOUNGE   Needs air from HAB-#	UDSIGTSRUM   Mangler luft fra HAB-#
+Click: Let go      Right click: Push	Klik: Slip      Højreklik: Skub
+BUILDING	BYGNING
+TEST	PRØVE
+IN # H	OM # T
+* LANDS	* LANDER
+* WALLS PRINTED, #% NOW	* VÆGGE PRINTET, #% NU
+* EQUIPMENT IN PLACE	* UDSTYR PÅ PLADS
+NEW EQUIPMENT IN THIS ROOM	NYT UDSTYR I DETTE RUM
+Radar console, plotting desk, radio rack	Radarkonsol, kortbord, radioreol
+Walk to the computer or to the board      Q: Leave	Gå til computeren eller tavlen      Q: Forlad
+E: Use the computer	E: Brug computeren
+E: Look at the board	E: Se på tavlen
+PLAN *  *	PLAN *  *
+UP DOWN: CHOOSE     ENTER: OPEN     TAB: NEXT PAGE     BACKSPACE: STAND UP	OP NED: VÆLG     ENTER: ÅBN     TAB: NÆSTE SIDE     BACKSPACE: REJS DIG
+UP DOWN: SCROLL     TAB: NEXT PAGE     BACKSPACE: STAND UP	OP NED: RUL     TAB: NÆSTE SIDE     BACKSPACE: REJS DIG
+TYPE A FORMULA     ENTER: WORK IT OUT     TAB: NEXT PAGE     BACKSPACE: STAND UP	SKRIV EN FORMEL     ENTER: REGN UD     TAB: NÆSTE SIDE     BACKSPACE: REJS DIG
+LEFT RIGHT: VIEW     UP DOWN: DAY OR LINE     ENTER: TODAY     TAB: PAGE	VENSTRE HØJRE: VISNING     OP NED: DAG ELLER LINJE     ENTER: I DAG     TAB: SIDE
+PLANS FILED #     MISSIONS SOLVED # OF #     IDEAS LEARNED #     ATTEMPTS #	PLANER # INDLEVERET     OPGAVER LØST # AF #     IDEER LÆRT #     FORSØG #
+LEFT RIGHT: CHANGE MODE     ENTER: START     BACKSPACE: BACK	VENSTRE HØJRE: SKIFT TILSTAND     ENTER: START     BACKSPACE: TILBAGE
+TYPE A NUMBER OR A FORMULA     ENTER: CHECK     BACKSPACE: CHANGE THE PLAN	SKRIV ET TAL ELLER EN FORMEL     ENTER: TJEK     BACKSPACE: RET PLANEN
+RADIO TO MARS   # MIN ONE WAY, # MIN FOR AN ANSWER*	RADIO TIL MARS   # MIN HVER VEJ, # MIN TIL ET SVAR*
+.  BLOCKED BY THE SUN	.  SPÆRRET AF SOLEN
+# AU,  SUNLIGHT # W/M#	# AU,  SOLLYS # W/M#
+W / S: closer, slower      A / D, Space / C: sideways      V: docking camera      Q: Leave	W / S: tættere, langsommere      A / D, Mellemrum / C: sidelæns      V: dokkekamera      Q: Forlad
+W A S D, Space / C: move      Mouse: look      X: stop      Q: Leave	W A S D, Mellemrum / C: bevæg      Mus: se      X: stop      Q: Forlad
+right # m     up # m     contact below # m/s	højre # m     op # m     kontakt under # m/s
+Day #: *	Dag #: *
+ITV-#, * ordered	ITV-#, * bestilt
+Unknown test	Ukendt prøve
+RELAY *   DATA # MB	RELÆ *   DATA # MB
+SIGNAL #%      *	SIGNAL #%      *
+X: Other chair	X: Anden stol
+Hold View: World radio	Hold View: Verdensradio
+Y: Lights	Y: Lys
+Natural	Naturlig
+Faded Slide	Falmet dias
+Black and White	Sort-hvid
+Everything Sharp	Alt skarpt
+Center, Soft Background	Midten, blød baggrund
+Center, Very Soft	Midten, meget blød
+Wide Film #	Bred film #
+Square	Kvadrat
+Lens	Objektiv
+Film	Film
+Focus	Fokus
+Level Horizon	Ret horisont
+A  Take photo     Y  Hide this panel     B  Leave	A  Tag billede     Y  Skjul panel     B  Forlad
+Enter  Take photo     Tab  Hide this panel     Esc  Leave	Enter  Tag billede     Tab  Skjul panel     Esc  Forlad
+Left stick  Move     Right stick  Look     LB / RB  Down / Up	Venstre pind  Bevæg     Højre pind  Se     LB / RB  Ned / Op
+W A S D  Move     Mouse  Look     Ctrl / Space  Down / Up	W A S D  Bevæg     Mus  Se     Ctrl / Mellemrum  Ned / Op
+LT / RT  Tilt     D-pad  Settings	LT / RT  Hæld     D-pad  Indstillinger
+Q / E  Tilt     Arrows  Settings     Shift  Faster	Q / E  Hæld     Pile  Indstillinger     Shift  Hurtigere
+The flight is stopped. Nothing here changes it.	Flyvningen er stoppet. Intet her ændrer den.
+As Seen	Som set
+# Stops	# blændere
+Press Right to Level	Tryk Højre for at rette op
+PHOTO FOLDER CANNOT BE CREATED	FOTOMAPPEN KAN IKKE LAVES
+PHOTO SAVED   *	BILLEDE GEMT   *
+PHOTO COULD NOT BE SAVED	BILLEDET KUNNE IKKE GEMMES
 Written paper:	Skriftlig prøve:
 Pinpoint	Præcision
 Steep	Stejl
@@ -3029,17 +3177,13 @@ DAILY PLAN	dagsplan
 Exercise each day	Træning hver dag
 Time for sleep	Tid til søvn
 # h	# t
-Exercise	Træning
-Sleep	Søvn
 Station crews train about ten hours a week with heavy loads. It slows the loss of bone and muscle. It does not stop it.	Besætninger på rumstationen træner cirka ti timer om ugen med tung belastning. Det bremser tabet af knogle og muskel. Det stopper det ikke.
 Crews in space sleep about six hours of the eight and a half that are planned. The debt makes work slower.	I rummet sover folk cirka seks af de otte en halv time, der er sat af. Søvngælden gør arbejdet langsommere.
-Body, change since launch	Kroppen, ændring siden opsendelsen
 Hip bone: -#%	Hofteknogle: -#%
 Leg strength: -#%	Benstyrke: -#%
 Oxygen capacity: -#%	Iltoptagelse: -#%
 Sleep debt: # h	Søvngæld: # t
 Less blood plasma. Standing up on the Earth can make you faint	Mindre blodplasma. Du kan besvime, når du rejser dig på Jorden
-Radiation badge	Dosimeter
 Absorbed dose: # mGy	Absorberet dosis: # mGy
 Dose equivalent: # mSv	Dosisækvivalent: # mSv
 Solar storms, blood-forming organs: # mGy-Eq	Solstorme, bloddannende organer: # mGy-Eq
@@ -3396,10 +3540,8 @@ Operation Dark Horizon	Operation Dark Horizon
 Authorized	Godkendt
 Locked, # of #	Låst, # af #
 Project Ares Gate	Projekt Ares Gate
-From the Moon to Mars	Fra Månen til Mars
 Rest until something happens	Hvil, til der sker noget
 Time runs fast	Tiden går hurtigt
-This stage	Dette trin
 *: done	*: klaret
 *: layer # of #	*: lag # af #
 Made here: # t of printed soil	Lavet her: # t printet jord
@@ -3412,12 +3554,9 @@ Makes up to 62 kW	Laver op til 62 kW
 Funding when it works: # M	Midler, når den kører: # M
 E: choose a place on the ground	E: vælg en plads på jorden
 under way	undervejs
-Tracking	Følges
 Landing in # hours	Lander om # timer
-Manifest	Fragtliste
 Total # kg	I alt # kg
 CHOOSE A CARGO LANDER	Vælg et fragtfartøj
-LANDING PLACE	Landingsplads
 Choose the landing place	Vælg landingspladsen
 LANDING-10 is used	LANDING-10 bruges
 Your place is set	Din plads er valgt
@@ -3433,7 +3572,6 @@ E or Enter: load one	E eller Enter: last én
 X or Delete: take one off	X eller Delete: tag én af
 CARGO	last
 Already on the Moon	Er allerede på Månen
-Load	Last
 Weight # of # kg	Vægt # af # kg
 Volume # of # m3	Rumfang # af # m3
 Cost # M, funding # M	Pris # M, midler # M
@@ -3443,7 +3581,6 @@ For *	Til *
 Ready to launch	Klar til start
 equipment #%	udstyr #%
 Nothing works yet	Intet kører endnu
-Power	Strøm
 Made # kW, used # kW	Lavet # kW, brugt # kW
 Batteries # of # kWh	Batterier # af # kWh
 Dust on the arrays: #% lost	Støv på panelerne: #% tabt
@@ -3466,7 +3603,6 @@ being moved	flyttes
 waits for check-in	venter på registrering
 checked in	registreret
 * #% good	* #% i orden
-Two sources	To kilder
 Walls, pads and dust shields are printed from lunar soil. Everything that must hold air, make power or think comes from Earth.	Vægge, pladser og støvskærme printes af månejord. Alt, der skal holde på luft, lave strøm eller tænke, kommer fra Jorden.
 So far: # t local, # t imported	Indtil nu: # t herfra, # t fra Jorden
 REQUIREMENTS	Krav
@@ -3474,7 +3610,6 @@ EQUIPMENT TESTS	Prøver af udstyr
 Test the relay satellite	Prøv relæsatellitten
 Test the science set	Prøv måleudstyret
 # hours	# timer
-The expedition	Ekspeditionen
 A crewed landing on the far side of the Moon, out of sight of Earth.	En bemandet landing på Månens bagside, uden for Jordens syn.
 Locked until all ten requirements are ready.	Låst, til alle ti krav er klar.
 Done	Klaret
@@ -3518,7 +3653,6 @@ Running, # h left	Kører, # t tilbage
 Running	Kører
 Passed	Bestået
 # M, # h	# M, # t
-The ship	Skibet
 128 metres, 459 tonnes with full tanks. It never lands: it stays in space and carries a landing craft.	128 meter, 459 ton med fulde tanke. Det lander aldrig: det bliver i rummet og bærer et landingsfartøj.
 Now: # tonnes, # of # pieces	Nu: # ton, # af # dele
 Joined by you: #. Softest contact # m/s	Samlet af dig: #. Blødeste kontakt # m/s
