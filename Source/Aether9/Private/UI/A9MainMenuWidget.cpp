@@ -290,7 +290,7 @@ void UA9MainMenuWidget::BuildTree()
 	UCanvasPanel* TB = WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), TEXT("BaslikBlogu"));
 	TB->SetVisibility(ESlateVisibility::HitTestInvisible);
 	{
-		UCanvasPanelSlot* S = AddBottom(TB, 98.f, -750.f, FVector2D(0.f, 0.f));   // dokuz satırlık ana liste için
+		UCanvasPanelSlot* S = AddBottom(TB, 98.f, -799.f, FVector2D(0.f, 0.f));   // on satırlık ana liste için
 		S->SetAutoSize(false);
 		S->SetSize(FVector2D(700.f, 140.f));
 		UCanvasPanelSlot* A = TB->AddChildToCanvas(MakeText(TEXT("AETHER9"), Font(51.f, true, 58), ColIvory));
@@ -807,8 +807,8 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::PadOuter, K::Stepper, TEXT("Outer Dead Zone"), TEXT("Raise This If Full Stick Never Gives Full Speed"));
 		AddRow(I::PadFlightCurve, K::Stepper, TEXT("Flight Stick"), TEXT("Soft Is Finer Near the Center"));
 		AddRow(I::PadLookCurve, K::Stepper, TEXT("Look Stick"), TEXT("Soft Is Finer Near the Center"));
-		AddRow(I::PadLookX, K::Stepper, TEXT("Look Speed, Sideways"), TEXT("Controller Only"));
-		AddRow(I::PadLookY, K::Stepper, TEXT("Look Speed, Up and Down"), TEXT("Controller Only"));
+		AddRow(I::PadLookX, K::Stepper, TEXT("Turn Speed"), TEXT("Looking Left and Right With the Controller"));
+		AddRow(I::PadLookY, K::Stepper, TEXT("Look Up Speed"), TEXT("Looking Up and Down With the Controller"));
 		AddRow(I::PadInvertY, K::Stepper, TEXT("Invert Look"), TEXT("Up on the Stick Looks Down"));
 		AddRow(I::PadSmooth, K::Stepper, TEXT("Smoothing"), TEXT("Adds a Small Delay. Off Is the Most Direct"));
 		AddRow(I::PadTrigLow, K::Stepper, TEXT("Trigger Start"), TEXT("How Far a Trigger Moves Before It Counts"));
@@ -1094,7 +1094,7 @@ void UA9MainMenuWidget::Refresh()
 
 void UA9MainMenuWidget::RefreshPrompt()
 {
-	if (PromptGlyph) { PromptGlyph->SetText(FText::FromString(bGamepad ? TEXT("B") : TEXT("Esc"))); }
+	if (PromptGlyph) { PromptGlyph->SetText(FText::FromString(bGamepad ? (A9Gamepad::IsPlayStation() ? TEXT("O") : TEXT("B")) : TEXT("Esc"))); }
 }
 
 void UA9MainMenuWidget::SetGamepad(bool bInGamepad)

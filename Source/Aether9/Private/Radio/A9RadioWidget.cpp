@@ -75,7 +75,7 @@ int32 UA9RadioWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 	const FLinearColor Ivory(0.86f, 0.84f, 0.78f), Dim(0.46f, 0.45f, 0.42f);
 
 	FString Main, Side;
-	if (!bTouched && Time < 3.f) { Main = A9Gamepad::Names(bPad ? TEXT("D-pad  tape and volume     A  on or off") : TEXT("Arrows  tape and volume     Enter  on or off")); }
+	if (!bTouched && Time < 3.f) { Main = A9Gamepad::Names(bPad || A9Gamepad::IsPadActive() ? TEXT("D-pad  tape and volume     A  on or off") : TEXT("Arrows  tape and volume     Enter  on or off")); }
 	else if (!bOn) { Main = Q.Name; Side = TEXT("off"); }
 	else if (bWorld) { Main = Q.Name; Side = Q.Site[0] ? TEXT("no license to play.  O  opens its website") : TEXT("no license to play"); }
 	else if (bLost) { Main = Q.Name; Side = TEXT("no signal"); }

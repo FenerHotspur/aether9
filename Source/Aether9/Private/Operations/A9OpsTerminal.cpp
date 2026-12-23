@@ -486,7 +486,7 @@ void FA9OpsTerminal::Draw(FA9VectorPen& P, const FA9BaseRecord& B) const
 	const TCHAR* const ModeName = Mode ? TEXT("FLIGHT DYNAMICS") : TEXT("EXPLORER");
 	if (Page <= EPage::Time)
 	{
-		const TCHAR* const Foot[] = { TEXT("UP DOWN: CHOOSE     ENTER: OPEN     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("LEFT RIGHT: 5 DAYS    UP DOWN: ZOOM    ENTER: NEXT PLANET    M: RUN TIME    TAB: PAGE"), TEXT("UP DOWN: SCROLL     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("TYPE A FORMULA     ENTER: WORK IT OUT     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("LEFT RIGHT: VIEW     UP DOWN: DAY OR LINE     ENTER: TODAY     TAB: NEXT PAGE     BACKSPACE: STAND UP") };
+		const TCHAR* const Foot[] = { TEXT("UP DOWN: CHOOSE     ENTER: OPEN     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("LEFT RIGHT: 5 DAYS    UP DOWN: ZOOM    ENTER: NEXT PLANET    M: RUN TIME    TAB: PAGE"), TEXT("UP DOWN: SCROLL     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("TYPE A FORMULA     ENTER: WORK IT OUT     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("LEFT RIGHT: VIEW     UP DOWN: DAY OR LINE     ENTER: TODAY     TAB: PAGE") };
 		DrawFrame(P, B, TEXT(""), Foot[static_cast<int32>(Page)]);
 		float Tx = 46;
 		for (int32 i = 0; i < 5; ++i) { const bool b = i == static_cast<int32>(Page); const float Wd = P.Text(TabName[i], Tx, 80, 18, b ? Full : Low, 0, b ? 1.3f : 1.f); if (b) { P.Line(FVector2D(Tx, 107), FVector2D(Tx + Wd, 107), Full); } Tx += Wd + 38; }

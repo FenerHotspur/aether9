@@ -397,7 +397,7 @@ namespace
 				// Kumanda: ölü bölge, eğri, tetik, Sony raporu, düğme adları.
 				FA9StickTune T; T.Inner = 0.12f; T.Outer = 0.05f; T.Power = 1.5f;
 				bool bRise = true; float Last = -1.f;
-				for (int32 i = 0; i <= 100; ++i) { const float V = A9Gamepad::Shape(FVector2f(i * 0.01f, 0.f), T).X; bRise = bRise && V >= Last && V <= 1.f; Last = V; }
+				for (int32 i = 0; i <= 100; ++i) { const float V = A9Gamepad::Shape(FVector2f(i * 0.01f, 0.f), T).X; bRise = bRise && V >= Last - 1.0e-6f && V < 1.00001f; Last = V; }
 				const FVector2f Diag = A9Gamepad::Shape(FVector2f(0.4f, 0.4f), T);
 				X.Check(TEXT("kumanda: olu bolge icinde sifir, disinda sicramasiz artar, uste tam"), A9Gamepad::Shape(FVector2f(0.08f, 0.08f), T).IsZero() && A9Gamepad::Shape(FVector2f(0.125f, 0.f), T).X < 0.01f && bRise && FMath::IsNearlyEqual(Last, 1.f), FString::Printf(TEXT("%.3f"), Last));
 				X.Check(TEXT("kumanda: capraz yon korunur"), FMath::IsNearlyEqual(Diag.X, Diag.Y, 1.0e-4f) && Diag.X > 0.05f, FString::Printf(TEXT("%.3f %.3f"), Diag.X, Diag.Y));

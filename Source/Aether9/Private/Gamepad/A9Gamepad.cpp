@@ -3,6 +3,7 @@
 #include "Gamepad/A9Gamepad.h"
 
 #include "A9SonyPad.h"
+#include "Components/PrimitiveComponent.h"
 #include "Core/Aether9CVars.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
@@ -508,7 +509,10 @@ void UA9GamepadSubsystem::Feel(float Dt)
 
 FString UA9GamepadSubsystem::Report() const
 {
-	return FString::Printf(TEXT("etkin %d ps %d sony %d | sol %.3f %.3f -> %.3f %.3f | sag %.3f %.3f -> %.3f %.3f | tetik %.2f %.2f | olay %d titresim %d son %.2f kopma %d | ucus %d donus %.2f gaz %.2f"),
+	const ASpacecraftActor* Ship = Craft.Get();
+	const float Lean = Ship ? FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(Ship->GetActorUpVector().Z, -1.0, 1.0))) : 0.f;
+	const UPrimitiveComponent* Hull = Ship ? Cast<UPrimitiveComponent>(Ship->GetRootComponent()) : nullptr;
+	return FString::Printf(TEXT("egim %.1f donus %.2f der/s gaz kolu %.2f | "), Lean, Hull ? Hull->GetPhysicsAngularVelocityInDegrees().Size() : 0.0, Ship ? Ship->GetThrottleLever() : 0.f) + FString::Printf(TEXT("etkin %d ps %d sony %d | sol %.3f %.3f -> %.3f %.3f | sag %.3f %.3f -> %.3f %.3f | tetik %.2f %.2f | olay %d titresim %d son %.2f kopma %d | ucus %d donus %.2f gaz %.2f"),
 		GPad ? 1 : 0, A9Gamepad::IsPlayStation() ? 1 : 0, Processor && Processor->Sony.IsOpen() ? 1 : 0,
 		Processor ? Processor->Raw[0].X : 0.f, Processor ? Processor->Raw[0].Y : 0.f, Processor ? Processor->Now[0].X : 0.f, Processor ? Processor->Now[0].Y : 0.f,
 		Processor ? Processor->Raw[1].X : 0.f, Processor ? Processor->Raw[1].Y : 0.f, Processor ? Processor->Now[1].X : 0.f, Processor ? Processor->Now[1].Y : 0.f,

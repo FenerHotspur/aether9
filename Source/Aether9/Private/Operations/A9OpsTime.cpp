@@ -85,12 +85,12 @@ void FA9OpsTerminal::DrawTimePage(FA9VectorPen& P, const FA9BaseRecord& B) const
 			const A9Calendar::FEvent& E = Events[First + n];
 			const float Y = 180 + n * 48;
 			const bool b = First + n == Row;
-			if (b) { P.Box(40, Y - 8, 944, 42, TmMid); }
-			P.Text(A9Calendar::Stamp(E.Day), 56, Y, 13, b ? TmFull : TmMid);
+			if (b) { P.Box(40, Y - 8, 944, 46, TmMid); }
+			P.Text(E.Kind >= A9Calendar::EKind::Radio ? A9Ops::DateText(E.Day) : A9Calendar::Stamp(E.Day), 56, Y, 13, b ? TmFull : TmMid);
 			P.Text(E.Text, 292, Y, 14, TmFull);
-			P.Text(A9Calendar::KindName(E.Kind), 292, Y + 18, 10, TmLow);
+			P.Text(A9Calendar::KindName(E.Kind), 292, Y + 21, 9, TmMid);
 			P.Text(A9Calendar::Until(E.Day - Now), 968, Y, 13, b ? TmFull : TmMid, 2);
-			if (E.Length > 0.0) { P.Text(FString::Printf(TEXT("FOR %.0f DAYS"), E.Length), 968, Y + 18, 10, TmLow, 2); }
+			if (E.Length > 0.0) { P.Text(FString::Printf(TEXT("FOR %.0f DAYS"), E.Length), 968, Y + 21, 9, TmMid, 2); }
 		}
 		break;
 	}
@@ -114,9 +114,8 @@ void FA9OpsTerminal::DrawTimePage(FA9VectorPen& P, const FA9BaseRecord& B) const
 		P.Dash(FVector2D(Xn, 200), FVector2D(Xn, 530), TmFull, 6, 6); P.Text(TimeShift > 0.0 ? TEXT("CHOSEN DAY") : TEXT("TODAY"), Xn, 178, 12, TmFull, 1);
 		const double Rise = A9Time::NextMoonSun(T, A9Calendar::BaseLon, A9Calendar::BaseLat, true), Set = A9Time::NextMoonSun(T, A9Calendar::BaseLon, A9Calendar::BaseLat, false);
 		P.Text(FString::Printf(TEXT("NEXT SUNRISE   %s"), *A9Calendar::Stamp(Rise)), 70, 580, 15, TmFull); P.Text(FString::Printf(TEXT("NEXT SUNSET   %s"), *A9Calendar::Stamp(Set)), 70, 610, 15, TmFull);
-		P.Text(FString::Printf(TEXT("FROM THE EARTH THE MOON IS %.0f%% LIT"), Mo.Lit * 100.0), 560, 580, 14, TmMid);
-		P.Text(TEXT("FLAT GROUND AT THE BASE. NEAR THE POLES HILLS DECIDE"), 560, 610, 12, TmLow);
-		P.Text(TEXT("THE LIGHT ON THIS PAGE IS CALCULATED. THE VIEW OUTSIDE DOES NOT FOLLOW IT YET"), 70, 660, 12, TmLow);
+		P.Text(FString::Printf(TEXT("FROM THE EARTH THE MOON IS %.0f%% LIT"), Mo.Lit * 100.0), 70, 640, 13, TmMid);
+		P.Text(TEXT("FLAT GROUND. NEAR THE POLES HILLS DECIDE. THE VIEW OUTSIDE DOES NOT FOLLOW THIS YET"), 70, 676, 11, TmLow);
 		break;
 	}
 	case 3:
@@ -133,7 +132,7 @@ void FA9OpsTerminal::DrawTimePage(FA9VectorPen& P, const FA9BaseRecord& B) const
 		const FVector2D At = C + FVector2D(FMath::Cos(Am), -FMath::Sin(Am)) * Ma.SunAu * 126.0;
 		P.Circle(At, 8, TmFull, 2.f); P.Line(C, At, TmLow);
 		float Y = 190;
-		auto Row2 = [&](const TCHAR* N, const FString& V) { P.Text(N, 590, Y, 12, TmLow); P.Text(V, 590, Y + 18, 17, TmFull); Y += 54; };
+		auto Row2 = [&](const TCHAR* N, const FString& V) { P.Text(N, 556, Y, 11, TmMid); P.Text(V, 556, Y + 19, 16, TmFull); Y += 58; };
 		Row2(TEXT("EARTH DATE"), A9Calendar::Stamp(T));
 		Row2(TEXT("MARS YEAR AND SOL"), FString::Printf(TEXT("YEAR %d, SOL %d OF 669"), Ma.Year, Ma.SolOfYear + 1));
 		Row2(TEXT("SOLAR LONGITUDE, LS"), FString::Printf(TEXT("%.1f DEG,  %s"), Ma.Ls, A9Time::MarsSeason(Ma.Ls)));
@@ -155,7 +154,7 @@ void FA9OpsTerminal::DrawTimePage(FA9VectorPen& P, const FA9BaseRecord& B) const
 			P.Text(FString::Printf(TEXT("LEAVE  %s"), *A9Ops::DateText(Q.Depart)), 66, Y + 16, 17, TmFull); P.Text(A9Calendar::Until(Q.Depart - Now), 958, Y + 18, 14, TmMid, 2);
 			P.Text(FString::Printf(TEXT("ARRIVE %s   AFTER %.0f DAYS"), *A9Ops::DateText(Q.Depart + Q.Days), Q.Days), 66, Y + 46, 15, TmMid);
 			P.Text(FString::Printf(TEXT("SPEED CHANGE %.2f + %.2f KM/S"), Q.Out, Q.In), 66, Y + 76, 13, TmMid);
-			P.Text(FString::Printf(TEXT("AT ARRIVAL: LS %.0f, %s, RADIO %.0f MIN"), Arr.Ls, A9Time::MarsSeason(Arr.Ls), A9Time::EarthMars(Q.Depart + Q.Days).OneWay / 60.0), 958, Y + 76, 13, TmMid, 2);
+			P.Text(FString::Printf(TEXT("AT ARRIVAL: LS %.0f, RADIO %.0f MIN"), Arr.Ls, A9Time::EarthMars(Q.Depart + Q.Days).OneWay / 60.0), 958, Y + 76, 13, TmMid, 2);
 		}
 		P.Text(TEXT("A WINDOW OPENS ABOUT EVERY 780 DAYS, WHEN THE EARTH CATCHES UP WITH MARS"), 46, 640, 13, TmLow);
 		break;
