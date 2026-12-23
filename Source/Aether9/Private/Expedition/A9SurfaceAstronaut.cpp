@@ -609,7 +609,7 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 	TickReceiver(Dt);
 	SyncIn -= Dt;
 	if (SyncIn <= 0.f) { SyncIn = 45.f; SyncSite(); }
-	if (bUse) { bUse = false; if (bDriving) { LeaveRover(); } else { Use(); } }
+	if (bUse) { bUse = false; UsedAt = GetWorld()->GetTimeSeconds(); if (bDriving) { LeaveRover(); } else { Use(); } }
 	if (bAboard || !Panel) { return; }
 
 	const FGoal G = NextGoal();

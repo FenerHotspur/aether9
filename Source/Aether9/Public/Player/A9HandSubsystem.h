@@ -11,13 +11,15 @@
 #include "Subsystems/WorldSubsystem.h"
 #include "A9HandSubsystem.generated.h"
 
+class AA9SurfaceAstronaut;
 class AAstronautPawn;
 class ABaseCockpitSwitch;
+class UCameraComponent;
 class UPoseableMeshComponent;
 class UStaticMeshComponent;
 
 /** Tutuş biçimi. */
-enum class EA9Grip : uint8 { Rest, Ready, Press, Pinch, Knob, Lift, Count };
+enum class EA9Grip : uint8 { Rest, Ready, Press, Pinch, Knob, Lift, Carry, Count };
 
 /** Parmak açıları, derece: işaret, orta, yüzük, serçe, başparmak x üç eklem; ve başparmağın avuca dönmesi. */
 struct FA9HandPose
@@ -68,13 +70,17 @@ private:
 		float Shown = 0.f;
 		bool bPlaced = false;
 	};
-	bool Build(AAstronautPawn* Pilot);
+	/** bOuter: Ay yüzeyi eldiveni; değilse kabin içi basınç eldiveni. */
+	bool Build(APawn* Body, UCameraComponent* View, bool bOuter);
 	void Drive(int32 Side, AAstronautPawn* Pilot, ABaseCockpitSwitch* Want, bool bPanel, float Dt);
+	/** Ay yüzeyi: eller giysiyle birlikte önde durur, yük taşırken iki yanından tutar, kullanma anında sağ el uzanır. */
+	void Walk(int32 Side, AA9SurfaceAstronaut* Walker, float Dt);
+	void Settle(FHand& H, const FTransform& Goal, EA9Grip Grip, float Half, float Dt);
 	void Apply(int32 Side);
 
 	UPROPERTY(Transient) TObjectPtr<UPoseableMeshComponent> Meshes[2];     // 0 sağ, 1 sol
 	FTransform RefPose[2][FA9HandRig::Bones];
-	TWeakObjectPtr<AAstronautPawn> Owner;
+	TWeakObjectPtr<APawn> Owner;
 	FHand Hands[2];
 	TWeakObjectPtr<ABaseCockpitSwitch> TryAt;
 	float TryIn = -1.f;

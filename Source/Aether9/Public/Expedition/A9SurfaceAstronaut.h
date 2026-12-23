@@ -45,6 +45,11 @@ public:
 	/** Eski yeri ziyarette keşif süresi uzundur. */
 	float SuitLife() const { return bVisit || Far ? 1500.f : SuitSeconds; }
 	bool IsDriving() const { return bDriving; }
+	/** Eller için: göz, taşınan yük (yoksa nullptr), son kullanma anı (dünya saati), etkin mi. */
+	UCameraComponent* GetEye() const { return Eye; }
+	const UStaticMeshComponent* GetLoad() const { return bCarrying ? Carried.Get() : nullptr; }
+	double GetUsedAt() const { return UsedAt; }
+	bool IsActive() const { return bActive; }
 	/** Dışarıdan hava (doktorun yedek şişesi). %80 üstünde vermez. true = verildi. */
 	bool GiveAir(float Amount) { if (!bActive || bDriving || Oxygen > 0.8f) { return false; } Oxygen = FMath::Min(1.f, Oxygen + Amount); if (Oxygen > 0.4f) { bWarned = bWarnedLow = false; } return true; }
 	float LookYawDeg() const { return Yaw; }
@@ -96,6 +101,7 @@ private:
 	float NoteUntil = 0.f;
 	FString Note;
 	bool bUse = false, bAboard = false, bActive = false, bWarned = false, bWarnedLow = false;
+	double UsedAt = -100.0;
 	bool bCarrying = false;
 	float Stuck = 0.f, UseDelay = 0.f;
 	/** Test pilotu: engelin yanından geçen ara nokta. */

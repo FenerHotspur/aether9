@@ -10,6 +10,7 @@
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "Expedition/A9SurfaceAstronaut.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
@@ -73,6 +74,7 @@ FA9HandPose FA9HandPose::Of(EA9Grip G)
 	case EA9Grip::Pinch: return Make({ 40, 60, 30,  56, 56, 28,  62, 64, 32,  66, 66, 32,  27, 24, 9 }, -1.f);       // kol, başparmakla işaret parmağı arasında
 	case EA9Grip::Knob:  return Make({ 36, 54, 28,  59, 71, 33,  56, 60, 30,  62, 64, 32,  38, 23, 8 }, -5.f);       // üç parmak kadranın çevresinde
 	case EA9Grip::Lift:  return Make({ 22, 34, 24,  60, 76, 40,  68, 80, 42,  70, 78, 40,  -8, 50, 42 }, 7.f);      // parmak ucu kapağın altına girer
+	case EA9Grip::Carry: return Make({ 18, 24, 14,  22, 28, 16,  26, 30, 16,  28, 32, 16,  4, 10, 8 }, -4.f);         // kutunun yanında, parmaklar altına kıvrık
 	default:             return Make({ 20, 26, 14,  26, 32, 16,  30, 34, 18,  34, 36, 18,  10, 18, 12 }, 6.f);
 	}
 }
@@ -148,16 +150,17 @@ bool UA9HandSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 
 TStatId UA9HandSubsystem::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UA9HandSubsystem, STATGROUP_Tickables); }
 
-bool UA9HandSubsystem::Build(AAstronautPawn* Pilot)
+bool UA9HandSubsystem::Build(APawn* Body, UCameraComponent* View, bool bOuter)
 {
-	Owner = Pilot;
+	Owner = Body;
+	for (TObjectPtr<UPoseableMeshComponent>& Old : Meshes) { if (Old) { Old->DestroyComponent(); Old = nullptr; } }
 	for (int32 s = 0; s < 2; ++s)
 	{
-		const TCHAR* N = s ? TEXT("SK_HD_Ic_Sol") : TEXT("SK_HD_Ic_Sag");
-		USkeletalMesh* M = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Hands/Meshes/%s.%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet);
-		if (!M || !M->GetSkeleton()) { bFailed = true; UE_LOG(LogA9Hand, Warning, TEXT("[A9] El modeli yok: %s"), N); return false; }
-		UPoseableMeshComponent* C = NewObject<UPoseableMeshComponent>(Pilot, s ? TEXT("A9SolEl") : TEXT("A9SagEl"));
-		C->SetupAttachment(Pilot->GetViewCamera());
+		const FString N = FString::Printf(TEXT("SK_HD_%s_%s"), bOuter ? TEXT("Dis") : TEXT("Ic"), s ? TEXT("Sol") : TEXT("Sag"));
+		USkeletalMesh* M = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Hands/Meshes/%s.%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!M || !M->GetSkeleton()) { bFailed = true; UE_LOG(LogA9Hand, Warning, TEXT("[A9] El modeli yok: %s"), *N); return false; }
+		UPoseableMeshComponent* C = NewObject<UPoseableMeshComponent>(Body);
+		C->SetupAttachment(View);
 		C->SetSkinnedAssetAndUpdate(M);
 		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		C->SetGenerateOverlapEvents(false);
@@ -174,7 +177,7 @@ bool UA9HandSubsystem::Build(AAstronautPawn* Pilot)
 			RefPose[s][i] = C->GetBoneTransformByName(FA9HandRig::BoneName(i), EBoneSpaces::ComponentSpace);
 			Off = FMath::Max(Off, FVector::Dist(RefPose[s][i].GetLocation(), FA9HandRig::Joint(i, s == 1)));
 		}
-		UE_LOG(LogA9Hand, Display, TEXT("[A9] El %s: iskelet farkı en çok %.2f cm"), N, Off);
+		UE_LOG(LogA9Hand, Display, TEXT("[A9] El %s: iskelet farkı en çok %.2f cm"), *N, Off);
 		Hands[s] = FHand();
 	}
 	return true;
@@ -187,7 +190,7 @@ void UA9HandSubsystem::Try(const FString& SwitchId, bool bPress)
 		if (It->GetSwitchId() == FName(*SwitchId))
 		{
 			TryAt = *It; TryIn = 0.9f; bTryPress = bPress;
-			if (Owner.IsValid()) { Owner->SetPanelLocked(true); }
+			if (AAstronautPawn* Pilot = Cast<AAstronautPawn>(Owner.Get())) { Pilot->SetPanelLocked(true); }
 			return;
 		}
 	}
@@ -198,10 +201,24 @@ void UA9HandSubsystem::Tick(float DeltaTime)
 {
 	UWorld* World = GetWorld();
 	const APlayerController* PC = World && World->HasBegunPlay() ? World->GetFirstPlayerController() : nullptr;
-	AAstronautPawn* Pilot = PC ? Cast<AAstronautPawn>(PC->GetPawn()) : nullptr;
-	if (!Pilot || !Pilot->GetViewCamera() || bFailed) { return; }
-	if ((!Meshes[0] || Owner.Get() != Pilot) && !Build(Pilot)) { return; }
+	if (!PC || bFailed) { return; }
 	const UA9MenuSubsystem* Menu = World->GetSubsystem<UA9MenuSubsystem>();
+	if (AA9SurfaceAstronaut* Walker = Cast<AA9SurfaceAstronaut>(PC->GetPawn()))
+	{
+		if ((!Meshes[0] || Owner.Get() != Walker) && !Build(Walker, Walker->GetEye(), true)) { return; }
+		const float Dt = FMath::Min(DeltaTime, 0.05f);
+		Clock += Dt;
+		const bool bSee = CVarHands.GetValueOnGameThread() != 0 && Walker->IsActive() && !Walker->IsDriving() && !(Menu && Menu->IsMenuOpen()) && PC->GetViewTarget() == Walker;
+		for (int32 s = 0; s < 2; ++s)
+		{
+			if (Meshes[s]->IsVisible() != bSee) { Meshes[s]->SetVisibility(bSee); }
+			if (bSee) { Walk(s, Walker, Dt); Apply(s); }
+		}
+		return;
+	}
+	AAstronautPawn* Pilot = Cast<AAstronautPawn>(PC->GetPawn());
+	if (!Pilot || !Pilot->GetViewCamera()) { return; }
+	if ((!Meshes[0] || Owner.Get() != Pilot) && !Build(Pilot, Pilot->GetViewCamera(), false)) { return; }
 	const bool bSee = CVarHands.GetValueOnGameThread() != 0 && !Pilot->IsMenuLookActive() && !(Menu && Menu->IsMenuOpen()) && PC->GetViewTarget() == Pilot;
 	const float Dt = FMath::Min(DeltaTime, 0.05f);
 	Clock += Dt;
@@ -328,13 +345,53 @@ void UA9HandSubsystem::Drive(int32 Side, AAstronautPawn* Pilot, ABaseCockpitSwit
 		Half = FMath::Lerp(0.07f, 0.014f, Near);
 	}
 
+	Settle(H, Goal, Grip, Half, Dt);
+	H.Shown = FMath::FInterpConstantTo(H.Shown, bPanel || H.At.GetLocation().Z > -38.0 ? 1.f : 0.f, Dt, 4.f);
+}
+
+void UA9HandSubsystem::Settle(FHand& H, const FTransform& Goal, EA9Grip Grip, float Half, float Dt)
+{
 	if (!H.bPlaced) { H.bPlaced = true; H.At = Goal; H.Pose = FA9HandPose::Of(Grip); }
 	const float A = Ease(Dt, Half);
 	H.At.SetLocation(FMath::Lerp(H.At.GetLocation(), Goal.GetLocation(), static_cast<double>(A)));
 	H.At.SetRotation(FQuat::Slerp(H.At.GetRotation(), Goal.GetRotation(), Ease(Dt, FMath::Max(Half, 0.03f))).GetNormalized());
 	H.Pose.Blend(FA9HandPose::Of(Grip), Ease(Dt, 0.055f));
 	H.Grip = Grip;
-	H.Shown = FMath::FInterpConstantTo(H.Shown, bPanel || H.At.GetLocation().Z > -38.0 ? 1.f : 0.f, Dt, 4.f);
+}
+
+void UA9HandSubsystem::Walk(int32 Side, AA9SurfaceAstronaut* Walker, float Dt)
+{
+	FHand& H = Hands[Side];
+	const double S = Side == 1 ? -1.0 : 1.0;
+	const FTransform Cam = Walker->GetEye()->GetComponentTransform();
+	const FTransform Suit(FRotator(0.0, Walker->LookYawDeg(), 0.0), Cam.GetLocation());      // giysi başla birlikte eğilmez
+	const float Speed = static_cast<float>(Walker->GetVelocity().Size2D());
+	const double Swing = FMath::Sin(Clock * 3.4) * FMath::Min(Speed / 170.f, 1.f) * S;
+	// Basınçlı giyside kollar kendiliğinden önde ve biraz açıkta durur; eller aşağı bakınca görülür.
+	FVector P(41.0 + 5.0 * Swing, 23.0 * S, -47.0 + 1.5 * FMath::Abs(Swing) + 0.3 * FMath::Sin(Clock * 1.3 + Side));
+	FQuat Q = Basis(FVector(0.86, -0.34 * S, -0.10 + 0.10 * Swing).GetSafeNormal(), FVector(0.05, 0.42 * S, 0.90).GetSafeNormal());
+	EA9Grip Grip = EA9Grip::Rest;
+	float Half = 0.03f;
+	if (const UStaticMeshComponent* Load = Walker->GetLoad())
+	{
+		const FVector C = Suit.InverseTransformPosition(Middle(Load));
+		const double Wide = Reach(Load, Suit.TransformVectorNoScale(FVector(0, 1, 0))), Tall = Reach(Load, Suit.TransformVectorNoScale(FVector(0, 0, 1)));
+		Q = Basis(FVector(0.93, 0.0, -0.36).GetSafeNormal(), FVector(0.0, S, 0.05).GetSafeNormal());      // avuç yüke, el sırtı dışa
+		P = C + FVector(0.0, (Wide + 1.9) * S, Tall * 0.2) - Q.RotateVector(FVector(6.5, 0.0, 0.0));
+		Grip = EA9Grip::Carry;
+		Half = 0.03f;
+	}
+	else if (const double Since = Walker->GetWorld()->GetTimeSeconds() - Walker->GetUsedAt(); Side == 0 && Since < 0.75)
+	{
+		const double Out = FMath::Sin(FMath::Clamp(Since / 0.75, 0.0, 1.0) * UE_DOUBLE_PI);
+		P = FMath::Lerp(P, FVector(58.0, 8.0, -20.0), Out);
+		Q = FQuat::Slerp(Q, Basis(FVector(0.96, -0.10, -0.12).GetSafeNormal(), FVector(0.1, 0.2, 0.95).GetSafeNormal()), Out);
+		Grip = EA9Grip::Press;
+		Half = 0.04f;
+	}
+	const FTransform World = FTransform(Q, P) * Suit;
+	Settle(H, World.GetRelativeTransform(Cam), Grip, Half, Dt);
+	H.Shown = 1.f;
 }
 
 void UA9HandSubsystem::Apply(int32 Side)
