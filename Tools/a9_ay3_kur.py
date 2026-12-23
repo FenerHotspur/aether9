@@ -71,6 +71,7 @@ try:
         for k, v in dict(filename=os.path.join(SRC, ad + ".png"), destination_path="/Game/_Project/Art/Textures/Ay", automated=True, replace_existing=True, save=False).items(): t.set_editor_property(k, v)
         tools.import_asset_tasks([t]); x = eal.load_asset("/Game/_Project/Art/Textures/Ay/" + ad)
         for k, v in dict(srgb=False, compression_settings=sik, flip_green_channel=False, address_x=unreal.TextureAddress.TA_CLAMP, address_y=unreal.TextureAddress.TA_CLAMP,
+                         never_stream=True,      # sahne geçişinde bulanık başlamasın (iki doku ~30 MB)
                          lod_group=unreal.TextureGroup.TEXTUREGROUP_WORLD_NORMAL_MAP if "Normal" in ad else unreal.TextureGroup.TEXTUREGROUP_WORLD).items(): x.set_editor_property(k, v)
         eal.save_loaded_asset(x); log("%s %dx%d" % (ad, x.blueprint_get_size_x(), x.blueprint_get_size_y())); return x
     RN = bolge("T_A9_Bolge_Normal", TC.TC_NORMALMAP); RC = bolge("T_A9_Bolge_Renk", TC.TC_MASKS)
@@ -105,16 +106,23 @@ try:
         for n, (nd, o) in girdi.items(): g.c(nd, c, n, o)
         return c
     CT = unreal.CustomMaterialOutputType
+    # Orta uzaklık (60 m - 5 km): DTM'in 3 m'lik pikseli ile ayak dibindeki toz arasında kalan 0,5-40 m kraterler. Küreyle aynı eğim dokusu, altıgen örnekleme.
+    EG = eal.load_asset("/Game/_Project/Orbit/T_A9_Ay_Egim")
+    HEX = open(os.path.join(PROJ, "Tools", "a9_o1_ay_kur.py"), encoding="utf-8").read(); HEX = HEX[HEX.index("struct K{"):HEX.index("K z;float3 p=")]
+    ego = g.e(unreal.MaterialExpressionTextureObject, texture=EG, sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+    egim = cust(HEX + """float w=smoothstep(55.,160.,Dist)*Arazi;float2 dx=ddx(Xy),dy=ddy(Xy);[branch]if(w<.01)return float3(0.,0.,0.);
+K z;float3 a=z.s(D,DSampler,Xy/260.,dx/260.,dy/260.),b=z.s(D,DSampler,Xy/57.+.3,dx/57.,dy/57.);return (a*.85+b*.7*saturate(1.6-Dist/900.))*w*Guc2;""", dict(Xy=(xy, ""), D=(ego, ""), Dist=(dist, ""), Arazi=(arazi, ""), Guc2=(g.scalar("KraterGucu", 0.8), "")), unreal.CustomMaterialOutputType.CMOT_FLOAT3)
     # bölge normali 45 m'den sonra devreye girer; ayrıntı normalleri uzakta söner
     nrm = cust("""float k=smoothstep(45.,170.,Dist)*Arazi;float3 r=normalize(Rn);float3 b=normalize(lerp(Vn,r,k));
 float2 d=(Na.xy*.62+Nb.xy*.5*(1.-saturate(Dist/520.)))*(1.-saturate(Dist/260.))+Kn.xy*.75*saturate(1.-Dist/14.);
-return normalize(b+float3(d,0.)*Guc);""", dict(Dist=(dist, ""), Arazi=(arazi, ""), Rn=(rn, "RGB"), Vn=(vn, ""), Na=(na, "RGB"), Nb=(nb, "RGB"), Kn=(kn, "RGB"), Guc=(g.scalar("NormalGucu", 0.85), "")), CT.CMOT_FLOAT3)
+b=normalize(b);b=normalize(b-float3(Eg.xy,0.)*saturate(b.z*1.5));
+return normalize(b+float3(d,0.)*Guc);""", dict(Eg=(egim, ""), Dist=(dist, ""), Arazi=(arazi, ""), Rn=(rn, "RGB"), Vn=(vn, ""), Na=(na, "RGB"), Nb=(nb, "RGB"), Kn=(kn, "RGB"), Guc=(g.scalar("NormalGucu", 0.85), "")), CT.CMOT_FLOAT3)
     base = cust("""float kn=dot(Kb,float3(.3,.59,.11));float gn=dot(Gb,float3(.3,.59,.11));
 float c=Con*.9+.35;c*=lerp(1.,.55+kn*1.05,saturate(1.-Dist/14.)*.75);c*=lerp(1.,.72+gn*.65,.6);
 float bolge=lerp(Vc,Rc.b/.55*.75*(.82+.36*Rc.r),Arazi);
 float sh=lerp(1.,lerp(Golge,1.,Rc.g),smoothstep(210.,290.,Dist)*Arazi);
 float3 V=normalize(Cam-Wp);float ph=saturate(dot(V,normalize(Gun.xyz)));float opp=1.+.38*exp((ph-1.)*9.);
-return c*bolge*sh*opp*Alb*Tin;""", dict(Con=(contrast, ""), Kb=(kb, "RGB"), Gb=(gb, "RGB"), Dist=(dist, ""), Vc=(vc, ""), Rc=(rc, "RGB"), Arazi=(arazi, ""), Golge=(g.scalar("GolgeTabani", 0.05), ""),
+return c*bolge*sh*opp*Alb*Tin*(1.+1.7*Eg.z);""", dict(Eg=(egim, ""), Con=(contrast, ""), Kb=(kb, "RGB"), Gb=(gb, "RGB"), Dist=(dist, ""), Vc=(vc, ""), Rc=(rc, "RGB"), Arazi=(arazi, ""), Golge=(g.scalar("GolgeTabani", 0.05), ""),
         Cam=(cam, ""), Wp=(wp, ""), Gun=(g.vec("GunesYonu", LC(-0.8012, -0.5610, 0.2079)), ""), Alb=(g.scalar("Albedo", 0.16), ""), Tin=(g.vec("Tint", LC(1.0, 0.985, 0.96)), "")), CT.CMOT_FLOAT3)
     # ---- toz (organik)
     di = g.e(unreal.MaterialExpressionCollectionParameter, collection=col, parameter_name="DustIntensity")
