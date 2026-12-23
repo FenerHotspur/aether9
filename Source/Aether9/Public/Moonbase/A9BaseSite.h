@@ -56,13 +56,16 @@ public:
 	bool LoungePlace(FVector& OutAt) const;
 	class AA9Lounge* GetLounge() const { return Lounge; }
 	class AA9OpsRoom* GetOps() const { return Ops; }
+	class AA9ItvOrbit* GetOrbit() const { return Orbit; }
+	/** Ay yörüngesindeki gemi: bak ya da bekleyen parçayı birleştir. */
+	void OpenOrbit(bool bJoin);
 	FA9BaseRecord& Rec() const;
 	void CrewTest(const TArray<FString>& Args);
 	/** Jeoloji denemesi (yalnız test kaydı): durum | tara | git <yer> | lab | hedef <yer>. */
 	void GeoTest(const TArray<FString>& Args);
 
 private:
-	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares, Geology, Works };
+	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares, Geology, Works, Yard };
 	struct FBot
 	{
 		USceneComponent* Root = nullptr;
@@ -157,6 +160,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
 	UPROPERTY(Transient) TObjectPtr<class AA9Lounge> Lounge;
 	UPROPERTY(Transient) TObjectPtr<class AA9OpsRoom> Ops;
+	UPROPERTY(Transient) TObjectPtr<class AA9ItvOrbit> Orbit;
 	UPROPERTY(Transient) TObjectPtr<class AA9GeoField> Geo;
 	/** Elde karot var ve SCI-02 panelinin önünde mi? */
 	bool AtLab(const FVector& P) const;

@@ -82,8 +82,8 @@ void A9Horizon::Ares(const FA9LunarMemoryRecord& M, TArray<FA9AresStep>& Out)
 	Add(TEXT("Industry"), FString::Printf(TEXT("%d of 4 works running"), Works), Works == 4);
 	Add(TEXT("Mining"), FString::Printf(TEXT("%.0f of 1,500 t of soil dug"), FMath::Min(B.DugT, 1500.f)), Works == 4 && B.DugT >= 1500.f);
 	Add(TEXT("Liquid oxygen for engines"), FString::Printf(TEXT("%.0f of %.0f kg stored"), FMath::Min(B.LoxKg, LoxGoalKg), LoxGoalKg), B.LoxKg >= LoxGoalKg);
-	Add(TEXT("Orbital shipyard"), FString(), false, true);
-	Add(TEXT("Mars transfer vehicle"), FString(), false, true);
+	Add(TEXT("Orbital shipyard"), A9Yard::StateText(B), B.Itv.Joined >= A9Yard::Pieces);
+	Add(TEXT("Mars transfer vehicle"), B.Itv.Joined < A9Yard::Pieces ? FString(TEXT("After the last piece")) : A9Yard::StateText(B), A9Yard::Ready(B));
 	Add(TEXT("Uncrewed cargo to Mars"), FString(), false, true);
 	Add(TEXT("First crew to Mars"), FString(), false, true);
 }

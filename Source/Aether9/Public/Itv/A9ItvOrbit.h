@@ -1,0 +1,69 @@
+// A9ItvOrbit.h
+// ITV-01'in Ay yörüngesindeki sahnesi: geminin birleşmiş parçaları, bekleyen parça, serbest bakım aracı ve elle birleştirme.
+// Sahne haritanın 60 km üstünde kurulur; üs gizlenir, çıkışta geri gelir. Kurallar: A9ItvYard.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "Itv/A9ItvYard.h"
+#include "A9ItvOrbit.generated.h"
+
+class AA9BaseSite;
+class ACameraActor;
+class UA9BaseBoardWidget;
+class UInstancedStaticMeshComponent;
+class UMaterialInstanceDynamic;
+class UMaterialParameterCollection;
+class UStaticMeshComponent;
+
+UCLASS()
+class AETHER9_API AA9ItvOrbit : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AA9ItvOrbit();
+	virtual void Tick(float DeltaSeconds) override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+
+	/** bJoin: bekleyen parça elle birleştirilir. */
+	bool Begin(AA9BaseSite* InSite, bool bJoin);
+	void Leave();
+	bool IsOpen() const { return bOpen; }
+	/** Test: durum | bak <x> <y> <z> <hx> <hy> <hz> [fov] | it <x> <y> <z> | pilot | hedef 0|1 */
+	FString Debug(const TArray<FString>& Args);
+
+private:
+	USceneComponent* Part(int32 I);
+	UStaticMeshComponent* Put(const TCHAR* Name, USceneComponent* To, const FTransform& T = FTransform::Identity);
+	UInstancedStaticMeshComponent* Many(const TCHAR* Name, USceneComponent* To, const TArray<FTransform>& T);
+	void ShowParts();
+	void Keys(float Dt);
+	void Sky();
+	void Stay(FVector& P, FVector& V) const;
+	void Say(const FString& A, const FString& Second, float Seconds);
+	void Sound(const TCHAR* Path, float Volume, float Pitch = 1.f) const;
+
+	UPROPERTY() TObjectPtr<USceneComponent> Root;
+	UPROPERTY(Transient) TArray<TObjectPtr<USceneComponent>> Parts;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Panels;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Glow;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Target;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Dome;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Moon;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> MoonMID;
+	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> Params;
+	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
+	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Note;
+	TWeakObjectPtr<AA9BaseSite> Site;
+	TWeakObjectPtr<AActor> Before;
+	TArray<TWeakObjectPtr<AActor>> Hidden;
+
+	bool bOpen = false, bJoining = false, bTarget = false, bFixed = false, bPilot = false;
+	FVector SunL = FVector::UpVector, EarthL = FVector::ForwardVector;
+	FVector PodP = FVector::ZeroVector, PodV = FVector::ZeroVector;   // m, gemi ekseninde
+	float Yaw = 0.f, Pitch = 0.f, Clock = 0.f, NoteLeft = 0.f, Puff = 0.f, TestLeft = 0.f;
+	FVector TestGo = FVector::ZeroVector;
+	A9Yard::FJoin J;
+	FString Head, Line;
+};

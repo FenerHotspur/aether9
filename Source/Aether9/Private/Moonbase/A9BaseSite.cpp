@@ -18,6 +18,7 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Industry/A9GeoField.h"
+#include "Itv/A9ItvOrbit.h"
 #include "Industry/A9Geology.h"
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
@@ -64,6 +65,16 @@ namespace
 			else if (S && A == TEXT("bak") && S->GetLounge() && Args.Num() > 2) { S->GetLounge()->Look(FCString::Atof(*Args[1]), FCString::Atof(*Args[2])); }
 			else if (S && A == TEXT("seyirkamera") && S->GetLounge()) { S->GetLounge()->OutsideView(); }
 			else if (S && A == TEXT("ops") && S->GetOps() && A9Save::IsTest()) { TArray<FString> Rest = Args; Rest.RemoveAt(0); UE_LOG(LogA9BaseSite, Display, TEXT("[A9] OPS %s"), *S->GetOps()->Debug(Rest)); }
+			else if (S && A == TEXT("itv") && A9Save::IsTest())
+			{
+				// itv kur <parça> <yük> <deneme bitleri> [adım] | ac | birlestir | (sahne komutları)
+				const FString K = Args.Num() > 1 ? Args[1] : TEXT("durum");
+				auto Num = [&Args](int32 i) { return Args.IsValidIndex(i) ? FCString::Atoi(*Args[i]) : 0; };
+				if (K == TEXT("kur")) { B.Itv.Joined = Num(2); B.Itv.Loads = Num(3); B.Itv.Tests = Num(4); B.Itv.Step = static_cast<uint8>(Num(5)); B.Itv.Hours = 0.f; }
+				else if (K == TEXT("para")) { B.Budget = static_cast<float>(Num(2)); B.LoxKg = static_cast<float>(Num(3)); }
+				else if (K == TEXT("ac") || K == TEXT("birlestir")) { S->OpenOrbit(K == TEXT("birlestir")); }
+				else if (IsValid(S->GetOrbit())) { TArray<FString> Rest = Args; Rest.RemoveAt(0); UE_LOG(LogA9BaseSite, Display, TEXT("[A9] ITV %s"), *S->GetOrbit()->Debug(Rest)); }
+			}
 			else if (S && A == TEXT("jeoloji") && A9Save::IsTest()) { TArray<FString> Rest = Args; Rest.RemoveAt(0); S->GeoTest(Rest); }
 			else if (S && A == TEXT("kamera")) { S->DebugCamera(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : -1); }
 			UE_LOG(LogA9BaseSite, Display, TEXT("[A9] US: %.0f sa, evre %d, %d/10 çalışıyor, bütçe %.0f, güç %.0f/%.0f kW, akü %.0f kWh, O2 %.0f, su %.0f, besin %.0f, parça %.0f, regolit %.0f t, kargo %s"),
@@ -231,6 +242,7 @@ void AA9BaseSite::EndPlay(const EEndPlayReason::Type Reason)
 	if (Board) { Board->RemoveFromParent(); Board = nullptr; }
 	if (Lounge) { Lounge->Destroy(); Lounge = nullptr; }
 	if (Ops) { Ops->Destroy(); Ops = nullptr; }
+	if (IsValid(Orbit)) { Orbit->Destroy(); Orbit = nullptr; }
 	EndCrew();
 	A9LunarMemory::Save();   // çıkışta da: son 45 saniye kaybolmasın
 	Super::EndPlay(Reason);
@@ -739,7 +751,16 @@ bool AA9BaseSite::IsOnFloor(const FVector& P) const
 	return false;
 }
 
-bool AA9BaseSite::IsSeated() const { return (Lounge && Lounge->IsSeated()) || (Ops && Ops->IsInside()); }
+bool AA9BaseSite::IsSeated() const { return (Lounge && Lounge->IsSeated()) || (Ops && Ops->IsInside()) || (IsValid(Orbit) && Orbit->IsOpen()); }
+
+void AA9BaseSite::OpenOrbit(bool bJoin)
+{
+	if (IsValid(Orbit) && Orbit->IsOpen()) { return; }
+	if (bResting) { SetResting(false); }
+	OpenPanel(EPanel::Closed);
+	Orbit = GetWorld()->SpawnActor<AA9ItvOrbit>();
+	if (Orbit && !Orbit->Begin(this, bJoin)) { Orbit->Destroy(); Orbit = nullptr; Tell(TEXT("Nothing is in orbit yet"), 5.f); }
+}
 
 bool AA9BaseSite::LoungePlace(FVector& OutAt) const
 {

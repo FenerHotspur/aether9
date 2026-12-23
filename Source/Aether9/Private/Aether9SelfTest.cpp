@@ -584,6 +584,8 @@ namespace
 						X.Check(TEXT("jeoloji: tarama, olcum, karot, laboratuvar ve dort gorev"), bGeoOk, GeoText);
 						FString CareerText; const bool bCareerOk = A9Career::SelfTest(CareerText);
 						X.Check(TEXT("kariyer: belgeler, madalyalar, armalar, sinavlar"), bCareerOk, CareerText);
+						FString YardText; const bool bYardOk = A9Yard::SelfTest(YardText);
+						X.Check(TEXT("ITV-01: sekiz parca, yakit, denemeler, elle birlestirme"), bYardOk, YardText);
 						FString WorksText; const bool bWorksOk = A9Works::SelfTest(WorksText);
 						X.Check(TEXT("tesis: dort surec, kutle ve enerji dengesi, atolye"), bWorksOk, WorksText);
 						FString BaseText; const bool bBase = A9Base::SelfTest(BaseText);

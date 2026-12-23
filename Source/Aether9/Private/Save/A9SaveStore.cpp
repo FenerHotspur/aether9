@@ -205,6 +205,9 @@ namespace A9Save { namespace Impl {
 			}
 			if (!FMath::IsFinite(B.Hours) || B.Hours < 0.0) { B.Hours = 0.0; }
 			for (float* V : { &B.Budget, &B.FeedT, &B.DugT, &B.ImportedKg, &B.Water, &B.Oxygen, &B.Food, &B.Parts, &B.BatteryKwh, &B.Science, &B.LoxKg }) { Fix(*V, 0.f, 1.0e7f, 0.f); }
+			FA9ItvRecord& Ship = B.Itv;
+			if (Ship.Joined < 0 || Ship.Joined > 8 || Ship.Loads < 0 || Ship.Loads > 3 || Ship.Step > 3 || Ship.Test < -1 || Ship.Test > 5) { Ship.Joined = FMath::Clamp(Ship.Joined, 0, 8); Ship.Loads = FMath::Clamp(Ship.Loads, 0, 3); Ship.Step = 0; Ship.Test = -1; ++Fixed; }
+			for (float* V : { &Ship.Hours, &Ship.TestHours, &Ship.MoonMetalKg, &Ship.MoonLoxKg, &Ship.BestMs }) { Fix(*V, 0.f, 1.0e7f, 0.f); }
 			FA9WorksRecord& W = B.Industry.Works;
 			for (float* V : { &W.FeedKg, &W.SlagKg, &W.OxygenKg, &W.Kwh, &W.Iron, &W.Alloy, &W.Nickel, &W.Blocks, &W.Used }) { Fix(*V, 0.f, 1.0e7f, 0.f); }
 			Fix(W.Wear, 0.f, 1.f, 0.f);

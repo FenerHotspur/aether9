@@ -1,0 +1,430 @@
+// A9ItvOrbit.cpp
+
+#include "Itv/A9ItvOrbit.h"
+
+#include "Blueprint/UserWidget.h"
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Components/DirectionalLightComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/MeshComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/DirectionalLight.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetMaterialLibrary.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialParameterCollection.h"
+#include "Living/A9LunarMemory.h"
+#include "Misc/Paths.h"
+#include "Moonbase/A9BaseSim.h"
+#include "Moonbase/A9BaseSite.h"
+#include "Sound/SoundBase.h"
+#include "UI/A9BaseBoardWidget.h"
+#include "UI/A9MenuSubsystem.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogA9Itv, Log, All);
+
+namespace
+{
+	constexpr double High = 6.0e6;              // cm: sahnenin haritadan yüksekliği
+	constexpr double MoonAway = 3.0e6;          // cm: Ay küresinin merkezi kameranın bu kadar altında
+	constexpr double MoonKm = 1737.4, OrbitKm = 110.0;
+	constexpr double EyeSpeed = 0.35;           // bakım aracı, m/s2
+	FString Asset(const FString& Path) { return Path + TEXT(".") + FPaths::GetBaseFilename(Path); }
+	/** X çevresinde dönüş (derece), model betiğindeki (sağ elli) yönle aynı; Unreal'da Y ters. */
+	FQuat Roll(double Deg) { return FQuat(FVector::ForwardVector, FMath::DegreesToRadians(-Deg)); }
+	double HullEnd(const FA9BaseRecord& B) { return B.Itv.Joined > 0 ? A9Yard::Piece()[FMath::Min(B.Itv.Joined, A9Yard::Pieces) - 1].Back : 0.0; }
+}
+
+AA9ItvOrbit::AA9ItvOrbit()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.TickGroup = TG_PostUpdateWork;
+	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+	SetRootComponent(Root);
+	Root->SetMobility(EComponentMobility::Movable);
+}
+
+UStaticMeshComponent* AA9ItvOrbit::Put(const TCHAR* Name, USceneComponent* To, const FTransform& T)
+{
+	const FString Path = Name[0] == TEXT('/') ? FString(Name) : FString(TEXT("/Game/Aether9/Itv/Meshes/SM_ITV_")) + Name;
+	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *Asset(Path), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!M) { UE_LOG(LogA9Itv, Error, TEXT("[A9] EKSIK MODEL: %s"), *Path); }
+	UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+	C->SetMobility(EComponentMobility::Movable);
+	C->SetStaticMesh(M);
+	C->SetupAttachment(To);
+	C->SetRelativeTransform(T);
+	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	C->bReceivesDecals = false;
+	C->RegisterComponent();
+	return C;
+}
+
+UInstancedStaticMeshComponent* AA9ItvOrbit::Many(const TCHAR* Name, USceneComponent* To, const TArray<FTransform>& T)
+{
+	const FString Path = FString(TEXT("/Game/Aether9/Itv/Meshes/SM_ITV_")) + Name;
+	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *Asset(Path), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!M) { UE_LOG(LogA9Itv, Error, TEXT("[A9] EKSIK MODEL: %s"), *Path); }
+	UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this);
+	C->SetMobility(EComponentMobility::Movable);
+	C->SetStaticMesh(M);
+	C->SetupAttachment(To);
+	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	C->bReceivesDecals = false;
+	C->RegisterComponent();
+	C->AddInstances(T, false);
+	return C;
+}
+
+USceneComponent* AA9ItvOrbit::Part(int32 I)
+{
+	if (Parts.Num() < A9Yard::Pieces) { Parts.SetNum(A9Yard::Pieces); }
+	if (Parts[I]) { return Parts[I]; }
+	USceneComponent* S = NewObject<USceneComponent>(this);
+	S->SetMobility(EComponentMobility::Movable);
+	S->SetupAttachment(Root);
+	S->RegisterComponent();
+	Parts[I] = S;
+	auto At = [](double AtX, double AtY, double AtZ, const FQuat& Q = FQuat::Identity) { return FTransform(Q, FVector(AtX, -AtY, AtZ) * 100.0); };
+	switch (I)
+	{
+	case 0: Put(TEXT("1_Komuta"), S); break;
+	case 1: Put(TEXT("2_Yasam"), S); break;
+	case 2: Put(TEXT("3_Lab"), S); break;
+	case 3: Put(TEXT("4_Kilit"), S); Put(TEXT("4_Kol"), S); break;
+	case 4: Put(TEXT("5_Kimya"), S); break;
+	case 5:
+	{
+		TArray<FTransform> Bay, Tank, Hall, Ion;
+		for (int32 i = 0; i < 11; ++i) { Bay.Add(At(-57.0 - i * 5.0, 0, 0)); }
+		for (int32 i = 0; i < 4; ++i)
+		{
+			const double A = 45.0 + i * 90.0, C = FMath::Cos(FMath::DegreesToRadians(A)), Sn = FMath::Sin(FMath::DegreesToRadians(A));
+			for (const double AtX : { -59.5, -64.0 }) { Tank.Add(At(AtX, 3.55 * C, 3.55 * Sn, Roll(A - 90.0))); }
+		}
+		for (const double Side : { 1.0, -1.0 })
+		{
+			const FQuat Q = Roll(Side > 0.0 ? 0.0 : 180.0);
+			Put(TEXT("6_Kol"), S, At(-69.0, 0, 0, Q));
+			for (int32 i = 0; i < 5; ++i) { for (const double Z : { -0.6, 0.6 }) { Hall.Add(At(-69.3, Side * (11.5 + i * 0.70), Side * Z, Q)); } }
+		}
+		Many(TEXT("6_Kafes"), S, Bay);
+		Many(TEXT("6_Ksenon"), S, Tank);
+		Many(TEXT("6_Itici"), S, Hall);
+		Glow = Many(TEXT("6_Isi"), S, Hall);
+		Glow->SetCastShadow(false);
+		break;
+	}
+	case 6:
+	{
+		Put(TEXT("7_Uretec"), S);
+		TArray<FTransform> Fan;
+		static const TPair<double, int32> Wing[] = { { -107.0, 3 }, { -97.0, 5 }, { -87.0, 7 }, { -77.0, 8 }, { -67.0, 9 } };
+		for (const TPair<double, int32>& W : Wing) { for (const double Side : { 1.0, -1.0 }) { for (int32 i = 0; i < W.Value; ++i) { Fan.Add(At(W.Key, 0, Side * (2.6 + i * 2.5), Roll(Side > 0.0 ? 0.0 : 180.0))); } } }
+		Panels = Many(TEXT("7_Panel"), S, Fan);
+		break;
+	}
+	default: Put(TEXT("8_Reaktor"), S); break;
+	}
+	return S;
+}
+
+void AA9ItvOrbit::ShowParts()
+{
+	const FA9ItvRecord& R = A9LunarMemory::Get().Base.Itv;
+	const bool bWaits = R.Joined < A9Yard::Pieces && (R.Step == static_cast<uint8>(A9Yard::EStep::Waiting) || R.Step == static_cast<uint8>(A9Yard::EStep::Arm));
+	for (int32 i = 0; i < A9Yard::Pieces; ++i)
+	{
+		const bool bOn = i < R.Joined || (i == R.Joined && bWaits);
+		if (!bOn && (Parts.Num() <= i || !Parts[i])) { continue; }
+		USceneComponent* S = Part(i);
+		S->SetVisibility(bOn, true);
+		// Ay yörüngesinde ilk parça zaten gemidir; bekleyen parça arkada, aynı hızla uçar.
+		FVector Off = FVector::ZeroVector;
+		if (bOn && i == R.Joined && i > 0) { Off = bJoining ? J.P : (R.Step == static_cast<uint8>(A9Yard::EStep::Arm) ? FVector(-2.0, 0, 0) : FVector(-26.0, 1.9, -1.2)); }
+		S->SetRelativeLocation(Off * 100.0);
+	}
+	if (Panels) { Panels->SetVisibility((R.Tests & 4) != 0 && R.Joined > 6); }
+	if (Glow) { Glow->SetVisibility(R.Test == 5); }
+}
+
+bool AA9ItvOrbit::Begin(AA9BaseSite* InSite, bool bJoin)
+{
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	FA9BaseRecord& B = A9LunarMemory::Get().Base;
+	const bool bWaits = B.Itv.Step == static_cast<uint8>(A9Yard::EStep::Waiting);
+	if (!PC || bOpen || (B.Itv.Joined == 0 && !bWaits)) { return false; }
+	Site = InSite;
+	bOpen = true;
+	bJoining = bJoin && bWaits && B.Itv.Joined < A9Yard::Pieces;
+	if (bJoining && B.Itv.Joined == 0)
+	{
+		// İlk parçanın birleşeceği bir şey yok: gemi onunla başlar.
+		TArray<FString> News;
+		A9Yard::Join(B, 0.f, News);
+		bJoining = false;
+		A9LunarMemory::Save();
+	}
+	J = A9Yard::FJoin();
+	bTarget = bJoining;
+	Params = LoadObject<UMaterialParameterCollection>(nullptr, TEXT("/Game/Aether9/EarthReturn/Data/MPC_EarthReturn.MPC_EarthReturn"));
+	double Best = -1.0;
+	for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It)
+	{
+		const ULightComponent* L = It->GetLightComponent();
+		if (L && L->IsVisible() && L->Intensity > Best) { Best = L->Intensity; SunL = -L->GetForwardVector(); }
+	}
+	for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+	{
+		AActor* A = *It;
+		if (!A || A == this || A->IsHidden() || !A->FindComponentByClass<UMeshComponent>()) { continue; }
+		A->SetActorHiddenInGame(true);
+		Hidden.Add(A);
+	}
+	// Güneş yandan gelir: gövdenin yuvarlaklığı ve kafes okunur.
+	SetActorLocationAndRotation(FVector(InSite ? InSite->GetActorLocation().X : 0.0, InSite ? InSite->GetActorLocation().Y : 0.0, High), FRotator(0.0, SunL.Rotation().Yaw + 62.0, 0.0));
+	EarthL = GetActorRotation().RotateVector(FRotator(-9.0, -152.0, 0.0).Vector());
+	Dome = Put(TEXT("/Engine/BasicShapes/Sphere"), Root);
+	Moon = Put(TEXT("/Game/_Project/Orbit/SM_A9_Ay_Kure"), Root);
+	for (UStaticMeshComponent* C : { Dome.Get(), Moon.Get() }) { C->SetUsingAbsoluteLocation(true); C->SetUsingAbsoluteRotation(true); C->SetUsingAbsoluteScale(true); C->SetCastShadow(false); }
+	Dome->SetWorldScale3D(FVector(80000.0));
+	Dome->SetMaterial(0, LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthReturn/Materials/Master/M_ER_AtmosphereDome.M_ER_AtmosphereDome")));
+	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/_Project/Orbit/M_A9_Ay_Yorunge.M_A9_Ay_Yorunge"))) { MoonMID = UMaterialInstanceDynamic::Create(M, this); Moon->SetMaterial(0, MoonMID); }
+	ShowParts();
+	if (bJoining)
+	{
+		// Yanaşma hedefi: koyu levhanın önünde duran beyaz haç; ortalanmamışsa haç levhadan kayar.
+		const double End0 = HullEnd(B);
+		auto Bar = [&](const FVector& At, const FVector& Size, const TCHAR* Mat) { UStaticMeshComponent* M = Put(TEXT("/Engine/BasicShapes/Cube"), Root, FTransform(FQuat::Identity, At * 100.0, Size)); M->SetCastShadow(false); M->SetMaterial(0, LoadObject<UMaterialInterface>(nullptr, *Asset(FString(TEXT("/Game/Aether9/Station/Materials/")) + Mat))); Target.Add(M); };
+		Bar(FVector(End0 - 0.03, 0, 0), FVector(0.02, 0.9, 0.9), TEXT("M_IS_Koyu"));
+		Bar(FVector(End0 - 0.22, 0, 0), FVector(0.02, 0.6, 0.05), TEXT("M_IS_DisBeyaz"));
+		Bar(FVector(End0 - 0.22, 0, 0), FVector(0.02, 0.05, 0.6), TEXT("M_IS_DisBeyaz"));
+	}
+
+	Eye = GetWorld()->SpawnActor<ACameraActor>();
+	UCameraComponent* C = Eye->GetCameraComponent();
+	C->bConstrainAspectRatio = false;
+	C->SetFieldOfView(58.f);
+	if (const AActor* W = PC->GetViewTarget()) { if (const UCameraComponent* Old = W->FindComponentByClass<UCameraComponent>()) { C->PostProcessSettings = Old->PostProcessSettings; } }
+	FPostProcessSettings& PP = C->PostProcessSettings;
+	PP.bOverride_AutoExposureMinBrightness = PP.bOverride_AutoExposureMaxBrightness = PP.bOverride_AutoExposureBias = true;
+	PP.AutoExposureMinBrightness = PP.AutoExposureMaxBrightness = 14.2f;
+	PP.AutoExposureBias = 0.f;
+	PP.bOverride_MotionBlurAmount = true; PP.MotionBlurAmount = 0.f;
+	PP.bOverride_VignetteIntensity = true; PP.VignetteIntensity = 0.22f;
+	const double End = HullEnd(B);
+	PodP = bJoining ? FVector(End - 7.0, 17.0, 6.5) : FVector(14.0, 21.0 + FMath::Abs(End) * 0.10, 9.0);
+	const FRotator To = (FVector(bJoining ? End - 6.0 : End * 0.42, 0, 0) - PodP).Rotation();
+	Yaw = static_cast<float>(To.Yaw); Pitch = static_cast<float>(To.Pitch);
+	Before = PC->GetViewTarget();
+	PC->SetViewTargetWithBlend(Eye, 0.f);
+	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.2f, FLinearColor::Black); }
+	Note = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
+	if (Note) { Note->SetVisibility(ESlateVisibility::HitTestInvisible); Note->AddToViewport(9); }
+	if (bJoining) { Say(FString::Printf(TEXT("%s: bring it to the ship"), A9Yard::Piece()[B.Itv.Joined].Name), TEXT("W / S: closer, slower      A / D, Space / C: sideways      V: docking camera      Q: Leave"), 12.f); }
+	else { Say(FString::Printf(TEXT("ITV-01, %.0f tonnes, lunar orbit"), A9Yard::Tonnes(B)), TEXT("W A S D, Space / C: move      Mouse: look      X: stop      Q: Leave"), 10.f); }
+	Sky();
+	UE_LOG(LogA9Itv, Display, TEXT("[A9] ITV sahnesi açıldı: %d parça, birleştirme %d, gizlenen %d"), B.Itv.Joined, bJoining, Hidden.Num());
+	return true;
+}
+
+void AA9ItvOrbit::Leave()
+{
+	if (!bOpen) { return; }
+	bOpen = false;
+	for (const TWeakObjectPtr<AActor>& W : Hidden) { if (AActor* A = W.Get()) { A->SetActorHiddenInGame(false); } }
+	Hidden.Reset();
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+	{
+		PC->SetViewTargetWithBlend(Before.IsValid() ? Before.Get() : PC->GetPawn(), 0.f);
+		if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 0.6f, FLinearColor::Black); }
+	}
+	if (Note) { Note->RemoveFromParent(); Note = nullptr; }
+	if (Eye) { Eye->Destroy(); Eye = nullptr; }
+	A9LunarMemory::Save();
+	Destroy();
+}
+
+void AA9ItvOrbit::EndPlay(const EEndPlayReason::Type Reason)
+{
+	if (Note) { Note->RemoveFromParent(); Note = nullptr; }
+	Super::EndPlay(Reason);
+}
+
+void AA9ItvOrbit::Say(const FString& A, const FString& Second, float Seconds) { Head = A; Line = Second; NoteLeft = Seconds; }
+
+void AA9ItvOrbit::Sound(const TCHAR* Path, float Volume, float InPitch) const
+{
+	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *Asset(Path), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, Volume, InPitch); }
+}
+
+void AA9ItvOrbit::Stay(FVector& P, FVector& V) const
+{
+	// Bakım aracı gövdeye, radyatörlere ve bekleyen parçaya girmez.
+	const FA9ItvRecord& R = A9LunarMemory::Get().Base.Itv;
+	const double End = HullEnd(A9LunarMemory::Get().Base);
+	const double Near = 9.5, Ax = FMath::Clamp(P.X, End - (R.Step >= 2 && R.Joined < A9Yard::Pieces ? 60.0 : 0.0), 0.0);
+	const FVector D = P - FVector(Ax, 0, 0);
+	const double L = D.Size();
+	if (L < Near) { const FVector N = L > 0.01 ? D / L : FVector::UpVector; P = FVector(Ax, 0, 0) + N * Near; V -= N * FMath::Min(0.0, FVector::DotProduct(V, N)); }
+	if ((R.Tests & 4) && P.X < -60.0 && P.X > -114.0 && FMath::Abs(P.Z) < 27.0 && FMath::Abs(P.Y) < 4.0) { P.Y = P.Y < 0.0 ? -4.0 : 4.0; V.Y = 0.0; }
+	const FVector Mid(-64.0, 0, 0);
+	if (FVector::Dist(P, Mid) > 320.0) { P = Mid + (P - Mid).GetSafeNormal() * 320.0; V = FVector::ZeroVector; }
+}
+
+void AA9ItvOrbit::Keys(float Dt)
+{
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	FA9BaseRecord& B = A9LunarMemory::Get().Base;
+	auto Hit = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
+	auto Held = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->IsInputKeyDown(K)) { return 1.0; } } return 0.0; };
+	auto Axis = [PC](const FKey& K) { const double V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.02 ? V : 0.0; };
+	if (Clock > 0.4f && Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { Leave(); return; }
+	float MX = 0.f, MY = 0.f;
+	PC->GetInputMouseDelta(MX, MY);
+	Yaw = FRotator::NormalizeAxis(Yaw + MX * 1.2f + static_cast<float>(Axis(EKeys::Gamepad_RightX)) * 70.f * Dt);
+	Pitch = FMath::Clamp(Pitch + MY * 1.2f + static_cast<float>(Axis(EKeys::Gamepad_RightY)) * 55.f * Dt, -85.f, 85.f);
+	FVector Go(Held({ EKeys::W, EKeys::Up }) - Held({ EKeys::S, EKeys::Down }) + Axis(EKeys::Gamepad_LeftY), Held({ EKeys::D, EKeys::Right }) - Held({ EKeys::A, EKeys::Left }) + Axis(EKeys::Gamepad_LeftX),
+		Held({ EKeys::SpaceBar }) - Held({ EKeys::C, EKeys::LeftControl }) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis));
+	if (TestLeft > 0.f) { TestLeft -= Dt; Go = TestGo; }
+	if (!bJoining)
+	{
+		const FVector Acc = FRotator(Pitch, Yaw, 0).RotateVector(FVector(Go.X, Go.Y, 0.0)) + FVector(0, 0, Go.Z);
+		if (Held({ EKeys::X, EKeys::Gamepad_LeftShoulder }) > 0.0) { PodV -= PodV.GetClampedToMaxSize(EyeSpeed * 1.6 * Dt); }
+		else { PodV = (PodV + Acc.GetClampedToMaxSize(1.0) * EyeSpeed * 4.0 * Dt).GetClampedToMaxSize(9.0); }
+		PodP += PodV * Dt;
+		Stay(PodP, PodV);
+		return;
+	}
+	// ---- elle birleştirme
+	if (Hit({ EKeys::V, EKeys::Gamepad_FaceButton_Top })) { bTarget = !bTarget; Sound(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Bip"), 0.25f); }
+	if (bPilot)
+	{
+		const double Want = FMath::Clamp(-J.P.X * 0.05, 0.08, 0.6);
+		Go = FVector((Want - J.V.X) * 8.0, FMath::Abs(J.P.Y) > 0.03 ? (-J.P.Y * 0.12 - J.V.Y) * 20.0 : 0.0, FMath::Abs(J.P.Z) > 0.03 ? (-J.P.Z * 0.12 - J.V.Z) * 20.0 : 0.0);
+	}
+	// Yan itişler yanaşma kamerasının sağı ve yukarısıdır; dış görüntü yalnız bakmak içindir.
+	const float Used = J.Gas;
+	const double Hit0 = J.V.X;
+	const A9Yard::EContact C = A9Yard::Fly(J, Go, Dt);
+	Puff -= Dt;
+	if (J.Gas - Used > 0.0002f && Puff <= 0.f) { Puff = 0.22f; Sound(TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik"), 0.14f, 0.7f); }
+	if (C == A9Yard::EContact::Joined)
+	{
+		TArray<FString> News;
+		A9Yard::Join(B, FMath::Max(0.01f, static_cast<float>(Hit0)), News);
+		bJoining = false;
+		bTarget = false;
+		for (UStaticMeshComponent* M : Target) { if (M) { M->DestroyComponent(); } }
+		Target.Reset();
+		Sound(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kenetlenme"), 0.8f, 0.9f);
+		const double End = HullEnd(B);
+		PodP = FVector(End * 0.5 + 10.0, 24.0 + FMath::Abs(End) * 0.14, 9.0); PodV = FVector::ZeroVector;
+		const FRotator To = (FVector(End * 0.6, 0, 0) - PodP).Rotation();
+		Yaw = static_cast<float>(To.Yaw); Pitch = static_cast<float>(To.Pitch);
+		Say(FString::Printf(TEXT("%s joined at %.2f m/s"), A9Yard::Piece()[B.Itv.Joined - 1].Name, Hit0), FString::Printf(TEXT("%d of %d pieces, %.0f tonnes      Q: Leave"), B.Itv.Joined, A9Yard::Pieces, A9Yard::Tonnes(B)), 12.f);
+		A9LunarMemory::Save();
+		UE_LOG(LogA9Itv, Display, TEXT("[A9] ITV birleşti: %d parça, temas %.3f m/s, gaz %.2f m/s"), B.Itv.Joined, Hit0, J.Gas);
+	}
+	else if (C != A9Yard::EContact::None)
+	{
+		Sound(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kenetlenme"), 0.6f, 0.7f);
+		Say(C == A9Yard::EContact::TooFast ? FString::Printf(TEXT("Too fast: %.2f m/s, the limit is %.2f"), Hit0, A9Yard::MaxClose) : FString(TEXT("Off centre: the rings did not hold")), TEXT("The springs pushed the piece away. Line it up and try again"), 5.f);
+	}
+}
+
+void AA9ItvOrbit::Sky()
+{
+	const FVector Cam = Eye->GetActorLocation();
+	Dome->SetWorldLocation(Cam);
+	auto Num = [this](const TCHAR* N, float V) { if (Params) { UKismetMaterialLibrary::SetScalarParameterValue(this, Params, N, V); } };
+	auto Vec = [this](const TCHAR* N, const FVector& V) { if (Params) { UKismetMaterialLibrary::SetVectorParameterValue(this, Params, N, FLinearColor(V.X, V.Y, V.Z)); } };
+	// Dünya 380.000 km uzakta: gök kubbesinde kendi çerçevesinin -Z yönünde durur.
+	const FQuat E = FRotationMatrix::MakeFromZX(-EarthL, FVector::UpVector).ToQuat();
+	Num(TEXT("AltKm"), 378000.f); Num(TEXT("RangeKm"), 9000.f); Num(TEXT("Kara"), 0.f); Num(TEXT("Clock"), Clock); Num(TEXT("Nit"), 17000.f); Num(TEXT("Cockpit"), 0.f);
+	Num(TEXT("Plasma"), 0.f); Num(TEXT("Dark"), 0.f); Num(TEXT("Downwash"), 0.f); Num(TEXT("SplashTime"), -1.f);
+	Vec(TEXT("BasisX"), E.UnrotateVector(FVector::ForwardVector)); Vec(TEXT("BasisY"), E.UnrotateVector(FVector::RightVector)); Vec(TEXT("BasisZ"), E.UnrotateVector(FVector::UpVector));
+	Vec(TEXT("SunDir"), E.UnrotateVector(SunL));
+	// Ay: gerçek açısal büyüklük; yüzey iki saatlik turla altımızdan kayar.
+	const double R = MoonAway * MoonKm / (MoonKm + OrbitKm);
+	const FQuat Turn(GetActorRightVector(), -Clock * UE_TWO_PI / 7080.0);
+	Moon->SetWorldLocationAndRotation(Cam - FVector(0, 0, MoonAway), Turn * FRotator(18.0, 40.0, 96.0).Quaternion());
+	Moon->SetWorldScale3D(FVector(R / 100.0));
+	if (MoonMID)
+	{
+		MoonMID->SetVectorParameterValue(TEXT("SunDir"), FLinearColor(SunL.X, SunL.Y, SunL.Z, 0.f));
+		MoonMID->SetScalarParameterValue(TEXT("Brightness"), 5200.f);
+		MoonMID->SetScalarParameterValue(TEXT("Ambient"), 26.f);
+		const double N = 1.0 - OrbitKm / 400.0;
+		const float Oct = FMath::Log2(static_cast<float>(FMath::Lerp(5.0, 200.0, N * N * N) / 5.0)), Fl = FMath::FloorToFloat(Oct), T = 5.f * FMath::Pow(2.f, Fl);
+		MoonMID->SetScalarParameterValue(TEXT("DetailTiling"), T);
+		MoonMID->SetScalarParameterValue(TEXT("DetailTilingB"), T * 2.f);
+		MoonMID->SetScalarParameterValue(TEXT("DetailBlend"), Oct - Fl);
+		MoonMID->SetScalarParameterValue(TEXT("DelikCm"), 0.f);
+	}
+}
+
+void AA9ItvOrbit::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	if (!bOpen || !Eye) { return; }
+	const float Dt = FMath::Min(DeltaSeconds, 0.1f);
+	Clock += Dt;
+	const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
+	if (!(Menu && Menu->IsMenuOpen())) { Keys(Dt); }
+	if (!bOpen) { return; }
+	ShowParts();
+	const FTransform T = GetActorTransform();
+	FVector P = PodP;
+	FRotator Q(Pitch, Yaw, 0.f);
+	if (bTarget && bJoining)
+	{
+		// Yanaşma kamerası gelen parçanın ön halkasının ortasındadır: gemi tam ortada büyümeli.
+		P = FVector(HullEnd(A9LunarMemory::Get().Base) + 0.05, 0, 0) + J.P;
+		Q = FRotator::ZeroRotator;
+	}
+	if (!bFixed)
+	{
+		Eye->SetActorLocationAndRotation(T.TransformPositionNoScale(P * 100.0), T.TransformRotation(Q.Quaternion()));
+		Eye->GetCameraComponent()->SetFieldOfView(bTarget && bJoining ? 74.f : 58.f);
+	}
+	Sky();
+	NoteLeft -= Dt;
+	if (Note)
+	{
+		Note->Strip.Reset();
+		if (NoteLeft > 0.f) { Note->Strip = { Head, Line }; }
+		else if (bJoining)
+		{
+			Note->Strip = { FString::Printf(TEXT("%.1f m     %.2f m/s"), FMath::Max(0.0, -J.P.X), J.V.X),
+				FString::Printf(TEXT("right %+.2f m     up %+.2f m     contact below %.2f m/s"), J.P.Y, J.P.Z, A9Yard::MaxClose) };
+		}
+		else if (PodV.Size() > 0.05) { Note->Strip = { FString(), FString::Printf(TEXT("%.1f m/s"), PodV.Size()) }; }
+		Note->Redraw();
+	}
+}
+
+FString AA9ItvOrbit::Debug(const TArray<FString>& Args)
+{
+	const FString A = Args.Num() ? Args[0] : TEXT("durum");
+	auto F = [&Args](int32 i) { return Args.IsValidIndex(i) ? FCString::Atod(*Args[i]) : 0.0; };
+	if (A == TEXT("bak") && Args.Num() > 6)
+	{
+		const FVector P(F(1), F(2), F(3));
+		PodP = P; PodV = FVector::ZeroVector; bTarget = false;
+		const FRotator To = (FVector(F(4), F(5), F(6)) - P).Rotation();
+		Yaw = static_cast<float>(To.Yaw); Pitch = static_cast<float>(To.Pitch);
+		NoteLeft = 0.f;
+	}
+	else if (A == TEXT("it")) { TestGo = FVector(F(1), F(2), F(3)); TestLeft = Args.Num() > 4 ? static_cast<float>(F(4)) : 1.f; }
+	else if (A == TEXT("pilot")) { bPilot = !bPilot; }
+	else if (A == TEXT("hedef")) { bTarget = F(1) > 0.5; NoteLeft = 0.f; }
+	const FA9ItvRecord& R = A9LunarMemory::Get().Base.Itv;
+	return FString::Printf(TEXT("parça %d adım %d yük %d deneme %d | araç %s hız %.2f | birleştirme %d uzaklık %.2f yan %.2f %.2f hız %.3f"), R.Joined, R.Step, R.Loads, R.Tests, *PodP.ToCompactString(), PodV.Size(), bJoining, -J.P.X, J.P.Y, J.P.Z, J.V.X);
+}

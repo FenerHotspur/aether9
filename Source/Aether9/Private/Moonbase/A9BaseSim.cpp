@@ -501,6 +501,7 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		A9Geo::Tick(B, H, bPower, GeoNews);
 		A9Works::Tick(B, H, Plant, GeoNews);      // fazla elektrik: motor oksijeni, metal, blok
 		for (const FString& T : GeoNews) { BaseLog(B, &Out, T); }
+		A9Yard::Tick(B, H, Out);                  // Ay yörüngesindeki tersane
 		// ---- insan ve üretim
 		if (Running(B, EA9Building::Habitat)) { B.Oxygen = FMath::Max(0.f, B.Oxygen - 0.035f * H); B.Water = FMath::Max(0.f, B.Water - 0.03f * H); B.Food = FMath::Max(0.f, B.Food - H / 24.f); }
 		if (bPower && Running(B, EA9Building::Isru)) { B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.40f * H); }

@@ -12,6 +12,7 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Industry/A9Geology.h"
+#include "Itv/A9ItvOrbit.h"
 #include "Industry/A9Works.h"
 #include "InputCoreTypes.h"
 #include "Living/A9LivingMoon.h"
@@ -529,11 +530,51 @@ void AA9BaseSite::FillPanel()
 		Board->Title = TEXT("Project Ares Gate");
 		TArray<FA9AresStep> Steps;
 		A9Horizon::Ares(A9LunarMemory::Get(), Steps);
-		for (const FA9AresStep& X : Steps) { Add(X.Name, X.bDone ? FString(TEXT("Done")) : X.Now, !X.bFuture, -1); }
+		for (const FA9AresStep& X : Steps) { Add(X.Name, X.bDone ? FString(TEXT("Done")) : X.Now, !X.bFuture, FCString::Strcmp(*FString(X.Name), TEXT("Orbital shipyard")) == 0 ? 500 : -1); }
 		S.Add(TEXT("#From the Moon to Mars"));
 		S.Add(TEXT("Each step needs the one before it. The oxygen plant and the storage turn spare power into liquid oxygen."));
 		S.Add(FString::Printf(TEXT("Power to spare: %.0f kW"), A9Base::PowerMade(B) - A9Base::PowerUsed(B)));
 		S.Add(TEXT("Steps marked COMING SOON cannot be played yet."));
+		break;
+	}
+	case EPanel::Yard:
+	{
+		const FA9ItvRecord& I = B.Itv;
+		const bool bWaits = I.Step == static_cast<uint8>(A9Yard::EStep::Waiting), bSeen = I.Joined > 0 || bWaits;
+		Board->Title = TEXT("Orbital shipyard, ITV-01");
+		Head(TEXT("NOW"));
+		Add(TEXT("Fly to the ship"), bSeen ? FString::Printf(TEXT("%.0f tonnes in lunar orbit"), A9Yard::Tonnes(B)) : FString(TEXT("Nothing in orbit yet")), bSeen, 501);
+		if (bWaits)
+		{
+			Add(I.Joined ? FString::Printf(TEXT("Join it by hand: %s"), *A9Yard::NextName(B)) : FString::Printf(TEXT("Start the ship: %s"), *A9Yard::NextName(B)), TEXT("You fly it"), true, 502);
+			if (I.Joined) { Add(TEXT("Leave it to the robot arm"), FString::Printf(TEXT("%.0f h"), A9Yard::ArmHours), true, 503); }
+		}
+		else
+		{
+			const FString Why = A9Yard::CanOrder(B), Next = A9Yard::NextName(B);
+			if (I.Step) { Add(Next, A9Yard::StateText(B), false, -1); }
+			else if (!Next.IsEmpty()) { Add(FString::Printf(TEXT("Order: %s"), *Next), Why.IsEmpty() ? FString::Printf(TEXT("%.0f M, %.0f h"), A9Yard::NextCost(B), A9Yard::FlightHours) : Why, Why.IsEmpty(), 504); }
+		}
+		Head(TEXT("PIECES"));
+		for (int32 i = 0; i < A9Yard::Pieces; ++i) { Add(A9Yard::Piece()[i].Name, i < I.Joined ? FString(TEXT("Joined")) : FString::Printf(TEXT("%.0f t"), A9Yard::Piece()[i].Tonnes), true, 520 + i); }
+		Head(TEXT("PROPELLANT"));
+		for (int32 i = 0; i < A9Yard::LoadCount; ++i) { Add(A9Yard::Load()[i].Name, i < I.Loads ? FString(TEXT("On board")) : FString::Printf(TEXT("%.0f t"), A9Yard::Load()[i].Tonnes), true, 530 + i); }
+		Head(TEXT("TESTS"));
+		for (int32 i = 0; i < A9Yard::TestCount; ++i) { const FString Why = A9Yard::CanTest(B, i); Add(A9Yard::Test()[i].Name, Why.IsEmpty() ? FString::Printf(TEXT("Start, %.0f h"), A9Yard::Test()[i].Hours) : (I.Test == i ? FString::Printf(TEXT("Running, %.0f h left"), A9Yard::Test()[i].Hours - I.TestHours) : Why), Why.IsEmpty() || Why == TEXT("Passed"), 540 + i); }
+		const int32 Row = RowParam.IsValidIndex(Pick) ? RowParam[Pick] : -1;
+		const int32 Of = Row >= 540 ? 2 : (Row >= 530 ? 1 : 0), Which = Row >= 520 ? (Row - 520) % 10 : I.Joined;
+		if (Of == 2 && Which < A9Yard::TestCount) { S.Add(FString(TEXT("#")) + A9Yard::Test()[Which].Name); S.Add(A9Yard::Test()[Which].What); }
+		else if (Of == 1 && Which < A9Yard::LoadCount) { S.Add(FString(TEXT("#")) + A9Yard::Load()[Which].Name); S.Add(A9Yard::Load()[Which].What); }
+		else if (Which < A9Yard::Pieces) { S.Add(FString(TEXT("#")) + A9Yard::Piece()[Which].Name); S.Add(A9Yard::Piece()[Which].What); }
+		S.Add(TEXT(""));
+		S.Add(TEXT("#The ship"));
+		S.Add(TEXT("128 metres, 459 tonnes with full tanks. It never lands: it stays in space and carries a landing craft."));
+		S.Add(FString::Printf(TEXT("Now: %.0f tonnes, %d of %d pieces"), A9Yard::Tonnes(B), I.Joined, A9Yard::Pieces));
+		if (I.ByHand) { S.Add(FString::Printf(TEXT("Joined by you: %d. Softest contact %.2f m/s"), I.ByHand, I.BestMs)); }
+		if (I.MoonMetalKg > 0.f) { S.Add(FString::Printf(TEXT("Metal from the Moon in the truss: %.0f kg"), I.MoonMetalKg)); }
+		if (I.MoonLoxKg > 0.f) { S.Add(FString::Printf(TEXT("Oxygen from the Moon in the tanks: %.0f kg"), I.MoonLoxKg)); }
+		S.Add(TEXT(""));
+		S.Add(TEXT("A concept based on NASA studies. No ship like this has been built. The flight to Mars comes later."));
 		break;
 	}
 	case EPanel::Geology:
@@ -658,6 +699,14 @@ void AA9BaseSite::PanelUse()
 		else if (P >= 420) { if (A9Works::Make(B, P - 420)) { Save(true); } }
 		else if (P >= 410 && A9Works::CanRun(B, P - 410).IsEmpty()) { B.Industry.Works.Process = static_cast<uint8>(P - 410); Save(true); }
 		break;
+	case EPanel::Ares: if (P == 500) { OpenPanel(EPanel::Yard); } break;
+	case EPanel::Yard:
+		if (!Board->Rows[Pick].bEnabled) { break; }
+		if (P == 501 || P == 502) { OpenOrbit(P == 502); return; }
+		if (P == 503) { B.Itv.Step = static_cast<uint8>(A9Yard::EStep::Arm); B.Itv.Hours = 0.f; Save(true); }
+		else if (P == 504) { if (A9Yard::Order(B)) { Tell(TEXT("Order sent. It launches from Earth"), 6.f); Save(true); } }
+		else if (P >= 540) { if (A9Yard::StartTest(B, P - 540)) { Save(true); } }
+		break;
 	case EPanel::Horizon: if (P >= 200 && A9Base::TestKit(B, P - 200)) { Save(true); } break;
 	default: break;
 	}
@@ -669,7 +718,7 @@ void AA9BaseSite::PanelInput(float Dt)
 	const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
 	if (!PC || (Menu && Menu->IsMenuOpen())) { return; }
 	auto Hit = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
-	if (bFlying) { return; }
+	if (bFlying || (IsValid(Orbit) && Orbit->IsOpen())) { return; }
 	if (bResting)
 	{
 		if (RestAngle > 2.f && Hit({ EKeys::E, EKeys::Enter, EKeys::SpaceBar, EKeys::B, EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_FaceButton_Right, EKeys::Gamepad_DPad_Left })) { SetResting(false); }
@@ -687,7 +736,7 @@ void AA9BaseSite::PanelInput(float Dt)
 		RepeatIn = 0.17f;
 		for (int32 k = 0; k < Board->Rows.Num(); ++k) { Pick = (Pick + (bUp ? -1 : 1) + Board->Rows.Num()) % Board->Rows.Num(); if (!Board->Rows[Pick].bHead) { break; } }
 	}
-	if (Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { OpenPanel(Panel == EPanel::Main ? EPanel::Closed : (Panel == EPanel::Manifest ? EPanel::Cargo : EPanel::Main)); return; }
+	if (Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { OpenPanel(Panel == EPanel::Main ? EPanel::Closed : (Panel == EPanel::Manifest ? EPanel::Cargo : (Panel == EPanel::Yard ? EPanel::Ares : EPanel::Main))); return; }
 	if (Panel == EPanel::Manifest && Hit({ EKeys::X, EKeys::Delete, EKeys::Gamepad_FaceButton_Left }) && RowParam.IsValidIndex(Pick)) { const int32 At = Load.FindLast(RowParam[Pick]); if (At != INDEX_NONE) { Load.RemoveAt(At); } }
 	if (Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { PanelUse(); if (Panel == EPanel::Closed) { return; } }
 	FillPanel();
