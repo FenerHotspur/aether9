@@ -8,6 +8,13 @@
 ## Material & Light
 - New rooms, vehicles and props follow `Documentation/MATERIAL_AND_LIGHT_GUIDE.md` (owner's decision, 2026-12-23): baked bounce light in closed rooms, one shared material table for look and sound, touchable small props, wear with a cause.
 
+## Realism (owner's non-negotiable rule, 2026-12-23)
+- Evidence first: NASA, ESA, JAXA or published engineering. No fake NASA, no magic physics, no decorative engineering, no complexity for show.
+- Never change physics for difficulty. Easy gives assistance and automation, Normal gives decisions, Hardcore gives detailed procedures. Outcomes stay credible in all three.
+- Failures have a cause, a sign and a solution. Random failures never replace engineering simulation.
+- Every major system has an entry in `Documentation/REALISM_REGISTER.md`: reference, model, simplifications, limits, tests. Unknown is called unknown, speculative is labelled, impossible is not built as real.
+- Radiation: absorbed dose (mGy), dose equivalent (mSv), organ dose of storms (mGy-Eq) and effective dose are different quantities. Never add or swap them.
+
 ## Menu
 - The main menu has at most four headings (owner's decision, 2026-12-23): Play Game, Archive, Options, Exit Program. New sections go inside Play Game or Archive.
 
