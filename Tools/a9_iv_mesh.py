@@ -262,7 +262,10 @@ if not ON:   # PISIR
     t0 = time.time(); bpy.ops.object.bake(type='DIFFUSE'); print('kabuk pişti %.0f sn' % (time.time()-t0), flush=True)
     A = np.array(im.pixels[:], dtype=np.float32).reshape(BOY, BOY, -1)[..., :3]; exec(open(os.path.join(BURA, 'a9_ln_suz.py'), encoding='utf-8').read()); np.save('/tmp/iv_ham.npy', A)
     # Gürültü: Open Image Denoise (Apache 2.0; pip install oidn tbb, LD_LIBRARY_PATH=libtbb'nin klasörü). LDR kip 1'de keser: karekök uzayda verilir.
+    # Önce boş doku kareleri en yakın pişmiş komşuyla dolar (12 kare): ada kenarında siyah çizgi kalmaz.
     import oidn
+    from scipy.ndimage import distance_transform_edt as uzak_
+    d_, i_ = uzak_(A.sum(2) <= 1e-4, return_indices=True); A = np.where((d_ <= 12)[..., None], A[i_[0], i_[1]], 0).astype(np.float32)
     G1 = np.ascontiguousarray(np.sqrt(np.clip(A, 0, 8)/8).astype(np.float32)); G2 = np.zeros_like(G1); dv = oidn.NewDevice(); oidn.CommitDevice(dv); fl = oidn.NewFilter(dv, 'RT')
     oidn.SetSharedFilterImage(fl, 'color', G1, oidn.FORMAT_FLOAT3, BOY, BOY); oidn.SetSharedFilterImage(fl, 'output', G2, oidn.FORMAT_FLOAT3, BOY, BOY); oidn.CommitFilter(fl); oidn.ExecuteFilter(fl); A = np.where(A.sum(2, keepdims=True) > 1e-5, G2*G2*8, A).astype(np.float32); suz(A, UST, OUT+'/Ic/Dokular/T_IV_Isik.png'); print('ışık ort %.2f, %%99 %.2f' % (A[A.sum(2) > 0].mean(), np.percentile(A, 99)))
     ca = es.data.color_attributes.new('isik', 'FLOAT_COLOR', 'POINT'); es.data.color_attributes.active_color = ca; bk.target = 'VERTEX_COLORS'; SC.cycles.samples = int(os.environ.get('IV_ORNEK', 40))*6
