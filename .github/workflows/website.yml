@@ -20,7 +20,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0            # full history for the commit audit
           filter: blob:none         # history without downloading game binaries
@@ -41,7 +41,7 @@ jobs:
           if find website/_site -iname "*.exe" -o -iname "*.pak" -o -iname "*.zip" -o -iname "*.ini" | grep .; then
             echo "Build or config files must not be published"; exit 1; fi
       - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: website/_site
 
@@ -57,14 +57,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   verify:
     if: github.event_name != 'pull_request'
     needs: deploy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           filter: blob:none
