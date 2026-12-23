@@ -275,7 +275,7 @@ void UA9LandingGuideSubsystem::SetScreen(const FScreen& S)
 		if (ShownText[i] != *New[i])
 		{
 			ShownText[i] = *New[i];
-			T->SetText(FText::FromString(A9Language::T(ShownText[i])));
+			T->SetText(FText::FromString(A9Language::Plain(A9Language::T(ShownText[i]))));
 		}
 		if (ShownColor != S.Color)
 		{

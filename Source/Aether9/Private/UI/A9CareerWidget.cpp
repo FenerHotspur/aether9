@@ -104,7 +104,7 @@ struct UA9CareerWidget::FPen
 	{
 		FLinearColor C = KrRed;
 		C.A = 0.86f * K;
-		const float W = FMath::Max(Width(T, Font(34.f, 1, 90)), Width(T2, Font(17.f, 0))) + 44.f, Zoom = 1.f + (1.f - K) * 0.6f, H = 92.f;
+		const float W = FMath::Max(Width(A9Language::T(T), Font(34.f, 1, 90)), Width(A9Language::T(T2), Font(17.f, 0))) + 76.f, Zoom = 1.f + (1.f - K) * 0.6f, H = 92.f;
 		const float X0 = X - W * Zoom * 0.5f, Y0 = Y - H * Zoom * 0.5f;
 		Frame(X0, Y0, W * Zoom, H * Zoom, C, 4.f, 3);
 		Frame(X0 + 7.f, Y0 + 7.f, W * Zoom - 14.f, H * Zoom - 14.f, C, 1.5f, 3);

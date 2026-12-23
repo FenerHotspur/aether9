@@ -614,14 +614,14 @@ void UA9MainMenuWidget::BuildRows()
 		break;
 
 	case EA9MenuPanel::Play:
-		if (!bInFlight && !bContinue)
+		if (!bInFlight && A9FlightLog::GetStat(TEXT("Landings")) < 1.f)
 		{
 			// Yeni kariyerin sırası: karanlık kokpit, sonra kısa bir iniş. İlk inişten sonra yerini "Continue" alır.
 			const bool bDay = A9FlightLog::GetBest(TEXT("PowerUp")) == 0 && !A9FlightLog::GetQualifications().Contains(TEXT("PowerUp"));
 			AddRow(I::NextStep, K::Action, bDay ? TEXT("Your First Day") : TEXT("Your First Landing"), bDay ? TEXT("Wake a Dark Cockpit With Houston, Then Fly It") : TEXT("The Last 900 m to the Moon. About Three Minutes"));
 			Rows.Last().Param = FMath::Max(UA9MissionProgram::Find(bDay ? TEXT("PowerUp") : TEXT("Approach")), 0);
 		}
-		else AddRow(I::Continue, K::Action, bInFlight ? TEXT("Resume Flight") : TEXT("Continue"),
+		if (bInFlight || bContinue) AddRow(I::Continue, K::Action, bInFlight ? TEXT("Resume Flight") : TEXT("Continue"),
 			bInFlight ? TEXT("Return to the Flight in Progress") : (bContinue ? TEXT("Begin at Powered Descent, 900 m") : TEXT("Available After Your First Landing")), bContinue);
 		if (bInFlight) { AddRow(I::Photo, K::Action, TEXT("Photo Mode"), TEXT("Stop the Flight and Move the Camera Freely. Also F9")); }
 		{

@@ -209,6 +209,25 @@ static TCHAR Big(TCHAR C)
 	return C == 0x015F || C == 0x011F ? static_cast<TCHAR>(C - 1) : FChar::ToUpper(C);
 }
 
+FString A9Language::Plain(const FString& S)
+{
+	FString R = S;
+	for (TCHAR& C : R)
+	{
+		switch (static_cast<uint32>(C))
+		{
+		case 0x0130: C = TEXT('I'); break;
+		case 0x0131: C = TEXT('i'); break;
+		case 0x011E: C = TEXT('G'); break;
+		case 0x011F: C = TEXT('g'); break;
+		case 0x015E: C = TEXT('S'); break;
+		case 0x015F: C = TEXT('s'); break;
+		default: break;
+		}
+	}
+	return R;
+}
+
 FString A9Language::Upper(const FString& S, int32 L)
 {
 	FString R;

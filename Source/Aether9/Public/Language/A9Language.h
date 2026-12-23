@@ -21,6 +21,8 @@ namespace A9Language
 	/** Arayüz dilinde; çevirisi yoksa İngilizcesi döner. */
 	AETHER9_API FString T(const FString& English);
 	AETHER9_API FString In(const FString& English, int32 Language);
+	/** Kokpitteki çizgi yazı tipi (TextRender) yalnız Latin-1 bilir: İ ı ğ ş yerine I i g s. */
+	AETHER9_API FString Plain(const FString& S);
 	AETHER9_API FString Upper(const FString& S, int32 Language);
 	/** Çevirisi bulunamayan ve ekranda görülen yazılar (yalnız test kaydında tutulur). */
 	AETHER9_API const TSet<FString>& Missing();
