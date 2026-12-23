@@ -275,3 +275,17 @@ IPUCLARI
   - Temas -5 m/s'den yavas olmali (P68 R1 = temas dusey hizi x10).
   - Ani gaz degisimi yakiti calkalar ve burnu sallar; yakit azaldikca arac daha sert doner.
   - Konsol: ~   |   Cikis: Alt+F4
+
+YENI: PERSONEL DOSYASI (v22)
+  Ana menu > Personnel File. Q / E ya da LB / RB: sayfa   Oklar ya da yon tuslari: sec   Enter ya da A: ac, imzala
+  Sertifikalar oynadikca acilir; bazilari icin alti soruluk yazili sinav vardir (5 dogru yeter).
+
+YENI: KUMANDA (v22)
+  Options > Controls > Controller Settings: olu bolge, tepki, titresim, PlayStation / Xbox dugme adlari, cubuk ortalama.
+  Options > Flight > Flight Control: Assisted, Realistic, Precision.
+  View (PlayStation: Create) kisa: bilgisayarin sonraki sayfasi   yarim saniye basili: dunya radyosu
+  Kumanda koparsa oyun kendisi durur.
+  Not: PS4 / PS5 kumandasi kod olarak destekleniyor ama gercek kumandayla henuz denenmedi.
+
+YENI: ZAMAN SAYFASI (v22)
+  Ay ussu > OPS-01 bilgisayari > Tab ile TIME: Dunya, Ay ve Mars saati, yaklasan olaylar, Ay gunu, Mars yili, Mars ucuslari.
