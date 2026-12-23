@@ -60,7 +60,7 @@ private:
 	/** Adımın önerilen yeri. */
 	FVector SpotFor(EStep S) const;
 	/** Boş = burada kurulabilir. */
-	FString CheckPlace(EStep S, const FVector& At, FVector& OutP, FVector& OutN) const;
+	FString CheckPlace(EStep S, const FVector& At, FVector& OutP, FVector& OutN, bool bNeedGear = true) const;
 	void SetUp(EStep S, const FVector& P, const FVector& N, double Yaw, bool bLoad);
 	bool HasGear(const FVector& P) const;
 	void Found();
@@ -88,6 +88,7 @@ private:
 	TArray<FRise> Rising;
 
 	FVector Lander = FVector::ZeroVector, Ladder = FVector::ZeroVector, Source = FVector::ZeroVector, SourceN = FVector::UpVector;
+	mutable TMap<uint8, FVector> Spots;   // önerilen kurulum yerleri
 	FVector DishAt = FVector::ZeroVector, DrillAt = FVector::ZeroVector, SoilAt[4], TelescopeAt = FVector::ZeroVector, FixAt = FVector::ZeroVector;
 	double FixError = 0.0;
 	bool bFix = false, bLinked = false, bToldFade = false, bBeat = false;

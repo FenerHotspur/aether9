@@ -48,4 +48,16 @@ V changes to the outside cameras. The solar wings follow the Sun.
 - There is no spacewalk around the station.
 
 ## Test results
-@@TEST@@
+Editor build, 2026-12-23, scenario `is1`, played by the built-in test pilot from orbit to the end of the mission. No person has played it yet.
+
+| Step | Result |
+| --- | --- |
+| Climb and docking | Contact at 0.18 m/s, 0.00 m off centre |
+| Propellant | 5,290 kg moved. Ship 13,110 to 18,400 kg, depot 21,000 to 15,710 kg |
+| Cargo | Three crates stowed, one Moon base crate loaded into the ship |
+| Service | Batteries charged, air tanks full |
+| Leaving | Undocked, 45 m away, mission closed with 79 points, saved and read back |
+
+Found in this test: the needles and switches of the propellant panel were painted and did not move. They are now separate parts driven by the real tank values. That change still needs its own test run. The other wall panels are still painted pictures.
+
+Contact faster than 0.45 m/s fails the mission.

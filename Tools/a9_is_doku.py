@@ -84,5 +84,21 @@ x, y = hucre(33, 'izgara'); levha(x, y, renk=(.55, .54, .49)); [dik(R, x+50, y+5
 x, y = hucre(34, 'serit'); dik(R, x, y, H, H, (.72, .50, .06)); R.save(); R.rectangle(x, y, H, H); R.clip(); [(R.set_source_rgb(.04, .04, .04), R.move_to(x+k_*128, y), R.line_to(x+k_*128+64, y), R.line_to(x+k_*128+64-H, y+H), R.line_to(x+k_*128-H, y+H), R.close_path(), R.fill()) for k_ in range(9)]; R.restore()
 x, y = hucre(35, 'kapak'); levha(x, y, renk=(.66, .64, .57)); dik(R, x+196, y+226, 120, 60, (.30, .30, .28), 10); dik(R, x+206, y+240, 100, 22, (.75, .75, .72), 8)
 x, y = hucre(36, 'kapak2'); levha(x, y, renk=(.33, .36, .27)); dik(R, x+196, y+226, 120, 60, (.16, .16, .15), 10); dik(R, x+206, y+240, 100, 22, (.75, .75, .72), 8)
+# 40-41: canlı yakıt panosu. İbre, kol ve yanan lamba boyanmaz; oyun gerçek parçaları üstüne koyar (A9OrbitalStation::FuelPanel). 42: yanan lamba yüzleri.
+def kadran(x, y, r, ad, lo, hi, kir=False):
+    global yazi
+    R.save(); ibre(x, y, r, '', 0, lo, hi, kir)
+    for c, q in ((R, SIYAH), (I, (.10, .09, .07))): c.new_path(); c.arc(x, y, r*.665, math.radians(110), math.radians(430)); c.close_path(); c.set_source_rgb(*q); c.fill()
+    R.restore(); a = math.radians(135)
+    for c, q in ((R, SIYAH), (I, (.10, .09, .07))): c.set_source_rgb(*q); c.set_line_width(9); c.move_to(x, y); c.line_to(x+r*.665*math.cos(a), y+r*.665*math.sin(a)); c.stroke()
+    for c, q in ((R, BEYAZ), (I, (.55, .50, .40))): c.set_source_rgb(*q); c.set_line_width(4.5); c.move_to(x+r*.68*math.cos(a), y+r*.68*math.sin(a)); c.line_to(x+r*.92*math.cos(a), y+r*.92*math.sin(a)); c.stroke()
+    yazi(R, ad, x, y+r*.38, r*.17, BEYAZ)
+def yuva(x, y, ad): R.new_path(); R.arc(x, y, 17, 0, 7); R.set_source_rgb(.55, .55, .53); R.fill(); R.arc(x, y, 10, 0, 7); R.set_source_rgb(.06, .06, .06); R.fill(); yazi(R, 'ON', x, y-30, 11, (.7, .7, .66), kalin=False); yazi(R, 'OFF', x, y+40, 11, (.7, .7, .66), kalin=False); yazi(R, ad, x, y-50, 15, BEYAZ)
+x, y = hucre(40, 'yakit2', 2); levha(x, y, 2*H, renk=(.36, .33, .25)); yazi(R, 'PROPELLANT TRANSFER', x+H, y+44, 24, BEYAZ)
+[kadran(x+125+k_*200, y+165, 84, t, '0', '100') for k_, t in enumerate(('DEPOT FUEL', 'DEPOT OXID', 'SHIP FUEL', 'SHIP OXID'))]; kadran(x+915, y+165, 78, 'LINE BAR', '0', '20')
+for q0 in range(4): R.set_source_rgb(*((.75, .14, .06) if q0 % 2 == 0 else (.10, .28, .50))); R.set_line_width(12); R.move_to(x+80+q0*200, y+318); R.line_to(x+215+q0*200, y+318); R.stroke()
+[yuva(x+90+k_*130, y+430, t) for k_, t in enumerate(('VALVE A', 'VALVE B', 'PUMP A', 'PUMP B', 'PURGE', 'SHIP LINE'))]
+LMB = (('LINE SEALED', YESIL), ('TRANSFER', KEHRIBAR), ('SHIP FULL', YESIL)); [lamba(x+850, y+290+k_*50, 140, 36, t, q, False) for k_, (t, q) in enumerate(LMB)]
+x, y = hucre(42, 'yanik'); [lamba(x+20, y+20+k_*50, 140, 36, t, q, True) for k_, (t, q) in enumerate(LMB)]
 SR.write_to_png(O+'/T_IS_Pano.png'); SI.write_to_png(O+'/T_IS_Pano_I.png')
 import json; json.dump(AD, open(O+'/pano.json', 'w'), indent=0); print(len(AD), 'hucre')

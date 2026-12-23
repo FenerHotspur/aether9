@@ -103,6 +103,8 @@ public:
 	void ActionWatchIntro();
 	/** Anlatımlı film (Film Archive). Menü altta açık kalır. */
 	void ActionFilm(int32 No);
+	/** Fotoğraf modu: süren uçuş durur, kamera serbest kalır. */
+	void ActionPhoto();
 	bool CanWatchIntro() const { return !bSessionActive; }
 
 	// ---- Ayarlar ----

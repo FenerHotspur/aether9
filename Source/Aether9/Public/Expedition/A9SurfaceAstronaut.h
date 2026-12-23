@@ -45,6 +45,8 @@ public:
 	/** Eski yeri ziyarette keşif süresi uzundur. */
 	float SuitLife() const { return bVisit || Far ? 1500.f : SuitSeconds; }
 	bool IsDriving() const { return bDriving; }
+	/** Dışarıdan hava (doktorun yedek şişesi). %80 üstünde vermez. true = verildi. */
+	bool GiveAir(float Amount) { if (!bActive || bDriving || Oxygen > 0.8f) { return false; } Oxygen = FMath::Min(1.f, Oxygen + Amount); if (Oxygen > 0.4f) { bWarned = bWarnedLow = false; } return true; }
 	float LookYawDeg() const { return Yaw; }
 
 private:
@@ -91,6 +93,11 @@ private:
 	bool bUse = false, bAboard = false, bActive = false, bWarned = false, bWarnedLow = false;
 	bool bCarrying = false;
 	float Stuck = 0.f, UseDelay = 0.f;
+	/** Test pilotu: engelin yanından geçen ara nokta. */
+	FVector Around = FVector::ZeroVector;
+	float AroundLeft = 0.f;
+	int32 Blocks = 0;
+	double PilotBest = 1.0e12;
 	float GoalTime = 0.f;
 	int32 LastGoalKey = -1;
 	FVector LastPilotAt = FVector::ZeroVector;
@@ -112,6 +119,8 @@ private:
 	int32 NearestFind(bool bUnfoundOnly, double& OutM) const;
 	int32 FindInReach() const;
 	FString LivingPrompt() const;
+	/** Yanında durulan en eski alt kademe: ayağında kazınmış bir satır vardır. */
+	bool AtOldLeg() const;
 	UPROPERTY(Transient) TObjectPtr<AA9LunarRover> Rover;
 	UPROPERTY(Transient) TObjectPtr<AA9BaseSite> Base;
 	/** Dark Horizon: uzak yüz işi. Astronot içeri girince de yüzeyde kalır. */

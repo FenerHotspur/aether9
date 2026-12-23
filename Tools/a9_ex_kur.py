@@ -95,6 +95,9 @@ def _():
     KD='float2 c=(uv-.5)*2.;float r=length(c);float nz=q.b(float3(uv*2.4,sd*37.+Saat*.10));float nz2=q.b(float3(uv*6.+sd*11.,Saat*.22+sd*5.));float a=saturate((1.-r)*1.5)*smoothstep(.26,.62,nz*.7+nz2*.38-r*.12);'
     m.cik(m.h(GUR+KD+'float3 dn=normalize(float3(c.x+(nz2-.5)*.9,-c.y+(nz-.5)*.9,.75));float l=saturate(dot(dn,normalize(IsikYon.xyz))*.55+.5);float3 k=lerp(float3(.30,.33,.38),float3(.96,.93,.87),l*l)*(.70+.5*nz2);k=lerp(k,float3(1.6,.72,.26),saturate(sc)*(.35+.65*nz));return k*.92'+PE+';',uv=uv,sd=D[0],sc=D[2],Saat=m.sp('Saat',0),IsikYon=m.vp('IsikYon',(.4,.6,.5))),'MP_EMISSIVE_COLOR')
     m.cik(m.h(GUR+KD+'return saturate(a*al);',M1,uv=uv,sd=D[0],al=D[1],Saat=m.sp('Saat',0)),'MP_OPACITY');m.bit()
+    # göktaşı: Cizgi=0 yuvarlak parlama, Cizgi=1 havada yanan iz (baş uv.x=1). Renk: uzaydan çekilmiş karelerdeki gibi beyaz baş, yeşilimsi kuyruk
+    m=Mat('M_EX_Goktasi','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_ADDITIVE,two_sided=True)
+    m.cik(m.h('float2 c=(uv-.5)*2.;float r=length(c);float3 g=float3(1.,.90,.74)*(exp(-r*r*26.)*1.6+exp(-r*5.)*.35)*saturate((1.-r)*4.);float t=saturate(uv.x);float w=abs(c.y)/(.10+.55*t*t);float3 s=lerp(float3(.30,1.,.62),float3(1.,1.,.96),smoothstep(.80,.99,t))*exp(-w*w*4.)*pow(t,2.6)*(1.-smoothstep(.985,1.,t))*(1.-smoothstep(.8,1.,abs(c.y)));return lerp(g,s,Cizgi)*Guc'+PE+';',uv=m.n('TextureCoordinate'),Guc=m.sp('Guc',1),Cizgi=m.sp('Cizgi',0)),'MP_EMISSIVE_COLOR');m.bit()
     # Yaşayan Ay: ay aracı, eski cihazlar
     lit('M_EX_Turuncu','return float3(.52,.17,.035)*(.70+.40*q.n(lp*.12))*(.80+.25*q.n(lp*.9));',0.,'.62');lit('M_EX_Koyu','return float3(.030,.030,.032)*(.7+.6*q.n(lp*.25));',.1,'.55')
     lit('M_EX_Tel','float3 w=lp*1.6;float g=abs(frac(w.x+w.z)-.5)+abs(frac(w.y-w.z)-.5);return lerp(float3(.050,.050,.052),float3(.42,.42,.43),smoothstep(.30,.62,g));',.8,'.45')

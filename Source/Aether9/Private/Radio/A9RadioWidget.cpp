@@ -12,15 +12,16 @@
 void UA9RadioWidget::NativeTick(const FGeometry& G, float Dt)
 {
 	Super::NativeTick(G, Dt);
-	const UA9RadioSubsystem* R = UA9RadioSubsystem::Get(this);
+	UA9RadioSubsystem* R = UA9RadioSubsystem::Get(this);
 	if (!R) { return; }
 	Time += Dt;
-	const TArray<int32> V = R->Visible();
-	const float Want = V.Num() > 1 ? static_cast<float>(FMath::Max(V.Find(R->GetStation()), 0)) / (V.Num() - 1) : 0.f;
-	Dial = FMath::FInterpTo(Dial, Want, Dt, 7.f);
-	const float Q = R->Current().Kind == EA9RadioKind::World ? 0.f : (R->Current().Kind == EA9RadioKind::Period ? R->Link().Quality : 1.f);
-	Meter = FMath::FInterpTo(Meter, R->IsOn() ? Q * (0.96f + 0.04f * FMath::Sin(Time * 5.f)) : 0.f, Dt, 4.f);
-	Needle = FMath::FInterpTo(Needle, R->IsOn() ? FMath::Clamp(R->GetHeard() * 1.6f, 0.f, 1.f) * (0.72f + 0.16f * FMath::Sin(Time * 9.1f) + 0.12f * FMath::Sin(Time * 5.3f + 1.f)) : 0.f, Dt, 12.f);
+	Idle += Dt;
+	// Makaralar yalnız bir şey çalarken döner; dururken yavaşlayarak kalır.
+	const bool bPlaying = R->IsOn() && R->NowPlaying() && R->Current().Kind != EA9RadioKind::World;
+	Speed = FMath::FInterpTo(Speed, bPlaying ? 1.f : 0.f, Dt, bPlaying ? 5.f : 2.5f);
+	Turn = FMath::Fmod(Turn + Speed * Dt * 110.f, 360.f);
+	Glow = FMath::FInterpTo(Glow, R->IsOn() ? 1.f : 0.f, Dt, 6.f);
+	if (Idle > 6.f) { R->TogglePanel(); return; }   // dokunulmazsa kendiliğinden kaybolur
 	Invalidate(EInvalidateWidgetReason::Paint);
 }
 
@@ -30,6 +31,8 @@ FReply UA9RadioWidget::NativeOnKeyDown(const FGeometry& G, const FKeyEvent& E)
 	if (!R) { return FReply::Handled(); }
 	const FKey K = E.GetKey();
 	bPad = K.IsGamepadKey();
+	Idle = 0.f;
+	bTouched = true;
 	auto Is = [&K](std::initializer_list<FKey> L) { for (const FKey& X : L) { if (K == X) { return true; } } return false; };
 	if (Is({ EKeys::J, EKeys::Escape, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right }) && !E.IsRepeat()) { R->TogglePanel(); }
 	else if (Is({ EKeys::Left, EKeys::A, EKeys::Gamepad_DPad_Left, EKeys::Gamepad_LeftStick_Left })) { R->Tune(-1); }
@@ -56,115 +59,54 @@ int32 UA9RadioWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 	Layer = Super::NativePaint(Args, G, Cull, Out, Layer, Style, bEnabled);
 	const UA9RadioSubsystem* R = UA9RadioSubsystem::Get(this);
 	if (!R) { return Layer; }
+	// Tek satır: iki makara, parça, istasyon, ses. Sağ altta, manzarayı kapatmaz.
 	const FVector2D S = G.GetLocalSize();
-	const float K = FMath::Max(0.5f, static_cast<float>(S.Y / 1080.0));
+	const float K = FMath::Max(0.6f, static_cast<float>(S.Y / 1080.0));
+	const float Fade = FMath::Clamp(FMath::Min(Time / 0.25f, (6.f - Idle) / 0.8f), 0.f, 1.f);
 	const FSlateBrush* White = FCoreStyle::Get().GetBrush("WhiteBrush");
 	const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
-	const FLinearColor Ink(0.045f, 0.047f, 0.040f), Cream(0.62f, 0.57f, 0.45f), Olive(0.085f, 0.095f, 0.062f), Edge(0.20f, 0.21f, 0.16f), Amber(1.f, 0.52f, 0.14f), Dim(0.42f, 0.40f, 0.33f), Lamp(0.95f, 0.72f, 0.36f), Red(0.75f, 0.10f, 0.04f);
-	const double W = 1180.0 * K, H = 430.0 * K, L = (S.X - W) * 0.5, T = S.Y - H - 64.0 * K;
-	auto Box = [&](double X, double Y, double Bw, double Bh, const FLinearColor& C, int32 Z = 1) { FSlateDrawElement::MakeBox(Out, Layer + Z, G.ToPaintGeometry(FVector2f(Bw, Bh), FSlateLayoutTransform(FVector2f(X, Y))), White, ESlateDrawEffect::None, C); };
-	auto Line = [&](const TArray<FVector2f>& P, const FLinearColor& C, float Thick, int32 Z = 3) { FSlateDrawElement::MakeLines(Out, Layer + Z, G.ToPaintGeometry(), P, ESlateDrawEffect::None, C, true, Thick * K); };
-	auto Arc = [&](double Cx, double Cy, double Rad, float A0, float A1, const FLinearColor& C, float Thick, int32 Z = 3) { TArray<FVector2f> P; for (int32 i = 0; i <= 28; ++i) { const float A = FMath::DegreesToRadians(FMath::Lerp(A0, A1, i / 28.f)); P.Emplace(Cx + Rad * FMath::Cos(A), Cy - Rad * FMath::Sin(A)); } Line(P, C, Thick, Z); };
-	auto Text = [&](const FString& Str, int32 Size, double X, double Y, const FLinearColor& C, int32 Align = 0, const TCHAR* Face = TEXT("Regular"), double Max = 0.0)
-	{
-		if (Str.IsEmpty()) { return; }
-		FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle(Face, FMath::Max(7, FMath::RoundToInt(Size * K)));
-		FVector2D M = Measure->Measure(Str, F);
-		if (Max > 0.0 && M.X > Max) { F.Size = FMath::Max(7, static_cast<int32>(F.Size * Max / M.X)); M = Measure->Measure(Str, F); }
-		X -= Align == 1 ? M.X * 0.5 : (Align == 2 ? M.X : 0.0);
-		FSlateDrawElement::MakeText(Out, Layer + 5, G.ToPaintGeometry(FVector2f(M.X, M.Y), FSlateLayoutTransform(FVector2f(X, Y))), Str, F, ESlateDrawEffect::None, C);
-	};
-
 	const FA9RadioStation& Q = R->Current();
 	const FA9RadioTrack* Tr = R->NowPlaying();
-	const bool bOn = R->IsOn(), bWorld = Q.Kind == EA9RadioKind::World;
-	// Gövde: zeytin boyalı sac, ince açık kenar, dört vida.
-	Box(L - 3 * K, T - 3 * K, W + 6 * K, H + 6 * K, FLinearColor(0.f, 0.f, 0.f, 0.6f), 0);
-	Box(L, T, W, H, Edge);
-	Box(L + 2 * K, T + 2 * K, W - 4 * K, H - 4 * K, Olive, 2);
-	for (int32 i = 0; i < 4; ++i) { const double X = L + (i % 2 ? W - 18 * K : 18 * K), Y = T + (i / 2 ? H - 18 * K : 18 * K); Arc(X, Y, 5 * K, 0, 360, Cream * 0.55f, 2.f); Line({ FVector2f(X - 3 * K, Y - 3 * K), FVector2f(X + 3 * K, Y + 3 * K) }, Ink, 1.5f); }
-	Text(TEXT("AETHER9"), 17, L + 44 * K, T + 16 * K, Cream, 0, TEXT("Bold"));
-	Text(TEXT("WORLD RADIO"), 17, L + 150 * K, T + 16 * K, Cream);
-	Text(R->IsHistoricalNow() ? TEXT("HISTORICAL  1957 TO 1969") : TEXT("MODERN"), 11, L + W - 44 * K, T + 21 * K, Dim, 2);
+	const bool bOn = R->IsOn(), bWorld = Q.Kind == EA9RadioKind::World, bLost = Q.Kind == EA9RadioKind::Period && R->Link().Quality < 0.05f;
+	auto Faded = [Fade](FLinearColor C) { C.A *= Fade; return C; };
+	// Her kasetin kendi rengi: film müziği krem, klasik mavi, 1969 programı turuncu, dünya istasyonu gri.
+	const FLinearColor Tape = Q.Kind == EA9RadioKind::Local ? FLinearColor(0.80f, 0.74f, 0.60f) : (Q.Kind == EA9RadioKind::Concert ? FLinearColor(0.30f, 0.46f, 0.74f) : (Q.Kind == EA9RadioKind::Period ? FLinearColor(0.90f, 0.40f, 0.10f) : FLinearColor(0.36f, 0.36f, 0.35f)));
+	const FLinearColor Ivory(0.86f, 0.84f, 0.78f), Dim(0.46f, 0.45f, 0.42f);
 
-	// Kadran: aydınlatılmış cam, istasyon çizgileri, kırmızı ibre.
-	const double Dx = L + 44 * K, Dw = W - 88 * K, Dy = T + 52 * K, Dh = 86 * K;
-	Box(Dx, Dy, Dw, Dh, Ink, 2);
-	Box(Dx + 2 * K, Dy + 2 * K, Dw - 4 * K, Dh - 4 * K, bOn ? FLinearColor(0.20f, 0.125f, 0.045f) : FLinearColor(0.035f, 0.032f, 0.026f), 3);
-	const FLinearColor Mark = bOn ? Lamp : Dim * 0.7f;
-	const TArray<int32> V = R->Visible();
-	const double X0 = Dx + 52 * K, Xw = Dw - 104 * K;
-	for (int32 i = 0; i <= 78; ++i) { const double X = X0 + Xw * i / 78.0; const float Hh = i % 6 ? 6.f : 12.f; Line({ FVector2f(X, Dy + Dh - 10 * K), FVector2f(X, Dy + Dh - (10 + Hh) * K) }, Mark * 0.5f, 1.f, 4); }
-	for (int32 i = 0; i < V.Num(); ++i)
-	{
-		const double X = X0 + Xw * (V.Num() > 1 ? static_cast<double>(i) / (V.Num() - 1) : 0.0);
-		const FA9RadioStation& St = A9Radio::Stations()[V[i]];
-		Text(St.Band, 11, X, Dy + 12 * K, V[i] == R->GetStation() ? Mark : Mark * 0.6f, 1, V[i] == R->GetStation() ? TEXT("Bold") : TEXT("Regular"));
-		if (R->IsFavorite(V[i])) { Text(TEXT("*"), 15, X, Dy + 30 * K, bOn ? Amber : Dim, 1, TEXT("Bold")); }
-		Line({ FVector2f(X, Dy + Dh - 10 * K), FVector2f(X, Dy + Dh - 32 * K) }, Mark, 2.f, 4);
-	}
-	{ const double X = X0 + Xw * Dial; Box(X - 1.5 * K, Dy + 3 * K, 3 * K, Dh - 6 * K, Red, 6); }
+	FString Main, Side;
+	if (!bTouched && Time < 3.f) { Main = bPad ? TEXT("D-pad  tape and volume     A  on or off") : TEXT("Arrows  tape and volume     Enter  on or off"); }
+	else if (!bOn) { Main = Q.Name; Side = TEXT("off"); }
+	else if (bWorld) { Main = Q.Name; Side = Q.Site[0] ? TEXT("no license to play.  O  opens its website") : TEXT("no license to play"); }
+	else if (bLost) { Main = Q.Name; Side = TEXT("no signal"); }
+	else { Main = Tr ? FString(Tr->Title) : FString(Q.Name); Side = Tr ? FString(Tr->Who) : FString(); }
 
-	// Yazı penceresi.
-	const double Ty = Dy + Dh + 18 * K, Tw = 600 * K, Th = 176 * K;
-	Box(Dx, Ty, Tw, Th, Ink, 2);
-	Box(Dx + 2 * K, Ty + 2 * K, Tw - 4 * K, Th - 4 * K, FLinearColor(0.010f, 0.009f, 0.006f), 3);
-	const FLinearColor Glow = bOn ? Amber : Amber * 0.32f;
-	Text(Q.Name, 23, Dx + 20 * K, Ty + 12 * K, Glow, 0, TEXT("Bold"), 400 * K);
-	Text(Q.Country, 14, Dx + Tw - 20 * K, Ty + 20 * K, Glow * 0.75f, 2);
-	Text(R->Status(), 14, Dx + 20 * K, Ty + 50 * K, bWorld ? FLinearColor(0.85f, 0.25f, 0.10f) : Glow * 0.85f);
-	if (Tr)
+	const FSlateFontInfo Fa = FCoreStyle::GetDefaultFontStyle("Regular", FMath::Max(8, FMath::RoundToInt(13 * K))), Fb = FCoreStyle::GetDefaultFontStyle("Light", FMath::Max(8, FMath::RoundToInt(12 * K)));
+	const FVector2D Ma = Measure->Measure(Main, Fa), Mb = Measure->Measure(Side, Fb);
+	const double H = 38.0 * K, Reel = 11.0 * K, Vol = 60.0 * K, Gap = 14.0 * K;
+	const double W = Gap + Reel * 4.0 + 8.0 * K + Gap + Ma.X + (Side.IsEmpty() ? 0.0 : Gap + Mb.X) + Gap * 1.4 + Vol + Gap;
+	const double X0 = S.X - W - 40.0 * K, Y0 = S.Y - H - 40.0 * K, Cy = Y0 + H * 0.5;
+	auto Box = [&](double X, double Y, double Bw, double Bh, const FLinearColor& C, int32 Z) { FSlateDrawElement::MakeBox(Out, Layer + Z, G.ToPaintGeometry(FVector2f(Bw, Bh), FSlateLayoutTransform(FVector2f(X, Y))), White, ESlateDrawEffect::None, Faded(C)); };
+	auto Ring = [&](double Cx, double Rad, const FLinearColor& C, float Thick) { TArray<FVector2f> P; for (int32 i = 0; i <= 28; ++i) { const float A = 2.f * PI * i / 28.f; P.Emplace(Cx + Rad * FMath::Cos(A), Cy + Rad * FMath::Sin(A)); } FSlateDrawElement::MakeLines(Out, Layer + 3, G.ToPaintGeometry(), P, ESlateDrawEffect::None, Faded(C), true, Thick * K); };
+	Box(X0, Y0, W, H, FLinearColor(0.008f, 0.008f, 0.008f, 0.72f), 1);
+	const FLinearColor Lit = Tape * FMath::Lerp(0.40f, 1.f, Glow);
+	for (int32 r = 0; r < 2; ++r)
 	{
-		Text(Tr->Title, 17, Dx + 20 * K, Ty + 82 * K, Glow, 0, TEXT("Regular"), Tw - 40 * K);
-		Text(Tr->Who, 13, Dx + 20 * K, Ty + 110 * K, Glow * 0.65f);
-		Text(Tr->Moment, 11, Dx + Tw - 20 * K, Ty + 113 * K, Glow * 0.5f, 2);
+		const double Cx = X0 + Gap + Reel + r * (Reel * 2.0 + 8.0 * K);
+		Ring(Cx, Reel, Lit.CopyWithNewOpacity(1.f), 1.8f);
+		Ring(Cx, Reel * 0.34, Lit.CopyWithNewOpacity(1.f), 1.4f);
+		for (int32 i = 0; i < 3; ++i)
+		{
+			const float A = FMath::DegreesToRadians(Turn + r * 37.f + i * 120.f);
+			FSlateDrawElement::MakeLines(Out, Layer + 3, G.ToPaintGeometry(), TArray<FVector2f>{ FVector2f(Cx + Reel * 0.40 * FMath::Cos(A), Cy + Reel * 0.40 * FMath::Sin(A)), FVector2f(Cx + Reel * 0.80 * FMath::Cos(A), Cy + Reel * 0.80 * FMath::Sin(A)) }, ESlateDrawEffect::None, Faded(Lit.CopyWithNewOpacity(1.f)), true, 2.2f * K);
+		}
 	}
-	else if (bWorld)
-	{
-		Text(Q.About, 14, Dx + 20 * K, Ty + 82 * K, Amber * 0.75f, 0, TEXT("Regular"), Tw - 40 * K);
-		Text(Q.Site[0] ? TEXT("The station has not given permission to play here. Press O for its own website") : TEXT("The station has not given permission to play here"), 12, Dx + 20 * K, Ty + 110 * K, Amber * 0.5f, 0, TEXT("Regular"), Tw - 40 * K);
-	}
-	else { Text(Q.About, 14, Dx + 20 * K, Ty + 82 * K, Glow * 0.65f, 0, TEXT("Regular"), Tw - 40 * K); }
-	Text(FString::Printf(TEXT("%s   %.0f %%"), *R->Link().Route.ToUpper(), R->Link().Quality * 100.f), 11, Dx + 20 * K, Ty + Th - 30 * K, Glow * 0.5f, 0, TEXT("Regular"), Tw - 40 * K);
-
-	// İki ibreli gösterge.
-	auto Gauge = [&](double X, const TCHAR* Name, float Val)
-	{
-		const double Gw = 142 * K, Gh = 104 * K, Cx = X + Gw * 0.5, Cy = Ty + Gh - 12 * K;
-		Box(X, Ty, Gw, Gh, Ink, 2);
-		Box(X + 2 * K, Ty + 2 * K, Gw - 4 * K, Gh - 4 * K, bOn ? FLinearColor(0.55f, 0.42f, 0.22f) : FLinearColor(0.16f, 0.145f, 0.11f), 3);
-		Arc(Cx, Cy, 68 * K, 140, 40, Ink, 1.6f, 4);
-		Arc(Cx, Cy, 68 * K, 58, 40, Red, 4.f, 4);
-		for (int32 i = 0; i <= 10; ++i) { const float A = FMath::DegreesToRadians(140.f - 10.f * i); const float In = i % 5 ? 62.f : 57.f; Line({ FVector2f(Cx + In * K * FMath::Cos(A), Cy - In * K * FMath::Sin(A)), FVector2f(Cx + 68 * K * FMath::Cos(A), Cy - 68 * K * FMath::Sin(A)) }, Ink, 1.4f, 4); }
-		const float A = FMath::DegreesToRadians(140.f - 100.f * FMath::Clamp(Val, 0.f, 1.f));
-		Line({ FVector2f(Cx, Cy), FVector2f(Cx + 64 * K * FMath::Cos(A), Cy - 64 * K * FMath::Sin(A)) }, Ink, 2.4f, 6);
-		Text(Name, 10, Cx, Ty + 62 * K, Ink, 1, TEXT("Bold"));
-	};
-	const double Gx = Dx + Tw + 22 * K;
-	Gauge(Gx, TEXT("SIGNAL"), Meter);
-	Gauge(Gx + 156 * K, TEXT("LEVEL"), Needle);
-	// Ses düğmesi.
-	{
-		const double Cx = Gx + 390 * K, Cy = Ty + 48 * K;
-		for (int32 i = 0; i <= 10; ++i) { const float A = FMath::DegreesToRadians(225.f - 27.f * i); Line({ FVector2f(Cx + 45 * K * FMath::Cos(A), Cy - 45 * K * FMath::Sin(A)), FVector2f(Cx + 52 * K * FMath::Cos(A), Cy - 52 * K * FMath::Sin(A)) }, i <= R->GetLevel(0) ? Cream : Dim * 0.6f, 2.f); }
-		for (int32 r = 1; r <= 19; ++r) { Arc(Cx, Cy, 2.0 * r * K, 0, 360, r > 16 ? Ink * 1.6f : Ink, 3.2f, 3); }
-		const float A = FMath::DegreesToRadians(225.f - 27.f * R->GetLevel(0));
-		Line({ FVector2f(Cx + 14 * K * FMath::Cos(A), Cy - 14 * K * FMath::Sin(A)), FVector2f(Cx + 35 * K * FMath::Cos(A), Cy - 35 * K * FMath::Sin(A)) }, Cream, 3.5f, 6);
-		Text(TEXT("VOLUME"), 10, Cx, Cy + 58 * K, Dim, 1);
-	}
-	// Hazır tuşları.
-	for (int32 i = 0; i < 5; ++i)
-	{
-		const double X = Gx + i * 91 * K, Y = Ty + 128 * K;
-		const int32 St = R->GetPresets().IsValidIndex(i) ? A9Radio::Find(R->GetPresets()[i]) : INDEX_NONE;
-		const bool bSel = St != INDEX_NONE && St == R->GetStation();
-		Box(X, Y, 82 * K, 48 * K, Ink, 2);
-		Box(X + 2 * K, Y + (bSel ? 5 : 2) * K, 78 * K, (bSel ? 41 : 42) * K, bSel ? Cream : Cream * 0.62f, 3);
-		Text(FString::FromInt(i + 1), 13, X + 41 * K, Y + 6 * K, Ink, 1, TEXT("Bold"));
-		Text(St != INDEX_NONE ? A9Radio::Stations()[St].Band : TEXT("EMPTY"), 9, X + 41 * K, Y + 27 * K, Ink, 1);
-	}
-	const FString Foot = bPad ? FString(TEXT("A  On / Off      D-pad  Tune, Volume      RB  Next piece      X  Favorite      Y  Era      B  Close"))
-		: FString(TEXT("ENTER  On / Off      ARROWS  Tune, Volume      N  Next piece      F  Favorite      1-5  Presets, SHIFT to store      H  Era      J  Close"));
-	Text(Foot, 12, L + W * 0.5, T + H - 40 * K, Dim, 1);
-	return Layer + 6;
+	double X = X0 + Gap + Reel * 4.0 + 8.0 * K + Gap;
+	auto Text = [&](const FString& T, const FSlateFontInfo& F, const FVector2D& M, const FLinearColor& C) { FSlateDrawElement::MakeText(Out, Layer + 4, G.ToPaintGeometry(FVector2f(M.X, M.Y), FSlateLayoutTransform(FVector2f(X, Cy - M.Y * 0.5))), T, F, ESlateDrawEffect::None, Faded(C)); };
+	Text(Main, Fa, Ma, bOn && !bLost ? Ivory : Dim);
+	X += Ma.X;
+	if (!Side.IsEmpty()) { X += Gap; Text(Side, Fb, Mb, Dim); X += Mb.X; }
+	X += Gap * 1.4;
+	Box(X, Cy - 1.0 * K, Vol, 2.0 * K, Dim * 0.6f, 2);
+	Box(X, Cy - 1.0 * K, Vol * R->GetLevel(0) / 10.0, 2.0 * K, Lit.CopyWithNewOpacity(1.f), 3);
+	return Layer + 5;
 }

@@ -232,14 +232,13 @@ def modul_landing():
     torus('iz', 5.2, .001, 48, 4, ['EX_Beyaz'], .13); lathe('cizgi', [(5.0, .128, 0), (5.35, .128, 1)], 48, ['EX_Beyaz']); yaz('SM_MB_LANDING_Modul')
 # ================================================= kapak, robotlar, kasalar, kargo araçları
 def modul_lounge():
-    """Seyir odası: arkada kapak, önde geniş cam kubbe, iki koltuk, radyo rafı. +X = Dünya yönü."""
+    """Seyir odasının dışı: folyo kemer, cam kubbe, kapak, ayaklar. İçi: Tools/a9_ln_mesh.py. +X = Dünya yönü."""
     yeni(); R = 2.5; Z0 = .95; X0, X1 = -2.8, 1.0; n = 18
     def yay_(r, x): return [(x, r*C(pi*i/n), Z0+r*S(pi*i/n)) for i in range(n+1)]
     def kemer(r, mat, x0=X0, x1=X1): V = yay_(r, x0)+yay_(r, x1); return mesh('kemer%d' % random.randrange(9**9), V, [(i, i+1, n+2+i, n+1+i) for i in range(n)], [[(V[a][0], a % (n+1)*.4) for a in f] for f in [(i, i+1, n+2+i, n+1+i) for i in range(n)]], 0, [mat])
-    kemer(R, 'EX_Folyo'); kemer(R-.12, IC)
-    [k(((X0+X1)/2, s*(R-.06), (Z0+.0)/2+.18), (X1-X0, .12, Z0-.30), 'EX_Beyaz') for s in (-1, 1)]
-    zemin([(X0, -R+.1), (X1, -R+.1)] + [(X1+(R-.1)*S(pi*i/14), -(R-.1)*C(pi*i/14)) for i in range(15)] + [(X1, R-.1), (X0, R-.1)], alt=.05, mat='MB_Zemin' if 0 else IC)
-    k((-.35, 0, ZF+.012), (3.2, 2.5, .02), TU)   # halı
+    kemer(R+.02, 'EX_Folyo')
+    [k(((X0+X1)/2, s*(R+.02), (Z0+.0)/2+.18), (X1-X0, .06, Z0-.30), 'EX_Beyaz') for s in (-1, 1)]
+    zemin([(X0, -R+.1), (X1, -R+.1)] + [(X1+(R-.1)*S(pi*i/14), -(R-.1)*C(pi*i/14)) for i in range(15)] + [(X1, R-.1), (X0, R-.1)], ust=ZF-.03, alt=.05, mat=KO)
     # ön cam kubbe ve kaburgalar
     m_, q_ = 14, 9; V = []; F = []
     for j in range(q_+1):
@@ -255,29 +254,11 @@ def modul_lounge():
         for i in range(m_): a0, a1 = -pi/2+pi*i/m_, -pi/2+pi*(i+1)/m_; boru((X1+R*C(e)*C(a0), R*C(e)*S(a0), Z0+R*S(e)), (X1+R*C(e)*C(a1), R*C(e)*S(a1), Z0+R*S(e)), .03 if e else .05)
     duvar([(X1+R*S(pi*i/14), -R*C(pi*i/14)) for i in range(15)], .05, Z0, 'EX_Beyaz')
     # arka duvar, kapak, basamak, ayaklar
-    mesh('arka', yay_(R, X0), [tuple(range(n+1))], [[(0, 0)]*(n+1)], 0, ['EX_Beyaz'], smooth=False); mesh('arka2', yay_(R-.12, X0+.1), [tuple(range(n+1))], [[(0, 0)]*(n+1)], 0, [IC], smooth=False); k((X0+.05, 0, .5), (.12, 2*R-.1, .92), 'EX_Beyaz')
+    mesh('arka', yay_(R, X0), [tuple(range(n+1))], [[(0, 0)]*(n+1)], 0, ['EX_Beyaz'], smooth=False); k((X0+.02, 0, .5), (.06, 2*R-.1, .92), 'EX_Beyaz')
     k((X0-.04, 0, ZF+1.05), (.14, 1.16, 2.14), AL); k((X0-.10, 0, ZF+1.05), (.10, .98, 1.96), 'EX_Beyaz'); torus('cark', .16, .018, 20, 8, [TU]).location = (0, 0, 0); bpy.context.object.rotation_euler = (0, pi/2, 0); bpy.context.object.location = (X0-.19, 0, ZF+1.1)
-    k((X0+.13, 0, ZF+1.05), (.10, 1.06, 2.04), AL); [k((X0-.35-i*.40, 0, ZF-.06-i*.13), (.42, 1.3, .06), 'EX_Tel') for i in range(2)]; k((X0-.03, .95, 1.5), (.10, .26, .36), KO); k((X0-.085, .95, 1.55), (.01, .18, .16), EK)
+    [k((X0-.35-i*.40, 0, ZF-.06-i*.13), (.42, 1.3, .06), 'EX_Tel') for i in range(2)]; k((X0-.03, .95, 1.5), (.10, .26, .36), KO); k((X0-.085, .95, 1.55), (.01, .18, .16), EK)
     for x in (-2.3, .6):
         for s in (-1, 1): boru((x, s*1.7, .12), (x, s*2.25, -.45), .06, AL, 12); lathe('ayak%d' % random.randrange(9**9), [(.0001, .10, 0), (.30, .06, .5), (.26, 0, 1)], 16, [AL], x0=(x, s*2.25, -.52))
-    # koltuklar: alçak, kolçaklı
-    for s in (-1, 1):
-        x, y = -.15, s*.82
-        k((x, y, ZF+.36), (.74, .66, .16), 'EX_Turuncu'); k((x-.40, y, ZF+.78), (.15, .66, .82), 'EX_Turuncu', ry=-.24); k((x-.52, y, ZF+1.24), (.12, .44, .20), 'EX_Turuncu', ry=-.24)
-        for e in (-1, 1): k((x-.02, y+e*.39, ZF+.60), (.66, .07, .05), KO); boru((x+.26, y+e*.39, ZF), (x+.26, y+e*.39, ZF+.58), .02); boru((x-.30, y+e*.39, ZF), (x-.36, y+e*.39, ZF+.60), .02)
-    lathe('sehpa', [(.0001, .44, 0), (.27, .44, .3), (.27, .41, .5), (.03, .40, .6), (.03, .03, .8), (.18, 0, 1)], 24, ['EX_Beyaz'], x0=(.55, 0, ZF)); lathe('kupa', [(.035, 0, 0), (.04, .09, .5), (.034, .09, .7), (.03, .01, 1)], 14, [KO], x0=(.60, .10, ZF+.44)); k((.48, -.08, ZF+.455), (.20, .14, .025), TU, rz=.3)
-    # yan raflar: solda radyo (ayrı model), sağda kitaplar
-    for s in (-1, 1): k((-1.15, s*2.02, ZF+.42), (2.1, .50, .84), 'EX_Beyaz'); k((-1.15, s*2.02, ZF+.86), (2.16, .54, .04), KO); [k((-1.85+j*.70, s*1.765, ZF+.42), (.62, .012, .70), IC) for j in range(3)]; [k((-1.85+j*.70, s*1.755, ZF+.66), (.16, .02, .025), AL) for j in range(3)]
-    # AETHER9 WORLD RADIO alıcısı
-    rx, ry, rz_ = -1.05, 2.02, ZF+.88
-    k((rx, ry, rz_+.19), (.74, .32, .34), 'EX_Koyu'); k((rx, ry-.165, rz_+.19), (.70, .012, .30), AL); k((rx-.10, ry-.174, rz_+.265), (.44, .010, .085), EK); k((rx-.10, ry-.180, rz_+.265), (.006, .006, .080), TU)
-    k((rx+.235, ry-.174, rz_+.19), (.17, .010, .26), 'EX_Tel'); k((rx, ry, rz_+.372), (.30, .05, .03), KO)
-    for i, r_ in ((-.27, .038), (-.14, .026), (-.05, .026), (.06, .038)): o = lathe('dg%d' % int(i*100), [(.0001, .034, 0), (r_, .034, .4), (r_, 0, 1)], 20, [KO], x0=(0, 0, 0)); o.rotation_euler = (pi/2, 0, 0); o.location = (rx+i, ry-.170, rz_+.115)
-    for s in (-1, 1): k((rx+s*.30, ry, rz_+.01), (.05, .26, .02), KO)
-    x = -1.95
-    while x < -.55: w = random.uniform(.03, .06); hh = random.uniform(.20, .29); k((x, -2.08, ZF+.88+hh/2), (w*.92, .20, hh), random.choice([TU, KO, 'EX_Beyaz', AL, IC])); x += w
-    boru((-2.25, 1.95, ZF+.88), (-2.25, 1.95, ZF+1.35), .012, AL); lathe('abajur', [(.15, 0, 0), (.09, .22, 1)], 20, [IS], x0=(-2.25, 1.95, ZF+1.28)); lathe('ayakl', [(.0001, .02, 0), (.09, .02, .5), (.09, 0, 1)], 18, [KO], x0=(-2.25, 1.95, ZF+.88))
-    [k((-1.6+i*1.3, 0, Z0+R-.20), (.8, .14, .04), IS) for i in range(2)]; [boru((X0+.2, s*1.9, Z0+1.42), (X1, s*1.9, Z0+1.42), .022, TU) for s in (-1, 1)]
     yaz('SM_MB_LOUNGE_Modul')
 def parcalar():
     yeni(); k((0, 0, 1.2), (.10, 1.86, 2.42), 'EX_Beyaz'); [k((.06, 0, z), (.03, 1.6, .08), AL) for z in (.35, 1.2, 2.05)]; k((.07, 0, 1.72), (.02, .46, .34), CA); torus('v', .16, .02, 18, 6, [TU]).rotation_euler = (0, pi/2, 0); bpy.context.scene.objects['v'].location = (.12, 0, 1.15); yaz('SM_MB_Kapak')

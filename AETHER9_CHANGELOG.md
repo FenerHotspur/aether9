@@ -1,6 +1,20 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
+## v19 (in work, 2026-12-23)
+### Added
+- Five campaigns with safe saving: checked writes, three copies, recovery, copy, delete and undo.
+- Photo mode (F9).
+- World radio with original, licensed and public-domain music. One small line with two turning reels.
+- Observation lounge rebuilt: baked light, real furniture (CC0), cups and chess pieces that can be picked up and fall at lunar speed.
+- Letters from home: eleven letters that arrive after real flights and finds.
+- Meteoroids: impact flashes on the Moon and streaks below in Earth orbit, about one every 30 minutes.
+- Meridian Station, Moonbase, cargo flights and lunar rover.
+
+### Changed
+- The propellant panel on Meridian shows the real tank levels. It used to be a picture.
+- Base buildings have riveted panels, crinkled foil and dust near the ground.
+
 ## 2026-12-22 - Demo_v18
 ### Added
 - The complete expedition: launch, orbit, departure burn, cruise, lunar orbit, landing, surface walk, ascent, docking, way home, re-entry. Saved at each stage.

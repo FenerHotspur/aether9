@@ -497,10 +497,12 @@ void AA9SurfaceAstronaut::TickMove(float Dt)
 			if (D.Size2D() > 150.0) { Move = FVector2D(FMath::Abs(Off) < 45.f ? 1.0 : 0.2, 0.0); bRun = true; }
 			if (bNow) { bUse = true; }
 			// Yapıya takılırsa yanından dolaşır; 8 s ilerleyemezse taşınır ve sayılır.
-			if (FVector::Dist2D(GetActorLocation(), LastPilotAt) > 60.0 || D.Size2D() < 170.0) { LastPilotAt = GetActorLocation(); Stuck = 0.f; }
+			// İlerleme hedefe kalan uzaklıkla ölçülür: bir yapının içinde sağa sola gidip gelmek ilerleme sayılmaz.
+			if (FVector::Dist2D(To, LastPilotAt) > 60.0) { LastPilotAt = To; PilotBest = 1.0e12; Stuck = 0.f; }
+			if (D.Size2D() < PilotBest - 60.0) { PilotBest = D.Size2D(); Stuck = 0.f; }
 			Stuck += Dt;
 			if (Stuck > 1.2f) { Move.Y = FMath::Fmod(Clock, 9.f) < 4.5f ? 1.0 : -1.0; }
-			if (Stuck > 8.f) { FVector P, N; if (Ground(To - D.GetSafeNormal2D() * 60.0, P, N)) { TeleportTo(P + FVector(0, 0, 110), GetActorRotation(), false, true); ++Teleports; UE_LOG(LogA9Expedition, Warning, TEXT("[A9] Üs pilotu taşındı (%d)"), Teleports); } Stuck = 0.f; }
+			if (Stuck > 8.f) { FVector P, N; if (Ground(To - D.GetSafeNormal2D() * 60.0, P, N)) { TeleportTo(P + FVector(0, 0, 110), GetActorRotation(), false, true); ++Teleports; UE_LOG(LogA9Expedition, Warning, TEXT("[A9] Üs pilotu taşındı (%d): kalan %.0f cm, %s"), Teleports, D.Size2D(), *To.ToCompactString()); } Stuck = 0.f; }
 		}
 	}
 	else if (ExPilotOn() && TickFarPilot(Dt, Move, bRun)) {}
@@ -792,8 +794,17 @@ int32 AA9SurfaceAstronaut::FindInReach() const
 	return M < 3.4 ? I : -1;
 }
 
+bool AA9SurfaceAstronaut::AtOldLeg() const
+{
+	if (Far || (!bVisit && !Base)) { return false; }
+	const FA9MoonSite* Old = nullptr;
+	for (const FA9MoonSite& S : A9LunarMemory::Get().Sites) { if (S.bStageLeft && (!Old || S.Id < Old->Id)) { Old = &S; } }
+	return Old && FVector::Dist2D(GetActorLocation(), Old->Location) < 540.0;
+}
+
 FString AA9SurfaceAstronaut::LivingPrompt() const
 {
+	if (AtOldLeg()) { return TEXT("E: Look at the landing leg"); }
 	if (const int32 F = FindInReach(); F >= 0) { return FString::Printf(TEXT("E: %s"), A9LunarMemory::Finds()[F].Prompt); }
 	if (Rover && Rover->IsReady() && FVector::Dist2D(GetActorLocation(), Rover->GetActorLocation()) < 260.0) { return TEXT("E: Drive the rover"); }
 	if (!Rover && !bCarrying && FVector::Dist2D(GetActorLocation(), StowAt) < 240.0) { return TEXT("E: Unfold the rover"); }
@@ -805,6 +816,14 @@ FString AA9SurfaceAstronaut::LivingPrompt() const
 bool AA9SurfaceAstronaut::UseLiving()
 {
 	auto Tell = [this](const FString& T, float S) { Note = T; NoteUntil = Clock + S; };
+	if (AtOldLeg())
+	{
+		Tell(TEXT("Scratched into the leg with a hammer, in square capitals:\nNORA. YOU CAN SEE EVERYONE FROM HERE AND NO ONE IS SHOUTING.   T.M.  1969"), 16.f);
+		FA9LunarMemoryRecord& M = A9LunarMemory::Get();
+		if (!M.bLegRead) { M.bLegRead = true; A9LunarMemory::Save(); }
+		UE_LOG(LogA9Expedition, Display, TEXT("[A9] İniş ayağındaki yazı okundu"));
+		return true;
+	}
 	if (const int32 F = FindInReach(); F >= 0)
 	{
 		const FA9Find& Find = A9LunarMemory::Finds()[F];
@@ -886,12 +905,23 @@ bool AA9SurfaceAstronaut::DriveTo(float Dt, const FVector& To, double StopM, FVe
 		Near = Along;
 		Via = K.Key - FVector::CrossProduct(FVector::UpVector, Line) * (Side >= 0.0 ? 1.0 : -1.0) * (K.Value + 420.0);
 	}
+	AroundLeft -= Dt;
+	if (AroundLeft > 0.f) { Via = Around; if (FVector::Dist2D(From, Around) < 350.0) { AroundLeft = 0.f; } }
 	const FVector D = Via - From;
 	const float Off = FMath::FindDeltaAngleDegrees(static_cast<float>(Rover->GetHeading()), static_cast<float>(D.Rotation().Yaw));
 	const double Want = FMath::Clamp((M - StopM) * 40.0, 0.0, FMath::Abs(Off) > 35.f ? 150.0 : 360.0);
 	// Engel: 2 s geri çık, sonra yana kırarak dene.
-	if (Rover->WasBlocked() && Stuck <= 0.f) { Stuck = 6.f; UE_LOG(LogA9Expedition, Display, TEXT("[A9] Ay aracı durdu: %s"), *Rover->BlockText); }
-	if (Stuck > 0.f) { Stuck -= Dt; Move = FVector2D(Stuck > 2.6f ? -0.9 : 0.9, Stuck > 2.6f ? 0.0 : (FMath::Fmod(ExploreTime, 40.f) < 20.f ? 1.0 : -1.0)); return false; }
+	if (Rover->WasBlocked() && Stuck <= 0.f)
+	{
+		// Aynı yolu yeniden denemek yerine engelin yanından geçer; olmazsa daha geniş, üç denemede bir öbür yandan.
+		Stuck = 6.f;
+		const FVector Fwd = (To - From).GetSafeNormal2D(), Right = FVector::CrossProduct(FVector::UpVector, Fwd);
+		Around = From + Right * ((Blocks / 3) % 2 ? -1.0 : 1.0) * (900.0 + 500.0 * (Blocks % 3)) + Fwd * 250.0;
+		AroundLeft = 26.f;
+		++Blocks;
+		UE_LOG(LogA9Expedition, Display, TEXT("[A9] Ay aracı durdu: %s, dolaşma %d"), *Rover->BlockText, Blocks);
+	}
+	if (Stuck > 0.f) { Stuck -= Dt; if (Stuck < 2.6f) { Stuck = 0.f; } else { Move = FVector2D(-0.9, 0.0); return false; } }
 	Move = FVector2D(FMath::Clamp((Want - Rover->GetSpeed()) / 60.0, -1.0, 1.0), FMath::Clamp(Off / 22.f, -1.f, 1.f));
 	return M < StopM + 0.6 && FMath::Abs(Rover->GetSpeed()) < 35.0;
 }
@@ -915,7 +945,7 @@ bool AA9SurfaceAstronaut::TickFarPilot(float Dt, FVector2D& Move, bool& bRun)
 		// Ay aracı katıdır: aradaysa çevresinden dolaşılır.
 		const FVector2D Me(GetActorLocation() - CraftGround), Go(At - CraftGround);
 		const double T = FMath::Clamp(-FVector2D::DotProduct(Me, Go - Me) / FMath::Max((Go - Me).SizeSquared(), 1.0), 0.0, 1.0);
-		if ((Me + (Go - Me) * T).Size() < 640.0 && Go.Size() > 700.0) { Yaw = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(Me.Y, Me.X))) + 78.f * (FVector2D::CrossProduct(Me, Go) >= 0.0 ? 1.f : -1.f); Move = FVector2D(1.0, 0.0); bRun = true; return false; }
+		if ((Me + (Go - Me) * T).Size() < FMath::Min(640.0, Me.Size() - 25.0) && Go.Size() > 700.0) { Yaw = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(Me.Y, Me.X))) + 78.f * (FVector2D::CrossProduct(Me, Go) >= 0.0 ? 1.f : -1.f); Move = FVector2D(1.0, 0.0); bRun = true; return false; }
 		Move = FVector2D(FMath::Abs(Off) < 45.f ? 1.0 : 0.2, 0.0);
 		bRun = true;
 		Stuck += Dt;
@@ -936,6 +966,13 @@ bool AA9SurfaceAstronaut::TickFarPilot(float Dt, FVector2D& Move, bool& bRun)
 		if (!Rover) { if (Walk(StowAt + (StowAt - CraftGround).GetSafeNormal2D() * 90.0, 120.0)) { DeployRover(); } return true; }
 		if (!Rover->IsReady()) { return true; }
 		if (Walk(Rover->GetActorLocation(), 235.0)) { EnterRover(); ExploreTime = 0.f; Stuck = 0.f; }
+		return true;
+	}
+	// E tuşu önce araca biner: aracın dibindeyse işe basmadan önce birkaç adım uzaklaşır.
+	if (bNow && Rover && FVector::Dist2D(Rover->GetActorLocation(), GetActorLocation()) < 380.0)
+	{
+		const FVector R0 = Rover->GetActorLocation(), Side = (FVector::Dist2D(To, R0) > 420.0 ? To - R0 : GetActorLocation() - R0).GetSafeNormal2D();
+		Walk(R0 + Side * 520.0, 60.0);
 		return true;
 	}
 	Walk(To, 150.0);

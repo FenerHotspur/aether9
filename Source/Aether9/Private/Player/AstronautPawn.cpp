@@ -718,6 +718,8 @@ void AAstronautPawn::RecenterHead()
 	bRecentering = true;
 }
 
+void AAstronautPawn::ResetHead() { SnapHeadTo(0.f, RestHeadPitch); }
+
 void AAstronautPawn::SnapHeadTo(float Yaw, float Pitch)
 {
 	if (bMenuLook || bQuickFocusAiming || bQuickFocusReturning)

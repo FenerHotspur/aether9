@@ -113,11 +113,46 @@ UStaticMeshComponent* AA9OrbitalStation::Part(const TCHAR* Name, USceneComponent
 	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	// İç mekân 2. kanalda: gövde gölgesi içeri düşmediği için 75 000 lux'lük güneş duvarları yakıyordu. İçeriyi yalnız kendi lambaları aydınlatır.
 	const FString Kind(Name);
-	const bool bRoom = Kind.StartsWith(TEXT("Ic_")) || Kind.StartsWith(TEXT("Esya_")) || Kind.StartsWith(TEXT("Kapak")) || Kind.StartsWith(TEXT("Kasa"));
+	const bool bRoom = Kind.StartsWith(TEXT("Ic_")) || Kind.StartsWith(TEXT("Esya_")) || Kind.StartsWith(TEXT("Kapak")) || Kind.StartsWith(TEXT("Kasa")) || Kind == TEXT("Ibre") || Kind == TEXT("Kol") || Kind.StartsWith(TEXT("Lamba"));
 	C->SetLightingChannels(!bRoom, !bRoom, bRoom);
 	C->bReceivesDecals = false;
 	C->RegisterComponent();
 	return C;
+}
+
+void AA9OrbitalStation::FuelPanel(float Dt)
+{
+	// Pano dokusu 1024 x 512 piksel, 190 x 95 cm; Tools/a9_is_doku.py hücre 40 ile aynı ölçüler.
+	constexpr double Cm = 190.0 / 1024.0;
+	auto PxAt = [](double Px, double Py, double Out) { return FVector((Px - 512.0) * Cm, -755.4 + Out, 15.0 + (256.0 - Py) * Cm); };
+	if (Dial.Num() == 0)
+	{
+		for (int32 i = 0; i < 5; ++i) { Dial.Add(Part(TEXT("Ibre"), nullptr, FTransform(FRotator::ZeroRotator, PxAt(i < 4 ? 125 + i * 200 : 915, 165, 0.5), FVector(i < 4 ? 1.0 : 0.93, 1.0, 1.0)))); }
+		for (int32 i = 0; i < 6; ++i) { Lever.Add(Part(TEXT("Kol"), nullptr, FTransform(PxAt(90 + i * 130, 430, 0.1)))); }
+		for (int32 i = 0; i < 3; ++i) { Lamp.Add(Part(*FString::Printf(TEXT("Lamba%d"), i + 1), nullptr, FTransform(PxAt(920, 308 + i * 50, 0.3)))); }
+		for (TArray<TObjectPtr<UStaticMeshComponent>>* L : { &Dial, &Lever, &Lamp }) { for (UStaticMeshComponent* C : *L) { C->SetCastShadow(false); } }
+	}
+	const FA9StationRecord& R = Rec();
+	const float Depot = R.TankKg / A9Station::TankMax(R), Ship = ShipKg ? *ShipKg / FMath::Max(ShipMax, 1.f) : 0.f;
+	if (bPumping) { PurgeLeft = 5.f; } else { PurgeLeft = FMath::Max(0.f, PurgeLeft - Dt); }
+	const bool bPurge = !bPumping && PurgeLeft > 0.f;
+	// Hat basıncı: pompa çalışırken 11 bar çevresinde titrer, boşaltmada düşer, sonra depo basıncı 2 bar.
+	const float Line = bPumping ? 11.f + 0.35f * FMath::PerlinNoise1D(Clock * 5.f) : (bPurge ? 4.f : 2.f);
+	const float Want[5] = { Depot, Depot, Ship, Ship, Line / 20.f };
+	for (int32 i = 0; i < 5; ++i)
+	{
+		DialAt[i] = FMath::FInterpTo(DialAt[i], FMath::Clamp(Want[i], 0.f, 1.f), Dt, 3.f);
+		Dial[i]->SetRelativeRotation(FRotator(-(135.f + 270.f * DialAt[i]), 0, 0));
+	}
+	const bool On[6] = { bPumping, bPumping, bPumping, bPumping, bPurge, bPumping };
+	for (int32 i = 0; i < 6; ++i)
+	{
+		LeverAt[i] = FMath::FInterpConstantTo(LeverAt[i], On[i] ? 30.f : -30.f, Dt, 420.f);
+		Lever[i]->SetRelativeRotation(FRotator(LeverAt[i], 90.f, 0));
+	}
+	Lamp[0]->SetVisibility(true);
+	Lamp[1]->SetVisibility(bPumping);
+	Lamp[2]->SetVisibility(Ship >= 0.999f);
 }
 
 FTransform AA9OrbitalStation::SlotAt(int32 I)
@@ -576,6 +611,7 @@ void AA9OrbitalStation::Tick(float DeltaSeconds)
 			Save();
 		}
 	}
+	FuelPanel(Dt);
 	if (ServiceT >= 0.f)
 	{
 		ServiceT += Dt / 6.f;

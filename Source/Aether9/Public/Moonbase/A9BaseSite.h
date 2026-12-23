@@ -56,6 +56,7 @@ public:
 	bool LoungePlace(FVector& OutAt) const;
 	class AA9Lounge* GetLounge() const { return Lounge; }
 	FA9BaseRecord& Rec() const;
+	void CrewTest(const TArray<FString>& Args);
 
 private:
 	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares };
@@ -67,6 +68,17 @@ private:
 		FVector P = FVector::ZeroVector;
 		double Yaw = 0.0, Speed = 0.0, Roll = 0.0;
 	};
+	// ---- mürettebat (A9BaseCrew.cpp) ----
+	struct FCrew { class AA9CrewMember* Man = nullptr; int32 At = -1, Line = 0; float Stay = 0.f, Fix = 0.f, Shy = 0.f, Air = 0.f, NoParts = 0.f; bool bMet = false, bLanding = false, bTest = false; };
+	bool CrewBelongs(int32 I) const;
+	FVector CrewSpot(int32 I, double& OutYaw) const;
+	void TickCrew(float Dt);
+	void CrewNext(int32 I, int32 Job);
+	FString CrewWords(int32 I);
+	void EndCrew();
+	FCrew Crew[3];
+	float CrewQuiet = 6.f;
+
 	struct FCarry { int32 Crate = -1; int32 Step = 0; float T = 0.f; FVector To = FVector::ZeroVector; };
 
 	UStaticMeshComponent* Part(const TCHAR* Mesh, USceneComponent* Parent = nullptr, bool bSolid = false);

@@ -1,0 +1,69 @@
+# Material and light guide
+
+Method taken from studying Half-Life 2 (Valve, 2004). We use its methods, never its textures, models, logos, names or layouts.
+Every new room, vehicle or prop is checked against the list at the end.
+
+## What the study found
+
+| Lesson | Who said it | What it means in Aether9 |
+| --- | --- | --- |
+| Bounce light is solved offline and stored in low-resolution light maps, about 4 inches per texel | Valve, SIGGRAPH 2006 course notes | Closed rooms are baked with Cycles (`Tools/a9_ln_mesh.py`). Shadows from the Sun stay real time |
+| Characters take light from six-sided samples of the room, so they belong in it | Same notes | Loose props and crew sample the room, not a flat grey fill |
+| Highlights are kept dim and broad, stronger at grazing angles | Same notes | Roughness below 0.2 only for glass, lacquer and wet or polished metal |
+| Physics sounds need material pairs and separate sounds for hitting and scraping | Jay Stelly, commentary 1 | One table of materials decides sound, bounce and friction |
+| Small things were made movable on purpose, to set the expectation that the world is physical | David Sawyer, commentary 116 | Anything a hand can lift should be liftable, or fixed down for a visible reason |
+| Models tuned to look good alone looked wrong in the world. Following real light looked worse alone and right everywhere | Ken Birdwell, commentary 275 | Judge a prop inside the game, never in a viewer |
+| A quiet task after an intense one resets the player | David Speyrer, commentary 104 | The lounge, the radio and the letters come after landings, not before |
+| Few sounds at a time, mixed by priority | Kelly Bailey, commentary 7 | Alarm, then crew voice, then machine, then music |
+| Players miss even a giant tower until something moves toward it | Eric Kirchmer, commentary 134 | Lead the eye with one moving or lit thing per view |
+| Control is almost never taken from the player | Bill Van Buren, commentary 146 | No cutscene where a player could walk instead |
+| Training works when failing costs nothing | Jay Stelly, GDC 2006 | First use of any tool happens in a safe place |
+| Photographs were reworked before use, and small overlooked details were valued | Raising the Bar, through a secondary summary | Scanned CC0 assets are retinted and regraded to our palette |
+| Warm outdoor light against artificial indoor light, with the usual palette reversed | Same summary | Outside is hard and neutral. Inside is warm. Red is kept for things a person touches |
+
+Sources: valvesoftware.com/publications, combineoverwiki.net developer commentary, gamedeveloper.com report on Stelly's talk, artsee.cc on the art book.
+The last one is a translated paraphrase, so treat its wording as approximate.
+
+## Materials
+
+One name, one look, one sound, everywhere in the game.
+
+| Material | Where | Roughness | Sound |
+| --- | --- | --- | --- |
+| Painted aluminium | Hulls, wall panels | 0.42 to 0.60 | Short, dull |
+| Bare aluminium | Handles, frames | 0.30 to 0.45 | Ring, 0.3 s |
+| Insulation foil | Outside only | 0.20 to 0.45, wrinkled | Crackle, through the glove |
+| Lacquer | Consoles, lounge | 0.18 to 0.25 | Knock |
+| Leather | Seats | 0.45 to 0.65 | Creak |
+| Ceramic | Cups | 0.15 to 0.30 | Clink, 0.07 s |
+| Stone | Chess pieces, samples | 0.40 to 0.70 | Tick, 0.01 s |
+| Printed regolith | Base shells | 0.90 | None in vacuum |
+
+Outside there is no air. A sound is heard only through the suit: low and muffled.
+
+## Checklist
+
+1. Does the room have one main light, and does the eye go where it should?
+2. Is indirect light baked, and do loose things take it from the room?
+3. Can every visible surface be named from the table?
+4. Does each thing within reach move, or show why it cannot?
+5. Does dirt or wear have a cause: a hand, a boot, dust, exhaust?
+6. Was it judged in the game, at the real exposure, on the RX 560X?
+7. Is there something that could be removed?
+
+## Work order (owner's request, 2026-12-23)
+
+All eight are wanted. A line is marked done only after it has run in the game.
+
+| # | Rule | First place | Then | State |
+| --- | --- | --- | --- | --- |
+| 1 | Things can be touched | Lounge cups and chess pieces | Base tools, rock samples outside | Written, not tested |
+| 2 | One material table for look, sound and friction | Lounge ceramic and stone | Footsteps, switches, hatches, everything | Table written, code only in the lounge |
+| 3 | Baked room light | Lounge | Base buildings, then the station | Lounge draft, not tested |
+| 4 | One moving or lit thing leads the eye | Base beacon and rover lamps | Station approach, crater mission | Not started |
+| 5 | The player keeps control | Crew speech | All later scenes | Not started |
+| 6 | Movement tells the story | Crew turn, make room, hand over a cup | Hard landing reactions | Not started |
+| 7 | First try costs nothing | Every new tool | Rescue training | Not started |
+| 8 | Marks have a cause | Boot dust at airlocks, worn handles | The 1969 landing site seen in 2029 | Not started |
+
+A gauge, lever or lamp that a player can read must show a real value. The painted propellant panel on Meridian broke this rule and is being replaced with moving parts.

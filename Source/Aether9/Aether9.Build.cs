@@ -25,6 +25,7 @@ public class Aether9 : ModuleRules
 		PublicDependencyModuleNames.AddRange(new string[]
 		{
 			"Core",
+			"ImageCore",
 			"CoreUObject",
 			"Engine",
 			"InputCore",

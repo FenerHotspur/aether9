@@ -62,6 +62,8 @@ public:
 	void SetHurry(bool bOn) { bHurry = bOn; }
 	FString DebugText() const;
 	const FA9TrajectorySimulation& GetSim() const { return Sim; }
+	/** Yerel çerçeve (dünya eksenleri) -> eylemsiz: X ilerleme, Z referans cisimden yukarı. */
+	FQuat LocalFrame(bool& bMoon) const;
 
 private:
 	struct FDebris { TWeakObjectPtr<UStaticMeshComponent> Mesh; FVector Vel = FVector::ZeroVector; FRotator Spin = FRotator::ZeroRotator; float Age = 0.f; };
@@ -115,8 +117,6 @@ private:
 	void TickCamera(float Dt);
 	void TickSound(float Dt);
 	void Puff(const FVector& P, const FVector& V, float Life, float R0, float R1, float Alpha, float Heat, bool bSite);
-	/** Yerel çerçeve (dünya eksenleri) -> eylemsiz: X ilerleme, Z referans cisimden yukarı. */
-	FQuat LocalFrame(bool& bMoon) const;
 	bool NeedSwitch(const TCHAR* Id, const TCHAR* Title, FLines& Out, float& Timer, int32 OnPosition = 1);
 	FString PointAt(const ABaseCockpitSwitch* Sw) const;
 	/** Yanma yönü hatası: elle uçuşta çubukla sıfırlanır; derece. */

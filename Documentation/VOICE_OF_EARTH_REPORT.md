@@ -73,7 +73,17 @@ A Satie score was left out because its typesetting is CC BY-SA. A Beethoven and 
 
 ## Tests
 
-@@RADYO_TEST@@
+Editor build, 2026-12-23, scenario `rd1`, 1280 x 720.
+
+| Measure | Radio off | Radio on |
+| --- | --- | --- |
+| Average FPS | 114.0 | 114.6 |
+| 1 % low | 88.8 | 92.2 |
+| Process memory | About 2,937 MB | The same |
+
+Tuning, tracks, volume and stations without permission (shown as information only) were run by script. Nobody has judged the sound by ear yet.
+
+The large panel was replaced the same night by one small line with two turning reels, as the owner asked. It was seen working in scenario `ln2`.
 
 ## Missing
 

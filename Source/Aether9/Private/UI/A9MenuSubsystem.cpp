@@ -36,6 +36,7 @@
 #include "Mission/A9MissionProgram.h"
 #include "Mission/A9StoryLoopSubsystem.h"
 #include "Moonbase/A9BaseSite.h"
+#include "Photo/A9PhotoSubsystem.h"
 #include "Player/A9HelmetSubsystem.h"
 #include "Player/AstronautPawn.h"
 #include "Scalability.h"
@@ -289,6 +290,13 @@ void UA9MenuSubsystem::ActionContinue()
 	// İlk açılış + kayıt: yörünge daha önce uçuldu, motorlu alçalmadan devam edilir.
 	if (UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>()) { Program->Select(UA9MissionProgram::Find(TEXT("Approach"))); }
 	StartSession(false);
+}
+
+void UA9MenuSubsystem::ActionPhoto()
+{
+	if (!bPausedMenu) { return; }
+	HideMenu();
+	if (UA9PhotoSubsystem* Photo = GetWorld()->GetSubsystem<UA9PhotoSubsystem>()) { Photo->Open(); }
 }
 
 void UA9MenuSubsystem::ActionContinueExpedition()
@@ -1142,6 +1150,7 @@ void UA9MenuSubsystem::Tick(float DeltaTime)
 		return;
 	}
 	if (const UA9FilmSubsystem* Films = World->GetSubsystem<UA9FilmSubsystem>(); Films && Films->IsPlaying()) { return; }   // odak filmde
+	if (const UA9PhotoSubsystem* Photo = World->GetSubsystem<UA9PhotoSubsystem>(); Photo && Photo->IsActive()) { return; }   // Esc fotoğraf modunu kapatır
 	if (IsMenuOpen())
 	{
 		KeepFocus();

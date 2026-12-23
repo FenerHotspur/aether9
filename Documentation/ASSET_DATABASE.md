@@ -47,6 +47,14 @@ Triangles in the game are for one copy, nearest distance, rounded. Memory was me
 | [Ratchet Wrench](https://polyhaven.com/a/ratchet_wrench) | John Hutcheson | CC0 1.0, free | 2K / - | 8796 / - | - | Kept for the lunar base | 3 Downloaded |
 | [Old Military Compressor](https://polyhaven.com/a/old_military_compressor) | Brian Speight | CC0 1.0, free | 2K / - | 79042 / - | - | Kept for the lunar base | 3 Downloaded |
 | [Utility Box 01](https://polyhaven.com/a/utility_box_01) | James Ray Cock | CC0 1.0, free | 2K / - | 4404 / - | - | Kept for the lunar base | 3 Downloaded |
+| [Mid Century Lounge Chair](https://polyhaven.com/a/mid_century_lounge_chair) | Kuutti Siitonen | CC0 1.0, free | 2K / 256 to 1024 | - / - | one shared mesh | Lounge, two chairs | 5 Integrated (editor) |
+| [Coffee Table Round 01](https://polyhaven.com/a/coffee_table_round_01) | Ulan Cabanilla | CC0 1.0, free | 2K / 256 to 1024 | - / - | one shared mesh | Lounge table | 5 Integrated (editor) |
+| [Modern Ceiling Lamp 01](https://polyhaven.com/a/modern_ceiling_lamp_01) | James Ray Cock | CC0 1.0, free | 2K / 256 to 1024 | - / - | one shared mesh | Lounge lamps | 5 Integrated (editor) |
+| [Chess Set](https://polyhaven.com/a/chess_set) | Riley Queen | CC0 1.0, free | 2K / 256 to 1024 | - / - | one shared mesh | Lounge, pieces can be picked up | 5 Integrated (editor) |
+| [Ceramic Vase 01](https://polyhaven.com/a/ceramic_vase_01) | James Ray Cock | CC0 1.0, free | 2K / 256 to 1024 | - / - | one shared mesh | Lounge cabinet | 5 Integrated (editor) |
+| [Potted Plant 04](https://polyhaven.com/a/potted_plant_04) | James Ray Cock | CC0 1.0, free | 2K / 256 to 1024 | - / - | one shared mesh | Lounge cabinet | 5 Integrated (editor) |
+| [Wall Clock](https://polyhaven.com/a/wall_clock) | PierreB3D | CC0 1.0, free | 2K / 256 to 1024 | - / - | one shared mesh | Lounge wall | 5 Integrated (editor) |
+| [Tea Set 01](https://polyhaven.com/a/tea_set_01) | James Ray Cock, Rico Cilliers, Jurita Burger | CC0 1.0, free | 2K / 256 to 1024 | - / - | one shared mesh | Lounge, cups can be picked up | 5 Integrated (editor) |
 | [ambientCG Metal032](https://ambientcg.com/view?id=Metal032) | Lennart Demes | CC0 1.0, free | 2K / - | - / - | mips | Kept for later surfaces | 3 Downloaded |
 | [ambientCG Fabric061](https://ambientcg.com/view?id=Fabric061) | Lennart Demes | CC0 1.0, free | 2K / - | - / - | mips | Kept for later surfaces | 3 Downloaded |
 | [ambientCG Fabric036](https://ambientcg.com/view?id=Fabric036) | Lennart Demes | CC0 1.0, free | 2K / - | - / - | mips | Kept for later surfaces | 3 Downloaded |

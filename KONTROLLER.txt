@@ -244,6 +244,20 @@ ISTASYON, AY USSU, YASAYAN AY (Demo_v19)
       E                        Ay aracini indir, bin, in      W S A D / sol cubuk  sur
 
 ------------------------------------------------------------------------------
+FOTOGRAF, RADYO, SEYIR ODASI, KARIYERLER, MEKTUPLAR (Demo_v19)
+------------------------------------------------------------------------------
+  F9 ya da duraklat > Photo Mode         Ucusu durdurur; kamera serbest gezer. Resimler: Belgeler/Aether9/Photos
+  J                                      Dunya radyosu: tek kucuk satir. Oklar: kanal ve ses, Enter: ac / kapat
+  U                                      Radyoyu hemen ac ya da kapat
+  Seyir odasi (Ay ussu, Observation Lounge)
+      E / A                Otur, kalk       A / D             Obur koltuk
+      L (kumanda: Y)       Isiklar          Fare / sag cubuk  Bak
+      Sol tik / RT         Fincani ya da satranc tasini al, birak
+      Sag tik / LT         Hafifce it       Fare tekeri       Yaklastir, uzaklastir
+  MENU > Play Game > Campaigns           Bes ayri kariyer: kaydet, yukle, kopyala, sil, geri al
+  MENU > Letters From Home               Evden mektuplar. Ucuslarini yaptikca gelir
+
+------------------------------------------------------------------------------
 IPUCLARI
   - Inis profili: P63'te ~-20 m/s, P64'te ~-10 m/s, P66 gecisinde -5 m/s'nin ustune cik.
   - Temas -5 m/s'den yavas olmali (P68 R1 = temas dusey hizi x10).

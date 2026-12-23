@@ -1,5 +1,5 @@
 // A9RadioWidget.h
-// AETHER9 WORLD RADIO: 1960'ların alıcısı. Yalnız çizer ve tuşları UA9RadioSubsystem'e iletir.
+// AETHER9 WORLD RADIO: tek satırlık kaset. İki makara, parça, ses; dokunulmazsa kaybolur. Yalnız çizer ve tuşları UA9RadioSubsystem'e iletir.
 #pragma once
 
 #include "Blueprint/UserWidget.h"
@@ -17,9 +17,11 @@ protected:
 	virtual FReply NativeOnKeyDown(const FGeometry& G, const FKeyEvent& E) override;
 
 private:
-	float Needle = 0.f;
-	float Meter = 0.f;
-	float Dial = 0.f;
+	float Turn = 0.f;     // makara açısı
+	float Speed = 0.f;
+	float Glow = 0.f;
 	float Time = 0.f;
+	float Idle = 0.f;     // son tuştan beri
+	bool bTouched = false;
 	bool bPad = false;
 };

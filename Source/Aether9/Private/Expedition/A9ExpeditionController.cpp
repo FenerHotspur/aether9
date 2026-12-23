@@ -125,6 +125,7 @@ void AA9ExpeditionController::BeginPlay()
 	for (TActorIterator<ASpacecraftActor> It(World); It; ++It) { Craft = *It; break; }
 	APlayerController* PC = World->GetFirstPlayerController();
 	Pilot = PC ? Cast<AAstronautPawn>(PC->GetPawn()) : nullptr;
+	if (Pilot.IsValid()) { Pilot->ResetHead(); }   // her bölüm pencereye bakarak başlar
 	if (const UA9MissionProgram* P = World->GetSubsystem<UA9MissionProgram>()) { bHorizon = P->GetActive() && P->GetActive()->bHorizon; }
 	// Yüzeyde başlayan ya da kayıttan süren sefer: araç inmiş değildir, önce ayaklarının üstüne oturtulur (yoksa alt kademe toprağın içinde kalıyordu).
 	if (Craft.IsValid() && (Phase == EA9ExPhase::Surface || Phase == EA9ExPhase::LunarAscent)) { A9LandingGear::Settle(Craft.Get()); }

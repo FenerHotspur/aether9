@@ -56,6 +56,8 @@ namespace
 			else if (S && A == TEXT("pano")) { S->ToggleBoard(); }
 			else if (S && A == TEXT("seyir") && A9Save::IsTest()) { B.bLoungeHere = true; B.LoungeWork = Args.Num() > 1 ? FCString::Atof(*Args[1]) : 1.f; }
 			else if (S && A == TEXT("otur") && S->GetLounge()) { S->GetLounge()->Sit(!S->GetLounge()->IsSeated()); }
+			else if (S && A == TEXT("esya") && S->GetLounge()) { if (Args.Num() > 1) { if (Args[1] == TEXT("al")) { S->GetLounge()->Grab(); } else { S->GetLounge()->Release(Args[1] == TEXT("it") ? 130.f : 0.f); } } UE_LOG(LogA9BaseSite, Display, TEXT("[A9] ESYA %s"), *S->GetLounge()->PropState()); }
+			else if (S && A == TEXT("lamba") && S->GetLounge()) { S->GetLounge()->SetBright(Args.Num() > 1 && Args[1] == TEXT("1")); }
 			else if (S && A == TEXT("bak") && S->GetLounge() && Args.Num() > 2) { S->GetLounge()->Look(FCString::Atof(*Args[1]), FCString::Atof(*Args[2])); }
 			else if (S && A == TEXT("seyirkamera") && S->GetLounge()) { S->GetLounge()->OutsideView(); }
 			else if (S && A == TEXT("kamera")) { S->DebugCamera(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : -1); }
@@ -93,7 +95,7 @@ double AA9BaseSite::GroundZ(const FVector& At) const { FVector P, N; return Grou
 FTransform AA9BaseSite::FindGround(UWorld* World)
 {
 	FA9BaseRecord& B = A9LunarMemory::Get().Base;
-	if (B.bFounded) { return FTransform(FRotator(0, B.LanderYaw, 0), B.Lander); }
+	if (B.bFounded && !B.Lander.IsZero()) { return FTransform(FRotator(0, B.LanderYaw, 0), B.Lander); }
 	const UA9LivingMoonSubsystem* M = World->GetSubsystem<UA9LivingMoonSubsystem>();
 	FVector Home = FVector::ZeroVector;
 	for (TActorIterator<ASpacecraftActor> It(World); It; ++It) { Home = It->GetActorLocation(); break; }
@@ -110,7 +112,7 @@ FTransform AA9BaseSite::FindGround(UWorld* World)
 			bool bOk = true;
 			for (int32 k = 0; k < 25 && bOk; ++k)
 			{
-				FVector G, N;
+				FVector G = FVector::ZeroVector, N = FVector::UpVector;
 				bOk = M && M->GroundAt(At + (k == 0 ? FVector::ZeroVector : FRotator(0, k * 45.0, 0).Vector() * (2200.0 * (1 + (k - 1) / 8))), G, N);
 				if (k == 0) { Z0 = G.Z; }
 				Sum += FMath::Abs(G.Z - Z0) + (1.0 - N.Z) * 9000.0;
@@ -119,7 +121,7 @@ FTransform AA9BaseSite::FindGround(UWorld* World)
 		}
 	}
 	// Araç, üssün 48 m kenarında.
-	FVector G = Best, N;
+	FVector G = Best, N = FVector::UpVector;
 	double Flat = 1.0e12;
 	for (int32 a = 0; a < 16; ++a)
 	{
@@ -185,6 +187,15 @@ void AA9BaseSite::Begin(AA9SurfaceAstronaut* InWho, const FVector& InLander)
 	Centre = Lander + Heading * 4800.0;
 	Centre.Z = GroundZ(Centre);
 	SetActorLocation(Centre);
+	if (A9Save::IsTest())
+	{
+		// Doldurulmuş test kaydında yapıların yeri yoktur: oyuncunun yapacağı gibi tek tek düz yerlere konur.
+		TArray<int32> Loose;
+		for (int32 i : { 9, 2, 5, 0, 8, 3, 4, 1, 6, 7 }) { if (B.Buildings[i].State && B.Buildings[i].At.IsZero()) { Loose.Add(i); } }
+		TArray<uint8> Was;
+		for (int32 i : Loose) { Was.Add(B.Buildings[i].State); B.Buildings[i].State = 0; }
+		for (int32 k = 0; k < Loose.Num(); ++k) { FA9BaseBuilding& X = B.Buildings[Loose[k]]; FVector At; float Yaw = 0.f; if (Suggest(Loose[k], At, Yaw)) { X.At = At; X.Yaw = Yaw; } X.State = Was[k]; }
+	}
 	Shell.SetNum(A9Base::N); Fit.SetNum(A9Base::N); HatchOut.SetNum(A9Base::N); HatchIn.SetNum(A9Base::N); ShellMat.SetNum(A9Base::N);
 	for (int32 i = 0; i < A9Base::N; ++i) { Lock[i] = 1.f; BuildVisual(i); }
 	Heap = Part(TEXT("SM_MB_Yigin"));
@@ -214,6 +225,7 @@ void AA9BaseSite::EndPlay(const EEndPlayReason::Type Reason)
 {
 	if (Board) { Board->RemoveFromParent(); Board = nullptr; }
 	if (Lounge) { Lounge->Destroy(); Lounge = nullptr; }
+	EndCrew();
 	A9LunarMemory::Save();   // çıkışta da: son 45 saniye kaybolmasın
 	Super::EndPlay(Reason);
 }
@@ -1009,6 +1021,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	TickDigger(Dt);
 	if (!bDescending) { TickCarrier(Dt); }
 	TickLocks(Dt);
+	TickCrew(Dt);
 	if (TestJob >= 0)
 	{
 		TestT += Dt;

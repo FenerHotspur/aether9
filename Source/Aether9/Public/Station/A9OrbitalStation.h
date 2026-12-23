@@ -82,6 +82,12 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> HatchIn;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> HatchOut;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Carried;
+	/** Yakıt panosu: 5 ibre, 6 kol, 3 lamba. Hepsi gerçek değeri gösterir. */
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Dial;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Lever;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Lamp;
+	void FuelPanel(float Dt);
+	float DialAt[5] = { 0, 0, 0, 0, 0 }, LeverAt[6] = { 0, 0, 0, 0, 0, 0 }, PurgeLeft = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Air;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> PumpSound;
 	UPROPERTY(Transient) TObjectPtr<UA9SurfaceWidget> Strip;

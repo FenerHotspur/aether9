@@ -96,6 +96,15 @@ def _():
 def _():
     Y={'IS_Folyo':eal.load_asset(EX+'Materials/M_EX_Folyo'),'IS_Altin':eal.load_asset('/Game/Aether9/Immersion/Materials/M_IM_AltinVizor')};R['eksik']=[k for k,v in Y.items() if not v]
     modeller(KI+'Modeller/','M_','IS_',Y)
+    # ortak kaplama (Tools/a9_kp_kur.py): perçinli panel ve kırışık folyo; yoksa eski malzeme kalır
+    KP={k:eal.load_asset('/Game/Aether9/Moonbase/Materials/'+n) for k,n in(('IS_Dis','MI_KP_Panel_Istasyon'),('IS_Folyo','MI_KP_Folyo_Istasyon')) if eal.does_asset_exist('/Game/Aether9/Moonbase/Materials/'+n)}
+    for f in sorted(os.listdir(KI+'Modeller')):
+        if not f.endswith('.fbx'): continue
+        x=eal.load_asset(G+'Meshes/'+f[:-4]);d=False
+        for i,s in enumerate(x.get_editor_property('static_materials')):
+            k=str(s.get_editor_property('imported_material_slot_name')).split('.')[0]
+            if k in KP: x.set_material(i,KP[k]);d=True;R.setdefault('kaplama',[]).append([f[:-4],k])
+        if d: eal.save_loaded_asset(x)
 @adim('Istasyon sesleri')
 def _():
     R['ses']=[]

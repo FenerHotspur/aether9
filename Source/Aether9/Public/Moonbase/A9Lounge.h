@@ -10,6 +10,8 @@ class AA9BaseSite;
 class ACameraActor;
 class UA9BaseBoardWidget;
 class UPointLightComponent;
+class UMaterialInstanceDynamic;
+class UPrimitiveComponent;
 class UStaticMeshComponent;
 
 UCLASS()
@@ -31,19 +33,41 @@ public:
 	bool IsSeated() const { return bSeated; }
 	void Look(float InYaw, float InPitch) { Yaw = InYaw; Pitch = InPitch; }
 	void OutsideView();
+	void SetBright(bool bNow) { bBright = bNow; }
+	/** Bakılan küçük eşyayı alır; elde varsa bırakır (Push > 0 ise iter, cm/s). */
+	bool Grab();
+	void Release(float Push = 0.f);
+	FString PropState() const;
+	/** Zemin titreşimi: fincanlar ve taşlar kısa süre şıngırdar. */
+	void Rattle(float Power);
 
 private:
+	struct FLoose { TObjectPtr<UStaticMeshComponent> C; FVector Home; uint8 Kind = 0; float Quiet = 0.f; float Still = 0.f; };
+	void BuildProps();
+	void TickProps(float Dt);
+	int32 Aim() const;
+	UFUNCTION() void OnPropHit(UPrimitiveComponent* Mine, AActor* OtherActor, UPrimitiveComponent* Other, FVector Impulse, const FHitResult& Hit);
+
 	void Pose();
 	bool Ready() const;
 
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Room;
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Inside;
 	UPROPERTY() TArray<TObjectPtr<UPointLightComponent>> Lamps;
+	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> Glow;
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Note;
 	TWeakObjectPtr<AA9BaseSite> Site;
 	TWeakObjectPtr<AActor> Before;
 	bool bSeated = false;
+	TArray<FLoose> Loose;
+	int32 Held = INDEX_NONE;
+	float HoldAt = 60.f;
+	int32 Clinks = 0;
+	float RattleLeft = 0.f, RattleNext = 0.f, RattlePower = 1.f;
 	bool bOutside = false;
+	bool bBright = false;
+	float Lit = 0.f, ShownGlow = -1.f;
 	int32 Chair = 1;
 	float Yaw = 0.f, Pitch = 8.f;
 	float ShownWork = -1.f;

@@ -177,6 +177,12 @@ temizle(); k((0, -.50, 0), (.07, .98, 1.22), 'IS_Beyaz', pah=.03); k((.045, -.50
 for s in (-1, 1): boru((s*.05, -.50, 0), (s*.12, -.50, 0), .03, 'IS_Alu'); o = halka(s*.12, .17, .016, 'IS_Sari', 28, (-.50, 0)); [boru((s*.12, -.50-.17*C(a), -.17*S(a)), (s*.12, -.50+.17*C(a), .17*S(a)), .010, 'IS_Sari', 6) for a in (0, 1.05, 2.1)]
 [boru((0, .0, z-.07), (0, .0, z+.07), .035, 'IS_Alu') for z in (-.4, .4)]; yaz('SM_IS_KapakIc')
 temizle(); disk([(.0001, -.05), (.44, -.05), (.47, -.02), (.47, .02), (.44, .05), (.30, .08), (.0001, .10)], 40, 'IS_Beyaz', (0, -.50, 0)); o = halka(-.10, .15, .015, 'IS_Sari', 28, (-.50, 0)); boru((-.11, -.50, 0), (-.03, -.50, 0), .03, 'IS_Alu'); [boru((-.10, -.50-.15*C(a), -.15*S(a)), (-.10, -.50+.15*C(a), .15*S(a)), .009, 'IS_Sari', 6) for a in (0, 1.05, 2.1)]; [k((-.05, -.50+.36*C(a), .36*S(a)), (.05, .10, .05), 'IS_Alu', (a, 0, 0)) for a in [pi*i/4 for i in range(8)]]; yaz('SM_IS_KapakDis')
+# canlı pano parçaları: +X yönünde uzar, dönme noktası merkezde
+temizle(); k((.047, 0, 0), (.150, .003, .0075), 'IS_Beyaz', pah=0); o = k((.128, 0, 0), (.030, .003, .004), 'IS_Beyaz', pah=0); boru((0, -.006, 0), (0, .002, 0), .012, 'IS_Koyu', 14); yaz('SM_IS_Ibre')
+temizle(); boru((0, 0, 0), (.052, 0, 0), .0055, 'IS_Alu', 10); bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=.0085, location=(.052, 0, 0)); bpy.context.object.data.materials.append(mat_('IS_Alu')); yaz('SM_IS_Kol')
+for q_ in range(3):
+    temizle(); a_ = 1.9/1024; i_ = PANO['yanik'][0]; u_ = lambda px: ((i_ % 8)*512+px)/4096; v_ = lambda py: 1-((i_//8)*512+py)/4096; W_, H_ = 70*a_, 18*a_; t_ = 20+q_*50
+    mesh('lamba', [(-W_, 0, -H_), (W_, 0, -H_), (W_, 0, H_), (-W_, 0, H_)], [(0, 1, 2, 3)], [[(u_(20), v_(t_+36)), (u_(160), v_(t_+36)), (u_(160), v_(t_)), (u_(20), v_(t_))]], 0, ['IS_Pano'], smooth=False); yaz('SM_IS_Lamba%d' % (q_+1))
 # ================================================= komuta (-X, 2..9)
 temizle(); gecit(1.98); P = [(.25, 4.0), (pi-.25, 4.0), (.25, 6.6), (pi-.25, 6.6)]; tup(R0, 2.2, 8.9, 'IS_Duvar', [(a, x, .44) for a, x in P]); alin(2.2, 0, R0, 'IS_Duvar', 48, -1, (.48, .60)); alin(8.9, 0, R0, 'IS_Duvar', 48, 1, (.48, .60)); [pencere(a, x) for a, x in P]
 koridor(2.25, 8.85)
@@ -199,7 +205,7 @@ temizle(); gecit(1.98); P = [(.25, 6.3)]; tup(R0, 2.2, 7.6, 'IS_Duvar', [(a, x, 
 for s, m in ((-1, 'IS_Kirmizi'), (1, 'IS_Mavi')):   # iki sıvı hattı: yakıt kırmızı, oksitleyici mavi
     for i in range(2): z = .55-i*.55; yol([(2.6, s*1.55, z), (4.9 if s > 0 else 7.3, s*1.55, z), (4.9 if s > 0 else 7.3, s*1.55, z-.30)], .055, m, 12); [halka(x, .062, .018, 'IS_Alu', 14, (s*1.55, z)) for x in (2.9, 3.7, 4.5)]; o = torus('vana%d%d' % (s, i), .10, .013, 20, 6, ['IS_Sari']); o.matrix_world = Matrix.Translation((3.3, s*1.33, z)) @ Matrix.Rotation(pi/2, 4, 'X'); boru((3.3, s*1.55, z), (3.3, s*1.33, z), .02, 'IS_Alu'); k((3.3, s*1.55, z), (.18, .15, .15), 'IS_Alu')
     k((3.7, s*1.62, -.85), (2.0, .48, .60), 'IS_Beyaz'); [o for x in (3.1, 4.2) for o in (donx(lathe('mt%d' % random.randrange(9**9), [(.0001, -.32, 0), (.17, -.32, 0), (.19, -.25, 0), (.19, .20, 0), (.12, .30, 0), (.0001, .32, 0)], 20, ['IS_Zeytin']), (x, s*1.30, -.80)),)]
-levha((7.57, 0, .15), 1.9, .95, 'yakit', (0, 0, pi/2)); levha((7.55, -.52, -.72), .80, .62, 'vana', (0, 0, pi/2)); levha((7.55, .52, -.72), .80, .62, 'crt1', (0, 0, pi/2)); boru((7.25, -.45, -1.02), (7.25, .45, -1.02), .02, 'IS_Sari')
+levha((7.57, 0, .15), 1.9, .95, 'yakit2', (0, 0, pi/2)); levha((7.55, -.52, -.72), .80, .62, 'vana', (0, 0, pi/2)); levha((7.55, .52, -.72), .80, .62, 'crt1', (0, 0, pi/2)); boru((7.25, -.45, -1.02), (7.25, .45, -1.02), .02, 'IS_Sari')
 levha((5.9, -1.35, .30), .6, .6, 't_yakit', (0, 0, 0)); levha((5.9, -1.35, -.45), .6, .6, 'e_dikkat', (0, 0, 0)); [k((5.9+e*.33, -1.40, -.05), (.03, .08, 1.5), 'IS_Alu') for e in (-1, 1)]; levha((5.35, 1.40, -.70), .6, .6, 'vana', (0, 0, pi)); kablo(2.3, 7.5, -1.08, 1.17); [tutamak((x, s*1.17, 1.12), (x+1.3, s*1.17, 1.12), (0, -s*.5, -.8)) for x in (2.6, 5.0) for s in (-1, 1)]; bolum('SM_IS_Ic_Yakit', '+y')
 # ================================================= kargo (-Y, 2..9)
 temizle(); gecit(1.98); tup(R0, 2.2, 8.9, 'IS_Duvar'); alin(2.2, 0, R0, 'IS_Duvar', 48, -1, (.48, .60)); alin(8.9, .0001, R0, 'IS_Duvar', 48, 1); koridor(2.25, 8.85, 'IS_Zemin', 'IS_Zeytin')

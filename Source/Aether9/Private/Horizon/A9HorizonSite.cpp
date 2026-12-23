@@ -200,7 +200,31 @@ AA9HorizonSite::EStep AA9HorizonSite::NextStep() const
 FVector AA9HorizonSite::SpotFor(EStep S) const
 {
 	const FVector D = (Source - Lander).GetSafeNormal2D();
-	auto At = [&](double Deg, double M) { FVector P, N; const FVector W = Lander + FRotator(0, Deg, 0).RotateVector(D) * M * 100.0; return Ground(W, P, N) ? P : W; };
+	// Önerilen yer eğimliyse en yakın düz yere kayar (24 m'ye kadar); yer bir kez aranır, sonra değişmez.
+	auto At = [&](double Deg, double M) -> FVector
+	{
+		if (const FVector* Known = Spots.Find(static_cast<uint8>(S))) { return *Known; }
+		const FVector W = Lander + FRotator(0, Deg, 0).RotateVector(D) * M * 100.0;
+		FVector P, N, Best = W;
+		bool bFound = false;
+		for (int32 r = 0; r <= 8 && !bFound; ++r)
+		{
+			for (int32 a = 0; a < (r ? 12 : 1); ++a)
+			{
+				const FVector Q = W + FRotator(0, a * 30.0, 0).Vector() * r * 300.0;
+				if (!Ground(Q, P, N)) { continue; }
+				if (r == 0) { Best = P; }
+				if (!CheckPlace(S, Q, P, N, false).IsEmpty()) { continue; }
+				// Çevresi de düz olmalı: oyuncu tam noktaya basmaz.
+				bool bWide = true;
+				for (int32 k = 0; k < 4 && bWide; ++k) { FVector P2, N2; bWide = CheckPlace(S, Q + FRotator(0, k * 90.0, 0).Vector() * 110.0, P2, N2, false).IsEmpty(); }
+				if (bWide) { Best = P; bFound = true; break; }
+			}
+		}
+		Spots.Add(static_cast<uint8>(S), Best);
+		UE_LOG(LogA9Horizon, Display, TEXT("[A9] Kurulum yeri %d: %s, %.0f m kaydı"), static_cast<int32>(S), bFound ? TEXT("düz") : TEXT("DÜZ YER YOK"), FVector::Dist2D(W, Best) * 0.01);
+		return Best;
+	};
 	const FA9FarSideRecord& R = Rec();
 	switch (S)
 	{
@@ -225,10 +249,10 @@ FVector AA9HorizonSite::SpotFor(EStep S) const
 
 bool AA9HorizonSite::HasGear(const FVector& P) const { return FVector::Dist2D(P, Lander) < 4600.0 || (Rover.IsValid() && FVector::Dist2D(P, Rover->GetActorLocation()) < GearReach); }
 
-FString AA9HorizonSite::CheckPlace(EStep S, const FVector& At, FVector& P, FVector& N) const
+FString AA9HorizonSite::CheckPlace(EStep S, const FVector& At, FVector& P, FVector& N, bool bNeedGear) const
 {
 	if (!Ground(At, P, N)) { return TEXT("No ground here"); }
-	if (!HasGear(At)) { return TEXT("The equipment is on the rover. Bring it closer"); }
+	if (bNeedGear && !HasGear(At)) { return TEXT("The equipment is on the rover. Bring it closer"); }
 	const double Slope = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(N.Z, -1.0, 1.0)));
 	const double Max = S == EStep::Shelter ? 7.0 : (S == EStep::Drill ? 16.0 : 11.0);
 	if (Slope > Max) { return FString::Printf(TEXT("Too steep here: %.0f of %.0f degrees"), Slope, Max); }

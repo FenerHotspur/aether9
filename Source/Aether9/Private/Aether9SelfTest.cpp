@@ -24,6 +24,7 @@
 #include "Misc/Paths.h"
 #include "Living/A9LunarMemory.h"
 #include "Radio/A9RadioCatalog.h"
+#include "Letters/A9Letters.h"
 #include "Save/A9SaveStore.h"
 #include "Sound/SoundBase.h"
 #include "Mission/A9LandingGuideSubsystem.h"
@@ -452,6 +453,20 @@ namespace
 					T.Throttle = 0.0;
 					const FA9Prediction Pe = T.PredictEarth();
 					X.Check(TEXT("sefer: eve donus yanmasi atmosfere ulasir, yakit yeter"), bPlan && T.Prop > 200.0 && Pe.EntryAngleDeg < -4.0 && Pe.EntryAngleDeg > -11.0, FString::Printf(TEXT("aci %.2f, kalan %.0f kg, %.0f saat"), Pe.EntryAngleDeg, T.Prop, Pe.EntryTime / 3600.0));
+					{
+						// v19: seyir odası eşyaları, mürettebat, göktaşı, kaplamalar pakete girdi mi?
+						int32 V19Got = 0, V19All = 0; FString V19Missing;
+						const TCHAR* const Assets[] = { TEXT("Aether9/Moonbase/Meshes/SM_MB_LOUNGE_Ic"), TEXT("Aether9/Moonbase/Meshes/SM_MB_LOUNGE_Esya"), TEXT("Aether9/Moonbase/Meshes/SM_LN_Fincan"), TEXT("Aether9/Moonbase/Meshes/SM_LN_Tas_king_white"), TEXT("Aether9/Moonbase/Meshes/SM_LN_Tas_pawn_black"),
+							TEXT("Aether9/Moonbase/Audio/SW_LN_Seramik_1"), TEXT("Aether9/Moonbase/Audio/SW_LN_Tas_1"), TEXT("Aether9/Moonbase/Audio/SW_LN_Kavra"), TEXT("Aether9/Moonbase/Crew/Meshes/SM_MR_Govde"), TEXT("Aether9/Moonbase/Crew/Meshes/SM_MR_Kask"), TEXT("Aether9/Moonbase/Crew/Meshes/SM_MR_Bot"),
+							TEXT("Aether9/Moonbase/Crew/Meshes/SM_MR_El"), TEXT("Aether9/Moonbase/Materials/MI_KP_Panel_Us"), TEXT("Aether9/Moonbase/Materials/MI_KP_Folyo_Us"), TEXT("Aether9/Expedition/Materials/M_EX_Goktasi"), TEXT("Aether9/Expedition/Audio/SW_EX_YerTitresimi"),
+							TEXT("Aether9/Station/Meshes/SM_IS_Ibre"), TEXT("Aether9/Station/Meshes/SM_IS_Kol"), TEXT("Aether9/Station/Meshes/SM_IS_Lamba1") };
+						for (const TCHAR* One : Assets) { ++V19All; const FString OnePath = FString::Printf(TEXT("/Game/%s.%s"), One, *FPaths::GetBaseFilename(One)); if (LoadObject<UObject>(nullptr, *OnePath, nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++V19Got; } else { V19Missing += FPaths::GetBaseFilename(One) + TEXT(" "); } }
+						X.Check(TEXT("v19 varliklari pakette"), V19Got == V19All, FString::Printf(TEXT("%d / %d %s"), V19Got, V19All, *V19Missing));
+						bool bLetters = A9Letters::All().Num() == 11;
+						int32 Longest = 0;
+						for (const FA9Letter& Post : A9Letters::All()) { const int32 Len = FString(Post.Body).Len(); Longest = FMath::Max(Longest, Len); bLetters = bLetters && Len > 200 && Len < 900 && Post.Arrived != nullptr; }
+						X.Check(TEXT("mektuplar: on bir tane, tek sayfaya sigar"), bLetters, FString::Printf(TEXT("%d mektup, en uzun %d harf"), A9Letters::All().Num(), Longest));
+					}
 					FString SaveText; const bool bSave = A9Save::SelfTest(SaveText);
 					X.Check(TEXT("kayit katmani: donen kopya, yarim yazma, bozuk dosya, silme, yeni surum"), bSave, SaveText);
 					int32 Have = 0, Want = 0; FString Miss;

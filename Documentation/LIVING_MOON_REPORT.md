@@ -24,7 +24,24 @@ There is no wind, cloud or weather. The Moon has none.
 ## Saving
 One record in two slots, written in turn, with a checksum. If one slot is damaged, the other is read. The base and the station are inside the same record, so there is one save system.
 
+## Meteoroids (added for v19)
+About one every 30 minutes, at a random time from 18 to 42 minutes. The setting is `a9.MeteorDk`.
+
+- **On the Moon** there is no trail and no sound, because there is no air. The player sees a flash of about a second, then soil thrown out in arcs that fall back under lunar gravity. A weak rumble arrives later through the ground. In the lounge the cups rattle.
+- **From Earth orbit** a bright streak burns below, in the air about 95 km up.
+- Nothing lands closer than 1.8 km, so nobody is hit and nothing is damaged.
+
+What is real and what is chosen for the game:
+
+- NASA has recorded hundreds of impact flashes since 2006. The brightest, on 17 March 2013, lasted over a second and left a crater 18 m wide.
+- The Apollo seismometers each recorded several hundred meteoroid impacts a year, and the Moon kept shaking for a long time after each one.
+- A large impact within a few kilometres of a person would be extremely rare. The game shows it far more often than reality.
+- The rumble is exaggerated. A real one at this distance would probably need an instrument.
+
+Sources: ntrs.nasa.gov 20140003002 and 20140012497, ntrs.nasa.gov 19780005006, science.nasa.gov "A Perseid Below".
+
 ## Limits
+- The bright mark of a new crater stays only until the level is loaded again.
 - The Sun is fixed.
 - Tracks and prints are drawn as flat marks. The ground itself is not pressed down.
 - Places are given as approximate coordinates in the Apollo 15 region, because the ground model is based on it.

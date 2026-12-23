@@ -40,7 +40,7 @@ FVector AA9BaseSite::LandingMark(bool& bOutPad)
 	bOutPad = A9Base::Running(B, EA9Building::Landing);
 	if (bOutPad) { FVector P = B.Buildings[static_cast<int32>(EA9Building::Landing)].At; P.Z += 13.0; return P; }
 	// Oyuncunun seçtiği yer, hâlâ güvenliyse.
-	FVector Chosen;
+	FVector Chosen = FVector::ZeroVector;
 	if (B.bDrop && CheckPlan(A9Base::N, B.Drop, 0.f, Chosen).IsEmpty()) { return Chosen; }
 	// Açık arazi: yapılardan, araçtan ve robotlardan uzak en düz yer.
 	FVector Best = Centre + Heading * 9000.0;

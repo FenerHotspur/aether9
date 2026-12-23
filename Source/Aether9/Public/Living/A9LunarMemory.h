@@ -58,6 +58,8 @@ struct AETHER9_API FA9LunarMemoryRecord
 	UPROPERTY() int32 Found = 0;
 	UPROPERTY() int32 QuietMoments = 0;
 	UPROPERTY() int32 EarthLooks = 0;
+	/** İniş ayağına kazınmış satır okundu (Thomas Marlow, 1969). Son mektubu getirir. */
+	UPROPERTY() bool bLegRead = false;
 	/** Ay üssü: aynı kayıt, aynı sağlama. */
 	UPROPERTY() FA9BaseRecord Base;
 	/** Meridian yörünge istasyonu. */

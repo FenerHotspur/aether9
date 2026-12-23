@@ -24,6 +24,8 @@ public:
 	UPROPERTY() int32 Done = 0;
 	UPROPERTY() int32 Total = 0;
 	UPROPERTY() FString Game;
+	/** Evden mektuplar: okunanlar, bit başına bir (A9Letters sırası). */
+	UPROPERTY() int32 LettersRead = 0;
 	/** 320 px JPEG. */
 	UPROPERTY() TArray<uint8> Picture;
 

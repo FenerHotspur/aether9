@@ -5,6 +5,9 @@
 - Keep Lumen and Nanite disabled unless explicitly instructed otherwise.
 - Always use real scene coordinates and metric (cm) measurements; never guess dimensions.
 
+## Material & Light
+- New rooms, vehicles and props follow `Documentation/MATERIAL_AND_LIGHT_GUIDE.md` (owner's decision, 2026-12-23): baked bounce light in closed rooms, one shared material table for look and sound, touchable small props, wear with a cause.
+
 ## Workflow & Safety
 - Always inspect existing files/scene state before editing.
 - Work in a dedicated git branch for non-trivial changes; never overwrite working systems silently.

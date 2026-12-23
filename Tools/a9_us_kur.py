@@ -25,7 +25,9 @@ def _():
     m.cik(m.h(GUR+'float k=q.n(lp*.06);return lerp(float3(.030,.105,.018),float3(.13,.23,.035),k)*(.6+.6*(1.-uv.y));',uv=uv,lp=lp),'MP_BASE_COLOR');m.cik(m.n('Constant',r=.7),'MP_ROUGHNESS');m.cik(m.h(YA+'return m-.5;',M1,uv=uv),'MP_OPACITY_MASK');m.m.set_editor_property('opacity_mask_clip_value',0.);m.bit()
 @adim('Us modelleri')
 def _():
-    Y={k:eal.load_asset(EX+'Materials/M_'+k) for k in('EX_Alu','EX_Folyo','EX_Beyaz','EX_Panel','EX_Koyu','EX_Turuncu','EX_Cam','EX_Tel','EX_Tas_1')};R['eksik']=[k for k,v in Y.items() if not v]
+    Y={k:eal.load_asset(EX+'Materials/M_'+k) for k in('EX_Alu','EX_Folyo','EX_Beyaz','EX_Panel','EX_Koyu','EX_Turuncu','EX_Cam','EX_Tel','EX_Tas_1')};KP=lambda n:eal.load_asset(G+'Materials/'+n) if eal.does_asset_exist(G+'Materials/'+n) else None
+    for k,n in(('EX_Beyaz','MI_KP_Panel_Us'),('EX_Folyo','MI_KP_Folyo_Us')): Y[k]=KP(n) or Y[k]
+    R['eksik']=[k for k,v in Y.items() if not v]
     modeller(KM,'M_','MB_',Y)
     # içinde yürünen parçalar: üçgen çarpışması (yalnız yürüyene karşı sorgulanır)
     for f in sorted(os.listdir(KM)):

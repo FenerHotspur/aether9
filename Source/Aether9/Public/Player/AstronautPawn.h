@@ -113,6 +113,8 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Astronaut|Camera")
 	void RecenterHead();
+	/** Başı hemen dinlenme açısına alır (sahne başında). */
+	void ResetHead();
 
 	/** Bas acilari (yaw, pitch; derece, koltuk cercevesi). Kumanda odak atlamasi icin. */
 	UFUNCTION(BlueprintPure, Category = "Astronaut|Camera")

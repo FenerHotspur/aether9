@@ -36,4 +36,16 @@ Play Game > Campaign Records: five campaigns with a picture, mission, place, cra
 
 ## Tests
 
-@@KAYIT_TEST@@
+Editor build, 2026-12-23, scenarios `ky1` and `ky2`, run by script on the RX 560X laptop. Not yet repeated on a packaged build, and no person has used the screens yet.
+
+| Test | Result |
+| --- | --- |
+| Old v18 saves | Imported. The original files were kept |
+| Background writing | 9 to 44 ms, each file read back. Preparation on the game thread was at most 5.8 ms for a 199 KB record and under 2 ms for normal records |
+| Write interrupted on purpose, and disk full | Both report "SAVE FAILED. YOUR LAST GOOD SAVE IS SAFE". Trying again works |
+| Newest file damaged | The previous copy was loaded |
+| Every copy damaged | Refuses to load, and offers to set the files aside |
+| New, copy, delete, undo | Work. Copying never writes over a used slot |
+| Loading a campaign | 4 to 20 ms, plus the level reload |
+| Repeated loading | 387 actors every time, about 59,600 objects, memory 2,989 to 3,023 MB with no upward trend |
+| Closing and starting the game again | Records, names and pictures were still there |
