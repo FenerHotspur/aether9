@@ -1443,6 +1443,7 @@ void UA9MainMenuWidget::AdjustSetting(int32 Direction)
 		if (Rows[Index].Item >= EA9MenuItem::TalkMic && Rows[Index].Item <= EA9MenuItem::TalkSpeed) { A9Talk::SettingStep(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::TalkMic), Direction); break; }
 		if (Rows[Index].Item < EA9MenuItem::PadNames || Rows[Index].Item > EA9MenuItem::Thruster) { return; }
 		A9Gamepad::Cycle(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::PadNames), Direction);
+		if (Rows[Index].Item == EA9MenuItem::PadRumble) { A9Gamepad::Kick(this, 0.7f, 0.35f, true); }      // seçilen gücü elde hisset
 		break;
 	}
 	O->PlayUISound(EA9UISound::Focus);

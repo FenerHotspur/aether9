@@ -2,6 +2,8 @@
 
 ## State
 
+Since Demo_v27 the player can add own internet stations (`Documents/Aether9/Radyo/istasyonlar.txt`, `Name | address | about`) and own music files (`Muzik` next to it), as truck simulators do. The list that ships is empty. Windows Media Foundation decodes; nothing is stored. With at least one own station the cards below are hidden.
+
 The receiver works offline. It plays three programs that ship with the game. **It does not play any real radio station**, because no broadcaster has given permission for use in a commercial game. The ten stations are cards with a link to their own website.
 
 | Program | Content | Needs a path to Earth |

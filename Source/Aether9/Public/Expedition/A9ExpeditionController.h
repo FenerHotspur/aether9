@@ -94,6 +94,11 @@ private:
 	void EndStation();
 	void TickStation(float Dt, FLines& Out);
 	void PoseStation();
+	/** Kolay Sürüş: burnu çevir, gemi oraya gider. Hızı ve frenlemeyi bilgisayar tutar; itici gücü ve kütle öteki seviyelerle aynıdır, uzakta saat hızlandırılır. true: bu kareyi o uçurdu. */
+	bool SteerDock(float Dt, FLines& Out, const TCHAR* Name);
+	/** Hedefi, burnun baktığı yöne göre döndürür (kabin görüntüsü). */
+	void TurnTarget(const FVector& Port, const FVector& X, const FVector& Z, FVector& At, FQuat& Turn) const;
+	void ResetSteer() { NoseDeg = NoseSeen = FVector2D::ZeroVector; SetSpeed = 0.75f; HandsOff = 0.f; Cruise = 1; }
 	void TickHomeBurn(float Dt, FLines& Out);
 	void TickFailed(float Dt, FLines& Out);
 	/** Kariyer: tek bölümlük uçuş bitti. */
@@ -219,6 +224,9 @@ private:
 	float ShipTank = 0.f;            // istasyonda dolan gemi deposu, kg
 	double ClimbKg = 0.0;
 	bool bAssist = false;            // kenetlenmede otomatik pilot
+	FVector2D NoseDeg = FVector2D::ZeroVector, NoseSeen = FVector2D::ZeroVector;      // sağ, yukarı
+	float SetSpeed = 0.75f, HandsOff = 0.f;
+	int32 Cruise = 1;                // yolculuk hızı: 0-3
 	double RangeM = 0.0;
 	double SecoTime = -1.0;
 	float StageCoast = -1.f;

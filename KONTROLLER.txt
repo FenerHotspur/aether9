@@ -1,7 +1,14 @@
 AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development)
 ==============================================================================
 
-YENI: DEMO v26 (24 ARALIK 2026)  -  ILK KEZ OYNUYORSAN YALNIZ BUNU OKU
+YENI: DEMO v27 (24 ARALIK 2026)
+  Gorev merkezi  Kolay Surus'te formul ve sayi yok. Isaret dolu bolgeye gelince A'ya bas (klavyede Enter). Sol cubuk ya da D-pad ile secilir.
+  Radyo          Kendi istasyonlarin: Belgeler\Aether9\Radyo\istasyonlar.txt   her satir:  Ad | adres | aciklama
+                 Kendi muziklerin: Belgeler\Aether9\Radyo\Muzik klasorune mp3, m4a, wma, flac, wav koy; radyoda MUZIKLERIM olur.
+                 Radyoyu ac: J ya da View'i yarim saniye basili tut. Sol-sag: istasyon, A: ac / kapat. Canli yayin internet ister.
+  Kask nefesi    Options > Audio > Helmet Breathing. 0 tamamen kapatir.
+
+ILK KEZ: DEMO v26 (24 ARALIK 2026)  -  ILK KEZ OYNUYORSAN YALNIZ BUNU OKU
   1. Play Game > Learn to Fly (Ucmayi Ogren). Dort dakika surer, her seferinde tek dugme ogretir.
   2. Sol cubuk = git.   A = ekrandaki kart ne diyorsa onu yap.   Sag cubuk = etrafa bak.
   Klavyede: W A S D = git, E = karttaki is, fare = bak.

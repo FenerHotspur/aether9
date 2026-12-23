@@ -343,6 +343,7 @@ void AA9ExpeditionController::SetPhase(EA9ExPhase New)
 	case EA9ExPhase::Docking:
 		Dock = FA9DockingSimulation();
 		bAssist = false;
+		ResetSteer();
 		Dock.X = -230.0;
 		Dock.VX = 1.2;
 		SaidFastAt = -100.0; bSaidRange = false;
@@ -870,6 +871,19 @@ void AA9ExpeditionController::TickCoast(float Dt, FLines& Out)
 	else if (bOut) { Next = Predict.PeriluneTime - Lead - 95.0; }
 	Warp = PhaseTime < 9.f && !bCorrected ? 20.0 : FMath::Clamp(FMath::Max(Next, 0.0) / 1.1, 15.0, Fast);
 	if (!bOut && bCorrected) { Warp = FMath::Clamp((Sim.EarthAltitude() - 2.0e7) / 6000.0, 60.0, Fast); }
+	if (Aether9CVars::IsSimpleMode() && !TestPilot())
+	{
+		// Dört yolculuk hızı; olay yaklaşınca saat kendiliğinden yavaşlar.
+		static const double Speeds[4] = { 0.12, 0.4, 1.0, 2.5 };
+		if (const APlayerController* PC = GetWorld()->GetFirstPlayerController())
+		{
+			if (PC->WasInputKeyJustPressed(EKeys::Gamepad_RightTrigger) || PC->WasInputKeyJustPressed(EKeys::Up)) { Cruise = FMath::Min(Cruise + 1, 3); }
+			if (PC->WasInputKeyJustPressed(EKeys::Gamepad_LeftTrigger) || PC->WasInputKeyJustPressed(EKeys::Down)) { Cruise = FMath::Max(Cruise - 1, 0); }
+		}
+		Warp = FMath::Clamp(FMath::Max(Next, 0.0) / 1.1, 15.0, 3600.0 * Speeds[Cruise] * 2.0);
+		if (!bOut && bCorrected) { Warp = FMath::Min(Warp, FMath::Clamp((Sim.EarthAltitude() - 2.0e7) / 6000.0, 60.0, 14000.0)); }
+		if (Out.L3.IsEmpty() || Out.L3.Contains(TEXT("BATT"))) { Out.L3 = FString::Printf(TEXT("TRAVEL SPEED %d OF 4   RT / LT"), Cruise + 1); }
+	}
 	Advance(Dt * Warp);
 	if (Sim.bImpact) { Fail(Sim.ImpactBody == 2 ? TEXT("HIT THE MOON") : TEXT("HIT THE ATMOSPHERE"), TEXT("CORRECT THE COURSE WITH W AND S")); return; }
 	if (bOut)
@@ -1028,17 +1042,70 @@ void AA9ExpeditionController::TickLunarAscent(float Dt, FLines& Out)
 	SetPhase(EA9ExPhase::Docking);
 }
 
+void AA9ExpeditionController::TurnTarget(const FVector& Port, const FVector& X, const FVector& Z, FVector& At, FQuat& Turn) const
+{
+	if (NoseSeen.SizeSquared() < 1e-6) { return; }
+	const FQuat B = FRotationMatrix::MakeFromXZ(X, Z).ToQuat(), N = FRotator(NoseSeen.Y, NoseSeen.X, 0.0).Quaternion(), R = B * N.Inverse() * B.Inverse();
+	At = Port + R.RotateVector(At - Port);
+	Turn = R * Turn;
+}
+
+bool AA9ExpeditionController::SteerDock(float Dt, FLines& Out, const TCHAR* Name)
+{
+	if (!Aether9CVars::IsSimpleMode() || TestPilot()) { return false; }
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (bCinematic && !Dock.bDocked && PhaseTime > 0.2f) { bShotAuto = false; SetCinematicView(false); }
+	const double Range = Dock.Range();
+	const FVector2D In = Stick();
+	// Hedefin yönü: sağ ve yukarı, derece.
+	const FVector2D To(FMath::RadiansToDegrees(FMath::Atan2(-Dock.Y, FMath::Max(Range, 1.0))), FMath::RadiansToDegrees(FMath::Atan2(-Dock.Z, FMath::Max(Range, 1.0))));
+	if (!bAssist && UA9CoachSubsystem::Use(this)) { bAssist = true; }
+	if (Range < 28.0) { bAssist = true; }
+	if (Pilot.IsValid()) { SetSpeed = FMath::Clamp(SetSpeed + (Pilot->GetThrottleIncreaseInput() - Pilot->GetThrottleDecreaseInput()) * 0.7f * Dt, 0.f, 1.f); }
+	const bool bBoost = PC && (PC->IsInputKeyDown(EKeys::Gamepad_LeftThumbstick) || PC->IsInputKeyDown(EKeys::SpaceBar));
+	HandsOff = In.Size() > 0.08 ? 0.f : HandsOff + Dt;
+	if (bAssist) { NoseDeg = FMath::Vector2DInterpTo(NoseDeg, FVector2D::ZeroVector, Dt, 1.6f); }
+	else if (HandsOff > 0.8f) { NoseDeg = FMath::Vector2DInterpConstantTo(NoseDeg, To, Dt, 9.f); }      // bırakınca burun hedefe döner
+	else { NoseDeg += In * 26.0 * Dt; NoseDeg.X = FMath::Clamp(NoseDeg.X, -40.0, 40.0); NoseDeg.Y = FMath::Clamp(NoseDeg.Y, -28.0, 28.0); }
+	NoseSeen = FMath::Vector2DInterpTo(NoseSeen, NoseDeg, Dt, 7.f);
+	AttError = -NoseSeen;
+	// Uzakta saat hızlı akar (gemi değil): elli saniyelik bekleyiş on saniyeye iner. Çubuğa basınca daha da hızlı.
+	Warp = bBoost ? 12.0 : (Range > 60.0 ? 5.0 : (Range > 6.0 ? 4.0 : 2.5));
+	for (double Left = Dt * Warp; Left > 0.0; Left -= 0.05)
+	{
+		double F = 0.0, R = 0.0, U = 0.0;
+		if (bAssist) { Dock.AutoInput(F, R, U); }
+		else
+		{
+			// Duracak yolu hep olan hız: a = 0,085 m/s².
+			const double Cap = FMath::Min(7.0, FMath::Sqrt(2.0 * 0.085 * 0.55 * FMath::Max(Dock.Range() - 10.0, 0.0)) + 0.3), V = Cap * SetSpeed;
+			const FVector Want = FRotator(NoseDeg.Y, NoseDeg.X, 0.0).Vector() * V;
+			auto Push = [](double E) { return FMath::Clamp(E * 5.0, -1.0, 1.0); };
+			F = Push(Want.X - Dock.VX); R = Push(Want.Y - Dock.VY); U = Push(Want.Z - Dock.VZ);
+		}
+		Dock.PropKg = FMath::Max(Dock.PropKg, 40.0);      // kolayda itici yakıtı bitip görevi bitirmez
+		Dock.Advance(FMath::Min(Left, 0.05), F, R, U);
+	}
+	const FVector2D Gap = To - NoseDeg;
+	Out.L1 = Name;
+	Out.L2 = bAssist ? FString::Printf(TEXT("%.0f M   THE SHIP DOCKS BY ITSELF"), Dock.Range()) : FString::Printf(TEXT("%.0f M   LEFT STICK: STEER   RT / LT: SPEED"), Dock.Range());
+	Out.L3 = bAssist ? FString() : FString(TEXT("E: DOCK"));
+	if (!bAssist && Gap.Size() > 6.0) { Out.Arrow = FMath::Abs(Gap.X) > FMath::Abs(Gap.Y) ? (Gap.X > 0.0 ? TEXT("> > >") : TEXT("< < <")) : (Gap.Y > 0.0 ? TEXT("^") : TEXT("v")); }
+	return true;
+}
+
 void AA9ExpeditionController::TickDocking(float Dt, FLines& Out)
 {
-	double F = 0.0, R = 0.0, U = 0.0;
 	Warp = 1.0;
+	if (!SteerDock(Dt, Out, TEXT("THE COMMAND SHIP")))
+	{
+	double F = 0.0, R = 0.0, U = 0.0;
 	if (const APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && (PC->WasInputKeyJustPressed(EKeys::P) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right))) { bAssist = !bAssist; }
 	const bool bAuto = Auto() || bAssist;
 	if (bAuto) { Dock.AutoInput(F, R, U); if (bHurry) { Warp = 5.0; } }
 	else if (Pilot.IsValid()) { const double K = A9Gamepad::TranslationScale(); F = (Pilot->GetThrottleIncreaseInput() - Pilot->GetThrottleDecreaseInput()) * K; R = Stick().X * K; U = Stick().Y * K; }
 	if (FMath::Abs(F) + FMath::Abs(R) + FMath::Abs(U) > 0.25) { ThrustShake = FMath::Max(ThrustShake, 0.16f); }
 	for (double Left = Dt * Warp; Left > 0.0; Left -= 0.05) { if (bAuto) { Dock.AutoInput(F, R, U); } Dock.Advance(FMath::Min(Left, 0.05), F, R, U); }
-	Sim.Time += Dt * Warp;
 	const double Range = Dock.Range(), V = Dock.VX;
 	Out.L1 = bAssist ? TEXT("DOCKING   AUTOPILOT") : TEXT("DOCKING");
 	Out.L2 = FString::Printf(TEXT("RANGE %.0f M   CLOSING %.2f M/S"), Range, V);
@@ -1053,7 +1120,10 @@ void AA9ExpeditionController::TickDocking(float Dt, FLines& Out)
 		// Ok, gemiyi ortaya getirmek için gidilecek yönü gösterir.
 		Out.Arrow = FMath::Abs(Dock.Y) > FMath::Abs(Dock.Z) ? (Dock.Y > 0.0 ? TEXT("< < <") : TEXT("> > >")) : (Dock.Z > 0.0 ? TEXT("v") : TEXT("^"));
 	}
-	if (!bSaidRange && Range < 90.0) { bSaidRange = true; Say(TEXT("EX_Range")); AutoShot(8.f); }
+	}
+	Sim.Time += Dt * Warp;
+	const double Range = Dock.Range(), V = Dock.VX;
+	if (!bSaidRange && Range < 90.0 && !Aether9CVars::IsSimpleMode()) { bSaidRange = true; Say(TEXT("EX_Range")); AutoShot(8.f); }
 	if (Dock.bCollision) { Fail(TEXT("HIT THE COMMAND SHIP"), TEXT("STAY UNDER 0.45 M/S AT CONTACT")); return; }
 	if (Dock.PropKg <= 0.0 && !Dock.bDocked && Range > 5.0 && V < 0.1) { Fail(TEXT("THRUSTER FUEL GONE"), TEXT("USE SHORT BURSTS")); return; }
 	if (!Dock.bDocked) { return; }

@@ -103,7 +103,7 @@ void FA9OpsTerminal::Tick(float Dt)
 		if (Flow > FlowTo + I.Step * 0.5 || Flow < FlowFrom - I.Step * 0.5) { Flow = G.bDown ? FlowTo : FlowFrom; PhaseT = 0.f; GoodAge = 9.f; }
 		const double V = FMath::Clamp(I.Min + FMath::RoundToDouble((Flow - I.Min) / I.Step) * I.Step, I.Min, I.Max);
 		if (V != X[G.Axis]) { X[G.Axis] = V; Compute(); }
-		if (Out.Grade > 0) { if (GoodAge > 0.5f) { Noise = 2; } Good = V; GoodAge = 0.f; }
+		if (A9Ops::GameWon(Mission, Out.Grade)) { if (GoodAge > 0.5f) { Noise = 2; } Good = V; GoodAge = 0.f; }
 	}
 	else if (Page == EPage::Play) { PhaseT += Dt; if (Phase == 1) { Age += Dt * 1.6f; } }
 	Age += Dt;
@@ -190,9 +190,9 @@ bool FA9OpsTerminal::Key(EA9OpsKey K, FA9BaseRecord& B)
 		if (Phase == 2) { StartPlay(); return true; }
 		if (Phase == 1) { if (PhaseT > 0.4f) { File(B); } return true; }
 		// El ekrandan biraz geç kalır: pencere az önce kapandıysa basış sayılır.
-		if (Out.Grade == 0 && GoodAge < 0.35f) { X[A9Ops::Game(Mission).Axis] = Good; Compute(); }
+		if (!A9Ops::GameWon(Mission, Out.Grade) && GoodAge < 0.35f) { X[A9Ops::Game(Mission).Axis] = Good; Compute(); }
 		PhaseT = 0.f; Age = 0.f;
-		if (Out.Grade > 0) { Phase = 1; Noise = 2; } else { Phase = 2; ++Trials; ++B.Ops.Tries; Noise = 3; }
+		if (A9Ops::GameWon(Mission, Out.Grade)) { Phase = 1; Noise = 2; } else { Phase = 2; ++Trials; ++B.Ops.Tries; Noise = 3; }
 		return true;
 	case EPage::Plan:
 	{
@@ -472,9 +472,9 @@ void FA9OpsTerminal::DrawPlanMap(FA9VectorPen& P) const
 		// Üç durak: Dünya, Ay, Mars; taşıma çizgilerinin kalınlığı kütledir.
 		const FVector2D E(L + 90, T + 430), M(L + 210, T + 200), R(L + 430, T + 110);
 		P.Circle(E, 46, Full, 1.4f); P.Text(TEXT("EARTH"), E.X, E.Y - 7, 13, Mid, 1); P.Circle(M, 24, Full, 1.4f); P.Text(TEXT("MOON"), M.X - 32, M.Y - 34, 13, Mid, 2); P.Circle(R, 30, Full, 1.4f); P.Text(TEXT("MARS"), R.X, R.Y + 40, 13, Mid, 1);
-		auto Flow = [&](const FVector2D& A, const FVector2D& B, double Tons, const FString& N, double Side) { const FVector2D D = (B - A).GetSafeNormal(), Q(-D.Y, D.X); const int32 K = FMath::Clamp(FMath::RoundToInt(Tons / 6.0), 1, 12); for (int32 i = 0; i < K; ++i) { const FVector2D S = Q * ((i - (K - 1) * 0.5) * 4.0); P.Dash(A + S + D * FMath::Fmod(Age * 22.0, 22.0), B + S, Mid, 14, 8); } const FVector2D Z = (A + B) * 0.5 + Q * Side; P.Text(N, Z.X, Z.Y, 13, Full); };
-		Flow(E + FVector2D(22, -50), M + FVector2D(-6, 30), Out.V[4], FString::Printf(TEXT("%.1f T"), Out.V[4]), 46.0);
-		Flow(M + FVector2D(32, -8), R + FVector2D(-38, 8), X[1] + Out.V[0], FString::Printf(TEXT("%.0f T CARGO"), X[1]), -92.0);
+		auto Pipe = [&](const FVector2D& A, const FVector2D& B, double Tons, const FString& N, double Side) { const FVector2D D = (B - A).GetSafeNormal(), Q(-D.Y, D.X); const int32 K = FMath::Clamp(FMath::RoundToInt(Tons / 6.0), 1, 12); for (int32 i = 0; i < K; ++i) { const FVector2D S = Q * ((i - (K - 1) * 0.5) * 4.0); P.Dash(A + S + D * FMath::Fmod(Age * 22.0, 22.0), B + S, Mid, 14, 8); } const FVector2D Z = (A + B) * 0.5 + Q * Side; P.Text(N, Z.X, Z.Y, 13, Full); };
+		Pipe(E + FVector2D(22, -50), M + FVector2D(-6, 30), Out.V[4], FString::Printf(TEXT("%.1f T"), Out.V[4]), 46.0);
+		Pipe(M + FVector2D(32, -8), R + FVector2D(-38, 8), X[1] + Out.V[0], FString::Printf(TEXT("%.0f T CARGO"), X[1]), -92.0);
 		P.Text(FString::Printf(TEXT("LUNAR OXYGEN  %.1f T"), Out.V[2]), M.X + 40, M.Y + 34, 13, Full);
 		const double Full01 = FMath::Clamp(Out.V[2] / FMath::Max(Out.V[3], 1.0), 0.0, 1.3);
 		P.Box(M.X + 40, M.Y + 60, 200, 16, Mid); P.Fill(M.X + 42, M.Y + 62, static_cast<float>(196 * FMath::Min(1.0, Full01) * Ani), 12, Low);
@@ -492,7 +492,7 @@ void FA9OpsTerminal::DrawPlay(FA9VectorPen& P, const FA9BaseRecord& B) const
 	const FA9NavInput& I = S.In[G.Axis];
 	DrawFrame(P, B, *FString::Printf(TEXT("%s   %s"), S.Code, S.Title), TEXT("H: WHY    BACKSPACE: BACK"));
 	DrawPlanMap(P);
-	const bool bNow = Out.Grade > 0;
+	const bool bNow = A9Ops::GameWon(Mission, Out.Grade);
 	if (Mission == 0)
 	{
 		// Ay bu yaya girince ateşle.
@@ -512,7 +512,7 @@ void FA9OpsTerminal::DrawPlay(FA9VectorPen& P, const FA9BaseRecord& B) const
 	P.Text(FString::Printf(TEXT("%.*f %s"), I.Dec, X[G.Axis], I.Unit), 978, Y + 54, 14, Mid, 2);
 	if (Phase == 2)
 	{
-		P.Wrap(A9Ops::Trouble(Mission, Out), 590, 500, 388, 16, 28, Full);
+		P.Wrap(A9Ops::GameTrouble(Mission, Out), 590, 500, 388, 16, 28, Full);
 		P.Text(A9Gamepad::Prompt(TEXT("ENTER: TRY AGAIN")).ToUpper(), 784, 640, 21, Blink < 0.6f ? Full : Mid, 1, 1.4f);
 	}
 	else if (Phase == 1) { P.Text(TEXT("PERFECT TIMING"), 784, 510, 24, Full, 1, 1.5f); P.Text(A9Gamepad::Prompt(TEXT("ENTER: NEXT")).ToUpper(), 784, 640, 19, Mid, 1); }

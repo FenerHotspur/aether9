@@ -1,6 +1,13 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
+## 2026-12-24 - Demo_v27
+### Added
+- Mission computer in Easy Drive: eight timing games instead of formulas. One value runs by itself, the player presses one button at the right moment. The same orbit and rocket calculations as in the other levels judge the result. No failure is final.
+- The stick works on the mission computer. With a gamepad the formula page says how to turn the digits.
+- Radio: the player's own internet stations from a text file, and the player's own music folder. The game ships with an empty list, because no broadcaster has given permission. It connects only when the player tunes to such a station.
+- Helmet breathing has its own volume, standard 50 %.
+
 ## 2026-12-24 - Demo_v26
 ### Added
 - Easy Drive, the new default flight model: the computer balances, throttles and lands. The left stick only says where to go. Gravity, mass, thrust and fuel are the same as in the other levels.

@@ -422,7 +422,10 @@ void AA9ExpeditionController::TickScene(float Dt)
 			const FVector X = bIn ? FRotator(-3.0, CraftHome.Rotator().Yaw, 0.0).Vector() : FVector::ForwardVector;
 			const FVector Y = FVector::CrossProduct(FVector::UpVector, X).GetSafeNormal(), Z = FVector::CrossProduct(X, Y);
 			const FVector Port = bIn ? Pilot->GetViewCamera()->GetComponentLocation() + X * 190.0 : Stage + FVector(250.0, 0, 0);
-			TargetShip->SetWorldLocationAndRotation(Port + (X * (Dock.Range() + 2.95) - Y * Dock.Y - Z * Dock.Z) * 100.0, FRotationMatrix::MakeFromZY(-X, Y).ToQuat());
+			FVector At = Port + (X * (Dock.Range() + 2.95) - Y * Dock.Y - Z * Dock.Z) * 100.0;
+			FQuat Turn = FRotationMatrix::MakeFromZY(-X, Y).ToQuat();
+			if (bIn) { TurnTarget(Port - X * 190.0, X, Z, At, Turn); }
+			TargetShip->SetWorldLocationAndRotation(At, Turn);
 		}
 		if (Phase == EA9ExPhase::Station) { PoseStation(); }
 		PoseRelay(Dt);

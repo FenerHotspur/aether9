@@ -763,7 +763,7 @@ Take the throttle and land	Tag gassen, og land
 Re-entry, Parachutes and Splashdown. About Five Minutes	Atmosfæren, faldskærme og landing i havet. Omkring fem minutter
 # km out and falling toward the entry corridor.	# km ude og på vej mod korridoren.
 Separate, turn the heat shield forward, ride it down	Adskil, vend varmeskjoldet frem, og følg den ned
-Meridian Station	Meridian-stationen
+MERIDIAN STATION	MERIDIAN-STATIONEN
 Dock in Earth Orbit, Go Inside, Refuel and Stow Supplies. About Ten Minutes	Dok i kredsløb, gå ind, tank op og stuv forsyninger. Omkring ti minutter
 Dock, fill the ship's tank, stow three supply crates and return to the ship	Dok, fyld skibets tank, stuv tre kasser, og gå tilbage til skibet
 Contact below # m/s, within # m of center	Kontakt under # m/s, inden for # m fra midten
@@ -3014,6 +3014,7 @@ Your Own Breath Inside the Helmet. 0 Turns It Off	Dit eget åndedræt i hjelmen.
 MY MUSIC	MIN MUSIK
 connecting	forbinder
 no connection	ingen forbindelse
+Strong	Kraftig
 Easy Drive	Let kørsel
 The Computer Flies and Lands. You Only Choose Where to Go	Computeren flyver og lander. Du vælger kun, hvor I skal hen
 Learn to Fly	Lær at flyve
@@ -3069,6 +3070,11 @@ E: SWITCH IT ON	E: tænd den
 E: CHANGE TO FAN 2	E: skift til blæser 2
 E: READY TO FLY	E: klar til at flyve
 MISSION SUCCESS - *	missionen lykkedes - *
+THE COMMAND SHIP	KOMMANDOSKIBET
+# M   THE SHIP DOCKS BY ITSELF	# M   SKIBET KOBLER SIG SELV TIL
+E: DOCK	E: kobl til
+# M   LEFT STICK: STEER   RT / LT: SPEED	# M   VENSTRE STIK: STYR   RT / LT: FART
+TRAVEL SPEED # OF 4   RT / LT	REJSEFART # AF 4   RT / LT
 SKY MAP	himmelkort
 LOGBOOK	logbog
 CALCULATOR	lommeregner
@@ -3417,6 +3423,8 @@ NOW!	nu!
 UP DOWN: TURN THE DIGIT	op ned: skift ciffer
 RIGHT: NEXT DIGIT	højre: næste ciffer
 LEFT: ERASE	venstre: slet
+EVERYTHING FITS, BUT YOU PAY FOR EMPTY FLIGHTS.	alt er med, men du betaler for tomme flyvninger.
+TOO LITTLE. THE BASE CAN MAKE MORE OXYGEN THAN THAT.	for lidt. basen kan lave mere ilt end det.
 CREW HEALTH	besætningens helbred
 Your badge # mSv	Dit dosimeter # mSv
 DAILY PLAN	dagsplan

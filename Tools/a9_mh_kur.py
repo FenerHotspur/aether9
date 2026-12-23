@@ -35,7 +35,7 @@ def _():
 def _():
     RENK=json.load(open(KI+'renk.json',encoding='utf-8'));sk=None
     for ad in KISI:
-        o=unreal.FbxImportUI();o.import_mesh=True;o.import_as_skeletal=True;o.mesh_type_to_import=unreal.FBXImportType.FBXIT_SKELETAL_MESH;o.import_materials=False;o.import_textures=False;o.import_animations=False;o.create_physics_asset=False;o.skeletal_mesh_import_data.normal_import_method=unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS;o.skeletal_mesh_import_data.use_t0_as_ref_pose=False
+        o=unreal.FbxImportUI();o.import_mesh=True;o.import_as_skeletal=True;o.mesh_type_to_import=unreal.FBXImportType.FBXIT_SKELETAL_MESH;o.import_materials=False;o.import_textures=False;o.import_animations=False;o.create_physics_asset=False;o.skeletal_mesh_import_data.normal_import_method=unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS
         t=unreal.AssetImportTask();t.filename=KI+'Modeller/SK_%s.fbx'%ad;t.destination_path=G+'Meshes';t.destination_name='SK_'+ad;t.automated=True;t.replace_existing=True;t.save=True;t.options=o;AT.import_asset_tasks([t])
         x=eal.load_asset(G+'Meshes/SK_'+ad);M=x.get_editor_property('materials');Y=[]
         for s in M:

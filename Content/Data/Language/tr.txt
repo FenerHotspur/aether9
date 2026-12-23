@@ -763,7 +763,7 @@ Take the throttle and land	Gaz kolunu al ve in
 Re-entry, Parachutes and Splashdown. About Five Minutes	Atmosfere girişi, paraşütler ve suya iniş. Yaklaşık beş dakika
 # km out and falling toward the entry corridor.	# km uzakta, giriş koridoruna düşüyorsun.
 Separate, turn the heat shield forward, ride it down	Ayrıl, ısı kalkanını öne çevir, aşağı in
-Meridian Station	Meridian İstasyonu
+MERIDIAN STATION	MERIDIAN İSTASYONU
 Dock in Earth Orbit, Go Inside, Refuel and Stow Supplies. About Ten Minutes	Dünya yörüngesinde kenetlen, içeri gir, yakıt al, malzemeyi yerleştir. Yaklaşık on dakika
 Dock, fill the ship's tank, stow three supply crates and return to the ship	Kenetlen, geminin deposunu doldur, üç sandığı yerleştir ve gemiye dön
 Contact below # m/s, within # m of center	Temas # m/s altında, merkeze # m içinde
@@ -3014,6 +3014,7 @@ Your Own Breath Inside the Helmet. 0 Turns It Off	Kaskın içindeki kendi nefesi
 MY MUSIC	MÜZİKLERİM
 connecting	bağlanıyor
 no connection	bağlantı yok
+Strong	Çok
 Easy Drive	Kolay Sürüş
 The Computer Flies and Lands. You Only Choose Where to Go	Bilgisayar uçurur ve indirir. Sen yalnız nereye gideceğini seçersin
 Learn to Fly	Uçmayı Öğren
@@ -3069,6 +3070,11 @@ E: SWITCH IT ON	E: aç
 E: CHANGE TO FAN 2	E: 2. fana geç
 E: READY TO FLY	E: uçmaya hazır
 MISSION SUCCESS - *	görev başarılı - *
+THE COMMAND SHIP	KOMUTA GEMİSİ
+# M   THE SHIP DOCKS BY ITSELF	# M   GEMİ KENDİ KENETLENİYOR
+E: DOCK	E: kenetlen
+# M   LEFT STICK: STEER   RT / LT: SPEED	# M   SOL ÇUBUK: YÖN VER   RT / LT: HIZ
+TRAVEL SPEED # OF 4   RT / LT	YOLCULUK HIZI # / 4   RT / LT
 SKY MAP	gök haritası
 LOGBOOK	defter
 CALCULATOR	hesap makinesi
@@ -3417,6 +3423,8 @@ NOW!	şimdi!
 UP DOWN: TURN THE DIGIT	yukarı aşağı: rakamı çevir
 RIGHT: NEXT DIGIT	sağ: sonraki rakam
 LEFT: ERASE	sol: sil
+EVERYTHING FITS, BUT YOU PAY FOR EMPTY FLIGHTS.	her şey sığıyor ama boş uçuşlara para ödüyorsun.
+TOO LITTLE. THE BASE CAN MAKE MORE OXYGEN THAN THAT.	az geldi. üs bundan fazla oksijen üretebilir.
 CREW HEALTH	mürettebat sağlığı
 Your badge # mSv	Dozimetren # mSv
 DAILY PLAN	günlük plan

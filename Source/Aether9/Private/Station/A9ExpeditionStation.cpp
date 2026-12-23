@@ -6,6 +6,8 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Core/Aether9CVars.h"
+
 #include "Gamepad/A9Gamepad.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -64,7 +66,10 @@ void AA9ExpeditionController::PoseStation()
 	const FVector X = bIn ? FRotator(-3.0, CraftHome.Rotator().Yaw, 0.0).Vector() : FVector::ForwardVector;
 	const FVector Y = FVector::CrossProduct(FVector::UpVector, X).GetSafeNormal(), Z = FVector::CrossProduct(X, Y);
 	const FVector Port = bIn ? Pilot->GetViewCamera()->GetComponentLocation() + X * 190.0 : Stack->GetComponentLocation() + X * NoseM * 100.0;
-	Meridian->SetActorLocationAndRotation(Port + X * (Dock.Range() * 100.0 + AA9OrbitalStation::PortX) - (Y * Dock.Y + Z * Dock.Z) * 100.0, FRotationMatrix::MakeFromXZ(-X, Z).ToQuat());
+	FVector At = Port + X * (Dock.Range() * 100.0 + AA9OrbitalStation::PortX) - (Y * Dock.Y + Z * Dock.Z) * 100.0;
+	FQuat Turn = FRotationMatrix::MakeFromXZ(-X, Z).ToQuat();
+	if (bIn && Step == 1) { TurnTarget(Port - X * 190.0, X, Z, At, Turn); }
+	Meridian->SetActorLocationAndRotation(At, Turn);
 	Meridian->SetSun(SunL);
 }
 
@@ -93,23 +98,25 @@ void AA9ExpeditionController::TickStation(float Dt, FLines& Out)
 		Meridian->SetActorHiddenInGame(false);
 		Dock = FA9DockingSimulation();
 		Dock.VX = 1.4;
+		ResetSteer();
 		SaidFastAt = -100.0; bSaidRange = false;
 		Fade(1.f, 0.f, 1.2f);
 		Say(TEXT("IS_Range"));
-		AutoShot(9.f);
+		if (!Aether9CVars::IsSimpleMode()) { AutoShot(9.f); }
 		Next();
 		return;
 	}
 	case 1:   // yanaşma
 	{
 		if (PC && (PC->WasInputKeyJustPressed(EKeys::P) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right))) { bAssist = !bAssist; }
+		if (!SteerDock(Dt, Out, TEXT("MERIDIAN STATION")))
+		{
 		double F = 0.0, R = 0.0, U = 0.0;
 		const bool bAuto = Auto() || bAssist;
 		Warp = bAuto && bHurry ? 5.0 : 1.0;
 		if (!bAuto && Pilot.IsValid()) { const double K = A9Gamepad::TranslationScale(); F = (Pilot->GetThrottleIncreaseInput() - Pilot->GetThrottleDecreaseInput()) * K; R = Stick().X * K; U = Stick().Y * K; }
 		for (double Left = Dt * Warp; Left > 0.0; Left -= 0.05) { if (bAuto) { Dock.AutoInput(F, R, U); } Dock.Advance(FMath::Min(Left, 0.05), F, R, U); }
 		if (FMath::Abs(F) + FMath::Abs(R) + FMath::Abs(U) > 0.25) { ThrustShake = FMath::Max(ThrustShake, 0.16f); }
-		Advance(Dt * Warp);
 		const double Range = Dock.Range(), V = Dock.VX, Off = FMath::Sqrt(Dock.Y * Dock.Y + Dock.Z * Dock.Z);
 		Out.L1 = bAssist ? TEXT("MERIDIAN   PORT 1   AUTOPILOT") : TEXT("MERIDIAN   PORT 1");
 		Out.L2 = FString::Printf(TEXT("RANGE %.*f M   CLOSING %.2f M/S"), Range < 10.0 ? 1 : 0, Range, V);
@@ -118,7 +125,10 @@ void AA9ExpeditionController::TickStation(float Dt, FLines& Out)
 		else if (Off > 0.4) { Out.L3 = FString::Printf(TEXT("OFF CENTER %.1f M%s"), Off, bAuto ? TEXT("") : TEXT("   P: AUTOPILOT")); }
 		else { Out.L3 = V < 0.1 ? TEXT("SHIFT: MOVE CLOSER") : TEXT("CENTERED   HOLD THIS SPEED"); }
 		if (Off > FMath::Max(0.4, Range * 0.01)) { Out.Arrow = FMath::Abs(Dock.Y) > FMath::Abs(Dock.Z) ? (Dock.Y > 0.0 ? TEXT("< < <") : TEXT("> > >")) : (Dock.Z > 0.0 ? TEXT("v") : TEXT("^")); }
-		if (!bSaidRange && Range < 60.0) { bSaidRange = true; AutoShot(9.f); }
+		}
+		Advance(Dt * Warp);
+		const double Range = Dock.Range(), V = Dock.VX;
+		if (!bSaidRange && Range < 60.0 && !Aether9CVars::IsSimpleMode()) { bSaidRange = true; AutoShot(9.f); }
 		if (Dock.bCollision) { Fail(TEXT("HIT THE STATION"), TEXT("STAY UNDER 0.45 M/S AT CONTACT")); return; }
 		if (Dock.PropKg <= 0.0 && !Dock.bDocked && Range > 5.0 && V < 0.1) { Fail(TEXT("THRUSTER FUEL GONE"), TEXT("USE SHORT BURSTS")); return; }
 		if (!Dock.bDocked) { return; }

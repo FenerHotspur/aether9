@@ -30,7 +30,7 @@ public:
 	int32 TakeSound() { const int32 S = Noise; Noise = 0; return S; }
 	bool Playing() const { return Page == EPage::Play; }
 	/** Test: doğru an geldi mi. */
-	bool RightNow() const { return Playing() && Phase == 0 && Out.Grade > 0; }
+	bool RightNow() const { return Playing() && Phase == 0 && A9Ops::GameWon(Mission, Out.Grade); }
 	/** Test: bu görevin zamanlama oyununu açar. */
 	void DebugPlay(const FA9BaseRecord& B, int32 M) { Mode = 0; Load(FMath::Clamp(M, 0, A9Ops::N - 1), B); StartPlay(); }
 	bool TakeFiled() { const bool b = bFiled; bFiled = false; return b; }

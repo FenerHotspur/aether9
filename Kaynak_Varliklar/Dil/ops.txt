@@ -351,3 +351,5 @@ WAIT|vent|bekle
 UP DOWN: TURN THE DIGIT|op ned: skift ciffer|yukarı aşağı: rakamı çevir
 RIGHT: NEXT DIGIT|højre: næste ciffer|sağ: sonraki rakam
 LEFT: ERASE|venstre: slet|sol: sil
+EVERYTHING FITS, BUT YOU PAY FOR EMPTY FLIGHTS.|alt er med, men du betaler for tomme flyvninger.|her şey sığıyor ama boş uçuşlara para ödüyorsun.
+TOO LITTLE. THE BASE CAN MAKE MORE OXYGEN THAN THAT.|for lidt. basen kan lave mere ilt end det.|az geldi. üs bundan fazla oksijen üretebilir.

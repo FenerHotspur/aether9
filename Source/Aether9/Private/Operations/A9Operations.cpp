@@ -90,6 +90,15 @@ const A9Ops::FGame& A9Ops::Game(int32 M)
 	return L[FMath::Clamp(M, 0, N - 1)];
 }
 
+bool A9Ops::GameWon(int32 M, int32 Grade) { return Grade >= (M == A9Nav::Expansion || M == A9Nav::MarsSupply ? 2 : 1); }
+
+FString A9Ops::GameTrouble(int32 M, const A9Nav::FOut& R)
+{
+	if (R.Grade == 1 && M == A9Nav::Expansion) { return TEXT("EVERYTHING FITS, BUT YOU PAY FOR EMPTY FLIGHTS."); }
+	if (R.Grade == 1 && M == A9Nav::MarsSupply) { return TEXT("TOO LITTLE. THE BASE CAN MAKE MORE OXYGEN THAN THAT."); }
+	return Trouble(M, R);
+}
+
 bool A9Ops::SetUpGame(int32 M, const A9Nav::FWorld& W, double* X, double& Lo, double& Hi, double& From, double& To)
 {
 	const TArray<FA9NavInput>& In = Missions()[M].In;
@@ -109,9 +118,10 @@ bool A9Ops::SetUpGame(int32 M, const A9Nav::FWorld& W, double* X, double& Lo, do
 			{
 				T[A] = I.Min + k * I.Step;
 				const int32 G = k <= Steps ? A9Nav::Solve(M, T, W).Grade : 0;
-				if (G > 0) { ++Run; Top = FMath::Max(Top, G); continue; }
-				// Önce en iyi not, sonra en geniş pencere.
-				if (Run > 0 && Top * 1000.0 + Run > Best) { Best = Top * 1000.0 + Run; X[B] = Q; X[2] = C; Hi = T[A] - I.Step; Lo = Hi - (Run - 1) * I.Step; }
+				if (GameWon(M, G)) { ++Run; Top = FMath::Max(Top, G); continue; }
+				// Önce kaçırılabilir bir pencere, sonra iyi not, sonra şeridin beşte birine yakın genişlik.
+				const double Score = (Run <= Steps ? 10000.0 : 0.0) + (k <= Steps ? 3000.0 : 0.0) + Top * 1000.0 - 1000.0 * FMath::Abs(Run / (Steps + 1.0) - 0.2);
+				if (Run > 0 && Score > Best) { Best = Score; X[B] = Q; X[2] = C; Hi = T[A] - I.Step; Lo = Hi - (Run - 1) * I.Step; }
 				Run = 0; Top = 0;
 			}
 		}
@@ -346,7 +356,7 @@ bool A9Ops::SelfTest(FString& OutText)
 		const double C1 = S.In.Num() > 2 ? S.In[2].Max : 0.0;
 		for (double A = S.In[0].Min; A <= S.In[0].Max + 1e-6 && Top.Grade < 3; A += S.In[0].Step) { for (double D = S.In[1].Min; D <= S.In[1].Max + 1e-6 && Top.Grade < 3; D += S.In[1].Step) { for (double C = 0.0; C <= C1; C += 1.0) { const double X[3] = { A, D, C }; const A9Nav::FOut R = A9Nav::Solve(M, X, W); if (R.Grade > Top.Grade) { Top = R; FMemory::Memcpy(TopX, X, sizeof(X)); } } } }
 		double Gx[3] = {}, Lo = 0.0, Hi = 0.0, From = 0.0, To = 0.0;
-		if (SetUpGame(M, W, Gx, Lo, Hi, From, To)) { Gx[Game(M).Axis] = Lo; const bool bLo = A9Nav::Solve(M, Gx, W).Grade > 0; Gx[Game(M).Axis] = Hi; const bool bHi = A9Nav::Solve(M, Gx, W).Grade > 0; Games += bLo && bHi && (From < Lo - 1e-6 || To > Hi + 1e-6) ? 1 : 0; }
+		if (SetUpGame(M, W, Gx, Lo, Hi, From, To)) { Gx[Game(M).Axis] = Lo; const bool bLo = GameWon(M, A9Nav::Solve(M, Gx, W).Grade); Gx[Game(M).Axis] = Hi; const bool bHi = GameWon(M, A9Nav::Solve(M, Gx, W).Grade); Games += bLo && bHi && (From < Lo - 1e-6 || To > Hi + 1e-6) ? 1 : 0; }
 		TArray<FA9NavLine> Lines;
 		Readout(M, TopX, Top, W, Lines);
 		double Right[3] = {};

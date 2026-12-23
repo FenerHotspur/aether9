@@ -34,6 +34,9 @@ namespace A9Ops
 	/** Kolay Sürüş: hesap yerine zamanlama. Bir değer kendi kendine akar, oyuncu doğru anda tek tuşa basar; sonucu yine aynı hesap verir. */
 	struct FGame { int32 Axis; bool bDown; const TCHAR* Goal; const TCHAR* Verb; };
 	AETHER9_API const FGame& Game(int32 Mission);
+	/** Bu not oyunu kazandırır mı (iki görevde "yeter" yetmez: pencerenin bir ucu olmalı). */
+	AETHER9_API bool GameWon(int32 Mission, int32 Grade);
+	AETHER9_API FString GameTrouble(int32 Mission, const A9Nav::FOut& R);
 	/** Öteki değerleri en geniş pencereyi verecek biçimde seçer. Dönüş: pencere var. [Lo, Hi] planın yürüdüğü aralık, [From, To] akış aralığı. */
 	AETHER9_API bool SetUpGame(int32 Mission, const A9Nav::FWorld& W, double* X, double& Lo, double& Hi, double& From, double& To);
 	/** Oyunun takvimi: üs 1 Mart 2029'da kuruldu. */

@@ -59,7 +59,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<USoundBase> RcsSounds[3];
 	UPROPERTY(Transient) TObjectPtr<USoundBase> CreakSounds[3];
 	float AirLevel = 0.f;
-	float LastRcs = 0.f;
+	float LastRcs = 0.f, RcsTired = 0.f;
 	float RcsWait = 0.f;
 	float CreakWait = 20.f;
 	int32 RcsCount = 0;

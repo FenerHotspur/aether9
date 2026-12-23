@@ -188,7 +188,7 @@ namespace A9Gamepad
 	{
 		static const FSetting List[] = {
 			{ TEXT("a9.PadAdlari"), TEXT("ButtonNames"), 0, 2, 1, { TEXT("Automatic"), TEXT("Xbox"), TEXT("PlayStation") } },
-			{ TEXT("a9.PadTitresim"), TEXT("Vibration"), 0, 150, 25, {} },
+			{ TEXT("a9.PadTitresim"), TEXT("Vibration"), 0, 150, 50, {} },
 			{ TEXT("a9.PadTers"), TEXT("SwapSticks"), 0, 1, 1, { TEXT("Standard"), TEXT("Swapped") } },
 			{ TEXT("a9.PadOluBolge"), TEXT("InnerDeadZone"), 2, 40, 2, {} },
 			{ TEXT("a9.PadDisBolge"), TEXT("OuterDeadZone"), 0, 25, 5, {} },
@@ -211,7 +211,8 @@ namespace A9Gamepad
 		const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(S.CVar);
 		const int32 N = FMath::Clamp(V ? V->GetInt() : S.Low, S.Low, S.High);
 		if (S.Names[0]) { return S.Names[N]; }
-		return N == 0 && Which == 1 ? FString(TEXT("Off")) : FString::Printf(TEXT("%d%%"), N);
+		if (Which == 1) { return N <= 0 ? TEXT("Off") : (N <= 50 ? TEXT("Low") : (N <= 100 ? TEXT("Normal") : TEXT("Strong"))); }
+		return FString::Printf(TEXT("%d%%"), N);
 	}
 
 	void Cycle(int32 Which, int32 Direction)
@@ -221,6 +222,7 @@ namespace A9Gamepad
 		if (!V) { return; }
 		int32 N = V->GetInt() + (Direction >= 0 ? S.Step : -S.Step);
 		if (S.Names[0]) { const int32 Count = S.High - S.Low + 1; N = S.Low + ((N - S.Low) % Count + Count) % Count; }
+		if (Which == 1) { N = FMath::RoundToInt(N / 50.f) * 50; if (N > S.High) { N = 0; } else if (N < 0) { N = S.High; } }      // Kapalı, Az, Normal, Çok
 		V->Set(FMath::Clamp(N, S.Low, S.High), ECVF_SetByConsole);
 		SaveSettings();
 	}

@@ -246,11 +246,13 @@ void UA9CabinSubsystem::TickSound(float Dt, bool bPlay, bool bInside)
 	const USpacecraftFlightComponent* Flight = Craft ? Craft->FindComponentByClass<USpacecraftFlightComponent>() : nullptr;
 	const float Rcs = Flight ? Flight->GetRCSActivity() : 0.f;
 	RcsWait -= Dt;
-	// Her yeni ateşleme bir vuruş; sürekli ateşlemede darbeli çalışma (yaklaşık saniyede 3).
-	if (bHear && Rcs > 0.12f && (RcsWait <= 0.f || (LastRcs <= 0.06f && RcsWait < 0.22f)))
+	// Her yeni ateşleme tek bir vuruş; basılı tutunca yinelenmez (önceki sürümde saniyede üç kez çalıyordu). Arka arkaya kısa basışlar giderek kısılır.
+	RcsTired = FMath::Max(0.f, RcsTired - Dt * 0.35f);
+	if (bHear && Rcs > 0.12f && LastRcs <= 0.06f && RcsWait <= 0.f)
 	{
-		if (USoundBase* S = RcsSounds[Rng.RandHelper(3)]) { UGameplayStatics::PlaySound2D(this, S, 0.16f + 0.26f * FMath::Clamp(Rcs, 0.f, 1.f), Rng.FRandRange(0.94f, 1.06f)); ++RcsCount; }
-		RcsWait = Rng.FRandRange(0.30f, 0.42f);
+		if (USoundBase* S = RcsSounds[Rng.RandHelper(3)]) { UGameplayStatics::PlaySound2D(this, S, (0.10f + 0.12f * FMath::Clamp(Rcs, 0.f, 1.f)) * (1.f - 0.7f * RcsTired) * UA9RadioSubsystem::Ambient(this), Rng.FRandRange(0.94f, 1.06f)); ++RcsCount; }
+		RcsWait = 0.7f;
+		RcsTired = FMath::Min(1.f, RcsTired + 0.34f);
 	}
 	LastRcs = Rcs;
 	CreakWait -= Dt;
