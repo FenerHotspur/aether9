@@ -27,9 +27,9 @@ def _():
     PA,PI=var('T_IS_Pano'),var('T_IS_Pano_I')
     # iç yüzeyler: UV metre cinsinden. Isık yoksa bile okunur kalsın diye çok az dolgu ışığı (Dolgu).
     DOL='return c*float3(1.,.93,.82)*.022'+PE+';'
-    def ic(ad,renk,puruz,metal=0.,nk='',ndoku=None,olcek=1.,gucu=1.,dolgu=True,rdoku=None):
+    def ic(ad,renk,puruz,metal=0.,nk='',ndoku=None,olcek=1.,gucu=1.,dolgu=True,rdoku=None,mk=None):
         m=Mat(ad,'Materials',two_sided=True);uv=m.n('TextureCoordinate');lp=m.n('LocalPosition')
-        c=m.h(GUR+renk,uv=uv,lp=lp);m.cik(c,'MP_BASE_COLOR');m.cik(m.n('Constant',r=metal),'MP_METALLIC')
+        c=m.h(GUR+renk,uv=uv,lp=lp);m.cik(c,'MP_BASE_COLOR');m.cik(m.h(GUR+mk,M1,uv=uv,lp=lp) if mk else m.n('Constant',r=metal),'MP_METALLIC')
         if rdoku: m.cik(m.h('return saturate(%s+(DR.Sample(DRSampler,uv*%s).r-.5)*.5);'%(puruz,olcek),M1,uv=uv,DR=m.tp('Puruzluluk',rdoku,msk=True)),'MP_ROUGHNESS')
         else: m.cik(m.h(GUR+'return %s;'%puruz,M1,lp=lp,uv=uv),'MP_ROUGHNESS')
         if ndoku: m.cik(m.h('float3 a=DN.Sample(DNSampler,uv*%s).rgb;float2 q=a.rg;if(max(q.x,q.y)<=1.01&&a.b>=0.)q=q*2.-1.;float2 k=float2(0.,0.);%s q=q*%s+k;return normalize(float3(q,1.));'%(olcek,nk,gucu),uv=uv,DN=m.tp('Yuzey',ndoku,nrm=True)),'MP_NORMAL')
@@ -37,12 +37,16 @@ def _():
         if dolgu: m.cik(m.h(DOL,c=c),'MP_EMISSIVE_COLOR')
         m.bit()
     KN,KR,CN,CR,MN,MR=[var('T_IS_'+a) for a in('Kumas_N','Kumas_R','Kaucuk_N','Kaucuk_R','Metal_N','Metal_R')]
-    # duvar: 0,60 x 0,75 m kapitone paneller, dikişli
+    # duvar: 0,60 x 0,75 m boyalı alüminyum panel, dört vidalı. Üstü kirli krem, alt kuşağı koyu gri-yeşil (çizgi z = -18 cm, her modülde aynı hizada).
+    # Yıpranmanın sebebi var: boya panel kenarında ve elin/botun değdiği alt kuşakta kalkar; yağ ve toz derzlerde ve zemine yakın birikir.
     KAP='float2 g=float2(uv.x/.60,uv.y/.75);float2 f=frac(g)-.5;'
-    ic('M_IS_Duvar',KAP+'float2 e=abs(f);float d=max(e.x,e.y);float s=smoothstep(.472,.488,d);float dk=smoothstep(.444,.449,d)*(1.-smoothstep(.451,.456,d))*step(.45,frac((e.x>e.y?uv.y:uv.x)*55.));float n=q.n(float3(floor(g),3.));float3 c=float3(.66,.63,.55)*(.93+.11*n)*(.94+.08*q.n(float3(uv*7.,1.)));c=lerp(c,float3(.12,.12,.11),s);return lerp(c,c*.72,dk);','.82',nk=KAP+'k+=-f*pow(saturate(max(abs(f.x),abs(f.y))*2.),5.)*1.5;',ndoku=KN,olcek=3.,gucu=.55)
-    ic('M_IS_Zemin','float k=q.n(float3(uv*2.3,1.));return float3(.115,.125,.092)*(.80+.36*k);','.72',ndoku=CN,rdoku=CR,olcek=1.6,gucu=.9);ic('M_IS_Zemin2','float k=q.n(float3(uv*2.3,1.));return float3(.170,.150,.115)*(.80+.36*k);','.72',ndoku=CN,rdoku=CR,olcek=1.6,gucu=.9)
-    ic('M_IS_Alu','return float3(.50,.50,.49)*(.88+.18*q.n(float3(uv.x*2.,uv.y*140.,1.)));','.40+.16*q.n(float3(uv.x*1.5,uv.y*90.,2.))',.88);ic('M_IS_Kaucuk','return float3(.022,.022,.022)*(.8+.4*q.n(lp*.3));','.86')
-    BOY=lambda r: 'float k=q.n(lp*.03)*.6+q.n(lp*.35)*.4;return float3(%s)*(.88+.18*k);'%r
+    YIP=KAP+'float2 e=abs(f);float d=max(e.x,e.y);float s=smoothstep(.484,.492,d);float alt=saturate((-lp.z-30.)/62.);float kus=smoothstep(-17.4,-18.6,lp.z);float n1=q.b(float3(uv*7.,2.)),n2=q.b(float3(uv*31.,5.)),n3=q.n(float3(uv*120.,1.));float kop=smoothstep(.70,.735,n1*.62+n2*.38+.17*smoothstep(.40,.485,d)+.10*alt*kus);float2 vp=(e-float2(.445,.456))*float2(.60,.75);float vd=length(vp);float vida=1.-smoothstep(.0065,.0080,vd);float vk=(1.-smoothstep(.0080,.0120,vd))*(1.-vida);'
+    ic('M_IS_Duvar',YIP+'float3 c=lerp(float3(.56,.545,.475),float3(.150,.165,.140),kus);c*=(.92+.13*q.n(float3(floor(g),3.)))*(.95+.07*n3);c=lerp(c,float3(.055,.052,.046),smoothstep(1.1,.5,abs(lp.z+18.)));float kir=saturate(smoothstep(.42,.80,q.b(float3(uv.x*5.,uv.y*1.1,8.)))*.45+smoothstep(.34,.49,d)*.42*n1*1.6+alt*.40*(.5+n1)+smoothstep(.55,.9,n2)*.10);c=lerp(c,c*float3(.40,.34,.26),kir);c=lerp(c,float3(.36,.355,.34)*(.8+.3*n3),kop);c=lerp(c,float3(.30,.295,.28),vida);c*=1.-.6*vk;return lerp(c,float3(.020,.019,.017),s);',
+       '.50+.0',nk='float2 f=float2(frac(uv.x/.60),frac(uv.y/.75))-.5;k+=-f*pow(saturate(max(abs(f.x),abs(f.y))*2.),14.)*2.2;',ndoku=MN,olcek=1.4,gucu=.35,mk=YIP+'return saturate(kop*.85+vida*.9)*(1.-s);')
+    _z='float k=q.n(float3(uv*2.3,1.)),n1=q.b(float3(uv*3.1,4.)),n2=q.b(float3(uv*17.,9.));float iz=smoothstep(.56,.74,n1);float cz=smoothstep(.66,.72,q.n(float3(uv.x*4.+uv.y*1.3,uv.y*42.,6.)))*smoothstep(.45,.6,n1);float3 c=float3(%s)*(.74+.36*k);c=lerp(c,c*1.55+float3(.018,.017,.014),iz*.55);c=lerp(c,c*.45,smoothstep(.55,.8,n2)*.5);return lerp(c,c*1.7,cz*.5);'
+    ic('M_IS_Zemin',_z%'.095,.103,.080','.74',ndoku=CN,rdoku=CR,olcek=1.6,gucu=.9);ic('M_IS_Zemin2',_z%'.140,.124,.098','.74',ndoku=CN,rdoku=CR,olcek=1.6,gucu=.9)
+    ic('M_IS_Alu','float n=q.b(lp*.06);return float3(.44,.44,.43)*(.84+.18*q.n(float3(uv.x*2.,uv.y*140.,1.)))*lerp(1.,.62,smoothstep(.45,.8,n));','.40+.16*q.n(float3(uv.x*1.5,uv.y*90.,2.))',.88);ic('M_IS_Kaucuk','return float3(.022,.022,.022)*(.8+.4*q.n(lp*.3));','.86')
+    BOY=lambda r: 'float k=q.n(lp*.03)*.6+q.n(lp*.35)*.4;float n1=q.b(lp*.045),n2=q.b(lp*.28);float3 c=float3(%s)*(.84+.20*k);c=lerp(c,c*float3(.48,.42,.33),smoothstep(.46,.80,n1)*.55);return lerp(c,float3(.30,.295,.28)*(.8+.3*k),smoothstep(.715,.745,n1*.5+n2*.5));'%r
     ic('M_IS_Beyaz',BOY('.62,.60,.53'),'.52+.14*q.n(lp*.08)');ic('M_IS_Zeytin',BOY('.135,.155,.092'),'.56+.12*q.n(lp*.08)');ic('M_IS_Koyu',BOY('.040,.040,.041'),'.60');ic('M_IS_Sari',BOY('.60,.36,.030'),'.46');ic('M_IS_Turuncu',BOY('.50,.150,.018'),'.55')
     ic('M_IS_Kirmizi',BOY('.36,.030,.018'),'.42');ic('M_IS_Mavi',BOY('.040,.105,.25'),'.42');ic('M_IS_Yesil',BOY('.040,.14,.085'),'.40');ic('M_IS_Kagit',BOY('.70,.67,.58'),'.9')
     ic('M_IS_Kumas','return float3(.36,.135,.036)*(.86+.24*q.n(float3(uv*9.,1.)));','.92',ndoku=KN,olcek=5.);ic('M_IS_Kumas2','return float3(.17,.185,.125)*(.86+.24*q.n(float3(uv*9.,1.)));','.92',ndoku=KN,olcek=5.)
