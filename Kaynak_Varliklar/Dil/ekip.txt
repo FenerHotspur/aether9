@@ -1,0 +1,178 @@
+; Mürettebat seçim merkezi (23.12.2026). Kişi metinleri: ekip_kisi.txt (Tools/a9_ekip.py).
+Crew Selection Center|Udvælgelse af besætning|Mürettebat seçim merkezi
+Choose the People Who Will Fly. # Candidates|Vælg dem, der skal flyve. # kandidater|Uçacak kişileri seç. # aday
+# People Proposed. Not Signed Yet|# personer foreslået. Ikke underskrevet endnu|# kişi önerildi. Henüz imzalanmadı
+Prime and Backup Crew Are Signed|Besætning og reservebesætning er underskrevet|Asıl ve yedek ekip imzalandı
+ASTRONAUT PERSONNEL AND CREW SELECTION CENTER|center for astronauter og udvælgelse af besætning|astronot personel ve mürettebat seçim merkezi
+REGISTRY|register|kütük
+DOSSIER|personmappe|dosya
+SELECTION RULES|regler for udvælgelse|seçim kuralları
+CANDIDATE REGISTRY|register over kandidater|aday kütüğü
+Show: *|Vis: *|Göster: *
+All posts|Alle poster|Bütün görevler
+PRIME|besætning|asıl
+BACKUP|reserve|yedek
+PRIME CREW|besætning|asıl ekip
+BACKUP CREW|reservebesætning|yedek ekip
+Mission commander|Missionschef|Görev komutanı
+Flight pilot|Pilot|Uçuş pilotu
+Flight engineer|Flyveingeniør|Uçuş mühendisi
+Medical officer|Læge om bord|Sağlık subayı
+Science officer|Videnskabelig medarbejder|Bilim subayı
+Life-support specialist|Specialist i livsopretholdelse|Yaşam destek uzmanı
+Has commanded people in danger, and knows flying or navigation|Har haft kommandoen i farlige situationer og kender til flyvning eller navigation|Tehlikede insan yönetmiş olmalı, uçuşu ya da seyri bilmeli
+Qualified pilot, trained navigator, # jet hours|Uddannet pilot, trænet i navigation, # jettimer|Yeterli pilot, eğitimli seyirci, # jet saati
+Qualified in electrical or mechanical systems, and trained in repair|Kvalificeret i elektriske eller mekaniske systemer og trænet i reparation|Elektrik ya da mekanik sistemlerde yeterli, onarımda eğitimli
+Qualified in medical care|Kvalificeret i lægehjælp|Tıbbi bakımda yeterli
+Qualified in scientific research|Kvalificeret i forskning|Bilimsel araştırmada yeterli
+Qualified in life support|Kvalificeret i livsopretholdelse|Yaşam desteğinde yeterli
+Piloting|Flyvning|Pilotluk
+Electrical systems|Elektriske systemer|Elektrik sistemleri
+Mechanical systems|Mekaniske systemer|Mekanik sistemler
+Computers|Computere|Bilgisayarlar
+Scientific research|Forskning|Bilimsel araştırma
+Emergency repair|Nødreparation|Acil onarım
+Medical care|Lægehjælp|Tıbbi bakım
+Robotics|Robotteknik|Robotik
+No training|Ingen træning|Eğitimi yok
+Trained|Trænet|Eğitimli
+Qualified|Kvalificeret|Yeterli
+Expert|Ekspert|Uzman
+Can assist|Kan hjælpe|Yardım edebilir
+Accepted at first screening|Godkendt ved første undersøgelse|İlk muayenede kabul edildi
+Accepted with glasses|Godkendt med briller|Gözlükle kabul edildi
+Accepted for short missions|Godkendt til korte missioner|Kısa görevler için kabul edildi
+Decision pending|Afventer afgørelse|Karar bekleniyor
+*: medical decision pending|*: den medicinske afgørelse mangler|*: sağlık kararı bekleniyor
+Posts without a person: #|Poster uden en person: #|Kişisi olmayan görev: #
+A crew has at least # people|En besætning har mindst # personer|Bir ekip en az # kişidir
+Both gave orders in the group exercise. The others waited to see which one counted.|Begge gav ordrer i gruppeøvelsen. De andre ventede for at se, hvis ordre der gjaldt.|Grup tatbikatında ikisi de emir verdi. Ötekiler hangisinin geçerli olduğunu bekledi.
+They have worked together before and needed few words.|De har arbejdet sammen før og havde ikke brug for mange ord.|Daha önce birlikte çalıştılar, az sözle anlaştılar.
+Several radio calls had to be repeated between them.|Flere radiomeldinger måtte gentages mellem dem.|Aralarında birkaç telsiz konuşmasının tekrarlanması gerekti.
+Noticed a problem and reported it late.|Opdagede et problem og meldte det sent.|Bir sorunu fark etti ve geç bildirdi.
+Spent every free hour alone after the second day.|Var alene i al sin fritid efter den anden dag.|İkinci günden sonra bütün boş saatlerini yalnız geçirdi.
+Others came to this person when they disagreed.|Andre gik til denne person, når de var uenige.|Ötekiler anlaşamayınca bu kişiye geldi.
+Kept the same mood and the same routine until the last day.|Holdt samme humør og samme rutine til den sidste dag.|Son güne kadar aynı ruh hâlini ve aynı düzeni korudu.
+Whole crew|Hele besætningen|Bütün ekip
+When the instructor stayed silent, nobody made the decision.|Da instruktøren tav, traf ingen beslutningen.|Eğitmen susunca kararı kimse vermedi.
+Not selected|Ikke valgt|Seçilmedi
+Proposed, prime crew|Foreslået, besætning|Önerildi, asıl ekip
+Proposed, backup crew|Foreslået, reservebesætning|Önerildi, yedek ekip
+Selected candidate, prime crew|Udvalgt kandidat, besætning|Seçilmiş aday, asıl ekip
+Selected candidate, backup crew|Udvalgt kandidat, reservebesætning|Seçilmiş aday, yedek ekip
+CITIZENSHIP AND AGE|statsborgerskab og alder|vatandaşlık ve yaş
+LANGUAGES|sprog|diller
+ENGLISH ON THE RADIO|engelsk over radio|telsizde ingilizce
+JET FLIGHT HOURS|flyvetimer i jet|jet uçuş saati
+TIME IN ORBIT|tid i kredsløb|yörüngede geçen süre
+MEDICAL SCREENING|lægeundersøgelse|sağlık muayenesi
+Fluent|Flydende|Akıcı
+Needs practice|Kræver øvelse|Çalışma gerekiyor
+The flight surgeon keeps the reasons.|Flyvelægen kender årsagerne.|Nedenler uçuş hekiminde saklıdır.
+EDUCATION|uddannelse|eğitim
+BACKGROUND|baggrund|geçmişi
+STRENGTH|styrke|güçlü yanı
+LIMITATION|begrænsning|sınırı
+SEEN IN THE GROUP EXERCISE|set i gruppeøvelsen|grup tatbikatında görülen
+TECHNICAL ASSESSMENT|teknisk vurdering|teknik değerlendirme
+POSTS THIS PERSON CAN HOLD|poster, denne person kan have|üstlenebileceği görevler
+Propose for a free post|Foreslå til en ledig post|Boş bir göreve öner
+Propose for one more post|Foreslå til endnu en post|Bir göreve daha öner
+Person # of #|Person # af #|Kişi # / #
+# people|# personer|# kişi
+Signed. Any change needs a new signature|Underskrevet. Enhver ændring kræver en ny underskrift|İmzalandı. Her değişiklik yeni imza ister
+Sign the crew assignment|Underskriv besætningslisten|Ekip atamasını imzala
+Both crews must be complete before you can sign|Begge besætninger skal være komplette, før du kan underskrive|İmzadan önce iki ekip de tamamlanmalı
+THIS POST NEEDS|denne post kræver|bu görevin istediği
+PRIME CREW: SKILLS|besætning: færdigheder|asıl ekip: beceriler
+BACKUP CREW: SKILLS|reservebesætning: færdigheder|yedek ekip: beceriler
+Nobody is trained in:|Ingen er trænet i:|Kimsenin eğitimli olmadığı alan:
+Only one person is trained in:|Kun én person er trænet i:|Yalnız bir kişinin eğitimli olduğu alan:
+At least two people cover every skill.|Mindst to personer dækker hver færdighed.|Her beceriyi en az iki kişi karşılıyor.
+OBSERVED TOGETHER|set sammen|birlikte gözlenenler
+Nothing written yet.|Der er ikke skrevet noget endnu.|Henüz bir şey yazılmadı.
+Notes from interviews and one short exercise. They are not a forecast.|Noter fra samtaler og én kort øvelse. De er ikke en forudsigelse.|Görüşmelerden ve tek bir kısa tatbikattan notlar. Tahmin değildir.
+CREW ASSIGNED|besætning udpeget|ekip atandı
+HOW ASTRONAUTS WERE CHOSEN|sådan blev astronauter valgt|astronotlar nasıl seçilirdi
+Documented history|Dokumenteret historie|Belgelenmiş tarih
+HOW YOU CHOOSE HERE|sådan vælger du her|burada nasıl seçersin
+Rules of this game. The people are fictional|Spillets regler. Personerne er opdigtede|Bu oyunun kuralları. Kişiler kurgudur
+NASA wanted military test pilots under # and shorter than # cm, with a degree and # jet hours. # files were read, # men qualified, and # were chosen.|NASA søgte militære testpiloter under # år og lavere end # cm med en uddannelse og # jettimer. # mapper blev læst, # mænd opfyldte kravene, og # blev valgt.|NASA, # yaşından genç, # cm'den kısa, diplomalı ve # jet saati olan askerî test pilotları istedi. # dosya okundu, # erkek koşulları karşıladı, # kişi seçildi.
+The first scientist-astronauts joined. They needed a doctorate or equal experience in science, medicine or engineering. The six who were chosen also learned to fly jets.|De første videnskabsastronauter kom til. De skulle have en ph.d. eller tilsvarende erfaring i naturvidenskab, medicin eller teknik. De seks, der blev valgt, lærte også at flyve jetfly.|İlk bilim insanı astronotlar katıldı. Bilim, tıp ya da mühendislikte doktora veya eşdeğer deneyim gerekiyordu. Seçilen altı kişi jet uçurmayı da öğrendi.
+NASA chose its first women astronauts, six of #. Mission specialists no longer had to be pilots.|NASA valgte sine første kvindelige astronauter, seks ud af #. Missionsspecialister behøvede ikke længere at være piloter.|NASA ilk kadın astronotlarını seçti, # kişiden altısı. Görev uzmanlarının artık pilot olması gerekmiyordu.
+Source: NASA History, selection of the first astronauts, and NASA fact sheet on astronaut selection and training.|Kilde: NASA History om udvælgelsen af de første astronauter og NASA's faktaark om udvælgelse og træning.|Kaynak: NASA History, ilk astronotların seçimi ve NASA'nın astronot seçimi ve eğitimi bilgi notu.
+WHO MAY APPLY|hvem kan søge|kimler başvurabilir
+Women and men from every country, up to the age of #. In real history this took decades longer.|Kvinder og mænd fra alle lande op til # år. I virkeligheden tog det årtier længere.|Her ülkeden kadın ve erkekler, # yaşına kadar. Gerçek tarihte bu onlarca yıl daha sürdü.
+THE CREW|besætningen|ekip
+Six posts and four to six people. One person can hold two posts. The commander never flies as pilot at the same time.|Seks poster og fire til seks personer. Én person kan have to poster. Missionschefen er aldrig pilot samtidig.|Altı görev, dört ile altı kişi. Bir kişi iki görev üstlenebilir. Komutan aynı anda pilot olamaz.
+PRIME AND BACKUP|besætning og reserve|asıl ve yedek
+Both crews must be complete before you sign. Nobody can be in both.|Begge besætninger skal være komplette, før du underskriver. Ingen kan være i begge.|İmzadan önce iki ekip de tamamlanmalı. Kimse ikisinde birden olamaz.
+WHAT THE NOTES MEAN|hvad noterne betyder|notlar ne anlatır
+There is no number for how well people get along. You read what others saw, and you decide.|Der er intet tal for, hvor godt folk kommer ud af det med hinanden. Du læser, hvad andre så, og du beslutter.|İnsanların ne kadar iyi anlaştığını gösteren bir sayı yoktur. Başkalarının gördüğünü okur, kararı sen verirsin.
+Q / E: page      Arrows: choose      Enter: open the dossier      F: filter by post      Esc: close|Q / E: side      Pile: vælg      Enter: åbn mappen      F: vis efter post      Esc: luk|Q / E: sayfa      Oklar: seç      Enter: dosyayı aç      F: göreve göre süz      Esc: kapat
+Q / E: page      Left / Right: next person      Enter: propose for a free post      Esc: back|Q / E: side      Venstre / Højre: næste person      Enter: foreslå til en ledig post      Esc: tilbage|Q / E: sayfa      Sol / Sağ: sonraki kişi      Enter: boş göreve öner      Esc: geri
+Q / E: page      Up / Down: post      Left / Right: change the person      Enter: open the dossier or sign      F: clear      Esc: close|Q / E: side      Op / Ned: post      Venstre / Højre: skift person      Enter: åbn mappen eller underskriv      F: ryd      Esc: luk|Q / E: sayfa      Yukarı / Aşağı: görev      Sol / Sağ: kişiyi değiştir      Enter: dosyayı aç ya da imzala      F: boşalt      Esc: kapat
+Q / E: page      Esc: close|Q / E: side      Esc: luk|Q / E: sayfa      Esc: kapat
+*: page|*: side|*: sayfa
+*: choose|*: vælg|*: seç
+*: open the dossier|*: åbn mappen|*: dosyayı aç
+*: filter by post|*: vis efter post|*: göreve göre süz
+*: close|*: luk|*: kapat
+*: next person|*: næste person|*: sonraki kişi
+*: propose for a free post|*: foreslå til en ledig post|*: boş göreve öner
+*: post|*: post|*: görev
+*: change the person|*: skift person|*: kişiyi değiştir
+*: open the dossier or sign|*: åbn mappen eller underskriv|*: dosyayı aç ya da imzala
+*: clear|*: ryd|*: boşalt
+*: back|*: tilbage|*: geri
+Danish citizen|Dansk statsborger|Danimarka vatandaşı
+Turkish citizen|Tyrkisk statsborger|Türkiye vatandaşı
+American citizen|Amerikansk statsborger|ABD vatandaşı
+Polish citizen|Polsk statsborger|Polonya vatandaşı
+Japanese citizen|Japansk statsborger|Japonya vatandaşı
+Brazilian citizen|Brasiliansk statsborger|Brezilya vatandaşı
+British citizen|Britisk statsborger|Birleşik Krallık vatandaşı
+Indian citizen|Indisk statsborger|Hindistan vatandaşı
+Italian citizen|Italiensk statsborger|İtalya vatandaşı
+Norwegian citizen|Norsk statsborger|Norveç vatandaşı
+Egyptian citizen|Egyptisk statsborger|Mısır vatandaşı
+French citizen|Fransk statsborger|Fransa vatandaşı
+Ukrainian citizen|Ukrainsk statsborger|Ukrayna vatandaşı
+Nigerian citizen|Nigeriansk statsborger|Nijerya vatandaşı
+Mexican citizen|Mexicansk statsborger|Meksika vatandaşı
+German citizen|Tysk statsborger|Almanya vatandaşı
+Greek citizen|Græsk statsborger|Yunanistan vatandaşı
+Korean citizen|Koreansk statsborger|Kore vatandaşı
+Canadian citizen|Canadisk statsborger|Kanada vatandaşı
+Spanish citizen|Spansk statsborger|İspanya vatandaşı
+Iranian citizen|Iransk statsborger|İran vatandaşı
+Finnish citizen|Finsk statsborger|Finlandiya vatandaşı
+Chinese citizen|Kinesisk statsborger|Çin vatandaşı
+Danish language|Dansk|Danca
+English language|Engelsk|İngilizce
+German language|Tysk|Almanca
+Turkish language|Tyrkisk|Türkçe
+French language|Fransk|Fransızca
+Polish language|Polsk|Lehçe
+Russian language|Russisk|Rusça
+Japanese language|Japansk|Japonca
+Portuguese language|Portugisisk|Portekizce
+Spanish language|Spansk|İspanyolca
+Marathi language|Marathi|Marathi
+Hindi language|Hindi|Hintçe
+Italian language|Italiensk|İtalyanca
+Norwegian language|Norsk|Norveççe
+Arabic language|Arabisk|Arapça
+Ukrainian language|Ukrainsk|Ukraynaca
+Igbo language|Igbo|İgbo dili
+Greek language|Græsk|Yunanca
+Korean language|Koreansk|Korece
+Persian language|Persisk|Farsça
+Finnish language|Finsk|Fince
+Swedish language|Svensk|İsveççe
+Mandarin language|Mandarin|Mandarin
+Basic|Grundlæggende|Temel
+Good|God|İyi
+None|Ingen|Yok
+Life support|Livsopretholdelse|Yaşam desteği
+medical decision pending|den medicinske afgørelse mangler|sağlık kararı bekleniyor

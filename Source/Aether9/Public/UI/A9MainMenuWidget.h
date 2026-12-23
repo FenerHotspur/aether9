@@ -29,6 +29,7 @@ class UA9ArchiveWidget;
 class UA9CodexWidget;
 class UA9LetterWidget;
 class UA9CareerWidget;
+class UA9CrewWidget;
 struct FStandaloneCompositeFont;
 
 UENUM(BlueprintType)
@@ -45,6 +46,7 @@ enum class EA9MenuPanel : uint8
 	Personnel,
 	Codex,
 	Library,
+	Crew,
 	Gamepad,
 	Talk,
 	Video,
@@ -73,7 +75,7 @@ enum class EA9MenuItem : uint8
 {
 	Info,
 	// Ana
-	Play, Options, Missions, Records, WatchIntro, Films, Film, Archive, Photo, Exit, Letters, Letter, Personnel, Codex, Library,
+	Play, Options, Missions, Records, WatchIntro, Films, Film, Archive, Photo, Exit, Letters, Letter, Personnel, Codex, Library, Crew,
 	// Play Game
 	Continue, NewMission, Expedition, ContinueExpedition,
 	// Mission Select
@@ -225,6 +227,7 @@ private:
 	UTextBlock* Fix(UTextBlock* T, const TCHAR* English);
 	UPROPERTY(Transient) TObjectPtr<UA9LetterWidget> Letter;
 	UPROPERTY(Transient) TObjectPtr<UA9CareerWidget> Personnel;
+	UPROPERTY(Transient) TObjectPtr<UA9CrewWidget> CrewCenter;
 	/** Brifing ve arşivde sessiz klip kutusu. */
 	UPROPERTY(Transient) TObjectPtr<UBorder> InsetFrame;
 	UPROPERTY(Transient) TObjectPtr<UImage> InsetImage;

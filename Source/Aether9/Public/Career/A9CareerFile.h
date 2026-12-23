@@ -4,6 +4,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Crew/A9CrewFile.h"
 #include "A9CareerFile.generated.h"
 
 /** Kazanılan bir belge, rozet, madalya ya da arma. */
@@ -46,4 +47,6 @@ struct AETHER9_API FA9CareerFile
 	UPROPERTY() TArray<FA9CustomPatch> Custom;
 	/** Bilgi arşivi: okunan sayfa -> okunduğu gün açık olan paragraf sayısı. */
 	UPROPERTY() TMap<FString, uint8> Codex;
+	/** Mürettebat merkezi: asıl ve yedek ekip (A9Crew). */
+	UPROPERTY() FA9CrewFile Crew;
 };

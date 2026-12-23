@@ -42,6 +42,8 @@
 #include "UI/A9ArchiveWidget.h"
 #include "UI/A9LetterWidget.h"
 #include "UI/A9CareerWidget.h"
+#include "Crew/A9CrewCenter.h"
+#include "UI/A9CrewWidget.h"
 #include "Career/A9Career.h"
 #include "Codex/A9Codex.h"
 #include "UI/A9CodexWidget.h"
@@ -106,6 +108,7 @@ namespace
 		case EA9MenuPanel::Qualifications: return EA9MenuPanel::Records;
 		case EA9MenuPanel::Missions:
 		case EA9MenuPanel::Campaigns:
+		case EA9MenuPanel::Crew:
 		case EA9MenuPanel::Career: return EA9MenuPanel::Play;
 		case EA9MenuPanel::Codex:
 		case EA9MenuPanel::Personnel:
@@ -145,6 +148,7 @@ namespace
 		case EA9MenuPanel::Films: return TEXT("Film Archive");
 		case EA9MenuPanel::Letters: return TEXT("Letters From Home");
 		case EA9MenuPanel::Personnel: return TEXT("Personnel File");
+		case EA9MenuPanel::Crew: return TEXT("Crew Selection Center");
 		case EA9MenuPanel::Archive: return TEXT("Historical Missions");
 		case EA9MenuPanel::Codex: return TEXT("Codex");
 		case EA9MenuPanel::Library: return TEXT("Archive");
@@ -416,6 +420,15 @@ void UA9MainMenuWidget::BuildTree()
 		});
 		AddFull(Personnel);
 	}
+	CrewCenter = CreateWidget<UA9CrewWidget>(this, UA9CrewWidget::StaticClass());
+	if (CrewCenter)
+	{
+		CrewCenter->Setup(MenuFont, [this](int32 Which)
+		{
+			if (UA9MenuSubsystem* O = Owner.Get()) { O->PlayUISound(Which == 0 ? EA9UISound::Focus : (Which == 1 ? EA9UISound::Confirm : EA9UISound::Back)); }
+		});
+		AddFull(CrewCenter);
+	}
 	Letter = CreateWidget<UA9LetterWidget>(this, UA9LetterWidget::StaticClass());
 	if (Letter) { AddFull(Letter); Letter->Close(); }
 
@@ -613,6 +626,7 @@ void UA9MainMenuWidget::BuildRows()
 			AddRow(I::Moonbase, K::Action, TEXT("Moonbase"), Base.bFounded ? FString::Printf(TEXT("Day %d. %d of 10 Buildings Work"), 1 + FMath::FloorToInt32(Base.Hours / 24.f), A9Base::RunningCount(Base)) : FString(TEXT("Print a Settlement From Lunar Soil. Land the Rest From Earth")));
 		}
 		AddRow(I::Career, K::Action, TEXT("Career"), FString::Printf(TEXT("Ten Flights Through the Space Race, 1957 to 1969. %d Complete"), UA9MissionProgram::CareerProgress()));
+		AddRow(I::Crew, K::Action, TEXT("Crew Selection Center"), A9Crew::Summary());
 		AddRow(I::Missions, K::Action, TEXT("Single Mission"), TEXT("Fly One Part of the Journey, or a Challenge"));
 		AddRow(I::Campaigns, K::Action, TEXT("Campaign Records"), TEXT("Save, Load, or Start Another Campaign"));
 		break;
@@ -964,7 +978,9 @@ void UA9MainMenuWidget::BuildRows()
 	if (Personnel && bFile != Personnel->IsVisible()) { if (bFile) { Personnel->Open(); } else { Personnel->Close(); } }
 	const bool bCodex = Panel == EA9MenuPanel::Codex;
 	if (Codex && bCodex != Codex->IsVisible()) { if (bCodex) { Codex->Open(); } else { Codex->Close(); } }
-	if (Content) { Content->SetVisibility(bArchive || bFile || bCodex ? ESlateVisibility::Collapsed : ESlateVisibility::SelfHitTestInvisible); }
+	const bool bCrew = Panel == EA9MenuPanel::Crew;
+	if (CrewCenter && bCrew != CrewCenter->IsVisible()) { if (bCrew) { CrewCenter->Open(); } else { CrewCenter->Close(); } }
+	if (Content) { Content->SetVisibility(bArchive || bFile || bCodex || bCrew ? ESlateVisibility::Collapsed : ESlateVisibility::SelfHitTestInvisible); }
 	if (TitleBlock) { TitleBlock->SetVisibility(bMain ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed); }
 	if (UCanvasPanelSlot* S = Divider ? Cast<UCanvasPanelSlot>(Divider->Slot) : nullptr) { S->SetSize(FVector2D(bMain ? 358.f : 760.f, 1.f)); }
 
@@ -1280,6 +1296,7 @@ void UA9MainMenuWidget::ActivateSelected()
 		break;
 	case I::Library: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Library); break;
 	case I::Codex: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Codex); break;
+	case I::Crew: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Crew); break;
 	case I::Archive: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Archive); break;
 	case I::Film:
 		O->PlayUISound(EA9UISound::Confirm);
@@ -1450,6 +1467,11 @@ FReply UA9MainMenuWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKe
 		if (!Personnel->HandleKey(K, InKeyEvent.IsRepeat())) { OpenPanel(ParentPanel()); }
 		return FReply::Handled();
 	}
+	if (Panel == EA9MenuPanel::Crew && CrewCenter)
+	{
+		if (!CrewCenter->HandleKey(K, InKeyEvent.IsRepeat())) { OpenPanel(ParentPanel()); }
+		return FReply::Handled();
+	}
 	if (Panel == EA9MenuPanel::Codex && Codex)
 	{
 		if (!Codex->HandleKey(K, InKeyEvent.IsRepeat())) { OpenPanel(ParentPanel()); }
@@ -1499,6 +1521,7 @@ FReply UA9MainMenuWidget::NativeOnMouseWheel(const FGeometry& InGeometry, const 
 {
 	if (Panel == EA9MenuPanel::Personnel && Personnel) { Personnel->HandleWheel(InMouseEvent.GetWheelDelta()); return FReply::Handled(); }
 	if (Panel == EA9MenuPanel::Codex && Codex) { Codex->HandleWheel(InMouseEvent.GetWheelDelta()); return FReply::Handled(); }
+	if (Panel == EA9MenuPanel::Crew && CrewCenter) { CrewCenter->HandleWheel(InMouseEvent.GetWheelDelta()); return FReply::Handled(); }
 	if (Panel == EA9MenuPanel::Archive && Archive) { Archive->HandleWheel(InMouseEvent.GetWheelDelta()); return FReply::Handled(); }
 	return Super::NativeOnMouseWheel(InGeometry, InMouseEvent);
 }
@@ -1534,6 +1557,7 @@ FReply UA9MainMenuWidget::NativeOnMouseMove(const FGeometry& InGeometry, const F
 		if (Letter && Letter->IsOpen()) { return FReply::Handled(); }
 		if (Panel == EA9MenuPanel::Personnel && Personnel) { Personnel->HandleHover(Pos); return FReply::Handled(); }
 		if (Panel == EA9MenuPanel::Codex && Codex) { Codex->HandleHover(Pos); return FReply::Handled(); }
+		if (Panel == EA9MenuPanel::Crew && CrewCenter) { CrewCenter->HandleHover(Pos); return FReply::Handled(); }
 		if (Panel == EA9MenuPanel::Archive && Archive) { Archive->HandleHover(Pos); return FReply::Handled(); }
 		if (bDraggingVolume) { SetVolumeFromMouse(InMouseEvent); return FReply::Handled(); }
 		SelectIndex(HitRow(InMouseEvent));
@@ -1554,6 +1578,12 @@ FReply UA9MainMenuWidget::NativeOnMouseButtonDown(const FGeometry& InGeometry, c
 	if (Panel == EA9MenuPanel::Codex && Codex)
 	{
 		const bool bStay = InMouseEvent.GetEffectingButton() == EKeys::RightMouseButton ? Codex->Back() : (InMouseEvent.GetEffectingButton() != EKeys::LeftMouseButton || Codex->HandleClick(InMouseEvent.GetScreenSpacePosition()));
+		if (!bStay) { OpenPanel(ParentPanel()); }
+		return FReply::Handled();
+	}
+	if (Panel == EA9MenuPanel::Crew && CrewCenter)
+	{
+		const bool bStay = InMouseEvent.GetEffectingButton() == EKeys::RightMouseButton ? CrewCenter->Back() : (InMouseEvent.GetEffectingButton() != EKeys::LeftMouseButton || CrewCenter->HandleClick(InMouseEvent.GetScreenSpacePosition()));
 		if (!bStay) { OpenPanel(ParentPanel()); }
 		return FReply::Handled();
 	}

@@ -130,6 +130,321 @@ We read you, nine. A few people in this room built that lander.	Seni duyuyoruz, 
 Aether 9, Houston. We've lost your data. Nine, please respond.	Aether 9, Houston. Verinizi kaybettik. Dokuz, lütfen yanıt ver.
 CREW	mürettebat
 HOUSTON	Houston
+Crew Selection Center	Mürettebat seçim merkezi
+Choose the People Who Will Fly. # Candidates	Uçacak kişileri seç. # aday
+# People Proposed. Not Signed Yet	# kişi önerildi. Henüz imzalanmadı
+Prime and Backup Crew Are Signed	Asıl ve yedek ekip imzalandı
+ASTRONAUT PERSONNEL AND CREW SELECTION CENTER	astronot personel ve mürettebat seçim merkezi
+REGISTRY	kütük
+DOSSIER	dosya
+SELECTION RULES	seçim kuralları
+CANDIDATE REGISTRY	aday kütüğü
+Show: *	Göster: *
+All posts	Bütün görevler
+PRIME	asıl
+BACKUP	yedek
+PRIME CREW	asıl ekip
+BACKUP CREW	yedek ekip
+Mission commander	Görev komutanı
+Flight pilot	Uçuş pilotu
+Flight engineer	Uçuş mühendisi
+Medical officer	Sağlık subayı
+Science officer	Bilim subayı
+Life-support specialist	Yaşam destek uzmanı
+Has commanded people in danger, and knows flying or navigation	Tehlikede insan yönetmiş olmalı, uçuşu ya da seyri bilmeli
+Qualified pilot, trained navigator, # jet hours	Yeterli pilot, eğitimli seyirci, # jet saati
+Qualified in electrical or mechanical systems, and trained in repair	Elektrik ya da mekanik sistemlerde yeterli, onarımda eğitimli
+Qualified in medical care	Tıbbi bakımda yeterli
+Qualified in scientific research	Bilimsel araştırmada yeterli
+Qualified in life support	Yaşam desteğinde yeterli
+Piloting	Pilotluk
+Electrical systems	Elektrik sistemleri
+Mechanical systems	Mekanik sistemler
+Computers	Bilgisayarlar
+Scientific research	Bilimsel araştırma
+Emergency repair	Acil onarım
+Medical care	Tıbbi bakım
+Robotics	Robotik
+No training	Eğitimi yok
+Trained	Eğitimli
+Qualified	Yeterli
+Expert	Uzman
+Can assist	Yardım edebilir
+Accepted at first screening	İlk muayenede kabul edildi
+Accepted with glasses	Gözlükle kabul edildi
+Accepted for short missions	Kısa görevler için kabul edildi
+Decision pending	Karar bekleniyor
+*: medical decision pending	*: sağlık kararı bekleniyor
+Posts without a person: #	Kişisi olmayan görev: #
+A crew has at least # people	Bir ekip en az # kişidir
+Both gave orders in the group exercise. The others waited to see which one counted.	Grup tatbikatında ikisi de emir verdi. Ötekiler hangisinin geçerli olduğunu bekledi.
+They have worked together before and needed few words.	Daha önce birlikte çalıştılar, az sözle anlaştılar.
+Several radio calls had to be repeated between them.	Aralarında birkaç telsiz konuşmasının tekrarlanması gerekti.
+Noticed a problem and reported it late.	Bir sorunu fark etti ve geç bildirdi.
+Spent every free hour alone after the second day.	İkinci günden sonra bütün boş saatlerini yalnız geçirdi.
+Others came to this person when they disagreed.	Ötekiler anlaşamayınca bu kişiye geldi.
+Kept the same mood and the same routine until the last day.	Son güne kadar aynı ruh hâlini ve aynı düzeni korudu.
+Whole crew	Bütün ekip
+When the instructor stayed silent, nobody made the decision.	Eğitmen susunca kararı kimse vermedi.
+Not selected	Seçilmedi
+Proposed, prime crew	Önerildi, asıl ekip
+Proposed, backup crew	Önerildi, yedek ekip
+Selected candidate, prime crew	Seçilmiş aday, asıl ekip
+Selected candidate, backup crew	Seçilmiş aday, yedek ekip
+CITIZENSHIP AND AGE	vatandaşlık ve yaş
+LANGUAGES	diller
+ENGLISH ON THE RADIO	telsizde ingilizce
+JET FLIGHT HOURS	jet uçuş saati
+TIME IN ORBIT	yörüngede geçen süre
+MEDICAL SCREENING	sağlık muayenesi
+Fluent	Akıcı
+Needs practice	Çalışma gerekiyor
+The flight surgeon keeps the reasons.	Nedenler uçuş hekiminde saklıdır.
+EDUCATION	eğitim
+BACKGROUND	geçmişi
+STRENGTH	güçlü yanı
+LIMITATION	sınırı
+SEEN IN THE GROUP EXERCISE	grup tatbikatında görülen
+TECHNICAL ASSESSMENT	teknik değerlendirme
+POSTS THIS PERSON CAN HOLD	üstlenebileceği görevler
+Propose for a free post	Boş bir göreve öner
+Propose for one more post	Bir göreve daha öner
+Person # of #	Kişi # / #
+# people	# kişi
+Signed. Any change needs a new signature	İmzalandı. Her değişiklik yeni imza ister
+Sign the crew assignment	Ekip atamasını imzala
+Both crews must be complete before you can sign	İmzadan önce iki ekip de tamamlanmalı
+THIS POST NEEDS	bu görevin istediği
+PRIME CREW: SKILLS	asıl ekip: beceriler
+BACKUP CREW: SKILLS	yedek ekip: beceriler
+Nobody is trained in:	Kimsenin eğitimli olmadığı alan:
+Only one person is trained in:	Yalnız bir kişinin eğitimli olduğu alan:
+At least two people cover every skill.	Her beceriyi en az iki kişi karşılıyor.
+OBSERVED TOGETHER	birlikte gözlenenler
+Nothing written yet.	Henüz bir şey yazılmadı.
+Notes from interviews and one short exercise. They are not a forecast.	Görüşmelerden ve tek bir kısa tatbikattan notlar. Tahmin değildir.
+CREW ASSIGNED	ekip atandı
+HOW ASTRONAUTS WERE CHOSEN	astronotlar nasıl seçilirdi
+Documented history	Belgelenmiş tarih
+HOW YOU CHOOSE HERE	burada nasıl seçersin
+Rules of this game. The people are fictional	Bu oyunun kuralları. Kişiler kurgudur
+NASA wanted military test pilots under # and shorter than # cm, with a degree and # jet hours. # files were read, # men qualified, and # were chosen.	NASA, # yaşından genç, # cm'den kısa, diplomalı ve # jet saati olan askerî test pilotları istedi. # dosya okundu, # erkek koşulları karşıladı, # kişi seçildi.
+The first scientist-astronauts joined. They needed a doctorate or equal experience in science, medicine or engineering. The six who were chosen also learned to fly jets.	İlk bilim insanı astronotlar katıldı. Bilim, tıp ya da mühendislikte doktora veya eşdeğer deneyim gerekiyordu. Seçilen altı kişi jet uçurmayı da öğrendi.
+NASA chose its first women astronauts, six of #. Mission specialists no longer had to be pilots.	NASA ilk kadın astronotlarını seçti, # kişiden altısı. Görev uzmanlarının artık pilot olması gerekmiyordu.
+Source: NASA History, selection of the first astronauts, and NASA fact sheet on astronaut selection and training.	Kaynak: NASA History, ilk astronotların seçimi ve NASA'nın astronot seçimi ve eğitimi bilgi notu.
+WHO MAY APPLY	kimler başvurabilir
+Women and men from every country, up to the age of #. In real history this took decades longer.	Her ülkeden kadın ve erkekler, # yaşına kadar. Gerçek tarihte bu onlarca yıl daha sürdü.
+THE CREW	ekip
+Six posts and four to six people. One person can hold two posts. The commander never flies as pilot at the same time.	Altı görev, dört ile altı kişi. Bir kişi iki görev üstlenebilir. Komutan aynı anda pilot olamaz.
+PRIME AND BACKUP	asıl ve yedek
+Both crews must be complete before you sign. Nobody can be in both.	İmzadan önce iki ekip de tamamlanmalı. Kimse ikisinde birden olamaz.
+WHAT THE NOTES MEAN	notlar ne anlatır
+There is no number for how well people get along. You read what others saw, and you decide.	İnsanların ne kadar iyi anlaştığını gösteren bir sayı yoktur. Başkalarının gördüğünü okur, kararı sen verirsin.
+Q / E: page      Arrows: choose      Enter: open the dossier      F: filter by post      Esc: close	Q / E: sayfa      Oklar: seç      Enter: dosyayı aç      F: göreve göre süz      Esc: kapat
+Q / E: page      Left / Right: next person      Enter: propose for a free post      Esc: back	Q / E: sayfa      Sol / Sağ: sonraki kişi      Enter: boş göreve öner      Esc: geri
+Q / E: page      Up / Down: post      Left / Right: change the person      Enter: open the dossier or sign      F: clear      Esc: close	Q / E: sayfa      Yukarı / Aşağı: görev      Sol / Sağ: kişiyi değiştir      Enter: dosyayı aç ya da imzala      F: boşalt      Esc: kapat
+Q / E: page      Esc: close	Q / E: sayfa      Esc: kapat
+*: page	*: sayfa
+*: choose	*: seç
+*: open the dossier	*: dosyayı aç
+*: filter by post	*: göreve göre süz
+*: close	*: kapat
+*: next person	*: sonraki kişi
+*: propose for a free post	*: boş göreve öner
+*: post	*: görev
+*: change the person	*: kişiyi değiştir
+*: open the dossier or sign	*: dosyayı aç ya da imzala
+*: clear	*: boşalt
+*: back	*: geri
+Danish citizen	Danimarka vatandaşı
+Turkish citizen	Türkiye vatandaşı
+American citizen	ABD vatandaşı
+Polish citizen	Polonya vatandaşı
+Japanese citizen	Japonya vatandaşı
+Brazilian citizen	Brezilya vatandaşı
+British citizen	Birleşik Krallık vatandaşı
+Indian citizen	Hindistan vatandaşı
+Italian citizen	İtalya vatandaşı
+Norwegian citizen	Norveç vatandaşı
+Egyptian citizen	Mısır vatandaşı
+French citizen	Fransa vatandaşı
+Ukrainian citizen	Ukrayna vatandaşı
+Nigerian citizen	Nijerya vatandaşı
+Mexican citizen	Meksika vatandaşı
+German citizen	Almanya vatandaşı
+Greek citizen	Yunanistan vatandaşı
+Korean citizen	Kore vatandaşı
+Canadian citizen	Kanada vatandaşı
+Spanish citizen	İspanya vatandaşı
+Iranian citizen	İran vatandaşı
+Finnish citizen	Finlandiya vatandaşı
+Chinese citizen	Çin vatandaşı
+Danish language	Danca
+English language	İngilizce
+German language	Almanca
+Turkish language	Türkçe
+French language	Fransızca
+Polish language	Lehçe
+Russian language	Rusça
+Japanese language	Japonca
+Portuguese language	Portekizce
+Spanish language	İspanyolca
+Marathi language	Marathi
+Hindi language	Hintçe
+Italian language	İtalyanca
+Norwegian language	Norveççe
+Arabic language	Arapça
+Ukrainian language	Ukraynaca
+Igbo language	İgbo dili
+Greek language	Yunanca
+Korean language	Korece
+Persian language	Farsça
+Finnish language	Fince
+Swedish language	İsveççe
+Mandarin language	Mandarin
+Basic	Temel
+GOOD	iyi
+None	Yok
+Life Support	Yaşam desteği
+medical decision pending	sağlık kararı bekleniyor
+Test pilot, air force	Test pilotu, hava kuvvetleri
+Engineering degree in aircraft structures	Uçak yapıları mühendisliği
+He tested five fighter types and flew one short orbit. He grew up on a small island and repairs wooden boats.	Beş tip savaş uçağını denedi ve bir kısa yörünge uçuşu yaptı. Küçük bir adada büyüdü, ahşap tekne onarır.
+Flies precisely when instruments fail one after another.	Göstergeler art arda bozulurken bile hassas uçar.
+Has little medical or scientific training.	Tıp ve bilim eğitimi azdır.
+In a simulator run he made the right decision, but told the others only afterwards.	Simülatörde doğru kararı verdi, ama ötekilere ancak sonradan söyledi.
+Electrical engineer, power systems	Elektrik mühendisi, güç sistemleri
+Doctorate in electrical engineering	Elektrik mühendisliği doktorası
+She built the protection system for a mountain power station and stayed there through two winters.	Bir dağ santralinin koruma sistemini kurdu ve orada iki kış kaldı.
+Finds the cause of a fault before she touches a switch.	Şaltere dokunmadan önce arızanın nedenini bulur.
+Has never flown an aircraft.	Hiç uçak kullanmadı.
+She stopped a tired colleague from closing the wrong breaker and explained why in one sentence.	Yorgun bir arkadaşının yanlış kesiciyi kapatmasını önledi ve nedenini tek cümleyle anlattı.
+Test pilot and navigator, air force	Test pilotu ve seyir subayı, hava kuvvetleri
+Degree in aeronautical engineering	Havacılık mühendisliği
+He wrote the navigation tables his test group still uses. He teaches mathematics in the evenings.	Test grubunun hâlâ kullandığı seyir tablolarını yazdı. Akşamları matematik öğretir.
+Can work out a position by hand while he flies.	Uçarken konumu elle hesaplayabilir.
+Little practice with mechanical repairs.	Mekanik onarımda deneyimi azdır.
+He asked the quietest person in the room for an opinion before he decided.	Karar vermeden önce odadaki en sessiz kişinin fikrini sordu.
+Surgeon	Cerrah
+Medical degree, specialist in surgery	Tıp doktoru, cerrahi uzmanı
+She ran a field hospital after a mine disaster and operated for thirty hours with one short rest.	Bir maden kazasından sonra sahra hastanesini yönetti, tek bir kısa molayla otuz saat ameliyat yaptı.
+Decides quickly who must be treated first.	İlk kimin tedavi edileceğine hızla karar verir.
+Radio English needs more practice.	Telsizde İngilizcesi daha çok çalışma ister.
+She gave short orders in the exercise. Two people thanked her and one felt pushed aside.	Tatbikatta kısa emirler verdi. İki kişi teşekkür etti, biri kenara itildiğini hissetti.
+Computer and navigation specialist	Bilgisayar ve seyir uzmanı
+Doctorate in applied mathematics	Uygulamalı matematik doktorası
+He wrote guidance programs for research rockets. He climbs mountains alone on his free days.	Araştırma roketleri için güdüm programları yazdı. Boş günlerinde tek başına dağa tırmanır.
+Finds errors in a guidance program from the printed listing.	Güdüm programındaki hatayı basılı listeden bulur.
+Has never led a team.	Hiç ekip yönetmedi.
+He noticed a wrong number early and mentioned it once, very quietly. Nobody heard him.	Yanlış bir sayıyı erken fark etti ve bir kez, çok kısık sesle söyledi. Kimse duymadı.
+Field geologist	Saha jeoloğu
+Doctorate in geology	Jeoloji doktorası
+She mapped river country on foot for eleven years and learned to fly small aircraft to reach it.	On bir yıl boyunca nehir bölgelerinin haritasını yürüyerek çıkardı, oralara ulaşmak için küçük uçak kullanmayı öğrendi.
+Knows which rock is worth its weight on the way home.	Dönüş yolunda hangi taşın ağırlığına değdiğini bilir.
+Basic knowledge of electrical systems only.	Elektrik sistemlerinde yalnız temel bilgisi vardır.
+She cooked for the whole group on the third evening, and people who had argued sat down together.	Üçüncü akşam herkese yemek yaptı, tartışmış olanlar aynı masaya oturdu.
+Submarine commander, life-support officer	Denizaltı komutanı, yaşam destek subayı
+Naval engineering school	Deniz mühendislik okulu
+He spent more than three years of his life under water. He knows how air goes bad and how people do.	Ömrünün üç yıldan fazlasını su altında geçirdi. Havanın da insanın da nasıl bozulduğunu bilir.
+Keeps air, water and people in order for months.	Havayı, suyu ve insanları aylarca düzende tutar.
+No jet time. Cannot serve as pilot.	Jet uçuşu yok. Pilot olamaz.
+He took command in the first minute without asking who had it.	Kimde olduğunu sormadan ilk dakikada komutayı aldı.
+Physicist, radiation research	Fizikçi, radyasyon araştırmacısı
+Doctorate in cosmic ray physics	Kozmik ışın fiziği doktorası
+She flew instruments under balloons and walked for two days to recover one of them.	Balonlarla ölçüm aletleri uçurdu, birini geri almak için iki gün yürüdü.
+Understands what a radiation reading means and what it does not mean.	Bir radyasyon ölçümünün ne anlama geldiğini ve ne anlama gelmediğini bilir.
+Little practice with tools under pressure.	Baskı altında aletle çalışma deneyimi azdır.
+She changed her mind in front of everyone when the new figures came, and said so.	Yeni sayılar gelince herkesin önünde fikrini değiştirdi ve bunu söyledi.
+Fighter pilot and squadron leader	Savaş pilotu ve filo komutanı
+Air force academy	Hava harp okulu
+He led a squadron for six years and brought a burning aircraft home once.	Altı yıl filo yönetti, bir kez yanan bir uçağı üsse geri getirdi.
+Stays calm and fast when several things fail at once.	Birkaç şey birden bozulduğunda sakin ve hızlıdır.
+Technical knowledge is limited to flying.	Teknik bilgisi uçuşla sınırlıdır.
+He repeated his own plan twice after the group had chosen another one.	Ekip başka bir plan seçtikten sonra kendi planını iki kez tekrarladı.
+Geologist, polar expeditions	Jeolog, kutup seferleri
+Doctorate in geology, first aid instructor	Jeoloji doktorası, ilk yardım eğitmeni
+She wintered twice at an ice station with seven other people. She keeps a diary and never talks about it.	İki kış boyunca yedi kişiyle bir buz istasyonunda kaldı. Günlük tutar ve ondan hiç söz etmez.
+Proven in long isolation.	Uzun yalıtımda sınanmıştır.
+Basic electrical and mechanical knowledge only.	Elektrik ve mekanikte yalnız temel bilgisi vardır.
+On the fifth day she was the only one who still kept the cleaning rota.	Beşinci gün temizlik nöbetine hâlâ uyan tek kişiydi.
+Mechanical engineer, pumps and turbines	Makine mühendisi, pompa ve türbinler
+Master of mechanical engineering	Makine yüksek mühendisi
+He kept the turbines of a large dam running and trained forty mechanics.	Büyük bir barajın türbinlerini çalışır tuttu, kırk teknisyen yetiştirdi.
+Hears a bad bearing before the gauge shows it.	Bozuk yatağı gösterge göstermeden sesinden anlar.
+Little experience with computers.	Bilgisayar deneyimi azdır.
+He drew the fault on paper so that the doctor could follow it.	Arızayı kâğıda çizdi, böylece doktor da anlayabildi.
+Physician, flight medicine	Hekim, uçuş tıbbı
+Medical degree, research in blood circulation	Tıp doktoru, dolaşım araştırmaları
+She flew six days in orbit to study blood circulation. She still reads the results every year.	Kan dolaşımını incelemek için yörüngede altı gün geçirdi. Sonuçları hâlâ her yıl okur.
+Has treated people in weightlessness.	Ağırlıksız ortamda insan tedavi etmiştir.
+Not trained for repairs.	Onarım eğitimi yoktur.
+Two members of the group went to her separately with the same problem. She told neither about the other.	Ekipten iki kişi ayrı ayrı aynı sorunla ona gitti. Hiçbirine ötekinden söz etmedi.
+Mechanical engineer, welding	Makine mühendisi, kaynak uzmanı
+Technical institute, metal structures	Teknik enstitü, metal yapılar
+He welded pipelines in deep frost and later welded in a vacuum chamber.	Şiddetli soğukta boru hattı kaynağı yaptı, sonra vakum odasında kaynak yaptı.
+Can repair structure and pressure walls.	Gövdeyi ve basınç duvarlarını onarabilir.
+He fixed the hatch alone and reported it when it was done.	Kapağı tek başına onardı, iş bitince haber verdi.
+Chemist, water and air systems	Kimyager, su ve hava sistemleri
+Doctorate in chemistry	Kimya doktorası
+She built water treatment for three towns and tested the first cup of each herself.	Üç kasabaya su arıtma sistemi kurdu, her birinin ilk bardağını kendisi içti.
+Can keep air and water clean with few spare parts.	Az yedek parçayla havayı ve suyu temiz tutabilir.
+She asked for the water log on the first day. It was wrong, and she corrected it with the person who wrote it.	İlk gün su kaydını istedi. Yanlıştı, yazan kişiyle birlikte düzeltti.
+Transport and rescue pilot	Nakliye ve kurtarma pilotu
+Air force college, flight engineer course	Hava kuvvetleri okulu, uçuş mühendisi kursu
+He landed supply aircraft on short mountain strips for ten years.	On yıl boyunca kısa dağ pistlerine ikmal uçağı indirdi.
+Lands well with little fuel and no second chance.	Az yakıtla ve ikinci şansı olmadan iyi iner.
+Accepted for short missions only.	Yalnız kısa görevler için kabul edildi.
+He gave his seat to the backup pilot for one run, because she needed the practice.	Yedek pilotun çalışmaya ihtiyacı olduğu için bir denemede yerini ona verdi.
+Control systems engineer	Kontrol sistemleri mühendisi
+Doctorate in control engineering	Kontrol mühendisliği doktorası
+She designed the arm that handles hot metal in a reactor laboratory.	Bir reaktör laboratuvarında sıcak metal tutan kolu tasarladı.
+Can repair computers and robots down to single parts.	Bilgisayarları ve robotları tek tek parçalarına kadar onarabilir.
+Prefers to work alone.	Tek başına çalışmayı yeğler.
+She was right about the fault and sharp with the person who had caused it.	Arıza konusunda haklıydı, ama buna yol açan kişiye sert davrandı.
+Ship's chief engineer	Gemi başmühendisi
+Merchant navy engineering school	Ticaret filosu makine okulu
+He kept old ships running far from any harbour, often with parts he made himself.	Eski gemileri limandan çok uzakta çalıştırdı, çoğu zaman kendi yaptığı parçalarla.
+Makes a repair that lasts until the next harbour.	Bir sonraki limana kadar dayanan onarım yapar.
+Learns new computer systems slowly.	Yeni bilgisayar sistemlerini yavaş öğrenir.
+He told a joke at the worst moment of the exercise. It helped.	Tatbikatın en kötü anında bir fıkra anlattı. İşe yaradı.
+Physician, emergency medicine	Hekim, acil tıp
+Medical degree, private pilot licence	Tıp doktoru, özel pilot lisansı
+She worked on an ambulance aircraft and learned to fly it from the right seat.	Ambulans uçağında çalıştı, sağ koltuktan uçmayı öğrendi.
+Works well in small spaces with few tools.	Dar yerde, az aletle iyi çalışır.
+She followed an order she thought was wrong and wrote it in the log. She did not say it aloud.	Yanlış bulduğu bir emre uydu ve bunu kayda yazdı. Yüksek sesle söylemedi.
+Bush pilot and aircraft mechanic	Kuzey bölgesi pilotu ve uçak teknisyeni
+Aircraft mechanic licence, engineering evening school	Uçak teknisyeni lisansı, akşam mühendislik okulu
+He flew mail in the far north and repaired the same aircraft at night.	Uzak kuzeyde posta taşıdı, aynı uçağı geceleri onardı.
+Flies and repairs. Few people do both.	Hem uçar hem onarır. İkisini birden yapan azdır.
+Fewer jet hours than the other pilots.	Jet saati öteki pilotlardan azdır.
+He explained each step of the repair while he did it, so the next person could finish it.	Onarımın her adımını yaparken anlattı, böylece sonraki kişi bitirebilirdi.
+Astronomer, planetary research	Gökbilimci, gezegen araştırmacısı
+Doctorate in astronomy	Gökbilim doktorası
+She measured the heights of lunar mountains from their shadows for eight years.	Sekiz yıl boyunca Ay dağlarının yüksekliğini gölgelerinden ölçtü.
+Reads terrain from light and shadow.	Araziyi ışıktan ve gölgeden okur.
+She talked for a long time about a small result while the others waited to begin.	Ötekiler başlamayı beklerken küçük bir sonuçtan uzun uzun söz etti.
+Communications engineer	Haberleşme mühendisi
+Master of radio engineering	Radyo yüksek mühendisi
+He linked desert towns by radio and lived in a truck for a year to do it.	Çöl kasabalarını telsizle bağladı, bunun için bir yıl kamyonda yaşadı.
+Gets a clear signal through noise.	Parazit içinden temiz sinyal çıkarır.
+Can assist in repairs, but not lead heavy ones.	Onarımda yardım edebilir, ama ağır onarımı yönetemez.
+He repeated every order back in his own words. It took longer and nothing was misunderstood.	Her emri kendi sözleriyle tekrarladı. Daha uzun sürdü ama hiçbir şey yanlış anlaşılmadı.
+Test pilot, research aircraft	Test pilotu, araştırma uçakları
+Degree in physics	Fizik bölümü
+She delivered aircraft at nineteen, tested gliders, then jets, and flew three days in orbit.	On dokuz yaşında uçak teslim etti, önce planör sonra jet denedi, yörüngede üç gün uçtu.
+Writes the clearest flight reports in the group.	Gruptaki en açık uçuş raporlarını yazar.
+She said "I do not know" to the board and then told them how she would find out.	Kurula "bilmiyorum" dedi, sonra nasıl öğreneceğini anlattı.
+Mine ventilation and safety engineer	Maden havalandırma ve güvenlik mühendisi
+Technical university, mining engineering	Teknik üniversite, maden mühendisliği
+He brought fresh air to people trapped underground for nine days.	Yer altında mahsur kalan insanlara dokuz gün boyunca temiz hava ulaştırdı.
+Knows how long people can live in a closed space.	İnsanın kapalı bir yerde ne kadar yaşayabileceğini bilir.
+He said eleven words on the first day. Nine of them were useful.	İlk gün on bir kelime konuştu. Dokuzu işe yaradı.
+Robotics and materials engineer	Robotik ve malzeme mühendisi
+Doctorate in mechanical engineering	Makine mühendisliği doktorası
+She builds machines that work where people cannot. Her first one dug wells.	İnsanın çalışamadığı yerde çalışan makineler yapar. İlki kuyu kazıyordu.
+Electrical, mechanical and robotic work in one person.	Elektrik, mekanik ve robotik tek kişide.
+The medical decision is still open.	Sağlık kararı henüz verilmedi.
+She shared her tools before anyone asked and counted them when they came back.	Kimse istemeden aletlerini paylaştı, geri gelince de saydı.
 Night reactor, 20 kW	Gece reaktörü, 20 kW
 Keeps more of the base awake in the lunar night. Stays in its shielded container	Ay gecesinde üssün daha çoğunu açık tutar. Korumalı kabında kalır
 Food for four, 60 days	Dört kişilik yemek, 60 gün
@@ -435,7 +750,6 @@ The Lander	İniş aracı
 Engines of the Ship	Geminin motorları
 Fuel System	Yakıt sistemi
 Electrical System	Elektrik sistemi
-Life Support	Yaşam desteği
 Temperature Control	Isı denetimi
 Guidance Computer	Güdüm bilgisayarı
 Navigation	Seyir
@@ -1531,7 +1845,6 @@ LOGBOOK	defter
 CALCULATOR	hesap makinesi
 TIME	zaman
 IT WORKS	işe yarıyor
-GOOD	iyi
 EXCELLENT	çok iyi
 TYPE A NUMBER OR A FORMULA. EXAMPLE: SQRT( 398600 / 6563 )	bir sayı ya da formül yaz. örnek: SQRT( 398600 / 6563 )
 THIS FORMULA IS NOT COMPLETE.	formül tamamlanmamış.

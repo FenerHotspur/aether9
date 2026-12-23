@@ -1,0 +1,171 @@
+; Kurgusal astronot adaylari. Sira = portre karesi. Tools/a9_ekip.py bunu C++ tablosuna ve Kaynak_Varliklar/Dil/ekip_kisi.txt'ye cevirir.
+; @ad | yas | uyruk | beceri: Pilot Seyir Elektrik Mekanik Bilgisayar Yasam Bilim Onarim Tip Robot (0-4) | gizli: Denge Dayanma Ekip Kapali Cozum Onder Izleyen Iletisim (1-4) | jet saati | yorungede gun | komuta 0-4 | Ingilizce 2-4 | diller | tarama 0-3 | birlik
+; Sonra alti satir: meslek, egitim, gecmis, guclu, sinirli, gozlem. Ingilizce|Dansk|Turkce
+@Aksel Rosendahl|41|Danish|4322111201|43334322|3900|4|3|4|Danish, English, German|0|1
+Test pilot, air force|Testpilot, flyvevåbnet|Test pilotu, hava kuvvetleri
+Engineering degree in aircraft structures|Ingeniør i flykonstruktion|Uçak yapıları mühendisliği
+He tested five fighter types and flew one short orbit. He grew up on a small island and repairs wooden boats.|Han har testet fem jagertyper og fløjet én kort tur i kredsløb. Han voksede op på en lille ø og reparerer træbåde.|Beş tip savaş uçağını denedi ve bir kısa yörünge uçuşu yaptı. Küçük bir adada büyüdü, ahşap tekne onarır.
+Flies precisely when instruments fail one after another.|Flyver præcist, når instrumenterne svigter ét efter ét.|Göstergeler art arda bozulurken bile hassas uçar.
+Has little medical or scientific training.|Har kun lidt medicinsk og videnskabelig træning.|Tıp ve bilim eğitimi azdır.
+In a simulator run he made the right decision, but told the others only afterwards.|I simulatoren tog han den rigtige beslutning, men fortalte først de andre det bagefter.|Simülatörde doğru kararı verdi, ama ötekilere ancak sonradan söyledi.
+@Nermin Aktuna|36|Turkish|0142311302|43434234|0|0|1|3|Turkish, English, French|0|2
+Electrical engineer, power systems|Elektroingeniør, strømforsyning|Elektrik mühendisi, güç sistemleri
+Doctorate in electrical engineering|Ph.d. i elektroteknik|Elektrik mühendisliği doktorası
+She built the protection system for a mountain power station and stayed there through two winters.|Hun byggede sikringssystemet til et kraftværk i bjergene og boede der i to vintre.|Bir dağ santralinin koruma sistemini kurdu ve orada iki kış kaldı.
+Finds the cause of a fault before she touches a switch.|Finder årsagen til en fejl, før hun rører en kontakt.|Şaltere dokunmadan önce arızanın nedenini bulur.
+Has never flown an aircraft.|Har aldrig fløjet et fly.|Hiç uçak kullanmadı.
+She stopped a tired colleague from closing the wrong breaker and explained why in one sentence.|Hun stoppede en træt kollega i at slutte den forkerte sikring og forklarede hvorfor i én sætning.|Yorgun bir arkadaşının yanlış kesiciyi kapatmasını önledi ve nedenini tek cümleyle anlattı.
+@Calvin Broadnax|38|American|4431211201|33333333|3100|0|3|4|English|0|1
+Test pilot and navigator, air force|Testpilot og navigatør, flyvevåbnet|Test pilotu ve seyir subayı, hava kuvvetleri
+Degree in aeronautical engineering|Uddannet flyingeniør|Havacılık mühendisliği
+He wrote the navigation tables his test group still uses. He teaches mathematics in the evenings.|Han skrev de navigationstabeller, hans testgruppe stadig bruger. Han underviser i matematik om aftenen.|Test grubunun hâlâ kullandığı seyir tablolarını yazdı. Akşamları matematik öğretir.
+Can work out a position by hand while he flies.|Kan beregne en position i hånden, mens han flyver.|Uçarken konumu elle hesaplayabilir.
+Little practice with mechanical repairs.|Lidt øvelse i mekaniske reparationer.|Mekanik onarımda deneyimi azdır.
+He asked the quietest person in the room for an opinion before he decided.|Han spurgte den mest stille person i rummet, før han besluttede sig.|Karar vermeden önce odadaki en sessiz kişinin fikrini sordu.
+@Halina Wrzos|43|Polish|0011121141|44333323|0|0|3|2|Polish, English, Russian, German|0|3
+Surgeon|Kirurg|Cerrah
+Medical degree, specialist in surgery|Læge, speciallæge i kirurgi|Tıp doktoru, cerrahi uzmanı
+She ran a field hospital after a mine disaster and operated for thirty hours with one short rest.|Hun ledede et felthospital efter en mineulykke og opererede i tredive timer med én kort pause.|Bir maden kazasından sonra sahra hastanesini yönetti, tek bir kısa molayla otuz saat ameliyat yaptı.
+Decides quickly who must be treated first.|Afgør hurtigt, hvem der skal behandles først.|İlk kimin tedavi edileceğine hızla karar verir.
+Radio English needs more practice.|Engelsk over radio kræver mere øvelse.|Telsizde İngilizcesi daha çok çalışma ister.
+She gave short orders in the exercise. Two people thanked her and one felt pushed aside.|Hun gav korte ordrer i øvelsen. To takkede hende, og én følte sig skubbet til side.|Tatbikatta kısa emirler verdi. İki kişi teşekkür etti, biri kenara itildiğini hissetti.
+@Kenji Morioka|34|Japanese|1413401203|34333142|0|0|0|3|Japanese, English|1|4
+Computer and navigation specialist|Specialist i computere og navigation|Bilgisayar ve seyir uzmanı
+Doctorate in applied mathematics|Ph.d. i anvendt matematik|Uygulamalı matematik doktorası
+He wrote guidance programs for research rockets. He climbs mountains alone on his free days.|Han skrev styreprogrammer til forskningsraketter. Han klatrer alene i bjerge på sine fridage.|Araştırma roketleri için güdüm programları yazdı. Boş günlerinde tek başına dağa tırmanır.
+Finds errors in a guidance program from the printed listing.|Finder fejl i et styreprogram ud fra den trykte udskrift.|Güdüm programındaki hatayı basılı listeden bulur.
+Has never led a team.|Har aldrig ledet et hold.|Hiç ekip yönetmedi.
+He noticed a wrong number early and mentioned it once, very quietly. Nobody heard him.|Han opdagede tidligt et forkert tal og nævnte det én gang, meget lavt. Ingen hørte ham.|Yanlış bir sayıyı erken fark etti ve bir kez, çok kısık sesle söyledi. Kimse duymadı.
+@Lucia Taveira|39|Brazilian|1211114221|33443234|300|0|2|3|Portuguese, English, Spanish|0|5
+Field geologist|Feltgeolog|Saha jeoloğu
+Doctorate in geology|Ph.d. i geologi|Jeoloji doktorası
+She mapped river country on foot for eleven years and learned to fly small aircraft to reach it.|Hun kortlagde flodlandskaber til fods i elleve år og lærte at flyve småfly for at nå frem.|On bir yıl boyunca nehir bölgelerinin haritasını yürüyerek çıkardı, oralara ulaşmak için küçük uçak kullanmayı öğrendi.
+Knows which rock is worth its weight on the way home.|Ved, hvilken sten der er sin vægt værd på hjemturen.|Dönüş yolunda hangi taşın ağırlığına değdiğini bilir.
+Basic knowledge of electrical systems only.|Kun grundlæggende viden om elektriske systemer.|Elektrik sistemlerinde yalnız temel bilgisi vardır.
+She cooked for the whole group on the third evening, and people who had argued sat down together.|Hun lavede mad til hele gruppen den tredje aften, og folk, der havde skændtes, satte sig sammen.|Üçüncü akşam herkese yemek yaptı, tartışmış olanlar aynı masaya oturdu.
+@Ewan Dalgleish|47|British|1323141311|44343433|0|0|4|4|English|0|6
+Submarine commander, life-support officer|Ubådschef, ansvarlig for livsopretholdelse|Denizaltı komutanı, yaşam destek subayı
+Naval engineering school|Flådens ingeniørskole|Deniz mühendislik okulu
+He spent more than three years of his life under water. He knows how air goes bad and how people do.|Han har tilbragt mere end tre år af sit liv under vandet. Han ved, hvordan luft bliver dårlig, og hvordan mennesker gør.|Ömrünün üç yıldan fazlasını su altında geçirdi. Havanın da insanın da nasıl bozulduğunu bilir.
+Keeps air, water and people in order for months.|Holder styr på luft, vand og mennesker i månedsvis.|Havayı, suyu ve insanları aylarca düzende tutar.
+No jet time. Cannot serve as pilot.|Ingen jetflyvning. Kan ikke være pilot.|Jet uçuşu yok. Pilot olamaz.
+He took command in the first minute without asking who had it.|Han tog kommandoen i det første minut uden at spørge, hvem der havde den.|Kimde olduğunu sormadan ilk dakikada komutayı aldı.
+@Meera Sathe|33|Indian|0221314112|33334233|0|0|1|4|Marathi, Hindi, English|0|7
+Physicist, radiation research|Fysiker, strålingsforskning|Fizikçi, radyasyon araştırmacısı
+Doctorate in cosmic ray physics|Ph.d. i kosmisk stråling|Kozmik ışın fiziği doktorası
+She flew instruments under balloons and walked for two days to recover one of them.|Hun sendte instrumenter op under balloner og gik i to dage for at hente ét af dem.|Balonlarla ölçüm aletleri uçurdu, birini geri almak için iki gün yürüdü.
+Understands what a radiation reading means and what it does not mean.|Forstår, hvad en strålingsmåling betyder, og hvad den ikke betyder.|Bir radyasyon ölçümünün ne anlama geldiğini ve ne anlama gelmediğini bilir.
+Little practice with tools under pressure.|Lidt øvelse med værktøj under pres.|Baskı altında aletle çalışma deneyimi azdır.
+She changed her mind in front of everyone when the new figures came, and said so.|Hun skiftede mening foran alle, da de nye tal kom, og sagde det højt.|Yeni sayılar gelince herkesin önünde fikrini değiştirdi ve bunu söyledi.
+@Renzo Bellandi|44|Italian|4311111101|33324413|4200|0|4|3|Italian, English, French|0|8
+Fighter pilot and squadron leader|Jagerpilot og eskadrillechef|Savaş pilotu ve filo komutanı
+Air force academy|Flyvevåbnets officersskole|Hava harp okulu
+He led a squadron for six years and brought a burning aircraft home once.|Han ledede en eskadrille i seks år og fløj engang et brændende fly hjem.|Altı yıl filo yönetti, bir kez yanan bir uçağı üsse geri getirdi.
+Stays calm and fast when several things fail at once.|Er rolig og hurtig, når flere ting svigter samtidig.|Birkaç şey birden bozulduğunda sakin ve hızlıdır.
+Technical knowledge is limited to flying.|Hans tekniske viden er begrænset til flyvning.|Teknik bilgisi uçuşla sınırlıdır.
+He repeated his own plan twice after the group had chosen another one.|Han gentog sin egen plan to gange, efter at gruppen havde valgt en anden.|Ekip başka bir plan seçtikten sonra kendi planını iki kez tekrarladı.
+@Ingrid Solbakk|40|Norwegian|1311124221|44443243|200|0|2|4|Norwegian, English, German|0|5
+Geologist, polar expeditions|Geolog, polarekspeditioner|Jeolog, kutup seferleri
+Doctorate in geology, first aid instructor|Ph.d. i geologi, førstehjælpsinstruktør|Jeoloji doktorası, ilk yardım eğitmeni
+She wintered twice at an ice station with seven other people. She keeps a diary and never talks about it.|Hun overvintrede to gange på en isstation med syv andre. Hun skriver dagbog og taler aldrig om den.|İki kış boyunca yedi kişiyle bir buz istasyonunda kaldı. Günlük tutar ve ondan hiç söz etmez.
+Proven in long isolation.|Prøvet i lang isolation.|Uzun yalıtımda sınanmıştır.
+Basic electrical and mechanical knowledge only.|Kun grundlæggende viden om el og mekanik.|Elektrik ve mekanikte yalnız temel bilgisi vardır.
+On the fifth day she was the only one who still kept the cleaning rota.|På den femte dag var hun den eneste, der stadig fulgte rengøringsplanen.|Beşinci gün temizlik nöbetine hâlâ uyan tek kişiydi.
+@Tarek Mansour|36|Egyptian|1124121303|33333234|0|0|1|3|Arabic, English, French|0|2
+Mechanical engineer, pumps and turbines|Maskiningeniør, pumper og turbiner|Makine mühendisi, pompa ve türbinler
+Master of mechanical engineering|Kandidat i maskinteknik|Makine yüksek mühendisi
+He kept the turbines of a large dam running and trained forty mechanics.|Han holdt turbinerne i en stor dæmning kørende og uddannede fyrre mekanikere.|Büyük bir barajın türbinlerini çalışır tuttu, kırk teknisyen yetiştirdi.
+Hears a bad bearing before the gauge shows it.|Hører et dårligt leje, før måleren viser det.|Bozuk yatağı gösterge göstermeden sesinden anlar.
+Little experience with computers.|Lidt erfaring med computere.|Bilgisayar deneyimi azdır.
+He drew the fault on paper so that the doctor could follow it.|Han tegnede fejlen på papir, så lægen kunne følge med.|Arızayı kâğıda çizdi, böylece doktor da anlayabildi.
+@Odile Marchand|45|French|0010132141|34432234|0|6|2|3|French, English, German|0|3
+Physician, flight medicine|Læge, flyvemedicin|Hekim, uçuş tıbbı
+Medical degree, research in blood circulation|Læge, forskning i blodkredsløb|Tıp doktoru, dolaşım araştırmaları
+She flew six days in orbit to study blood circulation. She still reads the results every year.|Hun fløj seks dage i kredsløb for at undersøge blodkredsløbet. Hun læser stadig resultaterne hvert år.|Kan dolaşımını incelemek için yörüngede altı gün geçirdi. Sonuçları hâlâ her yıl okur.
+Has treated people in weightlessness.|Har behandlet mennesker i vægtløs tilstand.|Ağırlıksız ortamda insan tedavi etmiştir.
+Not trained for repairs.|Ikke uddannet til reparationer.|Onarım eğitimi yoktur.
+Two members of the group went to her separately with the same problem. She told neither about the other.|To i gruppen gik hver for sig til hende med det samme problem. Hun fortalte ingen af dem om den anden.|Ekipten iki kişi ayrı ayrı aynı sorunla ona gitti. Hiçbirine ötekinden söz etmedi.
+@Taras Hnatiuk|39|Ukrainian|1123121403|43334323|0|0|2|2|Ukrainian, Russian, English|0|9
+Mechanical engineer, welding|Maskiningeniør, svejsning|Makine mühendisi, kaynak uzmanı
+Technical institute, metal structures|Teknisk institut, metalkonstruktioner|Teknik enstitü, metal yapılar
+He welded pipelines in deep frost and later welded in a vacuum chamber.|Han svejsede rørledninger i hård frost og senere i et vakuumkammer.|Şiddetli soğukta boru hattı kaynağı yaptı, sonra vakum odasında kaynak yaptı.
+Can repair structure and pressure walls.|Kan reparere konstruktioner og trykvægge.|Gövdeyi ve basınç duvarlarını onarabilir.
+Radio English needs more practice.|Engelsk over radio kræver mere øvelse.|Telsizde İngilizcesi daha çok çalışma ister.
+He fixed the hatch alone and reported it when it was done.|Han reparerede lugen alene og meldte det, da det var gjort.|Kapağı tek başına onardı, iş bitince haber verdi.
+@Adaeze Okonma|35|Nigerian|0121243211|33433333|0|0|1|4|Igbo, English, French|0|6
+Chemist, water and air systems|Kemiker, vand- og luftsystemer|Kimyager, su ve hava sistemleri
+Doctorate in chemistry|Ph.d. i kemi|Kimya doktorası
+She built water treatment for three towns and tested the first cup of each herself.|Hun byggede vandrensning til tre byer og smagte selv det første glas hver gang.|Üç kasabaya su arıtma sistemi kurdu, her birinin ilk bardağını kendisi içti.
+Can keep air and water clean with few spare parts.|Kan holde luft og vand rent med få reservedele.|Az yedek parçayla havayı ve suyu temiz tutabilir.
+Has never flown an aircraft.|Har aldrig fløjet et fly.|Hiç uçak kullanmadı.
+She asked for the water log on the first day. It was wrong, and she corrected it with the person who wrote it.|Hun bad om vandjournalen den første dag. Den var forkert, og hun rettede den sammen med den, der havde skrevet den.|İlk gün su kaydını istedi. Yanlıştı, yazan kişiyle birlikte düzeltti.
+@Rodrigo Villaseca|42|Mexican|4322121211|33433333|3300|0|3|3|Spanish, English|2|8
+Transport and rescue pilot|Transport- og redningspilot|Nakliye ve kurtarma pilotu
+Air force college, flight engineer course|Flyvevåbnets skole, kursus som flymekaniker|Hava kuvvetleri okulu, uçuş mühendisi kursu
+He landed supply aircraft on short mountain strips for ten years.|Han landede forsyningsfly på korte bjergbaner i ti år.|On yıl boyunca kısa dağ pistlerine ikmal uçağı indirdi.
+Lands well with little fuel and no second chance.|Lander godt med lidt brændstof og uden en chance til.|Az yakıtla ve ikinci şansı olmadan iyi iner.
+Accepted for short missions only.|Kun godkendt til korte missioner.|Yalnız kısa görevler için kabul edildi.
+He gave his seat to the backup pilot for one run, because she needed the practice.|Han gav sin plads til reservepiloten i ét forsøg, fordi hun havde brug for øvelsen.|Yedek pilotun çalışmaya ihtiyacı olduğu için bir denemede yerini ona verdi.
+@Karin Lindhorst|38|German|1232401304|32323222|0|0|2|4|German, English|1|4
+Control systems engineer|Ingeniør i styresystemer|Kontrol sistemleri mühendisi
+Doctorate in control engineering|Ph.d. i reguleringsteknik|Kontrol mühendisliği doktorası
+She designed the arm that handles hot metal in a reactor laboratory.|Hun konstruerede den arm, der håndterer varmt metal i et reaktorlaboratorium.|Bir reaktör laboratuvarında sıcak metal tutan kolu tasarladı.
+Can repair computers and robots down to single parts.|Kan reparere computere og robotter helt ned til enkelte dele.|Bilgisayarları ve robotları tek tek parçalarına kadar onarabilir.
+Prefers to work alone.|Foretrækker at arbejde alene.|Tek başına çalışmayı yeğler.
+She was right about the fault and sharp with the person who had caused it.|Hun havde ret om fejlen og var skarp over for den, der havde skabt den.|Arıza konusunda haklıydı, ama buna yol açan kişiye sert davrandı.
+@Stavros Melidis|46|Greek|0324121301|34343333|0|0|3|3|Greek, English, Italian|0|9
+Ship's chief engineer|Maskinchef til søs|Gemi başmühendisi
+Merchant navy engineering school|Handelsflådens maskinskole|Ticaret filosu makine okulu
+He kept old ships running far from any harbour, often with parts he made himself.|Han holdt gamle skibe i gang langt fra havn, ofte med dele, han selv havde lavet.|Eski gemileri limandan çok uzakta çalıştırdı, çoğu zaman kendi yaptığı parçalarla.
+Makes a repair that lasts until the next harbour.|Laver en reparation, der holder til næste havn.|Bir sonraki limana kadar dayanan onarım yapar.
+Learns new computer systems slowly.|Lærer nye computersystemer langsomt.|Yeni bilgisayar sistemlerini yavaş öğrenir.
+He told a joke at the worst moment of the exercise. It helped.|Han fortalte en vittighed på det værste tidspunkt i øvelsen. Det hjalp.|Tatbikatın en kötü anında bir fıkra anlattı. İşe yaradı.
+@Yun Hae-sun|34|Korean|1111222141|43343142|400|0|0|3|Korean, English, Japanese|0|3
+Physician, emergency medicine|Læge, akutmedicin|Hekim, acil tıp
+Medical degree, private pilot licence|Læge, privat flycertifikat|Tıp doktoru, özel pilot lisansı
+She worked on an ambulance aircraft and learned to fly it from the right seat.|Hun arbejdede på et ambulancefly og lærte at flyve det fra højre sæde.|Ambulans uçağında çalıştı, sağ koltuktan uçmayı öğrendi.
+Works well in small spaces with few tools.|Arbejder godt på lidt plads med få redskaber.|Dar yerde, az aletle iyi çalışır.
+Has never led a team.|Har aldrig ledet et hold.|Hiç ekip yönetmedi.
+She followed an order she thought was wrong and wrote it in the log. She did not say it aloud.|Hun fulgte en ordre, hun mente var forkert, og skrev det i loggen. Hun sagde det ikke højt.|Yanlış bulduğu bir emre uydu ve bunu kayda yazdı. Yüksek sesle söylemedi.
+@Martin Lafleche|37|Canadian|3323111311|33443234|1200|0|2|4|French, English|0|1
+Bush pilot and aircraft mechanic|Buskpilot og flymekaniker|Kuzey bölgesi pilotu ve uçak teknisyeni
+Aircraft mechanic licence, engineering evening school|Flymekaniker, aftenskole for ingeniører|Uçak teknisyeni lisansı, akşam mühendislik okulu
+He flew mail in the far north and repaired the same aircraft at night.|Han fløj post i det høje nord og reparerede det samme fly om natten.|Uzak kuzeyde posta taşıdı, aynı uçağı geceleri onardı.
+Flies and repairs. Few people do both.|Flyver og reparerer. Få kan begge dele.|Hem uçar hem onarır. İkisini birden yapan azdır.
+Fewer jet hours than the other pilots.|Færre jettimer end de andre piloter.|Jet saati öteki pilotlardan azdır.
+He explained each step of the repair while he did it, so the next person could finish it.|Han forklarede hvert trin i reparationen undervejs, så den næste kunne gøre den færdig.|Onarımın her adımını yaparken anlattı, böylece sonraki kişi bitirebilirdi.
+@Pilar Echevarne|42|Spanish|0311314113|34434232|0|0|2|3|Spanish, English, French|0|7
+Astronomer, planetary research|Astronom, planetforskning|Gökbilimci, gezegen araştırmacısı
+Doctorate in astronomy|Ph.d. i astronomi|Gökbilim doktorası
+She measured the heights of lunar mountains from their shadows for eight years.|Hun målte højden på månens bjerge ud fra deres skygger i otte år.|Sekiz yıl boyunca Ay dağlarının yüksekliğini gölgelerinden ölçtü.
+Reads terrain from light and shadow.|Læser terræn ud fra lys og skygge.|Araziyi ışıktan ve gölgeden okur.
+Little practice with tools under pressure.|Lidt øvelse med værktøj under pres.|Baskı altında aletle çalışma deneyimi azdır.
+She talked for a long time about a small result while the others waited to begin.|Hun talte længe om et lille resultat, mens de andre ventede på at begynde.|Ötekiler başlamayı beklerken küçük bir sonuçtan uzun uzun söz etti.
+@Dariush Kamrani|35|Iranian|1232311202|33334234|0|0|1|4|Persian, English, French|0|2
+Communications engineer|Kommunikationsingeniør|Haberleşme mühendisi
+Master of radio engineering|Kandidat i radioteknik|Radyo yüksek mühendisi
+He linked desert towns by radio and lived in a truck for a year to do it.|Han forbandt ørkenbyer med radio og boede et år i en lastbil for at gøre det.|Çöl kasabalarını telsizle bağladı, bunun için bir yıl kamyonda yaşadı.
+Gets a clear signal through noise.|Får et klart signal gennem støj.|Parazit içinden temiz sinyal çıkarır.
+Can assist in repairs, but not lead heavy ones.|Kan hjælpe med reparationer, men ikke lede store.|Onarımda yardım edebilir, ama ağır onarımı yönetemez.
+He repeated every order back in his own words. It took longer and nothing was misunderstood.|Han gentog hver ordre med sine egne ord. Det tog længere tid, og intet blev misforstået.|Her emri kendi sözleriyle tekrarladı. Daha uzun sürdü ama hiçbir şey yanlış anlaşılmadı.
+@Margaret Thorley|41|British|4322211201|43333333|2800|3|3|4|English, French|0|8
+Test pilot, research aircraft|Testpilot, forskningsfly|Test pilotu, araştırma uçakları
+Degree in physics|Uddannet fysiker|Fizik bölümü
+She delivered aircraft at nineteen, tested gliders, then jets, and flew three days in orbit.|Hun leverede fly som nittenårig, testede svævefly og siden jetfly og fløj tre dage i kredsløb.|On dokuz yaşında uçak teslim etti, önce planör sonra jet denedi, yörüngede üç gün uçtu.
+Writes the clearest flight reports in the group.|Skriver gruppens klareste flyverapporter.|Gruptaki en açık uçuş raporlarını yazar.
+Has little medical or scientific training.|Har kun lidt medicinsk og videnskabelig træning.|Tıp ve bilim eğitimi azdır.
+She said "I do not know" to the board and then told them how she would find out.|Hun sagde "Det ved jeg ikke" til udvalget og fortalte så, hvordan hun ville finde ud af det.|Kurula "bilmiyorum" dedi, sonra nasıl öğreneceğini anlattı.
+@Eino Harjula|48|Finnish|0123141311|44334222|0|0|2|2|Finnish, Swedish, English|2|9
+Mine ventilation and safety engineer|Ingeniør i mineventilation og sikkerhed|Maden havalandırma ve güvenlik mühendisi
+Technical university, mining engineering|Teknisk universitet, minedrift|Teknik üniversite, maden mühendisliği
+He brought fresh air to people trapped underground for nine days.|Han fik frisk luft ned til mennesker, der var fanget under jorden i ni dage.|Yer altında mahsur kalan insanlara dokuz gün boyunca temiz hava ulaştırdı.
+Knows how long people can live in a closed space.|Ved, hvor længe mennesker kan leve i et lukket rum.|İnsanın kapalı bir yerde ne kadar yaşayabileceğini bilir.
+Accepted for short missions only.|Kun godkendt til korte missioner.|Yalnız kısa görevler için kabul edildi.
+He said eleven words on the first day. Nine of them were useful.|Han sagde elleve ord den første dag. Ni af dem var nyttige.|İlk gün on bir kelime konuştu. Dokuzu işe yaradı.
+@Shen Ruolan|37|Chinese|0133311314|33433333|0|0|1|3|Mandarin, English|3|4
+Robotics and materials engineer|Ingeniør i robotter og materialer|Robotik ve malzeme mühendisi
+Doctorate in mechanical engineering|Ph.d. i maskinteknik|Makine mühendisliği doktorası
+She builds machines that work where people cannot. Her first one dug wells.|Hun bygger maskiner, der arbejder, hvor mennesker ikke kan. Den første gravede brønde.|İnsanın çalışamadığı yerde çalışan makineler yapar. İlki kuyu kazıyordu.
+Electrical, mechanical and robotic work in one person.|El, mekanik og robotter i én person.|Elektrik, mekanik ve robotik tek kişide.
+The medical decision is still open.|Den medicinske afgørelse er stadig åben.|Sağlık kararı henüz verilmedi.
+She shared her tools before anyone asked and counted them when they came back.|Hun lånte sit værktøj ud, før nogen spurgte, og talte det, da det kom tilbage.|Kimse istemeden aletlerini paylaştı, geri gelince de saydı.

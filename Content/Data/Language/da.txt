@@ -130,6 +130,321 @@ We read you, nine. A few people in this room built that lander.	Vi hører dig, n
 Aether 9, Houston. We've lost your data. Nine, please respond.	Aether 9, Houston. Vi har mistet jeres data. Ni, svar venligst.
 CREW	besætning
 HOUSTON	Houston
+Crew Selection Center	Udvælgelse af besætning
+Choose the People Who Will Fly. # Candidates	Vælg dem, der skal flyve. # kandidater
+# People Proposed. Not Signed Yet	# personer foreslået. Ikke underskrevet endnu
+Prime and Backup Crew Are Signed	Besætning og reservebesætning er underskrevet
+ASTRONAUT PERSONNEL AND CREW SELECTION CENTER	center for astronauter og udvælgelse af besætning
+REGISTRY	register
+DOSSIER	personmappe
+SELECTION RULES	regler for udvælgelse
+CANDIDATE REGISTRY	register over kandidater
+Show: *	Vis: *
+All posts	Alle poster
+PRIME	besætning
+BACKUP	reserve
+PRIME CREW	besætning
+BACKUP CREW	reservebesætning
+Mission commander	Missionschef
+Flight pilot	Pilot
+Flight engineer	Flyveingeniør
+Medical officer	Læge om bord
+Science officer	Videnskabelig medarbejder
+Life-support specialist	Specialist i livsopretholdelse
+Has commanded people in danger, and knows flying or navigation	Har haft kommandoen i farlige situationer og kender til flyvning eller navigation
+Qualified pilot, trained navigator, # jet hours	Uddannet pilot, trænet i navigation, # jettimer
+Qualified in electrical or mechanical systems, and trained in repair	Kvalificeret i elektriske eller mekaniske systemer og trænet i reparation
+Qualified in medical care	Kvalificeret i lægehjælp
+Qualified in scientific research	Kvalificeret i forskning
+Qualified in life support	Kvalificeret i livsopretholdelse
+Piloting	Flyvning
+Electrical systems	Elektriske systemer
+Mechanical systems	Mekaniske systemer
+Computers	Computere
+Scientific research	Forskning
+Emergency repair	Nødreparation
+Medical care	Lægehjælp
+Robotics	Robotteknik
+No training	Ingen træning
+Trained	Trænet
+Qualified	Kvalificeret
+Expert	Ekspert
+Can assist	Kan hjælpe
+Accepted at first screening	Godkendt ved første undersøgelse
+Accepted with glasses	Godkendt med briller
+Accepted for short missions	Godkendt til korte missioner
+Decision pending	Afventer afgørelse
+*: medical decision pending	*: den medicinske afgørelse mangler
+Posts without a person: #	Poster uden en person: #
+A crew has at least # people	En besætning har mindst # personer
+Both gave orders in the group exercise. The others waited to see which one counted.	Begge gav ordrer i gruppeøvelsen. De andre ventede for at se, hvis ordre der gjaldt.
+They have worked together before and needed few words.	De har arbejdet sammen før og havde ikke brug for mange ord.
+Several radio calls had to be repeated between them.	Flere radiomeldinger måtte gentages mellem dem.
+Noticed a problem and reported it late.	Opdagede et problem og meldte det sent.
+Spent every free hour alone after the second day.	Var alene i al sin fritid efter den anden dag.
+Others came to this person when they disagreed.	Andre gik til denne person, når de var uenige.
+Kept the same mood and the same routine until the last day.	Holdt samme humør og samme rutine til den sidste dag.
+Whole crew	Hele besætningen
+When the instructor stayed silent, nobody made the decision.	Da instruktøren tav, traf ingen beslutningen.
+Not selected	Ikke valgt
+Proposed, prime crew	Foreslået, besætning
+Proposed, backup crew	Foreslået, reservebesætning
+Selected candidate, prime crew	Udvalgt kandidat, besætning
+Selected candidate, backup crew	Udvalgt kandidat, reservebesætning
+CITIZENSHIP AND AGE	statsborgerskab og alder
+LANGUAGES	sprog
+ENGLISH ON THE RADIO	engelsk over radio
+JET FLIGHT HOURS	flyvetimer i jet
+TIME IN ORBIT	tid i kredsløb
+MEDICAL SCREENING	lægeundersøgelse
+Fluent	Flydende
+Needs practice	Kræver øvelse
+The flight surgeon keeps the reasons.	Flyvelægen kender årsagerne.
+EDUCATION	uddannelse
+BACKGROUND	baggrund
+STRENGTH	styrke
+LIMITATION	begrænsning
+SEEN IN THE GROUP EXERCISE	set i gruppeøvelsen
+TECHNICAL ASSESSMENT	teknisk vurdering
+POSTS THIS PERSON CAN HOLD	poster, denne person kan have
+Propose for a free post	Foreslå til en ledig post
+Propose for one more post	Foreslå til endnu en post
+Person # of #	Person # af #
+# people	# personer
+Signed. Any change needs a new signature	Underskrevet. Enhver ændring kræver en ny underskrift
+Sign the crew assignment	Underskriv besætningslisten
+Both crews must be complete before you can sign	Begge besætninger skal være komplette, før du kan underskrive
+THIS POST NEEDS	denne post kræver
+PRIME CREW: SKILLS	besætning: færdigheder
+BACKUP CREW: SKILLS	reservebesætning: færdigheder
+Nobody is trained in:	Ingen er trænet i:
+Only one person is trained in:	Kun én person er trænet i:
+At least two people cover every skill.	Mindst to personer dækker hver færdighed.
+OBSERVED TOGETHER	set sammen
+Nothing written yet.	Der er ikke skrevet noget endnu.
+Notes from interviews and one short exercise. They are not a forecast.	Noter fra samtaler og én kort øvelse. De er ikke en forudsigelse.
+CREW ASSIGNED	besætning udpeget
+HOW ASTRONAUTS WERE CHOSEN	sådan blev astronauter valgt
+Documented history	Dokumenteret historie
+HOW YOU CHOOSE HERE	sådan vælger du her
+Rules of this game. The people are fictional	Spillets regler. Personerne er opdigtede
+NASA wanted military test pilots under # and shorter than # cm, with a degree and # jet hours. # files were read, # men qualified, and # were chosen.	NASA søgte militære testpiloter under # år og lavere end # cm med en uddannelse og # jettimer. # mapper blev læst, # mænd opfyldte kravene, og # blev valgt.
+The first scientist-astronauts joined. They needed a doctorate or equal experience in science, medicine or engineering. The six who were chosen also learned to fly jets.	De første videnskabsastronauter kom til. De skulle have en ph.d. eller tilsvarende erfaring i naturvidenskab, medicin eller teknik. De seks, der blev valgt, lærte også at flyve jetfly.
+NASA chose its first women astronauts, six of #. Mission specialists no longer had to be pilots.	NASA valgte sine første kvindelige astronauter, seks ud af #. Missionsspecialister behøvede ikke længere at være piloter.
+Source: NASA History, selection of the first astronauts, and NASA fact sheet on astronaut selection and training.	Kilde: NASA History om udvælgelsen af de første astronauter og NASA's faktaark om udvælgelse og træning.
+WHO MAY APPLY	hvem kan søge
+Women and men from every country, up to the age of #. In real history this took decades longer.	Kvinder og mænd fra alle lande op til # år. I virkeligheden tog det årtier længere.
+THE CREW	besætningen
+Six posts and four to six people. One person can hold two posts. The commander never flies as pilot at the same time.	Seks poster og fire til seks personer. Én person kan have to poster. Missionschefen er aldrig pilot samtidig.
+PRIME AND BACKUP	besætning og reserve
+Both crews must be complete before you sign. Nobody can be in both.	Begge besætninger skal være komplette, før du underskriver. Ingen kan være i begge.
+WHAT THE NOTES MEAN	hvad noterne betyder
+There is no number for how well people get along. You read what others saw, and you decide.	Der er intet tal for, hvor godt folk kommer ud af det med hinanden. Du læser, hvad andre så, og du beslutter.
+Q / E: page      Arrows: choose      Enter: open the dossier      F: filter by post      Esc: close	Q / E: side      Pile: vælg      Enter: åbn mappen      F: vis efter post      Esc: luk
+Q / E: page      Left / Right: next person      Enter: propose for a free post      Esc: back	Q / E: side      Venstre / Højre: næste person      Enter: foreslå til en ledig post      Esc: tilbage
+Q / E: page      Up / Down: post      Left / Right: change the person      Enter: open the dossier or sign      F: clear      Esc: close	Q / E: side      Op / Ned: post      Venstre / Højre: skift person      Enter: åbn mappen eller underskriv      F: ryd      Esc: luk
+Q / E: page      Esc: close	Q / E: side      Esc: luk
+*: page	*: side
+*: choose	*: vælg
+*: open the dossier	*: åbn mappen
+*: filter by post	*: vis efter post
+*: close	*: luk
+*: next person	*: næste person
+*: propose for a free post	*: foreslå til en ledig post
+*: post	*: post
+*: change the person	*: skift person
+*: open the dossier or sign	*: åbn mappen eller underskriv
+*: clear	*: ryd
+*: back	*: tilbage
+Danish citizen	Dansk statsborger
+Turkish citizen	Tyrkisk statsborger
+American citizen	Amerikansk statsborger
+Polish citizen	Polsk statsborger
+Japanese citizen	Japansk statsborger
+Brazilian citizen	Brasiliansk statsborger
+British citizen	Britisk statsborger
+Indian citizen	Indisk statsborger
+Italian citizen	Italiensk statsborger
+Norwegian citizen	Norsk statsborger
+Egyptian citizen	Egyptisk statsborger
+French citizen	Fransk statsborger
+Ukrainian citizen	Ukrainsk statsborger
+Nigerian citizen	Nigeriansk statsborger
+Mexican citizen	Mexicansk statsborger
+German citizen	Tysk statsborger
+Greek citizen	Græsk statsborger
+Korean citizen	Koreansk statsborger
+Canadian citizen	Canadisk statsborger
+Spanish citizen	Spansk statsborger
+Iranian citizen	Iransk statsborger
+Finnish citizen	Finsk statsborger
+Chinese citizen	Kinesisk statsborger
+Danish language	Dansk
+English language	Engelsk
+German language	Tysk
+Turkish language	Tyrkisk
+French language	Fransk
+Polish language	Polsk
+Russian language	Russisk
+Japanese language	Japansk
+Portuguese language	Portugisisk
+Spanish language	Spansk
+Marathi language	Marathi
+Hindi language	Hindi
+Italian language	Italiensk
+Norwegian language	Norsk
+Arabic language	Arabisk
+Ukrainian language	Ukrainsk
+Igbo language	Igbo
+Greek language	Græsk
+Korean language	Koreansk
+Persian language	Persisk
+Finnish language	Finsk
+Swedish language	Svensk
+Mandarin language	Mandarin
+Basic	Grundlæggende
+GOOD	godt
+None	Ingen
+Life Support	Livsopretholdelse
+medical decision pending	den medicinske afgørelse mangler
+Test pilot, air force	Testpilot, flyvevåbnet
+Engineering degree in aircraft structures	Ingeniør i flykonstruktion
+He tested five fighter types and flew one short orbit. He grew up on a small island and repairs wooden boats.	Han har testet fem jagertyper og fløjet én kort tur i kredsløb. Han voksede op på en lille ø og reparerer træbåde.
+Flies precisely when instruments fail one after another.	Flyver præcist, når instrumenterne svigter ét efter ét.
+Has little medical or scientific training.	Har kun lidt medicinsk og videnskabelig træning.
+In a simulator run he made the right decision, but told the others only afterwards.	I simulatoren tog han den rigtige beslutning, men fortalte først de andre det bagefter.
+Electrical engineer, power systems	Elektroingeniør, strømforsyning
+Doctorate in electrical engineering	Ph.d. i elektroteknik
+She built the protection system for a mountain power station and stayed there through two winters.	Hun byggede sikringssystemet til et kraftværk i bjergene og boede der i to vintre.
+Finds the cause of a fault before she touches a switch.	Finder årsagen til en fejl, før hun rører en kontakt.
+Has never flown an aircraft.	Har aldrig fløjet et fly.
+She stopped a tired colleague from closing the wrong breaker and explained why in one sentence.	Hun stoppede en træt kollega i at slutte den forkerte sikring og forklarede hvorfor i én sætning.
+Test pilot and navigator, air force	Testpilot og navigatør, flyvevåbnet
+Degree in aeronautical engineering	Uddannet flyingeniør
+He wrote the navigation tables his test group still uses. He teaches mathematics in the evenings.	Han skrev de navigationstabeller, hans testgruppe stadig bruger. Han underviser i matematik om aftenen.
+Can work out a position by hand while he flies.	Kan beregne en position i hånden, mens han flyver.
+Little practice with mechanical repairs.	Lidt øvelse i mekaniske reparationer.
+He asked the quietest person in the room for an opinion before he decided.	Han spurgte den mest stille person i rummet, før han besluttede sig.
+Surgeon	Kirurg
+Medical degree, specialist in surgery	Læge, speciallæge i kirurgi
+She ran a field hospital after a mine disaster and operated for thirty hours with one short rest.	Hun ledede et felthospital efter en mineulykke og opererede i tredive timer med én kort pause.
+Decides quickly who must be treated first.	Afgør hurtigt, hvem der skal behandles først.
+Radio English needs more practice.	Engelsk over radio kræver mere øvelse.
+She gave short orders in the exercise. Two people thanked her and one felt pushed aside.	Hun gav korte ordrer i øvelsen. To takkede hende, og én følte sig skubbet til side.
+Computer and navigation specialist	Specialist i computere og navigation
+Doctorate in applied mathematics	Ph.d. i anvendt matematik
+He wrote guidance programs for research rockets. He climbs mountains alone on his free days.	Han skrev styreprogrammer til forskningsraketter. Han klatrer alene i bjerge på sine fridage.
+Finds errors in a guidance program from the printed listing.	Finder fejl i et styreprogram ud fra den trykte udskrift.
+Has never led a team.	Har aldrig ledet et hold.
+He noticed a wrong number early and mentioned it once, very quietly. Nobody heard him.	Han opdagede tidligt et forkert tal og nævnte det én gang, meget lavt. Ingen hørte ham.
+Field geologist	Feltgeolog
+Doctorate in geology	Ph.d. i geologi
+She mapped river country on foot for eleven years and learned to fly small aircraft to reach it.	Hun kortlagde flodlandskaber til fods i elleve år og lærte at flyve småfly for at nå frem.
+Knows which rock is worth its weight on the way home.	Ved, hvilken sten der er sin vægt værd på hjemturen.
+Basic knowledge of electrical systems only.	Kun grundlæggende viden om elektriske systemer.
+She cooked for the whole group on the third evening, and people who had argued sat down together.	Hun lavede mad til hele gruppen den tredje aften, og folk, der havde skændtes, satte sig sammen.
+Submarine commander, life-support officer	Ubådschef, ansvarlig for livsopretholdelse
+Naval engineering school	Flådens ingeniørskole
+He spent more than three years of his life under water. He knows how air goes bad and how people do.	Han har tilbragt mere end tre år af sit liv under vandet. Han ved, hvordan luft bliver dårlig, og hvordan mennesker gør.
+Keeps air, water and people in order for months.	Holder styr på luft, vand og mennesker i månedsvis.
+No jet time. Cannot serve as pilot.	Ingen jetflyvning. Kan ikke være pilot.
+He took command in the first minute without asking who had it.	Han tog kommandoen i det første minut uden at spørge, hvem der havde den.
+Physicist, radiation research	Fysiker, strålingsforskning
+Doctorate in cosmic ray physics	Ph.d. i kosmisk stråling
+She flew instruments under balloons and walked for two days to recover one of them.	Hun sendte instrumenter op under balloner og gik i to dage for at hente ét af dem.
+Understands what a radiation reading means and what it does not mean.	Forstår, hvad en strålingsmåling betyder, og hvad den ikke betyder.
+Little practice with tools under pressure.	Lidt øvelse med værktøj under pres.
+She changed her mind in front of everyone when the new figures came, and said so.	Hun skiftede mening foran alle, da de nye tal kom, og sagde det højt.
+Fighter pilot and squadron leader	Jagerpilot og eskadrillechef
+Air force academy	Flyvevåbnets officersskole
+He led a squadron for six years and brought a burning aircraft home once.	Han ledede en eskadrille i seks år og fløj engang et brændende fly hjem.
+Stays calm and fast when several things fail at once.	Er rolig og hurtig, når flere ting svigter samtidig.
+Technical knowledge is limited to flying.	Hans tekniske viden er begrænset til flyvning.
+He repeated his own plan twice after the group had chosen another one.	Han gentog sin egen plan to gange, efter at gruppen havde valgt en anden.
+Geologist, polar expeditions	Geolog, polarekspeditioner
+Doctorate in geology, first aid instructor	Ph.d. i geologi, førstehjælpsinstruktør
+She wintered twice at an ice station with seven other people. She keeps a diary and never talks about it.	Hun overvintrede to gange på en isstation med syv andre. Hun skriver dagbog og taler aldrig om den.
+Proven in long isolation.	Prøvet i lang isolation.
+Basic electrical and mechanical knowledge only.	Kun grundlæggende viden om el og mekanik.
+On the fifth day she was the only one who still kept the cleaning rota.	På den femte dag var hun den eneste, der stadig fulgte rengøringsplanen.
+Mechanical engineer, pumps and turbines	Maskiningeniør, pumper og turbiner
+Master of mechanical engineering	Kandidat i maskinteknik
+He kept the turbines of a large dam running and trained forty mechanics.	Han holdt turbinerne i en stor dæmning kørende og uddannede fyrre mekanikere.
+Hears a bad bearing before the gauge shows it.	Hører et dårligt leje, før måleren viser det.
+Little experience with computers.	Lidt erfaring med computere.
+He drew the fault on paper so that the doctor could follow it.	Han tegnede fejlen på papir, så lægen kunne følge med.
+Physician, flight medicine	Læge, flyvemedicin
+Medical degree, research in blood circulation	Læge, forskning i blodkredsløb
+She flew six days in orbit to study blood circulation. She still reads the results every year.	Hun fløj seks dage i kredsløb for at undersøge blodkredsløbet. Hun læser stadig resultaterne hvert år.
+Has treated people in weightlessness.	Har behandlet mennesker i vægtløs tilstand.
+Not trained for repairs.	Ikke uddannet til reparationer.
+Two members of the group went to her separately with the same problem. She told neither about the other.	To i gruppen gik hver for sig til hende med det samme problem. Hun fortalte ingen af dem om den anden.
+Mechanical engineer, welding	Maskiningeniør, svejsning
+Technical institute, metal structures	Teknisk institut, metalkonstruktioner
+He welded pipelines in deep frost and later welded in a vacuum chamber.	Han svejsede rørledninger i hård frost og senere i et vakuumkammer.
+Can repair structure and pressure walls.	Kan reparere konstruktioner og trykvægge.
+He fixed the hatch alone and reported it when it was done.	Han reparerede lugen alene og meldte det, da det var gjort.
+Chemist, water and air systems	Kemiker, vand- og luftsystemer
+Doctorate in chemistry	Ph.d. i kemi
+She built water treatment for three towns and tested the first cup of each herself.	Hun byggede vandrensning til tre byer og smagte selv det første glas hver gang.
+Can keep air and water clean with few spare parts.	Kan holde luft og vand rent med få reservedele.
+She asked for the water log on the first day. It was wrong, and she corrected it with the person who wrote it.	Hun bad om vandjournalen den første dag. Den var forkert, og hun rettede den sammen med den, der havde skrevet den.
+Transport and rescue pilot	Transport- og redningspilot
+Air force college, flight engineer course	Flyvevåbnets skole, kursus som flymekaniker
+He landed supply aircraft on short mountain strips for ten years.	Han landede forsyningsfly på korte bjergbaner i ti år.
+Lands well with little fuel and no second chance.	Lander godt med lidt brændstof og uden en chance til.
+Accepted for short missions only.	Kun godkendt til korte missioner.
+He gave his seat to the backup pilot for one run, because she needed the practice.	Han gav sin plads til reservepiloten i ét forsøg, fordi hun havde brug for øvelsen.
+Control systems engineer	Ingeniør i styresystemer
+Doctorate in control engineering	Ph.d. i reguleringsteknik
+She designed the arm that handles hot metal in a reactor laboratory.	Hun konstruerede den arm, der håndterer varmt metal i et reaktorlaboratorium.
+Can repair computers and robots down to single parts.	Kan reparere computere og robotter helt ned til enkelte dele.
+Prefers to work alone.	Foretrækker at arbejde alene.
+She was right about the fault and sharp with the person who had caused it.	Hun havde ret om fejlen og var skarp over for den, der havde skabt den.
+Ship's chief engineer	Maskinchef til søs
+Merchant navy engineering school	Handelsflådens maskinskole
+He kept old ships running far from any harbour, often with parts he made himself.	Han holdt gamle skibe i gang langt fra havn, ofte med dele, han selv havde lavet.
+Makes a repair that lasts until the next harbour.	Laver en reparation, der holder til næste havn.
+Learns new computer systems slowly.	Lærer nye computersystemer langsomt.
+He told a joke at the worst moment of the exercise. It helped.	Han fortalte en vittighed på det værste tidspunkt i øvelsen. Det hjalp.
+Physician, emergency medicine	Læge, akutmedicin
+Medical degree, private pilot licence	Læge, privat flycertifikat
+She worked on an ambulance aircraft and learned to fly it from the right seat.	Hun arbejdede på et ambulancefly og lærte at flyve det fra højre sæde.
+Works well in small spaces with few tools.	Arbejder godt på lidt plads med få redskaber.
+She followed an order she thought was wrong and wrote it in the log. She did not say it aloud.	Hun fulgte en ordre, hun mente var forkert, og skrev det i loggen. Hun sagde det ikke højt.
+Bush pilot and aircraft mechanic	Buskpilot og flymekaniker
+Aircraft mechanic licence, engineering evening school	Flymekaniker, aftenskole for ingeniører
+He flew mail in the far north and repaired the same aircraft at night.	Han fløj post i det høje nord og reparerede det samme fly om natten.
+Flies and repairs. Few people do both.	Flyver og reparerer. Få kan begge dele.
+Fewer jet hours than the other pilots.	Færre jettimer end de andre piloter.
+He explained each step of the repair while he did it, so the next person could finish it.	Han forklarede hvert trin i reparationen undervejs, så den næste kunne gøre den færdig.
+Astronomer, planetary research	Astronom, planetforskning
+Doctorate in astronomy	Ph.d. i astronomi
+She measured the heights of lunar mountains from their shadows for eight years.	Hun målte højden på månens bjerge ud fra deres skygger i otte år.
+Reads terrain from light and shadow.	Læser terræn ud fra lys og skygge.
+She talked for a long time about a small result while the others waited to begin.	Hun talte længe om et lille resultat, mens de andre ventede på at begynde.
+Communications engineer	Kommunikationsingeniør
+Master of radio engineering	Kandidat i radioteknik
+He linked desert towns by radio and lived in a truck for a year to do it.	Han forbandt ørkenbyer med radio og boede et år i en lastbil for at gøre det.
+Gets a clear signal through noise.	Får et klart signal gennem støj.
+Can assist in repairs, but not lead heavy ones.	Kan hjælpe med reparationer, men ikke lede store.
+He repeated every order back in his own words. It took longer and nothing was misunderstood.	Han gentog hver ordre med sine egne ord. Det tog længere tid, og intet blev misforstået.
+Test pilot, research aircraft	Testpilot, forskningsfly
+Degree in physics	Uddannet fysiker
+She delivered aircraft at nineteen, tested gliders, then jets, and flew three days in orbit.	Hun leverede fly som nittenårig, testede svævefly og siden jetfly og fløj tre dage i kredsløb.
+Writes the clearest flight reports in the group.	Skriver gruppens klareste flyverapporter.
+She said "I do not know" to the board and then told them how she would find out.	Hun sagde "Det ved jeg ikke" til udvalget og fortalte så, hvordan hun ville finde ud af det.
+Mine ventilation and safety engineer	Ingeniør i mineventilation og sikkerhed
+Technical university, mining engineering	Teknisk universitet, minedrift
+He brought fresh air to people trapped underground for nine days.	Han fik frisk luft ned til mennesker, der var fanget under jorden i ni dage.
+Knows how long people can live in a closed space.	Ved, hvor længe mennesker kan leve i et lukket rum.
+He said eleven words on the first day. Nine of them were useful.	Han sagde elleve ord den første dag. Ni af dem var nyttige.
+Robotics and materials engineer	Ingeniør i robotter og materialer
+Doctorate in mechanical engineering	Ph.d. i maskinteknik
+She builds machines that work where people cannot. Her first one dug wells.	Hun bygger maskiner, der arbejder, hvor mennesker ikke kan. Den første gravede brønde.
+Electrical, mechanical and robotic work in one person.	El, mekanik og robotter i én person.
+The medical decision is still open.	Den medicinske afgørelse er stadig åben.
+She shared her tools before anyone asked and counted them when they came back.	Hun lånte sit værktøj ud, før nogen spurgte, og talte det, da det kom tilbage.
 Night reactor, 20 kW	Natreaktor, 20 kW
 Keeps more of the base awake in the lunar night. Stays in its shielded container	Holder mere af basen vågen i månenatten. Bliver i sin afskærmede container
 Food for four, 60 days	Mad til fire, 60 dage
@@ -435,7 +750,6 @@ The Lander	Landingsfartøjet
 Engines of the Ship	Skibets motorer
 Fuel System	Brændstofsystem
 Electrical System	Elsystem
-Life Support	Livsopretholdelse
 Temperature Control	Temperaturstyring
 Guidance Computer	Styrecomputer
 Navigation	Navigation
@@ -1531,7 +1845,6 @@ LOGBOOK	logbog
 CALCULATOR	lommeregner
 TIME	tid
 IT WORKS	det virker
-GOOD	godt
 EXCELLENT	fremragende
 TYPE A NUMBER OR A FORMULA. EXAMPLE: SQRT( 398600 / 6563 )	skriv et tal eller en formel. eksempel: SQRT( 398600 / 6563 )
 THIS FORMULA IS NOT COMPLETE.	formlen er ikke færdig.
