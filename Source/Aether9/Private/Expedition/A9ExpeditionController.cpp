@@ -13,6 +13,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Expedition/A9SurfaceAstronaut.h"
+#include "Horizon/A9HorizonSite.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Living/A9LivingMoon.h"
@@ -124,6 +125,7 @@ void AA9ExpeditionController::BeginPlay()
 	for (TActorIterator<ASpacecraftActor> It(World); It; ++It) { Craft = *It; break; }
 	APlayerController* PC = World->GetFirstPlayerController();
 	Pilot = PC ? Cast<AAstronautPawn>(PC->GetPawn()) : nullptr;
+	if (const UA9MissionProgram* P = World->GetSubsystem<UA9MissionProgram>()) { bHorizon = P->GetActive() && P->GetActive()->bHorizon; }
 	// Yüzeyde başlayan ya da kayıttan süren sefer: araç inmiş değildir, önce ayaklarının üstüne oturtulur (yoksa alt kademe toprağın içinde kalıyordu).
 	if (Craft.IsValid() && (Phase == EA9ExPhase::Surface || Phase == EA9ExPhase::LunarAscent)) { A9LandingGear::Settle(Craft.Get()); }
 	CraftHome = Craft.IsValid() ? Craft->GetActorTransform() : FTransform::Identity;
@@ -159,6 +161,7 @@ void AA9ExpeditionController::EndPlay(const EEndPlayReason::Type Reason)
 	{
 		UWorld* World = GetWorld();
 		if (Astronaut) { Astronaut->Destroy(); Astronaut = nullptr; }
+		if (AA9HorizonSite* FarSite = AA9HorizonSite::Find(World)) { FarSite->Destroy(); }
 		EndStation();
 		HideWorld(false);
 		for (const TWeakObjectPtr<AActor>& W : HiddenHull) { if (W.IsValid()) { W->SetActorHiddenInGame(false); } }
@@ -304,7 +307,10 @@ void AA9ExpeditionController::SetPhase(EA9ExPhase New)
 	case EA9ExPhase::LunarOrbit:
 		if (Sim.Stage < 3 || !Sim.MoonOrbit().bClosed) { Sim.SetCruise(Rec().CruiseProp > 500.f ? Rec().CruiseProp : 6100.0, true); Sim.PlaceInLunarOrbit(FSim::LunarOrbitM, 0.4); }
 		Sim.bMoonRetro = false; Sim.Throttle = 0.0;
-		BuildCruise(true);
+		bSaidRange = false;
+		StepTime = 0.f;
+		if (bHorizon) { BeginHorizonOrbit(); }
+		BuildCruise(!bGoingHome);
 		Checkpoint(New);
 		break;
 	case EA9ExPhase::Surface:
@@ -313,7 +319,9 @@ void AA9ExpeditionController::SetPhase(EA9ExPhase New)
 		if (Pilot.IsValid()) { if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) { Pilot->DisableInput(PC); } }
 		Astronaut = GetWorld()->SpawnActorDeferred<AA9SurfaceAstronaut>(AA9SurfaceAstronaut::StaticClass(), FTransform::Identity, this, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
 		if (Astronaut) { Astronaut->Setup(Craft.Get(), this); Astronaut->FinishSpawning(Astronaut->StartTransform()); Astronaut->Activate(); }
-		Say(TEXT("EX_Eva")); Say(TEXT("EX_EvaCrew"));
+		if (bHorizon && TestPilot()) { Rec().FarSide.bRelay = true; }   // sınama yüzeyden başlayabilir
+		if (!bHorizon) { Say(TEXT("EX_Eva")); }                          // uzak yüzde ilk adımlar sessizdir
+		Say(TEXT("EX_EvaCrew"));
 		break;
 	}
 	case EA9ExPhase::LunarAscent:
@@ -434,7 +442,7 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 	case EA9ExPhase::TransLunarBurn: TickBurn(Dt, L); break;
 	case EA9ExPhase::Outbound: case EA9ExPhase::Inbound: TickCoast(Dt, L); break;
 	case EA9ExPhase::OrbitInsertion: TickInsertion(Dt, L); break;
-	case EA9ExPhase::LunarOrbit: TickLunarOrbit(Dt, L); break;
+	case EA9ExPhase::LunarOrbit: if (bHorizon) { TickHorizonOrbit(Dt, L); } else { TickLunarOrbit(Dt, L); } break;
 	case EA9ExPhase::Surface: TickSurface(Dt, L); break;
 	case EA9ExPhase::LunarAscent: TickLunarAscent(Dt, L); break;
 	case EA9ExPhase::Docking: TickDocking(Dt, L); break;
@@ -914,7 +922,7 @@ void AA9ExpeditionController::TickLunarAscent(float Dt, FLines& Out)
 		if (ProceedPressed() || (TestPilot() && StepTime > 2.f))
 		{
 			bBurning = true;
-			if (UA9LivingMoonSubsystem* Living = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>()) { Living->StageLeftBehind(CraftHome.GetLocation()); }
+			if (UA9LivingMoonSubsystem* Living = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>(); Living && !bHorizon) { Living->StageLeftBehind(CraftHome.GetLocation()); }
 			Lunar.Reset();
 			Lunar.Throttle = 1.0;
 			Say(TEXT("EX_AscentCrew"));
@@ -984,6 +992,7 @@ void AA9ExpeditionController::TickDocking(float Dt, FLines& Out)
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kenetlenme"), 1.f);
 	if (Pilot.IsValid()) { Pilot->PlayImpactShake(0.8f); }
 	Say(TEXT("EX_Docked"));
+	if (bHorizon) { bGoingHome = true; SetPhase(EA9ExPhase::LunarOrbit); return; }
 	SetPhase(EA9ExPhase::HomeBurn);
 }
 
@@ -1053,7 +1062,7 @@ void AA9ExpeditionController::TickFailed(float Dt, FLines& Out)
 		const int32 Tries = Rec().Retries;
 		FA9ExpeditionRecord Saved;
 		const UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
-		if (Program && Program->IsSegment()) { Again = Program->GetActive()->SegFrom; }
+		if (Program && Program->IsSegment()) { Again = bHorizon ? Rec().Phase : Program->GetActive()->SegFrom; }   // uzun sefer kaldığı bölümden sürer
 		else if (A9ExpeditionSave::Read(Saved)) { Rec() = Saved; }
 		Rec().Retries = Tries;
 		if (UA9MenuSubsystem* M = GetWorld()->GetSubsystem<UA9MenuSubsystem>()) { M->StartExpeditionAt(Again); }
@@ -1111,7 +1120,8 @@ void AA9ExpeditionController::FinishSegment()
 	const FA9ExpeditionRecord& R = Rec();
 	TArray<TPair<FString, FString>> Rows;
 	double P = 100.0;
-	switch (Done)
+	if (bHorizon) { P = HorizonRows(Rows); }
+	else switch (Done)
 	{
 	case EA9ExPhase::Ascent:
 	{

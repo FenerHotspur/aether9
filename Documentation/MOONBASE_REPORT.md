@@ -67,7 +67,7 @@ Everything was made for this project by `Tools/a9_us_mesh.py`. The three robots,
 |---|---|---|
 | Printer | 344 | 13,772 |
 | Digger | 292 | 13,208 |
-| Carrier | 356 | see `VEHICLE_ASSET_INVENTORY.md` |
+| Carrier | 356 | 14,628 |
 | Digging drum | not recorded | 1,848 |
 
 They now have suspension arms, dampers, wheel motors, hoses, bolts, cooling fins, cameras and lamps. Distance models keep the cost low when they are far away.

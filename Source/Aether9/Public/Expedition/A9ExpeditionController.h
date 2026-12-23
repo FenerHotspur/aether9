@@ -93,6 +93,11 @@ private:
 	void FinishSegment();
 	void TickSegmentDone(FLines& Out);
 	bool TickAntenna(float Dt, FLines& Out);
+	// ---- Dark Horizon (Horizon/A9ExpeditionHorizon.cpp)
+	void BeginHorizonOrbit();
+	void TickHorizonOrbit(float Dt, FLines& Out);
+	void PoseRelay(float Dt);
+	double HorizonRows(TArray<TPair<FString, FString>>& Rows) const;
 
 	void BuildStage();
 	void BuildSite();
@@ -161,6 +166,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> Params;
 	UPROPERTY(Transient) TObjectPtr<AA9SurfaceAstronaut> Astronaut;
 	UPROPERTY(Transient) TObjectPtr<AA9OrbitalStation> Meridian;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Relay;
 
 	TWeakObjectPtr<ASpacecraftActor> Craft;
 	TWeakObjectPtr<AAstronautPawn> Pilot;
@@ -191,6 +197,8 @@ private:
 	float ShotUntil = -1.f;
 	bool bProceed = false;
 	bool bHurry = false;
+	bool bHorizon = false;           // Dark Horizon
+	bool bGoingHome = false;         // Dark Horizon: kenetlendi, Dünya yeniden doğacak
 	bool bFilmHold = false;
 
 	int32 Step = 0;

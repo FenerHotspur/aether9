@@ -184,6 +184,9 @@ int32 A9Base::PrintJob(const FA9BaseRecord& B)
 	return -1;
 }
 
+// Topraktan motor oksijeni: eritme-elektroliz türü yöntemler için kaynaklarda kilogram başına yaklaşık 20-30 kWh verilir; burada 25. Yalnız artan elektrik kullanılır.
+static constexpr float LoxKwhPerKg = 25.f, LoxPlantKw = 30.f;
+
 float A9Base::PowerMade(const FA9BaseRecord& B)
 {
 	if (!Running(B, EA9Building::Power)) { return 0.f; }
@@ -486,8 +489,8 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		auto Try = [&](float& T, float Need, EA9Building Where, const TCHAR* Done) { if (T >= 0.f && T < Need && bPower && Running(B, Where)) { T += H; if (T >= Need) { BaseLog(B, &Out, Done); } } };
 		Try(B.RelayTest, A9Horizon::RelayHours, EA9Building::Comms, TEXT("Relay satellite: test passed"));
 		Try(B.ScienceTest, A9Horizon::ScienceHours, EA9Building::Science, TEXT("Far-side science set: test passed"));
-		// ---- Ares Gate: elektrik ve depo yeterse oksijenin fazlası sıvılaştırılır (en çok 20 t)
-		if (Running(B, EA9Building::Isru) && Running(B, EA9Building::Storage) && Made - Used >= 4.f) { B.LoxKg = FMath::Min(20000.f, B.LoxKg + 6.f * H); }
+		// ---- Ares Gate: elektrik ve depo yeterse oksijenin fazlası sıvılaştırılır (en çok 5 t)
+		if (Running(B, EA9Building::Isru) && Running(B, EA9Building::Storage) && Made > Used) { B.LoxKg = FMath::Min(5000.f, B.LoxKg + FMath::Min(Made - Used, LoxPlantKw) / LoxKwhPerKg * H); }
 		// ---- insan ve üretim
 		if (Running(B, EA9Building::Habitat)) { B.Oxygen = FMath::Max(0.f, B.Oxygen - 0.035f * H); B.Water = FMath::Max(0.f, B.Water - 0.03f * H); B.Food = FMath::Max(0.f, B.Food - H / 24.f); }
 		if (bPower && Running(B, EA9Building::Isru)) { B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.40f * H); }

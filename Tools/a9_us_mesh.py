@@ -18,6 +18,13 @@ def kabuk(ad, duzey, N, h=.2, t=.55, z0=0.):
     if ad != 'LANDING': d0 = duzey; duzey = lambda i: d0(max(0, i-TEM)); N += TEM; z0 = -TEM*h
     HACIM[ad] = sum(sum(sum(cap(p)) for p in duzey(i)) for i in range(N))*h*t
     kabuk_(ad, duzey, N, h, t, z0)
+def keskin(o, derece=26.):
+    """Yuvarlak duvar yatayda pürüzsüz, kordon kenarları keskin: düz gölgelemede duvar dikey dilimlere bölünüyordu."""
+    m = o.data; E = {}
+    for f in m.polygons:
+        for k_ in f.edge_keys: E.setdefault(k_, []).append(f.normal.copy())
+    s = m.attributes.get('sharp_edge') or m.attributes.new('sharp_edge', 'BOOLEAN', 'EDGE')
+    for e in m.edges: N_ = E.get(tuple(sorted(e.vertices)), []); s.data[e.index].value = len(N_) != 2 or N_[0].dot(N_[1]) < math.cos(math.radians(derece))
 def kabuk_(ad, duzey, N, h, t, z0):
     """duzey(i) -> [(x, y), ...] yolları (kopuk parçalar ayrı liste). Her katman kapalı bir kordondur."""
     yeni(); V = []; F = []; U = []; ornek = []
@@ -42,7 +49,7 @@ def kabuk_(ad, duzey, N, h, t, z0):
         for a, b_ in zip(tum, tum[1:]): d.append(d[-1]+math.dist(a[:2], b_[:2]))
         for q in range(17):
             x = d[-1]*q/16; j = next((e for e in range(len(d)-1) if d[e+1] >= x-1e-9), len(d)-2); f = (x-d[j])/((d[j+1]-d[j]) or 1); ornek.append([round((tum[j][e]*(1-f)+tum[j+1][e]*f)*100) for e in range(3)])
-    YOL[ad] = (N, ornek); mesh('kabuk', V, F, U, 0, [BA], smooth=False); yaz('SM_MB_%s_Kabuk' % ad)
+    YOL[ad] = (N, ornek); o = mesh('kabuk', V, F, U, 0, [BA], smooth=True); keskin(o); yaz('SM_MB_%s_Kabuk' % ad)
 def daire(r, bos=0., n=44, a0=0., rx=1., ry=1.):
     """bos: kapı boşluğunun yarı genişliği (m); 0 = kapalı halka"""
     if bos <= 0: return [(r*rx*C(2*pi*j/n), r*ry*S(2*pi*j/n)) for j in range(n)] + [(r*rx, 0.)]

@@ -19,6 +19,8 @@
 #include "Living/A9LivingMoon.h"
 #include "Living/A9LunarMemory.h"
 #include "Living/A9LunarRover.h"
+#include "Horizon/A9FarTerrain.h"
+#include "Horizon/A9HorizonSite.h"
 #include "Moonbase/A9BaseSite.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Mission/A9LandingGuideSubsystem.h"
@@ -141,8 +143,16 @@ void AA9SurfaceAstronaut::Activate()
 	}
 	Prints->RegisterComponent();
 	Prints->SetWorldTransform(FTransform(CraftGround));
-	PlaceSites();
+	const UA9MissionProgram* FarProgram = GetWorld()->GetSubsystem<UA9MissionProgram>();
+	const bool bFar = FarProgram && FarProgram->GetActive() && FarProgram->GetActive()->bHorizon;
+	if (!bFar) { PlaceSites(); }
 	SetupLiving();
+	if (bFar)
+	{
+		if (AA9HorizonSite* Old = AA9HorizonSite::Find(GetWorld())) { Old->Destroy(); }
+		Far = GetWorld()->SpawnActor<AA9HorizonSite>();
+		if (Far) { Far->Begin(this, CraftGround, Ladder); }
+	}
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
 	{
 		PC->SetViewTargetWithBlend(this, 0.f);
@@ -266,6 +276,15 @@ AA9SurfaceAstronaut::FGoal AA9SurfaceAstronaut::NextGoal() const
 	const FA9ExpeditionRecord& R = ExRecord(this);
 	FGoal G;
 	if (bCarrying) { G.Kind = EGoal::PlaceStation; G.Where = StationAt; G.Text = TEXT("Carry the science station to flat ground"); return G; }
+	if (Far)
+	{
+		G.Kind = EGoal::Return;
+		if (Oxygen < 0.14f) { G.Where = Far->NearestAir(GetActorLocation()); G.Text = TEXT("Fill the suit at the lander or the shelter"); return G; }
+		bool bHere = false;
+		G.Text = Far->GoalText(G.Where, bHere);
+		if (bHere) { G.Where = GetActorLocation(); }
+		return G;
+	}
 	if (Base && Oxygen > 0.12f) { G.Kind = EGoal::Return; bool bHere = false; G.Text = Base->GoalText(G.Where, bHere); if (bHere) { G.Where = GetActorLocation(); } return G; }
 	if (Base) { G.Kind = EGoal::Return; G.Where = Ladder; G.Text = TEXT("Fill the suit at the lander or inside a building"); return G; }
 	if (bVisit && Oxygen > 0.22f) { G.Kind = EGoal::Return; G.Where = Ladder; G.Text = TEXT("Look around. Return to the ladder when you are done"); return G; }
@@ -366,6 +385,21 @@ void AA9SurfaceAstronaut::Use()
 		return;
 	}
 	if (Base && Base->Use(GetActorLocation())) { return; }
+	if (Far)
+	{
+		// Araca binmek önce gelir: aletler aracın yanında kurulur, aynı tuş ikisini de ister.
+		const bool bRover = Rover && Rover->IsReady() && FVector::Dist2D(GetActorLocation(), Rover->GetActorLocation()) < 260.0;
+		if (!bRover && Far->Use(GetActorLocation(), Yaw)) { return; }
+		if (UseLiving()) { return; }
+		FString Why;
+		if (!Near(Ladder, 2.6)) { return; }
+		if (!Far->CanLeave(Why)) { Tell(Why, 4.f); return; }
+		bAboard = true;
+		R.EvaSeconds += Used;
+		R.MissionTime += Used;
+		UE_LOG(LogA9Expedition, Display, TEXT("[A9] Uzak yüz işi bitti: %.0f s, %.0f m yürüdü, %.0f m sürdü, kalan oksijen %.0f%%, taşınma %d | %s"), Used, R.EvaDistance, Rover ? Rover->GetDroveM() : 0.f, Oxygen * 100.f, Teleports, *Far->DebugText());
+		return;
+	}
 	if (UseLiving()) { return; }
 	if (Near(Ladder, 2.6) && R.Samples != 0)
 	{
@@ -440,12 +474,12 @@ void AA9SurfaceAstronaut::TickMove(float Dt)
 	if (PC->WasInputKeyJustPressed(EKeys::E) || PC->WasInputKeyJustPressed(EKeys::Enter) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom)) { bUse = true; }
 	if (PC->WasInputKeyJustPressed(EKeys::R) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right)) { Receiver = static_cast<EReceiver>((static_cast<uint8>(Receiver) + 1) % 3); Sound(TEXT("SW_EX_Bip"), 0.35f); }
 	const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
-	if ((Moon && Moon->IsWatchingEarth()) || (Base && Base->HasInput())) { Move = FVector2D::ZeroVector; bUse = false; bJump = false; }
+	if ((Moon && Moon->IsWatchingEarth()) || (Base && Base->HasInput()) || (Far && (Far->HasInput() || Far->HidesSuit()))) { Move = FVector2D::ZeroVector; bUse = false; bJump = false; }
 	if (bDriving)
 	{
 		LookYaw = FMath::Clamp(LookYaw + MX * 1.6f + Axis(EKeys::Gamepad_RightX) * 110.f * Dt, -150.f, 150.f);
 		if (FMath::Abs(MX) < 0.01f && FMath::Abs(Move.X) > 0.1) { LookYaw = FMath::FInterpTo(LookYaw, 0.f, Dt, 0.6f); }
-		if (ExPilotOn()) { TickExplore(Dt, Move, bRun); }
+		if (ExPilotOn() && !TickFarPilot(Dt, Move, bRun)) { TickExplore(Dt, Move, bRun); }
 		const float Trigger = Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis);
 		TickDrive(Dt, FMath::Clamp(static_cast<float>(Move.X) + Trigger, -1.f, 1.f), static_cast<float>(Move.Y));
 		return;
@@ -469,6 +503,7 @@ void AA9SurfaceAstronaut::TickMove(float Dt)
 			if (Stuck > 8.f) { FVector P, N; if (Ground(To - D.GetSafeNormal2D() * 60.0, P, N)) { TeleportTo(P + FVector(0, 0, 110), GetActorRotation(), false, true); ++Teleports; UE_LOG(LogA9Expedition, Warning, TEXT("[A9] Üs pilotu taşındı (%d)"), Teleports); } Stuck = 0.f; }
 		}
 	}
+	else if (ExPilotOn() && TickFarPilot(Dt, Move, bRun)) {}
 	else if (ExPilotOn() && !TickExplore(Dt, Move, bRun)) { TickPilot(Dt, Move, bRun); }
 	Move = Move.GetClampedToMaxSize(1.0);
 	UCharacterMovementComponent* M = GetCharacterMovement();
@@ -543,10 +578,10 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 	TickMove(Dt);
 	TickSteps(Dt);
 	// Efor arttıkça oksijen hızlanır.
-	const bool bAir = Base && Base->IsBreathable(GetActorLocation());
+	const bool bAir = (Base && Base->IsBreathable(GetActorLocation())) || (Far && FVector::Dist2D(Far->NearestAir(GetActorLocation()), GetActorLocation()) < 380.0);
 	if (bAir) { Oxygen = FMath::Min(1.f, Oxygen + Dt * 0.06f); if (Oxygen > 0.4f) { bWarned = bWarnedLow = false; } }
 	else if (Base && FVector::Dist2D(GetActorLocation(), Ladder) < 300.0) { Oxygen = FMath::Min(1.f, Oxygen + Dt * 0.03f); if (Oxygen > 0.4f) { bWarned = bWarnedLow = false; } }   // merdivendeki hortum
-	else if (!(Base && Base->HasInput())) { Oxygen = FMath::Max(0.f, Oxygen - Dt / SuitLife() * (GetVelocity().Size2D() > 230.0 ? 1.35f : 1.f)); }
+	else if (!(Base && Base->HasInput()) && !(Far && Far->HasInput())) { Oxygen = FMath::Max(0.f, Oxygen - Dt / SuitLife() * (GetVelocity().Size2D() > 230.0 ? 1.35f : 1.f)); }
 	if (!bWarned && Oxygen < 0.25f) { bWarned = true; Say(TEXT("EX_Oxygen"), true); }
 	if (!bWarnedLow && Oxygen < 0.10f) { bWarnedLow = true; Say(TEXT("EX_OxygenLow"), true); }
 	if (bCarrying && Carried) { Carried->SetWorldLocationAndRotation(Eye->GetComponentLocation() + FRotator(0, Yaw, 0).RotateVector(FVector(66, 0, -84)), FRotator(0, Yaw + 90.f, 0)); }
@@ -581,14 +616,21 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 	if (bDriving) { Prompt = Rover && Rover->GetSpeed() < 30.0 ? TEXT("E: Step off") : TEXT(""); }
 	else if (Prompt.IsEmpty() || (G.Kind == EGoal::Return && Dist > 2.6)) { const FString L = LivingPrompt(); if (!L.IsEmpty()) { Prompt = L; } }
 	if (Base && !bDriving) { Prompt = Base->Prompt(GetActorLocation()); if (Prompt.IsEmpty()) { Prompt = FVector::Dist2D(GetActorLocation(), Ladder) < 260.0 ? FString(TEXT("Filling the suit      E: End this visit")) : LivingPrompt(); } if (Clock >= NoteUntil && !Base->Notice().IsEmpty()) { Note = Base->Notice(); NoteUntil = Clock + 0.2f; } }
+	if (Far && !bDriving)
+	{
+		const FString Own = Far->Prompt(GetActorLocation()), Else = LivingPrompt();
+		Prompt = Else.Contains(TEXT("rover")) || Own.IsEmpty() ? Else : Own;
+		if (Prompt.IsEmpty() && bAir && Oxygen < 0.98f) { Prompt = TEXT("Filling the suit"); }
+	}
+	if (Far && Clock >= NoteUntil && !Far->Notice().IsEmpty()) { Note = Far->Notice(); NoteUntil = Clock + 0.2f; }
 	const int32 Left = FMath::CeilToInt(Oxygen * SuitLife());
-	Panel->Set(FString::Printf(TEXT("OXYGEN %.0f%%   %d:%02d      SCIENCE %d      LANDER %.0f M"), Oxygen * 100.f, Left / 60, Left % 60, R.Science(), FVector::Dist2D(GetActorLocation(), CraftGround) * 0.01) + (bDriving && Rover ? FString::Printf(TEXT("      %.0f KM/H"), FMath::Abs(Rover->GetSpeed()) * 0.036) : FString()) + (ReceiverText.IsEmpty() ? FString() : TEXT("\n") + ReceiverText),
+	Panel->Set(FString::Printf(TEXT("OXYGEN %.0f%%   %d:%02d      %s      LANDER %.0f M"), Oxygen * 100.f, Left / 60, Left % 60, Far ? *Far->StatusText() : *FString::Printf(TEXT("SCIENCE %d"), R.Science()), FVector::Dist2D(GetActorLocation(), CraftGround) * 0.01) + (bDriving && Rover ? FString::Printf(TEXT("      %.0f KM/H"), FMath::Abs(Rover->GetSpeed()) * 0.036) : FString()) + (ReceiverText.IsEmpty() ? FString() : TEXT("\n") + ReceiverText),
 		Dist > 2.6 ? FString::Printf(TEXT("%s   %.0f m"), *G.Text, Dist) : G.Text, Arrow, Prompt, Clock < NoteUntil ? Note : FString(), Oxygen < 0.25f);
 	const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
 	const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
-	const bool bHide = (Moon && Moon->IsWatchingEarth()) || (Base && Base->HidesSuit());
+	const bool bHide = (Moon && Moon->IsWatchingEarth()) || (Base && Base->HidesSuit()) || (Far && Far->HidesSuit());
 	Helmet->SetVisibility(!bHide);
-	Panel->SetVisibility((Menu && Menu->IsMenuOpen()) || bHide || (Base && Base->HasInput()) ? ESlateVisibility::Hidden : ESlateVisibility::HitTestInvisible);
+	Panel->SetVisibility((Menu && Menu->IsMenuOpen()) || bHide || (Base && Base->HasInput()) || (Far && Far->HasInput()) ? ESlateVisibility::Hidden : ESlateVisibility::HitTestInvisible);
 }
 
 // ---------------------------------------------------------------------------
@@ -600,6 +642,7 @@ void AA9SurfaceAstronaut::SetupLiving()
 	UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
 	if (!Moon || !Craft.IsValid()) { return; }
 	bVisit = bVisitFlag(this);
+	const bool bFarSide = A9FarTerrain::IsFar(GetWorld());
 	const FA9ExpeditionRecord& R = ExRecord(this);
 	const UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
 	if (Program && Program->GetActive() && Program->GetActive()->bBase)
@@ -609,6 +652,7 @@ void AA9SurfaceAstronaut::SetupLiving()
 		Base = GetWorld()->SpawnActor<AA9BaseSite>();
 		if (Base) { Base->Begin(this, Craft->GetActorLocation()); }
 	}
+	else if (bFarSide) { SiteId = -1; }   // uzak yüz: yakın yüzün kalıcı kaydına yer açılmaz
 	else if (!bVisit)
 	{
 		FA9MoonSite* Site = Moon->SiteAt(Craft->GetActorLocation(), Craft->GetActorRotation(), TEXT("Expedition"), R.LandingVS);
@@ -631,7 +675,7 @@ void AA9SurfaceAstronaut::SetupLiving()
 		Rover = GetWorld()->SpawnActor<AA9LunarRover>();
 		if (Rover) { Rover->Place(FVector(Site->Rover.X, Site->Rover.Y, CraftGround.Z), Site->Rover.Z, false); }
 	}
-	if (Base) { return; }
+	if (Base || bFarSide) { return; }
 	int32 Near = 0;
 	for (const FA9MoonSite& S : A9LunarMemory::Get().Sites) { if (S.Id != SiteId && (S.bStageLeft || S.Left) && FVector::Dist2D(S.Location, CraftGround) < 35000.0) { ++Near; } }
 	if (Near > 0) { Say(TEXT("EX_OldSite")); }
@@ -662,6 +706,7 @@ void AA9SurfaceAstronaut::DeployRover()
 	Rover = GetWorld()->SpawnActor<AA9LunarRover>();
 	if (!Rover) { return; }
 	Rover->Place(At, Dir.Rotation().Yaw + 90.0, true);
+	if (Far) { Far->SetRover(Rover); }
 	Sound(TEXT("SW_EX_Kenetlenme"), 0.5f);
 	Say(TEXT("EX_RoverOut"));
 	Note = TEXT("The rover unfolds by its own springs. 210 kg on Earth, 35 here.");
@@ -681,8 +726,9 @@ void AA9SurfaceAstronaut::EnterRover()
 	Rover->KeepOut.Reset();
 	Rover->KeepOut.Emplace(CraftGround, 720.0);
 	if (Base) { Base->AddKeepOut(Rover->KeepOut); }
-	for (const FA9MoonSite& S : A9LunarMemory::Get().Sites) { if (S.Id != SiteId && S.bStageLeft) { Rover->KeepOut.Emplace(S.Location, 700.0); } }
-	if (const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>()) { for (const FVector& F : Moon->FindPlaces()) { Rover->KeepOut.Emplace(F, 330.0); } }
+	if (Far) { Far->AddKeepOut(Rover->KeepOut); }
+	else { for (const FA9MoonSite& S : A9LunarMemory::Get().Sites) { if (S.Id != SiteId && S.bStageLeft) { Rover->KeepOut.Emplace(S.Location, 700.0); } }
+	if (const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>()) { for (const FVector& F : Moon->FindPlaces()) { Rover->KeepOut.Emplace(F, 330.0); } } }
 	const int32 Id = SiteId;
 	Rover->OnTrack = [Id](const FVector& P, bool bBreak)
 	{
@@ -726,6 +772,7 @@ int32 AA9SurfaceAstronaut::NearestFind(bool bUnfoundOnly, double& OutM) const
 {
 	OutM = 1.0e9;
 	int32 Best = -1;
+	if (Far) { return -1; }
 	const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
 	if (!Moon) { return -1; }
 	const TArray<FVector>& F = Moon->FindPlaces();
@@ -750,6 +797,7 @@ FString AA9SurfaceAstronaut::LivingPrompt() const
 	if (const int32 F = FindInReach(); F >= 0) { return FString::Printf(TEXT("E: %s"), A9LunarMemory::Finds()[F].Prompt); }
 	if (Rover && Rover->IsReady() && FVector::Dist2D(GetActorLocation(), Rover->GetActorLocation()) < 260.0) { return TEXT("E: Drive the rover"); }
 	if (!Rover && !bCarrying && FVector::Dist2D(GetActorLocation(), StowAt) < 240.0) { return TEXT("E: Unfold the rover"); }
+	if (Far) { return FString(); }
 	for (const FA9MoonSite& S : A9LunarMemory::Get().Sites) { if (S.Id != SiteId && (S.Left & 1) && FVector::Dist2D(GetActorLocation(), S.Station) < 300.0) { return TEXT("E: Check your old station"); } }
 	return FString();
 }
@@ -771,6 +819,7 @@ bool AA9SurfaceAstronaut::UseLiving()
 	}
 	if (Rover && Rover->IsReady() && FVector::Dist2D(GetActorLocation(), Rover->GetActorLocation()) < 260.0) { EnterRover(); return true; }
 	if (!Rover && FVector::Dist2D(GetActorLocation(), StowAt) < 240.0) { DeployRover(); return true; }
+	if (Far) { return false; }
 	for (const FA9MoonSite& S : A9LunarMemory::Get().Sites)
 	{
 		if (S.Id == SiteId || !(S.Left & 1) || FVector::Dist2D(GetActorLocation(), S.Station) >= 300.0) { continue; }
@@ -822,6 +871,78 @@ void AA9SurfaceAstronaut::TickReceiver(float Dt)
 }
 
 /** Test pilotu: aracı açar, sürer, eski cihazı bulur, döner. true = bu karede hareketi o yönetti. */
+bool AA9SurfaceAstronaut::DriveTo(float Dt, const FVector& To, double StopM, FVector2D& Move)
+{
+	const FVector From = Rover->GetActorLocation();
+	const double M = FVector::Dist2D(To, From) * 0.01;
+	// Yolda yasak çember varsa kenarından geçen bir ara noktaya sürer.
+	FVector Via = To;
+	double Near = 1.0e12;
+	for (const TPair<FVector, double>& K : Rover->KeepOut)
+	{
+		const FVector Line = (To - From).GetSafeNormal2D();
+		const double Along = FVector::DotProduct(K.Key - From, Line), Side = FVector::DotProduct(K.Key - From, FVector::CrossProduct(FVector::UpVector, Line));
+		if (FVector::Dist2D(K.Key, To) < K.Value + 100.0 || Along < -K.Value * 0.5 || Along > M * 100.0 || FMath::Abs(Side) > K.Value + 170.0 || Along > Near) { continue; }
+		Near = Along;
+		Via = K.Key - FVector::CrossProduct(FVector::UpVector, Line) * (Side >= 0.0 ? 1.0 : -1.0) * (K.Value + 420.0);
+	}
+	const FVector D = Via - From;
+	const float Off = FMath::FindDeltaAngleDegrees(static_cast<float>(Rover->GetHeading()), static_cast<float>(D.Rotation().Yaw));
+	const double Want = FMath::Clamp((M - StopM) * 40.0, 0.0, FMath::Abs(Off) > 35.f ? 150.0 : 360.0);
+	// Engel: 2 s geri çık, sonra yana kırarak dene.
+	if (Rover->WasBlocked() && Stuck <= 0.f) { Stuck = 6.f; UE_LOG(LogA9Expedition, Display, TEXT("[A9] Ay aracı durdu: %s"), *Rover->BlockText); }
+	if (Stuck > 0.f) { Stuck -= Dt; Move = FVector2D(Stuck > 2.6f ? -0.9 : 0.9, Stuck > 2.6f ? 0.0 : (FMath::Fmod(ExploreTime, 40.f) < 20.f ? 1.0 : -1.0)); return false; }
+	Move = FVector2D(FMath::Clamp((Want - Rover->GetSpeed()) / 60.0, -1.0, 1.0), FMath::Clamp(Off / 22.f, -1.f, 1.f));
+	return M < StopM + 0.6 && FMath::Abs(Rover->GetSpeed()) < 35.0;
+}
+
+/** Uzak yüz test pilotu: oyuncunun yolundan yürür, uzak işlere ay aracını sürerek gider. */
+bool AA9SurfaceAstronaut::TickFarPilot(float Dt, FVector2D& Move, bool& bRun)
+{
+	if (!Far) { return false; }
+	FVector To;
+	bool bNow = false, bDrive = false;
+	ExploreTime += Dt;
+	if (!Far->PilotTick(Dt, To, bNow, bDrive)) { return true; }
+	if (Oxygen < 0.14f || (FarAir && Oxygen < 0.8f)) { FarAir = true; To = Far->NearestAir(GetActorLocation()); bNow = false; bDrive = FVector::Dist2D(To, GetActorLocation()) > 9000.0; } else { FarAir = false; }
+	auto Walk = [&](const FVector& At, double StopCm)
+	{
+		const FVector D = At - GetActorLocation();
+		const float Off = FMath::FindDeltaAngleDegrees(Yaw, static_cast<float>(D.Rotation().Yaw));
+		if (D.Size2D() > 5.0) { Yaw += FMath::Clamp(Off, -150.f * Dt, 150.f * Dt); }
+		Pitch = FMath::FInterpTo(Pitch, -8.f, Dt, 2.f);
+		if (D.Size2D() < StopCm) { return true; }
+		// Ay aracı katıdır: aradaysa çevresinden dolaşılır.
+		const FVector2D Me(GetActorLocation() - CraftGround), Go(At - CraftGround);
+		const double T = FMath::Clamp(-FVector2D::DotProduct(Me, Go - Me) / FMath::Max((Go - Me).SizeSquared(), 1.0), 0.0, 1.0);
+		if ((Me + (Go - Me) * T).Size() < 640.0 && Go.Size() > 700.0) { Yaw = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(Me.Y, Me.X))) + 78.f * (FVector2D::CrossProduct(Me, Go) >= 0.0 ? 1.f : -1.f); Move = FVector2D(1.0, 0.0); bRun = true; return false; }
+		Move = FVector2D(FMath::Abs(Off) < 45.f ? 1.0 : 0.2, 0.0);
+		bRun = true;
+		Stuck += Dt;
+		if (FVector::Dist2D(GetActorLocation(), LastPilotAt) > 60.0) { LastPilotAt = GetActorLocation(); Stuck = 0.f; }
+		if (Stuck > 1.5f) { Move.Y = FMath::Fmod(Clock, 9.f) < 4.5f ? 1.0 : -1.0; }
+		if (Stuck > 9.f) { FVector P, N; if (Ground(At - D.GetSafeNormal2D() * 80.0, P, N)) { TeleportTo(P + FVector(0, 0, 110), GetActorRotation(), false, true); ++Teleports; UE_LOG(LogA9Expedition, Warning, TEXT("[A9] Uzak yüz pilotu taşındı (%d)"), Teleports); } Stuck = 0.f; }
+		return false;
+	};
+	if (bDriving)
+	{
+		const bool bThere = DriveTo(Dt, To, FVector::Dist2D(To, CraftGround) < 1000.0 ? 14.5 : 6.5, Move);   // iniş aracının çevresi araca kapalıdır
+		if (ExploreTime > 200.f) { Move.X = 0.0; }
+		if ((bThere || ExploreTime > 200.f) && FMath::Abs(Rover->GetSpeed()) < 35.0) { if (!bThere) { UE_LOG(LogA9Expedition, Warning, TEXT("[A9] Uzak yüz pilotu: 200 s'de varılamadı")); } LeaveRover(); ExploreTime = 0.f; }
+		return true;
+	}
+	if (bDrive)
+	{
+		if (!Rover) { if (Walk(StowAt + (StowAt - CraftGround).GetSafeNormal2D() * 90.0, 120.0)) { DeployRover(); } return true; }
+		if (!Rover->IsReady()) { return true; }
+		if (Walk(Rover->GetActorLocation(), 235.0)) { EnterRover(); ExploreTime = 0.f; Stuck = 0.f; }
+		return true;
+	}
+	Walk(To, 150.0);
+	if (bNow) { bUse = true; }
+	return true;
+}
+
 bool AA9SurfaceAstronaut::TickExplore(float Dt, FVector2D& Move, bool& bRun)
 {
 	const int32 Goal = CVarExplore.GetValueOnGameThread();
@@ -842,39 +963,15 @@ bool AA9SurfaceAstronaut::TickExplore(float Dt, FVector2D& Move, bool& bRun)
 		bRun = true;
 		return false;
 	};
-	auto DriveTo = [&](const FVector& To, double StopM) -> bool
-	{
-		const FVector From = Rover->GetActorLocation();
-		const double M = FVector::Dist2D(To, From) * 0.01;
-		// Yolda yasak çember varsa kenarından geçen bir ara noktaya sürer.
-		FVector Via = To;
-		double Near = 1.0e12;
-		for (const TPair<FVector, double>& K : Rover->KeepOut)
-		{
-			const FVector Line = (To - From).GetSafeNormal2D();
-			const double Along = FVector::DotProduct(K.Key - From, Line), Side = FVector::DotProduct(K.Key - From, FVector::CrossProduct(FVector::UpVector, Line));
-			if (FVector::Dist2D(K.Key, To) < K.Value + 100.0 || Along < -K.Value * 0.5 || Along > M * 100.0 || FMath::Abs(Side) > K.Value + 170.0 || Along > Near) { continue; }
-			Near = Along;
-			Via = K.Key - FVector::CrossProduct(FVector::UpVector, Line) * (Side >= 0.0 ? 1.0 : -1.0) * (K.Value + 420.0);
-		}
-		const FVector D = Via - From;
-		const float Off = FMath::FindDeltaAngleDegrees(static_cast<float>(Rover->GetHeading()), static_cast<float>(D.Rotation().Yaw));
-		const double Want = FMath::Clamp((M - StopM) * 40.0, 0.0, FMath::Abs(Off) > 35.f ? 150.0 : 360.0);
-		// Engel: 2 s geri çık, sonra yana kırarak dene.
-		if (Rover->WasBlocked() && Stuck <= 0.f) { Stuck = 6.f; UE_LOG(LogA9Expedition, Display, TEXT("[A9] Ay aracı durdu: %s"), *Rover->BlockText); }
-		if (Stuck > 0.f) { Stuck -= Dt; Move = FVector2D(Stuck > 2.6f ? -0.9 : 0.9, Stuck > 2.6f ? 0.0 : (FMath::Fmod(ExploreTime, 40.f) < 20.f ? 1.0 : -1.0)); return false; }
-		Move = FVector2D(FMath::Clamp((Want - Rover->GetSpeed()) / 60.0, -1.0, 1.0), FMath::Clamp(Off / 22.f, -1.f, 1.f));
-		return M < StopM + 0.6 && FMath::Abs(Rover->GetSpeed()) < 35.0;
-	};
 	switch (ExploreStep)
 	{
 	case 0: Next(Rover ? 2 : 1); break;
 	case 1: if (Walk(StowAt + (StowAt - CraftGround).GetSafeNormal2D() * 90.0, 1.2) || ExploreTime > 40.f) { if (ExploreTime > 40.f) { ++Teleports; FVector P, N; if (Ground(StowAt, P, N)) { TeleportTo(P + FVector(0, 0, 110), GetActorRotation(), false, true); } } DeployRover(); Next(2); } break;
 	case 2: if (Rover && Rover->IsReady() && (Walk(Rover->GetActorLocation(), 2.3) || ExploreTime > 40.f)) { if (ExploreTime > 40.f) { ++Teleports; } EnterRover(); double M; ExploreTo = ExploreGot < Goal ? NearestFind(true, M) : -1; Next(ExploreTo >= 0 ? 3 : 6); } break;
-	case 3: if (!bDriving) { Next(2); break; } if (DriveTo(Moon->FindPlaces()[ExploreTo], 5.2)) { LeaveRover(); Next(4); } else if (ExploreTo >= 0 && ExploreTime > 240.f) { if (ExploreTime - Dt <= 240.f) { UE_LOG(LogA9Expedition, Warning, TEXT("[A9] Keşif: hedefe 240 s'de varılamadı")); } Move = FVector2D::ZeroVector; if (FMath::Abs(Rover->GetSpeed()) < 35.0) { LeaveRover(); ExploreGot = Goal; Next(2); } } break;
+	case 3: if (!bDriving) { Next(2); break; } if (DriveTo(Dt, Moon->FindPlaces()[ExploreTo], 5.2, Move)) { LeaveRover(); Next(4); } else if (ExploreTo >= 0 && ExploreTime > 240.f) { if (ExploreTime - Dt <= 240.f) { UE_LOG(LogA9Expedition, Warning, TEXT("[A9] Keşif: hedefe 240 s'de varılamadı")); } Move = FVector2D::ZeroVector; if (FMath::Abs(Rover->GetSpeed()) < 35.0) { LeaveRover(); ExploreGot = Goal; Next(2); } } break;
 	case 4: if (Walk(Moon->FindPlaces()[ExploreTo], 2.2) || ExploreTime > 30.f) { bUse = true; Next(5); } break;
 	case 5: if (ExploreTime > 6.f) { ++ExploreGot; Next(2); } break;
-	case 6: if (!bDriving) { Next(9); break; } if (DriveTo(CraftGround + (Rover->GetActorLocation() - CraftGround).GetSafeNormal2D() * 1300.0, 1.0) || ExploreTime > 240.f) { Move = FVector2D::ZeroVector; if (FMath::Abs(Rover->GetSpeed()) < 35.0) { LeaveRover(); Next(9); } } break;
+	case 6: if (!bDriving) { Next(9); break; } if (DriveTo(Dt, CraftGround + (Rover->GetActorLocation() - CraftGround).GetSafeNormal2D() * 1300.0, 1.0, Move) || ExploreTime > 240.f) { Move = FVector2D::ZeroVector; if (FMath::Abs(Rover->GetSpeed()) < 35.0) { LeaveRover(); Next(9); } } break;
 	default: break;
 	}
 	return true;

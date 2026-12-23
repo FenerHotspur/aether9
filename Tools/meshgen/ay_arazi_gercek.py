@@ -3,6 +3,7 @@
 #   Aynı 24 parça adı ve yerleşimi üretilir (harita değişmez); çarpışma ağı ile görünen ağ aynıdır.
 #   Merkez : ±320 m, 2 m   | Halka 2: ±2048 m (içte 8 m, dışta 24 m) | Halka 3: ±6144 m, 48 m
 #   Bölge dokuları (±6144 m): T_A9_Bolge_Normal (4096), T_A9_Bolge_Renk (R parlaklık, G pişmiş güneş gölgesi, B boşluk)
+# Dark Horizon (uzak yüz, Apollo havzası kıyısı): A9_SITE=9090,2500 A9_GSD=4 A9_TOHUM=1968 ile NAC_DTM_CHANGE6.TIF ve ortofoto yerine "-"
 # Kullanım: python ay_arazi_gercek.py <NAC_DTM.TIF> <NAC_ORTO.TIF> <çıktı_glb> <çıktı_doku>
 import os, sys, math, json
 import numpy as np, cv2
@@ -10,8 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glbio
 DTM, ORTO, OUT, DOKU = sys.argv[1:5]
 os.makedirs(OUT, exist_ok=True); os.makedirs(DOKU, exist_ok=True)
-rng = np.random.default_rng(1971)
-SITE = (4000, 1290)         # DTM satır, sütun: inişin merkezi (ova; kanyon ve dağ ön tarafta)
+TOHUM = int(os.environ.get("A9_TOHUM", "1971")); GSD = float(os.environ.get("A9_GSD", "5")); rng = np.random.default_rng(TOHUM)
+SITE = tuple(int(v) for v in os.environ.get("A9_SITE", "4000,1290").split(","))         # DTM satır, sütun: inişin merkezi (ova; kanyon ve dağ ön tarafta)
 YON = float(os.environ.get("A9_YON", "0"))     # oyunun +X yönünün DTM'deki yönü (derece; 0 = güney)
 EXT = 6144.0
 SUN_PITCH, SUN_YAW = -12.0, 35.0               # haritadaki Gunes aktörü
@@ -33,15 +34,16 @@ for r in range(D.shape[0]):
     x = np.arange(D.shape[1]); t = np.abs((x - a) % (2 * L)); t = np.where(t > L, 2 * L - t, t)
     row = np.interp(a + t, ok, D[r, ok]); D[r] = np.where((x < a) | (x > b) | M[r], row, D[r])
 D = np.where(np.isnan(D), base, D)
+if TOHUM != 1971: D = cv2.GaussianBlur(D, (0, 0), 0.8)
 soft = cv2.GaussianBlur(D, (0, 0), 6); D = np.where(cv2.dilate(M.astype(np.uint8), np.ones((9, 9))) > 0, soft, D).astype(np.float32)
 # Stereo eşleme gürültüsü (gölgeli dik yamaçta 1-3 piksellik tanecik) süzülür; düz ovadaki gerçek kraterler korunur
-_b = cv2.GaussianBlur(D, (0, 0), 4.0); _g = np.degrees(np.arctan(np.hypot(cv2.Sobel(_b, cv2.CV_32F, 1, 0, ksize=3) / 40, cv2.Sobel(_b, cv2.CV_32F, 0, 1, ksize=3) / 40)))
+_b = cv2.GaussianBlur(D, (0, 0), 4.0); _g = np.degrees(np.arctan(np.hypot(cv2.Sobel(_b, cv2.CV_32F, 1, 0, ksize=3) / (8 * GSD), cv2.Sobel(_b, cv2.CV_32F, 0, 1, ksize=3) / (8 * GSD))))
 _w = cv2.GaussianBlur(np.clip((_g - 9) / 9, 0, 1), (0, 0), 3); D = (D * (1 - _w) + cv2.GaussianBlur(D, (0, 0), 3.2) * _w).astype(np.float32)
 C, S = math.cos(math.radians(YON)), math.sin(math.radians(YON))
 def dtm(x, y):
     # oyun (x ileri, y sağ) -> DTM (satır güneye, sütun doğuya). YON=0: ileri = güney, sağ = batı
     south = x * C - y * S; west = x * S + y * C
-    mr = (site[0] + south / 5.0).astype(np.float32); mc = (site[1] - west / 5.0).astype(np.float32)
+    mr = (site[0] + south / GSD).astype(np.float32); mc = (site[1] - west / GSD).astype(np.float32)
     sh = mr.shape; q = lambda a: a.reshape(-1, min(sh[-1], 4096)) if a.ndim == 1 else a
     if mr.ndim == 1:
         n = len(mr); w = 4096; k = -n % w; mr = np.pad(mr, (0, k), mode="edge").reshape(-1, w); mc = np.pad(mc, (0, k), mode="edge").reshape(-1, w)
@@ -55,7 +57,7 @@ class ValueNoise:
         n = s.s; xi = np.floor(x).astype(np.int64); yi = np.floor(y).astype(np.int64); fx = x - xi; fy = y - yi
         ux = fx * fx * (3 - 2 * fx); uy = fy * fy * (3 - 2 * fy); t = s.t
         return (t[xi % n, yi % n] * (1 - ux) + t[(xi + 1) % n, yi % n] * ux) * (1 - uy) + (t[xi % n, (yi + 1) % n] * (1 - ux) + t[(xi + 1) % n, (yi + 1) % n] * ux) * uy
-NO = [ValueNoise(1971 + k) for k in range(5)]
+NO = [ValueNoise(TOHUM + k) for k in range(5)]
 def fine(x, y): return sum(NO[k](x / w + 9.7 * k, y / w - 5.3 * k) * a for k, (w, a) in enumerate(((31, .22), (13, .13), (6, .07), (3, .035))))
 def craters():
     out = []
@@ -110,13 +112,15 @@ while t < 1700:
     occ = np.maximum(occ, (s - H32) / np.float32(t * step)); t = t * 1.035 + 0.35
 shadow = np.clip((tan + 0.012 - occ) / 0.024, 0, 1)
 # Parlaklık: ortofoto (yüksek güneşli görüntü) yalnız geniş ölçekli albedo için; kısa ölçekteki gölgeler süzülür
-o = cv2.imread(ORTO, cv2.IMREAD_GRAYSCALE).astype(np.float32)[r0:r1]; ob = o < 1
-o = np.where(ob, np.nan, o); oo = np.where(ob, float(np.nanmedian(o)), o); w = (~ob).astype(np.float32)
-lo = cv2.GaussianBlur(oo * w, (0, 0), 14) / np.maximum(cv2.GaussianBlur(w, (0, 0), 14), .05); med = float(np.nanmedian(o))
-OP = np.full(D.shape, med, np.float32); OP[:, pad:-pad] = np.where(cv2.GaussianBlur(w, (0, 0), 14) > .5, lo, med)
-south = X * C - Y * S; west = X * S + Y * C
-alb = cv2.remap(cv2.GaussianBlur(OP, (0, 0), 6), (site[1] - west / 5).astype(np.float32), (site[0] + south / 5).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-alb = np.clip((alb / med) ** 0.45, 0.72, 1.45)
+if ORTO == "-": alb = np.ones_like(Hm)
+else:
+  o = cv2.imread(ORTO, cv2.IMREAD_GRAYSCALE).astype(np.float32)[r0:r1]; ob = o < 1
+  o = np.where(ob, np.nan, o); oo = np.where(ob, float(np.nanmedian(o)), o); w = (~ob).astype(np.float32)
+  lo = cv2.GaussianBlur(oo * w, (0, 0), 14) / np.maximum(cv2.GaussianBlur(w, (0, 0), 14), .05); med = float(np.nanmedian(o))
+  OP = np.full(D.shape, med, np.float32); OP[:, pad:-pad] = np.where(cv2.GaussianBlur(w, (0, 0), 14) > .5, lo, med)
+  south = X * C - Y * S; west = X * S + Y * C
+  alb = cv2.remap(cv2.GaussianBlur(OP, (0, 0), 6), (site[1] - west / 5).astype(np.float32), (site[0] + south / 5).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+  alb = np.clip((alb / med) ** 0.45, 0.72, 1.45)
 slope = np.degrees(np.arccos(1 / n)); alb *= 1 + 0.22 * np.clip((slope - 14) / 20, 0, 1)        # dik yamaçta taze malzeme daha parlaktır
 for cx, cy, R, f in CR:                                                                       # taze krater ejektası
     if f < 0.72 or R < 6: continue
@@ -179,7 +183,7 @@ def rocks(x0, x1, y0, y1):
     c = c[k]; gz = height(c[:, 0].copy(), c[:, 1].copy()) if len(c) else []
     for (px, py), z in zip(c, gz):
         sz = float(np.clip(rng.pareto(2.4) * .30 + .16, .14, 3.4)); V, F = SH[rng.integers(6)]
-        a = rng.uniform(0, 6.283); ca, sa = math.cos(a), math.sin(a); v = V @ np.array([[ca, -sa, 0], [sa, ca, 0], [0, 0, 1]]).T * sz + [px, py, z + sz * rng.uniform(.10, .35)]
+        a = rng.uniform(0, 6.283); ca, sa = math.cos(a), math.sin(a); v = V @ np.array([[ca, -sa, 0], [sa, ca, 0], [0, 0, 1]]).T * sz + [px, py, z + sz * (rng.uniform(.10, .35) if TOHUM == 1971 else rng.uniform(-.05, .18))]
         tri = v[F].reshape(-1, 3); fn = np.cross(tri[1::3] - tri[0::3], tri[2::3] - tri[0::3]); cen = v.mean(0); mc = (tri[0::3] + tri[1::3] + tri[2::3]) / 3
         sg = np.sign((fn * (mc - cen)).sum(1)); fn = fn * sg[:, None]; fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-9)
         ix = np.arange(len(tri)).reshape(-1, 3); ix[sg < 0] = ix[sg < 0][:, ::-1]                 # düz yüz normalleri
@@ -209,4 +213,4 @@ for k, cells in enumerate(H2):
 E3 = 6144; J = 2048
 for k, (x0, x1, y0, y1) in enumerate([(-E3, E3, -E3, -J), (-E3, E3, J, E3), (-E3, -J, -J, J), (J, E3, -J, J)]): write("SM_A9_Ay_H3_%d" % k, grid(x0, x1, y0, y1, 64.0, skirt=70.0))
 print("TOPLAM", tot, "ucgen", len(CR), "krater", nr, "kaya; yukseklik", round(Hm.min()), round(Hm.max()), "golge orani", round(1 - float(shadow.mean()), 3))
-np.save("/tmp/ay/Hm.npy", Hm.astype(np.float32))
+os.makedirs("/tmp/ay", exist_ok=True); np.save("/tmp/ay/Hm%s.npy" % ("" if TOHUM == 1971 else TOHUM), Hm.astype(np.float32))

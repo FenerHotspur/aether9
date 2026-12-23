@@ -71,6 +71,8 @@ private:
 	FVector Local(int32 I, const FVector& P) const;
 	/** Servis paneli: yapı yerelinde durulacak nokta. */
 	FVector Service(int32 I) const;
+	/** Hizmet noktasında iş bekleyen en yakın yapı; yoksa -1. */
+	int32 ServiceJob(const FVector& P) const;
 	FString CheckPlan(int32 I, const FVector& At, float Yaw, FVector& OutAt) const;
 	bool Suggest(int32 I, FVector& OutAt, float& OutYaw) const;
 	/** I = A9Base::N: kargo iniş yeri. */

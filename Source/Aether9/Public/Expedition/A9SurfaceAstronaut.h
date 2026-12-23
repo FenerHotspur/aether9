@@ -15,6 +15,7 @@ class ASpacecraftActor;
 class UA9SurfaceWidget;
 class UCameraComponent;
 class AA9BaseSite;
+class AA9HorizonSite;
 class AA9LunarRover;
 class UA9LivingMoonSubsystem;
 class UInstancedStaticMeshComponent;
@@ -42,7 +43,7 @@ public:
 	/** Giysi oksijeni (s). */
 	static constexpr float SuitSeconds = 780.f;
 	/** Eski yeri ziyarette keşif süresi uzundur. */
-	float SuitLife() const { return bVisit ? 1500.f : SuitSeconds; }
+	float SuitLife() const { return bVisit || Far ? 1500.f : SuitSeconds; }
 	bool IsDriving() const { return bDriving; }
 	float LookYawDeg() const { return Yaw; }
 
@@ -105,12 +106,17 @@ private:
 	bool UseLiving();
 	void TickReceiver(float Dt);
 	void TickDrive(float Dt, float Throttle, float Steer);
+	bool DriveTo(float Dt, const FVector& To, double StopM, FVector2D& Move);
+	bool TickFarPilot(float Dt, FVector2D& Move, bool& bRun);
 	bool TickExplore(float Dt, FVector2D& Move, bool& bRun);
 	int32 NearestFind(bool bUnfoundOnly, double& OutM) const;
 	int32 FindInReach() const;
 	FString LivingPrompt() const;
 	UPROPERTY(Transient) TObjectPtr<AA9LunarRover> Rover;
 	UPROPERTY(Transient) TObjectPtr<AA9BaseSite> Base;
+	/** Dark Horizon: uzak yüz işi. Astronot içeri girince de yüzeyde kalır. */
+	UPROPERTY(Transient) TObjectPtr<AA9HorizonSite> Far;
+	bool FarAir = false;
 	int32 SiteId = -1;
 	bool bVisit = false, bDriving = false;
 	EReceiver Receiver = EReceiver::Off;

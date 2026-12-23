@@ -10,7 +10,7 @@ def _():
     # basılan kabuk: Kesim = basılan katman (kesirli). Son kordon hâlâ sıcaktır (Sicak).
     m=Mat('M_MB_Baski','Materials',blend_mode=unreal.BlendMode.BLEND_MASKED);uv=m.n('TextureCoordinate');lp=m.n('LocalPosition') if hasattr(unreal,'MaterialExpressionLocalPosition') else m.n('WorldPosition')
     K=m.sp('Kesim',9999);SI=m.sp('Sicak',0);KD='float y=1.-uv.y;float s=floor(y)+saturate(uv.x);'
-    m.cik(m.h(GUR+KD+'float a=q.b(lp*.05);float b=q.n(lp*.9);float kat=q.n(float3(floor(y)*3.7,1.,2.));return lerp(float3(.150,.147,.140),float3(.260,.252,.238),a*.6+b*.4)*(.86+.22*kat);',uv=uv,lp=lp),'MP_BASE_COLOR')
+    m.cik(m.h(GUR+KD+'float a=q.b(lp*.05);float b=q.n(lp*.9);float kat=q.n(float3(floor(y)*3.7,1.,2.));return lerp(float3(.086,.083,.078),float3(.150,.144,.134),a*.6+b*.4)*(.84+.26*kat);',uv=uv,lp=lp),'MP_BASE_COLOR')
     m.cik(m.n('Constant',r=.92),'MP_ROUGHNESS');m.cik(m.h(KD+'return Kesim-s;',M1,uv=uv,Kesim=K),'MP_OPACITY_MASK');m.m.set_editor_property('opacity_mask_clip_value',0.)
     m.cik(m.h(KD+'float d=max(0.,Kesim-s);return Sicak*(float3(1.,.30,.05)*1.5*exp(-d*26.)+float3(.5,.05,.005)*.5*exp(-d*7.))'+PE+';',uv=uv,Kesim=K,Sicak=SI),'MP_EMISSIVE_COLOR');m.bit()
     lit('M_MB_Ic','return float3(.60,.58,.54)*(.90+.12*q.n(lp*.03))*(.94+.08*q.n(lp*.6));',0.,'.62',two=True);lit('M_MB_Toprak','return lerp(float3(.105,.102,.097),float3(.185,.18,.17),q.b(lp*.12)*.6+q.n(lp*1.9)*.4);',0.,'.97')

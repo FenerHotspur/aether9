@@ -4,6 +4,8 @@
 // Sonuç: Saved/A9_OzTest.txt (satır başına GECTI / KALDI). Bu bir YAZILIM testidir; gerçek kumanda testi değildir.
 
 #include "CoreMinimal.h"
+#include "Horizon/A9FarSide.h"
+#include "Horizon/A9HorizonSim.h"
 #include "Archive/A9HistoricalArchive.h"
 #include "Cockpit/BaseCockpitSwitch.h"
 #include "Cockpit/CockpitGauge.h"
@@ -384,7 +386,7 @@ namespace
 			{
 				int32 Var = 0, Toplam = 0; FString Eksik;
 				for (const TCHAR* L : { TEXT("OrbitGo"), TEXT("OrbitHalf"), TEXT("P63"), TEXT("Fast"), TEXT("Slow"), TEXT("Alarm"), TEXT("P64"), TEXT("P66"), TEXT("Drift"), TEXT("Alt100"), TEXT("Alt50"), TEXT("Alt20"), TEXT("Fuel60"), TEXT("Fuel30"), TEXT("FuelOut"), TEXT("Contact"), TEXT("Soft"), TEXT("Hard"), TEXT("Crash"),
-					TEXT("IS_Go"), TEXT("IS_Range"), TEXT("IS_Docked"), TEXT("IS_Welcome"), TEXT("IS_Pump"), TEXT("IS_Full"), TEXT("IS_Stowed"), TEXT("IS_Grown"), TEXT("IS_EarthCrew"), TEXT("IS_Undock"), TEXT("MB_Order"), TEXT("MB_Cargo"), TEXT("MB_Down"), TEXT("MB_Lost"), TEXT("MB_Robots"), TEXT("MB_Staked"), TEXT("MB_Shell"), TEXT("MB_Works"), TEXT("MB_Leak"), TEXT("MB_Phase1"), TEXT("MB_Phase2"), TEXT("MB_Phase3"), TEXT("EX_QuietGround"), TEXT("EX_QuietCrew"), TEXT("EX_RoverOut"), TEXT("EX_OldSite"), TEXT("EX_FindScout"), TEXT("EX_FindZarya"), TEXT("EX_FindMirror"), TEXT("EX_FindQuake"), TEXT("EX_FindWreck"), TEXT("EX_FindPlaque"), TEXT("EX_Welcome"), TEXT("EX_PreCrew"), TEXT("EX_Checks"), TEXT("EX_Count"), TEXT("EX_Tower"), TEXT("EX_MaxQ"), TEXT("EX_Stage1"), TEXT("EX_StageCrew"), TEXT("EX_Stage2"), TEXT("EX_Pitch"), TEXT("EX_Orbit"), TEXT("EX_OrbitCrew"), TEXT("EX_TliGo"), TEXT("EX_TliBurn"), TEXT("EX_TliCut"), TEXT("EX_BusTrip"), TEXT("EX_BusOk"), TEXT("EX_BusGround"), TEXT("EX_Mcc"), TEXT("EX_MccOk"), TEXT("EX_LoiGo"), TEXT("EX_LoiCrew"), TEXT("EX_LoiOk"), TEXT("EX_Undock"), TEXT("EX_Eva"), TEXT("EX_EvaCrew"), TEXT("EX_Sample"), TEXT("EX_Station"), TEXT("EX_Seismo"), TEXT("EX_Flag"), TEXT("EX_Inspect"), TEXT("EX_Oxygen"), TEXT("EX_OxygenLow"), TEXT("EX_EvaDone"), TEXT("EX_AscentGo"), TEXT("EX_AscentCrew"), TEXT("EX_AscentOk"), TEXT("EX_Range"), TEXT("EX_Fast"), TEXT("EX_Docked"), TEXT("EX_TeiGo"), TEXT("EX_TeiOk"), TEXT("EX_Vent"), TEXT("EX_VentOk"), TEXT("EX_CommCrew"), TEXT("EX_CommOk"), TEXT("EX_Lost"),
+					TEXT("DH_Los"), TEXT("DH_Relay"), TEXT("DH_Link"), TEXT("DH_Beat"), TEXT("DH_Second"), TEXT("DH_Fix"), TEXT("DH_Source"), TEXT("DH_Core"), TEXT("DH_Pack"), TEXT("DH_Leave"), TEXT("DH_Earthrise"), TEXT("IS_Go"), TEXT("IS_Range"), TEXT("IS_Docked"), TEXT("IS_Welcome"), TEXT("IS_Pump"), TEXT("IS_Full"), TEXT("IS_Stowed"), TEXT("IS_Grown"), TEXT("IS_EarthCrew"), TEXT("IS_Undock"), TEXT("MB_Order"), TEXT("MB_Cargo"), TEXT("MB_Down"), TEXT("MB_Lost"), TEXT("MB_Robots"), TEXT("MB_Staked"), TEXT("MB_Shell"), TEXT("MB_Works"), TEXT("MB_Leak"), TEXT("MB_Phase1"), TEXT("MB_Phase2"), TEXT("MB_Phase3"), TEXT("EX_QuietGround"), TEXT("EX_QuietCrew"), TEXT("EX_RoverOut"), TEXT("EX_OldSite"), TEXT("EX_FindScout"), TEXT("EX_FindZarya"), TEXT("EX_FindMirror"), TEXT("EX_FindQuake"), TEXT("EX_FindWreck"), TEXT("EX_FindPlaque"), TEXT("EX_Welcome"), TEXT("EX_PreCrew"), TEXT("EX_Checks"), TEXT("EX_Count"), TEXT("EX_Tower"), TEXT("EX_MaxQ"), TEXT("EX_Stage1"), TEXT("EX_StageCrew"), TEXT("EX_Stage2"), TEXT("EX_Pitch"), TEXT("EX_Orbit"), TEXT("EX_OrbitCrew"), TEXT("EX_TliGo"), TEXT("EX_TliBurn"), TEXT("EX_TliCut"), TEXT("EX_BusTrip"), TEXT("EX_BusOk"), TEXT("EX_BusGround"), TEXT("EX_Mcc"), TEXT("EX_MccOk"), TEXT("EX_LoiGo"), TEXT("EX_LoiCrew"), TEXT("EX_LoiOk"), TEXT("EX_Undock"), TEXT("EX_Eva"), TEXT("EX_EvaCrew"), TEXT("EX_Sample"), TEXT("EX_Station"), TEXT("EX_Seismo"), TEXT("EX_Flag"), TEXT("EX_Inspect"), TEXT("EX_Oxygen"), TEXT("EX_OxygenLow"), TEXT("EX_EvaDone"), TEXT("EX_AscentGo"), TEXT("EX_AscentCrew"), TEXT("EX_AscentOk"), TEXT("EX_Range"), TEXT("EX_Fast"), TEXT("EX_Docked"), TEXT("EX_TeiGo"), TEXT("EX_TeiOk"), TEXT("EX_Vent"), TEXT("EX_VentOk"), TEXT("EX_CommCrew"), TEXT("EX_CommOk"), TEXT("EX_Lost"),
 					TEXT("ER_Coast"), TEXT("ER_Sep"), TEXT("ER_SepCrew"), TEXT("ER_Align"), TEXT("ER_Interface"), TEXT("ER_Blackout"), TEXT("ER_Reacquire"), TEXT("ER_ReadCrew"), TEXT("ER_HighG"), TEXT("ER_Skip"), TEXT("ER_Drogue"), TEXT("ER_DrogueCall"), TEXT("ER_Mains"), TEXT("ER_MainsCrew"), TEXT("ER_Ocean"), TEXT("ER_Splash"), TEXT("ER_Collar"), TEXT("ER_Heli"), TEXT("ER_Home"), TEXT("ER_Lost") })
 				{
 					++Toplam;
@@ -462,6 +464,17 @@ namespace
 						X.Check(TEXT("ay hafizasi: yaz, oku, bozuk yuvadan kurtul, iz paketleme"), bMemory, MemoryText);
 						FString HorizonText; const bool bHorizon = A9Horizon::SelfTest(HorizonText);
 						X.Check(TEXT("Dark Horizon: on sart gercek kayittan okunur, eksikken kapali"), bHorizon, HorizonText);
+						FString FarText; const bool bFarOk = A9FarSide::SelfTest(FarText);
+						X.Check(TEXT("uzak yuz: Dunya batar, role baglar, uc sismometre kaynagi bulur, yuk siniri"), bFarOk, FarText);
+						int32 Dh = 0, DhAll = 0; FString DhMiss;
+						for (const TCHAR* N : { TEXT("Meshes/SM_DH_Role.SM_DH_Role"), TEXT("Meshes/SM_DH_Anten.SM_DH_Anten"), TEXT("Meshes/SM_DH_Canak.SM_DH_Canak"), TEXT("Meshes/SM_DH_Dipol.SM_DH_Dipol"), TEXT("Meshes/SM_DH_Sismo.SM_DH_Sismo"), TEXT("Meshes/SM_DH_Matkap.SM_DH_Matkap"),
+							TEXT("Meshes/SM_DH_Siginak.SM_DH_Siginak"), TEXT("Meshes/SM_DH_Gunes.SM_DH_Gunes"), TEXT("Meshes/SM_DH_Sandik.SM_DH_Sandik"), TEXT("Meshes/SM_DH_Kaya_1.SM_DH_Kaya_1"), TEXT("Meshes/SM_DH_Kaya_2.SM_DH_Kaya_2"), TEXT("Meshes/SM_DH_Kaya_3.SM_DH_Kaya_3"),
+							TEXT("Arazi/SM_A9_Ay_M_00/SM_A9_Ay_M_00/StaticMeshes/SM_A9_Ay_M_00.SM_A9_Ay_M_00"), TEXT("Arazi/SM_A9_Ay_H3_3/SM_A9_Ay_H3_3/StaticMeshes/SM_A9_Ay_H3_3.SM_A9_Ay_H3_3") })
+						{
+							++DhAll;
+							if (LoadObject<UObject>(nullptr, *(FString(TEXT("/Game/Aether9/DarkHorizon/")) + N), nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++Dh; } else { DhMiss += FString(N) + TEXT(" "); }
+						}
+						X.Check(TEXT("uzak yuz varliklari ve arazisi yuklu"), Dh == DhAll, FString::Printf(TEXT("%d / %d %s"), Dh, DhAll, *DhMiss));
 						FString StationText; const bool bStation = A9Station::SelfTest(StationText);
 						X.Check(TEXT("istasyon: yakit kutlesi korunur, dort ugrama, teslimat ve buyume"), bStation, StationText);
 						int32 Is = 0, IsAll = 0; FString IsMiss;

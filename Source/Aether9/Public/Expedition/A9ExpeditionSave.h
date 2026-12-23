@@ -6,6 +6,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/SaveGame.h"
+#include "Horizon/A9FarSide.h"
 #include "A9ExpeditionSave.generated.h"
 
 UENUM()
@@ -56,6 +57,8 @@ struct AETHER9_API FA9ExpeditionRecord
 	UPROPERTY() int32 FaultsHandled = 0;
 	UPROPERTY() int32 Retries = 0;
 	UPROPERTY() bool bAssisted = true;
+	/** Dark Horizon: uzak yüzdeki iş. */
+	UPROPERTY() FA9FarSideRecord FarSide;
 
 	int32 SampleCount() const { return static_cast<int32>(FMath::CountBits64(static_cast<uint32>(Samples))); }
 	int32 Science() const;

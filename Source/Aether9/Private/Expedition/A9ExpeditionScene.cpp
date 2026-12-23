@@ -425,6 +425,7 @@ void AA9ExpeditionController::TickScene(float Dt)
 			TargetShip->SetWorldLocationAndRotation(Port + (X * (Dock.Range() + 2.95) - Y * Dock.Y - Z * Dock.Z) * 100.0, FRotationMatrix::MakeFromZY(-X, Y).ToQuat());
 		}
 		if (Phase == EA9ExPhase::Station) { PoseStation(); }
+		PoseRelay(Dt);
 		TickSmoke(Dt);
 	}
 	else if (Phase == EA9ExPhase::LunarAscent && Craft.IsValid())
@@ -519,6 +520,12 @@ void AA9ExpeditionController::TickSky(float Dt)
 			F = (F + FVector::CrossProduct(F, Hint) * 0.10).GetSafeNormal();
 		}
 		else if (Phase == EA9ExPhase::LunarAscent) { F = FRotator(-FMath::Clamp(D + 24.0, 0.0, 70.0), 0.0, 0.0).Vector(); }
+		else if (bHorizon && Phase == EA9ExPhase::LunarOrbit && (bGoingHome || Step <= 1))
+		{
+			// Pencere Dünya'yı ufka kadar izler; battıktan sonra boş ufka bakmaya devam eder.
+			const FRotator At = ToEarth.Rotation();
+			F = FRotator(FMath::Max(At.Pitch - 7.0, -D + 1.5), At.Yaw, 0.0).Vector();
+		}
 		else { F = FRotator((Phase == EA9ExPhase::OrbitInsertion ? 3.0 : 7.0) - D, 6.0, 0.0).Vector(); }
 		const FQuat Trim = FRotator(-AttError.Y, -AttError.X, 0.0).Quaternion();
 		const FQuat Want = FRotationMatrix::MakeFromXZ(F, Hint).ToQuat() * Trim;

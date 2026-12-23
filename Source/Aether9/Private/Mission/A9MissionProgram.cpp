@@ -14,6 +14,7 @@
 #include "EngineUtils.h"
 #include "Expedition/A9ExpeditionController.h"
 #include "HAL/IConsoleManager.h"
+#include "Horizon/A9FarTerrain.h"
 #include "Materials/MaterialInterface.h"
 #include "Mission/A9FlightLog.h"
 #include "Mission/A9StoryLoopSubsystem.h"
@@ -82,6 +83,7 @@ const TArray<FA9MissionSpec>& UA9MissionProgram::All()
 		}
 		Add(TEXT("DarkHorizon"), TEXT("Operation Dark Horizon"), TEXT("A Crewed Expedition to the Far Side of the Moon"),
 			TEXT("1969, alternate history. The South Pole-Aitken basin, where Earth is never in the sky."), TEXT("Lose sight of Earth, set up a relay, find out what the seismometer hears, choose what to bring home"), TEXT("Needs everything you have built on the Moon and in orbit"), EA9MissionStart::Segment).bHorizon = true;
+		L.Last().SegFrom = EA9ExPhase::LunarOrbit; L.Last().SegTo = EA9ExPhase::HomeBurn;
 		Add(TEXT("Free"), TEXT("Free Flight"), TEXT("Fly Over the Landing Site as Long as You Like. Nothing Is Scored"),
 			TEXT("900 m above the surface. The tanks refill while you fly."), TEXT("Explore, practise, or simply look around"), TEXT("None. Results are not recorded"), EA9MissionStart::Approach).bFree = true;
 
@@ -213,13 +215,14 @@ FString UA9MissionProgram::LockReason(int32 Index)
 	if (!All().IsValidIndex(Index) || !All()[Index].bHorizon) { return FString(); }
 	const FA9LunarMemoryRecord& M = A9LunarMemory::Get();
 	if (!M.Horizon.bAuthorized) { return FString::Printf(TEXT("Locked: %d of %d requirements ready"), A9Horizon::Met(M), A9Horizon::Count); }
-	return A9Horizon::bPlayable ? FString() : FString(TEXT("Authorized. The expedition itself is still being built"));
+	return A9Horizon::IsPlayable() ? FString() : FString(TEXT("Authorized. The expedition itself is still being built"));
 }
 
 void UA9MissionProgram::Select(int32 Index)
 {
 	if (!All().IsValidIndex(Index)) { return; }
 	Active = Index;
+	A9FarTerrain::Set(GetWorld(), All()[Index].bHorizon);
 	Lunar = Home = FA9Score();
 	PadDistance = -1.f;
 	bLunarPending = bFaultPending = false;
@@ -436,7 +439,7 @@ void UA9MissionProgram::CommitLunar()
 		if (FCString::Strcmp(S->Id, TEXT("ShortTanks")) == 0) { Award(TEXT("ShortTanks")); }
 		if (FCString::Strcmp(S->Id, TEXT("RadarOut")) == 0) { Award(TEXT("RadarOut")); }
 	}
-	if (!S->bReturnHome) { A9FlightLog::SetBest(S->Id, GradeOf(Lunar)); }
+	if (!S->bReturnHome && !S->bHorizon) { A9FlightLog::SetBest(S->Id, GradeOf(Lunar)); }
 	if (S->bCareer) { CheckCareer(); }
 
 	Debrief.Reset();
@@ -487,7 +490,7 @@ bool UA9MissionProgram::WillContinueHome() const
 {
 	const FA9MissionSpec* S = GetActive();
 	const UA9StoryLoopSubsystem* Story = GetWorld()->GetSubsystem<UA9StoryLoopSubsystem>();
-	return S && S->bReturnHome && Story && Story->GetVerdict() != EA9LandingVerdict::None && Story->GetVerdict() != EA9LandingVerdict::Failed;
+	return S && (S->bReturnHome || S->bHorizon) && Story && Story->GetVerdict() != EA9LandingVerdict::None && Story->GetVerdict() != EA9LandingVerdict::Failed;
 }
 
 bool UA9MissionProgram::TryContinueHome()
@@ -496,7 +499,7 @@ bool UA9MissionProgram::TryContinueHome()
 	UA9FilmSubsystem* Films = GetWorld()->GetSubsystem<UA9FilmSubsystem>();
 	if (Films && Films->IsPlaying()) { return true; }
 	if (bLunarPending) { CommitLunar(); }
-	if (IsExpedition())
+	if (IsExpedition() || GetActive()->bHorizon)
 	{
 		// Tam sefer: film yerine yüzey görevi gelir.
 		const UA9StoryLoopSubsystem* Story = GetWorld()->GetSubsystem<UA9StoryLoopSubsystem>();
@@ -505,7 +508,7 @@ bool UA9MissionProgram::TryContinueHome()
 		if (Craft.IsValid()) { ExpeditionRecord.LandingLocation = Craft->GetActorLocation(); ExpeditionRecord.LandingRotation = Craft->GetActorRotation(); }
 		ExpeditionRecord.LandingVS = R[0]; ExpeditionRecord.LandingHS = R[1]; ExpeditionRecord.LandingTilt = R[2]; ExpeditionRecord.LandingFuel = R[3];
 		ExpeditionRecord.MissionTime += 2.6 * 3600.0;   // ayrılma, yörünge alçaltma ve iniş
-		if (UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>()) { Moon->SiteAt(ExpeditionRecord.LandingLocation, ExpeditionRecord.LandingRotation, TEXT("Expedition"), R[0]); }
+		if (UA9LivingMoonSubsystem* Moon = GetActive()->bHorizon ? nullptr : GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>()) { Moon->SiteAt(ExpeditionRecord.LandingLocation, ExpeditionRecord.LandingRotation, TEXT("Expedition"), R[0]); }
 		UE_LOG(LogA9Mission, Display, TEXT("[A9] Sefer: iniş tamam (%.2f m/s), yüzey görevi başlıyor"), R[0]);
 		return AA9ExpeditionController::Launch(GetWorld(), EA9ExPhase::Surface) != nullptr;
 	}

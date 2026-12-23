@@ -45,8 +45,12 @@ namespace A9Horizon
 	constexpr int32 RelayItem = 15, ScienceItem = 16, CampItem = 17;
 	constexpr float RelayHours = 8.f, ScienceHours = 12.f;
 	constexpr int32 Count = 10;
+	/** Ares Gate: ilk motor oksijeni deposu. */
+	constexpr float LoxGoalKg = 250.f;
 	/** Seferin kendisi oyunda mı. Hazır ve sınanmış olana kadar false kalır: yetki verilse de uçuş başlatılmaz. */
 	constexpr bool bPlayable = false;
+	/** bPlayable; ayrıca yalnız sınama kaydıyla (-A9TestKayit) uçulabilir. */
+	AETHER9_API bool IsPlayable();
 
 	AETHER9_API void Requirements(const FA9LunarMemoryRecord& M, TArray<FA9Requirement>& Out);
 	AETHER9_API int32 Met(const FA9LunarMemoryRecord& M);

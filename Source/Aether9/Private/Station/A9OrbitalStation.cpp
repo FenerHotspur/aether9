@@ -30,7 +30,7 @@ namespace
 	const TCHAR* const StMesh = TEXT("/Game/Aether9/Station/Meshes/SM_IS_");
 	TAutoConsoleVariable<int32> CVarStationPilot(TEXT("a9.IstasyonPilot"), 0, TEXT("Test: istasyondaki işleri oyuncunun yolundan yapan pilot."));
 
-	TAutoConsoleVariable<float> CVarStationLight(TEXT("a9.IstasyonIsik"), 20.f, TEXT("Istasyon iç lambaları, kandela. Girişten önce ayarlanır."));
+	TAutoConsoleVariable<float> CVarStationLight(TEXT("a9.IstasyonIsik"), 20000.f, TEXT("Istasyon iç lambaları, lüks (yumuşak sönüm)."));
 
 	struct FAirBox { FVector Lo, Hi; };
 	/** Kameranın bulunabileceği yerler (duvardan 30 cm pay düşülmüş). Komşular birkaç cm biner. */
@@ -194,7 +194,9 @@ void AA9OrbitalStation::Enter(float* InShipKg, float InShipMax, const FVector& I
 			C->SetMobility(EComponentMobility::Movable);
 			C->SetupAttachment(Root);
 			C->SetRelativeLocation(X.P);
-			C->SetIntensityUnits(ELightUnits::Candelas);
+			// Pencereler güneşli Dünya'ya göre pozlanır (EV 14): ters kare sönümde lamba dibi yanıp oda karanlık kalıyordu.
+			C->SetUseInverseSquaredFalloff(false);
+			C->SetLightFalloffExponent(2.2f);
 			C->SetIntensity(X.Cd * CVarStationLight.GetValueOnGameThread());
 			LampCd.Add(X.Cd);
 			C->SetAttenuationRadius(X.R);

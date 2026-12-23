@@ -3,6 +3,10 @@
 #include "Horizon/A9HorizonSim.h"
 
 #include "Living/A9LunarMemory.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+
+bool A9Horizon::IsPlayable() { return bPlayable || FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit")); }
 
 namespace
 {
@@ -77,7 +81,7 @@ void A9Horizon::Ares(const FA9LunarMemoryRecord& M, TArray<FA9AresStep>& Out)
 	const int32 Works = On({ EA9Building::Isru, EA9Building::Garage, EA9Building::Storage, EA9Building::Landing });
 	Add(TEXT("Industry"), FString::Printf(TEXT("%d of 4 works running"), Works), Works == 4);
 	Add(TEXT("Mining"), FString::Printf(TEXT("%.0f of 1,500 t of soil dug"), FMath::Min(B.DugT, 1500.f)), Works == 4 && B.DugT >= 1500.f);
-	Add(TEXT("Liquid oxygen for engines"), FString::Printf(TEXT("%.1f of 5.0 t stored"), FMath::Min(B.LoxKg, 5000.f) * 0.001f), B.LoxKg >= 5000.f);
+	Add(TEXT("Liquid oxygen for engines"), FString::Printf(TEXT("%.0f of %.0f kg stored"), FMath::Min(B.LoxKg, LoxGoalKg), LoxGoalKg), B.LoxKg >= LoxGoalKg);
 	Add(TEXT("Orbital shipyard"), FString(), false, true);
 	Add(TEXT("Mars transfer vehicle"), FString(), false, true);
 	Add(TEXT("Uncrewed cargo to Mars"), FString(), false, true);

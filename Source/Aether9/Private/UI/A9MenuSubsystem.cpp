@@ -24,6 +24,7 @@
 #include "GameFramework/GameUserSettings.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "Horizon/A9FarTerrain.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Living/A9LivingMoon.h"
@@ -312,6 +313,7 @@ void UA9MenuSubsystem::StartExpeditionAt(EA9ExPhase Phase)
 	if (Phase == EA9ExPhase::Landing) { StartSession(true); return; }
 	if (AA9EarthReturnController* Return = AA9EarthReturnController::Find(World)) { Return->Destroy(); }
 	if (AA9ExpeditionController* Old = AA9ExpeditionController::Find(World)) { Old->Destroy(); }
+	A9FarTerrain::Set(World, Program->GetActive() && Program->GetActive()->bHorizon);
 	HideMenu();
 	if (Phase == EA9ExPhase::EarthReturn) { bSessionActive = AA9EarthReturnController::Launch(World) != nullptr; return; }
 	if (Phase == EA9ExPhase::Surface || Phase == EA9ExPhase::LunarAscent)
@@ -391,6 +393,7 @@ void UA9MenuSubsystem::StartSession(bool bFromOrbit)
 {
 	if (AA9ExpeditionController* Expedition = AA9ExpeditionController::Find(GetWorld())) { Expedition->Destroy(); }
 	if (AA9EarthReturnController* Return = AA9EarthReturnController::Find(GetWorld())) { Return->Destroy(); }
+	if (const UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>()) { A9FarTerrain::Set(GetWorld(), Program->GetActive() && Program->GetActive()->bHorizon); }
 	HideMenu();
 	if (UA9StoryLoopSubsystem* Story = GetWorld()->GetSubsystem<UA9StoryLoopSubsystem>())
 	{

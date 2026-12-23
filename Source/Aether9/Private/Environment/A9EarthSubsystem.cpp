@@ -14,6 +14,7 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Horizon/A9FarTerrain.h"
 #include "Mission/A9StoryLoopSubsystem.h"
 #include "Spacecraft/SpacecraftActor.h"
 #include "UI/A9MenuSubsystem.h"
@@ -150,7 +151,7 @@ void UA9EarthSubsystem::Tick(float DeltaTime)
 	const UA9StoryLoopSubsystem* Story = World->GetSubsystem<UA9StoryLoopSubsystem>();
 	const UA9MenuSubsystem* Menu = World->GetSubsystem<UA9MenuSubsystem>();
 	const bool bMenu = Menu && Menu->IsMenuOpen();
-	bVisible = bCinematic ? CineDeg > 0.f : !AA9ExpeditionController::IsSpaceStage(World) && !(Story && Story->GetPhase() == EA9StoryPhase::Flashback);
+	bVisible = bCinematic ? CineDeg > 0.f : !AA9ExpeditionController::IsSpaceStage(World) && !(Story && Story->GetPhase() == EA9StoryPhase::Flashback) && !A9FarTerrain::IsFar(World);
 	Actor->SetActorHiddenInGame(!bVisible);
 	if (!bVisible) { return; }
 

@@ -37,7 +37,7 @@ namespace
 	constexpr float TestSeconds = 9.f, LockSeconds = 4.f;
 
 	TAutoConsoleVariable<int32> CVarBasePilot(TEXT("a9.UsPilot"), 0, TEXT("Test: üssü baştan sona kuran pilot."));
-	TAutoConsoleVariable<float> CVarBaseLight(TEXT("a9.UsIsik"), 34.f, TEXT("Üs iç ışıkları (kandela)."));
+	TAutoConsoleVariable<float> CVarBaseLight(TEXT("a9.UsIsik"), 16000.f, TEXT("Üs iç ışıkları (lüks)."));
 
 	bool Is(const FA9BaseBuilding& B, EA9BuildState S) { return B.State == static_cast<uint8>(S); }
 	bool AtLeast(const FA9BaseBuilding& B, EA9BuildState S) { return B.State >= static_cast<uint8>(S); }
@@ -246,7 +246,8 @@ void AA9BaseSite::BuildVisual(int32 I)
 				UPointLightComponent* L = NewObject<UPointLightComponent>(this);
 				L->SetupAttachment(Root);
 				L->SetMobility(EComponentMobility::Movable);
-				L->SetIntensityUnits(ELightUnits::Candelas);
+				L->SetUseInverseSquaredFalloff(false);   // dışarıyla aynı pozlama: ters kare sönümde oda karanlık kalıyordu
+				L->SetLightFalloffExponent(2.2f);
 				L->SetIntensity(0.f);
 				L->SetLightColor(I == static_cast<int32>(EA9Building::Greenhouse) ? FLinearColor(1.f, 0.86f, 0.90f) : FLinearColor(1.f, 0.90f, 0.76f));
 				L->SetAttenuationRadius(Long > 0.0 ? 900.f : 760.f);
@@ -373,7 +374,7 @@ FString AA9BaseSite::CheckPlan(int32 I, const FVector& At, float Yaw, FVector& O
 		const FA9BaseBuilding& B = Rec().Buildings[k];
 		if (!B.State || k == I) { continue; }
 		const bool bPad = bDropPlan || I == static_cast<int32>(EA9Building::Landing) || k == static_cast<int32>(EA9Building::Landing);
-		const double Need = R + A9Base::Buildings()[k].RadiusM * 100.0 + (bPad ? 3200.0 : 650.0);
+		const double Need = R + A9Base::Buildings()[k].RadiusM * 100.0 + (bPad ? 3200.0 : 800.0);
 		if (FVector::Dist2D(At, B.At) < Need) { return FString::Printf(TEXT("Move %.0f m away from %s"), (Need - FVector::Dist2D(At, B.At)) * 0.01 + 1.0, A9Base::Buildings()[k].Code); }
 		if (k == static_cast<int32>(EA9Building::Power) && B.State >= static_cast<uint8>(EA9BuildState::Staked))
 		{
@@ -734,6 +735,23 @@ void AA9BaseSite::AddKeepOut(TArray<TPair<FVector, double>>& Out) const
 // Astronotla etkileşim
 // ---------------------------------------------------------------------------
 
+int32 AA9BaseSite::ServiceJob(const FVector& P) const
+{
+	// Bekleyen iş kapıdan önce gelir: bir yapının hizmet noktası komşunun hava kilidine yakınsa aynı tuş kapıyı açıp kapatıyordu.
+	int32 Best = -1;
+	double Near = 230.0;
+	for (int32 i = 0; i < A9Base::N; ++i)
+	{
+		const FA9BaseBuilding& X = Rec().Buildings[i];
+		const FVector L = Local(i, P);
+		if (A9Base::Buildings()[i].bPressurised && Is(X, EA9BuildState::Running) && L.X < A9Base::Buildings()[i].DoorM * 100.0 + 8.0 && L.Size2D() < A9Base::Buildings()[i].RadiusM * 100.0) { return -1; }   // içeride ya da kilitte
+		const bool bWaits = X.Fault || Is(X, EA9BuildState::Connected) || (Is(X, EA9BuildState::Fitted) && bReel) || (Is(X, EA9BuildState::Shell) && A9Base::CanUnpack(Rec(), i).IsEmpty());
+		const double D = FVector::Dist2D(L, Service(i));
+		if (bWaits && D < Near) { Near = D; Best = i; }
+	}
+	return Best;
+}
+
 FString AA9BaseSite::Prompt(const FVector& P) const
 {
 	if (HasInput()) { return FString(); }
@@ -744,13 +762,15 @@ FString AA9BaseSite::Prompt(const FVector& P) const
 	{
 		if ((C.State == static_cast<uint8>(EA9CrateState::Delivered) || C.State == static_cast<uint8>(EA9CrateState::OnGround)) && FVector::Dist2D(P, C.At) < 300.0) { return FString::Printf(TEXT("E: Check in   %s, %.0f kg"), A9Base::Items()[C.Item].Name, A9Base::Items()[C.Item].Kg); }
 	}
-	for (int32 i = 0; i < A9Base::N; ++i)
+	const int32 Job = ServiceJob(P);
+	for (int32 n = Job >= 0 ? -1 : 0; n < A9Base::N; ++n)
 	{
+		const int32 i = n < 0 ? Job : n;
 		const FA9BaseBuilding& X = B.Buildings[i];
 		if (!AtLeast(X, EA9BuildState::Shell)) { continue; }
 		const FA9BuildingSpec& S = A9Base::Buildings()[i];
 		const FVector L = Local(i, P);
-		if (S.bPressurised && Is(X, EA9BuildState::Running))
+		if (n >= 0 && S.bPressurised && Is(X, EA9BuildState::Running))
 		{
 			const double D = S.DoorM * 100.0;
 			const bool bTunnel = L.X > D - LockLen && L.X < D + 8.0 && FMath::Abs(L.Y) < 110.0;
@@ -808,13 +828,15 @@ bool AA9BaseSite::Use(const FVector& P)
 		Save(true);
 		return true;
 	}
-	for (int32 i = 0; i < A9Base::N; ++i)
+	const int32 Job = ServiceJob(P);
+	for (int32 n = Job >= 0 ? -1 : 0; n < A9Base::N; ++n)
 	{
+		const int32 i = n < 0 ? Job : n;
 		FA9BaseBuilding& X = B.Buildings[i];
 		if (!AtLeast(X, EA9BuildState::Shell)) { continue; }
 		const FA9BuildingSpec& S = A9Base::Buildings()[i];
 		const FVector L = Local(i, P);
-		if (S.bPressurised && Is(X, EA9BuildState::Running))
+		if (n >= 0 && S.bPressurised && Is(X, EA9BuildState::Running))
 		{
 			const double D = S.DoorM * 100.0;
 			if (L.X > D - LockLen && L.X < D + 8.0 && FMath::Abs(L.Y) < 110.0) { const bool bToAir = Lock[i] < 0.5f; WantIn[i] = bToAir; WantOut[i] = !bToAir; return true; }

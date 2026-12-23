@@ -21,6 +21,7 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
+#include "Horizon/A9FarTerrain.h"
 #include "Living/A9LunarMemory.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/App.h"
@@ -240,6 +241,7 @@ void UA9LivingMoonSubsystem::Rebuild(int32 SkipId, int32 LiveRoverId)
 	Remains->SetActorLocation(BaseHome);
 	Steps = MakePrints(Remains, false);
 	Wheels = MakePrints(Remains, true);
+	if (A9FarTerrain::IsFar(World)) { return; }   // uzak yüz: yakın yüzün eski yerleri ve cihazları burada değildir
 	PlaceFinds();
 	for (int32 i = 0; i < FindAt.Num(); ++i)
 	{
