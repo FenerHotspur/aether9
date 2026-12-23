@@ -23,4 +23,26 @@ try:
                 for g in fs:
                     if g.endswith(('.h','.cpp','.uplugin','.cs')) and 'Intermediate' not in r: open(O+g+'.txt','wb').write(open(r+'/'+g,'rb').read());R.setdefault('kaynak',[]).append(g)
 except Exception: R['hata'].append(traceback.format_exc())
+# Konuşma için yalnız okunan denetim: Windows sürümü, kurulu sesler, tanıyıcılar, mikrofonlar
+try:
+    import winreg as W
+    def alt(kok,yol):
+        try: k=W.OpenKey(kok,yol)
+        except OSError: return []
+        o=[];i=0
+        while True:
+            try: o.append(W.EnumKey(k,i));i+=1
+            except OSError: return o
+    def deger(kok,yol,ad):
+        try: return W.QueryValueEx(W.OpenKey(kok,yol),ad)[0]
+        except OSError: return None
+    M=W.HKEY_LOCAL_MACHINE;C={}
+    n=r'SOFTWARE\Microsoft\Windows NT\CurrentVersion';C['windows']=[deger(M,n,x) for x in('ProductName','DisplayVersion','CurrentBuild')]
+    for ad,y in(('ses',r'SOFTWARE\Microsoft\Speech\Voices\Tokens'),('ses_onecore',r'SOFTWARE\Microsoft\Speech_OneCore\Voices\Tokens'),('taniyici',r'SOFTWARE\Microsoft\Speech\Recognizers\Tokens'),('taniyici_onecore',r'SOFTWARE\Microsoft\Speech_OneCore\Recognizers\Tokens')):
+        C[ad]=[[t,deger(M,y+'\\'+t,'')] + [deger(M,y+'\\'+t+r'\Attributes','Language')] for t in alt(M,y)]
+    y=r'SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio\Capture'
+    C['mikrofon']=[[deger(M,y+'\\'+t+r'\Properties','{a45c254e-df1c-4efd-8020-67d146a850e0},2'),deger(M,y+'\\'+t+r'\Properties','{b3f8fa53-0004-438e-9003-51a46e139bfc},6'),deger(M,y+'\\'+t,'DeviceState')] for t in alt(M,y)]
+    C['mikrofon_izni']=deger(W.HKEY_CURRENT_USER,r'Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone','Value')
+    R['konusma']=C
+except Exception: R['hata'].append(traceback.format_exc())
 R['bitti']=True;json.dump(R,open(P+'Saved/A9_SS_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)

@@ -43,6 +43,7 @@
 #include "Engine/StaticMesh.h"
 #include "Industry/A9Geology.h"
 #include "Industry/A9Works.h"
+#include "Talk/A9TalkMind.h"
 #include "Audio/A9SoundscapeSubsystem.h"
 #include "HAL/FileManager.h"
 #include "Cinematics/A9FilmSubsystem.h"
@@ -591,6 +592,8 @@ namespace
 							for (const TCHAR* N : { TEXT("Vantilator"), TEXT("O2Pompa"), TEXT("Sogutma"), TEXT("Evirici"), TEXT("Jiro"), TEXT("Bilgisayar"), TEXT("Besleme"), TEXT("Role_1"), TEXT("Role_2"), TEXT("Role_3"), TEXT("Kesici"), TEXT("GucGitti") }) { Waves += LoadObject<UObject>(nullptr, *FString::Printf(TEXT("/Game/_Project/Audio/A9/Makine/SW_SS_%s.SW_SS_%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet) ? 1 : 0; }
 							X.Check(TEXT("kokpit sesleri: on iki ses, arkadaki boguk"), Waves == 12 && Front > Side && Side > Rear && Rear > 3000.f, FString::Printf(TEXT("%d ses, on %.0f yan %.0f arka %.0f Hz"), Waves, Front, Side, Rear));
 						}
+						FString TalkText; const bool bTalkOk = A9Talk::SelfTest(TalkText);
+						X.Check(TEXT("Houston: uc dilde sorular, gercek veri, hafiza"), bTalkOk, TalkText);
 						FString YardText; const bool bYardOk = A9Yard::SelfTest(YardText);
 						X.Check(TEXT("ITV-01: sekiz parca, yakit, denemeler, elle birlestirme"), bYardOk, YardText);
 						FString WorksText; const bool bWorksOk = A9Works::SelfTest(WorksText);
