@@ -1,6 +1,14 @@
 AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development)
 ==============================================================================
 
+YENI: DEMO v24 (23 ARALIK 2026)
+  Yeni kariyer   Play Game: basvuru formu (ad, ulke, gecmis), sonra ilk gun (karanlik kokpit). Acelesi olan: Quick Start.
+  Murettebat     Play Game > Crew Selection Center. Q / E (LB / RB) sayfa. Sec, imzala, egit, sertifika ver; sonra ekip seninle ucar.
+                 F (X) suzgec, bosalt ya da usta. Enter (A) onayla. Us kuruluysa gunleri us ilerletir.
+  Eller          Yalniz bir seye uzanirken, basarken ya da tasirken gorunur.
+  Asiri yuk      Pompa zorlaninca Houston uyarir; sigortayi neden kapatmadigini bul, sonra Bara B'yi ac.
+  Saglik         Ay ussu panosu (B) > Crew health: uyku, egzersiz, dozimetre.
+
 BASLATMA
   Aether9.exe dosyasina cift tikla (A9_Demo_Kokpit haritasi). Once ANA MENU acilir:
   Play Game > New Mission gorevi yorungeden baslatir; Mission Select > Final Approach 900 m'den baslatir. Menusuz dogrudan baslatmak icin:  Aether9.exe /Game/_Project/Maps/A9_Demo_Kokpit -A9Menu=0

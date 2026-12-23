@@ -59,7 +59,7 @@ public class Aether9 : ModuleRules
 		string Whisper = Path.GetFullPath(Path.Combine(ModuleDirectory, "..", "..", "ThirdParty", "Whisper"));
 		if (Target.Platform == UnrealTargetPlatform.Win64 && Directory.Exists(Whisper))
 		{
-			foreach (string One in Directory.GetFiles(Whisper)) { RuntimeDependencies.Add(One, StagedFileType.NonUFS); }
+			foreach (string One in Directory.GetFiles(Whisper)) { if (!One.EndsWith("ggml-base-q5_1.bin")) RuntimeDependencies.Add(One, StagedFileType.NonUFS); }
 		}
 	}
 }
