@@ -49,7 +49,7 @@ namespace
 	constexpr float TestSeconds = 9.f, LockSeconds = 4.f;
 
 	TAutoConsoleVariable<int32> CVarBasePilot(TEXT("a9.UsPilot"), 0, TEXT("Test: üssü baştan sona kuran pilot."));
-	TAutoConsoleVariable<float> CVarEarthshine(TEXT("a9.DunyaIsigi"), 0.012f, TEXT("Ay gecesinde Dünya ışığı, güneşe oran. Gerçek oran yaklaşık on binde birdir; burada göz alışması yerine geçer."));
+	TAutoConsoleVariable<float> CVarEarthshine(TEXT("a9.DunyaIsigi"), 0.022f, TEXT("Ay gecesinde Dünya ışığı, güneşe oran. Gerçek oran yaklaşık on binde birdir; burada göz alışması yerine geçer."));
 	TAutoConsoleVariable<float> CVarBaseLight(TEXT("a9.UsIsik"), 16000.f, TEXT("Üs iç ışıkları (lüks)."));
 
 	bool Is(const FA9BaseBuilding& B, EA9BuildState S) { return B.State == static_cast<uint8>(S); }
@@ -1115,7 +1115,9 @@ void AA9BaseSite::TickSun(float Dt)
 	{
 		const UA9LivingMoonSubsystem* M = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
 		const FVector Earth = M ? M->EarthDirection() : FVector(0.6, 0.0, 0.8);
-		SunLight->SetWorldRotation((-Earth).Rotation());
+		// Sahnedeki Dünya kadraj için ufka yakın durur; ışığı üssün gerçek yerindeki yükseklikten gelir (26 K, 4 D: yaklaşık 64 derece).
+		const double High = FMath::RadiansToDegrees(FMath::Asin(FMath::Cos(FMath::DegreesToRadians(A9Calendar::BaseLat)) * FMath::Cos(FMath::DegreesToRadians(A9Calendar::BaseLon))));
+		SunLight->SetWorldRotation(FRotator(-High, (-Earth).Rotation().Yaw, 0.0));
 		SunLight->SetIntensity(SunPower0 * CVarEarthshine.GetValueOnGameThread() * static_cast<float>(FMath::SmoothStep(0.0, 1.5, -0.27 - Up)));
 		SunLight->SetLightColor(FLinearColor(0.66f, 0.80f, 1.f));
 	}
@@ -1175,7 +1177,7 @@ void AA9BaseSite::HealthTest(const TArray<FString>& Args)
 	FA9HealthRecord& H = A9LunarMemory::Get().Health;
 	A9Health::Init(H);
 	if (Args.Num() > 2 && Args[1] == TEXT("firtina")) { A9Health::ForceStorm(A9Ops::Today(Rec()) + 0.01, FCString::Atof(*Args[2])); }
-	else if (Args.Num() > 2 && Args[1] == TEXT("gun")) { const float D = FCString::Atof(*Args[2]); for (FA9Body& X : H.Crew) { A9Health::Live(X, EA9Place::MoonBase, D * 24.f, H.ExerciseHalfHours * 0.5f, H.SleepHours); } }
+	else if (Args.Num() > 2 && Args[1] == TEXT("gun")) { const float D = FCString::Atof(*Args[2]); for (FA9Body& X : H.Crew) { for (int32 h = 0; h < D * 24.f; h += 6) { A9Health::Live(X, EA9Place::MoonBase, 6.f, H.ExerciseHalfHours * 0.5f, H.SleepHours); } } }
 	else if (Args.Num() > 1 && Args[1] == TEXT("sayfa")) { OpenPanel(EPanel::Health); }
 	const FA9Body& X = H.Crew[0];
 	UE_LOG(LogA9BaseSite, Display, TEXT("[A9] SAGLIK: %.1f gün, kemik %.2f kas %.2f kondisyon %.2f plazma %.2f uyku %.1f | %.2f mGy %.2f mSv | fırtına %.1f (son %.1f) mGy-Eq | egzersiz %.1f uyku %d"),

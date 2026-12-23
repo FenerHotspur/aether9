@@ -101,7 +101,7 @@ void A9Health::Live(FA9Body& B, EA9Place P, float Hours, float ExerciseH, float 
 	B.Plasma = Toward(B.Plasma, 13.f * Unload, Hours, bHome ? 48.f : 24.f);
 	// Uyku: ayrılan sürenin yaklaşık %75'i uykudur (8,5 saatte 6). Gereken 7 saat alınır; açık yavaş kapanır.
 	const float Slept = FMath::Max(0.f, SleepH) * (bHome ? 0.88f : 0.75f);
-	B.SleepDebt = FMath::Clamp(B.SleepDebt + (7.f - Slept) * Hours / 24.f - (B.SleepDebt > 0.f ? 0.06f * B.SleepDebt * Hours / 24.f : 0.f), 0.f, 40.f);
+	B.SleepDebt = FMath::Clamp(B.SleepDebt + (7.f - Slept) * Hours / 24.f - (B.SleepDebt > 0.f ? 0.12f * B.SleepDebt * Hours / 24.f : 0.f), 0.f, 40.f);
 }
 
 void A9Health::Belts(FA9Body& B) { B.AbsorbedMGy += 1.5f; B.EquivalentMSv += 1.5f; }      // Apollo görev ortalamaları 1,6-11,4 mGy; proton ve elektron için kalite katsayısı 1 alındı

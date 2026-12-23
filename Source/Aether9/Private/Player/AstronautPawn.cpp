@@ -679,6 +679,14 @@ void AAstronautPawn::HandleHoldPanelCompleted(const FInputActionValue& Value)
 	RefreshControlMode();
 }
 
+bool AAstronautPawn::AimHeadAt(const FVector& WorldPoint)
+{
+	float Y = 0.f, P = 0.f;
+	if (!ComputeHeadAnglesTo(WorldPoint, Y, P)) { return false; }
+	HeadYaw = Y; HeadPitch = P; bRecentering = false; SmoothedLook = FVector2D::ZeroVector;
+	return true;
+}
+
 void AAstronautPawn::HandleTogglePanelLock(const FInputActionValue& Value)
 {
 	SetPanelLocked(!bPanelLocked);

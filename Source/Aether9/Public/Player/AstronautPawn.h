@@ -98,6 +98,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Astronaut|Flight")
 	float GetThrottleDecreaseInput() const { return bSuppressThrottle ? 0.f : ThrottleDecreaseRaw; }
 
+	/** Sınama: başı bu noktaya çevirir. */
+	bool AimHeadAt(const FVector& WorldPoint);
+
 	// ---- Etkileşim ----
 	UFUNCTION(BlueprintPure, Category = "Astronaut|Interaction")
 	AActor* GetFocusedInteractable() const { return FocusedActor.Get(); }

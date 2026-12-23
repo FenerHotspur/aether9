@@ -106,6 +106,14 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Cockpit|Switch")
 	ECockpitSwitchType GetSwitchType() const { return SwitchType; }
 
+	/** Eller için: hareketli parça, kapak, hareket ekseni (dünya uzayı, artan değer yönünde) ve değer aralığı. */
+	UStaticMeshComponent* GetMovingMesh() const { return MovingMesh; }
+	UStaticMeshComponent* GetGuardMesh() const { return bHasGuard ? GuardMesh.Get() : nullptr; }
+	FVector GetMotionAxisWorld() const;
+	bool IsGuardMoving() const { return bHasGuard && GuardAlpha > 0.01f && GuardAlpha < 0.99f; }
+	float GetRestValue() const { return RestValue; }
+	float GetActuatedValue() const { return ActuatedValue; }
+
 	/** Hareketli parcanin su anki degeri (derece ya da cm) - test ve dogrulama icin. */
 	UFUNCTION(BlueprintPure, Category = "Cockpit|Switch")
 	float GetVisualValue() const { return CurrentValue; }

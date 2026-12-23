@@ -366,6 +366,12 @@ float ABaseCockpitSwitch::ValueForPosition(int32 Position) const
 	return FMath::Lerp(RestValue, ActuatedValue, Alpha);
 }
 
+FVector ABaseCockpitSwitch::GetMotionAxisWorld() const
+{
+	const FVector Local = InitialRelativeQuat.RotateVector(MotionAxis.GetSafeNormal(UE_SMALL_NUMBER, FVector::UpVector));
+	return (MovingMesh && MovingMesh->GetAttachParent() ? MovingMesh->GetAttachParent()->GetComponentTransform() : GetActorTransform()).TransformVectorNoScale(Local).GetSafeNormal() * (ActuatedValue >= RestValue ? 1.0 : -1.0);
+}
+
 void ABaseCockpitSwitch::ApplyVisual(float Value)
 {
 	if (!MovingMesh)
