@@ -222,7 +222,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UA9CodexWidget> Codex;
 	/** Bir kez kurulan yazılar: dil değişince yeniden çevrilir. */
 	TArray<TPair<TWeakObjectPtr<UTextBlock>, FString>> Standing;
-	UTextBlock* Fix(UTextBlock* T, const TCHAR* English) { Standing.Emplace(T, English); return T; }
+	UTextBlock* Fix(UTextBlock* T, const TCHAR* English);
 	UPROPERTY(Transient) TObjectPtr<UA9LetterWidget> Letter;
 	UPROPERTY(Transient) TObjectPtr<UA9CareerWidget> Personnel;
 	/** Brifing ve arşivde sessiz klip kutusu. */

@@ -113,8 +113,9 @@ Mars at departure|Mars ved afgang|Ayrılışta Mars
 The cheapest path is half an ellipse|Den billigste bane er en halv ellipse|En ucuz yol yarım elipstir
 Lowest and highest ground temperatures|Jordens laveste og højeste temperatur|En düşük ve en yüksek zemin sıcaklığı
 Thrust needed to hold up the same ship|Kraft til at holde det samme skib oppe|Aynı gemiyi havada tutacak itki
-Upper stage: crew, computer, ascent engine|Øverst: besætning, computer, startmotor|Üst: mürettebat, bilgisayar, kalkış motoru
-Lower stage:|Nederst:|Alt:
+Upper stage|Øverste trin|Üst kademe
+crew, computer, ascent engine|besætning, computer, startmotor|mürettebat, bilgisayar, kalkış motoru
+Lower stage|Nederste trin|Alt kademe
 descent engine, tanks|landingsmotor, tanke|iniş motoru, tanklar
 Contact probe|Føler|Temas sondası
 Engine nozzle|Motorens dyse|Motor lülesi

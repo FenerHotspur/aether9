@@ -691,17 +691,18 @@ L 210 470 210 530
 L 690 470 690 530
 B 300 170 50 40
 B 550 170 50 40
-A 760 180 560 190
-T 768 170 16 0 Upper stage: crew, computer, ascent engine
-A 760 300 574 300
-T 768 290 16 0 Lower stage:
-T 768 312 16 0 descent engine, tanks
+A 640 130 552 170
+T 650 92 16 0 Upper stage
+T 650 116 15 0 crew, computer, ascent engine
+A 640 290 574 290
+T 650 270 16 0 Lower stage
+T 650 294 15 0 descent engine, tanks
 A 130 190 298 190
 T 124 180 16 1 Thrusters
 A 130 500 206 500
 T 124 490 16 1 Contact probe
-A 760 390 500 390
-T 768 380 16 0 Engine nozzle
+A 640 410 502 392
+T 650 400 16 0 Engine nozzle
 T 40 24 16 0 The lander, front view
 = engine
 B 60 90 190 90 Oxidizer tank
@@ -1070,7 +1071,7 @@ C 520 150 34 0 180
 T 520 108 14 0.5 Crater
 T 40 24 16 0 The lower layer is usually the older one
 = timeline
-Z
+Z 0 0
 = history
 L 60 281 850 281
 C 90 281 6

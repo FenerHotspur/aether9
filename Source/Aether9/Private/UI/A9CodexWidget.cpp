@@ -60,7 +60,14 @@ struct UA9CodexWidget::FPen
 		F.LetterSpacing = Spacing;
 		return F;
 	}
-	static float Width(const FString& T, const FSlateFontInfo& F) { return static_cast<float>(FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(T, F, 1.f).X); }
+	/** Ekrandaki gerçek boyda ölçer: küçük pencerede harfler yuvarlanır, birim ölçekte ölçmek satırı taşırır. */
+	float Width(const FString& T, const FSlateFontInfo& F) const
+	{
+		const float K = FMath::Max(S * G.GetAccumulatedLayoutTransform().GetScale(), 0.1f);
+		return static_cast<float>(FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(T, F, K).X) / K;
+	}
+	/** Sığacak en büyük punto (en az 10). */
+	float Fit(const FString& T, float Px, float MaxW) const { const float W = Width(A9Language::T(T), Font(Px, false, 0)); return W > MaxW ? FMath::Max(Px * MaxW / W, 10.f) : Px; }
 	/** Çevrilmiş yazıyı basar. Align: 0 sol, 0.5 orta, 1 sağ. */
 	float Raw(float X, float Y, FString Str, float Px, const FLinearColor& C, bool bMedium = false, int32 Spacing = 0, float Align = 0.f, float MaxW = 0.f) const
 	{
@@ -309,7 +316,10 @@ void UA9CodexWidget::PaintDiagram(FPen& P, const FA9CodexEntry& E, float X, floa
 	auto Label = [&](float Ax, float Ay, float Px, float Align, const FString& T, const FLinearColor& C, float MaxW = 0.f)
 	{
 		const FVector2f Q = At(Ax, Ay);
-		P.Text(Q.X, Q.Y, T, FMath::Max(Px * K, 11.f), C * Fade, false, 0, Align, MaxW * K);
+		// Çerçeveden taşmasın: hizaya göre kalan yer
+		const float Room = MaxW > 0.f ? MaxW * K : (Align < 0.25f ? 888.f - Ax : (Align > 0.75f ? Ax - 12.f : 2.f * FMath::Min(Ax, 900.f - Ax) - 16.f)) * K;
+		const float Size = P.Fit(T, FMath::Max(Px * K, 11.f), Room);
+		P.Text(Q.X, Q.Y + (FMath::Max(Px * K, 11.f) - Size) * 0.6f, T, Size, C * Fade, false, 0, Align);
 	};
 	if (E.Diagram.StartsWith(TEXT("globe")))
 	{
@@ -364,7 +374,7 @@ void UA9CodexWidget::PaintDiagram(FPen& P, const FA9CodexEntry& E, float X, floa
 			{
 				const FVector2f Q = At(N[0], N[1]);
 				P.Frame(Q.X, Q.Y, N[2] * K, N[3] * K, C, 1.5f);
-				if (!M.Text.IsEmpty() && !bSmall) { Label(N[0] + N[2] * 0.5f, N[1] + N[3] * 0.5f - 11.f, 16.f, 0.5f, M.Text, T, N[2] - 8.f); }
+				if (!M.Text.IsEmpty() && !bSmall) { Label(N[0] + N[2] * 0.5f, N[1] + N[3] * 0.5f - 11.f, 16.f, 0.5f, M.Text, T, N[2] - 14.f); }
 			}
 			break;
 		case TEXT('F'): if (N.Num() >= 4) { const FVector2f Q = At(N[0], N[1]); P.Rect(Q.X, Q.Y, N[2] * K, N[3] * K, CxAmber * FLinearColor(1.f, 1.f, 1.f, (N.Num() > 4 ? N[4] : 0.3f) * Alpha)); } break;

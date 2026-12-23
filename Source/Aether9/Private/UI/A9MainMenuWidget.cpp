@@ -184,6 +184,8 @@ FSlateFontInfo UA9MainMenuWidget::Font(float Size, bool bMedium, int32 Spacing) 
 	return Info;
 }
 
+UTextBlock* UA9MainMenuWidget::Fix(UTextBlock* T, const TCHAR* English) { Standing.Emplace(T, English); return T; }
+
 UTextBlock* UA9MainMenuWidget::MakeText(const FString& Text, const FSlateFontInfo& InFont, const FLinearColor& Color)
 {
 	UTextBlock* T = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass());
@@ -1275,7 +1277,6 @@ void UA9MainMenuWidget::ActivateSelected()
 		BriefIndex = FMath::Max(UA9MissionProgram::Find(UA9MissionProgram::Career()[CareerIndex].MissionId), 0);
 		OpenPanel(EA9MenuPanel::Briefing);
 		break;
-	case I::Library: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Library); break;
 	case I::Library: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Library); break;
 	case I::Codex: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Codex); break;
 	case I::Archive: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Archive); break;

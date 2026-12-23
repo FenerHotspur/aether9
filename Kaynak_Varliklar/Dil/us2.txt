@@ -1,0 +1,159 @@
+; Ay üssü 2: Dark Horizon şartları, arka yüz sahası, işleme tesisi
+* works|* kører|* çalışıyor
+Lunar base|Månebase|Ay üssü
+# of 3 buildings working|# af 3 bygninger kører|# / 3 yapı çalışıyor
+Living quarters and air|Beboelse og luft|Yaşam alanı ve hava
+Air pressure # of # kPa|Lufttryk # af # kPa|Hava basıncı # / # kPa
+Air, water and food for the crew|Luft, vand og mad til besætningen|Mürettebata hava, su ve yiyecek
+Stores low: oxygen #, water # kg, food # days|Lavt lager: ilt #, vand # kg, mad # dage|Stok az: oksijen #, su # kg, yiyecek # gün
+Lunar power|Strøm på Månen|Ay'da elektrik
+# kW made, # used, battery #%|# kW lavet, # brugt, batteri #%|# kW üretim, # kullanım, akü %#
+Orbital station|Rumstation|Yörünge istasyonu
+Meridian not visited|Meridian er ikke besøgt|Meridian ziyaret edilmedi
+Meridian extended, # deliveries|Meridian udvidet, # leverancer|Meridian genişledi, # teslimat
+Stow one full delivery at Meridian|Stuv en hel leverance på Meridian|Meridian'a tam bir teslimat yerleştir
+Refueling in orbit|Tankning i kredsløb|Yörüngede yakıt ikmali
+# of 5.0 t pumped at Meridian|# af #2 t pumpet på Meridian|Meridian'da # / #2 t pompalandı
+Cargo from Earth to the Moon|Fragt fra Jorden til Månen|Dünya'dan Ay'a kargo
+Lunar communications|Kommunikation på Månen|Ay haberleşmesi
+COMMS-06 needs repair|COMMS-06 skal repareres|COMMS-06 onarım istiyor
+Far-side relay satellite|Relæsatellit til bagsiden|Arka yüz aktarma uydusu
+Order it from Earth|Bestil den fra Jorden|Dünya'dan iste
+Science set and field camp|Måleudstyr og feltlejr|Bilim seti ve saha kampı
+The field camp is missing|Feltlejren mangler|Saha kampı eksik
+Order both from Earth|Bestil begge fra Jorden|İkisini de Dünya'dan iste
+Lander and rover proven|Fartøj og månebil afprøvet|Araç ve Ay aracı denendi
+Land softly and fly back to orbit once|Land blødt, og flyv tilbage i kredsløb én gang|Bir kez yumuşak in ve yörüngeye dön
+Lander proven. Rover # of 300 m|Fartøj afprøvet. Månebil # af #2 m|Araç denendi. Ay aracı # / #2 m
+Delivered. Test it at the base board|Leveret. Prøv den ved basetavlen|Teslim edildi. Üs panosunda dene
+Testing: # of # h|Prøves: # af # t|Deneniyor: # / # sa
+Tested and ready|Afprøvet og klar|Denendi ve hazır
+Day #: Operation Dark Horizon authorized|Dag #: Operation Dark Horizon godkendt|#. gün: Dark Horizon Harekâtı onaylandı
+COMING AROUND THE MOON|på vej rundt om Månen|Ay'ın çevresinden dolanılıyor
+NO SIGNAL FROM EARTH|intet signal fra Jorden|Dünya'dan sinyal yok
+BEHIND THE MOON|bag Månen|Ay'ın arkasında
+EARTH SIGNAL #%|signal fra Jorden #%|Dünya sinyali %#
+EARTH SETS IN *|Jorden går ned om *|Dünya'nın batışına *
+ENTER: RELEASE THE RELAY SATELLITE|Enter: slip relæsatellitten|Enter: aktarma uydusunu bırak
+RELAY RELEASED|relæet er sluppet|uydu bırakıldı
+RELAY SIGNAL #%|relæsignal #%|aktarma sinyali %#
+IT SEES THE MOON AND THE EARTH|det ser både Månen og Jorden|hem Ay'ı hem Dünya'yı görüyor
+The beat|Slagene|Vuruşlar
+Found. Sunlight cracks a buried slab of melt rock|Fundet. Sollys får en begravet plade af smeltet sten til at revne|Bulundu. Güneş ışığı gömülü erimiş kaya levhasını çatlatıyor
+Source not found|Kilden er ikke fundet|Kaynak bulunamadı
+Brought home|Bragt hjem|Eve getirilen
+# of # kg, science #|# af # kg, videnskab #|# / # kg, bilim #
+In the boxes|I kasserne|Kutularda
+Nothing|Intet|Hiçbir şey
+Sent by relay|Sendt via relæet|Uyduyla gönderilen
+Left working|Efterladt i drift|Çalışır bırakılan
+# of 7 instruments, # seismometers|# af 7 instrumenter, #3 seismometre|# / 7 aygıt, #3 sismometre
+Basin floor soil|Jord fra bassinets bund|Havza tabanı toprağı
+Fine soil beside the lander|Fin jord ved fartøjet|Aracın yanındaki ince toprak
+Dark basalt|Mørk basalt|Koyu bazalt
+Lava that filled the basin later|Lava, der senere fyldte bassinet|Havzayı sonradan dolduran lav
+Bright ejecta|Lyst udkast|Parlak saçıntı
+Thrown here by a younger impact|Kastet hertil af et yngre nedslag|Daha genç bir çarpmanın savurduğu
+Green glass beads|Grønne glasperler|Yeşil cam boncuklar
+Frozen drops from deep below the crust|Frosne dråber dybt under skorpen|Kabuğun derininden donmuş damlalar
+Layered melt rock|Lagdelt smeltet sten|Katmanlı erimiş kaya
+Cut from the buried slab itself|Skåret af selve pladen|Gömülü levhanın kendisinden kesildi
+Drill core, 2.4 m|Borekerne, 2,4 m|Karot, 2,4 m
+Every layer in its true order|Hvert lag i den rigtige rækkefølge|Her katman gerçek sırasında
+Seismic recorder|Seismisk optager|Sismik kaydedici
+The full record. Only a part went out by radio|Hele optagelsen. Kun en del blev sendt med radio|Kaydın tamamı. Telsizle yalnız bir bölümü gitti
+Radio telescope tape|Bånd fra radioteleskopet|Radyo teleskop bandı
+Hours of sky without Earth's noise|Timer af himmel uden Jordens støj|Dünya gürültüsü olmadan saatlerce gökyüzü
+Camera magazines|Filmkassetter|Film kasetleri
+The first pictures of the ground from up close|De første nære billeder af jorden|Zeminin ilk yakın görüntüleri
+Drill motor|Boremotor|Matkap motoru
+Engineers want to see how it wore|Ingeniørerne vil se sliddet|Mühendisler nasıl aşındığını görmek istiyor
+No ground here|Ingen jord her|Burada zemin yok
+The equipment is on the rover. Bring it closer|Udstyret er på månebilen. Kør den tættere på|Donanım Ay aracında. Yaklaştır
+Too steep here: # of # degrees|For stejlt her: # af # grader|Burası çok dik: # / # derece
+Too close to the lander. Lift-off would blow it over|For tæt på fartøjet. Starten ville vælte det|Araca çok yakın. Kalkış onu devirir
+Too close to the last seismometer. Go # m farther|For tæt på det sidste seismometer. Gå # m længere|Son sismometreye çok yakın. # m daha git
+Drill beside the buried slab|Bor ved siden af den begravede plade|Gömülü levhanın yanında del
+Drilling|Borer|Deliniyor
+# of 2.4 m|# af #2 m|# / #2 m
+E: Point the antenna|E: Ret antennen|E: Anteni yönelt
+Signal #%|Signal #%|Sinyal %#
+E: Collect *|E: Saml *|E: Topla: *
+E: Cut a piece of the layered rock|E: Skær et stykke af den lagdelte sten|E: Katmanlı kayadan parça kes
+E: Look closely at the rock|E: Se nøje på stenen|E: Kayaya yakından bak
+E: Start the drill|E: Start boret|E: Matkabı çalıştır
+the relay antenna|relæantennen|aktarma anteni
+the solar panel|solpanelet|güneş paneli
+the seismometer|seismometret|sismometre
+the second seismometer|det andet seismometer|ikinci sismometre
+the third seismometer|det tredje seismometer|üçüncü sismometre
+the radio telescope|radioteleskopet|radyo teleskop
+telescope antenna #|teleskopantenne #|teleskop anteni #
+the shelter|lyet|sığınak
+the sample chest|prøvekassen|örnek sandığı
+the core drill|kerneboret|karot matkabı
+E: Set up * here|E: Stil * op her|E: Buraya kur: *
+E: Choose what to bring home|E: Vælg, hvad der skal med hjem|E: Eve götürüleceği seç
+E: Choose what to bring home, or keep working|E: Vælg, hvad der skal med hjem, eller arbejd videre|E: Eve götürüleceği seç ya da çalışmayı sürdür
+Choose what to bring home first|Vælg først, hvad der skal med hjem|Önce eve götürüleceği seç
+Layers of melted rock, laid down in a single day|Lag af smeltet sten, lagt på en enkelt dag|Tek günde oluşmuş erimiş kaya katmanları
+Keep clear of the drill string|Hold afstand til borestangen|Matkap milinden uzak dur
+Antenna up. Now point it at the relay: northwest, about 41 degrees high|Antennen er oppe. Ret den mod relæet: nordvest, cirka 41 grader oppe|Anten kuruldu. Uyduya yönelt: kuzeybatı, yaklaşık 41 derece yukarı
+Power on. The Sun does not move much here: one lunar day lasts 29 Earth days|Der er strøm. Solen flytter sig næsten ikke her: et månedøgn varer 29 jorddøgn|Elektrik var. Güneş burada pek kıpırdamaz: bir Ay günü 29 Dünya günü sürer
+Seismometer running. Something is knocking|Seismometret kører. Noget banker|Sismometre çalışıyor. Bir şey vuruyor
+Second station: source # m away. Two circles cross in two places|Anden station: kilden er # m væk. To cirkler krydser to steder|İkinci istasyon: kaynak # m uzakta. İki çember iki yerde kesişir
+Source found: # m from here, within # m|Kilden er fundet: # m herfra, inden for # m|Kaynak bulundu: buradan # m, # m payla
+The three stations stand in one line. Set this one up to the side|De tre stationer står på linje. Stil denne til siden|Üç istasyon aynı çizgide. Bunu yana kur
+Listening. For the first time, no radio from Earth reaches the receiver|Lytter. For første gang når ingen radio fra Jorden modtageren|Dinliyor. İlk kez alıcıya Dünya'dan telsiz ulaşmıyor
+Shelter tight. It gives you air for a longer stay|Lyet er tæt. Det giver luft til et længere ophold|Sığınak sızdırmaz. Daha uzun kalman için hava verir
+Drill level. Start it when you are ready|Boret står lige. Start det, når du er klar|Matkap düzgün. Hazır olunca çalıştır
+A slab of ancient melt rock. Sunlight warms its edge, the buried part stays cold, and it cracks|En plade af ældgammel smeltet sten. Sollys varmer kanten, den begravede del er kold, og den revner|Çok eski bir erimiş kaya levhası. Güneş kenarını ısıtır, gömülü bölümü soğuk kalır ve çatlar
+Set up the relay antenna on open ground|Stil relæantennen op på åben jord|Aktarma antenini açık araziye kur
+Point the antenna. A message is waiting|Ret antennen. En besked venter|Anteni yönelt. Bir ileti bekliyor
+Point the antenna at the relay satellite|Ret antennen mod relæsatellitten|Anteni aktarma uydusuna yönelt
+First Lunar Iron|Det første månejern|İlk Ay demiri
+First Light Metal|Det første letmetal|İlk hafif metal
+The First Paved Path|Den første flisesti|İlk taş yol
+Melt the soil|Smelt jorden|Toprağı erit
+Pull out metal grains|Træk metalkorn ud|Metal tanelerini ayır
+Molten salt|Smeltet salt|Erimiş tuz
+Bake paving slabs|Bag fliser|Yol taşı pişir
+After: *|Efter: *|Sonra: *
+Ore Map|Malmkort|Cevher haritası
+Too little aluminium here|For lidt aluminium her|Burada alüminyum çok az
+The path is finished|Stien er færdig|Yol bitti
+Site #, *|Sted #, *|Yer #, *
+Soil at the base|Jord ved basen|Üsteki toprak
+The soil melts at about 1400 C. A current splits the iron oxide. Oxygen goes to the tanks, iron sinks to the bottom.|Jorden smelter ved cirka 1400 C. Strøm spalter jernoxidet. Ilten går til tankene, jernet synker til bunds.|Toprak yaklaşık 1400 C'de erir. Akım demir oksidi ayırır. Oksijen tanklara gider, demir dibe çöker.
+A magnet lifts iron-nickel grains out of loose soil. It needs almost no power, but there is little to find.|En magnet løfter korn af jern og nikkel ud af løs jord. Den bruger næsten ingen strøm, men der er lidt at finde.|Mıknatıs gevşek topraktan demir-nikel taneleri çeker. Neredeyse hiç elektrik istemez ama bulunacak şey azdır.
+The soil stays solid in hot calcium chloride at 950 C. What is left is an alloy, not pure aluminium.|Jorden forbliver fast i varmt kalciumklorid ved 950 C. Tilbage bliver en legering, ikke rent aluminium.|Toprak 950 C'deki sıcak kalsiyum klorürde katı kalır. Geriye saf alüminyum değil, alaşım kalır.
+Hot soil sticks together below its melting point. Robots lay the slabs in front of the habitat.|Varm jord klæber sammen under sit smeltepunkt. Robotter lægger fliserne foran beboelsen.|Sıcak toprak erime noktasının altında yapışır. Robotlar taşları yaşam alanının önüne döşer.
+From 100 kg of this ore|Af 100 kg af denne malm|Bu cevherin 100 kg'ından
+Oxygen # kg|Ilt # kg|Oksijen # kg
+Iron # kg|Jern # kg|Demir # kg
+Aluminium alloy # kg|Aluminiumlegering # kg|Alüminyum alaşımı # kg
+Iron-nickel grains # kg|Korn af jern og nikkel # kg|Demir-nikel tanesi # kg
+Slabs #|Fliser #|Yol taşı #
+Power # kWh|Strøm # kWh|Elektrik # kWh
+Mission: *|Mission: *|Görev: *
+Complete|Færdig|Tamam
+Cast a spare part|Støb en reservedel|Yedek parça dök
+Build a solar panel|Byg et solpanel|Güneş paneli yap
+Make hard cutters|Lav hårde skær|Sert kesici yap
+Service the plant|Efterse anlægget|Tesise bakım yap
+# of # kg iron|# af # kg jern|# / # kg demir
+All places used|Alle pladser er brugt|Bütün yerler dolu
+# of # kg alloy|# af # kg legering|# / # kg alaşım
+Fitted|Monteret|Takıldı
+# of # kg iron-nickel|# af # kg jern og nikkel|# / # kg demir-nikel
+Not worn|Ikke slidt|Aşınmamış
+Brackets, wheels and tools are cast here. Seals and electronics still come from Earth.|Beslag, hjul og værktøj støbes her. Pakninger og elektronik kommer stadig fra Jorden.|Bağlantılar, tekerlekler ve aletler burada dökülür. Contalar ve elektronik hâlâ Dünya'dan gelir.
+# kg of iron each. In store: #|# kg jern hver. På lager: #|Her biri # kg demir. Depoda: #
+Used for worn machines, core tubes and plant service|Bruges til slidte maskiner, borerør og eftersyn|Aşınan makineler, karot tüpleri ve tesis bakımı için
+The frame is made here. The solar cells come from Earth: nobody makes good cells from raw lunar soil yet.|Rammen laves her. Solcellerne kommer fra Jorden: ingen laver endnu gode celler af rå månejord.|Çerçeve burada yapılır. Güneş hücreleri Dünya'dan gelir: ham Ay toprağından iyi hücreyi henüz kimse yapmıyor.
+# kg of alloy and 2 parts. Gives # kW|# kg legering og # dele. Giver # kW|# kg alaşım ve # parça. # kW verir
+Built: # of #|Bygget: # af #|Yapılan: # / #
+Iron-nickel is tough. Cutters made of it halve the wear of the crusher.|Jern og nikkel er sejt. Skær af det halverer knuserens slid.|Demir-nikel dayanıklıdır. Ondan yapılan kesiciler kırıcının aşınmasını yarıya indirir.
+Lunar dust is sharp. Rock wears the crusher four times faster than soil.|Månestøv er skarpt. Sten slider knuseren fire gange hurtigere end jord.|Ay tozu keskindir. Kaya, kırıcıyı topraktan dört kat hızlı aşındırır.
+Wear: # %. Work done per kWh: # %|Slid: # %. Udbytte pr. kWh: # %|Aşınma: %#. kWh başına verim: %#
+(Current)|(aktuel)|(şimdiki)

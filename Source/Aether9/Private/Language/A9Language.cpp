@@ -130,7 +130,8 @@ namespace
 			return Done(Fill(W.Out, HeadN).Replace(TEXT("*"), *Mid));
 		}
 		// Aralarında geniş boşluk olan satırlar parça parça çevrilir: "E: open      Q: back"
-		int32 Gap = Trim.Find(TEXT("   "));
+		int32 Gap = Trim.Find(TEXT("      "));   // önce geniş aralık: "STAGE 1   ..." tek parçadır
+		if (Gap < 0) { Gap = Trim.Find(TEXT("   ")); }
 		if (Gap > 0)
 		{
 			int32 e = Gap;

@@ -569,8 +569,9 @@ Mars at departure	Ayrılışta Mars
 The cheapest path is half an ellipse	En ucuz yol yarım elipstir
 Lowest and highest ground temperatures	En düşük ve en yüksek zemin sıcaklığı
 Thrust needed to hold up the same ship	Aynı gemiyi havada tutacak itki
-Upper stage: crew, computer, ascent engine	Üst: mürettebat, bilgisayar, kalkış motoru
-Lower stage:	Alt:
+Upper stage	Üst kademe
+crew, computer, ascent engine	mürettebat, bilgisayar, kalkış motoru
+Lower stage	Alt kademe
 descent engine, tanks	iniş motoru, tanklar
 Contact probe	Temas sondası
 Engine nozzle	Motor lülesi
@@ -1101,7 +1102,7 @@ The Newest File Was Damaged. The Record Before It Is Used	En yeni dosya bozuktu.
 Part of This Record Cannot Be Read. It Will Not Be Overwritten	Bu kaydın bir bölümü okunamıyor. Üzerine yazılmayacak
 Recorded by a Newer Version of Aether9. Update the Game to Open It	Daha yeni bir Aether9 sürümüyle kaydedilmiş. Açmak için oyunu güncelle
 (Cannot Open)	(Açılamıyor)
-(Current)	(Şu anki)
+(Current)	(şimdiki)
 The Campaign You Are Playing	Oynadığın kariyer
 Type a Name	Bir ad yaz
 Type on the Keyboard, or Choose a Name Below	Klavyeden yaz ya da aşağıdan bir ad seç
@@ -2313,3 +2314,160 @@ Windows has no offline speech recognition for English on this computer	Bu bilgis
 Windows has no offline speech recognition for Danish on this computer	Bu bilgisayarda Windows'un Danca için internetsiz konuşma tanıması yok
 Windows has no offline speech recognition for Turkish on this computer	Bu bilgisayarda Windows'un Türkçe için internetsiz konuşma tanıması yok
 Walk to the computer or to the board	Bilgisayara ya da panoya yürü
+* works	* çalışıyor
+Lunar base	Ay üssü
+# of 3 buildings working	# / 3 yapı çalışıyor
+Living quarters and air	Yaşam alanı ve hava
+Air pressure # of # kPa	Hava basıncı # / # kPa
+Air, water and food for the crew	Mürettebata hava, su ve yiyecek
+Stores low: oxygen #, water # kg, food # days	Stok az: oksijen #, su # kg, yiyecek # gün
+Lunar power	Ay'da elektrik
+# kW made, # used, battery #%	# kW üretim, # kullanım, akü %#
+Orbital station	Yörünge istasyonu
+Meridian not visited	Meridian ziyaret edilmedi
+Meridian extended, # deliveries	Meridian genişledi, # teslimat
+Stow one full delivery at Meridian	Meridian'a tam bir teslimat yerleştir
+Refueling in orbit	Yörüngede yakıt ikmali
+# of 5.0 t pumped at Meridian	Meridian'da # / #2 t pompalandı
+Cargo from Earth to the Moon	Dünya'dan Ay'a kargo
+Lunar communications	Ay haberleşmesi
+COMMS-06 needs repair	COMMS-06 onarım istiyor
+Far-side relay satellite	Arka yüz aktarma uydusu
+Order it from Earth	Dünya'dan iste
+Science set and field camp	Bilim seti ve saha kampı
+The field camp is missing	Saha kampı eksik
+Order both from Earth	İkisini de Dünya'dan iste
+Lander and rover proven	Araç ve Ay aracı denendi
+Land softly and fly back to orbit once	Bir kez yumuşak in ve yörüngeye dön
+Lander proven. Rover # of 300 m	Araç denendi. Ay aracı # / #2 m
+Delivered. Test it at the base board	Teslim edildi. Üs panosunda dene
+Testing: # of # h	Deneniyor: # / # sa
+Tested and ready	Denendi ve hazır
+Day #: Operation Dark Horizon authorized	#. gün: Dark Horizon Harekâtı onaylandı
+COMING AROUND THE MOON	Ay'ın çevresinden dolanılıyor
+NO SIGNAL FROM EARTH	Dünya'dan sinyal yok
+BEHIND THE MOON	Ay'ın arkasında
+EARTH SIGNAL #%	Dünya sinyali %#
+EARTH SETS IN *	Dünya'nın batışına *
+ENTER: RELEASE THE RELAY SATELLITE	Enter: aktarma uydusunu bırak
+RELAY RELEASED	uydu bırakıldı
+RELAY SIGNAL #%	aktarma sinyali %#
+IT SEES THE MOON AND THE EARTH	hem Ay'ı hem Dünya'yı görüyor
+The beat	Vuruşlar
+Found. Sunlight cracks a buried slab of melt rock	Bulundu. Güneş ışığı gömülü erimiş kaya levhasını çatlatıyor
+Source not found	Kaynak bulunamadı
+Brought home	Eve getirilen
+# of # kg, science #	# / # kg, bilim #
+In the boxes	Kutularda
+Nothing	Hiçbir şey
+Sent by relay	Uyduyla gönderilen
+Left working	Çalışır bırakılan
+# of 7 instruments, # seismometers	# / 7 aygıt, #3 sismometre
+Basin floor soil	Havza tabanı toprağı
+Fine soil beside the lander	Aracın yanındaki ince toprak
+Dark basalt	Koyu bazalt
+Lava that filled the basin later	Havzayı sonradan dolduran lav
+Bright ejecta	Parlak saçıntı
+Thrown here by a younger impact	Daha genç bir çarpmanın savurduğu
+Green glass beads	Yeşil cam boncuklar
+Frozen drops from deep below the crust	Kabuğun derininden donmuş damlalar
+Layered melt rock	Katmanlı erimiş kaya
+Cut from the buried slab itself	Gömülü levhanın kendisinden kesildi
+Drill core, 2.4 m	Karot, 2,4 m
+Every layer in its true order	Her katman gerçek sırasında
+Seismic recorder	Sismik kaydedici
+The full record. Only a part went out by radio	Kaydın tamamı. Telsizle yalnız bir bölümü gitti
+Radio telescope tape	Radyo teleskop bandı
+Hours of sky without Earth's noise	Dünya gürültüsü olmadan saatlerce gökyüzü
+Camera magazines	Film kasetleri
+The first pictures of the ground from up close	Zeminin ilk yakın görüntüleri
+Drill motor	Matkap motoru
+Engineers want to see how it wore	Mühendisler nasıl aşındığını görmek istiyor
+No ground here	Burada zemin yok
+The equipment is on the rover. Bring it closer	Donanım Ay aracında. Yaklaştır
+Too steep here: # of # degrees	Burası çok dik: # / # derece
+Too close to the lander. Lift-off would blow it over	Araca çok yakın. Kalkış onu devirir
+Too close to the last seismometer. Go # m farther	Son sismometreye çok yakın. # m daha git
+Drill beside the buried slab	Gömülü levhanın yanında del
+Drilling	Deliniyor
+# of 2.4 m	# / #2 m
+E: Point the antenna	E: Anteni yönelt
+Signal #%	Sinyal %#
+E: Collect *	E: Topla: *
+E: Cut a piece of the layered rock	E: Katmanlı kayadan parça kes
+E: Look closely at the rock	E: Kayaya yakından bak
+E: Start the drill	E: Matkabı çalıştır
+the relay antenna	aktarma anteni
+the solar panel	güneş paneli
+the seismometer	sismometre
+the second seismometer	ikinci sismometre
+the third seismometer	üçüncü sismometre
+the radio telescope	radyo teleskop
+telescope antenna #	teleskop anteni #
+the shelter	sığınak
+the sample chest	örnek sandığı
+the core drill	karot matkabı
+E: Set up * here	E: Buraya kur: *
+E: Choose what to bring home	E: Eve götürüleceği seç
+E: Choose what to bring home, or keep working	E: Eve götürüleceği seç ya da çalışmayı sürdür
+Choose what to bring home first	Önce eve götürüleceği seç
+Layers of melted rock, laid down in a single day	Tek günde oluşmuş erimiş kaya katmanları
+Keep clear of the drill string	Matkap milinden uzak dur
+Antenna up. Now point it at the relay: northwest, about 41 degrees high	Anten kuruldu. Uyduya yönelt: kuzeybatı, yaklaşık 41 derece yukarı
+Power on. The Sun does not move much here: one lunar day lasts 29 Earth days	Elektrik var. Güneş burada pek kıpırdamaz: bir Ay günü 29 Dünya günü sürer
+Seismometer running. Something is knocking	Sismometre çalışıyor. Bir şey vuruyor
+Second station: source # m away. Two circles cross in two places	İkinci istasyon: kaynak # m uzakta. İki çember iki yerde kesişir
+Source found: # m from here, within # m	Kaynak bulundu: buradan # m, # m payla
+The three stations stand in one line. Set this one up to the side	Üç istasyon aynı çizgide. Bunu yana kur
+Listening. For the first time, no radio from Earth reaches the receiver	Dinliyor. İlk kez alıcıya Dünya'dan telsiz ulaşmıyor
+Shelter tight. It gives you air for a longer stay	Sığınak sızdırmaz. Daha uzun kalman için hava verir
+Drill level. Start it when you are ready	Matkap düzgün. Hazır olunca çalıştır
+A slab of ancient melt rock. Sunlight warms its edge, the buried part stays cold, and it cracks	Çok eski bir erimiş kaya levhası. Güneş kenarını ısıtır, gömülü bölümü soğuk kalır ve çatlar
+Set up the relay antenna on open ground	Aktarma antenini açık araziye kur
+Point the antenna. A message is waiting	Anteni yönelt. Bir ileti bekliyor
+Point the antenna at the relay satellite	Anteni aktarma uydusuna yönelt
+First Lunar Iron	İlk Ay demiri
+First Light Metal	İlk hafif metal
+The First Paved Path	İlk taş yol
+Melt the soil	Toprağı erit
+Pull out metal grains	Metal tanelerini ayır
+Molten salt	Erimiş tuz
+Bake paving slabs	Yol taşı pişir
+After: *	Sonra: *
+Ore Map	Cevher haritası
+Too little aluminium here	Burada alüminyum çok az
+The path is finished	Yol bitti
+Site #, *	Yer #, *
+Soil at the base	Üsteki toprak
+The soil melts at about 1400 C. A current splits the iron oxide. Oxygen goes to the tanks, iron sinks to the bottom.	Toprak yaklaşık 1400 C'de erir. Akım demir oksidi ayırır. Oksijen tanklara gider, demir dibe çöker.
+A magnet lifts iron-nickel grains out of loose soil. It needs almost no power, but there is little to find.	Mıknatıs gevşek topraktan demir-nikel taneleri çeker. Neredeyse hiç elektrik istemez ama bulunacak şey azdır.
+The soil stays solid in hot calcium chloride at 950 C. What is left is an alloy, not pure aluminium.	Toprak 950 C'deki sıcak kalsiyum klorürde katı kalır. Geriye saf alüminyum değil, alaşım kalır.
+Hot soil sticks together below its melting point. Robots lay the slabs in front of the habitat.	Sıcak toprak erime noktasının altında yapışır. Robotlar taşları yaşam alanının önüne döşer.
+From 100 kg of this ore	Bu cevherin 100 kg'ından
+Oxygen # kg	Oksijen # kg
+Iron # kg	Demir # kg
+Aluminium alloy # kg	Alüminyum alaşımı # kg
+Iron-nickel grains # kg	Demir-nikel tanesi # kg
+Slabs #	Yol taşı #
+Power # kWh	Elektrik # kWh
+Mission: *	Görev: *
+Complete	Tamam
+Cast a spare part	Yedek parça dök
+Build a solar panel	Güneş paneli yap
+Make hard cutters	Sert kesici yap
+Service the plant	Tesise bakım yap
+# of # kg iron	# / # kg demir
+All places used	Bütün yerler dolu
+# of # kg alloy	# / # kg alaşım
+Fitted	Takıldı
+# of # kg iron-nickel	# / # kg demir-nikel
+Not worn	Aşınmamış
+Brackets, wheels and tools are cast here. Seals and electronics still come from Earth.	Bağlantılar, tekerlekler ve aletler burada dökülür. Contalar ve elektronik hâlâ Dünya'dan gelir.
+# kg of iron each. In store: #	Her biri # kg demir. Depoda: #
+Used for worn machines, core tubes and plant service	Aşınan makineler, karot tüpleri ve tesis bakımı için
+The frame is made here. The solar cells come from Earth: nobody makes good cells from raw lunar soil yet.	Çerçeve burada yapılır. Güneş hücreleri Dünya'dan gelir: ham Ay toprağından iyi hücreyi henüz kimse yapmıyor.
+# kg of alloy and 2 parts. Gives # kW	# kg alaşım ve # parça. # kW verir
+Built: # of #	Yapılan: # / #
+Iron-nickel is tough. Cutters made of it halve the wear of the crusher.	Demir-nikel dayanıklıdır. Ondan yapılan kesiciler kırıcının aşınmasını yarıya indirir.
+Lunar dust is sharp. Rock wears the crusher four times faster than soil.	Ay tozu keskindir. Kaya, kırıcıyı topraktan dört kat hızlı aşındırır.
+Wear: # %. Work done per kWh: # %	Aşınma: %#. kWh başına verim: %#
