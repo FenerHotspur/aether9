@@ -3,10 +3,12 @@
 #include "Crew/A9CrewCenter.h"
 
 #include "Career/A9Career.h"
+#include "Crew/A9CrewGrowth.h"
 #include "HAL/IConsoleManager.h"
+#include "Living/A9LunarMemory.h"
 #include "Save/A9SaveStore.h"
 
-DEFINE_LOG_CATEGORY_STATIC(LogA9Crew, Log, All);
+DEFINE_LOG_CATEGORY_STATIC(LogA9Aday, Log, All);
 
 namespace
 {
@@ -21,7 +23,7 @@ namespace
 		for (const bool bBack : { false, true }) { for (int32 q = 0; q < A9Crew::Posts; ++q) { for (int32 p = 0; p < A9Crew::People().Num(); ++p) { if (A9Crew::People()[p].Medical < 3 && !A9Crew::Members(F, bBack).Contains(p) && A9Crew::Assign(F, bBack, q, p)) { break; } } } }
 	}
 
-	FAutoConsoleCommand CmdCrew(TEXT("a9.Aday"), TEXT("durum | doldur | bosalt | imzala (yalniz test kaydi)"), FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args)
+	FAutoConsoleCommand CmdCrew(TEXT("a9.Aday"), TEXT("durum | doldur | bosalt | imzala | hazir | ucus | gun <n> (yalniz test kaydi)"), FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args)
 	{
 		FA9CrewFile* F = A9Crew::File();
 		if (!F) { return; }
@@ -31,13 +33,17 @@ namespace
 			if (A == TEXT("doldur")) { *F = FA9CrewFile(); CrewShape(*F); CrewFill(*F); A9Crew::Changed(); }
 			else if (A == TEXT("bosalt")) { *F = FA9CrewFile(); CrewShape(*F); A9Crew::Changed(); }
 			else if (A == TEXT("imzala")) { A9Crew::Sign(*F); A9Crew::Changed(); }
+			else if (A == TEXT("gun") && Args.Num() > 1) { A9Crew::Pass(*F, FCString::Atof(*Args[1])); A9Crew::Changed(); }
+			else if (A == TEXT("hazir")) { *F = FA9CrewFile(); CrewShape(*F); CrewFill(*F); A9Crew::Sign(*F); A9Crew::EnrolAll(*F); A9Crew::Pass(*F, 28.0); A9Crew::EnrolAll(*F); A9Crew::Pass(*F, 21.0); A9Crew::Certify(*F); A9Crew::Changed(); }
+			else if (A == TEXT("ucus")) { A9Crew::Report(TEXT("Lunar Descent"), 82, true, 6.f, { { EA9CrewDeed::Landing, 2 } }); A9Crew::Report(TEXT("The Complete Expedition"), 71, true, 190.f, { { EA9CrewDeed::Launch, 1 }, { EA9CrewDeed::Docking, 2 }, { EA9CrewDeed::Landing, 1 }, { EA9CrewDeed::Samples, 1 }, { EA9CrewDeed::Fault, 1 }, { EA9CrewDeed::Return, 1 }, { EA9CrewDeed::HealthWatch, 1 }, { EA9CrewDeed::AirWatch, 1 } }); A9Crew::Report(TEXT("Final Approach"), 0, false, 2.f, { { EA9CrewDeed::Landing, 0 } }); }
 		}
+		UE_LOG(LogA9Aday, Display, TEXT("[A9] EKIP gun %.1f | sertifika %d | kurs %d | ucus %d | defter %d | sigorta %.0f sn"), A9Crew::Day(*F), F->bCertified ? 1 : 0, F->Courses.Num(), F->FlightCount, F->Events.Num(), A9Crew::BreakerSeconds());
 		for (const bool bBack : { false, true })
 		{
 			FString L;
 			for (int32 q = 0; q < A9Crew::Posts; ++q) { const int32 P = A9Crew::At(*F, bBack, q); L += FString::Printf(TEXT(" | %s: %s"), A9Crew::PostName(q), P < 0 ? TEXT("-") : A9Crew::People()[P].Name); }
 			const FA9CrewCheck C = A9Crew::Check(*F, bBack);
-			UE_LOG(LogA9Crew, Display, TEXT("[A9] EKIP %s%s | kisi %d eksik %d tek %d hic %d not %d imza %d"), bBack ? TEXT("yedek") : TEXT("asil"), *L, C.People, C.Missing.Num(), C.Single.Num(), C.None.Num(), A9Crew::Notes(A9Crew::Members(*F, bBack)).Num(), A9Crew::IsSigned(*F) ? 1 : 0);
+			UE_LOG(LogA9Aday, Display, TEXT("[A9] EKIP %s%s | kisi %d eksik %d tek %d hic %d not %d imza %d"), bBack ? TEXT("yedek") : TEXT("asil"), *L, C.People, C.Missing.Num(), C.Single.Num(), C.None.Num(), A9Crew::Notes(A9Crew::Members(*F, bBack)).Num(), A9Crew::IsSigned(*F) ? 1 : 0);
 		}
 	}));
 }
@@ -61,10 +67,10 @@ const TCHAR* A9Crew::PostNeed(int32 P)
 }
 const TCHAR* A9Crew::MedicalName(int32 S) { static const TCHAR* N[] = { TEXT("Accepted at first screening"), TEXT("Accepted with glasses"), TEXT("Accepted for short missions"), TEXT("Decision pending") }; return N[FMath::Clamp(S, 0, 3)]; }
 
-int32 A9Crew::Fit(int32 P, int32 Post)
+int32 A9Crew::Fit(const FA9CrewFile& F, int32 P, int32 Post)
 {
 	if (!People().IsValidIndex(P)) { return 0; }
-	auto S = [P](EA9Skill K) { return SkillOf(P, K); };
+	auto S = [&F, P](EA9Skill K) { return Level(F, P, static_cast<int32>(K)); };
 	auto Grade = [](int32 V) { return V >= 3 ? 2 : (V == 2 ? 1 : 0); };
 	switch (static_cast<EA9CrewPost>(Post))
 	{
@@ -89,8 +95,15 @@ FA9CrewFile* A9Crew::File()
 {
 	FA9CareerFile* C = A9Career::File();
 	if (!C) { return nullptr; }
-	CrewShape(C->Crew);
-	return &C->Crew;
+	FA9CrewFile& F = C->Crew;
+	CrewShape(F);
+	// Üs kuruluysa program saatini üs ilerletir; üs yeniden başlarsa geçen günler kaybolmaz.
+	const FA9BaseRecord& B = A9LunarMemory::Get().Base;
+	const double Base = B.bFounded ? B.Hours / 24.0 : 0.0;
+	if (Base < F.BaseDay) { F.Extra += F.BaseDay; }
+	F.BaseDay = Base;
+	Sync(F);
+	return &F;
 }
 
 void A9Crew::Changed() { A9Career::Changed(); }
@@ -106,7 +119,7 @@ TArray<int32> A9Crew::Members(const FA9CrewFile& F, bool bBackup)
 bool A9Crew::MayTake(const FA9CrewFile& F, bool bBackup, int32 Post, int32 P)
 {
 	if (P < 0) { return true; }
-	if (Fit(P, Post) < 2 || (bBackup ? F.Prime : F.Backup).Contains(P)) { return false; }
+	if (Fit(F, P, Post) < 2 || (bBackup ? F.Prime : F.Backup).Contains(P)) { return false; }
 	int32 Held = 0;
 	for (int32 q = 0; q < Posts; ++q) { Held += q != Post && At(F, bBackup, q) == P ? 1 : 0; }
 	// Komutan aynı anda pilotluk yapmaz: karar verenin elleri boş olmalı.
@@ -119,7 +132,7 @@ bool A9Crew::Assign(FA9CrewFile& F, bool bBackup, int32 Post, int32 P)
 	CrewShape(F);
 	if (Post < 0 || Post >= Posts || !MayTake(F, bBackup, Post, P)) { return false; }
 	int32& Slot = (bBackup ? F.Backup : F.Prime)[Post];
-	if (Slot != P) { Slot = P; F.Signed = FDateTime(0); }
+	if (Slot != P) { Slot = P; F.Signed = FDateTime(0); F.bCertified = false; }
 	return true;
 }
 
@@ -136,7 +149,7 @@ FA9CrewCheck A9Crew::Check(const FA9CrewFile& F, bool bBackup)
 	for (int32 s = 0; s < Skills && Crew.Num() > 0; ++s)
 	{
 		int32 N = 0;
-		for (const int32 P : Crew) { N += SkillOf(P, static_cast<EA9Skill>(s)) >= 2 ? 1 : 0; }
+		for (const int32 P : Crew) { N += Level(F, P, s) >= 2 ? 1 : 0; }
 		if (N == 0) { C.None.Add(static_cast<EA9Skill>(s)); } else if (N == 1) { C.Single.Add(static_cast<EA9Skill>(s)); }
 	}
 	return C;
@@ -191,7 +204,8 @@ FString A9Crew::Summary()
 {
 	const FA9CrewFile* F = File();
 	if (!F) { return FString(); }
-	if (IsSigned(*F)) { return TEXT("Prime and Backup Crew Are Signed"); }
+	if (F->bCertified) { return FString::Printf(TEXT("Certified to Fly. %d Flights Together"), F->Flights.Num()); }
+	if (IsSigned(*F)) { return F->Courses.Num() ? TEXT("In Training") : TEXT("The Crew Is Signed. Training Comes Next"); }
 	const int32 N = Members(*F, false).Num() + Members(*F, true).Num();
 	return N ? FString::Printf(TEXT("%d People Proposed. Not Signed Yet"), N) : FString(TEXT("Choose the People Who Will Fly. 24 Candidates"));
 }
@@ -201,11 +215,13 @@ bool A9Crew::SelfTest(FString& Out)
 	const TArray<FA9Candidate>& L = People();
 	FString Bad;
 	bool bOk = L.Num() == 24;
+	FA9CrewFile F;
+	CrewShape(F);
 	int32 Per[Posts] = {}, BestSum = 0;
 	for (int32 p = 0; p < L.Num(); ++p)
 	{
 		int32 Posted = 0, Top = 0, Sum = 0;
-		for (int32 q = 0; q < Posts; ++q) { const bool b = Fit(p, q) == 2; Per[q] += b ? 1 : 0; Posted += b ? 1 : 0; }
+		for (int32 q = 0; q < Posts; ++q) { const bool b = Fit(F, p, q) == 2; Per[q] += b ? 1 : 0; Posted += b ? 1 : 0; }
 		for (int32 s = 0; s < Skills; ++s) { const int32 V = SkillOf(p, static_cast<EA9Skill>(s)); Top += V >= 3 ? 1 : 0; Sum += V; }
 		BestSum = FMath::Max(BestSum, Sum);
 		// Herkes en az bir göreve yeter, kimse hepsine yetmez.
@@ -218,8 +234,6 @@ bool A9Crew::SelfTest(FString& Out)
 		}
 	}
 	for (int32 q = 0; q < Posts; ++q) { if (Per[q] < 3) { bOk = false; Bad += FString::Printf(TEXT("az:%s "), PostName(q)); } }
-	FA9CrewFile F;
-	CrewShape(F);
 	bOk &= !Check(F, false).Ready() && !Sign(F);
 	CrewFill(F);
 	bOk &= Check(F, false).Ready() && Check(F, true).Ready() && Sign(F) && IsSigned(F);

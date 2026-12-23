@@ -15,6 +15,7 @@
 class ASpacecraftActor;
 class AStaticMeshActor;
 struct FA9FlightLogEntry;
+struct FA9CrewTask;
 
 enum class EA9MissionStart : uint8 { Orbit, Approach, EarthReturn, Expedition, Segment };
 
@@ -154,6 +155,8 @@ private:
 	void ClearPad();
 	void Award(const TCHAR* Id);
 	void CommitLunar();
+	/** Uçan ekibin kaydı ve değerlendirmeye bir satır. */
+	void CrewRow(const TCHAR* Title, int32 Points, bool bPassed, float Hours, const TArray<FA9CrewTask>& Tasks);
 	void CheckCareer();
 
 	int32 Active = 0;

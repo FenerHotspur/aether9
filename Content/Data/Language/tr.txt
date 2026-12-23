@@ -143,8 +143,8 @@ Show: *	Göster: *
 All posts	Bütün görevler
 PRIME	asıl
 BACKUP	yedek
-PRIME CREW	asıl ekip
-BACKUP CREW	yedek ekip
+Prime crew	Asıl ekip
+Backup crew	Yedek ekip
 Mission commander	Görev komutanı
 Flight pilot	Uçuş pilotu
 Flight engineer	Uçuş mühendisi
@@ -306,6 +306,106 @@ GOOD	iyi
 None	Yok
 Life Support	Yaşam desteği
 medical decision pending	sağlık kararı bekleniyor
+TRAINING	eğitim
+FLIGHT RECORD	uçuş kaydı
+TRAINING CENTER	eğitim merkezi
+Program day #	Program günü #
+Proposed	Önerildi
+Selected candidate	Seçilmiş aday
+Basic training	Temel eğitim
+Mission training	Görev eğitimi
+Mission qualified	Göreve hazır
+Flight certified	Uçuş sertifikalı
+# d	# gün
+Free	Boşta
+Teaching a colleague	Arkadaşına ders veriyor
+Choose and sign both crews first. Then their training starts here.	Önce iki ekibi seçip imzala. Eğitimleri burada başlar.
+Common training is complete	Ortak eğitim tamam
+Send both crews to basic training, # days	İki ekibi temel eğitime gönder, # gün
+Send both crews to mission training, # days	İki ekibi görev eğitimine gönder, # gün
+Days pass at the Moonbase	Günler Ay üssünde geçer
+Let one week pass	Bir hafta geçir
+The prime crew is certified to fly	Asıl ekip uçuş sertifikalı
+Certify the prime crew for flight	Asıl ekibe uçuş sertifikası ver
+BEFORE THE FLIGHT CERTIFICATE	sertifikadan önce
+The prime crew flies with you. If someone is in training on the day, the backup takes that seat.	Asıl ekip seninle uçar. O gün biri kurstaysa yerine yedeği geçer.
+Nothing is missing.	Eksik bir şey yok.
+HOW PEOPLE LEARN	insanlar nasıl öğrenir
+A course raises one skill by one level. A good mentor in the crew makes it shorter, but both people are busy.	Bir kurs tek beceriyi bir düzey yükseltir. Ekipteki iyi bir usta süreyi kısaltır, ama ikisi de meşgul olur.
+Real work teaches too: landings, dockings, samples, repairs. The same work again teaches less.	Gerçek iş de öğretir: iniş, kenetlenme, örnek, onarım. Aynı iş tekrarlandıkça daha az öğretir.
+Nobody becomes an expert in a classroom.	Kimse sınıfta uzman olmaz.
+A skill that is not used needs a refresher. What people have done is never lost.	Kullanılmayan beceri tazeleme ister. Yapılmış işler hiç kaybolmaz.
+Times and levels are game rules, not a real training plan.	Süreler ve düzeyler oyun kuralıdır, gerçek bir eğitim planı değildir.
+SKILL	beceri
+LEVEL	düzey
+TOWARDS THE NEXT	sonrakine doğru
+READINESS	hazırlık
+Current	Güncel
+Refresher due	Tazeleme zamanı
+Lapsed	Süresi geçmiş
+REFRESHER	tazeleme
+COURSE	kurs
+# days. The skill is current again	# gün. Beceri yeniden güncel olur
+# days. New level: *	# gün. Yeni düzey: *
+Mentor: *	Usta: *
+Teacher: training center	Öğretmen: eğitim merkezi
+Mentors in the crew: #	Ekipteki usta sayısı: #
+No mentor in the crew	Ekipte usta yok
+Enter starts the course	Enter kursu başlatır
+Recommended next: *	Sıradaki öneri: *
+Only a signed crew can train	Yalnız imzalanmış ekip eğitim alır
+This person is busy	Bu kişi meşgul
+Not the next step	Sıradaki adım değil
+Already an expert	Zaten uzman
+Only real work leads to expert level	Uzmanlık yalnız gerçek işle gelir
+This mentor cannot teach it now	Bu usta şimdi bunu öğretemez
+Basic training comes first	Önce temel eğitim gerekir
+All four training places are taken	Dört eğitim yerinin hepsi dolu
+Sign the crew assignment first	Önce ekip atamasını imzala
+Basic training is not complete	Temel eğitim tamamlanmadı
+Mission training is not complete	Görev eğitimi tamamlanmadı
+main skill needs training	ana beceri eğitim istiyor
+refresher needed	tazeleme gerekiyor
+still in training	hâlâ eğitimde
+Completed a course	Kurs bitirdi
+Completed a refresher	Tazeleme bitirdi
+Taught a colleague	Bir arkadaşına öğretti
+Launch to orbit	Yörüngeye kalkış
+Return through the atmosphere	Atmosferden dönüş
+Collected samples	Örnek topladı
+Handled a fault	Bir arızayı çözdü
+Watched crew health	Ekibin sağlığını izledi
+Watched air and water	Havayı ve suyu izledi
+Go through the failed part again in the simulator.	Başarısız bölümü simülatörde yeniden çalışmalı.
+Clean work. Can show others how it is done.	Temiz iş. Nasıl yapıldığını başkalarına gösterebilir.
+Did the job. Nothing to correct.	İşini yaptı. Düzeltilecek bir şey yok.
+No task of their own on this flight.	Bu uçuşta kendi işi yoktu.
+Exploration veteran	Keşif gazisi
+Proven commander	Kendini kanıtlamış komutan
+Senior specialist	Kıdemli uzman
+Flight experienced	Uçuş deneyimli
+Career	Kariyer
+Flights: #, safe: #	Uçuş: #, güvenli: #
+Flights: #	Uçuş: #
+Everyone	Herkes
+No flights yet. The certified crew flies on your next mission.	Henüz uçuş yok. Sertifikalı ekip bir sonraki görevinde seninle uçar.
+No flights yet. Only a certified crew flies with you.	Henüz uçuş yok. Seninle yalnız sertifikalı ekip uçar.
+Flight #, day #	Uçuş #, gün #
+Safe	Güvenli
+DEBRIEFING	değerlendirme
+# hours in flight	uçuşta # saat
+Supported the others	Ötekilere yardım etti
+Practised:	Çalıştığı alan:
+Flight # is in the crew's record	# numaralı uçuş ekibin kaydında
+Certified to Fly. # Flights Together	Uçuş sertifikalı. Birlikte # uçuş
+In Training	Eğitimde
+The Crew Is Signed. Training Comes Next	Ekip imzalandı. Sırada eğitim var
+person	kişi
+subject	konu
+mentor	usta
+start	başlat
+Flight	Uçuş
+show one person	tek kişiyi göster
 Test pilot, air force	Test pilotu, hava kuvvetleri
 Engineering degree in aircraft structures	Uçak yapıları mühendisliği
 He tested five fighter types and flew one short orbit. He grew up on a small island and repairs wooden boats.	Beş tip savaş uçağını denedi ve bir kısa yörünge uçuşu yaptı. Küçük bir adada büyüdü, ahşap tekne onarır.
@@ -1424,7 +1524,6 @@ Mission Select	Görev seçimi
 Flight Records	Uçuş kayıtları
 Video	Görüntü
 Audio	Ses
-Flight	Uçuş
 Helmet	Kask
 Cameras	Kameralar
 Advanced Video	Gelişmiş görüntü
@@ -1481,7 +1580,6 @@ The Short Mission: Land on the Moon, Then Bring Your Crew Home	Kısa görev: Ay'
 Moonbase	Ay üssü
 Day #. # of 10 Buildings Work	#. gün. 10 yapıdan # tanesi çalışıyor
 Print a Settlement From Lunar Soil. Land the Rest From Earth	Ay toprağından bir yerleşim bas. Gerisi Dünya'dan gelir
-Career	Kariyer
 Ten Flights Through the Space Race, 1957 to 1969. # Complete	Uzay yarışında on uçuş, 1957-1969. #3 tamamlandı
 Single Mission	Tek görev
 Fly One Part of the Journey, or a Challenge	Yolculuğun bir bölümünü ya da bir zorluğu uç

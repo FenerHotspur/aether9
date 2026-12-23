@@ -3,6 +3,7 @@
 #include "Mission/A9MissionProgram.h"
 
 #include "Career/A9Career.h"
+#include "Crew/A9CrewGrowth.h"
 #include "Cockpit/BaseCockpitSwitch.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/Aether9CVars.h"
@@ -458,8 +459,16 @@ void UA9MissionProgram::CommitLunar()
 		Debrief.Emplace(TEXT("Optional goals"), FString::Printf(TEXT("1 m/s or less: %s      Drift below 0.3 m/s: %s      25%% fuel left: %s"), Mark(FMath::Abs(R[0]) <= 1.f), Mark(R[1] <= 0.3f), Mark(LastFuel >= 0.25f)));
 	}
 	if (PadDistance >= 0.f) { Debrief.Emplace(TEXT("Distance to beacons"), FString::Printf(TEXT("%.0f m"), PadDistance)); }
+	// Eve dönüşlü görevde kayıt dönüşte açılır; iniş başarısızsa görev burada bitmiştir.
+	if (!S->bReturnHome || !Lunar.bPassed) { CrewRow(S->Title, Lunar.Points, Lunar.bPassed, 6.f, { { EA9CrewDeed::Landing, !Lunar.bPassed ? 0 : (Lunar.Points >= 80 ? 2 : 1) } }); }
 	for (const FString& E : Earned) { Debrief.Emplace(TEXT("Personnel file"), E); }
 	for (const FString& A : NewAwards) { Debrief.Emplace(TEXT("New qualification"), A); }
+}
+
+void UA9MissionProgram::CrewRow(const TCHAR* Title, int32 Points, bool bPassed, float Hours, const TArray<FA9CrewTask>& Tasks)
+{
+	const FString R = A9Crew::Report(Title, Points, bPassed, Hours, Tasks);
+	if (!R.IsEmpty()) { Debrief.Emplace(TEXT("Crew"), R); }
 }
 
 void UA9MissionProgram::Tick(float DeltaTime)
@@ -614,6 +623,19 @@ void UA9MissionProgram::OnReturnResult(const FA9FlightLogEntry& Entry, bool bRec
 	}
 	Debrief.Emplace(TEXT("Re-entry"), FString::Printf(TEXT("Peak %.1f g      Splashdown %.1f m/s"), Entry.HorizontalSpeed, FMath::Abs(Entry.VerticalSpeed)));
 	Debrief.Emplace(TEXT("Flight model"), Entry.bAssisted ? TEXT("Guided") : (Aether9CVars::GetRealism() < 2 ? TEXT("Standard") : TEXT("Advanced")));
+	{
+		const FA9ExpeditionRecord& X = ExpeditionRecord;
+		auto Mark = [](const FA9Score& Q) { return !Q.bPassed ? 0 : (Q.Points >= 80 ? 2 : 1); };
+		TArray<FA9CrewTask> Work = { { EA9CrewDeed::Return, Mark(Home) } };
+		if (bChain) { Work.Add({ EA9CrewDeed::Landing, Mark(Lunar) }); }
+		if (IsExpedition())
+		{
+			Work.Append({ { EA9CrewDeed::Launch, 1 }, { EA9CrewDeed::Docking, X.DockingSpeed <= 0.2f ? 2 : 1 }, { EA9CrewDeed::HealthWatch, Home.bPassed ? 1 : 0 }, { EA9CrewDeed::AirWatch, Home.bPassed ? 1 : 0 } });
+			if (X.SampleCount() > 0) { Work.Add({ EA9CrewDeed::Samples, X.SampleCount() >= 5 ? 2 : 1 }); }
+			for (int32 k = 0; k < FMath::Min(X.FaultsHandled, 3); ++k) { Work.Add({ EA9CrewDeed::Fault, 1 }); }
+		}
+		CrewRow(S->Title, Total.Points, Total.bPassed, IsExpedition() ? static_cast<float>(X.MissionTime / 3600.0) : 72.f, Work);
+	}
 	for (const FString& A : NewAwards) { Debrief.Emplace(TEXT("New qualification"), A); }
 	for (const FString& E : Earned) { Debrief.Emplace(TEXT("Personnel file"), E); }
 	Debrief.Emplace(TEXT("Rank"), RankName(A9FlightLog::GetQualifications().Num()));
@@ -647,6 +669,13 @@ void UA9MissionProgram::OnSegmentResult(int32 Points, const TArray<TPair<FString
 	Debrief.Emplace(TEXT("Mission"), S->Title);
 	Debrief.Emplace(TEXT("Evaluation"), FString::Printf(TEXT("%s, %d points"), GradeName(GradeOf(Score)), Score.Points));
 	Debrief.Append(Rows);
+	{
+		TArray<FA9CrewTask> Work;
+		if (S->SegTo == EA9ExPhase::Ascent) { Work.Add({ EA9CrewDeed::Launch, 1 }); }
+		if (S->SegTo == EA9ExPhase::Docking) { Work.Add({ EA9CrewDeed::Docking, X.DockingSpeed <= 0.2f ? 2 : 1 }); }
+		for (int32 k = 0; k < FMath::Min(X.FaultsHandled, 3); ++k) { Work.Add({ EA9CrewDeed::Fault, 1 }); }
+		if (Work.Num()) { CrewRow(S->Title, Score.Points, true, 12.f, Work); }
+	}
 	if (X.Retries > 0) { Debrief.Emplace(TEXT("Retries"), FString::Printf(TEXT("%d, 5 points each"), X.Retries)); }
 	for (const FString& A : NewAwards) { Debrief.Emplace(TEXT("New qualification"), A); }
 	for (const FString& E : Earned) { Debrief.Emplace(TEXT("Personnel file"), E); }

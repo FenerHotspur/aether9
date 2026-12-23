@@ -176,3 +176,106 @@ Good|God|İyi
 None|Ingen|Yok
 Life support|Livsopretholdelse|Yaşam desteği
 medical decision pending|den medicinske afgørelse mangler|sağlık kararı bekleniyor
+; Eğitim ve uçuş kaydı
+TRAINING|træning|eğitim
+FLIGHT RECORD|flyveprotokol|uçuş kaydı
+TRAINING CENTER|træningscenter|eğitim merkezi
+Program day #|Programdag #|Program günü #
+Prime crew|Besætning|Asıl ekip
+Backup crew|Reservebesætning|Yedek ekip
+Proposed|Foreslået|Önerildi
+Selected candidate|Udvalgt kandidat|Seçilmiş aday
+Basic training|Grundtræning|Temel eğitim
+Mission training|Missionstræning|Görev eğitimi
+Mission qualified|Kvalificeret til missionen|Göreve hazır
+Flight certified|Godkendt til flyvning|Uçuş sertifikalı
+# d|# d|# gün
+Free|Ledig|Boşta
+Teaching a colleague|Underviser en kollega|Arkadaşına ders veriyor
+Choose and sign both crews first. Then their training starts here.|Vælg og underskriv først begge besætninger. Så begynder træningen her.|Önce iki ekibi seçip imzala. Eğitimleri burada başlar.
+Common training is complete|Den fælles træning er færdig|Ortak eğitim tamam
+Send both crews to basic training, # days|Send begge besætninger på grundtræning, # dage|İki ekibi temel eğitime gönder, # gün
+Send both crews to mission training, # days|Send begge besætninger på missionstræning, # dage|İki ekibi görev eğitimine gönder, # gün
+Days pass at the Moonbase|Dagene går på månebasen|Günler Ay üssünde geçer
+Let one week pass|Lad en uge gå|Bir hafta geçir
+The prime crew is certified to fly|Besætningen er godkendt til at flyve|Asıl ekip uçuş sertifikalı
+Certify the prime crew for flight|Godkend besætningen til flyvning|Asıl ekibe uçuş sertifikası ver
+BEFORE THE FLIGHT CERTIFICATE|før godkendelsen|sertifikadan önce
+The prime crew flies with you. If someone is in training on the day, the backup takes that seat.|Besætningen flyver med dig. Er nogen på kursus den dag, tager reserven pladsen.|Asıl ekip seninle uçar. O gün biri kurstaysa yerine yedeği geçer.
+Nothing is missing.|Der mangler ikke noget.|Eksik bir şey yok.
+HOW PEOPLE LEARN|sådan lærer folk|insanlar nasıl öğrenir
+A course raises one skill by one level. A good mentor in the crew makes it shorter, but both people are busy.|Et kursus løfter én færdighed ét niveau. En god mentor i besætningen gør det kortere, men så er begge optaget.|Bir kurs tek beceriyi bir düzey yükseltir. Ekipteki iyi bir usta süreyi kısaltır, ama ikisi de meşgul olur.
+Real work teaches too: landings, dockings, samples, repairs. The same work again teaches less.|Rigtigt arbejde lærer også fra sig: landinger, sammenkoblinger, prøver, reparationer. Det samme arbejde igen lærer mindre.|Gerçek iş de öğretir: iniş, kenetlenme, örnek, onarım. Aynı iş tekrarlandıkça daha az öğretir.
+Nobody becomes an expert in a classroom.|Ingen bliver ekspert i et klasselokale.|Kimse sınıfta uzman olmaz.
+A skill that is not used needs a refresher. What people have done is never lost.|En færdighed, der ikke bruges, skal genopfriskes. Det, folk har gjort, går aldrig tabt.|Kullanılmayan beceri tazeleme ister. Yapılmış işler hiç kaybolmaz.
+Times and levels are game rules, not a real training plan.|Tider og niveauer er spilleregler, ikke en rigtig træningsplan.|Süreler ve düzeyler oyun kuralıdır, gerçek bir eğitim planı değildir.
+SKILL|færdighed|beceri
+LEVEL|niveau|düzey
+TOWARDS THE NEXT|mod det næste|sonrakine doğru
+READINESS|parathed|hazırlık
+Current|Aktuel|Güncel
+Refresher due|Skal genopfriskes snart|Tazeleme zamanı
+Lapsed|Udløbet|Süresi geçmiş
+REFRESHER|genopfriskning|tazeleme
+COURSE|kursus|kurs
+# days. The skill is current again|# dage. Færdigheden er aktuel igen|# gün. Beceri yeniden güncel olur
+# days. New level: *|# dage. Nyt niveau: *|# gün. Yeni düzey: *
+Mentor: *|Mentor: *|Usta: *
+Teacher: training center|Underviser: træningscentret|Öğretmen: eğitim merkezi
+Mentors in the crew: #|Mentorer i besætningen: #|Ekipteki usta sayısı: #
+No mentor in the crew|Ingen mentor i besætningen|Ekipte usta yok
+Enter starts the course|Enter starter kurset|Enter kursu başlatır
+Recommended next: *|Anbefalet som det næste: *|Sıradaki öneri: *
+Only a signed crew can train|Kun en underskrevet besætning kan træne|Yalnız imzalanmış ekip eğitim alır
+This person is busy|Denne person er optaget|Bu kişi meşgul
+Not the next step|Ikke det næste trin|Sıradaki adım değil
+Already an expert|Allerede ekspert|Zaten uzman
+Only real work leads to expert level|Kun rigtigt arbejde fører til ekspertniveau|Uzmanlık yalnız gerçek işle gelir
+This mentor cannot teach it now|Denne mentor kan ikke undervise i det nu|Bu usta şimdi bunu öğretemez
+Basic training comes first|Grundtræning kommer først|Önce temel eğitim gerekir
+All four training places are taken|Alle fire træningspladser er optaget|Dört eğitim yerinin hepsi dolu
+Sign the crew assignment first|Underskriv først besætningslisten|Önce ekip atamasını imzala
+Basic training is not complete|Grundtræningen er ikke færdig|Temel eğitim tamamlanmadı
+Mission training is not complete|Missionstræningen er ikke færdig|Görev eğitimi tamamlanmadı
+main skill needs training|hovedfærdigheden kræver træning|ana beceri eğitim istiyor
+refresher needed|skal genopfriskes|tazeleme gerekiyor
+still in training|stadig på kursus|hâlâ eğitimde
+Completed a course|Gennemførte et kursus|Kurs bitirdi
+Completed a refresher|Gennemførte en genopfriskning|Tazeleme bitirdi
+Taught a colleague|Underviste en kollega|Bir arkadaşına öğretti
+Launch to orbit|Opsendelse til kredsløb|Yörüngeye kalkış
+Return through the atmosphere|Hjemtur gennem atmosfæren|Atmosferden dönüş
+Collected samples|Indsamlede prøver|Örnek topladı
+Handled a fault|Klarede en fejl|Bir arızayı çözdü
+Watched crew health|Fulgte besætningens helbred|Ekibin sağlığını izledi
+Watched air and water|Fulgte luft og vand|Havayı ve suyu izledi
+Go through the failed part again in the simulator.|Gennemgå den fejlede del igen i simulatoren.|Başarısız bölümü simülatörde yeniden çalışmalı.
+Clean work. Can show others how it is done.|Rent arbejde. Kan vise andre, hvordan det gøres.|Temiz iş. Nasıl yapıldığını başkalarına gösterebilir.
+Did the job. Nothing to correct.|Gjorde arbejdet. Intet at rette.|İşini yaptı. Düzeltilecek bir şey yok.
+No task of their own on this flight.|Ingen egen opgave på denne flyvning.|Bu uçuşta kendi işi yoktu.
+Exploration veteran|Veteran i udforskning|Keşif gazisi
+Proven commander|Prøvet missionschef|Kendini kanıtlamış komutan
+Senior specialist|Seniorspecialist|Kıdemli uzman
+Flight experienced|Har fløjet i rummet|Uçuş deneyimli
+CAREER|karriere|kariyer
+Flights: #, safe: #|Flyvninger: #, sikre: #|Uçuş: #, güvenli: #
+Flights: #|Flyvninger: #|Uçuş: #
+Everyone|Alle|Herkes
+No flights yet. The certified crew flies on your next mission.|Ingen flyvninger endnu. Den godkendte besætning flyver med på din næste mission.|Henüz uçuş yok. Sertifikalı ekip bir sonraki görevinde seninle uçar.
+No flights yet. Only a certified crew flies with you.|Ingen flyvninger endnu. Kun en godkendt besætning flyver med dig.|Henüz uçuş yok. Seninle yalnız sertifikalı ekip uçar.
+Flight #, day #|Flyvning #, dag #|Uçuş #, gün #
+Safe|Sikker|Güvenli
+DEBRIEFING|gennemgang|değerlendirme
+# hours in flight|# timer i luften|uçuşta # saat
+Supported the others|Hjalp de andre|Ötekilere yardım etti
+Practised:|Øvede:|Çalıştığı alan:
+Flight # is in the crew's record|Flyvning # er i besætningens protokol|# numaralı uçuş ekibin kaydında
+Certified to Fly. # Flights Together|Godkendt til flyvning. # flyvninger sammen|Uçuş sertifikalı. Birlikte # uçuş
+In Training|På kursus|Eğitimde
+The Crew Is Signed. Training Comes Next|Besætningen er underskrevet. Nu kommer træningen|Ekip imzalandı. Sırada eğitim var
+person|person|kişi
+subject|fag|konu
+mentor|mentor|usta
+start|start|başlat
+flight|flyvning|uçuş
+show one person|vis én person|tek kişiyi göster

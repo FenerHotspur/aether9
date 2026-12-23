@@ -3,6 +3,7 @@
 #include "Expedition/A9ExpeditionController.h"
 
 #include "Gamepad/A9Gamepad.h"
+#include "Crew/A9CrewGrowth.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/HullCameraDirectorComponent.h"
 #include "Cinematics/A9FilmSubsystem.h"
@@ -766,7 +767,7 @@ void AA9ExpeditionController::TickCoast(float Dt, FLines& Out)
 			Say(TEXT("EX_BusOk"));
 			UE_LOG(LogA9Expedition, Display, TEXT("[A9] Bara B geri geldi, %.0f s"), BusTime);
 		}
-		else if (Aether9CVars::IsEasyMode() && BusTime > 60.f) { BusB->SetPosition(1); bBusFault = false; bBusDone = true; Say(TEXT("EX_BusOk")); }   // kolayda yardımcı pilot kapatır; sigorta Dünya'dan kapatılamaz
+		else if (Aether9CVars::IsEasyMode() && BusTime > A9Crew::BreakerSeconds()) { BusB->SetPosition(1); bBusFault = false; bBusDone = true; Say(TEXT("EX_BusOk")); }   // kolayda yardımcı pilot kapatır; sigorta Dünya'dan kapatılamaz
 		else if (Co2 > 15.f) { Fail(TEXT("CARBON DIOXIDE IN THE CABIN"), TEXT("SWITCH MAIN BUS B BACK ON")); }
 		return;
 	}

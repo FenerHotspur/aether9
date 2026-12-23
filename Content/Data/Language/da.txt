@@ -143,8 +143,8 @@ Show: *	Vis: *
 All posts	Alle poster
 PRIME	besætning
 BACKUP	reserve
-PRIME CREW	besætning
-BACKUP CREW	reservebesætning
+Prime crew	Besætning
+Backup crew	Reservebesætning
 Mission commander	Missionschef
 Flight pilot	Pilot
 Flight engineer	Flyveingeniør
@@ -306,6 +306,106 @@ GOOD	godt
 None	Ingen
 Life Support	Livsopretholdelse
 medical decision pending	den medicinske afgørelse mangler
+TRAINING	træning
+FLIGHT RECORD	flyveprotokol
+TRAINING CENTER	træningscenter
+Program day #	Programdag #
+Proposed	Foreslået
+Selected candidate	Udvalgt kandidat
+Basic training	Grundtræning
+Mission training	Missionstræning
+Mission qualified	Kvalificeret til missionen
+Flight certified	Godkendt til flyvning
+# d	# d
+Free	Ledig
+Teaching a colleague	Underviser en kollega
+Choose and sign both crews first. Then their training starts here.	Vælg og underskriv først begge besætninger. Så begynder træningen her.
+Common training is complete	Den fælles træning er færdig
+Send both crews to basic training, # days	Send begge besætninger på grundtræning, # dage
+Send both crews to mission training, # days	Send begge besætninger på missionstræning, # dage
+Days pass at the Moonbase	Dagene går på månebasen
+Let one week pass	Lad en uge gå
+The prime crew is certified to fly	Besætningen er godkendt til at flyve
+Certify the prime crew for flight	Godkend besætningen til flyvning
+BEFORE THE FLIGHT CERTIFICATE	før godkendelsen
+The prime crew flies with you. If someone is in training on the day, the backup takes that seat.	Besætningen flyver med dig. Er nogen på kursus den dag, tager reserven pladsen.
+Nothing is missing.	Der mangler ikke noget.
+HOW PEOPLE LEARN	sådan lærer folk
+A course raises one skill by one level. A good mentor in the crew makes it shorter, but both people are busy.	Et kursus løfter én færdighed ét niveau. En god mentor i besætningen gør det kortere, men så er begge optaget.
+Real work teaches too: landings, dockings, samples, repairs. The same work again teaches less.	Rigtigt arbejde lærer også fra sig: landinger, sammenkoblinger, prøver, reparationer. Det samme arbejde igen lærer mindre.
+Nobody becomes an expert in a classroom.	Ingen bliver ekspert i et klasselokale.
+A skill that is not used needs a refresher. What people have done is never lost.	En færdighed, der ikke bruges, skal genopfriskes. Det, folk har gjort, går aldrig tabt.
+Times and levels are game rules, not a real training plan.	Tider og niveauer er spilleregler, ikke en rigtig træningsplan.
+SKILL	færdighed
+LEVEL	niveau
+TOWARDS THE NEXT	mod det næste
+READINESS	parathed
+Current	Aktuel
+Refresher due	Skal genopfriskes snart
+Lapsed	Udløbet
+REFRESHER	genopfriskning
+COURSE	kursus
+# days. The skill is current again	# dage. Færdigheden er aktuel igen
+# days. New level: *	# dage. Nyt niveau: *
+Mentor: *	Mentor: *
+Teacher: training center	Underviser: træningscentret
+Mentors in the crew: #	Mentorer i besætningen: #
+No mentor in the crew	Ingen mentor i besætningen
+Enter starts the course	Enter starter kurset
+Recommended next: *	Anbefalet som det næste: *
+Only a signed crew can train	Kun en underskrevet besætning kan træne
+This person is busy	Denne person er optaget
+Not the next step	Ikke det næste trin
+Already an expert	Allerede ekspert
+Only real work leads to expert level	Kun rigtigt arbejde fører til ekspertniveau
+This mentor cannot teach it now	Denne mentor kan ikke undervise i det nu
+Basic training comes first	Grundtræning kommer først
+All four training places are taken	Alle fire træningspladser er optaget
+Sign the crew assignment first	Underskriv først besætningslisten
+Basic training is not complete	Grundtræningen er ikke færdig
+Mission training is not complete	Missionstræningen er ikke færdig
+main skill needs training	hovedfærdigheden kræver træning
+refresher needed	skal genopfriskes
+still in training	stadig på kursus
+Completed a course	Gennemførte et kursus
+Completed a refresher	Gennemførte en genopfriskning
+Taught a colleague	Underviste en kollega
+Launch to orbit	Opsendelse til kredsløb
+Return through the atmosphere	Hjemtur gennem atmosfæren
+Collected samples	Indsamlede prøver
+Handled a fault	Klarede en fejl
+Watched crew health	Fulgte besætningens helbred
+Watched air and water	Fulgte luft og vand
+Go through the failed part again in the simulator.	Gennemgå den fejlede del igen i simulatoren.
+Clean work. Can show others how it is done.	Rent arbejde. Kan vise andre, hvordan det gøres.
+Did the job. Nothing to correct.	Gjorde arbejdet. Intet at rette.
+No task of their own on this flight.	Ingen egen opgave på denne flyvning.
+Exploration veteran	Veteran i udforskning
+Proven commander	Prøvet missionschef
+Senior specialist	Seniorspecialist
+Flight experienced	Har fløjet i rummet
+Career	Karriere
+Flights: #, safe: #	Flyvninger: #, sikre: #
+Flights: #	Flyvninger: #
+Everyone	Alle
+No flights yet. The certified crew flies on your next mission.	Ingen flyvninger endnu. Den godkendte besætning flyver med på din næste mission.
+No flights yet. Only a certified crew flies with you.	Ingen flyvninger endnu. Kun en godkendt besætning flyver med dig.
+Flight #, day #	Flyvning #, dag #
+Safe	Sikker
+DEBRIEFING	gennemgang
+# hours in flight	# timer i luften
+Supported the others	Hjalp de andre
+Practised:	Øvede:
+Flight # is in the crew's record	Flyvning # er i besætningens protokol
+Certified to Fly. # Flights Together	Godkendt til flyvning. # flyvninger sammen
+In Training	På kursus
+The Crew Is Signed. Training Comes Next	Besætningen er underskrevet. Nu kommer træningen
+person	person
+subject	fag
+mentor	mentor
+start	start
+Flight	Flyvning
+show one person	vis én person
 Test pilot, air force	Testpilot, flyvevåbnet
 Engineering degree in aircraft structures	Ingeniør i flykonstruktion
 He tested five fighter types and flew one short orbit. He grew up on a small island and repairs wooden boats.	Han har testet fem jagertyper og fløjet én kort tur i kredsløb. Han voksede op på en lille ø og reparerer træbåde.
@@ -1424,7 +1524,6 @@ Mission Select	Vælg mission
 Flight Records	Flyvelog
 Video	Billede
 Audio	Lyd
-Flight	Flyvning
 Helmet	Hjelm
 Cameras	Kameraer
 Advanced Video	Avanceret billede
@@ -1481,7 +1580,6 @@ The Short Mission: Land on the Moon, Then Bring Your Crew Home	Den korte mission
 Moonbase	Månebase
 Day #. # of 10 Buildings Work	Dag #. # ud af 10 bygninger kører
 Print a Settlement From Lunar Soil. Land the Rest From Earth	Print en bosættelse af månestøv. Resten lander fra Jorden
-Career	Karriere
 Ten Flights Through the Space Race, 1957 to 1969. # Complete	Ti flyvninger gennem rumkapløbet, 1957 til 1969. # gennemført
 Single Mission	Enkelt mission
 Fly One Part of the Journey, or a Challenge	Flyv én del af rejsen eller en udfordring

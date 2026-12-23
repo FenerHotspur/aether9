@@ -34,15 +34,22 @@ protected:
 		int32 LayerId, const FWidgetStyle& InWidgetStyle, bool bParentEnabled) const override;
 
 private:
-	enum class EPage : uint8 { Registry, Dossier, Crew, Rules, Count };
-	enum class EHit : uint8 { Page, Person, Post, Prev, Next, Filter, Propose, Sign };
+	enum class EPage : uint8 { Registry, Dossier, Crew, Training, Record, Rules, Count };
+	enum class EHit : uint8 { Page, Person, Post, Prev, Next, Filter, Propose, Sign, Trainee, Subject, Flight };
 	struct FHit { FBox2D Box; EHit Kind; int32 Param; };
 	struct FPen;
 
 	void PaintRegistry(FPen& P) const;
 	void PaintDossier(FPen& P) const;
 	void PaintCrew(FPen& P) const;
+	void PaintTraining(FPen& P) const;
+	void PaintRecord(FPen& P) const;
 	void PaintRules(FPen& P) const;
+	/** Eğitim sayfasında Enter. */
+	void Train();
+	TArray<int32> Trainees() const;
+	/** Kayıt sayfasında görünen uçuşlar, yeniden eskiye. */
+	TArray<int32> Shown() const;
 
 	void Go(EPage To);
 	void Turn(int32 Direction);
@@ -62,6 +69,9 @@ private:
 	/** 0-5 asıl ekip, 6-11 yedek ekip, 12 imza. */
 	int32 PostAt = 0;
 	int32 Filter = -1;
+	/** Eğitim: 0-11 kişi, sonra ortak eğitim, bir hafta, sertifika. */
+	int32 RowAt = 0, SubjectAt = 0, MentorAt = 0;
+	int32 FlightAt = 0, OnlyWho = -1;
 	bool bPad = false;
 	float Reveal = 0.f, Stamped = 9.f;
 };

@@ -40,6 +40,7 @@ namespace A9Crew
 	constexpr int32 Posts = static_cast<int32>(EA9CrewPost::Count), Skills = static_cast<int32>(EA9Skill::Count), MinCrew = 4, MaxPosts = 2;
 
 	AETHER9_API const TArray<FA9Candidate>& People();
+	/** Kütüğe girdiği günkü düzey; güncel düzey Level() (A9CrewGrowth.h). */
 	AETHER9_API int32 SkillOf(int32 Person, EA9Skill S);
 	AETHER9_API const TCHAR* SkillName(int32 S);
 	AETHER9_API const TCHAR* LevelName(int32 Level);
@@ -48,7 +49,7 @@ namespace A9Crew
 	AETHER9_API const TCHAR* PostNeed(int32 Post);
 	AETHER9_API const TCHAR* MedicalName(int32 Status);
 	/** 2 yeterli, 1 çapraz eğitimle yardımcı olabilir (o göreve atanamaz), 0 uygun değil. */
-	AETHER9_API int32 Fit(int32 Person, int32 Post);
+	AETHER9_API int32 Fit(const FA9CrewFile& F, int32 Person, int32 Post);
 
 	AETHER9_API FA9CrewFile* File();
 	AETHER9_API int32 At(const FA9CrewFile& F, bool bBackup, int32 Post);

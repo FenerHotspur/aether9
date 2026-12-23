@@ -3,6 +3,7 @@
 #include "UI/A9CrewWidget.h"
 
 #include "Crew/A9CrewCenter.h"
+#include "Crew/A9CrewGrowth.h"
 #include "Engine/Texture2D.h"
 #include "Fonts/CompositeFont.h"
 #include "Fonts/FontMeasure.h"
@@ -20,7 +21,7 @@ namespace
 	const FLinearColor EkDesk = EkC(0x1B, 0x1D, 0x1A), EkFolder = EkC(0xB8, 0x9A, 0x66), EkFolderDim = EkC(0x9A, 0x80, 0x54), EkPaper = EkC(0xE8, 0xDF, 0xC9), EkInk = EkC(0x26, 0x24, 0x22), EkSoft = EkC(0x6E, 0x66, 0x57), EkLine = EkC(0xA8, 0x9C, 0x82), EkRed = EkC(0x9E, 0x2B, 0x25), EkPick = EkC(0xD6, 0xC2, 0x8F), EkGood = EkC(0x3F, 0x5E, 0x3A);
 	constexpr float EkX = 120.f, EkY = 150.f, EkW = 1680.f, EkH = 850.f;
 	constexpr int32 EkCols = 8, SignSlot = 12;
-	const TCHAR* EkPageNames[] = { TEXT("REGISTRY"), TEXT("DOSSIER"), TEXT("CREW"), TEXT("SELECTION RULES") };
+	const TCHAR* EkPageNames[] = { TEXT("REGISTRY"), TEXT("DOSSIER"), TEXT("CREW"), TEXT("TRAINING"), TEXT("FLIGHT RECORD"), TEXT("SELECTION RULES") };
 	bool EkLeft(const FKey& K) { return K == EKeys::Left || K == EKeys::A || K == EKeys::Gamepad_DPad_Left || K == EKeys::Gamepad_LeftStick_Left; }
 	bool EkRight(const FKey& K) { return K == EKeys::Right || K == EKeys::D || K == EKeys::Gamepad_DPad_Right || K == EKeys::Gamepad_LeftStick_Right; }
 	bool EkUp(const FKey& K) { return K == EKeys::Up || K == EKeys::W || K == EKeys::Gamepad_DPad_Up || K == EKeys::Gamepad_LeftStick_Up; }
@@ -134,7 +135,40 @@ void UA9CrewWidget::Close()
 	Photos = nullptr;      // doku yalnız ekran açıkken bellekte
 }
 
-bool UA9CrewWidget::Shows(int32 C) const { return Filter < 0 || A9Crew::Fit(C, Filter) == 2; }
+bool UA9CrewWidget::Shows(int32 C) const { const FA9CrewFile* F = A9Crew::File(); return Filter < 0 || !F || A9Crew::Fit(*F, C, Filter) == 2; }
+
+TArray<int32> UA9CrewWidget::Trainees() const
+{
+	TArray<int32> L;
+	if (const FA9CrewFile* F = A9Crew::File()) { L = A9Crew::Members(*F, false); L.Append(A9Crew::Members(*F, true)); }
+	return L;
+}
+
+TArray<int32> UA9CrewWidget::Shown() const
+{
+	TArray<int32> L;
+	if (const FA9CrewFile* F = A9Crew::File()) { for (int32 i = F->Flights.Num() - 1; i >= 0; --i) { if (OnlyWho < 0 || F->Flights[i].Crew.Contains(OnlyWho)) { L.Add(i); } } }
+	return L;
+}
+
+void UA9CrewWidget::Train()
+{
+	FA9CrewFile* F = A9Crew::File();
+	if (!F) { return; }
+	const TArray<int32> L = Trainees();
+	bool bOk = false;
+	if (L.IsValidIndex(RowAt))
+	{
+		const TArray<int32> M = A9Crew::Mentors(*F, L[RowAt], SubjectAt);
+		bOk = A9Crew::Enrol(*F, L[RowAt], SubjectAt, M.IsValidIndex(MentorAt - 1) ? M[MentorAt - 1] : -1);
+		MentorAt = 0;
+	}
+	else if (RowAt == L.Num()) { bOk = A9Crew::EnrolAll(*F) > 0; }
+	else if (RowAt == L.Num() + 1) { bOk = !A9Crew::BaseRuns() && A9Crew::Pass(*F, 7.0); }
+	else { bOk = A9Crew::Certify(*F); }
+	if (bOk) { A9Crew::Changed(); }
+	Sound(bOk ? 1 : 2);
+}
 
 void UA9CrewWidget::Go(EPage To)
 {
@@ -234,6 +268,34 @@ bool UA9CrewWidget::HandleKey(const FKey& K, bool bRepeat)
 			if (FA9CrewFile* F = A9Crew::File()) { A9Crew::Assign(*F, PostAt >= A9Crew::Posts, PostAt % A9Crew::Posts, -1); A9Crew::Changed(); Sound(2); }
 		}
 		break;
+	case EPage::Training:
+	{
+		const int32 Rows = Trainees().Num() + 3;
+		if (EkUp(K) || EkDown(K)) { RowAt = (FMath::Min(RowAt, Rows - 1) + (EkUp(K) ? Rows - 1 : 1)) % Rows; MentorAt = 0; Sound(0); }
+		else if ((EkLeft(K) || EkRight(K)) && RowAt < Rows - 3) { SubjectAt = (SubjectAt + (EkLeft(K) ? A9Crew::Skills - 1 : 1)) % A9Crew::Skills; MentorAt = 0; Sound(0); }
+		else if (bAlt && !bRepeat && RowAt < Rows - 3)
+		{
+			const FA9CrewFile* F = A9Crew::File();
+			MentorAt = F ? (MentorAt + 1) % (A9Crew::Mentors(*F, Trainees()[RowAt], SubjectAt).Num() + 1) : 0;
+			Sound(0);
+		}
+		else if (bOk && !bRepeat) { Train(); }
+		break;
+	}
+	case EPage::Record:
+	{
+		const int32 Rows = Shown().Num();
+		if ((EkUp(K) || EkDown(K)) && Rows > 0) { FlightAt = FMath::Clamp(FlightAt + (EkUp(K) ? -1 : 1), 0, Rows - 1); Sound(0); }
+		else if ((bAlt || EkLeft(K) || EkRight(K)) && !bRepeat)
+		{
+			const TArray<int32> L = Trainees();
+			const int32 At = L.Find(OnlyWho);
+			OnlyWho = EkLeft(K) ? (At < 0 ? (L.Num() ? L.Last() : -1) : (At == 0 ? -1 : L[At - 1])) : (L.IsValidIndex(At + 1) ? L[At + 1] : -1);
+			FlightAt = 0;
+			Sound(0);
+		}
+		break;
+	}
 	default: break;
 	}
 	return true;
@@ -261,6 +323,9 @@ bool UA9CrewWidget::HandleClick(const FVector2D& ScreenPos)
 		case EHit::Filter: HandleKey(EKeys::F, false); break;
 		case EHit::Propose: Propose(); break;
 		case EHit::Sign: PostAt = SignSlot; Sign(); break;
+		case EHit::Trainee: if (RowAt == H.Param && RowAt >= Trainees().Num()) { Train(); } else { RowAt = H.Param; MentorAt = 0; Sound(0); } break;
+		case EHit::Subject: if (SubjectAt == H.Param) { Train(); } else { SubjectAt = H.Param; MentorAt = 0; Sound(0); } break;
+		case EHit::Flight: FlightAt = H.Param; Sound(0); break;
 		}
 		return true;
 	}
@@ -314,6 +379,8 @@ int32 UA9CrewWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, con
 	case EPage::Registry: PaintRegistry(P); Keys = TEXT("Q / E: page      Arrows: choose      Enter: open the dossier      F: filter by post      Esc: close"); Pad = TEXT("LB / RB: page      D-pad: choose      A: open the dossier      X: filter by post      B: close"); break;
 	case EPage::Dossier: PaintDossier(P); Keys = TEXT("Q / E: page      Left / Right: next person      Enter: propose for a free post      Esc: back"); Pad = TEXT("LB / RB: page      D-pad: next person      A: propose for a free post      B: back"); break;
 	case EPage::Crew: PaintCrew(P); Keys = TEXT("Q / E: page      Up / Down: post      Left / Right: change the person      Enter: open the dossier or sign      F: clear      Esc: close"); Pad = TEXT("LB / RB: page      Up / Down: post      Left / Right: change the person      A: open the dossier or sign      X: clear      B: close"); break;
+	case EPage::Training: PaintTraining(P); Keys = TEXT("Q / E: page      Up / Down: person      Left / Right: subject      F: mentor      Enter: start      Esc: close"); Pad = TEXT("LB / RB: page      Up / Down: person      Left / Right: subject      X: mentor      A: start      B: close"); break;
+	case EPage::Record: PaintRecord(P); Keys = TEXT("Q / E: page      Up / Down: flight      F: show one person      Esc: close"); Pad = TEXT("LB / RB: page      Up / Down: flight      X: show one person      B: close"); break;
 	default: PaintRules(P); Keys = TEXT("Q / E: page      Esc: close"); Pad = TEXT("LB / RB: page      B: close"); break;
 	}
 	P.A = 1.f;
@@ -376,7 +443,7 @@ void UA9CrewWidget::PaintDossier(FPen& P) const
 	Y = P.Head(R, EkY + 48.f, 490.f, TEXT("TECHNICAL ASSESSMENT"));
 	for (int32 s = 0; s < A9Crew::Skills; ++s)
 	{
-		const int32 V = A9Crew::SkillOf(Person, static_cast<EA9Skill>(s));
+		const int32 V = A9Crew::Level(*F, Person, s);
 		P.Text(R, Y, A9Crew::SkillName(s), 17.f, EkInk, 0.f, 0, 0, 280.f);
 		P.Text(R + 490.f, Y, A9Crew::LevelName(V), 17.f, V >= 3 ? EkInk : (V == 0 ? EkLine : EkSoft), 1.f, V >= 3 ? 1 : 0, V >= 3 ? 20 : 0, 200.f);
 		Y += 27.f;
@@ -384,11 +451,17 @@ void UA9CrewWidget::PaintDossier(FPen& P) const
 	Y = P.Head(R, Y + 14.f, 490.f, TEXT("POSTS THIS PERSON CAN HOLD"));
 	for (int32 q = 0; q < A9Crew::Posts; ++q)
 	{
-		const int32 V = A9Crew::Fit(Person, q);
+		const int32 V = A9Crew::Fit(*F, Person, q);
 		if (V == 0) { continue; }
 		P.Text(R, Y, A9Crew::PostName(q), 17.f, V == 2 ? EkInk : EkSoft, 0.f, 0, 0, 290.f);
 		P.Text(R + 490.f, Y, V == 2 ? TEXT("Qualified") : TEXT("Can assist"), 17.f, V == 2 ? EkGood : EkSoft, 1.f, 0, 0, 190.f);
 		Y += 27.f;
+	}
+	if (const int32 Flown = A9Crew::FlightsOf(*F, Person, false); Flown > 0)
+	{
+		Y = P.Head(R, Y + 14.f, 490.f, TEXT("CAREER"));
+		P.Text(R, Y, FString::Printf(TEXT("Flights: %d, safe: %d"), Flown, A9Crew::FlightsOf(*F, Person, true)), 17.f, EkInk);
+		P.Text(R + 490.f, Y, A9Crew::RankName(*F, Person), 17.f, EkGood, 1.f, 0, 0, 260.f);
 	}
 	const float By = EkY + EkH - 150.f;
 	P.Text(R, By - 34.f, A9Crew::StatusOf(*F, Person), 18.f, EkRed, 0.f, 1, 40, 490.f);
@@ -494,4 +567,154 @@ void UA9CrewWidget::PaintRules(FPen& P) const
 		{ TEXT("WHAT THE NOTES MEAN"), TEXT("There is no number for how well people get along. You read what others saw, and you decide.") } };
 	Y = EkY + 128.f;
 	for (const TPair<const TCHAR*, const TCHAR*>& X : Here) { Y = P.Head(R, Y, W, X.Key); Y = P.Wrap(R, Y, W, X.Value, 18.f, EkInk) + 20.f; }
+}
+
+void UA9CrewWidget::PaintTraining(FPen& P) const
+{
+	const FA9CrewFile* F = A9Crew::File();
+	if (!F) { return; }
+	const TArray<int32> L = Trainees();
+	const float X = EkX + 50.f, W = 640.f, R = EkX + 740.f, RW = 890.f;
+	P.Text(X, EkY + 34.f, TEXT("TRAINING CENTER"), 28.f, EkInk, 0.f, 1, 90);
+	P.Text(X + W, EkY + 42.f, FString::Printf(TEXT("Program day %d"), FMath::FloorToInt32(A9Crew::Day(*F)) + 1), 17.f, EkSoft, 1.f);
+	float Y = EkY + 80.f;
+	for (int32 i = 0; i < L.Num(); ++i)
+	{
+		const int32 C = L[i];
+		if (i == RowAt) { P.Rect(X - 6.f, Y, W + 12.f, 44.f, EkPick); }
+		P.Hit(X - 6.f, Y, W + 12.f, 44.f, EHit::Trainee, i);
+		P.Photo(Photos, C, X + 4.f, Y + 4.f, 36.f);
+		P.Raw(X + 56.f, Y + 4.f, A9Crew::People()[C].Name, 17.f, EkInk, 0.f, 0, 0, 230.f);
+		P.Text(X + 56.f, Y + 25.f, F->Prime.Contains(C) ? TEXT("Prime crew") : TEXT("Backup crew"), 12.f, EkSoft);
+		P.Text(X + 300.f, Y + 4.f, A9Crew::StageName(*F, C), 15.f, F->bCertified && F->Prime.Contains(C) ? EkGood : EkInk, 0.f, 0, 0, 330.f);
+		if (const FA9CrewCourse* K = A9Crew::CourseOf(*F, C))
+		{
+			const float Part = FMath::Clamp(static_cast<float>((A9Crew::Day(*F) - K->Start) / FMath::Max(K->Days, 0.1f)), 0.f, 1.f);
+			P.Text(X + 300.f, Y + 24.f, K->Subject == A9Crew::SubjectBasic ? TEXT("Basic training") : (K->Subject == A9Crew::SubjectMission ? TEXT("Mission training") : A9Crew::SkillName(K->Subject)), 13.f, EkSoft, 0.f, 0, 0, 190.f);
+			P.Rect(X + 500.f, Y + 29.f, 90.f, 7.f, EkLine); P.Rect(X + 500.f, Y + 29.f, 90.f * Part, 7.f, EkInk);
+			P.Raw(X + W, Y + 24.f, A9Language::T(FString::Printf(TEXT("%d d"), FMath::CeilToInt32(K->Start + K->Days - A9Crew::Day(*F)))), 13.f, EkSoft, 1.f);
+		}
+		else { P.Text(X + 300.f, Y + 24.f, A9Crew::Busy(*F, C) ? TEXT("Teaching a colleague") : TEXT("Free"), 13.f, EkSoft); }
+		Y += 46.f;
+	}
+	if (!L.Num()) { Y = P.Wrap(X, Y, W, TEXT("Choose and sign both crews first. Then their training starts here."), 18.f, EkRed) + 20.f; }
+	// ---- Ortak işler
+	Y = EkY + 650.f;
+	const int32 Next = A9Crew::NextStage(*F);
+	const TArray<FString> Needs = A9Crew::CertifyNeeds(*F);
+	const bool bBase = A9Crew::BaseRuns();
+	const FString Acts[] = {
+		Next < 0 ? FString(TEXT("Common training is complete")) : (Next == A9Crew::SubjectBasic ? FString(TEXT("Send both crews to basic training, 28 days")) : FString(TEXT("Send both crews to mission training, 21 days"))),
+		bBase ? FString(TEXT("Days pass at the Moonbase")) : FString(TEXT("Let one week pass")),
+		F->bCertified ? FString(TEXT("The prime crew is certified to fly")) : FString(TEXT("Certify the prime crew for flight")) };
+	const bool Can[] = { A9Crew::IsSigned(*F) && Next >= 0, !bBase, !F->bCertified && Needs.Num() == 0 };
+	for (int32 k = 0; k < 3; ++k)
+	{
+		const float Ay = Y + k * 54.f;
+		P.Rect(X - 6.f, Ay, W + 12.f, 48.f, RowAt == L.Num() + k ? EkPick : EkC(0xDC, 0xD1, 0xB6));
+		P.Text(X + W * 0.5f, Ay + 14.f, Acts[k], 18.f, Can[k] ? EkInk : EkSoft, 0.5f, 1, 20, W - 10.f);
+		P.Hit(X - 6.f, Ay, W + 12.f, 48.f, EHit::Trainee, L.Num() + k);
+	}
+
+	// ---- Sağ: ortak satırlarda sertifika eksikleri, kişide beceriler
+	if (!L.IsValidIndex(RowAt))
+	{
+		float Ry = P.Head(R, EkY + 48.f, RW, TEXT("BEFORE THE FLIGHT CERTIFICATE"));
+		if (F->bCertified) { Ry = P.Wrap(R, Ry, RW, TEXT("The prime crew flies with you. If someone is in training on the day, the backup takes that seat."), 18.f, EkInk) + 10.f; }
+		else if (!Needs.Num()) { P.Text(R, Ry, TEXT("Nothing is missing."), 18.f, EkGood); Ry += 30.f; }
+		for (int32 i = 0; i < Needs.Num() && !F->bCertified; ++i) { P.Text(R, Ry, Needs[i], 18.f, EkRed, 0.f, 0, 0, RW); Ry += 28.f; }
+		Ry = P.Head(R, Ry + 20.f, RW, TEXT("HOW PEOPLE LEARN"));
+		for (const TCHAR* T : { TEXT("A course raises one skill by one level. A good mentor in the crew makes it shorter, but both people are busy."), TEXT("Real work teaches too: landings, dockings, samples, repairs. The same work again teaches less."), TEXT("Nobody becomes an expert in a classroom."), TEXT("A skill that is not used needs a refresher. What people have done is never lost.") }) { Ry = P.Wrap(R, Ry, RW, T, 18.f, EkInk) + 10.f; }
+		P.Text(R, EkY + 790.f, TEXT("Times and levels are game rules, not a real training plan."), 14.f, EkSoft);
+		return;
+	}
+	const int32 C = L[RowAt];
+	P.Raw(R, EkY + 34.f, A9Crew::People()[C].Name, 28.f, EkInk, 0.f, 1, 40);
+	const TCHAR* Rank = A9Crew::RankName(*F, C);
+	P.Text(R + RW, EkY + 42.f, *Rank ? Rank : A9Crew::StageName(*F, C), 17.f, EkRed, 1.f);
+	float Ry = EkY + 84.f;
+	P.Text(R, Ry, TEXT("SKILL"), 13.f, EkSoft, 0.f, 1, 40); P.Text(R + 330.f, Ry, TEXT("LEVEL"), 13.f, EkSoft, 0.f, 1, 40); P.Text(R + 500.f, Ry, TEXT("TOWARDS THE NEXT"), 13.f, EkSoft, 0.f, 1, 40); P.Text(R + RW, Ry, TEXT("READINESS"), 13.f, EkSoft, 1.f, 1, 40);
+	Ry += 24.f;
+	for (int32 s = 0; s < A9Crew::Skills; ++s)
+	{
+		const int32 V = A9Crew::Level(*F, C, s);
+		if (s == SubjectAt) { P.Rect(R - 8.f, Ry - 4.f, RW + 16.f, 36.f, EkPick); }
+		P.Hit(R - 8.f, Ry - 4.f, RW + 16.f, 36.f, EHit::Subject, s);
+		P.Text(R, Ry + 3.f, A9Crew::SkillName(s), 18.f, EkInk, 0.f, 0, 0, 320.f);
+		P.Text(R + 330.f, Ry + 3.f, A9Crew::LevelName(V), 18.f, V ? EkInk : EkSoft, 0.f, 0, 0, 165.f);
+		if (V < 4) { P.Rect(R + 500.f, Ry + 10.f, 160.f, 9.f, EkLine); P.Rect(R + 500.f, Ry + 10.f, 160.f * A9Crew::Progress(*F, C, s), 9.f, EkInk); }
+		const EA9Ready Q = A9Crew::Ready(*F, C, s);
+		if (V >= 2) { P.Text(R + RW, Ry + 3.f, A9Crew::ReadyName(Q), 17.f, Q == EA9Ready::Current ? EkGood : EkRed, 1.f, 0, 0, 210.f); }
+		Ry += 37.f;
+	}
+	const TArray<int32> M = A9Crew::Mentors(*F, C, SubjectAt);
+	const int32 By = M.IsValidIndex(MentorAt - 1) ? M[MentorAt - 1] : -1;
+	const FA9CoursePlan N = A9Crew::Plan(*F, C, SubjectAt, By);
+	Ry = P.Head(R, Ry + 16.f, RW, N.bRefresher ? TEXT("REFRESHER") : TEXT("COURSE"));
+	if (N.Refused.IsEmpty() || N.Days > 0.f)
+	{
+		P.Text(R, Ry, N.bRefresher ? FString::Printf(TEXT("%d days. The skill is current again"), FMath::RoundToInt32(N.Days)) : FString::Printf(TEXT("%d days. New level: %s"), FMath::RoundToInt32(N.Days), A9Crew::LevelName(N.To)), 18.f, EkInk, 0.f, 0, 0, RW);
+		Ry += 28.f;
+		P.Text(R, Ry, By >= 0 ? FString(TEXT("Mentor: ")) + A9Crew::People()[By].Name : FString(TEXT("Teacher: training center")), 18.f, EkInk, 0.f, 0, 0, 520.f);
+		P.Text(R + RW, Ry, M.Num() ? FString::Printf(TEXT("Mentors in the crew: %d"), M.Num()) : FString(TEXT("No mentor in the crew")), 16.f, EkSoft, 1.f, 0, 0, 340.f);
+		Ry += 30.f;
+	}
+	P.Text(R, Ry, N.Refused.IsEmpty() ? FString(TEXT("Enter starts the course")) : N.Refused, 18.f, N.Refused.IsEmpty() ? EkGood : EkRed, 0.f, 0, 0, RW);
+	if (const int32 Tip = A9Crew::Advice(*F, C); Tip >= 0) { P.Text(R, EkY + 790.f, FString(TEXT("Recommended next: ")) + A9Crew::SkillName(Tip), 17.f, EkSoft, 0.f, 0, 0, RW); }
+}
+
+void UA9CrewWidget::PaintRecord(FPen& P) const
+{
+	const FA9CrewFile* F = A9Crew::File();
+	if (!F) { return; }
+	const float X = EkX + 50.f, W = 560.f, R = EkX + 670.f, RW = 950.f;
+	const TArray<int32> L = Shown();
+	P.Text(X, EkY + 34.f, TEXT("FLIGHT RECORD"), 28.f, EkInk, 0.f, 1, 90);
+	P.Text(X, EkY + 74.f, OnlyWho < 0 ? FString(TEXT("Everyone")) : FString(A9Crew::People()[OnlyWho].Name), 17.f, EkRed);
+	P.Text(X + W, EkY + 74.f, FString::Printf(TEXT("Flights: %d"), L.Num()), 17.f, EkSoft, 1.f);
+	if (!L.Num())
+	{
+		P.Wrap(X, EkY + 120.f, W, F->bCertified ? TEXT("No flights yet. The certified crew flies on your next mission.") : TEXT("No flights yet. Only a certified crew flies with you."), 19.f, EkInk);
+		return;
+	}
+	const int32 At = FMath::Clamp(FlightAt, 0, L.Num() - 1), First = FMath::Clamp(At - 5, 0, FMath::Max(0, L.Num() - 11));
+	float Y = EkY + 108.f;
+	for (int32 i = First; i < FMath::Min(First + 11, L.Num()); ++i)
+	{
+		const FA9CrewFlight& Q = F->Flights[L[i]];
+		if (i == At) { P.Rect(X - 6.f, Y, W + 12.f, 58.f, EkPick); }
+		P.Hit(X - 6.f, Y, W + 12.f, 58.f, EHit::Flight, i);
+		P.Text(X + 4.f, Y + 7.f, Q.Title, 18.f, EkInk, 0.f, 0, 0, 380.f);
+		P.Text(X + 4.f, Y + 33.f, FString::Printf(TEXT("Flight %d, day %d"), Q.Number, FMath::FloorToInt32(Q.Day) + 1), 14.f, EkSoft);
+		P.Text(X + W, Y + 7.f, Q.bPassed ? TEXT("Safe") : TEXT("Failed"), 17.f, Q.bPassed ? EkGood : EkRed, 1.f);
+		P.Text(X + W, Y + 33.f, FString::Printf(TEXT("%d points"), Q.Points), 14.f, EkSoft, 1.f);
+		Y += 62.f;
+	}
+	const FA9CrewFlight& Q = F->Flights[L[At]];
+	P.Text(R, EkY + 34.f, TEXT("DEBRIEFING"), 28.f, EkInk, 0.f, 1, 90);
+	P.Text(R + RW, EkY + 42.f, FString::Printf(TEXT("%d hours in flight"), FMath::RoundToInt32(Q.Hours)), 17.f, EkSoft, 1.f);
+	Y = EkY + 84.f;
+	TArray<int32> Seen;
+	for (int32 q = 0; q < Q.Crew.Num(); ++q)
+	{
+		const int32 C = Q.Crew[q];
+		if (C < 0 || Seen.Contains(C)) { continue; }
+		Seen.Add(C);
+		P.Photo(Photos, C, R + 4.f, Y + 6.f, 78.f);
+		P.Raw(R + 104.f, Y + 2.f, A9Crew::People()[C].Name, 19.f, EkInk, 0.f, 0, 0, 400.f);
+		P.Text(R + RW, Y + 4.f, A9Crew::PostName(q), 15.f, EkSoft, 1.f, 0, 0, 380.f);
+		// Yaptığı işler: aynı iş bir kez yazılır.
+		TArray<FString> Did, Gained;
+		for (const FA9CrewEvent& E : F->Events)
+		{
+			if (E.Flight != Q.Number || E.Person != C) { continue; }
+			Did.AddUnique(A9Language::T(A9Crew::DeedName(static_cast<EA9CrewDeed>(E.Deed))));
+			Gained.AddUnique(A9Language::T(A9Crew::SkillName(E.Skill)));
+		}
+		P.Raw(R + 104.f, Y + 28.f, Did.Num() ? FString::Join(Did, TEXT(", ")) : A9Language::T(TEXT("Supported the others")), 16.f, EkInk, 0.f, 0, 0, RW - 104.f);
+		P.Text(R + 104.f, Y + 50.f, A9Crew::Lesson(*F, Q, C), 16.f, EkSoft, 0.f, 0, 0, RW - 104.f);
+		if (Gained.Num()) { P.Raw(R + 104.f, Y + 72.f, A9Language::T(TEXT("Practised:")) + TEXT(" ") + FString::Join(Gained, TEXT(", ")), 15.f, EkGood, 0.f, 0, 0, RW - 104.f); }
+		P.Rect(R, Y + 98.f, RW, 1.f, EkLine);
+		Y += 112.f;
+	}
 }

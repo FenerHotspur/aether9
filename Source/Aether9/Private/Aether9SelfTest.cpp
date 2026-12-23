@@ -16,6 +16,7 @@
 #include "Archive/A9HistoricalArchive.h"
 #include "Career/A9Career.h"
 #include "Crew/A9CrewCenter.h"
+#include "Crew/A9CrewGrowth.h"
 #include "Cockpit/BaseCockpitSwitch.h"
 #include "Cockpit/CockpitGauge.h"
 #include "Components/PrimitiveComponent.h"
@@ -621,6 +622,8 @@ namespace
 						X.Check(TEXT("kariyer: belgeler, madalyalar, armalar, sinavlar"), bCareerOk, CareerText);
 						FString CrewText; const bool bCrewOk = A9Crew::SelfTest(CrewText);
 						X.Check(TEXT("ekip merkezi: 24 aday, alti gorev, asil ve yedek, imza"), bCrewOk, CrewText);
+						FString GrowText; const bool bGrowOk = A9Crew::GrowthTest(GrowText);
+						X.Check(TEXT("ekip gelisimi: kurs, usta, deneyim, tazelik, sertifika, yedek"), bGrowOk, GrowText);
 						{
 							const float Front = A9Sound::HeadShadow(FVector(1, 0, 0), FVector(3, 0.2, 0)), Side = A9Sound::HeadShadow(FVector(1, 0, 0), FVector(0, 1, 0)), Rear = A9Sound::HeadShadow(FVector(1, 0, 0), FVector(-1, 0, 0));
 							int32 Waves = 0;
