@@ -239,7 +239,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> RushMID;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Jets;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> JetMID;
-	FVector Push = FVector::ZeroVector;   // iticilerin ittiği yön: ileri, sağ, yukarı
+	FVector JetWant = FVector::ZeroVector;   // iticilerin ittiği yön: ileri, sağ, yukarı
 	float RushFx = 0.f, JetFx = 0.f;
 	bool bRushTried = false;
 	int32 Cruise = 1;                // yolculuk hızı: 0-3

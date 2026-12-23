@@ -529,18 +529,18 @@ void AA9ExpeditionController::TickFx(float Dt)
 		JetMID = Jets[0]->CreateDynamicMaterialInstance(0);
 		Jets[1]->SetMaterial(0, JetMID);
 	}
-	JetFx = FMath::FInterpTo(JetFx, bStack && Push.GetAbsMax() > 0.35 ? 1.f : 0.f, Dt, 9.f);
+	JetFx = FMath::FInterpTo(JetFx, bStack && JetWant.GetAbsMax() > 0.35 ? 1.f : 0.f, Dt, 9.f);
 	for (UStaticMeshComponent* J : Jets)
 	{
 		J->SetVisibility(bStack && JetFx > 0.03f);
-		if (JetFx <= 0.03f || Push.IsNearlyZero()) { continue; }
+		if (JetFx <= 0.03f || JetWant.IsNearlyZero()) { continue; }
 		const FVector Fwd = Stack->GetUpVector(), Right = FVector::CrossProduct(FVector::UpVector, Fwd).GetSafeNormal(), Up = FVector::CrossProduct(Fwd, Right);
-		const FVector Out = -(Fwd * Push.X + Right * Push.Y + Up * Push.Z).GetSafeNormal();
+		const FVector Out = -(Fwd * JetWant.X + Right * JetWant.Y + Up * JetWant.Z).GetSafeNormal();
 		J->SetWorldRotation(FRotationMatrix::MakeFromZ(-Out).ToQuat());        // model aşağı doğru genişler
 		J->SetWorldScale3D(FVector(0.10, 0.10, 0.16) * (0.85 + 0.15 * FMath::PerlinNoise1D(Clock * 31.f)));
 	}
 	if (JetMID) { JetMID->SetScalarParameterValue(TEXT("Saat"), Clock); JetMID->SetScalarParameterValue(TEXT("Guc"), 0.55f * JetFx); }
-	Push = FVector::ZeroVector;
+	JetWant = FVector::ZeroVector;
 }
 
 void AA9ExpeditionController::TickHud()

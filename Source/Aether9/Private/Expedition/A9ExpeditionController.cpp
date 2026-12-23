@@ -1111,7 +1111,7 @@ bool AA9ExpeditionController::SteerDock(float Dt, FLines& Out, const TCHAR* Name
 			auto Burn = [](double E) { return FMath::Clamp(E * 5.0, -1.0, 1.0); };
 			F = Burn(Want.X - Dock.VX); R = Burn(Want.Y - Dock.VY); U = Burn(Want.Z - Dock.VZ);
 		}
-		Push = FVector(F, R, U);
+		JetWant = FVector(F, R, U);
 		Dock.PropKg = FMath::Max(Dock.PropKg, 40.0);      // kolayda itici yakıtı bitip görevi bitirmez
 		Dock.Advance(FMath::Min(Left, 0.05), F, R, U);
 	}
