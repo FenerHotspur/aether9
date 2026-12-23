@@ -1,7 +1,7 @@
 // A9CrewCenter.h
 // Astronot personel ve mürettebat seçimi: 24 kurgusal aday, altı görev yeri, asıl ve yedek ekip.
 // Uyum için tek bir puan YOKTUR: gizli özellikler yalnız gözlem raporu cümlelerine dönüşür.
-// Kişiler Kaynak_Varliklar/Ekip/adaylar.txt'den üretilir (Tools/a9_ekip.py). Konsol: a9.Ekip durum | doldur | bosalt | imzala
+// Kişiler Kaynak_Varliklar/Ekip/adaylar.txt'den üretilir (Tools/a9_ekip.py). Konsol: a9.Aday durum | doldur | bosalt | imzala
 #pragma once
 
 #include "CoreMinimal.h"

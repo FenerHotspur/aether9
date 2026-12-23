@@ -21,7 +21,7 @@ namespace
 		for (const bool bBack : { false, true }) { for (int32 q = 0; q < A9Crew::Posts; ++q) { for (int32 p = 0; p < A9Crew::People().Num(); ++p) { if (A9Crew::People()[p].Medical < 3 && !A9Crew::Members(F, bBack).Contains(p) && A9Crew::Assign(F, bBack, q, p)) { break; } } } }
 	}
 
-	FAutoConsoleCommand CmdCrew(TEXT("a9.Ekip"), TEXT("durum | doldur | bosalt | imzala (yalniz test kaydi)"), FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args)
+	FAutoConsoleCommand CmdCrew(TEXT("a9.Aday"), TEXT("durum | doldur | bosalt | imzala (yalniz test kaydi)"), FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args)
 	{
 		FA9CrewFile* F = A9Crew::File();
 		if (!F) { return; }
