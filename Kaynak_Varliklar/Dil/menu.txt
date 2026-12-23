@@ -321,7 +321,7 @@ On|Til|Açık
 Off|Fra|Kapalı
 Historical|Historisk|Tarihî
 Modern|Moderne|Modern
-Craft Levels Itself, Half Lunar Gravity, No Failures|Fartøjet retter sig selv op, halv månetyngde, ingen fejl|Araç kendini düzeltir, yarım Ay çekimi, arıza yok
+Real Lunar Gravity, Craft Levels Itself, No Failures|Rigtig månetyngde, fartøjet retter sig selv op, ingen fejl|Gerçek Ay çekimi, araç kendini düzeltir, arıza yok
 Real Lunar Gravity, You Hold the Attitude, No Random Failures|Rigtig månetyngde, du holder stillingen, ingen tilfældige fejl|Gerçek Ay çekimi, duruşu sen korursun, rastgele arıza yok
 Standard, Plus Random Failures and Navigation Error|Standard plus tilfældige fejl og navigationsfejl|Standart, ayrıca rastgele arızalar ve seyir hatası
 Most Recent Flights|De seneste flyvninger|Son uçuşlar

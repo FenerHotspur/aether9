@@ -251,7 +251,23 @@ namespace
 				X.Near(TEXT("yakit tuketimi = itki/(Isp g0) (kg)"), X.Fuel0 - Sys->GetState().MainFuelKg, Burn, FMath::Max(Burn * 0.08, 0.5));
 				X.Check(TEXT("batarya azaliyor"), Sys->GetState().BatteryFraction < X.Bat0 && Sys->GetState().PowerDrawWatts > 0.f, FString::Printf(TEXT("%.0f W"), Sys->GetState().PowerDrawWatts));
 				X.Check(TEXT("oksijen azaliyor (pompa acik)"), !Sys->GetState().bO2PumpRunning || Sys->GetState().O2TankFraction < X.O20, FString::Printf(TEXT("%%%.2f"), Sys->GetState().O2TankFraction * 100.f));
-				X.Check(TEXT("govde isisi makul"), Sys->GetState().HullTempC > -150.f && Sys->GetState().HullTempC < 200.f, FString::Printf(TEXT("%.1f C"), Sys->GetState().HullTempC));
+				{
+					// Kabin havası: fan bir saat durunca karbondioksit yaklaşık 5 mmHg artar, üç saatte acil sınıra gelir; fan 40 dakikada temizler.
+					const bool bPump = Sys->GetState().bO2PumpRunning;
+					Sys->SetO2Recirc(false);
+					for (int32 i = 0; i < 360; ++i) { Sys->AdvanceCabinAir(10.f); }
+					const float C1 = Sys->GetState().CabinCO2, L1 = Sys->GetState().CabinO2Level;
+					for (int32 i = 0; i < 720; ++i) { Sys->AdvanceCabinAir(10.f); }
+					const float C3 = Sys->GetState().CabinCO2, L3 = Sys->GetState().CabinO2Level;
+					Sys->SetO2Recirc(true);
+					const bool bRuns = Sys->GetState().bO2PumpRunning;
+					for (int32 i = 0; i < 240; ++i) { Sys->AdvanceCabinAir(10.f); }
+					const float C4 = Sys->GetState().CabinCO2;
+					Sys->SetO2Recirc(bPump);
+					X.Check(TEXT("kabin havasi: CO2 once tehlikeli olur, fan temizler"), C1 > 5.f && C1 < 8.f && C3 > 14.f && C3 < 18.f && L1 > 0.95f && L3 < 0.65f && L3 > 0.4f && (!bRuns || C4 < 2.f),
+						FString::Printf(TEXT("1 sa %.1f, 3 sa %.1f mmHg (kalite %.2f), fandan sonra %.1f, fan %d"), C1, C3, L3, C4, bRuns ? 1 : 0));
+				}
+				X.Check(TEXT("govde isisi makul", Sys->GetState().HullTempC > -150.f && Sys->GetState().HullTempC < 200.f, FString::Printf(TEXT("%.1f C"), Sys->GetState().HullTempC));
 				Keys(GC, TEXT("RV16N60E"));
 				Next();
 			}

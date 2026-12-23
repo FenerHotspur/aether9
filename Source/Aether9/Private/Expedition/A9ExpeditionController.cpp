@@ -731,8 +731,9 @@ void AA9ExpeditionController::TickCoast(float Dt, FLines& Out)
 		Warp = 1.0;
 		BusTime += Dt;
 		Advance(Dt);
-		R.Battery = FMath::Max(0.f, R.Battery - Dt * 0.0045f);
-		Out.L1 = FString::Printf(TEXT("MAIN BUS B OFF   BATT %.0f%%"), R.Battery * 100.f);
+		// Kabin fanı bara B'dedir: 6,2 m3 kabinde üç kişiyle karbondioksit saatte yaklaşık 8 mmHg artar.
+		const float Co2 = 2.f + 8.4f * BusTime / 3600.f;
+		Out.L1 = FString::Printf(TEXT("MAIN BUS B OFF   CABIN FAN STOPPED   CO2 %.1f MMHG"), Co2);
 		if (NeedSwitch(TEXT("MainBusB"), TEXT("MAIN BUS B - RESET ON"), Out, SwitchTimer))
 		{
 			bBusFault = false; bBusDone = true; ++R.FaultsHandled;
@@ -740,7 +741,7 @@ void AA9ExpeditionController::TickCoast(float Dt, FLines& Out)
 			UE_LOG(LogA9Expedition, Display, TEXT("[A9] Bara B geri geldi, %.0f s"), BusTime);
 		}
 		else if (Aether9CVars::IsEasyMode() && BusTime > 60.f) { BusB->SetPosition(1); bBusFault = false; bBusDone = true; Say(TEXT("EX_BusGround")); }
-		else if (R.Battery < 0.25f) { Fail(TEXT("BATTERIES RAN DOWN"), TEXT("SWITCH MAIN BUS B BACK ON")); }
+		else if (Co2 > 15.f) { Fail(TEXT("CARBON DIOXIDE IN THE CABIN"), TEXT("SWITCH MAIN BUS B BACK ON")); }
 		return;
 	}
 

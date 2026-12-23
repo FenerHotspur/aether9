@@ -267,7 +267,7 @@ void A9Codex::Live(const FString& Block, const UWorld* World, TArray<TPair<FStri
 	{
 		Row(TEXT("Oxygen pump"), OnOff(S.bPump));
 		Row(TEXT("Oxygen tank"), FString::Printf(TEXT("%.0f %%"), S.TankO2 * 100.f));
-		if (Block == TEXT("air")) { Row(TEXT("Cabin air quality"), FString::Printf(TEXT("%.0f %%"), S.CabinO2 * 100.f)); Row(TEXT("Oxygen lasts"), FString::Printf(TEXT("%.0f h"), S.O2Hours)); }
+		if (Block == TEXT("air")) { Row(TEXT("Carbon dioxide"), FString::Printf(TEXT("%.1f mmHg"), S.CabinCO2)); Row(TEXT("Cabin air quality"), FString::Printf(TEXT("%.0f %%"), S.CabinO2 * 100.f)); Row(TEXT("Oxygen lasts"), FString::Printf(TEXT("%.0f h"), S.O2Hours)); }
 	}
 	if (Block == TEXT("ship") || Block == TEXT("hull")) { Row(TEXT("Hull temperature"), FString::Printf(TEXT("%.0f C"), S.HullC)); }
 	if (Block == TEXT("rcs")) { Row(TEXT("Thruster fuel"), FString::Printf(TEXT("%.0f %%"), S.RcsPart * 100.f)); Row(TEXT("Main bus B"), OnOff(S.bBusB)); }

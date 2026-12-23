@@ -45,7 +45,7 @@ const TArray<FA9ItemSpec>& A9Base::Items()
 {
 	static const TArray<FA9ItemSpec> L = {
 		{ TEXT("Construction robots"), TEXT("Printer, digger and carrier"), 1900.f, 13.f, 110.f, 2, -1, 0, 0, 0, 0 },
-		{ TEXT("Power equipment"), TEXT("Arrays, batteries, radiator"), 2600.f, 15.f, 90.f, 2, 2, 0, 0, 0, 0 },
+		{ TEXT("Power equipment"), TEXT("Arrays, batteries, small night reactor, radiator"), 3950.f, 22.f, 90.f, 2, 2, 0, 0, 0, 0 },
 		{ TEXT("Landing lights and beacon"), TEXT("Twelve lamps, one beacon"), 320.f, 1.9f, 15.f, 1, 9, 0, 0, 0, 0 },
 		{ TEXT("Mast and dish"), TEXT("Lattice mast, dish, consoles"), 680.f, 5.5f, 40.f, 1, 5, 0, 0, 0, 0 },
 		{ TEXT("Habitat core"), TEXT("Pressure liner, airlock, life support"), 5800.f, 34.f, 160.f, 2, 0, 0, 0, 0, 0 },
@@ -604,8 +604,8 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		B.Water = FMath::Max(0.f, B.Water - 0.03f * Crew * H);
 		B.Food = FMath::Max(0.f, B.Food - Crew * H / 24.f);
 		if (bPower && Powered(B, EA9Building::Isru)) { B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.40f * H); }
-		// 230 m2 sera, lambalar yanarken dört kişiye biraz fazlası (kişi başına yaklaşık 50 m2).
-		if (bPower && Powered(B, EA9Building::Greenhouse) && B.Water > 5.f) { B.Food = FMath::Min(400.f, FMath::Max(B.Food, B.Food + 0.19f * H)); B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.12f * H); B.Water = FMath::Min(2000.f, B.Water + 0.06f * H); }
+		// 9 kW lamba yaklaşık 1,8 kişiyi besler (tahmin: 3 µmol/J, mol ışık başına 0,5 g yenebilir kuru ürün, kişi başına günde 0,62 kg). Kalan yemek Dünya'dan gelir.
+		if (bPower && Powered(B, EA9Building::Greenhouse) && B.Water > 5.f) { B.Food = FMath::Min(400.f, B.Food + 0.075f * H); B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.06f * H); B.Water = FMath::Min(2000.f, B.Water + 0.06f * H); }
 		if (bPower && Powered(B, EA9Building::Science)) { const float G = 0.9f * H * B.Buildings[1].Condition; B.Science += G; B.Budget += G * 0.6f; }
 		B.Budget += 0.25f * RunningCount(B) * H;       // işleyen her yapı için destek
 		// ---- aşama

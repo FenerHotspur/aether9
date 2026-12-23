@@ -107,6 +107,7 @@ void UShipSystemsComponent::ResetBusTrips()
 {
 	bBusATripped = bBusAPermanent = false;
 	bBusBTripped = bBusBPermanent = false;
+	State.CabinCO2 = 1.f; CabinO2Kg = FullCabinO2Kg();      // yeni deneme: temiz kabin
 	RefreshDerivedState();
 }
 void UShipSystemsComponent::SetO2Recirc(bool bOn)     { bO2RecircSwitch = bOn;  RefreshDerivedState(); }
@@ -275,12 +276,8 @@ void UShipSystemsComponent::TickComponent(float DeltaTime, ELevelTick TickType, 
 	if (State.bO2PumpRunning)
 	{
 		O2TankKg = FMath::Max(O2TankKg - O2ConsumptionKgPerSec * DeltaTime, 0.f);
-		State.CabinO2Level = FMath::Min(State.CabinO2Level + CabinO2RecoveryPerSec * DeltaTime, 1.f);
 	}
-	else
-	{
-		State.CabinO2Level = FMath::Max(State.CabinO2Level - CabinO2DecayPerSec * DeltaTime, 0.f);
-	}
+	AdvanceCabinAir(DeltaTime);
 
 	// ---- Gövde ısısı: denge sıcaklığına üstel yaklaşım ----
 	float EquilibriumC = bInSunlight ? SunlitEquilibriumC : ShadowEquilibriumC;
@@ -325,6 +322,31 @@ void UShipSystemsComponent::TickComponent(float DeltaTime, ELevelTick TickType, 
 		BroadcastAccumulator = FMath::Fmod(BroadcastAccumulator, Interval);
 		OnSystemsUpdated.Broadcast(State);
 	}
+}
+
+float UShipSystemsComponent::FullCabinO2Kg() const { return 34500.f * CabinVolumeM3 / (8.314f * 294.f) * 0.0320f; }
+
+void UShipSystemsComponent::AdvanceCabinAir(float Seconds)
+{
+	// İdeal gaz: karbondioksit gerçekten önce tehlikeli olur (fan durunca saatte yaklaşık 5 mmHg); oksijen yaklaşık 43 saat yeter.
+	const float Full = FullCabinO2Kg();
+	if (CabinO2Kg <= 0.f && State.CabinO2Level >= 1.f) { CabinO2Kg = Full; }
+	const float MolPerSec = CrewCount * 1.0f / 86400.f / 0.04401f;
+	const float Rise = MolPerSec * 8.314f * 294.f / CabinVolumeM3 / 133.322f;      // mmHg/s
+	if (State.bO2PumpRunning)
+	{
+		const float Rest = Rise * CabinTurnoverSeconds;
+		State.CabinCO2 = Rest + (State.CabinCO2 - Rest) * FMath::Exp(-Seconds / CabinTurnoverSeconds);
+		CabinO2Kg += (Full - CabinO2Kg) * (1.f - FMath::Exp(-Seconds / 60.f));
+	}
+	else
+	{
+		State.CabinCO2 += Rise * Seconds;
+		CabinO2Kg = FMath::Max(0.f, CabinO2Kg - CrewCount * 0.84f / 86400.f * Seconds);
+	}
+	const float Co2 = State.CabinCO2 <= 7.6f ? 1.f : (State.CabinCO2 <= 15.f ? FMath::GetMappedRangeValueClamped(FVector2f(7.6f, 15.f), FVector2f(1.f, 0.6f), State.CabinCO2) : FMath::GetMappedRangeValueClamped(FVector2f(15.f, 60.f), FVector2f(0.6f, 0.f), State.CabinCO2));
+	const float O2 = FMath::Clamp(CabinO2Kg / Full / 0.6f, 0.f, 1.f);              // 34,5 kPa saf oksijenin %60'ı deniz düzeyindeki oksijen basıncıdır
+	State.CabinO2Level = FMath::Min(Co2, O2);
 }
 
 void UShipSystemsComponent::UpdateMaterialParameters(float DeltaTime)

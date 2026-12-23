@@ -5,7 +5,7 @@ Source: `Source/Aether9/Private/Spacecraft/SpacecraftFlightComponent.cpp`
 ## Model
 | Item | Implementation | Default |
 |---|---|---|
-| Gravity | Constant acceleration | 1.62 m/s2 (easy mode: half) |
+| Gravity | Constant acceleration | 1.62 m/s2 in every mode |
 | Main engine | T = throttle x Tmax x loss factor; rate-limited response | 45 kN, minimum 10 % |
 | Mass | Dry mass + remaining propellant, updated in flight | - |
 | Fuel flow | T / (Isp x g0) | Isp 311 s |
@@ -17,11 +17,11 @@ Source: `Source/Aether9/Private/Spacecraft/SpacecraftFlightComponent.cpp`
 | RCS translation | Body axes, scaled by available quads | 0.25 m/s2 |
 
 ## Easy mode differences (complete list)
-1. Gravity x 0.5.
+1. More propellant margin (15 % over full simulation). Gravity is real since 23 December 2026.
 2. Hands off the stick: the craft levels itself and keeps its heading.
 3. Difficulty "Training": no random failures.
 4. P64 sink-rate warning at 14 m/s instead of the stricter limit.
-5. Throttle handle starts at 6 % after the orbit hand-over.
+5. Throttle handle starts at 18 %, close to hover, after the orbit hand-over.
 
 Full simulation (`SETTINGS > FLIGHT MODEL`, or `a9.Kolay 0`) has none of these.
 

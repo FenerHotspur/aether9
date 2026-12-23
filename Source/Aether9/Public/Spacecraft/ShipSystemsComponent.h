@@ -55,7 +55,9 @@ struct FShipSystemsState
 
 	UPROPERTY(BlueprintReadOnly, Category = "Systems") bool bO2PumpRunning = false;
 	UPROPERTY(BlueprintReadOnly, Category = "Systems") float O2TankFraction = 0.f;
-	/** 0..1. Kabin/kask içi solunabilir oksijen seviyesi. */
+	/** Kabindeki karbondioksit kısmi basıncı, mmHg. Apollo: tasarım 3,8; sürekli en çok 7,6; acil durum sınırı 15. */
+	UPROPERTY(BlueprintReadOnly, Category = "Systems") float CabinCO2 = 1.f;
+	/** 0..1. Kabin havasının kalitesi: karbondioksit ve oksijenin kötüsü. */
 	UPROPERTY(BlueprintReadOnly, Category = "Systems") float CabinO2Level = 1.f;
 
 	/** °C. */
@@ -118,6 +120,8 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Systems")
 	const FShipSystemsState& GetState() const { return State; }
+	/** Kabin havasını ilerletir (sınama da çağırır). */
+	void AdvanceCabinAir(float Seconds);
 	/** Tanktaki oksijen bu tüketimle kaç saat yeter. */
 	float GetO2EnduranceHours() const { return O2ConsumptionKgPerSec > 0.f ? O2TankKg / O2ConsumptionKgPerSec / 3600.f : 0.f; }
 
@@ -287,13 +291,14 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Systems|Oxygen", meta = (ClampMin = "0.0"))
 	float O2ConsumptionKgPerSec = 0.00004f;
 
-	/** Pompa durunca kabin O2 seviyesinin saniyedeki düşüşü (0.004 = ~4 dk'da tükenir). */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Systems|Oxygen", meta = (ClampMin = "0.0"))
-	float CabinO2DecayPerSec = 0.004f;
-
-	/** Pompa çalışırken kabin O2 seviyesinin saniyedeki toparlanması. */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Systems|Oxygen", meta = (ClampMin = "0.0"))
-	float CabinO2RecoveryPerSec = 0.03f;
+	/** Kabin: 6,7 m3, 34,5 kPa saf oksijen, 294 K, iki kişi. Kişi başına günde 0,84 kg oksijen alınır, 1,0 kg karbondioksit verilir. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Systems|Oxygen", meta = (ClampMin = "1.0"))
+	float CabinVolumeM3 = 6.7f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Systems|Oxygen", meta = (ClampMin = "0"))
+	int32 CrewCount = 2;
+	/** Fan havayı bu sürede bir kez lityum hidroksit filtresinden geçirir (dakikada yaklaşık 1 m3). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Systems|Oxygen", meta = (ClampMin = "1.0"))
+	float CabinTurnoverSeconds = 400.f;
 
 	// ---- Isı ----
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Systems|Thermal")
@@ -357,6 +362,7 @@ private:
 	void SetWarning(FName WarningId, bool bActive);
 	void UpdateMaterialParameters(float DeltaTime);
 	float GetReferenceFuelFlow() const;
+	float FullCabinO2Kg() const;
 
 	UPROPERTY(Transient)
 	TObjectPtr<USpacecraftFlightComponent> Flight;
@@ -385,6 +391,7 @@ private:
 	float RCSFuelKg = 0.f;
 	float BatteryWh = 0.f;
 	float O2TankKg = 0.f;
+	float CabinO2Kg = 0.f;
 
 	bool bInSunlight = true;
 	bool bDerivedStateInitialized = false;

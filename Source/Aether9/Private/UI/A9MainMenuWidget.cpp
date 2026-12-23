@@ -1124,7 +1124,7 @@ void UA9MainMenuWidget::RefreshValues()
 		}
 		if (R.Item == EA9MenuItem::FlightModel && Owner.IsValid())
 		{
-			static const TCHAR* About[3] = { TEXT("Craft Levels Itself, Half Lunar Gravity, No Failures"), TEXT("Real Lunar Gravity, You Hold the Attitude, No Random Failures"), TEXT("Standard, Plus Random Failures and Navigation Error") };
+			static const TCHAR* About[3] = { TEXT("Real Lunar Gravity, Craft Levels Itself, No Failures"), TEXT("Real Lunar Gravity, You Hold the Attitude, No Random Failures"), TEXT("Standard, Plus Random Failures and Navigation Error") };
 			R.Description = About[FMath::Clamp(Owner->GetRealism(), 0, 2)];
 		}
 	}
