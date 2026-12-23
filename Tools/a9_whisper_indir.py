@@ -2,7 +2,7 @@
 #   python Tools/a9_whisper_indir.py     cikti: ThirdParty/Whisper/ , rapor: Saved/A9_Whisper.json
 import os, json, urllib.request, zipfile, hashlib, shutil
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); K = os.path.join(P, 'ThirdParty', 'Whisper'); G = os.path.join(P, 'Saved', 'Whisper_gecici'); R = {'dosya': [], 'hata': []}
-SURUM, ZIP = 'v1.9.5', 'whisper-bin-x64.zip'
+SURUMLER = ('b5454', 'v1.9.2')      # b5454: 1.9.5 ile ayni gunun derlemesi; yoksa 1.9.2 (baslik duzeni 1.8.2-1.9.5 arasinda ayni)
 MODEL, MODEL_SHA = 'ggml-small-q5_1.bin', 'ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb'
 def ac(u): return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Aether9-Indir/1.0'}), timeout=120)
 def sha(p):
@@ -20,9 +20,14 @@ def al(u, p, want):
 def rapor(): json.dump(R, open(os.path.join(P, 'Saved', 'A9_Whisper.json'), 'w'), indent=1)
 os.makedirs(K, exist_ok=True); os.makedirs(G, exist_ok=True)
 try:
-    rel = json.loads(ac('https://api.github.com/repos/ggml-org/whisper.cpp/releases/tags/' + SURUM).read())
-    R['varliklar'] = [[a['name'], a['size'], a.get('digest')] for a in rel['assets']]
-    a = [a for a in rel['assets'] if a['name'] == ZIP][0]
+    a = None; R['varliklar'] = {}
+    for s in SURUMLER:
+        rel = json.loads(ac('https://api.github.com/repos/ggml-org/whisper.cpp/releases/tags/' + s).read())
+        R['varliklar'][s] = [[x['name'], x['size'], x.get('digest')] for x in rel['assets']]
+        uygun = [x for x in rel['assets'] if x['name'].lower().endswith('.zip') and 'x64' in x['name'].lower() and 'whisper' in x['name'].lower() and not any(k in x['name'].lower() for k in ('cuda', 'cublas', 'blas', 'vulkan', 'linux', 'ubuntu', 'macos', 'arm'))]
+        if uygun: a = uygun[0]; R['secilen'] = [s, a['name']]; break
+    if not a: raise RuntimeError('Windows x64 paketi bulunamadi')
+    ZIP = a['name']
     if not (a.get('digest') or '').startswith('sha256:'): raise RuntimeError('GitHub SHA-256 vermedi')
     z = os.path.join(G, ZIP); al(a['browser_download_url'], z, a['digest'][7:])
     with zipfile.ZipFile(z) as f:
