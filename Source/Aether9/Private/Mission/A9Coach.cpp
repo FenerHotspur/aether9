@@ -121,42 +121,51 @@ int32 UA9CoachWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 		if (bMid) { X -= W.X * 0.5; Y -= W.Y * 0.5; }
 		FSlateDrawElement::MakeText(Out, Layer + Up, G.ToPaintGeometry(FVector2f(W.X, W.Y), FSlateLayoutTransform(FVector2f(X, Y))), T, F, ESlateDrawEffect::None, A(C));
 	};
-	const double W = 1080.0 * K, L = (S.X - W) * 0.5, T = 44.0 * K, TextL = L + 190.0 * K, TextW = W - 230.0 * K;
-	// Gövde yazısı sözcüklerden bölünür; kart boyu satır sayısına göre.
+	// Sade yönlendirme: kutu yok. Altta küçük düğme, yanında kısa başlık; açıklama altı saniye sonra çekilir (okulda kalır).
+	const bool bDone = !Done.IsEmpty(), bGlyph = Glyph != EA9Glyph::None && !bDone;
+	const FString Title = A9Language::T(bDone ? Done : Head), Text = bDone ? FString() : A9Language::T(Body);
+	const float Note = Steps > 0 ? 1.f : FMath::Clamp(6.5f - Age, 0.f, 1.f);
+	// Uzun açıklama en çok iki satıra bölünür.
 	TArray<FString> Rows;
 	{
 		TArray<FString> Words;
-		A9Language::T(Body).ParseIntoArray(Words, TEXT(" "));
-		const FSlateFontInfo F = Font(21.0, TEXT("Regular"));
+		Text.ParseIntoArray(Words, TEXT(" "));
+		const FSlateFontInfo F = Font(15.0, TEXT("Regular"));
 		FString Now;
 		for (const FString& Word : Words)
 		{
-			if (!Now.IsEmpty() && Measure->Measure(Now + TEXT(" ") + Word, F).X > TextW) { Rows.Add(Now); Now.Reset(); }
+			if (!Now.IsEmpty() && Measure->Measure(Now + TEXT(" ") + Word, F).X > 760.0 * K) { Rows.Add(Now); Now.Reset(); }
 			Now += (Now.IsEmpty() ? TEXT("") : TEXT(" ")) + Word;
 		}
 		if (!Now.IsEmpty()) { Rows.Add(Now); }
 	}
-	const double H = FMath::Max(150.0, 84.0 + Rows.Num() * 34.0 + (Steps > 0 ? 26.0 : 0.0)) * K;
-	Box(White, L, T, W, H, FLinearColor(0.008f, 0.009f, 0.011f, 0.88f));
-	Box(White, L, T, W, 3.0 * K, FLinearColor(0.60f, 0.33f, 0.10f), 2);
-	const bool bDone = !Done.IsEmpty();
-	Line(bDone ? A9Language::T(Done) : A9Language::T(Head), TextL, T + 20.0 * K, 28.0, bDone ? Green : Ivory, TEXT("Bold"));
-	for (int32 i = 0; i < Rows.Num(); ++i) { Line(Rows[i], TextL, T + (68.0 + i * 34.0) * K, 21.0, FLinearColor(0.72f, 0.71f, 0.65f)); }
-	for (int32 i = 0; i < Steps; ++i) { Box(White, TextL + i * 46.0 * K, T + H - 20.0 * K, 38.0 * K, 5.0 * K, i < Step ? Green : (i == Step ? Amber : FLinearColor(0.16f, 0.16f, 0.15f)), 2); }
+	const double TitleW = Measure->Measure(Title, Font(22.0, TEXT("Light"))).X, Gap = bGlyph ? 66.0 * K : 0.0, Y0 = S.Y * 0.80;
+	const double L = (S.X - TitleW - Gap) * 0.5;
+	auto Shade = [&](const FString& Str, double X, double Y, double Size, const FLinearColor& Col, const TCHAR* Face, bool bMid, float Al)
+	{
+		Line(Str, X + 1.5 * K, Y + 1.5 * K, Size, FLinearColor(0.f, 0.f, 0.f, 0.85f * Al), Face, bMid, 3);
+		Line(Str, X, Y, Size, FLinearColor(Col.R, Col.G, Col.B, Al), Face, bMid, 4);
+	};
+	Shade(Title, L + Gap + TitleW * 0.5, Y0, 22.0, bDone ? Green : Ivory, TEXT("Light"), true, 1.f);
+	if (Note > 0.01f) { for (int32 i = 0; i < Rows.Num(); ++i) { Shade(Rows[i], S.X * 0.5, Y0 + (42.0 + i * 25.0) * K, 15.0, FLinearColor(0.70f, 0.70f, 0.67f), TEXT("Regular"), true, Note); } }
+	for (int32 i = 0; i < Steps; ++i) { Box(White, S.X * 0.5 + (i - Steps * 0.5) * 22.0 * K, Y0 + (56.0 + Rows.Num() * 25.0) * K, 16.0 * K, 2.0 * K, i < Step ? Green : (i == Step ? Ivory : FLinearColor(0.45f, 0.45f, 0.43f, 0.6f)), 2); }
 
 	// ---- Düğme resmi
-	const FVector2D C(L + 98.0 * K, T + H * 0.5);
+	const FVector2D C(L + 24.0 * K, Y0);
 	const bool bPad = A9Gamepad::IsPadActive(), bSony = A9Gamepad::IsPlayStation();
 	auto Disc = [&](const FVector2D& P, double R, const FLinearColor& Col, int32 Up) { Box(&Round, P.X - R, P.Y - R, R * 2.0, R * 2.0, Col, Up); };
-	auto Key = [&](const FString& N, const FVector2D& P, double Ww, double Hh, bool bLit) { Box(&Soft, P.X - Ww * 0.5, P.Y - Hh * 0.5, Ww, Hh, bLit ? Amber : FLinearColor(0.20f, 0.20f, 0.19f), 2); Line(N, P.X, P.Y, 19.0, bLit ? FLinearColor(0.02f, 0.02f, 0.02f) : Ivory, TEXT("Bold"), true); };
+	auto Key = [&](const FString& N, const FVector2D& P, double Ww, double Hh, bool bLit) { Box(&Soft, P.X - Ww * 0.5, P.Y - Hh * 0.5, Ww, Hh, bLit ? Amber : FLinearColor(0.20f, 0.20f, 0.19f), 2); Line(N, P.X, P.Y, 13.0, bLit ? FLinearColor(0.02f, 0.02f, 0.02f) : Ivory, TEXT("Bold"), true); };
 	const double Beat = 0.5 + 0.5 * FMath::Sin(Clock * 5.0);
+	if (bGlyph)
+	{
+	const double Q = K * 0.46;   // büyük kartın resimleri, küçültülmüş
 	switch (Glyph)
 	{
 	case EA9Glyph::A:
-		if (!bPad) { Key(TEXT("E"), C, (76.0 - 6.0 * Beat) * K, (76.0 - 6.0 * Beat) * K, Beat > 0.5); break; }
-		Disc(C, (50.0 + 7.0 * Beat) * K, FLinearColor(0.f, 0.f, 0.f, 0.6f), 2);
-		Disc(C, 46.0 * K, bSony ? FLinearColor(0.10f, 0.16f, 0.34f) : FLinearColor(0.10f, 0.42f, 0.12f), 3);
-		Line(bSony ? TEXT("X") : TEXT("A"), C.X, C.Y, 40.0, FLinearColor::White, TEXT("Bold"), true, 5);
+		if (!bPad) { Key(TEXT("E"), C, (76.0 - 6.0 * Beat) * Q, (76.0 - 6.0 * Beat) * Q, Beat > 0.5); break; }
+		Disc(C, (50.0 + 7.0 * Beat) * Q, FLinearColor(0.f, 0.f, 0.f, 0.6f), 2);
+		Disc(C, 46.0 * Q, bSony ? FLinearColor(0.10f, 0.16f, 0.34f) : FLinearColor(0.10f, 0.42f, 0.12f), 3);
+		Line(bSony ? TEXT("X") : TEXT("A"), C.X, C.Y, 18.0, FLinearColor::White, TEXT("Bold"), true, 5);
 		break;
 	case EA9Glyph::LeftStick:
 	case EA9Glyph::RightStick:
@@ -164,27 +173,28 @@ int32 UA9CoachWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 	{
 		if (!bPad && Glyph != EA9Glyph::RightStick)
 		{
-			const double D = 40.0 * K;
+			const double D = 40.0 * Q;
 			Key(TEXT("W"), C - FVector2D(0, D * 0.55), D * 0.92, D * 0.92, Glyph == EA9Glyph::LeftStick && Beat > 0.5); Key(TEXT("S"), C + FVector2D(0, D * 0.5), D * 0.92, D * 0.92, false);
 			Key(TEXT("A"), C + FVector2D(-D, D * 0.5), D * 0.92, D * 0.92, Glyph == EA9Glyph::LeftRight && Beat > 0.5); Key(TEXT("D"), C + FVector2D(D, D * 0.5), D * 0.92, D * 0.92, Glyph == EA9Glyph::LeftRight && Beat <= 0.5);
 			break;
 		}
-		if (!bPad) { Key(TEXT("MOUSE"), C, 104.0 * K, 60.0 * K, Beat > 0.5); break; }
+		if (!bPad) { Key(TEXT("MOUSE"), C, 104.0 * Q, 60.0 * Q, Beat > 0.5); break; }
 		const FVector2D Go = Glyph == EA9Glyph::LeftStick ? FVector2D(0.0, -22.0 * FMath::Max(0.0, FMath::Sin(Clock * 2.6))) : FVector2D(22.0 * FMath::Sin(Clock * 2.2), 0.0);
-		Disc(C, 56.0 * K, FLinearColor(0.16f, 0.16f, 0.15f), 2);
-		Disc(C, 50.0 * K, FLinearColor(0.03f, 0.03f, 0.03f), 3);
-		Disc(C + Go * K, 33.0 * K, Amber, 4);
-		Line(Glyph == EA9Glyph::RightStick ? TEXT("R") : TEXT("L"), C.X + Go.X * K, C.Y + Go.Y * K, 24.0, FLinearColor(0.02f, 0.02f, 0.02f), TEXT("Bold"), true, 5);
+		Disc(C, 56.0 * Q, FLinearColor(0.16f, 0.16f, 0.15f), 2);
+		Disc(C, 50.0 * Q, FLinearColor(0.03f, 0.03f, 0.03f), 3);
+		Disc(C + Go * Q, 33.0 * Q, Amber, 4);
+		Line(Glyph == EA9Glyph::RightStick ? TEXT("R") : TEXT("L"), C.X + Go.X * Q, C.Y + Go.Y * Q, 12.0, FLinearColor(0.02f, 0.02f, 0.02f), TEXT("Bold"), true, 5);
 		break;
 	}
 	case EA9Glyph::Hands:
-		Disc(C, 46.0 * K, FLinearColor(0.16f, 0.16f, 0.15f), 2);
-		Disc(C, 40.0 * K, FLinearColor(0.03f, 0.03f, 0.03f), 3);
-		Box(White, C.X - 13.0 * K, C.Y - 17.0 * K, 8.0 * K, 34.0 * K, Ivory, 4); Box(White, C.X + 5.0 * K, C.Y - 17.0 * K, 8.0 * K, 34.0 * K, Ivory, 4);
+		Disc(C, 46.0 * Q, FLinearColor(0.16f, 0.16f, 0.15f), 2);
+		Disc(C, 40.0 * Q, FLinearColor(0.03f, 0.03f, 0.03f), 3);
+		Box(White, C.X - 13.0 * Q, C.Y - 17.0 * Q, 8.0 * Q, 34.0 * Q, Ivory, 4); Box(White, C.X + 5.0 * Q, C.Y - 17.0 * Q, 8.0 * Q, 34.0 * Q, Ivory, 4);
 		break;
 	default: break;
 	}
-	if (Hold > 0.01f && Glyph != EA9Glyph::None) { Box(White, L + 48.0 * K, T + H - 14.0 * K, 100.0 * K * FMath::Min(Hold, 1.f), 5.0 * K, Green, 3); }
+	if (Hold > 0.01f) { Box(White, C.X - 50.0 * Q, C.Y + 66.0 * Q, 100.0 * Q * FMath::Min(Hold, 1.f), 6.0 * Q, Green, 3); }
+	}
 	return Layer + 6;
 }
 
@@ -396,6 +406,7 @@ void UA9CoachSubsystem::Tick(float DeltaTime)
 	}
 	if (!Card) { return; }
 	Card->Clock += Dt;
+	if (Card->Head != Card->SeenHead) { Card->SeenHead = Card->Head; Card->Age = 0.f; } else { Card->Age += Dt; }
 	bool bShow = false;
 	const UA9StoryLoopSubsystem* Story = World->GetSubsystem<UA9StoryLoopSubsystem>();
 	if (bWant && Story)

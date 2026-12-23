@@ -30,6 +30,7 @@ public:
 	bool Begin(AA9BaseSite* InSite, bool bJoin);
 	void Leave();
 	bool IsOpen() const { return bOpen; }
+	bool IsInside() const { return bOpen && bInside; }
 	/** Geminin içi: uçuş güvertesi, geçit, yemek odası. Ön iki parça birleşince girilir. */
 	bool CanBoard() const;
 	void Board(bool bIn);

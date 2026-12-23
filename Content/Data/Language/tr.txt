@@ -3015,6 +3015,8 @@ MY MUSIC	MÜZİKLERİM
 connecting	bağlanıyor
 no connection	bağlantı yok
 Strong	Çok
+Motion Blur	Hareket bulanıklığı
+Only in the Outside Flight Camera	Yalnız dış uçuş kamerasında
 Easy Drive	Kolay Sürüş
 The Computer Flies and Lands. You Only Choose Where to Go	Bilgisayar uçurur ve indirir. Sen yalnız nereye gideceğini seçersin
 Learn to Fly	Uçmayı Öğren

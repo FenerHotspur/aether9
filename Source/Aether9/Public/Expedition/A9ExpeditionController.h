@@ -234,6 +234,14 @@ private:
 	void TickHud();
 	UPROPERTY(Transient) TObjectPtr<class UA9ChaseHud> Hud;
 	bool bHurryNow = false;
+	/** Dış kamera etkileri: hız bulanıklığı (saat hızlanınca), dönüş bulanıklığı, itici püskürmeleri. a9.HareketBulanik 0-2. */
+	void TickFx(float Dt);
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> RushMID;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Jets;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> JetMID;
+	FVector Push = FVector::ZeroVector;   // iticilerin ittiği yön: ileri, sağ, yukarı
+	float RushFx = 0.f, JetFx = 0.f;
+	bool bRushTried = false;
 	int32 Cruise = 1;                // yolculuk hızı: 0-3
 	double RangeM = 0.0;
 	double SecoTime = -1.0;

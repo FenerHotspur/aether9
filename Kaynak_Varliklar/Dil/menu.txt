@@ -430,3 +430,5 @@ MY MUSIC|MIN MUSIK|MÜZİKLERİM
 connecting|forbinder|bağlanıyor
 no connection|ingen forbindelse|bağlantı yok
 Strong|Kraftig|Çok
+Motion Blur|Bevægelsessløring|Hareket bulanıklığı
+Only in the Outside Flight Camera|Kun i det udvendige flyvekamera|Yalnız dış uçuş kamerasında

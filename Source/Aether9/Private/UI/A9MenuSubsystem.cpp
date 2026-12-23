@@ -850,18 +850,19 @@ void UA9MenuSubsystem::CycleGuide(int32 Direction)
 namespace
 {
 	struct FA9CameraSetting { const TCHAR* CVar; const TCHAR* Key; int32 Count; const TCHAR* Names[4]; };
-	const FA9CameraSetting CameraSettings[6] = {
+	const FA9CameraSetting CameraSettings[7] = {
 		{ TEXT("a9.KameraTus"), TEXT("CameraKey"), 4, { TEXT("V"), TEXT("T"), TEXT("G"), TEXT("X") } },
 		{ TEXT("a9.KameraPad"), TEXT("CameraPad"), 2, { TEXT("D-Pad Up"), TEXT("D-Pad Down") } },
 		{ TEXT("a9.KameraHizi"), TEXT("CameraSpeed"), 0, {} },
 		{ TEXT("a9.KameraMesafe"), TEXT("CameraDistance"), 3, { TEXT("Near"), TEXT("Normal"), TEXT("Far") } },
 		{ TEXT("a9.KameraGecis"), TEXT("CameraBlend"), 2, { TEXT("Cut"), TEXT("Smooth") } },
-		{ TEXT("a9.Nisangah"), TEXT("WindowSight"), 3, { TEXT("Off"), TEXT("By Flight Model"), TEXT("Full") } } };
+		{ TEXT("a9.Nisangah"), TEXT("WindowSight"), 3, { TEXT("Off"), TEXT("By Flight Model"), TEXT("Full") } },
+		{ TEXT("a9.HareketBulanik"), TEXT("MotionBlur"), 3, { TEXT("Off"), TEXT("Low"), TEXT("High") } } };
 }
 
 FString UA9MenuSubsystem::GetCameraLabel(int32 Which) const
 {
-	const FA9CameraSetting& S = CameraSettings[FMath::Clamp(Which, 0, 5)];
+	const FA9CameraSetting& S = CameraSettings[FMath::Clamp(Which, 0, 6)];
 	const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(S.CVar);
 	if (!V) { return TEXT("-"); }
 	return S.Count == 0 ? FString::Printf(TEXT("%d%%"), FMath::RoundToInt(V->GetFloat() * 100.f)) : FString(S.Names[FMath::Clamp(V->GetInt(), 0, S.Count - 1)]);
@@ -869,7 +870,7 @@ FString UA9MenuSubsystem::GetCameraLabel(int32 Which) const
 
 void UA9MenuSubsystem::CycleCamera(int32 Which, int32 Direction)
 {
-	const FA9CameraSetting& S = CameraSettings[FMath::Clamp(Which, 0, 5)];
+	const FA9CameraSetting& S = CameraSettings[FMath::Clamp(Which, 0, 6)];
 	const int32 Step = Direction >= 0 ? 1 : -1;
 	if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(S.CVar))
 	{

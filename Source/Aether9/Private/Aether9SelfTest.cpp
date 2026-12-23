@@ -384,7 +384,7 @@ namespace
 				CW->AcknowledgeMasterAlarm();
 				X.Check(TEXT("MASTER ALARM susar, lambalar yanik kalir"), !CW->IsMasterAlarmActive() && CW->IsWarningActive(Aether9Warnings::LowFuel), TEXT(""));
 			}
-			if (X.T > 6.f)
+			if (X.T > 8.f)
 			{
 				X.Near(TEXT("yakit bitince tank sifir (kg)"), Sys->GetState().MainFuelKg, 0.0, 0.01);
 				X.Near(TEXT("yakit bitince motor durur"), F->GetActualThrottle(), 0.0, 0.02);

@@ -3015,6 +3015,8 @@ MY MUSIC	MIN MUSIK
 connecting	forbinder
 no connection	ingen forbindelse
 Strong	Kraftig
+Motion Blur	Bevægelsessløring
+Only in the Outside Flight Camera	Kun i det udvendige flyvekamera
 Easy Drive	Let kørsel
 The Computer Flies and Lands. You Only Choose Where to Go	Computeren flyver og lander. Du vælger kun, hvor I skal hen
 Learn to Fly	Lær at flyve

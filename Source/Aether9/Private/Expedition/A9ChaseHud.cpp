@@ -45,6 +45,8 @@ int32 UA9ChaseHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 		const FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle(Face, FMath::Max(7, FMath::RoundToInt(Size * K)));
 		const FVector2D B = M->Measure(T, F);
 		const FVector2f P(static_cast<float>(At.X - B.X * Align), static_cast<float>(At.Y - B.Y * 0.5));
+		// Parlak Dünya üstünde de okunsun: yazının altında yumuşak koyu şerit.
+		for (int32 q = 0; q < 3; ++q) { const FVector2D Pad((14.0 - 4.0 * q) * K, (5.0 - 1.5 * q) * K); FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(FVector2f(B + Pad * 2.0), FSlateLayoutTransform(P - Pt(Pad))), FCoreStyle::Get().GetBrush("WhiteBrush"), ESlateDrawEffect::None, Tint(FLinearColor(0.f, 0.015f, 0.045f), Al * 0.17f)); }
 		FSlateDrawElement::MakeText(Out, Layer + 3, G.ToPaintGeometry(FVector2f(B), FSlateLayoutTransform(P + FVector2f(1.2f, 1.2f))), T, F, ESlateDrawEffect::None, Tint(FLinearColor(0.f, 0.02f, 0.06f), Al * 0.8f));
 		FSlateDrawElement::MakeText(Out, Layer + 4, G.ToPaintGeometry(FVector2f(B), FSlateLayoutTransform(P)), T, F, ESlateDrawEffect::None, Tint(X, Al));
 	};
@@ -126,6 +128,6 @@ int32 UA9ChaseHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 	};
 	Scale(-1.0, Info.Speed / FMath::Max(Info.SpeedFull, 1e-6), Info.Want < 0.0 ? -1.0 : Info.Want / FMath::Max(Info.SpeedFull, 1e-6), Info.SpeedText, TEXT("SPEED"));
 	if (Info.bTarget) { Scale(1.0, Info.Range / FMath::Max(Info.RangeFull, 1e-6), -1.0, Info.RangeText, TEXT("DISTANCE")); }
-	Text(A9Gamepad::Names(A9Gamepad::Prompt(Info.Hint)), FVector2D(C.X, S.Y * 0.925), 13, Ivory, 0.85f, 0.5);
+	Text(A9Gamepad::Prompt(Info.Hint), FVector2D(C.X, S.Y * 0.925), 14, Ivory, 1.f, 0.5, "Regular");
 	return Layer + 5;
 }

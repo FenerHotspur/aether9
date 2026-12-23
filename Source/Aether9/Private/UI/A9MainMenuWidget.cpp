@@ -833,6 +833,7 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::Textures, K::Stepper, TEXT("Texture Quality"), TEXT("Higher Uses More Graphics Memory"));
 		AddRow(I::Shadows, K::Stepper, TEXT("Shadow Quality"), TEXT("Sharper Sunlight Edges"));
 		AddRow(I::Effects, K::Stepper, TEXT("Effects Quality"), TEXT("Dust, Plasma and Spray"));
+		AddRow(I::MotionBlur, K::Stepper, TEXT("Motion Blur"), TEXT("Only in the Outside Flight Camera"));
 		AddRow(I::PostProcess, K::Stepper, TEXT("Post-Processing"), TEXT("Bloom, Grain and Lens Effects"));
 		break;
 
@@ -1125,6 +1126,7 @@ FString UA9MainMenuWidget::ValueFor(EA9MenuItem Item) const
 	case EA9MenuItem::CameraDistance: return O->GetCameraLabel(3);
 	case EA9MenuItem::CameraBlend: return O->GetCameraLabel(4);
 	case EA9MenuItem::WindowSight: return O->GetCameraLabel(5);
+	case EA9MenuItem::MotionBlur: return O->GetCameraLabel(6);
 	case EA9MenuItem::HelmetOn: return O->GetHelmetLabel(0);
 	case EA9MenuItem::Cinematics: return O->GetHelmetLabel(3);
 	case EA9MenuItem::Reflections: return O->GetHelmetLabel(1);
@@ -1428,6 +1430,7 @@ void UA9MainMenuWidget::AdjustSetting(int32 Direction)
 	case EA9MenuItem::CameraDistance: O->CycleCamera(3, Direction); break;
 	case EA9MenuItem::CameraBlend: O->CycleCamera(4, Direction); break;
 	case EA9MenuItem::WindowSight: O->CycleCamera(5, Direction); break;
+	case EA9MenuItem::MotionBlur: O->CycleCamera(6, Direction); break;
 	case EA9MenuItem::HelmetOn: O->CycleHelmet(0, Direction); break;
 	case EA9MenuItem::Cinematics: O->CycleHelmet(3, Direction); break;
 	case EA9MenuItem::Reflections: O->CycleHelmet(1, Direction); break;

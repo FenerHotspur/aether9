@@ -31,6 +31,17 @@ def j2(x, y, z, q=1.):
     boru((x, y, z+.55*q), (x, y, z-.05*q), .16*q, KY, 16)
 def ullage(r, a, z, m=BY):
     c, s = C(a), S(a); lathe('ul%d' % random.randrange(9**9), [(.0001, .85, 0), (.10, .62, .2), (.15, .2, .5), (.15, -.75, .8), (.11, -.80, .9), (.14, -1.0, 1), (.08, -.95, 1)], 16, [m], x0=((r+.17)*c, (r+.17)*s, z)); k(((r+.05)*c, (r+.05)*s, z-.2), (.16, .12, .9), GU, rz=a)
+def arka(r, m=.45):
+    """kademenin arkası: iç duvar, yakıt tankının alt kubbesi, motor taşıyıcı koni, helyum küreleri. Yüzler arkaya bakar; yoksa gövde arkadan içi boş görünür."""
+    q = r*.962; t = r*.46
+    # yaz() yüzleri dışa çevirir: açık bir kapak ters döner. Bu yüzden kapalı, ince bir kabuk çizilir.
+    ic = [(.0001, .42), (m, .42), (t, 1.25), (t*1.02, 1.30), (q*.72, 1.42), (q*.90, 1.62), (q*.985, 1.95), (q*.985, .02)]; dis = [(q, .02), (q, 2.05), (q*.90, 1.72), (q*.72, 1.52), (t, 1.40), (m, .55), (.0001, .55)]
+    lathe('arka', [(x, z, j/14) for j, (x, z) in enumerate(ic+dis)], 72, [BY])
+    for i in range(12): a = 2*pi*i/12; boru((m*C(a), m*S(a), .40), (t*C(a), t*S(a), 1.22), .045, GU, 8)
+    for i in range(24): a = 2*pi*i/24; boru((q*.985*C(a), q*.985*S(a), .10), (q*.985*C(a), q*.985*S(a), 1.85), .035, GU, 6)
+    torus('ark', q*.80, .07, 64, 8, [GU], 1.30)
+    for i in range(8):
+        a = 2*pi*i/8+.25; R = q*.76; x, y = R*C(a), R*S(a); lathe('he%d' % i, [(.0001, -.34, 0), (.17, -.29, .2), (.29, -.17, .35), (.34, 0, .5), (.29, .17, .65), (.17, .29, .8), (.0001, .34, 1)], 20, [FO if i % 2 else GU], x0=(x, y, 1.05))
 def ekle(ad, a, b, r, alt=True, ust=True):
     o = getir('Saturn_V', K, SV, KAY); z0, z1 = (a+.14)*K, (b+.14)*K
     if a > 0: kes(o, z0, True)
@@ -44,7 +55,7 @@ for a in (.35, pi/2+.35, pi+.35, 3*pi/2+.35): kanal(R1, a, 6.6, 39.5)
 for z in (6.2, 13.4, 19.6, 26.8, 33.4, 41.9): halka(R1, z, .06, .14, BY if z > 7 else GU)
 civata(R1+.05, 42.1, 96); [k(((R1+.10)*C(a), (R1+.10)*S(a), z), (.22, .8, .55), GU, rz=a) for a, z in ((.9, 8.0), (2.5, 21.0), (4.1, 28.4), (5.6, 34.6))]; yaz('SM_AV_Kademe1')
 # ---- ikinci kademe
-h = ekle('2', 4.86, 8.44, R1); kapak('alt', R1, .3); kapak('ust', R1*.985, h-.5, GU, False); print('h2', h)
+h = ekle('2', 4.86, 8.44, R1); arka(R1, .9); kapak('ust', R1*.985, h-.5, GU, False); print('h2', h)
 for x, y in [(0, 0)]+[(2.7*C(a), 2.7*S(a)) for a in (pi/4, 3*pi/4, 5*pi/4, 7*pi/4)]: j2(x, y, .5, .97)
 for i in range(8): ullage(R1, 2*pi*i/8+.2, 1.7)
 for a in (.62, 2.71, 4.8): kanal(R1, a, 2.2, h-7.5 if h > 12 else h-1)
@@ -53,7 +64,7 @@ civata(R1+.06, .42, 96)
 for i in range(4): a = i*pi/2+pi/4; boru((2.7*C(a), 2.7*S(a), 1.2), (.4*C(a), .4*S(a), 1.6), .17, GU, 14)
 yaz('SM_AV_Kademe2')
 # ---- üçüncü kademe
-h = ekle('3', 8.45, 10.2, R3); kapak('alt', R3, .3); kapak('ust', R3*.985, h-.5, GU, False); j2(0, 0, .5, 1.); print('h3', h)
+h = ekle('3', 8.45, 10.2, R3); arka(R3); kapak('ust', R3*.985, h-.5, GU, False); j2(0, 0, .5, 1.); print('h3', h)
 for a in (.9, 3.6): kanal(R3, a, 1.6, h-2.0, .36, .22)
 for i in range(2): ullage(R3, i*pi+.2, 1.6)
 for a in (1.7, 1.7+pi):         # yardımcı itki podları

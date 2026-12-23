@@ -43,6 +43,7 @@ namespace
 	const TCHAR* EdMesh = TEXT("/Game/Aether9/EarthSide/Meshes/");
 	constexpr double DeckM = 28.8;              // roketin tabanı, saha sıfırından
 	/** Yenilenen araç modelleri (Tools/a9_av_mesh.py). 1 = karşılaştırma için eski modeller. */
+	TAutoConsoleVariable<int32> CVarBlur(TEXT("a9.HareketBulanik"), 1, TEXT("Dış uçuş kamerasında hareket bulanıklığı: 0 kapalı, 1 az, 2 çok."));
 	const TCHAR* const AvMesh = TEXT("/Game/Aether9/Vehicles/Meshes/SM_AV_");
 	TAutoConsoleVariable<int32> CVarOldVehicles(TEXT("a9.AracEski"), 0, TEXT("1 = roket ve kapsülün eski modelleri (önce / sonra karşılaştırması). Sahne kurulmadan önce ayarlanır."));
 	constexpr double PivotM = 50.0;             // roketin dönme noktası, tabandan
@@ -483,6 +484,7 @@ void AA9ExpeditionController::TickScene(float Dt)
 	TickCamera(Dt);
 	if (bSpace) { TickSky(Dt); }
 	TickSound(Dt);
+	TickFx(Dt);
 	TickHud();
 
 	if (ASpacecraftActor* C = Craft.Get(); C && Phase != EA9ExPhase::Surface)
@@ -492,6 +494,53 @@ void AA9ExpeditionController::TickScene(float Dt)
 		else { bool bMoon = false; LocalFrame(bMoon); const FA9Orbit O = bMoon ? Sim.MoonOrbit() : Sim.EarthOrbit(); Alt = O.AltitudeM; Vs = O.VerticalSpeed; Hs = O.HorizontalSpeed; }
 		C->GetTelemetryComponent()->SetOrbitOverride(true, Alt, Vs, Hs);
 	}
+}
+
+void AA9ExpeditionController::TickFx(float Dt)
+{
+	const int32 Level = FMath::Clamp(CVarBlur.GetValueOnGameThread(), 0, 2);
+	const bool bOut = bCinematic && bChase && !bShotAuto && CanChase() && !IsMenuUp();
+	RushFx = FMath::FInterpTo(RushFx, bOut && bHurryNow ? 1.f : 0.f, Dt, bHurryNow ? 2.6f : 4.5f);
+	FPostProcessSettings& PP = Camera->PostProcessSettings;
+	PP.MotionBlurAmount = bOut ? 0.45f * Level : 0.f;
+	PP.bOverride_MotionBlurMax = true; PP.MotionBlurMax = 3.5f;
+	if (!RushMID && !bRushTried)
+	{
+		bRushTried = true;
+		if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Expedition/Materials/M_EX_HizBulanik.M_EX_HizBulanik"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { RushMID = UMaterialInstanceDynamic::Create(M, this); Camera->PostProcessSettings.AddBlendable(RushMID.Get(), 0.f); }
+		else { UE_LOG(LogA9Expedition, Warning, TEXT("[A9] Hız bulanıklığı malzemesi yok")); }
+	}
+	if (RushMID)
+	{
+		const float K = Level == 0 ? 0.f : RushFx * (Level == 2 ? 1.f : 0.6f);
+		Camera->PostProcessSettings.AddBlendable(RushMID.Get(), K > 0.01f ? 1.f : 0.f);      // 0 iken geçiş hiç çizilmez
+		RushMID->SetScalarParameterValue(TEXT("Guc"), K);
+	}
+
+	// İtici püskürmeleri: gazın çıktığı yön, geminin itildiği yönün tersi. Üçüncü kademenin iki yan itici yuvası.
+	const bool bStack = Phase == EA9ExPhase::Station && Step == 1 && bOut;
+	if (bStack && Jets.Num() == 0)
+	{
+		for (int32 i = 0; i < 2; ++i)
+		{
+			const double A = 1.7 + UE_DOUBLE_PI * i;
+			Jets.Add(AddMesh(FString(ExRoot) + TEXT("Meshes/SM_EX_AlevVakum"), Stack, FTransform(FVector(FMath::Cos(A) * 410.0, FMath::Sin(A) * 410.0, (PartZ[2] - PivotM + 0.95) * 100.0)), false));
+		}
+		JetMID = Jets[0]->CreateDynamicMaterialInstance(0);
+		Jets[1]->SetMaterial(0, JetMID);
+	}
+	JetFx = FMath::FInterpTo(JetFx, bStack && Push.GetAbsMax() > 0.35 ? 1.f : 0.f, Dt, 9.f);
+	for (UStaticMeshComponent* J : Jets)
+	{
+		J->SetVisibility(bStack && JetFx > 0.03f);
+		if (JetFx <= 0.03f || Push.IsNearlyZero()) { continue; }
+		const FVector Fwd = Stack->GetUpVector(), Right = FVector::CrossProduct(FVector::UpVector, Fwd).GetSafeNormal(), Up = FVector::CrossProduct(Fwd, Right);
+		const FVector Out = -(Fwd * Push.X + Right * Push.Y + Up * Push.Z).GetSafeNormal();
+		J->SetWorldRotation(FRotationMatrix::MakeFromZ(-Out).ToQuat());        // model aşağı doğru genişler
+		J->SetWorldScale3D(FVector(0.10, 0.10, 0.16) * (0.85 + 0.15 * FMath::PerlinNoise1D(Clock * 31.f)));
+	}
+	if (JetMID) { JetMID->SetScalarParameterValue(TEXT("Saat"), Clock); JetMID->SetScalarParameterValue(TEXT("Guc"), 0.55f * JetFx); }
+	Push = FVector::ZeroVector;
 }
 
 void AA9ExpeditionController::TickHud()
@@ -802,7 +851,7 @@ void AA9ExpeditionController::TickCamera(float Dt)
 		const FVector Dir = FRotator(FMath::Clamp(ChaseAim.Y - 13.0 + Orbit.Y, -85.0, 85.0), ChaseAim.X + Orbit.X, 0.0).Vector();
 		Pos = Ship - Dir * D;
 		Look = Ship + Dir * D * 0.8 + FVector(0, 0, D * 0.10);
-		Fov = 62.f; Shake = 0.03f + 0.25f * ThrustShake;
+		Fov = 62.f + 13.f * RushFx; Shake = 0.03f + 0.25f * ThrustShake + 0.10f * RushFx;
 		break;
 	}
 	default: Around(C + Stack->GetUpVector() * 250.0, 132.0 + ShotTime * 0.9, -12.0, 27.0); Fov = 50.f; break;

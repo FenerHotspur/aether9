@@ -1108,9 +1108,10 @@ bool AA9ExpeditionController::SteerDock(float Dt, FLines& Out, const TCHAR* Name
 			// Duracak yolu hep olan hız: a = 0,085 m/s².
 			const double Cap = FMath::Min(7.0, FMath::Sqrt(2.0 * 0.085 * 0.55 * FMath::Max(Dock.Range() - 10.0, 0.0)) + 0.3), V = Cap * SetSpeed;
 			const FVector Want = FRotator(NoseDeg.Y, NoseDeg.X, 0.0).Vector() * V;
-			auto Push = [](double E) { return FMath::Clamp(E * 5.0, -1.0, 1.0); };
-			F = Push(Want.X - Dock.VX); R = Push(Want.Y - Dock.VY); U = Push(Want.Z - Dock.VZ);
+			auto Burn = [](double E) { return FMath::Clamp(E * 5.0, -1.0, 1.0); };
+			F = Burn(Want.X - Dock.VX); R = Burn(Want.Y - Dock.VY); U = Burn(Want.Z - Dock.VZ);
 		}
+		Push = FVector(F, R, U);
 		Dock.PropKg = FMath::Max(Dock.PropKg, 40.0);      // kolayda itici yakıtı bitip görevi bitirmez
 		Dock.Advance(FMath::Min(Left, 0.05), F, R, U);
 	}

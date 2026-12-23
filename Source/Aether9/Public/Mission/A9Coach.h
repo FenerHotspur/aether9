@@ -39,7 +39,8 @@ public:
 	FString Head, Body, Done;
 	EA9Glyph Glyph = EA9Glyph::None;
 	int32 Step = 0, Steps = 0;
-	float Hold = 0.f, Alpha = 0.f, Clock = 0.f;
+	float Hold = 0.f, Alpha = 0.f, Clock = 0.f, Age = 0.f;
+	FString SeenHead;
 	void Redraw() { Invalidate(EInvalidateWidgetReason::Paint); }
 
 protected:

@@ -13,6 +13,7 @@
 #include "GenericPlatform/GenericPlatformInputDeviceMapper.h"
 #include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
+#include "Language/A9Language.h"
 #include "Misc/App.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/CoreDelegates.h"
@@ -164,7 +165,8 @@ namespace A9Gamepad
 		const FString P = Scan(Text, Swaps, false);
 		return bPlayStation ? Scan(P, Sony, true) : P;
 	}
-	FString Prompt(const FString& Text) { return PromptAs(Text, IsPadActive(), IsPlayStation()); }
+	// Önce çeviri, sonra Sony adları: sözlük "A: ..." satırlarını bilir, "Cross: ..." satırlarını bilmez.
+	FString Prompt(const FString& Text) { return IsPadActive() && IsPlayStation() ? Names(A9Language::T(PromptAs(Text, true, false))) : PromptAs(Text, IsPadActive(), false); }
 	FString Names(const FString& Text) { return IsPlayStation() ? Scan(Text, Sony, true) : Text; }
 
 	void Kick(const UObject* Context, float Strength, float Seconds, bool bHeavy)
