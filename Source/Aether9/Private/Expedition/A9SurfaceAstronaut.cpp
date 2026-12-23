@@ -908,7 +908,22 @@ bool AA9SurfaceAstronaut::DriveTo(float Dt, const FVector& To, double StopM, FVe
 	AroundLeft -= Dt;
 	if (AroundLeft > 0.f) { Via = Around; if (FVector::Dist2D(From, Around) < 350.0) { AroundLeft = 0.f; } }
 	const FVector D = Via - From;
-	const float Off = FMath::FindDeltaAngleDegrees(static_cast<float>(Rover->GetHeading()), static_cast<float>(D.Rotation().Yaw));
+	// Kaya tarlası: saniyede üç kez yelpaze taranır, hedefe en yakın açık yön seçilir (sürücü de böyle yapar).
+	SteerIn -= Dt;
+	if (SteerIn <= 0.f)
+	{
+		SteerIn = 0.33f;
+		const double Aim = D.Rotation().Yaw, Look = FMath::Clamp(D.Size2D() - 100.0, 350.0, 1200.0);
+		double Best = -1.0e9;
+		for (int32 k = -6; k <= 6; ++k)
+		{
+			const double Turn = k * 15.0, Free = Rover->ClearAhead(Aim + Turn, Look);
+			const double Worth = Free / Look * 100.0 - FMath::Abs(Turn) * 0.55 - FMath::Abs(Turn - SteerBy) * 0.12;
+			if (Worth > Best) { Best = Worth; SteerNext = Turn; }
+		}
+		SteerBy = SteerNext;
+	}
+	const float Off = FMath::FindDeltaAngleDegrees(static_cast<float>(Rover->GetHeading()), static_cast<float>(D.Rotation().Yaw + SteerBy));
 	const double Want = FMath::Clamp((M - StopM) * 40.0, 0.0, FMath::Abs(Off) > 35.f ? 150.0 : 360.0);
 	// Engel: 2 s geri çık, sonra yana kırarak dene.
 	if (Rover->WasBlocked() && Stuck <= 0.f)

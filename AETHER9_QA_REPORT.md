@@ -1,7 +1,22 @@
 # AETHER9 QA report
 22 December 2026. All results are software tests on one laptop (RX 560X). Controller, keyboard and mouse events were injected through the engine's own input path. **No physical controller was used.**
 
-## Latest build: Demo_v14. Flights marked v13 ran on the build before it; v14 only hides engine warning text
+## Demo_v19 and Demo_v20, 23 December 2026
+| Test, packaged game | Build | Result |
+|---|---|---|
+| Built-in self-test | v20 | 129 of 129 |
+| First start plays the film, second start does not | v20 | Passed |
+| Letters menu | v20 | Passed |
+| OPS-01 mission control | v20 | Passed (v19: blank screen and board) |
+| Dark Horizon from orbit to orbit | v20 | Passed, 92 points (v19: failed, rover caught) |
+| Crew and meteoroid | v20 | Passed |
+| Saves: save, load, copy, delete, undo, failed write, damaged file | v19 | Passed |
+| Moonbase from the first site to ten buildings | v19 | Passed, 10 of 10 |
+| Meridian Station | v19 | Passed, 79 points |
+| Expedition from launch to re-entry | v19 | Passed |
+| Radio, lounge, photo mode, all cameras | v19 | Passed |
+
+## Older: Demo_v14. Flights marked v13 ran on the build before it; v14 only hides engine warning text
 | Test | Where | Result |
 |---|---|---|
 | Built-in self-test | Packaged | self-test 57 of 57 |

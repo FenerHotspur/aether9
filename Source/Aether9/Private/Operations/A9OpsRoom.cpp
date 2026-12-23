@@ -92,11 +92,13 @@ void AA9OpsRoom::Begin(AA9BaseSite* InSite)
 			UMaterialInstanceDynamic* D = R.Key->CreateDynamicMaterialInstance(k);
 			if (!D) { continue; }
 			Glow.Add(D);
-			const FString Slot = M->GetStaticMaterials()[k].ImportedMaterialSlotName.ToString();
-			if (Slot.StartsWith(TEXT("OE_Ekran"))) { TubeMat = D; }
-			if (Slot.StartsWith(TEXT("OC_Pano"))) { BoardMat = D; }
+			// Malzemenin kendi adıyla ara: içe aktarma yuva adı paketli oyunda yoktur.
+			const FString Slot = GetNameSafe(D->Parent.Get());
+			if (Slot.Contains(TEXT("OE_Ekran"))) { TubeMat = D; }
+			if (Slot.Contains(TEXT("OC_Pano"))) { BoardMat = D; }
 		}
 	}
+	if (!TubeMat || !BoardMat) { UE_LOG(LogA9Ops, Error, TEXT("[A9] Ekran ya da pano malzemesi bulunamadı")); }
 	if (USoundBase* S = OpsLoad<USoundBase>(TEXT("Audio"), TEXT("SW_OC_Ugultu"))) { Hum->SetSound(S); }
 	FA9OpsRecord& O = A9LunarMemory::Get().Base.Ops;
 	if (O.At.IsZero())

@@ -522,6 +522,15 @@ namespace
 							if (LoadObject<UObject>(nullptr, *(OnePath + TEXT(".") + FPaths::GetBaseFilename(OnePath)), nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++OcGot; } else { OcMissing += FPaths::GetBaseFilename(OnePath) + TEXT(" "); }
 						}
 						X.Check(TEXT("gorev merkezi varliklari pakette"), OcGot == OcAll, FString::Printf(TEXT("%d / %d %s"), OcGot, OcAll, *OcMissing));
+						int32 OcLive = 0;   // canlı yüzeyler: bilgisayar ekranı ve pano
+						for (const TCHAR* LiveMesh : { TEXT("SM_OC_Ic"), TEXT("SM_OC_Esya") })
+						{
+							if (const UStaticMesh* LiveAsset = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Operations/Meshes/%s.%s"), LiveMesh, LiveMesh), nullptr, LOAD_NoWarn | LOAD_Quiet))
+							{
+								for (const FStaticMaterial& LiveSlot : LiveAsset->GetStaticMaterials()) { const FString LiveName = GetNameSafe(LiveSlot.MaterialInterface.Get()); OcLive += LiveName.Contains(TEXT("OE_Ekran")) || LiveName.Contains(TEXT("OC_Pano")) ? 1 : 0; }
+							}
+						}
+						X.Check(TEXT("gorev merkezi: ekran ve pano malzemesi adiyla bulunur"), OcLive == 2, FString::Printf(TEXT("%d / 2"), OcLive));
 						FString BaseText; const bool bBase = A9Base::SelfTest(BaseText);
 						X.Check(TEXT("us: uc evre bastan sona kurulur, kutle ve butce tutar"), bBase, BaseText);
 						int32 Mb = 0, MbAll = 0; FString MbMiss;

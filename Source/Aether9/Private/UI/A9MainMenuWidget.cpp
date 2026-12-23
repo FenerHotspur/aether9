@@ -283,7 +283,7 @@ void UA9MainMenuWidget::BuildTree()
 	UCanvasPanel* TB = WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), TEXT("BaslikBlogu"));
 	TB->SetVisibility(ESlateVisibility::HitTestInvisible);
 	{
-		UCanvasPanelSlot* S = AddBottom(TB, 98.f, -703.f, FVector2D(0.f, 0.f));   // sekiz satırlık ana liste için
+		UCanvasPanelSlot* S = AddBottom(TB, 98.f, -750.f, FVector2D(0.f, 0.f));   // dokuz satırlık ana liste için
 		S->SetAutoSize(false);
 		S->SetSize(FVector2D(700.f, 140.f));
 		UCanvasPanelSlot* A = TB->AddChildToCanvas(MakeText(TEXT("AETHER9"), Font(51.f, true, 58), ColIvory));

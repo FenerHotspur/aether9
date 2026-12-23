@@ -18,6 +18,7 @@
 namespace
 {
 	constexpr double WheelX = 114.0, WheelY = 92.0, WheelR = 41.0, TopSpeed = 361.0;   // cm, cm/s (13 km/sa)
+	constexpr double StepLimit = 48.0;   // 70 cm içinde çıkılabilen en yüksek basamak
 	constexpr int32 PuffCount = 56;
 	UStaticMesh* RoverMesh(const TCHAR* N) { return LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Expedition/Meshes/%s.%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet); }
 }
@@ -85,6 +86,30 @@ void AA9LunarRover::Place(const FVector& Where, double InYaw, bool bUnfold)
 
 FVector AA9LunarRover::SeatEye() const { return GetActorLocation() + GetActorQuat().RotateVector(FVector(-34.0, -34.0, 158.0)); }
 FVector AA9LunarRover::ExitPoint() const { return GetActorLocation() + FRotator(0, Yaw, 0).RotateVector(FVector(-20.0, -190.0, 0.0)); }
+
+double AA9LunarRover::ClearAhead(double Heading, double Far) const
+{
+	const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
+	if (!Moon) { return Far; }
+	const FRotator Head(0, Heading, 0);
+	double Good = Far;
+	for (const double Y : { -WheelY - 25.0, 0.0, WheelY + 25.0 })
+	{
+		FVector Last, G, N;
+		if (!Moon->GroundAt(GetActorLocation() + Head.RotateVector(FVector(0.0, Y, 0.0)), Last, N)) { return 0.0; }
+		for (double X = 70.0; X < Good; X += 70.0)
+		{
+			if (!Moon->GroundAt(GetActorLocation() + Head.RotateVector(FVector(X, Y, 0.0)), G, N) || G.Z - Last.Z > StepLimit * 0.8 || Last.Z - G.Z > 90.0) { Good = X; break; }
+			Last = G;
+		}
+	}
+	for (const TPair<FVector, double>& K : KeepOut)
+	{
+		const FVector D = Head.UnrotateVector(K.Key - GetActorLocation());
+		if (D.X > 0.0 && FMath::Abs(D.Y) < K.Value + 60.0) { Good = FMath::Min(Good, FMath::Max(0.0, D.X - K.Value)); }
+	}
+	return Good;
+}
 
 void AA9LunarRover::Pose(float Dt, bool bSnap)
 {
@@ -156,12 +181,13 @@ void AA9LunarRover::Tick(float DeltaSeconds)
 		FVector To = GetActorLocation() + Dir * Step;
 		const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
 		FVector G, N;
-		// Önde kaya ya da dik duvar: tekerleğin 70 cm önünde zemin, yokuşun kendi payından 50 cm fazla yükseliyorsa dur (düz bir yokuş engel değildir).
-		const double Ahead = FMath::Sign(Speed) * (WheelX + 70.0);
+		// Önde kaya ya da dik duvar: ön tekerin altı ile 70 cm önü karşılaştırılır. Düz yokuş ve aracın yaylanması engel sayılmaz.
 		for (const double Y : { -WheelY, 0.0, WheelY })
 		{
-			const FVector At = GetActorLocation() + FRotator(0, Yaw, 0).RotateVector(FVector(Ahead, Y, 0.0));
-			if (!Moon || !Moon->GroundAt(At, G, N) || G.Z - Height > 50.0 + FMath::Abs(Ahead) * FMath::Sqrt(FMath::Max(0.0, 1.0 - N.Z * N.Z)) / FMath::Max(N.Z, 0.2) || N.Z < 0.80) { bBlocked = true; BlockText = FString::Printf(TEXT("zemin %.0f cm, eğim %.2f"), G.Z - Height, N.Z); }
+			const FRotator Head(0, Yaw, 0);
+			const double Side = FMath::Sign(Speed);
+			FVector G0;
+			if (!Moon || !Moon->GroundAt(GetActorLocation() + Head.RotateVector(FVector(Side * WheelX, Y, 0.0)), G0, N) || !Moon->GroundAt(GetActorLocation() + Head.RotateVector(FVector(Side * (WheelX + 70.0), Y, 0.0)), G, N) || G.Z - G0.Z > StepLimit || (N.Z < 0.80 && G.Z > G0.Z)) { bBlocked = true; BlockText = FString::Printf(TEXT("zemin %.0f cm, eğim %.2f"), G.Z - G0.Z, N.Z); }
 		}
 		for (const TPair<FVector, double>& K : KeepOut)
 		{

@@ -80,4 +80,6 @@ Editor run on the RX 560X, 23 December 2026, 1280x720. Scenario `Saved/A9S_oc1.t
 | Graphics memory, textures and targets | 190 + 180 MB |
 | Drawing the screen | 3.9 ms on the game thread, 12 times a second, only while the player sits at it |
 
+Packaged: in Demo_v19 the screen and the board were blank, because the code looked for them by an import name that a packaged game does not have. Demo_v20 passed the same scenario with everything visible. The self-test now checks it.
+
 Not tested: a real controller, and a person who plays all eight missions from start to end.

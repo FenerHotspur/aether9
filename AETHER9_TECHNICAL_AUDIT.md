@@ -16,8 +16,9 @@
 | Settings | Engine quality presets switched shadows off and halved the resolution | Replaced by three presets of our own |
 | Settings | Resolution had no effect in borderless mode | Choosing one now switches to full screen |
 | Compiler | One uninitialised-variable warning in the dust component | Fixed |
-| Orbit | Scripted height and speed curve, not a simulation | Open; blocks orbital missions |
-| Save | Results and settings only | Open |
+| Orbit | Scripted height and speed curve in the short landing mission | Expedition has its own simulated orbits since v18 |
+| Save | Results and settings only | Fixed in v19: one save layer, five campaigns |
+| Materials | Slots found by their import name. That name does not exist in a packaged game: the OPS-01 screen and board stayed blank in v19 | Fixed for v20: found by the material's own name, guarded by a self-test |
 | Repository | Many old log files in the root | Open, harmless; moving them needs a check of the batch files |
 | Cook | "FText initialised from FString" notices for DSKY key labels | Harmless; goes away when the map is resaved |
 

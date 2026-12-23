@@ -15,23 +15,23 @@ The mission is closed at the start of the game. `A9Horizon::Requirements` reads 
 7. Packing: the lander lifts only 45 kg, so the player chooses what goes home.
 8. Ascent, docking, Earth comes back over the horizon, score.
 
-## Complete test flight
-Editor, 23 December 2026, scenario `Saved/A9S_dh2.txt`. The test pilot used the same controls as a player. It started in orbit and finished in the main menu.
+## Complete test flights
+Scenario `Saved/A9S_dh2.txt`, 23 December 2026, RX 560X. The test pilot used the same controls as a player.
 
-| Point | Result |
-| --- | --- |
-| Equipment | 7 of 7 working |
-| Source of the shaking | Found 6 m from the true place, stated error 9 m |
-| Samples and records | 10 of 10 collected, 45 kg packed |
-| Data by radio | 24.1 MB, relay between 100 and 89 % |
-| Rover | 1235 m |
-| Docking | 0.18 m/s, 0.00 m off, 262 kg of fuel left |
-| Mission score | 94 of 100, chapter score 79 |
-| Time | About 15 minutes for the pilot. A person will need longer |
+| Point | Editor | Packaged Demo_v19 | Packaged Demo_v20 |
+| --- | --- | --- | --- |
+| Mission completed | Yes | **No**, the rover was caught between boulders | Yes |
+| Equipment working | 7 of 7 | 4 of 7 | 7 of 7 |
+| Collected / packed | 10 of 10 / 45 kg | 3 of 10 / 0 kg | 10 of 10 / 45 kg |
+| Rover stopped by the ground | 10 times | 115 times | 2 times |
+| Rover distance | 1235 m | not recorded | 1136 m |
+| Docking | 0.18 m/s | - | 0.18 m/s, 262 kg of fuel left |
+| Mission score / chapter score | 94 / 79 | - | 92 / 79 |
 
-Faults that this test found, now corrected:
-- The rover took an even slope of about 20 degrees for a wall. This also stopped players.
-- The test pilot stood beside the rover and entered it instead of doing the work.
+Faults that these tests found, now corrected:
+- 66 of 793 boulders floated up to 33 cm above the ground. All now sit in it (`Tools/a9_dh_kaya_oturt.py`).
+- The rover took even slopes for walls. It now compares the ground under the wheel with the ground 70 cm ahead. This also stopped players.
+- The test pilot stood beside the rover and entered it instead of doing the work. It now also steers around rocks.
 
 ## Limits
 - No person has flown the mission from start to end yet.

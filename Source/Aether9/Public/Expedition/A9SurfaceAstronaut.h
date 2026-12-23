@@ -96,6 +96,8 @@ private:
 	/** Test pilotu: engelin yanından geçen ara nokta. */
 	FVector Around = FVector::ZeroVector;
 	float PilotAway = 0.f, AroundLeft = 0.f;
+	double SteerBy = 0.0, SteerNext = 0.0;
+	float SteerIn = 0.f;
 	int32 Blocks = 0;
 	double PilotBest = 1.0e12;
 	float GoalTime = 0.f;

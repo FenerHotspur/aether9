@@ -34,6 +34,8 @@ public:
 	double GetHeading() const { return Yaw; }
 	float GetDroveM() const { return DroveM; }
 	bool WasBlocked() const { return bBlocked; }
+	/** Bu yönde (derece) engelsiz yol, cm; en çok Far. */
+	double ClearAhead(double Heading, double Far) const;
 	/** Yaklaşılmayacak yerler: iniş aracı, eski kademeler (merkez, yarıçap cm). */
 	TArray<TPair<FVector, double>> KeepOut;
 	/** Son durduran şey (test günlüğü). */

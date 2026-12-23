@@ -12,6 +12,41 @@
 | Game VRAM, MB | 317-381 | 228-237 | 253-262 | 257-267 |
 | Process RAM, MB | - | 1,019-1,032 | 1,039-1,057 | 995-1,044 |
 
+## Demo_v20, 23 December 2026
+| Scene | Average / 1 % low FPS | GPU ms | Game VRAM, MB |
+|---|---|---|---|
+| Main menu (capped at 60) | 60.0 / 59.9 | 1.6 | 287 |
+| Lunar orbit | 59.7 / 49.1 | 14.4 | 283 |
+| Descent | 57.4 / 44.1 | 15.2 | 298 |
+| Surface near the lander | 45.7 / 42.2 | 19.6 | 316 |
+| Moonbase with crew | 70.4 / 64.1 | 12.0 | 312 |
+| Observation lounge | 71.8 / 65.8 | 11.7 | 392 |
+| Meridian Station | 80.6 / 74.4 | 10.3 | 419 |
+
+**Below target: the surface near the lander, 45.7 FPS on average.** v18 gave 42.8 / 33.6 there. Everything else averages 47 FPS or more, and every scene stays under 450 MB. One run per scene.
+
+## Demo_v19, 23 December 2026
+| Scene | Average / 1 % low FPS | GPU ms | Game VRAM, MB |
+|---|---|---|---|
+| Main menu (capped at 60) | 60.0 / 59.9 | 1.6 | 287 |
+| Lunar orbit | 60.1 / 50.0 | 14.4 | 262 |
+| Descent | 57.5 / 45.9 | 15.2 | 309 |
+| Earth entry, high | 90.8 / 82.6 | 9.0 | 356 |
+| Main parachutes | 92.5 / 83.5 | 8.8 | 350 |
+| Sea and recovery | 91.0 / 82.3 | 9.2 | 350 |
+| Entry from the cockpit | 49.8 / 47.3 | 17.7 | 351 |
+| Canyon walk | 66.0 / 61.3 | 12.5 | 327 |
+| Surface near the lander | 45.9 / 42.7 | 19.5 | 337 |
+| Landing dust | 59.8 / 54.9 | 14.2 | 327 |
+| Prologue | 122.8 / 75.0 | 5.2 | 386 |
+| Video panel | 60.5 / 42.6 | 14.3 | 289 |
+| Launch pad | 75.1 / 66.1 | 11.4 | 361 |
+| Launch | 64.3 / 50.0 | 13.4 | 383 |
+| Earth orbit | 52.6 / 49.8 | 16.9 | 342 |
+| Moon walk | 71.6 / 64.1 | 11.7 | 311 |
+
+The archive scene is left out: a new menu line moved the test script to another page.
+
 ## v18, 17 scenes, 22 December 2026
 | Scene | Average / 1 % low FPS | GPU ms | Game VRAM, MB |
 |---|---|---|---|

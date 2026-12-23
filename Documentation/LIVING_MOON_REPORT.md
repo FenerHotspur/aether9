@@ -47,4 +47,12 @@ Sources: ntrs.nasa.gov 20140003002 and 20140012497, ntrs.nasa.gov 19780005006, s
 - Places are given as approximate coordinates in the Apollo 15 region, because the ground model is based on it.
 
 ## Test results
-@@TEST@@
+Packaged Demo_v19 on the RX 560X, 23 December 2026.
+
+| Point | Result |
+| --- | --- |
+| Self-test | 128 of 128 |
+| Three crew members walk, turn and wave | Seen in pictures. Feet stay on the ground |
+| Meteoroid on the Moon | Flash, then thrown dust, seen in pictures |
+| Meteoroid below in Earth orbit | A thin bright streak over the clouds, 657 km away, seen in pictures |
+| Speed beside the crew, 1280x720 | 108.7 FPS on average, 96.8 in the slowest 1 % |

@@ -68,7 +68,7 @@ void AA9CrewMember::Begin(int32 InWho, const FVector& At, double InYaw)
 			{
 				D->SetScalarParameterValue(TEXT("Toz"), PartDust[i]);
 				D->SetScalarParameterValue(TEXT("TozBoy"), 45.f);
-				if (M && M->GetStaticMaterials()[k].ImportedMaterialSlotName.ToString().StartsWith(TEXT("MR_Seri"))) { D->SetVectorParameterValue(TEXT("Renk"), Band[FMath::Clamp(Index, 0, 2)]); }
+				if (GetNameSafe(D->Parent.Get()).Contains(TEXT("MR_Seri"))) { D->SetVectorParameterValue(TEXT("Renk"), Band[FMath::Clamp(Index, 0, 2)]); }
 			}
 		}
 		Parts.Add(C);

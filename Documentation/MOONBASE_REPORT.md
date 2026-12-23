@@ -74,9 +74,20 @@ They now have suspension arms, dampers, wheel motors, hoses, bolts, cooling fins
 
 ## Limits
 - The Sun does not move, so there is no lunar night and the solar arrays always work.
-- There are no other crew members. The base is run by the player and the robots.
+- Three crew members walk outside and do small jobs. They do not yet take work off the player.
 - Time can be sped up at the board. Without that, one building takes many hours.
 - Robots follow simple paths and do not avoid each other in every case.
 
 ## Test results
-@@TEST@@
+Packaged Demo_v19 on the RX 560X, 23 December 2026, scenario `Saved/A9S_us1.txt`. The base pilot pressed the same keys as a player. Time was sped up at the board.
+
+| Point | Result |
+| --- | --- |
+| Buildings from the first site to work | 10 of 10 working, no open fault |
+| Settlement stage | 4, the last one (counted from 0) |
+| Base time | 652 hours, about 25 minutes of play |
+| Power | 59 kW made, 45 kW used, battery 400 kWh |
+| Pressure in the lived-in rooms | 34.5 kPa |
+| Budget left | 1256 M |
+
+No person has built a base from start to end yet.

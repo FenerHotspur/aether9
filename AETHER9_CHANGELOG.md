@@ -1,7 +1,15 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
-## v19 (in work, 2026-12-23)
+## 2026-12-23 - Demo_v20
+### Fixed
+- Blank computer screen and mission board in the packaged game.
+- 66 floating boulders on the far side.
+- The rover stopped at even slopes; it now looks at the step between wheel and front.
+- Colour bands on the crew suits.
+- Slogan and first line of the main menu touched each other.
+
+## 2026-12-23 - Demo_v19
 ### Added
 - Five campaigns with safe saving: checked writes, three copies, recovery, copy, delete and undo.
 - Photo mode (F9).

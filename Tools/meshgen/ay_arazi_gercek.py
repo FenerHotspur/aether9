@@ -183,7 +183,7 @@ def rocks(x0, x1, y0, y1):
     c = c[k]; gz = height(c[:, 0].copy(), c[:, 1].copy()) if len(c) else []
     for (px, py), z in zip(c, gz):
         sz = float(np.clip(rng.pareto(2.4) * .30 + .16, .14, 3.4)); V, F = SH[rng.integers(6)]
-        a = rng.uniform(0, 6.283); ca, sa = math.cos(a), math.sin(a); v = V @ np.array([[ca, -sa, 0], [sa, ca, 0], [0, 0, 1]]).T * sz + [px, py, z + sz * (rng.uniform(.10, .35) if TOHUM == 1971 else rng.uniform(-.05, .18))]
+        a = rng.uniform(0, 6.283); ca, sa = math.cos(a), math.sin(a); v = V @ np.array([[ca, -sa, 0], [sa, ca, 0], [0, 0, 1]]).T * sz + [px, py, z + sz * (rng.uniform(-.12, .10) if TOHUM == 1971 else rng.uniform(-.05, .18))]
         tri = v[F].reshape(-1, 3); fn = np.cross(tri[1::3] - tri[0::3], tri[2::3] - tri[0::3]); cen = v.mean(0); mc = (tri[0::3] + tri[1::3] + tri[2::3]) / 3
         sg = np.sign((fn * (mc - cen)).sum(1)); fn = fn * sg[:, None]; fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-9)
         ix = np.arange(len(tri)).reshape(-1, 3); ix[sg < 0] = ix[sg < 0][:, ::-1]                 # düz yüz normalleri
