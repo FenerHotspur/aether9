@@ -3302,6 +3302,30 @@ Dose equivalent	Doz eşdeğeri
 Solar storms	Güneş fırtınaları
 Offline speech recognition	İnternetsiz konuşma tanıma
 whisper.cpp, The ggml authors (MIT)	whisper.cpp, The ggml authors (MIT)
+Resistance machine	Direnç aleti
+Treadmill	Koşu bandı
+Bicycle	Bisiklet
+E: Exercise room	E: Spor odası
+E: Exercise room      Q: Leave the ship	E: Spor odası      Q: Gemiden çık
+A / D: next machine      E: Start      Q: Leave the room	A / D: öteki alet      E: Başla      Q: Odadan çık
+W: push up      S: lower slowly      1 / 2: load      E: Stop	W: kaldır      S: yavaş indir      1 / 2: yük      E: Dur
+A / D: left and right step      1 / 2: speed      E: Stop	A / D: sol ve sağ adım      1 / 2: hız      E: Dur
+W: pedal      1 / 2: load      E: Stop	W: pedal çevir      1 / 2: yük      E: Dur
+Too fast. Hold S on the way down: lowering slowly is half of the work	Çok hızlı. İnerken S'yi basılı tut: yavaş indirmek işin yarısıdır
+Now lower it slowly	Şimdi yavaşça indir
+Push up	Kaldır
+Left, right, left: find the rhythm of the belt	Sol, sağ, sol: bandın ritmini bul
+Slow the belt down until the steps fit	Adımların uyana kadar bandı yavaşlat
+Keep the pedals turning	Pedalları döndürmeye devam et
+Good pulse. Stay there	Nabız iyi. Orada kal
+Too hard. Take some load off	Çok ağır. Yükü azalt
+Too easy. Add load	Çok hafif. Yük ekle
+Resistance machine     today # min	Direnç aleti     bugün # dk
+Treadmill     today # min	Koşu bandı     bugün # dk
+Bicycle     today # min	Bisiklet     bugün # dk
+# kg     # lifts     pulse #     today # min	# kg     # kaldırış     nabız #     bugün # dk
+# km/h     # m     pulse #     today # min	# km/sa     # m     nabız #     bugün # dk
+# W     pulse #     today # min	# W     nabız #     bugün # dk
 COLD COCKPIT	soğuk kokpit
 COLD COCKPIT # / # *	soğuk kokpit # / # *
 D-PAD RIGHT: PRO	yön tuşu sağ: PRO

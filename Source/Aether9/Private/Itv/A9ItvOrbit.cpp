@@ -1,6 +1,7 @@
 // A9ItvOrbit.cpp
 
 #include "Itv/A9ItvOrbit.h"
+#include "Health/A9GymRoom.h"
 
 #include "Blueprint/UserWidget.h"
 #include "Camera/CameraActor.h"
@@ -354,6 +355,8 @@ void AA9ItvOrbit::Keys(float Dt)
 
 bool AA9ItvOrbit::CanBoard() const { return A9LunarMemory::Get().Base.Itv.Joined >= 2; }
 
+bool AA9ItvOrbit::Talking() const { const UA9ShipTalkSubsystem* Life = GetWorld()->GetSubsystem<UA9ShipTalkSubsystem>(); return Life && Life->IsTalking(); }
+
 bool AA9ItvOrbit::Free(const FVector& P)
 {
 	const double Y = FMath::Abs(P.Y), Side = FMath::Sqrt(P.Y * P.Y + P.Z * P.Z);
@@ -405,6 +408,8 @@ void AA9ItvOrbit::Board(bool bIn)
 /** Ağırlıksız hareket: itiş ancak kol boyundaki bir yüzeyden gelir; ortada kalan süzülür. */
 void AA9ItvOrbit::Cabin(float Dt)
 {
+	if (Gym.IsValid()) { NoteLeft = 0.f; bWasGym = true; return; }
+	if (bWasGym) { bWasGym = false; if (Air) { Air->FadeIn(0.6f, 0.45f); } return; }        // kapatan tuş burada yeniden okunmasın
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	const FA9BaseRecord& B = A9LunarMemory::Get().Base;
 	auto Hit = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
@@ -468,6 +473,12 @@ void AA9ItvOrbit::Cabin(float Dt)
 			else { Say(TEXT("No way to Mars found"), FString(), 6.f); }
 		}
 		}
+	}
+	else if (HeadP.X < GymDoor)
+	{
+		if (Air) { Air->FadeOut(0.3f, 0.f); }
+		HeadV = FVector::ZeroVector;
+		Gym = AA9GymRoom::Open(GetWorld(), true);
 	}
 	else if (HeadP.X < -260.0)
 	{
@@ -537,13 +548,15 @@ void AA9ItvOrbit::Tick(float DeltaSeconds)
 	if (Note)
 	{
 		Note->Strip.Reset();
+		Note->bPlate = bInside;
 		if (NoteLeft > 0.f) { Note->Strip = { Head, Line }; }
 		else if (bJoining)
 		{
 			Note->Strip = { FString::Printf(TEXT("%.1f m     %.2f m/s"), FMath::Max(0.0, -J.P.X), J.V.X),
 				FString::Printf(TEXT("right %+.2f m     up %+.2f m     contact below %.2f m/s"), J.P.Y, J.P.Z, A9Yard::MaxClose) };
 		}
-		else if (bInside) { Note->Strip = { FString(), HeadP.X > 230.0 ? TEXT("E: Ship status      Q: Leave the ship") : (HeadP.X < -260.0 ? TEXT("E: Who sits at this table      Q: Leave the ship") : TEXT("Q: Leave the ship")) }; }
+		else if (bInside && (Gym.IsValid() || Talking())) { }        // altyazı ya da spor odası kendi satırını yazar
+		else if (bInside) { Note->Strip = { FString(), HeadP.X > 230.0 ? TEXT("E: Ship status      Q: Leave the ship") : (HeadP.X < GymDoor ? TEXT("E: Exercise room      Q: Leave the ship") : HeadP.X < -260.0 ? TEXT("E: Who sits at this table      Q: Leave the ship") : TEXT("Q: Leave the ship")) }; }
 		else if (PodV.Size() > 0.05) { Note->Strip = { FString(), FString::Printf(TEXT("%.1f m/s"), PodV.Size()) }; }
 		Note->Redraw();
 	}

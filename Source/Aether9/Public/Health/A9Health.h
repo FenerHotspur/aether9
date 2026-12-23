@@ -38,6 +38,9 @@ struct AETHER9_API FA9HealthRecord
 	/** Günlük egzersiz, yarım saat adımı (0-5); uyku için ayrılan saat. */
 	UPROPERTY() uint8 ExerciseHalfHours = 4;
 	UPROPERTY() uint8 SleepHours = 8;
+	/** Spor odasında bugün gerçekten yapılan, saat; DoneDay o günün sayısı (yerel tarih, J2000). Plandan fazlaysa o geçerlidir. */
+	UPROPERTY() float DoneToday = 0.f;
+	UPROPERTY() int32 DoneDay = 0;
 	/** Süren fırtınanın kimliği ve oyuncuya haber verilen aşama. */
 	UPROPERTY() int32 StormId = -1;
 	UPROPERTY() uint8 StormTold = 0;

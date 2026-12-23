@@ -22,6 +22,7 @@
 #include "HAL/IConsoleManager.h"
 #include "Industry/A9GeoField.h"
 #include "Itv/A9ItvOrbit.h"
+#include "Health/A9GymRoom.h"
 #include "Industry/A9Geology.h"
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
@@ -760,7 +761,17 @@ bool AA9BaseSite::IsOnFloor(const FVector& P) const
 	return false;
 }
 
-bool AA9BaseSite::IsSeated() const { return (Lounge && Lounge->IsSeated()) || (Ops && Ops->IsInside()) || (IsValid(Orbit) && Orbit->IsOpen()); }
+bool AA9BaseSite::IsSeated() const { return (Lounge && Lounge->IsSeated()) || (Ops && Ops->IsInside()) || (IsValid(Orbit) && Orbit->IsOpen()) || Gym.IsValid(); }
+
+bool AA9BaseSite::AtGym(const FVector& P) const
+{
+	// Yaşam modülünün kapıdan uzak ucu: spor odasının kapağı.
+	constexpr int32 H = static_cast<int32>(EA9Building::Habitat);
+	if (!A9Base::Running(Rec(), EA9Building::Habitat)) { return false; }
+	const FVector L = Local(H, P);
+	const double D = A9Base::Buildings()[H].DoorM * 100.0;
+	return L.X < 0.35 * D - LockLen * 0.5 && FMath::Abs(L.X) < D && FMath::Abs(L.Y) < 220.0 && L.X < -0.25 * D;
+}
 
 void AA9BaseSite::OpenOrbit(bool bJoin)
 {
@@ -839,6 +850,7 @@ FString AA9BaseSite::Prompt(const FVector& P) const
 	if (Lounge && PlanFor < 0) { if (const FString T = Lounge->Prompt(P); !T.IsEmpty()) { return T; } }
 	if (Ops && PlanFor < 0) { if (const FString T = Ops->Prompt(P); !T.IsEmpty()) { return T; } }
 	if (Geo && PlanFor < 0) { if (const FString T = Geo->Prompt(P); !T.IsEmpty()) { return T; } }
+	if (PlanFor < 0 && AtGym(P)) { return TEXT("E: Exercise room"); }
 	if (PlanFor < 0 && AtLab(P)) { return FString::Printf(TEXT("E: Hand over the cores   %d"), A9Geo::Carried(B)); }
 	if (PlanFor == A9Base::N) { return PlanWhy.IsEmpty() ? FString(TEXT("SAFE TO LAND   E: Set the cargo landing place")) : FString::Printf(TEXT("NOT SAFE   %s"), *PlanWhy); }
 	if (PlanFor >= 0) { return PlanWhy.IsEmpty() ? FString::Printf(TEXT("E: Mark out %s here"), A9Base::Buildings()[PlanFor].Code) : PlanWhy; }
@@ -880,6 +892,7 @@ bool AA9BaseSite::Use(const FVector& P)
 	if (Lounge && PlanFor < 0 && Lounge->Use(P)) { return true; }
 	if (Ops && PlanFor < 0 && Ops->Use(P)) { return true; }
 	if (Geo && PlanFor < 0 && Geo->Use(P)) { Sound(TEXT("SW_EX_Bip"), 0.35f); return true; }
+	if (PlanFor < 0 && AtGym(P)) { Gym = AA9GymRoom::Open(GetWorld(), false); return true; }
 	if (PlanFor < 0 && AtLab(P))
 	{
 		const int32 Cores = A9Geo::HandOver(B);
@@ -1130,10 +1143,12 @@ void AA9BaseSite::TickHealth(float Hours)
 	FA9HealthRecord& H = A9LunarMemory::Get().Health;
 	A9Health::Init(H);
 	const float Ex = H.ExerciseHalfHours * 0.5f, Sleep = H.SleepHours;
+	const int32 Day = FMath::FloorToInt32(A9Ops::Today(B));
+	if (H.DoneDay != Day) { H.DoneDay = Day; H.DoneToday = 0.f; }
 	const bool bHome = A9Base::Running(B, EA9Building::Habitat);
 	const bool bInside = bHome && (bResting || (Who.IsValid() && IsBreathable(Who->GetActorLocation())));
 	const EA9Place Mine = bInside ? EA9Place::MoonBase : (bResting ? EA9Place::MoonLander : EA9Place::MoonOutside);
-	A9Health::Live(H.Crew[0], Mine, Hours, Ex, Sleep);
+	A9Health::Live(H.Crew[0], Mine, Hours, FMath::Max(Ex, H.DoneToday), Sleep);
 	for (int32 i = 0; i < 3; ++i) { if (CrewBelongs(i)) { A9Health::Live(H.Crew[i + 1], EA9Place::MoonBase, Hours, Ex, Sleep); } }
 
 	// Güneş fırtınası. Küçükleri yalnız dozimetrede görünür; giyside 20 mGy-Eq'i aşacak olan haber verilir.

@@ -1,0 +1,24 @@
+Resistance machine|Styrkemaskine|Direnç aleti
+Treadmill|Løbebånd|Koşu bandı
+Bicycle|Cykel|Bisiklet
+E: Exercise room|E: Træningsrum|E: Spor odası
+E: Exercise room      Q: Leave the ship|E: Træningsrum      Q: Forlad skibet|E: Spor odası      Q: Gemiden çık
+A / D: next machine      E: Start      Q: Leave the room|A / D: næste maskine      E: Start      Q: Forlad rummet|A / D: öteki alet      E: Başla      Q: Odadan çık
+W: push up      S: lower slowly      1 / 2: load      E: Stop|W: pres op      S: sænk langsomt      1 / 2: vægt      E: Stop|W: kaldır      S: yavaş indir      1 / 2: yük      E: Dur
+A / D: left and right step      1 / 2: speed      E: Stop|A / D: venstre og højre skridt      1 / 2: fart      E: Stop|A / D: sol ve sağ adım      1 / 2: hız      E: Dur
+W: pedal      1 / 2: load      E: Stop|W: træd      1 / 2: modstand      E: Stop|W: pedal çevir      1 / 2: yük      E: Dur
+Too fast. Hold S on the way down: lowering slowly is half of the work|For hurtigt. Hold S på vej ned: at sænke langsomt er halvdelen af arbejdet|Çok hızlı. İnerken S'yi basılı tut: yavaş indirmek işin yarısıdır
+Now lower it slowly|Sænk den nu langsomt|Şimdi yavaşça indir
+Push up|Pres op|Kaldır
+Left, right, left: find the rhythm of the belt|Venstre, højre, venstre: find båndets rytme|Sol, sağ, sol: bandın ritmini bul
+Slow the belt down until the steps fit|Sæt farten ned, til skridtene passer|Adımların uyana kadar bandı yavaşlat
+Keep the pedals turning|Hold pedalerne i gang|Pedalları döndürmeye devam et
+Good pulse. Stay there|God puls. Bliv der|Nabız iyi. Orada kal
+Too hard. Take some load off|For hårdt. Tag noget modstand af|Çok ağır. Yükü azalt
+Too easy. Add load|For let. Læg modstand på|Çok hafif. Yük ekle
+Resistance machine     today # min|Styrkemaskine     i dag # min|Direnç aleti     bugün # dk
+Treadmill     today # min|Løbebånd     i dag # min|Koşu bandı     bugün # dk
+Bicycle     today # min|Cykel     i dag # min|Bisiklet     bugün # dk
+# kg     # lifts     pulse #     today # min|# kg     # løft     puls #     i dag # min|# kg     # kaldırış     nabız #     bugün # dk
+# km/h     # m     pulse #     today # min|# km/t     # m     puls #     i dag # min|# km/sa     # m     nabız #     bugün # dk
+# W     pulse #     today # min|# W     puls #     i dag # min|# W     nabız #     bugün # dk

@@ -2,6 +2,23 @@
 Tarama: 23 Aralık 2026, 18:50. Kaynak: 22 direktif, `Documentation/` ve kök belgeler, kod, kayıtlar, laptoptaki dosyalar. Durumlar koddan doğrulandı; belge ile kod ayrıldığında kod esas alındı.
 Boy: **K** birkaç saat, **O** yaklaşık bir gün, **B** birkaç gün, **D** haftalar. Tahmindir.
 
+## 0. Güncelleme: 23 Aralık 2026, 21:40
+Bu bölüm aşağıdaki 18:50 taramasının üstündedir. "Editörde denendi" paketli oyunda denendi demek değildir.
+
+**Taramadan sonra bitenler (editörde denendi):** 1 ve 3 (sertifikalı ekip bildirir, onarır, üste yaşar), 5 (arızaların nedeni var), 6 (ısı artık radarı bozuyor), 18 (geminin ilk üç odası oyunda), 24 (elbise soğutması, dönüş sınırı, gezici bataryası), 4'ün sertifikaları, 11'in büyük kısmı.
+
+**Yarım, üzerinde çalışılan**
+| # | İş | Var | Eksik |
+|---|---|---|---|
+| A | Gemide sohbet | Motor, hafıza, seçim, altyazı; oyunda denendi | Genişletilmiş kütüphane denenmedi; bedenler ve dudak yok |
+| B | Mürettebatın MetaHuman yüzleri | İki yüz (Aksel, Nermin), üretim hattı | 22 kişi, beden, giysi, oyuna aktarma, hız ölçümü |
+| C | Spor odası (gemi ve üs) | Model | Işık, kod, deneme |
+| D | Demo v25 | Betikler | Paket, denemeler, ölçüm. Bugünün hiçbir işi pakette denenmedi |
+| E | Ares Gate filmi | 50 sn'lik ilk kurgu | 23 planın 3'ü var |
+
+**Yarım, sırada:** 2, 4 (yalıtım ve Mars eğitimi), 7, 8 (arıza sesleri), 9, 10, 11 (12 mektup), 12, 13, 14, 15, 16, 17, 19, 20, 21, 22.
+**Başlamamış:** 23, 25-34. **Sahibinin kararı:** 41-47.
+
 ## 1. Yarım kalanlar: başladı, bitmedi
 | # | İş | Var olan | Eksik | Boy |
 |---|---|---|---|---|

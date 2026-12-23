@@ -31,6 +31,9 @@ FString A9ShipTalk::FScene::Roles() const
 	return R;
 }
 
+namespace { TMap<FString, TArray<A9ShipTalk::FWord>> GWords; }
+const TMap<FString, TArray<A9ShipTalk::FWord>>& A9ShipTalk::Words() { Library(); return GWords; }
+
 const TArray<A9ShipTalk::FScene>& A9ShipTalk::Library(FString* Problem)
 {
 	static TArray<FScene> All;
@@ -69,6 +72,13 @@ const TArray<A9ShipTalk::FScene>& A9ShipTalk::Library(FString* Problem)
 					S.bThird = X[3] == TEXT("third");
 					continue;
 				}
+				if (Row[0] == TEXT('='))
+				{
+					if (X.Num() != 4) { Bad += Where; continue; }
+					FWord& W = GWords.FindOrAdd(X[0].Mid(1)).AddDefaulted_GetRef();
+					for (int32 d = 0; d < 3; ++d) { W.Text[d] = X[d + 1]; }
+					continue;
+				}
 				if (All.Num() == 0) { Bad += Where; continue; }
 				FScene& S = All.Last();
 				if (Row[0] == TEXT('*')) { S.Kind = static_cast<uint8>(FCString::Atoi(*Row.Mid(1))); continue; }
@@ -81,6 +91,23 @@ const TArray<A9ShipTalk::FScene>& A9ShipTalk::Library(FString* Problem)
 				for (int32 d = 0; d < 3; ++d) { L.Text[d] = X[d + 1]; if (L.Text[d].IsEmpty()) { Bad += Where; } }
 				S.Lines.Add(L);
 			}
+		}
+		// <ad> geçen her konuşma, listedeki söz sayısı kadar ayrı konuşmadır.
+		for (FScene& S : All)
+		{
+			for (const FLine& L : S.Lines)
+			{
+				int32 From = 0, Open, Close;
+				while ((Open = L.Text[0].Find(TEXT("<"), ESearchCase::CaseSensitive, ESearchDir::FromStart, From)) != INDEX_NONE && (Close = L.Text[0].Find(TEXT(">"), ESearchCase::CaseSensitive, ESearchDir::FromStart, Open)) != INDEX_NONE)
+				{
+					FString N = L.Text[0].Mid(Open + 1, Close - Open - 1);
+					N.Split(TEXT(":"), &N, nullptr);
+					if (!GWords.Contains(N)) { Bad += TEXT(" liste:") + S.Id + TEXT("/") + N; }
+					S.Slots.AddUnique(N);
+					From = Close;
+				}
+			}
+			S.Slots.StableSort([](const FString& A, const FString& B) { return !A.StartsWith(TEXT("_")) && B.StartsWith(TEXT("_")); });      // ilki konu; _ ile başlayan yalnız söyleyiş
 		}
 	}
 	if (Problem) { *Problem = Bad; }
@@ -211,6 +238,28 @@ A9ShipTalk::FPick A9ShipTalk::Choose(const FA9ShipLife& L, const TArray<FPerson>
 			P.Scene = &S;
 			if (!Seats(S, L, Crew, From, R, P.Cast)) { continue; }
 			P.Key = S.bThird ? FString::Printf(TEXT("%s/%d"), *S.Id, P.Cast.Last()) : S.Id;
+			// Söz listesi: henüz söylenmemiş bir konu. Hepsi söylendiyse en eskisi.
+			for (int32 w = 0; w < S.Slots.Num(); ++w)
+			{
+				const TArray<FWord>* List = GWords.Find(S.Slots[w]);
+				if (!List || List->Num() == 0) { continue; }
+				int32 At = R.RandRange(0, List->Num() - 1);
+				if (w == 0)
+				{
+					int32 Old = At, Oldest = MAX_int32;
+					for (int32 k = 0; k < List->Num(); ++k)
+					{
+						const int32 q = (At + k) % List->Num();
+						const FString Key = FString::Printf(TEXT("%s#%d"), *S.Id, q);
+						const int32 Told = L.Moments.FindLastByPredicate([&Key](const FA9ShipMoment& M) { return M.Scene == Key; });
+						if (Told < Oldest) { Oldest = Told; Old = q; }
+						if (Told == INDEX_NONE) { break; }
+					}
+					At = Old;
+					P.Key = FString::Printf(TEXT("%s#%d"), *S.Id, At);
+				}
+				P.Words.Add(At);
+			}
 			float V = R.FRandRange(0.f, 3.f) + (From ? 2.5f : 0.f) + (S.Place == Place ? 1.f : 0.f) + (S.Mood != 0 ? 1.5f : 0.f);
 			for (int32 i = Count - 1; i >= 0; --i)
 			{
@@ -249,6 +298,14 @@ void A9ShipTalk::Remember(FA9ShipLife& L, const FPick& P, float Day, uint8 Choic
 FString A9ShipTalk::Fill(const FString& Text, const FPick& P, const TArray<FPerson>& Crew, int32 Language)
 {
 	FString R = Text;
+	for (int32 w = 0; P.Scene && w < P.Scene->Slots.Num() && w < P.Words.Num(); ++w)
+	{
+		const TArray<FWord>* List = Words().Find(P.Scene->Slots[w]);
+		if (!List || !List->IsValidIndex(P.Words[w])) { continue; }
+		TArray<FString> Part;
+		(*List)[P.Words[w]].Text[FMath::Clamp(Language, 0, 2)].ParseIntoArray(Part, TEXT("~"), false);
+		for (int32 q = 0; q < Part.Num(); ++q) { R.ReplaceInline(*(TEXT("<") + P.Scene->Slots[w] + (q ? FString::Printf(TEXT(":%d>"), q) : FString(TEXT(">")))), *Part[q], ESearchCase::CaseSensitive); }
+	}
 	if (!R.Contains(TEXT("{")) || !P.Scene) { return R; }
 	const FString Roles = P.Scene->Roles();
 	for (int32 i = 0; i < Roles.Len(); ++i)
@@ -309,7 +366,7 @@ bool A9ShipTalk::SelfTest(FString& Out)
 			Follow += P.Scene->After.IsEmpty() ? 0 : 1;
 			TSet<int32> One(P.Cast);
 			if (One.Num() != P.Cast.Num()) { bOk = false; Bad += TEXT(" ayni-kisi:") + P.Key; }
-			for (const FLine& X : P.Scene->Lines) { for (int32 d = 0; d < 3; ++d) { if (Fill(X.Text[d], P, Crew, d).Contains(TEXT("{"))) { bOk = false; Bad += TEXT(" bos-yer:") + P.Key; } } }
+			for (const FLine& X : P.Scene->Lines) { for (int32 d = 0; d < 3; ++d) { if (Fill(X.Text[d], P, Crew, d).FindLastCharByPredicate([](TCHAR Ch) { return Ch == TEXT('{') || Ch == TEXT('<'); }) != INDEX_NONE) { bOk = false; Bad += TEXT(" bos-yer:") + P.Key; } } }
 			Remember(L, P, Day, P.Scene->HasChoice() ? 1 : 0);
 		}
 		Heard[k] = Seen.Num();
@@ -326,8 +383,25 @@ bool A9ShipTalk::SelfTest(FString& Out)
 		for (int32 i = 0; i < 60 && !bPeace; ++i) { const FPick Q = Choose(L, Six, TEXT("deck"), 2.f + i, i); if (!Q.Scene) { continue; } Remember(L, Q, 2.f + i, 1); bPeace = Q.Scene->Id == TEXT("sorry") && Q.Cast.Contains(0) && Q.Cast.Contains(1); }
 		if (!(Low < 0.f && bPeace && Bond(L, 0, 1) > Low)) { bOk = false; Bad += TEXT(" barisma"); }
 	}
+	// Mars yolculuğu: 210 gün, günde altı sohbet. Kaç gün hiç yinelenmeden geçer, kayıt ne kadar büyür?
+	int32 Unique = 0; float FirstAgain = -1.f, Nearest = 1000.f;
+	{
+		FA9ShipLife L;
+		TMap<FString, float> Last;
+		for (int32 i = 0; i < 1260; ++i)
+		{
+			const float Day = i / 6.f;
+			const FPick P = Choose(L, Six, Places[(i * 7) % 4], Day, 77 + i);
+			if (!P.Scene) { continue; }
+			if (const float* Was = Last.Find(P.Key)) { Nearest = FMath::Min(Nearest, Day - *Was); if (FirstAgain < 0.f) { FirstAgain = Day; } }
+			Last.Add(P.Key, Day);
+			Remember(L, P, Day, P.Scene->HasChoice() ? 1 : 0);
+		}
+		Unique = Last.Num();
+		bOk &= Nearest >= 29.9f && L.Moments.Num() == Unique && Unique >= 120;
+	}
 	bOk &= Again == 0 && Follow >= 6 && Heard[0] >= 12 && Heard[1] >= 24;
-	Out = FString::Printf(TEXT("%d konusma, %d satir; uc kisiyle %d, alti kisiyle %d ayri; yineleme %d, devam %d, sessiz %d%s%s"), All.Num(), Lines, Heard[0], Heard[1], Again, Follow, Quiet, Bad.IsEmpty() ? TEXT("") : TEXT(" SORUN:"), *Bad);
+	Out = FString::Printf(TEXT("%d konusma, %d satir; uc kisiyle %d, alti kisiyle %d ayri; yineleme %d, devam %d, sessiz %d; 210 gun: %d ayri sohbet, ilk yineleme %.0f. gun, en yakin yineleme %.0f gun%s%s"), All.Num(), Lines, Heard[0], Heard[1], Again, Follow, Quiet, Unique, FirstAgain, Nearest, Bad.IsEmpty() ? TEXT("") : TEXT(" SORUN:"), *Bad);
 	return bOk;
 }
 
@@ -358,6 +432,9 @@ namespace
 		return From.Num() ? From[P.Manner % From.Num()] : nullptr;
 	}
 
+	/** Bu dilde kurulu bir ses var mı. */
+	bool HasVoice(int32 Language) { const A9ShipTalk::FPerson Any; return VoiceFor(Language, Any) != nullptr; }
+
 	bool IsNear(const FString& Where, const FString& Scene) { return Scene == TEXT("any") || Scene == TEXT("night") || Where == Scene; }
 }
 
@@ -369,6 +446,8 @@ bool UA9ShipTalkSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 
 TStatId UA9ShipTalkSubsystem::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UA9ShipTalkSubsystem, STATGROUP_Tickables); }
 void UA9ShipTalkSubsystem::Deinitialize() { Hush(); Super::Deinitialize(); }
+
+int32 UA9ShipTalkSubsystem::Spoken() const { const int32 L = FMath::Clamp(A9Language::Interface(), 0, 2); return HasVoice(L) ? L : 0; }
 
 void UA9ShipTalkSubsystem::Hush()
 {
@@ -423,7 +502,7 @@ void UA9ShipTalkSubsystem::Prepare()
 	int32 Slot;
 	if (!Now.Scene->Roles().FindChar(L->Role, Slot)) { return; }
 	const A9ShipTalk::FPerson* Who = Crew.FindByPredicate([&](const A9ShipTalk::FPerson& X) { return X.Id == Now.Cast[Slot]; });
-	const int32 Lang = FMath::Clamp(A9Language::Interface(), 0, 2);
+	const int32 Lang = Spoken();
 	const FA9VoiceToken* V = Who ? VoiceFor(Lang, *Who) : nullptr;
 	if (!V) { return; }
 	Job = MakeShared<FJob>();
@@ -455,7 +534,7 @@ void UA9ShipTalkSubsystem::Next()
 		// Yan odadan boğuk ve kısık duyulur; yaklaşınca netleşir.
 		Voice = UGameplayStatics::SpawnSound2D(this, W, FMath::Max(0.001f, UA9RadioSubsystem::Comm(this)) * (bHere ? 1.f : 0.3f), 1.f, 0.f, nullptr, false, false);
 		if (Voice) { Voice->SetLowPassFilterEnabled(!bHere); Voice->SetLowPassFilterFrequency(900.f); }
-		Seconds = W->Duration;
+		Seconds = FMath::Max(W->Duration, Lang == Spoken() ? 0.f : 1.f + Text.Len() * 0.045f);
 	}
 	int32 Slot;
 	const A9ShipTalk::FPerson* Who = Now.Scene->Roles().FindChar(L->Role, Slot) ? Crew.FindByPredicate([&](const A9ShipTalk::FPerson& X) { return X.Id == Now.Cast[Slot]; }) : nullptr;
@@ -475,8 +554,8 @@ void UA9ShipTalkSubsystem::Finish()
 	Now = A9ShipTalk::FPick();
 	Queue.Reset();
 	Hush();
-	// Sessizlik de konuşmanın parçası: yarım ile iki dakika arası.
-	Gap = FMath::FRandRange(28.f, 110.f);
+	// Sessizlik de konuşmanın parçası: çeyrek ile bir dakika arası.
+	Gap = FMath::FRandRange(18.f, 70.f);
 }
 
 void UA9ShipTalkSubsystem::Tick(float DeltaTime)
@@ -526,7 +605,9 @@ FString UA9ShipTalkSubsystem::Debug(const TArray<FString>& Args)
 		if (!S) { return TEXT("yok: ") + Args[1]; }
 		A9ShipTalk::FPick P;
 		P.Scene = S; P.Key = S->Id;
-		FRandomStream R(7);
+		FRandomStream R(FMath::Rand());
+		for (const FString& W : S->Slots) { const TArray<A9ShipTalk::FWord>* List = A9ShipTalk::Words().Find(W); P.Words.Add(List && List->Num() ? R.RandRange(0, List->Num() - 1) : 0); }
+		if (P.Words.Num()) { P.Key = FString::Printf(TEXT("%s#%d"), *S->Id, P.Words[0]); }
 		const FA9ShipMoment* From = A9ShipTalk::Life().Moments.FindByPredicate([S](const FA9ShipMoment& M) { return M.Scene == S->After; });
 		if (!Seats(*S, A9ShipTalk::Life(), Crew, From, R, P.Cast)) { return TEXT("kadro uymuyor: ") + Args[1]; }
 		Hush();

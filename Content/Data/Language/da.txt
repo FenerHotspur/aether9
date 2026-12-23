@@ -3302,6 +3302,30 @@ Dose equivalent	Dosisækvivalent
 Solar storms	Solstorme
 Offline speech recognition	Talegenkendelse uden internet
 whisper.cpp, The ggml authors (MIT)	whisper.cpp, The ggml authors (MIT)
+Resistance machine	Styrkemaskine
+Treadmill	Løbebånd
+Bicycle	Cykel
+E: Exercise room	E: Træningsrum
+E: Exercise room      Q: Leave the ship	E: Træningsrum      Q: Forlad skibet
+A / D: next machine      E: Start      Q: Leave the room	A / D: næste maskine      E: Start      Q: Forlad rummet
+W: push up      S: lower slowly      1 / 2: load      E: Stop	W: pres op      S: sænk langsomt      1 / 2: vægt      E: Stop
+A / D: left and right step      1 / 2: speed      E: Stop	A / D: venstre og højre skridt      1 / 2: fart      E: Stop
+W: pedal      1 / 2: load      E: Stop	W: træd      1 / 2: modstand      E: Stop
+Too fast. Hold S on the way down: lowering slowly is half of the work	For hurtigt. Hold S på vej ned: at sænke langsomt er halvdelen af arbejdet
+Now lower it slowly	Sænk den nu langsomt
+Push up	Pres op
+Left, right, left: find the rhythm of the belt	Venstre, højre, venstre: find båndets rytme
+Slow the belt down until the steps fit	Sæt farten ned, til skridtene passer
+Keep the pedals turning	Hold pedalerne i gang
+Good pulse. Stay there	God puls. Bliv der
+Too hard. Take some load off	For hårdt. Tag noget modstand af
+Too easy. Add load	For let. Læg modstand på
+Resistance machine     today # min	Styrkemaskine     i dag # min
+Treadmill     today # min	Løbebånd     i dag # min
+Bicycle     today # min	Cykel     i dag # min
+# kg     # lifts     pulse #     today # min	# kg     # løft     puls #     i dag # min
+# km/h     # m     pulse #     today # min	# km/t     # m     puls #     i dag # min
+# W     pulse #     today # min	# W     puls #     i dag # min
 COLD COCKPIT	koldt cockpit
 COLD COCKPIT # / # *	koldt cockpit # / # *
 D-PAD RIGHT: PRO	D-pad højre: PRO

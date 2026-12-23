@@ -24,12 +24,16 @@ namespace A9ShipTalk
 		bool bThird = false;
 		TArray<FLine> Lines;
 		FString Option[2][3];
+		TArray<FString> Slots;             // <liste> adları, geçiş sırasıyla; ilki konuşmanın konusudur
 		bool HasChoice() const { return !Option[0][0].IsEmpty(); }
 		FString Roles() const;
 	};
-	struct FPick { const FScene* Scene = nullptr; TArray<int32> Cast; FString Key; };       // Cast: Roles() sırasında kişi numarası
+	struct FPick { const FScene* Scene = nullptr; TArray<int32> Cast; FString Key; TArray<int32> Words; };       // Cast: Roles() sırasında kişi numarası
 
 	AETHER9_API const TArray<FScene>& Library(FString* Problem = nullptr);
+	/** Söz listeleri: =ad|English|Dansk|Türkçe satırları. Konuşmadaki <ad> buradan dolar; aynı söz yeniden seçilmez. */
+	struct FWord { FString Text[3]; };
+	AETHER9_API const TMap<FString, TArray<FWord>>& Words();
 	AETHER9_API TArray<FPerson> Aboard();
 	AETHER9_API FPick Choose(const FA9ShipLife& Life, const TArray<FPerson>& Crew, const FString& Place, float Day, int32 Seed);
 	/** Konuşma bitti: hafıza ve ilişki. Choice: 0 oyuncu susmuş. */
@@ -61,6 +65,8 @@ public:
 
 private:
 	struct FJob;
+	/** Görünen dilde bilgisayar sesi yoksa ekip İngilizce konuşur, altyazı seçilen dilde kalır. */
+	int32 Spoken() const;
 	void Begin(const A9ShipTalk::FPick& P);
 	void Finish();
 	void Next();

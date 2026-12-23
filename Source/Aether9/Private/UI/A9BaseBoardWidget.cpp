@@ -33,6 +33,9 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 	if (!bOpen)
 	{
 		double Y = S.Y * 0.80;
+		bool bAny = false;
+		for (const FString& Row : Strip) { bAny |= !Row.IsEmpty(); }
+		if (bPlate && bAny) { const bool bHead = !Strip[0].IsEmpty(); Box(S.X * 0.5 - 470.0 * K, Y + (bHead ? -6.0 : 28.0) * K, 940.0 * K, (bHead ? 76.0 : 40.0) * K, FLinearColor(0.f, 0.f, 0.f, 0.55f)); }
 		for (int32 i = 0; i < Strip.Num(); ++i) { Text(A9Gamepad::Prompt(Strip[i]), i == 0 ? 20 : 16, S.X * 0.5, Y, i == 0 ? Ivory : Dim, TEXT("Regular"), 1); Y += (i == 0 ? 34 : 27) * K; }
 		return Layer + 3;
 	}

@@ -179,6 +179,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class AA9GeoField> Geo;
 	/** Elde karot var ve SCI-02 panelinin önünde mi? */
 	bool AtLab(const FVector& P) const;
+	bool AtGym(const FVector& P) const;
+	TWeakObjectPtr<class AA9GymRoom> Gym;
 	TWeakObjectPtr<AA9SurfaceAstronaut> Who;
 	TWeakObjectPtr<AActor> ViewBefore;
 

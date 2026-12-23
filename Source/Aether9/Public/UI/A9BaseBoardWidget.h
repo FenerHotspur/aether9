@@ -21,6 +21,8 @@ public:
 	bool bOpen = false;
 	/** Pano kapalıyken kargo inişinin ve dinlenmenin kısa yazıları. */
 	TArray<FString> Strip;
+	/** Açık renk duvarlı odalarda satırların altına altyazıdaki gibi koyu şerit. */
+	bool bPlate = false;
 	void Redraw() { Invalidate(EInvalidateWidgetReason::Paint); }
 
 protected:

@@ -75,7 +75,8 @@ for s in (-1, 1):
     boru((ax+s*.56, ay-.38, zf+.06), (ax+s*.56, ay-.38, zf+1.95), .045, BEYAZ, 16); o = lathe('sil%d' % s, [(.0001, .74, 0), (.085, .74, .1), (.095, .70, .2), (.095, .04, .8), (.085, 0, .9), (.0001, 0, 1)], 28, [ALU]); o.matrix_world = Matrix.Translation((ax+s*.36, ay-.38, zf+.10))
     boru((ax+s*.36, ay-.38, zf+.80), (ax+s*.36, ay-.38, zf+1.06), .018, ALU); boru((ax+s*.56, ay-.38, zf+1.10), (ax+s*.52, ay+.12, zf+1.42), .026, MAVI, 12); kure((ax+s*.56, ay-.38, zf+1.10), .05, KOYU); [torus('sb%d%d' % (s, i), .097, .006, 24, 6, [KOYU]) for i in ()]
 k((ax, ay-.38, zf+1.95), (1.24, .09, .09), BEYAZ, pah=.02)
-boru((ax-.78, ay+.12, zf+1.42), (ax+.78, ay+.12, zf+1.42), .016, ALU, 14); [boru((ax+s*.30-.09, ay+.12, zf+1.42), (ax+s*.30+.09, ay+.12, zf+1.42), .024, KOYU, 14) for s in (-1, 1)]; [k((ax+s*.13, ay+.06, zf+1.40), (.13, .17, .07), KUMAS, pah=.03, seg=3) for s in (-1, 1)]
+_o = set(bpy.context.scene.objects); boru((ax-.78, ay+.12, zf+1.42), (ax+.78, ay+.12, zf+1.42), .016, ALU, 14); [boru((ax+s*.30-.09, ay+.12, zf+1.42), (ax+s*.30+.09, ay+.12, zf+1.42), .024, KOYU, 14) for s in (-1, 1)]; [k((ax+s*.13, ay+.06, zf+1.40), (.13, .17, .07), KUMAS, pah=.03, seg=3) for s in (-1, 1)]
+BAR = [o for o in bpy.context.scene.objects if o not in _o]   # oyunda bar kaldıranla birlikte iner, kalkar
 def yuk(M): ekran(M @ T(0, .05), .22, .11); [salter(M @ T(-.09+i*.06, -.08)) for i in range(4)]
 pano((ax+.95, ay-.33, .12), .36, .30, (pi/2, 0, pi), yuk)
 # ---- 2) koşu bandı: titreşim yalıtkanlı kasa, bant, koşum kayışları, ön pano (merkez x 1.55)
@@ -86,8 +87,10 @@ def hiz(M): ekran(M @ T(0, .06), .30, .15); gosterge(M @ T(-.22, .05), .055, .7)
 pano((B-.42, 0, .22), .62, .36, (0, -pi/2+.25, 0), hiz); boru((B-.38, 0, .05), (B-.38, 0, zf), .030, ALU)
 # ---- 3) bisiklet: selesiz; göğüs yastığı, kolluk, pedal kutusu (merkez x -.7, y +1.25)
 cx, cy = -.55, 1.18; k((cx, cy+.10, zf+.05), (.90, .55, .06), ALU, pah=.015); k((cx, cy, zf+.38), (.42, .26, .40), BEYAZ, pah=.05, seg=3); o = lathe('volan', [(.0001, .05, 0), (.19, .045, .4), (.21, 0, .5), (.19, -.045, .6), (.0001, -.05, 1)], 36, [KOYU]); o.matrix_world = Matrix.Translation((cx, cy-.02, zf+.42)) @ Matrix.Rotation(pi/2, 4, 'X')
+_o = set(bpy.context.scene.objects)
 for s, a in ((-1, .6), (1, .6+pi)):
     p0 = Vector((cx, cy+s*.16, zf+.42)); p1 = p0+Vector((.17*C(a), 0, .17*S(a))); boru(p0, p1, .016, ALU); k(tuple(p1+Vector((0, s*.06, 0))), (.13, .10, .03), KOYU, pah=.008); k(tuple(p1+Vector((0, s*.06, .035))), (.05, .11, .012), KIR, pah=.004)
+KRANK = [o for o in bpy.context.scene.objects if o not in _o]   # pedal kolu volan ekseninde döner
 boru((cx-.36, cy+.12, zf+.06), (cx-.30, cy+.12, zf+.98), .032, ALU, 14); k((cx-.26, cy, zf+.98), (.10, .34, .20), KUMAS, pah=.04, seg=3); boru((cx+.34, cy+.12, zf+.06), (cx+.40, cy+.12, zf+1.06), .032, ALU, 14); boru((cx+.40, cy-.20, zf+1.06), (cx+.40, cy+.24, zf+1.06), .016, MAVI, 12)
 def nabiz(M): ekran(M @ T(0, .03), .20, .12); [salter(M @ T(-.05+i*.05, -.09)) for i in range(3)]
 pano((cx+.62, cy+.10, .18), .32, .28, (0, -pi/2+.3, 0), nabiz); boru((cx+.66, cy+.12, .04), (cx+.44, cy+.12, zf+.60), .018, ALU)
@@ -129,7 +132,8 @@ if not ON:   # PISIR
         N.links.new(b.outputs[0], o.inputs[0])
     def ad0(o): return o.data.materials[0].name if o.data.materials else ''
     CAMLAR = [o for o in TUM if ad0(o) == CAM]; KAL = [o for o in TUM if o not in CAMLAR]
-    BUYUK = [o for o in KAL if max((p.area*o.matrix_world.to_scale()[0]**2 for p in o.data.polygons), default=0) > .02]; KUCUK = [o for o in KAL if o not in BUYUK]
+    BUYUK = [o for o in KAL if max((p.area*o.matrix_world.to_scale()[0]**2 for p in o.data.polygons), default=0) > .02]; BUYUK = [o for o in BUYUK if o not in BAR+KRANK]; KUCUK = [o for o in KAL if o not in BUYUK]
+    for o in KUCUK: o.data.attributes.new('par', 'INT', 'FACE').data.foreach_set('value', np.full(len(o.data.polygons), 1 if o in BAR else 2 if o in KRANK else 0, dtype=np.int32))
     def birles(L, ad):
         for o in L:
             for i, u in enumerate(list(o.data.uv_layers)):
@@ -162,7 +166,7 @@ if not ON:   # PISIR
         bmesh.ops.delete(b, geom=sil, context='FACES'); b.transform(W.inverted()); b.to_mesh(o.data); b.free(); return len(sil)
     [yonlendir(o) for o in KAL]
     kb = birles(BUYUK, 'SM_GY_Kabuk'); es = birles(KUCUK, 'SM_GY_Esya'); cm = None
-    print('kabuk', len(kb.data.polygons), 'eşya', len(es.data.vertices)); os.makedirs(OUT+'/Spor/Dokular', exist_ok=True); os.makedirs(OUT+'/Spor/Modeller', exist_ok=True)
+    assert 'par' in es.data.attributes; print('kabuk', len(kb.data.polygons), 'eşya', len(es.data.vertices)); os.makedirs(OUT+'/Spor/Dokular', exist_ok=True); os.makedirs(OUT+'/Spor/Modeller', exist_ok=True)
     [o.select_set(False) for o in bpy.context.selected_objects]; kb.select_set(True); bpy.context.view_layer.objects.active = kb
     l1 = kb.data.uv_layers.new(name='UV1'); kb.data.uv_layers.active = l1; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=1.05, island_margin=3/BOY, area_weight=.4, correct_aspect=True, scale_to_bounds=False); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(margin=3/BOY, rotate=True); bpy.ops.object.mode_set(mode='OBJECT')
     im = bpy.data.images.new('isik', BOY, BOY, float_buffer=True, alpha=False)
@@ -184,7 +188,14 @@ if not ON:   # PISIR
     l1 = es.data.uv_layers.new(name='UV1'); vi = np.zeros(len(es.data.loops), dtype=np.int32); es.data.loops.foreach_get('vertex_index', vi); l1.data.foreach_set('uv', np.stack([E1[vi], sic[vi]], 1).astype(np.float32).ravel()); es.data.color_attributes.remove(ca)
     # eşya malzemeleri ayrı adla: ışığı dokudan değil köşeden okur
     for i, m in enumerate(es.data.materials): y = m.copy(); y.name = m.name.split('.')[0]+'E'; es.data.materials[i] = y
-    for o in (kb, es):
+    # hareketli parçalar pişmiş ışıklarıyla ayrılır
+    L3 = [kb]
+    for n_, ad_ in ((0, 'SM_GY_Esya'), (1, 'SM_GY_Bar'), (2, 'SM_GY_Krank')):
+        y = es.copy(); y.data = es.data.copy(); bpy.context.scene.collection.objects.link(y); b = bmesh.new(); b.from_mesh(y.data); lay = b.faces.layers.int['par']
+        bmesh.ops.delete(b, geom=[f for f in b.faces if f[lay] != n_], context='FACES'); b.to_mesh(y.data); b.free(); y.name = ad_+'_'; L3.append(y)
+    es.name = 'SM_GY_Hepsi'
+    for y in L3[1:]: y.name = y.name[:-1]
+    for o in L3:
         o.hide_render = False; o.data.uv_layers.active_index = 0; [x.select_set(False) for x in bpy.context.selected_objects]; o.select_set(True); bpy.context.view_layer.objects.active = o
         bpy.ops.export_scene.fbx(filepath=OUT+'/Spor/Modeller/'+o.name+'.fbx', use_selection=True, mesh_smooth_type='FACE', add_leaf_bones=False, bake_anim=False); print(o.name, sum(len(p.vertices)-2 for p in o.data.polygons), [m.name for m in o.data.materials])
     bpy.ops.wm.save_as_mainfile(filepath='/tmp/gy.blend')

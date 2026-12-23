@@ -45,6 +45,10 @@ private:
 	void Sky();
 	void Cabin(float Dt);
 	static bool Free(const FVector& P);
+	bool Talking() const;
+	static constexpr double GymDoor = -585.0;      // mutfağın ucundaki yuvarlak kapak, cm
+	TWeakObjectPtr<class AA9GymRoom> Gym;
+	bool bWasGym = false;
 	void Stay(FVector& P, FVector& V) const;
 	void Say(const FString& A, const FString& Second, float Seconds);
 	void Sound(const TCHAR* Path, float Volume, float Pitch = 1.f) const;
