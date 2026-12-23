@@ -4,6 +4,7 @@
 // Sonuç: Saved/A9_OzTest.txt (satır başına GECTI / KALDI). Bu bir YAZILIM testidir; gerçek kumanda testi değildir.
 
 #include "CoreMinimal.h"
+#include "Moonbase/A9BaseSim.h"
 #include "Operations/A9Calendar.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Operations/A9Operations.h"

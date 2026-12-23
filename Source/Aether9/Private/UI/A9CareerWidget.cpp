@@ -235,10 +235,10 @@ void UA9CareerWidget::Act()
 	{
 		// Arma tulumun ilk boş yerine dikilir; boş yer yoksa sağ göğüstekinin yerine.
 		if (!A9Career::Holds(X.Id)) { Sound(2); return; }
-		int32 Slot = 0;
+		int32 Place = 0;
 		for (int32 k = 0; k < 4; ++k) { if (A9Career::WornAt(k) == X.Id) { A9Career::Wear(k, FString()); Sound(2); return; } }
-		for (int32 k = 0; k < 4; ++k) { if (A9Career::WornAt(k).IsEmpty()) { Slot = k; break; } }
-		A9Career::Wear(Slot, X.Id);
+		for (int32 k = 0; k < 4; ++k) { if (A9Career::WornAt(k).IsEmpty()) { Place = k; break; } }
+		A9Career::Wear(Place, X.Id);
 		Sound(1);
 		return;
 	}
@@ -631,9 +631,9 @@ void UA9CareerWidget::PaintPatches(FPen& P) const
 		if (i == R) { P.Rect(Px - 4.f, Py - 4.f, 152.f, 168.f, KrPick); }
 		if (bHeld) { P.Cell(Patches, X.Cell, 8, 8, Px, Py, 144.f, 144.f); }
 		else { P.Cell(Patches, X.Cell, 8, 8, Px, Py, 144.f, 144.f, FLinearColor(0.16f, 0.14f, 0.11f, 0.16f)); }
-		int32 Slot = -1;
-		for (int32 k = 0; k < 4; ++k) { if (A9Career::WornAt(k) == X.Id) { Slot = k; } }
-		if (Slot >= 0) { P.Text(Px + 72.f, Py + 144.f, TEXT("on the suit"), 13.f, KrRed, 0.5f); }
+		int32 Place = -1;
+		for (int32 k = 0; k < 4; ++k) { if (A9Career::WornAt(k) == X.Id) { Place = k; } }
+		if (Place >= 0) { P.Text(Px + 72.f, Py + 144.f, TEXT("on the suit"), 13.f, KrRed, 0.5f); }
 		P.Hit(Px, Py, 144.f, 160.f, EHit::Row, i);
 	}
 	const FA9CareerItem& X = All[L[R]];

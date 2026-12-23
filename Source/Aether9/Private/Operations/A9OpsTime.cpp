@@ -109,7 +109,7 @@ void FA9OpsTerminal::DrawTimePage(FA9VectorPen& P, const FA9BaseRecord& B) const
 			if (Up <= 0.0 && k % 3 == 0) { P.Line(FVector2D(At.X, Mid + 2), FVector2D(At.X, At.Y), TmFaint); }
 			Last = At;
 		}
-		for (int32 k = 0; k <= 9; ++k) { const double D = From + k * 5.0, X = L + (R - L) * k / 9.0; P.Line(FVector2D(X, 530), FVector2D(X, 538), TmMid); P.Text(A9Ops::DateText(D).Left(6), X, 544, 11, TmMid, 1); }
+		for (int32 k = 0; k <= 9; ++k) { const double D = From + k * 5.0, Bx = L + (R - L) * k / 9.0; P.Line(FVector2D(Bx, 530), FVector2D(Bx, 538), TmMid); P.Text(A9Ops::DateText(D).Left(6), Bx, 544, 11, TmMid, 1); }
 		const double Xn = L + (R - L) * 5.0 / Span;
 		P.Dash(FVector2D(Xn, 200), FVector2D(Xn, 530), TmFull, 6, 6); P.Text(TimeShift > 0.0 ? TEXT("CHOSEN DAY") : TEXT("TODAY"), Xn, 178, 12, TmFull, 1);
 		const double Rise = A9Time::NextMoonSun(T, A9Calendar::BaseLon, A9Calendar::BaseLat, true), Set = A9Time::NextMoonSun(T, A9Calendar::BaseLon, A9Calendar::BaseLat, false);
