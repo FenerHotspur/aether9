@@ -117,6 +117,11 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() float Parts = 1.f;
 	UPROPERTY() float BatteryKwh = 0.f;
 	UPROPERTY() float ArrayDust = 0.f;       // 0..1 verim kaybı
+	/** Elektrik kısıtlaması sürüyor; gece başladı; mürettebattan sonra kim elektrik alır (0 bilim, 1 sera, 2 oksijen); ek reaktörler. */
+	UPROPERTY() bool bSaving = false;
+	UPROPERTY() bool bDark = false;
+	UPROPERTY() uint8 NightFirst = 0;
+	UPROPERTY() int32 Reactors = 0;
 	UPROPERTY() float Science = 0.f;
 	UPROPERTY() bool bRobots = false;
 	UPROPERTY() int32 NextCrate = 1;
@@ -158,7 +163,10 @@ struct AETHER9_API FA9BaseRecord
 namespace A9Base
 {
 	constexpr int32 N = static_cast<int32>(EA9Building::Count);
-	constexpr int32 LoungeItem = 18;
+	constexpr int32 LoungeItem = 18, ReactorItem = 19;
+	/** Güneş dizisi ile POWER-03'ün küçük reaktörü (kurgu; örnek alınan plan: NASA Lunar Reactor-1, 20 kW). Toplam eskisi gibi 62 kW. */
+	constexpr float ArrayKw = 50.f, NightKw = 12.f, ReactorKw = 20.f, Standby = 0.10f;
+	constexpr int32 MaxReactors = 2;
 	constexpr float LoungeHours = 8.f;
 	constexpr float PrintTph = 4.f, DigTph = 4.6f, UnpackHours = 6.f, WorkKpa = 34.5f;
 	AETHER9_API const TArray<FA9BuildingSpec>& Buildings();
@@ -185,8 +193,21 @@ namespace A9Base
 	AETHER9_API float HoursToLanding(const FA9BaseRecord& B);
 	AETHER9_API int32 PrintJob(const FA9BaseRecord& B);
 
+	/** Dizinin gördüğü güneş, 0..1; üssün tarihinden ve yerinden hesaplanır. */
+	AETHER9_API float SunShare(const FA9BaseRecord& B);
 	AETHER9_API float PowerMade(const FA9BaseRecord& B);
+	/** Güneş tepedeyken üretilen. */
+	AETHER9_API float PowerDay(const FA9BaseRecord& B);
+	/** Her şey açıkken gereken; şimdi gerçekten kullanılan. */
+	AETHER9_API float PowerWanted(const FA9BaseRecord& B);
 	AETHER9_API float PowerUsed(const FA9BaseRecord& B);
+	/** Çalışıyor ve elektriği kesilmemiş. */
+	AETHER9_API bool Powered(const FA9BaseRecord& B, EA9Building I);
+	AETHER9_API const TCHAR* NightName(int32 First);
+	/** Üste yaşayanlar, oyuncu dâhil; yaşam alanı yokken 0. */
+	AETHER9_API int32 People(const FA9BaseRecord& B);
+	/** Yemek kaç gün yeter. Stok bir kişilik gündür. */
+	AETHER9_API float FoodDays(const FA9BaseRecord& B);
 	AETHER9_API float BatteryMax(const FA9BaseRecord& B);
 
 	/** Boş = verilebilir; dolu = sebep. */

@@ -165,7 +165,7 @@ void A9Geo::Tick(FA9BaseRecord& B, float H, bool bPower, TArray<FString>& Out)
 			Out.Add(FString::Printf(TEXT("Orbital survey complete: %d places to look at"), SiteCount));
 		}
 	}
-	if (I.Sites.IsValidIndex(I.LabSite) && bPower && A9Base::Running(B, EA9Building::Science))
+	if (I.Sites.IsValidIndex(I.LabSite) && bPower && A9Base::Powered(B, EA9Building::Science))
 	{
 		FA9GeoSite& S = I.Sites[I.LabSite];
 		const int32 Test = NextTest(S);

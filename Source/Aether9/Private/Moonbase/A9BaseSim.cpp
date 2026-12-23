@@ -5,6 +5,7 @@
 #include "Horizon/A9HorizonSim.h"
 #include "Industry/A9Geology.h"
 #include "Industry/A9Works.h"
+#include "Operations/A9Calendar.h"
 #include "Operations/A9Operations.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Base, Log, All);
@@ -61,7 +62,9 @@ const TArray<FA9ItemSpec>& A9Base::Items()
 		{ TEXT("Relay satellite"), TEXT("For the far side of the Moon. Test it at COMMS-06"), 380.f, 2.4f, 45.f, 1, -1, 0, 0, 0, 0 },
 		{ TEXT("Far-side science set"), TEXT("Radio antennas, seismometer, drill. Test it at SCI-02"), 1250.f, 9.f, 60.f, 2, -1, 0, 0, 0, 0 },
 		{ TEXT("Field camp"), TEXT("Small shelter, solar panel, storage for the far side"), 900.f, 7.f, 35.f, 2, -1, 0, 0, 0, 0 },
-		{ TEXT("Observation lounge"), TEXT("Folded room with a wide window, two seats and a radio"), 1450.f, 12.f, 60.f, 2, -1, 0, 0, 0, 0 } };
+		{ TEXT("Observation lounge"), TEXT("Folded room with a wide window, two seats and a radio"), 1450.f, 12.f, 60.f, 2, -1, 0, 0, 0, 0 },
+		{ TEXT("Night reactor, 20 kW"), TEXT("Keeps more of the base awake in the lunar night. Stays in its shielded container"), 3400.f, 9.f, 120.f, 2, -1, 0, 0, 0, 0 },
+		{ TEXT("Food for four, 60 days"), TEXT("Dry food for the whole crew"), 480.f, 2.4f, 26.f, 1, -1, 0, 0, 240.f, 0 } };
 	return L;
 }
 
@@ -150,7 +153,7 @@ void A9Base::StageGoals(const FA9BaseRecord& B, int32 S, TArray<TPair<FString, b
 		int32 Faults = 0;
 		for (const FA9BaseBuilding& X : B.Buildings) { Faults += X.Fault ? 1 : 0; }
 		Out.Emplace(FString::Printf(TEXT("Oxygen in store: %.0f of 250 kg"), B.Oxygen), B.Oxygen >= 250.f);
-		Out.Emplace(FString::Printf(TEXT("Food in store: %.0f of 60 days"), B.Food), B.Food >= 60.f);
+		Out.Emplace(FString::Printf(TEXT("Food in store: %.0f of 15 days"), FoodDays(B)), FoodDays(B) >= 15.f);
 		Out.Emplace(FString::Printf(TEXT("Science: %.0f of 300"), B.Science), B.Science >= 300.f);
 		Out.Emplace(TEXT("No open faults"), Faults == 0);
 		break;
@@ -190,14 +193,81 @@ int32 A9Base::PrintJob(const FA9BaseRecord& B)
 
 // Topraktan motor oksijeni: eritme-elektroliz türü yöntemler için kaynaklarda kilogram başına yaklaşık 20-30 kWh verilir; burada 25. Yalnız artan elektrik kullanılır.
 
+namespace
+{
+	float SourceKw(const FA9BaseRecord& B, float Condition, float Sun)
+	{
+		const float Own = 0.6f + 0.4f * Condition;
+		return (A9Base::ArrayKw + B.Industry.Works.Frames * A9Works::FrameKw) * (1.f - B.ArrayDust) * Own * Sun + A9Base::NightKw * Own + A9Base::ReactorKw * B.Reactors;
+	}
+
+	/** Kısıtlamada tam güçle çalışan yapılar: önce yaşam alanı ve telsiz, sonra oyuncunun seçtiği, sonra kalanlar. */
+	int32 OnMask(const FA9BaseRecord& B)
+	{
+		using E = EA9Building;
+		static const E Order[3][5] = { { E::Science, E::Medical, E::Greenhouse, E::Isru, E::Garage }, { E::Greenhouse, E::Medical, E::Science, E::Isru, E::Garage }, { E::Isru, E::Medical, E::Greenhouse, E::Science, E::Garage } };
+		float Left = A9Base::PowerMade(B);
+		for (int32 i = 0; i < B.Buildings.Num(); ++i) { if (A9Base::Running(B, static_cast<E>(i))) { Left -= A9Base::Buildings()[i].UsesKw * A9Base::Standby; } }
+		int32 Mask = 1 << static_cast<int32>(E::Power);
+		auto Wake = [&](E I, bool bMust)
+		{
+			if (!A9Base::Running(B, I)) { return; }
+			const float More = A9Base::Buildings()[static_cast<int32>(I)].UsesKw * (1.f - A9Base::Standby) + (I == E::Science ? A9Geo::PowerUsed(B) : 0.f);
+			if (bMust || More <= Left) { Left -= More; Mask |= 1 << static_cast<int32>(I); }
+		};
+		Wake(E::Habitat, true);
+		Wake(E::Comms, true);
+		for (const E I : Order[FMath::Min<int32>(B.NightFirst, 2)]) { Wake(I, false); }
+		Wake(E::Storage, false);
+		Wake(E::Landing, false);
+		return Mask;
+	}
+}
+
 float A9Base::PowerMade(const FA9BaseRecord& B)
 {
 	if (!Running(B, EA9Building::Power)) { return 0.f; }
 	const FA9BaseBuilding& P = B.Buildings[static_cast<int32>(EA9Building::Power)];
-	return (62.f + B.Industry.Works.Frames * A9Works::FrameKw) * (1.f - B.ArrayDust) * (0.6f + 0.4f * P.Condition);
+	return SourceKw(B, P.Condition, SunShare(B));
 }
 
+float A9Base::PowerDay(const FA9BaseRecord& B)
+{
+	return Running(B, EA9Building::Power) ? SourceKw(B, B.Buildings[static_cast<int32>(EA9Building::Power)].Condition, 1.f) : 0.f;
+}
+
+float A9Base::SunShare(const FA9BaseRecord& B)
+{
+	// Dizi güneşi izler; ufka yakınken arazi ve panellerin birbirine gölgesi verimi düşürür.
+	const double Up = A9Time::Moon(A9Ops::Today(B), A9Calendar::BaseLon, A9Calendar::BaseLat).SunUp;
+	return static_cast<float>(FMath::Clamp((Up + 0.3) / 2.3, 0.0, 1.0));
+}
+
+const TCHAR* A9Base::NightName(int32 First)
+{
+	static const TCHAR* T[] = { TEXT("Laboratory first"), TEXT("Greenhouse first"), TEXT("Oxygen plant first") };
+	return T[FMath::Clamp(First, 0, 2)];
+}
+
+int32 A9Base::People(const FA9BaseRecord& B)
+{
+	return !Running(B, EA9Building::Habitat) ? 0 : 2 + (Running(B, EA9Building::Medical) ? 1 : 0) + (Running(B, EA9Building::Science) ? 1 : 0);
+}
+
+float A9Base::FoodDays(const FA9BaseRecord& B) { return B.Food / FMath::Max(1, People(B)); }
+
+bool A9Base::Powered(const FA9BaseRecord& B, EA9Building I) { return Running(B, I) && (!B.bSaving || (OnMask(B) & (1 << static_cast<int32>(I)))); }
+
 float A9Base::PowerUsed(const FA9BaseRecord& B)
+{
+	if (!B.bSaving) { return PowerWanted(B); }
+	const int32 Mask = OnMask(B);
+	float K = 0.f;
+	for (int32 i = 0; i < B.Buildings.Num(); ++i) { if (Running(B, static_cast<EA9Building>(i))) { K += Buildings()[i].UsesKw * (Mask & (1 << i) ? 1.f : Standby); } }
+	return K + (Mask & (1 << static_cast<int32>(EA9Building::Science)) ? A9Geo::PowerUsed(B) : 0.f);
+}
+
+float A9Base::PowerWanted(const FA9BaseRecord& B)
 {
 	float K = 0.f;
 	for (int32 i = 0; i < B.Buildings.Num(); ++i) { if (Running(B, static_cast<EA9Building>(i))) { K += Buildings()[i].UsesKw; } }
@@ -315,6 +385,7 @@ bool A9Base::Register(FA9BaseRecord& B, int32 Id)
 	C->State = static_cast<uint8>(S.For >= 0 ? EA9CrateState::Registered : EA9CrateState::Used);
 	if (C->Item == 0) { B.bRobots = true; }
 	if (C->Item == LoungeItem) { B.bLoungeHere = true; }
+	if (C->Item == ReactorItem) { B.Reactors = FMath::Min(B.Reactors + 1, MaxReactors); }
 	if (C->Item >= A9Horizon::RelayItem && C->Item <= A9Horizon::CampItem)
 	{
 		// Hassas donanım: sert inişte zarar görmüşse kabul edilmez, yenisi gerekir.
@@ -445,15 +516,30 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		default: break;
 		}
 		// ---- güç
-		const float Made = PowerMade(B), Used = PowerUsed(B), Max = BatteryMax(B);
+		const float Made = PowerMade(B), Max = BatteryMax(B);
+		if (Running(B, EA9Building::Power))
+		{
+			const bool bDark = SunShare(B) <= 0.f;
+			if (bDark != B.bDark)
+			{
+				B.bDark = bDark;
+				BaseLog(B, &Out, bDark ? FString::Printf(TEXT("The Sun has set. %.0f kW until sunrise in 14 days"), Made) : FString(TEXT("Sunrise at the base. The arrays wake up")));
+			}
+			// Akünün son bölümü acil duruma saklanır: ondan önce ikinci derecedeki yapılar bekletilir.
+			const float Full = PowerWanted(B);
+			if (!B.bSaving && Made < Full && B.BatteryKwh < Max * 0.4f) { B.bSaving = true; BaseLog(B, &Out, TEXT("Not enough power. Living quarters and radio come first, the rest waits")); }
+			else if (B.bSaving && Made >= Full) { B.bSaving = false; BaseLog(B, &Out, TEXT("Enough power again. Every building is back to work")); }
+		}
+		else { B.bSaving = false; }
+		const float Used = PowerUsed(B);
 		const float Plant = A9Works::Draw(B, Made - Used);
 		B.BatteryKwh = FMath::Clamp(B.BatteryKwh + (Made - Used - Plant) * H, 0.f, Max);
 		const bool bPower = Made >= Used || B.BatteryKwh > 0.5f;
 		// ---- kazı ve basım
 		const bool bGarage = Running(B, EA9Building::Garage);
-		const float Robots = !B.bRobots ? 0.f : (Running(B, EA9Building::Power) ? (bPower ? 1.f : 0.25f) : 0.6f) * (bGarage ? 1.4f : 1.f);
+		const float Robots = !B.bRobots ? 0.f : (Running(B, EA9Building::Power) ? (bPower && !B.bSaving ? 1.f : 0.25f) : 0.6f) * (bGarage ? 1.4f : 1.f);
 		const float FeedMax = Running(B, EA9Building::Storage) ? 300.f : 40.f;
-		const float Dig = FMath::Min(DigTph * Robots * (Running(B, EA9Building::Isru) ? 1.4f : 1.f) * H, FMath::Max(0.f, FeedMax - B.FeedT));
+		const float Dig = FMath::Min(DigTph * Robots * (Powered(B, EA9Building::Isru) ? 1.4f : 1.f) * H, FMath::Max(0.f, FeedMax - B.FeedT));
 		B.FeedT += Dig;
 		B.DugT += Dig;
 		const int32 Job = PrintJob(B);
@@ -479,7 +565,8 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 			}
 			if (X.State != static_cast<uint8>(EA9BuildState::Running)) { continue; }
 			X.Condition = FMath::Max(0.3f, X.Condition - (bGarage ? 0.00012f : 0.0002f) * H);
-			X.TempC = FMath::FInterpTo(X.TempC, bPower ? 21.f : -35.f, H, 0.25f);
+			X.TempC = FMath::FInterpTo(X.TempC, !bPower ? -35.f : (Powered(B, static_cast<EA9Building>(i)) ? 21.f : 6.f), H, 0.25f);
+			if (X.TempC < -5.f) { X.Condition = FMath::Max(0.3f, X.Condition - 0.0010f * H); }      // don: contalar ve yağ
 			if (S.bPressurised)
 			{
 				++Rooms;
@@ -493,7 +580,7 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 			}
 		}
 		// ---- Dark Horizon donanım denemeleri: yalnız ilgili yapı çalışırken ve elektrik varken ilerler
-		auto Try = [&](float& T, float Need, EA9Building Where, const TCHAR* Done) { if (T >= 0.f && T < Need && bPower && Running(B, Where)) { T += H; if (T >= Need) { BaseLog(B, &Out, Done); } } };
+		auto Try = [&](float& T, float Need, EA9Building Where, const TCHAR* Done) { if (T >= 0.f && T < Need && bPower && Powered(B, Where)) { T += H; if (T >= Need) { BaseLog(B, &Out, Done); } } };
 		Try(B.RelayTest, A9Horizon::RelayHours, EA9Building::Comms, TEXT("Relay satellite: test passed"));
 		Try(B.ScienceTest, A9Horizon::ScienceHours, EA9Building::Science, TEXT("Far-side science set: test passed"));
 		// ---- jeoloji: tarama ve laboratuvar
@@ -503,10 +590,15 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		for (const FString& T : GeoNews) { BaseLog(B, &Out, T); }
 		A9Yard::Tick(B, H, Out);                  // Ay yörüngesindeki tersane
 		// ---- insan ve üretim
-		if (Running(B, EA9Building::Habitat)) { B.Oxygen = FMath::Max(0.f, B.Oxygen - 0.035f * H); B.Water = FMath::Max(0.f, B.Water - 0.03f * H); B.Food = FMath::Max(0.f, B.Food - H / 24.f); }
-		if (bPower && Running(B, EA9Building::Isru)) { B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.40f * H); }
-		if (bPower && Running(B, EA9Building::Greenhouse) && B.Water > 5.f) { B.Food = FMath::Min(400.f, B.Food + 0.075f * H); B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.03f * H); B.Water = FMath::Min(2000.f, B.Water + 0.012f * H); }
-		if (bPower && Running(B, EA9Building::Science)) { const float G = 0.9f * H * B.Buildings[1].Condition; B.Science += G; B.Budget += G * 0.6f; }
+		// Bir kişi günde 0,84 kg oksijen; su büyük ölçüde geri kazanılır (kurgu: 1960'larda bu sistem yoktu).
+		const float Crew = static_cast<float>(People(B));
+		B.Oxygen = FMath::Max(0.f, B.Oxygen - 0.035f * Crew * H);
+		B.Water = FMath::Max(0.f, B.Water - 0.03f * Crew * H);
+		B.Food = FMath::Max(0.f, B.Food - Crew * H / 24.f);
+		if (bPower && Powered(B, EA9Building::Isru)) { B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.40f * H); }
+		// 230 m2 sera, lambalar yanarken dört kişiye biraz fazlası (kişi başına yaklaşık 50 m2).
+		if (bPower && Powered(B, EA9Building::Greenhouse) && B.Water > 5.f) { B.Food = FMath::Min(400.f, FMath::Max(B.Food, B.Food + 0.19f * H)); B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.12f * H); B.Water = FMath::Min(2000.f, B.Water + 0.06f * H); }
+		if (bPower && Powered(B, EA9Building::Science)) { const float G = 0.9f * H * B.Buildings[1].Condition; B.Science += G; B.Budget += G * 0.6f; }
 		B.Budget += 0.25f * RunningCount(B) * H;       // işleyen her yapı için destek
 		// ---- aşama
 		for (int32 Now = Stage(B); B.StagesDone + 1 < Now; )
@@ -613,7 +705,7 @@ bool A9Base::SelfTest(FString& Out)
 			const int32 V = Running(B, EA9Building::Landing) ? 2 : 1;
 			if (B.Parts < 3.f) { Load.Add(14); }
 			if (B.Oxygen < 90.f) { Load.Add(12); }
-			if (B.Food < 20.f) { Load.Add(13); }
+			if (B.Food < 70.f && People(B) > 2) { Load.Add(20); } else if (B.Food < 20.f) { Load.Add(13); }
 			if (B.Water < 40.f) { Load.Add(11); }
 			const int32 Small = Load.Num();
 			for (int32 M : Want) { Load.Add(M); if (!CanOrder(B, V, Load).IsEmpty()) { Load.Pop(); } }
@@ -631,6 +723,35 @@ bool A9Base::SelfTest(FString& Out)
 		bOk &= B.Budget >= -0.01f && B.Oxygen >= 0.f && B.FeedT >= -0.01f;
 	}
 	for (int32 i = 0; i < N; ++i) { Local += ShellTonnes(i); }
+	// Ay gecesi: tam üs reaktörle ayakta kalır, sıra değişince başka yapı uyanır, ikinci reaktör daha çoğunu açar.
+	{
+		FA9BaseRecord Nt = B;
+		TArray<FString> E;
+		for (FA9BaseBuilding& X : Nt.Buildings) { X.Fault = 0; X.Condition = 1.f; }
+		Nt.NextFault = 1.0e9f; Nt.ArrayDust = 0.f; Nt.BatteryKwh = 400.f; Nt.Oxygen = 300.f; Nt.Water = 500.f; Nt.Food = 200.f; Nt.Budget = 1000.f;
+		Nt.Industry.LabSite = -1; Nt.bSaving = false; Nt.Flight.State = 0;
+		int32 Wait = 0;
+		while (SunShare(Nt) > 0.f && ++Wait < 1500) { Tick(Nt, 0.5f, E); Nt.Flight.State = 0; }
+		const float O0 = Nt.Oxygen;
+		int32 Hours = 0; float Low = 400.f; bool bWarm = true, bHeld = true;
+		while (SunShare(Nt) <= 0.f && ++Hours < 900)
+		{
+			Tick(Nt, 0.5f, E);
+			Low = FMath::Min(Low, Nt.BatteryKwh);
+			bWarm &= Nt.Buildings[0].TempC > 15.f && Nt.Buildings[0].PressureKpa > 30.f;
+			bHeld &= Hours < 60 || (Nt.bSaving && Powered(Nt, EA9Building::Habitat) && Powered(Nt, EA9Building::Comms) && !Powered(Nt, EA9Building::Isru));
+		}
+		const float Breath = O0 - Nt.Oxygen;
+		Nt.Hours -= 48.0; Nt.bSaving = true;
+		const bool bLab0 = Powered(Nt, EA9Building::Science);
+		Nt.Reactors = 1; Nt.NightFirst = 1;
+		const bool bGreen = Powered(Nt, EA9Building::Greenhouse);
+		Nt.NightFirst = 2;
+		const bool bOxy = Powered(Nt, EA9Building::Isru) && PowerUsed(Nt) <= PowerMade(Nt) + 0.01f;
+		const bool bNight = Hours > 680 && Hours < 720 && Low > 60.f && bWarm && bHeld && Breath > 25.f && Breath < 60.f && !bLab0 && bGreen && bOxy && People(Nt) == 4;
+		if (!bNight) { UE_LOG(LogA9Base, Warning, TEXT("[A9] GECE sınaması: %d yarım saat, akü en az %.0f, ılık %d, tutuldu %d, oksijen %.1f, lab %d sera %d oks %d kişi %d"), Hours, Low, bWarm, bHeld, Breath, bLab0, bGreen, bOxy, People(Nt)); }
+		bOk &= bNight;
+	}
 	const double Balance = B.DugT - B.FeedT - Local;       // kazılan = basılan + stok
 	bOk &= Phase(B) == 4 && B.StagesDone == 5 && B.Deliveries == B.Flights && FMath::Abs(Balance) < 0.5;
 	Out = FString::Printf(TEXT("%d / 10 yapı, %.0f gün, %d uçuş, ithal %.1f t, yerel %.0f t, kütle farkı %.2f t, bütçe %.0f, arıza %d onarım %d, teslimat %d, aşama %d"), RunningCount(B), B.Hours / 24.f, B.Flights, B.ImportedKg * 0.001f, Local, Balance, B.Budget, B.Events, B.Repairs, B.Deliveries, B.StagesDone);

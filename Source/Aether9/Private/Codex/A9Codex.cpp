@@ -300,7 +300,7 @@ void A9Codex::Live(const FString& Block, const UWorld* World, TArray<TPair<FStri
 	}
 	if (Block == TEXT("stores"))
 	{
-		Row(TEXT("Food"), FString::Printf(TEXT("%.0f days"), B.Food));
+		Row(TEXT("Food"), FString::Printf(TEXT("%.0f days"), A9Base::FoodDays(B)));
 		Row(TEXT("Water"), FString::Printf(TEXT("%.0f kg"), B.Water));
 		Row(TEXT("Oxygen"), FString::Printf(TEXT("%.0f kg"), B.Oxygen));
 	}

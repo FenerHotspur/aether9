@@ -32,11 +32,11 @@ void A9Horizon::Requirements(const FA9LunarMemoryRecord& M, TArray<FA9Requiremen
 
 	const FA9BaseBuilding* H = Built(B, EA9Building::Habitat);
 	const bool bHome = A9Base::Running(B, EA9Building::Habitat);
-	const bool bAir = bHome && H && H->PressureKpa >= A9Base::WorkKpa * 0.9f, bStores = B.Oxygen >= 20.f && B.Water >= 20.f && B.Food >= 5.f;
+	const bool bAir = bHome && H && H->PressureKpa >= A9Base::WorkKpa * 0.9f, bStores = B.Oxygen >= 20.f && B.Water >= 20.f && A9Base::FoodDays(B) >= 5.f;
 	Add(TEXT("Living quarters and air"), !bHome ? BuildText(B, EA9Building::Habitat) : (!bAir ? FString::Printf(TEXT("Air pressure %.0f of %.0f kPa"), H->PressureKpa, A9Base::WorkKpa) : (bStores ? FString(TEXT("Air, water and food for the crew")) : FString::Printf(TEXT("Stores low: oxygen %.0f, water %.0f kg, food %.0f days"), B.Oxygen, B.Water, B.Food))), bHome ? (bAir ? 0.9f : 0.75f) : BuildProgress(B, EA9Building::Habitat) * 0.7f, bAir && bStores);
 
 	const float Made = A9Base::PowerMade(B), Used = A9Base::PowerUsed(B), Max = A9Base::BatteryMax(B);
-	const bool bPower = A9Base::Running(B, EA9Building::Power), bGood = bPower && Made >= Used && Max > 0.f && B.BatteryKwh >= Max * 0.4f;
+	const bool bPower = A9Base::Running(B, EA9Building::Power), bGood = bPower && A9Base::PowerDay(B) >= A9Base::PowerWanted(B) && Max > 0.f && (B.bDark || B.BatteryKwh >= Max * 0.4f);
 	Add(TEXT("Lunar power"), !bPower ? BuildText(B, EA9Building::Power) : FString::Printf(TEXT("%.0f kW made, %.0f used, battery %.0f%%"), Made, Used, Max > 0.f ? B.BatteryKwh / Max * 100.f : 0.f), bPower ? 0.8f : BuildProgress(B, EA9Building::Power) * 0.7f, bGood);
 
 	Add(TEXT("Orbital station"), S.Visits == 0 ? FString(TEXT("Meridian not visited")) : (S.Level >= 1 ? FString::Printf(TEXT("Meridian extended, %d deliveries"), S.Deliveries) : FString(TEXT("Stow one full delivery at Meridian"))), S.Visits > 0 ? 0.5f : 0.f, S.Visits > 0 && S.Level >= 1);

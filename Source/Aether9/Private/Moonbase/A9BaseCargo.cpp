@@ -1,6 +1,7 @@
 // A9BaseCargo.cpp: kargo aracının inişi (bilgisayar ya da oyuncu), motor tozu, kalkış ve üs panosu
 
 #include "Moonbase/A9BaseSite.h"
+#include "Operations/A9Calendar.h"
 #include "Operations/A9Operations.h"
 
 #include "Camera/PlayerCameraManager.h"
@@ -481,15 +482,23 @@ void AA9BaseSite::FillPanel()
 		{
 			const FA9BaseBuilding& X = B.Buildings[i];
 			if (!A9Base::Running(B, static_cast<EA9Building>(i))) { continue; }
-			Add(FString::Printf(TEXT("%s   %s"), A9Base::Buildings()[i].Code, X.Fault ? A9Base::FaultText(X.Fault) : TEXT("works")), A9Base::Buildings()[i].bPressurised ? FString::Printf(TEXT("%.1f kPa   %.0f C"), X.PressureKpa, X.TempC) : FString::Printf(TEXT("equipment %.0f%%"), X.Condition * 100.f), !X.Fault, i);
+			Add(FString::Printf(TEXT("%s   %s"), A9Base::Buildings()[i].Code, X.Fault ? A9Base::FaultText(X.Fault) : (A9Base::Powered(B, static_cast<EA9Building>(i)) ? TEXT("works") : TEXT("waits for power"))), A9Base::Buildings()[i].bPressurised ? FString::Printf(TEXT("%.1f kPa   %.0f C"), X.PressureKpa, X.TempC) : FString::Printf(TEXT("equipment %.0f%%"), X.Condition * 100.f), !X.Fault, i);
 		}
 		if (R.Num() == 0) { Add(TEXT("Nothing works yet"), TEXT(""), false, -1); }
+		if (A9Base::Running(B, EA9Building::Power)) { Add(TEXT("When power is short"), A9Base::NightName(B.NightFirst), true, 600); }
 		S.Add(TEXT("#Power"));
 		S.Add(FString::Printf(TEXT("Made %.0f kW, used %.0f kW"), A9Base::PowerMade(B), A9Base::PowerUsed(B)));
 		S.Add(FString::Printf(TEXT("Batteries %.0f of %.0f kWh"), B.BatteryKwh, A9Base::BatteryMax(B)));
 		S.Add(FString::Printf(TEXT("Dust on the arrays: %.0f%% lost"), B.ArrayDust * 100.f));
+		if (A9Base::Running(B, EA9Building::Power))
+		{
+			const double Now = A9Ops::Today(B), Next = A9Time::NextMoonSun(Now, A9Calendar::BaseLon, A9Calendar::BaseLat, B.bDark);
+			if (Next > 0.0) { S.Add(FString::Printf(B.bDark ? TEXT("Sunrise in %.1f days") : TEXT("Sunset in %.1f days"), Next - Now)); }
+			S.Add(FString::Printf(TEXT("At night: %.0f kW from the reactor"), A9Base::NightKw + A9Base::ReactorKw * B.Reactors));
+			S.Add(B.bSaving ? TEXT("Living quarters and radio have power. The rest waits") : TEXT("Every building has power"));
+		}
 		S.Add(TEXT(""));
-		if (RowParam.IsValidIndex(Pick) && RowParam[Pick] >= 0) { const FA9BaseBuilding& X = B.Buildings[RowParam[Pick]]; S.Add(FString(TEXT("#")) + A9Base::Buildings()[RowParam[Pick]].Code); S.Add(FString::Printf(TEXT("Shell %.0f%%, equipment %.0f%%"), X.Integrity * 100.f, X.Condition * 100.f)); S.Add(X.Fault ? TEXT("Repair it at its panel") : TEXT("No action needed")); }
+		if (RowParam.IsValidIndex(Pick) && B.Buildings.IsValidIndex(RowParam[Pick])) { const FA9BaseBuilding& X = B.Buildings[RowParam[Pick]]; S.Add(FString(TEXT("#")) + A9Base::Buildings()[RowParam[Pick]].Code); S.Add(FString::Printf(TEXT("Shell %.0f%%, equipment %.0f%%"), X.Integrity * 100.f, X.Condition * 100.f)); S.Add(X.Fault ? TEXT("Repair it at its panel") : TEXT("No action needed")); }
 		break;
 	case EPanel::Stock:
 		Board->Title = TEXT("Stock");
@@ -499,7 +508,7 @@ void AA9BaseSite::FillPanel()
 		Head(TEXT("OXYGEN, WATER AND FOOD"));
 		Add(TEXT("Oxygen"), FString::Printf(TEXT("%.0f kg"), B.Oxygen), true, -1);
 		Add(TEXT("Water"), FString::Printf(TEXT("%.0f kg"), B.Water), true, -1);
-		Add(TEXT("Food"), FString::Printf(TEXT("%.0f days"), B.Food), true, -1);
+		Add(TEXT("Food"), FString::Printf(TEXT("%.0f days"), A9Base::FoodDays(B)), true, -1);
 		Head(TEXT("FROM EARTH"));
 		Add(TEXT("Spare parts"), FString::Printf(TEXT("%.0f"), B.Parts), true, -1);
 		for (const FA9Crate& C : B.Crates) { if (C.State != static_cast<uint8>(EA9CrateState::Used)) { static const TCHAR* W[] = { TEXT("on the lander"), TEXT("on the ground"), TEXT("being moved"), TEXT("waits for check-in"), TEXT("checked in"), TEXT("") }; Add(A9Base::Items()[C.Item].Name, FString::Printf(TEXT("%s   %.0f%% good"), W[C.State], C.Condition * 100.f), true, -1); } }
@@ -682,7 +691,7 @@ void AA9BaseSite::PanelUse()
 			if (bShip && bShipDown) { bShip = bShipDown = bLeaving = false; if (Ship) { Ship->DestroyComponent(); Ship = nullptr; } }
 			if (A9Base::Order(B, PickVehicle, Load)) { OpenPanel(EPanel::Closed); Tell(TEXT("Order sent. The lander is being loaded on Earth"), 7.f); Say(TEXT("MB_Order")); Save(true); }
 		}
-		else if (P >= 0 && Board->Rows[Pick].bEnabled && Load.Num() < 12 && !(Load.Contains(P) && A9Base::Items()[P].For >= 0) && !(P == 0 && Load.Contains(0))) { Load.Add(P); }
+		else if (P >= 0 && Board->Rows[Pick].bEnabled && Load.Num() < 12 && !(Load.Contains(P) && A9Base::Items()[P].For >= 0) && !(P == 0 && Load.Contains(0)) && !(P == A9Base::ReactorItem && B.Reactors + Load.FilterByPredicate([](int32 X) { return X == A9Base::ReactorItem; }).Num() >= A9Base::MaxReactors)) { Load.Add(P); }
 		break;
 	case EPanel::Geology:
 		if (P == 300) { if (A9Geo::StartSurvey(B)) { Save(true); } }
@@ -707,6 +716,7 @@ void AA9BaseSite::PanelUse()
 		else if (P == 504) { if (A9Yard::Order(B)) { Tell(TEXT("Order sent. It launches from Earth"), 6.f); Save(true); } }
 		else if (P >= 540) { if (A9Yard::StartTest(B, P - 540)) { Save(true); } }
 		break;
+	case EPanel::Systems: if (P == 600) { B.NightFirst = static_cast<uint8>((B.NightFirst + 1) % 3); Save(true); } break;
 	case EPanel::Horizon: if (P >= 200 && A9Base::TestKit(B, P - 200)) { Save(true); } break;
 	default: break;
 	}
@@ -777,7 +787,7 @@ bool AA9BaseSite::PilotTick(float Dt, FVector& Where, bool& bUse)
 		TArray<int32> L;
 		if (B.Parts < 3.f) { L.Add(14); }
 		if (B.Oxygen < 90.f) { L.Add(12); }
-		if (B.Food < 20.f) { L.Add(13); }
+		if (A9Base::FoodDays(B) < 20.f) { L.Add(A9Base::People(B) > 2 ? 20 : 13); }
 		if (B.Water < 40.f) { L.Add(11); }
 		const int32 Small = L.Num();
 		auto Try = [&](int32 I) { L.Add(I); if (!A9Base::CanOrder(B, V, L).IsEmpty()) { L.Pop(); } };

@@ -191,7 +191,7 @@ FA9TalkFacts UA9TalkSubsystem::Facts() const
 	F.Notes = M.Talk;
 	F.bBase = B.bFounded;
 	F.Buildings = A9Base::RunningCount(B);
-	F.BaseKw = A9Base::PowerMade(B); F.BaseUse = A9Base::PowerUsed(B); F.BaseO2 = B.Oxygen; F.BaseFood = B.Food;
+	F.BaseKw = A9Base::PowerMade(B); F.BaseUse = A9Base::PowerUsed(B); F.BaseO2 = B.Oxygen; F.BaseFood = A9Base::FoodDays(B);
 	for (const FA9BaseBuilding& X : B.Buildings) { F.Faults += X.Fault ? 1 : 0; }
 	F.ShipPieces = B.Itv.Joined; F.ShipLoads = B.Itv.Loads;
 	for (int32 i = 0; i < 6; ++i) { F.ShipTests += (B.Itv.Tests >> i) & 1; }
