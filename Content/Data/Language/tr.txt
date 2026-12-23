@@ -207,10 +207,10 @@ LIMITATION	sınırı
 SEEN IN THE GROUP EXERCISE	grup tatbikatında görülen
 TECHNICAL ASSESSMENT	teknik değerlendirme
 POSTS THIS PERSON CAN HOLD	üstlenebileceği görevler
-Propose for a free post	Boş bir göreve öner
+propose for a free post	boş göreve öner
 Propose for one more post	Bir göreve daha öner
 Person # of #	Kişi # / #
-# people	# kişi
+People: #	Kişi: #
 Signed. Any change needs a new signature	İmzalandı. Her değişiklik yeni imza ister
 Sign the crew assignment	Ekip atamasını imzala
 Both crews must be complete before you can sign	İmzadan önce iki ekip de tamamlanmalı
@@ -244,18 +244,17 @@ Q / E: page      Arrows: choose      Enter: open the dossier      F: filter by p
 Q / E: page      Left / Right: next person      Enter: propose for a free post      Esc: back	Q / E: sayfa      Sol / Sağ: sonraki kişi      Enter: boş göreve öner      Esc: geri
 Q / E: page      Up / Down: post      Left / Right: change the person      Enter: open the dossier or sign      F: clear      Esc: close	Q / E: sayfa      Yukarı / Aşağı: görev      Sol / Sağ: kişiyi değiştir      Enter: dosyayı aç ya da imzala      F: boşalt      Esc: kapat
 Q / E: page      Esc: close	Q / E: sayfa      Esc: kapat
-*: page	*: sayfa
-*: choose	*: seç
-*: open the dossier	*: dosyayı aç
-*: filter by post	*: göreve göre süz
-*: close	*: kapat
-*: next person	*: sonraki kişi
-*: propose for a free post	*: boş göreve öner
-*: post	*: görev
-*: change the person	*: kişiyi değiştir
-*: open the dossier or sign	*: dosyayı aç ya da imzala
-*: clear	*: boşalt
-*: back	*: geri
+page	sayfa
+choose	seç
+open the dossier	dosyayı aç
+filter by post	göreve göre süz
+close	kapat
+next person	sonraki kişi
+post	görev
+change the person	kişiyi değiştir
+open the dossier or sign	dosyayı aç ya da imzala
+clear	boşalt
+Back	Geri
 Danish citizen	Danimarka vatandaşı
 Turkish citizen	Türkiye vatandaşı
 American citizen	ABD vatandaşı
@@ -1447,7 +1446,6 @@ Name This Campaign	Bu kariyere ad ver
 Delete This Campaign?	Bu kariyer silinsin mi?
 LUNAR EXPLORATION PROGRAM	AY KEŞİF PROGRAMI
 Space is not your destination. It’s your responsibility.	Uzay varacağın yer değil. Senin sorumluluğun.
-Back	Geri
 READING CAMPAIGN RECORD	KARİYER KAYDI OKUNUYOR
 OPENING A NEW RECORD	YENİ KAYIT AÇILIYOR
 Select Mission Mode	Oynama şeklini seç
@@ -1681,7 +1679,6 @@ hold: world radio	basılı tut: dünya radyosu
 Look at the computer	Bilgisayara bak
 Panel mode: stick to choose, A to use, X for guards	Panel modu: çubukla seç, A ile kullan, X kapakları açar
 Next camera / cockpit	Sonraki kamera / kokpit
-choose	seç
 Helmet on or off / recentre view	Kaskı tak, çıkar / görüntüyü ortala
 Pause	Duraklat
 Silence alarm and computer RSET	Alarmı sustur ve bilgisayar RSET

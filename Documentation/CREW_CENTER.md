@@ -6,7 +6,7 @@ Directives: owner, 2026-12-23 16:46 (selection) and 17:07 (careers). One system,
 | Part | File |
 |---|---|
 | 24 fictional candidates in three languages | `Kaynak_Varliklar/Ekip/adaylar.txt` -> `Tools/a9_ekip.py` -> `Private/Crew/A9CrewPeople.inl`, `Dil/ekip_kisi.txt` |
-| Portraits (Google Gemini, 6 x 4 atlas, 8-bit grey, loaded only while the screen is open) | `Kaynak_Varliklar/Ekip/T_EK_Portre.png` |
+| Portraits (Google Gemini, 6 x 4 atlas, loaded only while the screen is open) | `Kaynak_Varliklar/Ekip/T_EK_Portre.png` |
 | Rules, notes, signature, self-test | `Crew/A9CrewCenter.*` |
 | Record | `FA9CrewFile` inside `FA9CareerFile` (career save). Fields are only added |
 | Screens: Registry, Dossier, Crew, Selection Rules | `UI/A9CrewWidget.*`, menu: Play Game > Crew Selection Center |

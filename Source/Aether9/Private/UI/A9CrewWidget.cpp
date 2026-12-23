@@ -371,7 +371,7 @@ void UA9CrewWidget::PaintDossier(FPen& P) const
 	P.Rect(M, EkY + 120.f, 600.f, 2.f, EkInk);
 	Y = EkY + 136.f;
 	const TPair<const TCHAR*, const TCHAR*> Parts[] = { { TEXT("EDUCATION"), C.School }, { TEXT("BACKGROUND"), C.Past }, { TEXT("STRENGTH"), C.Good }, { TEXT("LIMITATION"), C.Limit }, { TEXT("SEEN IN THE GROUP EXERCISE"), C.Seen } };
-	for (const TPair<const TCHAR*, const TCHAR*>& X : Parts) { Y = P.Head(M, Y, 600.f, X.Key); Y = P.Wrap(M, Y, 600.f, X.Value, 18.f, EkInk) + 16.f; }
+	for (const TPair<const TCHAR*, const TCHAR*>& X : Parts) { Y = P.Head(M, Y, 600.f, X.Key); Y = P.Wrap(M, Y, 600.f, X.Value, 20.f, EkInk) + 18.f; }
 
 	Y = P.Head(R, EkY + 48.f, 490.f, TEXT("TECHNICAL ASSESSMENT"));
 	for (int32 s = 0; s < A9Crew::Skills; ++s)
@@ -409,7 +409,7 @@ void UA9CrewWidget::PaintCrew(FPen& P) const
 	{
 		const float X = EkX + 50.f + c * 520.f, W = 500.f;
 		P.Text(X, EkY + 34.f, c == 0 ? TEXT("PRIME CREW") : TEXT("BACKUP CREW"), 28.f, EkInk, 0.f, 1, 90);
-		P.Text(X + W, EkY + 42.f, FString::Printf(TEXT("%d people"), A9Crew::Members(*F, c == 1).Num()), 17.f, EkSoft, 1.f);
+		P.Text(X + W, EkY + 42.f, FString::Printf(TEXT("People: %d"), A9Crew::Members(*F, c == 1).Num()), 17.f, EkSoft, 1.f);
 		for (int32 q = 0; q < A9Crew::Posts; ++q)
 		{
 			const int32 I = q + c * A9Crew::Posts, Who = A9Crew::At(*F, c == 1, q);
@@ -463,13 +463,13 @@ void UA9CrewWidget::PaintCrew(FPen& P) const
 	if (!Notes.Num()) { Y = P.Wrap(R, Y, W, TEXT("Nothing written yet."), 16.f, EkSoft); }
 	for (const FA9CrewNote& N : Notes)
 	{
-		if (Y > EkY + 690.f) { break; }
+		if (Y > EkY + (bSigned ? 590.f : 680.f)) { break; }
 		P.Rect(R, Y + 3.f, 5.f, 14.f, N.bGood ? EkGood : EkRed);
 		P.Text(R + 14.f, Y, N.Who, 15.f, EkSoft, 0.f, 0, 0, W - 14.f);
 		Y = P.Wrap(R + 14.f, Y + 20.f, W - 14.f, N.Text, 16.f, EkInk) + 8.f;
 	}
 	P.Wrap(R, EkY + 770.f, W, TEXT("Notes from interviews and one short exercise. They are not a forecast."), 14.f, EkSoft);
-	if (bSigned) { P.Stamp(EkX + 820.f, EkY + 690.f, TEXT("CREW ASSIGNED"), EkDay(F->Signed), FMath::Clamp(Stamped / 0.22f, 0.f, 1.f)); }
+	if (bSigned) { P.Stamp(R + W * 0.5f, EkY + 712.f, TEXT("CREW ASSIGNED"), EkDay(F->Signed), FMath::Clamp(Stamped / 0.22f, 0.f, 1.f)); }
 }
 
 void UA9CrewWidget::PaintRules(FPen& P) const

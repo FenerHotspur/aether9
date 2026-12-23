@@ -207,10 +207,10 @@ LIMITATION	begrænsning
 SEEN IN THE GROUP EXERCISE	set i gruppeøvelsen
 TECHNICAL ASSESSMENT	teknisk vurdering
 POSTS THIS PERSON CAN HOLD	poster, denne person kan have
-Propose for a free post	Foreslå til en ledig post
+propose for a free post	foreslå til en ledig post
 Propose for one more post	Foreslå til endnu en post
 Person # of #	Person # af #
-# people	# personer
+People: #	Personer: #
 Signed. Any change needs a new signature	Underskrevet. Enhver ændring kræver en ny underskrift
 Sign the crew assignment	Underskriv besætningslisten
 Both crews must be complete before you can sign	Begge besætninger skal være komplette, før du kan underskrive
@@ -244,18 +244,17 @@ Q / E: page      Arrows: choose      Enter: open the dossier      F: filter by p
 Q / E: page      Left / Right: next person      Enter: propose for a free post      Esc: back	Q / E: side      Venstre / Højre: næste person      Enter: foreslå til en ledig post      Esc: tilbage
 Q / E: page      Up / Down: post      Left / Right: change the person      Enter: open the dossier or sign      F: clear      Esc: close	Q / E: side      Op / Ned: post      Venstre / Højre: skift person      Enter: åbn mappen eller underskriv      F: ryd      Esc: luk
 Q / E: page      Esc: close	Q / E: side      Esc: luk
-*: page	*: side
-*: choose	*: vælg
-*: open the dossier	*: åbn mappen
-*: filter by post	*: vis efter post
-*: close	*: luk
-*: next person	*: næste person
-*: propose for a free post	*: foreslå til en ledig post
-*: post	*: post
-*: change the person	*: skift person
-*: open the dossier or sign	*: åbn mappen eller underskriv
-*: clear	*: ryd
-*: back	*: tilbage
+page	side
+choose	vælg
+open the dossier	åbn mappen
+filter by post	vis efter post
+close	luk
+next person	næste person
+post	post
+change the person	skift person
+open the dossier or sign	åbn mappen eller underskriv
+clear	ryd
+Back	Tilbage
 Danish citizen	Dansk statsborger
 Turkish citizen	Tyrkisk statsborger
 American citizen	Amerikansk statsborger
@@ -1447,7 +1446,6 @@ Name This Campaign	Giv kampagnen et navn
 Delete This Campaign?	Slet denne kampagne?
 LUNAR EXPLORATION PROGRAM	MÅNEPROGRAMMET
 Space is not your destination. It’s your responsibility.	Rummet er ikke dit mål. Det er dit ansvar.
-Back	Tilbage
 READING CAMPAIGN RECORD	LÆSER KAMPAGNE
 OPENING A NEW RECORD	ÅBNER NY KAMPAGNE
 Select Mission Mode	Vælg, hvordan du vil flyve
@@ -1681,7 +1679,6 @@ hold: world radio	hold: verdensradio
 Look at the computer	Se på computeren
 Panel mode: stick to choose, A to use, X for guards	Paneltilstand: stik vælger, A bruger, X åbner dæksler
 Next camera / cockpit	Næste kamera / cockpit
-choose	vælg
 Helmet on or off / recentre view	Hjelm af eller på / centrer blikket
 Pause	Pause
 Silence alarm and computer RSET	Sluk alarmen og computer RSET

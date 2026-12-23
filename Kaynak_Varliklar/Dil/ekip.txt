@@ -79,7 +79,7 @@ POSTS THIS PERSON CAN HOLD|poster, denne person kan have|üstlenebileceği göre
 Propose for a free post|Foreslå til en ledig post|Boş bir göreve öner
 Propose for one more post|Foreslå til endnu en post|Bir göreve daha öner
 Person # of #|Person # af #|Kişi # / #
-# people|# personer|# kişi
+People: #|Personer: #|Kişi: #
 Signed. Any change needs a new signature|Underskrevet. Enhver ændring kræver en ny underskrift|İmzalandı. Her değişiklik yeni imza ister
 Sign the crew assignment|Underskriv besætningslisten|Ekip atamasını imzala
 Both crews must be complete before you can sign|Begge besætninger skal være komplette, før du kan underskrive|İmzadan önce iki ekip de tamamlanmalı
@@ -113,18 +113,18 @@ Q / E: page      Arrows: choose      Enter: open the dossier      F: filter by p
 Q / E: page      Left / Right: next person      Enter: propose for a free post      Esc: back|Q / E: side      Venstre / Højre: næste person      Enter: foreslå til en ledig post      Esc: tilbage|Q / E: sayfa      Sol / Sağ: sonraki kişi      Enter: boş göreve öner      Esc: geri
 Q / E: page      Up / Down: post      Left / Right: change the person      Enter: open the dossier or sign      F: clear      Esc: close|Q / E: side      Op / Ned: post      Venstre / Højre: skift person      Enter: åbn mappen eller underskriv      F: ryd      Esc: luk|Q / E: sayfa      Yukarı / Aşağı: görev      Sol / Sağ: kişiyi değiştir      Enter: dosyayı aç ya da imzala      F: boşalt      Esc: kapat
 Q / E: page      Esc: close|Q / E: side      Esc: luk|Q / E: sayfa      Esc: kapat
-*: page|*: side|*: sayfa
-*: choose|*: vælg|*: seç
-*: open the dossier|*: åbn mappen|*: dosyayı aç
-*: filter by post|*: vis efter post|*: göreve göre süz
-*: close|*: luk|*: kapat
-*: next person|*: næste person|*: sonraki kişi
-*: propose for a free post|*: foreslå til en ledig post|*: boş göreve öner
-*: post|*: post|*: görev
-*: change the person|*: skift person|*: kişiyi değiştir
-*: open the dossier or sign|*: åbn mappen eller underskriv|*: dosyayı aç ya da imzala
-*: clear|*: ryd|*: boşalt
-*: back|*: tilbage|*: geri
+page|side|sayfa
+choose|vælg|seç
+open the dossier|åbn mappen|dosyayı aç
+filter by post|vis efter post|göreve göre süz
+close|luk|kapat
+next person|næste person|sonraki kişi
+propose for a free post|foreslå til en ledig post|boş göreve öner
+post|post|görev
+change the person|skift person|kişiyi değiştir
+open the dossier or sign|åbn mappen eller underskriv|dosyayı aç ya da imzala
+clear|ryd|boşalt
+back|tilbage|geri
 Danish citizen|Dansk statsborger|Danimarka vatandaşı
 Turkish citizen|Tyrkisk statsborger|Türkiye vatandaşı
 American citizen|Amerikansk statsborger|ABD vatandaşı

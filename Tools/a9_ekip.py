@@ -39,4 +39,4 @@ if len(sys.argv)>2 and sys.argv[1]=='portre':
             X=(s,l+1) if k%2==0 else (r,e+1);Y=(s,l+1) if k<2 else (r,e+1)
             c=im.crop((X[0]+3,Y[0]+3,X[1]-3,Y[1]-3)).resize((Z,Z),Image.LANCZOS);i=g*4+k
             A.paste(c,(i%6*Z,i//6*Z))
-    A.save('Kaynak_Varliklar/Ekip/T_EK_Portre.png');print('portre',A.size)
+    A.convert('RGB').save('Kaynak_Varliklar/Ekip/T_EK_Portre.png');print('portre',A.size)
