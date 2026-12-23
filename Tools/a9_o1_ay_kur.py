@@ -2,7 +2,7 @@
 #   Kaynak_Varliklar/09_Yorunge/{T_A9_Ay_Albedo.jpg,T_A9_Ay_Normal.png,T_A9_Ay_Detay.png} + SM_A9_Ay_Kure.obj  ->  /Game/_Project/Orbit
 #   Malzeme M_A9_Ay_Yorunge: UNLIT, isik malzemede hesaplanir (Lambert: normal haritasi . SunDir) -> golge/isik maliyeti yok,
 #   Lumen/Nanite gerekmez. Parametreler: SunDir (vektor), Brightness, Ambient (C++ sahnenin yonlu isigindan ayarlar).
-# Albedo ve normal: NASA SVS CGI Moon Kit (LROC + LOLA), Tools/a9_ay_nasa_uret.py. Detay: prosedurel (Tools/a9_o1_ay_doku_uret.py).
+# Albedo ve normal: NASA SVS CGI Moon Kit (LROC + LOLA), Tools/a9_ay_nasa_uret.py. Yakin ayrinti: egim dokusu (Tools/a9_ay_detay_uret.py), gunesle isiklanir; altigen orneklemeyle tekrar deseni yok, iki sabit oktav arasinda yumusak gecis.
 # Kullanim: py a9_o1_ay_kur.py     Cikti: Saved/A9_O1_Kur.json     Geri al: /Game/_Project/Orbit klasorunu sil.
 import unreal, os, json, traceback
 PROJ = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
@@ -23,9 +23,9 @@ def sp(o, k, v):
     except Exception as e: out["hata"].append("%s.%s: %s" % (o.get_name(), k, e)); return False
 
 try:
-    for fn in ("T_A9_Ay_Albedo.jpg", "T_A9_Ay_Normal.png", "T_A9_Ay_Detay.png"): imp(fn)
+    for fn in ("T_A9_Ay_Albedo.jpg", "T_A9_Ay_Normal.png", "T_A9_Ay_Egim.png"): imp(fn)
     mesh_yol = imp("SM_A9_Ay_Kure.obj")
-    alb = unreal.load_asset(DEST + "/T_A9_Ay_Albedo"); nrm = unreal.load_asset(DEST + "/T_A9_Ay_Normal"); det = unreal.load_asset(DEST + "/T_A9_Ay_Detay")
+    alb = unreal.load_asset(DEST + "/T_A9_Ay_Albedo"); nrm = unreal.load_asset(DEST + "/T_A9_Ay_Normal"); det = unreal.load_asset(DEST + "/T_A9_Ay_Egim")
     sp(alb, "srgb", True); sp(alb, "compression_settings", unreal.TextureCompressionSettings.TC_DEFAULT)
     sp(nrm, "srgb", False); sp(nrm, "compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
     sp(det, "srgb", False); sp(det, "compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
@@ -65,26 +65,25 @@ try:
         if not MEL.connect_material_expressions(a, ao, b, bi): out["hata"].append("baglanti: %s.%s -> %s.%s" % (a.get_name(), ao, b.get_name(), bi))
     s_alb = E(unreal.MaterialExpressionTextureSample, -900, -300); sp(s_alb, "texture", alb); sp(s_alb, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
     s_nrm = E(unreal.MaterialExpressionTextureSample, -900, 100); sp(s_nrm, "texture", nrm); sp(s_nrm, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
-    uvd = E(unreal.MaterialExpressionTextureCoordinate, -1400, -600); sp(uvd, "u_tiling", 1.0); sp(uvd, "v_tiling", 0.5)
-    dt = E(unreal.MaterialExpressionScalarParameter, -1400, -480); sp(dt, "parameter_name", "DetailTiling"); sp(dt, "default_value", 11.0)
-    uvm = E(unreal.MaterialExpressionMultiply, -1150, -600); C(uvd, "", uvm, "A"); C(dt, "", uvm, "B")
-    s_det = E(unreal.MaterialExpressionTextureSample, -900, -600); sp(s_det, "texture", det); sp(s_det, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
-    C(uvm, "", s_det, "UVs")
-    two = E(unreal.MaterialExpressionConstant, -700, -500); sp(two, "r", 2.0)
-    detm = E(unreal.MaterialExpressionMultiply, -550, -600); C(s_det, "R", detm, "A"); C(two, "", detm, "B")
-    # İkinci, orantısız döşeme: tekrar deseni görünmez, alçalırken ince ayrıntı kalır.
-    kat = E(unreal.MaterialExpressionConstant, -1150, -760); sp(kat, "r", 4.37)
-    uv2 = E(unreal.MaterialExpressionMultiply, -1020, -760); C(uvm, "", uv2, "A"); C(kat, "", uv2, "B")
-    s_de2 = E(unreal.MaterialExpressionTextureSample, -900, -820); sp(s_de2, "texture", det); sp(s_de2, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
-    C(uv2, "", s_de2, "UVs")
-    de2m = E(unreal.MaterialExpressionMultiply, -550, -800); C(s_de2, "R", de2m, "A"); C(two, "", de2m, "B")
-    detc = E(unreal.MaterialExpressionMultiply, -470, -700); C(detm, "", detc, "A"); C(de2m, "", detc, "B")
-    # Kutuplarda döşeme sıkışır (ışınsal çizgi): ayrıntı orada söner
-    pk = E(unreal.MaterialExpressionCustom, -600, -960); pk.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT1); pk.set_editor_property("code", "return lerp(1.,D,smoothstep(.10,.42,sin(saturate(UV.y)*3.14159)));")
-    gk = []
-    for ad in ("UV", "D"): q = unreal.CustomInput(); q.set_editor_property("input_name", ad); gk.append(q)
-    pk.set_editor_property("inputs", gk); uvh = E(unreal.MaterialExpressionTextureCoordinate, -800, -1000); C(uvh, "", pk, "UV"); C(detc, "", pk, "D")
-    col = E(unreal.MaterialExpressionMultiply, -400, -350); C(s_alb, "RGB", col, "A"); C(pk, "", col, "B")
+    def P(ad, v, x, y):
+        q = E(unreal.MaterialExpressionScalarParameter, x, y); sp(q, "parameter_name", ad); sp(q, "default_value", v); return q
+    def H(kod, tip, girdi, x, y):
+        c = E(unreal.MaterialExpressionCustom, x, y); c.set_editor_property("output_type", tip); c.set_editor_property("code", kod); L = []
+        for ad in girdi: q = unreal.CustomInput(); q.set_editor_property("input_name", ad); L.append(q)
+        c.set_editor_property("inputs", L)
+        for ad, (n, o) in girdi.items(): C(n, o, c, ad)
+        return c
+    uvh = E(unreal.MaterialExpressionTextureCoordinate, -1500, -900); dok = E(unreal.MaterialExpressionTextureObject, -1500, -760); sp(dok, "texture", det); sp(dok, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+    # Altigen ornekleme (uc komsu hucre, her biri kaydirilmis ve dondurulmus): doseme gorunmez. Donen hucrede egim de geri dondurulur.
+    s_det = H("""struct K{float2 h(float2 p){return frac(sin(float2(dot(p,float2(127.1,311.7)),dot(p,float2(269.5,183.3))))*43758.5453);}
+float3 t(Texture2D T,SamplerState S,float2 uv,float2 dx,float2 dy,float2 c){float2 r=h(c);float a=r.x*6.2831853;float2x2 m=float2x2(cos(a),-sin(a),sin(a),cos(a));float3 q=T.SampleGrad(S,mul(m,uv)+r*13.7,mul(m,dx),mul(m,dy)).rgb;return float3(mul((q.xy-.5)*1.2,m),q.z-.5);}
+float3 s(Texture2D T,SamplerState S,float2 uv,float2 dx,float2 dy){float2 k=float2(uv.x-uv.y*.57735,uv.y*1.1547)*1.7;float2 b=floor(k);float3 f=float3(frac(k),0.);f.z=1.-f.x-f.y;float o=step(0.,-f.z),g=2.*o-1.;float3 w=float3(-f.z*g,o-f.y*g,o-f.x*g);w=w*w;w*=w;w/=w.x+w.y+w.z;
+float2 v0=b+o,v1=b+float2(o,1.-o),v2=b+float2(1.-o,o);return w.x*t(T,S,uv,dx,dy,v0)+w.y*t(T,S,uv,dx,dy,v1)+w.z*t(T,S,uv,dx,dy,v2);}};
+K z;float2 u=UV*float2(1.,.5);float kut=smoothstep(.10,.42,sin(saturate(UV.y)*3.14159));float2 dx=ddx(u),dy=ddy(u);
+float3 A=z.s(D,DSampler,u*TA,dx*TA,dy*TA),B=z.s(D,DSampler,u*TB+.37,dx*TB,dy*TB);float3 r=(A*(1.-Bl)+B*Bl)/sqrt((1.-Bl)*(1.-Bl)+Bl*Bl);
+float TC=TB*4.37;r+=z.s(D,DSampler,u*TC+.71,dx*TC,dy*TC)*.55;return r*Guc*kut;""", unreal.CustomMaterialOutputType.CMOT_FLOAT3, {"UV": (uvh, ""), "D": (dok, ""), "TA": (P("DetailTiling", 60.0, -1500, -640), ""), "TB": (P("DetailTilingB", 120.0, -1500, -540), ""), "Bl": (P("DetailBlend", 0.0, -1500, -440), ""), "Guc": (P("EgimGuc", 0.8, -1500, -340), "")}, -1150, -700)
+    egik = H("return normalize(float3(N.xy-E.xy,N.z));", unreal.CustomMaterialOutputType.CMOT_FLOAT3, {"N": (s_nrm, "RGB"), "E": (s_det, "")}, -760, 60)
+    col = H("return C*(1.+2.*E.z);", unreal.CustomMaterialOutputType.CMOT_FLOAT3, {"C": (s_alb, "RGB"), "E": (s_det, "")}, -400, -350)
     sun = E(unreal.MaterialExpressionVectorParameter, -900, 400); sp(sun, "parameter_name", "SunDir"); sp(sun, "default_value", unreal.LinearColor(-0.5, -0.6, 0.62, 0.0))
     ndl = E(unreal.MaterialExpressionDotProduct, -400, 200)
     yontem = "normal haritasi (teget->dunya)"
@@ -96,7 +95,7 @@ try:
             return getattr(cls, sorted(ad, key=len)[0])
         tr.set_editor_property("transform_source_type", en(unreal.MaterialVectorCoordTransformSource, "TANGENT"))
         tr.set_editor_property("transform_type", en(unreal.MaterialVectorCoordTransform, "WORLD", ("TRANSLATED", "CAMERA", "PERIODIC", "INSTANCE", "ABSOLUTE")))
-        C(s_nrm, "RGB", tr, ""); C(tr, "", ndl, "A")
+        C(egik, "", tr, ""); C(tr, "", ndl, "A")
     except Exception:
         out["hata"].append("transform dugumu: " + traceback.format_exc()); yontem = "kose normali (yedek)"
         vn = E(unreal.MaterialExpressionVertexNormalWS, -650, 250); C(vn, "", ndl, "A")

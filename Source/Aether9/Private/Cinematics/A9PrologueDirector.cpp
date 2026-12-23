@@ -374,7 +374,7 @@ void UA9PrologueDirector::UpdateSets()
 			MoonMid->SetVectorParameterValue(TEXT("SunDir"), FLinearColor(static_cast<float>(ToSun.X), static_cast<float>(ToSun.Y), static_cast<float>(ToSun.Z), 0.f));
 			MoonMid->SetScalarParameterValue(TEXT("Brightness"), 0.10f * Lux / UE_PI);
 			MoonMid->SetScalarParameterValue(TEXT("Ambient"), 0.0004f * Lux / UE_PI);
-			MoonMid->SetScalarParameterValue(TEXT("DetailTiling"), T < ActStart[4] ? 11.f : 34.f);
+			MoonMid->SetScalarParameterValue(TEXT("DetailTiling"), T < ActStart[4] ? 60.f : 120.f);
 		}
 		C->SetWorldScale3D(FVector(Radius / MeshR));
 		C->SetWorldLocationAndRotation(CraftCenter.GetLocation() + D * Dist, FRotator(12.f, 205.f + (T - 60.f) * 0.10f, 8.f));

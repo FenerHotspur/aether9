@@ -1530,16 +1530,18 @@ void UA9StoryLoopSubsystem::UpdateMoon(float GameDt, float E)
 		const float Zemin = S * S;
 		MoonMID->SetScalarParameterValue(TEXT("Brightness"), MoonBrightness * FMath::Lerp(1.f, HorizonGain, Zemin) * MoonSunLux / UE_PI);
 		MoonMID->SetScalarParameterValue(TEXT("Ambient"), FMath::Lerp(MoonAmbient, HorizonAmbient, Zemin) * MoonSunLux / UE_PI);
+		// Taban 60: en büyük üretilmiş krater ~30 km olur; daha büyüklerini gerçek harita (LROC + LOLA) gösterir.
 		// ayrıntı dokusu: küre büyüdükçe döşeme sıklaşır (yakın zeminde krater ölçeği makul kalsın)
 		// AYFIX: döşeme artık her kare kaymaz. Hedef sıklık aynı (5 -> 400) ama doku iki SABİT oktavdan örneklenir
 		// (A = 5 * 2^k, B = 2A) ve yalnız karışım oranı değişir: desen yüzeye çakılı kalır (TSR bulanıklığı / kayma yok).
-		const float TargetTiling = FMath::Lerp(5.f, 400.f, S * S);
-		const float Octave = FMath::Max(FMath::Log2(TargetTiling / 5.f), 0.f);
+		const float TargetTiling = FMath::Lerp(60.f, 480.f, S * S);
+		const float Octave = FMath::Max(FMath::Log2(TargetTiling / 60.f), 0.f);
 		const float OctaveFloor = FMath::FloorToFloat(Octave);
-		const float TilingA = 5.f * FMath::Pow(2.f, OctaveFloor);
+		const float TilingA = 60.f * FMath::Pow(2.f, OctaveFloor);
 		MoonMID->SetScalarParameterValue(TEXT("DetailTiling"), TilingA);
 		MoonMID->SetScalarParameterValue(TEXT("DetailTilingB"), TilingA * 2.f);
 		MoonMID->SetScalarParameterValue(TEXT("DetailBlend"), Octave - OctaveFloor);
+		MoonMID->SetScalarParameterValue(TEXT("EgimGuc"), FMath::Lerp(0.70f, 1.f, S));      // uzaktan gerçek harita konuşur, yaklaşınca ince kraterler belirir
 		// Yüzey sahnesi açıkken arazinin altındaki küre parçası çizilmez (arazi ±6144 m; kenarı küre yüzeyine iner).
 		MoonMID->SetScalarParameterValue(TEXT("DelikCm"), HiddenSurface.Num() == 0 && !bOrbitActive ? 608000.f : 0.f);
 	}

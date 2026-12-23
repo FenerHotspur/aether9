@@ -547,7 +547,7 @@ void AA9ItvOrbit::Sky()
 		MoonMID->SetScalarParameterValue(TEXT("Brightness"), 5200.f);
 		MoonMID->SetScalarParameterValue(TEXT("Ambient"), 26.f);
 		const double N = 1.0 - OrbitKm / 400.0;
-		const float Oct = FMath::Log2(static_cast<float>(FMath::Lerp(5.0, 200.0, N * N * N) / 5.0)), Fl = FMath::FloorToFloat(Oct), T = 5.f * FMath::Pow(2.f, Fl);
+		const float Oct = FMath::Log2(static_cast<float>(FMath::Lerp(60.0, 480.0, N * N * N) / 60.0)), Fl = FMath::FloorToFloat(Oct), T = 60.f * FMath::Pow(2.f, Fl);
 		MoonMID->SetScalarParameterValue(TEXT("DetailTiling"), T);
 		MoonMID->SetScalarParameterValue(TEXT("DetailTilingB"), T * 2.f);
 		MoonMID->SetScalarParameterValue(TEXT("DetailBlend"), Oct - Fl);

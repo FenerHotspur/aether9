@@ -678,7 +678,7 @@ void AA9ExpeditionController::TickSky(float Dt)
 			MoonMID->SetScalarParameterValue(TEXT("Brightness"), Bright);
 			MoonMID->SetScalarParameterValue(TEXT("Ambient"), Bright * 0.005f);
 			const double Near = 1.0 - FMath::Clamp(Sim.MoonAltitude() / 400000.0, 0.0, 1.0);
-			const float Oct = FMath::Log2(FMath::Lerp(5.0, 200.0, Near * Near * Near) / 5.0), Fl = FMath::FloorToFloat(Oct), T = 5.f * FMath::Pow(2.f, Fl);
+			const float Oct = FMath::Log2(FMath::Lerp(60.0, 480.0, Near * Near * Near) / 60.0), Fl = FMath::FloorToFloat(Oct), T = 60.f * FMath::Pow(2.f, Fl);
 			MoonMID->SetScalarParameterValue(TEXT("DetailTiling"), T);
 			MoonMID->SetScalarParameterValue(TEXT("DetailTilingB"), T * 2.f);
 			MoonMID->SetScalarParameterValue(TEXT("DetailBlend"), Oct - Fl);
