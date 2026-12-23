@@ -22,3 +22,7 @@ Bicycle     today # min|Cykel     i dag # min|Bisiklet     bugün # dk
 # kg     # lifts     pulse #     today # min|# kg     # løft     puls #     i dag # min|# kg     # kaldırış     nabız #     bugün # dk
 # km/h     # m     pulse #     today # min|# km/t     # m     puls #     i dag # min|# km/sa     # m     nabız #     bugün # dk
 # W     pulse #     today # min|# W     puls #     i dag # min|# W     nabız #     bugün # dk
+Hopper scouts|Hoppende spejdere|Sıçrayan keşif araçları
+Small rocket craft that jump from place to place and look for ice and flat ground where nobody can drive.|Små raketfartøjer, der hopper fra sted til sted og leder efter is og fladt terræn, hvor ingen kan køre.|Bir yerden ötekine sıçrayan küçük roketli araçlar. Kimsenin araçla gidemediği yerlerde buz ve düz zemin ararlar.
+There is no air to fly in, so every jump costs fuel. You choose the place, the angle and the speed.|Der er ingen luft at flyve i, så hvert hop koster brændstof. Du vælger stedet, vinklen og farten.|Uçacak hava yok, bu yüzden her sıçrayış yakıt harcar. Yeri, açıyı ve hızı sen seçersin.
+This mission cannot be played yet.|Denne mission kan ikke spilles endnu.|Bu görev henüz oynanamıyor.

@@ -17,7 +17,7 @@ Bu bölüm aşağıdaki 18:50 taramasının üstündedir. "Editörde denendi" pa
 | E | Ares Gate filmi | 50 sn'lik ilk kurgu | 23 planın 3'ü var |
 
 **Yarım, sırada:** 2, 4 (yalıtım ve Mars eğitimi), 7, 8 (arıza sesleri), 9, 10, 11 (birkaç satır), 12, 13, 14, 15, 16, 17, 19, 20, 21, 22.
-**Başlamamış:** 23, 25-34. **Sahibinin kararı:** 41-47.
+**Başlamamış:** 23, 25-34, 48. **Sahibinin kararı:** 41-47.
 
 ## 1. Yarım kalanlar: başladı, bitmedi
 | # | İş | Var olan | Eksik | Boy |
@@ -59,6 +59,7 @@ Bu bölüm aşağıdaki 18:50 taramasının üstündedir. "Editörde denendi" pa
 | 31 | Meridian'da oksijen deposu ve yük uçuşu, yörünge tersanesi (Ares Gate) | B |
 | 32 | Tuş atama, yazı boyu, renk körlüğü denetimi. Steam için gerekli | O |
 | 33 | Shipping derlemesi. Bütün demolar Development | O |
+| 48 | Sıçrayan keşif araçları (Ay). Sahibinin kararı, 23 Aralık: ileride; oyunda COMING SOON görünür. Plan: `Documentation/HOPPER_SCOUTS.md` | B |
 | 34 | AMD FSR: UE 5.8 desteği ve lisansı, sonra ölçüm | K |
 
 ## 3. Yapıldı ama denenmedi

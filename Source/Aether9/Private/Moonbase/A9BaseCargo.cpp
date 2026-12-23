@@ -641,7 +641,15 @@ void AA9BaseSite::FillPanel()
 		Add(FString::Printf(TEXT("Core tubes: %d"), I.Tubes), B.Parts >= 1.f || I.Works.Cast ? FString::Printf(TEXT("Make %d from a spare part"), A9Geo::TubesPerPart) : FString(TEXT("Needs a spare part")), B.Parts >= 1.f || I.Works.Cast > 0, 330);
 		Head(TEXT("MISSIONS"));
 		for (int32 m = 0; m < A9Geo::MissionCount; ++m) { float Part = 0.f; const FString T = A9Geo::MissionState(B, m, Part); Add(A9Geo::Missions()[m].Name, T, !T.StartsWith(TEXT("After")), 340 + m); }
+		Add(TEXT("Hopper scouts"), TEXT("COMING SOON"), false, 360);
 		const int32 Row = RowParam.IsValidIndex(Pick) ? RowParam[Pick] : -1;
+		if (Row == 360)
+		{
+			S.Add(TEXT("#Hopper scouts"));
+			S.Add(TEXT("Small rocket craft that jump from place to place and look for ice and flat ground where nobody can drive."));
+			S.Add(TEXT("There is no air to fly in, so every jump costs fuel. You choose the place, the angle and the speed."));
+			S.Add(TEXT("This mission cannot be played yet."));
+		}
 		if (Row >= 310 && Row < 310 + I.Sites.Num())
 		{
 			const int32 k = Row - 310;

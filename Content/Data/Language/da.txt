@@ -3398,6 +3398,10 @@ Bicycle     today # min	Cykel     i dag # min
 # kg     # lifts     pulse #     today # min	# kg     # løft     puls #     i dag # min
 # km/h     # m     pulse #     today # min	# km/t     # m     puls #     i dag # min
 # W     pulse #     today # min	# W     puls #     i dag # min
+Hopper scouts	Hoppende spejdere
+Small rocket craft that jump from place to place and look for ice and flat ground where nobody can drive.	Små raketfartøjer, der hopper fra sted til sted og leder efter is og fladt terræn, hvor ingen kan køre.
+There is no air to fly in, so every jump costs fuel. You choose the place, the angle and the speed.	Der er ingen luft at flyve i, så hvert hop koster brændstof. Du vælger stedet, vinklen og farten.
+This mission cannot be played yet.	Denne mission kan ikke spilles endnu.
 COLD COCKPIT	koldt cockpit
 COLD COCKPIT # / # *	koldt cockpit # / # *
 D-PAD RIGHT: PRO	D-pad højre: PRO
