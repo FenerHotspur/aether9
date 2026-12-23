@@ -247,6 +247,10 @@ service due	skal efterses
 Nothing to service	Intet at efterse
 Needs a quarter of a spare part. Order more from Earth	Kræver en kvart reservedel. Bestil flere fra Jorden
 *: * serviced	*: * er efterset
+Arrays, batteries, small night reactor, radiator	Solpaneler, batterier, lille natreaktor, radiator
+Carbon dioxide	Kuldioxid
+MAIN BUS B OFF   CABIN FAN STOPPED   CO2 # MMHG	hovedskinne B ude   kabineblæser stoppet   CO2 # mmHg
+CARBON DIOXIDE IN THE CABIN	kuldioxid i kabinen
 Smooth dark ground	Jævn, mørk jord
 Old mare soil	Gammel havjord
 Billions of years of small impacts ground the lava here to powder.	Milliarder af år med små nedslag har malet lavaen til pulver.
@@ -1090,7 +1094,6 @@ Heat melts the ice	Varme smelter isen
 Water rises, is cleaned and stored	Vandet stiger op, renses og gemmes
 Ice is common, clean water is not	Is er almindelig, rent vand er ikke
 Plants	Planter
-Carbon dioxide	Kuldioxid
 Light and power	Lys og strøm
 Clean water	Rent vand
 A garden closes the circle, never completely	En have lukker kredsløbet, aldrig helt

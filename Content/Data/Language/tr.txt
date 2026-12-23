@@ -247,6 +247,10 @@ service due	bakım zamanı
 Nothing to service	Bakım isteyen bir şey yok
 Needs a quarter of a spare part. Order more from Earth	Çeyrek yedek parça ister. Dünya'dan sipariş et
 *: * serviced	*: * bakımı yapıldı
+Arrays, batteries, small night reactor, radiator	Paneller, aküler, küçük gece reaktörü, radyatör
+Carbon dioxide	Karbondioksit
+MAIN BUS B OFF   CABIN FAN STOPPED   CO2 # MMHG	ana bara B kapalı   kabin fanı durdu   CO2 # mmHg
+CARBON DIOXIDE IN THE CABIN	kabinde karbondioksit
 Smooth dark ground	Düz, koyu zemin
 Old mare soil	Eski deniz toprağı
 Billions of years of small impacts ground the lava here to powder.	Milyarlarca yıllık küçük çarpmalar buradaki lavı toza çevirdi.
@@ -1090,7 +1094,6 @@ Heat melts the ice	Isı buzu eritir
 Water rises, is cleaned and stored	Su yükselir, temizlenir, saklanır
 Ice is common, clean water is not	Buz boldur, temiz su değildir
 Plants	Bitkiler
-Carbon dioxide	Karbondioksit
 Light and power	Işık ve elektrik
 Clean water	Temiz su
 A garden closes the circle, never completely	Bahçe döngüyü kapatır, asla tam değil

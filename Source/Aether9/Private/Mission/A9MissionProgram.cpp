@@ -249,7 +249,7 @@ void UA9MissionProgram::OnDescentStart(ASpacecraftActor* InCraft, float NominalF
 	ClearPad();
 	FreeFuelKg = NominalFuelKg;
 	if (!S || !InCraft || S->Start == EA9MissionStart::EarthReturn) { return; }
-	const float Fuel = Aether9CVars::IsEasyMode() ? S->FuelScale : S->FuelScaleReal;
+	const float Fuel = Aether9CVars::IsEasyMode() ? FMath::Max(S->FuelScale, S->FuelScaleReal * 1.15f) : S->FuelScaleReal;
 	if (Fuel < 1.f && NominalFuelKg > 0.f)
 	{
 		InCraft->GetSystemsComponent()->SetResourceLevels(NominalFuelKg * Fuel, -1.f, -1.f, -1.f);

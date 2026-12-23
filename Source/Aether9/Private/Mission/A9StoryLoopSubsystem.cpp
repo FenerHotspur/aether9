@@ -1225,7 +1225,7 @@ void UA9StoryLoopSubsystem::FinishHandoff()
 		// Fren tam gazda biter: kol olduğu gibi kalırsa araç alçalmak yerine yükselir. Kolay modda gaz askı değerine çekilir.
 		if (Aether9CVars::IsEasyMode())
 		{
-			C->SetThrottleLever(0.06f);
+			C->SetThrottleLever(0.18f);     // askıya yakın: 8,4 t x 1,62 m/s2 = 13,6 kN, 45 kN motorda %30 itki
 		}
 		C->GetGuidanceComputer()->SetProgram(0);
 		C->GetGuidanceComputer()->SetProgram(63);

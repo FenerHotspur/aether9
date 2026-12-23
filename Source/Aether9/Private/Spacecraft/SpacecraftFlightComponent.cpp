@@ -262,7 +262,7 @@ void USpacecraftFlightComponent::StepFlight(float DeltaTime, const FQuat& Rotati
 	// ---- Doğrusal ivme (dünya uzayı, cm/s²) ----
 	const bool bKolay = Aether9CVars::IsEasyMode();
 	const bool bTilt = A9Gamepad::IsTiltCommand();   // uçuş kumandası kipi: yardımlı
-	FVector LinearAccel = GravityDirection.GetSafeNormal(UE_SMALL_NUMBER, FVector::DownVector) * static_cast<double>(GravityAccel) * (bKolay ? 0.5 : 1.0);
+	FVector LinearAccel = GravityDirection.GetSafeNormal(UE_SMALL_NUMBER, FVector::DownVector) * static_cast<double>(GravityAccel);     // çekim her zorlukta gerçektir; Easy yalnız yardım verir
 	LinearAccel += Rotation.RotateVector(MainThrustAxis.GetSafeNormal(UE_SMALL_NUMBER, FVector::UpVector)) * ThrustAccel;
 
 	// Kapalı RCS grupları ve düşük basınç tepkiyi ağırlaştırır.

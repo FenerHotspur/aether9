@@ -119,3 +119,7 @@ service due|skal efterses|bakım zamanı
 Nothing to service|Intet at efterse|Bakım isteyen bir şey yok
 Needs a quarter of a spare part. Order more from Earth|Kræver en kvart reservedel. Bestil flere fra Jorden|Çeyrek yedek parça ister. Dünya'dan sipariş et
 *: * serviced|*: * er efterset|*: * bakımı yapıldı
+Arrays, batteries, small night reactor, radiator|Solpaneler, batterier, lille natreaktor, radiator|Paneller, aküler, küçük gece reaktörü, radyatör
+Carbon dioxide|Kuldioxid|Karbondioksit
+MAIN BUS B OFF   CABIN FAN STOPPED   CO2 # MMHG|hovedskinne B ude   kabineblæser stoppet   CO2 # mmHg|ana bara B kapalı   kabin fanı durdu   CO2 # mmHg
+CARBON DIOXIDE IN THE CABIN|kuldioxid i kabinen|kabinde karbondioksit

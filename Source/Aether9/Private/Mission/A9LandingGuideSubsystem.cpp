@@ -835,7 +835,7 @@ void UA9LandingGuideSubsystem::BuildFlightAdvice(float Dt, const FSpacecraftTele
 	float WantLever = Lever;
 	if (const USpacecraftFlightComponent* F = Craft->GetFlightComponent(); F && !bAuto)
 	{
-		const float Gravity = F->GetGravityAccel() * 0.01f * (Aether9CVars::IsEasyMode() ? 0.5f : 1.f);
+		const float Gravity = F->GetGravityAccel() * 0.01f;
 		const float MaxAccel = F->GetMaxMainThrustN() * FMath::Max(F->GetThrustScale(), 0.1f) / FMath::Max(F->GetCurrentMass(), 1.f);
 		const float Thrust = Gravity / FMath::Max(MaxAccel, 0.1f) + 0.07f * (TargetVS - VS);
 		WantLever = FMath::Clamp((Thrust - 0.1f) / 0.9f, 0.f, 1.f);   // motorun en düşük gazı %10
