@@ -1,6 +1,20 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
+## 2026-12-23 - Demo_v24
+### Added
+- A new career starts with an application form (name, country, background), a first day in a dark cockpit and a greeting from Houston. Quick start skips the form.
+- Crew Selection Center: 24 fictional candidates, prime and backup crew, written observations instead of a compatibility score.
+- Crew careers: courses, mentors, experience from real tasks, readiness and refreshers, flight certificate, debriefings and a flight record.
+- Gloved hands, visible only while they are used.
+- An overload with a cause: a worn pump, a warning, a breaker that opens by itself.
+- Crew health and radiation at the Moonbase.
+- Offline speech recognition with Whisper. English and Danish were tried with computer voices only.
+
+### Known limits
+- The crew affects one thing in flight so far: how fast bus B comes back in Easy.
+- No test yet with a real controller, headset, microphone or a human voice.
+
 ## 2026-12-23 - Demo_v21
 ### Added
 - Geology: an orbital survey marks eight places. X-ray reading, magnetic reading and a core drill in the field, three tests in SCI-02, four missions. The chemistry comes from real Apollo 15 samples.
