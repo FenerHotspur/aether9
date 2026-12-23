@@ -4,6 +4,7 @@
 // Sonuç: Saved/A9_OzTest.txt (satır başına GECTI / KALDI). Bu bir YAZILIM testidir; gerçek kumanda testi değildir.
 
 #include "CoreMinimal.h"
+#include "Operations/A9Operations.h"
 #include "Horizon/A9FarSide.h"
 #include "Horizon/A9HorizonSim.h"
 #include "Archive/A9HistoricalArchive.h"
@@ -511,6 +512,16 @@ namespace
 						}
 						for (const TCHAR* N : { TEXT("SW_IS_Hava"), TEXT("SW_IS_Pompa") }) { ++IsAll; if (LoadObject<UObject>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Station/Audio/%s.%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++Is; } else { IsMiss += FString(N) + TEXT(" "); } }
 						X.Check(TEXT("istasyon varliklari pakette"), Is == IsAll, FString::Printf(TEXT("%d / %d %s"), Is, IsAll, *IsMiss));
+						FString OpsText; const bool bOpsOk = A9Ops::SelfTest(OpsText);
+						X.Check(TEXT("gorev merkezi: sekiz gorev kazanilir, odul bir kez, kargo rotasi isler"), bOpsOk, OpsText);
+						int32 OcGot = 0, OcAll = 0; FString OcMissing;
+						for (const TCHAR* One : { TEXT("Meshes/SM_OC_Dis"), TEXT("Meshes/SM_OC_Ic"), TEXT("Meshes/SM_OC_Esya"), TEXT("Meshes/SM_OC_Asama2"), TEXT("Textures/T_OC_Isik"), TEXT("Textures/T_OC_Pano"), TEXT("Textures/T_OC_Etiket"), TEXT("Materials/M_OE_Ekran"), TEXT("Materials/M_OC_Pano"), TEXT("Audio/SW_OC_Ugultu"), TEXT("Audio/SW_OC_Yazici"), TEXT("Audio/SW_OC_Tus_1") })
+						{
+							++OcAll;
+							const FString OnePath = FString(TEXT("/Game/Aether9/Operations/")) + One;
+							if (LoadObject<UObject>(nullptr, *(OnePath + TEXT(".") + FPaths::GetBaseFilename(OnePath)), nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++OcGot; } else { OcMissing += FPaths::GetBaseFilename(OnePath) + TEXT(" "); }
+						}
+						X.Check(TEXT("gorev merkezi varliklari pakette"), OcGot == OcAll, FString::Printf(TEXT("%d / %d %s"), OcGot, OcAll, *OcMissing));
 						FString BaseText; const bool bBase = A9Base::SelfTest(BaseText);
 						X.Check(TEXT("us: uc evre bastan sona kurulur, kutle ve butce tutar"), bBase, BaseText);
 						int32 Mb = 0, MbAll = 0; FString MbMiss;

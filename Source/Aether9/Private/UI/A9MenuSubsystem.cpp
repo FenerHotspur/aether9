@@ -2,6 +2,7 @@
 
 #include "UI/A9MenuSubsystem.h"
 
+#include "Operations/A9Operations.h"
 #include "AudioDevice.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
@@ -1166,7 +1167,7 @@ void UA9MenuSubsystem::Tick(float DeltaTime)
 	if (bSessionActive)
 	{
 		APlayerController* PC = World->GetFirstPlayerController();
-		if (PC && (PC->WasInputKeyJustPressed(EKeys::Escape) || PC->WasInputKeyJustPressed(EKeys::M)
+		if (PC && (PC->WasInputKeyJustPressed(EKeys::Escape) || (PC->WasInputKeyJustPressed(EKeys::M) && !A9Ops::bKeyboardBusy)
 			|| PC->WasInputKeyJustPressed(EKeys::Gamepad_Special_Right)))
 		{
 			// Önce arayüzsüz bir kare: kariyer ekranındaki küçük resim. Menü iki kare sonra açılır.

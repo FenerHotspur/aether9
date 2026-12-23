@@ -26,6 +26,7 @@
 #include "Misc/Paths.h"
 #include "Sound/SoundBase.h"
 #include "Spacecraft/SpacecraftActor.h"
+#include "Operations/A9OpsRoom.h"
 #include "UI/A9BaseBoardWidget.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9BaseSite, Log, All);
@@ -60,6 +61,7 @@ namespace
 			else if (S && A == TEXT("lamba") && S->GetLounge()) { S->GetLounge()->SetBright(Args.Num() > 1 && Args[1] == TEXT("1")); }
 			else if (S && A == TEXT("bak") && S->GetLounge() && Args.Num() > 2) { S->GetLounge()->Look(FCString::Atof(*Args[1]), FCString::Atof(*Args[2])); }
 			else if (S && A == TEXT("seyirkamera") && S->GetLounge()) { S->GetLounge()->OutsideView(); }
+			else if (S && A == TEXT("ops") && S->GetOps() && A9Save::IsTest()) { TArray<FString> Rest = Args; Rest.RemoveAt(0); UE_LOG(LogA9BaseSite, Display, TEXT("[A9] OPS %s"), *S->GetOps()->Debug(Rest)); }
 			else if (S && A == TEXT("kamera")) { S->DebugCamera(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : -1); }
 			UE_LOG(LogA9BaseSite, Display, TEXT("[A9] US: %.0f sa, evre %d, %d/10 çalışıyor, bütçe %.0f, güç %.0f/%.0f kW, akü %.0f kWh, O2 %.0f, su %.0f, besin %.0f, parça %.0f, regolit %.0f t, kargo %s"),
 				B.Hours, A9Base::Phase(B), A9Base::RunningCount(B), B.Budget, A9Base::PowerMade(B), A9Base::PowerUsed(B), B.BatteryKwh, B.Oxygen, B.Water, B.Food, B.Parts, B.FeedT, A9Base::CargoText(B.Flight.State));
@@ -225,6 +227,7 @@ void AA9BaseSite::EndPlay(const EEndPlayReason::Type Reason)
 {
 	if (Board) { Board->RemoveFromParent(); Board = nullptr; }
 	if (Lounge) { Lounge->Destroy(); Lounge = nullptr; }
+	if (Ops) { Ops->Destroy(); Ops = nullptr; }
 	EndCrew();
 	A9LunarMemory::Save();   // çıkışta da: son 45 saniye kaybolmasın
 	Super::EndPlay(Reason);
@@ -730,7 +733,7 @@ bool AA9BaseSite::IsOnFloor(const FVector& P) const
 	return false;
 }
 
-bool AA9BaseSite::IsSeated() const { return Lounge && Lounge->IsSeated(); }
+bool AA9BaseSite::IsSeated() const { return (Lounge && Lounge->IsSeated()) || (Ops && Ops->IsInside()); }
 
 bool AA9BaseSite::LoungePlace(FVector& OutAt) const
 {
@@ -740,7 +743,7 @@ bool AA9BaseSite::LoungePlace(FVector& OutAt) const
 	for (int32 k = 0; k < 48; ++k)
 	{
 		const FVector At = Hab + FRotator(0, k * 22.5, 0).Vector() * (1550.0 + 450.0 * (k / 16));
-		bool bClear = FVector::Dist2D(At, Lander) > 1300.0 && (!B.bDrop || FVector::Dist2D(At, B.Drop) > 1700.0);
+		bool bClear = FVector::Dist2D(At, Lander) > 1300.0 && (B.LoungeAt.IsZero() || FVector::Dist2D(At, B.LoungeAt) > 1150.0) && (B.Ops.At.IsZero() || FVector::Dist2D(At, B.Ops.At) > 1150.0) && (!B.bDrop || FVector::Dist2D(At, B.Drop) > 1700.0);
 		for (int32 i = 0; i < A9Base::N && bClear; ++i) { bClear = !B.Buildings[i].State || FVector::Dist2D(At, B.Buildings[i].At) > PlanRadius(i) + 620.0; }
 		if (!bClear) { continue; }
 		double Lo = 1.0e12, Hi = -1.0e12;
@@ -798,6 +801,7 @@ FString AA9BaseSite::Prompt(const FVector& P) const
 	if (HasInput()) { return FString(); }
 	const FA9BaseRecord& B = Rec();
 	if (Lounge && PlanFor < 0) { if (const FString T = Lounge->Prompt(P); !T.IsEmpty()) { return T; } }
+	if (Ops && PlanFor < 0) { if (const FString T = Ops->Prompt(P); !T.IsEmpty()) { return T; } }
 	if (PlanFor == A9Base::N) { return PlanWhy.IsEmpty() ? FString(TEXT("SAFE TO LAND   E: Set the cargo landing place")) : FString::Printf(TEXT("NOT SAFE   %s"), *PlanWhy); }
 	if (PlanFor >= 0) { return PlanWhy.IsEmpty() ? FString::Printf(TEXT("E: Mark out %s here"), A9Base::Buildings()[PlanFor].Code) : PlanWhy; }
 	for (const FA9Crate& C : B.Crates)
@@ -835,6 +839,7 @@ bool AA9BaseSite::Use(const FVector& P)
 {
 	FA9BaseRecord& B = Rec();
 	if (Lounge && PlanFor < 0 && Lounge->Use(P)) { return true; }
+	if (Ops && PlanFor < 0 && Ops->Use(P)) { return true; }
 	if (PlanFor >= 0)
 	{
 		if (!PlanWhy.IsEmpty()) { Tell(PlanWhy, 3.f); return true; }
@@ -1006,6 +1011,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	if (!bDescending) { A9Base::Tick(B, Dt * (bResting ? RestRate : NormalRate), Events); }
 	if (A9Horizon::Authorize(A9LunarMemory::Get())) { Tell(TEXT("OPERATION DARK HORIZON   AUTHORIZED"), 14.f); Sound(TEXT("SW_EX_Bip"), 0.7f); Save(true); UE_LOG(LogTemp, Display, TEXT("[A9] Dark Horizon yetkisi verildi")); }
 	if (B.bLoungeHere && !Lounge) { Lounge = GetWorld()->SpawnActor<AA9Lounge>(); if (Lounge) { Lounge->Begin(this); } }
+	if (!Ops && Clock > 0.5f) { Ops = GetWorld()->SpawnActor<AA9OpsRoom>(); if (Ops) { Ops->Begin(this); } }
 	if (Lounge) { Lounge->Work(Dt * (bResting ? RestRate : NormalRate)); }
 	for (const FString& E : Events)
 	{

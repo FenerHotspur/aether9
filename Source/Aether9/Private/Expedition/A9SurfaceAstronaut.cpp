@@ -969,8 +969,13 @@ bool AA9SurfaceAstronaut::TickFarPilot(float Dt, FVector2D& Move, bool& bRun)
 		return true;
 	}
 	// E tuşu önce araca biner: aracın dibindeyse işe basmadan önce birkaç adım uzaklaşır.
-	if (bNow && Rover && FVector::Dist2D(Rover->GetActorLocation(), GetActorLocation()) < 380.0)
+	const double RoverAway = Rover ? FVector::Dist2D(Rover->GetActorLocation(), GetActorLocation()) : 1.0e9;
+	if (bNow && RoverAway < 380.0) { PilotAway = 7.f; }
+	if (PilotAway > 0.f && Rover)
 	{
+		// İş isteği tek karelik gelir: uzaklaşma bitene kadar sürer, sonra E'ye basılır.
+		PilotAway -= Dt;
+		if (RoverAway > 410.0) { PilotAway = 0.f; bUse = true; return true; }
 		const FVector R0 = Rover->GetActorLocation(), Side = (FVector::Dist2D(To, R0) > 420.0 ? To - R0 : GetActorLocation() - R0).GetSafeNormal2D();
 		Walk(R0 + Side * 520.0, 60.0);
 		return true;

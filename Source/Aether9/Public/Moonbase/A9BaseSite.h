@@ -55,6 +55,7 @@ public:
 	/** Yapılardan, kargo yerinden ve araçtan uzak, düz bir yer. */
 	bool LoungePlace(FVector& OutAt) const;
 	class AA9Lounge* GetLounge() const { return Lounge; }
+	class AA9OpsRoom* GetOps() const { return Ops; }
 	FA9BaseRecord& Rec() const;
 	void CrewTest(const TArray<FString>& Args);
 
@@ -152,6 +153,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Board;
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
 	UPROPERTY(Transient) TObjectPtr<class AA9Lounge> Lounge;
+	UPROPERTY(Transient) TObjectPtr<class AA9OpsRoom> Ops;
 	TWeakObjectPtr<AA9SurfaceAstronaut> Who;
 	TWeakObjectPtr<AActor> ViewBefore;
 

@@ -3,6 +3,7 @@
 #include "Moonbase/A9BaseSim.h"
 
 #include "Horizon/A9HorizonSim.h"
+#include "Operations/A9Operations.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Base, Log, All);
 
@@ -10,7 +11,7 @@ namespace
 {
 #include "A9BasePaths.inl"
 	constexpr float PrintDensity = 2.0f;      // t/m3
-	constexpr float LoadHours = 18.f, LaunchHours = 0.3f, TransferHours = 74.f, OrbitHours = 6.f;
+	constexpr float LoadHours = 18.f, LaunchHours = 0.3f, OrbitHours = 6.f;
 
 	void BaseLog(FA9BaseRecord& B, TArray<FString>* Out, const FString& T)
 	{
@@ -170,7 +171,7 @@ int32 A9Base::Stage(const FA9BaseRecord& B)
 
 float A9Base::HoursToLanding(const FA9BaseRecord& B)
 {
-	const float Part[] = { LoadHours, LaunchHours, TransferHours, OrbitHours };
+	const float Part[] = { LoadHours, LaunchHours, A9Ops::CargoHours(B), OrbitHours };
 	const int32 S = static_cast<int32>(B.Flight.State) - static_cast<int32>(EA9CargoState::Loading);
 	if (S < 0 || S > 3) { return -1.f; }
 	float H = -B.Flight.Hours;
@@ -220,7 +221,7 @@ FString A9Base::CanOrder(const FA9BaseRecord& B, int32 V, const TArray<int32>& L
 	const EA9CargoState F = static_cast<EA9CargoState>(B.Flight.State);
 	if (F != EA9CargoState::None && F != EA9CargoState::Unloaded && F != EA9CargoState::Lost) { return TEXT("A cargo flight is already under way"); }
 	if (L.Num() == 0) { return TEXT("The manifest is empty"); }
-	float Kg = 0.f, M3 = 0.f, Cost = S.Cost;
+	float Kg = 0.f, M3 = 0.f, Cost = S.Cost + A9Ops::CargoExtra(B);
 	for (int32 I : L)
 	{
 		const FA9ItemSpec& X = Items()[I];
@@ -238,7 +239,7 @@ bool A9Base::Order(FA9BaseRecord& B, int32 V, const TArray<int32>& L)
 {
 	if (!CanOrder(B, V, L).IsEmpty()) { return false; }
 	const FA9VehicleSpec& S = Vehicles()[V];
-	float Cost = S.Cost, Kg = 0.f;
+	float Cost = S.Cost + A9Ops::CargoExtra(B), Kg = 0.f;
 	for (int32 I : L) { Cost += Items()[I].Cost; Kg += Items()[I].Kg; }
 	B.Budget -= Cost;
 	B.Flight = FA9CargoFlight();
@@ -435,7 +436,7 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		{
 		case EA9CargoState::Loading: if (F.Hours >= LoadHours) { Go(EA9CargoState::Launch, FString::Printf(TEXT("%s: cargo loaded, lift off"), Ship)); } break;
 		case EA9CargoState::Launch: if (F.Hours >= LaunchHours) { Go(EA9CargoState::Transfer, FString::Printf(TEXT("%s: on the way to the Moon"), Ship)); } break;
-		case EA9CargoState::Transfer: if (F.Hours >= TransferHours) { Go(EA9CargoState::Orbit, FString::Printf(TEXT("%s: in lunar orbit"), Ship)); } break;
+		case EA9CargoState::Transfer: if (F.Hours >= A9Ops::CargoHours(B)) { Go(EA9CargoState::Orbit, FString::Printf(TEXT("%s: in lunar orbit"), Ship)); } break;
 		case EA9CargoState::Orbit: if (F.Hours >= OrbitHours) { Go(EA9CargoState::Descent, FString::Printf(TEXT("%s: coming down now. Look up"), Ship)); return; } break;
 		case EA9CargoState::Descent: return;    // iniş gerçek zamanda oynanır; üs saati bekler
 		default: break;

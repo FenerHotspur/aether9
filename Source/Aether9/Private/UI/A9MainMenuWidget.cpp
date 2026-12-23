@@ -1105,6 +1105,12 @@ void UA9MainMenuWidget::RunAfterFade(TFunction<void()> Action)
 	BlackSpeed = 3.f;
 }
 
+bool UA9MainMenuWidget::OpenByName(const FString& Start)
+{
+	for (int32 i = 0; i < Rows.Num(); ++i) { if (Rows[i].Label && Rows[i].Label->GetText().ToString().StartsWith(Start)) { SelectIndex(i); ActivateSelected(); return true; } }
+	return false;
+}
+
 void UA9MainMenuWidget::ActivateSelected()
 {
 	UA9MenuSubsystem* O = Owner.Get();

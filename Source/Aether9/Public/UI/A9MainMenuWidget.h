@@ -124,8 +124,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
 	void SelectIndex(int32 Index);
 
-	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")
 	void ActivateSelected();
+	/** Test: adı bununla başlayan satırı seçer ve açar. */
+	bool OpenByName(const FString& Start);
 
 	/** Seçili değeri değiştirir (-1 / +1). */
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")

@@ -1,0 +1,58 @@
+// A9Operations.h
+// Görev merkezinin kuralları: sekiz görev, kilitler, ödüller, oda aşaması, uçuş defteri. Sayılar A9NavProblem ve A9OrbitMath içindedir.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Operations/A9NavProblem.h"
+
+struct FA9BaseRecord;
+
+struct FA9NavInput { const TCHAR* Name; const TCHAR* Unit; double Min, Max, Step, Start; int32 Dec; };
+
+struct FA9NavAsk { const TCHAR* Ask; const TCHAR* Formula; const TCHAR* Unit; double TolPct; int32 Sets; };   // Sets: yanıt bu girdiyi doldurur, yoksa -1
+
+struct FA9NavMission
+{
+	const TCHAR* Code;
+	const TCHAR* Title;
+	const TCHAR* Order;          // ne yapılacak
+	const TCHAR* History;        // gerçek tarih
+	const TCHAR* Model;          // hesabın ne kadarı gerçek
+	const TCHAR* Idea;
+	const TCHAR* IdeaText;
+	float Reward;
+	TArray<FA9NavInput> In;
+	TArray<FA9NavAsk> Ask;
+};
+
+struct FA9NavLine { FString Name, Value; int32 Mood = 0; };   // 0 düz, 1 iyi, 2 kötü
+
+namespace A9Ops
+{
+	constexpr int32 N = A9Nav::ProblemCount, LastStage = 2;   // LastStage: modeli yapılmış son aşama
+	AETHER9_API const TArray<FA9NavMission>& Missions();
+	/** Oyunun takvimi: üs 1 Mart 2029'da kuruldu. */
+	AETHER9_API double Today(const FA9BaseRecord& B);
+	AETHER9_API FString DateText(double Days);
+	AETHER9_API A9Nav::FWorld World(const FA9BaseRecord& B);
+
+	/** Boş = açık; dolu = eksik koşul. */
+	AETHER9_API FString Locked(const FA9BaseRecord& B, int32 Mission);
+	AETHER9_API int32 Best(const FA9BaseRecord& B, int32 Mission);
+	AETHER9_API int32 DoneCount(const FA9BaseRecord& B);
+	/** Koşulları tamam olan aşama (en çok LastStage). */
+	AETHER9_API int32 StageReady(const FA9BaseRecord& B);
+	AETHER9_API const TCHAR* StageName(int32 Stage);
+	AETHER9_API FString NextStage(const FA9BaseRecord& B);
+
+	AETHER9_API FString Trouble(int32 Mission, const A9Nav::FOut& R);
+	AETHER9_API void Readout(int32 Mission, const double* X, const A9Nav::FOut& R, const A9Nav::FWorld& W, TArray<FA9NavLine>& Out);
+	/** Sonucu işler: defter, not, ödül, kavram. Dönüş: verilen ödül. */
+	AETHER9_API float Commit(FA9BaseRecord& B, int32 Mission, int32 Mode, const double* X, const A9Nav::FOut& R);
+	/** Kargo uçuşu bu rotayla kaç saat sürer, standart rotaya göre kaç M fazla tutar. */
+	AETHER9_API float CargoHours(const FA9BaseRecord& B);
+	AETHER9_API float CargoExtra(const FA9BaseRecord& B);
+	AETHER9_API bool SelfTest(FString& OutText);
+	/** Oyuncu tüpün başında yazıyor: tek harfli genel kısayollar (menü M, radyo J ve U) susar. */
+	AETHER9_API extern bool bKeyboardBusy;
+}

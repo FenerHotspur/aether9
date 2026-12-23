@@ -10,7 +10,7 @@ def _():
     # Katmanlı çarpma eriyiği: koyu ve açık bantlar, ince çatlaklar, üstünde toz. Bantlar yerel Z boyunca, hafif dalgalı.
     m=Mat('M_DH_Kaya','Materials');lp=m.n('LocalPosition') if hasattr(unreal,'MaterialExpressionLocalPosition') else m.n('WorldPosition');nw=m.n('VertexNormalWS')
     m.cik(m.h(GUR+'''float w=lp.z+9.*(q.b(float3(lp.xy*.008,2.))-.5)+3.*(q.n(lp*.05)-.5);float a=q.n(float3(w*.11,3.,1.)),b=q.n(float3(w*.47,9.,4.)),i=q.n(lp*.9);
-float3 c=lerp(float3(.095,.090,.084),float3(.235,.222,.200),smoothstep(.30,.72,a*.65+b*.35));c=lerp(c,float3(.30,.285,.255),smoothstep(.70,.80,b)*.6)*.70;
+float3 c=lerp(float3(.095,.090,.084),float3(.235,.222,.200),smoothstep(.30,.72,a*.65+b*.35));c=lerp(c,float3(.30,.285,.255),smoothstep(.70,.80,b)*.6)*.46;
 float cr=smoothstep(.47,.50,q.b(lp*.022))*(1.-smoothstep(.50,.53,q.b(lp*.022)));c*=1.-.65*cr;c*=.80+.40*i;
 float toz=smoothstep(.55,.92,nw.z)*(.55+.6*q.n(lp*.03));return lerp(c,float3(.150,.146,.138)*(.85+.3*i),saturate(toz));''',lp=lp,nw=nw),'MP_BASE_COLOR')
     m.cik(m.h(GUR+'return .80+.16*q.n(lp*.2);',M1,lp=lp),'MP_ROUGHNESS');m.bit()

@@ -173,6 +173,16 @@ namespace
 			UE_LOG(LogA9Pad, Display, TEXT("[A9] UFUK %d / 10, yetki %d, baslatma: %s"), A9Horizon::Met(M), M.Horizon.bAuthorized ? 1 : 0, *UA9MissionProgram::LockReason(UA9MissionProgram::Find(TEXT("DarkHorizon"))));
 		}));
 
+	FAutoConsoleCommandWithWorldAndArgs CmdMenuOpen(
+		TEXT("a9.MenuAc"),
+		TEXT("Test: adi verilen metinle baslayan menu satirini acar (alt cizgi = bosluk)."),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			const UA9MenuSubsystem* S = World ? World->GetSubsystem<UA9MenuSubsystem>() : nullptr;
+			UA9MainMenuWidget* W = S && S->IsMenuOpen() ? S->GetMenuWidget() : nullptr;
+			UE_LOG(LogA9Pad, Display, TEXT("[A9] MENU AC %s: %d"), Args.Num() ? *Args[0] : TEXT("-"), W && Args.Num() ? (W->OpenByName(Args[0].Replace(TEXT("_"), TEXT(" "))) ? 1 : 0) : -1);
+		}));
+
 	FAutoConsoleCommandWithWorldAndArgs CmdMenuState(
 		TEXT("a9.MenuDurum"),
 		TEXT("Menu durumunu gunluge yazar: panel, secim, deger."),

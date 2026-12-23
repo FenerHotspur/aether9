@@ -7,11 +7,14 @@ Latest entries. Older ones are in `CHANGELOG.md`.
 - Photo mode (F9).
 - World radio with original, licensed and public-domain music. One small line with two turning reels.
 - Observation lounge rebuilt: baked light, real furniture (CC0), cups and chess pieces that can be picked up and fall at lunar speed.
+- OPS-01, the first lunar mission control: one computer and one mission board. Eight navigation missions with real orbit math, in two modes (Explorer and Flight Dynamics), a sky map with real planet positions, a calculator and a logbook. The Moon route that you plan is used by the cargo flights.
+- Three crew members work at the base.
 - Letters from home: eleven letters that arrive after real flights and finds.
 - Meteoroids: impact flashes on the Moon and streaks below in Earth orbit, about one every 30 minutes.
 - Meridian Station, Moonbase, cargo flights and lunar rover.
 
 ### Changed
+- The lunar rover climbs even slopes. It used to stop at slopes of about 20 degrees as if they were walls.
 - The propellant panel on Meridian shows the real tank levels. It used to be a picture.
 - Base buildings have riveted panels, crinkled foil and dust near the ground.
 

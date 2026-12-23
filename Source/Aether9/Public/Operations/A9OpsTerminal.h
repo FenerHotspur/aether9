@@ -1,0 +1,69 @@
+// A9OpsTerminal.h
+// Seyir bilgisayarının ekranı: sayfalar, girdi, haritalar. Dünyayı bilmez; oda (A9OpsRoom) tuşları verir ve çizimi tüpe aktarır.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Operations/A9Operations.h"
+
+class FA9VectorPen;
+struct FA9BaseRecord;
+
+enum class EA9OpsKey : uint8 { Up, Down, Left, Right, Enter, Back, Tab, Mode, Idea, Erase, FastLeft, FastRight };
+
+class FA9OpsTerminal
+{
+public:
+	static constexpr float W = 1024.f, H = 768.f;
+	enum class EPage : uint8 { Missions, Sky, Book, Calc, Brief, Plan, Ask, Result };
+
+	void Start(const FA9BaseRecord& B);
+	/** true: tuş işlendi. false + Back: oyuncu ekrandan kalkar. */
+	bool Key(EA9OpsKey K, FA9BaseRecord& B);
+	void Type(TCHAR C);
+	/** Yazı kutusu açık mı (harfler kısayol değil, yazıdır). */
+	bool HasEntry() const { return Entry.Len() > 0; }
+	bool Typing() const { return Page == EPage::Ask || Page == EPage::Calc; }
+	void Tick(float Dt);
+	void Draw(FA9VectorPen& P, const FA9BaseRecord& B) const;
+	/** Bir kez okunur: bu karedeki olay (0 yok, 1 tuş, 2 onay, 3 ret, 4 plan kabul: yazıcı). */
+	int32 TakeSound() { const int32 S = Noise; Noise = 0; return S; }
+	bool TakeFiled() { const bool b = bFiled; bFiled = false; return b; }
+	/** Test: görevi açar ve girdileri yazar. */
+	void DebugPlan(const FA9BaseRecord& B, int32 M, double A, double C, double D);
+	FString State() const;
+	EPage GetPage() const { return Page; }
+	/** Yazıcıdan çıkan son şerit. */
+	const TArray<FString>& Tape() const { return Paper; }
+
+private:
+	void Open(EPage P) { Page = P; Row = 0; Age = 0.f; }
+	void Load(int32 M, const FA9BaseRecord& B);
+	void Compute();
+	void FillAsk();
+	void File(FA9BaseRecord& B);
+	bool Hidden(int32 In) const;
+	FString AskText(int32 I) const;
+
+	void DrawFrame(FA9VectorPen& P, const FA9BaseRecord& B, const TCHAR* Title, const TCHAR* Foot) const;
+	void DrawPlanMap(FA9VectorPen& P) const;
+	void DrawSky(FA9VectorPen& P, const FVector2D& O, float Px, double Day, bool bTrip) const;
+	void DrawSkyPage(FA9VectorPen& P, const FA9BaseRecord& B) const;
+
+	EPage Page = EPage::Missions;
+	int32 Row = 0, Mission = 0, Mode = 0, Noise = 0;
+	float Age = 0.f, Blink = 0.f, Hold = 0.f;
+	bool bIdea = false, bFiled = false, bWrong = false;
+	double X[3] = {};
+	A9Nav::FWorld World;
+	A9Nav::FOut Out;
+	TArray<FA9NavLine> Lines;
+	double Right[3] = {};
+	int32 AskCount = 0, AskDone = 0, Misses = 0;
+	FString Entry, Hint, CalcOut;
+	TArray<FString> CalcLog, Paper;
+	double SkyDay = 0.0;
+	float SkyZoom = 0.f;
+	int32 SkyPick = 3;
+	bool bSkyRun = false;
+	float Paid = 0.f;
+};

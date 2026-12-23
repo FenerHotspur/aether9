@@ -1,6 +1,7 @@
 // A9BaseCargo.cpp: kargo aracının inişi (bilgisayar ya da oyuncu), motor tozu, kalkış ve üs panosu
 
 #include "Moonbase/A9BaseSite.h"
+#include "Operations/A9Operations.h"
 
 #include "Camera/PlayerCameraManager.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -441,7 +442,7 @@ void AA9BaseSite::FillPanel()
 		const FA9VehicleSpec& X = A9Base::Vehicles()[PickVehicle];
 		Board->Title = FString::Printf(TEXT("Manifest   %s"), X.Name);
 		Board->Foot = TEXT("E or Enter: load one      X or Delete: take one off      Q or Backspace: back");
-		float Kg = 0.f, M3 = 0.f, Cost = X.Cost;
+		float Kg = 0.f, M3 = 0.f, Cost = X.Cost + A9Ops::CargoExtra(B);
 		for (int32 I : Load) { Kg += A9Base::Items()[I].Kg; M3 += A9Base::Items()[I].M3; Cost += A9Base::Items()[I].Cost; }
 		const FString Why = A9Base::CanOrder(B, PickVehicle, Load);
 		Add(TEXT("LAUNCH"), Why.IsEmpty() ? FString::Printf(TEXT("%.0f M"), Cost) : Why, Why.IsEmpty(), 1000);
@@ -458,6 +459,7 @@ void AA9BaseSite::FillPanel()
 		S.Add(FString::Printf(TEXT("Weight %.0f of %.0f kg"), Kg, X.Kg));
 		S.Add(FString::Printf(TEXT("Volume %.1f of %.0f m3"), M3, X.M3));
 		S.Add(FString::Printf(TEXT("Cost %.0f M, funding %.0f M"), Cost, B.Budget));
+		S.Add(FString::Printf(TEXT("Route %.0f h, %s"), A9Ops::CargoHours(B), B.Ops.CargoDays > 1.f ? *FString::Printf(TEXT("your plan (%+.0f M)"), A9Ops::CargoExtra(B)) : TEXT("standard")));
 		S.Add(TEXT(""));
 		const int32 i = RowParam.IsValidIndex(Pick) ? RowParam[Pick] : -1;
 		if (i >= 0 && i < A9Base::Items().Num()) { S.Add(FString(TEXT("#")) + A9Base::Items()[i].Name); S.Add(A9Base::Items()[i].What); if (A9Base::Items()[i].For >= 0) { S.Add(FString::Printf(TEXT("For %s"), A9Base::Buildings()[A9Base::Items()[i].For].Code)); } }

@@ -95,7 +95,7 @@ private:
 	float Stuck = 0.f, UseDelay = 0.f;
 	/** Test pilotu: engelin yanından geçen ara nokta. */
 	FVector Around = FVector::ZeroVector;
-	float AroundLeft = 0.f;
+	float PilotAway = 0.f, AroundLeft = 0.f;
 	int32 Blocks = 0;
 	double PilotBest = 1.0e12;
 	float GoalTime = 0.f;

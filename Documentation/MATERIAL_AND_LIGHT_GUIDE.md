@@ -57,13 +57,13 @@ All eight are wanted. A line is marked done only after it has run in the game.
 
 | # | Rule | First place | Then | State |
 | --- | --- | --- | --- | --- |
-| 1 | Things can be touched | Lounge cups and chess pieces | Base tools, rock samples outside | Written, not tested |
-| 2 | One material table for look, sound and friction | Lounge ceramic and stone | Footsteps, switches, hatches, everything | Table written, code only in the lounge |
-| 3 | Baked room light | Lounge | Base buildings, then the station | Lounge draft, not tested |
-| 4 | One moving or lit thing leads the eye | Base beacon and rover lamps | Station approach, crater mission | Not started |
-| 5 | The player keeps control | Crew speech | All later scenes | Not started |
-| 6 | Movement tells the story | Crew turn, make room, hand over a cup | Hard landing reactions | Not started |
-| 7 | First try costs nothing | Every new tool | Rescue training | Not started |
-| 8 | Marks have a cause | Boot dust at airlocks, worn handles | The 1969 landing site seen in 2029 | Not started |
+| 1 | Things can be touched | Lounge cups and chess pieces | Base tools, rock samples outside | Works in the lounge (tested in the editor) |
+| 2 | One material table for look, sound and friction | Lounge ceramic and stone | Footsteps, switches, hatches, everything | Table written, used in the lounge and in OPS-01 |
+| 3 | Baked room light | Lounge | Base buildings, then the station | Lounge and OPS-01 done. Base buildings and station still to do |
+| 4 | One moving or lit thing leads the eye | Porch lamp of OPS-01, base beacon | Rover lamps, station approach, crater mission | Porch lamp done |
+| 5 | The player keeps control | Crew speech | All later scenes | Crew greet and speak while the player walks on |
+| 6 | Movement tells the story | Crew turn, make room, hand over a cup | Hard landing reactions | Crew turn and wave. The cup is not done |
+| 7 | First try costs nothing | Mission plans in OPS-01 | Rescue training | Wrong plans cost nothing and get a reason |
+| 8 | Marks have a cause | Floor worn between hatch and desk in OPS-01, line on the landing leg | Boot dust at airlocks | First two done. The landing leg is not tested |
 
 A gauge, lever or lamp that a player can read must show a real value. The painted propellant panel on Meridian broke this rule and is being replaced with moving parts.

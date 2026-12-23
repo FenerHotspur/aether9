@@ -47,8 +47,8 @@ namespace A9Horizon
 	constexpr int32 Count = 10;
 	/** Ares Gate: ilk motor oksijeni deposu. */
 	constexpr float LoxGoalKg = 250.f;
-	/** Seferin kendisi oyunda mı. Hazır ve sınanmış olana kadar false kalır: yetki verilse de uçuş başlatılmaz. */
-	constexpr bool bPlayable = false;
+	/** Seferin kendisi oyunda mı. 23 Aralık 2026: yüzeyden kenetlenmeye kadar editörde test pilotuyla baştan sona uçuldu (94 puan). */
+	constexpr bool bPlayable = true;
 	/** bPlayable; ayrıca yalnız sınama kaydıyla (-A9TestKayit) uçulabilir. */
 	AETHER9_API bool IsPlayable();
 

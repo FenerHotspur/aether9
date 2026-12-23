@@ -256,6 +256,13 @@ FOTOGRAF, RADYO, SEYIR ODASI, KARIYERLER, MEKTUPLAR (Demo_v19)
       Sag tik / LT         Hafifce it       Fare tekeri       Yaklastir, uzaklastir
   MENU > Play Game > Campaigns           Bes ayri kariyer: kaydet, yukle, kopyala, sil, geri al
   MENU > Letters From Home               Evden mektuplar. Ucuslarini yaptikca gelir
+  OPS-01, gorev merkezi (Ay ussu, kapisinda sari lamba)
+      E / A                Iceri gir, bilgisayari kullan, panoya bak      Q / B   Cik
+      W A S D / sol cubuk  Odada yuru
+      Bilgisayar           Oklar: sec ve degistir (Shift ya da LB: x10)   Enter / A: ac, onayla
+                           M / X: Explorer - Flight Dynamics              H / Y: neden boyle
+                           Tab / RB: gorevler, gok haritasi, defter, hesap makinesi   Backspace / B: geri
+      Sayi yazarken        Rakam ya da formul yaz: sqrt(398600/6563). Kumandada D-pad ile basamak cevir
 
 ------------------------------------------------------------------------------
 IPUCLARI

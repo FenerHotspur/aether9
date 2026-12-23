@@ -156,12 +156,12 @@ void AA9LunarRover::Tick(float DeltaSeconds)
 		FVector To = GetActorLocation() + Dir * Step;
 		const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
 		FVector G, N;
-		// Önde kaya ya da dik duvar: tekerleğin 70 cm önünde zemin 45 cm'den fazla sıçrıyorsa dur.
+		// Önde kaya ya da dik duvar: tekerleğin 70 cm önünde zemin, yokuşun kendi payından 50 cm fazla yükseliyorsa dur (düz bir yokuş engel değildir).
 		const double Ahead = FMath::Sign(Speed) * (WheelX + 70.0);
 		for (const double Y : { -WheelY, 0.0, WheelY })
 		{
 			const FVector At = GetActorLocation() + FRotator(0, Yaw, 0).RotateVector(FVector(Ahead, Y, 0.0));
-			if (!Moon || !Moon->GroundAt(At, G, N) || G.Z - Height > 62.0 || N.Z < 0.80) { bBlocked = true; BlockText = FString::Printf(TEXT("zemin %.0f cm, eğim %.2f"), G.Z - Height, N.Z); }
+			if (!Moon || !Moon->GroundAt(At, G, N) || G.Z - Height > 50.0 + FMath::Abs(Ahead) * FMath::Sqrt(FMath::Max(0.0, 1.0 - N.Z * N.Z)) / FMath::Max(N.Z, 0.2) || N.Z < 0.80) { bBlocked = true; BlockText = FString::Printf(TEXT("zemin %.0f cm, eğim %.2f"), G.Z - Height, N.Z); }
 		}
 		for (const TPair<FVector, double>& K : KeepOut)
 		{

@@ -2,6 +2,7 @@
 
 #include "Radio/A9RadioSubsystem.h"
 
+#include "Operations/A9Operations.h"
 #include "Components/AudioComponent.h"
 #include "EarthReturn/A9EarthReturnController.h"
 #include "Engine/Engine.h"
@@ -351,7 +352,7 @@ void UA9RadioSubsystem::Tick(float)
 	const float Dt = FMath::Min(static_cast<float>(FApp::GetDeltaTime()), 0.1f);
 	const bool bFlying = InFlight();
 	APlayerController* PC = W->GetFirstPlayerController();
-	if (bFlying && PC && !IsPanelOpen())
+	if (bFlying && PC && !IsPanelOpen() && !A9Ops::bKeyboardBusy)
 	{
 		if (PC->WasInputKeyJustPressed(EKeys::J)) { TogglePanel(); }
 		else if (PC->WasInputKeyJustPressed(EKeys::U)) { SetOn(!bOn); }   // anında kapat / aç
