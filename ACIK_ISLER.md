@@ -1,0 +1,80 @@
+# Aether9: açık işler
+Tarama: 23 Aralık 2026, 18:50. Kaynak: 22 direktif, `Documentation/` ve kök belgeler, kod, kayıtlar, laptoptaki dosyalar. Durumlar koddan doğrulandı; belge ile kod ayrıldığında kod esas alındı.
+Boy: **K** birkaç saat, **O** yaklaşık bir gün, **B** birkaç gün, **D** haftalar. Tahmindir.
+
+## 1. Yarım kalanlar: başladı, bitmedi
+| # | İş | Var olan | Eksik | Boy |
+|---|---|---|---|---|
+| 1 | Mürettebatın etkisi | Seçim, eğitim, sertifika, kayıt | Uçuşta tek etki Bara B süresi. Arıza bildirimi, örnek, sağlık ve üs etkisi yok | O |
+| 2 | Beş oynanabilir astronot testi | Aşırı yük arızası hazır | Simülatör, elektrik, tıp, yalıtım ve kriz testleri | B |
+| 3 | Üs mürettebatı ile adayların birleşmesi | Mira, Tomas, Ines sabit | Üste seçilen kişiler çalışmıyor; üs işleri deneyim defterine girmiyor | O |
+| 4 | Adlı sertifikalar, liderlik, yalıtım ve Mars eğitimi | On beceri, tazeleme | EVA, Ay ve Mars sertifikaları; insan becerileri gelişmiyor | O |
+| 5 | Nedene bağlı arızalar | Bara B aşırı yükü, üs aşınması | Yolculukta bara B her seferinde 8. saatte düşüyor. İniş aracında radar, itki ve 1202 kurayla. Bara A'nın nedeni yok | O |
+| 6 | Gövde ısısı | Gösterge ve hesap | Hiçbir şeyi etkilemiyor | K |
+| 7 | Eller | Düğme, şalter, kadran, taşıma | Vana, sigorta, kapak, kablo, belge, iki elle iş | O |
+| 8 | Ekip tepkisi ve arıza sesleri | Houston önce konuşuyor | Ekip fark edip bildirmiyor; her arızanın sesi yok | O |
+| 9 | Sağlık, 3. aşama | Uyku, egzersiz, radyasyon | Beslenme, su, kilo, göz kontrolü, dönüşte toparlanma | O |
+| 10 | Sesle konuşma | Whisper, üç dilde yanıt | Yanıt 4-5 sn; kısa Danca cümle yanlış; Türkçe ve gerçek insan sesi denenmedi; "daha basit anlat" çalışmıyor | O |
+| 11 | Dil | Menü, kokpit, sefer, üs, Codex, ekip | Kariyer, görevler, mektuplar, filmler, istasyon, radyo, arşiv, Dünya'ya dönüş: yaklaşık 1.000 satır. Danca ve Türkçeyi anadili olan biri okumadı | B |
+| 12 | Ses | Kokpitte yedi makine uzamsal | Üs, istasyon, gezici ve elbise düz ses; Mars sesi yok; kulakla karışım hiç yapılmadı | O |
+| 13 | Codex | 70 sayfa | Ekip, sağlık ve yeni arızalar için sayfa eksikleri; Mars'a bağlı üç paragraf bekliyor | K |
+| 14 | OPS-01 | Aşama 1 ve 2 | Radar konsolu ve telsiz rafı yalnız dekor; aşama 3 ve 4 yok | B |
+| 15 | Zaman | Üç gezegen saati, takvim, gece | Vardiya, günlük plan, dinlenme dışında zaman denetimi, Mars gecikmesi | O |
+| 16 | Ay gecesi | Güç güneşi izliyor | Üs dışında zemin görüntüde fazla karanlık | K |
+| 17 | Malzeme ve ışık | Seyir odası, OPS-01 pişmiş ışıklı | Üs binaları ve istasyon | O |
+| 18 | ITV-01 içi | Üç odanın Blender taslağı | Oyunda yok: ışık, malzeme, süzülme, dört oda daha | B |
+| 19 | ITV-01 | Yapım, yakıt, denemeler | Kalkış ve yolculuk | B |
+| 20 | Mars Odyssey | 210 gün yazılı, yol hesaplı | Hiçbir gün oynanmıyor | D |
+| 21 | Kenetlenme ve alçalma | Konum ve hız hesaplı | Kenetlenmede araç dönmüyor; yörüngeden 900 m'ye iniş hazır profil | O |
+| 22 | Demo v24 hız ölçümü | Dört sahne | Menü, üs, seyir odası, istasyon. Yörüngede en düşük %1 53,6'dan 47,0'a indi, nedeni bilinmiyor | K |
+
+## 2. Hiç başlanmamış
+| # | İş | Boy |
+|---|---|---|
+| 23 | Mars: zemin, gökyüzü, giriş, iniş, üs | D |
+| 24 | Elbise ve gezici: batarya, soğutma, karbondioksit, geri dönüş sınırı | O |
+| 25 | Üs için günlük plan | O |
+| 26 | Serbest rota planlayıcı | O |
+| 27 | Komuta modülü içi (kalkış ve yolculuk hâlâ iniş aracının kokpitinde) | B |
+| 28 | Kurtarma görevi ve güneş tutulması | B |
+| 29 | İkinci iniş bölgesi | B |
+| 30 | 1957 Zarya-1 bölümü (yalnız kısa geri dönüş var) | B |
+| 31 | Meridian'da oksijen deposu ve yük uçuşu, yörünge tersanesi (Ares Gate) | B |
+| 32 | Tuş atama, yazı boyu, renk körlüğü denetimi. Steam için gerekli | O |
+| 33 | Shipping derlemesi. Bütün demolar Development | O |
+| 34 | AMD FSR: UE 5.8 desteği ve lisansı, sonra ölçüm | K |
+
+## 3. Yapıldı ama denenmedi
+| # | İş |
+|---|---|
+| 35 | Gerçek DualSense ya da Xbox kumandası |
+| 36 | Kulaklıkla ses, gerçek mikrofonla konuşma |
+| 37 | Bir insanın baştan sona oynaması: Guided, Standard, Advanced |
+| 38 | 1969 iniş ayağı izi, OPS-01'in sekiz görevinin tamamı |
+| 39 | Üssün uzun testi (us1) donduruldu; sürdürülebilir |
+| 40 | Paketli sürümde eski kayıtlar, üç dilin tamamı, 1080p üstü ekranlar |
+
+## 4. Sahibinin kararını bekleyenler
+| # | Karar |
+|---|---|
+| 41 | GitHub'a gönderme ve ana dala birleştirme. Son gönderimden beri 67'den fazla kayıt var |
+| 42 | Geliştirme defteri ve site: 67 kaydın hiçbiri işlenmedi |
+| 43 | Yaklaşık 700 MB oyun varlığı herkese açık depoya konsun mu |
+| 44 | Radyo istasyonları için yazılı izinler |
+| 45 | Steam hesabı, ücret, kapak görseli. Xbox geliştirme kiti |
+| 46 | Yeni Gemini videoları ve fragman |
+| 47 | Android dosya sunucusu anahtarı herkese açık depoda (oyun kullanmıyor) |
+
+## 5. Önerilen sıra
+1. 41: yedek ve gönderim izni. 22: eksik ölçüm ve yörünge farkı.
+2. 1, 3, 5, 6: seçilen ekip ve arızalar gerçekten birbirine bağlansın.
+3. 18: geminin ilk üç odası oyuna girsin.
+4. 24, 25: elbise, gezici ve günlük plan.
+5. 19, 20: kalkış ve ilk on gün.
+6. 11, 32, 33: dil, tuş atama, Shipping.
+7. 23: Mars.
+
+## 6. Taramada düzeltilen belge kayıtları
+- `AETHER9_ALYX_AUDIT.md`: eller "çalışırken görülmedi" yazıyordu, artık pakette denendi.
+- `REALISM_REGISTER.md`: Kolay düzey, dönüş sapması ve Bara B yardımı "denenecek" yazıyordu, 23 Aralık'ta oyunda denendi.
+- `AETHER9_MASTER_COMPLETION_REGISTER.md` 22-23 Aralık öncesini anlatıyor; güncel liste bu dosyadır.

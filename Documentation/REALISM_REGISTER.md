@@ -5,11 +5,11 @@ The owner's rule of 23 December 2026: evidence, model, simplifications, limits, 
 | System | Reference | Model | Simplifications and limits | Tests | Status |
 |---|---|---|---|---|---|
 | Landing flight | Apollo lander data | rigid body, 1.62 m/s2, thrust, fuel flow, slosh | constant gravity, one inertia value | self-test, automatic landings | sound below 15 km |
-| Easy mode | - | real gravity since today, 15 % more fuel, attitude hold, automatic final descent | was half gravity until 23 December | to be tested in the game | corrected |
+| Easy mode | - | real gravity since today, 15 % more fuel, attitude hold, automatic final descent | was half gravity until 23 December | landed safely in an automatic flight, 23 December | corrected |
 | Trip to the Moon and back | two-body field of Earth and Moon | RK4, burns, prediction | one plane, no Sun, Moon on a circle | self-test | sound for its plane |
-| Course error on the way home | every real burn ends with a small error | 0.25 m/s left over from the burn, grows along the path until the correction | the size is an estimate; until 23 December a push of 3.2 m/s was called venting, which was wrong | path code run outside the engine: 0.2 m/s changes the entry angle by about one degree | corrected, to be flown in the game |
+| Course error on the way home | every real burn ends with a small error | 0.25 m/s left over from the burn, grows along the path until the correction | the size is an estimate; until 23 December a push of 3.2 m/s was called venting, which was wrong | path code run outside the engine: 0.2 m/s changes the entry angle by about one degree | corrected, flown on 23 December: entry angle -5.46, then -6.39 degrees |
 | Trip faults | - | always at the same hours | no cause, no wear | automatic flight | **wrong**, batch 2 |
-| Bus B help in Easy | - | the co-pilot closes the breaker after a minute | until 23 December the ground did it, which is impossible for a breaker in the cabin | to be tested in the game | corrected |
+| Bus B help in Easy | - | the co-pilot closes the breaker after a minute | until 23 December the ground did it, which is impossible for a breaker in the cabin | tested in the game, 23 December | corrected |
 | Lander faults | Apollo 11 for alarm 1202 | radar, buses, thrust, alarm | drawn by chance in Standard and Apollo levels | self-test | simplified, batch 2 |
 | Cabin air | [NASA limits: 3.8, 7.6 and 15 torr](https://ntrs.nasa.gov/api/citations/19760005585/downloads/19760005585.pdf); 0.84 kg oxygen and 1 kg carbon dioxide a day | mass balance for 6.7 m3 and two people | filter never fills up, no humidity | self-test | sound for a landing |
 | Hull temperature | - | one number that moves toward a limit | changes nothing | self-test | **decorative**, batch 3 |

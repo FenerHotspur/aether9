@@ -1,4 +1,6 @@
 # AETHER9 master completion register
+
+**Newer list:** `ACIK_ISLER.md` (23 December 2026, evening). This page describes the state up to Demo_v20.
 Updated 23 December 2026. One line per task. Status words mean exactly this:
 
 - **VERIFIED**: in the project, and checked by running the packaged game (software tests).

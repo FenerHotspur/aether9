@@ -20,7 +20,7 @@ The lesson taken from Half-Life: Alyx is not its pictures. Every control does so
 | 1a | Houston sees the current first and speaks without being asked. Help depends on the difficulty, physics does not | TESTED: the early warning came at 271 W |
 | 1b | The pump turns slower and unevenly before the breaker opens | IMPLEMENTED |
 | 2 | Same pattern: cooling loop, thruster valve, cabin leak, sensors that disagree. They replace faults drawn by chance | PLANNED |
-| 3 | **Hands.** Two gloves, no body. They follow the real part of the existing switches | IMPLEMENTED, not yet seen working |
+| 3 | **Hands.** Two gloves, no body. They follow the real part of the existing switches | VERIFIED: seen in the packaged demo v24 on keys, switches and the Moon |
 | 3a | Valve, fuse, panel cover, cable, document, two-handed work | PLANNED |
 | 4 | Crew notices, examines, reports, confirms | PLANNED |
 | 5 | Sound for each fault | PLANNED |
