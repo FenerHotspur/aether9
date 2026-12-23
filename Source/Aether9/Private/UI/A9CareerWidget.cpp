@@ -2,6 +2,7 @@
 
 #include "UI/A9CareerWidget.h"
 
+#include "Language/A9Language.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Career/A9Career.h"
 #include "Engine/Texture2D.h"
@@ -73,7 +74,7 @@ struct UA9CareerWidget::FPen
 	float Text(float X, float Y, const FString& T, float Px, FLinearColor C, float Align = 0.f, int32 Kind = 0, int32 Spacing = 0, float MaxW = 0.f, int32 Up = 2) const
 	{
 		const FSlateFontInfo F = Font(Px, Kind, Spacing);
-		FString Str = T;
+		FString Str = A9Language::T(T);
 		float W = Width(Str, F);
 		if (MaxW > 0.f && W > MaxW) { while (Str.Len() > 1 && Width(Str + TEXT("\u2026"), F) > MaxW) { Str.LeftChopInline(1); } Str = Str.TrimEnd() + TEXT("\u2026"); W = Width(Str, F); }
 		C.A *= A;

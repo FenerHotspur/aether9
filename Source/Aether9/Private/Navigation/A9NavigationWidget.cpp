@@ -2,6 +2,7 @@
 
 #include "Navigation/A9NavigationWidget.h"
 
+#include "Language/A9Language.h"
 #include "Blueprint/WidgetLayoutLibrary.h"
 #include "Camera/A9CameraManager.h"
 #include "Camera/PlayerCameraManager.h"
@@ -48,8 +49,9 @@ namespace
 			Line(P, C, W, A);
 		}
 		/** Align: 0 sol, 0.5 orta, 1 sağ. Dönüş: genişlik. */
-		float Text(const FString& S, const FVector2D& At, const FLinearColor& C, float Px, float Align = 0.f, float A = 1.f) const
+		float Text(const FString& Raw, const FVector2D& At, const FLinearColor& C, float Px, float Align = 0.f, float A = 1.f) const
 		{
+			const FString S = A9Language::T(Raw);
 			const FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle("Mono", FMath::Max(FMath::RoundToInt(Px * Unit * 0.75f), 6));
 			const FVector2D M = FVector2D(FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(S, F));
 			const FVector2D P(At.X - M.X * Align, At.Y - M.Y * 0.5);

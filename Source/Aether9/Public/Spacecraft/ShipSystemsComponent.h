@@ -118,6 +118,8 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Systems")
 	const FShipSystemsState& GetState() const { return State; }
+	/** Tanktaki oksijen bu tüketimle kaç saat yeter. */
+	float GetO2EnduranceHours() const { return O2ConsumptionKgPerSec > 0.f ? O2TankKg / O2ConsumptionKgPerSec / 3600.f : 0.f; }
 
 	/**
 	 * Bara sigortası atar (0 = A, 1 = B). Bara, pilot şalteri KAPALI'ya alıp yeniden AÇIK

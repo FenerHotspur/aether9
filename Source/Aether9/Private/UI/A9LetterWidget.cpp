@@ -2,6 +2,7 @@
 
 #include "UI/A9LetterWidget.h"
 
+#include "Language/A9Language.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
@@ -62,17 +63,17 @@ int32 UA9LetterWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 	auto Wide = [&](const FString& T) { return static_cast<float>(Measure->Measure(T, Font, 1.f).X); };
 	const float Left = X + Margin, Room = SheetW - Margin * 2.f;
 	float At = Y + 72.f;
-	const FString Date = L.Date;
+	const FString Date = A9Language::T(L.Date);
 	Text(Left + Room - Wide(Date), At, Date, Ink);
 	At += LetterLine * 1.6f;
-	Text(Left, At, L.Open, Ink);
+	Text(Left, At, A9Language::T(L.Open), Ink);
 	At += LetterLine * 1.35f;
 	TArray<FString> Parts;
 	FString(L.Body).ParseIntoArray(Parts, TEXT("\n"));
 	for (const FString& P : Parts)
 	{
 		TArray<FString> Words;
-		P.ParseIntoArray(Words, TEXT(" "));
+		A9Language::T(P).ParseIntoArray(Words, TEXT(" "));
 		FString Line;
 		for (const FString& W : Words)
 		{
@@ -83,9 +84,9 @@ int32 UA9LetterWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 		At += LetterLine * 0.38f;
 	}
 	At += LetterLine * 0.25f;
-	Text(Left + Room * 0.52f, At, L.Close, Ink);
+	Text(Left + Room * 0.52f, At, A9Language::T(L.Close), Ink);
 	Text(Left + Room * 0.52f, At + LetterLine * 1.15f, L.Sign, Ink);
-	const FString Hint = A9Gamepad::Prompt(TEXT("Esc: Put the letter away"));
+	const FString Hint = A9Language::T(A9Gamepad::Prompt(TEXT("Esc: Put the letter away")));
 	const FSlateFontInfo Small = FCoreStyle::GetDefaultFontStyle("Regular", 13);
 	FSlateDrawElement::MakeText(Out, Layer + 5, Geo(960.f - static_cast<float>(Measure->Measure(Hint, Small, 1.f).X) * 0.5f, 1042.f, 400.f, 24.f), Hint, Small, ESlateDrawEffect::None, FLinearColor(0.8f, 0.77f, 0.7f, 0.8f * Ease));
 	return Layer + 5;

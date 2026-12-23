@@ -2,7 +2,9 @@
 
 #include "UI/A9MainMenuWidget.h"
 
+#include "Language/A9Language.h"
 #include "Audio/A9SoundscapeSubsystem.h"
+#include "Talk/A9TalkSubsystem.h"
 #include "Engine/GameInstance.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Blueprint/WidgetTree.h"
@@ -93,6 +95,7 @@ namespace
 		case EA9MenuPanel::Cameras:
 		case EA9MenuPanel::Credits: return EA9MenuPanel::Settings;
 		case EA9MenuPanel::Gamepad: return EA9MenuPanel::Controls;
+		case EA9MenuPanel::Talk: return EA9MenuPanel::Audio;
 		case EA9MenuPanel::Display: return EA9MenuPanel::Video;
 		case EA9MenuPanel::Challenges: return EA9MenuPanel::Missions;
 		case EA9MenuPanel::Signals: return EA9MenuPanel::LunarLog;
@@ -116,6 +119,7 @@ namespace
 		case EA9MenuPanel::Credits: return TEXT("Credits");
 		case EA9MenuPanel::Controls: return TEXT("Controls");
 		case EA9MenuPanel::Gamepad: return TEXT("Controller");
+		case EA9MenuPanel::Talk: return TEXT("Talk to Houston");
 		case EA9MenuPanel::Play: return TEXT("Play Game");
 		case EA9MenuPanel::Missions: return TEXT("Mission Select");
 		case EA9MenuPanel::Records: return TEXT("Flight Records");
@@ -172,7 +176,7 @@ FSlateFontInfo UA9MainMenuWidget::Font(float Size, bool bMedium, int32 Spacing) 
 UTextBlock* UA9MainMenuWidget::MakeText(const FString& Text, const FSlateFontInfo& InFont, const FLinearColor& Color)
 {
 	UTextBlock* T = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass());
-	T->SetText(FText::FromString(Text));
+	T->SetText(FText::FromString(A9Language::T(Text)));
 	T->SetFont(InFont);
 	T->SetColorAndOpacity(FSlateColor(Color));
 	T->SetVisibility(ESlateVisibility::HitTestInvisible);
@@ -678,14 +682,14 @@ void UA9MainMenuWidget::BuildRows()
 	case EA9MenuPanel::Briefing:
 	{
 		const FA9MissionSpec& S = UA9MissionProgram::All()[BriefIndex];
-		if (Header) { Header->SetText(FText::FromString(S.Title)); }
+		if (Header) { Header->SetText(FText::FromString(A9Language::T(S.Title))); }
 		if (S.bHorizon)
 		{
 			// Kilit ekranı: her satır kalıcı kayıttan okunan gerçek durum.
 			const FA9LunarMemoryRecord& M = A9LunarMemory::Get();
 			if (M.Horizon.bAuthorized)
 			{
-				if (Header) { Header->SetText(FText::FromString(TEXT("Operation Dark Horizon: Authorized"))); }
+				if (Header) { Header->SetText(FText::FromString(A9Language::T(TEXT("Operation Dark Horizon: Authorized")))); }
 				AddRow(I::Info, K::Info, TEXT("Classified"), TEXT(""), true, TEXT("Everything you built made this possible"));
 				AddRow(I::Info, K::Info, TEXT("Where"), TEXT(""), true, S.Situation);
 				AddRow(I::Info, K::Info, TEXT("Why"), TEXT(""), true, TEXT("A radio telescope that Earth's noise cannot reach, and ground nobody has seen up close"));
@@ -739,6 +743,8 @@ void UA9MainMenuWidget::BuildRows()
 	}
 
 	case EA9MenuPanel::Settings:
+		AddRow(I::Language, K::Stepper, TEXT("Language"), TEXT("Menus, Screens and Instructions"));
+		AddRow(I::SubtitleLanguage, K::Stepper, TEXT("Subtitles In"), TEXT("Radio Captions. Turn Them On in Audio"));
 		AddRow(I::Video, K::Action, TEXT("Video"), TEXT("Graphics Quality, Resolution and Window"));
 		AddRow(I::Audio, K::Action, TEXT("Audio"), TEXT("Volume and Radio Captions"));
 		AddRow(I::Controls, K::Action, TEXT("Controls"), TEXT("Controller and Keyboard"));
@@ -787,6 +793,7 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::AlarmLevel, K::Stepper, TEXT("Alarms"), TEXT("The Master Alarm. The Lamp Still Lights When This Is Off"));
 		AddRow(I::CommLevel, K::Stepper, TEXT("Mission Radio"), TEXT("Calls From Mission Control"));
 		AddRow(I::AmbientLevel, K::Stepper, TEXT("Ambient"), TEXT("Cabin, Suit and Station Air"));
+		AddRow(I::TalkPage, K::Action, TEXT("Talk to Houston"), TEXT("Microphone, Languages and Voices"));
 		AddRow(I::RadioLevel, K::Stepper, TEXT("World Radio"), TEXT("The Music Receiver. Open It in Flight With J"));
 		AddRow(I::MissionMusic, K::Stepper, TEXT("Mission Music"), TEXT("One Piece for Each Part of the Journey. Silence Is the Standard"));
 		AddRow(I::MusicLevel, K::Stepper, TEXT("Mission Music Level"), TEXT("Loudness of the Mission Music"));
@@ -801,6 +808,16 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::Thruster, K::Stepper, TEXT("Thruster Response"), TEXT("How Fast the Ship Turns for the Same Stick"));
 		AddRow(I::Guide, K::Stepper, TEXT("Mission Guide"), TEXT("Minimal: Cockpit Text and Radio. Full: Direction Arrows as Well"));
 		AddRow(I::Cinematics, K::Stepper, TEXT("Cinematic Moments"), TEXT("Short Outside Views at Key Moments. Skip With Enter, Space or A"));
+		break;
+
+	case EA9MenuPanel::Talk:
+		AddRow(I::TalkMic, K::Stepper, TEXT("Microphone"), TEXT("Hold Right Ctrl, or LB and RB Together, and Ask. Nothing Leaves This Computer"));
+		AddRow(I::TalkDevice, K::Stepper, TEXT("Device"), TEXT("Which Microphone to Use"));
+		AddRow(I::TalkAsk, K::Stepper, TEXT("You Speak"), TEXT("The Language of Your Questions. Windows Must Have It Installed"));
+		AddRow(I::TalkAnswer, K::Stepper, TEXT("Houston Speaks"), TEXT("The Language of the Answers"));
+		AddRow(I::TalkText, K::Stepper, TEXT("Show the Words"), TEXT("Your Question and the Answer as Text"));
+		AddRow(I::TalkVoice, K::Stepper, TEXT("Spoken Answers"), TEXT("Uses the Voices That Windows Has"));
+		AddRow(I::TalkSpeed, K::Stepper, TEXT("Speaking Speed"), TEXT("Five Is Normal"));
 		break;
 
 	case EA9MenuPanel::Gamepad:
@@ -1005,6 +1022,8 @@ FString UA9MainMenuWidget::ValueFor(EA9MenuItem Item) const
 	case EA9MenuItem::WindowMode: return O->GetWindowModeLabel();
 	case EA9MenuItem::FrameLimit: return O->GetFrameLimitLabel();
 	case EA9MenuItem::Volume: return O->GetVolumeLabel();
+	case EA9MenuItem::Language: return A9Language::Label(false);
+	case EA9MenuItem::SubtitleLanguage: return A9Language::Label(true);
 	case EA9MenuItem::SoundOut: return A9Sound::Label(0);
 	case EA9MenuItem::AlarmLevel: return A9Sound::Label(1);
 	case EA9MenuItem::SoundRange: return A9Sound::Label(2);
@@ -1046,6 +1065,7 @@ FString UA9MainMenuWidget::ValueFor(EA9MenuItem Item) const
 	case EA9MenuItem::VSync: return O->GetDetailLabel(5);
 	default: break;
 	}
+	if (Item >= EA9MenuItem::TalkMic && Item <= EA9MenuItem::TalkSpeed) { return A9Talk::SettingLabel(static_cast<int32>(Item) - static_cast<int32>(EA9MenuItem::TalkMic)); }
 	if (Item >= EA9MenuItem::PadNames && Item <= EA9MenuItem::Thruster) { return A9Gamepad::Label(static_cast<int32>(Item) - static_cast<int32>(EA9MenuItem::PadNames)); }
 	{
 		return FString();
@@ -1058,7 +1078,7 @@ void UA9MainMenuWidget::RefreshValues()
 	{
 		if (R.Kind == EA9MenuRowKind::Stepper || R.Kind == EA9MenuRowKind::Slider)
 		{
-			if (R.Value) { R.Value->SetText(FText::FromString(ValueFor(R.Item))); }
+			if (R.Value) { R.Value->SetText(FText::FromString(A9Language::T(ValueFor(R.Item)))); }
 		}
 		if (R.Fill && Owner.IsValid())
 		{
@@ -1094,7 +1114,7 @@ void UA9MainMenuWidget::Refresh()
 		if (D.IsEmpty() && Panel == EA9MenuPanel::Records) { D = TEXT("Most Recent Flights"); }
 		if (D.IsEmpty() && Panel == EA9MenuPanel::Credits) { D = TEXT("Alternate Space History"); }
 		if (!SlotNote.IsEmpty()) { D = SlotNote; }
-		DescriptionText->SetText(FText::FromString(D));
+		DescriptionText->SetText(FText::FromString(A9Language::T(D)));
 	}
 	RefreshCard();
 }
@@ -1184,6 +1204,7 @@ void UA9MainMenuWidget::ActivateSelected()
 	case I::Flight: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Flight); break;
 	case I::Credits: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Credits); break;
 	case I::Gamepad: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Gamepad); break;
+	case I::TalkPage: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Talk); break;
 	case I::PadCalibrate:
 		if (UA9GamepadSubsystem* G = GetGameInstance() ? GetGameInstance()->GetSubsystem<UA9GamepadSubsystem>() : nullptr) { O->PlayUISound(EA9UISound::Confirm); G->Calibrate(); }
 		break;
@@ -1286,6 +1307,8 @@ void UA9MainMenuWidget::AdjustSetting(int32 Direction)
 	case EA9MenuItem::WindowMode: O->CycleWindowMode(Direction); break;
 	case EA9MenuItem::FrameLimit: O->CycleFrameLimit(Direction); break;
 	case EA9MenuItem::Volume: O->CycleVolume(Direction); break;
+	case EA9MenuItem::Language: A9Language::Step(false, Direction); LastIndex.Add(static_cast<uint8>(Panel), Index); BuildRows(); break;
+	case EA9MenuItem::SubtitleLanguage: A9Language::Step(true, Direction); break;
 	case EA9MenuItem::SoundOut: A9Sound::Step(0, Direction); break;
 	case EA9MenuItem::AlarmLevel: A9Sound::Step(1, Direction); break;
 	case EA9MenuItem::SoundRange: A9Sound::Step(2, Direction); break;
@@ -1321,6 +1344,7 @@ void UA9MainMenuWidget::AdjustSetting(int32 Direction)
 	case EA9MenuItem::VSync: O->CycleDetail(5, Direction); break;
 	case EA9MenuItem::Device: bControlsGamepad = !bControlsGamepad; LastIndex.Add(static_cast<uint8>(Panel), Index); BuildRows(); break;
 	default:
+		if (Rows[Index].Item >= EA9MenuItem::TalkMic && Rows[Index].Item <= EA9MenuItem::TalkSpeed) { A9Talk::SettingStep(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::TalkMic), Direction); break; }
 		if (Rows[Index].Item < EA9MenuItem::PadNames || Rows[Index].Item > EA9MenuItem::Thruster) { return; }
 		A9Gamepad::Cycle(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::PadNames), Direction);
 		break;
@@ -1827,7 +1851,7 @@ bool UA9MainMenuWidget::ActivateCampaign(EA9MenuItem Item)
 	case I::SlotNew:
 	{
 		const bool bNew = Item == I::SlotNew;
-		if (LoadText) { LoadText->SetText(FText::FromString(bNew ? TEXT("OPENING A NEW RECORD") : TEXT("READING CAMPAIGN RECORD"))); LoadText->SetVisibility(ESlateVisibility::HitTestInvisible); }
+		if (LoadText) { LoadText->SetText(FText::FromString(A9Language::T(bNew ? TEXT("OPENING A NEW RECORD") : TEXT("READING CAMPAIGN RECORD")))); LoadText->SetVisibility(ESlateVisibility::HitTestInvisible); }
 		RunAfterFade([W, Me, N, bNew]()
 		{
 			const bool bOk = W.IsValid() && (bNew ? W->NewCampaign(N) : W->Load(N));

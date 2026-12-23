@@ -2,6 +2,7 @@
 
 #include "UI/A9SurfaceWidget.h"
 
+#include "Language/A9Language.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
@@ -47,10 +48,10 @@ TSharedRef<SWidget> UA9SurfaceWidget::RebuildWidget()
 void UA9SurfaceWidget::Set(const FString& S, const FString& G, const FString& A, const FString& P, const FString& N, bool bWarn)
 {
 	if (!Status) { return; }
-	Status->SetText(FText::FromString(A9Gamepad::Prompt(S)));
+	Status->SetText(FText::FromString(A9Language::T(A9Gamepad::Prompt(S))));
 	Status->SetColorAndOpacity(FSlateColor(bWarn ? FLinearColor(1.f, 0.30f, 0.16f) : FLinearColor(0.62f, 0.62f, 0.58f)));
-	Goal->SetText(FText::FromString(A9Gamepad::Prompt(G)));
+	Goal->SetText(FText::FromString(A9Language::T(A9Gamepad::Prompt(G))));
 	Arrow->SetText(FText::FromString(A));
-	Prompt->SetText(FText::FromString(A9Gamepad::Prompt(P)));
-	Note->SetText(FText::FromString(N));
+	Prompt->SetText(FText::FromString(A9Language::T(A9Gamepad::Prompt(P))));
+	Note->SetText(FText::FromString(A9Language::T(N)));
 }

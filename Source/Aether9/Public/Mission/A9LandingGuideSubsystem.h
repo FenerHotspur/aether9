@@ -85,6 +85,8 @@ public:
 	/** Görev telsizi şu an konuşuyor. */
 	bool IsRadioTalking() const { return Clock < RadioBusyUntil - 0.5f; }
 	bool IsAlarmOn() const;
+	/** Mesaj ünitesinde şu an yazan görev satırı. */
+	FString TaskText() const { return ShownText[1].IsEmpty() ? ShownText[0] : ShownText[1]; }
 	void ExternalSay(FName Line, bool bUrgent);
 
 private:

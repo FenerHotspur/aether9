@@ -1,0 +1,426 @@
+; Tools/a9_dil.py uretir
+Options	Indstillinger
+Credits	Medvirkende
+Controls	Styring
+Controller	Controller
+Talk to Houston	Tal med Houston
+Play Game	Spil
+Mission Select	Vælg mission
+Flight Records	Flyvelog
+Video	Billede
+Audio	Lyd
+Flight	Flyvning
+Helmet	Hjelm
+Cameras	Kameraer
+Advanced Video	Avanceret billede
+Challenges	Udfordringer
+Mission Briefing	Missionsbriefing
+Mission Evaluation	Vurdering af missionen
+Qualifications	Kvalifikationer
+Film Archive	Filmarkiv
+Letters From Home	Breve hjemmefra
+Personnel File	Personalemappe
+Historical Missions	Historiske missioner
+Career, 1957 to 1969	Karriere, 1957 til 1969
+Statistics	Statistik
+Lunar Log	Månelog
+Old Signals	Gamle signaler
+Campaign Records	Kampagner
+Campaign	Kampagne
+Name This Campaign	Giv kampagnen et navn
+Delete This Campaign?	Slet denne kampagne?
+LUNAR EXPLORATION PROGRAM	MÅNEPROGRAMMET
+Space is not your destination. It’s your responsibility.	Rummet er ikke dit mål. Det er dit ansvar.
+Back	Tilbage
+READING CAMPAIGN RECORD	LÆSER KAMPAGNE
+OPENING A NEW RECORD	ÅBNER NY KAMPAGNE
+Select Mission Mode	Vælg, hvordan du vil flyve
+Video, Audio, Controls and Flight Settings	Billede, lyd, styring og flyvning
+Choose Where the Flight Begins	Vælg, hvor flyvningen begynder
+Review Previous Landings	Se tidligere landinger
+# to Sign	# venter på underskrift
+Certificates, Patches, Medals and Your Flight Suit	Certifikater, mærker, medaljer og din flyvedragt
+# New	# nye
+# Letters Kept	# gemte breve
+Photo Mode	Fototilstand
+Stop the Flight and Move the Camera Freely. Also F9	Stop flyvningen, og flyt kameraet frit. Også F9
+Watch Intro	Se introen
+Available When No Flight Is in Progress	Kan bruges, når ingen flyvning er i gang
+The Human Frontier, 1957 to 1969	The Human Frontier, 1957 til 1969
+Nine Short Films From the Program	Ni korte film fra programmet
+Real Missions From 1957 to 2026. Coming Soon	Virkelige missioner fra 1957 til 2026. Kommer senere
+Exit Program	Afslut
+Return to Desktop	Tilbage til skrivebordet
+Resume Flight	Fortsæt flyvningen
+Continue	Fortsæt
+Return to the Flight in Progress	Tilbage til den igangværende flyvning
+Begin at Powered Descent, 900 m	Begynd ved den motorstyrede nedstigning, 900 m
+Available After Your First Landing	Åbner efter din første landing
+Continue Expedition	Fortsæt ekspeditionen
+From *, * Into the Mission	Fra *
+New Expedition	Ny ekspedition
+Abandon This Flight and Start From the Launch Pad	Opgiv flyvningen, og begynd på affyringsrampen
+Leave Earth, Land on the Moon, Walk on It, and Come Home	Forlad Jorden, land på Månen, gå på den, og kom hjem
+Moon and Home	Månen og hjem
+Abandon This Flight and Start in Lunar Orbit	Opgiv flyvningen, og begynd i kredsløb om Månen
+The Short Mission: Land on the Moon, Then Bring Your Crew Home	Den korte mission: Land på Månen, og bring besætningen hjem
+Moonbase	Månebase
+Day #. # of 10 Buildings Work	Dag #. # ud af 10 bygninger kører
+Print a Settlement From Lunar Soil. Land the Rest From Earth	Print en bosættelse af månestøv. Resten lander fra Jorden
+Career	Karriere
+Ten Flights Through the Space Race, 1957 to 1969. # Complete	Ti flyvninger gennem rumkapløbet, 1957 til 1969. # gennemført
+Single Mission	Enkelt mission
+Fly One Part of the Journey, or a Challenge	Flyv én del af rejsen eller en udfordring
+Save, Load, or Start Another Campaign	Gem, indlæs, eller begynd en ny kampagne
+Six Flights Where Something Is Already Wrong	Seks flyvninger, hvor noget allerede er galt
+Not Yet Written	Ikke skrevet endnu
+New.	Nyt.
+Next Flight	Næste flyvning
+# of # Found	# af # fundet
+No landing sites yet	Ingen landingssteder endnu
+Finish a landing in the Expedition or Moon and Home	Gennemfør en landing i Ekspeditionen eller Månen og hjem
+Go Back. * # Samples * # m Walked * # m Driven	Tag tilbage
+Signal #	Signal #
+Not found. Use the receiver on the surface	Ikke fundet. Brug modtageren på overfladen
+In real history	I virkeligheden
+# of # flights	# af # flyvninger
+Moon landings	Månelandinger
+# of # tries	# af # forsøg
+Softest landing	Blødeste landing
+Closest to the beacons	Tættest på pejlemærkerne
+Most fuel left	Mest brændstof tilbage
+Launches to orbit	Opsendelser til kredsløb
+Dockings	Sammenkoblinger
+Softest docking	Blødeste sammenkobling
+Splashdowns	Landinger i havet
+Gentlest re-entry	Blideste genindtræden
+Lunar samples	Måneprøver
+Walked on the Moon	Gået på Månen
+Faults handled	Løste fejl
+Operation Dark Horizon: Authorized	Operation Dark Horizon: Godkendt
+Classified	Fortroligt
+Everything you built made this possible	Alt, du har bygget, gjorde det muligt
+Where	Hvor
+Why	Hvorfor
+A radio telescope that Earth's noise cannot reach, and ground nobody has seen up close	Et radioteleskop, som Jordens støj ikke kan nå, og en jord, ingen har set tæt på
+Your task	Din opgave
+READY	KLAR
+Begin Mission	Begynd missionen
+You Are Go	Du har grønt lys
+This flight	Denne flyvning
+Fiction, set in the alternate history of Aether9	Fiktion i Aether9s alternative historie
+Situation	Situation
+Limits	Grænser
+Best result	Bedste resultat
+Flight Model	Flyvemodel
+Abandon Flight and Begin	Opgiv flyvningen, og begynd
+Leave Earth. Explore the Unknown. Bring Your Crew Home.	Forlad Jorden. Udforsk det ukendte. Bring besætningen hjem.
+Continue Career	Fortsæt karrieren
+See the Next Flight	Se den næste flyvning
+Next Mission	Næste mission
+Choose Another Flight	Vælg en anden flyvning
+What You Have Proved, and What Is Left	Hvad du har bevist, og hvad der mangler
+Rank	Rang
+Earned	Opnået
+Open	Mangler
+Language	Sprog
+Menus, Screens and Instructions	Menuer, skærme og vejledning
+Subtitles In	Undertekster på
+Radio Captions. Turn Them On in Audio	Tekst til radioen. Slå den til under Lyd
+Graphics Quality, Resolution and Window	Grafik, opløsning og vindue
+Volume and Radio Captions	Lydstyrke og tekst til radioen
+Controller and Keyboard	Controller og tastatur
+Flight Model and Mission Guide	Flyvemodel og hjælp undervejs
+Wear the Helmet, Visor Reflections and Effects	Hjelm på, spejlinger og effekter i visiret
+Camera Keys, Speed, Distance and the Window Sight	Kamerataster, fart, afstand og sigtet i vinduet
+The People and Tools Behind AETHER9	Menneskene og værktøjerne bag AETHER9
+Graphics Quality	Grafikkvalitet
+Lower This First If the Picture Is Not Smooth	Sænk den først, hvis billedet hakker
+Resolution	Opløsning
+Confirm to Apply. Borderless Always Uses the Desktop Resolution	Bekræft for at bruge den. Uden ramme bruger altid skrivebordets opløsning
+Window Mode	Vinduestype
+Confirm to Apply	Bekræft for at bruge den
+Frame Limit	Billedgrænse
+Limit the Frame Rate to Reduce Heat and Noise	Begræns billeder i sekundet for mindre varme og støj
+VSync	VSync
+Removes Tearing. May Lower the Frame Rate	Fjerner flænger i billedet. Kan give færre billeder i sekundet
+Advanced	Avanceret
+Anti-Aliasing, Textures, Shadows, Effects and Post-Processing	Kantudjævning, teksturer, skygger og effekter
+Anti-Aliasing	Kantudjævning
+Smoother Edges	Blødere kanter
+Texture Quality	Teksturkvalitet
+Higher Uses More Graphics Memory	Højere bruger mere grafikhukommelse
+Shadow Quality	Skyggekvalitet
+Sharper Sunlight Edges	Skarpere kanter i sollyset
+Effects Quality	Effektkvalitet
+Dust, Plasma and Spray	Støv, plasma og vandsprøjt
+Post-Processing	Efterbehandling
+Bloom, Grain and Lens Effects	Glød, korn og linseeffekter
+Also H on the Keyboard, or Press the Left Stick	Også H på tastaturet, eller tryk på venstre stik
+Visor Reflections	Spejlinger i visiret
+The Cabin, Faintly Mirrored in the Glass	Kabinen, svagt spejlet i glasset
+Visor Effects	Visireffekter
+Scratches, Breath Fog and Glare	Ridser, dug og genskin
+Camera Key	Kameratast
+Next Camera. F1 to F5 and F7 Choose One Directly, B Returns to the Cockpit	Næste kamera. F1 til F5 og F7 vælger direkte, B går tilbage til cockpittet
+Controller Button	Knap på controlleren
+Next Camera. The Opposite Direction Returns to the Cockpit	Næste kamera. Den modsatte retning går tilbage til cockpittet
+Camera Speed	Kamerafart
+Window and Outside Views. The Cockpit Has Its Own Look Speed	Vindue og udvendige kameraer. Cockpittet har sin egen fart
+Outside Distance	Afstand udenfor
+Zoom With the Wheel, or Hold RB and Use the Right Stick	Zoom med hjulet, eller hold RB og brug højre stik
+Transitions	Overgange
+Glide Between Views, or Cut	Glid mellem billederne, eller klip
+Window Sight	Sigte i vinduet
+Guided Shows Everything, Standard the Essentials, Advanced Leaves the Glass Clear	Med hjælp viser alt, Standard det vigtigste, Avanceret lader glasset være frit
+Master Volume	Samlet lydstyrke
+Overall Loudness	Hvor højt alt lyder
+Listening With	Du lytter med
+Headphones Place Every Machine Around You	Hovedtelefoner placerer hver maskine omkring dig
+Headphones	Hovedtelefoner
+Speakers	Højttalere
+Loud and Quiet	Højt og lavt
+Evening Softens the Loud Moments and Lifts the Quiet Ones	Aften dæmper det høje og løfter det lave
+Evening	Aften
+Alarms	Alarmer
+The Master Alarm. The Lamp Still Lights When This Is Off	Hovedalarmen. Lampen lyser stadig, når lyden er slukket
+Mission Radio	Missionsradio
+Calls From Mission Control	Kald fra kontrolcentret
+Ambient	Omgivelser
+Cabin, Suit and Station Air	Luft i kabine, dragt og station
+Microphone, Languages and Voices	Mikrofon, sprog og stemmer
+World Radio	Verdensradio
+The Music Receiver. Open It in Flight With J	Musikmodtageren. Åbn den under flyvningen med J
+Mission Music	Missionsmusik
+One Piece for Each Part of the Journey. Silence Is the Standard	Et stykke til hver del af rejsen. Stilhed er standard
+Mission Music Level	Musikkens styrke
+Loudness of the Mission Music	Hvor højt missionsmusikken spiller
+Lower Music for the Mission	Dæmp musikken for missionen
+Quieter During Launch and Landing. Off During an Alarm	Lavere under start og landing. Tavs under en alarm
+Radio Era	Radioens tid
+Historical Leaves Out Every Modern Station	Historisk udelader alle moderne stationer
+Radio Captions	Tekst til radioen
+Show Radio Calls as Text at the Bottom of the Screen	Vis radiokald som tekst nederst på skærmen
+Flight Control	Flyvestyring
+Assisted Levels Itself. Realistic Holds the Attitude. Precision Turns Slowly	Med hjælp retter sig selv op. Realistisk holder stillingen. Præcision drejer langsomt
+Thruster Response	Dysernes reaktion
+How Fast the Ship Turns for the Same Stick	Hvor hurtigt skibet drejer ved samme udslag
+Mission Guide	Missionshjælp
+Minimal: Cockpit Text and Radio. Full: Direction Arrows as Well	Lidt: tekst i cockpittet og radio. Fuld: også retningspile
+Cinematic Moments	Filmiske øjeblikke
+Short Outside Views at Key Moments. Skip With Enter, Space or A	Korte billeder udefra på vigtige tidspunkter. Spring over med Enter, mellemrum eller A
+Microphone	Mikrofon
+Hold Right Ctrl, or LB and RB Together, and Ask. Nothing Leaves This Computer	Hold højre Ctrl, eller LB og RB sammen, og spørg. Intet forlader denne computer
+On, While You Hold the Button	Til, mens du holder knappen
+Device	Enhed
+Which Microphone to Use	Hvilken mikrofon der bruges
+None Found	Ingen fundet
+Windows Standard	Windows' standard
+You Speak	Du taler
+The Language of Your Questions. Windows Must Have It Installed	Sproget i dine spørgsmål. Windows skal have det installeret
+Houston Speaks	Houston taler
+The Language of the Answers	Sproget i svarene
+Same as Your Question	Samme som spørgsmålet
+Show the Words	Vis ordene
+Your Question and the Answer as Text	Dit spørgsmål og svaret som tekst
+Spoken Answers	Talte svar
+Uses the Voices That Windows Has	Bruger de stemmer, som Windows har
+Speaking Speed	Talehastighed
+Five Is Normal	Fem er normalt
+Button Names	Knappernes navne
+Automatic Follows the Controller That Is Plugged In	Automatisk følger den tilsluttede controller
+Vibration	Vibration
+Engine, Touchdown, Docking and Alarms	Motor, landing, sammenkobling og alarmer
+Sticks	Stik
+Swapped: Look With the Left Stick, Fly and Walk With the Right	Byttet: Se med venstre stik, flyv og gå med højre
+Dead Zone	Dødzone
+Raise This If the View Moves by Itself	Hæv den, hvis billedet bevæger sig af sig selv
+Outer Dead Zone	Ydre dødzone
+Raise This If Full Stick Never Gives Full Speed	Hæv den, hvis fuldt udslag aldrig giver fuld fart
+Flight Stick	Flyvestik
+Soft Is Finer Near the Center	Blød er finere nær midten
+Look Stick	Kigestik
+Turn Speed	Fart til siden
+Looking Left and Right With the Controller	Når du ser til siden med controlleren
+Look Up Speed	Fart op og ned
+Looking Up and Down With the Controller	Når du ser op og ned med controlleren
+Invert Look	Omvendt blik
+Up on the Stick Looks Down	Op på stikket ser ned
+Smoothing	Udjævning
+Adds a Small Delay. Off Is the Most Direct	Giver en lille forsinkelse. Fra er mest direkte
+Trigger Start	Aftrækker, start
+How Far a Trigger Moves Before It Counts	Hvor langt en aftrækker går, før den tæller
+Trigger Full	Aftrækker, fuld
+Where a Trigger Counts as Fully Pressed	Hvornår en aftrækker tæller som trykket helt ind
+Center the Sticks	Centrer stikkene
+Let Go of Both Sticks, Then Confirm. Takes One Second	Slip begge stik, og bekræft. Det tager et sekund
+Left Stick	Venstre stik
+Pitch and roll	Hæld og rul
+Yaw left / right	Drej til venstre / højre
+Throttle up / down	Mere / mindre gas
+Silence master alarm	Sluk alarmen
+Computer RSET / PRO	Computer RSET / PRO
+Next computer readout	Næste visning på computeren
+hold: world radio	hold: verdensradio
+Look at the computer	Se på computeren
+Panel mode: stick to choose, A to use, X for guards	Paneltilstand: stik vælger, A bruger, X åbner dæksler
+Next camera / cockpit	Næste kamera / cockpit
+choose	vælg
+Helmet on or off / recentre view	Hjelm af eller på / centrer blikket
+Pause	Pause
+Silence alarm and computer RSET	Sluk alarmen og computer RSET
+Computer PRO	Computer PRO
+Look	Se
+Panel mode: click a switch, wheel turns a knob	Paneltilstand: klik på en kontakt, hjulet drejer en knap
+Controller Settings	Controllerindstillinger
+Sticks, Triggers, Vibration and Button Names	Stik, aftrækkere, vibration og knapnavne
+Invert Pitch	Omvendt hæld
+Reverse Forward and Back on the Flight Stick	Byt om på frem og tilbage på flyvestikket
+Look Speed	Blikkets fart
+How Fast the View Turns	Hvor hurtigt billedet drejer
+Layout	Oversigt
+Show Controller or Keyboard	Vis controller eller tastatur
+Totals and Personal Records	I alt og personlige rekorder
+# Landing Sites. The Moon Keeps What You Leave	# landingssteder. Månen gemmer det, du efterlader
+No flights recorded yet	Ingen flyvninger endnu
+Flights	Flyvninger
+Success	Vellykket
+Success #	Vellykket #
+Hard #	Hårde #
+Failed #	Mislykket #
+Hard landing	Hård landing
+Failed	Mislykket
+too fast	for hurtigt
+sideways drift	drev til siden
+tilt	hældning
+fuel exhausted	brændstof opbrugt
+tipped over	væltede
+hard splashdown	hårdt vandnedslag
+Guided	Med hjælp
+Unassisted	Uden hjælp
+Direction and design	Instruktion og design
+Systems, art and audio	Systemer, grafik og lyd
+Built with Claude (Anthropic)	Bygget med Claude (Anthropic)
+Menu artwork	Menubillede
+AI-generated image, directed by SefBlood	AI-genereret billede, instrueret af SefBlood
+Narrator and radio voices	Fortæller og radiostemmer
+Synthetic speech, Kokoro (Apache 2.0)	Syntetisk tale, Kokoro (Apache 2.0)
+Music	Musik
+Written and recorded for Aether9 with VSCO 2 Community Edition samples (CC0). Bach and Debussy scores: Mutopia Project (CC0)	Skrevet og indspillet til Aether9 med VSCO 2 Community Edition (CC0). Noder af Bach og Debussy: Mutopia Project (CC0)
+Film pictures	Filmbilleder
+AI-generated with Google Gemini, directed by SefBlood	AI-genereret med Google Gemini, instrueret af SefBlood
+Moon and Earth data	Data om Månen og Jorden
+Archive models and pictures	Arkivmodeller og billeder
+NASA 3D Resources, and drawings made for this game	NASA 3D Resources og tegninger lavet til spillet
+Typeface	Skrifttype
+Engine	Spilmotor
+Notice	Bemærk
+The story is fictional. Historical Missions describes real flights	Historien er opdigtet. Historiske missioner beskriver virkelige flyvninger
+Keyboard	Tastatur
+On	Til
+Off	Fra
+Historical	Historisk
+Modern	Moderne
+Craft Levels Itself, Half Lunar Gravity, No Failures	Fartøjet retter sig selv op, halv månetyngde, ingen fejl
+Real Lunar Gravity, You Hold the Attitude, No Random Failures	Rigtig månetyngde, du holder stillingen, ingen tilfældige fejl
+Standard, Plus Random Failures and Navigation Error	Standard plus tilfældige fejl og navigationsfejl
+Most Recent Flights	De seneste flyvninger
+Alternate Space History	Alternativ rumhistorie
+Expedition	Ekspedition
+Empty	Tom
+Mission	Mission
+Location	Sted
+Craft	Fartøj
+Waiting at *	Venter ved *
+Day #, # of # buildings work	Dag #, # af # bygninger kører
+Not founded	Ikke grundlagt
+Landing sites	Landingssteder
+# of # flights, # %	# af # flyvninger, # %
+Time flown	Flyvetid
+Last recorded	Sidst gemt
+Nothing Recorded Here	Intet gemt her
+Ready to Load	Klar til at indlæse
+The Newest File Was Damaged. The Record Before It Is Used	Den nyeste fil var beskadiget. Den forrige bruges
+Part of This Record Cannot Be Read. It Will Not Be Overwritten	En del af filen kan ikke læses. Den bliver ikke overskrevet
+Recorded by a Newer Version of Aether9. Update the Game to Open It	Gemt af en nyere udgave af Aether9. Opdater spillet for at åbne den
+(Cannot Open)	(Kan ikke åbnes)
+(Current)	(Aktuel)
+The Campaign You Are Playing	Kampagnen, du spiller nu
+Type a Name	Skriv et navn
+Type on the Keyboard, or Choose a Name Below	Skriv på tastaturet, eller vælg et navn herunder
+Use This Name	Brug navnet
+Keep It	Behold den
+Go Back Without Changing Anything	Gå tilbage uden at ændre noget
+Delete *	Slet *
+Career, Moonbase and Expedition. You Can Undo Until You Use This Slot Again	Karriere, månebase og ekspedition. Du kan fortryde, til du bruger pladsen igen
+Leaves This Flight. It Resumes From the Start of Its Current Stage	Forlader flyvningen. Den fortsætter fra begyndelsen af sit trin
+Start New Campaign	Begynd en ny kampagne
+Your Other Campaigns Stay as They Are	Dine andre kampagner forbliver, som de er
+Undo Delete	Fortryd sletning
+Bring Back the Campaign Deleted From This Slot	Hent kampagnen tilbage, der blev slettet her
+Set Damaged Files Aside	Læg beskadigede filer til side
+Keeps a Copy of Them, Then Opens What Can Still Be Read	Gemmer en kopi og åbner det, der kan læses
+Save Now	Gem nu
+This Flight Resumes From the Start of Its Current Stage	Flyvningen fortsætter fra begyndelsen af sit trin
+Everything Is Also Recorded Automatically	Alt gemmes også automatisk
+Rename	Omdøb
+Give This Campaign Its Own Name	Giv kampagnen sit eget navn
+Load This Campaign	Indlæs kampagnen
+The Current Campaign Is Saved First	Den aktuelle kampagne gemmes først
+Copy to an Empty Slot	Kopier til en tom plads
+Writes a Second Copy to Slot #	Skriver en kopi til plads #
+No Empty Slot	Ingen tom plads
+Delete	Slet
+Not While You Are Flying in It	Ikke mens du flyver i den
+Asks Once More Before Deleting	Spørger igen, før den slettes
+Record good	Filen er i orden
+Recovered from backup	Hentet fra sikkerhedskopi
+Damaged	Beskadiget
+Needs a newer version	Kræver en nyere udgave
+Record #	Plads #
+A deleted campaign can still be brought back.	En slettet kampagne kan stadig hentes tilbage.
+No flights recorded.	Ingen flyvninger gemt.
+Recorded and Checked	Gemt og kontrolleret
+Could Not Save. Your Last Good Record Is Safe. Check the Free Disk Space	Kunne ikke gemme. Din seneste gode fil er i sikkerhed. Tjek pladsen på disken
+Copied	Kopieret
+Could Not Copy. Nothing Was Changed	Kunne ikke kopiere. Intet er ændret
+Could Not Delete	Kunne ikke slette
+The Campaign Is Back	Kampagnen er tilbage
+Nothing Could Be Brought Back	Intet kunne hentes tilbage
+The Damaged Files Are Kept Separately	De beskadigede filer gemmes for sig
+Nothing Was Changed	Intet er ændret
+Could Not Open This Record. Nothing Was Changed	Kunne ikke åbne filen. Intet er ændret
+Approach	Indflyvning
+Visit	Besøg
+Return	Hjemrejse
+Descent	Nedstigning
+Low	Lav
+Medium	Mellem
+High	Høj
+Ultra	Ultra
+Full Screen	Fuld skærm
+Borderless	Uden ramme
+Window	Vindue
+Minimal	Lidt
+Full	Fuld
+Near	Tæt på
+Normal	Normal
+Far	Langt væk
+Cut	Klip
+Smooth	Blød
+By Flight Model	Som flyvemodellen
+Automatic	Automatisk
+Standard	Standard
+Swapped	Byttet
+Direct	Direkte
+Soft	Blød
+Very soft	Meget blød
+Light	Let
+Assisted	Med hjælp
+Realistic	Realistisk
+Precision	Præcision
+English	English
+Dansk	Dansk
+Türkçe	Türkçe
+Xbox	Xbox
+PlayStation	PlayStation

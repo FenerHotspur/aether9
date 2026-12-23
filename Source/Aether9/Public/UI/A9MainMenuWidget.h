@@ -43,6 +43,7 @@ enum class EA9MenuPanel : uint8
 	Letters,
 	Personnel,
 	Gamepad,
+	Talk,
 	Video,
 	Audio,
 	Flight,
@@ -82,6 +83,8 @@ enum class EA9MenuItem : uint8
 	HelmetOn, Reflections, HelmetEffects, AntiAliasing, Textures, Shadows, Effects, PostProcess, VSync, Cinematics,
 	RadioLevel, MusicLevel, AmbientLevel, CommLevel, MissionMusic, RadioEra, RadioDuck, SoundOut, AlarmLevel, SoundRange,
 	Gamepad, PadCalibrate,
+	Language, SubtitleLanguage,
+	TalkPage, TalkMic, TalkDevice, TalkAsk, TalkAnswer, TalkText, TalkVoice, TalkSpeed,   // sıra A9Talk::SettingLabel ile aynı
 	PadNames, PadRumble, PadSwap, PadInner, PadOuter, PadFlightCurve, PadLookCurve, PadLookX, PadLookY, PadInvertY, PadSmooth, PadTrigLow, PadTrigHigh, FlightControl, Thruster,   // sıra A9Gamepad::Settings ile aynı
 	// Kariyer kayıtları
 	Campaigns, Slot, SlotLoad, SlotNew, SlotSave, SlotName, SlotPick, SlotCopy, SlotDelete, SlotDeleteYes, SlotUndo, SlotAside, SlotBack

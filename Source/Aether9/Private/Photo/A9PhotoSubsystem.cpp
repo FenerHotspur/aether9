@@ -2,6 +2,7 @@
 
 #include "Photo/A9PhotoSubsystem.h"
 
+#include "Language/A9Language.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
 #include "Camera/CameraActor.h"
@@ -84,8 +85,9 @@ int32 UA9PhotoWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 	if (!P || !P->IsActive()) { return Layer; }
 	const FVector2D S = G.GetLocalSize();
 	const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
-	auto Line = [&](const FString& T, int32 Size, double X, double Y, const FLinearColor& C)
+	auto Line = [&](const FString& Raw, int32 Size, double X, double Y, const FLinearColor& C)
 	{
+		const FString T = A9Language::T(Raw);
 		if (T.IsEmpty()) { return; }
 		const FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle("Regular", Size);
 		const FVector2D W = Measure->Measure(T, F);

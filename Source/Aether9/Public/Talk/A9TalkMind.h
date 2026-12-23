@@ -27,7 +27,7 @@ struct AETHER9_API FA9TalkNote
 struct AETHER9_API FA9TalkFacts
 {
 	bool bCraft = false, bBusA = false, bBusB = false, bPump = false, bLanded = false, bAltitude = false, bBase = false;
-	float FuelKg = 0.f, FuelPart = 0.f, FuelSeconds = 0.f, RcsPart = 0.f, Battery = 0.f, Watts = 0.f, TankO2 = 0.f, CabinO2 = 1.f, HullC = 20.f;
+	float FuelKg = 0.f, FuelPart = 0.f, FuelSeconds = 0.f, RcsPart = 0.f, Battery = 0.f, Watts = 0.f, TankO2 = 0.f, O2Hours = 0.f, CabinO2 = 1.f, HullC = 20.f;
 	float AltitudeM = 0.f, SinkMs = 0.f, SpeedMs = 0.f;
 	FString Objective;                   // oyunun kendi görev yazısı (İngilizce)
 	double Date = 0.0;                   // J2000 gün
@@ -66,6 +66,8 @@ class AETHER9_API FA9TalkMind
 public:
 	/** Heard: ses tanımanın bulduğu dil; bilinmiyorsa boş bırakılır. */
 	FA9TalkReply Answer(const FString& Said, const FA9TalkFacts& F, TOptional<EA9Tongue> Heard = TOptional<EA9Tongue>());
+	/** Aynı yanıtı başka dilde kurar. */
+	FA9TalkReply Repeat(const FA9TalkReply& R, const FA9TalkFacts& F, EA9Tongue T);
 	EA9Tongue Tongue = EA9Tongue::English;
 
 private:

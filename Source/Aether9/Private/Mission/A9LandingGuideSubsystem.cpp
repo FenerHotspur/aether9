@@ -1,6 +1,7 @@
 // A9LandingGuideSubsystem.cpp — bkz. A9LandingGuideSubsystem.h
 
 #include "Mission/A9LandingGuideSubsystem.h"
+#include "Language/A9Language.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Radio/A9RadioSubsystem.h"
 
@@ -274,7 +275,7 @@ void UA9LandingGuideSubsystem::SetScreen(const FScreen& S)
 		if (ShownText[i] != *New[i])
 		{
 			ShownText[i] = *New[i];
-			T->SetText(FText::FromString(ShownText[i]));
+			T->SetText(FText::FromString(A9Language::T(ShownText[i])));
 		}
 		if (ShownColor != S.Color)
 		{

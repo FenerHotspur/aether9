@@ -2,6 +2,7 @@
 
 #include "UI/A9CaptionWidget.h"
 
+#include "Language/A9Language.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Border.h"
 #include "Components/CanvasPanel.h"
@@ -189,7 +190,7 @@ bool UA9CaptionWidget::ShowLine(FName Line, float Seconds)
 {
 	const FString T = TextFor(Line);
 	if (T.IsEmpty() || !Box) { return false; }
-	Text->SetText(FText::FromString(T));
+	Text->SetText(FText::FromString(A9Language::In(T, A9Language::Subtitles())));
 	Box->SetVisibility(ESlateVisibility::HitTestInvisible);
 	Remaining = Seconds;
 	return true;

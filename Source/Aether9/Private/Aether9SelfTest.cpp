@@ -43,6 +43,7 @@
 #include "Engine/StaticMesh.h"
 #include "Industry/A9Geology.h"
 #include "Industry/A9Works.h"
+#include "Language/A9Language.h"
 #include "Talk/A9TalkMind.h"
 #include "Audio/A9SoundscapeSubsystem.h"
 #include "HAL/FileManager.h"
@@ -594,6 +595,8 @@ namespace
 						}
 						FString TalkText; const bool bTalkOk = A9Talk::SelfTest(TalkText);
 						X.Check(TEXT("Houston: uc dilde sorular, gercek veri, hafiza"), bTalkOk, TalkText);
+						FString LangText; const bool bLangOk = A9Language::SelfTest(LangText);
+						X.Check(TEXT("dil: kurallar ve iki sozluk"), bLangOk, LangText);
 						FString YardText; const bool bYardOk = A9Yard::SelfTest(YardText);
 						X.Check(TEXT("ITV-01: sekiz parca, yakit, denemeler, elle birlestirme"), bYardOk, YardText);
 						FString WorksText; const bool bWorksOk = A9Works::SelfTest(WorksText);

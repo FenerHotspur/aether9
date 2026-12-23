@@ -1,0 +1,426 @@
+; Ana menü, ayarlar, kariyer kayıtları, kumanda. İngilizce|Dansk|Türkçe. # = sayı, * = araya giren ad
+Options|Indstillinger|Ayarlar
+Credits|Medvirkende|Emeği geçenler
+Controls|Styring|Kontroller
+Controller|Controller|Oyun kumandası
+Talk to Houston|Tal med Houston|Houston ile konuş
+Play Game|Spil|Oyna
+Mission Select|Vælg mission|Görev seçimi
+Flight Records|Flyvelog|Uçuş kayıtları
+Video|Billede|Görüntü
+Audio|Lyd|Ses
+Flight|Flyvning|Uçuş
+Helmet|Hjelm|Kask
+Cameras|Kameraer|Kameralar
+Advanced Video|Avanceret billede|Gelişmiş görüntü
+Challenges|Udfordringer|Zorluklar
+Mission Briefing|Missionsbriefing|Görev brifingi
+Mission Evaluation|Vurdering af missionen|Görev değerlendirmesi
+Qualifications|Kvalifikationer|Yeterlilikler
+Film Archive|Filmarkiv|Film arşivi
+Letters From Home|Breve hjemmefra|Evden mektuplar
+Personnel File|Personalemappe|Personel dosyası
+Historical Missions|Historiske missioner|Tarihî görevler
+Career, 1957 to 1969|Karriere, 1957 til 1969|Kariyer, 1957-1969
+Statistics|Statistik|İstatistikler
+Lunar Log|Månelog|Ay günlüğü
+Old Signals|Gamle signaler|Eski sinyaller
+Campaign Records|Kampagner|Kariyer kayıtları
+Campaign|Kampagne|Kariyer
+Name This Campaign|Giv kampagnen et navn|Bu kariyere ad ver
+Delete This Campaign?|Slet denne kampagne?|Bu kariyer silinsin mi?
+LUNAR EXPLORATION PROGRAM|MÅNEPROGRAMMET|AY KEŞİF PROGRAMI
+Space is not your destination. It’s your responsibility.|Rummet er ikke dit mål. Det er dit ansvar.|Uzay varacağın yer değil. Senin sorumluluğun.
+Back|Tilbage|Geri
+READING CAMPAIGN RECORD|LÆSER KAMPAGNE|KARİYER KAYDI OKUNUYOR
+OPENING A NEW RECORD|ÅBNER NY KAMPAGNE|YENİ KAYIT AÇILIYOR
+Select Mission Mode|Vælg, hvordan du vil flyve|Oynama şeklini seç
+Video, Audio, Controls and Flight Settings|Billede, lyd, styring og flyvning|Görüntü, ses, kontrol ve uçuş ayarları
+Choose Where the Flight Begins|Vælg, hvor flyvningen begynder|Uçuşun nereden başlayacağını seç
+Review Previous Landings|Se tidligere landinger|Önceki inişlere bak
+# to Sign|# venter på underskrift|# imza bekliyor
+Certificates, Patches, Medals and Your Flight Suit|Certifikater, mærker, medaljer og din flyvedragt|Sertifikalar, armalar, madalyalar ve uçuş tulumun
+# New|# nye|# yeni
+# Letters Kept|# gemte breve|# mektup saklandı
+Photo Mode|Fototilstand|Fotoğraf modu
+Stop the Flight and Move the Camera Freely. Also F9|Stop flyvningen, og flyt kameraet frit. Også F9|Uçuşu durdur, kamerayı serbestçe gezdir. F9 da olur
+Watch Intro|Se introen|Açılış filmini izle
+Available When No Flight Is in Progress|Kan bruges, når ingen flyvning er i gang|Uçuş yokken kullanılabilir
+The Human Frontier, 1957 to 1969|The Human Frontier, 1957 til 1969|The Human Frontier, 1957-1969
+Nine Short Films From the Program|Ni korte film fra programmet|Programdan dokuz kısa film
+Real Missions From 1957 to 2026. Coming Soon|Virkelige missioner fra 1957 til 2026. Kommer senere|1957'den 2026'ya gerçek görevler. Yakında
+Exit Program|Afslut|Oyundan çık
+Return to Desktop|Tilbage til skrivebordet|Masaüstüne dön
+Resume Flight|Fortsæt flyvningen|Uçuşa dön
+Continue|Fortsæt|Devam et
+Return to the Flight in Progress|Tilbage til den igangværende flyvning|Süren uçuşa dön
+Begin at Powered Descent, 900 m|Begynd ved den motorstyrede nedstigning, 900 m|Motorlu alçalmadan başla, 900 m
+Available After Your First Landing|Åbner efter din første landing|İlk inişinden sonra açılır
+Continue Expedition|Fortsæt ekspeditionen|Sefere devam et
+From *, * Into the Mission|Fra *|Kaldığın yer: *
+New Expedition|Ny ekspedition|Yeni sefer
+Abandon This Flight and Start From the Launch Pad|Opgiv flyvningen, og begynd på affyringsrampen|Bu uçuşu bırak, fırlatma rampasından başla
+Leave Earth, Land on the Moon, Walk on It, and Come Home|Forlad Jorden, land på Månen, gå på den, og kom hjem|Dünya'dan ayrıl, Ay'a in, üzerinde yürü, eve dön
+Moon and Home|Månen og hjem|Ay ve ev
+Abandon This Flight and Start in Lunar Orbit|Opgiv flyvningen, og begynd i kredsløb om Månen|Bu uçuşu bırak, Ay yörüngesinden başla
+The Short Mission: Land on the Moon, Then Bring Your Crew Home|Den korte mission: Land på Månen, og bring besætningen hjem|Kısa görev: Ay'a in, sonra mürettebatını eve getir
+Moonbase|Månebase|Ay üssü
+Day #. # of 10 Buildings Work|Dag #. # ud af 10 bygninger kører|#. gün. 10 yapıdan # tanesi çalışıyor
+Print a Settlement From Lunar Soil. Land the Rest From Earth|Print en bosættelse af månestøv. Resten lander fra Jorden|Ay toprağından bir yerleşim bas. Gerisi Dünya'dan gelir
+Career|Karriere|Kariyer
+Ten Flights Through the Space Race, 1957 to 1969. # Complete|Ti flyvninger gennem rumkapløbet, 1957 til 1969. # gennemført|Uzay yarışında on uçuş, 1957-1969. #3 tamamlandı
+Single Mission|Enkelt mission|Tek görev
+Fly One Part of the Journey, or a Challenge|Flyv én del af rejsen eller en udfordring|Yolculuğun bir bölümünü ya da bir zorluğu uç
+Save, Load, or Start Another Campaign|Gem, indlæs, eller begynd en ny kampagne|Kaydet, yükle ya da yeni kariyer başlat
+Six Flights Where Something Is Already Wrong|Seks flyvninger, hvor noget allerede er galt|Bir şeylerin zaten ters gittiği altı uçuş
+Not Yet Written|Ikke skrevet endnu|Henüz yazılmadı
+New.|Nyt.|Yeni.
+Next Flight|Næste flyvning|Sıradaki uçuş
+# of # Found|# af # fundet|# / # bulundu
+No landing sites yet|Ingen landingssteder endnu|Henüz iniş yeri yok
+Finish a landing in the Expedition or Moon and Home|Gennemfør en landing i Ekspeditionen eller Månen og hjem|Seferde ya da Ay ve ev görevinde bir iniş tamamla
+Go Back. * # Samples * # m Walked * # m Driven|Tag tilbage|Geri dön
+Signal #|Signal #|Sinyal #
+Not found. Use the receiver on the surface|Ikke fundet. Brug modtageren på overfladen|Bulunamadı. Yüzeyde alıcıyı kullan
+In real history|I virkeligheden|Gerçek tarihte
+# of # flights|# af # flyvninger|# / # uçuş
+Moon landings|Månelandinger|Ay inişleri
+# of # tries|# af # forsøg|# / # deneme
+Softest landing|Blødeste landing|En yumuşak iniş
+Closest to the beacons|Tættest på pejlemærkerne|İşaretlere en yakın iniş
+Most fuel left|Mest brændstof tilbage|En çok kalan yakıt
+Launches to orbit|Opsendelser til kredsløb|Yörüngeye fırlatma
+Dockings|Sammenkoblinger|Kenetlenme
+Softest docking|Blødeste sammenkobling|En yumuşak kenetlenme
+Splashdowns|Landinger i havet|Denize iniş
+Gentlest re-entry|Blideste genindtræden|En yumuşak atmosfere giriş
+Lunar samples|Måneprøver|Ay örnekleri
+Walked on the Moon|Gået på Månen|Ay'da yürünen
+Faults handled|Løste fejl|Giderilen arıza
+Operation Dark Horizon: Authorized|Operation Dark Horizon: Godkendt|Dark Horizon Harekâtı: Onaylandı
+Classified|Fortroligt|Gizli
+Everything you built made this possible|Alt, du har bygget, gjorde det muligt|Kurduğun her şey bunu mümkün kıldı
+Where|Hvor|Nerede
+Why|Hvorfor|Neden
+A radio telescope that Earth's noise cannot reach, and ground nobody has seen up close|Et radioteleskop, som Jordens støj ikke kan nå, og en jord, ingen har set tæt på|Dünya'nın gürültüsünün ulaşamadığı bir radyo teleskobu ve kimsenin yakından görmediği bir zemin
+Your task|Din opgave|Görevin
+READY|KLAR|HAZIR
+Begin Mission|Begynd missionen|Göreve başla
+You Are Go|Du har grønt lys|Kalkışa hazırsın
+This flight|Denne flyvning|Bu uçuş
+Fiction, set in the alternate history of Aether9|Fiktion i Aether9s alternative historie|Kurgu, Aether9'un alternatif tarihinde geçer
+Situation|Situation|Durum
+Limits|Grænser|Sınırlar
+Best result|Bedste resultat|En iyi sonuç
+Flight Model|Flyvemodel|Uçuş modeli
+Abandon Flight and Begin|Opgiv flyvningen, og begynd|Uçuşu bırak ve başla
+Leave Earth. Explore the Unknown. Bring Your Crew Home.|Forlad Jorden. Udforsk det ukendte. Bring besætningen hjem.|Dünya'dan ayrıl. Bilinmeyeni keşfet. Mürettebatını eve getir.
+Continue Career|Fortsæt karrieren|Kariyere devam et
+See the Next Flight|Se den næste flyvning|Sıradaki uçuşa bak
+Next Mission|Næste mission|Sıradaki görev
+Choose Another Flight|Vælg en anden flyvning|Başka bir uçuş seç
+What You Have Proved, and What Is Left|Hvad du har bevist, og hvad der mangler|Neleri kanıtladın, neler kaldı
+Rank|Rang|Rütbe
+Earned|Opnået|Kazanıldı
+Open|Mangler|Açık
+Language|Sprog|Dil
+Menus, Screens and Instructions|Menuer, skærme og vejledning|Menüler, ekranlar ve yönergeler
+Subtitles In|Undertekster på|Altyazı dili
+Radio Captions. Turn Them On in Audio|Tekst til radioen. Slå den til under Lyd|Telsiz altyazısı. Ses bölümünden açılır
+Graphics Quality, Resolution and Window|Grafik, opløsning og vindue|Grafik kalitesi, çözünürlük ve pencere
+Volume and Radio Captions|Lydstyrke og tekst til radioen|Ses düzeyi ve telsiz altyazısı
+Controller and Keyboard|Controller og tastatur|Kumanda ve klavye
+Flight Model and Mission Guide|Flyvemodel og hjælp undervejs|Uçuş modeli ve görev rehberi
+Wear the Helmet, Visor Reflections and Effects|Hjelm på, spejlinger og effekter i visiret|Kaskı tak, vizör yansımaları ve etkileri
+Camera Keys, Speed, Distance and the Window Sight|Kamerataster, fart, afstand og sigtet i vinduet|Kamera tuşları, hız, uzaklık ve pencere nişangâhı
+The People and Tools Behind AETHER9|Menneskene og værktøjerne bag AETHER9|AETHER9'un arkasındaki insanlar ve araçlar
+Graphics Quality|Grafikkvalitet|Grafik kalitesi
+Lower This First If the Picture Is Not Smooth|Sænk den først, hvis billedet hakker|Görüntü akıcı değilse önce bunu düşür
+Resolution|Opløsning|Çözünürlük
+Confirm to Apply. Borderless Always Uses the Desktop Resolution|Bekræft for at bruge den. Uden ramme bruger altid skrivebordets opløsning|Uygulamak için onayla. Çerçevesiz pencere hep masaüstü çözünürlüğünü kullanır
+Window Mode|Vinduestype|Pencere türü
+Confirm to Apply|Bekræft for at bruge den|Uygulamak için onayla
+Frame Limit|Billedgrænse|Kare sınırı
+Limit the Frame Rate to Reduce Heat and Noise|Begræns billeder i sekundet for mindre varme og støj|Isıyı ve gürültüyü azaltmak için kare hızını sınırla
+VSync|VSync|VSync
+Removes Tearing. May Lower the Frame Rate|Fjerner flænger i billedet. Kan give færre billeder i sekundet|Görüntü yırtılmasını önler. Kare hızını düşürebilir
+Advanced|Avanceret|Gelişmiş
+Anti-Aliasing, Textures, Shadows, Effects and Post-Processing|Kantudjævning, teksturer, skygger og effekter|Kenar yumuşatma, dokular, gölgeler ve efektler
+Anti-Aliasing|Kantudjævning|Kenar yumuşatma
+Smoother Edges|Blødere kanter|Daha yumuşak kenarlar
+Texture Quality|Teksturkvalitet|Doku kalitesi
+Higher Uses More Graphics Memory|Højere bruger mere grafikhukommelse|Yükseği daha çok ekran belleği kullanır
+Shadow Quality|Skyggekvalitet|Gölge kalitesi
+Sharper Sunlight Edges|Skarpere kanter i sollyset|Güneş ışığında daha keskin kenarlar
+Effects Quality|Effektkvalitet|Efekt kalitesi
+Dust, Plasma and Spray|Støv, plasma og vandsprøjt|Toz, plazma ve su serpintisi
+Post-Processing|Efterbehandling|Son işlem
+Bloom, Grain and Lens Effects|Glød, korn og linseeffekter|Parlama, film dokusu ve mercek etkileri
+Also H on the Keyboard, or Press the Left Stick|Også H på tastaturet, eller tryk på venstre stik|Klavyede H ya da sol çubuğa bas
+Visor Reflections|Spejlinger i visiret|Vizör yansımaları
+The Cabin, Faintly Mirrored in the Glass|Kabinen, svagt spejlet i glasset|Camda hafifçe yansıyan kabin
+Visor Effects|Visireffekter|Vizör etkileri
+Scratches, Breath Fog and Glare|Ridser, dug og genskin|Çizikler, nefes buğusu ve ışık parlaması
+Camera Key|Kameratast|Kamera tuşu
+Next Camera. F1 to F5 and F7 Choose One Directly, B Returns to the Cockpit|Næste kamera. F1 til F5 og F7 vælger direkte, B går tilbage til cockpittet|Sonraki kamera. F1-F5 ve F7 doğrudan seçer, B kokpite döner
+Controller Button|Knap på controlleren|Kumanda düğmesi
+Next Camera. The Opposite Direction Returns to the Cockpit|Næste kamera. Den modsatte retning går tilbage til cockpittet|Sonraki kamera. Ters yön kokpite döner
+Camera Speed|Kamerafart|Kamera hızı
+Window and Outside Views. The Cockpit Has Its Own Look Speed|Vindue og udvendige kameraer. Cockpittet har sin egen fart|Pencere ve dış görünümler. Kokpitin kendi bakış hızı var
+Outside Distance|Afstand udenfor|Dış uzaklık
+Zoom With the Wheel, or Hold RB and Use the Right Stick|Zoom med hjulet, eller hold RB og brug højre stik|Tekerlekle ya da RB basılıyken sağ çubukla yaklaştır
+Transitions|Overgange|Geçişler
+Glide Between Views, or Cut|Glid mellem billederne, eller klip|Görünümler arasında kay ya da kes
+Window Sight|Sigte i vinduet|Pencere nişangâhı
+Guided Shows Everything, Standard the Essentials, Advanced Leaves the Glass Clear|Med hjælp viser alt, Standard det vigtigste, Avanceret lader glasset være frit|Rehberli her şeyi, Standart gerekenleri gösterir, Gelişmiş camı boş bırakır
+Master Volume|Samlet lydstyrke|Genel ses
+Overall Loudness|Hvor højt alt lyder|Her şeyin ses düzeyi
+Listening With|Du lytter med|Dinleme aygıtı
+Headphones Place Every Machine Around You|Hovedtelefoner placerer hver maskine omkring dig|Kulaklık her makineyi çevrende bir yere koyar
+Headphones|Hovedtelefoner|Kulaklık
+Speakers|Højttalere|Hoparlör
+Loud and Quiet|Højt og lavt|Yüksek ve alçak sesler
+Evening Softens the Loud Moments and Lifts the Quiet Ones|Aften dæmper det høje og løfter det lave|Akşam, yüksek anları yumuşatır, kısık anları açar
+Evening|Aften|Akşam
+Alarms|Alarmer|Alarmlar
+The Master Alarm. The Lamp Still Lights When This Is Off|Hovedalarmen. Lampen lyser stadig, når lyden er slukket|Ana alarm. Ses kapalıyken de lambası yanar
+Mission Radio|Missionsradio|Görev telsizi
+Calls From Mission Control|Kald fra kontrolcentret|Görev kontrolün konuşmaları
+Ambient|Omgivelser|Ortam
+Cabin, Suit and Station Air|Luft i kabine, dragt og station|Kabin, giysi ve istasyon havası
+Microphone, Languages and Voices|Mikrofon, sprog og stemmer|Mikrofon, diller ve sesler
+World Radio|Verdensradio|Dünya radyosu
+The Music Receiver. Open It in Flight With J|Musikmodtageren. Åbn den under flyvningen med J|Müzik alıcısı. Uçuşta J ile aç
+Mission Music|Missionsmusik|Görev müziği
+One Piece for Each Part of the Journey. Silence Is the Standard|Et stykke til hver del af rejsen. Stilhed er standard|Yolculuğun her bölümüne bir parça. Varsayılan sessizliktir
+Mission Music Level|Musikkens styrke|Görev müziğinin düzeyi
+Loudness of the Mission Music|Hvor højt missionsmusikken spiller|Görev müziği ne kadar yüksek çalsın
+Lower Music for the Mission|Dæmp musikken for missionen|Görev için müziği kıs
+Quieter During Launch and Landing. Off During an Alarm|Lavere under start og landing. Tavs under en alarm|Kalkış ve inişte kısılır. Alarmda susar
+Radio Era|Radioens tid|Radyo dönemi
+Historical Leaves Out Every Modern Station|Historisk udelader alle moderne stationer|Tarihî seçilirse modern istasyonlar çıkar
+Radio Captions|Tekst til radioen|Telsiz altyazısı
+Show Radio Calls as Text at the Bottom of the Screen|Vis radiokald som tekst nederst på skærmen|Telsiz konuşmalarını ekranın altında yazı olarak göster
+Flight Control|Flyvestyring|Uçuş kontrolü
+Assisted Levels Itself. Realistic Holds the Attitude. Precision Turns Slowly|Med hjælp retter sig selv op. Realistisk holder stillingen. Præcision drejer langsomt|Destekli kendini düzeltir. Gerçekçi duruşu korur. Hassas yavaş döner
+Thruster Response|Dysernes reaktion|İtici tepkisi
+How Fast the Ship Turns for the Same Stick|Hvor hurtigt skibet drejer ved samme udslag|Aynı çubuk hareketinde aracın dönme hızı
+Mission Guide|Missionshjælp|Görev rehberi
+Minimal: Cockpit Text and Radio. Full: Direction Arrows as Well|Lidt: tekst i cockpittet og radio. Fuld: også retningspile|Az: kokpit yazısı ve telsiz. Tam: yön okları da
+Cinematic Moments|Filmiske øjeblikke|Sinematik anlar
+Short Outside Views at Key Moments. Skip With Enter, Space or A|Korte billeder udefra på vigtige tidspunkter. Spring over med Enter, mellemrum eller A|Önemli anlarda kısa dış çekimler. Enter, boşluk ya da A ile geç
+Microphone|Mikrofon|Mikrofon
+Hold Right Ctrl, or LB and RB Together, and Ask. Nothing Leaves This Computer|Hold højre Ctrl, eller LB og RB sammen, og spørg. Intet forlader denne computer|Sağ Ctrl ya da LB ile RB basılıyken sor. Hiçbir şey bu bilgisayardan çıkmaz
+On, While You Hold the Button|Til, mens du holder knappen|Açık, düğme basılıyken
+Device|Enhed|Aygıt
+Which Microphone to Use|Hvilken mikrofon der bruges|Hangi mikrofon kullanılsın
+None Found|Ingen fundet|Bulunamadı
+Windows Standard|Windows' standard|Windows varsayılanı
+You Speak|Du taler|Senin dilin
+The Language of Your Questions. Windows Must Have It Installed|Sproget i dine spørgsmål. Windows skal have det installeret|Sorularının dili. Windows'ta kurulu olmalı
+Houston Speaks|Houston taler|Houston'ın dili
+The Language of the Answers|Sproget i svarene|Yanıtların dili
+Same as Your Question|Samme som spørgsmålet|Soruyla aynı
+Show the Words|Vis ordene|Yazıyı göster
+Your Question and the Answer as Text|Dit spørgsmål og svaret som tekst|Sorun ve yanıt yazı olarak
+Spoken Answers|Talte svar|Sesli yanıt
+Uses the Voices That Windows Has|Bruger de stemmer, som Windows har|Windows'taki sesleri kullanır
+Speaking Speed|Talehastighed|Konuşma hızı
+Five Is Normal|Fem er normalt|Beş normaldir
+Button Names|Knappernes navne|Düğme adları
+Automatic Follows the Controller That Is Plugged In|Automatisk følger den tilsluttede controller|Otomatik, takılı kumandaya uyar
+Vibration|Vibration|Titreşim
+Engine, Touchdown, Docking and Alarms|Motor, landing, sammenkobling og alarmer|Motor, yere değme, kenetlenme ve alarmlar
+Sticks|Stik|Çubuklar
+Swapped: Look With the Left Stick, Fly and Walk With the Right|Byttet: Se med venstre stik, flyv og gå med højre|Değişik: Sol çubukla bak, sağla uç ve yürü
+Dead Zone|Dødzone|Ölü bölge
+Raise This If the View Moves by Itself|Hæv den, hvis billedet bevæger sig af sig selv|Görüntü kendi kendine kayıyorsa artır
+Outer Dead Zone|Ydre dødzone|Dış ölü bölge
+Raise This If Full Stick Never Gives Full Speed|Hæv den, hvis fuldt udslag aldrig giver fuld fart|Çubuk sonuna gelince tam hız vermiyorsa artır
+Flight Stick|Flyvestik|Uçuş çubuğu
+Soft Is Finer Near the Center|Blød er finere nær midten|Yumuşak, ortaya yakınken daha hassastır
+Look Stick|Kigestik|Bakış çubuğu
+Turn Speed|Fart til siden|Yana bakış hızı
+Looking Left and Right With the Controller|Når du ser til siden med controlleren|Kumandayla sağa sola bakarken
+Look Up Speed|Fart op og ned|Yukarı bakış hızı
+Looking Up and Down With the Controller|Når du ser op og ned med controlleren|Kumandayla yukarı aşağı bakarken
+Invert Look|Omvendt blik|Ters bakış
+Up on the Stick Looks Down|Op på stikket ser ned|Çubuk yukarı gidince aşağı bakar
+Smoothing|Udjævning|Yumuşatma
+Adds a Small Delay. Off Is the Most Direct|Giver en lille forsinkelse. Fra er mest direkte|Küçük bir gecikme ekler. Kapalı en doğrudan olanıdır
+Trigger Start|Aftrækker, start|Tetik başlangıcı
+How Far a Trigger Moves Before It Counts|Hvor langt en aftrækker går, før den tæller|Tetik ne kadar basılınca sayılsın
+Trigger Full|Aftrækker, fuld|Tetik sonu
+Where a Trigger Counts as Fully Pressed|Hvornår en aftrækker tæller som trykket helt ind|Tetik nerede tam basılmış sayılsın
+Center the Sticks|Centrer stikkene|Çubukları ortala
+Let Go of Both Sticks, Then Confirm. Takes One Second|Slip begge stik, og bekræft. Det tager et sekund|İki çubuğu da bırak, sonra onayla. Bir saniye sürer
+Left Stick|Venstre stik|Sol çubuk
+Pitch and roll|Hæld og rul|Yunuslama ve yatış
+Yaw left / right|Drej til venstre / højre|Sola / sağa dönüş
+Throttle up / down|Mere / mindre gas|Gaz artır / azalt
+Silence master alarm|Sluk alarmen|Ana alarmı sustur
+Computer RSET / PRO|Computer RSET / PRO|Bilgisayar RSET / PRO
+Next computer readout|Næste visning på computeren|Bilgisayarın sonraki sayfası
+hold: world radio|hold: verdensradio|basılı tut: dünya radyosu
+Look at the computer|Se på computeren|Bilgisayara bak
+Panel mode: stick to choose, A to use, X for guards|Paneltilstand: stik vælger, A bruger, X åbner dæksler|Panel modu: çubukla seç, A ile kullan, X kapakları açar
+Next camera / cockpit|Næste kamera / cockpit|Sonraki kamera / kokpit
+choose|vælg|seç
+Helmet on or off / recentre view|Hjelm af eller på / centrer blikket|Kaskı tak, çıkar / görüntüyü ortala
+Pause|Pause|Duraklat
+Silence alarm and computer RSET|Sluk alarmen og computer RSET|Alarmı sustur ve bilgisayar RSET
+Computer PRO|Computer PRO|Bilgisayar PRO
+Look|Se|Bak
+Panel mode: click a switch, wheel turns a knob|Paneltilstand: klik på en kontakt, hjulet drejer en knap|Panel modu: şaltere tıkla, tekerlek düğmeyi çevirir
+Controller Settings|Controllerindstillinger|Kumanda ayarları
+Sticks, Triggers, Vibration and Button Names|Stik, aftrækkere, vibration og knapnavne|Çubuklar, tetikler, titreşim ve düğme adları
+Invert Pitch|Omvendt hæld|Ters yunuslama
+Reverse Forward and Back on the Flight Stick|Byt om på frem og tilbage på flyvestikket|Uçuş çubuğunda ileri ve geriyi değiştir
+Look Speed|Blikkets fart|Bakış hızı
+How Fast the View Turns|Hvor hurtigt billedet drejer|Görüntünün dönme hızı
+Layout|Oversigt|Düzen
+Show Controller or Keyboard|Vis controller eller tastatur|Kumandayı ya da klavyeyi göster
+Totals and Personal Records|I alt og personlige rekorder|Toplamlar ve kişisel rekorlar
+# Landing Sites. The Moon Keeps What You Leave|# landingssteder. Månen gemmer det, du efterlader|# iniş yeri. Ay, bıraktığını saklar
+No flights recorded yet|Ingen flyvninger endnu|Henüz uçuş kaydı yok
+Flights|Flyvninger|Uçuşlar
+Success|Vellykket|Başarılı
+Success #|Vellykket #|Başarılı #
+Hard #|Hårde #|Sert #
+Failed #|Mislykket #|Başarısız #
+Hard landing|Hård landing|Sert iniş
+Failed|Mislykket|Başarısız
+too fast|for hurtigt|çok hızlı
+sideways drift|drev til siden|yana kayma
+tilt|hældning|eğim
+fuel exhausted|brændstof opbrugt|yakıt bitti
+tipped over|væltede|devrildi
+hard splashdown|hårdt vandnedslag|sert deniz inişi
+Guided|Med hjælp|Rehberli
+Unassisted|Uden hjælp|Desteksiz
+Direction and design|Instruktion og design|Yönetim ve tasarım
+Systems, art and audio|Systemer, grafik og lyd|Sistemler, görsel ve ses
+Built with Claude (Anthropic)|Bygget med Claude (Anthropic)|Claude (Anthropic) ile yapıldı
+Menu artwork|Menubillede|Menü resmi
+AI-generated image, directed by SefBlood|AI-genereret billede, instrueret af SefBlood|Yapay zekâ üretimi resim, yöneten SefBlood
+Narrator and radio voices|Fortæller og radiostemmer|Anlatıcı ve telsiz sesleri
+Synthetic speech, Kokoro (Apache 2.0)|Syntetisk tale, Kokoro (Apache 2.0)|Yapay ses, Kokoro (Apache 2.0)
+Music|Musik|Müzik
+Written and recorded for Aether9 with VSCO 2 Community Edition samples (CC0). Bach and Debussy scores: Mutopia Project (CC0)|Skrevet og indspillet til Aether9 med VSCO 2 Community Edition (CC0). Noder af Bach og Debussy: Mutopia Project (CC0)|Aether9 için VSCO 2 Community Edition örnekleriyle (CC0) yazıldı ve kaydedildi. Bach ve Debussy notaları: Mutopia Project (CC0)
+Film pictures|Filmbilleder|Film görüntüleri
+AI-generated with Google Gemini, directed by SefBlood|AI-genereret med Google Gemini, instrueret af SefBlood|Google Gemini ile yapay zekâ üretimi, yöneten SefBlood
+Moon and Earth data|Data om Månen og Jorden|Ay ve Dünya verileri
+Archive models and pictures|Arkivmodeller og billeder|Arşiv modelleri ve resimler
+NASA 3D Resources, and drawings made for this game|NASA 3D Resources og tegninger lavet til spillet|NASA 3D Resources ve bu oyun için yapılan çizimler
+Typeface|Skrifttype|Yazı tipi
+Engine|Spilmotor|Oyun motoru
+Notice|Bemærk|Not
+The story is fictional. Historical Missions describes real flights|Historien er opdigtet. Historiske missioner beskriver virkelige flyvninger|Hikâye kurgudur. Tarihî görevler gerçek uçuşları anlatır
+Keyboard|Tastatur|Klavye
+On|Til|Açık
+Off|Fra|Kapalı
+Historical|Historisk|Tarihî
+Modern|Moderne|Modern
+Craft Levels Itself, Half Lunar Gravity, No Failures|Fartøjet retter sig selv op, halv månetyngde, ingen fejl|Araç kendini düzeltir, yarım Ay çekimi, arıza yok
+Real Lunar Gravity, You Hold the Attitude, No Random Failures|Rigtig månetyngde, du holder stillingen, ingen tilfældige fejl|Gerçek Ay çekimi, duruşu sen korursun, rastgele arıza yok
+Standard, Plus Random Failures and Navigation Error|Standard plus tilfældige fejl og navigationsfejl|Standart, ayrıca rastgele arızalar ve seyir hatası
+Most Recent Flights|De seneste flyvninger|Son uçuşlar
+Alternate Space History|Alternativ rumhistorie|Alternatif uzay tarihi
+Expedition|Ekspedition|Sefer
+Empty|Tom|Boş
+Mission|Mission|Görev
+Location|Sted|Yer
+Craft|Fartøj|Araç
+Waiting at *|Venter ved *|Bekliyor: *
+Day #, # of # buildings work|Dag #, # af # bygninger kører|#. gün, # / # yapı çalışıyor
+Not founded|Ikke grundlagt|Kurulmadı
+Landing sites|Landingssteder|İniş yerleri
+# of # flights, # %|# af # flyvninger, # %|# / # uçuş, % #
+Time flown|Flyvetid|Uçuş süresi
+Last recorded|Sidst gemt|Son kayıt
+Nothing Recorded Here|Intet gemt her|Burada kayıt yok
+Ready to Load|Klar til at indlæse|Yüklemeye hazır
+The Newest File Was Damaged. The Record Before It Is Used|Den nyeste fil var beskadiget. Den forrige bruges|En yeni dosya bozuktu. Bir önceki kayıt kullanılıyor
+Part of This Record Cannot Be Read. It Will Not Be Overwritten|En del af filen kan ikke læses. Den bliver ikke overskrevet|Bu kaydın bir bölümü okunamıyor. Üzerine yazılmayacak
+Recorded by a Newer Version of Aether9. Update the Game to Open It|Gemt af en nyere udgave af Aether9. Opdater spillet for at åbne den|Daha yeni bir Aether9 sürümüyle kaydedilmiş. Açmak için oyunu güncelle
+(Cannot Open)|(Kan ikke åbnes)|(Açılamıyor)
+(Current)|(Aktuel)|(Şu anki)
+The Campaign You Are Playing|Kampagnen, du spiller nu|Oynadığın kariyer
+Type a Name|Skriv et navn|Bir ad yaz
+Type on the Keyboard, or Choose a Name Below|Skriv på tastaturet, eller vælg et navn herunder|Klavyeden yaz ya da aşağıdan bir ad seç
+Use This Name|Brug navnet|Bu adı kullan
+Keep It|Behold den|Sakla
+Go Back Without Changing Anything|Gå tilbage uden at ændre noget|Hiçbir şeyi değiştirmeden geri dön
+Delete *|Slet *|Sil: *
+Career, Moonbase and Expedition. You Can Undo Until You Use This Slot Again|Karriere, månebase og ekspedition. Du kan fortryde, til du bruger pladsen igen|Kariyer, Ay üssü ve sefer. Bu yeri yeniden kullanana kadar geri alabilirsin
+Leaves This Flight. It Resumes From the Start of Its Current Stage|Forlader flyvningen. Den fortsætter fra begyndelsen af sit trin|Bu uçuştan çıkar. Uçuş bulunduğu aşamanın başından sürer
+Start New Campaign|Begynd en ny kampagne|Yeni kariyer başlat
+Your Other Campaigns Stay as They Are|Dine andre kampagner forbliver, som de er|Öbür kariyerlerin olduğu gibi kalır
+Undo Delete|Fortryd sletning|Silmeyi geri al
+Bring Back the Campaign Deleted From This Slot|Hent kampagnen tilbage, der blev slettet her|Bu yerden silinen kariyeri geri getir
+Set Damaged Files Aside|Læg beskadigede filer til side|Bozuk dosyaları ayır
+Keeps a Copy of Them, Then Opens What Can Still Be Read|Gemmer en kopi og åbner det, der kan læses|Kopyalarını saklar, sonra okunabileni açar
+Save Now|Gem nu|Şimdi kaydet
+This Flight Resumes From the Start of Its Current Stage|Flyvningen fortsætter fra begyndelsen af sit trin|Bu uçuş bulunduğu aşamanın başından sürer
+Everything Is Also Recorded Automatically|Alt gemmes også automatisk|Her şey kendiliğinden de kaydedilir
+Rename|Omdøb|Adını değiştir
+Give This Campaign Its Own Name|Giv kampagnen sit eget navn|Bu kariyere kendi adını ver
+Load This Campaign|Indlæs kampagnen|Bu kariyeri yükle
+The Current Campaign Is Saved First|Den aktuelle kampagne gemmes først|Önce şu anki kariyer kaydedilir
+Copy to an Empty Slot|Kopier til en tom plads|Boş bir yere kopyala
+Writes a Second Copy to Slot #|Skriver en kopi til plads #|#. yere ikinci bir kopya yazar
+No Empty Slot|Ingen tom plads|Boş yer yok
+Delete|Slet|Sil
+Not While You Are Flying in It|Ikke mens du flyver i den|İçinde uçarken olmaz
+Asks Once More Before Deleting|Spørger igen, før den slettes|Silmeden önce bir kez daha sorar
+Record good|Filen er i orden|Kayıt sağlam
+Recovered from backup|Hentet fra sikkerhedskopi|Yedekten kurtarıldı
+Damaged|Beskadiget|Bozuk
+Needs a newer version|Kræver en nyere udgave|Daha yeni sürüm gerekir
+Record #|Plads #|Kayıt #
+A deleted campaign can still be brought back.|En slettet kampagne kan stadig hentes tilbage.|Silinen bir kariyer hâlâ geri getirilebilir.
+No flights recorded.|Ingen flyvninger gemt.|Uçuş kaydı yok.
+Recorded and Checked|Gemt og kontrolleret|Kaydedildi ve denetlendi
+Could Not Save. Your Last Good Record Is Safe. Check the Free Disk Space|Kunne ikke gemme. Din seneste gode fil er i sikkerhed. Tjek pladsen på disken|Kaydedilemedi. Son sağlam kaydın güvende. Diskteki boş yere bak
+Copied|Kopieret|Kopyalandı
+Could Not Copy. Nothing Was Changed|Kunne ikke kopiere. Intet er ændret|Kopyalanamadı. Hiçbir şey değişmedi
+Could Not Delete|Kunne ikke slette|Silinemedi
+The Campaign Is Back|Kampagnen er tilbage|Kariyer geri geldi
+Nothing Could Be Brought Back|Intet kunne hentes tilbage|Geri getirilecek bir şey bulunamadı
+The Damaged Files Are Kept Separately|De beskadigede filer gemmes for sig|Bozuk dosyalar ayrı saklanıyor
+Nothing Was Changed|Intet er ændret|Hiçbir şey değişmedi
+Could Not Open This Record. Nothing Was Changed|Kunne ikke åbne filen. Intet er ændret|Bu kayıt açılamadı. Hiçbir şey değişmedi
+Approach|Indflyvning|Yaklaşma
+Visit|Besøg|Ziyaret
+Return|Hjemrejse|Dönüş
+Descent|Nedstigning|Alçalma
+Low|Lav|Düşük
+Medium|Mellem|Orta
+High|Høj|Yüksek
+Ultra|Ultra|Çok yüksek
+Full Screen|Fuld skærm|Tam ekran
+Borderless|Uden ramme|Çerçevesiz
+Window|Vindue|Pencere
+Minimal|Lidt|Az
+Full|Fuld|Tam
+Near|Tæt på|Yakın
+Normal|Normal|Normal
+Far|Langt væk|Uzak
+Cut|Klip|Kesme
+Smooth|Blød|Yumuşak geçiş
+By Flight Model|Som flyvemodellen|Uçuş modeline göre
+Automatic|Automatisk|Otomatik
+Standard|Standard|Standart
+Swapped|Byttet|Değişik
+Direct|Direkte|Doğrudan
+Soft|Blød|Yumuşak
+Very soft|Meget blød|Çok yumuşak
+Light|Let|Hafif
+Assisted|Med hjælp|Destekli
+Realistic|Realistisk|Gerçekçi
+Precision|Præcision|Hassas
+English|English|English
+Dansk|Dansk|Dansk
+Türkçe|Türkçe|Türkçe
+Xbox|Xbox|Xbox
+PlayStation|PlayStation|PlayStation

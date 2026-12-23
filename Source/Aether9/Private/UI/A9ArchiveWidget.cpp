@@ -2,6 +2,7 @@
 
 #include "UI/A9ArchiveWidget.h"
 
+#include "Language/A9Language.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Engine/Texture2D.h"
 #include "Fonts/CompositeFont.h"
@@ -91,7 +92,7 @@ struct UA9ArchiveWidget::FPen
 	float Text(float X, float Y, const FString& T, float Px, const FLinearColor& C, bool bMedium = false, int32 Spacing = 0, float Align = 0.f, float MaxW = 0.f) const
 	{
 		const FSlateFontInfo F = Font(Px, bMedium, Spacing);
-		FString Str = T;
+		FString Str = A9Language::T(T);
 		float W = Width(Str, F);
 		if (MaxW > 0.f && W > MaxW)
 		{

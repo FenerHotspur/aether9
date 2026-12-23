@@ -171,6 +171,7 @@ FString FA9TalkMind::Tell(EA9Topic T, EA9Tongue G, const FA9TalkFacts& F, bool b
 	case EA9Topic::Oxygen:
 		if (!F.bCraft) { bKnown = false; return NoCraft; }
 		return Put(Say(G, TEXT("Oxygen tank {1}, cabin air at {2} of normal. The pump is {3}."), TEXT("Ilttanken er på {1}, kabineluften på {2} af det normale. Pumpen {3}."), TEXT("Oksijen tankı {1}, kabin havası normalin {2} seviyesinde. Pompa {3}.")), { Pct(F.TankO2, G), Pct(F.CabinO2, G), F.bPump ? Say(G, TEXT("running"), TEXT("kører"), TEXT("çalışıyor")) : Say(G, TEXT("stopped"), TEXT("står stille"), TEXT("durdu")) })
+			+ (F.bPump && F.O2Hours > 0.f ? Put(Say(G, TEXT(" At this rate the tank lasts about {1} hours."), TEXT(" Med det forbrug rækker tanken til cirka {1} timer."), TEXT(" Bu tüketimle tank yaklaşık {1} saat yeter.")), { Num(F.O2Hours, 0, G) }) : FString())
 			+ (!F.bPump && !F.bBusB ? Say(G, TEXT(" The pump runs from bus B, and bus B is off."), TEXT(" Pumpen får strøm fra bus B, og bus B er slukket."), TEXT(" Pompa B barasından beslenir ve B barası kapalı.")) : TEXT(""));
 	case EA9Topic::Power:
 		if (!F.bCraft) { bKnown = false; return NoCraft; }
@@ -288,6 +289,14 @@ FA9TalkReply FA9TalkMind::Answer(const FString& Said, const FA9TalkFacts& F, TOp
 	LastWho = R.Who;
 	LastText = R.Text;
 	return R;
+}
+
+FA9TalkReply FA9TalkMind::Repeat(const FA9TalkReply& R, const FA9TalkFacts& F, EA9Tongue T)
+{
+	FA9TalkReply N = R;
+	N.Tongue = T;
+	N.Text = Tell(R.Topic, T, F, false, N.bKnown);
+	return N;
 }
 
 bool A9Talk::SelfTest(FString& Out)

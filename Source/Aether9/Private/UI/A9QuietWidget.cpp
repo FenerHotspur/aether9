@@ -2,6 +2,7 @@
 
 #include "UI/A9QuietWidget.h"
 
+#include "Language/A9Language.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Rendering/DrawElements.h"
@@ -24,8 +25,9 @@ int32 UA9QuietWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 	if (Alpha > 0.01f)
 	{
 		const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
-		auto Line = [&](const FString& T, int32 Size, double Y, const FLinearColor& C)
+		auto Line = [&](const FString& Raw, int32 Size, double Y, const FLinearColor& C)
 		{
+			const FString T = A9Language::T(Raw);
 			if (T.IsEmpty()) { return; }
 			const FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle("Light", Size);
 			const FVector2D W = Measure->Measure(T, F);

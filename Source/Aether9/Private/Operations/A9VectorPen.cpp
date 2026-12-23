@@ -2,6 +2,7 @@
 
 #include "Operations/A9VectorPen.h"
 
+#include "Language/A9Language.h"
 #include "CanvasItem.h"
 #include "Engine/Canvas.h"
 #include "Engine/Texture2D.h"
@@ -13,7 +14,20 @@ namespace
 #include "A9StrokeFont.inl"
 	};
 	constexpr float CapUnits = 21.f;
-	const FA9Stroke& StrokeOf(TCHAR C) { const int32 I = static_cast<int32>(C) - 32; return StrokeRows[I >= 0 && I < UE_ARRAY_COUNT(StrokeRows) ? I : 0]; }
+	/** Danca ve Türkçe harfler: temel harf ve üstüne ya da altına çizilen işaret. İşaret, harfin ortasına göre (yazı biriminde). */
+	struct FA9Accent { TCHAR Letter, Base; const char* Mark; };
+	const FA9Accent Accents[] = {
+		{ 0x00D6, TEXT('O'), "L9L; T9T;" }, { 0x00DC, TEXT('U'), "L9L; T9T;" }, { 0x0130, TEXT('I'), "P8P:" }, { 0x011E, TEXT('G'), "K8L:N;R;T:U8" }, { 0x00C7, TEXT('C'), "PUPXRYRZQ[N[" }, { 0x015E, TEXT('S'), "PUPXRYRZQ[N[" },
+		{ 0x00C5, TEXT('A'), "P<N;M9N7P6R7S9R;P<" }, { 0x00D8, TEXT('O'), "HUXA" } };
+	const FA9Accent* AccentOf(TCHAR C) { if (static_cast<int32>(C) < 128) { return nullptr; } const TCHAR U = C == 0x0131 ? TEXT('I') : FChar::ToUpper(C); for (const FA9Accent& A : Accents) { if (A.Letter == U) { return &A; } } return nullptr; }
+	/** Çevrilir; Æ iki harfle, noktasız ı büyük I ile çizilir. */
+	FString Shown(const FString& S)
+	{
+		FString R = A9Language::T(S);
+		R.ReplaceInline(TEXT("\u00C6"), TEXT("AE"), ESearchCase::CaseSensitive); R.ReplaceInline(TEXT("\u00E6"), TEXT("ae"), ESearchCase::CaseSensitive); R.ReplaceInline(TEXT("\u0131"), TEXT("I"), ESearchCase::CaseSensitive);
+		return R;
+	}
+	const FA9Stroke& StrokeOf(TCHAR C) { if (const FA9Accent* A = AccentOf(C)) { C = A->Base; } const int32 I = static_cast<int32>(C) - 32; return StrokeRows[I >= 0 && I < UE_ARRAY_COUNT(StrokeRows) ? I : 0]; }
 }
 
 int32 FA9VectorPen::Num() const { return List.Num(); }
@@ -88,7 +102,7 @@ void FA9VectorPen::Fill(float X, float Y, float W, float H, const FLinearColor& 
 float FA9VectorPen::Wide(const FString& T, float Size)
 {
 	float W = 0.f;
-	for (const TCHAR C : T) { W += StrokeOf(C).Wide; }
+	for (const TCHAR C : Shown(T)) { W += StrokeOf(C).Wide; }
 	return W * Size / CapUnits;
 }
 
@@ -98,7 +112,7 @@ float FA9VectorPen::Text(const FString& T, float X, float Y, float Size, const F
 	if (Align) { X -= Align == 1 ? All * 0.5f : All; }
 	uint32 Seed = GetTypeHash(T);
 	auto Rnd = [&Seed, Shake]() { Seed = Seed * 1664525u + 1013904223u; return (static_cast<float>(Seed >> 16) / 65535.f - 0.5f) * Shake; };
-	for (const TCHAR Ch : T)
+	for (const TCHAR Ch : Shown(T))
 	{
 		const FA9Stroke& G = StrokeOf(Ch);
 		const FVector2D J(Rnd() * 0.6f, Rnd());
@@ -114,6 +128,20 @@ float FA9VectorPen::Text(const FString& T, float X, float Y, float Size, const F
 			bDown = true;
 			P += 2;
 		}
+		if (const FA9Accent* A = AccentOf(Ch))
+		{
+			bDown = false;
+			const float Mid = X + G.Wide * 0.5f * K;
+			for (const char* P = A->Mark; *P; )
+			{
+				if (*P == ' ') { bDown = false; ++P; continue; }
+				const FVector2D Q = FVector2D(Mid + (P[0] - 80) * K, Y + (P[1] - 64) * K) + J;
+				if (bDown) { Line(Last, Q, C, W); }
+				Last = Q;
+				bDown = true;
+				P += 2;
+			}
+		}
 		X += G.Wide * K;
 	}
 	return All;
@@ -122,7 +150,7 @@ float FA9VectorPen::Text(const FString& T, float X, float Y, float Size, const F
 float FA9VectorPen::Wrap(const FString& T, float X, float Y, float Room, float Size, float Step, const FLinearColor& C, float Shake)
 {
 	TArray<FString> Words;
-	T.ParseIntoArray(Words, TEXT(" "));
+	A9Language::T(T).ParseIntoArray(Words, TEXT(" "));
 	FString L;
 	for (const FString& Q : Words)
 	{

@@ -2,6 +2,7 @@
 
 #include "UI/A9BaseBoardWidget.h"
 
+#include "Language/A9Language.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
@@ -17,8 +18,9 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 	const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
 	const FLinearColor Ivory(0.86f, 0.84f, 0.76f), Dim(0.50f, 0.50f, 0.47f), Amber(1.f, 0.60f, 0.20f);
 	auto Box = [&](double X, double Y, double W, double H, const FLinearColor& C) { FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(FVector2f(W, H), FSlateLayoutTransform(FVector2f(X, Y))), White, ESlateDrawEffect::None, C); };
-	auto Text = [&](const FString& T, int32 Size, double X, double Y, const FLinearColor& C, const TCHAR* Face = TEXT("Regular"), int32 Align = 0)
+	auto Text = [&](const FString& Raw, int32 Size, double X, double Y, const FLinearColor& C, const TCHAR* Face = TEXT("Regular"), int32 Align = 0)
 	{
+		const FString T = A9Language::T(Raw);
 		if (T.IsEmpty()) { return 0.0; }
 		const FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle(Face, FMath::Max(8, FMath::RoundToInt(Size * K)));
 		const FVector2D W = Measure->Measure(T, F);
@@ -61,7 +63,7 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 		const bool bHead = Line.StartsWith(TEXT("#"));
 		// Uzun satırı sözcüklerden böl.
 		TArray<FString> Words;
-		(bHead ? Line.Mid(1) : Line).ParseIntoArray(Words, TEXT(" "));
+		A9Language::T(bHead ? Line.Mid(1) : Line).ParseIntoArray(Words, TEXT(" "));
 		FString Now;
 		const FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle(TEXT("Regular"), FMath::Max(8, FMath::RoundToInt((bHead ? 19 : 15) * K)));
 		auto Flush = [&]() { Text(Now, bHead ? 19 : 15, L + LW + 48 * K, Y, bHead ? Ivory : FLinearColor(0.66f, 0.65f, 0.60f)); Y += (bHead ? 36 : 27) * K; Now.Reset(); };

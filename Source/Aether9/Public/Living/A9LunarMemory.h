@@ -8,6 +8,7 @@
 #include "Horizon/A9HorizonSim.h"
 #include "Moonbase/A9BaseSim.h"
 #include "Station/A9StationSim.h"
+#include "Talk/A9TalkMind.h"
 #include "A9LunarMemory.generated.h"
 
 USTRUCT()
@@ -66,6 +67,8 @@ struct AETHER9_API FA9LunarMemoryRecord
 	UPROPERTY() FA9StationRecord Station;
 	/** Dark Horizon ve Ares Gate programları. */
 	UPROPERTY() FA9HorizonRecord Horizon;
+	/** Houston'ın aklında kalan olaylar: dilden bağımsız, en çok 24. */
+	UPROPERTY() TArray<FA9TalkNote> Talk;
 };
 
 UCLASS()
