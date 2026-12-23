@@ -114,7 +114,16 @@ void AA9BaseSite::TickCrew(float Dt)
 		if (C.At >= 0)
 		{
 			// Mühendis: arızalı yapının başında durunca onarır (yedek parça kuralı oyuncununkiyle aynıdır).
-			if (i == 0 && B.Buildings[C.At].Fault)
+			if (i == 0 && !B.Buildings[C.At].Fault && A9Base::WearOf(B, C.At) >= A9Base::WearNotice && B.Parts >= 0.25f)
+			{
+				// Belirti çıktıysa bozulmadan bakımını yapar.
+				C.Fix += Dt;
+				if (C.Fix < RepairSeconds * 0.6f) { continue; }
+				C.Fix = 0.f;
+				FString Why;
+				if (A9Base::Service(B, C.At, Why)) { Tell(FString::Printf(TEXT("Mira: %s"), *Why), 6.f); Save(true); }
+			}
+			else if (i == 0 && B.Buildings[C.At].Fault)
 			{
 				C.Fix += Dt;
 				if (C.Fix > RepairSeconds)
@@ -134,7 +143,8 @@ void AA9BaseSite::TickCrew(float Dt)
 		C.Stay -= Dt;
 		C.NoParts -= Dt;
 		int32 Job = -1;
-		if (i == 0 && C.NoParts <= 0.f) { for (int32 k = 0; k < A9Base::N; ++k) { if (B.Buildings[k].Fault && A9Base::Running(B, static_cast<EA9Building>(k)) && k != C.At) { Job = k; break; } } }
+		if (i == 0 && C.NoParts <= 0.f) { for (int32 k = 0; k < A9Base::N; ++k) { if (B.Buildings[k].Fault && A9Base::Running(B, static_cast<EA9Building>(k)) && k != C.At) { Job = k; break; } }
+			for (int32 k = 0; Job < 0 && k < A9Base::N; ++k) { if (k != C.At && k != static_cast<int32>(EA9Building::Landing) && A9Base::Running(B, static_cast<EA9Building>(k)) && A9Base::WearOf(B, k) >= A9Base::WearNotice && B.Parts >= 0.25f) { Job = k; } } }
 		if (C.Stay > 0.f && Job < 0) { continue; }
 		CrewNext(i, Job);
 	}

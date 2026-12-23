@@ -864,6 +864,7 @@ FString AA9BaseSite::Prompt(const FVector& P) const
 		if (FVector::Dist2D(L, Service(i)) > 230.0) { continue; }
 		if (TestJob == i) { return FString::Printf(TEXT("TEST RUNNING %.0f%%"), TestT / TestSeconds * 100.f); }
 		if (X.Fault) { return FString::Printf(TEXT("E: Repair   %s"), A9Base::FaultText(X.Fault)); }
+		if (Is(X, EA9BuildState::Running) && A9Base::WearOf(B, i) >= 0.4f) { return FString::Printf(TEXT("E: Service   %s worn %.0f%%"), A9Base::PartName(i), A9Base::WearOf(B, i) * 100.f); }
 		if (Is(X, EA9BuildState::Shell)) { const FString W = A9Base::CanUnpack(B, i); return W.IsEmpty() ? FString(TEXT("E: Bring the equipment in")) : W; }
 		if (Is(X, EA9BuildState::Fitted)) { return bReel ? TEXT("E: Connect the cable") : TEXT("Bring a cable from POWER-03"); }
 		if (Is(X, EA9BuildState::Connected)) { return S.bPressurised ? TEXT("E: Pressure test") : TEXT("E: System test"); }
@@ -939,6 +940,7 @@ bool AA9BaseSite::Use(const FVector& P)
 		}
 		if (FVector::Dist2D(L, Service(i)) > 230.0 || TestJob == i) { continue; }
 		if (X.Fault) { FString Why; if (A9Base::Repair(B, i, Why)) { Sound(TEXT("SW_EX_Kayit"), 0.4f); } Tell(Why, 5.f); Save(true); return true; }
+		if (Is(X, EA9BuildState::Running) && A9Base::WearOf(B, i) >= 0.4f) { FString Why; if (A9Base::Service(B, i, Why)) { Sound(TEXT("SW_EX_Kayit"), 0.4f); } Tell(Why, 5.f); Save(true); return true; }
 		if (Is(X, EA9BuildState::Shell))
 		{
 			if (!A9Base::Unpack(B, i)) { Tell(A9Base::CanUnpack(B, i), 4.f); return true; }

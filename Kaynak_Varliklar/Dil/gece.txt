@@ -105,3 +105,17 @@ HEIGHT # M      DOWN # M/S      SIDE # M/S      TO THE MARK # M|højde # m      
 W A S D: tilt      Up / Down: slower / faster      B: give it back to the computer|W A S D: vip      Op / Ned: langsommere / hurtigere      B: giv den tilbage til computeren|W A S D: eğ      Yukarı / Aşağı: yavaş / hızlı      B: bilgisayara geri ver
 * ON FINAL APPROACH      # M      # M/S|* på vej ind      # m      # m/s|* son yaklaşmada      # m      # m/s
 * does not fit in the *|* kan ikke være i *|*, * aracına sığmıyor
+; Aşınma ve bakım
+*: the door seals need service soon|*: dørpakningerne skal snart efterses|*: kapı contaları yakında bakım istiyor
+*: the solar arrays need service soon|*: solpanelerne skal snart efterses|*: güneş panelleri yakında bakım istiyor
+*: the dish bearings need service soon|*: parabolens lejer skal snart efterses|*: çanak yatakları yakında bakım istiyor
+*: the drive units need service soon|*: drivenhederne skal snart efterses|*: tahrik birimleri yakında bakım istiyor
+door seals|dørpakninger|kapı contaları
+solar arrays|solpaneler|güneş panelleri
+dish bearings|parabolens lejer|çanak yatakları
+drive units|drivenheder|tahrik birimleri
+E: Service   * worn #%|E: Eftersyn   * slidt #%|E: Bakım   * aşınma %#
+service due|skal efterses|bakım zamanı
+Nothing to service|Intet at efterse|Bakım isteyen bir şey yok
+Needs a quarter of a spare part. Order more from Earth|Kræver en kvart reservedel. Bestil flere fra Jorden|Çeyrek yedek parça ister. Dünya'dan sipariş et
+*: * serviced|*: * er efterset|*: * bakımı yapıldı

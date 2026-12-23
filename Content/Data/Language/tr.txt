@@ -234,6 +234,19 @@ HEIGHT # M      DOWN # M/S      SIDE # M/S      TO THE MARK # M	yükseklik # m  
 W A S D: tilt      Up / Down: slower / faster      B: give it back to the computer	W A S D: eğ      Yukarı / Aşağı: yavaş / hızlı      B: bilgisayara geri ver
 * ON FINAL APPROACH      # M      # M/S	* son yaklaşmada      # m      # m/s
 * does not fit in the *	*, * aracına sığmıyor
+*: the door seals need service soon	*: kapı contaları yakında bakım istiyor
+*: the solar arrays need service soon	*: güneş panelleri yakında bakım istiyor
+*: the dish bearings need service soon	*: çanak yatakları yakında bakım istiyor
+*: the drive units need service soon	*: tahrik birimleri yakında bakım istiyor
+door seals	kapı contaları
+solar arrays	güneş panelleri
+dish bearings	çanak yatakları
+drive units	tahrik birimleri
+E: Service   * worn #%	E: Bakım   * aşınma %#
+service due	bakım zamanı
+Nothing to service	Bakım isteyen bir şey yok
+Needs a quarter of a spare part. Order more from Earth	Çeyrek yedek parça ister. Dünya'dan sipariş et
+*: * serviced	*: * bakımı yapıldı
 Smooth dark ground	Düz, koyu zemin
 Old mare soil	Eski deniz toprağı
 Billions of years of small impacts ground the lava here to powder.	Milyarlarca yıllık küçük çarpmalar buradaki lavı toza çevirdi.

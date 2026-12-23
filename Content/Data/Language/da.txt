@@ -234,6 +234,19 @@ HEIGHT # M      DOWN # M/S      SIDE # M/S      TO THE MARK # M	højde # m      
 W A S D: tilt      Up / Down: slower / faster      B: give it back to the computer	W A S D: vip      Op / Ned: langsommere / hurtigere      B: giv den tilbage til computeren
 * ON FINAL APPROACH      # M      # M/S	* på vej ind      # m      # m/s
 * does not fit in the *	* kan ikke være i *
+*: the door seals need service soon	*: dørpakningerne skal snart efterses
+*: the solar arrays need service soon	*: solpanelerne skal snart efterses
+*: the dish bearings need service soon	*: parabolens lejer skal snart efterses
+*: the drive units need service soon	*: drivenhederne skal snart efterses
+door seals	dørpakninger
+solar arrays	solpaneler
+dish bearings	parabolens lejer
+drive units	drivenheder
+E: Service   * worn #%	E: Eftersyn   * slidt #%
+service due	skal efterses
+Nothing to service	Intet at efterse
+Needs a quarter of a spare part. Order more from Earth	Kræver en kvart reservedel. Bestil flere fra Jorden
+*: * serviced	*: * er efterset
 Smooth dark ground	Jævn, mørk jord
 Old mare soil	Gammel havjord
 Billions of years of small impacts ground the lava here to powder.	Milliarder af år med små nedslag har malet lavaen til pulver.

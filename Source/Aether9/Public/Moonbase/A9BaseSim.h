@@ -95,6 +95,8 @@ struct AETHER9_API FA9BaseBuilding
 	UPROPERTY() float PressureKpa = 0.f;
 	UPROPERTY() float TempC = -20.f;
 	UPROPERTY() uint8 Fault = 0;             // EA9Fault
+	/** Yıpranan parçanın aşınması; 1 olunca arıza çıkar. Bakım sıfırlar. */
+	UPROPERTY() float Wear = 0.f;
 	UPROPERTY() bool bCabled = false;
 };
 
@@ -232,6 +234,13 @@ namespace A9Base
 	AETHER9_API FString NextStep(const FA9BaseRecord& B);
 	AETHER9_API const TCHAR* StateText(uint8 S);
 	AETHER9_API const TCHAR* FaultText(uint8 F);
+	/** Arızalar şansla değil aşınmayla gelir: bu yapıda hangi parça aşınır ve ne kadar aşındı (güneş dizisinde toz). */
+	AETHER9_API EA9Fault FaultKind(int32 Building);
+	AETHER9_API const TCHAR* PartName(int32 Building);
+	AETHER9_API float WearOf(const FA9BaseRecord& B, int32 Building);
+	/** Arıza çıkmadan bakım. Dolu dönüş metni OutWhy. */
+	AETHER9_API bool Service(FA9BaseRecord& B, int32 Building, FString& OutWhy);
+	constexpr float WearNotice = 0.70f, DustFault = 0.35f;
 	AETHER9_API const TCHAR* CargoText(uint8 S);
 	/** On yapıyı da kuran hızlı oyun: kazanılabilir mi, kütle ve bütçe tutarlı mı? */
 	AETHER9_API bool SelfTest(FString& OutText);

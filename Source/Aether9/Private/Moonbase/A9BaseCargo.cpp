@@ -482,7 +482,7 @@ void AA9BaseSite::FillPanel()
 		{
 			const FA9BaseBuilding& X = B.Buildings[i];
 			if (!A9Base::Running(B, static_cast<EA9Building>(i))) { continue; }
-			Add(FString::Printf(TEXT("%s   %s"), A9Base::Buildings()[i].Code, X.Fault ? A9Base::FaultText(X.Fault) : (A9Base::Powered(B, static_cast<EA9Building>(i)) ? TEXT("works") : TEXT("waits for power"))), A9Base::Buildings()[i].bPressurised ? FString::Printf(TEXT("%.1f kPa   %.0f C"), X.PressureKpa, X.TempC) : FString::Printf(TEXT("equipment %.0f%%"), X.Condition * 100.f), !X.Fault, i);
+			Add(FString::Printf(TEXT("%s   %s"), A9Base::Buildings()[i].Code, X.Fault ? A9Base::FaultText(X.Fault) : (A9Base::Powered(B, static_cast<EA9Building>(i)) ? (A9Base::WearOf(B, i) >= A9Base::WearNotice ? TEXT("service due") : TEXT("works")) : TEXT("waits for power"))), A9Base::Buildings()[i].bPressurised ? FString::Printf(TEXT("%.1f kPa   %.0f C"), X.PressureKpa, X.TempC) : FString::Printf(TEXT("equipment %.0f%%"), X.Condition * 100.f), !X.Fault, i);
 		}
 		if (R.Num() == 0) { Add(TEXT("Nothing works yet"), TEXT(""), false, -1); }
 		if (A9Base::Running(B, EA9Building::Power)) { Add(TEXT("When power is short"), A9Base::NightName(B.NightFirst), true, 600); }

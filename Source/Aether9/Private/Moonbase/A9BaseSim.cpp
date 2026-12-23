@@ -431,6 +431,13 @@ void A9Base::Touchdown(FA9BaseRecord& B, const FVector& Where, float Ms, float M
 	FA9CargoFlight& F = B.Flight;
 	F.Target = Where;
 	F.TouchdownMs = Ms;
+	// Motorun kaldırdığı toz güneş dizisine konar: yakın iniş pahalıdır, iniş alanı ve toz duvarı bunu büyük ölçüde önler.
+	if (Running(B, EA9Building::Power))
+	{
+		const float Away = static_cast<float>(FVector::Dist2D(Where, B.Buildings[static_cast<int32>(EA9Building::Power)].At)) * 0.01f;
+		const bool bPad = Running(B, EA9Building::Landing) && FVector::Dist2D(Where, B.Buildings[static_cast<int32>(EA9Building::Landing)].At) < 1500.0;
+		B.ArrayDust = FMath::Min(0.6f, B.ArrayDust + 0.06f * FMath::Clamp(1.f - Away / 300.f, 0.f, 1.f) * (bPad ? 0.2f : 1.f));
+	}
 	F.MissM = MissM;
 	F.Hours = 0.f;
 	if (Ms > 7.f || Tilt > 25.f)
@@ -484,6 +491,7 @@ bool A9Base::Repair(FA9BaseRecord& B, int32 I, FString& Why)
 	else if (F == EA9Fault::Leak || F == EA9Fault::Wear) { B.Parts -= 1.f; }
 	if (F == EA9Fault::Dust) { B.ArrayDust = 0.f; }
 	X.Fault = 0;
+	X.Wear = 0.f;
 	X.Integrity = 1.f;
 	X.Condition = FMath::Max(X.Condition, 0.95f);
 	++B.Repairs;
@@ -609,24 +617,60 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		}
 		// ---- arıza
 		if (Running(B, EA9Building::Power)) { B.ArrayDust = FMath::Min(0.6f, B.ArrayDust + (B.Industry.Works.Slabs >= A9Works::PathSlabs ? 0.0001f : 0.00025f) * H); }
-		if (B.Hours >= B.NextFault)
+		for (int32 i = 0; i < N; ++i)
 		{
-			FRandomStream R(7919 + B.Events * 104729);
-			B.NextFault = static_cast<float>(B.Hours) + R.FRandRange(bGarage ? 170.f : 110.f, 260.f);
-			TArray<int32> Can;
-			for (int32 i = 0; i < N; ++i) { if (Running(B, static_cast<EA9Building>(i)) && B.Buildings[i].Fault == 0 && i != static_cast<int32>(EA9Building::Landing)) { Can.Add(i); } }
-			++B.Events;
-			if (Can.Num())
+			FA9BaseBuilding& X = B.Buildings[i];
+			if (X.Fault || !Running(B, static_cast<EA9Building>(i)) || i == static_cast<int32>(EA9Building::Landing)) { continue; }
+			const float Was = X.Wear;       // POWER-03 için en son görülen toz
+			if (i != static_cast<int32>(EA9Building::Power))
 			{
-				const int32 i = Can[R.RandRange(0, Can.Num() - 1)];
-				const EA9Fault Kind = i == static_cast<int32>(EA9Building::Power) ? EA9Fault::Dust : (i == static_cast<int32>(EA9Building::Comms) ? EA9Fault::Drift : (Buildings()[i].bPressurised ? EA9Fault::Leak : EA9Fault::Wear));
-				B.Buildings[i].Fault = static_cast<uint8>(Kind);
-				if (Kind == EA9Fault::Dust) { B.ArrayDust = FMath::Max(B.ArrayDust, 0.35f); }
-				if (Kind == EA9Fault::Wear) { B.Buildings[i].Condition = 0.6f; }
+				// Ömür yapıdan yapıya ve onarımdan onarıma değişir; bakımsız donanım, don ve garajsız iş hızlandırır.
+				const float Life = 1500.f * (0.75f + 0.5f * FMath::Frac(0.618034f * (i * 7 + B.Repairs * 3 + 1)));
+				X.Wear += H / Life * (1.f + 3.f * (1.f - X.Condition)) * (X.TempC < 0.f ? 2.f : 1.f) * (bGarage ? 0.7f : 1.f);
+			}
+			const float Now = WearOf(B, i);
+			X.Wear = Now;
+			if (Was < WearNotice && Now >= WearNotice) { BaseLog(B, &Out, FString::Printf(TEXT("%s: the %s need service soon"), Buildings()[i].Code, PartName(i))); }
+			if (Now >= 1.f)
+			{
+				const EA9Fault Kind = FaultKind(i);
+				X.Fault = static_cast<uint8>(Kind);
+				++B.Events;
+				if (Kind == EA9Fault::Wear) { X.Condition = FMath::Min(X.Condition, 0.6f); }
 				BaseLog(B, &Out, FString::Printf(TEXT("%s: %s"), Buildings()[i].Code, FaultText(static_cast<uint8>(Kind))));
 			}
 		}
 	}
+}
+
+EA9Fault A9Base::FaultKind(int32 I)
+{
+	return I == static_cast<int32>(EA9Building::Power) ? EA9Fault::Dust : (I == static_cast<int32>(EA9Building::Comms) ? EA9Fault::Drift : (Buildings()[I].bPressurised ? EA9Fault::Leak : EA9Fault::Wear));
+}
+
+const TCHAR* A9Base::PartName(int32 I)
+{
+	static const TCHAR* T[] = { TEXT("parts"), TEXT("door seals"), TEXT("solar arrays"), TEXT("dish bearings"), TEXT("drive units") };
+	return T[static_cast<int32>(FaultKind(I))];
+}
+
+float A9Base::WearOf(const FA9BaseRecord& B, int32 I)
+{
+	if (!B.Buildings.IsValidIndex(I)) { return 0.f; }
+	return I == static_cast<int32>(EA9Building::Power) ? B.ArrayDust / DustFault : B.Buildings[I].Wear;
+}
+
+bool A9Base::Service(FA9BaseRecord& B, int32 I, FString& Why)
+{
+	if (!Running(B, static_cast<EA9Building>(I)) || B.Buildings[I].Fault) { Why = TEXT("Nothing to service"); return false; }
+	const bool bDust = I == static_cast<int32>(EA9Building::Power);
+	if (!bDust && B.Parts < 0.25f) { Why = TEXT("Needs a quarter of a spare part. Order more from Earth"); return false; }
+	if (bDust) { B.ArrayDust = 0.f; } else { B.Parts -= 0.25f; }
+	B.Buildings[I].Wear = 0.f;
+	B.Buildings[I].Condition = FMath::Min(1.f, B.Buildings[I].Condition + 0.1f);
+	Why = FString::Printf(TEXT("%s: %s serviced"), Buildings()[I].Code, PartName(I));
+	BaseLog(B, nullptr, Why);
+	return true;
 }
 
 const TCHAR* A9Base::FaultText(uint8 F)
@@ -727,8 +771,8 @@ bool A9Base::SelfTest(FString& Out)
 	{
 		FA9BaseRecord Nt = B;
 		TArray<FString> E;
-		for (FA9BaseBuilding& X : Nt.Buildings) { X.Fault = 0; X.Condition = 1.f; }
-		Nt.NextFault = 1.0e9f; Nt.ArrayDust = 0.f; Nt.BatteryKwh = 400.f; Nt.Oxygen = 300.f; Nt.Water = 500.f; Nt.Food = 200.f; Nt.Budget = 1000.f;
+		for (FA9BaseBuilding& X : Nt.Buildings) { X.Fault = 0; X.Wear = 0.f; X.Condition = 1.f; }
+		Nt.ArrayDust = 0.f; Nt.BatteryKwh = 400.f; Nt.Oxygen = 300.f; Nt.Water = 500.f; Nt.Food = 200.f; Nt.Budget = 1000.f;
 		Nt.Industry.LabSite = -1; Nt.bSaving = false; Nt.Flight.State = 0;
 		int32 Wait = 0;
 		while (SunShare(Nt) > 0.f && ++Wait < 1500) { Tick(Nt, 0.5f, E); Nt.Flight.State = 0; }
@@ -751,6 +795,33 @@ bool A9Base::SelfTest(FString& Out)
 		const bool bNight = Hours > 680 && Hours < 720 && Low > 60.f && bWarm && bHeld && Breath > 25.f && Breath < 60.f && !bLab0 && bGreen && bOxy && People(Nt) == 4;
 		if (!bNight) { UE_LOG(LogA9Base, Warning, TEXT("[A9] GECE sınaması: %d yarım saat, akü en az %.0f, ılık %d, tutuldu %d, oksijen %.1f, lab %d sera %d oks %d kişi %d"), Hours, Low, bWarm, bHeld, Breath, bLab0, bGreen, bOxy, People(Nt)); }
 		bOk &= bNight;
+	}
+	// Aşınma: önce belirti, sonra arıza; bakım yapılınca arıza çıkmaz; bakımsız yapı daha çabuk bozulur; yakın iniş toz kaldırır.
+	{
+		auto Run = [](float Condition, bool bCare, int32& OutNotices)
+		{
+			FA9BaseRecord W; Init(W);
+			for (const EA9Building X : { EA9Building::Power, EA9Building::Habitat }) { FA9BaseBuilding& Y = W.Buildings[static_cast<int32>(X)]; Y.State = static_cast<uint8>(EA9BuildState::Running); Y.PressureKpa = WorkKpa; Y.TempC = 21.f; Y.Condition = Condition; }
+			W.Oxygen = 1000.f; W.BatteryKwh = 400.f; W.Parts = 20.f;
+			OutNotices = 0;
+			for (int32 h = 0; h < 6000; ++h)
+			{
+				TArray<FString> E; Tick(W, 0.5f, E);
+				for (const FString& T : E) { OutNotices += T.Contains(TEXT("HAB-01")) && T.Contains(TEXT("service soon")) ? 1 : 0; }
+				if (W.Buildings[0].Fault) { return h; }
+				FString Y;
+				if (bCare) { for (int32 i = 0; i < N; ++i) { if (Running(W, static_cast<EA9Building>(i)) && WearOf(W, i) >= WearNotice) { Service(W, i, Y); } } }
+			}
+			return 6000;
+		};
+		int32 n0 = 0, n1 = 0, n2 = 0;
+		const int32 Good = Run(1.f, false, n0), Poor = Run(0.6f, false, n1), Cared = Run(1.f, true, n2);
+		FA9BaseRecord D; Init(D); D.Buildings[static_cast<int32>(EA9Building::Power)].State = static_cast<uint8>(EA9BuildState::Running);
+		Touchdown(D, FVector(5000.0, 0, 0), 1.f, 0.f, 0.f); const float Near = D.ArrayDust; D.ArrayDust = 0.f;
+		Touchdown(D, FVector(40000.0, 0, 0), 1.f, 0.f, 0.f);
+		const bool bWear = n0 == 1 && n1 == 1 && Poor < Good && Cared == 6000 && Near > 0.03f && D.ArrayDust == 0.f;
+		if (!bWear) { UE_LOG(LogA9Base, Warning, TEXT("[A9] AŞINMA sınaması: iyi %d kötü %d bakımlı %d, belirti %d %d %d, toz %.3f %.3f"), Good, Poor, Cared, n0, n1, n2, Near, D.ArrayDust); }
+		bOk &= bWear;
 	}
 	const double Balance = B.DugT - B.FeedT - Local;       // kazılan = basılan + stok
 	bOk &= Phase(B) == 4 && B.StagesDone == 5 && B.Deliveries == B.Flights && FMath::Abs(Balance) < 0.5;
