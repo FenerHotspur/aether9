@@ -67,8 +67,8 @@ for i in range(11): k((.25+i*.40, 0, -H1/2+.082), (.36, 1.76, .018), ALU, pah=.0
 def cerceve_cam(cx, cy, cz, w, h, rz=0., ry=0.):
     M = Matrix.Translation((cx, cy, cz)) @ Matrix.Rotation(rz, 4, 'Z') @ Matrix.Rotation(ry, 4, 'Y')
     def yz(w_, h_, r_, x): return [tuple(M @ Vector((x, y, z))) for y, z in kose(w_, h_, r_)]
-    serit([yz(w+.26, h+.26, .20, .02), yz(w+.26, h+.26, .20, -.05), yz(w+.20, h+.20, .18, -.08), yz(w+.04, h+.04, .13, -.08), yz(w, h, .12, -.03), yz(w, h, .12, .16)], BEYAZ); mesh('c%d' % random.randrange(9**9), yz(w, h, .12, .10), [tuple(range(28))], [[(0, 0)]*28], 0, [CAM], smooth=False)
-    dis = yz(w+.255, h+.255, .20, .0); serit([dis, [(L+.01, y, z) for _, y, z in dis]], KREM)      # çerçeveyi duvara bağlayan yanak
+    cr = serit([yz(w+.26, h+.26, .20, .02), yz(w+.26, h+.26, .20, -.05), yz(w+.20, h+.20, .18, -.08), yz(w+.04, h+.04, .13, -.08), yz(w, h, .12, -.03), yz(w, h, .12, .16)], BEYAZ); cr['ic'] = list(M @ Vector((-.6, 0, 0))); mesh('c%d' % random.randrange(9**9), yz(w, h, .12, .10), [tuple(range(28))], [[(0, 0)]*28], 0, [CAM], smooth=False)
+    dis = yz(w+.255, h+.255, .20, .0); yk_ = serit([dis, [(L+.01, y, z) for _, y, z in dis]], KREM); yk_['ic'] = [L-.1, cy, cz]; yk_['dis'] = 1      # çerçeveyi duvara bağlayan yanak
     for i in range(8): a = i*pi/4+.39; p = M @ Vector((-.085, (w/2+.075)*max(-1, min(1, 1.35*C(a))), (h/2+.075)*max(-1, min(1, 1.35*S(a))))); kure(p, .011, ALU, 8)
 duvar(L, W1, H1, R1, .02, .02, .008, KREM)
 cerceve_cam(L-.10, 0, .52, 1.25, .92); [cerceve_cam(L-.22, s*1.44, .50, .86, .80, -s*.34) for s in (-1, 1)]
@@ -143,7 +143,7 @@ for i, a in enumerate((.60, 2.54, 3.74, 5.68)):
     for s_, m_, d_ in (((.36, .24, .012), ALU, (0, 0, 0)), ((.13, .09, .035), (BEYAZ, KREM, TUR, BEYAZ)[i], (-.09, .04, .02)), ((.11, .08, .030), KREM, (.06, .05, .02)), ((.20, .016, .006), ALU, (-.02, -.075, .012)), ((.36, .020, .004), KOYU, (0, -.045, .022))): o = k((0, 0, 0), s_, m_, pah=.005); o.matrix_world = M @ Matrix.Translation(d_)
     o = lathe('icecek%d' % i, [(.0001, .10, 0), (.012, .10, .1), (.012, .075, .2), (.030, .070, .4), (.033, .004, .9), (.0001, 0, 1)], 14, [(MAVI, TUR, KREM, KIR)[i]]); o.matrix_world = M @ Matrix.Translation((.13, -.02, .012))
 # masa lambası: sıcak
-boru((mx, 0, H2/2-.05), (mx, 0, .72), .012, ALU); o = lathe('lamba', [(.05, .16, 0), (.09, .15, .2), (.30, .02, .8), (.31, 0, .9), (.29, .004, .95), (.05, .13, 1)], 36, [TUR]); o.matrix_world = Matrix.Translation((mx, 0, .60)); o = lathe('ampul', [(.0001, .10, 0), (.07, .09, .3), (.085, .04, .6), (.0001, 0, 1)], 20, [SICAK]); o.matrix_world = Matrix.Translation((mx, 0, .62))
+boru((mx, 0, H2/2-.05), (mx, 0, .72), .012, ALU); o = lathe('lamba', [(.05, .16, 0), (.09, .15, .2), (.30, .02, .8), (.31, 0, .9), (.29, .004, .95), (.05, .13, .98), (.05, .16, 1)], 36, [TUR]); o['kapali'] = 1; o.matrix_world = Matrix.Translation((mx, 0, .60)); o = lathe('ampul', [(.0001, .10, 0), (.07, .09, .3), (.085, .04, .6), (.0001, 0, 1)], 20, [SICAK]); o.matrix_world = Matrix.Translation((mx, 0, .62))
 # mutfak duvarı (+y): ısıtıcı, su, dolaplar
 yk = W2/2-.26
 for i in range(5):
@@ -217,13 +217,13 @@ if not ON:   # PISIR
         [o.select_set(False) for o in bpy.context.selected_objects]; [o.select_set(True) for o in L]; bpy.context.view_layer.objects.active = L[0]; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True); bpy.ops.object.join(); o = bpy.context.object; o.name = ad; o.data.name = ad; return o
     # Açık levhalar odaya, kapalı cisimler dışa bakar: birleştirmeden önce parça parça düzeltilir.
     def yonlendir(o):
-        b = bmesh.new(); b.from_mesh(o.data); acik = any(len(e.link_faces) == 1 for e in b.edges); M = o.matrix_world
+        b = bmesh.new(); b.from_mesh(o.data); 'kapali' in o and bmesh.ops.remove_doubles(b, verts=b.verts[:], dist=1e-4); acik = sum(e.calc_length() for e in b.edges if len(e.link_faces) == 1) > .02; M = o.matrix_world
         if not acik: bmesh.ops.recalc_face_normals(b, faces=b.faces[:])
         else:
             bmesh.ops.recalc_face_normals(b, faces=b.faces[:]); q = 0.
             for f in b.faces:
-                c = M @ f.calc_center_median(); ic = Vector((max(.6, min(4., c.x)) if c.x > 0 else (max(-1.5, min(-.1, c.x)) if c.x > -1.6 else max(-6.6, min(-2.2, c.x))), 0, 0)); q += (M.to_3x3() @ f.normal).normalized().dot((ic-c).normalized())*f.calc_area()
-            if q < 0: bmesh.ops.reverse_faces(b, faces=b.faces[:])
+                c = M @ f.calc_center_median(); ic = Vector(o['ic']) if 'ic' in o else Vector((max(.6, min(4., c.x)) if c.x > 0 else (max(-1.5, min(-.1, c.x)) if c.x > -1.6 else max(-6.6, min(-2.2, c.x))), 0, 0)); q += (M.to_3x3() @ f.normal).normalized().dot((ic-c).normalized())*f.calc_area()
+            if (q < 0) != ('dis' in o): bmesh.ops.reverse_faces(b, faces=b.faces[:])
         b.to_mesh(o.data); b.free()
     # Pencere boşlukları: duvar ve panel, açıklığın kenar düzlemleriyle kesilir, içi silinir (camın arkası uzaydır).
     def delik(o, M, P):
@@ -261,8 +261,10 @@ if not ON:   # PISIR
     bk = SC.render.bake; bk.use_pass_direct = True; bk.use_pass_indirect = True; bk.use_pass_color = False; bk.margin = 6; bk.margin_type = 'EXTEND'
     t0 = time.time(); bpy.ops.object.bake(type='DIFFUSE'); print('kabuk pişti %.0f sn' % (time.time()-t0), flush=True)
     A = np.array(im.pixels[:], dtype=np.float32).reshape(BOY, BOY, -1)[..., :3]; exec(open(os.path.join(BURA, 'a9_ln_suz.py'), encoding='utf-8').read()); np.save('/tmp/iv_ham.npy', A)
-    # ada içinde kalan pütür: karekök uzayda iki geniş süzgeç, sonra ortak süzgeç
-    H = np.sqrt(np.clip(A, 0, UST*2)).astype(np.float32); [H := cv2.bilateralFilter(H, 13, .22, 5, borderType=cv2.BORDER_REPLICATE) for _ in range(2)]; A = np.where(A.sum(2, keepdims=True) > 1e-5, H*H, A).astype(np.float32); suz(A, UST, OUT+'/Ic/Dokular/T_IV_Isik.png'); print('ışık ort %.2f, %%99 %.2f' % (A[A.sum(2) > 0].mean(), np.percentile(A, 99)))
+    # Gürültü: Open Image Denoise (Apache 2.0; pip install oidn tbb, LD_LIBRARY_PATH=libtbb'nin klasörü). LDR kip 1'de keser: karekök uzayda verilir.
+    import oidn
+    G1 = np.ascontiguousarray(np.sqrt(np.clip(A, 0, 8)/8).astype(np.float32)); G2 = np.zeros_like(G1); dv = oidn.NewDevice(); oidn.CommitDevice(dv); fl = oidn.NewFilter(dv, 'RT')
+    oidn.SetSharedFilterImage(fl, 'color', G1, oidn.FORMAT_FLOAT3, BOY, BOY); oidn.SetSharedFilterImage(fl, 'output', G2, oidn.FORMAT_FLOAT3, BOY, BOY); oidn.CommitFilter(fl); oidn.ExecuteFilter(fl); A = np.where(A.sum(2, keepdims=True) > 1e-5, G2*G2*8, A).astype(np.float32); suz(A, UST, OUT+'/Ic/Dokular/T_IV_Isik.png'); print('ışık ort %.2f, %%99 %.2f' % (A[A.sum(2) > 0].mean(), np.percentile(A, 99)))
     ca = es.data.color_attributes.new('isik', 'FLOAT_COLOR', 'POINT'); es.data.color_attributes.active_color = ca; bk.target = 'VERTEX_COLORS'; SC.cycles.samples = int(os.environ.get('IV_ORNEK', 40))*6
     [o.select_set(False) for o in bpy.context.selected_objects]; es.select_set(True); bpy.context.view_layer.objects.active = es; t0 = time.time(); bpy.ops.object.bake(type='DIFFUSE'); print('eşya pişti %.0f sn' % (time.time()-t0), flush=True)
     q = np.zeros(len(es.data.vertices)*4, dtype=np.float32); ca.data.foreach_get('color', q); q = q.reshape(-1, 4)[:, :3]; L_ = q @ np.array([.3, .59, .11]); sic = np.clip(q[:, 0]/np.maximum(q[:, 2], 1e-4)-1, 0, 2)/2; E1 = np.clip(np.sqrt(L_/UST), 0, 1)

@@ -397,12 +397,12 @@ bool A9Crew::GrowthTest(FString& Out)
 	Need(G1 > 0.f && G2 > 0.f && G2 < G1 && F.Growth[Lead].Learned[SkN] > N0, TEXT("deneyim"));
 	const int32 Before = F.Events.Num(); FlightDone(F, TEXT("T"), 0, false, 500.f, {}); Need(F.Events.Num() == Before && F.Flights.Num() == 3, TEXT("sure-ogretmez"));
 	{
-		int32 Held = 0, Land = 0;
-		for (const FPaper& X : Papers(F, Pilot)) { Held += X.bHeld ? 1 : 0; Land += X.bHeld && FCString::Strcmp(X.Name, TEXT("Lunar landing pilot")) == 0 ? 1 : 0; }
+		int32 Held = 0, Moonfall = 0;
+		for (const FPaper& X : Papers(F, Pilot)) { Held += X.bHeld ? 1 : 0; Moonfall += X.bHeld && FCString::Strcmp(X.Name, TEXT("Lunar landing pilot")) == 0 ? 1 : 0; }
 		FA9CrewFile Blank;
 		int32 None = 0;
 		for (const FPaper& X : Papers(Blank, Pilot)) { None += X.bHeld ? 1 : 0; }
-		Need(Held >= 1 && None == 0 && (Land == 1 || Working(F, Pilot, static_cast<int32>(EA9Skill::Pilot)) < 3), TEXT("belge"));
+		Need(Held >= 1 && None == 0 && (Moonfall == 1 || Working(F, Pilot, static_cast<int32>(EA9Skill::Pilot)) < 3), TEXT("belge"));
 	}
 	Need(FCString::Strcmp(RankName(F, Pilot), TEXT("Flight experienced")) == 0 && Lesson(F, F.Flights[0], Pilot).Len() > 0, TEXT("unvan"));
 	// Tazelik: deneyim kalır, hazırlık düşer, tazeleme geri getirir.
