@@ -61,6 +61,10 @@ public:
 	bool Options(FString& OutA, FString& OutB) const;
 	void Answer(int32 InChoice);
 	bool IsTalking() const { return Now.Scene != nullptr; }
+	/** Şu an konuşan (A9ShipTalk::FPerson::Id) ya da -1; ağız: açıklık ve yayılma, 0-1 (sesin kendisinden). */
+	int32 Speaker() const { return SpeakLeft > 0.f ? SpeakerId : -1; }
+	FVector2D Mouth() const;
+	int32 Listener() const;
 	FString Debug(const TArray<FString>& Args);
 
 private:
@@ -82,5 +86,8 @@ private:
 	int32 Told = 0;
 	uint8 Choice = 0;
 	bool bWaiting = false, bAsked = false;
+	int32 SpeakerId = -1;
+	float SpeakLeft = 0.f, SpeakAt = 0.f;
+	TArray<FVector2f> Shape;      // saniyede 30: ses gücü ve tiz payı
 	float Gap = 12.f, LineLeft = 0.f, WaitLeft = 0.f, Away = 0.f, Speed = 1.f;
 };

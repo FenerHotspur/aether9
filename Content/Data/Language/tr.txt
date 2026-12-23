@@ -1053,7 +1053,7 @@ STAND BY	BEKLEYİN
 RECOVERY ONE INBOUND	KURTARMA HELİKOPTERİ YOLDA
 PEAK # G   IMPACT # M/S	EN ÇOK # G   ÇARPMA # M/S
 ENTER: MENU	ENTER: MENÜ
-ENTER: TRY AGAIN	ENTER: YENİDEN DENE
+ENTER: TRY AGAIN	Enter: yeniden dene
 Smooth dark ground	Düz, koyu zemin
 Old mare soil	Eski deniz toprağı
 Billions of years of small impacts ground the lava here to powder.	Milyarlarca yıllık küçük çarpmalar buradaki lavı toza çevirdi.
@@ -3009,6 +3009,11 @@ Dansk	Dansk
 Türkçe	Türkçe
 Xbox	Xbox
 PlayStation	PlayStation
+Helmet Breathing	Kask nefesi
+Your Own Breath Inside the Helmet. 0 Turns It Off	Kaskın içindeki kendi nefesin. 0 tamamen kapatır
+MY MUSIC	MÜZİKLERİM
+connecting	bağlanıyor
+no connection	bağlantı yok
 Easy Drive	Kolay Sürüş
 The Computer Flies and Lands. You Only Choose Where to Go	Bilgisayar uçurur ve indirir. Sen yalnız nereye gideceğini seçersin
 Learn to Fly	Uçmayı Öğren
@@ -3374,7 +3379,7 @@ TURN BURN	dönüş ateşlemesi
 ORBIT REACHES	yörünge ulaşır
 DEG SOUTH	derece güney
 PASS DISTANCE	geçiş uzaklığı
-WAIT	bekleme
+WAIT	bekle
 TIME LEFT	kalan süre
 MISS WITH NO BURN	düzeltmesiz sapma
 TRACKING ERROR	izleme hatası
@@ -3391,6 +3396,27 @@ FUEL NEEDED	gereken yakıt
 LUNAR OXYGEN TO DIG	kazılacak Ay oksijeni
 THE BASE CAN MAKE	üssün yapabileceği
 LEAVES EARTH	Dünya'dan kalkan
+The Moon never stands still. Fire when it reaches the marked arc. Then the ship and the Moon meet.	Ay hiç durmaz. İşaretli yaya gelince ateşle. O zaman gemi ile Ay buluşur.
+Fuel flows into the lander. Close the valve when there is enough to land, and before it is too heavy for the rocket.	İniş aracına yakıt doluyor. İnmeye yetince, roket için çok ağırlaşmadan vanayı kapat.
+The lander is falling. Start the engine at the right height. Too late: it hits the ground. Too early: the fuel runs out.	İniş aracı düşüyor. Motoru doğru yükseklikte aç. Geç kalırsan yere çarpar. Erken açarsan yakıt biter.
+The Moon turns slowly under the ship. Go down when the landing site lies under the orbit.	Ay, geminin altında yavaşça döner. İniş yeri yörüngenin altına gelince in.
+The ship drifts off its course. The engine pushes it back. Stop it when the path points at the Moon.	Gemi yolundan kayıyor. Motor onu geri itiyor. Yol Ay'ı gösterince motoru durdur.
+Send enough flights to carry every module, and none that fly empty.	Bütün modülleri taşıyacak kadar uçuş gönder. Boş uçan olmasın.
+Earth and Mars move around the Sun. Leave on a day when the ship can reach Mars and stop there.	Dünya ile Mars, Güneş'in çevresinde döner. Geminin Mars'a varıp durabileceği bir günde yola çık.
+Fill the ship with oxygen from the Moon. Stop before you ask for more than the base can make.	Gemiyi Ay'dan gelen oksijenle doldur. Üssün üretebileceğinden fazlasını istemeden dur.
+ENTER: FIRE	Enter: ateşle
+ENTER: CLOSE THE VALVE	Enter: vanayı kapat
+ENTER: ENGINE ON	Enter: motoru aç
+ENTER: ENGINE OFF	Enter: motoru durdur
+ENTER: GO DOWN	Enter: in
+ENTER: SEND THEM	Enter: gönder
+ENTER: LEAVE FOR MARS	Enter: Mars'a çık
+THE COMPUTER DOES THE MATH. YOU CHOOSE THE MOMENT.	hesabı bilgisayar yapar. anı sen seçersin.
+PERFECT TIMING	tam zamanında
+NOW!	şimdi!
+UP DOWN: TURN THE DIGIT	yukarı aşağı: rakamı çevir
+RIGHT: NEXT DIGIT	sağ: sonraki rakam
+LEFT: ERASE	sol: sil
 CREW HEALTH	mürettebat sağlığı
 Your badge # mSv	Dozimetren # mSv
 DAILY PLAN	günlük plan

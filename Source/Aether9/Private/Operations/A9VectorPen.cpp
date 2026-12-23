@@ -18,7 +18,8 @@ namespace
 	struct FA9Accent { TCHAR Letter, Base; const char* Mark; };
 	const FA9Accent Accents[] = {
 		{ 0x00D6, TEXT('O'), "L9L; T9T;" }, { 0x00DC, TEXT('U'), "L9L; T9T;" }, { 0x0130, TEXT('I'), "P8P:" }, { 0x011E, TEXT('G'), "K8L:N;R;T:U8" }, { 0x00C7, TEXT('C'), "PUPXRYRZQ[N[" }, { 0x015E, TEXT('S'), "PUPXRYRZQ[N[" },
-		{ 0x00C5, TEXT('A'), "P<N;M9N7P6R7S9R;P<" }, { 0x00D8, TEXT('O'), "HUXA" } };
+		{ 0x00C5, TEXT('A'), "P<N;M9N7P6R7S9R;P<" }, { 0x00D8, TEXT('O'), "HUXA" },
+		{ 0x00C2, TEXT('A'), "N<R7V<" }, { 0x00CE, TEXT('I'), "N<R7V<" }, { 0x00DB, TEXT('U'), "N<R7V<" } };
 	const FA9Accent* AccentOf(TCHAR C) { if (static_cast<int32>(C) < 128) { return nullptr; } const TCHAR U = C == 0x0131 ? TEXT('I') : FChar::ToUpper(C); for (const FA9Accent& A : Accents) { if (A.Letter == U) { return &A; } } return nullptr; }
 	/** Çevrilir; Æ iki harfle, noktasız ı büyük I ile çizilir. */
 	FString Shown(const FString& S)

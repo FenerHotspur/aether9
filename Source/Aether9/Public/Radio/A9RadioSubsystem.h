@@ -1,6 +1,6 @@
 // A9RadioSubsystem.h
 // Gemideki ve üsteki radyo: bant çalar, kadran, bağlantı durumu, seviyeler. Görev telsizinden (LandingGuide) tamamen ayrıdır;
-// telsiz konuşurken radyo kısılır. Hiçbir zaman kendiliğinden açılmaz ve internet istemez.
+// telsiz konuşurken radyo kısılır. Hiçbir zaman kendiliğinden açılmaz; internete yalnız oyuncu kendi listesindeki bir istasyonu açınca bağlanır.
 #pragma once
 
 #include "CoreMinimal.h"
@@ -9,6 +9,8 @@
 #include "Tickable.h"
 #include "A9RadioSubsystem.generated.h"
 
+class FA9WebStream;
+class USoundWaveProcedural;
 class UA9RadioWidget;
 class UAudioComponent;
 
@@ -47,12 +49,17 @@ public:
 	const FA9Uplink& Link() const { return Uplink; }
 	TArray<int32> Visible() const;
 
-	/** 0 radyo, 1 görev müziği, 2 ortam, 3 görev telsizi. 0..10 */
+	/** İnternet yayınının durumu: "connecting", "no connection" ya da açıklaması. */
+	FString StreamNote() const;
+	bool IsStreaming() const { return bStreaming; }
+	/** 0 radyo, 1 görev müziği, 2 ortam, 3 görev telsizi, 4 kask nefesi. 0..10 */
 	int32 GetLevel(int32 Which) const { return Level[Which]; }
 	void StepLevel(int32 Which, int32 Direction);
 	/** Başka sistemler için çarpan. */
 	static float Ambient(const UObject* Context);
 	static float Comm(const UObject* Context);
+	/** Kask içindeki nefes; 0 kapalı. */
+	static float Breath(const UObject* Context);
 	bool IsFavorite(int32 Index) const { return Favorites.Contains(FString(A9Radio::Stations()[Index].Id)); }
 	void ToggleFavorite();
 	void StorePreset(int32 Slot);
@@ -75,6 +82,8 @@ private:
 	void LoadSettings();
 	void Play(const FA9RadioTrack* T, float From = 0.f);
 	void StopAll(float Fade);
+	void StartStream(const FString& Source);
+	void TickStream(float Dt);
 	void TickLink();
 	FString Moment() const;
 	bool InFlight() const;
@@ -87,7 +96,13 @@ private:
 	bool bOn = false;
 	int32 Station = 0;
 	int32 Track = 0;
-	int32 Level[4] = { 6, 5, 10, 10 };
+	int32 Level[5] = { 6, 5, 10, 10, 5 };
+	TSharedPtr<FA9WebStream> Web;
+	UPROPERTY(Transient) TObjectPtr<USoundWaveProcedural> WebWave;
+	FString WebSource;
+	bool bStreaming = false;
+	int32 WebTries = 0;
+	float WebWait = 0.f;
 	TArray<FString> Favorites, Presets;
 	FA9Uplink Uplink;
 	float ViewHeld = 0.f;

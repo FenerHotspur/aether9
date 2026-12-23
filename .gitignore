@@ -19,3 +19,6 @@ Kaynak_Varliklar/EarthSide/NASA/*.glb
 
 # Whisper: program ve model bilgisayarda durur (190 MB; Tools/a9_whisper_indir.py indirir)
 /ThirdParty/Whisper/
+
+# Sahibinin kendi radyo listesi: yalnız onun kopyalarına girer, yayımlanmaz
+/Kisisel_Radyo/

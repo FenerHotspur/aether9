@@ -68,6 +68,8 @@ private:
 	bool bInside = false, bOutside = false;
 	FVector2D Stand = FVector2D(-140.0, 10.0);
 	float Yaw = 0.f, Pitch = -4.f, Blend = 0.f, Warm = 0.f, Clock = 0.f, DrawIn = 0.f, NoteLeft = 0.f, StepLeft = 0.f, PrintLeft = 0.f, Repeat = 0.f;
+	int32 LeanWas = 0;
+	bool bTestPress = false;
 	FVector EyeAt = FVector::ZeroVector;
 	FRotator EyeTo = FRotator::ZeroRotator;
 	float EyeFov = 74.f;

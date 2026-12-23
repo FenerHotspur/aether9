@@ -96,11 +96,11 @@ def kol_disi(X):
     """tişörtün bol kolu tulumda torba yapar: kol eksenine uzak noktalar atılır"""
     k = np.ones(len(X), bool)
     for s_ in 'lr':
-        a, b = J['upperarm_'+s_], J['lowerarm_'+s_]; d = b-a; t = (X-a)@d/(d@d); u = np.linalg.norm(X-(a+np.clip(t, 0, 1)[:, None]*d), axis=1); k &= ~((t > .12) & (u > 5.4) & (np.abs(X[:, 0]) > abs(a[0])*.93))
+        a, b = J['upperarm_'+s_], J['lowerarm_'+s_]; d = b-a; t = (X-a)@d/(d@d); u = np.linalg.norm(X-(a+np.clip(t, 0, 1)[:, None]*d), axis=1); yan = np.abs(X[:, 0]) > abs(a[0])*.80; k &= ~((np.sign(X[:, 0]) == np.sign(a[0])) & yan & (u > 5.3) & (X[:, 2] < a[2]+2) & (X[:, 2] > J['spine_02'][2]))
     return k
 kd = kol_disi(gx_); gx_, gn_ = gx_[kd], gn_[kd]
 def kol_boru(s_):
-    a, b = J['upperarm_'+s_], J['lowerarm_'+s_]; d = b-a; L_ = np.linalg.norm(d); d = d/L_; e1 = np.cross(d, [0, 1, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(d, e1); t, f = np.random.default_rng(3).uniform(.16, .85, 9000), np.random.default_rng(4).uniform(0, 2*np.pi, 9000); n_ = np.cos(f)[:, None]*e1+np.sin(f)[:, None]*e2; return a+(t*L_)[:, None]*d+n_*(4.9-.9*t)[:, None], n_
+    a, b = J['upperarm_'+s_], J['lowerarm_'+s_]; d = b-a; L_ = np.linalg.norm(d); d = d/L_; e1 = np.cross(d, [0, 1, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(d, e1); t, f = np.random.default_rng(3).uniform(.16, .85, 9000), np.random.default_rng(4).uniform(0, 2*np.pi, 9000); n_ = np.cos(f)[:, None]*e1+np.sin(f)[:, None]*e2; return a+(t*L_)[:, None]*d+n_*(4.8-.9*t)[:, None], n_
 C = [(gx_, gn_), ornek(bed['P'], bed['T'], 60000), kol_boru('l'), kol_boru('r')]
 bust = yuz['T'][np.isin(yuz['mi'], [m for m, n in PA.items() if n == 'Deri'])]; bust = bust[(yuz['P'][bust][:, :, 2] < J['neck_01'][2]+2).all(1)]
 if len(bust): C.append(ornek(yuz['P'], bust, 12000))
@@ -115,7 +115,7 @@ def eksen(X):
 y_, r_ = eksen(X); N = np.where(((N*y_).sum(1) < 0)[:, None], -N, N)
 pc = o3d.geometry.PointCloud(o3d.utility.Vector3dVector(X)); pc.normals = o3d.utility.Vector3dVector(N)
 g, yog = o3d.geometry.TriangleMesh.create_from_point_cloud_poisson(pc, depth=8, scale=1.05)
-g = g.filter_smooth_taubin(12); g.compute_vertex_normals(); P, n = np.asarray(g.vertices).copy(), np.asarray(g.vertex_normals).copy()
+g = g.filter_smooth_taubin(30); g.compute_vertex_normals(); P, n = np.asarray(g.vertices).copy(), np.asarray(g.vertex_normals).copy()
 agac = cKDTree(bed['P'])
 def tara(P, k=5):
     """en yakın kaynak köşelerden kemik ağırlığı"""

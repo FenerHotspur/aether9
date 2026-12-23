@@ -46,6 +46,8 @@ private:
 	void Cabin(float Dt);
 	static bool Free(const FVector& P);
 	bool Talking() const;
+	void Bodies(float Dt);
+	UPROPERTY(Transient) TArray<TObjectPtr<class AA9CrewBody>> People;
 	static constexpr double GymDoor = -585.0;      // mutfağın ucundaki yuvarlak kapak, cm
 	TWeakObjectPtr<class AA9GymRoom> Gym;
 	bool bWasGym = false;

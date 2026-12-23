@@ -21,7 +21,9 @@
 #include "Mission/A9LandingGuideSubsystem.h"
 #include "Mission/A9MissionProgram.h"
 #include "Radio/A9RadioWidget.h"
+#include "Radio/A9WebStream.h"
 #include "Sound/SoundWave.h"
+#include "Sound/SoundWaveProcedural.h"
 #include "UI/A9MenuSubsystem.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Radio, Log, All);
@@ -48,12 +50,14 @@ namespace
 			else if (A == TEXT("ileri")) { R->Tune(1); }
 			else if (A == TEXT("geri")) { R->Tune(-1); }
 			else if (A == TEXT("parca")) { R->NextTrack(); }
-			else if (A == TEXT("seviye") && Args.Num() > 2) { const int32 W = FMath::Clamp(FCString::Atoi(*B), 0, 3); R->StepLevel(W, FCString::Atoi(*Args[2]) - R->GetLevel(W)); }
+			else if (A == TEXT("seviye") && Args.Num() > 2) { const int32 W = FMath::Clamp(FCString::Atoi(*B), 0, 4); R->StepLevel(W, FCString::Atoi(*Args[2]) - R->GetLevel(W)); }
 			else if (A == TEXT("kip")) { R->bHistorical = B == TEXT("1"); R->SaveSettings(); }
 			else if (A == TEXT("muzik")) { R->bMissionMusic = B == TEXT("1"); R->SaveSettings(); }
 			else if (A == TEXT("favori")) { R->ToggleFavorite(); }
 			else if (A == TEXT("sakla")) { R->StorePreset(FCString::Atoi(*B) - 1); }
 			else if (A == TEXT("cagir")) { R->RecallPreset(FCString::Atoi(*B) - 1); }
+			else if (A == TEXT("liste")) { UE_LOG(LogA9Radio, Display, TEXT("[A9] RADYO klasör %s"), *A9Radio::Folder()); for (int32 I : R->Visible()) { UE_LOG(LogA9Radio, Display, TEXT("[A9] RADYO %d %s | %s"), I, A9Radio::Stations()[I].Name, *A9Radio::Stations()[I].Stream); } }
+			if (R->Current().Kind == EA9RadioKind::Live) { UE_LOG(LogA9Radio, Display, TEXT("[A9] RADYO canlı: %s"), *R->StreamNote()); }
 			const FA9RadioTrack* T = R->NowPlaying();
 			UE_LOG(LogA9Radio, Display, TEXT("[A9] RADYO %s: %s | %s | %s | parça %s | yol %s %.0f%% | duyulan %.2f | seviye %d %d %d %d | kip %s | görünen %d"), *A, R->IsOn() ? TEXT("açık") : TEXT("kapalı"), R->Current().Name, *R->Status(), T ? T->Title : TEXT("-"),
 				*R->Link().Route, R->Link().Quality * 100.f, R->GetHeard(), R->GetLevel(0), R->GetLevel(1), R->GetLevel(2), R->GetLevel(3), R->IsHistoricalNow() ? TEXT("1957-1969") : TEXT("modern"), R->Visible().Num());
@@ -67,6 +71,7 @@ UA9RadioSubsystem* UA9RadioSubsystem::Get(const UObject* Context)
 }
 
 float UA9RadioSubsystem::Ambient(const UObject* C) { const UA9RadioSubsystem* R = Get(C); return R ? R->Level[2] / 10.f : 1.f; }
+float UA9RadioSubsystem::Breath(const UObject* C) { const UA9RadioSubsystem* R = Get(C); return R ? Curve(R->Level[4]) * 1.4f : 0.35f; }
 float UA9RadioSubsystem::Comm(const UObject* C) { const UA9RadioSubsystem* R = Get(C); return R ? R->Level[3] / 10.f : 1.f; }
 
 void UA9RadioSubsystem::Initialize(FSubsystemCollectionBase& Collection)
@@ -88,8 +93,8 @@ void UA9RadioSubsystem::LoadSettings()
 {
 	if (!GConfig || FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"))) { return; }
 	const FString& F = GGameUserSettingsIni;
-	const TCHAR* Keys[4] = { TEXT("RadioLevel"), TEXT("MusicLevel"), TEXT("AmbientLevel"), TEXT("CommLevel") };
-	for (int32 i = 0; i < 4; ++i) { GConfig->GetInt(RadioSection, Keys[i], Level[i], F); Level[i] = FMath::Clamp(Level[i], 0, 10); }
+	const TCHAR* Keys[5] = { TEXT("RadioLevel"), TEXT("MusicLevel"), TEXT("AmbientLevel"), TEXT("CommLevel"), TEXT("BreathLevel") };
+	for (int32 i = 0; i < 5; ++i) { GConfig->GetInt(RadioSection, Keys[i], Level[i], F); Level[i] = FMath::Clamp(Level[i], 0, 10); }
 	GConfig->GetBool(RadioSection, TEXT("Historical"), bHistorical, F);
 	GConfig->GetBool(RadioSection, TEXT("LowerForMission"), bDuck, F);
 	GConfig->GetBool(RadioSection, TEXT("MissionMusic"), bMissionMusic, F);
@@ -103,8 +108,8 @@ void UA9RadioSubsystem::SaveSettings() const
 {
 	if (!GConfig || FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"))) { return; }
 	const FString& F = GGameUserSettingsIni;
-	const TCHAR* Keys[4] = { TEXT("RadioLevel"), TEXT("MusicLevel"), TEXT("AmbientLevel"), TEXT("CommLevel") };
-	for (int32 i = 0; i < 4; ++i) { GConfig->SetInt(RadioSection, Keys[i], Level[i], F); }
+	const TCHAR* Keys[5] = { TEXT("RadioLevel"), TEXT("MusicLevel"), TEXT("AmbientLevel"), TEXT("CommLevel"), TEXT("BreathLevel") };
+	for (int32 i = 0; i < 5; ++i) { GConfig->SetInt(RadioSection, Keys[i], Level[i], F); }
 	GConfig->SetBool(RadioSection, TEXT("Historical"), bHistorical, F);
 	GConfig->SetBool(RadioSection, TEXT("LowerForMission"), bDuck, F);
 	GConfig->SetBool(RadioSection, TEXT("MissionMusic"), bMissionMusic, F);
@@ -132,7 +137,12 @@ TArray<int32> UA9RadioSubsystem::Visible() const
 {
 	TArray<int32> V;
 	const bool bOld = IsHistoricalNow();
-	for (int32 i = 0; i < A9Radio::Stations().Num(); ++i) { if (!bOld || A9Radio::Stations()[i].Kind != EA9RadioKind::World) { V.Add(i); } }
+	for (int32 i = 0; i < A9Radio::Stations().Num(); ++i) 
+	{
+		// Oyuncunun kendi yayınları varsa çalmayan kartlar kadranda yer tutmaz. Kendi listesi kariyer uçuşunda da çalar; yalnız 1957-1969 kipi kapatır.
+		const EA9RadioKind Kd = A9Radio::Stations()[i].Kind;
+		if (Kd == EA9RadioKind::World ? !bOld && !A9Radio::HasLive() : (Kd != EA9RadioKind::Live || !bHistorical)) { V.Add(i); }
+	}
 	return V;
 }
 
@@ -147,6 +157,7 @@ FString UA9RadioSubsystem::Status() const
 {
 	if (Current().Kind == EA9RadioKind::World) { return TEXT("NOT LICENSED FOR THIS GAME"); }
 	if (!bOn) { return TEXT("OFF"); }
+	if (Current().Kind == EA9RadioKind::Live) { return StreamNote().ToUpper(); }
 	if (Current().Kind != EA9RadioKind::Period) { return TEXT("PLAYING FROM TAPE"); }
 	return Uplink.Quality <= 0.02f ? TEXT("NO SIGNAL FROM EARTH") : (Uplink.Quality < 0.5f ? TEXT("WEAK SIGNAL") : TEXT("RECEIVING"));
 }
@@ -207,6 +218,75 @@ void UA9RadioSubsystem::StopAll(float Fade)
 	}
 	Left = 0.f;
 	bMomentPlaying = false;
+	Web.Reset(); WebWave = nullptr; bStreaming = false;
+}
+
+FString UA9RadioSubsystem::StreamNote() const
+{
+	if (bStreaming) { return Current().About; }
+	return WebTries > 3 ? TEXT("no connection") : TEXT("connecting");
+}
+
+void UA9RadioSubsystem::StartStream(const FString& Source)
+{
+	WebSource = Source;
+	WebWave = nullptr;
+	bStreaming = false;
+	WebWait = 0.f;
+	Web = MakeShared<FA9WebStream>(Source);
+}
+
+void UA9RadioSubsystem::TickStream(float Dt)
+{
+	using E = FA9WebStream::EState;
+	if (!Web)
+	{
+		// Kopan yayına üç kez daha bağlanılır, aralar uzar.
+		if (WebWait > 0.f) { WebWait -= Dt; if (WebWait <= 0.f) { StartStream(WebSource); } }
+		return;
+	}
+	const E St = Web->State();
+	const bool bFile = Current().Kind == EA9RadioKind::Files;
+	if (St == E::Failed)
+	{
+		UE_LOG(LogA9Radio, Warning, TEXT("[A9] Radyo yayını: %s (%s)"), *Web->Problem(), Current().Name);
+		if (IsValid(Now)) { Now->FadeOut(0.5f, 0.f); Now = nullptr; }
+		Web.Reset(); WebWave = nullptr; bStreaming = false;
+		++WebTries;
+		if (bFile) { Left = 1.f; } else if (WebTries <= 3) { WebWait = 3.f * WebTries; }
+		return;
+	}
+	if (!WebWave)
+	{
+		if (Web->Buffered() < (bFile ? 0.4f : 1.5f) && St != E::Ended) { return; }
+		if (Web->Received() == 0) { return; }
+		UWorld* W = GetGameInstance()->GetWorld();
+		WebWave = NewObject<USoundWaveProcedural>(this);
+		WebWave->SetSampleRate(Web->Rate());
+		WebWave->NumChannels = Web->Channels();
+		WebWave->Duration = INDEFINITELY_LOOPING_DURATION;
+		WebWave->SoundGroup = SOUNDGROUP_Music;
+		WebWave->bLooping = false;
+		Now = UGameplayStatics::CreateSound2D(W, WebWave, 1.f, 1.f, 0.f, nullptr, false, false);
+		if (!Now) { WebWave = nullptr; return; }
+		TArray<uint8> First;
+		if (Web->Take(First)) { WebWave->QueueAudio(First.GetData(), First.Num()); }
+		Now->SetVolumeMultiplier(0.001f);
+		Now->FadeIn(0.8f, 1.f);
+		bStreaming = true;
+		WebTries = 0;
+		UE_LOG(LogA9Radio, Display, TEXT("[A9] Radyo yayını çalıyor: %s, %d Hz, %d kanal"), Current().Name, Web->Rate(), Web->Channels());
+	}
+	const int32 PerSecond = FMath::Max(1, Web->Rate() * Web->Channels() * 2), Waiting = WebWave->GetAvailableAudioByteCount();
+	TArray<uint8> More;
+	if (Waiting < PerSecond * 3 && Web->Take(More)) { WebWave->QueueAudio(More.GetData(), More.Num()); }
+	else if (St == E::Ended && Waiting < PerSecond / 20)
+	{
+		// Dosya bitti: sıradaki. Yayın bittiyse yeniden bağlan.
+		Web.Reset(); WebWave = nullptr; bStreaming = false;
+		if (IsValid(Now)) { Now->Stop(); Now = nullptr; }
+		if (bFile) { Left = 0.f; } else { ++WebTries; WebWait = 3.f; }
+	}
 }
 
 void UA9RadioSubsystem::Play(const FA9RadioTrack* T, float From)
@@ -216,6 +296,9 @@ void UA9RadioSubsystem::Play(const FA9RadioTrack* T, float From)
 	Before = Now;
 	Now = nullptr;
 	if (IsValid(Before)) { Before->FadeOut(RadioFade, 0.f); }
+	Web.Reset(); WebWave = nullptr; bStreaming = false; WebWait = 0.f; WebTries = 0;
+	if (bOn && Current().Kind == EA9RadioKind::Live) { StartStream(Current().Stream); Left = 1e9f; return; }
+	if (bOn && T && Current().Kind == EA9RadioKind::Files) { StartStream(T->Asset); Left = 1e9f; UE_LOG(LogA9Radio, Display, TEXT("[A9] Radyo dosyası: %s"), T->Title); return; }
 	USoundBase* S = T && W ? RadioSound(T->Asset) : nullptr;
 	if (T && !S) { UE_LOG(LogA9Radio, Warning, TEXT("[A9] Radyo sesi yok: %s"), T->Asset); Left = 4.f; return; }
 	if (!S) { Left = 0.f; return; }
@@ -407,6 +490,7 @@ void UA9RadioSubsystem::Tick(float)
 		}
 	}
 
+	TickStream(Dt);
 	Burst = FMath::Max(Burst - Dt, 0.f);
 	const bool bAir = bOn && Current().Kind == EA9RadioKind::Period;
 	const float Q = bAir ? Uplink.Quality : 1.f;
@@ -416,7 +500,7 @@ void UA9RadioSubsystem::Tick(float)
 	if (IsValid(Before)) { Before->SetVolumeMultiplier(FMath::Max(Vol * Duck, 0.001f)); }
 
 	// Parazit: kadran dönerken, zayıf sinyalde ve boş frekansta.
-	const float Hiss = !bOn ? 0.f : Vol * Duck * (Burst > 0.f ? 0.5f : (Current().Kind == EA9RadioKind::World ? 0.16f : (bAir ? 0.04f + 0.32f * FMath::Square(1.f - Q) : 0.f)));
+	const float Hiss = !bOn ? 0.f : Vol * Duck * (Burst > 0.f ? 0.5f : (Current().Kind == EA9RadioKind::World || (Current().Kind == EA9RadioKind::Live && !bStreaming) ? 0.16f : (bAir ? 0.04f + 0.32f * FMath::Square(1.f - Q) : 0.f)));
 	if (Hiss > 0.002f && !IsValid(Noise))
 	{
 		if (USoundBase* S = RadioSound(TEXT("SW_RD_Parazit"))) { Noise = UGameplayStatics::CreateSound2D(W, S, 1.f, 1.f, 0.f, nullptr, false, false); if (Noise) { Noise->SetVolumeMultiplier(0.001f); Noise->Play(); } }

@@ -2,6 +2,7 @@
 
 #include "Operations/A9OpsTerminal.h"
 
+#include "Core/Aether9CVars.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Moonbase/A9BaseSim.h"
 #include "Operations/A9VectorPen.h"
@@ -18,7 +19,7 @@ namespace
 
 void FA9OpsTerminal::Start(const FA9BaseRecord& B)
 {
-	Mode = B.Ops.Mode;
+	Mode = Aether9CVars::IsSimpleMode() ? 0 : B.Ops.Mode;
 	Open(EPage::Missions);
 	bIdea = false;
 	SkyDay = A9Ops::Today(B);
@@ -78,8 +79,33 @@ FString FA9OpsTerminal::State() const
 	return FString::Printf(TEXT("sayfa %d, satır %d, görev %s, kip %d, X %.2f %.2f %.2f, not %d, sorun %d, soru %d/%d, yazı '%s' %s"), static_cast<int32>(Page), Row, A9Ops::Missions()[Mission].Code, Mode, X[0], X[1], X[2], Out.Grade, Out.Fail, AskDone, AskCount, *Entry, *Hint);
 }
 
+void FA9OpsTerminal::StartPlay()
+{
+	const bool bNew = Page != EPage::Play;
+	if (!A9Ops::SetUpGame(Mission, World, X, ZoneLo, ZoneHi, FlowFrom, FlowTo)) { Open(EPage::Plan); return; }
+	Open(EPage::Play);
+	if (bNew) { Trials = 0; }
+	Flow = X[A9Ops::Game(Mission).Axis];
+	Phase = 0; PhaseT = 0.f; GoodAge = 9.f;
+	Compute();
+}
+
 void FA9OpsTerminal::Tick(float Dt)
 {
+	if (Page == EPage::Play && Phase == 0)
+	{
+		// Pencere her görevde yaklaşık 1,8 saniye açık kalır; her denemeden sonra biraz daha uzun.
+		const A9Ops::FGame& G = A9Ops::Game(Mission);
+		const FA9NavInput& I = A9Ops::Missions()[Mission].In[G.Axis];
+		PhaseT += Dt;
+		GoodAge += Dt;
+		if (PhaseT > 1.2f) { Flow += (G.bDown ? -1.0 : 1.0) * FMath::Max(ZoneHi - ZoneLo, I.Step) / (1.8 + 0.6 * Trials) * Dt; }
+		if (Flow > FlowTo + I.Step * 0.5 || Flow < FlowFrom - I.Step * 0.5) { Flow = G.bDown ? FlowTo : FlowFrom; PhaseT = 0.f; GoodAge = 9.f; }
+		const double V = FMath::Clamp(I.Min + FMath::RoundToDouble((Flow - I.Min) / I.Step) * I.Step, I.Min, I.Max);
+		if (V != X[G.Axis]) { X[G.Axis] = V; Compute(); }
+		if (Out.Grade > 0) { if (GoodAge > 0.5f) { Noise = 2; } Good = V; GoodAge = 0.f; }
+	}
+	else if (Page == EPage::Play) { PhaseT += Dt; if (Phase == 1) { Age += Dt * 1.6f; } }
 	Age += Dt;
 	Blink = FMath::Fmod(Blink + Dt, 1.f);
 	if (Page == EPage::Sky && bSkyRun) { SkyDay += Dt * 24.0; }
@@ -112,8 +138,9 @@ bool FA9OpsTerminal::Key(EA9OpsKey K, FA9BaseRecord& B)
 	const FA9NavMission& S = A9Ops::Missions()[Mission];
 	Noise = 1;
 	if (bIdea) { bIdea = false; return true; }
-	if (K == EA9OpsKey::Tab && Page <= EPage::Time) { Open(static_cast<EPage>((static_cast<int32>(Page) + 1) % 5)); Entry.Reset(); return true; }
-	if (K == EA9OpsKey::Mode && !Typing())
+	const bool bSimple = Aether9CVars::IsSimpleMode();
+	if (K == EA9OpsKey::Tab && Page <= EPage::Time) { Open(static_cast<EPage>((static_cast<int32>(Page) + (bSimple && Page == EPage::Book ? 2 : 1)) % 5)); Entry.Reset(); return true; }
+	if (K == EA9OpsKey::Mode && !Typing() && !bSimple)
 	{
 		Mode = 1 - Mode;
 		B.Ops.Mode = static_cast<uint8>(Mode);
@@ -151,9 +178,21 @@ bool FA9OpsTerminal::Key(EA9OpsKey K, FA9BaseRecord& B)
 		}
 		return K != EA9OpsKey::Back;
 	case EPage::Brief:
-		if (K == EA9OpsKey::Left || K == EA9OpsKey::Right || K == EA9OpsKey::Up || K == EA9OpsKey::Down) { Mode = 1 - Mode; B.Ops.Mode = static_cast<uint8>(Mode); }
+		if (bSimple) { Mode = 0; if (K == EA9OpsKey::Enter) { StartPlay(); return true; } }
+		else if (K == EA9OpsKey::Left || K == EA9OpsKey::Right || K == EA9OpsKey::Up || K == EA9OpsKey::Down) { Mode = 1 - Mode; B.Ops.Mode = static_cast<uint8>(Mode); }
 		if (K == EA9OpsKey::Enter) { Open(EPage::Plan); }
 		if (K == EA9OpsKey::Back) { const int32 M = Mission; Open(EPage::Missions); Row = M; }
+		return true;
+	case EPage::Play:
+		if (K == EA9OpsKey::Idea) { bIdea = true; return true; }
+		if (K == EA9OpsKey::Back) { Open(EPage::Brief); return true; }
+		if (K != EA9OpsKey::Enter) { return true; }
+		if (Phase == 2) { StartPlay(); return true; }
+		if (Phase == 1) { if (PhaseT > 0.4f) { File(B); } return true; }
+		// El ekrandan biraz geç kalır: pencere az önce kapandıysa basış sayılır.
+		if (Out.Grade == 0 && GoodAge < 0.35f) { X[A9Ops::Game(Mission).Axis] = Good; Compute(); }
+		PhaseT = 0.f; Age = 0.f;
+		if (Out.Grade > 0) { Phase = 1; Noise = 2; } else { Phase = 2; ++Trials; ++B.Ops.Tries; Noise = 3; }
 		return true;
 	case EPage::Plan:
 	{
@@ -446,6 +485,44 @@ void FA9OpsTerminal::DrawPlanMap(FA9VectorPen& P) const
 	}
 }
 
+void FA9OpsTerminal::DrawPlay(FA9VectorPen& P, const FA9BaseRecord& B) const
+{
+	const FA9NavMission& S = A9Ops::Missions()[Mission];
+	const A9Ops::FGame& G = A9Ops::Game(Mission);
+	const FA9NavInput& I = S.In[G.Axis];
+	DrawFrame(P, B, *FString::Printf(TEXT("%s   %s"), S.Code, S.Title), TEXT("H: WHY    BACKSPACE: BACK"));
+	DrawPlanMap(P);
+	const bool bNow = Out.Grade > 0;
+	if (Mission == 0)
+	{
+		// Ay bu yaya girince ateşle.
+		const FVector2D O(300, 412);
+		for (int32 k = 0; k < 4; ++k) { P.Circle(O, 212.f + k * 7.f, bNow ? Full : Mid, 2.f, static_cast<float>(-(270.0 + ZoneHi)), static_cast<float>(-(270.0 + ZoneLo))); }
+	}
+	P.Wrap(FString(G.Goal).ToUpper(), 590, 130, 388, 15.5f, 28, Full);
+	// Şerit: dolu bölge doğru andır.
+	const double Lo = FlowFrom, Hi = FMath::Max(FlowTo, FlowFrom + I.Step), Half = I.Step * 0.5;
+	auto At = [&](double V) { const double U = FMath::Clamp((V - Lo) / (Hi - Lo), 0.0, 1.0); return static_cast<float>(594.0 + (G.bDown ? 1.0 - U : U) * 380.0); };
+	const float Y = 400.f, Za = FMath::Min(At(ZoneLo - Half), At(ZoneHi + Half)), Zb = FMath::Max(At(ZoneLo - Half), At(ZoneHi + Half));
+	P.Box(590, Y, 388, 40, Mid);
+	P.Fill(Za, Y + 4, Zb - Za, 32, bNow ? Full : Low);
+	const float M = At(Phase == 0 ? Flow : X[G.Axis]);
+	P.Path({ FVector2D(M, Y - 4), FVector2D(M - 11, Y - 24), FVector2D(M + 11, Y - 24) }, Full, 2.f, true);
+	P.Line(FVector2D(M, Y - 4), FVector2D(M, Y + 46), Full, 2.f);
+	P.Text(FString::Printf(TEXT("%.*f %s"), I.Dec, X[G.Axis], I.Unit), 978, Y + 54, 14, Mid, 2);
+	if (Phase == 2)
+	{
+		P.Wrap(A9Ops::Trouble(Mission, Out), 590, 500, 388, 16, 28, Full);
+		P.Text(A9Gamepad::Prompt(TEXT("ENTER: TRY AGAIN")).ToUpper(), 784, 640, 21, Blink < 0.6f ? Full : Mid, 1, 1.4f);
+	}
+	else if (Phase == 1) { P.Text(TEXT("PERFECT TIMING"), 784, 510, 24, Full, 1, 1.5f); P.Text(A9Gamepad::Prompt(TEXT("ENTER: NEXT")).ToUpper(), 784, 640, 19, Mid, 1); }
+	else
+	{
+		P.Text(bNow ? TEXT("NOW!") : TEXT("WAIT"), 784, 506, bNow ? 46.f : 26.f, bNow ? Full : Low, 1, bNow ? 1.8f : 1.f);
+		P.Text(A9Gamepad::Prompt(G.Verb).ToUpper(), 784, 620, 19, bNow ? Full : Mid, 1, bNow ? 1.4f : 1.f);
+	}
+}
+
 void FA9OpsTerminal::DrawSkyPage(FA9VectorPen& P, const FA9BaseRecord& B) const
 {
 	const FVector2D O(400, 410);
@@ -489,7 +566,7 @@ void FA9OpsTerminal::Draw(FA9VectorPen& P, const FA9BaseRecord& B) const
 		const TCHAR* const Foot[] = { TEXT("UP DOWN: CHOOSE     ENTER: OPEN     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("LEFT RIGHT: 5 DAYS    UP DOWN: ZOOM    ENTER: NEXT PLANET    M: RUN TIME    TAB: PAGE"), TEXT("UP DOWN: SCROLL     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("TYPE A FORMULA     ENTER: WORK IT OUT     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("LEFT RIGHT: VIEW     UP DOWN: DAY OR LINE     ENTER: TODAY     TAB: PAGE") };
 		DrawFrame(P, B, TEXT(""), Foot[static_cast<int32>(Page)]);
 		float Tx = 46;
-		for (int32 i = 0; i < 5; ++i) { const bool b = i == static_cast<int32>(Page); const float Wd = P.Text(TabName[i], Tx, 80, 18, b ? Full : Low, 0, b ? 1.3f : 1.f); if (b) { P.Line(FVector2D(Tx, 107), FVector2D(Tx + Wd, 107), Full); } Tx += Wd + 38; }
+		for (int32 i = 0; i < 5; ++i) { if (i == static_cast<int32>(EPage::Calc) && Aether9CVars::IsSimpleMode()) { continue; } const bool b = i == static_cast<int32>(Page); const float Wd = P.Text(TabName[i], Tx, 80, 18, b ? Full : Low, 0, b ? 1.3f : 1.f); if (b) { P.Line(FVector2D(Tx, 107), FVector2D(Tx + Wd, 107), Full); } Tx += Wd + 38; }
 	}
 	switch (Page)
 	{
@@ -507,7 +584,7 @@ void FA9OpsTerminal::Draw(FA9VectorPen& P, const FA9BaseRecord& B) const
 			P.Text(!Lock.IsEmpty() ? Lock : (G ? FString(GradeName[G]) : FString(TEXT("OPEN"))), 966, Y + 1, 14, C, 2);
 		}
 		P.Line(FVector2D(46, 548), FVector2D(978, 548), Low);
-		P.Wrap(FString(A9Ops::Missions()[Row].Order).ToUpper(), 46, 566, 930, 15, 25, Mid);
+		P.Wrap(FString(Aether9CVars::IsSimpleMode() ? A9Ops::Game(Row).Goal : A9Ops::Missions()[Row].Order).ToUpper(), 46, 566, 930, 15, 25, Mid);
 		P.Text(A9Ops::StageName(B.Ops.Stage), 46, 652, 13, Mid);
 		P.Text(A9Ops::NextStage(B), 46, 678, 13, Low);
 		break;
@@ -544,8 +621,18 @@ void FA9OpsTerminal::Draw(FA9VectorPen& P, const FA9BaseRecord& B) const
 		P.Text(TEXT("+ - * / ^ ( )   SQRT  SIN  COS  TAN  ASIN  ACOS  ATAN  LN  LOG  EXP  PI    ANGLES IN DEGREES"), 46, 626, 12.5f, Low);
 		P.Text(TEXT("EARTH: MU 398600, R 6378 KM    MOON: MU 4902.8, R 1737.4 KM, 384400 KM AWAY    G0 9.807"), 46, 656, 12.5f, Low);
 		break;
+	case EPage::Play: DrawPlay(P, B); break;
 	case EPage::Brief:
 	{
+		if (Aether9CVars::IsSimpleMode())
+		{
+			DrawFrame(P, B, *FString::Printf(TEXT("%s   %s"), S.Code, S.Title), TEXT("ENTER: START     BACKSPACE: BACK"));
+			float Q = P.Wrap(FString(A9Ops::Game(Mission).Goal).ToUpper(), 46, 170, 920, 22, 38, Full) + 40;
+			P.Text(TEXT("THE COMPUTER DOES THE MATH. YOU CHOOSE THE MOMENT."), 46, Q, 17, Mid);
+			P.Text(A9Gamepad::Prompt(TEXT("ENTER: START")).ToUpper(), 512, 440, 30, Blink < 0.6f ? Full : Mid, 1, 1.5f);
+			P.Text(TEXT("REAL HISTORY"), 46, 580, 13, Low); P.Wrap(FString(S.History).ToUpper(), 46, 604, 920, 14, 24, Mid);
+			break;
+		}
 		DrawFrame(P, B, *FString::Printf(TEXT("%s   %s"), S.Code, S.Title), TEXT("LEFT RIGHT: CHANGE MODE     ENTER: START     BACKSPACE: BACK"));
 		float Y = 140;
 		P.Text(TEXT("TASK"), 46, Y, 13, Low); Y = P.Wrap(FString(S.Order).ToUpper(), 46, Y + 24, 920, 17, 28, Full) + 18;
@@ -601,7 +688,7 @@ void FA9OpsTerminal::Draw(FA9VectorPen& P, const FA9BaseRecord& B) const
 	}
 	case EPage::Ask:
 	{
-		DrawFrame(P, B, *FString::Printf(TEXT("%s   %s"), S.Code, S.Title), TEXT("TYPE A NUMBER OR A FORMULA     ENTER: CHECK     BACKSPACE: CHANGE THE PLAN"));
+		DrawFrame(P, B, *FString::Printf(TEXT("%s   %s"), S.Code, S.Title), A9Gamepad::IsPadActive() ? TEXT("UP DOWN: TURN THE DIGIT    RIGHT: NEXT DIGIT    LEFT: ERASE    ENTER: CHECK    BACKSPACE: BACK") : TEXT("TYPE A NUMBER OR A FORMULA     ENTER: CHECK     BACKSPACE: CHANGE THE PLAN"));
 		P.Text(ModeName, 978, 84, 14, Mid, 2);
 		float Xs = 46;
 		for (int32 i = 0; i < S.In.Num(); ++i) { if (!Hidden(i) || AskDone == AskCount) { Xs += P.Text(FString::Printf(TEXT("%s %.*f %s"), S.In[i].Name, S.In[i].Dec, X[i], S.In[i].Unit), Xs, 128, 13, Mid) + 34; } }
@@ -634,6 +721,13 @@ void FA9OpsTerminal::Draw(FA9VectorPen& P, const FA9BaseRecord& B) const
 		DrawFrame(P, B, TEXT("PLAN FILED"), TEXT("ENTER: NEXT     H: WHY IT WORKS"));
 		P.Text(FString::Printf(TEXT("%s   %s"), S.Code, S.Title), 46, 134, 19, Full);
 		P.Text(GradeName[FMath::Clamp(Out.Grade, 0, 3)], 978, 130, 26, Full, 2, 1.4f);
+		if (Aether9CVars::IsSimpleMode())
+		{
+			float Q = P.Wrap(FString(S.IdeaText).ToUpper(), 46, 200, 920, 17, 31, Full) + 34;
+			P.Text(Paid > 0.f ? FString::Printf(TEXT("THE PROGRAM PAYS %.0f M FOR THIS WORK."), Paid) : FString(TEXT("YOUR LOGBOOK KEEPS THIS PLAN.")), 46, FMath::Max(Q, 500.f), 18, Full);
+			P.Text(A9Gamepad::Prompt(TEXT("ENTER: NEXT")).ToUpper(), 512, 620, 26, Blink < 0.6f ? Full : Mid, 1, 1.4f);
+			break;
+		}
 		const int32 Seen = FMath::FloorToInt(Age * 6.f);
 		float Y = 190;
 		for (int32 i = 0; i < S.In.Num() + Lines.Num() && i <= Seen; ++i)

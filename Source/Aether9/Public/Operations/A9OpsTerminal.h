@@ -15,7 +15,7 @@ class FA9OpsTerminal
 {
 public:
 	static constexpr float W = 1024.f, H = 768.f;
-	enum class EPage : uint8 { Missions, Sky, Book, Calc, Time, Brief, Plan, Ask, Result };
+	enum class EPage : uint8 { Missions, Sky, Book, Calc, Time, Brief, Plan, Ask, Result, Play };
 
 	void Start(const FA9BaseRecord& B);
 	/** true: tuş işlendi. false + Back: oyuncu ekrandan kalkar. */
@@ -28,6 +28,11 @@ public:
 	void Draw(FA9VectorPen& P, const FA9BaseRecord& B) const;
 	/** Bir kez okunur: bu karedeki olay (0 yok, 1 tuş, 2 onay, 3 ret, 4 plan kabul: yazıcı). */
 	int32 TakeSound() { const int32 S = Noise; Noise = 0; return S; }
+	bool Playing() const { return Page == EPage::Play; }
+	/** Test: doğru an geldi mi. */
+	bool RightNow() const { return Playing() && Phase == 0 && Out.Grade > 0; }
+	/** Test: bu görevin zamanlama oyununu açar. */
+	void DebugPlay(const FA9BaseRecord& B, int32 M) { Mode = 0; Load(FMath::Clamp(M, 0, A9Ops::N - 1), B); StartPlay(); }
 	bool TakeFiled() { const bool b = bFiled; bFiled = false; return b; }
 	/** Test: görevi açar ve girdileri yazar. */
 	void DebugPlan(const FA9BaseRecord& B, int32 M, double A, double C, double D);
@@ -45,6 +50,8 @@ private:
 	void Load(int32 M, const FA9BaseRecord& B);
 	void Compute();
 	void FillAsk();
+	void StartPlay();
+	void DrawPlay(FA9VectorPen& P, const FA9BaseRecord& B) const;
 	void File(FA9BaseRecord& B);
 	bool Hidden(int32 In) const;
 	FString AskText(int32 I) const;
@@ -73,6 +80,10 @@ private:
 	int32 SkyPick = 3;
 	bool bSkyRun = false;
 	float Paid = 0.f;
+	/** Zamanlama oyunu: 0 akıyor, 1 uçuyor, 2 olmadı. */
+	int32 Phase = 0, Trials = 0;
+	double Flow = 0.0, ZoneLo = 0.0, ZoneHi = 0.0, FlowFrom = 0.0, FlowTo = 0.0, Good = 0.0;
+	float GoodAge = 9.f, PhaseT = 0.f;
 	int32 TimeView = 0;
 	double TimeShift = 0.0, EventsAt = -1.0, SkyAt = -1.0;
 	TArray<A9Calendar::FEvent> Events, SkyEvents;

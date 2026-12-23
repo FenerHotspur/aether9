@@ -76,6 +76,54 @@ const TArray<FA9NavMission>& A9Ops::Missions()
 	return L;
 }
 
+const A9Ops::FGame& A9Ops::Game(int32 M)
+{
+	static const FGame L[N] = {
+		{ 1, false, TEXT("The Moon never stands still. Fire when it reaches the marked arc. Then the ship and the Moon meet."), TEXT("ENTER: FIRE") },
+		{ 1, false, TEXT("Fuel flows into the lander. Close the valve when there is enough to land, and before it is too heavy for the rocket."), TEXT("ENTER: CLOSE THE VALVE") },
+		{ 0, true, TEXT("The lander is falling. Start the engine at the right height. Too late: it hits the ground. Too early: the fuel runs out."), TEXT("ENTER: ENGINE ON") },
+		{ 1, false, TEXT("The Moon turns slowly under the ship. Go down when the landing site lies under the orbit."), TEXT("ENTER: GO DOWN") },
+		{ 1, false, TEXT("The ship drifts off its course. The engine pushes it back. Stop it when the path points at the Moon."), TEXT("ENTER: ENGINE OFF") },
+		{ 1, false, TEXT("Send enough flights to carry every module, and none that fly empty."), TEXT("ENTER: SEND THEM") },
+		{ 0, false, TEXT("Earth and Mars move around the Sun. Leave on a day when the ship can reach Mars and stop there."), TEXT("ENTER: LEAVE FOR MARS") },
+		{ 0, false, TEXT("Fill the ship with oxygen from the Moon. Stop before you ask for more than the base can make."), TEXT("ENTER: CLOSE THE VALVE") } };
+	return L[FMath::Clamp(M, 0, N - 1)];
+}
+
+bool A9Ops::SetUpGame(int32 M, const A9Nav::FWorld& W, double* X, double& Lo, double& Hi, double& From, double& To)
+{
+	const TArray<FA9NavInput>& In = Missions()[M].In;
+	const int32 A = Game(M).Axis, B = A == 0 ? 1 : 0;
+	const FA9NavInput& I = In[A];
+	const int32 Steps = FMath::RoundToInt((I.Max - I.Min) / I.Step);
+	double Best = -1.0;
+	double T[3] = {};
+	const bool bMars = M == A9Nav::MarsWindow && W.BestMarsTrip > 0.0;
+	for (double Q = bMars ? W.BestMarsTrip : In[B].Min; Q <= (bMars ? W.BestMarsTrip : In[B].Max) + 1e-6; Q += In[B].Step)
+	{
+		for (double C = 0.0; C <= (In.Num() > 2 ? In[2].Max : 0.0) + 1e-6; C += 1.0)
+		{
+			T[B] = Q; T[2] = C;
+			int32 Run = 0, Top = 0;
+			for (int32 k = 0; k <= Steps + 1; ++k)
+			{
+				T[A] = I.Min + k * I.Step;
+				const int32 G = k <= Steps ? A9Nav::Solve(M, T, W).Grade : 0;
+				if (G > 0) { ++Run; Top = FMath::Max(Top, G); continue; }
+				// Önce en iyi not, sonra en geniş pencere.
+				if (Run > 0 && Top * 1000.0 + Run > Best) { Best = Top * 1000.0 + Run; X[B] = Q; X[2] = C; Hi = T[A] - I.Step; Lo = Hi - (Run - 1) * I.Step; }
+				Run = 0; Top = 0;
+			}
+		}
+	}
+	if (Best < 0.0) { return false; }
+	const double Span = FMath::Max(Hi - Lo, I.Step);
+	From = FMath::Max(I.Min, Lo - 3.0 * Span);
+	To = FMath::Min(I.Max, Hi + 3.0 * Span);
+	X[A] = Game(M).bDown ? To : From;
+	return true;
+}
+
 double A9Ops::Today(const FA9BaseRecord& B) { return A9Orbit::DaysFromDate(2029, 3, 1) + B.Hours / 24.0; }
 
 FString A9Ops::DateText(double Days)
@@ -286,7 +334,7 @@ bool A9Ops::SelfTest(FString& OutText)
 	// Her görev Explorer kipinde kazanılabilir; Flight Dynamics yanıtları da kendi ipucuyla bulunur; kilitler çözülür; ödül bir kez ödenir.
 	FA9BaseRecord B;
 	A9Base::Init(B);
-	int32 Won = 0, Asked = 0;
+	int32 Won = 0, Asked = 0, Games = 0;
 	bool bOk = Missions().Num() == N && !Locked(B, 1).IsEmpty() && Locked(B, 0).IsEmpty();
 	for (int32 M = 0; M < N; ++M)
 	{
@@ -297,6 +345,8 @@ bool A9Ops::SelfTest(FString& OutText)
 		double TopX[3] = {};
 		const double C1 = S.In.Num() > 2 ? S.In[2].Max : 0.0;
 		for (double A = S.In[0].Min; A <= S.In[0].Max + 1e-6 && Top.Grade < 3; A += S.In[0].Step) { for (double D = S.In[1].Min; D <= S.In[1].Max + 1e-6 && Top.Grade < 3; D += S.In[1].Step) { for (double C = 0.0; C <= C1; C += 1.0) { const double X[3] = { A, D, C }; const A9Nav::FOut R = A9Nav::Solve(M, X, W); if (R.Grade > Top.Grade) { Top = R; FMemory::Memcpy(TopX, X, sizeof(X)); } } } }
+		double Gx[3] = {}, Lo = 0.0, Hi = 0.0, From = 0.0, To = 0.0;
+		if (SetUpGame(M, W, Gx, Lo, Hi, From, To)) { Gx[Game(M).Axis] = Lo; const bool bLo = A9Nav::Solve(M, Gx, W).Grade > 0; Gx[Game(M).Axis] = Hi; const bool bHi = A9Nav::Solve(M, Gx, W).Grade > 0; Games += bLo && bHi && (From < Lo - 1e-6 || To > Hi + 1e-6) ? 1 : 0; }
 		TArray<FA9NavLine> Lines;
 		Readout(M, TopX, Top, W, Lines);
 		double Right[3] = {};
@@ -306,7 +356,7 @@ bool A9Ops::SelfTest(FString& OutText)
 		Won += bWon ? 1 : 0;
 	}
 	double Calc = 0.0;
-	bOk = bOk && Won == N && Asked >= 22 && DoneCount(B) == N && B.Ops.Ideas == (1 << N) - 1 && CargoHours(B) > 40.f && A9Orbit::Calculate(TEXT("sqrt(398600/6563)"), Calc) && FMath::IsNearlyEqual(Calc, 7.793, 0.002);
-	OutText = FString::Printf(TEXT("%d / %d görev kazanıldı, %d soru, kargo rotası %.0f saat, hesap makinesi %.3f"), Won, N, Asked, CargoHours(B), Calc);
+	bOk = bOk && Won == N && Games == N && Asked >= 22 && DoneCount(B) == N && B.Ops.Ideas == (1 << N) - 1 && CargoHours(B) > 40.f && A9Orbit::Calculate(TEXT("sqrt(398600/6563)"), Calc) && FMath::IsNearlyEqual(Calc, 7.793, 0.002);
+	OutText = FString::Printf(TEXT("%d / %d görev kazanıldı, %d zamanlama oyunu, %d soru, kargo rotası %.0f saat, hesap makinesi %.3f"), Won, N, Games, Asked, CargoHours(B), Calc);
 	return bOk;
 }

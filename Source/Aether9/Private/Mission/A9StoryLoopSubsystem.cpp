@@ -801,7 +801,7 @@ void UA9StoryLoopSubsystem::TickAudio(float RealDt)
 		// Kask takılıyken nefes camın içinde döner: daha yakın ve daha yüksek. Dış kamerada kısılır.
 		const float Helmet = UA9HelmetSubsystem::IsHelmetOn() ? 1.9f : 1.f;
 		const float Target = bFlash ? 0.12f : (Au ? (0.035f + 0.16f * S) * Helmet * (bExternal ? 0.35f : 1.f) : 0.001f);
-		BreathLoop->SetVolumeMultiplier(FMath::Max(FMath::FInterpTo(BreathLoop->VolumeMultiplier, Target, RealDt, 1.5f), 0.001f));
+		BreathLoop->SetVolumeMultiplier(FMath::Max(FMath::FInterpTo(BreathLoop->VolumeMultiplier, Target * UA9RadioSubsystem::Breath(this), RealDt, 1.5f), 0.0001f));
 		BreathLoop->SetPitchMultiplier(FMath::Lerp(0.9f, 1.45f, S));
 	}
 	AudioDebug = { EngineVol, RumbleVol, RCSVol, CabinVol, EngineCutHz, CabinCutHz, Th, bExternal ? 1.f : 0.f };

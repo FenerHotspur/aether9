@@ -424,3 +424,8 @@ Dansk|Dansk|Dansk
 Türkçe|Türkçe|Türkçe
 Xbox|Xbox|Xbox
 PlayStation|PlayStation|PlayStation
+Helmet Breathing|Vejrtrækning i hjelmen|Kask nefesi
+Your Own Breath Inside the Helmet. 0 Turns It Off|Dit eget åndedræt i hjelmen. 0 slår det fra|Kaskın içindeki kendi nefesin. 0 tamamen kapatır
+MY MUSIC|MIN MUSIK|MÜZİKLERİM
+connecting|forbinder|bağlanıyor
+no connection|ingen forbindelse|bağlantı yok

@@ -9,6 +9,7 @@
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
 #include "Components/DirectionalLightComponent.h"
+#include "Crew/A9CrewBody.h"
 #include "Crew/A9CrewGrowth.h"
 #include "Operations/A9Calendar.h"
 #include "Operations/A9Operations.h"
@@ -392,6 +393,17 @@ void AA9ItvOrbit::Board(bool bIn)
 		Air->RegisterComponent();
 	}
 	bInside = bIn;
+	if (bIn)
+	{
+		// Modeli olan herkes kendi yerinde görünür; olmayan yalnız sesle vardır.
+		for (const A9ShipTalk::FPerson& P : A9ShipTalk::Aboard())
+		{
+			if (People.Num() >= 4 || !AA9CrewBody::Has(P.Id) || People.ContainsByPredicate([&P](const AA9CrewBody* B) { return B && B->Who() == P.Id; })) { continue; }
+			AA9CrewBody* B = GetWorld()->SpawnActor<AA9CrewBody>();
+			if (B && B->Init(P.Id)) { People.Add(B); } else if (B) { B->Destroy(); }
+		}
+	}
+	for (AA9CrewBody* B : People) { if (B) { B->SetActorHiddenInGame(!bIn); } }
 	for (UStaticMeshComponent* C : Rooms) { C->SetVisibility(bIn); }
 	if (Air) { if (bIn) { Air->FadeIn(1.2f, 0.45f); } else { Air->FadeOut(0.4f, 0.f); } }
 	HeadP = FVector(-120.0, 0, 0); HeadV = FVector(34.0, 0, 0);
@@ -403,6 +415,30 @@ void AA9ItvOrbit::Board(bool bIn)
 	else { NoteLeft = 0.f; }
 	ShowParts();
 	UE_LOG(LogA9Itv, Display, TEXT("[A9] ITV %s"), bIn ? TEXT("içine girildi") : TEXT("dışına çıkıldı"));
+}
+
+/** Ekip: sofranın ve güvertenin çevresinde tutunurlar; konuşana ya da sana bakarlar. */
+void AA9ItvOrbit::Bodies(float Dt)
+{
+	struct FSpot { FVector P; float Yaw; };
+	static const FSpot Spots[] = { { FVector(-560, 66, -8), -28.f }, { FVector(-330, -92, -12), 140.f }, { FVector(-316, 88, -4), -150.f }, { FVector(168, -112, -10), 20.f } };
+	const FTransform Room = FTransform(FVector(RoomX, 0, 0)) * GetActorTransform();
+	const UA9ShipTalkSubsystem* Life = GetWorld()->GetSubsystem<UA9ShipTalkSubsystem>();
+	const int32 Says = Life ? Life->Speaker() : -1, Hears = Life ? Life->Listener() : -1;
+	const FVector You = Room.TransformPosition(HeadP);
+	auto HeadOf = [&](int32 Id) { for (int32 k = 0; k < People.Num(); ++k) { if (People[k] && People[k]->Who() == Id) { return Room.TransformPosition(Spots[k].P + FVector(0, 0, 62)); } } return You; };
+	for (int32 k = 0; k < People.Num() && k < UE_ARRAY_COUNT(Spots); ++k)
+	{
+		AA9CrewBody* B = People[k];
+		if (!B) { continue; }
+		const bool bMe = B->Who() == Says;
+		FVector At = You;
+		if (bMe) { At = HeadOf(Hears); }
+		else if (Says >= 0) { At = HeadOf(Says); }
+		else if (FVector::Dist(HeadP, Spots[k].P) > 260.0) { At = Room.TransformPosition(FVector(-440, 0, 0) + FVector(0, 0, -20)); }
+		B->Place(Room, Spots[k].P, Spots[k].Yaw);
+		B->Step(Dt, At, bMe, Life ? Life->Mouth() : FVector2D::ZeroVector);
+	}
 }
 
 /** Ağırlıksız hareket: itiş ancak kol boyundaki bir yüzeyden gelir; ortada kalan süzülür. */
@@ -544,6 +580,7 @@ void AA9ItvOrbit::Tick(float DeltaSeconds)
 		Eye->GetCameraComponent()->SetFieldOfView(bInside || (bTarget && bJoining) ? 74.f : 58.f);
 	}
 	Sky();
+	if (bInside && !Gym.IsValid()) { Bodies(Dt); }
 	NoteLeft -= Dt;
 	if (Note)
 	{
@@ -581,6 +618,7 @@ FString AA9ItvOrbit::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("pilot")) { bPilot = !bPilot; }
 	else if (A == TEXT("hedef")) { bTarget = F(1) > 0.5; NoteLeft = 0.f; }
 	const FA9ItvRecord& R = A9LunarMemory::Get().Base.Itv;
+	if (bInside && A == TEXT("ekip")) { FString Q; for (const AA9CrewBody* B : People) { if (B) { Q += B->Report() + TEXT(" | "); } } return Q; }
 	if (bInside) { return FString::Printf(TEXT("içeride %s hız %.0f cm/s, boş yer %d"), *HeadP.ToCompactString(), HeadV.Size(), Free(HeadP)); }
 	return FString::Printf(TEXT("parça %d adım %d yük %d deneme %d | araç %s hız %.2f | birleştirme %d uzaklık %.2f yan %.2f %.2f hız %.3f"), R.Joined, R.Step, R.Loads, R.Tests, *PodP.ToCompactString(), PodV.Size(), bJoining, -J.P.X, J.P.Y, J.P.Z, J.V.X);
 }

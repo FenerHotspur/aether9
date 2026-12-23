@@ -18,7 +18,7 @@ void UA9RadioWidget::NativeTick(const FGeometry& G, float Dt)
 	Time += Dt;
 	Idle += Dt;
 	// Makaralar yalnız bir şey çalarken döner; dururken yavaşlayarak kalır.
-	const bool bPlaying = R->IsOn() && R->NowPlaying() && R->Current().Kind != EA9RadioKind::World;
+	const bool bPlaying = R->IsOn() && (R->NowPlaying() || R->IsStreaming()) && R->Current().Kind != EA9RadioKind::World;
 	Speed = FMath::FInterpTo(Speed, bPlaying ? 1.f : 0.f, Dt, bPlaying ? 5.f : 2.5f);
 	Turn = FMath::Fmod(Turn + Speed * Dt * 110.f, 360.f);
 	Glow = FMath::FInterpTo(Glow, R->IsOn() ? 1.f : 0.f, Dt, 6.f);
@@ -71,13 +71,14 @@ int32 UA9RadioWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 	const bool bOn = R->IsOn(), bWorld = Q.Kind == EA9RadioKind::World, bLost = Q.Kind == EA9RadioKind::Period && R->Link().Quality < 0.05f;
 	auto Faded = [Fade](FLinearColor C) { C.A *= Fade; return C; };
 	// Her kasetin kendi rengi: film müziği krem, klasik mavi, 1969 programı turuncu, dünya istasyonu gri.
-	const FLinearColor Tape = Q.Kind == EA9RadioKind::Local ? FLinearColor(0.80f, 0.74f, 0.60f) : (Q.Kind == EA9RadioKind::Concert ? FLinearColor(0.30f, 0.46f, 0.74f) : (Q.Kind == EA9RadioKind::Period ? FLinearColor(0.90f, 0.40f, 0.10f) : FLinearColor(0.36f, 0.36f, 0.35f)));
+	const FLinearColor Tape = Q.Kind == EA9RadioKind::Live || Q.Kind == EA9RadioKind::Files ? FLinearColor(0.34f, 0.62f, 0.36f) : Q.Kind == EA9RadioKind::Local ? FLinearColor(0.80f, 0.74f, 0.60f) : (Q.Kind == EA9RadioKind::Concert ? FLinearColor(0.30f, 0.46f, 0.74f) : (Q.Kind == EA9RadioKind::Period ? FLinearColor(0.90f, 0.40f, 0.10f) : FLinearColor(0.36f, 0.36f, 0.35f)));
 	const FLinearColor Ivory(0.86f, 0.84f, 0.78f), Dim(0.46f, 0.45f, 0.42f);
 
 	FString Main, Side;
 	if (!bTouched && Time < 3.f) { Main = A9Gamepad::Names(bPad || A9Gamepad::IsPadActive() ? TEXT("D-pad  tape and volume     A  on or off") : TEXT("Arrows  tape and volume     Enter  on or off")); }
 	else if (!bOn) { Main = Q.Name; Side = TEXT("off"); }
 	else if (bWorld) { Main = Q.Name; Side = Q.Site[0] ? TEXT("no license to play.  O  opens its website") : TEXT("no license to play"); }
+	else if (Q.Kind == EA9RadioKind::Live) { Main = Q.Name; Side = R->StreamNote(); }
 	else if (bLost) { Main = Q.Name; Side = TEXT("no signal"); }
 	else { Main = Tr ? FString(Tr->Title) : FString(Q.Name); Side = Tr ? FString(Tr->Who) : FString(); }
 

@@ -225,15 +225,20 @@ void AA9OpsRoom::Keys(float Dt)
 	{
 		const bool bType = Term.Typing(), bFast = Held({ EKeys::LeftShift, EKeys::RightShift, EKeys::Gamepad_LeftShoulder });
 		auto Send = [&](EA9OpsKey K) { if (!Term.Key(K, B)) { SetView(EView::Walk); } };
-		if (Hit({ EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { Send(EA9OpsKey::Enter); }
+		if (bTestPress && Term.RightNow()) { bTestPress = false; Send(EA9OpsKey::Enter); }
+		else if (Hit({ EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { Send(EA9OpsKey::Enter); }
 		else if (Hit({ EKeys::Gamepad_FaceButton_Right })) { Send(EA9OpsKey::Back); }
 		else if (Hit({ EKeys::BackSpace })) { Send(bType && Term.HasEntry() ? EA9OpsKey::Erase : EA9OpsKey::Back); }
 		else if (Hit({ EKeys::Tab, EKeys::Gamepad_RightShoulder })) { Send(EA9OpsKey::Tab); }
 		else if (Hit({ EKeys::Gamepad_FaceButton_Left }) || (!bType && Hit({ EKeys::M }))) { Send(EA9OpsKey::Mode); }
 		else if (Hit({ EKeys::Gamepad_FaceButton_Top }) || (!bType && Hit({ EKeys::H }))) { Send(EA9OpsKey::Idea); }
 		// Ok tuşları basılı tutulunca tekrarlar.
-		const int32 Dir = Held({ EKeys::Up, EKeys::Gamepad_DPad_Up }) ? 1 : (Held({ EKeys::Down, EKeys::Gamepad_DPad_Down }) ? 2 : (Held({ EKeys::Left, EKeys::Gamepad_DPad_Left }) ? 3 : (Held({ EKeys::Right, EKeys::Gamepad_DPad_Right }) ? 4 : 0)));
-		const bool bNew = Hit({ EKeys::Up, EKeys::Down, EKeys::Left, EKeys::Right, EKeys::Gamepad_DPad_Up, EKeys::Gamepad_DPad_Down, EKeys::Gamepad_DPad_Left, EKeys::Gamepad_DPad_Right });
+		auto Stick = [PC](const FKey& K) { return PC->GetInputAnalogKeyState(K); };
+		const float Sx = Stick(EKeys::Gamepad_LeftX), Sy = Stick(EKeys::Gamepad_LeftY);
+		const int32 Lean = FMath::Max(FMath::Abs(Sx), FMath::Abs(Sy)) < 0.55f ? 0 : (FMath::Abs(Sy) > FMath::Abs(Sx) ? (Sy > 0.f ? 1 : 2) : (Sx < 0.f ? 3 : 4));
+		const int32 Dir = Lean ? Lean : Held({ EKeys::Up, EKeys::Gamepad_DPad_Up }) ? 1 : (Held({ EKeys::Down, EKeys::Gamepad_DPad_Down }) ? 2 : (Held({ EKeys::Left, EKeys::Gamepad_DPad_Left }) ? 3 : (Held({ EKeys::Right, EKeys::Gamepad_DPad_Right }) ? 4 : 0)));
+		const bool bNew = Hit({ EKeys::Up, EKeys::Down, EKeys::Left, EKeys::Right, EKeys::Gamepad_DPad_Up, EKeys::Gamepad_DPad_Down, EKeys::Gamepad_DPad_Left, EKeys::Gamepad_DPad_Right }) || (Lean != 0 && Lean != LeanWas);
+		LeanWas = Lean;
 		Repeat -= Dt;
 		if (Dir && (bNew || Repeat <= 0.f)) { Repeat = bNew ? 0.38f : 0.055f; Send(Dir == 1 ? EA9OpsKey::Up : (Dir == 2 ? EA9OpsKey::Down : (Dir == 3 ? (bFast ? EA9OpsKey::FastLeft : EA9OpsKey::Left) : (bFast ? EA9OpsKey::FastRight : EA9OpsKey::Right)))); }
 		if (bType)
@@ -292,7 +297,7 @@ void AA9OpsRoom::DrawScreen(float Dt)
 	Term.TimeRefresh(A9LunarMemory::Get().Base);
 	DrawIn -= Dt;
 	if (DrawIn > 0.f) { return; }
-	DrawIn = View == EView::Screen ? 1.f / 12.f : 0.5f;
+	DrawIn = View == EView::Screen ? (Term.Playing() ? 1.f / 30.f : 1.f / 12.f) : 0.5f;
 	const double T0 = FPlatformTime::Seconds();
 	UKismetRenderingLibrary::ClearRenderTarget2D(this, TubeRT, FLinearColor::Black);
 	UCanvas* Canvas = nullptr;
@@ -394,6 +399,8 @@ FString AA9OpsRoom::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("yaz") && Args.Num() > 1) { for (const TCHAR C : Args[1]) { Term.Type(C); } }
 	else if (A == TEXT("zaman")) { Term.DebugTime(FMath::Clamp(static_cast<int32>(Num(1)), 0, 4)); }
 	else if (A == TEXT("plan")) { Term.DebugPlan(B, static_cast<int32>(Num(1)) - 1, Num(2), Num(3), Num(4)); }
+	else if (A == TEXT("bas")) { bTestPress = true; }
+	else if (A == TEXT("oyna")) { SetView(EView::Screen); Term.DebugPlay(B, static_cast<int32>(Num(1)) - 1); }
 	else if (A == TEXT("dis")) { if (!bInside) { Enter(true); } bOutside = !bOutside; }
 	else if (A == TEXT("asama")) { B.Ops.Stage = FMath::Clamp(static_cast<int32>(Num(1)), 1, A9Ops::LastStage); Second->SetVisibility(B.Ops.Stage >= 2); Drawn = 0; }
 	return FString::Printf(TEXT("içeride %d, bakış %d, yer %.0f %.0f, hedef %d, aşama %d, çözülen %d, plan %d, bütçe %.0f, kargo %.0f sa, ekran %d çizim %.2f ms | %s"), bInside ? 1 : 0, static_cast<int32>(View), Stand.X, Stand.Y, static_cast<int32>(LookingAt()), B.Ops.Stage, A9Ops::DoneCount(B), B.Ops.Log.Num(), B.Budget, A9Ops::CargoHours(B), Redraws, Redraws ? DrawMs / Redraws : 0.0, *Term.State());

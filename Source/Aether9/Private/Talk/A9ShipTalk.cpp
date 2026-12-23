@@ -149,9 +149,10 @@ TArray<A9ShipTalk::FPerson> A9ShipTalk::Aboard()
 	if (R.Num() < 3)
 	{
 		R.Reset();
-		R.Add({ 100, TEXT("Solheim"), TEXT("E"), true, 1 });
-		R.Add({ 101, TEXT("Mensah"), TEXT("DC"), false, 4 });
-		R.Add({ 102, TEXT("Ferreyra"), TEXT("S"), true, 6 });
+		// Sertifikalı ekip yoksa tersane ekibi: programın aday listesinden üç kişi (yüzleri olanlar). Solheim, Mensah ve Ferreyra üstedir.
+		R.Add({ 1, TEXT("Aktuna"), TEXT("E"), true, 1 });
+		R.Add({ 2, TEXT("Broadnax"), TEXT("DC"), false, 2 });
+		R.Add({ 3, TEXT("Wrzos"), TEXT("S"), true, 3 });
 	}
 	return R;
 }
@@ -454,6 +455,7 @@ void UA9ShipTalkSubsystem::Hush()
 	if (Voice) { Voice->FadeOut(0.15f, 0.f); Voice = nullptr; }
 	Job.Reset();
 	LineLeft = 0.f;
+	SpeakLeft = 0.f;
 }
 
 void UA9ShipTalkSubsystem::At(const FString& Place) { Where = Place; Away = 0.f; }
@@ -536,13 +538,46 @@ void UA9ShipTalkSubsystem::Next()
 		if (Voice) { Voice->SetLowPassFilterEnabled(!bHere); Voice->SetLowPassFilterFrequency(900.f); }
 		Seconds = FMath::Max(W->Duration, Lang == Spoken() ? 0.f : 1.f + Text.Len() * 0.045f);
 	}
+	Shape.Reset();
+	if (Job && Job->Line == L && Job->bDone && Job->Speech.bOk)
+	{
+		const TArray<int16>& P = Job->Speech.Pcm;
+		const int32 Hop = FMath::Max(A9Voice::SpeechRate / 30, 1);
+		float Top = 0.02f;
+		for (int32 a = 0; a + Hop <= P.Num(); a += Hop)
+		{
+			double Sum = 0.0; int32 Cross = 0;
+			for (int32 k = 1; k < Hop; ++k) { const double V = P[a + k] / 32768.0; Sum += V * V; Cross += (P[a + k] >= 0) != (P[a + k - 1] >= 0) ? 1 : 0; }
+			const float Rms = static_cast<float>(FMath::Sqrt(Sum / Hop));
+			Top = FMath::Max(Top, Rms);
+			Shape.Add(FVector2f(Rms, FMath::Clamp(static_cast<float>(Cross) / Hop * 6.f - 0.3f, 0.f, 1.f)));
+		}
+		for (FVector2f& V : Shape) { V.X = FMath::Pow(V.X / Top, 0.7f); }
+	}
 	int32 Slot;
 	const A9ShipTalk::FPerson* Who = Now.Scene->Roles().FindChar(L->Role, Slot) ? Crew.FindByPredicate([&](const A9ShipTalk::FPerson& X) { return X.Id == Now.Cast[Slot]; }) : nullptr;
 	if (bHere) { if (UA9TalkSubsystem* T = GetWorld()->GetSubsystem<UA9TalkSubsystem>()) { T->Overhear(Who ? Who->Name : FString(), Text, Seconds + 0.8f); } }
 	UE_LOG(LogA9Ship, Display, TEXT("[A9] SOHBET %s: %s (%.1f sn%s)"), Who ? *Who->Name : TEXT("?"), *Text, Seconds, Voice ? TEXT("") : TEXT(", ses yok"));
 	const bool bDeep = Now.Scene->Topic == TEXT("deep") || Now.Scene->Topic == TEXT("philosophy") || Now.Scene->Topic == TEXT("family");
 	LineLeft = Seconds + (bDeep ? 0.9f : 0.35f);
+	SpeakerId = Who ? Who->Id : -1; SpeakAt = 0.f;
+	SpeakLeft = Shape.Num() ? Shape.Num() / 30.f : Seconds * 0.85f;
 	Prepare();
+}
+
+FVector2D UA9ShipTalkSubsystem::Mouth() const
+{
+	if (SpeakLeft <= 0.f) { return FVector2D::ZeroVector; }
+	if (Shape.Num() == 0) { const double T = SpeakAt; return FVector2D(FMath::Max(0.0, FMath::Sin(T * 17.0) * 0.5 + FMath::Sin(T * 7.3) * 0.4), 0.3 + 0.3 * FMath::Sin(T * 5.1)); }      // ses kapalıysa hece ritmi
+	const FVector2f V = Shape[FMath::Clamp(FMath::RoundToInt(SpeakAt * 30.f), 0, Shape.Num() - 1)];
+	return FVector2D(V.X * (1.f - 0.6f * V.Y), V.Y * FMath::Min(1.f, V.X * 3.f));
+}
+
+/** Konuşanın karşısındaki: sahnenin öteki kişisi. */
+int32 UA9ShipTalkSubsystem::Listener() const
+{
+	for (const int32 Id : Now.Cast) { if (Id != SpeakerId) { return Id; } }
+	return -1;
 }
 
 void UA9ShipTalkSubsystem::Finish()
@@ -563,6 +598,7 @@ void UA9ShipTalkSubsystem::Tick(float DeltaTime)
 	const UWorld* World = GetWorld();
 	if (!World || !World->HasBegunPlay()) { return; }
 	const float Dt = FMath::Min(DeltaTime, 0.1f) * Speed;
+	SpeakLeft -= DeltaTime; SpeakAt += DeltaTime;
 	Away += DeltaTime;
 	if (Away > 1.f && !Where.IsEmpty()) { Where.Reset(); }
 	if (Where.IsEmpty()) { if (Now.Scene) { Now = A9ShipTalk::FPick(); Queue.Reset(); bWaiting = false; Hush(); } Gap = FMath::Max(Gap, 8.f); return; }

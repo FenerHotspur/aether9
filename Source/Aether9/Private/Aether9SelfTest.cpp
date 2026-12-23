@@ -574,11 +574,13 @@ namespace
 						int32 Rd = 0, RdAll = 1, World = 0, WithTrack = 0;
 						for (const FA9RadioStation& St : A9Radio::Stations())
 						{
+							if (St.Kind == EA9RadioKind::Live || St.Kind == EA9RadioKind::Files) { continue; }      // oyuncunun kendi listesi
 							if (St.Kind == EA9RadioKind::World) { ++World; WithTrack += St.Tracks.Num(); }
 							for (const FA9RadioTrack& Tr : St.Tracks) { ++RdAll; if (LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Radio/%s.%s"), Tr.Asset, Tr.Asset), nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++Rd; } }
 						}
 						if (LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Radio/SW_RD_Parazit.SW_RD_Parazit"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++Rd; }
 						X.Check(TEXT("dunya radyosu: yerel sesler pakette, izinsiz istasyon calinamaz"), Rd == RdAll && World == 10 && WithTrack == 0, FString::Printf(TEXT("ses %d / %d, kart %d"), Rd, RdAll, World));
+						{ FString Rn, Ra, Rb; const bool bLine = A9Radio::ReadLine(TEXT(" My Radio | https://example.org/a.mp3 | news "), Rn, Ra, Rb) && Rn == TEXT("My Radio") && Ra == TEXT("https://example.org/a.mp3") && Rb == TEXT("news"); X.Check(TEXT("radyo listesi: satir okunur, aciklama ve bozuk adres alinmaz"), bLine && !A9Radio::ReadLine(TEXT("# a | http://b"), Rn, Ra, Rb) && !A9Radio::ReadLine(TEXT("a | file://c"), Rn, Ra, Rb) && !A9Radio::ReadLine(TEXT("a"), Rn, Ra, Rb), Rn); }
 						FString HorizonText; const bool bHorizon = A9Horizon::SelfTest(HorizonText);
 						X.Check(TEXT("Dark Horizon: on sart gercek kayittan okunur, eksikken kapali"), bHorizon, HorizonText);
 						FString FarText; const bool bFarOk = A9FarSide::SelfTest(FarText);

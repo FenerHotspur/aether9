@@ -858,6 +858,7 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::AlarmLevel, K::Stepper, TEXT("Alarms"), TEXT("The Master Alarm. The Lamp Still Lights When This Is Off"));
 		AddRow(I::CommLevel, K::Stepper, TEXT("Mission Radio"), TEXT("Calls From Mission Control"));
 		AddRow(I::AmbientLevel, K::Stepper, TEXT("Ambient"), TEXT("Cabin, Suit and Station Air"));
+		AddRow(I::BreathLevel, K::Stepper, TEXT("Helmet Breathing"), TEXT("Your Own Breath Inside the Helmet. 0 Turns It Off"));
 		AddRow(I::TalkPage, K::Action, TEXT("Talk to Houston"), TEXT("Microphone, Languages and Voices"));
 		AddRow(I::RadioLevel, K::Stepper, TEXT("World Radio"), TEXT("The Music Receiver. Open It in Flight With J"));
 		AddRow(I::MissionMusic, K::Stepper, TEXT("Mission Music"), TEXT("One Piece for Each Part of the Journey. Silence Is the Standard"));
@@ -1103,6 +1104,7 @@ FString UA9MainMenuWidget::ValueFor(EA9MenuItem Item) const
 	case EA9MenuItem::MusicLevel:
 	case EA9MenuItem::AmbientLevel:
 	case EA9MenuItem::CommLevel:
+	case EA9MenuItem::BreathLevel:
 	case EA9MenuItem::MissionMusic:
 	case EA9MenuItem::RadioDuck:
 	case EA9MenuItem::RadioEra:
@@ -1411,6 +1413,7 @@ void UA9MainMenuWidget::AdjustSetting(int32 Direction)
 	case EA9MenuItem::MusicLevel:
 	case EA9MenuItem::AmbientLevel:
 	case EA9MenuItem::CommLevel:
+	case EA9MenuItem::BreathLevel:
 		if (UA9RadioSubsystem* R = UA9RadioSubsystem::Get(this)) { R->StepLevel(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::RadioLevel), Direction); }
 		break;
 	case EA9MenuItem::MissionMusic: if (UA9RadioSubsystem* R = UA9RadioSubsystem::Get(this)) { R->bMissionMusic = !R->bMissionMusic; R->SaveSettings(); } break;

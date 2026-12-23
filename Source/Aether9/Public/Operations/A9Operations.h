@@ -31,6 +31,11 @@ namespace A9Ops
 {
 	constexpr int32 N = A9Nav::ProblemCount, LastStage = 2;   // LastStage: modeli yapılmış son aşama
 	AETHER9_API const TArray<FA9NavMission>& Missions();
+	/** Kolay Sürüş: hesap yerine zamanlama. Bir değer kendi kendine akar, oyuncu doğru anda tek tuşa basar; sonucu yine aynı hesap verir. */
+	struct FGame { int32 Axis; bool bDown; const TCHAR* Goal; const TCHAR* Verb; };
+	AETHER9_API const FGame& Game(int32 Mission);
+	/** Öteki değerleri en geniş pencereyi verecek biçimde seçer. Dönüş: pencere var. [Lo, Hi] planın yürüdüğü aralık, [From, To] akış aralığı. */
+	AETHER9_API bool SetUpGame(int32 Mission, const A9Nav::FWorld& W, double* X, double& Lo, double& Hi, double& From, double& To);
 	/** Oyunun takvimi: üs 1 Mart 2029'da kuruldu. */
 	AETHER9_API double Today(const FA9BaseRecord& B);
 	AETHER9_API FString DateText(double Days);

@@ -327,3 +327,27 @@ FUEL NEEDED|krævet brændstof|gereken yakıt
 LUNAR OXYGEN TO DIG|ilt, der skal graves|kazılacak Ay oksijeni
 THE BASE CAN MAKE|basen kan lave|üssün yapabileceği
 LEAVES EARTH|forlader Jorden|Dünya'dan kalkan
+; Kolay Sürüş: hesap yerine zamanlama oyunu
+The Moon never stands still. Fire when it reaches the marked arc. Then the ship and the Moon meet.|Månen står aldrig stille. Affyr, når den når den markerede bue. Så mødes skibet og Månen.|Ay hiç durmaz. İşaretli yaya gelince ateşle. O zaman gemi ile Ay buluşur.
+Fuel flows into the lander. Close the valve when there is enough to land, and before it is too heavy for the rocket.|Brændstoffet løber ind i fartøjet. Luk ventilen, når der er nok til at lande, og før det bliver for tungt for raketten.|İniş aracına yakıt doluyor. İnmeye yetince, roket için çok ağırlaşmadan vanayı kapat.
+The lander is falling. Start the engine at the right height. Too late: it hits the ground. Too early: the fuel runs out.|Fartøjet falder. Start motoren i den rigtige højde. For sent: det rammer jorden. For tidligt: brændstoffet slipper op.|İniş aracı düşüyor. Motoru doğru yükseklikte aç. Geç kalırsan yere çarpar. Erken açarsan yakıt biter.
+The Moon turns slowly under the ship. Go down when the landing site lies under the orbit.|Månen drejer langsomt under skibet. Gå ned, når landingsstedet ligger under banen.|Ay, geminin altında yavaşça döner. İniş yeri yörüngenin altına gelince in.
+The ship drifts off its course. The engine pushes it back. Stop it when the path points at the Moon.|Skibet driver væk fra kursen. Motoren skubber det tilbage. Stop den, når banen peger på Månen.|Gemi yolundan kayıyor. Motor onu geri itiyor. Yol Ay'ı gösterince motoru durdur.
+Send enough flights to carry every module, and none that fly empty.|Send nok flyvninger til at bære alle moduler, og ingen der flyver tomme.|Bütün modülleri taşıyacak kadar uçuş gönder. Boş uçan olmasın.
+Earth and Mars move around the Sun. Leave on a day when the ship can reach Mars and stop there.|Jorden og Mars bevæger sig om Solen. Tag af sted på en dag, hvor skibet kan nå Mars og bremse der.|Dünya ile Mars, Güneş'in çevresinde döner. Geminin Mars'a varıp durabileceği bir günde yola çık.
+Fill the ship with oxygen from the Moon. Stop before you ask for more than the base can make.|Fyld skibet med ilt fra Månen. Stop, før du beder om mere, end basen kan lave.|Gemiyi Ay'dan gelen oksijenle doldur. Üssün üretebileceğinden fazlasını istemeden dur.
+ENTER: FIRE|Enter: affyr|Enter: ateşle
+ENTER: CLOSE THE VALVE|Enter: luk ventilen|Enter: vanayı kapat
+ENTER: ENGINE ON|Enter: start motoren|Enter: motoru aç
+ENTER: ENGINE OFF|Enter: stop motoren|Enter: motoru durdur
+ENTER: GO DOWN|Enter: gå ned|Enter: in
+ENTER: SEND THEM|Enter: send dem|Enter: gönder
+ENTER: LEAVE FOR MARS|Enter: rejs til Mars|Enter: Mars'a çık
+ENTER: TRY AGAIN|Enter: prøv igen|Enter: yeniden dene
+THE COMPUTER DOES THE MATH. YOU CHOOSE THE MOMENT.|computeren regner. du vælger øjeblikket.|hesabı bilgisayar yapar. anı sen seçersin.
+PERFECT TIMING|perfekt timing|tam zamanında
+NOW!|nu!|şimdi!
+WAIT|vent|bekle
+UP DOWN: TURN THE DIGIT|op ned: skift ciffer|yukarı aşağı: rakamı çevir
+RIGHT: NEXT DIGIT|højre: næste ciffer|sağ: sonraki rakam
+LEFT: ERASE|venstre: slet|sol: sil

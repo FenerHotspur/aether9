@@ -87,7 +87,7 @@ enum class EA9MenuItem : uint8
 	Quality, Resolution, WindowMode, FrameLimit, Volume, FlightModel, Guide, Device, Captions, InvertPitch, LookSpeed,
 	Cameras, CameraKey, CameraPad, CameraSpeed, CameraDistance, CameraBlend, WindowSight,
 	HelmetOn, Reflections, HelmetEffects, AntiAliasing, Textures, Shadows, Effects, PostProcess, VSync, Cinematics,
-	RadioLevel, MusicLevel, AmbientLevel, CommLevel, MissionMusic, RadioEra, RadioDuck, SoundOut, AlarmLevel, SoundRange,
+	RadioLevel, MusicLevel, AmbientLevel, CommLevel, BreathLevel, MissionMusic, RadioEra, RadioDuck, SoundOut, AlarmLevel, SoundRange,
 	Gamepad, PadCalibrate,
 	Language, SubtitleLanguage,
 	TalkPage, TalkMic, TalkDevice, TalkAsk, TalkAnswer, TalkText, TalkVoice, TalkSpeed,   // sıra A9Talk::SettingLabel ile aynı

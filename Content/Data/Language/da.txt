@@ -1053,7 +1053,7 @@ STAND BY	VENT
 RECOVERY ONE INBOUND	HELIKOPTEREN ER PÅ VEJ
 PEAK # G   IMPACT # M/S	HØJESTE # G   NEDSLAG # M/S
 ENTER: MENU	ENTER: MENU
-ENTER: TRY AGAIN	ENTER: PRØV IGEN
+ENTER: TRY AGAIN	Enter: prøv igen
 Smooth dark ground	Jævn, mørk jord
 Old mare soil	Gammel havjord
 Billions of years of small impacts ground the lava here to powder.	Milliarder af år med små nedslag har malet lavaen til pulver.
@@ -3009,6 +3009,11 @@ Dansk	Dansk
 Türkçe	Türkçe
 Xbox	Xbox
 PlayStation	PlayStation
+Helmet Breathing	Vejrtrækning i hjelmen
+Your Own Breath Inside the Helmet. 0 Turns It Off	Dit eget åndedræt i hjelmen. 0 slår det fra
+MY MUSIC	MIN MUSIK
+connecting	forbinder
+no connection	ingen forbindelse
 Easy Drive	Let kørsel
 The Computer Flies and Lands. You Only Choose Where to Go	Computeren flyver og lander. Du vælger kun, hvor I skal hen
 Learn to Fly	Lær at flyve
@@ -3374,7 +3379,7 @@ TURN BURN	drejning
 ORBIT REACHES	banen når
 DEG SOUTH	grader syd
 PASS DISTANCE	afstand ved passage
-WAIT	ventetid
+WAIT	vent
 TIME LEFT	tid tilbage
 MISS WITH NO BURN	afvigelse uden rettelse
 TRACKING ERROR	målefejl
@@ -3391,6 +3396,27 @@ FUEL NEEDED	krævet brændstof
 LUNAR OXYGEN TO DIG	ilt, der skal graves
 THE BASE CAN MAKE	basen kan lave
 LEAVES EARTH	forlader Jorden
+The Moon never stands still. Fire when it reaches the marked arc. Then the ship and the Moon meet.	Månen står aldrig stille. Affyr, når den når den markerede bue. Så mødes skibet og Månen.
+Fuel flows into the lander. Close the valve when there is enough to land, and before it is too heavy for the rocket.	Brændstoffet løber ind i fartøjet. Luk ventilen, når der er nok til at lande, og før det bliver for tungt for raketten.
+The lander is falling. Start the engine at the right height. Too late: it hits the ground. Too early: the fuel runs out.	Fartøjet falder. Start motoren i den rigtige højde. For sent: det rammer jorden. For tidligt: brændstoffet slipper op.
+The Moon turns slowly under the ship. Go down when the landing site lies under the orbit.	Månen drejer langsomt under skibet. Gå ned, når landingsstedet ligger under banen.
+The ship drifts off its course. The engine pushes it back. Stop it when the path points at the Moon.	Skibet driver væk fra kursen. Motoren skubber det tilbage. Stop den, når banen peger på Månen.
+Send enough flights to carry every module, and none that fly empty.	Send nok flyvninger til at bære alle moduler, og ingen der flyver tomme.
+Earth and Mars move around the Sun. Leave on a day when the ship can reach Mars and stop there.	Jorden og Mars bevæger sig om Solen. Tag af sted på en dag, hvor skibet kan nå Mars og bremse der.
+Fill the ship with oxygen from the Moon. Stop before you ask for more than the base can make.	Fyld skibet med ilt fra Månen. Stop, før du beder om mere, end basen kan lave.
+ENTER: FIRE	Enter: affyr
+ENTER: CLOSE THE VALVE	Enter: luk ventilen
+ENTER: ENGINE ON	Enter: start motoren
+ENTER: ENGINE OFF	Enter: stop motoren
+ENTER: GO DOWN	Enter: gå ned
+ENTER: SEND THEM	Enter: send dem
+ENTER: LEAVE FOR MARS	Enter: rejs til Mars
+THE COMPUTER DOES THE MATH. YOU CHOOSE THE MOMENT.	computeren regner. du vælger øjeblikket.
+PERFECT TIMING	perfekt timing
+NOW!	nu!
+UP DOWN: TURN THE DIGIT	op ned: skift ciffer
+RIGHT: NEXT DIGIT	højre: næste ciffer
+LEFT: ERASE	venstre: slet
 CREW HEALTH	besætningens helbred
 Your badge # mSv	Dit dosimeter # mSv
 DAILY PLAN	dagsplan
