@@ -145,7 +145,7 @@ void UA9MainMenuWidget::BuildTree()
 	UTextBlock* Cred = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("JenerikYazi"));
 	Cred->SetText(FText::FromString(TEXT(
 		"AETHER9  -  ALTERNATE SPACE HISTORY\n\n"
-		"GAME DIRECTION & DESIGN  -  Alpis Bayram\n"
+		"GAME DIRECTION & DESIGN  -  SefBlood\n"
 		"SYSTEMS, TECH ART & AUDIO  -  built with Claude (Anthropic)\n"
 		"ENGINE  -  Unreal Engine 5.8\n\n"
 		"All agencies, emblems, call signs and markings\n"
