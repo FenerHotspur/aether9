@@ -347,7 +347,7 @@ void AA9Lounge::Tick(float DeltaSeconds)
 	{
 		float MX = 0.f, MY = 0.f;
 		PC->GetInputMouseDelta(MX, MY);
-		auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.16f ? V : 0.f; };
+		auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.01f ? V : 0.f; };
 		Yaw = FMath::Clamp(Yaw + MX * 1.4f + Axis(EKeys::Gamepad_RightX) * 80.f * DeltaSeconds, -165.f, 165.f);
 		Pitch = FMath::Clamp(Pitch + MY * 1.4f + Axis(EKeys::Gamepad_RightY) * 60.f * DeltaSeconds, -55.f, 80.f);
 		if (FMath::Abs(MX) + FMath::Abs(MY) > 2.f && NoteLeft < 0.f && NoteLeft > -0.5f) { NoteLeft = 0.f; }

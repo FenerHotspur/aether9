@@ -2,6 +2,7 @@
 
 #include "Photo/A9PhotoSubsystem.h"
 
+#include "Gamepad/A9Gamepad.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -107,9 +108,9 @@ int32 UA9PhotoWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 			Line(P->RowValue(r), 14, X + 206.0, Ry, bOn ? Amber : Bright);
 		}
 		const bool bPad = P->IsPad();
-		Line(bPad ? TEXT("A  Take photo     Y  Hide this panel     B  Leave") : TEXT("Enter  Take photo     Tab  Hide this panel     Esc  Leave"), 11, X + 22.0, Y + 246.0, Bright);
-		Line(bPad ? TEXT("Left stick  Move     Right stick  Look     LB / RB  Down / Up") : TEXT("W A S D  Move     Mouse  Look     Ctrl / Space  Down / Up"), 11, X + 22.0, Y + 268.0, Dim);
-		Line(bPad ? TEXT("LT / RT  Tilt     D-pad  Settings") : TEXT("Q / E  Tilt     Arrows  Settings     Shift  Faster"), 11, X + 22.0, Y + 290.0, Dim);
+		Line(*A9Gamepad::Names(bPad ? TEXT("A  Take photo     Y  Hide this panel     B  Leave") : TEXT("Enter  Take photo     Tab  Hide this panel     Esc  Leave")), 11, X + 22.0, Y + 246.0, Bright);
+		Line(*A9Gamepad::Names(bPad ? TEXT("Left stick  Move     Right stick  Look     LB / RB  Down / Up") : TEXT("W A S D  Move     Mouse  Look     Ctrl / Space  Down / Up")), 11, X + 22.0, Y + 268.0, Dim);
+		Line(*A9Gamepad::Names(bPad ? TEXT("LT / RT  Tilt     D-pad  Settings") : TEXT("Q / E  Tilt     Arrows  Settings     Shift  Faster")), 11, X + 22.0, Y + 290.0, Dim);
 		Line(TEXT("The flight is stopped. Nothing here changes it."), 11, X + 22.0, Y + 312.0, Dim);
 	}
 	Line(P->GetNotice(), 13, 52.0, 44.0, Amber);
@@ -331,7 +332,7 @@ void UA9PhotoSubsystem::ReadInput(APlayerController* PC, float Dt)
 {
 	auto Hit = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
 	auto Down = [PC](const FKey& K) { return PC->IsInputKeyDown(K) ? 1.f : 0.f; };
-	auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.14f ? V : 0.f; };
+	auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.01f ? V : 0.f; };
 	if (Hit({ EKeys::Escape, EKeys::F9, EKeys::Gamepad_FaceButton_Right })) { Close(); return; }
 	if (Hit({ EKeys::Enter, EKeys::LeftMouseButton, EKeys::Gamepad_FaceButton_Bottom })) { Take(); }
 	if (Hit({ EKeys::Tab, EKeys::Gamepad_FaceButton_Top })) { bPanel = !bPanel; }

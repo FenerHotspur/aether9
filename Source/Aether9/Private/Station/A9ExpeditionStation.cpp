@@ -6,6 +6,7 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Gamepad/A9Gamepad.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
@@ -105,7 +106,7 @@ void AA9ExpeditionController::TickStation(float Dt, FLines& Out)
 		double F = 0.0, R = 0.0, U = 0.0;
 		const bool bAuto = Auto() || bAssist;
 		Warp = bAuto && bHurry ? 5.0 : 1.0;
-		if (!bAuto && Pilot.IsValid()) { F = Pilot->GetThrottleIncreaseInput() - Pilot->GetThrottleDecreaseInput(); R = Stick().X; U = Stick().Y; }
+		if (!bAuto && Pilot.IsValid()) { const double K = A9Gamepad::TranslationScale(); F = (Pilot->GetThrottleIncreaseInput() - Pilot->GetThrottleDecreaseInput()) * K; R = Stick().X * K; U = Stick().Y * K; }
 		for (double Left = Dt * Warp; Left > 0.0; Left -= 0.05) { if (bAuto) { Dock.AutoInput(F, R, U); } Dock.Advance(FMath::Min(Left, 0.05), F, R, U); }
 		if (FMath::Abs(F) + FMath::Abs(R) + FMath::Abs(U) > 0.25) { ThrustShake = FMath::Max(ThrustShake, 0.16f); }
 		Advance(Dt * Warp);
@@ -124,6 +125,7 @@ void AA9ExpeditionController::TickStation(float Dt, FLines& Out)
 		Rec().DockingSpeed = static_cast<float>(Dock.ContactSpeed);
 		UE_LOG(LogA9Expedition, Display, TEXT("[A9] Istasyona kenetlendi: %.2f m/s, sapma %.2f m"), Dock.ContactSpeed, Dock.ContactOffset);
 		PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kenetlenme"), 1.f);
+		A9Gamepad::Kick(this, FMath::Clamp(0.35f + static_cast<float>(Dock.ContactSpeed), 0.f, 1.f), 0.3f);
 		if (Pilot.IsValid()) { Pilot->PlayImpactShake(0.8f); }
 		Say(TEXT("IS_Docked"));
 		Next();
@@ -165,7 +167,7 @@ void AA9ExpeditionController::TickStation(float Dt, FLines& Out)
 		Out.L2 = FString::Printf(TEXT("SHIP TANK %.0f KG   %.0f%%"), ShipTank, ShipTank / FullTank * 100.f);
 		Out.L3 = TEXT("ENTER: UNDOCK");
 		if (ShipTank < NeedKg) { Out.Color = StAmber; Out.L1 = TEXT("NOT ENOUGH FUEL FOR THE MOON"); Out.L3 = TEXT("ENTER: UNDOCK   E: GO BACK INSIDE"); }
-		if (ShipTank < NeedKg && PC && PC->WasInputKeyJustPressed(EKeys::E)) { Step = 2; StepTime = 2.5f; bProceed = true; return; }
+		if (ShipTank < NeedKg && PC && (PC->WasInputKeyJustPressed(EKeys::E) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Right))) { Step = 2; StepTime = 2.5f; bProceed = true; return; }
 		if (StepTime > 1.5f && (ProceedPressed() || (TestPilot() && StepTime > 3.f)))
 		{
 			PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kenetlenme"), 0.8f, 0.9f);

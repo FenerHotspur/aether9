@@ -149,7 +149,7 @@ void AA9BaseSite::TickDescent(float Dt)
 	if (PC && !HasInput() && (PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left)) && ShipP.Z - Aim.Z < 40000.0) { bFlying = true; FlyRate = FMath::Clamp(ShipV.Z, -2500.0, -100.0); UE_LOG(LogA9Cargo, Display, TEXT("[A9] Kargo inişi oyuncuda: %.0f m"), (ShipP.Z - Aim.Z) * 0.01); }
 	if (bFlying && PC)
 	{
-		auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.14f ? V : 0.f; };
+		auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.01f ? V : 0.f; };
 		auto Down = [PC](const FKey& K) { return PC->IsInputKeyDown(K) ? 1.f : 0.f; };
 		FlyTilt.X = FMath::Clamp(Down(EKeys::W) - Down(EKeys::S) + Axis(EKeys::Gamepad_LeftY), -1.f, 1.f);
 		FlyTilt.Y = FMath::Clamp(Down(EKeys::D) - Down(EKeys::A) + Axis(EKeys::Gamepad_LeftX), -1.f, 1.f);

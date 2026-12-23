@@ -99,6 +99,7 @@ private:
 	float MacroTimer = 0.f;
 	bool bMacroKeyDown = false;
 
+	float ViewDown = 0.f;
 	float JumpCooldown = 0.f;
 	bool bJumpArmed = true;
 	TWeakObjectPtr<ABaseCockpitSwitch> PreviewSwitch;

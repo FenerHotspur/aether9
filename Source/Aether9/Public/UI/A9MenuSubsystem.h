@@ -57,6 +57,8 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Aether9|Menu")
 	bool IsSessionActive() const { return bSessionActive; }
+	/** Kumanda koptuğunda menü açılabilir mi? */
+	bool CanPause() const { return bSessionActive; }
 
 	UFUNCTION(BlueprintPure, Category = "Aether9|Menu")
 	bool CanContinue() const;

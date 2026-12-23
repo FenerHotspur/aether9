@@ -1,6 +1,7 @@
 // A9LandingGuideSubsystem.cpp — bkz. A9LandingGuideSubsystem.h
 
 #include "Mission/A9LandingGuideSubsystem.h"
+#include "Gamepad/A9Gamepad.h"
 #include "Radio/A9RadioSubsystem.h"
 
 #include "Camera/CameraComponent.h"
@@ -259,7 +260,8 @@ void UA9LandingGuideSubsystem::ShowUnit(bool bShow)
 void UA9LandingGuideSubsystem::SetScreen(const FScreen& S)
 {
 	const FString Arrow = CVarGuide.GetValueOnGameThread() >= 2 ? S.Arrow : FString();
-	const FString* New[4] = { &S.Line1, &S.Line2, &S.Line3, &Arrow };
+	const FString Line2 = A9Gamepad::Names(S.Line2).ToUpper(), Line3 = A9Gamepad::Names(S.Line3).ToUpper();   // PlayStation kumandasında düğme adları
+	const FString* New[4] = { &S.Line1, &Line2, &Line3, &Arrow };
 	if (ShownText[1] != S.Line2 || ShownText[0] != S.Line1)
 	{
 		UE_LOG(LogA9Guide, Verbose, TEXT("[A9] Ekran: %s | %s | %s"), *S.Line1, *S.Line2, *S.Line3);
@@ -375,9 +377,9 @@ void UA9LandingGuideSubsystem::Say(FName Line, float Cooldown, bool bUrgent)
 void UA9LandingGuideSubsystem::SetExternal(const FString& Line1, const FString& Line2, const FString& Line3, const FColor& Color, const FString& Arrow)
 {
 	bExternal = true;
-	ExternalScreen.Line1 = Line1;
+	ExternalScreen.Line1 = A9Gamepad::Prompt(Line1).ToUpper();
 	ExternalScreen.Line2 = Line2;
-	ExternalScreen.Line3 = Line3;
+	ExternalScreen.Line3 = A9Gamepad::Prompt(Line3).ToUpper();
 	ExternalScreen.Color = Color;
 	ExternalScreen.Arrow = Arrow;
 	if (CVarGuide.GetValueOnGameThread() == 0) { ExternalScreen.Line3.Reset(); }   // rehber kapalı: yalnız aygıt değerleri

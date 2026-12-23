@@ -2,6 +2,8 @@
 
 #include "UI/A9MainMenuWidget.h"
 
+#include "Engine/GameInstance.h"
+#include "Gamepad/A9Gamepad.h"
 #include "Blueprint/WidgetTree.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Cinematics/A9FilmSubsystem.h"
@@ -89,6 +91,7 @@ namespace
 		case EA9MenuPanel::Helmet:
 		case EA9MenuPanel::Cameras:
 		case EA9MenuPanel::Credits: return EA9MenuPanel::Settings;
+		case EA9MenuPanel::Gamepad: return EA9MenuPanel::Controls;
 		case EA9MenuPanel::Display: return EA9MenuPanel::Video;
 		case EA9MenuPanel::Challenges: return EA9MenuPanel::Missions;
 		case EA9MenuPanel::Signals: return EA9MenuPanel::LunarLog;
@@ -111,6 +114,7 @@ namespace
 		case EA9MenuPanel::Settings: return TEXT("Options");
 		case EA9MenuPanel::Credits: return TEXT("Credits");
 		case EA9MenuPanel::Controls: return TEXT("Controls");
+		case EA9MenuPanel::Gamepad: return TEXT("Controller");
 		case EA9MenuPanel::Play: return TEXT("Play Game");
 		case EA9MenuPanel::Missions: return TEXT("Mission Select");
 		case EA9MenuPanel::Records: return TEXT("Flight Records");
@@ -789,15 +793,34 @@ void UA9MainMenuWidget::BuildRows()
 
 	case EA9MenuPanel::Flight:
 		AddRow(I::FlightModel, K::Stepper, TEXT("Flight Model"), TEXT(""));
+		AddRow(I::FlightControl, K::Stepper, TEXT("Flight Control"), TEXT("Assisted Levels Itself. Realistic Holds the Attitude. Precision Turns Slowly"));
+		AddRow(I::Thruster, K::Stepper, TEXT("Thruster Response"), TEXT("How Fast the Ship Turns for the Same Stick"));
 		AddRow(I::Guide, K::Stepper, TEXT("Mission Guide"), TEXT("Minimal: Cockpit Text and Radio. Full: Direction Arrows as Well"));
 		AddRow(I::Cinematics, K::Stepper, TEXT("Cinematic Moments"), TEXT("Short Outside Views at Key Moments. Skip With Enter, Space or A"));
+		break;
+
+	case EA9MenuPanel::Gamepad:
+		AddRow(I::PadNames, K::Stepper, TEXT("Button Names"), TEXT("Automatic Follows the Controller That Is Plugged In"));
+		AddRow(I::PadRumble, K::Stepper, TEXT("Vibration"), TEXT("Engine, Touchdown, Docking and Alarms"));
+		AddRow(I::PadSwap, K::Stepper, TEXT("Sticks"), TEXT("Swapped: Look With the Left Stick, Fly and Walk With the Right"));
+		AddRow(I::PadInner, K::Stepper, TEXT("Dead Zone"), TEXT("Raise This If the View Moves by Itself"));
+		AddRow(I::PadOuter, K::Stepper, TEXT("Outer Dead Zone"), TEXT("Raise This If Full Stick Never Gives Full Speed"));
+		AddRow(I::PadFlightCurve, K::Stepper, TEXT("Flight Stick"), TEXT("Soft Is Finer Near the Center"));
+		AddRow(I::PadLookCurve, K::Stepper, TEXT("Look Stick"), TEXT("Soft Is Finer Near the Center"));
+		AddRow(I::PadLookX, K::Stepper, TEXT("Look Speed, Sideways"), TEXT("Controller Only"));
+		AddRow(I::PadLookY, K::Stepper, TEXT("Look Speed, Up and Down"), TEXT("Controller Only"));
+		AddRow(I::PadInvertY, K::Stepper, TEXT("Invert Look"), TEXT("Up on the Stick Looks Down"));
+		AddRow(I::PadSmooth, K::Stepper, TEXT("Smoothing"), TEXT("Adds a Small Delay. Off Is the Most Direct"));
+		AddRow(I::PadTrigLow, K::Stepper, TEXT("Trigger Start"), TEXT("How Far a Trigger Moves Before It Counts"));
+		AddRow(I::PadTrigHigh, K::Stepper, TEXT("Trigger Full"), TEXT("Where a Trigger Counts as Fully Pressed"));
+		AddRow(I::PadCalibrate, K::Action, TEXT("Center the Sticks"), TEXT("Let Go of Both Sticks, Then Confirm. Takes One Second"));
 		break;
 
 	case EA9MenuPanel::Controls:
 	{
 		static const TCHAR* Pad[11][2] = {
 			{ TEXT("Left Stick"), TEXT("Pitch and roll") }, { TEXT("X  /  B"), TEXT("Yaw left / right") }, { TEXT("RT  /  LT"), TEXT("Throttle up / down") },
-			{ TEXT("A"), TEXT("Silence master alarm") }, { TEXT("D-Pad Left  /  Right"), TEXT("Computer RSET / PRO") }, { TEXT("View"), TEXT("Next computer readout") },
+			{ TEXT("A"), TEXT("Silence master alarm") }, { TEXT("D-Pad Left  /  Right"), TEXT("Computer RSET / PRO") }, { TEXT("View"), TEXT("Next computer readout     hold: world radio") },
 			{ TEXT("RB  (hold)"), TEXT("Look at the computer") }, { TEXT("LB  (hold)   Y  (lock)"), TEXT("Panel mode: stick to choose, A to use, X for guards") },
 			{ TEXT("D-Pad Up  /  Down"), TEXT("Next camera / cockpit") }, { TEXT("L3  /  R3"), TEXT("Helmet on or off / recentre view") }, { TEXT("Menu"), TEXT("Pause") } };
 		static const TCHAR* Key[11][2] = {
@@ -805,13 +828,14 @@ void UA9MainMenuWidget::BuildRows()
 			{ TEXT("R"), TEXT("Silence alarm and computer RSET") }, { TEXT("Enter"), TEXT("Computer PRO") }, { TEXT("Mouse"), TEXT("Look") },
 			{ TEXT("Right Mouse  /  F"), TEXT("Look at the computer") }, { TEXT("Space  (hold)   Tab  (lock)"), TEXT("Panel mode: click a switch, wheel turns a knob") },
 			{ TEXT("V  /  B     F1 - F5, F7"), TEXT("Next camera / cockpit     choose") }, { TEXT("H  /  C"), TEXT("Helmet on or off / recentre view") }, { TEXT("Esc  /  M"), TEXT("Pause") } };
+		AddRow(I::Gamepad, K::Action, TEXT("Controller Settings"), TEXT("Sticks, Triggers, Vibration and Button Names"));
 		AddRow(I::InvertPitch, K::Stepper, TEXT("Invert Pitch"), TEXT("Reverse Forward and Back on the Flight Stick"));
 		AddRow(I::LookSpeed, K::Stepper, TEXT("Look Speed"), TEXT("How Fast the View Turns"));
 		AddRow(I::Device, K::Stepper, TEXT("Layout"), TEXT("Show Controller or Keyboard"));
 		for (int32 i = 0; i < 11; ++i)
 		{
 			const TCHAR* const* R = bControlsGamepad ? Pad[i] : Key[i];
-			AddRow(I::Info, K::Info, R[0], TEXT(""), true, R[1]);
+			AddRow(I::Info, K::Info, bControlsGamepad ? A9Gamepad::Names(R[0]) : FString(R[0]), TEXT(""), true, bControlsGamepad ? A9Gamepad::Names(R[1]) : FString(R[1]));
 		}
 		break;
 	}
@@ -1013,7 +1037,11 @@ FString UA9MainMenuWidget::ValueFor(EA9MenuItem Item) const
 	case EA9MenuItem::Effects: return O->GetDetailLabel(3);
 	case EA9MenuItem::PostProcess: return O->GetDetailLabel(4);
 	case EA9MenuItem::VSync: return O->GetDetailLabel(5);
-	default: return FString();
+	default: break;
+	}
+	if (Item >= EA9MenuItem::PadNames && Item <= EA9MenuItem::Thruster) { return A9Gamepad::Label(static_cast<int32>(Item) - static_cast<int32>(EA9MenuItem::PadNames)); }
+	{
+		return FString();
 	}
 }
 
@@ -1148,6 +1176,10 @@ void UA9MainMenuWidget::ActivateSelected()
 	case I::Controls: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Controls); break;
 	case I::Flight: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Flight); break;
 	case I::Credits: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Credits); break;
+	case I::Gamepad: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Gamepad); break;
+	case I::PadCalibrate:
+		if (UA9GamepadSubsystem* G = GetGameInstance() ? GetGameInstance()->GetSubsystem<UA9GamepadSubsystem>() : nullptr) { O->PlayUISound(EA9UISound::Confirm); G->Calibrate(); }
+		break;
 	case I::Exit:
 		O->PlayUISound(EA9UISound::Confirm);
 		RunAfterFade([W]() { if (W.IsValid()) { W->ActionQuit(); } });
@@ -1278,7 +1310,10 @@ void UA9MainMenuWidget::AdjustSetting(int32 Direction)
 	case EA9MenuItem::PostProcess: O->CycleDetail(4, Direction); break;
 	case EA9MenuItem::VSync: O->CycleDetail(5, Direction); break;
 	case EA9MenuItem::Device: bControlsGamepad = !bControlsGamepad; LastIndex.Add(static_cast<uint8>(Panel), Index); BuildRows(); break;
-	default: return;
+	default:
+		if (Rows[Index].Item < EA9MenuItem::PadNames || Rows[Index].Item > EA9MenuItem::Thruster) { return; }
+		A9Gamepad::Cycle(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::PadNames), Direction);
+		break;
 	}
 	O->PlayUISound(EA9UISound::Focus);
 	RefreshValues();

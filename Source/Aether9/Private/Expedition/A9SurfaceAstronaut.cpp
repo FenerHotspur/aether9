@@ -464,7 +464,7 @@ void AA9SurfaceAstronaut::TickMove(float Dt)
 	bool bRun = false, bJump = false;
 	float MX = 0.f, MY = 0.f;
 	PC->GetInputMouseDelta(MX, MY);
-	auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.16f ? V : 0.f; };
+	auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.01f ? V : 0.f; };
 	Yaw += MX * 1.6f + Axis(EKeys::Gamepad_RightX) * 110.f * Dt;
 	Pitch = FMath::Clamp(Pitch + MY * 1.6f + Axis(EKeys::Gamepad_RightY) * 80.f * Dt, -72.f, 62.f);
 	Move.X = (PC->IsInputKeyDown(EKeys::W) || PC->IsInputKeyDown(EKeys::Up) ? 1.f : 0.f) - (PC->IsInputKeyDown(EKeys::S) || PC->IsInputKeyDown(EKeys::Down) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftY);

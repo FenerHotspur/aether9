@@ -527,7 +527,7 @@ void AA9HorizonSite::PanelInput(float Dt)
 	const bool bUseKey = Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom }), bBack = Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right });
 	if (Panel == EPanel::Antenna)
 	{
-		auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.16f ? V : 0.f; };
+		auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.01f ? V : 0.f; };
 		const float Turn = Down({ EKeys::D, EKeys::Right }) - Down({ EKeys::A, EKeys::Left }) + Axis(EKeys::Gamepad_LeftX), Tilt = Down({ EKeys::W, EKeys::Up }) - Down({ EKeys::S, EKeys::Down }) + Axis(EKeys::Gamepad_LeftY);
 		R.AntennaAz = FMath::UnwindDegrees(R.AntennaAz + Turn * 14.f * Dt);
 		R.AntennaEl = FMath::Clamp(R.AntennaEl + Tilt * 10.f * Dt, 0.f, 88.f);

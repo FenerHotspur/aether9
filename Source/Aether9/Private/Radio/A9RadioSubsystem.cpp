@@ -354,7 +354,10 @@ void UA9RadioSubsystem::Tick(float)
 	APlayerController* PC = W->GetFirstPlayerController();
 	if (bFlying && PC && !IsPanelOpen() && !A9Ops::bKeyboardBusy)
 	{
-		if (PC->WasInputKeyJustPressed(EKeys::J)) { TogglePanel(); }
+		// Kumanda: View düğmesi yarım saniye basılı tutulur (kısa basış bilgisayarın sonraki sayfasıdır).
+		ViewHeld = PC->IsInputKeyDown(EKeys::Gamepad_Special_Left) ? ViewHeld + Dt : 0.f;
+		const bool bHeld = ViewHeld >= 0.5f && ViewHeld - Dt < 0.5f;
+		if (PC->WasInputKeyJustPressed(EKeys::J) || bHeld) { TogglePanel(); }
 		else if (PC->WasInputKeyJustPressed(EKeys::U)) { SetOn(!bOn); }   // anında kapat / aç
 	}
 	if (!bFlying && IsPanelOpen()) { Panel->RemoveFromParent(); }

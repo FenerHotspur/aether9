@@ -2,6 +2,7 @@
 
 #include "UI/A9BaseBoardWidget.h"
 
+#include "Gamepad/A9Gamepad.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Rendering/DrawElements.h"
@@ -30,7 +31,7 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 	if (!bOpen)
 	{
 		double Y = S.Y * 0.80;
-		for (int32 i = 0; i < Strip.Num(); ++i) { Text(Strip[i], i == 0 ? 20 : 16, S.X * 0.5, Y, i == 0 ? Ivory : Dim, TEXT("Regular"), 1); Y += (i == 0 ? 34 : 27) * K; }
+		for (int32 i = 0; i < Strip.Num(); ++i) { Text(A9Gamepad::Prompt(Strip[i]), i == 0 ? 20 : 16, S.X * 0.5, Y, i == 0 ? Ivory : Dim, TEXT("Regular"), 1); Y += (i == 0 ? 34 : 27) * K; }
 		return Layer + 3;
 	}
 	const double L = S.X * 0.5 - 830.0 * K, T = 96.0 * K, W = 1660.0 * K, H = S.Y - 192.0 * K;
@@ -49,13 +50,14 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 		if (R.bHead) { Text(R.Text, 13, L + 44 * K, Y + 14 * K, Amber); continue; }
 		if (i == Selected) { Box(L + 28 * K, Y, LW - 20 * K, RowH - 4 * K, FLinearColor(0.10f, 0.075f, 0.045f, 1.f)); Box(L + 28 * K, Y, 4 * K, RowH - 4 * K, Amber); }
 		const FLinearColor C = R.bEnabled ? Ivory : FLinearColor(0.34f, 0.34f, 0.32f);
-		Text(R.Text, 17, L + 52 * K, Y + 6 * K, C);
-		Text(R.Value, 14, L + LW - 8 * K, Y + 9 * K, i == Selected ? Amber : Dim, TEXT("Regular"), 2);
+		Text(A9Gamepad::Prompt(R.Text), 17, L + 52 * K, Y + 6 * K, C);
+		Text(A9Gamepad::Prompt(R.Value), 14, L + LW - 8 * K, Y + 9 * K, i == Selected ? Amber : Dim, TEXT("Regular"), 2);
 	}
 	Box(L + LW + 22 * K, Top, 1.0, H - 200 * K, FLinearColor(0.20f, 0.19f, 0.17f));
 	double Y = Top;
-	for (const FString& Line : Side)
+	for (const FString& Raw : Side)
 	{
+		const FString Line = Raw.StartsWith(TEXT("E: ")) ? A9Gamepad::Prompt(Raw) : Raw;
 		const bool bHead = Line.StartsWith(TEXT("#"));
 		// Uzun satırı sözcüklerden böl.
 		TArray<FString> Words;
@@ -71,6 +73,6 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 		if (Now.IsEmpty()) { Y += 12 * K; } else { Flush(); }
 		if (Y > T + H - 70 * K) { break; }
 	}
-	Text(Foot, 14, L + 44 * K, T + H - 40 * K, Dim);
+	Text(A9Gamepad::Prompt(Foot), 14, L + 44 * K, T + H - 40 * K, Dim);
 	return Layer + 3;
 }

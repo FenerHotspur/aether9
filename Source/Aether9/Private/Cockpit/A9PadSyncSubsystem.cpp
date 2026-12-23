@@ -296,7 +296,9 @@ void UA9PadSyncSubsystem::UpdateFlightButtons(float Dt, APlayerController* PC, A
 	if (!bRight && KeyMinHold[1] <= 0.f && HeldKeys.Contains(1)) { ReleaseKey(1, Pawn); }
 
 	// ---- View: DSKY okuma sayfasi (tuslar sirayla fiziksel basilir) ----
-	if (PC->WasInputKeyJustPressed(EKeys::Gamepad_Special_Left) && MacroQueue.Num() == 0 && !bMacroKeyDown && !HeldKeys.Contains(0) && !HeldKeys.Contains(1))
+	const bool bTap = !bView && ViewDown > 0.f && ViewDown < 0.45f;   // uzun basış dünya radyosunu açar
+	ViewDown = bView ? ViewDown + Dt : 0.f;
+	if (bTap && MacroQueue.Num() == 0 && !bMacroKeyDown && !HeldKeys.Contains(0) && !HeldKeys.Contains(1))
 	{
 		MacroPage = (MacroPage + 1) % 3;
 		for (const TCHAR* Id : MacroPages[MacroPage]) { MacroQueue.Add(FName(Id)); }

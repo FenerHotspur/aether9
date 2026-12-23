@@ -1,6 +1,7 @@
 // SpacecraftFlightComponent.cpp
 
 #include "Spacecraft/SpacecraftFlightComponent.h"
+#include "Gamepad/A9Gamepad.h"
 #include "Core/Aether9CVars.h"
 #include "HAL/IConsoleManager.h"
 
@@ -260,6 +261,7 @@ void USpacecraftFlightComponent::StepFlight(float DeltaTime, const FQuat& Rotati
 
 	// ---- Doğrusal ivme (dünya uzayı, cm/s²) ----
 	const bool bKolay = Aether9CVars::IsEasyMode();
+	const bool bTilt = A9Gamepad::IsTiltCommand();   // uçuş kumandası kipi: yardımlı
 	FVector LinearAccel = GravityDirection.GetSafeNormal(UE_SMALL_NUMBER, FVector::DownVector) * static_cast<double>(GravityAccel) * (bKolay ? 0.5 : 1.0);
 	LinearAccel += Rotation.RotateVector(MainThrustAxis.GetSafeNormal(UE_SMALL_NUMBER, FVector::UpVector)) * ThrustAccel;
 
@@ -283,7 +285,7 @@ void USpacecraftFlightComponent::StepFlight(float DeltaTime, const FQuat& Rotati
 
 	if (bRCSUsable)
 	{
-		const double MaxRate = FMath::DegreesToRadians(static_cast<double>(MaxRotationRateDeg));
+		const double MaxRate = FMath::DegreesToRadians(static_cast<double>(MaxRotationRateDeg)) * static_cast<double>(A9Gamepad::RotationScale());
 		// RCS torku sabit; atalet I = m·k² kütleyle düşer -> hafifleyen araç daha sert tepki verir.
 		const double RefMass = FMath::Max(static_cast<double>(ReferenceMassKg.load(std::memory_order_relaxed)), MassKg);
 		const double InertiaGain = bAdvancedDynamics ? FMath::Clamp(RefMass / MassKg, 0.5, 2.5) : 1.0;
@@ -295,7 +297,7 @@ void USpacecraftFlightComponent::StepFlight(float DeltaTime, const FQuat& Rotati
 
 		// Yönelim tutma: çubuk serbest ve dönüş durmuşsa yönelimi kaydet; sapınca geri döndür.
 		const bool bStickActive = !Input.Rotation.IsNearlyZero(0.02);
-		if (bKolay)
+		if (bTilt)
 		{
 			// Guided: çubuk eğim açısı ister (tam basışta 20 derece), bırakınca araç doğrulur. Basılı tutmak aracı deviremez.
 			const FVector Tilt = FVector(Input.Rotation.X, Input.Rotation.Y, 0.0) * RotationInputSign * FMath::DegreesToRadians(20.0);
@@ -334,7 +336,7 @@ void USpacecraftFlightComponent::StepFlight(float DeltaTime, const FQuat& Rotati
 					? FMath::Clamp((GStable ? E - FMath::Sign(E) * DeadbandRad : E) * static_cast<double>(AttitudeHoldGain), -MaxHoldRate, MaxHoldRate)
 					: 0.0;
 			}
-			if (bKolay && FMath::Abs(Input.Rotation.Z) > 0.02) { TargetRateLocal.Z = Input.Rotation.Z * RotationInputSign.Z * MaxRate; }   // sapma hız komutu olarak kalır
+			if (bTilt && FMath::Abs(Input.Rotation.Z) > 0.02) { TargetRateLocal.Z = Input.Rotation.Z * RotationInputSign.Z * MaxRate; }   // sapma hız komutu olarak kalır
 		}
 		const FVector RateError = TargetRateLocal - CurrentRateLocal;
 

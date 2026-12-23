@@ -2,6 +2,7 @@
 
 #include "Operations/A9OpsTerminal.h"
 
+#include "Gamepad/A9Gamepad.h"
 #include "Moonbase/A9BaseSim.h"
 #include "Operations/A9VectorPen.h"
 
@@ -249,7 +250,7 @@ void FA9OpsTerminal::DrawFrame(FA9VectorPen& P, const FA9BaseRecord& B, const TC
 	P.Line(FVector2D(46, 62), FVector2D(978, 62), Low);
 	P.Text(Title, 46, 80, 24, Full, 0, 1.25f);
 	P.Line(FVector2D(46, 712), FVector2D(978, 712), Low);
-	P.Text(Foot, 46, 726, 12.5f, Mid);
+	P.Text(A9Gamepad::Prompt(Foot).ToUpper(), 46, 726, 12.5f, Mid);
 }
 
 void FA9OpsTerminal::DrawSky(FA9VectorPen& P, const FVector2D& O, float Px, double Day, bool bTrip) const
@@ -621,7 +622,7 @@ void FA9OpsTerminal::Draw(FA9VectorPen& P, const FA9BaseRecord& B) const
 			else { P.Text(FString::Printf(TEXT("%.5g %s"), Right[i], Q.Unit), 978, Y + 30, 16, Full, 2); Y += 78; }
 		}
 		if (!Hint.IsEmpty()) { P.Wrap(Hint, 82, FMath::Max(Y + 10, 560.f), 880, 16, 28, Full); }
-		if (AskDone == AskCount && Out.Grade == 0) { P.Text(TEXT("ENTER: CHANGE THE PLAN"), 82, 660, 15, Mid); }
+		if (AskDone == AskCount && Out.Grade == 0) { P.Text(A9Gamepad::Prompt(TEXT("ENTER: CHANGE THE PLAN")).ToUpper(), 82, 660, 15, Mid); }
 		break;
 	}
 	case EPage::Result:

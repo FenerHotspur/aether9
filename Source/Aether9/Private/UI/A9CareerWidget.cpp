@@ -2,6 +2,7 @@
 
 #include "UI/A9CareerWidget.h"
 
+#include "Gamepad/A9Gamepad.h"
 #include "Career/A9Career.h"
 #include "Engine/Texture2D.h"
 #include "Fonts/CompositeFont.h"
@@ -411,7 +412,7 @@ int32 UA9CareerWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 	P.A = 1.f;
 	const FString Foot = Exam >= 0 ? FString(TEXT("Up / Down: choose      Enter: answer      Esc: leave the examination"))
 		: bTyping ? FString(TEXT("Type      Backspace: delete      Enter: done"))
-		: bPad ? FString(TEXT("LB / RB: page      D-pad: choose      A: open or sign      B: close the file")) : FString(TEXT("Q / E: page      Arrows: choose      Enter: open or sign      Esc: close the file"));
+		: bPad ? A9Gamepad::Names(TEXT("LB / RB: page      D-pad: choose      A: open or sign      B: close the file")) : FString(TEXT("Q / E: page      Arrows: choose      Enter: open or sign      Esc: close the file"));
 	P.Text(960.f, 1034.f, Foot, 17.f, KrC(0xC9, 0xBE, 0xA4), 0.5f);
 	return P.Layer + 6;
 }
@@ -493,7 +494,7 @@ void UA9CareerWidget::PaintRecord(FPen& P) const
 		P.Rect(Fx, Y + 52.f, W, 1.5f, KrLine);
 	};
 	const bool bCaret = bTyping && FMath::Fmod(Time, 1.f) < 0.55f;
-	Field(SheetX + 90.f, TEXT("NAME"), (F->Name.IsEmpty() && !bTyping ? FString(bPad ? TEXT("Press A") : TEXT("Press Enter to write")) : F->Name) + (bCaret ? TEXT("_") : TEXT("")), 450.f, true);
+	Field(SheetX + 90.f, TEXT("NAME"), (F->Name.IsEmpty() && !bTyping ? FString(*A9Gamepad::Names(bPad ? TEXT("Press A") : TEXT("Press Enter to write"))) : F->Name) + (bCaret ? TEXT("_") : TEXT("")), 450.f, true);
 	P.Hit(SheetX + 82.f, Y - 6.f, 466.f, 62.f, EHit::Row, 0);
 	Field(SheetX + 580.f, TEXT("POSITION"), A9Career::Title(), 450.f);
 	Y += 82.f;
@@ -600,7 +601,7 @@ void UA9CareerWidget::PaintCertificates(FPen& P) const
 			P.Text(Dx + 616.f, Dy + 608.f, DateOf(S->When), 22.f, KrInk);
 			P.Stamp(Cx, Dy + 548.f, TEXT("APPROVED"), TEXT("Flight Crew Office"), FMath::Clamp(Stamped * 7.f, 0.f, 1.f));
 		}
-		else { P.Text(Cx, Dy + 560.f, bPad ? TEXT("Press A to sign") : TEXT("Press Enter to sign"), 26.f, KrRed, 0.5f, 1, 40); P.Hit(Cx - 200.f, Dy + 540.f, 400.f, 70.f, EHit::Act, 0); }
+		else { P.Text(Cx, Dy + 560.f, *A9Gamepad::Names(bPad ? TEXT("Press A to sign") : TEXT("Press Enter to sign")), 26.f, KrRed, 0.5f, 1, 40); P.Hit(Cx - 200.f, Dy + 540.f, 400.f, 70.f, EHit::Act, 0); }
 	}
 	else
 	{
@@ -609,7 +610,7 @@ void UA9CareerWidget::PaintCertificates(FPen& P) const
 		PaintNeeds(P, L[R], Dx + 90.f, Dy + 414.f, Dw - 180.f);
 		TArray<FA9CareerNeed> N;
 		X.Needs(FA9CareerFacts::Gather(), N);
-		for (const FA9CareerNeed& K : N) { if (K.Paper >= 0 && !K.Met()) { P.Text(Cx, Dy + 604.f, FString::Printf(TEXT("%s to sit the paper: %s"), bPad ? TEXT("Press A") : TEXT("Press Enter"), A9Career::Papers()[K.Paper].Name), 21.f, KrRed, 0.5f, 1, 20); P.Hit(Cx - 320.f, Dy + 590.f, 640.f, 54.f, EHit::Act, 0); break; } }
+		for (const FA9CareerNeed& K : N) { if (K.Paper >= 0 && !K.Met()) { P.Text(Cx, Dy + 604.f, FString::Printf(TEXT("%s to sit the paper: %s"), *A9Gamepad::Names(bPad ? TEXT("Press A") : TEXT("Press Enter")), A9Career::Papers()[K.Paper].Name), 21.f, KrRed, 0.5f, 1, 20); P.Hit(Cx - 320.f, Dy + 590.f, 640.f, 54.f, EHit::Act, 0); break; } }
 	}
 	const bool bReal = FCString::Strlen(X.Real) > 0;
 	P.Wrap(Dx + 90.f, Dy + 684.f, Dw - 180.f, bReal ? FString(TEXT("Real world: ")) + X.Real + TEXT(" This certificate is valid only in the game.") : FString(TEXT("Fictional qualification of the Aether9 story.")), 15.f, KrSoft, 0.5f, 1.35f);
@@ -647,7 +648,7 @@ void UA9CareerWidget::PaintPatches(FPen& P) const
 		const FA9CareerStamp* S = A9Career::Stamp(X.Id);
 		const int32 Grade = FString(X.Id).StartsWith(TEXT("P_")) ? A9FlightLog::GetBest(FString(X.Id).Mid(2)) : 0;
 		P.Text(SheetX + 360.f, Ty + 14.f, FString::Printf(TEXT("Awarded %s%s"), *DateOf(S->When), Grade > 0 ? *FString::Printf(TEXT(". Best result: %s"), UA9MissionProgram::GradeName(Grade)) : TEXT("")), 18.f, KrSoft);
-		P.Text(SheetX + 360.f, Ty + 50.f, bPad ? TEXT("A: sew it on the suit, or take it off") : TEXT("Enter: sew it on the suit, or take it off"), 18.f, KrRed);
+		P.Text(SheetX + 360.f, Ty + 50.f, *A9Gamepad::Names(bPad ? TEXT("A: sew it on the suit, or take it off") : TEXT("Enter: sew it on the suit, or take it off")), 18.f, KrRed);
 	}
 	else { P.Text(SheetX + 360.f, Ty + 14.f, TEXT("NOT EARNED YET"), 15.f, KrRed, 0.f, 1, 60); PaintNeeds(P, L[R], SheetX + 360.f, Ty + 44.f, 760.f); }
 	P.Text(SheetX + SheetW - 80.f, Y + 28.f, FString::Printf(TEXT("%d of %d"), A9Career::CountHeld(EA9CareerKind::Patch), L.Num()), 24.f, KrInk, 1.f);
@@ -682,7 +683,7 @@ void UA9CareerWidget::PaintMedals(FPen& P) const
 	if (const FA9CareerStamp* S = A9Career::Stamp(X.Id))
 	{
 		if (S->bSigned) { P.Stamp(SheetX + 1330.f, Y + 100.f, TEXT("AWARDED"), DateOf(S->When), FMath::Clamp(Stamped * 7.f, 0.f, 1.f)); }
-		else { P.Text(SheetX + 1330.f, Y + 90.f, bPad ? TEXT("Press A to accept") : TEXT("Press Enter to accept"), 26.f, KrRed, 0.5f, 1, 40); P.Hit(SheetX + 1130.f, Y + 70.f, 400.f, 70.f, EHit::Act, 0); }
+		else { P.Text(SheetX + 1330.f, Y + 90.f, *A9Gamepad::Names(bPad ? TEXT("Press A to accept") : TEXT("Press Enter to accept")), 26.f, KrRed, 0.5f, 1, 40); P.Hit(SheetX + 1130.f, Y + 70.f, 400.f, 70.f, EHit::Act, 0); }
 	}
 	P.Text(SheetX + 90.f, SheetY + SheetH - 60.f, TEXT("Medals of the Aether9 story. Accepted medals appear as ribbon bars on the suit."), 16.f, KrSoft);
 }
@@ -770,7 +771,7 @@ void UA9CareerWidget::PaintExam(FPen& P) const
 		const bool bPass = Right >= A9Career::PaperPass;
 		P.Text(SheetX + SheetW * 0.5f, Y + 40.f, FString::Printf(TEXT("%d of %d"), Right, T.Q.Num()), 64.f, KrInk, 0.5f);
 		P.Stamp(SheetX + SheetW * 0.5f, Y + 210.f, bPass ? TEXT("PASSED") : TEXT("NOT PASSED"), bPass ? TEXT("entered in the personnel file") : TEXT("it may be repeated at any time"), bPass ? FMath::Clamp(Stamped * 7.f, 0.f, 1.f) : 1.f);
-		P.Text(SheetX + SheetW * 0.5f, Y + 320.f, bPad ? TEXT("A: back to the file") : TEXT("Enter: back to the file"), 20.f, KrSoft, 0.5f);
+		P.Text(SheetX + SheetW * 0.5f, Y + 320.f, *A9Gamepad::Names(bPad ? TEXT("A: back to the file") : TEXT("Enter: back to the file")), 20.f, KrSoft, 0.5f);
 		return;
 	}
 	const FA9PaperQuestion& Q = T.Q[Question];
@@ -793,6 +794,6 @@ void UA9CareerWidget::PaintExam(FPen& P) const
 		const bool bGood = AnswerOf(Answered) == 0;
 		P.Text(X, Y + 18.f, bGood ? TEXT("Right.") : TEXT("Wrong."), 24.f, bGood ? KrC(0x2E, 0x5A, 0x36) : KrRed);
 		P.Wrap(X + 120.f, Y + 20.f, W - 120.f, Q.Why, 21.f, KrInk);
-		P.Text(X + W, SheetY + SheetH - 70.f, bPad ? TEXT("A: next") : TEXT("Enter: next"), 20.f, KrSoft, 1.f);
+		P.Text(X + W, SheetY + SheetH - 70.f, *A9Gamepad::Names(bPad ? TEXT("A: next") : TEXT("Enter: next")), 20.f, KrSoft, 1.f);
 	}
 }

@@ -90,6 +90,7 @@ private:
 	int32 Level[4] = { 6, 5, 10, 10 };
 	TArray<FString> Favorites, Presets;
 	FA9Uplink Uplink;
+	float ViewHeld = 0.f;
 	float LinkIn = 0.f;
 	float Duck = 1.f;
 	float Burst = 0.f;           // kadran çevrilirken parazit, s

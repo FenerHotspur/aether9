@@ -336,7 +336,7 @@ void AA9OrbitalStation::Input(float Dt, FVector& Wish, bool& bUse)
 	if (!PC) { return; }
 	const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
 	if (Menu && Menu->IsMenuOpen()) { return; }
-	auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.16f ? V : 0.f; };
+	auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.01f ? V : 0.f; };
 	auto Key = [PC](const FKey& A, const FKey& B) { return PC->IsInputKeyDown(A) || PC->IsInputKeyDown(B) ? 1.f : 0.f; };
 	float MX = 0.f, MY = 0.f;
 	PC->GetInputMouseDelta(MX, MY);

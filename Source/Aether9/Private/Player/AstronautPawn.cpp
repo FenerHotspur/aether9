@@ -2,6 +2,7 @@
 
 #include "Player/AstronautPawn.h"
 
+#include "InputModifiers.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/CameraShakeBase.h"
 #include "Camera/PlayerCameraManager.h"
@@ -186,6 +187,21 @@ void AAstronautPawn::PawnClientRestart()
 	if (!Subsystem)
 	{
 		return;
+	}
+
+	// Ölü bölge ve tepki eğrisi artık tek yerde (Gamepad/A9Gamepad): varlıklardaki eski değiştiriciler etkisizleştirilir, yoksa ikisi üst üste biner.
+	for (const UInputMappingContext* Ctx : { BaseMappingContext.Get(), FlightMappingContext.Get(), PanelMappingContext.Get() })
+	{
+		if (!Ctx) { continue; }
+		for (const FEnhancedActionKeyMapping& M : Ctx->GetMappings())
+		{
+			if (M.Key != EKeys::Gamepad_Left2D && M.Key != EKeys::Gamepad_Right2D && M.Key != EKeys::Gamepad_RightTriggerAxis && M.Key != EKeys::Gamepad_LeftTriggerAxis) { continue; }
+			for (const TObjectPtr<UInputModifier>& Mod : M.Modifiers)
+			{
+				if (UInputModifierDeadZone* Dz = Cast<UInputModifierDeadZone>(Mod.Get())) { Dz->LowerThreshold = 0.f; Dz->UpperThreshold = 1.f; }
+				if (UInputModifierResponseCurveExponential* Cv = Cast<UInputModifierResponseCurveExponential>(Mod.Get())) { Cv->CurveExponent = FVector::OneVector; }
+			}
+		}
 	}
 
 	// Taban bağlamı yalnızca burada eklenir ve oyun boyunca kalır (öncelik 0).

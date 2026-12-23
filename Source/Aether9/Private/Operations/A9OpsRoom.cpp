@@ -256,7 +256,7 @@ void AA9OpsRoom::Keys(float Dt)
 	}
 	float MX = 0.f, MY = 0.f;
 	PC->GetInputMouseDelta(MX, MY);
-	auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.16f ? V : 0.f; };
+	auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.01f ? V : 0.f; };
 	Yaw = FRotator::NormalizeAxis(Yaw + MX * 1.4f + Axis(EKeys::Gamepad_RightX) * 110.f * Dt);
 	Pitch = FMath::Clamp(Pitch + MY * 1.4f + Axis(EKeys::Gamepad_RightY) * 80.f * Dt, -60.f, 60.f);
 	FVector2D Go((Held({ EKeys::W, EKeys::Up }) ? 1.0 : 0.0) - (Held({ EKeys::S, EKeys::Down }) ? 1.0 : 0.0) + Axis(EKeys::Gamepad_LeftY), (Held({ EKeys::D, EKeys::Right }) ? 1.0 : 0.0) - (Held({ EKeys::A, EKeys::Left }) ? 1.0 : 0.0) + Axis(EKeys::Gamepad_LeftX));

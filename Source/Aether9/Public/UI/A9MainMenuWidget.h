@@ -42,6 +42,7 @@ enum class EA9MenuPanel : uint8
 	Records,
 	Letters,
 	Personnel,
+	Gamepad,
 	Video,
 	Audio,
 	Flight,
@@ -80,6 +81,8 @@ enum class EA9MenuItem : uint8
 	Cameras, CameraKey, CameraPad, CameraSpeed, CameraDistance, CameraBlend, WindowSight,
 	HelmetOn, Reflections, HelmetEffects, AntiAliasing, Textures, Shadows, Effects, PostProcess, VSync, Cinematics,
 	RadioLevel, MusicLevel, AmbientLevel, CommLevel, MissionMusic, RadioEra, RadioDuck,
+	Gamepad, PadCalibrate,
+	PadNames, PadRumble, PadSwap, PadInner, PadOuter, PadFlightCurve, PadLookCurve, PadLookX, PadLookY, PadInvertY, PadSmooth, PadTrigLow, PadTrigHigh, FlightControl, Thruster,   // sıra A9Gamepad::Settings ile aynı
 	// Kariyer kayıtları
 	Campaigns, Slot, SlotLoad, SlotNew, SlotSave, SlotName, SlotPick, SlotCopy, SlotDelete, SlotDeleteYes, SlotUndo, SlotAside, SlotBack
 };

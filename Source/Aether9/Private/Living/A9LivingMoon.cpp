@@ -524,7 +524,7 @@ void UA9LivingMoonSubsystem::TickWatch(float Dt)
 	WatchTime += Dt;
 	float MX = 0.f, MY = 0.f;
 	PC->GetInputMouseDelta(MX, MY);
-	auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.16f ? V : 0.f; };
+	auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.01f ? V : 0.f; };
 	const float K = WatchFov / 40.f;
 	WatchLook.X = FMath::Clamp(WatchLook.X + (MX * 1.2f + Axis(EKeys::Gamepad_RightX) * 40.f * Dt) * K, -28.0, 28.0);
 	WatchLook.Y = FMath::Clamp(WatchLook.Y + (MY * 1.2f + Axis(EKeys::Gamepad_RightY) * 30.f * Dt) * K, -12.0, 28.0);

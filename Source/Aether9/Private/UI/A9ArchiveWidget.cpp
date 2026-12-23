@@ -2,6 +2,7 @@
 
 #include "UI/A9ArchiveWidget.h"
 
+#include "Gamepad/A9Gamepad.h"
 #include "Engine/Texture2D.h"
 #include "Fonts/CompositeFont.h"
 #include "Fonts/FontMeasure.h"
@@ -606,11 +607,11 @@ int32 UA9ArchiveWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, 
 	PaintFrame(P);
 	if (bDetail) { PaintDetail(P); } else { PaintList(P); }
 	PaintTimeline(P);
-	const FString Hint = bDetail
+	const FString Hint = A9Gamepad::Names(bDetail
 		? (bPad ? TEXT("D-Pad  Next record      B  Back") : TEXT("Arrows  Next record      Esc  Back"))
 		: (bInFilters
 			? (bPad ? (FilterRow == 0 ? TEXT("Left / Right  Letter      A  Add      X  Delete      Y  To the list") : TEXT("Left / Right  Change      A or Y  To the list      B  Back")) : TEXT("Left / Right  Change      Enter or Tab  To the list      Esc  Back"))
-			: (bPad ? TEXT("D-Pad  Browse, by year      A  Open      Y  Filters      LB / RB  Program      B  Back") : TEXT("Up / Down  Browse      Left / Right  Year      Enter  Open      Tab  Filters      Type  Search      Esc  Back")));
+			: (bPad ? TEXT("D-Pad  Browse, by year      A  Open      Y  Filters      LB / RB  Program      B  Back") : TEXT("Up / Down  Browse      Left / Right  Year      Enter  Open      Tab  Filters      Type  Search      Esc  Back"))));
 	P.Text(100.f, 1022.f, Hint, 17.f, ArMuted);
 	P.Text(1820.f, 1022.f, TEXT("BACK"), 17.f, ArText, true, 50, 1.f);
 	Hits.Add({ FBox2D(FVector2D(1740.f, 1010.f), FVector2D(1830.f, 1056.f)), EHit::Back, 0 });

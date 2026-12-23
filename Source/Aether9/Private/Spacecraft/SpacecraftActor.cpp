@@ -2,6 +2,7 @@
 
 #include "Spacecraft/SpacecraftActor.h"
 
+#include "Gamepad/A9Gamepad.h"
 #include "Audio/RadioComponent.h"
 #include "Audio/SpacecraftAudioComponent.h"
 #include "Camera/HullCameraDirectorComponent.h"
@@ -397,7 +398,7 @@ void ASpacecraftActor::UpdatePilotInput(float DeltaSeconds)
 		else
 		{
 			// Kalıcı gaz kolu: tetik ne kadar basılıysa kol o hızla hareket eder.
-			ThrottleLever = FMath::Clamp(ThrottleLever + (Increase - Decrease) * ThrottleLeverRate * DeltaSeconds, 0.f, 1.f);
+			ThrottleLever = FMath::Clamp(ThrottleLever + (Increase - Decrease) * ThrottleLeverRate * A9Gamepad::ThrottleScale() * DeltaSeconds, 0.f, 1.f);
 		}
 
 		FlightComponent->SetMainThrottle(ThrottleLever);

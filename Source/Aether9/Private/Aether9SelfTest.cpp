@@ -4,6 +4,7 @@
 // Sonuç: Saved/A9_OzTest.txt (satır başına GECTI / KALDI). Bu bir YAZILIM testidir; gerçek kumanda testi değildir.
 
 #include "CoreMinimal.h"
+#include "Gamepad/A9Gamepad.h"
 #include "Operations/A9Operations.h"
 #include "Horizon/A9FarSide.h"
 #include "Horizon/A9HorizonSim.h"
@@ -370,6 +371,29 @@ namespace
 			X.Check(TEXT("salter ve tuslar konum degistirip geri doner"), All > 0 && Ok == All, FString::Printf(TEXT("%d / %d %s"), Ok, All, *Bad));
 			X.Check(TEXT("INSTRUMENT BACKLIGHT kadrani kurulu"), [W]() { for (TActorIterator<ABaseCockpitSwitch> It(W); It; ++It) { if (It->GetSwitchId() == FName(TEXT("InstrumentBacklight")) && !It->IsHidden()) { return true; } } return false; }(), TEXT("Panel 5"));
 			X.Check(TEXT("kolay mod varsayilan acik"), Aether9CVars::IsEasyMode(), TEXT("a9.Kolay"));
+			{
+				// Kumanda: ölü bölge, eğri, tetik, Sony raporu, düğme adları.
+				FA9StickTune T; T.Inner = 0.12f; T.Outer = 0.05f; T.Power = 1.5f;
+				bool bRise = true; float Last = -1.f;
+				for (int32 i = 0; i <= 100; ++i) { const float V = A9Gamepad::Shape(FVector2f(i * 0.01f, 0.f), T).X; bRise = bRise && V >= Last && V <= 1.f; Last = V; }
+				const FVector2f Diag = A9Gamepad::Shape(FVector2f(0.4f, 0.4f), T);
+				X.Check(TEXT("kumanda: olu bolge icinde sifir, disinda sicramasiz artar, uste tam"), A9Gamepad::Shape(FVector2f(0.08f, 0.08f), T).IsZero() && A9Gamepad::Shape(FVector2f(0.125f, 0.f), T).X < 0.01f && bRise && FMath::IsNearlyEqual(Last, 1.f), FString::Printf(TEXT("%.3f"), Last));
+				X.Check(TEXT("kumanda: capraz yon korunur"), FMath::IsNearlyEqual(Diag.X, Diag.Y, 1.0e-4f) && Diag.X > 0.05f, FString::Printf(TEXT("%.3f %.3f"), Diag.X, Diag.Y));
+				T.Center = FVector2f(0.18f, -0.05f); T.bInvertY = true;
+				X.Check(TEXT("kumanda: kayan cubuk ortalaninca durur, ters bakis calisir"), A9Gamepad::Shape(FVector2f(0.18f, -0.05f), T).IsZero() && A9Gamepad::Shape(FVector2f(0.18f, 0.7f), T).Y < -0.3f, TEXT(""));
+				X.Check(TEXT("kumanda: tetik basi ve sonu"), A9Gamepad::ShapeTrigger(0.03f, 0.04f, 0.95f) == 0.f && A9Gamepad::ShapeTrigger(0.96f, 0.04f, 0.95f) == 1.f, TEXT(""));
+				uint8 R[78] = {}; FA9SonyState S;
+				R[0] = 1; R[1] = 255; R[2] = 0; R[3] = 128; R[4] = 128; R[5] = 0; R[6] = 255; R[8] = 0x20 | 2; R[9] = 0x20;   // DualSense USB: sağ ileri, R2, çarpı, sağ yön, Options
+				const bool bUsb = A9Gamepad::ParseSony(R, 64, 0x0CE6, S) && S.Axis[0] > 0.99f && S.Axis[1] > 0.99f && S.Axis[5] == 1.f && S.Axis[4] == 0.f
+					&& S.Buttons == ((1u << A9Gamepad::FaceDown) | (1u << A9Gamepad::DRight) | (1u << A9Gamepad::Options) | (1u << A9Gamepad::R2));
+				FMemory::Memzero(R); R[0] = 1; R[1] = R[2] = R[3] = R[4] = 128; R[5] = 0x80 | 8; R[6] = 0x01; R[8] = 255;   // DualShock 4: üçgen, L1, L2
+				const bool bFour = A9Gamepad::ParseSony(R, 64, 0x09CC, S) && S.Axis[4] == 1.f && S.Buttons == ((1u << A9Gamepad::FaceUp) | (1u << A9Gamepad::L1) | (1u << A9Gamepad::L2));
+				X.Check(TEXT("kumanda: DualSense ve DualShock 4 raporu cozulur (yapay veri)"), bUsb && bFour && !A9Gamepad::ParseSony(R, 4, 0x09CC, S), FString::Printf(TEXT("%d %d"), bUsb, bFour));
+				const FString Foot = TEXT("Up / Down: choose      E or Enter: open      Q or Backspace: back      B: close");
+				const FString Xb = A9Gamepad::PromptAs(Foot, true, false), Ps = A9Gamepad::PromptAs(Foot, true, true);
+				X.Check(TEXT("kumanda: ekrandaki tus adlari kumandaya cevrilir"), Xb == TEXT("D-pad: choose      A: open      B: back      D-pad left: close") && Ps == TEXT("D-pad: choose      Cross: open      Circle: back      D-pad left: close") && A9Gamepad::PromptAs(Foot, false, true) == Foot, Xb + TEXT(" | ") + Ps);
+				X.Check(TEXT("kumanda: cumledeki A harfi dugme sayilmaz"), A9Gamepad::PromptAs(TEXT("E: next place. A place can be used"), true, true) == TEXT("Cross: next place. A place can be used"), A9Gamepad::PromptAs(TEXT("E: next place. A place can be used"), true, true));
+			}
 			{
 				// Gerileme testi: tek golge kademesi / kapali golge = gunes govdeden sizar, kokpit bembeyaz olur (v7-v10 hatasi).
 				const IConsoleVariable* Kademe = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Shadow.CSM.MaxCascades"));

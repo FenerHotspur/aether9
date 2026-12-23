@@ -2,6 +2,7 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Gamepad/A9Gamepad.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/HullCameraDirectorComponent.h"
 #include "Cinematics/A9FilmSubsystem.h"
@@ -456,6 +457,7 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 	if (IsActorBeingDestroyed()) { return; }
 	bProceed = false;
 	if (Phase < EA9ExPhase::Surface || Phase > EA9ExPhase::LunarAscent) { Rec().MissionTime = Sim.Time; }
+	if (const float Push = FMath::Max3(static_cast<float>(Sim.Throttle), static_cast<float>(Lunar.Throttle), ThrustShake); Push > 0.05f && Phase != EA9ExPhase::Failed) { A9Gamepad::SetHum(this, Push); }
 	if (Warp > 1.05 && Phase != EA9ExPhase::Failed) { L.L1 += FString::Printf(TEXT("   TIME X%.0f"), FMath::Max(Warp, 2.0)); }
 	if (UA9LandingGuideSubsystem* G = GetWorld()->GetSubsystem<UA9LandingGuideSubsystem>()) { G->SetExternal(L.L1, L.L2, L.L3, L.Color, L.Arrow); }
 	TickScene(Dt);
@@ -966,7 +968,7 @@ void AA9ExpeditionController::TickDocking(float Dt, FLines& Out)
 	if (const APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && (PC->WasInputKeyJustPressed(EKeys::P) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right))) { bAssist = !bAssist; }
 	const bool bAuto = Auto() || bAssist;
 	if (bAuto) { Dock.AutoInput(F, R, U); if (bHurry) { Warp = 5.0; } }
-	else if (Pilot.IsValid()) { F = Pilot->GetThrottleIncreaseInput() - Pilot->GetThrottleDecreaseInput(); R = Stick().X; U = Stick().Y; }
+	else if (Pilot.IsValid()) { const double K = A9Gamepad::TranslationScale(); F = (Pilot->GetThrottleIncreaseInput() - Pilot->GetThrottleDecreaseInput()) * K; R = Stick().X * K; U = Stick().Y * K; }
 	if (FMath::Abs(F) + FMath::Abs(R) + FMath::Abs(U) > 0.25) { ThrustShake = FMath::Max(ThrustShake, 0.16f); }
 	for (double Left = Dt * Warp; Left > 0.0; Left -= 0.05) { if (bAuto) { Dock.AutoInput(F, R, U); } Dock.Advance(FMath::Min(Left, 0.05), F, R, U); }
 	Sim.Time += Dt * Warp;
@@ -991,6 +993,7 @@ void AA9ExpeditionController::TickDocking(float Dt, FLines& Out)
 	Rec().DockingSpeed = static_cast<float>(Dock.ContactSpeed);
 	UE_LOG(LogA9Expedition, Display, TEXT("[A9] Kenetlendi: %.2f m/s, sapma %.2f m, kalan %.0f kg"), Dock.ContactSpeed, Dock.ContactOffset, Dock.PropKg);
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kenetlenme"), 1.f);
+	A9Gamepad::Kick(this, FMath::Clamp(0.35f + static_cast<float>(Dock.ContactSpeed), 0.f, 1.f), 0.3f);
 	if (Pilot.IsValid()) { Pilot->PlayImpactShake(0.8f); }
 	Say(TEXT("EX_Docked"));
 	if (bHorizon) { bGoingHome = true; SetPhase(EA9ExPhase::LunarOrbit); return; }
