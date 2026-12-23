@@ -69,5 +69,27 @@ Real analyses of Apollo 15 samples (NASA Lunar Sample Compendium). The game's si
 | G | Mars parts list, imported and local mass, lift from the Moon, orbital assembly | Ares Gate steps read real stock |
 | H | Growing buildings, distance models, full tests | FPS and memory within target |
 
+## Phases C and D, first part: processing plant
+The plant works when ISRU-04 and STORAGE-09 work. It uses only the power that is left over, and only when the batteries are half full. The player makes two choices: where the digger works, and what the plant makes with the power.
+
+| Process | Feed | Product | Energy in the game | Based on |
+|---|---|---|---|---|
+| Melt the soil | Any soil or rock | Oxygen and iron | 40 kWh per kg of oxygen plus 0.6 kWh per kg of soil | Total of about 52 kWh per kg for iron-rich lava matches the published test. **How it is split is a game value** |
+| Pull out metal grains | Loose soil only | Iron-nickel, 0.4 %, or 1.5 % at the meteorite site (4 t in all) | 0.05 kWh per kg | Metal grains in soil are real. **The amounts are game values** |
+| Molten salt | At least 15 % aluminium oxide | Oxygen and an aluminium alloy with iron | 45 kWh per kg of oxygen | The process is real. **The energy is a game value: no published figure was found** |
+| Bake paving slabs | Loose soil only | Slabs of 48 kg | 1.2 kWh per kg | Sintering is real. **The energy is a game value** |
+
+Oxygen and metal per kilogram come from the measured oxides of each site and the weights of the atoms. Only iron oxide is split in the melt, because silicon needs a higher voltage.
+
+What the products do:
+- **Iron, 40 kg**: one cast spare part, for worn machines, core tubes and plant service. Seals and electronics still come from Earth.
+- **Alloy, 60 kg, and two parts from Earth**: one solar panel of 5 kW. The cells are imported.
+- **Iron-nickel, 15 kg**: cutters that halve the wear of the crusher.
+- **36 slabs**: a paved path in front of the habitat. Less dust reaches the solar arrays.
+
+Rock wears the crusher four times faster than soil. A worn plant does less work with the same power.
+
+The old value of 25 kWh per kg of liquid oxygen is gone. The Dark Horizon condition went from 250 to 120 kg, so that it takes about as long as before.
+
 ## Rollback
 Each phase is its own commit. The record is only extended, never reordered. Demo_v20 stays untouched.

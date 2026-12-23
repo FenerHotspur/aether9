@@ -4,6 +4,7 @@
 
 #include "Horizon/A9HorizonSim.h"
 #include "Industry/A9Geology.h"
+#include "Industry/A9Works.h"
 #include "Operations/A9Operations.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Base, Log, All);
@@ -188,13 +189,12 @@ int32 A9Base::PrintJob(const FA9BaseRecord& B)
 }
 
 // Topraktan motor oksijeni: eritme-elektroliz türü yöntemler için kaynaklarda kilogram başına yaklaşık 20-30 kWh verilir; burada 25. Yalnız artan elektrik kullanılır.
-static constexpr float LoxKwhPerKg = 25.f, LoxPlantKw = 30.f;
 
 float A9Base::PowerMade(const FA9BaseRecord& B)
 {
 	if (!Running(B, EA9Building::Power)) { return 0.f; }
 	const FA9BaseBuilding& P = B.Buildings[static_cast<int32>(EA9Building::Power)];
-	return 62.f * (1.f - B.ArrayDust) * (0.6f + 0.4f * P.Condition);
+	return (62.f + B.Industry.Works.Frames * A9Works::FrameKw) * (1.f - B.ArrayDust) * (0.6f + 0.4f * P.Condition);
 }
 
 float A9Base::PowerUsed(const FA9BaseRecord& B)
@@ -407,8 +407,10 @@ bool A9Base::Repair(FA9BaseRecord& B, int32 I, FString& Why)
 	FA9BaseBuilding& X = B.Buildings[I];
 	const EA9Fault F = static_cast<EA9Fault>(X.Fault);
 	if (F == EA9Fault::None) { Why = TEXT("Nothing to repair"); return false; }
-	if ((F == EA9Fault::Leak || F == EA9Fault::Wear) && B.Parts < 1.f) { Why = TEXT("Needs one spare part. Order more from Earth"); return false; }
-	if (F == EA9Fault::Leak || F == EA9Fault::Wear) { B.Parts -= 1.f; }
+	const bool bCast = F == EA9Fault::Wear && B.Industry.Works.Cast > 0;      // döküm parça yalnız aşınan makineye olur
+	if (!bCast && (F == EA9Fault::Leak || F == EA9Fault::Wear) && B.Parts < 1.f) { Why = TEXT("Needs one spare part. Order more from Earth"); return false; }
+	if (bCast) { --B.Industry.Works.Cast; }
+	else if (F == EA9Fault::Leak || F == EA9Fault::Wear) { B.Parts -= 1.f; }
 	if (F == EA9Fault::Dust) { B.ArrayDust = 0.f; }
 	X.Fault = 0;
 	X.Integrity = 1.f;
@@ -444,7 +446,8 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		}
 		// ---- güç
 		const float Made = PowerMade(B), Used = PowerUsed(B), Max = BatteryMax(B);
-		B.BatteryKwh = FMath::Clamp(B.BatteryKwh + (Made - Used) * H, 0.f, Max);
+		const float Plant = A9Works::Draw(B, Made - Used);
+		B.BatteryKwh = FMath::Clamp(B.BatteryKwh + (Made - Used - Plant) * H, 0.f, Max);
 		const bool bPower = Made >= Used || B.BatteryKwh > 0.5f;
 		// ---- kazı ve basım
 		const bool bGarage = Running(B, EA9Building::Garage);
@@ -493,11 +496,10 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		auto Try = [&](float& T, float Need, EA9Building Where, const TCHAR* Done) { if (T >= 0.f && T < Need && bPower && Running(B, Where)) { T += H; if (T >= Need) { BaseLog(B, &Out, Done); } } };
 		Try(B.RelayTest, A9Horizon::RelayHours, EA9Building::Comms, TEXT("Relay satellite: test passed"));
 		Try(B.ScienceTest, A9Horizon::ScienceHours, EA9Building::Science, TEXT("Far-side science set: test passed"));
-		// ---- Ares Gate: elektrik ve depo yeterse oksijenin fazlası sıvılaştırılır (en çok 5 t)
-		if (Running(B, EA9Building::Isru) && Running(B, EA9Building::Storage) && Made > Used) { B.LoxKg = FMath::Min(5000.f, B.LoxKg + FMath::Min(Made - Used, LoxPlantKw) / LoxKwhPerKg * H); }
 		// ---- jeoloji: tarama ve laboratuvar
 		TArray<FString> GeoNews;
 		A9Geo::Tick(B, H, bPower, GeoNews);
+		A9Works::Tick(B, H, Plant, GeoNews);      // fazla elektrik: motor oksijeni, metal, blok
 		for (const FString& T : GeoNews) { BaseLog(B, &Out, T); }
 		// ---- insan ve üretim
 		if (Running(B, EA9Building::Habitat)) { B.Oxygen = FMath::Max(0.f, B.Oxygen - 0.035f * H); B.Water = FMath::Max(0.f, B.Water - 0.03f * H); B.Food = FMath::Max(0.f, B.Food - H / 24.f); }
@@ -513,7 +515,7 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 			BaseLog(B, &Out, FString::Printf(TEXT("%s: complete. Funding +40 M"), StageName(B.StagesDone)));
 		}
 		// ---- arıza
-		if (Running(B, EA9Building::Power)) { B.ArrayDust = FMath::Min(0.6f, B.ArrayDust + 0.00025f * H); }
+		if (Running(B, EA9Building::Power)) { B.ArrayDust = FMath::Min(0.6f, B.ArrayDust + (B.Industry.Works.Slabs >= A9Works::PathSlabs ? 0.0001f : 0.00025f) * H); }
 		if (B.Hours >= B.NextFault)
 		{
 			FRandomStream R(7919 + B.Events * 104729);

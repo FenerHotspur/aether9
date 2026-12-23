@@ -590,7 +590,10 @@ void AA9BaseSite::TickDigger(float Dt)
 {
 	if (!bBots) { return; }
 	const double Max = bResting ? 2600.0 : 260.0;
-	const FVector Pit = Centre + FRotator(0, 215, 0).Vector() * 6200.0 + FRotator(0, DigT * 9.0, 0).Vector() * 500.0;
+	FVector Pit = Centre + FRotator(0, 215, 0).Vector() * 6200.0 + FRotator(0, DigT * 9.0, 0).Vector() * 500.0;
+	// Basım yokken kazıcı seçilen cevher yerine gider.
+	const FA9IndustryRecord& Ind = Rec().Industry;
+	if (Ind.Sites.IsValidIndex(Ind.Works.Dig) && !Ind.Sites[Ind.Works.Dig].At.IsZero() && A9Base::PrintJob(Rec()) < 0) { Pit = Ind.Sites[Ind.Works.Dig].At + FRotator(0, 70, 0).Vector() * 520.0; }
 	const FVector Pile = Centre + FRotator(0, 215, 0).Vector() * 3300.0;
 	const bool bWork = Rec().FeedT < 39.f || A9Base::PrintJob(Rec()) >= 0;
 	const float Fast = bResting ? 9.f : 1.f;
@@ -1010,6 +1013,16 @@ void AA9BaseSite::GeoTest(const TArray<FString>& Args)
 	const int32 n = Args.Num() > 1 ? FCString::Atoi(*Args[1]) - 1 : -1;
 	if (A == TEXT("tara")) { A9Geo::StartSurvey(B); TArray<FString> E; A9Geo::Tick(B, A9Geo::SurveyHours, true, E); }
 	else if (A == TEXT("hedef")) { B.Industry.Track = n; }
+	else if (A == TEXT("bitir")) { for (FA9GeoSite& S : B.Industry.Sites) { S.Steps = 127; } B.Industry.Missions = 15; }
+	else if (A == TEXT("bak") && Who.IsValid())      // 1 yol, 2 depo külçeleri: ürünlerin resmi
+	{
+		const int32 K = static_cast<int32>(n == 1 ? EA9Building::Storage : EA9Building::Habitat);
+		const double R = A9Base::Buildings()[K].RadiusM * 100.0;
+		FVector N, At = Place(K).TransformPosition(n == 1 ? FVector(R + 330.0, 150.0, 0) : FVector(A9Base::Buildings()[K].DoorM * 100.0 + 1500.0, 160.0, 0)), Look = Place(K).TransformPosition(n == 1 ? FVector(R + 90.0, 0, 0) : FVector(0, 0, 0));
+		Ground(At, At, N);
+		Who->TeleportTo(At + FVector(0, 0, 110), (Look - At).GetSafeNormal2D().Rotation(), false, true);
+		Who->FaceYaw((Look - At).Rotation().Yaw);
+	}
 	else if (Who.IsValid() && (A == TEXT("git") || A == TEXT("lab")))
 	{
 		FVector At = Centre, Look = Centre, N;
@@ -1019,6 +1032,8 @@ void AA9BaseSite::GeoTest(const TArray<FString>& Args)
 		Who->TeleportTo(At + FVector(0, 0, 110), (Look - At).GetSafeNormal2D().Rotation(), false, true);
 		Who->FaceYaw((Look - At).Rotation().Yaw);
 	}
+	const FA9WorksRecord& W = B.Industry.Works;
+	UE_LOG(LogA9BaseSite, Display, TEXT("[A9] TESIS yer %d süreç %d | toprak %.0f oksijen %.1f demir %.1f alaşım %.1f nikel %.1f taş %d | kWh %.0f aşınma %.3f parça %d panel %d görev %d | LOX %.0f"), W.Dig, W.Process, W.FeedKg, W.OxygenKg, W.Iron, W.Alloy, W.Nickel, W.Slabs, W.Kwh, W.Wear, W.Cast, W.Frames, W.Missions, B.LoxKg);
 	UE_LOG(LogA9BaseSite, Display, TEXT("[A9] JEOLOJI %s"), Geo ? *Geo->Debug() : TEXT("saha yok"));
 }
 

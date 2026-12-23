@@ -256,6 +256,11 @@ FOTOGRAF, RADYO, SEYIR ODASI, KARIYERLER, MEKTUPLAR (Demo_v19)
       Sag tik / LT         Hafifce it       Fare tekeri       Yaklastir, uzaklastir
   MENU > Play Game > Campaigns           Bes ayri kariyer: kaydet, yukle, kopyala, sil, geri al
   MENU > Letters From Home               Evden mektuplar. Ucuslarini yaptikca gelir
+  Jeoloji ve isleme tesisi (Ay ussu, Demo_v21)
+      B: us panosu > Geology    yorungeden tarama baslat (COMMS-06 gerekir, 6 saat), bir yer sec
+      Yerdeki isaretin yaninda E: X isini olcumu, manyetik olcum, karot sondaji (en cok 3 karot tasinir)
+      Karotlari SCI-02 kapisinda E ile birak; incelemeyi Geology sayfasinda sec
+      B: us panosu > Processing plant    cevheri ve sureci sec, atolyede parca yap
   OPS-01, gorev merkezi (Ay ussu, kapisinda sari lamba)
       E / A                Iceri gir, bilgisayari kullan, panoya bak      Q / B   Cik
       W A S D / sol cubuk  Odada yuru

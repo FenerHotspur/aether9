@@ -3,10 +3,13 @@
 #include "Industry/A9GeoField.h"
 
 #include "Components/AudioComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "Industry/A9Geology.h"
+#include "Industry/A9Works.h"
+#include "Materials/MaterialInterface.h"
 #include "Living/A9LivingMoon.h"
 #include "Moonbase/A9BaseSite.h"
 #include "Sound/SoundBase.h"
@@ -55,6 +58,66 @@ UStaticMeshComponent* AA9GeoField::Part(const TCHAR* Path, const FTransform& T, 
 	C->SetWorldTransform(T);
 	Parts.Add(C);
 	return C;
+}
+
+UInstancedStaticMeshComponent* AA9GeoField::Stack(const TCHAR* Material)
+{
+	UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this);
+	C->SetMobility(EComponentMobility::Movable);
+	C->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube")));
+	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, Material, nullptr, LOAD_NoWarn | LOAD_Quiet)) { C->SetMaterial(0, M); }
+	else { UE_LOG(LogA9Geo, Error, TEXT("[A9] EKSIK VARLIK: %s"), Material); }
+	C->SetupAttachment(Root);
+	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	C->SetLightingChannels(true, true, false);
+	C->SetCullDistance(9000.f);
+	C->RegisterComponent();
+	return C;
+}
+
+void AA9GeoField::ShowWorks()
+{
+	const FA9BaseRecord& B = Site->Rec();
+	const FA9WorksRecord& W = B.Industry.Works;
+	const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
+	if (!Moon) { return; }
+	const int32 Hab = static_cast<int32>(EA9Building::Habitat), Depot = static_cast<int32>(EA9Building::Storage);
+	if (PathNow != W.Slabs && A9Base::Running(B, EA9Building::Habitat))
+	{
+		if (!Slabs) { Slabs = Stack(TEXT("/Game/Aether9/Moonbase/Materials/M_MB_Toprak.M_MB_Toprak")); }
+		if (PathNow > W.Slabs) { Slabs->ClearInstances(); PathNow = 0; }
+		// Kapıdan üssün ortasına; başka bir yapının altına taş konmaz. Taşlar kaydedilmez, sayıdan yeniden dizilir.
+		const FTransform T = Site->Place(Hab);
+		for (; PathNow < W.Slabs; ++PathNow)
+		{
+			const FVector At = T.TransformPosition(FVector(A9Base::Buildings()[Hab].DoorM * 100.0 + 45.0 + (PathNow / 2) * 84.0, PathNow % 2 ? 42.0 : -42.0, 0.0));
+			bool bFree = true;
+			for (int32 k = 0; k < B.Buildings.Num(); ++k) { bFree &= k == Hab || !B.Buildings[k].State || FVector::Dist2D(B.Buildings[k].At, At) > A9Base::Buildings()[k].RadiusM * 100.0; }
+			FVector P, N;
+			if (!bFree || !Moon->GroundAt(At, P, N)) { continue; }
+			const FRotator R = FRotationMatrix::MakeFromZX(N, T.GetUnitAxis(EAxis::X)).Rotator();
+			FRandomStream Rnd(PathNow * 71 + 5);
+			Slabs->AddInstance(FTransform(R + FRotator(0, Rnd.FRandRange(-1.6f, 1.6f), 0), P + N * 1.2, FVector(0.80, 0.80, 0.05)), true);
+		}
+	}
+	// Bir külçe 20 kg, en çok 30 külçe görünür.
+	const int32 Want = FMath::Min(30, FMath::CeilToInt((W.Iron + W.Alloy) / 20.f));
+	if (BarsNow != Want && A9Base::Running(B, EA9Building::Storage))
+	{
+		if (!Bars) { Bars = Stack(TEXT("/Game/Aether9/Expedition/Materials/M_EX_Alu.M_EX_Alu")); }
+		Bars->ClearInstances();
+		BarsNow = Want;
+		const FTransform T = Site->Place(Depot);
+		const double Out = A9Base::Buildings()[Depot].RadiusM * 100.0 + 90.0;
+		FVector P, N;
+		if (!Moon->GroundAt(T.TransformPosition(FVector(Out, 0, 0)), P, N)) { return; }
+		for (int32 k = 0; k < Want; ++k)
+		{
+			const int32 Row = k / 6, In = k % 6;      // her kat bir öncekine çapraz
+			const FVector L = Row % 2 ? FVector((In - 2.5) * 11.0, 0, 0) : FVector(0, (In - 2.5) * 11.0, 0);
+			Bars->AddInstance(FTransform(FRotator(0, T.Rotator().Yaw + (Row % 2 ? 90.0 : 0.0), 0), P + FRotator(0, T.Rotator().Yaw, 0).RotateVector(L) + FVector(0, 0, 3.0 + Row * 7.0), FVector(0.62, 0.095, 0.065)), true);
+		}
+	}
 }
 
 void AA9GeoField::PlaceSites()
@@ -128,6 +191,7 @@ FString AA9GeoField::Work(float Dt, const FVector& Player)
 		if (Built == 0) { PlaceSites(); }
 		BuildSite(Built++);      // kare başına bir yer
 	}
+	ShowWorks();
 	if (!Job) { return FString(); }
 	if (!I.Sites.IsValidIndex(JobSite) || FVector::Dist2D(Player, I.Sites[JobSite].At) > GeoLeave)
 	{

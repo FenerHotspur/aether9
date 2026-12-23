@@ -38,6 +38,7 @@
 #include "Player/A9HelmetSubsystem.h"
 #include "Engine/StaticMesh.h"
 #include "Industry/A9Geology.h"
+#include "Industry/A9Works.h"
 #include "HAL/FileManager.h"
 #include "Cinematics/A9FilmSubsystem.h"
 #include "Cinematics/A9PrologueDirector.h"
@@ -534,6 +535,8 @@ namespace
 						X.Check(TEXT("gorev merkezi: ekran ve pano malzemesi adiyla bulunur"), OcLive == 2, FString::Printf(TEXT("%d / 2"), OcLive));
 						FString GeoText; const bool bGeoOk = A9Geo::SelfTest(GeoText);
 						X.Check(TEXT("jeoloji: tarama, olcum, karot, laboratuvar ve dort gorev"), bGeoOk, GeoText);
+						FString WorksText; const bool bWorksOk = A9Works::SelfTest(WorksText);
+						X.Check(TEXT("tesis: dort surec, kutle ve enerji dengesi, atolye"), bWorksOk, WorksText);
 						FString BaseText; const bool bBase = A9Base::SelfTest(BaseText);
 						X.Check(TEXT("us: uc evre bastan sona kurulur, kutle ve butce tutar"), bBase, BaseText);
 						int32 Mb = 0, MbAll = 0; FString MbMiss;

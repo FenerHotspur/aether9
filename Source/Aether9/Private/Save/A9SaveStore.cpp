@@ -204,6 +204,11 @@ namespace A9Save { namespace Impl {
 				if (B.NextCrate <= B.Crates[i].Id) { B.NextCrate = B.Crates[i].Id + 1; ++Fixed; }
 			}
 			for (float* V : { &B.Hours, &B.Budget, &B.FeedT, &B.DugT, &B.ImportedKg, &B.Water, &B.Oxygen, &B.Food, &B.Parts, &B.BatteryKwh, &B.Science, &B.LoxKg }) { Fix(*V, 0.f, 1.0e7f, 0.f); }
+			FA9WorksRecord& W = B.Industry.Works;
+			for (float* V : { &W.FeedKg, &W.SlagKg, &W.OxygenKg, &W.Kwh, &W.Iron, &W.Alloy, &W.Nickel, &W.Blocks, &W.Used }) { Fix(*V, 0.f, 1.0e7f, 0.f); }
+			Fix(W.Wear, 0.f, 1.f, 0.f);
+			if (W.Dig < -1 || W.Dig >= B.Industry.Sites.Num()) { W.Dig = -1; ++Fixed; }
+			if (W.Process > 3) { W.Process = 0; ++Fixed; }
 		}
 		else if (UA9ExpeditionSave* E = Cast<UA9ExpeditionSave>(Obj))
 		{

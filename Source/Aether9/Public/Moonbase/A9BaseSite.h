@@ -62,7 +62,7 @@ public:
 	void GeoTest(const TArray<FString>& Args);
 
 private:
-	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares, Geology };
+	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares, Geology, Works };
 	struct FBot
 	{
 		USceneComponent* Root = nullptr;
@@ -87,6 +87,7 @@ private:
 	UStaticMeshComponent* Part(const TCHAR* Mesh, USceneComponent* Parent = nullptr, bool bSolid = false);
 	bool Ground(const FVector& At, FVector& P, FVector& N) const;
 	double GroundZ(const FVector& At) const;
+	friend class AA9GeoField;
 	FTransform Place(int32 I) const;
 	FVector Local(int32 I, const FVector& P) const;
 	/** Servis paneli: yapı yerelinde durulacak nokta. */

@@ -46,7 +46,7 @@ namespace A9Horizon
 	constexpr float RelayHours = 8.f, ScienceHours = 12.f;
 	constexpr int32 Count = 10;
 	/** Ares Gate: ilk motor oksijeni deposu. */
-	constexpr float LoxGoalKg = 250.f;
+	constexpr float LoxGoalKg = 120.f;
 	/** Seferin kendisi oyunda mı. 23 Aralık 2026: yüzeyden kenetlenmeye kadar editörde test pilotuyla baştan sona uçuldu (94 puan). */
 	constexpr bool bPlayable = true;
 	/** bPlayable; ayrıca yalnız sınama kaydıyla (-A9TestKayit) uçulabilir. */

@@ -1,6 +1,17 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
+## 2026-12-23 - Demo_v21
+### Added
+- Geology: an orbital survey marks eight places. X-ray reading, magnetic reading and a core drill in the field, three tests in SCI-02, four missions. The chemistry comes from real Apollo 15 samples.
+- Processing plant: choose the ore and one of four processes. Oxygen, iron, aluminium alloy, iron-nickel and paving slabs, each with a use and a mission.
+- Products can be seen: slabs in front of the habitat, metal bars at the storage. The digger drives to the chosen ore.
+
+### Changed
+- The window glass of the lander costs far less to draw. Frame rate near the lander is up.
+- Making oxygen needs about twice the power, as in published tests.
+- The highest graphics level is now called Ultra.
+
 ## 2026-12-23 - Demo_v20
 ### Fixed
 - Blank computer screen and mission board in the packaged game.

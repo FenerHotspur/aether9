@@ -12,6 +12,7 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Industry/A9Geology.h"
+#include "Industry/A9Works.h"
 #include "InputCoreTypes.h"
 #include "Living/A9LivingMoon.h"
 #include "Living/A9LunarMemory.h"
@@ -360,6 +361,7 @@ void AA9BaseSite::FillPanel()
 			for (const FA9GeoSite& X : B.Industry.Sites) { Known += X.Steps & A9Geo::Mass ? 1 : 0; }
 			Add(TEXT("Geology"), B.Industry.Sites.Num() ? FString::Printf(TEXT("%d of %d sites known"), Known, B.Industry.Sites.Num()) : A9Geo::CanSurvey(B).IsEmpty() ? FString(TEXT("Survey can start")) : A9Geo::CanSurvey(B), true, static_cast<int32>(EPanel::Geology));
 		}
+		Add(TEXT("Processing plant"), !A9Works::Ready(B) ? FString(TEXT("Needs ISRU-04 and STORAGE-09")) : A9Works::CanRun(B, B.Industry.Works.Process).IsEmpty() ? FString(A9Works::Name(B.Industry.Works.Process)) : FString(TEXT("Stopped")), true, static_cast<int32>(EPanel::Works));
 		Add(TEXT("Base Log"), TEXT(""), true, static_cast<int32>(EPanel::Log));
 		Add(TEXT("Operation Dark Horizon"), A9LunarMemory::Get().Horizon.bAuthorized ? FString(TEXT("Authorized")) : FString::Printf(TEXT("Locked, %d of %d"), A9Horizon::Met(A9LunarMemory::Get()), A9Horizon::Count), true, static_cast<int32>(EPanel::Horizon));
 		Add(TEXT("Project Ares Gate"), TEXT("From the Moon to Mars"), true, static_cast<int32>(EPanel::Ares));
@@ -550,7 +552,7 @@ void AA9BaseSite::FillPanel()
 			for (int32 k = 0; k < I.Sites.Num(); ++k) { Add(FString::Printf(TEXT("%d   %s"), k + 1, *A9Geo::Title(I.Sites[k])), A9Geo::StateText(B, k), true, 310 + k); }
 		}
 		Head(TEXT("TOOLS"));
-		Add(FString::Printf(TEXT("Core tubes: %d"), I.Tubes), B.Parts >= 1.f ? FString::Printf(TEXT("Make %d from a spare part"), A9Geo::TubesPerPart) : FString(TEXT("Needs a spare part")), B.Parts >= 1.f, 330);
+		Add(FString::Printf(TEXT("Core tubes: %d"), I.Tubes), B.Parts >= 1.f || I.Works.Cast ? FString::Printf(TEXT("Make %d from a spare part"), A9Geo::TubesPerPart) : FString(TEXT("Needs a spare part")), B.Parts >= 1.f || I.Works.Cast > 0, 330);
 		Head(TEXT("MISSIONS"));
 		for (int32 m = 0; m < A9Geo::MissionCount; ++m) { float Part = 0.f; const FString T = A9Geo::MissionState(B, m, Part); Add(A9Geo::Missions()[m].Name, T, !T.StartsWith(TEXT("After")), 340 + m); }
 		const int32 Row = RowParam.IsValidIndex(Pick) ? RowParam[Pick] : -1;
@@ -573,6 +575,35 @@ void AA9BaseSite::FillPanel()
 			S.Add(TEXT("The sites belong to the story. Their chemistry comes from real Apollo 15 samples."));
 			S.Add(TEXT("There is no ice here. Ice needs the dark craters at the poles."));
 		}
+		break;
+	}
+	case EPanel::Works:
+	{
+		const FA9WorksRecord& W = B.Industry.Works;
+		const float Spare = A9Base::PowerMade(B) - A9Base::PowerUsed(B), Kw = A9Works::Draw(B, Spare);
+		Board->Title = TEXT("Processing plant");
+		Head(TEXT("ORE"));
+		Add(TEXT("The digger works at"), A9Works::OreName(B), true, 400);
+		Head(TEXT("PROCESS"));
+		for (int32 k = 0; k < A9Works::ProcessCount; ++k) { const FString Why = A9Works::CanRun(B, k); Add(A9Works::Name(k), !Why.IsEmpty() ? Why : (W.Process == k ? (Kw > 0.f ? FString::Printf(TEXT("Running, %.0f kW"), Kw) : FString(TEXT("Waits for power"))) : FString(TEXT("Choose"))), Why.IsEmpty(), 410 + k); }
+		Head(TEXT("WORKSHOP"));
+		for (int32 k = 0; k < A9Works::MakeCount; ++k) { const FString Why = A9Works::CanMake(B, k); Add(A9Works::MakeName(k), Why.IsEmpty() ? FString(TEXT("Ready")) : Why, Why.IsEmpty(), 420 + k); }
+		const int32 Row = RowParam.IsValidIndex(Pick) ? RowParam[Pick] : -1;
+		if (Row >= 420) { A9Works::DescribeMake(B, Row - 420, S); }
+		else if (Row >= 410) { A9Works::Describe(B, Row - 410, S); }
+		else
+		{
+			S.Add(TEXT("#Choose the ore"));
+			S.Add(TEXT("E: next place. A place can be used when its minerals are known."));
+			const FA9GeoType& T = A9Geo::Types()[A9Works::OreType(B)];
+			S.Add(FString::Printf(TEXT("Iron oxide %.0f %%, aluminium oxide %.0f %%"), T.Ox[3], T.Ox[2]));
+			S.Add(A9Works::IsRock(A9Works::OreType(B)) ? TEXT("Hard rock. It must be crushed first") : TEXT("Loose soil"));
+		}
+		S.Add(TEXT(""));
+		S.Add(TEXT("#In store"));
+		S.Add(FString::Printf(TEXT("Oxygen for engines %.0f kg, iron %.0f kg"), B.LoxKg, W.Iron));
+		S.Add(FString::Printf(TEXT("Alloy %.0f kg, iron-nickel %.1f kg"), W.Alloy, W.Nickel));
+		S.Add(FString::Printf(TEXT("Path: %d of %d slabs"), W.Slabs, A9Works::PathSlabs));
 		break;
 	}
 	case EPanel::Log:
@@ -621,6 +652,11 @@ void AA9BaseSite::PanelUse()
 			else if (!(B.Industry.Sites[k].Steps & A9Geo::Core)) { B.Industry.Track = B.Industry.Track == k ? -1 : k; Save(true); }
 		}
 		else if (P == 330 && A9Geo::MakeTubes(B)) { Save(true); }
+		break;
+	case EPanel::Works:
+		if (P == 400) { A9Works::NextOre(B); Save(true); }
+		else if (P >= 420) { if (A9Works::Make(B, P - 420)) { Save(true); } }
+		else if (P >= 410 && A9Works::CanRun(B, P - 410).IsEmpty()) { B.Industry.Works.Process = static_cast<uint8>(P - 410); Save(true); }
 		break;
 	case EPanel::Horizon: if (P >= 200 && A9Base::TestKit(B, P - 200)) { Save(true); } break;
 	default: break;

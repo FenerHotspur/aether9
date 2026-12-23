@@ -139,8 +139,9 @@ bool A9Geo::Analyse(FA9BaseRecord& B, int32 Site)
 
 bool A9Geo::MakeTubes(FA9BaseRecord& B)
 {
-	if (B.Parts < 1.f) { return false; }
-	B.Parts -= 1.f;
+	if (B.Industry.Works.Cast > 0) { --B.Industry.Works.Cast; }
+	else if (B.Parts >= 1.f) { B.Parts -= 1.f; }
+	else { return false; }
 	B.Industry.Tubes += TubesPerPart;
 	return true;
 }
