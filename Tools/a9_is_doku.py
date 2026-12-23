@@ -4,6 +4,7 @@
 #   python3 Tools/a9_is_doku.py Kaynak_Varliklar/Station
 import sys, os, math, random, json
 import cairocffi as cairo, numpy as np, cv2
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import a9_simge
 O = sys.argv[1] + '/Dokular'; os.makedirs(O, exist_ok=True); N = 4096; H = 512; random.seed(68); rng = np.random.default_rng(68)
 def yuzey(r):
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, N, N); c = cairo.Context(s); c.set_source_rgb(*r); c.paint(); return s, c
@@ -27,7 +28,7 @@ def yazi(c, t, x, y, b, q, hiza=0, tip='Barlow Condensed SemiBold', kalin=True, 
     c.select_font_face(tip, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); c.set_font_size(b); c.set_source_rgb(*q)
     w = sum(c.text_extents(h)[4]+ara for h in t)-ara; x -= w/2 if hiza == 0 else (w if hiza > 0 else 0)
     for h in t: c.move_to(x, y); c.show_text(h); x += c.text_extents(h)[4]+ara
-def baslik(t, x, y, b=15, q=MURE, hiza=0): yazi(R, t, x, y, b, q, hiza, 'Michroma', ara=b*.18)
+def baslik(t, x, y, b=15, q=MURE, hiza=0): a9_simge.genis(R, t, x, y, b, q, hiza, .15, .06)
 def grad(c, x, y, w, h, r, ust, alt):
     g = cairo.LinearGradient(0, y, 0, y+h); g.add_color_stop_rgb(0, *ust); g.add_color_stop_rgb(1, *alt); yol(c, x, y, w, h, r); c.set_source(g); c.fill()
 def tx(q, k): return tuple(min(1, v*k) for v in q)
@@ -158,31 +159,9 @@ x, y = kucuk(14, 'alarm', 'WARNING', '11', KOYU, KR); KZ = (1., .13, .06); [lamb
 x, y = kucuk(15, 'kilit', 'AIRLOCK', '12'); ibre(x+256, y+196, 108, 'KPA', .62, '0', '60', False); [kol(x+a, y+414, t, on, 1.15) for a, t, on in ((108, 'INNER', True), (256, 'VALVE', False), (404, 'OUTER', True))]
 # 16-31 levhalar: simge ve kod yan yana, ince çizgi, ad
 serit_pay = lambda s: 12 if s else 0
-def simge(ad, x, y, s, zemin, yz):
-    """Meridian simge dili: koyu kare içinde tek şekil, 100 birimlik ızgara, çizgi 8. Bu projede çizildi."""
-    dik(R, x, y, s, s, yz, 26); dik(Y, x, y, s, s, (.53,)*3, 26); c = R; c.save(); c.translate(x, y); c.scale(s/100, s/100); q = zemin; K = 7.5; TAU = 2*math.pi
-    def yay(cx, cy, r, a, b, k=K): c.new_path(); c.arc(cx, cy, r, a, b); c.set_source_rgb(*q); c.set_line_width(k); c.stroke()
-    def cok(*p): c.new_path(); [c.line_to(*v) for v in p]; c.close_path(); c.set_source_rgb(*q); c.fill()
-    L = lambda a, b, d, e, k=K: cizgi(c, a, b, d, e, q, k); D = lambda a, b, r: dai(c, a, b, r, q)
-    if ad == 't_port': yay(50, 50, 29, .75, TAU-.75); L(50, 50, 78, 50); cok((74, 38), (90, 50), (74, 62))                       # açık halka ve giriş oku
-    elif ad == 't_komuta': D(50, 50, 11); c.save(); c.translate(50, 50); c.rotate(-.5); c.scale(1, .42); yay(0, 0, 35, 0, TAU, 9); c.restore(); D(79, 33, 6)
-    elif ad == 't_yasam': D(26, 46, 9); dik(c, 40, 40, 44, 15, q, 7); L(14, 68, 86, 68)                                          # yatan insan
-    elif ad == 't_yakit': c.new_path(); c.move_to(50, 14); c.curve_to(56, 34, 74, 46, 74, 62); c.arc(50, 62, 24, 0, math.pi); c.curve_to(26, 46, 44, 34, 50, 14); c.set_source_rgb(*q); c.fill(); cizgi(c, 34, 64, 66, 64, yz, 6)
-    elif ad == 't_kargo': dik(c, 20, 26, 60, 50, q, 5); cizgi(c, 20, 44, 80, 44, yz, 5); cizgi(c, 50, 26, 50, 44, yz, 5)
-    elif ad == 't_atolye': cok(*[(50+33*math.cos(math.pi/3*k), 50+33*math.sin(math.pi/3*k)) for k in range(6)]); dai(c, 50, 50, 14, yz)
-    elif ad == 't_kupola': yay(50, 62, 32, math.pi, TAU); L(14, 64, 86, 64); D(50, 52, 10)                                         # kubbe altında dünya
-    elif ad == 't_acil': dik(c, 42, 18, 16, 64, q, 2); dik(c, 18, 42, 64, 16, q, 2)
-    elif ad == 'e_yuk1': [L(22, 26+k*12, 78, 26+k*12, 5.5) for k in range(5)]
-    elif ad == 'e_yuk2': yay(50, 50, 30, 0, TAU); cok((40, 34), (68, 50), (40, 66))
-    elif ad == 'e_yuk3': c.new_path(); c.arc(50, 48, 31, 0, math.pi); c.close_path(); c.set_source_rgb(*q); c.fill(); [D(32+18*k, 34, 5) for k in range(3)]
-    elif ad == 'e_yuk4': D(50, 46, 29); dai(c, 62, 38, 25, yz); L(16, 84, 84, 84)
-    elif ad == 'e_yuk5': cok((32, 18), (68, 18), (50, 84)); [cizgi(c, 26, 30+k*15, 74, 22+k*15, yz, 5) for k in range(4)]
-    elif ad == 'e_oksijen': yay(35, 50, 17, 0, TAU); yay(65, 50, 17, 0, TAU)
-    elif ad == 'e_dikkat':
-        for k in range(3): u = 28+k*22; c.new_path(); c.move_to(u, 78); c.curve_to(u-14, 62, u+14, 40, u, 20); c.set_source_rgb(*q); c.set_line_width(K); c.stroke()
-    elif ad == 'e_meridian':
-        yay(50, 50, 32, 0, TAU); L(50, 16, 50, 84); c.save(); c.translate(50, 50); c.scale(.48, 1); yay(0, 0, 32, 0, TAU, 9); c.restore()
-    c.restore()
+# Simgeler ortak standarttan gelir (Tools/a9_simge.py). İstasyon ağırlıksızdır: levhalarda zemin çizgisi yok; içeride hava var: levha dolu.
+SIMGE = dict(t_port='port', t_komuta='komuta', t_yasam='uyku', t_yakit='yakit', t_kargo='kargo', t_atolye='atolye', t_kupola='kubbe', t_acil='acil', e_yuk1='filtre', e_yuk2='pompa', e_yuk3='yemek', e_yuk4='aybase', e_yuk5='matkap', e_oksijen='oksijen', e_dikkat='sicak', e_meridian='meridian')
+def simge(ad, x, y, s, zemin, yz): a9_simge.ciz(R, SIMGE[ad], x, y, s, yz, zemin, True, False)
 def tabela(i, ad, kod, t, alt, zemin=KREM, yz=MURE, serit=None):
     x, y = hucre(i, ad); levha(x, y, renk=zemin); serit and dik(R, x+5, y+5, 34, H-10, serit)
     kod == 'M' or yazi(R, kod, x+374+serit_pay(serit)/2, y+(238 if len(kod) < 3 else 218), 212 if len(kod) < 3 else 152, yz); simge(ad, x+(50+serit_pay(serit) if kod != 'M' else 155), y+66, 202, zemin, yz); cizgi(R, x+64, y+292, x+H-64, y+292, yz, 5); baslik(t, x+H/2, y+356, 40 if len(t) < 8 else (32 if len(t) < 10 else 27), yz); yazi(R, alt, x+H/2, y+424, 34, yz, ara=3)

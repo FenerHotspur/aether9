@@ -20,10 +20,11 @@
 #include "Spacecraft/SpacecraftActor.h"
 #include "Station/A9OrbitalStation.h"
 #include "Station/A9StationSim.h"
+#include "Semiotic/A9Semiotic.h"
 
 namespace
 {
-	const FColor StAmber(255, 190, 70);
+	const FColor StAmber = A9Semiotic::Color(EA9State::Caution);
 	constexpr double NoseM = 48.3;          // yığının dönme noktasından geminin burnuna
 	constexpr float FullTank = static_cast<float>(FA9TrajectorySimulation::CruisePropKg);
 	/** Ay yörüngesine giriş ve eve dönüş için gereken en az yakıt (seferin kendi değerleri). */

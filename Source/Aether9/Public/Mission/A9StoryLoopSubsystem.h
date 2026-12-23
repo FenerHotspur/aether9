@@ -193,15 +193,15 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float OrbitRCSBrakeAccel = 3.f;
 	/** kg: yörünge freni için ek yakıt; fren bitince tank eski iniş başlangıç değerine iner. */
 	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float OrbitFuelBudgetKg = 1200.f;
-	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonRadiusCm = 200000.f;
-	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonStartAngularRadiusDeg = 8.f;
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonRadiusCm = 1000000.f;
+	/** Ay'ın görünen yarıçapı irtifadan hesaplanır: asin(R / (R + h)). 15 km'de 82,5 derece: ufuk pencereyi boydan boya keser. */
+	static constexpr double MoonTrueRadiusM = 1737400.0;
 	/** cm: yüzeye inildiğinde kürenin vardığı yarıçap (arazinin altında dev zemin = uzak ufuk). 300 km. */
 	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonBackdropRadiusCm = 30000000.f;
 	/** cm: dev zeminin tepesi, aracın altındaki arazi noktasının bu kadar altında durur (araziyi delmesin). */
 	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonBackdropDepthCm = 15000.f;
-	/** Derece: Ay merkezi başlangıçta pilotun bakış yönünün bu kadar altında durur (eksi = üstünde; pencere ortası). */
-	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonViewOffsetDeg = -3.f;
-	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonSpinDegPerSec = 0.8f;
+	/** Derece/sn: 1673 m/s gerçekte 0,055 eder; fren zamanı yaklaşık 7 kat sıkıştırıldığı için zemin de o kadar hızlı akar. */
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonSpinDegPerSec = 0.4f;
 	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonBrightness = 0.08f;
 	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonAmbient = 0.0004f;
 	// ---- O1: iniş bölgesi ipuçları ----

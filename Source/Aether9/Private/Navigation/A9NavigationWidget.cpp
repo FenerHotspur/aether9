@@ -17,15 +17,16 @@
 #include "Navigation/A9NavigationSubsystem.h"
 #include "Player/A9HelmetSubsystem.h"
 #include "Rendering/DrawElements.h"
+#include "Semiotic/A9Semiotic.h"
 #include "Spacecraft/SpacecraftActor.h"
 #include "Styling/CoreStyle.h"
 
 namespace
 {
-	const FLinearColor Amber(0.86f, 0.47f, 0.12f);
+	const FLinearColor Way = A9Semiotic::Linear(EA9State::Info);   // yön ve hedef: mavi
 	const FLinearColor Ivory(0.86f, 0.80f, 0.64f);
-	const FLinearColor Green(0.24f, 0.80f, 0.36f);
-	const FLinearColor Red(0.90f, 0.16f, 0.08f);
+	const FLinearColor Green = A9Semiotic::Linear(EA9State::Normal);
+	const FLinearColor Red = A9Semiotic::Linear(EA9State::Critical);
 
 	struct FPen
 	{
@@ -184,7 +185,7 @@ int32 UA9NavigationWidget::NativePaint(const FPaintArgs& Args, const FGeometry& 
 		{
 			const FVector2D A(X + (i - 2) * 30.0 * H - 11.0 * H, Y + 20.0 * H);
 			const bool bThis = i == static_cast<int32>(Mode);
-			P.Seg(A, A + FVector2D(22.0 * H, 0), bThis ? Amber : Ivory, bThis ? 3.f : 1.2f, bThis ? 1.f : (Cam->IsAvailable(static_cast<EA9CameraMode>(i)) ? 0.6f : 0.2f));
+			P.Seg(A, A + FVector2D(22.0 * H, 0), bThis ? Way : Ivory, bThis ? 3.f : 1.2f, bThis ? 1.f : (Cam->IsAvailable(static_cast<EA9CameraMode>(i)) ? 0.6f : 0.2f));
 		}
 	}
 	if (Level <= 0) { Debug = TEXT("kapali"); return L + 2; }
@@ -244,8 +245,8 @@ int32 UA9NavigationWidget::NativePaint(const FPaintArgs& Args, const FGeometry& 
 			const double X = Cx + (D - S.Heading) * PerDeg;
 			const float Fade = FMath::Clamp(static_cast<float>((Half - FMath::Abs(X - Cx)) / (Half * 0.3)), 0.f, 1.f);
 			const bool bTen = D % 10 == 0;
-			P.Seg(FVector2D(X, Y), FVector2D(X, Y + (bTen ? 15.0 : 8.0) * U), Amber, 1.3f, Fade);
-			if (bTen) { P.Text(FString::Printf(TEXT("%03d"), FMath::RoundToInt(UA9NavigationSubsystem::NormalizeHeading(D)) % 360), FVector2D(X, Y - 11.0 * U), Amber, 14.f, 0.5f, Fade); }
+			P.Seg(FVector2D(X, Y), FVector2D(X, Y + (bTen ? 15.0 : 8.0) * U), Way, 1.3f, Fade);
+			if (bTen) { P.Text(FString::Printf(TEXT("%03d"), FMath::RoundToInt(UA9NavigationSubsystem::NormalizeHeading(D)) % 360), FVector2D(X, Y - 11.0 * U), Way, 14.f, 0.5f, Fade); }
 		}
 		P.Line({ FVector2D(Cx - 6.0 * U, Y + 26.0 * U), FVector2D(Cx, Y + 18.0 * U), FVector2D(Cx + 6.0 * U, Y + 26.0 * U) }, Ivory);
 		P.Text(FString::Printf(TEXT("HDG %03d"), FMath::RoundToInt(S.Heading) % 360), FVector2D(Cx, Y + 38.0 * U), Ivory, 15.f, 0.5f);
@@ -282,7 +283,7 @@ int32 UA9NavigationWidget::NativePaint(const FPaintArgs& Args, const FGeometry& 
 		const double X = A + 6.0 * U;
 		for (int32 i = 0; i < Rows.Num(); ++i)
 		{
-			P.Text(Rows[i].Key, FVector2D(X, Y + i * Step), Amber, 14.f);
+			P.Text(Rows[i].Key, FVector2D(X, Y + i * Step), Way, 14.f);
 			P.Text(Rows[i].Value, FVector2D(X + 56.0 * U, Y + i * Step), Ivory, 14.f);
 		}
 		if (!S.Status.IsEmpty()) { P.Text(S.Status, FVector2D(X, Y + (Rows.Num() + 0.4) * Step), S.bStatusGood ? Green : Red, 14.f); }
@@ -322,11 +323,11 @@ int32 UA9NavigationWidget::NativePaint(const FPaintArgs& Args, const FGeometry& 
 		{
 			const FVector2D D = Sol.Direction, Side(-D.Y, D.X);
 			const FVector2D O = Sol.Position;
-			P.Line({ O - D * 9.0 * U + Side * 10.0 * U, O, O - D * 9.0 * U - Side * 10.0 * U }, Amber, 2.f, Edge);
+			P.Line({ O - D * 9.0 * U + Side * 10.0 * U, O, O - D * 9.0 * U - Side * 10.0 * U }, Way, 2.f, Edge);
 			const FVector2D T = O - D * 26.0 * U;
 			const float Al = FMath::Abs(D.X) > 0.5 ? (D.X > 0.0 ? 1.f : 0.f) : 0.5f;
 			const FVector2D Base = FMath::Abs(D.X) > 0.5 ? T : O - D * 38.0 * U;
-			P.Text(S.Name, Base + FVector2D(0, -9.0 * U), Amber, 14.f, Al, Edge);
+			P.Text(S.Name, Base + FVector2D(0, -9.0 * U), Way, 14.f, Al, Edge);
 			// Aşağı / yukarı bilgisi araca göredir (irtifa farkı), kameranın eğiminden etkilenmez.
 			const TCHAR* Vertical = S.Target == EA9NavTarget::Site && FMath::Abs(S.HeightDiffM) > S.GroundRangeM ? (S.HeightDiffM < 0.f ? TEXT("  BELOW") : TEXT("  ABOVE")) : TEXT("");
 			P.Text(Range + Vertical, Base + FVector2D(0, 9.0 * U), Ivory, 14.f, Al, Edge);
@@ -349,12 +350,12 @@ int32 UA9NavigationWidget::NativePaint(const FPaintArgs& Args, const FGeometry& 
 			for (int32 i = 0; i < 4; ++i)
 			{
 				const FVector2D D(i < 2 ? (i ? 1.0 : -1.0) : 0.0, i < 2 ? 0.0 : (i == 2 ? 1.0 : -1.0));
-				P.Seg(O + D * 8.0 * U, O + D * 26.0 * U, Amber, 1.6f);
+				P.Seg(O + D * 8.0 * U, O + D * 26.0 * U, Way, 1.6f);
 			}
-			P.Circle(O, static_cast<float>(5.0 * U), Amber, 1.6f);
+			P.Circle(O, static_cast<float>(5.0 * U), Way, 1.6f);
 			const FVector2D Off = (FVector2D(Cue.X, -Cue.Y) * 5.5 * U).GetClampedToMaxSize(66.0 * U);
 			const bool bNull = Cue.Size() < 1.5;
-			const FLinearColor& Cc = bNull ? Green : Amber;
+			const FLinearColor& Cc = bNull ? Green : Way;
 			if (Off.Size() > 20.0 * U) { P.Seg(O + Off.GetSafeNormal() * 8.0 * U, O + Off - Off.GetSafeNormal() * 9.0 * U, Green, 1.2f, 0.8f); }
 			P.Circle(O + Off, static_cast<float>(9.0 * U), Cc, 1.8f);
 			FString Words;

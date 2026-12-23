@@ -880,8 +880,10 @@ void UA9StoryLoopSubsystem::ShowMemory(bool bShow, int32 View, float Seconds)
 		PP.AutoExposureMinBrightness = PP.AutoExposureMaxBrightness = EV;
 		PP.AutoExposureBias = 0.f;
 		PP.bOverride_ColorSaturation = PP.bOverride_ColorGain = PP.bOverride_VignetteIntensity = bShow;
-		PP.ColorSaturation = FVector4(0.50f, 0.50f, 0.50f, 1.f);
-		PP.ColorGain = FVector4(0.86f, 0.98f, 1.12f, 1.f);
+		// Uzun bakışta gün doğar: soğuk renk yavaşça ısınır, rahatlama oradan gelir.
+		const float Dawn = SmoothStep01((Seconds - 3.6f) / 2.6f), Sat = FMath::Lerp(0.50f, 0.95f, Dawn);
+		PP.ColorSaturation = FVector4(Sat, Sat, Sat, 1.f);
+		PP.ColorGain = FMath::Lerp(FVector4(0.86f, 0.98f, 1.12f, 1.f), FVector4(1.30f, 1.10f, 0.88f, 1.f), Dawn);
 		PP.VignetteIntensity = 0.7f;
 	}
 }
@@ -1187,7 +1189,7 @@ void UA9StoryLoopSubsystem::StartOrbit()
 	OrbitVv = 0.f;
 	OrbitProgress = 0.f;
 	MoonSpinDeg = 0.f;
-	MoonAngularRadiusDeg = MoonStartAngularRadiusDeg;
+	MoonAngularRadiusDeg = static_cast<float>(FMath::RadiansToDegrees(FMath::Asin(MoonTrueRadiusM / (MoonTrueRadiusM + OrbitStartAltitudeM))));
 	bMoonDirCaptured = false;
 	bOrbitActive = true;
 	LZState = -1;
@@ -1541,8 +1543,7 @@ void UA9StoryLoopSubsystem::UpdateMoon(float GameDt, float E)
 			View = PCM->GetCameraRotation();
 			View.Roll = 0.f;
 		}
-		View.Pitch = FMath::Clamp<double>(View.Pitch - MoonViewOffsetDeg, -80.0, 10.0);
-		MoonDirStart = View.Vector();
+		MoonDirStart = FVector::DownVector;   // 15 km yukarıda Ay bir top değil, altındaki zemindir
 		const FVector ForwardFlat = FRotator(0.f, View.Yaw, 0.f).Vector();
 		MoonSpinAxis = -FVector::CrossProduct(FVector::UpVector, ForwardFlat).GetSafeNormal();
 		MoonBaseRotation = FRotator(18.f, View.Yaw + 40.f, 6.f).Quaternion();
@@ -1566,9 +1567,9 @@ void UA9StoryLoopSubsystem::UpdateMoon(float GameDt, float E)
 		}
 		MoonToSunReal = ToSun;
 		const float RawPhaseCos = static_cast<float>(FVector::DotProduct(ToSun, -MoonDirStart));
-		if (RawPhaseCos < 0.3f)
+		if (RawPhaseCos < 0.08f)
 		{
-			ToSun = (ToSun + (-MoonDirStart) * 0.9).GetSafeNormal();
+			ToSun = (ToSun + (-MoonDirStart) * 0.12).GetSafeNormal();   // güneş ufkun altında kalmasın
 		}
 		MoonSunLux = Lux;
 		MoonToSun = ToSun;
@@ -1577,14 +1578,15 @@ void UA9StoryLoopSubsystem::UpdateMoon(float GameDt, float E)
 		bMoonDirCaptured = true;
 	}
 
-	// E = 0: pencerede küçük küre.  E = 1: arazinin altında dev zemin (uzak ufuk).  Arada tek bir sürekli büyüme:
+	// E = 0: 15 km yörüngeden gerçek boyutuyla görünen zemin.  E = 1: arazinin altında dev zemin (uzak ufuk).  Arada tek bir sürekli büyüme:
 	// yarıçap (log), açısal yarıçap ve merkez yönü birlikte ilerler; üst kenar pencere ortasının hep üstünde kalır.
 	const float S = SmoothStep01(E);
 	const FVector CraftLoc = bOrbitActive ? OrbitParkLocation : C->GetActorLocation();
 	const double HeightCm = FMath::Max(CraftLoc.Z - MoonGround.Z, 100.0);
 	const double EndDist = static_cast<double>(MoonBackdropRadiusCm) + static_cast<double>(MoonBackdropDepthCm) + HeightCm;
 	const float EndAngular = FMath::RadiansToDegrees(FMath::Asin(static_cast<float>(MoonBackdropRadiusCm / EndDist)));
-	MoonAngularRadiusDeg = FMath::Lerp(MoonStartAngularRadiusDeg, EndAngular, S);
+	const float TrueAngular = static_cast<float>(FMath::RadiansToDegrees(FMath::Asin(MoonTrueRadiusM / (MoonTrueRadiusM + FMath::Max(OrbitAltM, OrbitHandoffAltitudeM)))));
+	MoonAngularRadiusDeg = FMath::Lerp(TrueAngular, EndAngular, S);
 	const double Radius = FMath::Exp(FMath::Lerp(FMath::Loge(static_cast<double>(MoonRadiusCm)), FMath::Loge(static_cast<double>(MoonBackdropRadiusCm)), static_cast<double>(S)));
 	FVector DirA = MoonDirStart;
 	const FVector Dir = FVector::SlerpNormals(DirA, Down, static_cast<double>(S)).GetSafeNormal();
@@ -1615,7 +1617,7 @@ void UA9StoryLoopSubsystem::UpdateMoon(float GameDt, float E)
 		// ayrıntı dokusu: küre büyüdükçe döşeme sıklaşır (yakın zeminde krater ölçeği makul kalsın)
 		// AYFIX: döşeme artık her kare kaymaz. Hedef sıklık aynı (5 -> 400) ama doku iki SABİT oktavdan örneklenir
 		// (A = 5 * 2^k, B = 2A) ve yalnız karışım oranı değişir: desen yüzeye çakılı kalır (TSR bulanıklığı / kayma yok).
-		const float TargetTiling = FMath::Lerp(60.f, 480.f, S * S);
+		const float TargetTiling = FMath::Lerp(200.f, 480.f, S * S);
 		const float Octave = FMath::Max(FMath::Log2(TargetTiling / 60.f), 0.f);
 		const float OctaveFloor = FMath::FloorToFloat(Octave);
 		const float TilingA = 60.f * FMath::Pow(2.f, OctaveFloor);

@@ -1,6 +1,6 @@
 // A9RoomDust.h
-// İstasyon, gezegenler arası gemi ve harekât odasında havada asılı ince toz. Odanın kendi lambalarıyla aydınlanır (saydam ışık hacmi);
-// ışığın olmadığı yerde görünmez. Vakumda ve dış kamerada hiç çizilmez. Kokpitin kendi tozu ayrıdır (A9CabinSubsystem).
+// İstasyon, gezegenler arası gemi ve harekât odasında havada asılı ince toz. Malzeme ışıksızdır (oda lambaları 2. kanalda, saydam ışık hacmine girmez);
+// Vakumda ve dış kamerada hiç çizilmez. Kokpitin kendi tozu ayrıdır (A9CabinSubsystem).
 //
 // CVar: a9.OdaToz 0..2
 

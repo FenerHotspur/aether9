@@ -45,6 +45,7 @@
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 #include "Spacecraft/SpacecraftWarnings.h"
+#include "Semiotic/A9Semiotic.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Guide, Log, All);
 
@@ -60,9 +61,9 @@ namespace
 	TAutoConsoleVariable<int32> CVarPilot(TEXT("a9.TestPilot"), 0,
 		TEXT("Test: rehberin yazdığı talimatı kendisi uygular (1). Oynanış doğrulaması içindir; gerçek kumanda testi değildir."));
 
-	const FColor ColGreen(110, 255, 140);
-	const FColor ColAmber(255, 170, 40);
-	const FColor ColRed(255, 60, 40);
+	const FColor ColGreen = A9Semiotic::Color(EA9State::Normal);
+	const FColor ColAmber = A9Semiotic::Color(EA9State::Caution);
+	const FColor ColRed = A9Semiotic::Color(EA9State::Critical);
 
 	enum EAdvice : int32 { Adv_Hold = 0, Adv_Up, Adv_Down, Adv_Right, Adv_Left, Adv_Fwd, Adv_Back };
 
@@ -272,10 +273,12 @@ void UA9LandingGuideSubsystem::SetScreen(const FScreen& S)
 	{
 		UTextRenderComponent* T = Lines[i].Get();
 		if (!T) { continue; }
-		if (ShownText[i] != *New[i])
+		if (ShownText[i] != *New[i] || (i == 1 && ShownMark != S.Mark))
 		{
 			ShownText[i] = *New[i];
-			T->SetText(FText::FromString(A9Language::Plain(A9Language::T(ShownText[i]))));
+			const FString Words = A9Language::Plain(A9Language::T(ShownText[i]));
+			if (i == 1) { ShownMark = S.Mark; }
+			T->SetText(FText::FromString(i == 1 && !S.Mark.IsEmpty() && !Words.IsEmpty() ? S.Mark + TEXT(" ") + Words : Words));
 		}
 		if (ShownColor != S.Color)
 		{
@@ -535,6 +538,10 @@ void UA9LandingGuideSubsystem::Tick(float DeltaTime)
 	TickSteps(Dt, Pilot, S);
 	// Ünite de INSTRUMENT BACKLIGHT kadranını izler (0.6 = tam parlak; en kısıkta bile okunur).
 	const float Lit = FMath::Clamp(0.3f + C->GetSystemsComponent()->GetState().BacklightLevel * 1.17f, 0.3f, 1.f);
+	S.Mark = S.Color == ColRed ? A9Semiotic::Mark(EA9State::Critical) : (S.Color == ColAmber ? A9Semiotic::Mark(EA9State::Caution) : TEXT(""));
+	// Göz ve kulak birlikte: yeni bir dikkat satırı tek tonla gelir (kritiğin sesi ana alarmdır). Aynı satır 8 saniyede bir kereden sık ötmez.
+	const double Now = FPlatformTime::Seconds();
+	if (S.Mark.Len() == 1 && ShownMark != S.Mark && Now - LastCautionTone > 8.0) { LastCautionTone = Now; A9Semiotic::Play(this, EA9Tone::Caution, 0.5f); }
 	S.Color = FColor(static_cast<uint8>(S.Color.R * Lit), static_cast<uint8>(S.Color.G * Lit), static_cast<uint8>(S.Color.B * Lit));
 	SetScreen(S);
 	TickRadio();

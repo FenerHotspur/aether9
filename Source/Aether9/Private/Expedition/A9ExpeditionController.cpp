@@ -36,6 +36,7 @@
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 #include "UI/A9MenuSubsystem.h"
+#include "Semiotic/A9Semiotic.h"
 
 DEFINE_LOG_CATEGORY(LogA9Expedition);
 
@@ -45,7 +46,7 @@ namespace
 {
 	/** Motor kesildikten sonra kalan hız hatası, m/s. Tasarım tahmini: küçük bir itki kuyruğu ve ölçü hatası. */
 	constexpr double BurnResidual = 0.25;
-	const FColor ExGreen(110, 255, 140), ExAmber(255, 170, 60), ExRed(255, 70, 50);
+	const FColor ExGreen = A9Semiotic::Color(EA9State::Normal), ExAmber = A9Semiotic::Color(EA9State::Caution), ExRed = A9Semiotic::Color(EA9State::Critical);
 
 	FAutoConsoleCommandWithWorldAndArgs GExpeditionCmd(TEXT("a9.Sefer"),
 		TEXT("Tam sefer: basla | devam | <aşama 0-13> | durum | gec | hizli 0|1 | kokpit | sinema | ileri | ariza bus|sapma"),

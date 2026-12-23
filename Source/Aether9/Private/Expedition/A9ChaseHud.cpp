@@ -10,6 +10,7 @@
 #include "Language/A9Language.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
+#include "Semiotic/A9Semiotic.h"
 
 void UA9ChaseHud::NativeTick(const FGeometry& G, float Dt)
 {
@@ -29,7 +30,7 @@ int32 UA9ChaseHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 	const FVector2D S = G.GetLocalSize();
 	const double K = FMath::Max(0.6, S.Y / 1080.0);
 	const FVector2D C = S * 0.5;
-	const FLinearColor Blue(0.20f, 0.52f, 1.f), Pale(0.52f, 0.76f, 1.f), Ivory(0.90f, 0.89f, 0.84f), Amber(1.f, 0.56f, 0.12f);
+	const FLinearColor Blue(0.20f, 0.52f, 1.f), Pale(0.52f, 0.76f, 1.f), Ivory(0.90f, 0.89f, 0.84f), Amber = A9Semiotic::Linear(EA9State::Caution);
 	auto Tint = [this](FLinearColor X, float A) { X.A = A * Fade; return X; };
 	auto Lines = [&](const TArray<FVector2f>& P, const FLinearColor& X, double W) { FSlateDrawElement::MakeLines(Out, Layer + 2, G.ToPaintGeometry(), P, ESlateDrawEffect::None, X, true, static_cast<float>(W * K)); };
 	// Her çizgi iki kez: geniş ve soluk mavi (ışıma), üstünde ince ve açık.

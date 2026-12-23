@@ -14,6 +14,7 @@
 #include "Operations/A9Operations.h"
 #include "Horizon/A9FarSide.h"
 #include "Horizon/A9HorizonSim.h"
+#include "Semiotic/A9Semiotic.h"
 #include "Archive/A9HistoricalArchive.h"
 #include "Career/A9Career.h"
 #include "Crew/A9CrewCenter.h"
@@ -556,6 +557,8 @@ namespace
 						for (const FA9Letter& Post : A9Letters::All()) { const int32 Len = FString(Post.Body).Len(); Longest = FMath::Max(Longest, Len); bLetters = bLetters && Len > 200 && Len < 900 && Post.Arrived != nullptr; }
 						X.Check(TEXT("mektuplar: on bir tane, tek sayfaya sigar"), bLetters, FString::Printf(TEXT("%d mektup, en uzun %d harf"), A9Letters::All().Num(), Longest));
 					}
+					FString SignText; const bool bSign = A9Semiotic::SelfTest(SignText);
+					X.Check(TEXT("isaret dili: renk, sekil ve ses tek anlamli"), bSign, SignText);
 					FString SaveText; const bool bSave = A9Save::SelfTest(SaveText);
 					X.Check(TEXT("kayit katmani: donen kopya, yarim yazma, bozuk dosya, silme, yeni surum"), bSave, SaveText);
 					int32 Have = 0, Want = 0; FString Miss;

@@ -99,6 +99,7 @@ private:
 		FString Line2;
 		FString Line3;
 		FColor Color = FColor(110, 255, 140);
+		FString Mark;   // A9Semiotic: dikkat "!", kritik "!!!"; renk karartılmadan önce belirlenir
 		/** Full rehber: ünitenin üstünde büyük yön oku ("> > >"). */
 		FString Arrow;
 	};
@@ -144,6 +145,8 @@ private:
 	// Mesaj ünitesi
 	TWeakObjectPtr<AStaticMeshActor> Unit;
 	TArray<TWeakObjectPtr<UTextRenderComponent>> Lines;   // 3 satır + ok
+	FString ShownMark;
+	double LastCautionTone = -100.0;
 	FString ShownText[4];
 	FColor ShownColor = FColor::Black;
 	bool bUnitVisible = false;

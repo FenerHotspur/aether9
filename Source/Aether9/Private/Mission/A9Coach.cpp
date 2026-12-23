@@ -27,6 +27,7 @@
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 #include "Styling/CoreStyle.h"
 #include "UI/A9MenuSubsystem.h"
+#include "Semiotic/A9Semiotic.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Coach, Log, All);
 
@@ -110,7 +111,7 @@ int32 UA9CoachWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 	const FSlateBrush* White = FCoreStyle::Get().GetBrush("WhiteBrush");
 	static const FSlateRoundedBoxBrush Round(FLinearColor::White), Soft(FLinearColor::White, 10.f);
 	const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
-	const FLinearColor Ivory(0.86f, 0.84f, 0.76f), Dim(0.50f, 0.50f, 0.47f), Amber(1.f, 0.60f, 0.20f), Green(0.25f, 0.75f, 0.35f);
+	const FLinearColor Ivory(0.86f, 0.84f, 0.76f), Dim(0.50f, 0.50f, 0.47f), Amber(1.f, 0.60f, 0.20f), Green = A9Semiotic::Linear(EA9State::Normal);
 	auto A = [this](FLinearColor C) { C.A *= Alpha; return C; };
 	auto Box = [&](const FSlateBrush* B, double X, double Y, double W, double H, const FLinearColor& C, int32 Up = 1) { FSlateDrawElement::MakeBox(Out, Layer + Up, G.ToPaintGeometry(FVector2f(W, H), FSlateLayoutTransform(FVector2f(X, Y))), B, ESlateDrawEffect::None, A(C)); };
 	auto Font = [&](double Size, const TCHAR* Face) { return FCoreStyle::GetDefaultFontStyle(Face, FMath::Max(8, FMath::RoundToInt(Size * K))); };

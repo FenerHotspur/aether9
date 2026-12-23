@@ -10,6 +10,7 @@
 #include "Sound/SoundBase.h"
 #include "TimerManager.h"
 #include "Engine/World.h"
+#include "Semiotic/A9Semiotic.h"
 
 namespace
 {
@@ -267,7 +268,7 @@ void ABaseCockpitSwitch::OnInteractPressed_Implementation(APawn* Interactor)
 {
 	if (bLocked)
 	{
-		PlaySwitchSound(LockedSound);
+		if (LockedSound) { PlaySwitchSound(LockedSound); } else { A9Semiotic::Play(this, EA9Tone::Refused, 0.7f); }   // "olmaz" sesi her yerde aynı
 		return;
 	}
 

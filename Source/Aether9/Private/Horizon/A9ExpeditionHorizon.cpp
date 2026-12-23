@@ -11,10 +11,11 @@
 #include "Living/A9LunarMemory.h"
 #include "Mission/A9MissionProgram.h"
 #include "Spacecraft/SpacecraftActor.h"
+#include "Semiotic/A9Semiotic.h"
 
 namespace
 {
-	const FColor HzAmber(255, 190, 70);
+	const FColor HzAmber = A9Semiotic::Color(EA9State::Caution);
 	constexpr double LossDeg = 109.8;       // 110 km'de Dünya'nın Ay kenarında kaybolduğu açı
 	double EarthAngle(const FA9TrajectorySimulation& S) { const FA9Vec2 M = S.MoonPos(S.Time); return FMath::Atan2(-M.Y, -M.X); }
 	/** Dünya yönünden yörünge boyunca geçilen açı, 0..360. */
