@@ -424,6 +424,334 @@ Dansk	Dansk
 Türkçe	Türkçe
 Xbox	Xbox
 PlayStation	PlayStation
+SKY MAP	gök haritası
+LOGBOOK	defter
+CALCULATOR	hesap makinesi
+TIME	zaman
+IT WORKS	işe yarıyor
+GOOD	iyi
+EXCELLENT	çok iyi
+TYPE A NUMBER OR A FORMULA. EXAMPLE: SQRT( 398600 / 6563 )	bir sayı ya da formül yaz. örnek: SQRT( 398600 / 6563 )
+THIS FORMULA IS NOT COMPLETE.	formül tamamlanmamış.
+YOUR NUMBERS ARE RIGHT, BUT THE PLAN DOES NOT WORK:	sayıların doğru ama plan işe yaramıyor:
+# IS TOO LARGE. CHECK THE FORMULA.	# çok büyük. formülü denetle.
+# IS TOO SMALL. CHECK THE FORMULA.	# çok küçük. formülü denetle.
+# IS #% TOO LARGE. CHECK THE UNITS AND THE BRACKETS.	# değeri %# fazla. birimleri ve parantezleri denetle.
+# IS #% TOO SMALL. CHECK THE UNITS AND THE BRACKETS.	# değeri %# eksik. birimleri ve parantezleri denetle.
+THE COMPUTER GETS #. TRY TO REACH IT WITH THE FORMULA.	bilgisayar # buluyor. formülle ulaşmayı dene.
+AETHER9 LUNAR OPERATIONS	AETHER9 AY HAREKÂTI
+ARRIVAL	varış
+EARTH	Dünya
+MOON	Ay
+MARS	Mars
+LANDER 2.6 T	araç 2,6 t
+FUEL	yakıt
+LAUNCH LIMIT 14500 KG	kalkış sınırı 14.500 kg
+NEEDED	gereken
+ENGINE ON	motor açık
+SPEED	hız
+IMPACT	çarpma
+SITE 27 S 163 E	yer 27 G 163 D
+FAR SIDE OF THE MOON	Ay'ın arka yüzü
+PLANNED COURSE	planlanan rota
+NO BURN	ateşleme yok
+BURN	ateşleme
+SIDE ERROR IS DRAWN LARGER	yana sapma büyütülerek çizildi
+MODULES TO DELIVER	teslim edilecek modüller
+SKY ON *	gökyüzü, *
+# T CARGO	# t yük
+LUNAR OXYGEN  # T	Ay oksijeni  # t
+MORE THAN POSSIBLE	mümkün olandan çok
+OF ALL THE BASE CAN MAKE	üssün yapabileceğinin
+DATE	tarih
+SELECTED	seçili
+DISTANCE TO THE SUN	Güneş'e uzaklık
+# MILLION KM	# milyon km
+DISTANCE TO THE EARTH	Dünya'ya uzaklık
+RADIO, ONE WAY	telsiz, tek yön
+# MINUTES	# dakika
+SAME POSITION EVERY	aynı konum aralığı
+MOON, ANGLE	Ay, açı
+# DEG	# derece
+ANY KEY: BACK	bir tuş: geri
+FLIGHT DYNAMICS	uçuş dinamiği
+EXPLORER	kâşif
+UP DOWN: CHOOSE	yukarı aşağı: seç
+ENTER: OPEN	Enter: aç
+TAB: NEXT PAGE	Tab: sonraki sayfa
+TAB: PAGE	Tab: sayfa
+BACKSPACE: STAND UP	Backspace: kalk
+BACKSPACE: BACK	Backspace: geri
+LEFT RIGHT: 5 DAYS    UP DOWN: ZOOM    ENTER: NEXT PLANET    M: RUN TIME    TAB: PAGE	sol sağ: 5 gün    yukarı aşağı: yakınlaş    Enter: sonraki gezegen    M: zamanı akıt    Tab: sayfa
+UP DOWN: SCROLL	yukarı aşağı: kaydır
+TYPE A FORMULA	formül yaz
+ENTER: WORK IT OUT	Enter: hesapla
+LEFT RIGHT: VIEW	sol sağ: görünüm
+UP DOWN: DAY OR LINE	yukarı aşağı: gün ya da satır
+ENTER: TODAY	Enter: bugün
+PLANS FILED #	kaydedilen plan #
+MISSIONS SOLVED # OF #	çözülen görev # / #
+IDEAS LEARNED #	öğrenilen fikir #
+ATTEMPTS #	deneme #
+NOTHING FILED YET. YOUR PLANS ARE KEPT HERE.	henüz kayıt yok. planların burada saklanır.
+FLIGHT DYN.	uçuş din.
+IDEAS	fikirler
+CARGO FLIGHTS USE YOUR ROUTE: # DAYS, # M PER FLIGHT	kargo senin yolunu kullanıyor: # gün, uçuş başına # M
+CARGO FLIGHTS USE THE STANDARD ROUTE: 74 HOURS	kargo standart yolu kullanıyor: 74 saat
+ANGLES IN DEGREES	açılar derece
+LEFT RIGHT: CHANGE MODE	sol sağ: kip değiştir
+ENTER: START	Enter: başla
+TASK	görev
+REAL HISTORY	gerçek tarih
+HOW EXACT IS THIS	bu ne kadar kesin
+YOU WORK OUT THE NUMBERS. THE FORMULAS ARE ON THE SCREEN AND THE COMPUTER CHECKS YOU.	sayıları sen hesaplarsın. formüller ekranda, bilgisayar seni denetler.
+THE COMPUTER CALCULATES. YOU TURN THE KNOBS, LOOK AT THE MAP AND DECIDE.	bilgisayar hesaplar. sen düğmeleri çevirir, haritaya bakar ve karar verirsin.
+LEFT RIGHT: CHANGE, SHIFT x10    ENTER: NUMBERS    H: WHY    M: MODE    BACKSPACE: BACK	sol sağ: değiştir, Shift x10    Enter: sayılar    H: neden    M: kip    Backspace: geri
+LEFT RIGHT: CHANGE, SHIFT x10    ENTER: FILE IT    H: WHY    M: MODE    BACKSPACE: BACK	sol sağ: değiştir, Shift x10    Enter: kaydet    H: neden    M: kip    Backspace: geri
+THE PLAN WORKS: *. PRESS ENTER TO FILE IT.	plan işe yarıyor: *. kaydetmek için Enter.
+CHOOSE THESE VALUES. THEN WORK OUT THE REST YOURSELF. THE COMPUTER DOES NOT SHOW THE RESULT BEFORE YOU HAVE IT.	bu değerleri seç. gerisini kendin hesapla. sen bulmadan bilgisayar sonucu göstermez.
+TYPE A NUMBER OR A FORMULA	sayı ya da formül yaz
+ENTER: CHECK	Enter: denetle
+BACKSPACE: CHANGE THE PLAN	Backspace: planı değiştir
+ENTER: CHANGE THE PLAN	Enter: planı değiştir
+PLAN FILED	plan kaydedildi
+ENTER: NEXT	Enter: devam
+H: WHY IT WORKS	H: neden işe yarıyor
+THE PROGRAM PAYS # M FOR THIS WORK.	program bu iş için # M ödüyor.
+YOUR LOGBOOK KEEPS THIS PLAN.	defterin bu planı saklıyor.
+CARGO FLIGHTS NOW FLY THIS ROUTE: # HOURS, # M EACH.	kargo artık bu yoldan uçuyor: # saat, her biri # M.
+NEW IDEA IN THE LOGBOOK: *	defterde yeni fikir: *
+CLOCKS	saatler
+COMING UP	yaklaşan
+LUNAR DAY	Ay günü
+MARS YEAR	Mars yılı
+MARS FLIGHTS	Mars uçuşları
+EARTH, UTC	Dünya, UTC
+MOON, AT THE BASE	Ay, üste
+DAY. SUN # DEG HIGH	gündüz. Güneş # derece
+NIGHT	gece
+MARS, JEZERO	Mars, Jezero
+YEAR #, SOL #	yıl #, sol #
+ONE TURN: 24 H 00 M	bir dönüş: 24 sa 00 dk
+ONE TURN: 29.5 EARTH DAYS	bir dönüş: 29,5 Dünya günü
+ONE TURN: 24 H 39 M 35 S	bir dönüş: 24 sa 39 dk 35 sn
+BASE ELAPSED TIME   # D *	üssün geçen zamanı   # g *
+RADIO TO MARS   # MIN ONE WAY, # MIN FOR AN ANSWER	Mars telsizi   tek yön # dk, yanıt # dk
+RADIO TO MARS   # MIN ONE WAY, # MIN FOR AN ANSWER.  BLOCKED BY THE SUN	Mars telsizi   tek yön # dk, yanıt # dk.  Güneş engelliyor
+RADIO TO THE EARTH FROM HERE   1.3 S ONE WAY	buradan Dünya telsizi   tek yön 1,3 sn
+NOTHING PLANNED	plan yok
+HORIZON	ufuk
+CHOSEN DAY	seçilen gün
+TODAY	bugün
+NEXT SUNRISE   *	sonraki gün doğumu   *
+NEXT SUNSET   *	sonraki gün batımı   *
+FROM THE EARTH THE MOON IS #% LIT	Dünya'dan Ay'ın %# kadarı aydınlık
+FLAT GROUND. NEAR THE POLES HILLS DECIDE. THE VIEW OUTSIDE DOES NOT FOLLOW THIS YET	düz arazi. kutuplarda tepeler belirler. dış görünüm bunu henüz izlemiyor
+N. SPRING	K. ilkbahar
+N. SUMMER	K. yaz
+N. AUTUMN	K. sonbahar
+N. WINTER	K. kış
+NORTHERN SPRING	kuzeyde ilkbahar
+NORTHERN SUMMER	kuzeyde yaz
+NORTHERN AUTUMN	kuzeyde sonbahar
+NORTHERN WINTER	kuzeyde kış
+MARS YEAR AND SOL	Mars yılı ve sol
+YEAR #, SOL # OF 669	yıl #, sol # / 669
+SOLAR LONGITUDE, LS	Güneş boylamı, Ls
+JEZERO, LOCAL TIME	Jezero, yerel saat
+SUN # DEG	Güneş # derece
+SUNRISE AND SUNSET, SUN TIME	gün doğumu ve batımı, Güneş saati
+SUNLIGHT # W/M2	güneş ışığı # W/m2
+SOUTHERN SEASONS ARE THE OPPOSITE. GREAT DUST STORMS COME MOSTLY AFTER LS 180	güneyde mevsimler terstir. büyük toz fırtınaları çoğunlukla Ls 180'den sonra gelir
+CHEAPEST TRIPS FROM LUNAR ORBIT, WORKED OUT FROM THE REAL PATHS OF BOTH PLANETS	Ay yörüngesinden en ucuz yolculuklar, iki gezegenin gerçek yollarından hesaplandı
+LEAVE  *	ayrılış  *
+ARRIVE *   AFTER # DAYS	varış *   # gün sonra
+SPEED CHANGE # + # KM/S	hız değişimi # + # km/s
+AT ARRIVAL: LS #, RADIO # MIN	varışta: Ls #, telsiz # dk
+A WINDOW OPENS ABOUT EVERY 780 DAYS, WHEN THE EARTH CATCHES UP WITH MARS	Dünya Mars'a yetiştiğinde, yaklaşık 780 günde bir pencere açılır
+MARS SEASON	Mars mevsimi
+SUNLIGHT	güneş ışığı
+RADIO	telsiz
+LAUNCH WINDOW	fırlatma penceresi
+SUNSET AT THE BASE. # DAYS OF NIGHT	üste gün batımı. # gün gece
+SUNRISE AT THE BASE	üste gün doğumu
+SUN IN FRONT OF MARS. NO COMMANDS	Güneş Mars'ın önünde. komut yok
+BEST DAY TO LEAVE FOR MARS. # DAYS	Mars'a çıkmak için en iyi gün. # gün
+IN # D # H	# g # sa sonra
+IN # D	# g sonra
+FOR # DAYS	# gün sürer
+LUNAR MISSION OPERATIONS	Ay görev harekâtı
+NAV	seyir
+FLIGHT PLAN	uçuş planı
+DEPARTURE	ayrılış
+LEAD	öne nişan
+FIGURE 1-1	şekil 1-1
+FILED	kayıtlı
+what we must work out	hesaplamamız gereken
+last calculation	son hesap
+fuel = # kg	yakıt = # kg
+excellent!	çok iyi!
+the Moon: 13 deg a day	Ay: günde 13 derece
+3 days -> 40 deg!	3 gün -> 40 derece!
+aim ahead of it	önüne nişan al
+CARGO AND LAUNCH WINDOWS	kargo ve pencereler
+windows to Mars	Mars pencereleri
+one chance in 780 days	780 günde bir fırsat
+NEXT CARGO	sıradaki kargo
+lands in # hours	# saat sonra iner
+nothing on the way	yolda bir şey yok
+route: # hours	yol: # saat
+check the	önce birimleri
+units first.	denetle.
+million km	milyon km
+STAGE	aşama
+LUNAR TRANSFER	Ay'a geçiş
+Plan a trip from Earth orbit to lunar orbit. Aim ahead of the Moon: it moves while the ship is on its way.	Dünya yörüngesinden Ay yörüngesine bir yolculuk planla. Ay'ın önüne nişan al: gemi yoldayken o da ilerler.
+In December 1968 Apollo 8 took the first crew to the Moon. The trip out took three days.	Aralık 1968'de Apollo 8 ilk mürettebatı Ay'a götürdü. Gidiş üç gün sürdü.
+Two-body paths. Lunar gravity counts only at arrival.	İki cisimli yollar. Ay'ın çekimi yalnızca varışta sayılır.
+LEADING THE TARGET	hedefin önüne nişan almak
+The Moon moves about 13 degrees along its orbit every day. A ship that aims at the Moon arrives at an empty place. So the ship leaves early and aims at the point where the Moon will be. A slower trip needs less fuel, and it needs a larger lead.	Ay yörüngesinde her gün yaklaşık 13 derece ilerler. Doğrudan Ay'a nişan alan gemi boş bir yere varır. Bu yüzden gemi, Ay'ın olacağı noktaya nişan alır. Daha yavaş yolculuk daha az yakıt ister ama daha öne nişan almayı gerektirir.
+TRIP TIME	yolculuk süresi
+DAYS	gün
+DEG	derece
+Speed in a round orbit 185 km above Earth	Dünya'nın 185 km üstünde dairesel yörünge hızı
+Lead angle: the ship sweeps * deg while the Moon moves	Öne nişan açısı: Ay ilerlerken gemi * derece tarar
+Fuel for the departure burn of * km/s, ship 43000 kg, Isp 421 s	* km/s ayrılış ateşlemesinin yakıtı, gemi 43.000 kg, Isp 421 sn
+FIRST LUNAR CARGO	Ay'a ilk kargo
+Load a lander for the base: at least 3000 kg of cargo, and enough fuel to stop at the surface.	Üs için bir araç yükle: en az 3.000 kg yük ve yüzeyde durmaya yetecek yakıt.
+Konstantin Tsiolkovsky published the rocket equation in 1903. Every cargo plan since then has used it.	Konstantin Tsiolkovski roket denklemini 1903'te yayımladı. O günden beri her yük planı onu kullanır.
+Rocket equation, one stage. The descent needs 2.05 km/s from a 110 km orbit.	Roket denklemi, tek kademe. 110 km yörüngeden alçalma 2,05 km/s ister.
+THE ROCKET EQUATION	roket denklemi
+Fuel is heavy, and the engine must also carry the fuel that it has not burned yet. So each extra kilogram of cargo needs more than one kilogram of fuel. Only the ratio of the full mass to the empty mass counts.	Yakıt ağırdır ve motor henüz yakmadığı yakıtı da taşır. Bu yüzden her fazladan kilogram yük, bir kilogramdan çok yakıt ister. Önemli olan yalnızca dolu kütlenin boş kütleye oranıdır.
+Mass after the burn: the empty lander is 2600 kg	Ateşlemeden sonraki kütle: boş araç 2.600 kg
+Mass ratio for 2.05 km/s with Isp 311 s	Isp 311 sn ile 2,05 km/s için kütle oranı
+Least fuel for this cargo	Bu yük için en az yakıt
+LUNAR LANDING	Ay inişi
+The lander falls from 1500 m at 20 m/s. Choose where the engine starts and how hard it burns.	Araç 1.500 m'den 20 m/s ile düşüyor. Motorun nerede ve ne kadar güçlü yanacağını seç.
+Luna 9 made the first soft landing on the Moon in February 1966. It braked close to the surface.	Luna 9, Şubat 1966'da Ay'a ilk yumuşak inişi yaptı. Yüzeye yakınken fren yaptı.
+Straight fall, constant braking, 1.62 m/s2 of gravity.	Düz düşüş, sabit frenleme, 1,62 m/s2 yerçekimi.
+THE LATE BURN	geç ateşleme
+Every second in the air costs fuel, because gravity pulls all the time. A late and strong burn saves fuel. A burn that starts too late does not stop the ship.	Yukarıda geçen her saniye yakıt harcar, çünkü yerçekimi hep çeker. Geç ve güçlü bir ateşleme yakıt kazandırır. Fazla geç başlarsa gemiyi durdurmaz.
+ENGINE STARTS AT	motor şurada yanar
+THROTTLE	gaz
+Net braking: full thrust gives 4.6 m/s2	Net frenleme: tam itki 4,6 m/s2 verir
+Lowest height to start the engine	Motoru yakmak için en alçak yükseklik
+Length of that burn	Bu ateşlemenin süresi
+FAR SIDE EXPEDITION	arka yüz seferi
+Reach a research site at 27 S 163 E. Tilt the orbit so that it covers the site, then wait until the Moon turns the site under it.	27 G 163 D'deki araştırma yerine ulaş. Yörüngeyi yeri kapsayacak kadar eğ, sonra Ay'ın o yeri altına döndürmesini bekle.
+Chang'e 4 landed on the far side in January 2019. A relay satellite had to go there first.	Chang'e 4, Ocak 2019'da arka yüze indi. Önce oraya bir aktarma uydusunun gitmesi gerekti.
+Round orbit at 110 km. The Moon turns once in 27.3 days.	110 km'de dairesel yörünge. Ay 27,3 günde bir döner.
+ORBIT TILT	yörünge eğimi
+An orbit reaches only as far north and south as its tilt. A new tilt is expensive, because the whole speed must change direction. Waiting costs no fuel: the Moon slowly turns under the orbit.	Bir yörünge, kuzeye ve güneye ancak eğimi kadar ulaşır. Yeni bir eğim pahalıdır, çünkü bütün hız yön değiştirmelidir. Beklemek yakıt harcamaz: Ay yörüngenin altında yavaşça döner.
+WAIT IN ORBIT	yörüngede bekleme
+Speed in a round orbit 110 km above the Moon	Ay'ın 110 km üstünde dairesel yörünge hızı
+Burn to turn the orbit from 8 deg to your tilt	Yörüngeyi 8 dereceden senin eğimine çeviren ateşleme
+First pass: D = ASIN( TAN(27) / TAN(TILT) )	İlk geçiş: D = ASIN( TAN(27) / TAN(TILT) )
+EMERGENCY COURSE CORRECTION	acil rota düzeltmesi
+The ship drifts sideways at 6.4 m/s. Choose the hour and the size of one correction burn.	Gemi 6,4 m/s ile yana kayıyor. Tek bir düzeltmenin saatini ve büyüklüğünü seç.
+In April 1970 the crew of Apollo 13 corrected their course by hand. They used the edge of the Earth to aim.	Nisan 1970'te Apollo 13 mürettebatı rotasını elle düzeltti. Nişan için Dünya'nın kenarını kullandılar.
+Straight-line drift over 73 hours. Tracking gets better with time (game rule).	73 saat boyunca düz kayma. İzleme zamanla iyileşir (oyun kuralı).
+EARLY OR EXACT	erken mi kesin mi
+An early correction is small, but the error is not yet well measured. A late correction is exact, but it needs more fuel, because less time is left to close the gap.	Erken düzeltme küçüktür ama hata henüz iyi ölçülmemiştir. Geç düzeltme kesindir ama arayı kapatacak zaman azaldığı için daha çok yakıt ister.
+BURN AT HOUR	ateşleme saati
+BURN SIZE	ateşleme büyüklüğü
+Miss at the Moon with no burn: 73 hours of drift	Düzeltme olmazsa Ay'da sapma: 73 saatlik kayma
+Time left after your burn hour	Seçtiğin saatten sonra kalan süre
+Burn that closes the gap in the time left	Kalan sürede arayı kapatan ateşleme
+BASE EXPANSION	üssü büyütme
+Plan the flights that bring the next modules. Everything must fit, and the price must stay low.	Sıradaki modülleri getirecek uçuşları planla. Her şey sığmalı, fiyat da düşük kalmalı.
+The International Space Station needed more than 40 assembly flights between 1998 and 2011.	Uluslararası Uzay İstasyonu, 1998 ile 2011 arasında 40'tan fazla montaj uçuşu gerektirdi.
+Masses, volumes and prices are those of your own cargo landers.	Kütle, hacim ve fiyatlar kendi kargo araçlarınındır.
+LAUNCH LOGISTICS	fırlatma lojistiği
+A large lander costs less per kilogram, but only when it is full. A plan must respect mass, volume and the largest single piece. One heavy module can decide which lander is needed.	Büyük bir araç kilogram başına daha ucuzdur ama yalnızca doluysa. Plan; kütleye, hacme ve en büyük tek parçaya uymalı. Tek bir ağır modül, hangi aracın gerektiğini belirleyebilir.
+Total mass of the modules on the list	Listedeki modüllerin toplam kütlesi
+ADD THE MASSES ON THE LEFT	soldaki kütleleri topla
+Fewest Percheron flights by mass	Kütleye göre en az Percheron uçuşu
+Price of your plan	Planının fiyatı
+MARS TRANSFER WINDOW	Mars geçiş penceresi
+Find a departure day and a trip time for Mars that the ship can fly. Departure up to 3.95 km/s, arrival up to 2.75 km/s.	Geminin uçabileceği bir Mars ayrılış günü ve yolculuk süresi bul. Ayrılış en çok 3,95 km/s, varış en çok 2,75 km/s.
+Curiosity left in November 2011 and Perseverance in July 2020. Good windows to Mars return about every 26 months.	Curiosity Kasım 2011'de, Perseverance Temmuz 2020'de yola çıktı. İyi Mars pencereleri yaklaşık 26 ayda bir gelir.
+Real planet positions (JPL elements) and real transfer paths around the Sun.	Gezegenlerin gerçek konumları (JPL) ve Güneş çevresinde gerçek geçiş yolları.
+THE TRANSFER WINDOW	geçiş penceresi
+Walter Hohmann showed in 1925 that the cheapest path between two round orbits is half an ellipse that touches both. To Mars it takes about 259 days. Mars must be in the right place at the end, and that happens once in about 780 days.	Walter Hohmann 1925'te, iki dairesel yörünge arasındaki en ucuz yolun ikisine de değen yarım elips olduğunu gösterdi. Mars'a yaklaşık 259 gün sürer. Sonunda Mars doğru yerde olmalı; bu da yaklaşık 780 günde bir olur.
+DEPARTURE, DAYS FROM TODAY	ayrılış, bugünden gün
+Half an ellipse from Earth (1 AU) to Mars (1.5237 AU)	Dünya'dan (1 AU) Mars'a (1,5237 AU) yarım elips
+Days between two windows: years of 365.26 and 686.98 days	İki pencere arasındaki gün: 365,26 ve 686,98 günlük yıllar
+Departure burn: C3 is *, round orbit 7.793 km/s	Ayrılış ateşlemesi: C3 *, dairesel yörünge 7,793 km/s
+MARS SUPPLY NETWORK	Mars ikmal ağı
+Send at least 25 t to Mars in every window. Use lunar oxygen, so that less must leave Earth.	Her pencerede Mars'a en az 25 t gönder. Dünya'dan daha az kalksın diye Ay oksijeni kullan.
+In 2021 a small device on Perseverance made oxygen from the air of Mars for the first time.	2021'de Perseverance'taki küçük bir aygıt ilk kez Mars havasından oksijen yaptı.
+Rocket equation, 2.1 km/s from lunar orbit. Oxygen rate and lift cost are game rules.	Roket denklemi, Ay yörüngesinden 2,1 km/s. Oksijen hızı ve kaldırma bedeli oyun kuralıdır.
+FUEL FROM THE MOON	Ay'dan yakıt
+Most of the fuel mass is oxygen, and lunar soil is about 40 percent oxygen. Oxygen that is made on the Moon does not have to climb out of the deep gravity well of the Earth. This makes the Moon a harbour on the way to Mars.	Yakıt kütlesinin çoğu oksijendir ve Ay toprağının yaklaşık yüzde 40'ı oksijendir. Ay'da yapılan oksijenin Dünya'nın derin çekim kuyusundan tırmanması gerekmez. Bu, Ay'ı Mars yolunda bir liman yapar.
+OXYGEN FROM THE MOON	Ay'dan oksijen
+CARGO TO MARS	Mars'a yük
+Fuel: empty ship 22 t, 2.1 km/s, Isp 368 s	Yakıt: boş gemi 22 t, 2,1 km/s, Isp 368 sn
+Oxygen in it: 3.6 parts of oxygen to 1 part of methane	İçindeki oksijen: 1 birim metana 3,6 birim oksijen
+Days of work at 110 kg a day. Lifting it to orbit takes 2.6 times as much	Günde 110 kg ile çalışma günü. Yörüngeye çıkarmak 2,6 katını ister
+PLAN * FIRST	önce planla: *
+* MUST RUN	* çalışmalı
+STAGE 02   EXPANDED WORKSTATION	aşama 02   genişletilmiş çalışma yeri
+STAGE 01   FIRST WORKSTATION	aşama 01   ilk çalışma yeri
+THIS ROOM HAS ALL THE EQUIPMENT THAT EXISTS TODAY	bu odada bugün var olan bütün donanım bulunuyor
+TOO SLOW. THE PATH DOES NOT REACH THE MOON.	çok yavaş. yol Ay'a ulaşmıyor.
+THE MOON HAS ALREADY PASSED. USE A SMALLER LEAD.	Ay çoktan geçti. daha az öne nişan al.
+YOU ARRIVE BEFORE THE MOON. USE A LARGER LEAD.	Ay'dan önce varıyorsun. daha öne nişan al.
+THE DEPARTURE BURN IS LARGER THAN THE STAGE CAN GIVE. TAKE MORE TIME.	ayrılış ateşlemesi kademenin verebileceğinden büyük. daha uzun sür.
+YOU ARRIVE TOO FAST TO STOP. TAKE MORE TIME OR AIM BETTER.	duramayacak kadar hızlı varıyorsun. daha uzun sür ya da daha iyi nişan al.
+OVER 14500 KG. THE LAUNCHER CANNOT LIFT IT.	14.500 kg'dan fazla. roket bunu kaldıramaz.
+THE FUEL ENDS BEFORE THE SURFACE.	yakıt yüzeyden önce bitiyor.
+IT LANDS, BUT THE BASE NEEDS AT LEAST 3000 KG.	iniyor ama üsse en az 3.000 kg gerek.
+THE ENGINE IS WEAKER THAN GRAVITY AT THIS THROTTLE.	bu gazda motor yerçekiminden zayıf.
+TOO LATE. IT HITS THE GROUND AT # M/S.	çok geç. yere # m/s ile çarpıyor.
+TOO EARLY. THE FUEL ENDS WHILE IT HOVERS.	çok erken. havada asılıyken yakıt bitiyor.
+THE ORBIT NEVER PASSES OVER 27 S. TILT IT MORE.	yörünge 27 G üstünden hiç geçmiyor. daha çok eğ.
+THIS TURN COSTS MORE THAN 1.0 KM/S.	bu dönüş 1,0 km/s'den fazla tutuyor.
+THE ORBIT PASSES # KM AWAY FROM THE SITE.	yörünge yerin # km uzağından geçiyor.
+THE SMALL ENGINES HAVE ONLY 25 M/S.	küçük motorlarda yalnız 25 m/s var.
+THE COURSE IS NOT YET MEASURED WELL ENOUGH. WAIT A LITTLE.	rota henüz yeterince iyi ölçülmedi. biraz bekle.
+THE BURN IS TOO SMALL FOR THE TIME LEFT.	ateşleme kalan süre için çok küçük.
+THE BURN IS TOO LARGE. THE SHIP CROSSES THE COURSE.	ateşleme çok büyük. gemi rotayı geçiyor.
+# MODULES STAY BEHIND.	# modül geride kalıyor.
+NO PATH FOR THESE DAYS.	bu günler için yol yok.
+DEPARTURE NEEDS # KM/S. EARTH AND MARS ARE BADLY PLACED.	ayrılış # km/s istiyor. Dünya ile Mars kötü yerde.
+YOU REACH MARS TOO FAST: # KM/S TO STOP.	Mars'a çok hızlı varıyorsun: durmak # km/s istiyor.
+THE BASE CANNOT MAKE THAT MUCH OXYGEN BEFORE THE NEXT WINDOW.	üs sıradaki pencereye kadar bu kadar oksijen yapamaz.
+THE SETTLEMENT NEEDS AT LEAST 25 T IN EVERY WINDOW.	yerleşime her pencerede en az 25 t gerekir.
+LEAVE EARTH	Dünya'dan ayrıl
+STOP AT THE MOON	Ay'da dur
+MISS DISTANCE	sapma
+FUEL FOR DEPARTURE	ayrılış yakıtı
+SPARE SPEED	artan hız
+LAUNCH MASS	kalkış kütlesi
+SPEED IN THE TANK	tanktaki hız
+RESERVE	yedek
+SPEED AT ENGINE START	motor yanarken hız
+STOPS AT HEIGHT	durduğu yükseklik
+BELOW GROUND	yerin altında
+SPEED AT THE GROUND	yerde hız
+FUEL BURNED	yanan yakıt
+TURN BURN	dönüş ateşlemesi
+ORBIT REACHES	yörünge ulaşır
+DEG SOUTH	derece güney
+PASS DISTANCE	geçiş uzaklığı
+WAIT	bekleme
+TIME LEFT	kalan süre
+MISS WITH NO BURN	düzeltmesiz sapma
+TRACKING ERROR	izleme hatası
+MISS AFTER THE BURN	düzeltmeden sonra sapma
+MODULES	modüller
+LEFT BEHIND	geride kalan
+LIFT ORDERED	istenen taşıma
+PRICE	fiyat
+LEAVE ON	ayrılış
+ARRIVE ON	varış
+STOP AT MARS	Mars'ta dur
+TOGETHER	toplam
+FUEL NEEDED	gereken yakıt
+LUNAR OXYGEN TO DIG	kazılacak Ay oksijeni
+THE BASE CAN MAKE	üssün yapabileceği
+LEAVES EARTH	Dünya'dan kalkan
 COLD COCKPIT	soğuk kokpit
 COLD COCKPIT # / # *	soğuk kokpit # / # *
 D-PAD RIGHT: PRO	yön tuşu sağ: PRO

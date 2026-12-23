@@ -424,6 +424,334 @@ Dansk	Dansk
 Türkçe	Türkçe
 Xbox	Xbox
 PlayStation	PlayStation
+SKY MAP	himmelkort
+LOGBOOK	logbog
+CALCULATOR	lommeregner
+TIME	tid
+IT WORKS	det virker
+GOOD	godt
+EXCELLENT	fremragende
+TYPE A NUMBER OR A FORMULA. EXAMPLE: SQRT( 398600 / 6563 )	skriv et tal eller en formel. eksempel: SQRT( 398600 / 6563 )
+THIS FORMULA IS NOT COMPLETE.	formlen er ikke færdig.
+YOUR NUMBERS ARE RIGHT, BUT THE PLAN DOES NOT WORK:	dine tal er rigtige, men planen virker ikke:
+# IS TOO LARGE. CHECK THE FORMULA.	# er for stort. tjek formlen.
+# IS TOO SMALL. CHECK THE FORMULA.	# er for lille. tjek formlen.
+# IS #% TOO LARGE. CHECK THE UNITS AND THE BRACKETS.	# er #% for stort. tjek enheder og parenteser.
+# IS #% TOO SMALL. CHECK THE UNITS AND THE BRACKETS.	# er #% for lille. tjek enheder og parenteser.
+THE COMPUTER GETS #. TRY TO REACH IT WITH THE FORMULA.	computeren får #. prøv at nå det med formlen.
+AETHER9 LUNAR OPERATIONS	Aether9 måneoperationer
+ARRIVAL	ankomst
+EARTH	Jorden
+MOON	Månen
+MARS	Mars
+LANDER 2.6 T	fartøj 2,6 t
+FUEL	brændstof
+LAUNCH LIMIT 14500 KG	grænse ved start 14.500 kg
+NEEDED	krævet
+ENGINE ON	motor tændt
+SPEED	fart
+IMPACT	nedslag
+SITE 27 S 163 E	sted 27 S 163 Ø
+FAR SIDE OF THE MOON	Månens bagside
+PLANNED COURSE	planlagt kurs
+NO BURN	ingen forbrænding
+BURN	forbrænding
+SIDE ERROR IS DRAWN LARGER	afvigelsen er tegnet større
+MODULES TO DELIVER	moduler, der skal leveres
+SKY ON *	himlen den *
+# T CARGO	# t last
+LUNAR OXYGEN  # T	ilt fra Månen  # t
+MORE THAN POSSIBLE	mere end muligt
+OF ALL THE BASE CAN MAKE	af alt, basen kan lave
+DATE	dato
+SELECTED	valgt
+DISTANCE TO THE SUN	afstand til Solen
+# MILLION KM	# millioner km
+DISTANCE TO THE EARTH	afstand til Jorden
+RADIO, ONE WAY	radio, én vej
+# MINUTES	# minutter
+SAME POSITION EVERY	samme stilling hver
+MOON, ANGLE	Månen, vinkel
+# DEG	# grader
+ANY KEY: BACK	en tast: tilbage
+FLIGHT DYNAMICS	baneberegning
+EXPLORER	opdager
+UP DOWN: CHOOSE	op ned: vælg
+ENTER: OPEN	Enter: åbn
+TAB: NEXT PAGE	Tab: næste side
+TAB: PAGE	Tab: side
+BACKSPACE: STAND UP	Backspace: rejs dig
+BACKSPACE: BACK	Backspace: tilbage
+LEFT RIGHT: 5 DAYS    UP DOWN: ZOOM    ENTER: NEXT PLANET    M: RUN TIME    TAB: PAGE	venstre højre: 5 dage    op ned: zoom    Enter: næste planet    M: lad tiden gå    Tab: side
+UP DOWN: SCROLL	op ned: rul
+TYPE A FORMULA	skriv en formel
+ENTER: WORK IT OUT	Enter: regn det ud
+LEFT RIGHT: VIEW	venstre højre: visning
+UP DOWN: DAY OR LINE	op ned: dag eller linje
+ENTER: TODAY	Enter: i dag
+PLANS FILED #	planer gemt #
+MISSIONS SOLVED # OF #	missioner løst # af #
+IDEAS LEARNED #	ideer lært #
+ATTEMPTS #	forsøg #
+NOTHING FILED YET. YOUR PLANS ARE KEPT HERE.	intet gemt endnu. dine planer gemmes her.
+FLIGHT DYN.	bane
+IDEAS	ideer
+CARGO FLIGHTS USE YOUR ROUTE: # DAYS, # M PER FLIGHT	fragten bruger din rute: # dage, # M pr. flyvning
+CARGO FLIGHTS USE THE STANDARD ROUTE: 74 HOURS	fragten bruger standardruten: 74 timer
+ANGLES IN DEGREES	vinkler i grader
+LEFT RIGHT: CHANGE MODE	venstre højre: skift måde
+ENTER: START	Enter: begynd
+TASK	opgave
+REAL HISTORY	virkelig historie
+HOW EXACT IS THIS	hvor præcist er det
+YOU WORK OUT THE NUMBERS. THE FORMULAS ARE ON THE SCREEN AND THE COMPUTER CHECKS YOU.	du regner tallene ud. formlerne står på skærmen, og computeren kontrollerer dig.
+THE COMPUTER CALCULATES. YOU TURN THE KNOBS, LOOK AT THE MAP AND DECIDE.	computeren regner. du drejer på knapperne, ser på kortet og beslutter.
+LEFT RIGHT: CHANGE, SHIFT x10    ENTER: NUMBERS    H: WHY    M: MODE    BACKSPACE: BACK	venstre højre: ændr, Shift x10    Enter: tal    H: hvorfor    M: måde    Backspace: tilbage
+LEFT RIGHT: CHANGE, SHIFT x10    ENTER: FILE IT    H: WHY    M: MODE    BACKSPACE: BACK	venstre højre: ændr, Shift x10    Enter: gem    H: hvorfor    M: måde    Backspace: tilbage
+THE PLAN WORKS: *. PRESS ENTER TO FILE IT.	planen virker: *. tryk Enter for at gemme den.
+CHOOSE THESE VALUES. THEN WORK OUT THE REST YOURSELF. THE COMPUTER DOES NOT SHOW THE RESULT BEFORE YOU HAVE IT.	vælg disse værdier. regn så resten ud selv. computeren viser ikke resultatet, før du har det.
+TYPE A NUMBER OR A FORMULA	skriv et tal eller en formel
+ENTER: CHECK	Enter: tjek
+BACKSPACE: CHANGE THE PLAN	Backspace: ændr planen
+ENTER: CHANGE THE PLAN	Enter: ændr planen
+PLAN FILED	planen er gemt
+ENTER: NEXT	Enter: videre
+H: WHY IT WORKS	H: hvorfor det virker
+THE PROGRAM PAYS # M FOR THIS WORK.	programmet betaler # M for arbejdet.
+YOUR LOGBOOK KEEPS THIS PLAN.	din logbog gemmer planen.
+CARGO FLIGHTS NOW FLY THIS ROUTE: # HOURS, # M EACH.	fragten flyver nu denne rute: # timer, # M hver.
+NEW IDEA IN THE LOGBOOK: *	ny idé i logbogen: *
+CLOCKS	ure
+COMING UP	på vej
+LUNAR DAY	månedøgn
+MARS YEAR	Marsår
+MARS FLIGHTS	Marsrejser
+EARTH, UTC	Jorden, UTC
+MOON, AT THE BASE	Månen, ved basen
+DAY. SUN # DEG HIGH	dag. Solen # grader oppe
+NIGHT	nat
+MARS, JEZERO	Mars, Jezero
+YEAR #, SOL #	år #, sol #
+ONE TURN: 24 H 00 M	én omgang: 24 t 00 m
+ONE TURN: 29.5 EARTH DAYS	én omgang: 29,5 jorddøgn
+ONE TURN: 24 H 39 M 35 S	én omgang: 24 t 39 m 35 s
+BASE ELAPSED TIME   # D *	basens tid   # d *
+RADIO TO MARS   # MIN ONE WAY, # MIN FOR AN ANSWER	radio til Mars   # min. én vej, # min. til svar
+RADIO TO MARS   # MIN ONE WAY, # MIN FOR AN ANSWER.  BLOCKED BY THE SUN	radio til Mars   # min. én vej, # min. til svar.  Solen spærrer
+RADIO TO THE EARTH FROM HERE   1.3 S ONE WAY	radio herfra til Jorden   1,3 s én vej
+NOTHING PLANNED	intet planlagt
+HORIZON	horisont
+CHOSEN DAY	valgt dag
+TODAY	i dag
+NEXT SUNRISE   *	næste solopgang   *
+NEXT SUNSET   *	næste solnedgang   *
+FROM THE EARTH THE MOON IS #% LIT	fra Jorden er Månen #% belyst
+FLAT GROUND. NEAR THE POLES HILLS DECIDE. THE VIEW OUTSIDE DOES NOT FOLLOW THIS YET	fladt land. ved polerne bestemmer bakkerne. udsigten følger det ikke endnu
+N. SPRING	N. forår
+N. SUMMER	N. sommer
+N. AUTUMN	N. efterår
+N. WINTER	N. vinter
+NORTHERN SPRING	forår i nord
+NORTHERN SUMMER	sommer i nord
+NORTHERN AUTUMN	efterår i nord
+NORTHERN WINTER	vinter i nord
+MARS YEAR AND SOL	Marsår og sol
+YEAR #, SOL # OF 669	år #, sol # af 669
+SOLAR LONGITUDE, LS	solens længde, Ls
+JEZERO, LOCAL TIME	Jezero, lokal tid
+SUN # DEG	Solen # grader
+SUNRISE AND SUNSET, SUN TIME	solopgang og solnedgang, soltid
+SUNLIGHT # W/M2	sollys # W/m2
+SOUTHERN SEASONS ARE THE OPPOSITE. GREAT DUST STORMS COME MOSTLY AFTER LS 180	årstiderne i syd er modsat. store støvstorme kommer mest efter Ls 180
+CHEAPEST TRIPS FROM LUNAR ORBIT, WORKED OUT FROM THE REAL PATHS OF BOTH PLANETS	billigste rejser fra kredsløb om Månen, regnet ud fra planeternes rigtige baner
+LEAVE  *	afgang  *
+ARRIVE *   AFTER # DAYS	ankomst *   efter # dage
+SPEED CHANGE # + # KM/S	fartændring # + # km/s
+AT ARRIVAL: LS #, RADIO # MIN	ved ankomst: Ls #, radio # min.
+A WINDOW OPENS ABOUT EVERY 780 DAYS, WHEN THE EARTH CATCHES UP WITH MARS	et vindue åbner cirka hver 780. dag, når Jorden indhenter Mars
+MARS SEASON	årstid på Mars
+SUNLIGHT	sollys
+RADIO	radio
+LAUNCH WINDOW	opsendelsesvindue
+SUNSET AT THE BASE. # DAYS OF NIGHT	solnedgang ved basen. # døgns nat
+SUNRISE AT THE BASE	solopgang ved basen
+SUN IN FRONT OF MARS. NO COMMANDS	Solen står foran Mars. ingen kommandoer
+BEST DAY TO LEAVE FOR MARS. # DAYS	bedste dag at rejse til Mars. # dage
+IN # D # H	om # d # t
+IN # D	om # d
+FOR # DAYS	i # dage
+LUNAR MISSION OPERATIONS	månemissioner
+NAV	nav
+FLIGHT PLAN	flyveplan
+DEPARTURE	afgang
+LEAD	forspring
+FIGURE 1-1	figur 1-1
+FILED	gemt
+what we must work out	det skal vi regne ud
+last calculation	sidste beregning
+fuel = # kg	brændstof = # kg
+excellent!	fremragende!
+the Moon: 13 deg a day	Månen: 13 grader om dagen
+3 days -> 40 deg!	3 dage -> 40 grader!
+aim ahead of it	sigt foran den
+CARGO AND LAUNCH WINDOWS	fragt og vinduer
+windows to Mars	vinduer til Mars
+one chance in 780 days	én chance på 780 dage
+NEXT CARGO	næste fragt
+lands in # hours	lander om # timer
+nothing on the way	intet på vej
+route: # hours	rute: # timer
+check the	tjek først
+units first.	enhederne.
+million km	millioner km
+STAGE	trin
+LUNAR TRANSFER	rejsen til Månen
+Plan a trip from Earth orbit to lunar orbit. Aim ahead of the Moon: it moves while the ship is on its way.	Planlæg en rejse fra kredsløb om Jorden til kredsløb om Månen. Sigt foran Månen: den flytter sig, mens skibet er på vej.
+In December 1968 Apollo 8 took the first crew to the Moon. The trip out took three days.	I december 1968 bragte Apollo 8 den første besætning til Månen. Udturen tog tre dage.
+Two-body paths. Lunar gravity counts only at arrival.	Baner med to legemer. Månens tyngde tæller kun ved ankomsten.
+LEADING THE TARGET	at sigte foran målet
+The Moon moves about 13 degrees along its orbit every day. A ship that aims at the Moon arrives at an empty place. So the ship leaves early and aims at the point where the Moon will be. A slower trip needs less fuel, and it needs a larger lead.	Månen flytter sig cirka 13 grader i sin bane hver dag. Et skib, der sigter på Månen, når frem til et tomt sted. Derfor sigter skibet mod det punkt, hvor Månen vil være. En langsommere rejse bruger mindre brændstof og kræver et større forspring.
+TRIP TIME	rejsetid
+DAYS	dage
+DEG	grader
+Speed in a round orbit 185 km above Earth	Fart i et rundt kredsløb 185 km over Jorden
+Lead angle: the ship sweeps * deg while the Moon moves	Forspring: skibet dækker * grader, mens Månen flytter sig
+Fuel for the departure burn of * km/s, ship 43000 kg, Isp 421 s	Brændstof til afgang med * km/s, skib 43.000 kg, Isp 421 s
+FIRST LUNAR CARGO	første fragt til Månen
+Load a lander for the base: at least 3000 kg of cargo, and enough fuel to stop at the surface.	Last et fartøj til basen: mindst 3.000 kg last og brændstof nok til at standse ved overfladen.
+Konstantin Tsiolkovsky published the rocket equation in 1903. Every cargo plan since then has used it.	Konstantin Tsiolkovskij udgav raketligningen i 1903. Alle fragtplaner siden har brugt den.
+Rocket equation, one stage. The descent needs 2.05 km/s from a 110 km orbit.	Raketligningen, ét trin. Nedstigningen kræver 2,05 km/s fra et kredsløb på 110 km.
+THE ROCKET EQUATION	raketligningen
+Fuel is heavy, and the engine must also carry the fuel that it has not burned yet. So each extra kilogram of cargo needs more than one kilogram of fuel. Only the ratio of the full mass to the empty mass counts.	Brændstof er tungt, og motoren skal også bære det, den ikke har brændt endnu. Derfor kræver hvert ekstra kilo last mere end et kilo brændstof. Det er kun forholdet mellem fuld og tom masse, der tæller.
+Mass after the burn: the empty lander is 2600 kg	Masse efter forbrændingen: det tomme fartøj vejer 2.600 kg
+Mass ratio for 2.05 km/s with Isp 311 s	Masseforhold til 2,05 km/s med Isp 311 s
+Least fuel for this cargo	Mindste brændstof til lasten
+LUNAR LANDING	månelanding
+The lander falls from 1500 m at 20 m/s. Choose where the engine starts and how hard it burns.	Fartøjet falder fra 1.500 m med 20 m/s. Vælg, hvor motoren tænder, og hvor hårdt den brænder.
+Luna 9 made the first soft landing on the Moon in February 1966. It braked close to the surface.	Luna 9 lavede den første bløde landing på Månen i februar 1966. Den bremsede tæt på overfladen.
+Straight fall, constant braking, 1.62 m/s2 of gravity.	Lige fald, jævn opbremsning, 1,62 m/s2 tyngde.
+THE LATE BURN	den sene opbremsning
+Every second in the air costs fuel, because gravity pulls all the time. A late and strong burn saves fuel. A burn that starts too late does not stop the ship.	Hvert sekund over jorden koster brændstof, fordi tyngden trækker hele tiden. En sen og kraftig opbremsning sparer brændstof. Begynder den for sent, standser skibet ikke.
+ENGINE STARTS AT	motoren tænder ved
+THROTTLE	gas
+Net braking: full thrust gives 4.6 m/s2	Samlet opbremsning: fuld kraft giver 4,6 m/s2
+Lowest height to start the engine	Laveste højde at tænde motoren i
+Length of that burn	Så længe varer det
+FAR SIDE EXPEDITION	ekspedition til bagsiden
+Reach a research site at 27 S 163 E. Tilt the orbit so that it covers the site, then wait until the Moon turns the site under it.	Nå et forskningssted ved 27 S 163 Ø. Hæld banen, så den dækker stedet, og vent, til Månen drejer stedet ind under den.
+Chang'e 4 landed on the far side in January 2019. A relay satellite had to go there first.	Chang'e 4 landede på bagsiden i januar 2019. En relæsatellit måtte derhen først.
+Round orbit at 110 km. The Moon turns once in 27.3 days.	Rundt kredsløb i 110 km. Månen drejer én gang på 27,3 dage.
+ORBIT TILT	banens hældning
+An orbit reaches only as far north and south as its tilt. A new tilt is expensive, because the whole speed must change direction. Waiting costs no fuel: the Moon slowly turns under the orbit.	En bane når kun så langt mod nord og syd som dens hældning. En ny hældning er dyr, fordi hele farten skal skifte retning. At vente koster intet brændstof: Månen drejer langsomt under banen.
+WAIT IN ORBIT	ventetid i kredsløb
+Speed in a round orbit 110 km above the Moon	Fart i et rundt kredsløb 110 km over Månen
+Burn to turn the orbit from 8 deg to your tilt	Forbrænding for at dreje banen fra 8 grader til din hældning
+First pass: D = ASIN( TAN(27) / TAN(TILT) )	Første passage: D = ASIN( TAN(27) / TAN(TILT) )
+EMERGENCY COURSE CORRECTION	kursrettelse i nød
+The ship drifts sideways at 6.4 m/s. Choose the hour and the size of one correction burn.	Skibet driver til siden med 6,4 m/s. Vælg time og størrelse for én rettelse.
+In April 1970 the crew of Apollo 13 corrected their course by hand. They used the edge of the Earth to aim.	I april 1970 rettede besætningen på Apollo 13 kursen med håndkraft. De sigtede efter Jordens kant.
+Straight-line drift over 73 hours. Tracking gets better with time (game rule).	Drev i lige linje over 73 timer. Målingen bliver bedre med tiden (spillets regel).
+EARLY OR EXACT	tidligt eller præcist
+An early correction is small, but the error is not yet well measured. A late correction is exact, but it needs more fuel, because less time is left to close the gap.	En tidlig rettelse er lille, men fejlen er ikke målt godt endnu. En sen rettelse er præcis, men den kræver mere brændstof, fordi der er mindre tid til at lukke afstanden.
+BURN AT HOUR	forbrænding i time
+BURN SIZE	størrelse
+Miss at the Moon with no burn: 73 hours of drift	Afstand ved Månen uden rettelse: 73 timers drev
+Time left after your burn hour	Tid tilbage efter din time
+Burn that closes the gap in the time left	Forbrænding, der lukker afstanden i den tid, der er tilbage
+BASE EXPANSION	udbygning af basen
+Plan the flights that bring the next modules. Everything must fit, and the price must stay low.	Planlæg de flyvninger, der bringer de næste moduler. Alt skal kunne være der, og prisen skal være lav.
+The International Space Station needed more than 40 assembly flights between 1998 and 2011.	Den Internationale Rumstation krævede over 40 samleflyvninger mellem 1998 og 2011.
+Masses, volumes and prices are those of your own cargo landers.	Masser, rumfang og priser er dine egne fragtfartøjers.
+LAUNCH LOGISTICS	logistik
+A large lander costs less per kilogram, but only when it is full. A plan must respect mass, volume and the largest single piece. One heavy module can decide which lander is needed.	Et stort fartøj koster mindre pr. kilo, men kun når det er fuldt. En plan skal passe med masse, rumfang og den største enkelte del. Ét tungt modul kan afgøre, hvilket fartøj der skal bruges.
+Total mass of the modules on the list	Samlet masse af modulerne på listen
+ADD THE MASSES ON THE LEFT	læg masserne til venstre sammen
+Fewest Percheron flights by mass	Færrest Percheron-flyvninger efter masse
+Price of your plan	Prisen på din plan
+MARS TRANSFER WINDOW	vindue til Mars
+Find a departure day and a trip time for Mars that the ship can fly. Departure up to 3.95 km/s, arrival up to 2.75 km/s.	Find en afgangsdag og en rejsetid til Mars, som skibet kan klare. Afgang op til 3,95 km/s, ankomst op til 2,75 km/s.
+Curiosity left in November 2011 and Perseverance in July 2020. Good windows to Mars return about every 26 months.	Curiosity rejste i november 2011 og Perseverance i juli 2020. Gode vinduer til Mars kommer cirka hver 26. måned.
+Real planet positions (JPL elements) and real transfer paths around the Sun.	Planeternes rigtige positioner (JPL) og rigtige baner om Solen.
+THE TRANSFER WINDOW	rejsevinduet
+Walter Hohmann showed in 1925 that the cheapest path between two round orbits is half an ellipse that touches both. To Mars it takes about 259 days. Mars must be in the right place at the end, and that happens once in about 780 days.	Walter Hohmann viste i 1925, at den billigste vej mellem to runde baner er en halv ellipse, der rører begge. Til Mars tager den cirka 259 dage. Mars skal være på det rigtige sted til sidst, og det sker cirka én gang på 780 dage.
+DEPARTURE, DAYS FROM TODAY	afgang, dage fra i dag
+Half an ellipse from Earth (1 AU) to Mars (1.5237 AU)	En halv ellipse fra Jorden (1 AU) til Mars (1,5237 AU)
+Days between two windows: years of 365.26 and 686.98 days	Dage mellem to vinduer: år på 365,26 og 686,98 dage
+Departure burn: C3 is *, round orbit 7.793 km/s	Afgang: C3 er *, rundt kredsløb 7,793 km/s
+MARS SUPPLY NETWORK	forsyning af Mars
+Send at least 25 t to Mars in every window. Use lunar oxygen, so that less must leave Earth.	Send mindst 25 t til Mars i hvert vindue. Brug ilt fra Månen, så mindre skal sendes fra Jorden.
+In 2021 a small device on Perseverance made oxygen from the air of Mars for the first time.	I 2021 lavede et lille apparat på Perseverance for første gang ilt af Mars' luft.
+Rocket equation, 2.1 km/s from lunar orbit. Oxygen rate and lift cost are game rules.	Raketligningen, 2,1 km/s fra kredsløb om Månen. Iltens tempo og løftets pris er spillets regler.
+FUEL FROM THE MOON	brændstof fra Månen
+Most of the fuel mass is oxygen, and lunar soil is about 40 percent oxygen. Oxygen that is made on the Moon does not have to climb out of the deep gravity well of the Earth. This makes the Moon a harbour on the way to Mars.	Det meste af brændstoffets masse er ilt, og månejord er cirka 40 procent ilt. Ilt lavet på Månen skal ikke løftes ud af Jordens dybe tyngdebrønd. Det gør Månen til en havn på vejen til Mars.
+OXYGEN FROM THE MOON	ilt fra Månen
+CARGO TO MARS	last til Mars
+Fuel: empty ship 22 t, 2.1 km/s, Isp 368 s	Brændstof: tomt skib 22 t, 2,1 km/s, Isp 368 s
+Oxygen in it: 3.6 parts of oxygen to 1 part of methane	Ilt i det: 3,6 dele ilt til 1 del metan
+Days of work at 110 kg a day. Lifting it to orbit takes 2.6 times as much	Arbejdsdage med 110 kg om dagen. At løfte den i kredsløb kræver 2,6 gange så meget
+PLAN * FIRST	planlæg først: *
+* MUST RUN	* skal køre
+STAGE 02   EXPANDED WORKSTATION	trin 02   udvidet arbejdsplads
+STAGE 01   FIRST WORKSTATION	trin 01   første arbejdsplads
+THIS ROOM HAS ALL THE EQUIPMENT THAT EXISTS TODAY	rummet har alt det udstyr, der findes i dag
+TOO SLOW. THE PATH DOES NOT REACH THE MOON.	for langsomt. banen når ikke Månen.
+THE MOON HAS ALREADY PASSED. USE A SMALLER LEAD.	Månen er allerede passeret. brug et mindre forspring.
+YOU ARRIVE BEFORE THE MOON. USE A LARGER LEAD.	du når frem før Månen. brug et større forspring.
+THE DEPARTURE BURN IS LARGER THAN THE STAGE CAN GIVE. TAKE MORE TIME.	afgangen kræver mere, end trinnet kan give. tag mere tid.
+YOU ARRIVE TOO FAST TO STOP. TAKE MORE TIME OR AIM BETTER.	du når frem for hurtigt til at standse. tag mere tid, eller sigt bedre.
+OVER 14500 KG. THE LAUNCHER CANNOT LIFT IT.	over 14.500 kg. raketten kan ikke løfte det.
+THE FUEL ENDS BEFORE THE SURFACE.	brændstoffet slipper op før overfladen.
+IT LANDS, BUT THE BASE NEEDS AT LEAST 3000 KG.	det lander, men basen skal bruge mindst 3.000 kg.
+THE ENGINE IS WEAKER THAN GRAVITY AT THIS THROTTLE.	motoren er svagere end tyngden ved denne gas.
+TOO LATE. IT HITS THE GROUND AT # M/S.	for sent. det rammer jorden med # m/s.
+TOO EARLY. THE FUEL ENDS WHILE IT HOVERS.	for tidligt. brændstoffet slipper op, mens det svæver.
+THE ORBIT NEVER PASSES OVER 27 S. TILT IT MORE.	banen kommer aldrig over 27 S. hæld den mere.
+THIS TURN COSTS MORE THAN 1.0 KM/S.	drejningen koster mere end 1,0 km/s.
+THE ORBIT PASSES # KM AWAY FROM THE SITE.	banen passerer # km fra stedet.
+THE SMALL ENGINES HAVE ONLY 25 M/S.	de små motorer har kun 25 m/s.
+THE COURSE IS NOT YET MEASURED WELL ENOUGH. WAIT A LITTLE.	kursen er ikke målt godt nok endnu. vent lidt.
+THE BURN IS TOO SMALL FOR THE TIME LEFT.	forbrændingen er for lille til den tid, der er tilbage.
+THE BURN IS TOO LARGE. THE SHIP CROSSES THE COURSE.	forbrændingen er for stor. skibet krydser kursen.
+# MODULES STAY BEHIND.	# moduler bliver tilbage.
+NO PATH FOR THESE DAYS.	ingen bane for disse dage.
+DEPARTURE NEEDS # KM/S. EARTH AND MARS ARE BADLY PLACED.	afgang kræver # km/s. Jorden og Mars står dårligt.
+YOU REACH MARS TOO FAST: # KM/S TO STOP.	du når Mars for hurtigt: # km/s for at standse.
+THE BASE CANNOT MAKE THAT MUCH OXYGEN BEFORE THE NEXT WINDOW.	basen kan ikke lave så meget ilt før næste vindue.
+THE SETTLEMENT NEEDS AT LEAST 25 T IN EVERY WINDOW.	bosættelsen skal have mindst 25 t i hvert vindue.
+LEAVE EARTH	forlad Jorden
+STOP AT THE MOON	stands ved Månen
+MISS DISTANCE	afvigelse
+FUEL FOR DEPARTURE	brændstof til afgang
+SPARE SPEED	fart i overskud
+LAUNCH MASS	masse ved start
+SPEED IN THE TANK	fart i tanken
+RESERVE	reserve
+SPEED AT ENGINE START	fart, når motoren tænder
+STOPS AT HEIGHT	standser i højden
+BELOW GROUND	under jorden
+SPEED AT THE GROUND	fart ved jorden
+FUEL BURNED	brugt brændstof
+TURN BURN	drejning
+ORBIT REACHES	banen når
+DEG SOUTH	grader syd
+PASS DISTANCE	afstand ved passage
+WAIT	ventetid
+TIME LEFT	tid tilbage
+MISS WITH NO BURN	afvigelse uden rettelse
+TRACKING ERROR	målefejl
+MISS AFTER THE BURN	afvigelse efter rettelsen
+MODULES	moduler
+LEFT BEHIND	bliver tilbage
+LIFT ORDERED	bestilt løft
+PRICE	pris
+LEAVE ON	afgang den
+ARRIVE ON	ankomst den
+STOP AT MARS	stands ved Mars
+TOGETHER	tilsammen
+FUEL NEEDED	krævet brændstof
+LUNAR OXYGEN TO DIG	ilt, der skal graves
+THE BASE CAN MAKE	basen kan lave
+LEAVES EARTH	forlader Jorden
 COLD COCKPIT	koldt cockpit
 COLD COCKPIT # / # *	koldt cockpit # / # *
 D-PAD RIGHT: PRO	D-pad højre: PRO
