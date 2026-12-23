@@ -113,6 +113,7 @@ public:
 	/** Alt sistemler belirler: güç + radar şalteri. */
 	UFUNCTION(BlueprintCallable, Category = "Telemetry")
 	void SetRadarPowered(bool bPowered) { bRadarPowered = bPowered; }
+	bool IsRadarPowered() const { return bRadarPowered; }
 
 	/** Radar arızası enjekte eder. Duration <= 0: kalıcı (ClearRadarFault'a kadar). */
 	UFUNCTION(BlueprintCallable, Category = "Telemetry|Radar")

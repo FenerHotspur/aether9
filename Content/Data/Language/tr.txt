@@ -3336,3 +3336,36 @@ Built: # of #	Yapılan: # / #
 Iron-nickel is tough. Cutters made of it halve the wear of the crusher.	Demir-nikel dayanıklıdır. Ondan yapılan kesiciler kırıcının aşınmasını yarıya indirir.
 Lunar dust is sharp. Rock wears the crusher four times faster than soil.	Ay tozu keskindir. Kaya, kırıcıyı topraktan dört kat hızlı aşındırır.
 Wear: # %. Work done per kWh: # %	Aşınma: %#. kWh başına verim: %#
+FAN 1 DRAWS TOO MUCH CURRENT	1. FAN ÇOK AKIM ÇEKİYOR
+CABIN O2 RECIRC OFF, THEN ON: FAN 2	CABIN O2 RECIRC KAPAT, SONRA AÇ: 2. FAN
+CABIN O2 RECIRC ON: FAN 2	CABIN O2 RECIRC AÇ: 2. FAN
+OR WAIT: THE BREAKER WILL OPEN	YA DA BEKLE: SİGORTA ATACAK
+* works again	* yeniden çalışıyor
+Topping up your suit oxygen	Giysinin oksijenini tamamlıyorum
+Good to see you down here. The machines are mine to look after.	Seni burada görmek güzel. Makinelere ben bakıyorum.
+Stand close if your air runs low. I carry a spare.	Havan azalırsa yanıma gel. Yedek taşıyorum.
+I will be out on the plain most days. Wave, and I will wave back.	Çoğu gün düzlükte olacağım. El salla, ben de sallarım.
+That pump is louder than yesterday. I will open it up.	Bu pompa dünden gürültülü. Açıp bakacağım.
+I checked the seals. They will hold.	Contalara baktım. Dayanırlar.
+Bring the tool box when you come back this way.	Dönerken alet kutusunu getir.
+Drink before you feel thirsty.	Susamadan su iç.
+Come by after your walk. I want to read your dose.	Yürüyüşten sonra uğra. Aldığın doza bakacağım.
+Sleep is on the plan. Please follow the plan.	Uyku planda var. Lütfen plana uy.
+Mark where you pick it up. A rock without a place tells us half.	Aldığın yeri işaretle. Yeri bilinmeyen taş işin yarısını anlatır.
+These grains were glass once.	Bu taneler bir zamanlar camdı.
+The next good rock is always a little further out.	Bir sonraki iyi taş hep biraz daha uzaktadır.
+W A S D, Space / C: move      X: stop      E: Go aboard      Q: Leave	W A S D, Boşluk / C: hareket      X: dur      E: Gemiye gir      Q: Çık
+ITV-01, flight deck ahead	ITV-01, uçuş güvertesi ileride
+Push off from the walls. In the middle of the room you can only drift	Duvarlardan güç al. Odanın ortasında yalnız süzülürsün
+E: Ship status      Q: Leave the ship	E: Geminin durumu      Q: Gemiden çık
+E: Who sits at this table      Q: Leave the ship	E: Bu masada kim oturur      Q: Gemiden çık
+Q: Leave the ship	Q: Gemiden çık
+# of # ship tests passed	# / # gemi denemesi geçti
+The ship can leave when Mars is in the right place	Mars doğru yerde olunca gemi kalkabilir
+The ship cannot leave yet	Gemi henüz kalkamaz
+Next way to Mars: leave *	Mars'a sıradaki yol: kalkış *
+# days on the way	yolda # gün
+No way to Mars found	Mars'a yol bulunamadı
+Four places, nobody yet	Dört yer var, henüz kimse yok
+Certify a crew in the Crew Selection Center	Mürettebat merkezinde bir ekibi sertifikalandır
+Your certified crew	Sertifikalı ekibin

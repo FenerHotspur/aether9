@@ -622,6 +622,17 @@ namespace
 						X.Check(TEXT("kariyer: belgeler, madalyalar, armalar, sinavlar"), bCareerOk, CareerText);
 						FString CrewText; const bool bCrewOk = A9Crew::SelfTest(CrewText);
 						X.Check(TEXT("ekip merkezi: 24 aday, alti gorev, asil ve yedek, imza"), bCrewOk, CrewText);
+						{
+							// Nedene bağlı arızalar: sağlam radar kesmez, zayıfı önce gürültü yapar sonra keser ve soğuyunca döner; 1202 yalnız çalınan zaman + ek ekranla gelir.
+							auto Heat = [](uint8 Weak, float& Noisy, float& Cut, float& Back) { A9Wear::FLander L; L.Weak = Weak; float Hull = 35.f; Noisy = Cut = Back = -1.f; for (float t = 0.f; t < 400.f; t += 0.1f) { Hull += (158.f - Hull) * (1.f - FMath::Exp(-0.1f / 240.f)); const A9Wear::ERadar R = A9Wear::StepRadar(L, 0.1f, true, Hull); if (Noisy < 0.f && R == A9Wear::ERadar::Noisy) { Noisy = t; } if (Cut < 0.f && R == A9Wear::ERadar::Cut) { Cut = t; } if (Cut > 0.f && Back < 0.f && R != A9Wear::ERadar::Cut) { Back = t; } } };
+							float N0, C0, B0, N1, C1, B1;
+							Heat(0, N0, C0, B0); Heat(A9Wear::RadarSet, N1, C1, B1);
+							auto Alarm = [](uint8 Weak, bool bShow) { A9Wear::FLander L; L.Weak = Weak; int32 n = 0; for (float t = 0.f; t < 60.f; t += 0.1f) { n += A9Wear::StepComputer(L, 0.1f, A9Wear::ComputerLoad(L, 64, true, bShow)) ? 1 : 0; } return n; };
+							const bool bLoad = Alarm(0, true) == 0 && Alarm(A9Wear::RadarLink, false) == 0 && Alarm(A9Wear::RadarLink, true) > 1;
+							bool bTrip = true; float FanLo = 99.f, FanHi = 0.f;
+							for (uint32 i = 0; i < 40; ++i) { const A9Wear::FTrip Leg = A9Wear::Trip(i); FanLo = FMath::Min(FanLo, Leg.FanHours); FanHi = FMath::Max(FanHi, Leg.FanHours); bTrip &= Leg.FanHours >= 5.f && Leg.FanHours + 1.f < Leg.DriftHours && Leg.DriftHours < 19.f && A9Wear::Trip(i).FanHours == Leg.FanHours; }
+							X.Check(TEXT("arizalar nedene bagli: radar isisi, bilgisayar yuku, yolculuk asinmasi"), N0 < 0.f && C0 < 0.f && N1 > 20.f && C1 > N1 + 10.f && B1 > C1 && bLoad && bTrip && FanHi - FanLo > 3.f, FString::Printf(TEXT("radar gurultu %.0f s, kesme %.0f, donus %.0f | 1202 %d | fan %.1f-%.1f sa"), N1, C1, B1, bLoad ? 1 : 0, FanLo, FanHi));
+						}
 						FString GrowText; const bool bGrowOk = A9Crew::GrowthTest(GrowText);
 						X.Check(TEXT("ekip gelisimi: kurs, usta, deneyim, tazelik, sertifika, yedek"), bGrowOk, GrowText);
 						{

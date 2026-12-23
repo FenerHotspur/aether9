@@ -4,6 +4,7 @@
 #include "Moonbase/A9BaseSite.h"
 
 #include "Camera/PlayerCameraManager.h"
+#include "Crew/A9CrewGrowth.h"
 #include "EngineUtils.h"
 #include "Expedition/A9SurfaceAstronaut.h"
 #include "GameFramework/PlayerController.h"
@@ -38,6 +39,15 @@ namespace
 			  TEXT("Tomas: In one sixth gravity my knees are twenty years old. The rest of me is not."), TEXT("Tomas: If Mira says she is fine, tell me at once.") },
 			{ TEXT("Ines: Walk around that one, please. It has been lying there for three billion years."), TEXT("Ines: Grey, you say. There are eleven greys here. I have named them."), TEXT("Ines: I found a boot print next to my best sample. Size forty four. Yours?"),
 			  TEXT("Ines: Listen. Nothing. I never get used to it, and I hope I never do."), TEXT("Ines: If you see a flash on the plain, mark the direction. New crater, new rocks.") } };
+		return L[FMath::Clamp(Who, 0, 2)];
+	}
+	// Oyuncunun seçtiği kişiler: yalnız işe dair, kimsenin geçmişini uydurmaz.
+	const TArray<const TCHAR*>& Work(int32 Who)
+	{
+		static const TArray<const TCHAR*> L[3] = {
+			{ TEXT("X: That pump is louder than yesterday. I will open it up."), TEXT("X: I checked the seals. They will hold."), TEXT("X: Bring the tool box when you come back this way.") },
+			{ TEXT("X: Drink before you feel thirsty."), TEXT("X: Come by after your walk. I want to read your dose."), TEXT("X: Sleep is on the plan. Please follow the plan.") },
+			{ TEXT("X: Mark where you pick it up. A rock without a place tells us half."), TEXT("X: These grains were glass once."), TEXT("X: The next good rock is always a little further out.") } };
 		return L[FMath::Clamp(Who, 0, 2)];
 	}
 }
@@ -85,7 +95,7 @@ void AA9BaseSite::TickCrew(float Dt)
 			C.Man->SetPose(AA9CrewMember::EPose::Work);
 			C.At = static_cast<int32>(Home[i]);
 			C.Stay = FMath::FRandRange(14.f, 30.f);
-			UE_LOG(LogA9Crew, Display, TEXT("[A9] Ekip: %s üste (%s)"), AA9CrewMember::NameOf(i), AA9CrewMember::JobOf(i));
+			UE_LOG(LogA9Crew, Display, TEXT("[A9] Ekip: %s üste (%s)"), *CrewName(i), AA9CrewMember::JobOf(i));
 		}
 		AA9CrewMember* M = C.Man;
 		const FVector Him = M->GetActorLocation();
@@ -106,7 +116,7 @@ void AA9BaseSite::TickCrew(float Dt)
 			Tell(CrewWords(i), 6.5f);
 		}
 		// Doktor: yedek şişeyle giysi havasını tamamlar.
-		if (i == 1 && Away < 2.6 && Who->GiveAir(Dt * 0.05f) && C.Air <= 0.f) { C.Air = 120.f; Tell(TEXT("Tomas tops up your suit oxygen"), 5.f); }
+		if (i == 1 && Away < 2.6 && Who->GiveAir(Dt * 0.05f) && C.Air <= 0.f) { C.Air = 120.f; Tell(CrewName(1) + TEXT(": ") + TEXT("Topping up your suit oxygen"), 5.f); }
 		C.Air -= Dt;
 		if (C.bTest) { continue; }
 
@@ -121,18 +131,18 @@ void AA9BaseSite::TickCrew(float Dt)
 				if (C.Fix < RepairSeconds * 0.6f) { continue; }
 				C.Fix = 0.f;
 				FString Why;
-				if (A9Base::Service(B, C.At, Why)) { Tell(FString::Printf(TEXT("Mira: %s"), *Why), 6.f); Save(true); }
+				if (A9Base::Service(B, C.At, Why)) { Tell(CrewName(0) + TEXT(": ") + Why, 6.f); Save(true); }
 			}
 			else if (i == 0 && B.Buildings[C.At].Fault)
 			{
 				C.Fix += Dt;
 				const TArray<FA9Body>& Bodies = A9LunarMemory::Get().Health.Crew;
-				if (C.Fix > RepairSeconds / (Bodies.IsValidIndex(1) ? A9Health::WorkRate(Bodies[1]) : 1.f))      // yorgun mühendis yavaş çalışır
+				if (C.Fix > RepairSeconds * (1.6f - 0.2f * A9Crew::DutyLevel(EA9CrewPost::Engineer, EA9Skill::Repair, 3)) / (Bodies.IsValidIndex(1) ? A9Health::WorkRate(Bodies[1]) : 1.f))      // yorgun mühendis yavaş çalışır
 				{
 					C.Fix = 0.f;
 					FString Why;
 					const FString Was = A9Base::FaultText(B.Buildings[C.At].Fault);
-					if (A9Base::Repair(B, C.At, Why)) { Tell(FString::Printf(TEXT("Mira repaired %s: %s"), A9Base::Buildings()[C.At].Code, *Was), 7.f); Save(true); UE_LOG(LogA9Crew, Display, TEXT("[A9] Ekip: Mira onardı, %s"), A9Base::Buildings()[C.At].Code); }
+					if (A9Base::Repair(B, C.At, Why)) { Tell(FString::Printf(TEXT("%s: %s works again"), *CrewName(0), A9Base::Buildings()[C.At].Code), 7.f); A9Crew::BaseWork(EA9CrewDeed::Fault, 1); Save(true); UE_LOG(LogA9Crew, Display, TEXT("[A9] Ekip: %s onardı, %s (%s)"), *CrewName(0), A9Base::Buildings()[C.At].Code, *Was); }
 					else { C.Stay = 0.f; C.NoParts = 60.f; }
 				}
 				if (C.Stay > 0.f || C.Fix > 0.f) { continue; }
@@ -140,7 +150,7 @@ void AA9BaseSite::TickCrew(float Dt)
 			else { C.Fix = 0.f; }
 		}
 		// Jeolog arazideyken bilim azar azar birikir.
-		if (i == 2 && C.At < 0) { B.Science += Dt * 0.004f; }
+		if (i == 2 && C.At < 0) { B.Science += Dt * 0.004f * (0.4f + 0.2f * A9Crew::DutyLevel(EA9CrewPost::Science, EA9Skill::Science, 3)); }
 		C.Stay -= Dt;
 		C.NoParts -= Dt;
 		int32 Job = -1;
@@ -188,8 +198,28 @@ void AA9BaseSite::CrewNext(int32 i, int32 Job)
 	C.Man->GoTo(W, Yaw);
 }
 
+FString AA9BaseSite::CrewName(int32 i, bool* bChosen) const
+{
+	static const EA9CrewPost Post[3] = { EA9CrewPost::Engineer, EA9CrewPost::Medical, EA9CrewPost::Science };
+	const FString N = A9Crew::OnDuty(Post[FMath::Clamp(i, 0, 2)]);
+	// İki görevi üstlenen kişi üste bir yerde durur; öteki işi üssün kendi insanı yapar.
+	bool bTwice = false;
+	for (int32 k = 0; k < i; ++k) { bTwice |= A9Crew::OnDuty(Post[k]) == N; }
+	const bool bMine = !N.IsEmpty() && !bTwice;
+	if (bChosen) { *bChosen = bMine; }
+	return bMine ? N : FString(i == 0 ? TEXT("Mira") : (i == 1 ? TEXT("Tomas") : TEXT("Ines")));
+}
+
 /** Söz: önce olan bitene dair, yoksa kendine özgü bir şey. */
 FString AA9BaseSite::CrewWords(int32 i)
+{
+	bool bChosen = false;
+	const FString Name = CrewName(i, &bChosen);
+	FString Said = CrewTalk(i, bChosen), Head, Rest;
+	return Said.Split(TEXT(": "), &Head, &Rest) ? Name + TEXT(": ") + Rest : Said;
+}
+
+FString AA9BaseSite::CrewTalk(int32 i, bool bChosen)
 {
 	const FA9BaseRecord& B = Rec();
 	FCrew& C = Crew[i];
@@ -197,6 +227,7 @@ FString AA9BaseSite::CrewWords(int32 i)
 	if (!C.bMet)
 	{
 		C.bMet = true;
+		if (bChosen) { return i == 0 ? TEXT("X: Good to see you down here. The machines are mine to look after.") : (i == 1 ? TEXT("X: Stand close if your air runs low. I carry a spare.") : TEXT("X: I will be out on the plain most days. Wave, and I will wave back.")); }
 		return i == 0 ? TEXT("Mira: Mira Solberg, engineer. If something breaks, I am already walking.") : (i == 1 ? TEXT("Tomas: Tomas Okafor, doctor. Stand close if your air runs low. I carry a spare.") : TEXT("Ines: Ines Duarte, geologist. I will be out on the plain most days. Wave, and I will wave back."));
 	}
 	if (!C.bLanding && R.Sites.Num() && R.Sites.Last().TouchdownMs > 0.f)
@@ -209,7 +240,7 @@ FString AA9BaseSite::CrewWords(int32 i)
 	if (i == 0) { for (int32 k = 0; k < A9Base::N; ++k) { if (B.Buildings[k].Fault) { return B.Parts < 1.f ? FString::Printf(TEXT("Mira: %s is down and the parts shelf is empty. Order some, would you?"), A9Base::Buildings()[k].Code) : FString::Printf(TEXT("Mira: %s is acting up. I am on it."), A9Base::Buildings()[k].Code); } } }
 	if (i == 1 && B.Oxygen < 12.f) { return TEXT("Tomas: Oxygen stock is low. I would like that fixed before I start to count breaths."); }
 	if (i == 1 && A9Base::FoodDays(B) < 4.f) { return TEXT("Tomas: We are down to the lentils. Morale is a medical matter."); }
-	const TArray<const TCHAR*>& L = Small(i);
+	const TArray<const TCHAR*>& L = bChosen ? Work(i) : Small(i);
 	C.Line = (C.Line + 1 + FMath::RandHelper(L.Num() - 1)) % L.Num();
 	return L[C.Line];
 }

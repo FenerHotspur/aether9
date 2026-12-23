@@ -82,6 +82,9 @@ private:
 	void TickCrew(float Dt);
 	void CrewNext(int32 I, int32 Job);
 	FString CrewWords(int32 I);
+	FString CrewTalk(int32 I, bool bChosen);
+	/** Sertifikalı ekipte bu işi yapan kişi (soyadı); yoksa üssün kendi insanı. */
+	FString CrewName(int32 I, bool* bChosen = nullptr) const;
 	void EndCrew();
 	FCrew Crew[3];
 	float CrewQuiet = 6.f;

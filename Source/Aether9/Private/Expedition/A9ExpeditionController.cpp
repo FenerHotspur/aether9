@@ -20,6 +20,7 @@
 #include "HAL/IConsoleManager.h"
 #include "Living/A9LivingMoon.h"
 #include "Living/A9LunarMemory.h"
+#include "Mission/A9FlightLog.h"
 #include "Mission/A9LandingGuideSubsystem.h"
 #include "Mission/A9MissionProgram.h"
 #include "Mission/A9StoryLoopSubsystem.h"
@@ -284,6 +285,8 @@ void AA9ExpeditionController::SetPhase(EA9ExPhase New)
 			Sim.DropStage();
 		}
 		bBusFault = bBusDone = bCorrected = bCorrecting = bCommFault = bCommDone = false;
+		Trip = A9Wear::Trip(static_cast<uint32>(FMath::RoundToInt(A9FlightLog::GetStat(TEXT("Launches")))));      // yeniden denenen uçuş aynı araçtır
+		FanSign = FanWait = 0.f; bFanOff = false;
 		if (Old != EA9ExPhase::Complete && RocketParts.Num() > 3) { DropPart(RocketParts[2], FVector(0, 0, -260.0), FRotator(2, 0, 1)); DropPart(RocketParts[3], FVector(0, 0, -180.0), FRotator(-3, 0, 4)); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kademe"), 0.8f); }
 		else { BuildCruise(true); }
 		SecoTime = Sim.Time;
@@ -497,8 +500,9 @@ void AA9ExpeditionController::TickBody()
 
 void AA9ExpeditionController::InjectFault(const FString& Name)
 {
-	if (Name == TEXT("bus") && (Phase == EA9ExPhase::Outbound || Phase == EA9ExPhase::Inbound)) { bBusDone = false; bBusFault = false; SecoTime = Sim.Time - 9.0 * 3600.0; }
-	else if (Name == TEXT("telsiz") && Phase == EA9ExPhase::Outbound) { bBusDone = true; bCommDone = false; SecoTime = Sim.Time - 15.0 * 3600.0; }
+	if (Name == TEXT("bus") && (Phase == EA9ExPhase::Outbound || Phase == EA9ExPhase::Inbound)) { bBusDone = false; bBusFault = false; FanSign = 1.f; FanWait = 0.5f; SecoTime = Sim.Time - 12.5 * 3600.0; }
+	else if (Name == TEXT("fan") && Phase == EA9ExPhase::Outbound) { bBusDone = bBusFault = bFanOff = false; FanSign = FanWait = 0.f; SecoTime = Sim.Time - (Trip.FanHours - 0.9) * 3600.0; }
+	else if (Name == TEXT("telsiz") && Phase == EA9ExPhase::Outbound) { bBusDone = true; bCommDone = false; SecoTime = Sim.Time - 18.5 * 3600.0; }
 	else if (Name == TEXT("sapma")) { Sim.Impulse(Sim.V, 4.0); }
 }
 
@@ -741,9 +745,42 @@ void AA9ExpeditionController::TickCoast(float Dt, FLines& Out)
 	Out.L2 = FString::Printf(TEXT("EARTH %s   MOON %s"), *Km(Sim.EarthAltitude()), *Km(Sim.MoonAltitude()));
 	Out.L3 = FString::Printf(TEXT("%s   BATT %.0f%%   O2 %.0f%%"), *Kms(Sim.V.Len()), R.Battery * 100.f, R.Oxygen * 100.f);
 
-	// ---- Arıza: bara B düşer. Gerçek şalter kapanır; oyuncu yeniden açar.
+	// ---- Fanın yatağı aşınır: önce akım artar. Yedek fana geçen oyuncu sigortayı hiç attırmaz.
+	const double FanAt = Trip.FanHours * 3600.0;
+	if (bOut && !bBusDone && !bBusFault && Since > FanAt - 1.0 * 3600.0 && FanSign < FanWait + 0.01f)
+	{
+		ABaseCockpitSwitch* Air = UA9MissionProgram::FindSwitch(Craft.Get(), TEXT("CabinO2Recirc"));
+		if (FanWait <= 0.f)
+		{
+			FanWait = A9Crew::NoticeSeconds();
+			FanName = A9Crew::OnDuty(EA9CrewPost::Engineer);
+			SetCinematicView(false);
+			PlayOne(TEXT("/Game/_Project/Audio/A9/SW_A9_UyariTonu"), 0.4f, 0.7f);
+			UE_LOG(LogA9Expedition, Display, TEXT("[A9] Belirti: fan 1'in akımı artıyor (%.1f saat), bildiren %s, süre %.0f s"), Since / 3600.0, FanName.IsEmpty() ? TEXT("gösterge") : *FanName, FanWait);
+		}
+		FanSign += Dt;
+		Warp = 1.0;
+		Advance(Dt);
+		if (Air && !Air->GetPosition()) { bFanOff = true; }
+		if (Air && bFanOff && Air->GetPosition())
+		{
+			bBusDone = true; ++R.FaultsHandled;
+			Say(TEXT("EX_BusOk"));
+			UE_LOG(LogA9Expedition, Display, TEXT("[A9] Yedek fana geçildi, sigorta atmadı (%.0f s)"), FanSign);
+			return;
+		}
+		if (FanSign >= FanWait && bFanOff) { FanWait += Dt; }      // şalter kapalıyken fan durur: süre işlemez
+		Out.L1 = FanName.IsEmpty() ? FString(TEXT("FAN 1 DRAWS TOO MUCH CURRENT")) : FanName.ToUpper() + TEXT(": FAN 1 DRAWS TOO MUCH CURRENT");
+		Out.L2 = Aether9CVars::GetRealism() >= 2 ? FString() : FString(bFanOff ? TEXT("CABIN O2 RECIRC ON: FAN 2") : TEXT("CABIN O2 RECIRC OFF, THEN ON: FAN 2"));
+		Out.L3 = TEXT("OR WAIT: THE BREAKER WILL OPEN");
+		if (Air && Aether9CVars::GetRealism() < 2) { Out.Arrow = PointAt(Air); }
+		Out.Color = ExAmber;
+		return;
+	}
+
+	// ---- Arıza: bara B aşırı akımdan düşer. Gerçek şalter kapanır; oyuncu yeniden açar.
 	ABaseCockpitSwitch* BusB = UA9MissionProgram::FindSwitch(Craft.Get(), TEXT("MainBusB"));
-	if (bOut && !bBusDone && !bBusFault && Since > 8.0 * 3600.0 && BusB)
+	if (bOut && !bBusDone && !bBusFault && Since > FanAt && BusB)
 	{
 		bBusFault = true;
 		BusTime = 0.f;
@@ -824,8 +861,8 @@ void AA9ExpeditionController::TickCoast(float Dt, FLines& Out)
 	// ---- Seyir
 	const double Fast = bHurry ? 14000.0 : 3600.0;
 	double Next = 1.0e9;
-	if (bOut && !bBusDone && BusB) { Next = 8.0 * 3600.0 - Since; }
-	else if (bOut && !bCommDone) { Next = 14.0 * 3600.0 - Since; }
+	if (bOut && !bBusDone && BusB) { Next = (FanWait > 0.f ? FanAt : FanAt - 1.0 * 3600.0) - Since; }
+	else if (bOut && !bCommDone) { Next = Trip.DriftHours * 3600.0 - Since; }
 	else if (!bCorrected) { Next = FixAt - Since; }
 	else if (bOut) { Next = Predict.PeriluneTime - Lead - 95.0; }
 	Warp = PhaseTime < 9.f && !bCorrected ? 20.0 : FMath::Clamp(FMath::Max(Next, 0.0) / 1.1, 15.0, Fast);
@@ -1106,10 +1143,10 @@ bool AA9ExpeditionController::TickAntenna(float Dt, FLines& Out)
 	if (bCommDone) { return false; }
 	if (!bCommFault)
 	{
-		if (Sim.Time - SecoTime < 14.0 * 3600.0) { return false; }
+		if (Sim.Time - SecoTime < Trip.DriftHours * 3600.0) { return false; }
 		bCommFault = true;
 		CommTime = CommHold = 0.f;
-		AttError = FVector2D(17.0, -12.0);
+		AttError = FVector2D(Trip.DriftX, Trip.DriftY);      // cayrolar saatlerce yavaşça sapar; anten huzmesi Dünya'dan çıkar
 		SetCinematicView(false);
 		PlayOne(TEXT("/Game/_Project/Audio/A9/SW_A9_UyariTonu"), 0.6f, 0.8f);
 		Say(TEXT("EX_CommCrew"), true);

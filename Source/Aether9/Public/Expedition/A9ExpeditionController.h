@@ -13,6 +13,7 @@
 #include "Expedition/A9ExpeditionSave.h"
 #include "Expedition/A9TrajectorySimulation.h"
 #include "GameFramework/Actor.h"
+#include "Spacecraft/A9CraftWear.h"
 #include "A9ExpeditionController.generated.h"
 
 DECLARE_LOG_CATEGORY_EXTERN(LogA9Expedition, Log, All);
@@ -223,6 +224,11 @@ private:
 	float StageCoast = -1.f;
 	bool bBusFault = false, bBusDone = false, bCorrecting = false, bCorrected = false, bVented = false;
 	float BusTime = 0.f;
+	/** Bu aracın aşınması ve fanın belirtisi. */
+	A9Wear::FTrip Trip;
+	float FanSign = 0.f, FanWait = 0.f;
+	bool bFanOff = false;
+	FString FanName;
 	/** Telsiz kesintisi: anten Dünya'dan sapar; oyuncu çubukla geri çevirir. */
 	bool bCommFault = false, bCommDone = false;
 	float CommTime = 0.f, CommHold = 0.f;

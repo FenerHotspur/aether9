@@ -30,6 +30,9 @@ public:
 	bool Begin(AA9BaseSite* InSite, bool bJoin);
 	void Leave();
 	bool IsOpen() const { return bOpen; }
+	/** Geminin içi: uçuş güvertesi, geçit, yemek odası. Ön iki parça birleşince girilir. */
+	bool CanBoard() const;
+	void Board(bool bIn);
 	/** Test: durum | bak <x> <y> <z> <hx> <hy> <hz> [fov] | it <x> <y> <z> | pilot | hedef 0|1 */
 	FString Debug(const TArray<FString>& Args);
 
@@ -40,6 +43,8 @@ private:
 	void ShowParts();
 	void Keys(float Dt);
 	void Sky();
+	void Cabin(float Dt);
+	static bool Free(const FVector& P);
 	void Stay(FVector& P, FVector& V) const;
 	void Say(const FString& A, const FString& Second, float Seconds);
 	void Sound(const TCHAR* Path, float Volume, float Pitch = 1.f) const;
@@ -55,12 +60,17 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> Params;
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Note;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Rooms;
+	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Air;
 	TWeakObjectPtr<AA9BaseSite> Site;
 	TWeakObjectPtr<AActor> Before;
 	TArray<TWeakObjectPtr<AActor>> Hidden;
 
 	bool bOpen = false, bJoining = false, bTarget = false, bFixed = false, bPilot = false;
 	FVector SunL = FVector::UpVector, EarthL = FVector::ForwardVector;
+	bool bInside = false;
+	int32 Page = 0;
+	FVector HeadP = FVector::ZeroVector, HeadV = FVector::ZeroVector;   // cm, odanın ekseninde
 	FVector PodP = FVector::ZeroVector, PodV = FVector::ZeroVector;   // m, gemi ekseninde
 	float Yaw = 0.f, Pitch = 0.f, Clock = 0.f, NoteLeft = 0.f, Puff = 0.f, TestLeft = 0.f;
 	FVector TestGo = FVector::ZeroVector;

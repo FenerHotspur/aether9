@@ -192,3 +192,57 @@ if ON:
     SC.cycles.samples = 40; SC.cycles.use_denoising = True; SC.render.resolution_x, SC.render.resolution_y = 1280, 720; SC.view_settings.view_transform = 'AgX'; SC.view_settings.exposure = .4
     for ad, p, h, f in (('guverte', (.45, -.35, .32), (4.4, .15, .02), 78), ('yemek', (-1.75, -.55, .48), (-6.2, .10, -.18), 80), ('gecit', (-6.6, .75, .45), (-1.2, -.15, .02), 74), ('koltuk', (3.05, .62, .20), (4.5, .10, .05), 80)):
         c = bpy.data.cameras.new(ad); c.lens_unit = 'FOV'; c.angle = math.radians(f); c.clip_start = .02; o = bpy.data.objects.new(ad, c); bpy.context.collection.objects.link(o); o.location = p; o.rotation_euler = (Vector(h)-Vector(p)).to_track_quat('-Z', 'Y').to_euler(); SC.camera = o; SC.render.filepath = '/tmp/iv_'+ad+'.png'; bpy.ops.render.render(write_still=True)
+
+# ================================================================ pişirme ve dışa aktarma (onizle yoksa): kabuk ışık haritası, küçük eşya köşe başına (UV1 = karekök ışık, sıcaklık)
+if not ON:   # PISIR
+    import time, json, numpy as np, bmesh, cv2
+    BOY, UST = 2048, 4.0; SC = bpy.context.scene; SC.render.engine = 'CYCLES'; SC.cycles.device = 'CPU'
+    RENK = {KREM: (.74, .69, .58), BEYAZ: (.80, .79, .75), ALU: (.42, .42, .41), KOYU: (.030, .030, .032), MAVI: (.035, .10, .26), KUMAS: (.20, .17, .12), EKR: (.02, .05, .03), KIR: (.42, .025, .018), AHSAP: (.33, .17, .075), TUR: (.62, .20, .035), 'IV_Foto': (.16, .16, .17), 'IV_Yaprak': (.07, .20, .05), CAM: (.01, .012, .02)}
+    w = bpy.data.worlds.new('w'); SC.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0, 0, 0, 1)
+    for m in bpy.data.materials:
+        m.use_nodes = True; N = m.node_tree; N.nodes.clear(); o = N.nodes.new('ShaderNodeOutputMaterial')
+        if m.name in (ISIK, SICAK): b = N.nodes.new('ShaderNodeEmission'); b.inputs[0].default_value = (1., .93, .82, 1) if m.name == ISIK else (1., .62, .30, 1); b.inputs[1].default_value = 9. if m.name == ISIK else 110.
+        else: b = N.nodes.new('ShaderNodeBsdfDiffuse'); b.inputs[0].default_value = (*RENK.get(m.name, (.5, .5, .5)), 1)
+        N.links.new(b.outputs[0], o.inputs[0])
+    def ad0(o): return o.data.materials[0].name if o.data.materials else ''
+    CAMLAR = [o for o in TUM if ad0(o) == CAM]; KAL = [o for o in TUM if o not in CAMLAR]
+    BUYUK = [o for o in KAL if max((p.area*o.matrix_world.to_scale()[0]**2 for p in o.data.polygons), default=0) > .02]; KUCUK = [o for o in KAL if o not in BUYUK]
+    def birles(L, ad):
+        for o in L:
+            for i, u in enumerate(list(o.data.uv_layers)):
+                if i: o.data.uv_layers.remove(u)
+            if not o.data.uv_layers: o.data.uv_layers.new(name='UV0')
+            o.data.uv_layers[0].name = 'UV0'
+        [o.select_set(False) for o in bpy.context.selected_objects]; [o.select_set(True) for o in L]; bpy.context.view_layer.objects.active = L[0]; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True); bpy.ops.object.join(); o = bpy.context.object; o.name = ad; o.data.name = ad; return o
+    # Açık levhalar odaya, kapalı cisimler dışa bakar: birleştirmeden önce parça parça düzeltilir.
+    def yonlendir(o):
+        b = bmesh.new(); b.from_mesh(o.data); acik = any(len(e.link_faces) == 1 for e in b.edges); M = o.matrix_world
+        if not acik: bmesh.ops.recalc_face_normals(b, faces=b.faces[:])
+        else:
+            bmesh.ops.recalc_face_normals(b, faces=b.faces[:]); q = 0.
+            for f in b.faces:
+                c = M @ f.calc_center_median(); ic = Vector((max(.6, min(4., c.x)) if c.x > 0 else (max(-1.5, min(-.1, c.x)) if c.x > -1.6 else max(-6.6, min(-2.2, c.x))), 0, 0)); q += (M.to_3x3() @ f.normal).normalized().dot((ic-c).normalized())*f.calc_area()
+            if q < 0: bmesh.ops.reverse_faces(b, faces=b.faces[:])
+        b.to_mesh(o.data); b.free()
+    [yonlendir(o) for o in KAL]
+    kb = birles(BUYUK, 'SM_IV_Kabuk'); es = birles(KUCUK, 'SM_IV_Esya'); cm = birles(CAMLAR, 'SM_IV_Cam')
+    bpy.data.objects['SM_IV_Cam'].hide_render = True
+    print('kabuk', len(kb.data.polygons), 'eşya', len(es.data.vertices)); os.makedirs(OUT+'/Ic/Dokular', exist_ok=True); os.makedirs(OUT+'/Ic/Modeller', exist_ok=True)
+    [o.select_set(False) for o in bpy.context.selected_objects]; kb.select_set(True); bpy.context.view_layer.objects.active = kb
+    l1 = kb.data.uv_layers.new(name='UV1'); kb.data.uv_layers.active = l1; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=1.05, island_margin=3/BOY, area_weight=.4, correct_aspect=True, scale_to_bounds=False); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(margin=3/BOY, rotate=True); bpy.ops.object.mode_set(mode='OBJECT')
+    im = bpy.data.images.new('isik', BOY, BOY, float_buffer=True, alpha=False)
+    for m in kb.data.materials: n_ = m.node_tree.nodes.new('ShaderNodeTexImage'); n_.image = im; m.node_tree.nodes.active = n_
+    SC.cycles.samples = int(os.environ.get('IV_ORNEK', 40)); SC.cycles.use_denoising = False; SC.cycles.max_bounces = 8; SC.cycles.diffuse_bounces = 8; SC.cycles.sample_clamp_indirect = 4
+    bk = SC.render.bake; bk.use_pass_direct = True; bk.use_pass_indirect = True; bk.use_pass_color = False; bk.margin = 6; bk.margin_type = 'EXTEND'
+    t0 = time.time(); bpy.ops.object.bake(type='DIFFUSE'); print('kabuk pişti %.0f sn' % (time.time()-t0), flush=True)
+    A = np.array(im.pixels[:], dtype=np.float32).reshape(BOY, BOY, -1)[..., :3]; exec(open(os.path.join(BURA, 'a9_ln_suz.py'), encoding='utf-8').read()); suz(A, UST, OUT+'/Ic/Dokular/T_IV_Isik.png'); print('ışık ort %.2f, %%99 %.2f' % (A[A.sum(2) > 0].mean(), np.percentile(A, 99)))
+    ca = es.data.color_attributes.new('isik', 'FLOAT_COLOR', 'POINT'); es.data.color_attributes.active_color = ca; bk.target = 'VERTEX_COLORS'; SC.cycles.samples = int(os.environ.get('IV_ORNEK', 40))*6
+    [o.select_set(False) for o in bpy.context.selected_objects]; es.select_set(True); bpy.context.view_layer.objects.active = es; t0 = time.time(); bpy.ops.object.bake(type='DIFFUSE'); print('eşya pişti %.0f sn' % (time.time()-t0), flush=True)
+    q = np.zeros(len(es.data.vertices)*4, dtype=np.float32); ca.data.foreach_get('color', q); q = q.reshape(-1, 4)[:, :3]; L_ = q @ np.array([.3, .59, .11]); sic = np.clip(q[:, 0]/np.maximum(q[:, 2], 1e-4)-1, 0, 2)/2; E1 = np.clip(np.sqrt(L_/UST), 0, 1)
+    l1 = es.data.uv_layers.new(name='UV1'); vi = np.zeros(len(es.data.loops), dtype=np.int32); es.data.loops.foreach_get('vertex_index', vi); l1.data.foreach_set('uv', np.stack([E1[vi], sic[vi]], 1).astype(np.float32).ravel()); es.data.color_attributes.remove(ca)
+    # eşya malzemeleri ayrı adla: ışığı dokudan değil köşeden okur
+    for i, m in enumerate(es.data.materials): y = m.copy(); y.name = m.name.split('.')[0]+'E'; es.data.materials[i] = y
+    for o in (kb, es, cm):
+        o.hide_render = False; o.data.uv_layers.active_index = 0; [x.select_set(False) for x in bpy.context.selected_objects]; o.select_set(True); bpy.context.view_layer.objects.active = o
+        bpy.ops.export_scene.fbx(filepath=OUT+'/Ic/Modeller/'+o.name+'.fbx', use_selection=True, mesh_smooth_type='FACE', add_leaf_bones=False, bake_anim=False); print(o.name, sum(len(p.vertices)-2 for p in o.data.polygons), [m.name for m in o.data.materials])
+    bpy.ops.wm.save_as_mainfile(filepath='/tmp/iv.blend')

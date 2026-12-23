@@ -51,6 +51,8 @@ namespace A9Talk
 {
 	enum class ENote : uint8 { None, BusALost, BusBLost, PumpStopped, LowFuel, Landing, PieceJoined };
 	AETHER9_API const TCHAR* Name(EA9Speaker S, EA9Tongue T);
+	/** Isınan radar (1 gürültülü, 2 kesildi) ve zorlanan bilgisayar (3) için öğüt. */
+	AETHER9_API FString CraftAdvice(int32 Sign, EA9Tongue T, int32 Help);
 	/** Zorlanan pompa ve aşırı yük için öğüt. Help: 0 yalnız bilgi, 1 ipucu, 2 adım adım. */
 	AETHER9_API FString PumpAdvice(const FA9TalkFacts& F, EA9Tongue T, int32 Help);
 	/** Sözcüklere bakarak dili bulur; emin değilse Fallback. */

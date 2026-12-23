@@ -312,6 +312,23 @@ FString A9Talk::PumpAdvice(const FA9TalkFacts& F, EA9Tongue G, int32 Help)
 	return Say(G, TEXT("We see bus B off line."), TEXT("Vi kan se, at bus B er ude."), TEXT("B barasının düştüğünü görüyoruz."));
 }
 
+FString A9Talk::CraftAdvice(int32 Sign, EA9Tongue G, int32 Help)
+{
+	switch (Sign)
+	{
+	case 1:
+		if (Help <= 0) { return Say(G, TEXT("Your radar heights are jumping."), TEXT("Jeres radarhøjder hopper."), TEXT("Radar yükseklikleriniz zıplıyor.")); }
+		return Help > 1 ? Say(G, TEXT("The radar transmitter is running hot. Turn LANDING RADAR off for half a minute, then on again. Use the window meanwhile."), TEXT("Radarens sender er for varm. Sluk LANDING RADAR i et halvt minut, og tænd den igen. Brug vinduet imens."), TEXT("Radar vericisi ısınıyor. LANDING RADAR şalterini yarım dakika kapatın, sonra açın. Bu sırada pencereye bakın."))
+			: Say(G, TEXT("The radar transmitter is running hot. It needs a rest, or it will switch itself off."), TEXT("Radarens sender er for varm. Den skal have en pause, ellers slukker den selv."), TEXT("Radar vericisi ısınıyor. Dinlenmezse kendini kapatacak."));
+	case 2:
+		return Help > 0 ? Say(G, TEXT("The radar has switched itself off to cool. It comes back by itself. Fly by the window and the clock."), TEXT("Radaren har slukket sig selv for at køle af. Den kommer selv tilbage. Flyv efter vinduet og uret."), TEXT("Radar soğumak için kendini kapattı. Kendiliğinden dönecek. Pencereye ve saate bakarak uçun."))
+			: Say(G, TEXT("We have lost your radar."), TEXT("Vi har mistet jeres radar."), TEXT("Radarınızı göremiyoruz."));
+	default:
+		return Help > 0 ? Say(G, TEXT("The computer has more work than time. Close the extra display, noun 66 or 68. The landing program itself is still running."), TEXT("Computeren har mere arbejde end tid. Luk den ekstra visning, noun 66 eller 68. Selve landingsprogrammet kører stadig."), TEXT("Bilgisayarın işi zamanından çok. Ek ekranı kapatın: noun 66 ya da 68. İniş programı çalışmayı sürdürüyor."))
+			: Say(G, TEXT("We see the program alarm. Stand by."), TEXT("Vi kan se programalarmen. Vent."), TEXT("Program alarmını görüyoruz. Bekleyin."));
+	}
+}
+
 bool A9Talk::SelfTest(FString& Out)
 {
 	struct FCase { const TCHAR* Said; EA9Tongue T; EA9Topic P; EA9Speaker W; };

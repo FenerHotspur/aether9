@@ -68,8 +68,9 @@ private:
 	/** Yanıtı hazırlar: gecikme, seslendirme. Said boşsa soru satırı çizilmez. */
 	void Send(const FA9TalkReply& R, const FA9TalkFacts& F, const FString& Said);
 	/** Sorulmadan: yer telemetride aşırı yük ya da zorlanan pompa gördü. */
-	void Call(EA9Speaker Who, int32 Help);
+	void Call(EA9Speaker Who, int32 Help, int32 Sign = 0);
 	bool bToldTrip = false, bToldPump = false;
+	int32 ToldSign = 0;
 	UShipSystemsComponent* Ship() const;
 
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Voice;

@@ -45,7 +45,7 @@ namespace
 		FA9CrewGrowth& G = Grow(F, P);
 		G.Learned[S] += Gain;
 		G.Used[S] = static_cast<float>(A9Crew::Day(F));
-		if (Flight > 0 && Result > 0) { ++G.Done[S]; }
+		if (Flight != 0 && Result > 0) { ++G.Done[S]; }
 		FA9CrewEvent E;
 		E.Day = G.Used[S]; E.Person = static_cast<uint8>(P); E.Skill = static_cast<uint8>(S); E.Deed = static_cast<uint8>(Deed); E.Result = static_cast<uint8>(Result); E.Gain = Gain; E.Flight = Flight;
 		F.Events.Add(E);
@@ -308,6 +308,42 @@ float A9Crew::BreakerSeconds()
 	const FA9CrewFile* F = File();
 	const int32 P = F ? Flying(*F, static_cast<int32>(EA9CrewPost::Engineer)) : -1;
 	return P < 0 ? 60.f : 90.f - 15.f * Working(*F, P, static_cast<int32>(EA9Skill::Electrical));      // 30-90 sn; ekip yoksa eskisi gibi 60
+}
+
+FString A9Crew::OnDuty(EA9CrewPost Post)
+{
+	const FA9CrewFile* F = File();
+	const int32 P = F ? Flying(*F, static_cast<int32>(Post)) : -1;
+	if (P < 0) { return FString(); }
+	const FString N = People()[P].Name;
+	int32 Gap = INDEX_NONE;
+	return N.FindLastChar(TEXT(' '), Gap) ? N.Mid(Gap + 1) : N;
+}
+
+int32 A9Crew::DutyLevel(EA9CrewPost Post, EA9Skill Skill, int32 Else)
+{
+	const FA9CrewFile* F = File();
+	const int32 P = F ? Flying(*F, static_cast<int32>(Post)) : -1;
+	return P < 0 ? Else : Working(*F, P, static_cast<int32>(Skill));
+}
+
+float A9Crew::NoticeSeconds() { return 25.f + 5.f * DutyLevel(EA9CrewPost::Engineer, EA9Skill::Electrical, 1); }
+
+void A9Crew::BaseWork(EA9CrewDeed Deed, int32 Result)
+{
+	FA9CrewFile* F = File();
+	if (!F || !F->bCertified) { return; }
+	bool bAny = false;
+	for (const FCrewDuty& D : Duties)
+	{
+		const int32 P = D.Deed == Deed ? Flying(*F, static_cast<int32>(D.Post)) : -1;
+		if (P < 0) { continue; }
+		int32 Same = 0;
+		for (const FA9CrewEvent& E : F->Events) { Same += E.Person == P && E.Skill == static_cast<uint8>(D.Skill) && E.Deed == static_cast<uint8>(Deed) && E.Day > Day(*F) - SameWindow ? 1 : 0; }
+		Enter(*F, P, static_cast<int32>(D.Skill), Deed, Result, 4.f * D.Weight / (1.f + 0.35f * Same), -1);
+		bAny = true;
+	}
+	if (bAny) { Changed(); }
 }
 
 bool A9Crew::GrowthTest(FString& Out)

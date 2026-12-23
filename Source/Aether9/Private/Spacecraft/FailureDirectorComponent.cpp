@@ -69,65 +69,35 @@ void UFailureDirectorComponent::ApplyDifficultyToNavigation()
 
 void UFailureDirectorComponent::ArmScenario()
 {
-	Plan.Reset();
 	EventLog.Reset();
 	ScenarioTime = 0.f;
 	bScenarioActive = true;
-	StartAltitude = Guidance ? Guidance->GetAgcAltitude() : 0.f;
-	if (Telemetry && Telemetry->GetTelemetry().TrueAltitude > 0.f)
-	{
-		StartAltitude = Telemetry->GetTelemetry().TrueAltitude;
-	}
+	RadarWas = A9Wear::ERadar::Fine;
+	bTiltFault = false;
+	const uint8 Keep = bForced ? Wear.Weak : 0;
+	const float WarmC = Wear.RadarC;
+	Wear = A9Wear::FLander();
+	Wear.RadarC = WarmC;
+	Wear.Weak = Keep;
+	if (bForced || Difficulty == EA9Difficulty::Training) { return; }
 
-	if (!bRandomFailures || Difficulty == EA9Difficulty::Training)
+	TArray<uint8> Parts = { A9Wear::RadarSet, A9Wear::Injector, A9Wear::RadarLink };
+	if (Difficulty == EA9Difficulty::Apollo) { Parts.Add(A9Wear::Pump); }
+	for (int32 n = Difficulty == EA9Difficulty::Apollo ? 2 : 1; n > 0; --n)
 	{
-		return;
+		const int32 Pick = Rng.RandRange(0, Parts.Num() - 1);
+		Wear.Weak |= Parts[Pick];
+		Parts.RemoveAt(Pick);
 	}
-
-	TArray<EA9Failure> Pool = { EA9Failure::RadarDropout, EA9Failure::RadarBias, EA9Failure::RadarNoise,
-		EA9Failure::PartialThrustLoss, EA9Failure::ProgramAlarm1202 };
-	int32 Count = 1;
-	if (Difficulty == EA9Difficulty::Apollo)
-	{
-		Pool.Append({ EA9Failure::RadarLoss, EA9Failure::BusATrip, EA9Failure::BusBTrip });
-		Count = Rng.RandRange(2, 3);
-	}
-
-	const float HighGate = Guidance ? Guidance->GetHighGateAltitude() : 500.f;
-	const float LowGate = Guidance ? Guidance->GetLowGateAltitude() : 150.f;
-	for (int32 Index = 0; Index < Count && Pool.Num() > 0; ++Index)
-	{
-		const int32 Pick = Rng.RandRange(0, Pool.Num() - 1);
-		FPlannedFailure Planned;
-		Planned.Type = Pool[Pick];
-		Pool.RemoveAt(Pick);
-
-		// Yarısı P63'te (başlangıç ile yüksek kapı arası), yarısı P64'te (yüksek ile alçak kapı arası).
-		const bool bP63 = Rng.FRand() < 0.5f && StartAltitude > HighGate + 30.f;
-		Planned.Program = bP63 ? 63 : 64;
-		Planned.TriggerAltitude = bP63
-			? Rng.FRandRange(HighGate + 10.f, FMath::Max(HighGate + 20.f, StartAltitude - 20.f))
-			: Rng.FRandRange(LowGate + 20.f, FMath::Max(LowGate + 30.f, HighGate - 20.f));
-		Plan.Add(Planned);
-	}
-	UE_LOG(LogTemp, Log, TEXT("Aether9 arıza planı: %s"), *DescribePlan());
+	UE_LOG(LogTemp, Log, TEXT("Aether9 aracın durumu: %s"), *DescribePlan());
 }
 
 FString UFailureDirectorComponent::DescribePlan() const
 {
-	FString Out;
-	const UEnum* Enum = StaticEnum<EA9Failure>();
-	for (const FPlannedFailure& Planned : Plan)
-	{
-		Out += FString::Printf(TEXT("%s@P%d<%.0fm%s; "), *Enum->GetNameStringByValue(static_cast<int64>(Planned.Type)),
-			Planned.Program, Planned.TriggerAltitude, Planned.bFired ? TEXT(" (oldu)") : TEXT(""));
-	}
-	return Out.IsEmpty() ? TEXT("-") : Out;
-}
-
-bool UFailureDirectorComponent::HasFired(EA9Failure Failure) const
-{
-	return EventLog.ContainsByPredicate([Failure](const FA9FailureEvent& Event) { return Event.Type == Failure; });
+	return FString::Printf(TEXT("zayıf:%s%s%s%s%s | radar %.0f C, bilgisayar yükü %.2f, püskürtücü %.1f"),
+		(Wear.Weak & A9Wear::RadarSet) ? TEXT(" radar") : TEXT(""), (Wear.Weak & A9Wear::Injector) ? TEXT(" püskürtücü") : TEXT(""),
+		(Wear.Weak & A9Wear::RadarLink) ? TEXT(" radar arayüzü") : TEXT(""), (Wear.Weak & A9Wear::Pump) ? TEXT(" pompa") : TEXT(""), Wear.Weak ? TEXT("") : TEXT(" yok"),
+		Wear.RadarC, Load, Wear.Rough);
 }
 
 // ---------------------------------------------------------------------------
@@ -185,8 +155,11 @@ void UFailureDirectorComponent::TriggerFailure(EA9Failure Failure, float Magnitu
 
 void UFailureDirectorComponent::ClearAllFailures()
 {
-	Plan.Reset();
 	bScenarioActive = false;
+	bForced = bTiltFault = false;
+	Wear = A9Wear::FLander();
+	RadarWas = A9Wear::ERadar::Fine;
+	Load = 0.f;
 	if (Telemetry) { Telemetry->ClearRadarFault(); }
 	if (Flight) { Flight->SetThrustScale(1.f); }
 }
@@ -212,7 +185,7 @@ void UFailureDirectorComponent::TickComponent(float DeltaTime, ELevelTick TickTy
 	}
 	LastProgram = Program;
 
-	const bool bDescending = Program == 63 || Program == 64;
+	const bool bDescending = Program == 63 || Program == 64 || Program == 66;
 	if (!bScenarioActive || !bDescending || DeltaTime <= 0.f)
 	{
 		PrevThrottle = 0.f;
@@ -220,49 +193,50 @@ void UFailureDirectorComponent::TickComponent(float DeltaTime, ELevelTick TickTy
 	}
 	ScenarioTime += DeltaTime;
 
-	// ---- Zamanlanmış arızalar: bilgisayarın irtifası kapıyı geçince ----
-	const float AgcAlt = Guidance->GetAgcAltitude();
-	for (FPlannedFailure& Planned : Plan)
-	{
-		if (!Planned.bFired && Program >= Planned.Program && Guidance->IsNavigationValid() && AgcAlt < Planned.TriggerAltitude)
-		{
-			Planned.bFired = true;
-			TriggerFailure(Planned.Type, -1.f, -1.f, TEXT("planlı"));
-		}
-	}
+	if (Difficulty == EA9Difficulty::Training && !bForced) { return; }
 
-	if (!bConditionalFailures || Difficulty == EA9Difficulty::Training)
-	{
-		return;
-	}
-
-	// ---- Koşullu: sert gaz -> yanma kararsızlığı ----
 	const ASpacecraftActor* Craft = Cast<ASpacecraftActor>(GetOwner());
 	const float Throttle = Craft ? Craft->GetThrottleLever() : 0.f;
 	const float ThrottleRate = FMath::Abs(Throttle - PrevThrottle) / DeltaTime;
 	PrevThrottle = Throttle;
-	if (Flight && Flight->GetThrustScale() >= 0.99f && ThrottleRate > HardThrottleRate
-		&& Rng.FRand() < HardThrottleFailureChancePerSecond * DeltaTime * (ThrottleRate / HardThrottleRate))
+
+	// ---- Püskürtücü: sert ve sık gaz yıpratır ----
+	if (Flight && Flight->GetThrustScale() >= 0.99f && A9Wear::StepInjector(Wear, DeltaTime, ThrottleRate, HardThrottleRate) >= 1.f)
 	{
-		TriggerFailure(EA9Failure::PartialThrustLoss, -1.f, -1.f, TEXT("sert gaz: yanma kararsızlığı"));
+		Wear.Rough = 0.f;
+		TriggerFailure(EA9Failure::PartialThrustLoss, -1.f, -1.f, TEXT("sert gaz püskürtücüyü yıprattı"));
 	}
 
-	// ---- Koşullu: P64'te radar katılırken ağır izleme -> 1202 ----
-	const int32 Monitored = Guidance->GetMonitoredNoun();
-	if (Program == 64 && Guidance->IsRadarIncorporationEnabled() && (Monitored == 66 || Monitored == 68)
-		&& !Guidance->IsProgramAlarmActive() && !HasFired(EA9Failure::ProgramAlarm1202)
-		&& Rng.FRand() < ExecutiveOverloadChancePerSecond * DeltaTime)
+	// ---- Bilgisayar: çalınan zaman + ek ekran = 1202 ----
+	const int32 Shown = Guidance->GetMonitoredNoun();
+	const bool bRadarUsed = Guidance->IsRadarIncorporationEnabled() && Telemetry && Telemetry->GetTelemetry().bRadarLock;
+	Load = A9Wear::ComputerLoad(Wear, Program, bRadarUsed, Shown == 66 || Shown == 68);
+	if (A9Wear::StepComputer(Wear, DeltaTime, Load) && !Guidance->IsProgramAlarmActive())
 	{
-		TriggerFailure(EA9Failure::ProgramAlarm1202, -1.f, -1.f, TEXT("yürütücü aşırı yükü (radar + izleme)"));
+		TriggerFailure(EA9Failure::ProgramAlarm1202, -1.f, -1.f, TEXT("bilgisayar aşırı yükü: radar arayüzü zaman çalıyor, ek ekran açık"));
 	}
 
-	// ---- Koşullu: alçakta arazi yansıması ----
-	if (Telemetry && Telemetry->GetRadarFault() == ERadarFault::None && !HasFired(EA9Failure::RadarDropout))
+	// ---- Pompa yatağı: bir süre çalışınca akımı artar ----
+	if ((Wear.Weak & A9Wear::Pump) && Systems && Systems->GetState().bO2PumpRunning)
 	{
-		const float TrueAlt = Telemetry->GetTelemetry().TrueAltitude;
-		if (TrueAlt > 0.f && TrueAlt < TerrainMultipathAltitudeM && Rng.FRand() < TerrainMultipathChancePerSecond * DeltaTime)
-		{
-			TriggerFailure(EA9Failure::RadarDropout, -1.f, Rng.FRandRange(6.f, 14.f), TEXT("arazi yansıması"));
-		}
+		const float Was = Wear.PumpTime;
+		Wear.PumpTime += DeltaTime;
+		if (Was < A9Wear::PumpSeconds && Wear.PumpTime >= A9Wear::PumpSeconds) { TriggerFailure(EA9Failure::BusBTrip, -1.f, -1.f, TEXT("pompa yatağı aşındı")); }
 	}
+
+	// ---- Radar: ısı ve eğim. Görevin kendi radar arızasına dokunmaz ----
+	if (!Telemetry || !Systems) { return; }
+	const FSpacecraftTelemetry& T = Telemetry->GetTelemetry();
+	const A9Wear::ERadar Now = A9Wear::StepRadar(Wear, DeltaTime, Telemetry->IsRadarPowered(), Systems->GetState().HullTempC);
+	const bool bTilt = A9Wear::StepTilt(Wear, DeltaTime, FMath::Max(FMath::Abs(T.PitchDeg), FMath::Abs(T.RollDeg)), T.TrueAltitude, TerrainMultipathAltitudeM);
+	if (Now == RadarWas && bTilt == bTiltFault) { return; }
+	const bool bMine = RadarWas != A9Wear::ERadar::Fine || bTiltFault || Telemetry->GetRadarFault() == ERadarFault::None;
+	const A9Wear::ERadar Before = RadarWas;
+	RadarWas = Now;
+	bTiltFault = bTilt;
+	if (!bMine) { return; }
+	if (Now == A9Wear::ERadar::Cut) { TriggerFailure(EA9Failure::RadarLoss, 0.f, 0.f, TEXT("radar vericisi aşırı ısındı, koruma kesti")); }
+	else if (bTilt) { TriggerFailure(EA9Failure::RadarDropout, 0.f, 0.f, TEXT("yatık uçuş: huzme tepelere bakıyor")); }
+	else if (Now == A9Wear::ERadar::Noisy) { TriggerFailure(EA9Failure::RadarNoise, 0.5f, 0.f, TEXT("radar vericisi ısınıyor")); }
+	else { Telemetry->ClearRadarFault(); UE_LOG(LogTemp, Display, TEXT("[A9] Radar düzeldi: %.0f C (önceki durum %d)"), Wear.RadarC, static_cast<int32>(Before)); }
 }

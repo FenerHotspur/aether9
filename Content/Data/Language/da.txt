@@ -3336,3 +3336,36 @@ Built: # of #	Bygget: # af #
 Iron-nickel is tough. Cutters made of it halve the wear of the crusher.	Jern og nikkel er sejt. Skær af det halverer knuserens slid.
 Lunar dust is sharp. Rock wears the crusher four times faster than soil.	Månestøv er skarpt. Sten slider knuseren fire gange hurtigere end jord.
 Wear: # %. Work done per kWh: # %	Slid: # %. Udbytte pr. kWh: # %
+FAN 1 DRAWS TOO MUCH CURRENT	VENTILATOR 1 TRÆKKER FOR MEGET STRØM
+CABIN O2 RECIRC OFF, THEN ON: FAN 2	CABIN O2 RECIRC FRA, SÅ TIL: VENTILATOR 2
+CABIN O2 RECIRC ON: FAN 2	CABIN O2 RECIRC TIL: VENTILATOR 2
+OR WAIT: THE BREAKER WILL OPEN	ELLER VENT: SIKRINGEN SLÅR FRA
+* works again	* virker igen
+Topping up your suit oxygen	Jeg fylder ilt på din dragt
+Good to see you down here. The machines are mine to look after.	Godt at se dig hernede. Maskinerne er mit ansvar.
+Stand close if your air runs low. I carry a spare.	Kom tæt på, hvis din luft slipper op. Jeg har ekstra med.
+I will be out on the plain most days. Wave, and I will wave back.	Jeg er ude på sletten de fleste dage. Vink, så vinker jeg igen.
+That pump is louder than yesterday. I will open it up.	Den pumpe larmer mere end i går. Jeg åbner den.
+I checked the seals. They will hold.	Jeg har set tætningerne efter. De holder.
+Bring the tool box when you come back this way.	Tag værktøjskassen med, når du kommer tilbage.
+Drink before you feel thirsty.	Drik, før du bliver tørstig.
+Come by after your walk. I want to read your dose.	Kom forbi efter turen. Jeg vil aflæse din dosis.
+Sleep is on the plan. Please follow the plan.	Søvn står på planen. Følg planen, tak.
+Mark where you pick it up. A rock without a place tells us half.	Notér, hvor du finder den. En sten uden sted fortæller kun det halve.
+These grains were glass once.	De her korn var engang glas.
+The next good rock is always a little further out.	Den næste gode sten ligger altid lidt længere ude.
+W A S D, Space / C: move      X: stop      E: Go aboard      Q: Leave	W A S D, Mellemrum / C: bevæg      X: stop      E: Gå om bord      Q: Forlad
+ITV-01, flight deck ahead	ITV-01, cockpittet er forude
+Push off from the walls. In the middle of the room you can only drift	Skub fra ved væggene. Midt i rummet kan du kun svæve
+E: Ship status      Q: Leave the ship	E: Skibets tilstand      Q: Forlad skibet
+E: Who sits at this table      Q: Leave the ship	E: Hvem sidder ved bordet      Q: Forlad skibet
+Q: Leave the ship	Q: Forlad skibet
+# of # ship tests passed	# af # prøver bestået
+The ship can leave when Mars is in the right place	Skibet kan rejse, når Mars står rigtigt
+The ship cannot leave yet	Skibet kan ikke rejse endnu
+Next way to Mars: leave *	Næste vej til Mars: afrejse *
+# days on the way	# dage undervejs
+No way to Mars found	Ingen vej til Mars fundet
+Four places, nobody yet	Fire pladser, ingen endnu
+Certify a crew in the Crew Selection Center	Godkend et hold i Crew Selection Center
+Your certified crew	Dit godkendte hold

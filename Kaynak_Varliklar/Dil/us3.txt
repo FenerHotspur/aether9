@@ -1,0 +1,35 @@
+; Nedene bağlı arızalar ve seçilen ekip (23 Aralık 2026)
+FAN 1 DRAWS TOO MUCH CURRENT|VENTILATOR 1 TRÆKKER FOR MEGET STRØM|1. FAN ÇOK AKIM ÇEKİYOR
+CABIN O2 RECIRC OFF, THEN ON: FAN 2|CABIN O2 RECIRC FRA, SÅ TIL: VENTILATOR 2|CABIN O2 RECIRC KAPAT, SONRA AÇ: 2. FAN
+CABIN O2 RECIRC ON: FAN 2|CABIN O2 RECIRC TIL: VENTILATOR 2|CABIN O2 RECIRC AÇ: 2. FAN
+OR WAIT: THE BREAKER WILL OPEN|ELLER VENT: SIKRINGEN SLÅR FRA|YA DA BEKLE: SİGORTA ATACAK
+* works again|* virker igen|* yeniden çalışıyor
+Topping up your suit oxygen|Jeg fylder ilt på din dragt|Giysinin oksijenini tamamlıyorum
+Good to see you down here. The machines are mine to look after.|Godt at se dig hernede. Maskinerne er mit ansvar.|Seni burada görmek güzel. Makinelere ben bakıyorum.
+Stand close if your air runs low. I carry a spare.|Kom tæt på, hvis din luft slipper op. Jeg har ekstra med.|Havan azalırsa yanıma gel. Yedek taşıyorum.
+I will be out on the plain most days. Wave, and I will wave back.|Jeg er ude på sletten de fleste dage. Vink, så vinker jeg igen.|Çoğu gün düzlükte olacağım. El salla, ben de sallarım.
+That pump is louder than yesterday. I will open it up.|Den pumpe larmer mere end i går. Jeg åbner den.|Bu pompa dünden gürültülü. Açıp bakacağım.
+I checked the seals. They will hold.|Jeg har set tætningerne efter. De holder.|Contalara baktım. Dayanırlar.
+Bring the tool box when you come back this way.|Tag værktøjskassen med, når du kommer tilbage.|Dönerken alet kutusunu getir.
+Drink before you feel thirsty.|Drik, før du bliver tørstig.|Susamadan su iç.
+Come by after your walk. I want to read your dose.|Kom forbi efter turen. Jeg vil aflæse din dosis.|Yürüyüşten sonra uğra. Aldığın doza bakacağım.
+Sleep is on the plan. Please follow the plan.|Søvn står på planen. Følg planen, tak.|Uyku planda var. Lütfen plana uy.
+Mark where you pick it up. A rock without a place tells us half.|Notér, hvor du finder den. En sten uden sted fortæller kun det halve.|Aldığın yeri işaretle. Yeri bilinmeyen taş işin yarısını anlatır.
+These grains were glass once.|De her korn var engang glas.|Bu taneler bir zamanlar camdı.
+The next good rock is always a little further out.|Den næste gode sten ligger altid lidt længere ude.|Bir sonraki iyi taş hep biraz daha uzaktadır.
+W A S D, Space / C: move      X: stop      E: Go aboard      Q: Leave|W A S D, Mellemrum / C: bevæg      X: stop      E: Gå om bord      Q: Forlad|W A S D, Boşluk / C: hareket      X: dur      E: Gemiye gir      Q: Çık
+ITV-01, flight deck ahead|ITV-01, cockpittet er forude|ITV-01, uçuş güvertesi ileride
+Push off from the walls. In the middle of the room you can only drift|Skub fra ved væggene. Midt i rummet kan du kun svæve|Duvarlardan güç al. Odanın ortasında yalnız süzülürsün
+E: Ship status      Q: Leave the ship|E: Skibets tilstand      Q: Forlad skibet|E: Geminin durumu      Q: Gemiden çık
+E: Who sits at this table      Q: Leave the ship|E: Hvem sidder ved bordet      Q: Forlad skibet|E: Bu masada kim oturur      Q: Gemiden çık
+Q: Leave the ship|Q: Forlad skibet|Q: Gemiden çık
+# of # pieces, # tonnes|# af # dele, # ton|# / # parça, # ton
+# of # ship tests passed|# af # prøver bestået|# / # gemi denemesi geçti
+The ship can leave when Mars is in the right place|Skibet kan rejse, når Mars står rigtigt|Mars doğru yerde olunca gemi kalkabilir
+The ship cannot leave yet|Skibet kan ikke rejse endnu|Gemi henüz kalkamaz
+Next way to Mars: leave *|Næste vej til Mars: afrejse *|Mars'a sıradaki yol: kalkış *
+# days on the way|# dage undervejs|yolda # gün
+No way to Mars found|Ingen vej til Mars fundet|Mars'a yol bulunamadı
+Four places, nobody yet|Fire pladser, ingen endnu|Dört yer var, henüz kimse yok
+Certify a crew in the Crew Selection Center|Godkend et hold i Crew Selection Center|Mürettebat merkezinde bir ekibi sertifikalandır
+Your certified crew|Dit godkendte hold|Sertifikalı ekibin

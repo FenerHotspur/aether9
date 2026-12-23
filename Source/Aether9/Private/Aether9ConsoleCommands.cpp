@@ -148,6 +148,19 @@ namespace
 			Say(FString::Printf(TEXT("Arıza tetiklendi: %s"), *Args[0]), FColor::Orange);
 		}));
 
+	FAutoConsoleCommandWithWorldAndArgs CmdZayif(
+		TEXT("a9.Zayif"),
+		TEXT("Aracın zayıf parçaları (deneme): radar | itki | arayuz | pompa | yok; birden çok yazılabilir"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			ASpacecraftActor* Craft = FindCraft(World);
+			if (!Craft) { return; }
+			uint8 Bits = 0;
+			for (const FString& A : Args) { Bits |= A == TEXT("radar") ? A9Wear::RadarSet : (A == TEXT("itki") ? A9Wear::Injector : (A == TEXT("arayuz") ? A9Wear::RadarLink : (A == TEXT("pompa") ? A9Wear::Pump : 0))); }
+			Craft->GetFailureDirector()->SetWeakParts(Bits);
+			Say(Craft->GetFailureDirector()->DescribePlan());
+		}));
+
 	FAutoConsoleCommandWithWorld CmdTemizle(
 		TEXT("a9.ArizaTemizle"),
 		TEXT("Radar ve itki arızalarını temizler"),

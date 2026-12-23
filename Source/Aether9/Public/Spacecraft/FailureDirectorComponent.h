@@ -1,19 +1,17 @@
 // FailureDirectorComponent.h
-// İniş arıza yönetmeni: P63/P64 fazlarında rastgele (zorluk seviyesine göre) ya da koşullu
-// arızalar tetikler. Arızalar alt sistemlerin kendi arıza girişlerini kullanır:
-//   radar (telemetri), bara sigortası (gemi sistemleri), kısmi itki (uçuş), 1202 (güdüm).
-//
-// Koşullu tetikleyiciler (pilotun davranışına bağlı):
-//   - Sert gaz kullanımı (gaz kolunun hızlı ve tekrarlı değişimi) yanma odası kararsızlığına,
-//     yani kısmi itki kaybına yol açabilir.
-//   - P64'te radar verisi katılırken N66/N68 izlemek yürütücüyü aşırı yükleyip 1202
-//     program alarmına yol açabilir (Apollo 11'in gerçek senaryosu).
-//   - Gerçek irtifa 300 m altında arazi yansıması radar kesintisi üretebilir.
+// İniş arıza yönetmeni. Arızalar kurayla değil nedenle olur (kurallar: Spacecraft/A9CraftWear.h):
+//   - Radar: zayıf verici ısınır; önce gürültü, sonra koruma keser, soğuyunca döner. Kapatmak soğutur.
+//   - 1202: buluşma radarı arayüzü bilgisayar zamanı çalıyorsa ve pilot ek ekran izliyorsa iş yetişmez (Apollo 11).
+//   - İtki: gaz kolu sert ve sık oynatılırsa püskürtücü yıpranır.
+//   - Bara B: aşınan pompa yatağı aşırı akım çeker, termik sigorta atar.
+//   - Alçakta yana yatık uçuş radar huzmesini tepelere çevirir.
+// Kura yalnız aracın hangi parçasının zayıf olduğunu seçer. Eğitim düzeyinde zayıf parça yoktur.
 
 #pragma once
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "Spacecraft/A9CraftWear.h"
 #include "FailureDirectorComponent.generated.h"
 
 class UGuidanceComputerComponent;
@@ -40,9 +38,9 @@ enum class EA9Difficulty : uint8
 {
 	/** Arıza yok, kusursuz seyir. */
 	Training,
-	/** Bir rastgele arıza; bara arızaları yok. */
+	/** Araçta bir zayıf parça; pompa değil. */
 	Standard,
-	/** 2–3 arıza, bara arızaları dahil; daha büyük seyir hatası. */
+	/** İki zayıf parça, pompa dâhil; daha büyük seyir hatası. */
 	Apollo
 };
 
@@ -80,7 +78,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Failures")
 	void ClearAllFailures();
 
-	/** P63 girişinde otomatik çağrılır: zorluk seviyesine göre arıza planı yapar. */
+	/** P63 girişinde otomatik çağrılır: zorluk düzeyine göre aracın zayıf parçalarını belirler. */
 	UFUNCTION(BlueprintCallable, Category = "Failures")
 	void ArmScenario();
 
@@ -93,9 +91,15 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Failures")
 	TArray<FA9FailureEvent> GetEventLog() const { return EventLog; }
 
-	/** Zamanlanmış (henüz tetiklenmemiş) arızalar: test ve hata ayıklama için. */
+	/** Aracın zayıf parçaları ve şu anki yükleri: test ve hata ayıklama için. */
 	UFUNCTION(BlueprintPure, Category = "Failures")
 	FString DescribePlan() const;
+
+	const A9Wear::FLander& GetWear() const { return Wear; }
+	/** Bilgisayarın iş yükü; 1'i aşınca 1202 yaklaşır. */
+	float GetComputerLoad() const { return Load; }
+	/** Deneme: zayıf parçaları elle seçer (A9Wear bitleri). */
+	void SetWeakParts(uint8 Bits) { Wear.Weak = Bits; bScenarioActive = true; bForced = true; }
 
 	UPROPERTY(BlueprintAssignable, Category = "Failures")
 	FOnA9FailureTriggered OnFailureTriggered;
@@ -106,13 +110,6 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Failures")
 	EA9Difficulty Difficulty = EA9Difficulty::Standard;
 
-	/** false: yalnızca elle / koşullu arızalar. */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Failures")
-	bool bRandomFailures = true;
-
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Failures")
-	bool bConditionalFailures = true;
-
 	/** 0 = her oyunda farklı. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Failures")
 	int32 Seed = 0;
@@ -121,31 +118,11 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Failures|Conditional", meta = (ClampMin = "0.1"))
 	float HardThrottleRate = 0.9f;
 
-	/** Sert gaz saniyesi başına kısmi itki kaybı olasılığı. */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Failures|Conditional", meta = (ClampMin = "0.0", ClampMax = "1.0"))
-	float HardThrottleFailureChancePerSecond = 0.06f;
-
-	/** P64'te radar katılırken N66/N68 izlenen saniye başına 1202 olasılığı. */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Failures|Conditional", meta = (ClampMin = "0.0", ClampMax = "1.0"))
-	float ExecutiveOverloadChancePerSecond = 0.04f;
-
-	/** Gerçek irtifa bunun altında arazi yansıması radar kesintisi olasılığı (saniye başına). */
+	/** Gerçek irtifa bunun altında yatık uçuş radar huzmesini araziye çevirir. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Failures|Conditional")
 	float TerrainMultipathAltitudeM = 300.f;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Failures|Conditional", meta = (ClampMin = "0.0", ClampMax = "1.0"))
-	float TerrainMultipathChancePerSecond = 0.015f;
 
 private:
-	struct FPlannedFailure
-	{
-		EA9Failure Type = EA9Failure::None;
-		int32 Program = 63;
-		/** Bilgisayar irtifası bunun altına inince tetiklenir. */
-		float TriggerAltitude = 0.f;
-		bool bFired = false;
-	};
-
-	bool HasFired(EA9Failure Failure) const;
 	void ApplyDifficultyToNavigation();
 
 	UPROPERTY(Transient) TObjectPtr<UGuidanceComputerComponent> Guidance;
@@ -153,12 +130,14 @@ private:
 	UPROPERTY(Transient) TObjectPtr<USpacecraftFlightComponent> Flight;
 	UPROPERTY(Transient) TObjectPtr<USpacecraftTelemetryComponent> Telemetry;
 
-	TArray<FPlannedFailure> Plan;
+	A9Wear::FLander Wear;
+	A9Wear::ERadar RadarWas = A9Wear::ERadar::Fine;
+	float Load = 0.f;
+	bool bTiltFault = false;
 	TArray<FA9FailureEvent> EventLog;
 	FRandomStream Rng;
 	int32 LastProgram = -1;
 	float ScenarioTime = 0.f;
-	bool bScenarioActive = false;
+	bool bScenarioActive = false, bForced = false;
 	float PrevThrottle = 0.f;
-	float StartAltitude = 0.f;
 };

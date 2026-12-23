@@ -360,7 +360,7 @@ void UA9TalkSubsystem::Send(const FA9TalkReply& R, const FA9TalkFacts& F, const 
 	}
 }
 
-void UA9TalkSubsystem::Call(EA9Speaker Who, int32 Help)
+void UA9TalkSubsystem::Call(EA9Speaker Who, int32 Help, int32 Sign)
 {
 	const FA9TalkFacts F = Facts();
 	FA9TalkReply R;
@@ -368,7 +368,7 @@ void UA9TalkSubsystem::Call(EA9Speaker Who, int32 Help)
 	const int32 Force = A9Talk::Settings().Answer;
 	R.Tongue = Force ? static_cast<EA9Tongue>(Force - 1) : Mind.Tongue;
 	R.Topic = EA9Topic::Power;
-	R.Text = A9Talk::PumpAdvice(F, R.Tongue, Help);
+	R.Text = Sign ? A9Talk::CraftAdvice(Sign, R.Tongue, Help) : A9Talk::PumpAdvice(F, R.Tongue, Help);
 	R.bKnown = true;
 	if (R.Text.IsEmpty() || bPending) { return; }
 	UE_LOG(LogA9Talk, Display, TEXT("[A9] YERDEN: %s"), *R.Text);
@@ -452,6 +452,14 @@ void UA9TalkSubsystem::Watch(float Dt)
 		else if (!S->WasOverload() && T.PumpWatts > 270.f && !bToldPump) { bToldPump = true; Call(EA9Speaker::Engineer, Help); }
 		if (!S->WasOverload()) { bToldTrip = false; }
 		if (T.PumpDrag < 1.05f) { bToldPump = false; }
+		if (D)
+		{
+			// Isınan radar ve zorlanan bilgisayar: aynı belirti bir kez söylenir, düzelince yeniden söylenebilir.
+			const A9Wear::ERadar Radar = D->GetWear().Radar;
+			const int32 Sign = Radar == A9Wear::ERadar::Cut ? 2 : (Radar == A9Wear::ERadar::Noisy ? 1 : (D->GetComputerLoad() > 1.f ? 3 : 0));
+			if (Sign && Sign != ToldSign) { Call(Sign == 3 ? EA9Speaker::Houston : EA9Speaker::Engineer, Help, Sign); }
+			ToldSign = Sign;
+		}
 		if (bWasA && !T.bBusAPowered) { Note(A9Talk::ENote::BusALost, 0.f); }
 		if (bWasB && !T.bBusBPowered) { Note(A9Talk::ENote::BusBLost, 0.f); }
 		else if (bWasPump && !T.bO2PumpRunning && T.bBusBPowered) { Note(A9Talk::ENote::PumpStopped, 0.f); }

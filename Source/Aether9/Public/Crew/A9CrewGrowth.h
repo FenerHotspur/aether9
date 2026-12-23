@@ -72,5 +72,13 @@ namespace A9Crew
 	AETHER9_API const TCHAR* RankName(const FA9CrewFile& F, int32 Person);
 	/** Kolay düzeyde yardımcı pilotun sigortayı kapatma süresi, sn. */
 	AETHER9_API float BreakerSeconds();
+	/** Görev başındaki kişinin soyadı; sertifikalı ekip yoksa boş. */
+	AETHER9_API FString OnDuty(EA9CrewPost Post);
+	/** Görev başındaki kişinin bu işteki düzeyi; kimse yoksa Else. */
+	AETHER9_API int32 DutyLevel(EA9CrewPost Post, EA9Skill Skill, int32 Else);
+	/** Mühendis belirtiyi ne kadar erken görür: oyuncunun karar süresi, sn (25-45). */
+	AETHER9_API float NoticeSeconds();
+	/** Üste yapılan iş deneyim defterine girer (uçuş dışı). */
+	AETHER9_API void BaseWork(EA9CrewDeed Deed, int32 Result);
 	AETHER9_API bool GrowthTest(FString& Out);
 }
