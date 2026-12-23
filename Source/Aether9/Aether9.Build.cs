@@ -29,6 +29,7 @@ public class Aether9 : ModuleRules
 			"CoreUObject",
 			"Engine",
 			"InputCore",
+			"ApplicationCore",   // kumanda: düğme adları, bağlantı olayı
 			"EnhancedInput",
 			// Part 2: fizik iş parçacığı (async physics tick) erişimi
 			"PhysicsCore",
