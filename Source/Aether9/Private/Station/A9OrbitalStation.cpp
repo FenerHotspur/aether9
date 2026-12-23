@@ -1,6 +1,7 @@
 // A9OrbitalStation.cpp
 
 #include "Station/A9OrbitalStation.h"
+#include "Radio/A9RadioSubsystem.h"
 
 #include "Blueprint/UserWidget.h"
 #include "Camera/CameraComponent.h"
@@ -602,7 +603,7 @@ void AA9OrbitalStation::Tick(float DeltaSeconds)
 		Carried->SetRelativeLocationAndRotation(At + View.RotateVector(FVector(112, 0, -40)), View.Quaternion());
 	}
 	if (Carried) { Carried->SetVisibility(Hands != 0); }
-	if (Air) { Air->SetVolumeMultiplier(FMath::FInterpTo(Air->VolumeMultiplier, 0.34f, Dt, 1.5f)); }
+	if (Air) { Air->SetVolumeMultiplier(FMath::Max(0.001f, FMath::FInterpTo(Air->VolumeMultiplier, 0.34f * UA9RadioSubsystem::Ambient(this), Dt, 1.5f))); }
 	if (PumpSound) { PumpSound->SetVolumeMultiplier(FMath::Max(0.001f, FMath::FInterpTo(PumpSound->VolumeMultiplier, bPumping ? 0.55f * static_cast<float>(FMath::Clamp(1.3 - FVector::Dist(At, FuelAt) / 900.0, 0.15, 1.0)) : 0.f, Dt, 2.f))); }
 
 	NoteLeft -= Dt;

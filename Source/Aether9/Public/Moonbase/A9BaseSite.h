@@ -39,8 +39,8 @@ public:
 	bool IsBreathable(const FVector& P) const;
 	bool IsOnFloor(const FVector& P) const;
 	/** Pano, dinlenme ya da kargo uçuşu girdiyi alıyor mu? */
-	bool HasInput() const { return Panel != EPanel::Closed || bResting || bFlying; }
-	bool HidesSuit() const { return bResting || bFlying || ViewHold > 0.f; }
+	bool HasInput() const { return Panel != EPanel::Closed || bResting || bFlying || IsSeated(); }
+	bool HidesSuit() const { return bResting || bFlying || ViewHold > 0.f || IsSeated(); }
 	FString GoalText(FVector& OutWhere, bool& bOutHere) const;
 	void AddKeepOut(TArray<TPair<FVector, double>>& Out) const;
 	FString Notice() const { return NoticeLeft > 0.f ? NoticeText : FString(); }
@@ -50,6 +50,11 @@ public:
 	void ToggleBoard();
 	void SetResting(bool bOn);
 	void DebugCamera(int32 Building);
+	/** Seyir odasında oturuyor mu? */
+	bool IsSeated() const;
+	/** Yapılardan, kargo yerinden ve araçtan uzak, düz bir yer. */
+	bool LoungePlace(FVector& OutAt) const;
+	class AA9Lounge* GetLounge() const { return Lounge; }
 	FA9BaseRecord& Rec() const;
 
 private:
@@ -134,6 +139,7 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UObject>> Keep;
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Board;
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
+	UPROPERTY(Transient) TObjectPtr<class AA9Lounge> Lounge;
 	TWeakObjectPtr<AA9SurfaceAstronaut> Who;
 	TWeakObjectPtr<AActor> ViewBefore;
 

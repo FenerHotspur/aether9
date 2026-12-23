@@ -1,6 +1,7 @@
 // A9LandingGuideSubsystem.cpp — bkz. A9LandingGuideSubsystem.h
 
 #include "Mission/A9LandingGuideSubsystem.h"
+#include "Radio/A9RadioSubsystem.h"
 
 #include "Camera/CameraComponent.h"
 #include "Cockpit/BaseCockpitSwitch.h"
@@ -395,6 +396,12 @@ void UA9LandingGuideSubsystem::ExternalSay(FName Line, bool bUrgent)
 	Say(Line, -1.f, bUrgent);
 }
 
+bool UA9LandingGuideSubsystem::IsAlarmOn() const
+{
+	const ASpacecraftActor* C = Craft.Get();
+	return C && C->GetCautionWarningComponent() && C->GetCautionWarningComponent()->IsMasterAlarmActive();
+}
+
 void UA9LandingGuideSubsystem::StopRadio()
 {
 	Queue.Reset();
@@ -420,7 +427,7 @@ void UA9LandingGuideSubsystem::TickRadio()
 	{
 		return;
 	}
-	Voice = UGameplayStatics::SpawnSound2D(this, S, 1.f);
+	Voice = UGameplayStatics::SpawnSound2D(this, S, FMath::Max(UA9RadioSubsystem::Comm(this), 0.001f));
 	RadioBusyUntil = Clock + S->GetDuration() + 0.5f;
 	if (CVarCaptions.GetValueOnGameThread() != 0)
 	{

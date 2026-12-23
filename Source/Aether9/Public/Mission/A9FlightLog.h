@@ -1,5 +1,5 @@
 // A9FlightLog.h
-// Uçuş günlüğü: her inişin sonucu ayrı bir kayıt yuvasında (Aether9_FlightLog) tutulur, menüdeki FLIGHT RECORDS okur.
+// Uçuş günlüğü: her inişin sonucu kariyerin "Career" bölümünde (A9SaveStore) tutulur, menüdeki FLIGHT RECORDS okur.
 // Var olan Aether9_Legacy kaydına dokunmaz. Test pilotu uçuşları oyuncunun kayıtlarına karışmasın diye ayrı yuvaya yazılır.
 
 #pragma once

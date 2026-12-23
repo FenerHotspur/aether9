@@ -1,6 +1,7 @@
 // A9CabinSubsystem.cpp
 
 #include "Environment/A9CabinSubsystem.h"
+#include "Radio/A9RadioSubsystem.h"
 
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -239,7 +240,7 @@ void UA9CabinSubsystem::TickSound(float Dt, bool bPlay, bool bInside)
 	if (SuitAir)
 	{
 		AirLevel = FMath::FInterpTo(AirLevel, bHear && UA9HelmetSubsystem::IsHelmetOn() ? 0.30f : 0.f, Dt, 2.5f);
-		SuitAir->SetVolumeMultiplier(AirLevel);
+		SuitAir->SetVolumeMultiplier(AirLevel * UA9RadioSubsystem::Ambient(this));
 	}
 	const AActor* Craft = Anchor.IsValid() && Anchor->GetOwner() ? Anchor->GetOwner()->GetAttachParentActor() : nullptr;
 	const USpacecraftFlightComponent* Flight = Craft ? Craft->FindComponentByClass<USpacecraftFlightComponent>() : nullptr;

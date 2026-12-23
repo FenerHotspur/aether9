@@ -51,6 +51,8 @@ public:
 	static bool OnRocket(EA9ExPhase P) { return P <= EA9ExPhase::TransLunarBurn || P == EA9ExPhase::Station; }
 
 	EA9ExPhase GetPhase() const { return Phase; }
+	/** Geminin Dünya'yı radyoyla görmesi, 0..1. Yalnız Ay yörüngesinde 1'den az olabilir. */
+	double GetEarthSignal() const;
 	bool IsCinematicView() const { return bCinematic; }
 	void SetCinematicView(bool bEnable);
 	void SetMenuOpen(bool bOpen);

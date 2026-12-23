@@ -23,6 +23,9 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Living/A9LunarMemory.h"
+#include "Radio/A9RadioCatalog.h"
+#include "Save/A9SaveStore.h"
+#include "Sound/SoundBase.h"
 #include "Mission/A9LandingGuideSubsystem.h"
 #include "Mission/A9FlightLog.h"
 #include "Expedition/A9ExpeditionSave.h"
@@ -449,8 +452,8 @@ namespace
 					T.Throttle = 0.0;
 					const FA9Prediction Pe = T.PredictEarth();
 					X.Check(TEXT("sefer: eve donus yanmasi atmosfere ulasir, yakit yeter"), bPlan && T.Prop > 200.0 && Pe.EntryAngleDeg < -4.0 && Pe.EntryAngleDeg > -11.0, FString::Printf(TEXT("aci %.2f, kalan %.0f kg, %.0f saat"), Pe.EntryAngleDeg, T.Prop, Pe.EntryTime / 3600.0));
-					FString SaveText; const bool bSave = A9ExpeditionSave::SelfTest(SaveText);
-					X.Check(TEXT("sefer kaydi: yaz, oku, bozuk yuvadan kurtul"), bSave, SaveText);
+					FString SaveText; const bool bSave = A9Save::SelfTest(SaveText);
+					X.Check(TEXT("kayit katmani: donen kopya, yarim yazma, bozuk dosya, silme, yeni surum"), bSave, SaveText);
 					int32 Have = 0, Want = 0; FString Miss;
 					for (const TCHAR* N : { TEXT("Expedition/Meshes/SM_EX_LM_Cikis"), TEXT("Expedition/Meshes/SM_EX_LM_Alt"), TEXT("Expedition/Meshes/SM_EX_Istasyon"), TEXT("Expedition/Meshes/SM_EX_Sismometre"), TEXT("Expedition/Meshes/SM_EX_Paket"), TEXT("Expedition/Meshes/SM_EX_Flama"),
 						TEXT("Expedition/Meshes/SM_EX_Tas_1"), TEXT("Expedition/Meshes/SM_EX_Tas_5"), TEXT("Expedition/Meshes/SM_EX_AlevRoket"), TEXT("Expedition/Meshes/SM_EX_AlevVakum"), TEXT("Expedition/Materials/M_EX_Duman"), TEXT("Expedition/Materials/M_EX_Ayakizi"), TEXT("Expedition/Audio/SW_EX_Roket"), TEXT("Expedition/Audio/SW_EX_Atesleme"),
@@ -462,6 +465,14 @@ namespace
 					{
 						FString MemoryText; const bool bMemory = A9LunarMemory::SelfTest(MemoryText);
 						X.Check(TEXT("ay hafizasi: yaz, oku, bozuk yuvadan kurtul, iz paketleme"), bMemory, MemoryText);
+						int32 Rd = 0, RdAll = 1, World = 0, WithTrack = 0;
+						for (const FA9RadioStation& St : A9Radio::Stations())
+						{
+							if (St.Kind == EA9RadioKind::World) { ++World; WithTrack += St.Tracks.Num(); }
+							for (const FA9RadioTrack& Tr : St.Tracks) { ++RdAll; if (LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Radio/%s.%s"), Tr.Asset, Tr.Asset), nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++Rd; } }
+						}
+						if (LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Radio/SW_RD_Parazit.SW_RD_Parazit"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++Rd; }
+						X.Check(TEXT("dunya radyosu: yerel sesler pakette, izinsiz istasyon calinamaz"), Rd == RdAll && World == 10 && WithTrack == 0, FString::Printf(TEXT("ses %d / %d, kart %d"), Rd, RdAll, World));
 						FString HorizonText; const bool bHorizon = A9Horizon::SelfTest(HorizonText);
 						X.Check(TEXT("Dark Horizon: on sart gercek kayittan okunur, eksikken kapali"), bHorizon, HorizonText);
 						FString FarText; const bool bFarOk = A9FarSide::SelfTest(FarText);

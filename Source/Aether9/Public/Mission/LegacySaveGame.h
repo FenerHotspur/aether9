@@ -95,12 +95,8 @@ public:
 
 private:
 	void Save();
-
-	UPROPERTY(Transient)
-	TObjectPtr<ULegacySaveGame> SaveData;
-
-	static const FString SlotName;
-	static const int32 UserIndex;
+	/** Etkin kariyerin "History" bölümü (A9SaveStore). */
+	static ULegacySaveGame* Data();
 };
 
 /**

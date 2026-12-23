@@ -57,7 +57,8 @@ const TArray<FA9ItemSpec>& A9Base::Items()
 		{ TEXT("Spare parts, 4"), TEXT("Needed for repairs"), 160.f, 0.5f, 10.f, 0, -1, 0, 0, 0, 4.f },
 		{ TEXT("Relay satellite"), TEXT("For the far side of the Moon. Test it at COMMS-06"), 380.f, 2.4f, 45.f, 1, -1, 0, 0, 0, 0 },
 		{ TEXT("Far-side science set"), TEXT("Radio antennas, seismometer, drill. Test it at SCI-02"), 1250.f, 9.f, 60.f, 2, -1, 0, 0, 0, 0 },
-		{ TEXT("Field camp"), TEXT("Small shelter, solar panel, storage for the far side"), 900.f, 7.f, 35.f, 2, -1, 0, 0, 0, 0 } };
+		{ TEXT("Field camp"), TEXT("Small shelter, solar panel, storage for the far side"), 900.f, 7.f, 35.f, 2, -1, 0, 0, 0, 0 },
+		{ TEXT("Observation lounge"), TEXT("Folded room with a wide window, two seats and a radio"), 1450.f, 12.f, 60.f, 2, -1, 0, 0, 0, 0 } };
 	return L;
 }
 
@@ -311,6 +312,7 @@ bool A9Base::Register(FA9BaseRecord& B, int32 Id)
 	B.Parts += S.Parts;
 	C->State = static_cast<uint8>(S.For >= 0 ? EA9CrateState::Registered : EA9CrateState::Used);
 	if (C->Item == 0) { B.bRobots = true; }
+	if (C->Item == LoungeItem) { B.bLoungeHere = true; }
 	if (C->Item >= A9Horizon::RelayItem && C->Item <= A9Horizon::CampItem)
 	{
 		// Hassas donanım: sert inişte zarar görmüşse kabul edilmez, yenisi gerekir.

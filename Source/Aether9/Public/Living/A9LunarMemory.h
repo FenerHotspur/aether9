@@ -1,6 +1,6 @@
 // A9LunarMemory.h
-// Ay'ın hafızası: her iniş yeri, geride kalan donanım, ayak ve tekerlek izleri, bulunan kayıtlar. Sefer kaydıyla aynı düzen:
-// iki yuvaya sırayla yazılır (A/B), sağlama toplamı tutan en yeni yuva okunur. Yükseklikler saklanmaz; zeminden yeniden ölçülür.
+// Ay'ın hafızası: her iniş yeri, geride kalan donanım, ayak ve tekerlek izleri, bulunan kayıtlar. Kariyerin
+// "Moon" bölümüdür; kopyalar, sağlama ve arka planda yazma A9SaveStore'dadır. Yükseklikler saklanmaz; zeminden yeniden ölçülür.
 #pragma once
 
 #include "CoreMinimal.h"
@@ -72,11 +72,11 @@ class AETHER9_API UA9LunarMemorySave : public USaveGame
 	GENERATED_BODY()
 
 public:
-	UPROPERTY() int32 Version = 1;
+	UPROPERTY() int32 Version = 2;
+	/** v18 ve öncesi: yalnız içeri alırken okunur. */
 	UPROPERTY() int32 Sequence = 0;
 	UPROPERTY() uint32 Check = 0;
 	UPROPERTY() FA9LunarMemoryRecord Record;
-	uint32 ComputeCheck() const;
 };
 
 /** Yüzeyde bulunabilen eski cihaz. Kurgusal kayıt ile gerçek tarih ayrı alanlardadır. */
@@ -98,7 +98,7 @@ namespace A9LunarMemory
 	constexpr int32 MaxSites = 12, MaxSteps = 1400, MaxTrack = 2600;
 
 	AETHER9_API const TArray<FA9Find>& Finds();
-	/** Bellekteki kayıt; ilk çağrıda diskten okunur. */
+	/** Etkin kariyerin kaydı. Kariyer değişince başvuru geçersizleşir: saklama. */
 	AETHER9_API FA9LunarMemoryRecord& Get();
 	AETHER9_API bool Save();
 	/** Test yuvasını siler (yalnız -A9TestKayit). */

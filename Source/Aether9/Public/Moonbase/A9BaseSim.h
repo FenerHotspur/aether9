@@ -131,6 +131,11 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() bool bCampHere = false;
 	UPROPERTY() float RelayTest = -1.f;
 	UPROPERTY() float ScienceTest = -1.f;
+	/** Seyir odası: teslim alındı mı, kurulma payı, yeri. */
+	UPROPERTY() bool bLoungeHere = false;
+	UPROPERTY() float LoungeWork = 0.f;
+	UPROPERTY() FVector LoungeAt = FVector::ZeroVector;
+	UPROPERTY() float LoungeYaw = 0.f;
 	/** Motorlar için sıvı oksijen, kg (Ares Gate). */
 	UPROPERTY() float LoxKg = 0.f;
 	UPROPERTY() bool bDrop = false;          // oyuncunun seçtiği kargo iniş yeri
@@ -144,6 +149,8 @@ struct AETHER9_API FA9BaseRecord
 namespace A9Base
 {
 	constexpr int32 N = static_cast<int32>(EA9Building::Count);
+	constexpr int32 LoungeItem = 18;
+	constexpr float LoungeHours = 8.f;
 	constexpr float PrintTph = 4.f, DigTph = 4.6f, UnpackHours = 6.f, WorkKpa = 34.5f;
 	AETHER9_API const TArray<FA9BuildingSpec>& Buildings();
 	AETHER9_API const TArray<FA9ItemSpec>& Items();

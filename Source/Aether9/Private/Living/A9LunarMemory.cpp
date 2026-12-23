@@ -2,13 +2,8 @@
 
 #include "Living/A9LunarMemory.h"
 
-#include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
-#include "Misc/CommandLine.h"
-#include "Misc/Crc.h"
-#include "Misc/Parse.h"
-
-DEFINE_LOG_CATEGORY_STATIC(LogA9Memory, Log, All);
+#include "Save/A9SaveStore.h"
 
 FString FA9MoonSite::Coordinates() const
 {
@@ -27,67 +22,6 @@ FVector FA9MoonSite::Unpack(int32 V) const
 {
 	const uint32 U = static_cast<uint32>(V);
 	return FVector(Location.X + static_cast<int16>(U >> 16) * 2.0, Location.Y + static_cast<int16>(U & 0xFFFF) * 2.0, Location.Z);
-}
-
-uint32 UA9LunarMemorySave::ComputeCheck() const
-{
-	FString Text;
-	FA9LunarMemoryRecord::StaticStruct()->ExportText(Text, &Record, nullptr, nullptr, PPF_None, nullptr);
-	return FCrc::StrCrc32(*FString::Printf(TEXT("%d|%d|%s"), Version, Sequence, *Text));
-}
-
-namespace
-{
-	FA9LunarMemoryRecord GRecord;
-	bool bRecordLoaded = false;
-
-	bool MemoryTest()
-	{
-		const IConsoleVariable* Pilot = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.TestPilot"));
-		return (Pilot && Pilot->GetInt() != 0) || FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"));
-	}
-
-	FString MemorySlot(int32 I, bool bSelf)
-	{
-		return FString(bSelf ? TEXT("Aether9_Moon_SelfTest_") : (MemoryTest() ? TEXT("Aether9_Moon_Test_") : TEXT("Aether9_Moon_"))) + (I == 0 ? TEXT("A") : TEXT("B"));
-	}
-
-	UA9LunarMemorySave* LoadMemory(const FString& Name)
-	{
-		if (!UGameplayStatics::DoesSaveGameExist(Name, 0)) { return nullptr; }
-		UA9LunarMemorySave* S = Cast<UA9LunarMemorySave>(UGameplayStatics::LoadGameFromSlot(Name, 0));
-		if (!S || S->Version != 1 || S->Check != S->ComputeCheck())
-		{
-			UE_LOG(LogA9Memory, Warning, TEXT("[A9] Ay kaydı bozuk, atlandı: %s"), *Name);
-			return nullptr;
-		}
-		return S;
-	}
-
-	bool WriteMemory(const FA9LunarMemoryRecord& R, bool bSelf)
-	{
-		const UA9LunarMemorySave* A = LoadMemory(MemorySlot(0, bSelf));
-		const UA9LunarMemorySave* B = LoadMemory(MemorySlot(1, bSelf));
-		const int32 Target = !A ? 0 : (!B ? 1 : (A->Sequence < B->Sequence ? 0 : 1));
-		const int32 Seq = FMath::Max(A ? A->Sequence : 0, B ? B->Sequence : 0) + 1;
-		UA9LunarMemorySave* S = Cast<UA9LunarMemorySave>(UGameplayStatics::CreateSaveGameObject(UA9LunarMemorySave::StaticClass()));
-		S->Record = R;
-		S->Sequence = Seq;
-		S->Check = S->ComputeCheck();
-		if (!UGameplayStatics::SaveGameToSlot(S, MemorySlot(Target, bSelf), 0)) { return false; }
-		const UA9LunarMemorySave* Back = LoadMemory(MemorySlot(Target, bSelf));
-		return Back && Back->Sequence == Seq;
-	}
-
-	bool ReadMemory(FA9LunarMemoryRecord& Out, bool bSelf)
-	{
-		const UA9LunarMemorySave* A = LoadMemory(MemorySlot(0, bSelf));
-		const UA9LunarMemorySave* B = LoadMemory(MemorySlot(1, bSelf));
-		const UA9LunarMemorySave* S = !A ? B : (!B ? A : (A->Sequence > B->Sequence ? A : B));
-		if (!S) { return false; }
-		Out = S->Record;
-		return true;
-	}
 }
 
 const TArray<FA9Find>& A9LunarMemory::Finds()
@@ -116,31 +50,17 @@ const TArray<FA9Find>& A9LunarMemory::Finds()
 
 FA9LunarMemoryRecord& A9LunarMemory::Get()
 {
-	if (!bRecordLoaded)
-	{
-		bRecordLoaded = true;
-		GRecord = FA9LunarMemoryRecord();
-		const bool bHad = ReadMemory(GRecord, false);
-		int32 Steps = 0, Tracks = 0;
-		for (const FA9MoonSite& S : GRecord.Sites) { Steps += S.Steps.Num(); Tracks += S.Tracks.Num(); }
-		UE_LOG(LogA9Memory, Display, TEXT("[A9] Ay hafızası: %s, %d iniş yeri, %d adım, %d iz noktası, %d buluntu"), bHad ? TEXT("okundu") : TEXT("yeni"), GRecord.Sites.Num(), Steps, Tracks, FoundCount());
-	}
-	return GRecord;
+	// Kayıt nesnesi A9SaveStore'da yaşar: kariyer değişince yenisi gelir, eski içerik karışamaz.
+	return CastChecked<UA9LunarMemorySave>(A9Save::Get(EA9SaveCat::Moon))->Record;
 }
 
-bool A9LunarMemory::Save()
-{
-	const bool bOk = WriteMemory(Get(), false);
-	UE_LOG(LogA9Memory, Display, TEXT("[A9] Ay hafızası yazıldı: %d iniş yeri, %s"), GRecord.Sites.Num(), bOk ? TEXT("geri okundu") : TEXT("YAZILAMADI"));
-	return bOk;
-}
+bool A9LunarMemory::Save() { A9Save::Touch(EA9SaveCat::Moon); return true; }
 
 void A9LunarMemory::ResetTest()
 {
-	if (!MemoryTest()) { return; }
-	for (int32 i = 0; i < 2; ++i) { UGameplayStatics::DeleteGameInSlot(MemorySlot(i, false), 0); }
-	GRecord = FA9LunarMemoryRecord();
-	bRecordLoaded = true;
+	if (!A9Save::IsTest()) { return; }
+	A9Save::Clear(EA9SaveCat::Moon);
+	Get() = FA9LunarMemoryRecord();
 }
 
 FA9MoonSite& A9LunarMemory::AddSite(const FString& Mission, const FVector& Location, const FRotator& Rotation)
@@ -157,12 +77,11 @@ FA9MoonSite& A9LunarMemory::AddSite(const FString& Mission, const FVector& Locat
 }
 
 FA9MoonSite* A9LunarMemory::Find(int32 Id) { return Get().Sites.FindByPredicate([Id](const FA9MoonSite& S) { return S.Id == Id; }); }
-int32 A9LunarMemory::FoundCount() { return static_cast<int32>(FMath::CountBits64(static_cast<uint32>(GRecord.Found))); }
+int32 A9LunarMemory::FoundCount() { return static_cast<int32>(FMath::CountBits64(static_cast<uint32>(Get().Found))); }
 
 bool A9LunarMemory::SelfTest(FString& Out)
 {
-	for (int32 i = 0; i < 2; ++i) { UGameplayStatics::DeleteGameInSlot(MemorySlot(i, true), 0); }
-	FA9LunarMemoryRecord R, Got;
+	FA9LunarMemoryRecord R;
 	FA9MoonSite S;
 	S.Id = 1; S.Location = FVector(1000.0, -2000.0, 300.0); S.Left = 5; S.bStageLeft = true;
 	double Worst = 0.0;
@@ -174,12 +93,14 @@ bool A9LunarMemory::SelfTest(FString& Out)
 		Worst = FMath::Max(Worst, FVector::Dist2D(P, S.Unpack(S.Steps.Last())));
 	}
 	R.Sites.Add(S);
-	bool bOk = WriteMemory(R, true);
-	R.Found = 9;
-	bOk &= WriteMemory(R, true) && ReadMemory(Got, true) && Got.Found == 9 && Got.Sites.Num() == 1 && Got.Sites[0].Steps.Num() == 500 && Got.Sites[0].bStageLeft;
-	if (UA9LunarMemorySave* Bad = LoadMemory(MemorySlot(1, true))) { Bad->Record.Found = 0; UGameplayStatics::SaveGameToSlot(Bad, MemorySlot(1, true), 0); }
-	const bool bBack = ReadMemory(Got, true) && Got.Found == 0 && Got.Sites.Num() == 1;
-	for (int32 i = 0; i < 2; ++i) { UGameplayStatics::DeleteGameInSlot(MemorySlot(i, true), 0); }
-	Out = FString::Printf(TEXT("yaz/oku %d, bozuk yuvada geri düşme %d, konum hatası en çok %.1f cm"), bOk ? 1 : 0, bBack ? 1 : 0, Worst);
-	return bOk && bBack && Worst < 1.6;
+	// Belleğe yazılıp geri okunan kayıt aynı mı (dosya düzeni A9Save::SelfTest'te sınanır).
+	UA9LunarMemorySave* Out1 = Cast<UA9LunarMemorySave>(UGameplayStatics::CreateSaveGameObject(UA9LunarMemorySave::StaticClass()));
+	Out1->Record = R;
+	Out1->Record.Found = 9;
+	TArray<uint8> Bytes;
+	const bool bWrote = UGameplayStatics::SaveGameToMemory(Out1, Bytes);
+	const UA9LunarMemorySave* Got = bWrote ? Cast<UA9LunarMemorySave>(UGameplayStatics::LoadGameFromMemory(Bytes)) : nullptr;
+	const bool bOk = Got && Got->Record.Found == 9 && Got->Record.Sites.Num() == 1 && Got->Record.Sites[0].Steps == S.Steps && Got->Record.Sites[0].bStageLeft;
+	Out = FString::Printf(TEXT("yaz/oku %d (%d bayt), konum hatası en çok %.1f cm"), bOk ? 1 : 0, Bytes.Num(), Worst);
+	return bOk && Worst < 1.6;
 }

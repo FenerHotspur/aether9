@@ -1,6 +1,6 @@
 // A9ExpeditionSave.h
-// Tam sefer (Expedition) kaydı: aşama, sarf malzemesi, kararlar, bilim. İki yuvaya sırayla yazılır (A/B); yarım kalan bir yazma
-// önceki sağlam kaydı bozamaz. Okurken sağlama toplamı tutan en yeni yuva seçilir.
+// Tam sefer (Expedition) kaydı: aşama, sarf malzemesi, kararlar, bilim. Kariyerin "Expedition" bölümüdür; kopyalar, sağlama ve
+// arka planda yazma A9SaveStore'dadır.
 
 #pragma once
 
@@ -73,11 +73,11 @@ class AETHER9_API UA9ExpeditionSave : public USaveGame
 	GENERATED_BODY()
 
 public:
-	UPROPERTY() int32 Version = 1;
+	UPROPERTY() int32 Version = 2;
+	/** v18 ve öncesi: iki yuvalı düzenin alanları, yalnız içeri alırken okunur. */
 	UPROPERTY() int32 Sequence = 0;
 	UPROPERTY() uint32 Check = 0;
 	UPROPERTY() FA9ExpeditionRecord Record;
-	uint32 ComputeCheck() const;
 };
 
 namespace A9ExpeditionSave
@@ -86,6 +86,4 @@ namespace A9ExpeditionSave
 	AETHER9_API bool Read(FA9ExpeditionRecord& Out);
 	AETHER9_API bool Exists();
 	AETHER9_API void Clear();
-	/** Öz sınama: yaz, oku, en yeni yuvayı boz, öncekine düş. Oyuncunun yuvalarına dokunmaz. */
-	AETHER9_API bool SelfTest(FString& OutText);
 }

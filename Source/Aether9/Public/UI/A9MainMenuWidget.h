@@ -53,7 +53,11 @@ enum class EA9MenuPanel : uint8
 	Career,
 	Statistics,
 	LunarLog,
-	Signals
+	Signals,
+	Campaigns,
+	Campaign,
+	CampaignName,
+	CampaignDelete
 };
 
 enum class EA9MenuItem : uint8
@@ -70,7 +74,10 @@ enum class EA9MenuItem : uint8
 	// Değerler
 	Quality, Resolution, WindowMode, FrameLimit, Volume, FlightModel, Guide, Device, Captions, InvertPitch, LookSpeed,
 	Cameras, CameraKey, CameraPad, CameraSpeed, CameraDistance, CameraBlend, WindowSight,
-	HelmetOn, Reflections, HelmetEffects, AntiAliasing, Textures, Shadows, Effects, PostProcess, VSync, Cinematics
+	HelmetOn, Reflections, HelmetEffects, AntiAliasing, Textures, Shadows, Effects, PostProcess, VSync, Cinematics,
+	RadioLevel, MusicLevel, AmbientLevel, CommLevel, MissionMusic, RadioEra, RadioDuck,
+	// Kariyer kayıtları
+	Campaigns, Slot, SlotLoad, SlotNew, SlotSave, SlotName, SlotPick, SlotCopy, SlotDelete, SlotDeleteYes, SlotUndo, SlotAside, SlotBack
 };
 
 enum class EA9MenuRowKind : uint8 { Action, Stepper, Slider, Info };
@@ -165,6 +172,21 @@ private:
 	void SetVolumeFromMouse(const FPointerEvent& InMouseEvent);
 	void UpdateBackground(const FGeometry& MyGeometry);
 	void UpdateInset(float Dt);
+	// ---- Kariyer kayıtları ----
+	struct FSlotCard { int32 State = 0; bool bPrevious = false; FString Name; TArray<TPair<FString, FString>> Lines; };
+	void ReadSlots();
+	void BuildCampaignRows();
+	void RefreshCard();
+	bool ActivateCampaign(EA9MenuItem Item);
+	TArray<FSlotCard> Cards;
+	int32 SlotNo = 1;
+	int32 CardShown = -1;
+	FString Typed;
+	FString SlotNote;
+	UPROPERTY(Transient) TArray<TObjectPtr<UTexture2D>> CardPictures;
+	UPROPERTY(Transient) TObjectPtr<UBorder> CardFrame;
+	UPROPERTY(Transient) TObjectPtr<UVerticalBox> CardStack;
+	UPROPERTY(Transient) TObjectPtr<UTextBlock> LoadText;
 	int32 HitRow(const FPointerEvent& InMouseEvent) const;
 	FString ValueFor(EA9MenuItem Item) const;
 	UTexture2D* Tex(const TCHAR* Name) const;

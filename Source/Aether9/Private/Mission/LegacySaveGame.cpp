@@ -5,10 +5,7 @@
 #include "Components/SceneComponent.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
-#include "Kismet/GameplayStatics.h"
-
-const FString ULegacySubsystem::SlotName(TEXT("Aether9_Legacy"));
-const int32 ULegacySubsystem::UserIndex = 0;
+#include "Save/A9SaveStore.h"
 
 // ---------------------------------------------------------------------------
 // ULegacySubsystem
@@ -17,20 +14,13 @@ const int32 ULegacySubsystem::UserIndex = 0;
 void ULegacySubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
-
-	if (UGameplayStatics::DoesSaveGameExist(SlotName, UserIndex))
-	{
-		SaveData = Cast<ULegacySaveGame>(UGameplayStatics::LoadGameFromSlot(SlotName, UserIndex));
-	}
-
-	if (!SaveData)
-	{
-		SaveData = Cast<ULegacySaveGame>(UGameplayStatics::CreateSaveGameObject(ULegacySaveGame::StaticClass()));
-	}
 }
+
+ULegacySaveGame* ULegacySubsystem::Data() { return Cast<ULegacySaveGame>(A9Save::Get(EA9SaveCat::History)); }
 
 void ULegacySubsystem::RecordLanding(const FLegacyLanderRecord& Record)
 {
+	ULegacySaveGame* SaveData = Data();
 	if (!SaveData || Record.MissionId.IsNone())
 	{
 		return;
@@ -48,6 +38,7 @@ void ULegacySubsystem::RecordLanding(const FLegacyLanderRecord& Record)
 
 bool ULegacySubsystem::FindRecord(FName MissionId, FLegacyLanderRecord& OutRecord) const
 {
+	ULegacySaveGame* SaveData = Data();
 	if (SaveData)
 	{
 		for (const FLegacyLanderRecord& Record : SaveData->Landers)
@@ -64,6 +55,7 @@ bool ULegacySubsystem::FindRecord(FName MissionId, FLegacyLanderRecord& OutRecor
 
 TArray<FLegacyLanderRecord> ULegacySubsystem::GetRecordsForSite(FName SiteId) const
 {
+	ULegacySaveGame* SaveData = Data();
 	TArray<FLegacyLanderRecord> Result;
 	if (SaveData)
 	{
@@ -80,6 +72,7 @@ TArray<FLegacyLanderRecord> ULegacySubsystem::GetRecordsForSite(FName SiteId) co
 
 void ULegacySubsystem::ClearAll()
 {
+	ULegacySaveGame* SaveData = Data();
 	if (SaveData)
 	{
 		SaveData->Landers.Reset();
@@ -87,14 +80,7 @@ void ULegacySubsystem::ClearAll()
 	}
 }
 
-void ULegacySubsystem::Save()
-{
-	if (SaveData)
-	{
-		// Eşzamansız: konsolda disk yazımı kareyi dondurmasın.
-		UGameplayStatics::AsyncSaveGameToSlot(SaveData, SlotName, UserIndex);
-	}
-}
+void ULegacySubsystem::Save() { A9Save::Touch(EA9SaveCat::History); }
 
 ELegacyHullState ULegacySubsystem::ClassifyHullState(float VerticalSpeed, float HorizontalSpeed, float TiltDeg)
 {

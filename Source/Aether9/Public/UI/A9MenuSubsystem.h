@@ -197,6 +197,7 @@ private:
 	bool bPendingShow = false;
 	float PendingTime = 0.f;
 	bool bSessionActive = false;
+	int32 PauseIn = 0;
 	bool bPausedMenu = false;
 	TArray<int32> ActionCounts = { 0, 0, 0 };
 

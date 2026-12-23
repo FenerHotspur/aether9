@@ -26,10 +26,14 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "Misc/Paths.h"
+#include "ImageUtils.h"
 #include "Living/A9LunarMemory.h"
 #include "Mission/A9FlightLog.h"
 #include "Mission/A9MissionProgram.h"
 #include "MediaTexture.h"
+#include "Radio/A9RadioSubsystem.h"
+#include "Save/A9CampaignMeta.h"
+#include "Save/A9SaveSubsystem.h"
 #include "UI/A9ArchiveWidget.h"
 #include "UI/A9MenuSubsystem.h"
 
@@ -87,7 +91,11 @@ namespace
 		case EA9MenuPanel::LunarLog:
 		case EA9MenuPanel::Statistics:
 		case EA9MenuPanel::Qualifications: return EA9MenuPanel::Records;
+		case EA9MenuPanel::Campaigns:
 		case EA9MenuPanel::Career: return EA9MenuPanel::Play;
+		case EA9MenuPanel::Campaign: return EA9MenuPanel::Campaigns;
+		case EA9MenuPanel::CampaignName:
+		case EA9MenuPanel::CampaignDelete: return EA9MenuPanel::Campaign;
 		default: return EA9MenuPanel::Main;
 		}
 	}
@@ -118,6 +126,10 @@ namespace
 		case EA9MenuPanel::Statistics: return TEXT("Statistics");
 		case EA9MenuPanel::LunarLog: return TEXT("Lunar Log");
 		case EA9MenuPanel::Signals: return TEXT("Old Signals");
+		case EA9MenuPanel::Campaigns: return TEXT("Campaign Records");
+		case EA9MenuPanel::Campaign: return TEXT("Campaign");
+		case EA9MenuPanel::CampaignName: return TEXT("Name This Campaign");
+		case EA9MenuPanel::CampaignDelete: return TEXT("Delete This Campaign?");
 		default: return TEXT("Main");
 		}
 	}
@@ -333,6 +345,21 @@ void UA9MainMenuWidget::BuildTree()
 		S->SetSize(FVector2D(722.f, 407.f));
 	}
 
+	// ---- Kariyer künyesi: aynı yerde, küçük resim ve daktilo satırları ----
+	CardFrame = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("KariyerKunyesi"));
+	CardFrame->SetBrush(FSlateRoundedBoxBrush(FLinearColor(0.006f, 0.007f, 0.006f, 0.86f), 3.f, ColLine, 1.f));
+	CardFrame->SetPadding(FMargin(26.f, 22.f));
+	CardFrame->SetVisibility(ESlateVisibility::Collapsed);
+	CardStack = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass(), TEXT("KunyeSatirlari"));
+	CardFrame->SetContent(CardStack);
+	{
+		UCanvasPanelSlot* S = Content->AddChildToCanvas(CardFrame);
+		S->SetAnchors(FAnchors(1.f, 0.f, 1.f, 0.f));
+		S->SetAlignment(FVector2D(1.f, 0.f));
+		S->SetPosition(FVector2D(-100.f, 120.f));
+		S->SetAutoSize(true);
+	}
+
 	// ---- Tarih arşivi: panel açılınca menünün üstünü kaplar ----
 	Archive = CreateWidget<UA9ArchiveWidget>(this, UA9ArchiveWidget::StaticClass());
 	if (Archive)
@@ -347,6 +374,17 @@ void UA9MainMenuWidget::BuildTree()
 	// ---- Geçiş karartması: her şeyin üstünde ----
 	BlackOut = MakeBlock(FLinearColor::Black);
 	AddFull(BlackOut);
+	LoadText = MakeText(TEXT("READING CAMPAIGN RECORD"), Font(16.f, false, 160), ColAmber);
+	LoadText->SetVisibility(ESlateVisibility::Collapsed);
+	{
+		UBorder* Mid = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass());
+		Mid->SetBrushColor(FLinearColor(0.f, 0.f, 0.f, 0.f));
+		Mid->SetHorizontalAlignment(HAlign_Center);
+		Mid->SetVerticalAlignment(VAlign_Center);
+		Mid->SetVisibility(ESlateVisibility::HitTestInvisible);
+		Mid->SetContent(LoadText);
+		AddFull(Mid);
+	}
 
 	BuildRows();
 	RefreshPrompt();
@@ -504,6 +542,14 @@ void UA9MainMenuWidget::BuildRows()
 		}
 		AddRow(I::Career, K::Action, TEXT("Career"), FString::Printf(TEXT("Ten Flights Through the Space Race, 1957 to 1969. %d Complete"), UA9MissionProgram::CareerProgress()));
 		AddRow(I::Missions, K::Action, TEXT("Single Mission"), TEXT("Fly One Part of the Journey, or a Challenge"));
+		AddRow(I::Campaigns, K::Action, TEXT("Campaign Records"), TEXT("Save, Load, or Start Another Campaign"));
+		break;
+
+	case EA9MenuPanel::Campaigns:
+	case EA9MenuPanel::Campaign:
+	case EA9MenuPanel::CampaignName:
+	case EA9MenuPanel::CampaignDelete:
+		BuildCampaignRows();
 		break;
 
 	case EA9MenuPanel::Missions:
@@ -693,6 +739,13 @@ void UA9MainMenuWidget::BuildRows()
 
 	case EA9MenuPanel::Audio:
 		AddRow(I::Volume, K::Slider, TEXT("Master Volume"), TEXT("Overall Loudness"));
+		AddRow(I::CommLevel, K::Stepper, TEXT("Mission Radio"), TEXT("Calls From Mission Control"));
+		AddRow(I::AmbientLevel, K::Stepper, TEXT("Ambient"), TEXT("Cabin, Suit and Station Air"));
+		AddRow(I::RadioLevel, K::Stepper, TEXT("World Radio"), TEXT("The Music Receiver. Open It in Flight With J"));
+		AddRow(I::MissionMusic, K::Stepper, TEXT("Mission Music"), TEXT("One Piece for Each Part of the Journey. Silence Is the Standard"));
+		AddRow(I::MusicLevel, K::Stepper, TEXT("Mission Music Level"), TEXT("Loudness of the Mission Music"));
+		AddRow(I::RadioDuck, K::Stepper, TEXT("Lower Music for the Mission"), TEXT("Quieter During Launch and Landing. Off During an Alarm"));
+		AddRow(I::RadioEra, K::Stepper, TEXT("Radio Era"), TEXT("Historical Leaves Out Every Modern Station"));
 		AddRow(I::Captions, K::Stepper, TEXT("Radio Captions"), TEXT("Show Radio Calls as Text at the Bottom of the Screen"));
 		break;
 
@@ -772,6 +825,7 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::Info, K::Info, TEXT("Systems, art and audio"), TEXT(""), true, TEXT("Built with Claude (Anthropic)"));
 		AddRow(I::Info, K::Info, TEXT("Menu artwork"), TEXT(""), true, TEXT("AI-generated image, directed by SefBlood"));
 		AddRow(I::Info, K::Info, TEXT("Narrator and radio voices"), TEXT(""), true, TEXT("Synthetic speech, Kokoro (Apache 2.0)"));
+		AddRow(I::Info, K::Info, TEXT("Music"), TEXT(""), true, TEXT("Written and recorded for Aether9 with VSCO 2 Community Edition samples (CC0). Bach and Debussy scores: Mutopia Project (CC0)"));
 		AddRow(I::Info, K::Info, TEXT("Film pictures"), TEXT(""), true, TEXT("AI-generated with Google Gemini, directed by SefBlood"));
 		AddRow(I::Info, K::Info, TEXT("Moon and Earth data"), TEXT(""), true, TEXT("NASA, NASA/GSFC/Arizona State University (LROC), LOLA"));
 		AddRow(I::Info, K::Info, TEXT("Archive models and pictures"), TEXT(""), true, TEXT("NASA 3D Resources, and drawings made for this game"));
@@ -808,6 +862,7 @@ void UA9MainMenuWidget::ResetState(bool bContinueEnabled)
 {
 	bContinue = bContinueEnabled;
 	Panel = EA9MenuPanel::Main;
+	SlotNote.Reset();
 	LastIndex.Reset();
 	PendingAction = nullptr;
 	bDraggingVolume = false;
@@ -862,6 +917,8 @@ void UA9MainMenuWidget::OpenPanel(EA9MenuPanel NewPanel)
 	LastIndex.Add(static_cast<uint8>(Panel), Index);
 	if (NewPanel != EA9MenuPanel::Briefing) { CareerIndex = -1; }
 	Panel = NewPanel;
+	SlotNote.Reset();
+	if (Panel == EA9MenuPanel::Campaigns) { ReadSlots(); }
 	PanelFade = 0.f;
 	bDraggingVolume = false;
 	if (Panel == EA9MenuPanel::Controls) { bControlsGamepad = bGamepad; }
@@ -882,6 +939,21 @@ FString UA9MainMenuWidget::ValueFor(EA9MenuItem Item) const
 	case EA9MenuItem::Volume: return O->GetVolumeLabel();
 	case EA9MenuItem::FlightModel: return O->GetAssistLabel();
 	case EA9MenuItem::Guide: return O->GetGuideLabel();
+	case EA9MenuItem::RadioLevel:
+	case EA9MenuItem::MusicLevel:
+	case EA9MenuItem::AmbientLevel:
+	case EA9MenuItem::CommLevel:
+	case EA9MenuItem::MissionMusic:
+	case EA9MenuItem::RadioDuck:
+	case EA9MenuItem::RadioEra:
+	{
+		const UA9RadioSubsystem* R = UA9RadioSubsystem::Get(this);
+		if (!R) { return TEXT("-"); }
+		if (Item == EA9MenuItem::MissionMusic) { return R->bMissionMusic ? TEXT("On") : TEXT("Off"); }
+		if (Item == EA9MenuItem::RadioDuck) { return R->bDuck ? TEXT("On") : TEXT("Off"); }
+		if (Item == EA9MenuItem::RadioEra) { return R->bHistorical ? TEXT("Historical") : TEXT("Modern"); }
+		return FString::Printf(TEXT("%d%%"), R->GetLevel(static_cast<int32>(Item) - static_cast<int32>(EA9MenuItem::RadioLevel)) * 10);
+	}
 	case EA9MenuItem::Captions: return O->GetCaptionsLabel();
 	case EA9MenuItem::InvertPitch: return O->GetInvertPitchLabel();
 	case EA9MenuItem::LookSpeed: return O->GetLookSpeedLabel();
@@ -946,8 +1018,10 @@ void UA9MainMenuWidget::Refresh()
 		FString D = Rows.IsValidIndex(Index) ? Rows[Index].Description : FString();
 		if (D.IsEmpty() && Panel == EA9MenuPanel::Records) { D = TEXT("Most Recent Flights"); }
 		if (D.IsEmpty() && Panel == EA9MenuPanel::Credits) { D = TEXT("Alternate Space History"); }
+		if (!SlotNote.IsEmpty()) { D = SlotNote; }
 		DescriptionText->SetText(FText::FromString(D));
 	}
+	RefreshCard();
 }
 
 void UA9MainMenuWidget::RefreshPrompt()
@@ -1016,6 +1090,7 @@ void UA9MainMenuWidget::ActivateSelected()
 	if (!O || PendingAction || !Rows.IsValidIndex(Index) || !Rows[Index].IsSelectable()) { return; }
 	TWeakObjectPtr<UA9MenuSubsystem> W = Owner;
 	using I = EA9MenuItem;
+	if (ActivateCampaign(Rows[Index].Item)) { return; }
 	switch (Rows[Index].Item)
 	{
 	case I::Play: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Play); break;
@@ -1122,6 +1197,15 @@ void UA9MainMenuWidget::AdjustSetting(int32 Direction)
 	case EA9MenuItem::Volume: O->CycleVolume(Direction); break;
 	case EA9MenuItem::FlightModel: O->CycleRealism(Direction); break;
 	case EA9MenuItem::Guide: O->CycleGuide(Direction); break;
+	case EA9MenuItem::RadioLevel:
+	case EA9MenuItem::MusicLevel:
+	case EA9MenuItem::AmbientLevel:
+	case EA9MenuItem::CommLevel:
+		if (UA9RadioSubsystem* R = UA9RadioSubsystem::Get(this)) { R->StepLevel(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::RadioLevel), Direction); }
+		break;
+	case EA9MenuItem::MissionMusic: if (UA9RadioSubsystem* R = UA9RadioSubsystem::Get(this)) { R->bMissionMusic = !R->bMissionMusic; R->SaveSettings(); } break;
+	case EA9MenuItem::RadioDuck: if (UA9RadioSubsystem* R = UA9RadioSubsystem::Get(this)) { R->bDuck = !R->bDuck; R->SaveSettings(); } break;
+	case EA9MenuItem::RadioEra: if (UA9RadioSubsystem* R = UA9RadioSubsystem::Get(this)) { R->bHistorical = !R->bHistorical; R->SaveSettings(); } break;
 	case EA9MenuItem::Captions: O->ToggleCaptions(); break;
 	case EA9MenuItem::InvertPitch: O->ToggleInvertPitch(); break;
 	case EA9MenuItem::LookSpeed: O->CycleLookSpeed(Direction); break;
@@ -1178,6 +1262,11 @@ FReply UA9MainMenuWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKe
 {
 	const FKey K = InKeyEvent.GetKey();
 	SetGamepad(K.IsGamepadKey());
+	if (Panel == EA9MenuPanel::CampaignName && !K.IsGamepadKey() && !IsKey(K, { EKeys::Up, EKeys::Down, EKeys::Enter, EKeys::Escape }))
+	{
+		if (K == EKeys::BackSpace && !Typed.IsEmpty()) { Typed.LeftChopInline(1); BuildRows(); }
+		return FReply::Handled();   // harfler NativeOnKeyChar'a gelir; W A S D burada gezinme değildir
+	}
 	if (Panel == EA9MenuPanel::Archive && Archive)
 	{
 		if (!Archive->HandleKey(K, InKeyEvent.IsRepeat())) { OpenPanel(ParentPanel()); }
@@ -1208,6 +1297,12 @@ FReply UA9MainMenuWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKe
 FReply UA9MainMenuWidget::NativeOnKeyChar(const FGeometry& InGeometry, const FCharacterEvent& InCharEvent)
 {
 	if (Panel == EA9MenuPanel::Archive && Archive) { Archive->HandleChar(InCharEvent.GetCharacter()); return FReply::Handled(); }
+	if (Panel == EA9MenuPanel::CampaignName)
+	{
+		const TCHAR C = InCharEvent.GetCharacter();
+		if (Typed.Len() < 24 && (FChar::IsAlnum(C) || C == TEXT(' ') || C == TEXT('-')) && !(C == TEXT(' ') && Typed.IsEmpty())) { Typed.AppendChar(C); LastIndex.Add(static_cast<uint8>(Panel), 0); BuildRows(); }
+		return FReply::Handled();
+	}
 	return Super::NativeOnKeyChar(InGeometry, InCharEvent);
 }
 
@@ -1415,4 +1510,213 @@ void UA9MainMenuWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTim
 		PendingAction = nullptr;
 		Run();
 	}
+}
+
+// ---------------------------------------------------------------------------
+// Kariyer kayıtları
+// ---------------------------------------------------------------------------
+
+void UA9MainMenuWidget::ReadSlots()
+{
+	Cards.SetNum(A9Save::Campaigns + 1);
+	CardPictures.Init(nullptr, A9Save::Campaigns + 1);
+	CardShown = -1;
+	for (int32 c = 1; c <= A9Save::Campaigns; ++c)
+	{
+		FSlotCard& K = Cards[c];
+		K = FSlotCard();
+		const EA9SaveState All = A9Save::StateOf(c);
+		K.State = static_cast<int32>(All);
+		if (All == EA9SaveState::Empty) { K.Name = TEXT("Empty"); K.bPrevious = A9Save::HasPrevious(c); continue; }
+		EA9SaveState S = EA9SaveState::Empty;
+		const UA9CampaignMeta* M = Cast<UA9CampaignMeta>(A9Save::Peek(c, EA9SaveCat::Meta, S));
+		const UA9LunarMemorySave* L = Cast<UA9LunarMemorySave>(A9Save::Peek(c, EA9SaveCat::Moon, S));
+		const UA9FlightLogSave* F = Cast<UA9FlightLogSave>(A9Save::Peek(c, EA9SaveCat::Career, S));
+		const UA9ExpeditionSave* X = Cast<UA9ExpeditionSave>(A9Save::Peek(c, EA9SaveCat::Expedition, S));
+		K.Name = M && !M->Name.IsEmpty() ? M->Name : UA9SaveSubsystem::Names()[(c - 1) % UA9SaveSubsystem::Names().Num()];
+		auto Line = [&K](const TCHAR* A, const FString& B) { if (!B.IsEmpty()) { K.Lines.Emplace(A, B); } };
+		Line(TEXT("Mission"), M ? M->Chapter : FString());
+		Line(TEXT("Location"), M ? M->Place : FString());
+		Line(TEXT("Craft"), M ? M->Craft : FString());
+		if (X) { Line(TEXT("Expedition"), FString::Printf(TEXT("Waiting at %s"), FA9ExpeditionRecord::PhaseTitle(X->Record.Phase))); }
+		if (L) { const FA9BaseRecord& B = L->Record.Base; Line(TEXT("Moonbase"), B.bFounded ? FString::Printf(TEXT("Day %d, %d of %d buildings work"), 1 + FMath::FloorToInt(B.Hours / 24.f), A9Base::RunningCount(B), A9Base::N) : FString(TEXT("Not founded"))); Line(TEXT("Landing sites"), FString::FromInt(L->Record.Sites.Num())); }
+		int32 Done = 0;
+		if (F) { while (Done < UA9MissionProgram::Career().Num() && F->Best.FindRef(UA9MissionProgram::Career()[Done].MissionId) > 0) { ++Done; } }
+		Line(TEXT("Career"), FString::Printf(TEXT("%d of %d flights, %d %%"), Done, UA9MissionProgram::Career().Num(), Done * 100 / FMath::Max(UA9MissionProgram::Career().Num(), 1)));
+		if (M && M->Saved.GetTicks() > 0) { Line(TEXT("Time flown"), M->PlayText()); Line(TEXT("Last recorded"), M->Saved.ToFormattedString(TEXT("%d %b %Y   %H:%M"))); }
+		if (M && M->Picture.Num() > 200) { CardPictures[c] = FImageUtils::ImportBufferAsTexture2D(M->Picture); }
+	}
+}
+
+void UA9MainMenuWidget::BuildCampaignRows()
+{
+	using I = EA9MenuItem;
+	using K = EA9MenuRowKind;
+	if (Cards.Num() <= A9Save::Campaigns) { ReadSlots(); }
+	const bool bFlight = Owner.IsValid() && Owner->IsSessionActive();
+	static const TCHAR* About[] = { TEXT("Nothing Recorded Here"), TEXT("Ready to Load"), TEXT("The Newest File Was Damaged. The Record Before It Is Used"),
+		TEXT("Part of This Record Cannot Be Read. It Will Not Be Overwritten"), TEXT("Recorded by a Newer Version of Aether9. Update the Game to Open It") };
+	if (Panel == EA9MenuPanel::Campaigns)
+	{
+		for (int32 c = 1; c <= A9Save::Campaigns; ++c)
+		{
+			const FSlotCard& Q = Cards[c];
+			const bool bActive = c == A9Save::Active();
+			AddRow(I::Slot, K::Action, FString::Printf(TEXT("%d    %s%s"), c, *Q.Name, Q.State >= 3 ? TEXT("    (Cannot Open)") : (bActive ? TEXT("    (Current)") : TEXT(""))),
+				bActive && Q.State < 2 ? FString(TEXT("The Campaign You Are Playing")) : FString(About[FMath::Clamp(Q.State, 0, 4)]));
+			Rows.Last().Param = c;
+		}
+		return;
+	}
+	const FSlotCard& Q = Cards[SlotNo];
+	const bool bActive = SlotNo == A9Save::Active();
+	const EA9SaveState S = static_cast<EA9SaveState>(Q.State);
+	if (Panel == EA9MenuPanel::CampaignName)
+	{
+		AddRow(I::SlotPick, K::Action, Typed.IsEmpty() ? FString(TEXT("Type a Name")) : Typed + TEXT("_"), TEXT("Type on the Keyboard, or Choose a Name Below"), true);
+		for (const FString& N : UA9SaveSubsystem::Names()) { AddRow(I::SlotPick, K::Action, N, TEXT("Use This Name")); Rows.Last().Param = 1; }
+		return;
+	}
+	if (Panel == EA9MenuPanel::CampaignDelete)
+	{
+		AddRow(I::SlotBack, K::Action, TEXT("Keep It"), TEXT("Go Back Without Changing Anything"));
+		AddRow(I::SlotDeleteYes, K::Action, FString::Printf(TEXT("Delete %s"), *Q.Name), TEXT("Career, Moonbase and Expedition. You Can Undo Until You Use This Slot Again"));
+		return;
+	}
+	const FString Leave = bFlight ? TEXT("Leaves This Flight. It Resumes From the Start of Its Current Stage") : TEXT("");
+	if (S == EA9SaveState::Empty)
+	{
+		AddRow(I::SlotNew, K::Action, TEXT("Start New Campaign"), bFlight ? Leave : FString(TEXT("Your Other Campaigns Stay as They Are")));
+		if (Q.bPrevious) { AddRow(I::SlotUndo, K::Action, TEXT("Undo Delete"), TEXT("Bring Back the Campaign Deleted From This Slot")); }
+		return;
+	}
+	if (S == EA9SaveState::Newer) { AddRow(I::SlotBack, K::Action, TEXT("Back"), About[4]); return; }
+	if (S == EA9SaveState::Damaged) { AddRow(I::SlotAside, K::Action, TEXT("Set Damaged Files Aside"), TEXT("Keeps a Copy of Them, Then Opens What Can Still Be Read")); }
+	else if (bActive)
+	{
+		AddRow(I::SlotSave, K::Action, TEXT("Save Now"), bFlight ? TEXT("This Flight Resumes From the Start of Its Current Stage") : TEXT("Everything Is Also Recorded Automatically"));
+		AddRow(I::SlotName, K::Action, TEXT("Rename"), TEXT("Give This Campaign Its Own Name"));
+	}
+	else { AddRow(I::SlotLoad, K::Action, TEXT("Load This Campaign"), bFlight ? Leave : FString(TEXT("The Current Campaign Is Saved First"))); }
+	if (S != EA9SaveState::Damaged)
+	{
+		int32 Free = 0;
+		for (int32 c = A9Save::Campaigns; c >= 1; --c) { if (Cards[c].State == 0) { Free = c; } }
+		AddRow(I::SlotCopy, K::Action, TEXT("Copy to an Empty Slot"), Free ? FString::Printf(TEXT("Writes a Second Copy to Slot %d"), Free) : FString(TEXT("No Empty Slot")), Free > 0);
+		Rows.Last().Param = Free;
+	}
+	AddRow(I::SlotDelete, K::Action, TEXT("Delete"), bActive && bFlight ? TEXT("Not While You Are Flying in It") : TEXT("Asks Once More Before Deleting"), !(bActive && bFlight));
+}
+
+void UA9MainMenuWidget::RefreshCard()
+{
+	if (!CardFrame || !CardStack) { return; }
+	const bool bShow = Panel == EA9MenuPanel::Campaigns || Panel == EA9MenuPanel::Campaign || Panel == EA9MenuPanel::CampaignName || Panel == EA9MenuPanel::CampaignDelete;
+	const int32 Which = !bShow ? -1 : (Panel == EA9MenuPanel::Campaigns ? (Rows.IsValidIndex(Index) ? Rows[Index].Param : -1) : SlotNo);
+	if (Which == CardShown) { return; }
+	CardShown = Which;
+	CardFrame->SetVisibility(Cards.IsValidIndex(Which) && Which > 0 ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+	if (!Cards.IsValidIndex(Which) || Which < 1) { return; }
+	const FSlotCard& Q = Cards[Which];
+	const FLinearColor Green = Hex(0x8F, 0xB0, 0x86), Red = Hex(0xC4, 0x53, 0x3A);
+	static const TCHAR* Mark[] = { TEXT("Empty"), TEXT("Record good"), TEXT("Recovered from backup"), TEXT("Damaged"), TEXT("Needs a newer version") };
+	const FLinearColor Tint[] = { ColMuted, Green, ColAmber, Red, ColAmber };
+	CardStack->ClearChildren();
+	auto Add = [this](UWidget* W, float Below) { if (UVerticalBoxSlot* S = CardStack->AddChildToVerticalBox(W)) { S->SetPadding(FMargin(0.f, 0.f, 0.f, Below)); } };
+	UHorizontalBox* Head = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass());
+	USizeBox* Wide = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass());
+	Wide->SetWidthOverride(330.f);
+	Wide->AddChild(MakeText(FString::Printf(TEXT("Record %d"), Which), Font(15.f, true, 40), ColIvory));
+	Head->AddChildToHorizontalBox(Wide);
+	Head->AddChildToHorizontalBox(MakeText(Mark[FMath::Clamp(Q.State, 0, 4)], Font(15.f, false, 20), Tint[FMath::Clamp(Q.State, 0, 4)]));
+	Add(Head, 14.f);
+	USizeBox* Pic = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass());
+	Pic->SetWidthOverride(560.f);
+	const UTexture2D* T = CardPictures.IsValidIndex(Which) ? CardPictures[Which].Get() : nullptr;
+	if (T)
+	{
+		UImage* Im = WidgetTree->ConstructWidget<UImage>(UImage::StaticClass());
+		FSlateBrush B;
+		B.SetResourceObject(CardPictures[Which]);
+		B.ImageSize = FVector2D(560.f, 560.f * T->GetSizeY() / FMath::Max(T->GetSizeX(), 1));
+		Im->SetBrush(B);
+		Pic->SetHeightOverride(B.ImageSize.Y);
+		Pic->AddChild(Im);
+	}
+	else { Pic->SetHeightOverride(2.f); Pic->AddChild(MakeBlock(ColTrack)); }
+	Add(Pic, 16.f);
+	for (const TPair<FString, FString>& L : Q.Lines)
+	{
+		UHorizontalBox* Row = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass());
+		USizeBox* A = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass());
+		A->SetWidthOverride(170.f);
+		A->AddChild(MakeText(L.Key, Font(14.f), ColMuted));
+		Row->AddChildToHorizontalBox(A);
+		Row->AddChildToHorizontalBox(MakeText(L.Value, Font(14.f), ColIvory));
+		Add(Row, 7.f);
+	}
+	if (Q.Lines.Num() == 0) { Add(MakeText(Q.bPrevious ? TEXT("A deleted campaign can still be brought back.") : TEXT("No flights recorded."), Font(14.f), ColMuted), 0.f); }
+}
+
+bool UA9MainMenuWidget::ActivateCampaign(EA9MenuItem Item)
+{
+	using I = EA9MenuItem;
+	if (Item < I::Campaigns || Item > I::SlotBack) { return false; }
+	UA9MenuSubsystem* O = Owner.Get();
+	UA9SaveSubsystem* Save = UA9SaveSubsystem::Get(this);
+	if (!O || !Save) { return true; }
+	O->PlayUISound(EA9UISound::Confirm);
+	auto Again = [this](const TCHAR* Note)
+	{
+		ReadSlots();
+		BuildRows();
+		SlotNote = Note;
+		Refresh();
+	};
+	TWeakObjectPtr<UA9SaveSubsystem> W = Save;
+	TWeakObjectPtr<UA9MainMenuWidget> Me = this;
+	const int32 N = SlotNo;
+	switch (Item)
+	{
+	case I::Campaigns: OpenPanel(EA9MenuPanel::Campaigns); break;
+	case I::Slot: SlotNo = FMath::Clamp(Rows[Index].Param, 1, A9Save::Campaigns); LastIndex.Remove(static_cast<uint8>(EA9MenuPanel::Campaign)); OpenPanel(EA9MenuPanel::Campaign); break;
+	case I::SlotBack: OpenPanel(ParentPanel()); break;
+	case I::SlotSave: { const bool bOk = Save->SaveNow(); Again(bOk ? TEXT("Recorded and Checked") : TEXT("Could Not Save. Your Last Good Record Is Safe. Check the Free Disk Space")); break; }
+	case I::SlotName: Typed.Reset(); LastIndex.Remove(static_cast<uint8>(EA9MenuPanel::CampaignName)); OpenPanel(EA9MenuPanel::CampaignName); break;
+	case I::SlotPick:
+	{
+		const FString Name = Rows[Index].Param == 1 ? Rows[Index].Label->GetText().ToString() : Typed;
+		if (Name.TrimStartAndEnd().IsEmpty()) { break; }
+		Save->Rename(Name);
+		Typed.Reset();
+		ReadSlots();
+		OpenPanel(EA9MenuPanel::Campaign);
+		break;
+	}
+	case I::SlotCopy: { const bool bOk = A9Save::Copy(N, Rows[Index].Param); Again(bOk ? TEXT("Copied") : TEXT("Could Not Copy. Nothing Was Changed")); break; }
+	case I::SlotDelete: LastIndex.Remove(static_cast<uint8>(EA9MenuPanel::CampaignDelete)); OpenPanel(EA9MenuPanel::CampaignDelete); break;
+	case I::SlotDeleteYes: { const bool bOk = A9Save::Delete(N); OpenPanel(EA9MenuPanel::Campaigns); if (!bOk) { SlotNote = TEXT("Could Not Delete"); Refresh(); } break; }
+	case I::SlotUndo: { const bool bOk = A9Save::RestorePrevious(N); LastIndex.Remove(static_cast<uint8>(EA9MenuPanel::Campaign)); Again(bOk ? TEXT("The Campaign Is Back") : TEXT("Nothing Could Be Brought Back")); break; }
+	case I::SlotAside: { const int32 Got = A9Save::SetAside(N); LastIndex.Remove(static_cast<uint8>(EA9MenuPanel::Campaign)); Again(Got > 0 ? TEXT("The Damaged Files Are Kept Separately") : TEXT("Nothing Was Changed")); break; }
+	case I::SlotLoad:
+	case I::SlotNew:
+	{
+		const bool bNew = Item == I::SlotNew;
+		if (LoadText) { LoadText->SetText(FText::FromString(bNew ? TEXT("OPENING A NEW RECORD") : TEXT("READING CAMPAIGN RECORD"))); LoadText->SetVisibility(ESlateVisibility::HitTestInvisible); }
+		RunAfterFade([W, Me, N, bNew]()
+		{
+			const bool bOk = W.IsValid() && (bNew ? W->NewCampaign(N) : W->Load(N));
+			if (bOk || !Me.IsValid()) { return; }
+			Me->LoadText->SetVisibility(ESlateVisibility::Collapsed);
+			Me->BlackTarget = 0.f;
+			Me->ReadSlots();
+			Me->BuildRows();
+			Me->SlotNote = TEXT("Could Not Open This Record. Nothing Was Changed");
+			Me->Refresh();
+		});
+		break;
+	}
+	default: break;
+	}
+	return true;
 }

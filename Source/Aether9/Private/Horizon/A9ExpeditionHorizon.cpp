@@ -31,6 +31,11 @@ namespace
 	}
 }
 
+double AA9ExpeditionController::GetEarthSignal() const
+{
+	return Phase == EA9ExPhase::LunarOrbit || Phase == EA9ExPhase::OrbitInsertion || Phase == EA9ExPhase::Docking || Phase == EA9ExPhase::HomeBurn ? Signal(Sim) : 1.0;
+}
+
 void AA9ExpeditionController::BeginHorizonOrbit()
 {
 	Sim.PlaceInLunarOrbit(FA9TrajectorySimulation::LunarOrbitM, EarthAngle(Sim) - FMath::DegreesToRadians(bGoingHome ? 241.0 : 66.0));

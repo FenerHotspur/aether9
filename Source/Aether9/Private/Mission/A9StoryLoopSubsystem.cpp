@@ -1,6 +1,7 @@
 // A9StoryLoopSubsystem.cpp — bkz. A9StoryLoopSubsystem.h
 
 #include "Mission/A9StoryLoopSubsystem.h"
+#include "Radio/A9RadioSubsystem.h"
 #include "Mission/A9FlightLog.h"
 #include "Cinematics/A9CinematicDirector.h"
 #include "Mission/A9MissionProgram.h"
@@ -781,7 +782,7 @@ void UA9StoryLoopSubsystem::TickAudio(float RealDt)
 	if (CabinLoop)
 	{
 		CabinVol = bFlash ? 0.06f : (bExternal ? 0.001f : 0.20f);
-		CabinLoop->SetVolumeMultiplier(CabinVol);
+		CabinLoop->SetVolumeMultiplier(FMath::Max(CabinVol * UA9RadioSubsystem::Ambient(this), 0.001f));
 		CabinLoop->SetLowPassFilterEnabled(true);
 		CabinLoop->SetLowPassFilterFrequency(CabinCutHz);
 	}

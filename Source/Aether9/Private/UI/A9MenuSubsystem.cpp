@@ -41,6 +41,8 @@
 #include "Scalability.h"
 #include "Sound/SoundBase.h"
 #include "Spacecraft/SpacecraftActor.h"
+#include "Save/A9SaveStore.h"
+#include "Save/A9SaveSubsystem.h"
 #include "UI/A9MainMenuWidget.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Menu, Log, All);
@@ -150,9 +152,7 @@ bool UA9MenuSubsystem::IsMenuOpen() const
 
 bool UA9MenuSubsystem::CanContinue() const
 {
-	return bSessionActive || UGameplayStatics::DoesSaveGameExist(TEXT("Aether9_Legacy"), 0)
-		|| UGameplayStatics::DoesSaveGameExist(TEXT("Aether9_FlightLog"), 0)
-		|| (FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit")) && UGameplayStatics::DoesSaveGameExist(TEXT("Aether9_FlightLog_Test"), 0));
+	return bSessionActive || A9Save::Has(EA9SaveCat::Career) || A9Save::Has(EA9SaveCat::History);
 }
 
 // ---------------------------------------------------------------------------
@@ -298,6 +298,18 @@ void UA9MenuSubsystem::ActionContinueExpedition()
 	if (!Program || !A9ExpeditionSave::Read(R)) { return; }
 	++ActionCounts[1];
 	Program->Select(UA9MissionProgram::Find(TEXT("Expedition")));
+	if (R.bLanded && (R.Phase == EA9ExPhase::Surface || R.Phase == EA9ExPhase::LunarAscent))
+	{
+		// Kayıtlı yer zeminin altında ya da havada kaldıysa (arazi güncellenmiş olabilir) zemine oturtulur.
+		const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
+		FVector At, N;
+		if (Moon && Moon->GroundAt(R.LandingLocation, At, N))
+		{
+			const double Want = At.Z + 429.0;
+			if (FMath::Abs(R.LandingLocation.Z - Want) > 400.0) { UE_LOG(LogA9Menu, Warning, TEXT("[A9] Kayıtlı iniş yüksekliği düzeltildi: %.0f cm"), Want - R.LandingLocation.Z); R.LandingLocation.Z = Want; R.LandingRotation = FRotator(0.0, R.LandingRotation.Yaw, 0.0); }
+		}
+		else { UE_LOG(LogA9Menu, Warning, TEXT("[A9] Kayıtlı iniş yerinde zemin yok: inişin başına dönülüyor")); R.bLanded = false; R.Phase = EA9ExPhase::Landing; }
+	}
 	Program->Expedition() = R;
 	StartExpeditionAt(R.Phase);
 }
@@ -1148,7 +1160,10 @@ void UA9MenuSubsystem::Tick(float DeltaTime)
 		if (PC && (PC->WasInputKeyJustPressed(EKeys::Escape) || PC->WasInputKeyJustPressed(EKeys::M)
 			|| PC->WasInputKeyJustPressed(EKeys::Gamepad_Special_Right)))
 		{
-			ShowMenu(true);
+			// Önce arayüzsüz bir kare: kariyer ekranındaki küçük resim. Menü iki kare sonra açılır.
+			if (UA9SaveSubsystem* Save = UA9SaveSubsystem::Get(World)) { Save->TakePicture(); PauseIn = 2; }
+			else { ShowMenu(true); }
 		}
+		else if (PauseIn > 0 && --PauseIn == 0) { ShowMenu(true); }
 	}
 }

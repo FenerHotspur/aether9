@@ -82,6 +82,9 @@ public:
 	void SetExternal(const FString& Line1, const FString& Line2, const FString& Line3, const FColor& Color, const FString& Arrow = FString());
 	void ClearExternal();
 	/** Satır görev başına bir kez söylenir. */
+	/** Görev telsizi şu an konuşuyor. */
+	bool IsRadioTalking() const { return Clock < RadioBusyUntil - 0.5f; }
+	bool IsAlarmOn() const;
 	void ExternalSay(FName Line, bool bUrgent);
 
 private:
