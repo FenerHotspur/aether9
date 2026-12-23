@@ -1894,6 +1894,8 @@ Sleep debt	Uyku açığı
 Absorbed dose	Emilen doz
 Dose equivalent	Doz eşdeğeri
 Solar storms	Güneş fırtınaları
+Offline speech recognition	İnternetsiz konuşma tanıma
+whisper.cpp, The ggml authors (MIT)	whisper.cpp, The ggml authors (MIT)
 COLD COCKPIT	soğuk kokpit
 COLD COCKPIT # / # *	soğuk kokpit # / # *
 D-PAD RIGHT: PRO	yön tuşu sağ: PRO

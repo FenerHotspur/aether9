@@ -41,3 +41,5 @@ Sleep debt|Søvngæld|Uyku açığı
 Absorbed dose|Absorberet dosis|Emilen doz
 Dose equivalent|Dosisækvivalent|Doz eşdeğeri
 Solar storms|Solstorme|Güneş fırtınaları
+Offline speech recognition|Talegenkendelse uden internet|İnternetsiz konuşma tanıma
+whisper.cpp, The ggml authors (MIT)|whisper.cpp, The ggml authors (MIT)|whisper.cpp, The ggml authors (MIT)
