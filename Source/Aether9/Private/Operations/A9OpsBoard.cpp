@@ -33,7 +33,7 @@ namespace
 
 uint32 A9OpsBoard::Stamp(const FA9BaseRecord& B)
 {
-	return static_cast<uint32>(FMath::FloorToInt(B.Hours / 24.f)) * 7919u + B.Ops.Log.Num() * 131u + A9Ops::DoneCount(B) * 17u + B.Ops.Stage * 5u + static_cast<uint32>(B.Flight.State) * 1009u + NextJob(B) * 3u;
+	return static_cast<uint32>(FMath::FloorToInt32(B.Hours / 24.f)) * 7919u + B.Ops.Log.Num() * 131u + A9Ops::DoneCount(B) * 17u + B.Ops.Stage * 5u + static_cast<uint32>(B.Flight.State) * 1009u + NextJob(B) * 3u;
 }
 
 void A9OpsBoard::Under(FA9VectorPen& P)

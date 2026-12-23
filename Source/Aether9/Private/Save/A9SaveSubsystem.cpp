@@ -201,7 +201,7 @@ void UA9SaveSubsystem::Describe()
 	M->Done = UA9MissionProgram::CareerProgress();
 	M->Total = UA9MissionProgram::Career().Num();
 	const FA9BaseRecord& B = A9LunarMemory::Get().Base;
-	M->Base = B.bFounded ? FString::Printf(TEXT("Day %d, %d of %d buildings work"), 1 + FMath::FloorToInt(B.Hours / 24.f), A9Base::RunningCount(B), A9Base::N) : FString(TEXT("Not founded"));
+	M->Base = B.bFounded ? FString::Printf(TEXT("Day %d, %d of %d buildings work"), 1 + FMath::FloorToInt32(B.Hours / 24.f), A9Base::RunningCount(B), A9Base::N) : FString(TEXT("Not founded"));
 	const UWorld* W = GetGameInstance() ? GetGameInstance()->GetWorld() : nullptr;
 	UA9MissionProgram* P = W ? W->GetSubsystem<UA9MissionProgram>() : nullptr;
 	const FA9MissionSpec* S = P ? P->GetActive() : nullptr;

@@ -261,7 +261,7 @@ float A9Ops::Commit(FA9BaseRecord& B, int32 M, int32 Mode, const double* X, cons
 	FA9NavPlan P;
 	P.Mission = static_cast<uint8>(M); P.Mode = static_cast<uint8>(Mode); P.Grade = static_cast<uint8>(R.Grade);
 	P.X0 = static_cast<float>(X[0]); P.X1 = static_cast<float>(X[1]); P.X2 = static_cast<float>(X[2]);
-	P.Days = static_cast<float>(R.Days); P.Dv = static_cast<float>(R.Dv); P.Prop = static_cast<float>(R.Prop); P.AtHours = B.Hours;
+	P.Days = static_cast<float>(R.Days); P.Dv = static_cast<float>(R.Dv); P.Prop = static_cast<float>(R.Prop); P.AtHours = static_cast<float>(B.Hours);
 	O.Log.Add(P);
 	if (O.Log.Num() > 60) { O.Log.RemoveAt(0); }
 	// Ay rotası gerçek kargo uçuşlarının rotası olur.

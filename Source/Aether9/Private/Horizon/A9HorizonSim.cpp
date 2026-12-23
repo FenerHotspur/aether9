@@ -65,7 +65,7 @@ bool A9Horizon::Authorize(FA9LunarMemoryRecord& M)
 {
 	if (M.Horizon.bAuthorized || Met(M) < Count) { return false; }
 	M.Horizon.bAuthorized = true;
-	M.Base.Log.Add(FString::Printf(TEXT("Day %d: Operation Dark Horizon authorized"), 1 + FMath::FloorToInt(M.Base.Hours / 24.f)));
+	M.Base.Log.Add(FString::Printf(TEXT("Day %d: Operation Dark Horizon authorized"), 1 + FMath::FloorToInt32(M.Base.Hours / 24.f)));
 	return true;
 }
 

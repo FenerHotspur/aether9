@@ -343,7 +343,7 @@ void AA9BaseSite::FillPanel()
 	auto Add = [this, &R](const FString& T, const FString& V = FString(), bool bOn = true, int32 Param = 0) { FA9BoardRow& X = R.AddDefaulted_GetRef(); X.Text = T; X.Value = V; X.bEnabled = bOn; RowParam.Add(Param); };
 	auto Head = [this, &R](const TCHAR* T) { FA9BoardRow& X = R.AddDefaulted_GetRef(); X.Text = T; X.bHead = true; RowParam.Add(-1); };
 	static const TCHAR* Phases[] = { TEXT(""), TEXT("LUNAR OUTPOST"), TEXT("RESEARCH BASE"), TEXT("PERMANENT SETTLEMENT") };
-	Board->Sub = FString::Printf(TEXT("DAY %d   %02d:00      %s      FUNDING %.0f M"), 1 + FMath::FloorToInt(B.Hours / 24.f), FMath::FloorToInt(FMath::Fmod(B.Hours, 24.f)), A9Base::StageName(A9Base::Stage(B)), B.Budget);
+	Board->Sub = FString::Printf(TEXT("DAY %d   %02d:00      %s      FUNDING %.0f M"), 1 + FMath::FloorToInt32(B.Hours / 24.f), FMath::FloorToInt32(FMath::Fmod(B.Hours, 24.0)), A9Base::StageName(A9Base::Stage(B)), B.Budget);
 	Board->Foot = TEXT("Up / Down: choose      E or Enter: open      Q or Backspace: back      B: close");
 	TArray<FString>& S = Board->Side;
 	switch (Panel)

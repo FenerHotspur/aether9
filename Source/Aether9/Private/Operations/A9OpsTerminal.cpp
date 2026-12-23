@@ -246,7 +246,7 @@ bool FA9OpsTerminal::Key(EA9OpsKey K, FA9BaseRecord& B)
 void FA9OpsTerminal::DrawFrame(FA9VectorPen& P, const FA9BaseRecord& B, const TCHAR* Title, const TCHAR* Foot) const
 {
 	P.Text(TEXT("AETHER9 LUNAR OPERATIONS"), 46, 36, 15, Mid);
-	P.Text(FString::Printf(TEXT("%s   %02d:00"), *A9Ops::DateText(A9Ops::Today(B)), FMath::FloorToInt(FMath::Fmod(B.Hours, 24.f))), 978, 36, 15, Mid, 2);
+	P.Text(FString::Printf(TEXT("%s   %02d:00"), *A9Ops::DateText(A9Ops::Today(B)), FMath::FloorToInt32(FMath::Fmod(B.Hours, 24.0))), 978, 36, 15, Mid, 2);
 	P.Line(FVector2D(46, 62), FVector2D(978, 62), Low);
 	P.Text(Title, 46, 80, 24, Full, 0, 1.25f);
 	P.Line(FVector2D(46, 712), FVector2D(978, 712), Low);

@@ -1128,7 +1128,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 		Board->Strip.Reset();
 		if (bResting)
 		{
-			Board->Strip.Add(FString::Printf(TEXT("DAY %d   %02d:00      TIME X7200"), 1 + FMath::FloorToInt(B.Hours / 24.f), FMath::FloorToInt(FMath::Fmod(B.Hours, 24.f))));
+			Board->Strip.Add(FString::Printf(TEXT("DAY %d   %02d:00      TIME X7200"), 1 + FMath::FloorToInt32(B.Hours / 24.f), FMath::FloorToInt32(FMath::Fmod(B.Hours, 24.0))));
 			const int32 Job = A9Base::PrintJob(B);
 			Board->Strip.Add(Job >= 0 ? FString::Printf(TEXT("%s   LAYER %d OF %d"), A9Base::Buildings()[Job].Code, FMath::Min(A9Base::ShellLayers(Job), 1 + FMath::FloorToInt(B.Buildings[Job].Printed * A9Base::ShellLayers(Job))), A9Base::ShellLayers(Job)) : FString(A9Base::CargoText(B.Flight.State)));
 			Board->Strip.Add(TEXT("Any key: stop resting"));

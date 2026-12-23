@@ -17,7 +17,7 @@ namespace
 
 	void BaseLog(FA9BaseRecord& B, TArray<FString>* Out, const FString& T)
 	{
-		B.Log.Add(FString::Printf(TEXT("DAY %d  %s"), 1 + FMath::FloorToInt(B.Hours / 24.f), *T));
+		B.Log.Add(FString::Printf(TEXT("DAY %d  %s"), 1 + FMath::FloorToInt32(B.Hours / 24.f), *T));
 		while (B.Log.Num() > 24) { B.Log.RemoveAt(0); }
 		if (Out) { Out->Add(T); }
 		UE_LOG(LogA9Base, Display, TEXT("[A9] ÜS %.0f sa: %s"), B.Hours, *T);
@@ -429,7 +429,7 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 	{
 		const float H = FMath::Min(Hours, 0.5f);
 		Hours -= H;
-		B.Hours += H;
+		B.Hours += static_cast<double>(H);
 		// ---- kargo
 		FA9CargoFlight& F = B.Flight;
 		F.Hours += H;
@@ -519,7 +519,7 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		if (B.Hours >= B.NextFault)
 		{
 			FRandomStream R(7919 + B.Events * 104729);
-			B.NextFault = B.Hours + R.FRandRange(bGarage ? 170.f : 110.f, 260.f);
+			B.NextFault = static_cast<float>(B.Hours) + R.FRandRange(bGarage ? 170.f : 110.f, 260.f);
 			TArray<int32> Can;
 			for (int32 i = 0; i < N; ++i) { if (Running(B, static_cast<EA9Building>(i)) && B.Buildings[i].Fault == 0 && i != static_cast<int32>(EA9Building::Landing)) { Can.Add(i); } }
 			++B.Events;

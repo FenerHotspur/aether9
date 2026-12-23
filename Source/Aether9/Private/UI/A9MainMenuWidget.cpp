@@ -570,7 +570,7 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::NewMission, K::Action, TEXT("Moon and Home"), bInFlight ? TEXT("Abandon This Flight and Start in Lunar Orbit") : TEXT("The Short Mission: Land on the Moon, Then Bring Your Crew Home"));
 		{
 			const FA9BaseRecord& Base = A9LunarMemory::Get().Base;
-			AddRow(I::Moonbase, K::Action, TEXT("Moonbase"), Base.bFounded ? FString::Printf(TEXT("Day %d. %d of 10 Buildings Work"), 1 + FMath::FloorToInt(Base.Hours / 24.f), A9Base::RunningCount(Base)) : FString(TEXT("Print a Settlement From Lunar Soil. Land the Rest From Earth")));
+			AddRow(I::Moonbase, K::Action, TEXT("Moonbase"), Base.bFounded ? FString::Printf(TEXT("Day %d. %d of 10 Buildings Work"), 1 + FMath::FloorToInt32(Base.Hours / 24.f), A9Base::RunningCount(Base)) : FString(TEXT("Print a Settlement From Lunar Soil. Land the Rest From Earth")));
 		}
 		AddRow(I::Career, K::Action, TEXT("Career"), FString::Printf(TEXT("Ten Flights Through the Space Race, 1957 to 1969. %d Complete"), UA9MissionProgram::CareerProgress()));
 		AddRow(I::Missions, K::Action, TEXT("Single Mission"), TEXT("Fly One Part of the Journey, or a Challenge"));
@@ -1654,7 +1654,7 @@ void UA9MainMenuWidget::ReadSlots()
 		Line(TEXT("Location"), M ? M->Place : FString());
 		Line(TEXT("Craft"), M ? M->Craft : FString());
 		if (X) { Line(TEXT("Expedition"), FString::Printf(TEXT("Waiting at %s"), FA9ExpeditionRecord::PhaseTitle(X->Record.Phase))); }
-		if (L) { const FA9BaseRecord& B = L->Record.Base; Line(TEXT("Moonbase"), B.bFounded ? FString::Printf(TEXT("Day %d, %d of %d buildings work"), 1 + FMath::FloorToInt(B.Hours / 24.f), A9Base::RunningCount(B), A9Base::N) : FString(TEXT("Not founded"))); Line(TEXT("Landing sites"), FString::FromInt(L->Record.Sites.Num())); }
+		if (L) { const FA9BaseRecord& B = L->Record.Base; Line(TEXT("Moonbase"), B.bFounded ? FString::Printf(TEXT("Day %d, %d of %d buildings work"), 1 + FMath::FloorToInt32(B.Hours / 24.f), A9Base::RunningCount(B), A9Base::N) : FString(TEXT("Not founded"))); Line(TEXT("Landing sites"), FString::FromInt(L->Record.Sites.Num())); }
 		int32 Done = 0;
 		if (F) { while (Done < UA9MissionProgram::Career().Num() && F->Best.FindRef(UA9MissionProgram::Career()[Done].MissionId) > 0) { ++Done; } }
 		Line(TEXT("Career"), FString::Printf(TEXT("%d of %d flights, %d %%"), Done, UA9MissionProgram::Career().Num(), Done * 100 / FMath::Max(UA9MissionProgram::Career().Num(), 1)));

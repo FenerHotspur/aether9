@@ -105,7 +105,7 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() bool bFounded = false;
 	UPROPERTY() FVector Lander = FVector::ZeroVector;
 	UPROPERTY() float LanderYaw = 0.f;
-	UPROPERTY() float Hours = 0.f;
+	UPROPERTY() double Hours = 0.0;          // float iken 341 günden sonra küçük adımlar kayboluyordu (23.12.2026)
 	UPROPERTY() float Budget = 700.f;
 	UPROPERTY() float FeedT = 0.f;           // elenmiş regolit
 	UPROPERTY() float DugT = 0.f;            // toplam yerel malzeme
