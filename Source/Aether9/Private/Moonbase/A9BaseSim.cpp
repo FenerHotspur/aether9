@@ -191,7 +191,7 @@ int32 A9Base::PrintJob(const FA9BaseRecord& B)
 	return -1;
 }
 
-// Topraktan motor oksijeni: eritme-elektroliz türü yöntemler için kaynaklarda kilogram başına yaklaşık 20-30 kWh verilir; burada 25. Yalnız artan elektrik kullanılır.
+// Topraktan motor oksijeni: eritme-elektroliz türü yöntemler için kaynaklarda kilogram başına yaklaşık 20-30 kWh verilir; ölçülen eriyik elektrolizi bunun yaklaşık iki katıdır (bkz. LUNAR_INDUSTRY.md). Yalnız artan elektrik kullanılır.
 
 namespace
 {

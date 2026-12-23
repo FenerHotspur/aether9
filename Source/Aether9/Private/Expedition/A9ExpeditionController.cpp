@@ -38,6 +38,8 @@ using FSim = FA9TrajectorySimulation;
 
 namespace
 {
+	/** Motor kesildikten sonra kalan hız hatası, m/s. Tasarım tahmini: küçük bir itki kuyruğu ve ölçü hatası. */
+	constexpr double BurnResidual = 0.25;
 	const FColor ExGreen(110, 255, 140), ExAmber(255, 170, 60), ExRed(255, 70, 50);
 
 	FAutoConsoleCommandWithWorldAndArgs GExpeditionCmd(TEXT("a9.Sefer"),
@@ -764,7 +766,7 @@ void AA9ExpeditionController::TickCoast(float Dt, FLines& Out)
 			Say(TEXT("EX_BusOk"));
 			UE_LOG(LogA9Expedition, Display, TEXT("[A9] Bara B geri geldi, %.0f s"), BusTime);
 		}
-		else if (Aether9CVars::IsEasyMode() && BusTime > 60.f) { BusB->SetPosition(1); bBusFault = false; bBusDone = true; Say(TEXT("EX_BusGround")); }
+		else if (Aether9CVars::IsEasyMode() && BusTime > 60.f) { BusB->SetPosition(1); bBusFault = false; bBusDone = true; Say(TEXT("EX_BusOk")); }   // kolayda yardımcı pilot kapatır; sigorta Dünya'dan kapatılamaz
 		else if (Co2 > 15.f) { Fail(TEXT("CARBON DIOXIDE IN THE CABIN"), TEXT("SWITCH MAIN BUS B BACK ON")); }
 		return;
 	}
@@ -773,16 +775,16 @@ void AA9ExpeditionController::TickCoast(float Dt, FLines& Out)
 
 	// ---- Rota düzeltmesi
 	const double FixAt = (bOut ? 20.0 : 24.0) * 3600.0;
-	if (!bOut && !bVented && Since > 21.0 * 3600.0)
+	if (!bOut && !bVented)
 	{
+		// Dönüş yanması tam istenen hızda kesilmez. Küçük artık hata yol boyunca büyür; giriş açısı bu yüzden düzeltilir.
 		bVented = true;
-		Sim.Impulse(Sim.V, -3.2);   // havalandırma itkisi: giriş açısını dikleştirir
-		Say(TEXT("EX_Vent"));
-		UE_LOG(LogA9Expedition, Display, TEXT("[A9] Havalandırma sapması: giriş açısı %.2f"), Sim.PredictEarth().EntryAngleDeg);
+		Sim.Impulse(Sim.V, -BurnResidual);
+		UE_LOG(LogA9Expedition, Display, TEXT("[A9] Dönüş yanmasının artık hatası %.2f m/s: giriş açısı %.2f"), BurnResidual, Sim.PredictEarth().EntryAngleDeg);
 	}
 	if (!bCorrected && Since >= FixAt)
 	{
-		if (!bCorrecting) { bCorrecting = true; StepTime = 0.f; Predict = bOut ? Sim.PredictMoon() : Sim.PredictEarth(); if (bOut) { Say(TEXT("EX_Mcc")); } }
+		if (!bCorrecting) { bCorrecting = true; StepTime = 0.f; Predict = bOut ? Sim.PredictMoon() : Sim.PredictEarth(); Say(TEXT("EX_Mcc")); }
 		Warp = 1.0;
 		StepTime += Dt;
 		const double Miss = bOut ? (Predict.PeriluneM < 0.0 && Predict.PeriluneTime <= 0.0 ? 9.9e6 : Predict.PeriluneM - FSim::LunarOrbitM) / 1000.0 : Predict.EntryAngleDeg + 6.5;
@@ -823,7 +825,6 @@ void AA9ExpeditionController::TickCoast(float Dt, FLines& Out)
 	double Next = 1.0e9;
 	if (bOut && !bBusDone && BusB) { Next = 8.0 * 3600.0 - Since; }
 	else if (bOut && !bCommDone) { Next = 14.0 * 3600.0 - Since; }
-	else if (!bOut && !bVented) { Next = 21.0 * 3600.0 - Since; }
 	else if (!bCorrected) { Next = FixAt - Since; }
 	else if (bOut) { Next = Predict.PeriluneTime - Lead - 95.0; }
 	Warp = PhaseTime < 9.f && !bCorrected ? 20.0 : FMath::Clamp(FMath::Max(Next, 0.0) / 1.1, 15.0, Fast);

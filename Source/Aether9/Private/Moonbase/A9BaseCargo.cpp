@@ -495,7 +495,7 @@ void AA9BaseSite::FillPanel()
 		if (A9Base::Running(B, EA9Building::Power))
 		{
 			const double Now = A9Ops::Today(B), Next = A9Time::NextMoonSun(Now, A9Calendar::BaseLon, A9Calendar::BaseLat, B.bDark);
-			if (Next > 0.0) { S.Add(FString::Printf(B.bDark ? TEXT("Sunrise in %.1f days") : TEXT("Sunset in %.1f days"), Next - Now)); }
+			if (Next > 0.0) { S.Add(B.bDark ? FString::Printf(TEXT("Sunrise in %.1f days"), Next - Now) : FString::Printf(TEXT("Sunset in %.1f days"), Next - Now)); }
 			S.Add(FString::Printf(TEXT("At night: %.0f kW from the reactor"), A9Base::NightKw + A9Base::ReactorKw * B.Reactors));
 			S.Add(B.bSaving ? TEXT("Living quarters and radio have power. The rest waits") : TEXT("Every building has power"));
 		}
