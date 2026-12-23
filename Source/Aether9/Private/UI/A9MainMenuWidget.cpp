@@ -43,6 +43,8 @@
 #include "UI/A9LetterWidget.h"
 #include "UI/A9CareerWidget.h"
 #include "Career/A9Career.h"
+#include "Codex/A9Codex.h"
+#include "UI/A9CodexWidget.h"
 #include "Letters/A9Letters.h"
 #include "UI/A9MenuSubsystem.h"
 
@@ -102,8 +104,15 @@ namespace
 		case EA9MenuPanel::LunarLog:
 		case EA9MenuPanel::Statistics:
 		case EA9MenuPanel::Qualifications: return EA9MenuPanel::Records;
+		case EA9MenuPanel::Missions:
 		case EA9MenuPanel::Campaigns:
 		case EA9MenuPanel::Career: return EA9MenuPanel::Play;
+		case EA9MenuPanel::Codex:
+		case EA9MenuPanel::Personnel:
+		case EA9MenuPanel::Records:
+		case EA9MenuPanel::Letters:
+		case EA9MenuPanel::Films:
+		case EA9MenuPanel::Archive: return EA9MenuPanel::Library;
 		case EA9MenuPanel::Campaign: return EA9MenuPanel::Campaigns;
 		case EA9MenuPanel::CampaignName:
 		case EA9MenuPanel::CampaignDelete: return EA9MenuPanel::Campaign;
@@ -137,6 +146,8 @@ namespace
 		case EA9MenuPanel::Letters: return TEXT("Letters From Home");
 		case EA9MenuPanel::Personnel: return TEXT("Personnel File");
 		case EA9MenuPanel::Archive: return TEXT("Historical Missions");
+		case EA9MenuPanel::Codex: return TEXT("Codex");
+		case EA9MenuPanel::Library: return TEXT("Archive");
 		case EA9MenuPanel::Career: return TEXT("Career, 1957 to 1969");
 		case EA9MenuPanel::Statistics: return TEXT("Statistics");
 		case EA9MenuPanel::LunarLog: return TEXT("Lunar Log");
@@ -385,6 +396,15 @@ void UA9MainMenuWidget::BuildTree()
 		});
 		AddFull(Archive);
 	}
+	Codex = CreateWidget<UA9CodexWidget>(this, UA9CodexWidget::StaticClass());
+	if (Codex)
+	{
+		Codex->Setup(MenuFont, [this](int32 Which)
+		{
+			if (UA9MenuSubsystem* O = Owner.Get()) { O->PlayUISound(Which == 0 ? EA9UISound::Focus : (Which == 1 ? EA9UISound::Confirm : EA9UISound::Back)); }
+		});
+		AddFull(Codex);
+	}
 	Personnel = CreateWidget<UA9CareerWidget>(this, UA9CareerWidget::StaticClass());
 	if (Personnel)
 	{
@@ -543,30 +563,41 @@ void UA9MainMenuWidget::BuildRows()
 	switch (Panel)
 	{
 	case EA9MenuPanel::Main:
-		AddRow(I::Play, K::Action, TEXT("Play Game"), TEXT("Select Mission Mode"));
+		// En çok dört başlık (sahibinin kararı, 23.12.2026). Yeni bölümler Oyna'nın ya da Arşiv'in içine girer.
+		AddRow(I::Play, K::Action, TEXT("Play Game"), bInFlight ? TEXT("Resume, or Start Another Mission") : TEXT("Select Mission Mode"));
+		{
+			A9Career::Refresh();
+			const int32 New = A9Career::Unsigned() + A9Letters::Unread() + A9Codex::NewCount(A9Codex::Gather(GetWorld()));
+			AddRow(I::Library, K::Action, TEXT("Archive"), New ? FString::Printf(TEXT("%d New"), New) : FString(TEXT("Codex, Personnel File, Letters, Films and Past Flights")));
+		}
 		AddRow(I::Options, K::Action, TEXT("Options"), TEXT("Video, Audio, Controls and Flight Settings"));
-		AddRow(I::Missions, K::Action, TEXT("Mission Select"), TEXT("Choose Where the Flight Begins"));
-		AddRow(I::Records, K::Action, TEXT("Flight Records"), TEXT("Review Previous Landings"));
+		AddRow(I::Exit, K::Action, TEXT("Exit Program"), TEXT("Return to Desktop"));
+		break;
+
+	case EA9MenuPanel::Library:
+		{
+			const int32 New = A9Codex::NewCount(A9Codex::Gather(GetWorld()));
+			AddRow(I::Codex, K::Action, TEXT("Codex"), New ? FString::Printf(TEXT("%d New"), New) : FString(TEXT("Space, Your Ship, and What the Program Has Learned")));
+		}
 		{
 			A9Career::Refresh();
 			const int32 Wait = A9Career::Unsigned();
 			AddRow(I::Personnel, K::Action, TEXT("Personnel File"), Wait ? FString::Printf(TEXT("%d to Sign"), Wait) : FString(TEXT("Certificates, Patches, Medals and Your Flight Suit")));
 		}
+		AddRow(I::Records, K::Action, TEXT("Flight Records"), TEXT("Review Previous Landings"));
 		if (const int32 Post = A9Letters::Count(); Post > 0)
 		{
 			const int32 New = A9Letters::Unread();
 			AddRow(I::Letters, K::Action, TEXT("Letters From Home"), New ? FString::Printf(TEXT("%d New"), New) : FString::Printf(TEXT("%d Letters Kept"), Post));
 		}
-		if (bInFlight) { AddRow(I::Photo, K::Action, TEXT("Photo Mode"), TEXT("Stop the Flight and Move the Camera Freely. Also F9")); }
-		else AddRow(I::WatchIntro, K::Action, TEXT("Watch Intro"), O && !O->CanWatchIntro() ? TEXT("Available When No Flight Is in Progress") : TEXT("The Human Frontier, 1957 to 1969"), !O || O->CanWatchIntro());
-		AddRow(I::Films, K::Action, TEXT("Film Archive"), TEXT("Nine Short Films From the Program"));
+		AddRow(I::Films, K::Action, TEXT("Film Archive"), TEXT("The Intro and Nine Short Films From the Program"));
 		AddRow(I::Archive, K::Action, TEXT("Historical Missions"), TEXT("Real Missions From 1957 to 2026. Coming Soon"));
-		AddRow(I::Exit, K::Action, TEXT("Exit Program"), TEXT("Return to Desktop"));
 		break;
 
 	case EA9MenuPanel::Play:
 		AddRow(I::Continue, K::Action, bInFlight ? TEXT("Resume Flight") : TEXT("Continue"),
 			bInFlight ? TEXT("Return to the Flight in Progress") : (bContinue ? TEXT("Begin at Powered Descent, 900 m") : TEXT("Available After Your First Landing")), bContinue);
+		if (bInFlight) { AddRow(I::Photo, K::Action, TEXT("Photo Mode"), TEXT("Stop the Flight and Move the Camera Freely. Also F9")); }
 		{
 			FA9ExpeditionRecord Saved;
 			if (A9ExpeditionSave::Read(Saved)) { AddRow(I::ContinueExpedition, K::Action, TEXT("Continue Expedition"), FString::Printf(TEXT("From %s, %s Into the Mission"), FA9ExpeditionRecord::PhaseTitle(Saved.Phase), *Saved.TimeText())); }
@@ -605,6 +636,7 @@ void UA9MainMenuWidget::BuildRows()
 		break;
 
 	case EA9MenuPanel::Films:
+		AddRow(I::WatchIntro, K::Action, TEXT("Watch Intro"), O && !O->CanWatchIntro() ? TEXT("Available When No Flight Is in Progress") : TEXT("The Human Frontier, 1957 to 1969"), !O || O->CanWatchIntro());
 		for (const FA9Film& F : UA9FilmSubsystem::All()) { AddRow(I::Film, K::Action, F.Title, F.Summary); Rows.Last().Param = F.No; }
 		break;
 
@@ -925,7 +957,9 @@ void UA9MainMenuWidget::BuildRows()
 	}
 	const bool bFile = Panel == EA9MenuPanel::Personnel;
 	if (Personnel && bFile != Personnel->IsVisible()) { if (bFile) { Personnel->Open(); } else { Personnel->Close(); } }
-	if (Content) { Content->SetVisibility(bArchive || bFile ? ESlateVisibility::Collapsed : ESlateVisibility::SelfHitTestInvisible); }
+	const bool bCodex = Panel == EA9MenuPanel::Codex;
+	if (Codex && bCodex != Codex->IsVisible()) { if (bCodex) { Codex->Open(); } else { Codex->Close(); } }
+	if (Content) { Content->SetVisibility(bArchive || bFile || bCodex ? ESlateVisibility::Collapsed : ESlateVisibility::SelfHitTestInvisible); }
 	if (TitleBlock) { TitleBlock->SetVisibility(bMain ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed); }
 	if (UCanvasPanelSlot* S = Divider ? Cast<UCanvasPanelSlot>(Divider->Slot) : nullptr) { S->SetSize(FVector2D(bMain ? 358.f : 760.f, 1.f)); }
 
@@ -1182,6 +1216,10 @@ void UA9MainMenuWidget::RunAfterFade(TFunction<void()> Action)
 bool UA9MainMenuWidget::OpenByName(const FString& Start)
 {
 	for (int32 i = 0; i < Rows.Num(); ++i) { if (Rows[i].Label && Rows[i].Label->GetText().ToString().StartsWith(Start)) { SelectIndex(i); ActivateSelected(); return true; } }
+	if (Panel != EA9MenuPanel::Main) { return false; }
+	// Sınama: ana başlıklarda yoksa Arşiv'e, sonra Oyna'ya bakılır.
+	for (const EA9MenuPanel P : { EA9MenuPanel::Library, EA9MenuPanel::Play }) { OpenPanel(P); if (OpenByName(Start)) { return true; } }
+	OpenPanel(EA9MenuPanel::Main);
 	return false;
 }
 
@@ -1235,6 +1273,9 @@ void UA9MainMenuWidget::ActivateSelected()
 		BriefIndex = FMath::Max(UA9MissionProgram::Find(UA9MissionProgram::Career()[CareerIndex].MissionId), 0);
 		OpenPanel(EA9MenuPanel::Briefing);
 		break;
+	case I::Library: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Library); break;
+	case I::Library: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Library); break;
+	case I::Codex: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Codex); break;
 	case I::Archive: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Archive); break;
 	case I::Film:
 		O->PlayUISound(EA9UISound::Confirm);
@@ -1405,6 +1446,11 @@ FReply UA9MainMenuWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKe
 		if (!Personnel->HandleKey(K, InKeyEvent.IsRepeat())) { OpenPanel(ParentPanel()); }
 		return FReply::Handled();
 	}
+	if (Panel == EA9MenuPanel::Codex && Codex)
+	{
+		if (!Codex->HandleKey(K, InKeyEvent.IsRepeat())) { OpenPanel(ParentPanel()); }
+		return FReply::Handled();
+	}
 	if (Panel == EA9MenuPanel::Archive && Archive)
 	{
 		if (!Archive->HandleKey(K, InKeyEvent.IsRepeat())) { OpenPanel(ParentPanel()); }
@@ -1448,6 +1494,7 @@ FReply UA9MainMenuWidget::NativeOnKeyChar(const FGeometry& InGeometry, const FCh
 FReply UA9MainMenuWidget::NativeOnMouseWheel(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
 {
 	if (Panel == EA9MenuPanel::Personnel && Personnel) { Personnel->HandleWheel(InMouseEvent.GetWheelDelta()); return FReply::Handled(); }
+	if (Panel == EA9MenuPanel::Codex && Codex) { Codex->HandleWheel(InMouseEvent.GetWheelDelta()); return FReply::Handled(); }
 	if (Panel == EA9MenuPanel::Archive && Archive) { Archive->HandleWheel(InMouseEvent.GetWheelDelta()); return FReply::Handled(); }
 	return Super::NativeOnMouseWheel(InGeometry, InMouseEvent);
 }
@@ -1482,6 +1529,7 @@ FReply UA9MainMenuWidget::NativeOnMouseMove(const FGeometry& InGeometry, const F
 		SetGamepad(false);
 		if (Letter && Letter->IsOpen()) { return FReply::Handled(); }
 		if (Panel == EA9MenuPanel::Personnel && Personnel) { Personnel->HandleHover(Pos); return FReply::Handled(); }
+		if (Panel == EA9MenuPanel::Codex && Codex) { Codex->HandleHover(Pos); return FReply::Handled(); }
 		if (Panel == EA9MenuPanel::Archive && Archive) { Archive->HandleHover(Pos); return FReply::Handled(); }
 		if (bDraggingVolume) { SetVolumeFromMouse(InMouseEvent); return FReply::Handled(); }
 		SelectIndex(HitRow(InMouseEvent));
@@ -1496,6 +1544,12 @@ FReply UA9MainMenuWidget::NativeOnMouseButtonDown(const FGeometry& InGeometry, c
 	if (Panel == EA9MenuPanel::Personnel && Personnel)
 	{
 		const bool bStay = InMouseEvent.GetEffectingButton() == EKeys::RightMouseButton ? Personnel->Back() : (InMouseEvent.GetEffectingButton() != EKeys::LeftMouseButton || Personnel->HandleClick(InMouseEvent.GetScreenSpacePosition()));
+		if (!bStay) { OpenPanel(ParentPanel()); }
+		return FReply::Handled();
+	}
+	if (Panel == EA9MenuPanel::Codex && Codex)
+	{
+		const bool bStay = InMouseEvent.GetEffectingButton() == EKeys::RightMouseButton ? Codex->Back() : (InMouseEvent.GetEffectingButton() != EKeys::LeftMouseButton || Codex->HandleClick(InMouseEvent.GetScreenSpacePosition()));
 		if (!bStay) { OpenPanel(ParentPanel()); }
 		return FReply::Handled();
 	}

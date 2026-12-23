@@ -1,0 +1,663 @@
+= light
+C 90 281 70
+C 90 281 58
+T 90 372 17 0.5 Sun
+D 90 281 860 281
+C 330 281 9
+T 330 306 15 0.5 Earth
+T 330 326 15 0.5 1,361 W/m2
+C 480 281 7
+T 480 306 15 0.5 Mars
+T 480 326 15 0.5 590 W/m2
+L 160 250 330 210
+L 160 312 330 352
+L 330 210 480 175
+L 330 352 480 387
+B 326 190 8 60
+B 474 150 12 90
+T 330 164 14 0.5 1
+T 480 124 14 0.5 2.3 times the area
+A 600 430 860 430
+T 730 446 15 0.5 same light, more space
+T 40 34 16 0 Light spreads out with the square of the distance
+= belt
+C 450 300 26
+T 450 340 15 0.5 Sun
+E 450 300 90 60
+E 450 300 135 90
+E 450 300 205 137
+E 450 300 390 236
+T 585 300 14 0 Earth
+T 655 330 14 0 Mars
+T 846 300 14 1 Jupiter
+E 450 300 250 166 
+E 450 300 262 174
+E 450 300 278 184
+E 450 300 294 194
+E 450 300 306 202
+T 450 108 16 0.5 Main belt
+T 40 34 16 0 Not to scale
+= hohmann
+C 450 300 16
+T 450 326 15 0.5 Sun
+C 450 300 130
+C 450 300 198
+C 484 300 164 0 180
+C 320 300 7
+T 306 292 15 1 Earth at departure
+C 648 300 6
+T 664 292 15 0 Mars at arrival
+C 590 159 6
+T 604 140 15 0 Mars at departure
+T 484 480 15 0.5 259 days
+A 320 300 320 352
+T 40 34 16 0 The cheapest path is half an ellipse
+= climate
+L 200 60 200 490 860 490
+T 186 482 14 1 -200 C
+T 186 372 14 1 0 C
+T 186 262 14 1 200 C
+T 186 152 14 1 400 C
+D 200 380 860 380
+B 250 137 60 342
+T 280 498 15 0.5 Mercury
+B 390 124 60 4
+T 420 498 15 0.5 Venus
+B 530 346 60 84
+T 560 498 15 0.5 Earth
+B 670 314 60 160
+T 700 498 15 0.5 Moon
+B 790 369 50 78
+T 815 498 15 0.5 Mars
+T 40 24 16 0 Lowest and highest ground temperatures
+= gravity
+L 60 470 860 470
+C 180 440 30
+A 180 400 180 160
+T 180 486 16 0.5 Earth
+T 180 508 15 0.5 9.82 m/s2
+C 450 440 30
+A 450 400 450 309
+T 450 486 16 0.5 Mars
+T 450 508 15 0.5 3.73 m/s2
+C 720 440 30
+A 720 400 720 360
+T 720 486 16 0.5 Moon
+T 720 508 15 0.5 1.62 m/s2
+T 40 24 16 0 Thrust needed to hold up the same ship
+= lander
+L 350 250 380 150 520 150 550 250 350 250
+B 410 120 80 30
+B 330 250 240 100
+L 330 340 210 470
+L 570 340 690 470
+L 190 470 230 470
+L 670 470 710 470
+L 420 350 400 400 500 400 480 350
+L 210 470 210 530
+L 690 470 690 530
+B 300 170 50 40
+B 550 170 50 40
+A 760 180 560 190
+T 768 170 16 0 Upper stage: crew, computer, ascent engine
+A 760 300 574 300
+T 768 290 16 0 Lower stage:
+T 768 312 16 0 descent engine, tanks
+A 130 190 298 190
+T 124 180 16 1 Thrusters
+A 130 500 206 500
+T 124 490 16 1 Contact probe
+A 760 390 500 390
+T 768 380 16 0 Engine nozzle
+T 40 24 16 0 The lander, front view
+= engine
+B 60 90 190 90 Oxidizer tank
+B 60 380 190 90 Fuel tank
+L 250 135 380 135 380 240 460 240
+L 250 425 380 425 380 320 460 320
+B 320 110 30 50
+B 320 400 30 50
+T 335 86 14 0.5 Valve
+T 335 456 14 0.5 Valve
+B 460 220 110 120 Chamber
+L 570 250 620 262 780 160
+L 570 310 620 298 780 400
+D 780 160 780 400
+A 640 280 860 280
+T 760 270 15 0.5 Hot gas
+B *busB 300 500 240 40 Arming circuit, bus B
+D *busB 335 450 335 500
+T 40 24 16 0 The two liquids ignite when they touch
+= tank
+B 180 90 200 380
+L 180 230 240 236 320 224 380 230
+F 180 232 200 238 0.25
+T 280 330 18 0.5 Liquid
+T 280 150 18 0.5 Pressure gas
+L 280 470 280 510 560 510 560 440
+B 520 360 80 80 Valve
+A 600 400 720 400
+T 730 390 16 0 To the user
+B 520 120 200 60 Gauge
+D 380 150 520 150
+D 180 420 400 420
+T 412 412 15 0 Reserve
+T 40 24 16 0 What counts is how long it lasts
+= buses
+B 60 230 150 100 Battery
+L 210 260 280 260 280 130 330 130
+L 210 300 280 300 280 430 330 430
+B *busA 330 105 60 50
+B *busB 330 405 60 50
+T 360 84 14 0.5 Breaker
+T 360 460 14 0.5 Breaker
+L *busA 390 130 850 130
+L *busB 390 430 850 430
+T *busA 620 96 18 0.5 MAIN BUS A
+T *busB 620 446 18 0.5 MAIN BUS B
+L *busA 450 130 450 190
+L *busA 600 130 600 190
+L *busA 760 130 760 190
+B *busA 390 190 125 54 Computer
+B *busA 535 190 130 54 Radar
+B *busA 690 190 140 54 Displays
+L *busB 450 430 450 370
+L *busB 600 430 600 370
+L *busB 760 430 760 370
+B *busB 390 316 125 54 Oxygen pump
+B *busB 535 316 130 54 Engine arming
+B *busB 690 316 140 54 Thruster valves
+T 40 24 16 0 If one bus fails, the other half of the ship goes on
+= air
+B 60 220 150 110 Oxygen tank
+A 210 275 320 275
+B *pump 320 235 120 80 Pump
+A *pump 440 275 540 275
+B 540 130 300 290
+T 690 150 18 0.5 Cabin
+L 540 390 380 390
+B 250 360 130 60 Filter
+A 250 390 220 390
+L 220 390 220 460 380 460 380 316
+T 300 470 14 0.5 Cleaned air returns
+L *busB 380 235 380 130
+T *busB 380 100 16 0.5 Power from bus B
+T 690 260 15 0.5 People use oxygen
+T 690 284 15 0.5 and breathe out carbon dioxide
+T 40 24 16 0 No pump, no fresh air
+= heatflow
+B 60 200 170 140 Engine and electronics
+A 230 270 340 270
+B 340 200 170 140 Coolant loop
+A 510 270 620 270
+B 620 110 60 320
+T 650 446 16 0.5 Radiator
+A 690 160 830 130
+A 690 230 840 220
+A 690 310 840 320
+A 690 380 830 410
+T 770 260 15 0.5 Infrared light
+C 120 90 30
+T 162 80 15 0 Sunlight adds heat too
+A 134 122 146 196
+T 40 24 16 0 In a vacuum, heat leaves only as light
+= agc
+B 70 110 200 90 Radar
+B 70 240 200 90 Gyro platform
+B 70 370 200 90 Keyboard
+A 270 155 370 240
+A 270 285 370 285
+A 270 415 370 330
+B *busA 370 200 190 170 Computer
+A *busA 560 250 660 175
+A *busA 560 285 660 285
+A *busA 560 320 660 400
+B 660 130 190 90 Engine and thrusters
+B 660 240 190 90 Displays
+B 660 360 190 90 Warnings
+T 465 386 15 0.5 2,048 words of working memory
+T 465 408 15 0.5 36,864 words of fixed memory
+T 40 24 16 0 It reads, decides and acts all the time
+= navframe
+C 300 290 180
+C 300 290 140
+C 300 290 100
+B 262 252 76 76 Platform
+E 300 290 180 40
+A 300 290 300 70
+T 312 66 15 0 Up
+A 300 290 520 290
+T 530 282 15 0 Forward
+T 640 150 17 0 Gyros hold the platform still
+T 640 180 17 0 Accelerometers feel each push
+T 640 210 17 0 The computer adds them up
+T 640 270 15 0 push x time = speed
+T 640 294 15 0 speed x time = place
+C 760 420 3
+C 800 390 2
+C 700 440 2
+T 640 460 15 0 Stars correct small errors
+T 40 24 16 0 Knowing the way without a view
+= link
+C 130 330 80
+T 130 424 16 0.5 Earth
+C 620 330 40
+T 620 384 16 0.5 Moon
+A 214 320 574 320
+A 574 344 214 344
+T 394 292 15 0.5 1.3 seconds one way
+C 800 210 5
+T 800 180 15 0.5 Relay satellite
+D 210 296 794 211
+D 798 216 668 318
+B 660 322 12 12
+T 690 330 15 0 Far side
+A 214 440 860 500
+T 540 500 15 0.5 To Mars: 3 to 22 minutes one way
+T 40 24 16 0 A signal goes only in a straight line
+= quads
+B 330 170 240 220
+T 450 270 17 0.5 Cabin
+B *busB 290 130 40 40
+B *busB 570 130 40 40
+B *busB 290 390 40 40
+B *busB 570 390 40 40
+A 310 126 310 70
+A 286 150 230 150
+A 590 126 590 70
+A 614 150 670 150
+A 310 434 310 490
+A 286 410 230 410
+A 590 434 590 490
+A 614 410 670 410
+T 200 142 15 1 Group 4
+T 700 142 15 0 Group 1
+T 200 402 15 1 Group 3
+T 700 402 15 0 Group 2
+C 450 280 160 20 70
+A 502 129 480 124
+T 40 24 16 0 Seen from above. Each turn needs two pushes
+= descent
+L 40 500 860 500
+L 60 90 220 110 400 170 560 270 680 370 760 440 800 500
+D 400 170 400 500
+D 680 370 680 500
+T 220 516 16 0.5 Braking
+T 540 516 16 0.5 Approach
+T 760 516 16 0.5 Landing
+T 60 60 15 0 15,000 m, 1,673 m/s
+A 60 90 130 98
+T 420 160 15 0 The ship tips upright
+T 700 350 15 0 Your hands
+B 788 470 24 24
+T 40 24 16 0 Not to scale
+= dock
+B 90 230 200 100 Your ship
+L 290 256 330 256 330 304 290 304
+A 340 280 470 280
+B 620 200 190 160 Station
+L 620 250 580 250 580 310 620 310
+D 330 280 580 280
+L 580 235 560 235
+L 580 325 560 325
+T 540 206 15 0.5 0.45 m
+T 405 250 15 0.5 0.45 m/s or less
+D 90 420 810 420
+T 450 432 15 0.5 Go lower to catch up, go higher to fall back
+T 40 24 16 0 Slow, straight, in the center
+= emergency
+B 330 60 240 60 MASTER ALARM
+A 450 120 450 160
+B 330 160 240 50 Silence it, read the panel
+A 390 210 170 270
+A 420 210 350 270
+A 480 210 550 270
+A 510 210 740 270
+B 70 270 190 60 Pressure falls
+B 280 270 150 60 Bus dead
+B 470 270 160 60 Alarm 1202
+B 660 270 180 60 Low fuel
+A 165 330 165 380
+A 355 330 355 380
+A 550 330 550 380
+A 750 330 750 380
+B 70 380 190 60 Close visors
+B 280 380 150 60 Reset breaker
+B 470 380 160 60 Keep flying
+B 660 380 180 60 Land or abort
+T 40 24 16 0 First silence, then think, then act
+= itv
+L 60 281 840 281
+B 60 262 40 38
+B 100 256 60 50
+B 160 246 120 70
+B 280 252 60 58
+B 340 260 50 42
+B 390 240 90 82
+L 390 240 370 220
+L 480 266 700 266 700 296 480 296
+L 500 266 520 296 540 266 560 296 580 266 600 296 620 266 640 296 660 266 680 296
+B 520 120 150 140
+B 520 302 150 140
+B 700 256 60 50
+L 760 262 800 250 800 312 760 300
+B 800 262 36 38
+T 80 316 14 0.5 Docking
+T 130 224 14 0.5 Command
+T 220 330 14 0.5 Habitat
+T 310 224 14 0.5 Laboratory
+T 365 330 14 0.5 Airlock
+T 436 336 14 0.5 Methane stage
+T 595 180 14 0.5 Radiator
+T 595 366 14 0.5 Radiator
+T 730 226 14 0.5 Generators
+T 820 330 14 0.5 Reactor
+L 60 500 840 500
+L 60 492 60 508
+L 840 492 840 508
+T 450 508 15 0.5 128 m
+T 40 24 16 0 Side view, simplified
+= orbit
+C 400 300 80
+T 400 292 17 0.5 Earth
+C 400 300 130
+E 470 300 200 172
+A 270 300 270 240
+T 256 262 15 1 Burn here
+A 670 300 670 370
+T 684 292 15 0 changes the height here
+T 400 156 15 0.5 low and fast
+T 560 486 15 0.5 high and slow
+T 40 24 16 0 A burn acts on the opposite side
+= push
+B 380 180 140 120 Ship
+L 420 300 400 350 500 350 480 300
+A 450 170 450 70
+T 466 86 17 0 The gas pushes the ship
+A 450 360 450 470
+T 466 440 17 0 The ship pushes the gas
+A 370 240 290 240
+T 280 232 15 1 Tilt left:
+T 280 254 15 1 moves left until you tilt back
+T 40 24 16 0 No ground and no air needed
+= ladder
+B 100 440 160 60 Ground
+B 280 330 160 60 Earth orbit
+B 460 230 160 60 Path to the Moon
+B 640 150 170 60 Lunar orbit
+A 180 440 300 392
+T 190 392 16 1 9.4 km/s
+A 360 330 480 292
+T 372 290 16 1 3.1 km/s
+A 540 230 660 212
+T 556 196 16 1 0.9 km/s
+B 640 330 170 60 Lunar ground
+A 725 210 725 330
+T 740 262 16 0 2 km/s
+T 40 24 16 0 Prices in kilometres a second
+= exhaust
+T 250 98 17 1 Lander
+F 270 92 90 34 0.55
+T 372 98 16 0 311 s
+T 250 168 17 1 Methane
+F 270 162 104 34 0.55
+T 386 168 16 0 360 s
+T 250 238 17 1 Hydrogen
+F 270 232 130 34 0.55
+T 412 238 16 0 450 s
+T 250 308 17 1 Hall thruster
+F 270 302 590 34 0.55
+T 850 344 16 1 2,600 s
+T 40 24 16 0 Seconds that one kilogram holds up its own weight
+T 40 430 16 0 The long bar is weak: twenty of them push like the weight of a bicycle
+= shield
+A 60 120 330 120
+A 60 180 330 180
+A 60 240 560 240
+A 60 300 560 300
+A 60 380 850 380
+T 60 90 15 0 Sun storm
+T 60 210 15 0 Stronger particles
+T 60 350 15 0 Cosmic rays
+B 340 70 30 400
+T 355 482 15 0.5 Thin wall
+B 570 70 90 400
+F 570 70 90 400 0.2
+T 615 482 15 0.5 Water or soil
+T 780 200 17 0.5 Shelter
+T 40 24 16 0 Thick layers stop most, never all
+= layers
+B 150 120 90 330
+B 240 120 40 330
+B 280 120 150 330
+F 280 120 150 330 0.12
+B 430 120 24 330
+B 454 120 60 330
+T 195 280 15 0.5 Printed soil
+A 260 90 260 118
+T 260 66 15 0.5 Gap
+T 355 280 15 0.5 Insulation
+A 442 480 442 454
+T 442 484 15 0.5 Airtight liner
+T 484 280 15 0.5 Frame
+T 640 280 17 0 Air inside, 34.5 kPa
+A 80 200 146 200
+T 76 180 14 0.5 Heat
+A 80 300 146 300
+T 76 310 14 0.5 Dust
+T 40 24 16 0 Each layer does one job
+= body
+C 300 110 40
+L 300 150 300 330
+L 300 180 220 260
+L 300 180 380 260
+L 300 330 250 480
+L 300 330 350 480
+A 480 110 346 110
+T 490 100 16 0 Balance organ: sickness for two or three days
+A 480 200 312 200
+T 490 190 16 0 Heart and blood: fluid moves to the head
+A 480 300 312 320
+T 490 290 16 0 Spine and hips: 1 to 1.5 % less mineral each month
+A 480 410 340 420
+T 490 400 16 0 Leg muscles shrink without training
+T 40 24 16 0 A body adapts to the wrong place
+= strata
+L 60 160 240 150 420 166 600 152 860 160
+L 60 230 240 224 420 240 600 226 860 232
+L 60 330 300 322 560 338 860 330
+L 60 440 300 446 560 436 860 442
+T 80 184 16 0 Fine soil, turned over by impacts
+T 80 270 16 0 Broken rock
+T 80 376 16 0 Lava, layer on layer
+T 80 476 16 0 Old crust
+B 680 110 26 270
+T 693 84 15 0.5 Drill core
+C 520 150 34 0 180
+T 520 108 14 0.5 Crater
+T 40 24 16 0 The lower layer is usually the older one
+= timeline
+Z
+= history
+L 60 281 850 281
+C 90 281 6
+T 90 240 16 0.5 1957
+T 90 300 15 0.5 Sputnik 1
+C 210 281 6
+T 210 240 16 0.5 1961
+T 210 300 15 0.5 Gagarin
+C 350 281 6
+T 350 240 16 0.5 1969
+T 350 300 15 0.5 Apollo 11
+C 480 281 6
+T 480 240 16 0.5 1976
+T 480 300 15 0.5 Viking 1
+C 650 281 6
+T 650 240 16 0.5 2000
+T 650 300 15 0.5 Space Station
+C 800 281 6
+T 800 240 16 0.5 2021
+T 800 300 15 0.5 Perseverance
+T 40 24 16 0 Real history
+= badge
+L 450 90 620 180 620 370 450 480 280 370 280 180 450 90
+L 450 112 602 192 602 360 450 458 298 360 298 192 450 112
+C 450 270 62
+E 450 270 110 34
+C 556 258 6
+L 450 332 430 390 470 390 450 332
+T 450 498 16 0.5 AETHER9 PROGRAM
+= minerals
+T 250 108 17 1 Plagioclase
+F 270 102 90 30 0.55
+T 250 168 17 1 Pyroxene
+F 270 162 230 30 0.55
+T 250 228 17 1 Olivine
+F 270 222 24 30 0.55
+T 250 288 17 1 Ilmenite
+F 270 282 6 30 0.55
+T 250 348 17 1 Glass and grains
+F 270 342 560 30 0.35
+T 372 108 15 0 9 %
+T 512 168 15 0 23 %
+T 306 228 15 0 a few %
+T 288 288 15 0 0.6 %
+T 40 24 16 0 Old mare soil, Apollo 15
+= bars
+T 250 98 17 1 Silicon dioxide
+F 270 92 553 30 0.55
+T 816 98 15 1 46.1 %
+T 250 158 17 1 Iron oxide
+F 270 152 194 30 0.55
+T 476 158 15 0 16.2 %
+T 250 218 17 1 Aluminium oxide
+F 270 212 155 30 0.55
+T 437 218 15 0 12.9 %
+T 250 278 17 1 Magnesium oxide
+F 270 272 132 30 0.55
+T 414 278 15 0 11 %
+T 250 338 17 1 Titanium dioxide
+F 270 332 19 30 0.55
+T 301 338 15 0 1.6 %
+T 40 24 16 0 Soil 15471, Apollo 15, share by weight
+= plant
+B 60 220 130 90 Soil
+A 190 265 270 265
+B 270 200 190 130 Melt and electricity
+A 460 235 560 170
+A 460 295 560 360
+B 560 120 180 80 Oxygen
+B 560 320 180 80 Iron and slag
+A 365 420 365 332
+T 365 430 16 0.5 40 kWh for each kg of oxygen
+A 740 160 800 160
+T 806 150 15 0 Tanks
+A 740 360 800 360
+T 806 350 15 0 Casting
+T 40 24 16 0 Power in, oxygen out
+= farside
+C 130 300 60
+T 130 370 16 0.5 Earth
+C 560 300 70
+T 560 380 16 0.5 Moon
+L 560 230 560 370
+T 520 292 15 0.5 near
+T 602 292 15 0.5 far
+A 194 270 486 270
+A 194 330 486 330
+B 634 292 12 12
+T 660 290 15 0 Your crew
+C 820 200 5
+T 820 170 15 0.5 Relay
+D 640 290 815 203
+D 190 270 814 199
+T 40 24 16 0 The Moon blocks all radio from the Earth
+= marsentry
+L 40 510 860 510
+L 60 80 260 120 420 210 540 330 640 430 760 490 800 510
+T 60 50 15 0 About 5 to 6 km/s
+T 330 116 16 0 1. Heat shield takes most of the speed
+T 490 216 16 0 2. Inflatable shield or parachute
+T 610 326 16 0 3. Engines against the wind
+T 730 430 16 0 4. Landing
+D 40 180 300 180
+T 40 190 14 0 Air begins to matter
+T 40 24 16 0 Too little air, too little time
+= habitat
+L 220 440 220 300
+C 450 300 230 0 180
+L 680 300 680 440
+L 250 440 250 300
+C 450 300 200 0 180
+L 650 300 650 440
+L 120 440 800 440
+T 450 330 18 0.5 Air pressure pushes outward
+A 450 310 450 120
+A 400 340 270 340
+A 500 340 630 340
+T 744 200 15 0 Printed shell
+A 740 212 662 212
+T 744 290 15 0 Airtight liner
+A 740 300 652 300
+T 450 460 15 0.5 Foundation
+T 40 24 16 0 The shell carries, the liner seals
+= sabatier
+B 50 110 190 70 Mars air, carbon dioxide
+B 50 370 190 70 Water from ice
+A 240 145 350 145
+B 350 110 200 70 Oxygen cell, 800 C
+A 550 145 660 145
+B 660 110 180 70 Oxygen
+A 240 405 350 405
+B 350 370 200 70 Split water
+A 550 420 660 420 
+B 660 380 180 70 Oxygen
+A 450 370 450 300
+T 462 326 15 0 Hydrogen
+A 145 180 350 262
+B 350 230 200 70 Sabatier reactor
+A 550 265 660 265
+B 660 230 180 70 Methane
+T 40 24 16 0 Three machines, one supply of power
+= drill
+L 60 180 860 180
+B 410 60 80 120 Drill
+L 450 180 450 420
+L 60 260 380 250 860 262
+T 80 206 16 0 Dry soil with salts
+F 60 262 800 170 0.10
+T 80 330 16 0 Ice and soil
+A 470 380 600 380
+T 610 370 16 0 Heat melts the ice
+A 600 330 600 200
+T 612 210 16 0 Water rises, is cleaned and stored
+T 40 24 16 0 Ice is common, clean water is not
+= garden
+B 330 200 240 200
+T 450 290 18 0.5 Plants
+A 180 240 326 240
+T 176 230 15 1 Carbon dioxide
+A 180 300 326 300
+T 176 290 15 1 Water
+A 180 360 326 360
+T 176 350 15 1 Light and power
+A 574 240 720 240
+T 726 230 15 0 Oxygen
+A 574 300 720 300
+T 726 290 15 0 Clean water
+A 574 360 720 360
+T 726 350 15 0 Food
+T 40 24 16 0 A garden closes the circle, never completely
+= rover
+L 60 440 860 440
+B 170 390 60 50 Base
+C 200 415 180 0 60
+D 230 415 620 415
+C 620 415 6
+T 620 380 15 0.5 Farthest point
+A 616 460 236 460
+T 420 470 15 0.5 You must be able to walk this
+B 380 330 110 30
+C 398 372 14
+C 472 372 14
+T 40 24 16 0 The way back sets the limit

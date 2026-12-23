@@ -4,6 +4,7 @@
 // Sonuç: Saved/A9_OzTest.txt (satır başına GECTI / KALDI). Bu bir YAZILIM testidir; gerçek kumanda testi değildir.
 
 #include "CoreMinimal.h"
+#include "Codex/A9Codex.h"
 #include "Moonbase/A9BaseSim.h"
 #include "Operations/A9Calendar.h"
 #include "Gamepad/A9Gamepad.h"
@@ -597,6 +598,8 @@ namespace
 						X.Check(TEXT("Houston: uc dilde sorular, gercek veri, hafiza"), bTalkOk, TalkText);
 						FString LangText; const bool bLangOk = A9Language::SelfTest(LangText);
 						X.Check(TEXT("dil: kurallar ve iki sozluk"), bLangOk, LangText);
+						FString CodexText; const bool bCodexOk = A9Codex::SelfTest(CodexText);
+						X.Check(TEXT("Codex: sayfalar, kosullar, baglar, cizimler"), bCodexOk, CodexText);
 						FString YardText; const bool bYardOk = A9Yard::SelfTest(YardText);
 						X.Check(TEXT("ITV-01: sekiz parca, yakit, denemeler, elle birlestirme"), bYardOk, YardText);
 						FString WorksText; const bool bWorksOk = A9Works::SelfTest(WorksText);

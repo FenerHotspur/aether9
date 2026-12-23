@@ -1,0 +1,60 @@
+@ minerals | F | Minerals of the Moon | Four names cover most of the ground | samples>=1 or cores>=1 | Collect a sample on the Moon | minerals
+S Plagioclase is pale and holds aluminium and calcium. It built the first crust. Pyroxene is dark and holds iron and magnesium. Olivine is green and comes from deeper down.
+S Ilmenite is black and holds iron, titanium and oxygen. It is the easiest mineral to take oxygen from, but the soil at our site has less than one percent of it.
+H Three minerals were first found in the rocks of Apollo 11. One is called armalcolite, after Armstrong, Aldrin and Collins.
+L geology
+> geology, regolith, compounds
+# Lunar Sourcebook, 1991
+@ samples | F | Geological Samples | Every stone needs a place and a time | samples>=1 or cores>=1 | Collect a sample on the Moon | strata
+S A stone without a note of where it lay is only a stone. Crews photograph it first, then lift it, then number it.
+H The six Apollo landings brought home 382 kilograms. Part of it stayed sealed for fifty years, for instruments that did not exist at the time.
+E The sites in this game are invented. Their chemistry is not: it uses real analyses of Apollo 15 samples.
+L geology
+> geology, crewgeologist, discoveries
+# Lunar Sample Compendium, C. Meyer, NASA
+@ compounds | F | Chemical Compounds | What the soil is made of | cores>=1 | Bring a drill core to the laboratory | bars
+S Lunar soil is mostly oxides. Silicon dioxide makes up almost half. The rest is mainly aluminium, iron, calcium and magnesium, each bound to oxygen.
+S By weight, 40 to 45 percent of the soil is oxygen. No one can breathe it before the bond is broken, and breaking it takes much power.
+S Real soil 15471 from Apollo 15 is drawn on the left.
+> regolith, minerals, isru
+# Lunar Sample Compendium, C. Meyer, NASA
+# European Space Agency, 17 January 2020
+@ regolith | F | Oxygen and Metal From Soil | Three ways, all of them hungry | b_isru>=1 | Put the resource plant into service | plant
+S Hydrogen takes oxygen from ilmenite and makes water. It is the gentle way, and it needs the right mineral.
+S Molten salt at 950 degrees takes almost all the oxygen and leaves a powder of mixed metals.
+S Electricity through melted soil at about 1,600 degrees gives oxygen and iron at once. It wears out its own container.
+H All three work in laboratories on the Earth. None has run on the Moon.
+E The plant of your base uses about 40 kWh for each kilogram of oxygen from melted soil. The numbers follow published tests. The size of the plant is a guess.
+L plant
+> compounds, metals, isru, materials
+# B. Lomax and others, Planetary and Space Science 180, 2020
+# NASA Kennedy Space Center, NTRS 20250004983
+@ metals | F | Metal From the Sky | Iron that needs no furnace | works>=2 | Complete two missions of the processing plant | strata
+S Small meteorites bring metal grains of iron and nickel. A magnet can collect them from the soil. Old soil holds about one percent of matter from space.
+S Platinum metals in such soil are a trace of a few parts in a billion. That is a clue for science, not an ore for a mine.
+F The rich patch near your base belongs to the story. A place like it is possible, but nobody has found one.
+> meteorites, regolith, asteroids
+# Lunar Sourcebook, 1991
+@ meteorites | F | Meteorite Fragments | Visitors | finds>=1 or meteor>=1 or works>=1 | Search the plain around a landing site | belt
+S Most stones that fall on the Moon turn to vapour. A few grains survive.
+H Soil from Apollo 15 held a grain of 3 milligrams from a rare kind of meteorite. It is called the Hadley Rille meteorite.
+H On Mars the rover Opportunity found a meteorite of iron as large as a basketball in January 2005, next to its own heat shield.
+S It works in the other direction too. Stones from the Moon and from Mars have been found on the Earth, many of them on the ice of Antarctica.
+> asteroids, metals
+# Meteoritical Bulletin Database, The Meteoritical Society
+# Mars Exploration Rover mission pages, NASA JPL
+@ farside | F | The Far Side | Quiet, and hidden for the whole of history | relaytest>=1 or horizon>=1 | Test the relay satellite for the far side | farside
+S The far side is not dark. It has day and night like the near side. It only never turns toward us.
+S It is the quietest place we know for radio. The body of the Moon blocks all noise from the Earth.
+H Luna 3 took the first pictures of it in October 1959. Chang'e 4 landed there in January 2019, and Chang'e 6 brought back the first samples in June 2024.
+? horizon>=1
+F Operation Dark Horizon found a slab of melted rock below the plain, as large as a district. Your seismometers heard it before you saw it. A great impact made it, about four billion years ago.
+S Slabs of this kind exist on the Earth, for example at Sudbury in Canada. The one in this mission is fictional.
+> phenomena, radio, moon
+# Chang'e 4 and 6, China National Space Administration
+@ phenomena | F | Unexplained Observations | Reported, not understood | finds>=3 or horizon>=1 | Find three old signals, or fly Operation Dark Horizon | strata
+S For centuries observers have reported short glows and mists on the Moon. NASA listed 579 such reports in 1968. Some are flashes from impacts, some are errors of the eye or the telescope. Some have no agreed explanation.
+S Bright swirls lie on the plains, for example at Reiner Gamma. The ground there is magnetic, but the Moon has no magnetic field today. How it became so is still discussed.
+F Nothing on this page needs visitors from elsewhere. It needs a good instrument and patience.
+> farside, geology
+# Chronological Catalog of Reported Lunar Events, NASA TR R-277, 1968

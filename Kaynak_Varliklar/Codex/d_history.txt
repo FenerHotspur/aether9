@@ -1,0 +1,42 @@
+@ completed | D | Completed Missions | What this campaign has flown | open | | timeline
+E This page is written by your own flights. It shows the best grade of each mission in this campaign.
+L missions
+> current, milestones, history
+# Flight log of this campaign
+@ current | D | Current Mission | What is asked of you now | open | | timeline
+E The objective below comes from the flight or from the base, at this moment.
+L current
+> completed, emergency
+# Mission computer
+@ milestones | D | Milestones | First times | open | | timeline
+E A first time happens once. The list keeps the ones that count for the program.
+L milestones
+> completed, incidents
+# Records of this campaign
+@ history | D | A Short History of Spaceflight | From one beep to a rover with a helicopter | open | | history
+H 4 October 1957: Sputnik 1, the first satellite. It sent a simple beep for three weeks.
+H 12 April 1961: Yuri Gagarin, the first person in space, one turn around the Earth in 108 minutes.
+H 20 July 1969: Apollo 11. Neil Armstrong and Buzz Aldrin walk on the Moon while Michael Collins stays in orbit.
+H 20 July 1976: Viking 1 works on the surface of Mars.
+H 2 November 2000: the first crew moves into the International Space Station. People have lived in space without a break since then.
+H 18 February 2021: Perseverance lands on Mars. Two months later its helicopter Ingenuity makes the first powered flight on another planet.
+E The page Historical Missions in the main menu holds the longer archive, from 1957 to 2026.
+F Your own flights belong to an alternate history. They borrow physics from the real one, not events.
+> completed, craft, sun
+# Apollo by the Numbers, R. Orloff, NASA SP-2000-4029
+# Mission pages of NASA
+@ reports | D | Crew Reports | The last lines of the logs | buildings>=1 or visits>=1 | Put one building into service, or visit Meridian Station | timeline
+E These lines were written by the base and the station while you worked. The newest is first.
+L reports
+> completed, crewengineer
+# Base log and station log of this campaign
+@ discoveries | D | Mission Discoveries | Found, not given | finds>=1 or cores>=1 or horizon>=1 | Find something on the Moon | timeline
+E What you found is listed here. The signals are old machines of the story. The soil results use real analyses of Apollo 15 samples.
+L discoveries
+> samples, farside, phenomena
+# Records of this campaign
+@ incidents | D | Important Incidents | What went wrong, and when | note_any>=1 | Something has to go wrong first | timeline
+E A program that hides its failures repeats them. This list is written when they happen, by the ship.
+L incidents
+> emergency, electrical
+# Ship recorder of this campaign

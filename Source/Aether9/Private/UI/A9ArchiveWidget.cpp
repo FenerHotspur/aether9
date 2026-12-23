@@ -108,7 +108,7 @@ struct UA9ArchiveWidget::FPen
 	{
 		const FSlateFontInfo F = Font(Px, false, 0);
 		TArray<FString> Words;
-		T.ParseIntoArray(Words, TEXT(" "));
+		A9Language::T(T).ParseIntoArray(Words, TEXT(" "));   // cümle bölünmeden çevrilir
 		FString Line;
 		for (int32 i = 0; i <= Words.Num(); ++i)
 		{

@@ -1,4 +1,761 @@
 ; Tools/a9_dil.py uretir
+CODEX	Bilgi arşivi
+Space, Your Ship, and What the Program Has Learned	Uzay, gemin ve programın öğrendikleri
+What the program knows about space, its ship and its people. It grows with your flights.	Programın uzay, gemisi ve insanları hakkında bildikleri. Uçuşlarınla büyür.
+MISSION KNOWLEDGE ARCHIVE	görev bilgi arşivi
+CHAPTERS	bölümler
+Solar System	Güneş Sistemi
+Spacecraft	Uzay aracı
+Science	Bilim
+Mission History	Görev tarihi
+Crew Archive	Mürettebat
+Discoveries	Keşifler
+Life on Mars	Mars'ta yaşam
+KNOWN PAGES	bilinen sayfalar
+documented events	belgelenmiş olaylar
+established knowledge	yerleşik bilgi
+estimates, and how this game works	yaklaşık değerler ve oyunun işleyişi
+invented for Aether9	Aether9 için kurgu
+HISTORY	tarih
+MODEL	model
+STORY	kurgu
+PAGES	sayfalar
+UNDISCOVERED	keşfedilmedi
+AVAILABLE	açık
+UNLOCKED	kazanıldı
+UPDATED	güncellendi
+HOW TO UNLOCK THIS PAGE	bu sayfa nasıl açılır
+OPEN PAGE	sayfayı aç
+This page will grow as you learn more.	Öğrendikçe bu sayfa büyüyecek.
+SOURCES	kaynaklar
+SEE ALSO	ayrıca bak
+Drawn to the same scale	Aynı ölçekte çizildi
+This campaign so far	Bu kampanya, şimdiye dek
+Up / Down  Browse      Left / Right  Chapter      A  Open      B  Back	Yukarı / Aşağı  Gez      Sol / Sağ  Bölüm      A  Aç      B  Geri
+Up / Down  Browse      Left / Right  Chapter      Enter  Open      Esc  Back	Yukarı / Aşağı  Gez      Sol / Sağ  Bölüm      Enter  Aç      Esc  Geri
+Up / Down  Read      Left / Right  Choose a link      A  Open the link      LB / RB  Page      B  Back	Yukarı / Aşağı  Oku      Sol / Sağ  Bağlantı seç      A  Bağlantıyı aç      LB / RB  Sayfa      B  Geri
+Up / Down  Read      Left / Right  Choose a link      Enter  Open the link      Q / E  Page      Esc  Back	Yukarı / Aşağı  Oku      Sol / Sağ  Bağlantı seç      Enter  Bağlantıyı aç      Q / E  Sayfa      Esc  Geri
+Your lander	İniş aracın
+No lander here	Burada araç yok
+DESCENT FUEL	alçalma yakıtı
+Lasts at this thrust	Bu itkiyle yeter
+Engine off	Motor kapalı
+Main bus A	Ana bara A
+Main bus B	Ana bara B
+Battery	Akü
+In use now	Şu an kullanılan
+Oxygen pump	Oksijen pompası
+Oxygen tank	Oksijen tankı
+Cabin air quality	Kabin havası
+Oxygen lasts	Oksijen yeter
+Hull temperature	Gövde sıcaklığı
+Thruster fuel	İtici yakıtı
+Radio contact	Telsiz bağlantısı
+Delay, one way	Gecikme, tek yön
+Safe landings	Güvenli iniş
+Softest touchdown	En yumuşak temas
+Pieces joined	Birleşen parça
+Propellant loads	Yakıt yükü
+Tests passed	Geçen deneme
+Mass now	Şimdiki kütle
+Objective	Hedef
+No flight in progress	Süren uçuş yok
+None completed yet	Henüz tamamlanan yok
+Not yet	Henüz değil
+First flight to orbit	Yörüngeye ilk uçuş
+First landing on the Moon	Ay'a ilk iniş
+First docking	İlk kenetlenme
+First return to the Earth	Dünya'ya ilk dönüş
+First building on the Moon	Ay'da ilk yapı
+Landing on the far side	Arka yüze iniş
+First piece of ITV-01 in orbit	ITV-01'in ilk parçası yörüngede
+Found	Bulundu
+In the laboratory	Laboratuvarda
+Seen in the field	Sahada görüldü
+Position	Görev
+Name	Ad
+Flight time	Uçuş süresi
+Repairs at the base	Üste onarım
+Failed flights	Başarısız uçuş
+Leave *	Ayrılış *
+# days, # km/s	# gün, # km/s
+The Sun	Güneş
+Mercury	Merkür
+Asteroids	Asteroitler
+The Moon	Ay
+Paths Between Worlds	Dünyalar arası yollar
+Planetary Environments	Gezegen ortamları
+Gravity and Air	Yerçekimi ve hava
+The Lander	İniş aracı
+Engines of the Ship	Geminin motorları
+Fuel System	Yakıt sistemi
+Electrical System	Elektrik sistemi
+Life Support	Yaşam desteği
+Temperature Control	Isı denetimi
+Guidance Computer	Güdüm bilgisayarı
+Navigation	Seyir
+Communications	Haberleşme
+Thrusters	İticiler
+Landing Systems	İniş sistemleri
+DOCKING	kenetlenme
+Emergency Guide	Acil durum rehberi
+Interplanetary Vehicle ITV-01	Gezegenler arası gemi ITV-01
+Heat of a Reactor	Bir reaktörün ısısı
+Newton's Laws	Newton yasaları
+Delta-v	Delta-v
+Rocket Propulsion	Roket itkisi
+Radiation	Radyasyon
+Heat and Vacuum	Isı ve vakum
+Electronics	Elektronik
+Materials	Malzemeler
+Space Medicine	Uzay tıbbı
+Reading the Ground	Zemini okumak
+Completed Missions	Tamamlanan görevler
+Current Mission	Şimdiki görev
+Milestones	Dönüm noktaları
+A Short History of Spaceflight	Uzay uçuşunun kısa tarihi
+Crew Reports	Mürettebat raporları
+Mission Discoveries	Görev keşifleri
+Important Incidents	Önemli olaylar
+The Commander	Komutan
+Thomas and Nora Marlow	Thomas ve Nora Marlow
+The Voices of Houston	Houston'ın sesleri
+Minerals of the Moon	Ay'ın mineralleri
+Geological Samples	Jeolojik örnekler
+Chemical Compounds	Kimyasal bileşikler
+Oxygen and Metal From Soil	Topraktan oksijen ve metal
+Metal From the Sky	Gökten gelen metal
+Meteorite Fragments	Göktaşı parçaları
+The Far Side	Arka yüz
+Unexplained Observations	Açıklanamayan gözlemler
+The Way to Mars	Mars yolu
+Landing on Mars	Mars'a iniş
+Alone With a Delay	Gecikmeyle baş başa
+Building a Habitat	Yaşam alanı kurmak
+Living off the Land	Yerin kaynaklarıyla yaşamak
+Water on Mars	Mars'ta su
+Oxygen on Mars	Mars'ta oksijen
+Fuel on Mars	Mars'ta yakıt
+Shelter on Mars	Mars'ta korunma
+Travel on the Surface	Yüzeyde yolculuk
+Staying	Kalmak
+Archive	Arşiv
+Codex, Personnel File, Letters, Films and Past Flights	Bilgi arşivi, personel dosyası, mektuplar, filmler ve geçmiş uçuşlar
+Resume, or Start Another Mission	Sürdür ya da başka bir görev başlat
+The Intro and Nine Short Films From the Program	Açılış filmi ve programdan dokuz kısa film
+The star that drives everything else	Her şeyi yürüten yıldız
+The Sun holds almost all the mass of the Solar System. Its gravity bends every path in this archive, and its light runs every solar panel.	Güneş Sistemi'nin kütlesinin neredeyse tamamı Güneş'tedir. Çekimi bu arşivdeki her yolu büker, ışığı her güneş panelini çalıştırır.
+Hydrogen turns into helium in the core. The light we see leaves a surface at about 5,500 degrees Celsius and needs a little over eight minutes to reach the Earth.	Çekirdekte hidrojen helyuma dönüşür. Gördüğümüz ışık, yaklaşık 5.500 derecelik bir yüzeyden çıkar ve Dünya'ya sekiz dakikadan biraz uzun sürede ulaşır.
+Sunlight weakens with the square of the distance. A panel at Mars receives less than half of what it would receive at the Earth.	Güneş ışığı uzaklığın karesiyle zayıflar. Mars'taki bir panel, Dünya'da alacağının yarısından azını alır.
+In this game the sunlight on a panel is worked out from the real distance to the Sun on that date. The base on the Moon still has light at all times. A real lunar night of about 14 days is not built yet.	Oyunda panele düşen ışık, o günkü gerçek Güneş uzaklığından hesaplanır. Ay'daki üs şimdilik hep aydınlıktır. Yaklaşık 14 günlük gerçek Ay gecesi henüz yapılmadı.
+Diameter	Çap
+1,392,000 km	# km
+Mass	Kütle
+333,000 Earths	# Dünya
+Light at the Earth	Dünya'da ışık
+Light at Mars, average	Mars'ta ışık, ortalama
+Hot days, frozen craters	Sıcak günler, donmuş kraterler
+File a flight plan in the operations center	Görev merkezinde bir uçuş planı kaydet
+Mercury is the smallest planet and the closest to the Sun. It has almost no air, so nothing carries heat from the day side to the night side.	Merkür en küçük ve Güneş'e en yakın gezegendir. Neredeyse hiç havası yoktur; bu yüzden gündüz tarafının ısısını geceye taşıyan bir şey yoktur.
+The ground reaches about 430 degrees Celsius by day and falls to about -180 at night. Some craters near the poles never see the Sun, and radar and the MESSENGER orbiter found signs of ice there.	Zemin gündüz yaklaşık 430 dereceye çıkar, gece yaklaşık -180'e düşer. Kutuplara yakın bazı kraterler Güneş'i hiç görmez; radar ve MESSENGER uydusu orada buz izleri buldu.
+Mariner 10 made the first close pictures in 1974 and 1975. MESSENGER was the first craft in orbit, from 2011 to 2015.	İlk yakın görüntüleri 1974 ve 1975'te Mariner 10 çekti. Yörüngeye giren ilk araç, 2011-2015 arasında MESSENGER oldu.
+Gravity	Yerçekimi
+Year	Yıl
+Air pressure	Hava basıncı
+none that matters	yok denecek kadar az
+Venus	Venüs
+The hottest ground of all planets	Gezegenlerin en sıcak zemini
+Venus is almost as large as the Earth. Its thick carbon dioxide air holds heat so well that the ground stays near 464 degrees Celsius, day and night, from the equator to the poles.	Venüs neredeyse Dünya kadar büyüktür. Kalın karbondioksit havası ısıyı öyle iyi tutar ki zemin gece gündüz, ekvatordan kutuplara kadar 464 derece dolayındadır.
+The pressure on the ground is 92 times that of the Earth. It equals the pressure about 900 metres below the sea.	Zemindeki basınç Dünya'dakinin 92 katıdır. Denizin yaklaşık 900 metre altındaki basınca eşittir.
+Venera 7 sent the first data from the surface of another planet in December 1970. Venera 13 worked there for 127 minutes in 1982.	Venera 7, Aralık 1970'te başka bir gezegenin yüzeyinden ilk verileri gönderdi. Venera 13, 1982'de orada 127 dakika çalıştı.
+92 bar	# bar
+Ground temperature	Zemin sıcaklığı
+Home, and the deepest well on the way	Evimiz ve yolun en derin kuyusu
+The Earth is the only place we know where a person can live without a suit. A thin layer of air gives pressure, oxygen and warmth, and stops most radiation.	Dünya, insanın giysisiz yaşayabildiğini bildiğimiz tek yerdir. İnce bir hava katmanı basınç, oksijen ve sıcaklık verir, radyasyonun çoğunu durdurur.
+It is also the hardest place to leave. A ship needs about 7.8 km/s to stay in a low orbit. Air drag and gravity on the way up cost about 1.5 km/s more.	Ayrılması en zor yer de burasıdır. Alçak yörüngede kalmak için yaklaşık 7,8 km/s gerekir. Çıkışta hava direnci ve yerçekimi yaklaşık 1,5 km/s daha götürür.
+In this game a flight reaches Earth orbit at 185 km. The air on the way back begins to matter at 122 km.	Oyunda uçuş, 185 km'de Dünya yörüngesine ulaşır. Dönüşte hava 122 km'de etkili olmaya başlar.
+You have flown the way home. The capsule enters at about 11 km/s and the air takes almost all of that speed away. The parachutes only take the last 100 m/s.	Eve dönüş yolunu uçtun. Kapsül yaklaşık 11 km/s ile girer ve bu hızın neredeyse tamamını hava alır. Paraşütler yalnızca son 100 m/s'yi alır.
+Escape speed	Kaçış hızı
+11.2 km/s	# km/s
+Three days away and four billion years old	Üç gün uzakta, dört milyar yaşında
+The Moon has one sixth of the gravity of the Earth and no air. The sky is black by day, shadows are hard, and sound does not travel.	Ay'ın yerçekimi Dünya'nınkinin altıda biridir ve havası yoktur. Gökyüzü gündüz siyahtır, gölgeler serttir, ses yayılmaz.
+At the equator the ground reaches about 120 degrees Celsius at noon and falls to about -170 before sunrise. One day, from sunrise to sunrise, lasts 29.5 Earth days.	Ekvatorda zemin öğlen yaklaşık 120 dereceye çıkar, gün doğumundan önce yaklaşık -170'e düşer. Gün doğumundan gün doğumuna bir gün, 29,5 Dünya günü sürer.
+The same side always faces the Earth, because the Moon turns once for each trip around us.	Hep aynı yüzü Dünya'ya bakar, çünkü Ay çevremizdeki her turunda kendi çevresinde bir kez döner.
+You have stood on the maria, the dark plains. They are old lava. The bright highlands are older still. Small impacts have ground the top few metres to a fine, sharp dust that sticks to everything.	Karanlık ovalarda durdun. Onlar eski lavdır. Parlak yüksek bölgeler daha da eskidir. Küçük çarpmalar üstteki birkaç metreyi her şeye yapışan ince, keskin bir toza çevirdi.
+Water ice exists in craters near the poles that never see the Sun. None is expected at the landing site of this program, which lies far from the poles.	Kutuplara yakın, Güneş görmeyen kraterlerde su buzu vardır. Bu programın iniş yerinde buz beklenmez; orası kutuplardan uzaktır.
+The far side has few dark plains, and its crust is thicker. The reason is still discussed.	Arka yüzde az sayıda karanlık ova vardır, kabuğu da daha kalındır. Nedeni hâlâ tartışılıyor.
+Average distance	Ortalama uzaklık
+Cold desert, thin air, one day like ours	Soğuk çöl, ince hava, bizimkine benzeyen bir gün
+Mars is half as wide as the Earth and has a little more than a third of its gravity. A day there, a sol, lasts 24 hours, 39 minutes and 35 seconds.	Mars'ın çapı Dünya'nın yarısı kadardır, yerçekimi üçte birinden biraz fazladır. Oradaki gün, yani sol, 24 saat 39 dakika 35 saniye sürer.
+The air is almost pure carbon dioxide at less than one hundredth of our pressure. It is too thin to breathe, and too thin to stop a heavy lander. It is still thick enough to burn one that arrives without a heat shield.	Havası neredeyse saf karbondioksittir ve basıncı bizimkinin yüzde birinden azdır. Solumak için de ağır bir aracı durdurmak için de çok incedir. Yine de ısı kalkanı olmadan geleni yakacak kadar kalındır.
+Water once ran there. Today it is found as ice at the poles and below the ground.	Bir zamanlar orada su akıyordu. Bugün kutuplarda ve yer altında buz olarak bulunuyor.
+Your flight plan shows the main difficulty. The Earth and Mars stand well for a cheap trip only once in about 780 days.	Uçuş planın asıl zorluğu gösteriyor. Dünya ile Mars ucuz bir yolculuk için yaklaşık 780 günde yalnız bir kez uygun durur.
+From orbit the thin air shows as a pale line on the horizon. Around the setting Sun the sky turns blue, because the dust scatters blue light forward.	Yörüngeden ince hava, ufukta soluk bir çizgi gibi görünür. Batan Güneş'in çevresinde gökyüzü mavileşir, çünkü toz mavi ışığı ileri doğru saçar.
+Average temperature	Ortalama sıcaklık
+about -60 C	yaklaşık # C
+687 Earth days, 669 sols	# Dünya günü, # sol
+What was left over	Geriye kalanlar
+Find an old signal on the Moon	Ay'da eski bir sinyal bul
+Asteroids are building material from the time when the planets formed. Most of them move between Mars and Jupiter. All of them together have only about 3 % of the mass of the Moon.	Asteroitler, gezegenler oluşurken artan yapı malzemesidir. Çoğu Mars ile Jüpiter arasında dolaşır. Hepsinin toplamı, Ay'ın kütlesinin yalnızca yaklaşık %3 kadarıdır.
+They are far apart. A ship that crosses the belt will most likely see none.	Birbirlerinden çok uzaktırlar. Kuşağı geçen bir gemi büyük olasılıkla hiçbirini görmez.
+NEAR Shoemaker made the first landing on an asteroid, 433 Eros, in February 2001. Hayabusa brought the first grains home from Itokawa in 2010. OSIRIS-REx returned 121.6 grams from Bennu in September 2023.	NEAR Shoemaker, Şubat 2001'de 433 Eros'a inerek bir asteroide ilk inişi yaptı. Hayabusa 2010'da Itokawa'dan ilk taneleri getirdi. OSIRIS-REx, Eylül 2023'te Bennu'dan 121,6 gram getirdi.
+Small ones reach the ground as meteorites. They are the cheapest samples of other worlds that we have.	Küçükleri yere göktaşı olarak düşer. Başka dünyalardan elimizdeki en ucuz örnekler onlardır.
+Nobody flies in a straight line	Kimse düz çizgide uçmaz
+A ship between two worlds is in orbit around the Sun all the time. It does not aim at Mars. It aims at the point where Mars will be.	İki dünya arasındaki gemi sürekli Güneş'in çevresinde yörüngededir. Mars'a nişan almaz; Mars'ın olacağı noktaya nişan alır.
+The cheapest path touches the orbit of departure at one end and the orbit of arrival at the other. Walter Hohmann described it in 1925. To Mars it takes about 259 days.	En ucuz yol, bir ucunda ayrılış yörüngesine, öbür ucunda varış yörüngesine değer. Walter Hohmann bunu 1925'te anlattı. Mars'a yaklaşık 259 gün sürer.
+The operations center of this game uses the real positions of both planets and solves the path between them for each pair of dates. Close to a planet it counts only the gravity of that planet. It is an approximation, not a full calculation with all bodies.	Oyundaki görev merkezi iki gezegenin gerçek konumlarını kullanır ve her tarih çifti için aradaki yolu çözer. Bir gezegenin yakınında yalnız onun çekimini sayar. Bu bir yaklaşımdır; bütün cisimleri içeren tam bir hesap değildir.
+What a machine must survive	Bir makinenin dayanması gerekenler
+Land safely on the Moon	Ay'a güvenle in
+Each world breaks machines in its own way. On the Moon it is dust, vacuum and the long change between heat and cold. On Venus it is heat and pressure. On Mars it is cold and fine dust on the solar panels.	Her dünya makineleri kendine göre bozar. Ay'da bu toz, vakum ve sıcakla soğuk arasındaki uzun değişimdir. Venüs'te sıcak ve basınç, Mars'ta soğuk ve güneş panellerindeki ince tozdur.
+Without air, a machine can lose heat only by touching the ground or by radiating it away. A motor that would cool itself on the Earth can overheat in the vacuum.	Hava yoksa makine ısısını ancak zemine dokunarak ya da ışıyarak atar. Dünya'da kendi kendine soğuyan bir motor vakumda aşırı ısınabilir.
+The game applies this to your lander and to the base. Hull temperature moves toward 110 degrees in sunlight and toward -120 in shadow. Dust on the solar arrays costs power until someone cleans it.	Oyun bunu aracına ve üsse uygular. Gövde sıcaklığı güneşte 110 dereceye, gölgede -120'ye doğru gider. Panellerdeki toz, biri temizleyene kadar elektrik kaybettirir.
+Two numbers decide how you land	Nasıl ineceğini iki sayı belirler
+Gravity decides how much thrust a lander needs. Air decides whether a parachute can help.	Yerçekimi, aracın ne kadar itkiye ihtiyaç duyduğunu belirler. Hava, paraşütün işe yarayıp yaramadığını belirler.
+On the Earth a capsule needs only a heat shield and parachutes. On the Moon there is nothing to push against, so an engine must do all the work. Mars is between the two and combines the difficulties of both.	Dünya'da kapsüle yalnız ısı kalkanı ve paraşüt yeter. Ay'da frenleyecek hava yoktur, bütün işi motor yapar. Mars ikisinin arasındadır ve ikisinin de zorluklarını taşır.
+The descent engine of your lander gives 45,000 newtons. On the Moon that lifts a craft of 27 tonnes. On Mars the same engine would lift only 12 tonnes.	Aracının iniş motoru 45.000 newton verir. Bu, Ay'da 27 tonluk bir aracı kaldırır. Mars'ta aynı motor yalnızca 12 ton kaldırırdı.
+1.62 m/s2, no air	# m/s2, hava yok
+Two stages, two people, no spare parts	İki kademe, iki kişi, yedek parça yok
+The lander has two stages. The lower one carries the descent engine, its tanks, the legs and most supplies. It stays on the Moon. The upper one holds the crew, the computer and the ascent engine.	Aracın iki kademesi vardır. Alttaki iniş motorunu, tanklarını, bacakları ve malzemelerin çoğunu taşır; Ay'da kalır. Üstteki mürettebatı, bilgisayarı ve kalkış motorunu taşır.
+The layout follows the Apollo Lunar Module, which landed people on the Moon six times between July 1969 and December 1972.	Düzeni, Temmuz 1969 ile Aralık 1972 arasında insanları altı kez Ay'a indiren Apollo Ay Modülü'nü izler.
+Aether9 is a program of an alternate history. The name, the markings and the crew are fictional.	Aether9, alternatif bir tarihin programıdır. Adı, işaretleri ve mürettebatı kurgudur.
+Its systems are simulated one by one: fuel, power, oxygen, heat, thrusters and computer. If one of them stops, the others feel it.	Sistemleri tek tek benzetilir: yakıt, elektrik, oksijen, ısı, iticiler ve bilgisayar. Biri durursa öbürleri bunu hisseder.
+Empty mass	Boş kütle
+Descent fuel, full	İniş yakıtı, dolu
+Descent engine	İniş motoru
+Specific impulse	Özgül itki
+One to come down, one to go home	Biri inmek, biri eve dönmek için
+The descent engine can be throttled from 10 to 100 percent. It arms only when MAIN BUS B has power and the DESCENT ENGINE ARM switch is set.	İniş motorunun gazı yüzde 10 ile 100 arasında ayarlanır. Ancak MAIN BUS B elektrik alıyorsa ve DESCENT ENGINE ARM şalteri açıksa hazır olur.
+The real descent engine also burned Aerozine 50 with nitrogen tetroxide. The two liquids ignite when they touch, so no igniter can fail.	Gerçek iniş motoru da Aerozine 50 ile azot tetroksit yakardı. İki sıvı birbirine değince tutuşur; bozulacak bir ateşleyici yoktur.
+The ascent engine has one level of thrust and starts once. There is no second way off the Moon.	Kalkış motorunun tek bir gücü vardır ve bir kez çalışır. Ay'dan ayrılmanın başka yolu yoktur.
+On your climb it burned about as long as a real one: a little over seven minutes from the ground to orbit.	Senin kalkışında gerçeği kadar uzun yandı: yerden yörüngeye yedi dakikadan biraz fazla.
+Ascent	Kalkış
+Lowest throttle	En düşük gaz
+Seconds, not kilograms	Kilogram değil, saniye
+The gauge shows kilograms, but a pilot thinks in seconds. The LOW FUEL light comes on when the tanks hold enough for 90 seconds at 30 percent thrust.	Gösterge kilogram gösterir ama pilot saniyeyle düşünür. LOW FUEL ışığı, tanklar yüzde 30 itkide 90 saniyeye yetecek kadar kalınca yanar.
+Fuel moves in the tanks. A hard turn makes it slosh, and the ship answers a moment later. Smooth hands save fuel twice.	Yakıt tanklarda hareket eder. Sert bir dönüş onu çalkalar ve gemi bir an sonra karşılık verir. Yumuşak eller iki kez kazandırır.
+Apollo 11 landed with propellant for well under a minute of hover left. The crew had flown past a field of boulders.	Apollo 11, havada asılı kalmaya bir dakikadan epey az yetecek yakıtla indi. Mürettebat bir kaya tarlasını aşmıştı.
+Your ship has reported low fuel. At that point only two decisions are good: land at once, or abort. Hovering takes the fuel that both of them need.	Gemin az yakıt bildirdi. O noktada yalnız iki karar iyidir: hemen in ya da vazgeçip yüksel. Havada asılı kalmak, ikisinin de gerektirdiği yakıtı tüketir.
+Two buses, one battery	İki bara, bir akü
+Two main buses share the load. MAIN BUS A feeds the computer, the landing radar and the displays. MAIN BUS B feeds the engine arming circuit, the thruster valves and the oxygen pump.	Yükü iki ana bara paylaşır. MAIN BUS A bilgisayarı, iniş radarını ve göstergeleri besler. MAIN BUS B motor hazırlama devresini, itici vanalarını ve oksijen pompasını besler.
+If bus A fails you still have thrust, but no numbers. If bus B fails you still have numbers, but no thrust and no fresh oxygen. The cabin air then loses quality in a few minutes, not at once.	A barası giderse itkin vardır ama sayıların yoktur. B barası giderse sayıların vardır ama itkin ve taze oksijenin yoktur. Kabin havası o zaman bir anda değil, birkaç dakikada bozulur.
+First action after a failure: open the breaker of the dead bus, wait, close it. If it holds, restart the program on the computer.	Arızadan sonra ilk iş: ölü baranın kesicisini aç, bekle, kapat. Tutarsa bilgisayarda programı yeniden başlat.
+On Apollo 13, in April 1970, an oxygen tank failed and the fuel cells of the command ship died. The crew lived on the batteries of the lander for almost four days.	Nisan 1970'te Apollo 13'te bir oksijen tankı arızalandı ve komuta gemisinin yakıt hücreleri söndü. Mürettebat neredeyse dört gün iniş aracının aküleriyle yaşadı.
+Bus A has failed on one of your flights. The breaker protects the wires, not the computer: it opens before a wire can burn.	Uçuşlarından birinde A barası gitti. Kesici bilgisayarı değil kabloları korur: kablo yanmadan açılır.
+Bus B has failed on one of your flights. That is the more dangerous one: the oxygen pump stops with it.	Uçuşlarından birinde B barası gitti. Daha tehlikeli olan budur: oksijen pompası da onunla durur.
+22,000 Wh	# Wh
+Bus A	A barası
+950 W, and 320 W for the radar	# W, radar için de # W
+Bus B	B barası
+150 W, pump 180 W, arming 260 W	# W, pompa # W, motor hazırlama # W
+Each thruster quad	Her itici grubu
+Air, pressure and a fan that must not stop	Hava, basınç ve durmaması gereken bir fan
+A pump on MAIN BUS B moves cabin air through the filter and adds oxygen from the tank. The fan noise you hear is this pump. If the sound stops, something is wrong.	MAIN BUS B'deki bir pompa kabin havasını filtreden geçirir ve tanktan oksijen ekler. Duyduğun fan sesi bu pompadır. Ses kesilirse bir sorun vardır.
+A person uses about 0.84 kg of oxygen a day and breathes out about 1 kg of carbon dioxide. In a closed cabin the carbon dioxide becomes dangerous long before the oxygen runs out.	Bir insan günde yaklaşık 0,84 kg oksijen kullanır ve yaklaşık 1 kg karbondioksit verir. Kapalı kabinde karbondioksit, oksijen bitmeden çok önce tehlikeli olur.
+The crew of Apollo 13 built an adapter from tape, plastic and a flight plan cover to fit square filters into a round opening.	Apollo 13 mürettebatı, kare filtreleri yuvarlak ağza uydurmak için bant, plastik ve uçuş planı kapağından bir bağlantı parçası yaptı.
+Your oxygen pump has stopped during a flight. Check the switch and MAIN BUS B before you open a visor.	Bir uçuşta oksijen pompan durdu. Vizörü açmadan önce şalteri ve MAIN BUS B'yi denetle.
+How long it lasts	Ne kadar dayanır
+The tank holds up to 22 kg. The figure to watch is not the tank but the hours that it lasts at the present use.	Tank en çok 22 kg alır. Bakılacak sayı tank değil, şimdiki kullanımla kaç saat yeteceğidir.
+The lunar lander of Apollo used pure oxygen at about one third of sea level pressure. At that low pressure the lungs receive as much oxygen as on the ground, and the cabin walls can be thin.	Apollo iniş aracı, deniz seviyesi basıncının yaklaşık üçte birinde saf oksijen kullanırdı. O düşük basınçta akciğerler yerdeki kadar oksijen alır, kabin duvarları da ince olabilir.
+A suit is a second, smaller ship. In this game its oxygen lasts 13 minutes, which is much less than the hours of a real suit. It keeps a walk tense without taking your evening.	Giysi ikinci, daha küçük bir gemidir. Oyunda oksijeni 13 dakika yeter; gerçek bir giysinin saatlerinden çok daha az. Böylece yürüyüş gerilimli kalır ama bütün akşamını almaz.
+The base makes its own oxygen when ISRU-04 works. The pages on lunar soil explain where it comes from.	ISRU-04 çalışınca üs kendi oksijenini yapar. Toprakla ilgili sayfalar bunun nereden geldiğini anlatır.
+Tank	Tank
+Suit in the game	Oyundaki giysi
+The hard part is getting rid of heat	Zor olan ısıdan kurtulmak
+A spacecraft makes heat all the time, and a vacuum is a good insulator. Heat leaves only as infrared light from a radiator, or with water that turns to vapour outside.	Uzay aracı sürekli ısı üretir ve vakum iyi bir yalıtkandır. Isı ancak radyatörden kızılötesi ışık olarak ya da dışarıda buharlaşan suyla gider.
+The Apollo lander cooled itself with a sublimator: a thin layer of ice on a metal plate that turned to vapour in the vacuum.	Apollo iniş aracı bir süblimatörle soğurdu: metal levha üzerinde vakumda buhara dönüşen ince bir buz katmanı.
+In this game the hull moves toward 110 degrees in sunlight and toward -120 in shadow. The engine and the electronics add heat. The change is slow, so a warning gives you time.	Oyunda gövde güneşte 110 dereceye, gölgede -120'ye doğru gider. Motor ve elektronik ısı ekler. Değişim yavaştır; uyarı sana zaman tanır.
+Warning, hot	Uyarı, sıcak
+Warning, cold	Uyarı, soğuk
+A very small memory, and it landed	Çok küçük bir bellek, ama indirdi
+The Apollo Guidance Computer had 2,048 words of working memory and 36,864 words of fixed memory. The fixed part was woven by hand from wire and small magnetic rings.	Apollo güdüm bilgisayarının 2.048 sözcük çalışma belleği ve 36.864 sözcük sabit belleği vardı. Sabit bölüm tel ve küçük manyetik halkalarla elde örülürdü.
+During the landing of Apollo 11 it showed the alarms 1202 and 1201. A radar switch gave it work that it did not need. It dropped the less important jobs and kept flying the ship.	Apollo 11'in inişinde 1202 ve 1201 alarmlarını gösterdi. Bir radar şalteri ona gereksiz iş yüklüyordu. Daha az önemli işleri bıraktı ve gemiyi uçurmayı sürdürdü.
+Your keyboard works in the same way. VERB says what to do, NOUN says with what. Program 63 brakes, 64 shows the landing site, 66 lets you fly by hand.	Tuş takımın da aynı biçimde çalışır. VERB ne yapılacağını, NOUN neyle yapılacağını söyler. Program 63 frenler, 64 iniş yerini gösterir, 66 elle uçurmanı sağlar.
+The computer estimates height from its own sensors. The radar measures it. If they differ near the ground and the radar is steady, trust the radar.	Bilgisayar yüksekliği kendi algılayıcılarıyla tahmin eder. Radar ölçer. Yere yakınken ayrışırlarsa ve radar kararlıysa radara güven.
+Working memory	Çalışma belleği
+2,048 words	# sözcük
+Fixed memory	Sabit bellek
+Clock	Saat hızı
+about 1 MHz	yaklaşık # MHz
+Where am I, and how do I know	Neredeyim ve bunu nereden biliyorum
+Gyros keep a platform still while the ship turns around it. Accelerometers on the platform feel every push. A computer adds the pushes up and knows speed and place, without any view outside.	Gemi çevresinde dönerken jirolar bir platformu sabit tutar. Platformdaki ivmeölçerler her itişi hisseder. Bilgisayar bunları toplar, dışarı bakmadan hızı ve yeri bilir.
+Small errors grow with time. So the crew measures stars, and stations on the Earth measure the radio signal.	Küçük hatalar zamanla büyür. Bu yüzden mürettebat yıldızları, Dünya'daki istasyonlar telsiz sinyalini ölçer.
+The attitude ball shows where the ship points, not where it goes. Over the Moon a ship can point down and still climb.	Durum küresi geminin nereye gittiğini değil, nereye baktığını gösterir. Ay üzerinde gemi aşağı bakarken bile yükseliyor olabilir.
+You have solved several problems in the operations center. Real navigators check a computer in the same way: with a second method and a rough number in the head.	Görev merkezinde birkaç problem çözdün. Gerçek seyirciler de bilgisayarı böyle denetler: ikinci bir yöntemle ve akıldaki kaba bir sayıyla.
+Light is fast, and still too slow	Işık hızlıdır, yine de yavaş kalır
+Radio moves at the speed of light. A question to the Moon and its answer need about 2.6 seconds. To Mars the same takes between 6 and 45 minutes.	Telsiz ışık hızıyla gider. Ay'a bir soru ve yanıtı yaklaşık 2,6 saniye sürer. Mars için aynı şey 6 ile 45 dakika arasındadır.
+A signal goes in a straight line. Behind the Moon there is no contact with the Earth, unless a relay satellite stands at the right place.	Sinyal düz gider. Uygun yerde bir aktarma uydusu yoksa Ay'ın arkasında Dünya'yla bağlantı olmaz.
+Queqiao was the first relay satellite for the far side. It was launched in May 2018 for the lander Chang'e 4.	Queqiao, arka yüz için ilk aktarma uydusuydu. Chang'e 4 iniş aracı için Mayıs 2018'de fırlatıldı.
+Houston answers in this game with the real delay for the Moon. If the link is lost, nobody answers.	Oyunda Houston, Ay için gerçek gecikmeyle yanıt verir. Bağlantı yoksa kimse yanıt vermez.
+Your own relay satellite has passed its test. Without it, a crew on the far side would be alone.	Kendi aktarma uydun denemesini geçti. O olmasa arka yüzdeki mürettebat yalnız kalırdı.
+Sixteen small engines hold you upright	On altı küçük motor seni dik tutar
+Four groups of four small engines turn and move the ship. The valves of each group have a switch and take 40 watts from MAIN BUS B.	Dörder küçük motorlu dört grup gemiyi döndürür ve kaydırır. Her grubun vanalarının bir şalteri vardır ve MAIN BUS B'den 40 watt çeker.
+In a vacuum nothing stops a turn by itself. Each turn needs two pushes: one to start and one to stop.	Vakumda hiçbir dönüş kendiliğinden durmaz. Her dönüş iki itiş ister: başlatmak ve durdurmak için.
+If one group leaks, close it. The ship keeps control with three, but it answers more slowly. Below 15 percent of thruster fuel the pressure falls and you lose about half of the control.	Bir grup sızdırırsa kapat. Gemi üçüyle de yönetilir ama daha yavaş karşılık verir. İtici yakıtı yüzde 15'in altına inince basınç düşer ve denetimin yaklaşık yarısını yitirirsin.
+Fastest turn	En hızlı dönüş
+14 degrees a second	saniyede # derece
+Fifteen kilometres down, 1.7 km/s to lose	On beş kilometre aşağı, atılacak 1,7 km/s
+Powered descent has three parts. Braking takes away the orbital speed. Approach tips the ship upright so that you see the site. Landing is yours.	Motorlu alçalma üç bölümdür. Frenleme yörünge hızını alır. Yaklaşma, yeri görebilmen için gemiyi dikleştirir. İniş senindir.
+The feet carry probes 1.7 metres long. When one touches, CONTACT LIGHT comes on. Then stop the engine.	Ayaklarda 1,7 metrelik sondalar vardır. Biri değince CONTACT LIGHT yanar. O zaman motoru durdur.
+A landing counts as safe below 3 m/s down, 1.5 m/s sideways and 12 degrees of tilt. Your record is shown below.	İniş; aşağı 3 m/s, yana 1,5 m/s ve 12 derece eğimin altında güvenli sayılır. Senin rekorun aşağıda.
+Neil Armstrong touched down at about 0.5 m/s and drifted slightly to the left.	Neil Armstrong yaklaşık 0,5 m/s ile kondu ve hafifçe sola kaydı.
+Start of braking	Frenleme başlangıcı
+3 m/s, 1.5 m/s, 12 degrees	# m/s, # m/s, # derece
+Two ships, 45 centimetres of room	İki gemi, 45 santimetre pay
+Dock with another ship	Başka bir gemiye kenetlen
+In orbit you cannot catch a ship ahead of you by speeding up. More speed lifts you to a higher and slower orbit. To catch up, you first go lower.	Yörüngede öndeki gemiye hızlanarak yetişemezsin. Daha çok hız seni daha yüksek ve yavaş bir yörüngeye çıkarır. Yetişmek için önce alçalırsın.
+Neil Armstrong and David Scott made the first docking on 16 March 1966 with Gemini 8. A stuck thruster then made the ship spin, and they had to come home early.	Neil Armstrong ile David Scott, 16 Mart 1966'da Gemini 8 ile ilk kenetlenmeyi yaptı. Sonra takılı kalan bir itici gemiyi döndürdü ve erken dönmek zorunda kaldılar.
+Your limits are 0.45 m/s and 0.45 metres off center. For the parts of a large ship in lunar orbit the limits are tighter: 0.15 m/s and 0.12 metres.	Sınırların 0,45 m/s ve merkezden 0,45 metre. Ay yörüngesindeki büyük geminin parçalarında daha dardır: 0,15 m/s ve 0,12 metre.
+Limit, ships	Sınır, gemiler
+Limit, large pieces	Sınır, büyük parçalar
+Read this before you need it	Gerekmeden önce oku
+MASTER ALARM: press it once to silence the sound, then read the panel. The light stays until the cause is gone.	MASTER ALARM: sesi susturmak için bir kez bas, sonra paneli oku. Neden ortadan kalkana kadar ışık yanar.
+Cabin pressure falls: close the visors first. Look for the leak after that.	Kabin basıncı düşüyor: önce vizörleri kapat. Sızıntıyı sonra ara.
+Main bus dead: open its breaker, wait, close it. Restart the computer program.	Ana bara ölü: kesicisini aç, bekle, kapat. Bilgisayar programını yeniden başlat.
+Program alarm 1202: the computer has too much to do. Watch the numbers. If they still move, keep flying.	Program alarmı 1202: bilgisayarın işi fazla. Sayıları izle. Hâlâ değişiyorlarsa uçmayı sürdür.
+Low fuel: land at once or abort. Do not hover.	Az yakıt: hemen in ya da vazgeç. Havada asılı kalma.
+Radar lost: use the window and the estimate of the computer, and come down more slowly.	Radar yok: pencereyi ve bilgisayarın tahminini kullan, daha yavaş alçal.
+Thruster leak: close the switch of that quad.	İtici sızıntısı: o grubun şalterini kapat.
+A ship that never lands	Hiç inmeyen bir gemi
+Bring the first piece of ITV-01 to lunar orbit	ITV-01'in ilk parçasını Ay yörüngesine getir
+ITV-01 stays in space. It carries a crew from lunar orbit to Mars orbit and back, and a separate craft lands. A ship of 128 metres could never survive the air of Mars.	ITV-01 uzayda kalır. Mürettebatı Ay yörüngesinden Mars yörüngesine götürüp getirir; inişi ayrı bir araç yapar. 128 metrelik bir gemi Mars havasından asla sağ çıkmaz.
+It has two kinds of engine. Two methane engines make a few strong burns near a world. Twenty electric thrusters push very gently for months.	İki tür motoru vardır. İki metan motoru bir dünyanın yakınında birkaç güçlü ateşleme yapar. Yirmi elektrikli itici aylarca çok hafif iter.
+The electric push is far too weak to feel. At 459 tonnes it adds about 16 metres a second each day. In months that becomes several kilometres a second.	Elektrikli itiş hissedilemeyecek kadar zayıftır. 459 tonda günde saniyede yaklaşık 16 metre ekler. Aylar içinde saniyede birkaç kilometreye ulaşır.
+NASA studied ships of this kind and published masses and drawings. None has been built, and no agency has decided to build one.	NASA bu tür gemileri inceledi, kütlelerini ve çizimlerini yayımladı. Hiçbiri yapılmadı ve hiçbir kurum yapmaya karar vermedi.
+The ship, its yard and its crew belong to the story of Aether9.	Gemi, tersanesi ve mürettebatı Aether9 hikâyesine aittir.
+All eight pieces are joined. The reactor stays cold until departure, and its shield protects only a cone. Everything the crew uses is inside that cone.	Sekiz parçanın hepsi birleşti. Reaktör ayrılışa kadar soğuk kalır, kalkanı yalnız bir koniyi korur. Mürettebatın kullandığı her şey o koninin içindedir.
+Length	Uzunluk
+Mass with full tanks	Dolu tanklarla kütle
+Electric power	Elektrik gücü
+1.9 MW	# MW
+Radiator, both faces	Radyatör, iki yüz
+Four megawatts to throw away	Atılacak dört megavat
+Join the generators and radiators of ITV-01	ITV-01'in üreteç ve radyatörlerini birleştir
+A heat engine turns only part of its heat into power. The rest must leave the ship, and in space it can leave only as infrared light.	Isı makinesi ısısının yalnız bir bölümünü elektriğe çevirir. Kalanı gemiden çıkmalıdır; uzayda bu ancak kızılötesi ışıkla olur.
+ITV-01 makes 2 megawatts of electricity and about 4 megawatts of waste heat. That is why it carries 1,600 square metres of radiator panel, with both faces in use. They are the largest thing on the ship.	ITV-01, 2 megavat elektrik ve yaklaşık 4 megavat atık ısı üretir. Bu yüzden iki yüzü de kullanılan 1.600 metrekare radyatör taşır. Gemideki en büyük şey odur.
+A radiator at twice the absolute temperature gives off sixteen times as much heat. So designers want them hot.	Mutlak sıcaklığı iki katı olan radyatör on altı kat ısı yayar. Bu yüzden tasarımcılar onları sıcak ister.
+Orbits	Yörüngeler
+To stay up is to fall and miss	Yukarıda kalmak, düşüp ıskalamaktır
+A ship in orbit falls all the time. It moves sideways so fast that the ground curves away as quickly as the ship drops.	Yörüngedeki gemi sürekli düşer. Yana o kadar hızlı gider ki gemi düştükçe zemin de aynı hızla kıvrılıp uzaklaşır.
+A low orbit is fast and short. A high orbit is slow and long. Johannes Kepler found the rules between 1609 and 1619 from old measurements of Mars. Isaac Newton explained them in 1687.	Alçak yörünge hızlı ve kısadır. Yüksek yörünge yavaş ve uzundur. Johannes Kepler kuralları 1609-1619 arasında eski Mars ölçümlerinden buldu. Isaac Newton 1687'de açıkladı.
+A burn changes the height on the opposite side of the orbit most. To raise the whole orbit you need two burns.	Ateşleme en çok yörüngenin karşı tarafındaki yüksekliği değiştirir. Bütün yörüngeyi yükseltmek için iki ateşleme gerekir.
+You have flown a ship to orbit. Notice that most of the fuel went into sideways speed, not into height.	Bir gemiyi yörüngeye çıkardın. Yakıtın çoğunun yüksekliğe değil, yana doğru hıza gittiğine dikkat et.
+Low Earth orbit	Alçak Dünya yörüngesi
+7.8 km/s, about 90 minutes	# km/s, yaklaşık # dakika
+Low lunar orbit	Alçak Ay yörüngesi
+1.6 km/s, about 2 hours	# km/s, yaklaşık # saat
+Three sentences run the whole ship	Bütün gemiyi üç cümle yönetir
+A ship keeps its speed and direction until something pushes it. There is no road, no air and no friction to slow it.	Gemi, bir şey itene kadar hızını ve yönünü korur. Onu yavaşlatacak yol, hava ya da sürtünme yoktur.
+Force equals mass times acceleration. The lander becomes lighter as it burns fuel, so the same throttle pushes it harder at the end than at the start.	Kuvvet, kütle çarpı ivmedir. Araç yakıt yaktıkça hafifler; aynı gaz sonda baştakinden daha sert iter.
+Each push has an equal push in the other direction. The engine throws gas down, and the gas pushes the ship up. The gas needs no ground and no air for that.	Her itişin ters yönde eşit bir itişi vardır. Motor gazı aşağı atar, gaz da gemiyi yukarı iter. Bunun için zemin de hava da gerekmez.
+The game calculates your lander exactly in this way, 60 times a second or more. A tilt to the left moves you left, because the engine then pushes left. Only the opposite tilt stops you.	Oyun aracını tam böyle, saniyede en az 60 kez hesaplar. Sola eğilirsen sola gidersin, çünkü motor o yöne iter. Seni ancak ters eğim durdurur.
+The real price list of space	Uzayın gerçek fiyat listesi
+Delta-v is the sum of all changes of speed that a ship can make with its fuel. Distance matters little in space. Speed is what you pay for.	Delta-v, geminin yakıtıyla yapabileceği bütün hız değişimlerinin toplamıdır. Uzayda mesafe pek önemli değildir. Bedelini ödediğin şey hızdır.
+The rocket equation of Konstantin Tsiolkovsky, 1903, says how much you have: exhaust speed times the logarithm of full mass divided by empty mass.	Konstantin Tsiolkovski'nin 1903 tarihli roket denklemi ne kadarın olduğunu söyler: egzoz hızı çarpı dolu kütle bölü boş kütlenin logaritması.
+The logarithm is the hard part. Twice the fuel does not give twice the speed.	Zor olan logaritmadır. İki kat yakıt iki kat hız vermez.
+The operations center lets you work this out by hand. The planner checks your result against the same equation that flies the ships.	Görev merkezinde bunu elle hesaplayabilirsin. Planlayıcı, sonucunu gemileri uçuran denklemin aynısıyla denetler.
+Ground to Earth orbit	Yerden Dünya yörüngesine
+about 9.4 km/s	yaklaşık # km/s
+Earth orbit to the Moon	Dünya yörüngesinden Ay'a
+Into lunar orbit	Ay yörüngesine giriş
+0.8 to 0.9 km/s	# - # km/s
+Lunar orbit to the ground	Ay yörüngesinden yüzeye
+Strong and thirsty, or weak and patient	Güçlü ve susuz ya da zayıf ve sabırlı
+Specific impulse says how many seconds one kilogram of fuel can hold up its own weight on the Earth. A larger number means less fuel for the same work.	Özgül itki, bir kilogram yakıtın Dünya'da kendi ağırlığını kaç saniye taşıyabildiğini söyler. Büyük sayı, aynı iş için daha az yakıt demektir.
+Chemical engines are strong and stop at about 450 seconds. Electric thrusters reach thousands of seconds, but their push is as small as the weight of a few sheets of paper up to a few kilograms.	Kimyasal motorlar güçlüdür ama yaklaşık 450 saniyede kalır. Elektrikli iticiler binlerce saniyeye ulaşır, ama itişleri birkaç yaprak kâğıdın ağırlığından birkaç kilograma kadardır.
+Deep Space 1 proved an ion engine on a long flight from 1998 to 2001. Dawn used the same kind of engine to orbit two worlds, Vesta and Ceres.	Deep Space 1, 1998-2001 arasındaki uzun uçuşunda iyon motorunu kanıtladı. Dawn aynı tür motorla iki dünyanın, Vesta ve Ceres'in yörüngesine girdi.
+The thrusters of ITV-01 are modelled at 2,600 seconds. All twenty together push with 84 newtons, about the weight of a child's bicycle.	ITV-01'in iticileri 2.600 saniyeyle hesaplanır. Yirmisi birlikte 84 newton iter; yaklaşık bir çocuk bisikletinin ağırlığı kadar.
+Lander, both stages	İniş aracı, iki kademe
+Methane and oxygen	Metan ve oksijen
+about 360 s	yaklaşık # sn
+Hydrogen and oxygen	Hidrojen ve oksijen
+Electric, Hall type	Elektrikli, Hall tipi
+The danger nobody can feel	Kimsenin hissedemediği tehlike
+Spend a minute outside on the Moon	Ay'da bir dakika dışarıda kal
+Two kinds matter. Particles from the Sun arrive in storms that last hours or days. Cosmic rays from far away arrive all the time, and thin walls hardly stop them.	İki tür önemlidir. Güneş'ten gelen parçacıklar saatler ya da günler süren fırtınalarla gelir. Çok uzaktan gelen kozmik ışınlar hep gelir ve ince duvarlar onları pek durdurmaz.
+Water and plastic protect better than metal of the same weight, because they contain much hydrogen. Loose soil works too, if there is enough of it.	Su ve plastik, çok hidrojen içerdikleri için aynı ağırlıktaki metalden iyi korur. Yeterince varsa gevşek toprak da işe yarar.
+Curiosity measured 1.8 millisieverts a day on the way to Mars and about 0.64 on the ground there. People on the Earth receive about 2.4 in a whole year from nature.	Curiosity, Mars yolunda günde 1,8 milisievert, yüzeyde yaklaşık 0,64 ölçtü. Dünya'daki insanlar doğadan bütün bir yılda yaklaşık 2,4 alır.
+A strong solar storm in August 1972 fell between the flights of Apollo 16 and 17. No crew was on the way.	Ağustos 1972'deki güçlü bir Güneş fırtınası Apollo 16 ile 17 arasına denk geldi. Yolda mürettebat yoktu.
+The storm shelter of ITV-01 lies in the middle of the habitat, inside the water tanks. The water is needed anyway. Here it also saves lives.	ITV-01'in fırtına sığınağı yaşam modülünün ortasında, su tanklarının içindedir. Su zaten gereklidir. Burada hayat da kurtarır.
+Three ways for heat to move, and one is missing	Isının üç yolu var, biri eksik
+Heat moves by touch, by moving air or water, and by radiation. In a vacuum the second way does not exist.	Isı dokunmayla, hareket eden hava ya da suyla ve ışımayla taşınır. Vakumda ikinci yol yoktur.
+Hot things radiate much more than cold ones: with the fourth power of the absolute temperature. Shiny gold foil radiates and absorbs little. That is why landers wear it.	Sıcak cisimler soğuklardan çok daha fazla ışır: mutlak sıcaklığın dördüncü kuvvetiyle. Parlak altın folyo az ışır ve az soğurur. İniş araçları bu yüzden onu giyer.
+When a capsule meets the air at 11 km/s, the heat does not come from rubbing. The air in front cannot move away, is pressed together, and becomes hotter than the surface of the Sun.	Kapsül havaya 11 km/s ile girdiğinde ısı sürtünmeden gelmez. Öndeki hava kaçamaz, sıkışır ve Güneş'in yüzeyinden daha sıcak olur.
+A heat shield of the Apollo type burns away slowly on purpose. The burnt layer carries the heat with it.	Apollo tipi ısı kalkanı bilerek yavaşça yanar. Yanan katman ısıyı da götürür.
+Machines that remember, and what hurts them	Hatırlayan makineler ve onlara zarar verenler
+Start a dark cockpit by hand, or lose a main bus	Karanlık kokpiti elle çalıştır ya da bir ana barayı kaybet
+Every computer needs steady voltage. If it falls for a moment, the machine may not break, but it can forget what it was doing.	Her bilgisayar kararlı gerilim ister. Bir an düşerse makine bozulmayabilir ama ne yaptığını unutabilir.
+Cosmic rays can change a single bit in a memory chip. Spacecraft store important numbers more than once and compare them.	Kozmik ışınlar bellekte tek bir biti değiştirebilir. Uzay araçları önemli sayıları birden çok kez saklar ve karşılaştırır.
+The Apollo computer could restart in a moment and continue at the last safe point. That is why the alarms during the landing of Apollo 11 did not end the mission.	Apollo bilgisayarı bir anda yeniden başlayıp son güvenli noktadan sürdürebilirdi. Apollo 11'in inişindeki alarmlar bu yüzden görevi bitirmedi.
+In this game the computer goes dark with MAIN BUS A. When power returns it starts again, and you must choose the program yourself.	Oyunda bilgisayar MAIN BUS A ile kapanır. Elektrik gelince yeniden başlar ve programı senin seçmen gerekir.
+Light, strong, and good at being cold	Hafif, güçlü ve soğuğa dayanıklı
+Build one part of the base, or bring a sample home	Üssün bir bölümünü kur ya da eve bir örnek getir
+Aluminium is light and stays tough when it is very cold. Many steels become brittle. Titanium keeps its strength in heat. Ceramics stand great heat but break under a hard knock.	Alüminyum hafiftir ve çok soğukta bile dayanıklı kalır. Birçok çelik kırılganlaşır. Titanyum gücünü sıcakta korur. Seramik büyük ısıya dayanır ama sert darbede kırılır.
+In a vacuum, clean metal surfaces can stick together, oils evaporate, and dark plastics slowly fall apart in ultraviolet light.	Vakumda temiz metal yüzeyler birbirine yapışabilir, yağlar buharlaşır, koyu plastikler morötesi ışıkta yavaşça dağılır.
+The thinnest walls of the Apollo lander were about 0.3 millimetres of aluminium. It was built only for places without air.	Apollo iniş aracının en ince duvarları yaklaşık 0,3 milimetre alüminyumdu. Yalnız havasız yerler için yapılmıştı.
+MARS-ALLOY 01, THERMACERAM, LUNACELL and CARBOMATRIX are product names of the Aether9 story. They are not real materials and not new elements.	MARS-ALLOY 01, THERMACERAM, LUNACELL ve CARBOMATRIX, Aether9 hikâyesinin ürün adlarıdır. Gerçek malzeme ya da yeni element değildir.
+The body changes its mind about bones	Beden, kemikler hakkında fikrini değiştirir
+Without weight, blood moves toward the head and the face swells. The balance organ sends wrong messages, and many people feel sick for the first two or three days.	Ağırlık olmayınca kan başa doğru gider ve yüz şişer. Denge organı yanlış iletiler gönderir, birçok kişi ilk iki üç gün kendini hasta hisseder.
+Muscles shrink. Bones that carry weight lose about 1 to 1.5 percent of their mineral each month without exercise. Crews train about two hours every day.	Kaslar küçülür. Ağırlık taşıyan kemikler, egzersiz yapılmazsa ayda yaklaşık yüzde 1 ile 1,5 mineral kaybeder. Mürettebat her gün yaklaşık iki saat çalışır.
+Nobody knows yet what one sixth of a g, or 38 percent, does over years. No one has lived in it for much longer than three days.	Altıda bir ya da yüzde 38 yerçekiminin yıllar içinde ne yaptığını henüz kimse bilmiyor. Kimse bunda üç günden çok daha uzun yaşamadı.
+Doctor Okafor keeps the medical module of your base. He will tell you to drink more water.	Üssünün sağlık modülüne Doktor Okafor bakar. Sana daha çok su içmeni söyleyecektir.
+A stone is a very slow diary	Taş, çok yavaş yazılan bir günlüktür
+Collect a sample on the Moon	Ay'da bir örnek topla
+Geologists ask the same questions everywhere. What is it made of, how did it cool, what broke it, and what lies on top of what. The lower layer is usually the older one.	Jeologlar her yerde aynı soruları sorar. Neden yapılmış, nasıl soğumuş, onu ne kırmış, neyin üstünde ne var. Alttaki katman genellikle daha yaşlıdır.
+Large crystals mean slow cooling, deep down. Small crystals or glass mean fast cooling. Sharp edges mean a young break.	Büyük kristaller derinde yavaş soğumayı gösterir. Küçük kristaller ya da cam hızlı soğumayı, keskin kenarlar yeni bir kırılmayı gösterir.
+On the Moon the main tool of nature is the impact. On Mars wind and old water have worked too.	Ay'da doğanın başlıca aleti çarpmadır. Mars'ta rüzgâr ve eski sular da iş görmüştür.
+Your drill cores show layers. Each layer was once the surface.	Karotların katmanları gösteriyor. Her katman bir zamanlar yüzeydi.
+What this campaign has flown	Bu kampanyanın uçtukları
+This page is written by your own flights. It shows the best grade of each mission in this campaign.	Bu sayfayı kendi uçuşların yazar. Kampanyadaki her görevin en iyi derecesini gösterir.
+What is asked of you now	Şimdi senden beklenen
+The objective below comes from the flight or from the base, at this moment.	Aşağıdaki hedef, şu anda uçuştan ya da üsten geliyor.
+First times	İlk kezler
+A first time happens once. The list keeps the ones that count for the program.	İlk kez yalnız bir kez olur. Liste, program için önemli olanları saklar.
+From one beep to a rover with a helicopter	Bir bipten helikopterli keşif aracına
+4 October 1957: Sputnik 1, the first satellite. It sent a simple beep for three weeks.	4 Ekim 1957: Sputnik 1, ilk uydu. Üç hafta boyunca basit bir bip gönderdi.
+12 April 1961: Yuri Gagarin, the first person in space, one turn around the Earth in 108 minutes.	12 Nisan 1961: Yuri Gagarin, uzaydaki ilk insan; Dünya çevresinde 108 dakikada bir tur.
+20 July 1969: Apollo 11. Neil Armstrong and Buzz Aldrin walk on the Moon while Michael Collins stays in orbit.	20 Temmuz 1969: Apollo 11. Neil Armstrong ile Buzz Aldrin Ay'da yürür, Michael Collins yörüngede kalır.
+20 July 1976: Viking 1 works on the surface of Mars.	20 Temmuz 1976: Viking 1, Mars yüzeyinde çalışıyor.
+2 November 2000: the first crew moves into the International Space Station. People have lived in space without a break since then.	2 Kasım 2000: ilk mürettebat Uluslararası Uzay İstasyonu'na yerleşir. O günden beri uzayda kesintisiz insan yaşıyor.
+18 February 2021: Perseverance lands on Mars. Two months later its helicopter Ingenuity makes the first powered flight on another planet.	18 Şubat 2021: Perseverance Mars'a iner. İki ay sonra helikopteri Ingenuity, başka bir gezegendeki ilk motorlu uçuşu yapar.
+The page Historical Missions in the main menu holds the longer archive, from 1957 to 2026.	Ana menüdeki Tarihî Görevler sayfası, 1957'den 2026'ya uzanan daha uzun arşivi içerir.
+Your own flights belong to an alternate history. They borrow physics from the real one, not events.	Kendi uçuşların alternatif bir tarihe aittir. Gerçeğinden olayları değil, fiziği ödünç alırlar.
+The last lines of the logs	Kayıtların son satırları
+Put one building into service, or visit Meridian Station	Bir yapıyı hizmete al ya da Meridian İstasyonu'nu ziyaret et
+These lines were written by the base and the station while you worked. The newest is first.	Bu satırları sen çalışırken üs ve istasyon yazdı. En yenisi baştadır.
+Found, not given	Verilmedi, bulundu
+Find something on the Moon	Ay'da bir şey bul
+What you found is listed here. The signals are old machines of the story. The soil results use real analyses of Apollo 15 samples.	Bulduğun şeyler burada listelenir. Sinyaller hikâyenin eski makineleridir. Toprak sonuçları Apollo 15 örneklerinin gerçek analizlerini kullanır.
+What went wrong, and when	Ne, ne zaman ters gitti
+Something has to go wrong first	Önce bir şeyin ters gitmesi gerek
+A program that hides its failures repeats them. This list is written when they happen, by the ship.	Hatalarını gizleyen program onları yineler. Bu listeyi, olduklarında gemi yazar.
+You	Sen
+The program knows you by the name in your personnel file. Your rank comes from flights, not from points.	Program seni personel dosyandaki adla tanır. Rütben puandan değil, uçuşlardan gelir.
+One flew, one wrote	Biri uçtu, biri yazdı
+Complete the first career flight	İlk kariyer uçuşunu tamamla
+Thomas Marlow flew from 1957 to 1969. His daughter Nora wrote to him around each flight, from the age of 6 to 18. Her letters are in the main menu.	Thomas Marlow 1957'den 1969'a kadar uçtu. Kızı Nora, 6 yaşından 18 yaşına kadar her uçuşunda ona yazdı. Mektupları ana menüdedir.
+Role: test pilot, later commander. Qualification: rocket aircraft, capsules, the first landers.	Görevi: test pilotu, sonra komutan. Uzmanlığı: roket uçakları, kapsüller, ilk iniş araçları.
+Personal note, scratched into a landing leg in 1969: an answer to the question of a child. You have read it where he left it.	1969'da bir iniş ayağına kazınmış kişisel not: bir çocuğun sorusuna yanıt. Onu bıraktığı yerde okudun.
+Ida	Ida
+Commander of the base	Üssün komutanı
+Build the first building of the moonbase	Ay üssünün ilk yapısını kur
+Granddaughter of Nora. In 2029 she commands the base on the Moon. Nora, now an old woman, writes to her.	Nora'nın torunu. 2029'da Ay'daki üssü yönetir. Artık yaşlı bir kadın olan Nora ona yazar.
+She keeps one habit of the family: she answers every letter.	Ailenin bir alışkanlığını sürdürür: her mektuba yanıt verir.
+Put the living quarters of the base into service	Üssün yaşam alanını hizmete al
+Role: keeps power, air and machines of the base alive. She walks to a broken building and repairs it with the same spare parts that you use.	Görevi: üssün elektriğini, havasını ve makinelerini ayakta tutar. Bozulan yapıya yürür ve senin kullandığın yedek parçalarla onarır.
+Qualification: power systems and pressure hulls. She labelled every valve of the base by hand.	Uzmanlığı: elektrik sistemleri ve basınçlı gövdeler. Üsteki her vanayı elle etiketledi.
+Personal log: "The printer has laid forty tonnes and still asks me if I am sure. I like that in a machine."	Kişisel günlük: "Yazıcı kırk ton döktü, hâlâ emin misin diye soruyor. Bir makinede bunu severim."
+Put the medical module into service	Sağlık modülünü hizmete al
+Role: health of the crew, and the oxygen in your suit when you stand near him.	Görevi: mürettebatın sağlığı ve yanında durduğunda giysindeki oksijen.
+Qualification: emergency medicine, space medicine.	Uzmanlığı: acil tıp, uzay tıbbı.
+Personal log: "Nobody has been ill for a week. I have started to look after the plants."	Kişisel günlük: "Bir haftadır kimse hasta olmadı. Bitkilere bakmaya başladım."
+Put the research laboratory into service	Araştırma laboratuvarını hizmete al
+Role: walks the plain, reads the ground and adds science while you do other work.	Görevi: ovada yürür, zemini okur, sen başka iş yaparken bilime katkı sağlar.
+Qualification: field geology, impact craters.	Uzmanlığı: saha jeolojisi, çarpma kraterleri.
+Personal log: "Eleven different greys so far. I have given them names."	Kişisel günlük: "Şimdiye dek on bir farklı gri. Hepsine ad verdim."
+Six people behind one radio	Bir telsizin ardında altı kişi
+The flight director speaks for all. Behind him sit the chief engineer, flight dynamics, science, the doctor and communications. He passes a question on when someone else knows more.	Uçuş direktörü herkes adına konuşur. Arkasında başmühendis, uçuş dinamiği, bilim, doktor ve haberleşme oturur. Başkası daha iyi biliyorsa soruyu ona geçirir.
+They answer from the instruments of your ship. If a value is not measured, they say so. They work without any internet connection.	Geminin göstergelerinden yanıt verirler. Bir değer ölçülmüyorsa bunu söylerler. İnternetsiz çalışırlar.
+Four names cover most of the ground	Zeminin çoğunu dört ad karşılar
+Plagioclase is pale and holds aluminium and calcium. It built the first crust. Pyroxene is dark and holds iron and magnesium. Olivine is green and comes from deeper down.	Plajiyoklaz açık renklidir, alüminyum ve kalsiyum içerir. İlk kabuğu o oluşturdu. Piroksen koyudur, demir ve magnezyum içerir. Olivin yeşildir ve daha derinden gelir.
+Ilmenite is black and holds iron, titanium and oxygen. It is the easiest mineral to take oxygen from, but the soil at our site has less than one percent of it.	İlmenit siyahtır; demir, titanyum ve oksijen içerir. Oksijen almanın en kolay olduğu mineraldir ama buradaki toprakta yüzde birden azdır.
+Three minerals were first found in the rocks of Apollo 11. One is called armalcolite, after Armstrong, Aldrin and Collins.	Üç mineral ilk kez Apollo 11 taşlarında bulundu. Birinin adı Armstrong, Aldrin ve Collins'ten gelir: armalkolit.
+Every stone needs a place and a time	Her taşın bir yeri ve zamanı olmalı
+A stone without a note of where it lay is only a stone. Crews photograph it first, then lift it, then number it.	Nerede durduğu yazılmamış taş yalnızca bir taştır. Mürettebat önce fotoğrafını çeker, sonra kaldırır, sonra numaralar.
+The six Apollo landings brought home 382 kilograms. Part of it stayed sealed for fifty years, for instruments that did not exist at the time.	Altı Apollo inişi eve 382 kilogram getirdi. Bir bölümü, o günlerde olmayan aletler için elli yıl mühürlü kaldı.
+The sites in this game are invented. Their chemistry is not: it uses real analyses of Apollo 15 samples.	Oyundaki yerler uydurmadır. Kimyaları değildir: Apollo 15 örneklerinin gerçek analizlerini kullanır.
+What the soil is made of	Toprağın yapıldığı şeyler
+Bring a drill core to the laboratory	Laboratuvara bir karot getir
+Lunar soil is mostly oxides. Silicon dioxide makes up almost half. The rest is mainly aluminium, iron, calcium and magnesium, each bound to oxygen.	Ay toprağı çoğunlukla oksittir. Neredeyse yarısı silisyum dioksittir. Kalanı başlıca alüminyum, demir, kalsiyum ve magnezyumdur; her biri oksijene bağlıdır.
+By weight, 40 to 45 percent of the soil is oxygen. No one can breathe it before the bond is broken, and breaking it takes much power.	Ağırlıkça toprağın yüzde 40-45'i oksijendir. Bağ kırılmadan kimse onu soluyamaz ve kırmak çok elektrik ister.
+Real soil 15471 from Apollo 15 is drawn on the left.	Solda gerçek bir toprak çizilidir: Apollo 15'in 15471 numaralı örneği.
+Three ways, all of them hungry	Üç yol, hepsi aç
+Put the resource plant into service	Kaynak tesisini hizmete al
+Hydrogen takes oxygen from ilmenite and makes water. It is the gentle way, and it needs the right mineral.	Hidrojen, ilmenitten oksijeni alıp su yapar. En yumuşak yol budur ve doğru minerali ister.
+Molten salt at 950 degrees takes almost all the oxygen and leaves a powder of mixed metals.	950 derecede erimiş tuz, oksijenin neredeyse tamamını alır ve karışık metal tozu bırakır.
+Electricity through melted soil at about 1,600 degrees gives oxygen and iron at once. It wears out its own container.	Yaklaşık 1.600 derecede erimiş topraktan geçen elektrik, aynı anda oksijen ve demir verir. Kendi kabını aşındırır.
+All three work in laboratories on the Earth. None has run on the Moon.	Üçü de Dünya'daki laboratuvarlarda çalışıyor. Hiçbiri Ay'da çalıştırılmadı.
+The plant of your base uses about 40 kWh for each kilogram of oxygen from melted soil. The numbers follow published tests. The size of the plant is a guess.	Üssünün tesisi, erimiş topraktan çıkan her kilogram oksijen için yaklaşık 40 kWh kullanır. Sayılar yayımlanmış denemelere dayanır. Tesisin büyüklüğü tahmindir.
+Iron that needs no furnace	Fırın istemeyen demir
+Complete two missions of the processing plant	İşleme tesisinin iki görevini tamamla
+Small meteorites bring metal grains of iron and nickel. A magnet can collect them from the soil. Old soil holds about one percent of matter from space.	Küçük göktaşları demir ve nikel taneleri getirir. Mıknatıs onları topraktan toplayabilir. Eski toprağın yaklaşık yüzde biri uzaydan gelmedir.
+Platinum metals in such soil are a trace of a few parts in a billion. That is a clue for science, not an ore for a mine.	Böyle toprakta platin metalleri milyarda birkaç düzeyinde bir izdir. Bu, bilim için ipucudur; maden için cevher değildir.
+The rich patch near your base belongs to the story. A place like it is possible, but nobody has found one.	Üssünün yakınındaki zengin yer hikâyeye aittir. Böyle bir yer olabilir ama kimse bulmadı.
+Visitors	Ziyaretçiler
+Search the plain around a landing site	Bir iniş yerinin çevresindeki ovayı ara
+Most stones that fall on the Moon turn to vapour. A few grains survive.	Ay'a düşen taşların çoğu buhara dönüşür. Birkaç tane kurtulur.
+Soil from Apollo 15 held a grain of 3 milligrams from a rare kind of meteorite. It is called the Hadley Rille meteorite.	Apollo 15 toprağında, az bulunan bir göktaşı türünden 3 miligramlık bir tane vardı. Adı Hadley Rille göktaşıdır.
+On Mars the rover Opportunity found a meteorite of iron as large as a basketball in January 2005, next to its own heat shield.	Mars'ta Opportunity, Ocak 2005'te kendi ısı kalkanının yanında basketbol topu büyüklüğünde demir bir göktaşı buldu.
+It works in the other direction too. Stones from the Moon and from Mars have been found on the Earth, many of them on the ice of Antarctica.	Tersi de olur. Dünya'da Ay'dan ve Mars'tan gelen taşlar bulundu; birçoğu Antarktika buzunda.
+Quiet, and hidden for the whole of history	Sessiz ve tarih boyunca gizli
+Test the relay satellite for the far side	Arka yüz için aktarma uydusunu dene
+The far side is not dark. It has day and night like the near side. It only never turns toward us.	Arka yüz karanlık değildir. Ön yüz gibi gündüzü ve gecesi vardır. Yalnızca bize hiç dönmez.
+It is the quietest place we know for radio. The body of the Moon blocks all noise from the Earth.	Telsiz bakımından bildiğimiz en sessiz yerdir. Ay'ın gövdesi Dünya'dan gelen bütün gürültüyü keser.
+Luna 3 took the first pictures of it in October 1959. Chang'e 4 landed there in January 2019, and Chang'e 6 brought back the first samples in June 2024.	İlk görüntülerini Ekim 1959'da Luna 3 çekti. Chang'e 4 Ocak 2019'da oraya indi, Chang'e 6 Haziran 2024'te ilk örnekleri getirdi.
+Operation Dark Horizon found a slab of melted rock below the plain, as large as a district. Your seismometers heard it before you saw it. A great impact made it, about four billion years ago.	Dark Horizon Harekâtı, ovanın altında bir semt büyüklüğünde erimiş kaya levhası buldu. Sen görmeden önce sismometrelerin onu duydu. Yaklaşık dört milyar yıl önce büyük bir çarpma oluşturdu.
+Slabs of this kind exist on the Earth, for example at Sudbury in Canada. The one in this mission is fictional.	Bu tür levhalar Dünya'da da vardır, örneğin Kanada'da Sudbury'de. Bu görevdeki kurgudur.
+Reported, not understood	Bildirildi, anlaşılamadı
+Find three old signals, or fly Operation Dark Horizon	Üç eski sinyal bul ya da Dark Horizon Harekâtı'nı uç
+For centuries observers have reported short glows and mists on the Moon. NASA listed 579 such reports in 1968. Some are flashes from impacts, some are errors of the eye or the telescope. Some have no agreed explanation.	Yüzyıllardır gözlemciler Ay'da kısa parıltılar ve sisler bildirdi. NASA 1968'de 579 bildirimi listeledi. Bazıları çarpma parıltısı, bazıları göz ya da teleskop hatasıdır. Bazılarının üzerinde anlaşılmış bir açıklaması yoktur.
+Bright swirls lie on the plains, for example at Reiner Gamma. The ground there is magnetic, but the Moon has no magnetic field today. How it became so is still discussed.	Ovalarda parlak kıvrımlar vardır, örneğin Reiner Gamma'da. Oradaki zemin manyetiktir ama Ay'ın bugün manyetik alanı yoktur. Bunun nasıl olduğu hâlâ tartışılıyor.
+Nothing on this page needs visitors from elsewhere. It needs a good instrument and patience.	Bu sayfadaki hiçbir şey başka yerden ziyaretçi gerektirmez. İyi bir alet ve sabır gerektirir.
+One good chance in 26 months	26 ayda bir iyi fırsat
+Mars and the Earth run around the Sun at different speeds. A cheap trip is possible only when Mars is ahead by the right angle. That happens about every 780 days.	Mars ile Dünya Güneş çevresinde farklı hızlarda döner. Ucuz yolculuk ancak Mars doğru açıyla öndeyken olur. Bu yaklaşık 780 günde bir gerçekleşir.
+The dates below are worked out by the game from the real paths of both planets. The ship of the story leaves lunar orbit, not the Earth.	Aşağıdaki tarihleri oyun, iki gezegenin gerçek yollarından hesaplar. Hikâyenin gemisi Dünya'dan değil, Ay yörüngesinden kalkar.
+Seven minutes, and several ways to brake	Yedi dakika, birkaç farklı frenleme
+File a plan for a flight to Mars	Mars uçuşu için bir plan kaydet
+The air of Mars takes most of the speed from a ship with a heat shield. But a heavy ship runs out of height before it is slow enough for a parachute.	Mars havası, ısı kalkanlı geminin hızının çoğunu alır. Ama ağır bir gemi paraşüt için yeterince yavaşlamadan yükseklik biter.
+The heaviest machine that has landed there is Perseverance, about 1,025 kilograms. It used a heat shield, a parachute and a crane with rockets.	Oraya inen en ağır makine yaklaşık 1.025 kilogramla Perseverance'tır. Isı kalkanı, paraşüt ve roketli bir vinç kullandı.
+A crew needs landers of 20 tonnes and more. Studies propose a large inflatable shield, followed by engines that fire against the wind while the ship is still faster than sound. Nobody has done this yet.	Mürettebat için 20 ton ve üstü araçlar gerekir. Çalışmalar büyük bir şişme kalkan, ardından gemi hâlâ sesten hızlıyken rüzgâra karşı yanan motorlar öneriyor. Bunu henüz kimse yapmadı.
+You have landed there. Compare the speed at which the engines started with that of your first landing on the Moon.	Oraya indin. Motorların çalıştığı andaki hızı Ay'daki ilk inişinle karşılaştır.
+No one answers in time	Kimse zamanında yanıt vermez
+Pass one test of ITV-01	ITV-01'in bir denemesini geç
+A radio signal needs between 3 and 22 minutes to reach Mars. A crew can send letters, not hold a conversation.	Telsiz sinyali Mars'a 3 ile 22 dakika arasında ulaşır. Mürettebat mektup gönderebilir, sohbet edemez.
+When the Sun stands between the two planets, contact is lost for about two weeks. The crew must have enough plans, and the right to decide.	Güneş iki gezegenin arasına girince bağlantı yaklaşık iki hafta kesilir. Mürettebatın yeterli planı ve karar verme yetkisi olmalıdır.
+The radio test of ITV-01 holds messages back for 20 minutes, so that the crew learns to work without a quick answer.	ITV-01'in telsiz denemesi iletileri 20 dakika bekletir; mürettebat hızlı yanıt olmadan çalışmayı öğrenir.
+First the walls, then the people	Önce duvarlar, sonra insanlar
+Put three buildings of the moonbase into service	Ay üssünün üç yapısını hizmete al
+A house on Mars must hold air pressure from inside. The danger is not that it falls in, but that it bursts. So it is round, or it is held by the weight of soil.	Mars'taki ev içerideki basıncı tutmalıdır. Tehlike çökmesi değil, patlamasıdır. Bu yüzden yuvarlaktır ya da toprağın ağırlığıyla tutulur.
+On the Moon you have learned the order of work: power first, then a landing place, then a radio, then a room with air. The same order holds on Mars.	Ay'da iş sırasını öğrendin: önce elektrik, sonra iniş yeri, sonra telsiz, sonra havalı bir oda. Aynı sıra Mars'ta da geçerli.
+Printed walls carry loads and stop radiation. They do not hold air. An airtight liner from the Earth does that.	Basılmış duvarlar yük taşır ve radyasyonu keser. Havayı tutmazlar. Onu Dünya'dan gelen hava geçirmez astar yapar.
+Every kilogram you do not carry	Taşımadığın her kilogram
+ISRU means In-Situ Resource Utilization: use what is there. The ship that lands with empty return tanks can be much smaller.	ISRU, yerinde olanı kullanmak demektir. Dönüş tankları boş inen gemi çok daha küçük olabilir.
+On Mars the air itself is the raw material. On the Moon it is the soil. The machines are different, and one cannot replace the other.	Mars'ta hammadde havanın kendisidir. Ay'da topraktır. Makineler farklıdır, biri öbürünün yerini tutmaz.
+MOXIE, a device on Perseverance, made 122 grams of oxygen from the air of Mars in 16 runs between 2021 and 2023. It is the only proof so far on another planet.	Perseverance'taki MOXIE aygıtı, 2021-2023 arasında 16 çalışmada Mars havasından 122 gram oksijen yaptı. Başka bir gezegendeki tek kanıt şimdilik budur.
+Ice, deep and dirty	Derin ve kirli buz
+File a plan for Mars, or run the processing plant twice	Mars için plan kaydet ya da tesisin iki görevini tamamla
+The lander Phoenix dug up ice in 2008, a few centimetres below the ground of the far north. The white lumps vanished in four days.	Phoenix aracı 2008'de uzak kuzeyde zeminin birkaç santimetre altından buz çıkardı. Beyaz topaklar dört günde yok oldu.
+Ice also lies below the surface farther south. A crew would want a place that is warm enough for the power system and close enough to the ice.	Daha güneyde de yüzeyin altında buz vardır. Mürettebat, elektrik sistemi için yeterince ılık ve buza yeterince yakın bir yer ister.
+The soil holds salts called perchlorates. They are harmful to the thyroid gland, so water and soil must be cleaned before use.	Toprakta perklorat denen tuzlar vardır. Tiroit bezine zararlıdırlar; bu yüzden su ve toprak kullanılmadan önce temizlenmelidir.
+To melt and clean ice needs power every day. This is why a base plans its power before its garden.	Buzu eritip temizlemek her gün elektrik ister. Bu yüzden üs, bahçesinden önce elektriğini planlar.
+From the air you cannot breathe	Soluyamadığın havadan
+The air of Mars is 95 percent carbon dioxide. At about 800 degrees, a ceramic cell with a voltage across it pulls one oxygen atom from each molecule.	Mars havasının yüzde 95'i karbondioksittir. Yaklaşık 800 derecede, üzerine gerilim verilen seramik hücre her molekülden bir oksijen atomu çeker.
+MOXIE did this at up to 12 grams an hour, with a purity of 98 percent or better. A person needs about 35 grams an hour.	MOXIE bunu saatte 12 grama kadar, yüzde 98 ya da daha iyi saflıkla yaptı. Bir insana saatte yaklaşık 35 gram gerekir.
+Breathing is the small part. A rocket that lifts a crew from Mars needs tens of tonnes of oxygen.	Solumak işin küçük bölümüdür. Mürettebatı Mars'tan kaldıran rokete onlarca ton oksijen gerekir.
+The way home is made on the spot	Dönüş yolu yerinde yapılır
+File a plan for Mars, or pump fuel at Meridian Station	Mars için plan kaydet ya da Meridian İstasyonu'nda yakıt pompala
+Carbon dioxide from the air and hydrogen from water make methane and water. Paul Sabatier described the reaction before the First World War. The Space Station has used it to win back water.	Havadan karbondioksit ve sudan hidrojen, metan ve su verir. Paul Sabatier tepkimeyi Birinci Dünya Savaşı'ndan önce anlattı. Uzay İstasyonu onu su geri kazanmak için kullandı.
+Methane is easier to store than hydrogen. It burns with the oxygen that the same plant makes.	Metanı saklamak hidrojenden kolaydır. Aynı tesisin yaptığı oksijenle yanar.
+Your lunar base can supply oxygen, which is 78 percent of the mass of this fuel. The methane comes from the Earth. On Mars both can be made in one place.	Ay üssün, bu yakıtın kütlesinin yüzde 78'i olan oksijeni sağlayabilir. Metan Dünya'dan gelir. Mars'ta ikisi de aynı yerde yapılabilir.
+A garden is a machine with leaves	Bahçe, yaprakları olan bir makinedir
+Put the greenhouse into service	Serayı hizmete al
+Plants give food, take up carbon dioxide and return oxygen and water. They need light, warmth, water and care, and they can fail.	Bitkiler yiyecek verir, karbondioksit alır, oksijen ve su geri verir. Işık, sıcaklık, su ve bakım isterler; başarısız da olabilirler.
+Astronauts first ate lettuce grown on the Space Station in August 2015. In 2022, researchers grew small plants in real lunar soil from the Apollo flights. They grew, but slowly and under stress.	Astronotlar Uzay İstasyonu'nda yetişen marulu ilk kez Ağustos 2015'te yedi. 2022'de araştırmacılar Apollo'dan gelen gerçek Ay toprağında küçük bitkiler yetiştirdi. Büyüdüler ama yavaş ve zorlanarak.
+The greenhouse of your base adds food each day. The first crews on Mars would still live mostly on food from the Earth.	Üssünün serası her gün yiyecek ekler. Mars'taki ilk mürettebat yine de çoğunlukla Dünya'dan gelen yiyecekle yaşardı.
+A metre or two of ground	Bir iki metre toprak
+File a plan for Mars, or pass a test of ITV-01	Mars için plan kaydet ya da ITV-01'in bir denemesini geç
+Mars has no magnetic field around the whole planet, and its thin air stops little. Curiosity measured about 0.64 millisieverts a day on the ground.	Mars'ın bütün gezegeni saran bir manyetik alanı yoktur ve ince havası pek az şeyi durdurur. Curiosity yüzeyde günde yaklaşık 0,64 milisievert ölçtü.
+Two metres of soil or more bring that down strongly. Old lava tunnels would offer the same for free, if one lies at the right place.	İki metre ya da daha fazla toprak bunu çok azaltır. Doğru yerdeyse eski lav tünelleri aynı korumayı bedava sunar.
+The printed walls of your lunar base serve the same purpose.	Ay üssünün basılmış duvarları da aynı işe yarar.
+How far is too far	Ne kadar uzak, fazla uzaktır
+Drive the lunar rover	Ay aracını sür
+The lunar rover of Apollo carried two people at about 13 km/h. The rule was never to drive farther than the crew could walk back.	Apollo Ay aracı iki kişiyi yaklaşık 13 km/sa ile taşırdı. Kural, yürüyerek dönülebilecek yerden uzağa gitmemekti.
+Opportunity drove 45 kilometres on Mars, more than any other machine on another world. It took 14 years.	Opportunity Mars'ta 45 kilometre gitti; başka bir dünyadaki her makineden çok. Bu 14 yıl sürdü.
+A vehicle with air inside changes the rule. Then the limit is not oxygen in a suit but power, food and the chance of repair.	İçinde hava olan bir araç kuralı değiştirir. O zaman sınır giysideki oksijen değil; elektrik, yiyecek ve onarım olanağıdır.
+What turns a visit into a place	Ziyareti bir yere dönüştüren şey
+Put all ten buildings of the moonbase into service	Ay üssünün on yapısını da hizmete al
+A settlement needs more than a base does: spare capacity, spare people, and machines that can make parts for machines.	Yerleşime üsten fazlası gerekir: yedek kapasite, yedek insan ve makinelere parça yapabilen makineler.
+Your base has ten buildings in service and still needs the Earth. It imports its electronics, its medicines, its seals and its seeds. That is normal, and it will stay so for a long time.	Üssünün on yapısı çalışıyor ve Dünya'ya hâlâ ihtiyacı var. Elektroniğini, ilaçlarını, contalarını ve tohumlarını oradan alır. Bu olağandır ve uzun süre böyle kalacaktır.
+Project Ares Gate starts from here. Its steps are listed on the base board.	Ares Gate Projesi buradan başlar. Adımları üs panosunda listelenir.
+Sun	Güneş
+2.3 times the area	# kat alan
+same light, more space	aynı ışık, daha çok yer
+Light spreads out with the square of the distance	Işık, uzaklığın karesiyle dağılır
+Jupiter	Jüpiter
+Main belt	Ana kuşak
+Not to scale	Ölçekli değildir
+Earth at departure	Ayrılışta Dünya
+Mars at arrival	Varışta Mars
+Mars at departure	Ayrılışta Mars
+The cheapest path is half an ellipse	En ucuz yol yarım elipstir
+Lowest and highest ground temperatures	En düşük ve en yüksek zemin sıcaklığı
+Thrust needed to hold up the same ship	Aynı gemiyi havada tutacak itki
+Upper stage: crew, computer, ascent engine	Üst: mürettebat, bilgisayar, kalkış motoru
+Lower stage:	Alt:
+descent engine, tanks	iniş motoru, tanklar
+Contact probe	Temas sondası
+Engine nozzle	Motor lülesi
+The lander, front view	Aracın önden görünüşü
+Oxidizer tank	Oksitleyici tankı
+Fuel tank	Yakıt tankı
+Valve	Vana
+Chamber	Yanma odası
+Hot gas	Sıcak gaz
+Arming circuit, bus B	Hazırlama devresi, B barası
+The two liquids ignite when they touch	İki sıvı değince tutuşur
+Liquid	Sıvı
+Pressure gas	Basınç gazı
+To the user	Kullanıma
+Gauge	Gösterge
+What counts is how long it lasts	Önemli olan ne kadar yeteceğidir
+Breaker	Kesici
+Computer	Bilgisayar
+Radar	Radar
+Displays	Göstergeler
+Engine arming	Motor hazırlama
+Thruster valves	İtici vanaları
+If one bus fails, the other half of the ship goes on	Bir bara giderse geminin öbür yarısı çalışır
+Pump	Pompa
+Cabin	Kabin
+Filter	Filtre
+Cleaned air returns	Temiz hava geri döner
+Power from bus B	B barasından elektrik
+People use oxygen	İnsanlar oksijen kullanır
+and breathe out carbon dioxide	karbondioksit verir
+No pump, no fresh air	Pompa yoksa temiz hava yok
+Engine and electronics	Motor ve elektronik
+Coolant loop	Soğutma devresi
+Radiator	Radyatör
+Infrared light	Kızılötesi ışık
+Sunlight adds heat too	Güneş de ısı ekler
+In a vacuum, heat leaves only as light	Vakumda ısı ancak ışık olarak gider
+Gyro platform	Jiro platformu
+Engine and thrusters	Motor ve iticiler
+Warnings	Uyarılar
+2,048 words of working memory	# sözcük çalışma belleği
+36,864 words of fixed memory	# sözcük sabit bellek
+It reads, decides and acts all the time	Sürekli okur, karar verir ve uygular
+Platform	Platform
+Up	Yukarı
+Forward	İleri
+Gyros hold the platform still	Jirolar platformu sabit tutar
+Accelerometers feel each push	İvmeölçerler her itişi hisseder
+The computer adds them up	Bilgisayar bunları toplar
+push x time = speed	itiş x zaman = hız
+speed x time = place	hız x zaman = yer
+Stars correct small errors	Yıldızlar küçük hataları düzeltir
+Knowing the way without a view	Dışarı bakmadan yolu bilmek
+1.3 seconds one way	tek yön # saniye
+Far side	Arka yüz
+To Mars: 3 to 22 minutes one way	Mars'a: tek yön # - # dakika
+A signal goes only in a straight line	Sinyal yalnız düz gider
+Group 4	Grup #
+Seen from above. Each turn needs two pushes	Üstten görünüş. Her dönüş iki itiş ister
+Braking	Frenleme
+The ship tips upright	Gemi dikleşir
+Your hands	Senin ellerin
+Your ship	Senin gemin
+0.45 m/s or less	# m/s ya da az
+Go lower to catch up, go higher to fall back	Yetişmek için alçal, geride kalmak için yüksel
+Slow, straight, in the center	Yavaş, düz, ortada
+MASTER ALARM	Ana alarm
+Silence it, read the panel	Sesi sustur, paneli oku
+Pressure falls	Basınç düşüyor
+Bus dead	Bara ölü
+Alarm 1202	Alarm #
+Low fuel	Az yakıt
+Close visors	Vizörleri kapat
+Reset breaker	Kesiciyi sıfırla
+Keep flying	Uçmayı sürdür
+Land or abort	İn ya da vazgeç
+First silence, then think, then act	Önce sustur, sonra düşün, sonra yap
+Command	Komuta
+Airlock	Hava kilidi
+Generators	Üreteçler
+Side view, simplified	Yandan görünüş, basitleştirilmiş
+Burn here	Burada ateşle
+changes the height here	buradaki yüksekliği değiştirir
+low and fast	alçak ve hızlı
+high and slow	yüksek ve yavaş
+A burn acts on the opposite side	Ateşleme karşı tarafı etkiler
+Ship	Gemi
+The gas pushes the ship	Gaz gemiyi iter
+The ship pushes the gas	Gemi gazı iter
+Tilt left:	Sola eğil:
+moves left until you tilt back	ters eğilene kadar sola gider
+No ground and no air needed	Zemin de hava da gerekmez
+Ground	Yer
+Earth orbit	Dünya yörüngesi
+Path to the Moon	Ay yolu
+Lunar ground	Ay yüzeyi
+Prices in kilometres a second	Fiyatlar saniyede kilometre
+Lander	İniş aracı
+Hydrogen	Hidrojen
+Hall thruster	Hall iticisi
+Seconds that one kilogram holds up its own weight	Bir kilogramın kendi ağırlığını taşıdığı saniye
+The long bar is weak: twenty of them push like the weight of a bicycle	Uzun çubuk zayıftır: yirmisi bir bisikletin ağırlığı kadar iter
+Sun storm	Güneş fırtınası
+Stronger particles	Daha güçlü parçacıklar
+Cosmic rays	Kozmik ışınlar
+Thin wall	İnce duvar
+Water or soil	Su ya da toprak
+Shelter	Sığınak
+Thick layers stop most, never all	Kalın katman çoğunu durdurur, hepsini değil
+Printed soil	Basılmış toprak
+Gap	Boşluk
+Insulation	Yalıtım
+Airtight liner	Hava geçirmez astar
+Frame	Çerçeve
+Air inside, 34.5 kPa	İçeride hava, # kPa
+Heat	Isı
+Dust	Toz
+Each layer does one job	Her katman tek bir iş yapar
+Balance organ: sickness for two or three days	Denge organı: iki üç gün mide bulantısı
+Heart and blood: fluid moves to the head	Kalp ve kan: sıvı başa doğru gider
+Spine and hips: 1 to 1.5 % less mineral each month	Omurga ve kalça: ayda %# - # mineral kaybı
+Leg muscles shrink without training	Bacak kasları egzersizsiz küçülür
+A body adapts to the wrong place	Beden yanlış yere uyum sağlar
+Fine soil, turned over by impacts	Çarpmaların karıştırdığı ince toprak
+Broken rock	Kırık kaya
+Lava, layer on layer	Lav, katman katman
+Old crust	Eski kabuk
+Drill core	Karot
+Crater	Krater
+The lower layer is usually the older one	Alttaki katman genellikle daha yaşlıdır
+Space Station	Uzay İstasyonu
+AETHER9 PROGRAM	Aether9 programı
+Plagioclase	Plajiyoklaz
+Pyroxene	Piroksen
+Ilmenite	İlmenit
+Glass and grains	Cam ve taneler
+a few %	yüzde birkaç
+Old mare soil, Apollo 15	Eski ova toprağı, Apollo 15
+Silicon dioxide	Silisyum dioksit
+Iron oxide	Demir oksit
+Aluminium oxide	Alüminyum oksit
+Magnesium oxide	Magnezyum oksit
+Titanium dioxide	Titanyum dioksit
+Soil	Toprak
+Melt and electricity	Eritme ve elektrik
+Iron and slag	Demir ve cüruf
+40 kWh for each kg of oxygen	Her kg oksijene # kWh
+Tanks	Tanklar
+Casting	Döküm
+Power in, oxygen out	Elektrik girer, oksijen çıkar
+Your crew	Senin mürettebatın
+Relay	Aktarma
+The Moon blocks all radio from the Earth	Ay, Dünya'dan gelen bütün telsizi keser
+About 5 to 6 km/s	Yaklaşık # - # km/s
+1. Heat shield takes most of the speed	#. Isı kalkanı hızın çoğunu alır
+2. Inflatable shield or parachute	#. Şişme kalkan ya da paraşüt
+3. Engines against the wind	#. Rüzgâra karşı motorlar
+4. Landing	#. İniş
+Air begins to matter	Hava etkili olmaya başlar
+Too little air, too little time	Hava az, zaman az
+Air pressure pushes outward	Hava basıncı dışarı iter
+Printed shell	Basılmış kabuk
+Foundation	Temel
+The shell carries, the liner seals	Kabuk taşır, astar sızdırmaz
+Mars air, carbon dioxide	Mars havası, karbondioksit
+Water from ice	Buzdan su
+Oxygen cell, 800 C	Oksijen hücresi, # C
+Split water	Suyu ayır
+Sabatier reactor	Sabatier reaktörü
+Three machines, one supply of power	Üç makine, tek elektrik kaynağı
+Drill	Matkap
+Dry soil with salts	Tuzlu kuru toprak
+Ice and soil	Buz ve toprak
+Heat melts the ice	Isı buzu eritir
+Water rises, is cleaned and stored	Su yükselir, temizlenir, saklanır
+Ice is common, clean water is not	Buz boldur, temiz su değildir
+Plants	Bitkiler
+Carbon dioxide	Karbondioksit
+Light and power	Işık ve elektrik
+Clean water	Temiz su
+A garden closes the circle, never completely	Bahçe döngüyü kapatır, asla tam değil
+Base	Üs
+Farthest point	En uzak nokta
+You must be able to walk this	Bunu yürüyebilmelisin
+The way back sets the limit	Sınırı dönüş yolu koyar
 Options	Ayarlar
 Credits	Emeği geçenler
 Controls	Kontroller
@@ -786,7 +1543,6 @@ CONTACT LIGHT - ENGINE STOP	temas ışığı - motoru durdur
 HANDS OFF	elini çek
 RT: SLOW TO 1.5 M/S	RT: 1,5 m/s'ye yavaşla
 SHIFT: SLOW TO 1.5 M/S	Shift: 1,5 m/s'ye yavaşla
-DESCENT FUEL	alçalma yakıtı
 DESCENT FUEL   0 %	alçalma yakıtı   % 0
 TANKS DRY - KEEP HER LEVEL	tanklar boş - aracı düz tut
 ALT # M   DOWN # M/S	irtifa # m   aşağı # m/s
@@ -944,7 +1700,6 @@ KEEP THE NOSE UP UNTIL 2 KM	2 km'ye kadar burnu yukarıda tut
 DID NOT REACH ORBIT	yörüngeye ulaşamadı
 FOLLOW THE ARROW DURING THE CLIMB	tırmanırken oku izle
 DOCKING   AUTOPILOT	kenetlenme   otopilot
-DOCKING	kenetlenme
 RANGE # M   CLOSING # M/S	uzaklık # m   yaklaşma # m/s
 TOO FAST   CTRL: SLOW DOWN	çok hızlı   Ctrl: yavaşla
 OFF CENTER # M	merkezden # m

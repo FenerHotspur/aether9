@@ -1,0 +1,1256 @@
+@ sun | A | The Sun | The star that drives everything else | open | | light
+S The Sun holds almost all the mass of the Solar System. Its gravity bends every path in this archive, and its light runs every solar panel.
+S Hydrogen turns into helium in the core. The light we see leaves a surface at about 5,500 degrees Celsius and needs a little over eight minutes to reach the Earth.
+S Sunlight weakens with the square of the distance. A panel at Mars receives less than half of what it would receive at the Earth.
+E In this game the sunlight on a panel is worked out from the real distance to the Sun on that date. The base on the Moon still has light at all times. A real lunar night of about 14 days is not built yet.
+V Diameter = 1,392,000 km
+V Mass = 333,000 Earths
+V Light at the Earth = 1,361 W/m2
+V Light at Mars, average = 590 W/m2
+> radiation, thermal, electrical
+# Planetary Fact Sheets, NASA NSSDCA
+@ mercury | A | Mercury | Hot days, frozen craters | plans>=1 | File a flight plan in the operations center | globe 0.383
+S Mercury is the smallest planet and the closest to the Sun. It has almost no air, so nothing carries heat from the day side to the night side.
+S The ground reaches about 430 degrees Celsius by day and falls to about -180 at night. Some craters near the poles never see the Sun, and radar and the MESSENGER orbiter found signs of ice there.
+H Mariner 10 made the first close pictures in 1974 and 1975. MESSENGER was the first craft in orbit, from 2011 to 2015.
+V Diameter = 4,879 km
+V Gravity = 3.70 m/s2
+V Year = 88 days
+V Air pressure = none that matters
+> moon, environments
+# Planetary Fact Sheets, NASA NSSDCA
+# MESSENGER mission pages, NASA and Johns Hopkins APL
+@ venus | A | Venus | The hottest ground of all planets | plans>=1 | File a flight plan in the operations center | globe 0.950
+S Venus is almost as large as the Earth. Its thick carbon dioxide air holds heat so well that the ground stays near 464 degrees Celsius, day and night, from the equator to the poles.
+S The pressure on the ground is 92 times that of the Earth. It equals the pressure about 900 metres below the sea.
+H Venera 7 sent the first data from the surface of another planet in December 1970. Venera 13 worked there for 127 minutes in 1982.
+V Diameter = 12,104 km
+V Gravity = 8.87 m/s2
+V Air pressure = 92 bar
+V Ground temperature = 464 C
+> environments, history
+# Planetary Fact Sheets, NASA NSSDCA
+@ earth | A | Earth | Home, and the deepest well on the way | open | | globe 1.0
+S The Earth is the only place we know where a person can live without a suit. A thin layer of air gives pressure, oxygen and warmth, and stops most radiation.
+S It is also the hardest place to leave. A ship needs about 7.8 km/s to stay in a low orbit. Air drag and gravity on the way up cost about 1.5 km/s more.
+E In this game a flight reaches Earth orbit at 185 km. The air on the way back begins to matter at 122 km.
+? splash>=1
+E You have flown the way home. The capsule enters at about 11 km/s and the air takes almost all of that speed away. The parachutes only take the last 100 m/s.
+V Diameter = 12,756 km
+V Gravity = 9.82 m/s2
+V Escape speed = 11.2 km/s
+V Air pressure = 1.014 bar
+> deltav, thermal, landing
+# Planetary Fact Sheets, NASA NSSDCA
+@ moon | A | The Moon | Three days away and four billion years old | open | | globe 0.273
+S The Moon has one sixth of the gravity of the Earth and no air. The sky is black by day, shadows are hard, and sound does not travel.
+S At the equator the ground reaches about 120 degrees Celsius at noon and falls to about -170 before sunrise. One day, from sunrise to sunrise, lasts 29.5 Earth days.
+S The same side always faces the Earth, because the Moon turns once for each trip around us.
+? landings>=1
+S You have stood on the maria, the dark plains. They are old lava. The bright highlands are older still. Small impacts have ground the top few metres to a fine, sharp dust that sticks to everything.
+S Water ice exists in craters near the poles that never see the Sun. None is expected at the landing site of this program, which lies far from the poles.
+? horizon>=1
+S The far side has few dark plains, and its crust is thicker. The reason is still discussed.
+V Diameter = 3,475 km
+V Gravity = 1.62 m/s2
+V Average distance = 384,400 km
+V Air pressure = none that matters
+> geology, regolith, environments
+# Planetary Fact Sheets, NASA NSSDCA
+# Lunar Sourcebook, Heiken, Vaniman and French, Cambridge University Press, 1991
+# J.-P. Williams and others, The global surface temperatures of the Moon, Icarus 283, 2017
+@ mars | A | Mars | Cold desert, thin air, one day like ours | plans>=1 | File a flight plan in the operations center | globe 0.532
+S Mars is half as wide as the Earth and has a little more than a third of its gravity. A day there, a sol, lasts 24 hours, 39 minutes and 35 seconds.
+S The air is almost pure carbon dioxide at less than one hundredth of our pressure. It is too thin to breathe, and too thin to stop a heavy lander. It is still thick enough to burn one that arrives without a heat shield.
+S Water once ran there. Today it is found as ice at the poles and below the ground.
+? marsplans>=1
+S Your flight plan shows the main difficulty. The Earth and Mars stand well for a cheap trip only once in about 780 days.
+? marsorbit>=1
+S From orbit the thin air shows as a pale line on the horizon. Around the setting Sun the sky turns blue, because the dust scatters blue light forward.
+V Diameter = 6,792 km
+V Gravity = 3.73 m/s2
+V Air pressure = 0.0064 bar
+V Average temperature = about -60 C
+V Year = 687 Earth days, 669 sols
+> marsair, window, isru
+# Mars Fact Sheet, NASA NSSDCA
+# M. Allison and M. McEwen, Planetary and Space Science 48, 2000
+@ asteroids | A | Asteroids | What was left over | finds>=1 | Find an old signal on the Moon | belt
+S Asteroids are building material from the time when the planets formed. Most of them move between Mars and Jupiter. All of them together have only about 3 % of the mass of the Moon.
+S They are far apart. A ship that crosses the belt will most likely see none.
+H NEAR Shoemaker made the first landing on an asteroid, 433 Eros, in February 2001. Hayabusa brought the first grains home from Itokawa in 2010. OSIRIS-REx returned 121.6 grams from Bennu in September 2023.
+S Small ones reach the ground as meteorites. They are the cheapest samples of other worlds that we have.
+> meteorites, metals
+# Asteroid Fact Sheet, NASA NSSDCA
+# OSIRIS-REx mission pages, NASA
+@ paths | A | Paths Between Worlds | Nobody flies in a straight line | open | | hohmann
+S A ship between two worlds is in orbit around the Sun all the time. It does not aim at Mars. It aims at the point where Mars will be.
+S The cheapest path touches the orbit of departure at one end and the orbit of arrival at the other. Walter Hohmann described it in 1925. To Mars it takes about 259 days.
+E The operations center of this game uses the real positions of both planets and solves the path between them for each pair of dates. Close to a planet it counts only the gravity of that planet. It is an approximation, not a full calculation with all bodies.
+L window
+> orbits, deltav, window
+# Basics of Space Flight, NASA Jet Propulsion Laboratory
+# W. Hohmann, Die Erreichbarkeit der Himmelskörper, 1925
+@ environments | A | Planetary Environments | What a machine must survive | landings>=1 | Land safely on the Moon | climate
+S Each world breaks machines in its own way. On the Moon it is dust, vacuum and the long change between heat and cold. On Venus it is heat and pressure. On Mars it is cold and fine dust on the solar panels.
+S Without air, a machine can lose heat only by touching the ground or by radiating it away. A motor that would cool itself on the Earth can overheat in the vacuum.
+E The game applies this to your lander and to the base. Hull temperature moves toward 110 degrees in sunlight and toward -120 in shadow. Dust on the solar arrays costs power until someone cleans it.
+> thermal, materials, moon, mars
+# Planetary Fact Sheets, NASA NSSDCA
+# Lunar Sourcebook, 1991
+@ gravity | A | Gravity and Air | Two numbers decide how you land | landings>=1 | Land safely on the Moon | gravity
+S Gravity decides how much thrust a lander needs. Air decides whether a parachute can help.
+S On the Earth a capsule needs only a heat shield and parachutes. On the Moon there is nothing to push against, so an engine must do all the work. Mars is between the two and combines the difficulties of both.
+E The descent engine of your lander gives 45,000 newtons. On the Moon that lifts a craft of 27 tonnes. On Mars the same engine would lift only 12 tonnes.
+V Earth = 9.82 m/s2, 1.014 bar
+V Mars = 3.73 m/s2, 0.0064 bar
+V Moon = 1.62 m/s2, no air
+> landing, propulsion, newton
+# Planetary Fact Sheets, NASA NSSDCA
+@ craft | B | The Lander | Two stages, two people, no spare parts | open | | lander
+E The lander has two stages. The lower one carries the descent engine, its tanks, the legs and most supplies. It stays on the Moon. The upper one holds the crew, the computer and the ascent engine.
+H The layout follows the Apollo Lunar Module, which landed people on the Moon six times between July 1969 and December 1972.
+F Aether9 is a program of an alternate history. The name, the markings and the crew are fictional.
+E Its systems are simulated one by one: fuel, power, oxygen, heat, thrusters and computer. If one of them stops, the others feel it.
+V Empty mass = 6,800 kg
+V Descent fuel, full = 8,200 kg
+V Descent engine = 45,000 N
+V Specific impulse = 311 s
+L ship
+> electrical, fuel, lifesupport, rcs, landing
+# Apollo Operations Handbook, Lunar Module, Grumman and NASA, LMA790-3-LM
+# Apollo Program Summary Report, NASA JSC-09423, 1975
+@ engines | B | Engines of the Ship | One to come down, one to go home | open | | engine
+E The descent engine can be throttled from 10 to 100 percent. It arms only when MAIN BUS B has power and the DESCENT ENGINE ARM switch is set.
+H The real descent engine also burned Aerozine 50 with nitrogen tetroxide. The two liquids ignite when they touch, so no igniter can fail.
+E The ascent engine has one level of thrust and starts once. There is no second way off the Moon.
+? launches>=1
+E On your climb it burned about as long as a real one: a little over seven minutes from the ground to orbit.
+V Descent = 45,000 N, 311 s
+V Ascent = 15,600 N, 311 s
+V Lowest throttle = 10 %
+> propulsion, fuel, deltav
+# Apollo Operations Handbook, Lunar Module, LMA790-3-LM
+@ fuel | B | Fuel System | Seconds, not kilograms | open | | tank
+E The gauge shows kilograms, but a pilot thinks in seconds. The LOW FUEL light comes on when the tanks hold enough for 90 seconds at 30 percent thrust.
+E Fuel moves in the tanks. A hard turn makes it slosh, and the ship answers a moment later. Smooth hands save fuel twice.
+H Apollo 11 landed with propellant for well under a minute of hover left. The crew had flown past a field of boulders.
+? note_fuel>=1
+E Your ship has reported low fuel. At that point only two decisions are good: land at once, or abort. Hovering takes the fuel that both of them need.
+L fuel
+> engines, landing, emergency
+# Apollo 11 Mission Report, NASA MSC-00171, 1969
+@ electrical | B | Electrical System | Two buses, one battery | open | | buses
+E Two main buses share the load. MAIN BUS A feeds the computer, the landing radar and the displays. MAIN BUS B feeds the engine arming circuit, the thruster valves and the oxygen pump.
+E If bus A fails you still have thrust, but no numbers. If bus B fails you still have numbers, but no thrust and no fresh oxygen. The cabin air then loses quality in a few minutes, not at once.
+E First action after a failure: open the breaker of the dead bus, wait, close it. If it holds, restart the program on the computer.
+H On Apollo 13, in April 1970, an oxygen tank failed and the fuel cells of the command ship died. The crew lived on the batteries of the lander for almost four days.
+? note_a>=1
+E Bus A has failed on one of your flights. The breaker protects the wires, not the computer: it opens before a wire can burn.
+? note_b>=1
+E Bus B has failed on one of your flights. That is the more dangerous one: the oxygen pump stops with it.
+V Battery = 22,000 Wh
+V Bus A = 950 W, and 320 W for the radar
+V Bus B = 150 W, pump 180 W, arming 260 W
+V Each thruster quad = 40 W
+L power
+> lifesupport, computer, electronics, emergency
+# Apollo Operations Handbook, Lunar Module, LMA790-3-LM
+# Apollo 13 Mission Report, NASA MSC-02680, 1970
+@ lifesupport | B | Life Support | Air, pressure and a fan that must not stop | open | | air
+E A pump on MAIN BUS B moves cabin air through the filter and adds oxygen from the tank. The fan noise you hear is this pump. If the sound stops, something is wrong.
+S A person uses about 0.84 kg of oxygen a day and breathes out about 1 kg of carbon dioxide. In a closed cabin the carbon dioxide becomes dangerous long before the oxygen runs out.
+H The crew of Apollo 13 built an adapter from tape, plastic and a flight plan cover to fit square filters into a round opening.
+? note_pump>=1
+E Your oxygen pump has stopped during a flight. Check the switch and MAIN BUS B before you open a visor.
+L air
+> oxygen, electrical, medicine
+# Biomedical Results of Apollo, NASA SP-368, 1975
+# Life Support Baseline Values and Assumptions Document, NASA
+@ oxygen | B | Oxygen | How long it lasts | open | | tank
+E The tank holds up to 22 kg. The figure to watch is not the tank but the hours that it lasts at the present use.
+S The lunar lander of Apollo used pure oxygen at about one third of sea level pressure. At that low pressure the lungs receive as much oxygen as on the ground, and the cabin walls can be thin.
+E A suit is a second, smaller ship. In this game its oxygen lasts 13 minutes, which is much less than the hours of a real suit. It keeps a walk tense without taking your evening.
+? buildings>=3
+E The base makes its own oxygen when ISRU-04 works. The pages on lunar soil explain where it comes from.
+V Tank = 22 kg
+V Suit in the game = 13 minutes
+L air
+> lifesupport, regolith, marsoxygen
+# Biomedical Results of Apollo, NASA SP-368, 1975
+@ heat | B | Temperature Control | The hard part is getting rid of heat | open | | heatflow
+S A spacecraft makes heat all the time, and a vacuum is a good insulator. Heat leaves only as infrared light from a radiator, or with water that turns to vapour outside.
+H The Apollo lander cooled itself with a sublimator: a thin layer of ice on a metal plate that turned to vapour in the vacuum.
+E In this game the hull moves toward 110 degrees in sunlight and toward -120 in shadow. The engine and the electronics add heat. The change is slow, so a warning gives you time.
+V Warning, hot = 150 C
+V Warning, cold = -90 C
+L hull
+> thermal, itvheat, environments
+# Apollo Operations Handbook, Lunar Module, LMA790-3-LM
+@ computer | B | Guidance Computer | A very small memory, and it landed | open | | agc
+H The Apollo Guidance Computer had 2,048 words of working memory and 36,864 words of fixed memory. The fixed part was woven by hand from wire and small magnetic rings.
+H During the landing of Apollo 11 it showed the alarms 1202 and 1201. A radar switch gave it work that it did not need. It dropped the less important jobs and kept flying the ship.
+E Your keyboard works in the same way. VERB says what to do, NOUN says with what. Program 63 brakes, 64 shows the landing site, 66 lets you fly by hand.
+E The computer estimates height from its own sensors. The radar measures it. If they differ near the ground and the radar is steady, trust the radar.
+V Working memory = 2,048 words
+V Fixed memory = 36,864 words
+V Clock = about 1 MHz
+> electrical, navigation, electronics
+# J. Tomayko, Computers in Spaceflight, NASA CR-182505, 1988
+# Apollo 11 Mission Report, NASA MSC-00171, 1969
+@ navigation | B | Navigation | Where am I, and how do I know | open | | navframe
+S Gyros keep a platform still while the ship turns around it. Accelerometers on the platform feel every push. A computer adds the pushes up and knows speed and place, without any view outside.
+S Small errors grow with time. So the crew measures stars, and stations on the Earth measure the radio signal.
+E The attitude ball shows where the ship points, not where it goes. Over the Moon a ship can point down and still climb.
+? plans>=3
+E You have solved several problems in the operations center. Real navigators check a computer in the same way: with a second method and a rough number in the head.
+> computer, orbits, radio
+# Apollo Operations Handbook, Lunar Module, LMA790-3-LM
+@ radio | B | Communications | Light is fast, and still too slow | open | | link
+S Radio moves at the speed of light. A question to the Moon and its answer need about 2.6 seconds. To Mars the same takes between 6 and 45 minutes.
+S A signal goes in a straight line. Behind the Moon there is no contact with the Earth, unless a relay satellite stands at the right place.
+H Queqiao was the first relay satellite for the far side. It was launched in May 2018 for the lander Chang'e 4.
+E Houston answers in this game with the real delay for the Moon. If the link is lost, nobody answers.
+? relaytest>=1
+E Your own relay satellite has passed its test. Without it, a crew on the far side would be alone.
+L link
+> navigation, farside, delay
+# Basics of Space Flight, NASA Jet Propulsion Laboratory
+@ rcs | B | Thrusters | Sixteen small engines hold you upright | open | | quads
+E Four groups of four small engines turn and move the ship. The valves of each group have a switch and take 40 watts from MAIN BUS B.
+S In a vacuum nothing stops a turn by itself. Each turn needs two pushes: one to start and one to stop.
+E If one group leaks, close it. The ship keeps control with three, but it answers more slowly. Below 15 percent of thruster fuel the pressure falls and you lose about half of the control.
+V Thruster fuel = 280 kg
+V Fastest turn = 14 degrees a second
+L rcs
+> newton, electrical, docking
+# Apollo Operations Handbook, Lunar Module, LMA790-3-LM
+@ landing | B | Landing Systems | Fifteen kilometres down, 1.7 km/s to lose | open | | descent
+E Powered descent has three parts. Braking takes away the orbital speed. Approach tips the ship upright so that you see the site. Landing is yours.
+E The feet carry probes 1.7 metres long. When one touches, CONTACT LIGHT comes on. Then stop the engine.
+? landings>=1
+E A landing counts as safe below 3 m/s down, 1.5 m/s sideways and 12 degrees of tilt. Your record is shown below.
+H Neil Armstrong touched down at about 0.5 m/s and drifted slightly to the left.
+V Start of braking = 15,000 m, 1,673 m/s
+V Limits = 3 m/s, 1.5 m/s, 12 degrees
+L landing
+> fuel, engines, gravity
+# Apollo 11 Mission Report, NASA MSC-00171, 1969
+@ docking | B | Docking | Two ships, 45 centimetres of room | docks>=1 | Dock with another ship | dock
+S In orbit you cannot catch a ship ahead of you by speeding up. More speed lifts you to a higher and slower orbit. To catch up, you first go lower.
+H Neil Armstrong and David Scott made the first docking on 16 March 1966 with Gemini 8. A stuck thruster then made the ship spin, and they had to come home early.
+E Your limits are 0.45 m/s and 0.45 metres off center. For the parts of a large ship in lunar orbit the limits are tighter: 0.15 m/s and 0.12 metres.
+V Limit, ships = 0.45 m/s
+V Limit, large pieces = 0.15 m/s
+> rcs, orbits, itv
+# On the Shoulders of Titans: A History of Project Gemini, NASA SP-4203, 1977
+@ emergency | B | Emergency Guide | Read this before you need it | open | | emergency
+E MASTER ALARM: press it once to silence the sound, then read the panel. The light stays until the cause is gone.
+E Cabin pressure falls: close the visors first. Look for the leak after that.
+E Main bus dead: open its breaker, wait, close it. Restart the computer program.
+E Program alarm 1202: the computer has too much to do. Watch the numbers. If they still move, keep flying.
+E Low fuel: land at once or abort. Do not hover.
+E Radar lost: use the window and the estimate of the computer, and come down more slowly.
+E Thruster leak: close the switch of that quad.
+> electrical, fuel, lifesupport, computer
+# Rules of this simulation
+@ itv | B | Interplanetary Vehicle ITV-01 | A ship that never lands | itv>=1 | Bring the first piece of ITV-01 to lunar orbit | itv
+E ITV-01 stays in space. It carries a crew from lunar orbit to Mars orbit and back, and a separate craft lands. A ship of 128 metres could never survive the air of Mars.
+E It has two kinds of engine. Two methane engines make a few strong burns near a world. Twenty electric thrusters push very gently for months.
+S The electric push is far too weak to feel. At 459 tonnes it adds about 16 metres a second each day. In months that becomes several kilometres a second.
+H NASA studied ships of this kind and published masses and drawings. None has been built, and no agency has decided to build one.
+F The ship, its yard and its crew belong to the story of Aether9.
+? itv>=8
+E All eight pieces are joined. The reactor stays cold until departure, and its shield protects only a cone. Everything the crew uses is inside that cone.
+V Length = 128 m
+V Mass with full tanks = 459 t
+V Electric power = 1.9 MW
+V Radiator, both faces = 3,200 m2
+L yard
+> itvheat, propulsion, window
+# Compass Final Report: NEP-Chemical Vehicle 1.2, NASA TM-20210017131
+# Mars transportation studies, NASA NTRS 20210026448
+@ itvheat | B | Heat of a Reactor | Four megawatts to throw away | itv>=7 | Join the generators and radiators of ITV-01 | heatflow
+S A heat engine turns only part of its heat into power. The rest must leave the ship, and in space it can leave only as infrared light.
+E ITV-01 makes 2 megawatts of electricity and about 4 megawatts of waste heat. That is why it carries 1,600 square metres of radiator panel, with both faces in use. They are the largest thing on the ship.
+S A radiator at twice the absolute temperature gives off sixteen times as much heat. So designers want them hot.
+> thermal, itv, electrical
+# MARVL radiator project, NASA Langley, NTRS 20260005820
+@ orbits | C | Orbits | To stay up is to fall and miss | open | | orbit
+S A ship in orbit falls all the time. It moves sideways so fast that the ground curves away as quickly as the ship drops.
+S A low orbit is fast and short. A high orbit is slow and long. Johannes Kepler found the rules between 1609 and 1619 from old measurements of Mars. Isaac Newton explained them in 1687.
+S A burn changes the height on the opposite side of the orbit most. To raise the whole orbit you need two burns.
+? orbit>=1
+E You have flown a ship to orbit. Notice that most of the fuel went into sideways speed, not into height.
+V Low Earth orbit = 7.8 km/s, about 90 minutes
+V Low lunar orbit = 1.6 km/s, about 2 hours
+> paths, deltav, docking, navigation
+# Basics of Space Flight, NASA Jet Propulsion Laboratory
+# J. Kepler, Astronomia nova, 1609
+@ newton | C | Newton's Laws | Three sentences run the whole ship | open | | push
+S A ship keeps its speed and direction until something pushes it. There is no road, no air and no friction to slow it.
+S Force equals mass times acceleration. The lander becomes lighter as it burns fuel, so the same throttle pushes it harder at the end than at the start.
+S Each push has an equal push in the other direction. The engine throws gas down, and the gas pushes the ship up. The gas needs no ground and no air for that.
+E The game calculates your lander exactly in this way, 60 times a second or more. A tilt to the left moves you left, because the engine then pushes left. Only the opposite tilt stops you.
+> orbits, propulsion, rcs
+# I. Newton, Philosophiae Naturalis Principia Mathematica, 1687
+@ deltav | C | Delta-v | The real price list of space | open | | ladder
+S Delta-v is the sum of all changes of speed that a ship can make with its fuel. Distance matters little in space. Speed is what you pay for.
+S The rocket equation of Konstantin Tsiolkovsky, 1903, says how much you have: exhaust speed times the logarithm of full mass divided by empty mass.
+S The logarithm is the hard part. Twice the fuel does not give twice the speed.
+E The operations center lets you work this out by hand. The planner checks your result against the same equation that flies the ships.
+V Ground to Earth orbit = about 9.4 km/s
+V Earth orbit to the Moon = 3.1 km/s
+V Into lunar orbit = 0.8 to 0.9 km/s
+V Lunar orbit to the ground = about 2 km/s
+> propulsion, orbits, window
+# K. Tsiolkovsky, 1903
+# Apollo by the Numbers, R. Orloff, NASA SP-2000-4029
+@ propulsion | C | Rocket Propulsion | Strong and thirsty, or weak and patient | open | | exhaust
+S Specific impulse says how many seconds one kilogram of fuel can hold up its own weight on the Earth. A larger number means less fuel for the same work.
+S Chemical engines are strong and stop at about 450 seconds. Electric thrusters reach thousands of seconds, but their push is as small as the weight of a few sheets of paper up to a few kilograms.
+H Deep Space 1 proved an ion engine on a long flight from 1998 to 2001. Dawn used the same kind of engine to orbit two worlds, Vesta and Ceres.
+E The thrusters of ITV-01 are modelled at 2,600 seconds. All twenty together push with 84 newtons, about the weight of a child's bicycle.
+V Lander, both stages = 311 s
+V Methane and oxygen = about 360 s
+V Hydrogen and oxygen = about 450 s
+V Electric, Hall type = about 2,600 s
+> engines, deltav, itv
+# Basics of Space Flight, NASA Jet Propulsion Laboratory
+# Compass Final Report, NASA TM-20210017131
+@ radiation | C | Radiation | The danger nobody can feel | evasec>=60 | Spend a minute outside on the Moon | shield
+S Two kinds matter. Particles from the Sun arrive in storms that last hours or days. Cosmic rays from far away arrive all the time, and thin walls hardly stop them.
+S Water and plastic protect better than metal of the same weight, because they contain much hydrogen. Loose soil works too, if there is enough of it.
+H Curiosity measured 1.8 millisieverts a day on the way to Mars and about 0.64 on the ground there. People on the Earth receive about 2.4 in a whole year from nature.
+H A strong solar storm in August 1972 fell between the flights of Apollo 16 and 17. No crew was on the way.
+? itvtests>=1
+E The storm shelter of ITV-01 lies in the middle of the habitat, inside the water tanks. The water is needed anyway. Here it also saves lives.
+> marsradiation, medicine, sun
+# D. Hassler and others, Science 343, 2014
+# C. Zeitlin and others, Science 340, 2013
+# Sources and Effects of Ionizing Radiation, UNSCEAR, 2008
+@ thermal | C | Heat and Vacuum | Three ways for heat to move, and one is missing | open | | heatflow
+S Heat moves by touch, by moving air or water, and by radiation. In a vacuum the second way does not exist.
+S Hot things radiate much more than cold ones: with the fourth power of the absolute temperature. Shiny gold foil radiates and absorbs little. That is why landers wear it.
+S When a capsule meets the air at 11 km/s, the heat does not come from rubbing. The air in front cannot move away, is pressed together, and becomes hotter than the surface of the Sun.
+S A heat shield of the Apollo type burns away slowly on purpose. The burnt layer carries the heat with it.
+> heat, itvheat, materials
+# Basics of Space Flight, NASA Jet Propulsion Laboratory
+# Apollo Program Summary Report, NASA JSC-09423, 1975
+@ electronics | C | Electronics | Machines that remember, and what hurts them | note_a>=1 or poweron>=1 | Start a dark cockpit by hand, or lose a main bus | agc
+S Every computer needs steady voltage. If it falls for a moment, the machine may not break, but it can forget what it was doing.
+S Cosmic rays can change a single bit in a memory chip. Spacecraft store important numbers more than once and compare them.
+H The Apollo computer could restart in a moment and continue at the last safe point. That is why the alarms during the landing of Apollo 11 did not end the mission.
+E In this game the computer goes dark with MAIN BUS A. When power returns it starts again, and you must choose the program yourself.
+> electrical, computer, radiation
+# J. Tomayko, Computers in Spaceflight, NASA CR-182505, 1988
+@ materials | C | Materials | Light, strong, and good at being cold | buildings>=1 or samples>=1 | Build one part of the base, or bring a sample home | layers
+S Aluminium is light and stays tough when it is very cold. Many steels become brittle. Titanium keeps its strength in heat. Ceramics stand great heat but break under a hard knock.
+S In a vacuum, clean metal surfaces can stick together, oils evaporate, and dark plastics slowly fall apart in ultraviolet light.
+H The thinnest walls of the Apollo lander were about 0.3 millimetres of aluminium. It was built only for places without air.
+F MARS-ALLOY 01, THERMACERAM, LUNACELL and CARBOMATRIX are product names of the Aether9 story. They are not real materials and not new elements.
+> regolith, thermal, metals
+# Apollo Program Summary Report, NASA JSC-09423, 1975
+@ medicine | C | Space Medicine | The body changes its mind about bones | evasec>=60 | Spend a minute outside on the Moon | body
+S Without weight, blood moves toward the head and the face swells. The balance organ sends wrong messages, and many people feel sick for the first two or three days.
+S Muscles shrink. Bones that carry weight lose about 1 to 1.5 percent of their mineral each month without exercise. Crews train about two hours every day.
+S Nobody knows yet what one sixth of a g, or 38 percent, does over years. No one has lived in it for much longer than three days.
+? b_med>=1
+F Doctor Okafor keeps the medical module of your base. He will tell you to drink more water.
+> radiation, lifesupport, crewdoctor
+# Biomedical Results of Apollo, NASA SP-368, 1975
+# Human Research Program, NASA
+@ geology | C | Reading the Ground | A stone is a very slow diary | samples>=1 or cores>=1 | Collect a sample on the Moon | strata
+S Geologists ask the same questions everywhere. What is it made of, how did it cool, what broke it, and what lies on top of what. The lower layer is usually the older one.
+S Large crystals mean slow cooling, deep down. Small crystals or glass mean fast cooling. Sharp edges mean a young break.
+S On the Moon the main tool of nature is the impact. On Mars wind and old water have worked too.
+? cores>=1
+E Your drill cores show layers. Each layer was once the surface.
+> minerals, samples, moon
+# Lunar Sourcebook, 1991
+@ completed | D | Completed Missions | What this campaign has flown | open | | timeline
+E This page is written by your own flights. It shows the best grade of each mission in this campaign.
+L missions
+> current, milestones, history
+# Flight log of this campaign
+@ current | D | Current Mission | What is asked of you now | open | | timeline
+E The objective below comes from the flight or from the base, at this moment.
+L current
+> completed, emergency
+# Mission computer
+@ milestones | D | Milestones | First times | open | | timeline
+E A first time happens once. The list keeps the ones that count for the program.
+L milestones
+> completed, incidents
+# Records of this campaign
+@ history | D | A Short History of Spaceflight | From one beep to a rover with a helicopter | open | | history
+H 4 October 1957: Sputnik 1, the first satellite. It sent a simple beep for three weeks.
+H 12 April 1961: Yuri Gagarin, the first person in space, one turn around the Earth in 108 minutes.
+H 20 July 1969: Apollo 11. Neil Armstrong and Buzz Aldrin walk on the Moon while Michael Collins stays in orbit.
+H 20 July 1976: Viking 1 works on the surface of Mars.
+H 2 November 2000: the first crew moves into the International Space Station. People have lived in space without a break since then.
+H 18 February 2021: Perseverance lands on Mars. Two months later its helicopter Ingenuity makes the first powered flight on another planet.
+E The page Historical Missions in the main menu holds the longer archive, from 1957 to 2026.
+F Your own flights belong to an alternate history. They borrow physics from the real one, not events.
+> completed, craft, sun
+# Apollo by the Numbers, R. Orloff, NASA SP-2000-4029
+# Mission pages of NASA
+@ reports | D | Crew Reports | The last lines of the logs | buildings>=1 or visits>=1 | Put one building into service, or visit Meridian Station | timeline
+E These lines were written by the base and the station while you worked. The newest is first.
+L reports
+> completed, crewengineer
+# Base log and station log of this campaign
+@ discoveries | D | Mission Discoveries | Found, not given | finds>=1 or cores>=1 or horizon>=1 | Find something on the Moon | timeline
+E What you found is listed here. The signals are old machines of the story. The soil results use real analyses of Apollo 15 samples.
+L discoveries
+> samples, farside, phenomena
+# Records of this campaign
+@ incidents | D | Important Incidents | What went wrong, and when | note_any>=1 | Something has to go wrong first | timeline
+E A program that hides its failures repeats them. This list is written when they happen, by the ship.
+L incidents
+> emergency, electrical
+# Ship recorder of this campaign
+@ commander | E | The Commander | You | open | | badge
+F The program knows you by the name in your personnel file. Your rank comes from flights, not from points.
+L commander
+> completed, crewhouston
+# Personnel file of this campaign
+@ marlow | E | Thomas and Nora Marlow | One flew, one wrote | career>=1 | Complete the first career flight | badge
+F Thomas Marlow flew from 1957 to 1969. His daughter Nora wrote to him around each flight, from the age of 6 to 18. Her letters are in the main menu.
+F Role: test pilot, later commander. Qualification: rocket aircraft, capsules, the first landers.
+? legread>=1
+F Personal note, scratched into a landing leg in 1969: an answer to the question of a child. You have read it where he left it.
+> completed, crewida
+# Letters From Home, Aether9
+@ crewida | E | Ida | Commander of the base | stage>=1 | Build the first building of the moonbase | badge
+F Granddaughter of Nora. In 2029 she commands the base on the Moon. Nora, now an old woman, writes to her.
+F She keeps one habit of the family: she answers every letter.
+> marlow, crewengineer
+# Letters From Home, Aether9
+@ crewengineer | E | Mira Solberg | Engineer | b_hab>=1 | Put the living quarters of the base into service | badge
+F Role: keeps power, air and machines of the base alive. She walks to a broken building and repairs it with the same spare parts that you use.
+F Qualification: power systems and pressure hulls. She labelled every valve of the base by hand.
+F Personal log: "The printer has laid forty tonnes and still asks me if I am sure. I like that in a machine."
+L repairs
+> crewdoctor, crewgeologist, reports
+# Crew file, Aether9
+@ crewdoctor | E | Tomas Okafor | Doctor | b_med>=1 | Put the medical module into service | badge
+F Role: health of the crew, and the oxygen in your suit when you stand near him.
+F Qualification: emergency medicine, space medicine.
+F Personal log: "Nobody has been ill for a week. I have started to look after the plants."
+> medicine, crewengineer
+# Crew file, Aether9
+@ crewgeologist | E | Ines Duarte | Geologist | b_sci>=1 | Put the research laboratory into service | badge
+F Role: walks the plain, reads the ground and adds science while you do other work.
+F Qualification: field geology, impact craters.
+F Personal log: "Eleven different greys so far. I have given them names."
+> geology, samples, crewengineer
+# Crew file, Aether9
+@ crewhouston | E | The Voices of Houston | Six people behind one radio | open | | badge
+F The flight director speaks for all. Behind him sit the chief engineer, flight dynamics, science, the doctor and communications. He passes a question on when someone else knows more.
+E They answer from the instruments of your ship. If a value is not measured, they say so. They work without any internet connection.
+> radio, current
+# Aether9
+@ minerals | F | Minerals of the Moon | Four names cover most of the ground | samples>=1 or cores>=1 | Collect a sample on the Moon | minerals
+S Plagioclase is pale and holds aluminium and calcium. It built the first crust. Pyroxene is dark and holds iron and magnesium. Olivine is green and comes from deeper down.
+S Ilmenite is black and holds iron, titanium and oxygen. It is the easiest mineral to take oxygen from, but the soil at our site has less than one percent of it.
+H Three minerals were first found in the rocks of Apollo 11. One is called armalcolite, after Armstrong, Aldrin and Collins.
+L geology
+> geology, regolith, compounds
+# Lunar Sourcebook, 1991
+@ samples | F | Geological Samples | Every stone needs a place and a time | samples>=1 or cores>=1 | Collect a sample on the Moon | strata
+S A stone without a note of where it lay is only a stone. Crews photograph it first, then lift it, then number it.
+H The six Apollo landings brought home 382 kilograms. Part of it stayed sealed for fifty years, for instruments that did not exist at the time.
+E The sites in this game are invented. Their chemistry is not: it uses real analyses of Apollo 15 samples.
+L geology
+> geology, crewgeologist, discoveries
+# Lunar Sample Compendium, C. Meyer, NASA
+@ compounds | F | Chemical Compounds | What the soil is made of | cores>=1 | Bring a drill core to the laboratory | bars
+S Lunar soil is mostly oxides. Silicon dioxide makes up almost half. The rest is mainly aluminium, iron, calcium and magnesium, each bound to oxygen.
+S By weight, 40 to 45 percent of the soil is oxygen. No one can breathe it before the bond is broken, and breaking it takes much power.
+S Real soil 15471 from Apollo 15 is drawn on the left.
+> regolith, minerals, isru
+# Lunar Sample Compendium, C. Meyer, NASA
+# European Space Agency, 17 January 2020
+@ regolith | F | Oxygen and Metal From Soil | Three ways, all of them hungry | b_isru>=1 | Put the resource plant into service | plant
+S Hydrogen takes oxygen from ilmenite and makes water. It is the gentle way, and it needs the right mineral.
+S Molten salt at 950 degrees takes almost all the oxygen and leaves a powder of mixed metals.
+S Electricity through melted soil at about 1,600 degrees gives oxygen and iron at once. It wears out its own container.
+H All three work in laboratories on the Earth. None has run on the Moon.
+E The plant of your base uses about 40 kWh for each kilogram of oxygen from melted soil. The numbers follow published tests. The size of the plant is a guess.
+L plant
+> compounds, metals, isru, materials
+# B. Lomax and others, Planetary and Space Science 180, 2020
+# NASA Kennedy Space Center, NTRS 20250004983
+@ metals | F | Metal From the Sky | Iron that needs no furnace | works>=2 | Complete two missions of the processing plant | strata
+S Small meteorites bring metal grains of iron and nickel. A magnet can collect them from the soil. Old soil holds about one percent of matter from space.
+S Platinum metals in such soil are a trace of a few parts in a billion. That is a clue for science, not an ore for a mine.
+F The rich patch near your base belongs to the story. A place like it is possible, but nobody has found one.
+> meteorites, regolith, asteroids
+# Lunar Sourcebook, 1991
+@ meteorites | F | Meteorite Fragments | Visitors | finds>=1 or meteor>=1 or works>=1 | Search the plain around a landing site | belt
+S Most stones that fall on the Moon turn to vapour. A few grains survive.
+H Soil from Apollo 15 held a grain of 3 milligrams from a rare kind of meteorite. It is called the Hadley Rille meteorite.
+H On Mars the rover Opportunity found a meteorite of iron as large as a basketball in January 2005, next to its own heat shield.
+S It works in the other direction too. Stones from the Moon and from Mars have been found on the Earth, many of them on the ice of Antarctica.
+> asteroids, metals
+# Meteoritical Bulletin Database, The Meteoritical Society
+# Mars Exploration Rover mission pages, NASA JPL
+@ farside | F | The Far Side | Quiet, and hidden for the whole of history | relaytest>=1 or horizon>=1 | Test the relay satellite for the far side | farside
+S The far side is not dark. It has day and night like the near side. It only never turns toward us.
+S It is the quietest place we know for radio. The body of the Moon blocks all noise from the Earth.
+H Luna 3 took the first pictures of it in October 1959. Chang'e 4 landed there in January 2019, and Chang'e 6 brought back the first samples in June 2024.
+? horizon>=1
+F Operation Dark Horizon found a slab of melted rock below the plain, as large as a district. Your seismometers heard it before you saw it. A great impact made it, about four billion years ago.
+S Slabs of this kind exist on the Earth, for example at Sudbury in Canada. The one in this mission is fictional.
+> phenomena, radio, moon
+# Chang'e 4 and 6, China National Space Administration
+@ phenomena | F | Unexplained Observations | Reported, not understood | finds>=3 or horizon>=1 | Find three old signals, or fly Operation Dark Horizon | strata
+S For centuries observers have reported short glows and mists on the Moon. NASA listed 579 such reports in 1968. Some are flashes from impacts, some are errors of the eye or the telescope. Some have no agreed explanation.
+S Bright swirls lie on the plains, for example at Reiner Gamma. The ground there is magnetic, but the Moon has no magnetic field today. How it became so is still discussed.
+F Nothing on this page needs visitors from elsewhere. It needs a good instrument and patience.
+> farside, geology
+# Chronological Catalog of Reported Lunar Events, NASA TR R-277, 1968
+@ window | G | The Way to Mars | One good chance in 26 months | plans>=1 | File a flight plan in the operations center | hohmann
+S Mars and the Earth run around the Sun at different speeds. A cheap trip is possible only when Mars is ahead by the right angle. That happens about every 780 days.
+E The dates below are worked out by the game from the real paths of both planets. The ship of the story leaves lunar orbit, not the Earth.
+L window
+> paths, itv, mars
+# Basics of Space Flight, NASA Jet Propulsion Laboratory
+@ marsair | G | Landing on Mars | Seven minutes, and several ways to brake | marsplans>=1 | File a plan for a flight to Mars | marsentry
+S The air of Mars takes most of the speed from a ship with a heat shield. But a heavy ship runs out of height before it is slow enough for a parachute.
+H The heaviest machine that has landed there is Perseverance, about 1,025 kilograms. It used a heat shield, a parachute and a crane with rockets.
+E A crew needs landers of 20 tonnes and more. Studies propose a large inflatable shield, followed by engines that fire against the wind while the ship is still faster than sound. Nobody has done this yet.
+? marslanding>=1
+E You have landed there. Compare the speed at which the engines started with that of your first landing on the Moon.
+> gravity, landing, mars
+# R. Braun and R. Manning, Journal of Spacecraft and Rockets 44, 2007
+@ delay | G | Alone With a Delay | No one answers in time | itvtests>=1 | Pass one test of ITV-01 | link
+S A radio signal needs between 3 and 22 minutes to reach Mars. A crew can send letters, not hold a conversation.
+S When the Sun stands between the two planets, contact is lost for about two weeks. The crew must have enough plans, and the right to decide.
+E The radio test of ITV-01 holds messages back for 20 minutes, so that the crew learns to work without a quick answer.
+> radio, itv, crewhouston
+# Mars exploration, solar conjunction, NASA JPL
+@ habitat | G | Building a Habitat | First the walls, then the people | buildings>=3 | Put three buildings of the moonbase into service | habitat
+S A house on Mars must hold air pressure from inside. The danger is not that it falls in, but that it bursts. So it is round, or it is held by the weight of soil.
+E On the Moon you have learned the order of work: power first, then a landing place, then a radio, then a room with air. The same order holds on Mars.
+E Printed walls carry loads and stop radiation. They do not hold air. An airtight liner from the Earth does that.
+> marsradiation, isru, materials
+# Human Exploration of Mars, Design Reference Architecture 5.0, NASA SP-2009-566
+@ isru | G | Living off the Land | Every kilogram you do not carry | b_isru>=1 | Put the resource plant into service | sabatier
+S ISRU means In-Situ Resource Utilization: use what is there. The ship that lands with empty return tanks can be much smaller.
+S On Mars the air itself is the raw material. On the Moon it is the soil. The machines are different, and one cannot replace the other.
+H MOXIE, a device on Perseverance, made 122 grams of oxygen from the air of Mars in 16 runs between 2021 and 2023. It is the only proof so far on another planet.
+> marsoxygen, marsfuel, regolith
+# NASA and JPL, 6 September 2023
+# Design Reference Architecture 5.0, NASA SP-2009-566
+@ marswater | G | Water on Mars | Ice, deep and dirty | marsplans>=1 or works>=2 | File a plan for Mars, or run the processing plant twice | drill
+H The lander Phoenix dug up ice in 2008, a few centimetres below the ground of the far north. The white lumps vanished in four days.
+S Ice also lies below the surface farther south. A crew would want a place that is warm enough for the power system and close enough to the ice.
+S The soil holds salts called perchlorates. They are harmful to the thyroid gland, so water and soil must be cleaned before use.
+E To melt and clean ice needs power every day. This is why a base plans its power before its garden.
+> isru, marsfuel, food
+# P. Smith and others, H2O at the Phoenix Landing Site, Science 325, 2009
+# M. Hecht and others, Science 325, 2009
+@ marsoxygen | G | Oxygen on Mars | From the air you cannot breathe | b_isru>=1 | Put the resource plant into service | sabatier
+S The air of Mars is 95 percent carbon dioxide. At about 800 degrees, a ceramic cell with a voltage across it pulls one oxygen atom from each molecule.
+H MOXIE did this at up to 12 grams an hour, with a purity of 98 percent or better. A person needs about 35 grams an hour.
+S Breathing is the small part. A rocket that lifts a crew from Mars needs tens of tonnes of oxygen.
+> isru, marsfuel, oxygen
+# NASA and JPL, 6 September 2023
+@ marsfuel | G | Fuel on Mars | The way home is made on the spot | marsplans>=1 or pumped>=1 | File a plan for Mars, or pump fuel at Meridian Station | sabatier
+S Carbon dioxide from the air and hydrogen from water make methane and water. Paul Sabatier described the reaction before the First World War. The Space Station has used it to win back water.
+S Methane is easier to store than hydrogen. It burns with the oxygen that the same plant makes.
+E Your lunar base can supply oxygen, which is 78 percent of the mass of this fuel. The methane comes from the Earth. On Mars both can be made in one place.
+> isru, marswater, propulsion
+# Design Reference Architecture 5.0, NASA SP-2009-566
+@ food | G | Food | A garden is a machine with leaves | b_green>=1 | Put the greenhouse into service | garden
+S Plants give food, take up carbon dioxide and return oxygen and water. They need light, warmth, water and care, and they can fail.
+H Astronauts first ate lettuce grown on the Space Station in August 2015. In 2022, researchers grew small plants in real lunar soil from the Apollo flights. They grew, but slowly and under stress.
+E The greenhouse of your base adds food each day. The first crews on Mars would still live mostly on food from the Earth.
+L stores
+> marswater, medicine, habitat
+# A.-L. Paul, S. Elardo and R. Ferl, Communications Biology 5, 2022
+# Veggie, NASA
+@ marsradiation | G | Shelter on Mars | A metre or two of ground | marsplans>=1 or itvtests>=1 | File a plan for Mars, or pass a test of ITV-01 | shield
+S Mars has no magnetic field around the whole planet, and its thin air stops little. Curiosity measured about 0.64 millisieverts a day on the ground.
+S Two metres of soil or more bring that down strongly. Old lava tunnels would offer the same for free, if one lies at the right place.
+E The printed walls of your lunar base serve the same purpose.
+> radiation, habitat
+# D. Hassler and others, Science 343, 2014
+@ transport | G | Travel on the Surface | How far is too far | rover>=1 | Drive the lunar rover | rover
+H The lunar rover of Apollo carried two people at about 13 km/h. The rule was never to drive farther than the crew could walk back.
+H Opportunity drove 45 kilometres on Mars, more than any other machine on another world. It took 14 years.
+E A vehicle with air inside changes the rule. Then the limit is not oxygen in a suit but power, food and the chance of repair.
+> materials, habitat, environments
+# Apollo Program Summary Report, NASA JSC-09423, 1975
+# Mars Exploration Rover mission pages, NASA JPL
+@ settlement | G | Staying | What turns a visit into a place | buildings>=10 | Put all ten buildings of the moonbase into service | habitat
+S A settlement needs more than a base does: spare capacity, spare people, and machines that can make parts for machines.
+E Your base has ten buildings in service and still needs the Earth. It imports its electronics, its medicines, its seals and its seeds. That is normal, and it will stay so for a long time.
+F Project Ares Gate starts from here. Its steps are listed on the base board.
+> habitat, isru, food, transport
+# Design Reference Architecture 5.0, NASA SP-2009-566
+= light
+C 90 281 70
+C 90 281 58
+T 90 372 17 0.5 Sun
+D 90 281 860 281
+C 330 281 9
+T 330 306 15 0.5 Earth
+T 330 326 15 0.5 1,361 W/m2
+C 480 281 7
+T 480 306 15 0.5 Mars
+T 480 326 15 0.5 590 W/m2
+L 160 250 330 210
+L 160 312 330 352
+L 330 210 480 175
+L 330 352 480 387
+B 326 190 8 60
+B 474 150 12 90
+T 330 164 14 0.5 1
+T 480 124 14 0.5 2.3 times the area
+A 600 430 860 430
+T 730 446 15 0.5 same light, more space
+T 40 34 16 0 Light spreads out with the square of the distance
+= belt
+C 450 300 26
+T 450 340 15 0.5 Sun
+E 450 300 90 60
+E 450 300 135 90
+E 450 300 205 137
+E 450 300 390 236
+T 585 300 14 0 Earth
+T 655 330 14 0 Mars
+T 846 300 14 1 Jupiter
+E 450 300 250 166
+E 450 300 262 174
+E 450 300 278 184
+E 450 300 294 194
+E 450 300 306 202
+T 450 108 16 0.5 Main belt
+T 40 34 16 0 Not to scale
+= hohmann
+C 450 300 16
+T 450 326 15 0.5 Sun
+C 450 300 130
+C 450 300 198
+C 484 300 164 0 180
+C 320 300 7
+T 306 292 15 1 Earth at departure
+C 648 300 6
+T 664 292 15 0 Mars at arrival
+C 590 159 6
+T 604 140 15 0 Mars at departure
+T 484 480 15 0.5 259 days
+A 320 300 320 352
+T 40 34 16 0 The cheapest path is half an ellipse
+= climate
+L 200 60 200 490 860 490
+T 186 482 14 1 -200 C
+T 186 372 14 1 0 C
+T 186 262 14 1 200 C
+T 186 152 14 1 400 C
+D 200 380 860 380
+B 250 137 60 342
+T 280 498 15 0.5 Mercury
+B 390 124 60 4
+T 420 498 15 0.5 Venus
+B 530 346 60 84
+T 560 498 15 0.5 Earth
+B 670 314 60 160
+T 700 498 15 0.5 Moon
+B 790 369 50 78
+T 815 498 15 0.5 Mars
+T 40 24 16 0 Lowest and highest ground temperatures
+= gravity
+L 60 470 860 470
+C 180 440 30
+A 180 400 180 160
+T 180 486 16 0.5 Earth
+T 180 508 15 0.5 9.82 m/s2
+C 450 440 30
+A 450 400 450 309
+T 450 486 16 0.5 Mars
+T 450 508 15 0.5 3.73 m/s2
+C 720 440 30
+A 720 400 720 360
+T 720 486 16 0.5 Moon
+T 720 508 15 0.5 1.62 m/s2
+T 40 24 16 0 Thrust needed to hold up the same ship
+= lander
+L 350 250 380 150 520 150 550 250 350 250
+B 410 120 80 30
+B 330 250 240 100
+L 330 340 210 470
+L 570 340 690 470
+L 190 470 230 470
+L 670 470 710 470
+L 420 350 400 400 500 400 480 350
+L 210 470 210 530
+L 690 470 690 530
+B 300 170 50 40
+B 550 170 50 40
+A 760 180 560 190
+T 768 170 16 0 Upper stage: crew, computer, ascent engine
+A 760 300 574 300
+T 768 290 16 0 Lower stage:
+T 768 312 16 0 descent engine, tanks
+A 130 190 298 190
+T 124 180 16 1 Thrusters
+A 130 500 206 500
+T 124 490 16 1 Contact probe
+A 760 390 500 390
+T 768 380 16 0 Engine nozzle
+T 40 24 16 0 The lander, front view
+= engine
+B 60 90 190 90 Oxidizer tank
+B 60 380 190 90 Fuel tank
+L 250 135 380 135 380 240 460 240
+L 250 425 380 425 380 320 460 320
+B 320 110 30 50
+B 320 400 30 50
+T 335 86 14 0.5 Valve
+T 335 456 14 0.5 Valve
+B 460 220 110 120 Chamber
+L 570 250 620 262 780 160
+L 570 310 620 298 780 400
+D 780 160 780 400
+A 640 280 860 280
+T 760 270 15 0.5 Hot gas
+B *busB 300 500 240 40 Arming circuit, bus B
+D *busB 335 450 335 500
+T 40 24 16 0 The two liquids ignite when they touch
+= tank
+B 180 90 200 380
+L 180 230 240 236 320 224 380 230
+F 180 232 200 238 0.25
+T 280 330 18 0.5 Liquid
+T 280 150 18 0.5 Pressure gas
+L 280 470 280 510 560 510 560 440
+B 520 360 80 80 Valve
+A 600 400 720 400
+T 730 390 16 0 To the user
+B 520 120 200 60 Gauge
+D 380 150 520 150
+D 180 420 400 420
+T 412 412 15 0 Reserve
+T 40 24 16 0 What counts is how long it lasts
+= buses
+B 60 230 150 100 Battery
+L 210 260 280 260 280 130 330 130
+L 210 300 280 300 280 430 330 430
+B *busA 330 105 60 50
+B *busB 330 405 60 50
+T 360 84 14 0.5 Breaker
+T 360 460 14 0.5 Breaker
+L *busA 390 130 850 130
+L *busB 390 430 850 430
+T *busA 620 96 18 0.5 MAIN BUS A
+T *busB 620 446 18 0.5 MAIN BUS B
+L *busA 450 130 450 190
+L *busA 600 130 600 190
+L *busA 760 130 760 190
+B *busA 390 190 125 54 Computer
+B *busA 535 190 130 54 Radar
+B *busA 690 190 140 54 Displays
+L *busB 450 430 450 370
+L *busB 600 430 600 370
+L *busB 760 430 760 370
+B *busB 390 316 125 54 Oxygen pump
+B *busB 535 316 130 54 Engine arming
+B *busB 690 316 140 54 Thruster valves
+T 40 24 16 0 If one bus fails, the other half of the ship goes on
+= air
+B 60 220 150 110 Oxygen tank
+A 210 275 320 275
+B *pump 320 235 120 80 Pump
+A *pump 440 275 540 275
+B 540 130 300 290
+T 690 150 18 0.5 Cabin
+L 540 390 380 390
+B 250 360 130 60 Filter
+A 250 390 220 390
+L 220 390 220 460 380 460 380 316
+T 300 470 14 0.5 Cleaned air returns
+L *busB 380 235 380 130
+T *busB 380 100 16 0.5 Power from bus B
+T 690 260 15 0.5 People use oxygen
+T 690 284 15 0.5 and breathe out carbon dioxide
+T 40 24 16 0 No pump, no fresh air
+= heatflow
+B 60 200 170 140 Engine and electronics
+A 230 270 340 270
+B 340 200 170 140 Coolant loop
+A 510 270 620 270
+B 620 110 60 320
+T 650 446 16 0.5 Radiator
+A 690 160 830 130
+A 690 230 840 220
+A 690 310 840 320
+A 690 380 830 410
+T 770 260 15 0.5 Infrared light
+C 120 90 30
+T 162 80 15 0 Sunlight adds heat too
+A 134 122 146 196
+T 40 24 16 0 In a vacuum, heat leaves only as light
+= agc
+B 70 110 200 90 Radar
+B 70 240 200 90 Gyro platform
+B 70 370 200 90 Keyboard
+A 270 155 370 240
+A 270 285 370 285
+A 270 415 370 330
+B *busA 370 200 190 170 Computer
+A *busA 560 250 660 175
+A *busA 560 285 660 285
+A *busA 560 320 660 400
+B 660 130 190 90 Engine and thrusters
+B 660 240 190 90 Displays
+B 660 360 190 90 Warnings
+T 465 386 15 0.5 2,048 words of working memory
+T 465 408 15 0.5 36,864 words of fixed memory
+T 40 24 16 0 It reads, decides and acts all the time
+= navframe
+C 300 290 180
+C 300 290 140
+C 300 290 100
+B 262 252 76 76 Platform
+E 300 290 180 40
+A 300 290 300 70
+T 312 66 15 0 Up
+A 300 290 520 290
+T 530 282 15 0 Forward
+T 640 150 17 0 Gyros hold the platform still
+T 640 180 17 0 Accelerometers feel each push
+T 640 210 17 0 The computer adds them up
+T 640 270 15 0 push x time = speed
+T 640 294 15 0 speed x time = place
+C 760 420 3
+C 800 390 2
+C 700 440 2
+T 640 460 15 0 Stars correct small errors
+T 40 24 16 0 Knowing the way without a view
+= link
+C 130 330 80
+T 130 424 16 0.5 Earth
+C 620 330 40
+T 620 384 16 0.5 Moon
+A 214 320 574 320
+A 574 344 214 344
+T 394 292 15 0.5 1.3 seconds one way
+C 800 210 5
+T 800 180 15 0.5 Relay satellite
+D 210 296 794 211
+D 798 216 668 318
+B 660 322 12 12
+T 690 330 15 0 Far side
+A 214 440 860 500
+T 540 500 15 0.5 To Mars: 3 to 22 minutes one way
+T 40 24 16 0 A signal goes only in a straight line
+= quads
+B 330 170 240 220
+T 450 270 17 0.5 Cabin
+B *busB 290 130 40 40
+B *busB 570 130 40 40
+B *busB 290 390 40 40
+B *busB 570 390 40 40
+A 310 126 310 70
+A 286 150 230 150
+A 590 126 590 70
+A 614 150 670 150
+A 310 434 310 490
+A 286 410 230 410
+A 590 434 590 490
+A 614 410 670 410
+T 200 142 15 1 Group 4
+T 700 142 15 0 Group 1
+T 200 402 15 1 Group 3
+T 700 402 15 0 Group 2
+C 450 280 160 20 70
+A 502 129 480 124
+T 40 24 16 0 Seen from above. Each turn needs two pushes
+= descent
+L 40 500 860 500
+L 60 90 220 110 400 170 560 270 680 370 760 440 800 500
+D 400 170 400 500
+D 680 370 680 500
+T 220 516 16 0.5 Braking
+T 540 516 16 0.5 Approach
+T 760 516 16 0.5 Landing
+T 60 60 15 0 15,000 m, 1,673 m/s
+A 60 90 130 98
+T 420 160 15 0 The ship tips upright
+T 700 350 15 0 Your hands
+B 788 470 24 24
+T 40 24 16 0 Not to scale
+= dock
+B 90 230 200 100 Your ship
+L 290 256 330 256 330 304 290 304
+A 340 280 470 280
+B 620 200 190 160 Station
+L 620 250 580 250 580 310 620 310
+D 330 280 580 280
+L 580 235 560 235
+L 580 325 560 325
+T 540 206 15 0.5 0.45 m
+T 405 250 15 0.5 0.45 m/s or less
+D 90 420 810 420
+T 450 432 15 0.5 Go lower to catch up, go higher to fall back
+T 40 24 16 0 Slow, straight, in the center
+= emergency
+B 330 60 240 60 MASTER ALARM
+A 450 120 450 160
+B 330 160 240 50 Silence it, read the panel
+A 390 210 170 270
+A 420 210 350 270
+A 480 210 550 270
+A 510 210 740 270
+B 70 270 190 60 Pressure falls
+B 280 270 150 60 Bus dead
+B 470 270 160 60 Alarm 1202
+B 660 270 180 60 Low fuel
+A 165 330 165 380
+A 355 330 355 380
+A 550 330 550 380
+A 750 330 750 380
+B 70 380 190 60 Close visors
+B 280 380 150 60 Reset breaker
+B 470 380 160 60 Keep flying
+B 660 380 180 60 Land or abort
+T 40 24 16 0 First silence, then think, then act
+= itv
+L 60 281 840 281
+B 60 262 40 38
+B 100 256 60 50
+B 160 246 120 70
+B 280 252 60 58
+B 340 260 50 42
+B 390 240 90 82
+L 390 240 370 220
+L 480 266 700 266 700 296 480 296
+L 500 266 520 296 540 266 560 296 580 266 600 296 620 266 640 296 660 266 680 296
+B 520 120 150 140
+B 520 302 150 140
+B 700 256 60 50
+L 760 262 800 250 800 312 760 300
+B 800 262 36 38
+T 80 316 14 0.5 Docking
+T 130 224 14 0.5 Command
+T 220 330 14 0.5 Habitat
+T 310 224 14 0.5 Laboratory
+T 365 330 14 0.5 Airlock
+T 436 336 14 0.5 Methane stage
+T 595 180 14 0.5 Radiator
+T 595 366 14 0.5 Radiator
+T 730 226 14 0.5 Generators
+T 820 330 14 0.5 Reactor
+L 60 500 840 500
+L 60 492 60 508
+L 840 492 840 508
+T 450 508 15 0.5 128 m
+T 40 24 16 0 Side view, simplified
+= orbit
+C 400 300 80
+T 400 292 17 0.5 Earth
+C 400 300 130
+E 470 300 200 172
+A 270 300 270 240
+T 256 262 15 1 Burn here
+A 670 300 670 370
+T 684 292 15 0 changes the height here
+T 400 156 15 0.5 low and fast
+T 560 486 15 0.5 high and slow
+T 40 24 16 0 A burn acts on the opposite side
+= push
+B 380 180 140 120 Ship
+L 420 300 400 350 500 350 480 300
+A 450 170 450 70
+T 466 86 17 0 The gas pushes the ship
+A 450 360 450 470
+T 466 440 17 0 The ship pushes the gas
+A 370 240 290 240
+T 280 232 15 1 Tilt left:
+T 280 254 15 1 moves left until you tilt back
+T 40 24 16 0 No ground and no air needed
+= ladder
+B 100 440 160 60 Ground
+B 280 330 160 60 Earth orbit
+B 460 230 160 60 Path to the Moon
+B 640 150 170 60 Lunar orbit
+A 180 440 300 392
+T 190 392 16 1 9.4 km/s
+A 360 330 480 292
+T 372 290 16 1 3.1 km/s
+A 540 230 660 212
+T 556 196 16 1 0.9 km/s
+B 640 330 170 60 Lunar ground
+A 725 210 725 330
+T 740 262 16 0 2 km/s
+T 40 24 16 0 Prices in kilometres a second
+= exhaust
+T 250 98 17 1 Lander
+F 270 92 90 34 0.55
+T 372 98 16 0 311 s
+T 250 168 17 1 Methane
+F 270 162 104 34 0.55
+T 386 168 16 0 360 s
+T 250 238 17 1 Hydrogen
+F 270 232 130 34 0.55
+T 412 238 16 0 450 s
+T 250 308 17 1 Hall thruster
+F 270 302 590 34 0.55
+T 850 344 16 1 2,600 s
+T 40 24 16 0 Seconds that one kilogram holds up its own weight
+T 40 430 16 0 The long bar is weak: twenty of them push like the weight of a bicycle
+= shield
+A 60 120 330 120
+A 60 180 330 180
+A 60 240 560 240
+A 60 300 560 300
+A 60 380 850 380
+T 60 90 15 0 Sun storm
+T 60 210 15 0 Stronger particles
+T 60 350 15 0 Cosmic rays
+B 340 70 30 400
+T 355 482 15 0.5 Thin wall
+B 570 70 90 400
+F 570 70 90 400 0.2
+T 615 482 15 0.5 Water or soil
+T 780 200 17 0.5 Shelter
+T 40 24 16 0 Thick layers stop most, never all
+= layers
+B 150 120 90 330
+B 240 120 40 330
+B 280 120 150 330
+F 280 120 150 330 0.12
+B 430 120 24 330
+B 454 120 60 330
+T 195 280 15 0.5 Printed soil
+A 260 90 260 118
+T 260 66 15 0.5 Gap
+T 355 280 15 0.5 Insulation
+A 442 480 442 454
+T 442 484 15 0.5 Airtight liner
+T 484 280 15 0.5 Frame
+T 640 280 17 0 Air inside, 34.5 kPa
+A 80 200 146 200
+T 76 180 14 0.5 Heat
+A 80 300 146 300
+T 76 310 14 0.5 Dust
+T 40 24 16 0 Each layer does one job
+= body
+C 300 110 40
+L 300 150 300 330
+L 300 180 220 260
+L 300 180 380 260
+L 300 330 250 480
+L 300 330 350 480
+A 480 110 346 110
+T 490 100 16 0 Balance organ: sickness for two or three days
+A 480 200 312 200
+T 490 190 16 0 Heart and blood: fluid moves to the head
+A 480 300 312 320
+T 490 290 16 0 Spine and hips: 1 to 1.5 % less mineral each month
+A 480 410 340 420
+T 490 400 16 0 Leg muscles shrink without training
+T 40 24 16 0 A body adapts to the wrong place
+= strata
+L 60 160 240 150 420 166 600 152 860 160
+L 60 230 240 224 420 240 600 226 860 232
+L 60 330 300 322 560 338 860 330
+L 60 440 300 446 560 436 860 442
+T 80 184 16 0 Fine soil, turned over by impacts
+T 80 270 16 0 Broken rock
+T 80 376 16 0 Lava, layer on layer
+T 80 476 16 0 Old crust
+B 680 110 26 270
+T 693 84 15 0.5 Drill core
+C 520 150 34 0 180
+T 520 108 14 0.5 Crater
+T 40 24 16 0 The lower layer is usually the older one
+= timeline
+Z
+= history
+L 60 281 850 281
+C 90 281 6
+T 90 240 16 0.5 1957
+T 90 300 15 0.5 Sputnik 1
+C 210 281 6
+T 210 240 16 0.5 1961
+T 210 300 15 0.5 Gagarin
+C 350 281 6
+T 350 240 16 0.5 1969
+T 350 300 15 0.5 Apollo 11
+C 480 281 6
+T 480 240 16 0.5 1976
+T 480 300 15 0.5 Viking 1
+C 650 281 6
+T 650 240 16 0.5 2000
+T 650 300 15 0.5 Space Station
+C 800 281 6
+T 800 240 16 0.5 2021
+T 800 300 15 0.5 Perseverance
+T 40 24 16 0 Real history
+= badge
+L 450 90 620 180 620 370 450 480 280 370 280 180 450 90
+L 450 112 602 192 602 360 450 458 298 360 298 192 450 112
+C 450 270 62
+E 450 270 110 34
+C 556 258 6
+L 450 332 430 390 470 390 450 332
+T 450 498 16 0.5 AETHER9 PROGRAM
+= minerals
+T 250 108 17 1 Plagioclase
+F 270 102 90 30 0.55
+T 250 168 17 1 Pyroxene
+F 270 162 230 30 0.55
+T 250 228 17 1 Olivine
+F 270 222 24 30 0.55
+T 250 288 17 1 Ilmenite
+F 270 282 6 30 0.55
+T 250 348 17 1 Glass and grains
+F 270 342 560 30 0.35
+T 372 108 15 0 9 %
+T 512 168 15 0 23 %
+T 306 228 15 0 a few %
+T 288 288 15 0 0.6 %
+T 40 24 16 0 Old mare soil, Apollo 15
+= bars
+T 250 98 17 1 Silicon dioxide
+F 270 92 553 30 0.55
+T 816 98 15 1 46.1 %
+T 250 158 17 1 Iron oxide
+F 270 152 194 30 0.55
+T 476 158 15 0 16.2 %
+T 250 218 17 1 Aluminium oxide
+F 270 212 155 30 0.55
+T 437 218 15 0 12.9 %
+T 250 278 17 1 Magnesium oxide
+F 270 272 132 30 0.55
+T 414 278 15 0 11 %
+T 250 338 17 1 Titanium dioxide
+F 270 332 19 30 0.55
+T 301 338 15 0 1.6 %
+T 40 24 16 0 Soil 15471, Apollo 15, share by weight
+= plant
+B 60 220 130 90 Soil
+A 190 265 270 265
+B 270 200 190 130 Melt and electricity
+A 460 235 560 170
+A 460 295 560 360
+B 560 120 180 80 Oxygen
+B 560 320 180 80 Iron and slag
+A 365 420 365 332
+T 365 430 16 0.5 40 kWh for each kg of oxygen
+A 740 160 800 160
+T 806 150 15 0 Tanks
+A 740 360 800 360
+T 806 350 15 0 Casting
+T 40 24 16 0 Power in, oxygen out
+= farside
+C 130 300 60
+T 130 370 16 0.5 Earth
+C 560 300 70
+T 560 380 16 0.5 Moon
+L 560 230 560 370
+T 520 292 15 0.5 near
+T 602 292 15 0.5 far
+A 194 270 486 270
+A 194 330 486 330
+B 634 292 12 12
+T 660 290 15 0 Your crew
+C 820 200 5
+T 820 170 15 0.5 Relay
+D 640 290 815 203
+D 190 270 814 199
+T 40 24 16 0 The Moon blocks all radio from the Earth
+= marsentry
+L 40 510 860 510
+L 60 80 260 120 420 210 540 330 640 430 760 490 800 510
+T 60 50 15 0 About 5 to 6 km/s
+T 330 116 16 0 1. Heat shield takes most of the speed
+T 490 216 16 0 2. Inflatable shield or parachute
+T 610 326 16 0 3. Engines against the wind
+T 730 430 16 0 4. Landing
+D 40 180 300 180
+T 40 190 14 0 Air begins to matter
+T 40 24 16 0 Too little air, too little time
+= habitat
+L 220 440 220 300
+C 450 300 230 0 180
+L 680 300 680 440
+L 250 440 250 300
+C 450 300 200 0 180
+L 650 300 650 440
+L 120 440 800 440
+T 450 330 18 0.5 Air pressure pushes outward
+A 450 310 450 120
+A 400 340 270 340
+A 500 340 630 340
+T 744 200 15 0 Printed shell
+A 740 212 662 212
+T 744 290 15 0 Airtight liner
+A 740 300 652 300
+T 450 460 15 0.5 Foundation
+T 40 24 16 0 The shell carries, the liner seals
+= sabatier
+B 50 110 190 70 Mars air, carbon dioxide
+B 50 370 190 70 Water from ice
+A 240 145 350 145
+B 350 110 200 70 Oxygen cell, 800 C
+A 550 145 660 145
+B 660 110 180 70 Oxygen
+A 240 405 350 405
+B 350 370 200 70 Split water
+A 550 420 660 420
+B 660 380 180 70 Oxygen
+A 450 370 450 300
+T 462 326 15 0 Hydrogen
+A 145 180 350 262
+B 350 230 200 70 Sabatier reactor
+A 550 265 660 265
+B 660 230 180 70 Methane
+T 40 24 16 0 Three machines, one supply of power
+= drill
+L 60 180 860 180
+B 410 60 80 120 Drill
+L 450 180 450 420
+L 60 260 380 250 860 262
+T 80 206 16 0 Dry soil with salts
+F 60 262 800 170 0.10
+T 80 330 16 0 Ice and soil
+A 470 380 600 380
+T 610 370 16 0 Heat melts the ice
+A 600 330 600 200
+T 612 210 16 0 Water rises, is cleaned and stored
+T 40 24 16 0 Ice is common, clean water is not
+= garden
+B 330 200 240 200
+T 450 290 18 0.5 Plants
+A 180 240 326 240
+T 176 230 15 1 Carbon dioxide
+A 180 300 326 300
+T 176 290 15 1 Water
+A 180 360 326 360
+T 176 350 15 1 Light and power
+A 574 240 720 240
+T 726 230 15 0 Oxygen
+A 574 300 720 300
+T 726 290 15 0 Clean water
+A 574 360 720 360
+T 726 350 15 0 Food
+T 40 24 16 0 A garden closes the circle, never completely
+= rover
+L 60 440 860 440
+B 170 390 60 50 Base
+C 200 415 180 0 60
+D 230 415 620 415
+C 620 415 6
+T 620 380 15 0.5 Farthest point
+A 616 460 236 460
+T 420 470 15 0.5 You must be able to walk this
+B 380 330 110 30
+C 398 372 14
+C 472 372 14
+T 40 24 16 0 The way back sets the limit

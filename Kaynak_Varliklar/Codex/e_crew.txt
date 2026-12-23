@@ -1,0 +1,41 @@
+@ commander | E | The Commander | You | open | | badge
+F The program knows you by the name in your personnel file. Your rank comes from flights, not from points.
+L commander
+> completed, crewhouston
+# Personnel file of this campaign
+@ marlow | E | Thomas and Nora Marlow | One flew, one wrote | career>=1 | Complete the first career flight | badge
+F Thomas Marlow flew from 1957 to 1969. His daughter Nora wrote to him around each flight, from the age of 6 to 18. Her letters are in the main menu.
+F Role: test pilot, later commander. Qualification: rocket aircraft, capsules, the first landers.
+? legread>=1
+F Personal note, scratched into a landing leg in 1969: an answer to the question of a child. You have read it where he left it.
+> completed, crewida
+# Letters From Home, Aether9
+@ crewida | E | Ida | Commander of the base | stage>=1 | Build the first building of the moonbase | badge
+F Granddaughter of Nora. In 2029 she commands the base on the Moon. Nora, now an old woman, writes to her.
+F She keeps one habit of the family: she answers every letter.
+> marlow, crewengineer
+# Letters From Home, Aether9
+@ crewengineer | E | Mira Solberg | Engineer | b_hab>=1 | Put the living quarters of the base into service | badge
+F Role: keeps power, air and machines of the base alive. She walks to a broken building and repairs it with the same spare parts that you use.
+F Qualification: power systems and pressure hulls. She labelled every valve of the base by hand.
+F Personal log: "The printer has laid forty tonnes and still asks me if I am sure. I like that in a machine."
+L repairs
+> crewdoctor, crewgeologist, reports
+# Crew file, Aether9
+@ crewdoctor | E | Tomas Okafor | Doctor | b_med>=1 | Put the medical module into service | badge
+F Role: health of the crew, and the oxygen in your suit when you stand near him.
+F Qualification: emergency medicine, space medicine.
+F Personal log: "Nobody has been ill for a week. I have started to look after the plants."
+> medicine, crewengineer
+# Crew file, Aether9
+@ crewgeologist | E | Ines Duarte | Geologist | b_sci>=1 | Put the research laboratory into service | badge
+F Role: walks the plain, reads the ground and adds science while you do other work.
+F Qualification: field geology, impact craters.
+F Personal log: "Eleven different greys so far. I have given them names."
+> geology, samples, crewengineer
+# Crew file, Aether9
+@ crewhouston | E | The Voices of Houston | Six people behind one radio | open | | badge
+F The flight director speaks for all. Behind him sit the chief engineer, flight dynamics, science, the doctor and communications. He passes a question on when someone else knows more.
+E They answer from the instruments of your ship. If a value is not measured, they say so. They work without any internet connection.
+> radio, current
+# Aether9

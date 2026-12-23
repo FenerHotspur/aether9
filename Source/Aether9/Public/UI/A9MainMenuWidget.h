@@ -26,6 +26,7 @@ class UTexture2D;
 class UVerticalBox;
 class UA9MenuSubsystem;
 class UA9ArchiveWidget;
+class UA9CodexWidget;
 class UA9LetterWidget;
 class UA9CareerWidget;
 struct FStandaloneCompositeFont;
@@ -42,6 +43,8 @@ enum class EA9MenuPanel : uint8
 	Records,
 	Letters,
 	Personnel,
+	Codex,
+	Library,
 	Gamepad,
 	Talk,
 	Video,
@@ -70,7 +73,7 @@ enum class EA9MenuItem : uint8
 {
 	Info,
 	// Ana
-	Play, Options, Missions, Records, WatchIntro, Films, Film, Archive, Photo, Exit, Letters, Letter, Personnel,
+	Play, Options, Missions, Records, WatchIntro, Films, Film, Archive, Photo, Exit, Letters, Letter, Personnel, Codex, Library,
 	// Play Game
 	Continue, NewMission, Expedition, ContinueExpedition,
 	// Mission Select
@@ -215,6 +218,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UImage> BlackOut;
 	/** Tarih arşivi terminali: Archive panelinde menünün üstünü kaplar. */
 	UPROPERTY(Transient) TObjectPtr<UA9ArchiveWidget> Archive;
+	UPROPERTY(Transient) TObjectPtr<UA9CodexWidget> Codex;
 	UPROPERTY(Transient) TObjectPtr<UA9LetterWidget> Letter;
 	UPROPERTY(Transient) TObjectPtr<UA9CareerWidget> Personnel;
 	/** Brifing ve arşivde sessiz klip kutusu. */

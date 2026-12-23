@@ -1,0 +1,146 @@
+; Codex: ekran yazıları ve sayfa adları. Sayfa metinleri: kodeks_*.txt
+Codex|Codex|Bilgi arşivi
+Space, Your Ship, and What the Program Has Learned|Rummet, dit skib og det, programmet har lært|Uzay, gemin ve programın öğrendikleri
+CODEX|Codex|Bilgi arşivi
+What the program knows about space, its ship and its people. It grows with your flights.|Det, programmet ved om rummet, sit skib og sine folk. Det vokser med dine flyvninger.|Programın uzay, gemisi ve insanları hakkında bildikleri. Uçuşlarınla büyür.
+MISSION KNOWLEDGE ARCHIVE|missionens vidensarkiv|görev bilgi arşivi
+CHAPTERS|kapitler|bölümler
+Solar System|Solsystemet|Güneş Sistemi
+Spacecraft|Rumskib|Uzay aracı
+Science|Videnskab|Bilim
+Mission History|Missionernes historie|Görev tarihi
+Crew Archive|Besætning|Mürettebat
+Discoveries|Fund|Keşifler
+Life on Mars|Livet på Mars|Mars'ta yaşam
+KNOWN PAGES|kendte sider|bilinen sayfalar
+documented events|dokumenterede begivenheder|belgelenmiş olaylar
+established knowledge|sikker viden|yerleşik bilgi
+estimates, and how this game works|skøn, og sådan virker spillet|yaklaşık değerler ve oyunun işleyişi
+invented for Aether9|opfundet til Aether9|Aether9 için kurgu
+HISTORY|historie|tarih
+MODEL|model|model
+STORY|fiktion|kurgu
+PAGES|sider|sayfalar
+UNDISCOVERED|ukendt|keşfedilmedi
+AVAILABLE|åben|açık
+UNLOCKED|låst op|kazanıldı
+UPDATED|opdateret|güncellendi
+HOW TO UNLOCK THIS PAGE|sådan låser du siden op|bu sayfa nasıl açılır
+OPEN PAGE|åbn siden|sayfayı aç
+This page will grow as you learn more.|Siden vokser, når du lærer mere.|Öğrendikçe bu sayfa büyüyecek.
+SOURCES|kilder|kaynaklar
+SEE ALSO|se også|ayrıca bak
+Drawn to the same scale|Tegnet i samme målestok|Aynı ölçekte çizildi
+This campaign so far|Kampagnen indtil nu|Bu kampanya, şimdiye dek
+Up / Down  Browse      Left / Right  Chapter      A  Open      B  Back|Op / Ned  Bladr      Venstre / Højre  Kapitel      A  Åbn      B  Tilbage|Yukarı / Aşağı  Gez      Sol / Sağ  Bölüm      A  Aç      B  Geri
+Up / Down  Browse      Left / Right  Chapter      Enter  Open      Esc  Back|Op / Ned  Bladr      Venstre / Højre  Kapitel      Enter  Åbn      Esc  Tilbage|Yukarı / Aşağı  Gez      Sol / Sağ  Bölüm      Enter  Aç      Esc  Geri
+Up / Down  Read      Left / Right  Choose a link      A  Open the link      LB / RB  Page      B  Back|Op / Ned  Læs      Venstre / Højre  Vælg link      A  Åbn link      LB / RB  Side      B  Tilbage|Yukarı / Aşağı  Oku      Sol / Sağ  Bağlantı seç      A  Bağlantıyı aç      LB / RB  Sayfa      B  Geri
+Up / Down  Read      Left / Right  Choose a link      Enter  Open the link      Q / E  Page      Esc  Back|Op / Ned  Læs      Venstre / Højre  Vælg link      Enter  Åbn link      Q / E  Side      Esc  Tilbage|Yukarı / Aşağı  Oku      Sol / Sağ  Bağlantı seç      Enter  Bağlantıyı aç      Q / E  Sayfa      Esc  Geri
+Your lander|Dit fartøj|İniş aracın
+No lander here|Intet fartøj her|Burada araç yok
+Descent fuel|Brændstof til nedstigning|İniş yakıtı
+Lasts at this thrust|Rækker ved denne kraft|Bu itkiyle yeter
+Engine off|Motor slukket|Motor kapalı
+Main bus A|Hovedskinne A|Ana bara A
+Main bus B|Hovedskinne B|Ana bara B
+Battery|Batteri|Akü
+In use now|I brug nu|Şu an kullanılan
+Oxygen pump|Iltpumpe|Oksijen pompası
+Oxygen tank|Ilttank|Oksijen tankı
+Cabin air quality|Luften i kabinen|Kabin havası
+Oxygen lasts|Ilten rækker|Oksijen yeter
+Hull temperature|Skrogets temperatur|Gövde sıcaklığı
+Thruster fuel|Brændstof til styredyser|İtici yakıtı
+Radio contact|Radiokontakt|Telsiz bağlantısı
+Delay, one way|Forsinkelse, én vej|Gecikme, tek yön
+Safe landings|Sikre landinger|Güvenli iniş
+Softest touchdown|Blødeste landing|En yumuşak temas
+Pieces joined|Samlede dele|Birleşen parça
+Propellant loads|Ladninger drivmiddel|Yakıt yükü
+Tests passed|Beståede prøver|Geçen deneme
+Mass now|Masse nu|Şimdiki kütle
+Objective|Mål|Hedef
+No flight in progress|Ingen flyvning i gang|Süren uçuş yok
+None completed yet|Ingen gennemført endnu|Henüz tamamlanan yok
+Not yet|Ikke endnu|Henüz değil
+First flight to orbit|Første flyvning til kredsløb|Yörüngeye ilk uçuş
+First landing on the Moon|Første landing på Månen|Ay'a ilk iniş
+First docking|Første sammenkobling|İlk kenetlenme
+First return to the Earth|Første hjemkomst til Jorden|Dünya'ya ilk dönüş
+First building on the Moon|Første bygning på Månen|Ay'da ilk yapı
+Landing on the far side|Landing på bagsiden|Arka yüze iniş
+First piece of ITV-01 in orbit|Første del af ITV-01 i kredsløb|ITV-01'in ilk parçası yörüngede
+Found|Fundet|Bulundu
+In the laboratory|I laboratoriet|Laboratuvarda
+Seen in the field|Set i felten|Sahada görüldü
+Position|Stilling|Görev
+Name|Navn|Ad
+Flight time|Flyvetid|Uçuş süresi
+Repairs at the base|Reparationer på basen|Üste onarım
+Failed flights|Mislykkede flyvninger|Başarısız uçuş
+Leave *|Afgang *|Ayrılış *
+# days, # km/s|# dage, # km/s|# gün, # km/s
+The Sun|Solen|Güneş
+Mercury|Merkur|Merkür
+Asteroids|Asteroider|Asteroitler
+The Moon|Månen|Ay
+Paths Between Worlds|Veje mellem verdener|Dünyalar arası yollar
+Planetary Environments|Planeternes miljøer|Gezegen ortamları
+Gravity and Air|Tyngde og luft|Yerçekimi ve hava
+The Lander|Landingsfartøjet|İniş aracı
+Engines of the Ship|Skibets motorer|Geminin motorları
+Fuel System|Brændstofsystem|Yakıt sistemi
+Electrical System|Elsystem|Elektrik sistemi
+Life Support|Livsopretholdelse|Yaşam desteği
+Temperature Control|Temperaturstyring|Isı denetimi
+Guidance Computer|Styrecomputer|Güdüm bilgisayarı
+Navigation|Navigation|Seyir
+Communications|Kommunikation|Haberleşme
+Thrusters|Styredyser|İticiler
+Landing Systems|Landingssystemer|İniş sistemleri
+Docking|Sammenkobling|Kenetlenme
+Emergency Guide|Nødvejledning|Acil durum rehberi
+Interplanetary Vehicle ITV-01|Det interplanetariske skib ITV-01|Gezegenler arası gemi ITV-01
+Heat of a Reactor|Varmen fra en reaktor|Bir reaktörün ısısı
+Newton's Laws|Newtons love|Newton yasaları
+Delta-v|Delta-v|Delta-v
+Rocket Propulsion|Raketmotorer|Roket itkisi
+Radiation|Stråling|Radyasyon
+Heat and Vacuum|Varme og vakuum|Isı ve vakum
+Electronics|Elektronik|Elektronik
+Materials|Materialer|Malzemeler
+Space Medicine|Rummedicin|Uzay tıbbı
+Reading the Ground|At læse jorden|Zemini okumak
+Completed Missions|Gennemførte missioner|Tamamlanan görevler
+Current Mission|Den aktuelle mission|Şimdiki görev
+Milestones|Milepæle|Dönüm noktaları
+A Short History of Spaceflight|Rumfartens korte historie|Uzay uçuşunun kısa tarihi
+Crew Reports|Rapporter|Mürettebat raporları
+Mission Discoveries|Missionernes fund|Görev keşifleri
+Important Incidents|Vigtige hændelser|Önemli olaylar
+The Commander|Kommandøren|Komutan
+Thomas and Nora Marlow|Thomas og Nora Marlow|Thomas ve Nora Marlow
+The Voices of Houston|Stemmerne fra Houston|Houston'ın sesleri
+Minerals of the Moon|Månens mineraler|Ay'ın mineralleri
+Geological Samples|Geologiske prøver|Jeolojik örnekler
+Chemical Compounds|Kemiske forbindelser|Kimyasal bileşikler
+Oxygen and Metal From Soil|Ilt og metal af jord|Topraktan oksijen ve metal
+Metal From the Sky|Metal fra himlen|Gökten gelen metal
+Meteorite Fragments|Stykker af meteoritter|Göktaşı parçaları
+The Far Side|Bagsiden|Arka yüz
+Unexplained Observations|Uforklarede observationer|Açıklanamayan gözlemler
+The Way to Mars|Vejen til Mars|Mars yolu
+Landing on Mars|Landing på Mars|Mars'a iniş
+Alone With a Delay|Alene med forsinkelsen|Gecikmeyle baş başa
+Building a Habitat|At bygge et hjem|Yaşam alanı kurmak
+Living off the Land|At leve af stedet|Yerin kaynaklarıyla yaşamak
+Water on Mars|Vand på Mars|Mars'ta su
+Oxygen on Mars|Ilt på Mars|Mars'ta oksijen
+Fuel on Mars|Brændstof på Mars|Mars'ta yakıt
+Shelter on Mars|Ly på Mars|Mars'ta korunma
+Travel on the Surface|Rejser på overfladen|Yüzeyde yolculuk
+Staying|At blive|Kalmak
+Archive|Arkiv|Arşiv
+Codex, Personnel File, Letters, Films and Past Flights|Codex, personalemappe, breve, film og tidligere flyvninger|Bilgi arşivi, personel dosyası, mektuplar, filmler ve geçmiş uçuşlar
+Resume, or Start Another Mission|Fortsæt, eller begynd en anden mission|Sürdür ya da başka bir görev başlat
+The Intro and Nine Short Films From the Program|Introen og ni korte film fra programmet|Açılış filmi ve programdan dokuz kısa film

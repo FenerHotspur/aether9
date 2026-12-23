@@ -1,0 +1,111 @@
+; Codex A. Biçim: @ kimlik | bölüm | başlık | kısa satır | koşul | koşulun yazısı | çizim
+; Paragraf: H belgelenmiş tarih, S yerleşik bilim, E mühendislik yaklaşımı ya da bu oyunun modeli, F Aether9 kurgusu. V ölçü, L canlı veri, ? sonraki paragrafların koşulu, > bağlantı, # kaynak
+@ sun | A | The Sun | The star that drives everything else | open | | light
+S The Sun holds almost all the mass of the Solar System. Its gravity bends every path in this archive, and its light runs every solar panel.
+S Hydrogen turns into helium in the core. The light we see leaves a surface at about 5,500 degrees Celsius and needs a little over eight minutes to reach the Earth.
+S Sunlight weakens with the square of the distance. A panel at Mars receives less than half of what it would receive at the Earth.
+E In this game the sunlight on a panel is worked out from the real distance to the Sun on that date. The base on the Moon still has light at all times. A real lunar night of about 14 days is not built yet.
+V Diameter = 1,392,000 km
+V Mass = 333,000 Earths
+V Light at the Earth = 1,361 W/m2
+V Light at Mars, average = 590 W/m2
+> radiation, thermal, electrical
+# Planetary Fact Sheets, NASA NSSDCA
+@ mercury | A | Mercury | Hot days, frozen craters | plans>=1 | File a flight plan in the operations center | globe 0.383
+S Mercury is the smallest planet and the closest to the Sun. It has almost no air, so nothing carries heat from the day side to the night side.
+S The ground reaches about 430 degrees Celsius by day and falls to about -180 at night. Some craters near the poles never see the Sun, and radar and the MESSENGER orbiter found signs of ice there.
+H Mariner 10 made the first close pictures in 1974 and 1975. MESSENGER was the first craft in orbit, from 2011 to 2015.
+V Diameter = 4,879 km
+V Gravity = 3.70 m/s2
+V Year = 88 days
+V Air pressure = none that matters
+> moon, environments
+# Planetary Fact Sheets, NASA NSSDCA
+# MESSENGER mission pages, NASA and Johns Hopkins APL
+@ venus | A | Venus | The hottest ground of all planets | plans>=1 | File a flight plan in the operations center | globe 0.950
+S Venus is almost as large as the Earth. Its thick carbon dioxide air holds heat so well that the ground stays near 464 degrees Celsius, day and night, from the equator to the poles.
+S The pressure on the ground is 92 times that of the Earth. It equals the pressure about 900 metres below the sea.
+H Venera 7 sent the first data from the surface of another planet in December 1970. Venera 13 worked there for 127 minutes in 1982.
+V Diameter = 12,104 km
+V Gravity = 8.87 m/s2
+V Air pressure = 92 bar
+V Ground temperature = 464 C
+> environments, history
+# Planetary Fact Sheets, NASA NSSDCA
+@ earth | A | Earth | Home, and the deepest well on the way | open | | globe 1.0
+S The Earth is the only place we know where a person can live without a suit. A thin layer of air gives pressure, oxygen and warmth, and stops most radiation.
+S It is also the hardest place to leave. A ship needs about 7.8 km/s to stay in a low orbit. Air drag and gravity on the way up cost about 1.5 km/s more.
+E In this game a flight reaches Earth orbit at 185 km. The air on the way back begins to matter at 122 km.
+? splash>=1
+E You have flown the way home. The capsule enters at about 11 km/s and the air takes almost all of that speed away. The parachutes only take the last 100 m/s.
+V Diameter = 12,756 km
+V Gravity = 9.82 m/s2
+V Escape speed = 11.2 km/s
+V Air pressure = 1.014 bar
+> deltav, thermal, landing
+# Planetary Fact Sheets, NASA NSSDCA
+@ moon | A | The Moon | Three days away and four billion years old | open | | globe 0.273
+S The Moon has one sixth of the gravity of the Earth and no air. The sky is black by day, shadows are hard, and sound does not travel.
+S At the equator the ground reaches about 120 degrees Celsius at noon and falls to about -170 before sunrise. One day, from sunrise to sunrise, lasts 29.5 Earth days.
+S The same side always faces the Earth, because the Moon turns once for each trip around us.
+? landings>=1
+S You have stood on the maria, the dark plains. They are old lava. The bright highlands are older still. Small impacts have ground the top few metres to a fine, sharp dust that sticks to everything.
+S Water ice exists in craters near the poles that never see the Sun. None is expected at the landing site of this program, which lies far from the poles.
+? horizon>=1
+S The far side has few dark plains, and its crust is thicker. The reason is still discussed.
+V Diameter = 3,475 km
+V Gravity = 1.62 m/s2
+V Average distance = 384,400 km
+V Air pressure = none that matters
+> geology, regolith, environments
+# Planetary Fact Sheets, NASA NSSDCA
+# Lunar Sourcebook, Heiken, Vaniman and French, Cambridge University Press, 1991
+# J.-P. Williams and others, The global surface temperatures of the Moon, Icarus 283, 2017
+@ mars | A | Mars | Cold desert, thin air, one day like ours | plans>=1 | File a flight plan in the operations center | globe 0.532
+S Mars is half as wide as the Earth and has a little more than a third of its gravity. A day there, a sol, lasts 24 hours, 39 minutes and 35 seconds.
+S The air is almost pure carbon dioxide at less than one hundredth of our pressure. It is too thin to breathe, and too thin to stop a heavy lander. It is still thick enough to burn one that arrives without a heat shield.
+S Water once ran there. Today it is found as ice at the poles and below the ground.
+? marsplans>=1
+S Your flight plan shows the main difficulty. The Earth and Mars stand well for a cheap trip only once in about 780 days.
+? marsorbit>=1
+S From orbit the thin air shows as a pale line on the horizon. Around the setting Sun the sky turns blue, because the dust scatters blue light forward.
+V Diameter = 6,792 km
+V Gravity = 3.73 m/s2
+V Air pressure = 0.0064 bar
+V Average temperature = about -60 C
+V Year = 687 Earth days, 669 sols
+> marsair, window, isru
+# Mars Fact Sheet, NASA NSSDCA
+# M. Allison and M. McEwen, Planetary and Space Science 48, 2000
+@ asteroids | A | Asteroids | What was left over | finds>=1 | Find an old signal on the Moon | belt
+S Asteroids are building material from the time when the planets formed. Most of them move between Mars and Jupiter. All of them together have only about 3 % of the mass of the Moon.
+S They are far apart. A ship that crosses the belt will most likely see none.
+H NEAR Shoemaker made the first landing on an asteroid, 433 Eros, in February 2001. Hayabusa brought the first grains home from Itokawa in 2010. OSIRIS-REx returned 121.6 grams from Bennu in September 2023.
+S Small ones reach the ground as meteorites. They are the cheapest samples of other worlds that we have.
+> meteorites, metals
+# Asteroid Fact Sheet, NASA NSSDCA
+# OSIRIS-REx mission pages, NASA
+@ paths | A | Paths Between Worlds | Nobody flies in a straight line | open | | hohmann
+S A ship between two worlds is in orbit around the Sun all the time. It does not aim at Mars. It aims at the point where Mars will be.
+S The cheapest path touches the orbit of departure at one end and the orbit of arrival at the other. Walter Hohmann described it in 1925. To Mars it takes about 259 days.
+E The operations center of this game uses the real positions of both planets and solves the path between them for each pair of dates. Close to a planet it counts only the gravity of that planet. It is an approximation, not a full calculation with all bodies.
+L window
+> orbits, deltav, window
+# Basics of Space Flight, NASA Jet Propulsion Laboratory
+# W. Hohmann, Die Erreichbarkeit der Himmelskörper, 1925
+@ environments | A | Planetary Environments | What a machine must survive | landings>=1 | Land safely on the Moon | climate
+S Each world breaks machines in its own way. On the Moon it is dust, vacuum and the long change between heat and cold. On Venus it is heat and pressure. On Mars it is cold and fine dust on the solar panels.
+S Without air, a machine can lose heat only by touching the ground or by radiating it away. A motor that would cool itself on the Earth can overheat in the vacuum.
+E The game applies this to your lander and to the base. Hull temperature moves toward 110 degrees in sunlight and toward -120 in shadow. Dust on the solar arrays costs power until someone cleans it.
+> thermal, materials, moon, mars
+# Planetary Fact Sheets, NASA NSSDCA
+# Lunar Sourcebook, 1991
+@ gravity | A | Gravity and Air | Two numbers decide how you land | landings>=1 | Land safely on the Moon | gravity
+S Gravity decides how much thrust a lander needs. Air decides whether a parachute can help.
+S On the Earth a capsule needs only a heat shield and parachutes. On the Moon there is nothing to push against, so an engine must do all the work. Mars is between the two and combines the difficulties of both.
+E The descent engine of your lander gives 45,000 newtons. On the Moon that lifts a craft of 27 tonnes. On Mars the same engine would lift only 12 tonnes.
+V Earth = 9.82 m/s2, 1.014 bar
+V Mars = 3.73 m/s2, 0.0064 bar
+V Moon = 1.62 m/s2, no air
+> landing, propulsion, newton
+# Planetary Fact Sheets, NASA NSSDCA

@@ -17,7 +17,7 @@ namespace
 	struct FWild { FString Head, Tail, Out; };
 	struct FBook { bool bRead = false; TMap<FString, FString> Rows; TArray<FWild> Wild; TMap<FString, FString> Seen; int32 Bad = 0; };
 	FBook Books[3];
-	int32 Now[2] = { -1, -1 }, Count = 1;
+	int32 Now[2] = { -1, -1 }, TongueCount = 1;
 	TSet<FString> Lost;
 
 	/** Sayılar yerine #; değerler sırayla Out'a. Harfe bitişik sayılar (ITV-01, OPS-01, LM5) kodun parçasıdır ama aynı yolla geri konur. */
@@ -100,7 +100,7 @@ namespace
 		auto Done = [&](FString R)
 		{
 			if (bUpper) { R = A9Language::Upper(R, L); }
-			else if (R.Len() && FChar::IsUpper(Trim[0]) && !FChar::IsUpper(R[0]) && FChar::IsAlpha(R[0]) && Depth == 0) { R = A9Language::Upper(R.Left(1), L) + R.Mid(1); }
+			else if (R.Len() && FChar::IsUpper(Trim[0]) && !FChar::IsUpper(R[0]) && (FChar::IsAlpha(R[0]) || R[0] > 0xBF) && Depth == 0) { R = A9Language::Upper(R.Left(1), L) + R.Mid(1); }
 			const int32 A = S.Len() - S.TrimStart().Len(), Z = S.Len() - S.TrimEnd().Len();
 			Out = S.Left(A) + R + S.Right(Z);
 			return true;
@@ -110,7 +110,8 @@ namespace
 		for (const TCHAR* E : { TEXT("."), TEXT(":"), TEXT("?") }) { if (Key.EndsWith(E)) { if (const FString* V = B.Rows.Find(Key.LeftChop(1))) { return Done(Fill(*V, N) + E); } } }
 		for (const FWild& W : B.Wild)
 		{
-			if (Key.Len() < W.Head.Len() + W.Tail.Len() || !Key.StartsWith(W.Head) || !Key.EndsWith(W.Tail)) { continue; }
+			if (Key.Len() < W.Head.Len() + W.Tail.Len() || (!W.Head.IsEmpty() && !Key.StartsWith(W.Head)) || (!W.Tail.IsEmpty() && !Key.EndsWith(W.Tail))) { continue; }
+			// (FString::StartsWith / EndsWith boş metinde false döner: yıldız başta ya da sondaysa ayrıca bakılır.)
 			// Yıldızın yakaladığı bölümü özgün metinden al: önündeki ve arkasındaki sayılar ayrılır.
 			TArray<FString> HeadN, TailN;
 			int32 At = 0, Used = 0;
@@ -179,13 +180,13 @@ namespace
 
 int32 A9Language::Interface() { Load(); return Now[0]; }
 int32 A9Language::Subtitles() { Load(); return Now[1]; }
-int32 A9Language::Version() { return Count; }
+int32 A9Language::Version() { return TongueCount; }
 
 void A9Language::Set(bool bSubtitles, int32 L)
 {
 	Load();
 	Now[bSubtitles ? 1 : 0] = FMath::Clamp(L, 0, 2);
-	++Count;
+	++TongueCount;
 	if (!GConfig || FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"))) { return; }
 	GConfig->SetInt(LangSection, TEXT("Interface"), Now[0], GGameUserSettingsIni);
 	GConfig->SetInt(LangSection, TEXT("Subtitles"), Now[1], GGameUserSettingsIni);
@@ -200,10 +201,17 @@ FString A9Language::Label(bool bSubtitles)
 	return N[bSubtitles ? Subtitles() : Interface()];
 }
 
+/** FChar::ToUpper yalnız ASCII bilir: æ ø å ç ö ü ş ğ burada. */
+static TCHAR Big(TCHAR C)
+{
+	if (C >= 0xE0 && C <= 0xFE && C != 0xF7) { return static_cast<TCHAR>(C - 0x20); }
+	return C == 0x015F || C == 0x011F ? static_cast<TCHAR>(C - 1) : FChar::ToUpper(C);
+}
+
 FString A9Language::Upper(const FString& S, int32 L)
 {
 	FString R;
-	for (const TCHAR C : S) { R.AppendChar(L == 2 && C == TEXT('i') ? static_cast<TCHAR>(0x0130) : (C == static_cast<TCHAR>(0x0131) ? TEXT('I') : FChar::ToUpper(C))); }
+	for (const TCHAR C : S) { R.AppendChar(L == 2 && C == TEXT('i') ? static_cast<TCHAR>(0x0130) : (C == static_cast<TCHAR>(0x0131) ? TEXT('I') : Big(C))); }
 	return R;
 }
 

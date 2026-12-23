@@ -1,0 +1,92 @@
+@ orbits | C | Orbits | To stay up is to fall and miss | open | | orbit
+S A ship in orbit falls all the time. It moves sideways so fast that the ground curves away as quickly as the ship drops.
+S A low orbit is fast and short. A high orbit is slow and long. Johannes Kepler found the rules between 1609 and 1619 from old measurements of Mars. Isaac Newton explained them in 1687.
+S A burn changes the height on the opposite side of the orbit most. To raise the whole orbit you need two burns.
+? orbit>=1
+E You have flown a ship to orbit. Notice that most of the fuel went into sideways speed, not into height.
+V Low Earth orbit = 7.8 km/s, about 90 minutes
+V Low lunar orbit = 1.6 km/s, about 2 hours
+> paths, deltav, docking, navigation
+# Basics of Space Flight, NASA Jet Propulsion Laboratory
+# J. Kepler, Astronomia nova, 1609
+@ newton | C | Newton's Laws | Three sentences run the whole ship | open | | push
+S A ship keeps its speed and direction until something pushes it. There is no road, no air and no friction to slow it.
+S Force equals mass times acceleration. The lander becomes lighter as it burns fuel, so the same throttle pushes it harder at the end than at the start.
+S Each push has an equal push in the other direction. The engine throws gas down, and the gas pushes the ship up. The gas needs no ground and no air for that.
+E The game calculates your lander exactly in this way, 60 times a second or more. A tilt to the left moves you left, because the engine then pushes left. Only the opposite tilt stops you.
+> orbits, propulsion, rcs
+# I. Newton, Philosophiae Naturalis Principia Mathematica, 1687
+@ deltav | C | Delta-v | The real price list of space | open | | ladder
+S Delta-v is the sum of all changes of speed that a ship can make with its fuel. Distance matters little in space. Speed is what you pay for.
+S The rocket equation of Konstantin Tsiolkovsky, 1903, says how much you have: exhaust speed times the logarithm of full mass divided by empty mass.
+S The logarithm is the hard part. Twice the fuel does not give twice the speed.
+E The operations center lets you work this out by hand. The planner checks your result against the same equation that flies the ships.
+V Ground to Earth orbit = about 9.4 km/s
+V Earth orbit to the Moon = 3.1 km/s
+V Into lunar orbit = 0.8 to 0.9 km/s
+V Lunar orbit to the ground = about 2 km/s
+> propulsion, orbits, window
+# K. Tsiolkovsky, 1903
+# Apollo by the Numbers, R. Orloff, NASA SP-2000-4029
+@ propulsion | C | Rocket Propulsion | Strong and thirsty, or weak and patient | open | | exhaust
+S Specific impulse says how many seconds one kilogram of fuel can hold up its own weight on the Earth. A larger number means less fuel for the same work.
+S Chemical engines are strong and stop at about 450 seconds. Electric thrusters reach thousands of seconds, but their push is as small as the weight of a few sheets of paper up to a few kilograms.
+H Deep Space 1 proved an ion engine on a long flight from 1998 to 2001. Dawn used the same kind of engine to orbit two worlds, Vesta and Ceres.
+E The thrusters of ITV-01 are modelled at 2,600 seconds. All twenty together push with 84 newtons, about the weight of a child's bicycle.
+V Lander, both stages = 311 s
+V Methane and oxygen = about 360 s
+V Hydrogen and oxygen = about 450 s
+V Electric, Hall type = about 2,600 s
+> engines, deltav, itv
+# Basics of Space Flight, NASA Jet Propulsion Laboratory
+# Compass Final Report, NASA TM-20210017131
+@ radiation | C | Radiation | The danger nobody can feel | evasec>=60 | Spend a minute outside on the Moon | shield
+S Two kinds matter. Particles from the Sun arrive in storms that last hours or days. Cosmic rays from far away arrive all the time, and thin walls hardly stop them.
+S Water and plastic protect better than metal of the same weight, because they contain much hydrogen. Loose soil works too, if there is enough of it.
+H Curiosity measured 1.8 millisieverts a day on the way to Mars and about 0.64 on the ground there. People on the Earth receive about 2.4 in a whole year from nature.
+H A strong solar storm in August 1972 fell between the flights of Apollo 16 and 17. No crew was on the way.
+? itvtests>=1
+E The storm shelter of ITV-01 lies in the middle of the habitat, inside the water tanks. The water is needed anyway. Here it also saves lives.
+> marsradiation, medicine, sun
+# D. Hassler and others, Science 343, 2014
+# C. Zeitlin and others, Science 340, 2013
+# Sources and Effects of Ionizing Radiation, UNSCEAR, 2008
+@ thermal | C | Heat and Vacuum | Three ways for heat to move, and one is missing | open | | heatflow
+S Heat moves by touch, by moving air or water, and by radiation. In a vacuum the second way does not exist.
+S Hot things radiate much more than cold ones: with the fourth power of the absolute temperature. Shiny gold foil radiates and absorbs little. That is why landers wear it.
+S When a capsule meets the air at 11 km/s, the heat does not come from rubbing. The air in front cannot move away, is pressed together, and becomes hotter than the surface of the Sun.
+S A heat shield of the Apollo type burns away slowly on purpose. The burnt layer carries the heat with it.
+> heat, itvheat, materials
+# Basics of Space Flight, NASA Jet Propulsion Laboratory
+# Apollo Program Summary Report, NASA JSC-09423, 1975
+@ electronics | C | Electronics | Machines that remember, and what hurts them | note_a>=1 or poweron>=1 | Start a dark cockpit by hand, or lose a main bus | agc
+S Every computer needs steady voltage. If it falls for a moment, the machine may not break, but it can forget what it was doing.
+S Cosmic rays can change a single bit in a memory chip. Spacecraft store important numbers more than once and compare them.
+H The Apollo computer could restart in a moment and continue at the last safe point. That is why the alarms during the landing of Apollo 11 did not end the mission.
+E In this game the computer goes dark with MAIN BUS A. When power returns it starts again, and you must choose the program yourself.
+> electrical, computer, radiation
+# J. Tomayko, Computers in Spaceflight, NASA CR-182505, 1988
+@ materials | C | Materials | Light, strong, and good at being cold | buildings>=1 or samples>=1 | Build one part of the base, or bring a sample home | layers
+S Aluminium is light and stays tough when it is very cold. Many steels become brittle. Titanium keeps its strength in heat. Ceramics stand great heat but break under a hard knock.
+S In a vacuum, clean metal surfaces can stick together, oils evaporate, and dark plastics slowly fall apart in ultraviolet light.
+H The thinnest walls of the Apollo lander were about 0.3 millimetres of aluminium. It was built only for places without air.
+F MARS-ALLOY 01, THERMACERAM, LUNACELL and CARBOMATRIX are product names of the Aether9 story. They are not real materials and not new elements.
+> regolith, thermal, metals
+# Apollo Program Summary Report, NASA JSC-09423, 1975
+@ medicine | C | Space Medicine | The body changes its mind about bones | evasec>=60 | Spend a minute outside on the Moon | body
+S Without weight, blood moves toward the head and the face swells. The balance organ sends wrong messages, and many people feel sick for the first two or three days.
+S Muscles shrink. Bones that carry weight lose about 1 to 1.5 percent of their mineral each month without exercise. Crews train about two hours every day.
+S Nobody knows yet what one sixth of a g, or 38 percent, does over years. No one has lived in it for much longer than three days.
+? b_med>=1
+F Doctor Okafor keeps the medical module of your base. He will tell you to drink more water.
+> radiation, lifesupport, crewdoctor
+# Biomedical Results of Apollo, NASA SP-368, 1975
+# Human Research Program, NASA
+@ geology | C | Reading the Ground | A stone is a very slow diary | samples>=1 or cores>=1 | Collect a sample on the Moon | strata
+S Geologists ask the same questions everywhere. What is it made of, how did it cool, what broke it, and what lies on top of what. The lower layer is usually the older one.
+S Large crystals mean slow cooling, deep down. Small crystals or glass mean fast cooling. Sharp edges mean a young break.
+S On the Moon the main tool of nature is the impact. On Mars wind and old water have worked too.
+? cores>=1
+E Your drill cores show layers. Each layer was once the surface.
+> minerals, samples, moon
+# Lunar Sourcebook, 1991

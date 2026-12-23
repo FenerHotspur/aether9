@@ -1,4 +1,761 @@
 ; Tools/a9_dil.py uretir
+CODEX	Codex
+Space, Your Ship, and What the Program Has Learned	Rummet, dit skib og det, programmet har lært
+What the program knows about space, its ship and its people. It grows with your flights.	Det, programmet ved om rummet, sit skib og sine folk. Det vokser med dine flyvninger.
+MISSION KNOWLEDGE ARCHIVE	missionens vidensarkiv
+CHAPTERS	kapitler
+Solar System	Solsystemet
+Spacecraft	Rumskib
+Science	Videnskab
+Mission History	Missionernes historie
+Crew Archive	Besætning
+Discoveries	Fund
+Life on Mars	Livet på Mars
+KNOWN PAGES	kendte sider
+documented events	dokumenterede begivenheder
+established knowledge	sikker viden
+estimates, and how this game works	skøn, og sådan virker spillet
+invented for Aether9	opfundet til Aether9
+HISTORY	historie
+MODEL	model
+STORY	fiktion
+PAGES	sider
+UNDISCOVERED	ukendt
+AVAILABLE	åben
+UNLOCKED	låst op
+UPDATED	opdateret
+HOW TO UNLOCK THIS PAGE	sådan låser du siden op
+OPEN PAGE	åbn siden
+This page will grow as you learn more.	Siden vokser, når du lærer mere.
+SOURCES	kilder
+SEE ALSO	se også
+Drawn to the same scale	Tegnet i samme målestok
+This campaign so far	Kampagnen indtil nu
+Up / Down  Browse      Left / Right  Chapter      A  Open      B  Back	Op / Ned  Bladr      Venstre / Højre  Kapitel      A  Åbn      B  Tilbage
+Up / Down  Browse      Left / Right  Chapter      Enter  Open      Esc  Back	Op / Ned  Bladr      Venstre / Højre  Kapitel      Enter  Åbn      Esc  Tilbage
+Up / Down  Read      Left / Right  Choose a link      A  Open the link      LB / RB  Page      B  Back	Op / Ned  Læs      Venstre / Højre  Vælg link      A  Åbn link      LB / RB  Side      B  Tilbage
+Up / Down  Read      Left / Right  Choose a link      Enter  Open the link      Q / E  Page      Esc  Back	Op / Ned  Læs      Venstre / Højre  Vælg link      Enter  Åbn link      Q / E  Side      Esc  Tilbage
+Your lander	Dit fartøj
+No lander here	Intet fartøj her
+DESCENT FUEL	brændstof til nedstigning
+Lasts at this thrust	Rækker ved denne kraft
+Engine off	Motor slukket
+Main bus A	Hovedskinne A
+Main bus B	Hovedskinne B
+Battery	Batteri
+In use now	I brug nu
+Oxygen pump	Iltpumpe
+Oxygen tank	Ilttank
+Cabin air quality	Luften i kabinen
+Oxygen lasts	Ilten rækker
+Hull temperature	Skrogets temperatur
+Thruster fuel	Brændstof til styredyser
+Radio contact	Radiokontakt
+Delay, one way	Forsinkelse, én vej
+Safe landings	Sikre landinger
+Softest touchdown	Blødeste landing
+Pieces joined	Samlede dele
+Propellant loads	Ladninger drivmiddel
+Tests passed	Beståede prøver
+Mass now	Masse nu
+Objective	Mål
+No flight in progress	Ingen flyvning i gang
+None completed yet	Ingen gennemført endnu
+Not yet	Ikke endnu
+First flight to orbit	Første flyvning til kredsløb
+First landing on the Moon	Første landing på Månen
+First docking	Første sammenkobling
+First return to the Earth	Første hjemkomst til Jorden
+First building on the Moon	Første bygning på Månen
+Landing on the far side	Landing på bagsiden
+First piece of ITV-01 in orbit	Første del af ITV-01 i kredsløb
+Found	Fundet
+In the laboratory	I laboratoriet
+Seen in the field	Set i felten
+Position	Stilling
+Name	Navn
+Flight time	Flyvetid
+Repairs at the base	Reparationer på basen
+Failed flights	Mislykkede flyvninger
+Leave *	Afgang *
+# days, # km/s	# dage, # km/s
+The Sun	Solen
+Mercury	Merkur
+Asteroids	Asteroider
+The Moon	Månen
+Paths Between Worlds	Veje mellem verdener
+Planetary Environments	Planeternes miljøer
+Gravity and Air	Tyngde og luft
+The Lander	Landingsfartøjet
+Engines of the Ship	Skibets motorer
+Fuel System	Brændstofsystem
+Electrical System	Elsystem
+Life Support	Livsopretholdelse
+Temperature Control	Temperaturstyring
+Guidance Computer	Styrecomputer
+Navigation	Navigation
+Communications	Kommunikation
+Thrusters	Styredyser
+Landing Systems	Landingssystemer
+DOCKING	sammenkobling
+Emergency Guide	Nødvejledning
+Interplanetary Vehicle ITV-01	Det interplanetariske skib ITV-01
+Heat of a Reactor	Varmen fra en reaktor
+Newton's Laws	Newtons love
+Delta-v	Delta-v
+Rocket Propulsion	Raketmotorer
+Radiation	Stråling
+Heat and Vacuum	Varme og vakuum
+Electronics	Elektronik
+Materials	Materialer
+Space Medicine	Rummedicin
+Reading the Ground	At læse jorden
+Completed Missions	Gennemførte missioner
+Current Mission	Den aktuelle mission
+Milestones	Milepæle
+A Short History of Spaceflight	Rumfartens korte historie
+Crew Reports	Rapporter
+Mission Discoveries	Missionernes fund
+Important Incidents	Vigtige hændelser
+The Commander	Kommandøren
+Thomas and Nora Marlow	Thomas og Nora Marlow
+The Voices of Houston	Stemmerne fra Houston
+Minerals of the Moon	Månens mineraler
+Geological Samples	Geologiske prøver
+Chemical Compounds	Kemiske forbindelser
+Oxygen and Metal From Soil	Ilt og metal af jord
+Metal From the Sky	Metal fra himlen
+Meteorite Fragments	Stykker af meteoritter
+The Far Side	Bagsiden
+Unexplained Observations	Uforklarede observationer
+The Way to Mars	Vejen til Mars
+Landing on Mars	Landing på Mars
+Alone With a Delay	Alene med forsinkelsen
+Building a Habitat	At bygge et hjem
+Living off the Land	At leve af stedet
+Water on Mars	Vand på Mars
+Oxygen on Mars	Ilt på Mars
+Fuel on Mars	Brændstof på Mars
+Shelter on Mars	Ly på Mars
+Travel on the Surface	Rejser på overfladen
+Staying	At blive
+Archive	Arkiv
+Codex, Personnel File, Letters, Films and Past Flights	Codex, personalemappe, breve, film og tidligere flyvninger
+Resume, or Start Another Mission	Fortsæt, eller begynd en anden mission
+The Intro and Nine Short Films From the Program	Introen og ni korte film fra programmet
+The star that drives everything else	Stjernen, der driver alt andet
+The Sun holds almost all the mass of the Solar System. Its gravity bends every path in this archive, and its light runs every solar panel.	Solen har næsten hele Solsystemets masse. Dens tyngde bøjer alle baner i dette arkiv, og dens lys driver alle solpaneler.
+Hydrogen turns into helium in the core. The light we see leaves a surface at about 5,500 degrees Celsius and needs a little over eight minutes to reach the Earth.	Brint bliver til helium i kernen. Lyset, vi ser, forlader en overflade på cirka 5.500 grader og er lidt over otte minutter om at nå Jorden.
+Sunlight weakens with the square of the distance. A panel at Mars receives less than half of what it would receive at the Earth.	Sollys svækkes med kvadratet på afstanden. Et panel ved Mars får under halvdelen af det, det ville få ved Jorden.
+In this game the sunlight on a panel is worked out from the real distance to the Sun on that date. The base on the Moon still has light at all times. A real lunar night of about 14 days is not built yet.	I spillet regnes sollyset på et panel ud fra den rigtige afstand til Solen den dag. Basen på Månen har stadig lys hele tiden. En rigtig månenat på cirka 14 dage er ikke bygget endnu.
+Diameter	Diameter
+1,392,000 km	# km
+Mass	Masse
+333,000 Earths	# gange Jorden
+Light at the Earth	Lys ved Jorden
+Light at Mars, average	Lys ved Mars, gennemsnit
+Hot days, frozen craters	Hede dage, frosne kratere
+File a flight plan in the operations center	Gem en flyveplan i operationscentret
+Mercury is the smallest planet and the closest to the Sun. It has almost no air, so nothing carries heat from the day side to the night side.	Merkur er den mindste planet og den nærmeste ved Solen. Den har næsten ingen luft, så intet fører varme fra dagsiden til natsiden.
+The ground reaches about 430 degrees Celsius by day and falls to about -180 at night. Some craters near the poles never see the Sun, and radar and the MESSENGER orbiter found signs of ice there.	Jorden når cirka 430 grader om dagen og falder til cirka -180 om natten. Nogle kratere nær polerne ser aldrig Solen, og radar og sonden MESSENGER fandt tegn på is der.
+Mariner 10 made the first close pictures in 1974 and 1975. MESSENGER was the first craft in orbit, from 2011 to 2015.	Mariner 10 tog de første nære billeder i 1974 og 1975. MESSENGER var det første fartøj i kredsløb, fra 2011 til 2015.
+Gravity	Tyngde
+Year	År
+Air pressure	Lufttryk
+none that matters	intet af betydning
+Venus	Venus
+The hottest ground of all planets	Den varmeste jord af alle planeter
+Venus is almost as large as the Earth. Its thick carbon dioxide air holds heat so well that the ground stays near 464 degrees Celsius, day and night, from the equator to the poles.	Venus er næsten lige så stor som Jorden. Dens tykke luft af kuldioxid holder så godt på varmen, at jorden er omkring 464 grader dag og nat, fra ækvator til polerne.
+The pressure on the ground is 92 times that of the Earth. It equals the pressure about 900 metres below the sea.	Trykket ved jorden er 92 gange Jordens. Det svarer til trykket cirka 900 meter nede i havet.
+Venera 7 sent the first data from the surface of another planet in December 1970. Venera 13 worked there for 127 minutes in 1982.	Venera 7 sendte i december 1970 de første data fra en anden planets overflade. Venera 13 arbejdede der i 127 minutter i 1982.
+92 bar	# bar
+Ground temperature	Jordens temperatur
+Home, and the deepest well on the way	Hjemme, og den dybeste brønd på vejen
+The Earth is the only place we know where a person can live without a suit. A thin layer of air gives pressure, oxygen and warmth, and stops most radiation.	Jorden er det eneste sted, vi kender, hvor et menneske kan leve uden dragt. Et tyndt lag luft giver tryk, ilt og varme og stopper det meste af strålingen.
+It is also the hardest place to leave. A ship needs about 7.8 km/s to stay in a low orbit. Air drag and gravity on the way up cost about 1.5 km/s more.	Den er også det sværeste sted at forlade. Et skib skal bruge cirka 7,8 km/s for at blive i et lavt kredsløb. Luft og tyngde på vejen op koster cirka 1,5 km/s mere.
+In this game a flight reaches Earth orbit at 185 km. The air on the way back begins to matter at 122 km.	I spillet når en flyvning kredsløb i 185 km. På vejen tilbage begynder luften at betyde noget i 122 km.
+You have flown the way home. The capsule enters at about 11 km/s and the air takes almost all of that speed away. The parachutes only take the last 100 m/s.	Du har fløjet vejen hjem. Kapslen kommer ind med cirka 11 km/s, og luften tager næsten al den fart. Faldskærmene tager kun de sidste 100 m/s.
+Escape speed	Undvigelsesfart
+11.2 km/s	# km/s
+Three days away and four billion years old	Tre dage væk og fire milliarder år gammel
+The Moon has one sixth of the gravity of the Earth and no air. The sky is black by day, shadows are hard, and sound does not travel.	Månen har en sjettedel af Jordens tyngde og ingen luft. Himlen er sort om dagen, skyggerne er skarpe, og lyd bevæger sig ikke.
+At the equator the ground reaches about 120 degrees Celsius at noon and falls to about -170 before sunrise. One day, from sunrise to sunrise, lasts 29.5 Earth days.	Ved ækvator når jorden cirka 120 grader ved middag og falder til cirka -170 før solopgang. Et døgn, fra solopgang til solopgang, varer 29,5 jorddøgn.
+The same side always faces the Earth, because the Moon turns once for each trip around us.	Den samme side vender altid mod Jorden, fordi Månen drejer én gang, hver gang den går rundt om os.
+You have stood on the maria, the dark plains. They are old lava. The bright highlands are older still. Small impacts have ground the top few metres to a fine, sharp dust that sticks to everything.	Du har stået på de mørke sletter. De er gammel lava. De lyse højlande er endnu ældre. Små nedslag har malet de øverste meter til fint, skarpt støv, der sætter sig på alt.
+Water ice exists in craters near the poles that never see the Sun. None is expected at the landing site of this program, which lies far from the poles.	Der er is af vand i kratere nær polerne, som aldrig ser Solen. Der ventes ingen ved programmets landingssted, som ligger langt fra polerne.
+The far side has few dark plains, and its crust is thicker. The reason is still discussed.	Bagsiden har få mørke sletter, og dens skorpe er tykkere. Grunden diskuteres stadig.
+Average distance	Gennemsnitlig afstand
+Cold desert, thin air, one day like ours	Kold ørken, tynd luft, et døgn som vores
+Mars is half as wide as the Earth and has a little more than a third of its gravity. A day there, a sol, lasts 24 hours, 39 minutes and 35 seconds.	Mars er halvt så bred som Jorden og har lidt over en tredjedel af dens tyngde. Et døgn der, en sol, varer 24 timer, 39 minutter og 35 sekunder.
+The air is almost pure carbon dioxide at less than one hundredth of our pressure. It is too thin to breathe, and too thin to stop a heavy lander. It is still thick enough to burn one that arrives without a heat shield.	Luften er næsten ren kuldioxid ved under en hundrededel af vores tryk. Den er for tynd til at ånde og for tynd til at standse et tungt fartøj. Men den er tyk nok til at brænde et, der kommer uden varmeskjold.
+Water once ran there. Today it is found as ice at the poles and below the ground.	Der løb engang vand der. I dag findes det som is ved polerne og under jorden.
+Your flight plan shows the main difficulty. The Earth and Mars stand well for a cheap trip only once in about 780 days.	Din flyveplan viser den største vanskelighed. Jorden og Mars står kun godt til en billig rejse cirka én gang på 780 dage.
+From orbit the thin air shows as a pale line on the horizon. Around the setting Sun the sky turns blue, because the dust scatters blue light forward.	Fra kredsløb ses den tynde luft som en bleg linje i horisonten. Omkring den nedgående Sol bliver himlen blå, fordi støvet spreder blåt lys fremad.
+Average temperature	Gennemsnitlig temperatur
+about -60 C	cirka # C
+687 Earth days, 669 sols	# jorddøgn, # sol
+What was left over	Det, der blev til overs
+Find an old signal on the Moon	Find et gammelt signal på Månen
+Asteroids are building material from the time when the planets formed. Most of them move between Mars and Jupiter. All of them together have only about 3 % of the mass of the Moon.	Asteroider er byggemateriale fra dengang, planeterne blev til. De fleste bevæger sig mellem Mars og Jupiter. Tilsammen har de kun cirka 3 % af Månens masse.
+They are far apart. A ship that crosses the belt will most likely see none.	Der er langt imellem dem. Et skib, der krydser bæltet, ser højst sandsynligt ingen.
+NEAR Shoemaker made the first landing on an asteroid, 433 Eros, in February 2001. Hayabusa brought the first grains home from Itokawa in 2010. OSIRIS-REx returned 121.6 grams from Bennu in September 2023.	NEAR Shoemaker lavede den første landing på en asteroide, 433 Eros, i februar 2001. Hayabusa bragte de første korn hjem fra Itokawa i 2010. OSIRIS-REx kom hjem med 121,6 gram fra Bennu i september 2023.
+Small ones reach the ground as meteorites. They are the cheapest samples of other worlds that we have.	Små stykker når jorden som meteoritter. De er de billigste prøver fra andre verdener, vi har.
+Nobody flies in a straight line	Ingen flyver i en lige linje
+A ship between two worlds is in orbit around the Sun all the time. It does not aim at Mars. It aims at the point where Mars will be.	Et skib mellem to verdener er hele tiden i bane om Solen. Det sigter ikke mod Mars. Det sigter mod det punkt, hvor Mars vil være.
+The cheapest path touches the orbit of departure at one end and the orbit of arrival at the other. Walter Hohmann described it in 1925. To Mars it takes about 259 days.	Den billigste bane rører afgangens bane i den ene ende og ankomstens i den anden. Walter Hohmann beskrev den i 1925. Til Mars tager den cirka 259 dage.
+The operations center of this game uses the real positions of both planets and solves the path between them for each pair of dates. Close to a planet it counts only the gravity of that planet. It is an approximation, not a full calculation with all bodies.	Spillets operationscenter bruger begge planeters rigtige positioner og beregner banen mellem dem for hvert par datoer. Tæt på en planet tæller kun dens egen tyngde. Det er en tilnærmelse, ikke en fuld beregning med alle legemer.
+What a machine must survive	Det, en maskine skal overleve
+Land safely on the Moon	Land sikkert på Månen
+Each world breaks machines in its own way. On the Moon it is dust, vacuum and the long change between heat and cold. On Venus it is heat and pressure. On Mars it is cold and fine dust on the solar panels.	Hver verden ødelægger maskiner på sin egen måde. På Månen er det støv, vakuum og det lange skift mellem varme og kulde. På Venus er det varme og tryk. På Mars er det kulde og fint støv på solpanelerne.
+Without air, a machine can lose heat only by touching the ground or by radiating it away. A motor that would cool itself on the Earth can overheat in the vacuum.	Uden luft kan en maskine kun afgive varme ved at røre jorden eller ved at stråle den væk. En motor, der køler sig selv på Jorden, kan blive for varm i vakuum.
+The game applies this to your lander and to the base. Hull temperature moves toward 110 degrees in sunlight and toward -120 in shadow. Dust on the solar arrays costs power until someone cleans it.	Spillet bruger det på dit fartøj og på basen. Skrogets temperatur går mod 110 grader i sollys og mod -120 i skygge. Støv på solpanelerne koster strøm, til nogen renser dem.
+Two numbers decide how you land	To tal afgør, hvordan du lander
+Gravity decides how much thrust a lander needs. Air decides whether a parachute can help.	Tyngden afgør, hvor meget kraft et fartøj skal bruge. Luften afgør, om en faldskærm kan hjælpe.
+On the Earth a capsule needs only a heat shield and parachutes. On the Moon there is nothing to push against, so an engine must do all the work. Mars is between the two and combines the difficulties of both.	På Jorden kræver en kapsel kun varmeskjold og faldskærme. På Månen er der intet at bremse mod, så en motor må gøre det hele. Mars ligger imellem og har begge steders vanskeligheder.
+The descent engine of your lander gives 45,000 newtons. On the Moon that lifts a craft of 27 tonnes. On Mars the same engine would lift only 12 tonnes.	Dit fartøjs landingsmotor giver 45.000 newton. På Månen løfter det et fartøj på 27 ton. På Mars ville samme motor kun løfte 12 ton.
+1.62 m/s2, no air	# m/s2, ingen luft
+Two stages, two people, no spare parts	To trin, to mennesker, ingen reservedele
+The lander has two stages. The lower one carries the descent engine, its tanks, the legs and most supplies. It stays on the Moon. The upper one holds the crew, the computer and the ascent engine.	Fartøjet har to trin. Det nederste bærer landingsmotoren, dens tanke, benene og de fleste forsyninger. Det bliver på Månen. Det øverste rummer besætningen, computeren og startmotoren.
+The layout follows the Apollo Lunar Module, which landed people on the Moon six times between July 1969 and December 1972.	Indretningen følger Apollos månelandingsfartøj, som landede mennesker på Månen seks gange mellem juli 1969 og december 1972.
+Aether9 is a program of an alternate history. The name, the markings and the crew are fictional.	Aether9 er et program i en alternativ historie. Navnet, mærkerne og besætningen er opfundet.
+Its systems are simulated one by one: fuel, power, oxygen, heat, thrusters and computer. If one of them stops, the others feel it.	Systemerne simuleres ét for ét: brændstof, strøm, ilt, varme, styredyser og computer. Standser ét, mærker de andre det.
+Empty mass	Tom masse
+Descent fuel, full	Brændstof til nedstigning, fuldt
+Descent engine	Landingsmotor
+Specific impulse	Specifik impuls
+One to come down, one to go home	En til at komme ned, en til at komme hjem
+The descent engine can be throttled from 10 to 100 percent. It arms only when MAIN BUS B has power and the DESCENT ENGINE ARM switch is set.	Landingsmotoren kan reguleres fra 10 til 100 procent. Den kan kun gøres klar, når MAIN BUS B har strøm, og kontakten DESCENT ENGINE ARM er slået til.
+The real descent engine also burned Aerozine 50 with nitrogen tetroxide. The two liquids ignite when they touch, so no igniter can fail.	Den rigtige landingsmotor brændte også Aerozine 50 med nitrogentetroxid. De to væsker antændes, når de mødes, så ingen tænding kan svigte.
+The ascent engine has one level of thrust and starts once. There is no second way off the Moon.	Startmotoren har én styrke og starter én gang. Der er ingen anden vej væk fra Månen.
+On your climb it burned about as long as a real one: a little over seven minutes from the ground to orbit.	På din opstigning brændte den omtrent lige så længe som en rigtig: lidt over syv minutter fra jorden til kredsløb.
+Ascent	Opstigning
+Lowest throttle	Laveste gas
+Seconds, not kilograms	Sekunder, ikke kilo
+The gauge shows kilograms, but a pilot thinks in seconds. The LOW FUEL light comes on when the tanks hold enough for 90 seconds at 30 percent thrust.	Måleren viser kilo, men en pilot tænker i sekunder. Lampen LOW FUEL tænder, når tankene rækker til 90 sekunder ved 30 procents kraft.
+Fuel moves in the tanks. A hard turn makes it slosh, and the ship answers a moment later. Smooth hands save fuel twice.	Brændstoffet bevæger sig i tankene. Et hårdt sving får det til at skvulpe, og skibet svarer et øjeblik senere. Rolige hænder sparer to gange.
+Apollo 11 landed with propellant for well under a minute of hover left. The crew had flown past a field of boulders.	Apollo 11 landede med brændstof til klart under et minuts svævning. Besætningen havde fløjet forbi en mark af store sten.
+Your ship has reported low fuel. At that point only two decisions are good: land at once, or abort. Hovering takes the fuel that both of them need.	Dit skib har meldt om lavt brændstof. Da er kun to beslutninger gode: land straks, eller afbryd. At svæve bruger det brændstof, som begge kræver.
+Two buses, one battery	To skinner, ét batteri
+Two main buses share the load. MAIN BUS A feeds the computer, the landing radar and the displays. MAIN BUS B feeds the engine arming circuit, the thruster valves and the oxygen pump.	To hovedskinner deler belastningen. MAIN BUS A forsyner computeren, landingsradaren og skærmene. MAIN BUS B forsyner motorens klargøring, styredysernes ventiler og iltpumpen.
+If bus A fails you still have thrust, but no numbers. If bus B fails you still have numbers, but no thrust and no fresh oxygen. The cabin air then loses quality in a few minutes, not at once.	Svigter skinne A, har du kraft, men ingen tal. Svigter skinne B, har du tal, men ingen kraft og ingen frisk ilt. Luften i kabinen bliver så dårligere på nogle minutter, ikke med det samme.
+First action after a failure: open the breaker of the dead bus, wait, close it. If it holds, restart the program on the computer.	Første handling efter en fejl: åbn den døde skinnes afbryder, vent, luk den. Holder den, så start programmet på computeren igen.
+On Apollo 13, in April 1970, an oxygen tank failed and the fuel cells of the command ship died. The crew lived on the batteries of the lander for almost four days.	På Apollo 13 i april 1970 svigtede en ilttank, og kommandoskibets brændselsceller døde. Besætningen levede på landingsfartøjets batterier i næsten fire dage.
+Bus A has failed on one of your flights. The breaker protects the wires, not the computer: it opens before a wire can burn.	Skinne A har svigtet på en af dine flyvninger. Afbryderen beskytter ledningerne, ikke computeren: den åbner, før en ledning kan brænde.
+Bus B has failed on one of your flights. That is the more dangerous one: the oxygen pump stops with it.	Skinne B har svigtet på en af dine flyvninger. Det er den farligste: iltpumpen standser med den.
+22,000 Wh	# Wh
+Bus A	Skinne A
+950 W, and 320 W for the radar	# W og # W til radaren
+Bus B	Skinne B
+150 W, pump 180 W, arming 260 W	# W, pumpe # W, klargøring # W
+Each thruster quad	Hver gruppe styredyser
+Air, pressure and a fan that must not stop	Luft, tryk og en ventilator, der ikke må standse
+A pump on MAIN BUS B moves cabin air through the filter and adds oxygen from the tank. The fan noise you hear is this pump. If the sound stops, something is wrong.	En pumpe på MAIN BUS B fører kabinens luft gennem filtret og tilsætter ilt fra tanken. Lyden af ventilatoren er denne pumpe. Bliver der stille, er noget galt.
+A person uses about 0.84 kg of oxygen a day and breathes out about 1 kg of carbon dioxide. In a closed cabin the carbon dioxide becomes dangerous long before the oxygen runs out.	Et menneske bruger cirka 0,84 kg ilt om dagen og ånder cirka 1 kg kuldioxid ud. I en lukket kabine bliver kuldioxiden farlig, længe før ilten slipper op.
+The crew of Apollo 13 built an adapter from tape, plastic and a flight plan cover to fit square filters into a round opening.	Besætningen på Apollo 13 byggede en adapter af tape, plastik og omslaget fra en flyveplan, så firkantede filtre passede i en rund åbning.
+Your oxygen pump has stopped during a flight. Check the switch and MAIN BUS B before you open a visor.	Din iltpumpe er standset under en flyvning. Tjek kontakten og MAIN BUS B, før du åbner et visir.
+How long it lasts	Hvor længe den rækker
+The tank holds up to 22 kg. The figure to watch is not the tank but the hours that it lasts at the present use.	Tanken rummer op til 22 kg. Hold ikke øje med tanken, men med de timer, den rækker med det nuværende forbrug.
+The lunar lander of Apollo used pure oxygen at about one third of sea level pressure. At that low pressure the lungs receive as much oxygen as on the ground, and the cabin walls can be thin.	Apollos landingsfartøj brugte ren ilt ved cirka en tredjedel af trykket ved havets overflade. Ved det lave tryk får lungerne lige så meget ilt som på jorden, og kabinens vægge kan være tynde.
+A suit is a second, smaller ship. In this game its oxygen lasts 13 minutes, which is much less than the hours of a real suit. It keeps a walk tense without taking your evening.	En dragt er et andet, mindre skib. I spillet rækker dens ilt i 13 minutter, meget mindre end de timer, en rigtig dragt har. Det holder en gåtur spændende uden at tage hele din aften.
+The base makes its own oxygen when ISRU-04 works. The pages on lunar soil explain where it comes from.	Basen laver sin egen ilt, når ISRU-04 kører. Siderne om jorden forklarer, hvor den kommer fra.
+Tank	Tank
+Suit in the game	Dragten i spillet
+The hard part is getting rid of heat	Det svære er at komme af med varmen
+A spacecraft makes heat all the time, and a vacuum is a good insulator. Heat leaves only as infrared light from a radiator, or with water that turns to vapour outside.	Et rumskib laver varme hele tiden, og vakuum isolerer godt. Varme forsvinder kun som infrarødt lys fra en radiator eller med vand, der fordamper udenfor.
+The Apollo lander cooled itself with a sublimator: a thin layer of ice on a metal plate that turned to vapour in the vacuum.	Apollos landingsfartøj kølede sig med en sublimator: et tyndt lag is på en metalplade, der blev til damp i vakuum.
+In this game the hull moves toward 110 degrees in sunlight and toward -120 in shadow. The engine and the electronics add heat. The change is slow, so a warning gives you time.	I spillet går skroget mod 110 grader i sollys og mod -120 i skygge. Motoren og elektronikken tilfører varme. Det går langsomt, så en advarsel giver dig tid.
+Warning, hot	Advarsel, varm
+Warning, cold	Advarsel, kold
+A very small memory, and it landed	En meget lille hukommelse, og den landede
+The Apollo Guidance Computer had 2,048 words of working memory and 36,864 words of fixed memory. The fixed part was woven by hand from wire and small magnetic rings.	Apollos styrecomputer havde 2.048 ord arbejdshukommelse og 36.864 ord fast hukommelse. Den faste del blev vævet i hånden af tråd og små magnetringe.
+During the landing of Apollo 11 it showed the alarms 1202 and 1201. A radar switch gave it work that it did not need. It dropped the less important jobs and kept flying the ship.	Under landingen med Apollo 11 viste den alarmerne 1202 og 1201. En radarkontakt gav den arbejde, den ikke behøvede. Den droppede de mindre vigtige opgaver og fløj videre.
+Your keyboard works in the same way. VERB says what to do, NOUN says with what. Program 63 brakes, 64 shows the landing site, 66 lets you fly by hand.	Dit tastatur virker på samme måde. VERB siger, hvad der skal gøres, NOUN siger med hvad. Program 63 bremser, 64 viser landingsstedet, 66 lader dig flyve selv.
+The computer estimates height from its own sensors. The radar measures it. If they differ near the ground and the radar is steady, trust the radar.	Computeren skønner højden med sine egne følere. Radaren måler den. Er de uenige nær jorden, og er radaren rolig, så stol på radaren.
+Working memory	Arbejdshukommelse
+2,048 words	# ord
+Fixed memory	Fast hukommelse
+Clock	Klokke
+about 1 MHz	cirka # MHz
+Where am I, and how do I know	Hvor er jeg, og hvordan ved jeg det
+Gyros keep a platform still while the ship turns around it. Accelerometers on the platform feel every push. A computer adds the pushes up and knows speed and place, without any view outside.	Gyroer holder en platform stille, mens skibet drejer om den. Accelerometre på platformen mærker hvert skub. En computer lægger dem sammen og kender fart og sted uden at se ud.
+Small errors grow with time. So the crew measures stars, and stations on the Earth measure the radio signal.	Små fejl vokser med tiden. Derfor måler besætningen stjerner, og stationer på Jorden måler radiosignalet.
+The attitude ball shows where the ship points, not where it goes. Over the Moon a ship can point down and still climb.	Kuglen viser, hvor skibet peger, ikke hvor det flyver hen. Over Månen kan et skib pege ned og stadig stige.
+You have solved several problems in the operations center. Real navigators check a computer in the same way: with a second method and a rough number in the head.	Du har løst flere opgaver i operationscentret. Rigtige navigatører kontrollerer en computer på samme måde: med en anden metode og et groft tal i hovedet.
+Light is fast, and still too slow	Lyset er hurtigt og alligevel for langsomt
+Radio moves at the speed of light. A question to the Moon and its answer need about 2.6 seconds. To Mars the same takes between 6 and 45 minutes.	Radio bevæger sig med lysets fart. Et spørgsmål til Månen og dets svar tager cirka 2,6 sekunder. Til Mars tager det samme mellem 6 og 45 minutter.
+A signal goes in a straight line. Behind the Moon there is no contact with the Earth, unless a relay satellite stands at the right place.	Et signal går i en lige linje. Bag Månen er der ingen kontakt med Jorden, medmindre en relæsatellit står det rigtige sted.
+Queqiao was the first relay satellite for the far side. It was launched in May 2018 for the lander Chang'e 4.	Queqiao var den første relæsatellit til bagsiden. Den blev sendt op i maj 2018 til landingsfartøjet Chang'e 4.
+Houston answers in this game with the real delay for the Moon. If the link is lost, nobody answers.	Houston svarer i spillet med den rigtige forsinkelse til Månen. Er forbindelsen væk, svarer ingen.
+Your own relay satellite has passed its test. Without it, a crew on the far side would be alone.	Din egen relæsatellit har bestået sin prøve. Uden den ville en besætning på bagsiden være alene.
+Sixteen small engines hold you upright	Seksten små motorer holder dig oprejst
+Four groups of four small engines turn and move the ship. The valves of each group have a switch and take 40 watts from MAIN BUS B.	Fire grupper med fire små motorer drejer og flytter skibet. Hver gruppes ventiler har en kontakt og bruger 40 watt fra MAIN BUS B.
+In a vacuum nothing stops a turn by itself. Each turn needs two pushes: one to start and one to stop.	I vakuum standser intet en drejning af sig selv. Hver drejning kræver to skub: ét til at starte og ét til at standse.
+If one group leaks, close it. The ship keeps control with three, but it answers more slowly. Below 15 percent of thruster fuel the pressure falls and you lose about half of the control.	Lækker en gruppe, så luk den. Skibet kan styres med tre, men svarer langsommere. Under 15 procent brændstof til styredyserne falder trykket, og du mister cirka halvdelen af styringen.
+Fastest turn	Hurtigste drejning
+14 degrees a second	# grader i sekundet
+Fifteen kilometres down, 1.7 km/s to lose	Femten kilometer ned, 1,7 km/s skal væk
+Powered descent has three parts. Braking takes away the orbital speed. Approach tips the ship upright so that you see the site. Landing is yours.	Den motordrevne nedstigning har tre dele. Bremsningen fjerner farten fra kredsløbet. Tilnærmelsen rejser skibet op, så du ser stedet. Landingen er din.
+The feet carry probes 1.7 metres long. When one touches, CONTACT LIGHT comes on. Then stop the engine.	Fødderne har følere på 1,7 meter. Når en rører, tænder CONTACT LIGHT. Stands så motoren.
+A landing counts as safe below 3 m/s down, 1.5 m/s sideways and 12 degrees of tilt. Your record is shown below.	En landing er sikker under 3 m/s nedad, 1,5 m/s sidelæns og 12 graders hældning. Dine tal står nedenfor.
+Neil Armstrong touched down at about 0.5 m/s and drifted slightly to the left.	Neil Armstrong satte ned med cirka 0,5 m/s og gled lidt mod venstre.
+Start of braking	Bremsningen begynder
+3 m/s, 1.5 m/s, 12 degrees	# m/s, # m/s, # grader
+Two ships, 45 centimetres of room	To skibe, 45 centimeters plads
+Dock with another ship	Kobl til et andet skib
+In orbit you cannot catch a ship ahead of you by speeding up. More speed lifts you to a higher and slower orbit. To catch up, you first go lower.	I kredsløb kan du ikke indhente et skib foran dig ved at sætte farten op. Mere fart løfter dig til en højere og langsommere bane. For at indhente det skal du først lavere ned.
+Neil Armstrong and David Scott made the first docking on 16 March 1966 with Gemini 8. A stuck thruster then made the ship spin, and they had to come home early.	Neil Armstrong og David Scott lavede den første sammenkobling den 16. marts 1966 med Gemini 8. En styredyse satte sig fast og fik skibet til at rotere, og de måtte hjem før tid.
+Your limits are 0.45 m/s and 0.45 metres off center. For the parts of a large ship in lunar orbit the limits are tighter: 0.15 m/s and 0.12 metres.	Dine grænser er 0,45 m/s og 0,45 meter fra midten. For delene af et stort skib i kredsløb om Månen er de strengere: 0,15 m/s og 0,12 meter.
+Limit, ships	Grænse, skibe
+Limit, large pieces	Grænse, store dele
+Read this before you need it	Læs det, før du får brug for det
+MASTER ALARM: press it once to silence the sound, then read the panel. The light stays until the cause is gone.	MASTER ALARM: tryk én gang for at slukke lyden, og læs så panelet. Lampen lyser, til årsagen er væk.
+Cabin pressure falls: close the visors first. Look for the leak after that.	Trykket i kabinen falder: luk visirerne først. Led efter lækken bagefter.
+Main bus dead: open its breaker, wait, close it. Restart the computer program.	Hovedskinne død: åbn dens afbryder, vent, luk den. Start computerens program igen.
+Program alarm 1202: the computer has too much to do. Watch the numbers. If they still move, keep flying.	Programalarm 1202: computeren har for meget at lave. Hold øje med tallene. Bevæger de sig stadig, så flyv videre.
+Low fuel: land at once or abort. Do not hover.	Lavt brændstof: land straks, eller afbryd. Svæv ikke.
+Radar lost: use the window and the estimate of the computer, and come down more slowly.	Radar væk: brug vinduet og computerens skøn, og gå langsommere ned.
+Thruster leak: close the switch of that quad.	Lækage ved styredyser: luk den gruppes kontakt.
+A ship that never lands	Et skib, der aldrig lander
+Bring the first piece of ITV-01 to lunar orbit	Bring den første del af ITV-01 i kredsløb om Månen
+ITV-01 stays in space. It carries a crew from lunar orbit to Mars orbit and back, and a separate craft lands. A ship of 128 metres could never survive the air of Mars.	ITV-01 bliver i rummet. Det bærer en besætning fra kredsløb om Månen til kredsløb om Mars og hjem igen, og et andet fartøj lander. Et skib på 128 meter kunne aldrig overleve Mars' luft.
+It has two kinds of engine. Two methane engines make a few strong burns near a world. Twenty electric thrusters push very gently for months.	Det har to slags motorer. To metanmotorer laver få, kraftige forbrændinger nær en verden. Tyve elektriske dyser skubber meget blidt i månedsvis.
+The electric push is far too weak to feel. At 459 tonnes it adds about 16 metres a second each day. In months that becomes several kilometres a second.	Det elektriske skub er alt for svagt til at mærke. Ved 459 ton giver det cirka 16 meter i sekundet hver dag. På måneder bliver det til flere kilometer i sekundet.
+NASA studied ships of this kind and published masses and drawings. None has been built, and no agency has decided to build one.	NASA har undersøgt skibe af denne slags og offentliggjort masser og tegninger. Intet er bygget, og ingen organisation har besluttet at bygge et.
+The ship, its yard and its crew belong to the story of Aether9.	Skibet, værftet og besætningen hører til historien i Aether9.
+All eight pieces are joined. The reactor stays cold until departure, and its shield protects only a cone. Everything the crew uses is inside that cone.	Alle otte dele er samlet. Reaktoren er kold indtil afgang, og dens skjold beskytter kun en kegle. Alt, besætningen bruger, er inde i den kegle.
+Length	Længde
+Mass with full tanks	Masse med fulde tanke
+Electric power	Elektrisk effekt
+1.9 MW	# MW
+Radiator, both faces	Radiator, begge sider
+Four megawatts to throw away	Fire megawatt, der skal væk
+Join the generators and radiators of ITV-01	Saml generatorer og radiatorer på ITV-01
+A heat engine turns only part of its heat into power. The rest must leave the ship, and in space it can leave only as infrared light.	En varmemaskine gør kun en del af sin varme til strøm. Resten skal ud af skibet, og i rummet kan den kun forsvinde som infrarødt lys.
+ITV-01 makes 2 megawatts of electricity and about 4 megawatts of waste heat. That is why it carries 1,600 square metres of radiator panel, with both faces in use. They are the largest thing on the ship.	ITV-01 laver 2 megawatt strøm og cirka 4 megawatt spildvarme. Derfor har det 1.600 kvadratmeter radiatorpanel med begge sider i brug. Det er det største på skibet.
+A radiator at twice the absolute temperature gives off sixteen times as much heat. So designers want them hot.	En radiator ved dobbelt absolut temperatur afgiver seksten gange så meget varme. Derfor vil man have dem varme.
+Orbits	Baner
+To stay up is to fall and miss	At blive oppe er at falde og ramme ved siden af
+A ship in orbit falls all the time. It moves sideways so fast that the ground curves away as quickly as the ship drops.	Et skib i kredsløb falder hele tiden. Det bevæger sig så hurtigt til siden, at jorden krummer væk lige så hurtigt, som skibet falder.
+A low orbit is fast and short. A high orbit is slow and long. Johannes Kepler found the rules between 1609 and 1619 from old measurements of Mars. Isaac Newton explained them in 1687.	En lav bane er hurtig og kort. En høj bane er langsom og lang. Johannes Kepler fandt reglerne mellem 1609 og 1619 ud fra gamle målinger af Mars. Isaac Newton forklarede dem i 1687.
+A burn changes the height on the opposite side of the orbit most. To raise the whole orbit you need two burns.	En forbrænding ændrer mest højden på den modsatte side af banen. For at hæve hele banen skal der to til.
+You have flown a ship to orbit. Notice that most of the fuel went into sideways speed, not into height.	Du har fløjet et skib i kredsløb. Læg mærke til, at det meste af brændstoffet gik til fart sidelæns, ikke til højde.
+Low Earth orbit	Lavt kredsløb om Jorden
+7.8 km/s, about 90 minutes	# km/s, cirka # minutter
+Low lunar orbit	Lavt kredsløb om Månen
+1.6 km/s, about 2 hours	# km/s, cirka # timer
+Three sentences run the whole ship	Tre sætninger styrer hele skibet
+A ship keeps its speed and direction until something pushes it. There is no road, no air and no friction to slow it.	Et skib beholder fart og retning, til noget skubber til det. Der er ingen vej, ingen luft og ingen friktion til at bremse det.
+Force equals mass times acceleration. The lander becomes lighter as it burns fuel, so the same throttle pushes it harder at the end than at the start.	Kraft er masse gange acceleration. Fartøjet bliver lettere, mens det bruger brændstof, så den samme gas skubber hårdere til sidst end i begyndelsen.
+Each push has an equal push in the other direction. The engine throws gas down, and the gas pushes the ship up. The gas needs no ground and no air for that.	Hvert skub har et lige så stort skub den anden vej. Motoren kaster gas ned, og gassen skubber skibet op. Det kræver hverken jord eller luft.
+The game calculates your lander exactly in this way, 60 times a second or more. A tilt to the left moves you left, because the engine then pushes left. Only the opposite tilt stops you.	Spillet beregner dit fartøj præcis sådan, 60 gange i sekundet eller mere. Hælder du til venstre, flyver du til venstre, fordi motoren skubber den vej. Kun den modsatte hældning standser dig.
+The real price list of space	Rummets rigtige prisliste
+Delta-v is the sum of all changes of speed that a ship can make with its fuel. Distance matters little in space. Speed is what you pay for.	Delta-v er summen af alle de fartændringer, et skib kan lave med sit brændstof. Afstand betyder lidt i rummet. Det er fart, du betaler for.
+The rocket equation of Konstantin Tsiolkovsky, 1903, says how much you have: exhaust speed times the logarithm of full mass divided by empty mass.	Konstantin Tsiolkovskijs raketligning fra 1903 siger, hvor meget du har: udstødningens fart gange logaritmen af fuld masse divideret med tom masse.
+The logarithm is the hard part. Twice the fuel does not give twice the speed.	Logaritmen er det svære. Dobbelt så meget brændstof giver ikke dobbelt så meget fart.
+The operations center lets you work this out by hand. The planner checks your result against the same equation that flies the ships.	I operationscentret kan du regne det ud i hånden. Planlæggeren kontrollerer dit resultat med den samme ligning, som flyver skibene.
+Ground to Earth orbit	Fra jorden til kredsløb om Jorden
+about 9.4 km/s	cirka # km/s
+Earth orbit to the Moon	Fra Jordens kredsløb til Månen
+Into lunar orbit	Ind i kredsløb om Månen
+0.8 to 0.9 km/s	# til # km/s
+Lunar orbit to the ground	Fra Månens kredsløb til jorden
+Strong and thirsty, or weak and patient	Stærk og tørstig eller svag og tålmodig
+Specific impulse says how many seconds one kilogram of fuel can hold up its own weight on the Earth. A larger number means less fuel for the same work.	Specifik impuls siger, hvor mange sekunder et kilo brændstof kan holde sin egen vægt oppe på Jorden. Et større tal betyder mindre brændstof til det samme arbejde.
+Chemical engines are strong and stop at about 450 seconds. Electric thrusters reach thousands of seconds, but their push is as small as the weight of a few sheets of paper up to a few kilograms.	Kemiske motorer er stærke og standser ved cirka 450 sekunder. Elektriske dyser når tusinder af sekunder, men deres skub svarer til vægten af nogle ark papir op til nogle få kilo.
+Deep Space 1 proved an ion engine on a long flight from 1998 to 2001. Dawn used the same kind of engine to orbit two worlds, Vesta and Ceres.	Deep Space 1 prøvede en ionmotor på en lang flyvning fra 1998 til 2001. Dawn brugte samme slags motor til at gå i kredsløb om to verdener, Vesta og Ceres.
+The thrusters of ITV-01 are modelled at 2,600 seconds. All twenty together push with 84 newtons, about the weight of a child's bicycle.	ITV-01's dyser regnes med 2.600 sekunder. Alle tyve skubber tilsammen med 84 newton, omtrent vægten af en børnecykel.
+Lander, both stages	Landingsfartøj, begge trin
+Methane and oxygen	Metan og ilt
+about 360 s	cirka # s
+Hydrogen and oxygen	Brint og ilt
+Electric, Hall type	Elektrisk, Hall-type
+The danger nobody can feel	Faren, ingen kan mærke
+Spend a minute outside on the Moon	Vær et minut udenfor på Månen
+Two kinds matter. Particles from the Sun arrive in storms that last hours or days. Cosmic rays from far away arrive all the time, and thin walls hardly stop them.	To slags betyder noget. Partikler fra Solen kommer i storme, der varer timer eller dage. Kosmisk stråling langt borte fra kommer hele tiden, og tynde vægge standser den næsten ikke.
+Water and plastic protect better than metal of the same weight, because they contain much hydrogen. Loose soil works too, if there is enough of it.	Vand og plast beskytter bedre end metal af samme vægt, fordi de rummer meget brint. Løs jord virker også, hvis der er nok af den.
+Curiosity measured 1.8 millisieverts a day on the way to Mars and about 0.64 on the ground there. People on the Earth receive about 2.4 in a whole year from nature.	Curiosity målte 1,8 millisievert om dagen på vejen til Mars og cirka 0,64 på overfladen. Mennesker på Jorden får cirka 2,4 på et helt år fra naturen.
+A strong solar storm in August 1972 fell between the flights of Apollo 16 and 17. No crew was on the way.	En kraftig solstorm i august 1972 faldt mellem Apollo 16 og 17. Ingen besætning var undervejs.
+The storm shelter of ITV-01 lies in the middle of the habitat, inside the water tanks. The water is needed anyway. Here it also saves lives.	Stormlyet i ITV-01 ligger midt i beboelsen, inde mellem vandtankene. Vandet er nødvendigt alligevel. Her redder det også liv.
+Three ways for heat to move, and one is missing	Varme bevæger sig på tre måder, og én mangler
+Heat moves by touch, by moving air or water, and by radiation. In a vacuum the second way does not exist.	Varme bevæger sig ved berøring, med luft eller vand i bevægelse og ved stråling. I vakuum findes den anden måde ikke.
+Hot things radiate much more than cold ones: with the fourth power of the absolute temperature. Shiny gold foil radiates and absorbs little. That is why landers wear it.	Varme ting stråler meget mere end kolde: med den fjerde potens af den absolutte temperatur. Blank guldfolie stråler og optager kun lidt. Derfor er landingsfartøjer klædt i den.
+When a capsule meets the air at 11 km/s, the heat does not come from rubbing. The air in front cannot move away, is pressed together, and becomes hotter than the surface of the Sun.	Når en kapsel møder luften med 11 km/s, kommer varmen ikke fra gnidning. Luften foran kan ikke nå væk, presses sammen og bliver varmere end Solens overflade.
+A heat shield of the Apollo type burns away slowly on purpose. The burnt layer carries the heat with it.	Et varmeskjold som Apollos brænder langsomt væk med vilje. Det brændte lag tager varmen med sig.
+Machines that remember, and what hurts them	Maskiner, der husker, og det, der skader dem
+Start a dark cockpit by hand, or lose a main bus	Start et mørkt cockpit i hånden, eller mist en hovedskinne
+Every computer needs steady voltage. If it falls for a moment, the machine may not break, but it can forget what it was doing.	Alle computere kræver jævn spænding. Falder den et øjeblik, går maskinen måske ikke i stykker, men den kan glemme, hvad den var i gang med.
+Cosmic rays can change a single bit in a memory chip. Spacecraft store important numbers more than once and compare them.	Kosmisk stråling kan ændre en enkelt bit i en hukommelse. Rumskibe gemmer vigtige tal flere gange og sammenligner dem.
+The Apollo computer could restart in a moment and continue at the last safe point. That is why the alarms during the landing of Apollo 11 did not end the mission.	Apollos computer kunne starte igen på et øjeblik og fortsætte fra det sidste sikre punkt. Derfor stoppede alarmerne ikke landingen med Apollo 11.
+In this game the computer goes dark with MAIN BUS A. When power returns it starts again, and you must choose the program yourself.	I spillet slukker computeren sammen med MAIN BUS A. Når strømmen kommer igen, starter den, og du skal selv vælge program.
+Light, strong, and good at being cold	Let, stærk og god til kulde
+Build one part of the base, or bring a sample home	Byg en del af basen, eller bring en prøve hjem
+Aluminium is light and stays tough when it is very cold. Many steels become brittle. Titanium keeps its strength in heat. Ceramics stand great heat but break under a hard knock.	Aluminium er let og forbliver sejt i stærk kulde. Mange stål bliver sprøde. Titan beholder sin styrke i varme. Keramik tåler stor varme, men knækker ved et hårdt slag.
+In a vacuum, clean metal surfaces can stick together, oils evaporate, and dark plastics slowly fall apart in ultraviolet light.	I vakuum kan rene metalflader hæfte sig sammen, olier fordamper, og mørk plast går langsomt i stykker i ultraviolet lys.
+The thinnest walls of the Apollo lander were about 0.3 millimetres of aluminium. It was built only for places without air.	De tyndeste vægge i Apollos landingsfartøj var cirka 0,3 millimeter aluminium. Det var kun bygget til steder uden luft.
+MARS-ALLOY 01, THERMACERAM, LUNACELL and CARBOMATRIX are product names of the Aether9 story. They are not real materials and not new elements.	MARS-ALLOY 01, THERMACERAM, LUNACELL og CARBOMATRIX er produktnavne i historien om Aether9. De er ikke rigtige materialer og ikke nye grundstoffer.
+The body changes its mind about bones	Kroppen skifter mening om knogler
+Without weight, blood moves toward the head and the face swells. The balance organ sends wrong messages, and many people feel sick for the first two or three days.	Uden vægt flytter blodet sig mod hovedet, og ansigtet hæver. Balanceorganet sender forkerte beskeder, og mange bliver syge de første to eller tre dage.
+Muscles shrink. Bones that carry weight lose about 1 to 1.5 percent of their mineral each month without exercise. Crews train about two hours every day.	Muskler svinder. Knogler, der bærer vægt, mister cirka 1 til 1,5 procent mineral om måneden uden træning. Besætninger træner cirka to timer hver dag.
+Nobody knows yet what one sixth of a g, or 38 percent, does over years. No one has lived in it for much longer than three days.	Ingen ved endnu, hvad en sjettedel af tyngden eller 38 procent gør over år. Ingen har levet i det meget længere end tre dage.
+Doctor Okafor keeps the medical module of your base. He will tell you to drink more water.	Doktor Okafor passer basens lægemodul. Han vil sige, at du skal drikke mere vand.
+A stone is a very slow diary	En sten er en meget langsom dagbog
+Collect a sample on the Moon	Tag en prøve på Månen
+Geologists ask the same questions everywhere. What is it made of, how did it cool, what broke it, and what lies on top of what. The lower layer is usually the older one.	Geologer stiller de samme spørgsmål overalt. Hvad består den af, hvordan kølnede den, hvad knuste den, og hvad ligger oven på hvad. Det nederste lag er som regel det ældste.
+Large crystals mean slow cooling, deep down. Small crystals or glass mean fast cooling. Sharp edges mean a young break.	Store krystaller betyder langsom afkøling dybt nede. Små krystaller eller glas betyder hurtig afkøling. Skarpe kanter betyder et ungt brud.
+On the Moon the main tool of nature is the impact. On Mars wind and old water have worked too.	På Månen er nedslaget naturens vigtigste værktøj. På Mars har vind og gammelt vand også arbejdet.
+Your drill cores show layers. Each layer was once the surface.	Dine borekerner viser lag. Hvert lag var engang overfladen.
+What this campaign has flown	Det, denne kampagne har fløjet
+This page is written by your own flights. It shows the best grade of each mission in this campaign.	Denne side skrives af dine egne flyvninger. Den viser den bedste karakter for hver mission i kampagnen.
+What is asked of you now	Det, der ventes af dig nu
+The objective below comes from the flight or from the base, at this moment.	Målet nedenfor kommer fra flyvningen eller basen lige nu.
+First times	Første gang
+A first time happens once. The list keeps the ones that count for the program.	Første gang sker kun én gang. Listen gemmer dem, der tæller for programmet.
+From one beep to a rover with a helicopter	Fra et bip til en rover med helikopter
+4 October 1957: Sputnik 1, the first satellite. It sent a simple beep for three weeks.	4. oktober 1957: Sputnik 1, den første satellit. Den sendte et enkelt bip i tre uger.
+12 April 1961: Yuri Gagarin, the first person in space, one turn around the Earth in 108 minutes.	12. april 1961: Jurij Gagarin, det første menneske i rummet, én omgang om Jorden på 108 minutter.
+20 July 1969: Apollo 11. Neil Armstrong and Buzz Aldrin walk on the Moon while Michael Collins stays in orbit.	20. juli 1969: Apollo 11. Neil Armstrong og Buzz Aldrin går på Månen, mens Michael Collins er i kredsløb.
+20 July 1976: Viking 1 works on the surface of Mars.	20. juli 1976: Viking 1 arbejder på Mars' overflade.
+2 November 2000: the first crew moves into the International Space Station. People have lived in space without a break since then.	2. november 2000: den første besætning flytter ind på Den Internationale Rumstation. Siden da har der hele tiden boet mennesker i rummet.
+18 February 2021: Perseverance lands on Mars. Two months later its helicopter Ingenuity makes the first powered flight on another planet.	18. februar 2021: Perseverance lander på Mars. To måneder senere laver dens helikopter Ingenuity den første motorflyvning på en anden planet.
+The page Historical Missions in the main menu holds the longer archive, from 1957 to 2026.	Siden Historiske missioner i hovedmenuen rummer det længere arkiv fra 1957 til 2026.
+Your own flights belong to an alternate history. They borrow physics from the real one, not events.	Dine egne flyvninger hører til en alternativ historie. De låner fysikken fra den rigtige, ikke begivenhederne.
+The last lines of the logs	Logbøgernes sidste linjer
+Put one building into service, or visit Meridian Station	Sæt en bygning i drift, eller besøg Meridian-stationen
+These lines were written by the base and the station while you worked. The newest is first.	Linjerne blev skrevet af basen og stationen, mens du arbejdede. Den nyeste står først.
+Found, not given	Fundet, ikke givet
+Find something on the Moon	Find noget på Månen
+What you found is listed here. The signals are old machines of the story. The soil results use real analyses of Apollo 15 samples.	Det, du har fundet, står her. Signalerne er gamle maskiner fra historien. Resultaterne om jorden bruger rigtige analyser af prøver fra Apollo 15.
+What went wrong, and when	Hvad der gik galt og hvornår
+Something has to go wrong first	Noget skal gå galt først
+A program that hides its failures repeats them. This list is written when they happen, by the ship.	Et program, der skjuler sine fejl, gentager dem. Listen skrives af skibet, når de sker.
+You	Dig
+The program knows you by the name in your personnel file. Your rank comes from flights, not from points.	Programmet kender dig ved navnet i din personalemappe. Din rang kommer af flyvninger, ikke af point.
+One flew, one wrote	Den ene fløj, den anden skrev
+Complete the first career flight	Gennemfør den første karriereflyvning
+Thomas Marlow flew from 1957 to 1969. His daughter Nora wrote to him around each flight, from the age of 6 to 18. Her letters are in the main menu.	Thomas Marlow fløj fra 1957 til 1969. Hans datter Nora skrev til ham omkring hver flyvning, fra hun var 6 til 18 år. Hendes breve ligger i hovedmenuen.
+Role: test pilot, later commander. Qualification: rocket aircraft, capsules, the first landers.	Rolle: testpilot, senere kommandør. Uddannelse: raketfly, kapsler, de første landingsfartøjer.
+Personal note, scratched into a landing leg in 1969: an answer to the question of a child. You have read it where he left it.	Personlig note, ridset i et landingsben i 1969: et svar på et barns spørgsmål. Du har læst det, hvor han efterlod det.
+Ida	Ida
+Commander of the base	Basens kommandør
+Build the first building of the moonbase	Byg månebasens første bygning
+Granddaughter of Nora. In 2029 she commands the base on the Moon. Nora, now an old woman, writes to her.	Noras barnebarn. I 2029 leder hun basen på Månen. Nora, nu en gammel kvinde, skriver til hende.
+She keeps one habit of the family: she answers every letter.	Hun holder én familievane: hun svarer på hvert brev.
+Put the living quarters of the base into service	Sæt basens beboelse i drift
+Role: keeps power, air and machines of the base alive. She walks to a broken building and repairs it with the same spare parts that you use.	Rolle: holder basens strøm, luft og maskiner i live. Hun går hen til en ødelagt bygning og reparerer den med de samme reservedele, som du bruger.
+Qualification: power systems and pressure hulls. She labelled every valve of the base by hand.	Uddannelse: elsystemer og trykskrog. Hun har sat etiket på hver eneste ventil i basen i hånden.
+Personal log: "The printer has laid forty tonnes and still asks me if I am sure. I like that in a machine."	Personlig log: "Printeren har lagt fyrre ton og spørger stadig, om jeg er sikker. Det kan jeg lide ved en maskine."
+Put the medical module into service	Sæt lægemodulet i drift
+Role: health of the crew, and the oxygen in your suit when you stand near him.	Rolle: besætningens helbred og ilten i din dragt, når du står ved ham.
+Qualification: emergency medicine, space medicine.	Uddannelse: akutmedicin, rummedicin.
+Personal log: "Nobody has been ill for a week. I have started to look after the plants."	Personlig log: "Ingen har været syg i en uge. Jeg er begyndt at passe planterne."
+Put the research laboratory into service	Sæt forskningslaboratoriet i drift
+Role: walks the plain, reads the ground and adds science while you do other work.	Rolle: går på sletten, læser jorden og samler viden, mens du laver andet.
+Qualification: field geology, impact craters.	Uddannelse: feltgeologi, nedslagskratere.
+Personal log: "Eleven different greys so far. I have given them names."	Personlig log: "Elleve forskellige slags gråt indtil nu. Jeg har givet dem navne."
+Six people behind one radio	Seks mennesker bag én radio
+The flight director speaks for all. Behind him sit the chief engineer, flight dynamics, science, the doctor and communications. He passes a question on when someone else knows more.	Flyvelederen taler for alle. Bag ham sidder chefingeniøren, baneberegning, videnskab, lægen og kommunikation. Han sender et spørgsmål videre, når en anden ved mere.
+They answer from the instruments of your ship. If a value is not measured, they say so. They work without any internet connection.	De svarer ud fra dit skibs instrumenter. Er en værdi ikke målt, siger de det. De virker uden internet.
+Four names cover most of the ground	Fire navne dækker det meste af jorden
+Plagioclase is pale and holds aluminium and calcium. It built the first crust. Pyroxene is dark and holds iron and magnesium. Olivine is green and comes from deeper down.	Plagioklas er lys og rummer aluminium og kalcium. Den byggede den første skorpe. Pyroxen er mørk og rummer jern og magnesium. Olivin er grøn og kommer dybere nedefra.
+Ilmenite is black and holds iron, titanium and oxygen. It is the easiest mineral to take oxygen from, but the soil at our site has less than one percent of it.	Ilmenit er sort og rummer jern, titan og ilt. Det er det letteste mineral at hente ilt fra, men jorden her har under en procent af det.
+Three minerals were first found in the rocks of Apollo 11. One is called armalcolite, after Armstrong, Aldrin and Collins.	Tre mineraler blev først fundet i sten fra Apollo 11. Et hedder armalcolit efter Armstrong, Aldrin og Collins.
+Every stone needs a place and a time	Hver sten kræver et sted og et tidspunkt
+A stone without a note of where it lay is only a stone. Crews photograph it first, then lift it, then number it.	En sten uden en note om, hvor den lå, er bare en sten. Besætninger fotograferer den først, løfter den så og giver den et nummer.
+The six Apollo landings brought home 382 kilograms. Part of it stayed sealed for fifty years, for instruments that did not exist at the time.	De seks Apollo-landinger bragte 382 kilo hjem. En del forblev forseglet i halvtreds år til instrumenter, der ikke fandtes dengang.
+The sites in this game are invented. Their chemistry is not: it uses real analyses of Apollo 15 samples.	Stederne i spillet er opfundet. Deres kemi er ikke: den bruger rigtige analyser af prøver fra Apollo 15.
+What the soil is made of	Det, jorden består af
+Bring a drill core to the laboratory	Bring en borekerne til laboratoriet
+Lunar soil is mostly oxides. Silicon dioxide makes up almost half. The rest is mainly aluminium, iron, calcium and magnesium, each bound to oxygen.	Månejord er mest oxider. Siliciumdioxid udgør næsten halvdelen. Resten er mest aluminium, jern, kalcium og magnesium, alt sammen bundet til ilt.
+By weight, 40 to 45 percent of the soil is oxygen. No one can breathe it before the bond is broken, and breaking it takes much power.	Efter vægt er 40 til 45 procent af jorden ilt. Ingen kan ånde den, før bindingen er brudt, og det kræver megen strøm.
+Real soil 15471 from Apollo 15 is drawn on the left.	Rigtig jord, prøve 15471 fra Apollo 15, er tegnet til venstre.
+Three ways, all of them hungry	Tre måder, alle sultne
+Put the resource plant into service	Sæt ressourceanlægget i drift
+Hydrogen takes oxygen from ilmenite and makes water. It is the gentle way, and it needs the right mineral.	Brint trækker ilt ud af ilmenit og danner vand. Det er den blide måde, og den kræver det rigtige mineral.
+Molten salt at 950 degrees takes almost all the oxygen and leaves a powder of mixed metals.	Smeltet salt ved 950 grader tager næsten al ilten og efterlader et pulver af blandede metaller.
+Electricity through melted soil at about 1,600 degrees gives oxygen and iron at once. It wears out its own container.	Strøm gennem smeltet jord ved cirka 1.600 grader giver ilt og jern på én gang. Den slider sin egen beholder op.
+All three work in laboratories on the Earth. None has run on the Moon.	Alle tre virker i laboratorier på Jorden. Ingen har kørt på Månen.
+The plant of your base uses about 40 kWh for each kilogram of oxygen from melted soil. The numbers follow published tests. The size of the plant is a guess.	Basens anlæg bruger cirka 40 kWh for hvert kilo ilt fra smeltet jord. Tallene følger offentliggjorte forsøg. Anlæggets størrelse er et gæt.
+Iron that needs no furnace	Jern, der ikke kræver en ovn
+Complete two missions of the processing plant	Gennemfør to missioner for anlægget
+Small meteorites bring metal grains of iron and nickel. A magnet can collect them from the soil. Old soil holds about one percent of matter from space.	Små meteoritter bringer korn af jern og nikkel. En magnet kan samle dem op af jorden. Gammel jord rummer cirka en procent stof fra rummet.
+Platinum metals in such soil are a trace of a few parts in a billion. That is a clue for science, not an ore for a mine.	Platinmetaller i sådan jord er et spor på nogle få dele pr. milliard. Det er et spor for videnskaben, ikke malm til en mine.
+The rich patch near your base belongs to the story. A place like it is possible, but nobody has found one.	Det rige sted nær din base hører til historien. Et sted som det er muligt, men ingen har fundet et.
+Visitors	Besøgende
+Search the plain around a landing site	Søg på sletten omkring et landingssted
+Most stones that fall on the Moon turn to vapour. A few grains survive.	De fleste sten, der falder på Månen, bliver til damp. Nogle få korn overlever.
+Soil from Apollo 15 held a grain of 3 milligrams from a rare kind of meteorite. It is called the Hadley Rille meteorite.	Jord fra Apollo 15 rummede et korn på 3 milligram af en sjælden slags meteorit. Den hedder Hadley Rille-meteoritten.
+On Mars the rover Opportunity found a meteorite of iron as large as a basketball in January 2005, next to its own heat shield.	På Mars fandt roveren Opportunity i januar 2005 en jernmeteorit så stor som en basketball, lige ved sit eget varmeskjold.
+It works in the other direction too. Stones from the Moon and from Mars have been found on the Earth, many of them on the ice of Antarctica.	Det går også den anden vej. Sten fra Månen og fra Mars er fundet på Jorden, mange af dem på isen i Antarktis.
+Quiet, and hidden for the whole of history	Stille og skjult gennem hele historien
+Test the relay satellite for the far side	Prøv relæsatellitten til bagsiden
+The far side is not dark. It has day and night like the near side. It only never turns toward us.	Bagsiden er ikke mørk. Den har dag og nat som forsiden. Den vender bare aldrig mod os.
+It is the quietest place we know for radio. The body of the Moon blocks all noise from the Earth.	Det er det mest radiostille sted, vi kender. Månen selv spærrer for al støj fra Jorden.
+Luna 3 took the first pictures of it in October 1959. Chang'e 4 landed there in January 2019, and Chang'e 6 brought back the first samples in June 2024.	Luna 3 tog de første billeder af den i oktober 1959. Chang'e 4 landede der i januar 2019, og Chang'e 6 bragte de første prøver hjem i juni 2024.
+Operation Dark Horizon found a slab of melted rock below the plain, as large as a district. Your seismometers heard it before you saw it. A great impact made it, about four billion years ago.	Operation Dark Horizon fandt en plade af smeltet sten under sletten, så stor som en bydel. Dine seismometre hørte den, før du så den. Et stort nedslag dannede den for cirka fire milliarder år siden.
+Slabs of this kind exist on the Earth, for example at Sudbury in Canada. The one in this mission is fictional.	Plader af denne slags findes på Jorden, for eksempel ved Sudbury i Canada. Den i missionen er opfundet.
+Reported, not understood	Meldt, ikke forstået
+Find three old signals, or fly Operation Dark Horizon	Find tre gamle signaler, eller flyv Operation Dark Horizon
+For centuries observers have reported short glows and mists on the Moon. NASA listed 579 such reports in 1968. Some are flashes from impacts, some are errors of the eye or the telescope. Some have no agreed explanation.	I århundreder har iagttagere meldt om korte glimt og tåger på Månen. NASA opregnede 579 meldinger i 1968. Nogle er glimt fra nedslag, andre er fejl i øjet eller kikkerten. Nogle har ingen forklaring, alle er enige om.
+Bright swirls lie on the plains, for example at Reiner Gamma. The ground there is magnetic, but the Moon has no magnetic field today. How it became so is still discussed.	Lyse hvirvler ligger på sletterne, for eksempel ved Reiner Gamma. Jorden der er magnetisk, men Månen har intet magnetfelt i dag. Hvordan det skete, diskuteres stadig.
+Nothing on this page needs visitors from elsewhere. It needs a good instrument and patience.	Intet på denne side kræver besøg andetstedsfra. Det kræver et godt instrument og tålmodighed.
+One good chance in 26 months	Én god chance på 26 måneder
+Mars and the Earth run around the Sun at different speeds. A cheap trip is possible only when Mars is ahead by the right angle. That happens about every 780 days.	Mars og Jorden løber om Solen med forskellig fart. En billig rejse er kun mulig, når Mars er foran med den rigtige vinkel. Det sker cirka hver 780. dag.
+The dates below are worked out by the game from the real paths of both planets. The ship of the story leaves lunar orbit, not the Earth.	Datoerne nedenfor beregnes af spillet ud fra begge planeters rigtige baner. Historiens skib rejser fra kredsløb om Månen, ikke fra Jorden.
+Seven minutes, and several ways to brake	Syv minutter og flere måder at bremse på
+File a plan for a flight to Mars	Gem en plan for en rejse til Mars
+The air of Mars takes most of the speed from a ship with a heat shield. But a heavy ship runs out of height before it is slow enough for a parachute.	Mars' luft tager det meste af farten fra et skib med varmeskjold. Men højden slipper op, før et tungt skib er langsomt nok til en faldskærm.
+The heaviest machine that has landed there is Perseverance, about 1,025 kilograms. It used a heat shield, a parachute and a crane with rockets.	Den tungeste maskine, der er landet der, er Perseverance på cirka 1.025 kilo. Den brugte varmeskjold, faldskærm og en kran med raketter.
+A crew needs landers of 20 tonnes and more. Studies propose a large inflatable shield, followed by engines that fire against the wind while the ship is still faster than sound. Nobody has done this yet.	En besætning kræver fartøjer på 20 ton og mere. Studier foreslår et stort oppusteligt skjold og derefter motorer, der brænder mod vinden, mens skibet stadig er hurtigere end lyden. Ingen har gjort det endnu.
+You have landed there. Compare the speed at which the engines started with that of your first landing on the Moon.	Du er landet der. Sammenlign farten, da motorerne startede, med din første landing på Månen.
+No one answers in time	Ingen svarer i tide
+Pass one test of ITV-01	Bestå en prøve med ITV-01
+A radio signal needs between 3 and 22 minutes to reach Mars. A crew can send letters, not hold a conversation.	Et radiosignal er mellem 3 og 22 minutter om at nå Mars. En besætning kan sende breve, ikke føre en samtale.
+When the Sun stands between the two planets, contact is lost for about two weeks. The crew must have enough plans, and the right to decide.	Når Solen står mellem de to planeter, er forbindelsen væk i cirka to uger. Besætningen må have planer nok og ret til at beslutte.
+The radio test of ITV-01 holds messages back for 20 minutes, so that the crew learns to work without a quick answer.	Radioprøven med ITV-01 holder beskeder tilbage i 20 minutter, så besætningen lærer at arbejde uden et hurtigt svar.
+First the walls, then the people	Først væggene, så menneskene
+Put three buildings of the moonbase into service	Sæt tre af månebasens bygninger i drift
+A house on Mars must hold air pressure from inside. The danger is not that it falls in, but that it bursts. So it is round, or it is held by the weight of soil.	Et hus på Mars skal holde på trykket indefra. Faren er ikke, at det falder sammen, men at det sprænges. Derfor er det rundt eller holdes nede af jordens vægt.
+On the Moon you have learned the order of work: power first, then a landing place, then a radio, then a room with air. The same order holds on Mars.	På Månen har du lært rækkefølgen: strøm først, så en landingsplads, så en radio, så et rum med luft. Den gælder også på Mars.
+Printed walls carry loads and stop radiation. They do not hold air. An airtight liner from the Earth does that.	Printede vægge bærer og stopper stråling. De holder ikke på luft. Det gør en tæt foring fra Jorden.
+Every kilogram you do not carry	Hvert kilo, du ikke skal bære
+ISRU means In-Situ Resource Utilization: use what is there. The ship that lands with empty return tanks can be much smaller.	ISRU betyder at bruge det, der er på stedet. Et skib, der lander med tomme tanke til hjemrejsen, kan være meget mindre.
+On Mars the air itself is the raw material. On the Moon it is the soil. The machines are different, and one cannot replace the other.	På Mars er selve luften råstoffet. På Månen er det jorden. Maskinerne er forskellige, og den ene kan ikke erstatte den anden.
+MOXIE, a device on Perseverance, made 122 grams of oxygen from the air of Mars in 16 runs between 2021 and 2023. It is the only proof so far on another planet.	MOXIE, et apparat på Perseverance, lavede 122 gram ilt af Mars' luft på 16 kørsler mellem 2021 og 2023. Det er det eneste bevis indtil nu på en anden planet.
+Ice, deep and dirty	Is, dyb og beskidt
+File a plan for Mars, or run the processing plant twice	Gem en plan for Mars, eller gennemfør to missioner for anlægget
+The lander Phoenix dug up ice in 2008, a few centimetres below the ground of the far north. The white lumps vanished in four days.	Landeren Phoenix gravede i 2008 is frem nogle få centimeter under jorden højt mod nord. De hvide klumper forsvandt på fire dage.
+Ice also lies below the surface farther south. A crew would want a place that is warm enough for the power system and close enough to the ice.	Der ligger også is under overfladen længere mod syd. En besætning vil have et sted, der er varmt nok til strømmen og tæt nok på isen.
+The soil holds salts called perchlorates. They are harmful to the thyroid gland, so water and soil must be cleaned before use.	Jorden rummer salte, der hedder perklorater. De skader skjoldbruskkirtlen, så vand og jord skal renses før brug.
+To melt and clean ice needs power every day. This is why a base plans its power before its garden.	At smelte og rense is kræver strøm hver dag. Derfor planlægger en base sin strøm før sin have.
+From the air you cannot breathe	Af luften, du ikke kan ånde
+The air of Mars is 95 percent carbon dioxide. At about 800 degrees, a ceramic cell with a voltage across it pulls one oxygen atom from each molecule.	Mars' luft er 95 procent kuldioxid. Ved cirka 800 grader trækker en keramisk celle med spænding over sig ét iltatom ud af hvert molekyle.
+MOXIE did this at up to 12 grams an hour, with a purity of 98 percent or better. A person needs about 35 grams an hour.	MOXIE gjorde det med op til 12 gram i timen og en renhed på 98 procent eller bedre. Et menneske bruger cirka 35 gram i timen.
+Breathing is the small part. A rocket that lifts a crew from Mars needs tens of tonnes of oxygen.	At ånde er den lille del. En raket, der løfter en besætning fra Mars, kræver tonsvis af ilt.
+The way home is made on the spot	Vejen hjem laves på stedet
+File a plan for Mars, or pump fuel at Meridian Station	Gem en plan for Mars, eller pump brændstof på Meridian-stationen
+Carbon dioxide from the air and hydrogen from water make methane and water. Paul Sabatier described the reaction before the First World War. The Space Station has used it to win back water.	Kuldioxid fra luften og brint fra vand giver metan og vand. Paul Sabatier beskrev reaktionen før Første Verdenskrig. Rumstationen har brugt den til at vinde vand tilbage.
+Methane is easier to store than hydrogen. It burns with the oxygen that the same plant makes.	Metan er lettere at opbevare end brint. Den brænder med den ilt, som det samme anlæg laver.
+Your lunar base can supply oxygen, which is 78 percent of the mass of this fuel. The methane comes from the Earth. On Mars both can be made in one place.	Din månebase kan levere ilt, som er 78 procent af brændstoffets masse. Metanen kommer fra Jorden. På Mars kan begge laves på ét sted.
+A garden is a machine with leaves	En have er en maskine med blade
+Put the greenhouse into service	Sæt drivhuset i drift
+Plants give food, take up carbon dioxide and return oxygen and water. They need light, warmth, water and care, and they can fail.	Planter giver mad, optager kuldioxid og giver ilt og vand tilbage. De kræver lys, varme, vand og pasning, og de kan slå fejl.
+Astronauts first ate lettuce grown on the Space Station in August 2015. In 2022, researchers grew small plants in real lunar soil from the Apollo flights. They grew, but slowly and under stress.	Astronauter spiste første gang salat dyrket på Rumstationen i august 2015. I 2022 dyrkede forskere små planter i rigtig månejord fra Apollo. De voksede, men langsomt og under stress.
+The greenhouse of your base adds food each day. The first crews on Mars would still live mostly on food from the Earth.	Basens drivhus giver mad hver dag. De første besætninger på Mars ville stadig mest leve af mad fra Jorden.
+A metre or two of ground	En meter jord eller to
+File a plan for Mars, or pass a test of ITV-01	Gem en plan for Mars, eller bestå en prøve med ITV-01
+Mars has no magnetic field around the whole planet, and its thin air stops little. Curiosity measured about 0.64 millisieverts a day on the ground.	Mars har intet magnetfelt om hele planeten, og den tynde luft stopper kun lidt. Curiosity målte cirka 0,64 millisievert om dagen på jorden.
+Two metres of soil or more bring that down strongly. Old lava tunnels would offer the same for free, if one lies at the right place.	To meter jord eller mere sænker det kraftigt. Gamle lavatunneler ville give det samme gratis, hvis en ligger det rigtige sted.
+The printed walls of your lunar base serve the same purpose.	De printede vægge i din månebase tjener det samme formål.
+How far is too far	Hvor langt er for langt
+Drive the lunar rover	Kør i månebilen
+The lunar rover of Apollo carried two people at about 13 km/h. The rule was never to drive farther than the crew could walk back.	Apollos månebil bar to mennesker med cirka 13 km/t. Reglen var aldrig at køre længere, end besætningen kunne gå tilbage.
+Opportunity drove 45 kilometres on Mars, more than any other machine on another world. It took 14 years.	Opportunity kørte 45 kilometer på Mars, mere end nogen anden maskine på en anden verden. Det tog 14 år.
+A vehicle with air inside changes the rule. Then the limit is not oxygen in a suit but power, food and the chance of repair.	Et køretøj med luft indeni ændrer reglen. Så er grænsen ikke ilten i en dragt, men strøm, mad og muligheden for reparation.
+What turns a visit into a place	Det, der gør et besøg til et sted
+Put all ten buildings of the moonbase into service	Sæt alle ti bygninger i månebasen i drift
+A settlement needs more than a base does: spare capacity, spare people, and machines that can make parts for machines.	En bosættelse kræver mere end en base: ekstra kapacitet, ekstra mennesker og maskiner, der kan lave dele til maskiner.
+Your base has ten buildings in service and still needs the Earth. It imports its electronics, its medicines, its seals and its seeds. That is normal, and it will stay so for a long time.	Din base har ti bygninger i drift og har stadig brug for Jorden. Den får elektronik, medicin, pakninger og frø derfra. Det er normalt og vil være sådan længe.
+Project Ares Gate starts from here. Its steps are listed on the base board.	Projekt Ares Gate begynder her. Trinene står på basetavlen.
+Sun	Solen
+2.3 times the area	# gange arealet
+same light, more space	samme lys, mere plads
+Light spreads out with the square of the distance	Lys spredes med kvadratet på afstanden
+Jupiter	Jupiter
+Main belt	Asteroidebæltet
+Not to scale	Ikke i målestok
+Earth at departure	Jorden ved afgang
+Mars at arrival	Mars ved ankomst
+Mars at departure	Mars ved afgang
+The cheapest path is half an ellipse	Den billigste bane er en halv ellipse
+Lowest and highest ground temperatures	Jordens laveste og højeste temperatur
+Thrust needed to hold up the same ship	Kraft til at holde det samme skib oppe
+Upper stage: crew, computer, ascent engine	Øverst: besætning, computer, startmotor
+Lower stage:	Nederst:
+descent engine, tanks	landingsmotor, tanke
+Contact probe	Føler
+Engine nozzle	Motorens dyse
+The lander, front view	Fartøjet set forfra
+Oxidizer tank	Iltningsmiddel
+Fuel tank	Brændstoftank
+Valve	Ventil
+Chamber	Kammer
+Hot gas	Varm gas
+Arming circuit, bus B	Klargøring, skinne B
+The two liquids ignite when they touch	De to væsker antændes, når de mødes
+Liquid	Væske
+Pressure gas	Trykgas
+To the user	Til forbrug
+Gauge	Måler
+What counts is how long it lasts	Det gælder, hvor længe den rækker
+Breaker	Afbryder
+Computer	Computer
+Radar	Radar
+Displays	Skærme
+Engine arming	Klargøring
+Thruster valves	Dyseventiler
+If one bus fails, the other half of the ship goes on	Svigter én skinne, kører den anden halvdel videre
+Pump	Pumpe
+Cabin	Kabine
+Filter	Filter
+Cleaned air returns	Renset luft kommer tilbage
+Power from bus B	Strøm fra skinne B
+People use oxygen	Mennesker bruger ilt
+and breathe out carbon dioxide	og ånder kuldioxid ud
+No pump, no fresh air	Ingen pumpe, ingen frisk luft
+Engine and electronics	Motor og elektronik
+Coolant loop	Kølekreds
+Radiator	Radiator
+Infrared light	Infrarødt lys
+Sunlight adds heat too	Sollys giver også varme
+In a vacuum, heat leaves only as light	I vakuum forsvinder varme kun som lys
+Gyro platform	Gyroplatform
+Engine and thrusters	Motor og dyser
+Warnings	Advarsler
+2,048 words of working memory	# ord arbejdshukommelse
+36,864 words of fixed memory	# ord fast hukommelse
+It reads, decides and acts all the time	Den læser, beslutter og handler hele tiden
+Platform	Platform
+Up	Op
+Forward	Frem
+Gyros hold the platform still	Gyroer holder platformen stille
+Accelerometers feel each push	Accelerometre mærker hvert skub
+The computer adds them up	Computeren lægger dem sammen
+push x time = speed	skub x tid = fart
+speed x time = place	fart x tid = sted
+Stars correct small errors	Stjerner retter små fejl
+Knowing the way without a view	At kende vejen uden at se ud
+1.3 seconds one way	# sekunder én vej
+Far side	Bagside
+To Mars: 3 to 22 minutes one way	Til Mars: # til # minutter én vej
+A signal goes only in a straight line	Et signal går kun i en lige linje
+Group 4	Gruppe #
+Seen from above. Each turn needs two pushes	Set fra oven. Hver drejning kræver to skub
+Braking	Bremsning
+The ship tips upright	Skibet rejser sig
+Your hands	Dine hænder
+Your ship	Dit skib
+0.45 m/s or less	# m/s eller mindre
+Go lower to catch up, go higher to fall back	Lavere for at indhente, højere for at falde tilbage
+Slow, straight, in the center	Langsomt, lige og i midten
+MASTER ALARM	Master alarm
+Silence it, read the panel	Sluk lyden, læs panelet
+Pressure falls	Trykket falder
+Bus dead	Skinne død
+Alarm 1202	Alarm #
+Low fuel	Lavt brændstof
+Close visors	Luk visirer
+Reset breaker	Nulstil afbryder
+Keep flying	Flyv videre
+Land or abort	Land eller afbryd
+First silence, then think, then act	Først ro, så tænk, så handl
+Command	Kommando
+Airlock	Luftsluse
+Generators	Generatorer
+Side view, simplified	Set fra siden, forenklet
+Burn here	Brænd her
+changes the height here	ændrer højden her
+low and fast	lav og hurtig
+high and slow	høj og langsom
+A burn acts on the opposite side	En forbrænding virker på den modsatte side
+Ship	Skib
+The gas pushes the ship	Gassen skubber skibet
+The ship pushes the gas	Skibet skubber gassen
+Tilt left:	Hæld til venstre:
+moves left until you tilt back	flyver til venstre, til du hælder tilbage
+No ground and no air needed	Hverken jord eller luft er nødvendig
+Ground	Jorden
+Earth orbit	Kredsløb om Jorden
+Path to the Moon	På vej til Månen
+Lunar ground	Månens overflade
+Prices in kilometres a second	Priser i kilometer i sekundet
+Lander	Landingsfartøj
+Hydrogen	Brint
+Hall thruster	Hall-dyse
+Seconds that one kilogram holds up its own weight	Sekunder, et kilo kan holde sin egen vægt oppe
+The long bar is weak: twenty of them push like the weight of a bicycle	Den lange bjælke er svag: tyve dyser skubber som vægten af en cykel
+Sun storm	Solstorm
+Stronger particles	Stærkere partikler
+Cosmic rays	Kosmisk stråling
+Thin wall	Tynd væg
+Water or soil	Vand eller jord
+Shelter	Ly
+Thick layers stop most, never all	Tykke lag stopper det meste, aldrig alt
+Printed soil	Printet jord
+Gap	Mellemrum
+Insulation	Isolering
+Airtight liner	Tæt foring
+Frame	Ramme
+Air inside, 34.5 kPa	Luft indeni, # kPa
+Heat	Varme
+Dust	Støv
+Each layer does one job	Hvert lag har én opgave
+Balance organ: sickness for two or three days	Balanceorgan: kvalme i to eller tre dage
+Heart and blood: fluid moves to the head	Hjerte og blod: væske flytter mod hovedet
+Spine and hips: 1 to 1.5 % less mineral each month	Ryg og hofter: # til # % mindre mineral om måneden
+Leg muscles shrink without training	Benmuskler svinder uden træning
+A body adapts to the wrong place	Kroppen tilpasser sig det forkerte sted
+Fine soil, turned over by impacts	Fin jord, vendt af nedslag
+Broken rock	Knust sten
+Lava, layer on layer	Lava, lag på lag
+Old crust	Gammel skorpe
+Drill core	Borekerne
+Crater	Krater
+The lower layer is usually the older one	Det nederste lag er som regel det ældste
+Space Station	Rumstationen
+AETHER9 PROGRAM	Aether9-programmet
+Plagioclase	Plagioklas
+Pyroxene	Pyroxen
+Ilmenite	Ilmenit
+Glass and grains	Glas og korn
+a few %	nogle få %
+Old mare soil, Apollo 15	Gammel havjord, Apollo 15
+Silicon dioxide	Siliciumdioxid
+Iron oxide	Jernoxid
+Aluminium oxide	Aluminiumoxid
+Magnesium oxide	Magnesiumoxid
+Titanium dioxide	Titandioxid
+Soil	Jord
+Melt and electricity	Smeltning og strøm
+Iron and slag	Jern og slagge
+40 kWh for each kg of oxygen	# kWh for hvert kg ilt
+Tanks	Tanke
+Casting	Støbning
+Power in, oxygen out	Strøm ind, ilt ud
+Your crew	Din besætning
+Relay	Relæ
+The Moon blocks all radio from the Earth	Månen spærrer for al radio fra Jorden
+About 5 to 6 km/s	Cirka # til # km/s
+1. Heat shield takes most of the speed	#. Varmeskjoldet tager det meste af farten
+2. Inflatable shield or parachute	#. Oppusteligt skjold eller faldskærm
+3. Engines against the wind	#. Motorer mod vinden
+4. Landing	#. Landing
+Air begins to matter	Luften begynder at betyde noget
+Too little air, too little time	For lidt luft, for lidt tid
+Air pressure pushes outward	Lufttrykket skubber udad
+Printed shell	Printet skal
+Foundation	Fundament
+The shell carries, the liner seals	Skallen bærer, foringen tætner
+Mars air, carbon dioxide	Mars' luft, kuldioxid
+Water from ice	Vand af is
+Oxygen cell, 800 C	Iltcelle, # C
+Split water	Spalt vandet
+Sabatier reactor	Sabatier-reaktor
+Three machines, one supply of power	Tre maskiner, én strømforsyning
+Drill	Bor
+Dry soil with salts	Tør jord med salte
+Ice and soil	Is og jord
+Heat melts the ice	Varme smelter isen
+Water rises, is cleaned and stored	Vandet stiger op, renses og gemmes
+Ice is common, clean water is not	Is er almindelig, rent vand er ikke
+Plants	Planter
+Carbon dioxide	Kuldioxid
+Light and power	Lys og strøm
+Clean water	Rent vand
+A garden closes the circle, never completely	En have lukker kredsløbet, aldrig helt
+Base	Base
+Farthest point	Fjerneste punkt
+You must be able to walk this	Du skal kunne gå hertil og tilbage
+The way back sets the limit	Vejen tilbage sætter grænsen
 Options	Indstillinger
 Credits	Medvirkende
 Controls	Styring
@@ -786,7 +1543,6 @@ CONTACT LIGHT - ENGINE STOP	kontaktlys - stop motoren
 HANDS OFF	slip styringen
 RT: SLOW TO 1.5 M/S	RT: brems til 1,5 m/s
 SHIFT: SLOW TO 1.5 M/S	Shift: brems til 1,5 m/s
-DESCENT FUEL	brændstof til nedstigning
 DESCENT FUEL   0 %	brændstof til nedstigning   0 %
 TANKS DRY - KEEP HER LEVEL	tankene er tomme - hold hende vandret
 ALT # M   DOWN # M/S	højde # m   ned # m/s
@@ -944,7 +1700,6 @@ KEEP THE NOSE UP UNTIL 2 KM	hold næsen oppe til 2 km
 DID NOT REACH ORBIT	nåede ikke kredsløb
 FOLLOW THE ARROW DURING THE CLIMB	følg pilen under opstigningen
 DOCKING   AUTOPILOT	sammenkobling   autopilot
-DOCKING	sammenkobling
 RANGE # M   CLOSING # M/S	afstand # m   nærmer sig # m/s
 TOO FAST   CTRL: SLOW DOWN	for hurtigt   Ctrl: brems
 OFF CENTER # M	skævt # m

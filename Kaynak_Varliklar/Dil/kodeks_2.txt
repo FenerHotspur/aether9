@@ -1,0 +1,302 @@
+; Codex sayfa metinleri, bölüm 5-7 ve çizim yazıları
+Four names cover most of the ground|Fire navne dækker det meste af jorden|Zeminin çoğunu dört ad karşılar
+Plagioclase is pale and holds aluminium and calcium. It built the first crust. Pyroxene is dark and holds iron and magnesium. Olivine is green and comes from deeper down.|Plagioklas er lys og rummer aluminium og kalcium. Den byggede den første skorpe. Pyroxen er mørk og rummer jern og magnesium. Olivin er grøn og kommer dybere nedefra.|Plajiyoklaz açık renklidir, alüminyum ve kalsiyum içerir. İlk kabuğu o oluşturdu. Piroksen koyudur, demir ve magnezyum içerir. Olivin yeşildir ve daha derinden gelir.
+Ilmenite is black and holds iron, titanium and oxygen. It is the easiest mineral to take oxygen from, but the soil at our site has less than one percent of it.|Ilmenit er sort og rummer jern, titan og ilt. Det er det letteste mineral at hente ilt fra, men jorden her har under en procent af det.|İlmenit siyahtır; demir, titanyum ve oksijen içerir. Oksijen almanın en kolay olduğu mineraldir ama buradaki toprakta yüzde birden azdır.
+Three minerals were first found in the rocks of Apollo 11. One is called armalcolite, after Armstrong, Aldrin and Collins.|Tre mineraler blev først fundet i sten fra Apollo 11. Et hedder armalcolit efter Armstrong, Aldrin og Collins.|Üç mineral ilk kez Apollo 11 taşlarında bulundu. Birinin adı Armstrong, Aldrin ve Collins'ten gelir: armalkolit.
+Every stone needs a place and a time|Hver sten kræver et sted og et tidspunkt|Her taşın bir yeri ve zamanı olmalı
+A stone without a note of where it lay is only a stone. Crews photograph it first, then lift it, then number it.|En sten uden en note om, hvor den lå, er bare en sten. Besætninger fotograferer den først, løfter den så og giver den et nummer.|Nerede durduğu yazılmamış taş yalnızca bir taştır. Mürettebat önce fotoğrafını çeker, sonra kaldırır, sonra numaralar.
+The six Apollo landings brought home 382 kilograms. Part of it stayed sealed for fifty years, for instruments that did not exist at the time.|De seks Apollo-landinger bragte 382 kilo hjem. En del forblev forseglet i halvtreds år til instrumenter, der ikke fandtes dengang.|Altı Apollo inişi eve 382 kilogram getirdi. Bir bölümü, o günlerde olmayan aletler için elli yıl mühürlü kaldı.
+The sites in this game are invented. Their chemistry is not: it uses real analyses of Apollo 15 samples.|Stederne i spillet er opfundet. Deres kemi er ikke: den bruger rigtige analyser af prøver fra Apollo 15.|Oyundaki yerler uydurmadır. Kimyaları değildir: Apollo 15 örneklerinin gerçek analizlerini kullanır.
+What the soil is made of|Det, jorden består af|Toprağın yapıldığı şeyler
+Bring a drill core to the laboratory|Bring en borekerne til laboratoriet|Laboratuvara bir karot getir
+Lunar soil is mostly oxides. Silicon dioxide makes up almost half. The rest is mainly aluminium, iron, calcium and magnesium, each bound to oxygen.|Månejord er mest oxider. Siliciumdioxid udgør næsten halvdelen. Resten er mest aluminium, jern, kalcium og magnesium, alt sammen bundet til ilt.|Ay toprağı çoğunlukla oksittir. Neredeyse yarısı silisyum dioksittir. Kalanı başlıca alüminyum, demir, kalsiyum ve magnezyumdur; her biri oksijene bağlıdır.
+By weight, 40 to 45 percent of the soil is oxygen. No one can breathe it before the bond is broken, and breaking it takes much power.|Efter vægt er 40 til 45 procent af jorden ilt. Ingen kan ånde den, før bindingen er brudt, og det kræver megen strøm.|Ağırlıkça toprağın yüzde 40-45'i oksijendir. Bağ kırılmadan kimse onu soluyamaz ve kırmak çok elektrik ister.
+Real soil 15471 from Apollo 15 is drawn on the left.|Rigtig jord, prøve 15471 fra Apollo 15, er tegnet til venstre.|Solda gerçek bir toprak çizilidir: Apollo 15'in 15471 numaralı örneği.
+Three ways, all of them hungry|Tre måder, alle sultne|Üç yol, hepsi aç
+Put the resource plant into service|Sæt ressourceanlægget i drift|Kaynak tesisini hizmete al
+Hydrogen takes oxygen from ilmenite and makes water. It is the gentle way, and it needs the right mineral.|Brint trækker ilt ud af ilmenit og danner vand. Det er den blide måde, og den kræver det rigtige mineral.|Hidrojen, ilmenitten oksijeni alıp su yapar. En yumuşak yol budur ve doğru minerali ister.
+Molten salt at 950 degrees takes almost all the oxygen and leaves a powder of mixed metals.|Smeltet salt ved 950 grader tager næsten al ilten og efterlader et pulver af blandede metaller.|950 derecede erimiş tuz, oksijenin neredeyse tamamını alır ve karışık metal tozu bırakır.
+Electricity through melted soil at about 1,600 degrees gives oxygen and iron at once. It wears out its own container.|Strøm gennem smeltet jord ved cirka 1.600 grader giver ilt og jern på én gang. Den slider sin egen beholder op.|Yaklaşık 1.600 derecede erimiş topraktan geçen elektrik, aynı anda oksijen ve demir verir. Kendi kabını aşındırır.
+All three work in laboratories on the Earth. None has run on the Moon.|Alle tre virker i laboratorier på Jorden. Ingen har kørt på Månen.|Üçü de Dünya'daki laboratuvarlarda çalışıyor. Hiçbiri Ay'da çalıştırılmadı.
+The plant of your base uses about 40 kWh for each kilogram of oxygen from melted soil. The numbers follow published tests. The size of the plant is a guess.|Basens anlæg bruger cirka 40 kWh for hvert kilo ilt fra smeltet jord. Tallene følger offentliggjorte forsøg. Anlæggets størrelse er et gæt.|Üssünün tesisi, erimiş topraktan çıkan her kilogram oksijen için yaklaşık 40 kWh kullanır. Sayılar yayımlanmış denemelere dayanır. Tesisin büyüklüğü tahmindir.
+Iron that needs no furnace|Jern, der ikke kræver en ovn|Fırın istemeyen demir
+Complete two missions of the processing plant|Gennemfør to missioner for anlægget|İşleme tesisinin iki görevini tamamla
+Small meteorites bring metal grains of iron and nickel. A magnet can collect them from the soil. Old soil holds about one percent of matter from space.|Små meteoritter bringer korn af jern og nikkel. En magnet kan samle dem op af jorden. Gammel jord rummer cirka en procent stof fra rummet.|Küçük göktaşları demir ve nikel taneleri getirir. Mıknatıs onları topraktan toplayabilir. Eski toprağın yaklaşık yüzde biri uzaydan gelmedir.
+Platinum metals in such soil are a trace of a few parts in a billion. That is a clue for science, not an ore for a mine.|Platinmetaller i sådan jord er et spor på nogle få dele pr. milliard. Det er et spor for videnskaben, ikke malm til en mine.|Böyle toprakta platin metalleri milyarda birkaç düzeyinde bir izdir. Bu, bilim için ipucudur; maden için cevher değildir.
+The rich patch near your base belongs to the story. A place like it is possible, but nobody has found one.|Det rige sted nær din base hører til historien. Et sted som det er muligt, men ingen har fundet et.|Üssünün yakınındaki zengin yer hikâyeye aittir. Böyle bir yer olabilir ama kimse bulmadı.
+Visitors|Besøgende|Ziyaretçiler
+Search the plain around a landing site|Søg på sletten omkring et landingssted|Bir iniş yerinin çevresindeki ovayı ara
+Most stones that fall on the Moon turn to vapour. A few grains survive.|De fleste sten, der falder på Månen, bliver til damp. Nogle få korn overlever.|Ay'a düşen taşların çoğu buhara dönüşür. Birkaç tane kurtulur.
+Soil from Apollo 15 held a grain of 3 milligrams from a rare kind of meteorite. It is called the Hadley Rille meteorite.|Jord fra Apollo 15 rummede et korn på 3 milligram af en sjælden slags meteorit. Den hedder Hadley Rille-meteoritten.|Apollo 15 toprağında, az bulunan bir göktaşı türünden 3 miligramlık bir tane vardı. Adı Hadley Rille göktaşıdır.
+On Mars the rover Opportunity found a meteorite of iron as large as a basketball in January 2005, next to its own heat shield.|På Mars fandt roveren Opportunity i januar 2005 en jernmeteorit så stor som en basketball, lige ved sit eget varmeskjold.|Mars'ta Opportunity, Ocak 2005'te kendi ısı kalkanının yanında basketbol topu büyüklüğünde demir bir göktaşı buldu.
+It works in the other direction too. Stones from the Moon and from Mars have been found on the Earth, many of them on the ice of Antarctica.|Det går også den anden vej. Sten fra Månen og fra Mars er fundet på Jorden, mange af dem på isen i Antarktis.|Tersi de olur. Dünya'da Ay'dan ve Mars'tan gelen taşlar bulundu; birçoğu Antarktika buzunda.
+Quiet, and hidden for the whole of history|Stille og skjult gennem hele historien|Sessiz ve tarih boyunca gizli
+Test the relay satellite for the far side|Prøv relæsatellitten til bagsiden|Arka yüz için aktarma uydusunu dene
+The far side is not dark. It has day and night like the near side. It only never turns toward us.|Bagsiden er ikke mørk. Den har dag og nat som forsiden. Den vender bare aldrig mod os.|Arka yüz karanlık değildir. Ön yüz gibi gündüzü ve gecesi vardır. Yalnızca bize hiç dönmez.
+It is the quietest place we know for radio. The body of the Moon blocks all noise from the Earth.|Det er det mest radiostille sted, vi kender. Månen selv spærrer for al støj fra Jorden.|Telsiz bakımından bildiğimiz en sessiz yerdir. Ay'ın gövdesi Dünya'dan gelen bütün gürültüyü keser.
+Luna 3 took the first pictures of it in October 1959. Chang'e 4 landed there in January 2019, and Chang'e 6 brought back the first samples in June 2024.|Luna 3 tog de første billeder af den i oktober 1959. Chang'e 4 landede der i januar 2019, og Chang'e 6 bragte de første prøver hjem i juni 2024.|İlk görüntülerini Ekim 1959'da Luna 3 çekti. Chang'e 4 Ocak 2019'da oraya indi, Chang'e 6 Haziran 2024'te ilk örnekleri getirdi.
+Operation Dark Horizon found a slab of melted rock below the plain, as large as a district. Your seismometers heard it before you saw it. A great impact made it, about four billion years ago.|Operation Dark Horizon fandt en plade af smeltet sten under sletten, så stor som en bydel. Dine seismometre hørte den, før du så den. Et stort nedslag dannede den for cirka fire milliarder år siden.|Dark Horizon Harekâtı, ovanın altında bir semt büyüklüğünde erimiş kaya levhası buldu. Sen görmeden önce sismometrelerin onu duydu. Yaklaşık dört milyar yıl önce büyük bir çarpma oluşturdu.
+Slabs of this kind exist on the Earth, for example at Sudbury in Canada. The one in this mission is fictional.|Plader af denne slags findes på Jorden, for eksempel ved Sudbury i Canada. Den i missionen er opfundet.|Bu tür levhalar Dünya'da da vardır, örneğin Kanada'da Sudbury'de. Bu görevdeki kurgudur.
+Reported, not understood|Meldt, ikke forstået|Bildirildi, anlaşılamadı
+Find three old signals, or fly Operation Dark Horizon|Find tre gamle signaler, eller flyv Operation Dark Horizon|Üç eski sinyal bul ya da Dark Horizon Harekâtı'nı uç
+For centuries observers have reported short glows and mists on the Moon. NASA listed 579 such reports in 1968. Some are flashes from impacts, some are errors of the eye or the telescope. Some have no agreed explanation.|I århundreder har iagttagere meldt om korte glimt og tåger på Månen. NASA opregnede 579 meldinger i 1968. Nogle er glimt fra nedslag, andre er fejl i øjet eller kikkerten. Nogle har ingen forklaring, alle er enige om.|Yüzyıllardır gözlemciler Ay'da kısa parıltılar ve sisler bildirdi. NASA 1968'de 579 bildirimi listeledi. Bazıları çarpma parıltısı, bazıları göz ya da teleskop hatasıdır. Bazılarının üzerinde anlaşılmış bir açıklaması yoktur.
+Bright swirls lie on the plains, for example at Reiner Gamma. The ground there is magnetic, but the Moon has no magnetic field today. How it became so is still discussed.|Lyse hvirvler ligger på sletterne, for eksempel ved Reiner Gamma. Jorden der er magnetisk, men Månen har intet magnetfelt i dag. Hvordan det skete, diskuteres stadig.|Ovalarda parlak kıvrımlar vardır, örneğin Reiner Gamma'da. Oradaki zemin manyetiktir ama Ay'ın bugün manyetik alanı yoktur. Bunun nasıl olduğu hâlâ tartışılıyor.
+Nothing on this page needs visitors from elsewhere. It needs a good instrument and patience.|Intet på denne side kræver besøg andetstedsfra. Det kræver et godt instrument og tålmodighed.|Bu sayfadaki hiçbir şey başka yerden ziyaretçi gerektirmez. İyi bir alet ve sabır gerektirir.
+One good chance in 26 months|Én god chance på 26 måneder|26 ayda bir iyi fırsat
+Mars and the Earth run around the Sun at different speeds. A cheap trip is possible only when Mars is ahead by the right angle. That happens about every 780 days.|Mars og Jorden løber om Solen med forskellig fart. En billig rejse er kun mulig, når Mars er foran med den rigtige vinkel. Det sker cirka hver 780. dag.|Mars ile Dünya Güneş çevresinde farklı hızlarda döner. Ucuz yolculuk ancak Mars doğru açıyla öndeyken olur. Bu yaklaşık 780 günde bir gerçekleşir.
+The dates below are worked out by the game from the real paths of both planets. The ship of the story leaves lunar orbit, not the Earth.|Datoerne nedenfor beregnes af spillet ud fra begge planeters rigtige baner. Historiens skib rejser fra kredsløb om Månen, ikke fra Jorden.|Aşağıdaki tarihleri oyun, iki gezegenin gerçek yollarından hesaplar. Hikâyenin gemisi Dünya'dan değil, Ay yörüngesinden kalkar.
+Seven minutes, and several ways to brake|Syv minutter og flere måder at bremse på|Yedi dakika, birkaç farklı frenleme
+File a plan for a flight to Mars|Gem en plan for en rejse til Mars|Mars uçuşu için bir plan kaydet
+The air of Mars takes most of the speed from a ship with a heat shield. But a heavy ship runs out of height before it is slow enough for a parachute.|Mars' luft tager det meste af farten fra et skib med varmeskjold. Men højden slipper op, før et tungt skib er langsomt nok til en faldskærm.|Mars havası, ısı kalkanlı geminin hızının çoğunu alır. Ama ağır bir gemi paraşüt için yeterince yavaşlamadan yükseklik biter.
+The heaviest machine that has landed there is Perseverance, about 1,025 kilograms. It used a heat shield, a parachute and a crane with rockets.|Den tungeste maskine, der er landet der, er Perseverance på cirka 1.025 kilo. Den brugte varmeskjold, faldskærm og en kran med raketter.|Oraya inen en ağır makine yaklaşık 1.025 kilogramla Perseverance'tır. Isı kalkanı, paraşüt ve roketli bir vinç kullandı.
+A crew needs landers of 20 tonnes and more. Studies propose a large inflatable shield, followed by engines that fire against the wind while the ship is still faster than sound. Nobody has done this yet.|En besætning kræver fartøjer på 20 ton og mere. Studier foreslår et stort oppusteligt skjold og derefter motorer, der brænder mod vinden, mens skibet stadig er hurtigere end lyden. Ingen har gjort det endnu.|Mürettebat için 20 ton ve üstü araçlar gerekir. Çalışmalar büyük bir şişme kalkan, ardından gemi hâlâ sesten hızlıyken rüzgâra karşı yanan motorlar öneriyor. Bunu henüz kimse yapmadı.
+You have landed there. Compare the speed at which the engines started with that of your first landing on the Moon.|Du er landet der. Sammenlign farten, da motorerne startede, med din første landing på Månen.|Oraya indin. Motorların çalıştığı andaki hızı Ay'daki ilk inişinle karşılaştır.
+No one answers in time|Ingen svarer i tide|Kimse zamanında yanıt vermez
+Pass one test of ITV-01|Bestå en prøve med ITV-01|ITV-01'in bir denemesini geç
+A radio signal needs between 3 and 22 minutes to reach Mars. A crew can send letters, not hold a conversation.|Et radiosignal er mellem 3 og 22 minutter om at nå Mars. En besætning kan sende breve, ikke føre en samtale.|Telsiz sinyali Mars'a 3 ile 22 dakika arasında ulaşır. Mürettebat mektup gönderebilir, sohbet edemez.
+When the Sun stands between the two planets, contact is lost for about two weeks. The crew must have enough plans, and the right to decide.|Når Solen står mellem de to planeter, er forbindelsen væk i cirka to uger. Besætningen må have planer nok og ret til at beslutte.|Güneş iki gezegenin arasına girince bağlantı yaklaşık iki hafta kesilir. Mürettebatın yeterli planı ve karar verme yetkisi olmalıdır.
+The radio test of ITV-01 holds messages back for 20 minutes, so that the crew learns to work without a quick answer.|Radioprøven med ITV-01 holder beskeder tilbage i 20 minutter, så besætningen lærer at arbejde uden et hurtigt svar.|ITV-01'in telsiz denemesi iletileri 20 dakika bekletir; mürettebat hızlı yanıt olmadan çalışmayı öğrenir.
+First the walls, then the people|Først væggene, så menneskene|Önce duvarlar, sonra insanlar
+Put three buildings of the moonbase into service|Sæt tre af månebasens bygninger i drift|Ay üssünün üç yapısını hizmete al
+A house on Mars must hold air pressure from inside. The danger is not that it falls in, but that it bursts. So it is round, or it is held by the weight of soil.|Et hus på Mars skal holde på trykket indefra. Faren er ikke, at det falder sammen, men at det sprænges. Derfor er det rundt eller holdes nede af jordens vægt.|Mars'taki ev içerideki basıncı tutmalıdır. Tehlike çökmesi değil, patlamasıdır. Bu yüzden yuvarlaktır ya da toprağın ağırlığıyla tutulur.
+On the Moon you have learned the order of work: power first, then a landing place, then a radio, then a room with air. The same order holds on Mars.|På Månen har du lært rækkefølgen: strøm først, så en landingsplads, så en radio, så et rum med luft. Den gælder også på Mars.|Ay'da iş sırasını öğrendin: önce elektrik, sonra iniş yeri, sonra telsiz, sonra havalı bir oda. Aynı sıra Mars'ta da geçerli.
+Printed walls carry loads and stop radiation. They do not hold air. An airtight liner from the Earth does that.|Printede vægge bærer og stopper stråling. De holder ikke på luft. Det gør en tæt foring fra Jorden.|Basılmış duvarlar yük taşır ve radyasyonu keser. Havayı tutmazlar. Onu Dünya'dan gelen hava geçirmez astar yapar.
+Every kilogram you do not carry|Hvert kilo, du ikke skal bære|Taşımadığın her kilogram
+ISRU means In-Situ Resource Utilization: use what is there. The ship that lands with empty return tanks can be much smaller.|ISRU betyder at bruge det, der er på stedet. Et skib, der lander med tomme tanke til hjemrejsen, kan være meget mindre.|ISRU, yerinde olanı kullanmak demektir. Dönüş tankları boş inen gemi çok daha küçük olabilir.
+On Mars the air itself is the raw material. On the Moon it is the soil. The machines are different, and one cannot replace the other.|På Mars er selve luften råstoffet. På Månen er det jorden. Maskinerne er forskellige, og den ene kan ikke erstatte den anden.|Mars'ta hammadde havanın kendisidir. Ay'da topraktır. Makineler farklıdır, biri öbürünün yerini tutmaz.
+MOXIE, a device on Perseverance, made 122 grams of oxygen from the air of Mars in 16 runs between 2021 and 2023. It is the only proof so far on another planet.|MOXIE, et apparat på Perseverance, lavede 122 gram ilt af Mars' luft på 16 kørsler mellem 2021 og 2023. Det er det eneste bevis indtil nu på en anden planet.|Perseverance'taki MOXIE aygıtı, 2021-2023 arasında 16 çalışmada Mars havasından 122 gram oksijen yaptı. Başka bir gezegendeki tek kanıt şimdilik budur.
+Ice, deep and dirty|Is, dyb og beskidt|Derin ve kirli buz
+File a plan for Mars, or run the processing plant twice|Gem en plan for Mars, eller gennemfør to missioner for anlægget|Mars için plan kaydet ya da tesisin iki görevini tamamla
+The lander Phoenix dug up ice in 2008, a few centimetres below the ground of the far north. The white lumps vanished in four days.|Landeren Phoenix gravede i 2008 is frem nogle få centimeter under jorden højt mod nord. De hvide klumper forsvandt på fire dage.|Phoenix aracı 2008'de uzak kuzeyde zeminin birkaç santimetre altından buz çıkardı. Beyaz topaklar dört günde yok oldu.
+Ice also lies below the surface farther south. A crew would want a place that is warm enough for the power system and close enough to the ice.|Der ligger også is under overfladen længere mod syd. En besætning vil have et sted, der er varmt nok til strømmen og tæt nok på isen.|Daha güneyde de yüzeyin altında buz vardır. Mürettebat, elektrik sistemi için yeterince ılık ve buza yeterince yakın bir yer ister.
+The soil holds salts called perchlorates. They are harmful to the thyroid gland, so water and soil must be cleaned before use.|Jorden rummer salte, der hedder perklorater. De skader skjoldbruskkirtlen, så vand og jord skal renses før brug.|Toprakta perklorat denen tuzlar vardır. Tiroit bezine zararlıdırlar; bu yüzden su ve toprak kullanılmadan önce temizlenmelidir.
+To melt and clean ice needs power every day. This is why a base plans its power before its garden.|At smelte og rense is kræver strøm hver dag. Derfor planlægger en base sin strøm før sin have.|Buzu eritip temizlemek her gün elektrik ister. Bu yüzden üs, bahçesinden önce elektriğini planlar.
+From the air you cannot breathe|Af luften, du ikke kan ånde|Soluyamadığın havadan
+The air of Mars is 95 percent carbon dioxide. At about 800 degrees, a ceramic cell with a voltage across it pulls one oxygen atom from each molecule.|Mars' luft er 95 procent kuldioxid. Ved cirka 800 grader trækker en keramisk celle med spænding over sig ét iltatom ud af hvert molekyle.|Mars havasının yüzde 95'i karbondioksittir. Yaklaşık 800 derecede, üzerine gerilim verilen seramik hücre her molekülden bir oksijen atomu çeker.
+MOXIE did this at up to 12 grams an hour, with a purity of 98 percent or better. A person needs about 35 grams an hour.|MOXIE gjorde det med op til 12 gram i timen og en renhed på 98 procent eller bedre. Et menneske bruger cirka 35 gram i timen.|MOXIE bunu saatte 12 grama kadar, yüzde 98 ya da daha iyi saflıkla yaptı. Bir insana saatte yaklaşık 35 gram gerekir.
+Breathing is the small part. A rocket that lifts a crew from Mars needs tens of tonnes of oxygen.|At ånde er den lille del. En raket, der løfter en besætning fra Mars, kræver tonsvis af ilt.|Solumak işin küçük bölümüdür. Mürettebatı Mars'tan kaldıran rokete onlarca ton oksijen gerekir.
+The way home is made on the spot|Vejen hjem laves på stedet|Dönüş yolu yerinde yapılır
+File a plan for Mars, or pump fuel at Meridian Station|Gem en plan for Mars, eller pump brændstof på Meridian-stationen|Mars için plan kaydet ya da Meridian İstasyonu'nda yakıt pompala
+Carbon dioxide from the air and hydrogen from water make methane and water. Paul Sabatier described the reaction before the First World War. The Space Station has used it to win back water.|Kuldioxid fra luften og brint fra vand giver metan og vand. Paul Sabatier beskrev reaktionen før Første Verdenskrig. Rumstationen har brugt den til at vinde vand tilbage.|Havadan karbondioksit ve sudan hidrojen, metan ve su verir. Paul Sabatier tepkimeyi Birinci Dünya Savaşı'ndan önce anlattı. Uzay İstasyonu onu su geri kazanmak için kullandı.
+Methane is easier to store than hydrogen. It burns with the oxygen that the same plant makes.|Metan er lettere at opbevare end brint. Den brænder med den ilt, som det samme anlæg laver.|Metanı saklamak hidrojenden kolaydır. Aynı tesisin yaptığı oksijenle yanar.
+Your lunar base can supply oxygen, which is 78 percent of the mass of this fuel. The methane comes from the Earth. On Mars both can be made in one place.|Din månebase kan levere ilt, som er 78 procent af brændstoffets masse. Metanen kommer fra Jorden. På Mars kan begge laves på ét sted.|Ay üssün, bu yakıtın kütlesinin yüzde 78'i olan oksijeni sağlayabilir. Metan Dünya'dan gelir. Mars'ta ikisi de aynı yerde yapılabilir.
+A garden is a machine with leaves|En have er en maskine med blade|Bahçe, yaprakları olan bir makinedir
+Put the greenhouse into service|Sæt drivhuset i drift|Serayı hizmete al
+Plants give food, take up carbon dioxide and return oxygen and water. They need light, warmth, water and care, and they can fail.|Planter giver mad, optager kuldioxid og giver ilt og vand tilbage. De kræver lys, varme, vand og pasning, og de kan slå fejl.|Bitkiler yiyecek verir, karbondioksit alır, oksijen ve su geri verir. Işık, sıcaklık, su ve bakım isterler; başarısız da olabilirler.
+Astronauts first ate lettuce grown on the Space Station in August 2015. In 2022, researchers grew small plants in real lunar soil from the Apollo flights. They grew, but slowly and under stress.|Astronauter spiste første gang salat dyrket på Rumstationen i august 2015. I 2022 dyrkede forskere små planter i rigtig månejord fra Apollo. De voksede, men langsomt og under stress.|Astronotlar Uzay İstasyonu'nda yetişen marulu ilk kez Ağustos 2015'te yedi. 2022'de araştırmacılar Apollo'dan gelen gerçek Ay toprağında küçük bitkiler yetiştirdi. Büyüdüler ama yavaş ve zorlanarak.
+The greenhouse of your base adds food each day. The first crews on Mars would still live mostly on food from the Earth.|Basens drivhus giver mad hver dag. De første besætninger på Mars ville stadig mest leve af mad fra Jorden.|Üssünün serası her gün yiyecek ekler. Mars'taki ilk mürettebat yine de çoğunlukla Dünya'dan gelen yiyecekle yaşardı.
+A metre or two of ground|En meter jord eller to|Bir iki metre toprak
+File a plan for Mars, or pass a test of ITV-01|Gem en plan for Mars, eller bestå en prøve med ITV-01|Mars için plan kaydet ya da ITV-01'in bir denemesini geç
+Mars has no magnetic field around the whole planet, and its thin air stops little. Curiosity measured about 0.64 millisieverts a day on the ground.|Mars har intet magnetfelt om hele planeten, og den tynde luft stopper kun lidt. Curiosity målte cirka 0,64 millisievert om dagen på jorden.|Mars'ın bütün gezegeni saran bir manyetik alanı yoktur ve ince havası pek az şeyi durdurur. Curiosity yüzeyde günde yaklaşık 0,64 milisievert ölçtü.
+Two metres of soil or more bring that down strongly. Old lava tunnels would offer the same for free, if one lies at the right place.|To meter jord eller mere sænker det kraftigt. Gamle lavatunneler ville give det samme gratis, hvis en ligger det rigtige sted.|İki metre ya da daha fazla toprak bunu çok azaltır. Doğru yerdeyse eski lav tünelleri aynı korumayı bedava sunar.
+The printed walls of your lunar base serve the same purpose.|De printede vægge i din månebase tjener det samme formål.|Ay üssünün basılmış duvarları da aynı işe yarar.
+How far is too far|Hvor langt er for langt|Ne kadar uzak, fazla uzaktır
+Drive the lunar rover|Kør i månebilen|Ay aracını sür
+The lunar rover of Apollo carried two people at about 13 km/h. The rule was never to drive farther than the crew could walk back.|Apollos månebil bar to mennesker med cirka 13 km/t. Reglen var aldrig at køre længere, end besætningen kunne gå tilbage.|Apollo Ay aracı iki kişiyi yaklaşık 13 km/sa ile taşırdı. Kural, yürüyerek dönülebilecek yerden uzağa gitmemekti.
+Opportunity drove 45 kilometres on Mars, more than any other machine on another world. It took 14 years.|Opportunity kørte 45 kilometer på Mars, mere end nogen anden maskine på en anden verden. Det tog 14 år.|Opportunity Mars'ta 45 kilometre gitti; başka bir dünyadaki her makineden çok. Bu 14 yıl sürdü.
+A vehicle with air inside changes the rule. Then the limit is not oxygen in a suit but power, food and the chance of repair.|Et køretøj med luft indeni ændrer reglen. Så er grænsen ikke ilten i en dragt, men strøm, mad og muligheden for reparation.|İçinde hava olan bir araç kuralı değiştirir. O zaman sınır giysideki oksijen değil; elektrik, yiyecek ve onarım olanağıdır.
+What turns a visit into a place|Det, der gør et besøg til et sted|Ziyareti bir yere dönüştüren şey
+Put all ten buildings of the moonbase into service|Sæt alle ti bygninger i månebasen i drift|Ay üssünün on yapısını da hizmete al
+A settlement needs more than a base does: spare capacity, spare people, and machines that can make parts for machines.|En bosættelse kræver mere end en base: ekstra kapacitet, ekstra mennesker og maskiner, der kan lave dele til maskiner.|Yerleşime üsten fazlası gerekir: yedek kapasite, yedek insan ve makinelere parça yapabilen makineler.
+Your base has ten buildings in service and still needs the Earth. It imports its electronics, its medicines, its seals and its seeds. That is normal, and it will stay so for a long time.|Din base har ti bygninger i drift og har stadig brug for Jorden. Den får elektronik, medicin, pakninger og frø derfra. Det er normalt og vil være sådan længe.|Üssünün on yapısı çalışıyor ve Dünya'ya hâlâ ihtiyacı var. Elektroniğini, ilaçlarını, contalarını ve tohumlarını oradan alır. Bu olağandır ve uzun süre böyle kalacaktır.
+Project Ares Gate starts from here. Its steps are listed on the base board.|Projekt Ares Gate begynder her. Trinene står på basetavlen.|Ares Gate Projesi buradan başlar. Adımları üs panosunda listelenir.
+Sun|Solen|Güneş
+2.3 times the area|# gange arealet|# kat alan
+same light, more space|samme lys, mere plads|aynı ışık, daha çok yer
+Light spreads out with the square of the distance|Lys spredes med kvadratet på afstanden|Işık, uzaklığın karesiyle dağılır
+Jupiter|Jupiter|Jüpiter
+Main belt|Asteroidebæltet|Ana kuşak
+Not to scale|Ikke i målestok|Ölçekli değildir
+Earth at departure|Jorden ved afgang|Ayrılışta Dünya
+Mars at arrival|Mars ved ankomst|Varışta Mars
+Mars at departure|Mars ved afgang|Ayrılışta Mars
+The cheapest path is half an ellipse|Den billigste bane er en halv ellipse|En ucuz yol yarım elipstir
+Lowest and highest ground temperatures|Jordens laveste og højeste temperatur|En düşük ve en yüksek zemin sıcaklığı
+Thrust needed to hold up the same ship|Kraft til at holde det samme skib oppe|Aynı gemiyi havada tutacak itki
+Upper stage: crew, computer, ascent engine|Øverst: besætning, computer, startmotor|Üst: mürettebat, bilgisayar, kalkış motoru
+Lower stage:|Nederst:|Alt:
+descent engine, tanks|landingsmotor, tanke|iniş motoru, tanklar
+Contact probe|Føler|Temas sondası
+Engine nozzle|Motorens dyse|Motor lülesi
+The lander, front view|Fartøjet set forfra|Aracın önden görünüşü
+Oxidizer tank|Iltningsmiddel|Oksitleyici tankı
+Fuel tank|Brændstoftank|Yakıt tankı
+Valve|Ventil|Vana
+Chamber|Kammer|Yanma odası
+Hot gas|Varm gas|Sıcak gaz
+Arming circuit, bus B|Klargøring, skinne B|Hazırlama devresi, B barası
+The two liquids ignite when they touch|De to væsker antændes, når de mødes|İki sıvı değince tutuşur
+Liquid|Væske|Sıvı
+Pressure gas|Trykgas|Basınç gazı
+To the user|Til forbrug|Kullanıma
+Gauge|Måler|Gösterge
+What counts is how long it lasts|Det gælder, hvor længe den rækker|Önemli olan ne kadar yeteceğidir
+Breaker|Afbryder|Kesici
+Computer|Computer|Bilgisayar
+Radar|Radar|Radar
+Displays|Skærme|Göstergeler
+Engine arming|Klargøring|Motor hazırlama
+Thruster valves|Dyseventiler|İtici vanaları
+If one bus fails, the other half of the ship goes on|Svigter én skinne, kører den anden halvdel videre|Bir bara giderse geminin öbür yarısı çalışır
+Pump|Pumpe|Pompa
+Cabin|Kabine|Kabin
+Filter|Filter|Filtre
+Cleaned air returns|Renset luft kommer tilbage|Temiz hava geri döner
+Power from bus B|Strøm fra skinne B|B barasından elektrik
+People use oxygen|Mennesker bruger ilt|İnsanlar oksijen kullanır
+and breathe out carbon dioxide|og ånder kuldioxid ud|karbondioksit verir
+No pump, no fresh air|Ingen pumpe, ingen frisk luft|Pompa yoksa temiz hava yok
+Engine and electronics|Motor og elektronik|Motor ve elektronik
+Coolant loop|Kølekreds|Soğutma devresi
+Radiator|Radiator|Radyatör
+Infrared light|Infrarødt lys|Kızılötesi ışık
+Sunlight adds heat too|Sollys giver også varme|Güneş de ısı ekler
+In a vacuum, heat leaves only as light|I vakuum forsvinder varme kun som lys|Vakumda ısı ancak ışık olarak gider
+Gyro platform|Gyroplatform|Jiro platformu
+Engine and thrusters|Motor og dyser|Motor ve iticiler
+Warnings|Advarsler|Uyarılar
+2,048 words of working memory|# ord arbejdshukommelse|# sözcük çalışma belleği
+36,864 words of fixed memory|# ord fast hukommelse|# sözcük sabit bellek
+It reads, decides and acts all the time|Den læser, beslutter og handler hele tiden|Sürekli okur, karar verir ve uygular
+Platform|Platform|Platform
+Up|Op|Yukarı
+Forward|Frem|İleri
+Gyros hold the platform still|Gyroer holder platformen stille|Jirolar platformu sabit tutar
+Accelerometers feel each push|Accelerometre mærker hvert skub|İvmeölçerler her itişi hisseder
+The computer adds them up|Computeren lægger dem sammen|Bilgisayar bunları toplar
+push x time = speed|skub x tid = fart|itiş x zaman = hız
+speed x time = place|fart x tid = sted|hız x zaman = yer
+Stars correct small errors|Stjerner retter små fejl|Yıldızlar küçük hataları düzeltir
+Knowing the way without a view|At kende vejen uden at se ud|Dışarı bakmadan yolu bilmek
+1.3 seconds one way|# sekunder én vej|tek yön # saniye
+Far side|Bagside|Arka yüz
+To Mars: 3 to 22 minutes one way|Til Mars: # til # minutter én vej|Mars'a: tek yön # - # dakika
+A signal goes only in a straight line|Et signal går kun i en lige linje|Sinyal yalnız düz gider
+Group 4|Gruppe #|Grup #
+Seen from above. Each turn needs two pushes|Set fra oven. Hver drejning kræver to skub|Üstten görünüş. Her dönüş iki itiş ister
+Braking|Bremsning|Frenleme
+The ship tips upright|Skibet rejser sig|Gemi dikleşir
+Your hands|Dine hænder|Senin ellerin
+Your ship|Dit skib|Senin gemin
+0.45 m/s or less|# m/s eller mindre|# m/s ya da az
+Go lower to catch up, go higher to fall back|Lavere for at indhente, højere for at falde tilbage|Yetişmek için alçal, geride kalmak için yüksel
+Slow, straight, in the center|Langsomt, lige og i midten|Yavaş, düz, ortada
+MASTER ALARM|Master alarm|Ana alarm
+Silence it, read the panel|Sluk lyden, læs panelet|Sesi sustur, paneli oku
+Pressure falls|Trykket falder|Basınç düşüyor
+Bus dead|Skinne død|Bara ölü
+Alarm 1202|Alarm #|Alarm #
+Low fuel|Lavt brændstof|Az yakıt
+Close visors|Luk visirer|Vizörleri kapat
+Reset breaker|Nulstil afbryder|Kesiciyi sıfırla
+Keep flying|Flyv videre|Uçmayı sürdür
+Land or abort|Land eller afbryd|İn ya da vazgeç
+First silence, then think, then act|Først ro, så tænk, så handl|Önce sustur, sonra düşün, sonra yap
+Command|Kommando|Komuta
+Airlock|Luftsluse|Hava kilidi
+Generators|Generatorer|Üreteçler
+Side view, simplified|Set fra siden, forenklet|Yandan görünüş, basitleştirilmiş
+Burn here|Brænd her|Burada ateşle
+changes the height here|ændrer højden her|buradaki yüksekliği değiştirir
+low and fast|lav og hurtig|alçak ve hızlı
+high and slow|høj og langsom|yüksek ve yavaş
+A burn acts on the opposite side|En forbrænding virker på den modsatte side|Ateşleme karşı tarafı etkiler
+Ship|Skib|Gemi
+The gas pushes the ship|Gassen skubber skibet|Gaz gemiyi iter
+The ship pushes the gas|Skibet skubber gassen|Gemi gazı iter
+Tilt left:|Hæld til venstre:|Sola eğil:
+moves left until you tilt back|flyver til venstre, til du hælder tilbage|ters eğilene kadar sola gider
+No ground and no air needed|Hverken jord eller luft er nødvendig|Zemin de hava da gerekmez
+Ground|Jorden|Yer
+Earth orbit|Kredsløb om Jorden|Dünya yörüngesi
+Path to the Moon|På vej til Månen|Ay yolu
+Lunar ground|Månens overflade|Ay yüzeyi
+Prices in kilometres a second|Priser i kilometer i sekundet|Fiyatlar saniyede kilometre
+Lander|Landingsfartøj|İniş aracı
+Hydrogen|Brint|Hidrojen
+Hall thruster|Hall-dyse|Hall iticisi
+Seconds that one kilogram holds up its own weight|Sekunder, et kilo kan holde sin egen vægt oppe|Bir kilogramın kendi ağırlığını taşıdığı saniye
+The long bar is weak: twenty of them push like the weight of a bicycle|Den lange bjælke er svag: tyve dyser skubber som vægten af en cykel|Uzun çubuk zayıftır: yirmisi bir bisikletin ağırlığı kadar iter
+Sun storm|Solstorm|Güneş fırtınası
+Stronger particles|Stærkere partikler|Daha güçlü parçacıklar
+Cosmic rays|Kosmisk stråling|Kozmik ışınlar
+Thin wall|Tynd væg|İnce duvar
+Water or soil|Vand eller jord|Su ya da toprak
+Shelter|Ly|Sığınak
+Thick layers stop most, never all|Tykke lag stopper det meste, aldrig alt|Kalın katman çoğunu durdurur, hepsini değil
+Printed soil|Printet jord|Basılmış toprak
+Gap|Mellemrum|Boşluk
+Insulation|Isolering|Yalıtım
+Airtight liner|Tæt foring|Hava geçirmez astar
+Frame|Ramme|Çerçeve
+Air inside, 34.5 kPa|Luft indeni, # kPa|İçeride hava, # kPa
+Heat|Varme|Isı
+Dust|Støv|Toz
+Each layer does one job|Hvert lag har én opgave|Her katman tek bir iş yapar
+Balance organ: sickness for two or three days|Balanceorgan: kvalme i to eller tre dage|Denge organı: iki üç gün mide bulantısı
+Heart and blood: fluid moves to the head|Hjerte og blod: væske flytter mod hovedet|Kalp ve kan: sıvı başa doğru gider
+Spine and hips: 1 to 1.5 % less mineral each month|Ryg og hofter: # til # % mindre mineral om måneden|Omurga ve kalça: ayda %# - # mineral kaybı
+Leg muscles shrink without training|Benmuskler svinder uden træning|Bacak kasları egzersizsiz küçülür
+A body adapts to the wrong place|Kroppen tilpasser sig det forkerte sted|Beden yanlış yere uyum sağlar
+Fine soil, turned over by impacts|Fin jord, vendt af nedslag|Çarpmaların karıştırdığı ince toprak
+Broken rock|Knust sten|Kırık kaya
+Lava, layer on layer|Lava, lag på lag|Lav, katman katman
+Old crust|Gammel skorpe|Eski kabuk
+Drill core|Borekerne|Karot
+Crater|Krater|Krater
+The lower layer is usually the older one|Det nederste lag er som regel det ældste|Alttaki katman genellikle daha yaşlıdır
+Space Station|Rumstationen|Uzay İstasyonu
+AETHER9 PROGRAM|Aether9-programmet|Aether9 programı
+Plagioclase|Plagioklas|Plajiyoklaz
+Pyroxene|Pyroxen|Piroksen
+Ilmenite|Ilmenit|İlmenit
+Glass and grains|Glas og korn|Cam ve taneler
+a few %|nogle få %|yüzde birkaç
+Old mare soil, Apollo 15|Gammel havjord, Apollo 15|Eski ova toprağı, Apollo 15
+Silicon dioxide|Siliciumdioxid|Silisyum dioksit
+Iron oxide|Jernoxid|Demir oksit
+Aluminium oxide|Aluminiumoxid|Alüminyum oksit
+Magnesium oxide|Magnesiumoxid|Magnezyum oksit
+Titanium dioxide|Titandioxid|Titanyum dioksit
+Soil|Jord|Toprak
+Melt and electricity|Smeltning og strøm|Eritme ve elektrik
+Iron and slag|Jern og slagge|Demir ve cüruf
+40 kWh for each kg of oxygen|# kWh for hvert kg ilt|Her kg oksijene # kWh
+Tanks|Tanke|Tanklar
+Casting|Støbning|Döküm
+Power in, oxygen out|Strøm ind, ilt ud|Elektrik girer, oksijen çıkar
+Your crew|Din besætning|Senin mürettebatın
+Relay|Relæ|Aktarma
+The Moon blocks all radio from the Earth|Månen spærrer for al radio fra Jorden|Ay, Dünya'dan gelen bütün telsizi keser
+About 5 to 6 km/s|Cirka # til # km/s|Yaklaşık # - # km/s
+1. Heat shield takes most of the speed|#. Varmeskjoldet tager det meste af farten|#. Isı kalkanı hızın çoğunu alır
+2. Inflatable shield or parachute|#. Oppusteligt skjold eller faldskærm|#. Şişme kalkan ya da paraşüt
+3. Engines against the wind|#. Motorer mod vinden|#. Rüzgâra karşı motorlar
+4. Landing|#. Landing|#. İniş
+Air begins to matter|Luften begynder at betyde noget|Hava etkili olmaya başlar
+Too little air, too little time|For lidt luft, for lidt tid|Hava az, zaman az
+Air pressure pushes outward|Lufttrykket skubber udad|Hava basıncı dışarı iter
+Printed shell|Printet skal|Basılmış kabuk
+Foundation|Fundament|Temel
+The shell carries, the liner seals|Skallen bærer, foringen tætner|Kabuk taşır, astar sızdırmaz
+Mars air, carbon dioxide|Mars' luft, kuldioxid|Mars havası, karbondioksit
+Water from ice|Vand af is|Buzdan su
+Oxygen cell, 800 C|Iltcelle, # C|Oksijen hücresi, # C
+Split water|Spalt vandet|Suyu ayır
+Sabatier reactor|Sabatier-reaktor|Sabatier reaktörü
+Three machines, one supply of power|Tre maskiner, én strømforsyning|Üç makine, tek elektrik kaynağı
+Drill|Bor|Matkap
+Dry soil with salts|Tør jord med salte|Tuzlu kuru toprak
+Ice and soil|Is og jord|Buz ve toprak
+Heat melts the ice|Varme smelter isen|Isı buzu eritir
+Water rises, is cleaned and stored|Vandet stiger op, renses og gemmes|Su yükselir, temizlenir, saklanır
+Ice is common, clean water is not|Is er almindelig, rent vand er ikke|Buz boldur, temiz su değildir
+Plants|Planter|Bitkiler
+Carbon dioxide|Kuldioxid|Karbondioksit
+Light and power|Lys og strøm|Işık ve elektrik
+Clean water|Rent vand|Temiz su
+A garden closes the circle, never completely|En have lukker kredsløbet, aldrig helt|Bahçe döngüyü kapatır, asla tam değil
+Base|Base|Üs
+Farthest point|Fjerneste punkt|En uzak nokta
+You must be able to walk this|Du skal kunne gå hertil og tilbage|Bunu yürüyebilmelisin
+The way back sets the limit|Vejen tilbage sætter grænsen|Sınırı dönüş yolu koyar

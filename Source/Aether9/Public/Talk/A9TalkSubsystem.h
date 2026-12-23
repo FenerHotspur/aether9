@@ -31,6 +31,7 @@ class AETHER9_API UA9TalkWidget : public UUserWidget
 public:
 	FString Who, Line, Heard;
 	float Level = -1.f;                  // <0: dinlemiyor
+	void Redraw() { Invalidate(EInvalidateWidgetReason::Paint); }
 
 protected:
 	virtual int32 NativePaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Cull, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const override;

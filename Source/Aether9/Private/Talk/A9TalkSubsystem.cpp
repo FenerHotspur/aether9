@@ -227,7 +227,7 @@ void UA9TalkSubsystem::Show(const FString& InWho, const FString& InLine, const F
 	// Yanıt kendi dilindedir; sistem yazıları (kişi adı yoksa) arayüz dilinde.
 	Panel->Who = InWho; Panel->Line = InWho.IsEmpty() ? A9Language::T(InLine) : InLine; Panel->Heard = InLine.IsEmpty() && InHeard != LastHeard ? A9Language::T(InHeard) : InHeard;
 	ShowLeft = Seconds;
-	Panel->Invalidate(EInvalidateWidgetReason::Paint);
+	Panel->Redraw();
 }
 
 void UA9TalkSubsystem::Stop()
@@ -396,7 +396,7 @@ void UA9TalkSubsystem::Tick(float DeltaTime)
 	HeldFor = bWant ? HeldFor + Dt : 0.f;
 	if (bWant && !bHeld && HeldFor > 0.12f) { bHeld = true; Press(); }
 	else if (!bWant && bHeld) { bHeld = false; Release(); }
-	if (Ear.IsOpen() && Panel) { Panel->Level = Ear.Level(); Panel->Invalidate(EInvalidateWidgetReason::Paint); if (HeldFor > 14.5f) { bHeld = false; HeldFor = -100.f; Release(); } }
+	if (Ear.IsOpen() && Panel) { Panel->Level = Ear.Level(); Panel->Redraw(); if (HeldFor > 14.5f) { bHeld = false; HeldFor = -100.f; Release(); } }
 
 	if (Hearing && Hearing->bDone)
 	{
@@ -418,7 +418,7 @@ void UA9TalkSubsystem::Tick(float DeltaTime)
 	if (ShowLeft > 0.f && !Ear.IsOpen())
 	{
 		ShowLeft -= Dt;
-		if (ShowLeft <= 0.f && Panel) { Panel->Who.Reset(); Panel->Line.Reset(); Panel->Heard.Reset(); Panel->Level = -1.f; Panel->Invalidate(EInvalidateWidgetReason::Paint); }
+		if (ShowLeft <= 0.f && Panel) { Panel->Who.Reset(); Panel->Line.Reset(); Panel->Heard.Reset(); Panel->Level = -1.f; Panel->Redraw(); }
 	}
 }
 

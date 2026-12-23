@@ -1,0 +1,80 @@
+@ window | G | The Way to Mars | One good chance in 26 months | plans>=1 | File a flight plan in the operations center | hohmann
+S Mars and the Earth run around the Sun at different speeds. A cheap trip is possible only when Mars is ahead by the right angle. That happens about every 780 days.
+E The dates below are worked out by the game from the real paths of both planets. The ship of the story leaves lunar orbit, not the Earth.
+L window
+> paths, itv, mars
+# Basics of Space Flight, NASA Jet Propulsion Laboratory
+@ marsair | G | Landing on Mars | Seven minutes, and several ways to brake | marsplans>=1 | File a plan for a flight to Mars | marsentry
+S The air of Mars takes most of the speed from a ship with a heat shield. But a heavy ship runs out of height before it is slow enough for a parachute.
+H The heaviest machine that has landed there is Perseverance, about 1,025 kilograms. It used a heat shield, a parachute and a crane with rockets.
+E A crew needs landers of 20 tonnes and more. Studies propose a large inflatable shield, followed by engines that fire against the wind while the ship is still faster than sound. Nobody has done this yet.
+? marslanding>=1
+E You have landed there. Compare the speed at which the engines started with that of your first landing on the Moon.
+> gravity, landing, mars
+# R. Braun and R. Manning, Journal of Spacecraft and Rockets 44, 2007
+@ delay | G | Alone With a Delay | No one answers in time | itvtests>=1 | Pass one test of ITV-01 | link
+S A radio signal needs between 3 and 22 minutes to reach Mars. A crew can send letters, not hold a conversation.
+S When the Sun stands between the two planets, contact is lost for about two weeks. The crew must have enough plans, and the right to decide.
+E The radio test of ITV-01 holds messages back for 20 minutes, so that the crew learns to work without a quick answer.
+> radio, itv, crewhouston
+# Mars exploration, solar conjunction, NASA JPL
+@ habitat | G | Building a Habitat | First the walls, then the people | buildings>=3 | Put three buildings of the moonbase into service | habitat
+S A house on Mars must hold air pressure from inside. The danger is not that it falls in, but that it bursts. So it is round, or it is held by the weight of soil.
+E On the Moon you have learned the order of work: power first, then a landing place, then a radio, then a room with air. The same order holds on Mars.
+E Printed walls carry loads and stop radiation. They do not hold air. An airtight liner from the Earth does that.
+> marsradiation, isru, materials
+# Human Exploration of Mars, Design Reference Architecture 5.0, NASA SP-2009-566
+@ isru | G | Living off the Land | Every kilogram you do not carry | b_isru>=1 | Put the resource plant into service | sabatier
+S ISRU means In-Situ Resource Utilization: use what is there. The ship that lands with empty return tanks can be much smaller.
+S On Mars the air itself is the raw material. On the Moon it is the soil. The machines are different, and one cannot replace the other.
+H MOXIE, a device on Perseverance, made 122 grams of oxygen from the air of Mars in 16 runs between 2021 and 2023. It is the only proof so far on another planet.
+> marsoxygen, marsfuel, regolith
+# NASA and JPL, 6 September 2023
+# Design Reference Architecture 5.0, NASA SP-2009-566
+@ marswater | G | Water on Mars | Ice, deep and dirty | marsplans>=1 or works>=2 | File a plan for Mars, or run the processing plant twice | drill
+H The lander Phoenix dug up ice in 2008, a few centimetres below the ground of the far north. The white lumps vanished in four days.
+S Ice also lies below the surface farther south. A crew would want a place that is warm enough for the power system and close enough to the ice.
+S The soil holds salts called perchlorates. They are harmful to the thyroid gland, so water and soil must be cleaned before use.
+E To melt and clean ice needs power every day. This is why a base plans its power before its garden.
+> isru, marsfuel, food
+# P. Smith and others, H2O at the Phoenix Landing Site, Science 325, 2009
+# M. Hecht and others, Science 325, 2009
+@ marsoxygen | G | Oxygen on Mars | From the air you cannot breathe | b_isru>=1 | Put the resource plant into service | sabatier
+S The air of Mars is 95 percent carbon dioxide. At about 800 degrees, a ceramic cell with a voltage across it pulls one oxygen atom from each molecule.
+H MOXIE did this at up to 12 grams an hour, with a purity of 98 percent or better. A person needs about 35 grams an hour.
+S Breathing is the small part. A rocket that lifts a crew from Mars needs tens of tonnes of oxygen.
+> isru, marsfuel, oxygen
+# NASA and JPL, 6 September 2023
+@ marsfuel | G | Fuel on Mars | The way home is made on the spot | marsplans>=1 or pumped>=1 | File a plan for Mars, or pump fuel at Meridian Station | sabatier
+S Carbon dioxide from the air and hydrogen from water make methane and water. Paul Sabatier described the reaction before the First World War. The Space Station has used it to win back water.
+S Methane is easier to store than hydrogen. It burns with the oxygen that the same plant makes.
+E Your lunar base can supply oxygen, which is 78 percent of the mass of this fuel. The methane comes from the Earth. On Mars both can be made in one place.
+> isru, marswater, propulsion
+# Design Reference Architecture 5.0, NASA SP-2009-566
+@ food | G | Food | A garden is a machine with leaves | b_green>=1 | Put the greenhouse into service | garden
+S Plants give food, take up carbon dioxide and return oxygen and water. They need light, warmth, water and care, and they can fail.
+H Astronauts first ate lettuce grown on the Space Station in August 2015. In 2022, researchers grew small plants in real lunar soil from the Apollo flights. They grew, but slowly and under stress.
+E The greenhouse of your base adds food each day. The first crews on Mars would still live mostly on food from the Earth.
+L stores
+> marswater, medicine, habitat
+# A.-L. Paul, S. Elardo and R. Ferl, Communications Biology 5, 2022
+# Veggie, NASA
+@ marsradiation | G | Shelter on Mars | A metre or two of ground | marsplans>=1 or itvtests>=1 | File a plan for Mars, or pass a test of ITV-01 | shield
+S Mars has no magnetic field around the whole planet, and its thin air stops little. Curiosity measured about 0.64 millisieverts a day on the ground.
+S Two metres of soil or more bring that down strongly. Old lava tunnels would offer the same for free, if one lies at the right place.
+E The printed walls of your lunar base serve the same purpose.
+> radiation, habitat
+# D. Hassler and others, Science 343, 2014
+@ transport | G | Travel on the Surface | How far is too far | rover>=1 | Drive the lunar rover | rover
+H The lunar rover of Apollo carried two people at about 13 km/h. The rule was never to drive farther than the crew could walk back.
+H Opportunity drove 45 kilometres on Mars, more than any other machine on another world. It took 14 years.
+E A vehicle with air inside changes the rule. Then the limit is not oxygen in a suit but power, food and the chance of repair.
+> materials, habitat, environments
+# Apollo Program Summary Report, NASA JSC-09423, 1975
+# Mars Exploration Rover mission pages, NASA JPL
+@ settlement | G | Staying | What turns a visit into a place | buildings>=10 | Put all ten buildings of the moonbase into service | habitat
+S A settlement needs more than a base does: spare capacity, spare people, and machines that can make parts for machines.
+E Your base has ten buildings in service and still needs the Earth. It imports its electronics, its medicines, its seals and its seeds. That is normal, and it will stay so for a long time.
+F Project Ares Gate starts from here. Its steps are listed on the base board.
+> habitat, isru, food, transport
+# Design Reference Architecture 5.0, NASA SP-2009-566

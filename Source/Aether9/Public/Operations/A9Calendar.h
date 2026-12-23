@@ -9,8 +9,8 @@ struct FA9BaseRecord;
 
 namespace A9Calendar
 {
-	// Üssün yeri: Sessizlik Denizi, ilk iniş bölgesi. Mars: Jezero kraterinin batı deltası.
-	constexpr double BaseLon = 23.47, BaseLat = 0.67, JezeroLon = 77.45, JezeroLat = 18.44;
+	// Üssün yeri: arazi modelinin dayandığı bölge (Apollo 15 çevresi; FA9MoonSite::Coordinates ile aynı). Mars: Jezero kraterinin batı deltası.
+	constexpr double BaseLon = 3.6, BaseLat = 26.1, JezeroLon = 77.45, JezeroLat = 18.44;
 
 	enum class EKind : uint8 { Cargo, Build, Test, Sun, Radio, Window, Season };
 	struct FEvent { double Day = 0.0, Length = 0.0; EKind Kind = EKind::Sun; FString Text; };

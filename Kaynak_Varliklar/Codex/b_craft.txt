@@ -1,0 +1,169 @@
+@ craft | B | The Lander | Two stages, two people, no spare parts | open | | lander
+E The lander has two stages. The lower one carries the descent engine, its tanks, the legs and most supplies. It stays on the Moon. The upper one holds the crew, the computer and the ascent engine.
+H The layout follows the Apollo Lunar Module, which landed people on the Moon six times between July 1969 and December 1972.
+F Aether9 is a program of an alternate history. The name, the markings and the crew are fictional.
+E Its systems are simulated one by one: fuel, power, oxygen, heat, thrusters and computer. If one of them stops, the others feel it.
+V Empty mass = 6,800 kg
+V Descent fuel, full = 8,200 kg
+V Descent engine = 45,000 N
+V Specific impulse = 311 s
+L ship
+> electrical, fuel, lifesupport, rcs, landing
+# Apollo Operations Handbook, Lunar Module, Grumman and NASA, LMA790-3-LM
+# Apollo Program Summary Report, NASA JSC-09423, 1975
+@ engines | B | Engines of the Ship | One to come down, one to go home | open | | engine
+E The descent engine can be throttled from 10 to 100 percent. It arms only when MAIN BUS B has power and the DESCENT ENGINE ARM switch is set.
+H The real descent engine also burned Aerozine 50 with nitrogen tetroxide. The two liquids ignite when they touch, so no igniter can fail.
+E The ascent engine has one level of thrust and starts once. There is no second way off the Moon.
+? launches>=1
+E On your climb it burned about as long as a real one: a little over seven minutes from the ground to orbit.
+V Descent = 45,000 N, 311 s
+V Ascent = 15,600 N, 311 s
+V Lowest throttle = 10 %
+> propulsion, fuel, deltav
+# Apollo Operations Handbook, Lunar Module, LMA790-3-LM
+@ fuel | B | Fuel System | Seconds, not kilograms | open | | tank
+E The gauge shows kilograms, but a pilot thinks in seconds. The LOW FUEL light comes on when the tanks hold enough for 90 seconds at 30 percent thrust.
+E Fuel moves in the tanks. A hard turn makes it slosh, and the ship answers a moment later. Smooth hands save fuel twice.
+H Apollo 11 landed with propellant for well under a minute of hover left. The crew had flown past a field of boulders.
+? note_fuel>=1
+E Your ship has reported low fuel. At that point only two decisions are good: land at once, or abort. Hovering takes the fuel that both of them need.
+L fuel
+> engines, landing, emergency
+# Apollo 11 Mission Report, NASA MSC-00171, 1969
+@ electrical | B | Electrical System | Two buses, one battery | open | | buses
+E Two main buses share the load. MAIN BUS A feeds the computer, the landing radar and the displays. MAIN BUS B feeds the engine arming circuit, the thruster valves and the oxygen pump.
+E If bus A fails you still have thrust, but no numbers. If bus B fails you still have numbers, but no thrust and no fresh oxygen. The cabin air then loses quality in a few minutes, not at once.
+E First action after a failure: open the breaker of the dead bus, wait, close it. If it holds, restart the program on the computer.
+H On Apollo 13, in April 1970, an oxygen tank failed and the fuel cells of the command ship died. The crew lived on the batteries of the lander for almost four days.
+? note_a>=1
+E Bus A has failed on one of your flights. The breaker protects the wires, not the computer: it opens before a wire can burn.
+? note_b>=1
+E Bus B has failed on one of your flights. That is the more dangerous one: the oxygen pump stops with it.
+V Battery = 22,000 Wh
+V Bus A = 950 W, and 320 W for the radar
+V Bus B = 150 W, pump 180 W, arming 260 W
+V Each thruster quad = 40 W
+L power
+> lifesupport, computer, electronics, emergency
+# Apollo Operations Handbook, Lunar Module, LMA790-3-LM
+# Apollo 13 Mission Report, NASA MSC-02680, 1970
+@ lifesupport | B | Life Support | Air, pressure and a fan that must not stop | open | | air
+E A pump on MAIN BUS B moves cabin air through the filter and adds oxygen from the tank. The fan noise you hear is this pump. If the sound stops, something is wrong.
+S A person uses about 0.84 kg of oxygen a day and breathes out about 1 kg of carbon dioxide. In a closed cabin the carbon dioxide becomes dangerous long before the oxygen runs out.
+H The crew of Apollo 13 built an adapter from tape, plastic and a flight plan cover to fit square filters into a round opening.
+? note_pump>=1
+E Your oxygen pump has stopped during a flight. Check the switch and MAIN BUS B before you open a visor.
+L air
+> oxygen, electrical, medicine
+# Biomedical Results of Apollo, NASA SP-368, 1975
+# Life Support Baseline Values and Assumptions Document, NASA
+@ oxygen | B | Oxygen | How long it lasts | open | | tank
+E The tank holds up to 22 kg. The figure to watch is not the tank but the hours that it lasts at the present use.
+S The lunar lander of Apollo used pure oxygen at about one third of sea level pressure. At that low pressure the lungs receive as much oxygen as on the ground, and the cabin walls can be thin.
+E A suit is a second, smaller ship. In this game its oxygen lasts 13 minutes, which is much less than the hours of a real suit. It keeps a walk tense without taking your evening.
+? buildings>=3
+E The base makes its own oxygen when ISRU-04 works. The pages on lunar soil explain where it comes from.
+V Tank = 22 kg
+V Suit in the game = 13 minutes
+L air
+> lifesupport, regolith, marsoxygen
+# Biomedical Results of Apollo, NASA SP-368, 1975
+@ heat | B | Temperature Control | The hard part is getting rid of heat | open | | heatflow
+S A spacecraft makes heat all the time, and a vacuum is a good insulator. Heat leaves only as infrared light from a radiator, or with water that turns to vapour outside.
+H The Apollo lander cooled itself with a sublimator: a thin layer of ice on a metal plate that turned to vapour in the vacuum.
+E In this game the hull moves toward 110 degrees in sunlight and toward -120 in shadow. The engine and the electronics add heat. The change is slow, so a warning gives you time.
+V Warning, hot = 150 C
+V Warning, cold = -90 C
+L hull
+> thermal, itvheat, environments
+# Apollo Operations Handbook, Lunar Module, LMA790-3-LM
+@ computer | B | Guidance Computer | A very small memory, and it landed | open | | agc
+H The Apollo Guidance Computer had 2,048 words of working memory and 36,864 words of fixed memory. The fixed part was woven by hand from wire and small magnetic rings.
+H During the landing of Apollo 11 it showed the alarms 1202 and 1201. A radar switch gave it work that it did not need. It dropped the less important jobs and kept flying the ship.
+E Your keyboard works in the same way. VERB says what to do, NOUN says with what. Program 63 brakes, 64 shows the landing site, 66 lets you fly by hand.
+E The computer estimates height from its own sensors. The radar measures it. If they differ near the ground and the radar is steady, trust the radar.
+V Working memory = 2,048 words
+V Fixed memory = 36,864 words
+V Clock = about 1 MHz
+> electrical, navigation, electronics
+# J. Tomayko, Computers in Spaceflight, NASA CR-182505, 1988
+# Apollo 11 Mission Report, NASA MSC-00171, 1969
+@ navigation | B | Navigation | Where am I, and how do I know | open | | navframe
+S Gyros keep a platform still while the ship turns around it. Accelerometers on the platform feel every push. A computer adds the pushes up and knows speed and place, without any view outside.
+S Small errors grow with time. So the crew measures stars, and stations on the Earth measure the radio signal.
+E The attitude ball shows where the ship points, not where it goes. Over the Moon a ship can point down and still climb.
+? plans>=3
+E You have solved several problems in the operations center. Real navigators check a computer in the same way: with a second method and a rough number in the head.
+> computer, orbits, radio
+# Apollo Operations Handbook, Lunar Module, LMA790-3-LM
+@ radio | B | Communications | Light is fast, and still too slow | open | | link
+S Radio moves at the speed of light. A question to the Moon and its answer need about 2.6 seconds. To Mars the same takes between 6 and 45 minutes.
+S A signal goes in a straight line. Behind the Moon there is no contact with the Earth, unless a relay satellite stands at the right place.
+H Queqiao was the first relay satellite for the far side. It was launched in May 2018 for the lander Chang'e 4.
+E Houston answers in this game with the real delay for the Moon. If the link is lost, nobody answers.
+? relaytest>=1
+E Your own relay satellite has passed its test. Without it, a crew on the far side would be alone.
+L link
+> navigation, farside, delay
+# Basics of Space Flight, NASA Jet Propulsion Laboratory
+@ rcs | B | Thrusters | Sixteen small engines hold you upright | open | | quads
+E Four groups of four small engines turn and move the ship. The valves of each group have a switch and take 40 watts from MAIN BUS B.
+S In a vacuum nothing stops a turn by itself. Each turn needs two pushes: one to start and one to stop.
+E If one group leaks, close it. The ship keeps control with three, but it answers more slowly. Below 15 percent of thruster fuel the pressure falls and you lose about half of the control.
+V Thruster fuel = 280 kg
+V Fastest turn = 14 degrees a second
+L rcs
+> newton, electrical, docking
+# Apollo Operations Handbook, Lunar Module, LMA790-3-LM
+@ landing | B | Landing Systems | Fifteen kilometres down, 1.7 km/s to lose | open | | descent
+E Powered descent has three parts. Braking takes away the orbital speed. Approach tips the ship upright so that you see the site. Landing is yours.
+E The feet carry probes 1.7 metres long. When one touches, CONTACT LIGHT comes on. Then stop the engine.
+? landings>=1
+E A landing counts as safe below 3 m/s down, 1.5 m/s sideways and 12 degrees of tilt. Your record is shown below.
+H Neil Armstrong touched down at about 0.5 m/s and drifted slightly to the left.
+V Start of braking = 15,000 m, 1,673 m/s
+V Limits = 3 m/s, 1.5 m/s, 12 degrees
+L landing
+> fuel, engines, gravity
+# Apollo 11 Mission Report, NASA MSC-00171, 1969
+@ docking | B | Docking | Two ships, 45 centimetres of room | docks>=1 | Dock with another ship | dock
+S In orbit you cannot catch a ship ahead of you by speeding up. More speed lifts you to a higher and slower orbit. To catch up, you first go lower.
+H Neil Armstrong and David Scott made the first docking on 16 March 1966 with Gemini 8. A stuck thruster then made the ship spin, and they had to come home early.
+E Your limits are 0.45 m/s and 0.45 metres off center. For the parts of a large ship in lunar orbit the limits are tighter: 0.15 m/s and 0.12 metres.
+V Limit, ships = 0.45 m/s
+V Limit, large pieces = 0.15 m/s
+> rcs, orbits, itv
+# On the Shoulders of Titans: A History of Project Gemini, NASA SP-4203, 1977
+@ emergency | B | Emergency Guide | Read this before you need it | open | | emergency
+E MASTER ALARM: press it once to silence the sound, then read the panel. The light stays until the cause is gone.
+E Cabin pressure falls: close the visors first. Look for the leak after that.
+E Main bus dead: open its breaker, wait, close it. Restart the computer program.
+E Program alarm 1202: the computer has too much to do. Watch the numbers. If they still move, keep flying.
+E Low fuel: land at once or abort. Do not hover.
+E Radar lost: use the window and the estimate of the computer, and come down more slowly.
+E Thruster leak: close the switch of that quad.
+> electrical, fuel, lifesupport, computer
+# Rules of this simulation
+@ itv | B | Interplanetary Vehicle ITV-01 | A ship that never lands | itv>=1 | Bring the first piece of ITV-01 to lunar orbit | itv
+E ITV-01 stays in space. It carries a crew from lunar orbit to Mars orbit and back, and a separate craft lands. A ship of 128 metres could never survive the air of Mars.
+E It has two kinds of engine. Two methane engines make a few strong burns near a world. Twenty electric thrusters push very gently for months.
+S The electric push is far too weak to feel. At 459 tonnes it adds about 16 metres a second each day. In months that becomes several kilometres a second.
+H NASA studied ships of this kind and published masses and drawings. None has been built, and no agency has decided to build one.
+F The ship, its yard and its crew belong to the story of Aether9.
+? itv>=8
+E All eight pieces are joined. The reactor stays cold until departure, and its shield protects only a cone. Everything the crew uses is inside that cone.
+V Length = 128 m
+V Mass with full tanks = 459 t
+V Electric power = 1.9 MW
+V Radiator, both faces = 3,200 m2
+L yard
+> itvheat, propulsion, window
+# Compass Final Report: NEP-Chemical Vehicle 1.2, NASA TM-20210017131
+# Mars transportation studies, NASA NTRS 20210026448
+@ itvheat | B | Heat of a Reactor | Four megawatts to throw away | itv>=7 | Join the generators and radiators of ITV-01 | heatflow
+S A heat engine turns only part of its heat into power. The rest must leave the ship, and in space it can leave only as infrared light.
+E ITV-01 makes 2 megawatts of electricity and about 4 megawatts of waste heat. That is why it carries 1,600 square metres of radiator panel, with both faces in use. They are the largest thing on the ship.
+S A radiator at twice the absolute temperature gives off sixteen times as much heat. So designers want them hot.
+> thermal, itv, electrical
+# MARVL radiator project, NASA Langley, NTRS 20260005820

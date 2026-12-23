@@ -44,4 +44,6 @@ struct AETHER9_API FA9CareerFile
 	UPROPERTY() TArray<FString> Worn;
 	UPROPERTY() uint8 SuitColor = 0;
 	UPROPERTY() TArray<FA9CustomPatch> Custom;
+	/** Bilgi arşivi: okunan sayfa -> okunduğu gün açık olan paragraf sayısı. */
+	UPROPERTY() TMap<FString, uint8> Codex;
 };
