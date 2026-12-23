@@ -1,4 +1,135 @@
 ; Tools/a9_dil.py uretir
+Aether 9, Houston. You are go for descent. Throttle up to full, and hold it.	Aether 9, Houston. I er klar til nedstigning. Fuld gas, og hold den.
+Nine, Houston. Halfway through the burn. Looking good from here.	Ni, Houston. Halvvejs gennem brændingen. Det ser godt ud herfra.
+Aether 9, you are go to continue powered descent. Use the throttle to hold your rate.	Aether 9, fortsæt nedstigningen med motor. Hold farten med gassen.
+Nine, you're coming down too fast. Give her more throttle.	Ni, du kommer for hurtigt ned. Giv mere gas.
+Nine, you're slowing down early. Ease the throttle back.	Ni, du bremser for tidligt. Tag lidt af gassen.
+We see your 1202. We are go on that alarm. Press reset, and keep flying.	Vi ser din 1202. Den alarm er i orden. Tryk på reset, og flyv videre.
+Nine, you're through high gate. Start slowing her down.	Ni, du er gennem den høje port. Begynd at bremse.
+The computer has your throttle now. Keep her level, and kill the drift.	Computeren styrer gassen nu. Hold hende vandret, og stop afdriften.
+Watch your drift, nine.	Hold øje med afdriften, ni.
+One hundred meters. Looking good.	Hundrede meter. Det ser godt ud.
+Fifty meters. Nice and easy.	Halvtreds meter. Stille og roligt.
+Twenty meters. You should be seeing some dust.	Tyve meter. Nu burde du se støv.
+Sixty seconds of fuel.	Brændstof til tres sekunder.
+Thirty seconds.	Tredive sekunder.
+Nine, your tanks are dry! Hold her level and brace!	Ni, tankene er tomme! Hold hende vandret, og hold fast!
+Contact light. Engine stop.	Kontaktlys. Motorstop.
+Copy, we have you down, Aether 9. That was a beautiful landing.	Modtaget, I er nede, Aether 9. Det var en smuk landing.
+Copy, we have you down, nine. That was a hard one. Check your landing gear.	Modtaget, du er nede, ni. Den var hård. Tjek landingsbenene.
+Aether 9, Houston. Aether 9, do you read? Nine, Houston, please respond.	Aether 9, Houston. Aether 9, hører I os? Ni, Houston, svar venligst.
+Aether 9, Houston. You are on the corridor. Entry angle, six point five degrees.	Aether 9, Houston. I er i korridoren. Indflyvningsvinkel seks komma fem grader.
+Nine, Houston. You are go for service module separation.	Ni, Houston. Klar til at frigøre servicemodulet.
+Separation. She's away clean.	Frigjort. Hun gled rent fra.
+Turn her around, nine. Heat shield forward.	Vend hende, ni. Varmeskjoldet forrest.
+Entry interface in thirty seconds. We'll lose you in the blackout. See you on the other side.	Atmosfæren om tredive sekunder. Vi mister jer i radiotavsheden. Vi ses på den anden side.
+Aether 9, Houston. Standing by.	Aether 9, Houston. Vi lytter.
+Aether 9, Houston, we have your signal! How do you read?	Aether 9, Houston, vi har jeres signal! Hvordan hører I os?
+Loud and clear, Houston. That was quite a ride.	Højt og tydeligt, Houston. Det var noget af en tur.
+Watch your load, nine. Roll her lift up.	Pas på belastningen, ni. Rul, så opdriften vender op.
+Nine, you're climbing out. Roll her lift down, now!	Ni, du stiger ud igen. Rul opdriften ned, nu!
+Drogues are out. Good drogues.	Stabiliseringsskærmene er ude. De er gode.
+Nine, you are clear for drogues. Deploy.	Ni, klar til stabiliseringsskærme. Udløs.
+Three good mains, nine. Beautiful.	Tre gode hovedskærme, ni. Smukt.
+Mains are out. Reefed. Waiting on full.	Hovedskærmene er ude. Halvt åbne. Vi venter på fuld.
+Five hundred feet. Stand by for splashdown.	Hundrede og halvtreds meter. Gør klar til landing i havet.
+Splashdown! Aether 9 is home.	Landet i havet! Aether 9 er hjemme.
+Swimmers are in the water. Collar is going on.	Svømmerne er i vandet. Flydekraven kommer på.
+Aether 9, this is Recovery One. We have you in sight.	Aether 9, her er Recovery Et. Vi kan se jer.
+Welcome home, Aether 9.	Velkommen hjem, Aether 9.
+Aether 9, Houston. Aether 9, Houston. Comm check, over.	Aether 9, Houston. Aether 9, Houston. Radioprøve, skifter.
+Good morning, Aether 9. Weather is clear, and the vehicle is ready. Let's wake her up.	Godmorgen, Aether 9. Vejret er klart, og raketten er klar. Lad os vække hende.
+Copy, Houston. Starting the checklist.	Modtaget, Houston. Vi begynder på tjeklisten.
+Your board is green, nine. All stations report go for launch.	Tavlen er grøn, ni. Alle stationer melder klar til opsendelse.
+Ten. Nine. Eight. Ignition sequence start. Six. Five. Four. Three. Two. One. Zero. Lift off! We have a lift off.	Ti. Ni. Otte. Tændingen begynder. Seks. Fem. Fire. Tre. To. En. Nul. Afgang! Vi har afgang.
+Tower clear. Houston has you, nine.	Fri af tårnet. Houston har dig, ni.
+Coming up on maximum pressure. She'll shake a little.	Vi nærmer os største lufttryk. Hun ryster lidt.
+First stage is spent. Stand by for staging.	Første trin er brugt op. Gør klar til adskillelse.
+Good staging. Second stage is lit.	God adskillelse. Andet trin er tændt.
+Second stage away. Third stage looks good.	Andet trin er væk. Tredje trin ser godt ud.
+Nine, you're off the line. Follow the arrow.	Ni, du er væk fra linjen. Følg pilen.
+Shutdown. Aether 9, you are in orbit.	Motorstop. Aether 9, I er i kredsløb.
+Roger, Houston. The view is something else.	Modtaget, Houston. Udsigten er noget helt særligt.
+Aether 9, Houston. You are go for the Moon.	Aether 9, Houston. I er klar til Månen.
+Ignition confirmed. Thrust is good.	Tænding bekræftet. Trykkraften er god.
+Good burn, nine. You are on your way to the Moon.	God brænding, ni. I er på vej til Månen.
+Nine, we show main bus B off line. Reset the breaker when you can.	Ni, vi ser hovedskinne B ude. Nulstil afbryderen, når du kan.
+Bus B is back. Nice work.	Skinne B er tilbage. Godt arbejde.
+We reset bus B from the ground, nine. Watch your batteries.	Vi nulstillede skinne B herfra, ni. Hold øje med batterierne.
+Nine, your path is off by a hair. We need a small correction burn.	Ni, banen er en anelse skæv. Vi skal bruge en lille rettelse.
+That's it. You are right down the middle.	Sådan. I er lige midt i.
+You are go for lunar orbit. You'll burn behind the Moon, out of contact. See you on the other side.	I er klar til kredsløb om Månen. Brændingen sker bag Månen uden kontakt. Vi ses på den anden side.
+Ignition. We're on our own now.	Tænding. Nu er vi alene.
+Aether 9, Houston. We have your signal. Good orbit!	Aether 9, Houston. Vi har jeres signal. Godt kredsløb!
+You are go for undocking, nine. The Moon is yours.	Klar til at frigøre, ni. Månen er jeres.
+Nine, you're go for the surface. Watch your footing on the ladder.	Ni, klar til at gå ud på overfladen. Pas på fodfæstet på stigen.
+I'm on the surface. It's fine powder. My boots leave clear prints.	Jeg står på overfladen. Det er fint pulver. Støvlerne sætter tydelige spor.
+Good sample. The geologists are smiling.	God prøve. Geologerne smiler.
+We have a signal from your station. All instruments are talking.	Vi har signal fra jeres station. Alle instrumenter taler.
+Seismometer is live. We can see your footsteps on the trace.	Seismometret er i gang. Vi kan se dine skridt på kurven.
+We see it, nine. That's a fine picture.	Vi ser det, ni. Det er et fint billede.
+Copy your inspection. The lander looks healthy from here.	Eftersyn modtaget. Fartøjet ser sundt ud herfra.
+Nine, watch your oxygen. Start back to the lander.	Ni, hold øje med ilten. Gå tilbage mod fartøjet.
+Oxygen is critical, nine. Get inside now!	Ilten er kritisk, ni. Kom ind nu!
+Hatch closed. Good work out there.	Lugen er lukket. Godt arbejde derude.
+You are go for lift off from the Moon.	I er klar til start fra Månen.
+Engine arm. Ascent. Proceed. We're off!	Motor armeret. Opstigning. Fortsæt. Vi er af sted!
+Shutdown. You are in orbit, nine. The command ship is waiting.	Motorstop. I er i kredsløb, ni. Kommandoskibet venter.
+Closing nicely. Keep her slow and centered.	I nærmer jer fint. Hold hende langsom og midt i.
+Too fast, nine. Slow down.	For hurtigt, ni. Sænk farten.
+Capture! Good docking. Welcome back aboard.	Fanget! God sammenkobling. Velkommen om bord igen.
+Aether 9, you are go for the burn that brings you home.	Aether 9, I er klar til den brænding, der bringer jer hjem.
+Good burn. You are coming home, nine.	God brænding. I er på vej hjem, ni.
+Nine, venting has pushed you off the corridor. Trim your entry angle.	Ni, udluftning har skubbet jer ud af korridoren. Ret indflyvningsvinklen.
+Entry angle looks good. The corridor is yours.	Indflyvningsvinklen ser god ud. Korridoren er jeres.
+Houston, you're breaking up. Houston, do you read?	Houston, I falder ud. Houston, hører I os?
+There you are, nine. We lost you for a while. Reading you loud and clear.	Der er du, ni. Vi mistede dig lidt. Vi hører dig højt og tydeligt.
+Aether nine, Houston. Meridian has a port open for you.	Aether 9, Houston. Meridian har en havn åben til jer.
+Meridian has you in sight, nine. Come in slow, on the center line.	Meridian kan se dig, ni. Kom langsomt ind på midterlinjen.
+Latches are closed. Welcome to Meridian Station.	Låsene er lukket. Velkommen til Meridian-stationen.
+Nine, you go behind the Moon in ten seconds. We will be listening on the relay. Good luck.	Ni, du går bag Månen om ti sekunder. Vi lytter på relæet. Held og lykke.
+Relay is away. It sees you, and it sees us.	Relæet er sluppet. Det ser jer, og det ser os.
+Aether nine, Houston, through the relay. We hear you. Welcome to the far side.	Aether 9, Houston, gennem relæet. Vi hører jer. Velkommen til bagsiden.
+Nine, your seismometer shows a knock. Every forty one seconds. We don't know what it is.	Ni, seismometret viser et bank. Hvert 41. sekund. Vi ved ikke, hvad det er.
+Two stations now. One more, and we can place it.	To stationer nu. En mere, så kan vi finde stedet.
+Three stations. We have a position. It's close to you, nine.	Tre stationer. Vi har en position. Den er tæt på dig, ni.
+It's the rock itself. The Sun warms the edge, the cold part holds, and it cracks. It has done that for ages.	Det er selve stenen. Solen varmer kanten, den kolde del holder igen, og den revner. Sådan har den gjort i evigheder.
+That core goes back to the first days of the Moon. Handle it with care.	Den kerne går tilbage til Månens første dage. Behandl den forsigtigt.
+You can't lift all of it. Choose what matters most.	I kan ikke løfte det hele. Vælg det vigtigste.
+Boxes are sealed. You are go to leave the far side, nine.	Kasserne er forseglet. I er klar til at forlade bagsiden, ni.
+There you are! The whole room is standing.	Der er I! Hele rummet har rejst sig.
+Come on in, nine. Propellant is through the orange door. Three of your crates are waiting in the middle.	Kom indenfor, ni. Brændstoffet er gennem den orange dør. Tre af jeres kasser venter i midten.
+Valves open. Pumps are running.	Ventilerne er åbne. Pumperne kører.
+Transfer complete. Your tank is sealed.	Overførslen er færdig. Tanken er lukket.
+That is the last crate. The crew thanks you, nine.	Det var den sidste kasse. Besætningen takker, ni.
+That delivery lets us expand. Look outside when you leave.	Den levering lader os udvide. Kig ud, når I tager af sted.
+You can see the whole coast from here.	Man kan se hele kysten herfra.
+You are clear of the port, nine. Safe trip to the Moon.	I er fri af havnen, ni. God tur til Månen.
+Copy your order, nine. The crew at the pad is loading it now.	Bestilling modtaget, ni. Holdet ved rampen laster den nu.
+Cargo lander on final approach. Look up, nine.	Fragtfartøjet er på vej ind. Kig op, ni.
+Touchdown. Your cargo is on the Moon.	Landet. Jeres fragt er på Månen.
+We lost the cargo lander, nine. We will build another one.	Vi mistede fragtfartøjet, ni. Vi bygger et nyt.
+Printer, digger and carrier are awake. They know their jobs.	Printer, graver og bærer er vågne. De kender deres arbejde.
+Stakes are in. The printer can start.	Pælene står. Printeren kan begynde.
+The last layer is down. That wall was dust a few days ago.	Det sidste lag er lagt. Den væg var støv for få dage siden.
+We see it working from here, nine. Well done.	Vi kan se herfra, at det virker, ni. Godt gået.
+Pressure is dropping in one of your buildings. Check the door seal.	Trykket falder i en af jeres bygninger. Tjek dørpakningen.
+You have an outpost, nine. Somebody can live there now.	I har en forpost, ni. Nu kan nogen bo der.
+Garage, stores, oxygen, laboratory. That is a research base.	Garage, lager, ilt, laboratorium. Det er en forskningsbase.
+Ten buildings, all working. Nobody has to come home early any more.	Ti bygninger, alle i gang. Ingen behøver tage tidligt hjem mere.
+We see you down safely, nine. Nothing on the flight plan for a minute. Look around.	Vi ser dig sikkert nede, ni. Der er intet på planen et øjeblik. Se dig omkring.
+It's so quiet here. I can see the whole Earth.	Her er så stille. Jeg kan se hele Jorden.
+The rover is down and open. All four wheels look good.	Månebilen er nede og foldet ud. Alle fire hjul ser gode ud.
+Nine, one of our old landing sites is close to you. Your tracks should still be there.	Ni, et af vores gamle landingssteder er tæt på dig. Dine spor burde stadig være der.
+Scout three. Nobody has touched it since it landed. Read us the last page of the log.	Scout Tre. Ingen har rørt den, siden den landede. Læs den sidste side af loggen for os.
+That is not one of ours, nine. Krasnograd never told anyone about it.	Det er ikke en af vores, ni. Krasnograd fortalte aldrig nogen om den.
+Thank you, nine. The laser station already sees a stronger return.	Tak, ni. Laserstationen ser allerede et stærkere ekko.
+Three years of tape. The geologists here are cheering, nine.	Tre års bånd. Geologerne jubler her, ni.
+Poor Scout one. Bring the recorder home, nine.	Stakkels Scout Et. Tag optageren med hjem, ni.
+We read you, nine. A few people in this room built that lander.	Vi hører dig, ni. Nogle i dette rum byggede det fartøj.
+Aether 9, Houston. We've lost your data. Nine, please respond.	Aether 9, Houston. Vi har mistet jeres data. Ni, svar venligst.
+CREW	besætning
+HOUSTON	Houston
 Night reactor, 20 kW	Natreaktor, 20 kW
 Keeps more of the base awake in the lunar night. Stays in its shielded container	Holder mere af basen vågen i månenatten. Bliver i sin afskærmede container
 Food for four, 60 days	Mad til fire, 60 dage

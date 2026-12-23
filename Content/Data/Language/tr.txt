@@ -1,4 +1,135 @@
 ; Tools/a9_dil.py uretir
+Aether 9, Houston. You are go for descent. Throttle up to full, and hold it.	Aether 9, Houston. İnişe geçebilirsiniz. Tam gaz ver ve öyle tut.
+Nine, Houston. Halfway through the burn. Looking good from here.	Dokuz, Houston. Yanmanın yarısı bitti. Buradan iyi görünüyor.
+Aether 9, you are go to continue powered descent. Use the throttle to hold your rate.	Aether 9, motorlu inişe devam. Hızını gazla koru.
+Nine, you're coming down too fast. Give her more throttle.	Dokuz, çok hızlı iniyorsun. Daha çok gaz ver.
+Nine, you're slowing down early. Ease the throttle back.	Dokuz, erken yavaşlıyorsun. Gazı biraz kes.
+We see your 1202. We are go on that alarm. Press reset, and keep flying.	1202'ni görüyoruz. O alarmla devam edebilirsin. Sıfırla ve uçmayı sürdür.
+Nine, you're through high gate. Start slowing her down.	Dokuz, yüksek kapıyı geçtin. Yavaşlamaya başla.
+The computer has your throttle now. Keep her level, and kill the drift.	Gaz artık bilgisayarda. Aracı düz tut, kaymayı durdur.
+Watch your drift, nine.	Kaymana dikkat, dokuz.
+One hundred meters. Looking good.	Yüz metre. İyi gidiyor.
+Fifty meters. Nice and easy.	Elli metre. Sakin sakin.
+Twenty meters. You should be seeing some dust.	Yirmi metre. Artık toz görmelisin.
+Sixty seconds of fuel.	Altmış saniyelik yakıt.
+Thirty seconds.	Otuz saniye.
+Nine, your tanks are dry! Hold her level and brace!	Dokuz, tankların boş! Düz tut ve sıkı tutun!
+Contact light. Engine stop.	Temas ışığı. Motor durdu.
+Copy, we have you down, Aether 9. That was a beautiful landing.	Anlaşıldı, indiniz, Aether 9. Çok güzel bir inişti.
+Copy, we have you down, nine. That was a hard one. Check your landing gear.	Anlaşıldı, indin, dokuz. Sert oldu. İniş takımını kontrol et.
+Aether 9, Houston. Aether 9, do you read? Nine, Houston, please respond.	Aether 9, Houston. Aether 9, bizi duyuyor musun? Dokuz, Houston, lütfen yanıt ver.
+Aether 9, Houston. You are on the corridor. Entry angle, six point five degrees.	Aether 9, Houston. Koridordasınız. Giriş açısı altı buçuk derece.
+Nine, Houston. You are go for service module separation.	Dokuz, Houston. Servis modülünü ayırabilirsin.
+Separation. She's away clean.	Ayrıldı. Temiz ayrılma.
+Turn her around, nine. Heat shield forward.	Aracı çevir, dokuz. Isı kalkanı önde.
+Entry interface in thirty seconds. We'll lose you in the blackout. See you on the other side.	Otuz saniye sonra atmosfere giriş. Karartmada sizi kaybedeceğiz. Öbür tarafta görüşürüz.
+Aether 9, Houston. Standing by.	Aether 9, Houston. Dinlemedeyiz.
+Aether 9, Houston, we have your signal! How do you read?	Aether 9, Houston, sinyalinizi aldık! Bizi nasıl duyuyorsunuz?
+Loud and clear, Houston. That was quite a ride.	Net duyuyoruz, Houston. Ne yolculuktu ama.
+Watch your load, nine. Roll her lift up.	Yüke dikkat, dokuz. Kaldırmayı yukarı çevir.
+Nine, you're climbing out. Roll her lift down, now!	Dokuz, yeniden yükseliyorsun. Kaldırmayı aşağı çevir, hemen!
+Drogues are out. Good drogues.	Fren paraşütleri açıldı. Sağlam.
+Nine, you are clear for drogues. Deploy.	Dokuz, fren paraşütleri için uygun. Aç.
+Three good mains, nine. Beautiful.	Üç ana paraşüt de sağlam, dokuz. Harika.
+Mains are out. Reefed. Waiting on full.	Ana paraşütler çıktı. Yarı açık. Tam açılmayı bekliyoruz.
+Five hundred feet. Stand by for splashdown.	Yüz elli metre. Suya inişe hazır olun.
+Splashdown! Aether 9 is home.	Suya indi! Aether 9 evde.
+Swimmers are in the water. Collar is going on.	Dalgıçlar suda. Yüzdürme halkası takılıyor.
+Aether 9, this is Recovery One. We have you in sight.	Aether 9, burası Recovery Bir. Sizi görüyoruz.
+Welcome home, Aether 9.	Eve hoş geldiniz, Aether 9.
+Aether 9, Houston. Aether 9, Houston. Comm check, over.	Aether 9, Houston. Aether 9, Houston. Telsiz denemesi, tamam.
+Good morning, Aether 9. Weather is clear, and the vehicle is ready. Let's wake her up.	Günaydın, Aether 9. Hava açık, araç hazır. Hadi onu uyandıralım.
+Copy, Houston. Starting the checklist.	Anlaşıldı, Houston. Kontrol listesine başlıyoruz.
+Your board is green, nine. All stations report go for launch.	Panon yeşil, dokuz. Bütün istasyonlar fırlatmaya hazır.
+Ten. Nine. Eight. Ignition sequence start. Six. Five. Four. Three. Two. One. Zero. Lift off! We have a lift off.	On. Dokuz. Sekiz. Ateşleme başladı. Altı. Beş. Dört. Üç. İki. Bir. Sıfır. Kalkış! Kalkış gerçekleşti.
+Tower clear. Houston has you, nine.	Kule geçildi. Artık Houston'dasın, dokuz.
+Coming up on maximum pressure. She'll shake a little.	En yüksek basınca yaklaşıyoruz. Biraz sarsacak.
+First stage is spent. Stand by for staging.	Birinci kademe bitti. Ayrılmaya hazır olun.
+Good staging. Second stage is lit.	Temiz ayrılma. İkinci kademe ateşlendi.
+Second stage away. Third stage looks good.	İkinci kademe ayrıldı. Üçüncü kademe iyi görünüyor.
+Nine, you're off the line. Follow the arrow.	Dokuz, çizgiden çıktın. Oku izle.
+Shutdown. Aether 9, you are in orbit.	Motor kapandı. Aether 9, yörüngedesiniz.
+Roger, Houston. The view is something else.	Anlaşıldı, Houston. Manzara bambaşka.
+Aether 9, Houston. You are go for the Moon.	Aether 9, Houston. Ay'a gidebilirsiniz.
+Ignition confirmed. Thrust is good.	Ateşleme doğrulandı. İtki iyi.
+Good burn, nine. You are on your way to the Moon.	İyi yanma, dokuz. Ay yolundasınız.
+Nine, we show main bus B off line. Reset the breaker when you can.	Dokuz, ana bara B devre dışı görünüyor. Uygun olunca sigortayı sıfırla.
+Bus B is back. Nice work.	Bara B geri geldi. İyi iş.
+We reset bus B from the ground, nine. Watch your batteries.	Bara B'yi yerden sıfırladık, dokuz. Akülerine dikkat.
+Nine, your path is off by a hair. We need a small correction burn.	Dokuz, yolun kıl payı kaymış. Küçük bir düzeltme yanması gerek.
+That's it. You are right down the middle.	Tamamdır. Tam ortadasınız.
+You are go for lunar orbit. You'll burn behind the Moon, out of contact. See you on the other side.	Ay yörüngesine girebilirsiniz. Yanma Ay'ın arkasında, bağlantısız olacak. Öbür tarafta görüşürüz.
+Ignition. We're on our own now.	Ateşleme. Artık tek başımızayız.
+Aether 9, Houston. We have your signal. Good orbit!	Aether 9, Houston. Sinyalinizi aldık. Yörünge iyi!
+You are go for undocking, nine. The Moon is yours.	Ayrılabilirsin, dokuz. Ay sizin.
+Nine, you're go for the surface. Watch your footing on the ladder.	Dokuz, yüzeye çıkabilirsin. Merdivende bastığın yere dikkat.
+I'm on the surface. It's fine powder. My boots leave clear prints.	Yüzeydeyim. İnce bir toz. Botlarım belirgin iz bırakıyor.
+Good sample. The geologists are smiling.	İyi örnek. Jeologlar gülümsüyor.
+We have a signal from your station. All instruments are talking.	İstasyonunuzdan sinyal alıyoruz. Bütün aygıtlar konuşuyor.
+Seismometer is live. We can see your footsteps on the trace.	Sismometre çalışıyor. Adımlarını eğride görüyoruz.
+We see it, nine. That's a fine picture.	Görüyoruz, dokuz. Güzel bir görüntü.
+Copy your inspection. The lander looks healthy from here.	İnceleme anlaşıldı. Araç buradan sağlam görünüyor.
+Nine, watch your oxygen. Start back to the lander.	Dokuz, oksijenine dikkat. Araca dönmeye başla.
+Oxygen is critical, nine. Get inside now!	Oksijen kritik, dokuz. Hemen içeri gir!
+Hatch closed. Good work out there.	Kapak kapandı. Dışarıda iyi iş çıkardınız.
+You are go for lift off from the Moon.	Ay'dan kalkabilirsiniz.
+Engine arm. Ascent. Proceed. We're off!	Motor hazır. Kalkış. Devam. Gidiyoruz!
+Shutdown. You are in orbit, nine. The command ship is waiting.	Motor kapandı. Yörüngedesin, dokuz. Komuta gemisi bekliyor.
+Closing nicely. Keep her slow and centered.	Güzel yaklaşıyorsun. Yavaş ve ortada tut.
+Too fast, nine. Slow down.	Çok hızlı, dokuz. Yavaşla.
+Capture! Good docking. Welcome back aboard.	Yakaladı! İyi kenetlenme. Yeniden hoş geldiniz.
+Aether 9, you are go for the burn that brings you home.	Aether 9, sizi eve getirecek yanma için hazırsınız.
+Good burn. You are coming home, nine.	İyi yanma. Eve geliyorsunuz, dokuz.
+Nine, venting has pushed you off the corridor. Trim your entry angle.	Dokuz, havalandırma sizi koridordan itti. Giriş açısını düzelt.
+Entry angle looks good. The corridor is yours.	Giriş açısı iyi görünüyor. Koridor sizin.
+Houston, you're breaking up. Houston, do you read?	Houston, sesiniz kesiliyor. Houston, duyuyor musunuz?
+There you are, nine. We lost you for a while. Reading you loud and clear.	İşte buradasın, dokuz. Bir süre seni kaybettik. Net duyuyoruz.
+Aether nine, Houston. Meridian has a port open for you.	Aether 9, Houston. Meridian'da size açık bir kapı var.
+Meridian has you in sight, nine. Come in slow, on the center line.	Meridian seni görüyor, dokuz. Orta çizgide yavaşça gel.
+Latches are closed. Welcome to Meridian Station.	Kilitler kapandı. Meridian İstasyonu'na hoş geldiniz.
+Nine, you go behind the Moon in ten seconds. We will be listening on the relay. Good luck.	Dokuz, on saniye sonra Ay'ın arkasına geçiyorsun. Aktarmadan dinliyor olacağız. Bol şans.
+Relay is away. It sees you, and it sees us.	Aktarma uydusu bırakıldı. Sizi de bizi de görüyor.
+Aether nine, Houston, through the relay. We hear you. Welcome to the far side.	Aether 9, Houston, aktarma üzerinden. Sizi duyuyoruz. Arka yüze hoş geldiniz.
+Nine, your seismometer shows a knock. Every forty one seconds. We don't know what it is.	Dokuz, sismometren bir vuruş gösteriyor. 41 saniyede bir. Ne olduğunu bilmiyoruz.
+Two stations now. One more, and we can place it.	Şimdi iki istasyon var. Bir tane daha, yerini bulabiliriz.
+Three stations. We have a position. It's close to you, nine.	Üç istasyon. Yeri bulduk. Sana yakın, dokuz.
+It's the rock itself. The Sun warms the edge, the cold part holds, and it cracks. It has done that for ages.	Kayanın kendisi. Güneş kenarı ısıtıyor, soğuk bölüm direniyor ve çatlıyor. Çağlardır böyle.
+That core goes back to the first days of the Moon. Handle it with care.	O karot Ay'ın ilk günlerine uzanıyor. Dikkatli taşı.
+You can't lift all of it. Choose what matters most.	Hepsini kaldıramazsınız. En önemlisini seç.
+Boxes are sealed. You are go to leave the far side, nine.	Kutular mühürlü. Arka yüzden ayrılabilirsin, dokuz.
+There you are! The whole room is standing.	İşte buradasınız! Bütün salon ayakta.
+Come on in, nine. Propellant is through the orange door. Three of your crates are waiting in the middle.	İçeri gel, dokuz. Yakıt turuncu kapının ardında. Üç kasan ortada bekliyor.
+Valves open. Pumps are running.	Vanalar açık. Pompalar çalışıyor.
+Transfer complete. Your tank is sealed.	Aktarma bitti. Tankın kapatıldı.
+That is the last crate. The crew thanks you, nine.	Son kasa buydu. Mürettebat teşekkür ediyor, dokuz.
+That delivery lets us expand. Look outside when you leave.	Bu teslimatla genişleyebiliriz. Giderken dışarı bak.
+You can see the whole coast from here.	Buradan bütün kıyı görünüyor.
+You are clear of the port, nine. Safe trip to the Moon.	Kapıdan uzaklaştın, dokuz. Ay'a iyi yolculuklar.
+Copy your order, nine. The crew at the pad is loading it now.	Siparişin alındı, dokuz. Rampadaki ekip şimdi yüklüyor.
+Cargo lander on final approach. Look up, nine.	Kargo aracı son yaklaşmada. Yukarı bak, dokuz.
+Touchdown. Your cargo is on the Moon.	İniş tamam. Kargonuz Ay'da.
+We lost the cargo lander, nine. We will build another one.	Kargo aracını kaybettik, dokuz. Yenisini yaparız.
+Printer, digger and carrier are awake. They know their jobs.	Yazıcı, kazıcı ve taşıyıcı uyandı. İşlerini biliyorlar.
+Stakes are in. The printer can start.	Kazıklar çakıldı. Yazıcı başlayabilir.
+The last layer is down. That wall was dust a few days ago.	Son katman da serildi. O duvar birkaç gün önce tozdu.
+We see it working from here, nine. Well done.	Çalıştığını buradan görüyoruz, dokuz. İyi iş.
+Pressure is dropping in one of your buildings. Check the door seal.	Yapılarından birinde basınç düşüyor. Kapı contasına bak.
+You have an outpost, nine. Somebody can live there now.	Artık bir karakolun var, dokuz. Orada yaşanabilir.
+Garage, stores, oxygen, laboratory. That is a research base.	Garaj, depo, oksijen, laboratuvar. Bu bir araştırma üssü.
+Ten buildings, all working. Nobody has to come home early any more.	On yapı, hepsi çalışıyor. Artık kimse erken dönmek zorunda değil.
+We see you down safely, nine. Nothing on the flight plan for a minute. Look around.	Sağ salim indiğini görüyoruz, dokuz. Bir dakikalığına planda iş yok. Etrafına bak.
+It's so quiet here. I can see the whole Earth.	Burası çok sessiz. Dünya'nın tamamını görebiliyorum.
+The rover is down and open. All four wheels look good.	Ay aracı indi ve açıldı. Dört tekerlek de iyi görünüyor.
+Nine, one of our old landing sites is close to you. Your tracks should still be there.	Dokuz, eski iniş yerlerimizden biri sana yakın. İzlerin hâlâ orada olmalı.
+Scout three. Nobody has touched it since it landed. Read us the last page of the log.	Scout Üç. İndiğinden beri kimse dokunmadı. Bize günlüğün son sayfasını oku.
+That is not one of ours, nine. Krasnograd never told anyone about it.	O bizim değil, dokuz. Krasnograd bundan kimseye söz etmedi.
+Thank you, nine. The laser station already sees a stronger return.	Teşekkürler, dokuz. Lazer istasyonu şimdiden daha güçlü yansıma alıyor.
+Three years of tape. The geologists here are cheering, nine.	Üç yıllık bant. Buradaki jeologlar sevinç içinde, dokuz.
+Poor Scout one. Bring the recorder home, nine.	Zavallı Scout Bir. Kayıt cihazını eve getir, dokuz.
+We read you, nine. A few people in this room built that lander.	Seni duyuyoruz, dokuz. Bu odadaki birkaç kişi o aracı yaptı.
+Aether 9, Houston. We've lost your data. Nine, please respond.	Aether 9, Houston. Verinizi kaybettik. Dokuz, lütfen yanıt ver.
+CREW	mürettebat
+HOUSTON	Houston
 Night reactor, 20 kW	Gece reaktörü, 20 kW
 Keeps more of the base awake in the lunar night. Stays in its shielded container	Ay gecesinde üssün daha çoğunu açık tutar. Korumalı kabında kalır
 Food for four, 60 days	Dört kişilik yemek, 60 gün
