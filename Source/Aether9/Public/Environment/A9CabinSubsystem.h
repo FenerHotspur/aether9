@@ -30,6 +30,7 @@ public:
 
 	/** Kokpit v3 çerçevesi (cm, +X ileri, +Y sağ, +Z yukarı) -> dünya. */
 	FTransform GetFrame() const;
+	bool IsBuilt() const { return Holder != nullptr && Anchor.IsValid(); }
 	FVector GetSunDirection() const { return SunDir; }
 	/** Bu noktadan güneşe giden ışın pencerelerden birinden geçiyor mu? */
 	bool SunReaches(const FVector& World) const;

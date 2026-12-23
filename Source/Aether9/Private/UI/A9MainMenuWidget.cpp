@@ -2,6 +2,7 @@
 
 #include "UI/A9MainMenuWidget.h"
 
+#include "Audio/A9SoundscapeSubsystem.h"
 #include "Engine/GameInstance.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Blueprint/WidgetTree.h"
@@ -781,6 +782,9 @@ void UA9MainMenuWidget::BuildRows()
 
 	case EA9MenuPanel::Audio:
 		AddRow(I::Volume, K::Slider, TEXT("Master Volume"), TEXT("Overall Loudness"));
+		AddRow(I::SoundOut, K::Stepper, TEXT("Listening With"), TEXT("Headphones Place Every Machine Around You"));
+		AddRow(I::SoundRange, K::Stepper, TEXT("Loud and Quiet"), TEXT("Evening Softens the Loud Moments and Lifts the Quiet Ones"));
+		AddRow(I::AlarmLevel, K::Stepper, TEXT("Alarms"), TEXT("The Master Alarm. The Lamp Still Lights When This Is Off"));
 		AddRow(I::CommLevel, K::Stepper, TEXT("Mission Radio"), TEXT("Calls From Mission Control"));
 		AddRow(I::AmbientLevel, K::Stepper, TEXT("Ambient"), TEXT("Cabin, Suit and Station Air"));
 		AddRow(I::RadioLevel, K::Stepper, TEXT("World Radio"), TEXT("The Music Receiver. Open It in Flight With J"));
@@ -1001,6 +1005,9 @@ FString UA9MainMenuWidget::ValueFor(EA9MenuItem Item) const
 	case EA9MenuItem::WindowMode: return O->GetWindowModeLabel();
 	case EA9MenuItem::FrameLimit: return O->GetFrameLimitLabel();
 	case EA9MenuItem::Volume: return O->GetVolumeLabel();
+	case EA9MenuItem::SoundOut: return A9Sound::Label(0);
+	case EA9MenuItem::AlarmLevel: return A9Sound::Label(1);
+	case EA9MenuItem::SoundRange: return A9Sound::Label(2);
 	case EA9MenuItem::FlightModel: return O->GetAssistLabel();
 	case EA9MenuItem::Guide: return O->GetGuideLabel();
 	case EA9MenuItem::RadioLevel:
@@ -1279,6 +1286,9 @@ void UA9MainMenuWidget::AdjustSetting(int32 Direction)
 	case EA9MenuItem::WindowMode: O->CycleWindowMode(Direction); break;
 	case EA9MenuItem::FrameLimit: O->CycleFrameLimit(Direction); break;
 	case EA9MenuItem::Volume: O->CycleVolume(Direction); break;
+	case EA9MenuItem::SoundOut: A9Sound::Step(0, Direction); break;
+	case EA9MenuItem::AlarmLevel: A9Sound::Step(1, Direction); break;
+	case EA9MenuItem::SoundRange: A9Sound::Step(2, Direction); break;
 	case EA9MenuItem::FlightModel: O->CycleRealism(Direction); break;
 	case EA9MenuItem::Guide: O->CycleGuide(Direction); break;
 	case EA9MenuItem::RadioLevel:

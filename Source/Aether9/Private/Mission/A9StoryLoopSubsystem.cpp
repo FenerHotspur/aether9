@@ -1,6 +1,7 @@
 // A9StoryLoopSubsystem.cpp — bkz. A9StoryLoopSubsystem.h
 
 #include "Mission/A9StoryLoopSubsystem.h"
+#include "Audio/A9SoundscapeSubsystem.h"
 #include "Radio/A9RadioSubsystem.h"
 #include "Mission/A9FlightLog.h"
 #include "Cinematics/A9CinematicDirector.h"
@@ -782,7 +783,7 @@ void UA9StoryLoopSubsystem::TickAudio(float RealDt)
 	if (CabinLoop)
 	{
 		CabinVol = bFlash ? 0.06f : (bExternal ? 0.001f : 0.20f);
-		CabinLoop->SetVolumeMultiplier(FMath::Max(CabinVol * UA9RadioSubsystem::Ambient(this), 0.001f));
+		CabinLoop->SetVolumeMultiplier(FMath::Max(CabinVol * UA9RadioSubsystem::Ambient(this) * UA9SoundscapeSubsystem::Bed(this), 0.001f));
 		CabinLoop->SetLowPassFilterEnabled(true);
 		CabinLoop->SetLowPassFilterFrequency(CabinCutHz);
 	}
@@ -807,8 +808,8 @@ void UA9StoryLoopSubsystem::TickAudio(float RealDt)
 		bAlarmLoopOn = bWantAlarm;
 		if (bWantAlarm)
 		{
-			if (!AlarmLoop) { AlarmLoop = MakeLoop(SndAlarm, 0.55f); }
-			else { AlarmLoop->SetVolumeMultiplier(0.55f); AlarmLoop->Play(); }
+			if (!AlarmLoop) { AlarmLoop = MakeLoop(SndAlarm, FMath::Max(0.001f, 0.55f * A9Sound::Alarm())); }
+			else { AlarmLoop->SetVolumeMultiplier(FMath::Max(0.001f, 0.55f * A9Sound::Alarm())); AlarmLoop->Play(); }
 		}
 		else if (AlarmLoop)
 		{
