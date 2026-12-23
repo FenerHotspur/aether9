@@ -107,6 +107,7 @@ namespace
 		case EA9MenuPanel::Statistics:
 		case EA9MenuPanel::Qualifications: return EA9MenuPanel::Records;
 		case EA9MenuPanel::Missions:
+		case EA9MenuPanel::Join: return EA9MenuPanel::Main;
 		case EA9MenuPanel::Campaigns:
 		case EA9MenuPanel::Crew:
 		case EA9MenuPanel::Career: return EA9MenuPanel::Play;
@@ -147,6 +148,7 @@ namespace
 		case EA9MenuPanel::Qualifications: return TEXT("Qualifications");
 		case EA9MenuPanel::Films: return TEXT("Film Archive");
 		case EA9MenuPanel::Letters: return TEXT("Letters From Home");
+		case EA9MenuPanel::Join: return TEXT("Application");
 		case EA9MenuPanel::Personnel: return TEXT("Personnel File");
 		case EA9MenuPanel::Crew: return TEXT("Crew Selection Center");
 		case EA9MenuPanel::Archive: return TEXT("Historical Missions");
@@ -612,7 +614,14 @@ void UA9MainMenuWidget::BuildRows()
 		break;
 
 	case EA9MenuPanel::Play:
-		AddRow(I::Continue, K::Action, bInFlight ? TEXT("Resume Flight") : TEXT("Continue"),
+		if (!bInFlight && !bContinue)
+		{
+			// Yeni kariyerin sırası: karanlık kokpit, sonra kısa bir iniş. İlk inişten sonra yerini "Continue" alır.
+			const bool bDay = A9FlightLog::GetBest(TEXT("PowerUp")) == 0 && !A9FlightLog::GetQualifications().Contains(TEXT("PowerUp"));
+			AddRow(I::NextStep, K::Action, bDay ? TEXT("Your First Day") : TEXT("Your First Landing"), bDay ? TEXT("Wake a Dark Cockpit With Houston, Then Fly It") : TEXT("The Last 900 m to the Moon. About Three Minutes"));
+			Rows.Last().Param = FMath::Max(UA9MissionProgram::Find(bDay ? TEXT("PowerUp") : TEXT("Approach")), 0);
+		}
+		else AddRow(I::Continue, K::Action, bInFlight ? TEXT("Resume Flight") : TEXT("Continue"),
 			bInFlight ? TEXT("Return to the Flight in Progress") : (bContinue ? TEXT("Begin at Powered Descent, 900 m") : TEXT("Available After Your First Landing")), bContinue);
 		if (bInFlight) { AddRow(I::Photo, K::Action, TEXT("Photo Mode"), TEXT("Stop the Flight and Move the Camera Freely. Also F9")); }
 		{
@@ -974,8 +983,8 @@ void UA9MainMenuWidget::BuildRows()
 	{
 		if (bArchive) { Archive->Open(); } else { Archive->Close(); }
 	}
-	const bool bFile = Panel == EA9MenuPanel::Personnel;
-	if (Personnel && bFile != Personnel->IsVisible()) { if (bFile) { Personnel->Open(); } else { Personnel->Close(); } }
+	const bool bFile = Panel == EA9MenuPanel::Personnel || Panel == EA9MenuPanel::Join;
+	if (Personnel && bFile != Personnel->IsVisible()) { if (Panel == EA9MenuPanel::Join) { Personnel->OpenForm(); } else if (bFile) { Personnel->Open(); } else { Personnel->Close(); } }
 	const bool bCodex = Panel == EA9MenuPanel::Codex;
 	if (Codex && bCodex != Codex->IsVisible()) { if (bCodex) { Codex->Open(); } else { Codex->Close(); } }
 	const bool bCrew = Panel == EA9MenuPanel::Crew;
@@ -1188,6 +1197,14 @@ void UA9MainMenuWidget::SetGamepad(bool bInGamepad)
 	}
 }
 
+void UA9MainMenuWidget::AfterForm()
+{
+	if (Panel != EA9MenuPanel::Join || !Personnel) { return; }
+	const int32 R = Personnel->TakeFormResult();
+	if (R == 1) { BriefIndex = FMath::Max(UA9MissionProgram::Find(TEXT("PowerUp")), 0); OpenPanel(EA9MenuPanel::Briefing); }
+	else if (R == 2) { OpenPanel(EA9MenuPanel::Play); }
+}
+
 FString UA9MainMenuWidget::GetDebugState() const
 {
 	const bool bOk = Rows.IsValidIndex(Index);
@@ -1253,7 +1270,8 @@ void UA9MainMenuWidget::ActivateSelected()
 	if (ActivateCampaign(Rows[Index].Item)) { return; }
 	switch (Rows[Index].Item)
 	{
-	case I::Play: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Play); break;
+	case I::Play: O->PlayUISound(EA9UISound::Confirm); OpenPanel(!O->IsSessionActive() && A9Career::NeedsForm() ? EA9MenuPanel::Join : EA9MenuPanel::Play); break;
+	case I::NextStep: O->PlayUISound(EA9UISound::Confirm); BriefIndex = FMath::Clamp(Rows[Index].Param, 0, UA9MissionProgram::All().Num() - 1); OpenPanel(EA9MenuPanel::Briefing); break;
 	case I::Options: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Settings); break;
 	case I::Missions: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Missions); break;
 	case I::Records: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Records); break;
@@ -1462,9 +1480,10 @@ FReply UA9MainMenuWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKe
 		if (K == EKeys::BackSpace && !Typed.IsEmpty()) { Typed.LeftChopInline(1); BuildRows(); }
 		return FReply::Handled();   // harfler NativeOnKeyChar'a gelir; W A S D burada gezinme değildir
 	}
-	if (Panel == EA9MenuPanel::Personnel && Personnel)
+	if ((Panel == EA9MenuPanel::Personnel || Panel == EA9MenuPanel::Join) && Personnel)
 	{
 		if (!Personnel->HandleKey(K, InKeyEvent.IsRepeat())) { OpenPanel(ParentPanel()); }
+		else { AfterForm(); }
 		return FReply::Handled();
 	}
 	if (Panel == EA9MenuPanel::Crew && CrewCenter)
@@ -1506,7 +1525,7 @@ FReply UA9MainMenuWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKe
 
 FReply UA9MainMenuWidget::NativeOnKeyChar(const FGeometry& InGeometry, const FCharacterEvent& InCharEvent)
 {
-	if (Panel == EA9MenuPanel::Personnel && Personnel) { Personnel->HandleChar(InCharEvent.GetCharacter()); return FReply::Handled(); }
+	if ((Panel == EA9MenuPanel::Personnel || Panel == EA9MenuPanel::Join) && Personnel) { Personnel->HandleChar(InCharEvent.GetCharacter()); return FReply::Handled(); }
 	if (Panel == EA9MenuPanel::Archive && Archive) { Archive->HandleChar(InCharEvent.GetCharacter()); return FReply::Handled(); }
 	if (Panel == EA9MenuPanel::CampaignName)
 	{
@@ -1519,7 +1538,7 @@ FReply UA9MainMenuWidget::NativeOnKeyChar(const FGeometry& InGeometry, const FCh
 
 FReply UA9MainMenuWidget::NativeOnMouseWheel(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
 {
-	if (Panel == EA9MenuPanel::Personnel && Personnel) { Personnel->HandleWheel(InMouseEvent.GetWheelDelta()); return FReply::Handled(); }
+	if ((Panel == EA9MenuPanel::Personnel || Panel == EA9MenuPanel::Join) && Personnel) { Personnel->HandleWheel(InMouseEvent.GetWheelDelta()); return FReply::Handled(); }
 	if (Panel == EA9MenuPanel::Codex && Codex) { Codex->HandleWheel(InMouseEvent.GetWheelDelta()); return FReply::Handled(); }
 	if (Panel == EA9MenuPanel::Crew && CrewCenter) { CrewCenter->HandleWheel(InMouseEvent.GetWheelDelta()); return FReply::Handled(); }
 	if (Panel == EA9MenuPanel::Archive && Archive) { Archive->HandleWheel(InMouseEvent.GetWheelDelta()); return FReply::Handled(); }
@@ -1555,7 +1574,7 @@ FReply UA9MainMenuWidget::NativeOnMouseMove(const FGeometry& InGeometry, const F
 	{
 		SetGamepad(false);
 		if (Letter && Letter->IsOpen()) { return FReply::Handled(); }
-		if (Panel == EA9MenuPanel::Personnel && Personnel) { Personnel->HandleHover(Pos); return FReply::Handled(); }
+		if ((Panel == EA9MenuPanel::Personnel || Panel == EA9MenuPanel::Join) && Personnel) { Personnel->HandleHover(Pos); return FReply::Handled(); }
 		if (Panel == EA9MenuPanel::Codex && Codex) { Codex->HandleHover(Pos); return FReply::Handled(); }
 		if (Panel == EA9MenuPanel::Crew && CrewCenter) { CrewCenter->HandleHover(Pos); return FReply::Handled(); }
 		if (Panel == EA9MenuPanel::Archive && Archive) { Archive->HandleHover(Pos); return FReply::Handled(); }
@@ -1569,10 +1588,11 @@ FReply UA9MainMenuWidget::NativeOnMouseButtonDown(const FGeometry& InGeometry, c
 {
 	SetGamepad(false);
 	if (Letter && Letter->IsOpen()) { CloseLetter(); return FReply::Handled(); }
-	if (Panel == EA9MenuPanel::Personnel && Personnel)
+	if ((Panel == EA9MenuPanel::Personnel || Panel == EA9MenuPanel::Join) && Personnel)
 	{
 		const bool bStay = InMouseEvent.GetEffectingButton() == EKeys::RightMouseButton ? Personnel->Back() : (InMouseEvent.GetEffectingButton() != EKeys::LeftMouseButton || Personnel->HandleClick(InMouseEvent.GetScreenSpacePosition()));
 		if (!bStay) { OpenPanel(ParentPanel()); }
+		else { AfterForm(); }
 		return FReply::Handled();
 	}
 	if (Panel == EA9MenuPanel::Codex && Codex)

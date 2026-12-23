@@ -49,4 +49,9 @@ struct AETHER9_API FA9CareerFile
 	UPROPERTY() TMap<FString, uint8> Codex;
 	/** Mürettebat merkezi: asıl ve yedek ekip (A9Crew). */
 	UPROPERTY() FA9CrewFile Crew;
+	/** Başvuru formu: dolduruldu ya da atlandı; ülke ve geçmiş (0 yok, 1 test pilotu, 2 mühendis, 3 bilim insanı). */
+	UPROPERTY() bool bJoined = false;
+	UPROPERTY() bool bGreeted = false;
+	UPROPERTY() FString Country;
+	UPROPERTY() uint8 Past = 0;
 };

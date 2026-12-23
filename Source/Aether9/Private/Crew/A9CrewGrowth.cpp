@@ -80,7 +80,7 @@ void A9Crew::Sync(FA9CrewFile& F)
 	for (int32 i = F.Courses.Num() - 1; i >= 0; --i)
 	{
 		const FA9CrewCourse C = F.Courses[i];
-		if (Now < C.Start + C.Days) { continue; }
+		if (Now < C.Start + C.Days - 0.01) { continue; }
 		F.Courses.RemoveAt(i);
 		FA9CrewGrowth& G = Grow(F, C.Person);
 		G.TrainingDays += C.Days;
@@ -114,7 +114,7 @@ int32 A9Crew::Working(const FA9CrewFile& F, int32 P, int32 S) { const int32 L = 
 const TCHAR* A9Crew::ReadyName(EA9Ready R) { return R == EA9Ready::Current ? TEXT("Current") : (R == EA9Ready::Due ? TEXT("Refresher due") : TEXT("Lapsed")); }
 const TCHAR* A9Crew::DeedName(EA9CrewDeed D)
 {
-	static const TCHAR* N[] = { TEXT("Completed a course"), TEXT("Completed a refresher"), TEXT("Taught a colleague"), TEXT("Launch to orbit"), TEXT("Docking"), TEXT("Moon landing"), TEXT("Return through the atmosphere"), TEXT("Collected samples"), TEXT("Handled a fault"), TEXT("Watched crew health"), TEXT("Watched air and water"), TEXT("Led the crew") };
+	static const TCHAR* N[] = { TEXT("Completed a course"), TEXT("Completed a refresher"), TEXT("Taught a colleague"), TEXT("Launch to orbit"), TEXT("Docking"), TEXT("Landed on the Moon"), TEXT("Return through the atmosphere"), TEXT("Collected samples"), TEXT("Handled a fault"), TEXT("Watched crew health"), TEXT("Watched air and water"), TEXT("Led the crew") };
 	return N[FMath::Clamp(static_cast<int32>(D), 0, static_cast<int32>(EA9CrewDeed::Count) - 1)];
 }
 

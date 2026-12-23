@@ -406,6 +406,81 @@ mentor	mentor
 start	start
 Flight	Flyvning
 show one person	vis én person
+Up / Down	Op / Ned
+Left / Right	Venstre / Højre
+Landed on the Moon	Landede på månen
+# points	# point
+Application	Ansøgning
+APPLICATION FOR ASTRONAUT SERVICE	ansøgning om tjeneste som astronaut
+COUNTRY	land
+WHAT YOU DID BEFORE	hvad du lavede før
+Press A for a name	Tryk på A for at få et navn
+Press Enter to write	Tryk på Enter for at skrive
+Not stated	Ikke oplyst
+Test pilot	Testpilot
+Engineer	Ingeniør
+Scientist	Forsker
+You have flown aircraft that nobody had flown before. Houston speaks to you as a pilot.	Du har fløjet fly, som ingen havde fløjet før. Houston taler til dig som pilot.
+You know why machines fail. Houston gives you the numbers first.	Du ved, hvorfor maskiner svigter. Houston giver dig tallene først.
+You came to find something out. Houston knows you will ask why.	Du kom for at finde ud af noget. Houston ved, at du vil spørge hvorfor.
+The Moon is the same for everyone. Your past changes one paper in your file and how people talk to you.	Månen er ens for alle. Din fortid ændrer én prøve i din mappe, og hvordan folk taler til dig.
+Sign the application	Underskriv ansøgningen
+Your name is missing	Dit navn mangler
+Then your first day, about nine minutes	Så din første dag, cirka ni minutter
+Quick start	Hurtig start
+Skip the form and choose a mission. You can write your name later	Spring formularen over og vælg en mission. Du kan skrive dit navn senere
+ACCEPTED	antaget
+astronaut in training	astronaut under uddannelse
+Your training already counts as one written paper:	Din uddannelse tæller allerede som én skriftlig prøve:
+Your first day starts in a dark cockpit. We will wake it up together.	Din første dag begynder i et mørkt cockpit. Vi vækker det sammen.
+Enter: go to the cockpit	Enter: gå til cockpittet
+A: go to the cockpit	A: gå til cockpittet
+Up / Down: line      Left / Right: change      Enter: write or next      Esc: back	Op / Ned: linje      Venstre / Højre: skift      Enter: skriv eller næste      Esc: tilbage
+line	linje
+change	skift
+next	næste
+Your First Day	Din første dag
+Your First Landing	Din første landing
+Wake a Dark Cockpit With Houston, Then Fly It	Væk et mørkt cockpit sammen med Houston, og flyv det
+The Last # m to the Moon. About Three Minutes	De sidste # m til månen. Cirka tre minutter
+Air and Vacuum	Luft og vakuum
+Systems and Emergencies	Systemer og nødsituationer
+Orbits	Baner
+Argentina	Argentina
+Australia	Australien
+Brazil	Brasilien
+Canada	Canada
+China	Kina
+Denmark	Danmark
+Egypt	Egypten
+Finland	Finland
+France	Frankrig
+Germany	Tyskland
+Greece	Grækenland
+Iceland	Island
+India	Indien
+Iran	Iran
+Ireland	Irland
+Italy	Italien
+Japan	Japan
+Kenya	Kenya
+Korea	Korea
+Mexico	Mexico
+Netherlands	Holland
+Nigeria	Nigeria
+Norway	Norge
+Pakistan	Pakistan
+Poland	Polen
+Portugal	Portugal
+South Africa	Sydafrika
+Spain	Spanien
+Sweden	Sverige
+Switzerland	Schweiz
+Türkiye	Tyrkiet
+Ukraine	Ukraine
+United Kingdom	Storbritannien
+United States	USA
+Another country	Et andet land
 Test pilot, air force	Testpilot, flyvevåbnet
 Engineering degree in aircraft structures	Ingeniør i flykonstruktion
 He tested five fighter types and flew one short orbit. He grew up on a small island and repairs wooden boats.	Han har testet fem jagertyper og fløjet én kort tur i kredsløb. Han voksede op på en lille ø og reparerer træbåde.
@@ -1091,7 +1166,6 @@ Join the generators and radiators of ITV-01	Saml generatorer og radiatorer på I
 A heat engine turns only part of its heat into power. The rest must leave the ship, and in space it can leave only as infrared light.	En varmemaskine gør kun en del af sin varme til strøm. Resten skal ud af skibet, og i rummet kan den kun forsvinde som infrarødt lys.
 ITV-01 makes 2 megawatts of electricity and about 4 megawatts of waste heat. That is why it carries 1,600 square metres of radiator panel, with both faces in use. They are the largest thing on the ship.	ITV-01 laver 2 megawatt strøm og cirka 4 megawatt spildvarme. Derfor har det 1.600 kvadratmeter radiatorpanel med begge sider i brug. Det er det største på skibet.
 A radiator at twice the absolute temperature gives off sixteen times as much heat. So designers want them hot.	En radiator ved dobbelt absolut temperatur afgiver seksten gange så meget varme. Derfor vil man have dem varme.
-Orbits	Baner
 To stay up is to fall and miss	At blive oppe er at falde og ramme ved siden af
 A ship in orbit falls all the time. It moves sideways so fast that the ground curves away as quickly as the ship drops.	Et skib i kredsløb falder hele tiden. Det bevæger sig så hurtigt til siden, at jorden krummer væk lige så hurtigt, som skibet falder.
 A low orbit is fast and short. A high orbit is slow and long. Johannes Kepler found the rules between 1609 and 1619 from old measurements of Mars. Isaac Newton explained them in 1687.	En lav bane er hurtig og kort. En høj bane er langsom og lang. Johannes Kepler fandt reglerne mellem 1609 og 1619 ud fra gamle målinger af Mars. Isaac Newton forklarede dem i 1687.
@@ -3085,7 +3159,6 @@ E: Go into OPS-01	E: Gå ind i OPS-01
 Click: Let go	Klik: Slip
 Click: Pick up	Klik: Tag op
 Right click: Push	Højreklik: Skub
-Engineer	Ingeniør
 Doctor	Læge
 Geologist	Geolog
 Order sent. The lander is being loaded on Earth	Bestillingen er sendt. Fartøjet lastes på Jorden

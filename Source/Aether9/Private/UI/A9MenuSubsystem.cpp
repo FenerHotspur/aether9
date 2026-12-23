@@ -962,6 +962,7 @@ void UA9MenuSubsystem::LoadGameplaySettings()
 void UA9MenuSubsystem::SaveGameplaySettings() const
 {
 	if (GIsEditor || !GConfig) { return; }
+	if (A9Save::IsTest()) { return; }      // denemeler oyuncunun ayarlarını değiştirmez
 	GConfig->SetInt(A9SettingsSection, TEXT("Assist"), ReadCVar(TEXT("a9.Kolay"), 1), GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("Guide"), ReadCVar(TEXT("a9.Rehber"), 1), GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("Volume"), VolumeStep, GGameUserSettingsIni);

@@ -592,7 +592,7 @@ void UA9CrewWidget::PaintTraining(FPen& P) const
 			const float Part = FMath::Clamp(static_cast<float>((A9Crew::Day(*F) - K->Start) / FMath::Max(K->Days, 0.1f)), 0.f, 1.f);
 			P.Text(X + 300.f, Y + 24.f, K->Subject == A9Crew::SubjectBasic ? TEXT("Basic training") : (K->Subject == A9Crew::SubjectMission ? TEXT("Mission training") : A9Crew::SkillName(K->Subject)), 13.f, EkSoft, 0.f, 0, 0, 190.f);
 			P.Rect(X + 500.f, Y + 29.f, 90.f, 7.f, EkLine); P.Rect(X + 500.f, Y + 29.f, 90.f * Part, 7.f, EkInk);
-			P.Raw(X + W, Y + 24.f, A9Language::T(FString::Printf(TEXT("%d d"), FMath::CeilToInt32(K->Start + K->Days - A9Crew::Day(*F)))), 13.f, EkSoft, 1.f);
+			P.Raw(X + W, Y + 24.f, A9Language::T(FString::Printf(TEXT("%d d"), FMath::Max(1, FMath::CeilToInt32(K->Start + K->Days - A9Crew::Day(*F) - 0.02)))), 13.f, EkSoft, 1.f);
 		}
 		else { P.Text(X + 300.f, Y + 24.f, A9Crew::Busy(*F, C) ? TEXT("Teaching a colleague") : TEXT("Free"), 13.f, EkSoft); }
 		Y += 46.f;
@@ -607,7 +607,7 @@ void UA9CrewWidget::PaintTraining(FPen& P) const
 		Next < 0 ? FString(TEXT("Common training is complete")) : (Next == A9Crew::SubjectBasic ? FString(TEXT("Send both crews to basic training, 28 days")) : FString(TEXT("Send both crews to mission training, 21 days"))),
 		bBase ? FString(TEXT("Days pass at the Moonbase")) : FString(TEXT("Let one week pass")),
 		F->bCertified ? FString(TEXT("The prime crew is certified to fly")) : FString(TEXT("Certify the prime crew for flight")) };
-	const bool Can[] = { A9Crew::IsSigned(*F) && Next >= 0, !bBase, !F->bCertified && Needs.Num() == 0 };
+	const bool Can[] = { A9Crew::IsSigned(*F) && Next >= 0 && L.ContainsByPredicate([&](int32 C) { return A9Crew::Plan(*F, C, Next, -1).Refused.IsEmpty(); }), !bBase, !F->bCertified && Needs.Num() == 0 };
 	for (int32 k = 0; k < 3; ++k)
 	{
 		const float Ay = Y + k * 54.f;

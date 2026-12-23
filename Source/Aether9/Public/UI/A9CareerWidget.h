@@ -20,6 +20,10 @@ public:
 	/** Ses: 0 gezinme, 1 onay, 2 geri. */
 	void Setup(const TSharedPtr<FStandaloneCompositeFont>& InFont, TFunction<void(int32)> InSound);
 	void Open();
+	/** Yeni kariyerin başvuru formu; aynı dosyanın ilk sayfası. */
+	void OpenForm();
+	/** 0 sürüyor, 1 imzalandı, 2 hızlı başlangıç. Okununca sıfırlanır. */
+	int32 TakeFormResult() { const int32 R = FormResult; FormResult = 0; return R; }
 	void Close();
 	/** Dönüş: dosya kapanmak istiyorsa false. */
 	bool HandleKey(const FKey& Key, bool bRepeat);
@@ -49,6 +53,9 @@ private:
 	void PaintSuitPage(FPen& P) const;
 	void PaintWorkshop(FPen& P) const;
 	void PaintExam(FPen& P) const;
+	void PaintForm(FPen& P) const;
+	bool FormKey(const FKey& Key, bool bRepeat);
+	void FormAct();
 	void PaintNeeds(FPen& P, int32 Item, float X, float Y, float W) const;
 	void PaintCustom(FPen& P, const FA9CustomPatch& C, float X, float Y, float Size, float Alpha) const;
 	void PaintWorn(FPen& P, const FString& Id, float X, float Y, float Size) const;
@@ -80,4 +87,7 @@ private:
 	// Yazılı sınav
 	int32 Exam = -1, Question = 0, Choice = 0, Right = 0, Seed = 0;
 	int32 Answered = -1;
+	// Başvuru formu: 0 ad, 1 ülke, 2 geçmiş, 3 imza, 4 hızlı başlangıç
+	bool bForm = false, bAccepted = false;
+	int32 FormRow = 0, FormResult = 0, FormPast = 1, FormCountry = 0, FormName = -1;
 };

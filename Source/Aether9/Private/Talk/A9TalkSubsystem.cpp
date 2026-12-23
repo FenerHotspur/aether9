@@ -2,6 +2,7 @@
 
 #include "Talk/A9TalkSubsystem.h"
 
+#include "Career/A9Career.h"
 #include "Language/A9Language.h"
 #include "Async/Async.h"
 #include "Core/Aether9CVars.h"
@@ -372,6 +373,27 @@ void UA9TalkSubsystem::Call(EA9Speaker Who, int32 Help)
 	if (R.Text.IsEmpty() || bPending) { return; }
 	UE_LOG(LogA9Talk, Display, TEXT("[A9] YERDEN: %s"), *R.Text);
 	Send(R, F, FString());
+}
+
+void UA9TalkSubsystem::Greet()
+{
+	FA9CareerFile* C = A9Career::File();
+	if (!C || C->bGreeted || C->Past == 0 || bPending) { return; }
+	const int32 Force = A9Talk::Settings().Answer;
+	FA9TalkReply R;
+	R.Tongue = Force ? static_cast<EA9Tongue>(Force - 1) : static_cast<EA9Tongue>(FMath::Clamp(A9Language::Interface(), 0, 2));
+	static const TCHAR* Say[3][3] = {
+		{ TEXT("Good morning, {0}. This is Houston. You have flown worse machines than this one. Start with main bus A."), TEXT("Good morning, {0}. This is Houston. Nothing has power yet, and you know why that matters. Start with main bus A."), TEXT("Good morning, {0}. This is Houston. You will ask why everything is dark: we never wake a ship until someone is watching. Start with main bus A.") },
+		{ TEXT("Godmorgen, {0}. Det er Houston. Du har fl\u00f8jet v\u00e6rre maskiner end denne. Begynd med hovedbus A."), TEXT("Godmorgen, {0}. Det er Houston. Intet har str\u00f8m endnu, og du ved, hvorfor det er vigtigt. Begynd med hovedbus A."), TEXT("Godmorgen, {0}. Det er Houston. Du vil sp\u00f8rge, hvorfor alt er m\u00f8rkt: vi v\u00e6kker aldrig et skib, f\u00f8r nogen holder \u00f8je. Begynd med hovedbus A.") },
+		{ TEXT("G\u00fcnayd\u0131n {0}. Buras\u0131 Houston. Sen bundan daha k\u00f6t\u00fc makineler u\u00e7urdun. Ana bara A ile ba\u015fla."), TEXT("G\u00fcnayd\u0131n {0}. Buras\u0131 Houston. Hen\u00fcz hi\u00e7bir \u015feyde elektrik yok, bunun neden \u00f6nemli oldu\u011funu biliyorsun. Ana bara A ile ba\u015fla."), TEXT("G\u00fcnayd\u0131n {0}. Buras\u0131 Houston. Neden karanl\u0131k diye soracaks\u0131n: biri izlemeden gemiyi uyand\u0131rmay\u0131z. Ana bara A ile ba\u015fla.") } };
+	FString First = C->Name, Rest;
+	C->Name.Split(TEXT(" "), &First, &Rest);
+	R.Text = FString(Say[static_cast<int32>(R.Tongue)][FMath::Clamp<int32>(C->Past, 1, 3) - 1]).Replace(TEXT("{0}"), *First);
+	R.bKnown = true;
+	C->bGreeted = true;
+	A9Career::Changed();
+	UE_LOG(LogA9Talk, Display, TEXT("[A9] KARSILAMA: %s"), *R.Text);
+	Send(R, Facts(), FString());
 }
 
 void UA9TalkSubsystem::Reply(const FA9TalkReply& R)

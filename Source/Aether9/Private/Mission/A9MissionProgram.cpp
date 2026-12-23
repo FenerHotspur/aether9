@@ -29,6 +29,7 @@
 #include "Spacecraft/ShipSystemsComponent.h"
 #include "Spacecraft/SpacecraftActor.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
+#include "Talk/A9TalkSubsystem.h"
 #include "UI/A9MenuSubsystem.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Mission, Log, All);
@@ -323,6 +324,7 @@ void UA9MissionProgram::TickPowerUp(float Dt)
 {
 	if (PowerStep < 0) { return; }
 	PowerTime += Dt;
+	if (PowerStep == 0 && PowerTime > 5.f) { if (UA9TalkSubsystem* Talk = GetWorld()->GetSubsystem<UA9TalkSubsystem>()) { Talk->Greet(); } }
 	if (PowerTime > 0.5f && PowerStep < PowerSteps().Num() - 1 && IsPowerStepDone(PowerStep))
 	{
 		UE_LOG(LogA9Mission, Display, TEXT("[A9] Açılış adımı tamam: %s"), PowerSteps()[PowerStep].Title);

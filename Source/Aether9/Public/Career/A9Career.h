@@ -77,6 +77,12 @@ namespace A9Career
 	/** Kariyerin şu anki unvanı: en yüksek astronot belgesi. */
 	AETHER9_API FString Title();
 	AETHER9_API FString PlayerName();
+	/** Hiç uçuşu ve adı olmayan yeni kariyer: önce başvuru formu. */
+	AETHER9_API bool NeedsForm();
+	/** Formu imzalar: geçmişin karşılığı olan yazılı sınav sayılmış olur. */
+	AETHER9_API bool Join(const FString& Country, int32 Past);
+	AETHER9_API const TCHAR* PastName(int32 Past);
+	AETHER9_API int32 PastPaper(int32 Past);
 	AETHER9_API void PassPaper(int32 Paper);
 	/** Takılabilir mi: 4. yer metal rozet, ötekiler arma. */
 	AETHER9_API bool Fits(int32 Slot, const FString& Id);

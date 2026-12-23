@@ -279,3 +279,79 @@ mentor|mentor|usta
 start|start|başlat
 flight|flyvning|uçuş
 show one person|vis én person|tek kişiyi göster
+Up / Down|Op / Ned|Yukarı / Aşağı
+Left / Right|Venstre / Højre|Sol / Sağ
+Landed on the Moon|Landede på månen|Ay'a indi
+# points|# point|# puan
+; Başvuru formu ve ilk gün
+Application|Ansøgning|Başvuru
+APPLICATION FOR ASTRONAUT SERVICE|ansøgning om tjeneste som astronaut|astronotluk hizmeti başvurusu
+COUNTRY|land|ülke
+WHAT YOU DID BEFORE|hvad du lavede før|önceki işin
+Press A for a name|Tryk på A for at få et navn|Ad için A'ya bas
+Press Enter to write|Tryk på Enter for at skrive|Yazmak için Enter'a bas
+Not stated|Ikke oplyst|Belirtilmedi
+Test pilot|Testpilot|Test pilotu
+Engineer|Ingeniør|Mühendis
+Scientist|Forsker|Bilim insanı
+You have flown aircraft that nobody had flown before. Houston speaks to you as a pilot.|Du har fløjet fly, som ingen havde fløjet før. Houston taler til dig som pilot.|Daha önce kimsenin uçurmadığı uçakları uçurdun. Houston seninle bir pilot olarak konuşur.
+You know why machines fail. Houston gives you the numbers first.|Du ved, hvorfor maskiner svigter. Houston giver dig tallene først.|Makinelerin neden bozulduğunu bilirsin. Houston sana önce sayıları verir.
+You came to find something out. Houston knows you will ask why.|Du kom for at finde ud af noget. Houston ved, at du vil spørge hvorfor.|Bir şeyi öğrenmeye geldin. Houston nedenini soracağını bilir.
+The Moon is the same for everyone. Your past changes one paper in your file and how people talk to you.|Månen er ens for alle. Din fortid ændrer én prøve i din mappe, og hvordan folk taler til dig.|Ay herkes için aynıdır. Geçmişin yalnız dosyandaki bir sınavı ve seninle konuşma biçimini değiştirir.
+Sign the application|Underskriv ansøgningen|Başvuruyu imzala
+Your name is missing|Dit navn mangler|Adın eksik
+Then your first day, about nine minutes|Så din første dag, cirka ni minutter|Sonra ilk günün, yaklaşık dokuz dakika
+Quick start|Hurtig start|Hızlı başlangıç
+Skip the form and choose a mission. You can write your name later|Spring formularen over og vælg en mission. Du kan skrive dit navn senere|Formu atla ve görev seç. Adını sonra yazabilirsin
+ACCEPTED|antaget|kabul edildi
+astronaut in training|astronaut under uddannelse|eğitimdeki astronot
+Your training already counts as one written paper:|Din uddannelse tæller allerede som én skriftlig prøve:|Eğitimin bir yazılı sınav yerine sayıldı:
+Your first day starts in a dark cockpit. We will wake it up together.|Din første dag begynder i et mørkt cockpit. Vi vækker det sammen.|İlk günün karanlık bir kokpitte başlıyor. Onu birlikte uyandıracağız.
+Enter: go to the cockpit|Enter: gå til cockpittet|Enter: kokpite git
+A: go to the cockpit|A: gå til cockpittet|A: kokpite git
+Up / Down: line      Left / Right: change      Enter: write or next      Esc: back|Op / Ned: linje      Venstre / Højre: skift      Enter: skriv eller næste      Esc: tilbage|Yukarı / Aşağı: satır      Sol / Sağ: değiştir      Enter: yaz ya da ilerle      Esc: geri
+line|linje|satır
+change|skift|değiştir
+next|næste|ilerle
+Your First Day|Din første dag|İlk günün
+Your First Landing|Din første landing|İlk inişin
+Wake a Dark Cockpit With Houston, Then Fly It|Væk et mørkt cockpit sammen med Houston, og flyv det|Houston'la karanlık bir kokpiti uyandır, sonra uçur
+The Last # m to the Moon. About Three Minutes|De sidste # m til månen. Cirka tre minutter|Ay'a son # m. Yaklaşık üç dakika
+Air and Vacuum|Luft og vakuum|Hava ve boşluk
+Systems and Emergencies|Systemer og nødsituationer|Sistemler ve acil durumlar
+Orbits|Baner|Yörüngeler
+Argentina|Argentina|Arjantin
+Australia|Australien|Avustralya
+Brazil|Brasilien|Brezilya
+Canada|Canada|Kanada
+China|Kina|Çin
+Denmark|Danmark|Danimarka
+Egypt|Egypten|Mısır
+Finland|Finland|Finlandiya
+France|Frankrig|Fransa
+Germany|Tyskland|Almanya
+Greece|Grækenland|Yunanistan
+Iceland|Island|İzlanda
+India|Indien|Hindistan
+Iran|Iran|İran
+Ireland|Irland|İrlanda
+Italy|Italien|İtalya
+Japan|Japan|Japonya
+Kenya|Kenya|Kenya
+Korea|Korea|Kore
+Mexico|Mexico|Meksika
+Netherlands|Holland|Hollanda
+Nigeria|Nigeria|Nijerya
+Norway|Norge|Norveç
+Pakistan|Pakistan|Pakistan
+Poland|Polen|Polonya
+Portugal|Portugal|Portekiz
+South Africa|Sydafrika|Güney Afrika
+Spain|Spanien|İspanya
+Sweden|Sverige|İsveç
+Switzerland|Schweiz|İsviçre
+Türkiye|Tyrkiet|Türkiye
+Ukraine|Ukraine|Ukrayna
+United Kingdom|Storbritannien|Birleşik Krallık
+United States|USA|Amerika Birleşik Devletleri
+Another country|Et andet land|Başka bir ülke

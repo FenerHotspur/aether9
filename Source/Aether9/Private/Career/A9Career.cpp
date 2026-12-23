@@ -69,6 +69,7 @@ namespace
 			{
 				if (A == TEXT("doldur")) { bFull = true; for (int32 k = 0; k < 6; ++k) { A9Career::Refresh(); for (const FA9CareerItem& X : A9Career::Items()) { A9Career::Sign(X.Id); } } bFull = false; }
 				else if (A == TEXT("ad") && Args.Num() > 1) { F->Name = Args[1]; for (int32 k = 2; k < Args.Num(); ++k) { F->Name += TEXT(" ") + Args[k]; } A9Career::Changed(); }
+				else if (A == TEXT("sifirla")) { if (UA9FlightLogSave* S = Cast<UA9FlightLogSave>(A9Save::Get(EA9SaveCat::Career))) { S->File = FA9CareerFile(); S->Entries.Reset(); S->Best.Reset(); S->Qualifications.Reset(); S->Stats.Reset(); A9Career::Changed(); } return; }
 				else if (A == TEXT("imzala")) { A9Career::Refresh(); for (const FA9CareerItem& X : A9Career::Items()) { A9Career::Sign(X.Id); } }
 				else if (A == TEXT("kagit") && Args.Num() > 1) { A9Career::PassPaper(FCString::Atoi(*Args[1])); }
 			}
@@ -389,6 +390,28 @@ void A9Career::CountResult(bool bSafe)
 	float& Best = S->Stats.FindOrAdd(TEXT("SafeRowBest"));
 	Best = FMath::Max(Best, Now);
 	Changed();
+}
+
+bool A9Career::NeedsForm()
+{
+	const UA9FlightLogSave* S = Cast<UA9FlightLogSave>(A9Save::Get(EA9SaveCat::Career));
+	return S && !S->File.bJoined && S->File.Name.IsEmpty() && S->Entries.Num() == 0 && S->Best.Num() == 0 && S->Qualifications.Num() == 0;
+}
+
+const TCHAR* A9Career::PastName(int32 P) { static const TCHAR* N[] = { TEXT("Not stated"), TEXT("Test pilot"), TEXT("Engineer"), TEXT("Scientist") }; return N[FMath::Clamp(P, 0, 3)]; }
+int32 A9Career::PastPaper(int32 P) { return P == 1 ? 0 : (P == 2 ? 2 : (P == 3 ? 4 : -1)); }      // hava, sistemler, yörüngeler
+
+bool A9Career::Join(const FString& Country, int32 Past)
+{
+	FA9CareerFile* F = File();
+	if (!F || F->Name.TrimStartAndEnd().IsEmpty() || Past < 1 || Past > 3) { return false; }
+	F->Name = F->Name.TrimStartAndEnd();
+	F->Country = Country;
+	F->Past = static_cast<uint8>(Past);
+	F->bJoined = true;
+	PassPaper(PastPaper(Past));
+	Changed();
+	return true;
 }
 
 bool A9Career::SelfTest(FString& OutText)

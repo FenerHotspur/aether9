@@ -26,6 +26,9 @@ namespace
 	const TCHAR* ShapeNames[] = { TEXT("Round"), TEXT("Shield"), TEXT("Triangle"), TEXT("Hexagon"), TEXT("Oval"), TEXT("Arch") };
 	const TCHAR* SymbolNames[] = { TEXT("Moon"), TEXT("Earth"), TEXT("Lander"), TEXT("Rocket"), TEXT("Capsule"), TEXT("Star"), TEXT("Orbits"), TEXT("Parachute"), TEXT("Habitat"), TEXT("Antenna"), TEXT("Lightning"), TEXT("Rock") };
 	constexpr int32 GridCols = 10;
+	const TCHAR* FormCountries[] = { TEXT("Argentina"), TEXT("Australia"), TEXT("Brazil"), TEXT("Canada"), TEXT("China"), TEXT("Denmark"), TEXT("Egypt"), TEXT("Finland"), TEXT("France"), TEXT("Germany"), TEXT("Greece"), TEXT("Iceland"), TEXT("India"), TEXT("Iran"), TEXT("Ireland"), TEXT("Italy"), TEXT("Japan"), TEXT("Kenya"), TEXT("Korea"), TEXT("Mexico"), TEXT("Netherlands"), TEXT("Nigeria"), TEXT("Norway"), TEXT("Pakistan"), TEXT("Poland"), TEXT("Portugal"), TEXT("South Africa"), TEXT("Spain"), TEXT("Sweden"), TEXT("Switzerland"), TEXT("T\u00fcrkiye"), TEXT("Ukraine"), TEXT("United Kingdom"), TEXT("United States"), TEXT("Another country") };
+	// Kumandayla yazı yazılamaz: hazır adlar arasında gezilir.
+	const TCHAR* FormNames[] = { TEXT("Nora Marlow"), TEXT("Deniz Aksoy"), TEXT("Anders Holm"), TEXT("Elif Tuna"), TEXT("Freja Lund"), TEXT("Thomas Reed"), TEXT("Mina Sato"), TEXT("Leo Varga") };
 
 	FString DateOf(const FDateTime& D) { static const TCHAR* M[] = { TEXT("January"), TEXT("February"), TEXT("March"), TEXT("April"), TEXT("May"), TEXT("June"), TEXT("July"), TEXT("August"), TEXT("September"), TEXT("October"), TEXT("November"), TEXT("December") }; return FString::Printf(TEXT("%d %s %d"), D.GetDay(), M[D.GetMonth() - 1], D.GetYear()); }
 	FString Span(float Sec) { const int32 M = FMath::FloorToInt(Sec / 60.f); return FString::Printf(TEXT("%d h %02d min"), M / 60, M % 60); }
@@ -129,7 +132,58 @@ void UA9CareerWidget::Open()
 	Stamped = 9.f;
 	Exam = -1;
 	bTyping = false;
+	bForm = false;
 	SetVisibility(ESlateVisibility::HitTestInvisible);
+}
+
+void UA9CareerWidget::OpenForm()
+{
+	Open();
+	bForm = true;
+	bAccepted = false;
+	Tab = ETab::Record;
+	FormRow = FormResult = 0;
+	FormPast = 1;
+	FormName = -1;
+	const TCHAR* Home = A9Language::Interface() == 1 ? TEXT("Denmark") : (A9Language::Interface() == 2 ? TEXT("T\u00fcrkiye") : TEXT("United States"));
+	FormCountry = 0;
+	for (int32 i = 0; i < UE_ARRAY_COUNT(FormCountries); ++i) { if (FCString::Strcmp(FormCountries[i], Home) == 0) { FormCountry = i; } }
+}
+
+void UA9CareerWidget::FormAct()
+{
+	FA9CareerFile* F = A9Career::File();
+	if (!F) { return; }
+	if (bAccepted) { FormResult = 1; Sound(1); return; }
+	if (FormRow == 0) { if (bPad) { FormName = (FormName + 1) % UE_ARRAY_COUNT(FormNames); F->Name = FormNames[FormName]; A9Career::Changed(); } else { bTyping = true; } Sound(1); return; }
+	if (FormRow == 3)
+	{
+		if (A9Career::Join(FormCountries[FormCountry], FormPast)) { bAccepted = true; Stamped = 0.f; Sound(1); } else { FormRow = 0; Sound(2); }
+		return;
+	}
+	if (FormRow == 4) { F->bJoined = true; A9Career::Changed(); FormResult = 2; Sound(1); return; }
+	FormRow = FormRow + 1;
+	Sound(0);
+}
+
+bool UA9CareerWidget::FormKey(const FKey& K, bool bRepeat)
+{
+	const bool bOk = K == EKeys::Enter || K == EKeys::Gamepad_FaceButton_Bottom;
+	if (K == EKeys::Escape || K == EKeys::BackSpace || K == EKeys::Gamepad_FaceButton_Right) { if (bRepeat) { return true; } if (bAccepted) { FormResult = 1; return true; } Sound(2); return false; }
+	if (bAccepted) { if (bOk && !bRepeat) { FormAct(); } return true; }
+	if (IsUp(K) || IsDown(K)) { FormRow = (FormRow + (IsUp(K) ? 4 : 1)) % 5; Sound(0); return true; }
+	if (IsPrev(K) || IsNext(K))
+	{
+		const int32 D = IsPrev(K) ? -1 : 1, Nc = UE_ARRAY_COUNT(FormCountries), Nn = UE_ARRAY_COUNT(FormNames);
+		if (FormRow == 0) { if (FA9CareerFile* F = A9Career::File()) { FormName = (FMath::Max(FormName, D > 0 ? -1 : 0) + D + Nn) % Nn; F->Name = FormNames[FormName]; A9Career::Changed(); } }
+		else if (FormRow == 1) { FormCountry = (FormCountry + D + Nc) % Nc; }
+		else if (FormRow == 2) { FormPast = (FormPast - 1 + D + 3) % 3 + 1; }
+		else { return true; }
+		Sound(0);
+		return true;
+	}
+	if (bOk && !bRepeat) { FormAct(); }
+	return true;
 }
 
 void UA9CareerWidget::Close()
@@ -257,6 +311,7 @@ bool UA9CareerWidget::Back()
 {
 	Sound(2);
 	if (bTyping) { bTyping = false; return true; }
+	if (bForm) { if (bAccepted) { FormResult = 1; return true; } return false; }
 	if (Exam >= 0) { Exam = -1; return true; }
 	return false;
 }
@@ -276,6 +331,7 @@ bool UA9CareerWidget::HandleKey(const FKey& K, bool bRepeat)
 		}
 		return true;
 	}
+	if (bForm) { return FormKey(K, bRepeat); }
 	if (K == EKeys::Escape || K == EKeys::BackSpace || K == EKeys::Gamepad_FaceButton_Right) { return bRepeat || Back(); }
 	if (Exam >= 0)
 	{
@@ -329,6 +385,7 @@ bool UA9CareerWidget::HandleClick(const FVector2D& ScreenPos)
 	{
 		if (!Hits[i].Box.IsInsideOrOn(P)) { continue; }
 		const FHit H = Hits[i];
+		if (bForm) { bTyping = false; if (H.Kind == EHit::Prev || H.Kind == EHit::Next) { FormRow = H.Param; FormKey(H.Kind == EHit::Prev ? EKeys::Left : EKeys::Right, false); } else { FormRow = H.Param; FormAct(); } return true; }
 		int32& R = Sel[static_cast<int32>(Tab)];
 		switch (H.Kind)
 		{
@@ -380,7 +437,7 @@ int32 UA9CareerWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 	P.Layer += 1;
 	for (int32 i = 5; i > 0; --i) { P.Rect(SheetX - 22.f - i * 3.f, SheetY - 12.f - i * 2.f + 10.f, SheetW + 44.f + i * 6.f, SheetH + 34.f + i * 5.f, FLinearColor(0.f, 0.f, 0.f, 0.10f)); }
 	constexpr float TabW = 272.f, TabGap = 14.f;
-	for (int32 t = 0; t < static_cast<int32>(ETab::Count); ++t)
+	for (int32 t = 0; t < (bForm ? 0 : static_cast<int32>(ETab::Count)); ++t)
 	{
 		const bool bOn = t == static_cast<int32>(Tab);
 		const float X = SheetX - 22.f + t * (TabW + TabGap), Y = bOn ? 84.f : 94.f;
@@ -397,7 +454,8 @@ int32 UA9CareerWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 	for (int32 i = 0; i < 4; ++i) { const FLinearColor C = KrC(0x8F, 0x79, 0x52, 0.05f); const float W = 6.f + i * 10.f; P.Rect(SheetX, SheetY, W, SheetH, C); P.Rect(SheetX + SheetW - W, SheetY, W, SheetH, C); P.Rect(SheetX, SheetY, SheetW, W, C); P.Rect(SheetX, SheetY + SheetH - W, SheetW, W, C); }
 	for (const float X : { SheetX + 26.f, SheetX + 26.f }) { for (const float Y : { SheetY + 190.f, SheetY + 640.f }) { P.Rect(X, Y, 14.f, 14.f, KrFolderDim); } }      // delgeç
 	P.Layer += 1;
-	if (Exam >= 0) { PaintExam(P); }
+	if (bForm) { PaintForm(P); }
+	else if (Exam >= 0) { PaintExam(P); }
 	else
 	{
 		switch (Tab)
@@ -411,7 +469,7 @@ int32 UA9CareerWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 		}
 	}
 	P.A = 1.f;
-	const FString Foot = Exam >= 0 ? FString(TEXT("Up / Down: choose      Enter: answer      Esc: leave the examination"))
+	const FString Foot = bForm && !bTyping ? (bPad ? A9Gamepad::Names(TEXT("Up / Down: line      Left / Right: change      A: next      B: back")) : FString(TEXT("Up / Down: line      Left / Right: change      Enter: write or next      Esc: back"))) : Exam >= 0 ? FString(TEXT("Up / Down: choose      Enter: answer      Esc: leave the examination"))
 		: bTyping ? FString(TEXT("Type      Backspace: delete      Enter: done"))
 		: bPad ? A9Gamepad::Names(TEXT("LB / RB: page      D-pad: choose      A: open or sign      B: close the file")) : FString(TEXT("Q / E: page      Arrows: choose      Enter: open or sign      Esc: close the file"));
 	P.Text(960.f, 1034.f, Foot, 17.f, KrC(0xC9, 0xBE, 0xA4), 0.5f);
@@ -499,7 +557,7 @@ void UA9CareerWidget::PaintRecord(FPen& P) const
 	P.Hit(SheetX + 82.f, Y - 6.f, 466.f, 62.f, EHit::Row, 0);
 	Field(SheetX + 580.f, TEXT("POSITION"), A9Career::Title(), 450.f);
 	Y += 82.f;
-	Field(SheetX + 90.f, TEXT("ENTERED THE PROGRAM"), DateOf(F->Entered), 450.f);
+	Field(SheetX + 90.f, TEXT("ENTERED THE PROGRAM"), DateOf(F->Entered) + (F->Past ? TEXT(", ") + A9Language::T(A9Career::PastName(F->Past)).ToLower() : FString()), 450.f);
 	Field(SheetX + 580.f, TEXT("GRADE FROM FLIGHTS"), UA9MissionProgram::RankName(X.Quals.Num()), 450.f);
 	Y += 100.f;
 	// ---- daktilo edilmiş tablo, iki sütun
@@ -755,6 +813,57 @@ void UA9CareerWidget::PaintWorkshop(FPen& P) const
 		}
 		Y += 74.f;
 	}
+}
+
+void UA9CareerWidget::PaintForm(FPen& P) const
+{
+	const FA9CareerFile* F = A9Career::File();
+	if (!F) { return; }
+	const float X = SheetX + 230.f, W = SheetW - 460.f, Mid = SheetX + SheetW * 0.5f;
+	float Y = SheetY + 44.f;
+	P.Text(Mid, Y, TEXT("AETHER9 PROGRAM, FLIGHT CREW OFFICE"), 17.f, KrSoft, 0.5f, 1, 120);
+	P.Text(Mid, Y + 28.f, TEXT("APPLICATION FOR ASTRONAUT SERVICE"), 38.f, KrInk, 0.5f, 1, 80);
+	P.Rect(X, Y + 88.f, W, 2.f, KrInk);
+	Y += 116.f;
+	if (bAccepted)
+	{
+		P.Text(Mid, Y + 30.f, F->Name, 46.f, KrInk, 0.5f);
+		P.Text(Mid, Y + 96.f, A9Career::PastName(F->Past), 22.f, KrSoft, 0.5f);
+		P.Stamp(Mid, Y + 220.f, TEXT("ACCEPTED"), TEXT("astronaut in training"), FMath::Clamp(Stamped * 7.f, 0.f, 1.f));
+		P.Text(Mid, Y + 330.f, TEXT("Your training already counts as one written paper:"), 20.f, KrInk, 0.5f);
+		P.Text(Mid, Y + 362.f, A9Career::Papers()[A9Career::PastPaper(F->Past)].Name, 22.f, KrInk, 0.5f, 1, 40);
+		P.Text(Mid, Y + 430.f, TEXT("Your first day starts in a dark cockpit. We will wake it up together."), 20.f, KrInk, 0.5f);
+		P.Text(Mid, Y + 500.f, *A9Gamepad::Names(bPad ? TEXT("A: go to the cockpit") : TEXT("Enter: go to the cockpit")), 20.f, KrRed, 0.5f);
+		P.Hit(X, Y, W, 560.f, EHit::Row, 3);
+		return;
+	}
+	auto Line = [&](int32 I, const TCHAR* L, const FString& V, bool bTurn, bool bEmpty)
+	{
+		if (FormRow == I) { P.Rect(X - 14.f, Y - 10.f, W + 28.f, 84.f, KrPick); }
+		P.Hit(X - 14.f, Y - 10.f, W + 28.f, 84.f, EHit::Row, I);
+		P.Text(X, Y, L, 15.f, KrSoft, 0.f, 1, 60);
+		P.Text(X, Y + 24.f, V, 28.f, bEmpty ? KrRed : KrInk, 0.f, 0, 0, W - 150.f);
+		P.Rect(X, Y + 66.f, W, 1.5f, KrLine);
+		if (bTurn) { P.Text(X + W - 80.f, Y + 22.f, TEXT("<"), 30.f, KrInk, 0.5f, 1); P.Hit(X + W - 108.f, Y + 6.f, 54.f, 60.f, EHit::Prev, I); P.Text(X + W - 24.f, Y + 22.f, TEXT(">"), 30.f, KrInk, 0.5f, 1); P.Hit(X + W - 52.f, Y + 6.f, 54.f, 60.f, EHit::Next, I); }
+		Y += 98.f;
+	};
+	const bool bCaret = bTyping && FMath::Fmod(Time, 1.f) < 0.55f, bNone = F->Name.IsEmpty() && !bTyping;
+	Line(0, TEXT("NAME"), bNone ? FString(*A9Gamepad::Names(bPad ? TEXT("Press A for a name") : TEXT("Press Enter to write"))) : F->Name + (bCaret ? TEXT("_") : TEXT("")), true, bNone);
+	Line(1, TEXT("COUNTRY"), FormCountries[FormCountry], true, false);
+	Line(2, TEXT("WHAT YOU DID BEFORE"), A9Career::PastName(FormPast), true, false);
+	static const TCHAR* Abouts[] = { TEXT("You have flown aircraft that nobody had flown before. Houston speaks to you as a pilot."), TEXT("You know why machines fail. Houston gives you the numbers first."), TEXT("You came to find something out. Houston knows you will ask why.") };
+	Y = P.Wrap(X, Y - 4.f, W, A9Language::T(Abouts[FormPast - 1]), 19.f, KrInk);
+	Y = P.Wrap(X, Y + 2.f, W, A9Language::T(TEXT("The Moon is the same for everyone. Your past changes one paper in your file and how people talk to you.")), 17.f, KrSoft) + 22.f;
+	auto Button = [&](int32 I, const TCHAR* T, const TCHAR* T2)
+	{
+		P.Rect(X - 14.f, Y, W + 28.f, 66.f, FormRow == I ? KrPick : KrC(0xDC, 0xD1, 0xB6));
+		P.Text(Mid, Y + 10.f, T, 21.f, KrInk, 0.5f, 1, 40);
+		P.Text(Mid, Y + 38.f, T2, 15.f, KrSoft, 0.5f);
+		P.Hit(X - 14.f, Y, W + 28.f, 66.f, EHit::Act, I);
+		Y += 78.f;
+	};
+	Button(3, TEXT("Sign the application"), F->Name.IsEmpty() ? TEXT("Your name is missing") : TEXT("Then your first day, about nine minutes"));
+	Button(4, TEXT("Quick start"), TEXT("Skip the form and choose a mission. You can write your name later"));
 }
 
 void UA9CareerWidget::PaintExam(FPen& P) const

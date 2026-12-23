@@ -52,6 +52,8 @@ public:
 	void Ask(const FString& Said, TOptional<EA9Tongue> Heard = TOptional<EA9Tongue>());
 	FA9TalkFacts Facts() const;
 	FString State() const;
+	/** Başvurudan sonraki ilk uçuşta bir kez: adıyla ve geçmişine göre. */
+	void Greet();
 	bool IsSpeaking() const { return Talking > 0.f; }
 
 private:

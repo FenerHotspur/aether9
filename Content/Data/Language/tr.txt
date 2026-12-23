@@ -406,6 +406,81 @@ mentor	usta
 start	başlat
 Flight	Uçuş
 show one person	tek kişiyi göster
+Up / Down	Yukarı / Aşağı
+Left / Right	Sol / Sağ
+Landed on the Moon	Ay'a indi
+# points	# puan
+Application	Başvuru
+APPLICATION FOR ASTRONAUT SERVICE	astronotluk hizmeti başvurusu
+COUNTRY	ülke
+WHAT YOU DID BEFORE	önceki işin
+Press A for a name	Ad için A'ya bas
+Press Enter to write	Yazmak için Enter'a bas
+Not stated	Belirtilmedi
+Test pilot	Test pilotu
+Engineer	Mühendis
+Scientist	Bilim insanı
+You have flown aircraft that nobody had flown before. Houston speaks to you as a pilot.	Daha önce kimsenin uçurmadığı uçakları uçurdun. Houston seninle bir pilot olarak konuşur.
+You know why machines fail. Houston gives you the numbers first.	Makinelerin neden bozulduğunu bilirsin. Houston sana önce sayıları verir.
+You came to find something out. Houston knows you will ask why.	Bir şeyi öğrenmeye geldin. Houston nedenini soracağını bilir.
+The Moon is the same for everyone. Your past changes one paper in your file and how people talk to you.	Ay herkes için aynıdır. Geçmişin yalnız dosyandaki bir sınavı ve seninle konuşma biçimini değiştirir.
+Sign the application	Başvuruyu imzala
+Your name is missing	Adın eksik
+Then your first day, about nine minutes	Sonra ilk günün, yaklaşık dokuz dakika
+Quick start	Hızlı başlangıç
+Skip the form and choose a mission. You can write your name later	Formu atla ve görev seç. Adını sonra yazabilirsin
+ACCEPTED	kabul edildi
+astronaut in training	eğitimdeki astronot
+Your training already counts as one written paper:	Eğitimin bir yazılı sınav yerine sayıldı:
+Your first day starts in a dark cockpit. We will wake it up together.	İlk günün karanlık bir kokpitte başlıyor. Onu birlikte uyandıracağız.
+Enter: go to the cockpit	Enter: kokpite git
+A: go to the cockpit	A: kokpite git
+Up / Down: line      Left / Right: change      Enter: write or next      Esc: back	Yukarı / Aşağı: satır      Sol / Sağ: değiştir      Enter: yaz ya da ilerle      Esc: geri
+line	satır
+change	değiştir
+next	ilerle
+Your First Day	İlk günün
+Your First Landing	İlk inişin
+Wake a Dark Cockpit With Houston, Then Fly It	Houston'la karanlık bir kokpiti uyandır, sonra uçur
+The Last # m to the Moon. About Three Minutes	Ay'a son # m. Yaklaşık üç dakika
+Air and Vacuum	Hava ve boşluk
+Systems and Emergencies	Sistemler ve acil durumlar
+Orbits	Yörüngeler
+Argentina	Arjantin
+Australia	Avustralya
+Brazil	Brezilya
+Canada	Kanada
+China	Çin
+Denmark	Danimarka
+Egypt	Mısır
+Finland	Finlandiya
+France	Fransa
+Germany	Almanya
+Greece	Yunanistan
+Iceland	İzlanda
+India	Hindistan
+Iran	İran
+Ireland	İrlanda
+Italy	İtalya
+Japan	Japonya
+Kenya	Kenya
+Korea	Kore
+Mexico	Meksika
+Netherlands	Hollanda
+Nigeria	Nijerya
+Norway	Norveç
+Pakistan	Pakistan
+Poland	Polonya
+Portugal	Portekiz
+South Africa	Güney Afrika
+Spain	İspanya
+Sweden	İsveç
+Switzerland	İsviçre
+Türkiye	Türkiye
+Ukraine	Ukrayna
+United Kingdom	Birleşik Krallık
+United States	Amerika Birleşik Devletleri
+Another country	Başka bir ülke
 Test pilot, air force	Test pilotu, hava kuvvetleri
 Engineering degree in aircraft structures	Uçak yapıları mühendisliği
 He tested five fighter types and flew one short orbit. He grew up on a small island and repairs wooden boats.	Beş tip savaş uçağını denedi ve bir kısa yörünge uçuşu yaptı. Küçük bir adada büyüdü, ahşap tekne onarır.
@@ -1091,7 +1166,6 @@ Join the generators and radiators of ITV-01	ITV-01'in üreteç ve radyatörlerin
 A heat engine turns only part of its heat into power. The rest must leave the ship, and in space it can leave only as infrared light.	Isı makinesi ısısının yalnız bir bölümünü elektriğe çevirir. Kalanı gemiden çıkmalıdır; uzayda bu ancak kızılötesi ışıkla olur.
 ITV-01 makes 2 megawatts of electricity and about 4 megawatts of waste heat. That is why it carries 1,600 square metres of radiator panel, with both faces in use. They are the largest thing on the ship.	ITV-01, 2 megavat elektrik ve yaklaşık 4 megavat atık ısı üretir. Bu yüzden iki yüzü de kullanılan 1.600 metrekare radyatör taşır. Gemideki en büyük şey odur.
 A radiator at twice the absolute temperature gives off sixteen times as much heat. So designers want them hot.	Mutlak sıcaklığı iki katı olan radyatör on altı kat ısı yayar. Bu yüzden tasarımcılar onları sıcak ister.
-Orbits	Yörüngeler
 To stay up is to fall and miss	Yukarıda kalmak, düşüp ıskalamaktır
 A ship in orbit falls all the time. It moves sideways so fast that the ground curves away as quickly as the ship drops.	Yörüngedeki gemi sürekli düşer. Yana o kadar hızlı gider ki gemi düştükçe zemin de aynı hızla kıvrılıp uzaklaşır.
 A low orbit is fast and short. A high orbit is slow and long. Johannes Kepler found the rules between 1609 and 1619 from old measurements of Mars. Isaac Newton explained them in 1687.	Alçak yörünge hızlı ve kısadır. Yüksek yörünge yavaş ve uzundur. Johannes Kepler kuralları 1609-1619 arasında eski Mars ölçümlerinden buldu. Isaac Newton 1687'de açıkladı.
@@ -3085,7 +3159,6 @@ E: Go into OPS-01	E: OPS-01'e gir
 Click: Let go	Tıkla: Bırak
 Click: Pick up	Tıkla: Al
 Right click: Push	Sağ tık: İt
-Engineer	Mühendis
 Doctor	Doktor
 Geologist	Jeolog
 Order sent. The lander is being loaded on Earth	Sipariş gönderildi. Araç Dünya'da yükleniyor

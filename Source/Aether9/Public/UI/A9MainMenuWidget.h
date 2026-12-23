@@ -47,6 +47,7 @@ enum class EA9MenuPanel : uint8
 	Codex,
 	Library,
 	Crew,
+	Join,
 	Gamepad,
 	Talk,
 	Video,
@@ -75,7 +76,7 @@ enum class EA9MenuItem : uint8
 {
 	Info,
 	// Ana
-	Play, Options, Missions, Records, WatchIntro, Films, Film, Archive, Photo, Exit, Letters, Letter, Personnel, Codex, Library, Crew,
+	Play, Options, Missions, Records, WatchIntro, Films, Film, Archive, Photo, Exit, Letters, Letter, Personnel, Codex, Library, Crew, NextStep,
 	// Play Game
 	Continue, NewMission, Expedition, ContinueExpedition,
 	// Mission Select
@@ -194,6 +195,8 @@ private:
 	struct FSlotCard { int32 State = 0; bool bPrevious = false; FString Name; TArray<TPair<FString, FString>> Lines; };
 	void ReadSlots();
 	void BuildCampaignRows();
+	/** Başvuru formu bitti mi: ilk güne ya da görev seçimine geç. */
+	void AfterForm();
 	void RefreshCard();
 	bool ActivateCampaign(EA9MenuItem Item);
 	TArray<FSlotCard> Cards;
