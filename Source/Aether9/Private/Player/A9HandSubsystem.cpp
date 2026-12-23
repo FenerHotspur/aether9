@@ -6,6 +6,7 @@
 #include "Cockpit/BaseCockpitSwitch.h"
 #include "Components/PoseableMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Animation/Skeleton.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -154,7 +155,7 @@ bool UA9HandSubsystem::Build(AAstronautPawn* Pilot)
 	{
 		const TCHAR* N = s ? TEXT("SK_HD_Ic_Sol") : TEXT("SK_HD_Ic_Sag");
 		USkeletalMesh* M = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Hands/Meshes/%s.%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet);
-		if (!M) { bFailed = true; UE_LOG(LogA9Hand, Warning, TEXT("[A9] El modeli yok: %s"), N); return false; }
+		if (!M || !M->GetSkeleton()) { bFailed = true; UE_LOG(LogA9Hand, Warning, TEXT("[A9] El modeli yok: %s"), N); return false; }
 		UPoseableMeshComponent* C = NewObject<UPoseableMeshComponent>(Pilot, s ? TEXT("A9SolEl") : TEXT("A9SagEl"));
 		C->SetupAttachment(Pilot->GetViewCamera());
 		C->SetSkinnedAssetAndUpdate(M);
