@@ -289,3 +289,20 @@ YENI: KUMANDA (v22)
 
 YENI: ZAMAN SAYFASI (v22)
   Ay ussu > OPS-01 bilgisayari > Tab ile TIME: Dunya, Ay ve Mars saati, yaklasan olaylar, Ay gunu, Mars yili, Mars ucuslari.
+
+YENI: MENU (v23)
+  Ana menude dort baslik var: Play Game, Archive, Options, Exit Program.
+  Archive: Codex, personel dosyasi, ucus kayitlari, mektuplar, filmler, tarihi gorevler.
+  Dil: Options > Language. English, Dansk, Turkce. Oyunun bir bolumu henuz yalniz Ingilizcedir.
+
+YENI: CODEX (v23)
+  70 sayfalik bilgi arsivi. Yukari/Asagi: gez ya da oku, Sol/Sag: bolum ya da baglanti, Enter: ac, Q/E: onceki/sonraki sayfa, Esc: geri.
+  Kumanda: yon tuslari, A ac, B geri, LB/RB sayfa, LT/RT hizli kaydir.
+
+YENI: ITV-01 TERSANESI (v23)
+  Us panosu (B) > Project Ares Gate > Orbital shipyard. Parca siparis et, yorungede kendin birlestir ya da robot kola birak.
+  W/S yaklas/yavasla, A/D ve Bosluk/C yana ve yukari/asagi, V yanasma kamerasi, X dur, Q cik. Temas 0,15 m/s altinda olmali.
+
+YENI: HOUSTON ILE KONUSMA (v23)
+  Options > Audio > Talk to Houston. Mikrofon kapali gelir. Sag Ctrl ya da LB+RB basiliyken konusulur.
+  Windows'ta internetsiz konusma tanima yoksa mikrofonla sorma calismaz; oyun bunu yazar.

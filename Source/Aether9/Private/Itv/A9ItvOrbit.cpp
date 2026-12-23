@@ -187,8 +187,8 @@ bool AA9ItvOrbit::Begin(AA9BaseSite* InSite, bool bJoin)
 		A->SetActorHiddenInGame(true);
 		Hidden.Add(A);
 	}
-	// Güneş bakım aracının tarafından, eğik gelir: gövdenin yuvarlaklığı ve kafes okunur.
-	SetActorLocationAndRotation(FVector(InSite ? InSite->GetActorLocation().X : 0.0, InSite ? InSite->GetActorLocation().Y : 0.0, High), FRotator(0.0, SunL.Rotation().Yaw - 62.0, 0.0));
+	// Güneş bakım aracının tarafından ve biraz arkadan gelir: yan yüz okunur, yanaşma kamerasının gördüğü arka yüz de aydınlıktır.
+	SetActorLocationAndRotation(FVector(InSite ? InSite->GetActorLocation().X : 0.0, InSite ? InSite->GetActorLocation().Y : 0.0, High), FRotator(0.0, SunL.Rotation().Yaw - 118.0, 0.0));
 	EarthL = GetActorRotation().RotateVector(FRotator(-9.0, -152.0, 0.0).Vector());
 	Dome = Put(TEXT("/Engine/BasicShapes/Sphere"), Root);
 	Moon = Put(TEXT("/Game/_Project/Orbit/SM_A9_Ay_Kure"), Root);
