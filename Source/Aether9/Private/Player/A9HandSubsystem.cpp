@@ -212,8 +212,10 @@ void UA9HandSubsystem::Tick(float DeltaTime)
 		const bool bSee = CVarHands.GetValueOnGameThread() != 0 && Walker->IsActive() && !Walker->IsDriving() && !(Menu && Menu->IsMenuOpen()) && PC->GetViewTarget() == Walker;
 		for (int32 s = 0; s < 2; ++s)
 		{
-			if (Meshes[s]->IsVisible() != bSee) { Meshes[s]->SetVisibility(bSee); }
-			if (bSee) { Walk(s, Walker, Dt); Apply(s); }
+			Walk(s, Walker, Dt);
+			const bool bShow = bSee && Hands[s].Shown > 0.5f;
+			if (Meshes[s]->IsVisible() != bShow) { Meshes[s]->SetVisibility(bShow); }
+			if (bShow) { Apply(s); }
 		}
 		return;
 	}
@@ -250,14 +252,14 @@ void UA9HandSubsystem::Tick(float DeltaTime)
 	}
 	for (int32 s = 0; s < 2; ++s)
 	{
-		Drive(s, Pilot, s == Side ? Focus : nullptr, bPanel, Dt);
+		Drive(s, Pilot, s == Side ? Focus : nullptr, Dt);
 		const bool bShow = bSee && Hands[s].Shown > 0.01f;
 		if (Meshes[s]->IsVisible() != bShow) { Meshes[s]->SetVisibility(bShow); }
 		if (bShow) { Apply(s); }
 	}
 }
 
-void UA9HandSubsystem::Drive(int32 Side, AAstronautPawn* Pilot, ABaseCockpitSwitch* Want, bool bPanel, float Dt)
+void UA9HandSubsystem::Drive(int32 Side, AAstronautPawn* Pilot, ABaseCockpitSwitch* Want, float Dt)
 {
 	FHand& H = Hands[Side];
 	const bool bLeft = Side == 1;
@@ -267,15 +269,16 @@ void UA9HandSubsystem::Drive(int32 Side, AAstronautPawn* Pilot, ABaseCockpitSwit
 
 	if (Want != H.Target.Get())
 	{
-		H.Target = Want; H.Touch = H.Hold = 0.f;
+		H.Target = Want; H.Touch = H.Hold = H.Use = 0.f;
 		H.LastValue = H.KnobFrom = Want ? Want->GetVisualValue() : 0.f;
 	}
 
-	// Dinlenme: kadrajın altında, dirsekler yanda. Elin nefesle çok küçük salınımı vardır.
-	const double Breath = FMath::Sin(Clock * 1.3 + Side * 1.7);
-	FTransform Goal(Basis(FVector(0.90, -0.24 * S, 0.34).GetSafeNormal(), FVector(-0.32, -0.20 * S, 0.92).GetSafeNormal()), FVector(bPanel ? 23.0 : 14.0, (bPanel ? 17.0 : 20.0) * S, (bPanel ? -23.5 : -40.0) + 0.15 * Breath));
-	EA9Grip Grip = bPanel ? EA9Grip::Ready : EA9Grip::Rest;
-	float Half = 0.09f;
+	// Bekleme yeri kadrajın altındadır; el yalnız kullanırken yukarı uzanır (sahibin kararı, 23.12.2026).
+	H.Use -= Dt;
+	FTransform Goal(Basis(FVector(0.90, -0.24 * S, 0.34).GetSafeNormal(), FVector(-0.32, -0.20 * S, 0.92).GetSafeNormal()), FVector(27.0, 19.0 * S, -31.0));
+	const FVector Wait = Goal.GetLocation();
+	EA9Grip Grip = EA9Grip::Ready;
+	float Half = 0.085f;
 
 	if (Want)
 	{
@@ -285,7 +288,7 @@ void UA9HandSubsystem::Drive(int32 Side, AAstronautPawn* Pilot, ABaseCockpitSwit
 		const bool bMoves = FMath::Abs(Value - H.LastValue) > 0.0005f || Want->IsGuardMoving();
 		H.LastValue = Value;
 		const bool bButton = Want->GetSwitchType() == ECockpitSwitchType::PushButton, bDial = Want->GetSwitchType() == ECockpitSwitchType::RotaryDial;
-		if (bMoves || (bButton && FMath::Abs(Value - Want->GetRestValue()) > 0.02f)) { H.Hold = bDial ? 0.6f : 0.28f; }
+		if (bMoves || (bButton && FMath::Abs(Value - Want->GetRestValue()) > 0.02f)) { H.Hold = bDial ? 0.6f : 0.35f; H.Use = bDial ? 1.3f : 0.95f; }
 		H.Hold -= Dt;
 		H.Touch = FMath::FInterpConstantTo(H.Touch, H.Hold > 0.f ? 1.f : 0.f, Dt, H.Hold > 0.f ? 14.f : 4.5f);
 
@@ -342,12 +345,15 @@ void UA9HandSubsystem::Drive(int32 Side, AAstronautPawn* Pilot, ABaseCockpitSwit
 		if (Grip == EA9Grip::Lift) { At -= FVector(0, 0, 0.6); }
 		const float Near = FMath::SmoothStep(0.f, 1.f, H.Touch);
 		At -= Into * FMath::Lerp(2.6, 0.0, static_cast<double>(Near));
-		Goal = FTransform(Q, At - Q.RotateVector(Point));
-		Half = FMath::Lerp(0.07f, 0.014f, Near);
+		if (H.Use > 0.f)
+		{
+			Goal = FTransform(Q, At - Q.RotateVector(Point));
+			Half = FMath::Lerp(0.05f, 0.022f, Near);
+		}
 	}
 
 	Settle(H, Goal, Grip, Half, Dt);
-	H.Shown = FMath::FInterpConstantTo(H.Shown, bPanel || H.At.GetLocation().Z > -38.0 ? 1.f : 0.f, Dt, 4.f);
+	H.Shown = H.Use > 0.f || FVector::Dist(H.At.GetLocation(), Wait) > 1.5 ? 1.f : 0.f;
 }
 
 void UA9HandSubsystem::Settle(FHand& H, const FTransform& Goal, EA9Grip Grip, float Half, float Dt)
@@ -368,8 +374,10 @@ void UA9HandSubsystem::Walk(int32 Side, AA9SurfaceAstronaut* Walker, float Dt)
 	const FTransform Suit(FRotator(0.0, Walker->LookYawDeg(), 0.0), Cam.GetLocation());      // giysi başla birlikte eğilmez
 	const float Speed = static_cast<float>(Walker->GetVelocity().Size2D());
 	const double Swing = FMath::Sin(Clock * 3.4) * FMath::Min(Speed / 170.f, 1.f) * S;
-	// Basınçlı giyside kollar kendiliğinden önde ve biraz açıkta durur; eller aşağı bakınca görülür.
-	FVector P(41.0 + 5.0 * Swing, 23.0 * S, -47.0 + 1.5 * FMath::Abs(Swing) + 0.3 * FMath::Sin(Clock * 1.3 + Side));
+	// Eller yalnız yük taşırken ya da bir şey kullanırken görünür (sahibin kararı, 23.12.2026).
+	const FVector Wait(34.0, 25.0 * S, -72.0);
+	FVector P = Wait + FVector(3.0 * Swing, 0.0, 0.0);
+	bool bWork = false;
 	FQuat Q = Basis(FVector(0.86, -0.34 * S, -0.10 + 0.10 * Swing).GetSafeNormal(), FVector(0.05, 0.42 * S, 0.90).GetSafeNormal());
 	EA9Grip Grip = EA9Grip::Rest;
 	float Half = 0.03f;
@@ -380,6 +388,7 @@ void UA9HandSubsystem::Walk(int32 Side, AA9SurfaceAstronaut* Walker, float Dt)
 		Q = Basis(FVector(0.93, 0.0, -0.36).GetSafeNormal(), FVector(0.0, S, 0.05).GetSafeNormal());      // avuç yüke, el sırtı dışa
 		P = C + FVector(0.0, (Wide + 1.9) * S, Tall * 0.2) - Q.RotateVector(FVector(6.5, 0.0, 0.0));
 		Grip = EA9Grip::Carry;
+		bWork = true;
 		Half = 0.03f;
 	}
 	else if (const double Since = Walker->GetWorld()->GetTimeSeconds() - Walker->GetUsedAt(); Side == 0 && Since < 0.75)
@@ -388,11 +397,12 @@ void UA9HandSubsystem::Walk(int32 Side, AA9SurfaceAstronaut* Walker, float Dt)
 		P = FMath::Lerp(P, FVector(58.0, 8.0, -20.0), Out);
 		Q = FQuat::Slerp(Q, Basis(FVector(0.96, -0.10, -0.12).GetSafeNormal(), FVector(0.1, 0.2, 0.95).GetSafeNormal()), Out);
 		Grip = EA9Grip::Press;
+		bWork = true;
 		Half = 0.04f;
 	}
 	const FTransform World = FTransform(Q, P) * Suit;
 	Settle(H, World.GetRelativeTransform(Cam), Grip, Half, Dt);
-	H.Shown = 1.f;
+	H.Shown = bWork || FVector::Dist(H.At.GetLocation(), Cam.InverseTransformPosition(Suit.TransformPosition(Wait))) > 6.0 ? 1.f : 0.f;
 }
 
 void UA9HandSubsystem::Apply(int32 Side)

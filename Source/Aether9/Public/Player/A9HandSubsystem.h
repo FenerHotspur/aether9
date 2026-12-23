@@ -67,12 +67,13 @@ private:
 		float Hold = 0.f;              // hareketten sonra elin parçada kaldığı süre
 		float LastValue = 0.f;
 		float KnobFrom = 0.f;
+		float Use = 0.f;               // > 0: el işte; bitince çekilir. Eller yalnız kullanırken görünür
 		float Shown = 0.f;
 		bool bPlaced = false;
 	};
 	/** bOuter: Ay yüzeyi eldiveni; değilse kabin içi basınç eldiveni. */
 	bool Build(APawn* Body, UCameraComponent* View, bool bOuter);
-	void Drive(int32 Side, AAstronautPawn* Pilot, ABaseCockpitSwitch* Want, bool bPanel, float Dt);
+	void Drive(int32 Side, AAstronautPawn* Pilot, ABaseCockpitSwitch* Want, float Dt);
 	/** Ay yüzeyi: eller giysiyle birlikte önde durur, yük taşırken iki yanından tutar, kullanma anında sağ el uzanır. */
 	void Walk(int32 Side, AA9SurfaceAstronaut* Walker, float Dt);
 	void Settle(FHand& H, const FTransform& Goal, EA9Grip Grip, float Half, float Dt);

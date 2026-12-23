@@ -46,7 +46,8 @@ Bus B carries 750 W with everything on (base 150, pump 180, engine arm 260, four
 | Lever | held between thumb and index finger, which stand along its swing |
 | Dial | thumb against two fingers, turns with the dial, lets go after 55 degrees and takes hold again |
 | Cover | fingertip under the edge until it is open |
-| On the Moon | hands float in front like in a pressurised suit, hold a load from both sides, reach forward when something is used |
+| On the Moon | hands hold a load from both sides and reach forward when something is used |
+| When | only while something is used; about a second later the hand is gone (owner's decision) |
 | Which hand | the one on the side of the part |
 
 **Limits.** The hand comes to the switch the player looks at in panel mode. Keyboard shortcuts in flight move the switch without the hand. Fingers do not bend around each shape one by one; the grip fits the kind of control. The suit was worn during the landing, so there is no bare hand.
