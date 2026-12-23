@@ -56,6 +56,8 @@ public:
 	/** Test: bakışı çevirir. */
 	void FaceYaw(float InYaw) { Yaw = InYaw; Pitch = -10.f; }
 	void FacePitch(float InPitch) { Pitch = InPitch; }
+	/** Yalnız sınama: eline paket ver ya da kullanma hareketi yaptır. */
+	void TestHands(bool bLoad);
 
 private:
 	enum class EGoal : uint8 { Sample, TakePackage, PlaceStation, PlaceSeismo, PlaceFlag, Inspect, Return };

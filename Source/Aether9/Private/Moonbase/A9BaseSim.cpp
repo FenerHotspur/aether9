@@ -751,7 +751,7 @@ bool A9Base::SelfTest(FString& Out)
 			if (B.Water < 40.f) { Load.Add(11); }
 			const int32 Small = Load.Num();
 			for (int32 M : Want) { Load.Add(M); if (!CanOrder(B, V, Load).IsEmpty()) { Load.Pop(); } }
-			if (Load.Num() > Small) { Order(B, V, Load); }
+			if (Load.Num() > Small || (Load.Num() > 0 && Want.Num() == 0)) { Order(B, V, Load); }
 		}
 		if (At_ < N && CanStake(B, Plan[At_]).IsEmpty()) { Stake(B, Plan[At_], FVector::ZeroVector, 0.f); ++At_; }
 		for (int32 i = 0; i < N; ++i)

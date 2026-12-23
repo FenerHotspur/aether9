@@ -37,7 +37,6 @@ def _():
             at.import_asset_tasks([t]);x=eal.load_asset(G+'Meshes/'+n)
             if not x: R['hata'].append('el '+n);continue
             mt=eal.load_asset(G+'Materials/M_HD_'+tur);L=x.get_editor_property('materials')
-            for i in range(len(L)): L[i].set_editor_property('material_interface',mt)
-            x.set_editor_property('materials',L);eal.save_loaded_asset(x);s=x.get_editor_property('skeleton');R.setdefault('iskelet',[]).append(str(s and s.get_path_name()));s and eal.save_loaded_asset(s,False);b=x.get_bounds();o,e=b.origin,b.box_extent
+            x.set_editor_property('materials',[unreal.SkeletalMaterial(material_interface=mt,material_slot_name=m_.get_editor_property('material_slot_name')) for m_ in L]);eal.save_loaded_asset(x);s=x.get_editor_property('skeleton');R.setdefault('iskelet',[]).append(str(s and s.get_path_name()));s and eal.save_loaded_asset(s,False);b=x.get_bounds();o,e=b.origin,b.box_extent
             R.setdefault('el',[]).append([n,type(x).__name__,len(L),[round(v,2) for v in(o.x,o.y,o.z,e.x,e.y,e.z)]])
 eal.save_directory(G,False,True);R['dosya']=[str(a) for a in eal.list_assets(G)];kaydet();unreal.log('A9 HD KUR BITTI')

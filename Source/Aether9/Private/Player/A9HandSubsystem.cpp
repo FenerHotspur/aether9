@@ -15,6 +15,7 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Interaction/InteractableInterface.h"
+#include "Materials/MaterialInterface.h"
 #include "Player/AstronautPawn.h"
 #include "UI/A9MenuSubsystem.h"
 
@@ -162,6 +163,7 @@ bool UA9HandSubsystem::Build(APawn* Body, UCameraComponent* View, bool bOuter)
 		UPoseableMeshComponent* C = NewObject<UPoseableMeshComponent>(Body);
 		C->SetupAttachment(View);
 		C->SetSkinnedAssetAndUpdate(M);
+		if (UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, bOuter ? TEXT("/Game/Aether9/Hands/Materials/M_HD_Dis.M_HD_Dis") : TEXT("/Game/Aether9/Hands/Materials/M_HD_Ic.M_HD_Ic"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { C->SetMaterial(0, Mat); }
 		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		C->SetGenerateOverlapEvents(false);
 		C->SetCastShadow(false);
@@ -185,7 +187,7 @@ bool UA9HandSubsystem::Build(APawn* Body, UCameraComponent* View, bool bOuter)
 
 void UA9HandSubsystem::Try(const FString& SwitchId, bool bPress)
 {
-	if (AA9SurfaceAstronaut* Walker = Cast<AA9SurfaceAstronaut>(Owner.Get())) { Walker->FacePitch(FCString::Atof(*SwitchId)); return; }      // yüzeyde: a9.ElDene -40 = aşağı bak
+	if (AA9SurfaceAstronaut* Walker = Cast<AA9SurfaceAstronaut>(Owner.Get())) { if (SwitchId == TEXT("tasi")) { Walker->TestHands(true); } else if (SwitchId == TEXT("uzan")) { Walker->TestHands(false); } else { Walker->FacePitch(FCString::Atof(*SwitchId)); } return; }      // yüzeyde: a9.ElDene -40 = aşağı bak
 	for (TActorIterator<ABaseCockpitSwitch> It(GetWorld()); It; ++It)
 	{
 		if (It->GetSwitchId() == FName(*SwitchId))
@@ -204,7 +206,7 @@ void UA9HandSubsystem::Tick(float DeltaTime)
 	const APlayerController* PC = World && World->HasBegunPlay() ? World->GetFirstPlayerController() : nullptr;
 	if (!PC || bFailed) { return; }
 	const UA9MenuSubsystem* Menu = World->GetSubsystem<UA9MenuSubsystem>();
-	if (AA9SurfaceAstronaut* Walker = Cast<AA9SurfaceAstronaut>(PC->GetPawn()))
+	if (AA9SurfaceAstronaut* Walker = Cast<AA9SurfaceAstronaut>(PC->GetViewTarget()))      // yürüyüşçü sahiplenilmez, görüş hedefidir
 	{
 		if ((!Meshes[0] || Owner.Get() != Walker) && !Build(Walker, Walker->GetEye(), true)) { return; }
 		const float Dt = FMath::Min(DeltaTime, 0.05f);
@@ -293,7 +295,7 @@ void UA9HandSubsystem::Drive(int32 Side, AAstronautPawn* Pilot, ABaseCockpitSwit
 		H.Touch = FMath::FInterpConstantTo(H.Touch, H.Hold > 0.f ? 1.f : 0.f, Dt, H.Hold > 0.f ? 14.f : 4.5f);
 
 		const FVector Axis = In(Want->GetMotionAxisWorld()), Pivot = Cam.InverseTransformPosition(M->GetComponentLocation()), Mid = Cam.InverseTransformPosition(Middle(M));
-		const FVector Elbow(-6.0, 24.0 * S, -34.0);
+		const FVector Elbow(4.0, 27.0 * S, -46.0);          // el aşağıdan ve yandan gelir: bilek parçayı ve göstergeyi örtmez
 		FVector Into, At, Up(0.0, -0.30 * S, 0.95);         // parçaya giriş yönü, değme noktası, elin sırtı
 		const bool bLift = G && G->GetStaticMesh() && (!Want->IsGuardOpen() || Want->IsGuardMoving());
 		if (bLift)
@@ -332,7 +334,7 @@ void UA9HandSubsystem::Drive(int32 Side, AAstronautPawn* Pilot, ABaseCockpitSwit
 		}
 		// Bilek kolun geldiği yöne yaklaşır: el panele dik durmaz.
 		const FVector Arm = (At - Elbow).GetSafeNormal();
-		const FVector F = (Into * 0.62 + Arm * 0.62).GetSafeNormal();
+		const FVector F = (Into * (Grip == EA9Grip::Pinch ? 0.30 : 0.42) + Arm * 0.85).GetSafeNormal();
 
 		FTransform B[FA9HandRig::Bones];
 		FA9HandRig::Solve(FA9HandPose::Of(Grip), bLeft, B);

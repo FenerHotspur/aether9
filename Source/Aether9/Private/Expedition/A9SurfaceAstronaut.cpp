@@ -132,6 +132,12 @@ void AA9SurfaceAstronaut::Setup(ASpacecraftActor* InCraft, AA9ExpeditionControll
 	Yaw = static_cast<float>(InCraft->GetActorRotation().Yaw + 35.0);
 }
 
+void AA9SurfaceAstronaut::TestHands(bool bLoad)
+{
+	if (bLoad && !bCarrying) { bCarrying = true; Carried = Put(TEXT("SM_EX_Paket"), FTransform::Identity); }
+	else { bCarrying = false; if (Carried) { Carried->DestroyComponent(); Carried = nullptr; } UsedAt = GetWorld()->GetTimeSeconds(); }
+}
+
 void AA9SurfaceAstronaut::Activate()
 {
 	const double World = FMath::Max(FMath::Abs(static_cast<double>(GetWorld()->GetGravityZ())), 1.0);
