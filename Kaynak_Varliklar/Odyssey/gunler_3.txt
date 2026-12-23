@@ -1,0 +1,75 @@
+You Have the Ship|RADIO ROOM|D|An instruction from Earth arrives too late to follow. Decide on your own and report it|Action done, report sent|From now on they advise and you decide|Write down why, not only what|Independence. Support at home
+Plan B, C and D|MISSION ROOM|D|Make three plans: loss of one engine, loss of the reactor, loss of the radio|Three pages, each with a first step|Plan D is one line long|Hide a joke in plan C|Used if it happens
+Fourth Course Check|FLIGHT DECK|N|Calculate the course without any help from Earth|Your answer and theirs agree within two percent|Theirs came seven minutes later|Send them yours first|Course
+Tired Metal|ENGINEERING|E|Search the truss joints for cracks with the ultrasonic probe|Forty joints, one marked|She has carried you for four months|Listen for the marked one when the thrusters change|Structure is known for the burn
+The Spare Cable|ELECTRICAL|E|Lay a second cable to the landing craft before the first one fails|Both carry the full current|Marit calls it a present to next month|Tie it the way she likes|No loss of power on day 183
+Counting Water Again|LIFE SUPPORT|E|Work out how many days the water lasts with no recovery at all|A number everyone knows|Forty-one|Put it on the wall|Safety margin
+The Machine in Between|SCIENCE LAB|S|Write the first weather report for Mars from telescope pictures|Clouds, dust and polar cap described|You are the only weather station out here|Give the wind a name|Landing weather is better known
+Crystals|SCIENCE LAB|S|Open the crystal cells from day 55|Eight photographed, the best one cut|It has no top and no bottom|Keep the ugly one|Science
+Night Alarm|ELECTRICAL|X|A bus voltage alarm at 03:10. Decide if it is real before you wake the others|Cause found in under ten minutes|An old lamp, dying slowly|Let them sleep|Crew rest, or crew trust
+The Next Hundred Days|MISSION ROOM|C|Review: what do you do differently from day 1?|Four answers on the wall|You all speak more quietly now|Keep one bad habit|End of month four on your own
+Kofi's Garden|GARDEN|S|Change the garden plan: more potatoes, less lettuce|Two trays replanted|The lettuce vote was close|Save one lettuce|Food at Mars
+Eyes on the Fuel|PROPULSION|E|Measure the methane tanks. A little boils away each day|Loss is under the limit after changing the shade angle|Cold is something you must defend|Work out the reserve for the arrival burn|Fuel at arrival
+A Longer Arm|AIRLOCK|E|Exercise the robot arm and teach it the path to the landing craft|Path done twice without touching|It moves like someone who thinks first|Let it hold a cup|Cargo work at Mars
+Letters That Changed|RADIO ROOM|C|The letters from home are shorter now. Talk about it|Said, and nothing solved|They got used to it. So did you|Write a long one|Mood
+The Smell|ENGINEERING|X|Something smells sweet near the pumps. Find it before it finds you|Coolant vapour found, area aired|The smallest incidents have the best manners|Check the masks|Early warning for tomorrow
+Before It Breaks|ENGINEERING|D|The coolant pressure falls faster. Choose what to protect: reactor power or cabin cooling|Loads moved|Everything you skipped or fixed since day 52 is in this number|Bring the spare pump to the room|How hard tomorrow is
+The Pump|ENGINEERING|X|Coolant pump fails. Choose: spare pump, run on one, or build one from two|Loop is cool again and stays so for a day|Some days were getting you ready for this|Explain the choice to all|Spare parts, power and time until the end
+After|GALLEY|Q|Eat something warm. Clean the tools. Sleep|All three, in this order|Marit falls asleep with a spoon in her hand|Put a blanket on her|Fatigue. Trust
+Why It Happened|MISSION ROOM|C|Write the true report, including your part in it|Report sent with nothing left out|Nobody asked for the last line. You wrote it|Name what went well|Support at home. History page
+One Hundred and Forty|CARGO|E|Open the surface equipment and test the power packs|Four of five start|The fifth needs a new seal|Fix it with Elena|Power on the ground
+Suits|AIRLOCK|E|Fit and test the Mars suits for each crew member|No leak in 30 minutes, everyone can kneel|You have changed shape. All of you|Walk the length of the ship in it|Surface suits fit
+Red Light|CABINS|C|Change the ship's light and clock by a few minutes a day toward Mars time|New clock agreed|A day on Mars is 24 hours and 39 minutes|Keep one clock on home time|Less fatigue after landing
+A Morning Like Others|GALLEY|Q|Coffee, the filter, the plants, the log. An ordinary day|All ordinary things done|You reach for the light without looking. This is home|Notice it|Mood. The ship is home
+The Wrong Star|FLIGHT DECK|X|The platform has lost its direction. Work out which star it thinks it sees|Star identified, platform set again|It was following a flake of paint in the Sun|Clean the window|Navigation
+Elena's Question|SCIENCE LAB|D|She wants to use the last sample tube for the ship's own dust. Is it worth it?|Yes or no, with a reason|A question about what this trip is for|Ask her what she would do|Science or one tube for Mars
+Unpacking the Lander|CARGO|E|Go into the landing craft for the first time. Power on, one system at a time|Screens alive, no faults open|It smells new. Nothing else here does|Sit in the seat for a minute|Lander state
+The First Fault|CARGO|E|The lander's radar does not answer. Follow it from antenna to screen|Radar sees the test target|A plug, half in, since Earth|Check every plug of this kind|Lander state
+Low Water|LIFE SUPPORT|D|Recovery is down for three days. Wash, garden or reserve?|A rule for three days|Four people become very inventive|Give up your own share|Water, garden and mood
+Letters Never Sent|CABINS|Q|Write a letter you will not send|Sealed|It is easier than the other kind|Burn it? Not on a ship. Recycle it|Mood
+Five Months|OBSERVATION|C|Compare Mars and Earth in the telescope, side by side|Two drawings|Mars shows a white cap. Earth shows a blue half|Hang both|End of the fifth month
+Red Horizon|OBSERVATION|S|Mars has colour now. Draw its disc through the telescope and find three known places|Syrtis Major, Hellas and a polar cap marked|The map in your head turns into a place|Let everyone draw|Landing knowledge
+Two Small Moons|SCIENCE LAB|S|Find Phobos and Deimos and time one full circle of Phobos|Period within five minutes of 7 hours 39 minutes|A moon that overtakes the day|Use it to measure the weight of Mars|Better navigation at arrival
+Weighing a Planet|FLIGHT DECK|N|Work out the mass of Mars from yesterday's timing|Within two percent of the book|You weighed a world with a watch|Do it in expert mode|Course
+Dust in the South|SCIENCE LAB|S|A yellow cloud grows near Hellas. Measure it two times, six hours apart|Speed and direction noted|It may be nothing. It may be the season|Warn nobody yet, but watch|Storm forecast
+Jezero|MISSION ROOM|S|Study the first landing area: river delta, crater wall, dunes|Five dangers drawn on the map|Water stood here, longer ago than anyone can feel|Walk the way in your mind|Landing knowledge
+The Second Choice|MISSION ROOM|S|Study two other places in case Jezero is closed|Both have a landing ellipse without large rocks|You like one of them more than you admit|Ask Elena|Other sites open for day 169
+The Rock Count|SCIENCE LAB|S|Count rocks larger than half a metre in the best pictures|Less than four in a hundred squares|Your eyes see faces after an hour|Swap with Marit|Landing safety
+Air You Can Measure|SCIENCE LAB|S|Watch a star go behind the edge of Mars and measure the air|A curve of density with height|Thin. Thick enough to burn, too thin to stop you|Compare it with the table|Entry is calculated better
+Fifth Course Check|FLIGHT DECK|N|Aim for the right side of Mars|Closest point is 400 kilometres above the ground, give or take 60|After four months, a target the size of a town|Two different methods|Course
+Kofi Runs the Ship|MISSION ROOM|C|Give Kofi command for one day. Follow his orders|A quiet, correct day|He asks you to wash the dishes. It is an order|Say nothing until evening|A second commander
+Old Rivers|OBSERVATION|S|Trace dry river beds on the new pictures|One river from its start to its end|Elena is silent for a long time|Ask what she sees|Science. Trust
+The Storm Grows|SCIENCE LAB|S|Update the dust forecast with four days of pictures|Forecast with a chance in percent|One in three|Send the same question to Earth|Landing decision
+Training the Hands|CARGO|R|Fly the landing in the simulator. All four take the controls once|Everyone lands at least once|You crashed first|Fly it with the left hand|Landing skill
+Too Fast, Too Low|CARGO|R|Simulator: engine failure at 2 kilometres|Three attempts, one survivor|Failure is cheaper here|Find the way back to orbit|Landing emergencies
+Kind Words|RADIO ROOM|C|Earth sends voices from every country|You listen to all of them|Somewhere in the middle Marit leaves the room|Go after her|Mood. Support at home
+What We Leave|CABINS|C|Choose one thing each to leave on Mars|Four small things on the table|Kofi's is a button from his father's coat|Do not explain yours|Used on day 210
+The Meteor|ENGINEERING|X|A hit on the truss. Find the hole, the path and what is behind it|Damage listed, one pipe closed|A sound like a knuckle on a door|Work out its size|Coolant or a cable
+Outside Again|AIRLOCK|V|Repair the pipe on the truss with a clamp|Pressure holds for two hours|Mars is behind you while you work. You feel it|Look once|Coolant
+The Weather Vote|MISSION ROOM|D|The dust may reach Jezero at landing time. Keep it, change the place or wait in orbit?|A plan with a date for the final answer|Four opinions, and yours counts last|Hear the quietest one first|Landing plan until day 198
+Sleep Now|MEDICAL|C|Kofi orders two days of early nights for everyone|Eight hours each|Even you|Give him your watch|Fatigue
+Cold Test|PROPULSION|E|Test the two methane engines without starting them: valves, pumps and sparks|All six tests pass or the reason is known|Last used on day 10|Change the spark plug of engine 2|Arrival burn
+The View From Outside|SCIENCE LAB|S|Send the small camera craft ahead of the ship and look back|A picture of the whole ship with stars behind it|So this is where you live. It looks small|Find the window of your cabin|A picture for the galley. Damage can be seen
+The Third Tray|GARDEN|S|One seed in the red powder has come up. Find out why this one|Water, salt and light compared with the dead ones|You check on it more often than you say|Give it a number, not a name. You will fail|Food on Mars
+Second Hands|MEDICAL|R|Practise an operation while every answer from Earth takes 12 minutes: ask, wait, act|Finished with only two questions to Earth|You learn which questions are worth the wait|Let Marit lead|Medical safety
+Between Two Worlds|OBSERVATION|Q|The last quiet evening before the work begins|One hour, all four, one window|It has shadows now|Play Marit's song|End of the approach
+The Forgotten Room|CABINS|C|Empty the cabin nobody uses and make it a room for the last weeks|A lamp, two chairs, one rule: no work|The rule holds for nine minutes|Hang the drawings of Mars there|Mood until landing
+Names|MISSION ROOM|C|Give names to the hills and stones around the landing place|Twelve names on the map|Three of them are people you miss|Leave one without a name|The names appear on the surface map
+Eleven Tanks|PROPULSION|E|Check pressure and temperature in every tank for the arrival burn|All tanks inside the green band|You could draw them blind|Cool the oxygen a little more|Arrival burn
+The Heat Shield|CARGO|V|Go out and inspect the folded ring of the landing craft|No tears, all cords free|Sixteen metres of cloth between you and 1,400 degrees|Count the seams twice|Entry safety
+Gas for the Ring|CARGO|E|Test the gas supply that inflates the ring|Two bottles full, one valve changed|It must work once|Teach Elena the hand valve|Entry safety
+Legs and Feet|CARGO|E|Unlock and lock the landing legs, one by one|Four locks, four green lamps|One lamp lies. You check by hand|Change the lamp|Landing safety
+Four Engines|CARGO|E|Test the lander's engines: valves and steering|All four move together|A sound like a large animal turning over|Compare with day 146|Landing safety
+Talking to the Ground|RADIO ROOM|E|Test the link between ship, lander and suits|Voice is clear on both channels|You say hello from three metres away and hear it by way of the antenna|Try it with the main antenna off|Surface radio
+Where the Boxes Land|MISSION ROOM|S|Plan the place for each cargo lander, 200 metres away from the next|Map drawn, order set|Too near is worse than too far|Leave room for a road|Base layout
+The Tent|CARGO|E|Inflate a part of the surface habitat in the stores|Holds pressure through the night|For one night the ship has a new room|Sleep in it|Habitat works
+Medicine Box|MEDICAL|C|Check medicines and practise a broken leg in a suit|Splint on in eight minutes|Elena plays the patient too well|Change roles|Medical safety
+Three Hundred Seconds|CARGO|R|Full landing simulation with a dust storm|Two landings of three attempts|You stop looking at the window and trust the radar|Fly it a fourth time|Landing skill
+Return Ticket|FLIGHT DECK|N|Calculate the way home and the last day to take it|A date everyone knows|You must know the way out before you go in|Learn it by heart|Return plan
+The List of Faults|ENGINEERING|E|Collect all open faults of the ship. Nothing is too small|One page|Twenty-three. You had hoped for fewer|Close three today|Used in tomorrow's review
+Ready or Not|MISSION ROOM|D|The large review. Decide: go on, repair first, or stay in orbit and do not land|One word from each, then yours|Nobody helps you with this one|Sleep before you say it|Two days of repair or the full plan
+What Must Be Fixed|ENGINEERING|E|Repair the worst fault of the list|Fault closed and tested|It has been there since the start of summer|Do the second worst as well|Ship state at arrival
+Home for the Ship|MISSION ROOM|C|Decide who stays in orbit while the others land|One name on the page|She says it before you can: somebody has to keep the light on|Promise her the second landing|Marit stays aboard the ship
+Marit's Handbook|ENGINEERING|C|Help Marit write the plan for one person alone on a large ship|Twelve pages|Page one: sing|Record your voice for the long night|Marit's state in orbit
+The Football|GALLEY|Q|Play one match along the whole length of the ship|First to three|You had forgotten how to laugh with your whole body|Let the ball go to Mars|Mood
+Packed|CARGO|E|Load the lander: weight and balance|Centre within two centimetres|The hammer, the seeds, the ball|Leave your watch with Marit|Landing safety

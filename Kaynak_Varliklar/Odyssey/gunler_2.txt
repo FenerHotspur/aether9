@@ -1,0 +1,60 @@
+Bus A in Detail|ELECTRICAL|E|Switch off bus A part by part and check every contact|Twelve contacts, one of them too warm|Warm is the word Marit uses for bad|Take a heat picture before and after|One fault prevented
+The Warm Contact|ELECTRICAL|E|Clean and tighten the contact found yesterday|Its temperature is the same as its neighbour's|A quarter turn|Check the same place on bus B|Bus A is safer
+First Harvest|GARDEN|Q|Cut the first lettuce and share it|Four equal parts|The sound of it. Everyone stopped to listen|Keep some seeds|Fresh food. Mood
+Fuse 14|ELECTRICAL|E|Fuse 14 is open. Find what blew it before you replace it|Cause found, new fuse holds for one hour|The new one would have blown too|Draw the circuit from memory|A repair that lasts
+Which Breaker|ELECTRICAL|E|Lights in the stores go out at random. Follow it to one breaker|Same breaker caught twice|It hates the sound of the exercise bicycle|Move it to a softer mount|No false alarms at night
+The Wings|FLIGHT DECK|E|Measure what the small solar wings give at this distance from the Sun|Output fits the inverse square law|You just measured how far you are|Work out the output at Mars|Emergency power at Mars is known
+Something Eats Power|ELECTRICAL|E|Forty watts are missing. Find them|Every load on bus B measured|A heater nobody turned off since the launch pad|Leave a note for the builders|Power reserve
+Balancing Act|ELECTRICAL|E|Move loads until both batteries age at the same speed|Difference under two percent for a full day|You will be glad of this later|Show Elena how it works|Battery life to the end of the trip
+The Grey Filter|LIFE SUPPORT|E|Replace the damaged air filter in the habitat and find out what tore it|New filter in, a sharp screw removed|A screw from the factory, 16 million kilometres late|Weigh the dust|Clean air. One filter used
+Pump A|ENGINEERING|E|Open coolant pump A, look at the bearing and decide: replace now or watch it|Decision written with a reason|It would last. Probably|Measure the wear with the small gauge|This choice comes back on day 137
+Zero Is Not Zero|LIFE SUPPORT|E|The oxygen pressure sensor drifts. Give it a new zero with the hand gauge|Within one percent at two points|A sensor is only an opinion|Calibrate its twin|Trustworthy oxygen readings
+The Third Bus|ELECTRICAL|R|Run the emergency bus with the main buses off, for real|Radio, air and one lamp for 30 minutes|Your own breathing is loud|Do it without the check list|Emergency bus is proven
+Outside|AIRLOCK|V|Go out and free the stuck joint of the main antenna|Antenna turns through its full range|You hold on with one hand and look with both eyes|Bring back the old cover|Radio at full strength
+The Other Brain|FLIGHT DECK|E|Let the backup computer fly for six hours and compare|Both agree to the sixth figure|One card gives a different answer, or it does not. It depends on day 48|Let it run through the night|Navigation can fail safely
+Roots in the Pipe|GARDEN|E|The plant water circuit runs slowly. Clear it without losing the plants|Flow is back, trays are alive|A root looking for a way out|Put in a finer net|Food
+Noise Map|CABINS|E|Measure the noise in each cabin and stop the worst source|Night level under 50 decibels|One loose panel, 75 nights|Give your cabin to the light sleeper|Better sleep
+Every Thruster|PROPULSION|E|Measure each of the 16 small thrusters before the second half|Sixteen numbers, one weak|You know her by now, this ship|Swap the weak one with the spare|Attitude control at Mars
+The Valve That Sticks|PROPULSION|E|Xenon valve 6 opens late. Test it cold and warm|It sticks only when cold|Now you know its habit|Fit the small heater from the spare box|One thruster pair kept
+Heat Has to Go Somewhere|ENGINEERING|E|Look at all 64 radiator panels with the heat camera and find the cold one|Panel found and isolated|A hole smaller than a grain of rice|Work out what hit it|Cooling reserve known
+A Patch on the Radiator|AIRLOCK|V|Close the pipe of the damaged panel from outside with Elena|No loss of coolant for an hour|She hums on the radio and does not know it|Take a picture of the hole|Coolant kept
+Eighty Days|GALLEY|C|A dinner where nobody talks about work|One hour without a technical word|Kofi lasts eleven minutes|Lose on purpose|Mood
+The Slow Leak|ENGINEERING|X|Coolant level falls one millimetre a day. Find it with dye and a lamp|Leak found at a joint|You had to look three times|Mark every joint you checked|Coolant. Faster next time
+Sharper Eyes|SCIENCE LAB|E|Align the telescope mirror after 80 days of vibration|A star is a point again|One hair's width|Look at Mars. It is still a dot|Science from day 90
+Pressure Test|AIRLOCK|E|Check the airlock seals with half pressure for four hours|Loss under the limit|Rubber gets old faster than people|Clean the seals|Safe exits
+Ten Thousand Lines|ENGINEERING|E|Read the fault memory of the computer and find what repeats|Three faults, one cause|The same cable, every time the lamp in the garden starts|Shield it|No more false alarms from the garden
+Tool Day|CARGO|E|Check, clean and count the tools for Mars|Everything in its place, two repaired|The hammer for the first rock is in a cloth|Choose your own hammer|Better tools on the ground
+The Air Speaks|SCIENCE LAB|S|Test the air for moulds in eight places|Eight dishes, one with a visitor|It lives behind the gym|Clean it with Marit|Health
+Kofi Fixes a Pump|LIFE SUPPORT|C|Let the doctor repair the water pump while you only watch|Pump runs, and you kept your hands still|He looks ten years younger|Teach him the next one as well|A second pair of hands
+Turnaround|FLIGHT DECK|N|The push no longer adds speed. It bends the path toward the path of Mars. Turn the thrust line|New attitude held for one hour|From here you are arriving, not leaving|Mark the place on the chart|Course
+Ninety Days|MISSION ROOM|D|Decide on the maintenance plan for the next 90 days with Marit|Work divided and signed|She disagrees on pump A, whatever you did|Listen to the end|Wear for the next month
+The Long Middle|CABINS|C|Read your first journal page again, then write a new one|One honest page|The first one was written by someone in a hurry|Leave it open|Your state is visible to Kofi
+Not Tired, Just Slow|MEDICAL|C|Reaction tests for everyone. Compare with day 17|Results talked through|Everyone is slower. Nobody had said so|Cut one task a day for a week|Fatigue
+A Voice With a Gap|RADIO ROOM|C|Record messages home, now that talking is not possible any more|One message from each|You learn to speak without waiting for a laugh|Send only sound of the ship|Mood
+The Chess Problem|GALLEY|Q|Finish the game that has run since day 60|Checkmate or a draw|Elena has been three moves ahead for a week|Ask for a rematch|Mood
+Night Shift|FLIGHT DECK|C|Take the night alone. Log what you hear, see and think|Eight hours, four entries|At 03:40 the ship ticks as it cools|Answer the star that is Earth|A quiet record for the ship's history
+Disagreement|MISSION ROOM|D|Elena wants more science time, Marit more maintenance. Find a plan|Both can live with it|They are both right|Give up some of your own time|Relations, science and wear
+The Old Song|GALLEY|C|Each one brings a piece of music from home|Four pieces heard to the end|Marit's has no words. It did not need any|Play it again on the night shift|Mood
+Half the Distance|FLIGHT DECK|N|Third course check. Earth and Mars are now almost equally far|Miss is under 5,000 kilometres|A word for it does not exist, so Kofi makes one|Paint the word above the door|Course
+Someone Cannot Sleep|MEDICAL|C|Marit has slept four hours a night. Help without making it a case|A changed shift and a real talk|She says the pump keeps her awake. It is off|Sit with her in the observation deck|Marit's state
+The Hundredth Day|OBSERVATION|C|Turn the ship so that everyone sees Earth and Mars in one window|Both in view, one picture|Two dots. All of history is on one of them|Take the picture without people|Mood. The picture hangs in the galley
+What We Eat|CARGO|E|Count the food. Compare with the plan|Difference explained|Someone likes the apricots|Do not ask who|Food reserve
+Peas in Orbit|GARDEN|S|The second generation of peas flowers. Pollinate them by hand|Twenty flowers done|A brush, a breath and patience|Let Marit do it. It helps|Science. Marit's state
+The Book|CABINS|Q|Swap books. Read one chapter somebody else loves|A chapter and one sentence about it|There is sand between the pages. Real sand|Write your name in it|Mood
+Speaking to Children|RADIO ROOM|C|Answer 30 questions from a school|Every question has an answer|The best one: is it boring?|Answer that one truthfully|Mood. Support at home
+Empty Chair|GALLEY|C|Kofi's father has died. The message is two days old. Tell him|He knows, and he is not alone|There is no quick way home|Take his shift|Kofi's state
+The Service|OBSERVATION|C|Hold a short ceremony for Kofi's father|Kofi says it is enough|He asks for the lights to be off|Say nothing|Trust
+Back to Work|LIFE SUPPORT|E|Change the second set of filters with Kofi|Air is good, dates fit the plan|He asked for something to do with his hands|Let him choose the music|Air. Kofi's state
+A Rule Is Broken|CARGO|D|Somebody has hidden food for a surprise. Decide what to do|A decision the crew hears from you|It is for your birthday|Pretend to know nothing|Mood
+Your Birthday|GALLEY|Q|Accept a cake made of things that are not cake|One slice eaten|It tastes of peas|Ask for the recipe|Mood
+Dust Between the Worlds|SCIENCE LAB|S|Compare the dust count near Earth with the count here|Clear difference in one graph|There is a road of dust, and you are crossing it|Send it with Elena's name first|Science
+The Map Room|MISSION ROOM|C|Teach the crew to read the landing maps. All four must know the way|Everyone finds the landing site from memory|If one of you is alone down there it will matter|Let Kofi teach part of it|Ground work is safer
+Bad Air, Good Reason|LIFE SUPPORT|X|Carbon dioxide rises in the cabins only at night. Find out why|Air flow restored behind the beds|A jacket over a grille|Hang up the jacket|Sleep improves
+Running a Marathon|GYM|C|Run 42 kilometres together, in turns|Finished before midnight|Four people, one treadmill, no wind|Take the last kilometre|Fitness. Mood
+Homework From Earth|RADIO ROOM|D|Mission control asks for extra tests that would cost two rest days. Answer them|A reply with your reasons|They are far away. That cuts both ways|Offer half|Fatigue or support at home
+The Small Light|OBSERVATION|Q|Mars is a small disc in the binoculars. Watch it for an hour|A drawing in pencil|It has an edge now|Compare with a drawing from 1877|Mood
+The Truth About Risk|MISSION ROOM|C|Talk about what happens if one of you dies|A page everyone has signed|The hardest hour of the trip, and a calm evening|Put the page away and cook|Trust. Emergency rules
+Growing Something New|GARDEN|S|Start the soil trays with powder made like Mars ground|Six seeds in red powder|Most will not make it|Bet on one|Science for the surface
+Repairs of the Second Kind|CABINS|E|Fix everything small that people stopped mentioning|Eleven items|A door that no longer squeaks changes a day|Leave the squeak in the galley. Everyone likes it|Mood
+Silence|OBSERVATION|Q|One hour without speech, fans at their lowest|One hour|You can hear the blood in your ears|Extend it|Fatigue falls
+Four Months|GALLEY|C|Vote for the best and the worst day so far|Two days chosen|The worst one wins by one vote. It is also somebody's best|Write both in the log|End of the fourth month

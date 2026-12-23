@@ -1,0 +1,15 @@
+Mars Approach|FLIGHT DECK|N|Measure the distance with radar, star and radio, and compare all three|Agreement within 300 kilometres|The disc has edges, mountains and weather|Turn off the lights to look|The arrival begins
+Orbital Navigation|FLIGHT DECK|N|Choose the height of the closest point and the time of the burn|Plan loaded and checked by a second person|Too low, and you burn. Too high, and you leave|Work it out by hand|Orbit after the burn
+Where We Will Stand|MISSION ROOM|D|Final choice of the landing place with the newest dust map|One place, one time, one reserve|Elena puts her finger on the map and takes it away again|Ask each for one word|Landing site
+The Descent System|CARGO|E|Inspect shield, ring, engines and legs a last time|Every page signed by two people|You find nothing. It worries you|Look once more at the ring|Entry safety
+Things for the Ground|CARGO|E|Test habitat, power, drill and radio of the first days|All start, spare parts packed|Two hundred days. The number feels made up|Pack one useless thing|First days on the ground
+Last Look at the Engines|PROPULSION|E|Check both main engines and cool them for the burn|Two green lines|They wait very well, engines|Thank them. Nobody hears it|Arrival burn
+Getting Bodies Ready|MEDICAL|C|Salt water, pressure trousers and rest for the return of weight|All four fit to land|Your heart has become lazy|Stand against the wall and lean|Health after landing
+Wind and Voices|RADIO ROOM|S|Read the weather from the cargo landers on the ground and test all links|Wind, dust and pressure in the log|The first voice from Mars is a machine that says: 610 pascals|Listen to its microphone|Landing weather
+The Whole Thing, Once|CARGO|R|Full rehearsal in suits, from hatch to ground|Finished with no help from the list|Nobody says a word that is not needed|Do the bad case as well|Landing skill
+The Last Briefing|MISSION ROOM|C|Go through everything once more and ask who has doubts|All doubts on the table|Kofi has one. It is a good one|Change the plan for it|Trust. Landing plan
+Arrival Operations|FLIGHT DECK|N|Turn the ship backwards, stop the electric thrusters and lock everything down|Ship is quiet and in position|The blue light goes out after 190 days|Walk through every room|Ready to burn
+The Burn|FLIGHT DECK|N|Start both engines behind Mars, without contact, and stop on time|Mars has you. The orbit is closed|For eleven minutes nobody on Earth knows if you exist|Say it yourself on the radio|Real orbit from your real burn
+Three Into the Small Ship|CARGO|C|Move into the lander, close the hatch and say goodbye to Marit|Hatch closed, pressure good|She puts something in your pocket|Do not look until you are down|Lander crew and state
+Descent|FLIGHT DECK|N|Leave the ship, fly through the air and land|Engines off, legs on the ground|There is nobody left to ask|Fly the last part by hand|Whether you walk tomorrow
+The First Human Footprint|AIRLOCK|C|Open the hatch, go down the ladder and stand on Mars|One foot, then the other|What you say is up to you. So is saying nothing|Look in your pocket|The surface chapter opens
