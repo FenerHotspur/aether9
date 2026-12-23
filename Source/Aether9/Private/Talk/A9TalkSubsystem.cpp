@@ -238,7 +238,7 @@ FA9TalkFacts UA9TalkSubsystem::Facts() const
 	F.bCraft = true;
 	F.bBusA = T.bBusAPowered; F.bBusB = T.bBusBPowered; F.bPump = T.bO2PumpRunning;
 	F.FuelKg = T.MainFuelKg; F.FuelPart = T.MainFuelFraction; F.FuelSeconds = T.FuelSecondsRemaining; F.RcsPart = T.RCSFuelFraction;
-	F.Battery = T.BatteryFraction; F.Watts = T.PowerDrawWatts; F.TankO2 = T.O2TankFraction; F.CabinO2 = T.CabinO2Level; F.HullC = T.HullTempC;
+	F.Battery = T.BatteryFraction; F.Watts = T.PowerDrawWatts; F.TankO2 = T.O2TankFraction; F.CabinO2 = T.CabinO2Level; F.CabinCO2 = T.CabinCO2; F.HullC = T.HullTempC;
 	F.O2Hours = S->GetO2EnduranceHours();
 	if (const USpacecraftTelemetryComponent* Tm = S->GetOwner()->FindComponentByClass<USpacecraftTelemetryComponent>())
 	{

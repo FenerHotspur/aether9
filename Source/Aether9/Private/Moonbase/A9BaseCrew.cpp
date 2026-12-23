@@ -126,8 +126,8 @@ void AA9BaseSite::TickCrew(float Dt)
 			else if (i == 0 && B.Buildings[C.At].Fault)
 			{
 				C.Fix += Dt;
-				const TArray<FA9Body>& Fit = A9LunarMemory::Get().Health.Crew;
-				if (C.Fix > RepairSeconds / (Fit.IsValidIndex(1) ? A9Health::WorkRate(Fit[1]) : 1.f))      // yorgun mühendis yavaş çalışır
+				const TArray<FA9Body>& Bodies = A9LunarMemory::Get().Health.Crew;
+				if (C.Fix > RepairSeconds / (Bodies.IsValidIndex(1) ? A9Health::WorkRate(Bodies[1]) : 1.f))      // yorgun mühendis yavaş çalışır
 				{
 					C.Fix = 0.f;
 					FString Why;

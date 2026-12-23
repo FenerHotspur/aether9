@@ -49,6 +49,7 @@ public:
 
 	void ToggleBoard();
 	void SetResting(bool bOn);
+	void HealthTest(const TArray<FString>& Args);
 	void DebugCamera(int32 Building);
 	/** Seyir odasında oturuyor mu? */
 	bool IsSeated() const;
@@ -160,7 +161,6 @@ private:
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
 	/** Mürettebatın bedeni ve dozu, Güneş fırtınası uyarıları. */
 	void TickHealth(float Hours);
-	void HealthTest(const TArray<FString>& Args);
 	/** Sahnenin güneşi ve gök ışığı üssün saatini izler; kapanışta eski hâline döner. */
 	void TickSun(float Dt);
 	void RestoreSun();
