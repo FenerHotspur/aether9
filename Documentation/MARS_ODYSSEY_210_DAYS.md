@@ -1768,3 +1768,8 @@ What you say is up to you. So is saying nothing.
 - Done when: One foot, then the other.
 - If you like: Look in your pocket.
 - Changes: The surface chapter opens.
+
+## Barber day (owner's yes, 2026-12-23)
+- Fact: hair grows in weightlessness; follicles do not need gravity. On the ISS the crew cut each other's hair with clippers joined to a vacuum hose, so that the clippings do not float into eyes, filters and fans.
+- In the game: hair and beards get longer over the trip (MetaHuman groom changes in steps). A haircut needs two people, the clippers and the vacuum. Without the vacuum the clippings load the cabin fan filter: a cause, a sign and a solution.
+- Status: planned. Needs the MetaHuman crew and the playable Odyssey days.
