@@ -195,6 +195,45 @@ The ascent stage can lift 45 kg of extra weight. What stays here, stays for good
 Boxes sealed and aboard	Kutular mühürlendi ve araçta
 Seismometer: a knock, every 41 seconds. Two waves # s apart, source # m away	Sismometre: 41 saniyede bir vuruş. İki dalga arası # sn, kaynak # m uzakta
 Core out: 2.4 m, every layer in order. 14 kg	Karot çıktı: 2,4 m, bütün katmanlar sırasında. 14 kg
+FROM ORBIT	yörüngeden
+Orbital survey	Yörünge taraması
+SITES	yerler
+TOOLS	aletler
+Core tubes: #	Karot tüpü: #
+Make # from a spare part	Bir yedek parçadan # tane yap
+After	Sonra
+# m from the lander	araçtan # m
+* is running	* sürüyor
+E: *, # hours, # kW	E: *, # saat, # kW
+E: forget this destination	E: bu hedefi bırak
+E: show the way	E: yolu göster
+In real history: Apollo 15 brought home a meteorite grain from this region in 1971. It weighs 3 milligrams.	Gerçek tarihte: Apollo 15, 1971'de bu bölgeden bir göktaşı tanesi getirdi. Ağırlığı 3 miligram.
+Know the ground first	Önce zemini tanı
+A satellite sees colour and weak magnetic fields. Only a sample tells what a place is made of.	Uydu rengi ve zayıf manyetik alanı görür. Bir yerin neden yapıldığını yalnız örnek söyler.
+The sites belong to the story. Their chemistry comes from real Apollo 15 samples.	Yerler hikâyeye aittir. Kimyaları gerçek Apollo 15 örneklerinden gelir.
+There is no ice here. Ice needs the dark craters at the poles.	Burada buz yok. Buz, kutuplardaki karanlık kraterleri ister.
+ORE	cevher
+The digger works at	Kazıcının çalıştığı yer
+PROCESS	süreç
+Running, # kW	Çalışıyor, # kW
+WORKSHOP	atölye
+Choose the ore	Cevheri seç
+E: next place. A place can be used when its minerals are known.	E: sonraki yer. Bir yer, mineralleri bilinince kullanılabilir.
+Iron oxide # %, aluminium oxide # %	Demir oksit %#, alüminyum oksit %#
+Hard rock. It must be crushed first	Sert kaya. Önce kırılmalı
+Loose soil	Gevşek toprak
+In store	Depoda
+Oxygen for engines # kg, iron # kg	Motorlar için oksijen # kg, demir # kg
+Alloy # kg, iron-nickel # kg	Alaşım # kg, demir-nikel # kg
+Path: # of # slabs	Yol: # / # taş
+Nothing yet	Henüz yok
+Totals	Toplam
+E or Enter: load one      X or Delete: take one off      Q or Backspace: back	E: bir tane yükle      X ya da Delete: birini çıkar      Q ya da Backspace: geri
+SAFE TO LAND   E: Set the cargo landing place	İnişe uygun   E: Kargonun iniş yerini seç
+HEIGHT # M      DOWN # M/S      SIDE # M/S      TO THE MARK # M	yükseklik # m      iniş # m/s      yana # m/s      işarete # m
+W A S D: tilt      Up / Down: slower / faster      B: give it back to the computer	W A S D: eğ      Yukarı / Aşağı: yavaş / hızlı      B: bilgisayara geri ver
+* ON FINAL APPROACH      # M      # M/S	* son yaklaşmada      # m      # m/s
+* does not fit in the *	*, * aracına sığmıyor
 Smooth dark ground	Düz, koyu zemin
 Old mare soil	Eski deniz toprağı
 Billions of years of small impacts ground the lava here to powder.	Milyarlarca yıllık küçük çarpmalar buradaki lavı toza çevirdi.
@@ -2587,7 +2626,6 @@ Geologist	Jeolog
 Order sent. The lander is being loaded on Earth	Sipariş gönderildi. Araç Dünya'da yükleniyor
 Order sent. It launches from Earth	Sipariş gönderildi. Dünya'dan fırlatılacak
 Planning stopped	Planlama durdu
-Totals	Toplam
 # cargo flights	# kargo uçuşu
 # repairs	# onarım
 MISSIONS	görevler

@@ -65,3 +65,43 @@ The ascent stage can lift 45 kg of extra weight. What stays here, stays for good
 Boxes sealed and aboard|Kasserne er forseglet og om bord|Kutular mühürlendi ve araçta
 Seismometer: a knock, every 41 seconds. Two waves # s apart, source # m away|Seismometer: et bank hvert 41. sekund. To bølger med # s imellem, kilden er # m væk|Sismometre: 41 saniyede bir vuruş. İki dalga arası # sn, kaynak # m uzakta
 Core out: 2.4 m, every layer in order. 14 kg|Kernen er oppe: 2,4 m, hvert lag i rækkefølge. 14 kg|Karot çıktı: 2,4 m, bütün katmanlar sırasında. 14 kg
+; Üs panosu, kalanlar
+FROM ORBIT|fra kredsløb|yörüngeden
+Orbital survey|Undersøgelse fra kredsløb|Yörünge taraması
+SITES|steder|yerler
+TOOLS|værktøj|aletler
+Core tubes: #|Borerør: #|Karot tüpü: #
+Make # from a spare part|Lav # af en reservedel|Bir yedek parçadan # tane yap
+After|Efter|Sonra
+# m from the lander|# m fra fartøjet|araçtan # m
+* is running|* er i gang|* sürüyor
+E: *, # hours, # kW|E: *, # timer, # kW|E: *, # saat, # kW
+E: forget this destination|E: glem dette mål|E: bu hedefi bırak
+E: show the way|E: vis vejen|E: yolu göster
+In real history: Apollo 15 brought home a meteorite grain from this region in 1971. It weighs 3 milligrams.|I virkelighedens historie: Apollo 15 bragte et meteoritkorn hjem fra dette område i 1971. Det vejer 3 milligram.|Gerçek tarihte: Apollo 15, 1971'de bu bölgeden bir göktaşı tanesi getirdi. Ağırlığı 3 miligram.
+Know the ground first|Kend jorden først|Önce zemini tanı
+A satellite sees colour and weak magnetic fields. Only a sample tells what a place is made of.|En satellit ser farver og svage magnetfelter. Kun en prøve fortæller, hvad et sted er lavet af.|Uydu rengi ve zayıf manyetik alanı görür. Bir yerin neden yapıldığını yalnız örnek söyler.
+The sites belong to the story. Their chemistry comes from real Apollo 15 samples.|Stederne hører til historien. Kemien kommer fra ægte prøver fra Apollo 15.|Yerler hikâyeye aittir. Kimyaları gerçek Apollo 15 örneklerinden gelir.
+There is no ice here. Ice needs the dark craters at the poles.|Der er ingen is her. Is kræver de mørke kratere ved polerne.|Burada buz yok. Buz, kutuplardaki karanlık kraterleri ister.
+ORE|malm|cevher
+The digger works at|Graveren arbejder ved|Kazıcının çalıştığı yer
+PROCESS|proces|süreç
+Running, # kW|I gang, # kW|Çalışıyor, # kW
+WORKSHOP|værksted|atölye
+Choose the ore|Vælg malmen|Cevheri seç
+E: next place. A place can be used when its minerals are known.|E: næste sted. Et sted kan bruges, når mineralerne er kendt.|E: sonraki yer. Bir yer, mineralleri bilinince kullanılabilir.
+Iron oxide # %, aluminium oxide # %|Jernoxid # %, aluminiumoxid # %|Demir oksit %#, alüminyum oksit %#
+Hard rock. It must be crushed first|Hård sten. Den skal knuses først|Sert kaya. Önce kırılmalı
+Loose soil|Løs jord|Gevşek toprak
+In store|På lager|Depoda
+Oxygen for engines # kg, iron # kg|Ilt til motorer # kg, jern # kg|Motorlar için oksijen # kg, demir # kg
+Alloy # kg, iron-nickel # kg|Legering # kg, jern og nikkel # kg|Alaşım # kg, demir-nikel # kg
+Path: # of # slabs|Sti: # af # fliser|Yol: # / # taş
+Nothing yet|Intet endnu|Henüz yok
+Totals|I alt|Toplam
+E or Enter: load one      X or Delete: take one off      Q or Backspace: back|E: læg en på      X eller Delete: tag en af      Q eller Backspace: tilbage|E: bir tane yükle      X ya da Delete: birini çıkar      Q ya da Backspace: geri
+SAFE TO LAND   E: Set the cargo landing place|Sikkert at lande   E: Vælg landingsplads til fragten|İnişe uygun   E: Kargonun iniş yerini seç
+HEIGHT # M      DOWN # M/S      SIDE # M/S      TO THE MARK # M|højde # m      ned # m/s      til siden # m/s      til mærket # m|yükseklik # m      iniş # m/s      yana # m/s      işarete # m
+W A S D: tilt      Up / Down: slower / faster      B: give it back to the computer|W A S D: vip      Op / Ned: langsommere / hurtigere      B: giv den tilbage til computeren|W A S D: eğ      Yukarı / Aşağı: yavaş / hızlı      B: bilgisayara geri ver
+* ON FINAL APPROACH      # M      # M/S|* på vej ind      # m      # m/s|* son yaklaşmada      # m      # m/s
+* does not fit in the *|* kan ikke være i *|*, * aracına sığmıyor

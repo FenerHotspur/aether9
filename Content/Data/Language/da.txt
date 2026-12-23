@@ -195,6 +195,45 @@ The ascent stage can lift 45 kg of extra weight. What stays here, stays for good
 Boxes sealed and aboard	Kasserne er forseglet og om bord
 Seismometer: a knock, every 41 seconds. Two waves # s apart, source # m away	Seismometer: et bank hvert 41. sekund. To bølger med # s imellem, kilden er # m væk
 Core out: 2.4 m, every layer in order. 14 kg	Kernen er oppe: 2,4 m, hvert lag i rækkefølge. 14 kg
+FROM ORBIT	fra kredsløb
+Orbital survey	Undersøgelse fra kredsløb
+SITES	steder
+TOOLS	værktøj
+Core tubes: #	Borerør: #
+Make # from a spare part	Lav # af en reservedel
+After	Efter
+# m from the lander	# m fra fartøjet
+* is running	* er i gang
+E: *, # hours, # kW	E: *, # timer, # kW
+E: forget this destination	E: glem dette mål
+E: show the way	E: vis vejen
+In real history: Apollo 15 brought home a meteorite grain from this region in 1971. It weighs 3 milligrams.	I virkelighedens historie: Apollo 15 bragte et meteoritkorn hjem fra dette område i 1971. Det vejer 3 milligram.
+Know the ground first	Kend jorden først
+A satellite sees colour and weak magnetic fields. Only a sample tells what a place is made of.	En satellit ser farver og svage magnetfelter. Kun en prøve fortæller, hvad et sted er lavet af.
+The sites belong to the story. Their chemistry comes from real Apollo 15 samples.	Stederne hører til historien. Kemien kommer fra ægte prøver fra Apollo 15.
+There is no ice here. Ice needs the dark craters at the poles.	Der er ingen is her. Is kræver de mørke kratere ved polerne.
+ORE	malm
+The digger works at	Graveren arbejder ved
+PROCESS	proces
+Running, # kW	I gang, # kW
+WORKSHOP	værksted
+Choose the ore	Vælg malmen
+E: next place. A place can be used when its minerals are known.	E: næste sted. Et sted kan bruges, når mineralerne er kendt.
+Iron oxide # %, aluminium oxide # %	Jernoxid # %, aluminiumoxid # %
+Hard rock. It must be crushed first	Hård sten. Den skal knuses først
+Loose soil	Løs jord
+In store	På lager
+Oxygen for engines # kg, iron # kg	Ilt til motorer # kg, jern # kg
+Alloy # kg, iron-nickel # kg	Legering # kg, jern og nikkel # kg
+Path: # of # slabs	Sti: # af # fliser
+Nothing yet	Intet endnu
+Totals	I alt
+E or Enter: load one      X or Delete: take one off      Q or Backspace: back	E: læg en på      X eller Delete: tag en af      Q eller Backspace: tilbage
+SAFE TO LAND   E: Set the cargo landing place	Sikkert at lande   E: Vælg landingsplads til fragten
+HEIGHT # M      DOWN # M/S      SIDE # M/S      TO THE MARK # M	højde # m      ned # m/s      til siden # m/s      til mærket # m
+W A S D: tilt      Up / Down: slower / faster      B: give it back to the computer	W A S D: vip      Op / Ned: langsommere / hurtigere      B: giv den tilbage til computeren
+* ON FINAL APPROACH      # M      # M/S	* på vej ind      # m      # m/s
+* does not fit in the *	* kan ikke være i *
 Smooth dark ground	Jævn, mørk jord
 Old mare soil	Gammel havjord
 Billions of years of small impacts ground the lava here to powder.	Milliarder af år med små nedslag har malet lavaen til pulver.
@@ -2587,7 +2626,6 @@ Geologist	Geolog
 Order sent. The lander is being loaded on Earth	Bestillingen er sendt. Fartøjet lastes på Jorden
 Order sent. It launches from Earth	Bestillingen er sendt. Den sendes op fra Jorden
 Planning stopped	Planlægningen er stoppet
-Totals	I alt
 # cargo flights	# fragtflyvninger
 # repairs	# reparationer
 MISSIONS	missioner
