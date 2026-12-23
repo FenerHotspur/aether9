@@ -3,6 +3,54 @@
   "source": "AETHER9_CHANGELOG.md, CHANGELOG.md, DURUM.md and the Git history of FenerHotspur/aether9",
   "entries": [
     {
+      "build": "Demo_v20",
+      "date": "2026-12-23",
+      "commit": "ce30bb0",
+      "added": [],
+      "changed": [
+        "The lunar rover compares the ground under the wheel with the ground in front of it. Even slopes no longer stop it"
+      ],
+      "fixed": [
+        "Blank computer screen and mission board in the packaged game",
+        "Boulders on the far side floated above the ground",
+        "Colour bands on the crew suits",
+        "Slogan and first line of the main menu touched each other"
+      ],
+      "performance": [
+        "Radeon RX 560X, 1080p: orbit 59.7, descent 57.4, base 70.4, station 80.6 frames per second on average"
+      ],
+      "known": [
+        "Surface near the lander: 45.7 frames per second, below the target of 47",
+        "No person and no real controller has tested this build"
+      ]
+    },
+    {
+      "build": "Demo_v19",
+      "date": "2026-12-23",
+      "commit": "677156a",
+      "added": [
+        "Moonbase with ten buildings, robots, cargo flights and three crew members",
+        "Meridian Station: docking, fuel transfer, cargo",
+        "Operation Dark Horizon, a late mission on the far side",
+        "OPS-01 mission control with eight navigation missions",
+        "Observation lounge, letters from home, photo mode, radio, meteoroids",
+        "Five campaigns with checked saves"
+      ],
+      "changed": [
+        "Base and station have panels, foil and dust in place of plain surfaces"
+      ],
+      "fixed": [
+        "The rover took even slopes of about 20 degrees for walls"
+      ],
+      "performance": [
+        "Lunar orbit 60.1 and descent 57.5 frames per second on average"
+      ],
+      "known": [
+        "The mission control screen and board are blank",
+        "Dark Horizon could not be finished: the rover was caught between boulders"
+      ]
+    },
+    {
       "build": "Demo_v18",
       "date": "2026-12-22",
       "commit": "be2be03",

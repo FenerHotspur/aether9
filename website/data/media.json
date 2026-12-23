@@ -1,496 +1,608 @@
 {
- "note": "Every image is a capture from an AETHER9 development build unless its kind says otherwise. Nothing here is concept art presented as gameplay.",
- "categories": [
-  "Earth return",
-  "Cockpit",
-  "Lunar approach",
-  "Instruments",
-  "Story",
-  "Spacecraft",
-  "Menu",
-  "Helmet",
-  "Opening film",
-  "Launch",
-  "Surface"
- ],
- "items": [
-  {
-   "id": "er-hero",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "Peak heating. The shock layer glows ahead of the shield and streams back past the capsule.",
-   "alt": "Command module entering the atmosphere wrapped in orange plasma above the blue edge of Earth"
-  },
-  {
-   "id": "er-earth-window",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "Earth grows in the window. The message unit shows altitude, speed and time compression.",
-   "alt": "Earth filling the triangular cockpit window, with a green message unit below it"
-  },
-  {
-   "id": "er-separation",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "Service module separation above the curve of the Earth.",
-   "alt": "Command module and service module above the curved edge of Earth"
-  },
-  {
-   "id": "er-turn",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "Heat shield forward at the edge of the atmosphere.",
-   "alt": "Command module flying blunt end first above Earth"
-  },
-  {
-   "id": "er-plasma-window",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "Plasma streaming past the window during the radio blackout.",
-   "alt": "Orange plasma streaming outside the cockpit window above the horizon"
-  },
-  {
-   "id": "er-heatshield",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "The heat shield at peak heating.",
-   "alt": "Glowing round heat shield seen from the front, surrounded by plasma"
-  },
-  {
-   "id": "er-wake",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "The glow fades as the capsule slows down.",
-   "alt": "Command module trailing a thin glowing wake"
-  },
-  {
-   "id": "er-drogue",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "Two drogue parachutes above the clouds.",
-   "alt": "Capsule hanging below two small orange and white parachutes above a cloud deck"
-  },
-  {
-   "id": "er-reefed",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "Three main parachutes, held narrow by their reefing lines.",
-   "alt": "Capsule below three narrow, partly opened parachutes"
-  },
-  {
-   "id": "er-mains",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "Three good main parachutes over the open ocean.",
-   "alt": "Three large orange and white parachutes carrying the capsule over a blue sea"
-  },
-  {
-   "id": "er-ocean",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "Looking down past the canopies to the sea.",
-   "alt": "View from above of three parachutes and the capsule over the ocean"
-  },
-  {
-   "id": "er-splash",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "Splashdown.",
-   "alt": "Capsule hitting the ocean in a ring of white water"
-  },
-  {
-   "id": "er-collar",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "Righting balloons and the flotation collar.",
-   "alt": "Capsule floating with an orange collar and three round balloons on its nose"
-  },
-  {
-   "id": "er-helicopter",
-   "category": "Earth return",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "The recovery helicopter holds station. Helicopter and ship are placeholder models.",
-   "alt": "White naval helicopter hovering over the floating capsule"
-  },
-  {
-   "id": "er-archive",
-   "category": "Earth return",
-   "kind": "In-game capture of AI-generated artwork",
-   "date": "2026-12-22",
-   "build": "Demo_v15",
-   "caption": "A printed mission photograph from the end of the mission. The photograph is AI-generated artwork.",
-   "alt": "Printed photograph of a capsule at sea on a black background",
-   "ai": true
-  },
-  {
-   "id": "orbit",
-   "category": "Lunar approach",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v13",
-   "caption": "Leaving orbit. The message unit under the window gives the next step.",
-   "alt": "Lunar Module cockpit with the grey Moon in the window and a green message unit reading Hold Shift: full throttle"
-  },
-  {
-   "id": "dsky-console",
-   "category": "Instruments",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v13",
-   "caption": "Guidance computer, attitude ball and the hand controller.",
-   "alt": "Cockpit console with the green-lit guidance computer keypad, the attitude ball and a hand controller"
-  },
-  {
-   "id": "approach",
-   "category": "Lunar approach",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v13",
-   "caption": "On profile over the craters, 433 m up.",
-   "alt": "Window view of cratered lunar terrain with a message unit showing altitude 433 metres and descent rate"
-  },
-  {
-   "id": "breaker-panel",
-   "category": "Cockpit",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v13",
-   "caption": "Breaker panel and the throttle lever.",
-   "alt": "Grey painted breaker panel with rows of circuit breakers and a throttle lever"
-  },
-  {
-   "id": "orbit-moon-window",
-   "category": "Lunar approach",
-   "kind": "In-game capture",
-   "date": "2026-12-07",
-   "build": "Lunar orbit start",
-   "caption": "15 km above the Moon, Earth over the window frame.",
-   "alt": "Dark cockpit window framing the Moon with the Earth above it"
-  },
-  {
-   "id": "braking-moon-grows",
-   "category": "Lunar approach",
-   "kind": "In-game capture",
-   "date": "2026-12-07",
-   "build": "Lunar orbit start",
-   "caption": "Braking: the surface fills the window.",
-   "alt": "Lunar surface with large craters filling the cockpit window, Earth in the black sky"
-  },
-  {
-   "id": "descent-600m",
-   "category": "Lunar approach",
-   "kind": "In-game capture",
-   "date": "2026-12-07",
-   "build": "Lunar orbit start",
-   "caption": "Powered descent at 600 m.",
-   "alt": "Flat cratered lunar plain seen through the window during descent"
-  },
-  {
-   "id": "touchdown",
-   "category": "Lunar approach",
-   "kind": "In-game capture",
-   "date": "2026-12-07",
-   "build": "Lunar orbit start",
-   "caption": "Contact.",
-   "alt": "Lunar surface close below the cockpit window after touchdown"
-  },
-  {
-   "id": "fdai",
-   "category": "Instruments",
-   "kind": "In-game capture",
-   "date": "2026-12-06",
-   "build": "Part 3",
-   "caption": "The attitude ball (FDAI) behind its glass.",
-   "alt": "Close view of a spherical attitude indicator with a grid behind glass and caution lamps beside it"
-  },
-  {
-   "id": "dsky-v16n68",
-   "category": "Instruments",
-   "kind": "In-game capture",
-   "date": "2026-12-06",
-   "build": "Part 3",
-   "caption": "Verb 16, noun 68 on the guidance computer.",
-   "alt": "Green electroluminescent guidance computer display showing program 66, verb 16, noun 68"
-  },
-  {
-   "id": "caution-panel",
-   "category": "Instruments",
-   "kind": "In-game capture",
-   "date": "2026-12-06",
-   "build": "Part 1",
-   "caption": "Caution and warning lamps beside the keypad.",
-   "alt": "Amber caution and warning lamps next to the guidance computer keypad"
-  },
-  {
-   "id": "window-frame",
-   "category": "Cockpit",
-   "kind": "In-game capture",
-   "date": "2026-12-06",
-   "build": "Part 2",
-   "caption": "Window frame, drum counters and abort buttons.",
-   "alt": "Cockpit window frame with mechanical drum counters and two red buttons, lunar surface outside"
-  },
-  {
-   "id": "pilot-view",
-   "category": "Cockpit",
-   "kind": "In-game capture",
-   "date": "2026-12-06",
-   "build": "Part 3",
-   "caption": "The pilot's view.",
-   "alt": "Pilot's view through the triangular lander window down to the lunar surface"
-  },
-  {
-   "id": "alarm-1202",
-   "category": "Story",
-   "kind": "In-game capture",
-   "date": "2026-12-06",
-   "build": "Batch 3",
-   "caption": "Program alarm 1202 at the height of the descent.",
-   "alt": "Dim cockpit with green oscilloscope traces and amber warning lamps lit"
-  },
-  {
-   "id": "flashback-1957",
-   "category": "Story",
-   "kind": "In-game capture",
-   "date": "2026-12-06",
-   "build": "Batch 3",
-   "caption": "Power fades: the cut to 1957.",
-   "alt": "Nearly dark cockpit as the instruments fade before the 1957 flashback"
-  },
-  {
-   "id": "cockpit-front",
-   "category": "Cockpit",
-   "kind": "In-game capture",
-   "date": "2026-12-05",
-   "build": "Cockpit v3",
-   "caption": "Front panel with oscilloscopes and caution lamps.",
-   "alt": "Front cockpit panel with two green oscilloscope traces, an attitude ball and caution lamps"
-  },
-  {
-   "id": "lander-render",
-   "category": "Spacecraft",
-   "kind": "Editor render, not gameplay",
-   "date": "2026-12-22",
-   "build": "Steam art draft",
-   "caption": "The Aether-9 lander on the surface — rendered in the Unreal editor for store art.",
-   "alt": "Lunar lander with gold foil and four legs standing on grey lunar ground against black space"
-  },
-  {
-   "id": "main-menu",
-   "category": "Menu",
-   "kind": "In-game capture; background cut from an AI-generated image",
-   "date": "2026-12-22",
-   "build": "Demo_v13",
-   "caption": "The main menu. Its Moon backdrop comes from an AI-generated image, declared as such.",
-   "alt": "Main menu with a large crescent Moon, a small spacecraft and a text menu on the left"
-  },
-  {
-   "id": "helmet-worn",
-   "category": "Helmet",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v17",
-   "caption": "The view through the oval visor, with Earth above the canyon.",
-   "alt": "Lunar cockpit window seen through the oval rim of a helmet, Earth in a black sky"
-  },
-  {
-   "id": "helmet-shelf",
-   "category": "Helmet",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v17",
-   "caption": "The helmet on its fold-down shelf. The gold visor reflects the cabin.",
-   "alt": "White helmet with a gold visor standing on a shelf beside the cockpit panels"
-  },
-  {
-   "id": "panel-labels",
-   "category": "Cockpit",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v17",
-   "caption": "Breaker rows with lettering beside every switch.",
-   "alt": "Grey panel with rows of labelled circuit breakers"
-  },
-  {
-   "id": "window-scale",
-   "category": "Cockpit",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v17",
-   "caption": "The etched window scale. Each tick is a true angle below the horizon.",
-   "alt": "Cockpit window with a fine vertical scale, the Moon’s surface and a small Earth"
-  },
-  {
-   "id": "moon-window",
-   "category": "Lunar approach",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v17",
-   "caption": "The Moon from the window during the approach.",
-   "alt": "Grey cratered Moon seen through the cockpit window"
-  },
-  {
-   "id": "canyon",
-   "category": "Lunar approach",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v17",
-   "caption": "Over the landing area, shaped from a Lunar Reconnaissance Orbiter terrain model.",
-   "alt": "Gold and silver lander above cratered ground beside a dark canyon wall"
-  },
-  {
-   "id": "dust-landing",
-   "category": "Lunar approach",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v17",
-   "caption": "Dust driven outward in flat streaks, from the landing camera.",
-   "alt": "Bright radial dust streaks under a lander footpad"
-  },
-  {
-   "id": "landing-shadow",
-   "category": "Lunar approach",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v17",
-   "caption": "After touchdown. The lander’s own shadow falls across the ground.",
-   "alt": "Long black shadow of the lander on grey ground with Earth above the horizon"
-  },
-  {
-   "id": "earth-window",
-   "category": "Lunar approach",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v17",
-   "caption": "Earth over the lunar horizon.",
-   "alt": "Small blue Earth above a grey lunar horizon, seen from the cockpit window"
-  },
-  {
-   "id": "cam-external",
-   "category": "Spacecraft",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v17",
-   "caption": "The external camera in lunar orbit.",
-   "alt": "Lander seen from outside with the Moon behind it"
-  },
-  {
-   "id": "cam-landing",
-   "category": "Spacecraft",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v17",
-   "caption": "The landing camera beside a footpad.",
-   "alt": "Footpad of the lander above cratered ground"
-  },
-  {
-   "id": "opening-satellite",
-   "category": "Opening film",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v17",
-   "caption": "The first satellite, rendered live by the game in the opening film.",
-   "alt": "Polished metal sphere with antennas above the dark edge of Earth"
-  },
-  {
-   "id": "opening-moon",
-   "category": "Opening film",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v17",
-   "caption": "1969. The lander over the Moon, rendered live in the opening film.",
-   "alt": "Gold and silver lander in front of the cratered Moon"
-  },
-  {
-   "id": "launch-pad",
-   "category": "Launch",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v18",
-   "caption": "The launch platform now stands on land, with the coast to the east.",
-   "alt": "White and black rocket beside a red launch tower under a cloudy sky"
-  },
-  {
-   "id": "launch-lift-off",
-   "category": "Launch",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v18",
-   "caption": "Engine start. The rocket is held down until all five engines run.",
-   "alt": "Smoke and flame under a red launch platform"
-  },
-  {
-   "id": "launch-staging",
-   "category": "Launch",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v18",
-   "caption": "First stage separation, 160 seconds after lift-off, 57 km up.",
-   "alt": "Two parts of a rocket drift apart above the edge of Earth"
-  },
-  {
-   "id": "surface-station",
-   "category": "Surface",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v18",
-   "caption": "The science station, set down by hand. The helmet limits the view.",
-   "alt": "View from inside a helmet over grey lunar ground with an antenna mast"
-  },
-  {
-   "id": "surface-lander",
-   "category": "Surface",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v18",
-   "caption": "The way back. A walk on the surface is about 280 metres.",
-   "alt": "Gold lander on a grey plain, seen through a round helmet opening"
-  },
-  {
-   "id": "surface-earth",
-   "category": "Surface",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v18",
-   "caption": "Home, over the horizon.",
-   "alt": "Small blue Earth above the grey lunar horizon"
-  },
-  {
-   "id": "surface-lift-off",
-   "category": "Surface",
-   "kind": "In-game capture",
-   "date": "2026-12-22",
-   "build": "Demo_v18",
-   "caption": "The upper half leaves. The lower half stays.",
-   "alt": "Lander on the Moon at the moment its upper stage starts"
-  }
- ]
+  "note": "Every image is a capture from an AETHER9 development build unless its kind says otherwise. Nothing here is concept art presented as gameplay.",
+  "categories": [
+    "Earth return",
+    "Cockpit",
+    "Lunar approach",
+    "Instruments",
+    "Story",
+    "Spacecraft",
+    "Menu",
+    "Helmet",
+    "Opening film",
+    "Launch",
+    "Surface",
+    "Moonbase",
+    "Orbital station",
+    "Mission control",
+    "Far side"
+  ],
+  "items": [
+    {
+      "id": "er-hero",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "Peak heating. The shock layer glows ahead of the shield and streams back past the capsule.",
+      "alt": "Command module entering the atmosphere wrapped in orange plasma above the blue edge of Earth"
+    },
+    {
+      "id": "er-earth-window",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "Earth grows in the window. The message unit shows altitude, speed and time compression.",
+      "alt": "Earth filling the triangular cockpit window, with a green message unit below it"
+    },
+    {
+      "id": "er-separation",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "Service module separation above the curve of the Earth.",
+      "alt": "Command module and service module above the curved edge of Earth"
+    },
+    {
+      "id": "er-turn",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "Heat shield forward at the edge of the atmosphere.",
+      "alt": "Command module flying blunt end first above Earth"
+    },
+    {
+      "id": "er-plasma-window",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "Plasma streaming past the window during the radio blackout.",
+      "alt": "Orange plasma streaming outside the cockpit window above the horizon"
+    },
+    {
+      "id": "er-heatshield",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "The heat shield at peak heating.",
+      "alt": "Glowing round heat shield seen from the front, surrounded by plasma"
+    },
+    {
+      "id": "er-wake",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "The glow fades as the capsule slows down.",
+      "alt": "Command module trailing a thin glowing wake"
+    },
+    {
+      "id": "er-drogue",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "Two drogue parachutes above the clouds.",
+      "alt": "Capsule hanging below two small orange and white parachutes above a cloud deck"
+    },
+    {
+      "id": "er-reefed",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "Three main parachutes, held narrow by their reefing lines.",
+      "alt": "Capsule below three narrow, partly opened parachutes"
+    },
+    {
+      "id": "er-mains",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "Three good main parachutes over the open ocean.",
+      "alt": "Three large orange and white parachutes carrying the capsule over a blue sea"
+    },
+    {
+      "id": "er-ocean",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "Looking down past the canopies to the sea.",
+      "alt": "View from above of three parachutes and the capsule over the ocean"
+    },
+    {
+      "id": "er-splash",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "Splashdown.",
+      "alt": "Capsule hitting the ocean in a ring of white water"
+    },
+    {
+      "id": "er-collar",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "Righting balloons and the flotation collar.",
+      "alt": "Capsule floating with an orange collar and three round balloons on its nose"
+    },
+    {
+      "id": "er-helicopter",
+      "category": "Earth return",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "The recovery helicopter holds station. Helicopter and ship are placeholder models.",
+      "alt": "White naval helicopter hovering over the floating capsule"
+    },
+    {
+      "id": "er-archive",
+      "category": "Earth return",
+      "kind": "In-game capture of AI-generated artwork",
+      "date": "2026-12-22",
+      "build": "Demo_v15",
+      "caption": "A printed mission photograph from the end of the mission. The photograph is AI-generated artwork.",
+      "alt": "Printed photograph of a capsule at sea on a black background",
+      "ai": true
+    },
+    {
+      "id": "orbit",
+      "category": "Lunar approach",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v13",
+      "caption": "Leaving orbit. The message unit under the window gives the next step.",
+      "alt": "Lunar Module cockpit with the grey Moon in the window and a green message unit reading Hold Shift: full throttle"
+    },
+    {
+      "id": "dsky-console",
+      "category": "Instruments",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v13",
+      "caption": "Guidance computer, attitude ball and the hand controller.",
+      "alt": "Cockpit console with the green-lit guidance computer keypad, the attitude ball and a hand controller"
+    },
+    {
+      "id": "approach",
+      "category": "Lunar approach",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v13",
+      "caption": "On profile over the craters, 433 m up.",
+      "alt": "Window view of cratered lunar terrain with a message unit showing altitude 433 metres and descent rate"
+    },
+    {
+      "id": "breaker-panel",
+      "category": "Cockpit",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v13",
+      "caption": "Breaker panel and the throttle lever.",
+      "alt": "Grey painted breaker panel with rows of circuit breakers and a throttle lever"
+    },
+    {
+      "id": "orbit-moon-window",
+      "category": "Lunar approach",
+      "kind": "In-game capture",
+      "date": "2026-12-07",
+      "build": "Lunar orbit start",
+      "caption": "15 km above the Moon, Earth over the window frame.",
+      "alt": "Dark cockpit window framing the Moon with the Earth above it"
+    },
+    {
+      "id": "braking-moon-grows",
+      "category": "Lunar approach",
+      "kind": "In-game capture",
+      "date": "2026-12-07",
+      "build": "Lunar orbit start",
+      "caption": "Braking: the surface fills the window.",
+      "alt": "Lunar surface with large craters filling the cockpit window, Earth in the black sky"
+    },
+    {
+      "id": "descent-600m",
+      "category": "Lunar approach",
+      "kind": "In-game capture",
+      "date": "2026-12-07",
+      "build": "Lunar orbit start",
+      "caption": "Powered descent at 600 m.",
+      "alt": "Flat cratered lunar plain seen through the window during descent"
+    },
+    {
+      "id": "touchdown",
+      "category": "Lunar approach",
+      "kind": "In-game capture",
+      "date": "2026-12-07",
+      "build": "Lunar orbit start",
+      "caption": "Contact.",
+      "alt": "Lunar surface close below the cockpit window after touchdown"
+    },
+    {
+      "id": "fdai",
+      "category": "Instruments",
+      "kind": "In-game capture",
+      "date": "2026-12-06",
+      "build": "Part 3",
+      "caption": "The attitude ball (FDAI) behind its glass.",
+      "alt": "Close view of a spherical attitude indicator with a grid behind glass and caution lamps beside it"
+    },
+    {
+      "id": "dsky-v16n68",
+      "category": "Instruments",
+      "kind": "In-game capture",
+      "date": "2026-12-06",
+      "build": "Part 3",
+      "caption": "Verb 16, noun 68 on the guidance computer.",
+      "alt": "Green electroluminescent guidance computer display showing program 66, verb 16, noun 68"
+    },
+    {
+      "id": "caution-panel",
+      "category": "Instruments",
+      "kind": "In-game capture",
+      "date": "2026-12-06",
+      "build": "Part 1",
+      "caption": "Caution and warning lamps beside the keypad.",
+      "alt": "Amber caution and warning lamps next to the guidance computer keypad"
+    },
+    {
+      "id": "window-frame",
+      "category": "Cockpit",
+      "kind": "In-game capture",
+      "date": "2026-12-06",
+      "build": "Part 2",
+      "caption": "Window frame, drum counters and abort buttons.",
+      "alt": "Cockpit window frame with mechanical drum counters and two red buttons, lunar surface outside"
+    },
+    {
+      "id": "pilot-view",
+      "category": "Cockpit",
+      "kind": "In-game capture",
+      "date": "2026-12-06",
+      "build": "Part 3",
+      "caption": "The pilot's view.",
+      "alt": "Pilot's view through the triangular lander window down to the lunar surface"
+    },
+    {
+      "id": "alarm-1202",
+      "category": "Story",
+      "kind": "In-game capture",
+      "date": "2026-12-06",
+      "build": "Batch 3",
+      "caption": "Program alarm 1202 at the height of the descent.",
+      "alt": "Dim cockpit with green oscilloscope traces and amber warning lamps lit"
+    },
+    {
+      "id": "flashback-1957",
+      "category": "Story",
+      "kind": "In-game capture",
+      "date": "2026-12-06",
+      "build": "Batch 3",
+      "caption": "Power fades: the cut to 1957.",
+      "alt": "Nearly dark cockpit as the instruments fade before the 1957 flashback"
+    },
+    {
+      "id": "cockpit-front",
+      "category": "Cockpit",
+      "kind": "In-game capture",
+      "date": "2026-12-05",
+      "build": "Cockpit v3",
+      "caption": "Front panel with oscilloscopes and caution lamps.",
+      "alt": "Front cockpit panel with two green oscilloscope traces, an attitude ball and caution lamps"
+    },
+    {
+      "id": "lander-render",
+      "category": "Spacecraft",
+      "kind": "Editor render, not gameplay",
+      "date": "2026-12-22",
+      "build": "Steam art draft",
+      "caption": "The Aether-9 lander on the surface — rendered in the Unreal editor for store art.",
+      "alt": "Lunar lander with gold foil and four legs standing on grey lunar ground against black space"
+    },
+    {
+      "id": "main-menu",
+      "category": "Menu",
+      "kind": "In-game capture; background cut from an AI-generated image",
+      "date": "2026-12-22",
+      "build": "Demo_v13",
+      "caption": "The main menu. Its Moon backdrop comes from an AI-generated image, declared as such.",
+      "alt": "Main menu with a large crescent Moon, a small spacecraft and a text menu on the left"
+    },
+    {
+      "id": "helmet-worn",
+      "category": "Helmet",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v17",
+      "caption": "The view through the oval visor, with Earth above the canyon.",
+      "alt": "Lunar cockpit window seen through the oval rim of a helmet, Earth in a black sky"
+    },
+    {
+      "id": "helmet-shelf",
+      "category": "Helmet",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v17",
+      "caption": "The helmet on its fold-down shelf. The gold visor reflects the cabin.",
+      "alt": "White helmet with a gold visor standing on a shelf beside the cockpit panels"
+    },
+    {
+      "id": "panel-labels",
+      "category": "Cockpit",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v17",
+      "caption": "Breaker rows with lettering beside every switch.",
+      "alt": "Grey panel with rows of labelled circuit breakers"
+    },
+    {
+      "id": "window-scale",
+      "category": "Cockpit",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v17",
+      "caption": "The etched window scale. Each tick is a true angle below the horizon.",
+      "alt": "Cockpit window with a fine vertical scale, the Moon’s surface and a small Earth"
+    },
+    {
+      "id": "moon-window",
+      "category": "Lunar approach",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v17",
+      "caption": "The Moon from the window during the approach.",
+      "alt": "Grey cratered Moon seen through the cockpit window"
+    },
+    {
+      "id": "canyon",
+      "category": "Lunar approach",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v17",
+      "caption": "Over the landing area, shaped from a Lunar Reconnaissance Orbiter terrain model.",
+      "alt": "Gold and silver lander above cratered ground beside a dark canyon wall"
+    },
+    {
+      "id": "dust-landing",
+      "category": "Lunar approach",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v17",
+      "caption": "Dust driven outward in flat streaks, from the landing camera.",
+      "alt": "Bright radial dust streaks under a lander footpad"
+    },
+    {
+      "id": "landing-shadow",
+      "category": "Lunar approach",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v17",
+      "caption": "After touchdown. The lander’s own shadow falls across the ground.",
+      "alt": "Long black shadow of the lander on grey ground with Earth above the horizon"
+    },
+    {
+      "id": "earth-window",
+      "category": "Lunar approach",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v17",
+      "caption": "Earth over the lunar horizon.",
+      "alt": "Small blue Earth above a grey lunar horizon, seen from the cockpit window"
+    },
+    {
+      "id": "cam-external",
+      "category": "Spacecraft",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v17",
+      "caption": "The external camera in lunar orbit.",
+      "alt": "Lander seen from outside with the Moon behind it"
+    },
+    {
+      "id": "cam-landing",
+      "category": "Spacecraft",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v17",
+      "caption": "The landing camera beside a footpad.",
+      "alt": "Footpad of the lander above cratered ground"
+    },
+    {
+      "id": "opening-satellite",
+      "category": "Opening film",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v17",
+      "caption": "The first satellite, rendered live by the game in the opening film.",
+      "alt": "Polished metal sphere with antennas above the dark edge of Earth"
+    },
+    {
+      "id": "opening-moon",
+      "category": "Opening film",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v17",
+      "caption": "1969. The lander over the Moon, rendered live in the opening film.",
+      "alt": "Gold and silver lander in front of the cratered Moon"
+    },
+    {
+      "id": "launch-pad",
+      "category": "Launch",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v18",
+      "caption": "The launch platform now stands on land, with the coast to the east.",
+      "alt": "White and black rocket beside a red launch tower under a cloudy sky"
+    },
+    {
+      "id": "launch-lift-off",
+      "category": "Launch",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v18",
+      "caption": "Engine start. The rocket is held down until all five engines run.",
+      "alt": "Smoke and flame under a red launch platform"
+    },
+    {
+      "id": "launch-staging",
+      "category": "Launch",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v18",
+      "caption": "First stage separation, 160 seconds after lift-off, 57 km up.",
+      "alt": "Two parts of a rocket drift apart above the edge of Earth"
+    },
+    {
+      "id": "surface-station",
+      "category": "Surface",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v18",
+      "caption": "The science station, set down by hand. The helmet limits the view.",
+      "alt": "View from inside a helmet over grey lunar ground with an antenna mast"
+    },
+    {
+      "id": "surface-lander",
+      "category": "Surface",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v18",
+      "caption": "The way back. A walk on the surface is about 280 metres.",
+      "alt": "Gold lander on a grey plain, seen through a round helmet opening"
+    },
+    {
+      "id": "surface-earth",
+      "category": "Surface",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v18",
+      "caption": "Home, over the horizon.",
+      "alt": "Small blue Earth above the grey lunar horizon"
+    },
+    {
+      "id": "surface-lift-off",
+      "category": "Surface",
+      "kind": "In-game capture",
+      "date": "2026-12-22",
+      "build": "Demo_v18",
+      "caption": "The upper half leaves. The lower half stays.",
+      "alt": "Lander on the Moon at the moment its upper stage starts"
+    },
+    {
+      "id": "moonbase-overview",
+      "category": "Moonbase",
+      "kind": "In-game capture",
+      "date": "2026-12-23",
+      "build": "Demo_v19",
+      "caption": "The base after its power field. Each building came down as cargo and was printed from local soil.",
+      "alt": "Lunar base seen from above with solar panels, a crane vehicle, printed buildings and a lander"
+    },
+    {
+      "id": "lounge-outside",
+      "category": "Moonbase",
+      "kind": "In-game capture",
+      "date": "2026-12-23",
+      "build": "Demo_v19",
+      "caption": "The one warm room for kilometres.",
+      "alt": "Glass-fronted lounge module with red chairs between grey printed domes on the Moon"
+    },
+    {
+      "id": "lounge-chess",
+      "category": "Moonbase",
+      "kind": "In-game capture",
+      "date": "2026-12-23",
+      "build": "Demo_v19",
+      "caption": "Somebody left a game unfinished.",
+      "alt": "Chess board and a cup on a round table in front of a wide window on the lunar surface"
+    },
+    {
+      "id": "base-crew",
+      "category": "Moonbase",
+      "kind": "In-game capture",
+      "date": "2026-12-23",
+      "build": "Demo_v20",
+      "caption": "Three people work outside. Their boots stay where they step.",
+      "alt": "Two astronauts in white suits walking beside a printed building on the Moon"
+    },
+    {
+      "id": "station-outside",
+      "category": "Orbital station",
+      "kind": "In-game capture",
+      "date": "2026-12-23",
+      "build": "Demo_v19",
+      "caption": "Meridian Station and the ship that supplies it.",
+      "alt": "Dark cylindrical space station and a white spacecraft above the clouds of Earth"
+    },
+    {
+      "id": "station-docking",
+      "category": "Orbital station",
+      "kind": "In-game capture",
+      "date": "2026-12-23",
+      "build": "Demo_v19",
+      "caption": "Two metres to go at 25 centimetres per second.",
+      "alt": "View through a cockpit window at a docking port close ahead"
+    },
+    {
+      "id": "station-inside",
+      "category": "Orbital station",
+      "kind": "In-game capture",
+      "date": "2026-12-23",
+      "build": "Demo_v19",
+      "caption": "The control module.",
+      "alt": "Station interior with padded walls, green consoles and orange chairs"
+    },
+    {
+      "id": "ops-room",
+      "category": "Mission control",
+      "kind": "In-game capture",
+      "date": "2026-12-23",
+      "build": "Demo_v20",
+      "caption": "OPS-01: one computer, one board.",
+      "alt": "Small vaulted metal room with a vintage computer on a desk and a cork board with papers"
+    },
+    {
+      "id": "ops-screen",
+      "category": "Mission control",
+      "kind": "In-game capture",
+      "date": "2026-12-23",
+      "build": "Demo_v20",
+      "caption": "Aim ahead of the Moon. The numbers come from real orbit math.",
+      "alt": "Monochrome screen with a transfer path from Earth to the Moon and a list of results"
+    },
+    {
+      "id": "ops-board",
+      "category": "Mission control",
+      "kind": "In-game capture",
+      "date": "2026-12-23",
+      "build": "Demo_v20",
+      "caption": "The board fills from the player's own flights.",
+      "alt": "Cork board with a flight plan, notes, a calendar and photographs"
+    },
+    {
+      "id": "far-side-camp",
+      "category": "Far side",
+      "kind": "In-game capture",
+      "date": "2026-12-23",
+      "build": "Demo_v20",
+      "caption": "The camp behind the Moon: shelter, relay dish and the lander on its slope.",
+      "alt": "View from a rover towards a lander, a white shelter and a dish antenna on the Moon"
+    },
+    {
+      "id": "far-side-slab",
+      "category": "Far side",
+      "kind": "In-game capture",
+      "date": "2026-12-23",
+      "build": "Demo_v20",
+      "caption": "The source of the shaking: a slab of rock that melted in a giant impact.",
+      "alt": "Large pale layered rock in sunlight above a dark hollow on the Moon"
+    }
+  ]
 }

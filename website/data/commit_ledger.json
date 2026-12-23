@@ -482,6 +482,140 @@
       "summary": "Demo_v15 to v18 source: Earth return, opening film, helmet, lunar and Earth environments, expedition from launch to docking, career, historical archive and twelve physics fixes.",
       "update": "leave-earth-demo-v18",
       "reviewed": true
+    },
+    "ce30bb0": {
+      "date": "2026-12-23",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY",
+        "GRAPHICS",
+        "UI"
+      ],
+      "verification": [
+        "editor",
+        "packaged",
+        "simulated-input"
+      ],
+      "evidence": "Packaged Demo_v20: self-test 129 of 129, OPS-01 and Dark Horizon passed (AETHER9_QA_REPORT.md).",
+      "limits": "Surface near the lander stays below 47 FPS on average. No physical controller, no human test flight. Binary assets are committed separately.",
+      "summary": "Fixes found by the packaged tests: blank screen and board, floating boulders, rover steps, crew colours, menu spacing.",
+      "update": "the-first-mission-control",
+      "reviewed": true
+    },
+    "677156a": {
+      "date": "2026-12-23",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY",
+        "PHYSICS"
+      ],
+      "verification": [
+        "editor",
+        "packaged",
+        "simulated-input"
+      ],
+      "evidence": "Math tests outside the engine; packaged Demo_v20: missions 001 and 007 (Documentation/OPERATIONS_CENTER.md).",
+      "limits": "Screen and board were blank in packaged Demo_v19. Stage two equipment has no controls. No physical controller, no human test flight. Binary assets are committed separately.",
+      "summary": "OPS-01 mission control with eight navigation missions and real orbit math. The rover climbs even slopes.",
+      "update": "the-first-mission-control",
+      "reviewed": true
+    },
+    "67da977": {
+      "date": "2026-12-23",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS",
+        "GAMEPLAY"
+      ],
+      "verification": [
+        "editor",
+        "packaged",
+        "simulated-input"
+      ],
+      "evidence": "Packaged Demo_v19 and v20 pictures of the lounge, the crew and an impact.",
+      "limits": "The landing traces of 1969 are not tested. No physical controller, no human test flight. Binary assets are committed separately.",
+      "summary": "Observation lounge, walking crew, letters from home, meteoroids and new cladding.",
+      "update": "people-on-the-moon",
+      "reviewed": true
+    },
+    "afe7086": {
+      "date": "2026-12-23",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY",
+        "AUDIO"
+      ],
+      "verification": [
+        "editor",
+        "packaged",
+        "simulated-input"
+      ],
+      "evidence": "Packaged Demo_v19: save, load, copy, delete, undo, failed write and damaged file.",
+      "limits": "Real radio stations stay locked without written permission. Sound not judged by ear. No physical controller, no human test flight. Binary assets are committed separately.",
+      "summary": "One save layer with five campaigns and checked writes. Radio with original and public-domain music.",
+      "update": "five-careers-and-a-radio",
+      "reviewed": true
+    },
+    "de949ec": {
+      "date": "2026-12-23",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY",
+        "GRAPHICS"
+      ],
+      "verification": [
+        "editor",
+        "packaged",
+        "simulated-input"
+      ],
+      "evidence": "Packaged Demo_v20: complete flight, 92 points (Documentation/DARK_HORIZON_REPORT.md).",
+      "limits": "The packaged flight in Demo_v19 failed and was corrected later. No physical controller, no human test flight. Binary assets are committed separately.",
+      "summary": "Operation Dark Horizon on the far side of the Moon, opened by ten conditions from the save. Ares Gate foundation document.",
+      "update": "operation-dark-horizon",
+      "reviewed": true
+    },
+    "1a664bb": {
+      "date": "2026-12-23",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY",
+        "GRAPHICS"
+      ],
+      "verification": [
+        "editor",
+        "packaged",
+        "simulated-input"
+      ],
+      "evidence": "Packaged Demo_v19: docking, 5,290 kg of fuel, one delivery, 79 points.",
+      "limits": "No physical controller, no human test flight. Binary assets are committed separately.",
+      "summary": "Meridian Station with docking, interior, fuel transfer and cargo.",
+      "update": "a-base-and-a-station",
+      "reviewed": true
+    },
+    "69a9e27": {
+      "date": "2026-12-23",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY",
+        "GRAPHICS"
+      ],
+      "verification": [
+        "editor",
+        "packaged",
+        "simulated-input"
+      ],
+      "evidence": "Packaged Demo_v19: ten of ten buildings working after 652 base hours (Documentation/MOONBASE_REPORT.md).",
+      "limits": "The Sun does not move. No physical controller, no human test flight. Binary assets are committed separately.",
+      "summary": "Living Moon, Moonbase with five settlement stages, cargo flights and vehicle models.",
+      "update": "a-base-and-a-station",
+      "reviewed": true
     }
   }
 }

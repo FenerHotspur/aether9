@@ -8,10 +8,10 @@
   "developer": "FenerHotspur — independent, one-person studio in Copenhagen",
   "status": {
     "phase": "In development",
-    "label": "Launch to splashdown in development",
-    "detail": "The internal development build now covers the journey from the launch pad to recovery at sea. Every part has been flown by an automatic test pilot. No person and no real controller has flown it yet, and no public build has been released.",
-    "latest_build": "Demo_v18",
-    "latest_build_date": "2026-12-22",
+    "label": "From one landing to a lunar base",
+    "detail": "The internal development build covers the journey from the launch pad to recovery at sea, a lunar base, a station in Earth orbit and a first mission control. An automatic test pilot has flown every part. No person and no real controller has flown it from start to end, and no public build has been released.",
+    "latest_build": "Demo_v20",
+    "latest_build_date": "2026-12-23",
     "latest_build_kind": "Internal Windows development build"
   },
   "repository": "https://github.com/FenerHotspur/aether9",

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "source": "AETHER9_MASTER_COMPLETION_REGISTER.md, AETHER9_BLOCKERS.md, Documentation/Steam_Release_Roadmap.md",
   "statuses": {
     "Planned": "Designed or intended; no working code yet.",
@@ -110,6 +110,49 @@
           "task": "Work on the lunar surface",
           "status": "Verified",
           "note": "Packaged run: 284 m on foot, five samples, four experiments, no person has played it (Demo_v18)."
+        }
+      ]
+    },
+    {
+      "id": "lunar-program",
+      "name": "Lunar Program",
+      "status": "In Progress",
+      "summary": "A base, a station, a mission control and the missions between them.",
+      "items": [
+        {
+          "task": "Moonbase with ten buildings",
+          "status": "Verified",
+          "note": "Packaged run: ten of ten working after 652 base hours (Demo_v19)."
+        },
+        {
+          "task": "Meridian Station",
+          "status": "Verified",
+          "note": "Packaged run: docking, 5,290 kg of fuel, one delivery (Demo_v19)."
+        },
+        {
+          "task": "OPS-01 mission control, stages one and two",
+          "status": "Verified",
+          "note": "Packaged run of missions 001 and 007 (Demo_v20)."
+        },
+        {
+          "task": "Mission control, stages three and four",
+          "status": "Planned",
+          "note": ""
+        },
+        {
+          "task": "Operation Dark Horizon",
+          "status": "Verified",
+          "note": "Packaged run: complete flight by the test pilot, seven of seven devices, 92 points (Demo_v20)."
+        },
+        {
+          "task": "Rescue mission and solar eclipse",
+          "status": "Planned",
+          "note": ""
+        },
+        {
+          "task": "Mars program",
+          "status": "Planned",
+          "note": "A foundation document only."
         }
       ]
     },
@@ -266,8 +309,8 @@
         },
         {
           "task": "Sessions longer than 10 minutes",
-          "status": "Planned",
-          "note": ""
+          "status": "In Progress",
+          "note": "Automatic packaged sessions of 25 and 30 minutes without a crash. No person yet."
         }
       ]
     }
