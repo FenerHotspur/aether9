@@ -37,6 +37,7 @@ try:
             if n.lower().endswith('.dll') and (n.lower() == 'whisper.dll' or n.lower().startswith('ggml')):
                 open(os.path.join(K, n), 'wb').write(f.read(i))
     al('https://huggingface.co/ggerganov/whisper.cpp/resolve/main/' + MODEL, os.path.join(K, MODEL), MODEL_SHA)
+    al('https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin', os.path.join(K, 'ggml-base-q5_1.bin'), '422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898')
     shutil.copy(os.path.join(P, 'Source', 'ThirdParty', 'Whisper', 'LICENSE'), os.path.join(K, 'LICENSE.txt'))
 except Exception as e: R['hata'].append(repr(e)[:400])
 R['klasor'] = {n: os.path.getsize(os.path.join(K, n)) for n in sorted(os.listdir(K))}; R['bitti'] = True; rapor()

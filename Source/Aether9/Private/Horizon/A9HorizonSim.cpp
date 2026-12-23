@@ -96,6 +96,7 @@ void A9Horizon::FillForTest(FA9LunarMemoryRecord& M)
 	for (FA9BaseBuilding& X : M.Base.Buildings) { X.State = static_cast<uint8>(EA9BuildState::Running); X.Printed = X.Unpacked = 1.f; X.PressureKpa = A9Base::WorkKpa; X.bCabled = true; }
 	M.Base.BatteryKwh = A9Base::BatteryMax(M.Base);
 	M.Base.Deliveries = 3;
+	M.Base.Food = 80.f;      // dört kişi, yirmi gün
 	M.Base.bRelayHere = M.Base.bScienceHere = M.Base.bCampHere = true;
 	M.Base.RelayTest = RelayHours; M.Base.ScienceTest = ScienceHours;
 	M.Station.Visits = 1; M.Station.Level = 1; M.Station.PumpedKg = 5000.f;

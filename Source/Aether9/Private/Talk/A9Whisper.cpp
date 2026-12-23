@@ -6,9 +6,12 @@
 
 #include <atomic>
 
+#include "HAL/IConsoleManager.h"
 #include "HAL/PlatformMisc.h"
 #include "HAL/PlatformProcess.h"
 #include "HAL/PlatformTime.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "Misc/ScopeLock.h"
 
@@ -37,6 +40,10 @@ namespace
 		decltype(&ggml_backend_load_all_from_path) LoadAll = nullptr;
 	};
 
+	int32 GThreads = 0, GWindow = 128;
+	FAutoConsoleVariableRef CVarThreads(TEXT("a9.DuyCekirdek"), GThreads, TEXT("Konuşma tanıma iş parçacığı, 0 = kendisi seçer"));
+	FAutoConsoleVariableRef CVarWindow(TEXT("a9.DuyPencere"), GWindow, TEXT("Konuşma tanıma penceresine eklenen pay (50 = 1 sn)"));
+
 	void Hush(ggml_log_level, const char*, void*) {}
 
 	class FWhisperEar final : public A9Voice::IRecogniser
@@ -45,7 +52,9 @@ namespace
 		FWhisperEar()
 		{
 			Folder = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("ThirdParty/Whisper"));
-			Model = Folder / TEXT("ggml-small-q5_1.bin");
+			// Küçük model daha hızlıdır; -A9Duy=base ile denenir.
+			FString Pick;
+			Model = Folder / (FParse::Value(FCommandLine::Get(), TEXT("A9Duy="), Pick) ? FString::Printf(TEXT("ggml-%s-q5_1.bin"), *Pick) : FString(TEXT("ggml-small-q5_1.bin")));
 			bHere = FPaths::FileExists(Folder / TEXT("whisper.dll")) && FPaths::FileExists(Model);
 		}
 		virtual FString Name() const override { return TEXT("Whisper"); }
@@ -71,14 +80,15 @@ namespace
 				"Houston, ne kadar yak\xC4\xB1t\xC4\xB1m\xC4\xB1z kald\xC4\xB1? Ana bara B, oksijen pompas\xC4\xB1, y\xC3\xBCkseklik ve h\xC4\xB1z." };
 			const int32 L = FMath::Clamp(static_cast<int32>(Prefer), 0, 2);
 			whisper_full_params P = *Defaults;
-			P.n_threads = FMath::Clamp(FPlatformMisc::NumberOfCores(), 2, 6);
+			P.n_threads = GThreads > 0 ? GThreads : FMath::Clamp(FPlatformMisc::NumberOfCores(), 2, 6);
 			P.language = Codes[L];
 			P.initial_prompt = Hints[L];
 			P.translate = false; P.no_context = true; P.no_timestamps = true; P.single_segment = true; P.suppress_nst = true;
 			P.print_progress = false; P.print_realtime = false; P.print_timestamps = false; P.print_special = false;
 			P.max_tokens = 64;
+			P.temperature_inc = 0.f; P.greedy.best_of = 1;      // yeniden deneme yok: süre kestirilebilir kalır
 			// Model 30 saniyelik pencereye göre çalışır. Kısa soruda pencere daraltılır; hesap o oranda azalır.
-			P.audio_ctx = FMath::Clamp(FMath::CeilToInt32(Wave.Num() * 50.f / A9Voice::EarRate) + 128, 512, 1500);
+			P.audio_ctx = FMath::Clamp(FMath::CeilToInt32(Wave.Num() * 50.f / A9Voice::EarRate) + GWindow, 256, 1500);
 			if (Api.Full(Context, P, Wave.GetData(), Wave.Num()) != 0) { return false; }
 			double Sum = 0.0;
 			int32 Count = 0;
@@ -120,6 +130,7 @@ namespace
 			Api.LogSet(&Hush, nullptr);
 			if (Ggml && Take(Api.DevCount, Ggml, TEXT("ggml_backend_dev_count")) && Take(Api.LoadAll, Ggml, TEXT("ggml_backend_load_all_from_path")) && Api.DevCount() == 0) { Api.LoadAll(TCHAR_TO_UTF8(*Folder)); }
 			whisper_context_params C = *Api.ContextParams();
+			C.flash_attn = true;
 			C.use_gpu = false;      // ekran kartının belleği oyunundur
 			Context = Api.Open(TCHAR_TO_UTF8(*Model), C);
 			Defaults = Api.FullParams(WHISPER_SAMPLING_GREEDY);

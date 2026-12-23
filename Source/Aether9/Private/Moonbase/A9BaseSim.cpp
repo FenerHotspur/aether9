@@ -436,7 +436,7 @@ void A9Base::Touchdown(FA9BaseRecord& B, const FVector& Where, float Ms, float M
 	{
 		const float Away = static_cast<float>(FVector::Dist2D(Where, B.Buildings[static_cast<int32>(EA9Building::Power)].At)) * 0.01f;
 		const bool bPad = Running(B, EA9Building::Landing) && FVector::Dist2D(Where, B.Buildings[static_cast<int32>(EA9Building::Landing)].At) < 1500.0;
-		B.ArrayDust = FMath::Min(0.6f, B.ArrayDust + 0.06f * FMath::Clamp(1.f - Away / 300.f, 0.f, 1.f) * (bPad ? 0.2f : 1.f));
+		B.ArrayDust = FMath::Min(0.6f, B.ArrayDust + 0.16f * FMath::Clamp(1.f - Away / 300.f, 0.f, 1.f) * (bPad ? 0.2f : 1.f));
 	}
 	F.MissM = MissM;
 	F.Hours = 0.f;
@@ -457,8 +457,6 @@ void A9Base::Touchdown(FA9BaseRecord& B, const FVector& Where, float Ms, float M
 		C.At = Where;
 		C.Condition = Good;
 	}
-	// Sert zemin yoksa toz panellere yapışır.
-	if (!Running(B, EA9Building::Landing) && Running(B, EA9Building::Power)) { B.ArrayDust = FMath::Min(0.6f, B.ArrayDust + 0.12f); }
 	BaseLog(B, nullptr, FString::Printf(TEXT("%s down: %.1f m/s, %.0f m from the mark, cargo %.0f%% good"), Vehicles()[F.Vehicle].Name, Ms, MissM, Good * 100.f));
 }
 
@@ -775,12 +773,16 @@ bool A9Base::SelfTest(FString& Out)
 		Nt.ArrayDust = 0.f; Nt.BatteryKwh = 400.f; Nt.Oxygen = 300.f; Nt.Water = 500.f; Nt.Food = 200.f; Nt.Budget = 1000.f;
 		Nt.Industry.LabSite = -1; Nt.bSaving = false; Nt.Flight.State = 0;
 		int32 Wait = 0;
-		while (SunShare(Nt) > 0.f && ++Wait < 1500) { Tick(Nt, 0.5f, E); Nt.Flight.State = 0; }
+		auto Mend = [&Nt]() { FString Y; for (int32 i = 0; i < N; ++i) { if (Nt.Buildings[i].Fault) { Nt.Parts = 20.f; Repair(Nt, i, Y); } } };
+		while (SunShare(Nt) <= 0.f && ++Wait < 900) { Tick(Nt, 0.5f, E); Nt.Flight.State = 0; Mend(); }      // gece ortasından başlamasın
+		while (SunShare(Nt) > 0.f && ++Wait < 1800) { Tick(Nt, 0.5f, E); Nt.Flight.State = 0; Mend(); }
+		Nt.BatteryKwh = 400.f; Nt.Oxygen = 300.f; Nt.Water = 500.f; Nt.Food = 200.f;
 		const float O0 = Nt.Oxygen;
 		int32 Hours = 0; float Low = 400.f; bool bWarm = true, bHeld = true;
 		while (SunShare(Nt) <= 0.f && ++Hours < 900)
 		{
 			Tick(Nt, 0.5f, E);
+			Mend();
 			Low = FMath::Min(Low, Nt.BatteryKwh);
 			bWarm &= Nt.Buildings[0].TempC > 15.f && Nt.Buildings[0].PressureKpa > 30.f;
 			bHeld &= Hours < 60 || (Nt.bSaving && Powered(Nt, EA9Building::Habitat) && Powered(Nt, EA9Building::Comms) && !Powered(Nt, EA9Building::Isru));

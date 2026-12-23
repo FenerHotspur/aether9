@@ -274,8 +274,8 @@ namespace
 					Sys->SetMainBusB(true); Sys->SetO2Recirc(true); Sys->SetEngineArmed(true);
 					Run(120.f); const bool bHolds = !Sys->IsBusTripped(1); const float Full = Sys->GetState().BusBWatts;
 					Sys->WearPump(3.f); Run(120.f); const bool bTrips = Sys->IsBusTripped(1) && Sys->WasOverload(); const float Over = Sys->GetState().BusBWatts;
-					Sys->SetMainBusB(false); Sys->SetMainBusB(true); Run(60.f); const bool bAgain = Sys->IsBusTripped(1);
-					Sys->SetO2Recirc(false); Sys->SetMainBusB(false); Sys->SetMainBusB(true); Run(120.f); const bool bShed = !Sys->IsBusTripped(1) && Sys->IsBusBPowered();
+					Sys->SetMainBusB(false); Sys->AdvancePower(2.f); Sys->SetMainBusB(true); Run(60.f); const bool bAgain = Sys->IsBusTripped(1);
+					Sys->SetO2Recirc(false); Sys->SetMainBusB(false); Sys->AdvancePower(2.f); Sys->SetMainBusB(true); Run(120.f); const bool bShed = !Sys->IsBusTripped(1) && Sys->IsBusBPowered();
 					Sys->SetO2Recirc(true); Sys->SetEngineArmed(false); Run(120.f); const bool bEither = !Sys->IsBusTripped(1) && Sys->GetState().PumpWatts > 500.f;
 					Sys->SetEngineArmed(true); Sys->ResetBusTrips(); Sys->AdvancePower(0.1f);
 					X.Check(TEXT("asiri yuk: sigorta yukten atar, yuk azalinca tutar"), bHolds && bTrips && bAgain && bShed && bEither, FString::Printf(TEXT("tam yuk %.0f W, bozuk %.0f W | %d %d %d %d %d"), Full, Over, bHolds, bTrips, bAgain, bShed, bEither));
