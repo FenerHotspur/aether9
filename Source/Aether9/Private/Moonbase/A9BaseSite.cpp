@@ -90,6 +90,7 @@ namespace
 			}
 			else if (S && A == TEXT("jeoloji") && A9Save::IsTest()) { TArray<FString> Rest = Args; Rest.RemoveAt(0); S->GeoTest(Rest); }
 			else if (S && A == TEXT("ariza")) { S->DebugFault(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0, Args.Num() > 2 ? FCString::Atoi(*Args[2]) : -1); }
+			else if (S && A == TEXT("tamir")) { const int32 K = Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0; if (K >= 10) { S->BeginMend(K - 10); } else { S->MendKey(K); } }
 			else if (S && A == TEXT("kamera")) { S->DebugCamera(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : -1); }
 			UE_LOG(LogA9BaseSite, Display, TEXT("[A9] US: %.0f sa, evre %d, %d/10 çalışıyor, bütçe %.0f, güç %.0f/%.0f kW, akü %.0f kWh, O2 %.0f, su %.0f, besin %.0f, parça %.0f, regolit %.0f t, kargo %s"),
 				B.Hours, A9Base::Phase(B), A9Base::RunningCount(B), B.Budget, A9Base::PowerMade(B), A9Base::PowerUsed(B), B.BatteryKwh, B.Oxygen, B.Water, B.Food, B.Parts, B.FeedT, A9Base::CargoText(B.Flight.State));
@@ -970,6 +971,7 @@ bool AA9BaseSite::Use(const FVector& P)
 			if (L.X > D && L.X < D + 330.0 && FMath::Abs(L.Y) < 230.0 && !X.Fault) { WantOut[i] = true; WantIn[i] = false; return true; }
 		}
 		if (FVector::Dist2D(L, Service(i)) > 230.0 || TestJob == i) { continue; }
+		if (X.Fault == static_cast<uint8>(EA9Fault::Wear) && !PilotOn() && BeginMend(i)) { return true; }
 		if (X.Fault) { FString Why; if (A9Base::Repair(B, i, Why)) { Sound(TEXT("SW_EX_Kayit"), 0.4f); } Tell(Why, 5.f); Save(true); return true; }
 		if (Is(X, EA9BuildState::Running) && A9Base::WearOf(B, i) >= 0.4f) { FString Why; if (A9Base::Service(B, i, Why)) { Sound(TEXT("SW_EX_Kayit"), 0.4f); } Tell(Why, 5.f); Save(true); return true; }
 		if (Is(X, EA9BuildState::Shell))
@@ -1300,6 +1302,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	if (!bDescending) { TickCarrier(Dt); }
 	TickLocks(Dt);
 	TickFaults(Dt);
+	TickMend(Dt);
 	TickCrew(Dt);
 	if (TestJob >= 0)
 	{
@@ -1347,6 +1350,10 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 			const int32 Job = A9Base::PrintJob(B);
 			Board->Strip.Add(Job >= 0 ? FString::Printf(TEXT("%s   LAYER %d OF %d"), A9Base::Buildings()[Job].Code, FMath::Min(A9Base::ShellLayers(Job), 1 + FMath::FloorToInt(B.Buildings[Job].Printed * A9Base::ShellLayers(Job))), A9Base::ShellLayers(Job)) : FString(A9Base::CargoText(B.Flight.State)));
 			Board->Strip.Add(TEXT("Any key: stop resting"));
+		}
+		else if (Mend >= 0)
+		{
+			if (MendStep == 0) { Board->Strip.Add(TEXT("W / S: choose      E: test the fuse      F: replace it      Q: step back")); }
 		}
 		else if (bFlying)
 		{

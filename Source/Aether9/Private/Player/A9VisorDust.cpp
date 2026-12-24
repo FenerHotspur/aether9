@@ -116,5 +116,6 @@ void UA9VisorDust::Step(float Dt, const FVector& ToSun, const FVector& Forward, 
 	const float Into = FMath::Max(0.f, static_cast<float>(FVector::DotProduct(ToSun, Forward)));
 	Glass->SetScalarParameterValue(TEXT("Isik"), Sun * (0.22f + 0.9f * FMath::Pow(Into, 3.f)) + 0.03f);
 	Glass->SetScalarParameterValue(TEXT("Cizik"), Scratch);
-	Glass->SetVectorParameterValue(TEXT("Eldiven"), FLinearColor(static_cast<float>(Glove.X), static_cast<float>(Glove.Y), IsWiping() ? 1.f : 0.f, Pass & 1 ? -1.f : 1.f));
+	Glass->SetVectorParameterValue(TEXT("Eldiven"), FLinearColor(static_cast<float>(Glove.X), static_cast<float>(Glove.Y), IsWiping() ? 1.f : 0.f, 0.f));
+	Glass->SetScalarParameterValue(TEXT("Yon"), Pass & 1 ? -1.f : 1.f);
 }

@@ -4516,3 +4516,4 @@ Lunar field geologist	Ay saha jeoloğu
 Bring back samples from the Moon	Ay'dan örnek getir
 Mars expedition qualified	Mars seferine uygun
 Three safe flights, life support at working level, full medical clearance	Üç güvenli uçuş, yeterli yaşam desteği, tam sağlık onayı
+W / S: choose      E: test the fuse      F: replace it      Q: step back	W / S: seç      E: sigortayı ölç      F: değiştir      Q: geri çekil

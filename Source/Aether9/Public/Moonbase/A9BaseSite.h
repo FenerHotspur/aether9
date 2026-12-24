@@ -26,6 +26,7 @@ struct FA9FaultPost
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Door;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Lamp;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> Glow;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Fuse[3];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Jet[2];
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> JetMat[2];
 	FTransform Base;
@@ -56,8 +57,8 @@ public:
 	bool IsBreathable(const FVector& P) const;
 	bool IsOnFloor(const FVector& P) const;
 	/** Pano, dinlenme ya da kargo uçuşu girdiyi alıyor mu? */
-	bool HasInput() const { return Panel != EPanel::Closed || bResting || bFlying || IsSeated(); }
-	bool HidesSuit() const { return bResting || bFlying || ViewHold > 0.f || IsSeated(); }
+	bool HasInput() const { return Panel != EPanel::Closed || bResting || bFlying || Mend >= 0 || IsSeated(); }
+	bool HidesSuit() const { return Mend >= 0 || bResting || bFlying || ViewHold > 0.f || IsSeated(); }
 	FString GoalText(FVector& OutWhere, bool& bOutHere) const;
 	void AddKeepOut(TArray<TPair<FVector, double>>& Out) const;
 	FString Notice() const { return NoticeLeft > 0.f ? NoticeText : FString(); }
@@ -68,6 +69,11 @@ public:
 	void SetResting(bool bOn);
 	void HealthTest(const TArray<FString>& Args);
 	void DebugCamera(int32 Building);
+	void DebugFault(int32 I, int32 Kind);
+	bool BeginMend(int32 I);
+	bool IsMending() const { return Mend >= 0; }
+	/** Yalnız sınama: 0 yukarı, 1 aşağı, 2 ölç, 3 değiştir, 4 bırak. */
+	void MendKey(int32 K);
 	/** Seyir odasında oturuyor mu? */
 	bool IsSeated() const;
 	/** Yapılardan, kargo yerinden ve araçtan uzak, düz bir yer. */
@@ -181,7 +187,21 @@ private:
 	UPROPERTY(Transient) TArray<FA9FaultPost> Posts;
 	UStaticMeshComponent* FaultPart(const TCHAR* Path);
 	void TickFaults(float Dt);
-	void DebugFault(int32 I, int32 Kind);
+	/** Sigorta tamiri: hangi direk, seçili göz, yanmış göz. Mend < 0: tamir yok. */
+	void TickMend(float Dt);
+	void EndMend();
+	int32 Mend = -1;
+	int32 MendPick = 0;
+	int32 MendBad = 0;
+	/** 0 seçim, 1 ölçüm, 2 değişim, 3 kapak kapanıyor. */
+	int32 MendStep = 0;
+	float MendT = 0.f;
+	float MendNeedle = -48.f;
+	float MendSpin = 0.f;
+	float MendMove = 0.f;
+	FVector MendTip[2];
+	bool bMendWire = false;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Tools;
 	void RaiseHills();
 	bool BareGround(const FVector& At, FVector& P) const;
 	double Clearance(const FVector& W, int32 Own) const;

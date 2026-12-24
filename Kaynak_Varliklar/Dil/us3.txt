@@ -53,3 +53,4 @@ Lunar field geologist|Feltgeolog på Månen|Ay saha jeoloğu
 Bring back samples from the Moon|Bring prøver hjem fra Månen|Ay'dan örnek getir
 Mars expedition qualified|Godkendt til Mars|Mars seferine uygun
 Three safe flights, life support at working level, full medical clearance|Tre sikre flyvninger, livsstøtte på brugsniveau, fuld lægegodkendelse|Üç güvenli uçuş, yeterli yaşam desteği, tam sağlık onayı
+W / S: choose      E: test the fuse      F: replace it      Q: step back|W / S: vælg      E: mål sikringen      F: skift den      Q: træd tilbage|W / S: seç      E: sigortayı ölç      F: değiştir      Q: geri çekil

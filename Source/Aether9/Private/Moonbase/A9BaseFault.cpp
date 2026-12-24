@@ -6,6 +6,7 @@
 #include "Moonbase/A9BaseSite.h"
 
 #include "Components/StaticMeshComponent.h"
+#include "Core/Aether9CVars.h"
 #include "Engine/StaticMesh.h"
 #include "Living/A9LivingMoon.h"
 #include "Living/A9LunarMemory.h"
@@ -17,6 +18,9 @@ namespace
 {
 	/** Lamba yaprağındaki göz: MASTER ALARM, CABIN LEAK, O2 LOW, FUEL CRIT, POWER FAIL, THERMAL, COMMS LOST, FIRE. */
 	int32 LampOf(EA9Fault F) { return F == EA9Fault::Leak ? 1 : (F == EA9Fault::Dust ? 4 : (F == EA9Fault::Drift ? 6 : 5)); }
+	/** Sigortanın sol ucu, kutunun önüne göre cm (Tools/a9_alet6_mesh.py). */
+	FVector FuseAt(int32 K) { return FVector(-3.6, -15.0, 105.6 - 5.0 * K); }
+	enum ETool { Meter, Needle, Knob, Red, Black };
 	bool IsRed(EA9Fault F) { return F == EA9Fault::Leak || F == EA9Fault::Drift; }
 }
 
@@ -57,6 +61,11 @@ void AA9BaseSite::TickFaults(float Dt)
 			F.Lamp = FaultPart(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Uyari.SM_AL_Uyari"));
 			F.Lamp->SetWorldTransform(FTransform(FVector(-1.0, 0.0, 151.0)) * F.Base);
 			F.Glow = F.Lamp->CreateDynamicMaterialInstance(0);
+			for (int32 k = 0; k < 3; ++k)
+			{
+				F.Fuse[k] = FaultPart(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_SigortB.SM_AL_SigortB"));
+				F.Fuse[k]->SetWorldTransform(FTransform(FuseAt(k)) * F.Base);
+			}
 		}
 		const EA9Fault Kind = static_cast<EA9Fault>(X.Fault);
 		const bool bOn = Kind != EA9Fault::None;
@@ -67,7 +76,7 @@ void AA9BaseSite::TickFaults(float Dt)
 		const float Want = bOn ? (IsRed(Kind) ? (FMath::Frac(Clock * 0.9f) < 0.55f ? 1.f : 0.06f) : 1.f) : 0.f;
 		F.Heat = FMath::FInterpTo(F.Heat, Want, Dt, 11.f);
 		if (F.Glow) { F.Glow->SetScalarParameterValue(TEXT("Yanik"), F.Heat); }
-		F.Open = FMath::FInterpTo(F.Open, Kind == EA9Fault::Wear ? 1.f : 0.f, Dt, 3.f);
+		F.Open = FMath::FInterpTo(F.Open, (Kind == EA9Fault::Wear || Mend == i) && !(Mend == i && MendStep == 3) ? 1.f : 0.f, Dt, 3.f);
 		F.Door->SetWorldTransform(FTransform(FRotator(0.0, 108.0 * F.Open, 0.0), FVector(-15.0, -20.0, 83.0)) * F.Base);
 
 		const bool bLeak = Kind == EA9Fault::Leak && HatchOut[i] && X.PressureKpa > 3.f;
@@ -92,9 +101,128 @@ void AA9BaseSite::TickFaults(float Dt)
 	}
 }
 
+// ---------------------------------------------------------------------------
+// Sigorta tamiri. Ohm ölçümünde sağlam sigorta sıfıra yakın okur (ibre sağda), kopuk sigorta sonsuzda kalır (ibre solda): gerçek bir ölçü aletinin davranışı.
+// Ölçmeden değiştirilebilir; sağlam olanı değiştirmek bir yedek harcar ve arıza sürer. Kolayda kopuk sigorta gözle de bellidir.
+// ---------------------------------------------------------------------------
+
+bool AA9BaseSite::BeginMend(int32 I)
+{
+	if (!Posts.IsValidIndex(I) || !Posts[I].Box || Rec().Buildings[I].Fault != static_cast<uint8>(EA9Fault::Wear)) { return false; }
+	if (Rec().Parts < 1.f && Rec().Industry.Works.Cast <= 0) { return false; }      // yedek yoksa olağan yol nedenini söyler
+	static const TCHAR* Names[] = { TEXT("Olcer"), TEXT("OlcerIbre"), TEXT("OlcerDugme"), TEXT("ProbK"), TEXT("ProbS") };
+	if (Tools.Num() == 0) { for (const TCHAR* N : Names) { Tools.Add(FaultPart(*FString::Printf(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_%s.SM_AL_%s"), N, N))); } }
+	for (UStaticMeshComponent* T : Tools) { T->SetVisibility(true); T->SetCastShadow(true); }
+	Mend = I;
+	MendStep = 0;
+	MendT = 0.f;
+	MendPick = 0;
+	MendNeedle = -48.f;
+	MendSpin = 0.f;
+	MendTip[0] = FVector(-34.0, 10.0, 96.0);
+	MendTip[1] = FVector(-34.0, 13.0, 94.0);
+	// Hangisinin yandığı arızanın saatinden gelir: kayıt yüklenince değişmez.
+	MendBad = (FMath::FloorToInt32(Rec().Hours / 24.0) + I * 7 + Rec().Repairs) % 3;
+	const TCHAR* Burnt = TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_SigortA.SM_AL_SigortA");
+	if (Aether9CVars::IsEasyMode()) { if (UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Sigort.SM_AL_Sigort"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { for (int32 k = 0; k < 3; ++k) { if (k != MendBad) { Posts[I].Fuse[k]->SetStaticMesh(M); } } } }
+	if (UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, Burnt, nullptr, LOAD_NoWarn | LOAD_Quiet)) { Posts[I].Fuse[MendBad]->SetStaticMesh(M); }
+	Sound(TEXT("SW_A9_KapakKapa"), 0.4f);
+	UE_LOG(LogA9Fault, Display, TEXT("[A9] Tamir başladı: %s, yanmış göz %d"), A9Base::Buildings()[I].Code, MendBad);
+	return true;
+}
+
+void AA9BaseSite::EndMend()
+{
+	if (Mend < 0) { return; }
+	Mend = -1;
+	for (UStaticMeshComponent* T : Tools) { T->SetVisibility(false); }
+	ShowView(false, FVector::ZeroVector, FVector::ZeroVector);
+}
+
+void AA9BaseSite::MendKey(int32 K)
+{
+	if (Mend < 0 || MendStep != 0) { return; }
+	if (K == 0 || K == 1) { MendPick = FMath::Clamp(MendPick + (K == 0 ? -1 : 1), 0, 2); }
+	else if (K == 2) { MendStep = 1; MendT = 0.f; }
+	else if (K == 3) { MendStep = 2; MendT = 0.f; MendMove = 0.f; Sound(TEXT("SW_A9_KapakKapa"), 0.3f); }
+	else { EndMend(); }
+}
+
+void AA9BaseSite::TickMend(float Dt)
+{
+	if (Mend < 0) { return; }
+	FA9FaultPost& F = Posts[Mend];
+	FA9BaseRecord& B = Rec();
+	MendT += Dt;
+	const FTransform T = F.Base;
+	const double Sway = FMath::Sin(Clock * 0.9) * 0.25;
+	ShowView(true, T.TransformPosition(FVector(-66.0, 2.0 + Sway, 109.0)), T.TransformPosition(FVector(0.0, 3.0, 104.5)), 66.f);
+
+	// Uçlar: sigortanın iki başlığına değer; boşta seçili sigortanın önünde bekler.
+	const FVector At = FuseAt(MendPick);
+	const bool bTouch = MendStep == 1 && MendT < 2.6f;
+	const FVector Goal[2] = { bTouch ? At + FVector(-2.0, 1.8, 0.0) : At + FVector(-12.0, 4.0, -1.5), bTouch ? At + FVector(-2.0, 15.2, 0.0) : At + FVector(-12.0, 14.0, -1.5) };
+	for (int32 k = 0; k < 2; ++k)
+	{
+		const FVector Want = MendStep >= 2 ? FVector(-34.0, 24.0 + k * 3.0, 88.0) : Goal[k];
+		MendTip[k] = FMath::VInterpTo(MendTip[k], Want, Dt, 9.f);
+		Tools[k == 0 ? Red : Black]->SetWorldTransform(FTransform(FRotator(-16.0, k == 0 ? 172.0 : 188.0, 0.0).Quaternion(), FVector::ZeroVector) * FTransform(MendTip[k]) * T);
+		// Modelin ucu eksenden 2,6 cm önde: iğnenin ucu başlığa gelsin.
+		Tools[k == 0 ? Red : Black]->AddWorldOffset(T.TransformVector(FRotator(-16.0, k == 0 ? 172.0 : 188.0, 0.0).RotateVector(FVector(2.6, 0.0, 0.0))));
+	}
+	const bool bContact = bTouch && MendT > 0.35f && FVector::Dist(MendTip[0], Goal[0]) < 0.8;
+	// İbre: yaylı, az sönümlü; değerine salınarak oturur.
+	const float Read = bContact && MendPick != MendBad ? 46.f : -48.f;
+	MendSpin += ((Read - MendNeedle) * 90.f - MendSpin * 9.f) * FMath::Min(Dt, 0.03f);
+	MendNeedle = FMath::Clamp(MendNeedle + MendSpin * FMath::Min(Dt, 0.03f), -50.f, 52.f);
+	const FTransform Dial = FTransform(FRotator(0.0, 24.0, 0.0), FVector(-24.0, 18.5, 91.0)) * T;
+	Tools[Meter]->SetWorldTransform(Dial);
+	Tools[Needle]->SetWorldTransform(FTransform(FQuat(FVector::ForwardVector, FMath::DegreesToRadians(-MendNeedle)), FVector(-2.42, -0.204, 8.67)) * Dial);
+	Tools[Knob]->SetWorldTransform(FTransform(FQuat(FVector::ForwardVector, FMath::DegreesToRadians(-90.0)), FVector(-2.3, -0.204, 3.72)) * Dial);
+	if (MendStep == 1)
+	{
+		if (bContact && !bMendWire) { bMendWire = true; Sound(TEXT("SW_EX_Bip"), MendPick != MendBad ? 0.25f : 0.f); }
+		if (MendT > 3.1f) { MendStep = 0; bMendWire = false; }
+	}
+	// Değişim: eski sigorta öne çıkar, yenisi yerine oturur.
+	if (MendStep == 2)
+	{
+		const float Was = MendMove;
+		MendMove = FMath::Min(1.f, MendMove + Dt / 1.9f);
+		const double Out = MendMove < 0.5f ? FMath::SmoothStep(0.0, 0.5, static_cast<double>(MendMove)) : 1.0 - FMath::SmoothStep(0.5, 1.0, static_cast<double>(MendMove));
+		F.Fuse[MendPick]->SetWorldTransform(FTransform(FRotator(0.0, -14.0 * Out, 0.0), At + FVector(-30.0, -26.0, -16.0) * Out) * T);
+		if (Was < 0.5f && MendMove >= 0.5f)
+		{
+			if (UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Sigort.SM_AL_Sigort"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { F.Fuse[MendPick]->SetStaticMesh(M); }
+		}
+		if (MendMove >= 1.f)
+		{
+			Sound(TEXT("SW_A9_KapakKapa"), 0.45f);
+			if (MendPick == MendBad)
+			{
+				FString Why;
+				A9Base::Repair(B, Mend, Why);
+				UE_LOG(LogA9Fault, Display, TEXT("[A9] Tamir bitti: %s, arıza %d, parça %.1f"), A9Base::Buildings()[Mend].Code, B.Buildings[Mend].Fault, B.Parts);
+				MendStep = 3;
+			}
+			else
+			{
+				B.Parts = FMath::Max(0.f, B.Parts - 1.f);
+				UE_LOG(LogA9Fault, Display, TEXT("[A9] Sağlam sigorta değişti: parça %.1f"), B.Parts);
+				MendStep = 0;
+				if (B.Parts < 1.f) { Tell(TEXT("Needs one spare part. Order more from Earth"), 6.f); Save(true); EndMend(); return; }
+			}
+			MendT = 0.f;
+			Save(true);
+		}
+	}
+	if (MendStep == 3 && MendT > 2.2f) { Sound(TEXT("SW_EX_Kayit"), 0.4f); EndMend(); }
+}
+
 void AA9BaseSite::DebugFault(int32 I, int32 Kind)
 {
 	if (!Rec().Buildings.IsValidIndex(I)) { return; }
 	Rec().Buildings[I].Fault = static_cast<uint8>(Kind < 0 ? static_cast<int32>(A9Base::FaultKind(I)) : FMath::Clamp(Kind, 0, 4));
+	Rec().Parts = FMath::Max(Rec().Parts, 4.f);
 	UE_LOG(LogA9Fault, Display, TEXT("[A9] Arıza sınaması %s: %s"), A9Base::Buildings()[I].Code, A9Base::FaultText(Rec().Buildings[I].Fault));
 }

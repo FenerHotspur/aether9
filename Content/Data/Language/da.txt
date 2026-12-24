@@ -4516,3 +4516,4 @@ Lunar field geologist	Feltgeolog på Månen
 Bring back samples from the Moon	Bring prøver hjem fra Månen
 Mars expedition qualified	Godkendt til Mars
 Three safe flights, life support at working level, full medical clearance	Tre sikre flyvninger, livsstøtte på brugsniveau, fuld lægegodkendelse
+W / S: choose      E: test the fuse      F: replace it      Q: step back	W / S: vælg      E: mål sikringen      F: skift den      Q: træd tilbage

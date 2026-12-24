@@ -17,12 +17,12 @@ float toz=k*(.16+.84*bul)*.75+smoothstep(.95-o*.95,1.02-o*.62,tane)*saturate(o*3
 float ciz=saturate(cz*(.10+1.1*Cizik));
 float3 c=float3(.58,.565,.54)*toz*Isik*.62+float3(.9,.92,.95)*ciz*Isik*.45;float a=saturate(toz*.50);
 // eldiven: gözün hemen önünde, bulanık; avuç, dört parmak, bilek
-float2 g=(u-Eldiven.xy)*float2(16./9.,1.);g.x*=Eldiven.w;float ka=length(g/float2(.135,.17));float el=1.-smoothstep(.70,1.12,ka);
+float2 g=(u-Eldiven.xy)*float2(16./9.,1.);g.x*=Yon;float ka=length(g/float2(.135,.17));float el=1.-smoothstep(.70,1.12,ka);
 for(int i=0;i<4;i++){float2 f=g-float2(-.080+.054*i,-.20+.022*abs(i-1.5));el=max(el,1.-smoothstep(.60,1.15,length(f/float2(.034,.125))));}
 float2 b=g-float2(-.150,.035);b=float2(b.x*.77-b.y*.64,b.x*.64+b.y*.77);el=max(el,1.-smoothstep(.60,1.15,length(b/float2(.095,.040))));
 el=max(el,(1.-smoothstep(.105,.150,abs(g.x-.02*g.y)))*smoothstep(.10,.16,g.y));el*=Eldiven.z;
 float3 ec=float3(.30,.30,.29)*(.35+.65*saturate(.6-g.y*1.4+g.x*.8))*(Isik*.55+.03);
-c=lerp(c,ec,el);a=lerp(a,1.,el);return float4(c*ResolvedView.OneOverPreExposure,a);''',F4,uv=m.n('TextureCoordinate'),D=m.n('TextureObjectParameter',parameter_name='Doku',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),O=m.n('TextureObjectParameter',parameter_name='Orten',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),Isik=m.sp('Isik',0),Cizik=m.sp('Cizik',0),Eldiven=m.vp('Eldiven',(-1,.5,0)))
+c=lerp(c,ec,el);a=lerp(a,1.,el);return float4(c*ResolvedView.OneOverPreExposure,a);''',F4,uv=m.n('TextureCoordinate'),D=m.n('TextureObjectParameter',parameter_name='Doku',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),O=m.n('TextureObjectParameter',parameter_name='Orten',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),Isik=m.sp('Isik',0),Cizik=m.sp('Cizik',0),Eldiven=m.vp('Eldiven',(-1,.5,0)),Yon=m.sp('Yon',1))
     e=m.n('ComponentMask',r=True,g=True,b=True,a=False);mel.connect_material_expressions(c,'',e,'');m.cik(e,'MP_EMISSIVE_COLOR')
     a=m.n('ComponentMask',r=False,g=False,b=False,a=True);mel.connect_material_expressions(c,'',a,'');m.cik(a,'MP_OPACITY');m.bit()
 @adim('Buz taneleri')

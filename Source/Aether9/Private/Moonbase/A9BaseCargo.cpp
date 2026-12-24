@@ -781,6 +781,18 @@ void AA9BaseSite::PanelInput(float Dt)
 	if (!PC || (Menu && Menu->IsMenuOpen())) { return; }
 	auto Hit = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
 	if (bFlying || (IsValid(Orbit) && Orbit->IsOpen())) { return; }
+	if (Mend >= 0)
+	{
+		const float Y = PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftY);
+		RepeatIn -= Dt;
+		if (FMath::Abs(Y) < 0.4f && !PC->IsInputKeyDown(EKeys::W) && !PC->IsInputKeyDown(EKeys::S)) { RepeatIn = 0.f; }
+		if (Hit({ EKeys::Up, EKeys::Gamepad_DPad_Up }) || ((PC->IsInputKeyDown(EKeys::W) || Y > 0.5f) && RepeatIn <= 0.f)) { RepeatIn = 0.35f; MendKey(0); }
+		else if (Hit({ EKeys::Down, EKeys::Gamepad_DPad_Down }) || ((PC->IsInputKeyDown(EKeys::S) || Y < -0.5f) && RepeatIn <= 0.f)) { RepeatIn = 0.35f; MendKey(1); }
+		else if (Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { MendKey(2); }
+		else if (Hit({ EKeys::F, EKeys::Gamepad_FaceButton_Left })) { MendKey(3); }
+		else if (Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { MendKey(4); }
+		return;
+	}
 	if (bResting)
 	{
 		if (RestAngle > 2.f && Hit({ EKeys::E, EKeys::Enter, EKeys::SpaceBar, EKeys::B, EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_FaceButton_Right, EKeys::Gamepad_DPad_Left })) { SetResting(false); }

@@ -3,7 +3,7 @@ import unreal
 _p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_e=open(_p+'Tools/a9_ex_kur.py',encoding='utf-8').read()
 exec(_e.split("@adim('Dunya malzemeleri')")[0])
 def kaydet(): json.dump(R,open(P+'Saved/A9_AL_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
-PE='*ResolvedView.OneOverPreExposure';G='/Game/Aether9/Moonbase/';K=P+'Kaynak_Varliklar/Alet/';M1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;AD=('Osiloskop','Dozimetre','Kartus','Telsiz','Tablet','Tup','Bilgisayar','Yasam','Kapi','Dolap','Yemek','Bitki','Medikal','Sandik','Yatak','Masa','Tutamak','Oda','Kure','Ikmal','UsKapi','Sigorta','ArizaKutu')
+PE='*ResolvedView.OneOverPreExposure';G='/Game/Aether9/Moonbase/';K=P+'Kaynak_Varliklar/Alet/';M1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;AD=('Osiloskop','Dozimetre','Kartus','Telsiz','Tablet','Tup','Bilgisayar','Yasam','Kapi','Dolap','Yemek','Bitki','Medikal','Sandik','Yatak','Masa','Tutamak','Oda','Kure','Ikmal','UsKapi','Sigorta','ArizaKutu','Olcer','Tup9','Tripod','Aletler')
 @adim('Esya malzemeleri')
 def _():
     for a in AD:
@@ -28,7 +28,7 @@ def _():
 @adim('Esya modelleri')
 def _():
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['mesh']=[]
-    for a in tuple(x for x in AD if x not in('Yatak','Masa','Tutamak'))+('Cark','ArizaKapak','Uyari'):
-        n='SM_AL_'+a;x=iceri(K+'Modeller/'+n+'.fbx','Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);[x.set_material(i,eal.load_asset('/Game/Aether9/Itv/Materials/M_IV_Isik' if 'Isik' in str(q.material_slot_name) else G+'Materials/'+(str(q.material_slot_name) if a=='Oda' else 'M_AL_'+{'Cark':'Kapi','ArizaKapak':'ArizaKutu'}.get(a,a)))) for i,q in enumerate(x.static_materials)]
+    for a in tuple(x for x in AD if x not in('Yatak','Masa','Tutamak','Aletler'))+('Cark','ArizaKapak','Uyari','SigortA','SigortB','OlcerIbre','OlcerDugme','ProbK','ProbS','Sigort','Tork','Tornavida'):
+        n='SM_AL_'+a;x=iceri(K+'Modeller/'+n+'.fbx','Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);[x.set_material(i,eal.load_asset('/Game/Aether9/Itv/Materials/M_IV_Isik' if 'Isik' in str(q.material_slot_name) else G+'Materials/'+(str(q.material_slot_name) if a=='Oda' else 'M_AL_'+{'Cark':'Kapi','ArizaKapak':'ArizaKutu','SigortA':'ArizaKutu','SigortB':'ArizaKutu','OlcerIbre':'Olcer','OlcerDugme':'Olcer','ProbK':'Olcer','ProbS':'Olcer','Sigort':'Aletler','Tork':'Aletler','Tornavida':'Aletler'}.get(a,a)))) for i,q in enumerate(x.static_materials)]
         sms.remove_collisions(x);sms.add_simple_collisions(x,unreal.ScriptCollisionShapeType.BOX);eal.save_loaded_asset(x);b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),str(b.min),str(b.max)])
 R['bitti']=True;kaydet()
