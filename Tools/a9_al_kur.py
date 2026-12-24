@@ -7,8 +7,8 @@ PE='*ResolvedView.OneOverPreExposure';G='/Game/Aether9/Moonbase/';K=P+'Kaynak_Va
 YE=tuple('Y_'+x for x in('Guvec','Yumurta','Seftali','Kahve','Tavuk','Elma','KupA','KupB','Su','Portakal','KahveB','Termos'))+tuple('K_'+x for x in('Defter','Foto','Kronometre','Teyp','Canta'))
 # Dis=1: güneşte duran eşya. Eskimiş boya beyaz değildir (yansıtma .55 dolayı); alttan yukarı ve yatay yüzlerde Ay tozu oturur. Taban: eşyanın dibi, dünya cm.
 TOZ='''struct Q{float h(float3 p){return frac(sin(dot(p,float3(12.9898,78.233,37.719)))*43758.5453);}float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3.-2.*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+float3(1,1,1)),f.x),f.y),f.z);}};Q q;
-if(Dis<.5)return c*.92;float3 p=float3(fmod(wp.xy,8192.),wp.z);float y=wp.z-Taban;float a=q.n(p*.045),b=q.n(p*.21),d=q.n(p*1.1);float leke=.80+.20*smoothstep(.25,.75,a*.6+b*.4);
-float t=saturate((1.-y/85.)*1.05-.50*b-.25*d+.12)*.92+saturate(nw.z*1.25-.35)*saturate(.35+.75*b)*.62+.10*b;t=saturate(t);float3 k=c*.60*leke;return lerp(k,float3(.150,.146,.138)*(.75+.5*d),t);'''
+if(Dis<.5)return c*.92;float3 p=float3(fmod(wp.xy,8192.),wp.z);float y=wp.z-Taban;float a=q.n(p*.045),b=q.n(p*.21),d=q.n(p*1.1);float ak=q.n(float3(p.xy*.55,p.z*.035));float leke=(.62+.38*smoothstep(.25,.75,a*.6+b*.4))*(.80+.20*smoothstep(.30,.62,ak))*(.93+.14*d);float cz=smoothstep(.70,.76,q.n(p*.62)*.6+q.n(p*2.3)*.4);
+float t=saturate((1.-y/85.)*1.05-.50*b-.25*d+.12)*.92+saturate(nw.z*1.25-.35)*saturate(.35+.75*b)*.62+.10*b;t=saturate(t);float3 k=lerp(c*.40*leke,float3(.16,.155,.15),cz*.75);return lerp(k,float3(.150,.146,.138)*(.75+.5*d),t);'''
 @adim('Esya malzemeleri')
 def _():
     for a in AD:
@@ -28,7 +28,7 @@ def _():
     ku=m.h('float2 u=uv;if(all(u<.25))u+=float2(fmod(H+.01,4.)-.01,floor((H+.01)/4.))*.25;return u;',unreal.CustomMaterialOutputType.CMOT_FLOAT2,uv=uv,H=H)
     s=m.n('TextureSample',texture=t,mip_value_mode=unreal.TextureMipValueMode.TMVM_NONE);mel.connect_material_expressions(ku,'',s,'UVs')
     me=m.h('float2 q=uv*4.;if(any(q>1.))return 0.;float2 a=smoothstep(.20,.23,q)*(1.-smoothstep(.77,.80,q));return a.x*a.y;',M1,uv=uv)
-    m.cik(m.h('return c*lerp(1.,.16,L)*lerp(1.,.55,Dis);',c=s,L=me,Dis=m.sp('Dis',0)),'MP_BASE_COLOR');m.cik(s,'MP_METALLIC','A');m.cik(m.h('return lerp(.55,.22,L);',M1,L=me),'MP_ROUGHNESS')
+    m.cik(m.h('return c*lerp(1.,.16,L)*lerp(1.,.34,Dis);',c=s,L=me,Dis=m.sp('Dis',0)),'MP_BASE_COLOR');m.cik(s,'MP_METALLIC','A');m.cik(m.h('return lerp(.55,.22,L);',M1,L=me),'MP_ROUGHNESS')
     m.cik(m.h('return (c*c*L*Yanik*Parlak+c*lerp(1.,.16,L)*Guc*.31)'+PE+';',c=s,L=me,Guc=m.sp('Guc',0),Yanik=m.sp('Yanik',0),Parlak=m.sp('Parlak',2.6)),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Etiketler')
 def _():

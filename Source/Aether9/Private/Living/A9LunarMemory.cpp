@@ -44,7 +44,10 @@ const TArray<FA9Find>& A9LunarMemory::Finds()
 			TEXT("Luna 2 was the first object to reach the Moon. It struck the surface on 14 September 1959."), TEXT("EX_FindWreck") },
 		{ TEXT("The plaque"), TEXT("SM_EX_Plaket"), 196.0, 190.0, 4.0f, TEXT("Read the plaque"),
 			TEXT("Engraved by the people who built the lander. One line: We went as far as you could see."),
-			TEXT("The Apollo 11 plaque, on the leg of the descent stage, says the crew came in peace for all mankind."), TEXT("EX_FindPlaque") } };
+			TEXT("The Apollo 11 plaque, on the leg of the descent stage, says the crew came in peace for all mankind."), TEXT("EX_FindPlaque") },
+		{ TEXT("Rover 2"), TEXT("SM_EX_Arac_Kirik"), 96.0, 250.0, 2.8f, TEXT("Read the last page of the log"),
+			TEXT("The front wheel folded in a hidden crater, 1968. The crew walked home, and left the beacon on so somebody could find it."),
+			TEXT("On Apollo 17, in December 1972, the crew mended a broken rover fender with maps, tape and clamps."), TEXT("EX_FindRover") } };
 	return L;
 }
 

@@ -146,6 +146,7 @@ namespace
 		{ TEXT("EX_FindQuake"), TEXT("Three years of tape. The geologists here are cheering, nine."), false },
 		{ TEXT("EX_FindWreck"), TEXT("Poor Scout one. Bring the recorder home, nine."), false },
 		{ TEXT("EX_FindPlaque"), TEXT("We read you, nine. A few people in this room built that lander."), false },
+		{ TEXT("EX_FindRover"), TEXT("So that is where they left it. They walked for two hours, nine. Both of them made it."), false },
 		{ TEXT("EX_Lost"), TEXT("Aether 9, Houston. We've lost your data. Nine, please respond."), false },
 	};
 }

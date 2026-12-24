@@ -1147,6 +1147,15 @@ void AA9BaseSite::DebugCamera(int32 I)
 		ShowView(true, T.TransformPosition(FVector(D - 330.0, -40.0, FloorZ + 165.0)), T.TransformPosition(FVector(D - 60.0, 90.0, FloorZ + 170.0)), 84.f);
 		return;
 	}
+	if (I >= 400)      // eski cihazlar
+	{
+		if (UA9LivingMoonSubsystem* L = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>(); L && L->FindPlaces().IsValidIndex(I - 400))
+		{
+			const FVector At = L->FindPlaces()[I - 400];
+			ShowView(true, At + FVector(430.0, -420.0, 210.0), At + FVector(0.0, 0.0, 70.0), 52.f);
+		}
+		return;
+	}
 	if (I == 320 || I == 321)      // yaşam modülünün monitörleri: pano tarafı, kapı kamerası
 	{
 		const FTransform T = Place(static_cast<int32>(EA9Building::Habitat));

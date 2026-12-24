@@ -92,6 +92,7 @@ L = {
  'DH_Pack': "You can't lift all of it. Choose what matters most.",
  'DH_Leave': "Boxes are sealed. You are go to leave the far side, nine.",
  'DH_Earthrise': "There you are! The whole room is standing.",
+ 'EX_FindRover': "So that is where they left it. They walked for two hours, nine. Both of them made it.",
  'EX_Lost': "Aether nine, Houston. We've lost your data. Nine, please respond.",
 }
 def yaz(): 

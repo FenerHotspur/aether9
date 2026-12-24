@@ -34,6 +34,12 @@ def _():
         for k,v in sc.items(): mel.set_material_instance_scalar_parameter_value(x,k,float(v))
         mel.set_material_instance_vector_parameter_value(x,'Renk',unreal.LinearColor(*vc,1.));mel.update_material_instance(x);R.setdefault('kapi',[]).append([ad,eal.save_loaded_asset(x)])
     G=EX
+@adim('Araba telsiz satiri')
+def _():
+    f='SW_A9_T_EX_FindRover';D='/Game/_Project/Audio/A9/Telsiz';t=unreal.AssetImportTask()
+    for k,v in dict(filename=P+'Kaynak_Varliklar/08_Ses/Telsiz/'+f+'.wav',destination_path=D,automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
+    at.import_asset_tasks([t])
+    if not eal.does_asset_exist(D+'/'+f): R['hata'].append(f)
 @adim('Araba modelleri')
 def _():
     modeller(KX+'Modeller/','M_','EX_')
