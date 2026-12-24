@@ -349,3 +349,7 @@ YENI: 24 ARALIK
   Mars gemisi: yemek odasinda HATCH 03, E ile gec. Murettebat odasinda yorgunsan yatakta E ile uyu.
   Gemide duman ya da yangin: rafa git, E ile gucu kes; alev varsa pencerelerin arasindaki tupu E ile al, rafta E ile sik; sonra E ile yeni fani tak.
   Ay yuzeyinde sisme barinak (HAB-01): yanina gidince giysinin havasi dolar.
+  Gemide masadaki teyp: bakip E ile cal, yine E ile durdur. Bes bant var.
+  Gemide yiyecek ve icecek: yakindan bakip E ile ye ya da ic.
+  Acil durum kartlari: gemide yasam destek rafinin yaninda, yasam modulunde kapinin iki yaninda.
+  Us murettebati vardiyasi bitince hava kilidinden iceri girer, yemek yer, uyur. Kapiyi kullaniyorlarsa bekle.

@@ -52,6 +52,6 @@ import math
 K4=[kart('FIRE','MARS SHIP','alev',KIR,['Cut the power to the fan','Take the extinguisher. It hangs between the windows','Spray the flame until it is gone','Fit the spare fan'],'Without weight a flame is round, blue and quiet. If the power is on, it comes back.',1),
     kart('AIR LOSS','LUNAR BASE','basinc',KIR,['Read the cabin pressure gauge','Suit on. Close the hatch behind you','Go to the service panel beside the outer door','Fit one new door seal'],'Look for ice at the door. Escaping air freezes and shows the leak.',2),
     kart('SOLAR STORM','LUNAR BASE','gunes',KEH,['Everybody inside HAB-01','Close both hatches','Stay in. Read the dose gauge','Outside work waits 30 hours'],'The flare is light. The protons come half an hour later. You cannot feel them.',3),
-    kart('BLOWN FUSE','LUNAR BASE','sigorta',KEH,['Open the box on the lamp post','Hold the probes on each fuse','Needle moves: good. Needle stays: blown','Change only the blown one'],'A fuse that blows twice has a reason. Look at the cable.',4)]
+    kart('BLOWN FUSE','LUNAR BASE','sigorta',KEH,['Open the box on the post','Hold the probes on each fuse','Needle moves: good. Needle stays: blown','Change only the blown one'],'A fuse that blows twice has a reason. Look at the cable.',4)]
 kaydet('Kart',[(K4[0],0,0),(K4[1],340,0),(K4[2],680,0),(K4[3],0,476)])
 cv2.imwrite('/tmp/kart.jpg',np.hstack(K4))
