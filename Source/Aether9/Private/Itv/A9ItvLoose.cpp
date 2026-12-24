@@ -13,7 +13,7 @@
 
 namespace
 {
-	const FVector TapeAt(-352.0, 34.0, -17.6);      // masanın üstü, oda ekseni
+	const FVector TapeAt(-424.0, 8.0, -17.6);      // masanın üstü, oda ekseni
 }
 
 void AA9ItvOrbit::TickLoose(float Dt)
@@ -89,7 +89,7 @@ bool AA9ItvOrbit::NearTape() const
 {
 	if (InQuarters()) { return false; }
 	const FVector To = TapeAt - HeadP;
-	return To.Size() < 115.0 && FVector::DotProduct(To.GetSafeNormal(), FRotator(Pitch, Yaw, 0.f).Vector()) > 0.86;
+	return To.Size() < 150.0 && FVector::DotProduct(To.GetSafeNormal(), FRotator(Pitch, Yaw, 0.f).Vector()) > 0.86;
 }
 
 void AA9ItvOrbit::PlayTape()
