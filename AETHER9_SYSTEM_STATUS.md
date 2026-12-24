@@ -7,10 +7,10 @@
 | Lunar landing, story loop, Easy mode | plays | one percent low under 45 FPS at times |
 | Expedition: Earth launch to splashdown | plays | launch and cruise use the lander's cockpit |
 | Moon walk, rover, old signals (7), samples | plays | Rover 2 is new |
-| Moon base: ten buildings, cargo, robots, wear, faults, repair | plays | crew do not live indoors |
+| Moon base: ten buildings, cargo, robots, wear, faults, repair | plays | crew live in HAB-01 only |
 | Meridian station | plays | the vehicle does not turn while docking |
 | Mars ship ITV-01: building, inside, quarters, gym | partly | cannot leave for Mars |
-| Crew in the ship | plays | three bodies; a hatch that does not open |
+| Crew in the ship | plays | bodies for nine people; a hatch that does not open |
 | Crew selection, training, certificates | partly | five practical tests missing |
 | Ship talk, Houston, letters | plays | no real voices for most lines; computer voices |
 | Health and radiation | partly | food and recovery after return missing |

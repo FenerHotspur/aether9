@@ -17,7 +17,7 @@ State words: **works** = seen in a running game; **built** = code and assets exi
 | 8 | Crew quarters of ITV-01 | works | - | - |
 | 9 | Ship deck rear wall | works | - | - |
 | 10 | Inflatable HAB-01 | works | - | - |
-| 11 | Rover from the owner's picture | open | game rover has other seats and fenders | move seats, fenders, basket |
+| 11 | Rover from the owner's picture | works | - | - |
 | 12 | Broken rover | works | - | reading its log not tried |
 | 13 | EVA suit | partly | flags and agency marks must become the AETHER-9 patch | patch is on the suit; suit shape open |
 | 14 | Station: dish, cupola, docking ring, radiator, solar cells | partly built | cells re-surfaced only | one part at a time |
@@ -25,7 +25,7 @@ State words: **works** = seen in a running game; **built** = code and assets exi
 | 16 | Fuel manifold, pipes, hose | open | - | Meridian fuel room, ISRU |
 | 17 | Three-stage rocket and pad | open | - | Earth launch chapter |
 | 18 | Mars crawler, Mars sky, red dust | open | - | Mars chapter |
-| 19 | Emergency checklist | open | text on the pages is broken | pages with the game's real steps |
+| 19 | Emergency checklist | works | text on the picture is broken, so the pages were written new | four cards with the game's real steps |
 
 ## 2. Textures and memory
 - Picture packs are sources only. The game loads atlases of 1024 x 1024 (BC7, mipmaps). 74 source pictures, see `Documentation/ASSET_INVENTORY.md`.

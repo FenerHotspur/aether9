@@ -16,6 +16,12 @@ Engine: Unreal Engine 5.8.4. Branch `feat/lunar-night`, not pushed, not merged. 
 | Rover 2, a broken rover with a radio signal, a story and a voice line | seen; reading the log not tried |
 | Loose food and personal items in the ship | seen |
 | Soil banks and hills at the base | seen |
+| **Crew indoors at the base.** Three people live in HAB-01: 16 kinds of work, shifts, sleep, meals, console watch, suit locker. They leave and return through the airlock. Feet do not slide. | seen |
+| Suit locker by the airlock. The helmet on top shows who is at home. | seen |
+| Rover in the shape of the owner's picture: rock basket, webbed seats, dented fenders, metal wheels | seen |
+| Emergency cards with the game's real steps: fire, air loss, solar storm, blown fuse | seen; the fuse card not seen close |
+| Player eats and drinks in the ship; tape recorder with crew voices | seen; sound not heard by a person |
+| Bodies for nine people, folds in the clothes, no lumps | seen |
 
 ## Measured
 @OLCUM@
@@ -32,6 +38,9 @@ Crew movement test: smallest distance between two people 99 cm, 0 entries into w
 - Door camera picture was pure white. The monitor now sets its own exposure from the mean light.
 - Paint in sunlight was pure white. It is darker, streaked and dusty now.
 - Skin was too dark and too red under the ship's lamps.
+- Demo v28: one engine texture was missing in the package. The game now carries its own.
+- Demo v28: a stop of half a second when base soil was built. The mesh data is complete now.
+- The suit locker was plain white inside.
 
 ## Not verified here
 - Nothing was tried with a physical gamepad. No test on another computer. No ultrawide monitor.

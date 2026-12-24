@@ -10,7 +10,7 @@ Totals: open 35, works 34, built 10, reference 3.
 | `aether9_char_eva_suit_turnaround.png` | 1344 x 756 | open | mission patch on the crew suits is built; shape waits |
 | `aether9_veh_lunar_lander.png` | 864 x 1152 | open | outer hull of the lander |
 | `aether9_veh_lunar_rover_broken.png` | 1152 x 864 | works | Rover 2: the seventh old signal, 250 m from the landing place |
-| `aether9_veh_lunar_rover_intact.png` | 1152 x 864 | open | rover |
+| `aether9_veh_lunar_rover_intact.png` | 1152 x 864 | works | rover in every Moon mission |
 | `aether9_veh_mars_crawler.png` | 1152 x 864 | open | Mars chapter |
 | `aether9_micro_damaged_components.png` | 1152 x 864 | works | fault box at the base |
 | `aether9_micro_warning_lamps_sheet.png` | 1152 x 864 | works | lamps over the ship hatch and on the fault posts |
@@ -38,7 +38,7 @@ Totals: open 35, works 34, built 10, reference 3.
 | `aether9_indoor_crew_chair.png` | 1024 x 1024 | open | ITV-01 deck |
 | `aether9_indoor_life_support_rack.png` | 864 x 1152 | works | ITV-01 |
 | `aether9_indoor_mainframe_rack.png` | 864 x 1152 | works | ITV-01 |
-| `aether9_indoor_sleep_berth.png` | 1152 x 864 | built | ITV-01 quarters |
+| `aether9_indoor_sleep_berth.png` | 1152 x 864 | works | HAB-01, by the airlock |
 | `aether9_launch_pad_platform.png` | 1152 x 864 | open | launch chapter |
 | `aether9_living_crew03_crate.png` | 1152 x 864 | works | ITV-01 |
 | `aether9_living_eva_locker_3bay.png` | 1152 x 864 | built | ITV-01 quarters |
@@ -70,7 +70,7 @@ Totals: open 35, works 34, built 10, reference 3.
 | `aether9_uhf_oscilloscope.png` | 1152 x 864 | works | lounge |
 | `aether9_uhf_transceiver.png` | 1024 x 1024 | works | lounge |
 | `aether9_repair_fire_extinguisher.png` | 864 x 1152 | built | HAB-01 wall, not usable yet |
-| `aether9_repair_flight_checklist.png` | 1152 x 864 | open | repair |
+| `aether9_repair_flight_checklist.png` | 1152 x 864 | works | four cards: ship, HAB-01 door |
 | `aether9_repair_toolkit_sheet.png` | 1152 x 864 | works | ohmmeter and fuses; wrench and screwdriver built |
 | `aether9_repair_tripod_lamp.png` | 864 x 1152 | built | night work lamp |
 | `aether9_vfx_cockpit_dust_particles.jpg` | 1344 x 756 | built | visor dust texture |
