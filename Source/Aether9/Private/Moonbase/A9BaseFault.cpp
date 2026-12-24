@@ -9,6 +9,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Core/Aether9CVars.h"
 #include "Engine/StaticMesh.h"
+#include "HAL/IConsoleManager.h"
 #include "Health/A9Health.h"
 #include "Living/A9LivingMoon.h"
 #include "Living/A9LunarMemory.h"
@@ -19,6 +20,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Fault, Log, All);
 
 namespace
 {
+	TAutoConsoleVariable<int32> CVarShelter(TEXT("a9.Barinak"), 0, TEXT("Test: 1 = şişme barınak ev çalışsa da durur."));
 	/** Lamba yaprağındaki göz: MASTER ALARM, CABIN LEAK, O2 LOW, FUEL CRIT, POWER FAIL, THERMAL, COMMS LOST, FIRE. */
 	int32 LampOf(EA9Fault F) { return F == EA9Fault::Leak ? 1 : (F == EA9Fault::Dust ? 4 : (F == EA9Fault::Drift ? 6 : 5)); }
 	/** Sigortanın sol ucu, kutunun önüne göre cm (Tools/a9_alet6_mesh.py). */
@@ -302,6 +304,36 @@ void AA9BaseSite::TickWorkLamps(float Dt)
 	WorkHeat = FMath::FInterpTo(WorkHeat, bOn ? 1.f : 0.f, Dt, 5.f);
 	for (USpotLightComponent* L : WorkLamps) { L->SetVisibility(WorkHeat > 0.01f); L->SetIntensity(5200.f * WorkHeat * WorkHeat); }
 	for (UMaterialInstanceDynamic* D : WorkGlow) { D->SetScalarParameterValue(TEXT("Yanik"), WorkHeat); }
+}
+
+void AA9BaseSite::TickShelter(float Dt)
+{
+	// İlk barınak gemiyle katlı gelir ve şişirilir; basılı ev aylar sonra çalışmaya başlayınca toplanır (sahibin tasarımı, Tools/a9_alet9_mesh.py).
+	if (Clock < 1.5f) { return; }
+	const bool bWant = Rec().bFounded && Rec().Buildings[static_cast<int32>(EA9Building::Habitat)].State < static_cast<uint8>(EA9BuildState::Running);
+	if (!Shelter)
+	{
+		if (!bWant && !CVarShelter.GetValueOnGameThread()) { return; }
+		FVector Best, P;
+		double Room = 0.0;
+		for (int32 k = 0; k < 24; ++k)
+		{
+			const FVector W = Lander + FRotator(0.0, (k & 1 ? -1.0 : 1.0) * (40.0 + (k / 2) * 11.0), 0.0).RotateVector(Heading) * 1350.0;
+			double Low = 1.0e9, High = -1.0e9;
+			bool bOk = Clearance(W, -1) > 430.0;
+			for (int32 q = 0; q < 6 && bOk; ++q) { bOk = BareGround(W + FRotator(0.0, q * 60.0, 0.0).Vector() * 300.0, P); Low = FMath::Min(Low, P.Z); High = FMath::Max(High, P.Z); }
+			const double Score = bOk ? 200.0 - (High - Low) : 0.0;
+			if (Score > Room) { Room = Score; Best = FVector(W.X, W.Y, FMath::Lerp(Low, High, 0.35)); }
+		}
+		if (Room <= 0.0) { Best = Lander + FRotator(0.0, 90.0, 0.0).RotateVector(Heading) * 1500.0; Best.Z = GroundZ(Best); }
+		Shelter = FaultPart(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Kubbe.SM_AL_Kubbe"));
+		Shelter->SetWorldLocationAndRotation(Best, FRotator(0.0, (Best - Lander).Rotation().Yaw, 0.0));      // kapısı (-X) iniş aracına bakar
+		Shelter->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+		ShelterDoor = Shelter->GetComponentTransform().TransformPosition(FVector(-520.0, 0.0, 0.0));
+		bShelter = true;
+		UE_LOG(LogA9Fault, Display, TEXT("[A9] Şişme barınak kuruldu: iniş aracından %.0f m, eğim payı %.0f cm"), FVector::Dist2D(Best, Lander) * 0.01, 200.0 - Room);
+	}
+	if (!bWant && bShelter && !CVarShelter.GetValueOnGameThread()) { bShelter = false; Shelter->SetVisibility(false); Shelter->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
 }
 
 void AA9BaseSite::DebugFault(int32 I, int32 Kind)

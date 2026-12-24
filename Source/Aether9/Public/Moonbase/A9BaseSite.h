@@ -71,6 +71,8 @@ public:
 	void DebugCamera(int32 Building);
 	void DebugFault(int32 I, int32 Kind);
 	bool BeginMend(int32 I);
+	/** Şişme barınağın kapısında mı: basılı ev kurulana kadar elbise burada dolar. */
+	bool AtShelter(const FVector& P) const { return Shelter && bShelter && FVector::Dist2D(P, ShelterDoor) < 260.0; }
 	bool IsMending() const { return Mend >= 0; }
 	/** Yalnız sınama: 0 yukarı, 1 aşağı, 2 ölç, 3 değiştir, 4 bırak. */
 	void MendKey(int32 K);
@@ -196,6 +198,10 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<class USpotLightComponent>> WorkLamps;
 	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> WorkGlow;
 	float WorkHeat = 0.f;
+	void TickShelter(float Dt);
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Shelter;
+	FVector ShelterDoor = FVector::ZeroVector;
+	bool bShelter = false;
 	uint8 WorkSet = 0;
 	/** Sigorta tamiri: hangi direk, seçili göz, yanmış göz. Mend < 0: tamir yok. */
 	void TickMend(float Dt);

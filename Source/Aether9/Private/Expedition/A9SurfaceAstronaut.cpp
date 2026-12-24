@@ -669,7 +669,7 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 		}
 		Visor->Step(Dt, SunTo, Eye->GetForwardVector(), bSunny);
 	}
-	const bool bHose = !bAir && Base && FVector::Dist2D(GetActorLocation(), Ladder) < 300.0, bHeld = (Base && Base->HasInput()) || (Far && Far->HasInput());
+	const bool bHose = !bAir && Base && (FVector::Dist2D(GetActorLocation(), Ladder) < 300.0 || Base->AtShelter(GetActorLocation())), bHeld = (Base && Base->HasInput()) || (Far && Far->HasInput());
 	const double Pace = GetVelocity().Size2D();
 	if (bAir || bHose) { Cooling = FMath::Min(1.f, Cooling + Dt * 0.05f); SuitCell = FMath::Min(1.f, SuitCell + Dt * 0.05f); if (Cooling > 0.3f) { bPurge = false; } }
 	else if (!bHeld)

@@ -25,3 +25,4 @@ Kaynak_Varliklar/EarthSide/NASA/*.glb
 
 # AMD FSR eklentisi: gpuopen.com'dan indirilir (00_Gece/FSR_Indir.bat), depoya girmez
 /Plugins/FSR/
+__pycache__/

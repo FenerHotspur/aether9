@@ -1133,6 +1133,12 @@ void AA9BaseSite::DebugCamera(int32 I)
 			return;
 		}
 	}
+	if (I == 205 && Shelter)
+	{
+		const FTransform T = Shelter->GetComponentTransform();
+		ShowView(true, T.TransformPosition(FVector(-1250.0, -620.0, 230.0)), T.TransformPosition(FVector(-60.0, 0.0, 150.0)), 52.f);
+		return;
+	}
 	if (I >= 110 && I < 120)   // içeriden kapıya bakış
 	{
 		const FTransform T = Place(I - 110);
@@ -1312,6 +1318,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	TickMend(Dt);
 	TickGauges(Dt);
 	TickWorkLamps(Dt);
+	TickShelter(Dt);
 	TickCrew(Dt);
 	if (TestJob >= 0)
 	{
