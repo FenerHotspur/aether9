@@ -63,16 +63,27 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 	auto Fit = [&](FString T, const FSlateFontInfo& F, double Room) { if (Wide(T, F) <= Room) { return T; } while (T.Len() > 1 && Wide(T + TEXT("..."), F) > Room) { T.LeftChopInline(1); } return T.TrimEnd() + TEXT("..."); };
 	using EF = A9Type::EFace;
 	const double L0 = S.X * 0.5 - 830.0 * K, T0 = 96.0 * K, W = 1660.0 * K, H = S.Y - 192.0 * K, L = L0 + 56.0 * K, R0 = L0 + W - 56.0 * K;
-	for (int32 q = 5; q > 0; --q) { Box(L0 - q * 5.0 * K, T0 - q * 2.0 * K, W + q * 10.0 * K, H + q * 8.0 * K, FLinearColor(0.f, 0.f, 0.f, 0.11f)); }
+	// Kenarları kırılmış eski tablet: gövde, kâğıt sayfa ve üstünde köşesinden çatlamış cam (Tools/a9_tablet_cerceve.py).
+	auto Sheet = [&](int32 I, double X, double Y, double Bw, double Bh, int32 Up, const FLinearColor& C, bool bTile)
 	{
-		static TWeakObjectPtr<UTexture2D> Sheet;
-		static bool bAsked = false;
-		if (!bAsked) { bAsked = true; if (UTexture2D* X = LoadObject<UTexture2D>(nullptr, TEXT("/Game/_Project/UI/Menu/T_A9_Kagit.T_A9_Kagit"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { X->AddToRoot(); Sheet = X; } }
+		static const TCHAR* const Names[3] = { TEXT("T_A9_Kagit"), TEXT("T_A9_TabletCerceve"), TEXT("T_A9_TabletCam") };
+		static TWeakObjectPtr<UTexture2D> Kept[3];
+		static bool bAsked[3] = { false, false, false };
+		if (!bAsked[I]) { bAsked[I] = true; if (UTexture2D* Tx = LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/_Project/UI/Menu/%s.%s"), Names[I], Names[I]), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Tx->AddToRoot(); Kept[I] = Tx; } }
+		UTexture2D* Tx = Kept[I].Get();
+		if (!Tx) { return false; }
 		FSlateBrush B;
 		B.DrawAs = ESlateBrushDrawType::Image;
-		if (UTexture2D* X = Sheet.Get()) { B.SetResourceObject(X); B.ImageSize = FVector2D(1024.0 * K, 1024.0 * K); B.Tiling = ESlateBrushTileType::Both; }
-		FSlateDrawElement::MakeBox(Out, Layer + 2, G.ToPaintGeometry(FVector2f(W, H), FSlateLayoutTransform(FVector2f(L0, T0))), &B, ESlateDrawEffect::None, Sheet.IsValid() ? FLinearColor(0.90f, 0.90f, 0.90f) : Rgb(224, 214, 192));
-	}
+		B.SetResourceObject(Tx);
+		B.ImageSize = bTile ? FVector2D(1024.0 * K, 1024.0 * K) : FVector2D(Bw, Bh);
+		if (bTile) { B.Tiling = ESlateBrushTileType::Both; }
+		FSlateDrawElement::MakeBox(Out, Layer + Up, G.ToPaintGeometry(FVector2f(Bw, Bh), FSlateLayoutTransform(FVector2f(X, Y))), &B, ESlateDrawEffect::None, C);
+		return true;
+	};
+	Box(0.0, 0.0, S.X, S.Y, FLinearColor(0.f, 0.f, 0.f, 0.45f));
+	if (!Sheet(0, L0, T0, W, H, 2, FLinearColor(0.79f, 0.79f, 0.79f), true)) { FSlateDrawElement::MakeBox(Out, Layer + 2, G.ToPaintGeometry(FVector2f(W, H), FSlateLayoutTransform(FVector2f(L0, T0))), White, ESlateDrawEffect::None, Rgb(208, 198, 176)); }
+	Sheet(2, L0, T0, W, H, 5, FLinearColor::White, false);
+	Sheet(1, L0 - 90.0 * K, T0 - 78.0 * K, 1840.0 * K, H + 156.0 * K, 6, FLinearColor::White, false);
 	auto Mark = [&](double X, double Y, double Bw, double Bh, const FLinearColor& C) { FSlateDrawElement::MakeBox(Out, Layer + 3, G.ToPaintGeometry(FVector2f(Bw, Bh), FSlateLayoutTransform(FVector2f(X, Y))), White, ESlateDrawEffect::None, C); };
 	const double Hair = FMath::Max(1.0, K);
 	const FSlateFontInfo Tag = Font(EF::Medium, 19, 130), Item = Font(EF::Regular, 27, 10), ItemOn = Font(EF::Medium, 27, 10), Value = Font(EF::Regular, 23, 10), Num = Font(EF::Medium, 19, 20), Head = Font(EF::Serif, 38), Body = Font(EF::Regular, 24, 10);
@@ -144,5 +155,5 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 	}
 	Mark(L, End, R0 - L, Hair, Rule);
 	Put(A9Language::T(A9Gamepad::Prompt(Foot)), Value, L, End + 30 * K, Ink);
-	return Layer + 5;
+	return Layer + 7;
 }
