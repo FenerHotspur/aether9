@@ -97,13 +97,16 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	}
 	Now.Sit = FMath::Lerp(Now.Sit, Act.Sit, Quick); Now.Long = FMath::Lerp(Now.Long, Act.Long, Quick); Now.Bend = FMath::Lerp(Now.Bend, Act.Bend, Quick);
 	Now.Still = FMath::Lerp(Now.Still, Act.Still, Quick); Now.Smile = FMath::Lerp(Now.Smile, Act.Smile, Quick); Now.Brow = FMath::Lerp(Now.Brow, Act.Brow, Quick);
+	Now.Stand = FMath::Lerp(Now.Stand, Act.Stand, bFirst ? 1.f : Quick);
+	for (int32 k = 0; k < 2; ++k) { Now.Foot[k] = Act.Foot[k]; Now.Heel[k] = Act.Heel[k]; Now.Swing[k] = FMath::Lerp(Now.Swing[k], Act.Swing[k], Swift); }
+	const double Grip = 1.0 - Now.Stand;
 	bFirst = false;
 
 	// ---- Gövde yerinde yavaşça süzülür: birkaç santimetre, birkaç derece.
 	const FVector Drift(Wave(T * 0.31, Seed) * 2.6, Wave(T * 0.27, Seed + 2.0) * 2.2, Wave(T * 0.36, Seed + 4.0) * 3.0);
 	const FRotator Lean(Wave(T * 0.23, Seed + 1.0) * 2.2, Wave(T * 0.19, Seed + 3.0) * 4.0, Wave(T * 0.21, Seed + 5.0) * 2.0);
 	const FVector PelvisRef = Nodes[Bone(TEXT("pelvis"))].Joint;
-	const FTransform World = FTransform(-PelvisRef) * FTransform(Lean * (1.0 - 0.85 * Now.Still), Drift * (1.0 - 0.85 * Now.Still)) * Home;
+	const FTransform World = FTransform(-PelvisRef) * FTransform(Lean * (1.0 - 0.85 * Now.Still) * Grip, Drift * (1.0 - 0.85 * Now.Still) * (0.12 + 0.88 * Grip)) * Home;
 	SetActorTransform(World);
 
 	// ---- Bakış: önce göz, sonra baş. Arada kısa süre başka yere bakılır.
@@ -154,6 +157,14 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 		FVector UpperTo = (Side * 0.42 + Front * (0.46 + W + H * 0.10) - Up * (0.78 - H * 0.12)).GetSafeNormal();
 		FVector LowerTo = (Side * (-0.20 + H * 0.16) + Front * 0.88 + Up * (0.22 + W + H * 0.30)).GetSafeNormal();
 		FVector HandTo = (Side * -0.22 + Front * 0.95 + Up * (0.02 + H * 0.25)).GetSafeNormal();
+		if (Now.Stand > 0.01f)
+		{
+			// Ay'da ayakta: kollar yanda, gevşek, biraz önde; yürürken karşı bacakla salınır.
+			const double Sw = Now.Swing[S > 0.0 ? 0 : 1];
+			UpperTo = FMath::Lerp(UpperTo, Side * 0.17 + Front * (0.10 + 0.34 * Sw + H * 0.12) - Up * 0.97, static_cast<double>(Now.Stand)).GetSafeNormal();
+			LowerTo = FMath::Lerp(LowerTo, Side * (-0.02 + H * 0.12) + Front * (0.42 + 0.26 * Sw + H * 0.35) - Up * (0.88 - H * 0.5), static_cast<double>(Now.Stand)).GetSafeNormal();
+			HandTo = FMath::Lerp(HandTo, Side * -0.05 + Front * (0.36 + 0.20 * Sw + H * 0.3) - Up * (0.92 - H * 0.5), static_cast<double>(Now.Stand)).GetSafeNormal();
+		}
 		// El hedefe gider: iki kemikli çözüm, dirsek aşağı ve dışarı. Uzanamıyorsa kol o yöne açılır.
 		const int32 k = S > 0.0 ? 0 : 1, Ua = Bone(*N(TEXT("upperarm"))), La = Bone(*N(TEXT("lowerarm"))), Ha = Bone(*N(TEXT("hand"))), Mi = Bone(*N(TEXT("middle_01")));
 		if (Ua >= 0 && La >= 0 && Ha >= 0 && Mi >= 0 && Now.Use[k] > 0.02f)
@@ -180,6 +191,22 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 		Thigh = FMath::Lerp(FMath::Lerp(Thigh, Side * 0.12 + Front * 0.99 + Up * 0.06, static_cast<double>(Now.Sit)), Side * (0.07 + W) + Front * 0.12 - Up * 0.99, static_cast<double>(Now.Long));
 		Calf = FMath::Lerp(FMath::Lerp(Calf, Front * 0.16 - Up * 0.98, static_cast<double>(Now.Sit)), Front * (-0.12 + W) - Up * 0.99, static_cast<double>(Now.Long));
 		Foot = FMath::Lerp(FMath::Lerp(Foot, Front * 0.94 - Up * 0.34, static_cast<double>(Now.Sit)), Front * 0.40 - Up * 0.91, static_cast<double>(Now.Long));
+		const int32 Th = Bone(*N(TEXT("thigh"))), Ca2 = Bone(*N(TEXT("calf"))), Fo = Bone(*N(TEXT("foot"))), Ba = Bone(*N(TEXT("ball")));
+		if (Now.Stand > 0.01f && Th >= 0 && Ca2 >= 0 && Fo >= 0 && Ba >= 0)
+		{
+			// Ayak yerde durur, diz öne bükülür: iki kemikli çözüm. Topuk kalkınca bilek parmak ucunun çevresinde yükselir.
+			const FVector Flat = Nodes[Ba].Joint - Nodes[Fo].Joint, Toe = NodQ(Now.Heel[k]).RotateVector(Flat);
+			const FVector Sole = World.InverseTransformPosition(RoomNow.TransformPosition(Now.Foot[k])), HipJ = Where(Th);
+			const FVector Goal = Sole + FVector(0, 0, Nodes[Fo].Joint.Z) + (Flat - Toe);
+			const double A = (Nodes[Ca2].Joint - Nodes[Th].Joint).Size(), B = (Nodes[Fo].Joint - Nodes[Ca2].Joint).Size();
+			const FVector To = Goal - HipJ, Line = To.GetSafeNormal();
+			const double D = FMath::Clamp(To.Size(), FMath::Abs(A - B) + 3.0, A + B - 0.4);
+			const FVector Pole = Front * 0.95 + Side * 0.10 + Up * 0.25, Out = (Pole - Line * FVector::DotProduct(Pole, Line)).GetSafeNormal();
+			const double Co = FMath::Clamp((A * A + D * D - B * B) / (2.0 * A * D), -1.0, 1.0);
+			const FVector Knee = Line * Co + Out * FMath::Sqrt(1.0 - Co * Co);
+			const double Mix = Now.Stand;
+			Thigh = FMath::Lerp(Thigh.GetSafeNormal(), Knee, Mix); Calf = FMath::Lerp(Calf.GetSafeNormal(), (Line * D - Knee * A).GetSafeNormal(), Mix); Foot = FMath::Lerp(Foot.GetSafeNormal(), Toe.GetSafeNormal(), Mix);
+		}
 		Dir(*N(TEXT("thigh")), Thigh);
 		Dir(*N(TEXT("calf")), Calf);
 		Dir(*N(TEXT("foot")), Foot);
@@ -258,6 +285,8 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	Body->RefreshBoneTransforms();
 	Body->MarkRenderDynamicDataDirty();
 }
+
+double AA9CrewBody::HipUp() const { const int32* I = Index.Find(TEXT("pelvis")); return I ? Nodes[*I].Joint.Z : 92.0; }
 
 FString AA9CrewBody::Report() const
 {

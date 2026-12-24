@@ -91,6 +91,7 @@ namespace
 			else if (S && A == TEXT("jeoloji") && A9Save::IsTest()) { TArray<FString> Rest = Args; Rest.RemoveAt(0); S->GeoTest(Rest); }
 			else if (S && A == TEXT("ariza")) { S->DebugFault(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0, Args.Num() > 2 ? FCString::Atoi(*Args[2]) : -1); }
 			else if (S && A == TEXT("tamir")) { const int32 K = Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0; if (K >= 10) { S->BeginMend(K - 10); } else { S->MendKey(K); } }
+			else if (S && A == TEXT("ev")) { S->HomeTest(Args); }
 			else if (S && A == TEXT("kamera")) { S->DebugCamera(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : -1); }
 			UE_LOG(LogA9BaseSite, Display, TEXT("[A9] US: %.0f sa, evre %d, %d/10 çalışıyor, bütçe %.0f, güç %.0f/%.0f kW, akü %.0f kWh, O2 %.0f, su %.0f, besin %.0f, parça %.0f, regolit %.0f t, kargo %s"),
 				B.Hours, A9Base::Phase(B), A9Base::RunningCount(B), B.Budget, A9Base::PowerMade(B), A9Base::PowerUsed(B), B.BatteryKwh, B.Oxygen, B.Water, B.Food, B.Parts, B.FeedT, A9Base::CargoText(B.Flight.State));
@@ -1336,6 +1337,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	TickWorkLamps(Dt);
 	TickShelter(Dt);
 	TickScreens(Dt);
+	TickHome(Dt);
 	TickCrew(Dt);
 	if (TestJob >= 0)
 	{

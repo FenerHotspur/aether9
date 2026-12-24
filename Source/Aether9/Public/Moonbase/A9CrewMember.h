@@ -41,6 +41,8 @@ public:
 	void LookAt(const FVector& Where) { Look = Where; }
 	/** Yürürken içinden geçilmeyecek çemberler. */
 	TArray<TPair<FVector, double>> KeepOut;
+	/** Hava kilidinin döşemesi ve basamakları (yapının ekseninde, X = kapı yönü): görünürlük ışını bunları görmez. */
+	void SetDeck(const FTransform& InDeck, double InDoor, double InFloor) { Deck = InDeck; DeckDoor = InDoor; DeckFloor = InFloor; bDeck = true; }
 	FString DebugText() const;
 	/** Ölçüm: basan ayağın en büyük kayması (cm). */
 	double WorstSlide() const { return Slide; }
@@ -50,6 +52,9 @@ private:
 	struct FFoot { FVector Plant = FVector::ZeroVector, From = FVector::ZeroVector, To = FVector::ZeroVector, Now = FVector::ZeroVector, N = FVector::UpVector; double Yaw = 0.0, FromYaw = 0.0, ToYaw = 0.0, NowYaw = 0.0; float Pitch = 0.f; bool bDown = true; };
 
 	bool GroundAt(const FVector& At, FVector& Out, FVector& N) const;
+	FTransform Deck;
+	double DeckDoor = 0.0, DeckFloor = 0.0;
+	bool bDeck = false;
 	void Steer(float Dt);
 	void Feet(float Dt);
 	void Body(float Dt);

@@ -34,6 +34,21 @@ AA9CrewMember::AA9CrewMember()
 bool AA9CrewMember::GroundAt(const FVector& At, FVector& Out, FVector& N) const
 {
 	const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
+	if (bDeck)
+	{
+		// Ölçüler Tools/a9_us_mesh.py, kilit(): tünel 230 cm, önünde üç basamak.
+		const FVector L = Deck.InverseTransformPosition(At);
+		const double X = L.X - DeckDoor;
+		if (FMath::Abs(L.Y) < 100.0 && X > -260.0 && X < 131.0)
+		{
+			const double Step = X < 3.0 ? 0.0 : X < 46.0 ? 6.0 : X < 88.0 ? 18.0 : 30.0;
+			Out = Deck.TransformPosition(FVector(L.X, L.Y, DeckFloor - Step));
+			FVector G, Gn;
+			if (Step > 0.0 && Moon && Moon->GroundAt(At, G, Gn) && G.Z > Out.Z) { Out = G; }
+			N = FVector::UpVector;
+			return true;
+		}
+	}
 	return Moon && Moon->GroundAt(At, Out, N);
 }
 

@@ -20,6 +20,10 @@ struct FA9BodyAct
 	float Long = 0.f;                        // bacaklar uzanır: uçarken ve yatarken
 	float Bend = 0.f;                        // öne eğilme, derece
 	float Still = 0.f;                       // 1: bağlı ya da tutunuyor, süzülmez
+	float Stand = 0.f;                       // 1: ağırlık var, ayaklar yerde; bacaklar Foot hedefine çözülür
+	FVector Foot[2] = { FVector::ZeroVector, FVector::ZeroVector };      // tabanın yeri, odanın ekseninde
+	float Heel[2] = { 0.f, 0.f };            // topuk kalkıklığı, derece
+	float Swing[2] = { 0.f, 0.f };           // yürürken kolun salınımı, -1..1
 	float Smile = 0.f;
 	float Brow = 0.f;                        // artı: kalkık, eksi: çatık
 	bool bShut = false;
@@ -45,6 +49,8 @@ public:
 	/** El ile hedefi arasında kalan en son uzaklık, cm (ölçüm). */
 	float Miss(int32 Side) const { return Missed[Side]; }
 	FString Report() const;
+	/** Ayakta kalçanın yerden yüksekliği, cm. */
+	double HipUp() const;
 
 private:
 	struct FNode { int32 Parent = -1; FVector Joint = FVector::ZeroVector; FTransform Ref; };

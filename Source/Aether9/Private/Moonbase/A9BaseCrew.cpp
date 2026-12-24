@@ -98,6 +98,7 @@ void AA9BaseSite::TickCrew(float Dt)
 			UE_LOG(LogA9Crew, Display, TEXT("[A9] Ekip: %s üste (%s)"), *CrewName(i), AA9CrewMember::JobOf(i));
 		}
 		AA9CrewMember* M = C.Man;
+		if (AtHome(i)) { continue; }      // evde ya da kapıda: A9BaseLife yürütür
 		const FVector Him = M->GetActorLocation();
 		const double Away = FVector::Dist2D(Him, Me) * 0.01;
 		M->KeepOut = Keep0;
@@ -247,6 +248,7 @@ FString AA9BaseSite::CrewTalk(int32 i, bool bChosen)
 
 void AA9BaseSite::EndCrew()
 {
+	EndHome();
 	for (FCrew& C : Crew) { if (C.Man) { C.Man->Destroy(); } C = FCrew(); }
 }
 

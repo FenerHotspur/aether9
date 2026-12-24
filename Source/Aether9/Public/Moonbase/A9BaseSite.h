@@ -112,6 +112,43 @@ private:
 	FString CrewName(int32 I, bool* bChosen = nullptr) const;
 	void EndCrew();
 	FCrew Crew[3];
+	// ---- evdeki hayat (A9BaseLife.cpp): vardiyası biten içeri girer, elbisesini çıkarır, yer, dinlenir, uyur.
+	enum class EHome : uint8 { Out, ToDoor, ComeIn, SwapIn, WalkIn, In, ToLock, SwapOut, GoOut };
+	struct FHome
+	{
+		class AA9CrewBody* Body = nullptr;
+		int32 Id = -1, Deed = -1, Frames = 0;
+		EHome Stage = EHome::Out;
+		float T = 0.f, Left = 0.f, Beat = 0.f, Stuck = 0.f, Met = 0.f, Owed = 0.f, Miss = 0.f, Slide = 0.f;
+		FVector P = FVector::ZeroVector;      // kalçanın altındaki nokta, modülün ekseninde; Z döşemeden yükseklik
+		double Yaw = 0.0, Speed = 0.0, Hip = 92.0;
+		FQuat Q = FQuat::Identity;
+		TArray<FVector> Path;
+		bool bThere = false, bFirst = true;
+		float Ease = 0.f;                     // 0 ayakta yerinin yanında, 1 oturmuş ya da yatmış
+		struct FStep { FVector Plant = FVector::ZeroVector, From = FVector::ZeroVector, To = FVector::ZeroVector, Now = FVector::ZeroVector; float K = 1.f; } Foot[2];
+		TMap<int32, double> Last;
+	};
+	FHome Home[3];
+	int32 LockUser = -1;
+	double HomeClock = 0.0;
+	double HomeHour() const;
+	bool WantsHome(int32 I) const;
+	int32 PersonAt(int32 I) const;
+	void TickHome(float Dt);
+	void HomeDeed(int32 I, int32 Deed, bool bAtOnce);
+	int32 PickHome(int32 I) const;
+	void HomePath(FHome& M, const FVector& To) const;
+	void HomeBody(int32 I, float Dt, const FTransform& Room, const FVector& Eyes);
+	bool AtHome(int32 I) const { return Home[I].Stage != EHome::Out; }
+	void EndHome();
+	UStaticMeshComponent* HomeProp(int32 I, const TCHAR* Name);
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HomeProps;
+	TArray<FString> HomePropName;
+public:
+	void HomeTest(const TArray<FString>& Args);
+	static bool HomeCheck(FString& Out);
+private:
 	float CrewQuiet = 6.f;
 
 	struct FCarry { int32 Crate = -1; int32 Step = 0; float T = 0.f; FVector To = FVector::ZeroVector; };

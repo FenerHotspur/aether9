@@ -3,6 +3,7 @@
 // Göstergelerin gösterdiği değerleri bağımsız hesaplanan fizikle karşılaştırır; güç, yakıt, DSKY, alarm ve şalterleri dener.
 // Sonuç: Saved/A9_OzTest.txt (satır başına GECTI / KALDI). Bu bir YAZILIM testidir; gerçek kumanda testi değildir.
 
+#include "Moonbase/A9BaseSite.h"
 #include "CoreMinimal.h"
 #include "Itv/A9ItvOrbit.h"
 #include "Mission/A9Coach.h"
@@ -674,6 +675,8 @@ namespace
 						X.Check(TEXT("gemi sohbeti: uc dil, kadro, hafiza, barisma, yineleme yok"), bShipOk, ShipText);
 						FString LifeText; const bool bLifeOk = AA9ItvOrbit::LifeTest(LifeText);
 						X.Check(TEXT("gemi ekibi: nobet, ogun, uyku, meslek isleri"), bLifeOk, LifeText);
+						FString HomeText; const bool bHomeOk = AA9BaseSite::HomeCheck(HomeText);
+						X.Check(TEXT("us ekibi evde: vardiya, ogun, uyku, isler"), bHomeOk, HomeText);
 						FString TalkText; const bool bTalkOk = A9Talk::SelfTest(TalkText);
 						X.Check(TEXT("Houston: uc dilde sorular, gercek veri, hafiza"), bTalkOk, TalkText);
 						FString LangText; const bool bLangOk = A9Language::SelfTest(LangText);

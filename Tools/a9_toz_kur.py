@@ -45,7 +45,7 @@ def _():
     GOZ='float2 h=float2(fmod(Goz+.01,2.)-.01,floor((Goz+.01)/2.));float s,c;sincos(Don,s,c);float2 q=uv-.5;q=float2(q.x*c-q.y*s,q.x*s+q.y*c);if(any(abs(q)>.492))return %s;float2 u=(q+.5+floor(h))*.5;'
     # yerçekimsiz duman: yuvarlak bulut; kare kenarı görünmez
     m=Mat('M_TZ_Duman','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_ALPHA_COMPOSITE,two_sided=True)
-    c=m.h(GOZ%'0.'+'''float t=D.SampleGrad(DSampler,u,ddx(uv)*.5,ddy(uv)*.5).r;float r=length(q)*2.;float y=1.-smoothstep(.35,1.,r);float g=saturate(t*1.7*y+.30*y*y);return float4(float3(.62,.61,.60)*g*Isik*Guc*ResolvedView.OneOverPreExposure,g*Guc*.62);''',unreal.CustomMaterialOutputType.CMOT_FLOAT4,uv=m.n('TextureCoordinate'),D=m.n('TextureObjectParameter',parameter_name='Doku',texture=W['Duman'],sampler_type=LC),Goz=m.sp('Goz',0),Don=m.sp('Don',0),Guc=m.sp('Guc',0),Isik=m.sp('Isik',.26))
+    c=m.h(GOZ%'0.'+'''float t=D.SampleGrad(DSampler,u,ddx(uv)*.5,ddy(uv)*.5).r;float r=length(q)*2.;float y=1.-smoothstep(.35,1.,r);float g=saturate(t*1.7*y+.30*y*y);return float4(float3(.30,.285,.27)*g*Isik*Guc*ResolvedView.OneOverPreExposure,g*Guc*.80);''',unreal.CustomMaterialOutputType.CMOT_FLOAT4,uv=m.n('TextureCoordinate'),D=m.n('TextureObjectParameter',parameter_name='Doku',texture=W['Duman'],sampler_type=LC),Goz=m.sp('Goz',0),Don=m.sp('Don',0),Guc=m.sp('Guc',0),Isik=m.sp('Isik',.26))
     e=m.n('ComponentMask',r=True,g=True,b=True,a=False);mel.connect_material_expressions(c,'',e,'');m.cik(e,'MP_EMISSIVE_COLOR');a=m.n('ComponentMask',r=False,g=False,b=False,a=True);mel.connect_material_expressions(c,'',a,'');m.cik(a,'MP_OPACITY');m.bit()
     for ad in('Ark','Kivilcim'):
         m=Mat('M_TZ_'+ad,'Materials',shading_model=UL,blend_mode=AD,two_sided=True)

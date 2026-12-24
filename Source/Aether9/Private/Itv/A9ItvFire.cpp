@@ -170,7 +170,7 @@ void AA9ItvOrbit::TickFire(float Dt)
 		Face(Cloud[k], P, 26.0 + 86.0 * Age);
 		CloudMat[k]->SetScalarParameterValue(TEXT("Goz"), static_cast<float>(k % 4));
 		CloudMat[k]->SetScalarParameterValue(TEXT("Don"), k * 1.7f + Clock * (k & 1 ? 0.05f : -0.04f));
-		CloudMat[k]->SetScalarParameterValue(TEXT("Guc"), SmokeOut * 0.55f * FMath::SmoothStep(0.f, 0.12f, Age) * (1.f - FMath::SmoothStep(0.55f, 1.f, Age)));
+		CloudMat[k]->SetScalarParameterValue(TEXT("Guc"), SmokeOut * 0.85f * FMath::SmoothStep(0.f, 0.12f, Age) * (1.f - FMath::SmoothStep(0.55f, 1.f, Age)));
 	}
 	// 28 voltluk ark birkaç santimetredir: resim küçültülür, kısa kısa çakar.
 	ArcLeft -= Dt;
