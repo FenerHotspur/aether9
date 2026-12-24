@@ -6,7 +6,9 @@
 #include "Animation/Skeleton.h"
 #include "Engine/SkeletalMesh.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
+#include "Misc/Paths.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Body, Log, All);
 
@@ -15,6 +17,7 @@ namespace
 	FString BodyPath(int32 Person) { return FString::Printf(TEXT("/Game/Aether9/Crew/Meshes/SK_A9_%02d"), Person); }
 	// Model ekseni: sol +X, ön +Y, yukarı +Z (cm).
 	const FVector Left(1, 0, 0), Front(0, 1, 0), Up(0, 0, 1);
+	constexpr double SoleCm = 0.7;      // botun tabanı
 	FQuat Swing(const FVector& From, const FVector& To) { return FQuat::FindBetweenNormals(From.GetSafeNormal(), To.GetSafeNormal()); }
 	/** Önden aşağı (artı) yatırma ve sola (artı) çevirme. */
 	FQuat NodQ(double Deg) { const double A = FMath::DegreesToRadians(Deg); return Swing(Front, Front * FMath::Cos(A) - Up * FMath::Sin(A)); }
@@ -23,6 +26,46 @@ namespace
 	FQuat Frame(const FVector& D, const FVector& H) { const FVector X = D.GetSafeNormal(), Y = (H - X * FVector::DotProduct(H, X)).GetSafeNormal(); return FMatrix(X, Y, FVector::CrossProduct(X, Y), FVector::ZeroVector).ToQuat(); }
 	FQuat Bring(const FVector& D0, const FVector& H0, const FVector& D1, const FVector& H1) { return Frame(D1, H1) * Frame(D0, H0).Inverse(); }
 	double Twist(const FQuat& Q, const FVector& Axis) { return FMath::UnwindRadians(Q.GetTwistAngle(Axis.GetSafeNormal())); }
+	/** İnsan kayıtları: Content/Data/A9_Hareket.bin. Dosya yoksa beden eski hesapla durur. */
+	struct FTakes
+	{
+		struct FTake { int32 Kind = 0, Frames = 0; TArray<FQuat4f> Q; };
+		TArray<FString> Bones;
+		TArray<FVector> Joints;
+		TArray<FTake> All;
+		FTakes()
+		{
+			TArray<uint8> Raw;
+			if (!FFileHelper::LoadFileToArray(Raw, *(FPaths::ProjectContentDir() / TEXT("Data/A9_Hareket.bin")), FILEREAD_Silent) || Raw.Num() < 12 || FMemory::Memcmp(Raw.GetData(), "A9HR", 4) != 0) { UE_LOG(LogA9Body, Warning, TEXT("[A9] İnsan hareketi dosyası yok; bedenler hesapla durur")); return; }
+			int64 At = 4;
+			auto Get = [&](void* To, int64 N) { if (At + N > Raw.Num()) { return false; } FMemory::Memcpy(To, Raw.GetData() + At, N); At += N; return true; };
+			uint32 NB = 0, NT = 0;
+			if (!Get(&NB, 4) || !Get(&NT, 4) || NB > 200 || NT > 200) { return; }
+			for (uint32 b = 0; b < NB; ++b) { char Name[25] = {}; if (!Get(Name, 24)) { Bones.Reset(); return; } Bones.Add(UTF8_TO_TCHAR(Name)); }
+			for (uint32 b = 0; b < NB; ++b) { float V[3]; if (!Get(V, 12)) { Bones.Reset(); return; } Joints.Emplace(V[0], V[1], V[2]); }
+			for (uint32 t = 0; t < NT; ++t)
+			{
+				uint32 Kind = 0, N = 0;
+				if (!Get(&Kind, 4) || !Get(&N, 4) || N < 2 || N > 20000) { return; }
+				TArray<int16> V;
+				V.SetNumUninitialized(static_cast<int32>(N * NB * 4));
+				if (!Get(V.GetData(), static_cast<int64>(V.Num()) * 2)) { return; }
+				FTake& K = All.AddDefaulted_GetRef();
+				K.Kind = static_cast<int32>(Kind); K.Frames = static_cast<int32>(N);
+				K.Q.SetNumUninitialized(static_cast<int32>(N * NB));
+				for (int32 i = 0; i < K.Q.Num(); ++i) { K.Q[i] = FQuat4f(V[i * 4] / 32767.f, V[i * 4 + 1] / 32767.f, V[i * 4 + 2] / 32767.f, V[i * 4 + 3] / 32767.f).GetNormalized(); }
+			}
+			UE_LOG(LogA9Body, Display, TEXT("[A9] İnsan hareketi: %d kayıt, %d kemik"), All.Num(), Bones.Num());
+		}
+		FQuat At(int32 T, int32 B, double Sec) const
+		{
+			const FTake& K = All[T];
+			const double F = FMath::Clamp(Sec * 30.0, 0.0, K.Frames - 1.001);
+			const int32 I = static_cast<int32>(F);
+			return FQuat(FQuat4f::Slerp(K.Q[I * Bones.Num() + B], K.Q[(I + 1) * Bones.Num() + B], static_cast<float>(F - I)));
+		}
+	};
+	const FTakes& Takes() { static const FTakes T; return T; }
 	double Wave(double T, double Phase) { return FMath::Sin(T + Phase) * 0.6 + FMath::Sin(T * 0.43 + Phase * 2.1) * 0.4; }
 }
 
@@ -67,7 +110,94 @@ bool AA9CrewBody::Init(int32 InPerson)
 	for (int32 i = 0; i < Body->GetNumMaterials(); ++i) { if (UMaterialInstanceDynamic* D = Body->CreateAndSetMaterialInstanceDynamic(i)) { Skins.Add(D); } }
 	UE_LOG(LogA9Body, Display, TEXT("[A9] Beden %02d: %d kemik, %d malzeme, kalça %s, sol el %s, baş %s"), Person, Nodes.Num(), Skins.Num(), Bone(TEXT("pelvis")) >= 0 ? *Nodes[Bone(TEXT("pelvis"))].Joint.ToCompactString() : TEXT("-"),
 		Bone(TEXT("hand_l")) >= 0 ? *Nodes[Bone(TEXT("hand_l"))].Joint.ToCompactString() : TEXT("-"), Bone(TEXT("head")) >= 0 ? *Nodes[Bone(TEXT("head"))].Joint.ToCompactString() : TEXT("-"));
+	FitTake();
 	return Bone(TEXT("pelvis")) >= 0 && Bone(TEXT("head")) >= 0;
+}
+
+/** Kayıttaki kişi T duruşunda, bizimki A duruşunda durur. Fit, her kemiği kendi duruşundan kaydın duruşuna taşır: yön ve eklem ekseni birlikte. */
+void AA9CrewBody::FitTake()
+{
+	const FTakes& K = Takes();
+	TakeBone.Init(-1, Nodes.Num());
+	Fit.Init(FQuat::Identity, Nodes.Num());
+	if (K.All.Num() == 0) { return; }
+	TMap<FString, FVector> JT;
+	for (int32 b = 0; b < K.Bones.Num(); ++b) { JT.Add(K.Bones[b], K.Joints[b]); }
+	auto Mine = [&](const FString& A, const FString& B) { const int32 X = Bone(*A), Y = Bone(*B); return X >= 0 && Y >= 0 ? Nodes[Y].Joint - Nodes[X].Joint : FVector::ZeroVector; };
+	auto His = [&](const FString& A, const FString& B) { return JT.FindRef(B) - JT.FindRef(A); };
+	for (int32 b = 0; b < K.Bones.Num(); ++b)
+	{
+		const FString& Name = K.Bones[b];
+		const int32 I = Bone(*Name);
+		if (I < 0) { continue; }
+		TakeBone[I] = b;
+		if (!Name.EndsWith(TEXT("_l")) && !Name.EndsWith(TEXT("_r"))) { continue; }
+		const FString L = Name.Right(2), Root = Name.LeftChop(2);
+		const double S = L == TEXT("_l") ? 1.0 : -1.0;
+		auto N = [&L](const TCHAR* B) { return FString(B) + L; };
+		if (Root == TEXT("clavicle")) { Fit[I] = Swing(Mine(Name, N(TEXT("upperarm"))), His(Name, N(TEXT("upperarm")))); }
+		else if (Root == TEXT("upperarm") || Root == TEXT("lowerarm"))
+		{
+			const FVector U0 = Mine(N(TEXT("upperarm")), N(TEXT("lowerarm"))), L0 = Mine(N(TEXT("lowerarm")), N(TEXT("hand"))), H0 = FVector::CrossProduct(U0, L0);
+			const bool bUp = Root == TEXT("upperarm");
+			const FVector T0 = bUp ? His(N(TEXT("upperarm")), N(TEXT("lowerarm"))) : His(N(TEXT("lowerarm")), N(TEXT("hand")));
+			// T duruşunda dirsek öne katlanır: eksen, kol yönü x ön.
+			Fit[I] = Bring(bUp ? U0 : L0, H0, T0, FVector::CrossProduct(Left * S, Front));
+		}
+		else if (Root == TEXT("thigh")) { Fit[I] = Bring(Mine(Name, N(TEXT("calf"))), Left, His(Name, N(TEXT("calf"))), Left); }
+		else if (Root == TEXT("calf")) { Fit[I] = Bring(Mine(Name, N(TEXT("foot"))), Left, His(Name, N(TEXT("foot"))), Left); }
+		else if (Root == TEXT("foot") || Root == TEXT("ball")) { Fit[I] = Bring(Mine(N(TEXT("foot")), N(TEXT("ball"))), Left, His(N(TEXT("foot")), N(TEXT("ball"))), Left); }
+		else
+		{
+			FVector P0 = FVector::CrossProduct(Mine(N(TEXT("hand")), N(TEXT("index_01"))), Mine(N(TEXT("hand")), N(TEXT("pinky_01"))));
+			if (FVector::DotProduct(P0, -Left * S - Up) < 0.0) { P0 = -P0; }
+			FQuat C = Bring(Mine(N(TEXT("hand")), N(TEXT("middle_01"))), P0, His(N(TEXT("hand")), N(TEXT("middle_01"))), -Up);
+			int32 J = 0;
+			FString Finger;
+			if (Root != TEXT("hand") && !Root.EndsWith(TEXT("_metacarpal")) && Root.Split(TEXT("_"), &Finger, nullptr)) { J = FCString::Atoi(*Root.Right(2)); }
+			if (J > 0)
+			{
+				const FString A = N(*FString::Printf(TEXT("%s_%02d"), *Finger, FMath::Min(J, 2))), B = N(*FString::Printf(TEXT("%s_%02d"), *Finger, FMath::Min(J, 2) + 1));
+				C = Swing(C.RotateVector(Mine(A, B)), His(A, B)) * C;
+			}
+			Fit[I] = C;
+		}
+	}
+}
+
+/** Kayıt seçimi: ayakta bekleme, oturma ya da konuşma. Bir kayıt bitince ya da durum değişince ötekine yumuşak geçilir. */
+void AA9CrewBody::TickTake(float Dt, bool bTalking)
+{
+	const FTakes& K = Takes();
+	if (K.All.Num() == 0) { return; }
+	const float Sw = FMath::Max(FMath::Abs(Now.Swing[0]), FMath::Abs(Now.Swing[1]));
+	Walking = FMath::FInterpTo(Walking, Sw > 0.05f ? 1.f : 0.f, Dt, Sw > 0.05f ? 5.f : 2.2f);
+	TakeW = FMath::FInterpTo(TakeW, FMath::Max(Now.Stand * (1.f - Walking), Now.Sit), Dt, 3.f);
+	const int32 Want = Now.Sit > 0.5f ? 1 : (bTalking && Now.Use[0] < 0.2f && Now.Use[1] < 0.2f ? 3 : 0);
+	TakeT += Dt; OldT += Dt;
+	TakeMix = FMath::Min(1.f, TakeMix + Dt / 0.9f);
+	const bool bEnd = Take < 0 || TakeT > K.All[Take].Frames / 30.f - 1.0f;
+	if (TakeMix >= 1.f && (bEnd || K.All[Take].Kind != Want))
+	{
+		TArray<int32> Same;
+		for (int32 i = 0; i < K.All.Num(); ++i) { if (K.All[i].Kind == Want && (i != Take || Same.Num() == 0)) { Same.Add(i); } }
+		if (Same.Num() > 1) { Same.Remove(Take); }
+		if (Same.Num() == 0) { return; }
+		OldTake = Take; OldT = TakeT;
+		Take = Same[FMath::RandRange(0, Same.Num() - 1)];
+		TakeT = 0.f;
+		TakeMix = OldTake < 0 ? 1.f : 0.f;
+	}
+}
+
+bool AA9CrewBody::TakeAt(int32 I, FQuat& Out) const
+{
+	if (Take < 0 || !TakeBone.IsValidIndex(I) || TakeBone[I] < 0) { return false; }
+	const FTakes& K = Takes();
+	FQuat Q = K.At(Take, TakeBone[I], TakeT);
+	if (TakeMix < 1.f && OldTake >= 0) { Q = FQuat::Slerp(K.At(OldTake, TakeBone[I], OldT), Q, FMath::SmoothStep(0.f, 1.f, TakeMix)); }
+	Out = Q * Fit[I];
+	return true;
 }
 
 void AA9CrewBody::Place(const FTransform& Room, const FVector& Pelvis, float FacingYaw)
@@ -104,6 +234,7 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	Now.Stand = FMath::Lerp(Now.Stand, Act.Stand, bFirst ? 1.f : Quick);
 	for (int32 k = 0; k < 2; ++k) { Now.Foot[k] = Act.Foot[k]; Now.Heel[k] = Act.Heel[k]; Now.Swing[k] = FMath::Lerp(Now.Swing[k], Act.Swing[k], Swift); }
 	const double Grip = 1.0 - Now.Stand;
+	TickTake(Dt, bTalking);
 	bFirst = false;
 
 	// ---- Gövde yerinde yavaşça süzülür: birkaç santimetre, birkaç derece.
@@ -145,11 +276,21 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	auto Turn = [&](const TCHAR* Name, const FQuat& Q) { const int32 I = Bone(Name); if (I >= 0) { Own[I] = Q; } };
 	const double Fold = Now.Bend;
 	Turn(TEXT("spine_01"), NodQ(4.0 + Fold * 0.34)); Turn(TEXT("spine_02"), NodQ(3.0 + Fold * 0.33)); Turn(TEXT("spine_03"), NodQ(3.0 + Fold * 0.33 + Breath * 0.5)); Turn(TEXT("spine_04"), NodQ(-1.0 - Breath * 1.1)); Turn(TEXT("spine_05"), NodQ(-1.0));
-	const FQuat Look = TurnQ(HeadAim.X) * NodQ(HeadAim.Y + Nod - 6.0);
-	Turn(TEXT("neck_01"), FQuat::Slerp(FQuat::Identity, Look, 0.28)); Turn(TEXT("neck_02"), FQuat::Slerp(FQuat::Identity, Look, 0.22)); Turn(TEXT("head"), FQuat::Slerp(FQuat::Identity, Look, 0.50));
 	// Eklemin şimdiki yeri: üst kemiklerin dönüşü sırayla uygulanır.
 	auto Where = [&](int32 I) { FVector X = Nodes[I].Joint; for (int32 Q = Nodes[I].Parent; Q >= 0; Q = Nodes[Q].Parent) { X = Own[Q].RotateVector(X - Nodes[Q].Joint) + Nodes[Q].Joint; } return X; };
 	auto AboveOf = [&](int32 I) { FQuat A = FQuat::Identity; TArray<int32, TInlineAllocator<24>> C; for (int32 Q = Nodes[I].Parent; Q >= 0; Q = Nodes[Q].Parent) { C.Add(Q); } for (int32 c = C.Num() - 1; c >= 0; --c) { A = A * Own[C[c]]; } return A; };
+	// Gövde: insan kaydı ne kadar geçerliyse o kadar. Eğilme işin kendisindendir, üstüne eklenir.
+	const double Tw0 = TakeW;
+	auto Blend = [&](int32 I, double W) { FQuat Q; if (I >= 0 && W > 0.001 && TakeAt(I, Q)) { Own[I] = FQuat::Slerp(Own[I], AboveOf(I).Inverse() * Q, W); } };
+	if (Tw0 > 0.001)
+	{
+		for (const TCHAR* B : { TEXT("spine_01"), TEXT("spine_02"), TEXT("spine_03"), TEXT("spine_04"), TEXT("spine_05") }) { Blend(Bone(B), Tw0); }
+		for (const TCHAR* B : { TEXT("spine_01"), TEXT("spine_02"), TEXT("spine_03") }) { if (const int32 I = Bone(B); I >= 0) { Own[I] = FQuat::Slerp(FQuat::Identity, NodQ(Fold * 0.33), Tw0) * Own[I]; } }
+	}
+	// Baş: gövde ne kadar eğilirse eğilsin bakış hedefte kalır.
+	const int32 Nk = Bone(TEXT("neck_01"));
+	const FQuat Look = FQuat::Slerp(FQuat::Identity, AboveOf(Nk >= 0 ? Nk : Head).Inverse(), 0.8) * TurnQ(HeadAim.X) * NodQ(HeadAim.Y + Nod);
+	Turn(TEXT("neck_01"), FQuat::Slerp(FQuat::Identity, Look, 0.28)); Turn(TEXT("neck_02"), FQuat::Slerp(FQuat::Identity, Look, 0.22)); Turn(TEXT("head"), FQuat::Slerp(FQuat::Identity, Look, 0.50));
 	// Burulma kemikleri: et, kemiğin döndüğü kadar değil eklemden uzaklığı kadar döner; omuz ve bilek bez gibi büzülmez.
 	auto Spread = [&](const FString& Name, const TCHAR* L, int32 From, const FVector& Bone0, double Turned, bool bFromStart)
 	{
@@ -185,7 +326,19 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 		{
 			const FVector U0 = Nodes[La].Joint - Nodes[Ua].Joint, L0 = Nodes[Ha].Joint - Nodes[La].Joint, G0 = Nodes[Mi].Joint - Nodes[Ha].Joint, H0 = FVector::CrossProduct(U0, L0).GetSafeNormal();
 			const double A = U0.Size(), B = L0.Size();
-			FVector PalmTo = Side * -0.80 - Up * 0.45;
+			FVector PalmTo = Side * -0.80 - Up * 0.45, Hinge = AboveOf(Ua).RotateVector(H0), Pw = FVector::CrossProduct(Nodes[In].Joint - Nodes[Ha].Joint, Nodes[Pi].Joint - Nodes[Ha].Joint).GetSafeNormal();
+			if (FVector::DotProduct(Pw, -Side - Up) < 0.0) { Pw = -Pw; }
+			// Kolun boş hali insan kaydındandır; elin işi varsa aşağıda üstüne yazılır.
+			FQuat Qu, Ql, Qh;
+			if (Tw0 > 0.001 && TakeAt(Ua, Qu) && TakeAt(La, Ql) && TakeAt(Ha, Qh))
+			{
+				Blend(Cl, Tw0);
+				UpperTo = FMath::Lerp(UpperTo, Qu.RotateVector(U0.GetSafeNormal()), Tw0).GetSafeNormal();
+				LowerTo = FMath::Lerp(LowerTo, Ql.RotateVector(L0.GetSafeNormal()), Tw0).GetSafeNormal();
+				HandTo = FMath::Lerp(HandTo, Qh.RotateVector(G0.GetSafeNormal()), Tw0).GetSafeNormal();
+				PalmTo = FMath::Lerp(PalmTo, Qh.RotateVector(Pw), Tw0 * (1.0 - Now.Use[k]));
+				Hinge = FMath::Lerp(Hinge, Qu.RotateVector(H0), Tw0);
+			}
 			if (Now.Use[k] > 0.02f)
 			{
 				const double Mix = Now.Use[k];
@@ -193,7 +346,7 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 				const FVector Ist = Goal - Where(Ua), Om = Nodes[Ua].Joint - Nodes[Cl].Joint;
 				const double Far0 = FMath::Clamp((Ist.Size() - (A + B) * 0.72) / 16.0, 0.0, 1.0);
 				const FQuat Ab = AboveOf(Cl);
-				Own[Cl] = FQuat::Slerp(FQuat::Identity, Swing(Om, Ab.UnrotateVector(Ab.RotateVector(Om.GetSafeNormal()) + Ist.GetSafeNormal() * 0.55)), Mix * (0.25 + 0.60 * Far0));
+				Own[Cl] = FQuat::Slerp(Own[Cl], Swing(Om, Ab.UnrotateVector(Ab.RotateVector(Om.GetSafeNormal()) + Ist.GetSafeNormal() * 0.55)), Mix * (0.25 + 0.60 * Far0));
 				const FVector Sh = Where(Ua), Face = Where(Head) + Front * 9.0;
 				FVector Reach = ((Goal - Sh).GetSafeNormal() * 0.75 + Front * 0.45).GetSafeNormal();
 				// Ağza giden el yandan gelir, avuç yüze bakar.
@@ -211,7 +364,7 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 				Missed[k] = static_cast<float>(FMath::Max(0.0, Far - D));
 			}
 			FVector H1 = FVector::CrossProduct(UpperTo, LowerTo);
-			if (H1.Size() < 0.12) { H1 += AboveOf(Ua).RotateVector(H0) * 0.12; }
+			if (H1.Size() < 0.30) { H1 += Hinge * (0.30 - H1.Size()); }      // düz kolda eksen belirsizdir
 			FQuat Inv = AboveOf(Ua).Inverse();
 			Own[Ua] = Bring(U0, H0, Inv.RotateVector(UpperTo), Inv.RotateVector(H1));
 			Spread(TEXT("upperarm"), L, Ua, U0, Twist(Swing(U0, Inv.RotateVector(UpperTo)).Inverse() * Own[Ua], U0), false);
@@ -239,7 +392,7 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 			// Ayak yerde durur, diz öne bükülür: iki kemikli çözüm. Topuk kalkınca bilek parmak ucunun çevresinde yükselir.
 			const FVector Flat = Nodes[Ba].Joint - Nodes[Fo].Joint, Toe = NodQ(Now.Heel[k]).RotateVector(Flat);
 			const FVector Sole = World.InverseTransformPosition(RoomNow.TransformPosition(Now.Foot[k])), HipJ = Where(Th);
-			const FVector Goal = Sole + FVector(0, 0, Nodes[Fo].Joint.Z) + (Flat - Toe);
+			const FVector Goal = Sole + FVector(0, 0, Nodes[Fo].Joint.Z + SoleCm) + (Flat - Toe);
 			const double A = (Nodes[Ca2].Joint - Nodes[Th].Joint).Size(), B = (Nodes[Fo].Joint - Nodes[Ca2].Joint).Size();
 			const FVector To = Goal - HipJ, Line = To.GetSafeNormal();
 			const double D = FMath::Clamp(To.Size(), FMath::Abs(A - B) + 3.0, A + B - 0.4);
@@ -281,6 +434,7 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 					FVector Close = Pn;
 					if (Fi == 4 && Mi >= 0) { Close = (Nodes[Mi].Joint - Nodes[Bone(*N(TEXT("thumb_01")))].Joint).GetSafeNormal() * 0.6 + Pn * 0.8; Close = (Close - Along * FVector::DotProduct(Close, Along)).GetSafeNormal(); }
 					Own[I] = Swing(Along, Along * FMath::Cos(R0) + Close * FMath::Sin(R0));
+					Blend(I, Tw0 * (1.0 - Now.Use[k]));
 				}
 				++Fi;
 			}
@@ -324,7 +478,7 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	Body->MarkRenderDynamicDataDirty();
 }
 
-double AA9CrewBody::HipUp() const { const int32* I = Index.Find(TEXT("pelvis")); return I ? Nodes[*I].Joint.Z : 92.0; }
+double AA9CrewBody::HipUp() const { const int32* I = Index.Find(TEXT("pelvis")); return (I ? Nodes[*I].Joint.Z : 92.0) + SoleCm; }
 
 FString AA9CrewBody::Report() const
 {

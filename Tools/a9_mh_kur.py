@@ -26,7 +26,7 @@ def malzeme(ad,kod,maske=None,**k):
 @adim('Malzemeler')
 def _():
     malzeme('M_MH_Deri',ISIK+'float w=saturate((nl+.42)/1.42);float3 k=float3(pow(w,1.),pow(w,1.16),pow(w,1.28));float3 i=.18+hm*float3(.52,.50,.47)+k*float3(1.02,.96,.88);float s=pow(nh,26.)*.10+pow(1.-nv,4.)*.10;return (T0.rgb*i+s*float3(1.,.95,.88))*.60*Guc')
-    malzeme('M_MH_Kumas',ISIK+'float w=saturate((nl+.15)/1.15);float3 i=.14+hm*float3(.50,.47,.42)+w*float3(1.0,.93,.82);float s=pow(1.-nv,3.)*.05;return (T0.rgb*i+s*float3(.7,.8,1.))*.52*Guc')
+    malzeme('M_MH_Kumas',ISIK+'float w=saturate((nl+.15)/1.15);float3 i=.14+hm*float3(.50,.47,.42)+w*float3(1.0,.93,.82);float s=pow(1.-nv,3.)*.05;return (T0.rgb*i+s*float3(.7,.8,1.))*.52*Guc',two_sided=True)      # kumaşın içi de görünür
     malzeme('M_MH_Goz',ISIK+'n=normalize(Nv);nl=dot(n,l);hm=.5+.5*dot(n,u);float3 i=.20+hm*.45+saturate(nl*.6+.4)*.75;i*=1.-.55*smoothstep(.15,.75,dot(n,u));float s=pow(saturate(dot(n,normalize(l+v))),520.)*2.6+pow(saturate(dot(n,normalize(u*.5+cross(u,v)*.6+v))),900.)*.9;return (T0.rgb*i+s)*.40*Guc')
     malzeme('M_MH_Dis',ISIK+'n=normalize(Nv);float3 i=.10+saturate(dot(n,v))*.75;return T0.rgb*i*.40*Guc')
     malzeme('M_MH_Sac',ISIK+'n=normalize(Nv);float f=M0.b;float3 t=normalize(cross(n,cross(u,n)));float th=dot(t,h);float sp=pow(sqrt(saturate(1.-th*th)),46.);float w=.35+.65*abs(dot(n,l));float3 i=.18+hm*.42+w*.75;return (Renk.rgb*(.65+.7*f)*i+sp*(.05+.10*f)*lerp(Renk.rgb,1.,.35))*.40*Guc',maske=True,two_sided=True,blend_mode=unreal.BlendMode.BLEND_MASKED,opacity_mask_clip_value=.33)

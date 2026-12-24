@@ -1,5 +1,5 @@
 // A9CrewBody.h
-// Gemide görünen mürettebat: tek iskeletli model (Tools/a9_mh_yap.py), hazır animasyon yok. Duruş, süzülme, nefes, bakış, göz kırpma ve ağız her karede hesaplanır.
+// Gemide görünen mürettebat: tek iskeletli model (Tools/a9_mh_yap.py). Ayakta ve otururken gövde, kol ve parmaklar gerçek insan kaydından gelir (Tools/a9_hareket_uret.py); ellerin işi, süzülme, nefes, bakış, göz kırpma ve ağız her karede hesaplanır.
 // Ağırlıksız duruş: kollar önde ve bükük, kalça ve dizler yarı kapalı (NASA'nın Skylab'da ölçtüğü doğal gövde duruşu).
 #pragma once
 
@@ -64,6 +64,15 @@ private:
 	FTransform RoomNow;
 	FA9BodyAct Now;
 	bool bFirst = true;
+	// ---- insan kaydı: her kemiğin T duruşuna göre dönüşü; kişinin kendi kemiklerine Fit ile oturur
+	void FitTake();
+	void TickTake(float Dt, bool bTalking);
+	/** Kemiğin kayıttaki dönüşü (model ekseni). Kayıtta yoksa false. */
+	bool TakeAt(int32 I, FQuat& Out) const;
+	TArray<int32> TakeBone;      // kemik -> kayıttaki sırası
+	TArray<FQuat> Fit;
+	int32 Take = -1, OldTake = -1;
+	float TakeT = 0.f, OldT = 0.f, TakeMix = 1.f, TakeW = 0.f, Walking = 0.f;
 	FVector PalmAt[2] = { FVector::ZeroVector, FVector::ZeroVector };
 	float Missed[2] = { 0.f, 0.f };
 	int32 Person = -1;
