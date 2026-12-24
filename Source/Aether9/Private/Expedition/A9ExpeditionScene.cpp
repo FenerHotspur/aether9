@@ -90,6 +90,22 @@ AA9ExpeditionController::AA9ExpeditionController()
 	Camera->SetUsingAbsoluteRotation(true);
 }
 
+FVector AA9ExpeditionController::SetFire(UMaterialInstanceDynamic* M, double Radius, double Length, double Thin, float Hydrogen, float Power) const
+{
+	// Kutu, alevin en geniş hâlini kapsar (metre); genişleme M_EX_AlevHacim ile aynı formüldür.
+	const double Z = Length * 1.12, R = Radius * 0.92 + Z * FMath::Lerp(0.040, 0.30, Thin) + Thin * Radius * 2.0, W = R * 2.9;
+	const FVector Box(W, W, Z);
+	if (M)
+	{
+		M->SetVectorParameterValue(TEXT("Boy"), FLinearColor(W, W, Z));
+		M->SetVectorParameterValue(TEXT("Mot"), FLinearColor(Radius, Length, Thin));
+		M->SetScalarParameterValue(TEXT("Hid"), Hydrogen);
+		M->SetScalarParameterValue(TEXT("Saat"), FMath::Fmod(Clock, 600.f));
+		M->SetScalarParameterValue(TEXT("Guc"), Power);
+	}
+	return Box;
+}
+
 UStaticMeshComponent* AA9ExpeditionController::AddMesh(const FString& Path, USceneComponent* Parent, const FTransform& T, bool bShadow)
 {
 	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *Asset(Path), nullptr, LOAD_NoWarn | LOAD_Quiet);
@@ -233,10 +249,13 @@ void AA9ExpeditionController::BuildStage()
 		if (UMaterialInterface* B = LoadObject<UMaterialInterface>(nullptr, *Asset(FString(ExRoot) + TEXT("Materials/M_EX_AlevKart")), nullptr, LOAD_NoWarn | LOAD_Quiet)) { M = UMaterialInstanceDynamic::Create(B, this); M->SetScalarParameterValue(TEXT("Tur"), static_cast<float>(i)); K->SetMaterial(0, M); }
 		Cards.Add(K); CardMIDs.Add(M);
 	}
-	Flame = AddMesh(FString(ExRoot) + TEXT("Meshes/SM_EX_AlevRoket"), Stack, FTransform::Identity, false);
-	Plume = AddMesh(FString(ExRoot) + TEXT("Meshes/SM_EX_AlevVakum"), Stack, FTransform::Identity, false);
-	FlameMID = Flame->CreateDynamicMaterialInstance(0);
-	PlumeMID = Plume->CreateDynamicMaterialInstance(0);
+	// Alev bir küpün içinde ışın yürütmeyle çizilir (M_EX_AlevHacim): kenarı, düz kesiği yoktur.
+	UMaterialInterface* Fire = LoadObject<UMaterialInterface>(nullptr, *Asset(FString(ExRoot) + TEXT("Materials/M_EX_AlevHacim")), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!Fire) { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK VARLIK: M_EX_AlevHacim")); }
+	Flame = AddMesh(TEXT("/Engine/BasicShapes/Cube"), Stack, FTransform::Identity, false);
+	Plume = AddMesh(TEXT("/Engine/BasicShapes/Cube"), Stack, FTransform::Identity, false);
+	FlameMID = Flame->CreateDynamicMaterialInstance(0, Fire);
+	PlumeMID = Plume->CreateDynamicMaterialInstance(0, Fire);
 	Flame->SetVisibility(false);
 	Plume->SetVisibility(false);
 	Stack->SetWorldLocation(Stage);
@@ -513,20 +532,18 @@ void AA9ExpeditionController::TickScene(float Dt)
 		if (bFirst)
 		{
 			const double Thin = FMath::Clamp(Sim.EarthAltitude() / 45000.0, 0.0, 1.0);   // ince havada alev genişler
-			Flame->SetRelativeLocation(FVector(0, 0, (-PivotM - 1.0) * 100.0));
-			Flame->SetRelativeScale3D(FVector(1.0 + 2.2 * Thin, 1.0 + 2.2 * Thin, (0.35 + 0.65 * Power) * Flick * (1.0 + 0.5 * Thin)));
-			FlameMID->SetScalarParameterValue(TEXT("Saat"), Clock);
-			FlameMID->SetScalarParameterValue(TEXT("Guc"), Power * FMath::Lerp(0.34f, 0.10f, static_cast<float>(Thin)));
+			const FVector Box = SetFire(FlameMID, 5.0, (150.0 + 90.0 * Thin) * (0.30 + 0.70 * Power), Thin, 0.f, Flick * FMath::Min(Power * 1.6f, 1.f));
+			Flame->SetRelativeLocation(FVector(0, 0, (-PivotM - 0.8 - Box.Z * 0.5) * 100.0));
+			Flame->SetRelativeScale3D(Box);
 		}
 		else
 		{
-			double Z = -6.6, S = 0.55;   // servis modülü memesi
-			if (OnRocket(Phase)) { Z = PartZ[FMath::Clamp(Sim.Stage, 1, 2)] - PivotM - 1.7; S = Sim.Stage == 1 ? 2.4 : 1.4; }
-			else if (Phase == EA9ExPhase::LunarAscent) { Z = -2.0; S = 0.42; }
-			Plume->SetRelativeLocation(FVector(0, 0, Z * 100.0));
-			Plume->SetRelativeScale3D(FVector(S, S, S * Flick));
-			PlumeMID->SetScalarParameterValue(TEXT("Saat"), Clock);
-			PlumeMID->SetScalarParameterValue(TEXT("Guc"), Power * (OnRocket(Phase) ? 1.f : 0.7f));
+			double Z = -6.6, R = 1.0, L = 22.0; float G = 0.45f;   // servis modülü memesi
+			if (OnRocket(Phase)) { Z = PartZ[FMath::Clamp(Sim.Stage, 1, 2)] - PivotM - 1.7; R = Sim.Stage == 1 ? 4.2 : 1.7; L = Sim.Stage == 1 ? 80.0 : 45.0; G = 0.8f; }
+			else if (Phase == EA9ExPhase::LunarAscent) { Z = -2.0; R = 0.5; L = 14.0; }
+			const FVector Box = SetFire(PlumeMID, R, L, 1.0, 1.f, Power * G * Flick);
+			Plume->SetRelativeLocation(FVector(0, 0, (Z - Box.Z * 0.5) * 100.0));
+			Plume->SetRelativeScale3D(Box);
 		}
 
 		if (Phase == EA9ExPhase::Docking && Craft.IsValid() && Pilot.IsValid())
@@ -587,10 +604,9 @@ void AA9ExpeditionController::TickScene(float Dt)
 			UE_LOG(LogA9Expedition, Display, TEXT("[A9] Kademe ayrımı: yüzeyde kalan parça %d, gizlenen gövde aktörü %d"), LeftBehind.Num(), HiddenHull.Num());
 		}
 		Plume->SetVisibility(Lunar.Throttle > 0.0);
-		Plume->SetWorldLocationAndRotation(Craft->GetActorTransform().TransformPosition(CraftHome.InverseTransformPosition(HullBase)) + Craft->GetActorQuat().GetUpVector() * 250.0, Craft->GetActorQuat());
-		Plume->SetWorldScale3D(FVector(0.42));
-		PlumeMID->SetScalarParameterValue(TEXT("Saat"), Clock);
-		PlumeMID->SetScalarParameterValue(TEXT("Guc"), 0.7f);
+		const FVector Box = SetFire(PlumeMID, 0.5, 14.0, 1.0, 1.f, 0.45f);
+		Plume->SetWorldLocationAndRotation(Craft->GetActorTransform().TransformPosition(CraftHome.InverseTransformPosition(HullBase)) + Craft->GetActorQuat().GetUpVector() * (250.0 - Box.Z * 50.0), Craft->GetActorQuat());
+		Plume->SetWorldScale3D(Box);
 	}
 	TickCamera(Dt);
 	if (bSpace) { TickSky(Dt); }
@@ -1170,8 +1186,6 @@ void AA9ExpeditionController::TickCards()
 	};
 	const FVector Tail = Stack->GetComponentLocation() - Up * PivotM * 100.0;
 	const bool bFirst = bCinematic && Phase <= EA9ExPhase::Ascent && Sim.Stage == 0;
-	const double Thin = FMath::Clamp(Alt / 45000.0, 0.0, 1.0), Length = (120.0 + 60.0 * Thin) * (0.3 + 0.7 * P), Wide = 30.0 + 60.0 * Thin;
-	Lay(0, bFirst && P > 0.05f, Tail - Up * (Length * 50.0 + 60.0), Wide, Length, P * FMath::Lerp(0.95f, 0.12f, static_cast<float>(Thin)));
 	// Ses hızı geçişi: genişleyen havada su buharı yoğuşur, omuzda bir an koni belirir.
 	const double Speed = FMath::Sqrt(FMath::Square(O.HorizontalSpeed - 408.0) + FMath::Square(O.VerticalSpeed)), Mach = Speed / FMath::Max(340.0 - 0.0041 * Alt, 295.0);
 	const float Cone = static_cast<float>(FMath::Exp(-FMath::Square((Mach - 1.0) / 0.075)) * FMath::Clamp((12000.0 - Alt) / 3000.0, 0.0, 1.0));

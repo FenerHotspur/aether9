@@ -140,6 +140,8 @@ private:
 	void TickIce(float Dt);
 	/** Alev, buhar konisi ve kıvılcım kartları. */
 	void TickCards();
+	/** Hacimli alevin değerlerini yazar, onu saran kutunun ölçüsünü (metre) döndürür. */
+	FVector SetFire(UMaterialInstanceDynamic* M, double Radius, double Length, double Thin, float Hydrogen, float Power) const;
 	/** Sarsıntı, göz, kabin sesleri, kalp. */
 	void TickRide(float Dt);
 	bool NeedSwitch(const TCHAR* Id, const TCHAR* Title, FLines& Out, float& Timer, int32 OnPosition = 1);

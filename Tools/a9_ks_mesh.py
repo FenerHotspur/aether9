@@ -43,6 +43,8 @@ class P:                                                            # tek örgü
         for i,p in enumerate(me.polygons):
             p.material_index=s.m[i]
             for j in range(len(p.vertices)): l.data[k].uv=s.u[i][j];k+=1
+        if ad!='SM_KS_Kol':                                                    # yuvarlak borular yumuşak gölgelenir (Kol pişmiş ışık taşır, dokunulmaz)
+            b=bmesh.new();b.from_mesh(me);bmesh.ops.remove_doubles(b,verts=b.verts,dist=.0004);b.to_mesh(me);b.free();[setattr(q,'use_smooth',True) for q in me.polygons];me.set_sharp_from_angle(angle=.62)
         o=bpy.data.objects.new(ad,me);bpy.context.scene.collection.objects.link(o);PARCA[ad]=o
         for q in bpy.context.selected_objects: q.select_set(False)
         o.select_set(True);bpy.context.view_layer.objects.active=o

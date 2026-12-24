@@ -36,7 +36,7 @@ def _():
     # Yürüyüş parçaları (Tools/a9_ks_mesh.py)
     [yuzey_doku(n,1024) for n in('kapitone','boyali_panel','kokpit_boya','fircali_aluminyum','buzlu_metal')];BM=unreal.BlendMode
     ED_K='/Game/Aether9/EarthSide/';KP=lambda b,k,x='':EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/%s,gx/%s,gy/%s).rgb;%sreturn %s;'%(b,b,b,x,k)
-    dunya2('M_ED_BuzBoru',KP('100.','t*float3(1.35,1.42,1.5)'),T['buzlu_metalC'],0.,'.55')
+    dunya2('M_ED_BuzBoru',KP('46.','(t*float3(.92,.97,1.03)+.05)*lerp(.62,1.,smoothstep(.30,.62,q.b(lp*.035)))*lerp(.80,1.,saturate(nw.z*.5+.5))'),T['buzlu_metalC'],0.,'.55')
     dunya2('M_ED_Etiket','return Y.Sample(View.MaterialTextureBilinearClampedSampler,uv).rgb*.85;',T['etiketler'],0.,'.45')
     # oda içi: gök ve projektör girmez; tavan panellerinin dolgusu sabittir
     x=iceri(P+'Kaynak_Varliklar/EarthSide/Yuruyus/T_KS_Isik.png','Textures','T_KS_Isik')          # önceden hesaplanmış ışık (a9_ks_pisir.py): karekök, aralık 3
@@ -65,11 +65,11 @@ def _():
     m=Mat_('M_ED_TelTavan','Materials',two_sided=True,blend_mode=BM.BLEND_MASKED);lp=m.n('LocalPosition');m.cik(m.n('Constant3Vector',constant=unreal.LinearColor(.12,.12,.12,1)),'MP_BASE_COLOR');m.cik(m.h('float2 g=abs(frac(lp.xy/9.)-.5)*2.;return step(.93,max(g.x,g.y));',M1,lp=lp),'MP_OPACITY_MASK');m.bit()
     yuzey_doku('eski_boya',1024);AKT='float ak=q.n(float3(dot(lp.xy,float2(.11,.13)),lp.z*.005,3.));float ku=q.b(lp*.01);'
     dunya2('M_ED_OdaDis',KP('140.','t*float3(1.,.96,.88)*lerp(1.,.55,smoothstep(.55,.82,ak)*.7)*(.72+.45*ku)',AKT),T['eski_boyaC'],0.,'.6')
-    for ad_,rk_,me_ in(('M_ED_Gri','t*(.70+.45*ku)*lerp(1.,.6,smoothstep(.6,.85,ak)*.6)',.45),):
-        dunya2('M_ED_GriYakin',KP('52.',rk_,AKT),T['galvanizC'],me_,'.5')
+    for ad_,rk_,me_ in(('M_ED_Gri','lerp(.30,t,.55)*(.66+.45*ku)*lerp(1.,.55,smoothstep(.6,.85,ak)*.6)',.45),):
+        dunya2('M_ED_GriYakin',KP('19.',rk_,AKT),T['galvanizC'],me_,'.5')
     # izler: beyaz zeminli resim, altındaki yüzeyi çarpar
     m=Mat_('M_ED_Iz','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=BM.BLEND_MODULATE);uv=m.n('TextureCoordinate')
-    m.cik(m.h('float3 t=Y.Sample(View.MaterialTextureBilinearClampedSampler,uv).rgb;return lerp(t,1.,smoothstep(.90,.985,min(t.r,min(t.g,t.b))));',uv=uv,Y=m.n('TextureObject',texture=T['kule_izleri'],sampler_type=SLC)),'MP_EMISSIVE_COLOR');m.bit()
+    m.cik(m.h('float3 t=Y.Sample(View.MaterialTextureBilinearClampedSampler,uv).rgb;t=lerp(t,1.,smoothstep(.90,.985,min(t.r,min(t.g,t.b))));return lerp(1.,t,.62);',uv=uv,Y=m.n('TextureObject',texture=T['kule_izleri'],sampler_type=SLC)),'MP_EMISSIVE_COLOR');m.bit()
     exec('def modeller('+S.split('def modeller(')[1].split('@adim(')[0],H);H['modeller'](P+'Kaynak_Varliklar/EarthSide/Yuruyus/','M_','ED_')
     R['mesh']=H['R']['mesh']
     for ad_ in('SM_KS_Kol','SM_KS_Rampa','SM_KS_Kabin'):               # yakından görülen parçalar: eskimiş boya ve galvaniz

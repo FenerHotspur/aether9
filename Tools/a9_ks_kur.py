@@ -9,7 +9,7 @@ _e=_oku('a9_er_kur.py');exec(_e.split("@adim('Dokular')")[0]);exec('def tx('+_e.
 _e=_oku('a9_ex_kur.py');exec(_e.split('def modeller(')[0]);dunya('M_ED_Buz','return float3(.80,.86,.92)*(.7+.4*q.n(lp*.2));',0.,'.45')
 x=eal.load_asset(G+'Materials/M_ED_Buz');x.set_editor_property('used_with_instanced_static_meshes',True);mel.recompile_material(x);eal.save_loaded_asset(x)
 # 3. Duman kartı
-G=EX;_d=_e.split('# duman / buhar kartı')[1].split('\n',1)[1].split('    # göktaşı')[0]
+G=EX;_d='    # '+_e.split('# hacimli alev')[1].split('    # göktaşı')[0]
 @adim('Duman')
 def _(): exec('def f():\n'+_d+'\nf()',globals())
 @adim('Goz')
