@@ -128,6 +128,10 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() bool bRobots = false;
 	UPROPERTY() int32 NextCrate = 1;
 	UPROPERTY() int32 Flights = 0;
+	/** Son uykudan beri uyanık geçen üs saati; uyku yalnız yorgunken ve bir gecelik. */
+	UPROPERTY() float Awake = 5.f;
+	/** Oyuncu başka görevde uçarken üste geçen, henüz işlenmemiş saatler. */
+	UPROPERTY() float AwayHours = 0.f;
 	UPROPERTY() int32 Events = 0;
 	UPROPERTY() int32 Repairs = 0;
 	UPROPERTY() float NextFault = 150.f;

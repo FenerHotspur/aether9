@@ -3839,7 +3839,12 @@ Base Log	Baselog
 Operation Dark Horizon	Operation Dark Horizon
 Authorized	Godkendt
 Locked, # of #	Låst, # af #
-Rest until something happens	Hvil, til der sker noget
+Sleep one night	Sov én nat
+You are tired	Du er træt
+Not tired yet	Ikke træt endnu
+Good morning. A new day at the base	Godmorgen. En ny dag på basen
+You are not tired yet. Work, drive or fly a mission: the base goes on building	Du er ikke træt endnu. Arbejd, kør, eller flyv en mission: basen bygger videre
+Nothing waits for you here. Fly a mission or sleep	Intet venter på dig her. Flyv en mission, eller sov
 Time runs fast	Tiden går hurtigt
 *: done	*: klaret
 *: layer # of #	*: lag # af #
@@ -4165,13 +4170,13 @@ Test * at its panel	Prøv * ved panelet
 Run a cable from POWER-03 to *	Træk et kabel fra POWER-03 til *
 POWER-03 must work before other buildings get a cable	POWER-03 skal køre, før andre bygninger får kabel
 Bring the equipment into *	Sæt udstyret ind i *
-The robots are on their way. Rest until they arrive	Robotterne er på vej. Hvil, til de kommer
+The robots are on their way. Sleep, or fly a mission until they arrive	Robotterne er på vej. Sov, eller flyv en mission, til de kommer
 Order a Hauler with the construction robots	Bestil en Hauler med byggerobotterne
 * waits for: *	* venter på en leverance
 Choose a place for *	Vælg en plads til *
 All ten buildings work. Build up stores and science for the last stage	Alle ti bygninger kører. Fyld lagrene, og saml videnskab til det sidste trin
 All ten buildings work. The settlement is yours to look after	Alle ti bygninger kører. Bosættelsen er din at passe på
-* is being printed. Rest, or look around	* bliver printet. Hvil, eller se dig om
+* is being printed. Fly a mission, drive or sleep	* bliver printet. Flyv en mission, kør en tur, eller sov
 This plain is yours. Press B for the base board	Sletten er din. Tryk B for basetavlen
 Welcome back to the base	Velkommen tilbage til basen
 No ground data here	Ingen data om jorden her

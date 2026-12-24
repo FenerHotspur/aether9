@@ -369,7 +369,7 @@ void AA9BaseSite::FillPanel()
 		Add(TEXT("Base Log"), TEXT(""), true, static_cast<int32>(EPanel::Log));
 		Add(TEXT("Operation Dark Horizon"), A9LunarMemory::Get().Horizon.bAuthorized ? FString(TEXT("Authorized")) : FString::Printf(TEXT("Locked, %d of %d"), A9Horizon::Met(A9LunarMemory::Get()), A9Horizon::Count), true, static_cast<int32>(EPanel::Horizon));
 		Add(TEXT("Project Ares Gate"), TEXT("From the Moon to Mars"), true, static_cast<int32>(EPanel::Ares));
-		Add(TEXT("Rest until something happens"), TEXT("Time runs fast"), !(bShip && !bShipDown), 100);
+		Add(TEXT("Sleep one night"), A9Save::IsTest() || B.Awake >= 10.f ? TEXT("You are tired") : TEXT("Not tired yet"), !(bShip && !bShipDown), 100);
 		S.Add(TEXT("#Next step"));
 		S.Add(A9Base::NextStep(B));
 		S.Add(TEXT(""));

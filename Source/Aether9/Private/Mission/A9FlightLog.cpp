@@ -2,6 +2,7 @@
 
 #include "Mission/A9FlightLog.h"
 
+#include "Living/A9LunarMemory.h"
 #include "Save/A9SaveStore.h"
 
 namespace
@@ -17,6 +18,8 @@ void A9FlightLog::Add(const FA9FlightLogEntry& Entry)
 	Save->Entries.Add(Entry);
 	if (Save->Entries.Num() > 50) { Save->Entries.RemoveAt(0, Save->Entries.Num() - 50); }
 	A9Save::Touch(EA9SaveCat::Career);
+	// Uçulan her görev Ay üssüne üç gün kazandırır (en çok on gün birikir); üs bunu oyuncu dönünce işler.
+	if (FA9BaseRecord& Base = A9LunarMemory::Get().Base; Base.bFounded) { Base.AwayHours = FMath::Min(Base.AwayHours + 72.f, 240.f); A9LunarMemory::Save(); }
 	UE_LOG(LogTemp, Display, TEXT("[A9] Uçuş günlüğü: %d kayıt"), Save->Entries.Num());
 }
 

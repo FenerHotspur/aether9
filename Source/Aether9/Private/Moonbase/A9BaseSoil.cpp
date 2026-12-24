@@ -285,10 +285,11 @@ void AA9BaseSite::RaiseHills()
 	const double T0 = FPlatformTime::Seconds();
 	FRandomStream Rng(4242);
 	constexpr int32 Around = 120, Out = 30;
-	for (int32 Try = 0; Try < 140 && Hills.Num() < 7; ++Try)
+	for (int32 Try = 0; Try < 260 && Hills.Num() < 9; ++Try)
 	{
-		const double R = Rng.FRandRange(850.0, Hills.Num() < 3 ? 1650.0 : 1200.0);
-		const FVector At = Centre + FRotator(0.0, Rng.FRandRange(0.0, 360.0), 0.0).Vector() * Rng.FRandRange(2300.0, 7200.0);
+		const bool bGiant = Hills.Num() < 3 && Try < 90;                       // önce ufku kapatan üç büyük tepe, sonra yapıların arasına küçükler
+		const double R = bGiant ? Rng.FRandRange(1500.0, 2300.0) : Rng.FRandRange(750.0, 1200.0);
+		const FVector At = Centre + FRotator(0.0, Rng.FRandRange(0.0, 360.0), 0.0).Vector() * (bGiant ? Rng.FRandRange(4200.0, 6800.0) : Rng.FRandRange(1700.0, 5000.0));
 		bool bFree = Clearance(At, -1) > R + 250.0;
 		for (int32 q = 0; q < 8 && bFree; ++q) { bFree = Clearance(At + FRotator(0.0, q * 45.0, 0.0).Vector() * R, -1) > 200.0; }
 		for (const TPair<FVector, double>& H : Hills) { bFree &= FVector::Dist2D(H.Key, At) > (H.Value + R) * 0.85; }
@@ -331,4 +332,5 @@ void AA9BaseSite::RaiseHills()
 		}
 	}
 	UE_LOG(LogA9Soil, Display, TEXT("[A9] Kazı tepeleri: %d adet, %.0f ms"), Hills.Num(), (FPlatformTime::Seconds() - T0) * 1000.0);
+	for (const TPair<FVector, double>& H : Hills) { const FVector D = H.Key - Centre; UE_LOG(LogA9Soil, Display, TEXT("[A9]   tepe: %.0f m, yön %.0f, yarıçap %.0f m"), D.Size2D() * 0.01, D.Rotation().Yaw, H.Value * 0.01); }
 }

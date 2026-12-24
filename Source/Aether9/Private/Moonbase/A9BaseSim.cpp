@@ -705,7 +705,7 @@ FString A9Base::NextStep(const FA9BaseRecord& B)
 		if (S == EA9BuildState::Fitted) { return Running(B, EA9Building::Power) ? FString::Printf(TEXT("Run a cable from POWER-03 to %s"), Code) : FString(TEXT("POWER-03 must work before other buildings get a cable")); }
 		if (S == EA9BuildState::Shell && CanUnpack(B, i).IsEmpty()) { return FString::Printf(TEXT("Bring the equipment into %s"), Code); }
 	}
-	if (!B.bRobots) { return bFlying ? TEXT("The robots are on their way. Rest until they arrive") : TEXT("Order a Hauler with the construction robots"); }
+	if (!B.bRobots) { return bFlying ? TEXT("The robots are on their way. Sleep, or fly a mission until they arrive") : TEXT("Order a Hauler with the construction robots"); }
 	for (int32 i = 0; i < B.Buildings.Num(); ++i) { if (B.Buildings[i].State == static_cast<uint8>(EA9BuildState::Shell) && !bFlying) { return FString::Printf(TEXT("%s waits for: %s"), Buildings()[i].Code, Items()[Buildings()[i].Module].Name); } }
 	const int32 Job = PrintJob(B);
 	if (Job < 0)
@@ -715,7 +715,7 @@ FString A9Base::NextStep(const FA9BaseRecord& B)
 	}
 	if (Phase(B) > 3 && Stage(B) == 5) { return TEXT("All ten buildings work. Build up stores and science for the last stage"); }
 	if (Phase(B) > 3) { return TEXT("All ten buildings work. The settlement is yours to look after"); }
-	return Job >= 0 ? FString::Printf(TEXT("%s is being printed. Rest, or look around"), Buildings()[Job].Code) : FString(TEXT("Rest until something happens"));
+	return Job >= 0 ? FString::Printf(TEXT("%s is being printed. Fly a mission, drive or sleep"), Buildings()[Job].Code) : FString(TEXT("Nothing waits for you here. Fly a mission or sleep"));
 }
 
 bool A9Base::SelfTest(FString& Out)

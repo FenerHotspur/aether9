@@ -39,7 +39,12 @@ Authorized|Godkendt|Onaylandı
 Locked, # of #|Låst, # af #|Kilitli, # / #
 Project Ares Gate|Projekt Ares Gate|Ares Gate Projesi
 From the Moon to Mars|Fra Månen til Mars|Ay'dan Mars'a
-Rest until something happens|Hvil, til der sker noget|Bir şey olana kadar dinlen
+Sleep one night|Sov én nat|Bir gece uyu
+You are tired|Du er træt|Yorgunsun
+Not tired yet|Ikke træt endnu|Henüz yorgun değilsin
+Good morning. A new day at the base|Godmorgen. En ny dag på basen|Günaydın. Üste yeni bir gün
+You are not tired yet. Work, drive or fly a mission: the base goes on building|Du er ikke træt endnu. Arbejd, kør, eller flyv en mission: basen bygger videre|Henüz yorgun değilsin. Çalış, araba sür ya da görev uç: üs kurulmaya devam eder
+Nothing waits for you here. Fly a mission or sleep|Intet venter på dig her. Flyv en mission, eller sov|Burada seni bekleyen iş yok. Görev uç ya da uyu
 Time runs fast|Tiden går hurtigt|Zaman hızlı akar
 Next step|Næste skridt|Sıradaki adım
 This stage|Dette trin|Bu aşama
@@ -380,13 +385,13 @@ Test * at its panel|Prøv * ved panelet|Panelinden dene: *
 Run a cable from POWER-03 to *|Træk et kabel fra POWER-03 til *|POWER-03'ten kablo çek: *
 POWER-03 must work before other buildings get a cable|POWER-03 skal køre, før andre bygninger får kabel|Öbür yapılara kablo için önce POWER-03 çalışmalı
 Bring the equipment into *|Sæt udstyret ind i *|Donanımı içeri al: *
-The robots are on their way. Rest until they arrive|Robotterne er på vej. Hvil, til de kommer|Robotlar yolda. Gelene kadar dinlen
+The robots are on their way. Sleep, or fly a mission until they arrive|Robotterne er på vej. Sov, eller flyv en mission, til de kommer|Robotlar yolda. Gelene kadar uyu ya da görev uç
 Order a Hauler with the construction robots|Bestil en Hauler med byggerobotterne|İnşaat robotlarıyla bir Hauler iste
 * waits for: *|* venter på en leverance|* teslimat bekliyor
 Choose a place for *|Vælg en plads til *|Yer seç: *
 All ten buildings work. Build up stores and science for the last stage|Alle ti bygninger kører. Fyld lagrene, og saml videnskab til det sidste trin|On yapının hepsi çalışıyor. Son aşama için stok ve bilim biriktir
 All ten buildings work. The settlement is yours to look after|Alle ti bygninger kører. Bosættelsen er din at passe på|On yapının hepsi çalışıyor. Yerleşim sana emanet
-* is being printed. Rest, or look around|* bliver printet. Hvil, eller se dig om|* basılıyor. Dinlen ya da çevreni gez
+* is being printed. Fly a mission, drive or sleep|* bliver printet. Flyv en mission, kør en tur, eller sov|* basılıyor. Görev uç, araba sür ya da uyu
 This plain is yours. Press B for the base board|Sletten er din. Tryk B for basetavlen|Bu ova senin. Üs panosu için B
 Welcome back to the base|Velkommen tilbage til basen|Üsse yeniden hoş geldin
 No ground data here|Ingen data om jorden her|Burada zemin verisi yok

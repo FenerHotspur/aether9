@@ -230,6 +230,7 @@ private:
 	TArray<int32> RowParam;
 	float RepeatIn = 0.f;
 	bool bResting = false;
+	float SleepLeft = 0.f;
 	float RestAngle = 0.f, ViewHold = 0.f;
 	FString NoticeText;
 	float NoticeLeft = 0.f, SaveIn = 30.f, Clock = 0.f;

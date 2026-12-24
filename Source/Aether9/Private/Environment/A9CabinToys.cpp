@@ -138,15 +138,18 @@ bool UA9CabinToys::Build()
 		C->RegisterComponent();
 		return C;
 	};
-	// Komutanın aile fotoğrafları (1957): sol üstteki eğik boyalı metale bantlı. Kenar metalin 1 mm önündedir.
-	if (UStaticMesh* Photo = Load(TEXT("SM_IM_Foto")))
+	// Komutanın aile fotoğrafları (1957). Gülen kare başın sol üstünde, sigortaların yanındaki boş metalde; poz verdikleri kare soldaki duvarda, hep göz ucunda.
+	auto Photo = [&](const TCHAR* Name, const FVector& At, const FVector& Out)
 	{
-		UStaticMeshComponent* C = Make(Photo);
-		const FVector Right(1, 0, 0), Out(0, UE_DOUBLE_INV_SQRT_2, -UE_DOUBLE_INV_SQRT_2), Up(0, UE_DOUBLE_INV_SQRT_2, UE_DOUBLE_INV_SQRT_2);
-		C->SetRelativeLocationAndRotation(FVector(97.0, -62.3, 529.0) + Out * 0.1, FMatrix(Right, Out, Up, FVector::ZeroVector).ToQuat());
+		UStaticMesh* M = Load(Name);
+		if (!M) { UE_LOG(LogA9Toys, Warning, TEXT("[A9] EKSIK VARLIK: %s"), Name); return; }
+		const FVector Up = (FVector::UpVector - Out * Out.Z).GetSafeNormal(), Right = FVector::CrossProduct(Out, Up);
+		UStaticMeshComponent* C = Make(M);
+		C->SetRelativeLocationAndRotation(At + Out * 0.1, FMatrix(Right, Out, Up, FVector::ZeroVector).ToQuat());
 		C->SetVisibility(true);
-	}
-	else { UE_LOG(LogA9Toys, Warning, TEXT("[A9] EKSIK VARLIK: SM_IM_Foto")); }
+	};
+	Photo(TEXT("SM_IM_Foto_A"), FVector(91.0, -54.6, 536.8), FVector(0, UE_DOUBLE_INV_SQRT_2, -UE_DOUBLE_INV_SQRT_2));
+	Photo(TEXT("SM_IM_Foto_B"), FVector(131.5, -92.0, 484.0), FVector(-0.7357, 0.6773, 0.0).GetSafeNormal());
 	Toys.SetNum(UE_ARRAY_COUNT(Kinds));
 	for (int32 i = 0; i < Toys.Num(); ++i)
 	{

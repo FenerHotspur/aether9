@@ -3839,7 +3839,12 @@ Base Log	Üs günlüğü
 Operation Dark Horizon	Dark Horizon Harekâtı
 Authorized	Onaylandı
 Locked, # of #	Kilitli, # / #
-Rest until something happens	Bir şey olana kadar dinlen
+Sleep one night	Bir gece uyu
+You are tired	Yorgunsun
+Not tired yet	Henüz yorgun değilsin
+Good morning. A new day at the base	Günaydın. Üste yeni bir gün
+You are not tired yet. Work, drive or fly a mission: the base goes on building	Henüz yorgun değilsin. Çalış, araba sür ya da görev uç: üs kurulmaya devam eder
+Nothing waits for you here. Fly a mission or sleep	Burada seni bekleyen iş yok. Görev uç ya da uyu
 Time runs fast	Zaman hızlı akar
 *: done	*: tamam
 *: layer # of #	*: katman # / #
@@ -4165,13 +4170,13 @@ Test * at its panel	Panelinden dene: *
 Run a cable from POWER-03 to *	POWER-03'ten kablo çek: *
 POWER-03 must work before other buildings get a cable	Öbür yapılara kablo için önce POWER-03 çalışmalı
 Bring the equipment into *	Donanımı içeri al: *
-The robots are on their way. Rest until they arrive	Robotlar yolda. Gelene kadar dinlen
+The robots are on their way. Sleep, or fly a mission until they arrive	Robotlar yolda. Gelene kadar uyu ya da görev uç
 Order a Hauler with the construction robots	İnşaat robotlarıyla bir Hauler iste
 * waits for: *	* teslimat bekliyor
 Choose a place for *	Yer seç: *
 All ten buildings work. Build up stores and science for the last stage	On yapının hepsi çalışıyor. Son aşama için stok ve bilim biriktir
 All ten buildings work. The settlement is yours to look after	On yapının hepsi çalışıyor. Yerleşim sana emanet
-* is being printed. Rest, or look around	* basılıyor. Dinlen ya da çevreni gez
+* is being printed. Fly a mission, drive or sleep	* basılıyor. Görev uç, araba sür ya da uyu
 This plain is yours. Press B for the base board	Bu ova senin. Üs panosu için B
 Welcome back to the base	Üsse yeniden hoş geldin
 No ground data here	Burada zemin verisi yok

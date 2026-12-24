@@ -44,7 +44,7 @@ def _():
 def _():
     global G
     G='/Game/Aether9/Moonbase/'
-    for ad,kod in(('M_MB_Set','float a=q.b(lp*.022),b=q.n(lp*.30),d=q.n(lp*1.7),e=q.n(lp*5.5);float3 c=lerp(float3(.098,.095,.090),float3(.165,.160,.151),a*.45+b*.30+d*.25);float cak=smoothstep(.74,.80,q.n(lp*.55+7.)*.6+d*.4);c=lerp(c,c*(.55+.9*e),cak*.8);c*=.90+.20*e;return c;'),
+    for ad,kod in(('M_MB_Set','float a=q.b(lp*.022),b=q.n(lp*.30),d=q.n(lp*1.7),e=q.n(lp*5.5);float3 c=lerp(float3(.062,.060,.056),float3(.122,.118,.110),a*.45+b*.30+d*.25);float cak=smoothstep(.66,.72,q.n(lp*.55+7.)*.6+d*.4);c=lerp(c,c*(.45+1.3*e),cak*.9);float kr=smoothstep(.72,.75,q.n(lp*.21+13.)*.7+e*.3);c=lerp(c,float3(.16,.155,.145)*(.6+.7*d),kr*.8);c*=.80+.40*e;return c;'),
                   ('M_MB_Kaya','float a=q.b(lp*.06),b=q.n(lp*.45),d=q.n(lp*2.6);float3 c=lerp(float3(.105,.102,.098),float3(.235,.228,.215),a*.5+b*.3+d*.2);c=lerp(c,float3(.33,.32,.30),smoothstep(.80,.86,d)*.5);float t=saturate(nw.z*1.1-.25)*(.5+.7*a);return lerp(c,float3(.130,.126,.119),saturate(t)*.8);')):
         m=Mat(ad,'Materials');m.m.set_editor_property('used_with_instanced_static_meshes',True);g=dict(lp=m.n('LocalPosition'),nw=m.n('VertexNormalWS'))
         m.cik(m.h(GUR+kod,**g),'MP_BASE_COLOR');m.cik(m.n('Constant',r=.97),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.15),'MP_SPECULAR');m.bit()

@@ -15,6 +15,7 @@ def _():
 
     # bantsız kalkık köşe hafifçe kıpırdar
     d=m.h('float w=saturate((p.y-.42)/.9);return float3(0.,w*(.10*sin(t*1.27)+.05*sin(t*2.9+1.)),0.);',p=lp,t=m.n('Time'));w=m.n('Transform',transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL,transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD);mel.connect_material_expressions(d,'',w,'');m.cik(w,'MP_WORLD_POSITION_OFFSET');m.bit()
-    x=iceri(K+'SM_IM_Foto.fbx','Meshes','SM_IM_Foto');ns=x.get_editor_property('nanite_settings');ns.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',ns);x.set_material(0,eal.load_asset(G+'Materials/M_IM_Foto'))
-    eal.save_loaded_asset(x);bb=x.get_bounding_box();R['mesh'].append([x.get_num_triangles(0),str(bb.min),str(bb.max)])
+    for ad in ('SM_IM_Foto_A','SM_IM_Foto_B'):
+        x=iceri(K+ad+'.fbx','Meshes',ad);ns=x.get_editor_property('nanite_settings');ns.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',ns);x.set_material(0,eal.load_asset(G+'Materials/M_IM_Foto'))
+        eal.save_loaded_asset(x);R['mesh'].append([ad,x.get_num_triangles(0)])
 R['bitti']=True;kaydet()

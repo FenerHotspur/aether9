@@ -10,6 +10,8 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Living/A9LunarRover.h"
 #include "Moonbase/A9CrewMember.h"
+#include "UI/A9Tablet.h"
+#include "Semiotic/A9Semiotic.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SkyLightComponent.h"
@@ -48,7 +50,7 @@ namespace
 	const TCHAR* const MeshRoot = TEXT("/Game/Aether9/Moonbase/Meshes/");
 	const TCHAR* const ShortName[A9Base::N] = { TEXT("HAB"), TEXT("SCI"), TEXT("POWER"), TEXT("ISRU"), TEXT("GARAGE"), TEXT("COMMS"), TEXT("MED"), TEXT("GREEN"), TEXT("STORAGE"), TEXT("LANDING") };
 	constexpr double ArmLen = 520.0, FloorZ = 30.0, LockLen = 230.0;
-	constexpr float NormalRate = 1.f / 60.f, RestRate = 2.f;       // üs saati / gerçek saniye
+	constexpr float NormalRate = 1.f / 60.f, RestRate = 2.f, TiredHours = 10.f;       // üs saati / gerçek saniye
 	constexpr float TestSeconds = 9.f, LockSeconds = 4.f;
 
 	TAutoConsoleVariable<int32> CVarBasePilot(TEXT("a9.UsPilot"), 0, TEXT("Test: üssü baştan sona kuran pilot."));
@@ -243,6 +245,17 @@ void AA9BaseSite::Begin(AA9SurfaceAstronaut* InWho, const FVector& InLander)
 	{
 		Board = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
 		if (Board) { Board->SetVisibility(ESlateVisibility::HitTestInvisible); Board->AddToViewport(9); }
+	}
+	// Sen başka görevdeyken üs çalıştı: basım ilerledi, kargo yola çıktı. İniş aşamasında durur, onu gözünle görürsün.
+	if (B.AwayHours > 0.f)
+	{
+		TArray<FString> While;
+		const float Gone = B.AwayHours;
+		B.AwayHours = 0.f;
+		if (B.bFounded) { A9Base::Tick(B, Gone, While); B.Awake = 5.f; for (const FString& E : While) { UA9TabletSubsystem::Heard(this, TEXT("NOTE"), E); } }
+		UE_LOG(LogA9BaseSite, Display, TEXT("[A9] Üs: sen uçarken %.0f saat geçti, %d olay"), Gone, While.Num());
+		for (int32 i = 0; i < A9Base::N; ++i) { BuildVisual(i); }
+		Save(true);
 	}
 	Tell(B.Flights == 0 ? TEXT("This plain is yours. Press B for the base board") : TEXT("Welcome back to the base"), 8.f);
 	UE_LOG(LogA9BaseSite, Display, TEXT("[A9] Üs açıldı: %.0f sa, %d yapı çalışıyor, %d kasa"), B.Hours, A9Base::RunningCount(B), B.Crates.Num());
@@ -1019,7 +1032,17 @@ FString AA9BaseSite::GoalText(FVector& Where, bool& bHere) const
 void AA9BaseSite::SetResting(bool bOn)
 {
 	if (bOn == bResting || (bOn && (bShip && !bShipDown))) { return; }
+	// Uyku ileri sarma tuşu değildir: yalnız yorgunken, bir seferde bir gece. Bekleyen iş, uçulan görevlerle ilerler (A9Base::Away).
+	const bool bFreeRest = A9Save::IsTest() || CVarBasePilot.GetValueOnGameThread() != 0;
+	if (bOn && !bFreeRest && Rec().Awake < TiredHours)
+	{
+		OpenPanel(EPanel::Closed);
+		A9Semiotic::Play(this, EA9Tone::Refused);
+		Tell(TEXT("You are not tired yet. Work, drive or fly a mission: the base goes on building"), 7.f);
+		return;
+	}
 	bResting = bOn;
+	SleepLeft = bFreeRest ? 1.0e9f : FMath::Clamp(static_cast<float>(A9LunarMemory::Get().Health.SleepHours), 5.f, 10.f);
 	RestAngle = 0.f;
 	if (bOn) { OpenPanel(EPanel::Closed); PlanFor = -1; }
 	else { ShowView(false, FVector::ZeroVector, FVector::ZeroVector); Save(true); }
@@ -1245,6 +1268,8 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	TArray<FString> Events;
 	const bool bDescending = bShip && !bShipDown;
 	if (!bDescending) { A9Base::Tick(B, Dt * (bResting ? RestRate : NormalRate), Events); }
+	if (bResting) { SleepLeft -= Dt * RestRate; B.Awake = 0.f; if (SleepLeft <= 0.f) { SetResting(false); Tell(TEXT("Good morning. A new day at the base"), 6.f); } }
+	else if (!bDescending) { B.Awake += Dt * NormalRate; }
 	TickSun(Dt);
 	if (!bDescending) { TickHealth(Dt * (bResting ? RestRate : NormalRate)); }
 	if (A9Horizon::Authorize(A9LunarMemory::Get())) { Tell(TEXT("OPERATION DARK HORIZON   AUTHORIZED"), 14.f); Sound(TEXT("SW_EX_Bip"), 0.7f); Save(true); UE_LOG(LogTemp, Display, TEXT("[A9] Dark Horizon yetkisi verildi")); }
