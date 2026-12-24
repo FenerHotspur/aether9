@@ -28,7 +28,7 @@ class M:
             k='on' if a==0 and n.x<0 else ('yan' if a<2 else 'ust');R=yuz.get(k)
             if a==0 and n.x<0: u=1-u if 0 else u
             if a==1 and n.y<0: u=1-u
-            if R is None: return s.renk(KREM)(p,n)
+            if R is None: return s.renk(yuz.get('rk',KREM))(p,n)
             return ((R[0]+1.5+u*(R[2]-3))/1024,1-(R[1]+1.5+(1-v)*(R[3]-3))/1024)
         s.ekle(b,f)
     def sil(s,a,c,r,r2=None,rk=CELIK,n=18,tirtik=0,uv=None):

@@ -3,7 +3,7 @@ import unreal
 _p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_e=open(_p+'Tools/a9_ex_kur.py',encoding='utf-8').read()
 exec(_e.split("@adim('Dunya malzemeleri')")[0])
 def kaydet(): json.dump(R,open(P+'Saved/A9_AL_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
-PE='*ResolvedView.OneOverPreExposure';G='/Game/Aether9/Moonbase/';K=P+'Kaynak_Varliklar/Alet/';M1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;AD=('Osiloskop','Dozimetre','Kartus','Telsiz','Tablet','Tup','Bilgisayar','Yasam','Kapi')
+PE='*ResolvedView.OneOverPreExposure';G='/Game/Aether9/Moonbase/';K=P+'Kaynak_Varliklar/Alet/';M1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;AD=('Osiloskop','Dozimetre','Kartus','Telsiz','Tablet','Tup','Bilgisayar','Yasam','Kapi','Dolap','Yemek','Bitki','Medikal','Sandik')
 @adim('Esya malzemeleri')
 def _():
     for a in AD:
@@ -14,7 +14,7 @@ def _():
 float3 r=B.SampleGrad(BSampler,p/1024.,ddx(uv),ddy(uv)).rgb*.92;float2 g=(uv*1024.-float2(74.,403.))/float2(200./12.,57./3.);if(all(g>0.)&&g.x<12.&&g.y<3.){float2 h=floor(g);float n=frac(sin(dot(h,float2(12.9,78.2))+floor(T*(.35+.5*frac(h.x*.37+h.y*.61)))*3.7)*43758.5);r*=lerp(.30,1.25,step(.42,n));}return r;''',uv=m.n('TextureCoordinate'),T=m.n('Time'),B=m.n('TextureObjectParameter',parameter_name='Renk',texture=t));m.cik(c,'MP_BASE_COLOR');m.cik(s,'MP_METALLIC','A')
         m.cik(m.h('float l=dot(c,float3(.3,.59,.11));return clamp(.62-.22*l-.18*a,.25,.9);',M1,c=s,a=m.h('return 0.;',M1)),'MP_ROUGHNESS')
         # Seyir odasının pişmiş ışığı bu eşyalara kabaca üstten gelir; başka yerde Guc sıfırdır, yalnız gerçek ışıklar aydınlatır.
-        m.cik(m.h('return c*(1.05+.55*n.z)*float3(1.,.965,.91)*Guc*Olcek'+PE+';',c=c,n=n,Guc=m.sp('Guc',0),Olcek=m.sp('Olcek',.40)),'MP_EMISSIVE_COLOR');m.bit()
+        m.cik(m.h('return c*(1.05+.55*n.z)*float3(1.,.965,.91)*Guc*Olcek'+PE+';',c=c,n=n,Guc=m.sp('Guc',0),Olcek=m.sp('Olcek',.31)),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Esya modelleri')
 def _():
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['mesh']=[]

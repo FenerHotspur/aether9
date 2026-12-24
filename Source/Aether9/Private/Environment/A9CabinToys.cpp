@@ -196,6 +196,9 @@ void UA9CabinToys::Tick(float DeltaTime)
 	const FVector Eye = F.InverseTransformPosition(PC->PlayerCameraManager->GetCameraLocation());
 	const bool bShow = CVarToys.GetValueOnGameThread() != 0 && FVector::Dist(Eye, FVector(60, 0, 490)) < 130.0;
 	Holder->SetActorTransform(F);
+	// Sefer sahnesi kurulurken bütün aktörleri gizler; göz kabindeyse oyuncaklar ve fotoğraflar yeniden görünür.
+	const bool bAway = FVector::Dist(Eye, FVector(60, 0, 490)) > 260.0;
+	if (Holder->IsHidden() != bAway) { Holder->SetActorHiddenInGame(bAway); }
 	Threads->SetVisibility(bShow);
 	for (const FPhoto& Q : Photos) { if (Q.C) { Q.C->SetRelativeLocation(Q.At + Q.Out * (0.1 + CVarPhoto.GetValueOnGameThread())); } }
 

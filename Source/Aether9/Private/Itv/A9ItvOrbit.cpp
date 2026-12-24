@@ -365,6 +365,8 @@ bool AA9ItvOrbit::Free(const FVector& P)
 	const bool bWay = P.X > -190.0 && P.X < 40.0 && Side < 40.0;
 	const bool bGalley = P.X > (Y > 78.0 ? -645.0 : -680.0) && P.X < -184.0 && Y < 163.0 && P.Z > -100.0 && P.Z < 106.0 && Y + FMath::Abs(P.Z) < 245.0;
 	if (!bDeck && !bWay && !bGalley) { return false; }
+	if (P.X > -232.0 && P.X < -184.0 && Y > 80.0) { return false; }                                   // yemek ünitesi, ilk yardım, sandık
+	if (P.X < 74.0 && P.X > 0.0 && P.Y > 88.0 && P.Z < 46.0) { return false; }                        // bitki dolabı
 	if (P.Z < 26.0 && P.X > (Y > 88.0 ? 296.0 : 332.0)) { return false; }                             // konsollar
 	if (P.Z < 26.0 && P.X > 228.0 && P.X < 332.0 && Y > 16.0 && Y < 110.0) { return false; }          // koltuklar
 	if (P.Z < -20.0 && P.X > 246.0 && Y < 38.0) { return false; }                                     // uçuş kolları
@@ -386,10 +388,11 @@ void AA9ItvOrbit::Board(bool bIn)
 			Rooms.Add(C);
 		}
 		// Yemek odasının arka duvarı: sahibin tasarladığı hava kilidi kapısı, bilgisayar dolabı ve yaşam destek rafı (Tools/a9_alet2_mesh.py).
-		struct FThing { const TCHAR* Name; FVector At; };
-		for (const FThing& Q : { FThing{ TEXT("Kapi"), FVector(-706, 0, 0) }, FThing{ TEXT("Bilgisayar"), FVector(-692, -122, -131) }, FThing{ TEXT("Yasam"), FVector(-694, 122, -131) }, FThing{ TEXT("Cark"), FVector(-697.5, 3.2, -6.9) } })
+		struct FThing { const TCHAR* Name; FVector At; double Yaw = 180.0; };      // yüzü odaya bakar: 180 = +X, 0 = -X
+		for (const FThing& Q : { FThing{ TEXT("Kapi"), FVector(-706, 0, 0) }, FThing{ TEXT("Bilgisayar"), FVector(-692, -122, -131) }, FThing{ TEXT("Yasam"), FVector(-694, 122, -131) }, FThing{ TEXT("Yemek"), FVector(-186, -122, -60), 0.0 }, FThing{ TEXT("Medikal"), FVector(-180, 122, -22), 0.0 },
+			FThing{ TEXT("Sandik"), FVector(-192, 124, -131), 0.0 }, FThing{ TEXT("Bitki"), FVector(34, 134, -118) }, FThing{ TEXT("Cark"), FVector(-697.5, 3.2, -6.9) } })
 		{
-			UStaticMeshComponent* C = Put(*(FString(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_")) + Q.Name), Root, FTransform(FRotator(0.0, 180.0, 0.0), Q.At + FVector(RoomX, 0, 0)));
+			UStaticMeshComponent* C = Put(*(FString(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_")) + Q.Name), Root, FTransform(FRotator(0.0, Q.Yaw, 0.0), Q.At + FVector(RoomX, 0, 0)));
 			C->SetCastShadow(false);
 			C->SetLightingChannels(false, true, false);
 			if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(0)) { D->SetScalarParameterValue(TEXT("Guc"), 1.f); }

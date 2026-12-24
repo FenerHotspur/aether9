@@ -3,6 +3,7 @@
 #include "Crew/A9CrewBody.h"
 
 #include "Components/PoseableMeshComponent.h"
+#include "Animation/Skeleton.h"
 #include "Engine/SkeletalMesh.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/PackageName.h"
@@ -39,6 +40,14 @@ bool AA9CrewBody::Init(int32 InPerson)
 	const FString P = BodyPath(Person);
 	USkeletalMesh* M = LoadObject<USkeletalMesh>(nullptr, *(P + TEXT(".") + FPackageName::GetShortName(P)), nullptr, LOAD_NoWarn | LOAD_Quiet);
 	if (!M) { return false; }
+	// Beden ayrı MetaHuman projesinden gelir, iskelet varlığı yanında gelmez: motor iskeletsiz modeli çizerken durur. Kemik ağacı modelin kendisinden kurulur.
+	if (!M->GetSkeleton())
+	{
+		USkeleton* K = NewObject<USkeleton>(M, NAME_None, RF_Transient);
+		if (!K->MergeAllBonesToBoneTree(M)) { UE_LOG(LogA9Body, Error, TEXT("[A9] Beden %02d: iskelet kurulamadı, beden gösterilmiyor"), Person); return false; }
+		M->SetSkeleton(K);
+		UE_LOG(LogA9Body, Display, TEXT("[A9] Beden %02d: iskelet modelden kuruldu, %d kemik"), Person, K->GetReferenceSkeleton().GetNum());
+	}
 	Body->SetSkinnedAssetAndUpdate(M);
 	Seed = static_cast<float>(Person) * 1.731f + 0.4f;
 	const FReferenceSkeleton& R = M->GetRefSkeleton();
