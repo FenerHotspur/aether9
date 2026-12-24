@@ -1002,7 +1002,7 @@ void AA9ExpeditionController::TickCamera(float Dt)
 	}
 	{
 		TArray<FString> V;
-		if (CVarFrame.GetValueOnGameThread().ParseIntoArray(V, TEXT(" ")) >= 7)
+		if (CVarFrame.GetValueOnGameThread().TrimQuotes().ParseIntoArray(V, TEXT(" ")) >= 7)
 		{
 			auto N = [&V](int32 i) { return FCString::Atod(*V[i]) * 100.0; };
 			Pos = S0 + FVector(N(0), N(1), N(2)); Look = S0 + FVector(N(3), N(4), N(5)); Fov = static_cast<float>(N(6) * 0.01); Shake = 0.f;
