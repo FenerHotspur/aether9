@@ -24,6 +24,8 @@ struct AETHER9_API FA9ItvRecord
 	UPROPERTY() float MoonLoxKg = 0.f;     // tanklara giren yerel oksijen
 	UPROPERTY() int32 ByHand = 0;          // oyuncunun kendi birleştirdiği parça
 	UPROPERTY() float BestMs = 0.f;        // en yumuşak temas, m/s
+	UPROPERTY() double FanSince = 0.0;     // yaşam destek fanının takıldığı üs saati
+	UPROPERTY() uint8 FanStage = 0;        // 0 iyi, 1 duman, 2 alev, 3 durdu (A9ItvFire.cpp)
 };
 
 namespace A9Yard

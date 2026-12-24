@@ -3505,6 +3505,19 @@ Three berths, three lockers	Tre køjer, tre skabe
 Good morning	Godmorgen
 Z: Wipe the visor	Z: Tør visiret af
 Press right stick: Wipe the visor	Tryk på højre pind: Tør visiret af
+E: Cut the power to the fan	E: Afbryd strømmen til ventilatoren
+E: Take the extinguisher	E: Tag brandslukkeren
+E: Spray	E: Sprøjt
+E: Fit the spare fan	E: Monter reserveventilatoren
+Fitting the spare fan	Reserveventilatoren monteres
+No spare fan on board	Ingen reserveventilator om bord
+Order parts from Earth	Bestil dele fra Jorden
+Smoke at the life support rack: go there and cut the power	Røg ved livsstøttereolen: tag derhen og afbryd strømmen
+Take the extinguisher to the fire	Tag brandslukkeren med til ilden
+The extinguisher hangs between the windows	Brandslukkeren hænger mellem vinduerne
+Fit a spare fan at the life support rack	Monter en reserveventilator i livsstøttereolen
+ITV-01: a fan bearing in the life support rack is stuck. The motor is too hot	ITV-01: et ventilatorleje i livsstøttereolen sidder fast. Motoren er for varm
+ITV-01: the crew put out the fire. One spare part was lost	ITV-01: besætningen slukkede ilden. En reservedel gik tabt
 NOW	nu
 BEFORE	FØR
 NOTE	NOTE

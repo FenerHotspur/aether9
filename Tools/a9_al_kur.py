@@ -24,7 +24,7 @@ def _():
     s=m.n('TextureSample',texture=t,mip_value_mode=unreal.TextureMipValueMode.TMVM_NONE);mel.connect_material_expressions(ku,'',s,'UVs')
     me=m.h('float2 q=uv*4.;if(any(q>1.))return 0.;float2 a=smoothstep(.20,.23,q)*(1.-smoothstep(.77,.80,q));return a.x*a.y;',M1,uv=uv)
     m.cik(m.h('return c*lerp(1.,.16,L);',c=s,L=me),'MP_BASE_COLOR');m.cik(s,'MP_METALLIC','A');m.cik(m.h('return lerp(.55,.22,L);',M1,L=me),'MP_ROUGHNESS')
-    m.cik(m.h('return c*c*L*Yanik*Parlak'+PE+';',c=s,L=me,Yanik=m.sp('Yanik',0),Parlak=m.sp('Parlak',2.6)),'MP_EMISSIVE_COLOR');m.bit()
+    m.cik(m.h('return (c*c*L*Yanik*Parlak+c*lerp(1.,.16,L)*Guc*.31)'+PE+';',c=s,L=me,Guc=m.sp('Guc',0),Yanik=m.sp('Yanik',0),Parlak=m.sp('Parlak',2.6)),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Etiketler')
 def _():
     t=iceri(K+'Doku/T_AL_Isaret.png','Textures','T_AL_Isaret')

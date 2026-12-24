@@ -35,4 +35,22 @@ def _():
 for(int i=0;i<3;i++){float v=.55+.35*i;a+=T0.Sample(T0Sampler,float2(x*.42-T*v,y*.22*(1.-.2*i)+.31*i)).r*(.5+.2*i);}
 float f=(1.-smoothstep(.55,1.,abs(y)))*pow(1.-x,1.4)*smoothstep(0.,.03,x)*(.75+.25*sin(T*31.)*sin(T*7.3));
 return (float3(.86,.93,1.)*a*1.6+.05*(1.-x)*(1.-x))*f*Guc*ResolvedView.OneOverPreExposure;''',uv=m.n('TextureCoordinate'),T=m.n('Time'),T0=m.n('TextureObjectParameter',parameter_name='Doku',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),Guc=m.sp('Guc',1));m.cik(c,'MP_EMISSIVE_COLOR');m.bit()
+@adim('Elektrik arizasi')
+def _():
+    AD=unreal.BlendMode.BLEND_ADDITIVE;UL=unreal.MaterialShadingModel.MSM_UNLIT;LC=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR;W=dict()
+    for a in('Duman','Ark','Kivilcim'):
+        t=W[a]=iceri(P+'Kaynak_Varliklar/Alet/Doku/T_TZ_%s.png'%a,'Textures','T_TZ_'+a)
+        for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_BC7).items(): t.set_editor_property(k,v)
+        eal.save_loaded_asset(t)
+    GOZ='float2 h=float2(fmod(Goz+.01,2.)-.01,floor((Goz+.01)/2.));float s,c;sincos(Don,s,c);float2 q=uv-.5;q=float2(q.x*c-q.y*s,q.x*s+q.y*c);if(any(abs(q)>.492))return %s;float2 u=(q+.5+floor(h))*.5;'
+    # yerçekimsiz duman: yuvarlak bulut; kare kenarı görünmez
+    m=Mat('M_TZ_Duman','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_ALPHA_COMPOSITE,two_sided=True)
+    c=m.h(GOZ%'0.'+'''float t=D.SampleGrad(DSampler,u,ddx(uv)*.5,ddy(uv)*.5).r;float r=length(q)*2.;float y=1.-smoothstep(.35,1.,r);float g=saturate(t*1.7*y+.30*y*y);return float4(float3(.62,.61,.60)*g*Isik*Guc*ResolvedView.OneOverPreExposure,g*Guc*.62);''',unreal.CustomMaterialOutputType.CMOT_FLOAT4,uv=m.n('TextureCoordinate'),D=m.n('TextureObjectParameter',parameter_name='Doku',texture=W['Duman'],sampler_type=LC),Goz=m.sp('Goz',0),Don=m.sp('Don',0),Guc=m.sp('Guc',0),Isik=m.sp('Isik',.26))
+    e=m.n('ComponentMask',r=True,g=True,b=True,a=False);mel.connect_material_expressions(c,'',e,'');m.cik(e,'MP_EMISSIVE_COLOR');a=m.n('ComponentMask',r=False,g=False,b=False,a=True);mel.connect_material_expressions(c,'',a,'');m.cik(a,'MP_OPACITY');m.bit()
+    for ad in('Ark','Kivilcim'):
+        m=Mat('M_TZ_'+ad,'Materials',shading_model=UL,blend_mode=AD,two_sided=True)
+        c=m.h(GOZ%'0.'+'float3 t=D.SampleGrad(DSampler,u,ddx(uv)*.5,ddy(uv)*.5).rgb;t=t*t*(1.-smoothstep(.86,1.,length(q)*2.));return t*Guc*ResolvedView.OneOverPreExposure;',uv=m.n('TextureCoordinate'),D=m.n('TextureObjectParameter',parameter_name='Doku',texture=W[ad],sampler_type=LC),Goz=m.sp('Goz',0),Don=m.sp('Don',0),Guc=m.sp('Guc',0));m.cik(c,'MP_EMISSIVE_COLOR');m.bit()
+    # yerçekimsiz alev: yuvarlak, soluk mavi kabuk, içi az sarı
+    m=Mat('M_TZ_Alev','Materials',shading_model=UL,blend_mode=AD,two_sided=True)
+    c=m.h('float r=length(uv-.5)*2.;float d=r+.05*sin(atan2(uv.y-.5,uv.x-.5)*3.+T*2.1)+.03*sin(T*7.);float k=exp(-pow((d-.62)/.13,2.));float i=1.-smoothstep(.0,.62,d);return (float3(.16,.38,1.)*k+float3(1.,.62,.20)*i*.55)*Guc*ResolvedView.OneOverPreExposure*(1.-smoothstep(.86,1.,r));',uv=m.n('TextureCoordinate'),T=m.n('Time'),Guc=m.sp('Guc',0));m.cik(c,'MP_EMISSIVE_COLOR');m.bit()
 R['bitti']=True;kaydet()

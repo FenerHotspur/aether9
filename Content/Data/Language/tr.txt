@@ -3505,6 +3505,19 @@ Three berths, three lockers	Üç yatak, üç dolap
 Good morning	Günaydın
 Z: Wipe the visor	Z: Vizörü sil
 Press right stick: Wipe the visor	Sağ çubuğa bas: Vizörü sil
+E: Cut the power to the fan	E: Fanın gücünü kes
+E: Take the extinguisher	E: Yangın tüpünü al
+E: Spray	E: Püskürt
+E: Fit the spare fan	E: Yedek fanı tak
+Fitting the spare fan	Yedek fan takılıyor
+No spare fan on board	Gemide yedek fan yok
+Order parts from Earth	Dünya'dan parça iste
+Smoke at the life support rack: go there and cut the power	Yaşam destek rafında duman: oraya git, gücü kes
+Take the extinguisher to the fire	Tüpü aleve götür
+The extinguisher hangs between the windows	Yangın tüpü pencerelerin arasında asılı
+Fit a spare fan at the life support rack	Yaşam destek rafına yedek fan tak
+ITV-01: a fan bearing in the life support rack is stuck. The motor is too hot	ITV-01: yaşam destek rafında bir fan yatağı sıkıştı. Motor çok ısındı
+ITV-01: the crew put out the fire. One spare part was lost	ITV-01: mürettebat alevi söndürdü. Bir yedek parça gitti
 NOW	şimdi
 BEFORE	ÖNCEKİLER
 NOTE	NOT

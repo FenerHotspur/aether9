@@ -32,3 +32,16 @@ Three berths, three lockers|Tre køjer, tre skabe|Üç yatak, üç dolap
 Good morning|Godmorgen|Günaydın
 Z: Wipe the visor|Z: Tør visiret af|Z: Vizörü sil
 Press right stick: Wipe the visor|Tryk på højre pind: Tør visiret af|Sağ çubuğa bas: Vizörü sil
+E: Cut the power to the fan|E: Afbryd strømmen til ventilatoren|E: Fanın gücünü kes
+E: Take the extinguisher|E: Tag brandslukkeren|E: Yangın tüpünü al
+E: Spray|E: Sprøjt|E: Püskürt
+E: Fit the spare fan|E: Monter reserveventilatoren|E: Yedek fanı tak
+Fitting the spare fan|Reserveventilatoren monteres|Yedek fan takılıyor
+No spare fan on board|Ingen reserveventilator om bord|Gemide yedek fan yok
+Order parts from Earth|Bestil dele fra Jorden|Dünya'dan parça iste
+Smoke at the life support rack: go there and cut the power|Røg ved livsstøttereolen: tag derhen og afbryd strømmen|Yaşam destek rafında duman: oraya git, gücü kes
+Take the extinguisher to the fire|Tag brandslukkeren med til ilden|Tüpü aleve götür
+The extinguisher hangs between the windows|Brandslukkeren hænger mellem vinduerne|Yangın tüpü pencerelerin arasında asılı
+Fit a spare fan at the life support rack|Monter en reserveventilator i livsstøttereolen|Yaşam destek rafına yedek fan tak
+ITV-01: a fan bearing in the life support rack is stuck. The motor is too hot|ITV-01: et ventilatorleje i livsstøttereolen sidder fast. Motoren er for varm|ITV-01: yaşam destek rafında bir fan yatağı sıkıştı. Motor çok ısındı
+ITV-01: the crew put out the fire. One spare part was lost|ITV-01: besætningen slukkede ilden. En reservedel gik tabt|ITV-01: mürettebat alevi söndürdü. Bir yedek parça gitti

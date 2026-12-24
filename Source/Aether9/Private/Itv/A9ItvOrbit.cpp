@@ -523,6 +523,7 @@ void AA9ItvOrbit::Cabin(float Dt)
 		}
 	}
 	if (!Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { return; }
+	if (FireUse()) { return; }
 	if (HeadP.X > 230.0)
 	{
 		Sound(TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik"), 0.3f);
@@ -671,7 +672,7 @@ void AA9ItvOrbit::Tick(float DeltaSeconds)
 		Eye->GetCameraComponent()->SetFieldOfView(bInside || (bTarget && bJoining) ? 74.f : 58.f);
 	}
 	Sky();
-	if (bInside && !Gym.IsValid()) { Bodies(Dt); }
+	if (bInside && !Gym.IsValid()) { Bodies(Dt); TickFire(Dt); }
 	NoteLeft -= Dt;
 	if (Note)
 	{
@@ -684,6 +685,7 @@ void AA9ItvOrbit::Tick(float DeltaSeconds)
 				FString::Printf(TEXT("right %+.2f m     up %+.2f m     contact below %.2f m/s"), J.P.Y, J.P.Z, A9Yard::MaxClose) };
 		}
 		else if (bInside && (Gym.IsValid() || Talking())) { }        // altyazı ya da spor odası kendi satırını yazar
+		else if (const FString Job = bInside ? FirePrompt() : FString(); !Job.IsEmpty()) { Note->Strip = { FString(), Job }; }
 		else if (bInside) { Note->Strip = { FString(), HeadP.X > 230.0 ? TEXT("E: Ship status      Q: Leave the ship") : (InQuarters() ? (HeadP.X > QuartersX + 120.0 ? TEXT("E: Open the hatch      Q: Leave the ship") : HeadP.X < QuartersX - 130.0 ? TEXT("E: Exercise room      Q: Leave the ship") : NearBerth() ? TEXT("E: Sleep      Q: Leave the ship") : TEXT("Q: Leave the ship")) : HeadP.X < GymDoor ? TEXT("E: Open the hatch      Q: Leave the ship") : HeadP.X < -260.0 ? TEXT("E: Who sits at this table      Q: Leave the ship") : TEXT("Q: Leave the ship")) }; }
 		else if (PodV.Size() > 0.05) { Note->Strip = { FString(), FString::Printf(TEXT("%.1f m/s"), PodV.Size()) }; }
 		Note->Redraw();
@@ -702,6 +704,8 @@ FString AA9ItvOrbit::Debug(const TArray<FString>& Args)
 		Yaw = static_cast<float>(To.Yaw); Pitch = static_cast<float>(To.Pitch);
 		NoteLeft = 0.f;
 	}
+	else if (A == TEXT("yangin")) { TestFire(); }
+	else if (A == TEXT("bas")) { FireUse(); }
 	else if (A == TEXT("it")) { TestGo = FVector(F(1), F(2), F(3)); TestLeft = Args.Num() > 4 ? static_cast<float>(F(4)) : 1.f; }
 	else if (A == TEXT("gir")) { Board(true); }
 	else if (A == TEXT("cik")) { Board(false); }
