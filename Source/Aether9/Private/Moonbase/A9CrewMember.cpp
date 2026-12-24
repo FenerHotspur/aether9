@@ -15,7 +15,7 @@ namespace
 	constexpr double ThighLen = 43.0, ShinLen = 41.0, AnkleUp = 8.7, HipSide = 10.0, HipDrop = -3.0, WaistUp = 12.0, NeckUp = 49.0, ShoulderUp = 35.5, ShoulderSide = 26.2, ArmLen = 29.0, ForeLen = 26.0;
 	constexpr double StandHip = 92.0, FootSide = 12.5;
 	const TCHAR* const PartMesh[] = { TEXT("Pelvis"), TEXT("Govde"), TEXT("Kask"), TEXT("UstKol"), TEXT("UstKol"), TEXT("Onkol"), TEXT("Onkol"), TEXT("El"), TEXT("El"), TEXT("Uyluk"), TEXT("Uyluk"), TEXT("Baldir"), TEXT("Baldir"), TEXT("Bot"), TEXT("Bot") };
-	const float PartDust[] = { 0.18f, 0.07f, 0.03f, 0.08f, 0.08f, 0.2f, 0.2f, 0.5f, 0.5f, 0.38f, 0.38f, 0.75f, 0.75f, 1.f, 1.f };
+	const float PartDust[] = { 0.36f, 0.17f, 0.08f, 0.20f, 0.20f, 0.42f, 0.42f, 0.74f, 0.74f, 0.62f, 0.62f, 0.93f, 0.93f, 1.f, 1.f };
 	/** Parça -Z yönünde uzar, önü +X. */
 	FQuat Bone(const FVector& Down, const FVector& Front) { return FRotationMatrix::MakeFromZX(-Down, Front).ToQuat(); }
 	double Smooth(double T) { T = FMath::Clamp(T, 0.0, 1.0); return T * T * (3.0 - 2.0 * T); }

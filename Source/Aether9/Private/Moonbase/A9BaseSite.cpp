@@ -326,10 +326,84 @@ void AA9BaseSite::BuildVisual(int32 I)
 	if (B.bCabled) { DrawCable(I); }
 }
 
+void AA9BaseSite::BankSoil(int32 I)
+{
+	// Buldozerin duvara yasladığı regolit ve ayıklanan kayalar. Kapı, servis paneli, garaj ağzı ve komşu yapı açık kalır.
+	if (Banked & (1 << I)) { return; }
+	Banked |= 1 << I;
+	if (I == static_cast<int32>(EA9Building::Landing) || !Shell[I] || !Shell[I]->GetStaticMesh()) { return; }
+	if (Soil.Num() == 0)
+	{
+		for (const TCHAR* N : { TEXT("SM_MB_Set_1"), TEXT("SM_MB_Set_2"), TEXT("SM_MB_Set_3"), TEXT("SM_MB_Kaya_1"), TEXT("SM_MB_Kaya_2"), TEXT("SM_MB_Kaya_3"), TEXT("SM_MB_Kaya_4") })
+		{
+			UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("%s%s.%s"), MeshRoot, N, N), nullptr, LOAD_NoWarn | LOAD_Quiet);
+			UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this);
+			C->SetMobility(EComponentMobility::Movable);
+			C->SetStaticMesh(M);
+			C->SetupAttachment(Root);
+			C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			C->SetLightingChannels(true, true, false);
+			C->SetCastShadow(true);
+			C->RegisterComponent();
+			Soil.Add(C);
+		}
+	}
+	const FTransform T = Place(I);
+	const FBox Box = Shell[I]->GetStaticMesh()->GetBoundingBox();
+	const double Ex = FMath::Max(FMath::Abs(Box.Min.X), FMath::Abs(Box.Max.X)), Ey = FMath::Max(FMath::Abs(Box.Min.Y), FMath::Abs(Box.Max.Y));
+	const bool bWide = I == static_cast<int32>(EA9Building::Garage) || I == static_cast<int32>(EA9Building::Storage);
+	const FVector Panel = Service(I);
+	FRandomStream Rng(7000 + I * 131);
+	auto Free = [&](const FVector& L, double Room)
+	{
+		if (L.X > 0.0 && FMath::Abs(L.Y) < (bWide ? Ey + 60.0 : 250.0)) { return false; }
+		if (FVector::Dist2D(L, Panel) < 270.0) { return false; }
+		const FVector W = T.TransformPosition(L);
+		for (int32 k = 0; k < A9Base::N; ++k)
+		{
+			if (k == I || !Rec().Buildings[k].State) { continue; }
+			const FVector O = Place(k).InverseTransformPosition(W);
+			const double R = Shell[k] && Shell[k]->GetStaticMesh() ? Shell[k]->GetStaticMesh()->GetBoundingBox().GetExtent().Size2D() : 500.0;
+			if (O.Size2D() < R + Room || FVector::Dist2D(O, Service(k)) < 270.0 || (O.X > 0.0 && O.X < R + 700.0 && FMath::Abs(O.Y) < 200.0)) { return false; }
+		}
+		return FVector::Dist2D(W, Lander) > 700.0;
+	};
+	auto Set = [&](int32 Kind, const FVector& L, double Yaw, const FVector& Scale, double Sink, double Lean)
+	{
+		const FVector W = T.TransformPosition(L);
+		FVector P, N;
+		if (!Ground(W, P, N)) { return false; }
+		const FQuat Slope = FQuat::Slerp(FQuat::Identity, FQuat::FindBetweenNormals(FVector::UpVector, N), Lean);
+		Soil[Kind]->AddInstance(FTransform(Slope * FRotator(0.0, Yaw, 0.0).Quaternion(), P - FVector(0, 0, Sink), Scale), true);
+		return true;
+	};
+	int32 Banks = 0, Stones = 0;
+	const double Around = 2.0 * PI * FMath::Sqrt((Ex * Ex + Ey * Ey) * 0.5) + 500.0;
+	const int32 Count = FMath::Clamp(FMath::RoundToInt(Around / 215.0), 6, 40);
+	const double Facing = T.Rotator().Yaw;
+	for (int32 k = 0; k < Count; ++k)
+	{
+		const double A = 2.0 * PI * (k + Rng.FRandRange(-0.18f, 0.18f)) / Count, Ca = FMath::Cos(A), Sa = FMath::Sin(A);
+		const FVector Rim(Ex * FMath::Sign(Ca) * FMath::Pow(FMath::Abs(Ca), 0.75), Ey * FMath::Sign(Sa) * FMath::Pow(FMath::Abs(Sa), 0.75), 0.0);
+		const FVector Out = FVector(Ca / Ex, Sa / Ey, 0.0).GetSafeNormal();
+		const FVector L = Rim + Out * Rng.FRandRange(55.f, 100.f);
+		const double S = Rng.FRandRange(0.78f, 1.12f);
+		if (Free(L, 190.0) && Set(Rng.RandHelper(3), L, Facing + (-Out).Rotation().Yaw + Rng.FRandRange(-14.f, 14.f), FVector(S, S * 1.08, S * Rng.FRandRange(0.75f, 1.15f)), 6.0, 0.7)) { ++Banks; }
+		for (int32 q = 0; q < 2; ++q)
+		{
+			const FVector At = Rim + Out * Rng.FRandRange(210.f, 430.f) + FVector(-Out.Y, Out.X, 0.0) * Rng.FRandRange(-150.f, 150.f);
+			const double Size = 0.16 + 0.62 * FMath::Pow(Rng.FRand(), 3.f);
+			if (Free(At, 120.0) && Set(3 + Rng.RandHelper(4), At, Rng.FRandRange(0.f, 360.f), FVector(Size, Size, Size * Rng.FRandRange(0.8f, 1.15f)), 13.0 * Size, 0.4)) { ++Stones; }
+		}
+	}
+	UE_LOG(LogA9BaseSite, Display, TEXT("[A9] Toprak seti %s: %d yığın, %d kaya"), ShortName[I], Banks, Stones);
+}
+
 void AA9BaseSite::RefreshVisual(int32 I, float Dt)
 {
 	const FA9BaseBuilding& B = Rec().Buildings[I];
 	if (!Shell[I]) { return; }
+	if (AtLeast(B, EA9BuildState::Connected)) { BankSoil(I); }
 	const FA9BuildingSpec& S = A9Base::Buildings()[I];
 	const bool bShell = AtLeast(B, EA9BuildState::Shell), bRun = Is(B, EA9BuildState::Running);
 	Shell[I]->SetVisibility(B.Printed > 0.0005f);
@@ -1094,7 +1168,23 @@ void AA9BaseSite::DebugCamera(int32 I)
 {
 	ViewHold = I == -1 ? 0.f : 7.f;
 	if (I == -1) { ShowView(false, FVector::ZeroVector, FVector::ZeroVector); return; }
-	if (I >= 100)   // iç mekân
+	if (I >= 200 && I < 204)   // ay arabası, dört yandan
+	{
+		for (TActorIterator<AA9LunarRover> It(GetWorld()); It; ++It)
+		{
+			const FTransform T = It->GetActorTransform();
+			const FVector From[4] = { FVector(330, -330, 190), FVector(-340, 260, 170), FVector(60, -300, 90), FVector(-120, 30, 175) };
+			ShowView(true, T.TransformPosition(From[I - 200]), T.TransformPosition(I == 203 ? FVector(60, 0, 105) : FVector(0, 0, 80)), I == 203 ? 70.f : 48.f);
+			return;
+		}
+	}
+	if (I >= 210 && I < 213 && Crew[I - 210].Man)
+	{
+		const FTransform T = Crew[I - 210].Man->GetActorTransform();
+		ShowView(true, T.TransformPosition(FVector(210, 90, 130)), T.TransformPosition(FVector(0, 0, 95)), 50.f);
+		return;
+	}
+	if (I >= 100 && I < 200)   // iç mekân
 	{
 		const FTransform T = Place(I - 100);
 		const double D = A9Base::Buildings()[I - 100].DoorM * 100.0 - LockLen;

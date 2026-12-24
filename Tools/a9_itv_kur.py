@@ -11,16 +11,18 @@ def _():
     # Ay yörüngesi: havasız, dolgu ışığı yalnız Ay'dan (alttan, gri) ve çok zayıf. Taban renk ölçülü, güneş sert kalsın.
     global HAVA
     HAVA='float T=1.;float3 am=float3(.105,.10,.092)*(.22+.55*saturate(-nw.z*.75+.25));float3 pus=float3(0.,0.,0.);'
+    # Yörüngede yaşlanma: güneş sarartır, küçük göktaşları çukur açar, montaj kolları çizer. Boşlukta pas ve su izi olmaz.
+    YAS='float y1=q.b(lp*.0042),y2=q.n(lp*.021),y3=q.n(lp*.11),y4=q.n(lp*.47);c=lerp(c,c*float3(.93,.81,.60),smoothstep(.42,.78,y1)*.80);c*=1.-.32*smoothstep(.50,.80,y2*.6+y3*.4);c=lerp(c,c*.50,smoothstep(.86,.90,y4)*.75);float cz=smoothstep(.86,.92,q.n(float3(lp.x*.02,lp.y*.33,lp.z*.33)));c=lerp(c,c*1.35+.02,cz*.35);'
     # panel çizgisi: gövde çevresi ve boyu (cm). Perçin sırası çizginin iki yanında; panelden panele hafif ton farkı
     PN='float a=atan2(lp.y,lp.z)*%s;float2 g=float2(lp.x/%s,a);float2 f=abs(frac(g)-.5);float s=smoothstep(.486,.494,max(f.x,f.y));float ton=q.n(float3(floor(g),4.));float leke=q.b(lp*.006)*.5+q.n(lp*.05)*.5;'
-    dunya('M_IS_Dis',PN%('3.82','145.')+'float3 c=float3(.55,.535,.50)*(.86+.16*ton)*(.90+.16*leke);return lerp(c,float3(.09,.09,.09),s*.8);',0.,'.48+.14*q.n(lp*.03)',two=True)
-    dunya('M_IS_DisBeyaz','float k=q.n(lp*.02)*.6+q.n(lp*.12)*.4;return float3(.63,.62,.595)*(.86+.18*k);',0.,'.44+.12*q.n(lp*.05)')
+    dunya('M_IS_Dis',PN%('3.82','145.')+'float3 c=float3(.55,.535,.50)*(.86+.16*ton)*(.90+.16*leke);'+YAS+'c=lerp(c,c*float3(.62,.56,.48),smoothstep(.36,.486,max(f.x,f.y))*.40*(.5+leke));return lerp(c,float3(.09,.09,.09),s*.85);',0.,'.48+.14*q.n(lp*.03)',two=True)
+    dunya('M_IS_DisBeyaz','float k=q.n(lp*.02)*.6+q.n(lp*.12)*.4;float3 c=float3(.60,.585,.545)*(.84+.20*k);'+YAS+'return c;',0.,'.44+.12*q.n(lp*.05)')
     dunya('M_IS_DisAlu','return float3(.52,.52,.53)*(.78+.30*q.n(lp*.05));',.85,'.34+.16*q.n(lp*.08)')
     dunya('M_IS_Alu','return float3(.50,.50,.50)*(.85+.2*q.n(lp*.09));',.88,'.38')
     # radyatör: siyaha yakın gri kaplama, boru yönünde ince iz
-    dunya('M_IS_Radyator','float b=smoothstep(.40,.5,abs(frac(lp.x/92.+.5)-.5));return lerp(float3(.052,.050,.050),float3(.105,.100,.096),b)*(.8+.35*q.n(lp*.03));',0.,'.72')
+    dunya('M_IS_Radyator','float b=smoothstep(.40,.5,abs(frac(lp.x/92.+.5)-.5));return lerp(float3(.052,.050,.050),float3(.105,.100,.096),b)*(.72+.45*q.n(lp*.03))+.05*smoothstep(.86,.9,q.n(lp*.4));',0.,'.72')
     dunya('M_IS_Pencere','return float3(.010,.014,.018);',.0,'.08',isik='e+=float3(1.,.74,.42)*.035*Nit.x;')
-    dunya('M_IS_KumasDis','return float3(.58,.56,.51)*(.72+.42*q.b(lp*.03));',0.,'.88')
+    dunya('M_IS_KumasDis','float3 c=float3(.55,.525,.46)*(.68+.46*q.b(lp*.03));'+YAS+'return c;',0.,'.88')
     dunya('M_IS_Meme','float t=saturate(q.b(lp*.012));return lerp(float3(.20,.165,.14),float3(.30,.27,.25),t);',.75,'.42',two=True)
     dunya('M_IS_Seramik','return float3(.64,.60,.52)*(.9+.12*q.n(lp*.4));',0.,'.7')
     dunya('M_IS_Kalkan','float c=smoothstep(.47,.49,abs(frac(atan2(lp.y,lp.z)*2.546)-.5));return lerp(float3(.21,.215,.20),float3(.06,.06,.06),c)*(.85+.25*q.n(lp*.03));',.25,'.55')

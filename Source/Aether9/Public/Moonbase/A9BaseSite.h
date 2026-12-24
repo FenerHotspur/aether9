@@ -154,6 +154,10 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Nozzle;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Drum;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Heap;
+	/** Yapıların çevresine yığılan regolit (üç biçim) ve kayalar (dört biçim). */
+	UPROPERTY(Transient) TArray<TObjectPtr<UInstancedStaticMeshComponent>> Soil;
+	int32 Banked = 0;
+	void BankSoil(int32 I);
 	UPROPERTY(Transient) TObjectPtr<UPointLightComponent> Glow;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Ship;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Flame;

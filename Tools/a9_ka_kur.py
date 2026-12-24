@@ -43,9 +43,9 @@ c*=lerp(1.,.90+.18*q.h(floor(lp/float3(37.,29.,33.))+.5),bo*.6*Yas);            
 c=lerp(c,c*float3(1.,.945,.80),Yas*bo*saturate(ge*.75+saturate((lp.z-505.)/45.)*.35-.12)*.75);        // sararma, tavanda çok
 float kir=saturate(w.g*1.15-.10)*(.45+.75*(n1*.6+n2*.4));c=lerp(c,c*float3(.40,.345,.28),saturate(kir)*.78);   // kuytuda toz ve yağ
 float el=smoothstep(.10,.55,w.r)*(.35+.9*n1);c=lerp(c,c*float3(.58,.50,.41),saturate(el)*(1.-smoothstep(.72,.95,w.r)*.5)*.62);   // el çevresinde yağlı gölge
-float kc=n1*.42+n2*.36+n3*.22;float pu=max(w.b*.58,smoothstep(.45,1.,w.r)*.40)+kc*.62;float as=smoothstep(.655,.675,pu)*bo;float me=smoothstep(.735,.755,pu)*bo;   // pul: önce astar, sonra metal
-float iz=smoothstep(.70,.76,max(q.n(float3(lp.x*.5+lp.y*.5,lp.y*7.,lp.z*7.)),q.n(float3(lp.x*7.,lp.y*7.,lp.z*.5+lp.x*.4)+9.)))*smoothstep(.12,.5,w.r+w.b*.35)*bo;   // tırnak, eldiven bileziği, klips çiziği
-c=lerp(c,float3(.23,.255,.085)*(.8+.4*n3),as);c=lerp(c,c*1.55+.03,iz*.45*(1.-as));me=max(me,wo);c=lerp(c,BareMetal.rgb*(.85+.25*n3),me);
+float kc=n1*.42+n2*.36+n3*.22;float pu=max(w.b*.50,smoothstep(.60,1.,w.r)*.27)+kc*.70;float cz=step(.10,dot(PaintColor.rgb,1./3.));float as=smoothstep(.752,.764,pu)*bo*cz;float me=smoothstep(.782,.796,pu)*bo*cz;   // pul: önce açık astar, sonra metal; siyah etiketlerde yok
+float3 e1=float3(lp.x*.28+lp.y*.31+lp.z*.12,(lp.y-lp.x)*5.,lp.z*5.5+lp.y*1.4),e2=float3(lp.z*.33+lp.x*.1,(lp.x+lp.y*.8)*5.5-lp.z*1.7,lp.y*4.+31.);float iz=max(smoothstep(.83,.90,q.n(e1)),smoothstep(.85,.91,q.n(e2)))*smoothstep(.25,.8,w.r+w.b*.3)*smoothstep(.45,.65,n1)*bo;   // tırnak, eldiven bileziği, klips çiziği
+c=lerp(c,float3(.52,.51,.465)*(.85+.25*n3),as);c=lerp(c,c*1.55+.03,iz*.35*(1.-as));me=max(me,wo);c=lerp(c,BareMetal.rgb*(.85+.25*n3),me);
 c=lerp(c,c*float3(.70,.66,.60),(1.-bo)*saturate(w.g*.8+el*.35)*(.5+.6*n1));                          // çıplak metal: kuytuda donuk, elde parlak
 float r=RoughBase+(U.r-.5)*RoughGrain+(M.r-.5)*RoughMottle-M.g*HandlingPolish+M.a*ScuffRough;r+=kir*.14-smoothstep(.35,.95,w.r)*lerp(.14,.24,bo)*(.5+.6*n1);r=lerp(r,.80,as*(1.-me));
 Puruz=clamp(lerp(r,BareRough,me),.12,.96);Metal=lerp(BaseMetallic,BareMetallic,me);Yuzey=normalize(lerp(float3(0.,0.,1.),N,NormalStrength));
