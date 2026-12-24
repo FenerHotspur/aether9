@@ -29,6 +29,7 @@
 #include "Mars/A9MarsAscent.h"
 #include "Presentation/A9Moment.h"
 #include "Production/A9Production.h"
+#include "Living/A9Cave.h"
 #include "Semiotic/A9Semiotic.h"
 #include "UI/A9Subtitle.h"
 #include "Archive/A9HistoricalArchive.h"
@@ -626,6 +627,8 @@ namespace
 					X.Check(TEXT("atolye robotlari: tasir, uyarir, bozulur, onarilir, elektriksiz durur"), bBots, CrewText2);
 					FString FuseText; const bool bFuse = A9Floor::FuseTest(FuseText);
 					X.Check(TEXT("sigorta: asiri yukte erir, yer degisir, tel makineyi yer"), bFuse, FuseText);
+					FString CaveText; const bool bCave = A9CaveRules::SelfTest(CaveText);
+					X.Check(TEXT("magara: ayna yasasi, leke, goze gucu"), bCave, CaveText);
 					FString AirText; const bool bAir = A9Floor::AirTest(AirText);
 					X.Check(TEXT("hava kacagi: akis, kagit, yama, geri dolum"), bAir, AirText);
 					FString RiseText; const bool bRise = A9Ascent::SelfTest(RiseText);

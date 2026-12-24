@@ -230,7 +230,7 @@ void UAetherEventDirectorSubsystem::Finish(bool bSolved)
 	if (Live->Category == EAetherEventCategory::Meteor)
 	{
 		FA9BaseRecord& B = A9LunarMemory::Get().Base;
-		if (A9Base::Powered(B, EA9Building::Storage) && A9Floor::Puncture(B, 30.f)) { UE_LOG(LogA9Event, Display, TEXT("[A9] OLAY zinciri: üretim katı delindi")); }
+		if (A9Base::Powered(B, EA9Building::Storage) && A9Floor::Puncture(B, 60.f)) { UE_LOG(LogA9Event, Display, TEXT("[A9] OLAY zinciri: üretim katı delindi")); }
 	}
 	Pace.End(*Live);
 	Live = nullptr;

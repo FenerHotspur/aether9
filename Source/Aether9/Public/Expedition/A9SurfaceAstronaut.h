@@ -61,6 +61,8 @@ public:
 	/** Düşme ve elbise bütünlüğü (A9Fall, FA9SuitHull). */
 	class UA9Fall* GetFall() const { return Fall; }
 	float GetOxygen() const { return Oxygen; }
+	/** Başka bir yerde yürürken (mağara) elbisenin tükettiği. */
+	void Away(float Dt, float Heat, bool bLampOn);
 	float GetCooling() const { return Cooling; }
 	bool IsBreathing() const { return bInAir; }
 	bool IsSunny() const { return bSunny; }

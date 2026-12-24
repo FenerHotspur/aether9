@@ -20,6 +20,8 @@ class AETHER9_API UA9Touch : public USceneComponent
 public:
 	/** cm/s²: Ay 162, Mars 372, ağırlıksız 0. */
 	float Gravity = 162.f;
+	/** Eşya ilk yerinden bu kadar uzaklaşırsa geri döner, cm. */
+	double Range = 900.0;
 
 	/** Çarpılan görünmez katı: masa, zemin, duvar (bileşenin yerel ekseninde, cm). */
 	void Solid(const FBox& Local);
@@ -52,6 +54,7 @@ public:
 	TFunction<FVector(int32 Item, const FVector& At)> Wind;
 	FString Name(int32 Item) const { return Items.IsValidIndex(Item) ? FString(Items[Item].Kind->Mesh) : FString(); }
 	int32 Num() const { return Items.Num(); }
+	UStaticMeshComponent* Body(int32 Item) const { return Items.IsValidIndex(Item) ? Items[Item].C : nullptr; }
 	uint8 Mark(int32 Item) const { return Items.IsValidIndex(Item) ? Items[Item].Mark : 0; }
 	void SetMark(int32 Item, uint8 NewMark, const TCHAR* Mesh);
 	FVector Where(int32 Item) const { return Items.IsValidIndex(Item) ? Items[Item].C->GetComponentLocation() : FVector::ZeroVector; }
@@ -62,7 +65,7 @@ public:
 	void Remember();
 
 	/** Kütlesi ve sesi bilinen eşyalar; tabloda olmayan eşya konulmaz. */
-	struct FKind { const TCHAR* Mesh; float Kg; const TCHAR* Hit; const TCHAR* Shake; };
+	struct FKind { const TCHAR* Mesh; float Kg; const TCHAR* Hit; const TCHAR* Shake; bool bStand = false; };
 	static const FKind* KindOf(const FString& Mesh);
 	/** Elin yayı: kütle arttıkça yumuşar (rad/s). */
 	static double Grip(double Kg) { return 18.0 / (1.0 + 0.7 * FMath::Sqrt(FMath::Max(Kg, 0.0))); }

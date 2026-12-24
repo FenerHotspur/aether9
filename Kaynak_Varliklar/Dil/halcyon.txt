@@ -12,3 +12,14 @@ Rocket|Raket|Roket
 Assembly building|Samlebygning|Montaj binası
 Propellant tanks|Drivstoftanke|Yakıt tankları
 Launch pad|Affyringsrampe|Fırlatma rampası
+E: Go down the rope into the cave|E: Fir dig ned i hulen|E: İple mağaraya in
+E: Climb the rope|E: Klatr op ad rebet|E: İpe tırman
+E: Camp lamp on or off|E: Lejrlampe tænd eller sluk|E: Kamp lambasını aç ya da kapat
+The cable reaches seven metres|Kablet når syv meter|Kablo yedi metreye uzanır
+The foil catches the Sun. Turn it with your eyes, then put it down|Folien fanger Solen. Drej den med blikket, og sæt den så ned|Folyo güneşi yakaladı. Bakışınla çevir, sonra yere bırak
+No light on the cells|Intet lys på cellerne|Gözelere ışık gelmiyor
+No footprints. Nobody ever stood here|Ingen fodspor. Ingen har nogensinde stået her|Hiç ayak izi yok. Buraya kimse basmadı
+Air for the way back only. Climb now|Kun luft til tilbagevejen. Klatr op nu|Havan ancak dönüşe yeter. Şimdi tırman
+Battery # of # Wh|Batteri # af # Wh|Akü # / # Wh
+Charging # W|Lader # W|Doluyor # W
+#. It is always # here|#. Der er altid # her|#. Burada hep # olur

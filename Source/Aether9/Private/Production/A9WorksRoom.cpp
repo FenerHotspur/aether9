@@ -175,6 +175,7 @@ AA9WorksRoom* AA9WorksRoom::Open(UWorld* World)
 	G->Note = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
 	if (G->Note) { G->Note->SetVisibility(ESlateVisibility::HitTestInvisible); G->Note->AddToViewport(10); G->Note->bPlate = true; }
 	G->bOpen = true;
+	A9Floor::bInRoom = true;
 	G->Show(0.f);
 	UE_LOG(LogA9Floor, Display, TEXT("[A9] ATOLYE açıldı: %d eşya, çağ T%d"), G->Things.Num(), Era + 1);
 	return G;
@@ -253,14 +254,14 @@ namespace
 {
 	// Makinelerin üstünde, gözün ilk bakmadığı yerler: kulak ve kağıt bulur.
 	const FVector HoleAt[A9Floor::HoleSpots] = { FVector(-150, 284, 222), FVector(470, -284, 228), FVector(700, 284, 226), FVector(860, -284, 226), FVector(1290, -284, 232), FVector(1480, 284, 230) };
-	/** Eşyanın 30 mm deliği kapatma payı ve dayandığı saat. */
+	/** Eşyanın 60 mm deliği kapatma payı ve dayandığı saat. */
 	FVector2f Cover(const FString& N)
 	{
-		if (N.Contains(TEXT("Kagit"))) { return FVector2f(0.80f, 0.030f); }                          // bir buçuk dakikada yırtılır
+		if (N.Contains(TEXT("Kagit"))) { return FVector2f(0.80f, 0.025f); }                          // bir buçuk dakikada yırtılır
 		if (N.Contains(TEXT("Fincan"))) { return FVector2f(0.93f, 2.0f); }                            // düz ağız, basınç bastırır
 		if (N.Contains(TEXT("Kartus")) || N.Contains(TEXT("Dozimetre"))) { return FVector2f(0.72f, 1.0f); }
 		if (N.Contains(TEXT("Telsiz"))) { return FVector2f(0.60f, 1.0f); }
-		if (N.Contains(TEXT("Sigorta"))) { return FVector2f(0.35f, 0.5f); }                           // yuvarlak gövde boşluk bırakır
+		if (N.Contains(TEXT("Sigorta"))) { return FVector2f(0.20f, 0.5f); }                           // yuvarlak gövde boşluk bırakır
 		return FVector2f(0.1f, 0.2f);
 	}
 }
@@ -336,10 +337,11 @@ void AA9WorksRoom::ShowHole(float Dt)
 	if (Hiss)
 	{
 		// Tıslama akışla orantılı; kapak onu boğar.
-		const float Loud = bHole ? FMath::Clamp(A9Floor::LeakFlow(Rec()) / 0.107f, 0.f, 1.2f) * FMath::Clamp(F.AirKpa / A9Floor::RoomKpa, 0.2f, 1.f) : 0.f;
+		const float Loud = bHole ? FMath::Clamp(A9Floor::LeakFlow(Rec()) / 0.43f, 0.f, 1.2f) * FMath::Clamp(F.AirKpa / A9Floor::RoomKpa, 0.2f, 1.f) : 0.f;
 		if (Loud > 0.01f) { if (!Hiss->IsPlaying()) { Hiss->Play(); } Hiss->SetVolumeMultiplier(0.10f + 0.75f * Loud); Hiss->SetPitchMultiplier(1.f + 0.25f * F.Plug); }
 		else if (Hiss->IsPlaying()) { Hiss->Stop(); }
 	}
+	if (F.HoleMm > 0.f || F.AirKpa < A9Floor::RoomKpa) { TArray<FString> News; A9Floor::Air(Rec(), Dt / 3600.f, News); if (News.Num()) { Said = News.Last(); SaidFor = 6.f; } }
 	if (F.AirKpa < A9Floor::OutKpa && !bFixed) { Leave(); }
 }
 
@@ -379,6 +381,7 @@ void AA9WorksRoom::Leave()
 {
 	if (!bOpen) { return; }
 	bOpen = false;
+	A9Floor::bInRoom = false;
 	if (Touch) { Touch->Remember(); }
 	A9LunarMemory::Save();
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
@@ -391,6 +394,7 @@ void AA9WorksRoom::Leave()
 
 void AA9WorksRoom::EndPlay(const EEndPlayReason::Type Reason)
 {
+	A9Floor::bInRoom = false;
 	if (Note) { Note->RemoveFromParent(); Note = nullptr; }
 	if (Eye) { Eye->Destroy(); Eye = nullptr; }
 	Super::EndPlay(Reason);
@@ -729,7 +733,7 @@ FString AA9WorksRoom::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("al") && Touch) { Touch->Grab(Eye); }
 	else if (A == TEXT("el") && Touch) { if (Eye) { Eye->SetActorLocationAndRotation(GetActorLocation() + At, FRotator(Pitch, Yaw, 0.f)); } Touch->Hand(FCString::Atoi(Args.IsValidIndex(1) ? *Args[1] : TEXT("0")), Eye); }
 	else if (A == TEXT("robot")) { return BotState(); }
-	else if (A == TEXT("delik")) { A9Floor::Puncture(B, F(1) > 1.f ? F(1) : 30.f); return FString::Printf(TEXT("delik %.0f mm nokta %d kapak %.2f (%.3f sa) hava %.2f kPa yama %d | %s"), B.Floor.HoleMm, B.Floor.HoleSpot, B.Floor.Plug, B.Floor.PlugHours, B.Floor.AirKpa, B.Floor.Patches.Num(), Touch ? *Touch->State() : TEXT("")); }
+	else if (A == TEXT("delik")) { A9Floor::Puncture(B, F(1) > 1.f ? F(1) : 60.f); return FString::Printf(TEXT("delik %.0f mm nokta %d kapak %.2f (%.3f sa) hava %.2f kPa yama %d | %s"), B.Floor.HoleMm, B.Floor.HoleSpot, B.Floor.Plug, B.Floor.PlugHours, B.Floor.AirKpa, B.Floor.Patches.Num(), Touch ? *Touch->State() : TEXT("")); }
 	else if (A == TEXT("yama")) { A9Floor::Patch(B, Why); }
 	else if (A == TEXT("sigorta"))      // sigorta [tak <eşya> <göz> | cek <göz> | isit <göz> <saat>]
 	{

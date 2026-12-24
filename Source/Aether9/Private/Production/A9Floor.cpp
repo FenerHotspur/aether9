@@ -179,7 +179,7 @@ void A9Floor::Tick(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& 
 {
 	if (!B.Floor.bOpen || Hours <= 0.f) { return; }
 	Fuses(B, Hours, bPower, News);
-	Air(B, Hours, News);
+	if (!bInRoom) { Air(B, Hours, News); }
 	const bool bGarden = bPower && Live(B, 3);
 	FShared Tanks(B);
 	TArray<FA9StockItem>& S = B.Floor.Stock;
@@ -424,7 +424,7 @@ bool A9Floor::AirTest(FString& Out)
 	Open(B);
 	TArray<FString> N;
 	FString Why;
-	const bool bHole = Puncture(B, 30.f) && !Puncture(B, 30.f);
+	const bool bHole = Puncture(B, 60.f) && !Puncture(B, 60.f);
 	const float Far = LeakPull(B, 40.f), Close = LeakPull(B, 10.f);
 	float T = 0.f;
 	while (B.Floor.AirKpa > OutKpa && T < 5.f) { Air(B, 0.01f, N); T += 0.01f; }
@@ -439,8 +439,8 @@ bool A9Floor::AirTest(FString& Out)
 	const bool bFixed = Patch(B, Why) && B.Floor.HoleMm == 0.f && B.Floor.Patches.Num() == 1;
 	for (int32 i = 0; i < 100; ++i) { Air(B, 0.01f, N); }
 	const bool bBack = B.Floor.AirKpa > RoomKpa - 0.1f && B.Oxygen < 95.f;
-	Out = FString::Printf(TEXT("30 mm delik: kapı %.0f dk sonra kapanır; kağıda ivme 40 cm'de %.1f, 10 cm'de %.0f cm/s2; açıkken macun tutmaz %d, kağıt yırtılır %d (%.2f kPa), yama %d, hava döner %d"), T * 60.f, Far, Close, bBlown, bTears, Slow, bFixed, bBack);
-	return bHole && T > 0.3f && T < 2.f && Close > 162.f && Far < 20.f && bShut && bBlown && Slow < 0.6f && bTears && bFixed && bBack;
+	Out = FString::Printf(TEXT("60 mm delik: kapı %.0f dk sonra kapanır; kağıda ivme 40 cm'de %.1f, 10 cm'de %.0f cm/s2; açıkken macun tutmaz %d, kağıt yırtılır %d (%.2f kPa), yama %d, hava döner %d"), T * 60.f, Far, Close, bBlown, bTears, Slow, bFixed, bBack);
+	return bHole && T > 0.1f && T < 0.5f && Close > 162.f && Far < 40.f && bShut && bBlown && Slow < 0.6f && bTears && bFixed && bBack;
 }
 
 bool A9Floor::RobotsTest(FString& Out)

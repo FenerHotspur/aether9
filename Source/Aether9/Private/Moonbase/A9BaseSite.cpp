@@ -32,6 +32,7 @@
 #include "Mars/A9MarsLander.h"
 #include "Health/A9GymRoom.h"
 #include "Production/A9WorksRoom.h"
+#include "Living/A9Cave.h"
 #include "Industry/A9Geology.h"
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
@@ -105,6 +106,7 @@ namespace
 			else if (S && A == TEXT("ariza")) { S->DebugFault(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0, Args.Num() > 2 ? FCString::Atoi(*Args[2]) : -1); }
 			else if (S && A == TEXT("tamir")) { const int32 K = Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0; if (K >= 10) { S->BeginMend(K - 10); } else { S->MendKey(K); } }
 			else if (S && A == TEXT("ev")) { S->HomeTest(Args); }
+			else if (S && A == TEXT("agiz") && A9Save::IsTest()) { S->ToCave(Args.Num() > 1 ? FCString::Atof(*Args[1]) : 1100.f); }
 			else if (S && A == TEXT("kamera")) { S->DebugCamera(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : -1); }
 			UE_LOG(LogA9BaseSite, Display, TEXT("[A9] US: %.0f sa, evre %d, %d/10 çalışıyor, bütçe %.0f, güç %.0f/%.0f kW, akü %.0f kWh, O2 %.0f, su %.0f, besin %.0f, parça %.0f, regolit %.0f t, kargo %s"),
 				B.Hours, A9Base::Phase(B), A9Base::RunningCount(B), B.Budget, A9Base::PowerMade(B), A9Base::PowerUsed(B), B.BatteryKwh, B.Oxygen, B.Water, B.Food, B.Parts, B.FeedT, A9Base::CargoText(B.Flight.State));
@@ -848,7 +850,7 @@ bool AA9BaseSite::IsOnFloor(const FVector& P) const
 	return false;
 }
 
-bool AA9BaseSite::IsSeated() const { return (Lounge && Lounge->IsSeated()) || (Ops && Ops->IsInside()) || (IsValid(Orbit) && Orbit->IsOpen()) || Gym.IsValid() || Works.IsValid() || (Drone.IsValid() && Drone->IsOpen()) || (MarsShip.IsValid() && MarsShip->IsOpen()); }
+bool AA9BaseSite::IsSeated() const { return (Lounge && Lounge->IsSeated()) || (Ops && Ops->IsInside()) || (IsValid(Orbit) && Orbit->IsOpen()) || Gym.IsValid() || Works.IsValid() || Cave.IsValid() || (Drone.IsValid() && Drone->IsOpen()) || (MarsShip.IsValid() && MarsShip->IsOpen()); }
 
 void AA9BaseSite::OpenDrone(int32 Which)
 {
@@ -881,6 +883,50 @@ bool AA9BaseSite::AtGym(const FVector& P) const
 	const double D = A9Base::Buildings()[H].DoorM * 100.0;
 	return L.X < -230.0 && L.X > -D && FMath::Abs(L.Y) < 110.0;      // iki yatak bölmesinin arasındaki geçit
 }
+
+// Çökmüş tünelin ağzı: üssün dışında, yapılardan uzak ve düz bir yer. Aynı arazi hep aynı yeri verir.
+void AA9BaseSite::PlaceCave()
+{
+	bCaveSought = true;
+	UStaticMesh* Rim = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Aether9/Cave/Meshes/SM_MG_Agiz.SM_MG_Agiz"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	UStaticMesh* Tripod = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Aether9/Cave/Meshes/SM_MG_Ayak.SM_MG_Ayak"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!Rim) { return; }
+	double Best = 1.0e9;
+	for (int32 k = 0; k < 24; ++k)
+	{
+		const FVector Try = Centre + FRotator(0.0, k * 15.0, 0.0).Vector() * (15500.0 + 900.0 * (k % 3));
+		FVector P, N;
+		if (!Ground(Try, P, N)) { continue; }
+		double Rough = 0.0;
+		for (int32 j = 0; j < 8; ++j) { FVector Q, M; if (Ground(P + FRotator(0.0, j * 45.0, 0.0).Vector() * 750.0, Q, M)) { Rough = FMath::Max(Rough, FMath::Abs(Q.Z - P.Z)); } else { Rough += 500.0; } }
+		if (Rough < Best) { Best = Rough; CaveAt = P; }
+	}
+	if (Best > 900.0) { CaveAt = FVector::ZeroVector; return; }
+	auto Put = [this](UStaticMesh* M)
+	{
+		if (!M) { return; }
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+		C->SetStaticMesh(M);
+		C->SetMobility(EComponentMobility::Movable);
+		C->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+		C->SetCollisionResponseToAllChannels(ECR_Ignore);
+		C->SetupAttachment(Root);
+		C->RegisterComponent();
+		C->SetWorldLocation(CaveAt);
+	};
+	Put(Rim); Put(Tripod);
+	UE_LOG(LogA9BaseSite, Display, TEXT("[A9] US mağara ağzı: üsten %.0f m, pürüz %.1f m"), FVector::Dist2D(CaveAt, Centre) * 0.01, Best * 0.01);
+}
+
+void AA9BaseSite::ToCave(double Cm)
+{
+	if (CaveAt.IsZero() || !Who.IsValid()) { return; }
+	const FVector Back = (Centre - CaveAt).GetSafeNormal2D();
+	FVector P, N;
+	if (Ground(CaveAt + Back * Cm, P, N)) { Who->SetActorLocation(P + FVector(0, 0, 120), false, nullptr, ETeleportType::TeleportPhysics); Who->FaceYaw(static_cast<float>((-Back).Rotation().Yaw)); }
+}
+
+bool AA9BaseSite::AtCave(const FVector& P) const { return !CaveAt.IsZero() && FVector::Dist2D(P, CaveAt) < 620.0; }
 
 bool AA9BaseSite::AtWorks(const FVector& P) const
 {
@@ -975,6 +1021,7 @@ FString AA9BaseSite::Prompt(const FVector& P) const
 	if (PlanFor < 0 && AtBooks(P)) { return TEXT("E: Choose a book"); }
 	if (PlanFor < 0 && AtGym(P)) { return TEXT("E: Exercise room"); }
 	if (PlanFor < 0 && AtWorks(P)) { return TEXT("E: Workshop, water and garden"); }
+	if (PlanFor < 0 && AtCave(P)) { return TEXT("E: Go down the rope into the cave"); }
 	if (PlanFor < 0 && AtLab(P)) { return FString::Printf(TEXT("E: Hand over the cores   %d"), A9Geo::Carried(B)); }
 	if (PlanFor == A9Base::N) { return PlanWhy.IsEmpty() ? FString(TEXT("SAFE TO LAND   E: Set the cargo landing place")) : FString::Printf(TEXT("NOT SAFE   %s"), *PlanWhy); }
 	if (PlanFor >= 0) { return PlanWhy.IsEmpty() ? FString::Printf(TEXT("E: Mark out %s here"), A9Base::Buildings()[PlanFor].Code) : PlanWhy; }
@@ -1020,6 +1067,7 @@ bool AA9BaseSite::Use(const FVector& P)
 	if (PlanFor < 0 && AtBooks(P)) { OpenPanel(EPanel::Books); Sound(TEXT("SW_EX_Bip"), 0.3f); return true; }
 	if (PlanFor < 0 && AtGym(P)) { Gym = AA9GymRoom::Open(GetWorld(), false); return true; }
 	if (PlanFor < 0 && AtWorks(P)) { Works = AA9WorksRoom::Open(GetWorld()); return true; }
+	if (PlanFor < 0 && AtCave(P)) { Cave = AA9Cave::Open(GetWorld()); return Cave.IsValid(); }
 	if (PlanFor < 0 && AtLab(P))
 	{
 		const int32 Cores = A9Geo::HandOver(B);
@@ -1424,6 +1472,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	NoticeLeft -= Dt;
 	FA9BaseRecord& B = Rec();
 	PanelInput(Dt);
+	if (!bCaveSought && Clock > 2.f) { PlaceCave(); }
 	TArray<FString> Events;
 	const bool bDescending = bShip && !bShipDown;
 	if (!bDescending) { A9Base::Tick(B, Dt * (bResting ? RestRate : NormalRate), Events); }

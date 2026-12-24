@@ -119,6 +119,8 @@ namespace A9Floor
 	AETHER9_API float LeakPull(const FA9BaseRecord& B, float Cm);
 	AETHER9_API bool Puncture(FA9BaseRecord& B, float Mm);
 	AETHER9_API bool Patch(FA9BaseRecord& B, FString& Why);
+	/** Üssün saati hızlı akar (gerçek dakikada bir saat). Oyuncu odadayken hava gerçek saniyeyle akar; o sırada üs saati bunu işletmez. */
+	inline bool bInRoom = false;
 	AETHER9_API void Air(FA9BaseRecord& B, float Hours, TArray<FString>& News);
 	AETHER9_API bool AirTest(FString& Out);
 }

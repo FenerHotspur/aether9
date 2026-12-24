@@ -82,6 +82,8 @@ public:
 	void MendKey(int32 K);
 	/** Seyir odasında oturuyor mu? */
 	bool IsSeated() const;
+	bool InCave() const { return Cave.IsValid(); }
+	const FVector& GetCaveAt() const { return CaveAt; }
 	/** Yapılardan, kargo yerinden ve araçtan uzak, düz bir yer. */
 	bool LoungePlace(FVector& OutAt) const;
 	class AA9Lounge* GetLounge() const { return Lounge; }
@@ -346,6 +348,12 @@ private:
 	/** Deponun kapıdan uzak ucu: üretim katının kapağı. */
 	bool AtWorks(const FVector& P) const;
 	TWeakObjectPtr<class AA9WorksRoom> Works;
+	void PlaceCave();
+	void ToCave(double Cm);
+	bool AtCave(const FVector& P) const;
+	TWeakObjectPtr<class AA9Cave> Cave;
+	FVector CaveAt = FVector::ZeroVector;
+	bool bCaveSought = false;
 	TWeakObjectPtr<class AA9GymRoom> Gym;
 	TWeakObjectPtr<AA9SurfaceAstronaut> Who;
 	TWeakObjectPtr<AActor> ViewBefore;

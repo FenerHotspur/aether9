@@ -653,8 +653,17 @@ FString AA9SurfaceAstronaut::TestSuit(const TArray<FString>& Args)
 	return FString::Printf(TEXT("[A9] ELBISE oksijen %.3f, su %.3f, akü %.3f, acil akış %d, dön %d, hava %.0f m uzakta, gezici akü %.3f"), Oxygen, Cooling, SuitCell, bPurge, bTurnBack, AirAway() * 0.01, Rover ? Rover->GetCharge() : -1.f);
 }
 
+void AA9SurfaceAstronaut::Away(float Dt, float Heat, bool bLampOn)
+{
+	Cooling = FMath::Max(0.f, Cooling - Dt / SuitLife() * 0.82f * Heat * CoolingLoad * 0.85f);
+	SuitCell = FMath::Max(0.f, SuitCell - Dt / SuitLife() * (0.80f + (bLampOn ? 0.25f : 0.f)));
+	if (!bPurge && (Cooling <= 0.f || SuitCell <= 0.f)) { bPurge = true; }
+	Oxygen = FMath::Max(0.f, Oxygen - Dt / SuitLife() * ((bPurge ? 2.5f : 1.f) + (Fall ? Fall->Hull.Burn() : 0.f)));
+}
+
 bool AA9SurfaceAstronaut::IsSheltered() const
 {
+	if (Base && Base->InCave()) { return true; }
 	if (FVector::Dist2D(GetActorLocation(), CraftGround) < 520.0) { return true; }
 	FHitResult Hit;
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Shelter), false, this);

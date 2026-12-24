@@ -29,6 +29,9 @@ namespace
 		{ TEXT("SM_A9_WS_HandTools_Kit"), 4.f, TEXT("DK_Sac"), TEXT("Pil") },
 		{ TEXT("SM_A9_SG_Sigorta"), 0.12f, TEXT("LN_Seramik"), nullptr },
 		{ TEXT("SM_A9_SG_Kagit"), 0.02f, TEXT("DK_Kagit"), TEXT("Kagit") },
+		{ TEXT("SM_MG_Folyo"), 1.6f, TEXT("DK_Folyo"), TEXT("Folyo"), true },
+		{ TEXT("SM_MG_Aku"), 14.f, TEXT("DK_Sac"), nullptr },
+		{ TEXT("SM_MG_Lamba"), 1.1f, TEXT("DK_Plastik"), nullptr },
 		{ TEXT("SM_A9_SG_Tel"), 0.02f, TEXT("DK_Pil"), nullptr } };
 }
 
@@ -129,6 +132,7 @@ bool UA9Touch::Grab(const ACameraActor* Eye)
 	HandAt = I.C->GetComponentLocation();
 	HandV = FVector::ZeroVector;
 	HeldTurn = FRotator(0.0, Eye->GetActorRotation().Yaw, 0.0).Quaternion().Inverse() * I.C->GetComponentQuat();
+	if (I.Kind->bStand) { HeldTurn = FQuat::Identity; }        // yüzü bakışla aynı yöne döner: aynayı gözünle nişanlarsın
 	Voice(TEXT("LN_Kavra"), HandAt, 0.4f, 1.f);
 	return true;
 }
@@ -144,6 +148,16 @@ void UA9Touch::Release(const FVector& Push, const ACameraActor* Eye)
 			I.C->SetSimulatePhysics(false);
 			I.C->AttachToComponent(this, FAttachmentTransformRules::KeepWorldTransform);
 			I.Socket = S; I.bSliding = true;
+			Held = INDEX_NONE;
+			return;
+		}
+		if (Items[Held].Kind->bStand && Eye && HandV.Size() < 60.0)
+		{
+			// Ayağını açar ve bırakıldığı yönde kalır.
+			UStaticMeshComponent* F = Items[Held].C;
+			F->SetSimulatePhysics(false);
+			F->AttachToComponent(this, FAttachmentTransformRules::KeepWorldTransform);
+			Voice(TEXT("DK_Sac"), F->GetComponentLocation(), 0.3f, 1.3f);
 			Held = INDEX_NONE;
 			return;
 		}
@@ -203,7 +217,7 @@ void UA9Touch::Work(float Dt, const ACameraActor* Eye)
 			// Akımdaki kağıt: üstten tutulur, altı akıma gider ve çırpınır.
 			const double Pull = FMath::Atan(Draught.Size() / FMath::Max(Gravity, 20.f));
 			const FVector Sway = Draught.IsNearlyZero(1.0) ? FVector::ZeroVector : FVector::CrossProduct(Draught.GetSafeNormal(), FVector::UpVector) * (Pull * (1.0 + 0.35 * FMath::Sin(GetWorld()->GetTimeSeconds() * 31.0)));
-			FQuat Turn = FQuat::MakeFromRotationVector(Lean.GetClampedToMaxSize(0.45) + Sway.GetClampedToMaxSize(1.2)) * FRotator(0.0, Eye->GetActorRotation().Yaw, 0.0).Quaternion() * HeldTurn * I.C->GetComponentQuat().Inverse();
+			FQuat Turn = FQuat::MakeFromRotationVector(Lean.GetClampedToMaxSize(0.45) + Sway.GetClampedToMaxSize(1.2)) * (I.Kind->bStand ? Eye->GetActorQuat() : FRotator(0.0, Eye->GetActorRotation().Yaw, 0.0).Quaternion()) * HeldTurn * I.C->GetComponentQuat().Inverse();
 			Turn.EnforceShortestArcWith(FQuat::Identity);
 			I.C->SetPhysicsAngularVelocityInRadians((Turn.ToRotationVector() * W * 0.7).GetClampedToMaxSize(9.0));
 			if (I.Kind->Shake && I.Shake <= 0.f && I.Accel.Size() > 900.0)
@@ -221,7 +235,7 @@ void UA9Touch::Work(float Dt, const ACameraActor* Eye)
 			else { I.C->AddForce(FVector(0, 0, -Gravity), NAME_None, true); }
 		}
 		// Güvenlik ağı: odadan çıkan eşya yerine döner.
-		if (FVector::Dist(I.C->GetComponentLocation(), GetComponentTransform().TransformPosition(I.Home)) > 900.0)
+		if (FVector::Dist(I.C->GetComponentLocation(), GetComponentTransform().TransformPosition(I.Home)) > Range)
 		{
 			if (i == Held) { Held = INDEX_NONE; }
 			I.C->SetSimulatePhysics(false);
@@ -277,7 +291,7 @@ void UA9Touch::Hand(int32 Item, const ACameraActor* Eye)
 	if (Was != INDEX_NONE && OnSocket) { OnSocket(Was, INDEX_NONE); }
 	Wake(Items[Item]);
 	Held = Item; HoldAt = 62.f; HandAt = Items[Item].C->GetComponentLocation(); HandV = FVector::ZeroVector;
-	HeldTurn = FRotator(0.0, 180.0, 0.0).Quaternion();
+	HeldTurn = Items[Item].Kind->bStand ? FQuat::Identity : FRotator(0.0, 180.0, 0.0).Quaternion();
 }
 
 void UA9Touch::Drop(int32 Which)
@@ -323,7 +337,7 @@ void UA9Touch::Recall()
 		I.Mark = X.Mark;
 		if (Sockets.IsValidIndex(X.Socket) && InSocket(X.Socket) == INDEX_NONE) { Seat(X.Item, X.Socket); continue; }
 		I.Socket = INDEX_NONE;
-		const bool bSane = !X.At.ContainsNaN() && !X.Turn.ContainsNaN() && FVector::Dist(X.At, I.Home) < 900.0;
+		const bool bSane = !X.At.ContainsNaN() && !X.Turn.ContainsNaN() && FVector::Dist(X.At, I.Home) < Range;
 		I.C->SetRelativeLocationAndRotation(bSane ? X.At : I.Home, bSane ? X.Turn : I.Turn);
 		I.bMoved = bSane;
 	}

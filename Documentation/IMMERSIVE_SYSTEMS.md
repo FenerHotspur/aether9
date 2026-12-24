@@ -41,8 +41,8 @@ Order: 1, 2, then 4 and 3, then 7, then the rest. One mechanic is finished and m
 **Chosen, not measured.** Ratings, the 1.25 limit (typical for general fuses) and the melting time. The board is simplified: real bases use breakers.
 
 ## Leak (mechanic 4)
-**Cause.** A meteor shower can put one 30 mm hole in the wall of the production floor. **Sign.** Hiss from the wall, falling pressure, paper that leans and flutters. **Solutions.** Any flat object; then sealant (seal rubber or a spare part). Sealant does not hold while the air still streams. If nobody comes, the crew closes it from outside after four hours. Below 16 kPa the player leaves and the door shuts; nobody dies.
-**Model.** Choked flow, 0.8 x area x 0.685 x sqrt(RT); room 365 m3, 34.5 kPa oxygen. The door closes about 44 minutes after a 30 mm hole. Pull on paper from the flow into a half sphere: about 1.5 cm/s2 at 40 cm, 3.7 m/s2 at 10 cm.
+**Cause.** A meteor shower can put one 60 mm hole in the wall of the production floor. **Sign.** Hiss from the wall, falling pressure, paper that leans and flutters. **Solutions.** Any flat object; then sealant (seal rubber or a spare part). Sealant does not hold while the air still streams. If nobody comes, the crew closes it from outside after four hours. Below 16 kPa the player leaves and the door shuts; nobody dies.
+**Model.** Choked flow, 0.8 x area x 0.685 x sqrt(RT); room 365 m3, 34.5 kPa oxygen. In the room the air runs in real seconds: the door closes about 11 minutes after the hit. Pull on paper from the flow into a half sphere: about 0.2 m/s2 at 40 cm, stronger than lunar gravity inside 25 cm.
 **Chosen, not measured.** How well each object covers the hole and how long it holds.
 The patch stays on the wall for the rest of the campaign.
 

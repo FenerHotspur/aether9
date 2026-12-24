@@ -73,6 +73,17 @@ struct AETHER9_API FA9ThingSave
 	UPROPERTY() FRotator Turn = FRotator::ZeroRotator;
 };
 
+/** Ay mağarası: kalıcı kampın hali. */
+USTRUCT()
+struct AETHER9_API FA9CaveRecord
+{
+	GENERATED_BODY()
+	UPROPERTY() int32 Visits = 0;
+	UPROPERTY() bool bEnd = false;           // dibine varıldı
+	UPROPERTY() float Wh = 6.f;              // kamp aküsü, en çok 60
+	UPROPERTY() float SunWh = 0.f;           // aynayla toplanan
+};
+
 USTRUCT()
 struct AETHER9_API FA9LunarMemoryRecord
 {
@@ -102,6 +113,7 @@ struct AETHER9_API FA9LunarMemoryRecord
 	UPROPERTY() TArray<FA9EventNote> Events;
 	/** Yeri değişen eşyalar, en çok 200. */
 	UPROPERTY() TArray<FA9ThingSave> Things;
+	UPROPERTY() FA9CaveRecord Cave;
 };
 
 UCLASS()

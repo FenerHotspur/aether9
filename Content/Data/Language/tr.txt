@@ -1053,6 +1053,17 @@ Rocket	Roket
 Assembly building	Montaj binası
 Propellant tanks	Yakıt tankları
 LAUNCH PAD	fırlatma rampası
+E: Go down the rope into the cave	E: İple mağaraya in
+E: Climb the rope	E: İpe tırman
+E: Camp lamp on or off	E: Kamp lambasını aç ya da kapat
+The cable reaches seven metres	Kablo yedi metreye uzanır
+The foil catches the Sun. Turn it with your eyes, then put it down	Folyo güneşi yakaladı. Bakışınla çevir, sonra yere bırak
+No light on the cells	Gözelere ışık gelmiyor
+No footprints. Nobody ever stood here	Hiç ayak izi yok. Buraya kimse basmadı
+Air for the way back only. Climb now	Havan ancak dönüşe yeter. Şimdi tırman
+Battery # of # Wh	Akü # / # Wh
+Charging # W	Doluyor # W
+#. It is always # here	#. Burada hep # olur
 CLIMB TO MERIDIAN STATION	MERIDIAN İSTASYONUNA TIRMANIŞ
 SHIP ENGINE USED # KG   TANK #%	GEMİ MOTORU # KG HARCADI   DEPO %#
 # KM TO # KM	# KM'DEN # KM'YE
