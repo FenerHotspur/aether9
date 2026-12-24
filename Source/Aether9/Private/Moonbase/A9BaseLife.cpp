@@ -24,6 +24,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Home, Log, All);
 
 namespace
 {
+	double Day24(double H) { const double X = FMath::Fmod(H, 24.0); return X < 0.0 ? X + 24.0 : X; }
 	TAutoConsoleVariable<float> CVarHomeHour(TEXT("a9.UsSaat"), -1.f, TEXT("Üs günü sınaması: 0-24, -1 = üssün saati"));
 	TAutoConsoleVariable<int32> CVarHomeBody(TEXT("a9.UsBeden"), 0, TEXT("Yalnız sınama: 1 = üssün kendi insanı yerine gemi ekibinin bedenleri, 2 = ayrıca oyuncu uzakta da kapı oynar, 3 = Mira, Tomas, Ines"));
 	constexpr int32 Hab = static_cast<int32>(EA9Building::Habitat);
