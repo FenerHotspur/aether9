@@ -19,8 +19,8 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9RoomDust, Log, All);
 namespace
 {
 	TAutoConsoleVariable<float> CVarRoomDust(TEXT("a9.OdaToz"), 1.f, TEXT("Odalarda havada asılı toz: 0 = yok, 1 = olağan, 2 = yoğun."));
-	constexpr int32 GrainCount = 240;
-	const FVector Half(230.0, 230.0, 170.0);      // kameranın çevresindeki kutu, cm
+	constexpr int32 GrainCount = 420;
+	const FVector Half(200.0, 200.0, 150.0);      // kameranın çevresindeki kutu, cm
 }
 
 bool UA9RoomDust::ShouldCreateSubsystem(UObject* Outer) const
@@ -53,7 +53,7 @@ bool UA9RoomDust::Build()
 	for (FGrain& P : Grains)
 	{
 		P.Pos = FVector(Rng.FRandRange(-Half.X, Half.X), Rng.FRandRange(-Half.Y, Half.Y), Rng.FRandRange(-Half.Z, Half.Z));
-		P.Size = 0.07f + 0.24f * FMath::Pow(Rng.FRand(), 3.f);       // çoğu ince, birkaçı tiftik
+		P.Size = 0.09f + 0.38f * FMath::Pow(Rng.FRand(), 4.f);       // çoğu ince, birkaçı tiftik
 		P.Phase = Rng.FRandRange(0.f, 6.28f);
 	}
 	Pose.Init(FTransform(FQuat::Identity, FVector::ZeroVector, FVector::ZeroVector), GrainCount);
@@ -104,7 +104,7 @@ void UA9RoomDust::Tick(float Dt)
 		for (int32 k = 0; k < 3; ++k) { Rel[k] -= 2.0 * Half[k] * FMath::RoundToDouble(Rel[k] / (2.0 * Half[k])); }
 		P.Pos = Eye + Rel;
 		const double Dist = Rel.Size(), Edge = FMath::Max3(FMath::Abs(Rel.X) / Half.X, FMath::Abs(Rel.Y) / Half.Y, FMath::Abs(Rel.Z) / Half.Z);
-		const double Draw = FMath::Max(static_cast<double>(P.Size), Dist * 0.0014);      // bir pikselin altına inip titremesin
+		const double Draw = FMath::Max(static_cast<double>(P.Size), Dist * 0.0021);      // bir pikselin altına inip titremesin
 		const float Fade = static_cast<float>(FMath::Clamp((Dist - 25.0) / 25.0, 0.0, 1.0) * FMath::Clamp((1.0 - Edge) * 5.0, 0.0, 1.0) * P.Size / Draw);
 		const float Glint = 0.70f + 0.30f * FMath::Sin(Clock * (0.7f + P.Size * 6.f) + P.Phase * 3.f);
 		const float Bright = i < Count ? Fade * Glint * FMath::Max(Amount, 1.f) : 0.f;
