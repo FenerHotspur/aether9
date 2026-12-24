@@ -296,6 +296,7 @@ void AA9BaseSite::SetOut(int32 I)
 		C->SetLightingChannels(true, true, false);
 		C->RegisterComponent();
 		C->SetWorldTransform(W);
+		Weather(C, W.GetLocation().Z);
 		Banks.Add(C);
 	};
 	const FTransform T = Place(I);

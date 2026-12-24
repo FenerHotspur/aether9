@@ -672,7 +672,7 @@ void AA9ItvOrbit::Tick(float DeltaSeconds)
 		Eye->GetCameraComponent()->SetFieldOfView(bInside || (bTarget && bJoining) ? 74.f : 58.f);
 	}
 	Sky();
-	if (bInside && !Gym.IsValid()) { Bodies(Dt); TickFire(Dt); }
+	if (bInside && !Gym.IsValid()) { Bodies(Dt); TickFire(Dt); TickLoose(Dt); }
 	NoteLeft -= Dt;
 	if (Note)
 	{

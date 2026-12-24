@@ -62,6 +62,11 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<class UMaterialInstanceDynamic>> Night;
 	TWeakObjectPtr<class AA9GymRoom> Gym;
 	bool bWasGym = false;
+	// ---- süzülen eşya (A9ItvLoose.cpp) ----
+	void TickLoose(float Dt);
+	struct FLoose { FVector P; FVector V; FVector Spin; FQuat Q; double Size = 6.0; FVector Home; bool bStuck = false; };
+	TArray<FLoose> Loose;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> LooseMesh;
 	// ---- yaşam destek fanının arızası (A9ItvFire.cpp) ----
 	void BuildFire();
 	void TickFire(float Dt);

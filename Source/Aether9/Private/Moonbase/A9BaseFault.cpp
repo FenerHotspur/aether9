@@ -43,6 +43,17 @@ UStaticMeshComponent* AA9BaseSite::FaultPart(const TCHAR* Path)
 	return C;
 }
 
+void AA9BaseSite::Weather(UStaticMeshComponent* C, double Floor)
+{
+	if (!C) { return; }
+	for (int32 k = 0; k < C->GetNumMaterials(); ++k)
+	{
+		UMaterialInstanceDynamic* D = Cast<UMaterialInstanceDynamic>(C->GetMaterial(k));
+		if (!D) { D = C->CreateDynamicMaterialInstance(k); }
+		if (D) { D->SetScalarParameterValue(TEXT("Dis"), 1.f); D->SetScalarParameterValue(TEXT("Taban"), static_cast<float>(Floor)); }
+	}
+}
+
 void AA9BaseSite::TickFaults(float Dt)
 {
 	if (Posts.Num() == 0) { Posts.SetNum(A9Base::N); }
@@ -66,6 +77,9 @@ void AA9BaseSite::TickFaults(float Dt)
 			F.Lamp = FaultPart(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Uyari.SM_AL_Uyari"));
 			F.Lamp->SetWorldTransform(FTransform(FVector(-1.0, 0.0, 151.0)) * F.Base);
 			F.Glow = F.Lamp->CreateDynamicMaterialInstance(0);
+			Weather(F.Box, P.Z);
+			Weather(F.Door, P.Z);
+			if (F.Glow) { F.Glow->SetScalarParameterValue(TEXT("Dis"), 1.f); F.Glow->SetScalarParameterValue(TEXT("Parlak"), 9.f); }      // güneşin altında da okunur
 			for (int32 k = 0; k < 3; ++k)
 			{
 				F.Fuse[k] = FaultPart(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_SigortB.SM_AL_SigortB"));
@@ -101,7 +115,7 @@ void AA9BaseSite::TickFaults(float Dt)
 			if (!bLeak) { continue; }
 			// Conta üst köşeden kaçırır; hız içerideki basınçla azalır.
 			F.Jet[k]->SetWorldTransform(FTransform(FRotator(0.0, 0.0, k * 90.0), FVector(130.0, 0.0, 0.0), FVector(2.6, 1.5, 1.0)) * FTransform(FRotator(24.0, 14.0, 0.0), FVector(12.0, 70.0, 196.0)) * HatchOut[i]->GetComponentTransform());
-			if (F.JetMat[k]) { F.JetMat[k]->SetScalarParameterValue(TEXT("Guc"), FMath::Clamp(X.PressureKpa / static_cast<float>(A9Base::WorkKpa), 0.15f, 1.f) * (0.10f + 0.90f * FMath::Clamp(GA9SunNow, 0.f, 1.f))); }
+			if (F.JetMat[k]) { F.JetMat[k]->SetScalarParameterValue(TEXT("Guc"), FMath::Clamp(X.PressureKpa / static_cast<float>(A9Base::WorkKpa), 0.15f, 1.f) * 5.f * (0.05f + 0.95f * FMath::Clamp(GA9SunNow, 0.f, 1.f))); }
 		}
 	}
 }
@@ -283,6 +297,7 @@ void AA9BaseSite::TickWorkLamps(float Dt)
 		C->SetWorldLocationAndRotation(Best - FVector(0, 0, 2.0), FRotator(0.0, (Best - Look).Rotation().Yaw, 0.0));
 		C->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 		if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(0)) { WorkGlow.Add(D); }
+		Weather(C, Best.Z);
 		USpotLightComponent* L = NewObject<USpotLightComponent>(this);
 		L->SetupAttachment(Root);
 		L->SetMobility(EComponentMobility::Movable);
@@ -329,6 +344,7 @@ void AA9BaseSite::TickShelter(float Dt)
 		Shelter = FaultPart(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Kubbe.SM_AL_Kubbe"));
 		Shelter->SetWorldLocationAndRotation(Best, FRotator(0.0, (Best - Lander).Rotation().Yaw, 0.0));      // kapısı (-X) iniş aracına bakar
 		Shelter->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+		Weather(Shelter, Best.Z);
 		ShelterDoor = Shelter->GetComponentTransform().TransformPosition(FVector(-520.0, 0.0, 0.0));
 		bShelter = true;
 		UE_LOG(LogA9Fault, Display, TEXT("[A9] Şişme barınak kuruldu: iniş aracından %.0f m, eğim payı %.0f cm"), FVector::Dist2D(Best, Lander) * 0.01, 200.0 - Room);

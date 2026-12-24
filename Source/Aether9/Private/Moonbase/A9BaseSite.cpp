@@ -303,6 +303,7 @@ void AA9BaseSite::BuildVisual(int32 I)
 		if (S.bPressurised)
 		{
 			HatchOut[I] = Part(TEXT("SM_AL_UsKapi"), nullptr, true);      // sahibin vanalı kapısı
+			Weather(HatchOut[I], Place(I).GetLocation().Z);
 			HatchIn[I] = Part(TEXT("SM_MB_Kapak"), nullptr, true);
 			const double Long = I == static_cast<int32>(EA9Building::Greenhouse) ? 380.0 : 0.0;
 			for (int32 k = 0; k < 2; ++k)

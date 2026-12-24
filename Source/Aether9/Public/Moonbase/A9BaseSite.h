@@ -188,6 +188,8 @@ private:
 	void SetOut(int32 I);
 	UPROPERTY(Transient) TArray<FA9FaultPost> Posts;
 	UStaticMeshComponent* FaultPart(const TCHAR* Path);
+	/** Güneşte duran eşya: eskimiş boya ve Ay tozu (M_AL_*: Dis, Taban). */
+	void Weather(UStaticMeshComponent* C, double Floor);
 	void TickFaults(float Dt);
 	/** Yaşam modülünün gösterge panosu: ibreler benzetimin gerçek değerine gider (A9BaseFault.cpp). */
 	void TickGauges(float Dt);
