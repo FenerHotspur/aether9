@@ -2,7 +2,7 @@
 Tarama: 23 Aralık 2026, 18:50. Kaynak: 22 direktif, `Documentation/` ve kök belgeler, kod, kayıtlar, laptoptaki dosyalar. Durumlar koddan doğrulandı; belge ile kod ayrıldığında kod esas alındı.
 Boy: **K** birkaç saat, **O** yaklaşık bir gün, **B** birkaç gün, **D** haftalar. Tahmindir.
 
-## 0a. Güncelleme: 24 Aralık 2026, 15:45
+## 0a. Güncelleme: 24 Aralık 2026, 17:00
 Bu bölüm aşağıdaki iki taramanın üstündedir. **Görüldü** = çalışan oyunun karesinde (editör) görüldü. **Yazıldı** = kod ya da model hazır, laptopta daha derlenmedi. **Pakette** = v31'de denendi.
 
 **23 Aralık listesinden kapananlar:** A (gemide sohbet), B'nin on kişilik kısmı (bedenler v31'de), C (spor odası), 18 (gemi içi; dört yan oda da görüldü), 34'ün bağlantısı (FSR yazıldı, çalıştırılmadı), 25'in ekip kısmı (nöbet, öğün, uyku).
@@ -11,8 +11,7 @@ Bu bölüm aşağıdaki iki taramanın üstündedir. **Görüldü** = çalışan
 | # | İş | Var | Eksik |
 |---|---|---|---|
 | 49 | Demo v32 | Paket ve ölçüm betikleri | Derleme, paket, dokuz ölçüm, paketli test |
-| 50 | Mars'a motorlu iniş (MHLV) | Yazıldı: fizik, otomatik pilot, elle iki düzey, üç kamera, toz, sonuç. Fizik testi konteynerde 12 inişte geçti | Oyunda görülmesi; giriş, ısı kalkanı, frenleme aşamaları; aracın içi |
-| 51 | Mars zemini | Yerleşim, drone, fırtına görüldü | Son denemede zemin dama desenliydi: yeniden denenecek |
+| 50 | Mars'a motorlu iniş (MHLV) | Oyunda görüldü: otomatik iniş işarete 0,2 m, sert inişte gemi kaybı | Giriş, ısı kalkanı, frenleme aşamaları; aracın içi |
 | 52 | Drone sistemi | Sekiz araçtan ikisi uçuyor (Ay iticili, Mars pervaneli), dört kamera, rota, sinyal | Altı araç; hangar, şarj, bakım; görüntü içinde görüntü; ekip konuşması; itici tozu; harita |
 | 53 | SCI-02 laboratuvarı | Altı deney, teleskop, sera görüldü | Işık ve duvar düzeltmelerinin görülmesi; jeoloji masası |
 | 54 | Gemi yan odaları | Dört oda görüldü | Daire biçimli salon; dışarıdan görünüş; ITV kütle tablosu; konsol aralarındaki gri üçgenler |
@@ -24,11 +23,12 @@ Bu bölüm aşağıdaki iki taramanın üstündedir. **Görüldü** = çalışan
 | 60 | Mars bölgeleri | Bir yer | Vadi, kutup, kaya kemeri; yörüngeden Mars; Deimos |
 | 61 | Ay yüzeyi 7-13 km arası bulanık ("tenis topu") | - | Orta uzaklık dokusu |
 | 62 | Bellek | v31'de istasyon dokuları 524 MB | 450 MB sınırının altına inmesi |
+| 67 | Sanayi paketinin kalanı | Ay kazıcısı ISRU-1, Mars kepçesi, tesis | Ay cevher tesisi, damperli araç, 40 kW reaktör, dik güneş kuleleri, elektrik efektleri |
 | 63 | Hareket yakalama paketleri 03 ve 07 | Hesap ve adres | İndirme |
 
-| 64 | Otonom üs ve Mars robot sahası | Yazıldı: görev seçimi, mürettebat ve makineler, görev kontrol sayfası, fırtına, bakım | Laptop denemesinin sonucu okunmadı; direktifin tamamı değil (Mass, StateTree, eşya düzeyinde lojistik, ekip toplantıları yok) |
-| 65 | İnsanlık arşivi: 20 kitap, raf, koruma kutusu | Paket alındı, incelendi | Kitaplık modeli, okuma ekranı, metinler |
-| 66 | Hava kütüphanesi | Paket alındı, incelendi | Mars toz duvarı, eğri hortum, ince buz bulutu; Ay inişinde ışın gibi yayılan toz |
+| 64 | Otonomi | Ay üssü ve Mars sahası komutsuz çalışıyor; A-G senaryoları kural testinde geçti; mürettebat bitirdiği işi anlatıyor (`Documentation/AUTONOMY_REPORT.md`) | Ekip toplantısı, tek tek eşya, gemi ve istasyon ekibine görev, birden çok Mars sahası, araçların birbirinden kaçması |
+| 65 | Kitaplık | HAB-01'de raf, 19 kitap, okuma ekranı, kalınan yer | Geminin ve Mars'ın okuma köşesi; Savaş Sanatı için telifi bitmiş bir çeviri; Türkçe ve Danca metin |
+| 66 | Hava | Mars toz cephesi, eğri hortum, ince buz bulutu oyunda görüldü | Dünya havası: yeri fırlatma ve dönüş sahneleri olur, henüz yapılmadı |
 
 **Hâlâ açık, eski numaralarıyla:** 2, 7, 8, 9, 10, 11, 12, 13, 14 (aşama 3 ve 4), 15, 17 (istasyon), 19-21, 26-33, 35-40, 48.
 **Sahibinin kararı:** 41-47; iki ücretli Fab paketi; ithaf adları; diğer laptopun kayıt dosyası; sistem şemasının yeri (kimyasal motor gösteriyor).
