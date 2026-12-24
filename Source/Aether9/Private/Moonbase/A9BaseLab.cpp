@@ -46,12 +46,12 @@ void AA9BaseSite::TickLab(float Dt)
 	for (UMaterialInstanceDynamic* D : LabGlow) { if (D) { D->SetScalarParameterValue(TEXT("Acik"), LabHeat); } }
 	if (LabTube)
 	{
-		// Tüp Dünya'yı izler; Dünya kubbenin altında kalıyorsa kubbeden bakabildiği en alçak açıda bekler.
+		// Tüp Dünya'yı izler; Dünya kubbenin altında kalıyorsa tüp en alçak açısında durur ve ışığı damdaki aynadan (çölostat) alır.
 		FRotator R = LabEarth().Rotation();
 		R.Pitch = FMath::Clamp(R.Pitch, TubeLowest, 88.0);
 		LabTube->SetWorldRotation(FMath::RInterpTo(LabTube->GetComponentRotation(), R, Dt, 0.8f));
 	}
-	if (bLabView && (LabNear(Who->GetActorLocation()) != A9Lab::Telescope || !bLit)) { bLabView = false; ShowView(false, FVector::ZeroVector, FVector::ZeroVector); }
+	if (bLabView && ViewHold <= 0.f && (LabNear(Who->GetActorLocation()) != A9Lab::Telescope || !bLit)) { bLabView = false; ShowView(false, FVector::ZeroVector, FVector::ZeroVector); }
 }
 
 FVector AA9BaseSite::LabEarth() const
@@ -135,6 +135,7 @@ FString AA9BaseSite::LabTest(const TArray<FString>& Args)
 		const FVector At = T.TransformPosition(K == A9Lab::Telescope ? -FRotator(0.0, T.InverseTransformVectorNoScale(LabEarth()).Rotation().Yaw, 0.0).Vector() * 105.0 : FRotator(0.0, Q.Angle, 0.0).Vector() * (Q.Radius - Q.Reach - 60.0));
 		const FString Before = LabPrompt(At);
 		const bool bDid = LabUse(At);
+		if (K == A9Lab::Telescope && bLabView) { ViewHold = 9.f; }
 		return FString::Printf(TEXT("birim %d '%s' -> %d, '%s', sonra '%s'"), K, *Before, bDid ? 1 : 0, *NoticeText, *LabPrompt(At));
 	}
 	return FString::Printf(TEXT("birim %d, parça %d, Dünya yüksekliği %.0f derece"), K, LabParts.Num(), LabEarth().Rotation().Pitch);

@@ -2,18 +2,22 @@
 # cm, Unreal ekseni; +X resimde bize bakan yüz; pivot ayakların altı. Resmin 1 pikseli = 1,76 cm.
 import os,sys
 _d=os.path.dirname(os.path.abspath(__file__));_a=sys.argv;_arg=_a[1] if len(_a)>1 else '';_s=open(_d+'/a9_mus_mesh.py',encoding='utf-8').read();exec(_s.split('def pist():')[0]);exec(open(_d+'/a9_mhlv_yer.py',encoding='utf-8').read())
-m=N();cap=278.;H0,H1,H2,H3=496.,519.,704.,936.
+m=N();cap=278.;H0,H1,H2,H3=520.,544.,752.,966.;KAPI=34.             # KAPI: resimdeki kapının açısı; araçta +X'e, iki ayağın arasına gelir
 def gv(a,z): return px('GOVDE',min(.9995,max(.0005,1-a)),(z-H0)/(H3-H0))
-P=[(H0,274),(H1,cap),(H1+60,cap),(H1+120,cap),(H2,cap),(H2+60,248),(H2+120,214),(H2+180,174),(H3,127)]
+P=[(H0,270),(H1,cap),(H1+100,cap),(H2,cap+2),(754,281),(775,273),(822,240),(870,212),(920,180),(H3,151)]
 b0=sys.modules['__main__'];Z=[0]
 L=[0]
 for a,b in zip(P,P[1:]): L.append(L[-1]+math.dist(a,b))
 ZT=lambda t:float(__import__('numpy').interp(t*L[-1],L,[p[0] for p in P]))
-donel(m,(0,0,0),(0,0,1),P,lambda a,t:gv(a,ZT(t)),64,pi,3*pi)
-donel(m,(0,0,0),(0,0,1),[(H3-4,127),(H3+16,122),(H3+22,96),(H3+30,90),(H3+30,0)],lambda a,t:pal(KOYU,a*9),40)          # kenetlenme halkası
-donel(m,(0,0,0),(0,0,1),[(H0-14,268),(H0-8,284),(H0+16,284),(H0+22,276)],lambda a,t:pal(KOYU,a*11),56)
+donel(m,(0,0,0),(0,0,1),P,lambda a,t:gv(a,ZT(t)),64,pi+math.radians(KAPI),3*pi+math.radians(KAPI))
+donel(m,(0,0,0),(0,0,1),[(H3-4,151),(H3+12,147),(H3+18,112),(H3+26,104),(H3+26,0)],lambda a,t:pal(KOYU,a*9),40)          # kenetlenme halkası
+donel(m,(0,0,0),(0,0,1),[(478,150),(486,215),(500,250),(H0+1,271)],lambda a,t:pal(CELIK,a*13),56)
+for k in range(8):                                       # iki kademeyi tutan sekiz ayak
+    a=k*pi/4+.2;e=V((c_(a),s_(a),0));t=V((-e.y,e.x,0));kutuR(m,-1,1,-1,1,0,.5,{}) if 0 else m.sil(e*274+V((0,0,556)),e*280+V((0,0,528)),13,11,KOYU,6)
+    for s in(-1,1): m.sil(e*278+V((0,0,530)),e*300+t*s*34+V((0,0,486)),4.5,None,CELIK,8)
+for k in range(3): a=k*2*pi/3+.9;e=V((c_(a),s_(a),0));t=V((-e.y,e.x,0));m.yol([e*118+t*-26+V((0,0,986)),e*118+t*-24+V((0,0,1004)),e*118+t*24+V((0,0,1004)),e*118+t*26+V((0,0,986))],1.8,CELIK,8)
 # iniş kademesi: sekizgen, folyo ve borulu yüzler sırayla
-R8=322.;Q=[V((R8*c_((k+.5)*pi/4),R8*s_((k+.5)*pi/4),0)) for k in range(8)];z0,z1=186.,486.
+R8=322.;Q=[V((R8*c_((k+.5)*pi/4),R8*s_((k+.5)*pi/4),0)) for k in range(8)];z0,z1=186.,484.
 for k in range(8):
     a,b=Q[k],Q[(k+1)%8];r='FOLYO2' if k in(1,4,6) else 'FOLYO';yuz(m,[a+V((0,0,z0)),b+V((0,0,z0)),b+V((0,0,z1)),a+V((0,0,z1))],[px(r,1,0),px(r,0,0),px(r,0,1),px(r,1,1)],(0,0,330))
     for z in(z0,z1): kiris(m,a+V((0,0,z)),b+V((0,0,z)),9,10,CELIK)
@@ -46,25 +50,27 @@ for k in range(4):
         elif k%2==0: donel(m,o+V((0,0,262)),(0,0,1),[(-44*c_(u*pi/9),max(.0,44*s_(u*pi/9))) for u in range(10)],lambda q,u:px('TANK',tk(q*2),.2+.6*u),24)
         else: kutuR(m,o.x-26,o.x+26,o.y-26,o.y+26,330,404,{'*':'KUTU'},CELIK)
 # itici öbekleri, gerçek hacim (resimdekilerin üstüne)
-def yon(d): a=-math.radians(d);return V((c_(a),s_(a),0))
-for d in(9.5,99.5,189.5,-80.5):
-    e=yon(d);t=V((-e.y,e.x,0));o=e*(cap+14)+V((0,0,672));m.sil(o-e*18,o+e*10,23,17,BEYAZ,4)
+def yon(d): a=-math.radians(d-KAPI);return V((c_(a),s_(a),0))
+for d in(-15.7,74.3,164.3,254.3):
+    e=yon(d);t=V((-e.y,e.x,0));o=e*(cap+14)+V((0,0,709));m.sil(o-e*18,o+e*10,23,17,BEYAZ,4)
     for q in(t,-t,V((0,0,1)),V((0,0,-1))): m.sil(o+q*14,o+q*22,5,6,KOYU,12);m.sil(o+q*22,o+q*38,6,11,KOYU,14)
 # kapak çerçevesi, tutamaklar, merdiven, pencere çerçeveleri
 def yuzde(d,z,o=0.):                                     # gövde yüzünde nokta
     r=float(__import__('numpy').interp(z,[p[0] for p in P],[p[1] for p in P]))+o;e=yon(d);return V((e.x*r,e.y*r,z))
-K=[(-59,540),(-59,690),(-55,708),(-39,708),(-35,690),(-35,540),(-39,524),(-55,524),(-59,540)];m.yol([yuzde(d,z,3) for d,z in K],4.2,CELIK,10)
-for d in(-63,-31): m.yol([yuzde(d,560,1),yuzde(d,560,9),yuzde(d,672,9),yuzde(d,672,1)],2.0,SARI,8)
-for z in(566,662): m.sil(yuzde(-61,z,6),yuzde(-53,z,7),4,None,KOYU,8)
-G=[z for z in range(505,900,34)]
-for d in(-24.6,-15.4): m.yol([yuzde(d,z,13) for z in(500,560,640,700,760,800)]+[yuzde(d,806,1)],2.2,CELIK,8)
-for z in range(515,800,31): m.sil(yuzde(-24.6,z,13),yuzde(-15.4,z,13),1.7,None,CELIK,8)
-for z in(520,640,760):
-    for d in(-24.6,-15.4): m.sil(yuzde(d,z,0),yuzde(d,z,13),1.8,None,CELIK,6)
-for K in([(-61,806),(-61,858),(-36,866),(-35,812),(-61,806)],[(-30,814),(-31,868),(-13,868),(-9,838),(-15,824),(-30,814)]): m.yol([yuzde(d,z,2) for d,z in K],3.4,CELIK,8)
+K=[(22,570),(22,700),(25,718),(43,718),(46,700),(46,570),(43,553),(25,553),(22,570)];m.yol([yuzde(d,z,2.5) for d,z in K],3.2,CELIK,10)
+for d in(18.5,51.): m.yol([yuzde(d,592,1),yuzde(d,592,9),yuzde(d,684,9),yuzde(d,684,1)],1.9,SARI,8)
+for z in(592,684):
+    for d in(20,48): m.sil(yuzde(d-1.5,z,6),yuzde(d+1.5,z,6),3.4,None,KOYU,8)
+# kapıdan yere merdiven (sahibin gün doğumu resmi): basamaklar ve korkuluk
+q0,q1=V((cap+8,0,548)),V((cap+356,0,4))
+for s in(-1,1):
+    t=V((0,s*29,0));kiris(m,q0+t,q1+t,5,11,CELIK);m.yol([q0+t+V((-4,0,0)),q0+t+V((-2,0,88)),q0+t+V((22,0,92)),q0.lerp(q1,.5)+t+V((26,0,52)),q0.lerp(q1,.82)+t+V((20,0,40)),q0.lerp(q1,.86)+t],2.0,CELIK,8)
+    for v in(.25,.5,.7): m.sil(q0.lerp(q1,v)+t,q0.lerp(q1,v)+t+V((26,0,52-10*v)),1.5,None,CELIK,6)
+for k in range(17): p=q0.lerp(q1,(k+.6)/17.4);kiris(m,p+V((0,-29,0)),p+V((0,29,0)),13,3,CELIK)
+kiris(m,q0+V((-14,-34,0)),q0+V((-14,34,0)),30,5,CELIK)
 # direk: kamera ve LiDAR; çanak
-q=yuzde(-86,902);m.yol([q,q+V((10,10,60)),q+V((14,6,118))],3,CELIK,8);m.yol([yuzde(-66,916),q+V((10,10,60))],2,CELIK,8);kutuR(m,q.x-8,q.x+40,q.y-16,q.y+16,q.z+112,q.z+140,{},BEYAZ);m.sil(q+V((40,-6,128)),q+V((52,-6,128)),8,9,SIYAH,16);m.sil(q+V((40,8,126)),q+V((46,8,126)),5,None,KOYU,12);m.sil(q+V((0,0,140)),q+V((0,0,196)),1.2,.6,CELIK,6)
-q=yuzde(50,900);m.sil(q-V((0,0,20)),q+V((0,0,52)),9,7,BEYAZ,12);e=V((.55,-.45,.70)).normalized();o=q+V((0,0,60));m.sil(o-e*6,o+e*6,12,10,KOYU,16);pr=[(6,3),(10,34),(20,64),(32,86)]
+q=yuzde(-86,930);m.yol([q,q+V((10,10,60)),q+V((14,6,118))],3,CELIK,8);m.yol([yuzde(-66,944),q+V((10,10,60))],2,CELIK,8);kutuR(m,q.x-8,q.x+40,q.y-16,q.y+16,q.z+112,q.z+140,{},BEYAZ);m.sil(q+V((40,-6,128)),q+V((52,-6,128)),8,9,SIYAH,16);m.sil(q+V((40,8,126)),q+V((46,8,126)),5,None,KOYU,12);m.sil(q+V((0,0,140)),q+V((0,0,196)),1.2,.6,CELIK,6)
+q=yuzde(120,930);m.sil(q-V((0,0,20)),q+V((0,0,52)),9,7,BEYAZ,12);e=V((.55,-.45,.70)).normalized();o=q+V((0,0,60));m.sil(o-e*6,o+e*6,12,10,KOYU,16);pr=[(6,3),(10,34),(20,64),(32,86)]
 donel(m,o,e,pr,lambda a,t:px('CANAK',.1+.5*t,.3+.3*tk(a*4)),36,ic=True);donel(m,o-e*1.5,e,pr,lambda a,t:pal(BEYAZ,a*5),36)
 w=V((0,0,1)).cross(e).normalized();u=e.cross(w)
 for k in range(3): a=k*2*pi/3;m.sil(o+e*30+(w*c_(a)+u*s_(a))*82,o+e*78,1.6,None,CELIK,6)
@@ -77,5 +83,5 @@ if _arg:
     w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.45,.36,.28,1)
     l=bpy.data.lights.new('l','SUN');l.energy=3.4;lo=bpy.data.objects.new('l',l);lo.rotation_euler=(math.radians(52),0,math.radians(25));S.collection.objects.link(lo)
     c=bpy.data.cameras.new('c');c.lens=42;c.clip_end=99999;co=bpy.data.objects.new('c',c);S.collection.objects.link(co);S.camera=co;S.render.engine='CYCLES';S.cycles.samples=24;S.cycles.use_denoising=False;S.render.resolution_x=1000;S.render.resolution_y=820;S.view_settings.view_transform='Standard';S.render.image_settings.file_format='JPEG'
-    for i,p in enumerate(((1750,-60,330),(-1000,1350,700))):
+    for i,p in enumerate(((1650,620,360),(-1000,1350,700))):
         co.location=p;co.rotation_euler=(V((0,0,480))-V(p)).to_track_quat('-Z','Y').to_euler();S.render.filepath=_arg.replace('.jpg','%d.jpg'%i);bpy.ops.render.render(write_still=True)

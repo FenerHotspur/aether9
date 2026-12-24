@@ -157,7 +157,7 @@ def modul_hab():
     for a in range(6): b = 2*pi*a/6+.3; lamba(3.0*C(b), 3.0*S(b), 3.92, .8, b+pi/2)
     yaz('SM_MB_HAB_Modul')
 def modul_sci():
-    yeni(); r = 5.05; p = ic_daire(4.95, 32); zemin(p); duvar(p, ZF, 3.35); lathe('tav', [(4.95, 3.35, 0), (3.0, 3.40, 1)], 32, [IC]); lathe('cati', [(5.9, 3.40, 0), (5.6, 3.62, .3), (3.1, 3.72, 1)], 8, ['EX_Beyaz']).rotation_euler = (0, 0, pi/8)
+    yeni(); r = 5.05; p = ic_daire(4.72, 32); zemin(p); duvar(p, ZF, 3.35); lathe('tav', [(4.72, 3.35, 0), (3.0, 3.40, 1)], 32, [IC]); lathe('cati', [(5.9, 3.40, 0), (5.6, 3.62, .3), (3.1, 3.72, 1)], 8, ['EX_Beyaz']).rotation_euler = (0, 0, pi/8)
     lathe('kupola', [(3.0+0, 3.40, 0), (3.0, 3.75, .1), (2.75, 4.7, .4), (1.9, 5.6, .7), (.0001, 6.05, 1)], 24, [CM])
     for i in range(12):
         a = 2*pi*i/12; q = [(3.02, 3.7), (2.77, 4.7), (1.92, 5.6), (.05, 6.07)]

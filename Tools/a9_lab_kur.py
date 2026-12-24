@@ -11,7 +11,7 @@ def _():
         for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,max_texture_size=1024).items(): t.set_editor_property(k,v)
         eal.save_loaded_asset(t);m=Mat('M_LB_'+a,'Materials',two_sided=a=='Botanik');s=m.n('TextureSample',texture=t);A=m.h('return m;',M1,m=s);al=m.n('Constant',r=0)
         mel.connect_material_expressions(s,'A',A,'m')
-        m.cik(m.h('return c*.92*lerp(1.,.45,saturate(1.-abs(m-.5)*6.));',c=s,m=A),'MP_BASE_COLOR');m.cik(m.h('return step(.8,m)*.85;',M1,m=A),'MP_METALLIC')
+        m.cik(m.h('return c*.92*lerp(1.,.45,saturate(1.-abs(m-.5)*6.));',c=s,m=A),'MP_BASE_COLOR');m.cik(m.h('return step(.8,m)*.30;',M1,m=A),'MP_METALLIC')
         m.cik(m.h('float l=dot(c,float3(.3,.59,.11));return clamp(.64-.20*l-.16*step(.8,m),.28,.9);',M1,c=s,m=A),'MP_ROUGHNESS')
         # Kendi ışıyan yerler: ekran, gösterge lambası, kültür tüpü. Acik: birimde elektrik var mı.
         m.cik(m.h('return c*c*saturate(1.-abs(m-.5)*6.)*Acik*1.7'+PE+'+c*Guc*.31'+PE+';',c=s,m=A,Acik=m.sp('Acik',1),Guc=m.sp('Guc',0)),'MP_EMISSIVE_COLOR');m.bit()

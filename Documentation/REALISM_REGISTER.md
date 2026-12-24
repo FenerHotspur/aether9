@@ -82,3 +82,19 @@ Every row marked wrong or decorative is work, not a feature.
 - **Place:** the Mars plain is invented. It is not a measured height map. Dust devils move at 4 to 10 m/s and carry no lightning.
 - **Not done:** six of the eight drones, wing flight, picture in picture, focus and aperture controls, racks, charging, maintenance bench, crew talk, dust raised by thrusters, map drawing.
 - **Tests:** self-test "drone", scenarios `dr1` (Mars), `dr2` (Moon).
+
+## Science laboratory (SCI-02, ITV-01) - 24 December 2026
+
+| Station | Model | Source of the numbers | Simplification |
+|---|---|---|---|
+| Biology | plate count of recycled water, 48 h incubation, limit 50 colonies per millilitre | station potable water limit for heterotrophic bacteria | the count follows the wear of HAB-01 linearly; not measured data |
+| Chemistry | FeTiO3 + H2 -> Fe + TiO2 + H2O; one oxygen atom per ilmenite: 10.55 % of its mass | atomic masses; TiO2 share from the Apollo 15 analyses in `LUNAR_INDUSTRY.md` | upper limit: all TiO2 is taken as ilmenite and all of it reacts |
+| Physics | free fall in an evacuated bell jar, t = sqrt(2h/g), g = 1.625 m/s2 | Apollo 15 hammer and feather experiment | none |
+| Botany | red lettuce, 28 days, 8 litres of water, half a day of food | duration of the station lettuce experiments | yield is a game value |
+| Robotics | drone repair, 3 h | none | game value |
+| Telescope | Earth seen under 3.2 degrees; Earth itself is about 2 degrees wide from the Moon | geometry | when Earth stands lower than 36 degrees the light comes over a roof mirror (coelostat); the mirror has no model of its own yet |
+| Micro-gravity rack (ship) | Rayleigh oscillation of a free drop, second mode: f = sqrt(8 s / (d R^3)) / 2 pi = 3.8 Hz for 1 cm water | classical result; same method is used for surface tension in free fall | the drop is not shown |
+
+## Mars lander MHLV - reference only
+
+Shape and proportions from the owner's drawings and pictures. It stands on the pad of the Mars flight simulator and does not fly yet. The pack's landing profile uses parachutes; for a crewed lander of tens of tonnes parachutes are not enough on Mars and published studies use supersonic retropropulsion. The numbers of the pack are therefore not used as they stand. Its order of events also puts leg deployment (50 m) after the dust phase (20 m).

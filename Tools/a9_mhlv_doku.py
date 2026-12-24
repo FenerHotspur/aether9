@@ -8,29 +8,29 @@ g=cv2.GaussianBlur(rg.normal(0,1,I.shape[:2]).astype(np.float32),(0,0),1.1);P=np
 def renk(a,h): f=a.astype(np.float32);return np.clip(f*(np.array(h,np.float32)/np.median(f.reshape(-1,3),0)),0,255).astype(np.uint8)
 T=np.zeros((2048,2048,3),np.uint8);T[:]=(200,206,210);YER={}
 def koy(ad,a,x,y): T[y:y+a.shape[0],x:x+a.shape[1]]=a;YER[ad]=(x,y,a.shape[1],a.shape[0])
-def sar(kesit,W,H,t0,t1):
-    """kesit: v -> (yarıçap px, kenar y, sarkma); cx=672. Silindirin görünen yüzünü açar."""
-    th=np.linspace(t0,t1,W)[None,:]*np.pi/180;v=np.linspace(0,1,H);R=np.array([kesit(q) for q in v],np.float32)
-    return cv2.remap(P,(672+R[:,:1]*np.sin(th)).astype(np.float32),(R[:,1:2]+R[:,2:3]*np.cos(th)).astype(np.float32),cv2.INTER_CUBIC)
-def kesit(v):                                           # v 0 üst halka, 1 alt kenar
-    y=118+v*(366-118);a=np.interp(y,[118,250,346,366],[72,158,158,156]);return a,np.interp(y,[118,250,366],[119,250,352]),np.interp(y,[118,250,366],[-5,-22,20])
+J=cv2.imread(K+'Paketler_2412/mhlv/ConceptRenders/A9_MHLV_Inis.jpg');J=cv2.warpAffine(J,cv2.getRotationMatrix2D((1320,400),6.3,1),(J.shape[1],J.shape[0]))   # iniş resmi: araç 6 derece yatık
+def kapat(a,L):
+    m=np.zeros(a.shape[:2],np.uint8)
+    for x0,y0,x1,y1 in L: m[y0:y1,x0:x1]=255
+    q=cv2.inpaint(a,m,7,cv2.INPAINT_TELEA);g=cv2.GaussianBlur(rg.normal(0,1,m.shape).astype(np.float32),(0,0),1.2);return np.where(m[...,None]>0,np.clip(q+g[...,None]/g.std()*3,0,255),q).astype(np.uint8)
+KES=np.array([[165,147,-10],[350,264,-3],[372,272,-2],[575,269,14],[598,262,17]],np.float32)     # resim satırı, yarıçap, sarkma
+def sar(a,W,H,t0,t1):
+    th=np.linspace(t0,t1,W)[None,:]*np.pi/180;y=np.linspace(165,598,H);R=np.interp(y,KES[:,0],KES[:,1])[:,None];sg=np.interp(y,KES[:,0],KES[:,2])[:,None]
+    return cv2.remap(a,(1319+R*np.sin(th)).astype(np.float32),(y[:,None]+sg*np.cos(th)).astype(np.float32),cv2.INTER_CUBIC)
 W,H=2048,700
-def esitle(a):                                          # güneşin yönünü boyadan çıkar: sütun ve kuşak başına aydınlık
-    f=a.astype(np.float32);w=a.shape[1]
-    for y0,y1 in((0,370),(330,H)):
-        k=np.percentile(f[y0:y1].max(2),72,axis=0);k=cv2.GaussianBlur(np.pad(k,60,mode='edge')[None].astype(np.float32),(0,0),34)[0][60:60+w];g=(205./k)[None,:,None]
-        t=np.clip((np.arange(y0,y1)-330)/40.,0,1)[:,None,None] if y0 else np.ones((y1-y0,1,1));e=np.arange(y0,y1);t=(1-np.clip((e-330)/40.,0,1))[:,None,None] if not y0 else t
-        f[y0:y1]*=1+(g-1)*t
-    return np.clip(f,0,255).astype(np.uint8)
-on=esitle(sar(kesit,int(W*120/360),H,-70,50));yan=esitle(sar(kesit,int(W*48/360),H,4,48));sol=on.shape[1]
-S=[yan[:,::-1],yan,yan[:,::-1],yan,yan[:,::-1]];ark=cv2.resize(np.hstack(S),(W-sol,H));bas=int(W*110/360)          # u: (açı+180)/360
+def esitle(a):
+    f=a.astype(np.float32);k=np.percentile(f.max(2),70,axis=0);w=len(k);k=cv2.GaussianBlur(np.pad(k,60,mode='edge')[None].astype(np.float32),(0,0),40)[0][60:60+w];return np.clip(f*(208./k)[None,:,None],0,255).astype(np.uint8)
+ON0,ON1,AR0,AR1=-62.,72.,-58.,-1.5
+TW=round(W*160/360);TAM=sar(J,TW,H,-80,80);k=TW/1200.;X=lambda L:[(int(a*k),b,int(c*k),d) for a,b,c,d in L]                 # bütün görünen yüz; armalar ve bayraklar burada silinir
+TAM=kapat(TAM,X([(86,158,228,248),(98,370,202,438),(794,246,906,304)]));TB=kapat(TAM,X([(404,322,562,462)]));dk=lambda a:int(round((a+80)/160*TW))
+on=esitle(TAM[:,dk(ON0):dk(ON1)]);yan=esitle(TB[:,dk(AR0):dk(AR1)]);sol=on.shape[1]
+ark=cv2.resize(np.hstack([yan[:,::-1],yan,yan[:,::-1],yan]),(W-sol,H));bas=int(W*(180+ON0)/360)
 hal=np.hstack([ark[:,ark.shape[1]-bas:],on,ark[:,:W-sol-bas]])
-for q in(bas,):
-    b=14;seg=hal[:,q-b:q+b].astype(np.float32);l,r=seg[:,:1],seg[:,-1:];t=np.linspace(0,1,2*b)[None,:,None];hal[:,q-b:q+b]=np.clip(seg*.35+(l*(1-t)+r*t)*.65,0,255).astype(np.uint8)
-koy('GOVDE',renk(hal,(188,198,204)),0,0)
+b=14;q=bas+sol;seg=hal[:,q-b:q+b].astype(np.float32);l,r=seg[:,:1],seg[:,-1:];t=np.linspace(0,1,2*b)[None,:,None];hal[:,q-b:q+b]=np.clip(seg*.35+(l*(1-t)+r*t)*.65,0,255).astype(np.uint8)
+koy('GOVDE',renk(hal,(190,199,204)),0,0)
 def duz(p,w,h): return cv2.warpPerspective(P,cv2.getPerspectiveTransform(np.array(p,np.float32),np.array([[0,0],[w,0],[w,h],[0,h]],np.float32)),(w,h),flags=cv2.INTER_CUBIC)
 M=cv2.imread(K+'Paketler_2412/mhlv/ConceptRenders/A9_MHLV_Motor.jpg')      # motor bölmesinin yakın çekimi: gerçek folyo ve çan
-f=np.hstack([M[6:150,1655:1890],M[6:150,1655:1890][:,::-1]]);f=np.vstack([f,f[::-1]]);f=cv2.resize(f,(420,500),interpolation=cv2.INTER_CUBIC);koy('FOLYO',f,0,706)
+Kq=cv2.imread(K+'Paketler_2412/mhlv/ConceptRenders/A9_MHLV_Kol.jpg');f=Kq[482:742,398:622];f=np.hstack([f,f[:,::-1]]);f=np.vstack([f,f[::-1]]);f=cv2.resize(f,(420,500),interpolation=cv2.INTER_AREA);koy('FOLYO',f,0,706)
 koy('FOLYO2',duz([(680,371),(797,374),(797,540),(680,536)],420,500),426,706)
 tk=[]
 for q in np.linspace(0,1,260): y=402+q*118;r=27*np.sqrt(max(0.,1-max(0,(22-(y-402))/22,(22-(520-y))/22)**2));x=804+r*np.sin(np.linspace(-1.2,1.2,300));tk.append(cv2.remap(P,x.astype(np.float32)[None],np.full((1,300),y,np.float32),cv2.INTER_CUBIC))

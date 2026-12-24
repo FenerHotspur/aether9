@@ -28,12 +28,12 @@ namespace
 const A9Lab::FBench& A9Lab::Bench(int32 K)
 {
 	static const FBench List[Count] = {
-		{ TEXT("SM_LB_Bio"), TEXT("Biology"), TEXT("Test the recycled water"), 56.0, 438.0, 40.0, 48.f },                       // ısıya dayanıklı bakteri sayımı: 48 saat bekletme
-		{ TEXT("SM_LB_Kimya"), TEXT("Chemistry"), TEXT("Make oxygen from a soil sample"), 98.0, 438.0, 40.0, 4.f },
-		{ TEXT("SM_LB_Fizik"), TEXT("Physics"), TEXT("Drop a hammer and a feather in the bell jar"), 134.0, 436.0, 40.0, 0.f },
-		{ TEXT("SM_LB_Depo"), TEXT("Sample storage"), TEXT("Put the cores in the cold store"), 170.0, 436.0, 40.0, 0.f },
-		{ TEXT("SM_LB_Robot"), TEXT("Robotics"), TEXT("Repair the drones"), 212.0, 430.0, 48.0, 3.f },
-		{ TEXT("SM_LB_Botanik"), TEXT("Botany"), TEXT("Sow lettuce"), 256.0, 430.0, 48.0, 28.f * 24.f },                         // istasyondaki kırmızı marul: 28 gün
+		{ TEXT("SM_LB_Bio"), TEXT("Biology"), TEXT("Test the recycled water"), 56.0, 414.0, 40.0, 48.f },                       // ısıya dayanıklı bakteri sayımı: 48 saat bekletme
+		{ TEXT("SM_LB_Kimya"), TEXT("Chemistry"), TEXT("Make oxygen from a soil sample"), 98.0, 414.0, 40.0, 4.f },
+		{ TEXT("SM_LB_Fizik"), TEXT("Physics"), TEXT("Drop a hammer and a feather in the bell jar"), 134.0, 412.0, 40.0, 0.f },
+		{ TEXT("SM_LB_Depo"), TEXT("Sample storage"), TEXT("Put the cores in the cold store"), 170.0, 412.0, 40.0, 0.f },
+		{ TEXT("SM_LB_Robot"), TEXT("Robotics"), TEXT("Repair the drones"), 212.0, 406.0, 48.0, 3.f },
+		{ TEXT("SM_LB_Botanik"), TEXT("Botany"), TEXT("Sow lettuce"), 256.0, 406.0, 48.0, 28.f * 24.f },                         // istasyondaki kırmızı marul: 28 gün
 		{ TEXT("SM_LB_Teleskop"), TEXT("Telescope"), TEXT("Look at the Earth"), 0.0, 0.0, 60.0, 0.f } };
 	return List[FMath::Clamp(K, 0, Count - 1)];
 }
