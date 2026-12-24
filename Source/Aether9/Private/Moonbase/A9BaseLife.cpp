@@ -147,7 +147,7 @@ void AA9BaseSite::HomePath(FHome& M, const FVector& To) const
 
 int32 AA9BaseSite::PickHome(int32 I) const
 {
-	const FHome& M = Home[I];
+	const FHome& M = Homes[I];
 	const TArray<FChore>& C = Chores();
 	const uint8 Want = ShiftOf(I, HomeHour());
 	const uint8 Now = Want ? Want : static_cast<uint8>(Own);
@@ -158,7 +158,7 @@ int32 AA9BaseSite::PickHome(int32 I) const
 	{
 		if (!(C[k].When & Now)) { continue; }
 		bool bFree = true;
-		for (int32 o = 0; o < 3; ++o) { bFree = bFree && (o == I || Home[o].Deed < 0 || Home[o].Stage == EHome::Out || FVector::Dist2D(C[Home[o].Deed].At, C[k].At) > 74.0); }
+		for (int32 o = 0; o < 3; ++o) { bFree = bFree && (o == I || Homes[o].Deed < 0 || Homes[o].Stage == EHome::Out || FVector::Dist2D(C[Homes[o].Deed].At, C[k].At) > 74.0); }
 		// Oyuncunun durduğu yere gidilmez.
 		if (Who.IsValid() && FVector::Dist2D(Local(Hab, Who->GetActorLocation()), C[k].At) < 85.0) { bFree = false; }
 		if (!bFree) { continue; }
@@ -176,7 +176,7 @@ int32 AA9BaseSite::PickHome(int32 I) const
 
 void AA9BaseSite::HomeDeed(int32 I, int32 Deed, bool bAtOnce)
 {
-	FHome& M = Home[I];
+	FHome& M = Homes[I];
 	const FChore& C = Chores()[Deed];
 	if (M.Deed >= 0) { M.Last.Add(M.Deed, HomeClock); }
 	M.Deed = Deed;
@@ -191,7 +191,7 @@ void AA9BaseSite::HomeDeed(int32 I, int32 Deed, bool bAtOnce)
 
 void AA9BaseSite::EndHome()
 {
-	for (FHome& M : Home) { if (IsValid(M.Body)) { M.Body->Destroy(); } M = FHome(); }
+	for (FHome& M : Homes) { if (IsValid(M.Body)) { M.Body->Destroy(); } M = FHome(); }
 	LockUser = -1;
 }
 
@@ -237,7 +237,7 @@ void AA9BaseSite::TickHome(float Dt)
 	const double ToRoom = T.Rotator().Yaw + 180.0;
 	for (int32 i = 0; i < 3; ++i)
 	{
-		FHome& M = Home[i];
+		FHome& M = Homes[i];
 		AA9CrewMember* Man = Crew[i].Man;
 		if (!Man) { continue; }
 		M.T += Dt;
@@ -348,7 +348,7 @@ void AA9BaseSite::TickHome(float Dt)
 /** Evdeki bir kişinin bir karesi: yürüyüş, oturma, eller, bakış. */
 void AA9BaseSite::HomeBody(int32 I, float Dt, const FTransform& Room, const FVector& Eyes)
 {
-	FHome& M = Home[I];
+	FHome& M = Homes[I];
 	const FVector You = Room.InverseTransformPosition(Eyes);
 	const FChore* C = M.Deed >= 0 ? &Chores()[M.Deed] : nullptr;
 	const bool bSeat = C && C->Seat > 0.0;
@@ -370,7 +370,7 @@ void AA9BaseSite::HomeBody(int32 I, float Dt, const FTransform& Room, const FVec
 			bool bWait = false;
 			auto Ahead = [&](const FVector& X, double R) { const FVector Q = FVector(X.X - M.P.X, X.Y - M.P.Y, 0.0); return Q.Size() < R && FVector::DotProduct(Q.GetSafeNormal(), Dir) > 0.35; };
 			bWait = Ahead(You, 92.0);
-			for (int32 o = 0; o < 3; ++o) { if (o != I && Home[o].Stage != EHome::Out && Home[o].Stage != EHome::ToDoor && Home[o].Stage != EHome::GoOut && (o < I || Home[o].bThere) && Ahead(Home[o].P, 62.0)) { bWait = true; } }
+			for (int32 o = 0; o < 3; ++o) { if (o != I && Homes[o].Stage != EHome::Out && Homes[o].Stage != EHome::ToDoor && Homes[o].Stage != EHome::GoOut && (o < I || Homes[o].bThere) && Ahead(Homes[o].P, 62.0)) { bWait = true; } }
 			// İç kapak açılmadan geçilmez.
 			const double Gate = A9Base::Buildings()[Hab].DoorM * 100.0 - Tunnel;
 			if (InOpen[Hab] < 0.9f && ((M.P.X > Gate - 60.0 && To.X > 0.0 && M.Path[0].X > Gate - 20.0) || (M.P.X > Gate + 30.0 && To.X < 0.0))) { bWait = true; M.Stuck = 0.f; }
@@ -497,7 +497,7 @@ void AA9BaseSite::HomeBody(int32 I, float Dt, const FTransform& Room, const FVec
 			Take(C->Side, FMath::Lerp(Near(31.0, C->Side ? 11.0 : -11.0, 27.0), Near(18.0, C->Side ? 3.0 : -3.0, 53.0), Up1), 0.7f);
 			if (C->Do == EDo::Eat) { Take(1 - C->Side, Near(34.0, C->Side ? -13.0 : 13.0, 27.0), 0.4f); }
 			Act.Smile = 0.2f;
-			if (Up1 < 0.3) { for (int32 o = 0; o < 3; ++o) { if (o != I && Home[o].Stage == EHome::In && Home[o].bThere && Dice(5.0) > 0.45) { LookTo = Home[o].P + FVector(0, 0, Home[o].Ease > 0.5f ? 118.0 : 160.0); } } }
+			if (Up1 < 0.3) { for (int32 o = 0; o < 3; ++o) { if (o != I && Homes[o].Stage == EHome::In && Homes[o].bThere && Dice(5.0) > 0.45) { LookTo = Homes[o].P + FVector(0, 0, Homes[o].Ease > 0.5f ? 118.0 : 160.0); } } }
 			break;
 		}
 		case EDo::Read:
@@ -579,16 +579,16 @@ void AA9BaseSite::HomeTest(const TArray<FString>& Args)
 	const int32 I = Args.Num() > 2 ? FMath::Clamp(FCString::Atoi(*Args[2]), 0, 2) : 0;
 	if (A9Save::IsTest())
 	{
-		if (K == TEXT("ver") && Args.Num() > 3 && Home[I].Stage == EHome::In)
+		if (K == TEXT("ver") && Args.Num() > 3 && Homes[I].Stage == EHome::In)
 		{
 			const FString N = Args[3];
 			const int32 D = Chores().IndexOfByPredicate([&N](const FChore& X) { return N == X.Id; });
-			if (D >= 0) { HomeDeed(I, D, Args.Num() > 4 && Args[4] == TEXT("1")); Home[I].Left = 600.f; }
+			if (D >= 0) { HomeDeed(I, D, Args.Num() > 4 && Args[4] == TEXT("1")); Homes[I].Left = 600.f; }
 		}
 		else if (K == TEXT("bak"))
 		{
 			const FTransform Room = FTransform(FVector(0.0, 0.0, Deck0)) * Place(Hab);
-			const FHome& M = Home[I];
+			const FHome& M = Homes[I];
 			const double Away = Args.Num() > 3 ? FCString::Atod(*Args[3]) : 200.0, Side = Args.Num() > 4 ? FCString::Atod(*Args[4]) : 60.0;
 			const FRotator R(0.0, M.Yaw, 0.0);
 			ViewHold = 60.f;
@@ -597,7 +597,7 @@ void AA9BaseSite::HomeTest(const TArray<FString>& Args)
 	}
 	for (int32 i = 0; i < 3; ++i)
 	{
-		const FHome& M = Home[i];
+		const FHome& M = Homes[i];
 		UE_LOG(LogA9Home, Display, TEXT("[A9] EV durum %s (%02d): aşama %d, iş %s, %s, yer %s, el açığı %.0f, ayak kayması %.2f cm, saat %.1f"), *CrewName(i), M.Id, static_cast<int32>(M.Stage), M.Deed >= 0 ? Chores()[M.Deed].Id : TEXT("-"), M.bThere ? TEXT("yerinde") : TEXT("yolda"), *M.P.ToCompactString(), M.Miss, M.Slide, Day24(HomeHour()));
 	}
 }

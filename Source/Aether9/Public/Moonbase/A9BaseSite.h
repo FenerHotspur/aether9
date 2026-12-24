@@ -129,7 +129,7 @@ private:
 		struct FStep { FVector Plant = FVector::ZeroVector, From = FVector::ZeroVector, To = FVector::ZeroVector, Now = FVector::ZeroVector; float K = 1.f; } Foot[2];
 		TMap<int32, double> Last;
 	};
-	FHome Home[3];
+	FHome Homes[3];
 	int32 LockUser = -1;
 	double HomeClock = 0.0;
 	double HomeHour() const;
@@ -140,7 +140,7 @@ private:
 	int32 PickHome(int32 I) const;
 	void HomePath(FHome& M, const FVector& To) const;
 	void HomeBody(int32 I, float Dt, const FTransform& Room, const FVector& Eyes);
-	bool AtHome(int32 I) const { return Home[I].Stage != EHome::Out; }
+	bool AtHome(int32 I) const { return Homes[I].Stage != EHome::Out; }
 	void EndHome();
 	UStaticMeshComponent* HomeProp(int32 I, const TCHAR* Name);
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HomeProps;
