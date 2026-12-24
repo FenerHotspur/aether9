@@ -8,9 +8,10 @@ G='/Game/Aether9/Vehicles/';KV=P+'Kaynak_Varliklar/Vehicles/'
 @adim('Arac dokulari')
 def _():
     T=unreal.TextureCompressionSettings
-    for ad,c,mx in(('T_AV_Kaplama_N',T.TC_NORMALMAP,4096),('T_AV_Kaplama_M',T.TC_MASKS,2048),('T_AV_Yipranma',T.TC_MASKS,2048),('T_AV_Yazi',T.TC_ALPHA,4096)):
+    for ad,c,mx in(('T_AV_Kaplama_N',T.TC_NORMALMAP,4096),('T_AV_Kaplama_M',T.TC_MASKS,2048),('T_AV_Govde',T.TC_BC7,2048),('T_AV_Yazi',T.TC_ALPHA,4096)):
         x=iceri(KV+'Dokular/%s.png'%ad,'Textures',ad)
         for k,v in dict(srgb=False,compression_settings=c,max_texture_size=mx,never_stream=False).items(): x.set_editor_property(k,v)
+        if ad=='T_AV_Govde': x.set_editor_property('compression_no_alpha',False)
         if ad.endswith('_N'): x.set_editor_property('flip_green_channel',False)
         eal.save_loaded_asset(x);R.setdefault('doku',[]).append([ad,x.blueprint_get_size_x()])
 # silindir eşlemesi: UV gerekmez. a = açı x yarıçap, v = yükseklik; türevler elle verilir, dikişte bulanıklık olmaz.
@@ -20,7 +21,7 @@ def yz(i): return 'yaz=max(yaz,Isaret(Yazi,YaziSampler,lp,ang,Yaricap,Yer%d,Huc%
 ISR='struct I{float f(Texture2D t,SamplerState s,float3 lp,float ang,float R,float4 y,float4 h){float da=ang-y.x;da-=6.2831853*round(da/6.2831853);float2 p=float2(.5-da*R/y.z,.5-(lp.z-y.y)/y.w);if(any(p<0.)||any(p>1.))return 0.;float2 gx=float2(-ddx(da*R)/y.z,-ddx(lp.z)/y.w)*h.zw,gy=float2(-ddy(da*R)/y.z,-ddy(lp.z)/y.w)*h.zw;return t.SampleGrad(s,h.xy+p*h.zw,gx,gy).r;}};I isr;float yaz=0.;'
 @adim('Arac malzemesi')
 def _():
-    TN,TM,TY,TW=[eal.load_asset(G+'Textures/'+n) for n in('T_AV_Kaplama_N','T_AV_Kaplama_M','T_AV_Yazi','T_AV_Yipranma')]
+    TN,TM,TY,TW=[eal.load_asset(G+'Textures/'+n) for n in('T_AV_Kaplama_N','T_AV_Kaplama_M','T_AV_Yazi','T_AV_Govde')]
     BUZ=iceri(P+'Kaynak_Varliklar/Yuzey/Doku/T_YZ_buzlu_metal_C.png','Textures','T_AV_Buz');BUZ.set_editor_property('max_texture_size',1024);eal.save_loaded_asset(BUZ)   # sahibin buzlu metal dokusu: soğuk depoların kırağısı
     m=Mat('M_AV_Kaplama','Materials',tangent_space_normal=False);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS')
     nl=m.n('Transform',transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_WORLD,transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_LOCAL);mel.connect_material_expressions(nw,'',nl,'')
@@ -30,13 +31,13 @@ def _():
     yer={};
     for i in(1,2,3): yer['Yer%d'%i]=ek(v4('Yer%d'%i,(0,-99999,100,100)));yer['Huc%d'%i]=ek(v4('Huc%d'%i,(0,0,.125,1)))
     renk=m.vp('Renk',(.74,.73,.70));yr=m.vp('YaziRengi',(.035,.035,.038));KR=m.sp('Kir',.35)
-    # Yıpranma: Eski 0-1. Yanik (z0, z1): motor tarafında isin en koyu olduğu ve bittiği yükseklik, cm. Aynı doku iki ölçekte okunur: ikincisi lekeleri gövdeye düzensiz dağıtır.
-    YIP='float3 Y=DW.SampleGrad(DWSampler,uv,gx,gy).rgb;float3 Yb=DW.SampleGrad(DWSampler,uv*.231+.37,gx*.231,gy*.231).rgb;float bol=smoothstep(.40,.66,Yb.r);float kop=smoothstep(.60,.635,Y.r+(bol-.62)*.13)*step(.01,Eski)*smoothstep(0.,.5,Eski);float ciz=Y.g*Eski;float ak=saturate(Y.b*1.25+Yb.b*.55)*Eski*(.35+.9*bol);float yn=saturate((Yanik.y-lp.z)/max(Yanik.y-Yanik.x,1.));float is_=saturate(yn*yn*1.15+yn*(Yb.r-.45)*2.2+yn*Y.b*.8)*step(-9000.,Yanik.x);'
-    tw=lambda: m.tp('Yipranma',TW,msk=True);ES=m.sp('Eski',.85);YA=v4('Yanik',(-9999,-9998,0,0));yg=lambda: dict(DW=tw(),Eski=ES,Yanik=ek(YA))
-    k=m.h(SIL+KIR+ISR+''.join('yaz=max(yaz,isr.f(Yazi,YaziSampler,lp,ang,Yaricap,Yer%d,Huc%d));'%(i,i) for i in(1,2,3))+'float3 M=DM.SampleGrad(DMSampler,uv,gx,gy).rgb;float3 c=lerp(Renk,YaziRengi,yaz*.94);c*=lerp(1.,M.g,.8);c=lerp(c,c*float3(.52,.46,.39),saturate(M.b*Kir*1.6));c*=1.-ks*kn*.22*smoothstep(-.2,-1.,cos(kf));'+YIP+'float2 pn=floor(float2(ang*Yaricap/133.3,lp.z/100.));float tn_=frac(sin(dot(pn,float2(12.99,78.23)))*43758.5);c*=lerp(float3(1.,1.,1.),lerp(float3(.80,.76,.68),float3(1.02,1.,.96),tn_),Eski*.75);c=lerp(c,c*float3(.46,.27,.15),ak);c=lerp(c,float3(.36,.355,.345)*(.75+.5*Y.g),max(kop,ciz*.55)*(dot(Renk,1.)>.3?1.:.7));c=lerp(c,c*float3(.62,.45,.30),saturate(is_*2.)*.8);c=lerp(c,float3(.020,.017,.015),saturate(is_*1.25-.18));float bm=smoothstep(Buz.x,Buz.x+90.,lp.z)*smoothstep(Buz.y,Buz.y-90.,lp.z)*Buz.z*Buzlu.x;if(bm>.001){float3 bt=BZ.SampleGrad(View.MaterialTextureBilinearWrapedSampler,uv*1.7,gx*1.7,gy*1.7).rgb;float yy=smoothstep(.22,.62,Yb.r*.8+bt.g*.45+(M.r-.5)*.3);c=lerp(c,lerp(float3(.40,.45,.52),float3(.90,.93,.97),saturate(bt.g*1.5-.15)),bm*(.22+.78*yy));}return c;',mp=('Buzlu',),Buz=ek(v4('Buz',(-9999,-9998,0,0))),BZ=m.n('TextureObject',texture=BUZ,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR),lp=lp,**yg(),Yaricap=YR,Kiris=ek(KI),Yazi=ty,DM=tm(),Renk=renk,YaziRengi=yr,Kir=KR,**yer)
+    # Yıpranma: Eski 0-1. Yanik (z0, z1): motor tarafında isin en koyu olduğu ve bittiği yükseklik, cm. Doku gövdeyi bir kez sarar, tekrar etmez (Tools/a9_rampa_doku.py): r akıntı, g kalkan boya, b levha tonu, a kırağı erimesi.
+    YIP='float cev=6.2831853*Yaricap;float2 gk=400./float2(cev,cev*1.25);float4 GV=DW.SampleGrad(DWSampler,uv*gk+float2(0.,Eski*.37),gx*gk,gy*gk);float ton=GV.b-.5;float kop=saturate(GV.g)*Eski;float yn=saturate((Yanik.y-lp.z)/max(Yanik.y-Yanik.x,1.));float is_=saturate(yn*yn*1.1+yn*(GV.r-.25)*1.3+yn*ton*1.1)*step(-9000.,Yanik.x);'
+    tw=lambda: m.n('TextureObjectParameter',parameter_name='Govde',texture=TW,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR);ES=m.sp('Eski',.85);YA=v4('Yanik',(-9999,-9998,0,0));yg=lambda: dict(DW=tw(),Eski=ES,Yanik=ek(YA))
+    k=m.h(SIL+KIR+ISR+''.join('yaz=max(yaz,isr.f(Yazi,YaziSampler,lp,ang,Yaricap,Yer%d,Huc%d));'%(i,i) for i in(1,2,3))+'float3 M=DM.SampleGrad(DMSampler,uv,gx,gy).rgb;float3 c=lerp(Renk,YaziRengi,yaz*.94);c*=lerp(1.,M.g,.8);c=lerp(c,c*float3(.52,.46,.39),saturate(M.b*Kir*1.6));c*=1.-ks*kn*.22*smoothstep(-.2,-1.,cos(kf));'+YIP+'if(dot(Renk,1.)>.3){c*=1.+ton*.80*Eski;c=lerp(c,c*float3(1.02,.965,.86),saturate(.5-ton*2.)*Eski);c=lerp(c,c*float3(.50,.42,.34),saturate(GV.r*2.1)*Eski);c=lerp(c,float3(.22,.215,.20),kop*.8);}else{c=c*(1.+ton*1.2)+float3(.030,.028,.025)*saturate(GV.r*.9+ton*.6)*Eski;c=lerp(c,float3(.11,.105,.10),kop*.8);}c=lerp(c,c*float3(.62,.47,.34),saturate(is_*1.8)*.8);c=lerp(c,float3(.022,.018,.015),saturate(is_*1.2-.2));float er=GV.a-.5;float bm=smoothstep(Buz.x-260.+er*900.,Buz.x+40.+er*300.,lp.z)*(1.-smoothstep(Buz.y-60.+er*120.,Buz.y+er*120.,lp.z))*Buz.z*Buzlu.x;if(bm>.001){float bt=BZ.SampleGrad(View.MaterialTextureBilinearWrapedSampler,uv*1.7,gx*1.7,gy*1.7).g;c=lerp(c,lerp(float3(.44,.49,.55),float3(.88,.91,.95),saturate(bt*1.5-.1+er)),saturate(bm*(.45+.9*saturate(er*2.+.5)))*.85);}return c;',mp=('Buzlu',),Buz=ek(v4('Buz',(-9999,-9998,0,0))),BZ=m.n('TextureObject',texture=BUZ,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR),lp=lp,**yg(),Yaricap=YR,Kiris=ek(KI),Yazi=ty,DM=tm(),Renk=renk,YaziRengi=yr,Kir=KR,**yer)
     m.cik(m.h(HAVA+'return c*T;',c=k,wp=wp,cam=cam,nw=nw),'MP_BASE_COLOR')
     m.cik(m.h(ISK+HAVA+SAF(acik=1)+'float3 e=((c*am+isl)*T+pus*(1.-T)*.92)*Nit.x;return e;',c=k,wp=wp,cam=cam,nw=nw,mp=ISM),'MP_EMISSIVE_COLOR')
-    m.cik(m.h(SIL+YIP+'return saturate(lerp(Metal,.88,kop*(1.-saturate(is_*1.3))));',M1,lp=lp,Yaricap=YR,Metal=m.sp('Metal',0.),**yg()),'MP_METALLIC');m.cik(m.h(SIL+'float3 M=DM.SampleGrad(DMSampler,uv,gx,gy).rgb;'+YIP+'float p=saturate(Puruz+(M.r-.5)*.55+M.b*.22+Eski*.10);p=lerp(p,.40,kop);return lerp(p,.93,saturate(is_*1.2));',M1,lp=lp,Yaricap=YR,DM=tm(),**yg(),Puruz=m.sp('Puruz',.46)),'MP_ROUGHNESS')
+    m.cik(m.h(SIL+YIP+'return saturate(lerp(Metal,.88,.6*kop*(1.-saturate(is_*1.3))));',M1,lp=lp,Yaricap=YR,Metal=m.sp('Metal',0.),**yg()),'MP_METALLIC');m.cik(m.h(SIL+'float3 M=DM.SampleGrad(DMSampler,uv,gx,gy).rgb;'+YIP+'float p=saturate(Puruz+(M.r-.5)*.55+M.b*.22+Eski*.10);p=lerp(p,.40,kop);return lerp(p,.93,saturate(is_*1.2));',M1,lp=lp,Yaricap=YR,DM=tm(),**yg(),Puruz=m.sp('Puruz',.46)),'MP_ROUGHNESS')
     n=m.h(SIL+KIR+'float2 q=DN.SampleGrad(DNSampler,uv,gx,gy).rg*2.-1.;q*=Kabartma;float3 N=normalize(nl);float3 r=N+T3*q.x+B3*q.y;r+=T3*ks*kn*(-sin(kf))*.42;return normalize(r);',lp=lp,nl=nl,Yaricap=YR,Kiris=ek(KI),DN=tn(),Kabartma=m.sp('Kabartma',1.))
     w=m.n('Transform',transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL,transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD);mel.connect_material_expressions(n,'',w,'');m.cik(w,'MP_NORMAL');m.bit()
     ana=m.m;S8=.125
@@ -46,15 +47,15 @@ def _():
             if isinstance(v,tuple): mel.set_material_instance_vector_parameter_value(i,k,unreal.LinearColor(*(v+(1,)*(4-len(v)))))
             else: mel.set_material_instance_scalar_parameter_value(i,k,v)
         mel.update_material_instance(i);eal.save_loaded_asset(i);return i
-    B=dict(Renk=(.76,.75,.72),Puruz=.44);SI=dict(Renk=(.020,.020,.022),Puruz=.5,Kir=.12)      # rampadaki birinci kademe yeni sayılır, yörüngede kalanlar eskidir
+    B=dict(Renk=(.72,.71,.68),Puruz=.44);SI=dict(Renk=(.026,.026,.028),Puruz=.5,Kir=.12)      # rampadaki birinci kademe yeni sayılır, yörüngede kalanlar eskidir
     for s,r in(('',537),):
         ornek('MI_AV_Beyaz',Yaricap=float(r),**B);ornek('MI_AV_Siyah',Yaricap=float(r),**SI);ornek('MI_AV_Krem',Renk=(.60,.52,.40),Puruz=.6,Yaricap=float(r));ornek('MI_AV_Mavi',Renk=(.68,.68,.66),Puruz=.44,Yaricap=float(r));ornek('MI_AV_Koyu',Renk=(.045,.045,.047),Puruz=.6,Metal=.2,Kabartma=.3)
         ornek('MI_AV_Gumus',Renk=(.56,.56,.57),Metal=.9,Puruz=.36,Kabartma=.35);ornek('MI_AV_Nozul',Renk=(.24,.19,.155),Metal=.9,Puruz=.42,Kabartma=.25,Kir=.9);ornek('MI_AV_Aluminyum',Renk=(.62,.62,.62),Metal=.85,Puruz=.34,Yaricap=196.)
     dik=(0.,0.,S8,1.);hc=lambda c,r,w=1,h=1:(c*S8,r*S8,w*S8,h*S8)
-    ornek('MI_AV_Beyaz_K1',Buz=(1980.,2690.,1.,0.),Eski=.45,Yanik=(-60.,520.,0.,0.),Kiris=(1360.,1960.,2690.,3330.),Yer1=(.9,3000.,190.,1150.),Huc1=dik,Yer2=(-2.24,3000.,190.,1150.),Huc2=dik,Yer3=(.0,1650.,110.,110.),Huc3=hc(1,1),Yaricap=537.,**B)
-    ornek('MI_AV_Siyah_K1',Eski=.45,Kiris=(1360.,1960.,2690.,3330.),Yaricap=537.,**SI)
-    ornek('MI_AV_Beyaz_K2',Buz=(330.,1000.,.9,0.),Eski=.75,Yanik=(-40.,460.,0.,0.),Kiris=(40.,330.,2190.,2600.),Yer1=(.9,1270.,170.,1000.),Huc1=dik,Yer2=(-2.24,1270.,170.,1000.),Huc2=dik,Yer3=(.2,700.,100.,100.),Huc3=hc(5,1),Yaricap=537.,**B)
-    ornek('MI_AV_Siyah_K2',Eski=.75,Kiris=(40.,330.,2190.,2600.),Yaricap=537.,**SI)
+    ornek('MI_AV_Beyaz_K1',Buz=(1980.,2690.,1.,0.),Eski=.8,Yanik=(-60.,820.,0.,0.),Kiris=(1360.,1960.,2690.,3330.),Yer1=(.9,3000.,190.,1150.),Huc1=dik,Yer2=(-2.24,3000.,190.,1150.),Huc2=dik,Yer3=(.0,1650.,110.,110.),Huc3=hc(1,1),Yaricap=537.,**B)
+    ornek('MI_AV_Siyah_K1',Eski=.8,Yanik=(-60.,820.,0.,0.),Kiris=(1360.,1960.,2690.,3330.),Yaricap=537.,**SI)
+    ornek('MI_AV_Beyaz_K2',Buz=(330.,1000.,.9,0.),Eski=.9,Yanik=(-40.,460.,0.,0.),Kiris=(40.,330.,2190.,2600.),Yer1=(.9,1270.,170.,1000.),Huc1=dik,Yer2=(-2.24,1270.,170.,1000.),Huc2=dik,Yer3=(.2,700.,100.,100.),Huc3=hc(5,1),Yaricap=537.,**B)
+    ornek('MI_AV_Siyah_K2',Eski=.9,Kiris=(40.,330.,2190.,2600.),Yaricap=537.,**SI)
     ornek('MI_AV_Beyaz_K3',Buz=(255.,640.,.75,0.),Eski=1.,Yanik=(-60.,430.,0.,0.),Kiris=(30.,260.,1040.,1350.),Yer1=(.7,830.,330.,165.),Huc1=hc(1,0,2,1),Yer2=(-2.44,830.,330.,165.),Huc2=hc(1,0,2,1),Yer3=(.7,560.,80.,80.),Huc3=hc(3,2),Yaricap=373.,**B)
     ornek('MI_AV_Beyaz_K4',Eski=1.,Yaricap=330.,Yer1=(.8,250.,90.,90.),Huc1=hc(4,1),Yer2=(-2.3,250.,90.,90.),Huc2=hc(7,1),**B)
     ornek('MI_AV_Aluminyum_G',Eski=.9,Renk=(.62,.62,.62),Metal=.85,Puruz=.34,Yaricap=196.,Yer1=(1.55,150.,42.,42.),Huc1=hc(6,1),Yer2=(-1.2,150.,42.,42.),Huc2=hc(2,2))
@@ -68,7 +69,7 @@ def _():
         for s in eal.load_asset(yol).get_editor_property('static_materials'): Y.setdefault(str(s.get_editor_property('imported_material_slot_name')).split('.')[0],s.get_editor_property('material_interface'))
     Y['EX_Beyaz']=eal.load_asset(EX+'Materials/M_EX_Beyaz');Y['EX_Turuncu']=eal.load_asset(EX+'Materials/M_EX_Turuncu')
     modeller(KV+'Modeller/','M_','AV_',Y)
-    OZ={'Kademe1':{'Beyaz':'MI_AV_Beyaz_K1','Siyah':'MI_AV_Siyah_K1'},'Kademe2':{'Beyaz':'MI_AV_Beyaz_K2','Siyah':'MI_AV_Siyah_K2'},'Kademe3':{'Beyaz':'MI_AV_Beyaz_K3'},'Adaptor':{'Beyaz':'MI_AV_Beyaz_K4'},'Gemi':{'Aluminyum':'MI_AV_Aluminyum_G'},'KacisKulesi':{'Beyaz':'MI_AV_Beyaz_T'}}
+    OZ={'Kademe1':{'Mavi':'MI_AV_Beyaz_K1','Beyaz':'MI_AV_Beyaz_K1','Siyah':'MI_AV_Siyah_K1'},'Kademe2':{'Mavi':'MI_AV_Beyaz_K2','Beyaz':'MI_AV_Beyaz_K2','Siyah':'MI_AV_Siyah_K2'},'Kademe3':{'Mavi':'MI_AV_Beyaz_K3','Beyaz':'MI_AV_Beyaz_K3'},'Adaptor':{'Beyaz':'MI_AV_Beyaz_K4'},'Gemi':{'Aluminyum':'MI_AV_Aluminyum_G'},'KacisKulesi':{'Beyaz':'MI_AV_Beyaz_T'}}
     for n,d in OZ.items():
         x=eal.load_asset(G+'Meshes/SM_AV_'+n)
         for i,s in enumerate(x.get_editor_property('static_materials')):

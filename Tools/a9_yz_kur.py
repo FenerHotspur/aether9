@@ -19,7 +19,7 @@ def _():
         x=iceri(P+'Kaynak_Varliklar/Yuzey/Asil/%s.jpg'%n_,'Textures','T_YZ_'+n_)
         for k_,v_ in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_DEFAULT,max_texture_size=2048).items(): x.set_editor_property(k_,v_)
         eal.save_loaded_asset(x);T[n_]=x
-    [yuzey_doku(n,1024) for n in('kule_celigi','yanik_beton','eski_beton','galvaniz')];S=open(P+'Tools/a9_ex_kur.py',encoding='utf-8').read()
+    [yuzey_doku(n,1024) for n in('kule_celigi','rampa_celigi','yanik_beton','eski_beton','galvaniz')];S=open(P+'Tools/a9_ex_kur.py',encoding='utf-8').read()
     zem=S.split("dunya('M_ED_Zemin',r'''")[1].split("'''")[0];pas=S.split("pas='")[1].split("'\n")[0]
     H={k:v for k,v in globals().items()};exec(S.split("@adim('Dunya malzemeleri')")[0],H);G=H['G'];SLC=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR
     Mat_,GUR_,HAVA_=H['Mat'],H['GUR'],H['HAVA']
@@ -31,7 +31,19 @@ def _():
     SG='SampleGrad(View.MaterialTextureBilinearWrapedSampler,'
     a,b=zem.rsplit('return c;',1)                          # yanık beton yalnız alevin vurduğu yerde (merkezden 9-30 m), kıyısı dağınık
     dunya2('M_ED_Zemin',a+'float3 eb=Y2.'+SG+'p/4.2,ddx(p)/4.2,ddy(p)/4.2).rgb*lerp(.75,1.25,Y2.'+SG+'p.yx/17.+.2,ddx(p.yx)/17.,ddy(p.yx)/17.).g*2.);c=lerp(c,eb*(1.-.45*dz)*lerp(.45,1.,smoothstep(8.,62.,length(p*float2(.55,1.2))+18.*(n1-.5))),bt*.85);float ye=bt*(1.-smoothstep(9.,30.,length(p*float2(.55,1.2))+16.*(n1-.5)+5.*(n2-.5)));float3 yb=Y.'+SG+'p/2.6,ddx(p)/2.6,ddy(p)/2.6).rgb;float3 yc=Y.'+SG+'p.yx/7.3+.37,ddx(p.yx)/7.3,ddy(p.yx)/7.3).rgb;c=lerp(c,yb*(.55+2.2*yc.g)*.80,ye*.92);return c;',T['yanik_betonC'],0.,'.55+.35*q.n(lp*.01)',T['eski_betonC'])
-    dunya2('M_ED_Kule',EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/230.,gx/230.,gy/230.).rgb;float3 t2=Y.'+SG+'uk.yx/790.+.3,gx.yx/790.,gy.yx/790.).rgb;float k=q.b(lp*.0035);float uzk=smoothstep(2500.,9000.,length(wp-cam));t=lerp(t*(.45+t2.r*1.5),float3(.300,.082,.052)*(.55+.9*k),uzk*.85);t=lerp(dot(t,float3(.33,.45,.22)).xxx,t,.80);float ak=q.n(float3(dot(lp.xy,float2(.045,.053)),lp.z*.0022,3.))*.65+q.n(float3(dot(lp.xy,float2(.19,.21)),lp.z*.007,8.))*.35;float is_=smoothstep(.50,.78,q.b(lp*.006+3.));return t*float3(.95,.70,.62)*(.55+.75*k)*lerp(1.,.42,smoothstep(.56,.80,ak)*.8)*lerp(1.,.50,is_*.7);',T['kule_celigiC'],.1,'.62')
+    # Kule çeliği: 8 m'lik levha düzeni (Tools/a9_rampa_doku.py) + yakında sahibin pas dokusunun parlaklığı. Taban=1: dev gövde, takviye kaburgaları ve egzoz isi (yalnız SM_ED_Kule).
+    for e_ in 'CN': x=T['rampa_celigi'+e_];x.set_editor_property('max_texture_size',2048);eal.save_loaded_asset(x)
+    m=Mat_('M_ED_Kule','Materials',tangent_space_normal=False);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');TB=m.sp('Taban',0.);LIN=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR
+    KB='float3 ab_=abs(nw);bool yan=_x||_y;float rr=frac(uk.x/230.)*230.;float kab=(max(ab_.x,max(ab_.y,ab_.z))>.995&&lp.z<1700.&&yan)?Taban:0.;float kf_=saturate(1.-length(float2(gx.x,gy.x))/14.);float ic=rr<13.?kab*kf_:0.;'
+    k=m.h(GUR_+EK.replace('uv','uk')+KB+'float3 c=Y.'+SG+'uk/800.,gx/800.,gy/800.).rgb;float3 o=Y2.'+SG+'uk/170.+.3,gx/170.,gy/170.).rgb;float uz=length(wp-cam);float yk=1.-smoothstep(300.,3500.,uz);const float3 LM=float3(.33,.45,.22);float2 s2=float2(lp.x+lp.y,lp.x-lp.y);c*=.70+.62*q.b(lp*.0011);c*=lerp(1.,clamp(dot(o,LM)/.17,.45,1.5),.60*yk);c=lerp(c,dot(c,LM)*float3(1.75,1.20,.98),smoothstep(.5,.9,nw.z)*.55);c*=1.-.42*smoothstep(.3,.9,-nw.z);float ak=smoothstep(.52,.86,q.n(float3(s2*.006,lp.z*.0007))*.7+q.n(float3(s2*.03,lp.z*.002))*.3);c*=lerp(1.,float3(.50,.44,.40),ak*.85);c=lerp(c,dot(c,LM)*float3(1.5,1.02,.86),.22);if(Taban>.5){float go=rr>=13.?(exp(-(rr-13.)/9.)+.6*exp(-(230.-rr)/5.))*kab*kf_:0.;c*=1.-.42*go;c=lerp(c,c*float3(1.22,1.16,1.12),ic);float ye=exp(-max(lp.z-1300.,0.)/1500.)*exp(-length(lp.xy)/2600.)*smoothstep(.25,.7,q.b(lp*.004+3.));c=lerp(c,float3(.030,.022,.018),saturate(ye*1.5)*.85);}return c;',lp=lp,nw=nw,wp=wp,cam=cam,Taban=TB,Y=m.n('TextureObject',texture=T['rampa_celigiC'],sampler_type=SLC),Y2=m.n('TextureObject',texture=T['kule_celigiC'],sampler_type=SLC))
+    nn=m.h(EK.replace('uv','uk')+KB+'float2 t=(W.'+SG+'uk/800.,gx/800.,gy/800.).rg*2.-1.)*1.2;t.x+=rr<2.5?-.8*ic:(rr>10.5&&rr<13.?.8*ic:0.);t.y=-t.y;float3 d=_x?float3(0.,t.x,t.y):_y?float3(t.x,0.,t.y):float3(t.x,t.y,0.);return normalize(normalize(nw)+d);',lp=lp,nw=nw,Taban=TB,W=m.n('TextureObject',texture=T['rampa_celigiN'],sampler_type=LIN))
+    m.cik(nn,'MP_NORMAL');m.cik(m.h(HAVA_+'return c*T;',c=k,wp=wp,cam=cam,nw=nn),'MP_BASE_COLOR');m.cik(m.n('Constant',r=.0),'MP_METALLIC');m.cik(m.h(EK.replace('uv','uk')+'return Y.'+SG+'uk/800.,gx/800.,gy/800.).a;',M1,lp=lp,nw=nw,Y=m.n('TextureObject',texture=T['rampa_celigiC'],sampler_type=SLC)),'MP_ROUGHNESS')
+    m.cik(m.h(H['ISK']+HAVA_+H['SAF'](acik=1)+'float3 e=((c*am+isl)*T+pus*(1.-T)*.92)*Nit.x; return e;',c=k,wp=wp,cam=cam,nw=nn,mp=H['ISM']),'MP_EMISSIVE_COLOR');m.bit()
+    ta=H['mi']('MI_ED_KuleTaban','Materials',m.m);mel.set_material_instance_scalar_parameter_value(ta,'Taban',1.);mel.update_material_instance(ta);eal.save_loaded_asset(ta)
+    x=eal.load_asset('/Game/Aether9/EarthSide/Meshes/SM_ED_Kule');R['taban']=0
+    for i_,q_ in enumerate(x.get_editor_property('static_materials')):
+        if str(q_.get_editor_property('imported_material_slot_name')).split('.')[0]=='ED_Kule': x.set_material(i_,ta);R['taban']+=1
+    eal.save_loaded_asset(x)
     dunya2('M_ED_KuleKorkuluk',EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/48.,gx/48.,gy/48.).rgb;return t*(.75+.4*q.n(lp*.02));',T['galvanizC'],.55,'.45',two=True)
     # Yürüyüş parçaları (Tools/a9_ks_mesh.py)
     [yuzey_doku(n,1024) for n in('kapitone','boyali_panel','kokpit_boya','fircali_aluminyum','buzlu_metal')];BM=unreal.BlendMode
