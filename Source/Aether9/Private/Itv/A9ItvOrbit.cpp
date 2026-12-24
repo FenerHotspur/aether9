@@ -399,7 +399,8 @@ void AA9ItvOrbit::Board(bool bIn)
 		// Yemek odasının arka duvarı: sahibin tasarladığı hava kilidi kapısı, bilgisayar dolabı ve yaşam destek rafı (Tools/a9_alet2_mesh.py).
 		struct FThing { const TCHAR* Name; FVector At; double Yaw = 180.0; };      // yüzü odaya bakar: 180 = +X, 0 = -X
 		for (const FThing& Q : { FThing{ TEXT("Kapi"), FVector(-706, 0, 0) }, FThing{ TEXT("Bilgisayar"), FVector(-692, -122, -131) }, FThing{ TEXT("Yasam"), FVector(-694, 122, -131) }, FThing{ TEXT("Yemek"), FVector(-186, -122, -60), 0.0 }, FThing{ TEXT("Medikal"), FVector(-180, 122, -22), 0.0 },
-			FThing{ TEXT("Sandik"), FVector(-192, 124, -131), 0.0 }, FThing{ TEXT("Bitki"), FVector(34, 134, -118) }, FThing{ TEXT("Oda"), FVector(QuartersX, 0, 0), 0.0 }, FThing{ TEXT("Cark"), FVector(-697.5, 3.2, -6.9) } })
+			FThing{ TEXT("Sandik"), FVector(-192, 124, -131), 0.0 }, FThing{ TEXT("Bitki"), FVector(34, 134, -118) }, FThing{ TEXT("Oda"), FVector(QuartersX, 0, 0), 0.0 },
+			FThing{ TEXT("Kapi"), FVector(QuartersX - 213, 0, 0) }, FThing{ TEXT("Cark"), FVector(QuartersX - 204.5, 3.2, -6.9) }, FThing{ TEXT("Kapi"), FVector(QuartersX + 213, 0, 0), 0.0 }, FThing{ TEXT("Cark"), FVector(QuartersX + 204.5, -3.2, -6.9), 0.0 }, FThing{ TEXT("Cark"), FVector(-697.5, 3.2, -6.9) } })
 		{
 			UStaticMeshComponent* C = Put(*(FString(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_")) + Q.Name), Root, FTransform(FRotator(0.0, Q.Yaw, 0.0), Q.At + FVector(RoomX, 0, 0)));
 			C->SetCastShadow(false);
