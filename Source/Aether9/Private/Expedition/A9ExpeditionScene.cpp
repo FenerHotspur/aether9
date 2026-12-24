@@ -16,7 +16,10 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/DirectionalLight.h"
+#include "Engine/AssetManager.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/StreamableManager.h"
+#include "Engine/Texture2D.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Expedition/A9SurfaceAstronaut.h"
@@ -41,6 +44,7 @@ namespace
 {
 	const TCHAR* ExRoot = TEXT("/Game/Aether9/Expedition/");
 	const TCHAR* EdMesh = TEXT("/Game/Aether9/EarthSide/Meshes/");
+	TAutoConsoleVariable<float> CVarVistaKm(TEXT("a9.VistaKm"), 0.f, TEXT("Test: yörünge altındaki yeri kaydırır (km, Kennedy'den doğuya 0..40030)."));
 	constexpr double DeckM = 28.8;              // roketin tabanı, saha sıfırından
 	/** Yenilenen araç modelleri (Tools/a9_av_mesh.py). 1 = karşılaştırma için eski modeller. */
 	TAutoConsoleVariable<int32> CVarBlur(TEXT("a9.HareketBulanik"), 1, TEXT("Dış uçuş kamerasında hareket bulanıklığı: 0 kapalı, 1 az, 2 çok."));
@@ -106,6 +110,34 @@ UAudioComponent* AA9ExpeditionController::AddLoop(const TCHAR* Path)
 	return C;
 }
 
+void AA9ExpeditionController::TickVista(double RangeKm, double AltKm)
+{
+	if (!DomeMID || AltKm < 60.0 || AltKm > 6000.0) { return; }
+	const double X = RangeKm / 40030.0 * 4.0;
+	const int32 Here = FMath::Clamp(FMath::FloorToInt32(X), 0, 3), Next = (Here + (X - Here > 0.5 ? 1 : 3)) % 4;
+	// Çift çeyrekler birinci, tekler ikinci yuvada: yer değişirken yalnız biri yüklenir.
+	const int32 Want[2] = { Here % 2 ? Next : Here, Here % 2 ? Here : Next };
+	for (int32 i = 0; i < 2; ++i)
+	{
+		if (VistaAsked[i] == Want[i]) { continue; }
+		VistaAsked[i] = Want[i];
+		const int32 Q = Want[i];
+		const FSoftObjectPath Path(FString::Printf(TEXT("/Game/Aether9/Expedition/Vista/T_A9_Vista_%d.T_A9_Vista_%d"), Q, Q));
+		TWeakObjectPtr<AA9ExpeditionController> Self(this);
+		UAssetManager::GetStreamableManager().RequestAsyncLoad(Path, FStreamableDelegate::CreateLambda([Self, Path, i, Q]()
+		{
+			AA9ExpeditionController* C = Self.Get();
+			UTexture2D* T = Cast<UTexture2D>(Path.ResolveObject());
+			if (!C || !C->DomeMID || C->VistaAsked[i] != Q) { return; }
+			if (!T) { UE_LOG(LogA9Expedition, Warning, TEXT("[A9] Vista yok: %s"), *Path.ToString()); return; }
+			C->DomeMID->SetTextureParameterValue(i ? TEXT("Vista1") : TEXT("Vista0"), T);
+			C->DomeMID->SetScalarParameterValue(i ? TEXT("Ceyrek1") : TEXT("Ceyrek0"), static_cast<float>(Q));
+			C->VistaIn[i] = Q;
+			UE_LOG(LogA9Expedition, Display, TEXT("[A9] Vista: çeyrek %d yuva %d (%d x %d)"), Q, i, T->GetSizeX(), T->GetSizeY());
+		}));
+	}
+}
+
 void AA9ExpeditionController::PlayOne(const TCHAR* Path, float Volume, float Pitch) const
 {
 	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *Asset(Path), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, Volume, Pitch); }
@@ -167,7 +199,7 @@ void AA9ExpeditionController::EnterSpace()
 	Dome = AddMesh(TEXT("/Engine/BasicShapes/Sphere"), Root, FTransform::Identity, false);
 	Dome->SetUsingAbsoluteLocation(true); Dome->SetUsingAbsoluteRotation(true); Dome->SetUsingAbsoluteScale(true);
 	Dome->SetWorldScale3D(FVector(80000.0));
-	Dome->SetMaterial(0, LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthReturn/Materials/Master/M_ER_AtmosphereDome.M_ER_AtmosphereDome")));
+	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthReturn/Materials/Master/M_ER_AtmosphereDome.M_ER_AtmosphereDome"))) { DomeMID = UMaterialInstanceDynamic::Create(M, this); Dome->SetMaterial(0, DomeMID); }
 	Moon = AddMesh(TEXT("/Game/_Project/Orbit/SM_A9_Ay_Kure"), Root, FTransform::Identity, false);
 	Moon->SetUsingAbsoluteLocation(true); Moon->SetUsingAbsoluteRotation(true); Moon->SetUsingAbsoluteScale(true);
 	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/_Project/Orbit/M_A9_Ay_Yorunge.M_A9_Ay_Yorunge"))) { MoonMID = UMaterialInstanceDynamic::Create(M, this); Moon->SetMaterial(0, MoonMID); }
@@ -647,7 +679,9 @@ void AA9ExpeditionController::TickSky(float Dt)
 
 	const double CamAlt = FMath::Max(Sim.EarthAltitude() + (bCinematic && Phase <= EA9ExPhase::Ascent ? (Cam.Z - Stage.Z) * 0.01 + DeckM : (Phase <= EA9ExPhase::Countdown ? 120.0 : 0.0)), 1.5);
 	SetParam(TEXT("AltKm"), static_cast<float>(CamAlt * 0.001));
-	SetParam(TEXT("RangeKm"), static_cast<float>(FMath::Fmod((OnRocket(Phase) ? RangeM : RangeM + Sim.Time * 7400.0) * 0.001, 35180.0)));
+	const double TrackKm = FMath::Fmod((OnRocket(Phase) ? RangeM : RangeM + Sim.Time * 7400.0) * 0.001 + CVarVistaKm.GetValueOnGameThread(), 40030.0);   // büyük çemberin tamamı
+	SetParam(TEXT("RangeKm"), static_cast<float>(TrackKm));
+	TickVista(TrackKm, CamAlt * 0.001);
 	SetParam(TEXT("Kara"), OnRocket(Phase) ? 1.f : 0.f);   // kalkış ve Dünya yörüngesi: gerçek kıyılar
 	SetParam(TEXT("Clock"), Clock);
 	SetParam(TEXT("Nit"), bCinematic ? 17000.f : 1500.f);

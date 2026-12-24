@@ -127,7 +127,10 @@ float3 haze=float3(.50,.61,.74);float sd=saturate(dot(d,sun));
 float3 sky=lerp(float3(.085,.21,.50),haze,pow(1.-up,5.))+float3(.42,.27,.12)*pow(sd,7.)*(1.-inside);
 float3 col=st*st*.8*(1.-skyT)+sky*skyT;
 if(!hit){
- if(d.z<0.){float p=max(-disc/(2.*R),0.);float w=smoothstep(12.,70.,h);col+=w*(exp(-p/15.)*float3(.16,.38,.95)*.9+exp(-p/4.)*float3(.6,.72,.8)*.55);}
+ if(d.z<0.){float p=max(-disc/(2.*R),0.);float w=smoothstep(12.,70.,h);
+  float3 tn=normalize(float3(0,0,R+h)-d*b);float ts=dot(tn,sun);float gu=lerp(1.,smoothstep(-.12,.10,ts),smoothstep(110.,190.,h));float3 al=lerp(float3(1.,1.,1.),lerp(float3(1.5,.52,.16),float3(1.,1.,1.),smoothstep(-.05,.22,ts)),smoothstep(110.,190.,h));
+  col+=w*gu*(exp(-p/15.)*float3(.16,.38,.95)*.9+exp(-p/4.)*float3(.6,.72,.8)*.55*al+exp(-p/38.)*float3(.03,.10,.42)*.35);
+  col+=smoothstep(110.,190.,h)*(1.-gu)*exp(-pow((p-92.)/6.,2.))*float3(.30,1.,.42)*.018;}   // gece: 92 km'de yeşilimsi hava parıltısı
  if(inside<.5) col+=(smoothstep(.99990,.99997,sd)*14.+pow(sd,1500.)*2.+pow(sd,90.)*.18)*float3(1.,.93,.82);
  if(h<8.8&&d.z>0.){float t=(9.-h)/max(d.z,.04);float4 q=KAR((d.xy*t+float2(RangeKm.x,3.))/70.,clamp(log2(t/20.),0.,6.));col=lerp(col,float3(.86,.88,.90),smoothstep(.45,.95,q.g)*.42*exp(-t/70.));}
  if(h<2.2&&d.z>0.){float t=(2.2-h)/max(d.z,.02);float2 q=(d.xy*t+float2(RangeKm.x,0.));float n=KAR(q/9.,clamp(log2(t/5.),0.,6.)).g*.6+KAR(q/31.,2.).g*.45+(KAR(q/2.1,clamp(log2(t/1.2),0.,7.)).g-.5)*.22+.06;float k=smoothstep(.56,.86,n);col=lerp(col,lerp(float3(.62,.66,.71),float3(.95,.93,.90),smoothstep(.7,1.,n))+float3(.25,.15,.05)*pow(sd,5.),k*exp(-t/26.)*.9);}
@@ -161,8 +164,28 @@ if(!hit){
   float far=smoothstep(550.,2200.,h);
   if(far>0.){float2 uv=float2(atan2(n.y,n.z)/6.28318+.12+Clock.x*.0007,.5-asin(clamp(n.x,-1.,1.))/3.14159*.92);float3 er=Earth.SampleLevel(EarthSampler,uv,0).rgb*1.5;float bk=smoothstep(.10,.78,EarthM.SampleLevel(EarthMSampler,uv,0).g);er=lerp(er,float3(.80,.82,.86),bk*.92);s=lerp(s,er,far);}
  }
- float lo=1.-exp(-G.z/42.);float hi=.05+.72*exp(-gz*6.5);float k=smoothstep(4.,34.,h);
- s=lerp(s,lerp(haze,float3(.30,.52,.92),smoothstep(12.,70.,h)),lerp(lo,hi,k));
+ float lo=1.-exp(-G.z/42.);float hi=.05+.72*exp(-gz*6.5);float k=smoothstep(4.,34.,h);float3 hk=lerp(haze,float3(.30,.52,.92),smoothstep(12.,70.,h));
+ // Yörüngeden bakış: gerçek uydu şeridi (Tools/a9_vista_uret.py), Kennedy'den doğuya giden büyük çember. Q0, Q1: yüklü çeyrekler; -9 = yok.
+ float vi=smoothstep(110.,190.,h)*(1.-smoothstep(2500.,6000.,h));
+ if(vi>0.){float ax=atan2(n.x,n.z)*R+org.x,cr=asin(clamp(n.y,-1.,1.))*R;float X=frac(ax/40030.)*4.;float qi=floor(X);
+  if(abs(qi-Q0)<.5||abs(qi-Q1)<.5){
+   bool iki=abs(qi-Q0)>=.5;float2 vu=float2(X-qi,cr/4913.+.5);float fp=G.z*.00085/sqrt(max(gz,.05));float ml=clamp(log2(fp/1.22),0.,7.);
+#define VS(q,l) (iki?V1.SampleLevel(V1Sampler,q,l):V0.SampleLevel(V0Sampler,q,l)).rgb
+   float3 v=VS(vu,ml);float t=min(v.r,min(v.g,v.b));float ns=dot(n,sun);float sz=max(ns,.16);float2 sh=float2(dot(sun,normalize(float3(n.z,0.,-n.x))),sun.y)/sz;float2 km=float2(1./10007.5,1./4913.);
+   float3 vp=VS(vu+sh*2.4*km,ml),vq=VS(vu+sh*7.5*km,ml);float t1=min(vp.r,min(vp.g,vp.b)),t2=min(vq.r,min(vq.g,vq.b));
+   float bu=smoothstep(.13,.50,t);
+   // 250 m ayrıntı: gerçek bulut kareleri, iki yönde karışır (tekrar görünmez); yakından bakınca belirir
+   float ya=1.-smoothstep(.55,2.4,fp);float2 K=float2(ax,cr);float2 dn=float2(0.,0.);
+   if(ya>0.){float mi=clamp(log2(fp/.25),0.,6.);float w=smoothstep(.36,.64,f.vn(float3(K/310.,3.)));dn=lerp(Iz.SampleLevel(IzSampler,K/512.,mi).rg,Iz.SampleLevel(IzSampler,float2(dot(K,float2(.616,-.788)),dot(K,float2(.788,.616)))/463.+.37,mi).rg,w)*2.-1.;}
+   v*=1.+ya*(dn.x*.55+dn.y*.45)*smoothstep(.04,.30,t)*(1.-smoothstep(.80,.97,t)*.7);v+=ya*max(dn.x-.22,0.)*smoothstep(.02,.12,t)*(1.-bu)*.55;
+   v*=1.+clamp((t-t1)*1.5,-.30,.34)*bu;v*=1.-.42*saturate(smoothstep(.13,.50,t2)-bu);       // güneşe bakan yamaç, bulut gölgesi
+   float de=smoothstep(.0,.05,v.b-v.r)*(1.-bu);float gn=smoothstep(-.07,.20,ns);float3 gr=lerp(float3(1.25,.46,.17),float3(1.,.98,.95),smoothstep(-.02,.30,ns));
+   float3 Hn=normalize(sun-d);float ch=max(dot(n,Hn),.05);float ta=(1.-ch*ch)/(ch*ch);float ru=.020+.016*f.vn(float3(K/140.,8.));float gl=exp(-ta/ru)/(ch*ch*ch*ch)*(.02+.98*pow(1.-saturate(dot(-d,Hn)),5.))*.9;
+   float li=Gece.SampleLevel(GeceSampler,float2(frac(ax/40030.),vu.y),clamp(log2(fp/4.9),0.,6.)).r;
+   float3 vv=v*1.32*gr*gn*(.34+.78*saturate(ns*1.25))+gr*gl*de*gn+float3(1.,.70,.36)*pow(li,1.5)*1.25*(1.-smoothstep(-.10,.05,ns))*(1.-bu*.75)+float3(.010,.014,.024)*t*(1.-gn);
+   s=lerp(s,vv,vi);hk=lerp(hk,float3(.20,.44,.95)*gr*gn,vi);hi=lerp(hi,.035+.78*exp(-gz*7.5),vi);
+  }}
+ s=lerp(s,hk,lerp(lo,hi,k));
  col=s;
 }
 float fd=exp(-pow((h-2.2)/.17,2.));col=lerp(col,float3(.74,.78,.82),fd*.9);
@@ -175,7 +198,7 @@ if(inside>.5&&Plasma.x>.01){
  col+=p*(float3(1.,.36,.13)*(.14+.42*ra+.22*n1)+st*lerp(float3(1.,.40,.14),float3(1.,.80,.66),n2*n2)*2.4+float3(1.,.78,.55)*exp(-ra*8.)*.5);
 }
 return max(col,0.)*Nit.x;''',V=m.n('CameraVectorWS'),mp=('AltKm','RangeKm','Clock','Nit','Plasma','Cockpit','Dark','Kara','BasisX','BasisY','BasisZ','SunDir','WakeDir'),
-     Storm=m.tp('Storm',tx('T_ER_StormDeck_Dikissiz')),Atmos=m.tp('Atmos',tx('T_ER_Atmosfer_Dikissiz')),Ocean=m.tp('Ocean',tx('T_ER_OceanSurface_Dikissiz_Albedo')),Earth=m.tp('Earth',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Yuzey')),EarthM=dogrusal(m.tp('EarthM',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Maske'))),Flame=m.tp('Flame',tx('A9_REENTRY_PlasmaPlume_Alpha_01')))
+     Storm=m.tp('Storm',tx('T_ER_StormDeck_Dikissiz')),Atmos=m.tp('Atmos',tx('T_ER_Atmosfer_Dikissiz')),Ocean=m.tp('Ocean',tx('T_ER_OceanSurface_Dikissiz_Albedo')),Earth=m.tp('Earth',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Yuzey')),EarthM=dogrusal(m.tp('EarthM',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Maske'))),Flame=m.tp('Flame',tx('A9_REENTRY_PlasmaPlume_Alpha_01')),V0=m.tp('Vista0',tx('T_ER_StormDeck_Dikissiz')),V1=m.tp('Vista1',tx('T_ER_StormDeck_Dikissiz')),Q0=m.sp('Ceyrek0',-9.),Q1=m.sp('Ceyrek1',-9.),Iz=m.tp('VistaIz',eal.load_asset('/Game/Aether9/Expedition/Vista/T_A9_VistaIz'),msk=True),Gece=m.n('TextureObjectParameter',parameter_name='VistaGece',texture=eal.load_asset('/Game/Aether9/Expedition/Vista/T_A9_VistaGece'),sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE))
     m.cik(c,'MP_EMISSIVE_COLOR');m.bit()
 # ------------------------------------------------ okyanus
 DALGA='''float fd=exp(-length(P.xy)/90000.);float t=Clock.x;'''

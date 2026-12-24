@@ -107,7 +107,9 @@ return r*Guc;""", unreal.CustomMaterialOutputType.CMOT_FLOAT4, {"P": (yer, ""), 
         out["hata"].append("transform dugumu: " + traceback.format_exc()); yontem = "kose normali (yedek)"
         vn = E(unreal.MaterialExpressionVertexNormalWS, -650, 250); C(vn, "", ndl, "A")
     C(sun, "", ndl, "B")
-    sat = E(unreal.MaterialExpressionSaturate, -250, 200); C(ndl, "", sat, "")
+    # Ay tozu Lambert yüzeyi değildir: parlaklık Lommel-Seeliger yasasıyla mu0/(mu0+mu) gider. Alçak güneşte, ufka doğru zemin bu yüzden aydınlık kalır.
+    bak = E(unreal.MaterialExpressionCameraVectorWS, -650, 330); duzn = E(unreal.MaterialExpressionVertexNormalWS, -650, 400)
+    sat = H("float m0=saturate(L);float m=saturate(dot(normalize(N),normalize(V)));return 2.*m0/(m0+max(m,.03)+.02)*smoothstep(0.,.05,m0);", unreal.CustomMaterialOutputType.CMOT_FLOAT1, {"L": (ndl, ""), "V": (bak, ""), "N": (duzn, "")}, -250, 200)
     br = E(unreal.MaterialExpressionScalarParameter, -400, 400); sp(br, "parameter_name", "Brightness"); sp(br, "default_value", 3.0)
     am = E(unreal.MaterialExpressionScalarParameter, -400, 520); sp(am, "parameter_name", "Ambient"); sp(am, "default_value", 0.012)
     lit = E(unreal.MaterialExpressionMultiply, -100, 250); C(sat, "", lit, "A"); C(br, "", lit, "B")

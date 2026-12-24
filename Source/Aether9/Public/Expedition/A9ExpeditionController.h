@@ -158,6 +158,11 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Dome;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Moon;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> MoonMID;
+	/** Yörüngeden görünen gerçek Dünya: 40 030 km'lik uydu şeridinin iki çeyreği bellekte durur, altından geçilen ve sıradaki. */
+	void TickVista(double RangeKm, double AltKm);
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> DomeMID;
+	int32 VistaIn[2] = { -9, -9 };
+	int32 VistaAsked[2] = { -9, -9 };
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> RocketParts;   // 0-2 kademeler, 3 adaptör, 4 gemi, 5 kaçış kulesi
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> CruiseParts;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> LanderParts;

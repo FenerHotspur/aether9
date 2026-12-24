@@ -200,8 +200,8 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonBackdropRadiusCm = 30000000.f;
 	/** cm: dev zeminin tepesi, aracın altındaki arazi noktasının bu kadar altında durur (araziyi delmesin). */
 	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonBackdropDepthCm = 15000.f;
-	/** Derece/sn: 1673 m/s gerçekte 0,055 eder; fren zamanı yaklaşık 7 kat sıkıştırıldığı için zemin de o kadar hızlı akar. */
-	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonSpinDegPerSec = 0.4f;
+	/** Derece/sn: 15 km'de 1673 m/s, Ay'ın çevresinde 0,055 derece eder. Hızlısı zemini bulanık akıtıyordu. */
+	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonSpinDegPerSec = 0.055f;
 	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonBrightness = 0.08f;
 	UPROPERTY(EditAnywhere, Category = "Aether9|Orbit") float MoonAmbient = 0.0004f;
 	// ---- O1: iniş bölgesi ipuçları ----
