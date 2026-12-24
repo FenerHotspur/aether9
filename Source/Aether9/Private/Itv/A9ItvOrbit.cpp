@@ -363,7 +363,7 @@ bool AA9ItvOrbit::Free(const FVector& P)
 	const double Y = FMath::Abs(P.Y), Side = FMath::Sqrt(P.Y * P.Y + P.Z * P.Z);
 	const bool bDeck = P.X > 22.0 && P.X < 405.0 && Y < 158.0 && P.Z > -96.0 && P.Z < 100.0 && Y + FMath::Abs(P.Z) < 232.0;
 	const bool bWay = P.X > -190.0 && P.X < 40.0 && Side < 40.0;
-	const bool bGalley = P.X > -692.0 && P.X < -184.0 && Y < 163.0 && P.Z > -100.0 && P.Z < 106.0 && Y + FMath::Abs(P.Z) < 245.0;
+	const bool bGalley = P.X > (Y > 78.0 ? -645.0 : -680.0) && P.X < -184.0 && Y < 163.0 && P.Z > -100.0 && P.Z < 106.0 && Y + FMath::Abs(P.Z) < 245.0;
 	if (!bDeck && !bWay && !bGalley) { return false; }
 	if (P.Z < 26.0 && P.X > (Y > 88.0 ? 296.0 : 332.0)) { return false; }                             // konsollar
 	if (P.Z < 26.0 && P.X > 228.0 && P.X < 332.0 && Y > 16.0 && Y < 110.0) { return false; }          // koltuklar
@@ -385,6 +385,17 @@ void AA9ItvOrbit::Board(bool bIn)
 			C->SetLightingChannels(false, true, false);      // ışık önceden pişti; dışarıdaki güneş duvardan geçmesin
 			Rooms.Add(C);
 		}
+		// Yemek odasının arka duvarı: sahibin tasarladığı hava kilidi kapısı, bilgisayar dolabı ve yaşam destek rafı (Tools/a9_alet2_mesh.py).
+		struct FThing { const TCHAR* Name; FVector At; };
+		for (const FThing& Q : { FThing{ TEXT("Kapi"), FVector(-706, 0, 0) }, FThing{ TEXT("Bilgisayar"), FVector(-692, -122, -131) }, FThing{ TEXT("Yasam"), FVector(-694, 122, -131) }, FThing{ TEXT("Cark"), FVector(-697.5, 3.2, -6.9) } })
+		{
+			UStaticMeshComponent* C = Put(*(FString(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_")) + Q.Name), Root, FTransform(FRotator(0.0, 180.0, 0.0), Q.At + FVector(RoomX, 0, 0)));
+			C->SetCastShadow(false);
+			C->SetLightingChannels(false, true, false);
+			if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(0)) { D->SetScalarParameterValue(TEXT("Guc"), 1.f); }
+			Rooms.Add(C);
+			Wheel = C;      // sonuncusu çarktır
+		}
 		Air = NewObject<UAudioComponent>(this);
 		if (USoundWave* W = LoadObject<USoundWave>(nullptr, TEXT("/Game/Aether9/Station/Audio/SW_IS_Hava.SW_IS_Hava"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { W->bLooping = true; Air->SetSound(W); }
 		Air->SetupAttachment(Root);
@@ -393,6 +404,7 @@ void AA9ItvOrbit::Board(bool bIn)
 		Air->RegisterComponent();
 	}
 	bInside = bIn;
+	if (bIn) { WheelLeft = 5.f; }      // arkandan kapı kilitlenir
 	if (bIn)
 	{
 		// Modeli olan herkes kendi yerinde görünür; olmayan yalnız sesle vardır.
@@ -561,6 +573,7 @@ void AA9ItvOrbit::Tick(float DeltaSeconds)
 	if (!bOpen || !Eye) { return; }
 	const float Dt = FMath::Min(DeltaSeconds, 0.1f);
 	Clock += Dt;
+	if (Wheel && WheelLeft > 0.f) { WheelLeft -= Dt; WheelAt += Dt * 150.f * FMath::Clamp(WheelLeft / 1.4f, 0.f, 1.f); Wheel->SetRelativeRotation(FRotator(0.0, 180.0, WheelAt)); }
 	const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
 	if (!(Menu && Menu->IsMenuOpen())) { Keys(Dt); }
 	if (!bOpen) { return; }

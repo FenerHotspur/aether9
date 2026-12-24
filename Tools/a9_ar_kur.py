@@ -44,10 +44,16 @@ def _():
 def _():
     global G
     G='/Game/Aether9/Moonbase/'
-    for ad,kod in(('M_MB_Set','float a=q.b(lp*.022),b=q.n(lp*.30),d=q.n(lp*1.7),e=q.n(lp*5.5);float3 c=lerp(float3(.062,.060,.056),float3(.122,.118,.110),a*.45+b*.30+d*.25);float cak=smoothstep(.66,.72,q.n(lp*.55+7.)*.6+d*.4);c=lerp(c,c*(.45+1.3*e),cak*.9);float kr=smoothstep(.72,.75,q.n(lp*.21+13.)*.7+e*.3);c=lerp(c,float3(.16,.155,.145)*(.6+.7*d),kr*.8);c*=.80+.40*e;return c;'),
-                  ('M_MB_Kaya','float a=q.b(lp*.06),b=q.n(lp*.45),d=q.n(lp*2.6);float3 c=lerp(float3(.105,.102,.098),float3(.235,.228,.215),a*.5+b*.3+d*.2);c=lerp(c,float3(.33,.32,.30),smoothstep(.80,.86,d)*.5);float t=saturate(nw.z*1.1-.25)*(.5+.7*a);return lerp(c,float3(.130,.126,.119),saturate(t)*.8);')):
-        m=Mat(ad,'Materials');m.m.set_editor_property('used_with_instanced_static_meshes',True);g=dict(lp=m.n('LocalPosition'),nw=m.n('VertexNormalWS'))
-        m.cik(m.h(GUR+kod,**g),'MP_BASE_COLOR');m.cik(m.n('Constant',r=.97),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.15),'MP_SPECULAR');m.bit()
+    # Yüzey sahibin Ay paketindendir (Kaynak_Varliklar/Alet/Ay): regolit setlere, bazalt taşlara; üç yönden giydirilir, girinti parlaklıktan okunur.
+    import re as _re
+    UC='float3 w=pow(abs(nw),4.);w/=w.x+w.y+w.z;';ac=lambda k:_re.sub(r'A9U\((.*?)\);',lambda b:'(w.x*D.Sample(DSampler,(%s).yz).rgb+w.y*D.Sample(DSampler,(%s).xz).rgb+w.z*D.Sample(DSampler,(%s).xy).rgb);'%((b.group(1),)*3),k)
+    BUM='float3 px=ddx(wp),py=ddy(wp),r1=cross(py,nw),r2=cross(nw,px);float de=dot(px,r1);float h=dot(c,float3(.3,.6,.1));float3 g=sign(de)*(ddx(h)*r1+ddy(h)*r2);return normalize(abs(de)*nw-g*%s);'
+    for ad,dk,kod,gir in(('M_MB_Set','Regolit','float3 c=A9U(lp/260.);float3 e=A9U(lp.yxz/71.+.37);float3 f=A9U(lp.yxz/900.+.13);c=c*(.45+.55*e/.205)*(.60+.40*f/.205);return c*.52;','55.'),
+                         ('M_MB_Kaya','Bazalt','float3 c=A9U(lp/95.);float a=q.b(lp*.06);float t=saturate(nw.z*1.25-.35)*(.45+.8*a);return lerp(c*1.05,float3(.115,.112,.106)*(.8+2.*dot(c,.33)),saturate(t));','30.')):
+        t=iceri(P+'Kaynak_Varliklar/Alet/Doku/T_AY_%s.png'%dk,'Textures','T_AY_'+dk)
+        for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,max_texture_size=1024).items(): t.set_editor_property(k,v)
+        eal.save_loaded_asset(t);m=Mat(ad,'Materials',tangent_space_normal=False);m.m.set_editor_property('used_with_instanced_static_meshes',True);n=m.n('VertexNormalWS');wp=m.n('WorldPosition')
+        c=m.h((GUR if 'q.b' in kod else '')+UC+ac(kod),lp=m.n('LocalPosition'),nw=n,D=m.n('TextureObjectParameter',parameter_name='Yuzey',texture=t));m.cik(c,'MP_BASE_COLOR');m.cik(m.h(BUM%gir,wp=wp,nw=n,c=c),'MP_NORMAL');m.cik(m.n('Constant',r=.97),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.15),'MP_SPECULAR');m.bit()
     exec(('def _md('+_e.split('def modeller(')[1].split("@adim(")[0]).replace("if not f.endswith('.fbx'): continue","if not(f.endswith('.fbx') and f.startswith(('SM_MB_Set','SM_MB_Kaya'))): continue"),globals());_md(P+'Kaynak_Varliklar/Moonbase/Modeller/','M_','MB_')
 @adim('Giysi: ay tozu ve asinma')
 def _():

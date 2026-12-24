@@ -68,6 +68,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Note;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Rooms;
+	/** Hava kilidi kapısının çarkı; gemiye girince bir süre döner. */
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Wheel;
+	float WheelLeft = 0.f, WheelAt = 0.f;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Air;
 	TWeakObjectPtr<AA9BaseSite> Site;
 	TWeakObjectPtr<AActor> Before;

@@ -101,8 +101,8 @@ namespace
 		// Sahibin eşyaları, boş konsolun üstünde: ön yüzleri odaya bakar (z: konsol üstü).
 		{ TEXT("SM_AL_Kartus"), FVector(-229, 203, 99.2), 2, 82.0 },
 		{ TEXT("SM_AL_Osiloskop"), FVector(-194, 206, 99.2), 2, 90.0 },
-		{ TEXT("SM_AL_Telsiz"), FVector(-166, 197, 99.2), 2, 104.0 },
-		{ TEXT("SM_AL_Dozimetre"), FVector(-146, 206, 99.2), 2, 94.0 },
+		{ TEXT("SM_AL_Telsiz"), FVector(-166, 199, 99.2), 2, 104.0 },
+		{ TEXT("SM_AL_Dozimetre"), FVector(-138, 206, 99.2), 2, 92.0 },
 		{ TEXT("SM_AL_Tup"), FVector(-178, -204, 99.2), 2, 6.0 },
 	};
 	constexpr float MoonG = 162.f;      // cm/s²

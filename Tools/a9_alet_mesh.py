@@ -116,7 +116,7 @@ if b.faces[6].normal if 0 else (b.faces.ensure_lookup_table() or b.faces[6].norm
 m.ekle(b,et);m.sil((8.2,0,8.8),(8.2,0,10.6),1.7,None,CELIK,24);m.sil((8.2,0,10.6),(8.2,0,10.65),1.6,None,CELIK,24,uv=lambda p,n:((420+(p.y)/1.6*78)/1024,1-(100-(p.x-8.2)/1.6*78)/1024));m.sil((8.4,-3.2,7.6),(8.4,-4.6,8.8),.55,None,PIRINC,6);O.append(m.yaz('Tup'))
 for o in O:
     bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
-    bpy.ops.export_scene.fbx(filepath=D+'Modeller/%s.fbx'%o.name,use_selection=True,apply_unit_scale=False,global_scale=.01 if 0 else 1.,axis_forward='X',axis_up='Z',mesh_smooth_type='FACE',use_tspace=False,bake_anim=False)
+    bpy.ops.export_scene.fbx(filepath=D+'Modeller/%s.fbx'%o.name,use_selection=True,apply_unit_scale=False,global_scale=.01,axis_forward='X',axis_up='Z',mesh_smooth_type='FACE',use_tspace=False,bake_anim=False)
 if len(sys.argv)>1 and sys.argv[1].endswith('jpg'):
     sc=bpy.context.scene
     for o,(x,y,z,r) in zip(O,((20,0,0,0),(4,-38,0,-18),(-8,30,0,22),(-16,-14,0,-12),(0,49,0,24),(-24,8,0,70))): o.location=(x,y,z);o.rotation_euler=(0,0,math.radians(r))
