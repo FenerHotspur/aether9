@@ -26,6 +26,10 @@ Bu bölüm aşağıdaki iki taramanın üstündedir. **Görüldü** = çalışan
 | 62 | Bellek | v31'de istasyon dokuları 524 MB | 450 MB sınırının altına inmesi |
 | 63 | Hareket yakalama paketleri 03 ve 07 | Hesap ve adres | İndirme |
 
+| 64 | Otonom üs ve Mars robot sahası | Yazıldı: görev seçimi, mürettebat ve makineler, görev kontrol sayfası, fırtına, bakım | Laptop denemesinin sonucu okunmadı; direktifin tamamı değil (Mass, StateTree, eşya düzeyinde lojistik, ekip toplantıları yok) |
+| 65 | İnsanlık arşivi: 20 kitap, raf, koruma kutusu | Paket alındı, incelendi | Kitaplık modeli, okuma ekranı, metinler |
+| 66 | Hava kütüphanesi | Paket alındı, incelendi | Mars toz duvarı, eğri hortum, ince buz bulutu; Ay inişinde ışın gibi yayılan toz |
+
 **Hâlâ açık, eski numaralarıyla:** 2, 7, 8, 9, 10, 11, 12, 13, 14 (aşama 3 ve 4), 15, 17 (istasyon), 19-21, 26-33, 35-40, 48.
 **Sahibinin kararı:** 41-47; iki ücretli Fab paketi; ithaf adları; diğer laptopun kayıt dosyası; sistem şemasının yeri (kimyasal motor gösteriyor).
 

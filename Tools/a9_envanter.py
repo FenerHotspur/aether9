@@ -4,7 +4,9 @@ import json,os,sys,re,collections
 D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));E=json.load(open(D+'/Tools/a9_envanter.json'))
 O,K,B,F,Y,BL='Oyunda','Kuruldu, denenecek','Bekliyor','Fikir kaynağı','Yedek','Belge'
 # (dosya adında geçen parça, durum, yer) — ilk eşleşen geçerli
-R=[('ConceptRenders/Aether9_(PoweredDescent|RoboticArm|PropulsionBay|MartianSunrise)',K,"Mars iniş aracının gövde kaplaması"),('ConceptRenders/.*(Entry|Parachute)',B,"Giriş ve paraşüt: iniş simülatörünün sonraki aşamaları"),('ConceptRenders/.*(Cockpit|CrewComp)',B,"İniş aracının içi"),('ConceptRenders/',F,"Mars iniş aracının biçimi, iniş tozu"),
+R=[('RENDER_A9_(LunarExcavator|MarsMiningExcavator|MarsMiningFacility|MarsDrill)',K,"Kazıcı, kepçe ve cevher tesisinin kaplaması"),('RENDER_A9_',B,"Reaktör ve tambur ayrıntısı"),('SK_A9_|SM_A9_(FSP|Lunar|Regolith|Screw)',F,"Biçim yol gösterdi, model yeniden kuruldu"),('textures_preview_512/',B,"Yedek malzemeler"),
+('BOOKS/.*(BaseColor|Closed|Open)',B,"Gemideki ve üsteki kitaplık"),('BOOKS/.*(Normal|Roughness|_AO)',B,"Kitap yüzeyi"),('ARCHIVAL_CASES|BOOKSHELVES',B,"Kitaplık"),('REF_Moon_',F,"Ay iniş tozu"),('REF_Mars_',F,"Mars fırtınası ve hortum"),('REF_Earth_',F,"Dünya havası: oyunda yer yok"),('SHARED/(PBR|Decals|Flip|Niagara)',B,"Hava efektleri"),
+('ConceptRenders/Aether9_(PoweredDescent|RoboticArm|PropulsionBay|MartianSunrise)',K,"Mars iniş aracının gövde kaplaması"),('ConceptRenders/.*(Entry|Parachute)',B,"Giriş ve paraşüt: iniş simülatörünün sonraki aşamaları"),('ConceptRenders/.*(Cockpit|CrewComp)',B,"İniş aracının içi"),('ConceptRenders/',F,"Mars iniş aracının biçimi, iniş tozu"),
 ('Meshes/(Exterior|LODs|Propulsion)/',F,"Ölçü ve biçim alındı, model yeniden kuruldu"),('Meshes/(Interior|Cameras)/',B,"İniş aracının içi"),('Meshes/Collisions/',BL,"Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır"),('Textures/MI_',B,"Genel uzay malzemeleri: iniş aracının içi"),('TechnicalDrawings/',F,"Teknik çizim: ölçüler"),
 ('_keys_v2',O,'Bütün tuş ipuçları: Xbox, PlayStation, klavye'),('ui_keyboard_keys.png|ui_ps5_keys.png|ui_xbox_keys.png',Y,'v2 kullanılıyor'),
 ('corridor_hub_photo|observation_photo|bio_dome_photo',O,'Mars gemisi: RING HUB, gözlem odası, sera'),('ring_lounge_photo',B,'Mars gemisinin dördüncü yan odası'),('oval_ring_rooms/',Y,'Fotogerçekçi sürümü kullanılıyor'),
@@ -27,8 +29,8 @@ def tur(f): e=f.rsplit('.',1)[-1].lower();return {'py':'Kod','fbx':'3B model','g
 def bul(f):
     e=f.rsplit('.',1)[-1].lower()
     for k,d,y in R:
-        if re.search(k,'/'+f) and not(e in('md','json','csv','ini','html','hlsl','py','txt') and not re.search('Dust_Opt|Tau_|Weather_P|Sky_Pre|Scatter',f)): return d,y
-    if e in('md','json','csv','ini','html','hlsl','py','txt'): return BL,'Kaynak ya da bilgi olarak okundu'
+        if re.search(k,'/'+f) and not(e in('md','json','csv','ini','html','hlsl','py','txt','h','mtl') and not re.search('Dust_Opt|Tau_|Weather_P|Sky_Pre|Scatter',f)): return d,y
+    if e in('md','json','csv','ini','html','hlsl','py','txt','h','mtl'): return BL,'Kaynak ya da bilgi olarak okundu'
     if re.search('[Pp]review|Contact|Chart|Diagram|Sheet|Map|Palette|Catalog',f): return BL,'Önizleme resmi'
     return '?',''
 S=[]

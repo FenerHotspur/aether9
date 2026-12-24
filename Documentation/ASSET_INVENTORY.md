@@ -3,7 +3,7 @@
 Made by `Tools/a9_envanter.py`. Source of the pictures: AI-generated with Google Gemini, directed by Alpis Bayram.
 Duplicates between packs are counted once. State: Oyunda = seen in a running game; Kuruldu = in the project, not seen yet; Bekliyor = open; Fikir kaynağı = guided shape, colour or values; Yedek = a better version is used; Belge = text or data.
 
-Belge 174 | Oyunda 82 | Bekliyor 246 | Kuruldu, denenecek 11 | Fikir kaynağı 77 | Yedek 27 | total 617
+Belge 239 | Oyunda 82 | Bekliyor 401 | Kuruldu, denenecek 15 | Fikir kaynağı 90 | Yedek 27 | total 854
 
 | Pack | File | State | Place |
 |---|---|---|---|
@@ -624,3 +624,240 @@ Belge 174 | Oyunda 82 | Bekliyor 246 | Kuruldu, denenecek 11 | Fikir kaynağı 7
 | MHLV kütüphanesi | `MI_TitaniumFasteners_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
 | MHLV kütüphanesi | `UE5_RX560X_Optimization_Guide.md` | Belge | Kaynak ya da bilgi olarak okundu |
 | MHLV kütüphanesi | `ue5_import_and_materials.py` | Belge | Kaynak ya da bilgi olarak okundu |
+| Sanayi paketi | `RENDER_A9_MarsDrill_Actuator_Macro.jpg` | Kuruldu, denenecek | Kazıcı, kepçe ve cevher tesisinin kaplaması |
+| Sanayi paketi | `vfx_niagara_vacuum_vs_mars.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Sanayi paketi | `RENDER_A9_MarsMiningFacility_Wide.jpg` | Kuruldu, denenecek | Kazıcı, kepçe ve cevher tesisinin kaplaması |
+| Sanayi paketi | `RENDER_A9_LunarFSP_ISRU_Outpost.jpg` | Bekliyor | Reaktör ve tambur ayrıntısı |
+| Sanayi paketi | `SM_A9_FSP_40kWe_Reactor.obj` | Fikir kaynağı | Biçim yol gösterdi, model yeniden kuruldu |
+| Sanayi paketi | `SM_A9_LunarSolarArray_Vertical.obj` | Fikir kaynağı | Biçim yol gösterdi, model yeniden kuruldu |
+| Sanayi paketi | `RENDER_A9_LunarExcavator_Exterior.jpg` | Kuruldu, denenecek | Kazıcı, kepçe ve cevher tesisinin kaplaması |
+| Sanayi paketi | `SK_A9_LunarExcavator_RASSOR.obj` | Fikir kaynağı | Biçim yol gösterdi, model yeniden kuruldu |
+| Sanayi paketi | `UCX_SK_A9_LunarExcavator_RASSOR.obj` | Fikir kaynağı | Biçim yol gösterdi, model yeniden kuruldu |
+| Sanayi paketi | `RENDER_A9_MarsMiningExcavator_Exterior.jpg` | Kuruldu, denenecek | Kazıcı, kepçe ve cevher tesisinin kaplaması |
+| Sanayi paketi | `SK_A9_MarsMiningExcavator.obj` | Fikir kaynağı | Biçim yol gösterdi, model yeniden kuruldu |
+| Sanayi paketi | `T_Kapton_Gold_MLI_AO.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Kapton_Gold_MLI_BC.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Kapton_Gold_MLI_M.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Kapton_Gold_MLI_N.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Kapton_Gold_MLI_R.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Lunar_Regolith_Mare_AO.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Lunar_Regolith_Mare_BC.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Lunar_Regolith_Mare_M.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Lunar_Regolith_Mare_N.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Lunar_Regolith_Mare_R.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Mars_Weathered_Steel_Dust_AO.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Mars_Weathered_Steel_Dust_BC.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Mars_Weathered_Steel_Dust_M.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Mars_Weathered_Steel_Dust_N.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Mars_Weathered_Steel_Dust_R.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Martian_Regolith_Ochre_AO.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Martian_Regolith_Ochre_BC.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Martian_Regolith_Ochre_M.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Martian_Regolith_Ochre_N.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Martian_Regolith_Ochre_R.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_MatteWhite_ThermalCoating_AO.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_MatteWhite_ThermalCoating_BC.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_MatteWhite_ThermalCoating_M.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_MatteWhite_ThermalCoating_N.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_MatteWhite_ThermalCoating_R.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Ti6Al4V_Aerospace_Alloy_AO.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Ti6Al4V_Aerospace_Alloy_BC.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Ti6Al4V_Aerospace_Alloy_M.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Ti6Al4V_Aerospace_Alloy_N.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `T_Ti6Al4V_Aerospace_Alloy_R.png` | Bekliyor | Yedek malzemeler |
+| Sanayi paketi | `RENDER_A9_BucketDrum_ExplodedView.jpg` | Bekliyor | Reaktör ve tambur ayrıntısı |
+| Sanayi paketi | `SM_A9_RegolithBucketDrum.obj` | Fikir kaynağı | Biçim yol gösterdi, model yeniden kuruldu |
+| Sanayi paketi | `SM_A9_ScrewConveyor_Module.obj` | Fikir kaynağı | Biçim yol gösterdi, model yeniden kuruldu |
+| Sanayi paketi | `lunar_regolith_physics.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Sanayi paketi | `martian_regolith_physics.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Sanayi paketi | `README_AETHER9_PIPELINE.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Sanayi paketi | `master_asset_catalog.csv` | Belge | Kaynak ya da bilgi olarak okundu |
+| Sanayi paketi | `master_asset_catalog.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Sanayi paketi | `ue5_import_and_setup.py` | Belge | Kaynak ya da bilgi olarak okundu |
+| Sanayi paketi | `aether9_rig_and_anim_specs.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_ArchivalCase_Standard.obj` | Bekliyor | Kitaplık |
+| İnsanlık arşivi | `M_Book_01.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_01_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `SM_Book_01_Open.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_01_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_01_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_01_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_01_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_02.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_02_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `SM_Book_02_Open.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_02_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_02_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_02_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_02_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_03.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_03_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `SM_Book_03_Open.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_03_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_03_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_03_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_03_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_04.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_04_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_04_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_04_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_04_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_04_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_05.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_05_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `SM_Book_05_Open.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_05_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_05_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_05_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_05_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_06.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_06_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_06_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_06_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_06_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_06_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_07.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_07_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_07_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_07_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_07_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_07_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_08.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_08_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_08_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_08_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_08_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_08_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_09.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_09_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_09_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_09_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_09_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_09_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_10.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_10_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `SM_Book_10_Open.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_10_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_10_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_10_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_10_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_11.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_11_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `SM_Book_11_Open.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_11_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_11_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_11_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_11_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_12.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_12_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_12_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_12_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_12_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_12_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_13.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_13_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_13_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_13_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_13_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_13_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_14.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_14_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_14_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_14_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_14_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_14_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_15.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_15_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `SM_Book_15_Open.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_15_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_15_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_15_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_15_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_16.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_16_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_16_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_16_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_16_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_16_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_17.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_17_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_17_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_17_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_17_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_17_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_18.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_18_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `SM_Book_18_Open.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_18_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_18_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_18_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_18_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_19.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_19_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_19_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_19_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_19_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_19_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `M_Book_20.mtl` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Book_20_Closed.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `SM_Book_20_Open.obj` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_20_AO.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_20_BaseColor.png` | Bekliyor | Gemideki ve üsteki kitaplık |
+| İnsanlık arşivi | `T_Book_20_Normal.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `T_Book_20_Roughness.png` | Bekliyor | Kitap yüzeyi |
+| İnsanlık arşivi | `metadata.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `SM_Aether9_Bookshelf_Modular.obj` | Bekliyor | Kitaplık |
+| İnsanlık arşivi | `station_configurations.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `HISTORICAL_AUTHENTICITY_AND_COPYRIGHT.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `UE5_INTEGRATION_GUIDE.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `fetch_public_domain_texts.py` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `Aether9BookDataAsset.h` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `Aether9CrewReadingAI.h` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `Aether9InteractiveBook.h` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `Aether9LibrarySubsystem.h` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `Aether9ReadingSaveGame.h` | Belge | Kaynak ya da bilgi olarak okundu |
+| İnsanlık arşivi | `MasterBookCatalog.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Hava kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Hava kütüphanesi | `REF_Earth_Cumulonimbus_Anvil_HighAlt.jpg` | Fikir kaynağı | Dünya havası: oyunda yer yok |
+| Hava kütüphanesi | `REF_Earth_Blizzard_ResearchStation.jpg` | Fikir kaynağı | Dünya havası: oyunda yer yok |
+| Hava kütüphanesi | `REF_Earth_Supercell_LaunchFacility.jpg` | Fikir kaynağı | Dünya havası: oyunda yer yok |
+| Hava kütüphanesi | `REF_Mars_DustDevil_WaterIceClouds.jpg` | Fikir kaynağı | Mars fırtınası ve hortum |
+| Hava kütüphanesi | `REF_Mars_RegionalDustWall_Rover.jpg` | Fikir kaynağı | Mars fırtınası ve hortum |
+| Hava kütüphanesi | `REF_Moon_LanderPlume_RegolithEjecta.jpg` | Fikir kaynağı | Ay iniş tozu |
+| Hava kütüphanesi | `D_PuddleMask_Tile.png` | Bekliyor | Hava efektleri |
+| Hava kütüphanesi | `AETHER9_MASTER_INVENTORY.csv` | Belge | Kaynak ya da bilgi olarak okundu |
+| Hava kütüphanesi | `AETHER9_UE5_INTEGRATION_GUIDE.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Hava kütüphanesi | `S_DustPuff_4x4_Flipbook.png` | Bekliyor | Hava efektleri |
+| Hava kütüphanesi | `MF_LunarLowAngleShadowContrast.hlsl` | Belge | Kaynak ya da bilgi olarak okundu |
+| Hava kütüphanesi | `MF_ProgressiveDustAccumulation.hlsl` | Belge | Kaynak ya da bilgi olarak okundu |
+| Hava kütüphanesi | `MF_WindowRainStreaks.hlsl` | Belge | Kaynak ya da bilgi olarak okundu |
+| Hava kütüphanesi | `MPC_Aether9_Weather_Schema.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Hava kütüphanesi | `S_LightningArc_1x4.png` | Bekliyor | Hava efektleri |
+| Hava kütüphanesi | `S_RainStreak_1x1.png` | Bekliyor | Hava efektleri |
+| Hava kütüphanesi | `S_Snowflake_4x4_Atlas.png` | Bekliyor | Hava efektleri |
+| Hava kütüphanesi | `T_CloudNoise_WorleyPerlin_RGBA.png` | Bekliyor | Hava efektleri |
+| Hava kütüphanesi | `T_FrostCrystal_Mask_Tile.png` | Bekliyor | Hava efektleri |
+| Hava kütüphanesi | `T_LunarRegolith_MicroNormal.png` | Bekliyor | Hava efektleri |
+| Hava kütüphanesi | `T_MarsDust_Tile_Albedo.png` | Bekliyor | Hava efektleri |
+| Hava kütüphanesi | `T_MarsDust_Tile_Normal.png` | Bekliyor | Hava efektleri |
+| Hava kütüphanesi | `T_RainRipple_Normal_Tile.png` | Bekliyor | Hava efektleri |
+| Hava kütüphanesi | `T_WaterFlow_FlowMap_Tile.png` | Bekliyor | Hava efektleri |
