@@ -9,6 +9,7 @@
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
 #include "PhysicsEngine/BodySetup.h"
+#include "Audio/A9AcousticsSubsystem.h"
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
 
@@ -208,6 +209,7 @@ void UA9Touch::Voice(const TCHAR* Material, const FVector& At, float Volume, flo
 		Near->Attenuation.AttenuationShape = EAttenuationShape::Sphere;
 		Near->Attenuation.AttenuationShapeExtents = FVector(90.f);
 		Near->Attenuation.FalloffDistance = 620.f;
+		A9Acoustics::Send(Near->Attenuation);
 	}
 	const FString One = FString::Printf(TEXT("SW_%s"), Material), Name = One.EndsWith(TEXT("Kavra")) ? One : FString::Printf(TEXT("%s_%d"), *One, FMath::RandRange(1, 3));
 	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Moonbase/Audio/%s.%s"), *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySoundAtLocation(this, S, At, Volume, Pitch, 0.f, Near); }

@@ -12,6 +12,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "PhysicsEngine/BodySetup.h"
+#include "Audio/A9AcousticsSubsystem.h"
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
 #include "InputCoreTypes.h"
@@ -324,6 +325,7 @@ void AA9Lounge::Voice(const FString& Name, const FVector& At, float Volume, floa
 		Near->Attenuation.AttenuationShape = EAttenuationShape::Sphere;
 		Near->Attenuation.AttenuationShapeExtents = FVector(90.f);
 		Near->Attenuation.FalloffDistance = 620.f;
+		A9Acoustics::Send(Near->Attenuation);
 	}
 	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Moonbase/Audio/%s.%s"), *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet))
 	{

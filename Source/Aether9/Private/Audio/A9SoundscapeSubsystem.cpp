@@ -2,6 +2,7 @@
 
 #include "Audio/A9SoundscapeSubsystem.h"
 
+#include "Audio/A9AcousticsSubsystem.h"
 #include "AudioMixerBlueprintLibrary.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
@@ -170,6 +171,7 @@ bool UA9SoundscapeSubsystem::Build()
 	F.AttenuationShapeExtents = FVector(55.0, 0.0, 0.0);
 	F.FalloffDistance = 420.f;
 	F.StereoSpread = 0.f;
+	A9Acoustics::Send(F);
 	FActorSpawnParameters SP;
 	SP.ObjectFlags |= RF_Transient;
 	Holder = GetWorld()->SpawnActor<AActor>(AActor::StaticClass(), FTransform::Identity, SP);

@@ -2,6 +2,7 @@
 
 #include "Cockpit/BaseCockpitSwitch.h"
 
+#include "Audio/A9AcousticsSubsystem.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Curves/CurveFloat.h"
@@ -566,5 +567,5 @@ void ABaseCockpitSwitch::PlaySwitchSound(USoundBase* Sound, float Volume, float 
 		Volume,
 		Pitch,
 		0.f,
-		SoundAttenuation);
+		SoundAttenuation ? SoundAttenuation.Get() : A9Acoustics::Near(this));
 }

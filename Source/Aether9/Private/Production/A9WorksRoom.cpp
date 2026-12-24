@@ -2,6 +2,7 @@
 
 #include "Production/A9WorksRoom.h"
 
+#include "Audio/A9AcousticsSubsystem.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -143,7 +144,7 @@ AA9WorksRoom* AA9WorksRoom::Open(UWorld* World)
 		A->SetupAttachment(G->Root);
 		A->bAutoActivate = false;
 		A->bAllowSpatialization = bPlaced;
-		if (bPlaced) { A->bOverrideAttenuation = true; A->AttenuationOverrides.FalloffDistance = 620.f; A->AttenuationOverrides.AttenuationShapeExtents = FVector(90.0); }
+		if (bPlaced) { A->bOverrideAttenuation = true; A->AttenuationOverrides.FalloffDistance = 620.f; A->AttenuationOverrides.AttenuationShapeExtents = FVector(90.0); A9Acoustics::Send(A->AttenuationOverrides); }
 		A->RegisterComponent();
 		return A;
 	};
@@ -195,7 +196,7 @@ void AA9WorksRoom::EndPlay(const EEndPlayReason::Type Reason)
 
 void AA9WorksRoom::Sound(const TCHAR* Path, float Volume, float InPitch, const FVector& Where) const
 {
-	if (USoundBase* W = LoadObject<USoundBase>(nullptr, Path, nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySoundAtLocation(this, W, GetActorLocation() + Where, Volume, InPitch); }
+	if (USoundBase* W = LoadObject<USoundBase>(nullptr, Path, nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySoundAtLocation(this, W, GetActorLocation() + Where, Volume, InPitch, 0.f, A9Acoustics::Near(this)); }
 }
 
 // ---------------------------------------------------------------- neye bakıyor

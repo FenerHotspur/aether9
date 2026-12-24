@@ -4,6 +4,7 @@
 // Sonuç: Saved/A9_OzTest.txt (satır başına GECTI / KALDI). Bu bir YAZILIM testidir; gerçek kumanda testi değildir.
 
 #include "Moonbase/A9BaseSite.h"
+#include "Audio/A9AcousticsSubsystem.h"
 #include "CoreMinimal.h"
 #include "Itv/A9ItvOrbit.h"
 #include "Autonomy/A9Auto.h"
@@ -864,6 +865,7 @@ namespace
 					}
 					X.Check(TEXT("prolog: muzik ve 13 ses paketli"), bVoices, TEXT(""));
 					X.Check(TEXT("prolog: altyazi suresi sesle esit"), Late.IsEmpty(), Late);
+					{ const FString Echo = A9Acoustics::SelfTest(); X.Check(TEXT("ses: oda yankisi Sabine ile, boslukta yok"), Echo.IsEmpty(), Echo); }
 					bool bClips = true, bFilms = true, bInRange = true;
 					for (const FA9PrologueClip& Shot : UA9PrologueDirector::Clips()) { bInRange &= Shot.Offset + Shot.End - Shot.Start <= 10.6f && Shot.No >= 1 && Shot.No <= 9; }
 					for (const FA9Film& Reel : UA9FilmSubsystem::All())
