@@ -19,6 +19,10 @@ namespace
 	/** Önden aşağı (artı) yatırma ve sola (artı) çevirme. */
 	FQuat NodQ(double Deg) { const double A = FMath::DegreesToRadians(Deg); return Swing(Front, Front * FMath::Cos(A) - Up * FMath::Sin(A)); }
 	FQuat TurnQ(double Deg) { const double A = FMath::DegreesToRadians(Deg); return Swing(Front, Front * FMath::Cos(A) + Left * FMath::Sin(A)); }
+	/** Bir kemiği yönü (D) ve eklem ekseniyle (H) birlikte çevirir: dirsek ve diz yalnız kendi ekseninde katlanır, kemik kendi çevresinde başıboş dönmez. */
+	FQuat Frame(const FVector& D, const FVector& H) { const FVector X = D.GetSafeNormal(), Y = (H - X * FVector::DotProduct(H, X)).GetSafeNormal(); return FMatrix(X, Y, FVector::CrossProduct(X, Y), FVector::ZeroVector).ToQuat(); }
+	FQuat Bring(const FVector& D0, const FVector& H0, const FVector& D1, const FVector& H1) { return Frame(D1, H1) * Frame(D0, H0).Inverse(); }
+	double Twist(const FQuat& Q, const FVector& Axis) { return FMath::UnwindRadians(Q.GetTwistAngle(Axis.GetSafeNormal())); }
 	double Wave(double T, double Phase) { return FMath::Sin(T + Phase) * 0.6 + FMath::Sin(T * 0.43 + Phase * 2.1) * 0.4; }
 }
 
@@ -138,8 +142,6 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	Acc.SetNum(Nodes.Num());
 	TArray<FQuat> Own;
 	Own.Init(FQuat::Identity, Nodes.Num());
-	TMap<int32, FVector> Point;      // kemiğin gideceği yön (model ekseni) ve uç kemiği
-	auto Dir = [&](const TCHAR* Name, const FVector& To) { const int32 I = Bone(Name); if (I >= 0) { Point.Add(I, To.GetSafeNormal()); } };
 	auto Turn = [&](const TCHAR* Name, const FQuat& Q) { const int32 I = Bone(Name); if (I >= 0) { Own[I] = Q; } };
 	const double Fold = Now.Bend;
 	Turn(TEXT("spine_01"), NodQ(4.0 + Fold * 0.34)); Turn(TEXT("spine_02"), NodQ(3.0 + Fold * 0.33)); Turn(TEXT("spine_03"), NodQ(3.0 + Fold * 0.33 + Breath * 0.5)); Turn(TEXT("spine_04"), NodQ(-1.0 - Breath * 1.1)); Turn(TEXT("spine_05"), NodQ(-1.0));
@@ -147,6 +149,18 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	Turn(TEXT("neck_01"), FQuat::Slerp(FQuat::Identity, Look, 0.28)); Turn(TEXT("neck_02"), FQuat::Slerp(FQuat::Identity, Look, 0.22)); Turn(TEXT("head"), FQuat::Slerp(FQuat::Identity, Look, 0.50));
 	// Eklemin şimdiki yeri: üst kemiklerin dönüşü sırayla uygulanır.
 	auto Where = [&](int32 I) { FVector X = Nodes[I].Joint; for (int32 Q = Nodes[I].Parent; Q >= 0; Q = Nodes[Q].Parent) { X = Own[Q].RotateVector(X - Nodes[Q].Joint) + Nodes[Q].Joint; } return X; };
+	auto AboveOf = [&](int32 I) { FQuat A = FQuat::Identity; TArray<int32, TInlineAllocator<24>> C; for (int32 Q = Nodes[I].Parent; Q >= 0; Q = Nodes[Q].Parent) { C.Add(Q); } for (int32 c = C.Num() - 1; c >= 0; --c) { A = A * Own[C[c]]; } return A; };
+	// Burulma kemikleri: et, kemiğin döndüğü kadar değil eklemden uzaklığı kadar döner; omuz ve bilek bez gibi büzülmez.
+	auto Spread = [&](const FString& Name, const TCHAR* L, int32 From, const FVector& Bone0, double Turned, bool bFromStart)
+	{
+		for (const TCHAR* K : { TEXT("_twist_01"), TEXT("_twist_02") })
+		{
+			const int32 I = Bone(*(Name + K + L));
+			if (I < 0) { continue; }
+			const double F = FMath::Clamp(FVector::DotProduct(Nodes[I].Joint - Nodes[From].Joint, Bone0) / Bone0.SizeSquared(), 0.0, 1.0);
+			Own[I] = FQuat(Bone0.GetSafeNormal(), bFromStart ? Turned * F : -Turned * (1.0 - F));
+		}
+	};
 	FVector PalmN[2] = { FVector::ZeroVector, FVector::ZeroVector };
 	for (const double S : { 1.0, -1.0 })
 	{
@@ -165,28 +179,56 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 			LowerTo = FMath::Lerp(LowerTo, Side * (-0.02 + H * 0.12) + Front * (0.42 + 0.26 * Sw + H * 0.35) - Up * (0.88 - H * 0.5), static_cast<double>(Now.Stand)).GetSafeNormal();
 			HandTo = FMath::Lerp(HandTo, Side * -0.05 + Front * (0.36 + 0.20 * Sw + H * 0.3) - Up * (0.92 - H * 0.5), static_cast<double>(Now.Stand)).GetSafeNormal();
 		}
-		// El hedefe gider: iki kemikli çözüm, dirsek aşağı ve dışarı. Uzanamıyorsa kol o yöne açılır.
-		const int32 k = S > 0.0 ? 0 : 1, Ua = Bone(*N(TEXT("upperarm"))), La = Bone(*N(TEXT("lowerarm"))), Ha = Bone(*N(TEXT("hand"))), Mi = Bone(*N(TEXT("middle_01")));
-		if (Ua >= 0 && La >= 0 && Ha >= 0 && Mi >= 0 && Now.Use[k] > 0.02f)
+		// El hedefe gider: önce köprücük, sonra iki kemikli çözüm; dirsek aşağı ve dışarı. Uzanamıyorsa kol o yöne açılır.
+		const int32 k = S > 0.0 ? 0 : 1, Ua = Bone(*N(TEXT("upperarm"))), La = Bone(*N(TEXT("lowerarm"))), Ha = Bone(*N(TEXT("hand"))), Mi = Bone(*N(TEXT("middle_01"))), In = Bone(*N(TEXT("index_01"))), Pi = Bone(*N(TEXT("pinky_01"))), Cl = Bone(*N(TEXT("clavicle")));
+		if (Ua >= 0 && La >= 0 && Ha >= 0 && Mi >= 0 && In >= 0 && Pi >= 0 && Cl >= 0)
 		{
-			const FVector Goal = World.InverseTransformPosition(RoomNow.TransformPosition(Now.Hand[k])), Sh = Where(Ua);
-			const double A = (Nodes[La].Joint - Nodes[Ua].Joint).Size(), B = (Nodes[Ha].Joint - Nodes[La].Joint).Size();
-			const FVector Reach = ((Goal - Sh).GetSafeNormal() * 0.75 + Front * 0.45).GetSafeNormal();
-			const FVector Wrist = Goal - Reach * ((Nodes[Mi].Joint - Nodes[Ha].Joint).Size() * 1.15);
-			const FVector To = Wrist - Sh;
-			const double Far = To.Size(), D = FMath::Clamp(Far, FMath::Abs(A - B) + 2.0, A + B - 0.6);
-			const FVector Line = To.GetSafeNormal(), Pole = Side * 0.55 - Up * 0.80 - Front * 0.12, Out = (Pole - Line * FVector::DotProduct(Pole, Line)).GetSafeNormal();
-			const double Ca = FMath::Clamp((A * A + D * D - B * B) / (2.0 * A * D), -1.0, 1.0);
-			const FVector ElbowDir = Line * Ca + Out * FMath::Sqrt(1.0 - Ca * Ca);
-			const double Mix = Now.Use[k];
-			UpperTo = FMath::Lerp(UpperTo, ElbowDir, Mix).GetSafeNormal();
-			LowerTo = FMath::Lerp(LowerTo, (Line * D - ElbowDir * A).GetSafeNormal(), Mix).GetSafeNormal();
-			HandTo = FMath::Lerp(HandTo, Reach, Mix).GetSafeNormal();
-			Missed[k] = static_cast<float>(FMath::Max(0.0, Far - D));
+			const FVector U0 = Nodes[La].Joint - Nodes[Ua].Joint, L0 = Nodes[Ha].Joint - Nodes[La].Joint, G0 = Nodes[Mi].Joint - Nodes[Ha].Joint, H0 = FVector::CrossProduct(U0, L0).GetSafeNormal();
+			const double A = U0.Size(), B = L0.Size();
+			FVector PalmTo = Side * -0.80 - Up * 0.45;
+			if (Now.Use[k] > 0.02f)
+			{
+				const double Mix = Now.Use[k];
+				const FVector Goal = World.InverseTransformPosition(RoomNow.TransformPosition(Now.Hand[k]));
+				const FVector Ist = Goal - Where(Ua), Om = Nodes[Ua].Joint - Nodes[Cl].Joint;
+				const double Far0 = FMath::Clamp((Ist.Size() - (A + B) * 0.72) / 16.0, 0.0, 1.0);
+				const FQuat Ab = AboveOf(Cl);
+				Own[Cl] = FQuat::Slerp(FQuat::Identity, Swing(Om, Ab.UnrotateVector(Ab.RotateVector(Om.GetSafeNormal()) + Ist.GetSafeNormal() * 0.55)), Mix * (0.25 + 0.60 * Far0));
+				const FVector Sh = Where(Ua), Face = Where(Head) + Front * 9.0;
+				FVector Reach = ((Goal - Sh).GetSafeNormal() * 0.75 + Front * 0.45).GetSafeNormal();
+				// Ağza giden el yandan gelir, avuç yüze bakar.
+				const double Mouthward = FMath::Clamp((24.0 - (Goal - Face).Size()) / 8.0, 0.0, 1.0);
+				Reach = FMath::Lerp(Reach, (Side * -0.60 + Front * 0.35 + Up * 0.70).GetSafeNormal(), Mouthward).GetSafeNormal();
+				PalmTo = FMath::Lerp(PalmTo, Side * -0.40 - Front * 0.90, Mouthward * Mix);
+				const FVector To = Goal - Reach * (G0.Size() * 1.05) - Sh;
+				const double Far = To.Size(), D = FMath::Clamp(Far, FMath::Abs(A - B) + 4.0, A + B - 1.2);
+				const FVector Line = To.GetSafeNormal(), Pole = Side * 0.55 - Up * 0.85 - Front * 0.25, Out = (Pole - Line * FVector::DotProduct(Pole, Line)).GetSafeNormal();
+				const double Ca = FMath::Clamp((A * A + D * D - B * B) / (2.0 * A * D), -1.0, 1.0);
+				const FVector ElbowDir = Line * Ca + Out * FMath::Sqrt(1.0 - Ca * Ca);
+				UpperTo = FMath::Lerp(UpperTo, ElbowDir, Mix).GetSafeNormal();
+				LowerTo = FMath::Lerp(LowerTo, (Line * D - ElbowDir * A).GetSafeNormal(), Mix).GetSafeNormal();
+				HandTo = FMath::Lerp(HandTo, Reach, Mix).GetSafeNormal();
+				Missed[k] = static_cast<float>(FMath::Max(0.0, Far - D));
+			}
+			FVector H1 = FVector::CrossProduct(UpperTo, LowerTo);
+			if (H1.Size() < 0.12) { H1 += AboveOf(Ua).RotateVector(H0) * 0.12; }
+			FQuat Inv = AboveOf(Ua).Inverse();
+			Own[Ua] = Bring(U0, H0, Inv.RotateVector(UpperTo), Inv.RotateVector(H1));
+			Spread(TEXT("upperarm"), L, Ua, U0, Twist(Swing(U0, Inv.RotateVector(UpperTo)).Inverse() * Own[Ua], U0), false);
+			Inv = AboveOf(La).Inverse();
+			Own[La] = Bring(L0, H0, Inv.RotateVector(LowerTo), Inv.RotateVector(H1));
+			// Bilek en çok 50 derece kırılır; avuç istenen yöne bakar, dönüşü ön kol taşır (en çok 80 derece).
+			const double Bent = FMath::Acos(FMath::Clamp(FVector::DotProduct(LowerTo, HandTo), -1.0, 1.0));
+			if (Bent > 0.87) { HandTo = FMath::Lerp(LowerTo, HandTo, 0.87 / Bent).GetSafeNormal(); }
+			FVector P0 = FVector::CrossProduct(Nodes[In].Joint - Nodes[Ha].Joint, Nodes[Pi].Joint - Nodes[Ha].Joint).GetSafeNormal();
+			if (FVector::DotProduct(P0, -Side - Up) < 0.0) { P0 = -P0; }
+			Inv = AboveOf(Ha).Inverse();
+			FQuat Hq = Bring(G0, P0, Inv.RotateVector(HandTo), Inv.RotateVector(PalmTo));
+			const double Tw = Twist(Hq, L0), Ok = FMath::Clamp(Tw, -1.40, 1.40);
+			if (!FMath::IsNearlyEqual(Tw, Ok, 0.001)) { Hq = FQuat(L0.GetSafeNormal(), Ok - Tw) * Hq; }
+			Own[Ha] = Hq;
+			Spread(TEXT("lowerarm"), L, La, L0, Ok, true);
 		}
-		Dir(*N(TEXT("upperarm")), UpperTo);
-		Dir(*N(TEXT("lowerarm")), LowerTo);
-		Dir(*N(TEXT("hand")), HandTo);
 		FVector Thigh = (Side * 0.16 + Front * (0.62 + W) - Up * 0.78).GetSafeNormal(), Calf = (Side * 0.02 - Front * (0.52 - W) - Up * 0.85).GetSafeNormal(), Foot = (Side * 0.06 + Front * 0.45 - Up * 0.89).GetSafeNormal();
 		Thigh = FMath::Lerp(FMath::Lerp(Thigh, Side * 0.12 + Front * 0.99 + Up * 0.06, static_cast<double>(Now.Sit)), Side * (0.07 + W) + Front * 0.12 - Up * 0.99, static_cast<double>(Now.Long));
 		Calf = FMath::Lerp(FMath::Lerp(Calf, Front * 0.16 - Up * 0.98, static_cast<double>(Now.Sit)), Front * (-0.12 + W) - Up * 0.99, static_cast<double>(Now.Long));
@@ -207,11 +249,20 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 			const double Mix = Now.Stand;
 			Thigh = FMath::Lerp(Thigh.GetSafeNormal(), Knee, Mix); Calf = FMath::Lerp(Calf.GetSafeNormal(), (Line * D - Knee * A).GetSafeNormal(), Mix); Foot = FMath::Lerp(Foot.GetSafeNormal(), Toe.GetSafeNormal(), Mix);
 		}
-		Dir(*N(TEXT("thigh")), Thigh);
-		Dir(*N(TEXT("calf")), Calf);
-		Dir(*N(TEXT("foot")), Foot);
+		if (Th >= 0 && Ca2 >= 0 && Fo >= 0 && Ba >= 0)
+		{
+			// Diz yana dönmez: katlanma ekseni gövdenin sol-sağ çizgisidir.
+			const FVector T0 = Nodes[Ca2].Joint - Nodes[Th].Joint, T1 = Thigh.GetSafeNormal(), Knee1 = Left - T1 * FVector::DotProduct(Left, T1);
+			const FVector C0 = Nodes[Fo].Joint - Nodes[Ca2].Joint, F0 = Nodes[Ba].Joint - Nodes[Fo].Joint;
+			FQuat Inv = AboveOf(Th).Inverse();
+			Own[Th] = Bring(T0, Left, Inv.RotateVector(T1), Inv.RotateVector(Knee1));
+			Spread(TEXT("thigh"), L, Th, T0, Twist(Swing(T0, Inv.RotateVector(T1)).Inverse() * Own[Th], T0), false);
+			Inv = AboveOf(Ca2).Inverse();
+			Own[Ca2] = Bring(C0, Left, Inv.RotateVector(Calf), Inv.RotateVector(Knee1));
+			Inv = AboveOf(Fo).Inverse();
+			Own[Fo] = Bring(F0, Left, Inv.RotateVector(Foot), Inv.RotateVector(Knee1));
+		}
 		// Parmaklar avuca doğru kapanır.
-		const int32 In = Bone(*N(TEXT("index_01"))), Pi = Bone(*N(TEXT("pinky_01")));
 		if (Ha >= 0 && In >= 0 && Pi >= 0)
 		{
 			FVector Pn = FVector::CrossProduct(Nodes[In].Joint - Nodes[Ha].Joint, Nodes[Pi].Joint - Nodes[Ha].Joint).GetSafeNormal();
@@ -226,8 +277,10 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 					const int32 Next = j < 3 ? Bone(*N(*FString::Printf(TEXT("%s_%02d"), F, j + 1))) : Bone(*N(*FString::Printf(TEXT("%s_%02d"), F, 2)));
 					if (I < 0 || Next < 0) { continue; }
 					const FVector Along = (j < 3 ? Nodes[Next].Joint - Nodes[I].Joint : Nodes[I].Joint - Nodes[Next].Joint).GetSafeNormal();
-					const double Deg = Now.Curl[k] * (Fi == 4 ? 24.0 : j == 1 ? 58.0 : j == 2 ? 78.0 : 46.0) * (1.0 + 0.08 * FMath::Sin(T * 0.7 + Fi * 1.3 + S)), R0 = FMath::DegreesToRadians(Deg);
-					Own[I] = Swing(Along, Along * FMath::Cos(R0) + Pn * FMath::Sin(R0));
+					const double Deg = FMath::Max(0.26, static_cast<double>(Now.Curl[k])) * (Fi == 4 ? 26.0 : (j == 1 ? 52.0 : j == 2 ? 70.0 : 42.0) * (1.0 + 0.12 * Fi)) * (1.0 + 0.08 * FMath::Sin(T * 0.7 + Fi * 1.3 + S)), R0 = FMath::DegreesToRadians(Deg);
+					FVector Close = Pn;
+					if (Fi == 4 && Mi >= 0) { Close = (Nodes[Mi].Joint - Nodes[Bone(*N(TEXT("thumb_01")))].Joint).GetSafeNormal() * 0.6 + Pn * 0.8; Close = (Close - Along * FVector::DotProduct(Close, Along)).GetSafeNormal(); }
+					Own[I] = Swing(Along, Along * FMath::Cos(R0) + Close * FMath::Sin(R0));
 				}
 				++Fi;
 			}
@@ -241,21 +294,6 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 		Turn(*(FString(TEXT("AltKapak_")) + E), NodQ(-Shut * 3.5));
 	}
 	Turn(TEXT("Cene"), NodQ(Lips.X * 11.0));
-	static const TMap<FString, FString> Tip = { { TEXT("upperarm_l"), TEXT("lowerarm_l") }, { TEXT("lowerarm_l"), TEXT("hand_l") }, { TEXT("hand_l"), TEXT("middle_01_l") }, { TEXT("thigh_l"), TEXT("calf_l") }, { TEXT("calf_l"), TEXT("foot_l") }, { TEXT("foot_l"), TEXT("ball_l") },
-		{ TEXT("upperarm_r"), TEXT("lowerarm_r") }, { TEXT("lowerarm_r"), TEXT("hand_r") }, { TEXT("hand_r"), TEXT("middle_01_r") }, { TEXT("thigh_r"), TEXT("calf_r") }, { TEXT("calf_r"), TEXT("foot_r") }, { TEXT("foot_r"), TEXT("ball_r") } };
-	for (const TPair<FString, FString>& X : Tip)
-	{
-		const int32 A = Bone(*X.Key), B = Bone(*X.Value);
-		if (A < 0 || B < 0) { continue; }
-		const FVector* To = Point.Find(A);
-		if (!To) { continue; }
-		// Üst kemiklerin toplam dönüşü: hedef yön dünyada (model ekseninde) istenir, dönüş dinlenme ekseninde uygulanır.
-		FQuat Above = FQuat::Identity;
-		TArray<int32, TInlineAllocator<24>> Chain;
-		for (int32 P = Nodes[A].Parent; P >= 0; P = Nodes[P].Parent) { Chain.Add(P); }
-		for (int32 c = Chain.Num() - 1; c >= 0; --c) { Above = Above * Own[Chain[c]]; }
-		Own[A] = Swing(Nodes[B].Joint - Nodes[A].Joint, Above.UnrotateVector(*To));
-	}
 	auto Slide = [&](const TCHAR* Name) { return Bone(Name); };
 	TMap<int32, FVector> Move;
 	for (const double S : { 1.0, -1.0 })
