@@ -4,7 +4,7 @@ On or Off, Size, Background, Color and Names|Til eller fra, størrelse, baggrund
 Turn Them On in Audio, Subtitles|Slå dem til i Lyd, Undertekster|Ses, Altyazı sayfasından açılır
 Every Spoken Line: Radio, Crew, Tapes and Houston|Alt, der siges: radio, besætning, bånd og Houston|Söylenen her şey: telsiz, mürettebat, bantlar ve Houston
 Text Size|Tekststørrelse|Yazı Boyu
-Large Is the Size Recommended for a Television|Stor er den anbefalede størrelse til fjernsyn|Büyük, televizyon için önerilen boydur
+Extra Large Is the Size Recommended for a Television|Ekstra stor er den anbefalede størrelse til fjernsyn|Çok büyük, televizyon için önerilen boydur
 Background|Baggrund|Arka Plan
 A Shadow Behind the Words|En skygge bag ordene|Sözlerin arkasında bir gölge
 Text Color|Tekstfarve|Yazı Rengi

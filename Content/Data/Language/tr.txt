@@ -136,7 +136,7 @@ On or Off, Size, Background, Color and Names	Aç kapa, boy, arka plan, renk ve a
 Turn Them On in Audio, Subtitles	Ses, Altyazı sayfasından açılır
 Every Spoken Line: Radio, Crew, Tapes and Houston	Söylenen her şey: telsiz, mürettebat, bantlar ve Houston
 Text Size	Yazı Boyu
-Large Is the Size Recommended for a Television	Büyük, televizyon için önerilen boydur
+Extra Large Is the Size Recommended for a Television	Çok büyük, televizyon için önerilen boydur
 BACKGROUND	geçmişi
 A Shadow Behind the Words	Sözlerin arkasında bir gölge
 Text Color	Yazı Rengi

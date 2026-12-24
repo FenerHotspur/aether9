@@ -136,7 +136,7 @@ On or Off, Size, Background, Color and Names	Til eller fra, størrelse, baggrund
 Turn Them On in Audio, Subtitles	Slå dem til i Lyd, Undertekster
 Every Spoken Line: Radio, Crew, Tapes and Houston	Alt, der siges: radio, besætning, bånd og Houston
 Text Size	Tekststørrelse
-Large Is the Size Recommended for a Television	Stor er den anbefalede størrelse til fjernsyn
+Extra Large Is the Size Recommended for a Television	Ekstra stor er den anbefalede størrelse til fjernsyn
 BACKGROUND	baggrund
 A Shadow Behind the Words	En skygge bag ordene
 Text Color	Tekstfarve

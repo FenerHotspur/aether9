@@ -883,7 +883,7 @@ void UA9MainMenuWidget::BuildRows()
 
 	case EA9MenuPanel::Subtitles:
 		AddRow(I::Captions, K::Stepper, TEXT("Subtitles"), TEXT("Every Spoken Line: Radio, Crew, Tapes and Houston"));
-		AddRow(I::SubSize, K::Stepper, TEXT("Text Size"), TEXT("Large Is the Size Recommended for a Television"));
+		AddRow(I::SubSize, K::Stepper, TEXT("Text Size"), TEXT("Extra Large Is the Size Recommended for a Television"));
 		AddRow(I::SubBack, K::Stepper, TEXT("Background"), TEXT("A Shadow Behind the Words"));
 		AddRow(I::SubColor, K::Stepper, TEXT("Text Color"), TEXT("Color of the Words"));
 		AddRow(I::SubContrast, K::Stepper, TEXT("Text Contrast"), TEXT("High Adds a Strong Outline and a Dark Background"));

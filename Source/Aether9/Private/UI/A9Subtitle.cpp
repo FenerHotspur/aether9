@@ -31,10 +31,10 @@ namespace
 	const TCHAR* const SubKeys[A9Subs::Settings] = { TEXT("Size"), TEXT("Background"), TEXT("Color"), TEXT("Contrast"), TEXT("Names"), TEXT("NameColors"), TEXT("Direction") };
 	const int32 SubCount[A9Subs::Settings] = { 4, 4, 4, 2, 2, 2, 2 };
 
-	// 1080 satırlık ekranda harf boyu (em, piksel). 46: BBC ve Game Accessibility Guidelines'ın önerdiği okuma boyu.
-	const double SubPx[4] = { 30.0, 37.0, 46.0, 58.0 };
+	// 1080 satırlık ekranda harf boyu (em, piksel). 46: BBC ve Game Accessibility Guidelines'ın önerdiği okuma boyu; bunu Extra Large aşar. Standart, sahibin isteğiyle küçük (2026-12-25).
+	const double SubPx[4] = { 26.0, 32.0, 40.0, 50.0 };
 	constexpr float FadeIn = 0.16f, FadeOut = 0.30f, Tail = 0.45f, ReadRate = 17.f;      // saniyede harf
-	constexpr double RowStep = 1.24, NameScale = 0.50;
+	constexpr double RowStep = 1.24, NameScale = 0.54;
 
 	double GTop = 1.0;                       // bu karede alt kenarı tutan arayüzün üst sınırı
 	double GTopTime = -1.0;
@@ -268,7 +268,7 @@ double A9Subs::Paint(FSlateWindowElementList& Out, const FGeometry& G, int32 Lay
 	const float A = Alpha * FMath::SmoothStep(0.f, 1.f, FMath::Min(In, Go));
 	const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
 	const FSlateFontInfo F = SubFont(S.Contrast != 0, Px * 0.75 * U, 8), Fn = SubFont(true, Px * NameScale * 0.75 * U, 150);
-	const int32 Edge = FMath::Max(1, FMath::RoundToInt((S.Contrast ? 3.4 : 1.8) * Px / 37.0 * U));
+	const int32 Edge = FMath::Max(1, FMath::RoundToInt((S.Contrast ? 3.4 : 1.8) * FMath::Max(Px, 32.0) / 32.0 * U));
 	auto Put = [&](const FString& T, const FSlateFontInfo& Fo, double X, double Y, const FLinearColor& Col, float Al)
 	{
 		const FVector2D W = Measure->Measure(T, Fo);
@@ -286,21 +286,29 @@ double A9Subs::Paint(FSlateWindowElementList& Out, const FGeometry& G, int32 Lay
 	const double Tall = P.Rows.Num() * Step + NameH + Pad * 2.0;
 	double Y = Bottom - Tall;
 
-	const float Back = S.Contrast ? FMath::Max(0.80f, S.Back == 3 ? 0.90f : 0.f) : (S.Back == 0 ? 0.f : S.Back == 1 ? 0.34f : S.Back == 2 ? 0.60f : 0.86f);
+	const float Back = S.Contrast ? FMath::Max(0.80f, S.Back == 3 ? 0.90f : 0.f) : (S.Back == 0 ? 0.f : S.Back == 1 ? 0.40f : S.Back == 2 ? 0.60f : 0.86f);
 	if (Back > 0.f)
 	{
-		// Kutu değil, kenarları karanlığa karışan gölge. Koyu seçeneklerde kenar kısalır.
-		const double Soft = (S.Contrast || S.Back == 3 ? 26.0 : 120.0) * U, W = Wide + 2.0 * (Soft + 18.0 * U);
-		const float B = Back * Alpha;
-		TArray<FSlateGradientStop> Stops;
-		const FLinearColor None(0.f, 0.f, 0.f, 0.f), Half(0.f, 0.f, 0.f, B * 0.5f), Full(0.f, 0.f, 0.f, B);
-		Stops.Add(FSlateGradientStop(FVector2D(0.0, 0.0), None));
-		Stops.Add(FSlateGradientStop(FVector2D(Soft * 0.5, 0.0), Half));
-		Stops.Add(FSlateGradientStop(FVector2D(Soft, 0.0), Full));
-		Stops.Add(FSlateGradientStop(FVector2D(W - Soft, 0.0), Full));
-		Stops.Add(FSlateGradientStop(FVector2D(W - Soft * 0.5, 0.0), Half));
-		Stops.Add(FSlateGradientStop(FVector2D(W, 0.0), None));
-		FSlateDrawElement::MakeGradient(Out, Layer, G.ToPaintGeometry(FVector2f(static_cast<float>(W), static_cast<float>(Tall)), FSlateLayoutTransform(FVector2f(static_cast<float>(Mid - W * 0.5), static_cast<float>(Y)))), Stops, Orient_Vertical, ESlateDrawEffect::None);
+		// Kutu değil, dört yanı karanlığa karışan gölge: yatay geçiş, üstü ve altı sönen ince dilimlerle çizilir. Koyu seçenekler düz kalır.
+		const bool bHard = S.Contrast || S.Back == 3;
+		const double Soft = (bHard ? 26.0 : 120.0) * U, W = Wide + 2.0 * (Soft + 18.0 * U), Over = bHard ? 0.0 : 16.0 * U;
+		const double Y0 = Y - Over, High = Tall + Over * 2.0;
+		const int32 Strips = bHard ? 1 : 18;
+		for (int32 i = 0; i < Strips; ++i)
+		{
+			const double A0 = FMath::RoundToDouble(Y0 + High * i / Strips), A1 = FMath::RoundToDouble(Y0 + High * (i + 1) / Strips), V = (i + 0.5) / Strips;
+			const float B = Back * Alpha * (bHard ? 1.f : static_cast<float>(FMath::SmoothStep(0.0, 0.42, V) * FMath::SmoothStep(0.0, 0.42, 1.0 - V)));
+			if (A1 <= A0 || B < 0.004f) { continue; }
+			const FLinearColor None(0.f, 0.f, 0.f, 0.f), Half(0.f, 0.f, 0.f, B * 0.5f), Full(0.f, 0.f, 0.f, B);
+			TArray<FSlateGradientStop> Stops;
+			Stops.Add(FSlateGradientStop(FVector2D(0.0, 0.0), None));
+			Stops.Add(FSlateGradientStop(FVector2D(Soft * 0.5, 0.0), Half));
+			Stops.Add(FSlateGradientStop(FVector2D(Soft, 0.0), Full));
+			Stops.Add(FSlateGradientStop(FVector2D(W - Soft, 0.0), Full));
+			Stops.Add(FSlateGradientStop(FVector2D(W - Soft * 0.5, 0.0), Half));
+			Stops.Add(FSlateGradientStop(FVector2D(W, 0.0), None));
+			FSlateDrawElement::MakeGradient(Out, Layer, G.ToPaintGeometry(FVector2f(static_cast<float>(W), static_cast<float>(A1 - A0)), FSlateLayoutTransform(FVector2f(static_cast<float>(Mid - W * 0.5), static_cast<float>(A0)))), Stops, Orient_Vertical, ESlateDrawEffect::None);
+		}
 	}
 	Y += Pad;
 	if (bName)
@@ -315,7 +323,7 @@ double A9Subs::Paint(FSlateWindowElementList& Out, const FGeometry& G, int32 Lay
 		else if (C.Voice == EVoice::Tape) { for (const double D : { 0.0, 9.0 }) { Bar(Mid - X0 - D * U - Dot, Dot, Dot); Bar(Mid + X0 + D * U, Dot, Dot); } }
 		Y += NameH;
 	}
-	for (const FString& R : P.Rows) { Put(R, F, Mid, Y, TextColor(S), A * (C.bOld ? 0.62f : 1.f)); Y += Step; }
+	for (const FString& R : P.Rows) { Put(R, F, Mid, Y, TextColor(S), A * (C.bOld ? 0.80f : 1.f)); Y += Step; }
 	if (S.Arrow && FMath::Abs(C.Side) > 0.02f)
 	{
 		// Konuşan görüşün dışında: o yandaki ince ok.
