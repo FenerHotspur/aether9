@@ -179,9 +179,9 @@ void UA9MarsCockpit::Draw(const FA9MarsPanel& P)
 		auto At = [&](int32 X, int32 Y, double* Z = nullptr)
 		{
 			const FVector2D W((X - Grid / 2) * 31.25, (Y - Grid / 2) * 31.25);
-			const double U = FVector2D::DotProduct(W, Side), V = FVector2D::DotProduct(W, Ahead), H = Map[Y * Grid + X] - Base, D = 1.0 / (1.0 + (V + 350.0) * 0.0011);
+			const double U = FVector2D::DotProduct(W, Side), V = FVector2D::DotProduct(W, Ahead), H = Map[Y * Grid + X] - Base, D = 1.0 / (1.0 + (V + 270.0) * 0.0009);
 			if (Z) { *Z = H; }
-			return FVector2D(340 + 170 + U * 0.62 * D, 268 - (V + 350.0) * 0.36 * D - H * 1.3 * D);
+			return FVector2D(340 + 170 + U * 0.60 * D, 292 - (V + 270.0) * 0.46 * D - H * 1.6 * D);
 		};
 		auto In = [](const FVector2D& Q) { return Q.X > 346.0 && Q.X < 674.0 && Q.Y > 30.0 && Q.Y < 306.0; };
 		for (int32 y = 0; y < Grid; ++y)

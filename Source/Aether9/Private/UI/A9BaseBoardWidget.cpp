@@ -58,7 +58,7 @@ void UA9BaseBoardWidget::PaintCards(const FGeometry& G, FSlateWindowElementList&
 	static const int32 Icons[] = { 10, 1, 8, 15, 12, 13, 14, 9 };
 	static const FColor Bars[] = { FColor(110, 104, 94), FColor(38, 78, 122), FColor(38, 78, 122), FColor(38, 78, 122), FColor(196, 128, 32), FColor(168, 40, 34), FColor(60, 112, 74), FColor(60, 112, 74) };
 	const FSlateFontInfo Head = A9Type::Font(A9Type::EFace::Medium, 14.5 * K, 90), Body = A9Type::Font(A9Type::EFace::Regular, 17.0 * K, 10);
-	const double W = 520.0 * K, Pad = 18.0 * K, Tx = 78.0 * K;
+	const double W = 520.0 * K, Pad = 36.0 * K, Tx = 78.0 * K;
 	double Y = 70.0 * K;
 	for (int32 i = 0; i < FMath::Min(CardsShown, Cards.Num()); ++i)
 	{
