@@ -42,5 +42,5 @@ private:
 	FVector Sun = FVector::ZeroVector;
 	float Look = 0.f;
 	bool bFailed = false, bOn = false;
-	int32 Drawn = 0;
+	int32 Drawn = 0, TestBuilt = 0;
 };

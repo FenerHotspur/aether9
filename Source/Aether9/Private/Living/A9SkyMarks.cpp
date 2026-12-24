@@ -110,6 +110,7 @@ bool UA9SkyMarks::Build()
 		Stars->AddInstance(FTransform(FRotationMatrix::MakeFromZX(-V, FVector::UpVector).ToQuat(), V * SkyFar, FVector(Size, Size, 1.0)));
 	}
 	Drawn = Kept.Num();
+	TestBuilt = TestStars;
 	return true;
 }
 
@@ -132,6 +133,7 @@ void UA9SkyMarks::Tick(float Dt)
 		if (const UA9LivingMoonSubsystem* L = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>(); L && bOn) { Sun = L->SunDirection(); }
 		if (!bOn) { Clear(); return; }
 	}
+	if (Actor && TestBuilt != TestStars) { Clear(); }
 	if (!bOn || !PC || !PC->PlayerCameraManager || !Build()) { return; }
 	const FVector Eye = PC->PlayerCameraManager->GetCameraLocation();
 	Actor->SetActorLocation(Eye);
