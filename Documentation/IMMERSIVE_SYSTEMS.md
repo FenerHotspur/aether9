@@ -25,7 +25,7 @@ Directives: `gorev_etkilesim_2026-12-25.txt` (two messages of the owner, 25 Dece
 |---|---|---|---|
 | 1 | Things keep their place: moved objects stay where the player left them, also in the next session | Your cup stands where you put it a year ago | Written |
 | 2 | Fuse board: four circuits, real fuses, four sockets. Overload melts the wire. Any fuse fits any socket | The first own solution: what do you give up? | Written |
-| 3 | Listening through metal: helmet against a hull or pipe | Finding a fault by ear in a silent world | Planned |
+| 3 | Listening through metal: helmet against a hull or pipe | Finding a fault by ear in a silent world | Written |
 | 4 | Leak hunt with paper: a sheet of notes leans to the hole, flies to it and closes it for a while. A cup, a cartridge or a radio closes it too, each as well as its shape allows | Your own plan saves the room | Written |
 | 5 | Cannibalise: take a working part from a wreck or an old lander | The 1969 stage gives its battery to 2029 | Planned |
 | 6 | Mirror light: gold foil sends sunlight into a shadowed crater | Panels run in the dark | Planned |
@@ -63,3 +63,10 @@ The patch stays on the wall for the rest of the campaign.
 | S5 | Read the ground: colour, glint and shadow show ice, glass and metal | Dig here or walk on? | A wrong hole costs air | Planned |
 | S6 | Settlement: a camp that lasts becomes a post, a post becomes a room | Where does the next door go? | The map is the diary | Planned |
 | S7 | Mars: dust, brine, low sun, the same four quantities with other numbers | | | Planned |
+
+## Listening through metal (mechanic 3)
+**Physics.** There is no sound in vacuum, but vibration travels through solids. A helmet pressed on a wall lets the ear hear what is behind it. Apollo crews had no such procedure that we know of; it is a plain consequence of physics, not a historical fact.
+**Cause.** Real wear in the simulation (`WearOf`). Pumps are heard only when the room has power. A worn door seal hisses, a worn drive or dish bearing knocks once a turn. Dust on the panels makes no sound, so listening does not help there.
+**Player.** Stand still against an outside wall and look at it: the head leans in, a dull touch, then the room. The sound grows towards the service panel. Wear is heard from 15 percent; the panel offers service only from 40 percent. A building you have heard can be serviced early, for the same quarter of a part, before its efficiency falls and before the seal fails.
+**Chosen, not measured.** The 15 percent limit, the curve of loss with distance, the tones. All four sounds are synthesised (`Tools/a9_dl_ses.py`) with nothing above 2.6 kHz.
+**Test.** `a9.Us dinle <building> <wear>`; self-test `A9Ear`.

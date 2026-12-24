@@ -552,6 +552,7 @@ E The radio test of ITV-01 holds messages back for 20 minutes, so that the crew 
 S A house on Mars must hold air pressure from inside. The danger is not that it falls in, but that it bursts. So it is round, or it is held by the weight of soil.
 E On the Moon you have learned the order of work: power first, then a landing place, then a radio, then a room with air. The same order holds on Mars.
 E Printed walls carry loads and stop radiation. They do not hold air. An airtight liner from the Earth does that.
+E There is no sound outside, but a wall carries it. Rest your helmet on a wall and you hear the pumps. A hiss or a knock tells you which house needs work, before the panel does.
 > marsradiation, isru, materials
 # Human Exploration of Mars, Design Reference Architecture 5.0, NASA SP-2009-566
 @ isru | G | Living off the Land | Every kilogram you do not carry | b_isru>=1 | Put the resource plant into service | sabatier

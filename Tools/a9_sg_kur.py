@@ -21,8 +21,8 @@ def _():
         eal.save_loaded_asset(x,False);b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),SME.get_simple_collision_count(x),[round(v,1) for v in(b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z)]])
 @adim('Sesler')
 def _():
-    S=P+'Kaynak_Varliklar/08_Ses/Sigorta/';D='/Game/Aether9/Moonbase/Audio';R['ses']=[]
-    for f in sorted(os.listdir(S)):
+    D='/Game/Aether9/Moonbase/Audio';R['ses']=[]
+    for S,f in[(P+'Kaynak_Varliklar/08_Ses/'+k+'/',f)for k in('Sigorta','Dinleme')for f in sorted(os.listdir(P+'Kaynak_Varliklar/08_Ses/'+k))]:
         t=unreal.AssetImportTask()
         for k,v in dict(filename=S+f,destination_path=D,automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
         at.import_asset_tasks([t]);x=eal.load_asset(D+'/'+f[:-4]);R['ses'].append(f) if x else R['hata'].append('ses '+f)

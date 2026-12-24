@@ -1,0 +1,2 @@
+; Metalden dinleme (A9BaseEar)
+There is no sound outside, but a wall carries it. Rest your helmet on a wall and you hear the pumps. A hiss or a knock tells you which house needs work, before the panel does.|Der er ingen lyd udenfor, men en væg fører den. Læg hjelmen mod en væg, og du hører pumperne. En hvislen eller en banken fortæller dig, hvilket hus der skal passes, før panelet gør det.|Dışarıda ses yoktur, ama duvar sesi taşır. Kaskını duvara daya, pompaları duyarsın. Bir tıslama ya da vuruş, hangi evin bakım istediğini panelden önce söyler.

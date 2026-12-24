@@ -17,6 +17,16 @@ class UMaterialInstanceDynamic;
 class UPointLightComponent;
 class UStaticMeshComponent;
 
+/** Kaskla dinleme kuralları (A9BaseEar.cpp). */
+namespace A9Ear
+{
+	constexpr float EarlyWear = 0.15f;       // kulak bundan önce bir şey duymaz (seçilmiş değer)
+	AETHER9_API float Knock(float Wear);
+	/** Kaynağa uzaklıkla azalma: kabuk boyunca yayılan titreşim, seçilmiş eğri. */
+	AETHER9_API float Carry(double Cm);
+	AETHER9_API bool SelfTest(FString& Out);
+}
+
 /** Arıza direği (A9BaseFault.cpp). */
 USTRUCT()
 struct FA9FaultPost
@@ -84,6 +94,8 @@ public:
 	bool IsSeated() const;
 	bool InCave() const { return Cave.IsValid(); }
 	void ToCave(double Cm);
+	/** Sınama: kaskı I yapısının duvarına dayar; Wear < 0 ise aşınmaya dokunmaz. */
+	void EarTest(int32 I, float Wear);
 	const FVector& GetCaveAt() const { return CaveAt; }
 	/** Yapılardan, kargo yerinden ve araçtan uzak, düz bir yer. */
 	bool LoungePlace(FVector& OutAt) const;
@@ -256,6 +268,14 @@ private:
 	/** Güneşte duran eşya: eskimiş boya ve Ay tozu (M_AL_*: Dis, Taban). */
 	void Weather(UStaticMeshComponent* C, double Floor);
 	void TickFaults(float Dt);
+	/** Kask duvara değince içeriyi dinlemek (A9BaseEar.cpp). */
+	void TickEar(float Dt);
+	UPROPERTY(Transient) TArray<TObjectPtr<class UAudioComponent>> Ear;
+	float EarVol[3] = {};
+	float EarHold = 0.f;
+	int32 EarAt = -1;
+	/** Bozulmaya başladığı kulakla anlaşılan yapılar: erken bakım açılır. */
+	uint32 Heard = 0;
 	/** Yaşam modülünün gösterge panosu: ibreler benzetimin gerçek değerine gider (A9BaseFault.cpp). */
 	void TickGauges(float Dt);
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Hands;

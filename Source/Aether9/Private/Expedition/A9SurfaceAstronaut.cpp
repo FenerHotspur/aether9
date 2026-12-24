@@ -642,7 +642,7 @@ void AA9SurfaceAstronaut::TickSteps(float Dt)
 	const float Bob = FMath::Abs(FMath::Sin(Stride * UE_PI)) * 6.5f * Amp;
 	const float Sway = FMath::Sin((StepCount & 1 ? 1.f : -1.f) * Stride * UE_PI) * 1.6f * Amp;
 	const FRotator Tilt = Fall ? Fall->EyeTurn() : FRotator::ZeroRotator;
-	Eye->SetRelativeLocation(FVector(4, Sway, 78 + Bob + FMath::Sin(Clock * 1.5f) * 0.4f) + (Fall ? Fall->EyeOffset() : FVector::ZeroVector));
+	Eye->SetRelativeLocation(FVector(4.f + 11.f * Lean, Sway, 78 + Bob + FMath::Sin(Clock * 1.5f) * 0.4f) + (Fall ? Fall->EyeOffset() : FVector::ZeroVector));
 	// Yerdeyken bakış serbesttir ama dar: baş kaskın içinde döner.
 	Eye->SetWorldRotation(FRotator(Fall && Fall->IsDown() ? FMath::Clamp(Pitch, -25.f, 25.f) + Tilt.Pitch : Pitch + Tilt.Pitch, Yaw + Tilt.Yaw, Sway * 0.35f + Tilt.Roll));
 }

@@ -631,6 +631,8 @@ namespace
 					FString CaveText; const bool bCave = A9CaveRules::SelfTest(CaveText);
 					X.Check(TEXT("magara: ayna yasasi, leke, goze gucu"), bCave, CaveText);
 					X.Check(TEXT("tablet geri sayimi: 430 = 4 dk 30 sn, 45 = 45 sn, bos = 0"), UA9TabletSubsystem::Parse(TEXT("430")) == 270 && UA9TabletSubsystem::Parse(TEXT("45")) == 45 && UA9TabletSubsystem::Parse(TEXT("")) == 0 && UA9TabletSubsystem::Parse(TEXT("9999")) == 5999, FString());
+					FString EarText; const bool bEar = A9Ear::SelfTest(EarText);
+					X.Check(TEXT("metalden dinleme: vurus asinmayla buyur, uzaklikla azalir"), bEar, EarText);
 					FString AirText; const bool bAir = A9Floor::AirTest(AirText);
 					X.Check(TEXT("hava kacagi: akis, kagit, yama, geri dolum"), bAir, AirText);
 					FString RiseText; const bool bRise = A9Ascent::SelfTest(RiseText);
