@@ -10,6 +10,7 @@
 
 #include "Camera/CameraComponent.h"
 #include "Cinematics/A9CinematicDirector.h"
+#include "Cockpit/CockpitAnnunciatorPanel.h"
 #include "Components/AudioComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
@@ -538,10 +539,10 @@ void AA9ExpeditionController::TickScene(float Dt)
 		}
 		else
 		{
-			double Z = -6.6, R = 1.0, L = 22.0; float G = 0.45f;   // servis modülü memesi
-			if (OnRocket(Phase)) { Z = PartZ[FMath::Clamp(Sim.Stage, 1, 2)] - PivotM - 1.7; R = Sim.Stage == 1 ? 4.2 : 1.7; L = Sim.Stage == 1 ? 80.0 : 45.0; G = 0.8f; }
-			else if (Phase == EA9ExPhase::LunarAscent) { Z = -2.0; R = 0.5; L = 14.0; }
-			const FVector Box = SetFire(PlumeMID, R, L, 1.0, 1.f, Power * G * Flick);
+			double Z = -6.6, Bell = 1.0, Long = 22.0; float Glow = 0.45f;   // servis modülü memesi
+			if (OnRocket(Phase)) { Z = PartZ[FMath::Clamp(Sim.Stage, 1, 2)] - PivotM - 1.7; Bell = Sim.Stage == 1 ? 4.2 : 1.7; Long = Sim.Stage == 1 ? 80.0 : 45.0; Glow = 0.8f; }
+			else if (Phase == EA9ExPhase::LunarAscent) { Z = -2.0; Bell = 0.5; Long = 14.0; }
+			const FVector Box = SetFire(PlumeMID, Bell, Long, 1.0, 1.f, Power * Glow * Flick);
 			Plume->SetRelativeLocation(FVector(0, 0, (Z - Box.Z * 0.5) * 100.0));
 			Plume->SetRelativeScale3D(Box);
 		}
@@ -1203,6 +1204,13 @@ void AA9ExpeditionController::TickRide(float Dt)
 {
 	auto Set = [Dt](UAudioComponent* C, float V, float Pitch) { if (C) { C->SetVolumeMultiplier(FMath::Max(FMath::FInterpTo(C->VolumeMultiplier, V, Dt, 4.f), 0.001f)); C->SetPitchMultiplier(Pitch); } };
 	const bool bClimb = Phase == EA9ExPhase::Ascent, bLaunch = bClimb || Phase == EA9ExPhase::Countdown, bPad = Phase <= EA9ExPhase::Countdown;
+	// Geri sayımda lamba denemesi: bütün uyarı kutucukları üç saniye yanar (Apollo'daki gibi: yanmayan lamba arızalıdır).
+	const bool bLamps = Phase == EA9ExPhase::Countdown && PhaseTime > 3.f && PhaseTime < 6.f;
+	if (bLamps != bLampTest)
+	{
+		bLampTest = bLamps;
+		for (TActorIterator<ACockpitAnnunciatorPanel> It(GetWorld()); It; ++It) { It->SetLampTest(bLamps); }
+	}
 	const double Alt = Sim.EarthAltitude();
 	const float P = static_cast<float>(Sim.Throttle);
 	float Rumble = 0.f, Buffet = 0.f, Pogo = 0.f, Whip = 0.f;

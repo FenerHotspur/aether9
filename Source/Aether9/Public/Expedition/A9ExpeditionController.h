@@ -189,6 +189,7 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> LanderParts;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> LeftBehind;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Arm;
+	bool bLampTest = false;                    // geri sayımdaki lamba denemesi
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Flame;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Plume;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> FlameMID;
