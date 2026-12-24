@@ -117,11 +117,12 @@ void AA9ItvOrbit::TickToss(float Dt)
 					{
 						// Yana ve geri: gövde gerçekten çekilir, sonra işine döner.
 						const FVector Way = Rel.GetSafeNormal();
-						FVector Aside = M.P - (L.P + Way * FVector::DotProduct(M.P - L.P, Way));
-						Aside -= M.Q.GetUpVector() * FVector::DotProduct(Aside, M.Q.GetUpVector());      // boyu yönünde kaymak kurtarmaz
-						if (Aside.Size() < 3.0) { Aside = FVector::CrossProduct(Way, FVector::UpVector); }
+						// Yana: eşyanın yoluna ve kendi boyuna dik. Hangi yan daha yakınsa, orası doluysa öteki.
+						FVector Aside = FVector::CrossProduct(Way, M.Q.GetUpVector()).GetSafeNormal(0.01, M.Q.GetRightVector());
+						if (FVector::DotProduct(M.P - L.P, Aside) < 0.0) { Aside = -Aside; }
+						if (!Free(M.P + Aside * 45.0) && Free(M.P - Aside * 45.0)) { Aside = -Aside; }
 						M.Duck = 1.5f;
-						M.From = Aside.GetSafeNormal();
+						M.From = Aside;
 						M.bCross = true;
 						M.Flinch = 2.6f;
 						++TossDucked;
