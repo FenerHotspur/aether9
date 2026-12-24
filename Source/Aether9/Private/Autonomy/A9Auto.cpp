@@ -80,23 +80,45 @@ namespace
 		const float More = A.Goal == Stores ? 2.5f : 1.f;
 		Out.Reset();
 		auto Try = [&](int32 V, int32 Item) { Out.Add(Item); if (!A9Base::CanOrder(B, V, Out).IsEmpty()) { Out.Pop(); return false; } return true; };
+		auto Here = [&B](int32 Item) { return B.Crates.ContainsByPredicate([Item](const FA9Crate& X) { return X.Item == Item && X.State != static_cast<uint8>(EA9CrateState::Used); }); };
 		TArray<int32> Need;
-		if (!B.bRobots) { Need.Add(0); }
-		if (B.Parts < 3.f * More) { Need.Add(14); }
-		if (B.Oxygen < 90.f * More) { Need.Add(12); }
-		if (A9Base::FoodDays(B) < 25.f * More) { Need.Add(Folk > 2 ? 20 : 13); }
-		if (B.Water < 60.f * More) { Need.Add(11); }
-		const int32 Urgent = Need.Num();
-		if (A.Goal == Expand && !(A.Limits & NoBuilding))
+		if (!B.bRobots && !Here(0)) { Need.Add(0); }
+		if (B.Parts < 3.f * More && !Here(14)) { Need.Add(14); }
+		if (A9Base::People(B) > 0 || A.Goal == Stores)
 		{
+			if (B.Oxygen < 90.f * More && !Here(12)) { Need.Add(12); }
+			if (A9Base::FoodDays(B) < 25.f * More && !Here(13) && !Here(20)) { Need.Add(Folk > 2 ? 20 : 13); }
+			if (B.Water < 60.f * More && !Here(11)) { Need.Add(11); }
+		}
+		const bool bBuild = A.Goal == Expand && !(A.Limits & NoBuilding);
+		// Kimse yokken yedek parça tek başına uçuş etmez: sıradaki yapının uçuşuna biner.
+		const bool bUrgent = Need.Contains(0) || Need.Contains(12) || Need.Contains(13) || Need.Contains(20) || Need.Contains(11) || (Need.Num() > 0 && !bBuild);
+		if (bBuild)
+		{
+			// Yapılar sırayla alınır. Sıradakine para yetmiyorsa beklenir: sonraki ve ucuz olana harcanan para üssü yarım bırakır.
+			if (Need.Contains(0)) { OutV = Big; Try(Big, 0); }      // önce robotlar: onlarsız hiçbir şey basılmaz
 			for (int32 I : BuildOrder)
 			{
 				const int32 M = A9Base::Buildings()[I].Module;
-				if (B.Buildings[I].State < static_cast<uint8>(EA9BuildState::Unpacking) && A9Base::Buildings()[I].Phase <= A9Base::Phase(B) + 1 && !B.Crates.ContainsByPredicate([M](const FA9Crate& X) { return X.Item == M; })) { Need.Add(M); }
+				if (B.Buildings[I].State >= static_cast<uint8>(EA9BuildState::Unpacking) || Here(M)) { continue; }
+				if (A9Base::Buildings()[I].Phase > A9Base::Phase(B) + 1) { break; }
+				if (I != BuildOrder[0] && !A9Base::Running(B, EA9Building::Power) && !Here(A9Base::Buildings()[BuildOrder[0]].Module)) { break; }
+				const float Kg = A9Base::Items()[M].Kg;
+				if (Kg > A9Base::Vehicles()[Big].Kg) { break; }      // ağır çekirdek LANDING-10'u bekler
+				OutV = Big;
+				if (!Try(Big, M)) { break; }
+			}
+			// İlk hava ve su, insanlar gelmeden, yaşam alanıyla birlikte yola çıkar.
+			if (Out.Contains(A9Base::Buildings()[0].Module)) { for (int32 I : { 12, 13, 11 }) { if (!Need.Contains(I) && !Here(I)) { Need.Add(I); } } }
+			if (Out.Num())
+			{
+				for (int32 I : Need) { if (!Out.Contains(I)) { Try(OutV, I); } }
+				// Yalnız küçük kasa çıktıysa ve sırada bekleyen bir yapı varsa da uçuş yapılır: kasa o yapınındır.
+				return true;
 			}
 		}
-		if (Need.Num() == 0) { return false; }
-		OutV = Need.Num() == Urgent && B.bRobots ? 0 : Big;       // yalnız erzaksa küçük araç yeter
+		if (!bUrgent) { return false; }
+		OutV = B.bRobots ? 0 : Big;       // yalnız erzaksa küçük araç yeter
 		for (int32 I : Need) { Try(OutV, I); }
 		if (Out.Num() == 0 && OutV == 0) { OutV = Big; for (int32 I : Need) { Try(OutV, I); } }
 		return Out.Num() > 0;
@@ -183,7 +205,11 @@ namespace
 		case Order: { int32 V = 0; TArray<int32> L; if (!Manifest(B, V, L) || !A9Base::Order(B, V, L)) { return false; } Out.Add(FString::Printf(TEXT("Mission control ordered a %s from Earth"), A9Base::Vehicles()[V].Name)); return true; }
 		case Place: B.Auto.PlaceWish = T.Arg; return true;
 		case LabStart: return A9Lab::Start(B, T.Arg);
-		case LabRead: { const FString R = A9Lab::Collect(B, T.Arg); if (R.IsEmpty()) { return false; } B.Science += 1.f; Note(B, R); return true; }
+		case LabRead: { const FString R = A9Lab::Collect(B, T.Arg); if (R.IsEmpty()) { return false; } B.Science += 1.f; Note(B, R);
+			// Aynı deney hemen yinelenmez: su sayımı haftada bir, kimya on günde bir, öteki birimler iki günde bir.
+			const float Pause = T.Arg == A9Lab::Biology ? 168.f : T.Arg == A9Lab::Chemistry ? 240.f : 48.f;
+			B.Auto.MuteKey.Add(Key(LabStart, T.Arg)); B.Auto.MuteTill.Add(static_cast<float>(B.Hours) + Pause);
+			return true; }
 		case Survey: return A9Geo::StartSurvey(B);
 		case Field: { bool bAny = false; for (int32 X : { A9Geo::Spectrum, A9Geo::Magnet, A9Geo::Core }) { bAny |= A9Geo::Measure(B, T.Arg, X); } return bAny; }
 		case HandOver: return A9Geo::HandOver(B) > 0;
