@@ -215,12 +215,12 @@ namespace
 	bool TestPilotOn() { static const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.TestPilot")); return V && V->GetInt() != 0; }
 	struct FLesson { const TCHAR* Head; const TCHAR* Body; EA9Glyph Glyph; const TCHAR* Done; };
 	const FLesson Lessons[] = {
-		{ TEXT("Welcome aboard"), TEXT("You are 120 m above the Moon. The computer holds the ship still, so nothing can go wrong. Press the button."), EA9Glyph::A, TEXT("Good") },
+		{ TEXT("Welcome aboard"), TEXT("You are 120 m above the Moon. ADA, the ship's computer, holds the ship still. Press the button."), EA9Glyph::A, TEXT("Good") },
 		{ TEXT("Look around"), TEXT("Move the right stick. Find the Moon through the window."), EA9Glyph::RightStick, TEXT("Good") },
 		{ TEXT("Go forward"), TEXT("Push the left stick forward and keep it there. The ship is heavy. She needs a few seconds."), EA9Glyph::LeftStick, TEXT("You are flying") },
 		{ TEXT("Let go"), TEXT("Take your thumb off the stick. The ship stops by herself."), EA9Glyph::Hands, TEXT("She stopped") },
 		{ TEXT("Left and right"), TEXT("Now push the left stick to one side."), EA9Glyph::LeftRight, TEXT("Good") },
-		{ TEXT("Land"), TEXT("Press the button. The computer goes down and lands. Use the left stick if you want another place."), EA9Glyph::A, TEXT("Going down") },
+		{ TEXT("Land"), TEXT("Press the button. ADA goes down and lands. Use the left stick if you want another place."), EA9Glyph::A, TEXT("Going down") },
 		{ TEXT("Going down"), TEXT("Nothing to press. The engine gets louder near the ground, and dust will hide it."), EA9Glyph::Hands, TEXT("") } };
 	constexpr int32 LessonCount = UE_ARRAY_COUNT(Lessons);
 }
@@ -339,12 +339,12 @@ void UA9CoachSubsystem::Flight(float Dt, ASpacecraftActor* Craft, AAstronautPawn
 	if (Program && Program->IsPowerUpActive() && P == EA9StoryPhase::Orbit)
 	{
 		static const TCHAR* Why[] = {
-			TEXT("The ship's first power line. It wakes the computer, the radar and the displays."),
+			TEXT("The ship's first power line. It wakes ADA, the radar and the displays."),
 			TEXT("The second power line, beside the first. It feeds the engine, the thrusters and the air pump."),
 			TEXT("The light behind the instruments, so you can read them."),
 			TEXT("Four groups of small thrusters turn the ship. This opens the first one."), TEXT("The second group of small thrusters."), TEXT("The third group of small thrusters."), TEXT("The last group of small thrusters."),
 			TEXT("Makes the big landing engine ready. The red guard stops you from doing it by accident."),
-			TEXT("Tells the computer that you are ready to fly.") };
+			TEXT("Tells ADA that you are ready to fly.") };
 		const TArray<UA9MissionProgram::FPowerStep>& Steps = UA9MissionProgram::PowerSteps();
 		const int32 I = FMath::Clamp(Program->GetPowerStep(), 0, Steps.Num() - 1);
 		Card->Steps = Steps.Num(); Card->Step = I;
@@ -363,18 +363,18 @@ void UA9CoachSubsystem::Flight(float Dt, ASpacecraftActor* Craft, AAstronautPawn
 	{
 	case EA9StoryPhase::Orbit:
 	case EA9StoryPhase::Deorbit:
-		Show(TEXT("Lunar orbit"), TEXT("The computer starts the engine and brakes. Look around with the right stick."), EA9Glyph::RightStick, 12.f);
+		Show(TEXT("Lunar orbit"), TEXT("ADA starts the engine and brakes. Look around with the right stick."), EA9Glyph::RightStick, 12.f);
 		break;
 	case EA9StoryPhase::Descent:
 	case EA9StoryPhase::Recovery:
 		if (Craft->GetGuidanceComputer()->IsProgramAlarmActive())
 		{
-			Show(TEXT("The computer has too much to do"), TEXT("Alarm 1202. Houston says you can go on. Press the button to clear it."), EA9Glyph::A);
+			Show(TEXT("ADA has too much to do"), TEXT("Alarm 1202. Houston says you can go on. Press the button to clear it."), EA9Glyph::A);
 			if (Use(this)) { Craft->GetGuidanceComputer()->PressKey(EDSKYKey::Reset); Craft->GetCautionWarningComponent()->AcknowledgeMasterAlarm(); }
 		}
-		else if (T.TrueAltitude > 200.f) { Show(TEXT("Going down"), TEXT("The computer flies and lands. Push the left stick only if you want another place."), EA9Glyph::LeftStick, 12.f); }
+		else if (T.TrueAltitude > 200.f) { Show(TEXT("Going down"), TEXT("ADA flies and lands. Push the left stick only if you want another place."), EA9Glyph::LeftStick, 12.f); }
 		else if (T.TrueAltitude > 25.f) { Show(TEXT("Choose your place"), TEXT("Left stick: move. Let go and the ship lands there. Avoid big rocks and slopes."), EA9Glyph::LeftStick, 12.f); }
-		else { Show(TEXT("Almost down"), TEXT("Hands off. The computer does the rest."), EA9Glyph::Hands, 20.f); }
+		else { Show(TEXT("Almost down"), TEXT("Hands off. ADA does the rest."), EA9Glyph::Hands, 20.f); }
 		break;
 	case EA9StoryPhase::Flashback:
 		if (Story->WantsBreath()) { Show(TEXT("Breathe"), TEXT("Hold the button until the red goes away."), EA9Glyph::A); Card->Hold = Story->GetCalm(); Cooldown = 0.8f; }

@@ -3023,10 +3023,10 @@ Learn to Fly	Lær at flyve
 Start Here. Four Minutes, One Button at a Time. Nothing Can Go Wrong	Start her. Fire minutter, én knap ad gangen. Intet kan gå galt
 Flight School	Flyveskole
 Learn the Controls in Four Minutes. Nothing Can Go Wrong	Lær styringen på fire minutter. Intet kan gå galt
-120 m above a quiet plain. The computer holds the ship still.	120 m over en stille slette. Computeren holder skibet stille.
+120 m above a quiet plain. ADA holds the ship still.	120 m over en stille slette. ADA holder skibet stille.
 Do what the card on the screen says, one button at a time	Gør det, kortet på skærmen siger, én knap ad gangen
 Welcome aboard	Velkommen om bord
-You are 120 m above the Moon. The computer holds the ship still, so nothing can go wrong. Press the button.	I er 120 m over Månen. Computeren holder skibet stille, så intet kan gå galt. Tryk på knappen.
+You are 120 m above the Moon. ADA, the ship's computer, holds the ship still. Press the button.	I er 120 m over Månen. ADA, skibets computer, holder skibet stille. Tryk på knappen.
 Look around	Se dig omkring
 Move the right stick. Find the Moon through the window.	Bevæg højre stik. Find Månen gennem vinduet.
 Go forward	Fremad
@@ -3038,14 +3038,14 @@ She stopped	Skibet står stille
 Left and right	Venstre og højre
 Now push the left stick to one side.	Skub nu venstre stik til den ene side.
 Land	Land
-Press the button. The computer goes down and lands. Use the left stick if you want another place.	Tryk på knappen. Computeren går ned og lander. Brug venstre stik, hvis du vil et andet sted hen.
+Press the button. ADA goes down and lands. Use the left stick if you want another place.	Tryk på knappen. ADA går ned og lander. Brug venstre stik, hvis du vil et andet sted hen.
 Going down	På vej ned
 Nothing to press. The engine gets louder near the ground, and dust will hide it.	Du skal ikke trykke på noget. Motoren larmer mere tæt på jorden, og støv skjuler den.
 You landed on the Moon	Du landede på Månen
 That was too hard	Det var for hårdt
 That is all you need: the left stick to go, one button to say yes. Press it to see your missions.	Mere skal du ikke bruge: venstre stik for at flyve, én knap for at sige ja. Tryk for at se dine missioner.
 It happens. Press the button to try again.	Det sker. Tryk på knappen for at prøve igen.
-The ship's first power line. It wakes the computer, the radar and the displays.	Skibets første strømskinne. Den vækker computeren, radaren og skærmene.
+The ship's first power line. It wakes ADA, the radar and the displays.	Skibets første strømskinne. Den vækker ADA, radaren og skærmene.
 The second power line, beside the first. It feeds the engine, the thrusters and the air pump.	Den anden strømskinne ved siden af den første. Den forsyner motoren, styreraketterne og luftpumpen.
 The light behind the instruments, so you can read them.	Lyset bag instrumenterne, så du kan læse dem.
 Four groups of small thrusters turn the ship. This opens the first one.	Fire grupper små styreraketter drejer skibet. Den her åbner den første.
@@ -3053,21 +3053,21 @@ The second group of small thrusters.	Den anden gruppe små styreraketter.
 The third group of small thrusters.	Den tredje gruppe små styreraketter.
 The last group of small thrusters.	Den sidste gruppe små styreraketter.
 Makes the big landing engine ready. The red guard stops you from doing it by accident.	Gør den store landingsmotor klar. Den røde skærm forhindrer, at det sker ved et uheld.
-Tells the computer that you are ready to fly.	Fortæller computeren, at du er klar til at flyve.
-The computer starts the engine and brakes. Look around with the right stick.	Computeren starter motoren og bremser. Se dig omkring med højre stik.
-The computer has too much to do	Computeren har for meget at lave
+Tells ADA that you are ready to fly.	Fortæller ADA, at du er klar til at flyve.
+ADA starts the engine and brakes. Look around with the right stick.	ADA starter motoren og bremser. Se dig omkring med højre stik.
+ADA has too much to do	ADA har for meget at lave
 Alarm 1202. Houston says you can go on. Press the button to clear it.	Alarm 1202. Houston siger, at I kan fortsætte. Tryk på knappen for at slukke den.
-The computer flies and lands. Push the left stick only if you want another place.	Computeren flyver og lander. Skub kun til venstre stik, hvis du vil et andet sted hen.
+ADA flies and lands. Push the left stick only if you want another place.	ADA flyver og lander. Skub kun til venstre stik, hvis du vil et andet sted hen.
 Choose your place	Vælg dit sted
 Left stick: move. Let go and the ship lands there. Avoid big rocks and slopes.	Venstre stik: flyt. Slip, og skibet lander der. Undgå store sten og skråninger.
 Almost down	Næsten nede
-Hands off. The computer does the rest.	Slip styringen. Computeren klarer resten.
+Hands off. ADA does the rest.	Slip styringen. ADA klarer resten.
 Press the button to take the crew home.	Tryk på knappen for at tage besætningen hjem.
 Press the button to fly again.	Tryk på knappen for at flyve igen.
-THE COMPUTER IS FLYING	computeren flyver
-THE COMPUTER WILL START THE ENGINE	computeren starter motoren
-THE COMPUTER IS BRAKING	computeren bremser
-THE COMPUTER WILL CLEAR IT	computeren slukker den
+ADA IS FLYING	ADA flyver
+ADA WILL START THE ENGINE	ADA starter motoren
+ADA IS BRAKING	ADA bremser
+ADA WILL CLEAR IT	ADA slukker den
 E: SWITCH IT ON	E: tænd den
 E: CHANGE TO FAN 2	E: skift til blæser 2
 E: READY TO FLY	E: klar til at flyve

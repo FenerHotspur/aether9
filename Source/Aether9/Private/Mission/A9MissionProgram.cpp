@@ -122,7 +122,7 @@ const TArray<FA9MissionSpec>& UA9MissionProgram::All()
 		S->bChallenge = true; S->Fault = TEXT("ana1");
 
 		S = &Add(TEXT("School"), TEXT("Flight School"), TEXT("Learn the Controls in Four Minutes. Nothing Can Go Wrong"),
-			TEXT("120 m above a quiet plain. The computer holds the ship still."), TEXT("Do what the card on the screen says, one button at a time"), TEXT("None. Results are not recorded"), EA9MissionStart::Approach);
+			TEXT("120 m above a quiet plain. ADA holds the ship still."), TEXT("Do what the card on the screen says, one button at a time"), TEXT("None. Results are not recorded"), EA9MissionStart::Approach);
 		S->bFree = true; S->bSchool = true;
 
 		// ---- Kariyer uçuşları: kurgu. Gerçek olaylar Career() listesinde.

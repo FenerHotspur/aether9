@@ -741,9 +741,9 @@ void UA9LandingGuideSubsystem::TickSteps(float Dt, AAstronautPawn* Pilot, FScree
 	if (Aether9CVars::IsSimpleMode() && CVarPilot.GetValueOnGameThread() == 0)
 	{
 		// Bilgisayar uçuruyor: gaz ve kayma talimatı verilmez.
-		if (Step == EA9GuideStep::Braking || Step == EA9GuideStep::Approach || (Step == EA9GuideStep::Final && !GC->IsEngineStopLatched())) { Out.Line2 = TEXT("THE COMPUTER IS FLYING"); Out.Color = ColGreen; }
-		else if (Step == EA9GuideStep::OrbitBurn) { Out.Line2 = StepTime < 6.f ? TEXT("THE COMPUTER WILL START THE ENGINE") : TEXT("THE COMPUTER IS BRAKING"); }
-		else if (Step == EA9GuideStep::Alarm) { Out.Line2 = TEXT("THE COMPUTER WILL CLEAR IT"); }
+		if (Step == EA9GuideStep::Braking || Step == EA9GuideStep::Approach || (Step == EA9GuideStep::Final && !GC->IsEngineStopLatched())) { Out.Line2 = TEXT("ADA IS FLYING"); Out.Color = ColGreen; }
+		else if (Step == EA9GuideStep::OrbitBurn) { Out.Line2 = StepTime < 6.f ? TEXT("ADA WILL START THE ENGINE") : TEXT("ADA IS BRAKING"); }
+		else if (Step == EA9GuideStep::Alarm) { Out.Line2 = TEXT("ADA WILL CLEAR IT"); }
 		if (Step != EA9GuideStep::Result && Step != EA9GuideStep::FuelOut) { Out.Arrow.Reset(); SetTarget(EA9GuideTarget::None); return; }
 	}
 
