@@ -35,7 +35,7 @@ def _():
     t=iceri(K+'Doku/T_AL_Isaret.png','Textures','T_AL_Isaret')
     for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,max_texture_size=1024).items(): t.set_editor_property(k,v)
     eal.save_loaded_asset(t);m=Mat('M_AL_Isaret','Materials',two_sided=False,blend_mode=unreal.BlendMode.BLEND_MASKED,opacity_mask_clip_value=.45);s=m.n('TextureSample',texture=t)
-    m.cik(m.h('return c*.92;',c=s),'MP_BASE_COLOR');m.cik(s,'MP_OPACITY_MASK','A');m.cik(m.h('return .62;',M1),'MP_ROUGHNESS')
+    m.cik(m.h('return c*lerp(.92,.30,Dis);',c=s,Dis=m.sp('Dis',0)),'MP_BASE_COLOR');m.cik(s,'MP_OPACITY_MASK','A');m.cik(m.h('return .62;',M1),'MP_ROUGHNESS')
     m.cik(m.h('return c*1.0*Guc*Olcek'+PE+';',c=s,Guc=m.sp('Guc',0),Olcek=m.sp('Olcek',.31)),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Ekran cami')
 def _():
