@@ -201,6 +201,13 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> WorkGlow;
 	float WorkHeat = 0.f;
 	void TickShelter(float Dt);
+	/** Canlı monitörler (A9BaseScreens.cpp). */
+	void TickScreens(float Dt);
+	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> Glass;
+	UPROPERTY(Transient) TObjectPtr<class USceneCaptureComponent2D> DoorEye;
+	UPROPERTY(Transient) TObjectPtr<class UTextureRenderTarget2D> DoorView;
+	float DoorWait = 0.f;
+	float TubeHeat = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Shelter;
 	FVector ShelterDoor = FVector::ZeroVector;
 	bool bShelter = false;

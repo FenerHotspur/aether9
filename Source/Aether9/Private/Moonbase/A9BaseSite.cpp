@@ -1147,6 +1147,12 @@ void AA9BaseSite::DebugCamera(int32 I)
 		ShowView(true, T.TransformPosition(FVector(D - 330.0, -40.0, FloorZ + 165.0)), T.TransformPosition(FVector(D - 60.0, 90.0, FloorZ + 170.0)), 84.f);
 		return;
 	}
+	if (I == 320 || I == 321)      // yaşam modülünün monitörleri: pano tarafı, kapı kamerası
+	{
+		const FTransform T = Place(static_cast<int32>(EA9Building::Habitat));
+		ShowView(true, T.TransformPosition(I == 320 ? FVector(120.0, 60.0, 190.0) : FVector(60.0, -170.0, 185.0)), T.TransformPosition(I == 320 ? FVector(330.0, 190.0, 172.0) : FVector(44.0, -388.0, 148.0)), I == 320 ? 78.f : 52.f);
+		return;
+	}
 	if (I >= 300 && I < 300 + A9Base::N && Posts.IsValidIndex(I - 300) && Posts[I - 300].Box)   // arıza direği
 	{
 		const FTransform T = Posts[I - 300].Base;
@@ -1320,6 +1326,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	TickGauges(Dt);
 	TickWorkLamps(Dt);
 	TickShelter(Dt);
+	TickScreens(Dt);
 	TickCrew(Dt);
 	if (TestJob >= 0)
 	{
