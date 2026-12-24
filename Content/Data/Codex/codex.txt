@@ -257,6 +257,16 @@ E Radar noisy or lost: its transmitter is too hot. Turn LANDING RADAR off for ha
 E Thruster leak: close the switch of that quad.
 > electrical, fuel, lifesupport, computer
 # Rules of this simulation
+@ halcyon | B | Cape Halcyon | The quiet place before the hardest road | open | | launchsite
+S In the old Greek story the halcyon is a bird that calms the sea for a few days in the middle of winter. The people who chose this coast wanted a name for the calm before the flight.
+S Cape Halcyon is invented. No such place exists. Its parts follow real launch sites of the 1960s: a raised concrete pad, a steel tower beside the rocket, a crawler road, round tanks for cold propellant, and a tall building where the stages are joined.
+S The liquid oxygen stands on one side and the liquid hydrogen on the other, far apart. Round tanks hold the cold best, because a ball has the least skin for what it holds.
+E Seven arms feed the rocket with propellant and power until the last two seconds. Then they swing back to the tower. The arm for the crew leaves earlier.
+V Height of the tower deck above the ground = 150 m
+V Distance from the pad to the tanks = 430 m
+V Distance from the assembly building = 5.4 km
+> fuel, engines, history
+# Fictional place, designed for this game after general features of launch sites of the 1960s
 @ itv | B | Interplanetary Vehicle ITV-01 | A ship that never lands | itv>=1 | Bring the first piece of ITV-01 to lunar orbit | itv
 E ITV-01 stays in space. It carries a crew from lunar orbit to Mars orbit and back, and a separate craft lands. A ship of 128 metres could never survive the air of Mars.
 E It has two kinds of engine. Two methane engines make a few strong burns near a world. Twenty electric thrusters push very gently for months.
@@ -1263,3 +1273,21 @@ B 380 330 110 30
 C 398 372 14
 C 472 372 14
 T 40 24 16 0 The way back sets the limit
+= launchsite
+L 60 440 940 440
+L 300 440 340 400 660 400 700 440
+L 520 400 520 90 580 90 580 400
+L 520 170 580 230 520 290 580 350
+L 420 90 620 90
+L 440 400 440 170 455 140 470 170 470 400
+D 470 230 520 230
+D 470 310 520 310
+T 610 120 16 0 Tower
+T 330 230 16 0 Rocket
+L 90 440 90 250 200 250 200 440
+T 60 470 16 0 Assembly building
+D 210 432 300 432
+C 830 400 34
+L 700 430 800 430
+T 760 470 16 0 Propellant tanks
+T 430 470 16 0 Launch pad

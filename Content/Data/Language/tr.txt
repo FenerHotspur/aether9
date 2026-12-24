@@ -1039,6 +1039,20 @@ Pilot	Pilot
 Senior Pilot	Kıdemli pilot
 Commander	Komutan
 Chief Astronaut	Baş astronot
+Cape Halcyon	Cape Halcyon
+The quiet place before the hardest road	En zor yoldan önceki sakin yer
+In the old Greek story the halcyon is a bird that calms the sea for a few days in the middle of winter. The people who chose this coast wanted a name for the calm before the flight.	Eski Yunan öyküsünde halcyon, kışın ortasında denizi birkaç gün sakinleştiren bir kuştur. Bu kıyıyı seçenler, uçuştan önceki sakinliğe bir ad vermek istedi.
+Cape Halcyon is invented. No such place exists. Its parts follow real launch sites of the 1960s: a raised concrete pad, a steel tower beside the rocket, a crawler road, round tanks for cold propellant, and a tall building where the stages are joined.	Cape Halcyon kurgudur. Böyle bir yer yoktur. Parçaları 1960'ların gerçek fırlatma alanlarını izler: yükseltilmiş beton rampa, roketin yanında çelik kule, paletli taşıyıcı yolu, soğuk yakıt için küre tanklar ve kademelerin birleştirildiği yüksek bir bina.
+The liquid oxygen stands on one side and the liquid hydrogen on the other, far apart. Round tanks hold the cold best, because a ball has the least skin for what it holds.	Sıvı oksijen bir yanda, sıvı hidrojen öbür yanda, birbirinden uzakta durur. Soğuğu en iyi küre tanklar korur, çünkü aynı hacim için en küçük yüzey kürededir.
+Seven arms feed the rocket with propellant and power until the last two seconds. Then they swing back to the tower. The arm for the crew leaves earlier.	Yedi kol, son iki saniyeye kadar rokete yakıt ve elektrik verir. Sonra kuleye doğru geri döner. Mürettebatın kolu daha erken çekilir.
+Height of the tower deck above the ground	Kule tepesinin yerden yüksekliği
+Distance from the pad to the tanks	Rampadan tanklara uzaklık
+Distance from the assembly building	Montaj binasına uzaklık
+Tower	Kule
+Rocket	Roket
+Assembly building	Montaj binası
+Propellant tanks	Yakıt tankları
+LAUNCH PAD	fırlatma rampası
 CLIMB TO MERIDIAN STATION	MERIDIAN İSTASYONUNA TIRMANIŞ
 SHIP ENGINE USED # KG   TANK #%	GEMİ MOTORU # KG HARCADI   DEPO %#
 # KM TO # KM	# KM'DEN # KM'YE
@@ -1910,7 +1924,6 @@ Triangle	Üçgen
 Hexagon	Altıgen
 Oval	Oval
 Arch	Kemer
-Rocket	Roket
 Capsule	Kapsül
 Star	Yıldız
 Parachute	Paraşüt
@@ -4640,7 +4653,6 @@ RECEIVER   NO UNKNOWN SIGNALS	alıcı   bilinmeyen sinyal yok
 RECEIVER	alıcı
 B: Base board	B: Üs panosu
 D-pad left: Base board	Yön tuşu sol: Üs panosu
-LAUNCH PAD	fırlatma rampası
 WALK TO THE LIFT	asansöre yürü
 GOING UP	yukarı çıkılıyor
 WALK TO THE HATCH	kapağa yürü

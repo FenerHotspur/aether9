@@ -1039,6 +1039,20 @@ Pilot	Pilot
 Senior Pilot	Seniorpilot
 Commander	Kaptajn
 Chief Astronaut	Chefastronaut
+Cape Halcyon	Cape Halcyon
+The quiet place before the hardest road	Det stille sted før den sværeste vej
+In the old Greek story the halcyon is a bird that calms the sea for a few days in the middle of winter. The people who chose this coast wanted a name for the calm before the flight.	I den gamle græske fortælling er halcyon en fugl, der får havet til at ligge stille nogle dage midt om vinteren. De, der valgte denne kyst, ville have et navn for roen før flyvningen.
+Cape Halcyon is invented. No such place exists. Its parts follow real launch sites of the 1960s: a raised concrete pad, a steel tower beside the rocket, a crawler road, round tanks for cold propellant, and a tall building where the stages are joined.	Cape Halcyon er opdigtet. Stedet findes ikke. Dets dele følger rigtige affyringssteder fra 1960'erne: en hævet betonrampe, et ståltårn ved siden af raketten, en vej til larvefødder, runde tanke til koldt drivstof og en høj bygning, hvor trinene samles.
+The liquid oxygen stands on one side and the liquid hydrogen on the other, far apart. Round tanks hold the cold best, because a ball has the least skin for what it holds.	Den flydende ilt står på den ene side og den flydende brint på den anden, langt fra hinanden. Runde tanke holder bedst på kulden, fordi en kugle har den mindste overflade i forhold til indholdet.
+Seven arms feed the rocket with propellant and power until the last two seconds. Then they swing back to the tower. The arm for the crew leaves earlier.	Syv arme giver raketten drivstof og strøm indtil de sidste to sekunder. Så svinger de tilbage til tårnet. Besætningens arm trækkes væk tidligere.
+Height of the tower deck above the ground	Tårndækkets højde over jorden
+Distance from the pad to the tanks	Afstand fra rampen til tankene
+Distance from the assembly building	Afstand fra samlebygningen
+Tower	Tårn
+Rocket	Raket
+Assembly building	Samlebygning
+Propellant tanks	Drivstoftanke
+LAUNCH PAD	affyringsrampe
 CLIMB TO MERIDIAN STATION	STIG TIL MERIDIAN-STATIONEN
 SHIP ENGINE USED # KG   TANK #%	SKIBETS MOTOR BRUGTE # KG   TANK #%
 # KM TO # KM	# KM TIL # KM
@@ -1910,7 +1924,6 @@ Triangle	Trekant
 Hexagon	Sekskant
 Oval	Oval
 Arch	Bue
-Rocket	Raket
 Capsule	Kapsel
 Star	Stjerne
 Parachute	Faldskærm
@@ -4640,7 +4653,6 @@ RECEIVER   NO UNKNOWN SIGNALS	modtager   ingen ukendte signaler
 RECEIVER	modtager
 B: Base board	B: Basetavle
 D-pad left: Base board	D-pad venstre: Basetavle
-LAUNCH PAD	affyringsrampe
 WALK TO THE LIFT	gå til elevatoren
 GOING UP	på vej op
 WALK TO THE HATCH	gå til lugen

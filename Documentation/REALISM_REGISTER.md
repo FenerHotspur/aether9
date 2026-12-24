@@ -168,3 +168,11 @@ Every row marked wrong or decorative is work, not a feature.
 ## Living Earth (24 December 2026)
 **Model.** Cloud cover drifts between the approved clear view and heavy cloud in about five hours. Cloud map from the owner's Earth pack, seam repaired.
 **Limits.** Faster than real weather; clouds do not follow the seasons or the winds.
+
+## Cape Halcyon, Launch Complex 9 (25 December 2026)
+**Status.** Fictional place, named by ADA at the owner's request. It must never be presented as a real site. No agency emblem and no flag is used.
+**Reference.** The owner's look pictures (AI-generated, 25 December) and general features of 1960s launch sites. Written from general knowledge, sources still to be linked.
+**Model.** Real scale in metres. Seven propellant and power arms turn 78 degrees in 1.8 s, finished 0.1 s before the holding clamps let go. Crew arm turns from 13 s to 7 s before lift-off, unchanged.
+**Chosen, not measured.** Number and height of the arms, size and distance of the tanks (oxygen and hydrogen about 690 m apart), fence at 440 m.
+**Limits.** All arms move together; on real rockets several of them move after first motion. Pumps, tanks and the substation are scenery: no fuelling simulation. The mission control console of the pack is not built.
+**Tests.** See MILESTONES for the date it was seen in the game.
