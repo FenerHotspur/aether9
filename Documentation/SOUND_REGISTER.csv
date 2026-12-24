@@ -339,3 +339,5 @@ Station/Ses/SW_IS_Pompa.wav,7.0,48000,1,-9.0,-19.1,0,Tools/a9_ex_ses.py,yes
 08_Ses/Expedition/SW_EX_Izgara_4.wav,0.6,48000,1,-8.0,-30.7,0,Tools/a9_ks_ses.py,indirect
 08_Ses/Expedition/SW_EX_Asansor.wav,7.0,48000,1,-7.0,-14.9,0,Tools/a9_ks_ses.py,yes
 08_Ses/Expedition/SW_EX_Kafes.wav,1.5,48000,1,-4.0,-21.7,0,Tools/a9_ks_ses.py,yes
+08_Ses/Expedition/SW_EX_Yagmur.wav,10.0,48000,1,-6.0,-18.4,0,Tools/a9_ks_ses.py,yes
+08_Ses/Expedition/SW_EX_Yildirim.wav,4.5,48000,1,-1.0,-18.5,0,Tools/a9_ks_ses.py,yes

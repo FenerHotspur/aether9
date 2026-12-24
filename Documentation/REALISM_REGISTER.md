@@ -153,3 +153,18 @@ Every row marked wrong or decorative is work, not a feature.
 **Chosen, not measured.** Size of the shaking, 9 G limit and the time at higher G, lamp dips (at most three a second, for people sensitive to flashes), start of the ice, strength of vapour.
 **Limits.** The dawn is fixed: every launch starts before sunrise. Vapour are cards, not a fluid simulation. The Prandtl-Glauert cone always appears below 12 km; in reality it needs humid air.
 **Tests.** Not run yet in a package.
+
+## Launch weather: rain, snow, lightning (24 December 2026)
+**Reference.** Apollo 12 lifted off in rain on 14 November 1969 and was struck by lightning 36.5 s and 52 s after lift-off; the fuel cells dropped off the buses and were put back on line by the crew. Written from general knowledge, sources still to be linked.
+**Model.** Each launch has rain or snow. Lightning needs a charged cloud (rain only, about one launch in three). Cause: rocket and exhaust are a long conductor. Sign: flash, thunder in the hull, bus B falls. Solution: the bus comes back after about 3 s.
+**Chosen, not measured.** Snow at the launch site is alternate history: in Florida it is extremely rare. Chance of lightning and time without the bus.
+**Limits.** No wind load, no icing of the vehicle, launch weather rules are not modelled.
+**Tests.** Seen in the editor on 24 December: strike at 1892 m, bus back after 3.1 s. Not run yet in a package.
+
+## Rocket flame (24 December 2026)
+**Model.** Emission and absorption along the view ray through an analytic plume. Kerosene: narrow and bright at sea level, dull band behind the nozzle, widens as air thins. Hydrogen in vacuum: faint and wide; real plumes are fainter still.
+**Limits.** Shape, colour and turbulence are drawn from noise, not a flow solution. The five engines are one plume.
+
+## Living Earth (24 December 2026)
+**Model.** Cloud cover drifts between the approved clear view and heavy cloud in about five hours. Cloud map from the owner's Earth pack, seam repaired.
+**Limits.** Faster than real weather; clouds do not follow the seasons or the winds.
