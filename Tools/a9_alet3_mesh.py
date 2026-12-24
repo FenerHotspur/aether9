@@ -13,6 +13,7 @@ def dik(u0,u1,v0,v1,x=-27.):                             # ön çerçevenin bir 
 dik(0,1000,0,U);dik(0,1000,A_,800);dik(0,G[0][0],U,A_);dik(G[0][1],G[1][0],U,A_);dik(G[1][1],G[2][0],U,A_);dik(G[2][1],1000,U,A_)
 YN=(0,805,200,150);kk=m.renk(KREM)
 m.kutu(-27.5,27.5,-W/2-.8,-W/2+.2,0,H,.3,dict(on=YN,yan=YN,ust=None),1);m.kutu(-27.5,27.5,W/2-.2,W/2+.8,0,H,.3,dict(on=YN,yan=YN,ust=None),1);m.kutu(-27.5,27.5,-W/2,W/2,H-.2,H+.8,.3,{},1);m.kutu(-27,27,-W/2,W/2,0,1,.3,{},1)
+DV,RF=bolge((210,805,380,150)),bolge((600,805,380,150));ic=lambda p,n:RF((p.y-y0)/(y1-y0),(p.x+27.)/35.) if abs(n.z)>.5 else DV((p.x+27.)/35.,(p.z-z0)/(z1-z0))
 for a,b_ in G:
     y0,y1,z0,z1=X(a),X(b_),Z(A_),Z(U);Ar=8.
     b=bmesh.new();H_=[[b.verts.new((x,y0+(y1-y0)*q[0],z0+(z1-z0)*q[1])) for q in((0,0),(1,0),(1,1),(0,1))] for x in(-27,Ar)]
@@ -20,10 +21,10 @@ for a,b_ in G:
     b.normal_update();c=Vector((0,(y0+y1)/2,(z0+z1)/2))
     for f in b.faces:
         if f.normal.dot(c-f.calc_center_median())<0: f.normal_flip()
-    m.ekle(b,m.renk(KREM));levha(m,[(Ar,y0,z0),(Ar,y1,z0),(Ar,y1,z1),(Ar,y0,z1)],on)
-for (a,b_),v in zip(G*2,(258,258,262,652,628,610)): m.kutu(-25,Ar,X(a),X(b_),Z(v)-.6,Z(v)+.6,.2,{},1)
+    m.ekle(b,ic);levha(m,[(Ar,y0,z0),(Ar,y1,z0),(Ar,y1,z1),(Ar,y0,z1)],on)
+for (a,b_),v in zip(G*2,(258,258,262,652,628,610)): m.kutu(-25,Ar,X(a),X(b_),Z(v)-.6,Z(v)+.6,.2,dict(ust=(600,805,380,150),on=(50,840,110,24)),1)
 for s in(-1,1):
-    for z in(6,H-6): m.kutu(-28.4,-22,s*(W/2-5)-5.5,s*(W/2-5)+5.5,z-6,z+6,.5,{},1)
+    for z in(6,H-6): m.kutu(-28.4,-22,s*(W/2-5)-5.5,s*(W/2-5)+5.5,z-6,z+6,.5,dict(on=(0 if s<0 else 926,2 if z>50 else 744,74,54),yan=(60,840,60,50),ust=(60,840,60,50)),1)
 O.append(m.yaz('Dolap'))
 # --- yemek ünitesi: üç çekmece dışarı çekili
 m=M();U_=(0,0,560,560);Y_=(764,0,260,860);m.kutu(-17,17,-30,30,56,120,.9,dict(on=U_,yan=Y_,ust=None),2);m.kutu(16,17,-30,30,0,56,.2,{},1)

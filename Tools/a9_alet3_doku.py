@@ -4,7 +4,20 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'a9_alet_doku.
 _o=oku;oku=lambda n:_o('living_'+n)
 # --- üçlü dolap 150 x 170 x 55
 i=oku('eva_locker_3bay');o=duz(i,[(232,44),(977,82),(970,742),(236,822)],1000,800);y=ton(duz(i,[(182,72),(232,48),(236,820),(186,772)],200,150))
-kaydet('Dolap',[(o,0,0),(y,0,805)])
+# iç yan duvar (u: önden arkaya, v: yukarıdan aşağı) ve raf: resimdeki arka duvarın rengi; köşeler ve arka karanlık, ön kenar elle aşınmış
+import numpy as _n
+def _ic(w,h,taban,raf,toh):
+    r=_n.random.RandomState(toh);g=lambda a,b:_n.asarray(Image.fromarray((r.rand(b,a)*255).astype('uint8')).resize((w,h),Image.BICUBIC),float)/255
+    u=_n.linspace(0,1,w)[None,:]*_n.ones((h,1));v=_n.linspace(0,1,h)[:,None]*_n.ones((1,w))
+    if raf: u,v=1-v,u                                   # rafta derinlik aşağıdan (ön) yukarı
+    k=(1.12-.62*u**.8)*(.72+.28*_n.minimum(1,_n.minimum(v,1-v)*7))*(.86+.16*g(9,5)+.12*g(60,30))
+    a=_n.array(taban,float)[None,None,:]*k[...,None]
+    c=((g(w//3,h//3)+.5*g(40,16)>1.13+.30*u)|((u<.03)&(g(8,60)>.45)))[...,None]   # boya dökükleri: ön kenarda çok, içeride az
+    a=_n.where(c,_n.array((74,66,56.))[None,None,:]*(.7+.5*k[...,None]),a)
+    if raf:                                              # rafın ızgarası
+        yy,xx=_n.mgrid[0:h,0:w];d=(((xx+yy)%7<4)&((xx-yy)%7<4))&(u>.06);a=_n.where(d[...,None],a*.45,a)
+    return a.clip(0,255).astype('uint8')[...,::-1]       # BGR
+kaydet('Dolap',[(o,0,0),(y,0,805),(_ic(380,150,(150,146,131),False,3),210,805),(_ic(380,150,(158,153,138),True,4),600,805)])
 # --- yemek ünitesi 60 x 120 x 34: gövde önü (çekmecelerin arkası boş), üç çekmece yüzü ayrı
 i=oku('food_rehydrator');u=duz(i,[(182,114),(602,154),(600,612),(190,556)],560,560);y=ton(duz(i,[(604,154),(738,104),(712,952),(600,1050)],260,860));C=[duz(i,P,420,130) for P in([(166,626),(508,686),(508,792),(168,726)],[(135,770),(478,838),(478,944),(138,874)],[(98,920),(442,992),(440,1100),(102,1020)])]
 k=duz(i,[(243,602),(385,625),(352,662),(236,640)],200,120);kaydet('Yemek',[(u,0,0),(y,764,0)]+[(c,0 if n<2 else 430,565+(n%2)*135) for n,c in enumerate(C)]+[(k,430,700)])

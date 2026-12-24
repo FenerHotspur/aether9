@@ -1125,8 +1125,15 @@ void AA9BaseSite::DebugCamera(int32 I)
 {
 	ViewHold = I == -1 ? 0.f : 7.f;
 	if (I == -1) { ShowView(false, FVector::ZeroVector, FVector::ZeroVector); return; }
-	if (I >= 200 && I < 204)   // ay arabası, dört yandan
+	if (I >= 200 && I < 204)   // ay arabası, dört yandan (sahnede yoksa yalnız bu sınama bakışı için iner)
 	{
+		if (!TActorIterator<AA9LunarRover>(GetWorld()))
+		{
+			FVector G, GN;
+			const UA9LivingMoonSubsystem* M = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
+			AA9LunarRover* R = M && M->GroundAt(Centre + FVector(1900.0, -1500.0, 0.0), G, GN) ? GetWorld()->SpawnActor<AA9LunarRover>() : nullptr;
+			if (R) { R->Place(G, 30.0, false); }
+		}
 		for (TActorIterator<AA9LunarRover> It(GetWorld()); It; ++It)
 		{
 			const FTransform T = It->GetActorTransform();
@@ -1155,6 +1162,12 @@ void AA9BaseSite::DebugCamera(int32 I)
 			const FVector At = L->FindPlaces()[I - 400];
 			ShowView(true, At + FVector(430.0, -420.0, 210.0), At + FVector(0.0, 0.0, 70.0), 52.f);
 		}
+		return;
+	}
+	if (I == 322 || I == 323)      // giysi dolabı, kapı yanındaki acil durum kartları
+	{
+		const FTransform T = Place(static_cast<int32>(EA9Building::Habitat));
+		ShowView(true, T.TransformPosition(I == 322 ? FVector(150.0, -40.0, 175.0) : FVector(285.0, -70.0, 160.0)), T.TransformPosition(I == 322 ? FVector(340.0, -276.0, 135.0) : FVector(414.0, -170.0, 146.0)), I == 322 ? 62.f : 55.f);
 		return;
 	}
 	if (I == 320 || I == 321)      // yaşam modülünün monitörleri: pano tarafı, kapı kamerası
