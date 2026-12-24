@@ -71,11 +71,11 @@ def govde():
         t=YZ[int(RR.integers(0,len(YZ)))];b=int(RR.integers(15,27))*S2;f=ImageFont.truetype(F,b);cz.text(((x-w/2)*S2,(y+h/2+5)*S2),t,font=f,fill=255)
         if say%4==0: cz.line([((x+w/2+6)*S2,(y-h/2)*S2),((x+w/2+6)*S2,(y+h/2)*S2)],fill=255,width=5);cz.polygon([((x+w/2+2)*S2,(y-h/2+8)*S2),((x+w/2+10)*S2,(y-h/2+8)*S2),((x+w/2+6)*S2,(y-h/2-2)*S2)],fill=255)
     iz=np.asarray(izler.resize((N,N),Image.LANCZOS)).astype(np.float32)/255.;iz*=ss(1.75,1.2,ince*.8+orta*.35)*np.clip(.86+.10*orta,.55,1)
-    yaz(P+'Vehicles/Dokular/T_AV_Izler.png',iz)
+    yaz(P+'Vehicles/Dokular/T_AV_Izler.png',iz[:,::-1])      # gövde açılımında u saat yönündedir: resim aynalanır
     # levha dikişi boyunca kalkan boya: kümeler hâlinde, her yerde değil
     dik2=np.minimum(dx,dy);kum=ss(.2,1.2,orta*.75+.45*buyuk);dkk=np.exp(-dik2/4.5)*ss(.40,.68,ince*.75+orta*.4)*kum
     kop=np.maximum(kop,np.maximum(np.clip(kap,0,1),dkk))
     tonu=np.clip(.5+.30*(ton-.5)+.13*buyuk+.05*orta-.30*np.exp(-(np.minimum(dx,dy)/1.1)**2),0,1)
     erime=np.clip(.5+.22*ip2+.20*ip+.10*orta,0,1)
-    yaz(P+'Vehicles/Dokular/T_AV_Govde.png',np.dstack([akinti,np.clip(np.maximum(kop,surt),0,1),tonu,erime]))
+    yaz(P+'Vehicles/Dokular/T_AV_Govde.png',(np.dstack([akinti,np.clip(np.maximum(kop,surt),0,1),tonu,erime]))[:,::-1])
 if __name__=='__main__': celik();govde()
