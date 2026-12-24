@@ -436,3 +436,5 @@ Only in the Outside Flight Camera|Kun i det udvendige flyvekamera|Yalnız dış 
 Upscaling|Opskalering|Görüntü büyütme
 How the Picture Is Enlarged to Your Screen|Sådan forstørres billedet til din skærm|Görüntü ekranına nasıl büyütülür
 AMD FSR 4.1.2 plugin, Advanced Micro Devices, Inc. (MIT)|AMD FSR 4.1.2-plugin, Advanced Micro Devices, Inc. (MIT)|AMD FSR 4.1.2 eklentisi, Advanced Micro Devices, Inc. (MIT)
+AETHER9 MISSION ARCHIVE|AETHER9 MISSIONSARKIV|AETHER9 GÖREV ARŞİVİ
+MOON BASE|MÅNEBASEN|AY ÜSSÜ

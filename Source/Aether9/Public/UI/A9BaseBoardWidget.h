@@ -15,6 +15,8 @@ class AETHER9_API UA9BaseBoardWidget : public UUserWidget
 
 public:
 	FString Title, Sub, Foot;
+	/** Belgenin sağ üst köşesi: hangi tesisin panosu. */
+	FString Place = TEXT("MOON BASE");
 	TArray<FA9BoardRow> Rows;
 	TArray<FString> Side;
 	int32 Selected = 0;

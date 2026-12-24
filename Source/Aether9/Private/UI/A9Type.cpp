@@ -14,12 +14,12 @@
 
 namespace
 {
-	const TCHAR* const TypeFiles[4] = { TEXT("BarlowCondensed-Light.ttf"), TEXT("BarlowCondensed-Regular.ttf"), TEXT("BarlowCondensed-Medium.ttf"), TEXT("VT323-Regular.ttf") };
+	const TCHAR* const TypeFiles[5] = { TEXT("BarlowCondensed-Light.ttf"), TEXT("BarlowCondensed-Regular.ttf"), TEXT("BarlowCondensed-Medium.ttf"), TEXT("VT323-Regular.ttf"), TEXT("EBGaramond-Regular.ttf") };
 	FString TypeFile(int32 I) { return FPaths::ProjectContentDir() / TEXT("Slate/Fonts") / TypeFiles[I]; }
 
 	TSharedPtr<FStandaloneCompositeFont> TypeFace(int32 I)
 	{
-		static TSharedPtr<FStandaloneCompositeFont> Faces[4];
+		static TSharedPtr<FStandaloneCompositeFont> Faces[5];
 		if (!Faces[I].IsValid() && IFileManager::Get().FileExists(*TypeFile(I)))
 		{
 			Faces[I] = MakeShared<FStandaloneCompositeFont>();
@@ -61,7 +61,7 @@ namespace A9Type
 		const bool bLight = Face == TEXT("Light"), bBold = Face == TEXT("Bold"), bMono = Face == TEXT("Mono");
 		return Font(bMono ? EFace::Mono : (bBold ? EFace::Medium : (bLight ? EFace::Light : EFace::Regular)), Size * (bMono ? 1.05 : 1.16), bMono ? 0 : 35);
 	}
-	bool Ready() { for (int32 i = 0; i < 4; ++i) { if (!TypeFace(i).IsValid()) { return false; } } return true; }
+	bool Ready() { for (int32 i = 0; i < 5; ++i) { if (!TypeFace(i).IsValid()) { return false; } } return true; }
 }
 
 const FLinearColor FA9Pen::Ivory(0.86f, 0.84f, 0.76f);

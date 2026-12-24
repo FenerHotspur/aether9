@@ -3162,6 +3162,8 @@ Only in the Outside Flight Camera	Kun i det udvendige flyvekamera
 Upscaling	Opskalering
 How the Picture Is Enlarged to Your Screen	Sådan forstørres billedet til din skærm
 AMD FSR 4.1.2 plugin, Advanced Micro Devices, Inc. (MIT)	AMD FSR 4.1.2-plugin, Advanced Micro Devices, Inc. (MIT)
+AETHER9 MISSION ARCHIVE	AETHER9 MISSIONSARKIV
+MOON BASE	MÅNEBASEN
 Easy Drive	Let kørsel
 The Computer Flies and Lands. You Only Choose Where to Go	Computeren flyver og lander. Du vælger kun, hvor I skal hen
 Learn to Fly	Lær at flyve

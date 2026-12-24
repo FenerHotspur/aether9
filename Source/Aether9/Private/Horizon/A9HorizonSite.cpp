@@ -158,7 +158,7 @@ void AA9HorizonSite::Begin(AA9SurfaceAstronaut* InWho, const FVector& InLander, 
 	for (const FVector& S : R.Seismos) { if (Ground(FVector(S.X, S.Y, Lander.Z), P, N)) { Part(TEXT("SM_DH_Sismo"), FTransform(FRotationMatrix::MakeFromZX(N, FVector::ForwardVector).ToQuat(), P)); } }
 	FVector2D Fix;
 	if (A9FarSide::Locate(R.Seismos, Fix, FixError)) { bFix = true; Ground(FVector(Fix.X * 100.0, Fix.Y * 100.0, Lander.Z), FixAt, N); }
-	if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) { Board = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass()); if (Board) { Board->AddToViewport(9); } }
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) { Board = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass()); if (Board) { Board->Place = TEXT("DARK HORIZON"); Board->AddToViewport(9); } }
 	UE_LOG(LogA9Horizon, Display, TEXT("[A9] Uzak yüz: kaynak araçtan %.0f m, eğim %.1f; röle %s"), FVector::Dist2D(Source, Lander) * 0.01, FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(SourceN.Z, -1.0, 1.0))), R.bRelay ? TEXT("yörüngede") : TEXT("YOK"));
 }
 

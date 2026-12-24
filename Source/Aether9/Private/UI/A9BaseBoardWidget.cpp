@@ -4,6 +4,7 @@
 
 #include "Language/A9Language.h"
 #include "Gamepad/A9Gamepad.h"
+#include "Engine/Texture2D.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Rendering/DrawElements.h"
@@ -18,20 +19,7 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 	const float K = FMath::Max(0.55f, static_cast<float>(S.Y / 1080.0));
 	const FSlateBrush* White = FCoreStyle::Get().GetBrush("WhiteBrush");
 	const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
-	const FLinearColor Ivory(0.86f, 0.84f, 0.76f), Dim(0.50f, 0.50f, 0.47f), Amber(1.f, 0.60f, 0.20f);
 	auto Box = [&](double X, double Y, double W, double H, const FLinearColor& C) { FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(FVector2f(W, H), FSlateLayoutTransform(FVector2f(X, Y))), White, ESlateDrawEffect::None, C); };
-	auto Text = [&](const FString& Raw, int32 Size, double X, double Y, const FLinearColor& C, const TCHAR* Face = TEXT("Regular"), int32 Align = 0)
-	{
-		const FString T = A9Language::T(Raw);
-		if (T.IsEmpty()) { return 0.0; }
-		const FSlateFontInfo F = A9Type::Style(Face, FMath::Max(8, FMath::RoundToInt(Size * K)));
-		const FVector2D W = Measure->Measure(T, F);
-		if (Align == 1) { X -= W.X * 0.5; }
-		if (Align == 2) { X -= W.X; }
-		FSlateDrawElement::MakeText(Out, Layer + 2, G.ToPaintGeometry(FVector2f(W.X, W.Y), FSlateLayoutTransform(FVector2f(X + 1.5, Y + 1.5))), T, F, ESlateDrawEffect::None, FLinearColor(0.f, 0.f, 0.f, 0.8f));
-		FSlateDrawElement::MakeText(Out, Layer + 3, G.ToPaintGeometry(FVector2f(W.X, W.Y), FSlateLayoutTransform(FVector2f(X, Y))), T, F, ESlateDrawEffect::None, C);
-		return W.X;
-	};
 	if (!bOpen)
 	{
 		{
@@ -60,45 +48,101 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 		}
 		return Layer + 3;
 	}
-	const double L = S.X * 0.5 - 830.0 * K, T = 96.0 * K, W = 1660.0 * K, H = S.Y - 192.0 * K;
-	Box(L, T, W, H, FLinearColor(0.008f, 0.009f, 0.011f, 0.93f));
-	Box(L, T, W, 3.0 * K, FLinearColor(0.60f, 0.33f, 0.10f));
-	Text(Title, 28, L + 44 * K, T + 26 * K, Ivory, TEXT("Light"));
-	Text(Sub, 15, L + 44 * K, T + 76 * K, Dim);
-	const double RowH = 41.0 * K, Top = T + 122 * K;
-	const int32 Fit = FMath::Max(1, FMath::FloorToInt32((H - 190.0 * K) / RowH));
-	const int32 First = FMath::Clamp(Selected - Fit / 2, 0, FMath::Max(0, Rows.Num() - Fit));
-	const double LW = 960.0 * K;
-	for (int32 i = First; i < FMath::Min(Rows.Num(), First + Fit); ++i)
+	// Açık pano: görev arşivinden çıkmış bir belge (sahibin direktifi, 24.12.2026). Ölçüler 1080 satırlık ekrana göre.
+	auto Rgb = [](uint8 R, uint8 Gr, uint8 B, float A = 1.f) { FLinearColor C = FLinearColor::FromSRGBColor(FColor(R, Gr, B)); C.A = A; return C; };
+	const FLinearColor Ink = Rgb(33, 31, 29), Soft = Rgb(92, 86, 76), Blue = Rgb(38, 78, 122), Rule = Rgb(120, 110, 94), Faint = Rgb(140, 131, 114), Cream = Rgb(236, 228, 208), Gold = Rgb(240, 205, 140);
+	auto Font = [&](A9Type::EFace Face, double Px, int32 Space = 0) { return A9Type::Font(Face, Px * 0.75 * K, Space); };      // Slate punto ister: 0.75 x piksel
+	auto Wide = [&](const FString& T, const FSlateFontInfo& F) { return static_cast<double>(Measure->Measure(T, F).X); };
+	auto Put = [&](const FString& T, const FSlateFontInfo& F, double X, double Mid, const FLinearColor& C, double Align = 0.0)
 	{
-		const double Y = Top + (i - First) * RowH;
-		const FA9BoardRow& R = Rows[i];
-		if (R.bHead) { Text(R.Text, 13, L + 44 * K, Y + 14 * K, Amber); continue; }
-		if (i == Selected) { Box(L + 28 * K, Y, LW - 20 * K, RowH - 4 * K, FLinearColor(0.10f, 0.075f, 0.045f, 1.f)); Box(L + 28 * K, Y, 4 * K, RowH - 4 * K, Amber); }
-		const FLinearColor C = R.bEnabled ? Ivory : FLinearColor(0.34f, 0.34f, 0.32f);
-		Text(A9Gamepad::Prompt(R.Text), 17, L + 52 * K, Y + 6 * K, C);
-		Text(A9Gamepad::Prompt(R.Value), 14, L + LW - 8 * K, Y + 9 * K, i == Selected ? Amber : Dim, TEXT("Regular"), 2);
+		if (T.IsEmpty()) { return 0.0; }
+		const FVector2D W = Measure->Measure(T, F);
+		FSlateDrawElement::MakeText(Out, Layer + 4, G.ToPaintGeometry(FVector2f(W), FSlateLayoutTransform(FVector2f(static_cast<float>(X - W.X * Align), static_cast<float>(Mid - W.Y * 0.5)))), T, F, ESlateDrawEffect::None, C);
+		return static_cast<double>(W.X);
+	};
+	auto Fit = [&](FString T, const FSlateFontInfo& F, double Room) { if (Wide(T, F) <= Room) { return T; } while (T.Len() > 1 && Wide(T + TEXT("..."), F) > Room) { T.LeftChopInline(1); } return T.TrimEnd() + TEXT("..."); };
+	using EF = A9Type::EFace;
+	const double L0 = S.X * 0.5 - 830.0 * K, T0 = 96.0 * K, W = 1660.0 * K, H = S.Y - 192.0 * K, L = L0 + 56.0 * K, R0 = L0 + W - 56.0 * K;
+	for (int32 q = 5; q > 0; --q) { Box(L0 - q * 5.0 * K, T0 - q * 2.0 * K, W + q * 10.0 * K, H + q * 8.0 * K, FLinearColor(0.f, 0.f, 0.f, 0.11f)); }
+	{
+		static TWeakObjectPtr<UTexture2D> Sheet;
+		static bool bAsked = false;
+		if (!bAsked) { bAsked = true; if (UTexture2D* X = LoadObject<UTexture2D>(nullptr, TEXT("/Game/_Project/UI/Menu/T_A9_Kagit.T_A9_Kagit"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { X->AddToRoot(); Sheet = X; } }
+		FSlateBrush B;
+		B.DrawAs = ESlateBrushDrawType::Image;
+		if (UTexture2D* X = Sheet.Get()) { B.SetResourceObject(X); B.ImageSize = FVector2D(1024.0 * K, 1024.0 * K); B.Tiling = ESlateBrushTileType::Both; }
+		FSlateDrawElement::MakeBox(Out, Layer + 2, G.ToPaintGeometry(FVector2f(W, H), FSlateLayoutTransform(FVector2f(L0, T0))), &B, ESlateDrawEffect::None, Sheet.IsValid() ? FLinearColor(0.90f, 0.90f, 0.90f) : Rgb(224, 214, 192));
 	}
-	Box(L + LW + 22 * K, Top, 1.0, H - 200 * K, FLinearColor(0.20f, 0.19f, 0.17f));
-	double Y = Top;
+	auto Mark = [&](double X, double Y, double Bw, double Bh, const FLinearColor& C) { FSlateDrawElement::MakeBox(Out, Layer + 3, G.ToPaintGeometry(FVector2f(Bw, Bh), FSlateLayoutTransform(FVector2f(X, Y))), White, ESlateDrawEffect::None, C); };
+	const double Hair = FMath::Max(1.0, K);
+	const FSlateFontInfo Tag = Font(EF::Medium, 19, 130), Item = Font(EF::Regular, 27, 10), ItemOn = Font(EF::Medium, 27, 10), Value = Font(EF::Regular, 23, 10), Num = Font(EF::Medium, 19, 20), Head = Font(EF::Serif, 38), Body = Font(EF::Regular, 24, 10);
+	Put(A9Language::T(TEXT("AETHER9 MISSION ARCHIVE")), Tag, L, T0 + 42 * K, Soft);
+	Put(A9Language::T(Place), Tag, R0, T0 + 42 * K, Soft, 1.0);
+	Mark(L, T0 + 61 * K, R0 - L, 2.0 * Hair, Ink);
+	Mark(L, T0 + 66 * K, R0 - L, Hair, Rule);
+	const double Tw = Put(A9Language::T(Title), Font(EF::Serif, 54), L, T0 + 106 * K, Ink);
+	Put(Fit(A9Language::T(Sub), Body, R0 - L - Tw - 40 * K), Body, R0, T0 + 114 * K, Soft, 1.0);
+	const double RowH = 41.0 * K, Top = T0 + 158 * K, Lw = 930.0 * K, End = T0 + H - 62.0 * K;
+	const int32 Room = FMath::Max(1, FMath::FloorToInt32((End - 14 * K - Top) / RowH));
+	const int32 First = FMath::Clamp(Selected - Room / 2, 0, FMath::Max(0, Rows.Num() - Room));
+	int32 No = 0;
+	for (int32 i = 0; i < First; ++i) { No += Rows[i].bHead ? 0 : 1; }
+	for (int32 i = First; i < FMath::Min(Rows.Num(), First + Room); ++i)
+	{
+		const FA9BoardRow& X = Rows[i];
+		const double Y = Top + (i - First) * RowH, Mid = Y + RowH * 0.5;
+		if (X.bHead)
+		{
+			const double Hw = Put(A9Language::T(X.Text), Tag, L, Mid + 4 * K, Blue);
+			Mark(L + Hw + 16 * K, Mid + 5 * K, FMath::Max(0.0, Lw - Hw - 16 * K), Hair, FLinearColor(Blue.R, Blue.G, Blue.B, 0.6f));
+			continue;
+		}
+		++No;
+		const bool bOn = i == Selected;
+		if (bOn) { Mark(L - 14 * K, Y + K, Lw + 28 * K, RowH - 2 * K, Ink); }
+		const FLinearColor C = bOn ? Cream : (X.bEnabled ? Ink : Faint);
+		Put(FString::Printf(TEXT("%02d"), No), Num, L, Mid, bOn ? Rgb(190, 178, 150) : (X.bEnabled ? Soft : Faint));
+		const FString V = Fit(A9Language::T(A9Gamepad::Prompt(X.Value)), Value, Lw * 0.55);
+		const double Vw = Put(V, Value, L + Lw, Mid, bOn ? Gold : (X.bEnabled ? Soft : Faint), 1.0);
+		const double Aw = Put(Fit(A9Language::T(A9Gamepad::Prompt(X.Text)), bOn ? ItemOn : Item, Lw - 60 * K - Vw), bOn ? ItemOn : Item, L + 44 * K, Mid, C);
+		if (!bOn && !V.IsEmpty())
+		{
+			const double From = L + 58 * K + Aw, To = L + Lw - Vw - 12 * K;
+			for (double q = From; q < To; q += 9.0 * K) { Mark(q, Mid + 8 * K, 1.6 * Hair, 1.6 * Hair, FLinearColor(Rule.R, Rule.G, Rule.B, 0.7f)); }
+		}
+	}
+	// Panodan taşan satırlar varsa yanda ince bir yer göstergesi.
+	if (Rows.Num() > Room)
+	{
+		const double Hs = Room * RowH;
+		Mark(L + Lw + 20 * K, Top, Hair, Hs, FLinearColor(Rule.R, Rule.G, Rule.B, 0.5f));
+		Mark(L + Lw + 19 * K, Top + Hs * First / Rows.Num(), 3.0 * Hair, Hs * Room / Rows.Num(), Ink);
+	}
+	const double Sx = L + Lw + 58 * K;
+	Mark(Sx - 28 * K, Top, Hair, End - 24 * K - Top, Rule);
+	double Y = Top + 20 * K;
+	bool bFirst = true;
 	for (const FString& Raw : Side)
 	{
+		if (Y > End - 24 * K) { break; }
 		const FString Line = Raw.StartsWith(TEXT("E: ")) ? A9Gamepad::Prompt(Raw) : Raw;
+		if (Line.IsEmpty()) { Y += 12 * K; continue; }
 		const bool bHead = Line.StartsWith(TEXT("#"));
-		// Uzun satırı sözcüklerden böl.
+		if (bHead && !bFirst) { Y += 12 * K; }
+		bFirst = false;
+		const FSlateFontInfo& F = bHead ? Head : Body;
 		TArray<FString> Words;
 		A9Language::T(bHead ? Line.Mid(1) : Line).ParseIntoArray(Words, TEXT(" "));
 		FString Now;
-		const FSlateFontInfo F = A9Type::Style(TEXT("Regular"), FMath::Max(8, FMath::RoundToInt((bHead ? 19 : 15) * K)));
-		auto Flush = [&]() { Text(Now, bHead ? 19 : 15, L + LW + 48 * K, Y, bHead ? Ivory : FLinearColor(0.66f, 0.65f, 0.60f)); Y += (bHead ? 36 : 27) * K; Now.Reset(); };
+		auto Flush = [&]() { if (Y < End - 8 * K) { Put(Now, F, Sx, Y, Ink); } Y += (bHead ? 44 : 31) * K; Now.Reset(); };
 		for (const FString& Word : Words)
 		{
-			if (!Now.IsEmpty() && Measure->Measure(Now + TEXT(" ") + Word, F).X > W - LW - 90 * K) { Flush(); }
+			if (!Now.IsEmpty() && Wide(Now + TEXT(" ") + Word, F) > R0 - Sx) { Flush(); }
 			Now += (Now.IsEmpty() ? TEXT("") : TEXT(" ")) + Word;
 		}
-		if (Now.IsEmpty()) { Y += 12 * K; } else { Flush(); }
-		if (Y > T + H - 70 * K) { break; }
+		if (!Now.IsEmpty()) { Flush(); }
 	}
-	Text(A9Gamepad::Prompt(Foot), 14, L + 44 * K, T + H - 40 * K, Dim);
-	return Layer + 3;
+	Mark(L, End, R0 - L, Hair, Rule);
+	Put(A9Language::T(A9Gamepad::Prompt(Foot)), Value, L, End + 30 * K, Ink);
+	return Layer + 5;
 }

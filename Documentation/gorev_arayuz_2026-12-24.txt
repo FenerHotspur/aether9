@@ -333,3 +333,6 @@ Every menu, every mission document, every notification and every sentence must b
 Minimalism. Precision. Historical authenticity. Editorial elegance. Exceptional readability.
 
 Make it look like a world-class premium space simulation — not a generic science-fiction game.
+
+---
+Owner, 24 December 17:23: "Ana menü değil oyun için menüler gameplay sırasında" = section 3 (main menu) does not apply. The main menu keeps its look and its four headings; the directive is for the menus and texts during play.

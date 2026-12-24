@@ -277,7 +277,7 @@ void AA9OrbitalStation::Enter(float* InShipKg, float InShipMax, const FVector& I
 	Strip = CreateWidget<UA9SurfaceWidget>(PC, UA9SurfaceWidget::StaticClass());
 	if (Strip) { Strip->AddToViewport(8); }
 	Board = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
-	if (Board) { Board->AddToViewport(9); }
+	if (Board) { Board->Place = TEXT("MERIDIAN"); Board->AddToViewport(9); }
 	PC->SetViewTargetWithBlend(this, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); }
 	if (APawn* P = PC->GetPawn()) { P->DisableInput(PC); }
