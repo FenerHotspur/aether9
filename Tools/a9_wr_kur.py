@@ -14,9 +14,9 @@ def _():
     l=m.n('TextureSample',texture=T['Isik'],sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR);mel.connect_material_expressions(u1,'',l,'UVs')
     W=m.n('TextureObjectParameter',parameter_name='Yipranma',texture=T['Y'],sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
     w=m.h('float3 b=abs(normalize(nw));b=pow(b,4.);b/=dot(b,1.);return W.Sample(WSampler,lp.yz/140.).rgb*b.x+W.Sample(WSampler,lp.xz/140.).rgb*b.y+W.Sample(WSampler,lp.xy/140.).rgb*b.z;',lp=lp,nw=vn,W=W)
-    c=m.h('float met=al<.5?1.:0.;float k=saturate((w.b-.72)*6.)*(1.-met);return lerp(c,float3(.36,.35,.33),k)*(1.-.22*w.r);',c=a,al=(a,'A'),w=w)
+    c=m.h('float met=al<.5?1.:0.;float k=saturate((w.b-.80)*6.)*(1.-met)*.55;return lerp(c,float3(.36,.35,.33),k)*(1.-.12*w.r);',c=a,al=(a,'A'),w=w)
     m.cik(c,'MP_BASE_COLOR');m.cik(m.h('return al<.5?.85:0.;',M1,al=(a,'A')),'MP_METALLIC');m.cik(m.h('float r=al<.5?.2+al*.8:(al-.5)*2.;return saturate(r+(w.g-.5)*.25);',M1,al=(a,'A'),w=w),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.42),'MP_SPECULAR')
-    m.cik(m.h('return c*l*l*1.4*lerp(.05,1.,guc)'+PE+';',c=c,l=l,guc=guc),'MP_EMISSIVE_COLOR');m.bit()
+    m.cik(m.h('return c*l*l*2.3*lerp(.05,1.,guc)'+PE+';',c=c,l=l,guc=guc),'MP_EMISSIVE_COLOR');m.bit()
     m=Mat('M_A9_WR_Lamba',KL,shading_model=UL);m.cik(m.h('return float3(1.,.90,.78)*lerp(.02,2.6,guc)'+PE+';',guc=m.sp('Guc',1.)),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Modeller')
 def _():

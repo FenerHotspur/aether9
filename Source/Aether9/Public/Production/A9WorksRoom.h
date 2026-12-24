@@ -38,6 +38,24 @@ private:
 	void Use();
 	void Sound(const TCHAR* Path, float Volume, float InPitch, const FVector& Where) const;
 
+	/** Robotlar (A9WorksBots.cpp). */
+	struct FBot
+	{
+		int32 Kind = 0, Stop = 0, Lit = -1;
+		FVector P = FVector::ZeroVector;
+		double Yaw = 0.0, Speed = 0.0, Roll = 0.0, Lift = 0.0;
+		float T = 0.f, Wait = 0.f, Work = 0.f, Droop = 0.f, Spin = 0.f, Busy = 0.f;
+		bool bWait = false;
+		TArray<FTransform> Ref, World;
+		TArray<FQuat> Q;
+		TArray<FVector> D;
+	};
+	void BuildBots(class UMaterialInterface* Skin);
+	void TickBots(float Dt, bool bPower);
+	FString BotState() const;
+	TArray<FBot> Bots;
+	UPROPERTY(Transient) TArray<TObjectPtr<class UPoseableMeshComponent>> BotMesh;
+
 	UPROPERTY() TObjectPtr<USceneComponent> Root;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Parts;
 	UPROPERTY(Transient) TMap<FName, TObjectPtr<UInstancedStaticMeshComponent>> Green;

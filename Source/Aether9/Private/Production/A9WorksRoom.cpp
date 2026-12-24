@@ -117,6 +117,7 @@ AA9WorksRoom* AA9WorksRoom::Open(UWorld* World)
 		G->Things.Add(T);
 	}
 	// Elle alınan eşya: tezgâhların üstünde. Katılar tezgâhın ölçüsünden (Belge/uretilen.json) gelir.
+	G->BuildBots(Skin[0]);
 	G->Touch = NewObject<UA9Touch>(G);
 	G->Touch->Gravity = 162.f;
 	G->Touch->SetupAttachment(G->Root);
@@ -413,6 +414,7 @@ void AA9WorksRoom::Show(float Dt)
 		else if (Hum->IsPlaying()) { Hum->FadeOut(0.5f, 0.f); }
 	}
 	Plants();
+	TickBots(Dt, bPower);
 }
 
 void AA9WorksRoom::Words()
@@ -497,6 +499,8 @@ FString AA9WorksRoom::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("boz") && Args.Num() > 1) { if (FA9MachineSave* M = A9Floor::Find(B, FName(*Args[1]))) { M->Condition = 15.f; M->State = static_cast<uint8>(EA9MachineState::Faulted); } }
 	else if (A == TEXT("tamir") && Args.Num() > 1) { A9Floor::Repair(B, FName(*Args[1]), Why); }
 	else if (A == TEXT("al") && Touch) { Touch->Grab(Eye); }
+	else if (A == TEXT("robot")) { return BotState(); }
+	else if (A == TEXT("isle")) { TArray<FString> News; A9Floor::Tick(B, F(1), true, News); Why = FString::Join(News, TEXT(" | ")); }
 	else if (A == TEXT("cik")) { Leave(); return TEXT("cikildi"); }
 	FString M, S, P;
 	for (const FA9MachineSave& X : B.Floor.Machines) { if (X.State || X.Made || X.Condition < 100.f) { M += FString::Printf(TEXT(" %s:%d/%.0f%%/%d"), *X.Machine.ToString().Mid(4), X.State, X.Condition, X.Made); } }

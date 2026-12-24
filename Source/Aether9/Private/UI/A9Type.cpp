@@ -74,7 +74,7 @@ FVector2D FA9Pen::Size(const FString& T, const FSlateFontInfo& F) const { return
 
 double FA9Pen::Text(const FString& T, const FSlateFontInfo& F, double X, double Y, const FLinearColor& C, double Align, bool bHalo) const
 {
-	if (T.IsEmpty() || Alpha * C.A < 0.01f) { return 0.0; }
+	if (T.IsEmpty() || Alpha * C.A < 0.01f || !FMath::IsFinite(X + Y)) { return 0.0; }
 	const FVector2D W = Size(T, F);
 	const FPaintGeometry P = G.ToPaintGeometry(FVector2f(W), FSlateLayoutTransform(FVector2f(static_cast<float>(X - W.X * Align), static_cast<float>(Y))));
 	const FLinearColor Col(C.R, C.G, C.B, C.A * Alpha);
@@ -96,13 +96,16 @@ double FA9Pen::Text(const FString& T, const FSlateFontInfo& F, double X, double 
 
 void FA9Pen::Box(double X, double Y, double W, double H, const FLinearColor& C, int32 Up) const
 {
+	if (!(W > 0.01 && H > 0.01) || !FMath::IsFinite(X + Y)) { return; }
 	FSlateDrawElement::MakeBox(Out, Layer + Up, G.ToPaintGeometry(FVector2f(static_cast<float>(W), static_cast<float>(H)), FSlateLayoutTransform(FVector2f(static_cast<float>(X), static_cast<float>(Y)))), FCoreStyle::Get().GetBrush("WhiteBrush"), ESlateDrawEffect::None, FLinearColor(C.R, C.G, C.B, C.A * Alpha));
 }
 
 void FA9Pen::Line(const TArray<FVector2D>& P, const FLinearColor& C, double W) const
 {
+	// Boyu sıfır çizgi köşe üretmez; boş köşe tamponu çizim iş parçacığında çökertir (24 Aralık 2026, ilk görev kartının ilk karesi).
 	TArray<FVector2f> Q;
-	for (const FVector2D& V : P) { Q.Emplace(V); }
+	for (const FVector2D& V : P) { if (FMath::IsFinite(V.X) && FMath::IsFinite(V.Y) && (Q.Num() == 0 || FVector2f::DistSquared(Q.Last(), FVector2f(V)) > 0.04f)) { Q.Emplace(V); } }
+	if (Q.Num() < 2 || C.A * Alpha < 0.004f) { return; }
 	FSlateDrawElement::MakeLines(Out, Layer + 1, G.ToPaintGeometry(), Q, ESlateDrawEffect::None, FLinearColor(0.f, 0.f, 0.f, (bLcd ? 0.10f : 0.30f) * C.A * Alpha), true, static_cast<float>((W + 1.6) * K));
 	FSlateDrawElement::MakeLines(Out, Layer + 2, G.ToPaintGeometry(), Q, ESlateDrawEffect::None, FLinearColor(C.R, C.G, C.B, C.A * Alpha), true, static_cast<float>(FMath::Max(W * K, 0.8)));
 }

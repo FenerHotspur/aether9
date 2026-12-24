@@ -3895,6 +3895,15 @@ The ascent vehicle has already flown	Kalkış aracı çoktan uçtu
 The ascent vehicle is full of oxygen made on Mars. The crew may land	Kalkış aracı Mars'ta yapılan oksijenle doldu. Mürettebat inebilir
 The ascent vehicle is still on the way	Kalkış aracı hâlâ yolda
 The ascent vehicle stands on Mars and answers by radio	Kalkış aracı Mars'ta duruyor ve telsize yanıt veriyor
+No water	Su yok
+* stopped. It needs a new part	* durdu. Yeni parça istiyor
+The robot arm repaired it: *	Robot kol onardı: *
+The plant robot	Bitki robotu
+The inspector	Denetçi robot
+The cart	Taşıyıcı
+The plant robot: * is getting weak	Bitki robotu: * zayıflıyor
+The inspector: * will stop soon, condition # %	Denetçi robot: * yakında duracak, durumu # %
+The cart took the harvest to the food dryer	Taşıyıcı hasadı yemek kurutucuya götürdü
 NOW	şimdi
 BEFORE	ÖNCEKİLER
 NOTE	NOT

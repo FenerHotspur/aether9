@@ -740,7 +740,11 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 	const bool bHide = (Moon && Moon->IsWatchingEarth()) || (Base && Base->HidesSuit()) || (Far && Far->HidesSuit());
 	Helmet->SetVisibility(!bHide);
 	if (Visor) { Visor->SetVisibility(!bHide); }
-	Panel->SetVisibility((Menu && Menu->IsMenuOpen()) || bHide || (Base && (Base->HasInput() || Base->IsAway())) || (Far && Far->HasInput()) ? ESlateVisibility::Hidden : ESlateVisibility::HitTestInvisible);
+	// Oyuncu başka bir odadan ya da kokpitten bakıyorsa miğferin yazıları orada görünmez.
+	const APlayerController* Looker = GetWorld()->GetFirstPlayerController();
+	const AActor* Seen = Looker ? Looker->GetViewTarget() : nullptr;
+	const bool bElsewhere = Seen && Seen != this && !bDriving && FVector::Dist(Seen->GetActorLocation(), GetActorLocation()) > 20000.0;
+	Panel->SetVisibility((Menu && Menu->IsMenuOpen()) || bHide || bElsewhere || (Base && (Base->HasInput() || Base->IsAway())) || (Far && Far->HasInput()) ? ESlateVisibility::Hidden : ESlateVisibility::HitTestInvisible);
 }
 
 // ---------------------------------------------------------------------------

@@ -3895,6 +3895,15 @@ The ascent vehicle has already flown	Opstigningsfartøjet er allerede fløjet
 The ascent vehicle is full of oxygen made on Mars. The crew may land	Opstigningsfartøjet er fyldt med ilt lavet på Mars. Besætningen må lande
 The ascent vehicle is still on the way	Opstigningsfartøjet er stadig på vej
 The ascent vehicle stands on Mars and answers by radio	Opstigningsfartøjet står på Mars og svarer på radioen
+No water	Intet vand
+* stopped. It needs a new part	* er stoppet. Den skal have en ny del
+The robot arm repaired it: *	Robotarmen reparerede den: *
+The plant robot	Planterobotten
+The inspector	Inspektøren
+The cart	Vognen
+The plant robot: * is getting weak	Planterobotten: * bliver svag
+The inspector: * will stop soon, condition # %	Inspektøren: * stopper snart, tilstand # %
+The cart took the harvest to the food dryer	Vognen kørte høsten til madtørreren
 NOW	nu
 BEFORE	FØR
 NOTE	NOTE

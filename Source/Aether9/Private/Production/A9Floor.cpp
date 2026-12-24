@@ -3,6 +3,7 @@
 #include "Engine/DataTable.h"
 #include "Moonbase/A9BaseSim.h"
 #include "Production/A9Production.h"
+#include "Research/A9Tech.h"
 
 namespace
 {
@@ -20,6 +21,17 @@ namespace
 	{
 		const UDataTable* D = Id.IsNone() ? nullptr : Table(Name);
 		return D ? D->FindRow<T>(Id, TEXT("A9Floor"), false) : nullptr;
+	}
+
+	/** MCH_WT_ROSkid -> okunur ad; oda aynı adları gösterir. */
+	FString Plain(FName Id)
+	{
+		static const TMap<FName, const TCHAR*> T = {
+			{ TEXT("MCH_WS_Workbench"), TEXT("Workbench") }, { TEXT("MCH_WS_Electronics"), TEXT("Electronics bench") }, { TEXT("MCH_WS_MetalFab"), TEXT("Metal press") }, { TEXT("MCH_WS_3DPrinter"), TEXT("Printer") }, { TEXT("MCH_WS_RoboticsBay"), TEXT("Robot bench") },
+			{ TEXT("MCH_HY_VerticalRack"), TEXT("Plant rack") }, { TEXT("MCH_HY_NutrientPump"), TEXT("Nutrient pump") }, { TEXT("MCH_WT_IceExtractor"), TEXT("Ice melter") }, { TEXT("MCH_WT_ROSkid"), TEXT("Water filter") }, { TEXT("MCH_WT_Condensation"), TEXT("Air dryer") },
+			{ TEXT("MCH_LS_O2Electrolysis"), TEXT("Oxygen maker") }, { TEXT("MCH_LS_CO2Scrubber"), TEXT("CO2 filter") }, { TEXT("MCH_LS_PressureReg"), TEXT("Emergency oxygen") }, { TEXT("MCH_FD_ColdStorage"), TEXT("Freezer") }, { TEXT("MCH_FD_Dehydrator"), TEXT("Food dryer") } };
+		const TCHAR* const* F = T.Find(Id);
+		return F ? FString(*F) : FName::NameToDisplayString(Id.ToString(), false);
 	}
 
 	const FName TagWater(TEXT("PotableWater")), TagOxygen(TEXT("OxygenKg")), TagFresh(TEXT("FreshCrop")), TagNutrient(TEXT("Nutrient")), TagGrey(TEXT("GreyWater")), TagCo2(TEXT("CO2Kg"));
@@ -187,15 +199,16 @@ void A9Floor::Tick(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& 
 		const bool bRipe = Growth(X) >= 1.f;
 		// Yaprakların terlettiği suyun çoğu yoğuşturucudan geri gelir; kapalı odada gerçek kayıp onda bir.
 		const float W = C->WaterL_PerHour * Hours * 0.1f, N = C->NutrientUnits_PerHour * Hours;
-		const bool bFed = A9Prod::Have(S, TagWater) > W + 5.f && A9Prod::Have(S, TagNutrient) >= N;      // son 5 kg su insanındır
+		const bool bFed = A9Prod::Have(S, TagWater) > W + 5.f;                                           // son 5 kg su insanındır
+		const bool bRich = A9Prod::Have(S, TagNutrient) >= N;                                            // besin bitince bitki ölmez, durur gibi yavaşlar
 		if (bPower && bFed)
 		{
 			A9Prod::Add(S, TagWater, -W);
 			if (!bRipe)
 			{
-				A9Prod::Add(S, TagNutrient, -N);
+				if (bRich) { A9Prod::Add(S, TagNutrient, -N); }
 				A9Prod::Add(S, TagOxygen, C->O2Bonus_PerHour * Hours);
-				X.Hours += Hours * FMath::Lerp(0.4f, 1.f, X.Health);
+				X.Hours += Hours * FMath::Lerp(0.4f, 1.f, X.Health) * (bRich ? 1.f : 0.25f);
 				if (Growth(X) >= 1.f) { News.Add(FString::Printf(TEXT("%s: ready to pick"), *C->DisplayName.ToString())); }
 			}
 			X.Health = FMath::Min(1.f, X.Health + 0.02f * Hours);
@@ -204,8 +217,93 @@ void A9Floor::Tick(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& 
 		{
 			const float Was = X.Health;
 			X.Health = FMath::Max(0.f, X.Health - (bPower ? 0.035f : 0.012f) * Hours);                    // susuzluk karanlıktan çabuk öldürür
-			if (Was >= 0.5f && X.Health < 0.5f) { News.Add(FString::Printf(TEXT("%s: the leaves hang. %s"), *C->DisplayName.ToString(), bPower ? TEXT("No water or nutrient") : TEXT("No light"))); }
+			if (Was >= 0.5f && X.Health < 0.5f) { News.Add(FString::Printf(TEXT("%s: the leaves hang. %s"), *C->DisplayName.ToString(), bPower ? TEXT("No water") : TEXT("No light"))); }
 			if (X.Health <= 0.f) { News.Add(FString::Printf(TEXT("%s: the plants died"), *C->DisplayName.ToString())); X = FA9BedSave(); }
 		}
 	}
+	Robots(B, Hours, bPower, News);
+}
+
+void A9Floor::Robots(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& News)
+{
+	const int32 Era = A9Tech::Era(B);
+	TArray<FA9StockItem>& S = B.Floor.Stock;
+	// Çalışan robot aşınır (DT_A9_Machines: saatte aşınma, eşik). Eşikte durur; tezgâh ve parça varsa bakım kolu onarır.
+	auto Up = [&](const TCHAR* Id, const TCHAR* Name) -> bool
+	{
+		FA9MachineSave* M = Find(B, Id);
+		const FA9MachineData* D = Machine(Id);
+		if (!M || !D || !Unlocked(Id, Era) || !bPower) { return false; }
+		if (M->State != static_cast<uint8>(EA9MachineState::Faulted))
+		{
+			M->Condition = FMath::Max(0.f, M->Condition - D->WearPerHour * Hours * 0.25f);          // günün dörtte birinde hareket halinde
+			if (M->Condition > D->FailureThresholdPct) { return true; }
+			M->State = static_cast<uint8>(EA9MachineState::Faulted);
+			News.Add(FString::Printf(TEXT("%s stopped. It needs a new part"), Name));
+		}
+		const FA9MachineSave* Bench = Find(B, TEXT("MCH_WS_RoboticsBay"));
+		FString Why;
+		if (Bench && Unlocked(TEXT("MCH_WS_RoboticsBay"), Era) && Bench->State != static_cast<uint8>(EA9MachineState::Faulted) && A9Prod::Repair(*M, *D, S, Why)) { News.Add(FString::Printf(TEXT("The robot arm repaired it: %s"), Name)); }
+		return false;
+	};
+	if (Up(TEXT("MCH_BT_AgriMonitor"), TEXT("The plant robot")))
+	{
+		for (FA9BedSave& X : B.Floor.Beds)
+		{
+			const FA9CropData* C = Crop(X.Crop);
+			if (C && X.Health < 0.85f && !X.bTold) { X.bTold = true; News.Add(FString::Printf(TEXT("The plant robot: %s is getting weak"), *C->DisplayName.ToString())); }
+			else if (X.Health > 0.95f) { X.bTold = false; }
+		}
+	}
+	if (Up(TEXT("MCH_BT_LeakInspector"), TEXT("The inspector")))
+	{
+		for (FA9MachineSave& M : B.Floor.Machines)
+		{
+			const FA9MachineData* D = Machine(M.Machine);
+			const bool bBot = M.Machine.ToString().Contains(TEXT("_BT_"));
+			if (D && !bBot && M.State != static_cast<uint8>(EA9MachineState::Faulted) && M.Condition < D->FailureThresholdPct + 12.f && !M.bTold)
+			{
+				M.bTold = true;
+				News.Add(FString::Printf(TEXT("The inspector: %s will stop soon, condition %.0f %%"), *Plain(M.Machine), M.Condition));
+			}
+			else if (M.Condition > 60.f) { M.bTold = false; }
+		}
+	}
+	if (Up(TEXT("MCH_BT_CargoHauler"), TEXT("The cart")) && A9Prod::Have(S, TagFresh) >= 5.f)
+	{
+		FA9MachineSave* M = Find(B, TEXT("MCH_FD_Dehydrator"));
+		const FA9MachineData* D = Machine(TEXT("MCH_FD_Dehydrator"));
+		const FA9RecipeData* R = Recipe(TEXT("RCP_Food_Dehydrate"));
+		FString Why;
+		if (M && D && R && M->Recipe.IsNone() && M->State != static_cast<uint8>(EA9MachineState::Faulted) && A9Prod::Start(*M, *D, TEXT("RCP_Food_Dehydrate"), *R, S, Why)) { News.Add(TEXT("The cart took the harvest to the food dryer")); }
+	}
+}
+
+bool A9Floor::RobotsTest(FString& Out)
+{
+	FA9BaseRecord B;
+	B.Water = 200.f;
+	Open(B);
+	TArray<FString> News;
+	auto Said = [&News](const TCHAR* W) { return News.ContainsByPredicate([W](const FString& X) { return X.Contains(W); }); };
+	A9Prod::Add(B.Floor.Stock, TagFresh, 6.f);
+	Robots(B, 1.f, true, News);
+	const bool bCart = Said(TEXT("The cart took")) && A9Prod::Have(B.Floor.Stock, TagFresh) < 1.5f;
+	FString Why;
+	Sow(B, 0, TEXT("Lettuce"), Why);
+	B.Floor.Beds[0].Health = 0.8f;
+	if (FA9MachineSave* M = Find(B, TEXT("MCH_WT_ROSkid"))) { M->Condition = 30.f; }
+	Robots(B, 0.5f, true, News);
+	const bool bPlant = Said(TEXT("getting weak")), bWarn = Said(TEXT("will stop soon"));
+	News.Reset();
+	Robots(B, 0.5f, false, News);
+	const bool bDark = News.Num() == 0;
+	A9Prod::Add(B.Floor.Stock, TEXT("FunctionalMotor"), 1.f);
+	if (FA9MachineSave* M = Find(B, TEXT("MCH_BT_CargoHauler"))) { M->Condition = 25.1f; }
+	Robots(B, 2.f, true, News);
+	Robots(B, 0.5f, true, News);
+	const FA9MachineSave* Cart = Find(B, TEXT("MCH_BT_CargoHauler"));
+	const bool bMend = Said(TEXT("stopped")) && Said(TEXT("repaired it")) && Cart && Cart->Condition > 95.f && A9Prod::Have(B.Floor.Stock, TEXT("FunctionalMotor")) < 0.5f;
+	Out = FString::Printf(TEXT("taşıyıcı %d, bitki uyarısı %d, aşınma uyarısı %d, elektriksiz susar %d, kol onarır %d"), bCart, bPlant, bWarn, bDark, bMend);
+	return bCart && bPlant && bWarn && bDark && bMend;
 }

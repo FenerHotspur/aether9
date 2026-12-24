@@ -98,3 +98,12 @@ The ascent vehicle has already flown|Opstigningsfartøjet er allerede fløjet|Ka
 The ascent vehicle is full of oxygen made on Mars. The crew may land|Opstigningsfartøjet er fyldt med ilt lavet på Mars. Besætningen må lande|Kalkış aracı Mars'ta yapılan oksijenle doldu. Mürettebat inebilir
 The ascent vehicle is still on the way|Opstigningsfartøjet er stadig på vej|Kalkış aracı hâlâ yolda
 The ascent vehicle stands on Mars and answers by radio|Opstigningsfartøjet står på Mars og svarer på radioen|Kalkış aracı Mars'ta duruyor ve telsize yanıt veriyor
+No water|Intet vand|Su yok
+* stopped. It needs a new part|* er stoppet. Den skal have en ny del|* durdu. Yeni parça istiyor
+The robot arm repaired it: *|Robotarmen reparerede den: *|Robot kol onardı: *
+The plant robot|Planterobotten|Bitki robotu
+The inspector|Inspektøren|Denetçi robot
+The cart|Vognen|Taşıyıcı
+The plant robot: * is getting weak|Planterobotten: * bliver svag|Bitki robotu: * zayıflıyor
+The inspector: * will stop soon, condition # %|Inspektøren: * stopper snart, tilstand # %|Denetçi robot: * yakında duracak, durumu # %
+The cart took the harvest to the food dryer|Vognen kørte høsten til madtørreren|Taşıyıcı hasadı yemek kurutucuya götürdü

@@ -18,6 +18,7 @@ struct AETHER9_API FA9MachineSave
 	UPROPERTY() float Minutes = 0.f;         // tarifte geçen süre
 	UPROPERTY() int32 Made = 0;
 	UPROPERTY() int32 Repairs = 0;
+	UPROPERTY() bool bTold = false;          // denetçi robot aşınmayı haber verdi
 };
 
 USTRUCT()
@@ -36,6 +37,7 @@ struct AETHER9_API FA9BedSave
 	UPROPERTY() FName Crop;                  // boş = ekilmemiş
 	UPROPERTY() float Hours = 0.f;           // büyümüş saat
 	UPROPERTY() float Health = 1.f;          // 0..1; su, besin ya da ışık kesilince düşer
+	UPROPERTY() bool bTold = false;          // denetçi robot haber verdi
 };
 
 /** Üsteki üretim katı: atölye, su ve hava, sera. Üs kaydının içinde saklanır. */
@@ -75,6 +77,9 @@ namespace A9Floor
 	/** Şu an çektiği güç, kW. */
 	AETHER9_API float Draw(const FA9BaseRecord& B);
 	AETHER9_API void Tick(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& News);
+	/** Dört robot: bitki denetçisi, sızıntı denetçisi, yük taşıyıcı, bakım kolu. İşleri gerçek kayıtta sonuç verir; bozulunca iş insana kalır. */
+	AETHER9_API void Robots(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& News);
+	AETHER9_API bool RobotsTest(FString& Out);
 }
 
 namespace A9Prod

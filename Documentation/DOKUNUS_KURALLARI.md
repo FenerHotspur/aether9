@@ -4,11 +4,11 @@ Bir oda beşini de geçmeden bitmiş sayılmaz. **Görüldü** = çalışan oyun
 
 | Oda | 1 Dokunma | 2 Malzeme sesi | 3 Pişmiş ışık | 4 Hikâye | 5 Uyarlanır çözünürlük |
 |---|---|---|---|---|---|
-| Üs seyir odası | Görüldü (tutma, atma); kahve ve ağırlık Yazıldı | Yazıldı | Görüldü | Görüldü | Yazıldı |
-| Üretim katı (atölye, su, sera) | Yok (makine ve bitki kullanılır, küçük eşya alınmaz) | Yok | Yazıldı | Yazıldı | Yazıldı |
-| ITV-01 köprü | Yok | Yok | Yazıldı | Yazıldı | Yazıldı |
-| ITV-01 yemek ve yan odalar | Kısmen Görüldü (uçuşan eşya) | Yok | Görüldü | Görüldü | Yazıldı |
-| ARES (MDV-04) | Yok (defter, kalem) | Yok | Yazıldı | Yazıldı | Yazıldı |
+| Üs seyir odası | Görüldü (telsiz: tutma, bırakma, devrilme; fincan: çarpışması eksikti, düzeltildi) | Görüldü (kayıtta 11 vuruş, 3 sallanma) | Görüldü | Görüldü | Yazıldı |
+| Üretim katı (atölye, su, sera) | Görüldü (fincan, kartuş, telsiz, dozimetre) | Görüldü (sallanma); vuruş Yazıldı | Görüldü | Kısmen Görüldü | Yazıldı |
+| ITV-01 köprü | Yazıldı (defter, fotoğraf, tornavida) | Yazıldı | Görüldü | Görüldü | Yazıldı |
+| ITV-01 yemek odası | Görüldü (poşet tutulup taşındı) | Yazıldı (folyo, kâğıt, sac) | Görüldü | Görüldü | Yazıldı |
+| ARES (MDV-04) | Yok (defter, kalem) | Yok | Görüldü | Görüldü | Yazıldı |
 | Ay modülü kokpiti | Kısmen Görüldü | Yok | Görüldü | Görüldü | Yazıldı |
 | Meridian istasyonu | Yok | Yok | Görüldü | Görüldü | Yazıldı |
 
