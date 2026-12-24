@@ -211,6 +211,9 @@ namespace
 		bool bQuit = false;
 		TArray<float> FrameMs, GpuMs;
 		double GameMs = 0.0, DrawMs = 0.0, RhiMs = 0.0;
+		int32 Unfocused = 0;
+		FIntPoint Size = FIntPoint::ZeroValue;
+		int32 Resized = 0;
 		FTSTicker::FDelegateHandle Handle;
 	};
 	TSharedPtr<FA9Bench> GBench;
@@ -226,6 +229,10 @@ namespace
 		if (B.T < B.Warmup + B.Duration)
 		{
 			B.FrameMs.Add(FApp::GetDeltaTime() * 1000.f);
+			if (!FApp::HasFocus()) { ++B.Unfocused; }
+			const FIntPoint Now(GSystemResolution.ResX, GSystemResolution.ResY);
+			if (B.Size != FIntPoint::ZeroValue && B.Size != Now) { ++B.Resized; }
+			B.Size = Now;
 			B.GpuMs.Add(FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles(0)));
 			B.GameMs += FPlatformTime::ToMilliseconds(GGameThreadTime);
 			B.DrawMs += FPlatformTime::ToMilliseconds(GRenderThreadTime);
@@ -269,6 +276,7 @@ namespace
 			Out += FString::Printf(TEXT("kare düzeni: %%95 %.1f ms | %%99 %.1f ms | en uzun %.1f ms | 50 ms üstü %d kare | komşu fark %.2f ms\n"),
 				S[FMath::Clamp(FMath::FloorToInt(N * 0.95f), 0, N - 1)], S[P99], S.Last(), Long, Jitter / FMath::Max(N - 1, 1));
 		}
+		if (B.Unfocused > 0 || B.Resized > 0) { Out += FString::Printf(TEXT("GEÇERSİZ OLABİLİR: %d kare odaksız, %d kez pencere boyutu değişti\n"), B.Unfocused, B.Resized); }
 		Out += FString::Printf(TEXT("oyun iş parçacığı %.2f ms | çizim iş parçacığı %.2f ms | RHI %.2f ms\n"), B.GameMs / N, B.DrawMs / N, B.RhiMs / N);
 		Out += FString::Printf(TEXT("VRAM (adanmış) %.0f MB | doku+RT akışsız %.0f MB | akış havuzu %.0f MB | toplam grafik %.0f MB\n"),
 			TM.DedicatedVideoMemory / MB, TM.NonStreamingMemorySize / MB, TM.StreamingMemorySize / MB, TM.TotalGraphicsMemory / MB);

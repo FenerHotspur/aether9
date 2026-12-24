@@ -43,6 +43,8 @@
 #include "Spacecraft/CautionWarningComponent.h"
 #include "Spacecraft/GuidanceComputerComponent.h"
 #include "Spacecraft/ShipSystemsComponent.h"
+#include "Engine/AssetManager.h"
+#include "Engine/StreamableManager.h"
 #include "Spacecraft/SpacecraftActor.h"
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
@@ -432,11 +434,20 @@ void UA9LandingGuideSubsystem::TickRadio()
 		return;
 	}
 	const FName Line = Queue[0];
+	const FString Name = FString::Printf(TEXT("SW_A9_T_%s"), *Line.ToString());
+	const FSoftObjectPath Path(FString::Printf(TEXT("/Game/_Project/Audio/A9/Telsiz/%s.%s"), *Name, *Name));
+	USoundBase* S = Cast<USoundBase>(Path.ResolveObject());
+	if (!S && LineLoading != Line)
+	{
+		// Ses arka planda yüklenir: alçalmanın ortasında diskten beklemek kareyi uzatıyordu.
+		LineLoading = Line;
+		LineLoad = UAssetManager::GetStreamableManager().RequestAsyncLoad(Path, FStreamableDelegate(), FStreamableManager::AsyncLoadHighPriority);
+	}
+	if (!S && LineLoad.IsValid() && LineLoad->IsLoadingInProgress()) { return; }
+	if (!S) { S = Cast<USoundBase>(Path.ResolveObject()); }
 	Queue.RemoveAt(0);
 	SpokenLog.Add(Line);
-	const FString Name = FString::Printf(TEXT("SW_A9_T_%s"), *Line.ToString());
-	const FString Path = FString::Printf(TEXT("/Game/_Project/Audio/A9/Telsiz/%s.%s"), *Name, *Name);
-	USoundBase* S = LoadObject<USoundBase>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
+	LineLoading = NAME_None;
 	UE_LOG(LogA9Guide, Display, TEXT("[A9] Telsiz: %s (%s)"), *Line.ToString(), S ? TEXT("ses") : TEXT("ses yok"));
 	if (!S)
 	{

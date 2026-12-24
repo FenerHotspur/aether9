@@ -174,6 +174,9 @@ private:
 	TMap<FName, float> SaidAt;
 	TArray<FName> SpokenLog;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Voice;
+	/** Sıradaki telsiz sesi arka planda yüklenirken. */
+	FName LineLoading;
+	TSharedPtr<struct FStreamableHandle> LineLoad;
 	UPROPERTY(Transient) TObjectPtr<class UA9CaptionWidget> Caption;
 	float RadioBusyUntil = 0.f;
 

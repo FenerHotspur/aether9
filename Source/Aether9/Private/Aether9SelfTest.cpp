@@ -36,6 +36,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
+#include "Rendering/A9Upscale.h"
 #include "HAL/PlatformMisc.h"
 #include "HAL/PlatformProperties.h"
 #include "Misc/App.h"
@@ -486,6 +487,24 @@ namespace
 					bShadow = bShadow && Kademe && Golge && Kademe->GetInt() >= 3 && Golge->GetInt() > 0;
 				}
 				X.Check(TEXT("grafik duzeyleri: Low/Medium/High/Ultra doner, golge hep acik"), bShadow && Seen.Contains(TEXT("Ultra")) && Menu->GetQualityLabel() == First && Seen.Contains(TEXT("Low")) && Seen.Contains(TEXT("Medium")) && Seen.Contains(TEXT("High")), Seen);
+			}
+			{
+				const A9Upscale::EMode Before = A9Upscale::Wanted();
+				const IConsoleVariable* Fi = IConsoleManager::Get().FindConsoleVariable(TEXT("r.FidelityFX.FI.Enabled"), false);
+				const IConsoleVariable* Pct = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"));
+				const IConsoleVariable* Met = IConsoleManager::Get().FindConsoleVariable(TEXT("r.AntiAliasingMethod"));
+				bool bOk = Pct && Met; FString Said;
+				for (A9Upscale::EMode M : { A9Upscale::EMode::FSR, A9Upscale::EMode::TSR, A9Upscale::EMode::TAA })
+				{
+					A9Upscale::SetWanted(M); A9Upscale::Apply(1);
+					const A9Upscale::EMode Run = A9Upscale::Active();
+					bOk &= Run == M || (M == A9Upscale::EMode::FSR && Run == A9Upscale::EMode::TAA && !A9Upscale::IsFsrAvailable());
+					bOk &= FMath::IsNearlyEqual(Pct->GetFloat(), A9Upscale::PercentFor(Run, 1), 0.6f) && Met->GetInt() == (Run == A9Upscale::EMode::TSR ? 4 : 2);
+					bOk &= !Fi || Fi->GetInt() == 0;
+					Said += FString::Printf(TEXT("%s -> %s %%%.0f; "), A9Upscale::Name(M), A9Upscale::Name(Run), Pct->GetFloat());
+				}
+				A9Upscale::SetWanted(Before); A9Upscale::Apply(1);
+				X.Check(TEXT("goruntu buyutme: FSR, TSR, TAA; geri donus; kare uretimi kapali"), bOk, Said);
 			}
 			{
 				int32 Var = 0, Toplam = 0; FString Eksik;
