@@ -103,7 +103,7 @@ namespace A9Gamepad
 		struct FSwap { const TCHAR* From; const TCHAR* To; };
 		// Klavye yazısı -> kumanda (Xbox adıyla). Uzun olan önce. Özel durumlar genel kuraldan önce gelir.
 		const FSwap Swaps[] = {
-			{ TEXT("E: GO BACK INSIDE"), TEXT("B: GO BACK INSIDE") },
+			{ TEXT("E: GO BACK INSIDE"), TEXT("B: GO BACK INSIDE") }, { TEXT("Z: Wipe the visor"), TEXT("Press right stick: Wipe the visor") },
 			{ TEXT("Up / Down: slower / faster"), TEXT("LT / RT: slower / faster") },
 			{ TEXT("B: close"), TEXT("D-pad left: close") }, { TEXT("B: Base board"), TEXT("D-pad left: Base board") },
 			{ TEXT("A / D: Other chair"), TEXT("X: Other chair") }, { TEXT("J: World radio"), TEXT("Hold View: World radio") }, { TEXT("L: Lights"), TEXT("Y: Lights") },

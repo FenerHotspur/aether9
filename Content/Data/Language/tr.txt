@@ -3503,6 +3503,8 @@ E: Open the hatch      Q: Leave the ship	E: Kapıyı aç      Q: Gemiden çık
 E: Sleep      Q: Leave the ship	E: Uyu      Q: Gemiden çık
 Three berths, three lockers	Üç yatak, üç dolap
 Good morning	Günaydın
+Z: Wipe the visor	Z: Vizörü sil
+Press right stick: Wipe the visor	Sağ çubuğa bas: Vizörü sil
 NOW	şimdi
 BEFORE	ÖNCEKİLER
 NOTE	NOT

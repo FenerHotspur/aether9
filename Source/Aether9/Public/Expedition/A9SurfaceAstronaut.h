@@ -82,6 +82,10 @@ private:
 	UPROPERTY() TObjectPtr<class USpotLightComponent> HeadLamp;
 	float LampOn = 0.f;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Helmet;
+	UPROPERTY(Transient) TObjectPtr<class UA9VisorDust> Visor;
+	FVector SunTo = FVector::UpVector;
+	float SunLook = 0.f;
+	bool bSunny = false, bWasOnFeet = true, bWasAir = false;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Carried;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Rocks;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Package;

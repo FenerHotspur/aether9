@@ -30,3 +30,5 @@ E: Open the hatch      Q: Leave the ship|E: Åbn lugen      Q: Forlad skibet|E: 
 E: Sleep      Q: Leave the ship|E: Sov      Q: Forlad skibet|E: Uyu      Q: Gemiden çık
 Three berths, three lockers|Tre køjer, tre skabe|Üç yatak, üç dolap
 Good morning|Godmorgen|Günaydın
+Z: Wipe the visor|Z: Tør visiret af|Z: Vizörü sil
+Press right stick: Wipe the visor|Tryk på højre pind: Tør visiret af|Sağ çubuğa bas: Vizörü sil

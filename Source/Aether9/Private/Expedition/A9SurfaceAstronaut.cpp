@@ -1,6 +1,7 @@
 // A9SurfaceAstronaut.cpp
 
 #include "Expedition/A9SurfaceAstronaut.h"
+#include "Player/A9VisorDust.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -53,6 +54,16 @@ namespace
 		static const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.TestPilot"));
 		return V && V->GetInt() != 0;
 	}
+	FAutoConsoleCommandWithWorldAndArgs CmdVisor(TEXT("a9.Vizor"), TEXT("Test: vizöre toz ekle <0-1> ya da sil"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		for (TActorIterator<AA9SurfaceAstronaut> It(World); It; ++It)
+		{
+			UA9VisorDust* D = It->FindComponentByClass<UA9VisorDust>();
+			if (!D || !Args.Num()) { continue; }
+			if (Args[0] == TEXT("sil")) { D->Wipe(); } else { D->Add(FCString::Atof(*Args[0])); }
+			UE_LOG(LogTemp, Display, TEXT("[A9] Vizör tozu %.2f, çizik %.2f"), D->Mean(), D->Scratch);
+		}
+	}));
 	TAutoConsoleVariable<float> CVarHeadLamp(TEXT("a9.KaskLambasi"), 9000.f, TEXT("Kask lambası, kandela (yalnız Ay gecesinde)."));
 	TAutoConsoleVariable<int32> CVarExplore(TEXT("a9.PilotKesif"), 0, TEXT("Test pilotu ay aracını açar, sürer ve bu kadar eski cihazı bulur (0 = kapalı)."));
 	constexpr float StationMin = 2000.f, StationMax = 6000.f;   // cm: kalkış alevinden uzak, kablo boyundan yakın
@@ -149,6 +160,10 @@ void AA9SurfaceAstronaut::Activate()
 	const double World = FMath::Max(FMath::Abs(static_cast<double>(GetWorld()->GetGravityZ())), 1.0);
 	GetCharacterMovement()->GravityScale = static_cast<float>(162.0 / World);
 	if (UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Aether9/Immersion/Meshes/SM_IM_KaskIci.SM_IM_KaskIci"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Helmet->SetStaticMesh(M); }
+	Visor = NewObject<UA9VisorDust>(this);
+	Visor->SetupAttachment(Eye);
+	Visor->RegisterComponent();
+	if (Visor->Setup(Eye->FieldOfView)) { Visor->Add(0.10f); } else { Visor->DestroyComponent(); Visor = nullptr; }
 	Prints = NewObject<UInstancedStaticMeshComponent>(this);
 	Prints->SetMobility(EComponentMobility::Movable);
 	Prints->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane")));
@@ -569,6 +584,7 @@ void AA9SurfaceAstronaut::TickSteps(float Dt)
 		{
 			Stride -= 1.f;
 			++StepCount;
+			if (Visor && !(Base && Base->IsBreathable(GetActorLocation()))) { Visor->Add(V > 230.f ? 0.0036f : 0.0016f); }
 			Sound(*FString::Printf(TEXT("SW_EX_Adim_%d"), FMath::RandRange(1, 4)), FMath::GetMappedRangeValueClamped(FVector2f(60.f, 330.f), FVector2f(0.25f, 0.6f), V));
 			FVector P, N;
 			const float Side = StepCount & 1 ? 13.f : -13.f;
@@ -630,6 +646,28 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 		LampOn = FMath::FInterpConstantTo(LampOn, Want, Dt, 1.2f);
 		HeadLamp->SetVisibility(LampOn > 0.01f);
 		HeadLamp->SetIntensity(LampOn * CVarHeadLamp.GetValueOnGameThread());
+	}
+	if (Visor)
+	{
+		const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+		const bool bFeet = GetCharacterMovement()->IsMovingOnGround();
+		if (bFeet && !bWasOnFeet && !bDriving && Used > 3.f) { Visor->Add(0.022f); }                                   // zıplayıp inince kalkan toz
+		bWasOnFeet = bFeet;
+		if (bDriving && Rover && !bAir) { Visor->Add(Dt * 0.0045f * FMath::Min(1.f, FMath::Abs(static_cast<float>(Rover->GetSpeed())) / 300.f)); }
+		if (bAir && !bWasAir) { Visor->Brush(); }
+		bWasAir = bAir;
+		if (PC && !bAir && (PC->WasInputKeyJustPressed(EKeys::Z) || PC->WasInputKeyJustPressed(EKeys::Gamepad_RightThumbstick)) && !(Base && Base->HasInput())) { Visor->Wipe(); Sound(TEXT("SW_EX_Adim_1"), 0.5f); }
+		if ((SunLook -= Dt) <= 0.f)
+		{
+			SunLook = 0.25f;
+			float Best = -1.f;
+			for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It) { const ULightComponent* L = It->GetLightComponent(); if (L && L->IsVisible() && L->Intensity > Best) { Best = L->Intensity; SunTo = -L->GetForwardVector(); } }
+			FHitResult H;
+			FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Visor), false, this);
+			const FVector From = Eye->GetComponentLocation();
+			bSunny = Best > 0.f && GA9SunNow > 0.05f && !bAir && !GetWorld()->LineTraceSingleByChannel(H, From + SunTo * 40.0, From + SunTo * 6000.0, ECC_Visibility, Q);
+		}
+		Visor->Step(Dt, SunTo, Eye->GetForwardVector(), bSunny);
 	}
 	const bool bHose = !bAir && Base && FVector::Dist2D(GetActorLocation(), Ladder) < 300.0, bHeld = (Base && Base->HasInput()) || (Far && Far->HasInput());
 	const double Pace = GetVelocity().Size2D();
@@ -694,12 +732,14 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 	const int32 Left = FMath::CeilToInt(Oxygen * SuitLife() / (bPurge ? 2.5f : 1.f));
 	// Su ve akü yalnız sınırlayıcı olunca yazılır.
 	const FString Thin = (Cooling < 0.30f || Cooling < Oxygen - 0.12f ? FString::Printf(TEXT("      COOLING WATER %.0f%%"), Cooling * 100.f) : FString()) + (SuitCell < 0.20f ? FString::Printf(TEXT("      SUIT BATTERY %.0f%%"), SuitCell * 100.f) : FString()) + (bDriving && Rover ? FString::Printf(TEXT("      ROVER BATTERY %.0f%%"), Rover->GetCharge() * 100.f) : FString());
+	if (Visor && Prompt.IsEmpty() && Visor->Mean() > 0.42f) { Prompt = TEXT("Z: Wipe the visor"); }
 	Panel->Set(FString::Printf(TEXT("OXYGEN %.0f%%   %d:%02d      %s      LANDER %.0f M"), Oxygen * 100.f, Left / 60, Left % 60, Far ? *Far->StatusText() : *FString::Printf(TEXT("SCIENCE %d"), R.Science()), FVector::Dist2D(GetActorLocation(), CraftGround) * 0.01) + (bDriving && Rover ? FString::Printf(TEXT("      %.0f KM/H"), FMath::Abs(Rover->GetSpeed()) * 0.036) : FString()) + Thin + (ReceiverText.IsEmpty() ? FString() : TEXT("\n") + ReceiverText),
 		Dist > 2.6 ? FString::Printf(TEXT("%s   %.0f m"), *G.Text, Dist) : G.Text, Arrow, Prompt, Clock < NoteUntil ? Note : FString(), Oxygen < 0.25f);
 	const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
 	const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
 	const bool bHide = (Moon && Moon->IsWatchingEarth()) || (Base && Base->HidesSuit()) || (Far && Far->HidesSuit());
 	Helmet->SetVisibility(!bHide);
+	if (Visor) { Visor->SetVisibility(!bHide); }
 	Panel->SetVisibility((Menu && Menu->IsMenuOpen()) || bHide || (Base && Base->HasInput()) || (Far && Far->HasInput()) ? ESlateVisibility::Hidden : ESlateVisibility::HitTestInvisible);
 }
 
