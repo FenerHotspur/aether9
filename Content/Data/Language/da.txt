@@ -244,7 +244,7 @@ Q / E: page      Arrows: choose      Enter: open the dossier      F: filter by p
 Q / E: page      Left / Right: next person      Enter: propose for a free post      Esc: back	Q / E: side      Venstre / Højre: næste person      Enter: foreslå til en ledig post      Esc: tilbage
 Q / E: page      Up / Down: post      Left / Right: change the person      Enter: open the dossier or sign      F: clear      Esc: close	Q / E: side      Op / Ned: post      Venstre / Højre: skift person      Enter: åbn mappen eller underskriv      F: ryd      Esc: luk
 Q / E: page      Esc: close	Q / E: side      Esc: luk
-page	side
+Page	Side
 choose	vælg
 open the dossier	åbn mappen
 filter by post	vis efter post
@@ -737,7 +737,7 @@ Nothing to service	Intet at efterse
 Needs a quarter of a spare part. Order more from Earth	Kræver en kvart reservedel. Bestil flere fra Jorden
 *: * serviced	*: * er efterset
 Arrays, batteries, small night reactor, radiator	Solpaneler, batterier, lille natreaktor, radiator
-Carbon dioxide	Kuldioxid
+CARBON DIOXIDE	KULDIOXID
 MAIN BUS B OFF   CABIN FAN STOPPED   CO2 # MMHG	hovedskinne B ude   kabineblæser stoppet   CO2 # mmHg
 CARBON DIOXIDE IN THE CABIN	kuldioxid i kabinen
 Down # m/s, drift # m/s, tilt # degrees	Ned # m/s, drift # m/s, hældning # grader
@@ -997,7 +997,7 @@ Growth	Vækst
 # delivery: two more solar wings	# levering: to solvinger mere
 # deliveries: two more tanks	# leveringer: to tanke mere
 The station has its full size	Stationen har sin fulde størrelse
-Log	Logbog
+LOG	LOG
 Transferred # kg of propellant	Pumpede # kg brændstof
 Transfer finished. Ship tank # of # kg	Pumpning færdig. Skibets tank # af # kg
 Ship serviced: batteries charged, air tanks full	Skib serviceret: batterier ladet, lufttanke fyldt
@@ -1795,7 +1795,7 @@ Lasts at this thrust	Rækker ved denne kraft
 Engine off	Motor slukket
 Main bus A	Hovedskinne A
 Main bus B	Hovedskinne B
-Battery	Batteri
+BATTERY	BATTERI
 In use now	I brug nu
 Oxygen pump	Iltpumpe
 Oxygen tank	Ilttank
@@ -2409,7 +2409,7 @@ changes the height here	ændrer højden her
 low and fast	lav og hurtig
 high and slow	høj og langsom
 A burn acts on the opposite side	En forbrænding virker på den modsatte side
-Ship	Skib
+SHIP	SKIB
 The gas pushes the ship	Gassen skubber skibet
 The ship pushes the gas	Skibet skubber gassen
 Tilt left:	Hæld til venstre:
@@ -2913,7 +2913,7 @@ Most Recent Flights	De seneste flyvninger
 Alternate Space History	Alternativ rumhistorie
 Expedition	Ekspedition
 Empty	Tom
-Mission	Mission
+MISSION	MISSION
 Location	Sted
 Craft	Fartøj
 Waiting at *	Venter ved *
@@ -3499,6 +3499,16 @@ Hopper scouts	Hoppende spejdere
 Small rocket craft that jump from place to place and look for ice and flat ground where nobody can drive.	Små raketfartøjer, der hopper fra sted til sted og leder efter is og fladt terræn, hvor ingen kan køre.
 There is no air to fly in, so every jump costs fuel. You choose the place, the angle and the speed.	Der er ingen luft at flyve i, så hvert hop koster brændstof. Du vælger stedet, vinklen og farten.
 This mission cannot be played yet.	Denne mission kan ikke spilles endnu.
+NOW	nu
+BEFORE	FØR
+NOTE	NOTE
+Nothing to do. Look around.	Intet at gøre. Se dig omkring.
+Nobody has called yet.	Ingen har kaldt endnu.
+No ship is connected to this tablet.	Intet skib er forbundet med denne tavle.
+ENGINE PROPELLANT	MOTORBRÆNDSTOF
+SMALL THRUSTERS	SMÅ STYREDYSER
+Oxygen	Ilt
+Put away	Læg væk
 COLD COCKPIT	koldt cockpit
 COLD COCKPIT # / # *	koldt cockpit # / # *
 D-PAD RIGHT: PRO	D-pad højre: PRO
@@ -3880,7 +3890,6 @@ FROM THE MOON	Fra Månen
 Sieved soil for printing	Sigtet jord til printning
 Soil already printed	Jord, der er printet
 OXYGEN, WATER AND FOOD	Ilt, vand og mad
-Oxygen	Ilt
 Water	Vand
 Food	Mad
 # days	# dage
@@ -3921,7 +3930,6 @@ Mars transfer vehicle	Skib til Mars
 Uncrewed cargo to Mars	Ubemandet fragt til Mars
 First crew to Mars	Første besætning til Mars
 Orbital shipyard, ITV-01	Værft i kredsløb, ITV-01
-NOW	nu
 Fly to the ship	Flyv til skibet
 # tonnes in lunar orbit	# ton i kredsløb om Månen
 Nothing in orbit yet	Intet i kredsløb endnu

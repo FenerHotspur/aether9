@@ -62,6 +62,7 @@
 #include "HAL/FileManager.h"
 #include "Misc/Paths.h"
 #include "Sound/SoundBase.h"
+#include "UI/A9Type.h"
 #include "UI/A9CaptionWidget.h"
 #include "UI/A9MenuSubsystem.h"
 #include "Spacecraft/CautionWarningComponent.h"
@@ -496,6 +497,9 @@ namespace
 				}
 				const bool bFont = IFileManager::Get().FileExists(*(FPaths::ProjectContentDir() / TEXT("Slate/Fonts/Archivo-Regular.ttf")));
 				X.Check(TEXT("menu varliklari ve fontu pakette"), M == 5 && bFont, FString::Printf(TEXT("varlik %d / 5, font %d"), M, bFont ? 1 : 0));
+				int32 Tb = 0;
+				for (const TCHAR* A : { TEXT("T_A9_Tablet"), TEXT("T_A9_Tablet_Cam") }) { Tb += LoadObject<UObject>(nullptr, *FString::Printf(TEXT("/Game/_Project/UI/Menu/%s.%s"), A, A), nullptr, LOAD_NoWarn | LOAD_Quiet) ? 1 : 0; }
+				X.Check(TEXT("gorev tableti ve levha yazisi pakette"), Tb == 2 && A9Type::Ready() && FA9Pen::KeyOnly(TEXT("E: Go in      Q: Leave")) == TEXT("E:") && FA9Pen::KeyOnly(TEXT("No key here")).IsEmpty(), FString::Printf(TEXT("doku %d / 2, yazi %d"), Tb, A9Type::Ready() ? 1 : 0));
 			}
 			{
 				// Görev programı: puan kuralları ve liste tutarlılığı

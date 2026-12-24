@@ -1,0 +1,17 @@
+; Görev tableti (A9Tablet)
+MISSION|MISSION|GÖREV
+SHIP|SKIB|GEMİ
+LOG|LOG|KAYIT
+NOW|NU|ŞİMDİ
+BEFORE|FØR|ÖNCEKİLER
+NOTE|NOTE|NOT
+Nothing to do. Look around.|Intet at gøre. Se dig omkring.|Yapılacak bir şey yok. Etrafına bak.
+Nobody has called yet.|Ingen har kaldt endnu.|Henüz arayan olmadı.
+No ship is connected to this tablet.|Intet skib er forbundet med denne tavle.|Bu tablete bağlı bir gemi yok.
+ENGINE PROPELLANT|MOTORBRÆNDSTOF|MOTOR YAKITI
+SMALL THRUSTERS|SMÅ STYREDYSER|KÜÇÜK İTİCİLER
+OXYGEN|ILT|OKSİJEN
+BATTERY|BATTERI|AKÜ
+CARBON DIOXIDE|KULDIOXID|KARBONDİOKSİT
+Page|Side|Sayfa
+Put away|Læg væk|Kaldır

@@ -1,6 +1,7 @@
 // A9Coach.cpp
 
 #include "Mission/A9Coach.h"
+#include "UI/A9Tablet.h"
 
 #include "Cockpit/BaseCockpitSwitch.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
@@ -26,6 +27,7 @@
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 #include "Styling/CoreStyle.h"
+#include "UI/A9Type.h"
 #include "UI/A9MenuSubsystem.h"
 #include "Semiotic/A9Semiotic.h"
 
@@ -114,7 +116,7 @@ int32 UA9CoachWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 	const FLinearColor Ivory(0.86f, 0.84f, 0.76f), Dim(0.50f, 0.50f, 0.47f), Amber(1.f, 0.60f, 0.20f), Green = A9Semiotic::Linear(EA9State::Normal);
 	auto A = [this](FLinearColor C) { C.A *= Alpha; return C; };
 	auto Box = [&](const FSlateBrush* B, double X, double Y, double W, double H, const FLinearColor& C, int32 Up = 1) { FSlateDrawElement::MakeBox(Out, Layer + Up, G.ToPaintGeometry(FVector2f(W, H), FSlateLayoutTransform(FVector2f(X, Y))), B, ESlateDrawEffect::None, A(C)); };
-	auto Font = [&](double Size, const TCHAR* Face) { return FCoreStyle::GetDefaultFontStyle(Face, FMath::Max(8, FMath::RoundToInt(Size * K))); };
+	auto Font = [&](double Size, const TCHAR* Face) { return A9Type::Style(Face, FMath::Max(8, FMath::RoundToInt(Size * K))); };
 	auto Line = [&](const FString& T, double X, double Y, double Size, const FLinearColor& C, const TCHAR* Face = TEXT("Regular"), bool bMid = false, int32 Up = 4)
 	{
 		const FSlateFontInfo F = Font(Size, Face);
@@ -124,7 +126,8 @@ int32 UA9CoachWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 	};
 	// Sade yönlendirme: kutu yok. Altta küçük düğme, yanında kısa başlık; açıklama altı saniye sonra çekilir (okulda kalır).
 	const bool bDone = !Done.IsEmpty(), bGlyph = Glyph != EA9Glyph::None && !bDone;
-	const FString Title = A9Language::T(bDone ? Done : Head), Text = bDone ? FString() : A9Language::T(Body);
+	const bool bWords = A9Type::Words() || bSchool;   // okulda ders okunur, uçuşta yalnız düğme
+	const FString Title = bWords ? A9Language::T(bDone ? Done : Head) : FString(), Text = bDone || !bWords ? FString() : A9Language::T(Body);
 	const float Note = Steps > 0 ? 1.f : FMath::Clamp(6.5f - Age, 0.f, 1.f);
 	// Uzun açıklama en çok iki satıra bölünür.
 	TArray<FString> Rows;
@@ -140,7 +143,7 @@ int32 UA9CoachWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 		}
 		if (!Now.IsEmpty()) { Rows.Add(Now); }
 	}
-	const double TitleW = Measure->Measure(Title, Font(22.0, TEXT("Light"))).X, Gap = bGlyph ? 66.0 * K : 0.0, Y0 = S.Y * 0.80;
+	const double TitleW = Measure->Measure(Title, Font(22.0, TEXT("Light"))).X, Gap = bGlyph ? (bWords ? 66.0 : 48.0) * K : 0.0, Y0 = S.Y * 0.80;
 	const double L = (S.X - TitleW - Gap) * 0.5;
 	auto Shade = [&](const FString& Str, double X, double Y, double Size, const FLinearColor& Col, const TCHAR* Face, bool bMid, float Al)
 	{
@@ -276,6 +279,7 @@ void UA9CoachSubsystem::Show(const FString& Head, const FString& Body, EA9Glyph 
 	const FString Key = Head + TEXT("|") + Body;
 	if (Key != LastKey) { LastKey = Key; ShowLeft = Seconds; UE_LOG(LogA9Coach, Display, TEXT("[A9] Kart: %s | %s"), *Head, *Body); }
 	Card->Head = Head; Card->Body = Body; Card->Glyph = Glyph;
+	UA9TabletSubsystem::Goal(this, Head, Body);
 }
 
 void UA9CoachSubsystem::NextLesson()
@@ -413,6 +417,7 @@ void UA9CoachSubsystem::Tick(float DeltaTime)
 	Card->Clock += Dt;
 	if (Card->Head != Card->SeenHead) { Card->SeenHead = Card->Head; Card->Age = 0.f; } else { Card->Age += Dt; }
 	bool bShow = false;
+	Card->bSchool = InSchool();
 	const UA9StoryLoopSubsystem* Story = World->GetSubsystem<UA9StoryLoopSubsystem>();
 	if (bWant && Story)
 	{

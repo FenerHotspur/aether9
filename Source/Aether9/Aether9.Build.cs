@@ -51,7 +51,10 @@ public class Aether9 : ModuleRules
 			"MediaAssets",
 			"AudioMixer",
 			// a9.Bench: GPU zamanı ve video belleği istatistikleri
-			"RHI"
+			"RHI",
+			// Ay üssünün toprak setleri: araziye oturan ağ oyunda kurulur
+			"MeshDescription",
+			"StaticMeshDescription"
 		});
 
 		// Çevrimdışı konuşma tanıma (whisper.cpp, MIT). Başlık her zaman var; program ve model bilgisayarda varsa pakete girer.

@@ -20,6 +20,7 @@
 #include "Semiotic/A9Semiotic.h"
 #include "Spacecraft/SpacecraftActor.h"
 #include "Styling/CoreStyle.h"
+#include "UI/A9Type.h"
 
 namespace
 {
@@ -52,6 +53,7 @@ namespace
 		/** Align: 0 sol, 0.5 orta, 1 sağ. Dönüş: genişlik. */
 		float Text(const FString& Raw, const FVector2D& At, const FLinearColor& C, float Px, float Align = 0.f, float A = 1.f) const
 		{
+			if (!A9Type::Words()) { return 0.f; }   // işaretler kalır, sözler tablette
 			const FString S = A9Language::T(Raw);
 			const FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle("Mono", FMath::Max(FMath::RoundToInt(Px * Unit * 0.75f), 6));
 			const FVector2D M = FVector2D(FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(S, F));

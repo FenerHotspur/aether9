@@ -10,7 +10,12 @@ def _():
     # basılan kabuk: Kesim = basılan katman (kesirli). Son kordon hâlâ sıcaktır (Sicak).
     m=Mat('M_MB_Baski','Materials',blend_mode=unreal.BlendMode.BLEND_MASKED);uv=m.n('TextureCoordinate');lp=m.n('LocalPosition') if hasattr(unreal,'MaterialExpressionLocalPosition') else m.n('WorldPosition')
     K=m.sp('Kesim',9999);SI=m.sp('Sicak',0);KD='float y=1.-uv.y;float s=floor(y)+saturate(uv.x);'
-    m.cik(m.h(GUR+KD+'float a=q.b(lp*.05);float b=q.n(lp*.9);float kat=q.n(float3(floor(y)*3.7,1.,2.));return lerp(float3(.086,.083,.078),float3(.150,.144,.134),a*.6+b*.4)*(.84+.26*kat);',uv=uv,lp=lp),'MP_BASE_COLOR')
+    m.cik(m.h(GUR+KD+'float a=q.b(lp*.035),b=q.n(lp*.9),d=q.n(lp*3.4),kat=q.n(float3(floor(y)*3.7,1.,2.)),kat2=q.n(float3(floor(y)*1.31,lp.x*.006,lp.y*.006+4.));float3 c=lerp(float3(.060,.057,.052),float3(.132,.126,.115),a*.45+b*.25+d*.30);c*=.62+.42*kat+.22*kat2;'
+        # yaş: her kordonun üstünde toz, altında gölge; dipten yükselen toprak; ısı farkından kılcal çatlak; reçineyle yamanmış yerler; iniş aracının egzozundan is
+        'float f=frac(lp.z/20.+.02);c=lerp(c,float3(.155,.149,.138),smoothstep(.72,.98,f)*(.30+.5*a));c*=1.-.45*smoothstep(.16,.0,f);'
+        'float dip=saturate(1.-lp.z/(150.+130.*q.n(lp*.02)));c=lerp(c,float3(.098,.094,.087)*(.8+.4*d),dip*.75);'
+        'float3 w=lp*.017+float3(q.n(lp*.05),q.n(lp*.05+7.),q.n(lp*.05+3.))*.9;float ck=abs(q.n(w)-.5);float ck2=abs(q.n(w*2.3+5.)-.5);float ca=(1.-smoothstep(.0,.012,ck))*smoothstep(.45,.62,q.n(lp*.011+2.))+(1.-smoothstep(.0,.010,ck2))*smoothstep(.58,.70,q.n(lp*.016+9.))*.7;c*=1.-.80*saturate(ca);'
+        'float ya=smoothstep(.700,.712,q.n(lp*.021+31.)+.05*(d-.5));c=lerp(c,float3(.175,.160,.128)*(.75+.4*b),ya*.85);c*=1.-.55*smoothstep(.62,.80,q.b(lp*.012+11.))*(1.-dip);return c;',uv=uv,lp=lp),'MP_BASE_COLOR')
     m.cik(m.n('Constant',r=.92),'MP_ROUGHNESS');m.cik(m.h(KD+'return Kesim-s;',M1,uv=uv,Kesim=K),'MP_OPACITY_MASK');m.m.set_editor_property('opacity_mask_clip_value',0.)
     m.cik(m.h(KD+'float d=max(0.,Kesim-s);return Sicak*(float3(1.,.30,.05)*1.5*exp(-d*26.)+float3(.5,.05,.005)*.5*exp(-d*7.))'+PE+';',uv=uv,Kesim=K,Sicak=SI),'MP_EMISSIVE_COLOR');m.bit()
     lit('M_MB_Ic','return float3(.60,.58,.54)*(.90+.12*q.n(lp*.03))*(.94+.08*q.n(lp*.6));',0.,'.62',two=True);lit('M_MB_Toprak','return lerp(float3(.105,.102,.097),float3(.185,.18,.17),q.b(lp*.12)*.6+q.n(lp*1.9)*.4);',0.,'.97')

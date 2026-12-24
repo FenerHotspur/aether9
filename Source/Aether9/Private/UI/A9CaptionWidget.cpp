@@ -3,6 +3,7 @@
 #include "UI/A9CaptionWidget.h"
 
 #include "Language/A9Language.h"
+#include "UI/A9Type.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Border.h"
 #include "Components/CanvasPanel.h"
@@ -167,10 +168,12 @@ TSharedRef<SWidget> UA9CaptionWidget::RebuildWidget()
 		UCanvasPanel* Canvas = WidgetTree->ConstructWidget<UCanvasPanel>();
 		Safe->AddChild(Canvas);
 		Box = WidgetTree->ConstructWidget<UBorder>();
-		Box->SetBrushColor(FLinearColor(0.f, 0.f, 0.f, 0.72f));
+		Box->SetBrushColor(FLinearColor(0.f, 0.f, 0.f, 0.30f));
 		Box->SetPadding(FMargin(22.f, 10.f));
 		Text = WidgetTree->ConstructWidget<UTextBlock>();
-		Text->SetFont(FSlateFontInfo(LoadObject<UObject>(nullptr, TEXT("/Engine/EngineFonts/Roboto.Roboto")), 20, FName(TEXT("Regular"))));
+		FSlateFontInfo F = A9Type::Font(A9Type::EFace::Regular, 23.0, 35);
+		F.OutlineSettings = FFontOutlineSettings(2, FLinearColor(0.f, 0.f, 0.f, 0.45f));
+		Text->SetFont(F);
 		Text->SetColorAndOpacity(FSlateColor(FLinearColor(0.86f, 0.84f, 0.76f)));
 		Text->SetJustification(ETextJustify::Center);
 		Text->SetWrapTextAt(1000.f);

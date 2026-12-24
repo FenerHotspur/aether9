@@ -31,6 +31,8 @@
 #include "Spacecraft/ShipSystemsComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 #include "Styling/CoreStyle.h"
+#include "UI/A9Tablet.h"
+#include "UI/A9Type.h"
 #include "UI/A9MenuSubsystem.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Talk, Log, All);
@@ -156,12 +158,15 @@ void A9Talk::SettingStep(int32 Row, int32 Dir)
 int32 UA9TalkWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Cull, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const
 {
 	Layer = Super::NativePaint(Args, G, Cull, Out, Layer, Style, bEnabled);
-	if (Level < 0.f && Line.IsEmpty() && Heard.IsEmpty()) { return Layer; }
+	static const IConsoleVariable* Sub = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Altyazi"));
+	const bool bWords = A9Type::Words() || (Sub && Sub->GetInt() != 0);   // altyazı açıksa sözler görünür; değilse tablette
+	const FString Said = bWords ? Line : FString(), Ear0 = bWords ? Heard : FString(), Name = bWords ? Who : FString();
+	if (Level < 0.f && Said.IsEmpty() && Ear0.IsEmpty()) { return Layer; }
 	const FVector2D S = G.GetLocalSize();
 	const float K = FMath::Max(0.55f, static_cast<float>(S.Y / 1080.0));
 	const FSlateBrush* White = FCoreStyle::Get().GetBrush("WhiteBrush");
 	const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
-	const FSlateFontInfo Big = FCoreStyle::GetDefaultFontStyle("Regular", FMath::RoundToInt(18 * K)), Small = FCoreStyle::GetDefaultFontStyle("Regular", FMath::RoundToInt(13 * K));
+	const FSlateFontInfo Big = A9Type::Style(TEXT("Regular"), FMath::RoundToInt(18 * K)), Small = A9Type::Style(TEXT("Bold"), FMath::RoundToInt(12 * K));
 	auto Box = [&](double X, double Y, double W, double H, const FLinearColor& C) { FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(FVector2f(W, H), FSlateLayoutTransform(FVector2f(X, Y))), White, ESlateDrawEffect::None, C); };
 	auto Text = [&](const FString& T, const FSlateFontInfo& F, double Y, const FLinearColor& C)
 	{
@@ -170,16 +175,18 @@ int32 UA9TalkWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, con
 	};
 	TArray<FString> Rows, Words;
 	FString Now;
-	Line.ParseIntoArray(Words, TEXT(" "));
+	Said.ParseIntoArray(Words, TEXT(" "));
 	const double Wide = FMath::Min(S.X * 0.66, 1080.0 * K);
 	for (const FString& W : Words) { if (!Now.IsEmpty() && Measure->Measure(Now + TEXT(" ") + W, Big).X > Wide) { Rows.Add(Now); Now.Reset(); } Now += (Now.IsEmpty() ? TEXT("") : TEXT(" ")) + W; }
 	if (!Now.IsEmpty()) { Rows.Add(Now); }
-	const double H = (Heard.IsEmpty() ? 0 : 26) * K + (Who.IsEmpty() ? 0 : 24) * K + Rows.Num() * 31 * K + (Level >= 0.f ? 34 * K : 0) + 26 * K;
+	const double H = (Ear0.IsEmpty() ? 0 : 26) * K + (Name.IsEmpty() ? 0 : 24) * K + Rows.Num() * 31 * K + (Level >= 0.f ? 34 * K : 0) + 26 * K;
 	double Y = S.Y * 0.885 - H;
-	Box((S.X - Wide) * 0.5 - 26 * K, Y, Wide + 52 * K, H, FLinearColor(0.f, 0.f, 0.f, 0.66f));
+	double Need = 0.0;
+	for (const FString& R : Rows) { Need = FMath::Max(Need, static_cast<double>(Measure->Measure(R, Big).X)); }
+	for (int32 q = 0; q < 4; ++q) { const double In = q * 22.0 * K, Ww = Need + 190.0 * K - In * 2.0; Box((S.X - Ww) * 0.5, Y, Ww, H, FLinearColor(0.f, 0.f, 0.f, 0.17f)); }
 	Y += 12 * K;
-	if (!Heard.IsEmpty()) { Text(Heard, Small, Y, FLinearColor(0.55f, 0.55f, 0.52f)); Y += 26 * K; }
-	if (!Who.IsEmpty()) { Text(Who, Small, Y, FLinearColor(1.f, 0.60f, 0.20f)); Y += 24 * K; }
+	if (!Ear0.IsEmpty()) { Text(Ear0, Small, Y, FLinearColor(0.55f, 0.55f, 0.52f)); Y += 26 * K; }
+	if (!Name.IsEmpty()) { Text(Name, Small, Y, FLinearColor(1.f, 0.60f, 0.20f)); Y += 24 * K; }
 	for (const FString& R : Rows) { Text(R, Big, Y, FLinearColor(0.88f, 0.86f, 0.80f)); Y += 31 * K; }
 	if (Level >= 0.f)
 	{
@@ -262,6 +269,7 @@ void UA9TalkSubsystem::Show(const FString& InWho, const FString& InLine, const F
 	if (!Panel) { return; }
 	// Yanıt kendi dilindedir; sistem yazıları (kişi adı yoksa) arayüz dilinde.
 	Panel->Who = InWho; Panel->Line = InWho.IsEmpty() ? A9Language::T(InLine) : InLine; Panel->Heard = InLine.IsEmpty() && InHeard != LastHeard ? A9Language::T(InHeard) : InHeard;
+	if (!Panel->Line.IsEmpty() && Panel->Line != Told) { Told = Panel->Line; UA9TabletSubsystem::Heard(this, InWho.IsEmpty() ? FString(TEXT("NOTE")) : InWho, Panel->Line); }
 	ShowLeft = Seconds;
 	Panel->Redraw();
 }

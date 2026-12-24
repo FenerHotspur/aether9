@@ -244,7 +244,7 @@ Q / E: page      Arrows: choose      Enter: open the dossier      F: filter by p
 Q / E: page      Left / Right: next person      Enter: propose for a free post      Esc: back	Q / E: sayfa      Sol / Sağ: sonraki kişi      Enter: boş göreve öner      Esc: geri
 Q / E: page      Up / Down: post      Left / Right: change the person      Enter: open the dossier or sign      F: clear      Esc: close	Q / E: sayfa      Yukarı / Aşağı: görev      Sol / Sağ: kişiyi değiştir      Enter: dosyayı aç ya da imzala      F: boşalt      Esc: kapat
 Q / E: page      Esc: close	Q / E: sayfa      Esc: kapat
-page	sayfa
+Page	Sayfa
 choose	seç
 open the dossier	dosyayı aç
 filter by post	göreve göre süz
@@ -737,7 +737,7 @@ Nothing to service	Bakım isteyen bir şey yok
 Needs a quarter of a spare part. Order more from Earth	Çeyrek yedek parça ister. Dünya'dan sipariş et
 *: * serviced	*: * bakımı yapıldı
 Arrays, batteries, small night reactor, radiator	Paneller, aküler, küçük gece reaktörü, radyatör
-Carbon dioxide	Karbondioksit
+CARBON DIOXIDE	KARBONDİOKSİT
 MAIN BUS B OFF   CABIN FAN STOPPED   CO2 # MMHG	ana bara B kapalı   kabin fanı durdu   CO2 # mmHg
 CARBON DIOXIDE IN THE CABIN	kabinde karbondioksit
 Down # m/s, drift # m/s, tilt # degrees	İniş # m/s, kayma # m/s, eğim # derece
@@ -997,7 +997,7 @@ Growth	Büyüme
 # delivery: two more solar wings	# teslimat: iki güneş kanadı daha
 # deliveries: two more tanks	# teslimat: iki depo daha
 The station has its full size	İstasyon tam boyuna ulaştı
-Log	Kayıt defteri
+LOG	KAYIT
 Transferred # kg of propellant	# kg yakıt aktarıldı
 Transfer finished. Ship tank # of # kg	Aktarım bitti. Gemi deposu # / # kg
 Ship serviced: batteries charged, air tanks full	Gemi bakımı: aküler dolu, hava tankları dolu
@@ -1795,7 +1795,7 @@ Lasts at this thrust	Bu itkiyle yeter
 Engine off	Motor kapalı
 Main bus A	Ana bara A
 Main bus B	Ana bara B
-Battery	Akü
+BATTERY	AKÜ
 In use now	Şu an kullanılan
 Oxygen pump	Oksijen pompası
 Oxygen tank	Oksijen tankı
@@ -2409,7 +2409,7 @@ changes the height here	buradaki yüksekliği değiştirir
 low and fast	alçak ve hızlı
 high and slow	yüksek ve yavaş
 A burn acts on the opposite side	Ateşleme karşı tarafı etkiler
-Ship	Gemi
+SHIP	GEMİ
 The gas pushes the ship	Gaz gemiyi iter
 The ship pushes the gas	Gemi gazı iter
 Tilt left:	Sola eğil:
@@ -2913,7 +2913,7 @@ Most Recent Flights	Son uçuşlar
 Alternate Space History	Alternatif uzay tarihi
 Expedition	Sefer
 Empty	Boş
-Mission	Görev
+MISSION	GÖREV
 Location	Yer
 Craft	Araç
 Waiting at *	Bekliyor: *
@@ -3499,6 +3499,16 @@ Hopper scouts	Sıçrayan keşif araçları
 Small rocket craft that jump from place to place and look for ice and flat ground where nobody can drive.	Bir yerden ötekine sıçrayan küçük roketli araçlar. Kimsenin araçla gidemediği yerlerde buz ve düz zemin ararlar.
 There is no air to fly in, so every jump costs fuel. You choose the place, the angle and the speed.	Uçacak hava yok, bu yüzden her sıçrayış yakıt harcar. Yeri, açıyı ve hızı sen seçersin.
 This mission cannot be played yet.	Bu görev henüz oynanamıyor.
+NOW	şimdi
+BEFORE	ÖNCEKİLER
+NOTE	NOT
+Nothing to do. Look around.	Yapılacak bir şey yok. Etrafına bak.
+Nobody has called yet.	Henüz arayan olmadı.
+No ship is connected to this tablet.	Bu tablete bağlı bir gemi yok.
+ENGINE PROPELLANT	MOTOR YAKITI
+SMALL THRUSTERS	KÜÇÜK İTİCİLER
+Oxygen	Oksijen
+Put away	Kaldır
 COLD COCKPIT	soğuk kokpit
 COLD COCKPIT # / # *	soğuk kokpit # / # *
 D-PAD RIGHT: PRO	yön tuşu sağ: PRO
@@ -3880,7 +3890,6 @@ FROM THE MOON	Ay'dan
 Sieved soil for printing	Baskı için elenmiş toprak
 Soil already printed	Basılmış toprak
 OXYGEN, WATER AND FOOD	Oksijen, su ve yiyecek
-Oxygen	Oksijen
 Water	Su
 Food	Yiyecek
 # days	# gün
@@ -3921,7 +3930,6 @@ Mars transfer vehicle	Mars yolculuk gemisi
 Uncrewed cargo to Mars	Mars'a insansız kargo
 First crew to Mars	Mars'a ilk mürettebat
 Orbital shipyard, ITV-01	Yörünge tersanesi, ITV-01
-NOW	şimdi
 Fly to the ship	Gemiye uç
 # tonnes in lunar orbit	Ay yörüngesinde # ton
 Nothing in orbit yet	Yörüngede henüz bir şey yok

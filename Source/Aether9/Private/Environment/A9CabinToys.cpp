@@ -138,6 +138,15 @@ bool UA9CabinToys::Build()
 		C->RegisterComponent();
 		return C;
 	};
+	// Komutanın aile fotoğrafları (1957): sol üstteki eğik boyalı metale bantlı. Kenar metalin 1 mm önündedir.
+	if (UStaticMesh* Photo = Load(TEXT("SM_IM_Foto")))
+	{
+		UStaticMeshComponent* C = Make(Photo);
+		const FVector Right(1, 0, 0), Out(0, UE_DOUBLE_INV_SQRT_2, -UE_DOUBLE_INV_SQRT_2), Up(0, UE_DOUBLE_INV_SQRT_2, UE_DOUBLE_INV_SQRT_2);
+		C->SetRelativeLocationAndRotation(FVector(97.0, -62.3, 529.0) + Out * 0.1, FMatrix(Right, Out, Up, FVector::ZeroVector).ToQuat());
+		C->SetVisibility(true);
+	}
+	else { UE_LOG(LogA9Toys, Warning, TEXT("[A9] EKSIK VARLIK: SM_IM_Foto")); }
 	Toys.SetNum(UE_ARRAY_COUNT(Kinds));
 	for (int32 i = 0; i < Toys.Num(); ++i)
 	{

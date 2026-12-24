@@ -36,6 +36,8 @@
 #include "Player/AstronautPawn.h"
 #include "Blueprint/UserWidget.h"
 #include "UI/A9CaptionWidget.h"
+#include "UI/A9Tablet.h"
+#include "UI/A9Type.h"
 #include "Sound/SoundBase.h"
 #include "Navigation/A9NavigationSubsystem.h"
 #include "Spacecraft/CautionWarningComponent.h"
@@ -249,6 +251,9 @@ void UA9LandingGuideSubsystem::EnsureUnit(const AAstronautPawn* Pilot)
 
 void UA9LandingGuideSubsystem::ShowUnit(bool bShow)
 {
+	// Sahibin kararı (2026-12-24): camın altındaki mesaj ekranı da yazıdır; sözler görev tabletindedir.
+	bShow &= A9Type::Words();
+	if (AStaticMeshActor* A = Unit.Get()) { A->SetActorHiddenInGame(!A9Type::Words()); }
 	if (AStaticMeshActor* A = Unit.Get(); A && bUnitVisible != bShow)
 	{
 		bUnitVisible = bShow;
@@ -264,8 +269,12 @@ void UA9LandingGuideSubsystem::SetScreen(const FScreen& S)
 	const FString Arrow = CVarGuide.GetValueOnGameThread() >= 2 ? S.Arrow : FString();
 	const FString Line2 = A9Gamepad::Names(S.Line2).ToUpper(), Line3 = (S.Line3.StartsWith(TEXT("E: ")) ? A9Gamepad::Prompt(S.Line3) : A9Gamepad::Names(S.Line3)).ToUpper();   // PlayStation kumandasında düğme adları
 	const FString* New[4] = { &S.Line1, &Line2, &Line3, &Arrow };
-	if (ShownText[1] != S.Line2 || ShownText[0] != S.Line1)
+	if (ShownText[1] != Line2 || ShownText[0] != S.Line1)
 	{
+		// Tablet: sayı içeren satır iş değildir. Kolay Sürüş'te işi kart söyler, yalnız başka görevin satırı buradan gider.
+		bool bNumber = S.Line2.IsEmpty();
+		for (const TCHAR Q : S.Line2) { bNumber |= FChar::IsDigit(Q); }
+		if (!bNumber && (bExternal || !Aether9CVars::IsSimpleMode())) { UA9TabletSubsystem::Goal(this, S.Line2, S.Line3); }
 		UE_LOG(LogA9Guide, Verbose, TEXT("[A9] Ekran: %s | %s | %s"), *S.Line1, *S.Line2, *S.Line3);
 		if (CVarPilot.GetValueOnGameThread() != 0) { UE_LOG(LogA9Guide, Display, TEXT("[A9] Ekran: %s | %s | %s"), *S.Line1, *S.Line2, *S.Line3); }
 	}
@@ -435,6 +444,11 @@ void UA9LandingGuideSubsystem::TickRadio()
 	}
 	Voice = UGameplayStatics::SpawnSound2D(this, S, FMath::Max(UA9RadioSubsystem::Comm(this), 0.001f));
 	RadioBusyUntil = Clock + S->GetDuration() + 0.5f;
+	{
+		// Tabletin telsiz kaydı: altyazı kapalı olsa da kaçırılan söz okunabilsin.
+		FString Who, Said;
+		if (UA9CaptionWidget::TextFor(Line).Split(TEXT(":  "), &Who, &Said)) { UA9TabletSubsystem::Heard(this, Who, Said); }
+	}
 	if (CVarCaptions.GetValueOnGameThread() != 0)
 	{
 		APlayerController* PC = GetWorld()->GetFirstPlayerController();

@@ -296,7 +296,8 @@ void UA9PadSyncSubsystem::UpdateFlightButtons(float Dt, APlayerController* PC, A
 	if (!bRight && KeyMinHold[1] <= 0.f && HeldKeys.Contains(1)) { ReleaseKey(1, Pawn); }
 
 	// ---- View: DSKY okuma sayfasi (tuslar sirayla fiziksel basilir) ----
-	const bool bTap = !bView && ViewDown > 0.f && ViewDown < 0.45f;   // uzun basış dünya radyosunu açar
+	// RB basılıyken (DSKY'ye bakarken) kısa View. RB'siz kısa View görev tabletidir, uzun View radyodur.
+	const bool bTap = !bView && ViewDown > 0.f && ViewDown < 0.45f && PC->IsInputKeyDown(EKeys::Gamepad_RightShoulder);
 	ViewDown = bView ? ViewDown + Dt : 0.f;
 	if (bTap && MacroQueue.Num() == 0 && !bMacroKeyDown && !HeldKeys.Contains(0) && !HeldKeys.Contains(1))
 	{

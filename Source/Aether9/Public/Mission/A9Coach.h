@@ -41,6 +41,7 @@ public:
 	int32 Step = 0, Steps = 0;
 	float Hold = 0.f, Alpha = 0.f, Clock = 0.f, Age = 0.f;
 	FString SeenHead;
+	bool bSchool = false;
 	void Redraw() { Invalidate(EInvalidateWidgetReason::Paint); }
 
 protected:

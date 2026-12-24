@@ -8,6 +8,8 @@
 #include "Framework/Application/SlateApplication.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
+#include "UI/A9Tablet.h"
+#include "UI/A9Type.h"
 
 int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Cull, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const
 {
@@ -22,7 +24,7 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 	{
 		const FString T = A9Language::T(Raw);
 		if (T.IsEmpty()) { return 0.0; }
-		const FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle(Face, FMath::Max(8, FMath::RoundToInt(Size * K)));
+		const FSlateFontInfo F = A9Type::Style(Face, FMath::Max(8, FMath::RoundToInt(Size * K)));
 		const FVector2D W = Measure->Measure(T, F);
 		if (Align == 1) { X -= W.X * 0.5; }
 		if (Align == 2) { X -= W.X; }
@@ -32,11 +34,30 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 	};
 	if (!bOpen)
 	{
-		double Y = S.Y * (0.80 - Lift);
-		bool bAny = false;
-		for (const FString& Row : Strip) { bAny |= !Row.IsEmpty(); }
-		if (bPlate && bAny) { const bool bHead = !Strip[0].IsEmpty(); Box(S.X * 0.5 - 470.0 * K, Y + (bHead ? -6.0 : 28.0) * K, 940.0 * K, (bHead ? 76.0 : 40.0) * K, FLinearColor(0.f, 0.f, 0.f, 0.55f)); }
-		for (int32 i = 0; i < Strip.Num(); ++i) { Text(A9Gamepad::Prompt(Strip[i]), i == 0 ? 20 : 16, S.X * 0.5, Y, i == 0 ? Ivory : Dim, TEXT("Regular"), 1); Y += (i == 0 ? 34 : 27) * K; }
+		{
+			FString All;
+			for (const FString& Row : Strip) { if (!Row.IsEmpty()) { All += (All.IsEmpty() ? TEXT("") : TEXT("      ")) + Row; } }
+			if (!All.IsEmpty()) { UA9TabletSubsystem::Here(this, All); }
+		}
+		if (!A9Type::Words())
+		{
+			// Yazısız kip: yalnız ilk tuş. Oyuncudan 1 ya da 2 istenen yerde seçenekler okunmalıdır, onlar kalır.
+			if (Strip.Num() > 1 && Strip[0].StartsWith(TEXT("1   "))) { FA9Pen Q(Out, G, Layer); double Yq = S.Y * (0.80 - Lift); for (const FString& Row : Strip) { Q.Prompt(Row.Left(1) + TEXT(": ") + A9Language::T(Row.Mid(4)), S.X * 0.5, Yq, 16.0, FA9Pen::Ivory, FA9Pen::Amber); Yq += 36.0 * Q.K; } return Layer + 4; }
+			for (const FString& Row : Strip) { if (const FString Key = FA9Pen::KeyOnly(A9Gamepad::Prompt(Row)); !Key.IsEmpty()) { FA9Pen Q(Out, G, Layer); Q.Prompt(Key, S.X * 0.5, S.Y * 0.80, 16.0, FA9Pen::Ivory, FA9Pen::Amber); break; } }
+			return Layer + 4;
+		}
+		// İlk satır ad ya da sayı (ince, harf arası açık), sonrakiler düğmeler. Açık duvarlı odada arkada yumuşak bir gölge.
+		FA9Pen P(Out, G, Layer);
+		const FSlateFontInfo F = A9Type::Font(A9Type::EFace::Light, 23.0 * P.K, 90);
+		double Y = S.Y * (0.80 - Lift), Deep = 0.0;
+		for (int32 i = 0; i < Strip.Num(); ++i) { if (!Strip[i].IsEmpty()) { Deep = (i == 0 ? 36.0 : 40.0 + 36.0 * i) * P.K; } }
+		if (bPlate && Deep > 0.0) { const double From = Strip[0].IsEmpty() ? 36.0 * P.K : -4.0 * P.K; for (int32 q = 0; q < 4; ++q) { const double In = q * 36.0 * P.K; P.Box(S.X * 0.5 - 430.0 * P.K + In, Y + From, 860.0 * P.K - In * 2.0, Deep - From + 4.0 * P.K, FLinearColor(0.f, 0.f, 0.f, 0.17f)); } }
+		for (int32 i = 0; i < Strip.Num(); ++i)
+		{
+			const FString T = A9Language::T(A9Gamepad::Prompt(Strip[i]));
+			if (i == 0) { P.Text(T, F, S.X * 0.5, Y, FA9Pen::Ivory, 0.5); Y += 40.0 * P.K; }
+			else { P.Prompt(T, S.X * 0.5, Y, 16.0, FA9Pen::Ivory, FA9Pen::Amber); Y += 36.0 * P.K; }
+		}
 		return Layer + 3;
 	}
 	const double L = S.X * 0.5 - 830.0 * K, T = 96.0 * K, W = 1660.0 * K, H = S.Y - 192.0 * K;
@@ -68,7 +89,7 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 		TArray<FString> Words;
 		A9Language::T(bHead ? Line.Mid(1) : Line).ParseIntoArray(Words, TEXT(" "));
 		FString Now;
-		const FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle(TEXT("Regular"), FMath::Max(8, FMath::RoundToInt((bHead ? 19 : 15) * K)));
+		const FSlateFontInfo F = A9Type::Style(TEXT("Regular"), FMath::Max(8, FMath::RoundToInt((bHead ? 19 : 15) * K)));
 		auto Flush = [&]() { Text(Now, bHead ? 19 : 15, L + LW + 48 * K, Y, bHead ? Ivory : FLinearColor(0.66f, 0.65f, 0.60f)); Y += (bHead ? 36 : 27) * K; Now.Reset(); };
 		for (const FString& Word : Words)
 		{

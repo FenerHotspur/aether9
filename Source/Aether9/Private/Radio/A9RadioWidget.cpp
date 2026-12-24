@@ -9,6 +9,7 @@
 #include "Radio/A9RadioSubsystem.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
+#include "UI/A9Type.h"
 
 void UA9RadioWidget::NativeTick(const FGeometry& G, float Dt)
 {
@@ -82,7 +83,7 @@ int32 UA9RadioWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 	else if (bLost) { Main = Q.Name; Side = TEXT("no signal"); }
 	else { Main = Tr ? FString(Tr->Title) : FString(Q.Name); Side = Tr ? FString(Tr->Who) : FString(); }
 
-	const FSlateFontInfo Fa = FCoreStyle::GetDefaultFontStyle("Regular", FMath::Max(8, FMath::RoundToInt(13 * K))), Fb = FCoreStyle::GetDefaultFontStyle("Light", FMath::Max(8, FMath::RoundToInt(12 * K)));
+	const FSlateFontInfo Fa = A9Type::Style("Regular", FMath::Max(8, FMath::RoundToInt(13 * K))), Fb = A9Type::Style("Light", FMath::Max(8, FMath::RoundToInt(12 * K)));
 	const FVector2D Ma = Measure->Measure(Main, Fa), Mb = Measure->Measure(Side, Fb);
 	const double H = 38.0 * K, Reel = 11.0 * K, Vol = 60.0 * K, Gap = 14.0 * K;
 	const double W = Gap + Reel * 4.0 + 8.0 * K + Gap + Ma.X + (Side.IsEmpty() ? 0.0 : Gap + Mb.X) + Gap * 1.4 + Vol + Gap;

@@ -7,6 +7,7 @@
 #include "Framework/Application/SlateApplication.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
+#include "UI/A9Type.h"
 
 int32 UA9QuietWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Cull, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const
 {
@@ -22,14 +23,14 @@ int32 UA9QuietWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 			FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(FVector2f(S.X, H), FSlateLayoutTransform(FVector2f(0.f, S.Y - H))), White, ESlateDrawEffect::None, FLinearColor::Black);
 		}
 	}
-	if (Alpha > 0.01f)
+	if (Alpha > 0.01f && A9Type::Words())
 	{
 		const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
 		auto Line = [&](const FString& Raw, int32 Size, double Y, const FLinearColor& C)
 		{
 			const FString T = A9Language::T(Raw);
 			if (T.IsEmpty()) { return; }
-			const FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle("Light", Size);
+			const FSlateFontInfo F = A9Type::Font(A9Type::EFace::Light, Size * 1.2, 110);
 			const FVector2D W = Measure->Measure(T, F);
 			const FVector2f P((S.X - W.X) * 0.5, Y);
 			FSlateDrawElement::MakeText(Out, Layer + 2, G.ToPaintGeometry(FVector2f(W.X, W.Y), FSlateLayoutTransform(P + FVector2f(1.5f, 1.5f))), T, F, ESlateDrawEffect::None, FLinearColor(0.f, 0.f, 0.f, 0.7f * Alpha));

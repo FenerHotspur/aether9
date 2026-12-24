@@ -86,5 +86,6 @@ private:
 	int32 WasPieces = -1, Asked = 0;
 	float WasDown = 0.f;
 	double LastHear = 0.0, LastSpeak = 0.0;
+	FString Told;
 	FString LastHeard, LastLine, LastProblem;
 };

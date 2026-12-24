@@ -14,7 +14,24 @@ YOL = {}
 def cap(p): return [math.hypot(p[i+1][0]-p[i][0], p[i+1][1]-p[i][1]) for i in range(len(p)-1)]
 TEM = 3   # zemin altında kalan temel katmanı (eğimli yerde boşluk kalmasın)
 HACIM = {}
+DUVAR = {}   # dış yüzün yarıçapı: 96 yön x 14 yükseklik (her 0,4 m), cm; toprak seti buna yaslanır (A9BaseWalls.inl)
+def dis_yuz(ad, duzey, N, h, t):
+    T = []
+    for j in range(96):
+        a = 2*pi*j/96; c, s_ = C(a), S(a); sat = []
+        for k_ in range(14):
+            i = int(round(k_*.4/h)); r = 0.
+            for p in (duzey(i) if i < N else []):
+                for (x0, y0), (x1, y1) in zip(p, p[1:]):
+                    dx, dy = x1-x0, y1-y0; d = c*dy-s_*dx
+                    if abs(d) < 1e-9: continue
+                    u = (x0*dy-y0*dx)/d; v = (x0*s_-y0*c)/d
+                    if u > 0 and -.02 <= v <= 1.02: r = max(r, u+t/2)
+            sat.append(round(r*100))
+        T.append(sat)
+    DUVAR[ad] = T
 def kabuk(ad, duzey, N, h=.2, t=.55, z0=0.):
+    if ad != 'LANDING': dis_yuz(ad, duzey, N, h, t)
     if ad != 'LANDING': d0 = duzey; duzey = lambda i: d0(max(0, i-TEM)); N += TEM; z0 = -TEM*h
     HACIM[ad] = sum(sum(sum(cap(p)) for p in duzey(i)) for i in range(N))*h*t
     kabuk_(ad, duzey, N, h, t, z0)
@@ -78,6 +95,10 @@ kabuk('STORAGE', lambda i: [kir((3.2, 5.4), (-3.2, 5.4), (-3.2, -5.4), (3.2, -5.
 kabuk('LANDING', lambda i: [daire(10.9, 0., 56)] if i < 4 else ([daire(.55+(i-4)*.55, 0., 24+i)] if i < 24 else [daire(14.2, 2.2, 56)]), 36, h=.14, t=.56, z0=lambda i: (i-4)*.14 if i < 4 else (-.02 if i < 24 else (i-28)*.14))
 if not SUZ or 'Kabuk' in SUZ:
     AD = ['HAB', 'SCI', 'POWER', 'ISRU', 'GARAGE', 'COMMS', 'MED', 'GREEN', 'STORAGE', 'LANDING']
+    with open(os.path.join(BURA, '../Source/Aether9/Private/Moonbase/A9BaseWalls.inl'), 'w') as f:
+        f.write('// Tools/a9_us_mesh.py üretir. Yapının dış yüzü: [yapı][yön, 96][yükseklik 0,4 m adım, 14] = yarıçap (cm); 0 = açıklık ya da duvar yok. Model ekseni: +X kapı, +Y sol.\nstatic const int16 BaseWalls[10][96][14] = {\n')
+        for ad in ('HAB', 'SCI', 'POWER', 'ISRU', 'GARAGE', 'COMMS', 'MED', 'GREEN', 'STORAGE', 'LANDING'): f.write('{' + ','.join('{%s}' % ','.join(map(str, q)) for q in DUVAR.get(ad, [[0]*14]*96)) + '},  // %s\n' % ad)
+        f.write('};\n')
     with open(os.path.join(BURA, '../Source/Aether9/Private/Moonbase/A9BasePaths.inl'), 'w') as f:
         f.write('// Tools/a9_us_mesh.py üretir: yazıcı ucunun yolu. Katman başına 17 nokta, cm, yapı yerelinde.\n')
         for a in AD: f.write('static const int16 Path%s[] = { %s };\n' % (a, ','.join(str(v) for p in YOL[a][1] for v in p)))

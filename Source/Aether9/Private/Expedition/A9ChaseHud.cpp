@@ -10,6 +10,7 @@
 #include "Language/A9Language.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
+#include "UI/A9Type.h"
 #include "Semiotic/A9Semiotic.h"
 
 void UA9ChaseHud::NativeTick(const FGeometry& G, float Dt)
@@ -41,9 +42,9 @@ int32 UA9ChaseHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 	const TSharedRef<FSlateFontMeasure> M = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
 	auto Text = [&](const FString& Raw, const FVector2D& At, int32 Size, const FLinearColor& X, float Al, double Align, const char* Face = "Light")
 	{
-		if (Raw.IsEmpty()) { return; }
+		if (Raw.IsEmpty() || !A9Type::Words()) { return; }
 		const FString T = A9Language::T(Raw);
-		const FSlateFontInfo F = FCoreStyle::GetDefaultFontStyle(Face, FMath::Max(7, FMath::RoundToInt(Size * K)));
+		const FSlateFontInfo F = A9Type::Style(Face, FMath::Max(7, FMath::RoundToInt(Size * K)));
 		const FVector2D B = M->Measure(T, F);
 		const FVector2f P(static_cast<float>(At.X - B.X * Align), static_cast<float>(At.Y - B.Y * 0.5));
 		// Parlak Dünya üstünde de okunsun: yazının altında yumuşak koyu şerit.

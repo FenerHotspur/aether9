@@ -2,7 +2,7 @@
 import unreal
 _p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
 _e=open(_p+'Tools/a9_ex_kur.py',encoding='utf-8').read();exec(_e.split("@adim('Dunya malzemeleri')")[0])
-exec(('def modeller('+_e.split('def modeller(')[1].split("@adim(")[0]).replace("if not f.endswith('.fbx'): continue","if not(f.endswith('.fbx') and f.startswith('SM_EX_Arac')): continue"))
+exec(('def modeller('+_e.split('def modeller(')[1].split("@adim(")[0]).replace("if not f.endswith('.fbx'): continue","if not(f.endswith('.fbx') and f.startswith(('SM_EX_Arac','SM_EX_Ds'))): continue"))
 def kaydet(): json.dump(R,open(P+'Saved/A9_AR_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
 G=EX
 # Toz: tekerleğin savurduğu ay tozu alta ve üste bakan yüzlere oturur; elin değdiği yerde boya kalkar. TB = tozun eriştiği yükseklik, cm.
@@ -14,15 +14,32 @@ def toz(ad,renk,metal,puruz,boya=True,tb='105.',ek='',mask=None,two=False):
     m.cik(m.h(GUR+T+'float3 c=float3(%s)*(.80+.28*n+.12*n3);%s%sc=lerp(c,c*float3(.55,.50,.44),smoothstep(.45,.8,n)*.4);return lerp(c,float3(.108,.102,.095)*(.82+.34*n4),t*.93);'%(renk,'c=lerp(c,float3(.38,.38,.37),kp);' if boya else '',ek),**g),'MP_BASE_COLOR')
     m.cik(m.h(GUR+T+'return %s*(1.-t);'%('max(%f,kp*.9)'%metal if boya else '%f'%metal),M1,**g),'MP_METALLIC');m.cik(m.h(GUR+T+'return lerp(%s,.96,t);'%puruz,M1,**g),'MP_ROUGHNESS')
     if mask: m.cik(m.h(GUR+mask,M1,**g),'MP_OPACITY_MASK')
-    m.bit()
+    m.m.set_editor_property('used_with_instanced_static_meshes',True);m.bit()
 @adim('Araba malzemeleri')
 def _():
     toz('M_EX_ArAlu','.44,.44,.43',.95,'.34+.22*n3',False);toz('M_EX_ArKrem','.50,.485,.43',0.,'.52+.16*n3');toz('M_EX_ArTuruncu','.40,.125,.024',0.,'.48+.18*n3',two=True);toz('M_EX_ArKoyu','.030,.030,.031',0.,'.55',False)
     toz('M_EX_ArKumas','.40,.375,.295',0.,'.92',False,ek='c*=.82+.30*abs(sin(lp.x*9.)*sin(lp.y*9.+lp.z*9.));');toz('M_EX_ArFolyo','.78,.47,.15',1.,'.24+.34*n3',False,ek='c*=.72+.5*n4;')
     toz('M_EX_ArBant','.42,.42,.43',.55,'.40+.2*n3',False,ek='c*=.85+.2*q.n(float3(lp.xy*3.,1.));');toz('M_EX_ArHarita','.56,.53,.43',0.,'.80',False,ek='float3 hp=lp*.16;float kt=abs(frac(q.b(hp)*9.)-.5);c=lerp(c,float3(.30,.19,.10),(1.-smoothstep(.05,.13,kt))*.6);float2 gr=abs(frac(lp.xy/4.)-.5);c=lerp(c,float3(.12,.18,.26),smoothstep(.475,.49,max(gr.x,gr.y))*.55);')
     toz('M_EX_ArTel','.36,.36,.36',.9,'.42',False,two=True,mask='float2 a=float2(uv.x+uv.y,uv.x-uv.y)/.0135;float2 d=abs(frac(a)-.5);float fw=max(fwidth(a.x),fwidth(a.y));float w=.13+fw*.35;return max(step(.5-w,max(d.x,d.y)),smoothstep(.55,.95,fw));')
+@adim('Basilmis duvar ve kapilar: eskitme')
+def _():
+    global G
+    # kırık baskı parçası (saçılan malzeme) ve yapı kabuğu; kabuğun tarifi a9_us_kur.py içindedir
+    toz('M_EX_ArBeton','.115,.110,.100',0.,'.95',False,tb='60.',ek='c*=.7+.5*n4;')
+    G='/Game/Aether9/Moonbase/';_u=open(_p+'Tools/a9_us_kur.py',encoding='utf-8').read().split("@adim('Us malzemeleri')\ndef _():\n")[1].split("    lit('M_MB_Ic'")[0]
+    import textwrap;exec(textwrap.dedent(_u),globals())
+    for ad,sc,vc in(('MI_KP_Panel_Us',dict(Kir=1.7,TozBoy=190.,TozRenk=.55,Zemin=.32,Puruz=.60),(.245,.232,.200)),('MI_KP_Gumus_Us',dict(Toz=1.,TozBoy=150.,TozRenk=.6,Zemin=.24),(.60,.60,.58))):
+        x=eal.load_asset(G+'Materials/'+ad)
+        if not x: R['hata'].append(ad);continue
+        for k,v in sc.items(): mel.set_material_instance_scalar_parameter_value(x,k,float(v))
+        mel.set_material_instance_vector_parameter_value(x,'Renk',unreal.LinearColor(*vc,1.));mel.update_material_instance(x);R.setdefault('kapi',[]).append([ad,eal.save_loaded_asset(x)])
+    G=EX
 @adim('Araba modelleri')
-def _(): modeller(KX+'Modeller/','M_','EX_')
+def _():
+    modeller(KX+'Modeller/','M_','EX_')
+    for y_ in ('/Game/Aether9/Expedition/Materials/M_EX_Koyu','/Game/Aether9/Immersion/Materials/M_IM_KabloBeyaz'):   # örneklenmiş çizilen yerler var
+        x=eal.load_asset(y_)
+        if x and not x.get_editor_property('used_with_instanced_static_meshes'): x.set_editor_property('used_with_instanced_static_meshes',True);mel.recompile_material(x);R.setdefault('bayrak',[]).append([y_,eal.save_loaded_asset(x)])
 @adim('Toprak seti ve kaya')
 def _():
     global G
