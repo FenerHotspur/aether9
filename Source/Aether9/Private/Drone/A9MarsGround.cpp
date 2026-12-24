@@ -100,14 +100,14 @@ bool AA9MarsGround::Begin()
 	// Yerleşim taslağı (Tools/a9_mus_mesh.py): pist yaşam bölümünden 150 m, reaktör 80 m uzakta. Metre.
 	struct FPlace { const TCHAR* Name; double X, Y, Yaw, R; };
 	for (const FPlace& Q : { FPlace{ TEXT("SM_MU_Kalkis"), 0, 0, 0, 0.8 }, FPlace{ TEXT("SM_MU_Ev"), 28, -13, 0, 4 }, FPlace{ TEXT("SM_MU_Tunel"), 35.75, -13, 0, 2 }, FPlace{ TEXT("SM_MU_Sera"), 27, 15, 200, 4 }, FPlace{ TEXT("SM_MU_SeraCam"), 27, 15, 200, 4 }, FPlace{ TEXT("SM_MU_Isru"), 58, -34, 160, 3 },
-		FPlace{ TEXT("SM_MU_Reaktor"), -68, -44, 0, 1.5 }, FPlace{ TEXT("SM_MU_Kule"), 46, -40, 90, 1.2 }, FPlace{ TEXT("SM_MU_Gezici"), 13, -21, 24, 2 }, FPlace{ TEXT("SM_MU_Sondaj"), -24, 25, 110, 1.4 }, FPlace{ TEXT("SM_MU_Pist"), -128, 74, 0, 9 }, FPlace{ TEXT("SM_MU_Inis"), -128, 74, 30, 9 } })
+		FPlace{ TEXT("SM_MU_Reaktor"), -68, -44, 0, 1.5 }, FPlace{ TEXT("SM_MU_Kule"), 46, -40, 90, 1.2 }, FPlace{ TEXT("SM_MU_Gezici"), 13, -21, 24, 2 }, FPlace{ TEXT("SM_MU_Sondaj"), -24, 25, 110, 1.4 }, FPlace{ TEXT("SM_MU_Pist"), -128, 74, 0, 9 }, FPlace{ TEXT("SM_MU_Mhlv"), -128, 74, 30, 9 } })
 	{
 		UStaticMeshComponent* C = Put(Q.Name, !FString(Q.Name).EndsWith(TEXT("Cam")));
 		if (!C) { continue; }
 		// Ayaklar havada kalmasın: tabanın çevresindeki en yüksek noktaya oturur.
 		double Z = OnGround(Q.X * 100.0, Q.Y * 100.0).Z;
 		for (int32 q = 0; q < 8; ++q) { const double A = q * UE_PI / 4.0, G = OnGround((Q.X + FMath::Cos(A) * Q.R) * 100.0, (Q.Y + FMath::Sin(A) * Q.R) * 100.0).Z; Z = Q.R > 3.0 ? FMath::Max(Z, G) : FMath::Lerp(Z, G, 0.12); }
-		C->SetWorldLocationAndRotation(FVector(GetActorLocation().X + Q.X * 100.0, GetActorLocation().Y + Q.Y * 100.0, Z + (FCString::Strcmp(Q.Name, TEXT("SM_MU_Inis")) == 0 ? 6.0 : 0.0)), FRotator(0.0, Q.Yaw, 0.0));
+		C->SetWorldLocationAndRotation(FVector(GetActorLocation().X + Q.X * 100.0, GetActorLocation().Y + Q.Y * 100.0, Z + (FCString::Strcmp(Q.Name, TEXT("SM_MU_Mhlv")) == 0 ? 6.0 : 0.0)), FRotator(0.0, Q.Yaw, 0.0));
 		C->SetCastShadow(!FString(Q.Name).EndsWith(TEXT("Cam")));
 		Town.Add(C);
 	}
