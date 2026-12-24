@@ -61,7 +61,7 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 	{
 		UPointLightComponent* L = NewObject<UPointLightComponent>(this);
 		L->SetMobility(EComponentMobility::Movable);
-		L->SetupAttachment(i == 3 ? static_cast<USceneComponent*>(WalkParts[1]) : Site.Get());
+		L->SetupAttachment(i == 3 ? static_cast<USceneComponent*>(WalkParts[1].Get()) : static_cast<USceneComponent*>(Site.Get()));
 		L->SetRelativeLocation(i == 3 ? FVector(30.0, -30.0, 215.0) : Lamp[i] * 100.0);
 		L->SetIntensityUnits(ELightUnits::Candelas);
 		L->SetIntensity(i >= 6 ? 62000.f : (i == 3 ? 30000.f : 90000.f));
@@ -146,8 +146,8 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	WalkStep += static_cast<float>(Moved);
 	if (WalkStep > 0.74f) { WalkStep = 0.f; PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Izgara_%d"), FMath::RandRange(1, 4)), 0.42f, FMath::FRandRange(0.86f, 1.06f)); }
 
-	const FVector2D Arm = ToArm(WalkAt);
-	if (LiftSide > 0 && FMath::Abs(Arm.X - HatchS) < 0.62 && Arm.Y * HatchSide > 0.92) { Leave(); return; }
+	const FVector2D Spot = ToArm(WalkAt);
+	if (LiftSide > 0 && FMath::Abs(Spot.X - HatchS) < 0.62 && Spot.Y * HatchSide > 0.92) { Leave(); return; }
 
 	// Göz: adımla iner kalkar, asansörde halat titrer.
 	const float Bob = FMath::Sin(WalkStep / 0.74f * UE_PI) * 0.022f * FMath::Min(static_cast<float>(WalkSpeed.Size2D()) / 1.5f, 1.f), Hum = static_cast<float>(LiftV / LiftSpeed);
