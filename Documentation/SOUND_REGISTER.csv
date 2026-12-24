@@ -326,3 +326,16 @@ Mars/Ses/SW_DR_Itici.wav,3.0,32000,1,-1.9,-13.5,0,Tools/a9_drone_ses.py,yes
 Mars/Ses/SW_DR_Pervane.wav,3.0,32000,1,-1.9,-10.5,0,Tools/a9_drone_ses.py,yes
 Station/Ses/SW_IS_Hava.wav,10.0,48000,1,-14.0,-26.9,0,Tools/a9_ex_ses.py,yes
 Station/Ses/SW_IS_Pompa.wav,7.0,48000,1,-9.0,-19.1,0,Tools/a9_ex_ses.py,yes
+08_Ses/Expedition/SW_EX_Takirti.wav,9.0,48000,1,-5.0,-29.3,0,Tools/a9_ks_ses.py,yes
+08_Ses/Expedition/SW_EX_Hava.wav,12.0,48000,1,-2.0,-15.6,0,Tools/a9_ks_ses.py,yes
+08_Ses/Expedition/SW_EX_Buhar.wav,9.0,48000,1,-10.0,-24.3,0,Tools/a9_ks_ses.py,yes
+08_Ses/Expedition/SW_EX_Metal_1.wav,2.6,48000,1,-6.0,-19.1,0,Tools/a9_ks_ses.py,indirect
+08_Ses/Expedition/SW_EX_Metal_2.wav,1.9,48000,1,-6.0,-18.6,0,Tools/a9_ks_ses.py,indirect
+08_Ses/Expedition/SW_EX_Metal_3.wav,3.1,48000,1,-6.0,-19.2,0,Tools/a9_ks_ses.py,indirect
+08_Ses/Expedition/SW_EX_Yaylanma.wav,6.0,48000,1,-3.0,-15.4,0,Tools/a9_ks_ses.py,yes
+08_Ses/Expedition/SW_EX_Izgara_1.wav,0.6,48000,1,-8.0,-30.3,0,Tools/a9_ks_ses.py,indirect
+08_Ses/Expedition/SW_EX_Izgara_2.wav,0.6,48000,1,-8.0,-28.2,0,Tools/a9_ks_ses.py,indirect
+08_Ses/Expedition/SW_EX_Izgara_3.wav,0.6,48000,1,-8.0,-29.1,0,Tools/a9_ks_ses.py,indirect
+08_Ses/Expedition/SW_EX_Izgara_4.wav,0.6,48000,1,-8.0,-30.7,0,Tools/a9_ks_ses.py,indirect
+08_Ses/Expedition/SW_EX_Asansor.wav,7.0,48000,1,-7.0,-14.9,0,Tools/a9_ks_ses.py,yes
+08_Ses/Expedition/SW_EX_Kafes.wav,1.5,48000,1,-4.0,-21.7,0,Tools/a9_ks_ses.py,yes

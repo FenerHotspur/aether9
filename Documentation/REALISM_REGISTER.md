@@ -145,3 +145,11 @@ Every row marked wrong or decorative is work, not a feature.
 **Reference.** Owner's asset pack (`Kaynak_Varliklar/Paket/Belge`): recipes, machines and crops.
 **Limits.** Game values, not measurements: growth in 36 to 480 hours (real lettuce needs about 30 days, potatoes 90 to 120), one plant bed uses a tenth of its water because the dryer returns the rest, 1.8 kg of food for one person and day. The oxygen recipe uses 3.5 kWh for each kg of water; splitting water needs at least about 4.4 kWh, so this number of the pack is too low and is marked for the owner's decision.
 **Tests.** `A9Prod::SelfTest`.
+
+## Launch: body, eyes and consciousness (24 December 2026)
+**Reference.** Saturn V flight: strongest buffeting between the speed of sound and maximum dynamic pressure; fore and aft oscillation near 5 Hz late in the first stage (Apollo 6). Launch heart rates of the Apollo 11 crew 88 to 110 beats per minute (NASA). Lift of the Mobile Launcher 600 feet a minute, 3.05 m/s. Written from general knowledge of these flights, sources still to be linked.
+**Model.** Shaking is driven by the flight simulation: thrust, dynamic pressure, Mach number, propellant left, G. The head is a spring pushed back by G, so engine cut-off throws it forward. Blurred sight follows the shaking. On the pad the sound arrives after the light, distance divided by 343 m/s. Ice falls with 9.81 m/s2.
+**Consciousness.** A normal launch never causes a blackout: the crew lies on its back and about 4 G is tolerated. Blackout only when more than 9 G is held, or when the rocket breaks up.
+**Chosen, not measured.** Size of the shaking, 9 G limit and the time at higher G, lamp dips (at most three a second, for people sensitive to flashes), start of the ice, strength of vapour.
+**Limits.** The dawn is fixed: every launch starts before sunrise. Vapour are cards, not a fluid simulation. The Prandtl-Glauert cone always appears below 12 km; in reality it needs humid air.
+**Tests.** Not run yet in a package.

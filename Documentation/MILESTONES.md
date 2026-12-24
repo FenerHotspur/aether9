@@ -7,9 +7,9 @@ One entry for each milestone: what changed, which files, tests, performance, rem
 | # | Deficiency | Evidence | State |
 |---|---|---|---|
 | 1 | Crash when the first mission card is drawn | Two of two self-test runs in the editor, access violation in SlateRHIRenderer | Fixed: zero-length line guard. Editor self-test 184 passed, 0 failed, in four runs |
-| 2 | Station uses 530 MB of textures and targets, limit 450 | `a9.Bench` | Open. Code that drops unused view pictures was written, but in the station scene it saved nothing (360 MB of textures before and after, editor): near Earth the pictures are in use. A streaming pool of 280 MB was tried too: 352 MB stayed in memory, so that setting is not a solution. Next: the large non-streaming Moon maps |
+| 2 | Station uses 546 MB (v34) of textures and targets, limit 450 | `a9.Bench` | Open. Code that drops unused view pictures was written, but in the station scene it saved nothing (360 MB of textures before and after, editor): near Earth the pictures are in use. A streaming pool of 280 MB was tried too: 352 MB stayed in memory, so that setting is not a solution. Next: the large non-streaming Moon maps |
 | 3 | Short stalls: lowest frame 20.8 FPS in the station, 21.7 in the ship | `a9.Bench` | Open. The bench now lists the longest frames with their cause (game, draw, GPU, garbage collection). None above 28 ms in the editor in the station |
-| 4 | FSR was in the package but never loaded | Log: optional plugin ignored | Fixed in the project file, seen in the editor log, package test pending |
+| 4 | FSR was in the package but never loaded | Log: optional plugin ignored | Fixed and measured in the package v34. Result: FSR 4.1 is slower than our own method on this card, so it stays off (table below) |
 | 5 | Cups and chess pieces could be held but did not move | No collision shape on the models | Fixed and seen in the game |
 | 6 | Four models of the asset list have the Nanite flag on (oxygen maker, metal press, ice melter, water filter), as the list asks; twelve older models have it too | Import report, asset audit | The renderer switch is off, so it costs disk space only. The older twelve: open |
 | 7 | Moon surface looks soft near the ground in some views | Owner's pictures | Open |
@@ -18,5 +18,15 @@ One entry for each milestone: what changed, which files, tests, performance, rem
 **Improved.** Walkable workshop, water and garden floor with machines that use real stock, power and wear. ARES cockpit and ITV-01 bridge modelled from the owner's pictures, with live values. Things that can be held, thrown and shaken. Eighteen kinds of mission moment, each with its own form and sound. Rules and model of the Mars ascent vehicle.
 **Files.** `Source/Aether9/*/Production`, `*/Presentation`, `*/Environment/A9Touch*`, `*/Itv/A9ItvDesk.cpp`, `*/Mars/A9MarsAscent*`, `Tools/a9_wr_*`, `a9_pk_*`, `a9_mc_*`, `a9_iv_*`, `a9_bt_*`.
 **Tests.** Compiled in Unreal. Seen in the running editor game: workshop, ARES cockpit, bridge, cup, radio, cards. Self-test of the new build in the editor: 184 passed, 0 failed.
-**Performance.** Not measured yet for the new rooms in a package.
+**Performance.** Package v34, RX 560X, 1920x1080, 30 s each, window without focus. Average / 1 % low / lowest FPS, GPU ms: menu 60.0 / 59.7 / 48.2, 1.57. Orbit 72.6 / 53.5 / 40.5, 11.66. Descent 56.3 / 49.3 / 38.1, 15.68. Surface 62.7 / 57.4 / 54.9, 13.81. Base 69.6 / 64.4 / 56.4, 12.26. Cruise 72.8 / 67.2 / 63.3, 11.44. Station outside 79.6 / 70.6 / 57.4, 10.12. Station inside 86.6 / 73.7 / 61.5, 9.30. Mars 73.7 / 66.5 / 62.7, 11.28. Archive 60.0 / 50.5 / 39.0, 14.37. Textures and targets 318 to 425 MB, except the station: 546 MB.
+
+| Method (GPU ms) | Descent | Base | Ship | Dust | Mars |
+|---|---|---|---|---|---|
+| Own (TAA) 80 %, default | 14.66 | 12.52 | 9.31 | 10.55 | 11.39 |
+| Own (TAA) 67 % | 11.56 | 10.46 | 7.34 | 8.43 | 8.81 |
+| AMD FSR 67 % | 17.32 | 16.17 | 12.89 | 13.93 | 14.21 |
+| AMD FSR 59 % | 14.85 | 14.25 | 11.24 | 12.03 | 12.23 |
+| Unreal TSR 67 % | 19.05 | 17.60 | 14.31 | 15.52 | 15.95 |
+
+Reading: on this card FSR costs about 4 to 6 ms more than our own method at the same picture size.
 **Next.** 1, then package v34 with measurements, then 2 and 3.
