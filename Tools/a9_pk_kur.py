@@ -26,7 +26,7 @@ def _():
     for q,v in dict(srgb=False,compression_settings=TC.TC_BC7,max_texture_size=2048,mip_gen_settings=unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): PN.set_editor_property(q,v)
     eal.save_loaded_asset(PN);T['Yansima']=PN;MSK=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS;NRM=unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL
     for ad,boru in(('M_A9_Trim_Metal',0),('M_A9_Pipe_ColorCoded',1)):
-        m=Mat(ad,KL,tangent_space_normal=False);a=m.n('TextureSample',texture=T['Atlas']);lp=m.n('LocalPosition');vn=m.n('VertexNormalWS');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');ao=m.n('TextureCoordinate',coordinate_index=1)
+        m=Mat(ad,KL,tangent_space_normal=False);a=m.n('TextureSample',texture=T['Atlas']);lp=m.n('LocalPosition');vn=m.n('VertexNormalWS');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');ao=m.h('return float3(a.x,1.-a.y,0.);',a=m.n('TextureCoordinate',coordinate_index=1))
         # aşınma: R kir, G çizik/pürüz, B boya kalkması; büyük ve küçük ölçek. UV1: u kapanma, v 0 = pahlı kenar
         w=ornek(m,T['Yipranma_ORM'],'90.',lp,vn,lin=MSK);w2=ornek(m,T['Yipranma_ORM'],'26.',lp,vn,lin=MSK,kay='11.');nm=ornek(m,T['Yipranma_N'],'90.',lp,vn,lin=NRM);nm2=ornek(m,T['Yipranma_N'],'26.',lp,vn,lin=NRM,kay='11.')
         # sahibin yüzeyleri: BOYA -> eski boya, CELIK/FIRCA/ALU -> fırçalı alüminyum. sec: x boya, y metal

@@ -12,7 +12,7 @@ def ornek(m,t,ol,lp,vn,ad='W',lin=True,kay='0.'):         # baskın eksenden bir
     return m.h(EK+'return W.SampleGrad(View.MaterialTextureBilinearWrapedSampler,(uv+%s)/%s,gx/%s,gy/%s);'%(kay,ol,ol,ol),unreal.CustomMaterialOutputType.CMOT_FLOAT4,lp=lp,nw=vn,W=o)
 def normal(m,vn,**ka):                                     # ka: ad=(düğüm, güç); rg = normal
     kod=''.join('t+=(%s.rg*2.-1.)*%s;'%(k,g) for k,(_,g) in ka.items())
-    return m.h('float2 t=0;'+kod+'t.y=-t.y;float3 n=normalize(nw),b=abs(n);float3 d=b.x>b.y&&b.x>b.z?float3(0.,t.x,t.y):b.y>b.z?float3(t.x,0.,t.y):float3(t.x,t.y,0.);return normalize(n+d);',nw=vn,**{k:v for k,(v,_) in ka.items()})
+    return m.h('float2 t=0;'+kod+'t.y=-t.y;float3 n=normalize(nw),bb=abs(n);float3 d=bb.x>bb.y&&bb.x>bb.z?float3(0.,t.x,t.y):bb.y>bb.z?float3(t.x,0.,t.y):float3(t.x,t.y,0.);return normalize(n+d);',nw=vn,**{k:v for k,(v,_) in ka.items()})
 
 def yuzey_doku(n,mx=2048):                                 # Kaynak_Varliklar/Yuzey/Doku (Tools/a9_yuzey.py) -> Production/Surface
     W=unreal.TextureAddress

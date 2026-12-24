@@ -16,7 +16,7 @@ def _():
     eal.save_loaded_asset(t);T['KG']=t
 @adim('Malzemeler')
 def _():
-    m=Mat('M_A9_WR_Kabuk',KL,tangent_space_normal=False);a=m.n('TextureSample',texture=T['Atlas']);u0=m.n('TextureCoordinate');lp=m.n('LocalPosition');vn=m.n('VertexNormalWS');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');u1=m.n('TextureCoordinate',coordinate_index=1);ao=m.n('TextureCoordinate',coordinate_index=2);guc=m.sp('Guc',1.)
+    m=Mat('M_A9_WR_Kabuk',KL,tangent_space_normal=False);a=m.n('TextureSample',texture=T['Atlas']);u0=m.n('TextureCoordinate');lp=m.n('LocalPosition');vn=m.n('VertexNormalWS');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');u1=m.n('TextureCoordinate',coordinate_index=1);ao=m.h('return float3(a.x,1.-a.y,0.);',a=m.n('TextureCoordinate',coordinate_index=2));guc=m.sp('Guc',1.)
     l=m.n('TextureSample',texture=T['Isik'],sampler_type=SLC);mel.connect_material_expressions(u1,'',l,'UVs')
     F4=unreal.CustomMaterialOutputType.CMOT_FLOAT4
     w=ornek(m,T['Y'],'140.',lp,vn,lin=MSK);w2=ornek(m,T['Y'],'31.',lp,vn,lin=MSK,kay='7.');wb=ornek(m,T['Y'],'520.',lp,vn,lin=MSK,kay='60.');nm=ornek(m,T['YN'],'31.',lp,vn,lin=NRM,kay='7.')
@@ -38,7 +38,7 @@ def _():
     m=Mat('M_A9_WR_Lamba',KL,shading_model=UL);m.cik(m.h('float3 r=u.x<.2?float3(.035,.034,.032):u.x<.4?float3(1.,.78,.52)*2.6:u.x<.6?float3(1.,.91,.80)*2.6:float3(.80,.93,1.)*2.6;return r*lerp(.02,1.,guc)'+PE+';',u=m.n('TextureCoordinate'),guc=m.sp('Guc',1.)),'MP_EMISSIVE_COLOR');m.bit()
     # kâğıt ve etiket: ışığı köşelerde (UV1 = R,G  UV2.x = B); kir: altındaki yüzeyi karartır (çarpan), ışık istemez
     m=Mat('M_A9_WR_Kagit',KL,shading_model=UL,blend_mode=unreal.BlendMode.BLEND_MASKED,two_sided=True);a=m.n('TextureSample',texture=T['KG']);m.cik(a,'MP_OPACITY_MASK','A')
-    m.cik(m.h('return c*float3(q.x,q.y,w.x)*1.643*lerp(.05,1.,guc)'+PE+';',c=a,q=m.n('TextureCoordinate',coordinate_index=1),w=m.n('TextureCoordinate',coordinate_index=2),guc=m.sp('Guc',1.)),'MP_EMISSIVE_COLOR');m.bit()
+    m.cik(m.h('return c*float3(q.x,1.-q.y,w.x)*1.643*lerp(.05,1.,guc)'+PE+';',c=a,q=m.n('TextureCoordinate',coordinate_index=1),w=m.n('TextureCoordinate',coordinate_index=2),guc=m.sp('Guc',1.)),'MP_EMISSIVE_COLOR');m.bit()
     m=Mat('M_A9_WR_Kir',KL,shading_model=UL,blend_mode=unreal.BlendMode.BLEND_MODULATE);a=m.n('TextureSample',texture=T['KG']);m.cik(m.h('return lerp(1.,c,al*.86);',c=a,al=(a,'A')),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Modeller')
 def _():

@@ -3,7 +3,7 @@ KG=json.load(open(K+'kagit.json'));_Z=(0,0,1)
 class Ince:
     def __init__(s): s.v=[];s.f=[];s.u=[]
     def koy(s,ad,c,yon,w,egri=0,ust=_Z,kiv=0.,yuk=.5,n=5):   # w: genişlik cm; kiv: alt köşenin duvardan ayrılması cm
-        x,y,a,b=KG[ad];h=w*b/a;d=V(yon).normalized();s.__dict__.setdefault('d0',d);t=M.Rotation(math.radians(egri),3,d)@V(ust);t=(t-d*t.dot(d)).normalized();r=t.cross(d);i0=len(s.v)
+        x,y,a,b=KG[ad];h=w*b/a;d=V(yon).normalized();s.__dict__.setdefault('d0',d);t=M.Rotation(math.radians(egri),3,d)@V(ust);t=(t-d*t.dot(d)).normalized();r=d.cross(t);i0=len(s.v)
         for j in range(n+1):
             for i in range(n+1): p,q=i/n,j/n;s.v.append(V(c)+r*((p-.5)*w)+t*((.5-q)*h)+d*(yuk+kiv*(q**3)*(.4+.6*p)));s.u.append(((x+p*a)/2048,1-(y+q*b)/2048))
         for j in range(n):
