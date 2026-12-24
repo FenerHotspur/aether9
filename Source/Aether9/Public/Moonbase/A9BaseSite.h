@@ -145,6 +145,8 @@ private:
 	UStaticMeshComponent* HomeProp(int32 I, const TCHAR* Name);
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HomeProps;
 	TArray<FString> HomePropName;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Locker;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Helmets;
 	/** Ayakların altındaki yumuşak gölge: kişi başına iki. */
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HomeShade;
 public:

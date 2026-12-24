@@ -153,7 +153,7 @@ def modul_hab():
     masa(.6, 0, 1.5, 1.0); [tabure(*q) for q in ((.6, .85), (.6, -.85), (-.5, 0), (1.75, .1))]
     k((.75, .15, ZF+.80), (.22, .3, .05), 'EX_Beyaz'); k((.35, -.2, ZF+.83), (.10, .10, .12), TU)
     k((.2, 3.95, ZF+.45), (2.6, .62, .90), 'EX_Beyaz'); k((.2, 3.95, ZF+.92), (2.64, .66, .04), KO); k((.2, 4.2, ZF+1.65), (2.4, .34, .55), 'EX_Beyaz'); k((-.4, 3.63, ZF+.55), (.5, .02, .4), EK)   # mutfak
-    raf(1.6, -3.85, pi/2, 1.8); konsol(3.3, -2.6, -.72+pi, 2); k((3.35, 2.7, ZF+1.0), (.5, .9, 2.0), 'EX_Beyaz', rz=.68)   # giysi dolabı
+    raf(1.6, -3.85, pi/2, 1.8); konsol(3.3, -2.6, -.72+pi, 2)      # giysi dolabı artık sahibin tasarladığı dolaptır (SM_AL_Dolap, A9BaseLife.cpp)
     for a in range(6): b = 2*pi*a/6+.3; lamba(3.0*C(b), 3.0*S(b), 3.92, .8, b+pi/2)
     yaz('SM_MB_HAB_Modul')
 def modul_sci():

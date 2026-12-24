@@ -26,7 +26,7 @@ namespace
 	TAutoConsoleVariable<float> CVarHomeHour(TEXT("a9.UsSaat"), -1.f, TEXT("Üs günü sınaması: 0-24, -1 = üssün saati"));
 	TAutoConsoleVariable<int32> CVarHomeBody(TEXT("a9.UsBeden"), 0, TEXT("Yalnız sınama: 1 = üssün kendi insanı yerine gemi ekibinin bedenleri, 2 = ayrıca oyuncu uzakta da kapı oynar"));
 	constexpr int32 Hab = static_cast<int32>(EA9Building::Habitat);
-	constexpr double Deck0 = 30.0, Tunnel = 230.0, FootOut = 9.0;      // cm: döşeme, hava kilidi, ayak aralığının yarısı
+	constexpr double Deck0 = 30.0, Tunnel = 230.0, FootOut = 9.0, HelmetUp = 2.1;      // cm: döşeme, hava kilidi, ayak aralığının yarısı
 	const FVector Nil = FVector::ZeroVector;
 
 	enum class EDo : uint8 { Panel, Stir, Eat, Drink, Read, Write, Wipe, Hold, Gaze, Stretch, Sleep };
@@ -60,7 +60,7 @@ namespace
 			{ TEXT("read"), FVector(-50, 0, 0), FVector(-92, 48, 0), 0.0, EDo::Read, Nil, Nil, Nil, TEXT("K_Defter"), 0, Own, 40.f, 75.f, 1.9f, 46.0 },
 			{ TEXT("letters"), FVector(60, 85, 0), FVector(112, 118, 0), -90.0, EDo::Write, Nil, Nil, Nil, TEXT("K_Defter"), 0, Own, 35.f, 70.f, 1.6f, 46.0 },
 			{ TEXT("stores"), FVector(160, 306, 0), Nil, 90.0, EDo::Write, Nil, Nil, FVector(160, 385, 95), TEXT("Tablet"), 0, Own | Meal, 20.f, 34.f, 1.0f, 0.0 },
-			{ TEXT("locker"), FVector(276, -222, 0), Nil, -38.9, EDo::Hold, FVector(304, -259, 128), FVector(322, -237, 106), FVector(335, -270, 120), nullptr, 0, Own, 16.f, 28.f, 1.1f, 0.0 },
+			{ TEXT("locker"), FVector(282, -229, 0), Nil, -39.0, EDo::Hold, FVector(315, -274, 118), FVector(333, -252, 104), FVector(340, -276, 110), nullptr, 0, Own, 16.f, 28.f, 1.1f, 0.0 },
 			{ TEXT("skylight"), FVector(-130, 176, 0), Nil, -52.0, EDo::Gaze, Nil, Nil, FVector(0, 0, 520), nullptr, 0, Own, 18.f, 40.f, 1.3f, 0.0 },
 			{ TEXT("stretch"), FVector(-150, -186, 0), Nil, 40.0, EDo::Stretch, Nil, Nil, FVector(300, 80, 190), nullptr, 0, Own, 12.f, 22.f, 0.8f, 0.0 },
 			{ TEXT("wipe_table"), FVector(-2, -92, 0), Nil, 90.0, EDo::Wipe, FVector(-12, -46, 78), FVector(20, -26, 78), FVector(20, -20, 74), TEXT("#bez"), 1, Meal, 14.f, 24.f, 0.9f, 0.0 },
@@ -235,6 +235,21 @@ void AA9BaseSite::TickHome(float Dt)
 	const FVector Eyes = PC && PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraLocation() : Who->GetActorLocation();
 	const FVector Step = T.TransformPosition(FVector(Door + 215.0, 0.0, 0.0)), Inside = T.TransformPosition(FVector(Mid, 0.0, Deck0));
 	const double ToRoom = T.Rotator().Yaw + 180.0;
+	// Giysi dolabı: evde olanın kaskı kendi gözünün üstünde durur. Dolaba bakan kimin içeride olduğunu bilir.
+	if (!Locker)
+	{
+		const FTransform Stand = FTransform(FRotator(0.0, -39.0, 0.0), FVector(340.0, -276.0, Deck0)) * T;
+		Locker = FaultPart(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Dolap.SM_AL_Dolap"));
+		Locker->SetWorldTransform(Stand);
+		static const double Bay[3] = { 1.0, -50.0, 50.0 };      // ENG ortada, CMD solda, SCI sağda
+		for (int32 k = 0; k < 3; ++k)
+		{
+			UStaticMeshComponent* C = FaultPart(TEXT("/Game/Aether9/Moonbase/Crew/Meshes/SM_MR_Kask.SM_MR_Kask"));
+			C->SetWorldTransform(FTransform(FRotator(0.0, 172.0 + 9.0 * k, 0.0), FVector(-2.0, Bay[k], 171.0 + HelmetUp)) * Stand);
+			C->SetVisibility(false);
+			Helmets.Add(C);
+		}
+	}
 	for (int32 i = 0; i < 3; ++i)
 	{
 		FHome& M = Homes[i];
@@ -336,6 +351,7 @@ void AA9BaseSite::TickHome(float Dt)
 			break;
 		}
 		const bool bIndoor = M.Stage == EHome::WalkIn || M.Stage == EHome::In || M.Stage == EHome::ToLock || M.Stage == EHome::SwapOut;
+		if (Helmets.IsValidIndex(i)) { Helmets[i]->SetVisibility(M.Stage == EHome::In || (M.Stage == EHome::WalkIn && M.T > 6.f)); }
 		if (!bIndoor || !IsValid(M.Body)) { if (HomeProps.IsValidIndex(i) && HomeProps[i]) { HomeProps[i]->SetVisibility(false); } for (int32 s = 0; s < 2; ++s) { if (HomeShade.IsValidIndex(i * 2 + s)) { HomeShade[i * 2 + s]->SetVisibility(false); } } continue; }
 		// Kapalı kapının arkasında kimse çizilmez: oyuncu içeride, kilitte ya da açık iç kapağa yakınsa görünür. Yürüyüş yine de sürer.
 		const bool bShow = bYouIn || bYouLock || FVector2D(Local(Hab, Eyes)).Size() < 470.0 || InOpen[Hab] > 0.f;
