@@ -112,10 +112,30 @@ def eksen(X):
     for a, b in EK:
         d = b-a; t = np.clip(((X-a)@d)/(d@d), 0, 1); v = X-(a+t[:, None]*d); r = np.linalg.norm(v, axis=1); s = r < en; en[s] = r[s]; yon[s] = v[s]
     return yon, en
-y_, r_ = eksen(X); N = np.where(((N*y_).sum(1) < 0)[:, None], -N, N)
+y_, r_ = eksen(X)
+gv_ = (np.abs(X[:, 0]) < abs(J['upperarm_l'][0])+1) & (X[:, 2] < J['upperarm_l'][2]-4) & (X[:, 2] > J['pelvis'][2]); y_[gv_] = (X[gv_]-J['spine_03'])*[1, 1, 0]  # koltuk altı: en yakın kemik kol olsa da yüzey gövdenindir
+N = np.where(((N*y_).sum(1) < 0)[:, None], -N, N)
+# başka bir katın altında kalan noktalar (astar, kumaşın altındaki ten, kıvrım içi) atılır: yüzeyde top ve çukur yapıyorlardı
+def ortulu(X, N):
+    ag_ = cKDTree(X); o = np.zeros(len(X), bool)
+    for h in (1.0, 1.7, 2.6, 3.6): o |= ag_.query(X+N*h, distance_upper_bound=.42)[0] < .42
+    return o
+o_ = ortulu(X, N) & (X[:, 2] < J['neck_01'][2]-5); print('örtülü', int(o_.sum()), '/', len(X)); X, N = X[~o_], N[~o_]
+ag_ = cKDTree(X).query(X, k=24)[1]; iyi = ((N[ag_].mean(1)*N).sum(1) > .3) | (X[:, 2] > J['neck_01'][2]-5); print('komşuya ters', int((~iyi).sum())); X, N = X[iyi], N[iyi]
 pc = o3d.geometry.PointCloud(o3d.utility.Vector3dVector(X)); pc.normals = o3d.utility.Vector3dVector(N)
 g, yog = o3d.geometry.TriangleMesh.create_from_point_cloud_poisson(pc, depth=8, scale=1.05)
-g = g.filter_smooth_taubin(30); g.compute_vertex_normals(); P, n = np.asarray(g.vertices).copy(), np.asarray(g.vertex_normals).copy()
+g = g.filter_smooth_taubin(30)
+def kabarcik(g):
+    """Poisson yüzeyinin gövdede bıraktığı top ve çukurlar: ağır yumuşatmadan 6 mm'den çok ayrılan bölge yumuşak yüzeye çekilir"""
+    P0 = np.asarray(g.vertices).copy(); S = np.asarray(g.filter_smooth_laplacian(120, .5).vertices); d = np.linalg.norm(P0-S, axis=1)
+    m = (d > .6) & (np.abs(P0[:, 0]) < abs(J['upperarm_l'][0])*.80) & (P0[:, 2] > J['pelvis'][2]+2) & (P0[:, 2] < J['spine_05'][2]-2); w = m.astype(float); T0 = np.asarray(g.triangles)
+    for _ in range(10):
+        y = np.zeros(len(w)); say = np.zeros(len(w))
+        for a_, b_ in ((0, 1), (1, 2), (2, 0)): np.add.at(y, T0[:, a_], w[T0[:, b_]]); np.add.at(y, T0[:, b_], w[T0[:, a_]]); np.add.at(say, T0[:, a_], 1); np.add.at(say, T0[:, b_], 1)
+        w = np.maximum(m, y/np.maximum(say, 1))
+    zz = P0[:, 2]; w = np.maximum(w, np.clip((zz-J['calf_l'][2]-3)/7, 0, 1)*np.clip((J['pelvis'][2]+14-zz)/7, 0, 1)*(np.linalg.norm(P0-J['hand_l'], axis=1) > 16)*(np.linalg.norm(P0-J['hand_r'], axis=1) > 16))  # şort ve tişört eteğinin basamağı tulumda olmaz
+    print('kabarcık', int(m.sum()), 'nokta'); g.vertices = o3d.utility.Vector3dVector(P0*(1-w[:, None])+S*w[:, None]); return g
+g = kabarcik(g); g.compute_vertex_normals(); P, n = np.asarray(g.vertices).copy(), np.asarray(g.vertex_normals).copy()
 agac = cKDTree(bed['P'])
 def tara(P, k=5):
     """en yakın kaynak köşelerden kemik ağırlığı"""
@@ -134,7 +154,8 @@ def bol(P):
     return r
 def sis(P):
     kol = np.minimum(np.linalg.norm(P-J['hand_l'], axis=1), np.linalg.norm(P-J['hand_r'], axis=1)); y = .55+.45*np.clip((P[:, 2]-J['calf_l'][2])/25, 0, 1)*np.clip((J['spine_05'][2]-P[:, 2])/12, .1, 1); y = np.where(P[:, 2] < J['foot_l'][2]+4, .35, y); return y*np.clip(kol/9, .45, 1)
-P = P+n*sis(P)[:, None]
+KS = 1-np.exp(-((P[:, 0]/11)**2+((P[:, 2]-J['pelvis'][2]+12)/9)**2)**2)  # kasıkta iki bacağın kumaşı birbirine girmesin
+P = P+n*(sis(P)*(.25+.75*KS))[:, None]
 # kumaş bolluğu: eklemlerde yumuşak kıvrımlar
 rg = np.random.default_rng(5)
 def gurultu(P, f, tohum):
@@ -145,7 +166,7 @@ def kivrim(P):
     e = np.zeros(len(P))
     for b, r in (('lowerarm_l', 9), ('lowerarm_r', 9), ('calf_l', 11), ('calf_r', 11), ('thigh_l', 13), ('thigh_r', 13), ('spine_01', 13), ('foot_l', 10), ('foot_r', 10), ('upperarm_l', 9), ('upperarm_r', 9)): e = np.maximum(e, np.exp(-(np.linalg.norm(P-J[b], axis=1)/r)**2))
     return e*np.sin(P[:, 2]*1.25+gurultu(P, .22, 3)*3.2)*.5+gurultu(P, .33, 4)*.35
-P += n*(kivrim(P)*.55*(P[:, 2] > J['foot_l'][2]+3))[:, None]
+P += n*(KS*kivrim(P)*.55*(P[:, 2] > J['foot_l'][2]+3))[:, None]
 # yaka boyna oturur
 SZ_ = J['neck_01'][2]; YP = yuz['P'][np.abs(yuz['P'][:, 2]-SZ_-2.5) < 1.2]; BM = YP[:, :2].mean(0) if len(YP) else J['neck_01'][:2]; BR = np.percentile(np.linalg.norm(YP[:, :2]-BM, axis=1), 90)+1.1 if len(YP) else 8.
 t_ = np.clip((P[:, 2]-SZ_+4.5)/5.5, 0, 1); t_ = t_*t_*(3-2*t_)*(np.linalg.norm(P[:, :2]-BM, axis=1) < 17); rr = np.linalg.norm(P[:, :2]-BM, axis=1); hedef = np.minimum(rr, BR+np.clip(SZ_+1-P[:, 2], 0, 9)*1.9); P[:, :2] = BM+(P[:, :2]-BM)*(((1-t_)*rr+t_*hedef)/np.maximum(rr, 1e-6))[:, None]
