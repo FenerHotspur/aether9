@@ -18,3 +18,5 @@ for yy in range(z-104,z+148):
     k=np.flatnonzero(m[yy]);a,c=k[0],k[-1];t=np.linspace(0,1,c-a+1)[:,None];g[yy,a:c+1]=o[yy,a-14:a-2].mean(0)*(1-t)+o[yy,c+2:c+14].mean(0)*t
 g=np.where(m[...,None]>0,cv2.blur(g,(1,25))+cv2.GaussianBlur(r.normal(0,1,(H,W)).astype(np.float32),(0,0),2.5)[...,None]*9,g);ms=cv2.GaussianBlur(m,(0,0),4)[...,None];o=np.clip(g*ms+o*(1-ms),0,255).astype(np.uint8)
 o[:92,:86]=o[:92,692:778][:,::-1];kaydet('Kapi',[(o,0,0)])
+# Kapının sol üst köşesindeki yama: sağ üst köşenin aynası
+_p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../Kaynak_Varliklar/Alet/Doku/T_AL_Kapi.png');_i=cv2.imread(_p,-1);_a=_i[:100,630:726][:,::-1].copy();_w=np.ones((100,96),np.float32);_w[-10:]*=np.linspace(1,0,10)[:,None];_w[:,-10:]*=np.linspace(1,0,10)[None];_w=_w[...,None];_i[:100,:96]=(_a*_w+_i[:100,:96]*(1-_w)).astype(np.uint8);cv2.imwrite(_p,_i)

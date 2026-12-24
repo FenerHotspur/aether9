@@ -222,7 +222,7 @@ if not ON:   # PISIR
         else:
             bmesh.ops.recalc_face_normals(b, faces=b.faces[:]); q = 0.
             for f in b.faces:
-                c = M @ f.calc_center_median(); ic = Vector(o['ic']) if 'ic' in o else Vector((max(.6, min(4., c.x)) if c.x > 0 else (max(-1.5, min(-.1, c.x)) if c.x > -1.6 else max(-6.6, min(-2.2, c.x))), 0, 0)); q += (M.to_3x3() @ f.normal).normalized().dot((ic-c).normalized())*f.calc_area()
+                c = M @ f.calc_center_median(); ic = Vector(o['ic']) if 'ic' in o else Vector((max(.6, min(4., c.x)) if c.x > -.004 else (max(-1.5, min(-.1, c.x)) if c.x > -1.6 else max(-6.6, min(-2.2, c.x))), 0, 0)); q += (M.to_3x3() @ f.normal).normalized().dot((ic-c).normalized())*f.calc_area()
             if (q < 0) != ('dis' in o): bmesh.ops.reverse_faces(b, faces=b.faces[:])
         b.to_mesh(o.data); b.free()
     # Pencere boşlukları: duvar ve panel, açıklığın kenar düzlemleriyle kesilir, içi silinir (camın arkası uzaydır).

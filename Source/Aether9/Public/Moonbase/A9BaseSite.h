@@ -17,6 +17,23 @@ class UMaterialInstanceDynamic;
 class UPointLightComponent;
 class UStaticMeshComponent;
 
+/** Arıza direği (A9BaseFault.cpp). */
+USTRUCT()
+struct FA9FaultPost
+{
+	GENERATED_BODY()
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Box;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Door;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Lamp;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> Glow;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Jet[2];
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> JetMat[2];
+	FTransform Base;
+	float Heat = 0.f;
+	float Open = 0.f;
+	uint8 Shown = 0;
+};
+
 UCLASS()
 class AETHER9_API AA9BaseSite : public AActor
 {
@@ -161,6 +178,10 @@ private:
 	int32 Banked = 0;
 	void BankSoil(int32 I);
 	void SetOut(int32 I);
+	UPROPERTY(Transient) TArray<FA9FaultPost> Posts;
+	UStaticMeshComponent* FaultPart(const TCHAR* Path);
+	void TickFaults(float Dt);
+	void DebugFault(int32 I, int32 Kind);
 	void RaiseHills();
 	bool BareGround(const FVector& At, FVector& P) const;
 	double Clearance(const FVector& W, int32 Own) const;

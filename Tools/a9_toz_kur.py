@@ -25,4 +25,13 @@ float3 ec=float3(.30,.30,.29)*(.35+.65*saturate(.6-g.y*1.4+g.x*.8))*(Isik*.55+.0
 c=lerp(c,ec,el);a=lerp(a,1.,el);return float4(c*ResolvedView.OneOverPreExposure,a);''',F4,uv=m.n('TextureCoordinate'),D=m.n('TextureObjectParameter',parameter_name='Doku',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),O=m.n('TextureObjectParameter',parameter_name='Orten',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),Isik=m.sp('Isik',0),Cizik=m.sp('Cizik',0),Eldiven=m.vp('Eldiven',(-1,.5,0)))
     e=m.n('ComponentMask',r=True,g=True,b=True,a=False);mel.connect_material_expressions(c,'',e,'');m.cik(e,'MP_EMISSIVE_COLOR')
     a=m.n('ComponentMask',r=False,g=False,b=False,a=True);mel.connect_material_expressions(c,'',a,'');m.cik(a,'MP_OPACITY');m.bit()
+@adim('Buz taneleri')
+def _():
+    t=iceri(P+'Kaynak_Varliklar/Alet/Doku/T_TZ_Buz.png','Textures','T_TZ_Buz')
+    for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_BC7).items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t);m=Mat('M_TZ_Buz','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_ADDITIVE,two_sided=True)
+    c=m.h('''float x=uv.x;float y=(uv.y-.5)/(.015+.46*x);if(abs(y)>1.)return 0.;float a=0.;
+for(int i=0;i<3;i++){float v=.55+.35*i;a+=T0.Sample(T0Sampler,float2(x*.42-T*v,y*.22*(1.-.2*i)+.31*i)).r*(.5+.2*i);}
+float f=(1.-smoothstep(.55,1.,abs(y)))*pow(1.-x,1.4)*smoothstep(0.,.03,x)*(.75+.25*sin(T*31.)*sin(T*7.3));
+return (float3(.86,.93,1.)*a*1.6+.05*(1.-x)*(1.-x))*f*Guc*ResolvedView.OneOverPreExposure;''',uv=m.n('TextureCoordinate'),T=m.n('Time'),T0=m.n('TextureObjectParameter',parameter_name='Doku',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),Guc=m.sp('Guc',1));m.cik(c,'MP_EMISSIVE_COLOR');m.bit()
 R['bitti']=True;kaydet()

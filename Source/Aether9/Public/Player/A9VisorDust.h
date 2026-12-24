@@ -25,7 +25,8 @@ public:
 	float Mean() const;
 	float Scratch = 0.f;
 
-	static constexpr int32 W = 64, H = 36;
+	static constexpr int32 W = 64;
+	static constexpr int32 H = 36;
 
 private:
 	void Upload();

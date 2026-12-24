@@ -89,6 +89,7 @@ namespace
 				else if (IsValid(S->GetOrbit())) { TArray<FString> Rest = Args; Rest.RemoveAt(0); UE_LOG(LogA9BaseSite, Display, TEXT("[A9] ITV %s"), *S->GetOrbit()->Debug(Rest)); }
 			}
 			else if (S && A == TEXT("jeoloji") && A9Save::IsTest()) { TArray<FString> Rest = Args; Rest.RemoveAt(0); S->GeoTest(Rest); }
+			else if (S && A == TEXT("ariza")) { S->DebugFault(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0, Args.Num() > 2 ? FCString::Atoi(*Args[2]) : -1); }
 			else if (S && A == TEXT("kamera")) { S->DebugCamera(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : -1); }
 			UE_LOG(LogA9BaseSite, Display, TEXT("[A9] US: %.0f sa, evre %d, %d/10 çalışıyor, bütçe %.0f, güç %.0f/%.0f kW, akü %.0f kWh, O2 %.0f, su %.0f, besin %.0f, parça %.0f, regolit %.0f t, kargo %s"),
 				B.Hours, A9Base::Phase(B), A9Base::RunningCount(B), B.Budget, A9Base::PowerMade(B), A9Base::PowerUsed(B), B.BatteryKwh, B.Oxygen, B.Water, B.Food, B.Parts, B.FeedT, A9Base::CargoText(B.Flight.State));
@@ -1130,6 +1131,12 @@ void AA9BaseSite::DebugCamera(int32 I)
 			return;
 		}
 	}
+	if (I >= 300 && I < 300 + A9Base::N && Posts.IsValidIndex(I - 300) && Posts[I - 300].Box)   // arıza direği
+	{
+		const FTransform T = Posts[I - 300].Base;
+		ShowView(true, T.TransformPosition(FVector(-150.0, 26.0, 150.0)), T.TransformPosition(FVector(0.0, 0.0, 118.0)), 60.f);
+		return;
+	}
 	if (I >= 210 && I < 213 && Crew[I - 210].Man)
 	{
 		const FTransform T = Crew[I - 210].Man->GetActorTransform();
@@ -1292,6 +1299,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	TickDigger(Dt);
 	if (!bDescending) { TickCarrier(Dt); }
 	TickLocks(Dt);
+	TickFaults(Dt);
 	TickCrew(Dt);
 	if (TestJob >= 0)
 	{

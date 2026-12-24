@@ -52,7 +52,8 @@ namespace
 		while (K < WallRows && BaseWalls[I][A][K] > 0) { ++K; }
 		return K * WallStep;
 	}
-	double Soft(double A, double B, double X) { return FMath::SmoothStep(A, B, X); }
+	/** A > B verilirse ters eğri: FMath::SmoothStep ters aralıkta hep 0 döner. */
+	double Soft(double A, double B, double X) { return A <= B ? FMath::SmoothStep(A, B, X) : 1.0 - FMath::SmoothStep(B, A, X); }
 	/** Kürekle ve buldozerle atılmış toprağın kabarığı: iri topak, akma dili, ince döküntü. -1..1 dolayı. */
 	double Lumps(const FVector& W, double Seed)
 	{
