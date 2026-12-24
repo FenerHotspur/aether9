@@ -1131,7 +1131,7 @@ void AA9BaseSite::DebugCamera(int32 I)
 		{
 			FVector G, GN;
 			const UA9LivingMoonSubsystem* M = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
-			AA9LunarRover* R = M && M->GroundAt(Centre + FVector(1900.0, -1500.0, 0.0), G, GN) ? GetWorld()->SpawnActor<AA9LunarRover>() : nullptr;
+			AA9LunarRover* R = M && M->GroundAt(Centre + FRotator(0.0, 300.0, 0.0).Vector() * 9500.0, G, GN) ? GetWorld()->SpawnActor<AA9LunarRover>() : nullptr;
 			if (R) { R->Place(G, 30.0, false); }
 		}
 		for (TActorIterator<AA9LunarRover> It(GetWorld()); It; ++It)
