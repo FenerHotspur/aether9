@@ -14,6 +14,7 @@ class AStaticMeshActor;
 class UAudioComponent;
 class UInstancedStaticMeshComponent;
 class UMaterialInstanceDynamic;
+class UPointLightComponent;
 class UStaticMeshComponent;
 class USoundBase;
 
@@ -46,6 +47,8 @@ private:
 	void TickMotes(float Dt, bool bShow);
 	void TickSound(float Dt, bool bPlay, bool bInside);
 	void FindSun();
+	/** Pencereden giren güneşin düştüğü yerden kabine seken ışık (gölgesiz, tek sekme; Lumen kullanılmaz). */
+	void TickBounce(float Dt, bool bOn);
 
 	TWeakObjectPtr<USceneComponent> Anchor;
 	UPROPERTY(Transient) TObjectPtr<AActor> Holder;
@@ -58,6 +61,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> SuitAir;
 	UPROPERTY(Transient) TObjectPtr<USoundBase> RcsSounds[3];
 	UPROPERTY(Transient) TObjectPtr<USoundBase> CreakSounds[3];
+	UPROPERTY(Transient) TObjectPtr<UPointLightComponent> Bounce[3];
+	float BounceLm[3] = {};
+	float SunLux = 0.f;
 	float AirLevel = 0.f;
 	float LastRcs = 0.f, RcsTired = 0.f;
 	float RcsWait = 0.f;

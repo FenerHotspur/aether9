@@ -8,6 +8,7 @@
 #include "Components/AudioComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/StaticMesh.h"
@@ -33,8 +34,10 @@ namespace
 	TAutoConsoleVariable<int32> CVarCabin(TEXT("a9.Kabin"), 1, TEXT("Kokpit ek ayrıntıları: 0 = yok, 1 = var."));
 	TAutoConsoleVariable<float> CVarDust(TEXT("a9.KabinToz"), 1.f, TEXT("Kabinde güneşte görünen toz tanecikleri: 0 = yok, 1 = olağan, 2 = yoğun."));
 
+	TAutoConsoleVariable<float> CVarBounce(TEXT("a9.Sekme"), 1.f, TEXT("Pencereden giren güneşin panelden kabine sekmesi: 0 = yok, 1 = ölçülü, 2 = güçlü."));
+
 	const TCHAR* Root = TEXT("/Game/Aether9/Immersion/");
-	constexpr int32 MaxMotes = 220;
+	constexpr int32 MaxMotes = 520;
 	// Kokpit v3 çerçevesinde yerler (cm). Raf: LMP kol dayanaklarının üstü.
 	const FVector ShelfAt(69.0, 40.0, 429.2), HelmetAt(69.0, 40.0, 443.8);
 	const FBox MoteBox(FVector(22, -92, 425), FVector(118, 92, 548));
@@ -68,7 +71,7 @@ void UA9CabinSubsystem::FindSun()
 	for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It)
 	{
 		const ULightComponent* L = It->GetLightComponent();
-		if (L && L->IsVisible() && L->Intensity > Best) { Best = L->Intensity; SunDir = -L->GetForwardVector(); }
+		if (L && L->IsVisible() && L->Intensity > Best) { Best = L->Intensity; SunLux = L->Intensity; SunDir = -L->GetForwardVector(); }
 	}
 }
 
@@ -168,7 +171,7 @@ bool UA9CabinSubsystem::Build()
 	{
 		P.Pos = FVector(Rng.FRandRange(MoteBox.Min.X, MoteBox.Max.X), Rng.FRandRange(MoteBox.Min.Y, MoteBox.Max.Y), Rng.FRandRange(MoteBox.Min.Z, MoteBox.Max.Z));
 		P.Vel = Rng.VRand() * 0.6;
-		P.Size = FMath::Pow(Rng.FRand(), 3.f) * 0.055f + 0.022f;   // 0.2 - 0.8 mm: kumaş tiftiği ve toz
+		P.Size = FMath::Pow(Rng.FRand(), 4.f) * 0.13f + 0.030f;   // 0.3 - 1.6 mm: kumaş tiftiği ve toz
 		P.Phase = Rng.FRand() * UE_TWO_PI;
 		P.Lit = 0.f;
 	}
@@ -230,6 +233,7 @@ void UA9CabinSubsystem::Tick(float DeltaTime)
 	Show(HelmetShell, bOn && bInside && !bWorn);
 	Show(HelmetVisor, bOn && bInside && !bWorn);
 	TickSound(Dt, !bMenu, bInside);
+	TickBounce(Dt, bOn && bInside);
 	TickMotes(Dt, bOn && bInside && !bMenu && CVarDust.GetValueOnGameThread() > 0.01f);
 }
 
@@ -260,6 +264,51 @@ void UA9CabinSubsystem::TickSound(float Dt, bool bPlay, bool bInside)
 	{
 		if (USoundBase* S = CreakSounds[Rng.RandHelper(3)]) { UGameplayStatics::PlaySound2D(this, S, Rng.FRandRange(0.10f, 0.22f), Rng.FRandRange(0.8f, 1.15f)); }
 		CreakWait = Rng.FRandRange(14.f, 46.f);
+	}
+}
+
+void UA9CabinSubsystem::TickBounce(float Dt, bool bOn)
+{
+	// Güneş ışığı üç pencereden girer; huzme kabinin içinde bir yüzeye düşer ve oradan yayılır. Akı = aydınlık x pencere alanı x açı x yüzeyin yansıtması.
+	struct FPane { FVector At, Out; float Area; };
+	static const FPane Panes[3] = { { FVector(127, -41, 503), FVector(1, 0, 0), 0.24f }, { FVector(127, 41, 503), FVector(1, 0, 0), 0.24f }, { FVector(30, -45, 564), FVector(0, 0, 1), 0.04f } };
+	const FBox Room(FVector(-20, -92, 425), FVector(118, 92, 552));
+	const FVector S = GetFrame().InverseTransformVectorNoScale(SunDir);
+	const float Gain = CVarBounce.GetValueOnGameThread();
+	for (int32 i = 0; i < 3; ++i)
+	{
+		const float Face = static_cast<float>(FMath::Max(0.0, FVector::DotProduct(S, Panes[i].Out)));
+		const float Want = bOn && Gain > 0.01f && Face > 0.04f ? FMath::Min(SunLux * Panes[i].Area * Face * 0.22f, 6000.f) * Gain : 0.f;
+		BounceLm[i] = FMath::FInterpTo(BounceLm[i], Want, Dt, 5.f);
+		if (BounceLm[i] < 1.f) { if (Bounce[i] && Bounce[i]->IsVisible()) { Bounce[i]->SetVisibility(false); } continue; }
+		if (!Bounce[i])
+		{
+			UPointLightComponent* L = NewObject<UPointLightComponent>(Holder);
+			L->SetupAttachment(Holder->GetRootComponent());
+			L->SetMobility(EComponentMobility::Movable);
+			L->SetIntensityUnits(ELightUnits::Lumens);
+			L->SetCastShadows(false);
+			L->SetAttenuationRadius(210.f);
+			L->SetSourceRadius(16.f);
+			L->SetSoftSourceRadius(30.f);
+			L->SetSpecularScale(0.15f);
+			L->SetLightColor(FLinearColor(1.f, 0.93f, 0.82f));
+			L->RegisterComponent();
+			Bounce[i] = L;
+		}
+		// Huzmenin düştüğü nokta: pencereden içeri doğru, kabinin iç yüzeyine kadar.
+		if (Face > 0.02f)
+		{
+			const FVector D = -S;
+			FVector P = Panes[i].At;
+			double T = 260.0;
+			for (int32 k = 0; k < 3; ++k) { if (FMath::Abs(D[k]) > 1e-4) { const double Far = ((D[k] > 0.0 ? Room.Max[k] : Room.Min[k]) - P[k]) / D[k]; if (Far > 0.0) { T = FMath::Min(T, Far); } } }
+			P += D * FMath::Max(T - 22.0, 12.0);      // yüzeyin biraz önünde
+			P = FVector(FMath::Clamp(P.X, Room.Min.X, Room.Max.X), FMath::Clamp(P.Y, Room.Min.Y + 12.0, Room.Max.Y - 12.0), FMath::Clamp(P.Z, Room.Min.Z + 12.0, Room.Max.Z - 12.0));
+			Bounce[i]->SetRelativeLocation(P);
+		}
+		Bounce[i]->SetIntensity(BounceLm[i]);
+		if (!Bounce[i]->IsVisible()) { Bounce[i]->SetVisibility(true); }
 	}
 }
 
@@ -305,7 +354,7 @@ void UA9CabinSubsystem::TickMotes(float Dt, bool bShow)
 		const float Forward = 0.35f + 1.9f * FMath::Pow(FMath::Clamp(static_cast<float>(FVector::DotProduct(-To / FMath::Max(Dist, 1.0), S)), 0.f, 1.f), 4.f);
 		const float Near = FMath::Clamp((static_cast<float>(Dist) - 14.f) / 14.f, 0.f, 1.f);
 		// Tavan lambalarının yakınında çok hafif seçilir.
-		const float Lamp = 0.24f * FMath::Exp(-static_cast<float>(FMath::Min((P.Pos - FVector(55, -25, 545)).SizeSquared(), (P.Pos - FVector(55, 25, 545)).SizeSquared())) / 1100.f);
+		const float Lamp = 0.11f + 0.35f * FMath::Exp(-static_cast<float>(FMath::Min((P.Pos - FVector(55, -25, 545)).SizeSquared(), (P.Pos - FVector(55, 25, 545)).SizeSquared())) / 1100.f);
 		const float Bright = i < Count ? FMath::Max(P.Lit * Forward, Lamp) * Glint * Near * static_cast<float>(Real / Draw) * FMath::Max(Amount, 1.f) : 0.f;
 		Scratch[i] = FTransform(FRotationMatrix::MakeFromZ(To).ToQuat(), P.Pos, Bright > 0.002f ? FVector(Draw * 2.2 / 100.0) : FVector::ZeroVector);
 		Motes->SetCustomDataValue(i, 0, Bright, false);
