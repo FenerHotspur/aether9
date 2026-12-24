@@ -691,6 +691,9 @@ namespace
 						X.Check(TEXT("Mars inisi: kilavuz, sapma, yakitsiz dusus, elle alcalma"), bMarsOk, MarsText);
 						FString RoboText; const bool bRoboOk = A9MarsSite::SelfTest(RoboText);
 						X.Check(TEXT("Mars robot sahasi: kazi, tasima, su, firtina, onarim"), bRoboOk, RoboText);
+						FString SceneText;
+						const bool bSceneOk = A9Auto::Scenarios(SceneText);
+						X.Check(TEXT("otonomi senaryolari A-G"), bSceneOk, SceneText);
 						FString BookText;
 						const bool bBookOk = A9Books::SelfTest(BookText);
 						X.Check(TEXT("kitaplik: sayfa dizme, metinler"), bBookOk, BookText);

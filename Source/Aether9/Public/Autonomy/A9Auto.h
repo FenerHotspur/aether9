@@ -38,4 +38,6 @@ namespace A9Auto
 	AETHER9_API void Cancel(FA9BaseRecord& B, int32 TaskId);
 	AETHER9_API void First(FA9BaseRecord& B, int32 TaskId);
 	AETHER9_API bool SelfTest(FString& Out);
+	/** Direktifin A-G senaryoları: oyuncu hiçbir şey yapmaz, sonuç kayıttan okunur. */
+	AETHER9_API bool Scenarios(FString& Out);
 }

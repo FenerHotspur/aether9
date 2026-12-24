@@ -489,3 +489,77 @@ bool A9Auto::SelfTest(FString& Out)
 		A9Base::RunningCount(B), Built / 24, B.Auto.Finished - Job0, B.Repairs - Rep0, Down, B.Science - Sci0, Known, B.Auto.Mars.DugT - Mars0, B.Oxygen, B.Food, B.Budget, bOff, bLimit, bAsked, bMute, bBack);
 	return bOk;
 }
+
+bool A9Auto::Scenarios(FString& Out)
+{
+	auto Go = [](FA9BaseRecord& B, int32 Hours, TFunctionRef<void()> Each)
+	{
+		TArray<FString> X;
+		for (int32 H = 0; H < Hours; ++H)
+		{
+			A9Base::Tick(B, 1.f, X);
+			if (B.Auto.PlaceWish >= 0) { A9Base::Stake(B, B.Auto.PlaceWish, FVector(B.Auto.PlaceWish * 4000.0, 9000.0, 0.0), 0.f); B.Auto.PlaceWish = -1; }
+			Each();
+		}
+	};
+	auto Nothing = []() {};
+	TArray<FString> Say;
+	bool bAll = true;
+	auto Mark = [&](const TCHAR* Name, bool bOk, const FString& T) { bAll &= bOk; Say.Add(FString::Printf(TEXT("%s %s: %s"), Name, bOk ? TEXT("tamam") : TEXT("KALDI"), *T)); };
+
+	// G. Boş düzlükten on yapıya.
+	FA9BaseRecord B;
+	A9Base::Init(B);
+	B.bFounded = true; B.Lander = FVector(100, 0, 0); B.bDrop = true;
+	B.Auto.Mode = 1; B.Auto.Goal = Expand;
+	int32 Days = 0;
+	while (Days < 400 && A9Base::RunningCount(B) < A9Base::N) { Go(B, 24, Nothing); ++Days; }
+	Mark(TEXT("G"), A9Base::RunningCount(B) == A9Base::N && B.Flights >= 4, FString::Printf(TEXT("%d yapı, %d gün, %d uçuş"), A9Base::RunningCount(B), Days, B.Flights));
+	Go(B, 24 * 20, Nothing);
+
+	// A. Mars madeni.   F. Taşıyıcı: çukur ile tesis arasında.
+	const FA9MarsSiteRecord M0 = B.Auto.Mars;
+	int32 Loads = 0;
+	float Carried = 0.f, Was = 0.f;
+	Go(B, 24 * 40, [&]() { const FA9MarsMachine& H = B.Auto.Mars.Machines[A9MarsSite::Hauler]; if (H.Load <= 0.f && Was > 0.f) { ++Loads; Carried += Was; } Was = H.Load; });
+	const FA9MarsSiteRecord& M = B.Auto.Mars;
+	Mark(TEXT("A"), M.DugT > M0.DugT + 20.f && M.WaterKg > M0.WaterKg + 200.f, FString::Printf(TEXT("40 günde +%.0f t kazı, +%.0f kg su"), M.DugT - M0.DugT, M.WaterKg - M0.WaterKg));
+	Mark(TEXT("F"), Loads >= 5 && M.DoneT > M0.DoneT, FString::Printf(TEXT("%d sefer görüldü, tesis +%.0f t işledi"), Loads, M.DoneT - M0.DoneT));
+
+	// B. Ay üssü kendi başına.   D. Yerbilimci kendi başına araştırır.
+	const float Sci = B.Science;
+	const int32 Jobs = B.Auto.Finished, Geo = B.Auto.Workers[Geologist].Jobs;
+	bool bAir = true;
+	Go(B, 24 * 60, [&]() { bAir &= B.Oxygen > 10.f && B.Food > 2.f && B.Water > 1.f; });
+	Mark(TEXT("B"), bAir && B.Auto.Finished > Jobs + 60, FString::Printf(TEXT("60 gün, %d iş, oksijen %.0f kg, yemek %.0f gün"), B.Auto.Finished - Jobs, B.Oxygen, A9Base::FoodDays(B)));
+	Mark(TEXT("D"), B.Auto.Workers[Geologist].Jobs > Geo + 15 && B.Science > Sci, FString::Printf(TEXT("yerbilimci %d iş bitirdi, bilim +%.0f"), B.Auto.Workers[Geologist].Jobs - Geo, B.Science - Sci));
+
+	// C. Bozulan taşıyıcı bakım ister ve alır.
+	const int32 Rep = B.Auto.Mars.Repairs;
+	const float Parts = B.Auto.Mars.Parts;
+	B.Auto.Mars.Parts = FMath::Max(2.f, Parts);
+	B.Auto.Mars.Machines[A9MarsSite::Hauler].Wear = 1.f;
+	bool bBroke = false, bMend = false, bBack = false;
+	Go(B, 24 * 6, [&]() { const uint8 S = B.Auto.Mars.Machines[A9MarsSite::Hauler].State; bBroke |= S == A9MarsSite::Broken || S == A9MarsSite::Mended; bMend |= S == A9MarsSite::Mended; bBack |= bMend && S == A9MarsSite::Working; });
+	Mark(TEXT("C"), bBroke && bMend && bBack && B.Auto.Mars.Repairs > Rep, FString::Printf(TEXT("bozuldu %d, onarıldı %d, işe döndü %d"), bBroke, bMend, bBack));
+
+	// E. Mars toz fırtınası: araçlar sığınır, sonra döner. Ay'da güneş fırtınası: kimse dışarıda çalışmaz.
+	int32 InStorm = 0, Out_ = 0;
+	bool bAfter = false, bSeen = false;
+	for (int32 k = 0; k < 24 * 160 && !(InStorm > 20 && bAfter); ++k)
+	{
+		Go(B, 1, Nothing);
+		const FA9MarsSiteRecord& R = B.Auto.Mars;
+		bSeen |= R.bFront;
+		if (R.bStorm) { ++InStorm; for (int32 V : { A9MarsSite::Digger, A9MarsSite::Hauler, A9MarsSite::Drone }) { Out_ += R.Machines[V].State == A9MarsSite::Working ? 1 : 0; } }
+		else if (InStorm > 20) { bAfter |= R.Machines[A9MarsSite::Digger].State == A9MarsSite::Working; }
+	}
+	A9Health::ForceStorm(A9Ops::Today(B) + 0.1, 1.f);
+	int32 Outside = 0, Hours = 0;
+	Go(B, 30, [&]() { if (!Stormy(B)) { return; } ++Hours; for (int32 W = 0; W <= Geologist; ++W) { if (const FA9AutoTask* T = TaskOf(B, W)) { Outside += JobKinds[T->Job].bOutside ? 1 : 0; } } });
+	A9Health::ForceStorm(0.0, 0.f);
+	Mark(TEXT("E"), InStorm > 20 && Out_ <= 3 && bAfter && bSeen && Hours > 20 && Outside == 0, FString::Printf(TEXT("Mars fırtınası %d saat, dışarıda çalışan %d, sonra iş %d; Ay'da güneş fırtınası %d saat, dışarıda %d"), InStorm, Out_, bAfter, Hours, Outside));
+	Out.Reset();
+	for (const FString& S : Say) { Out += (Out.IsEmpty() ? TEXT("") : TEXT(" | ")) + S; }
+	return bAll;
+}
