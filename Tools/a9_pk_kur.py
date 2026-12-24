@@ -52,7 +52,10 @@ SME=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
 @adim('Modeller')
 def _():
     R['mesh']=[]
+    for q in('SK_A9_BT_AgriMonitor','SK_A9_BT_AgriMonitor_Skeleton','SK_A9_BT_AgriMonitor_PhysicsAsset'):
+        if eal.does_asset_exist(G+'Meshes/'+q): eal.delete_asset(G+'Meshes/'+q)              # yanlış klasöre düşen kopya (24 Aralık)
     for f in sorted(os.listdir(K+'Modeller')):
+        if f.startswith('SK_'): continue                                                       # iskeletliler a9_bt_kur.py'de
         n=f[:-4];kl='Crops' if '_Crop_' in n and 'Atlas' not in n else 'Meshes';x=iceri(K+'Modeller/'+f,kl,n)
         if not x: R['hata'].append('mesh '+n);continue
         for i,s in enumerate(x.static_materials):

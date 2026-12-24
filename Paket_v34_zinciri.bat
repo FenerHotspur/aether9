@@ -20,7 +20,7 @@ set "G=%~dp0Aether9_Windows_Demo_v34\Windows"
 copy /Y Saved\A9S_oztest.txt "%G%\Aether9\Saved\a9_sira.txt" >NUL
 start "" /wait "%G%\Aether9.exe" /Game/_Project/Maps/A9_Demo_Kokpit -A9Menu=0 -A9Prolog=0 -A9TestKayit -windowed -ResX=1280 -ResY=720 -ExecCmds="a9.Sira a9_sira.txt"
 copy /Y "%G%\Aether9\Saved\A9_OzTest.txt" Saved\A9_OzTest_v34_paket.txt >NUL
-for %%s in (mc1 iv10 wr2 dk1 sn1 mv1) do call :foto %%s
+for %%s in (mc1 iv10 wr3 dk1 sn1 mv1) do call :foto %%s
 powershell -NoProfile -Command "Get-PSDrive C,D | ForEach-Object { '{0} bos {1:N1} GB' -f $_.Name, ($_.Free/1GB) }" >> %D%
 echo BITTI %TIME%>> %D%
 goto :eof
