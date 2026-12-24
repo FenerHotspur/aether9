@@ -5,7 +5,7 @@ _p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_e=ope
 exec(_e.split("@adim('Dunya malzemeleri')")[0]);exec('def modeller('+_e.split('def modeller(')[1].split("@adim(")[0])
 def kaydet(): json.dump(R,open(P+'Saved/A9_ITV_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
 G='/Game/Aether9/Itv/';KV=P+'Kaynak_Varliklar/Itv/';IS='/Game/Aether9/Station/Materials/'
-OZEL=['Dis','DisAlu','DisBeyaz','Radyator','Pencere','KumasDis','Meme','Seramik','Kalkan','Reaktor','Turuncu','Sari','Koyu','Alu']
+OZEL=['Dis','DisAlu','DisBeyaz','Radyator','Pencere','KumasDis','Meme','Seramik','Kalkan','Reaktor','Turuncu','Sari','Koyu','Alu','Zirh','Yazi']
 @adim('ITV malzemeleri')
 def _():
     # Ay yörüngesi: havasız, dolgu ışığı yalnız Ay'dan (alttan, gri) ve çok zayıf. Taban renk ölçülü, güneş sert kalsın.
@@ -28,6 +28,20 @@ def _():
     dunya('M_IS_Kalkan','float c=smoothstep(.47,.49,abs(frac(atan2(lp.y,lp.z)*2.546)-.5));return lerp(float3(.21,.215,.20),float3(.06,.06,.06),c)*(.85+.25*q.n(lp*.03));',.25,'.55')
     dunya('M_IS_Reaktor','return float3(.17,.165,.16)*(.75+.4*q.n(lp*.05));',.7,'.45')
     dunya('M_IS_Turuncu','return float3(.52,.16,.022)*(.85+.2*q.n(lp*.06));',0.,'.5');dunya('M_IS_Sari','return float3(.58,.36,.04)*(.85+.2*q.n(lp*.06));',0.,'.45');dunya('M_IS_Koyu','return float3(.035,.035,.037)*(.8+.4*q.n(lp*.06));',0.,'.6')
+    # Göktaşı kalkanı levhaları. UV0 levha içi 0..1, UV1 = (sıra*10+boy, tür*10+en) metre. Her levhanın kendi boyası, yaşı, cıvatası, çizik ve çukuru vardır.
+    zr='float2 b=float2(fmod(ub.y,10.),fmod(ub.x,10.));float sd=floor(ub.x/10.);float tur=floor(ub.y/10.+.001);float2 m=uv*b;float2 k2=min(m,b-m);float kd=min(k2.x,k2.y);float3 lpp=lp;float s1=frac(sin(sd*12.989)*43758.5),s2=frac(sin(sd*78.233+3.)*24634.6),s3=frac(sin(sd*37.719+7.)*14375.3);float n1=q.b(lp*.013+sd),n2=q.n(lp*.11),n3=q.n(lp*.52),n4=q.n(lp*2.1);float ort=step(.5,tur)*step(tur,1.5);'
+    zr+='float2 cv=abs(frac(m/.17)-.5)*.17;float ci=1.-smoothstep(.0085,.0110,length(float2(kd-.040,(k2.x<k2.y?cv.y:cv.x))));ci*=step(b.x*b.y*0.+.10,min(b.x,b.y))*(1.-ort);float dik=ort*(1.-smoothstep(.002,.006,abs(frac(m.x/.30+.5)-.5)*.30))+ort*(1.-smoothstep(.002,.006,abs(frac(m.y/.30+.5)-.5)*.30));'
+    zr+='float3 cu=float3(floor(m/.09),sd);float cr=frac(sin(dot(cu,float3(12.9,78.2,37.7)))*43758.5);float2 cp=(frac(m/.09)-.5)*.09;float cy=length(cp);float cuk=step(.945,cr);float rad=.003+.010*frac(cr*57.);'
+    zm='float al=step(.86,s1)*(1.-ort);'                                                             # her yedi levhadan biri boyasız alaşım
+    renk=zr+zm+'float3 c=lerp(float3(.475,.462,.430),float3(.565,.555,.530),s2);c=lerp(c,float3(.355,.350,.335),step(.80,s3)*(1.-ort));c=lerp(c,float3(.500,.470,.400),step(s3,.13));c=lerp(c,float3(.60,.590,.565),ort);c=lerp(c,float3(.40,.40,.41),al);'
+    renk+='c*=.80+.30*n1;c=lerp(c,c*float3(.88,.74,.52),smoothstep(.46,.80,n1*.7+n2*.3)*(.35+.6*s2));c*=1.-.42*smoothstep(.10,.0,kd)*(.4+.8*n2);c*=1.-.22*smoothstep(.45,.85,n2*.5+n3*.5);'
+    renk+='float bo=smoothstep(.70,.712,n3*.55+n4*.35+.16*smoothstep(.07,.0,kd))*(1.-ort)*(1.-al);c=lerp(c,float3(.40,.395,.38),bo);'                                  # kenarda dökülen boya
+    renk+='float cz=smoothstep(.885,.93,q.n(float3(lp.x*.012,lp.y*.55,lp.z*.55)+sd))+smoothstep(.90,.94,q.n(float3(lp.x*.6,lp.y*.03,lp.z*.03)+sd*2.));c=lerp(c,c*1.30+.015,saturate(cz)*.45);c*=1.-.55*ci;c=lerp(c,float3(.34,.34,.34),(1.-smoothstep(.003,.005,length(float2(kd-.040,(k2.x<k2.y?cv.y:cv.x)))))*step(.01,ci));c*=1.-.35*saturate(dik);'
+    renk+='float halk=cuk*(1.-smoothstep(rad,rad*2.6,cy));c=lerp(c,float3(.62,.61,.58),halk*.55);c=lerp(c,float3(.035,.033,.030),cuk*(1.-smoothstep(rad*.55,rad*.75,cy)));return c;'
+    m=Mat('M_IS_Zirh','Materials',two_sided=False);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');uv=m.n('TextureCoordinate');ub=m.n('TextureCoordinate',coordinate_index=1);g=dict(lp=lp,uv=uv,ub=ub)
+    k=m.h(GUR+renk,**g);m.cik(m.h(HAVA+'return c*T;',c=k,wp=wp,cam=cam,nw=nw),'MP_BASE_COLOR');m.cik(m.h(GUR+zr+zm+'return al*.85;',M1,**g),'MP_METALLIC')
+    m.cik(m.h(GUR+zr+zm+'return lerp(.40+.26*s3+.16*(n2-.5)+.12*(n3-.5),.80,ort)-al*.10-ci*.1;',M1,**g),'MP_ROUGHNESS');m.cik(m.h(HAVA+'return (c*am*T+pus*(1.-T)*.92)*Nit.x;',c=k,wp=wp,cam=cam,nw=nw,mp=('Nit',)),'MP_EMISSIVE_COLOR');m.bit()
+    dunya('M_IS_Yazi','float n=q.n(lp*.09)*.45+q.n(lp*.45)*.35+q.n(lp*1.7)*.20;return lerp(float3(.040,.041,.045),float3(.42,.41,.385),smoothstep(.585,.605,n));',0.,'.55')   # şablonla boyanmış yazı, yer yer kalkmış
     # Hall iticisi: çıkış halkasında soluk mavi-mor parıltı; alev yoktur
     m=Mat('M_IS_Iyon','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_ADDITIVE,two_sided=True);uv=m.n('TextureCoordinate')
     m.cik(m.h('return float3(.34,.42,1.)*(.35+.65*sin(uv.y*3.14159))*.30*Nit.x;',uv=uv,mp=('Nit',)),'MP_EMISSIVE_COLOR');m.bit()
@@ -41,4 +55,10 @@ def _():
     f=Y['IS_Folyo'];b=f.get_base_material() if f else None                     # ksenon tankları örneklenmiş çizilir
     if b and not b.get_editor_property('used_with_instanced_static_meshes'): b.set_editor_property('used_with_instanced_static_meshes',True);mel.recompile_material(b);eal.save_loaded_asset(b);R['folyo_kullanim']=b.get_name()
     modeller(KV+'Modeller/','M_','IS_',Y)
+@adim('Levha UV hassasiyeti')
+def _():
+    # UV1 levha ölçüsünü taşır: yarım hassasiyet 1 cm yutar
+    sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    for a in ('1_Komuta','2_Yasam','3_Lab','4_Kilit','5_Kimya'):
+        x=eal.load_asset(G+'Meshes/SM_ITV_'+a);b=sms.get_lod_build_settings(x,0);b.set_editor_property('use_full_precision_u_vs',True);b.set_editor_property('generate_lightmap_u_vs',False);sms.set_lod_build_settings(x,0,b);eal.save_loaded_asset(x)
 R['bitti']=True;kaydet()

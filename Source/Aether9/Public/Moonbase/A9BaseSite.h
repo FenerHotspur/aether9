@@ -156,7 +156,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Heap;
 	/** Zemine oturan toprak setleri ve kazı tepeleri (A9BaseSoil.cpp), çevreye saçılan kaya ve malzeme. */
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Banks;
-	UPROPERTY(Transient) TArray<TObjectPtr<UInstancedStaticMeshComponent>> Loose;
+	UPROPERTY(Transient) TArray<TObjectPtr<UInstancedStaticMeshComponent>> Scatter;
 	TArray<TPair<FVector, double>> Hills;
 	int32 Banked = 0;
 	void BankSoil(int32 I);

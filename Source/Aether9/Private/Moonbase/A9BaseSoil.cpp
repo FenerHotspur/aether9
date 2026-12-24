@@ -171,7 +171,7 @@ void AA9BaseSite::SetSoil(const TArray<FVector3f>& V, int32 Around, int32 Out, c
 
 void AA9BaseSite::Drop(int32 Kind, const FVector& W, double Yaw, double Size, double Sink)
 {
-	if (Loose.Num() == 0)
+	if (Scatter.Num() == 0)
 	{
 		for (const TCHAR* Path : LooseMesh)
 		{
@@ -186,13 +186,13 @@ void AA9BaseSite::Drop(int32 Kind, const FVector& W, double Yaw, double Size, do
 			C->SetLightingChannels(true, true, false);
 			C->SetCastShadow(true);
 			C->RegisterComponent();
-			Loose.Add(C);
+			Scatter.Add(C);
 		}
 	}
 	FVector P, N;
 	if (!Ground(W, P, N)) { return; }   // set ve tepe üstüne de oturur
 	const FQuat Slope = FQuat::Slerp(FQuat::Identity, FQuat::FindBetweenNormals(FVector::UpVector, N), 0.85);
-	Loose[Kind]->AddInstance(FTransform(Slope * FRotator(0.0, Yaw, 0.0).Quaternion(), P - FVector(0, 0, Sink), FVector(Size)), true);
+	Scatter[Kind]->AddInstance(FTransform(Slope * FRotator(0.0, Yaw, 0.0).Quaternion(), P - FVector(0, 0, Sink), FVector(Size)), true);
 }
 
 void AA9BaseSite::BankSoil(int32 I)
