@@ -15,9 +15,9 @@ import numpy as np
 od=cv2.imread(K+'Doku/T_AL_Oda.png',-1)[...,:3];wa=cv2.resize(od[0:640,0:510],(400,500),interpolation=cv2.INTER_AREA)
 rg=np.random.default_rng(9);nz=lambda h,w,s:cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype(np.float32),(0,0),s)
 def norm(a): return a/max(a.std(),1e-6)
-g=np.full((300,300,3),(46,50,52),np.float32)+norm(nz(300,300,14))[...,None]*7
+g=np.full((300,300,3),(92,98,100),np.float32)+norm(nz(300,300,14))[...,None]*7
 for y in range(10,300,30):
-    for x in range(-20,300,60): x0=x+(30 if (y//30)%2 else 0);cv2.rectangle(g,(x0,y),(x0+44,y+13),(14,14,15),-1,cv2.LINE_AA);cv2.line(g,(x0,y+14),(x0+44,y+14),(98,104,108),1,cv2.LINE_AA)
+    for x in range(-20,300,60): x0=x+(30 if (y//30)%2 else 0);cv2.rectangle(g,(x0,y),(x0+44,y+13),(26,26,27),-1,cv2.LINE_AA);cv2.line(g,(x0,y+14),(x0+44,y+14),(150,156,160),1,cv2.LINE_AA)
 g+=np.where(norm(nz(300,300,1.2))[...,None]>2.1,38,0);g=np.clip(g,0,255).astype(np.uint8)
 kb=np.full((500,90,3),(176,186,190),np.float32)+norm(nz(500,90,18))[...,None]*7;kb-=np.where(norm(nz(500,90,1.6))[...,None]>1.9,70,0)
 for y in range(18,500,44):

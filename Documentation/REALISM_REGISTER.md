@@ -65,3 +65,10 @@ Every row marked wrong or decorative is work, not a feature.
 - **Unknown:** the natural indoor gait at one sixth gravity over months. Nobody has done it. The slow short step is a guess.
 - **Tests:** self-test (shifts, sleep 8 h, at most two asleep, two beds), scenario `ev1`.
 
+
+## Side rooms of ITV-01: RING HUB 01, observation room, greenhouse (24 December 2026)
+- **Reference:** the station Cupola has seven windows of thick layered glass and outside shutters; Veggie and other plant units on stations grow leaf vegetables under lamps. A closed plant system that makes all the air for a crew does not fly yet.
+- **Model:** a round hub behind the crew quarters with four hatches: quarters, exercise room, observation room (port), greenhouse (starboard). The observation desk repeats the ship status of the flight deck. Crew members work at the desk, look out, tend the beds.
+- **Simplifications:** hatches do not open; the picture fades, as at Hatch 03. The Moon, Earth and Sun outside are the same as at the other windows. Plants do not grow and do not change the air numbers.
+- **Not done, stated openly:** the mass of these rooms (several tonnes each) is not in the ship's mass table yet. Outside shutters against small meteoroids and heat are not built. Large windows shield less than tanks, so nobody should stay here in a solar storm; the game does not enforce this yet. The rooms are not visible from outside yet.
+- **Tests:** scenario `yo1`.

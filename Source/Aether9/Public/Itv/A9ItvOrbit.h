@@ -83,12 +83,24 @@ private:
 	static constexpr double GymDoor = -585.0;      // yemek odasının arka duvarı: AIRLOCK / HATCH 03, cm
 	/** Mürettebat bölümünün ortası; kapının arkası. Spor odası onun arka ucundadır. */
 	static constexpr double QuartersX = -980.0;
-	bool InQuarters() const { return HeadP.X < QuartersX + 230.0; }
+	/** RING HUB 01: bölümün kıç kapısının arkası; iki yanında seyir odası (iskele) ve sera (sancak). Ölçüler Tools/a9_yan_mesh.py. */
+	static constexpr double HubX = -1350.0, SideY = 430.0;
+	/** 0 güverte ve yemek odası, 1 mürettebat bölümü, 2 halka geçit, 3 seyir odası, 4 sera. */
+	static int32 Zone(const FVector& P) { return P.X > QuartersX + 230.0 ? 0 : P.X > -1200.0 ? 1 : FMath::Abs(P.Y) < 155.0 ? 2 : P.Y < 0.0 ? 3 : 4; }
+	bool InQuarters() const { return Zone(HeadP) == 1; }
+	bool InFront() const { return Zone(HeadP) == 0; }
+	/** Halka geçitte bakılan kapı: 0 baş, 1 kıç, 2 iskele, 3 sancak. */
+	int32 HubDoor() const { const double A = FRotator::NormalizeAxis(Yaw); return FMath::Abs(A) < 45.0 ? 0 : FMath::Abs(A) > 135.0 ? 1 : A < 0.0 ? 2 : 3; }
+	bool AtDesk() const { return Zone(HeadP) == 3 && HeadP.X > HubX + 30.0; }
+	const TCHAR* Prompt() const;
+	void ShipStatus();
 	bool NearBerth() const;
-	void Through(bool bAft);
+	void Through(const FVector& To, float ToYaw);
+	FVector PassTo = FVector::ZeroVector;
+	float PassYaw = 0.f;
 	void Sleep();
 	void Pass(float Dt);
-	int32 Passing = 0;      // 1 arkaya, -1 öne, 2 uyku
+	int32 Passing = 0;      // 1 kapı, 2 uyku
 	float PassLeft = 0.f;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UMaterialInstanceDynamic>> Night;
 	TWeakObjectPtr<class AA9GymRoom> Gym;
@@ -172,6 +184,7 @@ private:
 	FVector PodP = FVector::ZeroVector, PodV = FVector::ZeroVector;   // m, gemi ekseninde
 	float Yaw = 0.f, Pitch = 0.f, Clock = 0.f, NoteLeft = 0.f, Puff = 0.f, TestLeft = 0.f;
 	FVector TestGo = FVector::ZeroVector;
+	bool TestUse = false;
 	A9Yard::FJoin J;
 	FString Head, Line;
 };

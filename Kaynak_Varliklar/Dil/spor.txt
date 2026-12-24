@@ -46,3 +46,9 @@ Fit a spare fan at the life support rack|Monter en reserveventilator i livsstøt
 ITV-01: a fan bearing in the life support rack is stuck. The motor is too hot|ITV-01: et ventilatorleje i livsstøttereolen sidder fast. Motoren er for varm|ITV-01: yaşam destek rafında bir fan yatağı sıkıştı. Motor çok ısındı
 ITV-01: the crew put out the fire. One spare part was lost|ITV-01: besætningen slukkede ilden. En reservedel gik tabt|ITV-01: mürettebat alevi söndürdü. Bir yedek parça gitti
 E: Read the last page of the log|E: Læs logbogens sidste side|E: Kayıt defterinin son sayfasını oku
+E: Crew quarters      Q: Leave the ship|E: Mandskabsrum      Q: Forlad skibet|E: Mürettebat bölümü      Q: Gemiden çık
+E: Observation room      Q: Leave the ship|E: Udsigtsrum      Q: Forlad skibet|E: Seyir odası      Q: Gemiden çık
+E: Greenhouse      Q: Leave the ship|E: Drivhus      Q: Forlad skibet|E: Sera      Q: Gemiden çık
+E: Look at the plants      Q: Leave the ship|E: Se på planterne      Q: Forlad skibet|E: Bitkilere bak      Q: Gemiden çık
+Fresh food, and a little oxygen|Frisk mad og lidt ilt|Taze yiyecek ve biraz oksijen
+The machines still make most of the air|Maskinerne laver stadig det meste af luften|Havanın çoğunu yine makineler yapar

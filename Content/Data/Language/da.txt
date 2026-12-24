@@ -3521,6 +3521,12 @@ Fit a spare fan at the life support rack	Monter en reserveventilator i livsstøt
 ITV-01: a fan bearing in the life support rack is stuck. The motor is too hot	ITV-01: et ventilatorleje i livsstøttereolen sidder fast. Motoren er for varm
 ITV-01: the crew put out the fire. One spare part was lost	ITV-01: besætningen slukkede ilden. En reservedel gik tabt
 E: Read the last page of the log	E: Læs logbogens sidste side
+E: Crew quarters      Q: Leave the ship	E: Mandskabsrum      Q: Forlad skibet
+E: Observation room      Q: Leave the ship	E: Udsigtsrum      Q: Forlad skibet
+E: Greenhouse      Q: Leave the ship	E: Drivhus      Q: Forlad skibet
+E: Look at the plants      Q: Leave the ship	E: Se på planterne      Q: Forlad skibet
+Fresh food, and a little oxygen	Frisk mad og lidt ilt
+The machines still make most of the air	Maskinerne laver stadig det meste af luften
 NOW	nu
 BEFORE	FØR
 NOTE	NOTE

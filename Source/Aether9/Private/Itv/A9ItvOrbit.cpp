@@ -367,7 +367,23 @@ bool AA9ItvOrbit::Free(const FVector& P)
 	const bool bDeck = P.X > 22.0 && P.X < 405.0 && Y < 158.0 && P.Z > -96.0 && P.Z < 100.0 && Y + FMath::Abs(P.Z) < 232.0;
 	const bool bWay = P.X > -190.0 && P.X < 40.0 && Side < 40.0;
 	const bool bGalley = P.X > (Y > 78.0 ? -645.0 : -680.0) && P.X < -184.0 && Y < 163.0 && P.Z > -100.0 && P.Z < 106.0 && Y + FMath::Abs(P.Z) < 245.0;
-	if (P.X < QuartersX + 230.0)
+	if (const int32 W = Zone(P); W == 2)
+	{
+		const double X = FMath::Abs(P.X - HubX);
+		return X < 118.0 && Y < 118.0 && X + Y < 186.0 && FMath::Abs(P.Z + 2.0) < 106.0;
+	}
+	else if (W >= 3)
+	{
+		// Oval oda: U kapıdan uca, V iskelede konsollara, serada kıça doğru artar.
+		const double U = Y - SideY, V = W == 3 ? P.X - HubX : HubX - P.X;
+		auto In = [U, V](double A, double B) { return U > -238.0 && FMath::Pow(FMath::Abs(U) / A, 2.6) + FMath::Pow(FMath::Abs(V) / B, 2.6) < 1.0; };
+		if (P.Z < -108.0 || P.Z > 104.0 || !In(270.0, 150.0)) { return false; }
+		if (W == 4) { return In(228.0, 108.0) && !(P.Z < -30.0 && FMath::Square((U + 10.0) / 138.0) + FMath::Square(V / 74.0) < 1.0); }
+		if (P.Z < 6.0 && ((V > 70.0 && U > -210.0 && U < 128.0) || (V > 36.0 && U > 112.0))) { return false; }                    // konsollar
+		for (const FVector2D& S : { FVector2D(-118, 66), FVector2D(36, 72), FVector2D(-60, -86), FVector2D(80, -86) }) { if (P.Z < 6.0 && FVector2D::DistSquared(S, FVector2D(U, V)) < 44.0 * 44.0) { return false; } }
+		return !(P.Z > 66.0 && (FMath::Square(U + 90.0) + V * V < 2500.0 || FMath::Square(U - 95.0) + V * V < 2500.0));      // halka lambalar
+	}
+	else if (W == 1)
 	{
 		// Mürettebat bölümü: iki yanda kabinler ve dolaplar, ortada masa (Tools/a9_oda_mesh.py).
 		const double X = P.X - QuartersX;
@@ -402,6 +418,11 @@ void AA9ItvOrbit::Board(bool bIn)
 		struct FThing { const TCHAR* Name; FVector At; double Yaw = 180.0; };      // yüzü odaya bakar: 180 = +X, 0 = -X
 		for (const FThing& Q : { FThing{ TEXT("Kapi"), FVector(-706, 0, 0) }, FThing{ TEXT("Bilgisayar"), FVector(-692, -122, -131) }, FThing{ TEXT("Yasam"), FVector(-694, 122, -131) }, FThing{ TEXT("Kart1"), FVector(-704.0, 172, 4) }, FThing{ TEXT("Yemek"), FVector(-186, -122, -60), 0.0 }, FThing{ TEXT("Medikal"), FVector(-180, 122, -22), 0.0 },
 			FThing{ TEXT("Sandik"), FVector(-192, 124, -131), 0.0 }, FThing{ TEXT("Bitki"), FVector(34, 134, -118) }, FThing{ TEXT("Oda"), FVector(QuartersX, 0, 0), 0.0 },
+			FThing{ TEXT("Hub"), FVector(HubX, 0, 0), 0.0 }, FThing{ TEXT("Gozlem"), FVector(HubX, -SideY, 0), -90.0 }, FThing{ TEXT("Bahce"), FVector(HubX, SideY, 0), 90.0 },
+			FThing{ TEXT("HubCam"), FVector(HubX, 0, 0), 0.0 }, FThing{ TEXT("GozlemCam"), FVector(HubX, -SideY, 0), -90.0 }, FThing{ TEXT("BahceCam"), FVector(HubX, SideY, 0), 90.0 },
+			FThing{ TEXT("Kapi"), FVector(HubX + 143, 0, 0), 0.0 }, FThing{ TEXT("Cark"), FVector(HubX + 134.5, -3.2, -6.9), 0.0 }, FThing{ TEXT("Kapi"), FVector(HubX - 143, 0, 0) }, FThing{ TEXT("Cark"), FVector(HubX - 134.5, 3.2, -6.9) },
+			FThing{ TEXT("Kapi"), FVector(HubX, 143, 0), 90.0 }, FThing{ TEXT("Cark"), FVector(HubX + 3.2, 134.5, -6.9), 90.0 }, FThing{ TEXT("Kapi"), FVector(HubX, -143, 0), -90.0 }, FThing{ TEXT("Cark"), FVector(HubX - 3.2, -134.5, -6.9), -90.0 },
+			FThing{ TEXT("Kapi"), FVector(HubX, SideY - 263, 0), -90.0 }, FThing{ TEXT("Cark"), FVector(HubX - 3.2, SideY - 254.5, -6.9), -90.0 }, FThing{ TEXT("Kapi"), FVector(HubX, 263 - SideY, 0), 90.0 }, FThing{ TEXT("Cark"), FVector(HubX + 3.2, 254.5 - SideY, -6.9), 90.0 },
 			FThing{ TEXT("Kapi"), FVector(QuartersX - 213, 0, 0) }, FThing{ TEXT("Cark"), FVector(QuartersX - 204.5, 3.2, -6.9) }, FThing{ TEXT("Kapi"), FVector(QuartersX + 213, 0, 0), 0.0 }, FThing{ TEXT("Cark"), FVector(QuartersX + 204.5, -3.2, -6.9), 0.0 }, FThing{ TEXT("Is_Bol1"), FVector(4, 96, 74) }, FThing{ TEXT("Is_Yama"), FVector(-166, 104, 80), 0.0 }, FThing{ TEXT("Is_Bol2"), FVector(-166, -104, 80), 0.0 },
 			FThing{ TEXT("Is_Bol3"), FVector(QuartersX + 212.0, -104, 62), 0.0 }, FThing{ TEXT("Is_Bol4"), FVector(QuartersX - 212.0, 104, 62) }, FThing{ TEXT("Is_Yama"), FVector(QuartersX - 212.0, -104, 62) },
 			FThing{ TEXT("Cark"), FVector(-697.5, 3.2, -6.9) } })
@@ -409,7 +430,7 @@ void AA9ItvOrbit::Board(bool bIn)
 			UStaticMeshComponent* C = Put(*(FString(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_")) + Q.Name), Root, FTransform(FRotator(0.0, Q.Yaw, 0.0), Q.At + FVector(RoomX, 0, 0)));
 			C->SetCastShadow(false);
 			C->SetLightingChannels(false, true, false);
-			for (int32 k = 0; k < C->GetNumMaterials(); ++k) { if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(k)) { D->SetScalarParameterValue(TEXT("Guc"), 1.f); D->SetScalarParameterValue(TEXT("Pis"), Q.At.X == QuartersX ? 1.f : 0.f); if (Q.At.X == QuartersX) { Night.Add(D); } } }
+			for (int32 k = 0; k < C->GetNumMaterials(); ++k) { if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(k)) { D->SetScalarParameterValue(TEXT("Guc"), 1.f); D->SetScalarParameterValue(TEXT("Pis"), Q.At.X == QuartersX || (Q.At.X == HubX && Q.At.Z == 0.0 && FCString::Strcmp(Q.Name, TEXT("Kapi")) != 0) ? 1.f : 0.f); if (Q.At.X == QuartersX) { Night.Add(D); } } }
 			Rooms.Add(C);
 			Wheel = C;      // sonuncusu çarktır
 		}
@@ -502,37 +523,35 @@ void AA9ItvOrbit::Cabin(float Dt)
 			else if (Hit({ EKeys::Two, EKeys::Gamepad_DPad_Right })) { Life->Answer(2); }
 		}
 	}
-	if (!Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { return; }
+	if (!Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom }) && !TestUse) { return; }
+	TestUse = false;
 	if (FireUse()) { return; }
 	if (const int32 F = NearFood(); F >= 0) { EatFood(F); return; }
 	if (NearTape()) { PlayTape(); return; }
-	if (HeadP.X > 230.0)
+	if (const int32 W = Zone(HeadP); W == 2)
 	{
-		Sound(TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik"), 0.3f);
-		switch (Page++ % 3)
+		switch (HubDoor())
 		{
-		case 0: Say(FString::Printf(TEXT("%d of %d pieces, %.0f tonnes"), B.Itv.Joined, A9Yard::Pieces, A9Yard::Tonnes(B)), A9Yard::StateText(B), 9.f); break;
-		case 1: Say(FString::Printf(TEXT("%d of %d ship tests passed"), static_cast<int32>(FMath::CountBits64(static_cast<uint32>(B.Itv.Tests))), A9Yard::TestCount), A9Yard::Ready(B) ? TEXT("The ship can leave when Mars is in the right place") : TEXT("The ship cannot leave yet"), 9.f); break;
-		default:
-		{
-			const TArray<A9Orbit::FMarsTrip> W = A9Calendar::Windows(A9Ops::Today(B), 1);
-			if (W.Num() && W[0].bOk) { Say(FString::Printf(TEXT("Next way to Mars: leave %s"), *A9Ops::DateText(W[0].Depart)), FString::Printf(TEXT("%.0f days on the way"), W[0].Days), 9.f); }
-			else { Say(TEXT("No way to Mars found"), FString(), 6.f); }
-		}
+		case 0: Through(FVector(QuartersX - 165.0, 0, 10), 0.f); break;
+		case 1: if (Air) { Air->FadeOut(0.3f, 0.f); } HeadV = FVector::ZeroVector; Gym = AA9GymRoom::Open(GetWorld(), true); break;
+		case 2: Through(FVector(HubX, 215.0 - SideY, 10), -90.f); break;
+		default: Through(FVector(HubX, SideY - 215.0, 10), 90.f); break;
 		}
 	}
-	else if (HeadP.X < GymDoor && HeadP.X > QuartersX + 230.0) { Through(true); }
-	else if (InQuarters() && HeadP.X > QuartersX + 120.0) { Through(false); }
+	else if (W >= 3)
+	{
+		if (FMath::Abs(HeadP.Y) < SideY - 150.0) { Through(FVector(HubX, W == 3 ? -85.0 : 85.0, 10), W == 3 ? 90.f : -90.f); }
+		else if (W == 4) { Say(TEXT("Fresh food, and a little oxygen"), TEXT("The machines still make most of the air"), 7.f); }
+		else if (AtDesk()) { ShipStatus(); }
+	}
+	else if (HeadP.X > 230.0) { ShipStatus(); }
+	else if (HeadP.X < GymDoor && HeadP.X > QuartersX + 230.0) { Through(FVector(QuartersX + 170.0, 0, 10), 180.f); }
+	else if (InQuarters() && HeadP.X > QuartersX + 120.0) { Through(FVector(-640.0, 0, 10), 0.f); }
 	else if (InQuarters() && HeadP.X > QuartersX - 130.0)
 	{
 		if (NearBerth()) { Sleep(); } else { Say(TEXT("Three berths, three lockers"), TEXT("CMD   ENG   SCI"), 6.f); }
 	}
-	else if (InQuarters())
-	{
-		if (Air) { Air->FadeOut(0.3f, 0.f); }
-		HeadV = FVector::ZeroVector;
-		Gym = AA9GymRoom::Open(GetWorld(), true);
-	}
+	else if (InQuarters()) { Through(FVector(HubX + 85.0, 0, 10), 180.f); }
 	else if (HeadP.X < -260.0)
 	{
 		FString Names;
@@ -541,13 +560,50 @@ void AA9ItvOrbit::Cabin(float Dt)
 	}
 }
 
+/** Geminin durumu: uçuş güvertesinde ve seyir odasının konsollarında. */
+void AA9ItvOrbit::ShipStatus()
+{
+	const FA9BaseRecord& B = A9LunarMemory::Get().Base;
+	Sound(TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik"), 0.3f);
+	switch (Page++ % 3)
+	{
+	case 0: Say(FString::Printf(TEXT("%d of %d pieces, %.0f tonnes"), B.Itv.Joined, A9Yard::Pieces, A9Yard::Tonnes(B)), A9Yard::StateText(B), 9.f); break;
+	case 1: Say(FString::Printf(TEXT("%d of %d ship tests passed"), static_cast<int32>(FMath::CountBits64(static_cast<uint32>(B.Itv.Tests))), A9Yard::TestCount), A9Yard::Ready(B) ? TEXT("The ship can leave when Mars is in the right place") : TEXT("The ship cannot leave yet"), 9.f); break;
+	default:
+	{
+		const TArray<A9Orbit::FMarsTrip> W = A9Calendar::Windows(A9Ops::Today(B), 1);
+		if (W.Num() && W[0].bOk) { Say(FString::Printf(TEXT("Next way to Mars: leave %s"), *A9Ops::DateText(W[0].Depart)), FString::Printf(TEXT("%.0f days on the way"), W[0].Days), 9.f); }
+		else { Say(TEXT("No way to Mars found"), FString(), 6.f); }
+	}
+	}
+}
+
+const TCHAR* AA9ItvOrbit::Prompt() const
+{
+	const int32 W = Zone(HeadP);
+	if (W == 2)
+	{
+		switch (HubDoor())
+		{
+		case 0: return TEXT("E: Crew quarters      Q: Leave the ship");
+		case 1: return TEXT("E: Exercise room      Q: Leave the ship");
+		case 2: return TEXT("E: Observation room      Q: Leave the ship");
+		default: return TEXT("E: Greenhouse      Q: Leave the ship");
+		}
+	}
+	if (W >= 3) { return FMath::Abs(HeadP.Y) < SideY - 150.0 ? TEXT("E: Open the hatch      Q: Leave the ship") : W == 4 ? TEXT("E: Look at the plants      Q: Leave the ship") : AtDesk() ? TEXT("E: Ship status      Q: Leave the ship") : TEXT("Q: Leave the ship"); }
+	return HeadP.X > 230.0 ? TEXT("E: Ship status      Q: Leave the ship") : (InQuarters() ? (HeadP.X > QuartersX + 120.0 ? TEXT("E: Open the hatch      Q: Leave the ship") : HeadP.X < QuartersX - 130.0 ? TEXT("E: Open the hatch      Q: Leave the ship") : NearBerth() ? TEXT("E: Sleep      Q: Leave the ship") : TEXT("Q: Leave the ship")) : HeadP.X < GymDoor ? TEXT("E: Open the hatch      Q: Leave the ship") : HeadP.X < -260.0 ? TEXT("E: Who sits at this table      Q: Leave the ship") : TEXT("Q: Leave the ship"));
+}
+
 bool AA9ItvOrbit::NearBerth() const { return InQuarters() && FMath::Abs(HeadP.Y) > 52.0 && HeadP.X > QuartersX - 190.0 && HeadP.X < QuartersX - 10.0; }
 
 /** Kapının çarkı döner, görüntü kararır, öbür yanda açılır. */
-void AA9ItvOrbit::Through(bool bAft)
+void AA9ItvOrbit::Through(const FVector& To, float ToYaw)
 {
 	if (Passing != 0) { return; }
-	Passing = bAft ? 1 : -1;
+	Passing = 1;
+	PassTo = To;
+	PassYaw = ToYaw;
 	PassLeft = 1.5f;
 	WheelLeft = 2.4f;
 	HeadV = FVector::ZeroVector;
@@ -588,10 +644,10 @@ void AA9ItvOrbit::Pass(float Dt)
 	}
 	else
 	{
-		HeadP = FVector(Passing > 0 ? QuartersX + 170.0 : -640.0, 0, 10);
-		Yaw = Passing > 0 ? 180.f : 0.f;
+		HeadP = PassTo;
+		Yaw = PassYaw;
 		Pitch = 0.f;
-		UE_LOG(LogA9Itv, Display, TEXT("[A9] Kapıdan geçildi: %s"), Passing > 0 ? TEXT("mürettebat bölümü") : TEXT("yemek odası"));
+		UE_LOG(LogA9Itv, Display, TEXT("[A9] Kapıdan geçildi: bölge %d"), Zone(HeadP));
 	}
 	Passing = 0;
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) { if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.1f, FLinearColor::Black); } }
@@ -671,7 +727,7 @@ void AA9ItvOrbit::Tick(float DeltaSeconds)
 		else if (const FString Job = bInside ? FirePrompt() : FString(); !Job.IsEmpty()) { Note->Strip = { FString(), Job }; }
 		else if (bInside && NearFood() >= 0) { const int32 F = NearFood(); Note->Strip = { FString(), F == 3 || F == 4 || F >= 6 ? TEXT("E: Drink") : TEXT("E: Eat") }; }
 		else if (bInside && NearTape()) { Note->Strip = { FString(), TapeLeft > 0.f ? TEXT("E: Stop the tape") : TEXT("E: Play the tape") }; }
-		else if (bInside) { Note->Strip = { FString(), HeadP.X > 230.0 ? TEXT("E: Ship status      Q: Leave the ship") : (InQuarters() ? (HeadP.X > QuartersX + 120.0 ? TEXT("E: Open the hatch      Q: Leave the ship") : HeadP.X < QuartersX - 130.0 ? TEXT("E: Exercise room      Q: Leave the ship") : NearBerth() ? TEXT("E: Sleep      Q: Leave the ship") : TEXT("Q: Leave the ship")) : HeadP.X < GymDoor ? TEXT("E: Open the hatch      Q: Leave the ship") : HeadP.X < -260.0 ? TEXT("E: Who sits at this table      Q: Leave the ship") : TEXT("Q: Leave the ship")) }; }
+		else if (bInside) { Note->Strip = { FString(), Prompt() }; }
 		else if (PodV.Size() > 0.05) { Note->Strip = { FString(), FString::Printf(TEXT("%.1f m/s"), PodV.Size()) }; }
 		Note->Redraw();
 	}
@@ -691,6 +747,7 @@ FString AA9ItvOrbit::Debug(const TArray<FString>& Args)
 	}
 	else if (A == TEXT("yangin")) { TestFire(); }
 	else if (A == TEXT("bas")) { FireUse(); }
+	else if (A == TEXT("e")) { TestUse = true; }
 	else if (A == TEXT("teyp")) { PlayTape(); }
 	else if (A == TEXT("ye") && Args.Num() > 1) { EatFood(FCString::Atoi(*Args[1])); }
 	else if (A == TEXT("it")) { TestGo = FVector(F(1), F(2), F(3)); TestLeft = Args.Num() > 4 ? static_cast<float>(F(4)) : 1.f; }

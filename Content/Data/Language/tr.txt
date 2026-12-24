@@ -3521,6 +3521,12 @@ Fit a spare fan at the life support rack	Yaşam destek rafına yedek fan tak
 ITV-01: a fan bearing in the life support rack is stuck. The motor is too hot	ITV-01: yaşam destek rafında bir fan yatağı sıkıştı. Motor çok ısındı
 ITV-01: the crew put out the fire. One spare part was lost	ITV-01: mürettebat alevi söndürdü. Bir yedek parça gitti
 E: Read the last page of the log	E: Kayıt defterinin son sayfasını oku
+E: Crew quarters      Q: Leave the ship	E: Mürettebat bölümü      Q: Gemiden çık
+E: Observation room      Q: Leave the ship	E: Seyir odası      Q: Gemiden çık
+E: Greenhouse      Q: Leave the ship	E: Sera      Q: Gemiden çık
+E: Look at the plants      Q: Leave the ship	E: Bitkilere bak      Q: Gemiden çık
+Fresh food, and a little oxygen	Taze yiyecek ve biraz oksijen
+The machines still make most of the air	Havanın çoğunu yine makineler yapar
 NOW	şimdi
 BEFORE	ÖNCEKİLER
 NOTE	NOT

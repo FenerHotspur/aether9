@@ -19,7 +19,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Life, Log, All);
 namespace
 {
 	TAutoConsoleVariable<float> CVarHour(TEXT("a9.GemiSaat"), -1.f, TEXT("Gemi günü sınaması: 0-24, -1 = kendi akar"));
-	constexpr double RoomAt = -480.0, Aft = -980.0;      // cm (A9ItvOrbit: RoomX, QuartersX)
+	constexpr double RoomAt = -480.0, Aft = -980.0, Hub = -1350.0;      // cm (A9ItvOrbit: RoomX, QuartersX)
 	constexpr double SecondsAnHour = 80.0;               // gemi günü 32 dakikada döner; oyuncu bir ziyarette öğün, iş ve uyku görür
 	constexpr int32 FireDeed = 1000, SeatDeed = 1001, AidDeed = 1002, FightDeed = 1003;
 	const FVector FireAt(-648.0, 122.0, 34.0);
@@ -84,7 +84,12 @@ namespace
 			{ TEXT("bed_c"), TEXT(""), 1, FVector(Aft - 104, 201, -88), 0.f, EMove::Sleep, None, None, None, nullptr, 0, Rest, 300.f, 600.f, 3.f, false },
 			{ TEXT("locker"), TEXT(""), 1, FVector(Aft + 110, -112, -12), -90.f, EMove::Hold, FVector(Aft + 98, -160, 6), FVector(Aft + 124, -160, -6), FVector(Aft + 110, -180, 0), nullptr, 0, Own | Work, 15.f, 28.f, 1.f, false },
 			{ TEXT("fix_part"), TEXT("EO"), 1, FVector(Aft + 36, 106, -50), -90.f, EMove::Screw, FVector(Aft + 26, 40, -54), FVector(Aft + 48, 42, -52), FVector(Aft + 36, 34, -60), TEXT("Tornavida"), 1, Work, 40.f, 70.f, 1.5f, true },
-			{ TEXT("letters"), TEXT(""), 1, FVector(Aft - 60, 20, 6), 30.f, EMove::Write, None, None, None, TEXT("K_Defter"), 0, Own, 35.f, 60.f, 1.4f, false } };
+			{ TEXT("letters"), TEXT(""), 1, FVector(Aft - 60, 20, 6), 30.f, EMove::Write, None, None, None, TEXT("K_Defter"), 0, Own, 35.f, 60.f, 1.4f, false },
+			// ---- seyir odası ve sera (Tools/a9_yan_mesh.py)
+			{ TEXT("watch_desk"), TEXT("LSO"), 3, FVector(Hub + 66, -466, -74), 0.f, EMove::Type, FVector(Hub + 118, -484, -58), FVector(Hub + 118, -448, -58), FVector(Hub + 142, -466, -36), nullptr, 0, Work, 35.f, 70.f, 1.5f, true },
+			{ TEXT("window_oval"), TEXT(""), 3, FVector(Hub - 20, -622, 6), -90.f, EMove::Gaze, None, FVector(Hub - 40, -664, 40), FVector(Hub - 60, -1300, 0), nullptr, 0, Own, 25.f, 50.f, 1.5f, false },
+			{ TEXT("green_care"), TEXT("SDO"), 4, FVector(Hub - 92, 440, -22), 180.f, EMove::Stir, FVector(Hub - 134, 454, -62), FVector(Hub - 134, 426, -60), FVector(Hub - 160, 440, -72), nullptr, 1, Work | Own, 28.f, 55.f, 1.8f, false },
+			{ TEXT("green_seed"), TEXT("SDO"), 4, FVector(Hub + 88, 366, -14), 180.f, EMove::Stir, FVector(Hub + 34, 380, -44), FVector(Hub + 34, 352, -44), FVector(Hub + 6, 366, -52), nullptr, 1, Work, 25.f, 45.f, 1.4f, false } };
 		return D;
 	}
 	double Hour24(double H) { const double X = FMath::Fmod(H, 24.0); return X < 0.0 ? X + 24.0 : X; }
@@ -120,12 +125,11 @@ namespace
 /** Oyuncu bu noktayı göremez mi? İki bölüm arasındaki kapı kapalıdır: geçiş yalnız görülmediğinde olur. */
 bool AA9ItvOrbit::Unseen(const FVector& P) const
 {
-	const bool bAftP = P.X < QuartersX + 230.0;
-	if (bAftP != InQuarters()) { return true; }
+	if (Zone(P) != Zone(HeadP)) { return true; }
 	// Arkanda ya da görüşün çok dışında kalan da görülmez (görüş yarısı 37 derece).
 	const FVector To = P + FVector(0.0, 0.0, 10.0) - HeadP;
 	if (To.Size() > 150.0 && FVector::DotProduct(To.GetSafeNormal(), FRotator(Pitch, Yaw, 0.f).Vector()) < 0.30) { return true; }
-	if (InQuarters()) { return false; }
+	if (!InFront()) { return false; }
 	return HeadP.X > 40.0 ? P.X < -215.0 && FMath::Abs(P.Y) > 84.0 : HeadP.X < -215.0 && P.X > 20.0 && FMath::Abs(P.Y) > 84.0;
 }
 
@@ -142,8 +146,8 @@ void AA9ItvOrbit::Route(FMind& M, const FVector& To, bool bSeat) const
 	FVector At = M.P;
 	auto Add = [&](const FVector& P) { if (FVector::Dist(P, At) > 12.0) { M.Path.Add(P); At = P; } };
 	auto SeatTop = [](const FVector& S) { return FVector(262.0, S.Y, 44.0); };
-	const bool bSame = (At.X < QuartersX + 230.0) == (To.X < QuartersX + 230.0);
-	if (!bSame) { M.Path.Add(To); return; }
+	const bool bSame = Zone(At) == Zone(To);
+	if (!bSame || Zone(At) >= 2) { M.Path.Add(To); return; }
 	if (At.X < QuartersX + 230.0)
 	{
 		// Bölümün ortasında masa: üstünden geçilir.
@@ -189,8 +193,7 @@ int32 AA9ItvOrbit::ChooseDeed(int32 K) const
 		for (const TCHAR* C = X.Posts; *C; ++C) { int32 At; bMine = bMine || M.Posts.FindChar(*C, At); }
 		if (!bMine) { continue; }
 		// Kapalı kapıdan geçiş görülmez: oyuncu iki yeri de görmüyorsa olur.
-		const bool bAftM = M.P.X < QuartersX + 230.0;
-		if (M.Deed >= 0 && bAftM != (X.Room == 1) && !(Unseen(M.P) && Unseen(X.P))) { continue; }
+		if (M.Deed >= 0 && Zone(M.P) != Zone(X.P) && !(Unseen(M.P) && Unseen(X.P))) { continue; }
 		bool bFree = true;
 		for (int32 o = 0; o < Minds.Num(); ++o) { if (o != K && Minds[o].Deed >= 0 && FVector::Dist(Minds[o].Goal, X.P) < 88.0) { bFree = false; } }
 		if (!bFree) { continue; }
@@ -211,7 +214,7 @@ void AA9ItvOrbit::GiveDeed(int32 K, int32 Deed, bool bAtOnce)
 	FMind& M = Minds[K];
 	const FDeed D = Deed >= FireDeed ? Urgent(Deed) : Deeds()[Deed];
 	if (Gate == K && (bAtOnce || !InPassage(M.P))) { Gate = -1; }      // geçidin içindeyken yön değiştirse de sıra onundur
-	const bool bLeap = bAtOnce || (D.Room == 1) != (M.P.X < QuartersX + 230.0);
+	const bool bLeap = bAtOnce || Zone(D.P) != Zone(M.P);
 	if (M.Deed >= 0) { M.Last.Add(M.Deed, LifeClock); }
 	M.Deed = Deed;
 	M.Goal = D.P;

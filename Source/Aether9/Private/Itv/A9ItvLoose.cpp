@@ -48,7 +48,7 @@ void AA9ItvOrbit::TickLoose(float Dt)
 		}
 	}
 	TapeLeft = FMath::Max(0.f, TapeLeft - Dt);
-	if (TapeSound && TapeLeft > 0.f) { TapeSound->SetVolumeMultiplier(InQuarters() ? 0.f : static_cast<float>(FMath::GetMappedRangeValueClamped(FVector2D(90.0, 620.0), FVector2D(0.85, 0.16), FVector::Dist(HeadP, TapeAt)))); }
+	if (TapeSound && TapeLeft > 0.f) { TapeSound->SetVolumeMultiplier(!InFront() ? 0.f : static_cast<float>(FMath::GetMappedRangeValueClamped(FVector2D(90.0, 620.0), FVector2D(0.85, 0.16), FVector::Dist(HeadP, TapeAt)))); }
 	const FVector Hand = HeadP + FRotator(Pitch, Yaw, 0.f).RotateVector(FVector(34.0, 0.0, -10.0));
 	for (int32 k = 0; k < Loose.Num(); ++k)
 	{
@@ -104,7 +104,7 @@ void AA9ItvOrbit::TickLoose(float Dt)
 int32 AA9ItvOrbit::NearFood() const
 {
 	// 0-7 yiyecek ve içecek; 8 kronometre, 9 teyp.
-	if (InQuarters() || Bite >= 0) { return -1; }
+	if (!InFront() || Bite >= 0) { return -1; }
 	int32 Best = -1;
 	double Top = 0.93;
 	const FVector Look = FRotator(Pitch, Yaw, 0.f).Vector();
@@ -132,7 +132,7 @@ void AA9ItvOrbit::EatFood(int32 K)
 
 bool AA9ItvOrbit::NearTape() const
 {
-	if (InQuarters()) { return false; }
+	if (!InFront()) { return false; }
 	const FVector To = TapeAt - HeadP;
 	return To.Size() < 150.0 && FVector::DotProduct(To.GetSafeNormal(), FRotator(Pitch, Yaw, 0.f).Vector()) > 0.86;
 }

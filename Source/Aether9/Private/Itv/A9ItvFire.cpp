@@ -77,7 +77,7 @@ void AA9ItvOrbit::TestFire()
 int32 AA9ItvOrbit::FireJob() const
 {
 	const uint8 S = A9LunarMemory::Get().Base.Itv.FanStage;
-	if (S == Fine || !bInside || InQuarters()) { return 0; }
+	if (S == Fine || !bInside || !InFront()) { return 0; }
 	const bool bFan = FVector::Dist(HeadP, FanAt) < 150.0, bShelf = FVector::Dist(HeadP, BottleAt) < 150.0;
 	if (bShelf && !bCarry && (S == Burning || bCarryBack)) { return 2; }
 	if (!bFan) { return 0; }
@@ -121,7 +121,7 @@ FString AA9ItvOrbit::FirePrompt() const
 	}
 	// Kolayda bir sonraki adımı söyler; diğerlerinde lambaya ve gözüne güvenirsin.
 	const uint8 S = A9LunarMemory::Get().Base.Itv.FanStage;
-	if (S == Fine || InQuarters() || !Aether9CVars::IsEasyMode()) { return FString(); }
+	if (S == Fine || !InFront() || !Aether9CVars::IsEasyMode()) { return FString(); }
 	if (!bPowerCut) { return TEXT("Smoke at the life support rack: go there and cut the power"); }
 	if (S == Burning) { return bCarry ? TEXT("Take the extinguisher to the fire") : TEXT("The extinguisher hangs between the windows"); }
 	return TEXT("Fit a spare fan at the life support rack");
@@ -136,7 +136,7 @@ void AA9ItvOrbit::TickFire(float Dt)
 	StageFor += Dt;
 	const uint8 Was = I.FanStage;
 	if (UA9ShipTalkSubsystem* L = GetWorld()->GetSubsystem<UA9ShipTalkSubsystem>()) { L->SetAlarm(Was == Smoking || Was == Burning); }
-	if (I.FanStage == Fine && InsideFor > 25.f && !InQuarters() && Passing == 0 && B.Hours - I.FanSince > FanLife)
+	if (I.FanStage == Fine && InsideFor > 25.f && InFront() && Passing == 0 && B.Hours - I.FanSince > FanLife)
 	{
 		I.FanStage = Smoking;
 		bPowerCut = false;
