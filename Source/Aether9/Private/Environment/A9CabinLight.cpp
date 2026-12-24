@@ -77,8 +77,11 @@ bool UA9CabinLight::Build()
 	FMemory::Memcpy(&T->High, Raw.GetData() + 32, 12);
 	const int64 Count = int64(T->X) * T->Y * T->Z * T->Dirs * T->Dirs * 4 * 2;
 	if (T->X != 18 || T->Y != 18 || T->Z != 14 || T->Dirs < 4 || T->Dirs > 32 || Raw.Num() != 44 + Count * 2) { UE_LOG(LogA9CabinLight, Warning, TEXT("[A9] Kokpit ışık verisi bozuk")); return false; }
+	// Dosyada nokta nokta durur; oyunda yön yön okunur. Yönü başa al: harmanlama ardışık bellekten geçer.
 	T->Data.SetNumUninitialized(static_cast<int32>(Count));
-	FMemory::Memcpy(T->Data.GetData(), Raw.GetData() + 44, Count * 2);
+	const FFloat16* In = reinterpret_cast<const FFloat16*>(Raw.GetData() + 44);
+	const int32 Cells = T->Dirs * T->Dirs, Points = T->X * T->Y * T->Z;
+	for (int32 s = 0; s < 2; ++s) { for (int32 k = 0; k < Points; ++k) { for (int32 q = 0; q < Cells; ++q) { FMemory::Memcpy(&T->Data[((int64(s) * Cells + q) * Points + k) * 4], In + ((int64(s) * Points + k) * Cells + q) * 4, 8); } } }
 	Table = T;
 	Now.SetNumZeroed(T->X * T->Y * T->Z);
 	Goal = Now;
@@ -175,6 +178,12 @@ void UA9CabinLight::Tick(float DeltaTime)
 	if (Wait <= 0.f && !Job.IsValid())
 	{
 		Wait = 0.10f;
+		const FVector4f Key(FVector3f(F.InverseTransformVectorNoScale(Cabin->GetSunDirection())), Cabin->GetSunLux());
+		const FVector3f KeyDown(F.InverseTransformVectorNoScale(FVector::DownVector));
+		// Yön yarım dereceden az değiştiyse hesap aynı kalır.
+		if (!bFirst && FVector3f(Key).Equals(FVector3f(LastKey), 0.006f) && FMath::IsNearlyEqual(Key.W, LastKey.W, 50.f) && KeyDown.Equals(LastDown, 0.006f)) { return Settle(DeltaTime); }
+		LastKey = Key;
+		LastDown = KeyDown;
 		const FVector3f Sun(F.InverseTransformVectorNoScale(Cabin->GetSunDirection())), Down(F.InverseTransformVectorNoScale(FVector::DownVector));
 		const float Lux = Cabin->GetSunLux();
 		// Aşağıdaki yüzey: Lambert, yansıtma 0.12 (Ay'ın ortalaması). Güneş alçaldıkça söner.
@@ -187,8 +196,8 @@ void UA9CabinLight::Tick(float DeltaTime)
 			auto Add = [&](int32 Set, int32 Cell, float Weight)
 			{
 				if (Weight <= 0.f) { return; }
-				const FFloat16* P = T->Data.GetData() + (int64(Set) * Points * Cells + Cell) * 4;
-				for (int32 k = 0; k < Points; ++k, P += Cells * 4) { FVector4f& V = Out[k]; V.X += Weight * P[0].GetFloat(); V.Y += Weight * P[1].GetFloat(); V.Z += Weight * P[2].GetFloat(); V.W += Weight * P[3].GetFloat(); }
+				const FFloat16* P = T->Data.GetData() + (int64(Set) * Cells + Cell) * Points * 4;
+				for (int32 k = 0; k < Points; ++k, P += 4) { FVector4f& V = Out[k]; V.X += Weight * P[0].GetFloat(); V.Y += Weight * P[1].GetFloat(); V.Z += Weight * P[2].GetFloat(); V.W += Weight * P[3].GetFloat(); }
 			};
 			// Güneş: yalnız sekmeler, dört komşu yön arasında.
 			const FVector2f UV = Octa(Sun);
@@ -211,7 +220,14 @@ void UA9CabinLight::Tick(float DeltaTime)
 			return Out;
 		});
 	}
+	Settle(DeltaTime);
+}
+
+void UA9CabinLight::Settle(float DeltaTime)
+{
 	const float Blend = 1.f - FMath::Exp(-9.f * DeltaTime);
-	for (int32 k = 0; k < Now.Num(); ++k) { Now[k] += (Goal[k] - Now[k]) * Blend; }
-	Upload();
+	float Far = 0.f;
+	for (int32 k = 0; k < Now.Num(); ++k) { const FVector4f D = Goal[k] - Now[k]; Far = FMath::Max(Far, FMath::Abs(D.X)); Now[k] += D * Blend; }
+	if (Far > 0.5f || !bStill) { Upload(); }
+	bStill = Far <= 0.5f;
 }

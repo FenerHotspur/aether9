@@ -34,6 +34,8 @@ private:
 	struct FTable { int32 X = 0, Y = 0, Z = 0, Dirs = 0; FVector3f Low, High; TArray<FFloat16> Data; };
 	bool Build();
 	void Upload();
+	/** Hedefe yumuşak geçiş; değişmiyorsa doku yeniden yüklenmez. */
+	void Settle(float DeltaTime);
 	/** Haritanın sabit dolgu ışıkları: gerçek seken ışık varken kısılır, dışarı çıkınca eski değerine döner. */
 	void Fill(float Scale);
 
@@ -46,5 +48,7 @@ private:
 	TArray<TPair<TWeakObjectPtr<ULightComponent>, float>> Fills;
 	float FillNow = 1.f;
 	float Wait = 0.f;
-	bool bFailed = false, bFirst = true;
+	bool bFailed = false, bFirst = true, bStill = false;
+	FVector4f LastKey = FVector4f(0.f, 0.f, 0.f, 0.f);
+	FVector3f LastDown = FVector3f::ZeroVector;
 };

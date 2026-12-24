@@ -20,7 +20,9 @@
 #include "InputMappingContext.h"
 #include "Interaction/InteractableInterface.h"
 #include "Cockpit/BaseCockpitSwitch.h"
+#include "HAL/IConsoleManager.h"
 #include "Spacecraft/SpacecraftActor.h"
+#include "Spacecraft/SpacecraftFlightComponent.h"
 #include "InputCoreTypes.h"
 #include "EngineUtils.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -166,6 +168,7 @@ void AAstronautPawn::Tick(float DeltaSeconds)
 		}
 	}
 	UpdateHeadLook(DeltaSeconds);
+	UpdateFloating(DeltaSeconds);
 	UpdateZoom(DeltaSeconds);
 	UpdateVisor(DeltaSeconds);
 
@@ -876,6 +879,30 @@ void AAstronautPawn::UpdateHeadLook(float DeltaSeconds)
 
 	// Koltuğa göreli dönüş: araç dünya uzayında nasıl dönerse dönsün geçerli.
 	HeadPivot->SetRelativeRotation(FRotator(HeadPitch, HeadYaw, 0.f));
+}
+
+static TAutoConsoleVariable<float> CVarFloating(TEXT("a9.KokpitSuzulme"), 1.f, TEXT("Kokpitte ağırlıksız süzülme: 0 = yok, 1 = olağan (Meridian ile aynı his), 2 = belirgin."));
+
+void AAstronautPawn::UpdateFloating(float DeltaSeconds)
+{
+	// Meridian'daki hareketin kemerli hâli. Serbest düşüşte tam, motor çalışırken neredeyse yok, yere değince durur.
+	float Goal = 0.f;
+	const AActor* Craft = GetAttachParentActor();
+	if (const USpacecraftFlightComponent* Flight = Craft ? Craft->FindComponentByClass<USpacecraftFlightComponent>() : nullptr)
+	{
+		const float Throttle = Flight->GetActualThrottle() * Flight->GetThrustScale();
+		const bool bResting = Flight->HasGravity() && Throttle < 0.02f && Craft->GetVelocity().Size() < 4.0;
+		Goal = bResting ? 0.f : FMath::Lerp(1.f, 0.12f, FMath::Clamp(Throttle * 8.f, 0.f, 1.f));
+	}
+	// Şalter seçerken ve yakından bakarken el ile göz ayrılmasın.
+	if (ControlMode == EAstronautControlMode::Panel || bQuickFocusHeld || bZoomHeld) { Goal *= 0.25f; }
+	if (bMenuLook) { Goal = 0.f; }
+	FloatLevel = FMath::FInterpTo(FloatLevel, Goal * FMath::Clamp(CVarFloating.GetValueOnGameThread(), 0.f, 3.f), DeltaSeconds, 0.9f);
+	FloatClock += DeltaSeconds;
+	const float T = FloatClock;
+	const FVector Drift(FMath::PerlinNoise1D(T * 0.23f) * 1.1, FMath::PerlinNoise1D(T * 0.19f + 20.f) * 1.4, FMath::PerlinNoise1D(T * 0.27f + 40.f) * 1.5);
+	const FRotator Tilt(FMath::PerlinNoise1D(T * 0.21f + 9.f) * 0.5f, 0.f, FMath::PerlinNoise1D(T * 0.17f + 3.f) * 1.0f);
+	Camera->SetRelativeLocationAndRotation(FVector(9.0, 0.0, 11.0) + Drift * FloatLevel, Tilt * FloatLevel);
 }
 
 void AAstronautPawn::UpdateZoom(float DeltaSeconds)

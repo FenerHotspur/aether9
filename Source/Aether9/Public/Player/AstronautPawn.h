@@ -432,6 +432,8 @@ private:
 
 	// Kare başı güncellemeler
 	void UpdateHeadLook(float DeltaSeconds);
+	/** Kemerin içinde ağırlıksız süzülme (a9.KokpitSuzulme). */
+	void UpdateFloating(float DeltaSeconds);
 	void UpdateFocusTrace();
 	void UpdateZoom(float DeltaSeconds);
 	void UpdateVisor(float DeltaSeconds);
@@ -471,6 +473,7 @@ private:
 	float MenuPitch = 0.f;
 	float MenuFOV = 70.f;
 	FVector MenuPivotSaved = FVector::ZeroVector;
+	float FloatLevel = 0.f, FloatClock = 0.f;
 	bool bZoomHeld = false;
 
 	// Hızlı odak
