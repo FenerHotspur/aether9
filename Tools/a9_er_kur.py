@@ -140,7 +140,8 @@ float kp=Yagis.x*Safak.x*smoothstep(2.35,1.9,h);float kn=f.vn(float3(d.xy/max(d.
 float3 ko=lerp(float3(.030,.036,.052),float3(.062,.066,.082),kn)*(1.+.5*sn);ko=lerp(ko,sfu*.55,exp(-el*26.)*(.25+.75*sn));sky=lerp(sky,ko,kp*.94);st*=1.-kp;bk0*=1.-kp;
 float3 col=st*st*.8*(1.-skyT*(1.-.55*Safak.x))+sky*skyT;
 if(!hit){
- if(d.z<0.){float p=max(-disc/(2.*R),0.);float w=smoothstep(12.,70.,h);
+ // Yatay bakışın üstünde ışın yalnız yukarıdaki havayı görür: parıltı kesilmez, yarıdan sıfıra iner. 190 km ve üstünde (onaylı yörünge) çarpan 1'dir.
+ if(d.z<.6){float p=d.z<0.?max(-disc/(2.*R),0.):h;float w=smoothstep(12.,70.,h);float qz=exp(-abs(d.z)/.085)*.5;w*=d.z<0.?lerp(1.-qz,1.,smoothstep(110.,190.,h)):qz;
   float3 tn=normalize(float3(0,0,R+h)-d*b);float ts=dot(tn,sun);float gu=lerp(1.,smoothstep(-.12,.10,ts),smoothstep(110.,190.,h));float3 al=lerp(float3(1.,1.,1.),lerp(float3(1.5,.52,.16),float3(1.,1.,1.),smoothstep(-.05,.22,ts)),smoothstep(110.,190.,h));
   col+=w*gu*(exp(-p/15.)*float3(.16,.38,.95)*.9+exp(-p/4.)*float3(.6,.72,.8)*.55*al+exp(-p/38.)*float3(.03,.13,.62)*lerp(.35,.55,smoothstep(110.,190.,h)));
   col+=smoothstep(110.,190.,h)*(1.-gu)*exp(-pow((p-92.)/6.,2.))*float3(.30,1.,.42)*.018;}   // gece: 92 km'de yeşilimsi hava parıltısı
