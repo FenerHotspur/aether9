@@ -27,6 +27,8 @@ namespace
 
 	TAutoConsoleVariable<float> CVarFill(TEXT("a9.KokpitDolgu"), 0.40f, TEXT("Seken ışık açıkken haritanın sabit dolgu ışıklarının payı: 1 = eski düz aydınlık."));
 
+	TAutoConsoleVariable<int32> CVarFold(TEXT("a9.KokpitDolguGom"), 1, TEXT("Kokpitin yerel dolgu ışıkları: 1 = ışık haritasında, 0 = ayrı ışık geçişleri."));
+
 	/** Yönün sekizyüzlü haritadaki yeri, 0..1 (Tools/isik/gi.c ile aynı). */
 	FVector2f Octa(const FVector3f& D)
 	{
@@ -134,13 +136,62 @@ void UA9CabinLight::Fill(float Scale)
 	FillNow = Scale;
 }
 
+void UA9CabinLight::FoldFills(bool bFold, const FTransform& Frame)
+{
+	if (bFold != bFolded)
+	{
+		if (bFold)
+		{
+			Folded.Reset();
+			for (const TPair<TWeakObjectPtr<ULightComponent>, float>& L : Fills)
+			{
+				UPointLightComponent* P = Cast<UPointLightComponent>(L.Key.Get());
+				if (P && P->IsVisible() && P->Mobility == EComponentMobility::Movable && !P->CastShadows) { Folded.Add(P); }
+			}
+			UE_LOG(LogA9CabinLight, Display, TEXT("[A9] Haritaya yazılan dolgu ışığı: %d"), Folded.Num());
+		}
+		for (const TWeakObjectPtr<UPointLightComponent>& P : Folded) { if (P.IsValid()) { P->SetVisibility(!bFold); } }
+		bFolded = bFold;
+		FoldSum = -1.f;
+		bStill = false;
+		if (!bFold) { FillTerm.Reset(); }
+	}
+	if (!bFold || Folded.Num() == 0) { return; }
+	// Işıkların şiddeti (güç kesilmesi, ayar) değişince yeniden yazılır; yerleri kokpitte sabittir.
+	float Sum = 0.f;
+	for (int32 i = 0; i < Folded.Num(); ++i) { if (Folded[i].IsValid()) { Sum += Folded[i]->Intensity * (1.f + 0.37f * i); } }
+	if (FMath::IsNearlyEqual(Sum, FoldSum, FMath::Max(0.05f, Sum * 0.004f))) { return; }
+	FoldSum = Sum;
+	bStill = false;
+	const int32 X = Table->X, Y = Table->Y, Z = Table->Z;
+	FillTerm.Init(FVector4f(0.f, 0.f, 0.f, 0.f), X * Y * Z);
+	for (const TWeakObjectPtr<UPointLightComponent>& P : Folded)
+	{
+		if (!P.IsValid()) { continue; }
+		// ComputeLightBrightness ters kare ışıkta kandela x cm karesi verir: uzaklığın karesine bölününce lüks olur.
+		const FVector3f At(Frame.InverseTransformPosition(P->GetComponentLocation()));
+		const float Power = P->ComputeLightBrightness(), Reach = P->AttenuationRadius;
+		for (int32 k = 0; k < Z; ++k) { for (int32 j = 0; j < Y; ++j) { for (int32 i = 0; i < X; ++i)
+		{
+			const FVector3f C = Table->Low + (Table->High - Table->Low) * FVector3f(i / (X - 1.f), j / (Y - 1.f), k / (Z - 1.f));
+			const FVector3f D = At - C;
+			const float R2 = D.SizeSquared(), Edge = FMath::Square(FMath::Max(0.f, 1.f - FMath::Square(R2 / (Reach * Reach))));
+			// Izgara 11 cm: ışığın dibindeki tepe değer yumuşatılır.
+			const float Lux = Power / FMath::Max(R2, 420.f) * Edge;
+			const FVector3f V = D.GetSafeNormal() * Lux;
+			FillTerm[(k * Y + j) * X + i] += FVector4f(Lux, V.X, V.Y, V.Z);      // toplam, sonra yön
+		} } }
+	}
+}
+
 void UA9CabinLight::Upload()
 {
 	const int32 X = Table->X, Y = Table->Y, Z = Table->Z, W = X * Z;
 	FFloat16Color* Out = new FFloat16Color[W * Y];
 	for (int32 k = 0; k < Z; ++k) { for (int32 j = 0; j < Y; ++j) { for (int32 i = 0; i < X; ++i)
 	{
-		const FVector4f& V = Now[(k * Y + j) * X + i];      // yönlü üç bileşen + toplam
+		const int32 Q = (k * Y + j) * X + i;
+		const FVector4f V = FillTerm.IsValidIndex(Q) ? Now[Q] + FillTerm[Q] : Now[Q];      // yönlü üç bileşen + toplam
 		Out[j * W + k * X + i] = FFloat16Color(FLinearColor(V.Y, V.Z, V.W, V.X));
 	} } }
 	FUpdateTextureRegion2D* Region = new FUpdateTextureRegion2D(0, 0, 0, 0, W, Y);
@@ -160,6 +211,7 @@ void UA9CabinLight::Tick(float DeltaTime)
 	const bool bOn = Gain > 0.01f && FBox(FVector(Table->Low), FVector(Table->High)).ExpandBy(12.0).IsInside(Eye);
 	if (Volume->bEnabled != bOn) { Volume->bEnabled = bOn; bFirst = bFirst || bOn; }
 	Fill(bOn ? FMath::Lerp(1.f, FMath::Clamp(CVarFill.GetValueOnGameThread(), 0.f, 1.f), FMath::Min(Gain, 1.f)) : 1.f);
+	FoldFills(bOn && CVarFold.GetValueOnGameThread() > 0, F);
 	if (!bOn) { return; }
 
 	const FVector O = F.GetLocation(), Ax = F.GetUnitAxis(EAxis::X), Ay = F.GetUnitAxis(EAxis::Y), Az = F.GetUnitAxis(EAxis::Z);
