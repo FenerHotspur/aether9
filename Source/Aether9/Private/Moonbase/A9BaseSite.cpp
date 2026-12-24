@@ -971,7 +971,7 @@ bool AA9BaseSite::Use(const FVector& P)
 			if (L.X > D && L.X < D + 330.0 && FMath::Abs(L.Y) < 230.0 && !X.Fault) { WantOut[i] = true; WantIn[i] = false; return true; }
 		}
 		if (FVector::Dist2D(L, Service(i)) > 230.0 || TestJob == i) { continue; }
-		if (X.Fault == static_cast<uint8>(EA9Fault::Wear) && !PilotOn() && BeginMend(i)) { return true; }
+		if (X.Fault == static_cast<uint8>(EA9Fault::Wear) && !CVarBasePilot.GetValueOnGameThread() && BeginMend(i)) { return true; }
 		if (X.Fault) { FString Why; if (A9Base::Repair(B, i, Why)) { Sound(TEXT("SW_EX_Kayit"), 0.4f); } Tell(Why, 5.f); Save(true); return true; }
 		if (Is(X, EA9BuildState::Running) && A9Base::WearOf(B, i) >= 0.4f) { FString Why; if (A9Base::Service(B, i, Why)) { Sound(TEXT("SW_EX_Kayit"), 0.4f); } Tell(Why, 5.f); Save(true); return true; }
 		if (Is(X, EA9BuildState::Shell))
@@ -1132,6 +1132,13 @@ void AA9BaseSite::DebugCamera(int32 I)
 			ShowView(true, T.TransformPosition(From[I - 200]), T.TransformPosition(I == 203 ? FVector(60, 0, 105) : FVector(0, 0, 80)), I == 203 ? 70.f : 48.f);
 			return;
 		}
+	}
+	if (I >= 110 && I < 120)   // içeriden kapıya bakış
+	{
+		const FTransform T = Place(I - 110);
+		const double D = A9Base::Buildings()[I - 110].DoorM * 100.0 - LockLen;
+		ShowView(true, T.TransformPosition(FVector(D - 330.0, -40.0, FloorZ + 165.0)), T.TransformPosition(FVector(D - 60.0, 90.0, FloorZ + 170.0)), 84.f);
+		return;
 	}
 	if (I >= 300 && I < 300 + A9Base::N && Posts.IsValidIndex(I - 300) && Posts[I - 300].Box)   // arıza direği
 	{
@@ -1303,6 +1310,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	TickLocks(Dt);
 	TickFaults(Dt);
 	TickMend(Dt);
+	TickGauges(Dt);
 	TickCrew(Dt);
 	if (TestJob >= 0)
 	{

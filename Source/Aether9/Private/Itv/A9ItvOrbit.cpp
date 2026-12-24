@@ -400,7 +400,9 @@ void AA9ItvOrbit::Board(bool bIn)
 		struct FThing { const TCHAR* Name; FVector At; double Yaw = 180.0; };      // yüzü odaya bakar: 180 = +X, 0 = -X
 		for (const FThing& Q : { FThing{ TEXT("Kapi"), FVector(-706, 0, 0) }, FThing{ TEXT("Bilgisayar"), FVector(-692, -122, -131) }, FThing{ TEXT("Yasam"), FVector(-694, 122, -131) }, FThing{ TEXT("Yemek"), FVector(-186, -122, -60), 0.0 }, FThing{ TEXT("Medikal"), FVector(-180, 122, -22), 0.0 },
 			FThing{ TEXT("Sandik"), FVector(-192, 124, -131), 0.0 }, FThing{ TEXT("Bitki"), FVector(34, 134, -118) }, FThing{ TEXT("Oda"), FVector(QuartersX, 0, 0), 0.0 },
-			FThing{ TEXT("Kapi"), FVector(QuartersX - 213, 0, 0) }, FThing{ TEXT("Cark"), FVector(QuartersX - 204.5, 3.2, -6.9) }, FThing{ TEXT("Kapi"), FVector(QuartersX + 213, 0, 0), 0.0 }, FThing{ TEXT("Cark"), FVector(QuartersX + 204.5, -3.2, -6.9), 0.0 }, FThing{ TEXT("Cark"), FVector(-697.5, 3.2, -6.9) } })
+			FThing{ TEXT("Kapi"), FVector(QuartersX - 213, 0, 0) }, FThing{ TEXT("Cark"), FVector(QuartersX - 204.5, 3.2, -6.9) }, FThing{ TEXT("Kapi"), FVector(QuartersX + 213, 0, 0), 0.0 }, FThing{ TEXT("Cark"), FVector(QuartersX + 204.5, -3.2, -6.9), 0.0 }, FThing{ TEXT("Is_Bol1"), FVector(4, 96, 74) }, FThing{ TEXT("Is_Yama"), FVector(-166, 104, 80), 0.0 }, FThing{ TEXT("Is_Bol2"), FVector(-166, -104, 80), 0.0 },
+			FThing{ TEXT("Is_Bol3"), FVector(QuartersX + 212.0, -104, 62), 0.0 }, FThing{ TEXT("Is_Bol4"), FVector(QuartersX - 212.0, 104, 62) }, FThing{ TEXT("Is_Yama"), FVector(QuartersX - 212.0, -104, 62) },
+			FThing{ TEXT("Cark"), FVector(-697.5, 3.2, -6.9) } })
 		{
 			UStaticMeshComponent* C = Put(*(FString(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_")) + Q.Name), Root, FTransform(FRotator(0.0, Q.Yaw, 0.0), Q.At + FVector(RoomX, 0, 0)));
 			C->SetCastShadow(false);

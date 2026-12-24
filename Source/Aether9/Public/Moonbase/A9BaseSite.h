@@ -187,6 +187,10 @@ private:
 	UPROPERTY(Transient) TArray<FA9FaultPost> Posts;
 	UStaticMeshComponent* FaultPart(const TCHAR* Path);
 	void TickFaults(float Dt);
+	/** Yaşam modülünün gösterge panosu: ibreler benzetimin gerçek değerine gider (A9BaseFault.cpp). */
+	void TickGauges(float Dt);
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Hands;
+	TArray<float> HandAt;
 	/** Sigorta tamiri: hangi direk, seçili göz, yanmış göz. Mend < 0: tamir yok. */
 	void TickMend(float Dt);
 	void EndMend();

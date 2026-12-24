@@ -3,7 +3,7 @@ import unreal
 _p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_e=open(_p+'Tools/a9_ex_kur.py',encoding='utf-8').read()
 exec(_e.split("@adim('Dunya malzemeleri')")[0])
 def kaydet(): json.dump(R,open(P+'Saved/A9_AL_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
-PE='*ResolvedView.OneOverPreExposure';G='/Game/Aether9/Moonbase/';K=P+'Kaynak_Varliklar/Alet/';M1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;AD=('Osiloskop','Dozimetre','Kartus','Telsiz','Tablet','Tup','Bilgisayar','Yasam','Kapi','Dolap','Yemek','Bitki','Medikal','Sandik','Yatak','Masa','Tutamak','Oda','Kure','Ikmal','UsKapi','Sigorta','ArizaKutu','Olcer','Tup9','Tripod','Aletler')
+PE='*ResolvedView.OneOverPreExposure';G='/Game/Aether9/Moonbase/';K=P+'Kaynak_Varliklar/Alet/';M1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;AD=('Osiloskop','Dozimetre','Kartus','Telsiz','Tablet','Tup','Bilgisayar','Yasam','Kapi','Dolap','Yemek','Bitki','Medikal','Sandik','Yatak','Masa','Tutamak','Oda','Kure','Ikmal','UsKapi','Sigorta','ArizaKutu','Olcer','Tup9','Tripod','Aletler','Panel')
 @adim('Esya malzemeleri')
 def _():
     for a in AD:
@@ -25,10 +25,17 @@ def _():
     me=m.h('float2 q=uv*4.;if(any(q>1.))return 0.;float2 a=smoothstep(.20,.23,q)*(1.-smoothstep(.77,.80,q));return a.x*a.y;',M1,uv=uv)
     m.cik(m.h('return c*lerp(1.,.16,L);',c=s,L=me),'MP_BASE_COLOR');m.cik(s,'MP_METALLIC','A');m.cik(m.h('return lerp(.55,.22,L);',M1,L=me),'MP_ROUGHNESS')
     m.cik(m.h('return c*c*L*Yanik*Parlak'+PE+';',c=s,L=me,Yanik=m.sp('Yanik',0),Parlak=m.sp('Parlak',2.6)),'MP_EMISSIVE_COLOR');m.bit()
+@adim('Etiketler')
+def _():
+    t=iceri(K+'Doku/T_AL_Isaret.png','Textures','T_AL_Isaret')
+    for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,max_texture_size=1024).items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t);m=Mat('M_AL_Isaret','Materials',two_sided=False,blend_mode=unreal.BlendMode.BLEND_MASKED,opacity_mask_clip_value=.45);s=m.n('TextureSample',texture=t)
+    m.cik(m.h('return c*.92;',c=s),'MP_BASE_COLOR');m.cik(s,'MP_OPACITY_MASK','A');m.cik(m.h('return .62;',M1),'MP_ROUGHNESS')
+    m.cik(m.h('return c*1.0*Guc*Olcek'+PE+';',c=s,Guc=m.sp('Guc',0),Olcek=m.sp('Olcek',.31)),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Esya modelleri')
 def _():
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['mesh']=[]
-    for a in tuple(x for x in AD if x not in('Yatak','Masa','Tutamak','Aletler'))+('Cark','ArizaKapak','Uyari','SigortA','SigortB','OlcerIbre','OlcerDugme','ProbK','ProbS','Sigort','Tork','Tornavida'):
-        n='SM_AL_'+a;x=iceri(K+'Modeller/'+n+'.fbx','Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);[x.set_material(i,eal.load_asset('/Game/Aether9/Itv/Materials/M_IV_Isik' if 'Isik' in str(q.material_slot_name) else G+'Materials/'+(str(q.material_slot_name) if a=='Oda' else 'M_AL_'+{'Cark':'Kapi','ArizaKapak':'ArizaKutu','SigortA':'ArizaKutu','SigortB':'ArizaKutu','OlcerIbre':'Olcer','OlcerDugme':'Olcer','ProbK':'Olcer','ProbS':'Olcer','Sigort':'Aletler','Tork':'Aletler','Tornavida':'Aletler'}.get(a,a)))) for i,q in enumerate(x.static_materials)]
+    for a in tuple(x for x in AD if x not in('Yatak','Masa','Tutamak','Aletler'))+tuple('Is_'+x for x in('Yama','Cikis','Duman','Basinc','Ok','Oklar','Bol1','Bol2','Bol3','Bol4'))+('Ibre','Cark','ArizaKapak','Uyari','SigortA','SigortB','OlcerIbre','OlcerDugme','ProbK','ProbS','Sigort','Tork','Tornavida'):
+        n='SM_AL_'+a;x=iceri(K+'Modeller/'+n+'.fbx','Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);[x.set_material(i,eal.load_asset('/Game/Aether9/Itv/Materials/M_IV_Isik' if 'Isik' in str(q.material_slot_name) else G+'Materials/'+(str(q.material_slot_name) if a=='Oda' else 'M_AL_'+{'Cark':'Kapi','ArizaKapak':'ArizaKutu','SigortA':'ArizaKutu','SigortB':'ArizaKutu','OlcerIbre':'Olcer','OlcerDugme':'Olcer','ProbK':'Olcer','ProbS':'Olcer','Sigort':'Aletler','Tork':'Aletler','Tornavida':'Aletler','Ibre':'Panel'}.get(a,'Isaret' if a[:3]=='Is_' else a)))) for i,q in enumerate(x.static_materials)]
         sms.remove_collisions(x);sms.add_simple_collisions(x,unreal.ScriptCollisionShapeType.BOX);eal.save_loaded_asset(x);b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),str(b.min),str(b.max)])
 R['bitti']=True;kaydet()

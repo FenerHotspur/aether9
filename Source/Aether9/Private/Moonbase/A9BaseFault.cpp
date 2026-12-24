@@ -8,8 +8,10 @@
 #include "Components/StaticMeshComponent.h"
 #include "Core/Aether9CVars.h"
 #include "Engine/StaticMesh.h"
+#include "Health/A9Health.h"
 #include "Living/A9LivingMoon.h"
 #include "Living/A9LunarMemory.h"
+#include "Operations/A9Operations.h"
 #include "Materials/MaterialInstanceDynamic.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Fault, Log, All);
@@ -217,6 +219,40 @@ void AA9BaseSite::TickMend(float Dt)
 		}
 	}
 	if (MendStep == 3 && MendT > 2.2f) { Sound(TEXT("SW_EX_Kayit"), 0.4f); EndMend(); }
+}
+
+void AA9BaseSite::TickGauges(float Dt)
+{
+	constexpr int32 H = static_cast<int32>(EA9Building::Habitat);
+	const FA9BaseRecord& B = Rec();
+	if (B.Buildings[H].Unpacked < 1.f) { return; }
+	// Yer: konsolun üstü, yuvarlak duvarda (Tools/a9_us_mesh.py, modul_hab). Pano önü -X'tir.
+	const FTransform Board_ = FTransform(FRotator(0.0, 38.0, 0.0), FVector(343.0, 268.0, 196.0)) * Place(H);
+	if (Hands.Num() == 0)
+	{
+		auto Part_ = [this](const TCHAR* N) { return FaultPart(*FString::Printf(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_%s.SM_AL_%s"), N, N)); };
+		Part_(TEXT("Panel"))->SetWorldTransform(Board_);
+		for (int32 k = 0; k < 6; ++k) { Hands.Add(Part_(TEXT("Ibre"))); HandAt.Add(-135.f); }
+		// Oksijeni bol, basıncı düşük havada sigara yasağı gerçek bir kuraldır; çıkış ve basınç levhaları kapının yanında.
+		Part_(TEXT("Is_Cikis"))->SetWorldTransform(FTransform(FVector(444.0, 0.0, 291.0)) * Place(H));
+		Part_(TEXT("Is_Basinc"))->SetWorldTransform(FTransform(FRotator(0.0, -20.0, 0.0), FVector(421.0, -153.0, 196.0)) * Place(H));
+		Part_(TEXT("Is_Duman"))->SetWorldTransform(FTransform(FRotator(0.0, 19.0, 0.0), FVector(423.0, 146.0, 196.0)) * Place(H));
+	}
+	// Ölçekler Tools/a9_alet8_doku.py ile aynıdır.
+	static const float Lo[6] = { 0.f, -40.f, 0.f, 0.f, 0.f, 0.f }, Hi[6] = { 60.f, 50.f, 500.f, 1500.f, 2000.f, 2.f };
+	const double Now = A9Ops::Today(B);
+	const A9Health::FPlace& Here = A9Health::Place(EA9Place::MoonBase);
+	const A9Health::FStorm S = A9Health::StormAt(Now);
+	const double Since = (Now - S.Start) * 24.0;
+	// Fırtınada doz hızı: olayın toplamı 30 saate yayılır (A9Health fırtınasının süresi); tepe değeri değil ortalamadır.
+	const float Storm = S.Id >= 0 && Since > 0.0 && Since < 30.0 ? A9Health::StormTotal(S, Here.Shield) / 30.f * 24.f : 0.f;
+	const float Value[6] = { B.Buildings[H].PressureKpa, B.Buildings[H].TempC, B.BatteryKwh, B.Oxygen, B.Water, Here.MGyDay + Storm };
+	for (int32 k = 0; k < 6; ++k)
+	{
+		const float Want = FMath::Clamp((Value[k] - Lo[k]) / (Hi[k] - Lo[k]), -0.02f, 1.03f) * 270.f - 135.f;
+		HandAt[k] = FMath::FInterpTo(HandAt[k], Want, Dt, 2.4f);
+		Hands[k]->SetWorldTransform(FTransform(FQuat(FVector::ForwardVector, FMath::DegreesToRadians(-HandAt[k])), FVector(-3.6, (k % 3 - 1) * 23.0, k < 3 ? 36.5 : 13.5)) * Board_);
+	}
 }
 
 void AA9BaseSite::DebugFault(int32 I, int32 Kind)
