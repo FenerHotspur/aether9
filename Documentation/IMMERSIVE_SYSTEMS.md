@@ -26,7 +26,7 @@ Directives: `gorev_etkilesim_2026-12-25.txt` (two messages of the owner, 25 Dece
 | 1 | Things keep their place: moved objects stay where the player left them, also in the next session | Your cup stands where you put it a year ago | Written |
 | 2 | Fuse board: four circuits, real fuses, four sockets. Overload melts the wire. Any fuse fits any socket | The first own solution: what do you give up? | Written |
 | 3 | Listening through metal: helmet against a hull or pipe | Finding a fault by ear in a silent world | Planned |
-| 4 | Leak hunt with paper: a sheet of notes flies to the hole and closes it for a while | Your own plan saves the room | Planned |
+| 4 | Leak hunt with paper: a sheet of notes leans to the hole, flies to it and closes it for a while. A cup, a cartridge or a radio closes it too, each as well as its shape allows | Your own plan saves the room | Written |
 | 5 | Cannibalise: take a working part from a wreck or an old lander | The 1969 stage gives its battery to 2029 | Planned |
 | 6 | Mirror light: gold foil sends sunlight into a shadowed crater | Panels run in the dark | Planned |
 | 7 | The long night: capsule lands off course in a snow forest. Parachute cloth, wood, flares, cave, fire, wet clothes | Voskhod 2, March 1965 | Planned |
@@ -39,3 +39,27 @@ Order: 1, 2, then 4 and 3, then 7, then the rest. One mechanic is finished and m
 ## Fuse board (mechanic 2)
 **Cause.** Load above the rating heats the fuse: heat per hour grows with (load / rating)^2. Below 1.25 times the rating it never melts. **Sign.** A hum that rises, a warm window, then a click and one circuit dark. **Solutions.** Stop a machine; use a spare; take a fuse from another circuit; run the machine later. No solution costs the game.
 **Chosen, not measured.** Ratings, the 1.25 limit (typical for general fuses) and the melting time. The board is simplified: real bases use breakers.
+
+## Leak (mechanic 4)
+**Cause.** A meteor shower can put one 30 mm hole in the wall of the production floor. **Sign.** Hiss from the wall, falling pressure, paper that leans and flutters. **Solutions.** Any flat object; then sealant (seal rubber or a spare part). Sealant does not hold while the air still streams. If nobody comes, the crew closes it from outside after four hours. Below 16 kPa the player leaves and the door shuts; nobody dies.
+**Model.** Choked flow, 0.8 x area x 0.685 x sqrt(RT); room 365 m3, 34.5 kPa oxygen. The door closes about 44 minutes after a 30 mm hole. Pull on paper from the flow into a half sphere: about 1.5 cm/s2 at 40 cm, 3.7 m/s2 at 10 cm.
+**Chosen, not measured.** How well each object covers the hole and how long it holds.
+The patch stays on the wall for the rest of the campaign.
+
+# Moon and Mars survival (directive of 02:03)
+
+**Audit.** Already in the game: suit air, cooling, dust and visor damage, falls, seven kinds of surface events, rover with charge and faults, base with power, air, water, food, faults and expansion to ten buildings, solar storms with dose, soil resources, laboratory, autonomous machines, Mars site. **Missing:** a place to survive outside the base, improvised building, recovery of a dead vehicle by hand, caves, resources found by the player's own eyes.
+
+**What we take from survival games.** The Long Dark: the enemy is the land and your own judgement. Subnautica: air is the leash, every base makes it longer. **What we do not copy:** hunger bars that fall in minutes, trees that become houses, loot boxes.
+
+**Our own idea: the leash is a line of small camps.** Air, heat, light and shielding are four real quantities. A camp is any place where the four are good enough. The player makes camps out of what is there, and each camp stays in the campaign.
+
+| # | System | Decision | Consequence | State |
+|---|---|---|---|---|
+| S1 | The cave: a lava tube with a skylight near the base | Go deeper or turn back with this much air | Shadowed pits on the Moon stay near 17 C and shield from particles: the best shelter in a solar storm | Planned, next |
+| S2 | Rope and winch: anchor, load, friction | Which rock holds you? | A bad anchor slips, slowly and visibly | Planned |
+| S3 | Emergency shelter from gold foil, rover seat, soil bags | Air tank to breathe or to inflate? | Dose falls with real mass per area | Planned |
+| S4 | Dead rover: pull a battery from the 1969 stage, bridge a cable, push it into sunlight | Which machine gives its heart? | The donor stays dead | Planned |
+| S5 | Read the ground: colour, glint and shadow show ice, glass and metal | Dig here or walk on? | A wrong hole costs air | Planned |
+| S6 | Settlement: a camp that lasts becomes a post, a post becomes a room | Where does the next door go? | The map is the diary | Planned |
+| S7 | Mars: dust, brine, low sun, the same four quantities with other numbers | | | Planned |
