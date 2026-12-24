@@ -375,7 +375,12 @@ void AA9WorksRoom::Show(float Dt)
 	}
 	FA9BaseRecord& B = Rec();
 	const int32 Era = A9Tech::Era(B);
-	const bool bPower = A9Base::Powered(B, EA9Building::Storage) || bFixed;
+	const bool bPower = TestPower >= 0 ? TestPower > 0 : (A9Base::Powered(B, EA9Building::Storage) || bFixed);
+	// Elektrik gidince lambalar bir an titrer ve söner; pilli kırmızı acil lamba kalır (malzemede).
+	const float Goal = bPower ? 1.f : 0.f;
+	Juice = FMath::FInterpConstantTo(Juice, Goal, Dt, bPower ? 1.6f : 2.4f);
+	const float Room = Juice > 0.01f && Juice < 0.99f ? Juice * (FMath::Sin(Clock * 47.f) > -0.35f ? 1.f : 0.25f) : Juice;
+	for (UStaticMeshComponent* C : Parts) { if (C) { C->SetCustomPrimitiveDataFloat(18, Room); } }
 	// Elinle geçerken yapraklar oynar.
 	const bool bBrush = Bed >= 0 && Speed.Size2D() > 40.0 && FMath::Abs(At.Y) > 95.0;
 	Rustle = bBrush ? FMath::Min(1.f, Rustle + Dt * 3.f) : FMath::Max(0.f, Rustle - Dt * 0.8f);
@@ -394,7 +399,7 @@ void AA9WorksRoom::Show(float Dt)
 		float Lamp = 0.f;
 		if (bPower && bKnown) { Lamp = !M ? 1.f : (M->State == static_cast<uint8>(EA9MachineState::Faulted) ? 3.f : (M->State == static_cast<uint8>(EA9MachineState::Starved) || M->Condition < 40.f ? 2.f : 1.f)); }
 		UStaticMeshComponent* C = Things[i].Mesh;
-		C->SetCustomPrimitiveDataFloat(18, bPower ? 1.f : 0.f);
+		C->SetCustomPrimitiveDataFloat(18, Room);
 		C->SetCustomPrimitiveDataFloat(19, Lamp);
 		if (N.EndsWith(TEXT("_Kafa")))      // yazıcının başı: iş sürerken tablanın üstünde satır satır gezer, iş ilerledikçe yükselir
 		{
@@ -498,6 +503,7 @@ FString AA9WorksRoom::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("sec")) { Choice = FMath::Max(0, FMath::RoundToInt32(F(1))); }
 	else if (A == TEXT("basla") && Args.Num() > 2) { A9Floor::Start(B, FName(*Args[1]), FName(*Args[2]), Why); }
 	else if (A == TEXT("ek") && Args.Num() > 2) { A9Floor::Sow(B, FCString::Atoi(*Args[1]), FName(*Args[2]), Why); }
+	else if (A == TEXT("guc") && Args.Num() > 1) { TestPower = FCString::Atoi(*Args[1]); }	// yalnız sınama: 0 kesik, 1 var, -1 gerçek
 	else if (A == TEXT("saat")) { TArray<FString> News; for (float t = 0.f; t < F(1); t += 0.25f) { A9Floor::Tick(B, 0.25f, true, News); } Why = FString::Join(News, TEXT(" | ")); }
 	else if (A == TEXT("boz") && Args.Num() > 1) { if (FA9MachineSave* M = A9Floor::Find(B, FName(*Args[1]))) { M->Condition = 15.f; M->State = static_cast<uint8>(EA9MachineState::Faulted); } }
 	else if (A == TEXT("tamir") && Args.Num() > 1) { A9Floor::Repair(B, FName(*Args[1]), Why); }

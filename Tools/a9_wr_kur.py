@@ -5,6 +5,7 @@ G='/Game/Aether9/Production/';K=P+'Kaynak_Varliklar/Atolye/';KL='Room'
 def kaydet(): json.dump(R,open(P+'Saved/A9_WR_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
 exec(open(P+'Tools/a9_yuzey_kur.py',encoding='utf-8').read())
 SLC=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR;MSK=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS;NRM=unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL
+def gucp(m): e=m.sp('CPDs18',1.);e.set_editor_property('use_custom_primitive_data',True);e.set_editor_property('primitive_data_index',18);return e   # odanın elektriği: parça başına, oyundan gelir
 @adim('Dokular')
 def _():
     t=iceri(K+'Doku/T_A9_WR_Isik.png',KL,'T_A9_WR_Isik');W=unreal.TextureAddress
@@ -16,7 +17,7 @@ def _():
     eal.save_loaded_asset(t);T['KG']=t
 @adim('Malzemeler')
 def _():
-    m=Mat('M_A9_WR_Kabuk',KL,tangent_space_normal=False);a=m.n('TextureSample',texture=T['Atlas']);u0=m.n('TextureCoordinate');lp=m.n('LocalPosition');vn=m.n('VertexNormalWS');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');u1=m.n('TextureCoordinate',coordinate_index=1);ao=m.h('return float3(a.x,1.-a.y,0.);',a=m.n('TextureCoordinate',coordinate_index=2));guc=m.sp('Guc',1.)
+    m=Mat('M_A9_WR_Kabuk',KL,tangent_space_normal=False);a=m.n('TextureSample',texture=T['Atlas']);u0=m.n('TextureCoordinate');lp=m.n('LocalPosition');vn=m.n('VertexNormalWS');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');u1=m.n('TextureCoordinate',coordinate_index=1);ao=m.h('return float3(a.x,1.-a.y,0.);',a=m.n('TextureCoordinate',coordinate_index=2));guc=gucp(m)
     l=m.n('TextureSample',texture=T['Isik'],sampler_type=SLC);mel.connect_material_expressions(u1,'',l,'UVs')
     F4=unreal.CustomMaterialOutputType.CMOT_FLOAT4
     w=ornek(m,T['Y'],'140.',lp,vn,lin=MSK);w2=ornek(m,T['Y'],'31.',lp,vn,lin=MSK,kay='7.');wb=ornek(m,T['Y'],'520.',lp,vn,lin=MSK,kay='60.');nm=ornek(m,T['YN'],'31.',lp,vn,lin=NRM,kay='7.')
@@ -34,11 +35,11 @@ def _():
     ro=m.h('float r=al<.5?.2+al*.8:(al-.5)*2.;r=s.x>.5?p.a:s.y>.5?q.a:s.z>.5?fz.a:r;float yol=s.z*saturate(1.-abs(abs(lp.y)-128.)/70.);r=lerp(r,.30,yol*.75*(1.-saturate((wb.g-.5)*2.5)));r=lerp(r,.38,k.x*.7);return clamp(r+(k.z-.5)*.40+k.y*.28,.12,1.);',M1,al=(a,'A'),p=pc,q=rc,fz=fc,s=s,k=k,lp=lp,wb=wb)
     m.cik(c,'MP_BASE_COLOR');m.cik(me,'MP_METALLIC');m.cik(ro,'MP_ROUGHNESS');m.cik(m.n('Constant',r=.42),'MP_SPECULAR');om=m.h('return wp-cam;',wp=wp,cam=cam)
     # ışık: pişmiş harita; kabartma en yakın lamba sırasına göre açılıp koyulaşır. Üstüne odanın kendi yansıması
-    m.cik(m.h(RR+'float3 L=l*l*4.27;float3 ld=normalize(float3(0.,(lp.y>0.?74.:-74.)-lp.y,300.-lp.z));float kb=clamp(1.+(dot(n,ld)-dot(normalize(vn),ld))*1.5,.35,1.9);float3 v=normalize(om);float nv=saturate(abs(dot(v,n)));float2 e=rr.ab(ro,nv);float3 f0=lerp(.04,c,me);float so=saturate(dot(L,.33)*2.2+.12);float3 yn=rr.s(P,PSampler,lp,reflect(v,n),ro);return (c*L*kb*(1.-me*.85)+yn*(f0*e.x+e.y)*so)*lerp(.05,1.,guc)'+PE+';',c=c,l=l,guc=guc,n=n2,vn=vn,lp=lp,me=me,ro=ro,om=om,P=m.n('TextureObject',texture=T['Yansima'],sampler_type=SLC)),'MP_EMISSIVE_COLOR');m.bit()
-    m=Mat('M_A9_WR_Lamba',KL,shading_model=UL);m.cik(m.h('float3 r=u.x<.2?float3(.035,.034,.032):u.x<.4?float3(1.,.78,.52)*2.6:u.x<.6?float3(1.,.91,.80)*2.6:float3(.80,.93,1.)*2.6;return r*lerp(.02,1.,guc)'+PE+';',u=m.n('TextureCoordinate'),guc=m.sp('Guc',1.)),'MP_EMISSIVE_COLOR');m.bit()
+    m.cik(m.h(RR+'float3 L=l*l*4.27;float3 ld=normalize(float3(0.,(lp.y>0.?74.:-74.)-lp.y,300.-lp.z));float kb=clamp(1.+(dot(n,ld)-dot(normalize(vn),ld))*1.5,.35,1.9);float3 v=normalize(om);float nv=saturate(abs(dot(v,n)));float2 e=rr.ab(ro,nv);float3 f0=lerp(.04,c,me);float so=saturate(dot(L,.33)*2.2+.12);float3 yn=rr.s(P,PSampler,lp,reflect(v,n),ro);float3 sn=c*L*kb*(1.-me*.85)+yn*(f0*e.x+e.y)*so;return lerp(dot(sn,float3(.3,.59,.11))*float3(.34,.032,.016),sn,guc)'+PE+';',c=c,l=l,guc=guc,n=n2,vn=vn,lp=lp,me=me,ro=ro,om=om,P=m.n('TextureObject',texture=T['Yansima'],sampler_type=SLC)),'MP_EMISSIVE_COLOR');m.bit()
+    m=Mat('M_A9_WR_Lamba',KL,shading_model=UL);m.cik(m.h('float3 r=u.x<.2?float3(.035,.034,.032):u.x<.4?float3(1.,.78,.52)*2.6:u.x<.6?float3(1.,.91,.80)*2.6:float3(.80,.93,1.)*2.6;float3 ac=u.x>.2&&u.x<.4?float3(1.5,.10,.05):r*.02;return lerp(ac,r,guc)'+PE+';',u=m.n('TextureCoordinate'),guc=gucp(m)),'MP_EMISSIVE_COLOR');m.bit()
     # kâğıt ve etiket: ışığı köşelerde (UV1 = R,G  UV2.x = B); kir: altındaki yüzeyi karartır (çarpan), ışık istemez
     m=Mat('M_A9_WR_Kagit',KL,shading_model=UL,blend_mode=unreal.BlendMode.BLEND_MASKED,two_sided=True);a=m.n('TextureSample',texture=T['KG']);m.cik(a,'MP_OPACITY_MASK','A')
-    m.cik(m.h('return c*float3(q.x,1.-q.y,w.x)*1.643*lerp(.05,1.,guc)'+PE+';',c=a,q=m.n('TextureCoordinate',coordinate_index=1),w=m.n('TextureCoordinate',coordinate_index=2),guc=m.sp('Guc',1.)),'MP_EMISSIVE_COLOR');m.bit()
+    m.cik(m.h('float3 sn=c*float3(q.x,1.-q.y,w.x)*1.643;return lerp(dot(sn,float3(.3,.59,.11))*float3(.34,.032,.016),sn,guc)'+PE+';',c=a,q=m.n('TextureCoordinate',coordinate_index=1),w=m.n('TextureCoordinate',coordinate_index=2),guc=gucp(m)),'MP_EMISSIVE_COLOR');m.bit()
     m=Mat('M_A9_WR_Kir',KL,shading_model=UL,blend_mode=unreal.BlendMode.BLEND_MODULATE);a=m.n('TextureSample',texture=T['KG']);m.cik(m.h('return lerp(1.,c,al*.86);',c=a,al=(a,'A')),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Modeller')
 def _():

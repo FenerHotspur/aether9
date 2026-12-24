@@ -74,4 +74,6 @@ private:
 	int32 Near = -1, Bed = -1, Choice = 0;
 	uint32 Drawn = 0;
 	bool bOpen = false, bFixed = false;
+	float Juice = 1.f;
+	int32 TestPower = -1;
 };

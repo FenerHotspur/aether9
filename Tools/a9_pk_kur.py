@@ -15,7 +15,7 @@ def _():
         eal.save_loaded_asset(t);T[n]=t
 exec(open(P+'Tools/a9_yuzey_kur.py',encoding='utf-8').read())
 # Isık: her örneğin altı yönlü pişmiş rengi özel ilkel verisinde (0-17), 18: lamba gücü 0-1, 19: durum (0 kapalı 1 çalışıyor 2 dikkat 3 arıza), 20: çalışma evresi, 21-23: odanın başlangıç noktası, 24: yansıma gücü
-ISIK='''float3 n=normalize(nw);float3 n2=n*n;float3 g=n2.x*(n.x>0.?px:nx)+n2.y*(n.y>0.?py:ny)+n2.z*(n.z>0.?pz:nz);g*=lerp(.06,1.,guc);'''
+ISIK='''float3 n=normalize(nw);float3 n2=n*n;float3 g=n2.x*(n.x>0.?px:nx)+n2.y*(n.y>0.?py:ny)+n2.z*(n.z>0.?pz:nz);g=lerp(dot(g,float3(.3,.59,.11))*float3(.34,.032,.016),g,guc);'''   # güç yoksa pilli kırmızı acil lamba: oda hiç kapkara kalmaz
 def cpd(m,i,v): e=m.vp('CPD%d'%i,v);e.set_editor_property('use_custom_primitive_data',True);e.set_editor_property('primitive_data_index',i);return e
 def cps(m,i,v): e=m.sp('CPDs%d'%i,v);e.set_editor_property('use_custom_primitive_data',True);e.set_editor_property('primitive_data_index',i);return e
 def isik(m): return dict(px=cpd(m,0,(.35,.33,.30)),nx=cpd(m,3,(.35,.33,.30)),py=cpd(m,6,(.35,.33,.30)),ny=cpd(m,9,(.35,.33,.30)),pz=cpd(m,12,(.55,.52,.46)),nz=cpd(m,15,(.12,.11,.10)),guc=cps(m,18,1.),nw=m.n('PixelNormalWS'))
@@ -41,7 +41,7 @@ def _():
         m.cik(c,'MP_BASE_COLOR');m.cik(me,'MP_METALLIC');m.cik(ro,'MP_ROUGHNESS');m.cik(m.n('Constant',r=.42),'MP_SPECULAR');m.cik(m.h('return ao.x;',M1,ao=ao),'MP_AMBIENT_OCCLUSION')
         x=isik(m);x['nw']=n2;om=m.h('return wp-cam;',wp=wp,cam=cam)
         yp=m.h('return wp-org;',wp=wp,org=cpd(m,21,(0.,0.,0.)))
-        m.cik(m.h(RR+ISIK+'float3 v=normalize(om);float3 rf=reflect(v,n);float nv=saturate(abs(dot(v,n)));float2 e=rr.ab(ro,nv);float3 f0=lerp(.04,c,me);float so=saturate(ao.x*1.25);float3 yn=rr.s(P,PSampler,yp,rf,ro)*lerp(.06,1.,guc)*yg;float3 gd=g*1.6*lerp(.30,1.,ao.x);return (c*gd*(1.-me*.92*yg)+yn*(f0*e.x+e.y)*so)'+PE+';',c=c,ao=ao,me=me,ro=ro,om=om,yp=yp,yg=cps(m,24,0.),P=m.n('TextureObject',texture=PN,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),**x),'MP_EMISSIVE_COLOR');m.bit()
+        m.cik(m.h(RR+ISIK+'float3 v=normalize(om);float3 rf=reflect(v,n);float nv=saturate(abs(dot(v,n)));float2 e=rr.ab(ro,nv);float3 f0=lerp(.04,c,me);float so=saturate(ao.x*1.25);float3 yn=rr.s(P,PSampler,yp,rf,ro)*lerp(float3(.16,.018,.010),1.,guc)*yg;float3 gd=g*1.6*lerp(.30,1.,ao.x);return (c*gd*(1.-me*.92*yg)+yn*(f0*e.x+e.y)*so)'+PE+';',c=c,ao=ao,me=me,ro=ro,om=om,yp=yp,yg=cps(m,24,0.),P=m.n('TextureObject',texture=PN,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),**x),'MP_EMISSIVE_COLOR');m.bit()
     # ekran ve durum lambaları: renk tek başına bilgi taşımaz; arıza yanıp söner, dikkat sabit yanar
     m=Mat('M_A9_Screen_LED',KL);uv=m.n('TextureCoordinate');a=m.n('TextureSample',texture=T['Ekran']);d=cps(m,19,1.);e=cps(m,20,0.);z=m.n('Time')
     m.cik(m.n('Constant3Vector',constant=unreal.LinearColor(.012,.014,.013,1)),'MP_BASE_COLOR');m.cik(m.n('Constant',r=.22),'MP_ROUGHNESS')

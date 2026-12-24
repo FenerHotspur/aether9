@@ -384,7 +384,11 @@ void AA9BaseSite::RefreshVisual(int32 I, float Dt)
 		Fit[I]->SetCollisionEnabled(U >= 1.f ? ECollisionEnabled::QueryOnly : ECollisionEnabled::NoCollision);
 		const bool bLit = bRun && (A9Base::PowerMade(Rec()) > 0.f || Rec().BatteryKwh > 1.f);
 		for (int32 k = 0; k < Fit[I]->GetNumMaterials(); ++k) { if (UMaterialInstanceDynamic* D = Cast<UMaterialInstanceDynamic>(Fit[I]->GetMaterial(k))) { D->SetScalarParameterValue(TEXT("Guc"), bLit ? 1.f : (TestJob == I ? FMath::Frac(TestT * 3.f) * 0.6f : 0.f)); } }
-		for (UPointLightComponent* L : Lights) { if (L->ComponentTags.Contains(FName(ShortName[I]))) { L->SetIntensity(FMath::FInterpTo(L->Intensity, bLit ? CVarBaseLight.GetValueOnGameThread() : 0.f, FMath::Max(Dt, 0.02f), 2.5f)); } }
+		// Güç giderse her odada pilli kırmızı acil lamba yanar: hiçbir oda kapkara kalmaz.
+		const bool bEmergency = bRun && !bLit;
+		const FLinearColor RoomTint = bEmergency ? FLinearColor(1.f, 0.10f, 0.05f) : (I == static_cast<int32>(EA9Building::Greenhouse) ? FLinearColor(1.f, 0.86f, 0.90f) : FLinearColor(1.f, 0.90f, 0.76f));
+		const float RoomPower = CVarBaseLight.GetValueOnGameThread() * (bLit ? 1.f : (bEmergency ? 0.22f : 0.f));
+		for (UPointLightComponent* L : Lights) { if (L->ComponentTags.Contains(FName(ShortName[I]))) { L->SetLightColor(RoomTint); L->SetIntensity(FMath::FInterpTo(L->Intensity, RoomPower, FMath::Max(Dt, 0.02f), 2.5f)); } }
 	}
 	if (HatchOut[I])
 	{
