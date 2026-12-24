@@ -22,7 +22,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Acoustics, Log, All);
 
 namespace
 {
-	const FName Tag(TEXT("A9Oda"));
+	const FName RoomTag(TEXT("A9Oda"));
 	TAutoConsoleVariable<int32> CVarRoom(TEXT("a9.Yanki"), 1, TEXT("Oda yankısı: 0 kapalı, 1 açık."));
 	FAutoConsoleCommandWithWorld CmdRoom(TEXT("a9.YankiDurum"), TEXT("Oda yankısının durumunu günlüğe yazar."), FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
 	{
@@ -127,7 +127,7 @@ void UA9AcousticsSubsystem::Tick(float DeltaTime)
 	const A9Acoustics::ERoom Next = Where();
 	if (Next == Now) { return; }
 	Now = Next;
-	if (Now == A9Acoustics::ERoom::None) { UGameplayStatics::DeactivateReverbEffect(this, Tag); }
+	if (Now == A9Acoustics::ERoom::None) { UGameplayStatics::DeactivateReverbEffect(this, RoomTag); }
 	else
 	{
 		if (Effects.Num() == 0) { Effects.SetNum(static_cast<int32>(A9Acoustics::ERoom::Count)); }
@@ -150,7 +150,7 @@ void UA9AcousticsSubsystem::Tick(float DeltaTime)
 			E->LateDelay = FMath::Clamp(Path * 1.6f, 0.001f, 0.1f);
 			E->AirAbsorptionGainHF = 0.994f;
 		}
-		UGameplayStatics::ActivateReverbEffect(this, E, Tag, 10.f, A9Acoustics::Wet(R), 0.6f);
+		UGameplayStatics::ActivateReverbEffect(this, E, RoomTag, 10.f, A9Acoustics::Wet(R), 0.6f);
 	}
 	UE_LOG(LogA9Acoustics, Display, TEXT("[A9] YANKI %s"), *State());
 }
