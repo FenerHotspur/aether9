@@ -11,7 +11,7 @@ One entry for each milestone: what changed, which files, tests, performance, rem
 | 3 | Short stalls: lowest frame 20.8 FPS in the station, 21.7 in the ship | `a9.Bench` | Open |
 | 4 | FSR was in the package but never loaded | Log: optional plugin ignored | Fixed in the project file, seen in the editor log, package test pending |
 | 5 | Cups and chess pieces could be held but did not move | No collision shape on the models | Fixed and seen in the game |
-| 6 | Twelve production meshes have Nanite enabled, the owner's asset list asks for it, the project rule is off | Import report | Only five models of the asset list are left with it, renderer switch is off |
+| 6 | Four models of the asset list have the Nanite flag on (oxygen maker, metal press, ice melter, water filter), as the list asks; twelve older models have it too | Import report, asset audit | The renderer switch is off, so it costs disk space only. The older twelve: open |
 | 7 | Moon surface looks soft near the ground in some views | Owner's pictures | Open |
 
 ## M1 (24 December 2026, evening): rooms with a purpose

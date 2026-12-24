@@ -44,6 +44,8 @@ public:
 private:
 	UStaticMeshComponent* Part(const TCHAR* Name, const FVector& At, bool bShadow, TFunctionRef<void(UMaterialInstanceDynamic*)> Light);
 	void Draw(const FA9MarsPanel& P);
+	/** İpe asılı kalem: kabinin ivmesiyle ve dönüşüyle sallanır; hiçbir animasyon yoktur. */
+	void Swing(float Dt, const FA9MarsPanel& P, const FQuat& Ship);
 
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Shell;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Ball;
@@ -51,6 +53,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Stick;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Guard;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Button;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Pencil;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Needles;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Bars;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> All;
@@ -65,4 +68,8 @@ private:
 	TArray<FVector2D> Track;                 // uçulan yol: uzaklık, yükseklik (m)
 	float Shown[8] = {}, Tilt[2] = {}, Lift = 0.f, Press = 0.f, DrawIn = 0.f, Sweep = 0.f;
 	int32 Lamp = 1;
+	FVector Bob = FVector(0, 0, -1), BobV = FVector::ZeroVector;      // dünya ekseninde birim yön ve hızı (1/s)
+	FQuat WasShip = FQuat::Identity;
+	FVector PivotV = FVector::ZeroVector;
+	bool bSwung = false;
 };

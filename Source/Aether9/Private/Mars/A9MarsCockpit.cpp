@@ -25,6 +25,9 @@ namespace
 	constexpr double BallUp = 43.6, BallOut = -2.0, BallScale = 14.9 / 8.2;      // kulenin içindeki büyük küre
 	const FVector LeverAt(22.0, -7.0, 54.0), StickAt(32.0, -42.0, 63.0), GuardAt(29.2, 8.5, 64.6), ButtonAt(24.0, 8.5, 65.2);
 
+	const FVector PencilAt(46.0, -14.0, 148.0);      // orta dikmenin üstü, ön camların arasında
+	constexpr double Cord = 0.18;                    // m, ipin ucundan kalemin ağırlık merkezine
+
 	FQuat PanelTurn() { return FRotator(-PanelLean, 0.0, 0.0).Quaternion(); }
 	FVector OnPanel(double Side, double Up, double Out = 0.0)
 	{
@@ -67,6 +70,7 @@ bool UA9MarsCockpit::Build(TFunctionRef<void(UMaterialInstanceDynamic*)> Light)
 	Stick = Part(TEXT("SM_MC_Cubuk"), StickAt, true, Light);
 	Guard = Part(TEXT("SM_MC_AcilKapak"), GuardAt, true, Light);
 	Button = Part(TEXT("SM_MC_AcilDugme"), ButtonAt, false, Light);
+	Pencil = Part(TEXT("SM_MC_Kalem"), PencilAt, false, Light);
 	for (const FDial& D : Dials) { UStaticMeshComponent* N = Part(TEXT("SM_MC_Ibre"), OnPanel(D.Side, D.Up, 0.3), false, Light); if (N) { N->SetRelativeScale3D(FVector(D.R * 0.80 / NeedleLength)); } Needles.Add(N); }
 	for (int32 k = 0; k < 2; ++k) { UStaticMeshComponent* N = Part(TEXT("SM_MC_Capraz"), OnPanel(Cross.Side, Cross.Up, 0.3 + 0.2 * k), false, Light); if (N) { N->SetRelativeScale3D(FVector(1.0, 1.0, 0.78)); } Bars.Add(N); }
 	Tubes = UKismetRenderingLibrary::CreateRenderTarget2D(this, 1024, 512, RTF_RGBA8_SRGB, FLinearColor::Black, false);
@@ -128,6 +132,7 @@ void UA9MarsCockpit::Work(float Dt, const FA9MarsPanel& P, const FQuat& Ship, TF
 	}
 	// ---- durum küresi dünyada durur, araç çevresinde döner
 	if (Ball) { Ball->SetRelativeRotation(PanelTurn() * Ship.Inverse()); }
+	Swing(Dt, P, Ship);
 	// ---- kollar
 	if (Lever) { Lever->SetRelativeRotation(FRotator(35.0 - 63.5 * (P.bDown ? 0.0 : S.Throttle), 0.0, 0.0)); }
 	Tilt[0] = FMath::FInterpTo(Tilt[0], static_cast<float>(FMath::Clamp(P.In.Tilt.X, -1.0, 1.0)), Dt, 9.f);
@@ -147,6 +152,30 @@ void UA9MarsCockpit::Work(float Dt, const FA9MarsPanel& P, const FQuat& Ship, TF
 	Sweep = FMath::Fmod(Sweep + Dt * 140.f, 360.f);
 	DrawIn -= Dt;
 	if (DrawIn <= 0.f) { DrawIn = 1.f / 15.f; Draw(P); }
+}
+
+void UA9MarsCockpit::Swing(float Dt, const FA9MarsPanel& P, const FQuat& Ship)
+{
+	if (!Pencil || Dt <= 0.f) { return; }
+	// Askı noktası gemiyle döner; ağırlık merkezi kabinin yaklaşık bir metre altındadır.
+	const FVector Arm = (PencilAt + FVector(0, 0, 100.0)) * 0.01;
+	if (!bSwung) { bSwung = true; WasShip = Ship; Bob = Ship.RotateVector(FVector(0, 0, -1)); PivotV = FVector::ZeroVector; }
+	const FVector Now = (Ship.RotateVector(Arm) - WasShip.RotateVector(Arm)) / Dt;
+	const FVector Turn = ((Now - PivotV) / Dt).GetClampedToMaxSize(25.0);
+	PivotV = Now;
+	WasShip = Ship;
+	// Serbest cismin gördüğü çekim: gövdeye etkiyen itkinin tersi. Yerde gezegenin çekimi (3,71 m/s2).
+	const FVector Pull = (P.bDown ? FVector(0, 0, -3.71) : -Ship.RotateVector(FVector(0, 0, 1)) * P.S.Load * 9.80665) - Turn;
+	const int32 Steps = FMath::Clamp(FMath::CeilToInt32(Dt / 0.005f), 1, 20);
+	const double H = static_cast<double>(Dt) / Steps;
+	for (int32 k = 0; k < Steps; ++k)
+	{
+		BobV += (Pull - Bob * FVector::DotProduct(Pull, Bob)) / Cord * H;
+		BobV *= FMath::Exp(-0.22 * H);                                        // ipin ve havanın sönümü
+		Bob = (Bob + BobV * H).GetSafeNormal();
+		BobV -= Bob * FVector::DotProduct(BobV, Bob);
+	}
+	Pencil->SetRelativeRotation(FQuat::FindBetweenNormals(FVector(0, 0, -1), Ship.Inverse().RotateVector(Bob)));
 }
 
 void UA9MarsCockpit::Draw(const FA9MarsPanel& P)
