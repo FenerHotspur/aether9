@@ -8,6 +8,14 @@
 ## Material & Light
 - New rooms, vehicles and props follow `Documentation/MATERIAL_AND_LIGHT_GUIDE.md` (owner's decision, 2026-12-23): baked bounce light in closed rooms, one shared material table for look and sound, touchable small props, wear with a cause.
 
+## Touch and feel (owner's decision, 2026-12-24: "word for word")
+Learned from Half-Life: Alyx as a way of thinking. No Valve files, models, sounds or code. Each room must pass all five; status per room in `Documentation/DOKUNUS_KURALLARI.md`.
+1. Everything can be touched: loose props can be held, swung and thrown, fall by their own mass and the gravity of the place; liquids slosh by the real formula.
+2. Every material has its own sound: metal, glass, plastic, cloth and paper hit differently.
+3. Light is computed beforehand (baked), not by heavy real-time systems.
+4. Small but full rooms: every corner tells something about who lives there.
+5. Smoothness first: when frames drop, the game lowers its own resolution.
+
 ## Realism (owner's non-negotiable rule, 2026-12-23)
 - Evidence first: NASA, ESA, JAXA or published engineering. No fake NASA, no magic physics, no decorative engineering, no complexity for show.
 - Never change physics for difficulty. Easy gives assistance and automation, Normal gives decisions, Hardcore gives detailed procedures. Outcomes stay credible in all three.

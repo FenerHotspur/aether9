@@ -312,7 +312,7 @@ void AA9Lounge::OnPropHit(UPrimitiveComponent* Mine, AActor*, UPrimitiveComponen
 	Voice(FString::Printf(TEXT("SW_%s_%s_%d"), bOld ? TEXT("LN") : TEXT("DK"), Say.Hit, FMath::RandRange(1, 3)), Hit.ImpactPoint, FMath::Clamp(FMath::Pow(Hard / 150.f, 0.7f) * (bOld ? 1.f : 1.f + 0.03f * L->Kg), 0.06f, 0.9f), FMath::FRandRange(0.96f, 1.05f) * (bOld ? 1.f : FMath::Pow(FMath::Max(L->Kg, 0.1f), -0.08f)));
 }
 
-void AA9Lounge::Voice(const FString& Name, const FVector& At, float Volume, float Pitch)
+void AA9Lounge::Voice(const FString& Name, const FVector& At, float Volume, float Tone)
 {
 	if (!Near)
 	{
@@ -325,7 +325,7 @@ void AA9Lounge::Voice(const FString& Name, const FVector& At, float Volume, floa
 	}
 	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Moonbase/Audio/%s.%s"), *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet))
 	{
-		UGameplayStatics::PlaySoundAtLocation(this, S, At, Volume * UA9RadioSubsystem::Ambient(this), Pitch, 0.f, Near);
+		UGameplayStatics::PlaySoundAtLocation(this, S, At, Volume * UA9RadioSubsystem::Ambient(this), Tone, 0.f, Near);
 	}
 	else { UE_LOG(LogTemp, Warning, TEXT("[A9] EKSIK SES: %s"), *Name); }
 }

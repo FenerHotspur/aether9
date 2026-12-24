@@ -406,6 +406,7 @@ void AA9ItvOrbit::Board(bool bIn)
 {
 	if (bIn == bInside || (bIn && (!CanBoard() || bJoining))) { return; }
 	if (TapeSound) { TapeSound->Stop(); TapeLeft = 0.f; }
+	bWindow = false;
 	if (bIn && Rooms.Num() == 0)
 	{
 		for (const TCHAR* N : { TEXT("Kabuk"), TEXT("Esya"), TEXT("Cam") })
@@ -415,6 +416,7 @@ void AA9ItvOrbit::Board(bool bIn)
 			C->SetLightingChannels(false, true, false);      // ışık önceden pişti; dışarıdaki güneş duvardan geçmesin
 			Rooms.Add(C);
 		}
+		BuildDesk();
 		// Yemek odasının arka duvarı: sahibin tasarladığı hava kilidi kapısı, bilgisayar dolabı ve yaşam destek rafı (Tools/a9_alet2_mesh.py).
 		struct FThing { const TCHAR* Name; FVector At; double Yaw = 180.0; };      // yüzü odaya bakar: 180 = +X, 0 = -X
 		for (const FThing& Q : { FThing{ TEXT("Kapi"), FVector(-706, 0, 0) }, FThing{ TEXT("Bilgisayar"), FVector(-692, -122, -131) }, FThing{ TEXT("Yasam"), FVector(-694, 122, -131) }, FThing{ TEXT("Kart1"), FVector(-704.0, 172, 4) }, FThing{ TEXT("Yemek"), FVector(-186, -122, -60), 0.0 }, FThing{ TEXT("Medikal"), FVector(-180, 122, -22), 0.0 },
@@ -483,6 +485,7 @@ void AA9ItvOrbit::Cabin(float Dt)
 {
 	if (Gym.IsValid()) { NoteLeft = 0.f; bWasGym = true; return; }
 	if (Passing != 0) { Pass(Dt); return; }
+	DrawDesk(Dt);
 	if (bWasGym) { bWasGym = false; if (Air) { Air->FadeIn(0.6f, 0.45f); } return; }        // kapatan tuş burada yeniden okunmasın
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	const FA9BaseRecord& B = A9LunarMemory::Get().Base;

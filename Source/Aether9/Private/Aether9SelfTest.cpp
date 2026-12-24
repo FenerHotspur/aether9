@@ -22,6 +22,7 @@
 #include "Horizon/A9HorizonSim.h"
 #include "Environment/A9CabinToys.h"
 #include "Environment/A9Slosh.h"
+#include "Environment/A9Touch.h"
 #include "Presentation/A9Moment.h"
 #include "Production/A9Production.h"
 #include "Semiotic/A9Semiotic.h"
@@ -616,6 +617,8 @@ namespace
 					X.Check(TEXT("onemli anlar: tek sira, tekrar yok, imzalar ust uste binmez, muzik cogunlukla susar"), bMoment, MomentText);
 					FString MadeText; const bool bMade = A9Prod::SelfTest(MadeText);
 					X.Check(TEXT("uretim makineleri: malzeme, elektrik, asinma, ariza, tamir"), bMade, MadeText);
+					FString TouchText; const bool bTouch = UA9Touch::SelfTest(TouchText);
+					X.Check(TEXT("dokunulan esya: her esyanin kutlesi ve sesi var, el hafifi hizli agiri yavas izler"), bTouch, TouchText);
 					FString FluidText; const bool bFluid = FA9Slosh::SelfTest(FluidText);
 					X.Check(TEXT("bardaktaki sivi: calkanti suresi Dunya ve Ay icin formule uyar, yan yatinca dokulur"), bFluid, FluidText);
 					X.Check(TEXT("kart tanima: 4 GB Medium, tumlesik ve kucuk bellek Low, buyuk bellek Ultra"), A9Upscale::StepForMemory(4.0, false) == 1 && A9Upscale::StepForMemory(2.0, false) == 0 && A9Upscale::StepForMemory(16.0, true) == 0 && A9Upscale::StepForMemory(8.0, false) == 2 && A9Upscale::StepForMemory(16.0, false) == 3, A9Upscale::Describe());

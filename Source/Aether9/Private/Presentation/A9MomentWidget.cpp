@@ -175,7 +175,7 @@ namespace
 	}
 
 	// ---- yazısız işaret: çizilir, bir an durur, gider. Hedef: onay; kontrol noktası: üç çentik; kenetlenme: iki yay kapanır; tehlike geçti: halka açılır.
-	void Mark(const FStage& S, const FA9MomentCard& C, double T, double Exit, double Up)
+	void DrawMark(const FStage& S, const FA9MomentCard& C, double T, double Exit, double Up)
 	{
 		const double X = S.L + 104.0, Y = 958.0 - Up, A = Smooth(T / 0.25) * (1.0 - Smooth((T - Exit) / 0.55));
 		auto Arc = [&](FVector2D O, double R, double A0, double A1, const FLinearColor& Col, double W) { TArray<FVector2D> L; for (int32 i = 0; i <= 28; ++i) { const double Q = FMath::Lerp(A0, A1, i / 28.0); L.Add(O + FVector2D(FMath::Cos(Q), FMath::Sin(Q)) * R); } S.P.Line(L, Col, W); };
@@ -329,7 +329,7 @@ int32 UA9MomentWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 	case EA9MomentStyle::Dossier: Dossier(S, Card, T, Exit, Up); break;
 	case EA9MomentStyle::Ceremony: Ceremony(S, Card, T, Exit, Card.Kind == EA9Moment::MarsLanding); break;
 	case EA9MomentStyle::Still: Still(S, Card, T, Exit); break;
-	case EA9MomentStyle::Mark: Mark(S, Card, T, Exit, Up); break;
+	case EA9MomentStyle::Mark: DrawMark(S, Card, T, Exit, Up); break;
 	case EA9MomentStyle::Map: Map(S, Card, T, Exit, Up); break;
 	case EA9MomentStyle::Teleprinter: Teleprinter(S, Card, T, Exit); break;
 	case EA9MomentStyle::Survey: Survey(S, Card, T, Exit, Up); break;

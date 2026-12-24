@@ -43,6 +43,7 @@ private:
 	UPROPERTY(Transient) TMap<FName, TObjectPtr<UInstancedStaticMeshComponent>> Green;
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Note;
+	UPROPERTY(Transient) TObjectPtr<class UA9Touch> Touch;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Air;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Hum;
 	TWeakObjectPtr<AActor> Before;

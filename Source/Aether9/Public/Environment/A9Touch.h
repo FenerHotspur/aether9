@@ -1,0 +1,65 @@
+// A9Touch.h - dokunulan küçük eşya: her odada aynı el, aynı ağırlık, aynı malzeme sesi. Yerçekimi yere göre verilir.
+// Beş kuralın birincisi ve ikincisi (Documentation/DOKUNUS_KURALLARI.md). Seyir odasının eli (A9Lounge) bu kurallarla aynı yayı kullanır.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Components/SceneComponent.h"
+#include "Environment/A9Slosh.h"
+#include "A9Touch.generated.h"
+
+class ACameraActor;
+class UPrimitiveComponent;
+class USoundAttenuation;
+class UStaticMeshComponent;
+
+UCLASS()
+class AETHER9_API UA9Touch : public USceneComponent
+{
+	GENERATED_BODY()
+
+public:
+	/** cm/s²: Ay 162, Mars 372, ağırlıksız 0. */
+	float Gravity = 162.f;
+
+	/** Çarpılan görünmez katı: masa, zemin, duvar (bileşenin yerel ekseninde, cm). */
+	void Solid(const FBox& Local);
+	/** Eşya koyar. Dönüş: sıra, model yoksa -1. */
+	int32 Put(const TCHAR* Path, const FVector& Local, const FRotator& Turn = FRotator::ZeroRotator);
+	/** Altı yönün pişmiş ışığı: malzemesi destekliyorsa kullanılır (ilkel veri 0-17). */
+	void Light(int32 Item, const FVector3f (&Six)[6]);
+	void Work(float Dt, const ACameraActor* Eye);
+	/** Bakılanı alır; elde varsa bırakır, elin hızıyla gider. */
+	bool Grab(const ACameraActor* Eye);
+	void Release(const FVector& Push = FVector::ZeroVector);
+	bool IsHolding() const { return Held != INDEX_NONE; }
+	int32 Aim(const ACameraActor* Eye) const;
+	FString State() const;
+
+	/** Kütlesi ve sesi bilinen eşyalar; tabloda olmayan eşya konulmaz. */
+	struct FKind { const TCHAR* Mesh; float Kg; const TCHAR* Hit; const TCHAR* Shake; };
+	static const FKind* KindOf(const FString& Mesh);
+	/** Elin yayı: kütle arttıkça yumuşar (rad/s). */
+	static double Grip(double Kg) { return 18.0 / (1.0 + 0.7 * FMath::Sqrt(FMath::Max(Kg, 0.0))); }
+	static bool SelfTest(FString& Out);
+
+private:
+	struct FItem
+	{
+		UStaticMeshComponent* C = nullptr;
+		const FKind* Kind = nullptr;
+		FVector Home = FVector::ZeroVector, LastV = FVector::ZeroVector, Accel = FVector::ZeroVector;
+		FRotator Turn = FRotator::ZeroRotator;
+		float Quiet = 0.f, Still = 0.f, Shake = 0.f;
+	};
+	void Wake(FItem& I);
+	void Voice(const TCHAR* Material, const FVector& At, float Volume, float Pitch);
+	UFUNCTION() void OnHit(UPrimitiveComponent* Mine, AActor* OtherActor, UPrimitiveComponent* Other, FVector Impulse, const FHitResult& Hit);
+
+	UPROPERTY(Transient) TArray<TObjectPtr<UPrimitiveComponent>> Kept;
+	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> Near;
+	TArray<FItem> Items;
+	int32 Held = INDEX_NONE, Hits = 0, Shakes = 0;
+	float HoldAt = 60.f;
+	FVector HandAt = FVector::ZeroVector, HandV = FVector::ZeroVector;
+	FQuat HeldTurn = FQuat::Identity;
+};

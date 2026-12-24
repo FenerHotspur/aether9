@@ -7,13 +7,14 @@ def dik(x,y,w,h,r,a=None):
     k.set_source_rgb(*(rgb(r) if isinstance(r,str) else r));k.rectangle(x,y,w,h);k.fill()
     if a is not None: al[int(y):int(y+h),int(x):int(x+w)]=a
 def yazi(t,x,y,b,r='#D8D4C6',o=.5,kal=True,dn=0,ar=0):
-    k.save();k.select_font_face('Barlow Condensed SemiBold',c.FONT_SLANT_NORMAL,c.FONT_WEIGHT_NORMAL);k.set_font_size(b);k.translate(x,y);k.rotate(dn);k.set_source_rgb(*rgb(r))
+    tr_=r=='#26241F'
+    k.save();k.select_font_face('Barlow Condensed SemiBold' if all(ord(q)<256 for q in t) and not tr_ else 'Barlow Condensed',c.FONT_SLANT_NORMAL,c.FONT_WEIGHT_NORMAL);k.set_font_size(b);k.translate(x,y);k.rotate(dn);k.set_source_rgb(*rgb(r))
     w=sum(k.text_extents(q)[4]+ar for q in t)-ar;q0=-w*o
     for q in t: k.move_to(q0,b*.35);k.show_text(q);q0+=k.text_extents(q)[4]+ar
     k.restore();return w
 def cizgi(p,r='#D8D4C6',w=2):
     k.set_source_rgb(*rgb(r));k.set_line_width(w);k.move_to(*p[0]);[k.line_to(*q) for q in p[1:]];k.stroke()
-PALET=dict(BOYA=('#73818C',.5+.60/2),KOYU=('#2E3238',.5+.55/2),ALU=('#B4B8BB',.18),ALUK=('#4A4E54',.26),SIYAH=('#1A1918',.5+.36/2),LASTIK=('#202124',.5+.82/2),KUMAS=('#5E6349',.5+.92/2),KAPITONE=('#8E8878',.5+.93/2),KREM=('#B7AC92',.5+.92/2),DERI=('#4A3024',.5+.55/2),KIRMIZI=('#A32222',.5+.40/2),SARI=('#C99A18',.5+.60/2),TUS=('#36363A',.5+.5/2),BEZ=('#A39B87',.5+.95/2),ZEMIN=('#3A3F42',.5+.85/2),KAYIS=('#6B5A38',.5+.9/2),BEYAZ=('#C9C6BB',.5+.55/2),ALUM=('#8D9296',.30),DIS=('#8A7A68',.5+.9/2))
+PALET=dict(BOYA=('#5C656E',.5+.60/2),KOYU=('#2E3238',.5+.55/2),ALU=('#B4B8BB',.18),ALUK=('#4A4E54',.26),SIYAH=('#1A1918',.5+.36/2),LASTIK=('#202124',.5+.82/2),KUMAS=('#2B2C2B',.5+.92/2),KAPITONE=('#8E8878',.5+.93/2),KREM=('#1F2022',.5+.42/2),DERI=('#1C1D1F',.5+.38/2),KIRMIZI=('#A32222',.5+.40/2),SARI=('#C99A18',.5+.60/2),TUS=('#36363A',.5+.5/2),BEZ=('#A39B87',.5+.95/2),ZEMIN=('#3A3F42',.5+.85/2),KAYIS=('#6B5A38',.5+.9/2),BEYAZ=('#C9C6BB',.5+.55/2),ALUM=('#8D9296',.30),DIS=('#8A7A68',.5+.9/2))
 # palet: alt sağda 32'lik kareler
 PX={}
 for i,(ad,(r,a)) in enumerate(PALET.items()): x,y=1536+(i%16)*32,256+(i//16)*32;dik(x,y,32,32,r,a);PX[ad]=((x+16)/N,1-(y+16)/N)
@@ -53,24 +54,23 @@ for a in range(0,360,30): x=max(X+1,X+a/360*W);cizgi([(x,Y),(x,Y+H/2)],'#1D1D1F'
 cizgi([(X,Y+H/2),(X+W,Y+H/2)],'#C26A1E',3)
 # --- ana panel 244 x 52 cm -> 2048 x 436
 Q=2048/244.;PY=768
-def panel(x,y,w,h,r='#73818C'): dik(x,y,w,h,r,.5+.62/2)
+def panel(x,y,w,h,r='#5C656E'): dik(x,y,w,h,r,.5+.62/2)
 panel(0,PY,2048,436)
 def ana(a,b): return (a+122)*Q,PY+(52-b)*Q                      # a: sağa cm, b: alttan cm
 def etiket(t,a,b,b2=1.9): yazi(t,*ana(a,b),b2*Q,ar=1.2)
 def oluk(a0,a1,b0,b1):                                          # panel parçalarının arası
     p,q=ana(a0,b1),ana(a1,b0);k.set_source_rgb(.16,.18,.2);k.set_line_width(3);k.rectangle(p[0],p[1],q[0]-p[0],q[1]-p[1]);k.stroke()
-for r in((-121,-111,1,51),(-110,-4,1,51),(-3,80,1,51),(81,121,1,51)): oluk(*r)
-etiket('ATTITUDE',-42,40.6);etiket('LANDING RADAR',10,42.6);etiket('TERRAIN MAP',36.5,42.6);etiket('FLIGHT PATH',63,42.6);etiket('AETHER9   MDV-04 "ARES"',102,46,2.4)
+PARCA=((-103,-28,1,51),(28,103,1,51),(-26,26,1,51))
+for r in PARCA: oluk(*r)
+etiket('LANDING RADAR',41.5,42.6);etiket('TERRAIN MAP',66.5,42.6);etiket('FLIGHT PATH',91.5,42.6)
 
 def sira(ad,a0,b,L,ara,ust=3.0):
-    a1=a0+ara*(len(L)-1);p,q=ana(a0-ara*.42,b+ust+1.4),ana(a1+ara*.42,b+ust+1.4);cizgi([(p[0],p[1]+9),(p[0],p[1]),(q[0],q[1]),(q[0],q[1]+9)],w=2);w=yazi(ad,(p[0]+q[0])/2,p[1],0.1);dik((p[0]+q[0])/2-len(ad)*4.6-6,p[1]-9,len(ad)*9.2+12,18,'#73818C');yazi(ad,(p[0]+q[0])/2,p[1],17,ar=1)
+    a1=a0+ara*(len(L)-1);p,q=ana(a0-ara*.42,b+ust+1.4),ana(a1+ara*.42,b+ust+1.4);cizgi([(p[0],p[1]+9),(p[0],p[1]),(q[0],q[1]),(q[0],q[1]+9)],w=2);w=yazi(ad,(p[0]+q[0])/2,p[1],0.1);dik((p[0]+q[0])/2-len(ad)*4.6-6,p[1]-9,len(ad)*9.2+12,18,'#5C656E');yazi(ad,(p[0]+q[0])/2,p[1],17,ar=1)
     for i,t in enumerate(L): x,y=ana(a0+i*ara,b);yazi(t,x,y-ust*Q*.92,12.5);yazi('OFF',x,y+ust*Q*.95,10,'#B9B6AA')
-SIRA=[('ENGINE VALVES',-99,6.6,['FUEL A','FUEL B','OXID A','OXID B'],5.2),('LEGS',-75,6.6,['LOCK 1','LOCK 2','LOCK 3'],5.0),('SMALL ENGINES',-19.2,6.6,['FWD','AFT','LEFT','RIGHT'],4.4),('RADAR',19.1,45.2,['POWER','BEAM','TEST'],4.2),('PUMPS',45.6,45.2,['COOL A','COOL B','WATER'],4.2),('CABIN AIR',69.4,45.2,['FAN 1','FAN 2','DUMP'],4.2),('POWER',84,8,['BUS A','BUS B','TIE','SPARE'],5.2)]
+SIRA=[('ENGINE VALVES',-99,6.4,['FUEL A','FUEL B','OXID A','OXID B'],5.0),('LEGS',-75,6.4,['LOCK 1','LOCK 2','LOCK 3'],5.0),('RADAR',49.8,45.2,['POWER','BEAM','TEST'],4.2),('PUMPS',74.8,45.2,['COOL A','COOL B','WATER'],4.2)]
 [sira(*z) for z in SIRA]
 def levha(a,b,w,h,L,r='#C9C2AE',t='#26241F'):
     x,y=ana(a,b);dik(x-w*Q/2,y-h*Q/2,w*Q,h*Q,r,.24);[yazi(q,x,y-h*Q/2+h*Q*(i+.5)/len(L),h*Q/len(L)*.72,t,ar=.6) for i,q in enumerate(L)]
-levha(-9.2,26,8.8,9,['THIS BALL','FLEW TO THE','MOON IN 1969.','NOW IT FLIES','TO MARS.'],'#A98444')
-levha(100,42,24,4.2,['SET AND WIRED SHUT','BEFORE DESCENT'])
 # baş üstü 190 x 60 -> 1216 x 384 ; sigortalar 88 x 60 -> 640 x 436 ; yan paneller 92 x 32 -> 736 x 256
 OY=PY+440;Q2=1216/190.;panel(0,OY,1216,384)
 GR=['CABIN LIGHTS','CABIN AIR','WATER','POWER A','POWER B','RADIO','HEATERS']
@@ -96,9 +96,11 @@ dik(HX,SY+108,284,36,'#A32222',.5+.5/2);yazi('ABORT   F',HX+142,SY+126,28,'#F0E9
 # tuşlar 5x4, 56'şar piksel
 TT=['VERB','7','8','9','CLR','NOUN','4','5','6','PRO','+','1','2','3','KEY','-','0','.','ENT','RSET']
 for i,t in enumerate(TT): x,y=1536+(i%5)*56,330+(i//5)*56;dik(x,y,54,54,'#36363A',.5+.5/2);yazi(t,x+27,y+27,26 if len(t)<2 else 17)
-LX,LY=1824,330;dik(LX,LY,150,200,'#D9D3C0',.5+.9/2);yazi('MARS LANDING',LX+75,LY+13,15,'#26241F',ar=1);cizgi([(LX+10,LY+24),(LX+140,LY+24)],'#26241F',1.2)
-for i,t in enumerate(['RADAR LOCK','LEGS LOCKED','SMALL ENGINES ON','WIND CHECKED','MARK IN SIGHT','SPEED UNDER 3 M/S','LAMP: CONTACT','ENGINE OFF']): k.set_source_rgb(*rgb('#26241F'));k.set_line_width(1.2);k.rectangle(LX+12,LY+34+i*19,9,9);k.stroke();yazi(t,LX+28,LY+39+i*19,12.5,'#26241F',o=0);i<4 and cizgi([(LX+12,LY+38+i*19),(LX+16,LY+43+i*19),(LX+24,LY+31+i*19)],'#2F4F8F',2)
-YK=dict(LISTE=(LX,LY),SIRA=SIRA,PALET=PX,N=N,D=D,PY=PY,OY=OY,SY=SY,BX=BX,TX=TX,HX=HX,KURE=(1536,0,512,256),TUS=(1536,330,56))
+LX,LY=1824,330;dik(LX,LY,150,200,'#DDD6C2',.5+.9/2);yazi('MDV-04 ARES',LX+75,LY+13,15,'#26241F',ar=1);yazi('\u0130N\u0130\u015e L\u0130STES\u0130',LX+75,LY+30,15,'#26241F',ar=1);cizgi([(LX+10,LY+41),(LX+140,LY+41)],'#26241F',1.2)
+for i,t in enumerate(['ITV-01 AYRILMA','PARA\u015e\u00dcT: YOK','\u0130T\u0130\u015e: 400 kN MAX','YAKIT: 8 TON','AYAKLAR K\u0130L\u0130TL\u0130','HIZ 3 m/s ALTI','LAMBA: CONTACT']): k.set_source_rgb(*rgb('#26241F'));k.set_line_width(1.2);k.rectangle(LX+12,LY+52+i*20,10,10);k.stroke();yazi(t,LX+29,LY+57+i*20,13,'#26241F',o=0);i<1 and cizgi([(LX+13,LY+57),(LX+17,LY+61),(LX+25,LY+49)],'#2F4F8F',2)
+PX_,PY_=1480,540;dik(PX_,PY_,0,0,'#A98444')
+LEV=(1536,556,284,84);dik(*LEV,'#A98444',.24);yazi("BU K\u00dcRE 1969'DA AY'A G\u0130TT\u0130.",LEV[0]+142,LEV[1]+25,25,'#1E1912',ar=.8);yazi('\u015e\u0130MD\u0130 YEN\u0130DEN U\u00c7UYOR.',LEV[0]+142,LEV[1]+59,25,'#1E1912',ar=.8)
+YK=dict(LEV=LEV,LISTE=(LX,LY),SIRA=SIRA,PALET=PX,N=N,D=D,PY=PY,OY=OY,SY=SY,BX=BX,TX=TX,HX=HX,KURE=(1536,0,512,256),TUS=(1536,330,56))
 if __name__=='__main__':
     b=np.ndarray((N,N,4),np.uint8,buffer=s.get_data()).copy()
     n=cv2.GaussianBlur(np.random.default_rng(4).normal(0,1,(N,N)).astype(np.float32),(0,0),1.2)*2.2
@@ -108,9 +110,9 @@ if __name__=='__main__':
     gr=nz(bl(2.2))*.6+nz(bl(6.))*.5+nz(bl(22.))*.45
     pn_=np.zeros((N,N),np.uint8)
     for x,y,w,h in((0,PY,2048,436),(0,OY,1216,384),(BX,OY,832,384),(0,SY,736,256),(740,SY,736,256)): pn_[int(y):int(y+h),int(x):int(x+w)]=1
-    renk=np.array([140,129,115],np.float32);boya=(np.abs(b[:,:,:3].astype(np.float32)-renk).max(2)<16)&(pn_>0)            # yalnız boyalı yüzey: yazı ve kadran sağlam kalır
+    renk=np.array([0x6E,0x65,0x5C],np.float32);boya=(np.abs(b[:,:,:3].astype(np.float32)-renk).max(2)<16)&(pn_>0)            # yalnız boyalı yüzey: yazı ve kadran sağlam kalır
     kn=np.zeros((N,N),np.uint8);kn[int(PY):int(PY+436),:]=0
-    for a0,a1,b0,b1 in((-121,-111,1,51),(-110,-4,1,51),(-3,80,1,51),(81,121,1,51)): p,q=ana(a0,b1),ana(a1,b0);cv2.rectangle(kn,(int(p[0]),int(p[1])),(int(q[0]),int(q[1])),1,2)
+    for a0,a1,b0,b1 in PARCA: p,q=ana(a0,b1),ana(a1,b0);cv2.rectangle(kn,(int(p[0]),int(p[1])),(int(q[0]),int(q[1])),1,2)
     for x,y,w,h in((0,OY,1216,384),(BX,OY,832,384),(0,SY,736,256),(740,SY,736,256)): cv2.rectangle(kn,(int(x)+2,int(y)+2),(int(x+w)-3,int(y+h)-3),1,2)
     for ad_,a0,b0,L_,ar_ in SIRA:
         for k_ in range(len(L_)): p=ana(a0+k_*ar_,b0);cv2.circle(kn,(int(p[0]),int(p[1])),5,1,-1)

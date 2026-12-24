@@ -11,7 +11,7 @@ e=r.color_ramp.elements;e[0].position=.46;e[0].color=(.30,.155,.08,1);e[1].posit
 cam.hide_render=True;ek.hide_render=True;[setattr(x,'hide_render',True) for x in HEP[3:]]
 # kabin lambaları: panel aydınlatması (güneşliğin altı), konsol ve arka kabin lambası. Gerçek araçta da ışık bunlardan gelir.
 def alan(yer,hedef,w,h,guc,renk): L=bpy.data.lights.new('L','AREA');L.shape='RECTANGLE';L.size=w;L.size_y=h;L.energy=guc;L.color=renk;o=bpy.data.objects.new('L',L);S.collection.objects.link(o);o.location=yer;o.rotation_euler=(V(hedef)-V(yer)).to_track_quat('-Z','X').to_euler()
-alan((63,0,100.4),(68,0,72),190,2,9000,(1,.86,.68));[alan((20,y,163),(10,y,60),16,16,5200,(1,.88,.72)) for y in(-46,46)];alan((-70,0,176),(-70,0,0),60,30,9000,(1,.90,.78))
+[alan((63,y,100.4),(68,y,72),72,2,4200,(1,.86,.68)) for y in(-66,66)];alan((56,0,114),(66,0,90),40,2,2600,(1,.86,.68));[alan((20,y,163),(10,y,60),16,16,5200,(1,.88,.72)) for y in(-46,46)];alan((-70,0,176),(-70,0,0),60,30,9000,(1,.90,.78))
 if mod in('pisir','hepsi'):
     for x in HEP: 
         bpy.ops.object.select_all(action='DESELECT');x.select_set(True);bpy.context.view_layer.objects.active=x
@@ -28,7 +28,7 @@ if mod in('pisir','hepsi'):
 if mod in('bak','hepsi'):
     Y=json.load(open(D+'Belge/yerlesim.json'))
     for x in HEP[2:]: x.hide_render=False
-    T_=lambda q:(q[0],-q[1],q[2]);kure.location=T_(Y['kure']);kol.location=T_(Y['gaz']);cub.location=T_(Y['cubuk']);kapak.location=T_(Y['kapak']);dug.location=T_(Y['dugme']);ibre.location=(-300,0,0);capraz.location=(-300,0,0)
+    T_=lambda q:(q[0],-q[1],q[2]);kure.location=T_(Y['kure']);kure.scale=[Y['kure_olcek']]*3;kol.location=T_(Y['gaz']);cub.location=T_(Y['cubuk']);kapak.location=T_(Y['kapak']);dug.location=T_(Y['dugme']);ibre.location=(-300,0,0);capraz.location=(-300,0,0)
     m=bpy.data.materials['M_MC_Ekran'];m.use_nodes=True;m.node_tree.nodes.clear();o=m.node_tree.nodes.new('ShaderNodeOutputMaterial');b=m.node_tree.nodes.new('ShaderNodeEmission');b.inputs[0].default_value=(.02,.09,.04,1);m.node_tree.links.new(b.outputs[0],o.inputs[0])
     for k,(x,y_,z,r_) in Y['ibre'].items(): o=ibre.copy();S.collection.objects.link(o);o.location=(x,-y_,z);o.scale=[r_*.8/9.4]*3;o.rotation_euler=(-1.2,math.radians(20),0);o.hide_render=False
     L=bpy.data.lights.new('G','SUN');L.energy=2.6;L.angle=.006;L.color=(1,.82,.66);lo=bpy.data.objects.new('G',L);S.collection.objects.link(lo);lo.rotation_euler=V((-.55,.45,-.62)).to_track_quat('-Z','Y').to_euler()

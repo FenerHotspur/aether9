@@ -192,4 +192,12 @@ private:
 	bool TestUse = false;
 	A9Yard::FJoin J;
 	FString Head, Line;
+
+	// ---- köprünün canlı ekranları (A9ItvDesk.cpp)
+	void BuildDesk();
+	void DrawDesk(float Dt);
+	UPROPERTY(Transient) TObjectPtr<class UTextureRenderTarget2D> Desk;
+	FString WindowText;
+	float DeskClock = 0.f, WindowDays = 0.f, WindowWait = 0.f;
+	bool bWindow = false;
 };

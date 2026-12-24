@@ -20,9 +20,10 @@ namespace
 	constexpr double PanelLean = 20.0, NeedleLength = 9.4;
 	struct FDial { double Side, Up, R; };
 	enum EDial { DAltitude, DSink, DThrust, DPressure, DTemp, DWind, DFuel, DialCount };
-	const FDial Dials[DialCount] = { { -63, 33.5, 6.6 }, { -21, 33.5, 6.6 }, { -21, 18.3, 6.6 }, { -80, 33.5, 6.0 }, { -80, 18.3, 6.0 }, { -96, 33.5, 6.0 }, { -96, 18.3, 6.0 } };
-	const FDial Cross = { -63, 18.3, 6.6 };
-	const FVector BallAt(69.17, -42.0, 80.80), LeverAt(22.0, -7.0, 54.0), StickAt(32.0, -42.0, 63.0), GuardAt(29.2, 8.5, 64.6), ButtonAt(24.0, 8.5, 65.2);
+	const FDial Dials[DialCount] = { { -58, 33.4, 6.6 }, { -38.5, 33.4, 6.6 }, { -38.5, 17.2, 6.6 }, { -76, 33.4, 6.0 }, { -76, 17.6, 6.0 }, { -92.5, 33.4, 6.0 }, { -92.5, 17.6, 6.0 } };
+	const FDial Cross = { -58, 17.2, 6.6 };
+	constexpr double BallUp = 43.6, BallOut = -2.0, BallScale = 14.9 / 8.2;      // kulenin içindeki büyük küre
+	const FVector LeverAt(22.0, -7.0, 54.0), StickAt(32.0, -42.0, 63.0), GuardAt(29.2, 8.5, 64.6), ButtonAt(24.0, 8.5, 65.2);
 
 	FQuat PanelTurn() { return FRotator(-PanelLean, 0.0, 0.0).Quaternion(); }
 	FVector OnPanel(double Side, double Up, double Out = 0.0)
@@ -60,7 +61,8 @@ bool UA9MarsCockpit::Build(TFunctionRef<void(UMaterialInstanceDynamic*)> Light)
 	if (!Shell) { return false; }
 	Part(TEXT("SM_MC_Cam"), FVector::ZeroVector, false, Light);
 	UStaticMeshComponent* Screen = Part(TEXT("SM_MC_Ekran"), FVector::ZeroVector, false, Light);
-	Ball = Part(TEXT("SM_MC_Kure"), BallAt, false, Light);
+	Ball = Part(TEXT("SM_MC_Kure"), OnPanel(0.0, BallUp, BallOut), false, Light);
+	if (Ball) { Ball->SetRelativeScale3D(FVector(BallScale)); }
 	Lever = Part(TEXT("SM_MC_GazKolu"), LeverAt, true, Light);
 	Stick = Part(TEXT("SM_MC_Cubuk"), StickAt, true, Light);
 	Guard = Part(TEXT("SM_MC_AcilKapak"), GuardAt, true, Light);

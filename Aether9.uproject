@@ -29,8 +29,7 @@
 		},
 		{
 			"Name": "FSR",
-			"Enabled": true,
-			"Optional": true
+			"Enabled": true
 		}
 	]
 }

@@ -149,22 +149,53 @@ for i in range(na):
     for j in range(nb):
         q=[(-104+208*i/na,52*j/nb),(-104+208*(i+1)/na,52*j/nb),(-104+208*(i+1)/na,52*(j+1)/nb),(-104+208*i/na,52*(j+1)/nb)];g.yuz([pn(*p) for p in q],[puv(*p) for p in q])
 g.kutu(pn(0,-1,2),(3,208,3),'ALUM',M.Rotation(EGIM,4,'Y').to_3x3(),.8)
-for a in(-103,-57,-3.5,38,80.5,103):                     # taşıyıcı cıvatalar
+for a in(-102,-30,30,102):                     # taşıyıcı cıvatalar
     for b in(2.6,49.4): civata(g,pn(a,b),PN,.8)
 def pusula(a,b,r,i,n=36):                                # gösterge: yüz, bilezik, dört vida
     x,y=(i%4)*YK['D']+YK['D']/2,(i//4)*YK['D']+YK['D']/2;R=YK['D']/2;rr=r*.93
     g.yuz([pn(a+math.cos(t)*rr,b+math.sin(t)*rr,.35) for t in[2*pi*k/n for k in range(n)]],[px(x+math.cos(t)*R*.985,y-math.sin(t)*R*.985) for t in[2*pi*k/n for k in range(n)]])
     g.don(pn(a,b),PN,[(0,r+.5),(.9,r+.4),(1.5,r-.05),(1.4,r-.35),(.35,rr)],'KOYU',n)
     for t in(.25,.75,1.25,1.75): civata(g,pn(a+math.cos(t*pi)*(r+1.35),b+math.sin(t*pi)*(r+1.35)),PN,.5)
-KD={'irtifa':(-63,33.5,6.6,0),'dikey':(-21,33.5,6.6,1),'yatay':(-63,18.3,6.6,2),'itki':(-21,18.3,6.6,3),'basinc':(-80,33.5,6.0,4),'isi':(-80,18.3,6.0,5),'ruzgar':(-96,33.5,6.0,6),'yakit':(-96,18.3,6.0,7)}
+KD={'irtifa':(-58,33.4,6.6,0),'dikey':(-38.5,33.4,6.6,1),'yatay':(-58,17.2,6.6,2),'itki':(-38.5,17.2,6.6,3),'basinc':(-76,33.4,6.0,4),'isi':(-76,17.6,6.0,5),'ruzgar':(-92.5,33.4,6.0,6),'yakit':(-92.5,17.6,6.0,7)}
 for a,b,r,i in KD.values(): pusula(a,b,r,i)
-# küre yuvası
-KM=(-42,29,8.6);a,b,r=KM;g.don(pn(a,b),PN,[(0,r+2.1),(1.6,r+1.9),(2.2,r+.9),(2.0,r+.35),(-1.5,r+.2),(-9,r-.5),(-9,0)],'KOYU',40)
-for t in(.25,.75,1.25,1.75): g.kutu(pn(a+math.cos(t*pi)*(r+2.6),b+math.sin(t*pi)*(r+2.6),.3),(1.2,3.4,3.4),'KOYU',M.Rotation(EGIM,4,'Y').to_3x3());civata(g,pn(a+math.cos(t*pi)*(r+3.),b+math.sin(t*pi)*(r+3.),.9),PN,.7)
-for q in(-1,1): g.boru([pn(a+q*(r-.4),b,1.2),pn(a+q*2.6,b,1.2),pn(a+q*1.6,b-1.1,1.2)],.13,'SARI',5)
-g.don(pn(a,b,1.1),PN,[(0,.28),(.2,.2),(.2,0)],'SARI',8)
+# ---- kule: panelin ortasında yükselen göbek (resim 05 ve 08), sekizgen çerçeveli büyük küre
+KO=5.;KW,KT=27.,64.                                          # yüz panelden 5 cm önde; yarı en, üst
+KM=(0,43.6,14.9);a,b,r=KM;KC=10.
+kon=[(-KW,-1),(KW,-1),(KW,KT-KC),(KW-KC,KT),(-KW+KC,KT),(-KW,KT-KC)]
+sek=lambda R:[(a+math.cos(math.radians(22.5+45*q))*R,b+math.sin(math.radians(22.5+45*q))*R) for q in range(8)]
+def kuv(x,y): return puv(x,y if y<=50 else 100-y)
+def ara(x,y):                                                 # köşeden kenara: kulenin dış çizgisinde aynı açıdaki nokta
+    d=V((x-a,y-b,0)).normalized();m=1e9
+    for (x1,y1),(x2,y2) in zip(kon,kon[1:]+kon[:1]):
+        e=V((x2-x1,y2-y1,0));w=d.x*e.y-d.y*e.x
+        if abs(w)<1e-6: continue
+        t=((x1-a)*e.y-(y1-b)*e.x)/w;u=((x1-a)*d.y-(y1-b)*d.x)/w
+        if t>0 and -1e-6<=u<=1+1e-6: m=min(m,t)
+    return (a+d.x*m,b+d.y*m)
+AC=sorted(set([math.atan2(y-b,x-a)%(2*pi) for x,y in kon]+[2*pi*q/40 for q in range(40)]));DI=[ara(a+math.cos(t),b+math.sin(t)) for t in AC];IC=[(a+math.cos(t)*17.6,b+math.sin(t)*17.6) for t in AC];n_=len(AC)
+for q in range(n_):
+    w=(q+1)%n_
+    for f0,f1 in((0,.33),(.33,.66),(.66,1)): P_=[tuple(IC[c][z]*(1-f)+DI[c][z]*f for z in(0,1)) for c,f in((q,f0),(q,f1),(w,f1),(w,f0))];g.yuz([pn(*z,KO) for z in P_],[kuv(*z) for z in P_])
+for (x1,y1),(x2,y2) in zip(kon,kon[1:]+kon[:1]): g.yuz([pn(x1,y1,KO),pn(x1,y1,-2),pn(x2,y2,-2),pn(x2,y2,KO)],'BOYA')
+g.yuz([pn(-KW,40,-12),pn(KW,40,-12),pn(KW-KC,KT,-2),pn(-KW+KC,KT,-2)],'BOYA')
+for x,y in((-KW+3,3),(KW-3,3),(-KW+3,30),(KW-3,30),(-KW+3,51),(KW-3,51)): civata(g,pn(x,y,KO),PN,.9)
+g.izgara([[pn(*z,KO) for z in sek(20.2)],[pn(*z,KO+2.2) for z in sek(20.)],[pn(*z,KO+2.8) for z in sek(19.5)]],'ALU',True)
+def sekd(R,m=5):                                              # sekizgen, kenarları bölünmüş: daireye bağlanır
+    S_=sek(R);return [(S_[q][0]*(1-f/m)+S_[(q+1)%8][0]*f/m,S_[q][1]*(1-f/m)+S_[(q+1)%8][1]*f/m) for q in range(8) for f in range(m)]
+da=lambda R:[(a+(x-a)/math.hypot(x-a,y-b)*R,b+(y-b)/math.hypot(x-a,y-b)*R) for x,y in sekd(19.5)]
+g.izgara([[pn(*z,KO+2.8) for z in sekd(19.5)],[pn(*z,KO+2.8) for z in da(17.6)]],'ALU',True)
+g.don(pn(a,b,KO+2.8),PN,[(0,17.7),(.9,17.5),(1.3,16.9),(1.1,16.0),(-.6,15.5),(-3,15.2),(-10,14.4),(-15,13.)],'KOYU',48);g.don(pn(a,b,KO+2.7),PN,[(0,17.9),(.9,17.9),(1.2,17.5)],'ALUK',48)
+for q in range(8): t=math.radians(22.5+45*q);civata(g,pn(a+math.cos(t)*18.75,b+math.sin(t)*18.75,KO+2.8),PN,1.0)
+for q in range(12): t=math.radians(30*q+15);civata(g,pn(a+math.cos(t)*16.9,b+math.sin(t)*16.9,KO+3.9),PN,.42)
+for q in(-1,1): g.boru([pn(a+q*15.8,b,KO+3),pn(a+q*15.4,b,KO+8.6),pn(a+q*4.6,b,KO+8.8),pn(a+q*2.6,b-2.0,KO+8.8)],.2,'SARI',5)
+g.boru([pn(a-2.6,b-2,KO+8.8),pn(a,b-.4,KO+8.8),pn(a+2.6,b-2,KO+8.8)],.2,'SARI',5)
+# pirinç levha
+x,y,w,h=YK['LEV'];L0=pn(0,20.2,KO);
+for q,(sx,sy) in enumerate(((-1,-1),(1,-1),(1,1),(-1,1))): civata(g,pn(sx*20.6,19.4+sy*3.6,KO+.6),PN,.55)
+g.yuz([pn(-22,14.4,KO+.6),pn(22,14.4,KO+.6),pn(22,24.4,KO+.6),pn(-22,24.4,KO+.6)],[px(x,y+h),px(x+w,y+h),px(x+w,y),px(x,y)])
+for (x1,y1),(x2,y2) in(((-22,14.4),(22,14.4)),((22,14.4),(22,24.4)),((22,24.4),(-22,24.4)),((-22,24.4),(-22,14.4))): g.yuz([pn(x1,y1,KO+.6),pn(x1,y1,KO),pn(x2,y2,KO),pn(x2,y2,KO+.6)],'SARI')
 # ekranlar: RT 1024x512 bölgeleri
-E=G();EK={'radar':(10,29,11,(0,0,340,340)),'harita':(36.5,29,11,(340,0,340,340)),'yol':(63,29,11,(680,0,340,340)),'uyari':(-42,46.6,(24,3.6),(0,346,768,115)),'sayi':(-42,12.2,(15,4.2),(0,464,512,48)),'saat':(36.5,9.6,(37,4.2),(512,464,512,48))}
+E=G();EK={'radar':(41.5,29,11,(0,0,340,340)),'harita':(66.5,29,11,(340,0,340,340)),'yol':(91.5,29,11,(680,0,340,340)),'uyari':(-54,46.4,(24,3.6),(0,346,768,115)),'sayi':(-45,4.6,(15,3.9),(0,464,512,48)),'saat':(66.5,9.6,(37,4.2),(512,464,512,48))}
 def ekran(ad):
     a,b,h,(x,y,w,q)=EK[ad];hx,hy=(h,h) if not isinstance(h,tuple) else h;n=8 if ad in('radar','harita','yol') else 1
     for i in range(n):
@@ -180,8 +211,6 @@ def dugme(p,n,r=1.5,u='SIYAH'): n=V(n).normalized();g.don(p,n,[(0,r*1.15),(.35,r
 def salter(p,n,up,on=True,kafes=False):
     p,n,up=V(p),V(n).normalized(),V(up).normalized();g.don(p,n,[(0,.95),(.5,.9),(.6,.55),(.9,.5),(.9,0)],'ALUM',12);d=(n+up*(.55 if on else -.55)).normalized();g.don(p+n*.7,d,[(0,.22),(1.7,.33),(2.1,.28),(2.2,0)],'ALU',8)
     if kafes: w=n.cross(up);[g.boru([p+w*1.7*q+up*2.2,p+w*1.7*q+up*2.2+n*2.4,p+w*1.7*q-up*2.2+n*2.4,p+w*1.7*q-up*2.2],.24,'ALUM',6) for q in(-1,1)]
-for a in(6,10,14): dugme(pn(a,9.5),PN,1.2)
-for a in(84,92,100): salter(pn(a,36),PN,PU,True,True)
 # yardımcı pilot tarafı: isim plakası, küçük bölme
 HXX=YK['HX'];y=YK['SY'];rm=M.Rotation(EGIM,4,'Y').to_3x3()
 def plaka(c,n,up,w,h,x,yy,pw,ph,kal=.35):
@@ -191,18 +220,18 @@ def plaka(c,n,up,w,h,x,yy,pw,ph,kal=.35):
 for ad_,a0,b_,L_,ar_ in YK['SIRA']:
     for k,_ in enumerate(L_): salter(pn(a0+k*ar_,b_),PN,PU,(k*7+len(ad_))%5!=0,True)
 # çerçeve kolları: referans 02'deki gibi panelin çevresinde koruma çubukları
-for a,b0,b1 in((-109.5,8,44),(-60.2,3,8.5),(-23.8,3,8.5),(80.6,14,42)): tutamak(pn(a,b0),pn(a,b1),PN,.75,4.2,'ALU')
+for a,b0,b1 in((-104.8,10,42),(104.8,10,42)): tutamak(pn(a,b0),pn(a,b1),PN,.75,4.2,'ALU')
 # döner seçiciler
 def secici(p,n,up,aci=0.,r=1.7):
     p,n,up=V(p),V(n).normalized(),V(up).normalized();g.don(p,n,[(0,r*1.25),(.4,r*1.25),(.5,r),(2.2,r*.86),(2.4,r*.6),(2.4,0)],'SIYAH',18);d=(up*math.cos(aci)+n.cross(up)*math.sin(aci));g.kutu(p+n*2.6+d*r*.35,(.5,.5,r*1.3),'BEYAZ',M((n,n.cross(d),d)).transposed(),.1)
-for a,b,q in((86,18.5,-.6),(94,18.5,.5),(102-1.5,18.5,1.2),(88,28.5,0.),(98,28.5,-1.)): secici(pn(a,b),PN,PU,q)
+for a,b,q in((-22,7.4,-.6),(22,7.4,.7),(-22.4,31,.3),(22.4,31,-.9)): secici(pn(a,b,KO),PN,PU,q)
 # güneşlik
 SG=[(-104,72),(-98,82),(-34,102),(34,102),(98,82),(104,72)]
 T=lambda y,x0,z:[V((x0,y,z))]
 gl=[];
-for y in[-104+208*k/26 for k in range(27)]:
-    x1=float(next(a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]) for a,b in zip(SG,SG[1:]) if a[0]-1e-6<=y<=b[0]+1e-6))-4;x0=69.;gl.append([V((x0+8,y,103)),V((x0-1,y,103.4)),V((x0-3,y,104.6)),V((x0-3,y,106.2)),V((x0-1,y,107.2)),V((x0+4,y,107.3)),V((max(x1,x0+6),y,104.5)),V((max(x1,x0+6)+3,y,98))])
-g.izgara(gl,'KOYU');plaka((65.9,0,105.4),(-1,0,0),(0,0,1),20,3.0,HXX,YK['SY'],284,60,.3)
+for y in[-104+208*k/52 for k in range(53)]:
+    yk=max(0.,min(1.,(38-abs(y))/8.))**1.0;yk=yk*yk*(3-2*yk)*14.;x1=float(next(a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]) for a,b in zip(SG,SG[1:]) if a[0]-1e-6<=y<=b[0]+1e-6))-4;x0=69.;gl.append([V((0,0,yk))+q_ for q_ in [V((x0+8,y,103)),V((x0-1,y,103.4)),V((x0-3,y,104.6)),V((x0-3,y,106.2)),V((x0-1,y,107.2)),V((x0+4,y,107.3)),V((max(x1,x0+6),y,104.5)),V((max(x1,x0+6)+3,y,98-yk))]])
+g.izgara(gl,'KOYU');plaka((65.9,0,119.4),(-1,0,0),(0,0,1),20,3.0,HXX,YK['SY'],284,60,.3)
 for y_ in(-1,1): g.yuz([(74,y_*104,107),(56,y_*104,55),(56,y_*104,0),(74,y_*104,0)],'BOYA')
 # panel altı: dizlik ve pedallar
 g.yuz([(58,-104,54),(58,104,54),(84,104,30),(84,-104,30)],'BOYA')
@@ -249,11 +278,11 @@ cubuk(g,(32,42,63))
 def koltuk(y):
     c=lambda x,b,z:V((x,y+b,z));q=M.Rotation(math.radians(-14),4,'Y').to_3x3()
     for s_ in(-1,1):
-        g.boru([c(14,s_*24,40),c(-8,s_*25,41),c(-22,s_*25,50),c(-31,s_*24,72),c(-40,s_*22,104),c(-43,s_*18,117),c(-44,s_*10,121)],2.0,'ALU',12);g.kutu(c(-10,s_*26,33),(46,1.6,14),'BOYA',None,.5);[civata(g,c(-28+k*9,s_*26.8,37),(0,s_,0),.6) for k in range(5)]
+        g.boru([c(14,s_*24,40),c(-8,s_*25,41),c(-22,s_*25,50),c(-31,s_*24,72),c(-40,s_*22,104),c(-43,s_*18,117),c(-44,s_*10,121)],2.0,'ALUK',12);g.kutu(c(-10,s_*26,33),(46,1.6,14),'BOYA',None,.5);[civata(g,c(-28+k*9,s_*26.8,37),(0,s_,0),.6) for k in range(5)]
         for x in(8,-26): g.kutu(c(x,s_*25,15),(5,3,30),'BOYA',None,.6);g.kutu(c(x,s_*25,1),(14,9,2),'BOYA',None,.4)
-        g.boru([c(14,s_*24,40),c(16,s_*14,39),c(16,0,39)],2.0,'ALU',12)
+        g.boru([c(14,s_*24,40),c(16,s_*14,39),c(16,0,39)],2.0,'ALUK',12)
         g.kutu(c(-20,s_*22,48),(3,3,5),'ALUM')
-    g.boru([c(-44,-10,121),c(-44,10,121)],2.0,'ALU',12)
+    g.boru([c(-44,-10,121),c(-44,10,121)],2.0,'ALUK',12)
     g.kutu(c(-10,0,37),(48,44,3),'BOYA');g.kutu(c(-36,0,78),(3,42,74),'BOYA',q,.8)
     for s_ in(-1,1): g.yastik(c(-4,s_*16,46),(50,17,14),'KUMAS',M.Rotation(math.radians(-5),4,'Y').to_3x3());g.yastik(c(8,s_*12,46.5),(26,18,12),'KREM',M.Rotation(math.radians(-5),4,'Y').to_3x3());g.yastik(c(-31.5,s_*17.5,78),(12,13,62),'KUMAS',q)
     for k in range(3): g.yastik(c(-22+k*9,0,45.6),(10.5,27,11),'KREM',M.Rotation(math.radians(-5),4,'Y').to_3x3())
@@ -264,7 +293,7 @@ def koltuk(y):
         for a,b in zip(P,P[1:]):
             t=(b-a).normalized();n=t.cross(V((0,1,0)));n=n.normalized() if n.length>.1 else V((0,0,1));s2=n.cross(t).normalized()*w/2;n=n if n.x<0 or n.z>0 else -n;h=n*.25;g.yuz([a-s2+h,b-s2+h,b+s2+h,a+s2+h],u);g.yuz([a+s2-h,b+s2-h,b-s2-h,a-s2-h],u);g.yuz([a+s2+h,b+s2+h,b+s2-h,a+s2-h],u);g.yuz([a-s2-h,b-s2-h,b-s2+h,a-s2+h],u)
     for s_ in(-1,1): serit([c(-36,s_*8,109),c(-31,s_*8.2,104),c(-25.5,s_*8,88),c(-21.2,s_*6.5,72),c(-17,s_*3.4,59),c(-14.5,s_*1.5,55)],4.6,'KAYIS');serit([c(-15,s_*2,54.6),c(-14,s_*12,54.4),c(-16,s_*22,51),c(-17,s_*25,46)],4.4,'KAYIS');g.kutu(c(-24.3,s_*8,84),(1,6,4),'ALUM',q,.3)
-    serit([c(-13,0,54.5),c(0,0,53.2),c(9,0,51.5),c(13,0,46)],4.4,'KAYIS');g.don(c(-14.6,0,54.4),(.12,0,1),[(0,3.6),(1.2,3.5),(1.6,2.9),(1.6,1.2),(2.1,1.0),(2.1,0)],'ALUM',24)
+    serit([c(-13,0,54.5),c(0,0,53.2),c(9,0,51.5),c(13,0,46)],4.4,'KAYIS');g.don(c(-14.4,0,54.4),(.12,0,1),[(0,3.6),(1.2,3.5),(1.6,2.9),(1.6,1.2),(2.1,1.0),(2.1,0)],'ALUM',24)
 koltuk(-42);koltuk(42)
 # ---------------------------------------------------------------- baş üstü paneli 190 x 60, sigortalar, yan paneller, telsiz
 OC=V((36,0,166));OE=math.radians(20);OU=V((math.cos(OE),0,-math.sin(OE)));ON=V((-math.sin(OE),0,-math.cos(OE)))
@@ -314,16 +343,16 @@ def sarmal(a,b,sark,tur=26,r=1.0,k=.28,u='SIYAH'):          # iki uca asılı sp
     a,b=V(a),V(b);P=[]
     for i in range(tur*8+1): t=i/(tur*8);c=a.lerp(b,t)-V((0,0,sark*4*t*(1-t)));e=(b-a).normalized();n1=e.cross(V((0,0,1))).normalized();n2=e.cross(n1);w=2*pi*tur*t;P.append(c+(n1*math.cos(w)+n2*math.sin(w))*r)
     g.boru(P,k,u,5)
-sarmal((8,-58,160),(30,-20,158),7);sarmal((8,62,160),(34,24,158),6,20);sarmal((-20,-128,100),(16,-122,80),10,18,.8,.24)
+sarmal((8,-58,160),(30,-20,158),7);sarmal((8,62,160),(34,24,158),6,20);[sarmal(tuple(pn(q*25.2,55,KO+2)),tuple(pn(q*25.2,12,KO+2)),-1.5,24,1.0,.28) for q in(-1,1)];sarmal((-20,-128,100),(16,-122,80),10,18,.8,.24)
 g.boru([(30,-20,160),(30,-20,150)],1.5,'SIYAH',10);g.boru([(34,24,160),(34,24,152)],1.5,'SIYAH',10)
 for k,(u,r) in enumerate((('KAYIS',.8),('SIYAH',.7),('ALUK',1.1),('SARI',.5),('SIYAH',.9))): g.boru([(-112,-108+k*3.2,170-k*.3),(-60,-108+k*3.2,171),(-10,-100+k*3.2,169),(24,-92+k*2.6,163),(40,-84+k*2.4,161)],r,u,7)
 for x in(-90,-50,-14): g.kutu((x,-102,171),(3,20,2.6),'KAYIS')
 # not tahtası: sol dizin yanında, kıskaçlı; kâğıtta gerçek iniş listesi (dokuda)
 NT=V((36,-70,72));nm=M.Rotation(math.radians(-28),4,'Y').to_3x3();g.kutu(NT,(24,17,.8),'ALUK',nm,.3);g.kutu(NT+nm@V((-10.6,0,.9)),(2.4,9,1.2),'ALU',nm,.3)
 HX_,HY_=YK['LISTE'];h=[NT+nm@V((x,y,.55)) for x,y in((-9.6,-7.6),(-9.6,7.6),(11,7.6),(11,-7.6))];g.yuz([h[0],h[1],h[2],h[3]],[px(HX_,HY_+200),px(HX_+150,HY_+200),px(HX_+150,HY_),px(HX_,HY_)])
-g.boru([NT+nm@V((-10,7,1.4)),NT+nm@V((-4,11,-2)),NT+nm@V((3,10,1.2))],.12,'BEYAZ',4);g.sil(NT+nm@V((3,10,1.2)),NT+nm@V((9,8.6,1.4)),.42,'SARI',8)
+[g.boru([NT+nm@V((-11.4+math.cos(t)*1.1,-7+q*1.0,.4+math.sin(t)*1.1)) for t in[2*pi*z/8 for z in range(9)]],.10,'SIYAH',4,False) for q in range(15)];g.boru([NT+nm@V((-10,7,1.4)),NT+nm@V((-4,11,-2)),NT+nm@V((3,10,1.2))],.12,'BEYAZ',4);g.sil(NT+nm@V((3,10,1.2)),NT+nm@V((9,8.6,1.4)),.42,'SARI',8)
 # panel aydınlatma lambası: güneşliğin altında ince kutu
-g.kutu((71,0,104.6),(3,196,1.2),'ALU',None,.3)
+[g.kutu((71,q*73,104.6),(3,60,1.2),'ALU',None,.3) for q in(-1,1)]
 sabit=g.yaz('SM_MC_Kokpit')
 # ---------------------------------------------------------------- hareketliler (pivot kendi ekseninde)
 def tek(ad,f): h=G();f(h);return h.yaz(ad)
@@ -337,7 +366,7 @@ def f(h):
     for i_ in range(n):
         for j in range(m_):
             P=[];U=[]
-            for a,b in((i_,j),(i_+1,j),(i_+1,j+1),(i_,j+1)): t=2*pi*a/n;e=pi*b/m_-pi/2;P.append(V((math.cos(e)*math.cos(t),math.cos(e)*math.sin(t),math.sin(e)))*8.2);U.append(px(X0+(a/n)*W0,Y0+H0-b/m_*H0))
+            for a,b in((i_,j),(i_+1,j),(i_+1,j+1),(i_,j+1)): t=2*pi*a/n;e=pi*b/m_-pi/2;P.append(V((math.cos(e)*math.cos(t),math.cos(e)*math.sin(t),math.sin(e)))*8.2);U.append(px(X0+(1-a/n)*W0,Y0+H0-b/m_*H0))
             h.yuz(P,U)
 kure=tek('SM_MC_Kure',f)
 def f(h): h.kutu((0,0,8),(1.6,1.0,17),'ALU',None,.3);h.sil((0,-3.4,18),(0,3.4,18),1.9,'ALUK',20,.5);h.sil((0,-3.9,18),(0,-3.4,18),1.5,'ALU',16);h.sil((0,3.4,18),(0,3.9,18),1.5,'ALU',16)
@@ -352,7 +381,7 @@ C=G()
 for (H,o,U) in CAMLAR:
     for i_ in range(len(H)): j=(i_+1)%len(H);m1,m2=H[i_].lerp(o,.4),H[j].lerp(o,.4);u=lambda q,t:(q[0]*(1-t)+.5*t,q[1]*(1-t)+.5*t);C.yuz([H[i_],H[j],m2,m1],[u(U[i_],0),u(U[j],0),u(U[j],.4),u(U[i_],.4)]);C.yuz([m1,m2,o],[u(U[i_],.4),u(U[j],.4),(.5,.5)])
 cam=C.yaz('SM_MC_Cam')
-json.dump(dict(goz=list(GOZ),egim=20,panel=list(PO),ibre={k:list(pn(a,b,0))+[r] for k,(a,b,r,i_) in KD.items()},kure=list(pn(KM[0],KM[1],-4.2)),gaz=list(EKG),cubuk=list(CB),kapak=list(AB+V((5.2,0,2.6))),dugme=list(AB+V((0,0,3.2)))),open(D+'Belge/yerlesim.json','w'),indent=1)
+json.dump(dict(goz=list(GOZ),egim=20,panel=list(PO),ibre={k:list(pn(a,b,0))+[r] for k,(a,b,r,i_) in KD.items()},kure=list(pn(KM[0],KM[1],KO-7.)),kure_olcek=14.9/8.2,gaz=list(EKG),cubuk=list(CB),kapak=list(AB+V((5.2,0,2.6))),dugme=list(AB+V((0,0,3.2)))),open(D+'Belge/yerlesim.json','w'),indent=1)
 HEP=[sabit,cam,ek,ibre,capraz,kure,kol,cub,kapak,dug]
 def malzeme(o,ad): m=bpy.data.materials.get(ad) or bpy.data.materials.new(ad);o.data.materials.clear();o.data.materials.append(m);return m
 for o in HEP: malzeme(o,'M_MC_Cam' if o is cam else 'M_MC_Ekran' if o is ek else 'M_MC_Kokpit' if o is sabit else 'M_MC_Parca')

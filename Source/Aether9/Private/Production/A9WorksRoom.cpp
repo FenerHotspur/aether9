@@ -10,6 +10,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "Environment/A9Touch.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
@@ -115,6 +116,23 @@ AA9WorksRoom* AA9WorksRoom::Open(UWorld* World)
 		if (N.Contains(TEXT("VerticalRack"))) { G->Racks.Add(G->Things.Num()); }
 		G->Things.Add(T);
 	}
+	// Elle alınan eşya: tezgâhların üstünde. Katılar tezgâhın ölçüsünden (Belge/uretilen.json) gelir.
+	G->Touch = NewObject<UA9Touch>(G);
+	G->Touch->Gravity = 162.f;
+	G->Touch->SetupAttachment(G->Root);
+	G->Touch->RegisterComponent();
+	G->Touch->Solid(FBox(FVector(-360, -290, -30), FVector(1800, 290, 0)));
+	for (const double S : { -1.0, 1.0 }) { G->Touch->Solid(FBox(FVector(-360, S > 0 ? 286 : -326, 0), FVector(1800, S > 0 ? 326 : -286, 300))); }
+	G->Touch->Solid(FBox(FVector(-325, -281, 82), FVector(-105, -201, 90)));            // tezgâh
+	G->Touch->Solid(FBox(FVector(-90, -284, 80), FVector(90, -204, 88)));               // elektronik masası
+	const FVector3f Bench[6] = { FVector3f(0.42f, 0.38f, 0.32f), FVector3f(0.23f, 0.21f, 0.17f), FVector3f(0.67f, 0.61f, 0.51f), FVector3f(0.11f, 0.10f, 0.08f), FVector3f(0.83f, 0.75f, 0.64f), FVector3f(0.15f, 0.14f, 0.11f) };
+	struct FLay { const TCHAR* Path; FVector At; double Turn; };
+	const FLay Lay[] = {
+		{ TEXT("/Game/Aether9/Moonbase/Meshes/SM_LN_Fincan.SM_LN_Fincan"), FVector(-128, -222, 94), 40.0 },
+		{ TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Dozimetre.SM_AL_Dozimetre"), FVector(-252, -232, 90.5), 78.0 },
+		{ TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Telsiz.SM_AL_Telsiz"), FVector(58, -226, 88.5), 100.0 },
+		{ TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Kartus.SM_AL_Kartus"), FVector(-62, -224, 88.5), 84.0 } };
+	for (const FLay& L : Lay) { const int32 I = G->Touch->Put(L.Path, L.At, FRotator(0.0, L.Turn, 0.0)); G->Touch->Light(I, Bench); }
 	auto Loop = [G](const TCHAR* Path, bool bPlaced)
 	{
 		UAudioComponent* A = NewObject<UAudioComponent>(G);
@@ -270,6 +288,7 @@ void AA9WorksRoom::Keys(float Dt)
 	At = Next;
 
 	Look();
+	if (Touch && Hit({ EKeys::LeftMouseButton, EKeys::Gamepad_RightTrigger })) { Touch->Grab(Eye); }
 	if (Hit({ EKeys::One, EKeys::Gamepad_DPad_Left, EKeys::Gamepad_LeftShoulder })) { Choice = Choice > 0 ? Choice - 1 : 11 * 10 * 9 - 1; Sound(Klik, 0.12f, 1.2f, At); }
 	if (Hit({ EKeys::Two, EKeys::Gamepad_DPad_Right, EKeys::Gamepad_RightShoulder })) { ++Choice; Sound(Klik, 0.12f, 1.3f, At); }
 	const bool bHold = Held({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom });
@@ -459,6 +478,7 @@ void AA9WorksRoom::Tick(float DeltaSeconds)
 	if (!(Menu && Menu->IsMenuOpen())) { Keys(Dt); }
 	if (!bOpen) { return; }
 	Show(Dt);
+	if (Touch) { Touch->Work(Dt, Eye); }
 	Words();
 }
 
@@ -476,10 +496,11 @@ FString AA9WorksRoom::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("saat")) { TArray<FString> News; for (float t = 0.f; t < F(1); t += 0.25f) { A9Floor::Tick(B, 0.25f, true, News); } Why = FString::Join(News, TEXT(" | ")); }
 	else if (A == TEXT("boz") && Args.Num() > 1) { if (FA9MachineSave* M = A9Floor::Find(B, FName(*Args[1]))) { M->Condition = 15.f; M->State = static_cast<uint8>(EA9MachineState::Faulted); } }
 	else if (A == TEXT("tamir") && Args.Num() > 1) { A9Floor::Repair(B, FName(*Args[1]), Why); }
+	else if (A == TEXT("al") && Touch) { Touch->Grab(Eye); }
 	else if (A == TEXT("cik")) { Leave(); return TEXT("cikildi"); }
 	FString M, S, P;
 	for (const FA9MachineSave& X : B.Floor.Machines) { if (X.State || X.Made || X.Condition < 100.f) { M += FString::Printf(TEXT(" %s:%d/%.0f%%/%d"), *X.Machine.ToString().Mid(4), X.State, X.Condition, X.Made); } }
 	for (const FA9StockItem& X : B.Floor.Stock) { S += FString::Printf(TEXT(" %s=%.2f"), *X.Tag.ToString(), X.Amount); }
 	for (const FA9BedSave& X : B.Floor.Beds) { P += X.Crop.IsNone() ? FString(TEXT(" -")) : FString::Printf(TEXT(" %s:%.0f%%"), *X.Crop.ToString(), A9Floor::Growth(X) * 100.f); }
-	return FString::Printf(TEXT("yer %.0f,%.0f yakin %s kat %d cag T%d guc %.1f kW su %.1f O2 %.1f yemek %.1f |%s |%s |%s | %s"), At.X, At.Y, Near >= 0 ? Places[Things[Near].Place].Mesh : TEXT("-"), Bed, A9Tech::Era(B) + 1, A9Floor::Draw(B), B.Water, B.Oxygen, B.Food, *M, *P, *S, *Why);
+	return FString::Printf(TEXT("yer %.0f,%.0f yakin %s kat %d cag T%d guc %.1f kW su %.1f O2 %.1f yemek %.1f |%s |%s |%s | %s | %s"), At.X, At.Y, Near >= 0 ? Places[Things[Near].Place].Mesh : TEXT("-"), Bed, A9Tech::Era(B) + 1, A9Floor::Draw(B), B.Water, B.Oxygen, B.Food, *M, *P, *S, *Why, Touch ? *Touch->State() : TEXT("-"));
 }

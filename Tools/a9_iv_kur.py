@@ -18,6 +18,7 @@ def _():
         'Alu':('return float3(.50,.50,.49)*(.86+.18*q.n(float3(lp.x*.2,lp.y*9.,lp.z*9.)));','.36+.12*q.n(lp*.09)',.35),'Koyu':(LEKE+'return float3(.030,.030,.032)*(.85+.3*k);','.55',0.),
         'Mavi':('return float3(.035,.10,.26)*(.88+.2*q.n(lp*.3));','.40',0.),'Kumas':('float d=abs(frac(lp.y*.9)-.5)+abs(frac(lp.z*.9)-.5);return float3(.20,.17,.12)*(.78+.30*d+.14*q.n(lp*.6));','.90',0.),
         'Kirmizi':('return float3(.42,.025,.018)*(.9+.15*q.n(lp*.2));','.34',0.),'Ahsap':('float g=q.n(float3(lp.x*.03,lp.y*.55,lp.z*.55))*.65+q.n(float3(lp.x*.2,lp.y*3.,3.))*.35;return lerp(float3(.40,.215,.10),float3(.24,.115,.048),g);','.34+.14*q.n(lp*.12)',0.),
+        'Pano':(LEKE+'return float3(.075,.088,.100)*(.85+.3*k);','.52+.10*q.n(lp*.2)',0.),'Deri':('float k=q.n(lp*.9)*.5+q.n(lp*3.)*.5;return float3(.018,.018,.020)*(.8+.5*k);','.30+.20*q.n(lp*1.6)+.10*q.n(lp*.12)',0.),'Celik':('return float3(.20,.20,.195)*(.8+.35*q.n(lp*.7));','.34+.16*q.n(lp*.5)',.85),'Kemer':('return float3(.045,.040,.036)*(.75+.5*abs(frac(lp.z*2.2)-.5));','.88',0.),
         'Turuncu':('return float3(.62,.20,.035)*(.92+.12*q.n(lp*.2));','.40',0.),'Foto':('float k=q.n(lp*.22)*.6+q.n(lp*.9)*.4;return lerp(float3(.06,.06,.065),float3(.42,.41,.39),k);','.30',0.),'Yaprak':('return float3(.07,.20,.05)*(.75+.5*q.n(lp*.5));','.55',0.)}
     for ad,(renk,puruz,metal) in M_.items():
         for ek in('','E'):
@@ -28,6 +29,19 @@ def _():
             m.cik(m.h('return c*i*Guc*Olcek'+PE+';',c=c,i=i,Guc=m.sp('Guc',1),Olcek=m.sp('Olcek',.40)),'MP_EMISSIVE_COLOR');m.bit()
     for ad,renk,g in(('Isik','float3(1.,.93,.82)','1.15'),('Sicak','float3(1.,.62,.30)','1.6')):
         for ek in('','E'): m=Mat('M_IV_'+ad+ek,'Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT);m.cik(m.h('return %s*(.02+Guc*%s)'%(renk,g)+PE+';',Guc=m.sp('Guc',1)),'MP_EMISSIVE_COLOR');m.bit()
+    # sahibin ARES panoları: boya, aşınma, yazı atlasta; alfa 0 = çıplak metal
+    a_=iceri(KI+'Dokular/T_IV_Ares.png','Textures','T_IV_Ares')
+    for k_,v_ in dict(srgb=True,compression_settings=T.TC_BC7,compression_no_alpha=False,max_texture_size=2048,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): a_.set_editor_property(k_,v_)
+    eal.save_loaded_asset(a_)
+    for ek in('','E'):
+        m=Mat('M_IV_Ares'+ek,'Materials');a=m.n('TextureSample',texture=a_);u1=m.n('TextureCoordinate',coordinate_index=1);lp=m.n('LocalPosition')
+        if ek: i=m.h('float e=u1.x*u1.x*%s;float s=saturate(1.-u1.y);return e*float3(1.+.12*s,1.-.02*s,1.-.35*s);'%UST,u1=u1)
+        else: i=m.h('float3 q=I.Sample(ISampler,uv).rgb;return q*q*%s;'%UST,uv=u1,I=m.n('TextureObjectParameter',parameter_name='Isik',texture=D['isik'],sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR))
+        m.cik(a,'MP_BASE_COLOR');m.cik(m.h('return (1.-al)*.8;',M1,al=(a,'A')),'MP_METALLIC');m.cik(m.h(GUR+'return lerp(.34,.52,al)+.10*(q.n(lp*.6)-.5);',M1,al=(a,'A'),lp=lp),'MP_ROUGHNESS')
+        m.cik(m.h('return c*i*Guc*Olcek'+PE+';',c=a,i=i,Guc=m.sp('Guc',1),Olcek=m.sp('Olcek',.40)),'MP_EMISSIVE_COLOR');m.bit()
+        # canlı yüzey: köprünün çizim yüzeyi (A9ItvDesk.cpp); tüpte ışıma ve satır, lambada düz ışık
+        m=Mat('M_IV_Canli'+ek,'Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT);uv=m.n('TextureCoordinate')
+        m.cik(m.h('float3 c=S.SampleLevel(SSampler,uv,0.).rgb;float2 px=1./float2(1024.,512.);float3 b=0.;for(int k=0;k<8;k++){float a=k*.785;b+=S.SampleLevel(SSampler,uv+float2(cos(a),sin(a))*px*3.,0.).rgb;}float t=step(uv.y,.60);c=c*1.1+b/8.*.4*t;c*=1.-.14*t*(.5+.5*sin(uv.y*512.*3.14159));return (c+float3(.006,.010,.008)*t)*lerp(.15,1.,Guc)*.95'+PE+';',uv=uv,Guc=m.sp('Guc',1),S=m.n('TextureObjectParameter',parameter_name='Goruntu',texture=eal.load_asset('/Engine/EngineResources/Black'),sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)),'MP_EMISSIVE_COLOR');m.bit()
     # ekranlar: yeşil fosfor, satırlar; içerik oyuncunun konsol satırındadır
     for ek in('','E'):
         m=Mat('M_IV_Ekran'+ek,'Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT);lp=m.n('LocalPosition')

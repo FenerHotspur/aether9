@@ -85,6 +85,7 @@ def yan(M):
     for i in range(3): gosterge(M @ T(.09+i*.15, .13), .055, -.9+i*.8)
     [salter(M @ T(.06+(i % 6)*.058, -.03-(i//6)*.085), 1 if (i*7) % 5 else -1) for i in range(12)]
     [k_ for k_ in [setattr(lathe('d%d' % i, [(.0001, .020, 0), (.020, .018, .4), (.024, 0, 1)], 16, [KOYU]), 'matrix_world', M @ T(-.32+i*.08, -.18)) for i in range(4)]]
+if os.environ.get('IV_ESKI') != '1': exec(open(os.path.join(BURA, 'a9_iv_ares.py'), encoding='utf-8').read())      # sahibin ARES parçaları
 konsol((3.86, 0, -.18), 1.62, 0, orta); [konsol((3.52, s*1.46, -.18), 1.10, s*.62, yan) for s in (-1, 1)]
 # yan duvar panoları: sigortalar ve göstergeler
 def sigorta(M):
@@ -103,7 +104,7 @@ def koltuk(x, y):
     for s in (-1, 1): boru((x-.16, y+s*.23, zf), (x-.16, y+s*.23, zf+.40), .020, ALU); boru((x-.16, y+s*.23, zf+.40), (x+.28, y+s*.23, zf+.44), .020, ALU); boru((x-.20, y+s*.23, zf+.40), (x-.40, y+s*.23, zf+1.16), .020, ALU); boru((x-.16, y+s*.23, zf+.03), (x+.22, y+s*.23, zf+.03), .020, ALU); k((x+.02, y+s*.28, zf+.64), (.34, .055, .035), KOYU, pah=.014)
     o = k((x+.05, y, zf+.47), (.46, .42, .075), KUMAS, (0, -.08, 0), .032, 3); [k((x-.255-i*.062, y, zf+.62+i*.225), (.075, .42, .205), KUMAS, (0, -.26, 0), .032, 3) for i in range(3)]; k((x-.45, y, zf+1.24), (.08, .28, .15), KUMAS, (0, -.26, 0), .032, 3)
     for s in (-1, 1): k((x-.20, y+s*.12, zf+.86), (.012, .045, .56), TUR, (0, -.26, 0), .003); k((x+.06, y+s*.12, zf+.515), (.36, .045, .010), TUR, (0, -.08, 0), .003)
-[koltuk(2.98, s*.62) for s in (-1, 1)]
+[(koltukA if 'koltukA' in globals() else koltuk)(2.98, s*.62) for s in (-1, 1)]
 # uçuş kolları ve orta sehpa
 k((3.05, 0, -.92), (.70, .30, .62), BEYAZ, pah=.04, seg=3); k((3.05, 0, -.60), (.66, .26, .03), KOYU, pah=.008)
 for i, (dx, m) in enumerate(((-.18, KIR), (0, ALU), (.18, ALU))): boru((3.05+dx, -.05, -.60), (3.05+dx-.03, -.05, -.42), .010, ALU); kure((3.05+dx-.03, -.05, -.41), .026, m)
@@ -181,7 +182,7 @@ tutamak((A+.6, .35, H2/2-.10), (mx-.5, .35, H2/2-.10), (0, 0, -1)); tutamak((mx+
 for y, m_ in ((-.30, ALU), (-.38, TUR), (.62, ALU)): boru((A+.05, y, H2/2-.12), (B-.05, y, H2/2-.12), .020, m_)
 TUM = list(bpy.context.scene.objects); print('parça', len(TUM), 'üçgen', sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in TUM))
 if ON:
-    RENK = {KREM: (.74, .69, .58), BEYAZ: (.80, .79, .75), ALU: (.50, .50, .49), KOYU: (.030, .030, .032), MAVI: (.035, .10, .26), KUMAS: (.20, .17, .12), EKR: (.01, .05, .02), KIR: (.42, .025, .018), AHSAP: (.33, .17, .075), TUR: (.62, .20, .035), 'IV_Foto': (.16, .16, .17), 'IV_Yaprak': (.07, .20, .05), CAM: (.01, .012, .02)}
+    RENK = {KREM: (.74, .69, .58), BEYAZ: (.80, .79, .75), ALU: (.50, .50, .49), KOYU: (.030, .030, .032), MAVI: (.035, .10, .26), KUMAS: (.20, .17, .12), EKR: (.01, .05, .02), KIR: (.42, .025, .018), AHSAP: (.33, .17, .075), TUR: (.62, .20, .035), 'IV_Foto': (.16, .16, .17), 'IV_Yaprak': (.07, .20, .05), CAM: (.01, .012, .02), 'IV_Pano': (.075, .088, .100), 'IV_Deri': (.018, .018, .020), 'IV_Celik': (.16, .16, .155), 'IV_Kemer': (.045, .040, .036), 'IV_Canli': (.01, .012, .01), 'IV_Ares': (.075, .088, .100)}
     SC = bpy.context.scene; SC.render.engine = 'CYCLES'; SC.cycles.device = 'CPU'; w = bpy.data.worlds.new('w'); SC.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0, 0, 0, 1)
     for m in bpy.data.materials:
         m.use_nodes = True; N = m.node_tree; N.nodes.clear(); o = N.nodes.new('ShaderNodeOutputMaterial')
@@ -189,16 +190,20 @@ if ON:
         else:
             b = N.nodes.new('ShaderNodeBsdfPrincipled'); b.inputs['Base Color'].default_value = (*RENK.get(m.name, (.5, .5, .5)), 1); b.inputs['Metallic'].default_value = .8 if m.name == ALU else 0; b.inputs['Roughness'].default_value = {ALU: .36, CAM: .06, EKR: .2, KREM: .55, BEYAZ: .42, AHSAP: .38}.get(m.name, .6)
             if m.name == EKR: b.inputs['Emission Color'].default_value = (.15, .9, .35, 1); b.inputs['Emission Strength'].default_value = .25
+            if m.name == 'IV_Ares': i_ = N.nodes.new('ShaderNodeTexImage'); i_.image = bpy.data.images.load(OUT+'/Ic/Dokular/T_IV_Ares.png'); i_.image.alpha_mode = 'CHANNEL_PACKED'; N.links.new(i_.outputs[0], b.inputs['Base Color'])
+            if m.name == 'IV_Canli': b.inputs['Emission Color'].default_value = (.12, .7, .3, 1); b.inputs['Emission Strength'].default_value = .5
+            if m.name in ('IV_Celik',): b.inputs['Metallic'].default_value = .85; b.inputs['Roughness'].default_value = .38
+            if m.name == 'IV_Deri': b.inputs['Roughness'].default_value = .36
         N.links.new(b.outputs[0], o.inputs[0])
-    SC.cycles.samples = 40; SC.cycles.use_denoising = True; SC.render.resolution_x, SC.render.resolution_y = 1280, 720; SC.view_settings.view_transform = 'AgX'; SC.view_settings.exposure = .4
-    for ad, p, h, f in (('guverte', (.45, -.35, .32), (4.4, .15, .02), 78), ('yemek', (-1.75, -.55, .48), (-6.2, .10, -.18), 80), ('gecit', (-6.6, .75, .45), (-1.2, -.15, .02), 74), ('koltuk', (3.05, .62, .20), (4.5, .10, .05), 80)):
+    SC.cycles.samples = int(os.environ.get('OR', 40)); SC.cycles.use_denoising = True; SC.render.resolution_x, SC.render.resolution_y = 1280, 720; SC.view_settings.view_transform = 'AgX'; SC.view_settings.exposure = .4
+    for ad, p, h, f in [q_ for q_ in (('guverte', (.45, -.35, .32), (4.4, .15, .02), 78), ('yemek', (-1.75, -.55, .48), (-6.2, .10, -.18), 80), ('gecit', (-6.6, .75, .45), (-1.2, -.15, .02), 74), ('koltuk', (3.05, .62, .20), (4.5, .10, .05), 80)) if not os.environ.get('SEC') or q_[0] in os.environ['SEC']]:
         c = bpy.data.cameras.new(ad); c.lens_unit = 'FOV'; c.angle = math.radians(f); c.clip_start = .02; o = bpy.data.objects.new(ad, c); bpy.context.collection.objects.link(o); o.location = p; o.rotation_euler = (Vector(h)-Vector(p)).to_track_quat('-Z', 'Y').to_euler(); SC.camera = o; SC.render.filepath = '/tmp/iv_'+ad+'.png'; bpy.ops.render.render(write_still=True)
 
 # ================================================================ pişirme ve dışa aktarma (onizle yoksa): kabuk ışık haritası, küçük eşya köşe başına (UV1 = karekök ışık, sıcaklık)
 if not ON:   # PISIR
     import time, json, numpy as np, bmesh, cv2
     BOY, UST = 2048, 4.0; SC = bpy.context.scene; SC.render.engine = 'CYCLES'; SC.cycles.device = 'CPU'
-    RENK = {KREM: (.74, .69, .58), BEYAZ: (.80, .79, .75), ALU: (.42, .42, .41), KOYU: (.030, .030, .032), MAVI: (.035, .10, .26), KUMAS: (.20, .17, .12), EKR: (.02, .05, .03), KIR: (.42, .025, .018), AHSAP: (.33, .17, .075), TUR: (.62, .20, .035), 'IV_Foto': (.16, .16, .17), 'IV_Yaprak': (.07, .20, .05), CAM: (.01, .012, .02)}
+    RENK = {KREM: (.74, .69, .58), BEYAZ: (.80, .79, .75), ALU: (.42, .42, .41), KOYU: (.030, .030, .032), MAVI: (.035, .10, .26), KUMAS: (.20, .17, .12), EKR: (.02, .05, .03), KIR: (.42, .025, .018), AHSAP: (.33, .17, .075), TUR: (.62, .20, .035), 'IV_Foto': (.16, .16, .17), 'IV_Yaprak': (.07, .20, .05), CAM: (.01, .012, .02), 'IV_Pano': (.075, .088, .100), 'IV_Deri': (.018, .018, .020), 'IV_Celik': (.16, .16, .155), 'IV_Kemer': (.045, .040, .036), 'IV_Canli': (.01, .012, .01), 'IV_Ares': (.075, .088, .100)}
     w = bpy.data.worlds.new('w'); SC.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0, 0, 0, 1)
     for m in bpy.data.materials:
         m.use_nodes = True; N = m.node_tree; N.nodes.clear(); o = N.nodes.new('ShaderNodeOutputMaterial')
