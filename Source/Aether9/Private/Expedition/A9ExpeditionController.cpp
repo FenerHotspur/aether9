@@ -643,6 +643,7 @@ void AA9ExpeditionController::TickCountdown(float Dt, FLines& Out)
 	auto At = [&](float When) { return T >= When && T - Dt < When; };
 	if (At(-15.f)) { AutoShot(26.f); }
 	ArmAngle = FMath::SmoothStep(0.f, 1.f, FMath::Clamp((T + 13.f) / 6.f, 0.f, 1.f)) * 105.f;
+	UmbilicalAngle = FMath::SmoothStep(0.f, 1.f, FMath::Clamp((T + 1.9f) / 1.8f, 0.f, 1.f)) * 78.f;   // yakıt ve elektrik kolları tutucular bırakmadan çekilir
 	if (At(-4.6f)) { Say(TEXT("EX_Count"), true); }
 	// Dışarıdan ışık önce, ses sonra gelir (343 m/s); kabine gövdeden iletilir.
 	if (At(-3.0f)) { BoomWait = bCinematic ? static_cast<float>(FVector::Dist(Camera->GetComponentLocation(), Stack->GetComponentLocation()) / 34300.0) : 0.05f; }

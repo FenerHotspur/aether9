@@ -47,6 +47,7 @@ namespace
 {
 	const TCHAR* ExRoot = TEXT("/Game/Aether9/Expedition/");
 	const TCHAR* EdMesh = TEXT("/Game/Aether9/EarthSide/Meshes/");
+	TAutoConsoleVariable<FString> CVarFrame(TEXT("a9.SeferKadraj"), TEXT(""), TEXT("Test: rampa karesi, metre: x y z bakX bakY bakZ fov (boş = kapalı)"));
 	TAutoConsoleVariable<float> CVarVistaKm(TEXT("a9.VistaKm"), 0.f, TEXT("Test: yörünge altındaki yeri kaydırır (km, Kennedy'den doğuya 0..40030)."));
 	TAutoConsoleVariable<float> CVarMood(TEXT("a9.DunyaHava"), -1.f, TEXT("Dünya'nın havası: -1 kendiliğinden değişir, 0 açık (onaylı görünüm), 1 fırtınalı."));
 	constexpr double DeckM = 28.8;              // roketin tabanı, saha sıfırından
@@ -331,6 +332,61 @@ void AA9ExpeditionController::HoldCraft()
 	}
 }
 
+// Cape Halcyon, 9 numaralı fırlatma alanı (Tools/a9_hal_mesh.py). Kurgusal yer; ölçüler metre, merkez rampa.
+void AA9ExpeditionController::BuildHalcyon()
+{
+	auto Mesh = [](const TCHAR* N) { return LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + TEXT("SM_US_") + N), nullptr, LOAD_NoWarn | LOAD_Quiet); };
+	auto Put = [&](const TCHAR* N, double X, double Y, double Z, double Yaw = 0.0, bool bShadow = false) -> UStaticMeshComponent*
+	{
+		return Mesh(N) ? AddMesh(FString(EdMesh) + TEXT("SM_US_") + N, Site, FTransform(FRotator(0.0, Yaw, 0.0), FVector(X, Y, Z) * 100.0), bShadow) : nullptr;
+	};
+	Put(TEXT("KuleEk"), 0, 0, 0, 0, true);
+	Umbilicals = Put(TEXT("Kollar"), 16.5, 0, 0, 0, true);
+	Put(TEXT("TankLox"), 0, 0, 0); Put(TEXT("TankLh2"), 0, 0, 0);
+	Put(TEXT("Trafo"), -360, -190, 0, 90); Put(TEXT("Siginak"), -365, 185, 0, -27); Put(TEXT("Siginak"), 150, -400, 0, 111);
+	Put(TEXT("MontajYazi"), -5400, 330, 0, 90);
+	// Çevre çiti 440 m'de. Taşıyıcı yolu (|y| < 22) ve ana yol (y = 0,35x + 60) açık kalır.
+	constexpr double Fence = 440.0, GateY = 60.0 - 0.35 * Fence;
+	Put(TEXT("Kapi"), -Fence, GateY, 0);
+	auto Many = [&](const TCHAR* N, const TArray<FTransform>& T, float Far)
+	{
+		UStaticMesh* M = Mesh(N);
+		if (!M) { return; }
+		UHierarchicalInstancedStaticMeshComponent* H = NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
+		H->SetMobility(EComponentMobility::Movable);
+		H->SetStaticMesh(M);
+		H->SetupAttachment(Site);
+		H->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		H->SetCastShadow(false);
+		H->SetCullDistances(static_cast<int32>(Far * 80.f), static_cast<int32>(Far * 100.f));
+		H->RegisterComponent();
+		H->AddInstances(T, false);
+	};
+	TArray<FTransform> T;
+	for (int32 Side = 0; Side < 4; ++Side)
+	{
+		const FRotator R(0.0, Side * 90.0, 0.0);
+		for (double A = -Fence + 6.0; A < Fence; A += 12.0)
+		{
+			const FVector P = R.RotateVector(FVector(A, Fence, 0.0));
+			if (P.X < -Fence + 1.0 && (FMath::Abs(P.Y) < 28.0 || FMath::Abs(P.Y - GateY) < 12.5)) { continue; }
+			T.Add(FTransform(R, P * 100.0));
+		}
+	}
+	Many(TEXT("Cit"), T, 700.f);
+	T.Reset();
+	for (int32 i = 0; i < 4; ++i)
+	{
+		const double Sx = i & 1 ? 1 : -1, Sy = i & 2 ? 1 : -1;
+		T.Add(FTransform(FRotator(0.0, FMath::RadiansToDegrees(FMath::Atan2(-Sy, -Sx)), 0.0), FVector(Sx * 98, Sy * 92, 12) * 100.0));
+	}
+	Many(TEXT("Isik"), T, 9000.f);
+	T.Reset();
+	const FVector Road = FVector(-1.0, -0.35, 0.0).GetSafeNormal();
+	for (int32 i = 0; i < 22; ++i) { T.Add(FTransform(FRotator(0.0, Road.Rotation().Yaw, 0.0), (FVector(-Fence - 12.0, GateY + 14.0, 0.0) + Road * 45.0 * i) * 100.0)); }
+	Many(TEXT("Direk"), T, 2500.f);
+}
+
 void AA9ExpeditionController::BuildSite()
 {
 	auto Put = [this](const TCHAR* N, double X, double Y, double Z, double Yaw = 0.0, bool bShadow = true, double Scale = 1.0)
@@ -355,9 +411,8 @@ void AA9ExpeditionController::BuildSite()
 	Put(TEXT("Montaj"), -5400, 330, 0, 90, false);
 	Put(TEXT("Kontrol"), -5150, -260, 0, 0, false);
 	Put(TEXT("Paletli"), -900, 0, 0);
-	Put(TEXT("Kure"), 260, -330, 0); Put(TEXT("Kure"), 300, 340, 0, 40);
 	Put(TEXT("SuKulesi"), -150, -230, 0);
-	for (int32 i = 0; i < 4; ++i) { const double Sx = i & 1 ? 1 : -1, Sy = i & 2 ? 1 : -1; Put(TEXT("Projektor"), Sx * 98, Sy * 92, 12, FMath::RadiansToDegrees(FMath::Atan2(-Sy, -Sx)), false); }
+	BuildHalcyon();
 	// Geri çekilmiş yer araçları: kalkışta rampada kimse kalmaz, araçlar çevre yolundadır.
 	Put(TEXT("Itfaiye"), -285, 96, 0, 70); Put(TEXT("Itfaiye"), -291, 76, 0, 75); Put(TEXT("Tanker"), 212, -214, 0, 130); Put(TEXT("Tanker"), 246, 262, 0, -140);
 	Put(TEXT("Minibus"), -297, 40, 0, 88); Put(TEXT("Minibus"), -240, -180, 0, 40); Put(TEXT("Vinc"), -205, -222, 0, 45); Put(TEXT("Vinc"), 120, 276, 0, 200); Put(TEXT("Minibus"), -520, 34, 0, 0); Put(TEXT("Tanker"), -640, -33, 0, 180);
@@ -517,6 +572,7 @@ void AA9ExpeditionController::TickScene(float Dt)
 		const bool bRocket = OnRocket(Phase);
 		Stack->SetWorldLocation(bRocket ? Stage + FVector(0, 0, PivotM * 100.0) : Stage);
 		if (Arm) { Arm->SetRelativeRotation(FRotator(0.0, -ArmAngle, 0.0)); }
+		if (Umbilicals) { Umbilicals->SetRelativeRotation(FRotator(0.0, -UmbilicalAngle, 0.0)); }
 
 		const double AltCm = Phase <= EA9ExPhase::Ascent ? FMath::Max(Sim.EarthAltitude(), 0.0) * 100.0 : 1.0e9;
 		if (Phase >= EA9ExPhase::Ascent && OnRocket(Phase)) { RangeM += (Sim.EarthOrbit().HorizontalSpeed - 408.0) * Dt * Warp; }
@@ -943,6 +999,14 @@ void AA9ExpeditionController::TickCamera(float Dt)
 	case EA9ExPhase::Docking: Want = 11; break;
 	case EA9ExPhase::Station: Want = Step == 0 ? 8 : (Step == 1 ? (Dock.Range() > 60.0 ? 13 : 14) : (Step >= 5 ? 13 : 15 + static_cast<int32>(PhaseTime / 9.f) % 3)); break;
 	default: Want = 12; break;
+	}
+	{
+		TArray<FString> V;
+		if (CVarFrame.GetValueOnGameThread().ParseIntoArray(V, TEXT(" ")) >= 7)
+		{
+			auto N = [&V](int32 i) { return FCString::Atod(*V[i]) * 100.0; };
+			Pos = S0 + FVector(N(0), N(1), N(2)); Look = S0 + FVector(N(3), N(4), N(5)); Fov = static_cast<float>(N(6) * 0.01); Shake = 0.f;
+		}
 	}
 	if (bChase && !bShotAuto && CanChase()) { Want = 20; }
 	const bool bCut = Want != Shot;

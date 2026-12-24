@@ -122,6 +122,7 @@ private:
 
 	void BuildStage();
 	void BuildSite();
+	void BuildHalcyon();
 	void BuildRocket();
 	void BuildCruise(bool bLander);
 	void EnterSpace();
@@ -189,6 +190,7 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> LanderParts;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> LeftBehind;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Arm;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Umbilicals;
 	bool bLampTest = false;                    // geri sayımdaki lamba denemesi
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Flame;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Plume;
@@ -283,6 +285,7 @@ private:
 	float StepTime = 0.f;
 	float SwitchTimer = 0.f;
 	float ArmAngle = 0.f;
+	float UmbilicalAngle = 0.f;
 	double IgnitionIn = 0.0;        // benzetim saniyesi
 	bool bBurning = false;
 	bool bIgnitionSaid = false;
