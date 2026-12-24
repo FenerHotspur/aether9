@@ -339,7 +339,7 @@ void AA9ItvOrbit::Bodies(float Dt)
 			if (!Slip.IsNearlyZero() && !Free(M.P + Slip * 0.8)) { Slip.X = Slip.Y = 0.0; Slip.Z = 22.0; if (!Free(M.P + Slip)) { Slip = None; } }
 			M.V = FMath::VInterpTo(M.V, Dir * Top + Slip, Dt, 1.9f);
 			M.P += M.V * Dt;
-			if (!Free(M.P)) { ++M.Clips; }
+			if (Top > 1.0 && !D.bSeat && !Free(M.P)) { ++M.Clips; }
 			++M.Frames;
 			Flat = FMath::SmoothStep(45.0, 150.0, Rest0) * FMath::Clamp(M.V.Size() / 30.0, 0.0, 1.0) * (M.Path.Num() > 1 || Rest0 > 170.0 ? 1.0 : 0.5);
 			LookTo = M.P + Dir * 260.0;
