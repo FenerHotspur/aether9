@@ -21,6 +21,7 @@
 #include "Engine/Engine.h"
 #include "Engine/PostProcessVolume.h"
 #include "Engine/SkyLight.h"
+#include "Engine/TextureCube.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/LightComponent.h"
 #include "Components/LightComponentBase.h"
@@ -174,7 +175,7 @@ void UA9StoryLoopSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	{
 		USkyLightComponent* Sky = It->GetLightComponent();
 		if (!Sky || !Sky->Cubemap) { continue; }
-		UE_LOG(LogTemp, Display, TEXT("[A9] Gök ışığı küpü: %s, kaynak %d"), *GetNameSafe(Sky->Cubemap), static_cast<int32>(Sky->SourceType));
+		UE_LOG(LogTemp, Display, TEXT("[A9] Gök ışığı küpü: %s, kaynak %d"), *GetNameSafe(Sky->Cubemap.Get()), static_cast<int32>(Sky->SourceType));
 		if (Sky->SourceType == ESkyLightSourceType::SLS_CapturedScene) { Sky->Cubemap = nullptr; }
 	}
 	int32 CmdValue = 1;
