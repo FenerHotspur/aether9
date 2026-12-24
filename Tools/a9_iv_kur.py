@@ -5,6 +5,10 @@ _p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_e=ope
 exec(_e.split("@adim('Dunya malzemeleri')")[0]);exec('def modeller('+_e.split('def modeller(')[1].split("@adim(")[0])
 def kaydet(): json.dump(R,open(P+'Saved/A9_IV_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
 G='/Game/Aether9/Itv/';KI=P+'Kaynak_Varliklar/Itv/Ic/';T=unreal.TextureCompressionSettings;UST='4.';D={}
+exec(open(_p+'Tools/a9_yuzey_kur.py',encoding='utf-8').read())
+# sahibin yüzeyleri: malzeme -> (doku, ölçek cm, doğrusal ortalama renk, kabartma, yıpranma payı). Renk aynı kalır, yalnız yüzeyin dokusu eklenir.
+YZ={'Krem':('eski_boya','118.',(.753,.699,.557),1.,.85),'Beyaz':('eski_boya','74.',(.753,.699,.557),.9,.9),'Alu':('fircali_aluminyum','96.',(.433,.427,.396),.7,1.),'Celik':('fircali_aluminyum','70.',(.433,.427,.396),.8,1.),
+    'Koyu':('burusuk_boya','42.',(.017,.017,.017),1.1,.55),'Pano':('burusuk_boya','42.',(.017,.017,.017),1.1,.45),'Deri':('burusuk_boya','30.',(.017,.017,.017),1.3,.35),'Kumas':('kumas','46.',(.683,.626,.502),1.2,1.),'Kemer':('kumas','30.',(.683,.626,.502),1.2,1.)}
 @adim('Isik haritasi')
 def _():
     x=iceri(KI+'Dokular/T_IV_Isik.png','Textures','T_IV_Isik')
@@ -12,6 +16,9 @@ def _():
     eal.save_loaded_asset(x);D['isik']=x
 @adim('Ic malzemeler')
 def _():
+    global T;TC=T;SAK=T;T={}
+    globals()['TC']=TC
+    [yuzey_doku(n,1024) for n in sorted({v[0] for v in YZ.values()})];DK=T;T=SAK      # atölyenin 2048'lik dokularına dokunmaz: geminin kendi kopyası (Itv/Surface)
     LEKE='float k=q.n(lp*.035)*.6+q.n(lp*.4)*.4;'
     # ad: renk, pürüz, metal. Aşınma: el değen yerlerde (tutamak yüksekliği) hafif koyulaşma.
     M_={'Krem':(LEKE+'return float3(.74,.69,.58)*(.955+.06*k);','.50+.10*q.n(lp*.06)',0.),'Beyaz':(LEKE+'return float3(.80,.79,.75)*(.965+.045*k);','.38+.08*q.n(lp*.05)',0.),
@@ -22,10 +29,19 @@ def _():
         'Turuncu':('return float3(.62,.20,.035)*(.92+.12*q.n(lp*.2));','.40',0.),'Foto':('float k=q.n(lp*.22)*.6+q.n(lp*.9)*.4;return lerp(float3(.06,.06,.065),float3(.42,.41,.39),k);','.30',0.),'Yaprak':('return float3(.07,.20,.05)*(.75+.5*q.n(lp*.5));','.55',0.)}
     for ad,(renk,puruz,metal) in M_.items():
         for ek in('','E'):
-            m=Mat('M_IV_'+ad+ek,'Materials',two_sided=ad in('Yaprak','Foto'));lp=m.n('LocalPosition');u1=m.n('TextureCoordinate',coordinate_index=1);c=m.h(GUR+renk,lp=lp)
+            y=YZ.get(ad);m=Mat('M_IV_'+ad+ek,'Materials',two_sided=ad in('Yaprak','Foto'),tangent_space_normal=not y);lp=m.n('LocalPosition');u1=m.n('TextureCoordinate',coordinate_index=1);c=m.h(GUR+renk,lp=lp);kb=None;pz=m.h(GUR+'return %s;'%puruz,M1,lp=lp)
+            if y:
+                VS_=unreal.MaterialVectorCoordTransformSource;VT_=unreal.MaterialVectorCoordTransform;nl=m.n('Transform',transform_source_type=VS_.TRANSFORMSOURCE_WORLD,transform_type=VT_.TRANSFORM_LOCAL);mel.connect_material_expressions(m.n('VertexNormalWS'),'',nl,'')
+                yc=ornek(m,DK[y[0]+'C'],y[1],lp,nl,lin=False);yn=ornek(m,DK[y[0]+'N'],y[1],lp,nl,lin=True);n2=normal(m,nl,yn_=(yn,'%.2f'%y[3]))
+                w=m.n('Transform',transform_source_type=VS_.TRANSFORMSOURCE_LOCAL,transform_type=VT_.TRANSFORM_WORLD);mel.connect_material_expressions(n2,'',w,'');m.cik(w,'MP_NORMAL')
+                # el ve ayak izi: büyük lekeler, yukarıdan aşağı akan kir; ince doku rengi değil parlaklığı değiştirir
+                c=m.h(GUR+'float3 o=clamp(t.rgb/float3(%.3f,%.3f,%.3f),.12,2.6);float bl=q.b(lp*.021);float ak=q.n(float3(lp.x*.16,lp.y*.16,lp.z*.012));return c*lerp(1.,o,%.2f)*lerp(.72,1.05,smoothstep(.30,.62,bl))*lerp(1.,.80,smoothstep(.62,.86,ak));'%(y[2]+(y[4],)),c=c,t=yc,lp=lp)
+                pz=m.h('return clamp(lerp(p,t.a,.6),.14,1.);',M1,p=pz,t=yc)
+                kb=m.h('return clamp(1.+(n.z-normalize(v).z)*1.3+(n.y-normalize(v).y)*.35,.45,1.7);',M1,n=n2,v=nl)
             if ek: i=m.h('float e=u1.x*u1.x*%s;float s=saturate(1.-u1.y);return e*float3(1.+.12*s,1.-.02*s,1.-.35*s);'%UST,u1=u1)
             else: i=m.h('float3 q=I.Sample(ISampler,uv).rgb;return q*q*%s;'%UST,uv=u1,I=m.n('TextureObjectParameter',parameter_name='Isik',texture=D['isik'],sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR))
-            m.cik(c,'MP_BASE_COLOR');m.cik(m.n('Constant',r=metal),'MP_METALLIC');m.cik(m.h(GUR+'return %s;'%puruz,M1,lp=lp),'MP_ROUGHNESS')
+            if kb is not None: i=m.h('return i*k;',i=i,k=kb)
+            m.cik(c,'MP_BASE_COLOR');m.cik(m.n('Constant',r=metal),'MP_METALLIC');m.cik(pz,'MP_ROUGHNESS')
             m.cik(m.h('return c*i*Guc*Olcek'+PE+';',c=c,i=i,Guc=m.sp('Guc',1),Olcek=m.sp('Olcek',.40)),'MP_EMISSIVE_COLOR');m.bit()
     for ad,renk,g in(('Isik','float3(1.,.93,.82)','1.15'),('Sicak','float3(1.,.62,.30)','1.6')):
         for ek in('','E'): m=Mat('M_IV_'+ad+ek,'Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT);m.cik(m.h('return %s*(.02+Guc*%s)'%(renk,g)+PE+';',Guc=m.sp('Guc',1)),'MP_EMISSIVE_COLOR');m.bit()
