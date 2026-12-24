@@ -57,6 +57,8 @@ public:
 	bool IsBreathable(const FVector& P) const;
 	bool IsOnFloor(const FVector& P) const;
 	/** Pano, dinlenme ya da kargo uçuşu girdiyi alıyor mu? */
+	/** Oyuncu drone ya da iniş benzetimindedir: kaskın kendi yazıları görünmez. */
+	bool IsAway() const;
 	bool HasInput() const { return Panel != EPanel::Closed || bResting || bFlying || Mend >= 0 || IsSeated(); }
 	bool HidesSuit() const { return Mend >= 0 || bResting || bFlying || bLabView || ViewHold > 0.f || IsSeated(); }
 	FString GoalText(FVector& OutWhere, bool& bOutHere) const;

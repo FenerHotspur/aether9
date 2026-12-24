@@ -73,7 +73,7 @@ int32 UA9MarsLanderHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, 
 	auto Pair = [&](double X, double Side, double Y, const TCHAR* Name, const FString& V, const FLinearColor& C) { P.Text(T(Name), Small, X, Y, Faint, Side > 0 ? 0.0 : 1.0); P.Text(V, Big, X, Y + 17 * K, C, Side > 0 ? 0.0 : 1.0); };
 	const double LX = 74 * K, RX = W - 74 * K, Row = 66 * K;
 	const double Most = FMath::Max(2.5, 0.85 * FMath::Sqrt(2.0 * 4.0 * FMath::Max(0.0, Agl)));      // kalan itkiyle durdurulabilen hız: 4 m/s2 fren
-	const bool bFast = Down > Most && Agl < 700.0;
+	const bool bFast = S.Mode != EMode::Autopilot && Down > Most && Agl < 700.0;
 	Pair(LX, 1, Y0 - Row * 1.5, TEXT("ALTITUDE"), Agl > 1000.0 ? FString::Printf(TEXT("%.2f km"), Agl * 0.001) : FString::Printf(TEXT("%.0f m"), Agl), White);
 	Pair(LX, 1, Y0 - Row * 0.5, TEXT("DESCENT"), FString::Printf(TEXT("%.1f m/s"), Down), bFast ? Red : White);
 	Pair(LX, 1, Y0 + Row * 0.5, TEXT("GROUND SPEED"), FString::Printf(TEXT("%.1f m/s"), Gs), Agl < 15.0 && Gs > 1.2 ? Amber : White);
@@ -121,6 +121,6 @@ int32 UA9MarsLanderHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, 
 		Line(X0 - Sz.X * 0.5 - 18 * K, H * 0.14, X0 - Sz.X * 0.5 - 18 * K, H * 0.14 + Sz.Y + 8 * K, C, 4.0);
 		P.Text(V, Big, X0, H * 0.14 + 4 * K, C, 0.5);
 	}
-	if (!Key.IsEmpty()) { P.Prompt(Key, X0, H * 0.78, 16.0, FA9Pen::Ivory, FA9Pen::Amber); }
+	if (!Key.IsEmpty()) { P.Prompt(Key, X0, H * 0.94, 16.0, FA9Pen::Ivory, FA9Pen::Amber); }
 	return Layer + 4;
 }

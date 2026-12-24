@@ -942,9 +942,11 @@ int32 AA9BaseSite::ServiceJob(const FVector& P) const
 	return Best;
 }
 
+bool AA9BaseSite::IsAway() const { return (Drone.IsValid() && Drone->IsOpen()) || (MarsShip.IsValid() && MarsShip->IsOpen()); }
+
 FString AA9BaseSite::Prompt(const FVector& P) const
 {
-	if ((Drone.IsValid() && Drone->IsOpen()) || (MarsShip.IsValid() && MarsShip->IsOpen())) { return FString(); }
+	if (IsAway()) { return FString(); }
 	if (HasInput()) { return FString(); }
 	const FA9BaseRecord& B = Rec();
 	if (Lounge && PlanFor < 0) { if (const FString T = Lounge->Prompt(P); !T.IsEmpty()) { return T; } }

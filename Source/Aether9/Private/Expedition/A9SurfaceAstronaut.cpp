@@ -740,7 +740,7 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 	const bool bHide = (Moon && Moon->IsWatchingEarth()) || (Base && Base->HidesSuit()) || (Far && Far->HidesSuit());
 	Helmet->SetVisibility(!bHide);
 	if (Visor) { Visor->SetVisibility(!bHide); }
-	Panel->SetVisibility((Menu && Menu->IsMenuOpen()) || bHide || (Base && Base->HasInput()) || (Far && Far->HasInput()) ? ESlateVisibility::Hidden : ESlateVisibility::HitTestInvisible);
+	Panel->SetVisibility((Menu && Menu->IsMenuOpen()) || bHide || (Base && (Base->HasInput() || Base->IsAway())) || (Far && Far->HasInput()) ? ESlateVisibility::Hidden : ESlateVisibility::HitTestInvisible);
 }
 
 // ---------------------------------------------------------------------------
