@@ -43,7 +43,7 @@ def _():
     m=Mat('M_A9_Foliage_Atlas',KL,blend_mode=unreal.BlendMode.BLEND_MASKED,two_sided=True);a=m.n('TextureSample',texture=T['Yaprak'])
     pi=lambda i,v:m.n('PerInstanceCustomData',data_index=i,const_default_value=v);s=pi(0,1.);sl=pi(1,0.);ev=pi(2,0.);lp=m.n('LocalPosition');z=m.n('Time');wp=m.n('WorldPosition')
     c=m.h('return lerp(c*float3(1.25,.95,.45)*.75,c,saturate(sg));',c=a,sg=s);m.cik(c,'MP_BASE_COLOR');m.cik((a),'MP_OPACITY_MASK','A');m.cik(m.n('Constant',r=.62),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.25),'MP_SPECULAR')
-    m.cik(m.h(ISIK+'return c*(g*1.6+saturate(pz)*.35)'+PE+';',c=c,**isik(m)),'MP_EMISSIVE_COLOR')
+    m.cik(m.h(ISIK+'return c*(g*1.0+saturate(pz)*.12)'+PE+';',c=c,**isik(m)),'MP_EMISSIVE_COLOR')
     m.cik(m.h('float h=saturate(lp.z/40.);h*=h;float t=z*5.+ev*6.28;return float3(sin(t),cos(t*.83),-abs(sin(t))*.25)*h*sl*5.;',lp=lp,z=z,ev=ev,sl=sl),'MP_WORLD_POSITION_OFFSET');mel.set_material_usage(m.m,unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES);m.bit()
     # çağ örnekleri: eski makine daha çok kullanılmıştır, boyanın tonu dönemle değişir
     for i,(ad,t,s1,s2) in enumerate((('T1',(1.,.97,.90),.70,.60),('T2',(1.,.93,.80),.62,.52),('T3',(.92,.96,1.),.50,.45),('T4',(.96,.98,1.),.38,.34),('T5',(1.,1.,1.),.28,.26))):
