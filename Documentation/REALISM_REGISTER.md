@@ -56,3 +56,12 @@ Every row marked wrong or decorative is work, not a feature.
 | Fire drill | Cut the power, fight the fire with CO2, watch the crew's air. | Engineer to the rack, pilot to the seat, doctor to the first aid. They leave the work to the player first and act alone late. | Smoke does not harm lungs in the model yet. | See DURUM.md |
 | Fan bearing fault | A stuck motor draws more current and heats up. | Stages: smoke, flame, dead. Power off first, or the flame returns. | Bearing life (620 h) is a game value. | See DURUM.md |
 | Hatch 03 | - | The hatch mesh does not open. Crew change rooms only while neither place is in view. | A picture trick, written here so nobody calls it simulation. | - |
+
+## Crew indoors at the Moon base (A9BaseLife.cpp, 24 December 2026)
+- **Reference:** Apollo suits were put on and taken off in the cabin; every planned base puts an airlock between vacuum and rooms. Lunar gravity 1.62 m/s2. Sleep of about eight hours and three meals, as on stations.
+- **Model:** three people, one always on the opposite shift. A person walks to the hatch, the outer hatch closes, pressure rises, the inner hatch opens. Only one hatch can be open. Nobody works outside during a solar proton event. The engineer stays out while a building is broken and a spare part exists.
+- **Walking:** a foot that carries weight does not move; the other foot steps to the place where the body will be. Speed 0.65 m/s. The legs are solved to the feet.
+- **Simplifications:** the suit change takes a few seconds and is not shown; pressure change takes 4 seconds instead of minutes; no pre-breathing. The base breathes 34.5 kPa oxygen-rich air, so pre-breathing would be short.
+- **Unknown:** the natural indoor gait at one sixth gravity over months. Nobody has done it. The slow short step is a guess.
+- **Tests:** self-test (shifts, sleep 8 h, at most two asleep, two beds), scenario `ev1`.
+
