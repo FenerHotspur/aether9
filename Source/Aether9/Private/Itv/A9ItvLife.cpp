@@ -303,7 +303,10 @@ void AA9ItvOrbit::Bodies(float Dt)
 			const FVector Dir = (To - M.P).GetSafeNormal();
 			bool bWait = false;
 			auto Ahead = [&](const FVector& X, double R) { const FVector Q = X - M.P; return Q.Size() < R && FVector::DotProduct(Q, Dir) > 0.0; };
-			bWait = Ahead(HeadP - FVector(0, 0, 40), 84.0);
+			// Oyuncuya beden boyunca bakılır: baş, kalçanın 62 cm önündedir.
+			const FVector Crown = M.P + M.Q.RotateVector(FVector(0.0, 0.0, 66.0)), Mid = FMath::ClosestPointOnSegment(HeadP, M.P, Crown);
+			const bool bYou = FVector::Dist(HeadP, Mid) < 98.0 && FVector::DotProduct(HeadP - Mid, Dir) > 0.0;
+			bWait = bYou;
 			for (int32 o = 0; o < k; ++o) { bWait = bWait || Ahead(Minds[o].P, 78.0); }
 			M.Stuck = bWait ? M.Stuck + Dt : FMath::Max(0.f, M.Stuck - Dt);
 			// Yuvarlak geçit bir kişiliktir: sırası gelmeyen işinin başında bekler.
@@ -311,7 +314,15 @@ void AA9ItvOrbit::Bodies(float Dt)
 			if (bGate && Gate < 0) { Gate = k; }
 			if (!bGate && Gate == k && (M.P.X > 82.0 || M.P.X < -262.0)) { Gate = -1; }
 			const bool bHold = bGate && Gate != k;
-			const double Top = (bAlarm ? 82.0 : 46.0) * FMath::Clamp(Rest0 / 55.0, 0.16, 1.0) * (bHold || (bWait && M.Stuck < 7.f) ? 0.0 : 1.0);
+			const double Top = (bAlarm ? 82.0 : 46.0) * FMath::Clamp(Rest0 / 55.0, 0.16, 1.0) * (bHold || bYou || (bWait && M.Stuck < 7.f) ? 0.0 : 1.0);
+			// Oyuncu yolda duruyorsa ısrar etmez: başka iş bulur.
+			if (bYou && M.Stuck > 9.f && !bAlarm)
+			{
+				const int32 Other = ChooseDeed(k);
+				if (Other >= 0) { GiveDeed(k, Other, false); }
+				M.Stuck = 0.f;
+				continue;
+			}
 			// Başkasının yanından geçerken yana açılır.
 			FVector Slip = None;
 			for (int32 o = 0; o < Minds.Num() && !bHold; ++o)
@@ -518,6 +529,18 @@ void AA9ItvOrbit::Bodies(float Dt)
 			C->SetWorldLocationAndRotation(H + F.GetUpVector() * (D.Move == EMove::Read ? 2.0 : 0.0), F);
 			if (D.Move == EMove::Spray) { CrewBottle = FTransform(F * FRotator(0.0, 180.0, 0.0).Quaternion(), H - F.GetUpVector() * 44.0); C->SetVisibility(false); }
 		}
+	}
+	// Oyuncu kimsenin içinden geçmez: omuz omuza kalır, hafifçe itilir.
+	for (const FMind& M : Minds)
+	{
+		if (Unseen(M.P)) { continue; }
+		const FVector Near1 = FMath::ClosestPointOnSegment(HeadP, M.P, M.P + M.Q.RotateVector(FVector(0.0, 0.0, 70.0)));
+		const FVector Off = HeadP - Near1;
+		const double Gap = Off.Size();
+		if (Gap >= 44.0 || Gap < 0.1) { continue; }
+		const FVector To = HeadP + Off / Gap * FMath::Min(44.0 - Gap, 90.0 * Dt);
+		if (Free(To)) { HeadP = To; }
+		HeadV -= Off / Gap * FMath::Min(0.0, FVector::DotProduct(HeadV, Off / Gap));
 	}
 	// Ölçüm: iki beden arası en küçük uzaklık.
 	for (int32 a = 0; a < Minds.Num(); ++a) { for (int32 b = a + 1; b < Minds.Num(); ++b) { Closest = FMath::Min(Closest, static_cast<float>(FVector::Dist(Minds[a].P, Minds[b].P))); } }
