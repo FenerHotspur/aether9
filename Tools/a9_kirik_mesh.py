@@ -4,7 +4,10 @@ from mathutils import Vector,Matrix,noise
 K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/Kaynak_Varliklar/Expedition/Modeller/';random.seed(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 def al(n):
-    e=set(bpy.data.objects);bpy.ops.import_scene.fbx(filepath=K+n+'.fbx');o=[q for q in bpy.data.objects if q not in e and q.type=='MESH'][0];o.data.transform(o.matrix_world);o.matrix_world=Matrix.Identity(4);return o
+    e=set(bpy.data.objects);bpy.ops.import_scene.fbx(filepath=K+n+'.fbx');o=[q for q in bpy.data.objects if q not in e and q.type=='MESH'][0];o.data.transform(o.matrix_world);o.matrix_world=Matrix.Identity(4)
+    for q in o.material_slots:                              # ikinci içe aktarma adlara .001 ekler
+        a=q.material.name.split('.')[0];q.material=bpy.data.materials.get(a) or q.material
+    return o
 g=al('SM_EX_Arac_Govde');d=g.dimensions;print('govde',d[:]);OL=1. if d.x<20 else 100.     # metre ya da cm
 m=[s.material.name.split('.')[0] if s.material else '' for s in g.material_slots];print(m)
 b=bmesh.new();b.from_mesh(g.data);ix={n:i for i,n in enumerate(m)};sil=[]

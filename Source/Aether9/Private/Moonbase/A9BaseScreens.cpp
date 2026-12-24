@@ -100,13 +100,14 @@ void AA9BaseSite::TickScreens(float Dt)
 	if (!DoorEye)
 	{
 		DoorView = NewObject<UTextureRenderTarget2D>(this);
-		DoorView->InitCustomFormat(192, 144, PF_B8G8R8A8, false);
+		DoorView->bAutoGenerateMips = true;      // en küçük kat ortalama ışıktır: monitör pozlamayı ondan yapar
+		DoorView->InitCustomFormat(192, 144, PF_FloatRGBA, true);
 		DoorView->UpdateResourceImmediate(true);
 		DoorEye = NewObject<USceneCaptureComponent2D>(this);
 		DoorEye->SetupAttachment(Root);
 		DoorEye->bCaptureEveryFrame = false;
 		DoorEye->bCaptureOnMovement = false;
-		DoorEye->CaptureSource = ESceneCaptureSource::SCS_FinalColorLDR;
+		DoorEye->CaptureSource = ESceneCaptureSource::SCS_SceneColorHDRNoAlpha;
 		DoorEye->FOVAngle = 92.f;
 		DoorEye->TextureTarget = DoorView;
 		DoorEye->ShowFlags.SetMotionBlur(false);

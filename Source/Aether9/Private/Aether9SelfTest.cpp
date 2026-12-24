@@ -4,6 +4,7 @@
 // Sonuç: Saved/A9_OzTest.txt (satır başına GECTI / KALDI). Bu bir YAZILIM testidir; gerçek kumanda testi değildir.
 
 #include "CoreMinimal.h"
+#include "Itv/A9ItvOrbit.h"
 #include "Mission/A9Coach.h"
 #include "Codex/A9Codex.h"
 #include "Health/A9Health.h"
@@ -662,6 +663,8 @@ namespace
 						X.Check(TEXT("spor odasi: direnc, bant, bisiklet, nabiz"), bGymOk, GymText);
 						FString ShipText; const bool bShipOk = A9ShipTalk::SelfTest(ShipText);
 						X.Check(TEXT("gemi sohbeti: uc dil, kadro, hafiza, barisma, yineleme yok"), bShipOk, ShipText);
+						FString LifeText; const bool bLifeOk = AA9ItvOrbit::LifeTest(LifeText);
+						X.Check(TEXT("gemi ekibi: nobet, ogun, uyku, meslek isleri"), bLifeOk, LifeText);
 						FString TalkText; const bool bTalkOk = A9Talk::SelfTest(TalkText);
 						X.Check(TEXT("Houston: uc dilde sorular, gercek veri, hafiza"), bTalkOk, TalkText);
 						FString LangText; const bool bLangOk = A9Language::SelfTest(LangText);

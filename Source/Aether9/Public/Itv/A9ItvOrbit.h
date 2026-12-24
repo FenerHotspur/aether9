@@ -36,6 +36,8 @@ public:
 	void Board(bool bIn);
 	/** Test: durum | bak <x> <y> <z> <hx> <hy> <hz> [fov] | it <x> <y> <z> | pilot | hedef 0|1 */
 	FString Debug(const TArray<FString>& Args);
+	/** Ekibin günü: vardiya, öğün, meslek işleri. */
+	static bool LifeTest(FString& Out);
 
 private:
 	USceneComponent* Part(int32 I);
@@ -76,6 +78,7 @@ private:
 	FTransform CrewBottle;
 	bool CrewFights = false;
 	double LifeClock = 0.0;
+	int32 Gate = -1;               // yuvarlak geçidi kullanan
 	float Closest = 9999.f;
 	static constexpr double GymDoor = -585.0;      // yemek odasının arka duvarı: AIRLOCK / HATCH 03, cm
 	/** Mürettebat bölümünün ortası; kapının arkası. Spor odası onun arka ucundadır. */

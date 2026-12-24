@@ -9,6 +9,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Crew/A9CrewBody.h"
 #include "HAL/IConsoleManager.h"
+#include "Engine/Texture.h"
 #include "Living/A9LunarMemory.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Talk/A9ShipTalk.h"
@@ -58,7 +59,7 @@ namespace
 			{ TEXT("plants"), TEXT("SDO"), 0, FVector(132, 128, -30), 180.f, EMove::Stir, FVector(84, 146, 6), FVector(84, 118, -8), FVector(58, 134, -6), nullptr, 1, Work | Own, 24.f, 45.f, 1.7f, false },
 			{ TEXT("window_front"), TEXT(""), 0, FVector(306, 4, 24), 0.f, EMove::Gaze, None, FVector(318, 12, 120), FVector(900, 40, 60), nullptr, 0, Own, 20.f, 45.f, 1.3f, false },
 			// ---- yemek odası
-			{ TEXT("computer"), TEXT("LCSD"), 0, FVector(-602, -122, 6), 180.f, EMove::Type, FVector(-648, -108, -6), FVector(-648, -136, -6), FVector(-660, -122, 10), nullptr, 0, Work, 30.f, 60.f, 2.f, false },
+			{ TEXT("computer"), TEXT("LCSD"), 0, FVector(-602, -122, 6), 180.f, EMove::Type, FVector(-645, -136, 2), FVector(-645, -110, 2), FVector(-660, -122, 10), nullptr, 0, Work, 30.f, 60.f, 2.f, false },
 			{ TEXT("life_support"), TEXT("EO"), 0, FVector(-600, 122, 0), 180.f, EMove::Screw, FVector(-650, 104, 28), FVector(-650, 132, 12), FVector(-660, 122, 22), TEXT("Tornavida"), 1, Work, 28.f, 55.f, 2.2f, false },
 			{ TEXT("cables"), TEXT("EO"), 0, FVector(-560, -46, 44), 60.f, EMove::Hold, FVector(-536, -34, 122), FVector(-520, -30, 122), FVector(-520, -30, 128), nullptr, 0, Work, 16.f, 30.f, 1.2f, false },
 			{ TEXT("medkit"), TEXT("D"), 0, FVector(-268, 122, -8), 0.f, EMove::Hold, FVector(-219, 140, 18), FVector(-219, 104, 10), FVector(-200, 122, 16), nullptr, 0, Work, 22.f, 40.f, 2.2f, false },
@@ -70,17 +71,17 @@ namespace
 			{ TEXT("eat_b"), TEXT(""), 0, FVector(-314, -34, -30), 180.f, EMove::Eat, None, None, FVector(-440, 0, -10), TEXT("Y_Tavuk"), 0, Meal, 45.f, 80.f, 3.f, true },
 			{ TEXT("eat_c"), TEXT(""), 0, FVector(-440, -114, -30), 90.f, EMove::Eat, None, None, FVector(-440, 0, -10), TEXT("Y_Seftali"), 0, Meal, 45.f, 80.f, 2.8f, true },
 			{ TEXT("coffee"), TEXT(""), 0, FVector(-330, 112, -14), -150.f, EMove::Drink, None, None, FVector(-440, 0, 0), TEXT("Y_KahveB"), 1, Own | Work | Meal, 20.f, 35.f, 0.7f, false },
-			{ TEXT("window_aft"), TEXT(""), 0, FVector(-555, 150, -18), 90.f, EMove::Gaze, FVector(-534, 212, 84), None, FVector(-555, 500, 36), nullptr, 0, Own, 20.f, 45.f, 1.5f, false },
-			{ TEXT("window_mid"), TEXT(""), 0, FVector(-325, 150, -18), 90.f, EMove::Gaze, None, FVector(-346, 212, 84), FVector(-325, 500, 36), nullptr, 0, Own, 20.f, 45.f, 1.3f, false },
+			{ TEXT("window_aft"), TEXT(""), 0, FVector(-552, 158, -10), 90.f, EMove::Gaze, FVector(-566, 208, 78), None, FVector(-555, 500, 36), nullptr, 0, Own, 20.f, 45.f, 1.5f, false },
+			{ TEXT("window_mid"), TEXT(""), 0, FVector(-328, 158, -10), 90.f, EMove::Gaze, None, FVector(-314, 208, 78), FVector(-325, 500, 36), nullptr, 0, Own, 20.f, 45.f, 1.3f, false },
 			{ TEXT("book"), TEXT(""), 0, FVector(-446, 128, -6), 20.f, EMove::Read, None, None, None, TEXT("K_Defter"), 0, Own, 35.f, 70.f, 1.8f, false },
 			{ TEXT("report"), TEXT("CLDS"), 0, FVector(-566, -40, -24), 14.f, EMove::Read, None, None, None, TEXT("Tablet"), 0, Work, 25.f, 45.f, 1.2f, true },
-			{ TEXT("wipe_table"), TEXT(""), 0, FVector(-440, -122, -26), 90.f, EMove::Wipe, FVector(-470, -66, -34), FVector(-430, -56, -33), FVector(-432, -54, -38), TEXT("#bez"), 1, Meal | Work, 14.f, 24.f, 0.8f, false },
+			{ TEXT("wipe_table"), TEXT(""), 0, FVector(-440, -122, -26), 90.f, EMove::Wipe, FVector(-460, -74, -33), FVector(-430, -56, -33), FVector(-432, -54, -38), TEXT("#bez"), 1, Meal | Work, 14.f, 24.f, 0.8f, false },
 			{ TEXT("stretch"), TEXT(""), 0, FVector(-250, -20, -10), 200.f, EMove::Stretch, None, None, FVector(-600, -60, 60), nullptr, 0, Own | Work, 12.f, 20.f, 0.5f, false },
 			{ TEXT("bands"), TEXT(""), 0, FVector(110, -60, -10), 30.f, EMove::Pull, None, None, FVector(400, 40, 40), nullptr, 0, Own | Work, 30.f, 50.f, 0.7f, false },
 			// ---- mürettebat bölümü
-			{ TEXT("bed_a"), TEXT(""), 1, FVector(Aft - 104, -201, -77), 0.f, EMove::Sleep, None, None, None, nullptr, 0, Rest, 300.f, 600.f, 3.f, false },
-			{ TEXT("bed_b"), TEXT(""), 1, FVector(Aft - 104, -201, 57), 0.f, EMove::Sleep, None, None, None, nullptr, 0, Rest, 300.f, 600.f, 3.f, false },
-			{ TEXT("bed_c"), TEXT(""), 1, FVector(Aft - 104, 201, -77), 0.f, EMove::Sleep, None, None, None, nullptr, 0, Rest, 300.f, 600.f, 3.f, false },
+			{ TEXT("bed_a"), TEXT(""), 1, FVector(Aft - 104, -201, -88), 0.f, EMove::Sleep, None, None, None, nullptr, 0, Rest, 300.f, 600.f, 3.f, false },
+			{ TEXT("bed_b"), TEXT(""), 1, FVector(Aft - 104, -201, 46), 0.f, EMove::Sleep, None, None, None, nullptr, 0, Rest, 300.f, 600.f, 3.f, false },
+			{ TEXT("bed_c"), TEXT(""), 1, FVector(Aft - 104, 201, -88), 0.f, EMove::Sleep, None, None, None, nullptr, 0, Rest, 300.f, 600.f, 3.f, false },
 			{ TEXT("locker"), TEXT(""), 1, FVector(Aft + 110, -112, -12), -90.f, EMove::Hold, FVector(Aft + 98, -160, 6), FVector(Aft + 124, -160, -6), FVector(Aft + 110, -180, 0), nullptr, 0, Own | Work, 15.f, 28.f, 1.f, false },
 			{ TEXT("fix_part"), TEXT("EO"), 1, FVector(Aft + 36, 106, -50), -90.f, EMove::Screw, FVector(Aft + 26, 40, -54), FVector(Aft + 48, 42, -52), FVector(Aft + 36, 34, -60), TEXT("Tornavida"), 1, Work, 40.f, 70.f, 1.5f, true },
 			{ TEXT("letters"), TEXT(""), 1, FVector(Aft - 60, 20, 6), 30.f, EMove::Write, None, None, None, TEXT("K_Defter"), 0, Own, 35.f, 60.f, 1.4f, false } };
@@ -120,6 +121,9 @@ bool AA9ItvOrbit::Unseen(const FVector& P) const
 {
 	const bool bAftP = P.X < QuartersX + 230.0;
 	if (bAftP != InQuarters()) { return true; }
+	// Arkanda ya da görüşün çok dışında kalan da görülmez (görüş yarısı 37 derece).
+	const FVector To = P + FVector(0.0, 0.0, 10.0) - HeadP;
+	if (To.Size() > 150.0 && FVector::DotProduct(To.GetSafeNormal(), FRotator(Pitch, Yaw, 0.f).Vector()) < 0.30) { return true; }
 	if (InQuarters()) { return false; }
 	return HeadP.X > 40.0 ? P.X < -215.0 && FMath::Abs(P.Y) > 84.0 : HeadP.X < -215.0 && P.X > 20.0 && FMath::Abs(P.Y) > 84.0;
 }
@@ -205,6 +209,7 @@ void AA9ItvOrbit::GiveDeed(int32 K, int32 Deed, bool bAtOnce)
 {
 	FMind& M = Minds[K];
 	const FDeed D = Deed >= FireDeed ? Urgent(Deed) : Deeds()[Deed];
+	if (Gate == K) { Gate = -1; }
 	const bool bLeap = bAtOnce || (D.Room == 1) != (M.P.X < QuartersX + 230.0);
 	if (M.Deed >= 0) { M.Last.Add(M.Deed, LifeClock); }
 	M.Deed = Deed;
@@ -222,6 +227,7 @@ void AA9ItvOrbit::GiveDeed(int32 K, int32 Deed, bool bAtOnce)
 void AA9ItvOrbit::WakeCrew()
 {
 	Minds.SetNum(People.Num());
+	Gate = -1;
 	const TArray<A9ShipTalk::FPerson> All = A9ShipTalk::Aboard();
 	for (int32 k = 0; k < People.Num(); ++k)
 	{
@@ -264,6 +270,8 @@ void AA9ItvOrbit::Bodies(float Dt)
 			const bool bEng = M.Posts.FindChar(TEXT('E'), At), bPilotM = M.Posts.FindChar(TEXT('L'), At) || M.Posts.FindChar(TEXT('C'), At);
 			// Oyuncunun önüne geçmez: iki dakikaya yakın bekler, sonra tüpü kendisi alır (A9ItvFire: 150. saniyede söner).
 			Want = bEng ? (Fire == 2 && StageFor > 112.f && !bCarry ? FightDeed : FireDeed) : bPilotM ? SeatDeed : AidDeed;
+			// Kapının arkasından gelen, ancak vardığı yer görülmezken belirir.
+			if (M.P.X < QuartersX + 230.0 && !Unseen(Urgent(Want).P)) { Want = -1; }
 		}
 		if (Want >= 0) { if (M.Deed != Want) { GiveDeed(k, Want, false); M.Hush = 1.6f; } M.Left = 6.f + 5.f * k; }
 		else if (M.bThere)
@@ -298,16 +306,33 @@ void AA9ItvOrbit::Bodies(float Dt)
 			bWait = Ahead(HeadP - FVector(0, 0, 40), 84.0);
 			for (int32 o = 0; o < k; ++o) { bWait = bWait || Ahead(Minds[o].P, 78.0); }
 			M.Stuck = bWait ? M.Stuck + Dt : FMath::Max(0.f, M.Stuck - Dt);
-			const double Top = (bAlarm ? 82.0 : 46.0) * FMath::Clamp(Rest0 / 55.0, 0.16, 1.0) * (bWait && M.Stuck < 7.f ? 0.0 : 1.0);
+			// Yuvarlak geçit bir kişiliktir: sırası gelmeyen işinin başında bekler.
+			const bool bGate = M.Path.ContainsByPredicate([](const FVector& X) { return FMath::Abs(X.X - 52.0) < 0.5 || FMath::Abs(X.X + 222.0) < 0.5; });
+			if (bGate && Gate < 0) { Gate = k; }
+			if (!bGate && Gate == k && (M.P.X > 82.0 || M.P.X < -262.0)) { Gate = -1; }
+			const bool bHold = bGate && Gate != k;
+			const double Top = (bAlarm ? 82.0 : 46.0) * FMath::Clamp(Rest0 / 55.0, 0.16, 1.0) * (bHold || (bWait && M.Stuck < 7.f) ? 0.0 : 1.0);
+			// Başkasının yanından geçerken yana açılır.
 			FVector Slip = None;
-			if (bWait && M.Stuck >= 7.f) { Slip = FVector::CrossProduct(Dir, FVector::UpVector) * 14.0; if (!Free(M.P + Slip * 2.0)) { Slip *= -1.0; } if (!Free(M.P + Slip * 2.0)) { Slip = None; } }
+			for (int32 o = 0; o < Minds.Num() && !bHold; ++o)
+			{
+				if (o == k) { continue; }
+				FVector Off = M.P - Minds[o].P;
+				const double Gap = Off.Size();
+				if (Gap > 96.0) { continue; }
+				Off -= Dir * FVector::DotProduct(Off, Dir);
+				if (Off.Size() < 2.0) { Off = FVector::CrossProduct(Dir, FVector::UpVector); }
+				Slip += Off.GetSafeNormal() * (96.0 - Gap) * 0.7;
+			}
+			if (bWait && M.Stuck >= 7.f && Slip.IsNearlyZero()) { Slip = FVector::CrossProduct(Dir, FVector::UpVector) * 14.0; }
+			if (!Slip.IsNearlyZero() && !Free(M.P + Slip * 0.8)) { Slip.X = Slip.Y = 0.0; Slip.Z = 22.0; if (!Free(M.P + Slip)) { Slip = None; } }
 			M.V = FMath::VInterpTo(M.V, Dir * Top + Slip, Dt, 1.9f);
 			M.P += M.V * Dt;
 			if (!Free(M.P)) { ++M.Clips; }
 			++M.Frames;
 			Flat = FMath::SmoothStep(45.0, 150.0, Rest0) * FMath::Clamp(M.V.Size() / 30.0, 0.0, 1.0) * (M.Path.Num() > 1 || Rest0 > 170.0 ? 1.0 : 0.5);
 			LookTo = M.P + Dir * 260.0;
-			if (Rest0 < 3.5 || (Rest0 < 12.0 && M.V.Size() < 5.0)) { M.bThere = true; M.V = None; M.Path.Reset(); M.Since = 0.f; }
+			if (Rest0 < 3.5 || (Rest0 < 12.0 && M.V.Size() < 5.0)) { M.bThere = true; M.V = None; M.Path.Reset(); M.Since = 0.f; if (Gate == k) { Gate = -1; } }
 		}
 		else { M.P = FMath::VInterpTo(M.P, D.P, Dt, 2.5f); }
 
@@ -513,8 +538,15 @@ UStaticMeshComponent* AA9ItvOrbit::Prop(int32 K, const TCHAR* Name)
 	C->SetLightingChannels(false, true, false);
 	if (bPlain)
 	{
-		C->SetWorldScale3D(FVector(0.15, 0.12, 0.012));
-		if (UMaterialInterface* X = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Itv/Materials/M_IV_Beyaz.M_IV_Beyaz"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { C->SetMaterial(0, X); }
+		// Bez: tulumun kumaş malzemesi, düz beyaz dokuyla.
+		C->SetWorldScale3D(FVector(0.15, 0.12, 0.008));
+		if (UMaterialInterface* X = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Crew/Materials/M_MH_Kumas.M_MH_Kumas"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+		{
+			UMaterialInstanceDynamic* I = UMaterialInstanceDynamic::Create(X, this);
+			I->SetTextureParameterValue(TEXT("BC"), LoadObject<UTexture>(nullptr, TEXT("/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture")));
+			I->SetTextureParameterValue(TEXT("N"), LoadObject<UTexture>(nullptr, TEXT("/Engine/EngineMaterials/FlatNormal.FlatNormal")));
+			C->SetMaterial(0, I);
+		}
 	}
 	else { for (int32 m = 0; m < C->GetNumMaterials(); ++m) { if (UMaterialInstanceDynamic* X = C->CreateDynamicMaterialInstance(m)) { X->SetScalarParameterValue(TEXT("Guc"), 1.f); } } }
 	Props[K] = C;
@@ -538,4 +570,37 @@ void AA9ItvOrbit::TestDeed(int32 K, const FString& Id, bool bAtOnce)
 	if (!Minds.IsValidIndex(K)) { return; }
 	const int32 I = Deeds().IndexOfByPredicate([&Id](const FDeed& X) { return Id == X.Id; });
 	if (I >= 0) { GiveDeed(K, I, bAtOnce); Minds[K].Left = 600.f; } else { Minds[K].Left = 0.f; }
+}
+
+bool AA9ItvOrbit::LifeTest(FString& Out)
+{
+	// Her saat en az bir kişi uyanık; herkes günde 7-9 saat uyur, üç kez yer; her mesleğin en az üç işi var; işlerin yerleri çarpışmaz.
+	bool bOk = true;
+	for (int32 N = 2; N <= 4; ++N)
+	{
+		for (int32 Day = 0; Day < 21; Day += 7)
+		{
+			TArray<int32> Slept, Ate;
+			Slept.Init(0, N);
+			Ate.Init(0, N);
+			for (int32 Q = 0; Q < 96; ++Q)
+			{
+				int32 Up = 0;
+				for (int32 K = 0; K < N; ++K) { const uint8 W = Phase(K, N, Day * 24.0 + Q * 0.25); Up += W != Rest; Slept[K] += W == Rest; Ate[K] += W == Meal; }
+				bOk = bOk && Up > 0;
+			}
+			for (int32 K = 0; K < N; ++K) { bOk = bOk && Slept[K] == 32 && Ate[K] == 12; }
+		}
+	}
+	const FString All(TEXT("CLEDSO"));
+	int32 Least = 99, Bad = 0;
+	for (int32 c = 0; c < All.Len(); ++c)
+	{
+		int32 Own1 = 0;
+		for (const FDeed& X : Deeds()) { int32 At; Own1 += (X.When & Work) && FString(X.Posts).FindChar(All[c], At); }
+		Least = FMath::Min(Least, Own1);
+	}
+	for (const FDeed& X : Deeds()) { if (X.Move != EMove::Sleep && !X.bSeat && !Free(X.P)) { ++Bad; Out += FString(X.Id) + TEXT(" "); } }
+	Out += FString::Printf(TEXT("%d iş, meslek başına en az %d, yeri dar %d"), Deeds().Num(), Least, Bad);
+	return bOk && Least >= 3 && Bad == 0;
 }
