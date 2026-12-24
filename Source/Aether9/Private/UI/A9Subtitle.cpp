@@ -255,12 +255,12 @@ double A9Subs::Height(const FCue& C)
 	return C.Pages[PageAt(C)].Rows.Num() * Px * RowStep + (S.Names && !C.Name.IsEmpty() ? Px * 0.86 : 0.0) + 22.0;
 }
 
-double A9Subs::Paint(FSlateWindowElementList& Out, const FGeometry& G, int32 Layer, const FCue& C, float Alpha, double Bottom)
+double A9Subs::Paint(FSlateWindowElementList& Out, const FGeometry& G, int32 Layer, const FCue& C, float Alpha, double Bottom, double Across)
 {
 	if (C.Pages.Num() == 0 || Alpha < 0.005f) { return 0.0; }
 	const FStyle& S = Style();
 	const FVector2D Sz = G.GetLocalSize();
-	const double U = Scale(Sz), Px = SubPx[S.Size], Mid = Sz.X * 0.5;
+	const double U = Scale(Sz), Px = SubPx[S.Size], Mid = Sz.X * Across;
 	const int32 K = PageAt(C);
 	const FPage& P = C.Pages[K];
 	// Sayfa değişirken yumuşak geçiş: ses kesilmez, yazı kısa bir nefes alır.
@@ -394,7 +394,7 @@ int32 UA9SubtitleWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G,
 	if (!S) { return Layer; }
 	const FVector2D Sz = G.GetLocalSize();
 	const double U = Scale(Sz);
-	if (bSample) { A9Subs::Paint(Out, G, Layer + 1, S->Sample(), 1.f, Sz.Y * 0.955); return Layer + 4; }
+	if (bSample) { A9Subs::Paint(Out, G, Layer + 1, S->Sample(), 1.f, Sz.Y * 0.80, 0.70); return Layer + 4; }
 	for (const A9Subs::FCue& C : S->Shown())
 	{
 		const float A = FMath::SmoothStep(0.f, 1.f, FMath::Min(FMath::Clamp(C.Age / FadeIn, 0.f, 1.f), FMath::Clamp((C.End + FadeOut - C.Age) / FadeOut, 0.f, 1.f)));

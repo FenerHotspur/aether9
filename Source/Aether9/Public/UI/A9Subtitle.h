@@ -43,7 +43,7 @@ namespace A9Subs
 	/** Ekranın altında bir şey çizen her karede bildirir (üst kenarı, 0-1): altyazı onun üstüne çıkar. */
 	AETHER9_API void Occupy(double Top);
 	/** Çizer. Bottom: alt kenar, yerel ölçü. Dönüş: kapladığı yükseklik, 1080 satırlık ölçü. */
-	AETHER9_API double Paint(FSlateWindowElementList& Out, const FGeometry& G, int32 Layer, const FCue& C, float Alpha, double Bottom);
+	AETHER9_API double Paint(FSlateWindowElementList& Out, const FGeometry& G, int32 Layer, const FCue& C, float Alpha, double Bottom, double Across = 0.5);
 	AETHER9_API double Height(const FCue& C);
 	AETHER9_API bool SelfTest(FString& Out);
 }
