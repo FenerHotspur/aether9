@@ -34,6 +34,7 @@ private:
 	TArray<FGrain> Grains;
 	TArray<FTransform> Pose;
 	TArray<TWeakObjectPtr<AActor>> Rooms;
+	TWeakObjectPtr<AActor> Inside;
 	float Look = 0.f, Clock = 0.f;
 	bool bFailed = false;
 };

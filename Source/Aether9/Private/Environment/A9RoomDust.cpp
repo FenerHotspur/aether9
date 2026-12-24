@@ -4,6 +4,7 @@
 
 #include "Camera/PlayerCameraManager.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -19,7 +20,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9RoomDust, Log, All);
 namespace
 {
 	TAutoConsoleVariable<float> CVarRoomDust(TEXT("a9.OdaToz"), 1.f, TEXT("Odalarda havada asılı toz: 0 = yok, 1 = olağan, 2 = yoğun."));
-	constexpr int32 GrainCount = 420;
+	constexpr int32 GrainCount = 640;
 	const FVector Half(200.0, 200.0, 150.0);      // kameranın çevresindeki kutu, cm
 }
 
@@ -65,6 +66,7 @@ int32 UA9RoomDust::Room()
 {
 	for (const TWeakObjectPtr<AActor>& W : Rooms)
 	{
+		Inside = W;
 		if (const AA9OrbitalStation* S = Cast<AA9OrbitalStation>(W.Get()); S && S->IsInside()) { return 1; }
 		if (const AA9ItvOrbit* I = Cast<AA9ItvOrbit>(W.Get()); I && I->IsInside()) { return 1; }
 		if (const AA9OpsRoom* O = Cast<AA9OpsRoom>(W.Get()); O && O->IsInside()) { return 2; }
@@ -92,6 +94,13 @@ void UA9RoomDust::Tick(float Dt)
 	if (!Cloud && !Build()) { return; }
 	if (!Cloud->IsVisible()) { Cloud->SetVisibility(true); }
 	const FVector Eye = PC->PlayerCameraManager->GetCameraLocation();
+	// Toz yalnız ışığın değdiği yerde görünür: odanın en yakın lambaları. Lambaya doğru bakınca parlar (öne saçılma).
+	TArray<FVector, TInlineAllocator<8>> Lamps;
+	if (const AActor* A = Inside.Get())
+	{
+		TInlineComponentArray<UPointLightComponent*> Found(A);
+		for (const UPointLightComponent* L : Found) { if (Lamps.Num() < 8 && L->IsVisible() && L->Intensity > 0.f && FVector::Dist(L->GetComponentLocation(), Eye) < 600.0) { Lamps.Add(L->GetComponentLocation()); } }
+	}
 	const int32 Count = FMath::RoundToInt(GrainCount * FMath::Clamp(Amount, 0.f, 1.f));
 	for (int32 i = 0; i < Grains.Num(); ++i)
 	{
@@ -104,8 +113,16 @@ void UA9RoomDust::Tick(float Dt)
 		for (int32 k = 0; k < 3; ++k) { Rel[k] -= 2.0 * Half[k] * FMath::RoundToDouble(Rel[k] / (2.0 * Half[k])); }
 		P.Pos = Eye + Rel;
 		const double Dist = Rel.Size(), Edge = FMath::Max3(FMath::Abs(Rel.X) / Half.X, FMath::Abs(Rel.Y) / Half.Y, FMath::Abs(Rel.Z) / Half.Z);
-		const double Draw = FMath::Max(static_cast<double>(P.Size), Dist * 0.0021);      // bir pikselin altına inip titremesin
-		const float Fade = static_cast<float>(FMath::Clamp((Dist - 25.0) / 25.0, 0.0, 1.0) * FMath::Clamp((1.0 - Edge) * 5.0, 0.0, 1.0) * P.Size / Draw);
+		// Bir pikselin altına inip titremesin; göze çok yakın olan odak dışında kalır, büyük ve soluk olur.
+		const double Draw = FMath::Max3(static_cast<double>(P.Size), Dist * 0.0021, 0.55 * FMath::Clamp((55.0 - Dist) / 55.0, 0.0, 1.0));
+		double Lit = Lamps.Num() > 0 ? 0.16 : 0.75;
+		for (const FVector& L : Lamps)
+		{
+			const FVector To = L - P.Pos;
+			const double D2 = To.SizeSquared(), Fwd = FMath::Max(0.0, FVector::DotProduct(Rel.GetSafeNormal(), To.GetSafeNormal()));
+			Lit += 1.5 / (1.0 + D2 / (95.0 * 95.0)) * (0.45 + 1.3 * Fwd * Fwd * Fwd);
+		}
+		const float Fade = static_cast<float>(FMath::Clamp((Dist - 14.0) / 16.0, 0.0, 1.0) * FMath::Clamp((1.0 - Edge) * 5.0, 0.0, 1.0) * FMath::Pow(P.Size / Draw, 0.62) * FMath::Min(Lit, 1.9));
 		const float Glint = 0.70f + 0.30f * FMath::Sin(Clock * (0.7f + P.Size * 6.f) + P.Phase * 3.f);
 		const float Bright = i < Count ? Fade * Glint * FMath::Max(Amount, 1.f) : 0.f;
 		Pose[i] = FTransform(FRotationMatrix::MakeFromZ(-Rel).ToQuat(), P.Pos, Bright > 0.004f ? FVector(Draw * 2.0 / 100.0) : FVector::ZeroVector);
