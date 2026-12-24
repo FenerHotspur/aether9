@@ -90,6 +90,7 @@ bool UA9MeteorSubsystem::Build()
 	if (Actor) { return true; }
 	UStaticMesh* Plane = LoadObject<UStaticMesh>(nullptr, PlanePath);
 	UMaterialInterface* GM = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Expedition/Materials/M_EX_Goktasi.M_EX_Goktasi"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (UMaterialInterface* Fine = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Immersion/Materials/M_TZ_Goktasi.M_TZ_Goktasi"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { GM = Fine; }
 	UMaterialInterface* DM = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Expedition/Materials/M_EX_AracTozu.M_EX_AracTozu"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 	if (!Plane || !GM || !DM) { UE_LOG(LogA9Meteor, Error, TEXT("[A9] EKSIK VARLIK: göktaşı malzemesi")); return false; }
 	Actor = GetWorld()->SpawnActor<AActor>();
@@ -325,11 +326,12 @@ void UA9MeteorSubsystem::TickSky(float Dt, const FVector& Eye)
 		Along = Path.GetSafeNormal();
 		Long = FMath::Clamp(Done, 4.0, 78.0);
 		Wide = 6.5;
-		Center = Head - Along * Long * 0.5;
+		Center = Head - Along * Long * 0.4;      // baş, düzlemin onda dokuzunda
 	}
 	Glow->SetVisibility(true);
 	Glow->SetWorldTransform(FTransform(FRotationMatrix::MakeFromXZ(Along, -Dir).ToQuat(), Eye + Center * Scale, FVector(Long * Scale * 0.01, Wide * Scale * 0.01, 1.0)));
 	GlowMID->SetScalarParameterValue(TEXT("Cizgi"), bStreak ? 1.f : 0.f);
+	GlowMID->SetScalarParameterValue(TEXT("Oran"), static_cast<float>(Long / FMath::Max(Wide, 0.1)));
 	GlowMID->SetScalarParameterValue(TEXT("Guc"), Shine * 5.f * Power);
 }
 

@@ -77,6 +77,13 @@ def _():
 float ig=.0035+.016*t;float lif=.75+.25*sin(y*900.+x*14.)*sin(y*410.-x*9.);c+=float3(.36,.58,1.)*exp(-y*y/(ig*ig))*pow(1.-t,1.5)*on*.26*lif;
 float yc=.105*t*t;float dg=.007+.050*t;float d=(y-yc)/dg;c+=float3(1.,.86,.62)*exp(-d*d*(d<0.?2.2:.8))*pow(1.-t,1.15)*on*.34;
 float k=saturate((1.-uv.x)*8.)*saturate(uv.x*30.)*saturate((.5-abs(uv.y-.5))*14.);return c*k*Guc*.62*ResolvedView.OneOverPreExposure;''',uv=m.n('TextureCoordinate'),Guc=m.sp('Guc',.5)),'MP_EMISSIVE_COLOR');m.bit()
+    # Atmosferde yanan göktaşı: iğne ucu kadar baş, kıl gibi ince yeşil iz, kısa turuncu soğuma. Oran = boy / en; Cizgi=0 iken yuvarlak parlama (Ay).
+    m=Mat('M_TZ_Goktasi','Materials',**AD)
+    m.cik(m.h('''float2 c=(uv-.5)*2.;float r=length(c);float3 g=float3(1.,.90,.74)*(exp(-r*r*26.)*1.6+exp(-r*5.)*.35)*saturate((1.-r)*4.);
+float t=saturate(uv.x/.90);float2 h=float2((uv.x-.90)*2.*Oran,c.y);float d=length(h);float3 b=float3(1.,1.,.95)*(exp(-d*d*420.)*2.2+exp(-d*d*60.)*.30+exp(-d*5.5)*.10);
+float w=lerp(.012,.050,t*t);float on=smoothstep(.905,.885,uv.x);float ip=exp(-c.y*c.y/(w*w));float hl=exp(-abs(c.y)*9.);float kir=.82+.18*sin(uv.x*61.)*sin(uv.x*23.+1.);
+float3 s=lerp(float3(.22,.85,.50),float3(.80,1.,.90),smoothstep(.62,1.,t))*(ip*1.1+hl*.045*t)*pow(t,2.1)*on*kir;s=lerp(s,s*float3(1.5,.75,.45),smoothstep(.45,.10,t)*.6);
+return lerp(g,(s+b)*saturate((1.-abs(c.y))*5.)*saturate((1.-uv.x)*14.),Cizgi)*Guc*ResolvedView.OneOverPreExposure;''',uv=m.n('TextureCoordinate'),Guc=m.sp('Guc',1),Cizgi=m.sp('Cizgi',0),Oran=m.sp('Oran',8)),'MP_EMISSIVE_COLOR');m.bit()
     m=Mat('M_TZ_Yildiz','Materials',used_with_instanced_static_meshes=True,**AD)
     m.cik(m.h('float2 c=(uv-.5)*2.;float r2=dot(c,c);return float3(1.,.93,.80)*(exp(-r2*260.)*1.5+exp(-r2*22.)*.07)*ResolvedView.OneOverPreExposure;',uv=m.n('TextureCoordinate')),'MP_EMISSIVE_COLOR');m.bit()
 R['bitti']=True;kaydet()
