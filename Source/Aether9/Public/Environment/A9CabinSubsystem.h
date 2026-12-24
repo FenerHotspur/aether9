@@ -33,6 +33,7 @@ public:
 	FTransform GetFrame() const;
 	bool IsBuilt() const { return Holder != nullptr && Anchor.IsValid(); }
 	FVector GetSunDirection() const { return SunDir; }
+	float GetSunLux() const { return SunLux; }
 	/** Bu noktadan güneşe giden ışın pencerelerden birinden geçiyor mu? */
 	bool SunReaches(const FVector& World) const;
 	static bool RayThroughWindow(const FVector& Local, const FVector& LocalDir);

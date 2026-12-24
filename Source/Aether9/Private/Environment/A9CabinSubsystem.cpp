@@ -1,6 +1,7 @@
 // A9CabinSubsystem.cpp
 
 #include "Environment/A9CabinSubsystem.h"
+#include "Environment/A9CabinLight.h"
 #include "Radio/A9RadioSubsystem.h"
 
 #include "Camera/CameraComponent.h"
@@ -274,7 +275,9 @@ void UA9CabinSubsystem::TickBounce(float Dt, bool bOn)
 	static const FPane Panes[3] = { { FVector(127, -41, 503), FVector(1, 0, 0), 0.24f }, { FVector(127, 41, 503), FVector(1, 0, 0), 0.24f }, { FVector(30, -45, 564), FVector(0, 0, 1), 0.04f } };
 	const FBox Room(FVector(-20, -92, 425), FVector(118, 92, 552));
 	const FVector S = GetFrame().InverseTransformVectorNoScale(SunDir);
-	const float Gain = CVarBounce.GetValueOnGameThread();
+	// Önceden hesaplanmış ışık varsa bu kaba yaklaşıma gerek yok.
+	const UA9CabinLight* Real = GetWorld()->GetSubsystem<UA9CabinLight>();
+	const float Gain = Real && Real->IsReady() ? 0.f : CVarBounce.GetValueOnGameThread();
 	for (int32 i = 0; i < 3; ++i)
 	{
 		const float Face = static_cast<float>(FMath::Max(0.0, FVector::DotProduct(S, Panes[i].Out)));
