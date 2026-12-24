@@ -26,6 +26,11 @@
 		{
 			"Name": "WmfMedia",
 			"Enabled": true
+		},
+		{
+			"Name": "FSR",
+			"Enabled": true,
+			"Optional": true
 		}
 	]
 }

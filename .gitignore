@@ -22,3 +22,6 @@ Kaynak_Varliklar/EarthSide/NASA/*.glb
 
 # Sahibinin kendi radyo listesi: yalnız onun kopyalarına girer, yayımlanmaz
 /Kisisel_Radyo/
+
+# AMD FSR eklentisi: gpuopen.com'dan indirilir (00_Gece/FSR_Indir.bat), depoya girmez
+/Plugins/FSR/
