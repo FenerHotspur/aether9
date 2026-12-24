@@ -58,6 +58,8 @@ def _():
     ornek('MI_AV_Beyaz_K3',Buz=(255.,640.,.75,0.),Eski=1.,Yanik=(-60.,430.,0.,0.),Kiris=(30.,260.,1040.,1350.),Yer1=(.7,830.,330.,165.),Huc1=hc(1,0,2,1),Yer2=(-2.44,830.,330.,165.),Huc2=hc(1,0,2,1),Yer3=(.7,560.,80.,80.),Huc3=hc(3,2),Yaricap=373.,**B)
     ornek('MI_AV_Beyaz_K4',Eski=1.,Yaricap=330.,Yer1=(.8,250.,90.,90.),Huc1=hc(4,1),Yer2=(-2.3,250.,90.,90.),Huc2=hc(7,1),**B)
     ornek('MI_AV_Aluminyum_G',Eski=.9,Renk=(.62,.62,.62),Metal=.85,Puruz=.34,Yaricap=196.,Yer1=(1.55,150.,42.,42.),Huc1=hc(6,1),Yer2=(-1.2,150.,42.,42.),Huc2=hc(2,2))
+    # servis modülü: gümüş boyalı alüminyum levha (Apollo'da çıplak ve boyalı alüminyum; radyatörler ayrı parça)
+    ornek('MI_AV_Servis',Renk=(.50,.505,.52),Metal=.62,Puruz=.40,Kabartma=1.1,Kir=.5,Eski=.7,Yaricap=196.,Yanik=(-560.,-430.,0.,0.),Yer1=(1.2,-260.,45.,45.),Huc1=hc(3,1),Yer2=(-1.6,-260.,45.,45.),Huc2=hc(6,1))
     ornek('MI_AV_Beyaz_T',Yaricap=100.,Yer1=(0.,900.,30.,240.),Huc1=dik,Yer2=(3.1416,900.,30.,240.),Huc2=dik,YaziRengi=(.45,.03,.02),**B)
 @adim('Arac modelleri')
 def _():

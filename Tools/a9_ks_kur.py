@@ -30,5 +30,13 @@ def _():
 _V['dunya']=dict(R)
 # 4. Araç kaplaması
 _e=_oku('a9_av_kur.py');G='/Game/Aether9/Vehicles/';KV=P+'Kaynak_Varliklar/Vehicles/'
-exec('SIL='+_e.split('\nSIL=')[1].split('@adim(')[0]);exec("@adim('Arac malzemesi')"+_e.split("@adim('Arac malzemesi')")[1].split('@adim(')[0]);_V['arac']=dict(R)
+exec('SIL='+_e.split('\nSIL=')[1].split('@adim(')[0]);exec("@adim('Arac malzemesi')"+_e.split("@adim('Arac malzemesi')")[1].split('@adim(')[0])
+@adim('Servis modulu')
+def _():
+    x=eal.load_asset('/Game/Aether9/EarthReturn/Environments/Meshes/SM_ER_ServisModulu');m=eal.load_asset('/Game/Aether9/Vehicles/Materials/MI_AV_Servis');n=0
+    for i,s in enumerate(x.get_editor_property('static_materials')):
+        if str(s.get_editor_property('imported_material_slot_name')).split('.')[0]=='SM_Body': x.set_material(i,m);n+=1
+    eal.save_loaded_asset(x)
+    if n!=1: R['hata'].append('servis govdesi yuvasi %d'%n)
+_V['arac']=dict(R)
 json.dump(_V,open(P+'Saved/A9_KS_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str);unreal.SystemLibrary.quit_editor()
