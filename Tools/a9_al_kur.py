@@ -3,7 +3,7 @@ import unreal
 _p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_e=open(_p+'Tools/a9_ex_kur.py',encoding='utf-8').read()
 exec(_e.split("@adim('Dunya malzemeleri')")[0])
 def kaydet(): json.dump(R,open(P+'Saved/A9_AL_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
-PE='*ResolvedView.OneOverPreExposure';G='/Game/Aether9/Moonbase/';K=P+'Kaynak_Varliklar/Alet/';M1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;AD=('Osiloskop','Dozimetre','Kartus','Telsiz','Tablet','Tup','Bilgisayar','Yasam','Kapi','Dolap','Yemek','Bitki','Medikal','Sandik','Yatak','Masa','Tutamak','Oda')
+PE='*ResolvedView.OneOverPreExposure';G='/Game/Aether9/Moonbase/';K=P+'Kaynak_Varliklar/Alet/';M1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;AD=('Osiloskop','Dozimetre','Kartus','Telsiz','Tablet','Tup','Bilgisayar','Yasam','Kapi','Dolap','Yemek','Bitki','Medikal','Sandik','Yatak','Masa','Tutamak','Oda','Kure','Ikmal','UsKapi','Sigorta')
 @adim('Esya malzemeleri')
 def _():
     for a in AD:

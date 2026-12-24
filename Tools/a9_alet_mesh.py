@@ -37,7 +37,7 @@ class M:
             for v in b.verts:
                 i=round(math.atan2(v.co.y,v.co.x)/(2*math.pi)*n)
                 if i%2: v.co.x*=1-tirtik;v.co.y*=1-tirtik
-        for q in b.faces: q.smooth=not tirtik and len(q.verts)==4
+        for q in b.faces: q.smooth=not tirtik and n>6 and len(q.verts)==4
         b.transform(Matrix.Translation((a+c)/2)@d.to_track_quat('Z','Y').to_matrix().to_4x4());b.normal_update();s.ekle(b,uv or s.renk(rk))
     def yol(s,P,r,rk,n=8):
         P=[Vector(p) for p in P];b=bmesh.new();H=[]

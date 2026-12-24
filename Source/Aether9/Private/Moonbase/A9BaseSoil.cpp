@@ -275,8 +275,55 @@ void AA9BaseSite::BankSoil(int32 I)
 		Drop(Stones + (Things + I * 3 + Rng.RandHelper(3)) % Goods, W, Rng.FRandRange(0.0, 360.0), 1.0, 4.0);
 		++Things;
 	}
+	SetOut(I);
 	if (Hills.Num() == 0) { RaiseHills(); }
 	UE_LOG(LogA9Soil, Display, TEXT("[A9] Toprak %s: en yüksek %.1f m, %d kaya, %d malzeme, %.0f ms"), A9Base::Buildings()[I].Code, Highest * 0.01, Rocks, Things, (FPlatformTime::Seconds() - T0) * 1000.0);
+}
+
+/** Yapının dışındaki büyük eşya: yakıt binasının oksijen tankı ve ikmal ünitesi, güç binasının sigorta kutusu (sahibin tasarımı, Tools/a9_alet5_mesh.py). */
+void AA9BaseSite::SetOut(int32 I)
+{
+	auto Put = [this](const TCHAR* Name, const FTransform& W)
+	{
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Moonbase/Meshes/%s.%s"), Name, Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!M) { UE_LOG(LogA9Soil, Error, TEXT("[A9] EKSIK VARLIK: %s"), Name); return; }
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+		C->SetMobility(EComponentMobility::Movable);
+		C->SetStaticMesh(M);
+		C->SetupAttachment(Root);
+		C->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+		C->SetLightingChannels(true, true, false);
+		C->RegisterComponent();
+		C->SetWorldTransform(W);
+		Banks.Add(C);
+	};
+	const FTransform T = Place(I);
+	if (I == static_cast<int32>(EA9Building::Power)) { Put(TEXT("SM_AL_Sigorta"), FTransform(FRotator(0.0, 180.0, 0.0), FVector(244.0, 150.0, 92.0)) * T); return; }
+	if (I != static_cast<int32>(EA9Building::Isru)) { return; }
+	// Tank: duvara en yakın boş ve düz yer; önü kapı yoluna bakar. Ünite iki metre yanında, hortumu tanka doğru.
+	for (double Far = 780.0; Far < 1700.0; Far += 60.0)
+	{
+		for (int32 a = 0; a < 24; ++a)
+		{
+			const double A = ((a & 1) ? -1.0 : 1.0) * (45.0 + (a / 2) * 11.0);
+			const FVector W = T.TransformPosition(FRotator(0.0, A, 0.0).Vector() * Far);
+			FVector P, E[4];
+			if (Clearance(W, I) < 330.0 || !BareGround(W, P)) { continue; }
+			double Low = P.Z, High = P.Z;
+			bool bOk = true;
+			for (int32 q = 0; q < 4; ++q) { bOk &= BareGround(W + FRotator(0.0, q * 90.0 + 45.0, 0.0).Vector() * 170.0, E[q]); Low = FMath::Min(Low, E[q].Z); High = FMath::Max(High, E[q].Z); }
+			if (!bOk || High - Low > 45.0) { continue; }
+			const FVector Door = T.TransformPosition(FVector(700.0, 0.0, 0.0));
+			const double Yaw = (Door - W).Rotation().Yaw + 180.0;
+			Put(TEXT("SM_AL_Kure"), FTransform(FRotator(0.0, Yaw, 0.0), FVector(P.X, P.Y, Low - 3.0)));
+			const FVector Side = FRotator(0.0, Yaw + 180.0, 0.0).RotateVector(FVector(250.0, 60.0, 0.0));
+			FVector G;
+			if (BareGround(W + Side, G)) { Put(TEXT("SM_AL_Ikmal"), FTransform(FRotator(0.0, Yaw, 0.0), G - FVector(0, 0, 3.0))); }
+			UE_LOG(LogA9Soil, Display, TEXT("[A9] Oksijen tankı: ISRU'dan %.0f m, eğim %.0f cm"), Far * 0.01, High - Low);
+			return;
+		}
+	}
+	UE_LOG(LogA9Soil, Warning, TEXT("[A9] Oksijen tankına yer bulunamadı"));
 }
 
 void AA9BaseSite::RaiseHills()

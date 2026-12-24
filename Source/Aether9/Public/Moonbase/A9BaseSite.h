@@ -160,6 +160,7 @@ private:
 	TArray<TPair<FVector, double>> Hills;
 	int32 Banked = 0;
 	void BankSoil(int32 I);
+	void SetOut(int32 I);
 	void RaiseHills();
 	bool BareGround(const FVector& At, FVector& P) const;
 	double Clearance(const FVector& W, int32 Own) const;
