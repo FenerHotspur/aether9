@@ -349,7 +349,7 @@ void AA9ItvOrbit::Bodies(float Dt)
 			LookTo = M.P + Dir * 260.0;
 			if (Rest0 < 3.5 || (Rest0 < 12.0 && M.V.Size() < 5.0)) { M.bThere = true; M.V = None; M.Path.Reset(); M.Since = 0.f; if (Gate == k) { Gate = -1; } }
 		}
-		else { M.P = FMath::VInterpTo(M.P, D.P, Dt, 2.5f); }
+		else if (M.Duck <= 0.f) { M.P = FMath::VInterpTo(M.P, D.P, Dt, 2.5f); }      // çekilen, eşya geçene kadar yerine dönmez
 
 		// ---- Gövdenin yönü.
 		FQuat Turn = FRotator(0.0, D.Yaw, 0.0).Quaternion();

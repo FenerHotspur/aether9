@@ -84,7 +84,6 @@ void AA9ItvOrbit::TickToss(float Dt)
 				M.Item = -1;
 				M.Pass = 0.7f;
 			}
-			continue;
 		}
 		M.Pass = FMath::Max(0.f, M.Pass - Dt);
 		if (bOffView) { continue; }
@@ -99,7 +98,7 @@ void AA9ItvOrbit::TickToss(float Dt)
 			const double Gap = Off.Size(), Speed = Rel.Size();
 			const double Skin = 17.0 + L.Size * 0.5;
 			const bool bSees = FVector::DotProduct((L.P - Top).GetSafeNormal(), M.Q.GetForwardVector()) > 0.10;
-			if (L.Thrown > 0.f && Speed > 20.0 && bAwake && !bAlarm)
+			if (L.Thrown > 0.f && Speed > 20.0 && bAwake && !bAlarm && M.Item < 0)      // eli dolu olan yakalayamaz, ona çarpar
 			{
 				// Gelen eşya: en yakın geçeceği an ve yer.
 				const double When = FMath::Clamp(-FVector::DotProduct(L.P - Chest, Rel) / FMath::Square(Speed), 0.0, 3.0);
@@ -119,6 +118,7 @@ void AA9ItvOrbit::TickToss(float Dt)
 						// Yana ve geri: gövde gerçekten çekilir, sonra işine döner.
 						const FVector Way = Rel.GetSafeNormal();
 						FVector Aside = M.P - (L.P + Way * FVector::DotProduct(M.P - L.P, Way));
+						Aside -= M.Q.GetUpVector() * FVector::DotProduct(Aside, M.Q.GetUpVector());      // boyu yönünde kaymak kurtarmaz
 						if (Aside.Size() < 3.0) { Aside = FVector::CrossProduct(Way, FVector::UpVector); }
 						M.Duck = 1.5f;
 						M.From = Aside.GetSafeNormal();
