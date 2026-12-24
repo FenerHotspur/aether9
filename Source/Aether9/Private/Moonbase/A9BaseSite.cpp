@@ -26,6 +26,7 @@
 #include "HAL/IConsoleManager.h"
 #include "Industry/A9GeoField.h"
 #include "Itv/A9ItvOrbit.h"
+#include "Drone/A9DroneFlight.h"
 #include "Health/A9GymRoom.h"
 #include "Industry/A9Geology.h"
 #include "InputCoreTypes.h"
@@ -88,6 +89,7 @@ namespace
 				else if (K == TEXT("ac") || K == TEXT("birlestir")) { S->OpenOrbit(K == TEXT("birlestir")); }
 				else if (IsValid(S->GetOrbit())) { TArray<FString> Rest = Args; Rest.RemoveAt(0); UE_LOG(LogA9BaseSite, Display, TEXT("[A9] ITV %s"), *S->GetOrbit()->Debug(Rest)); }
 			}
+			else if (S && A == TEXT("drone") && A9Save::IsTest()) { S->OpenDrone(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0); }
 			else if (S && A == TEXT("jeoloji") && A9Save::IsTest()) { TArray<FString> Rest = Args; Rest.RemoveAt(0); S->GeoTest(Rest); }
 			else if (S && A == TEXT("ariza")) { S->DebugFault(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0, Args.Num() > 2 ? FCString::Atoi(*Args[2]) : -1); }
 			else if (S && A == TEXT("tamir")) { const int32 K = Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0; if (K >= 10) { S->BeginMend(K - 10); } else { S->MendKey(K); } }
@@ -781,7 +783,20 @@ bool AA9BaseSite::IsOnFloor(const FVector& P) const
 	return false;
 }
 
-bool AA9BaseSite::IsSeated() const { return (Lounge && Lounge->IsSeated()) || (Ops && Ops->IsInside()) || (IsValid(Orbit) && Orbit->IsOpen()) || Gym.IsValid(); }
+bool AA9BaseSite::IsSeated() const { return (Lounge && Lounge->IsSeated()) || (Ops && Ops->IsInside()) || (IsValid(Orbit) && Orbit->IsOpen()) || Gym.IsValid() || (Drone.IsValid() && Drone->IsOpen()); }
+
+void AA9BaseSite::OpenDrone(int32 Which)
+{
+	if (Drone.IsValid() && Drone->IsOpen()) { return; }
+	if (bResting) { SetResting(false); }
+	OpenPanel(EPanel::Closed);
+	// Kalkış yeri: iniş aracından 14 m ötede, üssün ters yanında.
+	const FVector Away = (Lander - Centre).GetSafeNormal2D();
+	FVector At = Lander + (Away.IsNearlyZero() ? FVector::ForwardVector : Away) * 1400.0;
+	At.Z = GroundZ(At);
+	Drone = AA9DroneFlight::Open(GetWorld(), Which, At);
+	if (!Drone.IsValid()) { Tell(TEXT("The drone is not ready"), 5.f); }
+}
 
 bool AA9BaseSite::AtGym(const FVector& P) const
 {

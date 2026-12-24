@@ -1,0 +1,81 @@
+# Mars ve drone varlık hattı: dokular, malzemeler, modeller, sesler. Tekrar çalıştırılabilir. Rapor: Saved/A9_MARS_Kur.json
+import unreal
+_p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
+_s=open(_p+'Tools/a9_er_kur.py',encoding='utf-8').read().split('# ------------------------------------------------ gokyuzu kubbesi')[0]
+exec(_s.replace("@adim('Dokular')\n",'').replace("@adim('Parametre koleksiyonu')\n",''))
+def kaydet(): json.dump(R,open(P+'Saved/A9_MARS_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
+G='/Game/Aether9/Mars/';K=P+'Kaynak_Varliklar/Mars/';UL=unreal.MaterialShadingModel.MSM_UNLIT;TC=unreal.TextureCompressionSettings;PE='*ResolvedView.OneOverPreExposure';M1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;T={}
+GUR='struct N{float h(float3 p){p=frac(p*.3183099+.1);p*=17.;return frac(p.x*p.y*p.z*(p.x+p.y+p.z));}float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3.-2.*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1.),f.x),f.y),f.z);}float b(float3 p){return n(p)*.5+n(p*2.03)*.27+n(p*4.1)*.15+n(p*8.3)*.08;}};N q;'
+# Mars göğü (ekran birimi, 1 = beyaz): gündüz toz rengi, ufka doğru açık; ince toz ışığı ileri saçar, güneşin çevresi mavidir ve alçak güneşte belirginleşir. Toz: havadaki toz payı.
+GOK='''struct S{float3 g(float3 v,float3 s,float Toz){float u=saturate(v.z);float gun=smoothstep(-.12,.28,s.z);float alc=1.-smoothstep(.02,.45,s.z);
+float3 uf=lerp(float3(.050,.045,.052),float3(.52,.375,.245),gun),te=lerp(float3(.004,.005,.010),float3(.245,.165,.105),gun);uf=lerp(uf,float3(.30,.245,.225)*lerp(.35,1.,gun),alc*.75);te=lerp(te,te*float3(.62,.70,.95),alc*.7);
+float3 c=lerp(uf,te,pow(u,.40));float a=acos(clamp(dot(v,s),-1.,1.));float3 m=float3(.42,.66,1.);float isi=smoothstep(-.10,.02,s.z);
+c+=m*(exp(-a*4.2)*lerp(.10,.34,alc)+exp(-a*17.)*lerp(.25,.70,alc))*isi;c=lerp(c,uf*float3(1.02,.88,.74),Toz*.75);return c;}};S sk;'''
+HAVA='float3 vv=wp-cam;float dd=length(vv);float3 vd=vv/max(dd,1.);float tr=exp(-dd/lerp(9.5e5,9.e4,Toz));float3 s=normalize(Gun);float3 pus=sk.g(normalize(float3(vd.xy,max(vd.z,.015))),s,Toz);float3 am=(sk.g(normalize(float3(.3,.2,1.)),s,Toz)*.55+sk.g(float3(1.,0.,.05),s,Toz)*.45)*(.55+.45*nw.z)+float3(.05,.028,.015)*saturate(-nw.z+.3)*smoothstep(-.1,.3,s.z);'
+def ortak(m,**x): return dict(wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),nw=m.n('PixelNormalWS'),Gun=m.vp('Gun',(.5,.3,.7)),Toz=m.sp('Toz',.0),**x)
+def bagla(m,c,mars='1.'):                                # güneş gerçek yönlü ışık; gökyüzü dolgusu ve uzaklık pusu burada
+    o=ortak(m,c=c);x=dict(Mars=m.sp('Mars',1.)) if mars=='Mars' else {}
+    m.cik(m.h(GOK+HAVA+'return c*lerp(1.,tr,%s);'%mars,**o,**x),'MP_BASE_COLOR');m.cik(m.h(GOK+HAVA+'return (c*am*tr*1.05+pus*(1.-tr))*%s'%mars+PE+';',**o,**x),'MP_EMISSIVE_COLOR')
+@adim('Mars dokulari')
+def _():
+    for n,k in(('T_MR_Zemin',0),('T_MR_Bazalt',0),('T_MR_Kum',0),('T_MR_ZeminN',1),('T_MR_Kaya',0),('T_DR_Govde',0)):
+        t=iceri(K+'Doku/%s.png'%n,'Textures',n)
+        for a,v in dict(srgb=not k,compression_settings=TC.TC_NORMALMAP if k else TC.TC_BC7,max_texture_size=1024).items(): t.set_editor_property(a,v)
+        eal.save_loaded_asset(t);T[n]=t
+def ornek(m,n): return m.n('TextureObjectParameter',parameter_name=n,texture=T[n],sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL if n.endswith('N') else unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
+@adim('Mars malzemeleri')
+def _():
+    m=Mat('M_MR_Zemin','Materials');lp=m.n('LocalPosition');u1=m.n('TextureCoordinate',coordinate_index=1);vn=m.n('VertexNormalWS');cam=m.n('CameraPositionWS');wp=m.n('WorldPosition')
+    c=m.h(GUR+'''float3 p=lp;float dd=length(wp-cam);float uz=smoothstep(1200.,9000.,dd);float2 a=p.xy/300.,b=float2(p.x*.819-p.y*.574,p.x*.574+p.y*.819)/1130.;
+float3 z=lerp(Z.Sample(ZSampler,a).rgb,Z.Sample(ZSampler,b).rgb,.35+.45*uz);float mk=q.b(float3(p.xy*.00045,1.)),mo=q.b(float3(p.xy*.006,7.));z*=.62+.42*mk+.22*mo;z=lerp(z,z*float3(.80,.74,.72),smoothstep(.45,.72,q.b(float3(p.xy*.00012,3.))));
+float3 bz=lerp(B.Sample(BSampler,p.xy/420.).rgb,B.Sample(BSampler,b*.9).rgb,.5*uz);float bw=smoothstep(.35,.62,u1.x+(q.n(float3(p.xy*.011,2.))-.5)*.5+(bz.r-.35)*.4);
+float2 ks=abs(nv.x)>abs(nv.y)?float2(p.y,p.z):float2(p.x,p.z);float ol=lerp(1.,9.,smoothstep(6000.,60000.,dd));float3 ka=lerp(Q.Sample(QSampler,float2(ks.x/560.,-ks.y/380.)).rgb,Q.Sample(QSampler,float2(ks.x/5200.,-ks.y/3600.)).rgb,smoothstep(1500.,12000.,dd));
+float bant=q.n(float3(p.z*.021,1.,4.))*.6+q.n(float3(p.z*.0042,5.,2.))*.4;ka*=lerp(.62,1.16,bant);ka=lerp(ka,ka*float3(.86,.66,.55),smoothstep(.5,.7,q.n(float3(p.z*.0013,8.,1.)))*.7);float kw=smoothstep(.30,.60,u1.y+(q.n(float3(p.xy*.02,p.z*.02))-.5)*.35);
+float3 c=lerp(z,bz*.85,bw*.85);c=lerp(c,ka*.9,kw);c=lerp(c,z,smoothstep(.93,.99,nv.z)*kw*.6);return c*c*(3.-2.*c)*.92+.02*c;''',lp=lp,u1=u1,nv=vn,wp=wp,cam=cam,Z=ornek(m,'T_MR_Zemin'),B=ornek(m,'T_MR_Bazalt'),Q=ornek(m,'T_MR_Kum'))
+    n=m.h('float f=saturate(1.-length(wp-cam)/6000.);float2 a=lp.xy/300.;float3 n=T1.Sample(T1Sampler,a).xyz;n=normalize(float3(n.xy*(.35+1.1*f)*(1.-.7*u1.y),1.));return n;',lp=lp,u1=u1,wp=wp,cam=cam,T1=ornek(m,'T_MR_ZeminN'));m.cik(n,'MP_NORMAL')
+    bagla(m,c);m.cik(m.n('Constant',r=.94),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.15),'MP_SPECULAR');m.bit()
+    m=Mat('M_MR_Kaya','Materials');lp=m.n('LocalPosition');u1=m.n('TextureCoordinate',coordinate_index=1);vn=m.n('VertexNormalWS')
+    c=m.h(GUR+'''float3 a=K1.Sample(K1Sampler,uv).rgb;float3 b=lerp(B.Sample(BSampler,lp.xz/90.).rgb,Z.Sample(ZSampler,lp.yz/120.).rgb,.35);float l=dot(a,float3(.3,.59,.11));b*=lerp(.8,1.2,l)*lerp(float3(1.,1.,1.),a/max(l,.05),.5);
+float3 c=lerp(a,b,smoothstep(.45,.85,u1.x));float t=smoothstep(.55,.95,nv.z)*(.35+.5*q.n(lp*.06))+smoothstep(.30,.02,u1.y)*.7;c=lerp(c,Z.Sample(ZSampler,lp.xy/140.).rgb*.85,saturate(t));return c*c*(3.-2.*c)*.85+.02*c;''',lp=lp,u1=u1,nv=vn,uv=m.n('TextureCoordinate'),K1=ornek(m,'T_MR_Kaya'),B=ornek(m,'T_MR_Bazalt'),Z=ornek(m,'T_MR_Zemin'))
+    bagla(m,c);m.cik(m.n('Constant',r=.9),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.2),'MP_SPECULAR');m.m.set_editor_property('used_with_instanced_static_meshes',True);m.bit()
+    # drone gövdesi: Ay'da yalnız güneş, Mars'ta gök dolgusu ve pus; üste ve ayağa yerin tozu oturur
+    m=Mat('M_DR_Govde','Materials');s=m.n('TextureSample',texture=T['T_DR_Govde']);lp=m.n('LocalPosition');vn=m.n('VertexNormalWS')
+    c=m.h(GUR+'float n=q.b(lp*.09);float t=saturate((nv.z-.35)*.5*n+saturate(1.-lp.z/26.)*(.25+.5*n))*Kir;return lerp(c*c*.35+c*.62,lerp(float3(.13,.126,.118),float3(.42,.235,.13),Mars),t);',c=s,lp=lp,nv=vn,Kir=m.sp('Kir',.8),Mars=m.sp('Mars',1.))
+    bagla(m,c,'Mars');m.cik(m.h('float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));float al=smoothstep(.28,.55,(mx-mn)/max(mx,.05))*step(c.b,c.r)*step(uv.x,.40);return saturate(al*.9);',M1,c=s,uv=m.n('TextureCoordinate')),'MP_METALLIC');m.cik(m.h('return .44+.25*(1.-dot(c,float3(.3,.59,.11)));',M1,c=s),'MP_ROUGHNESS');m.bit()
+    m=Mat('M_MR_Gok','Materials',shading_model=UL,two_sided=True);o=dict(wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),Gun=m.vp('Gun',(.5,.3,.7)),Toz=m.sp('Toz',0.),Fobos=m.vp('Fobos',(-.5,.2,.6)))
+    # Fobos en çok 0.20 derece görünür, patates biçimli; Deimos parlak bir nokta. Güneş 0.35 derece: Dünya'dakinin üçte ikisi.
+    m.cik(m.h(GUR+GOK+'''float3 v=normalize(wp-cam),s=normalize(Gun);float3 c=sk.g(v,s,Toz);float a=acos(clamp(dot(v,s),-1.,1.));c+=float3(1.,.97,.92)*(1.-smoothstep(.0028,.0034,a))*lerp(5.,.6,Toz)*smoothstep(-.02,.01,s.z);
+float3 f=normalize(Fobos);float3 e=normalize(cross(f,float3(0,0,1))),g=cross(e,f);float2 p=float2(dot(v,e),dot(v,g))/.00175;float r=length(p*float2(1.,1.28));float i=dot(v,f)>0.?1.-smoothstep(.88,1.04,r+.12*q.n(float3(p*2.,1.))):0.;float gun=smoothstep(-.12,.28,s.z);c=lerp(c,c+float3(.16,.15,.145)*lerp(1.,.35,gun)*saturate(.35+p.x*.7),i);
+float gec=1.-smoothstep(-.16,.02,s.z);float3 d=v*420.;float3 h=floor(d);float w=q.h(h);c+=step(.9975,w)*(1.-smoothstep(.10,.32,length(frac(d)-.5)))*frac(w*913.)*gec*.8*saturate(v.z*6.);return c'''+PE+';',**o),'MP_EMISSIVE_COLOR');m.bit()
+    m=Mat('M_MR_Hortum','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);uv=m.n('TextureCoordinate');o=ortak(m,uv=uv,Zmn=m.n('Time'))
+    KD='float y=1.-uv.y;float n=q.b(float3(uv.x*9.+Zmn*1.1,y*7.-Zmn*.55,Zmn*.08)),n2=q.n(float3(uv.x*28.+Zmn*2.6,y*22.-Zmn*1.3,3.));float k=pow(saturate(abs(dot(normalize(nw),normalize(cam-wp)))),1.4);float op=k*smoothstep(.24,.70,n*.8+n2*.25)*smoothstep(0.,.03,y)*(1.-smoothstep(.45,1.,y));'
+    m.cik(m.h(GUR+GOK+HAVA+KD+'return lerp(pus*1.25,float3(.62,.42,.27),.45)*lerp(.75,1.05,n)'+PE+';',**o),'MP_EMISSIVE_COLOR');m.cik(m.h(GUR+KD+'return op*.42;',M1,uv=uv,Zmn=o['Zmn'],nw=o['nw'],cam=o['cam'],wp=o['wp']),'MP_OPACITY');m.bit()
+@adim('Drone kamerasi')
+def _():
+    m=Mat('M_DR_Kamera','Materials',material_domain=unreal.MaterialDomain.MD_POST_PROCESS,blendable_location=unreal.BlendableLocation.BL_SCENE_COLOR_AFTER_TONEMAPPING);I=unreal.SceneTextureId;st=lambda k:(m.n('SceneTexture',scene_texture_id=k),'Color')
+    # Kip: 0 görünür, 1 ısı (güneş açısından kestirim, gölge resimden), 2 gece (parlaklık yükseltme), 3 mineral (yüzey renginin oranları). Kopuk: telsiz payı düştükçe satır kayar, karlanır.
+    m.cik(m.h('''float2 u=GetViewportUV(Parameters);float t=floor(View.RealTime*24.);float kar=frac(sin(dot(floor(u*float2(960.,540.))+frac(t*.618)*97.,float2(12.9898,78.233)))*43758.5453);
+float kop=saturate((.30-Isaret)/.30);float sat=frac(sin(floor(u.y*70.)*7.1+t*3.3)*4375.85);float2 w=u+float2(step(1.-kop*.55,sat)*(sat-.5)*.10*kop,0.);float2 d=w-.5;w=.5+d*(1.+.018*dot(d,d)*4.-.018);
+float3 r=SceneTextureLookup(ViewportUVToSceneTextureUV(clamp(w,.001,.999),14),14,false).rgb;float l=dot(r,float3(.3,.59,.11));float3 c=r;float gok=step(3.e6,De.r);float3 n=normalize(No.rgb);float3 s=normalize(Gun);
+if(Kip>.5&&Kip<1.5){float lin=l*l;float al=max(dot(Bc.rgb,float3(.3,.59,.11)),.04);float isik=saturate(lin/al*1.6);float cs=saturate(dot(n,s))*smoothstep(.10,.45,isik);float T4=Yut*cs/(.95*5.670374e-8)+pow(Taban,4.);float K=pow(T4,.25);float x=saturate((K-Alt)/(Ust-Alt));x=lerp(x,.02,gok);x=saturate(x+(kar-.5)*.035);
+c=x<.33?lerp(float3(.02,.01,.10),float3(.42,.05,.52),x/.33):x<.66?lerp(float3(.42,.05,.52),float3(.96,.45,.10),(x-.33)/.33):lerp(float3(.96,.45,.10),float3(1.,.97,.72),(x-.66)/.34);}
+else if(Kip>1.5&&Kip<2.5){float g=1.-exp(-pow(l,1.25)*Kazanc);g+=(kar-.5)*(.05+.012*Kazanc)*(1.-g*.6);float vg=1.-dot(d,d)*1.3;c=saturate(g)*vg*float3(.80,1.,.96);}
+else if(Kip>2.5){float3 b=Bc.rgb+1e-3;float dm=b.r/b.b,pa=dot(b,float3(.33,.34,.33));float hem=smoothstep(1.9,3.4,dm),baz=1.-smoothstep(.06,.13,pa),tab=smoothstep(.20,.34,pa)*smoothstep(.95,.70,n.z);float3 f=lerp(float3(.55,.42,.34),float3(.95,.58,.16),hem);f=lerp(f,float3(.28,.40,.72),baz);f=lerp(f,float3(.20,.85,.86),tab);c=lerp(l*f*2.1,l.xxx*.8,gok);}
+else c+=(kar-.5)*.022*(1.+Yakin*.12);
+c=lerp(c,lerp(l.xxx,kar.xxx,.75),kop*kop*.85);c*=1.-.05*kop*sin(u.y*1400.);return c;''',De=st(I.PPI_SCENE_DEPTH),No=st(I.PPI_WORLD_NORMAL),Bc=st(I.PPI_BASE_COLOR),R0=st(I.PPI_POST_PROCESS_INPUT0),Kip=m.sp('Kip',0),Isaret=m.sp('Isaret',1),Kazanc=m.sp('Kazanc',6),Yakin=m.sp('Yakin',1),Gun=m.vp('Gun',(.5,.3,.7)),Yut=m.sp('Yut',1211.),Taban=m.sp('Taban',120.),Alt=m.sp('Alt',120.),Ust=m.sp('Ust',390.)),'MP_EMISSIVE_COLOR');m.bit()
+@adim('Mars modelleri')
+def _():
+    R['mesh']=[]
+    for f in sorted(os.listdir(K+'Modeller')):
+        n=f[:-4];x=iceri(K+'Modeller/'+f,'Meshes',n)
+        if not x: R['hata'].append('mesh '+n);continue
+        z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z)
+        for i,s in enumerate(x.static_materials):
+            k=str(s.material_slot_name).split('.')[0];y=G+'Materials/'+k
+            x.set_material(i,eal.load_asset(y)) if eal.does_asset_exist(y) else R['hata'].append('yuva %s %s'%(n,k))
+        if n!='SM_MR_Hortum': x.get_editor_property('body_setup').set_editor_property('collision_trace_flag',unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
+        eal.save_loaded_asset(x,False);b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),[round(v) for v in(b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z)]])
+@adim('Drone sesleri')
+def _():
+    for f in sorted(os.listdir(K+'Ses')): x=iceri(K+'Ses/'+f,'Audio',f[:-4]);x.set_editor_property('looping',True);eal.save_loaded_asset(x)
+R['bitti']=True;kaydet()

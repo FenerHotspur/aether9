@@ -131,6 +131,83 @@ We read you, nine. A few people in this room built that lander.	Seni duyuyoruz, 
 Aether 9, Houston. We've lost your data. Nine, please respond.	Aether 9, Houston. Verinizi kaybettik. Dokuz, lütfen yanıt ver.
 CREW	mürettebat
 HOUSTON	Houston
+DRONES	DRONE'LAR
+Lunar recon drone	Ay keşif drone'u
+Mars rotor drone	Mars pervaneli drone
+Mars drone, flight simulator	Mars drone'u, uçuş simülatörü
+Heavy survey drone	Ağır araştırma drone'u
+High mapping drone	Yüksek harita drone'u
+Micro scout	Mikro gözcü
+Inspection drone	Denetim drone'u
+Cargo drone	Yük drone'u
+Experimental drone	Deneme drone'u
+Flies on small thrusters. There is no air to hold it up, so every second in flight costs gas.	Küçük iticilerle uçar. Onu taşıyacak hava yoktur, bu yüzden havada geçen her saniye gaz harcar.
+Two large rotors turn against each other in very thin air. Built after the first helicopter on Mars.	İki büyük pervane çok ince havada birbirine ters döner. Mars'taki ilk helikopter örnek alındı.
+Six thruster pods, an arm and a core drill.	Altı itici, bir kol ve bir karot matkabı.
+Long wings with solar cells. It needs a runway and speed: thin air carries only a fast wing.	Güneş pilli uzun kanatlar. Pist ve hız ister: ince hava yalnız hızlı kanadı taşır.
+Small, goes ahead and passes the radio signal on.	Küçüktür, önden gider ve telsiz sinyalini aktarır.
+Armoured, with strong lamps. For hulls, tanks and dark places.	Zırhlı, güçlü lambalı. Gövdeler, tanklar ve karanlık yerler için.
+Four large pods and a container below.	Dört büyük itici, altında bir konteyner.
+Rotors to rise, wings to travel. An idea on paper.	Yükselmek için pervane, yol almak için kanat. Kâğıt üstünde bir fikir.
+# kg on Earth	Dünya'da # kg
+About # minutes in the air	Havada yaklaşık # dakika
+Nobody has reached Mars yet. This is the simulator the crew trains with.	Mars'a henüz kimse varmadı. Bu, ekibin çalıştığı simülatör.
+Flights #, pictures #	Uçuş #, fotoğraf #
+This one cannot be flown yet.	Bu henüz uçurulamıyor.
+Repair with a spare part	Yedek parçayla onar
+Fly	Uçur
+The drone is not ready	Drone hazır değil
+G: Take off	G: Kalk
+Landing	İniyor
+Landed	İndi
+Returning to the landing point	İniş yerine dönüyor
+Waypoint #	Rota noktası #
+Flying the route	Rotayı uçuyor
+Memory full. Land to send the pictures	Bellek dolu. Resimleri yollamak için in
+Use the optical camera here	Burada optik kamerayı kullan
+Use the thermal camera here	Burada ısı kamerasını kullan
+Use night vision here	Burada gece kamerasını kullan
+Use the mineral camera here	Burada mineral kamerasını kullan
+Too far. Zoom in or fly closer	Çok uzak. Yakınlaştır ya da yaklaş
+*: recorded	*: kaydedildi
+Signal lost. The drone comes back by itself	Sinyal kesildi. Drone kendi dönüyor
+Signal is back	Sinyal geri geldi
+The drone is lost	Drone kaybedildi
+Layered outcrop	Katmanlı kayalık
+Old crater, far wall	Eski krater, uzak duvar
+Shadowed slope	Gölgedeki yamaç
+Flat ground for a landing	İniş için düz yer
+Crater shadow	Krater gölgesi
+Rocks that keep the heat	Isıyı tutan kayalar
+OPTICAL	OPTİK
+THERMAL	ISI
+NIGHT VISION	GECE GÖRÜŞÜ
+Minerals	Mineraller
+BATTERY	AKÜ
+GAS	GAZ
+Signal	Sinyal
+MANUAL	ELLE
+RETURNING	DÖNÜYOR
+ROUTE	ROTA
+on the ground	yerde
+DAMAGE	HASAR
+PICTURES LEFT	KALAN KARE
+EARTH	Dünya
+ALTITUDE	YÜKSEKLİK
+GROUND SPEED	HIZ
+WIND	RÜZGÂR
+VIEW	GÖRÜŞ
+CAMERA	KAMERA
+FROM THE LANDING POINT	İNİŞ YERİNDEN
+PITCH	YUNUSLAMA
+ROLL	YATIŞ
+Iron dust	Demirli toz
+Dark basalt	Koyu bazalt
+Pale layered rock	Açık renkli katmanlı kaya
+DRONE LOST	DRONE KAYIP
+no signal	sinyal yok
+RETURN NOW	HEMEN DÖN
+DESCENDING TOO FAST	ÇOK HIZLI ALÇALIYOR
 Crew Selection Center	Mürettebat seçim merkezi
 Choose the People Who Will Fly. # Candidates	Uçacak kişileri seç. # aday
 # People Proposed. Not Signed Yet	# kişi önerildi. Henüz imzalanmadı
@@ -667,7 +744,6 @@ A / D: turn      W / S: tilt      E or Q: close	A / D: çevir      W / S: eğ   
 Direction, from north	Yön, kuzeyden
 # degrees	# derece
 Height above the horizon	Ufuktan yükseklik
-Signal	Sinyal
 Data sent	Gönderilen veri
 Data waiting	Bekleyen veri
 Why a relay	Neden aktarıcı
@@ -1143,7 +1219,6 @@ Aluminium oxide about # %	Alüminyum oksit yaklaşık %#
 Titanium oxide about # %	Titanyum oksit yaklaşık %#
 Titanium: below the limit of the instrument	Titanyum: aletin sınırının altında
 Magnetic field: # nT above the ground around it	Manyetik alan: çevredeki zeminden # nT fazla
-Minerals	Mineraller
 Traces	İzler
 What it is good for	Neye yarar
 Numbers from: *	Sayıların kaynağı: *
@@ -1344,7 +1419,6 @@ D-pad  tape and volume     A  on or off	D-pad  bant ve ses     A  aç ya da kapa
 Arrows  tape and volume     Enter  on or off	Oklar  bant ve ses     Enter  aç ya da kapat
 no license to play.  O  opens its website	çalma izni yok.  O  sitesini açar
 no license to play	çalma izni yok
-no signal	sinyal yok
 ENTER  /  A     SKIP	ENTER  /  A     GEÇ
 First Light	İlk ışık
 Dawn Over the Edge of the World	Dünyanın kıyısında şafak
@@ -1796,7 +1870,6 @@ Lasts at this thrust	Bu itkiyle yeter
 Engine off	Motor kapalı
 Main bus A	Ana bara A
 Main bus B	Ana bara B
-BATTERY	AKÜ
 In use now	Şu an kullanılan
 Oxygen pump	Oksijen pompası
 Oxygen tank	Oksijen tankı
@@ -3101,7 +3174,6 @@ YOUR NUMBERS ARE RIGHT, BUT THE PLAN DOES NOT WORK:	sayıların doğru ama plan 
 THE COMPUTER GETS #. TRY TO REACH IT WITH THE FORMULA.	bilgisayar # buluyor. formülle ulaşmayı dene.
 AETHER9 LUNAR OPERATIONS	AETHER9 AY HAREKÂTI
 ARRIVAL	varış
-EARTH	Dünya
 MOON	Ay
 MARS	Mars
 LANDER 2.6 T	araç 2,6 t
@@ -3497,7 +3569,6 @@ Bicycle     today # min	Bisiklet     bugün # dk
 # kg     # lifts     pulse #     today # min	# kg     # kaldırış     nabız #     bugün # dk
 # km/h     # m     pulse #     today # min	# km/sa     # m     nabız #     bugün # dk
 # W     pulse #     today # min	# W     nabız #     bugün # dk
-Hopper scouts	Sıçrayan keşif araçları
 Small rocket craft that jump from place to place and look for ice and flat ground where nobody can drive.	Bir yerden ötekine sıçrayan küçük roketli araçlar. Kimsenin araçla gidemediği yerlerde buz ve düz zemin ararlar.
 There is no air to fly in, so every jump costs fuel. You choose the place, the angle and the speed.	Uçacak hava yok, bu yüzden her sıçrayış yakıt harcar. Yeri, açıyı ve hızı sen seçersin.
 This mission cannot be played yet.	Bu görev henüz oynanamıyor.
@@ -3947,7 +4018,6 @@ Food	Yiyecek
 FROM EARTH	Dünya'dan
 Spare parts	Yedek parça
 on the lander	araçta
-on the ground	yerde
 being moved	taşınıyor
 waits for check-in	kayıt bekliyor
 checked in	kayıtlı
@@ -4204,7 +4274,6 @@ No flight	Uçuş yok
 Loading on Earth	Dünya'da yükleniyor
 On the way to the Moon	Ay yolunda
 In lunar orbit	Ay yörüngesinde
-Landing	İniyor
 Landed, unloading	İndi, boşaltılıyor
 Unloaded	Boşaltıldı
 Lost	Kayıp
@@ -4397,7 +4466,6 @@ Left working	Çalışır bırakılan
 # of 7 instruments, # seismometers	# / 7 aygıt, #3 sismometre
 Basin floor soil	Havza tabanı toprağı
 Fine soil beside the lander	Aracın yanındaki ince toprak
-Dark basalt	Koyu bazalt
 Lava that filled the basin later	Havzayı sonradan dolduran lav
 Bright ejecta	Parlak saçıntı
 Thrown here by a younger impact	Daha genç bir çarpmanın savurduğu

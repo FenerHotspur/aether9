@@ -1,0 +1,79 @@
+; Keşif araçları (A9DroneFlight, A9DroneHud)
+DRONES|DRONER|DRONE'LAR
+Lunar recon drone|Månens rekognosceringsdrone|Ay keşif drone'u
+Mars rotor drone|Mars-rotordrone|Mars pervaneli drone
+Mars drone, flight simulator|Marsdrone, flysimulator|Mars drone'u, uçuş simülatörü
+Heavy survey drone|Tung opmålingsdrone|Ağır araştırma drone'u
+High mapping drone|Højtflyvende kortdrone|Yüksek harita drone'u
+Micro scout|Mikrospejder|Mikro gözcü
+Inspection drone|Inspektionsdrone|Denetim drone'u
+Cargo drone|Fragtdrone|Yük drone'u
+Experimental drone|Forsøgsdrone|Deneme drone'u
+Flies on small thrusters. There is no air to hold it up, so every second in flight costs gas.|Flyver på små styreraketter. Der er ingen luft at bære den, så hvert sekund i luften koster gas.|Küçük iticilerle uçar. Onu taşıyacak hava yoktur, bu yüzden havada geçen her saniye gaz harcar.
+Two large rotors turn against each other in very thin air. Built after the first helicopter on Mars.|To store rotorer drejer mod hinanden i meget tynd luft. Bygget efter den første helikopter på Mars.|İki büyük pervane çok ince havada birbirine ters döner. Mars'taki ilk helikopter örnek alındı.
+Six thruster pods, an arm and a core drill.|Seks raketmoduler, en arm og et kernebor.|Altı itici, bir kol ve bir karot matkabı.
+Long wings with solar cells. It needs a runway and speed: thin air carries only a fast wing.|Lange vinger med solceller. Den kræver en startbane og fart: tynd luft bærer kun en hurtig vinge.|Güneş pilli uzun kanatlar. Pist ve hız ister: ince hava yalnız hızlı kanadı taşır.
+Small, goes ahead and passes the radio signal on.|Lille, flyver forud og sender radiosignalet videre.|Küçüktür, önden gider ve telsiz sinyalini aktarır.
+Armoured, with strong lamps. For hulls, tanks and dark places.|Pansret, med kraftige lamper. Til skrog, tanke og mørke steder.|Zırhlı, güçlü lambalı. Gövdeler, tanklar ve karanlık yerler için.
+Four large pods and a container below.|Fire store moduler og en container under.|Dört büyük itici, altında bir konteyner.
+Rotors to rise, wings to travel. An idea on paper.|Rotorer til at stige, vinger til at rejse. En idé på papir.|Yükselmek için pervane, yol almak için kanat. Kâğıt üstünde bir fikir.
+# kg on Earth|# kg på Jorden|Dünya'da # kg
+About # minutes in the air|Omkring # minutter i luften|Havada yaklaşık # dakika
+Nobody has reached Mars yet. This is the simulator the crew trains with.|Ingen har nået Mars endnu. Det er den simulator, besætningen træner med.|Mars'a henüz kimse varmadı. Bu, ekibin çalıştığı simülatör.
+Flights #, pictures #|Flyvninger #, billeder #|Uçuş #, fotoğraf #
+This one cannot be flown yet.|Denne kan ikke flyves endnu.|Bu henüz uçurulamıyor.
+Repair with a spare part|Reparer med en reservedel|Yedek parçayla onar
+Fly|Flyv|Uçur
+The drone is not ready|Dronen er ikke klar|Drone hazır değil
+G: Take off|G: Start|G: Kalk
+Landing|Lander|İniyor
+Landed|Landet|İndi
+Returning to the landing point|Vender tilbage til landingsstedet|İniş yerine dönüyor
+Waypoint #|Rutepunkt #|Rota noktası #
+Flying the route|Flyver ruten|Rotayı uçuyor
+Memory full. Land to send the pictures|Hukommelsen er fuld. Land for at sende billederne|Bellek dolu. Resimleri yollamak için in
+Use the optical camera here|Brug det optiske kamera her|Burada optik kamerayı kullan
+Use the thermal camera here|Brug det termiske kamera her|Burada ısı kamerasını kullan
+Use night vision here|Brug natkameraet her|Burada gece kamerasını kullan
+Use the mineral camera here|Brug mineralkameraet her|Burada mineral kamerasını kullan
+Too far. Zoom in or fly closer|For langt væk. Zoom ind eller flyv tættere på|Çok uzak. Yakınlaştır ya da yaklaş
+*: recorded|*: registreret|*: kaydedildi
+Signal lost. The drone comes back by itself|Signalet er væk. Dronen vender selv tilbage|Sinyal kesildi. Drone kendi dönüyor
+Signal is back|Signalet er tilbage|Sinyal geri geldi
+The drone is lost|Dronen er tabt|Drone kaybedildi
+Layered outcrop|Lagdelt klippe|Katmanlı kayalık
+Old crater, far wall|Gammelt krater, fjerne væg|Eski krater, uzak duvar
+Shadowed slope|Skråning i skygge|Gölgedeki yamaç
+Flat ground for a landing|Fladt sted til landing|İniş için düz yer
+Crater shadow|Kraterskygge|Krater gölgesi
+Rocks that keep the heat|Sten der holder på varmen|Isıyı tutan kayalar
+OPTICAL|OPTISK|OPTİK
+THERMAL|TERMISK|ISI
+NIGHT VISION|NATSYN|GECE GÖRÜŞÜ
+MINERALS|MINERALER|MİNERAL
+BATTERY|BATTERI|PİL
+GAS|GAS|GAZ
+SIGNAL|SIGNAL|SİNYAL
+MANUAL|MANUEL|ELLE
+RETURNING|PÅ VEJ HJEM|DÖNÜYOR
+ROUTE|RUTE|ROTA
+LANDING|LANDER|İNİYOR
+ON THE GROUND|PÅ JORDEN|YERDE
+DAMAGE|SKADE|HASAR
+PICTURES LEFT|BILLEDER TILBAGE|KALAN KARE
+EARTH|JORDEN|DÜNYA
+ALTITUDE|HØJDE|YÜKSEKLİK
+GROUND SPEED|FART|HIZ
+WIND|VIND|RÜZGÂR
+VIEW|SYNSFELT|GÖRÜŞ
+CAMERA|KAMERA|KAMERA
+FROM THE LANDING POINT|FRA LANDINGSSTEDET|İNİŞ YERİNDEN
+PITCH|HÆLDNING|YUNUSLAMA
+ROLL|KRÆNGNING|YATIŞ
+Iron dust|Jernstøv|Demirli toz
+Dark basalt|Mørk basalt|Koyu bazalt
+Pale layered rock|Lys lagdelt klippe|Açık renkli katmanlı kaya
+DRONE LOST|DRONE TABT|DRONE KAYIP
+NO SIGNAL|INTET SIGNAL|SİNYAL YOK
+RETURN NOW|VEND HJEM NU|HEMEN DÖN
+DESCENDING TOO FAST|FALDER FOR HURTIGT|ÇOK HIZLI ALÇALIYOR

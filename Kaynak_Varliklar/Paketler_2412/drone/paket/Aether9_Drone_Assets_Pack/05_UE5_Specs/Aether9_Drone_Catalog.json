@@ -1,0 +1,160 @@
+{
+  "project": "Aether9 — Advanced Planetary Drone Operations System",
+  "engine_target": "Unreal Engine 5 (No mandatory Lumen/Nanite)",
+  "gpu_target": "AMD RX 560X 4GB VRAM (47-60 FPS target)",
+  "environments": {
+    "Moon": {
+      "gravity_m_s2": 1.62,
+      "atmosphere": "vacuum",
+      "propulsion_type": "reaction_control_thrusters",
+      "acoustic_external": false
+    },
+    "Mars": {
+      "gravity_m_s2": 3.71,
+      "atmosphere": "thin_co2",
+      "propulsion_type": "oversized_rotors_and_wings",
+      "acoustic_external": true
+    }
+  },
+  "fleet": [
+    {
+      "id": "DRN-01",
+      "name": "Lunar Recon Thruster Drone",
+      "blueprint": "BP_LunarDrone",
+      "turnaround_asset": "01_Drones_Turnarounds/01_Lunar_Recon_Thruster_Drone.jpg",
+      "environment": "Moon",
+      "propulsion": "Cold-gas / RCS micro-thrusters (4 corners)",
+      "mass_kg_est": 24.0,
+      "lod0_tris_budget": 24000,
+      "lod2_tris_budget": 4000,
+      "texture_res": "1024-2048 ORM packed",
+      "material_slots": 3,
+      "default_payloads": [
+        "Optical/Thermal Gimbal",
+        "Directional Dish Antenna"
+      ]
+    },
+    {
+      "id": "DRN-02",
+      "name": "Mars Coaxial Exploration Drone",
+      "blueprint": "BP_MartianDrone",
+      "turnaround_asset": "01_Drones_Turnarounds/02_Mars_Coaxial_Exploration_Drone.jpg",
+      "environment": "Mars",
+      "propulsion": "Counter-rotating coaxial carbon rotors (Ingenuity-inspired)",
+      "mass_kg_est": 4.2,
+      "lod0_tris_budget": 22000,
+      "lod2_tris_budget": 3800,
+      "texture_res": "1024-2048 ORM packed",
+      "material_slots": 3,
+      "default_payloads": [
+        "Optical/Multispectral Turret",
+        "Top Solar Array"
+      ]
+    },
+    {
+      "id": "DRN-03",
+      "name": "Heavy Scientific Survey Drone",
+      "blueprint": "BP_SurveyDrone",
+      "turnaround_asset": "01_Drones_Turnarounds/03_Heavy_Scientific_Survey_Drone.jpg",
+      "environment": "Moon & Mars (modular propulsion)",
+      "propulsion": "6 gimbaled thruster pods",
+      "mass_kg_est": 88.0,
+      "lod0_tris_budget": 36000,
+      "lod2_tris_budget": 6000,
+      "texture_res": "2048 main + 1024 payload",
+      "material_slots": 4,
+      "default_payloads": [
+        "Articulated Spectrometer Arm",
+        "Core Drill",
+        "Radiation Mast"
+      ]
+    },
+    {
+      "id": "DRN-04",
+      "name": "High-Altitude Mapping Drone",
+      "blueprint": "BP_MappingDrone",
+      "turnaround_asset": "01_Drones_Turnarounds/04_High_Altitude_Mapping_Drone.jpg",
+      "environment": "Mars",
+      "propulsion": "Twin wing-mounted thin-air electric props",
+      "mass_kg_est": 19.5,
+      "lod0_tris_budget": 20000,
+      "lod2_tris_budget": 3500,
+      "texture_res": "2048 ORM packed",
+      "material_slots": 3,
+      "default_payloads": [
+        "Nadir Mapping Camera",
+        "Terrain Radar Fairing",
+        "Wing Solar Cells"
+      ]
+    },
+    {
+      "id": "DRN-05",
+      "name": "Autonomous Micro Scout Drone",
+      "blueprint": "BP_MicroScoutDrone",
+      "turnaround_asset": "01_Drones_Turnarounds/05_Autonomous_Micro_Scout_Drone.jpg",
+      "environment": "Moon & Mars",
+      "propulsion": "4 shrouded micro-rotors / cold-gas swap",
+      "mass_kg_est": 2.8,
+      "lod0_tris_budget": 14000,
+      "lod2_tris_budget": 2500,
+      "texture_res": "1024 ORM packed",
+      "material_slots": 2,
+      "default_payloads": [
+        "Stereo Navigation Cameras",
+        "Omni Relay Antenna"
+      ]
+    },
+    {
+      "id": "DRN-06",
+      "name": "Close-Range Inspection Drone",
+      "blueprint": "BP_InspectionDrone",
+      "turnaround_asset": "01_Drones_Turnarounds/06_Close_Range_Inspection_Drone.jpg",
+      "environment": "Moon & Mars",
+      "propulsion": "4 armored ducted thrust units",
+      "mass_kg_est": 14.0,
+      "lod0_tris_budget": 26000,
+      "lod2_tris_budget": 4500,
+      "texture_res": "1024-2048 ORM packed",
+      "material_slots": 3,
+      "default_payloads": [
+        "Dual LED Floodlight Rig",
+        "Inspection Optical/Thermal Gimbal",
+        "Proximity LiDAR"
+      ]
+    },
+    {
+      "id": "DRN-07",
+      "name": "Heavy Cargo Utility Drone",
+      "blueprint": "BP_CargoDrone",
+      "turnaround_asset": "01_Drones_Turnarounds/07_Heavy_Cargo_Utility_Drone.jpg",
+      "environment": "Moon & Mars",
+      "propulsion": "4 heavy outrigger thruster/rotor nacelles",
+      "mass_kg_est": 210.0,
+      "lod0_tris_budget": 38000,
+      "lod2_tris_budget": 6000,
+      "texture_res": "2048 main + 1024 crate",
+      "material_slots": 4,
+      "default_payloads": [
+        "Hydraulic Sling Bay",
+        "Modular Supply Crate Latch"
+      ]
+    },
+    {
+      "id": "DRN-08",
+      "name": "Experimental Hybrid Drone",
+      "blueprint": "BP_HybridDrone",
+      "turnaround_asset": "01_Drones_Turnarounds/08_Experimental_Hybrid_Drone.jpg",
+      "environment": "Mars / Low-altitude Lunar variant",
+      "propulsion": "4 tiltable vectored ducted pods + blended lifting body",
+      "mass_kg_est": 52.0,
+      "lod0_tris_budget": 32000,
+      "lod2_tris_budget": 5200,
+      "texture_res": "2048 ORM packed",
+      "material_slots": 3,
+      "default_payloads": [
+        "Recessed Multispectral Turret",
+        "Phased-Array Antenna"
+      ]
+    }
+  ]
+}

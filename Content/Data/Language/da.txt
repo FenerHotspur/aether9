@@ -131,6 +131,83 @@ We read you, nine. A few people in this room built that lander.	Vi hører dig, n
 Aether 9, Houston. We've lost your data. Nine, please respond.	Aether 9, Houston. Vi har mistet jeres data. Ni, svar venligst.
 CREW	besætning
 HOUSTON	Houston
+DRONES	DRONER
+Lunar recon drone	Månens rekognosceringsdrone
+Mars rotor drone	Mars-rotordrone
+Mars drone, flight simulator	Marsdrone, flysimulator
+Heavy survey drone	Tung opmålingsdrone
+High mapping drone	Højtflyvende kortdrone
+Micro scout	Mikrospejder
+Inspection drone	Inspektionsdrone
+Cargo drone	Fragtdrone
+Experimental drone	Forsøgsdrone
+Flies on small thrusters. There is no air to hold it up, so every second in flight costs gas.	Flyver på små styreraketter. Der er ingen luft at bære den, så hvert sekund i luften koster gas.
+Two large rotors turn against each other in very thin air. Built after the first helicopter on Mars.	To store rotorer drejer mod hinanden i meget tynd luft. Bygget efter den første helikopter på Mars.
+Six thruster pods, an arm and a core drill.	Seks raketmoduler, en arm og et kernebor.
+Long wings with solar cells. It needs a runway and speed: thin air carries only a fast wing.	Lange vinger med solceller. Den kræver en startbane og fart: tynd luft bærer kun en hurtig vinge.
+Small, goes ahead and passes the radio signal on.	Lille, flyver forud og sender radiosignalet videre.
+Armoured, with strong lamps. For hulls, tanks and dark places.	Pansret, med kraftige lamper. Til skrog, tanke og mørke steder.
+Four large pods and a container below.	Fire store moduler og en container under.
+Rotors to rise, wings to travel. An idea on paper.	Rotorer til at stige, vinger til at rejse. En idé på papir.
+# kg on Earth	# kg på Jorden
+About # minutes in the air	Omkring # minutter i luften
+Nobody has reached Mars yet. This is the simulator the crew trains with.	Ingen har nået Mars endnu. Det er den simulator, besætningen træner med.
+Flights #, pictures #	Flyvninger #, billeder #
+This one cannot be flown yet.	Denne kan ikke flyves endnu.
+Repair with a spare part	Reparer med en reservedel
+Fly	Flyv
+The drone is not ready	Dronen er ikke klar
+G: Take off	G: Start
+Landing	Lander
+Landed	Landet
+Returning to the landing point	Vender tilbage til landingsstedet
+Waypoint #	Rutepunkt #
+Flying the route	Flyver ruten
+Memory full. Land to send the pictures	Hukommelsen er fuld. Land for at sende billederne
+Use the optical camera here	Brug det optiske kamera her
+Use the thermal camera here	Brug det termiske kamera her
+Use night vision here	Brug natkameraet her
+Use the mineral camera here	Brug mineralkameraet her
+Too far. Zoom in or fly closer	For langt væk. Zoom ind eller flyv tættere på
+*: recorded	*: registreret
+Signal lost. The drone comes back by itself	Signalet er væk. Dronen vender selv tilbage
+Signal is back	Signalet er tilbage
+The drone is lost	Dronen er tabt
+Layered outcrop	Lagdelt klippe
+Old crater, far wall	Gammelt krater, fjerne væg
+Shadowed slope	Skråning i skygge
+Flat ground for a landing	Fladt sted til landing
+Crater shadow	Kraterskygge
+Rocks that keep the heat	Sten der holder på varmen
+OPTICAL	OPTISK
+THERMAL	TERMISK
+NIGHT VISION	NATSYN
+Minerals	Mineraler
+BATTERY	BATTERI
+GAS	GAS
+Signal	Signal
+MANUAL	MANUEL
+RETURNING	PÅ VEJ HJEM
+ROUTE	RUTE
+on the ground	på jorden
+DAMAGE	SKADE
+PICTURES LEFT	BILLEDER TILBAGE
+EARTH	Jorden
+ALTITUDE	HØJDE
+GROUND SPEED	FART
+WIND	VIND
+VIEW	SYNSFELT
+CAMERA	KAMERA
+FROM THE LANDING POINT	FRA LANDINGSSTEDET
+PITCH	HÆLDNING
+ROLL	KRÆNGNING
+Iron dust	Jernstøv
+Dark basalt	Mørk basalt
+Pale layered rock	Lys lagdelt klippe
+DRONE LOST	DRONE TABT
+no signal	intet signal
+RETURN NOW	VEND HJEM NU
+DESCENDING TOO FAST	FALDER FOR HURTIGT
 Crew Selection Center	Udvælgelse af besætning
 Choose the People Who Will Fly. # Candidates	Vælg dem, der skal flyve. # kandidater
 # People Proposed. Not Signed Yet	# personer foreslået. Ikke underskrevet endnu
@@ -667,7 +744,6 @@ A / D: turn      W / S: tilt      E or Q: close	A / D: drej      W / S: vip     
 Direction, from north	Retning, fra nord
 # degrees	# grader
 Height above the horizon	Højde over horisonten
-Signal	Signal
 Data sent	Data sendt
 Data waiting	Data venter
 Why a relay	Hvorfor et relæ
@@ -1143,7 +1219,6 @@ Aluminium oxide about # %	Aluminiumoxid cirka # %
 Titanium oxide about # %	Titanoxid cirka # %
 Titanium: below the limit of the instrument	Titan: under instrumentets grænse
 Magnetic field: # nT above the ground around it	Magnetfelt: # nT over jorden omkring
-Minerals	Mineraler
 Traces	Spor
 What it is good for	Hvad det kan bruges til
 Numbers from: *	Tal fra: *
@@ -1344,7 +1419,6 @@ D-pad  tape and volume     A  on or off	D-pad  bånd og lydstyrke     A  til ell
 Arrows  tape and volume     Enter  on or off	Pile  bånd og lydstyrke     Enter  til eller fra
 no license to play.  O  opens its website	ingen tilladelse.  O  åbner hjemmesiden
 no license to play	ingen tilladelse
-no signal	intet signal
 ENTER  /  A     SKIP	ENTER  /  A     SPRING OVER
 First Light	Første lys
 Dawn Over the Edge of the World	Daggry over verdens kant
@@ -1796,7 +1870,6 @@ Lasts at this thrust	Rækker ved denne kraft
 Engine off	Motor slukket
 Main bus A	Hovedskinne A
 Main bus B	Hovedskinne B
-BATTERY	BATTERI
 In use now	I brug nu
 Oxygen pump	Iltpumpe
 Oxygen tank	Ilttank
@@ -3101,7 +3174,6 @@ YOUR NUMBERS ARE RIGHT, BUT THE PLAN DOES NOT WORK:	dine tal er rigtige, men pla
 THE COMPUTER GETS #. TRY TO REACH IT WITH THE FORMULA.	computeren får #. prøv at nå det med formlen.
 AETHER9 LUNAR OPERATIONS	Aether9 måneoperationer
 ARRIVAL	ankomst
-EARTH	Jorden
 MOON	Månen
 MARS	Mars
 LANDER 2.6 T	fartøj 2,6 t
@@ -3497,7 +3569,6 @@ Bicycle     today # min	Cykel     i dag # min
 # kg     # lifts     pulse #     today # min	# kg     # løft     puls #     i dag # min
 # km/h     # m     pulse #     today # min	# km/t     # m     puls #     i dag # min
 # W     pulse #     today # min	# W     puls #     i dag # min
-Hopper scouts	Hoppende spejdere
 Small rocket craft that jump from place to place and look for ice and flat ground where nobody can drive.	Små raketfartøjer, der hopper fra sted til sted og leder efter is og fladt terræn, hvor ingen kan køre.
 There is no air to fly in, so every jump costs fuel. You choose the place, the angle and the speed.	Der er ingen luft at flyve i, så hvert hop koster brændstof. Du vælger stedet, vinklen og farten.
 This mission cannot be played yet.	Denne mission kan ikke spilles endnu.
@@ -3947,7 +4018,6 @@ Food	Mad
 FROM EARTH	Fra Jorden
 Spare parts	Reservedele
 on the lander	på fartøjet
-on the ground	på jorden
 being moved	flyttes
 waits for check-in	venter på registrering
 checked in	registreret
@@ -4204,7 +4274,6 @@ No flight	Ingen flyvning
 Loading on Earth	Lastes på Jorden
 On the way to the Moon	På vej til Månen
 In lunar orbit	I kredsløb om Månen
-Landing	Lander
 Landed, unloading	Landet, losses
 Unloaded	Losset
 Lost	Tabt
@@ -4397,7 +4466,6 @@ Left working	Efterladt i drift
 # of 7 instruments, # seismometers	# af 7 instrumenter, #3 seismometre
 Basin floor soil	Jord fra bassinets bund
 Fine soil beside the lander	Fin jord ved fartøjet
-Dark basalt	Mørk basalt
 Lava that filled the basin later	Lava, der senere fyldte bassinet
 Bright ejecta	Lyst udkast
 Thrown here by a younger impact	Kastet hertil af et yngre nedslag

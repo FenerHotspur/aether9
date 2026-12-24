@@ -1,0 +1,172 @@
+// A9MarsGround.cpp
+
+#include "Drone/A9MarsGround.h"
+
+#include "Camera/PlayerCameraManager.h"
+#include "Components/DirectionalLightComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "GameFramework/PlayerController.h"
+#include "Materials/MaterialInstanceDynamic.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogA9Mars, Log, All);
+
+namespace
+{
+	constexpr double SkyHigh = 6000000.0;      // cm
+	UStaticMesh* MarsMesh(const TCHAR* Name) { return LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Mars/Meshes/%s.%s"), Name, Name), nullptr, LOAD_NoWarn | LOAD_Quiet); }
+}
+
+AA9MarsGround::AA9MarsGround()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+	SetRootComponent(Root);
+	Root->SetMobility(EComponentMobility::Movable);
+}
+
+UStaticMeshComponent* AA9MarsGround::Put(const TCHAR* Name, bool bSolid)
+{
+	UStaticMesh* M = FCString::Strchr(Name, TEXT('/')) ? LoadObject<UStaticMesh>(nullptr, Name) : MarsMesh(Name);
+	if (!M) { UE_LOG(LogA9Mars, Warning, TEXT("[A9] MARS model yok: %s"), Name); return nullptr; }
+	UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+	C->SetStaticMesh(M);
+	C->SetMobility(EComponentMobility::Movable);
+	C->SetCollisionProfileName(bSolid ? TEXT("BlockAll") : TEXT("NoCollision"));
+	C->SetupAttachment(Root);
+	C->RegisterComponent();
+	return C;
+}
+
+bool AA9MarsGround::Begin()
+{
+	SetActorLocation(FVector(0, 0, SkyHigh));
+	Land = Put(TEXT("SM_MR_Arazi"), true);
+	if (!Land) { return false; }
+	for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+	{
+		AActor* A = *It;
+		if (!A || A == this) { continue; }
+		TInlineComponentArray<ULightComponent*> Lights(A);
+		for (ULightComponent* L : Lights) { if (L->IsVisible()) { L->SetVisibility(false); Dark.Add(L); } }
+		if (!A->IsHidden() && A->FindComponentByClass<UMeshComponent>()) { A->SetActorHiddenInGame(true); Hidden.Add(A); }
+	}
+	Land->SetCastShadow(true);
+	Dome = Put(TEXT("/Engine/BasicShapes/Sphere.Sphere"), false);
+	Dome->SetCastShadow(false);
+	Dome->SetWorldScale3D(FVector(60000.0));
+	Dome->SetMaterial(0, LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Mars/Materials/M_MR_Gok.M_MR_Gok")));
+	for (int32 k = 0; k < 2; ++k)
+	{
+		UStaticMeshComponent* D = Put(TEXT("SM_MR_Hortum"), false);
+		if (!D) { continue; }
+		D->SetCastShadow(false);
+		D->SetRelativeScale3D(k ? FVector(9.0, 9.0, 16.0) : FVector(6.0, 6.0, 9.0));
+		Devils.Add(D);
+	}
+
+	// Kayalar: büyük olanlar seyrek (sayı, boyun yaklaşık karesiyle azalır). Yerleri tohumdan gelir, her gelişte aynıdır.
+	FRandomStream R(1976);
+	const TCHAR* Kind[] = { TEXT("SM_MR_Kaya_1"), TEXT("SM_MR_Kaya_2"), TEXT("SM_MR_Kaya_3"), TEXT("SM_MR_Kaya_4"), TEXT("SM_MR_Kaya_5"), TEXT("SM_MR_Kaya_7"), TEXT("SM_MR_Tas_1"), TEXT("SM_MR_Tas_2"), TEXT("SM_MR_Tas_3"), TEXT("SM_MR_Tas_4") };
+	for (int32 k = 0; k < 10; ++k)
+	{
+		UStaticMesh* M = MarsMesh(Kind[k]);
+		if (!M) { continue; }
+		UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this);
+		C->SetStaticMesh(M);
+		C->SetMobility(EComponentMobility::Movable);
+		const bool bBig = k < 6;
+		C->SetCollisionProfileName(bBig ? TEXT("BlockAll") : TEXT("NoCollision"));
+		C->SetCastShadow(true);
+		C->SetCullDistances(bBig ? 60000 : 7000, bBig ? 90000 : 11000);
+		C->SetupAttachment(Root);
+		C->RegisterComponent();
+		TArray<FTransform> All;
+		for (int32 i = 0; i < (bBig ? 110 : 420); ++i)
+		{
+			const double A = R.FRand() * UE_TWO_PI, D = bBig ? 900.0 + 42000.0 * FMath::Pow(R.FRand(), 1.6) : 250.0 + 9000.0 * FMath::Pow(R.FRand(), 0.9);
+			const FVector P = OnGround(FMath::Cos(A) * D, FMath::Sin(A) * D);
+			const double U = FMath::Max(0.02, R.FRand()), Size = bBig ? FMath::Min(2.6, 0.26 / FMath::Sqrt(U)) : FMath::Min(0.30, 0.055 / FMath::Sqrt(U));
+			if (D < 700.0 && Size > 0.12) { continue; }      // kalkış yeri temiz
+			All.Add(FTransform(FRotator(R.FRandRange(-12.f, 12.f), R.FRand() * 360.0, R.FRandRange(-12.f, 12.f)), P - GetActorLocation() + FVector(0, 0, Size * 14.0), FVector(Size, Size, Size * R.FRandRange(0.75f, 1.05f))));
+		}
+		C->AddInstances(All, false);
+		Rocks.Add(C);
+	}
+
+	Lamp = NewObject<UDirectionalLightComponent>(this);
+	Lamp->SetMobility(EComponentMobility::Movable);
+	Lamp->SetupAttachment(Root);
+	Lamp->DynamicShadowDistanceMovableLight = 16000.f;
+	Lamp->DynamicShadowCascades = 3;
+	Lamp->CascadeDistributionExponent = 2.6f;
+	Lamp->LightSourceAngle = 0.35f;
+	Lamp->bAffectsWorld = true;
+	Lamp->RegisterComponent();
+
+	auto Mid = [this](UMeshComponent* C) { if (C) { for (int32 i = 0; i < C->GetNumMaterials(); ++i) { if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(i)) { Mats.Add(D); } } } };
+	Mid(Land); Mid(Dome);
+	for (UStaticMeshComponent* D : Devils) { Mid(D); }
+	for (UInstancedStaticMeshComponent* C : Rocks) { Mid(C); }
+	SetSun(38.0, 60.0, 0.12);
+	Tick(0.f);
+	UE_LOG(LogA9Mars, Display, TEXT("[A9] MARS kuruldu: %d kaya türü, gizlenen %d, kapanan ışık %d"), Rocks.Num(), Hidden.Num(), Dark.Num());
+	return true;
+}
+
+FVector AA9MarsGround::OnGround(double X, double Y) const
+{
+	const FVector A = GetActorLocation() + FVector(X, Y, 90000.0);
+	FHitResult H;
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Mars), true);
+	if (Land && Land->LineTraceComponent(H, A, A - FVector(0, 0, 200000.0), Q)) { return H.ImpactPoint; }
+	return GetActorLocation() + FVector(X, Y, 0.0);
+}
+
+void AA9MarsGround::Light(UMaterialInstanceDynamic* D) const
+{
+	if (!D) { return; }
+	D->SetVectorParameterValue(TEXT("Gun"), FLinearColor(Sun.X, Sun.Y, Sun.Z, 0.f));
+	D->SetScalarParameterValue(TEXT("Toz"), static_cast<float>(Haze));
+}
+
+void AA9MarsGround::SetSun(double Height, double Heading, double InDust)
+{
+	Sun = FRotator(Height, Heading, 0.0).Vector();
+	Haze = FMath::Clamp(InDust, 0.0, 1.0);
+	if (Lamp)
+	{
+		Lamp->SetWorldRotation((-Sun).Rotation());
+		// Mars'ta 590 W/m2, yaklaşık 55.000 lüks; toz eğik yolda daha çok keser.
+		const double Tau = 0.35 + 3.0 * Haze, Air = FMath::Exp(-Tau / FMath::Max(0.08, Sun.Z));
+		Lamp->SetIntensity(static_cast<float>(Sun.Z > -0.01 ? 55000.0 * Air : 0.0));
+		Lamp->SetLightColor(FLinearColor(1.f, FMath::Lerp(0.70f, 0.88f, static_cast<float>(FMath::Clamp(Sun.Z * 2.0, 0.0, 1.0))), FMath::Lerp(0.56f, 0.72f, static_cast<float>(FMath::Clamp(Sun.Z * 2.0, 0.0, 1.0)))));
+	}
+	for (UMaterialInstanceDynamic* D : Mats) { Light(D); }
+}
+
+void AA9MarsGround::Tick(float Dt)
+{
+	Super::Tick(Dt);
+	Clock += Dt;
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (Dome && PC && PC->PlayerCameraManager) { Dome->SetWorldLocation(PC->PlayerCameraManager->GetCameraLocation()); }
+	// Toz hortumları düzlükte yavaşça gezer (saniyede 4-6 m), kendi çevresinde döner.
+	for (int32 k = 0; k < Devils.Num(); ++k)
+	{
+		const double A = Clock * (k ? 0.006 : 0.011) + k * 2.4 + 0.7, D = k ? 92000.0 : 41000.0;
+		Devils[k]->SetWorldLocationAndRotation(OnGround(FMath::Cos(A) * D, FMath::Sin(A) * D), FRotator(0.0, Clock * 70.0, 0.0));
+	}
+}
+
+void AA9MarsGround::EndPlay(const EEndPlayReason::Type Reason)
+{
+	for (const TWeakObjectPtr<AActor>& W : Hidden) { if (AActor* A = W.Get()) { A->SetActorHiddenInGame(false); } }
+	for (const TWeakObjectPtr<ULightComponent>& W : Dark) { if (ULightComponent* L = W.Get()) { L->SetVisibility(true); } }
+	Hidden.Reset();
+	Dark.Reset();
+	Super::EndPlay(Reason);
+}

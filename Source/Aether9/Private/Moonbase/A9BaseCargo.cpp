@@ -1,6 +1,8 @@
 // A9BaseCargo.cpp: kargo aracının inişi (bilgisayar ya da oyuncu), motor tozu, kalkış ve üs panosu
 
 #include "Moonbase/A9BaseSite.h"
+
+#include "Drone/A9DroneFlight.h"
 #include "Operations/A9Calendar.h"
 #include "Operations/A9Operations.h"
 
@@ -642,14 +644,29 @@ void AA9BaseSite::FillPanel()
 		Add(FString::Printf(TEXT("Core tubes: %d"), I.Tubes), B.Parts >= 1.f || I.Works.Cast ? FString::Printf(TEXT("Make %d from a spare part"), A9Geo::TubesPerPart) : FString(TEXT("Needs a spare part")), B.Parts >= 1.f || I.Works.Cast > 0, 330);
 		Head(TEXT("MISSIONS"));
 		for (int32 m = 0; m < A9Geo::MissionCount; ++m) { float Part = 0.f; const FString T = A9Geo::MissionState(B, m, Part); Add(A9Geo::Missions()[m].Name, T, !T.StartsWith(TEXT("After")), 340 + m); }
-		Add(TEXT("Hopper scouts"), TEXT("COMING SOON"), false, 360);
-		const int32 Row = RowParam.IsValidIndex(Pick) ? RowParam[Pick] : -1;
-		if (Row == 360)
+		Head(TEXT("DRONES"));
+		for (int32 k = 0; k < A9Drone::Count; ++k)
 		{
-			S.Add(TEXT("#Hopper scouts"));
-			S.Add(TEXT("Small rocket craft that jump from place to place and look for ice and flat ground where nobody can drive."));
-			S.Add(TEXT("There is no air to fly in, so every jump costs fuel. You choose the place, the angle and the speed."));
-			S.Add(TEXT("This mission cannot be played yet."));
+			const A9Drone::FSpec& X = A9Drone::Fleet()[k];
+			const float Harm = B.Drone.Harm[k];
+			Add(X.bMars && X.bReady ? TEXT("Mars drone, flight simulator") : X.Name, !X.bReady ? FString(TEXT("COMING SOON")) : Harm > 0.4f && !X.bMars ? (B.Parts >= 1.f ? FString(TEXT("Repair with a spare part")) : FString(TEXT("Needs a spare part"))) : FString(TEXT("Fly")), X.bReady && (Harm <= 0.4f || X.bMars || B.Parts >= 1.f), 360 + k);
+		}
+		const int32 Row = RowParam.IsValidIndex(Pick) ? RowParam[Pick] : -1;
+		if (Row >= 360 && Row < 360 + A9Drone::Count)
+		{
+			const A9Drone::FSpec& X = A9Drone::Fleet()[Row - 360];
+			S.Add(FString(TEXT("#")) + X.Name);
+			S.Add(X.What);
+			S.Add(FString::Printf(TEXT("%.1f kg on Earth"), X.Mass));
+			if (X.bReady)
+			{
+				const A9Drone::FAir Thin = X.bMars ? A9Drone::Mars(0.8, FVector::ZeroVector) : A9Drone::FAir();
+				S.Add(FString::Printf(TEXT("About %.0f minutes in the air"), A9Drone::HoverTime(A9Drone::Fresh(X, FVector::ZeroVector), X, Thin) / 60.0));
+				if (X.bMars) { S.Add(TEXT("Nobody has reached Mars yet. This is the simulator the crew trains with.")); }
+				S.Add(TEXT(""));
+				S.Add(FString::Printf(TEXT("Flights %d, pictures %d"), B.Drone.Flights, B.Drone.Shots));
+			}
+			else { S.Add(TEXT("This one cannot be flown yet.")); }
 		}
 		if (Row >= 310 && Row < 310 + I.Sites.Num())
 		{
@@ -662,7 +679,7 @@ void AA9BaseSite::FillPanel()
 			else if (I.Sites[k].Steps & A9Geo::InLab) { const FString Why = A9Geo::CanAnalyse(B, k); S.Add(Why.IsEmpty() ? FString::Printf(TEXT("E: %s, %.0f hours, %.0f kW"), A9Geo::TestName(T), A9Geo::TestHours(T), A9Geo::LabKw) : Why); }
 			else if (!(I.Sites[k].Steps & A9Geo::Core)) { S.Add(I.Track == k ? TEXT("E: forget this destination") : TEXT("E: show the way")); }
 		}
-		else if (Row >= 340) { const FA9GeoMission& M = A9Geo::Missions()[Row - 340]; S.Add(FString(TEXT("#")) + M.Name); S.Add(M.Order); S.Add(FString::Printf(TEXT("Funding %.0f M, science %.0f"), M.Reward, M.Science)); if (Row == 342) { S.Add(TEXT("")); S.Add(TEXT("In real history: Apollo 15 brought home a meteorite grain from this region in 1971. It weighs 3 milligrams.")); } }
+		else if (Row >= 340 && Row < 360) { const FA9GeoMission& M = A9Geo::Missions()[Row - 340]; S.Add(FString(TEXT("#")) + M.Name); S.Add(M.Order); S.Add(FString::Printf(TEXT("Funding %.0f M, science %.0f"), M.Reward, M.Science)); if (Row == 342) { S.Add(TEXT("")); S.Add(TEXT("In real history: Apollo 15 brought home a meteorite grain from this region in 1971. It weighs 3 milligrams.")); } }
 		else
 		{
 			S.Add(TEXT("#Know the ground first"));
@@ -747,6 +764,11 @@ void AA9BaseSite::PanelUse()
 			else if (!(B.Industry.Sites[k].Steps & A9Geo::Core)) { B.Industry.Track = B.Industry.Track == k ? -1 : k; Save(true); }
 		}
 		else if (P == 330 && A9Geo::MakeTubes(B)) { Save(true); }
+		else if (P >= 360 && P < 360 + A9Drone::Count && Board->Rows[Pick].bEnabled)
+		{
+			if (!A9Drone::Fleet()[P - 360].bMars && B.Drone.Harm[P - 360] > 0.4f) { B.Parts -= 1.f; B.Drone.Harm[P - 360] = 0.f; Save(true); }
+			else { OpenDrone(P - 360); return; }
+		}
 		break;
 	case EPanel::Works:
 		if (P == 400) { A9Works::NextOre(B); Save(true); }
