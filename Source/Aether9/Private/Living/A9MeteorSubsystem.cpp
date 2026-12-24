@@ -36,7 +36,7 @@ namespace
 	// Bölüm yeniden yüklenince sayaç sıfırlanmasın diye dünyanın dışında tutulur (oynanan süre, sn).
 	float MeteorWait = -1.f;
 
-	FAutoConsoleCommandWithWorldAndArgs CmdMeteor(TEXT("a9.Meteor"), TEXT("Göktaşı: durum | ay [metre] | yorunge"),
+	FAutoConsoleCommandWithWorldAndArgs CmdMeteor(TEXT("a9.Meteor"), TEXT("Göktaşı: durum | ay [metre] | yorunge | kalkis"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			UA9MeteorSubsystem* M = World ? World->GetSubsystem<UA9MeteorSubsystem>() : nullptr;
@@ -45,6 +45,7 @@ namespace
 			bool bOk = true;
 			if (A == TEXT("ay")) { bOk = M->StrikeMoon(Args.Num() > 1 ? FCString::Atod(*Args[1]) : 0.0); }
 			else if (A == TEXT("yorunge")) { bOk = M->StreakBelow(); }
+			else if (A == TEXT("kalkis")) { bOk = M->StreakAbove(); }
 			UE_LOG(LogA9Meteor, Display, TEXT("[A9] GOKTASI %s: %s"), bOk ? TEXT("tamam") : TEXT("burada olmaz"), *M->DebugText());
 		}));
 }
@@ -232,6 +233,36 @@ bool UA9MeteorSubsystem::StreakBelow()
 	}
 	++Earths;
 	UE_LOG(LogA9Meteor, Display, TEXT("[A9] %s: %.0f km uzakta, %.1f s"), bMoon ? TEXT("Ay yüzeyinde parlama") : TEXT("Atmosferde göktaşı"), SkyA.Size(), Life);
+	return true;
+}
+
+bool UA9MeteorSubsystem::StreakAbove()
+{
+	bool bMoon = false;
+	FQuat F;
+	double Alt = 0.0;
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (Kind != EKind::None || !Allowed() || !InSpace(bMoon, F, Alt) || bMoon || Alt < 2600.0 || Alt > 60000.0 || !PC || !PC->PlayerCameraManager) { return false; }
+	Clear();
+	if (!Build()) { return false; }
+	// Yerel çerçevede kilometre; göz (0,0,0). Yanma yüksekliği 100 km'de başlar, 78 km'de biter: parlak göktaşlarında ölçülen aralık.
+	const FRotator Look = F.UnrotateVector(PC->PlayerCameraManager->GetCameraRotation().Vector()).Rotation();
+	const double Side = FMath::RandBool() ? 1.0 : -1.0;
+	const double Pitch = FMath::Clamp(Look.Pitch + 11.0, 22.0, 62.0);      // ufkun altında ya da tam tepede başlamaz
+	const FVector Ray = FRotator(Pitch, Look.Yaw + Side * 21.0, 0.0).Vector();
+	const FVector A = Ray * ((100.0 - Alt * 0.001) / Ray.Z);
+	// Görüşü boydan boya keser: baktığı yöne dik, hafifçe aşağı.
+	FVector Across = FVector::CrossProduct(FVector::UpVector, FRotator(0.0, Look.Yaw, 0.0).Vector()) * -Side;
+	Across = (Across + FRotator(0.0, Look.Yaw, 0.0).Vector() * FMath::FRandRange(-0.15, 0.35)).GetSafeNormal();
+	const double Path = A.Size() * FMath::FRandRange(0.55, 0.75);
+	SkyA = F.RotateVector(A);
+	SkyB = F.RotateVector(A + Across * Path - FVector(0, 0, 22.0));
+	Age = 0.f;
+	Power = 1.25f;
+	Life = FMath::Clamp(static_cast<float>(Path / FMath::FRandRange(38.0, 58.0)), 1.1f, 2.6f);
+	Kind = EKind::Earth;
+	++Earths;
+	UE_LOG(LogA9Meteor, Display, TEXT("[A9] Kalkışta göktaşı: roket %.1f km, iz %.0f km uzakta, %.0f km uzun, %.1f s"), Alt * 0.001, SkyA.Size(), Path, Life);
 	return true;
 }
 

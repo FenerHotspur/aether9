@@ -23,6 +23,7 @@
 #include "HAL/IConsoleManager.h"
 #include "Living/A9LivingMoon.h"
 #include "Living/A9LunarMemory.h"
+#include "Living/A9MeteorSubsystem.h"
 #include "Mission/A9FlightLog.h"
 #include "Mission/A9LandingGuideSubsystem.h"
 #include "Mission/A9MissionProgram.h"
@@ -714,6 +715,18 @@ void AA9ExpeditionController::TickAscent(float Dt, FLines& Out)
 	const double Left = Sim.Stage == 0 ? Sim.Prop / (Sim.ThrustNow() / (283.0 * FSim::G0)) : 1000.0;
 	if (Left < 8.0) { Warp = 1.0; }
 	Advance(Dt * Warp);
+
+	// Kayan yıldız: bulutların üstünde, şafağın karanlık göğünde tek bir iz. İlk kalkışta kesin, sonrakilerin üçte birinde.
+	if (MeteorAt == 0.0)
+	{
+		static int32 Flown = 0;
+		MeteorAt = Flown++ == 0 || FMath::FRand() < 0.34f ? FMath::FRandRange(5000.0, 13000.0) : -1.0;
+	}
+	if (MeteorAt > 0.0 && Alt > MeteorAt)
+	{
+		UA9MeteorSubsystem* Sky = GetWorld()->GetSubsystem<UA9MeteorSubsystem>();
+		if (Alt > 45000.0 || (Sky && Sky->StreakAbove())) { MeteorAt = -1.0; }
+	}
 
 	if (PhaseTime > 9.f && !bIgnitionSaid) { bIgnitionSaid = true; Say(TEXT("EX_Tower")); }
 	if (Step == 0 && Alt > 6500.0) { Step = 1; Say(TEXT("EX_MaxQ")); }

@@ -3,7 +3,7 @@
 // yalnız zemin bir süre sonra çok hafif titrer. Dünya yörüngesinde ise aşağıda, hava içinde yanan bir çizgi görünür.
 // Oyuncuya ve yapılara asla çarpmaz (en az 1,8 km). Sıklık gerçekten fazladır; oyun için seçilmiştir.
 //
-// Konsol: a9.Meteor durum | ay [metre] | yorunge      a9.MeteorDk <dakika> (0 = kapalı)
+// Konsol: a9.Meteor durum | ay [metre] | yorunge | kalkis      a9.MeteorDk <dakika> (0 = kapalı)
 #pragma once
 
 #include "CoreMinimal.h"
@@ -28,6 +28,8 @@ public:
 	/** Şimdi bir tane düşür. DistanceM <= 0: rastgele. false = burada olmaz (menü, film, uzay). */
 	bool StrikeMoon(double DistanceM = 0.0);
 	bool StreakBelow();
+	/** Kalkışta, bulutların üstünde: başın üstünde, 95 km'de yanan tek bir iz. Bakılan göğün kıyısından geçer; ses gelmez (hava yolu en az beş dakika). */
+	bool StreakAbove();
 	FString DebugText() const;
 
 private:
