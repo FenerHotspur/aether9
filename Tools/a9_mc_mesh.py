@@ -64,7 +64,7 @@ class G:
             for w in q[::-1]: l.data[i].uv=w;i+=1
         o=bpy.data.objects.new(ad,me);bpy.context.collection.objects.link(o)
         import bmesh
-        bm=bmesh.new();bm.from_mesh(me);bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.004);bmesh.ops.dissolve_degenerate(bm,edges=bm.edges,dist=.002)
+        bm=bmesh.new();bm.from_mesh(me);bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.004);bmesh.ops.dissolve_degenerate(bm,edges=bm.edges,dist=.002);bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
         for f in bm.faces: f.smooth=True
         for e in bm.edges: e.smooth=not(len(e.link_faces)!=2 or e.calc_face_angle(0)>math.radians(24))
         bm.to_mesh(me);bm.free();return o
@@ -260,13 +260,13 @@ koltuk(-42);koltuk(42)
 # ---------------------------------------------------------------- baş üstü paneli 190 x 60, sigortalar, yan paneller, telsiz
 OC=V((36,0,166));OE=math.radians(20);OU=V((math.cos(OE),0,-math.sin(OE)));ON=V((-math.sin(OE),0,-math.cos(OE)))
 def op(a,b,o=0.): return OC+V((0,1,0))*a+OU*b+ON*o                      # b: ileri; pano tersten okunur: yazının üstü ileride
-W2,H2=150.,48.;n1,n2=24,8;ouv=lambda a,b:px((a/W2+.5)*1216,YK['OY']+(.5-b/H2)*384)
+W2,H2=150.,48.;n1,n2=24,8;ouv=lambda a,b:px((a/W2+.5)*1216,YK['OY']+(.5+b/H2)*384)   # başın üstünde: yazının üstü geriye bakar
 for i_ in range(n1):
     for j in range(n2): q=[(-W2/2+W2*i_/n1,-H2/2+H2*j/n2),(-W2/2+W2*(i_+1)/n1,-H2/2+H2*j/n2),(-W2/2+W2*(i_+1)/n1,-H2/2+H2*(j+1)/n2),(-W2/2+W2*i_/n1,-H2/2+H2*(j+1)/n2)];g.yuz([op(*p,3) for p in q],[ouv(*p) for p in q])
 for s_ in(-1,1): g.yuz([op(s_*W2/2,-H2/2,3),op(s_*W2/2,H2/2,3),op(s_*W2/2,H2/2,-6),op(s_*W2/2,-H2/2,-6)],'BOYA');g.yuz([op(-W2/2,s_*H2/2,3),op(W2/2,s_*H2/2,3),op(W2/2,s_*H2/2,-6),op(-W2/2,s_*H2/2,-6)],'BOYA')
 for k in range(7):
     for r_ in range(2):
-        for q in range(3): a=((8+k*26+3+q*8)/190.-.5)*W2;b=(.5-(30/384.+(11+r_*24)*6.4/384.))*H2;salter(op(a,b,3),ON,OU,True,k in(3,4))
+        for q in range(3): a=((8+k*26+3+q*8)/190.-.5)*W2;b=-(.5-(30/384.+(11+r_*24)*6.4/384.))*H2;salter(op(a,b,3),ON,-OU,True,k in(3,4))
 for a in(-73,-25,25,73): [civata(g,op(a,b,3),ON,.8) for b in(-22,22)]
 def yan(s_):                                               # yan konsol: camın altında eğik yüz + üst tabla
     y=s_;P=lambda x,b,o=0.:V((x,y*(131-b*.42),62+b*.62))+V((0,-y*.83,.56))*o;x0,x1=52-0,-34;X0=0 if s_<0 else 740
