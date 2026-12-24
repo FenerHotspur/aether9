@@ -47,6 +47,7 @@ namespace
 	const TCHAR* ExRoot = TEXT("/Game/Aether9/Expedition/");
 	const TCHAR* EdMesh = TEXT("/Game/Aether9/EarthSide/Meshes/");
 	TAutoConsoleVariable<float> CVarVistaKm(TEXT("a9.VistaKm"), 0.f, TEXT("Test: yörünge altındaki yeri kaydırır (km, Kennedy'den doğuya 0..40030)."));
+	TAutoConsoleVariable<float> CVarMood(TEXT("a9.DunyaHava"), -1.f, TEXT("Dünya'nın havası: -1 kendiliğinden değişir, 0 açık (onaylı görünüm), 1 fırtınalı."));
 	constexpr double DeckM = 28.8;              // roketin tabanı, saha sıfırından
 	/** Yenilenen araç modelleri (Tools/a9_av_mesh.py). 1 = karşılaştırma için eski modeller. */
 	TAutoConsoleVariable<int32> CVarBlur(TEXT("a9.HareketBulanik"), 1, TEXT("Dış uçuş kamerasında hareket bulanıklığı: 0 kapalı, 1 az, 2 çok."));
@@ -60,6 +61,15 @@ namespace
 	FString Asset(const FString& Path) { return Path + TEXT(".") + FPaths::GetBaseFilename(Path); }
 	double Dip(double AltM, double R) { return FMath::RadiansToDegrees(FMath::Acos(R / (R + FMath::Max(AltM, 1.0)))); }
 	FVector Inertial(const FA9Vec2& V) { return FVector(V.X, V.Y, 0.0); }
+}
+
+/** Dünya'nın havası: açık (onaylı görünüm) ile fırtınalı arasında yaklaşık beş saatte bir yumuşakça gidip gelir. a9.DunyaHava ile sabitlenir. */
+float A9EarthMood(double Seconds)
+{
+	static const double Start = FMath::FRand() * 3.0;
+	if (CVarMood.GetValueOnGameThread() >= 0.f) { return FMath::Min(CVarMood.GetValueOnGameThread(), 1.f); }
+	const double Wave = 0.5 - 0.5 * FMath::Cos((Seconds / 17600.0 + Start) * UE_TWO_PI);
+	return static_cast<float>(FMath::SmoothStep(0.35, 1.0, Wave));
 }
 
 AA9ExpeditionController::AA9ExpeditionController()
@@ -761,6 +771,7 @@ void AA9ExpeditionController::TickSky(float Dt)
 	SetParam(TEXT("BasisX"), FLinearColor(X.X, X.Y, X.Z)); SetParam(TEXT("BasisY"), FLinearColor(Y.X, Y.Y, Y.Z)); SetParam(TEXT("BasisZ"), FLinearColor(Z.X, Z.Y, Z.Z));
 	const FVector SunE = E.UnrotateVector(L.RotateVector(SunL));
 	SetParam(TEXT("SunDir"), FLinearColor(SunE.X, SunE.Y, SunE.Z));
+	SetParam(TEXT("DunyaHava"), A9EarthMood(Sim.Time));
 	TickDawn();
 
 	// Ay: gerçek açısal büyüklük ve yön.

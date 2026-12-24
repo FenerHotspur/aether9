@@ -48,7 +48,7 @@ def _():
           'srgb':g('srgb'),'yesil_cevir':g('flip_green_channel'),'sikistirma':str(g('compression_settings')).split('.')[-1].split(':')[0],'adres':str(g('address_x')).split('.')[-1].split(':')[0],'akis':not g('never_stream'),'pot':str(g('power_of_two_mode')),'sonuc':'OK' if not sapma else 'SAPMA '+','.join(sapma)})
 def tx(n): return eal.load_asset(G+'Textures/'+klasor(n)+'/'+n)
 # ------------------------------------------------ parametre koleksiyonu
-SK={'AltKm':100,'RangeKm':0,'Clock':0,'Nit':17000,'Plasma':0,'Cockpit':0,'SplashTime':-1,'Downwash':0,'Dark':0,'Kara':0,'Safak':0,'AlevGuc':0,'Buzlu':0,'Yagis':0,'Karli':0}
+SK={'AltKm':100,'RangeKm':0,'Clock':0,'Nit':17000,'Plasma':0,'Cockpit':0,'SplashTime':-1,'Downwash':0,'Dark':0,'Kara':0,'Safak':0,'AlevGuc':0,'Buzlu':0,'Yagis':0,'Karli':0,'DunyaHava':0}
 VK={'BasisX':(1,0,0),'BasisY':(0,1,0),'BasisZ':(0,0,1),'SunDir':(-.8,-.56,.2),'WakeDir':(0,0,1),'Saha':(0,0,0),'Alev':(0,0,0)}
 @adim('Parametre koleksiyonu')
 def _():
@@ -107,6 +107,12 @@ BL=unreal.BlendMode;SM=unreal.MaterialShadingModel
 SKY='float3(.50,.61,.74)'
 # ------------------------------------------------ gokyuzu kubbesi
 def dogrusal(e): e.set_editor_property('sampler_type',unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR);return e
+def _bulut():                                                            # sahibin Dünya paketinden bulut haritası (dikişi onarıldı)
+    t=unreal.AssetImportTask()
+    for k,v in dict(filename=P+'Kaynak_Varliklar/Dunya/Paket/T_A9_DunyaBulut.png',destination_path='/Game/Aether9/Expedition/Vista',destination_name='T_A9_DunyaBulut',automated=True,replace_existing=True,save=False).items(): t.set_editor_property(k,v)
+    at.import_asset_tasks([t]);x=eal.load_asset('/Game/Aether9/Expedition/Vista/T_A9_DunyaBulut')
+    for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_GRAYSCALE,max_texture_size=2048,address_x=unreal.TextureAddress.TA_WRAP,address_y=unreal.TextureAddress.TA_CLAMP).items(): x.set_editor_property(k,v)
+    eal.save_loaded_asset(x);return x
 @adim('M_ER_AtmosphereDome')
 def _():
     m=Mat('M_ER_AtmosphereDome','Materials/Master',shading_model=SM.MSM_UNLIT,two_sided=True)
@@ -177,7 +183,11 @@ if(!hit){
  if(vi>0.){float ax=atan2(n.x,n.z)*R+org.x,cr=asin(clamp(n.y,-1.,1.))*R;float X=frac(ax/40030.)*4.;float qi=floor(X);
   if(abs(qi-Q0)<.5||abs(qi-Q1)<.5){
    bool iki=abs(qi-Q0)>=.5;float2 vu=float2(X-qi,cr/4913.+.5);float fp=G.z*.00085/sqrt(max(gz,.05));float ml=clamp(log2(fp/1.22),0.,7.);
-#define VS(q,l) (iki?V1.SampleLevel(V1Sampler,q,l):V0.SampleLevel(V0Sampler,q,l)).rgb
+   // Dünya'nın havası: 0 = onaylı görünüm (hiç dokunmaz). 1'e doğru sahibin bulut haritası bölge bölge kapanır, fırtına olur.
+   float mo=DunyaHava.x>.001?DunyaHava.x*smoothstep(.22,.62,f.vn(float3(ax/3100.,cr/2600.,Clock.x*.002+3.))):0.;
+#define VH(q) (Bulut.SampleLevel(BulutSampler,float2(frac((qi+q.x)*.25+Clock.x*.000012),(q.y-.5)*.24547+.5),max(ml-3.,0.)).r+(Iz.SampleLevel(IzSampler,q*float2(19.546,9.596),max(ml,1.)).r-.5)*.34)
+#define VB(q,l) (iki?V1.SampleLevel(V1Sampler,q,l):V0.SampleLevel(V0Sampler,q,l)).rgb
+#define VS(q,l) (mo>.001?lerp(VB(q,l),float3(.80,.83,.87)*(.50+.55*saturate(VH(q))),smoothstep(.66-.50*mo,1.00-.42*mo,VH(q))*.97):VB(q,l))
    float3 v=VS(vu,ml);float t=min(v.r,min(v.g,v.b));float ns=dot(n,sun);float sz=max(ns,.16);float2 sh=float2(dot(sun,normalize(float3(n.z,0.,-n.x))),sun.y)/sz;float2 km=float2(1./10007.5,1./4913.);
    float3 vp=VS(vu+sh*2.4*km,ml),vq=VS(vu+sh*7.5*km,ml);float t1=min(vp.r,min(vp.g,vp.b)),t2=min(vq.r,min(vq.g,vq.b));
    float bu=smoothstep(.13,.50,t);
@@ -206,8 +216,8 @@ if(inside>.5&&Plasma.x>.01){
  float fl=.82+.18*sin(T*23.)*sin(T*37.);float p=Plasma.x*fl;
  col+=p*(float3(1.,.36,.13)*(.14+.42*ra+.22*n1)+st*lerp(float3(1.,.40,.14),float3(1.,.80,.66),n2*n2)*2.4+float3(1.,.78,.55)*exp(-ra*8.)*.5);
 }
-return max(col,0.)*Nit.x;''',V=m.n('CameraVectorWS'),mp=('AltKm','RangeKm','Clock','Nit','Plasma','Cockpit','Dark','Kara','Safak','Yagis','BasisX','BasisY','BasisZ','SunDir','WakeDir'),
-     Storm=m.tp('Storm',tx('T_ER_StormDeck_Dikissiz')),Atmos=m.tp('Atmos',tx('T_ER_Atmosfer_Dikissiz')),Ocean=m.tp('Ocean',tx('T_ER_OceanSurface_Dikissiz_Albedo')),Earth=m.tp('Earth',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Yuzey')),EarthM=dogrusal(m.tp('EarthM',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Maske'))),Flame=m.tp('Flame',tx('A9_REENTRY_PlasmaPlume_Alpha_01')),V0=m.tp('Vista0',tx('T_ER_StormDeck_Dikissiz')),V1=m.tp('Vista1',tx('T_ER_StormDeck_Dikissiz')),Q0=m.sp('Ceyrek0',-9.),Q1=m.sp('Ceyrek1',-9.),Iz=m.tp('VistaIz',eal.load_asset('/Game/Aether9/Expedition/Vista/T_A9_VistaIz'),msk=True),Gece=m.n('TextureObjectParameter',parameter_name='VistaGece',texture=eal.load_asset('/Game/Aether9/Expedition/Vista/T_A9_VistaGece'),sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE))
+return max(col,0.)*Nit.x;''',V=m.n('CameraVectorWS'),mp=('AltKm','RangeKm','Clock','Nit','Plasma','Cockpit','Dark','Kara','Safak','Yagis','DunyaHava','BasisX','BasisY','BasisZ','SunDir','WakeDir'),
+     Storm=m.tp('Storm',tx('T_ER_StormDeck_Dikissiz')),Atmos=m.tp('Atmos',tx('T_ER_Atmosfer_Dikissiz')),Ocean=m.tp('Ocean',tx('T_ER_OceanSurface_Dikissiz_Albedo')),Earth=m.tp('Earth',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Yuzey')),EarthM=dogrusal(m.tp('EarthM',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Maske'))),Flame=m.tp('Flame',tx('A9_REENTRY_PlasmaPlume_Alpha_01')),V0=m.tp('Vista0',tx('T_ER_StormDeck_Dikissiz')),V1=m.tp('Vista1',tx('T_ER_StormDeck_Dikissiz')),Q0=m.sp('Ceyrek0',-9.),Q1=m.sp('Ceyrek1',-9.),Iz=m.tp('VistaIz',eal.load_asset('/Game/Aether9/Expedition/Vista/T_A9_VistaIz'),msk=True),Bulut=m.n('TextureObjectParameter',parameter_name='DunyaBulut',texture=_bulut(),sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE),Gece=m.n('TextureObjectParameter',parameter_name='VistaGece',texture=eal.load_asset('/Game/Aether9/Expedition/Vista/T_A9_VistaGece'),sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE))
     m.cik(c,'MP_EMISSIVE_COLOR');m.bit()
 # ------------------------------------------------ okyanus
 DALGA='''float fd=exp(-length(P.xy)/90000.);float t=Clock.x;'''

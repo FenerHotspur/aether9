@@ -32,6 +32,8 @@ class UMaterialInstanceDynamic;
 class UMaterialParameterCollection;
 class UStaticMeshComponent;
 
+float A9EarthMood(double Seconds);
+
 UCLASS()
 class AETHER9_API AA9ExpeditionController : public AActor
 {
