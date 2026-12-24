@@ -181,12 +181,21 @@ def salter(p,n,up,on=True,kafes=False):
     p,n,up=V(p),V(n).normalized(),V(up).normalized();g.don(p,n,[(0,.95),(.5,.9),(.6,.55),(.9,.5),(.9,0)],'ALUM',12);d=(n+up*(.55 if on else -.55)).normalized();g.don(p+n*.7,d,[(0,.22),(1.7,.33),(2.1,.28),(2.2,0)],'ALU',8)
     if kafes: w=n.cross(up);[g.boru([p+w*1.7*q+up*2.2,p+w*1.7*q+up*2.2+n*2.4,p+w*1.7*q-up*2.2+n*2.4,p+w*1.7*q-up*2.2],.24,'ALUM',6) for q in(-1,1)]
 for a in(6,10,14): dugme(pn(a,9.5),PN,1.2)
-for a in(84,92,100): salter(pn(a,34),PN,PU,True,True);salter(pn(a,24),PN,PU,True,True)
+for a in(84,92,100): salter(pn(a,36),PN,PU,True,True)
 # yardımcı pilot tarafı: isim plakası, küçük bölme
 HXX=YK['HX'];y=YK['SY'];rm=M.Rotation(EGIM,4,'Y').to_3x3()
 def plaka(c,n,up,w,h,x,yy,pw,ph,kal=.35):
     c,n,up=V(c),V(n).normalized(),V(up).normalized();s_=n.cross(up);P=[c-s_*w/2-up*h/2+n*kal,c+s_*w/2-up*h/2+n*kal,c+s_*w/2+up*h/2+n*kal,c-s_*w/2+up*h/2+n*kal];g.yuz(P,[px(x,yy+ph),px(x+pw,yy+ph),px(x+pw,yy),px(x,yy)])
     for q in range(4): a,b=P[q],P[(q+1)%4];g.yuz([b,a,a-n*kal,b-n*kal],'ALUM')
+# şalter sıraları (yazıları dokuda): her şalterin tel koruması, her sıranın iki ucunda tutamak kolu
+for ad_,a0,b_,L_,ar_ in YK['SIRA']:
+    for k,_ in enumerate(L_): salter(pn(a0+k*ar_,b_),PN,PU,(k*7+len(ad_))%5!=0,True)
+# çerçeve kolları: referans 02'deki gibi panelin çevresinde koruma çubukları
+for a,b0,b1 in((-109.5,8,44),(-60.2,3,8.5),(-23.8,3,8.5),(80.6,14,42)): tutamak(pn(a,b0),pn(a,b1),PN,.75,4.2,'ALU')
+# döner seçiciler
+def secici(p,n,up,aci=0.,r=1.7):
+    p,n,up=V(p),V(n).normalized(),V(up).normalized();g.don(p,n,[(0,r*1.25),(.4,r*1.25),(.5,r),(2.2,r*.86),(2.4,r*.6),(2.4,0)],'SIYAH',18);d=(up*math.cos(aci)+n.cross(up)*math.sin(aci));g.kutu(p+n*2.6+d*r*.35,(.5,.5,r*1.3),'BEYAZ',M((n,n.cross(d),d)).transposed(),.1)
+for a,b,q in((86,18.5,-.6),(94,18.5,.5),(102-1.5,18.5,1.2),(88,28.5,0.),(98,28.5,-1.)): secici(pn(a,b),PN,PU,q)
 # güneşlik
 SG=[(-104,72),(-98,82),(-34,102),(34,102),(98,82),(104,72)]
 T=lambda y,x0,z:[V((x0,y,z))]
@@ -295,6 +304,26 @@ g.kutu((-108,58,92),(16,82,110),'ALUM',None,1.5)
 for z in(56,92,128): g.kutu((-99,58,z),(2,74,32),'BOYA',None,.8);tutamak((-98,50,z),(-98,66,z),(1,0,0),.8,3)
 for y_ in(34,82): g.kutu((-97.4,y_,92),(.6,5,108),'KAYIS',None,.2)
 for y_ in(-1,1): g.boru([(-20,y_*70,178),(-20,y_*66,170),(-12,y_*62,166)],.8,'ALUK',8);g.don((-12,y_*62,166),(.6,-y_*.2,-.8),[(-2,0),(-2,2.2),(3,3),(3.2,2.7),(2.6,0)],'KOYU',16)
+# ---------------------------------------------------------------- yaşanmışlık: kapitone duvar, sarmal kablolar, el feneri, not tahtası, kalem ipi, boru ve kablo demetleri
+def kapitone(x0,x1,y,z0,z1,nx,nz):                        # dikişli yastıklar, kenarında bant
+    dx,dz=(x1-x0)/nx,(z1-z0)/nz
+    for i in range(nx):
+        for j in range(nz): g.yastik((x0+dx*(i+.5),y,z0+dz*(j+.5)),(abs(dx)*1.03,5.5,abs(dz)*1.03),'KAPITONE',None,2.5,2.2)
+for s_ in(-1,1): kapitone(-112,-30,s_*131,72,136,5,4)
+def sarmal(a,b,sark,tur=26,r=1.0,k=.28,u='SIYAH'):          # iki uca asılı spiral kordon
+    a,b=V(a),V(b);P=[]
+    for i in range(tur*8+1): t=i/(tur*8);c=a.lerp(b,t)-V((0,0,sark*4*t*(1-t)));e=(b-a).normalized();n1=e.cross(V((0,0,1))).normalized();n2=e.cross(n1);w=2*pi*tur*t;P.append(c+(n1*math.cos(w)+n2*math.sin(w))*r)
+    g.boru(P,k,u,5)
+sarmal((14,-58,158),(30,-20,158),16);sarmal((14,62,158),(34,24,158),12,20);sarmal((-20,-128,100),(16,-122,80),10,18,.8,.24)
+g.boru([(30,-20,160),(30,-20,150)],1.5,'SIYAH',10);g.boru([(34,24,160),(34,24,152)],1.5,'SIYAH',10)
+for k,(u,r) in enumerate((('KAYIS',.8),('SIYAH',.7),('ALUK',1.1),('SARI',.5),('SIYAH',.9))): g.boru([(-112,-108+k*3.2,170-k*.3),(-60,-108+k*3.2,171),(-10,-100+k*3.2,169),(24,-92+k*2.6,163),(40,-84+k*2.4,161)],r,u,7)
+for x in(-90,-50,-14): g.kutu((x,-102,171),(3,20,2.6),'KAYIS')
+# not tahtası: sol dizin yanında, kıskaçlı; kâğıtta gerçek iniş listesi (dokuda)
+NT=V((36,-70,72));nm=M.Rotation(math.radians(-28),4,'Y').to_3x3();g.kutu(NT,(24,17,.8),'ALUK',nm,.3);g.kutu(NT+nm@V((-10.6,0,.9)),(2.4,9,1.2),'ALU',nm,.3)
+HX_,HY_=YK['LISTE'];h=[NT+nm@V((x,y,.55)) for x,y in((-9.6,-7.6),(-9.6,7.6),(11,7.6),(11,-7.6))];g.yuz([h[0],h[1],h[2],h[3]],[px(HX_,HY_+200),px(HX_+150,HY_+200),px(HX_+150,HY_),px(HX_,HY_)])
+g.boru([NT+nm@V((-10,7,1.4)),NT+nm@V((-4,11,-2)),NT+nm@V((3,10,1.2))],.12,'BEYAZ',4);g.sil(NT+nm@V((3,10,1.2)),NT+nm@V((9,8.6,1.4)),.42,'SARI',8)
+# panel aydınlatma lambası: güneşliğin altında ince kutu
+g.kutu((71,0,104.6),(3,196,1.2),'ALU',None,.3)
 sabit=g.yaz('SM_MC_Kokpit')
 # ---------------------------------------------------------------- hareketliler (pivot kendi ekseninde)
 def tek(ad,f): h=G();f(h);return h.yaz(ad)

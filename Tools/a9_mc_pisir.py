@@ -9,6 +9,9 @@ w=bpy.data.worlds.new('g');S.world=w;w.use_nodes=True;t=w.node_tree;t.nodes.clea
 t.links.new(c.outputs['Generated'],q.inputs[0]);t.links.new(q.outputs[2],mm.inputs[0]);t.links.new(mm.outputs[0],r.inputs[0]);t.links.new(r.outputs[0],b.inputs[0]);t.links.new(b.outputs[0],o.inputs[0])
 e=r.color_ramp.elements;e[0].position=.46;e[0].color=(.30,.155,.08,1);e[1].position=.52;e[1].color=(.95,.70,.47,1);b.inputs[1].default_value=1.
 cam.hide_render=True;ek.hide_render=True;[setattr(x,'hide_render',True) for x in HEP[3:]]
+# kabin lambaları: panel aydınlatması (güneşliğin altı), konsol ve arka kabin lambası. Gerçek araçta da ışık bunlardan gelir.
+def alan(yer,hedef,w,h,guc,renk): L=bpy.data.lights.new('L','AREA');L.shape='RECTANGLE';L.size=w;L.size_y=h;L.energy=guc;L.color=renk;o=bpy.data.objects.new('L',L);S.collection.objects.link(o);o.location=yer;o.rotation_euler=(V(hedef)-V(yer)).to_track_quat('-Z','X').to_euler()
+alan((63,0,100.4),(68,0,72),190,2,9000,(1,.86,.68));[alan((20,y,163),(10,y,60),16,16,5200,(1,.88,.72)) for y in(-46,46)];alan((-70,0,176),(-70,0,0),60,30,9000,(1,.90,.78))
 if mod in('pisir','hepsi'):
     for x in HEP: 
         bpy.ops.object.select_all(action='DESELECT');x.select_set(True);bpy.context.view_layer.objects.active=x

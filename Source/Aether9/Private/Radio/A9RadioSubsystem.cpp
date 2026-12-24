@@ -2,6 +2,8 @@
 
 #include "Radio/A9RadioSubsystem.h"
 
+#include "Presentation/A9PresentationSubsystem.h"
+
 #include "Operations/A9Operations.h"
 #include "Components/AudioComponent.h"
 #include "EarthReturn/A9EarthReturnController.h"
@@ -469,6 +471,7 @@ void UA9RadioSubsystem::Tick(float)
 	const UA9LandingGuideSubsystem* G = W->GetSubsystem<UA9LandingGuideSubsystem>();
 	float Want = 1.f;
 	if (G && G->IsRadioTalking()) { Want = 0.28f; }
+	if (UA9PresentationSubsystem::IsSounding(this)) { Want = FMath::Min(Want, 0.12f); }      // önemli anın imzası duyulsun
 	if (bDuck && bFlying)
 	{
 		const AA9ExpeditionController* X = AA9ExpeditionController::Find(W);

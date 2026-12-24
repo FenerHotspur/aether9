@@ -16,6 +16,8 @@ namespace
 	int32 GStep = 1;
 	float GForced = 0.f;
 
+	TAutoConsoleVariable<int32> CVarAdaptive(TEXT("a9.Uyarlanir"), 0, TEXT("Uyarlanır çözünürlük: 1 = ağır sahnede iç çözünürlük düşer (hedef 50 kare), 0 = sabit."));
+
 	IConsoleVariable* Find(const TCHAR* Key) { return IConsoleManager::Get().FindConsoleVariable(Key, false); }
 
 	void Put(const TCHAR* Key, float Value)
@@ -96,7 +98,40 @@ void A9Upscale::Apply(int32 QualityStep)
 	}
 	// En son: eklenti açılıp kapanırken bu değeri kendisi de yazar.
 	Put(TEXT("r.ScreenPercentage"), GForced > 0.f ? GForced : PercentFor(Mode, GStep));
+	Refresh();
 	UE_LOG(LogA9Upscale, Display, TEXT("[A9] %s"), *Describe());
+}
+
+int32 A9Upscale::StepForMemory(double DedicatedGB, bool bIntegrated)
+{
+	// Yalnız Medium (4 GB, RX 560X) ölçüldü. Diğer basamaklar bellek sığmasına göre temkinli başlangıçtır, hız sözü değildir.
+	if (bIntegrated || DedicatedGB < 3.5) { return 0; }
+	return DedicatedGB < 7.5 ? 1 : (DedicatedGB < 11.5 ? 2 : 3);
+}
+
+int32 A9Upscale::SuggestStep()
+{
+	FTextureMemoryStats M;
+	RHIGetTextureMemoryStats(M);
+	if (M.DedicatedVideoMemory <= 0) { return 1; }      // bilinmiyor: ölçülmüş ayar
+	const double GB = static_cast<double>(M.DedicatedVideoMemory) / (1024.0 * 1024.0 * 1024.0);
+	const int32 Step = StepForMemory(GB, GRHIDeviceIsIntegrated);
+	UE_LOG(LogA9Upscale, Display, TEXT("[A9] Kart tanındı: %s, %.1f GB, tümleşik %d -> düzey %d"), *GRHIAdapterName, GB, GRHIDeviceIsIntegrated ? 1 : 0, Step);
+	return Step;
+}
+
+void A9Upscale::Refresh()
+{
+	// FSR kendi oranını ister; ölçümde yüzde elle verilmiştir. İkisinde de sabit kalır.
+	const bool bOn = CVarAdaptive.GetValueOnGameThread() != 0 && Active() != EMode::FSR && GForced <= 0.f;
+	const float Top = PercentFor(Active(), GStep);
+	if (bOn)
+	{
+		Put(TEXT("r.DynamicRes.MaxScreenPercentage"), Top);
+		Put(TEXT("r.DynamicRes.MinScreenPercentage"), FMath::Max(Top * 0.7f, 50.f));
+		Put(TEXT("r.DynamicRes.FrameTimeBudget"), 20.f);
+	}
+	PutInt(TEXT("r.DynamicRes.OperationMode"), bOn ? 2 : 0);
 }
 
 void A9Upscale::ForcePercent(float Percent) { GForced = Percent <= 0.f ? 0.f : FMath::Clamp(Percent, 33.f, 200.f); }
@@ -107,9 +142,9 @@ FString A9Upscale::Describe()
 	const IConsoleVariable* F = Find(TEXT("r.FidelityFX.FSR.Enabled"));
 	const IConsoleVariable* G = Find(TEXT("r.FidelityFX.FI.Enabled"));
 	const IConsoleVariable* M = Find(TEXT("r.AntiAliasingMethod"));
-	return FString::Printf(TEXT("ölçekleyici: seçilen %s, çalışan %s, iç çözünürlük %%%.0f | yöntem %d | FSR eklentisi %s, ayarı %d | kare üretimi %d | kart %s (%04X:%04X), sürücü %s"),
+	return FString::Printf(TEXT("ölçekleyici: seçilen %s, çalışan %s, iç çözünürlük %%%.0f | yöntem %d | FSR eklentisi %s, ayarı %d | kare üretimi %d | kart %s (%04X:%04X), sürücü %s | uyarlanır %d (motor destekliyor %d)"),
 		Name(GWanted), Name(Active()), P ? P->GetFloat() : 0.f, M ? M->GetInt() : -1, IsFsrAvailable() ? TEXT("var") : TEXT("yok"),
-		F ? F->GetInt() : -1, G ? G->GetInt() : -1, *GRHIAdapterName, GRHIVendorId, GRHIDeviceId, *GRHIAdapterUserDriverVersion);
+		F ? F->GetInt() : -1, G ? G->GetInt() : -1, *GRHIAdapterName, GRHIVendorId, GRHIDeviceId, *GRHIAdapterUserDriverVersion, CVarAdaptive.GetValueOnGameThread(), GRHISupportsDynamicResolution ? 1 : 0);
 }
 
 static FAutoConsoleCommand GA9UpscaleCmd(

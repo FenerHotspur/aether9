@@ -46,6 +46,8 @@ public:
 	const A9MarsLanding::FState& State() const { return S; }
 	A9MarsLanding::EEnd End() const { return Over; }
 	double Height() const { return S.P.Z - Floor; }
+	/** Müzik için gerginlik, 0..1: yere yaklaştıkça ve depo boşaldıkça artar. */
+	float Tension() const;
 	double SlopeHere() const { return Slope; }
 	double Miss() const { return FVector::Dist2D(S.P, S.Target); }
 	double Down() const { return HitDown; }

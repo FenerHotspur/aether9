@@ -12,6 +12,7 @@ Bu bölüm aşağıdaki iki taramanın üstündedir. **Görüldü** = çalışan
 |---|---|---|---|
 | 49 | Demo v32 | Paket ve ölçüm betikleri | Derleme, paket, dokuz ölçüm, paketli test |
 | 50 | Mars'a motorlu iniş (MHLV) | Oyunda görüldü: otomatik iniş işarete 0,2 m, sert inişte gemi kaybı | Giriş, ısı kalkanı, frenleme aşamaları; aracın içi |
+| 68 | Mars kalkış aracı (karar 24 Aralık: ARES yalnız iner, ayrı araç önden gidip bekler) | Tasarım temeli `ITV01_RESEARCH.md` | Model, yüzeyde oksijen dolumu, kalkış fiziği, ITV-01 ile buluşma; araç hazır değilken inişe izin verilmemesi |
 | 52 | Drone sistemi | Sekiz araçtan ikisi uçuyor (Ay iticili, Mars pervaneli), dört kamera, rota, sinyal | Altı araç; hangar, şarj, bakım; görüntü içinde görüntü; ekip konuşması; itici tozu; harita |
 | 53 | SCI-02 laboratuvarı | Altı deney, teleskop, sera görüldü | Işık ve duvar düzeltmelerinin görülmesi; jeoloji masası |
 | 54 | Gemi yan odaları | Dört oda görüldü | Daire biçimli salon; dışarıdan görünüş; ITV kütle tablosu; konsol aralarındaki gri üçgenler |

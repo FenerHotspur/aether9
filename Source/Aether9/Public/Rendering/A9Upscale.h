@@ -24,4 +24,10 @@ namespace A9Upscale
 	/** Ölçüm için: 0 = kalite düzeyinin yüzdesi. */
 	AETHER9_API void ForcePercent(float Percent);
 	AETHER9_API FString Describe();
+
+	/** Ekran kartının kendi belleğine göre başlangıç düzeyi (0-3). Yalnız ilk açılışta kullanılır. */
+	AETHER9_API int32 StepForMemory(double DedicatedGB, bool bIntegrated);
+	AETHER9_API int32 SuggestStep();
+	/** Uyarlanır çözünürlük (a9.Uyarlanir): motorun kendi dinamik çözünürlüğü; düzeyin yüzdesi üst sınırdır. */
+	AETHER9_API void Refresh();
 }

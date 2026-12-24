@@ -78,8 +78,12 @@ The ship stays in Mars orbit. The landers fly ahead on a cargo ship of the same 
 |---|---|---|
 | Mars Descent Vehicle | 2 to 4 crew from orbit to the ground, about 46 t. Inflatable heat shield, engines from Mach 2.7. No parachute: none has ever slowed more than about 1 t at Mars | first |
 | Cargo lander | power, stores, rover, before the crew | first, lands on its own |
-| Mars Ascent Vehicle | back to orbit, propellant brought or made there | second |
+| Mars Ascent Vehicle | back to orbit. Flies ahead without crew and waits on the ground; the descent vehicle never takes off again (owner's decision, 24 December 2026) | second |
 | Pressurised rover | journeys of several days | second |
+
+**Ascent vehicle, design basis (decided 24 December 2026, not built yet).** NASA studies also deliver it to the surface before the crew arrives. One study gives 42.9 t at liftoff with a 4.2 t cabin, 25.0 t of oxygen and 7.9 t of methane, two stages, 300 and 100 kN ([Polsgrove and others, 2017](https://ntrs.nasa.gov/api/citations/20170003391/downloads/20170003391.pdf)). Oxygen is the largest part, so a plant on the ground that makes it saves the most mass. Rule for the game: the crew may not land until the ascent vehicle stands on the ground, answers by radio and its oxygen tank is full. The value of the target orbit must be checked against the orbit of ITV-01 before numbers are written in code.
+
+**Descent vehicle mass.** 46 t is the whole craft in orbit. The landing simulation starts later, with the heat shield gone and part of the propellant burned: 26 t dry and 8 t of propellant, 34 t. The step from 46 t to 34 t is not simulated.
 
 The heaviest craft that has really landed on Mars is the Perseverance rover with its landing system, about 1 t on the ground. Everything heavier is a study, and the game says so. See MARS_RESEARCH.md.
 

@@ -963,6 +963,7 @@ void UA9MenuSubsystem::LoadGameplaySettings()
 	GConfig->GetInt(A9SettingsSection, TEXT("VSync"), VSync, GGameUserSettingsIni);
 	for (int32 i = 0; i < 5; ++i) { if (GConfig->GetInt(A9SettingsSection, DetailKeys[i], Value, GGameUserSettingsIni)) { Detail[i] = FMath::Clamp(Value, -1, 3); } }
 	if (GConfig->GetInt(A9SettingsSection, TEXT("Quality"), Value, GGameUserSettingsIni)) { QualityStep = FMath::Clamp(Value, 0, 3); }
+	else if (!GIsEditor) { QualityStep = A9Upscale::SuggestStep(); }   // ilk açılış: karta göre başlar, oyuncu değiştirebilir
 	if (GConfig->GetInt(A9SettingsSection, TEXT("Upscaler"), Value, GGameUserSettingsIni)) { A9Upscale::SetWanted(static_cast<A9Upscale::EMode>(FMath::Clamp(Value, 0, 2))); }
 	if (!FParse::Param(FCommandLine::Get(), TEXT("A9HamAyar"))) { ApplyQuality(); }
 	if (GConfig->GetInt(A9SettingsSection, TEXT("Volume"), Value, GGameUserSettingsIni))

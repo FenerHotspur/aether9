@@ -137,6 +137,7 @@ public:
 
 	/** Tam seferin canlı kaydı. */
 	FA9ExpeditionRecord& Expedition() { return ExpeditionRecord; }
+	const FA9ExpeditionRecord& GetExpedition() const { return ExpeditionRecord; }
 	/** Seferin tek bir bölümü (kariyer). Oyuncunun sefer kaydına dokunmaz. */
 	bool IsSegment() const { return GetActive() && GetActive()->Start == EA9MissionStart::Segment; }
 	bool IsFreeFlight() const { return GetActive() && GetActive()->bFree; }

@@ -381,6 +381,13 @@ void AA9MarsLander::Touch()
 	UE_LOG(LogA9MarsLander, Display, TEXT("[A9] MARSINIS bitti: %d, düşey %.2f, yatay %.2f, eğim %.1f, zemin %.1f, işarete %.1f m, yakıt %.0f"), static_cast<int32>(Over), HitDown, HitSlide, Lean, Slope, Miss(), S.Fuel);
 }
 
+float AA9MarsLander::Tension() const
+{
+	if (!bOpen || Over != A9MarsLanding::EEnd::None) { return 0.f; }
+	const double Near = FMath::Clamp((900.0 - Height()) / 900.0, 0.0, 1.0), Dry = FMath::Clamp((0.22 - S.Fuel / A9MarsLanding::Tank) / 0.17, 0.0, 1.0);
+	return static_cast<float>(FMath::Min(1.0, 0.12 + 0.48 * Near + 0.45 * Dry));
+}
+
 void AA9MarsLander::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);

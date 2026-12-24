@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Environment/A9Slosh.h"
 #include "A9Lounge.generated.h"
 
 class AA9BaseSite;
@@ -13,6 +14,8 @@ class UPointLightComponent;
 class UMaterialInstanceDynamic;
 class UPrimitiveComponent;
 class UStaticMeshComponent;
+class USoundAttenuation;
+class USoundBase;
 
 UCLASS()
 class AETHER9_API AA9Lounge : public AActor
@@ -42,10 +45,15 @@ public:
 	void Rattle(float Power);
 
 private:
-	struct FLoose { TObjectPtr<UStaticMeshComponent> C; FVector Home; uint8 Kind = 0; float Quiet = 0.f; float Still = 0.f; double Yaw = 0.0; };
+	struct FLoose { TObjectPtr<UStaticMeshComponent> C; FVector Home; uint8 Kind = 0; float Quiet = 0.f; float Still = 0.f; double Yaw = 0.0;
+		float Kg = 0.1f; float ShakeWait = 0.f; FVector LastV = FVector::ZeroVector; FVector Accel = FVector::ZeroVector;
+		TObjectPtr<UStaticMeshComponent> Drink; FA9Slosh Fluid; };
 	void BuildProps();
 	void TickProps(float Dt);
 	int32 Aim() const;
+	/** Sesi eşyanın yerinden çalar. */
+	void Voice(const FString& Name, const FVector& At, float Volume, float Pitch = 1.f);
+	void TickDrink(FLoose& L, float Dt);
 	UFUNCTION() void OnPropHit(UPrimitiveComponent* Mine, AActor* OtherActor, UPrimitiveComponent* Other, FVector Impulse, const FHitResult& Hit);
 
 	void Pose();
@@ -63,6 +71,10 @@ private:
 	TArray<FLoose> Loose;
 	int32 Held = INDEX_NONE;
 	float HoldAt = 60.f;
+	FVector HandAt = FVector::ZeroVector, HandV = FVector::ZeroVector;   // elin yeri ve hızı: atış eşyanın değil elin hızıyla yapılır
+	FQuat HeldRot = FQuat::Identity;                                    // eşyanın bakışa göre yönü
+	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> Near;
+	int32 Shakes = 0;
 	int32 Clinks = 0;
 	float RattleLeft = 0.f, RattleNext = 0.f, RattlePower = 1.f;
 	bool bOutside = false;

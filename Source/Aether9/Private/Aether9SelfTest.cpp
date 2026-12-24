@@ -21,6 +21,9 @@
 #include "Horizon/A9FarSide.h"
 #include "Horizon/A9HorizonSim.h"
 #include "Environment/A9CabinToys.h"
+#include "Environment/A9Slosh.h"
+#include "Presentation/A9Moment.h"
+#include "Production/A9Production.h"
 #include "Semiotic/A9Semiotic.h"
 #include "Archive/A9HistoricalArchive.h"
 #include "Career/A9Career.h"
@@ -609,6 +612,24 @@ namespace
 					X.Check(TEXT("isaret dili: renk, sekil ve ses tek anlamli"), bSign, SignText);
 					FString ToyText; const bool bToy = UA9CabinToys::SelfTest(ToyText);
 					X.Check(TEXT("kokpit oyuncagi: ay saliniminin suresi, agirliksiz durus"), bToy, ToyText);
+					FString MomentText; const bool bMoment = A9Moments::SelfTest(MomentText);
+					X.Check(TEXT("onemli anlar: tek sira, tekrar yok, imzalar ust uste binmez, muzik cogunlukla susar"), bMoment, MomentText);
+					FString MadeText; const bool bMade = A9Prod::SelfTest(MadeText);
+					X.Check(TEXT("uretim makineleri: malzeme, elektrik, asinma, ariza, tamir"), bMade, MadeText);
+					FString FluidText; const bool bFluid = FA9Slosh::SelfTest(FluidText);
+					X.Check(TEXT("bardaktaki sivi: calkanti suresi Dunya ve Ay icin formule uyar, yan yatinca dokulur"), bFluid, FluidText);
+					X.Check(TEXT("kart tanima: 4 GB Medium, tumlesik ve kucuk bellek Low, buyuk bellek Ultra"), A9Upscale::StepForMemory(4.0, false) == 1 && A9Upscale::StepForMemory(2.0, false) == 0 && A9Upscale::StepForMemory(16.0, true) == 0 && A9Upscale::StepForMemory(8.0, false) == 2 && A9Upscale::StepForMemory(16.0, false) == 3, A9Upscale::Describe());
+					{
+						IConsoleVariable* Ad = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Uyarlanir"));
+						const IConsoleVariable* Op = IConsoleManager::Get().FindConsoleVariable(TEXT("r.DynamicRes.OperationMode"));
+						const int32 WasAd = Ad ? Ad->GetInt() : 0;
+						if (Ad) { Ad->Set(1, ECVF_SetByConsole); A9Upscale::Refresh(); }
+						const int32 On = Op ? Op->GetInt() : -1;
+						if (Ad) { Ad->Set(0, ECVF_SetByConsole); A9Upscale::Refresh(); }
+						const int32 Off = Op ? Op->GetInt() : -1;
+						if (Ad) { Ad->Set(WasAd, ECVF_SetByConsole); A9Upscale::Refresh(); }
+						X.Check(TEXT("uyarlanir cozunurluk acilir ve kapanir"), Off == 0 && (On == 2 || A9Upscale::Active() == A9Upscale::EMode::FSR), FString::Printf(TEXT("acik %d kapali %d"), On, Off));
+					}
 					FString SaveText; const bool bSave = A9Save::SelfTest(SaveText);
 					X.Check(TEXT("kayit katmani: donen kopya, yarim yazma, bozuk dosya, silme, yeni surum"), bSave, SaveText);
 					int32 Have = 0, Want = 0; FString Miss;

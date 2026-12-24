@@ -11,7 +11,7 @@ exec(open('Tools/a9_geo.py').read())
 Rz=lambda d:M.Rotation(math.radians(d),3,'Z');Ry=lambda d:M.Rotation(math.radians(d),3,'Y')
 class P(G):
     """Bir varlık: gövde (kendisi), ekran, cam, soketler, çarpışma kutuları."""
-    def __init__(s): super().__init__();s.e=G();s.c=G();s.s={};s.k=[];s.n=0;s.yn=[]
+    def __init__(s): super().__init__();s.e=G();s.c=G();s.s={};s.k=[];s.n=0;s.yn=[];s.g={}
     def sok(s,ad,p,yaw=0): s.s[ad]=(V(p),yaw)
     def res(s,ad,c,yon,ust,w,h,kal=.25,g=None):          # atlastan dikdörtgen levha; yon: baktığı yön
         g=g or s;yon=V(yon).normalized();ust=V(ust).normalized();r=yon.cross(ust);s.yn.append((V(c)+yon*kal,yon));c=V(c)+yon*kal;x,y,a,b=DK.AT[ad];Q=[c-r*w/2-ust*h/2,c+r*w/2-ust*h/2,c+r*w/2+ust*h/2,c-r*w/2+ust*h/2];g.yuz(Q,[px(x+1,y+b-1),px(x+a-1,y+b-1),px(x+a-1,y+1),px(x+1,y+1)])
@@ -25,7 +25,7 @@ class P(G):
     def gos(s,i,p,yon,r=5.,ust=(0,0,1)):                   # ölçü saati; ibre ayrı parça, soketi burada
         p,yon,ust=V(p),V(yon).normalized(),V(ust);ust=(ust-yon*ust.dot(yon)).normalized();rt=yon.cross(ust);s.yn.append((p+yon,yon));x,y,w,h=DK.AT['GOS%d'%i];n=18;s.don(p,yon,[(-2,r*.9),(0,r+.5),(1.4,r+.5),(1.6,r),(1.0,r*.94)],'CELIK',n)
         s.yuz([p+yon*1.0+(rt*math.cos(t)+ust*math.sin(t))*r*.94 for t in[2*pi*k/n for k in range(n)]],[px(x+w/2+math.cos(t)*w*.48,y+h/2-math.sin(t)*h*.48) for t in[2*pi*k/n for k in range(n)]])
-        s.n+=1;s.sok('Socket_Gauge_%02d'%s.n,p+yon*1.3,math.degrees(math.atan2(yon.y,yon.x)))
+        s.n+=1;s.g['Socket_Gauge_%02d'%s.n]=(r,i,math.degrees(math.asin(max(-1,min(1,yon.z)))));s.sok('Socket_Gauge_%02d'%s.n,p+yon*1.3,math.degrees(math.atan2(yon.y,yon.x)))
     def viz(s,p,yon,r=.8,u='CELIK'): yon=V(yon).normalized();s.don(p,yon,[(0,r),(r*.5,r*.85),(r*.6,0)],u,6)
     def dirsek(s,Pn,r,u,n=10,b=None):                      # köşeleri yuvarlatılmış boru
         Pn=[V(q) for q in Pn];b=b or r*2.2;O=[Pn[0]]
@@ -82,7 +82,7 @@ def _(p):
     IP(p,75);p.sok('Socket_Interact_Bot',(75,70,0),180);p.sok('Socket_Snap_ToolLeft',(10,-60,90));p.sok('Socket_Snap_ToolRight',(10,40,90));p.k=[((0,0,45),(80,220,90)),((-32,0,140),(16,220,100))]
 @var('SM_A9_WS_ToolDrawer_Stack')
 def _(p):
-    p.govde((0,0,12),(48,64,72),'BOYA',1.4);[p.cek((24,0,20+k*11.2),58,10.4,'BOYA') for k in range(6)];p.kutu((0,0,85.2),(50,66,2.6),'KOYU',None,.6);[p.kutu((x*23.5,y*31.5,48),(2.6,2.6,72),'GRI',None,.5) for x in(-1,1) for y in(-1,1)];[p.teker(x*18,y*24) for x in(-1,1) for y in(-1,1)];p.boru([(-14,32,74),(-14,39,74),(14,39,74),(14,32,74)],1.2,'CELIK',8)
+    p.govde((0,0,12),(48,64,72),'BOYA',1.4);[p.cek((24,0,20+k*11.2),58,10.4,'BOYA') for k in range(5)];p.kutu((23,0,76),(1,56,9.6),'SIYAH');p.kutu((0,0,85.2),(50,66,2.6),'KOYU',None,.6);[p.kutu((x*23.5,y*31.5,48),(2.6,2.6,72),'GRI',None,.5) for x in(-1,1) for y in(-1,1)];[p.teker(x*18,y*24) for x in(-1,1) for y in(-1,1)];p.boru([(-14,32,74),(-14,39,74),(14,39,74),(14,32,74)],1.2,'CELIK',8)
     p.res('SPARE PARTS',(24.9,0,12+74),(1,0,0),(0,0,1),1,1) if 0 else None;IP(p,60);[p.sok('Socket_Drawer_%02d'%(k+1),(24,0,76-k*22.4)) for k in range(3)];p.k=[((0,0,44),(52,66,88))]
 @var('SM_A9_WS_HandTools_Kit')
 def _(p):
@@ -120,7 +120,7 @@ def _(p):
 def _(p):
     p.govde((0,0,8),(90,170,74),'BOYA',2);[p.ayak(x*38,y*76,8) for x in(-1,1) for y in(-1,1)];p.kutu((0,0,84),(92,172,5),'FIRCA',None,.8);[p.izg((45.2,y,30),(1,0,0),(0,0,1),36,30) for y in(-52,52)];p.cek((45,0,60),50,20)
     for y in(-62,-18): p.kutu((-20,y,140),(16,12,108),'GRI',None,1.4)                                                              # pres
-    p.kutu((-14,-40,188),(40,58,20),'GRI',None,2);p.sil((-6,-40,150),(-6,-40,180),7,'CELIK',18);p.kutu((-6,-40,146),(26,34,8),'KOYU',None,1);p.kutu((-6,-40,91),(34,40,9),'KOYU',None,1);p.sil((-6,-40,198),(-6,-40,214),9,'KOYU',16);p.dirsek([(-6,-31,206),(-6,-10,206),(-34,-10,206),(-34,-10,90)],2,'SIYAH',8)
+    p.kutu((-14,-40,188),(40,58,20),'GRI',None,2);p.kutu((-6,-40,91),(34,40,9),'KOYU',None,1);p.sil((-6,-40,198),(-6,-40,214),9,'KOYU',16);p.dirsek([(-6,-31,206),(-6,-10,206),(-34,-10,206),(-34,-10,90)],2,'SIYAH',8)
     p.kutu((-22,42,138),(20,22,104),'YESIL',None,2);p.kutu((-2,42,178),(48,24,24),'YESIL',None,2.5);p.sil((10,42,150),(10,42,168),4.6,'CELIK',14);p.sil((10,42,138),(10,42,150),1.6,'CELIK',10);p.kutu((8,42,104),(36,40,5),'FIRCA',None,.8);p.sil((-10,42,104),(-10,42,104.1),1,'CELIK',6);p.kutu((8,42,95),(12,12,14),'KOYU',None,1)       # matkap
     [p.boru([(10,54,172),(10+math.cos(t)*17,58,172+math.sin(t)*17)],.8,'CELIK',6) or p.don((10+math.cos(t)*17,58,172+math.sin(t)*17),(0,1,0),[(-1,0),(-1,1.8),(1.5,1.8),(1.6,0)],'SIYAH',8) for t in(.6,2.7,4.8)]
     p.pano((38,76,112),22,34,yon=(.9,-.3,.2),ust=(-.2,0,1),g=1,d=3,la=2);p.kutu((26,76,96),(5,5,22),'GRI');p.kutu((38,-40,90),(20,40,4),'KOYU',None,.8);p.res('METAL SHOP',(-3.6+10,-40,190),(1,0,0),(0,0,1),40,8);p.res('HAZ',(46.4,0,84.5),(1,0,0),(0,0,1),60,4,.2);p.res('CAUTION  HIGH VOLTAGE',(45.2,-52,54),(1,0,0),(0,0,1),32,6)
@@ -131,7 +131,7 @@ def _(p):
     for x in(-1,1):
         for y in(-1,1): p.kutu((x*37,y*42,132),(6,6,104),'BOYA',None,.8)
     p.kutu((0,0,187),(80,90,8),'BOYA',None,1.6);p.kutu((-39,0,132),(2,78,104),'GRI');p.kutu((0,0,82),(74,84,4),'KOYU',None,.5)
-    [p.sil((x,34*q,84),(x,34*q,182),1.4,'CELIK',8) for x in(-28,) for q in(-1,1)];[p.sil((-28+q*0,-36,150+q*5),(-28,36,150+q*5),1.3,'CELIK',8) for q in(0,1)];p.kutu((-18,6,150),(18,14,16),'KOYU',None,1);p.don((-14,6,142),(0,0,-1),[(0,2.4),(4,2),(7,.6),(7,0)],'PIRINC',12);p.boru([(-18,6,158),(-20,10,172),(-30,14,178),(-34,14,184)],1.2,'SIYAH',8)
+    [p.sil((x,34*q,84),(x,34*q,182),1.4,'CELIK',8) for x in(-28,) for q in(-1,1)];[p.sil((-28+q*0,-36,150+q*5),(-28,36,150+q*5),1.3,'CELIK',8) for q in(0,1)];p.boru([(-18,6,158),(-20,10,172),(-30,14,178),(-34,14,184)],1.2,'SIYAH',8)
     p.kutu((0,0,98),(52,60,3),'FIRCA',None,.4);p.sil((0,0,86),(0,0,97),3,'CELIK',10);p.don((0,0,99.5),(0,0,1),[(0,9),(2,9),(3,6),(9,5),(10,8),(12,8),(12,0)],'PLASTIK',16)
     for q in(-1,1): p.c.kutu((0,q*43,132),(66,.8,96),'SIVI' if 0 else 'BEYAZ')
     p.c.kutu((38,0,132),(.8,76,96),'BEYAZ');p.kutu((39.2,-36,132),(1.6,2.4,20),'CELIK');p.kutu((-20,0,182),(8,60,2),'KOYU');p.e.yuz([(-23,29,180.8),(-17,29,180.8),(-17,-29,180.8),(-23,-29,180.8)],[(.5,.25)]*4)
@@ -164,6 +164,15 @@ def _(p):
     for i in range(5):
         for j in range(12): p.kutu(c+r*(-19+j*3.45)+u*(4-i*3.1),(1.4,2.8,2.5),'SIYAH' if (i*12+j)%11 else 'GRI',M((y,r,u)).transposed(),.3)
     p.dug(c+r*28+u*2,y,2.2,'KIRMIZI');p.lamba(c+r*28-u*6,y,.9);p.govde((-24,0,102),(20,64,46),'BOYA',2);p.ekr(2,(-13.6,0,126),(1,0,0),(0,0,1),50,34,2);p.izg((22.2,0,40),(1,0,0),(0,0,1),40,26);p.res('AETHER9',(22.1,0,66),(1,0,0),(0,0,1),24,4.5);IP(p,70);p.k=[((-4,0,50),(54,70,100)),((-24,0,126),(22,66,50))]
+@var('SM_A9_WS_3DPrinter_Gen4_Kafa')
+def _(p): p.kutu((-18,6,150),(18,14,16),'KOYU',None,1);p.don((-14,6,142),(0,0,-1),[(0,2.4),(4,2),(7,.6),(7,0)],'PIRINC',12)
+@var('SM_A9_WT_CondensationUnit_Pervane')
+def _(p): [p.kutu((0,0,0),(36,2.6,.8),'GRI',Rz(k*45)@M.Rotation(.3,3,'X')) for k in range(4)];p.sil((0,0,-1.4),(0,0,1.6),3,'KOYU',12)
+@var('SM_A9_WS_MetalFab_Station_Baski')
+def _(p): p.sil((-6,-40,150),(-6,-40,196),7,'CELIK',18);p.kutu((-6,-40,146),(26,34,8),'KOYU',None,1)
+@var('SM_A9_WS_ToolDrawer_Stack_Cekmece')
+def _(p):
+    p.cek((24,0,76),58,10.4,'BOYA');p.kutu((0,0,72),(46,54,1),'GRI');[p.kutu((0,q*27,75),(46,1,7),'GRI') for q in(-1,1)];[p.sil((-14+k*7,-20,73.5),(-14+k*7,-4,73.5),1.1,('SARI','KIRMIZI')[k%2],7) for k in range(5)];[p.kutu((-14+k*8,12,73.2),(2,20,.8),'CELIK') for k in range(5)]
 # ================= sera
 @var('SM_A9_HY_VerticalRack_4Tier')
 def _(p):
@@ -196,7 +205,7 @@ def _(p):
     p.kutu((0,0,2),(44,84,4),'CELIK',None,.6);[p.kutu((x*21.4,0,13),(1.2,84,20),'PLASTIK',None,.4) for x in(-1,)];[p.kutu((0,q*41.4,13),(43,1.2,20),'PLASTIK',None,.4) for q in(-1,1)];p.c.kutu((21.4,0,13),(.7,82,19),'BEYAZ');p.kutu((0,0,23.4),(43,83,1.2),'BEYAZ',None,.3);p.kutu((0,0,8),(40,80,8),'TOPRAK')
     for i in range(4):
         y=-30+i*20;p.don((0,y,24),(0,0,1),[(0,4.4),(.6,4.2),(.6,3.3),(-.5,0)],'SIYAH',10);[p.boru([(14,y,22),(16+k%2,y+(k-2)*1.4,17),(17,y+(k-2)*2.8,12)],.22,'BEZ',4) for k in range(5)];p.sok('Socket_Crop_Slot%02d'%(i+1),(0,y,24.4))
-    p.govde((14,48,4),(16,10,18),'KOYU',1);p.ekr(1,(22.4,48,15),(1,0,0),(0,0,1),7,5,.5);p.lamba((22.2,48,8),(1,0,0),.6);p.boru([(14,43,14),(10,38,24),(4,30,23)],.4,'SIYAH',5);IP(p,60);p.k=[((0,2,12),(46,98,25))]
+    p.govde((14,48,4),(16,10,18),'KOYU',1);p.gos(3,(22.2,48,14),(1,0,0),3.6);p.boru([(14,43,14),(10,38,24),(4,30,23)],.4,'SIYAH',5);IP(p,60);p.k=[((0,2,12),(46,98,25))]
 @var('SM_A9_HY_SeedVault')
 def _(p):
     p.govde((0,0,8),(60,80,150),'BOYA',2.4);[p.ayak(x*24,y*34,8) for x in(-1,1) for y in(-1,1)];p.kutu((31.4,0,78),(5,70,128),'BOYA',None,1.8);[p.kutu((34.2,q*28,78),(1,2.4,120),'KOYU') for q in(-1,1)];p.vana((39,8,82),(1,0,0),11,'CELIK');[p.sil((34,37,z-7),(34,37,z+7),2.4,'CELIK',10) for z in(34,122)];[p.sil((34,-28,z),(37,-28,z),2,'CELIK',8) for z in(40,82,124)]
@@ -234,7 +243,7 @@ def _(p):
 def _(p):
     p.govde((-8,0,50),(46,90,90),'BOYA',2);[p.izg((-8,q*45.1,95),(0,q,0),(0,0,1),36,60,'KANAT') for q in(-1,1)];p.kutu((16,0,108),(3,80,60),'KOYU');[p.kutu((17.6,0,82+k*3.2),(1.6,76,.5),'ALU') for k in range(17)];p.dirsek([(18,38,136),(22,38,136),(22,-38,136),(22,-38,128)],1.4,'BAKIR',8);[p.dirsek([(20,-37,128-k*9),(20,37,128-k*9),(20,37,123.5-k*9),(20,-37,123.5-k*9),(20,-37,119-k*9)],1.1,'BAKIR',7) for k in range(5)]
     p.kutu((16,0,70),(16,84,3),'CELIK',None,.6);p.kutu((24,0,73),(1.4,84,6),'CELIK');p.don((16,0,68.5),(0,0,-1),[(0,9),(10,3),(14,3),(14,0)],'CELIK',14);p.c.don((16,0,24),(0,0,1),[(0,0),(0,14),(28,14),(28,12)],'BEYAZ',20);p.don((16,0,20),(0,0,1),[(0,15),(4,15),(4,0)],'KOYU',20);p.don((16,0,51),(0,0,1),[(0,15),(4,15),(4,4)],'KOYU',20);p.dirsek([(16,0,20),(16,0,10),(16,50,10)],2,'MAVI',10)
-    [p.kutu((x,y*40,25),(5,5,50),'GRI') for x in(-26,8) for y in(-1,1)];p.don((-8,0,140),(0,0,1),[(0,24),(3,24),(3,20),(12,20),(12,18.8),(3,18.8)],'KOYU',22);[p.kutu((-8,0,146),(36,2,.8),'GRI',Rz(k*45)) for k in range(4)];p.pano((16.4,0,146) if 0 else (15.6,0,58),70,12,g=2,d=2,la=2);p.res('CONDENSER',(15.3,0,139 if 0 else 47.4),(1,0,0),(0,0,1),1,1) if 0 else p.res('CONDENSER',(-8,-45.2,136),(0,-1,0),(0,0,1),30,5.6)
+    [p.kutu((x,y*40,25),(5,5,50),'GRI') for x in(-26,8) for y in(-1,1)];p.don((-8,0,140),(0,0,1),[(0,24),(3,24),(3,20),(12,20),(12,18.8),(3,18.8)],'KOYU',22);p.pano((16.4,0,146) if 0 else (15.6,0,58),70,12,g=2,d=2,la=2);p.res('CONDENSER',(15.3,0,139 if 0 else 47.4),(1,0,0),(0,0,1),1,1) if 0 else p.res('CONDENSER',(-8,-45.2,136),(0,-1,0),(0,0,1),30,5.6)
     p.sok('Socket_Pipe_Out',(16,50,10),90);p.sok('Socket_VFX_Drip',(16,0,54));p.sok('Socket_Interact_Player',(70,0,0),180);p.k=[((-4,0,76),(60,92,152))]
 @var('SM_A9_WT_StorageTank_Cyl')
 def _(p):
@@ -293,12 +302,12 @@ def _(p):
 @var('SM_A9_FD_Dehydrator')
 def _(p):
     p.govde((-3,0,8),(54,64,120),'CELIK',2);[p.ayak(x*20,y*26,8) for x in(-1,1) for y in(-1,1)];[p.kutu((24.6,q*29,76),(4,6,86),'BOYA',None,1) for q in(-1,1)];[p.kutu((24.6,0,z),(4,64,6),'BOYA',None,1) for z in(36,116)];p.kutu((23.6,0,76),(1,52,76),'SIYAH');[p.kutu((24.4,0,42+k*8.4),(2,52,1),'CELIK') or p.kutu((24.6,0,44+k*8.4),(1.4,48,1.6),('TURUNCU','YESIL','KIRMIZI')[k%3],None,.5) for k in range(8)]
-    p.c.kutu((26.2,0,76),(.6,52,76),'BEYAZ');p.boru([(27,26,60),(31,26,60),(31,26,92),(27,26,92)],1.1,'CELIK',8);p.pano((24.8,0,22),56,22,g=1,d=3,la=2);p.don((-3,0,128),(0,0,1),[(0,12),(3,12),(3,8),(30,8),(30,6.8),(3,6.8)],'FOLYO',18);p.res('FOOD DRYER',(24.2,0,124),(1,0,0),(0,0,1),32,6);[p.izg((-3,q*32.1,80),(0,q,0),(0,0,1),36,50,'KANAT') for q in(-1,1)];p.res('CAUTION  HOT',(-3,-32.1,40),(0,-1,0),(0,0,1),30,5.6)
+    [p.sil((26,y,38),(26,y,114),.35,'CELIK',5) for y in range(-24,25,6)];p.boru([(27,26,60),(31,26,60),(31,26,92),(27,26,92)],1.1,'CELIK',8);p.pano((24.8,0,22),56,22,g=1,d=3,la=2);p.don((-3,0,128),(0,0,1),[(0,12),(3,12),(3,8),(30,8),(30,6.8),(3,6.8)],'FOLYO',18);p.res('FOOD DRYER',(24.2,0,124),(1,0,0),(0,0,1),32,6);[p.izg((-3,q*32.1,80),(0,q,0),(0,0,1),36,50,'KANAT') for q in(-1,1)];p.res('CAUTION  HOT',(-3,-32.1,40),(0,-1,0),(0,0,1),30,5.6)
     IP(p,75);p.sok('Socket_Tray_01',(24,0,44));p.k=[((0,0,68),(60,66,132))]
 @var('SM_A9_FD_VacuumPacker')
 def _(p):
     p.govde((0,0,2),(48,56,22),'CELIK',2);[p.kutu((x*19,y*22,1),(5,5,2),'LASTIK') for x in(-1,1) for y in(-1,1)];p.kutu((-4,0,24.6),(34,48,1.4),'KOYU',None,.6);p.kutu((10,0,26),(3,44,1.6),'PIRINC',None,.3);p.kutu((13.6,0,25.8),(1.4,46,1.6),'LASTIK')
-    m=Ry(-52);h=V((-23,0,27));f=lambda a,b,c:h+m@V((a,b,c));[p.kutu(f(20,q*24.6,4),(42,2.4,9),'CELIK',m,.6) for q in(-1,1)];[p.kutu(f(x,0,4),(2.4,51,9),'CELIK',m,.6) for x in(0,40)];p.c.kutu(f(20,0,8),(38,47,.8),'BEYAZ',m);p.boru([f(41,-10,5),f(45,-10,5),f(45,10,5),f(41,10,5)],1,'SIYAH',7);[p.sil((-23,y-3,27),(-23,y+3,27),1.8,'CELIK',8) for y in(-18,18)];[p.sil((-16,y*25,23),f(16,y*25,3),.9,'CELIK',8) for y in(-1,1)]
+    m=Ry(-52);h=V((-23,0,27));f=lambda a,b,c:h+m@V((a,b,c));[p.kutu(f(20,q*24.6,4),(42,2.4,9),'CELIK',m,.6) for q in(-1,1)];[p.kutu(f(x,0,4),(2.4,51,9),'CELIK',m,.6) for x in(0,40)];p.kutu(f(20,0,8),(38,47,.8),'CELIK',m,.3);p.boru([f(41,-10,5),f(45,-10,5),f(45,10,5),f(41,10,5)],1,'SIYAH',7);[p.sil((-23,y-3,27),(-23,y+3,27),1.8,'CELIK',8) for y in(-18,18)];[p.sil((-16,y*25,23),f(16,y*25,3),.9,'CELIK',8) for y in(-1,1)]
     p.pano((24.6,0,12),50,15,g=1,d=3,la=2);p.res('VACUUM PACKER',(0,-28.2,13),(0,-1,0),(0,0,1),34,6.4);p.kutu((4,6,27.4),(16,24,3),'PLASTIK',None,1.2);IP(p,60);p.k=[((0,0,14),(52,56,28))]
 @var('SM_A9_FD_NutritionTerminal')
 def _(p):
@@ -399,7 +408,7 @@ if __name__=='__main__':
     [bpy.data.objects.remove(o,do_unlink=True) for o in list(bpy.data.objects)];mod=sys.argv[1] if len(sys.argv)>1 else 'bak';suz=sys.argv[2] if len(sys.argv)>2 else '';R_={};X=0;OB=[]
     for ad in A:
         if not __import__('re').search(suz,ad): continue
-        p,o,n=kur(ad);b=int(SAT[ad]['LOD0_Tris']) if ad in SAT else 1200;R_[ad]=dict(ucgen=n,butce=b,yuva=len(o.data.materials),soket={k:[list(v[0]),v[1]] for k,v in p.s.items()},kutu=[[list(a),list(c)] for a,c in p.k]);eks=[q for q in SAT[ad]['RequiredSockets'].split(';') if q not in p.s] if ad in SAT else []
+        p,o,n=kur(ad);b=int(SAT[ad]['LOD0_Tris']) if ad in SAT else 1200;R_[ad]=dict(ucgen=n,butce=b,yuva=len(o.data.materials),soket={k:[list(v[0]),v[1]]+list(p.g.get(k,(1.,-1,0.))) for k,v in p.s.items()},kutu=[[list(a),list(c)] for a,c in p.k]);eks=[q for q in SAT[ad]['RequiredSockets'].split(';') if q not in p.s] if ad in SAT else []
         if n>b or eks or(ad in SAT and len(o.data.materials)>int(SAT[ad]['MaxMaterialSlots'])): print('UYARI',ad,n,'/',b,eks,len(o.data.materials))
         if mod=='yaz':
             sec=[o]

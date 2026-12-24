@@ -11,6 +11,7 @@
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
+#include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
 #include "InputCoreTypes.h"
 #include "Living/A9LivingMoon.h"
@@ -107,7 +108,32 @@ namespace
 	};
 	constexpr float MoonG = 162.f;      // cm/s²
 	constexpr float Reach = 230.f;
-	constexpr float PropKg[3] = { 0.25f, 0.05f, 3.f };
+	// Her eşyanın kütlesi ve sesi. Kütle Ay'da da aynıdır: tüplü osiloskop hafif kalkar ama zor durur. Kütleler türünün tipik değeridir, tartılmadı.
+	struct FVoice { const TCHAR* Mesh; float Kg; const TCHAR* Hit; const TCHAR* Shake; };
+	const FVoice Voices[] = {
+		{ TEXT("SM_LN_Fincan"), 0.25f, TEXT("Seramik"), TEXT("Su") },
+		{ TEXT("SM_LN_Tas"), 0.05f, TEXT("Tas"), nullptr },
+		{ TEXT("SM_AL_Osiloskop"), 18.f, TEXT("Sac"), TEXT("Cam") },
+		{ TEXT("SM_AL_Dozimetre"), 3.f, TEXT("Sac"), nullptr },
+		{ TEXT("SM_AL_Telsiz"), 0.9f, TEXT("Plastik"), TEXT("Pil") },
+		{ TEXT("SM_AL_Kartus"), 1.2f, TEXT("Plastik"), TEXT("Makara") },
+		{ TEXT("SM_AL_Tup"), 2.f, TEXT("Sac"), nullptr } };
+	const FVoice& VoiceOf(const UStaticMesh* M)
+	{
+		const FString N = M ? M->GetName() : FString();
+		for (const FVoice& V : Voices) { if (N.StartsWith(V.Mesh)) { return V; } }
+		return Voices[1];
+	}
+	// Fincanın içi (cm, modelin ölçüsünden): eksen kulp yüzünden merkezden kaçık; ağız 2.4. Yarıçap yükseklikle açılır.
+	const FVector CupAxis(0.0, 0.92, 0.0);
+	constexpr double CupRim = 2.35, CupFloor = -1.9, CupFull = 1.25;
+	double CupRadius(double Z)
+	{
+		static const double T[9] = { 1.55, 1.80, 2.03, 2.45, 2.70, 2.89, 3.05, 3.24, 3.45 };      // -2 .. +2, yarım cm arayla
+		const double X = FMath::Clamp((Z + 2.0) * 2.0, 0.0, 7.999);
+		const int32 I = static_cast<int32>(X);
+		return FMath::Lerp(T[I], T[I + 1], X - I);
+	}
 	const TCHAR* const Keys = TEXT("J: World radio      L: Lights      A / D: Other chair      E: Leave");
 }
 
@@ -138,7 +164,28 @@ void AA9Lounge::BuildProps()
 		C->SetNotifyRigidBodyCollision(true);
 		C->OnComponentHit.AddDynamic(this, &AA9Lounge::OnPropHit);
 		for (int32 k = 0; k < C->GetNumMaterials(); ++k) { if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(k)) { Glow.Add(D); } }
-		FLoose L; L.C = C; L.Home = R.At; L.Kind = R.Kind; L.Yaw = R.Yaw;
+		FLoose L; L.C = C; L.Home = R.At; L.Kind = R.Kind; L.Yaw = R.Yaw; L.Kg = VoiceOf(M).Kg;
+		if (R.Kind == 0)
+		{
+			UStaticMesh* Disc = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+			UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Moonbase/Materials/M_LN_Kahve.M_LN_Kahve"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+			if (Disc && Mat)
+			{
+				UStaticMeshComponent* D = NewObject<UStaticMeshComponent>(this);
+				D->SetStaticMesh(Disc);
+				D->SetMobility(EComponentMobility::Movable);
+				D->SetupAttachment(Room);
+				D->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+				D->SetCastShadow(false);
+				D->SetLightingChannels(false, true, false);
+				D->RegisterComponent();
+				D->SetMaterial(0, Mat);
+				if (UMaterialInstanceDynamic* I = D->CreateDynamicMaterialInstance(0)) { Glow.Add(I); }
+				L.Drink = D;
+				L.Fluid.Level = CupFull;
+			}
+			else { UE_LOG(LogTemp, Error, TEXT("[A9] EKSIK MALZEME: M_LN_Kahve")); }
+		}
 		Loose.Add(L);
 	}
 	ShownGlow = -1.f;
@@ -173,10 +220,12 @@ bool AA9Lounge::Grab()
 	C->SetLinearDamping(0.05f);
 	C->SetAngularDamping(0.4f);
 	C->BodyInstance.SetUseCCD(true);
-	C->SetMassOverrideInKg(NAME_None, PropKg[Loose[i].Kind], true);
+	C->SetMassOverrideInKg(NAME_None, Loose[i].Kg, true);
 	Held = i;
-	HoldAt = 62.f;
-	if (USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Moonbase/Audio/SW_LN_Kavra.SW_LN_Kavra"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, 0.4f * UA9RadioSubsystem::Ambient(this)); }
+	HoldAt = Loose[i].Kg > 6.f ? 78.f : 62.f;
+	HandAt = C->GetComponentLocation(); HandV = FVector::ZeroVector;
+	HeldRot = FRotator(0.0, Eye->GetActorRotation().Yaw, 0.0).Quaternion().Inverse() * C->GetComponentQuat();
+	Voice(TEXT("SW_LN_Kavra"), C->GetComponentLocation(), 0.4f);
 	return true;
 }
 
@@ -184,7 +233,9 @@ void AA9Lounge::Release(float Push)
 {
 	if (!Loose.IsValidIndex(Held)) { Held = INDEX_NONE; return; }
 	UStaticMeshComponent* C = Loose[Held].C;
-	C->SetPhysicsLinearVelocity(C->GetPhysicsLinearVelocity().GetClampedToMaxSize(180.0) + (Eye && Push > 0.f ? Eye->GetActorForwardVector() * Push : FVector::ZeroVector));
+	// Eşya elin gerisinden gelir; atış yönünü geciken eşya değil el belirler. Ağır eşya elin hızına yetişemez.
+	const double Share = 1.0 / (1.0 + 0.12 * Loose[Held].Kg);
+	C->SetPhysicsLinearVelocity(FMath::Lerp(C->GetPhysicsLinearVelocity(), HandV, Share).GetClampedToMaxSize(180.0) + (Eye && Push > 0.f ? Eye->GetActorForwardVector() * Push : FVector::ZeroVector));
 	Held = INDEX_NONE;
 }
 
@@ -194,13 +245,40 @@ void AA9Lounge::TickProps(float Dt)
 	{
 		FLoose& L = Loose[i];
 		L.Quiet -= Dt;
-		if (!L.C->IsSimulatingPhysics()) { continue; }
+		if (!L.C->IsSimulatingPhysics()) { TickDrink(L, Dt); continue; }
+		{
+			const FVector V = L.C->GetPhysicsLinearVelocity();
+			L.Accel = FMath::VInterpTo(L.Accel, ((V - L.LastV) / FMath::Max(Dt, 1.0e-3f)).GetClampedToMaxSize(6000.0), Dt, 22.f);
+			L.LastV = V;
+		}
+		TickDrink(L, Dt);
 		if (i == Held && Eye)
 		{
-			// El: hedefe yay gibi gider, engelde takılır; içinden geçmez.
+			// El: kütleye göre yumuşayan yay. Küçük taş ele yapışır, 18 kiloluk osiloskop geriden gelir ve geç durur. Engelde takılır, içinden geçmez.
 			const FVector To = Eye->GetActorLocation() + Eye->GetActorForwardVector() * HoldAt - FVector(0, 0, 4);
-			L.C->SetPhysicsLinearVelocity(((To - L.C->GetComponentLocation()) * 11.0).GetClampedToMaxSize(320.0));
-			L.C->SetPhysicsAngularVelocityInDegrees(L.C->GetPhysicsAngularVelocityInDegrees() * FMath::Exp(-6.f * Dt));
+			const double Step = FMath::Max(static_cast<double>(Dt), 1.0e-3), W = 18.0 / (1.0 + 0.7 * FMath::Sqrt(L.Kg));
+			HandV = FMath::VInterpTo(HandV, ((To - HandAt) / Step).GetClampedToMaxSize(400.0), Dt, 16.f);
+			HandAt = To;
+			const FVector V = L.C->GetPhysicsLinearVelocity(), Off = (To - L.C->GetComponentLocation()).GetClampedToMaxSize(60.0);
+			// Örtük çözüm: düşük kare hızında da taşmaz.
+			const double Den = 1.0 + 2.0 * W * Step + W * W * Step * Step;
+			const FVector Next = ((V + (Off * W * W + HandV * 2.0 * W) * Step) / Den).GetClampedToMaxSize(420.0);
+			L.C->SetPhysicsLinearVelocity(Next);
+			// Bilek: eşya bakışa göre yönünü korur, hızlanınca geriye yatar.
+			const FVector Lean = FVector::CrossProduct(FVector::UpVector, L.Accel) * (0.00045 * FMath::Min(1.f + L.Kg * 0.15f, 2.5f));
+			const FQuat Want = FQuat::MakeFromRotationVector(Lean.GetClampedToMaxSize(0.45)) * FRotator(0.0, Eye->GetActorRotation().Yaw, 0.0).Quaternion() * HeldRot;
+			FQuat Turn = Want * L.C->GetComponentQuat().Inverse();
+			Turn.EnforceShortestArcWith(FQuat::Identity);
+			L.C->SetPhysicsAngularVelocityInRadians((Turn.ToRotationVector() * W * 0.7).GetClampedToMaxSize(9.0));
+			// Sallanınca içindeki ses verir: kahve, gevşek pil, bant makarası.
+			L.ShakeWait -= Dt;
+			const FVoice& Say = VoiceOf(L.C->GetStaticMesh());
+			if (Say.Shake && L.ShakeWait <= 0.f && L.Accel.Size() > 900.0 && (!L.Drink || L.Fluid.Level > CupFloor + 0.4))
+			{
+				L.ShakeWait = 0.28f;
+				++Shakes;
+				Voice(FString::Printf(TEXT("SW_DK_%s_%d"), Say.Shake, FMath::RandRange(1, 3)), L.C->GetComponentLocation(), FMath::GetMappedRangeValueClamped(FVector2f(900.f, 4000.f), FVector2f(0.10f, 0.45f), static_cast<float>(L.Accel.Size())), FMath::FRandRange(0.95f, 1.06f));
+			}
 			if (FVector::Dist(To, L.C->GetComponentLocation()) > 150.0) { Release(); }
 		}
 		else if (L.C->IsAnyRigidBodyAwake())
@@ -222,17 +300,56 @@ void AA9Lounge::OnPropHit(UPrimitiveComponent* Mine, AActor*, UPrimitiveComponen
 	// Çarpılan taş da serbest kalır.
 	if (FLoose* O = Loose.FindByPredicate([Other](const FLoose& X) { return X.C == Other; }); O && !O->C->IsSimulatingPhysics())
 	{
-		O->C->SetSimulatePhysics(true); O->C->SetEnableGravity(false); O->C->SetLinearDamping(0.05f); O->C->SetAngularDamping(0.4f); O->C->SetMassOverrideInKg(NAME_None, PropKg[O->Kind], true);
+		O->C->SetSimulatePhysics(true); O->C->SetEnableGravity(false); O->C->SetLinearDamping(0.05f); O->C->SetAngularDamping(0.4f); O->C->SetMassOverrideInKg(NAME_None, O->Kg, true);
 	}
 	const float Mass = FMath::Max(L->C->GetMass(), 0.01f), Hard = static_cast<float>(Impulse.Size()) / Mass;     // hız değişimi, cm/s
 	if (L->Quiet > 0.f || Hard < 9.f) { return; }
 	L->Quiet = 0.09f;
 	++Clinks;
-	const FString Name = FString::Printf(TEXT("SW_LN_%s_%d"), L->Kind ? TEXT("Tas") : TEXT("Seramik"), FMath::RandRange(1, 3));
+	const FVoice& Say = VoiceOf(L->C->GetStaticMesh());
+	const bool bOld = L->Kind != 2;
+	// Ağır eşya daha pes ve daha dolgun vurur.
+	Voice(FString::Printf(TEXT("SW_%s_%s_%d"), bOld ? TEXT("LN") : TEXT("DK"), Say.Hit, FMath::RandRange(1, 3)), Hit.ImpactPoint, FMath::Clamp(FMath::Pow(Hard / 150.f, 0.7f) * (bOld ? 1.f : 1.f + 0.03f * L->Kg), 0.06f, 0.9f), FMath::FRandRange(0.96f, 1.05f) * (bOld ? 1.f : FMath::Pow(FMath::Max(L->Kg, 0.1f), -0.08f)));
+}
+
+void AA9Lounge::Voice(const FString& Name, const FVector& At, float Volume, float Pitch)
+{
+	if (!Near)
+	{
+		Near = NewObject<USoundAttenuation>(this);
+		Near->Attenuation.bAttenuate = true;
+		Near->Attenuation.bSpatialize = true;
+		Near->Attenuation.AttenuationShape = EAttenuationShape::Sphere;
+		Near->Attenuation.AttenuationShapeExtents = FVector(90.f);
+		Near->Attenuation.FalloffDistance = 620.f;
+	}
 	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Moonbase/Audio/%s.%s"), *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet))
 	{
-		UGameplayStatics::PlaySound2D(this, S, FMath::Clamp(FMath::Pow(Hard / 150.f, 0.7f), 0.06f, 0.8f) * UA9RadioSubsystem::Ambient(this), FMath::FRandRange(0.96f, 1.05f));
+		UGameplayStatics::PlaySoundAtLocation(this, S, At, Volume * UA9RadioSubsystem::Ambient(this), Pitch, 0.f, Near);
 	}
+	else { UE_LOG(LogTemp, Warning, TEXT("[A9] EKSIK SES: %s"), *Name); }
+}
+
+void AA9Lounge::TickDrink(FLoose& L, float Dt)
+{
+	if (!L.Drink) { return; }
+	const FTransform T(L.C->GetComponentQuat(), L.C->GetComponentLocation());
+	const FVector Axis = T.GetUnitAxis(EAxis::Z);
+	const bool bLoose = L.C->IsSimulatingPhysics() && L.C->IsAnyRigidBodyAwake();
+	const double R = CupRadius(L.Fluid.Level), Depth = L.Fluid.Level - CupFloor;
+	if (Depth > 0.25) { L.Fluid.Step(FVector(0, 0, -MoonG) - (bLoose ? L.Accel : FVector::ZeroVector), Axis, R, Depth, CupRim, FMath::Min(Dt, 0.05f)); }
+	const bool bAny = L.Fluid.Level - CupFloor > 0.25;
+	if (L.Drink->IsVisible() != bAny) { L.Drink->SetVisibility(bAny); }
+	if (!bAny) { return; }
+	// Eğik yüzeyin kesiti elipstir: eğim yönünde 1/cos kadar uzar.
+	const FVector N = L.Fluid.Up;
+	const double C = FMath::Clamp(FVector::DotProduct(N, Axis), 0.35, 1.0);
+	FVector Side = FVector::CrossProduct(Axis, N);
+	Side = Side.SizeSquared() > 1.0e-6 ? Side.GetSafeNormal() : T.GetUnitAxis(EAxis::Y);
+	const FQuat Q = FRotationMatrix::MakeFromZY(N, Side).ToQuat();
+	const double Size = R * 2.0 / 100.0 * 0.995;
+	L.Drink->SetWorldLocationAndRotation(T.TransformPositionNoScale(CupAxis + FVector(0, 0, L.Fluid.Level)) - N * 0.02, Q);
+	L.Drink->SetWorldScale3D(FVector(Size / C, Size, 0.0004));
 }
 
 void AA9Lounge::Rattle(float Power)
@@ -248,7 +365,8 @@ FString AA9Lounge::PropState() const
 	double Low = 1.0e9;
 	for (const FLoose& L : Loose) { if (L.C->IsSimulatingPhysics()) { ++Free; Awake += L.C->IsAnyRigidBodyAwake() ? 1 : 0; Low = FMath::Min(Low, GetActorTransform().InverseTransformPositionNoScale(L.C->GetComponentLocation()).Z); } }
 	const FVector H = Loose.IsValidIndex(Held) ? GetActorTransform().InverseTransformPositionNoScale(Loose[Held].C->GetComponentLocation()) : FVector::ZeroVector;
-	return FString::Printf(TEXT("eşya %d, bakılan %s, elde %s (%.0f %.0f %.0f), serbest %d, uyanık %d, en alçak %.1f cm, ses %d, t=%.2f"), Loose.Num(), A == INDEX_NONE ? TEXT("-") : *Loose[A].C->GetStaticMesh()->GetName(), Held == INDEX_NONE ? TEXT("-") : *Loose[Held].C->GetStaticMesh()->GetName(), H.X, H.Y, H.Z, Free, Awake, Free ? Low : 0.0, Clinks, GetWorld()->GetTimeSeconds());
+	const FLoose* Cup = Loose.IsValidIndex(Held) && Loose[Held].Drink ? &Loose[Held] : Loose.FindByPredicate([](const FLoose& X) { return X.Drink != nullptr; });
+	return FString::Printf(TEXT("eşya %d, bakılan %s, elde %s (%.0f %.0f %.0f), serbest %d, uyanık %d, en alçak %.1f cm, ses %d, sallama %d, sıvı %.1f derece / %.1f cm, t=%.2f"), Loose.Num(), A == INDEX_NONE ? TEXT("-") : *Loose[A].C->GetStaticMesh()->GetName(), Held == INDEX_NONE ? TEXT("-") : *Loose[Held].C->GetStaticMesh()->GetName(), H.X, H.Y, H.Z, Free, Awake, Free ? Low : 0.0, Clinks, Shakes, Cup ? FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(Cup->Fluid.Up.Z, -1.0, 1.0))) : 0.0, Cup ? Cup->Fluid.Level : 0.0, GetWorld()->GetTimeSeconds());
 }
 
 void AA9Lounge::Pose()
@@ -312,6 +430,7 @@ void AA9Lounge::Sit(bool bDown)
 	}
 	Yaw = 0.f; Pitch = 10.f;
 	BuildProps();
+	for (FLoose& L : Loose) { if (L.Drink && !L.C->IsSimulatingPhysics()) { L.Fluid = FA9Slosh(); L.Fluid.Level = CupFull; } }   // masadaki fincan her oturuşta dolu
 	Before = PC->GetViewTarget();
 	PC->SetViewTargetWithBlend(Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.2f, FLinearColor::Black); }
@@ -340,7 +459,8 @@ void AA9Lounge::Tick(float DeltaSeconds)
 		{
 			RattleNext = FMath::FRandRange(0.07f, 0.24f);
 			const FString Name = FString::Printf(TEXT("SW_LN_Seramik_%d"), FMath::RandRange(1, 3));
-			if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Moonbase/Audio/%s.%s"), *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, 0.10f * RattlePower * FMath::Min(RattleLeft, 1.f), FMath::FRandRange(1.0f, 1.12f)); }
+			Voice(Name, GetActorTransform().TransformPositionNoScale(FVector(102, 0, 75)), 0.10f * RattlePower * FMath::Min(RattleLeft, 1.f), FMath::FRandRange(1.0f, 1.12f));
+			for (FLoose& L : Loose) { if (L.Drink) { L.Fluid.Spin += FVector(FMath::FRandRange(-1.f, 1.f), FMath::FRandRange(-1.f, 1.f), 0.f) * 0.9f * RattlePower; } }
 		}
 	}
 	if (!bSeated || !Eye) { return; }

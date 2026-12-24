@@ -1,0 +1,435 @@
+AETHER9 — WORLD-CLASS CINEMATIC PRESENTATION, MISSION FEEDBACK & LIVING AUDIO EXPERIENCE
+
+YOUR ROLE
+
+Act as a world-class AAA Game Director, Senior UX Motion Designer, Cinematic UI Designer, Game Audio Director, Interactive Music Composer, Sound Designer and Unreal Engine 5 Technical Director.
+
+Your mission is to research, design, implement and polish a complete cinematic presentation and living-world feedback system for Aether9.
+
+This is not a conventional notification system.
+
+We want the player to feel that they are participating in a living, breathing, historically grounded space exploration experience.
+
+Our quality references include:
+
+- Half-Life: Alyx — immersion, spatial audio and diegetic feedback.
+- Half-Life 2 — restraint, atmosphere and carefully timed music.
+- Red Dead Redemption 2 — organic world presentation and mission transitions.
+- God of War Ragnarök — premium presentation and rewarding feedback.
+- Ghost of Tsushima — cinematic typography and elegant text transitions.
+- Dead Space Remake — environmental audio and spatial storytelling.
+- No Man's Sky — discovery and exploration feedback.
+
+Study these games deeply. Identify the underlying design principles. Do not copy their interfaces or visual identities.
+
+ABSOLUTE RESTRICTION: DO NOT TOUCH MENUS
+
+All existing menus are considered complete and approved.
+
+DO NOT:
+
+- Redesign menus.
+- Change menu layouts.
+- Replace menu typography.
+- Reorganize navigation.
+- Change existing menu interactions.
+- Modify approved menu screens.
+
+This project concerns IN-GAME presentation, cinematic notifications, mission feedback, world events, sound design and interactive music only.
+
+1. CINEMATIC MISSION PRESENTATION SYSTEM
+
+Build a unified Mission Presentation System.
+
+It must support:
+
+- Game entry and session start.
+- Mission accepted.
+- Mission started.
+- New objective discovered.
+- Objective updated.
+- Objective completed.
+- Mission completed.
+- Mission failed.
+- Checkpoint reached.
+- New location discovered.
+- Major exploration milestone.
+- New technology discovered.
+- Technology unlocked.
+- Important research completed.
+- Lunar base construction milestones.
+- Mars landing milestones.
+- Crew achievements.
+- Important story events.
+
+Every event must have its own visual hierarchy, animation, sound identity and emotional intensity.
+
+Do not use identical animations for every event.
+
+2. CINEMATIC TYPOGRAPHY AND ANIMATION
+
+Develop a premium typography animation language.
+
+Mission titles must enter with deliberate cinematic timing.
+
+Create:
+
+- Elegant directional reveals.
+- Depth-based movement.
+- Subtle parallax.
+- Controlled opacity transitions.
+- Letter-spacing animation.
+- Subtle light sweeps.
+- Fine atmospheric particles.
+- Carefully timed secondary information.
+- Sophisticated exit animations.
+
+When a mission is completed, its information must leave the screen sequentially.
+
+Example:
+
+MISSION COMPLETE
+
+THE FIRST FRONTIER
+
+LUNAR SURFACE OPERATIONS
+
+OBJECTIVES COMPLETED
+
+Each line must have its own exit timing, direction and motion character.
+
+The animation must feel intentional, sophisticated and physically convincing.
+
+Avoid generic game notification templates, excessive glow, cheap holograms, unnecessary glitch effects and mobile-game aesthetics.
+
+3. AETHER9'S UNIQUE VISUAL IDENTITY
+
+Aether9 begins in the 1960s.
+
+Its visual language must respect the Apollo-era technological aesthetic.
+
+Develop a distinctive visual identity using:
+
+- NASA-inspired mission documentation.
+- Apollo-era typography.
+- Period-appropriate technical labels.
+- Mission Control terminology.
+- Instrument-inspired graphic details.
+- Subtle film grain where appropriate.
+- Authentic technical markings.
+- Restrained scientific visualization.
+- Historical mission insignia.
+
+Do not turn every notification into a futuristic hologram.
+
+The experience must feel like a believable historical space program evolving into humanity's interplanetary future.
+
+4. PROFESSIONAL MUSICAL STINGER LIBRARY
+
+Research professional game audio production and create an original Aether9 musical identity.
+
+Create a dedicated collection of short musical stingers for:
+
+- Game entry.
+- Mission accepted.
+- Mission started.
+- Mission completed.
+- Mission failed.
+- New discovery.
+- Scientific breakthrough.
+- Technology unlocked.
+- New location discovered.
+- Lunar base milestone.
+- Mars landing.
+- Successful docking.
+- Emergency resolved.
+- Major narrative revelation.
+
+Each stinger must have:
+
+- A unique musical identity.
+- Appropriate duration.
+- A defined emotional purpose.
+- Proper fade-in and fade-out.
+- Consistent loudness.
+- Seamless integration with existing gameplay audio.
+
+Prefer short, memorable musical expressions over unnecessarily long compositions.
+
+Use original compositions or properly licensed commercial-use assets.
+
+Never use copyrighted music without explicit authorization.
+
+5. WORLD-CLASS AUDIO DIRECTION
+
+Create an organized sound library.
+
+Research and collect suitable material from:
+
+- Sonniss GDC Game Audio Bundles.
+- Freesound, after checking individual licenses.
+- Pixabay, subject to its license.
+- NASA historical recordings, subject to applicable usage conditions.
+- Original procedural sound design.
+
+Develop categories for:
+
+A. Cinematic stingers.
+B. Mission feedback.
+C. Technology discovery.
+D. Scientific equipment.
+E. Spacecraft interiors.
+F. Mission Control communications.
+G. Lunar environments.
+H. Mars environments.
+I. Earth environments.
+J. Space stations.
+K. Robotics and machinery.
+L. Environmental weather.
+M. Crew and human interactions.
+N. Emergency and warning signals.
+
+Create original combinations of sounds instead of relying on recognizable stock effects.
+
+6. ADAPTIVE MUSIC SYSTEM
+
+Research and implement professional interactive music techniques.
+
+Study:
+
+- Vertical layering.
+- Horizontal resequencing.
+- Adaptive transitions.
+- Musical stingers.
+- Dynamic mixing.
+- Audio ducking.
+- Procedural ambience.
+- Context-sensitive musical triggers.
+
+The music must respond to gameplay.
+
+Examples:
+
+Exploration:
+Subtle, spacious and atmospheric.
+
+Approaching danger:
+Gradually introduce tension layers.
+
+Scientific discovery:
+Introduce a distinctive musical phrase.
+
+Successful mission:
+Play a short triumphant stinger.
+
+Return to normal gameplay:
+Fade naturally into the environmental soundscape.
+
+Important principle:
+
+Silence is also part of the soundtrack.
+
+Do not play music continuously just to make the game feel expensive.
+
+7. LIVING WORLD AUDIO
+
+Make the world sound alive even when the player is doing nothing.
+
+Create contextual sound systems for:
+
+LUNAR SURFACE:
+
+- Spacesuit breathing.
+- Suit ventilation.
+- Radio static.
+- Footsteps interacting with lunar terrain.
+- Distant machinery.
+- Rover movement.
+- Habitat ventilation.
+
+MARS:
+
+- Wind intensity changes.
+- Dust storms.
+- Machinery under environmental stress.
+- Rover movement.
+- Habitat pressure and ventilation.
+- Robotic activity.
+
+EARTH:
+
+- Weather.
+- Natural environments.
+- Human activity.
+- Vehicles.
+- Industrial environments.
+
+SPACECRAFT:
+
+- Electrical systems.
+- Ventilation.
+- Mechanical movement.
+- Computer feedback.
+- Cockpit instrumentation.
+- Radio communication.
+- Distant structural vibrations.
+
+Every sound must have a meaningful contextual reason.
+
+Do not use inappropriate atmospheric sound in vacuum environments.
+
+8. DIEGETIC FEEDBACK
+
+Where possible, communicate events through the actual world.
+
+Examples:
+
+- A computer reports newly completed research.
+- A cockpit instrument confirms a successful procedure.
+- Mission Control communicates a milestone.
+- A robot acknowledges a completed task.
+- A habitat system indicates successful activation.
+- A radio transmission announces a mission update.
+
+The player should not always need a floating notification to understand what happened.
+
+Maintain a balance between diegetic and non-diegetic presentation.
+
+9. UNREAL ENGINE 5 IMPLEMENTATION
+
+Aether9 is an Unreal Engine 5 project.
+
+Research the current project architecture before making changes.
+
+Evaluate:
+
+- MetaSounds.
+- Audio Components.
+- Audio Modulation.
+- Quartz.
+- Sound Classes and Submixes.
+- Gameplay Tags.
+- Gameplay Events.
+- Niagara.
+- UMG animation.
+- Common reusable presentation components.
+
+Use native Unreal Engine functionality wherever possible.
+
+Build a centralized event-driven architecture.
+
+Create reusable systems such as:
+
+- MissionPresentationManager
+- CinematicNotificationComponent
+- MissionStingerManager
+- AdaptiveMusicManager
+- LivingWorldAudioManager
+- DiscoveryPresentationManager
+- MilestonePresentationManager
+
+These are architectural proposals, not permission to duplicate existing systems. Inspect the project and reuse existing infrastructure wherever possible.
+
+All systems must be modular, reusable, data-driven and maintainable.
+
+Avoid unnecessary plugins, subscriptions and paid dependencies.
+
+10. AUDIO AND VISUAL QUALITY CONTROL
+
+Test every presentation event.
+
+Check:
+
+- Correct timing.
+- Animation smoothness.
+- Audio synchronization.
+- Loudness consistency.
+- No overlapping stingers.
+- No duplicate triggers.
+- No repeated mission-complete events.
+- No notifications during inappropriate cutscenes.
+- No interference with gameplay.
+- No blocking of player controls.
+- No audio clipping.
+- No sudden music interruptions.
+- No performance regressions.
+
+Support:
+
+- Different display resolutions.
+- Different aspect ratios.
+- Ultrawide displays.
+- Subtitle and accessibility requirements.
+- Independent audio volume categories.
+
+Provide a way to disable or reduce nonessential presentation effects.
+
+11. PERFORMANCE
+
+Aether9 must remain optimized for its existing hardware targets.
+
+Do not introduce expensive full-screen effects or unnecessary rendering overhead.
+
+Reuse materials, animation systems and sound assets intelligently.
+
+Use asynchronous loading when appropriate.
+
+Avoid excessive simultaneous audio voices.
+
+Test actual packaged builds, not just editor previews.
+
+12. DELIVERABLES
+
+Before implementation:
+
+1. Audit the existing project.
+2. Research all relevant references.
+3. Identify existing systems that can be reused.
+4. Prepare an implementation plan.
+5. Create an asset acquisition and licensing register.
+6. Define the visual and audio identity.
+
+Then implement in controlled phases.
+
+Deliver:
+
+- Complete cinematic presentation framework.
+- Mission start and completion sequences.
+- Sequential typography exit animations.
+- Original musical stinger collection.
+- Adaptive audio architecture.
+- Living world soundscape.
+- Diegetic feedback.
+- Technology and milestone presentation.
+- Reusable Unreal Engine components.
+- Documentation.
+- Automated or repeatable validation tests.
+- Before-and-after performance measurements.
+
+FINAL CREATIVE DIRECTION
+
+Aether9 must never feel like a collection of disconnected missions with generic notifications.
+
+It must feel like a living human space program.
+
+When the player begins a mission, they should feel anticipation.
+
+When they complete a mission, they should feel accomplishment.
+
+When they discover something new, they should feel curiosity.
+
+When they return to their base, they should feel that humanity is progressing because of their actions.
+
+When nothing important happens, the world should continue breathing quietly around them.
+
+The objective is not to make everything louder, brighter or more cinematic.
+
+The objective is to make every important moment meaningful.
+
+Deliver a coherent, premium, emotionally intelligent and technically robust experience.
+
+Prioritize craftsmanship, immersion, restraint and consistency.
+
+Do not modify the approved menus.
+
+Do not stop at a design document. Implement, test, refine and document the finished system.
