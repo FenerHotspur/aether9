@@ -4150,6 +4150,7 @@ ENGINE PROPELLANT	MOTOR YAKITI
 SMALL THRUSTERS	KÜÇÜK İTİCİLER
 Oxygen	Oksijen
 Put away	Kaldır
+Timer	Geri sayım
 Research	Araştırma
 Everything is already in use	Her şey zaten kullanımda
 An older campaign	Eski bir kariyer

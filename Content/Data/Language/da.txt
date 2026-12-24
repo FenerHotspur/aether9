@@ -4150,6 +4150,7 @@ ENGINE PROPELLANT	MOTORBRÆNDSTOF
 SMALL THRUSTERS	SMÅ STYREDYSER
 Oxygen	Ilt
 Put away	Læg væk
+Timer	Nedtælling
 Research	Forskning
 Everything is already in use	Alt er allerede i brug
 An older campaign	En ældre karriere

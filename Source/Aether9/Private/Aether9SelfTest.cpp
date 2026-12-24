@@ -82,6 +82,7 @@
 #include "HAL/FileManager.h"
 #include "Misc/Paths.h"
 #include "Sound/SoundBase.h"
+#include "UI/A9Tablet.h"
 #include "UI/A9Type.h"
 #include "UI/A9CaptionWidget.h"
 #include "UI/A9MenuSubsystem.h"
@@ -629,6 +630,7 @@ namespace
 					X.Check(TEXT("sigorta: asiri yukte erir, yer degisir, tel makineyi yer"), bFuse, FuseText);
 					FString CaveText; const bool bCave = A9CaveRules::SelfTest(CaveText);
 					X.Check(TEXT("magara: ayna yasasi, leke, goze gucu"), bCave, CaveText);
+					X.Check(TEXT("tablet geri sayimi: 430 = 4 dk 30 sn, 45 = 45 sn, bos = 0"), UA9TabletSubsystem::Parse(TEXT("430")) == 270 && UA9TabletSubsystem::Parse(TEXT("45")) == 45 && UA9TabletSubsystem::Parse(TEXT("")) == 0 && UA9TabletSubsystem::Parse(TEXT("9999")) == 5999, FString());
 					FString AirText; const bool bAir = A9Floor::AirTest(AirText);
 					X.Check(TEXT("hava kacagi: akis, kagit, yama, geri dolum"), bAir, AirText);
 					FString RiseText; const bool bRise = A9Ascent::SelfTest(RiseText);

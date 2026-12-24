@@ -215,10 +215,10 @@ void AA9WorksRoom::BuildFuses(const FVector3f (&Six)[6])
 	for (int32 c = 0; c < A9Floor::Circuits; ++c)
 	{
 		// Panonun y'si odada -x'tir (90 derece dönük).
-		const FVector At = BoardAt + FVector(24.0 - 16.0 * c, 7.6, -4.0);
+		const FVector Seat = BoardAt + FVector(24.0 - 16.0 * c, 7.6, -4.0);
 		Lamps.Add(Put(TEXT("SM_A9_SG_Lamba"), BoardAt + FVector(24.0 - 16.0 * c, 5.0, -18.5)));
-		Touch->Socket(At, FRotator(0.0, 90.0, 0.0), TEXT("SM_A9_SG_"));
-		const int32 I = Touch->Put(FuseMesh[1], At, FRotator(0.0, 90.0, 0.0));
+		Touch->Socket(Seat, FRotator(0.0, 90.0, 0.0), TEXT("SM_A9_SG_"));
+		const int32 I = Touch->Put(FuseMesh[1], Seat, FRotator(0.0, 90.0, 0.0));
 		if (FirstFuse < 0) { FirstFuse = I; }
 		Touch->Light(I, Six);
 		Touch->SetMark(I, static_cast<uint8>(EA9Fuse::Good), nullptr);

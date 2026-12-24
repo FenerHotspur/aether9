@@ -31,6 +31,9 @@ namespace
 	constexpr double ArtW = 1540.0, ArtH = 2100.0, GlassL = 0.1974, GlassR = 0.8299, GlassT = 0.1010, GlassB = 0.3814;
 	constexpr double LampX[3] = { 0.2279, 0.3019, 0.3779 }, LampY = 0.4886, LampW = 104.0 / ArtW, LampH = 84.0 / ArtH;
 	constexpr double KeyX[3] = { 0.2237, 0.3032, 0.3824 }, KeyY = 0.5455;
+	/** Rakam tuşları, ENTR ve CLR (gövde resminden ölçüldü). */
+	constexpr double PadX[12] = { 0.5810, 0.5810, 0.6630, 0.7450, 0.5810, 0.6630, 0.7450, 0.5810, 0.6630, 0.7450, 0.4736, 0.4736 };
+	constexpr double PadY[12] = { 0.6614, 0.6014, 0.6014, 0.6014, 0.5405, 0.5405, 0.5405, 0.4824, 0.4824, 0.4824, 0.6014, 0.6614 };
 	/** Yedi parçalı hane: üst, sağ üst, sağ alt, alt, sol alt, sol üst, orta. */
 	int32 Segments(TCHAR C)
 	{
@@ -75,7 +78,7 @@ int32 UA9TabletWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 	P.Box(0, 0, P.S.X, P.S.Y, FLinearColor(0.f, 0.f, 0.f, 0.34f));
 	const double Zoom = FMath::Lerp(0.49, 0.90, Z) * P.S.Y / 1080.0, W = ArtW * Zoom, H = ArtH * Zoom;
 	// Tam piksele oturur: yazı kayarken titremesin.
-	const double X0 = FMath::RoundToDouble((P.S.X - W) * 0.5 + FMath::PerlinNoise1D(Clock * 0.21f) * 5.0 * K), Y0 = FMath::RoundToDouble(FMath::Lerp((P.S.Y - H) * 0.5, -34.0 * K, Z) + (1.0 - E) * P.S.Y * 1.0 + FMath::PerlinNoise1D(Clock * 0.27f + 9.f) * 6.0 * K);
+	const double X0 = FMath::RoundToDouble((P.S.X - W) * 0.5 + FMath::PerlinNoise1D(Clock * 0.21f) * 5.0 * K), Y0 = FMath::RoundToDouble(FMath::Lerp((P.S.Y - H) * 0.5, FMath::Lerp(-34.0, -172.0, FMath::SmoothStep(0.f, 1.f, Low)) * K, Z) + (1.0 - E) * P.S.Y * 1.0 + FMath::PerlinNoise1D(Clock * 0.27f + 9.f) * 6.0 * K);
 	auto Image = [&](const FSlateBrush& B, double X, double Y, double Ww, double Hh, float A, int32 Up)
 	{
 		FSlateDrawElement::MakeBox(Out, Layer + Up, G.ToPaintGeometry(FVector2f(static_cast<float>(Ww), static_cast<float>(Hh)), FSlateLayoutTransform(FVector2f(static_cast<float>(X), static_cast<float>(Y)))), &B, ESlateDrawEffect::None, FLinearColor(1.f, 1.f, 1.f, A * P.Alpha));
@@ -114,11 +117,17 @@ int32 UA9TabletWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 		}
 	}
 	P.Layer = Layer + 2;
+	if (T->Pressed >= 0 && FPlatformTime::Seconds() - T->PressedAt < 0.14)   // basılan tuş içeri girer: gölgede kalır
+	{
+		P.Box(X0 + W * PadX[T->Pressed] - 50.0 * Zoom, Y0 + H * PadY[T->Pressed] - 48.0 * Zoom, 100.0 * Zoom, 96.0 * Zoom, FLinearColor(0.f, 0.f, 0.f, 0.45f), 1);
+	}
 	P.Box(X0 + W * KeyX[T->Page] - 40.0 * Zoom, Y0 + H * KeyY + 20.0 * Zoom, 80.0 * Zoom, 5.0 * Zoom, FLinearColor(1.f, 0.62f, 0.20f), 1);
 
 	// ---- Camın içi: soluk zemin üstünde koyu sıvı kristal (ilk örneği 1968). Sayfa değişince kristal yavaş döner.
 	const double Kg = Zoom / 0.90;   // yaklaşırken yazı da büyür
-	const double L = X0 + W * GlassL + 30.0 * Kg, R = X0 + W * GlassR - 30.0 * Kg, Top = Y0 + H * GlassT + 24.0 * Kg, Bot = Y0 + H * GlassB - 18.0 * Kg, Wide = R - L;
+	const double L = X0 + W * GlassL + 30.0 * Kg, R = X0 + W * GlassR - 30.0 * Kg, Top = Y0 + H * GlassT + 24.0 * Kg, Floor = Y0 + H * GlassB - 18.0 * Kg, Wide = R - L;
+	const bool bSide = (T->Page == 0 && Craft) || (T->Page == 1 && Nav);   // solda çizim var, geri sayım onun altına girer
+	const double Bot = Floor - (T->TimerShown() && !bSide ? 62.0 * Kg : 0.0);
 	const float Warm = FMath::Clamp(Turned / 0.35f, 0.f, 1.f), All = P.Alpha;
 	P.Alpha = All * Warm;
 	// Tek renk: önem koyulukla, durum şekille ve yanıp sönmeyle anlatılır.
@@ -174,6 +183,19 @@ int32 UA9TabletWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 		Row(TEXT("ALT"), !Nav->bAltitudeValid ? FString(TEXT("---")) : (Alt >= 10000.0 ? FString::Printf(TEXT("%.1f"), Alt * 0.001) : FString::Printf(TEXT("%.0f"), Alt)), Alt >= 10000.0 ? TEXT("KM") : TEXT("M"), Yy);
 		Row(TEXT("VEL"), FString::Printf(TEXT("%.*f"), Vel < 20.0 ? 1 : 0, Vel), TEXT("M/S"), Yy + 38.0 * Kt);
 	};
+	if (T->TimerShown())
+	{
+		// Yazarken girilen haneler, sonra kalan süre. Süre dolunca yanıp söner.
+		const int32 S = T->EndAt > 0.0 ? T->Left() : -1;
+		const FString Mm = S >= 0 ? FString::Printf(TEXT("%02d"), S / 60) : T->Typed.LeftChop(2), Ss = S >= 0 ? FString::Printf(TEXT("%02d"), S % 60) : T->Typed.Right(2);
+		const double Ty = Floor - 44.0 * Kt, Tx = L + 94.0 * Kt;
+		Tag(TEXT("TIME"), L + 4.0 * Kt, Ty + 9.0 * Kt, 74.0 * Kt);
+		if (S != 0 || FMath::Fmod(Clock, 0.8f) < 0.5f)
+		{
+			Digits(Mm, 2, Tx, Ty, 40.0 * Kt); Digits(Ss, 2, Tx + 72.0 * Kt, Ty, 40.0 * Kt);
+			if (S < 0 || S % 2 == 0) { P.Box(Tx + 59.0 * Kt, Ty + 11.0 * Kt, 4.5 * Kt, 4.5 * Kt, Ink); P.Box(Tx + 59.0 * Kt, Ty + 25.0 * Kt, 4.5 * Kt, 4.5 * Kt, Ink); }
+		}
+	}
 	double Y = Top;
 	double Tl = L, Tr_ = R;   // yazı sütunu; geminin içinde yanlara çizim ve haneler girer
 	auto Para = [&](const FString& Raw, const FSlateFontInfo& F, const FLinearColor& C, double Step, double Indent, int32 Max)
@@ -348,8 +370,8 @@ int32 UA9TabletWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 	// Tuşlar tabletin yanında, altta; söz yalnız burada.
 	P.Layer = Layer + 9;
 	P.Alpha = All * 0.85f * static_cast<float>(Z);
-	const FString Kp[2] = { (bPad ? A9Gamepad::Names(TEXT("LB / RB")) : FString(TEXT("A / D"))) + TEXT(": ") + Tr(TEXT("Page")), (bPad ? A9Gamepad::Names(TEXT("B")) : FString(TEXT("TAB"))) + TEXT(": ") + Tr(TEXT("Put away")) };
-	for (int32 i = 0; i < 2; ++i) { P.Prompt(Kp[i], P.S.X - 40.0 * K - P.PromptWidth(Kp[i], 14.0) * 0.5, P.S.Y - (96.0 - i * 42.0) * K, 14.0, FA9Pen::Ivory, FA9Pen::Ivory); }
+	const FString Kp[3] = { (bPad ? A9Gamepad::Names(TEXT("LB / RB")) : FString(TEXT("A / D"))) + TEXT(": ") + Tr(TEXT("Page")), (bPad ? A9Gamepad::Names(TEXT("B")) : FString(TEXT("TAB"))) + TEXT(": ") + Tr(TEXT("Put away")), FString(bPad ? TEXT("X") : TEXT("0-9")) + TEXT(": ") + Tr(TEXT("Timer")) };
+	for (int32 i = 0; i < 3; ++i) { P.Prompt(i == 2 && bPad ? A9Gamepad::Names(Kp[i]) : Kp[i], P.S.X - 40.0 * K - P.PromptWidth(Kp[i], 14.0) * 0.5, P.S.Y - (96.0 - (i == 2 ? -1 : i) * 42.0) * K, 14.0, FA9Pen::Ivory, FA9Pen::Ivory); }
 	return Layer + 13;
 }
 
@@ -360,6 +382,13 @@ FReply UA9TabletWidget::NativeOnKeyDown(const FGeometry& G, const FKeyEvent& E)
 	const FKey K = E.GetKey();
 	auto Is = [&K](std::initializer_list<FKey> L) { for (const FKey& X : L) { if (K == X) { return true; } } return false; };
 	if (E.IsRepeat()) { return FReply::Handled(); }
+	static const FKey Row[10] = { EKeys::Zero, EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine };
+	static const FKey Pad[10] = { EKeys::NumPadZero, EKeys::NumPadOne, EKeys::NumPadTwo, EKeys::NumPadThree, EKeys::NumPadFour, EKeys::NumPadFive, EKeys::NumPadSix, EKeys::NumPadSeven, EKeys::NumPadEight, EKeys::NumPadNine };
+	for (int32 i = 0; i < 10; ++i) { if (K == Row[i] || K == Pad[i]) { T->Key(i); return FReply::Handled(); } }
+	if ((K == EKeys::Enter && !T->Typed.IsEmpty()) || (K == EKeys::Gamepad_FaceButton_Left && !T->Typed.IsEmpty())) { T->Key(10); return FReply::Handled(); }
+	if (Is({ EKeys::Delete, EKeys::C, EKeys::Gamepad_FaceButton_Left }) || (K == EKeys::BackSpace && !T->Typed.IsEmpty())) { if (T->TimerShown()) { T->Key(11); } else if (K == EKeys::Gamepad_FaceButton_Left) { T->Nudge(1); } return FReply::Handled(); }
+	if (Is({ EKeys::Up, EKeys::Gamepad_DPad_Up })) { T->Nudge(1); return FReply::Handled(); }
+	if (Is({ EKeys::Down, EKeys::Gamepad_DPad_Down })) { T->Nudge(-1); return FReply::Handled(); }
 	if (Is({ EKeys::Tab, EKeys::Escape, EKeys::BackSpace, EKeys::Q, EKeys::Gamepad_FaceButton_Right, EKeys::Gamepad_Special_Left, EKeys::Gamepad_Special_Right })) { T->Toggle(); }
 	else if (Is({ EKeys::Left, EKeys::A, EKeys::Gamepad_LeftShoulder, EKeys::Gamepad_DPad_Left, EKeys::Gamepad_LeftStick_Left })) { T->Turn(-1); }
 	else if (Is({ EKeys::Right, EKeys::D, EKeys::Gamepad_RightShoulder, EKeys::Gamepad_DPad_Right, EKeys::Gamepad_LeftStick_Right, EKeys::Gamepad_FaceButton_Bottom, EKeys::Enter })) { T->Turn(1); }
@@ -468,6 +497,46 @@ void UA9TabletSubsystem::Turn(int32 Direction)
 	A9Semiotic::Play(this, EA9Tone::Click, 0.5f);
 }
 
+int32 UA9TabletSubsystem::Parse(const FString& In)
+{
+	const int32 N = FCString::Atoi(*In);
+	return FMath::Clamp((N / 100) * 60 + N % 100, 0, 99 * 60 + 59);
+}
+
+int32 UA9TabletSubsystem::Left() const
+{
+	return EndAt > 0.0 && GetWorld() ? FMath::Max(0, FMath::CeilToInt32(EndAt - GetWorld()->GetTimeSeconds())) : -1;
+}
+
+void UA9TabletSubsystem::Key(int32 N)
+{
+	Pressed = FMath::Clamp(N, 0, 11); PressedAt = FPlatformTime::Seconds();
+	bool bOk = true;
+	if (N == 11) { Typed.Reset(); EndAt = 0.0; Rang = 0; }
+	else if (N == 10)
+	{
+		const int32 S = Parse(Typed);
+		bOk = S > 0;
+		if (bOk) { EndAt = GetWorld()->GetTimeSeconds() + S; Rang = 0; }
+		Typed.Reset();
+	}
+	else
+	{
+		EndAt = 0.0; Rang = 0;   // yeni süre yazılırken eskisi durur
+		if (Typed.Len() < 4 && !(Typed.IsEmpty() && N == 0)) { Typed.AppendInt(N); } else { bOk = false; }
+	}
+	A9Semiotic::Play(this, bOk ? EA9Tone::Click : EA9Tone::Refused, 0.6f);
+}
+
+void UA9TabletSubsystem::Nudge(int32 Minutes)
+{
+	const int32 M = FMath::Clamp((EndAt > 0.0 ? Left() / 60 : Parse(Typed) / 60) + Minutes, 0, 99);
+	EndAt = 0.0; Rang = 0;
+	Typed = M > 0 ? FString::Printf(TEXT("%d00"), M) : FString();
+	PressedAt = FPlatformTime::Seconds(); Pressed = -1;
+	A9Semiotic::Play(this, EA9Tone::Click, 0.6f);
+}
+
 void UA9TabletSubsystem::Tick(float)
 {
 	const double Real = FPlatformTime::Seconds();
@@ -491,8 +560,18 @@ void UA9TabletSubsystem::Tick(float)
 		if (PC->WasInputKeyJustPressed(EKeys::Tab) || bTap) { ViewHeld = 0.f; Toggle(); }
 	}
 	else { ViewHeld = 0.f; }
+	// Süre doldu: iki saniye arayla üç kez çalar, tablet kapalıysa simgesi belirir. CLR ya da yeni süre susturur.
+	if (EndAt > 0.0 && Rang < 3 && W->GetTimeSeconds() >= EndAt + Rang * 2.0)
+	{
+		A9Semiotic::Play(this, EA9Tone::Caution, 0.8f);
+		A9Gamepad::Kick(this, 0.3f, 0.12f);
+		if (!IsOpen()) { TipLeft = 5.f; }
+		if (++Rang == 1) { UE_LOG(LogA9Tablet, Display, TEXT("[A9] Tablet geri sayımı doldu")); }
+	}
+	if (EndAt > 0.0 && W->GetTimeSeconds() >= EndAt + 60.0) { EndAt = 0.0; Rang = 0; }
 	if (Held && Held->IsInViewport())
 	{
+		Held->Low = FMath::FInterpTo(Held->Low, Real - PressedAt < 2.5 ? 1.f : 0.f, Dt, 6.f);
 		Held->Clock += Dt; Held->Turned += Dt;
 		Held->Open = FMath::Clamp(Held->Open + Dt * (bClosing ? -3.0f : 1.45f), 0.f, 1.f);
 		if (IsOpen() && Page == 0 && Held->Clock > 0.f && Held->Turned > 3.f) { bUnread = false; }
@@ -512,12 +591,13 @@ FString UA9TabletSubsystem::Debug(const TArray<FString>& Args)
 	const FString A = Args.Num() ? Args[0] : TEXT("durum");
 	if ((A == TEXT("ac") && !IsOpen()) || (A == TEXT("kapat") && IsOpen())) { Toggle(); }
 	else if (A == TEXT("sayfa") && Args.Num() > 1) { Page = FMath::Clamp(FCString::Atoi(*Args[1]), 0, PagesN - 1); if (Held) { Held->Turned = 0.f; } }
-	return FString::Printf(TEXT("tablet %s, sayfa %d, iş '%s', neden '%s', önceki %d, telsiz %d, yazı tipi %s"), IsOpen() ? TEXT("elde") : TEXT("kapalı"), Page, *Now, *Why, Before.Num(), Log.Num(), A9Type::Ready() ? TEXT("tamam") : TEXT("EKSIK"));
+	else if (A == TEXT("tus") && Args.Num() > 1) { for (int32 i = 1; i < Args.Num(); ++i) { Key(FCString::Atoi(*Args[i])); } }
+	return FString::Printf(TEXT("süre %d sn, yazılan '%s', "), Left(), *Typed) + FString::Printf(TEXT("tablet %s, sayfa %d, iş '%s', neden '%s', önceki %d, telsiz %d, yazı tipi %s"), IsOpen() ? TEXT("elde") : TEXT("kapalı"), Page, *Now, *Why, Before.Num(), Log.Num(), A9Type::Ready() ? TEXT("tamam") : TEXT("EKSIK"));
 }
 
 namespace
 {
-	FAutoConsoleCommandWithWorldAndArgs CmdTablet(TEXT("a9.Tablet"), TEXT("Görev tableti: ac | kapat | sayfa <0-2> | durum"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	FAutoConsoleCommandWithWorldAndArgs CmdTablet(TEXT("a9.Tablet"), TEXT("Görev tableti: ac | kapat | sayfa <0-2> | tus <0-9, 10 ENTR, 11 CLR> | durum"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 	{
 		if (UA9TabletSubsystem* T = World ? World->GetSubsystem<UA9TabletSubsystem>() : nullptr) { UE_LOG(LogA9Tablet, Display, TEXT("[A9] %s"), *T->Debug(Args)); }
 	}));

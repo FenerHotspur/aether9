@@ -2,7 +2,8 @@
 // Görev tableti (sahibin fikri, 2026-12-24): eskimiş metal bir kutu. Tab ya da kısa View ile ele alınır. Uçuş durmaz.
 // Gövde sahibin Gemini resmidir. Dönem: ilk sıvı kristal gösterge 1968'dedir (RCA); elde taşınan böyle bir tablet 1969'da yoktu, alternatif tarihtir.
 // Sayfalar: MISSION (amaç, şimdiki iş, öncekiler), SHIP (gerçek göstergeler), LOG (telsizde söylenenler).
-// Ekrandaki görev satırları burada kalır, bu yüzden ekranda sönebilirler. Konsol: a9.Tablet ac | kapat | sayfa <0-2> | durum
+// Rakam tuşları geri sayım kurar: 430 ENTR = 4 dakika 30 saniye. CLR siler.
+// Ekrandaki görev satırları burada kalır, bu yüzden ekranda sönebilirler. Konsol: a9.Tablet ac | kapat | sayfa <0-2> | durum | tus <0-11>
 #pragma once
 
 #include "Blueprint/UserWidget.h"
@@ -22,7 +23,7 @@ class AETHER9_API UA9TabletWidget : public UUserWidget
 public:
 	/** true: elde duran tablet. false: yeni iş gelince köşede beliren tablet simgesi. */
 	bool bHeld = false;
-	float Open = 0.f, Hint = 0.f, Clock = 0.f, Turned = 0.f;
+	float Open = 0.f, Hint = 0.f, Clock = 0.f, Turned = 0.f, Low = 0.f;
 	TWeakObjectPtr<class UA9TabletSubsystem> Owner;
 	UPROPERTY(Transient) TObjectPtr<UTexture2D> Body;
 	UPROPERTY(Transient) TObjectPtr<UTexture2D> Glass;
@@ -71,6 +72,16 @@ public:
 	FString Now, Why, Numbers, Hand;
 	double NowAt = 0.0, NumbersAt = -100.0, HandAt = -100.0;
 	TArray<FA9TabletLine> Before, Log;
+
+	/** Geri sayım (rakam tuşları, ENTR, CLR): oyuncu kendi süresini kurar, tablet kaldırılsa da haber verir. */
+	void Key(int32 N);                       // 0-9, 10 ENTR, 11 CLR
+	void Nudge(int32 Minutes);               // kumanda: dakika ekler ya da çıkarır
+	static int32 Parse(const FString& Typed); // "430" = 4 dakika 30 saniye
+	int32 Left() const;                      // kalan saniye; kurulu değilse -1
+	bool TimerShown() const { return !Typed.IsEmpty() || EndAt > 0.0; }
+	FString Typed;
+	double EndAt = 0.0, PressedAt = -100.0;
+	int32 Pressed = -1, Rang = 0;
 
 private:
 	static UA9TabletSubsystem* Get(const UObject* Context);

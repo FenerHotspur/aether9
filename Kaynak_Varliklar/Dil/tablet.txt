@@ -15,3 +15,4 @@ BATTERY|BATTERI|AKÜ
 CARBON DIOXIDE|KULDIOXID|KARBONDİOKSİT
 Page|Side|Sayfa
 Put away|Læg væk|Kaldır
+Timer|Nedtælling|Geri sayım
