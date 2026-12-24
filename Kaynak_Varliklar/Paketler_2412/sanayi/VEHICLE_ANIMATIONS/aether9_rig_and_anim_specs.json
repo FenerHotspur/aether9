@@ -1,0 +1,90 @@
+{
+  "skeleton_naming_convention": "SKEL_A9_<AssetName>",
+  "core_bone_hierarchy": [
+    "root",
+    "chassis_base",
+    "suspension_fl / fr / rl / rr -> wheel_fl / fr / rl / rr",
+    "shoulder_l / r -> upper_arm_l / r -> drum_pivot_l / r",
+    "turret_base -> boom_pivot -> stick_pivot -> bucket_pivot",
+    "drill_mast_pivot -> drill_carriage -> drill_spindle",
+    "lidar_pan -> lidar_tilt",
+    "antenna_azimuth -> antenna_elevation"
+  ],
+  "required_animations": [
+    {
+      "name": "A9_Drive_Loop",
+      "fps": 30,
+      "notes": "Wheel/track velocity synced to ground speed via AnimBP"
+    },
+    {
+      "name": "A9_Track_UVScroll",
+      "fps": 30,
+      "notes": "Spline instanced grouser plates + UV track normal scroll"
+    },
+    {
+      "name": "A9_Suspension_Compression",
+      "fps": 30,
+      "notes": "4-point/rocker-bogie IK spring-damper raycasts"
+    },
+    {
+      "name": "A9_Arm_Articulation",
+      "fps": 30,
+      "notes": "Two-bone IK with shoulder brake lock pose"
+    },
+    {
+      "name": "A9_Bucket_Dig_Cycle",
+      "fps": 30,
+      "notes": "Entry -> cut -> curl -> lift -> ballistic spill"
+    },
+    {
+      "name": "A9_Soil_Load_Dump",
+      "fps": 30,
+      "notes": "Synced with Niagara regolith pour emitter"
+    },
+    {
+      "name": "A9_Drill_Percussive",
+      "fps": 30,
+      "notes": "150 RPM rotation + micro-axial hammer vibration"
+    },
+    {
+      "name": "A9_Rock_Crusher_Jaw",
+      "fps": 30,
+      "notes": "Eccentric jaw oscillation + dust burst"
+    },
+    {
+      "name": "A9_Conveyor_Continuous",
+      "fps": 30,
+      "notes": "Helical screw rotation + regolith ribbon shader"
+    },
+    {
+      "name": "A9_SolarArray_Deploy",
+      "fps": 30,
+      "notes": "Accordion/roll-out mast extension (12s sequence)"
+    },
+    {
+      "name": "A9_Antenna_Deploy",
+      "fps": 30,
+      "notes": "Gimbal lock release + Earth/orbiter tracking"
+    },
+    {
+      "name": "A9_Equipment_Dock",
+      "fps": 30,
+      "notes": "Self-aligning umbilical mating + latch lock"
+    },
+    {
+      "name": "A9_Maintenance_Service",
+      "fps": 30,
+      "notes": "Panel hinge open + module swap"
+    },
+    {
+      "name": "A9_Emergency_Shutdown",
+      "fps": 30,
+      "notes": "Immediate safe brake lock + mast park"
+    },
+    {
+      "name": "A9_Power_Restore",
+      "fps": 30,
+      "notes": "Sequential actuator homing + sensor sweep"
+    }
+  ]
+}

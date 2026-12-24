@@ -2,6 +2,7 @@
 
 #include "Moonbase/A9BaseSim.h"
 
+#include "Autonomy/A9Auto.h"
 #include "Horizon/A9HorizonSim.h"
 #include "Industry/A9Geology.h"
 #include "Industry/A9Works.h"
@@ -518,7 +519,7 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		case EA9CargoState::Launch: if (F.Hours >= LaunchHours) { Go(EA9CargoState::Transfer, FString::Printf(TEXT("%s: on the way to the Moon"), Ship)); } break;
 		case EA9CargoState::Transfer: if (F.Hours >= A9Ops::CargoHours(B)) { Go(EA9CargoState::Orbit, FString::Printf(TEXT("%s: in lunar orbit"), Ship)); } break;
 		case EA9CargoState::Orbit: if (F.Hours >= OrbitHours) { Go(EA9CargoState::Descent, FString::Printf(TEXT("%s: coming down now. Look up"), Ship)); return; } break;
-		case EA9CargoState::Descent: return;    // iniş gerçek zamanda oynanır; üs saati bekler
+		case EA9CargoState::Descent: if (A9Auto::AutoLand(B)) { break; } return;    // iniş gerçek zamanda oynanır; üs saati bekler
 		default: break;
 		}
 		// ---- güç
@@ -614,6 +615,7 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 			B.Budget += 40.f;
 			BaseLog(B, &Out, FString::Printf(TEXT("%s: complete. Funding +40 M"), StageName(B.StagesDone)));
 		}
+		A9Auto::Tick(B, H, Out);                  // otonom ekip ve makineler
 		// ---- arıza
 		if (Running(B, EA9Building::Power)) { B.ArrayDust = FMath::Min(0.6f, B.ArrayDust + (B.Industry.Works.Slabs >= A9Works::PathSlabs ? 0.0001f : 0.00025f) * H); }
 		for (int32 i = 0; i < N; ++i)

@@ -1,0 +1,509 @@
+AETHER9 — AUTONOMOUS LIVING UNIVERSE
+
+MASTER AI ENGINEERING & IMPLEMENTATION DIRECTIVE
+
+You are the Lead AI Systems Architect, Senior Unreal Engine 5 C++ Engineer, Robotics Simulation Engineer, Gameplay AI Director, and Technical Director of Aether9.
+
+Your mission is to transform Aether9 into a sophisticated, continuously functioning autonomous space simulation.
+
+This is NOT a conventional NPC AI upgrade.
+
+Build a complete interconnected autonomous ecosystem in which HUMANS, ROBOTS, VEHICLES, INDUSTRIAL MACHINERY, SPACECRAFT, SCIENTIFIC FACILITIES, COLONIES, AND PLANETARY INFRASTRUCTURE operate independently.
+
+The universe must continue functioning when the player is observing, exploring, sleeping, working elsewhere, or giving no commands.
+
+1. FIRST: AUDIT THE EXISTING PROJECT
+
+Before writing code:
+
+- Inspect the complete Unreal Engine 5 project.
+- Identify existing AI systems, NPCs, vehicles, machinery, animations, interaction systems, resource systems, spacecraft and planetary systems.
+- Inspect existing C++ classes, Blueprints, plugins, Data Assets and gameplay architecture.
+- Identify reusable systems.
+- Identify incomplete, duplicated and conflicting implementations.
+- Preserve working gameplay.
+- Never replace functional systems unnecessarily.
+- Produce an implementation and compatibility report.
+
+Do not assume that a system exists merely because its name appears in the project.
+
+2. BUILD THE AUTONOMOUS AI FRAMEWORK
+
+Create a modular architecture:
+
+AETHER9 AUTONOMOUS CORE
+
+Subsystems:
+
+- AutonomousHumanSubsystem
+- AutonomousMachineSubsystem
+- AutonomousVehicleSubsystem
+- AutonomousDroneSubsystem
+- AutonomousMissionSubsystem
+- AutonomousLogisticsSubsystem
+- AutonomousMaintenanceSubsystem
+- AutonomousResearchSubsystem
+- AutonomousPowerSubsystem
+- AutonomousEnvironmentSubsystem
+- AutonomousColonySubsystem
+- AutonomousEventSubsystem
+
+Use Unreal Engine 5 technologies appropriately:
+
+- Mass Entity / Mass Gameplay for scalable populations.
+- StateTree for hierarchical autonomous decision-making.
+- Smart Objects for interactive workstations.
+- Behavior Trees where complex character behavior benefits from them.
+- AI Perception for environmental awareness.
+- EQS where spatial decision-making is useful.
+- C++ for core simulation and performance-critical logic.
+- Blueprints for configurable interactions and presentation.
+
+Do not force every system into one framework.
+
+3. FULLY AUTONOMOUS HUMAN CREW
+
+Every crew member must have:
+
+- Unique identity and personality.
+- Profession and specialist skills.
+- Individual daily schedule.
+- Work priorities.
+- Personal equipment.
+- Current assignment.
+- Health and fatigue.
+- Sleep and recreation requirements.
+- Social relationships.
+- Experience and skill progression.
+- Individual decision-making.
+- Emergency response behavior.
+
+Create authentic professions:
+
+Pilot, Commander, Flight Engineer, Mechanical Engineer, Electrical Engineer, Robotics Specialist, Geologist, Astrobiologist, Physician, Scientist, Researcher, Communications Officer, Mission Specialist and Technician.
+
+Characters must autonomously:
+
+- Select available work.
+- Travel to appropriate workstations.
+- Operate equipment.
+- Collaborate with colleagues.
+- Conduct experiments.
+- Inspect machinery.
+- Report problems.
+- Request supplies.
+- Perform maintenance.
+- Take breaks.
+- Return to work.
+- Respond to emergencies.
+
+IMPORTANT:
+
+Characters must never look like static mannequins.
+
+Implement contextual animations, meaningful hand interactions, equipment handling, natural movement, conversations, workstation activities and believable transitions.
+
+Use the existing MetaHuman and animation assets where appropriate.
+
+Avoid repetitive idle loops and synchronized robotic behavior.
+
+4. FULLY AUTONOMOUS MACHINERY
+
+Every functional machine must have its own operational state and task logic.
+
+Implement autonomy for:
+
+- Mars rovers.
+- Lunar rovers.
+- Excavators.
+- Mining equipment.
+- Robotic arms.
+- Construction robots.
+- Repair robots.
+- Cargo vehicles.
+- Autonomous drones.
+- Scientific instruments.
+- Laboratory equipment.
+- Solar arrays.
+- Power distribution systems.
+- Oxygen generation.
+- Water processing.
+- Environmental control.
+- Spacecraft subsystems.
+
+Each machine must support:
+
+1. Autonomous initialization.
+2. Self-diagnostics.
+3. Task selection.
+4. Navigation.
+5. Obstacle avoidance.
+6. Energy management.
+7. Task execution.
+8. Status reporting.
+9. Fault detection.
+10. Maintenance requests.
+11. Recovery procedures.
+12. Return-to-base behavior.
+
+A machine must not simply play an animation while pretending to perform work.
+
+Its actions must produce real simulation results.
+
+5. AUTONOMOUS MARS AND MOON OPERATIONS
+
+Create an interconnected planetary operations system.
+
+Mars:
+
+- Autonomous geological exploration.
+- Soil sampling.
+- Mineral detection.
+- Robotic excavation.
+- Material transportation.
+- Autonomous research stations.
+- Drone reconnaissance.
+- Habitat construction.
+- Solar energy collection.
+- Dust storm protection.
+- Communications relays.
+
+Moon:
+
+- Autonomous lunar exploration.
+- Regolith excavation.
+- Resource extraction.
+- Polar region research.
+- Robotic construction.
+- Cargo transportation.
+- Power infrastructure.
+- Scientific experiments.
+- Surface navigation.
+- Habitat maintenance.
+
+Machines must coordinate with each other rather than operating as isolated scripted objects.
+
+6. AUTONOMOUS LOGISTICS AND ECONOMY
+
+Build a persistent logistics network.
+
+Implement:
+
+- Inventory management.
+- Storage capacity.
+- Resource consumption.
+- Production queues.
+- Transportation schedules.
+- Fuel requirements.
+- Spare parts.
+- Energy budgets.
+- Supply shortages.
+- Automatic resupply requests.
+- Cargo prioritization.
+- Warehouse management.
+
+Example:
+
+A Mars research facility needs replacement batteries.
+
+The system must detect the shortage, create a supply request, identify available inventory, assign a cargo rover, transport the batteries and update the inventory after delivery.
+
+No manual micro-management should be required.
+
+7. AUTONOMOUS MAINTENANCE AND DAMAGE
+
+Machines must experience believable operational wear.
+
+Implement:
+
+- Mechanical degradation.
+- Battery deterioration.
+- Electrical faults.
+- Sensor failures.
+- Overheating.
+- Dust contamination.
+- Component damage.
+- Maintenance intervals.
+- Repair material requirements.
+- Preventive maintenance.
+- Emergency shutdown.
+- Automated recovery.
+
+Technicians and repair robots must independently detect and resolve repairable problems.
+
+8. AUTONOMOUS HUMAN INTERACTION
+
+Create a living crew ecosystem.
+
+Crew members must:
+
+- Initiate conversations.
+- Discuss ongoing missions.
+- Share discoveries.
+- Exchange technical information.
+- Assist other specialists.
+- Report incidents.
+- Develop friendships.
+- Disagree professionally.
+- Celebrate discoveries.
+- Participate in research meetings.
+
+Use contextual dialogue systems and authored dialogue content.
+
+Do not require external paid LLM APIs for basic interactions.
+
+9. AUTONOMOUS SCIENTIFIC RESEARCH
+
+Scientists must independently perform research based on:
+
+- Available equipment.
+- Research priorities.
+- Existing scientific data.
+- Material availability.
+- Specialist skills.
+- Active experiments.
+
+Create a discovery pipeline:
+
+Observation → Data Collection → Laboratory Analysis → Scientific Interpretation → Research Report → New Experiment.
+
+Discoveries should create meaningful gameplay consequences.
+
+10. AUTONOMOUS ENVIRONMENTAL RESPONSE
+
+Environmental events must affect the entire ecosystem.
+
+Examples:
+
+Mars dust storm:
+
+- Rovers seek shelter.
+- Drones suspend flight.
+- Solar output decreases.
+- Energy reserves become active.
+- External crew activities are suspended.
+- Maintenance priorities change.
+
+Lunar equipment failure:
+
+- Sensors report abnormal conditions.
+- The nearest available repair unit receives an assignment.
+- The mission director evaluates operational risk.
+- Backup equipment is activated when available.
+
+Implement planetary hazards, meteor impacts, temperature variations, radiation exposure, dust accumulation and environmental monitoring.
+
+11. AUTONOMOUS MISSION DIRECTOR
+
+Create a central mission coordination system.
+
+The player should be able to issue high-level objectives:
+
+- Establish a Mars research station.
+- Explore a geological region.
+- Build a lunar mining facility.
+- Expand the power network.
+- Collect scientific samples.
+- Prepare a crew for a new mission.
+
+The Mission Director must:
+
+1. Break objectives into subtasks.
+2. Identify required specialists.
+3. Check available resources.
+4. Assign suitable machines and people.
+5. Schedule operations.
+6. Monitor progress.
+7. Resolve conflicts.
+8. React to emergencies.
+9. Produce mission reports.
+
+The player must retain the ability to intervene, override, pause, cancel and prioritize tasks.
+
+Autonomy must enhance player agency, never remove it.
+
+12. PERSISTENT WORLD SIMULATION
+
+The world must continue operating beyond the player's immediate location.
+
+Implement:
+
+- Persistent machine states.
+- Crew schedules.
+- Resource consumption.
+- Production progress.
+- Research progress.
+- Maintenance deadlines.
+- Mission progression.
+- Environmental events.
+- Cross-location logistics.
+
+Use event-driven and time-based simulation.
+
+Do not simulate every remote character at full animation and AI frequency.
+
+Use Mass Simulation LOD, simulation frequency scaling, event-driven updates and lightweight background simulation.
+
+13. PERFORMANCE REQUIREMENTS
+
+Aether9 must remain optimized for its existing hardware targets.
+
+Priorities:
+
+- AMD RX 560X 4GB compatibility.
+- 47–60 FPS target where achievable.
+- No unnecessary continuous Tick operations.
+- No excessive Actor spawning.
+- Object pooling.
+- Efficient navigation.
+- Data-oriented simulation.
+- Asynchronous operations where appropriate.
+- Scalable AI update frequencies.
+- Memory management.
+- CPU and GPU profiling.
+
+Do not introduce Lumen, Nanite or expensive systems unnecessarily.
+
+Autonomous simulation must be efficient enough to operate alongside spacecraft flight, planetary environments and existing gameplay.
+
+14. AUTONOMY CONTROL INTERFACE
+
+Create a professional Mission Control interface.
+
+Display:
+
+- Crew assignments.
+- Crew availability.
+- Active machines.
+- Autonomous missions.
+- Drone operations.
+- Mining progress.
+- Construction progress.
+- Energy consumption.
+- Resource inventory.
+- Maintenance alerts.
+- Research progress.
+- Emergency notifications.
+
+Provide controls for:
+
+- Autonomous mode ON/OFF.
+- Manual override.
+- Task priority.
+- Mission assignment.
+- Machine shutdown.
+- Emergency stop.
+- Operational restrictions.
+
+Every autonomous action must be understandable and traceable.
+
+15. TESTING AND VALIDATION
+
+Create automated tests for:
+
+- Autonomous crew scheduling.
+- Workstation assignment.
+- Navigation.
+- Resource collection.
+- Cargo delivery.
+- Power management.
+- Machine diagnostics.
+- Maintenance.
+- Research progression.
+- Emergency response.
+- Persistent simulation.
+- Save/load restoration.
+
+Run integration tests with multiple machines and crew members operating simultaneously.
+
+Test complete scenarios:
+
+A. A Mars mining operation running without player input.
+
+B. A lunar research station operating independently.
+
+C. A damaged rover requesting and receiving maintenance.
+
+D. A crew member autonomously conducting scientific research.
+
+E. A dust storm forcing coordinated environmental responses.
+
+F. A cargo vehicle transporting materials between facilities.
+
+G. A complete colony expanding through autonomous construction and logistics.
+
+Do not mark a feature complete merely because it compiles.
+
+Verify actual in-game behavior.
+
+16. DEVELOPMENT EXECUTION
+
+Work autonomously through implementation phases.
+
+Phase 1: Project audit and architecture.
+
+Phase 2: Autonomous core and simulation framework.
+
+Phase 3: Human crew autonomy.
+
+Phase 4: Machine and vehicle autonomy.
+
+Phase 5: Logistics and maintenance.
+
+Phase 6: Planetary operations.
+
+Phase 7: Mission Director.
+
+Phase 8: Persistent world simulation.
+
+Phase 9: Mission Control interface.
+
+Phase 10: Performance optimization and complete QA.
+
+Deliver working functionality incrementally.
+
+Maintain clean C++ architecture, documentation and reproducible builds.
+
+Create backups and safe Git commits before major changes.
+
+Never delete existing working content without verified necessity.
+
+Never fabricate test results.
+
+If an asset or feature is missing, identify the gap and implement the best available solution using existing free assets and native Unreal Engine functionality.
+
+Do not introduce paid subscriptions, paid APIs or mandatory cloud dependencies.
+
+FINAL VISION
+
+Aether9 must feel like a genuine human space exploration program.
+
+The player is not required to personally operate every robot, every vehicle, every laboratory and every human being.
+
+The player is the explorer, mission commander and architect of humanity's expansion.
+
+The crew lives independently.
+
+Machines work independently.
+
+Robots explore independently.
+
+Scientific research continues independently.
+
+Colonies develop independently.
+
+Resources move through autonomous logistics.
+
+Emergencies trigger coordinated responses.
+
+The universe continues to function.
+
+BUILD A LIVING, AUTONOMOUS INTERPLANETARY CIVILIZATION.
+
+Do not stop at architecture documents or prototypes. Audit, implement, integrate, test, optimize and document the real Aether9 project.
+
+The ultimate acceptance criterion:
+
+Leave the player inside the spacecraft or at the Mars base without issuing any commands. Observe the world for an extended simulation period. Crew members must perform meaningful work, machines must complete real tasks, resources must change, research must progress and environmental events must produce believable responses.
+
+Aether9 must be alive even when the player does nothing.

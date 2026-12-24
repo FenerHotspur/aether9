@@ -3,6 +3,7 @@
 
 #include "Moonbase/A9BaseSite.h"
 
+#include "Autonomy/A9Auto.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Crew/A9CrewGrowth.h"
 #include "EngineUtils.h"
@@ -157,6 +158,8 @@ void AA9BaseSite::TickCrew(float Dt)
 		int32 Job = -1;
 		if (i == 0 && C.NoParts <= 0.f) { for (int32 k = 0; k < A9Base::N; ++k) { if (B.Buildings[k].Fault && A9Base::Running(B, static_cast<EA9Building>(k)) && k != C.At) { Job = k; break; } }
 			for (int32 k = 0; Job < 0 && k < A9Base::N; ++k) { if (k != C.At && k != static_cast<int32>(EA9Building::Landing) && A9Base::Running(B, static_cast<EA9Building>(k)) && A9Base::WearOf(B, k) >= A9Base::WearNotice && B.Parts >= 0.25f) { Job = k; } } }
+		// Otonom görev: kişi işinin olduğu yapıya gider ve iş sürdükçe orada kalır.
+		if (Job < 0) { const int32 Go = A9Auto::PlaceOf(B, i); if (Go >= 0 && Go == C.At) { C.Stay = FMath::Max(C.Stay, 3.f); } else if (Go >= 0) { Job = Go; } }
 		if (C.Stay > 0.f && Job < 0) { continue; }
 		CrewNext(i, Job);
 	}

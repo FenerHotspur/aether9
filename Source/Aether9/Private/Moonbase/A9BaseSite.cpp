@@ -27,6 +27,7 @@
 #include "Industry/A9GeoField.h"
 #include "Itv/A9ItvOrbit.h"
 #include "Drone/A9DroneFlight.h"
+#include "Mars/A9Grains.h"
 #include "Mars/A9MarsLander.h"
 #include "Health/A9GymRoom.h"
 #include "Industry/A9Geology.h"
@@ -58,6 +59,11 @@ namespace
 	TAutoConsoleVariable<int32> CVarBasePilot(TEXT("a9.UsPilot"), 0, TEXT("Test: üssü baştan sona kuran pilot."));
 	TAutoConsoleVariable<float> CVarEarthshine(TEXT("a9.DunyaIsigi"), 0.15f, TEXT("Ay gecesinde Dünya ışığı, güneşe oran. Gerçek oran yaklaşık on binde birdir; burada göz alışması yerine geçer."));
 	TAutoConsoleVariable<float> CVarBaseLight(TEXT("a9.UsIsik"), 16000.f, TEXT("Üs iç ışıkları (lüks)."));
+
+	const FString IsruRoot(TEXT("/Game/Aether9/Mars/Meshes/SM_IS_"));
+	bool FindOrLoad(const FString& Path) { return LoadObject<UStaticMesh>(nullptr, *(Path + TEXT(".") + FPaths::GetBaseFilename(Path)), nullptr, LOAD_NoWarn | LOAD_Quiet) != nullptr; }
+	/** Mars tesisiyle ortak malzeme: Ay'da gök dolgusu ve pus kapanır, toz griye döner. */
+	void OnMoon(UStaticMeshComponent* C) { for (int32 i = 0; C && i < C->GetNumMaterials(); ++i) { if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(i)) { D->SetScalarParameterValue(TEXT("Mars"), 0.f); } } }
 
 	bool Is(const FA9BaseBuilding& B, EA9BuildState S) { return B.State == static_cast<uint8>(S); }
 	bool AtLeast(const FA9BaseBuilding& B, EA9BuildState S) { return B.State >= static_cast<uint8>(S); }
@@ -238,6 +244,7 @@ void AA9BaseSite::Begin(AA9SurfaceAstronaut* InWho, const FVector& InLander)
 	Heap->SetVisibility(false);
 	for (const FA9Crate& C : B.Crates) { SpawnCrate(C); }
 	if (B.bRobots) { BuildBots(Centre); }
+	BeginAuto(CVarBasePilot.GetValueOnGameThread() != 0);
 	if (B.Flight.State == static_cast<uint8>(EA9CargoState::Landed) || B.Flight.State == static_cast<uint8>(EA9CargoState::Unloaded))
 	{
 		// Kayıtta yerde bekleyen kargo aracı.
@@ -259,9 +266,12 @@ void AA9BaseSite::Begin(AA9SurfaceAstronaut* InWho, const FVector& InLander)
 		TArray<FString> While;
 		const float Gone = B.AwayHours;
 		B.AwayHours = 0.f;
+		B.Auto.bLive = false;
 		if (B.bFounded) { A9Base::Tick(B, Gone, While); B.Awake = 5.f; for (const FString& E : While) { UA9TabletSubsystem::Heard(this, TEXT("NOTE"), E); } }
 		UE_LOG(LogA9BaseSite, Display, TEXT("[A9] Üs: sen uçarken %.0f saat geçti, %d olay"), Gone, While.Num());
 		for (int32 i = 0; i < A9Base::N; ++i) { BuildVisual(i); }
+		for (const FA9Crate& C : B.Crates) { SpawnCrate(C); }
+		BeginAuto(false);
 		Save(true);
 	}
 	Tell(B.Flights == 0 ? TEXT("This plain is yours. Press B for the base board") : TEXT("Welcome back to the base"), 8.f);
@@ -275,6 +285,7 @@ void AA9BaseSite::EndPlay(const EEndPlayReason::Type Reason)
 	if (Ops) { Ops->Destroy(); Ops = nullptr; }
 	if (IsValid(Orbit)) { Orbit->Destroy(); Orbit = nullptr; }
 	EndCrew();
+	Rec().Auto.bLive = false;
 	RestoreSun();
 	A9LunarMemory::Save();   // çıkışta da: son 45 saniye kaybolmasın
 	Super::EndPlay(Reason);
@@ -525,8 +536,11 @@ void AA9BaseSite::BuildBots(const FVector& Near)
 		B.Root->SetupAttachment(Root);
 		B.Root->RegisterComponent();
 		Keep.Add(B.Root);
-		B.Body = Part(Names[i], B.Root);
-		for (int32 w = 0; w < 4; ++w) { B.Wheel[w] = Part(TEXT("/Game/Aether9/Expedition/Meshes/SM_EX_Arac_Teker"), B.Root); }
+		// Kazıcı, sahibin ISRU-1 resmine göre (24.12.2026): kendi gövdesi ve metal tekerleri. Varlık yoksa eskisi kalır.
+		const bool bNew = i == 1 && FindOrLoad(IsruRoot + FString(TEXT("Isru")));
+		B.Body = Part(bNew ? *(IsruRoot + FString(TEXT("Isru"))) : Names[i], B.Root);
+		for (int32 w = 0; w < 4; ++w) { B.Wheel[w] = Part(bNew ? *(IsruRoot + FString(TEXT("IsruTeker"))) : TEXT("/Game/Aether9/Expedition/Meshes/SM_EX_Arac_Teker"), B.Root); if (bNew) { OnMoon(B.Wheel[w]); } }
+		if (bNew) { OnMoon(B.Body); bIsru = true; }
 		B.P = Near + FRotator(0, B.Yaw + i * 120.0, 0).Vector() * 420.0;
 		B.P.Z = GroundZ(B.P);
 		PoseBot(B, 0.f);
@@ -534,8 +548,18 @@ void AA9BaseSite::BuildBots(const FVector& Near)
 	Arm1 = Part(TEXT("SM_MB_Kol"));
 	Arm2 = Part(TEXT("SM_MB_Kol"));
 	Nozzle = Part(TEXT("SM_MB_Uc"));
-	Drum = Part(TEXT("SM_MB_Tambur"), Digger.Root);
+	Drum = Part(bIsru ? *(IsruRoot + FString(TEXT("IsruTambur"))) : TEXT("SM_MB_Tambur"), Digger.Root);
 	Drum->SetRelativeLocation(FVector(195, 0, 42));
+	if (bIsru)
+	{
+		OnMoon(Drum);
+		DrumArm = Part(*(IsruRoot + FString(TEXT("IsruKol"))), Digger.Root); OnMoon(DrumArm);
+		DrumArm2 = Part(*(IsruRoot + FString(TEXT("IsruKol"))), Digger.Root); OnMoon(DrumArm2);
+		Drum2 = Part(*(IsruRoot + FString(TEXT("IsruTambur"))), Digger.Root); OnMoon(Drum2);
+		UMaterialInterface* Soil = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Mars/Materials/M_MR_Toprak.M_MR_Toprak"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (Soil) { UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(Soil, this); D->SetScalarParameterValue(TEXT("Mars"), 0.f); Grain = UA9Grains::Make(this, Root, D, 1.62, 0.0); }
+		PoseDrum(0.f, 0.f);
+	}
 	Glow = NewObject<UPointLightComponent>(this);
 	Glow->SetupAttachment(Root);
 	Glow->SetMobility(EComponentMobility::Movable);
@@ -545,6 +569,33 @@ void AA9BaseSite::BuildBots(const FVector& Near)
 	Glow->SetCastShadows(false);
 	Glow->SetIntensity(0.f);
 	Glow->RegisterComponent();
+}
+
+/** Önü toprakta, arkası havada; giderken ikisi de kalkar. Toprak havasız yerde düz parabolle düşer. */
+void AA9BaseSite::PoseDrum(float Dt, float Turn)
+{
+	if (!bIsru || !DrumArm || !DrumArm2 || !Drum2) { return; }
+	const bool bLow = Turn != 0.f && Turn > 0.f;
+	DrumDown = Dt > 0.f ? FMath::FInterpTo(DrumDown, bLow ? 1.0 : 0.0, static_cast<double>(Dt), 1.6) : 0.0;
+	DrumTurn += Turn * Dt;
+	const double A = FMath::Lerp(14.0, -28.5, DrumDown), C = FMath::Lerp(20.0, 26.0, DrumDown);      // kol açısı, derece
+	const FVector S0(86, 0, 96), S1(-80, 0, 100);
+	DrumArm->SetRelativeLocationAndRotation(S0, FRotator(A, 0.0, 0.0));
+	DrumArm2->SetRelativeLocationAndRotation(S1, FRotator(C, 180.0, 0.0));
+	Drum->SetRelativeLocationAndRotation(S0 + FRotator(A, 0.0, 0.0).Vector() * 124.0, FQuat(FVector::RightVector, DrumTurn));
+	Drum2->SetRelativeLocationAndRotation(S1 + FRotator(C, 180.0, 0.0).Vector() * 124.0, FQuat(FVector::RightVector, Turn < 0.f ? DrumTurn : 0.0));
+	if (!Grain || Dt <= 0.f) { return; }
+	if (Turn != 0.f && !bResting && (Turn < 0.f || DrumDown > 0.9))
+	{
+		GrainIn += Dt * (Turn > 0.f ? 26.f : 60.f);
+		const int32 N = FMath::FloorToInt32(GrainIn);
+		GrainIn -= N;
+		const FTransform T = Drum->GetComponentTransform();
+		const double Side = FMath::RandBool() ? 1.0 : -1.0;
+		const FVector At = T.GetLocation() + Digger.Root->GetComponentQuat().RotateVector(FVector(Turn > 0.f ? 24.0 : 8.0, Side * FMath::FRandRange(18.0, 64.0), Turn > 0.f ? 28.0 : -30.0));
+		if (N > 0) { Grain->Emit(At, Digger.Root->GetComponentQuat().RotateVector(FVector(Turn > 0.f ? 55.0 : 12.0, 0, Turn > 0.f ? 60.0 : 0.0)), 26.0, N, GroundZ(At)); }
+	}
+	Grain->Advance(Dt);
 }
 
 void AA9BaseSite::PoseBot(FBot& B, float Dt)
@@ -643,10 +694,12 @@ void AA9BaseSite::TickDigger(float Dt)
 	const FVector Pile = Centre + FRotator(0, 215, 0).Vector() * 3300.0;
 	const bool bWork = Rec().FeedT < 39.f || A9Base::PrintJob(Rec()) >= 0;
 	const float Fast = bResting ? 9.f : 1.f;
+	float Turn = 0.f;
 	if (DigStep == 0) { if (MoveBot(Digger, Pit, Dt, 120.0, Max)) { DigStep = 1; DigT = 0.f; } }
-	else if (DigStep == 1) { DigT += Dt * Fast; if (bWork) { Digger.Speed = 0.0; Digger.P += FRotator(0, Digger.Yaw, 0).Vector() * 9.0 * Dt; PoseBot(Digger, Dt); Drum->SetRelativeRotation(FQuat(FVector::RightVector, DigT * 3.2)); } if (DigT > 14.f && bWork) { DigStep = 2; } }
+	else if (DigStep == 1) { DigT += Dt * Fast; if (bWork) { Digger.Speed = 0.0; Digger.P += FRotator(0, Digger.Yaw, 0).Vector() * 9.0 * Dt; PoseBot(Digger, Dt); if (bIsru) { Turn = 3.2f; } else { Drum->SetRelativeRotation(FQuat(FVector::RightVector, DigT * 3.2)); } } if (DigT > 14.f && bWork) { DigStep = 2; } }
 	else if (DigStep == 2) { if (MoveBot(Digger, Pile, Dt, 420.0, Max)) { DigStep = 3; DigT = 0.f; } }
-	else { DigT += Dt * Fast; Digger.Speed = 0.0; PoseBot(Digger, Dt); Drum->SetRelativeRotation(FQuat(FVector::RightVector, -DigT * 3.2)); if (DigT > 6.f) { DigStep = 0; } }
+	else { DigT += Dt * Fast; Digger.Speed = 0.0; PoseBot(Digger, Dt); if (bIsru) { Turn = -3.2f; } else { Drum->SetRelativeRotation(FQuat(FVector::RightVector, -DigT * 3.2)); } if (DigT > 6.f) { DigStep = 0; } }
+	PoseDrum(Dt, Turn);
 	const float T = Rec().FeedT;
 	Heap->SetVisibility(T > 0.2f);
 	const double S = FMath::Pow(FMath::Max(static_cast<double>(T), 0.2) / 1.7 / 0.9, 1.0 / 3.0);
@@ -891,6 +944,7 @@ int32 AA9BaseSite::ServiceJob(const FVector& P) const
 
 FString AA9BaseSite::Prompt(const FVector& P) const
 {
+	if ((Drone.IsValid() && Drone->IsOpen()) || (MarsShip.IsValid() && MarsShip->IsOpen())) { return FString(); }
 	if (HasInput()) { return FString(); }
 	const FA9BaseRecord& B = Rec();
 	if (Lounge && PlanFor < 0) { if (const FString T = Lounge->Prompt(P); !T.IsEmpty()) { return T; } }
@@ -1366,6 +1420,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	}
 	if (B.Flight.State == static_cast<uint8>(EA9CargoState::Descent) && !bDescending) { SetResting(false); BeginDescent(); }
 	else if (Events.Num() && bResting && !CVarBasePilot.GetValueOnGameThread() && !Events[0].Contains(TEXT("way to the Moon")) && !Events[0].Contains(TEXT("lunar orbit")) && !Events[0].Contains(TEXT("lift off"))) { SetResting(false); }
+	TickAuto(Dt);
 	TickDescent(Dt);
 	Dust(Dt);
 	TickPrinter(Dt);

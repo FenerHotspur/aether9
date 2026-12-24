@@ -126,6 +126,7 @@ bool AA9DroneFlight::Setup(int32 Which, const FVector& HomeCm)
 	}
 
 	Eye = GetWorld()->SpawnActor<ACameraActor>();
+	Eye->Tags.Add(TEXT("A9Goz"));
 	UCameraComponent* C = Eye->GetCameraComponent();
 	C->bConstrainAspectRatio = false;
 	if (Before.IsValid()) { if (const UCameraComponent* Old = Before->FindComponentByClass<UCameraComponent>()) { C->PostProcessSettings = Old->PostProcessSettings; } }
@@ -442,6 +443,7 @@ FString AA9DroneFlight::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("cek")) { TestKey = 'f'; }
 	else if (A == TEXT("hedef")) { const int32 k = FMath::Clamp(static_cast<int32>(F(1)), 0, Aims.Num() - 1); const FRotator R = (ToCm(Aims[k].At) - (GetActorLocation() + FVector(0, 0, 25))).Rotation(); S.Yaw = R.Yaw; Look = R.Pitch; ZoomWant = ZoomNow = FMath::Clamp(FVector::Dist(S.P, Aims[k].At) / (Aims[k].Range * 0.6), 1.0, Spec().Zoom); }
 	else if (A == TEXT("git")) { S.P = FVector(F(1), F(2), 0.0); S.P.Z = GroundAt(FVector(F(1), F(2), 400.0)) + F(3); S.V = FVector::ZeroVector; S.bFlying = true; S.Auto = A9Drone::EAuto::Manual; }
+	else if (A == TEXT("tesis") && Mars) { const FVector D = (Mars->DigSpot() - Origin) * 0.01; S.P = D + FVector(F(1), F(2), F(3)); S.V = FVector::ZeroVector; S.bFlying = true; S.Auto = A9Drone::EAuto::Manual; const FRotator R = (D + FVector(0, 0, 1.5) - S.P).Rotation(); S.Yaw = R.Yaw; Look = R.Pitch; }
 	else if (A == TEXT("gunes") && Mars) { Mars->SetSun(F(1), F(2), F(3)); SunL = Mars->ToSun(); for (UMaterialInstanceDynamic* D : Skins) { Mars->Light(D); } if (Lens) { Lens->SetVectorParameterValue(TEXT("Gun"), FLinearColor(SunL.X, SunL.Y, SunL.Z, 0.f)); } }
 	else if (A == TEXT("kapat")) { Close(); return TEXT("kapandi"); }
 	return FString::Printf(TEXT("%s P=(%.1f %.1f %.1f) irt=%.1f hiz=%.2f yaw=%.0f gaz=%.2f enerji=%.1f W=%.0f isaret=%.2f oto=%d ucuyor=%d hasar=%.2f gorulen=%d kare=%d uzak=%.0f ruzgar=%.1f"), Spec().Id, S.P.X, S.P.Y, S.P.Z, S.Altitude(), S.V.Size(), S.Yaw, S.Gas, S.Energy, S.Watts, S.Signal,

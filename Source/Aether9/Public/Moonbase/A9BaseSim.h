@@ -8,6 +8,7 @@
 #include "Itv/A9ItvYard.h"
 #include "Operations/A9OpsRecord.h"
 #include "Moonbase/A9Lab.h"
+#include "Autonomy/A9AutoRecord.h"
 #include "Drone/A9DroneRecord.h"
 #include "Mars/A9MarsLandingSim.h"
 #include "A9BaseSim.generated.h"
@@ -163,6 +164,8 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() FA9DroneRecord Drone;
 	/** Mars inişi benzetimi (A9MarsLander). */
 	UPROPERTY() FA9MarsLandingRecord MarsLanding;
+	/** Otonom çalışma: görevler, çalışanlar, Mars robot sahası (A9Auto). */
+	UPROPERTY() FA9AutoRecord Auto;
 	/** SCI-02'nin deneyleri (A9Lab). */
 	UPROPERTY() FA9LabRecord Lab;
 	/** Motorlar için sıvı oksijen, kg (Ares Gate). */

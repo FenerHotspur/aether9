@@ -1,0 +1,79 @@
+{
+  "system_prefix": "NS_A9_",
+  "environment_differentiation": {
+    "lunar_vacuum": "No convective smoke/flame plumes. Sparks travel in straight glowing ballistic lines. Outgassing/arcing flashes sharply and decays rapidly without scattering haze.",
+    "mars_thin_co2": "610 Pa CO2 suppresses sustained combustion but allows faint ionized corona glows, Paschen-curve low-voltage breakdown arcs, and short drifting dust/soot puffs."
+  },
+  "effects": [
+    {
+      "id": "NS_A9_MotorStartup_Pulse",
+      "trigger": "Throttle > 0.05",
+      "type": "LED harmonic ramp + subtle stator thermal shimmer"
+    },
+    {
+      "id": "NS_A9_Joint_StatusLEDs",
+      "trigger": "Continuous",
+      "type": "Green=Nominal, Amber=HighTorque, Red=Fault"
+    },
+    {
+      "id": "NS_A9_ControlPanel_UI",
+      "trigger": "PowerOn",
+      "type": "High-contrast amber/white OLED emissive canvas"
+    },
+    {
+      "id": "NS_A9_PowerTransfer_Arc",
+      "trigger": "Umbilical dock/undock",
+      "type": "Brief contact spark burst on hot-disconnect only"
+    },
+    {
+      "id": "NS_A9_BatteryCharge_Bar",
+      "trigger": "Docked",
+      "type": "Segmented linear emissive shader graph"
+    },
+    {
+      "id": "NS_A9_ShortCircuit_Spark",
+      "trigger": "Cable damage > 0.7",
+      "type": "Vacuum: straight ballistic tungsten-white droplets; Mars: brief plasma arc + amber haze"
+    },
+    {
+      "id": "NS_A9_WarningBeacon_Strobe",
+      "trigger": "Active Ops",
+      "type": "Low-glare rotary/strobe amber LED (1.2 Hz)"
+    },
+    {
+      "id": "NS_A9_EmergencyShutdown",
+      "trigger": "Fault/E-Stop",
+      "type": "Sequential rail drop, relay flash, red status latch"
+    },
+    {
+      "id": "NS_A9_SensorScan_Beam",
+      "trigger": "Auto-Nav",
+      "type": "Subtle IR/structured-light fan (debug/overlay toggle)"
+    },
+    {
+      "id": "NS_A9_LiDAR_PointCloud",
+      "trigger": "Auto-Nav",
+      "type": "World-space pulsed point projection (toggleable HUD mode)"
+    },
+    {
+      "id": "NS_A9_Welding_VacuumTIG",
+      "trigger": "Maintenance",
+      "type": "Intense blue-white arc, zero atmospheric smoke, linear metal spatter"
+    },
+    {
+      "id": "NS_A9_Overheat_Radiator",
+      "trigger": "Temp > 390 K",
+      "type": "Blackbody emissive glow on heat-pipe radiator fins (subtle IR-shifted cherry)"
+    },
+    {
+      "id": "NS_A9_Diagnostics_Display",
+      "trigger": "Crew Tablet/AR",
+      "type": "Clean NASA-style wireframe schematic overlay"
+    },
+    {
+      "id": "NS_A9_PowerFail_Restart",
+      "trigger": "Brownout",
+      "type": "Capacitor discharge fade + sequential POST boot lights"
+    }
+  ]
+}

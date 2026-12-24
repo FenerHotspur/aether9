@@ -1,0 +1,28 @@
+{
+  "environment": "Mars (Mid-Latitude / Stratified Canyon Mining Site)",
+  "gravity_m_s2": 3.72,
+  "atmosphere_pressure_Pa": 610,
+  "atmosphere_composition": "95% CO2, ~2.8% N2, ~2.0% Ar",
+  "drag_coefficient_applied": true,
+  "dust_trajectory_model": "Two-phase: ballistic saltation (200-2000 um grains) + wind-driven fine suspension (<10 um dust haze)",
+  "regolith_mechanics": {
+    "reference_sources": [
+      "MGS-1 Global Simulant",
+      "Viking/Gusev/Meridiani Rover Studies"
+    ],
+    "particle_size_range_mm": "0.2 to 2.0 (sand-gravel fraction) + <0.01 airborne dust",
+    "bulk_density_g_cm3_range": "1.0 to 2.1",
+    "internal_friction_angle_deg_range": "14 to 39 (typical soil 30-37)",
+    "cohesion_kPa_range": "0.0 to 6.0 (blocky/crusted duricrust higher)",
+    "layered_stratigraphy": [
+      "Loose windblown aeolian dust (0-8 cm)",
+      "Compacted sandy regolith (8-45 cm)",
+      "Duricrust / blocky fractured basalt (>45 cm)"
+    ]
+  },
+  "wind_parameters": {
+    "typical_surface_wind_m_s": "2.0 to 7.0",
+    "gust_storm_wind_m_s": "15.0 to 30.0",
+    "effective_dynamic_pressure_note": "Due to low density (~0.02 kg/m^3), 25 m/s Mars wind feels like ~3 m/s Earth breeze physically, but lofts abundant ultra-fine dust"
+  }
+}

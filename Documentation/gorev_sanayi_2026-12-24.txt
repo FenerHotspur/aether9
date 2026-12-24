@@ -1,0 +1,283 @@
+PROJECT: AETHER9 — ADVANCED LUNAR & MARTIAN INDUSTRIAL ASSET LIBRARY
+
+Act as a world-class NASA/JPL-inspired aerospace engineer, industrial machinery designer, robotics specialist, VFX supervisor and photorealistic 3D environment artist.
+
+Your mission is to research, design and generate an extensive, scientifically grounded, photorealistic industrial machinery and excavation asset library for Aether9 (Unreal Engine 5).
+
+The library must cover BOTH the Moon and Mars.
+
+Visual quality: NASA documentary realism, high-end aerospace engineering, physically accurate industrial design, cinematic AAA game production.
+
+1. EXCAVATION VEHICLES
+
+Create complete, highly detailed 3D assets:
+
+- Autonomous lunar excavators.
+- Martian mining excavators.
+- Robotic bulldozers.
+- Compact tracked digging vehicles.
+- Heavy-duty lunar loaders.
+- Regolith collection vehicles.
+- Robotic drilling machines.
+- Deep-core drilling vehicles.
+- Surface trenching machines.
+- Rock crushing vehicles.
+- Mobile soil processing units.
+- Autonomous construction vehicles.
+- Robotic crane vehicles.
+- Regolith transport trucks.
+- Unpressurized crew-operated utility rovers.
+- Remote-controlled industrial robots.
+
+Every vehicle needs:
+
+- Detailed mechanical components.
+- Functional hydraulic or electromechanical systems.
+- Realistic wheels, tracks and suspension.
+- Robotic arms and articulated joints.
+- Cameras, sensors and LiDAR.
+- Navigation antennas.
+- Industrial LED illumination.
+- Realistic control electronics.
+- Replaceable equipment modules.
+- Visible power connections and battery systems.
+
+2. EXCAVATION EQUIPMENT
+
+Generate individual assets:
+
+- Excavator buckets.
+- Rotary drilling heads.
+- Regolith scoops.
+- Rock grinders.
+- Industrial cutting tools.
+- Robotic grabbers.
+- Conveyor belts.
+- Soil extraction pipes.
+- Pneumatic and mechanical transport systems.
+- Regolith storage containers.
+- Industrial filters.
+- Dust separation equipment.
+- Sample collection mechanisms.
+- Geological scanning equipment.
+- Robotic sampling arms.
+
+Show realistic mechanical wear, dust accumulation, scratches and material properties.
+
+3. REALISTIC SOIL & REGOLITH PHYSICS
+
+This is extremely important.
+
+Create physically convincing interactions between machinery and planetary terrain.
+
+MOON:
+
+- Fine lunar regolith displacement.
+- Low-gravity dust trajectories.
+- Wheel and track impressions.
+- Soil compression beneath machinery.
+- Excavation trenches.
+- Regolith falling from buckets.
+- Dust clouds with realistic ballistic movement.
+- Sharp sunlight and deep shadows.
+- Electrostatic dust adhesion.
+
+MARS:
+
+- Reddish Martian soil displacement.
+- Rocks being pushed and overturned.
+- Excavation trenches.
+- Fine dust clouds.
+- Vehicle tracks and tire deformation.
+- Soil falling from conveyor systems.
+- Wind-driven surface dust.
+- Different soil densities and geological layers.
+
+Never use conventional Earth-like dust behavior for the Moon or Mars.
+
+4. ELECTRICAL & ELECTRONIC VISUAL EFFECTS
+
+Create an extensive VFX library:
+
+- Electric motor startup effects.
+- Robotic joint electrical indicators.
+- Industrial control panel illumination.
+- Power transfer effects.
+- Battery charging indicators.
+- Electrical connection sparks.
+- Damaged cable short circuits.
+- Warning lights.
+- Emergency shutdown signals.
+- Sensor scanning beams.
+- LiDAR visualization.
+- Robotic arm status LEDs.
+- Welding and cutting effects.
+- Machinery overheating effects.
+- Electronic diagnostics holograms.
+- Power failure and restart sequences.
+
+Electrical sparks must be physically plausible and only occur where electrical conditions justify them.
+
+Remember: vacuum conditions on the Moon and the thin Martian atmosphere require different particle and combustion behavior.
+
+5. INDUSTRIAL POWER INFRASTRUCTURE
+
+Create:
+
+- Portable nuclear fission power systems.
+- Lunar solar power stations.
+- Mars solar arrays.
+- High-capacity battery storage units.
+- Mobile power generators.
+- Power distribution stations.
+- Industrial charging docks.
+- Cable reels.
+- Heavy-duty power connectors.
+- Underground power distribution equipment.
+- Emergency backup power modules.
+
+Include detailed engineering diagrams and realistic interfaces.
+
+6. INDUSTRIAL BASE AND MINING FACILITIES
+
+Generate modular structures:
+
+- Lunar excavation outposts.
+- Martian mining facilities.
+- Regolith processing plants.
+- Underground resource extraction facilities.
+- Robotic maintenance garages.
+- Equipment storage hangars.
+- Industrial laboratories.
+- Geological sample laboratories.
+- Automated conveyor networks.
+- Material separation facilities.
+- Oxygen extraction demonstration facilities.
+- Water-ice extraction installations.
+
+Create both operational and abandoned/damaged variants.
+
+7. REALISTIC VEHICLE ANIMATIONS
+
+Provide animation-ready assets and mechanical rigs.
+
+Required animations:
+
+- Vehicle driving.
+- Track rotation.
+- Wheel suspension movement.
+- Excavator arm articulation.
+- Bucket digging.
+- Soil loading.
+- Soil dumping.
+- Drilling.
+- Rock crushing.
+- Conveyor movement.
+- Robotic arm operation.
+- Solar panel deployment.
+- Antenna deployment.
+- Equipment docking.
+- Maintenance procedures.
+- Emergency shutdown.
+- Power restoration.
+
+Machines should never look static when operational.
+
+8. ENVIRONMENT-SPECIFIC DESIGN
+
+Create two distinct visual identities.
+
+LUNAR INDUSTRY:
+
+- White, silver and dark aerospace materials.
+- Gold thermal insulation.
+- Dust-covered mechanical surfaces.
+- Harsh sunlight.
+- Black shadows.
+- Low-gravity operations.
+- Vacuum-compatible equipment.
+
+MARTIAN INDUSTRY:
+
+- Rust-red dust-covered machinery.
+- Insulated industrial components.
+- Weather-resistant structures.
+- Geological rock formations.
+- Dust storm protection.
+- Thin-atmosphere operational considerations.
+- Solar radiation protection.
+
+9. UE5 ASSET PRODUCTION
+
+All assets must be prepared for Unreal Engine 5.
+
+Deliver:
+
+- High-quality FBX or glTF models.
+- PBR material sets.
+- 4K and optional 8K textures.
+- Normal, roughness, metallic and ambient occlusion maps.
+- LOD0–LOD3.
+- Nanite compatibility where appropriate.
+- Collision meshes.
+- Modular components.
+- Animation-ready skeletons.
+- Niagara VFX systems.
+- Material instances.
+- Blueprint-ready vehicle components.
+- Optimized particle systems.
+
+Do not rely on Nanite for every asset. Consider Aether9's performance targets and provide optimized alternatives.
+
+10. CINEMATIC QUALITY CONTROL
+
+Every asset must look as if it belongs in an authentic NASA/JPL engineering documentary.
+
+No cartoon aesthetics.
+No generic sci-fi machinery.
+No exaggerated futuristic designs.
+No floating mechanical components.
+No impossible engineering.
+No visually decorative but nonfunctional machinery.
+
+Use real aerospace engineering references, NASA/JPL robotic systems, lunar rover concepts, Mars exploration hardware and industrial mining machinery as research foundations.
+
+11. DELIVERABLE ORGANIZATION
+
+Organize the asset library:
+
+AETHER9_ASSETS/
+LUNAR_EXCAVATION/
+MARTIAN_EXCAVATION/
+MINING_VEHICLES/
+ROBOTIC_MACHINERY/
+DRILLING_SYSTEMS/
+REGOLITH_PROCESSING/
+SOIL_PHYSICS/
+ELECTRICAL_VFX/
+INDUSTRIAL_POWER/
+INDUSTRIAL_FACILITIES/
+VEHICLE_ANIMATIONS/
+PBR_MATERIALS/
+TECHNICAL_DOCUMENTATION/
+UE5_BLUEPRINTS/
+
+12. FINAL REQUIREMENT
+
+Do not stop at concept art.
+
+Produce usable, production-ready assets wherever supported.
+
+For every major machine, provide:
+
+1. Photorealistic exterior renders.
+2. Detailed mechanical close-ups.
+3. Exploded engineering views.
+4. Technical specifications.
+5. Functional component breakdown.
+6. Animation references.
+7. UE5 integration instructions.
+
+Research first. Verify scientific plausibility. Build the asset library systematically.
+
+The final result must make Aether9 feel like a genuine human industrial expansion project on the Moon and Mars, not a conventional science-fiction game.

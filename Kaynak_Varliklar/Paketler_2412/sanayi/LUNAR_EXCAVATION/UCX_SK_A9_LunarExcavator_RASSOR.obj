@@ -1,0 +1,17 @@
+# AETHER9 UE5 Production Blockout Mesh: UCX_SK_A9_LunarExcavator_RASSOR
+# Units: Meters (scale x100 on UE5 import for cm)
+v -1.8000 -0.7000 0.0000
+v 1.8000 -0.7000 0.0000
+v 1.8000 0.7000 0.0000
+v -1.8000 0.7000 0.0000
+v -1.8000 -0.7000 1.4400
+v 1.8000 -0.7000 1.4400
+v 1.8000 0.7000 1.4400
+v -1.8000 0.7000 1.4400
+g UCX_SK_A9_LunarExcavator_RASSOR
+f 1 4 3 2
+f 5 6 7 8
+f 1 2 6 5
+f 3 4 8 7
+f 1 5 8 4
+f 2 3 7 6

@@ -5,6 +5,7 @@
 
 #include "Moonbase/A9BaseSite.h"
 
+#include "Autonomy/A9Auto.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/StaticMeshComponent.h"
 #include "Crew/A9CrewBody.h"
@@ -68,17 +69,8 @@ namespace
 			{ TEXT("bed_b"), FVector(-360, -160, 0), FVector(-286, -62, 0), -24.0, EDo::Sleep, Nil, Nil, Nil, nullptr, 0, Rest, 300.f, 600.f, 3.f, 60.0 } };
 		return C;
 	}
-	double Day24(double H) { const double X = FMath::Fmod(H, 24.0); return X < 0.0 ? X + 24.0 : X; }
-	bool Within(double H, double A, double B) { return A < B ? H >= A && H < B : H >= A || H < B; }
-	/** 0: dışarıda iş; yoksa evde yapılacak şey. Biri hep gece vardiyasındadır: iki yatak üç kişiye yeter. */
-	uint8 ShiftOf(int32 I, double Hours)
-	{
-		const bool bNight = I == FMath::FloorToInt32(Hours / 168.0) % 3;
-		const double H = Day24(Hours + (bNight ? 12.0 : 0.0) + I * 0.35);
-		if (Within(H, 22.0, 6.0)) { return Rest; }
-		if (Within(H, 6.0, 7.5) || Within(H, 12.5, 14.0) || Within(H, 18.5, 20.0)) { return Meal; }
-		return Within(H, 20.0, 22.0) ? Own : 0;
-	}
+	/** 0: dışarıda iş; yoksa evde yapılacak şey. Otonom işler de aynı nöbeti kullanır. */
+	uint8 ShiftOf(int32 I, double Hours) { return A9Auto::ShiftOf(I, Hours); }
 	/** Masa ve tabureler: elips, cm. */
 	bool HitsTable(const FVector& A, const FVector& B)
 	{

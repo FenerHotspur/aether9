@@ -72,7 +72,7 @@ int32 UA9MarsLanderHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, 
 	// ---- sol: yükseklik ve alçalma; sağ: yatay hız ve yakıt
 	auto Pair = [&](double X, double Side, double Y, const TCHAR* Name, const FString& V, const FLinearColor& C) { P.Text(T(Name), Small, X, Y, Faint, Side > 0 ? 0.0 : 1.0); P.Text(V, Big, X, Y + 17 * K, C, Side > 0 ? 0.0 : 1.0); };
 	const double LX = 74 * K, RX = W - 74 * K, Row = 66 * K;
-	const double Most = FMath::Max(2.5, 2.5 + Agl * 0.10);      // bu yükseklikte rahat durdurulabilen hız
+	const double Most = FMath::Max(2.5, 0.85 * FMath::Sqrt(2.0 * 4.0 * FMath::Max(0.0, Agl)));      // kalan itkiyle durdurulabilen hız: 4 m/s2 fren
 	const bool bFast = Down > Most && Agl < 700.0;
 	Pair(LX, 1, Y0 - Row * 1.5, TEXT("ALTITUDE"), Agl > 1000.0 ? FString::Printf(TEXT("%.2f km"), Agl * 0.001) : FString::Printf(TEXT("%.0f m"), Agl), White);
 	Pair(LX, 1, Y0 - Row * 0.5, TEXT("DESCENT"), FString::Printf(TEXT("%.1f m/s"), Down), bFast ? Red : White);
@@ -80,10 +80,10 @@ int32 UA9MarsLanderHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, 
 	const double Burn = BurnTime(S);
 	const FLinearColor FuelC = Burn < 15.0 ? Red : Burn < 35.0 ? Amber : White;
 	Pair(RX, -1, Y0 - Row * 1.5, TEXT("FUEL"), FString::Printf(TEXT("%.0f%%"), S.Fuel / Tank * 100.0), FuelC);
-	P.Text(FString::Printf(TEXT("%.0f s"), Burn), Mid, RX, Y0 - Row * 1.5 + 44 * K, FuelC, 1.0);
+	P.Text(FString::Printf(TEXT("%.0f s"), Burn), Mid, RX, Y0 - Row * 1.5 + 53 * K, FuelC, 1.0);
 	Pair(RX, -1, Y0 - Row * 0.3, TEXT("THRUST"), FString::Printf(TEXT("%.0f%%"), S.Throttle * 100.0), White);
 	{
-		const double Bx = RX - 150 * K, By = Y0 - Row * 0.3 + 52 * K;
+		const double Bx = RX - 150 * K, By = Y0 - Row * 0.3 + 58 * K;
 		Line(Bx, By, RX, By, Faint, 1.2);
 		Line(Bx, By, Bx + 150 * K * S.Throttle, By, White, 3.0);
 		if (S.Mode == EMode::Hands) { const double X = Bx + 150 * K * S.Lever; Line(X, By - 7 * K, X, By + 7 * K, Amber, 2.0); }

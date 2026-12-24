@@ -1,0 +1,33 @@
+{
+  "environment": "Moon (South Pole / Mare / Highlands)",
+  "gravity_m_s2": 1.62,
+  "atmosphere_pressure_Pa": 3e-10,
+  "drag_coefficient_applied": false,
+  "dust_trajectory_model": "Pure ballistic vacuum parabolas (zero air resistance, zero terminal suspension clouds)",
+  "electrostatic_dust_adhesion": {
+    "enabled": true,
+    "dayside_surface_potential_V": "+5 to +15",
+    "nightside_terminator_potential_V": "-50 to -100",
+    "ue5_material_mask": "WorldAligned_UpNormal_DustAccumulation + JointElectrostaticBias"
+  },
+  "regolith_mechanics": {
+    "reference_sources": [
+      "NASA LHS-1/LMS-1",
+      "Apollo 11-17 Core Data",
+      "BP-1 Simulant (RASSOR/IPEx)"
+    ],
+    "median_particle_size_mm": 0.072,
+    "bulk_density_g_cm3_avg": 1.66,
+    "bulk_density_ce5_disturbed_g_cm3": 1.24,
+    "internal_friction_angle_deg": 49,
+    "cohesion_kPa": 1.6,
+    "angle_of_repose_deg": "35-45 (high angularity interlock)",
+    "ue5_render_target_deformation": "High-edge crisp ruts, minimal slumping under 1.62 m/s^2"
+  },
+  "lighting_guidelines": {
+    "sun_intensity_lux": 130000,
+    "sky_atmosphere": "OFF (Pitch-black vacuum sky)",
+    "earthshine_fill_lux": 0.15,
+    "shadow_sharpness": "Crisp hard penumbra (~0.53 deg solar angular diameter)"
+  }
+}

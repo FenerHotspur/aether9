@@ -3573,6 +3573,103 @@ RIGHT: NEXT DIGIT	højre: næste ciffer
 LEFT: ERASE	venstre: slet
 EVERYTHING FITS, BUT YOU PAY FOR EMPTY FLIGHTS.	alt er med, men du betaler for tomme flyvninger.
 TOO LITTLE. THE BASE CAN MAKE MORE OXYGEN THAN THAT.	for lidt. basen kan lave mere ilt end det.
+Mission control	Missionskontrol
+# jobs done	# opgaver udført
+Autonomous work is off	Selvstændigt arbejde er slået fra
+Autonomous work is on	Selvstændigt arbejde er slået til
+Autonomous work	Selvstændigt arbejde
+Emergency stop	Nødstop
+Everybody has stopped	Alle er stoppet
+Emergency stop. Everybody waits for you	Nødstop. Alle venter på dig
+Goal	Mål
+Keep the base running	Hold basen i gang
+Expand the base	Udvid basen
+Science first	Forskning først
+Fill the stores	Fyld lagrene
+Orders from Earth	Bestillinger fra Jorden
+New buildings	Nye bygninger
+Field trips	Ture i terrænet
+Experiments	Forsøg
+Allowed	Tilladt
+Not allowed	Ikke tilladt
+CREW AND ROBOTS	BESÆTNING OG ROBOTTER
+Waiting	Venter
+ROBOTS ON MARS	ROBOTTER PÅ MARS
+Nothing waits	Intet venter
+First	Først
+Carrier robot	Transportrobot
+Drone DRN-02	Drone DRN-02
+Not here yet	Ikke her endnu
+Stopped by you	Stoppet af dig
+In shelter from the solar storm	I ly for solstormen
+Asleep	Sover
+Eating	Spiser
+Free time	Fritid
+Repair *	Reparer *
+Service *	Efterse *
+Check in a crate	Registrer en kasse
+Unload the cargo lander	Losse lastlanderen
+Lay a cable to *	Læg et kabel til *
+Test *	Test *
+Order supplies from Earth	Bestil forsyninger fra Jorden
+Start an experiment: *	Start et forsøg: *
+Read the result: *	Læs resultatet: *
+Start the orbital survey	Start målingen fra kredsløb
+Take a core at place #	Tag en borekerne på sted #
+Bring the cores to SCI-02	Bring kernerne til SCI-02
+Analyse the core from place #	Undersøg kernen fra sted #
+Make core tubes	Lav borerør
+Look over the base from the air	Se basen fra luften
+Because *	Fordi *
+Wear is #%	Slid er #%
+Parts #, oxygen # kg, food for # days, water # kg	Reservedele #, ilt # kg, mad til # dage, vand # kg
+The goal is to expand the base	Målet er at udvide basen
+No empty tubes left	Ingen tomme rør tilbage
+# tubes ready	# rør klar
+The next step of the building	Næste trin i byggeriet
+Cargo has landed	Lasten er landet
+The next step of the research	Næste trin i forskningen
+Takes # hours	Tager # timer
+E: do it first	E: gør det først
+X: cancel it for a day	X: aflys det i en dag
+E: let it work	E: lad den arbejde
+E: stop it	E: stop den
+E or Enter: change      X or Delete: cancel a job      Q or Backspace: back	E eller Enter: skift      X eller Delete: aflys en opgave      Q eller Backspace: tilbage
+Charge #%	Opladning #%
+Wear #%, # hours of work	Slid #%, # timers arbejde
+# jobs, # hours of work	# opgaver, # timers arbejde
+The site	Stedet
+Dug # t, water # kg	Gravet # t, vand # kg
+Power # kW, battery # kWh	Effekt # kW, batteri # kWh
+Spare parts #, repairs #	Reservedele #, reparationer #
+Dust storm, optical depth #	Støvstorm, optisk dybde #
+Clear, optical depth #	Klart, optisk dybde #
+No people are there. An order needs up to 22 minutes to arrive.	Der er ingen mennesker. En ordre er op til 22 minutter undervejs.
+Repairs, service, cargo and experiments. No new buildings.	Reparationer, eftersyn, last og forsøg. Ingen nye bygninger.
+The crew orders the next building, chooses its place and finishes it.	Besætningen bestiller den næste bygning, vælger dens plads og gør den færdig.
+Cores and experiments come before other work. Repairs stay first.	Borekerner og forsøg kommer før andet arbejde. Reparationer er stadig først.
+Bigger stores of parts, oxygen, food and water.	Større lagre af reservedele, ilt, mad og vand.
+The base looks after itself, also while you sleep or fly. You can still do every job yourself.	Basen passer sig selv, også mens du sover eller flyver. Du kan stadig gøre alt selv.
+What happened	Hvad der skete
+First signal from the robots on Mars	Første signal fra robotterne på Mars
+Mission control ordered a * from Earth	Missionskontrol bestilte en * fra Jorden
+*: the crew has marked a place	*: besætningen har afmærket en plads
+Excavator	Gravemaskine
+Hauler	Transportvogn
+Processing plant	Forarbejdning
+Service rover	Servicevogn
+Working	Kører
+Charging	Oplader
+Sheltering from dust	I ly for støvet
+Broken, waits for service	I stykker, venter på service
+Being repaired	Bliver repareret
+Mars: dust storm. The drone and the vehicles go to shelter	Mars: støvstorm. Dronen og vognene går i ly
+Mars: the storm is over. The machines go back to work	Mars: stormen er forbi. Maskinerne arbejder igen
+Mars: six spare parts have landed	Mars: seks reservedele er landet
+Mars: spare parts run low. Six are on the way, 210 days	Mars: få reservedele tilbage. Seks er på vej, 210 dage
+Mars: the service rover starts on the *	Mars: servicevognen begynder på: *
+Mars: the * works again	Mars: virker igen: *
+Mars: the * has stopped. It asks for service	Mars: stoppet, beder om service: *
 CREW HEALTH	besætningens helbred
 Your badge # mSv	Dit dosimeter # mSv
 DAILY PLAN	dagsplan
@@ -4013,7 +4110,6 @@ Stock	Lager
 Geology	Geologi
 # of # sites known	# af # steder kendt
 Survey can start	Opmålingen kan begynde
-Processing plant	Forarbejdning
 Needs ISRU-04 and STORAGE-09	Kræver ISRU-04 og STORAGE-09
 Stopped	Standset
 Base Log	Baselog
@@ -4333,7 +4429,6 @@ Shell ready	Skallen er klar
 Fitting out	Indrettes
 Needs cable	Mangler kabel
 Ready for test	Klar til prøve
-Working	Kører
 No flight	Ingen flyvning
 Loading on Earth	Lastes på Jorden
 On the way to the Moon	På vej til Månen

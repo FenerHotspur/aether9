@@ -1,0 +1,99 @@
+Mission control|Missionskontrol|Görev kontrol
+# jobs done|# opgaver udført|# iş bitti
+Autonomous work is off|Selvstændigt arbejde er slået fra|Otonom çalışma kapalı
+Autonomous work is on|Selvstændigt arbejde er slået til|Otonom çalışma açık
+Autonomous work|Selvstændigt arbejde|Otonom çalışma
+Emergency stop|Nødstop|Acil durdurma
+Everybody has stopped|Alle er stoppet|Herkes durdu
+Emergency stop. Everybody waits for you|Nødstop. Alle venter på dig|Acil durdurma. Herkes seni bekliyor
+Goal|Mål|Hedef
+Keep the base running|Hold basen i gang|Üssü ayakta tut
+Expand the base|Udvid basen|Üssü büyüt
+Science first|Forskning først|Önce bilim
+Fill the stores|Fyld lagrene|Depoları doldur
+Orders from Earth|Bestillinger fra Jorden|Dünya'dan sipariş
+New buildings|Nye bygninger|Yeni yapılar
+Field trips|Ture i terrænet|Arazi gezileri
+Experiments|Forsøg|Deneyler
+Allowed|Tilladt|İzinli
+Not allowed|Ikke tilladt|İzin yok
+CREW AND ROBOTS|BESÆTNING OG ROBOTTER|MÜRETTEBAT VE ROBOTLAR
+WAITING|VENTER|BEKLEYEN
+ROBOTS ON MARS|ROBOTTER PÅ MARS|MARS'TAKİ ROBOTLAR
+Nothing waits|Intet venter|Bekleyen iş yok
+First|Først|Önce
+Carrier robot|Transportrobot|Taşıyıcı robot
+Drone DRN-01|Drone DRN-01|Drone DRN-01
+Drone DRN-02|Drone DRN-02|Drone DRN-02
+Not here yet|Ikke her endnu|Daha gelmedi
+Stopped by you|Stoppet af dig|Sen durdurdun
+In shelter from the solar storm|I ly for solstormen|Güneş fırtınasından sığınakta
+Asleep|Sover|Uyuyor
+Eating|Spiser|Yemekte
+Free time|Fritid|Serbest zaman
+Repair *|Reparer *|Onar: *
+Service *|Efterse *|Bakım: *
+Check in a crate|Registrer en kasse|Bir kasayı kaydet
+Unload the cargo lander|Losse lastlanderen|Kargo aracını boşalt
+Lay a cable to *|Læg et kabel til *|Kablo çek: *
+Test *|Test *|Sına: *
+Order supplies from Earth|Bestil forsyninger fra Jorden|Dünya'dan erzak iste
+Start an experiment: *|Start et forsøg: *|Deney başlat: *
+Read the result: *|Læs resultatet: *|Sonucu oku: *
+Start the orbital survey|Start målingen fra kredsløb|Yörünge taramasını başlat
+Take a core at place #|Tag en borekerne på sted #|# numaralı yerden karot al
+Bring the cores to SCI-02|Bring kernerne til SCI-02|Karotları SCI-02'ye götür
+Analyse the core from place #|Undersøg kernen fra sted #|# numaralı yerin karotunu incele
+Make core tubes|Lav borerør|Karot tüpü yap
+Look over the base from the air|Se basen fra luften|Üsse havadan bak
+Because *|Fordi *|Çünkü *
+Wear is #%|Slid er #%|Aşınma %#
+Parts #, oxygen # kg, food for # days, water # kg|Reservedele #, ilt # kg, mad til # dage, vand # kg|Parça #, oksijen # kg, # günlük yemek, su # kg
+The goal is to expand the base|Målet er at udvide basen|Hedef üssü büyütmek
+No empty tubes left|Ingen tomme rør tilbage|Boş tüp kalmadı
+# tubes ready|# rør klar|# tüp hazır
+The next step of the building|Næste trin i byggeriet|Yapının sıradaki adımı
+Cargo has landed|Lasten er landet|Kargo indi
+The next step of the research|Næste trin i forskningen|Araştırmanın sıradaki adımı
+Takes # hours|Tager # timer|# saat sürer
+E: do it first|E: gør det først|E: önce bunu yap
+X: cancel it for a day|X: aflys det i en dag|X: bir günlüğüne iptal et
+E: let it work|E: lad den arbejde|E: çalışsın
+E: stop it|E: stop den|E: durdur
+E or Enter: change      X or Delete: cancel a job      Q or Backspace: back|E eller Enter: skift      X eller Delete: aflys en opgave      Q eller Backspace: tilbage|E ya da Enter: değiştir      X ya da Delete: işi iptal et      Q ya da Backspace: geri
+Charge #%|Opladning #%|Şarj %#
+Wear #%, # hours of work|Slid #%, # timers arbejde|Aşınma %#, # saat çalışma
+# jobs, # hours of work|# opgaver, # timers arbejde|# iş, # saat çalışma
+The site|Stedet|Saha
+Dug # t, water # kg|Gravet # t, vand # kg|Kazılan # t, su # kg
+Power # kW, battery # kWh|Effekt # kW, batteri # kWh|Güç # kW, akü # kWh
+Spare parts #, repairs #|Reservedele #, reparationer #|Yedek parça #, onarım #
+Dust storm, optical depth #|Støvstorm, optisk dybde #|Toz fırtınası, optik derinlik #
+Clear, optical depth #|Klart, optisk dybde #|Açık, optik derinlik #
+No people are there. An order needs up to 22 minutes to arrive.|Der er ingen mennesker. En ordre er op til 22 minutter undervejs.|Orada insan yok. Bir emrin ulaşması 22 dakikayı bulur.
+Repairs, service, cargo and experiments. No new buildings.|Reparationer, eftersyn, last og forsøg. Ingen nye bygninger.|Onarım, bakım, kargo ve deneyler. Yeni yapı yok.
+The crew orders the next building, chooses its place and finishes it.|Besætningen bestiller den næste bygning, vælger dens plads og gør den færdig.|Mürettebat sıradaki yapıyı ister, yerini seçer ve bitirir.
+Cores and experiments come before other work. Repairs stay first.|Borekerner og forsøg kommer før andet arbejde. Reparationer er stadig først.|Karotlar ve deneyler öteki işlerden önce gelir. Onarım yine en önde.
+Bigger stores of parts, oxygen, food and water.|Større lagre af reservedele, ilt, mad og vand.|Daha çok yedek parça, oksijen, yemek ve su.
+The base looks after itself, also while you sleep or fly. You can still do every job yourself.|Basen passer sig selv, også mens du sover eller flyver. Du kan stadig gøre alt selv.|Üs kendine bakar, sen uyurken ya da uçarken de. Yine her işi kendin yapabilirsin.
+What happened|Hvad der skete|Ne oldu
+First signal from the robots on Mars|Første signal fra robotterne på Mars|Mars'taki robotlardan ilk sinyal
+Mission control ordered a * from Earth|Missionskontrol bestilte en * fra Jorden|Görev kontrol Dünya'dan * istedi
+*: the crew has marked a place|*: besætningen har afmærket en plads|*: mürettebat yer işaretledi
+Excavator|Gravemaskine|Kepçe
+Hauler|Transportvogn|Taşıyıcı
+Processing plant|Forarbejdningsanlæg|İşleme tesisi
+Service rover|Servicevogn|Bakım aracı
+Waiting|Venter|Bekliyor
+Working|Arbejder|Çalışıyor
+Charging|Oplader|Şarj oluyor
+Sheltering from dust|I ly for støvet|Tozdan sığınakta
+Broken, waits for service|I stykker, venter på service|Bozuk, onarım bekliyor
+Being repaired|Bliver repareret|Onarılıyor
+Mars: dust storm. The drone and the vehicles go to shelter|Mars: støvstorm. Dronen og vognene går i ly|Mars: toz fırtınası. Drone ve araçlar sığınağa gidiyor
+Mars: the storm is over. The machines go back to work|Mars: stormen er forbi. Maskinerne arbejder igen|Mars: fırtına bitti. Makineler işe dönüyor
+Mars: six spare parts have landed|Mars: seks reservedele er landet|Mars: altı yedek parça indi
+Mars: spare parts run low. Six are on the way, 210 days|Mars: få reservedele tilbage. Seks er på vej, 210 dage|Mars: yedek parça azaldı. Altısı yolda, 210 gün
+Mars: the service rover starts on the *|Mars: servicevognen begynder på: *|Mars: bakım aracı işe başladı: *
+Mars: the * works again|Mars: virker igen: *|Mars: yeniden çalışıyor: *
+Mars: the * has stopped. It asks for service|Mars: stoppet, beder om service: *|Mars: durdu, bakım istiyor: *

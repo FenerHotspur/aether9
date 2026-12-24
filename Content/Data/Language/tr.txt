@@ -3573,6 +3573,103 @@ RIGHT: NEXT DIGIT	sağ: sonraki rakam
 LEFT: ERASE	sol: sil
 EVERYTHING FITS, BUT YOU PAY FOR EMPTY FLIGHTS.	her şey sığıyor ama boş uçuşlara para ödüyorsun.
 TOO LITTLE. THE BASE CAN MAKE MORE OXYGEN THAN THAT.	az geldi. üs bundan fazla oksijen üretebilir.
+Mission control	Görev kontrol
+# jobs done	# iş bitti
+Autonomous work is off	Otonom çalışma kapalı
+Autonomous work is on	Otonom çalışma açık
+Autonomous work	Otonom çalışma
+Emergency stop	Acil durdurma
+Everybody has stopped	Herkes durdu
+Emergency stop. Everybody waits for you	Acil durdurma. Herkes seni bekliyor
+Goal	Hedef
+Keep the base running	Üssü ayakta tut
+Expand the base	Üssü büyüt
+Science first	Önce bilim
+Fill the stores	Depoları doldur
+Orders from Earth	Dünya'dan sipariş
+New buildings	Yeni yapılar
+Field trips	Arazi gezileri
+Experiments	Deneyler
+Allowed	İzinli
+Not allowed	İzin yok
+CREW AND ROBOTS	MÜRETTEBAT VE ROBOTLAR
+Waiting	Bekliyor
+ROBOTS ON MARS	MARS'TAKİ ROBOTLAR
+Nothing waits	Bekleyen iş yok
+First	Önce
+Carrier robot	Taşıyıcı robot
+Drone DRN-02	Drone DRN-02
+Not here yet	Daha gelmedi
+Stopped by you	Sen durdurdun
+In shelter from the solar storm	Güneş fırtınasından sığınakta
+Asleep	Uyuyor
+Eating	Yemekte
+Free time	Serbest zaman
+Repair *	Onar: *
+Service *	Bakım: *
+Check in a crate	Bir kasayı kaydet
+Unload the cargo lander	Kargo aracını boşalt
+Lay a cable to *	Kablo çek: *
+Test *	Sına: *
+Order supplies from Earth	Dünya'dan erzak iste
+Start an experiment: *	Deney başlat: *
+Read the result: *	Sonucu oku: *
+Start the orbital survey	Yörünge taramasını başlat
+Take a core at place #	# numaralı yerden karot al
+Bring the cores to SCI-02	Karotları SCI-02'ye götür
+Analyse the core from place #	# numaralı yerin karotunu incele
+Make core tubes	Karot tüpü yap
+Look over the base from the air	Üsse havadan bak
+Because *	Çünkü *
+Wear is #%	Aşınma %#
+Parts #, oxygen # kg, food for # days, water # kg	Parça #, oksijen # kg, # günlük yemek, su # kg
+The goal is to expand the base	Hedef üssü büyütmek
+No empty tubes left	Boş tüp kalmadı
+# tubes ready	# tüp hazır
+The next step of the building	Yapının sıradaki adımı
+Cargo has landed	Kargo indi
+The next step of the research	Araştırmanın sıradaki adımı
+Takes # hours	# saat sürer
+E: do it first	E: önce bunu yap
+X: cancel it for a day	X: bir günlüğüne iptal et
+E: let it work	E: çalışsın
+E: stop it	E: durdur
+E or Enter: change      X or Delete: cancel a job      Q or Backspace: back	E ya da Enter: değiştir      X ya da Delete: işi iptal et      Q ya da Backspace: geri
+Charge #%	Şarj %#
+Wear #%, # hours of work	Aşınma %#, # saat çalışma
+# jobs, # hours of work	# iş, # saat çalışma
+The site	Saha
+Dug # t, water # kg	Kazılan # t, su # kg
+Power # kW, battery # kWh	Güç # kW, akü # kWh
+Spare parts #, repairs #	Yedek parça #, onarım #
+Dust storm, optical depth #	Toz fırtınası, optik derinlik #
+Clear, optical depth #	Açık, optik derinlik #
+No people are there. An order needs up to 22 minutes to arrive.	Orada insan yok. Bir emrin ulaşması 22 dakikayı bulur.
+Repairs, service, cargo and experiments. No new buildings.	Onarım, bakım, kargo ve deneyler. Yeni yapı yok.
+The crew orders the next building, chooses its place and finishes it.	Mürettebat sıradaki yapıyı ister, yerini seçer ve bitirir.
+Cores and experiments come before other work. Repairs stay first.	Karotlar ve deneyler öteki işlerden önce gelir. Onarım yine en önde.
+Bigger stores of parts, oxygen, food and water.	Daha çok yedek parça, oksijen, yemek ve su.
+The base looks after itself, also while you sleep or fly. You can still do every job yourself.	Üs kendine bakar, sen uyurken ya da uçarken de. Yine her işi kendin yapabilirsin.
+What happened	Ne oldu
+First signal from the robots on Mars	Mars'taki robotlardan ilk sinyal
+Mission control ordered a * from Earth	Görev kontrol Dünya'dan * istedi
+*: the crew has marked a place	*: mürettebat yer işaretledi
+Excavator	Kepçe
+Hauler	Taşıyıcı
+Processing plant	İşleme tesisi
+Service rover	Bakım aracı
+Working	Çalışıyor
+Charging	Şarj oluyor
+Sheltering from dust	Tozdan sığınakta
+Broken, waits for service	Bozuk, onarım bekliyor
+Being repaired	Onarılıyor
+Mars: dust storm. The drone and the vehicles go to shelter	Mars: toz fırtınası. Drone ve araçlar sığınağa gidiyor
+Mars: the storm is over. The machines go back to work	Mars: fırtına bitti. Makineler işe dönüyor
+Mars: six spare parts have landed	Mars: altı yedek parça indi
+Mars: spare parts run low. Six are on the way, 210 days	Mars: yedek parça azaldı. Altısı yolda, 210 gün
+Mars: the service rover starts on the *	Mars: bakım aracı işe başladı: *
+Mars: the * works again	Mars: yeniden çalışıyor: *
+Mars: the * has stopped. It asks for service	Mars: durdu, bakım istiyor: *
 CREW HEALTH	mürettebat sağlığı
 Your badge # mSv	Dozimetren # mSv
 DAILY PLAN	günlük plan
@@ -4013,7 +4110,6 @@ Stock	Depo
 Geology	Jeoloji
 # of # sites known	# / # yer biliniyor
 Survey can start	Tarama başlayabilir
-Processing plant	İşleme tesisi
 Needs ISRU-04 and STORAGE-09	ISRU-04 ve STORAGE-09 gerekir
 Stopped	Durdu
 Base Log	Üs günlüğü
@@ -4333,7 +4429,6 @@ Shell ready	Kabuk hazır
 Fitting out	Donatılıyor
 Needs cable	Kablo gerekir
 Ready for test	Denemeye hazır
-Working	Çalışıyor
 No flight	Uçuş yok
 Loading on Earth	Dünya'da yükleniyor
 On the way to the Moon	Ay yolunda

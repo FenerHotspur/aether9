@@ -131,6 +131,7 @@ bool AA9MarsLander::Setup()
 	}
 
 	Eye = GetWorld()->SpawnActor<ACameraActor>();
+	Eye->Tags.Add(TEXT("A9Goz"));      // yardım imleci bu kameradan bakarken gizlenir
 	UCameraComponent* C = Eye->GetCameraComponent();
 	C->bConstrainAspectRatio = false;
 	if (Before.IsValid()) { if (const UCameraComponent* Old = Before->FindComponentByClass<UCameraComponent>()) { C->PostProcessSettings = Old->PostProcessSettings; } }
@@ -251,7 +252,7 @@ void AA9MarsLander::Pose(float Dt)
 	{
 		// Alt kamera: iki motorun arasından dışa kayık, aşağı bakar.
 		const FVector At = Ship.TransformPositionNoScale(FVector(338, 0, 178));
-		Eye->SetActorLocationAndRotation(At, Turn * FQuat(FRotator(-72.0 + Shake * FMath::Sin(T * 61.0), Shake * FMath::Sin(T * 47.0), 0.0)));
+		Eye->SetActorLocationAndRotation(At, Turn * FQuat(FRotator(-86.0 + Shake * FMath::Sin(T * 61.0), Shake * FMath::Sin(T * 47.0), 0.0)));
 		C->SetFieldOfView(84.f);
 	}
 	else if (Eye0 == 1)
@@ -275,7 +276,7 @@ void AA9MarsLander::Dust(float Dt)
 {
 	if (!Cloud) { return; }
 	// Alev yere çarpınca toz yatay savrulur; ince havada çabuk durur ve yavaş çöker. Etki 60 m'den başlar, 25 m'den sonra belirgin.
-	const double H = Height(), Blow = Over == A9MarsLanding::EEnd::None ? FMath::Clamp((62.0 - H) / 45.0, 0.0, 1.0) * S.Throttle * 1.6 : 0.0;
+	const double H = Height(), Blow = Over == A9MarsLanding::EEnd::None ? FMath::Clamp((62.0 - H) / 45.0, 0.0, 1.0) * FMath::Min(1.0, S.Throttle * 2.8) : 0.0;
 	Spawn += Blow * 46.0 * Dt;
 	while (Spawn >= 1.0)
 	{

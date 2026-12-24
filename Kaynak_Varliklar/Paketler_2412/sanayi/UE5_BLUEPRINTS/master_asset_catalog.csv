@@ -1,0 +1,55 @@
+Category,AssetID,Name,Environment,Mass_kg,Power_Spec,Poly_Budget,UE5_Pipeline
+LUNAR_EXCAVATION,VEH-L01,Autonomous Lunar Excavator (RASSOR-Class),Moon,66,48 VDC / ~350W avg,LOD0: 48k tris,Skeletal (Non-Nanite)
+MARTIAN_EXCAVATION,VEH-M01,Martian Mining Excavator & Core Rig,Mars,4200,400 VDC / 18 kW,LOD0: 95k tris,Skeletal (Non-Nanite)
+MINING_VEHICLES,VEH-G02,Robotic Planetary Bulldozer,Moon/Mars,3800,400 VDC / 22 kW,LOD0: 78k tris,Skeletal
+MINING_VEHICLES,VEH-G03,Compact Tracked Digging Vehicle,Moon/Mars,850,120 VDC / 4.5 kW,LOD0: 52k tris,Skeletal
+LUNAR_EXCAVATION,VEH-L02,Heavy-Duty Lunar Loader,Moon,5100,400 VDC / 28 kW,LOD0: 84k tris,Skeletal
+LUNAR_EXCAVATION,VEH-L03,Regolith Collection Vehicle,Moon,2400,240 VDC / 12 kW,LOD0: 62k tris,Skeletal
+DRILLING_SYSTEMS,VEH-D01,Robotic Surface Drilling Machine,Moon/Mars,1150,240 VDC / 6.5 kW,LOD0: 58k tris,Skeletal
+DRILLING_SYSTEMS,VEH-D02,Deep-Core Drilling Vehicle (20m Class),Moon/Mars,4900,400 VDC / 24 kW,LOD0: 110k tris,Skeletal
+MARTIAN_EXCAVATION,VEH-M02,Surface Trenching Machine,Mars,2900,400 VDC / 15 kW,LOD0: 66k tris,Skeletal
+REGOLITH_PROCESSING,VEH-P01,Mobile Rock Crushing Vehicle,Mars/Moon,6400,400 VDC / 35 kW,LOD0: 92k tris,Skeletal
+REGOLITH_PROCESSING,VEH-P02,Mobile Soil Processing Unit,Moon/Mars,5800,400 VDC / 30 kW,LOD0: 88k tris,Skeletal
+ROBOTIC_MACHINERY,VEH-R01,Autonomous Construction Vehicle,Moon/Mars,4600,400 VDC / 20 kW,LOD0: 76k tris,Skeletal
+ROBOTIC_MACHINERY,VEH-R02,Robotic Mobile Crane Vehicle,Moon/Mars,6200,400 VDC / 26 kW,LOD0: 94k tris,Skeletal
+MINING_VEHICLES,VEH-G04,Autonomous Regolith Transport Truck,Moon/Mars,7200,400 VDC / 32 kW,LOD0: 72k tris,Skeletal
+ROBOTIC_MACHINERY,VEH-R03,Unpressurized Crew Utility Rover (LTV-Class),Moon/Mars,1600,120 VDC / 8 kW,LOD0: 82k tris,Skeletal
+ROBOTIC_MACHINERY,VEH-R04,Remote-Controlled Industrial Inspection Robot,Moon/Mars,180,48 VDC / 450 W,LOD0: 36k tris,Skeletal
+REGOLITH_PROCESSING,EQ-01,Counter-Rotating Bucket Drum (437mm),Moon,18,Electromechanical,LOD0: 14k tris,Nanite Optional / Static
+DRILLING_SYSTEMS,EQ-02,Rotary Percussive Drilling Head,Moon/Mars,42,150 RPM / 1.8 kW,LOD0: 18k tris,Static/Modular
+MINING_VEHICLES,EQ-03,Heavy Regolith Scoop Bucket,Moon/Mars,145,Passive/Wear Steel,LOD0: 8k tris,Nanite Compatible
+REGOLITH_PROCESSING,EQ-04,Tungsten-Carbide Rock Grinder,Mars/Moon,210,400 VDC / 9 kW,LOD0: 16k tris,Static/Modular
+ROBOTIC_MACHINERY,EQ-05,Industrial Rotary Cutting Tool,Moon/Mars,32,120 VDC / 2.2 kW,LOD0: 11k tris,Static/Modular
+ROBOTIC_MACHINERY,EQ-06,3-Finger Robotic Grabber End-Effector,Moon/Mars,16,48 VDC / 350 W,LOD0: 15k tris,Skeletal
+REGOLITH_PROCESSING,EQ-07,Enclosed Screw Conveyor Module (5.6m),Moon/Mars,380,400 VDC / 3.5 kW,LOD0: 22k tris,Nanite Frame / Skeletal Screw
+REGOLITH_PROCESSING,EQ-08,Abrasion-Resistant Soil Extraction Pipe,Moon/Mars,65,Passive,LOD0: 6k tris,Nanite Compatible
+REGOLITH_PROCESSING,EQ-09,Pneumatic / Mechanical Regolith Hopper,Moon/Mars,490,Auger Feed,LOD0: 19k tris,Nanite Compatible
+REGOLITH_PROCESSING,EQ-10,Modular Regolith Storage Container (2m3),Moon/Mars,240,Passive,LOD0: 9k tris,Nanite Compatible
+REGOLITH_PROCESSING,EQ-11,Sintered-Metal Industrial Dust Filter,Mars/Moon,28,Back-pulse,LOD0: 7k tris,Static
+REGOLITH_PROCESSING,EQ-12,Cyclone Electrostatic Dust Separator,Moon/Mars,195,240 VDC / 1.8 kW,LOD0: 14k tris,Nanite Compatible
+DRILLING_SYSTEMS,EQ-13,Hermetic Sample Collection Carousel,Moon/Mars,24,48 VDC / 120 W,LOD0: 16k tris,Skeletal
+ROBOTIC_MACHINERY,EQ-14,Geological XRF/Raman Scanner Pod,Moon/Mars,11,28 VDC / 85 W,LOD0: 12k tris,Static/Modular
+ROBOTIC_MACHINERY,EQ-15,5-DOF Robotic Sampling Arm,Moon/Mars,38,48 VDC / 450 W,LOD0: 24k tris,Skeletal
+INDUSTRIAL_POWER,PWR-01,Portable 40 kWe Fission Surface Power (FSP),Moon/Mars,6000,40 kWe Continuous,LOD0: 64k tris,Nanite Shell / Skeletal Rad
+INDUSTRIAL_POWER,PWR-02,Lunar Vertical Roll-Out Solar Station,Moon,420,10 kWe @ South Pole,LOD0: 28k tris,Skeletal Deploy
+INDUSTRIAL_POWER,PWR-03,Martian Dust-Resistant Angled Solar Array,Mars,510,8 kWe @ Noon,LOD0: 32k tris,Skeletal Deploy
+INDUSTRIAL_POWER,PWR-04,High-Capacity Li-Ion/Solid-State Battery Bank,Moon/Mars,1250,250 kWh Storage,LOD0: 22k tris,Nanite Compatible
+INDUSTRIAL_POWER,PWR-05,Mobile Surface Power Generator Skid,Moon/Mars,890,15 kWe Fuel Cell,LOD0: 34k tris,Nanite Compatible
+INDUSTRIAL_POWER,PWR-06,Power Conditioning & Distribution Station (PCAD),Moon/Mars,740,400V / 120V / 48V,LOD0: 26k tris,Nanite Compatible
+INDUSTRIAL_POWER,PWR-07,Autonomous Industrial Charging Dock,Moon/Mars,310,Up to 50 kW DC,LOD0: 18k tris,Nanite Compatible
+INDUSTRIAL_POWER,PWR-08,Motorized Armored Cable Reel (500m),Moon/Mars,460,High-Voltage DC,LOD0: 16k tris,Skeletal Spool
+INDUSTRIAL_POWER,PWR-09,Mil-Spec Dust-Sealed Power Connector Set,Moon/Mars,4.5,100A 400 VDC,LOD0: 5k tris,Static
+INDUSTRIAL_POWER,PWR-10,Underground Power Distribution Junction Vault,Moon/Mars,620,Sub-regolith,LOD0: 14k tris,Nanite Compatible
+INDUSTRIAL_POWER,PWR-11,Emergency Backup Power Module (RTG/Cell),Moon/Mars,340,2.5 kWe Critical,LOD0: 19k tris,Nanite Compatible
+INDUSTRIAL_FACILITIES,FAC-01,Lunar Excavation Outpost Hub (Op/Damaged),Moon,18500,12 kW Base,LOD0: 140k tris,Nanite Structural
+INDUSTRIAL_FACILITIES,FAC-02,Martian Mining Facility Complex (Op/Damaged),Mars,24000,28 kW Base,LOD0: 180k tris,Nanite Structural
+INDUSTRIAL_FACILITIES,FAC-03,Regolith Processing Plant (Op/Damaged),Moon/Mars,14200,35 kW,LOD0: 125k tris,Nanite Structural
+INDUSTRIAL_FACILITIES,FAC-04,Underground Resource Extraction Portal (Op/Damaged),Moon/Mars,21000,22 kW,LOD0: 130k tris,Nanite Structural
+INDUSTRIAL_FACILITIES,FAC-05,Robotic Maintenance Garage Bay (Op/Damaged),Moon/Mars,11500,14 kW,LOD0: 98k tris,Nanite Structural
+INDUSTRIAL_FACILITIES,FAC-06,Equipment Storage Hangar Truss (Op/Damaged),Moon/Mars,9800,4 kW LED,LOD0: 82k tris,Nanite Structural
+INDUSTRIAL_FACILITIES,FAC-07,Industrial Analysis Laboratory (Op/Damaged),Moon/Mars,12800,16 kW,LOD0: 112k tris,Nanite Structural
+INDUSTRIAL_FACILITIES,FAC-08,Geological Sample Clean Lab (Op/Damaged),Moon/Mars,10400,11 kW,LOD0: 96k tris,Nanite Structural
+INDUSTRIAL_FACILITIES,FAC-09,Automated Conveyor Network Gantry (Op/Damaged),Moon/Mars,6500,10 kW,LOD0: 78k tris,Nanite Structural
+INDUSTRIAL_FACILITIES,FAC-10,Material Separation Cyclone Facility (Op/Damaged),Moon/Mars,8900,18 kW,LOD0: 94k tris,Nanite Structural
+INDUSTRIAL_FACILITIES,FAC-11,Oxygen Extraction Demo Facility (MOXIE/MRE),Moon/Mars,7600,24 kW,LOD0: 88k tris,Nanite Structural
+INDUSTRIAL_FACILITIES,FAC-12,Water-Ice Extraction & Cryo Storage (Op/Damaged),Moon/Mars,9200,30 kW,LOD0: 102k tris,Nanite Structural

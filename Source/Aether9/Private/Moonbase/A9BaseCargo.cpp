@@ -369,6 +369,7 @@ void AA9BaseSite::FillPanel()
 		}
 		Add(TEXT("Processing plant"), !A9Works::Ready(B) ? FString(TEXT("Needs ISRU-04 and STORAGE-09")) : A9Works::CanRun(B, B.Industry.Works.Process).IsEmpty() ? FString(A9Works::Name(B.Industry.Works.Process)) : FString(TEXT("Stopped")), true, static_cast<int32>(EPanel::Works));
 		Add(TEXT("Crew health"), FString::Printf(TEXT("Your badge %.1f mSv"), A9LunarMemory::Get().Health.Crew.Num() ? A9LunarMemory::Get().Health.Crew[0].EquivalentMSv : 0.f), true, static_cast<int32>(EPanel::Health));
+		Add(TEXT("Mission control"), B.Auto.Mode == 1 ? FString::Printf(TEXT("%d jobs done"), B.Auto.Finished) : FString(TEXT("Autonomous work is off")), true, static_cast<int32>(EPanel::Auto));
 		Add(TEXT("Base Log"), TEXT(""), true, static_cast<int32>(EPanel::Log));
 		Add(TEXT("Operation Dark Horizon"), A9LunarMemory::Get().Horizon.bAuthorized ? FString(TEXT("Authorized")) : FString::Printf(TEXT("Locked, %d of %d"), A9Horizon::Met(A9LunarMemory::Get()), A9Horizon::Count), true, static_cast<int32>(EPanel::Horizon));
 		Add(TEXT("Project Ares Gate"), TEXT("From the Moon to Mars"), true, static_cast<int32>(EPanel::Ares));
@@ -731,6 +732,7 @@ void AA9BaseSite::FillPanel()
 		S.Add(FString::Printf(TEXT("Path: %d of %d slabs"), W.Slabs, A9Works::PathSlabs));
 		break;
 	}
+	case EPanel::Auto: FillAuto(); break;
 	case EPanel::Log:
 		Board->Title = TEXT("Base Log");
 		for (int32 i = B.Log.Num() - 1; i >= 0; --i) { Add(B.Log[i], TEXT(""), true, -1); }
@@ -805,6 +807,7 @@ void AA9BaseSite::PanelUse()
 		break;
 	}
 	case EPanel::Systems: if (P == 600) { B.NightFirst = static_cast<uint8>((B.NightFirst + 1) % 3); Save(true); } break;
+	case EPanel::Auto: UseAuto(P, false); break;
 	case EPanel::Horizon: if (P >= 200 && A9Base::TestKit(B, P - 200)) { Save(true); } break;
 	default: break;
 	}
@@ -848,6 +851,7 @@ void AA9BaseSite::PanelInput(float Dt)
 	}
 	if (Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { OpenPanel(Panel == EPanel::Main ? EPanel::Closed : (Panel == EPanel::Manifest ? EPanel::Cargo : (Panel == EPanel::Yard ? EPanel::Ares : EPanel::Main))); return; }
 	if (Panel == EPanel::Manifest && Hit({ EKeys::X, EKeys::Delete, EKeys::Gamepad_FaceButton_Left }) && RowParam.IsValidIndex(Pick)) { const int32 At = Load.FindLast(RowParam[Pick]); if (At != INDEX_NONE) { Load.RemoveAt(At); } }
+	if (Panel == EPanel::Auto && Hit({ EKeys::X, EKeys::Delete, EKeys::Gamepad_FaceButton_Left }) && RowParam.IsValidIndex(Pick)) { UseAuto(RowParam[Pick], true); }
 	if (Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { PanelUse(); if (Panel == EPanel::Closed) { return; } }
 	FillPanel();
 }

@@ -88,6 +88,8 @@ public:
 	/** Keşif aracı: 0 Ay, 1 Mars uçuş benzetimi. */
 	void OpenDrone(int32 Which);
 	void OpenMarsLanding();
+	void OpenAuto();
+	void ViewDigger();
 	FA9BaseRecord& Rec() const;
 	void CrewTest(const TArray<FString>& Args);
 	/** Jeoloji denemesi (yalnız test kaydı): durum | tara | git <yer> | lab | hedef <yer>. */
@@ -95,7 +97,7 @@ public:
 	FString LabTest(const TArray<FString>& Args);
 
 private:
-	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares, Geology, Works, Yard, Health };
+	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares, Geology, Works, Yard, Health, Auto };
 	struct FBot
 	{
 		USceneComponent* Root = nullptr;
@@ -184,6 +186,11 @@ private:
 	void PoseBot(FBot& B, float Dt);
 	void TickPrinter(float Dt);
 	void TickDigger(float Dt);
+	void PoseDrum(float Dt, float Turn);
+	void BeginAuto(bool bPilot);
+	void TickAuto(float Dt);
+	void FillAuto();
+	void UseAuto(int32 P, bool bCancel);
 	void TickCarrier(float Dt);
 	void SpawnCrate(const FA9Crate& C);
 	FVector DropFor(const FA9Crate& C) const;
@@ -323,6 +330,15 @@ private:
 
 	FVector Centre = FVector::ZeroVector, Lander = FVector::ZeroVector, Heading = FVector::ForwardVector;
 	FBot Printer, Digger, Carrier;
+	uint8 AutoState[A9Base::N] = {};
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> DrumArm;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> DrumArm2;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Drum2;
+	UPROPERTY(Transient) TObjectPtr<class UA9Grains> Grain;
+	bool bIsru = false;
+	double DrumDown = 0.0, DrumTurn = 0.0;
+	float GrainIn = 0.f;
+	float AutoIn = 0.f;
 	bool bBots = false;
 	int32 DigStep = 0;
 	float DigT = 0.f;

@@ -113,6 +113,7 @@ bool AA9MarsGround::Begin()
 		if (FCString::Strcmp(Q.Name, TEXT("SM_MU_Mhlv")) == 0) { Parked = C; }
 	}
 
+	BuildWorks();
 	Lamp = NewObject<UDirectionalLightComponent>(this);
 	Lamp->SetMobility(EComponentMobility::Movable);
 	Lamp->SetupAttachment(Root);
@@ -127,6 +128,7 @@ bool AA9MarsGround::Begin()
 	Mid(Land); Mid(Dome);
 	for (UStaticMeshComponent* D : Devils) { Mid(D); }
 	for (UStaticMeshComponent* D : Town) { Mid(D); }
+	for (UStaticMeshComponent* D : Works) { Mid(D); }
 	for (UInstancedStaticMeshComponent* C : Rocks) { Mid(C); }
 	SetSun(38.0, 60.0, 0.12);
 	Tick(0.f);
@@ -173,6 +175,7 @@ void AA9MarsGround::Tick(float Dt)
 	Clock += Dt;
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	if (Dome && PC && PC->PlayerCameraManager) { Dome->SetWorldLocation(PC->PlayerCameraManager->GetCameraLocation()); }
+	TickWorks(FMath::Min(Dt, 0.1f));
 	// Toz hortumları düzlükte yavaşça gezer (saniyede 4-6 m), kendi çevresinde döner.
 	for (int32 k = 0; k < Devils.Num(); ++k)
 	{

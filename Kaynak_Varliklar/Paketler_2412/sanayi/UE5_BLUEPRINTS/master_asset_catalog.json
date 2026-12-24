@@ -1,0 +1,542 @@
+[
+  {
+    "category": "LUNAR_EXCAVATION",
+    "id": "VEH-L01",
+    "name": "Autonomous Lunar Excavator (RASSOR-Class)",
+    "environment": "Moon",
+    "mass_kg": 66,
+    "power_spec": "48 VDC / ~350W avg",
+    "poly_budget": "LOD0: 48k tris",
+    "ue5_pipeline": "Skeletal (Non-Nanite)"
+  },
+  {
+    "category": "MARTIAN_EXCAVATION",
+    "id": "VEH-M01",
+    "name": "Martian Mining Excavator & Core Rig",
+    "environment": "Mars",
+    "mass_kg": 4200,
+    "power_spec": "400 VDC / 18 kW",
+    "poly_budget": "LOD0: 95k tris",
+    "ue5_pipeline": "Skeletal (Non-Nanite)"
+  },
+  {
+    "category": "MINING_VEHICLES",
+    "id": "VEH-G02",
+    "name": "Robotic Planetary Bulldozer",
+    "environment": "Moon/Mars",
+    "mass_kg": 3800,
+    "power_spec": "400 VDC / 22 kW",
+    "poly_budget": "LOD0: 78k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "MINING_VEHICLES",
+    "id": "VEH-G03",
+    "name": "Compact Tracked Digging Vehicle",
+    "environment": "Moon/Mars",
+    "mass_kg": 850,
+    "power_spec": "120 VDC / 4.5 kW",
+    "poly_budget": "LOD0: 52k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "LUNAR_EXCAVATION",
+    "id": "VEH-L02",
+    "name": "Heavy-Duty Lunar Loader",
+    "environment": "Moon",
+    "mass_kg": 5100,
+    "power_spec": "400 VDC / 28 kW",
+    "poly_budget": "LOD0: 84k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "LUNAR_EXCAVATION",
+    "id": "VEH-L03",
+    "name": "Regolith Collection Vehicle",
+    "environment": "Moon",
+    "mass_kg": 2400,
+    "power_spec": "240 VDC / 12 kW",
+    "poly_budget": "LOD0: 62k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "DRILLING_SYSTEMS",
+    "id": "VEH-D01",
+    "name": "Robotic Surface Drilling Machine",
+    "environment": "Moon/Mars",
+    "mass_kg": 1150,
+    "power_spec": "240 VDC / 6.5 kW",
+    "poly_budget": "LOD0: 58k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "DRILLING_SYSTEMS",
+    "id": "VEH-D02",
+    "name": "Deep-Core Drilling Vehicle (20m Class)",
+    "environment": "Moon/Mars",
+    "mass_kg": 4900,
+    "power_spec": "400 VDC / 24 kW",
+    "poly_budget": "LOD0: 110k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "MARTIAN_EXCAVATION",
+    "id": "VEH-M02",
+    "name": "Surface Trenching Machine",
+    "environment": "Mars",
+    "mass_kg": 2900,
+    "power_spec": "400 VDC / 15 kW",
+    "poly_budget": "LOD0: 66k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "REGOLITH_PROCESSING",
+    "id": "VEH-P01",
+    "name": "Mobile Rock Crushing Vehicle",
+    "environment": "Mars/Moon",
+    "mass_kg": 6400,
+    "power_spec": "400 VDC / 35 kW",
+    "poly_budget": "LOD0: 92k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "REGOLITH_PROCESSING",
+    "id": "VEH-P02",
+    "name": "Mobile Soil Processing Unit",
+    "environment": "Moon/Mars",
+    "mass_kg": 5800,
+    "power_spec": "400 VDC / 30 kW",
+    "poly_budget": "LOD0: 88k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "ROBOTIC_MACHINERY",
+    "id": "VEH-R01",
+    "name": "Autonomous Construction Vehicle",
+    "environment": "Moon/Mars",
+    "mass_kg": 4600,
+    "power_spec": "400 VDC / 20 kW",
+    "poly_budget": "LOD0: 76k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "ROBOTIC_MACHINERY",
+    "id": "VEH-R02",
+    "name": "Robotic Mobile Crane Vehicle",
+    "environment": "Moon/Mars",
+    "mass_kg": 6200,
+    "power_spec": "400 VDC / 26 kW",
+    "poly_budget": "LOD0: 94k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "MINING_VEHICLES",
+    "id": "VEH-G04",
+    "name": "Autonomous Regolith Transport Truck",
+    "environment": "Moon/Mars",
+    "mass_kg": 7200,
+    "power_spec": "400 VDC / 32 kW",
+    "poly_budget": "LOD0: 72k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "ROBOTIC_MACHINERY",
+    "id": "VEH-R03",
+    "name": "Unpressurized Crew Utility Rover (LTV-Class)",
+    "environment": "Moon/Mars",
+    "mass_kg": 1600,
+    "power_spec": "120 VDC / 8 kW",
+    "poly_budget": "LOD0: 82k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "ROBOTIC_MACHINERY",
+    "id": "VEH-R04",
+    "name": "Remote-Controlled Industrial Inspection Robot",
+    "environment": "Moon/Mars",
+    "mass_kg": 180,
+    "power_spec": "48 VDC / 450 W",
+    "poly_budget": "LOD0: 36k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "REGOLITH_PROCESSING",
+    "id": "EQ-01",
+    "name": "Counter-Rotating Bucket Drum (437mm)",
+    "environment": "Moon",
+    "mass_kg": 18,
+    "power_spec": "Electromechanical",
+    "poly_budget": "LOD0: 14k tris",
+    "ue5_pipeline": "Nanite Optional / Static"
+  },
+  {
+    "category": "DRILLING_SYSTEMS",
+    "id": "EQ-02",
+    "name": "Rotary Percussive Drilling Head",
+    "environment": "Moon/Mars",
+    "mass_kg": 42,
+    "power_spec": "150 RPM / 1.8 kW",
+    "poly_budget": "LOD0: 18k tris",
+    "ue5_pipeline": "Static/Modular"
+  },
+  {
+    "category": "MINING_VEHICLES",
+    "id": "EQ-03",
+    "name": "Heavy Regolith Scoop Bucket",
+    "environment": "Moon/Mars",
+    "mass_kg": 145,
+    "power_spec": "Passive/Wear Steel",
+    "poly_budget": "LOD0: 8k tris",
+    "ue5_pipeline": "Nanite Compatible"
+  },
+  {
+    "category": "REGOLITH_PROCESSING",
+    "id": "EQ-04",
+    "name": "Tungsten-Carbide Rock Grinder",
+    "environment": "Mars/Moon",
+    "mass_kg": 210,
+    "power_spec": "400 VDC / 9 kW",
+    "poly_budget": "LOD0: 16k tris",
+    "ue5_pipeline": "Static/Modular"
+  },
+  {
+    "category": "ROBOTIC_MACHINERY",
+    "id": "EQ-05",
+    "name": "Industrial Rotary Cutting Tool",
+    "environment": "Moon/Mars",
+    "mass_kg": 32,
+    "power_spec": "120 VDC / 2.2 kW",
+    "poly_budget": "LOD0: 11k tris",
+    "ue5_pipeline": "Static/Modular"
+  },
+  {
+    "category": "ROBOTIC_MACHINERY",
+    "id": "EQ-06",
+    "name": "3-Finger Robotic Grabber End-Effector",
+    "environment": "Moon/Mars",
+    "mass_kg": 16,
+    "power_spec": "48 VDC / 350 W",
+    "poly_budget": "LOD0: 15k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "REGOLITH_PROCESSING",
+    "id": "EQ-07",
+    "name": "Enclosed Screw Conveyor Module (5.6m)",
+    "environment": "Moon/Mars",
+    "mass_kg": 380,
+    "power_spec": "400 VDC / 3.5 kW",
+    "poly_budget": "LOD0: 22k tris",
+    "ue5_pipeline": "Nanite Frame / Skeletal Screw"
+  },
+  {
+    "category": "REGOLITH_PROCESSING",
+    "id": "EQ-08",
+    "name": "Abrasion-Resistant Soil Extraction Pipe",
+    "environment": "Moon/Mars",
+    "mass_kg": 65,
+    "power_spec": "Passive",
+    "poly_budget": "LOD0: 6k tris",
+    "ue5_pipeline": "Nanite Compatible"
+  },
+  {
+    "category": "REGOLITH_PROCESSING",
+    "id": "EQ-09",
+    "name": "Pneumatic / Mechanical Regolith Hopper",
+    "environment": "Moon/Mars",
+    "mass_kg": 490,
+    "power_spec": "Auger Feed",
+    "poly_budget": "LOD0: 19k tris",
+    "ue5_pipeline": "Nanite Compatible"
+  },
+  {
+    "category": "REGOLITH_PROCESSING",
+    "id": "EQ-10",
+    "name": "Modular Regolith Storage Container (2m3)",
+    "environment": "Moon/Mars",
+    "mass_kg": 240,
+    "power_spec": "Passive",
+    "poly_budget": "LOD0: 9k tris",
+    "ue5_pipeline": "Nanite Compatible"
+  },
+  {
+    "category": "REGOLITH_PROCESSING",
+    "id": "EQ-11",
+    "name": "Sintered-Metal Industrial Dust Filter",
+    "environment": "Mars/Moon",
+    "mass_kg": 28,
+    "power_spec": "Back-pulse",
+    "poly_budget": "LOD0: 7k tris",
+    "ue5_pipeline": "Static"
+  },
+  {
+    "category": "REGOLITH_PROCESSING",
+    "id": "EQ-12",
+    "name": "Cyclone Electrostatic Dust Separator",
+    "environment": "Moon/Mars",
+    "mass_kg": 195,
+    "power_spec": "240 VDC / 1.8 kW",
+    "poly_budget": "LOD0: 14k tris",
+    "ue5_pipeline": "Nanite Compatible"
+  },
+  {
+    "category": "DRILLING_SYSTEMS",
+    "id": "EQ-13",
+    "name": "Hermetic Sample Collection Carousel",
+    "environment": "Moon/Mars",
+    "mass_kg": 24,
+    "power_spec": "48 VDC / 120 W",
+    "poly_budget": "LOD0: 16k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "ROBOTIC_MACHINERY",
+    "id": "EQ-14",
+    "name": "Geological XRF/Raman Scanner Pod",
+    "environment": "Moon/Mars",
+    "mass_kg": 11,
+    "power_spec": "28 VDC / 85 W",
+    "poly_budget": "LOD0: 12k tris",
+    "ue5_pipeline": "Static/Modular"
+  },
+  {
+    "category": "ROBOTIC_MACHINERY",
+    "id": "EQ-15",
+    "name": "5-DOF Robotic Sampling Arm",
+    "environment": "Moon/Mars",
+    "mass_kg": 38,
+    "power_spec": "48 VDC / 450 W",
+    "poly_budget": "LOD0: 24k tris",
+    "ue5_pipeline": "Skeletal"
+  },
+  {
+    "category": "INDUSTRIAL_POWER",
+    "id": "PWR-01",
+    "name": "Portable 40 kWe Fission Surface Power (FSP)",
+    "environment": "Moon/Mars",
+    "mass_kg": 6000,
+    "power_spec": "40 kWe Continuous",
+    "poly_budget": "LOD0: 64k tris",
+    "ue5_pipeline": "Nanite Shell / Skeletal Rad"
+  },
+  {
+    "category": "INDUSTRIAL_POWER",
+    "id": "PWR-02",
+    "name": "Lunar Vertical Roll-Out Solar Station",
+    "environment": "Moon",
+    "mass_kg": 420,
+    "power_spec": "10 kWe @ South Pole",
+    "poly_budget": "LOD0: 28k tris",
+    "ue5_pipeline": "Skeletal Deploy"
+  },
+  {
+    "category": "INDUSTRIAL_POWER",
+    "id": "PWR-03",
+    "name": "Martian Dust-Resistant Angled Solar Array",
+    "environment": "Mars",
+    "mass_kg": 510,
+    "power_spec": "8 kWe @ Noon",
+    "poly_budget": "LOD0: 32k tris",
+    "ue5_pipeline": "Skeletal Deploy"
+  },
+  {
+    "category": "INDUSTRIAL_POWER",
+    "id": "PWR-04",
+    "name": "High-Capacity Li-Ion/Solid-State Battery Bank",
+    "environment": "Moon/Mars",
+    "mass_kg": 1250,
+    "power_spec": "250 kWh Storage",
+    "poly_budget": "LOD0: 22k tris",
+    "ue5_pipeline": "Nanite Compatible"
+  },
+  {
+    "category": "INDUSTRIAL_POWER",
+    "id": "PWR-05",
+    "name": "Mobile Surface Power Generator Skid",
+    "environment": "Moon/Mars",
+    "mass_kg": 890,
+    "power_spec": "15 kWe Fuel Cell",
+    "poly_budget": "LOD0: 34k tris",
+    "ue5_pipeline": "Nanite Compatible"
+  },
+  {
+    "category": "INDUSTRIAL_POWER",
+    "id": "PWR-06",
+    "name": "Power Conditioning & Distribution Station (PCAD)",
+    "environment": "Moon/Mars",
+    "mass_kg": 740,
+    "power_spec": "400V / 120V / 48V",
+    "poly_budget": "LOD0: 26k tris",
+    "ue5_pipeline": "Nanite Compatible"
+  },
+  {
+    "category": "INDUSTRIAL_POWER",
+    "id": "PWR-07",
+    "name": "Autonomous Industrial Charging Dock",
+    "environment": "Moon/Mars",
+    "mass_kg": 310,
+    "power_spec": "Up to 50 kW DC",
+    "poly_budget": "LOD0: 18k tris",
+    "ue5_pipeline": "Nanite Compatible"
+  },
+  {
+    "category": "INDUSTRIAL_POWER",
+    "id": "PWR-08",
+    "name": "Motorized Armored Cable Reel (500m)",
+    "environment": "Moon/Mars",
+    "mass_kg": 460,
+    "power_spec": "High-Voltage DC",
+    "poly_budget": "LOD0: 16k tris",
+    "ue5_pipeline": "Skeletal Spool"
+  },
+  {
+    "category": "INDUSTRIAL_POWER",
+    "id": "PWR-09",
+    "name": "Mil-Spec Dust-Sealed Power Connector Set",
+    "environment": "Moon/Mars",
+    "mass_kg": 4.5,
+    "power_spec": "100A 400 VDC",
+    "poly_budget": "LOD0: 5k tris",
+    "ue5_pipeline": "Static"
+  },
+  {
+    "category": "INDUSTRIAL_POWER",
+    "id": "PWR-10",
+    "name": "Underground Power Distribution Junction Vault",
+    "environment": "Moon/Mars",
+    "mass_kg": 620,
+    "power_spec": "Sub-regolith",
+    "poly_budget": "LOD0: 14k tris",
+    "ue5_pipeline": "Nanite Compatible"
+  },
+  {
+    "category": "INDUSTRIAL_POWER",
+    "id": "PWR-11",
+    "name": "Emergency Backup Power Module (RTG/Cell)",
+    "environment": "Moon/Mars",
+    "mass_kg": 340,
+    "power_spec": "2.5 kWe Critical",
+    "poly_budget": "LOD0: 19k tris",
+    "ue5_pipeline": "Nanite Compatible"
+  },
+  {
+    "category": "INDUSTRIAL_FACILITIES",
+    "id": "FAC-01",
+    "name": "Lunar Excavation Outpost Hub (Op/Damaged)",
+    "environment": "Moon",
+    "mass_kg": 18500,
+    "power_spec": "12 kW Base",
+    "poly_budget": "LOD0: 140k tris",
+    "ue5_pipeline": "Nanite Structural"
+  },
+  {
+    "category": "INDUSTRIAL_FACILITIES",
+    "id": "FAC-02",
+    "name": "Martian Mining Facility Complex (Op/Damaged)",
+    "environment": "Mars",
+    "mass_kg": 24000,
+    "power_spec": "28 kW Base",
+    "poly_budget": "LOD0: 180k tris",
+    "ue5_pipeline": "Nanite Structural"
+  },
+  {
+    "category": "INDUSTRIAL_FACILITIES",
+    "id": "FAC-03",
+    "name": "Regolith Processing Plant (Op/Damaged)",
+    "environment": "Moon/Mars",
+    "mass_kg": 14200,
+    "power_spec": "35 kW",
+    "poly_budget": "LOD0: 125k tris",
+    "ue5_pipeline": "Nanite Structural"
+  },
+  {
+    "category": "INDUSTRIAL_FACILITIES",
+    "id": "FAC-04",
+    "name": "Underground Resource Extraction Portal (Op/Damaged)",
+    "environment": "Moon/Mars",
+    "mass_kg": 21000,
+    "power_spec": "22 kW",
+    "poly_budget": "LOD0: 130k tris",
+    "ue5_pipeline": "Nanite Structural"
+  },
+  {
+    "category": "INDUSTRIAL_FACILITIES",
+    "id": "FAC-05",
+    "name": "Robotic Maintenance Garage Bay (Op/Damaged)",
+    "environment": "Moon/Mars",
+    "mass_kg": 11500,
+    "power_spec": "14 kW",
+    "poly_budget": "LOD0: 98k tris",
+    "ue5_pipeline": "Nanite Structural"
+  },
+  {
+    "category": "INDUSTRIAL_FACILITIES",
+    "id": "FAC-06",
+    "name": "Equipment Storage Hangar Truss (Op/Damaged)",
+    "environment": "Moon/Mars",
+    "mass_kg": 9800,
+    "power_spec": "4 kW LED",
+    "poly_budget": "LOD0: 82k tris",
+    "ue5_pipeline": "Nanite Structural"
+  },
+  {
+    "category": "INDUSTRIAL_FACILITIES",
+    "id": "FAC-07",
+    "name": "Industrial Analysis Laboratory (Op/Damaged)",
+    "environment": "Moon/Mars",
+    "mass_kg": 12800,
+    "power_spec": "16 kW",
+    "poly_budget": "LOD0: 112k tris",
+    "ue5_pipeline": "Nanite Structural"
+  },
+  {
+    "category": "INDUSTRIAL_FACILITIES",
+    "id": "FAC-08",
+    "name": "Geological Sample Clean Lab (Op/Damaged)",
+    "environment": "Moon/Mars",
+    "mass_kg": 10400,
+    "power_spec": "11 kW",
+    "poly_budget": "LOD0: 96k tris",
+    "ue5_pipeline": "Nanite Structural"
+  },
+  {
+    "category": "INDUSTRIAL_FACILITIES",
+    "id": "FAC-09",
+    "name": "Automated Conveyor Network Gantry (Op/Damaged)",
+    "environment": "Moon/Mars",
+    "mass_kg": 6500,
+    "power_spec": "10 kW",
+    "poly_budget": "LOD0: 78k tris",
+    "ue5_pipeline": "Nanite Structural"
+  },
+  {
+    "category": "INDUSTRIAL_FACILITIES",
+    "id": "FAC-10",
+    "name": "Material Separation Cyclone Facility (Op/Damaged)",
+    "environment": "Moon/Mars",
+    "mass_kg": 8900,
+    "power_spec": "18 kW",
+    "poly_budget": "LOD0: 94k tris",
+    "ue5_pipeline": "Nanite Structural"
+  },
+  {
+    "category": "INDUSTRIAL_FACILITIES",
+    "id": "FAC-11",
+    "name": "Oxygen Extraction Demo Facility (MOXIE/MRE)",
+    "environment": "Moon/Mars",
+    "mass_kg": 7600,
+    "power_spec": "24 kW",
+    "poly_budget": "LOD0: 88k tris",
+    "ue5_pipeline": "Nanite Structural"
+  },
+  {
+    "category": "INDUSTRIAL_FACILITIES",
+    "id": "FAC-12",
+    "name": "Water-Ice Extraction & Cryo Storage (Op/Damaged)",
+    "environment": "Moon/Mars",
+    "mass_kg": 9200,
+    "power_spec": "30 kW",
+    "poly_budget": "LOD0: 102k tris",
+    "ue5_pipeline": "Nanite Structural"
+  }
+]
