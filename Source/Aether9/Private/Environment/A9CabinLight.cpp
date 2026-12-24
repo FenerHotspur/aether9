@@ -208,7 +208,7 @@ void UA9CabinLight::Tick(float DeltaTime)
 	const FTransform F = Cabin->GetFrame();
 	const float Gain = CVarCabinLight.GetValueOnGameThread();
 	const FVector Eye = F.InverseTransformPosition(PC->PlayerCameraManager->GetCameraLocation());
-	const bool bOn = Gain > 0.01f && FBox(FVector(Table->Low), FVector(Table->High)).ExpandBy(12.0).IsInside(Eye);
+	const bool bOn = Gain > 0.01f && FBox(FVector(Table->Low), FVector(Table->High)).ExpandBy(Volume->bEnabled ? 45.0 : 12.0).IsInside(Eye);      // sarsılan kamera sınırda açıp kapatmasın
 	if (Volume->bEnabled != bOn) { Volume->bEnabled = bOn; bFirst = bFirst || bOn; }
 	Fill(bOn ? FMath::Lerp(1.f, FMath::Clamp(CVarFill.GetValueOnGameThread(), 0.f, 1.f), FMath::Min(Gain, 1.f)) : 1.f);
 	FoldFills(bOn && CVarFold.GetValueOnGameThread() > 0, F);
