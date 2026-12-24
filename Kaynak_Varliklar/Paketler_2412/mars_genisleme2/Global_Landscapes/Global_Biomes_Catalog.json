@@ -1,0 +1,73 @@
+{
+  "package": "Aether9 Mars Expansion II — Global Landscapes",
+  "ue5_landscape_resolution": "1009x1009 (16x16 components, 63x63 quads/component)",
+  "ue5_z_scale_formula": "Z_Scale = (MaxElev_m - MinElev_m) * 100 / 512",
+  "biomes": [
+    {
+      "id": "GL-01",
+      "name": "Ancient Martian Highlands",
+      "epoch": "Noachian",
+      "elev_range_km": [
+        1.0,
+        4.8
+      ],
+      "heightmap": "Ancient_Highlands_1009.png",
+      "status": "synthetic_mola_inspired"
+    },
+    {
+      "id": "GL-02",
+      "name": "Northern Lowlands (Vastitas Borealis)",
+      "epoch": "Hesperian/Amazonian",
+      "elev_range_km": [
+        -4.8,
+        -3.2
+      ],
+      "heightmap": "Northern_Lowlands_Vastitas_1009.png",
+      "status": "synthetic_mola_inspired"
+    },
+    {
+      "id": "GL-03",
+      "name": "Vast Volcanic Plains (Tharsis)",
+      "epoch": "Hesperian/Amazonian",
+      "elev_range_km": [
+        2.0,
+        6.5
+      ],
+      "heightmap": "Volcanic_Plains_Tharsis_1009.png",
+      "status": "synthetic_mola_inspired"
+    },
+    {
+      "id": "GL-04",
+      "name": "Ancient Dried River System & Delta",
+      "epoch": "Noachian/Hesperian",
+      "elev_range_km": [
+        -2.4,
+        -0.8
+      ],
+      "heightmap": "Ancient_River_Delta_1009.png",
+      "status": "synthetic_fluvial_inspired"
+    },
+    {
+      "id": "GL-05",
+      "name": "Massive Impact Basin (Hellas-inspired)",
+      "epoch": "Noachian",
+      "elev_range_km": [
+        -7.2,
+        2.1
+      ],
+      "heightmap": "Massive_Impact_Basin_Hellas_1009.png",
+      "status": "synthetic_mola_inspired"
+    },
+    {
+      "id": "GL-06",
+      "name": "Wind-Eroded Plateau (Yardangs)",
+      "epoch": "Amazonian",
+      "elev_range_km": [
+        -1.5,
+        1.8
+      ],
+      "heightmap": "Wind_Eroded_Plateau_1009.png",
+      "status": "synthetic_aeolian_inspired"
+    }
+  ]
+}

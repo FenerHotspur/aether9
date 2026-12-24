@@ -1,0 +1,30 @@
+{
+  "speculative_disclaimer": "Natural lava tube interiors and accessible deep cavities are scientifically plausible (skyglight pits observed via MRO/HiRISE) but exact interior morphology is SPECULATIVE.",
+  "layers": [
+    {
+      "depth_m": "0 - 1.5",
+      "material": "Loose iron-oxide regolith & dust",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "depth_m": "1.5 - 6.0",
+      "material": "Impact-gardened breccia & buried rocks",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "depth_m": "6.0 - 14.0",
+      "material": "Sulfate & clay-bearing sedimentary rock",
+      "confidence": "REGIONAL"
+    },
+    {
+      "depth_m": "14.0 - 26.0+",
+      "material": "Fractured basalt & potential lava tube voids",
+      "confidence": "SPECULATIVE"
+    },
+    {
+      "depth_m": "26.0 - 35.0+",
+      "material": "Subsurface water-ice table (mid/high latitudes)",
+      "confidence": "LATITUDE_DEPENDENT"
+    }
+  ]
+}

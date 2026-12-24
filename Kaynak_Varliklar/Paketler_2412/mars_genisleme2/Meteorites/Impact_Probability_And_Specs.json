@@ -1,0 +1,9 @@
+{
+  "gameplay_directive": "Impacts are RARE environmental events — never constant meteor showers.",
+  "real_rate_ref": "~200 fresh small craters (>3.9 m) per Martian year planet-wide (NASA MRO CTX)",
+  "assets": [
+    "Fresh_Impact_Crater_Height_512.png",
+    "Secondary_Crater_Field_Height_512.png",
+    "SM_Meteorite_IronNickel_01.obj"
+  ]
+}

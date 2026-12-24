@@ -1,0 +1,40 @@
+{
+  "library": "Modular Martian Aeolian Dunes (Tileable 1024x1024 16-bit)",
+  "assets": [
+    {
+      "type": "Barchan",
+      "height": "Dune_Barchan_Height_1024.png",
+      "normal": "Dune_Barchan_Normal_1024.png",
+      "wind_regime": "Unidirectional",
+      "typical_height_m": "5-35"
+    },
+    {
+      "type": "Transverse",
+      "height": "Dune_Transverse_Height_1024.png",
+      "normal": "Dune_Transverse_Normal_1024.png",
+      "wind_regime": "Strong unidirectional",
+      "typical_height_m": "3-20"
+    },
+    {
+      "type": "Linear",
+      "height": "Dune_Linear_Height_1024.png",
+      "normal": "Dune_Linear_Normal_1024.png",
+      "wind_regime": "Bimodal",
+      "typical_height_m": "10-45"
+    },
+    {
+      "type": "Star",
+      "height": "Dune_Star_Height_1024.png",
+      "normal": "Dune_Star_Normal_1024.png",
+      "wind_regime": "Multidirectional (rare on Mars)",
+      "typical_height_m": "15-60"
+    },
+    {
+      "type": "Dark Basaltic Ripples",
+      "height": "Ripples_DarkBasalt_Height_1024.png",
+      "normal": "Ripples_DarkBasalt_Normal_1024.png",
+      "wind_regime": "Surface saltation",
+      "typical_height_m": "0.1-0.6"
+    }
+  ]
+}

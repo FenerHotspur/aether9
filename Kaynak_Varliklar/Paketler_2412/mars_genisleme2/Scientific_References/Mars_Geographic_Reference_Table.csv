@@ -1,0 +1,8 @@
+Feature,Coordinates,Dimensions,Elevation_Datum_km,Geological_Context,Data_Basis
+Olympus Mons,18.65°N 226.2°E,"~600 km base, 65x80 km caldera",+21.2 (24-26 relief),Amazonian shield volcano,USGS/MOLA reference (synthetic mesh)
+Valles Marineris (Coprates),14.01°S 58.59°W,"~4000 km system, 50-100 km trough",-5.7 to +5.3 (11 km max depth),Hesperian tectonic rift canyon,USGS/MOLA reference (synthetic mesh)
+Jezero Crater,18.38°N 77.58°E,45 km diameter,-2.6 floor,Noachian paleolake & river delta,NASA Perseverance/MRO ref (synthetic mesh)
+Planum Boreum,85-90°N,"~1,000 km across",-4.5 to -1.8,Water-ice polar layered deposits,MOLA reference (synthetic mesh)
+Planum Australe,85-90°S,"~1,400 km across",+1.2 to +4.3,CO2 & water-ice layered deposits,MOLA reference (synthetic mesh)
+Phobos,"Orbit 9,375 km",25.90 x 22.60 x 18.32 km,N/A,Irregular cratered moon (Stickney),NASA JPL/MRO triaxial ratio mesh
+Deimos,"Orbit 23,460 km",16 x 12 x 10 km,N/A,Smooth regolith-covered moon,NASA JPL/Viking triaxial ratio mesh

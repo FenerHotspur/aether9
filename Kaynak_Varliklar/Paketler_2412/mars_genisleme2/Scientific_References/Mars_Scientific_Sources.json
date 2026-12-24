@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "agency": "USGS Astrogeology",
+      "resource": "Geologic Map of Olympus Mons Caldera & Atlas of Volcanic Landforms (PP-1534)",
+      "url": "https://www.usgs.gov/maps/geologic-map-olympus-mons-caldera-mars",
+      "license": "Public Domain"
+    },
+    {
+      "agency": "USGS Astrogeology",
+      "resource": "Valles Marineris — The Grand Canyon of Mars",
+      "url": "https://www.usgs.gov/centers/astrogeology-science-center/science/valles-marineris-grand-canyon-mars",
+      "license": "Public Domain"
+    },
+    {
+      "agency": "NASA Science / Photojournal",
+      "resource": "Jezero Crater Elevation Graph & Perseverance (Mars 2020) Imagery",
+      "url": "https://science.nasa.gov/photojournal/jezero-crater-elevation-graph/",
+      "license": "Public Domain"
+    },
+    {
+      "agency": "NASA NSSDC",
+      "resource": "Virtual Tour of Mars / Phobos & Deimos Fact Sheets",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/mars/marsview/marsa4.html",
+      "license": "Public Domain"
+    }
+  ],
+  "disclaimer": "All terrain heightmaps, 3D meshes, and PBR textures in this package are procedurally synthesized using real NASA/USGS dimensional, elevation, and geological constraints as reference. They are clearly labeled as synthetic reconstructions, not raw spacecraft DEM exports."
+}

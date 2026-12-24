@@ -1,0 +1,10 @@
+{
+  "decal_lifetime_s": 120.0,
+  "plume_velocity_threshold_ms": 0.08,
+  "max_spawn_rate_per_wheel": 18,
+  "color_tint_rgb": [
+    0.68,
+    0.39,
+    0.24
+  ]
+}

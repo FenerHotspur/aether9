@@ -1,0 +1,7 @@
+{
+  "sol_duration_hours": 24.6229,
+  "phobos_angular_deg_per_hour": 47.03484498099008,
+  "deimos_angular_deg_per_hour": 11.87726822830749,
+  "direction_phobos": "Rises in West, sets in East (~4.3 hrs across horizon)",
+  "direction_deimos": "Rises in East, sets in West (~2.7 sols across horizon)"
+}

@@ -1,0 +1,27 @@
+{
+  "feature": "Olympus Mons",
+  "type": "Shield Volcano",
+  "real_reference": {
+    "base_diameter_km": 600,
+    "relief_above_datum_km": 21.2,
+    "total_height_from_base_km": "24-26",
+    "basal_scarp_height_km": 6.0,
+    "nested_caldera_km": "65 x 80",
+    "caldera_depth_km": 3.0,
+    "caldera_collapse_pits": 6,
+    "south_flank_crater": "Pangboche (~10 km diameter)",
+    "source": "USGS Astrogeology & NASA NSSDC"
+  },
+  "asset_files": [
+    "Olympus_Mons_Heightmap_1009.png",
+    "Olympus_Mons_Normal_1024.png",
+    "Olympus_Mons_Albedo_1024.png",
+    "Olympus_Mons_CrossSection_Diagram.png",
+    "Olympus_Mons_Hero_Preview.png"
+  ],
+  "artistic_notes": "Synthetic procedural reconstruction preserving USGS aspect ratios, 6-pit nested caldera, radial lava lobes, and basal scarp. Not a raw DEM export.",
+  "ue5_recommended_scale": {
+    "xy_m_per_pixel": 713.5,
+    "z_scale_real": 4531.25
+  }
+}

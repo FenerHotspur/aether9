@@ -1,0 +1,14 @@
+{
+  "feature": "Valles Marineris (Coprates Chasma Section)",
+  "type": "Tectonic Fault-Bounded Canyon System",
+  "real_reference": {
+    "system_length_km": 4000,
+    "iau_length_km": 3761,
+    "trough_width_km": "50-100 (up to 600 combined)",
+    "max_depth_below_plateau_km": 11.0,
+    "coordinates_center": "14.01°S, 58.59°W",
+    "formation_age_gyr": 3.5,
+    "source": "USGS Astrogeology / NASA MOLA & Mariner 9"
+  },
+  "artistic_notes": "Synthetic section capturing fault-bounded Coprates Chasma walls, sedimentary strata benches, Coprates Catena collapse pit chain, and isolated floor mesas."
+}

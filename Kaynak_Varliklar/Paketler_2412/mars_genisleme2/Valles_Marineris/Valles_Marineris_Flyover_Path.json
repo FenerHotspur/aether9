@@ -1,0 +1,47 @@
+{
+  "path_id": "DRONE_VM_COPRATES_01",
+  "description": "Low-altitude reconnaissance spline through Coprates Chasma canyon floor toward central mesa",
+  "fov_deg": 65,
+  "waypoints_ue5_m": [
+    {
+      "t": 0.0,
+      "x": -12000,
+      "y": -1400,
+      "z": 1800,
+      "pitch_deg": -14,
+      "yaw_deg": 8
+    },
+    {
+      "t": 0.25,
+      "x": -6000,
+      "y": -400,
+      "z": 950,
+      "pitch_deg": -10,
+      "yaw_deg": 12
+    },
+    {
+      "t": 0.5,
+      "x": 0,
+      "y": 250,
+      "z": 620,
+      "pitch_deg": -6,
+      "yaw_deg": 4
+    },
+    {
+      "t": 0.75,
+      "x": 6500,
+      "y": -150,
+      "z": 1100,
+      "pitch_deg": -12,
+      "yaw_deg": -8
+    },
+    {
+      "t": 1.0,
+      "x": 12500,
+      "y": 900,
+      "z": 2400,
+      "pitch_deg": -18,
+      "yaw_deg": -16
+    }
+  ]
+}

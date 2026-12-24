@@ -1,0 +1,60 @@
+{
+  "presets": [
+    {
+      "name": "Clear_Martian_Day",
+      "tau": 0.4,
+      "visibility_km": 42,
+      "fog_density": 0.008,
+      "wind_ms": 4.5,
+      "particle_rate": 0.1
+    },
+    {
+      "name": "Local_Dust_Devil",
+      "tau": 0.8,
+      "visibility_km": 22,
+      "fog_density": 0.015,
+      "wind_ms": 14.0,
+      "particle_rate": 0.65
+    },
+    {
+      "name": "Regional_Dust_Storm",
+      "tau": 2.5,
+      "visibility_km": 6.5,
+      "fog_density": 0.045,
+      "wind_ms": 22.0,
+      "particle_rate": 0.85
+    },
+    {
+      "name": "Global_Dust_Storm",
+      "tau": 8.0,
+      "visibility_km": 1.1,
+      "fog_density": 0.12,
+      "wind_ms": 30.0,
+      "particle_rate": 1.0
+    },
+    {
+      "name": "Morning_Frost",
+      "tau": 0.35,
+      "visibility_km": 38,
+      "fog_density": 0.01,
+      "wind_ms": 2.0,
+      "particle_rate": 0.05
+    },
+    {
+      "name": "Water_Ice_Clouds",
+      "tau": 0.45,
+      "visibility_km": 40,
+      "fog_density": 0.009,
+      "wind_ms": 5.0,
+      "particle_rate": 0.08
+    },
+    {
+      "name": "CO2_Mesospheric_Clouds",
+      "tau": 0.3,
+      "visibility_km": 45,
+      "fog_density": 0.006,
+      "wind_ms": 3.5,
+      "particle_rate": 0.04
+    }
+  ]
+}

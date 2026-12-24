@@ -72,3 +72,13 @@ Every row marked wrong or decorative is work, not a feature.
 - **Simplifications:** hatches do not open; the picture fades, as at Hatch 03. The Moon, Earth and Sun outside are the same as at the other windows. Plants do not grow and do not change the air numbers.
 - **Not done, stated openly:** the mass of these rooms (several tonnes each) is not in the ship's mass table yet. Outside shutters against small meteoroids and heat are not built. Large windows shield less than tanks, so nobody should stay here in a solar storm; the game does not enforce this yet. The rooms are not visible from outside yet.
 - **Tests:** scenario `yo1`.
+
+## Planetary drones and the Mars ground (24 December 2026)
+- **Reference:** NASA Ingenuity (1.8 kg, 1.21 m rotors, about 350 W in flight, up to 10 m/s, 24 m high, 72 flights); the Intuitive Machines Micro Nova hopper for flight on thrusters over the Moon (35 kg). Mars: 610 Pa, CO2, 3.72 m/s2, 590 W/m2. Moon: vacuum, 1.62 m/s2.
+- **Model, Moon:** thrust along the body only, no drag, gas use by the rocket equation (specific impulse 220 s, assumed), tilt limits the sideways push, so braking takes long. About 6 minutes of hover.
+- **Model, Mars:** air density from pressure and temperature, momentum theory for rotor power with one loss factor (0.25) fitted to Ingenuity, thrust ceiling falls with density, wind with gusts that grows with height, cold batteries hold less. About 7 minutes of hover.
+- **Radio:** free-space loss (6 dB for each doubling of distance) and 22 dB when terrain hides the drone. When the link is lost the drone returns by itself. Local control and the light time to Earth are shown apart. The Earth-Mars delay uses the mean distance, not yet the date.
+- **Cameras:** the thermal picture is an estimate from the Sun's angle and shadow (radiation balance), not a measured heat map: warm machines do not glow in it yet. Night vision amplifies the finished picture. The mineral camera sorts surface colour into three classes; colour alone does not prove a mineral.
+- **Place:** the Mars plain is invented. It is not a measured height map. Dust devils move at 4 to 10 m/s and carry no lightning.
+- **Not done:** six of the eight drones, wing flight, picture in picture, focus and aperture controls, racks, charging, maintenance bench, crew talk, dust raised by thrusters, map drawing.
+- **Tests:** self-test "drone", scenarios `dr1` (Mars), `dr2` (Moon).

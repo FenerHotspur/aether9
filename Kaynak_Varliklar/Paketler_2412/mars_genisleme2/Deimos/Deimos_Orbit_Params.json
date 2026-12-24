@@ -1,0 +1,17 @@
+{
+  "name": "Deimos (Mars II)",
+  "dimensions_km": [
+    16.0,
+    12.0,
+    10.0
+  ],
+  "mean_radius_km": 6.2,
+  "semi_major_axis_km": 23460.0,
+  "eccentricity": 0.00033,
+  "inclination_deg": 0.93,
+  "orbital_period_hours": 30.31,
+  "average_moonrise_period_hours": 131.0,
+  "synchronous_rotation": true,
+  "mesh_file": "SM_Deimos_HighRes.obj",
+  "source": "NASA JPL / Viking / MRO"
+}

@@ -1,0 +1,102 @@
+{
+  "sun_angular_diameter_deg": 0.35,
+  "notes": "Fine iron-oxide dust causes Mie forward scattering: butterscotch/salmon daytime sky, cool blue halo around the Sun at sunrise/sunset.",
+  "presets": [
+    {
+      "name": "Clear_Daytime",
+      "sun_intensity_lux": 59000,
+      "zenith_rgb": [
+        0.76,
+        0.56,
+        0.4
+      ],
+      "horizon_rgb": [
+        0.86,
+        0.67,
+        0.48
+      ],
+      "lut": "LUT_Mars_Clear_Day.png"
+    },
+    {
+      "name": "Dusty_Daytime",
+      "sun_intensity_lux": 32000,
+      "zenith_rgb": [
+        0.64,
+        0.36,
+        0.21
+      ],
+      "horizon_rgb": [
+        0.78,
+        0.46,
+        0.28
+      ],
+      "lut": "LUT_Mars_Dusty_Day.png"
+    },
+    {
+      "name": "Blue_Sunset",
+      "sun_intensity_lux": 4200,
+      "zenith_rgb": [
+        0.22,
+        0.3,
+        0.44
+      ],
+      "horizon_rgb": [
+        0.76,
+        0.48,
+        0.32
+      ],
+      "lut": "LUT_Mars_Blue_Sunset.png"
+    },
+    {
+      "name": "Dust_Storm_Darkness",
+      "sun_intensity_lux": 1800,
+      "zenith_rgb": [
+        0.28,
+        0.14,
+        0.08
+      ],
+      "horizon_rgb": [
+        0.42,
+        0.22,
+        0.13
+      ],
+      "lut": "LUT_Mars_Dust_Storm.png"
+    },
+    {
+      "name": "Twilight",
+      "sun_intensity_lux": 350,
+      "zenith_rgb": [
+        0.06,
+        0.07,
+        0.13
+      ],
+      "horizon_rgb": [
+        0.26,
+        0.16,
+        0.14
+      ],
+      "lut": "LUT_Mars_Blue_Sunset.png"
+    },
+    {
+      "name": "Night_MilkyWay",
+      "sun_intensity_lux": 0.05,
+      "zenith_rgb": [
+        0.01,
+        0.012,
+        0.02
+      ],
+      "horizon_rgb": [
+        0.02,
+        0.015,
+        0.018
+      ],
+      "lut": "LUT_Mars_Clear_Day.png"
+    },
+    {
+      "name": "Phobos_Solar_Eclipse",
+      "sun_intensity_lux": 22000,
+      "eclipse_dim_factor": 0.62,
+      "duration_sec": 30
+    }
+  ]
+}

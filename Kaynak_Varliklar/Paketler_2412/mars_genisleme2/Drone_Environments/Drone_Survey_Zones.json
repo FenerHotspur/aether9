@@ -1,0 +1,60 @@
+{
+  "zones": [
+    {
+      "id": "LZ-01",
+      "name": "Base Camp Landing Pad",
+      "alt_m": 0,
+      "slope_deg": "<2",
+      "hazard": "Low"
+    },
+    {
+      "id": "S-02",
+      "name": "Jezero Delta Edge",
+      "alt_m": 25,
+      "slope_deg": "8-18",
+      "hazard": "Moderate"
+    },
+    {
+      "id": "S-03",
+      "name": "Crater Rim Overlook",
+      "alt_m": 120,
+      "slope_deg": "15-30",
+      "hazard": "Moderate"
+    },
+    {
+      "id": "S-04",
+      "name": "Canyon Entry Corridor",
+      "alt_m": 200,
+      "slope_deg": "25-60",
+      "hazard": "High"
+    },
+    {
+      "id": "S-05",
+      "name": "Coprates Chasma Ridge",
+      "alt_m": 450,
+      "slope_deg": "30-75",
+      "hazard": "High"
+    },
+    {
+      "id": "S-06",
+      "name": "Dust-Devil Watch Zone",
+      "alt_m": 80,
+      "slope_deg": "1-4",
+      "hazard": "Dynamic Wind"
+    },
+    {
+      "id": "S-07",
+      "name": "Barchan Dune Field",
+      "alt_m": 40,
+      "slope_deg": "10-32",
+      "hazard": "Soft Sand"
+    },
+    {
+      "id": "S-08",
+      "name": "Basalt Outcrop Survey",
+      "alt_m": 15,
+      "slope_deg": "5-14",
+      "hazard": "Rock Scatter"
+    }
+  ]
+}

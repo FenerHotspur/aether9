@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aether9 — Mars World Asset Expansion II Catalogue</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#120d0a; color:#f2e8df; margin:0; padding:28px; }
+  h1 { color:#f5a676; margin-bottom:6px; }
+  .sub { color:#bfa793; margin-bottom:24px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:16px; margin-bottom:32px; }
+  .card { background:#1d1511; border:1px solid #3c2a20; border-radius:10px; overflow:hidden; }
+  .card img { width:100%; height:190px; object-fit:cover; display:block; background:#0d0907; }
+  .card .meta { padding:12px 14px; }
+  .card h3 { margin:0 0 4px; font-size:15px; color:#f6d4bc; }
+  .card p { margin:0; font-size:12.5px; color:#c8b2a0; }
+  input { width:100%; max-width:420px; padding:9px 12px; border-radius:6px; border:1px solid #4d3528; background:#1c1410; color:#f2e8df; margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; background:#1a130f; }
+  th, td { padding:8px 10px; border-bottom:1px solid #2e2119; text-align:left; }
+  th { background:#271b14; color:#f5a676; }
+  code { color:#ffd9bd; }
+</style>
+</head>
+<body>
+<h1>AETHER9 — Mars World Asset Expansion II</h1>
+<div class="sub">Scientifically grounded UE5 asset package (142 files) | Target hardware: AMD RX 560X 4GB | Generated 2026-12-24</div>
+<h2>Visual Previews</h2>
+<div class="grid"><div class="card"><img src="../Olympus_Mons/Olympus_Mons_Hero_Preview.png" alt="Olympus Mons"><div class="meta"><h3>Olympus Mons</h3><p>Shield volcano heightmap, nested 6-pit caldera, 6 km scarp</p></div></div>
+<div class="card"><img src="../Valles_Marineris/Valles_Marineris_Hero_Preview.png" alt="Valles Marineris"><div class="meta"><h3>Valles Marineris</h3><p>Coprates Chasma fault trough, strata, collapse pits</p></div></div>
+<div class="card"><img src="../Jezero_Crater/Jezero_Crater_Hero_Preview.png" alt="Jezero Crater"><div class="meta"><h3>Jezero Crater</h3><p>45 km paleolake, Neretva Vallis, western delta fan</p></div></div>
+<div class="card"><img src="../Polar_Regions/Polar_Cap_North_Preview.png" alt="North Polar Cap"><div class="meta"><h3>North Polar Cap</h3><p>Planum Boreum spiral troughs & Chasma Boreale</p></div></div>
+<div class="card"><img src="../Polar_Regions/Polar_Cap_South_Preview.png" alt="South Polar Cap"><div class="meta"><h3>South Polar Cap</h3><p>Planum Australe CO2 & water-ice layered terrain</p></div></div>
+<div class="card"><img src="../Global_Landscapes/Ancient_Highlands_preview.png" alt="Ancient Highlands"><div class="meta"><h3>Ancient Highlands</h3><p>Noachian heavily cratered highland landscape</p></div></div>
+<div class="card"><img src="../Geological_Materials/PBR_Contact_Sheet.png" alt="PBR Material Library"><div class="meta"><h3>PBR Material Library</h3><p>8 seamless tileable Albedo/Normal/Roughness/AO/Height sets</p></div></div>
+<div class="card"><img src="../Rock_Collections/Rock_Preview_Sheet.png" alt="Rock Collection (OBJ)"><div class="meta"><h3>Rock Collection (OBJ)</h3><p>8 UE5-ready 3D rock & boulder meshes</p></div></div>
+<div class="card"><img src="../Sky_And_Lighting/Mars_Sky_Color_Palette_Preview.png" alt="Martian Sky & LUTs"><div class="meta"><h3>Martian Sky & LUTs</h3><p>Mie butterscotch day, blue sunset, storm lighting</p></div></div>
+<div class="card"><img src="../Atmospheric_Weather/Atmospheric_Weather_Chart.png" alt="Weather & Tau Curve"><div class="meta"><h3>Weather & Tau Curve</h3><p>Optical depth vs solar attenuation & visibility</p></div></div>
+<div class="card"><img src="../Phobos/Phobos_Preview.png" alt="Phobos 3D Mesh"><div class="meta"><h3>Phobos 3D Mesh</h3><p>25.9×22.6×18.3 km triaxial model w/ Stickney crater</p></div></div>
+<div class="card"><img src="../Deimos/Deimos_Preview.png" alt="Deimos 3D Mesh"><div class="meta"><h3>Deimos 3D Mesh</h3><p>16×12×10 km triaxial dust-blanketed moon model</p></div></div>
+<div class="card"><img src="../Subsurface/Subsurface_Stratigraphy_Diagram.png" alt="Subsurface Stratigraphy"><div class="meta"><h3>Subsurface Stratigraphy</h3><p>Regolith to permafrost cross-section (confirmed vs speculative)</p></div></div>
+<div class="card"><img src="../Drone_Environments/Drone_Flight_Corridors_Map.png" alt="Drone Flight Corridors"><div class="meta"><h3>Drone Flight Corridors</h3><p>8 survey zones & aerial recon loop</p></div></div></div>
+<h2>Complete File Inventory</h2>
+<input type="text" id="filter" placeholder="Filter by category, filename, or format..." onkeyup="filterTable()">
+<table id="inv">
+<thead><tr><th>Category</th><th>Filename</th><th>Format</th><th>Size</th><th>License</th></tr></thead>
+<tbody><tr><td>Atmospheric_Weather</td><td><code>Atmospheric_Weather_Chart.png</code></td><td>PNG</td><td>63.5 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Atmospheric_Weather</td><td><code>Dust_Opacity_Noise_512.png</code></td><td>PNG</td><td>89.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Atmospheric_Weather</td><td><code>Dust_Optical_Depth_Tau_Curves.csv</code></td><td>CSV</td><td>0.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Atmospheric_Weather</td><td><code>Weather_Presets_Library.json</code></td><td>JSON</td><td>1.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deimos</td><td><code>Deimos_Orbit_Params.json</code></td><td>JSON</td><td>0.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deimos</td><td><code>Deimos_Preview.png</code></td><td>PNG</td><td>151.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deimos</td><td><code>SM_Deimos_HighRes.obj</code></td><td>OBJ</td><td>364.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deimos</td><td><code>T_Deimos_Albedo_512.png</code></td><td>PNG</td><td>145.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deimos</td><td><code>T_Deimos_Normal_512.png</code></td><td>PNG</td><td>343.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deimos</td><td><code>T_Deimos_Roughness_512.png</code></td><td>PNG</td><td>49.7 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deserts_And_Dunes</td><td><code>Dune_Barchan_Height_1024.png</code></td><td>PNG</td><td>1169.6 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deserts_And_Dunes</td><td><code>Dune_Barchan_Normal_1024.png</code></td><td>PNG</td><td>179.3 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deserts_And_Dunes</td><td><code>Dune_Library_Catalog.json</code></td><td>JSON</td><td>1.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deserts_And_Dunes</td><td><code>Dune_Linear_Height_1024.png</code></td><td>PNG</td><td>1503.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deserts_And_Dunes</td><td><code>Dune_Linear_Normal_1024.png</code></td><td>PNG</td><td>415.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deserts_And_Dunes</td><td><code>Dune_Star_Height_1024.png</code></td><td>PNG</td><td>945.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deserts_And_Dunes</td><td><code>Dune_Star_Normal_1024.png</code></td><td>PNG</td><td>155.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deserts_And_Dunes</td><td><code>Dune_Transverse_Height_1024.png</code></td><td>PNG</td><td>1456.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deserts_And_Dunes</td><td><code>Dune_Transverse_Normal_1024.png</code></td><td>PNG</td><td>547.0 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deserts_And_Dunes</td><td><code>Ripples_DarkBasalt_Height_1024.png</code></td><td>PNG</td><td>1626.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Deserts_And_Dunes</td><td><code>Ripples_DarkBasalt_Normal_1024.png</code></td><td>PNG</td><td>645.5 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Documentation</td><td><code>AETHER9_MARS_EXPANSION_README.md</code></td><td>MD</td><td>1.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Drone_Environments</td><td><code>Drone_Flight_Corridors_Map.png</code></td><td>PNG</td><td>89.7 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Drone_Environments</td><td><code>Drone_Landing_Pad_Decal_512.png</code></td><td>PNG</td><td>6.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Drone_Environments</td><td><code>Drone_Survey_Zones.json</code></td><td>JSON</td><td>1.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Environmental_Animations</td><td><code>Anim_DustDevil_Trajectory.json</code></td><td>JSON</td><td>0.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Environmental_Animations</td><td><code>Anim_Phobos_Deimos_Orbit_Keyframes.json</code></td><td>JSON</td><td>0.3 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Environmental_Animations</td><td><code>Anim_Rover_Wheel_Dust_Displacement.json</code></td><td>JSON</td><td>0.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Environmental_Animations</td><td><code>Anim_Seasonal_Frost_Timeline.json</code></td><td>JSON</td><td>0.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Environmental_Animations</td><td><code>Anim_Wind_Sand_Saltation.json</code></td><td>JSON</td><td>0.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>Material_Evidence_Classification.json</code></td><td>JSON</td><td>1.5 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>PBR_Contact_Sheet.png</code></td><td>PNG</td><td>859.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Basalt_Volcanic_AO.png</code></td><td>PNG</td><td>84.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Basalt_Volcanic_Albedo.png</code></td><td>PNG</td><td>143.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Basalt_Volcanic_Height.png</code></td><td>PNG</td><td>110.0 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Basalt_Volcanic_Normal.png</code></td><td>PNG</td><td>410.7 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Basalt_Volcanic_Roughness.png</code></td><td>PNG</td><td>56.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Carbonate_Bearing_Rock_AO.png</code></td><td>PNG</td><td>87.7 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Carbonate_Bearing_Rock_Albedo.png</code></td><td>PNG</td><td>173.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Carbonate_Bearing_Rock_Height.png</code></td><td>PNG</td><td>114.5 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Carbonate_Bearing_Rock_Normal.png</code></td><td>PNG</td><td>396.3 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Carbonate_Bearing_Rock_Roughness.png</code></td><td>PNG</td><td>54.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Clay_Phyllosilicate_AO.png</code></td><td>PNG</td><td>91.6 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Clay_Phyllosilicate_Albedo.png</code></td><td>PNG</td><td>173.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Clay_Phyllosilicate_Height.png</code></td><td>PNG</td><td>120.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Clay_Phyllosilicate_Normal.png</code></td><td>PNG</td><td>431.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Clay_Phyllosilicate_Roughness.png</code></td><td>PNG</td><td>55.7 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_IronOxide_Regolith_AO.png</code></td><td>PNG</td><td>87.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_IronOxide_Regolith_Albedo.png</code></td><td>PNG</td><td>172.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_IronOxide_Regolith_Height.png</code></td><td>PNG</td><td>112.5 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_IronOxide_Regolith_Normal.png</code></td><td>PNG</td><td>424.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_IronOxide_Regolith_Roughness.png</code></td><td>PNG</td><td>45.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Sedimentary_Strata_Layered_AO.png</code></td><td>PNG</td><td>86.6 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Sedimentary_Strata_Layered_Albedo.png</code></td><td>PNG</td><td>170.3 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Sedimentary_Strata_Layered_Height.png</code></td><td>PNG</td><td>113.5 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Sedimentary_Strata_Layered_Normal.png</code></td><td>PNG</td><td>389.0 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Sedimentary_Strata_Layered_Roughness.png</code></td><td>PNG</td><td>50.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Silica_Rich_Outcrop_AO.png</code></td><td>PNG</td><td>86.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Silica_Rich_Outcrop_Albedo.png</code></td><td>PNG</td><td>175.5 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Silica_Rich_Outcrop_Height.png</code></td><td>PNG</td><td>112.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Silica_Rich_Outcrop_Normal.png</code></td><td>PNG</td><td>420.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Silica_Rich_Outcrop_Roughness.png</code></td><td>PNG</td><td>60.6 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Subsurface_WaterIce_AO.png</code></td><td>PNG</td><td>84.0 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Subsurface_WaterIce_Albedo.png</code></td><td>PNG</td><td>174.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Subsurface_WaterIce_Height.png</code></td><td>PNG</td><td>108.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Subsurface_WaterIce_Normal.png</code></td><td>PNG</td><td>405.6 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Subsurface_WaterIce_Roughness.png</code></td><td>PNG</td><td>64.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Sulfate_Evaporite_AO.png</code></td><td>PNG</td><td>85.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Sulfate_Evaporite_Albedo.png</code></td><td>PNG</td><td>179.6 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Sulfate_Evaporite_Height.png</code></td><td>PNG</td><td>109.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Sulfate_Evaporite_Normal.png</code></td><td>PNG</td><td>440.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Geological_Materials</td><td><code>T_Sulfate_Evaporite_Roughness.png</code></td><td>PNG</td><td>59.6 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Global_Landscapes</td><td><code>Ancient_Highlands_1009.png</code></td><td>PNG</td><td>1427.6 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Global_Landscapes</td><td><code>Ancient_Highlands_preview.png</code></td><td>PNG</td><td>565.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Global_Landscapes</td><td><code>Ancient_River_Delta_1009.png</code></td><td>PNG</td><td>1436.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Global_Landscapes</td><td><code>Ancient_River_Delta_preview.png</code></td><td>PNG</td><td>554.5 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Global_Landscapes</td><td><code>Global_Biomes_Catalog.json</code></td><td>JSON</td><td>1.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Global_Landscapes</td><td><code>Massive_Impact_Basin_Hellas_1009.png</code></td><td>PNG</td><td>1324.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Global_Landscapes</td><td><code>Massive_Impact_Basin_preview.png</code></td><td>PNG</td><td>483.5 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Global_Landscapes</td><td><code>Northern_Lowlands_Vastitas_1009.png</code></td><td>PNG</td><td>1396.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Global_Landscapes</td><td><code>Northern_Lowlands_preview.png</code></td><td>PNG</td><td>502.3 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Global_Landscapes</td><td><code>Volcanic_Plains_Tharsis_1009.png</code></td><td>PNG</td><td>1429.5 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Global_Landscapes</td><td><code>Volcanic_Plains_preview.png</code></td><td>PNG</td><td>675.7 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Global_Landscapes</td><td><code>Wind_Eroded_Plateau_1009.png</code></td><td>PNG</td><td>1476.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Global_Landscapes</td><td><code>Wind_Eroded_Plateau_preview.png</code></td><td>PNG</td><td>700.0 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Jezero_Crater</td><td><code>Jezero_Crater_Albedo_1024.png</code></td><td>PNG</td><td>388.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Jezero_Crater</td><td><code>Jezero_Crater_Heightmap_1009.png</code></td><td>PNG</td><td>1371.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Jezero_Crater</td><td><code>Jezero_Crater_Hero_Preview.png</code></td><td>PNG</td><td>449.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Jezero_Crater</td><td><code>Jezero_Crater_Normal_1024.png</code></td><td>PNG</td><td>566.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Jezero_Crater</td><td><code>Jezero_Perseverance_Reference_Sites.json</code></td><td>JSON</td><td>0.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Meteorites</td><td><code>Fresh_Impact_Crater_Height_512.png</code></td><td>PNG</td><td>356.5 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Meteorites</td><td><code>Impact_Probability_And_Specs.json</code></td><td>JSON</td><td>0.3 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Meteorites</td><td><code>SM_Meteorite_IronNickel_01.obj</code></td><td>OBJ</td><td>66.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Meteorites</td><td><code>Secondary_Crater_Field_Height_512.png</code></td><td>PNG</td><td>388.6 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Olympus_Mons</td><td><code>Olympus_Mons_Albedo_1024.png</code></td><td>PNG</td><td>303.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Olympus_Mons</td><td><code>Olympus_Mons_CrossSection_Diagram.png</code></td><td>PNG</td><td>82.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Olympus_Mons</td><td><code>Olympus_Mons_Heightmap_1009.png</code></td><td>PNG</td><td>1271.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Olympus_Mons</td><td><code>Olympus_Mons_Hero_Preview.png</code></td><td>PNG</td><td>433.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Olympus_Mons</td><td><code>Olympus_Mons_Normal_1024.png</code></td><td>PNG</td><td>401.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Olympus_Mons</td><td><code>Olympus_Mons_Specs.json</code></td><td>JSON</td><td>0.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Phobos</td><td><code>Phobos_Orbit_Params.json</code></td><td>JSON</td><td>0.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Phobos</td><td><code>Phobos_Preview.png</code></td><td>PNG</td><td>151.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Phobos</td><td><code>SM_Phobos_HighRes.obj</code></td><td>OBJ</td><td>366.3 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Phobos</td><td><code>T_Phobos_Albedo_512.png</code></td><td>PNG</td><td>132.6 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Phobos</td><td><code>T_Phobos_Normal_512.png</code></td><td>PNG</td><td>343.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Phobos</td><td><code>T_Phobos_Roughness_512.png</code></td><td>PNG</td><td>48.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Polar_Regions</td><td><code>North_Polar_Cap_Planum_Boreum_1009.png</code></td><td>PNG</td><td>1270.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Polar_Regions</td><td><code>Polar_Cap_North_Preview.png</code></td><td>PNG</td><td>491.6 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Polar_Regions</td><td><code>Polar_Cap_South_Preview.png</code></td><td>PNG</td><td>399.7 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Polar_Regions</td><td><code>Seasonal_CO2_Frost_Cycle.json</code></td><td>JSON</td><td>0.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Polar_Regions</td><td><code>South_Polar_Cap_Planum_Australe_1009.png</code></td><td>PNG</td><td>1220.7 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Rock_Collections</td><td><code>Rock_Collection_Manifest.csv</code></td><td>CSV</td><td>0.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Rock_Collections</td><td><code>Rock_Preview_Sheet.png</code></td><td>PNG</td><td>358.6 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Rock_Collections</td><td><code>SM_Boulder_Isolated_Hero_01.obj</code></td><td>OBJ</td><td>65.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Rock_Collections</td><td><code>SM_Outcrop_Bedrock_Fractured_01.obj</code></td><td>OBJ</td><td>65.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Rock_Collections</td><td><code>SM_Rock_Angular_Fractured_01.obj</code></td><td>OBJ</td><td>65.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Rock_Collections</td><td><code>SM_Rock_Basalt_Boulder_01.obj</code></td><td>OBJ</td><td>65.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Rock_Collections</td><td><code>SM_Rock_Impact_Fragment_01.obj</code></td><td>OBJ</td><td>66.0 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Rock_Collections</td><td><code>SM_Rock_Rounded_Pebble_01.obj</code></td><td>OBJ</td><td>65.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Rock_Collections</td><td><code>SM_Rock_Sedimentary_Layered_01.obj</code></td><td>OBJ</td><td>65.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Rock_Collections</td><td><code>SM_Rock_Ventifact_Weathered_01.obj</code></td><td>OBJ</td><td>65.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Scientific_References</td><td><code>Mars_Geographic_Reference_Table.csv</code></td><td>CSV</td><td>1.0 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Scientific_References</td><td><code>Mars_Scientific_Sources.json</code></td><td>JSON</td><td>1.3 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Sky_And_Lighting</td><td><code>LUT_Mars_Blue_Sunset.png</code></td><td>PNG</td><td>0.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Sky_And_Lighting</td><td><code>LUT_Mars_Clear_Day.png</code></td><td>PNG</td><td>0.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Sky_And_Lighting</td><td><code>LUT_Mars_Dust_Storm.png</code></td><td>PNG</td><td>0.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Sky_And_Lighting</td><td><code>LUT_Mars_Dusty_Day.png</code></td><td>PNG</td><td>0.2 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Sky_And_Lighting</td><td><code>Mars_Sky_Color_Palette_Preview.png</code></td><td>PNG</td><td>26.7 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Sky_And_Lighting</td><td><code>Mars_Sky_Presets.json</code></td><td>JSON</td><td>1.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Subsurface</td><td><code>SM_Lava_Tube_Segment_01.obj</code></td><td>OBJ</td><td>58.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Subsurface</td><td><code>Subsurface_Layers_Spec.json</code></td><td>JSON</td><td>0.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Subsurface</td><td><code>Subsurface_Stratigraphy_Diagram.png</code></td><td>PNG</td><td>77.3 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Unreal_Engine_Assets</td><td><code>UE5_Asset_Naming_Conventions.md</code></td><td>MD</td><td>0.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Unreal_Engine_Assets</td><td><code>UE5_Landscape_Import_Settings.json</code></td><td>JSON</td><td>0.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Unreal_Engine_Assets</td><td><code>UE5_Master_Material_Setup_Guide.md</code></td><td>MD</td><td>1.1 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Unreal_Engine_Assets</td><td><code>UE5_Performance_Profile_RX560X_4GB.ini</code></td><td>INI</td><td>0.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Valles_Marineris</td><td><code>Valles_Marineris_Albedo_1024.png</code></td><td>PNG</td><td>322.5 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Valles_Marineris</td><td><code>Valles_Marineris_Coprates_Heightmap_1009.png</code></td><td>PNG</td><td>1296.9 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Valles_Marineris</td><td><code>Valles_Marineris_Flyover_Path.json</code></td><td>JSON</td><td>0.8 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Valles_Marineris</td><td><code>Valles_Marineris_Hero_Preview.png</code></td><td>PNG</td><td>376.4 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Valles_Marineris</td><td><code>Valles_Marineris_Normal_1024.png</code></td><td>PNG</td><td>711.0 KB</td><td>CC0 / Public Domain Ref</td></tr>
+<tr><td>Valles_Marineris</td><td><code>Valles_Marineris_Specs.json</code></td><td>JSON</td><td>0.6 KB</td><td>CC0 / Public Domain Ref</td></tr></tbody>
+</table>
+<script>
+function filterTable() {
+  const q = document.getElementById('filter').value.toLowerCase();
+  document.querySelectorAll('#inv tbody tr').forEach(tr => {
+    tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

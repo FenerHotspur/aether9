@@ -1,0 +1,35 @@
+{
+  "description": "Seasonal CO2 deposition & sublimation cycle indexed by Martian Solar Longitude (Ls)",
+  "keyframes": [
+    {
+      "Ls_deg": 0,
+      "season_north": "Spring Equinox",
+      "north_co2_frost_cover": 0.82,
+      "south_co2_frost_cover": 0.28
+    },
+    {
+      "Ls_deg": 90,
+      "season_north": "Summer Solstice",
+      "north_co2_frost_cover": 0.14,
+      "south_co2_frost_cover": 0.94
+    },
+    {
+      "Ls_deg": 180,
+      "season_north": "Autumn Equinox",
+      "north_co2_frost_cover": 0.45,
+      "south_co2_frost_cover": 0.72
+    },
+    {
+      "Ls_deg": 270,
+      "season_north": "Winter Solstice",
+      "north_co2_frost_cover": 0.96,
+      "south_co2_frost_cover": 0.16
+    },
+    {
+      "Ls_deg": 360,
+      "season_north": "Spring Equinox",
+      "north_co2_frost_cover": 0.82,
+      "south_co2_frost_cover": 0.28
+    }
+  ]
+}

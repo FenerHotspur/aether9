@@ -1,0 +1,18 @@
+{
+  "name": "Phobos (Mars I)",
+  "dimensions_km": [
+    25.9,
+    22.6,
+    18.32
+  ],
+  "mean_radius_km": 11.08,
+  "semi_major_axis_km": 9375.0,
+  "eccentricity": 0.0151,
+  "inclination_deg": 1.093,
+  "orbital_period_hours": 7.6539,
+  "average_moonrise_period_hours": 11.12,
+  "synchronous_rotation": true,
+  "geometric_albedo": 0.071,
+  "mesh_file": "SM_Phobos_HighRes.obj",
+  "source": "NASA JPL / MRO / Wikipedia Moons of Mars"
+}

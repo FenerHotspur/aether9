@@ -1,0 +1,30 @@
+{
+  "crater": "Jezero Crater",
+  "coordinates": "18.38°N, 77.58°E",
+  "diameter_km": 45.0,
+  "floor_elevation_m": -2600,
+  "source": "NASA Perseverance (Mars 2020), MEDA, PIXL, MRO",
+  "reference_sites": [
+    {
+      "name": "Octavia E. Butler Landing",
+      "unit": "Máaz Formation (Igneous/Basalt)",
+      "mission_event": "Feb 18, 2021 landing site"
+    },
+    {
+      "name": "Séítah",
+      "unit": "Olivine-cumulate igneous outcrops",
+      "mission_event": "First core samples amidst sand ripples"
+    },
+    {
+      "name": "Western River Delta Front",
+      "unit": "Sedimentary mudstones & sandstones",
+      "mission_event": "Ancient lake inflow fan deposits"
+    },
+    {
+      "name": "Neretva Vallis / Cheyava Falls",
+      "unit": "Organic-bearing veined rock",
+      "mission_event": "July 2024 potential biosignature target"
+    }
+  ],
+  "dust_devil_frequency": "4+ dust devils/sol on typical afternoon (MEDA)"
+}

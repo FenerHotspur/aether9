@@ -1,0 +1,45 @@
+{
+  "classification_basis": "NASA MRO/CRISM, Curiosity, Perseverance PIXL/SHERLOC",
+  "materials": [
+    {
+      "id": "IronOxide_Regolith",
+      "evidence_level": "CONFIRMED_GLOBAL",
+      "notes": "Nanophase ferric oxides responsible for Mars' ochre albedo."
+    },
+    {
+      "id": "Basalt_Volcanic",
+      "evidence_level": "CONFIRMED_GLOBAL",
+      "notes": "Primary igneous bedrock across lowlands, volcanic provinces, and Jezero floor."
+    },
+    {
+      "id": "Sulfate_Evaporite",
+      "evidence_level": "CONFIRMED_REGIONAL",
+      "notes": "Gale Crater, Valles Marineris layered deposits, and Meridiani Planum."
+    },
+    {
+      "id": "Clay_Phyllosilicate",
+      "evidence_level": "CONFIRMED_REGIONAL",
+      "notes": "Noachian crust, Mawrth Vallis, Jezero delta."
+    },
+    {
+      "id": "Silica_Rich_Outcrop",
+      "evidence_level": "CONFIRMED_LOCAL",
+      "notes": "Home Plate (Gusev Crater) and fracture halos in Gale Crater."
+    },
+    {
+      "id": "Carbonate_Bearing_Rock",
+      "evidence_level": "CONFIRMED_LOCAL",
+      "notes": "Jezero marginal carbonates and Nili Fossae."
+    },
+    {
+      "id": "Sedimentary_Strata_Layered",
+      "evidence_level": "CONFIRMED_GLOBAL",
+      "notes": "Canyon walls, crater mounds (Aeolis Mons), deltaic sequences."
+    },
+    {
+      "id": "Subsurface_WaterIce",
+      "evidence_level": "CONFIRMED_POLAR_AND_MIDLAT",
+      "notes": "Phoenix lander trench, MRO radar/scarp exposures; tropical ice remains speculative."
+    }
+  ]
+}

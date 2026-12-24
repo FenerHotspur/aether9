@@ -1,0 +1,6 @@
+{
+  "blend_parameter": "MPC_MarsEnv.FrostAmount",
+  "ls_start_deposition": 180,
+  "ls_peak_frost": 285,
+  "ls_sublimation_complete": 75
+}

@@ -1,0 +1,7 @@
+{
+  "wind_gust_period_s": 14.0,
+  "base_speed_ms": 4.2,
+  "gust_peak_ms": 13.5,
+  "particle_height_max_m": 0.45,
+  "rx560x_max_gpu_particles": 2500
+}

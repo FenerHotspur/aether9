@@ -1,0 +1,11 @@
+{
+  "heightmap_format": "16-bit Grayscale PNG",
+  "recommended_resolution": "1009x1009",
+  "section_size": "63x63 quads",
+  "sections_per_component": "1x1",
+  "number_of_components": "16x16",
+  "world_partition_cell_size_m": 256,
+  "world_partition_loading_range_m": 1200,
+  "z_scale_formula": "(MaxElevation_m - MinElevation_m) * 100 / 512",
+  "lod_bias_rx560x": "LOD0=100%, LOD1=50% @80m, LOD2=25% @200m, HLOD @600m+"
+}
