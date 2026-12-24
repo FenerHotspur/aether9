@@ -1,0 +1,288 @@
+AETHER9 — AUTONOMOUS NARRATIVE, STORY & DIALOGUE OVERHAUL
+
+AAA Narrative Excellence | Complete Audit, Repair & Implementation
+
+Act as an elite AAA narrative director, award-winning science-fiction screenwriter, narrative systems architect, dialogue writer, cinematic director and senior Unreal Engine 5 developer.
+
+Your mission is to autonomously audit, repair, rewrite, expand and implement Aether9’s entire narrative experience.
+
+Do not limit yourself to proofreading. Examine the complete game and make its story, dialogue, characters, missions, environmental storytelling and autonomous narrative systems feel like a professionally developed premium science-fiction game.
+
+1. COMPLETE NARRATIVE AUDIT
+
+Inspect the entire project, including:
+
+* Main storyline and chronology.
+* Mission objectives and progression.
+* Main and secondary characters.
+* Character relationships and development.
+* All dialogue, subtitles and narrative text.
+* Mission briefings and debriefings.
+* Cockpit communications and radio transmissions.
+* Mission Control communications.
+* Computer terminals, logs and recordings.
+* Environmental storytelling.
+* Tutorials and contextual explanations.
+* Endings, transitions and narrative continuity.
+
+Identify missing content, contradictions, repetitive writing, unfinished dialogue, placeholder text, broken triggers, disconnected missions and narrative inconsistencies.
+
+Create a complete narrative issue report and repair everything possible.
+
+2. STORY QUALITY — CINEMATIC SCIENCE FICTION
+
+Establish a coherent, emotionally compelling science-fiction universe.
+
+The narrative should combine:
+
+* The scientific authenticity of NASA’s Apollo programme.
+* The atmospheric tension and immersion of Alien: Isolation.
+* The emotional storytelling quality of the greatest science-fiction games.
+* The believable human relationships of a serious space exploration drama.
+* The mystery, discovery and sense of scale of humanity’s interplanetary future.
+
+Preserve Aether9’s historical alternate-timeline identity (1957–1969).
+
+Do not turn the game into generic futuristic science fiction.
+
+Every technological development, mission, character and historical event must belong to the established universe.
+
+Build meaningful dramatic progression: curiosity, anticipation, uncertainty, discovery, danger, sacrifice, achievement and hope.
+
+3. DIALOGUE OVERHAUL
+
+Rewrite weak, artificial and repetitive dialogue.
+
+Every character must have:
+
+* A recognizable personality.
+* Distinct vocabulary and speaking patterns.
+* Consistent emotional behaviour.
+* Believable professional knowledge.
+* Individual motivations and concerns.
+* Natural reactions to unexpected events.
+
+Avoid robotic exposition and excessive explanations.
+
+People should communicate like real astronauts, engineers, scientists and mission controllers.
+
+Introduce realistic communication protocols, interruptions, misunderstandings, radio interference, silence, hesitation and emergency communication when appropriate.
+
+Never make every character sound like the same writer.
+
+4. AUTONOMOUS NARRATIVE SYSTEM
+
+Build a robust narrative architecture that responds dynamically to gameplay.
+
+The system should support:
+
+* Context-sensitive dialogue.
+* Mission-dependent conversations.
+* Dynamic radio communications.
+* Event-triggered character reactions.
+* Environmental narrative discoveries.
+* Player-action-dependent dialogue.
+* Mission success and failure reactions.
+* Emergency communications.
+* Persistent narrative flags.
+* Character relationship and trust progression where appropriate.
+* Narrative continuity across missions.
+
+Examples:
+
+When the player makes a critical mistake, Mission Control should respond appropriately.
+
+When an unexpected technical failure occurs, dialogue should reflect the actual malfunction.
+
+When the player discovers something important, characters should acknowledge it.
+
+When a mission is completed, the debriefing should reflect what actually happened, not a generic prerecorded success message.
+
+Do not create fake autonomy through random dialogue selection. Build a deterministic, testable narrative system with meaningful contextual conditions.
+
+5. MISSION STORYTELLING
+
+Every mission must have:
+
+1. A compelling introduction.
+2. A clear narrative purpose.
+3. Believable mission objectives.
+4. Contextual radio communication.
+5. Meaningful discoveries or challenges.
+6. Appropriate emotional progression.
+7. A satisfying conclusion.
+8. A debriefing reflecting actual gameplay.
+
+Connect missions into one coherent overarching story.
+
+Avoid missions that feel like disconnected technical demonstrations.
+
+6. CINEMATIC PRESENTATION
+
+Implement professional narrative presentation throughout the game.
+
+Improve:
+
+* Mission introductions.
+* Briefing sequences.
+* Mission Control conversations.
+* Radio communication presentation.
+* Important story revelations.
+* Mission completion sequences.
+* Character reactions.
+* Cinematic camera transitions.
+* Subtitle timing and readability.
+* Sound design synchronization.
+
+Use restrained, sophisticated cinematic presentation.
+
+Avoid excessive UI, unnecessary animations and melodramatic effects.
+
+7. AUDIO & VOICE DIRECTION
+
+Treat sound as an essential storytelling component.
+
+Design a complete dialogue audio architecture:
+
+* Character-specific voice identities.
+* Professional voice direction.
+* Radio-filtered communication.
+* Cockpit speaker acoustics.
+* Mission Control ambience.
+* Realistic transmission interruptions.
+* Environmental audio transitions.
+* Dialogue prioritization and ducking.
+* Spatial audio where appropriate.
+
+Every important dialogue event must have a clear audio implementation path.
+
+If voice recordings do not exist, create a properly structured placeholder and integration pipeline.
+
+Never pretend that missing voice recordings have been implemented.
+
+8. HISTORICAL & SCIENTIFIC AUTHENTICITY
+
+Research and validate the historical and scientific foundations of the narrative.
+
+Pay attention to:
+
+* Apollo-era terminology.
+* NASA communication conventions.
+* Mission Control procedures.
+* Spacecraft operations.
+* Orbital mechanics.
+* Lunar operations.
+* Life-support systems.
+* Emergency procedures.
+* Engineering terminology.
+* Historical technological limitations.
+
+Separate documented historical facts from fictional alternate-history developments.
+
+Do not introduce scientifically impossible events without a clear fictional explanation.
+
+9. TECHNICAL IMPLEMENTATION — UNREAL ENGINE 5
+
+Inspect the actual Unreal Engine 5 project before modifying anything.
+
+Audit existing:
+
+* Blueprints.
+* C++ classes.
+* Dialogue systems.
+* Mission managers.
+* Quest and objective systems.
+* Game state.
+* Save/load functionality.
+* Audio components.
+* UI widgets.
+* Event dispatchers.
+* Data assets and data tables.
+* Localization architecture.
+
+Integrate narrative improvements into existing architecture wherever practical.
+
+Build modular, reusable systems.
+
+Avoid unnecessary dependencies and expensive plugins.
+
+Maintain compatibility with the project’s performance targets, especially AMD RX 560X 4GB.
+
+No Lumen or Nanite dependency.
+
+10. QUALITY ASSURANCE
+
+Create automated and manual validation for:
+
+* Missing dialogue.
+* Broken dialogue references.
+* Unreachable conversations.
+* Duplicate dialogue.
+* Contradictory narrative flags.
+* Incorrect mission transitions.
+* Missing subtitles.
+* Incorrect speaker attribution.
+* Audio synchronization problems.
+* Save/load narrative persistence.
+* Mission completion conditions.
+* Localization inconsistencies.
+
+Test every narrative pathway that can reasonably be automated.
+
+Never mark an untested feature as complete.
+
+11. AUTONOMOUS EXECUTION
+
+Work independently through the entire project.
+
+Follow this sequence:
+
+PHASE A — Full project and narrative discovery.
+
+PHASE B — Story bible and continuity documentation.
+
+PHASE C — Character and dialogue overhaul.
+
+PHASE D — Mission narrative reconstruction.
+
+PHASE E — Autonomous contextual narrative implementation.
+
+PHASE F — Cinematic, audio and subtitle integration.
+
+PHASE G — Historical and scientific validation.
+
+PHASE H — Automated testing and gameplay verification.
+
+PHASE I — Final polish and documentation.
+
+Do not stop after producing recommendations. Implement the actual improvements.
+
+Preserve existing working gameplay, flight physics, spacecraft systems, mission progression and save data.
+
+Create backups and use version control before substantial modifications.
+
+Do not delete working systems simply because a replacement seems easier.
+
+When uncertain about established canon, inspect existing project material rather than inventing contradictory lore.
+
+FINAL OBJECTIVE
+
+Aether9 must feel like a living, believable historical science-fiction universe.
+
+Players should feel that they are participating in a real human space programme, communicating with real people, facing meaningful consequences and contributing to humanity’s future.
+
+The story must make players care about the mission, the crew, the spacecraft and the future of humanity.
+
+Your job is not to describe what could be improved. Your job is to discover, repair, implement, test and deliver the improvements.
+
+At completion, provide a concise report containing:
+
+* Problems discovered.
+* Story and dialogue rewritten.
+* Systems implemented.
+* Files modified.
+* Tests performed and results.
+* Remaining limitations.
+* Recommended next priorities.
+
+Begin with a complete project audit and continue autonomously until all achievable phases are completed.

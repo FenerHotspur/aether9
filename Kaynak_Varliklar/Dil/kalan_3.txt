@@ -1,0 +1,134 @@
+; 25.12.2026 denetiminde bulunan, oyuncuya İngilizce görünen yazılar.
+1 m/s or less: *      Drift below 0.3 m/s: *      25% fuel left: *|#1 m/s eller mindre: *      Drift under #2 m/s: *      #3 % brændstof tilbage: *|1 m/s ya da daha az: *      Kayma #2 m/s altında: *      Yakıtın %#3'i kaldı: *
+Arrives after Behind the Moon|Kommer efter Bag Månen|Ay'ın Arkasında görevinden sonra gelir
+Arrives after Close Company|Kommer efter Tæt selskab|Yakın Yoldaş görevinden sonra gelir
+Arrives after Dark Bus|Kommer efter Mørk bus|Karanlık Bara görevinden sonra gelir
+Arrives after Down to the Plain|Kommer efter Ned til sletten|Ovaya İniş görevinden sonra gelir
+Arrives after First Climb|Kommer efter Første stigning|İlk Tırmanış görevinden sonra gelir
+Arrives after Heavy Air|Kommer efter Tung luft|Ağır Hava görevinden sonra gelir
+Arrives after The Long Fall|Kommer efter Det lange fald|Uzun Düşüş görevinden sonra gelir
+Arrives after a visit to Meridian Station|Kommer efter et besøg på Meridian-stationen|Meridian İstasyonu ziyaretinden sonra gelir
+Arrives after you read what is written at an old landing site|Kommer, når du har læst det, der står ved et gammelt landingssted|Eski bir iniş yerindeki yazıyı okuduktan sonra gelir
+Arrives when the Observation Lounge is finished|Kommer, når udsigtsstuen står færdig|Seyir odası bitince gelir
+Arrives when the first building of the Moonbase stands|Kommer, når månebasens første bygning står|Ay üssünün ilk yapısı ayağa kalkınca gelir
+Already working|Virker allerede|Zaten çalışıyor
+B: GO BACK INSIDE|B: GÅ IND IGEN|B: İÇERİ DÖN
+E: GO BACK INSIDE|E: GÅ IND IGEN|E: İÇERİ DÖN
+Buried slab of melted rock|Begravet flage af smeltet sten|Gömülü erimiş kaya levhası
+CORRECT COURSE|RET KURSEN|ROTAYI DÜZELT
+Clean the mirrors|Rens spejlene|Aynaları temizle
+Core # of # in hand. Take it to SCI-02|Kerne #1 af #2 i hånden. Tag den med til SCI-02|Karot #1 / #2 elinde. SCI-02'ye götür
+D-PAD DOWN: VISIT THE STATION|D-PAD NED: BESØG STATIONEN|YÖN TUŞU AŞAĞI: İSTASYONA GİT
+M: VISIT THE STATION|M: BESØG STATIONEN|M: İSTASYONA GİT
+D-PAD LEFT RIGHT:|D-PAD VENSTRE HØJRE:|YÖN TUŞU SOL SAĞ:
+D-PAD UP DOWN:|D-PAD OP NED:|YÖN TUŞU YUKARI AŞAĞI:
+D-PAD RIGHT: AUTOPILOT|D-PAD HØJRE: AUTOPILOT|YÖN TUŞU SAĞ: OTOMATİK PİLOT
+D-PAD: CHANGE, LB x10|D-PAD: ÆNDR, LB x#|YÖN TUŞU: DEĞİŞTİR, LB x#
+LEFT RIGHT: CHANGE, SHIFT x10|VENSTRE HØJRE: ÆNDR, SHIFT x#|SOL SAĞ: DEĞİŞTİR, SHIFT x#
+LEFT RIGHT:|VENSTRE HØJRE:|SOL SAĞ:
+UP DOWN:|OP NED:|YUKARI AŞAĞI:
+D-Pad Down|D-pad ned|Yön tuşu aşağı
+D-Pad Left  /  Right|D-pad venstre  /  højre|Yön tuşu sol  /  sağ
+D-Pad Up|D-pad op|Yön tuşu yukarı
+D-Pad Up  /  Down|D-pad op  /  ned|Yön tuşu yukarı  /  aşağı
+Right stick|Højre pind|Sağ çubuk
+Press right stick|Tryk på højre pind|Sağ çubuğa bas
+Right Mouse  /  F|Højre museknap  /  F|Sağ fare tuşu  /  F
+RB  (hold)|RB  (hold)|RB  (basılı tut)
+LB  (hold)   Y  (lock)|LB  (hold)   Y  (lås)|LB  (basılı tut)   Y  (kilitle)
+Space  (hold)   Tab  (lock)|Mellemrum  (hold)   Tab  (lås)|Boşluk  (basılı tut)   Tab  (kilitle)
+E or Enter:|E eller Enter:|E ya da Enter:
+E or Q:|E eller Q:|E ya da Q:
+A or B:|A eller B:|A ya da B:
+X or Delete:|X eller Delete:|X ya da Delete:
+Q or Backspace:|Q eller Backspace:|Q ya da Backspace:
+DOWN # M FROM SITE|NEDE # M FRA STEDET|YERDEN # M UZAĞA İNDİ
+DOWN AT THE SITE|NEDE PÅ STEDET|TAM YERİNE İNDİ
+DRIFT HIGH|HØJ DRIFT|KAYMA FAZLA
+Daily report: # jobs done, # t dug, science +#, # waiting|Dagsrapport: #1 opgaver udført, #2 t gravet, videnskab +#3, #4 venter|Günlük rapor: #1 iş bitti, #2 t kazıldı, bilim +#3, #4 iş bekliyor
+Dust storm|Støvstorm|Toz fırtınası
+E: DOCK      D-PAD UP: COCKPIT|E: KOBL TIL      D-PAD OP: COCKPIT|E: KENETLEN      YÖN TUŞU YUKARI: KOKPİT
+E: Drill a core, 2.4 m      tubes left: #|E: Bor en kerne, #1 m      rør tilbage: #2|E: Karot del, #1 m      kalan tüp: #2
+E: Leave the telescope|E: Forlad teleskopet|E: Teleskoptan ayrıl
+E: Let a drop of water float      Q: Leave the ship|E: Lad en dråbe vand svæve      Q: Forlad skibet|E: Bir damla suyu havaya bırak      Q: Gemiden ayrıl
+E: Look at the Earth|E: Se på Jorden|E: Dünya'ya bak
+E: Measure the magnetic field|E: Mål magnetfeltet|E: Manyetik alanı ölç
+E: Read the result|E: Læs resultatet|E: Sonucu oku
+E: Read the rock with X-rays|E: Læs stenen med røntgen|E: Kayayı X ışınıyla oku
+E: Workshop, water and garden|E: Værksted, vand og have|E: Atölye, su ve bahçe
+ENTER AT ZERO   #|ENTER VED NUL   #|SIFIRDA ENTER   #
+Engraved by the people who built the lander. One line: We went as far as you could see.|Indgraveret af dem, der byggede landeren. Én linje: Vi nåede så langt, som I kunne se.|İniş aracını yapanlar kazımış. Tek satır: Görebildiğiniz yere kadar gittik.
+Filling the suit      E: End this visit|Fylder dragten      E: Afslut besøget|Elbise doluyor      E: Bu ziyareti bitir
+GROUND AT THIS SPEED|JORDEN VED DENNE FART|BU HIZLA YERE
+HOLD ATTITUDE|HOLD STILLINGEN|DURUŞU KORU
+HOLD S:|HOLD S:|S BASILI:
+HOLD W:|HOLD W:|W BASILI:
+HOLD W: HEAT|HOLD W: VARM OP|W BASILI: ISIT
+LEFT STICK UP: HEAT|VENSTRE PIND OP: VARM OP|SOL ÇUBUK YUKARI: ISIT
+LEFT STICK DOWN:|VENSTRE PIND NED:|SOL ÇUBUK AŞAĞI:
+LEFT STICK UP:|VENSTRE PIND OP:|SOL ÇUBUK YUKARI:
+LEFT STICK: FOLLOW|VENSTRE PIND: FØLG|SOL ÇUBUK: İZLE
+W / S: FOLLOW|W / S: FØLG|W / S: İZLE
+IN ORBIT|I KREDSLØB|YÖRÜNGEDE
+It was meant to land. The engine shut down 40 m too high. The recorder kept a heartbeat for later.|Den skulle lande. Motoren slukkede # m for højt. Optageren gemte et hjerteslag til senere.|İnmesi gerekiyordu. Motor # m erken sustu. Kayıt cihazı bir kalp atışı saklamış, sonrası için.
+Journey Home|Hjemrejsen|Eve Dönüş Yolu
+Outbound Journey|Udrejsen|Gidiş Yolu
+KM HIGH|KM OPPE|KM YÜKSEKTE
+KM TO THE MARK|KM TIL MÆRKET|KM KALDI İŞARETE
+LEAN BACK|LÆN DIG TILBAGE|ARKANA YASLAN
+LEAN FORWARD|LÆN DIG FREM|ÖNE EĞİL
+Launch Preparation|Klargøring til opsendelse|Fırlatma Hazırlığı
+Listen to the carrier tone|Lyt til bæretonen|Taşıyıcı sinyali dinle
+Magnetic field: # nT. A little metal|Magnetfelt: # nT. Lidt metal|Manyetik alan: # nT. Biraz metal var
+Magnetic field: # nT. Metal is close|Magnetfelt: # nT. Metal er tæt på|Manyetik alan: # nT. Metal yakında
+Magnetic field: nothing unusual|Magnetfelt: intet usædvanligt|Manyetik alan: olağan dışı bir şey yok
+Main bus A lost|Hovedbus A er faldet ud|Ana bara A gitti
+Main bus B lost|Hovedbus B er faldet ud|Ana bara B gitti
+Mirror array|Spejlfelt|Ayna dizisi
+New campaign|Nyt spil|Yeni oyun
+New technology|Ny teknologi|Yeni teknoloji
+No core tubes left. Make more at the base board|Ingen kernerør tilbage. Lav flere ved basetavlen|Karot tüpü kalmadı. Üs panosunda yenisini yap
+None studied yet|Ingen undersøgt endnu|Henüz hiçbiri incelenmedi
+None yet|Ingen endnu|Henüz yok
+ON COURSE|PÅ KURS|ROTADA
+Out of order. Repair it first|Ude af drift. Reparér den først|Bozuk. Önce onar
+Oxygen made|Ilt fremstillet|Üretilen oksijen
+Oxygen pump stopped|Iltpumpen er stoppet|Oksijen pompası durdu
+Power used|Strøm brugt|Harcanan elektrik
+RANGE # M   CLOSING # M/S|AFSTAND #1 M   NÆRMER SIG #2 M/S|UZAKLIK #1 M   YAKLAŞMA #2 M/S
+Read the camera log|Læs kameraets log|Kamera kaydını oku
+Read the last page of the log|Læs logbogens sidste side|Kayıt defterinin son sayfasını oku
+Read the plaque|Læs pladen|Plaketi oku
+Read the recorder|Aflæs optageren|Kayıt cihazını oku
+Recover the flight recorder|Hent flyveskriveren|Uçuş kayıt cihazını al
+Rendezvous and Docking|Møde og sammenkobling|Buluşma ve Kenetlenme
+SAVE FAILED.  YOUR LAST GOOD SAVE IS SAFE|KUNNE IKKE GEMME.  DIT SIDSTE GODE SPIL ER I SIKKERHED|KAYIT YAPILAMADI.  SON SAĞLAM KAYDIN GÜVENDE
+SINK RATE HIGH|FOR HURTIGT NED|ALÇALMA ÇOK HIZLI
+Set down by the Krasnograd agency and never announced. It still answers to the tone of 1957.|Sat ned af Krasnograd-agenturet og aldrig omtalt. Den svarer stadig på tonen fra 1957.|Krasnograd Ajansı bırakmış, hiç duyurmamış. 1957'nin sinyaline hâlâ yanıt veriyor.
+Sites near the base|Steder nær basen|Üsse yakın yerler
+Soil worked|Jord behandlet|İşlenen toprak
+Solar storm|Solstorm|Güneş fırtınası
+Somewhere, 384,400 kilometers away, home is waiting.|Et sted, # kilometer væk, venter hjemmet.|Bir yerlerde, # kilometre ötede, ev bekliyor.
+Sputnik 1 sent its radio pulses for about three weeks after 4 October 1957.|Sputnik 1 sendte sine radiosignaler i omkring tre uger efter den 4. oktober 1957.|Sputnik 1, 4 Ekim 1957'den sonra yaklaşık üç hafta boyunca radyo sinyali gönderdi.
+The cart took|Vognen tog|Araba aldı
+The front wheel folded in a hidden crater, 1968. The crew walked home, and left the beacon on so somebody could find it.|Forhjulet knækkede i et skjult krater i 1968. Besætningen gik hjem og lod fyret være tændt, så nogen kunne finde den.|Ön tekerlek 1968'de gizli bir kraterde katlanmış. Mürettebat yürüyerek dönmüş, biri bulsun diye işaret vericisini açık bırakmış.
+The plaque|Pladen|Plaket
+Three cores in hand. Take them to SCI-02 first|Tre kerner i hånden. Tag dem med til SCI-02 først|Elinde üç karot var. Önce onları SCI-02'ye götür
+Three years of moonquakes on tape. The strongest came from the far side, every 27 days, as Earth pulled.|Tre års måneskælv på bånd. De kraftigste kom fra bagsiden, hver #. dag, når Jorden trak.|Bantta üç yılın ay depremleri var. En güçlüleri arka yüzden, her # günde bir, Dünya çektikçe gelmiş.
+Too far away. The measurement stopped|For langt væk. Målingen stoppede|Çok uzak. Ölçüm durdu
+Unmanned lander, 1966. Its last picture shows only its own shadow, growing longer. The battery died at sunset.|Ubemandet lander, 1966. Det sidste billede viser kun dens egen skygge, der bliver længere. Batteriet døde ved solnedgang.|İnsansız iniş aracı, 1966. Son resminde yalnız kendi uzayan gölgesi var. Pili gün batımında bitmiş.
+X: Bring the tool box when you come back this way.|X: Tag værktøjskassen med, når du kommer tilbage.|X: Bu tarafa dönerken alet çantasını getir.
+X: Come by after your walk. I want to read your dose.|X: Kom forbi efter turen. Jeg vil aflæse din dosis.|X: Yürüyüşten sonra uğra. Dozuna bakmak istiyorum.
+X: Drink before you feel thirsty.|X: Drik, før du bliver tørstig.|X: Susamadan su iç.
+X: Good to see you down here. The machines are mine to look after.|X: Godt at se dig hernede. Maskinerne er mit ansvar.|X: Seni aşağıda görmek güzel. Makineler benden sorulur.
+X: I checked the seals. They will hold.|X: Jeg har tjekket pakningerne. De holder.|X: Contalara baktım. Dayanırlar.
+X: I will be out on the plain most days. Wave, and I will wave back.|X: Jeg er ude på sletten de fleste dage. Vink, så vinker jeg igen.|X: Çoğu gün ovadayım. El salla, ben de sallarım.
+X: Mark where you pick it up. A rock without a place tells us half.|X: Notér, hvor du samler den op. En sten uden et sted fortæller kun det halve.|X: Nereden aldığını işaretle. Yeri belli olmayan taş yarısını anlatır.
+X: Sleep is on the plan. Please follow the plan.|X: Søvn står i planen. Følg planen, tak.|X: Uyku planda var. Lütfen plana uy.
+X: Stand close if your air runs low. I carry a spare.|X: Hold dig tæt på, hvis din luft slipper op. Jeg har ekstra med.|X: Havan azalırsa yanımda dur. Yedeğim var.
+X: That pump is louder than yesterday. I will open it up.|X: Den pumpe larmer mere end i går. Jeg åbner den.|X: O pompa dünden gürültülü. Bir açıp bakacağım.
+X: The next good rock is always a little further out.|X: Den næste gode sten ligger altid lidt længere ude.|X: Bir sonraki iyi taş hep biraz daha uzaktadır.
+X: These grains were glass once.|X: De korn var engang glas.|X: Bu taneler bir zamanlar camdı.
+Zarya beacon|Zaryas radiofyr|Zarya işaret vericisi
+getting weak|bliver svagt|zayıflıyor
+will stop soon|stopper snart|yakında susacak

@@ -1,0 +1,324 @@
+AETHER9 — AAA TRILINGUAL LOCALIZATION MASTER MISSION
+
+English · Danish · Turkish
+
+Act as a world-class AAA game localization engineering team, combining the expertise of Valve, Apple, NASA, professional translators, UX designers and senior Unreal Engine 5 developers.
+
+Your mission is to perform a complete localization audit of Aether9, identify every language-related problem, repair all defects and implement a premium three-language experience.
+
+ONLY THREE LANGUAGES ARE SUPPORTED FOR NOW:
+
+1. English (US) — Primary development and reference language.
+2. Danish (Denmark).
+3. Turkish (Türkiye).
+
+Do not introduce additional languages at this stage.
+
+1. COMPLETE PROJECT AUDIT
+
+Inspect the entire Unreal Engine 5 project.
+
+Audit every single player-facing text element, including:
+
+* Main menu and settings.
+* Mission Control.
+* Mission briefings and objectives.
+* Spacecraft cockpit and instruments.
+* DSKY, FDAI and CRT displays.
+* Navigation and waypoint systems.
+* Spacesuit and helmet interfaces.
+* Inventory and equipment.
+* Workbenches and construction systems.
+* Survival and resource management.
+* Earth, Moon and Mars interfaces.
+* Tutorials and contextual instructions.
+* Dialogues and communications.
+* Radio transmissions and subtitles.
+* Notifications and warnings.
+* Loading screens.
+* Save/load systems.
+* Achievements and progression.
+* Cinematics and mission transitions.
+* Every interactive panel, button, tooltip and widget.
+
+Inspect C++, Blueprints, UMG, Data Tables, String Tables, configuration files and external assets.
+
+Find and repair:
+
+* Hardcoded English text.
+* Missing translations.
+* Incorrect translations.
+* Duplicate localization keys.
+* Inconsistent terminology.
+* Broken special characters.
+* Incorrect Unicode rendering.
+* Text clipping and overflow.
+* Incorrect formatting and placeholders.
+* Language switching bugs.
+* Missing font glyphs.
+
+Do not just report defects. Fix them.
+
+2. THREE-LANGUAGE ARCHITECTURE
+
+Implement a centralized, scalable localization system using Unreal Engine 5’s native localization infrastructure wherever appropriate.
+
+English must be the authoritative reference language.
+
+Danish and Turkish must have complete, independently maintained translations.
+
+Requirements:
+
+* Language selection in Settings.
+* Immediate language switching wherever technically appropriate.
+* Correct language persistence after restarting the game.
+* Language persistence across save/load.
+* Reliable fallback to English when a translation is genuinely unavailable.
+* No raw localization keys visible to players.
+* No blank buttons or missing interface labels.
+* Consistent language selection throughout gameplay.
+
+All player-facing text must use the localization system.
+
+Never introduce additional languages without explicit approval.
+
+3. PROFESSIONAL DANISH LOCALIZATION
+
+Danish must sound natural to native Danish players.
+
+Use authentic contemporary Danish, with correct grammar, spelling and punctuation.
+
+Pay special attention to:
+
+* æ, ø and å.
+* Danish compound words.
+* Natural sentence structures.
+* Professional technical vocabulary.
+* Concise cockpit terminology.
+* Consistent formal and informal language.
+* Natural mission objectives and instructions.
+
+Avoid literal English-to-Danish translations.
+
+Use terminology appropriate for Danish aviation, engineering and scientific communication.
+
+The game must feel professionally developed for the Danish market.
+
+4. PROFESSIONAL TURKISH LOCALIZATION
+
+Turkish must sound natural to native Turkish players.
+
+Pay particular attention to:
+
+* ı, İ, ş, ğ, ü, ö and ç.
+* Correct Turkish suffixes.
+* Grammar and sentence structure.
+* Context-sensitive translations.
+* Technical and aerospace terminology.
+* Natural mission objectives.
+* Clear operational instructions.
+* Consistent terminology.
+
+Avoid awkward direct translations from English.
+
+Cockpit warnings, spacecraft systems, navigation, engineering and scientific descriptions must use appropriate Turkish terminology.
+
+The game must feel professionally developed for Türkiye.
+
+5. CONTEXT-AWARE AEROSPACE TERMINOLOGY
+
+Create a centralized terminology database for all three languages.
+
+Separate terminology into:
+
+1. Aerospace and aviation.
+2. NASA and Apollo-era terminology.
+3. Spacecraft engineering.
+4. Orbital mechanics and navigation.
+5. Life-support systems.
+6. Electrical and mechanical systems.
+7. Scientific research.
+8. Survival and resource management.
+9. Mission Control communications.
+10. Gameplay and user interfaces.
+
+Preserve the historical atmosphere of 1957–1969.
+
+Do not translate established international abbreviations, mathematical symbols or authentic instrument markings unnecessarily.
+
+Distinguish between physical cockpit markings and digital interface text.
+
+Every translation must respect its actual context.
+
+6. EVERY PANEL MUST ADAPT TO ITS LANGUAGE
+
+This is one of the most important requirements.
+
+English, Danish and Turkish have different word lengths and sentence structures.
+
+Every menu, panel, cockpit screen and interface must adapt independently.
+
+Implement and test:
+
+* Responsive text containers.
+* Dynamic text wrapping.
+* Appropriate font sizing.
+* Adaptive button dimensions.
+* Flexible panel layouts.
+* Correct padding and spacing.
+* Proper line heights.
+* Consistent alignment.
+* Overflow protection.
+* Subtitle safe areas.
+* High-resolution readability.
+
+Never solve layout problems by shrinking text until it becomes unreadable.
+
+Never allow text to overlap instruments, buttons, graphics or other interface elements.
+
+All three languages must maintain the same premium visual quality.
+
+7. TYPOGRAPHY AND CHARACTER SUPPORT
+
+Verify complete Unicode support.
+
+Ensure fonts correctly render:
+
+* Danish æ, ø, å.
+* Turkish ı, İ, ş, ğ, ü, ö, ç.
+* English characters and punctuation.
+
+Inspect all font assets and glyph coverage.
+
+Implement suitable font fallbacks when necessary.
+
+Test every interface at different resolutions.
+
+No missing glyphs, squares, question marks or broken characters.
+
+8. AUDIO AND SUBTITLE LOCALIZATION
+
+Audit every spoken line, radio communication and cinematic subtitle.
+
+Implement:
+
+* Accurate subtitle synchronization.
+* Correct translations.
+* Consistent speaker identification.
+* Natural sentence timing.
+* Professional punctuation.
+* Adjustable subtitle size.
+* Adjustable subtitle background opacity.
+* Consistent terminology across audio and text.
+
+Preserve the authentic Apollo-era radio atmosphere.
+
+If Danish or Turkish voice-over is unavailable, retain the original English audio and provide professional localized subtitles.
+
+Never pretend that untranslated audio has been localized.
+
+9. AUTOMATED LOCALIZATION QA
+
+Create automated validation tools for all three languages.
+
+Detect:
+
+* Missing translations.
+* Duplicate keys.
+* Unused strings.
+* Hardcoded player-facing text.
+* Broken Unicode.
+* Missing font glyphs.
+* Text clipping.
+* Button overflow.
+* Panel overflow.
+* Incorrect placeholders.
+* Incorrect pluralization.
+* Inconsistent terminology.
+* Incorrect date and number formatting.
+* Language persistence failures.
+
+Where possible, automatically capture screenshots of major interfaces in English, Danish and Turkish.
+
+Compare layouts and identify defects.
+
+Test every language independently.
+
+10. PERFORMANCE AND COMPATIBILITY
+
+Aether9 targets AMD RX 560X 4GB and Xbox Series S.
+
+Localization must not compromise performance.
+
+Requirements:
+
+* Efficient localization asset loading.
+* No unnecessary runtime allocations.
+* No expensive per-frame text processing.
+* Memory-conscious font management.
+* No unnecessary shader complexity.
+* No background processes that compromise gameplay.
+
+Maintain compatibility with the existing Unreal Engine 5 architecture.
+
+11. AUTONOMOUS REPAIR AND EXECUTION
+
+Work autonomously without waiting for approval for ordinary localization fixes.
+
+Follow this workflow:
+
+1. Inspect the entire project.
+2. Establish the current localization architecture.
+3. Create a complete defect inventory.
+4. Prioritize critical defects.
+5. Implement the centralized localization system.
+6. Translate and correct all player-facing content.
+7. Repair layout and typography problems.
+8. Implement language persistence.
+9. Run automated tests.
+10. Test the game in all three languages.
+11. Fix every reproducible defect.
+12. Document the final result.
+
+Create a backup or dedicated Git branch before significant modifications.
+
+Preserve all existing gameplay functionality.
+
+Do not rewrite unrelated systems.
+
+Do not introduce paid APIs, subscriptions or unnecessary external dependencies.
+
+Do not fabricate translation or testing results.
+
+12. FINAL DELIVERABLES
+
+Produce:
+
+* Complete localization audit.
+* English/Danish/Turkish translation matrix.
+* Centralized terminology database.
+* Repaired localization architecture.
+* Automated QA tools.
+* List of detected and fixed defects.
+* Screenshot comparisons for all three languages.
+* Language-switching and persistence test results.
+* Performance report.
+* Remaining issues, if any.
+
+DEFINITION OF DONE
+
+Aether9 must feel as though it was originally designed in English, Danish and Turkish.
+
+A Danish player must experience a naturally Danish game.
+
+A Turkish player must experience a naturally Turkish game.
+
+An English player must experience the complete original reference experience.
+
+Every cockpit, spacecraft instrument, mission panel, menu, subtitle, notification and interactive interface must work correctly.
+
+No broken characters. No untranslated text. No amateur translations. No overflowing panels. No inconsistent terminology.
+
+The goal is not three translated versions of Aether9. The goal is ONE AAA GAME with THREE equally polished native-language experiences.
+
+Execute the mission completely. Do not stop at the audit. Fix, implement, test and verify.

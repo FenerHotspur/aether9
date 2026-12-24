@@ -1470,6 +1470,138 @@ STICK: CHOOSE   A: USE	ÇUBUK: SEÇ   A: KULLAN
 BURN # %   ALT # M	ATEŞLEME % #   YÜKSEKLİK # M
 Project Ares Gate	Ares Gate Projesi
 Concept Film: Where Aether9 Is Heading	Konsept filmi: Aether9 nereye gidiyor
+1 m/s or less: *      Drift below 0.3 m/s: *      25% fuel left: *	1 m/s ya da daha az: *      Kayma #2 m/s altında: *      Yakıtın %#3'i kaldı: *
+Arrives after Behind the Moon	Ay'ın Arkasında görevinden sonra gelir
+Arrives after Close Company	Yakın Yoldaş görevinden sonra gelir
+Arrives after Dark Bus	Karanlık Bara görevinden sonra gelir
+Arrives after Down to the Plain	Ovaya İniş görevinden sonra gelir
+Arrives after First Climb	İlk Tırmanış görevinden sonra gelir
+Arrives after Heavy Air	Ağır Hava görevinden sonra gelir
+Arrives after The Long Fall	Uzun Düşüş görevinden sonra gelir
+Arrives after a visit to Meridian Station	Meridian İstasyonu ziyaretinden sonra gelir
+Arrives after you read what is written at an old landing site	Eski bir iniş yerindeki yazıyı okuduktan sonra gelir
+Arrives when the Observation Lounge is finished	Seyir odası bitince gelir
+Arrives when the first building of the Moonbase stands	Ay üssünün ilk yapısı ayağa kalkınca gelir
+Already working	Zaten çalışıyor
+B: GO BACK INSIDE	B: İÇERİ DÖN
+E: GO BACK INSIDE	E: İÇERİ DÖN
+Buried slab of melted rock	Gömülü erimiş kaya levhası
+CORRECT COURSE	ROTAYI DÜZELT
+Clean the mirrors	Aynaları temizle
+Core # of # in hand. Take it to SCI-02	Karot #1 / #2 elinde. SCI-02'ye götür
+D-PAD DOWN: VISIT THE STATION	YÖN TUŞU AŞAĞI: İSTASYONA GİT
+M: VISIT THE STATION	M: İSTASYONA GİT
+D-PAD LEFT RIGHT:	YÖN TUŞU SOL SAĞ:
+D-PAD UP DOWN:	YÖN TUŞU YUKARI AŞAĞI:
+D-PAD RIGHT: AUTOPILOT	YÖN TUŞU SAĞ: OTOMATİK PİLOT
+D-PAD: CHANGE, LB x10	YÖN TUŞU: DEĞİŞTİR, LB x#
+LEFT RIGHT: CHANGE, SHIFT x10	SOL SAĞ: DEĞİŞTİR, SHIFT x#
+LEFT RIGHT:	SOL SAĞ:
+UP DOWN:	YUKARI AŞAĞI:
+D-Pad Down	Yön tuşu aşağı
+D-Pad Left  /  Right	Yön tuşu sol  /  sağ
+D-Pad Up	Yön tuşu yukarı
+D-Pad Up  /  Down	Yön tuşu yukarı  /  aşağı
+Right stick	Sağ çubuk
+Press right stick	Sağ çubuğa bas
+Right Mouse  /  F	Sağ fare tuşu  /  F
+RB  (hold)	RB  (basılı tut)
+LB  (hold)   Y  (lock)	LB  (basılı tut)   Y  (kilitle)
+Space  (hold)   Tab  (lock)	Boşluk  (basılı tut)   Tab  (kilitle)
+E or Enter:	E ya da Enter:
+E or Q:	E ya da Q:
+A or B:	A ya da B:
+X or Delete:	X ya da Delete:
+Q or Backspace:	Q ya da Backspace:
+DOWN # M FROM SITE	YERDEN # M UZAĞA İNDİ
+DOWN AT THE SITE	TAM YERİNE İNDİ
+DRIFT HIGH	KAYMA FAZLA
+Daily report: # jobs done, # t dug, science +#, # waiting	Günlük rapor: #1 iş bitti, #2 t kazıldı, bilim +#3, #4 iş bekliyor
+Dust storm	Toz fırtınası
+E: DOCK      D-PAD UP: COCKPIT	E: KENETLEN      YÖN TUŞU YUKARI: KOKPİT
+E: Drill a core, 2.4 m      tubes left: #	E: Karot del, #1 m      kalan tüp: #2
+E: Leave the telescope	E: Teleskoptan ayrıl
+E: Let a drop of water float      Q: Leave the ship	E: Bir damla suyu havaya bırak      Q: Gemiden ayrıl
+E: Look at the Earth	E: Dünya'ya bak
+E: Measure the magnetic field	E: Manyetik alanı ölç
+E: Read the result	E: Sonucu oku
+E: Read the rock with X-rays	E: Kayayı X ışınıyla oku
+E: Workshop, water and garden	E: Atölye, su ve bahçe
+ENTER AT ZERO   #	SIFIRDA ENTER   #
+Engraved by the people who built the lander. One line: We went as far as you could see.	İniş aracını yapanlar kazımış. Tek satır: Görebildiğiniz yere kadar gittik.
+Filling the suit      E: End this visit	Elbise doluyor      E: Bu ziyareti bitir
+GROUND AT THIS SPEED	BU HIZLA YERE
+HOLD ATTITUDE	DURUŞU KORU
+HOLD S:	S BASILI:
+HOLD W:	W BASILI:
+HOLD W: HEAT	W BASILI: ISIT
+LEFT STICK UP: HEAT	SOL ÇUBUK YUKARI: ISIT
+LEFT STICK DOWN:	SOL ÇUBUK AŞAĞI:
+LEFT STICK UP:	SOL ÇUBUK YUKARI:
+LEFT STICK: FOLLOW	SOL ÇUBUK: İZLE
+W / S: FOLLOW	W / S: İZLE
+IN ORBIT	YÖRÜNGEDE
+It was meant to land. The engine shut down 40 m too high. The recorder kept a heartbeat for later.	İnmesi gerekiyordu. Motor # m erken sustu. Kayıt cihazı bir kalp atışı saklamış, sonrası için.
+Journey Home	Eve Dönüş Yolu
+Outbound Journey	Gidiş Yolu
+KM HIGH	KM YÜKSEKTE
+KM TO THE MARK	KM KALDI İŞARETE
+LEAN BACK	ARKANA YASLAN
+LEAN FORWARD	ÖNE EĞİL
+Launch Preparation	Fırlatma Hazırlığı
+Listen to the carrier tone	Taşıyıcı sinyali dinle
+Magnetic field: # nT. A little metal	Manyetik alan: # nT. Biraz metal var
+Magnetic field: # nT. Metal is close	Manyetik alan: # nT. Metal yakında
+Magnetic field: nothing unusual	Manyetik alan: olağan dışı bir şey yok
+Main bus A lost	Ana bara A gitti
+Main bus B lost	Ana bara B gitti
+Mirror array	Ayna dizisi
+New campaign	Yeni oyun
+New technology	Yeni teknoloji
+No core tubes left. Make more at the base board	Karot tüpü kalmadı. Üs panosunda yenisini yap
+None studied yet	Henüz hiçbiri incelenmedi
+None yet	Henüz yok
+ON COURSE	ROTADA
+Out of order. Repair it first	Bozuk. Önce onar
+Oxygen made	Üretilen oksijen
+Oxygen pump stopped	Oksijen pompası durdu
+Power used	Harcanan elektrik
+Read the camera log	Kamera kaydını oku
+Read the last page of the log	Kayıt defterinin son sayfasını oku
+Read the plaque	Plaketi oku
+Read the recorder	Kayıt cihazını oku
+Recover the flight recorder	Uçuş kayıt cihazını al
+Rendezvous and Docking	Buluşma ve Kenetlenme
+SAVE FAILED.  YOUR LAST GOOD SAVE IS SAFE	KAYIT YAPILAMADI.  SON SAĞLAM KAYDIN GÜVENDE
+SINK RATE HIGH	ALÇALMA ÇOK HIZLI
+Set down by the Krasnograd agency and never announced. It still answers to the tone of 1957.	Krasnograd Ajansı bırakmış, hiç duyurmamış. 1957'nin sinyaline hâlâ yanıt veriyor.
+Sites near the base	Üsse yakın yerler
+Soil worked	İşlenen toprak
+Solar storm	Güneş fırtınası
+Somewhere, 384,400 kilometers away, home is waiting.	Bir yerlerde, # kilometre ötede, ev bekliyor.
+Sputnik 1 sent its radio pulses for about three weeks after 4 October 1957.	Sputnik 1, 4 Ekim 1957'den sonra yaklaşık üç hafta boyunca radyo sinyali gönderdi.
+The cart took	Araba aldı
+The front wheel folded in a hidden crater, 1968. The crew walked home, and left the beacon on so somebody could find it.	Ön tekerlek 1968'de gizli bir kraterde katlanmış. Mürettebat yürüyerek dönmüş, biri bulsun diye işaret vericisini açık bırakmış.
+The plaque	Plaket
+Three cores in hand. Take them to SCI-02 first	Elinde üç karot var. Önce onları SCI-02'ye götür
+Three years of moonquakes on tape. The strongest came from the far side, every 27 days, as Earth pulled.	Bantta üç yılın ay depremleri var. En güçlüleri arka yüzden, her # günde bir, Dünya çektikçe gelmiş.
+Too far away. The measurement stopped	Çok uzak. Ölçüm durdu
+Unmanned lander, 1966. Its last picture shows only its own shadow, growing longer. The battery died at sunset.	İnsansız iniş aracı, 1966. Son resminde yalnız kendi uzayan gölgesi var. Pili gün batımında bitmiş.
+X: Bring the tool box when you come back this way.	X: Bu tarafa dönerken alet çantasını getir.
+X: Come by after your walk. I want to read your dose.	X: Yürüyüşten sonra uğra. Dozuna bakmak istiyorum.
+X: Drink before you feel thirsty.	X: Susamadan su iç.
+X: Good to see you down here. The machines are mine to look after.	X: Seni aşağıda görmek güzel. Makineler benden sorulur.
+X: I checked the seals. They will hold.	X: Contalara baktım. Dayanırlar.
+X: I will be out on the plain most days. Wave, and I will wave back.	X: Çoğu gün ovadayım. El salla, ben de sallarım.
+X: Mark where you pick it up. A rock without a place tells us half.	X: Nereden aldığını işaretle. Yeri belli olmayan taş yarısını anlatır.
+X: Sleep is on the plan. Please follow the plan.	X: Uyku planda var. Lütfen plana uy.
+X: Stand close if your air runs low. I carry a spare.	X: Havan azalırsa yanımda dur. Yedeğim var.
+X: That pump is louder than yesterday. I will open it up.	X: O pompa dünden gürültülü. Bir açıp bakacağım.
+X: The next good rock is always a little further out.	X: Bir sonraki iyi taş hep biraz daha uzaktadır.
+X: These grains were glass once.	X: Bu taneler bir zamanlar camdı.
+Zarya beacon	Zarya işaret vericisi
+getting weak	zayıflıyor
+will stop soon	yakında susacak
 Written paper:	Yazılı sınav:
 Pinpoint	Tam isabet
 Steep	Dik

@@ -1470,6 +1470,138 @@ STICK: CHOOSE   A: USE	PIND: VÆLG   A: BRUG
 BURN # %   ALT # M	BRÆNDING # %   HØJDE # M
 Project Ares Gate	Projekt Ares Gate
 Concept Film: Where Aether9 Is Heading	Konceptfilm: hvor Aether9 er på vej hen
+1 m/s or less: *      Drift below 0.3 m/s: *      25% fuel left: *	#1 m/s eller mindre: *      Drift under #2 m/s: *      #3 % brændstof tilbage: *
+Arrives after Behind the Moon	Kommer efter Bag Månen
+Arrives after Close Company	Kommer efter Tæt selskab
+Arrives after Dark Bus	Kommer efter Mørk bus
+Arrives after Down to the Plain	Kommer efter Ned til sletten
+Arrives after First Climb	Kommer efter Første stigning
+Arrives after Heavy Air	Kommer efter Tung luft
+Arrives after The Long Fall	Kommer efter Det lange fald
+Arrives after a visit to Meridian Station	Kommer efter et besøg på Meridian-stationen
+Arrives after you read what is written at an old landing site	Kommer, når du har læst det, der står ved et gammelt landingssted
+Arrives when the Observation Lounge is finished	Kommer, når udsigtsstuen står færdig
+Arrives when the first building of the Moonbase stands	Kommer, når månebasens første bygning står
+Already working	Virker allerede
+B: GO BACK INSIDE	B: GÅ IND IGEN
+E: GO BACK INSIDE	E: GÅ IND IGEN
+Buried slab of melted rock	Begravet flage af smeltet sten
+CORRECT COURSE	RET KURSEN
+Clean the mirrors	Rens spejlene
+Core # of # in hand. Take it to SCI-02	Kerne #1 af #2 i hånden. Tag den med til SCI-02
+D-PAD DOWN: VISIT THE STATION	D-PAD NED: BESØG STATIONEN
+M: VISIT THE STATION	M: BESØG STATIONEN
+D-PAD LEFT RIGHT:	D-PAD VENSTRE HØJRE:
+D-PAD UP DOWN:	D-PAD OP NED:
+D-PAD RIGHT: AUTOPILOT	D-PAD HØJRE: AUTOPILOT
+D-PAD: CHANGE, LB x10	D-PAD: ÆNDR, LB x#
+LEFT RIGHT: CHANGE, SHIFT x10	VENSTRE HØJRE: ÆNDR, SHIFT x#
+LEFT RIGHT:	VENSTRE HØJRE:
+UP DOWN:	OP NED:
+D-Pad Down	D-pad ned
+D-Pad Left  /  Right	D-pad venstre  /  højre
+D-Pad Up	D-pad op
+D-Pad Up  /  Down	D-pad op  /  ned
+Right stick	Højre pind
+Press right stick	Tryk på højre pind
+Right Mouse  /  F	Højre museknap  /  F
+RB  (hold)	RB  (hold)
+LB  (hold)   Y  (lock)	LB  (hold)   Y  (lås)
+Space  (hold)   Tab  (lock)	Mellemrum  (hold)   Tab  (lås)
+E or Enter:	E eller Enter:
+E or Q:	E eller Q:
+A or B:	A eller B:
+X or Delete:	X eller Delete:
+Q or Backspace:	Q eller Backspace:
+DOWN # M FROM SITE	NEDE # M FRA STEDET
+DOWN AT THE SITE	NEDE PÅ STEDET
+DRIFT HIGH	HØJ DRIFT
+Daily report: # jobs done, # t dug, science +#, # waiting	Dagsrapport: #1 opgaver udført, #2 t gravet, videnskab +#3, #4 venter
+Dust storm	Støvstorm
+E: DOCK      D-PAD UP: COCKPIT	E: KOBL TIL      D-PAD OP: COCKPIT
+E: Drill a core, 2.4 m      tubes left: #	E: Bor en kerne, #1 m      rør tilbage: #2
+E: Leave the telescope	E: Forlad teleskopet
+E: Let a drop of water float      Q: Leave the ship	E: Lad en dråbe vand svæve      Q: Forlad skibet
+E: Look at the Earth	E: Se på Jorden
+E: Measure the magnetic field	E: Mål magnetfeltet
+E: Read the result	E: Læs resultatet
+E: Read the rock with X-rays	E: Læs stenen med røntgen
+E: Workshop, water and garden	E: Værksted, vand og have
+ENTER AT ZERO   #	ENTER VED NUL   #
+Engraved by the people who built the lander. One line: We went as far as you could see.	Indgraveret af dem, der byggede landeren. Én linje: Vi nåede så langt, som I kunne se.
+Filling the suit      E: End this visit	Fylder dragten      E: Afslut besøget
+GROUND AT THIS SPEED	JORDEN VED DENNE FART
+HOLD ATTITUDE	HOLD STILLINGEN
+HOLD S:	HOLD S:
+HOLD W:	HOLD W:
+HOLD W: HEAT	HOLD W: VARM OP
+LEFT STICK UP: HEAT	VENSTRE PIND OP: VARM OP
+LEFT STICK DOWN:	VENSTRE PIND NED:
+LEFT STICK UP:	VENSTRE PIND OP:
+LEFT STICK: FOLLOW	VENSTRE PIND: FØLG
+W / S: FOLLOW	W / S: FØLG
+IN ORBIT	I KREDSLØB
+It was meant to land. The engine shut down 40 m too high. The recorder kept a heartbeat for later.	Den skulle lande. Motoren slukkede # m for højt. Optageren gemte et hjerteslag til senere.
+Journey Home	Hjemrejsen
+Outbound Journey	Udrejsen
+KM HIGH	KM OPPE
+KM TO THE MARK	KM TIL MÆRKET
+LEAN BACK	LÆN DIG TILBAGE
+LEAN FORWARD	LÆN DIG FREM
+Launch Preparation	Klargøring til opsendelse
+Listen to the carrier tone	Lyt til bæretonen
+Magnetic field: # nT. A little metal	Magnetfelt: # nT. Lidt metal
+Magnetic field: # nT. Metal is close	Magnetfelt: # nT. Metal er tæt på
+Magnetic field: nothing unusual	Magnetfelt: intet usædvanligt
+Main bus A lost	Hovedbus A er faldet ud
+Main bus B lost	Hovedbus B er faldet ud
+Mirror array	Spejlfelt
+New campaign	Nyt spil
+New technology	Ny teknologi
+No core tubes left. Make more at the base board	Ingen kernerør tilbage. Lav flere ved basetavlen
+None studied yet	Ingen undersøgt endnu
+None yet	Ingen endnu
+ON COURSE	PÅ KURS
+Out of order. Repair it first	Ude af drift. Reparér den først
+Oxygen made	Ilt fremstillet
+Oxygen pump stopped	Iltpumpen er stoppet
+Power used	Strøm brugt
+Read the camera log	Læs kameraets log
+Read the last page of the log	Læs logbogens sidste side
+Read the plaque	Læs pladen
+Read the recorder	Aflæs optageren
+Recover the flight recorder	Hent flyveskriveren
+Rendezvous and Docking	Møde og sammenkobling
+SAVE FAILED.  YOUR LAST GOOD SAVE IS SAFE	KUNNE IKKE GEMME.  DIT SIDSTE GODE SPIL ER I SIKKERHED
+SINK RATE HIGH	FOR HURTIGT NED
+Set down by the Krasnograd agency and never announced. It still answers to the tone of 1957.	Sat ned af Krasnograd-agenturet og aldrig omtalt. Den svarer stadig på tonen fra 1957.
+Sites near the base	Steder nær basen
+Soil worked	Jord behandlet
+Solar storm	Solstorm
+Somewhere, 384,400 kilometers away, home is waiting.	Et sted, # kilometer væk, venter hjemmet.
+Sputnik 1 sent its radio pulses for about three weeks after 4 October 1957.	Sputnik 1 sendte sine radiosignaler i omkring tre uger efter den 4. oktober 1957.
+The cart took	Vognen tog
+The front wheel folded in a hidden crater, 1968. The crew walked home, and left the beacon on so somebody could find it.	Forhjulet knækkede i et skjult krater i 1968. Besætningen gik hjem og lod fyret være tændt, så nogen kunne finde den.
+The plaque	Pladen
+Three cores in hand. Take them to SCI-02 first	Tre kerner i hånden. Tag dem med til SCI-02 først
+Three years of moonquakes on tape. The strongest came from the far side, every 27 days, as Earth pulled.	Tre års måneskælv på bånd. De kraftigste kom fra bagsiden, hver #. dag, når Jorden trak.
+Too far away. The measurement stopped	For langt væk. Målingen stoppede
+Unmanned lander, 1966. Its last picture shows only its own shadow, growing longer. The battery died at sunset.	Ubemandet lander, 1966. Det sidste billede viser kun dens egen skygge, der bliver længere. Batteriet døde ved solnedgang.
+X: Bring the tool box when you come back this way.	X: Tag værktøjskassen med, når du kommer tilbage.
+X: Come by after your walk. I want to read your dose.	X: Kom forbi efter turen. Jeg vil aflæse din dosis.
+X: Drink before you feel thirsty.	X: Drik, før du bliver tørstig.
+X: Good to see you down here. The machines are mine to look after.	X: Godt at se dig hernede. Maskinerne er mit ansvar.
+X: I checked the seals. They will hold.	X: Jeg har tjekket pakningerne. De holder.
+X: I will be out on the plain most days. Wave, and I will wave back.	X: Jeg er ude på sletten de fleste dage. Vink, så vinker jeg igen.
+X: Mark where you pick it up. A rock without a place tells us half.	X: Notér, hvor du samler den op. En sten uden et sted fortæller kun det halve.
+X: Sleep is on the plan. Please follow the plan.	X: Søvn står i planen. Følg planen, tak.
+X: Stand close if your air runs low. I carry a spare.	X: Hold dig tæt på, hvis din luft slipper op. Jeg har ekstra med.
+X: That pump is louder than yesterday. I will open it up.	X: Den pumpe larmer mere end i går. Jeg åbner den.
+X: The next good rock is always a little further out.	X: Den næste gode sten ligger altid lidt længere ude.
+X: These grains were glass once.	X: De korn var engang glas.
+Zarya beacon	Zaryas radiofyr
+getting weak	bliver svagt
+will stop soon	stopper snart
 Written paper:	Skriftlig prøve:
 Pinpoint	Præcision
 Steep	Stejl
