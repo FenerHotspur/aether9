@@ -189,7 +189,10 @@ const TArray<FA9Film>& UA9FilmSubsystem::All()
 		{ 7, TEXT("Orbit"), TEXT("The Craters Pass Below") },
 		{ 8, TEXT("Earthrise"), TEXT("Something Blue Begins to Rise") },
 		{ 9, TEXT("Dust and Light"), TEXT("Before Everything, the Dark") },
-		{ 10, TEXT("Project Ares Gate"), TEXT("Concept Film: Where Aether9 Is Heading") } };
+		{ 10, TEXT("Project Ares Gate"), TEXT("Concept Film: Where Aether9 Is Heading") },
+		{ 11, TEXT("Staging"), TEXT("One Engine Ends, the Next Begins") },
+		{ 12, TEXT("First Light on the Moon"), TEXT("One Window, and Then Another") },
+		{ 13, TEXT("Departure"), TEXT("The Cities Slide Away") } };
 	return F;
 }
 

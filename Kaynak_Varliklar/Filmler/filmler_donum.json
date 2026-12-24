@@ -1,0 +1,77 @@
+[
+ {
+  "no": 11,
+  "ad": "STAGING",
+  "asil": "gemini_generated_video_2383b46e.mp4",
+  "film": "A9_Film_11.mp4",
+  "satir": [
+   {
+    "bas": 0.7,
+    "son": 3.14,
+    "metin": "One engine has given all it had."
+   },
+   {
+    "bas": 3.7,
+    "son": 6.03,
+    "metin": "A ring of sparks, and it is gone."
+   },
+   {
+    "bas": 6.9,
+    "son": 9.15,
+    "metin": "The next one carries on alone."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 14.6
+ },
+ {
+  "no": 12,
+  "ad": "FIRST LIGHT ON THE MOON",
+  "asil": "gemini_generated_video_fbe0daf5t.mp4",
+  "film": "A9_Film_12.mp4",
+  "satir": [
+   {
+    "bas": 0.6,
+    "son": 3.78,
+    "metin": "For four billion years, nobody lit a lamp here."
+   },
+   {
+    "bas": 4.3,
+    "son": 6.28,
+    "metin": "Tonight, one window."
+   },
+   {
+    "bas": 7.2,
+    "son": 8.58,
+    "metin": "And then another."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 15.3
+ },
+ {
+  "no": 13,
+  "ad": "DEPARTURE",
+  "asil": "gemini_generated_video_026ee2aa.mp4",
+  "film": "A9_Film_13.mp4",
+  "satir": [
+   {
+    "bas": 0.8,
+    "son": 2.57,
+    "metin": "There is no last call."
+   },
+   {
+    "bas": 3.4,
+    "son": 6.68,
+    "metin": "The engines come on, and the cities slide away."
+   },
+   {
+    "bas": 7.3,
+    "son": 9.03,
+    "metin": "Next stop, Mars."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 14.3
+ }
+]

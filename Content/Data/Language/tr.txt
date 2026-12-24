@@ -698,6 +698,12 @@ She builds machines that work where people cannot. Her first one dug wells.	İns
 Electrical, mechanical and robotic work in one person.	Elektrik, mekanik ve robotik tek kişide.
 The medical decision is still open.	Sağlık kararı henüz verilmedi.
 She shared her tools before anyone asked and counted them when they came back.	Kimse istemeden aletlerini paylaştı, geri gelince de saydı.
+Staging	Kademe Ayrılması
+One Engine Ends, the Next Begins	Bir Motor Biter, Sıradaki Başlar
+First Light on the Moon	Ay'da İlk Işık
+One Window, and Then Another	Bir Pencere, Sonra Bir Tane Daha
+DEPARTURE	ayrılış
+The Cities Slide Away	Şehirler Geride Kalıyor
 Night reactor, 20 kW	Gece reaktörü, 20 kW
 Keeps more of the base awake in the lunar night. Stays in its shielded container	Ay gecesinde üssün daha çoğunu açık tutar. Korumalı kabında kalır
 Food for four, 60 days	Dört kişilik yemek, 60 gün
@@ -3391,7 +3397,6 @@ FOR # DAYS	# gün sürer
 LUNAR MISSION OPERATIONS	Ay görev harekâtı
 NAV	seyir
 FLIGHT PLAN	uçuş planı
-DEPARTURE	ayrılış
 LEAD	öne nişan
 FIGURE 1-1	şekil 1-1
 FILED	kayıtlı

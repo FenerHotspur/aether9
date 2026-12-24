@@ -154,6 +154,18 @@ void UA9PresentationSubsystem::NewPlace(const TCHAR* Id, const FString& Title, c
 	Tell(this, EA9Moment::Place, Stat, Title, Meta);
 }
 
+namespace
+{
+	/** Dönüm noktası filmi: oyun her açıldığında en çok bir kez, atlanabilir; a9.Filmler 0 iken hiç. */
+	void PlayOnce(UWorld* World, int32 No)
+	{
+		static TSet<int32> Shown;
+		UA9FilmSubsystem* Films = World ? World->GetSubsystem<UA9FilmSubsystem>() : nullptr;
+		if (!Films || Films->IsPlaying() || Shown.Contains(No) || !UA9FilmSubsystem::TransitionsEnabled()) { return; }
+		if (Films->PlayFilm(No, []() {})) { Shown.Add(No); }
+	}
+}
+
 void UA9PresentationSubsystem::Watch()
 {
 	UWorld* W = GetWorld();
@@ -230,6 +242,7 @@ void UA9PresentationSubsystem::Watch()
 	if (N.Stage > Was.Stage) { Tell(this, EA9Moment::BaseGrown, FString::Printf(TEXT("asama_us%d"), N.Stage), FString(A9Base::StageName(N.Stage)).Replace(TEXT("   "), TEXT(": ")), TEXT("BASE LOG    STAGE COMPLETE"), TEXT("The base is ready for the next step.")); }
 	else if (const uint32 New = N.Running & ~Was.Running)
 	{
+		if (Was.Running == 0 && N.bBase) { PlayOnce(W, 12); }      // üssün ilk çalışan yapısı: "First Light on the Moon"
 		const int32 I = static_cast<int32>(FMath::CountTrailingZeros(New));
 		const FA9BuildingSpec& S = A9Base::Buildings()[I];
 		Tell(this, EA9Moment::BaseGrown, FString::Printf(TEXT("yapi%d"), I), S.Name, FString::Printf(TEXT("BASE LOG    %s IN SERVICE"), S.Code), S.Purpose);
@@ -253,7 +266,7 @@ void UA9PresentationSubsystem::Watch()
 	if (N.bBase && !Was.bBase) { NewPlace(TEXT("Base"), TEXT("Moonbase"), TEXT("LUNAR NEAR SIDE    BUILT BY HAND AND ROBOT")); }
 	if (N.bStation && !Was.bStation) { NewPlace(TEXT("Station"), TEXT("Meridian Station"), TEXT("LOW EARTH ORBIT")); }
 	if (N.bDrone && !Was.bDrone) { NewPlace(TEXT("Drone"), TEXT("From above"), TEXT("REMOTE FLIGHT    SIGNAL ACQUIRED")); }
-	if (N.bMars && !Was.bMars) { NewPlace(TEXT("Mars"), TEXT("Mars"), TEXT("ENTRY INTERFACE BEHIND YOU    THIN AIR AHEAD")); }
+	if (N.bMars && !Was.bMars) { PlayOnce(W, 13); NewPlace(TEXT("Mars"), TEXT("Mars"), TEXT("ENTRY INTERFACE BEHIND YOU    THIN AIR AHEAD")); }
 	if (N.MarsGood > Was.MarsGood) { Tell(this, EA9Moment::MarsLanding, FString::Printf(TEXT("mars%d"), N.MarsGood), TEXT("The red shore"), FString(), TEXT("Mars surface operations"), { FString::Printf(TEXT("Best distance to the mark    %.0f m"), FMath::Max(B.MarsLanding.BestMiss, 0.f)) }); }
 	// Kişisel başarı: görev sonu kartı zaten sayıyorsa ayrı kart açılmaz.
 	if (N.Marks > Was.Marks && !N.bDebrief) { Tell(this, EA9Moment::CrewDeed, FString::Printf(TEXT("nitelik%d"), N.Marks), TEXT("Your name is in the crew book again."), FString(), TEXT("NEW QUALIFICATION")); }

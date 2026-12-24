@@ -698,6 +698,12 @@ She builds machines that work where people cannot. Her first one dug wells.	Hun 
 Electrical, mechanical and robotic work in one person.	El, mekanik og robotter i én person.
 The medical decision is still open.	Den medicinske afgørelse er stadig åben.
 She shared her tools before anyone asked and counted them when they came back.	Hun lånte sit værktøj ud, før nogen spurgte, og talte det, da det kom tilbage.
+Staging	Trinadskillelse
+One Engine Ends, the Next Begins	Én motor slutter, den næste begynder
+First Light on the Moon	Det første lys på Månen
+One Window, and Then Another	Ét vindue, og så et til
+DEPARTURE	afgang
+The Cities Slide Away	Byerne glider væk
 Night reactor, 20 kW	Natreaktor, 20 kW
 Keeps more of the base awake in the lunar night. Stays in its shielded container	Holder mere af basen vågen i månenatten. Bliver i sin afskærmede container
 Food for four, 60 days	Mad til fire, 60 dage
@@ -3391,7 +3397,6 @@ FOR # DAYS	i # dage
 LUNAR MISSION OPERATIONS	månemissioner
 NAV	nav
 FLIGHT PLAN	flyveplan
-DEPARTURE	afgang
 LEAD	forspring
 FIGURE 1-1	figur 1-1
 FILED	gemt
