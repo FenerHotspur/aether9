@@ -93,6 +93,14 @@ AA9WorksRoom* AA9WorksRoom::Open(UWorld* World)
 		return C;
 	};
 	for (const TCHAR* N : { TEXT("Kabuk"), TEXT("Lamba"), TEXT("Kagit"), TEXT("Kir") }) { if (UStaticMesh* M = Mesh(*FString::Printf(TEXT("/Game/Aether9/Production/Room/SM_A9_WR_%s.SM_A9_WR_%s"), N, N))) { Put(M, FVector::ZeroVector, 0.f); } }
+	// Tavanın yan aralıkları açıktı ve dışarısı görünüyordu: arkalarında karanlık bir kablo boşluğu var.
+	if (UStaticMesh* Box = Mesh(TEXT("/Engine/BasicShapes/Cube.Cube")))
+	{
+		UMaterialInterface* Dark = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Cave/Materials/M_MG_Karanlik.M_MG_Karanlik"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		auto Slab = [&](const FVector& At0, const FVector& Size) { UStaticMeshComponent* C = Put(Box, At0, 0.f); C->SetRelativeScale3D(Size / 100.0); if (Dark) { C->SetMaterial(0, Dark); } };
+		Slab(FVector(720.0, 0.0, 345.0), FVector(2210.0, 640.0, 6.0));
+		for (const double S : { -1.0, 1.0 }) { Slab(FVector(720.0, S * 308.0, 285.0), FVector(2210.0, 6.0, 126.0)); }
+	}
 	A9Floor::Open(Rec());
 	const int32 Era = FMath::Clamp(A9Tech::Era(Rec()), 0, 4);
 	UMaterialInterface* Skin[2] = {
@@ -253,7 +261,7 @@ void AA9WorksRoom::BuildFuses(const FVector3f (&Six)[6])
 namespace
 {
 	// Makinelerin üstünde, gözün ilk bakmadığı yerler: kulak ve kağıt bulur.
-	const FVector HoleAt[A9Floor::HoleSpots] = { FVector(-150, 284, 222), FVector(470, -284, 228), FVector(700, 284, 226), FVector(860, -284, 226), FVector(1290, -284, 232), FVector(1480, 284, 230) };
+	const FVector HoleAt[A9Floor::HoleSpots] = { FVector(-150, 284, 222), FVector(470, -284, 206), FVector(700, 284, 204), FVector(860, -284, 206), FVector(1290, -284, 206), FVector(1480, 284, 204) };
 	/** Eşyanın 60 mm deliği kapatma payı ve dayandığı saat. */
 	FVector2f Cover(const FString& N)
 	{
