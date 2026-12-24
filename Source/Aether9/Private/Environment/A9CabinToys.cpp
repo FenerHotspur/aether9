@@ -29,8 +29,8 @@ namespace
 	struct FKind { const TCHAR* Mesh; const TCHAR* Stat; FVector At; double Length; float Yaw; };
 	// Yerler kokpit v3 çerçevesinde (cm), komutanın gözünden (55, -40, 510): sol pencerenin iki üst köşesi ve pencereler arasındaki direk.
 	const FKind Kinds[] = {
-		{ TEXT("SM_OY_Turna"), nullptr, FVector(113, -20, 535), 8.0, 155.f },
-		{ TEXT("SM_OY_Kukla"), TEXT("Landings"), FVector(111, -6, 533), 7.0, 200.f },
+		{ TEXT("SM_OY_Turna"), nullptr, FVector(109, -24, 535), 7.0, 78.f },
+		{ TEXT("SM_OY_Kukla"), TEXT("Landings"), FVector(109, -7, 533), 7.0, 188.f },
 		{ TEXT("SM_OY_Roket"), TEXT("Dockings"), FVector(112, -62, 532), 6.0, 40.f },
 		{ TEXT("SM_OY_Zil"), TEXT("Splashdowns"), FVector(111, 8, 533), 5.0, 0.f } };
 	// Kuklanın eklemleri: iki omuz, iki kalça (gövde çerçevesi, cm).
@@ -238,6 +238,10 @@ void UA9CabinToys::Tick(float DeltaTime)
 		const FVector Lean = FVector::CrossProduct(T.Rot.GetUpVector(), Up);
 		T.Spin += Lean * FMath::Min(Weight, 500.0) * 0.55 * Dt;
 		T.Spin += (FVector(0.05 * FMath::Sin(Clock * 0.17 + i), 0.05 * FMath::Cos(Clock * 0.13 + i), 0.16 * FMath::Sin(Clock * 0.11 + i * 1.7)) - Omega * 0.4) * Dt;
+		// Bükülen ip oyuncağı yavaşça eski yönüne çevirir: yüzü pilota dönük kalır.
+		T.Spin.Z += FMath::Sin(FMath::DegreesToRadians(Kinds[i].Yaw - static_cast<float>(T.Rot.Rotator().Yaw))) * 1.1 * Dt;
+		T.Spin.X -= T.Rot.GetUpVector().Y * (1.0 - T.Taut) * -0.5 * Dt;
+		T.Spin.Y += T.Rot.GetUpVector().X * (1.0 - T.Taut) * -0.5 * Dt;
 		T.Spin *= FMath::Exp(-(0.25 + 2.6 * T.Taut) * Dt);
 		T.Spin = T.Spin.GetClampedToMaxSize(9.0);
 		T.Rot = (FQuat::MakeFromRotationVector(T.Spin * Dt) * T.Rot).GetNormalized();

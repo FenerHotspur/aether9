@@ -10,7 +10,9 @@
 
 #include "CoreMinimal.h"
 #include "Engine/Engine.h"
+#include "Engine/PostProcessVolume.h"
 #include "Engine/World.h"
+#include "RenderUtils.h"
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
 #include "Containers/Ticker.h"
@@ -290,6 +292,25 @@ namespace
 			}
 			GBench->Handle = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateStatic(&BenchTick));
 			Say(FString::Printf(TEXT("a9.Bench: 6 sn ısınma + %.0f sn ölçüm"), GBench->Duration));
+		}));
+
+	// ---- a9.Lumen: yalnız deneme. Oyunun ayarlarını değiştirmez; açık dünyaya öncelikli bir hacim koyar ve desteği rapor eder ----
+	FAutoConsoleCommandWithWorldAndArgs CmdLumen(
+		TEXT("a9.Lumen"), TEXT("Deneme: a9.Lumen 0|1  (kart ve motor desteğini de günlüğe yazar)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			const bool bOn = Args.Num() > 0 && FCString::Atoi(*Args[0]) > 0;
+			UE_LOG(LogTemp, Display, TEXT("[A9] Lumen: platform %s, GI desteği %d, proje denetimsiz %d, mesafe alanı %d, SM6 %d"), *LegacyShaderPlatformToShaderFormat(GMaxRHIShaderPlatform).ToString(), DoesPlatformSupportLumenGI(GMaxRHIShaderPlatform) ? 1 : 0,
+				DoesPlatformSupportLumenGI(GMaxRHIShaderPlatform, true) ? 1 : 0, DoesProjectSupportDistanceFields() ? 1 : 0, GMaxRHIFeatureLevel >= ERHIFeatureLevel::SM6 ? 1 : 0);
+			static TWeakObjectPtr<APostProcessVolume> Trial;
+			if (!Trial.IsValid() && World) { Trial = World->SpawnActor<APostProcessVolume>(); }
+			if (!Trial.IsValid()) { return; }
+			Trial->bUnbound = true;
+			Trial->Priority = 1000.f;
+			Trial->bEnabled = bOn;
+			Trial->Settings.bOverride_DynamicGlobalIlluminationMethod = Trial->Settings.bOverride_ReflectionMethod = true;
+			Trial->Settings.DynamicGlobalIlluminationMethod = EDynamicGlobalIlluminationMethod::Lumen;
+			Trial->Settings.ReflectionMethod = EReflectionMethod::Lumen;
 		}));
 
 	// ---- a9.Sira: zamanlı komut listesi (paketli EXE'nin elle dokunmadan denenmesi için) ----
