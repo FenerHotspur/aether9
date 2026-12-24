@@ -1,7 +1,9 @@
 // A9Type.cpp
 
 #include "UI/A9Type.h"
+#include "Gamepad/A9Gamepad.h"
 
+#include "Engine/Texture2D.h"
 #include "Fonts/CompositeFont.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
@@ -119,6 +121,50 @@ TArray<FString> FA9Pen::Wrap(const FString& T, const FSlateFontInfo& F, double W
 	return Rows;
 }
 
+namespace
+{
+	// Sahibin v2 tuş işaretleri: Xbox, PlayStation ve klavye. Hangisinin çizileceğini son kullanılan aygıt belirler; adı bulunmayan tuş boş tuşun üstüne yazılır.
+	struct FGlyph { const TCHAR* Name; int32 Kind; float X, Y, W, H; };
+	const FGlyph Glyphs[] = {
+#include "A9KeyGlyphs.inl"
+	};
+	const FGlyph& BlankKey() { return Glyphs[UE_ARRAY_COUNT(Glyphs) - 1]; }
+
+	UTexture2D* GlyphTexture()
+	{
+		static TWeakObjectPtr<UTexture2D> Kept;
+		static bool bAsked = false;
+		if (!bAsked)
+		{
+			bAsked = true;
+			if (UTexture2D* X = LoadObject<UTexture2D>(nullptr, TEXT("/Game/_Project/UI/Menu/T_A9_Tus.T_A9_Tus"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { X->AddToRoot(); Kept = X; }
+		}
+		return Kept.Get();
+	}
+	const FGlyph* FindGlyph(const FString& In, int32 Kind)
+	{
+		FString N = In.TrimStartAndEnd();
+		if (Kind == 0 && N.Equals(TEXT("Left stick"), ESearchCase::IgnoreCase)) { N = TEXT("LS"); }
+		if (Kind == 0 && N.Equals(TEXT("Right stick"), ESearchCase::IgnoreCase)) { N = TEXT("RS"); }
+		if (Kind == 1 && N.Equals(TEXT("Press right stick"), ESearchCase::IgnoreCase)) { N = TEXT("R3"); }
+		for (const FGlyph& Q : Glyphs) { if (Q.Kind == Kind && N.Equals(Q.Name, ESearchCase::IgnoreCase) && &Q != &BlankKey()) { return &Q; } }
+		return nullptr;
+	}
+	/** "A / D", "W A S D", "LT / RT": hepsi biliniyorsa her biri ayrı tuş. Bilinmeyen varsa boş döner. */
+	TArray<const FGlyph*> FindGlyphs(const FString& Name, int32 Kind)
+	{
+		TArray<const FGlyph*> R;
+		if (const FGlyph* One = FindGlyph(Name, Kind)) { R.Add(One); return R; }
+		TArray<FString> W;
+		Name.Replace(TEXT("/"), TEXT(" ")).ParseIntoArray(W, TEXT(" "), true);
+		for (const FString& X : W) { const FGlyph* Q = W.Num() > 1 ? FindGlyph(X, Kind) : nullptr; if (!Q) { return {}; } R.Add(Q); }
+		return R;
+	}
+}
+
+int32 A9Type::KeyPictures(const FString& Name, bool bPad, bool bPlayStation) { return FindGlyphs(Name, bPad ? (bPlayStation ? 1 : 0) : 2).Num(); }
+bool A9Type::KeyAtlas() { return GlyphTexture() != nullptr; }
+
 double FA9Pen::Keys(const FString& T, double X, double Y, double Pt, const FLinearColor& C, const FLinearColor& Key, bool bDraw) const
 {
 	const FSlateFontInfo F = A9Type::Font(bLcd ? A9Type::EFace::Medium : A9Type::EFace::Regular, Pt * K, bLcd ? 20 : 45), Fk = A9Type::Font(A9Type::EFace::Medium, Pt * 0.80 * K, 20);
@@ -132,6 +178,43 @@ double FA9Pen::Keys(const FString& T, double X, double Y, double Pt, const FLine
 		if (P[i].FindChar(TEXT(':'), At) && At > 0 && At <= 14 && (P[i].Len() == At + 1 || P[i][At + 1] == TEXT(' '))) { Name = P[i].Left(At); Work = P[i].Mid(At + 1).TrimStart(); }
 		if (!Name.IsEmpty())
 		{
+			if (UTexture2D* Atlas = bLcd ? nullptr : GlyphTexture())
+			{
+				const TArray<const FGlyph*> Q = FindGlyphs(Name, A9Gamepad::IsPadActive() ? (A9Gamepad::IsPlayStation() ? 1 : 0) : 2);
+				const double Gh = H * 1.24, Gy = Y + (H - Gh) * 0.5;
+				// Kehribar olağan durumdur ve işaret kendi rengini korur; başka renk (soluk, tehlike) işarete de geçer.
+				const FLinearColor Tint = Key.Equals(Amber, 0.02f) ? FLinearColor(1.f, 1.f, 1.f, Key.A * Alpha) : FLinearColor(FMath::Lerp(1.f, Key.R, 0.6f), FMath::Lerp(1.f, Key.G, 0.6f), FMath::Lerp(1.f, Key.B, 0.6f), Key.A * Alpha);
+				auto Draw = [&](const FGlyph& C0, double U0, double U1, double Gx, double Gw)
+				{
+					FSlateBrush B;
+					B.SetResourceObject(Atlas);
+					B.ImageSize = FVector2D(C0.W, C0.H);
+					B.DrawAs = ESlateBrushDrawType::Image;
+					B.SetUVRegion(FBox2f(FVector2f((C0.X + U0 * C0.W) / 1024.f, C0.Y / 512.f), FVector2f((C0.X + U1 * C0.W) / 1024.f, (C0.Y + C0.H) / 512.f)));
+					FSlateDrawElement::MakeBox(Out, Layer, G.ToPaintGeometry(FVector2f(Gw, Gh), FSlateLayoutTransform(FVector2f(Gx, Gy))), &B, ESlateDrawEffect::None, Tint);
+				};
+				if (Q.Num())
+				{
+					for (const FGlyph* One : Q) { const double Gw = Gh * One->W / One->H; if (bDraw) { Draw(*One, 0.0, 1.0, X, Gw); } X += Gw + Pt * 0.10 * K; }
+				}
+				else
+				{
+					// Boş tuş: iki ucu bozulmaz, ortası yazıya göre uzar.
+					const FVector2D Wn = Size(Name, Fk);
+					const double Gw = FMath::Max(Gh, Wn.X + Gh * 0.62), End = Gh * 0.34;
+					if (bDraw)
+					{
+						Draw(BlankKey(), 0.0, 0.34, X, End);
+						Draw(BlankKey(), 0.34, 0.66, X + End - 0.5, Gw - End * 2.0 + 1.0);
+						Draw(BlankKey(), 0.66, 1.0, X + Gw - End, End);
+						Text(Name, Fk, X + Gw * 0.5, Y + (H - Wn.Y) * 0.5, FLinearColor(0.93f * Tint.R, 0.94f * Tint.G, 0.92f * Tint.B, Key.A), 0.5, false);
+					}
+					X += Gw + Pt * 0.10 * K;
+				}
+				X += Pt * 0.52 * K;
+			}
+			else
+			{
 			const FVector2D W = Size(Name, Fk);
 			const double Kw = FMath::Max(H, W.X + Pt * 0.9 * K);
 			if (bDraw)
@@ -143,6 +226,7 @@ double FA9Pen::Keys(const FString& T, double X, double Y, double Pt, const FLine
 				Text(Name, Fk, X + Kw * 0.5, Y + (H - W.Y) * 0.5, Key, 0.5, false);
 			}
 			X += Kw + Pt * 0.62 * K;
+			}
 		}
 		const FVector2D W = Size(Work, F);
 		if (bDraw) { Text(Work, F, X, Y + (H - W.Y) * 0.5, C); }

@@ -511,6 +511,13 @@ namespace
 				X.Check(TEXT("menu varliklari ve fontu pakette"), M == 5 && bFont, FString::Printf(TEXT("varlik %d / 5, font %d"), M, bFont ? 1 : 0));
 				int32 Tb = 0;
 				for (const TCHAR* A : { TEXT("T_A9_Tablet"), TEXT("T_A9_Tablet_Cam") }) { Tb += LoadObject<UObject>(nullptr, *FString::Printf(TEXT("/Game/_Project/UI/Menu/%s.%s"), A, A), nullptr, LOAD_NoWarn | LOAD_Quiet) ? 1 : 0; }
+				{
+					using A9Type::KeyPictures;
+					// Xbox işareti PlayStation'da, PlayStation işareti Xbox'ta bulunmamalı.
+					const bool bApart = KeyPictures(TEXT("Cross"), true, false) == 0 && KeyPictures(TEXT("LB"), true, true) == 0 && KeyPictures(TEXT("Triangle"), false, false) == 0;
+					const bool bFound = KeyPictures(TEXT("A"), true, false) == 1 && KeyPictures(TEXT("Cross"), true, true) == 1 && KeyPictures(TEXT("E"), false, false) == 1 && KeyPictures(TEXT("W A S D"), false, false) == 4 && KeyPictures(TEXT("LT / RT"), true, false) == 2 && KeyPictures(TEXT("N"), false, false) == 0;
+					X.Check(TEXT("tus isaretleri: uc aygit, karismiyor"), A9Type::KeyAtlas() && bApart && bFound, FString::Printf(TEXT("atlas %d, ayri %d, bulundu %d"), A9Type::KeyAtlas() ? 1 : 0, bApart ? 1 : 0, bFound ? 1 : 0));
+				}
 				X.Check(TEXT("gorev tableti ve levha yazisi pakette"), Tb == 2 && A9Type::Ready() && FA9Pen::KeyOnly(TEXT("E: Go in      Q: Leave")) == TEXT("E:") && FA9Pen::KeyOnly(TEXT("No key here")).IsEmpty(), FString::Printf(TEXT("doku %d / 2, yazi %d"), Tb, A9Type::Ready() ? 1 : 0));
 			}
 			{

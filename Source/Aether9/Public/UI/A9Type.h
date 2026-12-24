@@ -20,6 +20,9 @@ namespace A9Type
 	AETHER9_API bool Words();
 	/** Yazı tipi dosyaları yerinde mi (öz-test). */
 	AETHER9_API bool Ready();
+	/** Tuş işaretleri atlası pakette mi; bir tuş adı kaç işaretle çizilir (0 = boş tuşun üstüne yazılır). Öz-test. */
+	AETHER9_API bool KeyAtlas();
+	AETHER9_API int32 KeyPictures(const FString& Name, bool bPad, bool bPlayStation);
 }
 
 /** NativePaint içinde kurulur; bütün ölçüler 1080 satırlık ekrana göre verilir. */
