@@ -21,6 +21,8 @@ public:
 	bool Begin();
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+	/** Pistte duran iniş aracı: iniş benzetiminde gizlenir, oyuncu onu kendi uçurur. */
+	void ShowLander(bool bShow);
 	/** Güneş: yükseklik ve yön, derece. InDust: havadaki toz, 0-1. */
 	void SetSun(double Height, double Heading, double InDust);
 	const FVector& ToSun() const { return Sun; }
@@ -37,6 +39,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Dome;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Devils;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Town;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Parked;
 	UPROPERTY(Transient) TArray<TObjectPtr<UInstancedStaticMeshComponent>> Rocks;
 	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> Mats;
 	UPROPERTY(Transient) TObjectPtr<class UDirectionalLightComponent> Lamp;

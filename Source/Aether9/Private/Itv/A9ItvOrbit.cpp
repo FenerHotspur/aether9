@@ -440,7 +440,7 @@ void AA9ItvOrbit::Board(bool bIn)
 			UStaticMeshComponent* C = Put(TEXT("/Game/Aether9/Moonbase/Meshes/SM_LB_Mikro"), Root, FTransform(FRotator(0.0, 180.0, 0.0), FVector(HubX + BayV, -(SideY + BayU), -131.0) + FVector(RoomX, 0, 0)));
 			C->SetCastShadow(false);
 			C->SetLightingChannels(false, true, false);
-			if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(0)) { D->SetScalarParameterValue(TEXT("Guc"), 1.f); }
+			if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(0)) { D->SetScalarParameterValue(TEXT("Guc"), 2.6f); }
 			Rooms.Add(C);
 		}
 		Air = NewObject<UAudioComponent>(this);

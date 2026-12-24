@@ -110,6 +110,7 @@ bool AA9MarsGround::Begin()
 		C->SetWorldLocationAndRotation(FVector(GetActorLocation().X + Q.X * 100.0, GetActorLocation().Y + Q.Y * 100.0, Z + (FCString::Strcmp(Q.Name, TEXT("SM_MU_Mhlv")) == 0 ? 6.0 : 0.0)), FRotator(0.0, Q.Yaw, 0.0));
 		C->SetCastShadow(!FString(Q.Name).EndsWith(TEXT("Cam")));
 		Town.Add(C);
+		if (FCString::Strcmp(Q.Name, TEXT("SM_MU_Mhlv")) == 0) { Parked = C; }
 	}
 
 	Lamp = NewObject<UDirectionalLightComponent>(this);
@@ -148,6 +149,8 @@ void AA9MarsGround::Light(UMaterialInstanceDynamic* D) const
 	D->SetVectorParameterValue(TEXT("Gun"), FLinearColor(Sun.X, Sun.Y, Sun.Z, 0.f));
 	D->SetScalarParameterValue(TEXT("Toz"), static_cast<float>(Haze));
 }
+
+void AA9MarsGround::ShowLander(bool bShow) { if (Parked) { Parked->SetVisibility(bShow); Parked->SetCollisionEnabled(bShow ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision); } }
 
 void AA9MarsGround::SetSun(double Height, double Heading, double InDust)
 {

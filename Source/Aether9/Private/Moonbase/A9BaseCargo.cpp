@@ -651,7 +651,20 @@ void AA9BaseSite::FillPanel()
 			const float Harm = B.Drone.Harm[k];
 			Add(X.bMars && X.bReady ? TEXT("Mars drone, flight simulator") : X.Name, !X.bReady ? FString(TEXT("COMING SOON")) : Harm > 0.4f && !X.bMars ? (B.Parts >= 1.f ? FString(TEXT("Repair with a spare part")) : FString(TEXT("Needs a spare part"))) : FString(TEXT("Fly")), X.bReady && (Harm <= 0.4f || X.bMars || B.Parts >= 1.f), 360 + k);
 		}
+		Head(TEXT("MARS TRAINING"));
+		Add(TEXT("Land on Mars, flight simulator"), B.MarsLanding.Good > 0 ? FString::Printf(TEXT("Landings: %d"), B.MarsLanding.Good) : FString(TEXT("Fly")), true, 380);
 		const int32 Row = RowParam.IsValidIndex(Pick) ? RowParam[Pick] : -1;
+		if (Row == 380)
+		{
+			S.Add(TEXT("#MHLV, the Mars lander"));
+			S.Add(TEXT("The last two and a half kilometres, on engine power."));
+			S.Add(TEXT("The autopilot flies to the green mark. You move the mark, or fly it yourself."));
+			S.Add(TEXT("The heat shield and the parachute are not in the simulator yet."));
+			S.Add(TEXT("Nobody has reached Mars yet. This is the simulator the crew trains with."));
+			S.Add(TEXT(""));
+			S.Add(FString::Printf(TEXT("Attempts %d, safe landings %d"), B.MarsLanding.Tries, B.MarsLanding.Good));
+			if (B.MarsLanding.BestMiss >= 0.f) { S.Add(FString::Printf(TEXT("Closest to the pad: %.1f m"), B.MarsLanding.BestMiss)); }
+		}
 		if (Row >= 360 && Row < 360 + A9Drone::Count)
 		{
 			const A9Drone::FSpec& X = A9Drone::Fleet()[Row - 360];
@@ -764,6 +777,7 @@ void AA9BaseSite::PanelUse()
 			else if (!(B.Industry.Sites[k].Steps & A9Geo::Core)) { B.Industry.Track = B.Industry.Track == k ? -1 : k; Save(true); }
 		}
 		else if (P == 330 && A9Geo::MakeTubes(B)) { Save(true); }
+		else if (P == 380) { OpenMarsLanding(); return; }
 		else if (P >= 360 && P < 360 + A9Drone::Count && Board->Rows[Pick].bEnabled)
 		{
 			if (!A9Drone::Fleet()[P - 360].bMars && B.Drone.Harm[P - 360] > 0.4f) { B.Parts -= 1.f; B.Drone.Harm[P - 360] = 0.f; Save(true); }

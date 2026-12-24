@@ -6,6 +6,7 @@
 #include "Moonbase/A9BaseSite.h"
 #include "CoreMinimal.h"
 #include "Itv/A9ItvOrbit.h"
+#include "Mars/A9MarsLandingSim.h"
 #include "Drone/A9DroneSim.h"
 #include "Moonbase/A9Lab.h"
 #include "Mission/A9Coach.h"
@@ -684,6 +685,8 @@ namespace
 						X.Check(TEXT("gemi sohbeti: uc dil, kadro, hafiza, barisma, yineleme yok"), bShipOk, ShipText);
 						FString DroneText; const bool bDroneOk = A9Drone::Test(DroneText);
 						X.Check(TEXT("drone: Ay iticisi, Mars pervanesi, donus, telsiz, rota"), bDroneOk, DroneText);
+						FString MarsText; const bool bMarsOk = A9MarsLanding::SelfTest(MarsText);
+						X.Check(TEXT("Mars inisi: kilavuz, sapma, yakitsiz dusus, elle alcalma"), bMarsOk, MarsText);
 						FString LabText; const bool bLabOk = A9Lab::SelfTest(LabText);
 						X.Check(TEXT("laboratuvar: birimler, sureler, oksijen, dusme"), bLabOk, LabText);
 						FString LifeText; const bool bLifeOk = AA9ItvOrbit::LifeTest(LifeText);

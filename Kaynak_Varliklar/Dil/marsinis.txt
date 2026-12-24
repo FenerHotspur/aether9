@@ -1,0 +1,35 @@
+W A S D: Move the landing mark|W A S D: Flyt landingsmærket|W A S D: İniş işaretini kaydır
+P: Fly it yourself|P: Flyv den selv|P: Kendin uçur
+SHIFT: Slower descent      CTRL: Faster descent|SHIFT: Langsommere ned      CTRL: Hurtigere ned|SHIFT: Daha yavaş in      CTRL: Daha hızlı in
+SHIFT: More thrust      CTRL: Less thrust|SHIFT: Mere tryk      CTRL: Mindre tryk|SHIFT: Daha çok itki      CTRL: Daha az itki
+Autopilot has the ship|Autopiloten har skibet|Gemi otomatik pilotta
+Outside the training area|Uden for øvelsesområdet|Eğitim alanının dışında
+Landed on Mars|Landet på Mars|Mars'a indin
+Hard landing. The legs are damaged|Hård landing. Benene er beskadiget|Sert iniş. Ayaklar hasarlı
+The ship is lost|Skibet er tabt|Gemi kaybedildi
+E: Leave the simulator|E: Forlad simulatoren|E: Simülatörden çık
+DESCENT|NEDSTIGNING|ALÇALMA
+DRIFT|AFDRIFT|YANA KAYMA
+FROM THE MARK|FRA MÆRKET|İŞARETE UZAKLIK
+FUEL LEFT|BRÆNDSTOF TILBAGE|KALAN YAKIT
+FUEL|BRÆNDSTOF|YAKIT
+THRUST|TRYK|İTKİ
+LOAD|BELASTNING|YÜK
+HELD DESCENT|FASTHOLDT NEDSTIGNING|TUTULAN ALÇALMA
+AUTOPILOT|AUTOPILOT|OTOMATİK PİLOT
+FLIGHT SIMULATOR|FLYSIMULATOR|UÇUŞ SİMÜLATÖRÜ
+SLOPE|HÆLDNING|EĞİM
+NO FUEL|INTET BRÆNDSTOF|YAKIT BİTTİ
+FUEL LOW. LAND NOW|LAVT BRÆNDSTOF. LAND NU|YAKIT AZ. ŞİMDİ İN
+TOO STEEP. MOVE THE MARK|FOR STEJLT. FLYT MÆRKET|ÇOK EĞİMLİ. İŞARETİ KAYDIR
+THE MARK IS OUT OF REACH|MÆRKET ER UDEN FOR RÆKKEVIDDE|İŞARETE YETİŞİLEMİYOR
+The simulator is not ready|Simulatoren er ikke klar|Simülatör hazır değil
+MARS TRAINING|MARS-TRÆNING|MARS EĞİTİMİ
+Land on Mars, flight simulator|Land på Mars, flysimulator|Mars'a iniş, uçuş simülatörü
+Landings: #|Landinger: #|İniş: #
+MHLV, the Mars lander|MHLV, Mars-landeren|MHLV, Mars iniş aracı
+The last two and a half kilometres, on engine power.|De sidste to en halv kilometer på motorkraft.|Son iki buçuk kilometre, motor gücüyle.
+The autopilot flies to the green mark. You move the mark, or fly it yourself.|Autopiloten flyver til det grønne mærke. Du flytter mærket eller flyver selv.|Otomatik pilot yeşil işarete uçar. İşareti sen kaydırırsın ya da kendin uçurursun.
+The heat shield and the parachute are not in the simulator yet.|Varmeskjoldet og faldskærmen er ikke med i simulatoren endnu.|Isı kalkanı ve paraşüt henüz simülatörde yok.
+Attempts #, safe landings #|Forsøg #, sikre landinger #|Deneme #, güvenli iniş #
+Closest to the pad: # m|Tættest på pladsen: # m|Piste en yakın: # m

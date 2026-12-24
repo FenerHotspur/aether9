@@ -87,6 +87,7 @@ public:
 	void OpenOrbit(bool bJoin);
 	/** Keşif aracı: 0 Ay, 1 Mars uçuş benzetimi. */
 	void OpenDrone(int32 Which);
+	void OpenMarsLanding();
 	FA9BaseRecord& Rec() const;
 	void CrewTest(const TArray<FString>& Args);
 	/** Jeoloji denemesi (yalnız test kaydı): durum | tara | git <yer> | lab | hedef <yer>. */
@@ -300,6 +301,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class AA9OpsRoom> Ops;
 	UPROPERTY(Transient) TObjectPtr<class AA9ItvOrbit> Orbit;
 	TWeakObjectPtr<class AA9DroneFlight> Drone;
+	TWeakObjectPtr<class AA9MarsLander> MarsShip;
 	UPROPERTY(Transient) TObjectPtr<class AA9GeoField> Geo;
 	/** Elde karot var ve SCI-02 panelinin önünde mi? */
 	bool AtLab(const FVector& P) const;

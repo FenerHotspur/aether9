@@ -57,6 +57,13 @@ float gec=1.-smoothstep(-.16,.02,s.z);float3 d=v*420.;float3 h=floor(d);float w=
     m=Mat('M_MR_Hortum','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);uv=m.n('TextureCoordinate');o=ortak(m,uv=uv,Zmn=m.n('Time'))
     KD='float y=1.-uv.y;float n=q.b(float3(uv.x*9.+Zmn*1.1,y*7.-Zmn*.55,Zmn*.08)),n2=q.n(float3(uv.x*28.+Zmn*2.6,y*22.-Zmn*1.3,3.));float k=pow(saturate(abs(dot(normalize(nw),normalize(cam-wp)))),1.4);float op=k*smoothstep(.24,.70,n*.8+n2*.25)*smoothstep(0.,.03,y)*(1.-smoothstep(.45,1.,y));'
     m.cik(m.h(GUR+GOK+HAVA+KD+'return lerp(pus*1.25,float3(.62,.42,.27),.45)*lerp(.75,1.05,n)'+PE+';',**o),'MP_EMISSIVE_COLOR');m.cik(m.h(GUR+KD+'return op*.42;',M1,uv=uv,Zmn=o['Zmn'],nw=o['nw'],cam=o['cam'],wp=o['wp']),'MP_OPACITY');m.bit()
+@adim('Inis tozu')
+def _():
+    # Yüzü kameraya dönük kart: örnek başına tohum ve saydamlık. Renk havadaki tozla aynı pus işlevinden gelir.
+    m=Mat('M_MR_Toz','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);m.m.set_editor_property('used_with_instanced_static_meshes',True)
+    uv=m.n('TextureCoordinate');D=[m.n('PerInstanceCustomData',data_index=i) for i in range(2)];S=m.sp('Saat',0);o=ortak(m,uv=uv,sd=D[0],Saat=S)
+    KD='float2 c=(uv-.5)*2.;float r=length(c);float nz=q.b(float3(uv*2.2,sd*37.+Saat*.12)),n2=q.b(float3(uv*6.+sd*11.,Saat*.25+sd*5.));float a=saturate((1.-r)*1.5)*smoothstep(.22,.66,nz*.72+n2*.36-r*.10);'
+    m.cik(m.h(GUR+GOK+HAVA+KD+'return lerp(pus*1.15,float3(.60,.43,.30),.5)*lerp(.72,1.08,nz)'+PE+';',**o),'MP_EMISSIVE_COLOR');m.cik(m.h(GUR+KD+'return saturate(a*al)*saturate(length(cam-wp)/600.-.4);',M1,uv=uv,sd=D[0],al=D[1],Saat=S,cam=o['cam'],wp=o['wp']),'MP_OPACITY');m.bit()
 @adim('Drone kamerasi')
 def _():
     m=Mat('M_DR_Kamera','Materials',material_domain=unreal.MaterialDomain.MD_POST_PROCESS,blendable_location=unreal.BlendableLocation.BL_SCENE_COLOR_AFTER_TONEMAPPING);I=unreal.SceneTextureId;st=lambda k:(m.n('SceneTexture',scene_texture_id=k),'Color')

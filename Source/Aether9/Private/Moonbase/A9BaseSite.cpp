@@ -27,6 +27,7 @@
 #include "Industry/A9GeoField.h"
 #include "Itv/A9ItvOrbit.h"
 #include "Drone/A9DroneFlight.h"
+#include "Mars/A9MarsLander.h"
 #include "Health/A9GymRoom.h"
 #include "Industry/A9Geology.h"
 #include "InputCoreTypes.h"
@@ -784,7 +785,7 @@ bool AA9BaseSite::IsOnFloor(const FVector& P) const
 	return false;
 }
 
-bool AA9BaseSite::IsSeated() const { return (Lounge && Lounge->IsSeated()) || (Ops && Ops->IsInside()) || (IsValid(Orbit) && Orbit->IsOpen()) || Gym.IsValid() || (Drone.IsValid() && Drone->IsOpen()); }
+bool AA9BaseSite::IsSeated() const { return (Lounge && Lounge->IsSeated()) || (Ops && Ops->IsInside()) || (IsValid(Orbit) && Orbit->IsOpen()) || Gym.IsValid() || (Drone.IsValid() && Drone->IsOpen()) || (MarsShip.IsValid() && MarsShip->IsOpen()); }
 
 void AA9BaseSite::OpenDrone(int32 Which)
 {
@@ -797,6 +798,15 @@ void AA9BaseSite::OpenDrone(int32 Which)
 	At.Z = GroundZ(At);
 	Drone = AA9DroneFlight::Open(GetWorld(), Which, At);
 	if (!Drone.IsValid()) { Tell(TEXT("The drone is not ready"), 5.f); }
+}
+
+void AA9BaseSite::OpenMarsLanding()
+{
+	if (IsSeated()) { return; }
+	if (bResting) { SetResting(false); }
+	OpenPanel(EPanel::Closed);
+	MarsShip = AA9MarsLander::Open(GetWorld());
+	if (!MarsShip.IsValid()) { Tell(TEXT("The simulator is not ready"), 5.f); }
 }
 
 bool AA9BaseSite::AtGym(const FVector& P) const
