@@ -507,7 +507,6 @@ void UA9ShipTalkSubsystem::Call(const FString& Id)
 	Queue.Reset();
 	bWaiting = false;
 	Crew = A9ShipTalk::Aboard();
-	Crew.RemoveAll([](const A9ShipTalk::FPerson& X) { return A9ShipTalk::Asleep().Contains(X.Id); });
 	FRandomStream R(FMath::Rand());
 	A9ShipTalk::FPick P;
 	P.Scene = S;
@@ -630,6 +629,7 @@ void UA9ShipTalkSubsystem::Tick(float DeltaTime)
 	if (Radio && Radio->IsSpeaking()) { LineLeft = FMath::Max(LineLeft, 0.8f); return; }
 	if (!Now.Scene)
 	{
+		if (bAlarm) { Gap = FMath::Max(Gap, 14.f); return; }      // alarmda havadan sudan konuşulmaz
 		Gap -= Dt;
 		if (Gap > 0.f) { return; }
 		Crew = A9ShipTalk::Aboard();

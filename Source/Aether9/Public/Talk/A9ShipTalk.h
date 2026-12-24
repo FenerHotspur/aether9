@@ -64,6 +64,7 @@ public:
 	void Answer(int32 InChoice);
 	/** Olay konuşması: süren sohbeti keser (yer "alarm", ship_3.txt). Kadro eksikse sessiz kalır. */
 	void Call(const FString& Id);
+	void SetAlarm(bool bOn) { bAlarm = bOn; }
 	bool IsTalking() const { return Now.Scene != nullptr; }
 	/** Şu an konuşan (A9ShipTalk::FPerson::Id) ya da -1; ağız: açıklık ve yayılma, 0-1 (sesin kendisinden). */
 	int32 Speaker() const { return SpeakLeft > 0.f ? SpeakerId : -1; }
@@ -89,7 +90,7 @@ private:
 	FString Where, Scene;
 	int32 Told = 0;
 	uint8 Choice = 0;
-	bool bWaiting = false, bAsked = false;
+	bool bWaiting = false, bAsked = false, bAlarm = false;
 	int32 SpeakerId = -1;
 	float SpeakLeft = 0.f, SpeakAt = 0.f;
 	TArray<FVector2f> Shape;      // saniyede 30: ses gücü ve tiz payı

@@ -135,6 +135,7 @@ void AA9ItvOrbit::TickFire(float Dt)
 	InsideFor += Dt;
 	StageFor += Dt;
 	const uint8 Was = I.FanStage;
+	if (UA9ShipTalkSubsystem* L = GetWorld()->GetSubsystem<UA9ShipTalkSubsystem>()) { L->SetAlarm(Was == Smoking || Was == Burning); }
 	if (I.FanStage == Fine && InsideFor > 25.f && !InQuarters() && Passing == 0 && B.Hours - I.FanSince > FanLife)
 	{
 		I.FanStage = Smoking;
