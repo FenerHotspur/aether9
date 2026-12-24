@@ -50,7 +50,7 @@ def govde():
     # 2048 px = çevre (birinci kademede 33,7 m) x 42 m
     dx,dy,no=levha(12,14,.5);ton=R.uniform(0,1,168)[no];buyuk=fbm(600);orta=fbm(120);ince=fbm(18);ip=fbm(900,1.,26.);ip2=fbm(60,1.,22.)
     halka=np.exp(-dy/3.)*ss(-.3,1.6,orta+.6*ince)
-    ak=cek(halka*ss(.3,1.8,ip2),150.,.8)*.05+cek(g((R.random((N,N))<.00007).astype(np.float32),(22,2.0))*150,120.,1.1)*.45
+    ak=cek(halka*ss(.3,1.8,ip2),150.,.8)*.05+cek(g((R.random((N,N))<.00007).astype(np.float32),(22,1.3))*150,120.,1.1)*.075
     akinti=np.clip(ak*.8+ss(.4,2.4,ip*.8+ip2*.5+buyuk*.35)*.55,0,1)
     kop=ss(2.55,2.65,orta*.55+ince*.80+.25*buyuk+1.0*np.exp(-np.minimum(dx,dy)/3.))
     surt=np.zeros((N,N),np.float32)
