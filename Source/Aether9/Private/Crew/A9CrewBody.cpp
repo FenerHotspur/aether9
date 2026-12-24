@@ -338,6 +338,9 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 				HandTo = FMath::Lerp(HandTo, Qh.RotateVector(G0.GetSafeNormal()), Tw0).GetSafeNormal();
 				PalmTo = FMath::Lerp(PalmTo, Qh.RotateVector(Pw), Tw0 * (1.0 - Now.Use[k]));
 				Hinge = FMath::Lerp(Hinge, Qu.RotateVector(H0), Tw0);
+				// Tulumun kalınlığı: ayakta inen kol kalçaya girmesin diye biraz açılır.
+				const double Clear = Tw0 * Now.Stand * FMath::Clamp(-UpperTo.Z * 1.6 - 0.6, 0.0, 1.0);
+				UpperTo = (UpperTo + Side * 0.15 * Clear).GetSafeNormal(); LowerTo = (LowerTo + Side * 0.10 * Clear + Front * 0.06 * Clear).GetSafeNormal(); HandTo = (HandTo + Side * 0.05 * Clear + Front * 0.05 * Clear).GetSafeNormal();
 			}
 			if (Now.Use[k] > 0.02f)
 			{
