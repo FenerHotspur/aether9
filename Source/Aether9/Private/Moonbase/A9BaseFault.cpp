@@ -254,6 +254,10 @@ void AA9BaseSite::TickGauges(float Dt)
 		Part_(TEXT("Is_Cikis"))->SetWorldTransform(FTransform(FVector(444.0, 0.0, 291.0)) * Place(H));
 		Part_(TEXT("Is_Basinc"))->SetWorldTransform(FTransform(FRotator(0.0, -20.0, 0.0), FVector(421.0, -153.0, 196.0)) * Place(H));
 		Part_(TEXT("Is_Duman"))->SetWorldTransform(FTransform(FRotator(0.0, 19.0, 0.0), FVector(423.0, 146.0, 196.0)) * Place(H));
+		// Acil durum kartları (Tools/a9_alet13_doku.py): yazılan adımlar oyunun gerçek adımlarıdır.
+		Part_(TEXT("Kart2"))->SetWorldTransform(FTransform(FRotator(0.0, -20.0, 0.0), FVector(421.5, -153.0, 146.0)) * Place(H));
+		Part_(TEXT("Kart3"))->SetWorldTransform(FTransform(FRotator(0.0, -24.5, 0.0), FVector(408.0, -186.0, 146.0)) * Place(H));
+		Part_(TEXT("Kart4"))->SetWorldTransform(FTransform(FRotator(0.0, 24.5, 0.0), FVector(408.0, 186.0, 146.0)) * Place(H));
 		Part_(TEXT("Tup9"))->SetWorldTransform(FTransform(FRotator(0.0, 19.0, 0.0), FVector(415.0, 143.0, 92.0)) * Place(H));
 	}
 	// Ölçekler Tools/a9_alet8_doku.py ile aynıdır.
