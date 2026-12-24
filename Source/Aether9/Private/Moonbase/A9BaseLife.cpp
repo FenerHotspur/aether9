@@ -230,7 +230,7 @@ void AA9BaseSite::TickHome(float Dt)
 	const double Door = A9Base::Buildings()[Hab].DoorM * 100.0, Mid = Door - Tunnel * 0.5;
 	const FVector You = Local(Hab, Who->GetActorLocation());
 	const bool bYouIn = You.X < Door - Tunnel && FVector2D(You).Size() < 620.0, bYouLock = You.X >= Door - Tunnel - 40.0 && You.X < Door + 60.0 && FMath::Abs(You.Y) < 130.0;
-	const bool bWatched = FVector2D(You).Size() < 4500.0 || CVarHomeBody.GetValueOnGameThread() == 2;
+	const bool bWatched = (!bResting && !bFlying && FVector2D(You).Size() < 4500.0) || CVarHomeBody.GetValueOnGameThread() == 2;
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	const FVector Eyes = PC && PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraLocation() : Who->GetActorLocation();
 	const FVector Step = T.TransformPosition(FVector(Door + 215.0, 0.0, 0.0)), Inside = T.TransformPosition(FVector(Mid, 0.0, Deck0));
