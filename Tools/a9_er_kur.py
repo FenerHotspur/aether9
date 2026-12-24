@@ -129,7 +129,7 @@ float3 col=st*st*.8*(1.-skyT)+sky*skyT;
 if(!hit){
  if(d.z<0.){float p=max(-disc/(2.*R),0.);float w=smoothstep(12.,70.,h);
   float3 tn=normalize(float3(0,0,R+h)-d*b);float ts=dot(tn,sun);float gu=lerp(1.,smoothstep(-.12,.10,ts),smoothstep(110.,190.,h));float3 al=lerp(float3(1.,1.,1.),lerp(float3(1.5,.52,.16),float3(1.,1.,1.),smoothstep(-.05,.22,ts)),smoothstep(110.,190.,h));
-  col+=w*gu*(exp(-p/15.)*float3(.16,.38,.95)*.9+exp(-p/4.)*float3(.6,.72,.8)*.55*al+exp(-p/38.)*float3(.03,.10,.42)*.35);
+  col+=w*gu*(exp(-p/15.)*float3(.16,.38,.95)*.9+exp(-p/4.)*float3(.6,.72,.8)*.55*al+exp(-p/38.)*float3(.03,.13,.62)*lerp(.35,.55,smoothstep(110.,190.,h)));
   col+=smoothstep(110.,190.,h)*(1.-gu)*exp(-pow((p-92.)/6.,2.))*float3(.30,1.,.42)*.018;}   // gece: 92 km'de yeşilimsi hava parıltısı
  if(inside<.5) col+=(smoothstep(.99990,.99997,sd)*14.+pow(sd,1500.)*2.+pow(sd,90.)*.18)*float3(1.,.93,.82);
  if(h<8.8&&d.z>0.){float t=(9.-h)/max(d.z,.04);float4 q=KAR((d.xy*t+float2(RangeKm.x,3.))/70.,clamp(log2(t/20.),0.,6.));col=lerp(col,float3(.86,.88,.90),smoothstep(.45,.95,q.g)*.42*exp(-t/70.));}
@@ -182,8 +182,9 @@ if(!hit){
    float de=smoothstep(.0,.05,v.b-v.r)*(1.-bu);float gn=smoothstep(-.07,.20,ns);float3 gr=lerp(float3(1.25,.46,.17),float3(1.,.98,.95),smoothstep(-.02,.30,ns));
    float3 Hn=normalize(sun-d);float ch=max(dot(n,Hn),.05);float ta=(1.-ch*ch)/(ch*ch);float ru=.020+.016*f.vn(float3(K/140.,8.));float gl=exp(-ta/ru)/(ch*ch*ch*ch)*(.02+.98*pow(1.-saturate(dot(-d,Hn)),5.))*.9;
    float li=Gece.SampleLevel(GeceSampler,float2(frac(ax/40030.),vu.y),clamp(log2(fp/4.9),0.,6.)).r;
-   float3 vv=v*1.32*gr*gn*(.34+.78*saturate(ns*1.25))+gr*gl*de*gn+float3(1.,.70,.36)*pow(li,1.5)*1.25*(1.-smoothstep(-.10,.05,ns))*(1.-bu*.75)+float3(.010,.014,.024)*t*(1.-gn);
-   s=lerp(s,vv,vi);hk=lerp(hk,float3(.20,.44,.95)*gr*gn,vi);hi=lerp(hi,.035+.78*exp(-gz*7.5),vi);
+   v=lerp(v,dot(v,float3(.30,.55,.15))*float3(1.15,1.18,1.22),bu*.75);v+=float3(.0,.020,.075)*de*(1.-saturate(t*4.));      // bembeyaz bulut, derin mavi deniz
+   float3 vv=v*1.36*gr*gn*(.34+.78*saturate(ns*1.25))+gr*gl*de*gn+float3(1.,.70,.36)*pow(li,1.5)*1.25*(1.-smoothstep(-.10,.05,ns))*(1.-bu*.75)+float3(.010,.014,.024)*t*(1.-gn);
+   s=lerp(s,vv,vi);hk=lerp(hk,float3(.13,.42,1.12)*gr*gn,vi);hi=lerp(hi,.045+.90*exp(-gz*5.6),vi);
   }}
  s=lerp(s,hk,lerp(lo,hi,k));
  col=s;
