@@ -32,3 +32,10 @@ The owner's rule of 23 December 2026: evidence, model, simplifications, limits, 
 | Earth from the station | NASA Worldview, Suomi NPP VIIRS true colour, 20 March 2021, and Black Marble | real picture under the orbit, light and clouds shaded in the material | one still day; one straight strip; a seam near the date line | seen in the game, 24 December | simplified |
 
 Every row marked wrong or decorative is work, not a feature.
+
+### Mission tablet and soil at the Moon base (2026-12-24)
+| System | Reference | Model | Simplification | Tests |
+|---|---|---|---|---|
+| Mission tablet | The Apollo DSKY used a green electroluminescent panel. The flat plasma panel was invented in 1964 at the University of Illinois (Bitzer, Slottow, Willson). | A hand-held box with a one-colour dotted panel. The SHIP page reads the same component as the cockpit gauges. | A panel of this size with free text did not exist in 1969: alternate history. Real crews carried a paper flight plan. | See DURUM.md |
+| Soil banks and spoil hills | Regolith cover is a studied protection against radiation and small meteoroids. | Slope 33 degrees, inside the range measured on lunar soil. The bank starts at the printed wall and meets the measured ground. | No settling, no slides, no change over time. Shielding value is not calculated from the bank. | See DURUM.md |
+

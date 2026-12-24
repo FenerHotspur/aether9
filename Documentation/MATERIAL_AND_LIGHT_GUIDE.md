@@ -67,3 +67,11 @@ All eight are wanted. A line is marked done only after it has run in the game.
 | 8 | Marks have a cause | Floor worn between hatch and desk in OPS-01, line on the landing leg | Boot dust at airlocks | First two done. The landing leg is not tested |
 
 A gauge, lever or lamp that a player can read must show a real value. The painted propellant panel on Meridian broke this rule and is being replaced with moving parts.
+
+## The owner's taste: check before showing anything (2026-12-24)
+Every new room, vehicle, prop, screen or sign passes these five questions first.
+1. **Is it worn?** Cracked, scratched, patched, dusty or folded, with a cause for each mark. Nothing looks new.
+2. **Is it free of words on the screen?** During play there are only signs and keys (`a9.EkranYazi 0`). Words live on objects: the mission tablet, a label, a letter.
+3. **Could it exist in its year?** Name the real technology behind it. If it is earlier or smaller than in history, say that it is alternate history.
+4. **Is the colour quiet?** Few colours, pale and close to white, period paint. No neon.
+5. **Does it belong to someone?** No empty or generic place: each thing shows who used it and for what.
