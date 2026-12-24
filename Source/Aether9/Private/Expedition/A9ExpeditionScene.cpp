@@ -255,8 +255,8 @@ void AA9ExpeditionController::BuildStage()
 	if (!Fire) { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK VARLIK: M_EX_AlevHacim")); }
 	Flame = AddMesh(TEXT("/Engine/BasicShapes/Cube"), Stack, FTransform::Identity, false);
 	Plume = AddMesh(TEXT("/Engine/BasicShapes/Cube"), Stack, FTransform::Identity, false);
-	FlameMID = Flame->CreateDynamicMaterialInstance(0, Fire);
-	PlumeMID = Plume->CreateDynamicMaterialInstance(0, Fire);
+	FlameMID = Fire ? Flame->CreateDynamicMaterialInstance(0, Fire) : nullptr;      // malzeme yoksa kutu gösterilmez
+	PlumeMID = Fire ? Plume->CreateDynamicMaterialInstance(0, Fire) : nullptr;
 	Flame->SetVisibility(false);
 	Plume->SetVisibility(false);
 	Stack->SetWorldLocation(Stage);
@@ -528,8 +528,8 @@ void AA9ExpeditionController::TickScene(float Dt)
 		const bool bFirst = Phase <= EA9ExPhase::Ascent && Sim.Stage == 0;
 		const float Power = static_cast<float>(Phase == EA9ExPhase::LunarAscent ? Lunar.Throttle : (Phase == EA9ExPhase::Docking ? 0.0 : Sim.Throttle));
 		const float Flick = 0.94f + 0.06f * FMath::PerlinNoise1D(Clock * 23.f);
-		Flame->SetVisibility(bFirst && Power > 0.02f);
-		Plume->SetVisibility(!bFirst && Power > 0.02f);
+		Flame->SetVisibility(FlameMID && bFirst && Power > 0.02f);
+		Plume->SetVisibility(PlumeMID && !bFirst && Power > 0.02f);
 		if (bFirst)
 		{
 			const double Thin = FMath::Clamp(Sim.EarthAltitude() / 45000.0, 0.0, 1.0);   // ince havada alev genişler
@@ -604,7 +604,7 @@ void AA9ExpeditionController::TickScene(float Dt)
 			}
 			UE_LOG(LogA9Expedition, Display, TEXT("[A9] Kademe ayrımı: yüzeyde kalan parça %d, gizlenen gövde aktörü %d"), LeftBehind.Num(), HiddenHull.Num());
 		}
-		Plume->SetVisibility(Lunar.Throttle > 0.0);
+		Plume->SetVisibility(PlumeMID && Lunar.Throttle > 0.0);
 		const FVector Box = SetFire(PlumeMID, 0.5, 14.0, 1.0, 1.f, 0.45f);
 		Plume->SetWorldLocationAndRotation(Craft->GetActorTransform().TransformPosition(CraftHome.InverseTransformPosition(HullBase)) + Craft->GetActorQuat().GetUpVector() * (250.0 - Box.Z * 50.0), Craft->GetActorQuat());
 		Plume->SetWorldScale3D(Box);

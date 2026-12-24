@@ -1,0 +1,9 @@
+Sahibin yönergesi, 24 Aralık 2026 23:39 (özet; "9. HALF-LIFE: ALYX — WORLD-CLASS AUDIO REVOLUTION")
+A 3D uzamsal ses: konum, uzaklık, kulaklık, engel (kokpit duvarı, kapı, arazi), oda yankısı.
+B Gemi: röle, şalter, fan, oksijen devresi, bilgisayar, motor titreşimi, RCS, gövde gıcırtısı, öncelikli alarmlar.
+C Gezegen: Ay dışında neredeyse sessizlik (elbise ve gövdeden titreşim), Mars rüzgârı, Dünya yağmur ve gök gürültüsü; iç mekân dışarıyı yalıtır. "Never use conventional outdoor wind sounds on the airless lunar surface."
+D Devingen sistem: yere ve harekete göre değişim, oda başına yankı, yumuşak geçiş, uyarlanan müzik, tekrarı kıran çeşitleme, telsiz süzgeci.
+E Her fiziksel etkileşim inandırıcı duyulur.
+F Sinema sesi: brifing, kalkış, iniş, olay, keşif, başarı, başarısızlık. "Music must never overpower important environmental or communication audio."
+G MetaSounds, Audio Modulation, attenuation, submix, convolution reverb. RX 560X ve Series S bütçesi. "Use original or properly licensed free audio resources. No paid subscriptions or APIs."
+Ölçüt: "Every sound must have a physical explanation, spatial location and believable acoustic behavior." "Do not settle for generic game sound effects."
