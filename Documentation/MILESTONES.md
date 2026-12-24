@@ -1,5 +1,9 @@
 # Milestones
 
+> **Owner's rule, 25 December 2026.** "This game will never be called finished; this game, like No Man's Sky, will be developed until I die. Even after I die." (Alpis Bayram)
+>
+> In practice: a milestone can be done, a version can be released, the game itself is never marked finished. Notes, tools and sources are kept so that somebody else can continue the work.
+
 One entry for each milestone: what changed, which files, tests, performance, remaining issues, next. Only what was measured or seen is stated. Source directive: `gorev_aaa_2026-12-24.txt`. The approved menus are not changed (owner, 24 December 2026, 19:11).
 
 ## Known deficiencies, measured (packaged v33, RX 560X, 1920x1080)
