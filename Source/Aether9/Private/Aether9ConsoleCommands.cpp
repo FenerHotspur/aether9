@@ -214,13 +214,27 @@ namespace
 		int32 Unfocused = 0;
 		FIntPoint Size = FIntPoint::ZeroValue;
 		int32 Resized = 0;
+		/** Uzun kareler: ne zaman, kimin yüzünden. */
+		struct FLong { float At, Ms, Game, Draw, Gpu; bool bGc; };
+		TArray<FLong> Longs;
+		int32 GcSeen = 0;
 		FTSTicker::FDelegateHandle Handle;
 	};
 	TSharedPtr<FA9Bench> GBench;
 
+	/** Çöp toplama sayacı: takılmanın bilinen bir nedeni. */
+	int32 GcCount()
+	{
+		static int32 N = 0;
+		static bool bOn = false;
+		if (!bOn) { bOn = true; FCoreUObjectDelegates::GetPostGarbageCollect().AddLambda([]() { ++N; }); }
+		return N;
+	}
+
 	bool BenchTick(float Dt)
 	{
 		FA9Bench& B = *GBench;
+		const int32 Gc = GcCount();
 		B.T += Dt;
 		if (B.T < B.Warmup)
 		{
@@ -237,6 +251,8 @@ namespace
 			B.GameMs += FPlatformTime::ToMilliseconds(GGameThreadTime);
 			B.DrawMs += FPlatformTime::ToMilliseconds(GRenderThreadTime);
 			B.RhiMs += FPlatformTime::ToMilliseconds(GRHIThreadTime);
+			if (B.FrameMs.Last() > 28.f) { B.Longs.Add({ B.T - B.Warmup, B.FrameMs.Last(), static_cast<float>(FPlatformTime::ToMilliseconds(GGameThreadTime)), static_cast<float>(FPlatformTime::ToMilliseconds(GRenderThreadTime)), B.GpuMs.Last(), Gc != B.GcSeen }); }
+			B.GcSeen = Gc;
 			return true;
 		}
 		TArray<float> S = B.FrameMs; S.Sort();
@@ -275,6 +291,13 @@ namespace
 			}
 			Out += FString::Printf(TEXT("kare düzeni: %%95 %.1f ms | %%99 %.1f ms | en uzun %.1f ms | 50 ms üstü %d kare | komşu fark %.2f ms\n"),
 				S[FMath::Clamp(FMath::FloorToInt(N * 0.95f), 0, N - 1)], S[P99], S.Last(), Long, Jitter / FMath::Max(N - 1, 1));
+		}
+		if (B.Longs.Num())
+		{
+			B.Longs.Sort([](const FA9Bench::FLong& X, const FA9Bench::FLong& Y) { return X.Ms > Y.Ms; });
+			Out += FString::Printf(TEXT("28 ms üstü %d kare; en uzunlar (sn: ms = oyun/çizim/GPU):"), B.Longs.Num());
+			for (int32 i = 0; i < FMath::Min(6, B.Longs.Num()); ++i) { const FA9Bench::FLong& L = B.Longs[i]; Out += FString::Printf(TEXT("  %.1f: %.0f = %.0f/%.0f/%.0f%s"), L.At, L.Ms, L.Game, L.Draw, L.Gpu, L.bGc ? TEXT(" çöp") : TEXT("")); }
+			Out += TEXT("\n");
 		}
 		if (B.Unfocused > 0 || B.Resized > 0) { Out += FString::Printf(TEXT("GEÇERSİZ OLABİLİR: %d kare odaksız, %d kez pencere boyutu değişti\n"), B.Unfocused, B.Resized); }
 		Out += FString::Printf(TEXT("oyun iş parçacığı %.2f ms | çizim iş parçacığı %.2f ms | RHI %.2f ms\n"), B.GameMs / N, B.DrawMs / N, B.RhiMs / N);
