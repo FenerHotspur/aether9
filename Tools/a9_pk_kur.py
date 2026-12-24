@@ -13,24 +13,35 @@ def _():
         t=iceri(K+'Doku/T_A9_PK_%s.png'%n,'Textures','T_A9_PK_'+n);a=unreal.TextureAddress.TA_WRAP if w else unreal.TextureAddress.TA_CLAMP
         for q,v in dict(srgb=s,compression_settings=c,max_texture_size=b,address_x=a,address_y=a).items(): t.set_editor_property(q,v)
         eal.save_loaded_asset(t);T[n]=t
-# Isık: her örneğin altı yönlü pişmiş rengi özel ilkel verisinde (0-17), 18: lamba gücü 0-1, 19: durum (0 kapalı 1 çalışıyor 2 dikkat 3 arıza), 20: çalışma evresi
+exec(open(P+'Tools/a9_yuzey_kur.py',encoding='utf-8').read())
+# Isık: her örneğin altı yönlü pişmiş rengi özel ilkel verisinde (0-17), 18: lamba gücü 0-1, 19: durum (0 kapalı 1 çalışıyor 2 dikkat 3 arıza), 20: çalışma evresi, 21-23: odanın başlangıç noktası, 24: yansıma gücü
 ISIK='''float3 n=normalize(nw);float3 n2=n*n;float3 g=n2.x*(n.x>0.?px:nx)+n2.y*(n.y>0.?py:ny)+n2.z*(n.z>0.?pz:nz);g*=lerp(.06,1.,guc);'''
 def cpd(m,i,v): e=m.vp('CPD%d'%i,v);e.set_editor_property('use_custom_primitive_data',True);e.set_editor_property('primitive_data_index',i);return e
 def cps(m,i,v): e=m.sp('CPDs%d'%i,v);e.set_editor_property('use_custom_primitive_data',True);e.set_editor_property('primitive_data_index',i);return e
 def isik(m): return dict(px=cpd(m,0,(.35,.33,.30)),nx=cpd(m,3,(.35,.33,.30)),py=cpd(m,6,(.35,.33,.30)),ny=cpd(m,9,(.35,.33,.30)),pz=cpd(m,12,(.55,.52,.46)),nz=cpd(m,15,(.12,.11,.10)),guc=cps(m,18,1.),nw=m.n('PixelNormalWS'))
 @adim('Ana malzemeler')
 def _():
+    yuzey_doku('fircali_aluminyum');yuzey_doku('eski_boya')
+    PN=iceri(P+'Kaynak_Varliklar/Atolye/Doku/T_A9_WR_Yansima.png','Room','T_A9_WR_Yansima')
+    for q,v in dict(srgb=False,compression_settings=TC.TC_BC7,max_texture_size=2048,mip_gen_settings=unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): PN.set_editor_property(q,v)
+    eal.save_loaded_asset(PN);T['Yansima']=PN;MSK=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS;NRM=unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL
     for ad,boru in(('M_A9_Trim_Metal',0),('M_A9_Pipe_ColorCoded',1)):
-        m=Mat(ad,KL);uv=m.n('TextureCoordinate');a=m.n('TextureSample',texture=T['Atlas']);lp=m.n('LocalPosition');vn=m.n('VertexNormalWS')
-        ao=m.n('TextureCoordinate',coordinate_index=1);W=m.n('TextureObjectParameter',parameter_name='Yipranma',texture=T['Yipranma_ORM'],sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
-        # aşınma: üç yüzlü izdüşüm; R kir, G çizik/pürüz, B boya kalkması
-        UC='float3 b=abs(normalize(nw));b=pow(b,4.);b/=dot(b,1.);float3 w=W.Sample(WSampler,lp.yz/90.).rgb*b.x+W.Sample(WSampler,lp.xz/90.).rgb*b.y+W.Sample(WSampler,lp.xy/90.).rgb*b.z;return w;'
-        w=m.h(UC,lp=lp,nw=vn,W=W);As=m.sp('Asinma',.55);Kir=m.sp('Kir',.5);Tn=m.vp('CagRengi',(1.,1.,1.))
-        c=m.h('float al=ca;float met=al<.5?1.:0.;float k=saturate((w.b-(1.-Asinma*.55))*6.)*(1.-met);float3 r=c*lerp(1.,Tn,1.-met);r=lerp(r,float3(.36,.35,.33),k);r*=1.-Kir*.45*w.r;return r;',c=a,ca=(a,'A'),w=w,Asinma=As,Kir=Kir,Tn=Tn)
-        m.cik(c,'MP_BASE_COLOR');m.cik(m.h('float met=al<.5?1.:0.;return max(met,saturate((w.b-(1.-Asinma*.55))*6.))*.9;',M1,al=(a,'A'),w=w,Asinma=As),'MP_METALLIC')
-        m.cik(m.h('float r=al<.5?.2+al*.8:(al-.5)*2.;return saturate(r+(w.g-.5)*.28+w.r*Kir*.12);',M1,al=(a,'A'),w=w,Kir=Kir),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.42),'MP_SPECULAR')
-        m.cik(m.h('return ao.x;',M1,ao=ao),'MP_AMBIENT_OCCLUSION')
-        m.cik(m.h(ISIK+'return c*g*1.6*lerp(.35,1.,ao.x)'+PE+';',c=c,ao=ao,**isik(m)),'MP_EMISSIVE_COLOR');m.bit()
+        m=Mat(ad,KL,tangent_space_normal=False);a=m.n('TextureSample',texture=T['Atlas']);lp=m.n('LocalPosition');vn=m.n('VertexNormalWS');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');ao=m.n('TextureCoordinate',coordinate_index=1)
+        # aşınma: R kir, G çizik/pürüz, B boya kalkması; büyük ve küçük ölçek. UV1: u kapanma, v 0 = pahlı kenar
+        w=ornek(m,T['Yipranma_ORM'],'90.',lp,vn,lin=MSK);w2=ornek(m,T['Yipranma_ORM'],'26.',lp,vn,lin=MSK,kay='11.');nm=ornek(m,T['Yipranma_N'],'90.',lp,vn,lin=NRM);nm2=ornek(m,T['Yipranma_N'],'26.',lp,vn,lin=NRM,kay='11.')
+        # sahibin yüzeyleri: BOYA -> eski boya, CELIK/FIRCA/ALU -> fırçalı alüminyum. sec: x boya, y metal
+        ac=ornek(m,T['fircali_aluminyumC'],'96.',lp,vn,lin=False);an=ornek(m,T['fircali_aluminyumN'],'96.',lp,vn,lin=True);bc=ornek(m,T['eski_boyaC'],'104.',lp,vn,lin=False,kay='37.');bn=ornek(m,T['eski_boyaN'],'104.',lp,vn,lin=True,kay='37.')
+        sec=m.h('float2 i=floor(u*32.);return float3(i.x==0.&&i.y==0.?1.:0.,i.y==0.&&i.x>2.5&&i.x<5.5?1.:0.,0.);',u=m.n('TextureCoordinate'))
+        yn=m.h('return s.x>.5?b:s.y>.5?a:float4(.5,.5,1.,1.);',unreal.CustomMaterialOutputType.CMOT_FLOAT4,s=sec,a=an,b=bn)
+        n2=normal(m,vn,a=(nm,.45),b=(nm2,.30),e=(yn,.8));m.cik(n2,'MP_NORMAL')
+        As=m.sp('Asinma',.55);Kir=m.sp('Kir',.5);Tn=m.vp('CagRengi',(1.,1.,1.))
+        k=m.h('float kn=(1.-ao.y)*smoothstep(.40,.62,w2.g+(w.g-.5)*.9)*(.35+Asinma);float ch=saturate((w.b-(1.-Asinma*.55))*6.)+saturate((w2.b-(1.-Asinma*.40))*6.)*.7;float kr=saturate((.80-ao.x)*1.7)*(.45+w.g)*Kir*1.5+(1.-saturate(w.r*1.12))*Kir*1.6;return float3(saturate(max(kn,ch)),saturate(kr),w2.g);',ao=ao,w=w,w2=w2,Asinma=As,Kir=Kir)      # x çıplak metal, y kir, z ince pürüz
+        c=m.h('float met=al<.5?1.:0.;float3 r=s.x>.5?b.rgb*float3(.72,.715,.70):s.y>.5?c*d.rgb*1.75:c;r*=lerp(1.,Tn,1.-met);r*=.94+.12*k.z;r=lerp(r,float3(.40,.39,.37),k.x*(1.-met));return lerp(r,float3(.085,.068,.048),k.y*.72);',c=a,al=(a,'A'),k=k,Tn=Tn,s=sec,b=bc,d=ac)
+        me=m.h('float met=al<.5?1.:0.;return max(met,k.x)*(1.-k.y*.8)*.95;',M1,al=(a,'A'),k=k);ro=m.h('float r=al<.5?.2+al*.8:(al-.5)*2.;r=s.x>.5?b.a:s.y>.5?(r+d.a)*.5:r;r=lerp(r,.38,k.x*.8);return clamp(r+(k.z-.5)*.45+k.y*.35,.12,1.);',M1,al=(a,'A'),k=k,s=sec,b=bc,d=ac)
+        m.cik(c,'MP_BASE_COLOR');m.cik(me,'MP_METALLIC');m.cik(ro,'MP_ROUGHNESS');m.cik(m.n('Constant',r=.42),'MP_SPECULAR');m.cik(m.h('return ao.x;',M1,ao=ao),'MP_AMBIENT_OCCLUSION')
+        x=isik(m);x['nw']=n2;om=m.h('return wp-cam;',wp=wp,cam=cam)
+        yp=m.h('return wp-org;',wp=wp,org=cpd(m,21,(0.,0.,0.)))
+        m.cik(m.h(RR+ISIK+'float3 v=normalize(om);float3 rf=reflect(v,n);float nv=saturate(abs(dot(v,n)));float2 e=rr.ab(ro,nv);float3 f0=lerp(.04,c,me);float so=saturate(ao.x*1.25);float3 yn=rr.s(P,PSampler,yp,rf,ro)*lerp(.06,1.,guc)*yg;float3 gd=g*1.6*lerp(.30,1.,ao.x);return (c*gd*(1.-me*.92*yg)+yn*(f0*e.x+e.y)*so)'+PE+';',c=c,ao=ao,me=me,ro=ro,om=om,yp=yp,yg=cps(m,24,0.),P=m.n('TextureObject',texture=PN,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),**x),'MP_EMISSIVE_COLOR');m.bit()
     # ekran ve durum lambaları: renk tek başına bilgi taşımaz; arıza yanıp söner, dikkat sabit yanar
     m=Mat('M_A9_Screen_LED',KL);uv=m.n('TextureCoordinate');a=m.n('TextureSample',texture=T['Ekran']);d=cps(m,19,1.);e=cps(m,20,0.);z=m.n('Time')
     m.cik(m.n('Constant3Vector',constant=unreal.LinearColor(.012,.014,.013,1)),'MP_BASE_COLOR');m.cik(m.n('Constant',r=.22),'MP_ROUGHNESS')

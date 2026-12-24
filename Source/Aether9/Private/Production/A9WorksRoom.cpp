@@ -84,11 +84,13 @@ AA9WorksRoom* AA9WorksRoom::Open(UWorld* World)
 		C->SetLightingChannels(false, true, false);
 		C->SetupAttachment(G->Root);
 		C->SetRelativeLocationAndRotation(Where, FRotator(0.0, InYaw, 0.0));
+		C->SetCustomPrimitiveDataVector3(21, G->GetActorLocation());	// oda yansıması: başlangıç noktası ve gücü
+		C->SetCustomPrimitiveDataFloat(24, 1.f);
 		C->RegisterComponent();
 		G->Parts.Add(C);
 		return C;
 	};
-	for (const TCHAR* N : { TEXT("Kabuk"), TEXT("Lamba") }) { if (UStaticMesh* M = Mesh(*FString::Printf(TEXT("/Game/Aether9/Production/Room/SM_A9_WR_%s.SM_A9_WR_%s"), N, N))) { Put(M, FVector::ZeroVector, 0.f); } }
+	for (const TCHAR* N : { TEXT("Kabuk"), TEXT("Lamba"), TEXT("Kagit"), TEXT("Kir") }) { if (UStaticMesh* M = Mesh(*FString::Printf(TEXT("/Game/Aether9/Production/Room/SM_A9_WR_%s.SM_A9_WR_%s"), N, N))) { Put(M, FVector::ZeroVector, 0.f); } }
 	A9Floor::Open(Rec());
 	const int32 Era = FMath::Clamp(A9Tech::Era(Rec()), 0, 4);
 	UMaterialInterface* Skin[2] = {

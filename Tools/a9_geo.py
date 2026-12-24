@@ -16,6 +16,7 @@ class G:
                 for x,y in((-1,-1),(1,-1),(1,1),(-1,1)): p=[0,0,0];p[e]=q*h[e];p[a]=x*(h[a]-r);p[c]=y*(h[c]-r);P.append(T(*p))
                 if q<0: P=P[::-1]
                 s.yuz(P,on if on and e==0 and q<0 else u)
+        n0=len(s.f)
         for e in range(3):                               # pahlar
             a,c=(e+1)%3,(e+2)%3
             for x in(-1,1):
@@ -28,6 +29,7 @@ class G:
             for y in(-1,1):
                 for z in(-1,1):
                     P=[T(x*h[0],y*(h[1]-r),z*(h[2]-r)),T(x*(h[0]-r),y*h[1],z*(h[2]-r)),T(x*(h[0]-r),y*(h[1]-r),z*h[2])];s.yuz(P if x*y*z>0 else P[::-1],u)
+        s.__dict__.setdefault('ph',set()).update(range(n0,len(s.f)))       # pah yüzleri: boya önce kenardan aşınır
     def don(s,o,ek,P,u,n=20,uv=None):                      # P: (eksen boyu, yarıçap)
         ek=V(ek).normalized();a=ek.orthogonal().normalized();b=ek.cross(a);R=[[V(o)+ek*z+(a*math.cos(t)+b*math.sin(t))*r for t in[2*pi*i/n for i in range(n)]] for z,r in P]
         for q,(A,B) in enumerate(zip(R,R[1:])):

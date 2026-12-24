@@ -52,6 +52,7 @@ for j in range(16): dik(x,y+j*16,w,6,'#17181A')
 x,y,w,h=yer('YOSUN',0,1816,512,232)
 for j in range(232): dik(x,y+j,w,1,(.10+.10*j/232,.34+.16*j/232,.06))
 al[y:y+h,x:x+w]=.5+.05
+exec(open('Tools/a9_pk_kagit.py').read())
 b=np.ndarray((N,N,4),np.uint8,buffer=s.get_data()).copy();b[:,:,:3]=np.clip(b[:,:,:3].astype(np.float32)+cv2.GaussianBlur(rng.normal(0,1,(N,N)).astype(np.float32),(0,0),1.)[:,:,None]*2.4,0,255);b[:,:,3]=np.clip(al*255,0,255)
 D='Kaynak_Varliklar/Paket/Doku/'
 if __name__=='__main__':

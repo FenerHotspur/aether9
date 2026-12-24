@@ -370,13 +370,13 @@ def kur(ad):
     if p.e.f: O.append((p.e,'M_A9_Screen_LED'))
     if p.c.f: O.append((p.c,'M_A9_Glass_Condensation'))
     if ad=='SM_A9_HY_PipeKit_Spline': O=[(p,'M_A9_Pipe_ColorCoded')]
-    h=G();mi=[]
-    for k,(g,m) in enumerate(O): n=len(h.v);h.v+=g.v;h.f+=[tuple(i+n for i in f) for f in g.f];h.u+=g.u;mi+=[k]*len(g.f)
+    h=G();mi=[];ph=set()
+    for k,(g,m) in enumerate(O): n=len(h.v);ph|={i+len(h.f) for i in g.__dict__.get('ph',())};h.v+=g.v;h.f+=[tuple(i+n for i in f) for f in g.f];h.u+=g.u;mi+=[k]*len(g.f)
     me=bpy.data.meshes.new(ad);me.from_pydata([(q.x,-q.y,q.z) for q in h.v],[],[f[::-1] for f in h.f]);l=me.uv_layers.new(name='UV0');i=0
     for q in h.u:
         for w in q[::-1]: l.data[i].uv=w;i+=1
     for g,m in O: me.materials.append(bpy.data.materials.get(m) or bpy.data.materials.new(m))
-    me.polygons.foreach_set('material_index',mi);me.update()
+    me.polygons.foreach_set('material_index',mi);at=me.attributes.new('pah','INT','FACE');at.data.foreach_set('value',[int(i in ph) for i in range(len(h.f))]);me.update()
     import bmesh
     bm=bmesh.new();bm.from_mesh(me);bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.004);bmesh.ops.dissolve_degenerate(bm,edges=bm.edges,dist=.002)
     if not bit:
@@ -388,10 +388,11 @@ def kur(ad):
     for f in bm.faces: f.smooth=True
     for e in bm.edges: e.smooth=bit or not(len(e.link_faces)!=2 or e.calc_face_angle(0)>math.radians(38))
     bmesh.ops.triangulate(bm,faces=bm.faces);bm.to_mesh(me);bm.free();o=bpy.data.objects.new(ad,me);bpy.context.collection.objects.link(o)
-    # UV1: u = çevre kapanması (AO), v = 1. Işın izleme, köşe başına.
+    # UV1: u = çevre kapanması (AO), v = 1 düz yüz, 0 pah (kenar). Işın izleme, köşe başına.
     bv=BVHTree.FromPolygons([v.co for v in me.vertices],[tuple(q.vertices) for q in me.polygons]);R=random.Random(3);Y=[]
     while len(Y)<20: v=V((R.uniform(-1,1),R.uniform(-1,1),R.uniform(-1,1)));(.1<v.length<1) and Y.append(v.normalized())
     l1=me.uv_layers.new(name='UV1');nk=me.corner_normals;mem={}
+    pa=[d.value for d in me.attributes['pah'].data]
     for q in me.polygons:
         c=q.center
         for li in q.loop_indices:
@@ -402,7 +403,7 @@ def kur(ad):
                     y=y if y.dot(n)>0 else -y;hit=bv.ray_cast(b,y,45.)
                     a+=1 if hit[0] is None else min(1,(hit[3]/45.)**.7)
                 mem[k]=a/len(Y)
-            l1.data[li].uv=(mem[k],1.)
+            l1.data[li].uv=(mem[k],0. if pa[q.index] else 1.)
     return p,o,len(me.polygons)
 if __name__=='__main__':
     [bpy.data.objects.remove(o,do_unlink=True) for o in list(bpy.data.objects)];mod=sys.argv[1] if len(sys.argv)>1 else 'bak';suz=sys.argv[2] if len(sys.argv)>2 else '';R_={};X=0;OB=[]

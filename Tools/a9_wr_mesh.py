@@ -1,6 +1,6 @@
 # WORKS-11: üç bölmeli iç mekân (atölye, su ve hava, sera). Kabuk + makinelerin yerleri + pişmiş ışık.
 # python3 Tools/a9_wr_mesh.py bak | pisir. Kabuğun ışığı dokuya, makinelerin ışığı altı yönlü örneğe (ambient cube) yazılır.
-import sys,os,re
+import sys,os,re,random,numpy as np
 _a=sys.argv[:];sys.argv=['x'];exec(open('Tools/a9_pk_mesh.py').read().split("if __name__=='__main__':")[0]);sys.argv=_a
 K='Kaynak_Varliklar/Atolye/';W,HH=290.,300.       # yarı genişlik, tavan
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -25,11 +25,16 @@ for k in range(3):
         for j in range(ny):                                                                      # zemin: orta yürüyüş ızgara, yanlar levha
             c=(x0+dx*(i+.5),-W+dy*(j+.5));kab.kutu((c[0],c[1],-2),(dx-1,dy-1,4),'KOYU' if j in(2,3) else 'GRI',None,.5)
             if j in(2,3): kab.res('IZGARA',(c[0],c[1],0),(0,0,1),(1,0,0),dx-6,dy-6,.15)
-    for i in range(4): c=x0+(x1-x0)/4*(i+.5);kab.kutu((c,0,HH+3),((x1-x0)/4-2,2*W-90,6),'BOYA',None,.9)
+    for i in range(4):
+        c=x0+(x1-x0)/4*(i+.5);d=(x1-x0)/4-2
+        if k==0 and i==1:                                                                          # sökük panel: açıklık, kenar, üstte karanlık boşluk
+            [kab.kutu((c,s*(W+15)/2+s*7,HH+3),(d,W-75,6),'BOYA',None,.9) for s in(-1,1)];kab.kutu((c,0,HH+34),(d,150,4),'KOYU');[kab.kutu((c+a*d/2,0,HH+18),(4,150,34),'KOYU') for a in(-1,1)];[kab.kutu((c,a*76,HH+18),(d,4,34),'KOYU') for a in(-1,1)];[kab.kutu((c-60+q*40,0,HH+26),(5,150,9),'CELIK') for q in range(4)]
+        else: kab.kutu((c,0,HH+3),(d,2*W-90,6),'BOYA',None,.9)
+    LT={(0,-1):(.3,.1,.5),(0,1):(.5,.1,.3),(1,-1):(.7,.1,.7),(1,1):(.1,.7,.7),(2,-1):(.1,.1,.5),(2,1):(.5,.1,.1)}
     for s in(-1,1):                                                                                # tavan: kablo kanalı, boru, lamba
         kab.kutu(((x0+x1)/2,s*150,HH-14),(x1-x0,26,3),'CELIK',None,.3);[kab.sil((x0,s*150+q*5,HH-10),(x1,s*150+q*5,HH-10),1.6,('SIYAH','TURUNCU','SIYAH','MAVI')[q+1],8) for q in(-1,0,1,2)];[kab.kutu((x0+60+i*118,s*150,HH-6),(3,30,14),'KOYU') for i in range(6)]
         for i in range(3):
-            c=x0+118+i*238;kab.kutu((c,s*74,HH-6),(150,26,8),'KOYU',None,1.2);kab.e.yuz([(c-70,s*74+10,HH-10.4),(c+70,s*74+10,HH-10.4),(c+70,s*74-10,HH-10.4),(c-70,s*74-10,HH-10.4)][::1],[(.5,.25)]*4);kab.yn.append((V((c,s*74,HH-10.4)),V((0,0,-1))))
+            c=x0+118+i*238;kab.kutu((c,s*74,HH-6),(150,26,8),'KOYU',None,1.2);kab.e.yuz([(c-70,s*74+10,HH-10.4),(c+70,s*74+10,HH-10.4),(c+70,s*74-10,HH-10.4),(c-70,s*74-10,HH-10.4)][::1],[(LT[k,s][i],.25)]*4);kab.yn.append((V((c,s*74,HH-10.4)),V((0,0,-1))))
 for i,(u,s,y,z,r) in enumerate((('MAVI',-1,W-14,226,3.2),('MOR',-1,W-14,236,2.6),('YESIL',1,W-14,226,3.),('SARI',1,W-14,236,2.6))): kab.sil((350,s*y,z),(1800,s*y,z),r,u,12);[kab.kutu((x,s*y,z),(4,r*2.8,r*2.8),'KOYU',None,.4) for x in range(420,1800,120)]
 def bolme(x,ad,kapi=True):                                                                         # bölme duvarı: geçit, çerçeve, tehlike şeridi, tabela
     for s in(-1,1): kab.kutu((x,s*(W+84)/2+s*0,HH/2),(12,W-84,HH),'BOYA',None,1.2);kab.kutu((x,s*88,108),(22,10,216),'KOYU',None,1.6);[kab.res('HAZ',(x+q*11.2,s*88,108),(q,0,0),(0,1,0),200,9,.2) for q in(-1,1)]
@@ -40,10 +45,13 @@ for x,q in((-362,1),(1802,-1)):                                                 
     kab.kutu((x-q*4,0,HH/2),(8,2*W+12,HH),'BOYA',None,.8);n=28
     kab.don((x,0,112),(q,0,0),[(0,96),(6,96),(10,90),(10,84),(3,80),(3,0)],'KOYU',n);kab.don((x+q*3,0,112),(q,0,0),[(0,74),(5,72),(7,60),(7,0)],'GRI',n);kab.vana((x+q*18,0,112),(q,0,0),22,'SARI');[kab.kutu((x+q*8,math.cos(a)*78,112+math.sin(a)*78),(8,12,12),'CELIK',M.Rotation(a,3,'X'),1) for a in[pi/4*k for k in range(8)]]
     kab.res('LOCK OUT BEFORE SERVICE',(x+q*.3,0,228),(q,0,0),(0,0,1),90,17,.3)
+exec(open('Tools/a9_wr_yasam.py').read())
 def nes(g,ad,mat,yn=()):
-    p=P();p.v,p.f,p.u=g.v,g.f,g.u;p.yn=list(yn);A['_g']=lambda q:q.__dict__.update(p.__dict__);r,o,n=kur('_g');o.name=o.data.name=ad;o.data.materials.clear();o.data.materials.append(mat);return o
+    p=P();p.v,p.f,p.u=g.v,g.f,g.u;p.ph=set(g.__dict__.get('ph',()));p.yn=list(yn);A['_g']=lambda q:q.__dict__.update(p.__dict__);r,o,n=kur('_g');o.name=o.data.name=ad;o.data.materials.clear();o.data.materials.append(mat)
+    a=np.empty(len(o.data.loops)*2,np.float32);o.data.uv_layers['UV1'].data.foreach_get('uv',a);l=o.data.uv_layers.new(name='UV2');l.data.foreach_set('uv',a);return o      # UV2: (kapanma, pah); UV1 ışık haritası olur
 Mt=lambda n:bpy.data.materials.get(n) or bpy.data.materials.new(n)
 kabuk=nes(kab,'SM_A9_WR_Kabuk',Mt('M_A9_WR_Kabuk'),kab.yn);lamb=nes(kab.e,'SM_A9_WR_Lamba',Mt('M_A9_WR_Lamba'),kab.yn)
+exec(open('Tools/a9_wr_kagit.py').read())
 # makineler
 MOD={};Y=[];ur=json.load(open(D+'Belge/uretilen.json'))
 def koy(ad,x,y,z,yaw,mch=''):
@@ -65,25 +73,32 @@ for q in [q for q in Y if 'VerticalRack' in q['ad']]:
             for j in range(2):
                 r=math.radians(q['yaw']);lx,ly=-13+j*26,-68+i*27.2;o=koy('Crop_%s_S%d'%(u,a),q['x']+lx*math.cos(r)-ly*math.sin(r),q['y']+lx*math.sin(r)+ly*math.cos(r),32+k*48+11.4,(i*77+j*40+k*13)%360);boy=o.dimensions.z;o.scale=[min(1,31/max(boy,1))]*3
 Y=Y[:n0]
-import numpy as np,cv2
+import cv2
 S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.use_denoising=True;S.view_settings.view_transform='Standard'
 im=bpy.data.images.load(os.path.abspath(D+'Doku/T_A9_PK_Atlas.png'));im.alpha_mode='CHANNEL_PACKED';ya=bpy.data.images.load(os.path.abspath(D+'Doku/T_A9_PK_Yaprak.png'));ekr=bpy.data.images.load(os.path.abspath(D+'Doku/T_A9_PK_Ekran.png'))
+kgi=bpy.data.images.load(os.path.abspath(K+'Doku/T_A9_KG_Sayfa.png'))
 def mal(m,isik=False):
     m.use_nodes=True;t=m.node_tree;t.nodes.clear();o=t.nodes.new('ShaderNodeOutputMaterial');uv=t.nodes.new('ShaderNodeUVMap');uv.uv_map='UV0'
-    if isik: e=t.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(1,.90,.78,1);e.inputs[1].default_value=15.;t.links.new(e.outputs[0],o.inputs[0]);return
+    if isik: 
+        e=t.nodes.new('ShaderNodeEmission');e.inputs[1].default_value=19.;x=t.nodes.new('ShaderNodeSeparateXYZ');r=t.nodes.new('ShaderNodeValToRGB');r.color_ramp.interpolation='CONSTANT';el=r.color_ramp.elements;el[0].position=0;el[0].color=(.004,.004,.004,1);el[1].position=.2;el[1].color=(1,.74,.46,1)
+        for p_,c_ in((.4,(1,.90,.78,1)),(.6,(.74,.90,1.,1))): el.new(p_).color=c_
+        t.links.new(uv.outputs[0],x.inputs[0]);t.links.new(x.outputs[0],r.inputs[0]);t.links.new(r.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],o.inputs[0]);return
     i=t.nodes.new('ShaderNodeTexImage');t.links.new(uv.outputs[0],i.inputs[0]);b=t.nodes.new('ShaderNodeBsdfPrincipled');t.links.new(b.outputs[0],o.inputs[0]);b.inputs['Roughness'].default_value=.55
     if 'Glass' in m.name: t.nodes.remove(i);b.inputs['Base Color'].default_value=(.8,.9,.9,1);b.inputs['Alpha'].default_value=.12;return
-    i.image=ya if 'Foliage' in m.name else ekr if 'Screen' in m.name else im;t.links.new(i.outputs[0],b.inputs['Base Color'])
-    if 'Foliage' in m.name: t.links.new(i.outputs[1],b.inputs['Alpha'])
+    i.image=kgi if 'WR_K' in m.name and 'Kabuk' not in m.name else ya if 'Foliage' in m.name else ekr if 'Screen' in m.name else im;t.links.new(i.outputs[0],b.inputs['Base Color'])
+    if 'Foliage' in m.name or 'Kagit' in m.name or 'Kir' in m.name: t.links.new(i.outputs[1],b.inputs['Alpha'])
     if 'Screen' in m.name: t.links.new(i.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=1.
 for m in bpy.data.materials: mal(m,'Lamba' in m.name)
 S.world=bpy.data.worlds.new('k');S.world.use_nodes=True;S.world.node_tree.nodes['Background'].inputs[1].default_value=.0
 # sera lambaları: rafın ışık çubukları gerçekten aydınlatır (beyaz-pembe LED)
 for q in [q for q in Y if 'VerticalRack' in q['ad']]:
     for k in range(4): L=bpy.data.lights.new('B','AREA');L.shape='RECTANGLE';L.size=150;L.size_y=30;L.energy=14000;L.color=(1.,.80,.88);o=bpy.data.objects.new('B',L);S.collection.objects.link(o);o.location=(q['x'],-q['y'],32+k*48+42)
+def isikci(p,h,b,e,r): L=bpy.data.lights.new('I','AREA');L.shape='RECTANGLE';L.size,L.size_y=b;L.energy=e;L.color=r;o=bpy.data.objects.new('I',L);S.collection.objects.link(o);o.location=(p[0],-p[1],p[2]);o.rotation_euler=(V((h[0]-p[0],p[1]-h[1],h[2]-p[2]))).to_track_quat('-Z','Y').to_euler()
+isikci((-215,-262,177),(-215,-236,90),(170,8),90000,(1.,.70,.42));isikci((0,-262,170),(0,-236,90),(120,8),42000,(1.,.82,.62));isikci((328,-172,193),(322,-172,40),(12,12),70000,(1.,.62,.32))      # tezgâh altı şeritler, okuma lambası
+isikci((52,215,238),(52,190,40),(90,20),50000,(.86,.93,1.));isikci((752,262,236),(752,200,60),(60,10),32000,(.70,.90,1.))
 mod=sys.argv[1] if len(sys.argv)>1 else 'bak'
 if mod=='bak':
-    ca=bpy.data.cameras.new('K');co=bpy.data.objects.new('K',ca);S.collection.objects.link(co);S.camera=co;ca.clip_start=2;ca.clip_end=5000;S.cycles.samples=int(os.environ.get('OR','32'));S.render.resolution_x=1200;S.render.resolution_y=675;S.view_settings.exposure=float(os.environ.get('POZ','0'))
-    for i,(p_,h,f) in enumerate([((-330,20,165),(200,-20,110),86),((395,0,168),(1000,0,105),86),((1115,60,168),(1700,-90,110),84)]):
+    ca=bpy.data.cameras.new('K');co=bpy.data.objects.new('K',ca);S.collection.objects.link(co);S.camera=co;ca.clip_start=2;ca.clip_end=5000;S.cycles.samples=int(os.environ.get('OR','32'));S.render.resolution_x=int(os.environ.get('GEN','1200'));S.render.resolution_y=S.render.resolution_x*9//16;S.view_settings.exposure=float(os.environ.get('POZ','0'))
+    for i,(p_,h,f) in enumerate([((150,-60,150),(353,-175,120),70),((60,30,160),(330,-190,110),80),((-330,20,165),(200,-20,110),86),((395,0,168),(1000,0,105),86),((1115,60,168),(1700,-90,110),84)][:int(os.environ.get('KAC','9'))]):
         co.location=(p_[0],-p_[1],p_[2]);co.rotation_euler=(V((h[0],-h[1],h[2]))-co.location).to_track_quat('-Z','Y').to_euler();ca.angle=math.radians(f);S.render.filepath='/tmp/wr_%d.png'%i;bpy.ops.render.render(write_still=True)
 else: exec(open('Tools/a9_wr_pisir.py').read())

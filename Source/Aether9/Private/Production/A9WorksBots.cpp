@@ -208,6 +208,8 @@ void AA9WorksRoom::TickBots(float Dt, bool bPower)
 		double Far = 1.0e9;
 		for (int32 i = 0; i < Things.Num(); ++i) { const double D = FVector::Dist2D(Things[i].Mesh->GetRelativeLocation(), B.P); if (D < Far) { Far = D; Best = i; } }
 		if (Best >= 0 && Best != B.Lit) { B.Lit = Best; const auto& Data = Things[Best].Mesh->GetCustomPrimitiveData().Data; for (int32 q = 0; q < 6 && Data.Num() >= 18; ++q) { C->SetCustomPrimitiveDataVector3(q * 3, FVector(Data[q * 3], Data[q * 3 + 1], Data[q * 3 + 2])); } }
+		C->SetCustomPrimitiveDataVector3(21, GetActorLocation());
+		C->SetCustomPrimitiveDataFloat(24, 1.f);
 		C->SetCustomPrimitiveDataFloat(18, bPower ? 1.f : 0.f);
 		C->SetCustomPrimitiveDataFloat(19, !bPower ? 0.f : bBroken ? 3.f : B.bWait || M->Condition < 40.f ? 2.f : 1.f);
 	}
