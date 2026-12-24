@@ -568,7 +568,7 @@ UStaticMeshComponent* AA9ItvOrbit::Prop(int32 K, const TCHAR* Name)
 		{
 			UMaterialInstanceDynamic* I = UMaterialInstanceDynamic::Create(X, this);
 			I->SetTextureParameterValue(TEXT("BC"), LoadObject<UTexture>(nullptr, TEXT("/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture")));
-			I->SetTextureParameterValue(TEXT("N"), LoadObject<UTexture>(nullptr, TEXT("/Engine/EngineMaterials/FlatNormal.FlatNormal")));
+			I->SetTextureParameterValue(TEXT("N"), LoadObject<UTexture>(nullptr, TEXT("/Game/Aether9/Crew/Textures/T_MH_Duz_N.T_MH_Duz_N")));
 			C->SetMaterial(0, I);
 		}
 	}

@@ -495,7 +495,7 @@ namespace
 					// Koddan adıyla yüklenen klasörler: pakete girmeyen varlık sessizce kaybolur (v26 ve v27'de mürettebatın bedenleri ve kokpit ışığı böyle eksikti).
 					FString Lost; int32 Have = 0;
 					static const TCHAR* const Must[] = { TEXT("/Game/Aether9/Crew/Meshes/SK_A9_01"), TEXT("/Game/Aether9/Crew/Meshes/SK_A9_02"), TEXT("/Game/Aether9/Crew/Meshes/SK_A9_03"), TEXT("/Game/Aether9/Crew/Materials/M_MH_Kumas"), TEXT("/Game/_Project/Cockpit/Isik/M_A9_KokpitIsik"),
-						TEXT("/Game/Aether9/Expedition/Meshes/SM_EX_Arac_Kirik"), TEXT("/Game/Aether9/Moonbase/Materials/M_AL_Ekran"), TEXT("/Game/Aether9/Immersion/Materials/M_TZ_Duman"), TEXT("/Engine/EngineMaterials/FlatNormal"), TEXT("/Engine/EngineResources/WhiteSquareTexture") };
+						TEXT("/Game/Aether9/Expedition/Meshes/SM_EX_Arac_Kirik"), TEXT("/Game/Aether9/Moonbase/Materials/M_AL_Ekran"), TEXT("/Game/Aether9/Immersion/Materials/M_TZ_Duman"), TEXT("/Game/Aether9/Crew/Textures/T_MH_Duz_N"), TEXT("/Engine/EngineResources/WhiteSquareTexture") };
 					for (const TCHAR* N : Must) { if (FPackageName::DoesPackageExist(N)) { ++Have; } else { Lost += FString(N) + TEXT(" "); } }
 					X.Check(TEXT("adiyla yuklenen varliklar oyunda var"), Lost.IsEmpty() && FPaths::FileExists(FPaths::ProjectContentDir() / TEXT("Data/A9_KokpitIsik.bin")), FString::Printf(TEXT("%d / %d %s"), Have, static_cast<int32>(UE_ARRAY_COUNT(Must)), *Lost));
 				}

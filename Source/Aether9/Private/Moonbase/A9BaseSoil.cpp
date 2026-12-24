@@ -152,6 +152,8 @@ void AA9BaseSite::SetSoil(const TArray<FVector3f>& V, int32 Around, int32 Out, c
 	Bp.bBuildSimpleCollision = false;
 	TArray<const FMeshDescription*> List = { &D };
 	M->BuildFromMeshDescriptions(List, Bp);
+	// Doku akışı bu veriyi ister; yoksa paketli oyunda yarım saniyelik bir takılma olur.
+	for (FStaticMaterial& X : M->GetStaticMaterials()) { X.UVChannelData = FMeshUVChannelInfo(1.f); }
 	if (!M->GetBodySetup()) { M->CreateBodySetup(); }
 	if (UBodySetup* Bs = M->GetBodySetup()) { Bs->CollisionTraceFlag = CTF_UseComplexAsSimple; Bs->InvalidatePhysicsData(); Bs->CreatePhysicsMeshes(); }
 	UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
