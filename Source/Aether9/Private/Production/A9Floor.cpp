@@ -428,7 +428,7 @@ bool A9Floor::AirTest(FString& Out)
 	const float Far = LeakPull(B, 40.f), Close = LeakPull(B, 10.f);
 	float T = 0.f;
 	while (B.Floor.AirKpa > OutKpa && T < 5.f) { Air(B, 0.01f, N); T += 0.01f; }
-	const bool bShut = N.Num() == 1, bBlown = !Patch(B, Why);                          // önü açıkken macun tutmaz
+	const bool bShut = N.Num() == 2, bBlown = !Patch(B, Why);                          // iki haber: basınç düşüyor, kapı kapandı; önü açıkken macun tutmaz
 	B.Floor.Plug = 0.8f; B.Floor.PlugHours = 0.05f;
 	const float P0 = B.Floor.AirKpa;
 	Air(B, 0.02f, N);

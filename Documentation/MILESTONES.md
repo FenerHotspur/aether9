@@ -18,6 +18,13 @@ One entry for each milestone: what changed, which files, tests, performance, rem
 | 6 | Four models of the asset list have the Nanite flag on (oxygen maker, metal press, ice melter, water filter), as the list asks; twelve older models have it too | Import report, asset audit | The renderer switch is off, so it costs disk space only. The older twelve: open |
 | 7 | Moon surface looks soft near the ground in some views | Owner's pictures | Open |
 
+## M3 (25 December 2026, night): a world that answers back
+**Improved.** Fuse board in the workshop, air leak with paper and sealant, Moon cave "The Hollow Sea", things stay where they were left, Cape Halcyon launch site by day, worn rocket coat, fictional 1969 comet, countdown keys on the mission tablet. Written after the test run below and not yet seen: hearing that fades at blackout, a place for the station pump, listening through metal, dark void behind the open ceiling gaps of the workshop.
+**Files.** `*/Production/A9Floor*`, `A9WorksRoom*`, `*/Environment/A9Touch*`, `*/Living/A9Cave*`, `*/UI/A9Tablet*`, `*/Audio/A9AcousticsSubsystem*`, `Tools/a9_sg_*`, `a9_mg_*`, `a9_hal_*`.
+**Tests (editor game, not a package).** Compiled. Seen: fuse melts, is pulled and replaced; pulling the light fuse leaves the red emergency lamp; the choice stays after closing the game. Comet seen from the Moon. Tablet countdown seen. Self-test 193 passed, 1 failed: the leak check expected one message, the game correctly gives two (check corrected, not yet run again).
+**Found and not hidden.** Cave rock did not compile (name used twice in the shader) and showed the engine's checkerboard; corrected, new run pending. The workshop ceiling had open gaps towards the outside. The leak could be opened, but the paper was dropped too far away to be pulled in: covering is not proven yet. The cave folder was missing from the package list.
+**Performance (editor game, 1280x720, a different resolution from the package table).** Launch site by day 110.9 / 89.4 / 73.0 FPS. No package yet.
+
 ## M1 (24 December 2026, evening): rooms with a purpose
 **Improved.** Walkable workshop, water and garden floor with machines that use real stock, power and wear. ARES cockpit and ITV-01 bridge modelled from the owner's pictures, with live values. Things that can be held, thrown and shaken. Eighteen kinds of mission moment, each with its own form and sound. Rules and model of the Mars ascent vehicle.
 **Files.** `Source/Aether9/*/Production`, `*/Presentation`, `*/Environment/A9Touch*`, `*/Itv/A9ItvDesk.cpp`, `*/Mars/A9MarsAscent*`, `Tools/a9_wr_*`, `a9_pk_*`, `a9_mc_*`, `a9_iv_*`, `a9_bt_*`.
