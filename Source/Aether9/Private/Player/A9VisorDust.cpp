@@ -82,6 +82,13 @@ void UA9VisorDust::Wipe()
 	Scratch = FMath::Min(1.f, Scratch + 0.02f + 0.05f * Mean());
 }
 
+void UA9VisorDust::SetCrack(float Amount, const FVector2D& At, float Patch)
+{
+	if (!Glass) { return; }
+	Glass->SetVectorParameterValue(TEXT("Catlak"), FLinearColor(static_cast<float>(At.X), static_cast<float>(At.Y), Amount));
+	Glass->SetScalarParameterValue(TEXT("Yama"), Patch);
+}
+
 float UA9VisorDust::Mean() const
 {
 	float S = 0.f;

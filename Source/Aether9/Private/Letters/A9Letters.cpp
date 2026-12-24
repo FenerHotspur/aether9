@@ -66,6 +66,10 @@ const TArray<FA9Letter>& A9Letters::All()
 		{ TEXT("19 November 2029"), TEXT("What He Wrote"), TEXT("Nora Marlow, age 78"), TEXT("My dear Ida,"),
 			TEXT("I have read your message so many times that I know where the commas are.\nI always believed he found those words on the telephone, that minute, because I had asked. He had found them in July 1969. He scratched them into a landing leg with a hammer, came home, and never mentioned it. That is so like him that I laughed, and then for a while I did not.\nHe wrote my name first. I would like you to know that I noticed.\nTonight I went out to the field and looked at the front of it. It seemed rude not to.\nThank you for going to look."),
 			TEXT("Always,"), TEXT("Nora"), TEXT("Arrives after you read what is written at an old landing site"), [] { return A9LunarMemory::Get().bLegRead; } },
+		// Sona eklenir: okundu bilgisi sıraya bağlıdır.
+		{ TEXT("1 December 2029"), TEXT("It Was Green"), TEXT("Nora Marlow, age 78"), TEXT("My dear Ida,"),
+			TEXT("There is one thing I never told anybody, because it sounds made up. The morning he left I was on the beach with ten thousand people. When the rocket was small enough to cover with a thumb, a star fell behind it. Green, and then white. Nobody near me said a word about it.\nI can tell you how many of those burn up in a day, and that one of them had to be somewhere. I made a wish anyway, and I was cross with myself all the way home.\nWhen he was old I asked him if he had seen it. He said no, he had been busy. Half an hour later, over the washing up, he said: it was green.\nI have no lesson for you. I only wanted somebody to have it."),
+			TEXT("Always,"), TEXT("Nora"), TEXT("Arrives after a star falls behind your rocket"), [] { return A9LunarMemory::Get().bLaunchStar; } },
 	};
 	return L;
 }

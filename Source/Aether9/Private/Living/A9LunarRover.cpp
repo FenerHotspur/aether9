@@ -161,7 +161,7 @@ void AA9LunarRover::Tick(float DeltaSeconds)
 	if (!bPlaced) { return; }
 	const float Dt = FMath::Min(DeltaSeconds, 0.05f);
 	if (Unfold < 1.f) { Unfold = FMath::Min(1.f, Unfold + Dt / 3.2f); Pose(Dt, false); return; }
-	const double Gas = bDriven && Cell > 0.f ? FMath::Clamp(InThrottle, -1.f, 1.f) : 0.0;
+	const double Gas = bDriven && Cell > 0.f ? FMath::Clamp(InThrottle, -1.f, 1.f) * PowerLimit : 0.0;
 	const double WantSteer = bDriven ? FMath::Clamp(InSteer, -1.f, 1.f) * FMath::Lerp(24.0, 11.0, FMath::Abs(Speed) / TopSpeed) : 0.0;
 	Steer = FMath::FInterpTo(Steer, WantSteer, Dt, 3.2);
 	const FVector Fwd = GetActorForwardVector();

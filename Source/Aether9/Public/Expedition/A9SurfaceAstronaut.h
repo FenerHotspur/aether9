@@ -58,6 +58,24 @@ public:
 	void FacePitch(float InPitch) { Pitch = InPitch; }
 	/** Yalnız sınama: eline paket ver ya da kullanma hareketi yaptır. */
 	void TestHands(bool bLoad);
+	/** Düşme ve elbise bütünlüğü (A9Fall, FA9SuitHull). */
+	class UA9Fall* GetFall() const { return Fall; }
+	float GetOxygen() const { return Oxygen; }
+	float GetCooling() const { return Cooling; }
+	bool IsBreathing() const { return bInAir; }
+	bool IsSunny() const { return bSunny; }
+	/** İniş aracının dibi ya da başın üstünde bir çatı. */
+	bool IsSheltered() const;
+	AA9LunarRover* GetRover() const { return Rover; }
+	/** En yakın havaya yürüme süresi ve elde kalan süre, sn. */
+	double SecondsHome() const { return AirAway() / 150.0 + 40.0; }
+	double SecondsLeft() const;
+	/** Olay yöneticisi: soğutma pompasının yükü (1 = sağlam), kask içi not. */
+	float CoolingLoad = 1.f;
+	void Tip(const FString& T, float Seconds) { Note = T; NoteUntil = Clock + Seconds; }
+	/** Olayın istediği tuş satırı; başka iş yoksa gösterilir. Basılınca bUseEvent. */
+	FString EventPrompt;
+	bool TakeEventUse() { const bool b = bEventUse; bEventUse = false; return b; }
 	/** Yalnız sınama: elbisenin değerleri; dönüş durum satırı. */
 	FString TestSuit(const TArray<FString>& Args);
 
@@ -83,6 +101,10 @@ private:
 	float LampOn = 0.f;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Helmet;
 	UPROPERTY(Transient) TObjectPtr<class UA9VisorDust> Visor;
+	UPROPERTY(Transient) TObjectPtr<class UA9Fall> Fall;
+	bool bInAir = false, bEventUse = false;
+	float MendT = 0.f;
+	void TickFall(float Dt, bool bAir);
 	FVector SunTo = FVector::UpVector;
 	float SunLook = 0.f;
 	bool bSunny = false, bWasOnFeet = true, bWasAir = false;

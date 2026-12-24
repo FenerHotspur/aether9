@@ -1,6 +1,9 @@
 // A9SurfaceAstronaut.cpp
 
 #include "Expedition/A9SurfaceAstronaut.h"
+#include "Events/AetherEventDirector.h"
+#include "Player/A9Fall.h"
+#include "Health/A9Health.h"
 #include "Player/A9VisorDust.h"
 
 #include "Camera/CameraComponent.h"
@@ -164,6 +167,15 @@ void AA9SurfaceAstronaut::Activate()
 	Visor->SetupAttachment(Eye);
 	Visor->RegisterComponent();
 	if (Visor->Setup(Eye->FieldOfView)) { Visor->Add(0.10f); } else { Visor->DestroyComponent(); Visor = nullptr; }
+	Fall = NewObject<UA9Fall>(this);
+	Fall->RegisterComponent();
+	Fall->Visor = Visor;
+	Fall->OnSound = [this](const TCHAR* Name, float Volume)
+	{
+		if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Immersion/Audio/%s.%s"), Name, Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, Volume); }
+		else { UE_LOG(LogA9Expedition, Warning, TEXT("[A9] EKSIK SES: %s"), Name); }
+	};
+	Fall->OnNote = [this](const TCHAR* T) { Tip(T, 8.f); };
 	Prints = NewObject<UInstancedStaticMeshComponent>(this);
 	Prints->SetMobility(EComponentMobility::Movable);
 	Prints->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane")));
@@ -548,8 +560,14 @@ void AA9SurfaceAstronaut::TickMove(float Dt)
 	else if (ExPilotOn() && TickFarPilot(Dt, Move, bRun)) {}
 	else if (ExPilotOn() && !TickExplore(Dt, Move, bRun)) { TickPilot(Dt, Move, bRun); }
 	Move = Move.GetClampedToMaxSize(1.0);
+	if (Fall)
+	{
+		if (ExPilotOn() && Fall->IsDown()) { bUse = true; }      // sınama pilotu da kendi kalkar
+		Fall->Filter(Move, bRun, bJump, bUse);
+		Fall->HoldPatch(Dt, PC->IsInputKeyDown(EKeys::F) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || (ExPilotOn() && Fall->Hull.CanPatch()));
+	}
 	UCharacterMovementComponent* M = GetCharacterMovement();
-	M->MaxWalkSpeed = (bRun ? 330.f : 170.f) * (bCarrying ? 0.75f : 1.f);
+	M->MaxWalkSpeed = (bRun ? 330.f : 170.f) * (bCarrying ? 0.75f : 1.f) * (Fall ? Fall->Pace() : 1.f);
 	const FRotator Flat(0, Yaw, 0);
 	AddMovementInput(Flat.RotateVector(FVector(Move.X, Move.Y, 0)), 1.f);
 	if (bJump && M->IsMovingOnGround()) { LaunchCharacter(FVector(0, 0, 150), false, true); Sound(TEXT("SW_EX_Adim_2"), 0.6f); }
@@ -587,6 +605,22 @@ void AA9SurfaceAstronaut::TickSteps(float Dt)
 			if (Visor && !(Base && Base->IsBreathable(GetActorLocation()))) { Visor->Add(V > 230.f ? 0.0036f : 0.0016f); }
 			Sound(*FString::Printf(TEXT("SW_EX_Adim_%d"), FMath::RandRange(1, 4)), FMath::GetMappedRangeValueClamped(FVector2f(60.f, 330.f), FVector2f(0.25f, 0.6f), V));
 			FVector P, N;
+			if (Fall && !(Base && Base->IsOnFloor(GetActorLocation())))
+			{
+				// Ayağın önündeki zemin: basamak ve eğim gerçek araziden okunur.
+				const FVector Way = GetVelocity().GetSafeNormal2D(), Me = GetActorLocation();
+				FVector P0, N0, P1, N1;
+				if (Ground(Me, P0, N0) && Ground(Me + Way * 62.0, P1, N1))
+				{
+					FHitResult Hit;
+					FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Trip), false, this);
+					const bool bStone = GetWorld()->LineTraceSingleByChannel(Hit, P0 + FVector(0, 0, 13), P0 + FVector(0, 0, 13) + (P1 - P0).GetSafeNormal() * 85.0, ECC_Visibility, Q) && Hit.ImpactNormal.Z < 0.72;
+					const double Down = FMath::RadiansToDegrees(FMath::Atan2(-FVector::DotProduct(N0, -Way), N0.Z)) * -1.0;
+					const double Edge = bStone ? FMath::Max(14.0, P1.Z - P0.Z) : FMath::Abs(P1.Z - P0.Z + FVector::DotProduct(FVector(N0.X, N0.Y, 0.0), Way) / FMath::Max(N0.Z, 0.2) * 62.0);
+					const double Harder = (bCarrying ? 1.35 : 1.0) * (bSunny || LampOn > 0.5f ? 1.0 : 1.2) * (Oxygen < 0.15f ? 1.25 : 1.0) * (2.0 - A9Health::WorkRate(A9LunarMemory::Get().Health.Crew.Num() ? A9LunarMemory::Get().Health.Crew[0] : FA9Body()));
+					Fall->OnStep(V, Way, Down, Edge, bStone, Harder);
+				}
+			}
 			const float Side = StepCount & 1 ? 13.f : -13.f;
 			if (Prints && !(Base && Base->IsOnFloor(GetActorLocation())) && Ground(GetActorLocation() + FRotator(0, Yaw, 0).RotateVector(FVector(0, Side, 0)), P, N))
 			{
@@ -607,14 +641,60 @@ void AA9SurfaceAstronaut::TickSteps(float Dt)
 	const float Amp = FMath::Clamp(V / 330.f, 0.f, 1.f);
 	const float Bob = FMath::Abs(FMath::Sin(Stride * UE_PI)) * 6.5f * Amp;
 	const float Sway = FMath::Sin((StepCount & 1 ? 1.f : -1.f) * Stride * UE_PI) * 1.6f * Amp;
-	Eye->SetRelativeLocation(FVector(4, Sway, 78 + Bob + FMath::Sin(Clock * 1.5f) * 0.4f));
-	Eye->SetWorldRotation(FRotator(Pitch, Yaw, Sway * 0.35f));
+	const FRotator Tilt = Fall ? Fall->EyeTurn() : FRotator::ZeroRotator;
+	Eye->SetRelativeLocation(FVector(4, Sway, 78 + Bob + FMath::Sin(Clock * 1.5f) * 0.4f) + (Fall ? Fall->EyeOffset() : FVector::ZeroVector));
+	// Yerdeyken bakış serbesttir ama dar: baş kaskın içinde döner.
+	Eye->SetWorldRotation(FRotator(Fall && Fall->IsDown() ? FMath::Clamp(Pitch, -25.f, 25.f) + Tilt.Pitch : Pitch + Tilt.Pitch, Yaw + Tilt.Yaw, Sway * 0.35f + Tilt.Roll));
 }
 
 FString AA9SurfaceAstronaut::TestSuit(const TArray<FString>& Args)
 {
 	if (Args.Num() > 2) { Oxygen = FCString::Atof(*Args[0]); Cooling = FCString::Atof(*Args[1]); SuitCell = FCString::Atof(*Args[2]); }
 	return FString::Printf(TEXT("[A9] ELBISE oksijen %.3f, su %.3f, akü %.3f, acil akış %d, dön %d, hava %.0f m uzakta, gezici akü %.3f"), Oxygen, Cooling, SuitCell, bPurge, bTurnBack, AirAway() * 0.01, Rover ? Rover->GetCharge() : -1.f);
+}
+
+bool AA9SurfaceAstronaut::IsSheltered() const
+{
+	if (FVector::Dist2D(GetActorLocation(), CraftGround) < 520.0) { return true; }
+	FHitResult Hit;
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Shelter), false, this);
+	const FVector P = GetActorLocation();
+	return GetWorld()->LineTraceSingleByChannel(Hit, P + FVector(0, 0, 60), P + FVector(0, 0, 900), ECC_Visibility, Q);
+}
+
+double AA9SurfaceAstronaut::SecondsLeft() const
+{
+	return Oxygen * SuitLife() / ((bPurge ? 2.5 : 1.0) + (Fall ? Fall->Hull.Burn() : 0.f));
+}
+
+/** Düşme döngüsü, camdaki çatlak ve üste onarım. */
+void AA9SurfaceAstronaut::TickFall(float Dt, bool bAir)
+{
+	bInAir = bAir;
+	if (!Fall) { return; }
+	const double Have = Oxygen * SuitLife() / (bPurge ? 2.5 : 1.0);
+	Fall->Step(Dt, GetCharacterMovement()->IsMovingOnGround(), FA9SuitHull::SafeHole(Have, SecondsHome()));
+	FA9SuitHull& Hull = Fall->Hull;
+	if (Visor)
+	{
+		static const float Wide[5] = { 0.f, 0.22f, 0.55f, 0.75f, 1.f };
+		Visor->SetCrack(Wide[static_cast<int32>(Hull.Stage())], Hull.Where, Hull.bPatched ? 1.f : FMath::Min(1.f, Fall->Patching() * 1.6f));
+	}
+	// Havalı yerde: basınç eşitlenir, vizör değişir. Altı saniye sürer, kayda geçer.
+	if (bAir && Hull.Stage() >= EA9Visor::MicroCrack)
+	{
+		MendT += Dt;
+		if (MendT > 6.f)
+		{
+			UE_LOG(LogA9Expedition, Display, TEXT("[A9] VİZÖR değişti: %s, delik %.2f mm, yama %d"), FA9SuitHull::Name(Hull.Stage()), Hull.HoleMm, Hull.Patches);
+			if (UAetherEventDirectorSubsystem* D = GetWorld()->GetSubsystem<UAetherEventDirectorSubsystem>()) { D->Remember(TEXT("Suit.VisorChanged"), static_cast<int32>(Hull.Stage())); }
+			Hull.Repair();
+			MendT = 0.f;
+			Tip(TEXT("New visor fitted. The seal holds"), 7.f);
+			Sound(TEXT("SW_EX_Kayit"), 0.5f);
+		}
+	}
+	else { MendT = 0.f; }
 }
 
 double AA9SurfaceAstronaut::AirAway() const
@@ -669,6 +749,7 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 		}
 		Visor->Step(Dt, SunTo, Eye->GetForwardVector(), bSunny);
 	}
+	TickFall(Dt, bAir);
 	const bool bHose = !bAir && Base && (FVector::Dist2D(GetActorLocation(), Ladder) < 300.0 || Base->AtShelter(GetActorLocation())), bHeld = (Base && Base->HasInput()) || (Far && Far->HasInput());
 	const double Pace = GetVelocity().Size2D();
 	if (bAir || bHose) { Cooling = FMath::Min(1.f, Cooling + Dt * 0.05f); SuitCell = FMath::Min(1.f, SuitCell + Dt * 0.05f); if (Cooling > 0.3f) { bPurge = false; } }
@@ -676,25 +757,25 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 	{
 		// Isı işten gelir: koşan insan yürüyenden çok, oturan az üretir. Güneşte biraz daha.
 		const float Heat = bDriving ? 0.6f : (Pace > 230.0 ? 1.7f : (Pace > 40.0 ? 1.f : 0.65f));
-		Cooling = FMath::Max(0.f, Cooling - Dt / SuitLife() * 0.82f * Heat * (GA9SunNow > 0.05f ? 1.1f : 0.85f));
+		Cooling = FMath::Max(0.f, Cooling - Dt / SuitLife() * 0.82f * Heat * CoolingLoad * (GA9SunNow > 0.05f ? 1.1f : 0.85f));
 		SuitCell = FMath::Max(0.f, SuitCell - Dt / SuitLife() * (0.80f + 0.25f * LampOn));
 		if (!bPurge && (Cooling <= 0.f || SuitCell <= 0.f)) { bPurge = true; Note = TEXT("No cooling: emergency oxygen flow. Walk, do not run"); NoteUntil = Clock + 8.f; UE_LOG(LogA9Expedition, Display, TEXT("[A9] Elbise: acil akış, su %.0f%% akü %.0f%% oksijen %.0f%%"), Cooling * 100.f, SuitCell * 100.f, Oxygen * 100.f); }
 		// Geri dönüş sınırı: araç bozulsa bile yürüyerek dönecek oksijen kalmalı.
-		const double Need = AirAway() / 150.0 + 40.0, Have = Oxygen * SuitLife() / (bPurge ? 2.5 : 1.0);
+		const double Need = SecondsHome(), Have = SecondsLeft();
 		if (!bTurnBack && Need > Have) { bTurnBack = true; Note = TEXT("Walk-back limit: turn around now"); NoteUntil = Clock + 9.f; Say(TEXT("EX_Oxygen"), true); UE_LOG(LogA9Expedition, Display, TEXT("[A9] Geri dönüş sınırı: %.0f m, %.0f s gerekli, %.0f s var"), AirAway() * 0.01, Need, Have); }
 		else if (bTurnBack && Need < Have * 0.7) { bTurnBack = false; }
 	}
 	if (Rover && !bDriving && (Base || Far) && FVector::Dist2D(Rover->GetActorLocation(), Far ? Far->NearestAir(Rover->GetActorLocation()) : Ladder) < 3000.0) { Rover->Charge(Dt / 240.f); }
 	if (bAir) { Oxygen = FMath::Min(1.f, Oxygen + Dt * 0.06f); if (Oxygen > 0.4f) { bWarned = bWarnedLow = false; } }
 	else if (Base && FVector::Dist2D(GetActorLocation(), Ladder) < 300.0) { Oxygen = FMath::Min(1.f, Oxygen + Dt * 0.03f); if (Oxygen > 0.4f) { bWarned = bWarnedLow = false; } }   // merdivendeki hortum
-	else if (!(Base && Base->HasInput()) && !(Far && Far->HasInput())) { Oxygen = FMath::Max(0.f, Oxygen - Dt / SuitLife() * (Pace > 230.0 ? 1.35f : 1.f) * (bPurge ? 2.5f : 1.f)); }
+	else if (!(Base && Base->HasInput()) && !(Far && Far->HasInput())) { Oxygen = FMath::Max(0.f, Oxygen - Dt / SuitLife() * ((Pace > 230.0 ? 1.35f : 1.f) * (bPurge ? 2.5f : 1.f) + (Fall ? Fall->Hull.Burn() : 0.f))); }
 	if (!bWarned && Oxygen < 0.25f) { bWarned = true; Say(TEXT("EX_Oxygen"), true); }
 	if (!bWarnedLow && Oxygen < 0.10f) { bWarnedLow = true; Say(TEXT("EX_OxygenLow"), true); }
 	if (bCarrying && Carried) { Carried->SetWorldLocationAndRotation(Eye->GetComponentLocation() + FRotator(0, Yaw, 0).RotateVector(FVector(66, 0, -84)), FRotator(0, Yaw + 90.f, 0)); }
 	TickReceiver(Dt);
 	SyncIn -= Dt;
 	if (SyncIn <= 0.f) { SyncIn = 45.f; SyncSite(); }
-	if (bUse) { bUse = false; UsedAt = GetWorld()->GetTimeSeconds(); if (bDriving) { LeaveRover(); } else { Use(); } }
+	if (bUse) { bUse = false; UsedAt = GetWorld()->GetTimeSeconds(); if (!EventPrompt.IsEmpty()) { bEventUse = true; } if (bDriving) { LeaveRover(); } else { Use(); } }
 	if (bAboard || !Panel) { return; }
 
 	const FGoal G = NextGoal();
@@ -729,12 +810,14 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 		if (Prompt.IsEmpty() && bAir && Oxygen < 0.98f) { Prompt = TEXT("Filling the suit"); }
 	}
 	if (Far && Clock >= NoteUntil && !Far->Notice().IsEmpty()) { Note = Far->Notice(); NoteUntil = Clock + 0.2f; }
-	const int32 Left = FMath::CeilToInt(Oxygen * SuitLife() / (bPurge ? 2.5f : 1.f));
+	const int32 Left = FMath::CeilToInt(SecondsLeft());
+	if (Fall && !bDriving) { if (const FString Own = Fall->Prompt(); !Own.IsEmpty()) { Prompt = Own; } }
+	if (Prompt.IsEmpty() && !EventPrompt.IsEmpty()) { Prompt = EventPrompt; }
 	// Su ve akü yalnız sınırlayıcı olunca yazılır.
-	const FString Thin = (Cooling < 0.30f || Cooling < Oxygen - 0.12f ? FString::Printf(TEXT("      COOLING WATER %.0f%%"), Cooling * 100.f) : FString()) + (SuitCell < 0.20f ? FString::Printf(TEXT("      SUIT BATTERY %.0f%%"), SuitCell * 100.f) : FString()) + (bDriving && Rover ? FString::Printf(TEXT("      ROVER BATTERY %.0f%%"), Rover->GetCharge() * 100.f) : FString());
+	const FString Thin = (Fall && Fall->Hull.Stage() >= EA9Visor::StructuralCrack ? FString::Printf(TEXT("      SUIT %.1f KPA"), Fall->Hull.KPa) : FString()) + (Cooling < 0.30f || Cooling < Oxygen - 0.12f ? FString::Printf(TEXT("      COOLING WATER %.0f%%"), Cooling * 100.f) : FString()) + (SuitCell < 0.20f ? FString::Printf(TEXT("      SUIT BATTERY %.0f%%"), SuitCell * 100.f) : FString()) + (bDriving && Rover ? FString::Printf(TEXT("      ROVER BATTERY %.0f%%"), Rover->GetCharge() * 100.f) : FString());
 	if (Visor && Prompt.IsEmpty() && Visor->Mean() > 0.36f) { Prompt = TEXT("Z: Wipe the visor"); }
 	Panel->Set(FString::Printf(TEXT("OXYGEN %.0f%%   %d:%02d      %s      LANDER %.0f M"), Oxygen * 100.f, Left / 60, Left % 60, Far ? *Far->StatusText() : *FString::Printf(TEXT("SCIENCE %d"), R.Science()), FVector::Dist2D(GetActorLocation(), CraftGround) * 0.01) + (bDriving && Rover ? FString::Printf(TEXT("      %.0f KM/H"), FMath::Abs(Rover->GetSpeed()) * 0.036) : FString()) + Thin + (ReceiverText.IsEmpty() ? FString() : TEXT("\n") + ReceiverText),
-		Dist > 2.6 ? FString::Printf(TEXT("%s   %.0f m"), *G.Text, Dist) : G.Text, Arrow, Prompt, Clock < NoteUntil ? Note : FString(), Oxygen < 0.25f);
+		Dist > 2.6 ? FString::Printf(TEXT("%s   %.0f m"), *G.Text, Dist) : G.Text, Arrow, Prompt, Clock < NoteUntil ? Note : FString(), Oxygen < 0.25f || (Fall && Fall->Hull.HoleMm > 0.f && !Fall->Hull.bPatched));
 	const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
 	const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
 	const bool bHide = (Moon && Moon->IsWatchingEarth()) || (Base && Base->HidesSuit()) || (Far && Far->HidesSuit());

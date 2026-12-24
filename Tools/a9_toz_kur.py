@@ -23,7 +23,14 @@ float2 b=g-float2(-.150,.030);b=float2(b.x*.77-b.y*.64,b.x*.64+b.y*.77);el=max(e
 el=max(el,(1.-smoothstep(.085,.150,abs(g.x)))*smoothstep(.08,.18,g.y));el*=Eldiven.z;
 float yan=saturate(.62-g.y*.9+g.x*2.2);float kat=.88+.12*sin(g.y*62.+sin(g.x*21.)*1.4);
 float3 ec=lerp(float3(.60,.585,.555)*kat,float3(.20,.21,.22),ucu)*(.22+.78*yan)*(min(Isik,1.6)*.42+.012);ec=lerp(ec,ec*.55,smoothstep(.10,.16,g.y)*(1.-smoothstep(.16,.20,g.y)));
-c=lerp(c,ec,el);a=lerp(a,1.,el);return float4(c*ResolvedView.OneOverPreExposure,a);''',F4,uv=m.n('TextureCoordinate'),D=m.n('TextureObjectParameter',parameter_name='Doku',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),O=m.n('TextureObjectParameter',parameter_name='Orten',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),Isik=m.sp('Isik',0),Cizik=m.sp('Cizik',0),Eldiven=m.vp('Eldiven',(-1,.5,0)),Yon=m.sp('Yon',1))
+// çatlak: ışınsal kollar ve yarım halkalar; ışığa göre parlar. Orta görüş açık kalır, yama bir şerittir.
+if(Catlak.z>.001){float2 q=(uv-Catlak.xy)*float2(16./9.,1.);float r=length(q),an=atan2(q.y,q.x);float cr=0.;
+for(int i=0;i<9;i++){float s=frac(sin(i*12.9898+4.1)*43758.5);float s2=frac(sin(i*78.233+1.7)*24634.6);float a0=(i+.75*s)*.698;float L=Catlak.z*(.10+.42*s2);float w=.030*sin(r*(13.+11.*s)+s*20.)+.007*sin(r*83.+s2*9.);float d=abs(sin(clamp(an-a0-w,-1.57,1.57)*1.))*r;float da=cos(an-a0-w);cr=max(cr,(da>0.?1.:0.)*(1.-smoothstep(.0006,.0026*(1.-r/max(L,.001))+.0008,d))*(1.-smoothstep(L*.75,L,r)));}
+for(int j=1;j<4;j++){float R=Catlak.z*(.035+.055*j)*(1.+.10*sin(an*5.+j*2.)+.05*sin(an*11.+j));float g0=step(.15,sin(an*2.+j*1.9)+.3*sin(an*5.));cr=max(cr,g0*(1.-smoothstep(.0005,.0018,abs(r-R)))*.8);}
+float hale=exp(-r*r*900.)*Catlak.z;float ya=0.;if(Yama>0.){float2 b2=float2(q.x*.94+q.y*.34,q.y*.94-q.x*.34);ya=(1.-smoothstep(.115,.122,abs(b2.x)))*(1.-smoothstep(.034,.038,abs(b2.y)))*Yama;}
+float ck=saturate(cr+hale*.35);c=c*(1.-ck*.3)+float3(.92,.96,1.)*ck*(.05+Isik*.30);a=saturate(a+ck*.34);
+float3 yc=float3(.70,.69,.65)*(.05+Isik*.34)*(.93+.07*sin(uv.x*900.));c=lerp(c,yc,ya);a=lerp(a,1.,ya*.97);}
+c=lerp(c,ec,el);a=lerp(a,1.,el);return float4(c*ResolvedView.OneOverPreExposure,a);''',F4,uv=m.n('TextureCoordinate'),D=m.n('TextureObjectParameter',parameter_name='Doku',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),O=m.n('TextureObjectParameter',parameter_name='Orten',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),Isik=m.sp('Isik',0),Cizik=m.sp('Cizik',0),Eldiven=m.vp('Eldiven',(-1,.5,0)),Yon=m.sp('Yon',1),Catlak=m.vp('Catlak',(.6,.4,0)),Yama=m.sp('Yama',0))
     e=m.n('ComponentMask',r=True,g=True,b=True,a=False);mel.connect_material_expressions(c,'',e,'');m.cik(e,'MP_EMISSIVE_COLOR')
     a=m.n('ComponentMask',r=False,g=False,b=False,a=True);mel.connect_material_expressions(c,'',a,'');m.cik(a,'MP_OPACITY');m.bit()
 @adim('Buz taneleri')
@@ -61,4 +68,15 @@ def _():
         for k,v in dict(filename=P+'Kaynak_Varliklar/08_Ses/Teyp/'+f+'.wav',destination_path=D,automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
         unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])
         if not eal.does_asset_exist(D+'/'+f): R['hata'].append(f)
+@adim('Gok izleri')
+def _():
+    AD=dict(shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_ADDITIVE,two_sided=True)
+    # Kuyruklu yıldız: baş (yeşilimsi beyaz), düz mavi gaz kuyruğu, kıvrık sarımsı toz kuyruğu. uv.x baştan uca.
+    m=Mat('M_TZ_Kuyruklu','Materials',**AD)
+    m.cik(m.h('''float x=uv.x-.08,y=(uv.y-.5)*.42;float r=length(float2(x,y));float3 c=float3(.80,1.,.92)*(exp(-r*r*52000.)*1.6+exp(-r*95.)*.55+exp(-r*26.)*.10);float t=saturate(x/.90);float on=smoothstep(-.012,.02,x);
+float ig=.0035+.016*t;float lif=.75+.25*sin(y*900.+x*14.)*sin(y*410.-x*9.);c+=float3(.36,.58,1.)*exp(-y*y/(ig*ig))*pow(1.-t,1.5)*on*.26*lif;
+float yc=.105*t*t;float dg=.007+.050*t;float d=(y-yc)/dg;c+=float3(1.,.86,.62)*exp(-d*d*(d<0.?2.2:.8))*pow(1.-t,1.15)*on*.34;
+float k=saturate((1.-uv.x)*8.)*saturate(uv.x*30.)*saturate((.5-abs(uv.y-.5))*14.);return c*k*Guc*.62*ResolvedView.OneOverPreExposure;''',uv=m.n('TextureCoordinate'),Guc=m.sp('Guc',.5)),'MP_EMISSIVE_COLOR');m.bit()
+    m=Mat('M_TZ_Yildiz','Materials',used_with_instanced_static_meshes=True,**AD)
+    m.cik(m.h('float2 c=(uv-.5)*2.;float r2=dot(c,c);return float3(1.,.93,.80)*(exp(-r2*260.)*1.5+exp(-r2*22.)*.07)*ResolvedView.OneOverPreExposure;',uv=m.n('TextureCoordinate')),'MP_EMISSIVE_COLOR');m.bit()
 R['bitti']=True;kaydet()

@@ -725,7 +725,8 @@ void AA9ExpeditionController::TickAscent(float Dt, FLines& Out)
 	if (MeteorAt > 0.0 && Alt > MeteorAt)
 	{
 		UA9MeteorSubsystem* Sky = GetWorld()->GetSubsystem<UA9MeteorSubsystem>();
-		if (Alt > 45000.0 || (Sky && Sky->StreakAbove())) { MeteorAt = -1.0; }
+		if (Alt > 45000.0) { MeteorAt = -1.0; }
+		else if (Sky && Sky->StreakAbove()) { MeteorAt = -1.0; A9LunarMemory::Get().bLaunchStar = true; A9LunarMemory::Save(); }
 	}
 
 	if (PhaseTime > 9.f && !bIgnitionSaid) { bIgnitionSaid = true; Say(TEXT("EX_Tower")); }

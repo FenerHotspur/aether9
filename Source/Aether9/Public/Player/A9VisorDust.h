@@ -23,6 +23,8 @@ public:
 	/** Üste girince fırçalanır: toz gider, çizik kalır. */
 	void Brush() { for (float& V : Cells) { V *= 0.12f; } bChanged = true; }
 	float Mean() const;
+	/** Çatlak: 0 yok, 1 en geniş. At: camdaki yeri (0-1). Yama: 0-1, beyaz bant. */
+	void SetCrack(float Amount, const FVector2D& At, float Patch);
 	float Scratch = 0.f;
 
 	static constexpr int32 W = 64;

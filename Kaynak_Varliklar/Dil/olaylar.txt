@@ -1,0 +1,36 @@
+It Was Green|Den var grøn|Yeşildi
+1 December 2029|1. december 2029|1 Aralık 2029
+Arrives after a star falls behind your rocket|Kommer, når en stjerne er faldet bag din raket|Roketinin arkasından bir yıldız kayınca gelir
+The pump cleared itself|Pumpen rensede sig selv|Pompa kendiliğinden açıldı
+Impact on the horizon. Grains will arrive in under a minute. Get indoors or behind the lander|Nedslag i horisonten. Kornene er her om under et minut. Gå indenfor eller om bag landeren|Ufukta çarpma. Taneler bir dakikadan önce gelir. İçeri gir ya da aracın arkasına geç
+Grains struck the suit. Check the visor|Korn ramte dragten. Tjek visiret|Taneler elbiseye çarptı. Vizöre bak
+The grains missed you. Good shelter|Kornene ramte dig ikke. God dækning|Taneler sana değmedi. İyi siper
+Solar noise on the link. Earth may not hear you for two minutes|Solstøj på forbindelsen. Jorden kan måske ikke høre dig i to minutter|Hatta güneş gürültüsü var. Dünya seni iki dakika duymayabilir
+The link is clear again|Forbindelsen er klar igen|Hat yeniden temiz
+Cooling pump is labouring. Water is going twice as fast|Kølepumpen kæmper. Vandet bruges dobbelt så hurtigt|Soğutma pompası zorlanıyor. Su iki kat hızlı gidiyor
+E: Switch to the second pump|E: Skift til pumpe to|E: İkinci pompaya geç
+Second pump running. Brush the dust off when you are home|Pumpe to kører. Børst støvet af, når du er hjemme|İkinci pompa çalışıyor. Dönünce tozu fırçala
+Two drive motors tripped. Stop and reset the breaker|To drivmotorer slog fra. Stop og slå sikringen til|İki tekerlek motoru attı. Dur ve şalteri kur
+E: Reset the drive breaker|E: Slå motorsikringen til|E: Motor şalterini kur
+All four motors are back|Alle fire motorer kører igen|Dört motor da geri geldi
+Deep shadow. The boots are cooling fast. Walk to the light|Dyb skygge. Støvlerne køler hurtigt. Gå ud i lyset|Derin gölge. Botlar hızla soğuyor. Işığa yürü
+Back in the sun|Tilbage i solen|Yeniden güneşte
+The patch holds. Go back and change the visor|Lappen holder. Gå tilbage og skift visiret|Yama tuttu. Dön ve vizörü değiştir
+The suit is leaking. Hold a patch on the crack|Dragten lækker. Hold en lap på revnen|Elbise kaçırıyor. Çatlağa yama bastır
+The visor is cracked. It holds. Do not fall again|Visiret er revnet. Det holder. Fald ikke igen|Vizör çatladı. Tutuyor. Bir daha düşme
+Fresh scratches on the visor. The seal holds|Nye ridser i visiret. Pakningen holder|Vizörde yeni çizikler var. Conta sağlam
+F: Hold the patch on the visor|F: Hold lappen på visiret|F: Yamayı vizöre bastır
+E: Stand up|E: Rejs dig|E: Ayağa kalk
+New visor fitted. The seal holds|Nyt visir monteret. Pakningen holder|Yeni vizör takıldı. Conta sağlam
+A weak beat on the receiver, north of here|Et svagt slag på modtageren, nord herfra|Alıcıda zayıf bir vuruş, kuzey yönünde
+A weak beat on the receiver, north-east of here|Et svagt slag på modtageren, nordøst herfra|Alıcıda zayıf bir vuruş, kuzeydoğu yönünde
+A weak beat on the receiver, east of here|Et svagt slag på modtageren, øst herfra|Alıcıda zayıf bir vuruş, doğu yönünde
+A weak beat on the receiver, south-east of here|Et svagt slag på modtageren, sydøst herfra|Alıcıda zayıf bir vuruş, güneydoğu yönünde
+A weak beat on the receiver, south of here|Et svagt slag på modtageren, syd herfra|Alıcıda zayıf bir vuruş, güney yönünde
+A weak beat on the receiver, south-west of here|Et svagt slag på modtageren, sydvest herfra|Alıcıda zayıf bir vuruş, güneybatı yönünde
+A weak beat on the receiver, west of here|Et svagt slag på modtageren, vest herfra|Alıcıda zayıf bir vuruş, batı yönünde
+A weak beat on the receiver, north-west of here|Et svagt slag på modtageren, nordvest herfra|Alıcıda zayıf bir vuruş, kuzeybatı yönünde
+There is one thing I never told anybody, because it sounds made up. The morning he left I was on the beach with ten thousand people. When the rocket was small enough to cover with a thumb, a star fell behind it. Green, and then white. Nobody near me said a word about it.|Der er én ting, jeg aldrig har fortalt nogen, fordi den lyder opdigtet. Den morgen han tog af sted, stod jeg på stranden sammen med ti tusind mennesker. Da raketten var så lille, at man kunne dække den med en tommelfinger, faldt der en stjerne bag den. Grøn, og så hvid. Ingen omkring mig sagde et ord om det.|Kimseye anlatmadığım bir şey var, çünkü uydurma gibi geliyor. Onun gittiği sabah on bin kişiyle birlikte kumsaldaydım. Roket bir başparmakla kapatılacak kadar küçüldüğünde arkasından bir yıldız kaydı. Yeşil, sonra beyaz. Yanımdakilerden hiçbiri bir şey söylemedi.
+I can tell you how many of those burn up in a day, and that one of them had to be somewhere. I made a wish anyway, and I was cross with myself all the way home.|Jeg kan sige dig, hvor mange af den slags der brænder op på en dag, og at en af dem jo måtte være et sted. Jeg ønskede alligevel noget, og jeg var irriteret på mig selv hele vejen hjem.|Bir günde kaç tanesinin yandığını sana söyleyebilirim. Birinin de bir yerde olması gerekiyordu. Yine de bir dilek tuttum ve eve dönene kadar kendime kızdım.
+When he was old I asked him if he had seen it. He said no, he had been busy. Half an hour later, over the washing up, he said: it was green.|Da han var gammel, spurgte jeg, om han havde set den. Nej, sagde han, han havde haft travlt. En halv time senere, over opvasken, sagde han: den var grøn.|Yaşlandığında görüp görmediğini sordum. Hayır dedi, işim vardı. Yarım saat sonra bulaşık yıkarken konuştu: yeşildi.
+I have no lesson for you. I only wanted somebody to have it.|Jeg har ingen lære til dig. Jeg ville bare gerne have, at nogen har den.|Sana verecek bir dersim yok. Yalnızca birinde dursun istedim.

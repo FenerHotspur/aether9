@@ -988,7 +988,7 @@ Sputnik #, a Soviet satellite, becomes the first object in orbit. It carries no 
 Yuri Gagarin circles Earth once in Vostok #, the first human in space	Yuri Gagarin Vostok # ile Dünya'yı bir kez dolanır; uzaydaki ilk insan
 # February #	# Şubat #
 John Glenn flies three orbits. A false heat shield warning makes his return tense	John Glenn üç tur atar. Yanlış bir ısı kalkanı uyarısı dönüşü gerginleştirir
-# December #	# Aralık #
+1 December 2029	1 Aralık 2029
 Gemini VI-A meets Gemini VII: the first rendezvous of two crewed ships	Gemini VI-A, Gemini VII ile buluşur: iki insanlı geminin ilk buluşması
 # March #	# Mart #
 Gemini VIII makes the first docking, then spins out of control. The crew recovers	Gemini VIII ilk kenetlenmeyi yapar, sonra denetimsiz döner. Ekip toparlar
@@ -3400,6 +3400,41 @@ DISTANCE	UZAKLIK
 LEFT STICK: STEER   RT / LT: SPEED	SOL ÇUBUK: YÖN VER   RT / LT: HIZ
 Breathe	Nefes al
 Hold the button until the red goes away.	Kırmızı çekilene kadar düğmeyi basılı tut.
+It Was Green	Yeşildi
+Arrives after a star falls behind your rocket	Roketinin arkasından bir yıldız kayınca gelir
+The pump cleared itself	Pompa kendiliğinden açıldı
+Impact on the horizon. Grains will arrive in under a minute. Get indoors or behind the lander	Ufukta çarpma. Taneler bir dakikadan önce gelir. İçeri gir ya da aracın arkasına geç
+Grains struck the suit. Check the visor	Taneler elbiseye çarptı. Vizöre bak
+The grains missed you. Good shelter	Taneler sana değmedi. İyi siper
+Solar noise on the link. Earth may not hear you for two minutes	Hatta güneş gürültüsü var. Dünya seni iki dakika duymayabilir
+The link is clear again	Hat yeniden temiz
+Cooling pump is labouring. Water is going twice as fast	Soğutma pompası zorlanıyor. Su iki kat hızlı gidiyor
+E: Switch to the second pump	E: İkinci pompaya geç
+Second pump running. Brush the dust off when you are home	İkinci pompa çalışıyor. Dönünce tozu fırçala
+Two drive motors tripped. Stop and reset the breaker	İki tekerlek motoru attı. Dur ve şalteri kur
+E: Reset the drive breaker	E: Motor şalterini kur
+All four motors are back	Dört motor da geri geldi
+Deep shadow. The boots are cooling fast. Walk to the light	Derin gölge. Botlar hızla soğuyor. Işığa yürü
+Back in the sun	Yeniden güneşte
+The patch holds. Go back and change the visor	Yama tuttu. Dön ve vizörü değiştir
+The suit is leaking. Hold a patch on the crack	Elbise kaçırıyor. Çatlağa yama bastır
+The visor is cracked. It holds. Do not fall again	Vizör çatladı. Tutuyor. Bir daha düşme
+Fresh scratches on the visor. The seal holds	Vizörde yeni çizikler var. Conta sağlam
+F: Hold the patch on the visor	F: Yamayı vizöre bastır
+E: Stand up	E: Ayağa kalk
+New visor fitted. The seal holds	Yeni vizör takıldı. Conta sağlam
+A weak beat on the receiver, north of here	Alıcıda zayıf bir vuruş, kuzey yönünde
+A weak beat on the receiver, north-east of here	Alıcıda zayıf bir vuruş, kuzeydoğu yönünde
+A weak beat on the receiver, east of here	Alıcıda zayıf bir vuruş, doğu yönünde
+A weak beat on the receiver, south-east of here	Alıcıda zayıf bir vuruş, güneydoğu yönünde
+A weak beat on the receiver, south of here	Alıcıda zayıf bir vuruş, güney yönünde
+A weak beat on the receiver, south-west of here	Alıcıda zayıf bir vuruş, güneybatı yönünde
+A weak beat on the receiver, west of here	Alıcıda zayıf bir vuruş, batı yönünde
+A weak beat on the receiver, north-west of here	Alıcıda zayıf bir vuruş, kuzeybatı yönünde
+There is one thing I never told anybody, because it sounds made up. The morning he left I was on the beach with ten thousand people. When the rocket was small enough to cover with a thumb, a star fell behind it. Green, and then white. Nobody near me said a word about it.	Kimseye anlatmadığım bir şey var, çünkü uydurma gibi geliyor. Onun gittiği sabah on bin kişiyle birlikte kumsaldaydım. Roket bir başparmakla kapatılacak kadar küçüldüğünde arkasından bir yıldız kaydı. Yeşil, sonra beyaz. Yanımdakilerden hiçbiri bir şey söylemedi.
+I can tell you how many of those burn up in a day, and that one of them had to be somewhere. I made a wish anyway, and I was cross with myself all the way home.	Bir günde kaç tanesinin yandığını sana söyleyebilirim. Birinin de bir yerde olması gerekiyordu. Yine de bir dilek tuttum ve eve dönene kadar kendime kızdım.
+When he was old I asked him if he had seen it. He said no, he had been busy. Half an hour later, over the washing up, he said: it was green.	Yaşlandığında görüp görmediğini sordum. Hayır dedi, işim vardı. Yarım saat sonra bulaşık yıkarken konuştu: yeşildi.
+I have no lesson for you. I only wanted somebody to have it.	Sana verecek bir dersim yok. Yalnızca birinde dursun istedim.
 SKY MAP	gök haritası
 LOGBOOK	defter
 CALCULATOR	hesap makinesi

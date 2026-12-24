@@ -49,6 +49,17 @@ struct AETHER9_API FA9MoonSite
 	FVector Unpack(int32 V) const;
 };
 
+/** Yaşanan olay: ad ve bir sayı. Dilden bağımsız. */
+USTRUCT()
+struct AETHER9_API FA9EventNote
+{
+	GENERATED_BODY()
+
+	UPROPERTY() FString What;
+	UPROPERTY() int32 Value = 0;
+	UPROPERTY() FDateTime When = FDateTime(0);
+};
+
 USTRUCT()
 struct AETHER9_API FA9LunarMemoryRecord
 {
@@ -72,6 +83,10 @@ struct AETHER9_API FA9LunarMemoryRecord
 	UPROPERTY() TArray<FA9TalkNote> Talk;
 	/** Oyuncunun ve üs mürettebatının bedeni, dozimetreleri ve günlük sağlık planı. */
 	UPROPERTY() FA9HealthRecord Health;
+	/** Kalkışta yıldız kaydı: Nora'nın mektubunu getirir. */
+	UPROPERTY() bool bLaunchStar = false;
+	/** Yüzeyde yaşanan olaylar, en çok 40. */
+	UPROPERTY() TArray<FA9EventNote> Events;
 };
 
 UCLASS()

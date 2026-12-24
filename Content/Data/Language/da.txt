@@ -988,7 +988,7 @@ Sputnik #, a Soviet satellite, becomes the first object in orbit. It carries no 
 Yuri Gagarin circles Earth once in Vostok #, the first human in space	Jurij Gagarin flyver én gang rundt om Jorden i Vostok #, det første menneske i rummet
 # February #	#. februar #
 John Glenn flies three orbits. A false heat shield warning makes his return tense	John Glenn flyver tre omløb. En falsk advarsel om varmeskjoldet gør hjemturen spændt
-# December #	#. december #
+1 December 2029	1. december 2029
 Gemini VI-A meets Gemini VII: the first rendezvous of two crewed ships	Gemini VI-A møder Gemini VII: det første møde mellem to bemandede skibe
 # March #	#. marts #
 Gemini VIII makes the first docking, then spins out of control. The crew recovers	Gemini VIII laver den første dokning og spinner så ud af kontrol. Besætningen klarer sig
@@ -3400,6 +3400,41 @@ DISTANCE	AFSTAND
 LEFT STICK: STEER   RT / LT: SPEED	VENSTRE STIK: STYR   RT / LT: FART
 Breathe	Træk vejret
 Hold the button until the red goes away.	Hold knappen, til det røde forsvinder.
+It Was Green	Den var grøn
+Arrives after a star falls behind your rocket	Kommer, når en stjerne er faldet bag din raket
+The pump cleared itself	Pumpen rensede sig selv
+Impact on the horizon. Grains will arrive in under a minute. Get indoors or behind the lander	Nedslag i horisonten. Kornene er her om under et minut. Gå indenfor eller om bag landeren
+Grains struck the suit. Check the visor	Korn ramte dragten. Tjek visiret
+The grains missed you. Good shelter	Kornene ramte dig ikke. God dækning
+Solar noise on the link. Earth may not hear you for two minutes	Solstøj på forbindelsen. Jorden kan måske ikke høre dig i to minutter
+The link is clear again	Forbindelsen er klar igen
+Cooling pump is labouring. Water is going twice as fast	Kølepumpen kæmper. Vandet bruges dobbelt så hurtigt
+E: Switch to the second pump	E: Skift til pumpe to
+Second pump running. Brush the dust off when you are home	Pumpe to kører. Børst støvet af, når du er hjemme
+Two drive motors tripped. Stop and reset the breaker	To drivmotorer slog fra. Stop og slå sikringen til
+E: Reset the drive breaker	E: Slå motorsikringen til
+All four motors are back	Alle fire motorer kører igen
+Deep shadow. The boots are cooling fast. Walk to the light	Dyb skygge. Støvlerne køler hurtigt. Gå ud i lyset
+Back in the sun	Tilbage i solen
+The patch holds. Go back and change the visor	Lappen holder. Gå tilbage og skift visiret
+The suit is leaking. Hold a patch on the crack	Dragten lækker. Hold en lap på revnen
+The visor is cracked. It holds. Do not fall again	Visiret er revnet. Det holder. Fald ikke igen
+Fresh scratches on the visor. The seal holds	Nye ridser i visiret. Pakningen holder
+F: Hold the patch on the visor	F: Hold lappen på visiret
+E: Stand up	E: Rejs dig
+New visor fitted. The seal holds	Nyt visir monteret. Pakningen holder
+A weak beat on the receiver, north of here	Et svagt slag på modtageren, nord herfra
+A weak beat on the receiver, north-east of here	Et svagt slag på modtageren, nordøst herfra
+A weak beat on the receiver, east of here	Et svagt slag på modtageren, øst herfra
+A weak beat on the receiver, south-east of here	Et svagt slag på modtageren, sydøst herfra
+A weak beat on the receiver, south of here	Et svagt slag på modtageren, syd herfra
+A weak beat on the receiver, south-west of here	Et svagt slag på modtageren, sydvest herfra
+A weak beat on the receiver, west of here	Et svagt slag på modtageren, vest herfra
+A weak beat on the receiver, north-west of here	Et svagt slag på modtageren, nordvest herfra
+There is one thing I never told anybody, because it sounds made up. The morning he left I was on the beach with ten thousand people. When the rocket was small enough to cover with a thumb, a star fell behind it. Green, and then white. Nobody near me said a word about it.	Der er én ting, jeg aldrig har fortalt nogen, fordi den lyder opdigtet. Den morgen han tog af sted, stod jeg på stranden sammen med ti tusind mennesker. Da raketten var så lille, at man kunne dække den med en tommelfinger, faldt der en stjerne bag den. Grøn, og så hvid. Ingen omkring mig sagde et ord om det.
+I can tell you how many of those burn up in a day, and that one of them had to be somewhere. I made a wish anyway, and I was cross with myself all the way home.	Jeg kan sige dig, hvor mange af den slags der brænder op på en dag, og at en af dem jo måtte være et sted. Jeg ønskede alligevel noget, og jeg var irriteret på mig selv hele vejen hjem.
+When he was old I asked him if he had seen it. He said no, he had been busy. Half an hour later, over the washing up, he said: it was green.	Da han var gammel, spurgte jeg, om han havde set den. Nej, sagde han, han havde haft travlt. En halv time senere, over opvasken, sagde han: den var grøn.
+I have no lesson for you. I only wanted somebody to have it.	Jeg har ingen lære til dig. Jeg ville bare gerne have, at nogen har den.
 SKY MAP	himmelkort
 LOGBOOK	logbog
 CALCULATOR	lommeregner

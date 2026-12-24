@@ -2,6 +2,7 @@
 
 #include "Radio/A9RadioSubsystem.h"
 
+#include "Events/AetherEventDirector.h"
 #include "Presentation/A9PresentationSubsystem.h"
 
 #include "Operations/A9Operations.h"
@@ -448,7 +449,7 @@ void UA9RadioSubsystem::Tick(float)
 	if (!bFlying && IsPanelOpen()) { Panel->RemoveFromParent(); }
 	PeriodClock += Dt;
 	LinkIn -= Dt;
-	if (LinkIn <= 0.f) { LinkIn = 0.5f; TickLink(); }
+	if (LinkIn <= 0.f) { LinkIn = 0.5f; TickLink(); Uplink.Quality *= UAetherEventDirectorSubsystem::Jam(GetGameInstance()->GetWorld()); }
 
 	// Görev müziği: yalnız istenirse, radyo kapalıyken, her an için bir kez.
 	if (!bOn && bMissionMusic && bFlying)

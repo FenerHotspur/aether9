@@ -4,6 +4,8 @@
 // Sonuç: Saved/A9_OzTest.txt (satır başına GECTI / KALDI). Bu bir YAZILIM testidir; gerçek kumanda testi değildir.
 
 #include "Moonbase/A9BaseSite.h"
+#include "Events/AetherEventDirector.h"
+#include "Player/A9Fall.h"
 #include "Audio/A9AcousticsSubsystem.h"
 #include "CoreMinimal.h"
 #include "Itv/A9ItvOrbit.h"
@@ -755,6 +757,9 @@ namespace
 						FString LabText; const bool bLabOk = A9Lab::SelfTest(LabText);
 						X.Check(TEXT("laboratuvar: birimler, sureler, oksijen, dusme"), bLabOk, LabText);
 						FString SubText; const bool bSubOk = A9Subs::SelfTest(SubText); X.Check(TEXT("altyazi: butun sozler, uc dil, dort boy"), bSubOk, SubText);
+						FString HullText; const bool bHullOk = FA9SuitHull::SelfTest(HullText); X.Check(TEXT("elbise: cam kademeleri, kacak, yama, donus payi"), bHullOk, HullText);
+						FString FallText; const bool bFallOk = UA9Fall::SelfTest(FallText); X.Check(TEXT("dusme: sebep, kurtulma, kalkma"), bFallOk, FallText);
+						FString EventText; const bool bEventOk = UAetherEventDirectorSubsystem::SelfTest(EventText); X.Check(TEXT("olaylar: tur, tempo, tohum"), bEventOk, EventText);
 						FString TossWords; const bool bTossOk = AA9ItvOrbit::TossTest(TossWords); X.Check(TEXT("atilan esya: karar ve sozler"), bTossOk, TossWords);
 						FString LifeText; const bool bLifeOk = AA9ItvOrbit::LifeTest(LifeText);
 						X.Check(TEXT("gemi ekibi: nobet, ogun, uyku, meslek isleri"), bLifeOk, LifeText);

@@ -30,6 +30,8 @@ public:
 	FVector SeatEye() const;
 	/** İnilecek yer: sol yan. */
 	FVector ExitPoint() const;
+	/** Olay: sürücü şalteri attıysa gücün kalan payı. */
+	float PowerLimit = 1.f;
 	double GetSpeed() const { return Speed; }        // cm/s
 	double GetHeading() const { return Yaw; }
 	float GetDroveM() const { return DroveM; }
