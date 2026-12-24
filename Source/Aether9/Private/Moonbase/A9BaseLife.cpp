@@ -24,7 +24,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Home, Log, All);
 namespace
 {
 	TAutoConsoleVariable<float> CVarHomeHour(TEXT("a9.UsSaat"), -1.f, TEXT("Üs günü sınaması: 0-24, -1 = üssün saati"));
-	TAutoConsoleVariable<int32> CVarHomeBody(TEXT("a9.UsBeden"), 0, TEXT("Yalnız sınama: 1 = üssün kendi insanı yerine gemi ekibinin bedenleri, 2 = ayrıca oyuncu uzakta da kapı oynar"));
+	TAutoConsoleVariable<int32> CVarHomeBody(TEXT("a9.UsBeden"), 0, TEXT("Yalnız sınama: 1 = üssün kendi insanı yerine gemi ekibinin bedenleri, 2 = ayrıca oyuncu uzakta da kapı oynar, 3 = Mira, Tomas, Ines"));
 	constexpr int32 Hab = static_cast<int32>(EA9Building::Habitat);
 	constexpr double Deck0 = 30.0, Tunnel = 230.0, FootOut = 9.0, HelmetUp = 2.1;      // cm: döşeme, hava kilidi, ayak aralığının yarısı
 	const FVector Nil = FVector::ZeroVector;
@@ -98,7 +98,7 @@ double AA9BaseSite::HomeHour() const
 int32 AA9BaseSite::PersonAt(int32 I) const
 {
 	static const EA9CrewPost Post[3] = { EA9CrewPost::Engineer, EA9CrewPost::Medical, EA9CrewPost::Science };
-	if (CVarHomeBody.GetValueOnGameThread() > 0) { return 1 + I; }
+	if (const int32 Test = CVarHomeBody.GetValueOnGameThread()) { return Test == 3 ? 24 + I : 1 + I; }
 	bool bChosen = false;
 	CrewName(I, &bChosen);
 	const FA9CrewFile* F = A9Crew::File();
