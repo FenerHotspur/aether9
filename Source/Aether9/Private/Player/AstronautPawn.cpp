@@ -887,11 +887,11 @@ void AAstronautPawn::UpdateFloating(float DeltaSeconds)
 {
 	// Meridian'daki hareketin kemerli hâli. Serbest düşüşte tam, motor çalışırken neredeyse yok, yere değince durur.
 	float Goal = 0.f;
-	const AActor* Craft = GetAttachParentActor();
+	const ASpacecraftActor* Craft = Cast<ASpacecraftActor>(GetAttachParentActor());
 	if (const USpacecraftFlightComponent* Flight = Craft ? Craft->FindComponentByClass<USpacecraftFlightComponent>() : nullptr)
 	{
 		const float Throttle = Flight->GetActualThrottle() * Flight->GetThrustScale();
-		const bool bResting = Flight->HasGravity() && Throttle < 0.02f && Craft->GetVelocity().Size() < 4.0;
+		const bool bResting = Craft->HasLanded() && Throttle < 0.02f;
 		Goal = bResting ? 0.f : FMath::Lerp(1.f, 0.12f, FMath::Clamp(Throttle * 8.f, 0.f, 1.f));
 	}
 	// Şalter seçerken ve yakından bakarken el ile göz ayrılmasın.

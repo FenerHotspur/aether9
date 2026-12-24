@@ -172,7 +172,7 @@ void UA9CabinLight::Tick(float DeltaTime)
 	if (Job.IsValid() && Job.IsReady())
 	{
 		Goal = Job.Consume();
-		if (bFirst) { Now = Goal; bFirst = false; }
+		if (bFirst) { Now = Goal; bFirst = false; bStill = false; }
 	}
 	Wait -= DeltaTime;
 	if (Wait <= 0.f && !Job.IsValid())

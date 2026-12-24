@@ -195,11 +195,11 @@ void UA9CabinToys::Tick(float DeltaTime)
 	LastOmega = Omega;
 	FVector G = FVector::ZeroVector;
 	const AAstronautPawn* Pilot = Cast<AAstronautPawn>(PC->GetPawn());
-	const AActor* Craft = Pilot->GetAttachParentActor();
+	const ASpacecraftActor* Craft = Cast<ASpacecraftActor>(Pilot->GetAttachParentActor());
 	if (const USpacecraftFlightComponent* Flight = Craft ? Craft->FindComponentByClass<USpacecraftFlightComponent>() : nullptr)
 	{
 		const float Throttle = Flight->GetActualThrottle() * Flight->GetThrustScale();
-		Rest = Flight->HasGravity() && Throttle < 0.02f && Craft->GetVelocity().Size() < 4.0 ? Rest + Dt : 0.f;
+		Rest = Craft->HasLanded() && Throttle < 0.02f ? Rest + Dt : 0.f;
 		if (Rest > 0.6f) { G = F.InverseTransformVectorNoScale(Flight->GetGravityDirection()) * Flight->GetGravityAccel(); }
 		else { G = FVector(0, 0, -100.0 * Throttle * Flight->GetMaxMainThrustN() / FMath::Max(Flight->GetCurrentMass(), 500.f)); }
 		// Motorun titreşimi: ipi çok hafif oynatır.
