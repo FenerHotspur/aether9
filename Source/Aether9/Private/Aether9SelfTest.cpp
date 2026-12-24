@@ -14,6 +14,7 @@
 #include "Operations/A9Operations.h"
 #include "Horizon/A9FarSide.h"
 #include "Horizon/A9HorizonSim.h"
+#include "Environment/A9CabinToys.h"
 #include "Semiotic/A9Semiotic.h"
 #include "Archive/A9HistoricalArchive.h"
 #include "Career/A9Career.h"
@@ -559,6 +560,8 @@ namespace
 					}
 					FString SignText; const bool bSign = A9Semiotic::SelfTest(SignText);
 					X.Check(TEXT("isaret dili: renk, sekil ve ses tek anlamli"), bSign, SignText);
+					FString ToyText; const bool bToy = UA9CabinToys::SelfTest(ToyText);
+					X.Check(TEXT("kokpit oyuncagi: ay saliniminin suresi, agirliksiz durus"), bToy, ToyText);
 					FString SaveText; const bool bSave = A9Save::SelfTest(SaveText);
 					X.Check(TEXT("kayit katmani: donen kopya, yarim yazma, bozuk dosya, silme, yeni surum"), bSave, SaveText);
 					int32 Have = 0, Want = 0; FString Miss;

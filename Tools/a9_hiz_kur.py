@@ -29,7 +29,7 @@ t/=8.;float k=Guc*smoothstep(.35,1.05,r);return lerp(t,t*float3(.72,.92,1.22)+fl
     for n in('uv','d'): i=unreal.CustomInput();i.set_editor_property('input_name',n);a.append(i)
     c.set_editor_property('inputs',a);c.set_editor_property('code','float2 p=uv*2.-1.;float r=dot(p,p);return saturate(exp(-r*2.6)*saturate(1.-r)*d*.95);')
     mel.connect_material_expressions(uv,'',c,'uv');mel.connect_material_expressions(d,'',c,'d');mel.connect_material_property(c,'',unreal.MaterialProperty.MP_OPACITY)
-    k=mel.create_material_expression(m,unreal.MaterialExpressionCustom,-350,300);k.set_editor_property('output_type',unreal.CustomMaterialOutputType.CMOT_FLOAT3);k.set_editor_property('inputs',[]);k.set_editor_property('code','return float3(1.,.91,.76)*.95*ResolvedView.OneOverPreExposure;');mel.connect_material_property(k,'',unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    k=mel.create_material_expression(m,unreal.MaterialExpressionCustom,-350,300);k.set_editor_property('output_type',unreal.CustomMaterialOutputType.CMOT_FLOAT3);k.set_editor_property('inputs',[]);k.set_editor_property('code','return float3(1.,.92,.78)*2.1*ResolvedView.OneOverPreExposure;');mel.connect_material_property(k,'',unreal.MaterialProperty.MP_EMISSIVE_COLOR)
     mel.recompile_material(m);R['toz']=eal.save_loaded_asset(m)
 except Exception: R['hata'].append(traceback.format_exc())
 R['bitti']=True;json.dump(R,open(P+'Saved/A9_HIZ_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)

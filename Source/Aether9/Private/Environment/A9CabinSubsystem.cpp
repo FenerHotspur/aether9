@@ -34,7 +34,7 @@ namespace
 	TAutoConsoleVariable<float> CVarDust(TEXT("a9.KabinToz"), 1.f, TEXT("Kabinde güneşte görünen toz tanecikleri: 0 = yok, 1 = olağan, 2 = yoğun."));
 
 	const TCHAR* Root = TEXT("/Game/Aether9/Immersion/");
-	constexpr int32 MaxMotes = 120;
+	constexpr int32 MaxMotes = 220;
 	// Kokpit v3 çerçevesinde yerler (cm). Raf: LMP kol dayanaklarının üstü.
 	const FVector ShelfAt(69.0, 40.0, 429.2), HelmetAt(69.0, 40.0, 443.8);
 	const FBox MoteBox(FVector(22, -92, 425), FVector(118, 92, 548));
@@ -299,14 +299,14 @@ void UA9CabinSubsystem::TickMotes(float Dt, bool bShow)
 		const FVector To = Eye - P.Pos;
 		const double Dist = To.Size();
 		// Uzaktaki tanecik bir pikselin altına inince titremesin: en az ~1.1 piksel çizilir, parlaklığı alanla düşer.
-		const double Min = Dist * 0.0011, Real = P.Size, Draw = FMath::Max(Real, Min);
+		const double Min = Dist * 0.0013, Real = P.Size, Draw = FMath::Max(Real, Min);
 		const float Glint = 0.75f + 0.25f * FMath::Sin(Clock * (0.8f + P.Size * 20.f) + P.Phase * 3.f);   // düzensiz tiftik dönerken parlar
 		// Güneşe doğru bakınca öne saçılım: aynı taneciğin parlaklığı artar.
 		const float Forward = 0.35f + 1.9f * FMath::Pow(FMath::Clamp(static_cast<float>(FVector::DotProduct(-To / FMath::Max(Dist, 1.0), S)), 0.f, 1.f), 4.f);
 		const float Near = FMath::Clamp((static_cast<float>(Dist) - 14.f) / 14.f, 0.f, 1.f);
 		// Tavan lambalarının yakınında çok hafif seçilir.
-		const float Lamp = 0.10f * FMath::Exp(-static_cast<float>(FMath::Min((P.Pos - FVector(55, -25, 545)).SizeSquared(), (P.Pos - FVector(55, 25, 545)).SizeSquared())) / 1100.f);
-		const float Bright = i < Count ? FMath::Max(P.Lit * Forward, Lamp) * Glint * Near * static_cast<float>(FMath::Square(Real / Draw)) * FMath::Max(Amount, 1.f) : 0.f;
+		const float Lamp = 0.24f * FMath::Exp(-static_cast<float>(FMath::Min((P.Pos - FVector(55, -25, 545)).SizeSquared(), (P.Pos - FVector(55, 25, 545)).SizeSquared())) / 1100.f);
+		const float Bright = i < Count ? FMath::Max(P.Lit * Forward, Lamp) * Glint * Near * static_cast<float>(Real / Draw) * FMath::Max(Amount, 1.f) : 0.f;
 		Scratch[i] = FTransform(FRotationMatrix::MakeFromZ(To).ToQuat(), P.Pos, Bright > 0.002f ? FVector(Draw * 2.2 / 100.0) : FVector::ZeroVector);
 		Motes->SetCustomDataValue(i, 0, Bright, false);
 	}
