@@ -30,3 +30,16 @@ for k,c in enumerate(((196,200,200),(142,148,150),(52,54,56),(44,120,178),(82,98
     n=cv2.GaussianBlur(rg.normal(0,1,(100,256)).astype(np.float32),(0,0),3);T[1948:2048,k*256:(k+1)*256]=np.clip(np.array(c)+n[...,None]/n.std()*5,0,255)
 print(o,y+h0);assert y+h0<1944
 cv2.imwrite(K+'Mars/Doku/T_MU_Is.png',T);cv2.imwrite('/tmp/is.jpg',cv2.resize(T,(1400,1400),interpolation=cv2.INTER_AREA));open(os.path.dirname(os.path.abspath(__file__))+'/a9_is_yer.py','w').write('YER='+repr(YER)+'\n')
+# Resimdeki yazının önünden payandalar geçiyor: gövde yan paneli temiz boyanır, yazı yeniden yazılır, aşınma eklenir.
+def _isru():
+    import cv2,numpy as np
+    from PIL import Image,ImageDraw,ImageFont
+    f=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/Kaynak_Varliklar/Mars/Doku/T_MU_Is.png';a=cv2.imread(f,-1);x,y,w,h=YER['ISRU'];r=np.random.default_rng(3)
+    p=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype(np.float32),(0,0),26);p=np.array((196,202,204),np.float32)*(1+.05*(p/p.std())[...,None]-.10*(np.linspace(0,1,h)[:,None,None]**3))+cv2.GaussianBlur(r.normal(0,1,(h,w,1)).astype(np.float32),(0,0),1.2)[...,None]*9
+    im=Image.fromarray(np.clip(p,0,255).astype(np.uint8));d=ImageDraw.Draw(im);F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf',92);d.text((w*.5,h*.50),'ISRU-1',font=F,fill=(38,36,34),anchor='mm')
+    q=np.asarray(im).astype(np.float32);k=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype(np.float32),(0,0),2.2);k/=k.std();m=np.clip((k-1.5)*2,0,1)[...,None];q=q*(1-m)+m*(150,152,155)
+    for yy in(8,h-9): cv2.line(q,(6,yy),(w-7,yy),(110,112,114),2)
+    for xx in(16,w-17):
+        for yy in(20,h-21): cv2.circle(q,(xx,yy),5,(96,98,100),-1,cv2.LINE_AA)
+    a[y:y+h,x:x+w,:3]=np.clip(q,0,255);cv2.imwrite(f,a);cv2.imwrite('/tmp/isru.jpg',a[y:y+h,x:x+w,:3])
+_isru()
