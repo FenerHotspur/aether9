@@ -62,6 +62,8 @@ public:
 	/** Yanıt bekleniyorsa iki seçenek, bekleme yoksa false. */
 	bool Options(FString& OutA, FString& OutB) const;
 	void Answer(int32 InChoice);
+	/** Olay konuşması: süren sohbeti keser (yer "alarm", ship_3.txt). Kadro eksikse sessiz kalır. */
+	void Call(const FString& Id);
 	bool IsTalking() const { return Now.Scene != nullptr; }
 	/** Şu an konuşan (A9ShipTalk::FPerson::Id) ya da -1; ağız: açıklık ve yayılma, 0-1 (sesin kendisinden). */
 	int32 Speaker() const { return SpeakLeft > 0.f ? SpeakerId : -1; }

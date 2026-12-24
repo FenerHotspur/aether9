@@ -105,6 +105,7 @@ private:
 	int32 FireJob() const;
 	FString FirePrompt() const;
 	void TestFire();
+	void Announce(const TCHAR* Id) const;
 	UStaticMeshComponent* Sheet(const TCHAR* Material, TObjectPtr<class UMaterialInstanceDynamic>& Out);
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Cloud;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UMaterialInstanceDynamic>> CloudMat;

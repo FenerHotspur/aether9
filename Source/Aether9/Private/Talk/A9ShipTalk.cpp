@@ -498,6 +498,25 @@ void UA9ShipTalkSubsystem::Begin(const A9ShipTalk::FPick& P)
 	Prepare();
 }
 
+void UA9ShipTalkSubsystem::Call(const FString& Id)
+{
+	const A9ShipTalk::FScene* S = A9ShipTalk::Library().FindByPredicate([&Id](const A9ShipTalk::FScene& X) { return X.Id == Id; });
+	if (!S || Where.IsEmpty()) { return; }
+	Hush();
+	Now = A9ShipTalk::FPick();
+	Queue.Reset();
+	bWaiting = false;
+	Crew = A9ShipTalk::Aboard();
+	Crew.RemoveAll([](const A9ShipTalk::FPerson& X) { return A9ShipTalk::Asleep().Contains(X.Id); });
+	FRandomStream R(FMath::Rand());
+	A9ShipTalk::FPick P;
+	P.Scene = S;
+	P.Key = S->Id;
+	if (!Seats(*S, A9ShipTalk::Life(), Crew, nullptr, R, P.Cast)) { UE_LOG(LogA9Ship, Display, TEXT("[A9] SOHBET: %s icin kadro eksik"), *Id); Gap = 30.f; return; }
+	Begin(P);
+	Scene = TEXT("any");
+}
+
 void UA9ShipTalkSubsystem::Prepare()
 {
 	Job.Reset();

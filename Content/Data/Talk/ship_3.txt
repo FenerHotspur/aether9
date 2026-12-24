@@ -1,0 +1,13 @@
+; Gemi sohbetleri 3: alarm. Yer "alarm" kendi kendine seçilmez; A9ItvFire olayın kendisi başlayınca çağırır. Söylenen her şey o an doğrudur.
+@alarm_smoke|alarm|work|-|0
+E|Smoke. Life support rack. It is the fan motor.|Røg. Livsstøtte-racket. Det er blæsermotoren.|Duman. Yaşam destek rafı. Fan motoru.
+L|On my way to the deck. Is it burning?|Jeg er på vej til dækket. Brænder det?|Güverteye gidiyorum. Yanıyor mu?
+E|Not yet. The power has to go first.|Ikke endnu. Strømmen skal væk først.|Henüz değil. Önce gücü kesmek lazım.
+D|I have the kit open. Nobody breathes near it.|Jeg har tasken åben. Ingen trækker vejret tæt på.|Çantayı açtım. Kimse yakınında nefes almasın.
+@alarm_fire|alarm|work|-|0
+E|Flame! Round, blue, small. It will not stay small.|Flamme! Rund, blå, lille. Den bliver ikke ved med at være lille.|Alev! Yuvarlak, mavi, küçük. Küçük kalmaz.
+L|The extinguisher is between the windows.|Slukkeren hænger mellem vinduerne.|Tüp iki pencerenin arasında.
+@alarm_out|alarm|work|-|1
+E|It is out. Give the air a minute.|Den er slukket. Giv luften et minut.|Söndü. Havaya bir dakika verin.
+D|Everybody look at me. Good. Nobody is coughing.|Kig på mig, alle sammen. Godt. Ingen hoster.|Herkes bana baksın. Güzel. Öksüren yok.
+L|I will write it in the log. You find us a new fan.|Jeg skriver det i loggen. Du finder en ny blæser.|Ben kayda geçiyorum. Sen bize yeni bir fan bul.

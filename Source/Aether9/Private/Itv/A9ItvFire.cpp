@@ -12,6 +12,7 @@
 #include "Engine/StaticMesh.h"
 #include "Living/A9LunarMemory.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Talk/A9ShipTalk.h"
 #include "UI/A9Tablet.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Fire, Log, All);
@@ -85,6 +86,8 @@ int32 AA9ItvOrbit::FireJob() const
 	return S == Dead ? 4 : 0;
 }
 
+void AA9ItvOrbit::Announce(const TCHAR* Id) const { if (UA9ShipTalkSubsystem* L = GetWorld()->GetSubsystem<UA9ShipTalkSubsystem>()) { L->Call(Id); } }
+
 bool AA9ItvOrbit::FireUse()
 {
 	FA9BaseRecord& B = A9LunarMemory::Get().Base;
@@ -142,7 +145,7 @@ void AA9ItvOrbit::TickFire(float Dt)
 	else if (I.FanStage == Smoking && StageFor > CatchFire) { I.FanStage = Burning; }
 	// Oyuncu hiçbir şey yapmazsa mürettebat söndürür; gemi kaybolmaz, ama iki parça gider.
 	else if (I.FanStage == Burning && StageFor > 150.f) { I.FanStage = Dead; bPowerCut = true; B.Parts = FMath::Max(0.f, B.Parts - 1.f); UA9TabletSubsystem::Heard(this, TEXT("NOTE"), TEXT("ITV-01: the crew put out the fire. One spare part was lost")); }
-	if (I.FanStage != Was) { StageFor = 0.f; UE_LOG(LogA9Fire, Display, TEXT("[A9] Fan evresi %d -> %d"), Was, I.FanStage); if (I.FanStage != Dead) { Sound(TEXT("/Game/_Project/Audio/A9/SW_A9_UyariTonu"), 0.55f); } }
+	if (I.FanStage != Was) { StageFor = 0.f; if (I.FanStage != Fine) { Announce(I.FanStage == Smoking ? TEXT("alarm_smoke") : I.FanStage == Burning ? TEXT("alarm_fire") : TEXT("alarm_out")); } UE_LOG(LogA9Fire, Display, TEXT("[A9] Fan evresi %d -> %d"), Was, I.FanStage); if (I.FanStage != Dead) { Sound(TEXT("/Game/_Project/Audio/A9/SW_A9_UyariTonu"), 0.55f); } }
 
 	const bool bLive = !bPowerCut && (I.FanStage == Smoking || I.FanStage == Burning);
 	SmokeOut = FMath::FInterpConstantTo(SmokeOut, bLive ? 1.f : (I.FanStage == Burning ? 0.7f : 0.f), Dt, bLive ? 0.045f : 0.028f);
@@ -194,7 +197,7 @@ void AA9ItvOrbit::TickFire(float Dt)
 		HeadV += FVector(9.0, -3.0, 0.0) * Dt;           // püskürtmenin tepkisi seni geri iter
 		if (SprayLeft <= 0.f)
 		{
-			if (bPowerCut) { I.FanStage = Dead; StageFor = 0.f; bCarry = false; UE_LOG(LogA9Fire, Display, TEXT("[A9] Alev söndü")); }
+			if (bPowerCut) { I.FanStage = Dead; StageFor = 0.f; bCarry = false; Announce(TEXT("alarm_out")); UE_LOG(LogA9Fire, Display, TEXT("[A9] Alev söndü")); }
 			A9LunarMemory::Save();
 		}
 	}
