@@ -83,6 +83,7 @@ public:
 	/** Seyir odasında oturuyor mu? */
 	bool IsSeated() const;
 	bool InCave() const { return Cave.IsValid(); }
+	void ToCave(double Cm);
 	const FVector& GetCaveAt() const { return CaveAt; }
 	/** Yapılardan, kargo yerinden ve araçtan uzak, düz bir yer. */
 	bool LoungePlace(FVector& OutAt) const;
@@ -349,7 +350,6 @@ private:
 	bool AtWorks(const FVector& P) const;
 	TWeakObjectPtr<class AA9WorksRoom> Works;
 	void PlaceCave();
-	void ToCave(double Cm);
 	bool AtCave(const FVector& P) const;
 	TWeakObjectPtr<class AA9Cave> Cave;
 	FVector CaveAt = FVector::ZeroVector;
