@@ -80,7 +80,7 @@ void AA9CrewMember::Begin(int32 InWho, const FVector& At, double InYaw)
 		C->SetMobility(EComponentMobility::Movable);
 		C->SetStaticMesh(M);
 		C->SetupAttachment(Parts[Torso]);
-		C->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromXZ(FVector(-0.96, 0.12, -0.25), FVector::UpVector), FVector(14.6, -9.0, 39.0), FVector(0.44)));
+		C->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromXZ(FVector(-0.96, 0.12, -0.25), FVector::UpVector).ToQuat(), FVector(14.6, -9.0, 39.0), FVector(0.44)));
 		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		C->SetCastShadow(false);
 		C->SetCullDistance(2600.f);
