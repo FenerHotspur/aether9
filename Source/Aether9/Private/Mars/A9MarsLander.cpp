@@ -329,13 +329,13 @@ void AA9MarsLander::Dust(float Dt)
 		Q.Thick = static_cast<float>(FMath::FRandRange(0.35, 0.8) * Blow);
 		Puffs.Add(Q);
 	}
-	const FVector Look = Eye ? Eye->GetActorLocation() : FVector::ZeroVector, Wind(3.0, 1.0, 0.0);
+	const FVector Look = Eye ? Eye->GetActorLocation() : FVector::ZeroVector, Drift(3.0, 1.0, 0.0);
 	for (int32 k = Puffs.Num() - 1; k >= 0; --k)
 	{
 		FPuff& Q = Puffs[k];
 		Q.Age += Dt;
 		if (Q.Age > Q.Life) { Puffs.RemoveAtSwap(k); continue; }
-		Q.V += (Wind - Q.V) * FMath::Min(1.0, 0.75 * Dt) + FVector(0, 0, -0.35 * Dt);
+		Q.V += (Drift - Q.V) * FMath::Min(1.0, 0.75 * Dt) + FVector(0, 0, -0.35 * Dt);
 		Q.P += Q.V * Dt;
 	}
 	while (Cloud->GetInstanceCount() < Puffs.Num()) { Cloud->AddInstance(FTransform(FQuat::Identity, FVector::ZeroVector, FVector::ZeroVector), true); }
