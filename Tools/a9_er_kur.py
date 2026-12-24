@@ -185,7 +185,7 @@ if(!hit){
    bool iki=abs(qi-Q0)>=.5;float2 vu=float2(X-qi,cr/4913.+.5);float fp=G.z*.00085/sqrt(max(gz,.05));float ml=clamp(log2(fp/1.22),0.,7.);
    // Dünya'nın havası: 0 = onaylı görünüm (hiç dokunmaz). 1'e doğru sahibin bulut haritası bölge bölge kapanır, fırtına olur.
    float mo=DunyaHava.x>.001?DunyaHava.x*smoothstep(.22,.62,f.vn(float3(ax/3100.,cr/2600.,Clock.x*.002+3.))):0.;
-#define VH(q) (Bulut.SampleLevel(BulutSampler,float2(frac((qi+q.x)*.25+Clock.x*.000012),(q.y-.5)*.24547+.5),max(ml-3.,0.)).r+(Iz.SampleLevel(IzSampler,q*float2(19.546,9.596),max(ml,1.)).r-.5)*.34)
+#define VH(q) (Bulut.SampleLevel(BulutSampler,float2(frac((qi+(q).x)*.25+Clock.x*.000012),((q).y-.5)*.24547+.5),max(ml-3.,0.)).r+(Iz.SampleLevel(IzSampler,(q)*float2(19.546,9.596),max(ml,1.)).r-.5)*.34)
 #define VB(q,l) (iki?V1.SampleLevel(V1Sampler,q,l):V0.SampleLevel(V0Sampler,q,l)).rgb
 #define VS(q,l) (mo>.001?lerp(VB(q,l),float3(.80,.83,.87)*(.50+.55*saturate(VH(q))),smoothstep(.66-.50*mo,1.00-.42*mo,VH(q))*.97):VB(q,l))
    float3 v=VS(vu,ml);float t=min(v.r,min(v.g,v.b));float ns=dot(n,sun);float sz=max(ns,.16);float2 sh=float2(dot(sun,normalize(float3(n.z,0.,-n.x))),sun.y)/sz;float2 km=float2(1./10007.5,1./4913.);

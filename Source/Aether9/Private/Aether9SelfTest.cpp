@@ -872,8 +872,8 @@ namespace
 						bFilms &= IFileManager::Get().FileSize(*(Dir / UA9FilmSubsystem::FilmFile(Reel.No))) > 1000000;
 						bClips &= IFileManager::Get().FileSize(*(Dir / UA9FilmSubsystem::ClipFile(Reel.No))) > 500000;
 					}
-					X.Check(TEXT("film: on anlatimli film diskte"), bFilms, TEXT(""));
-					X.Check(TEXT("film: on sessiz klip diskte"), bClips, TEXT(""));
+					X.Check(TEXT("film: tum anlatimli filmler diskte"), bFilms, TEXT(""));
+					X.Check(TEXT("film: tum sessiz klipler diskte"), bClips, TEXT(""));
 					X.Check(TEXT("prolog: klip araliklari dosya icinde"), bInRange, TEXT(""));
 					bool bBrief = true;
 					for (const FA9MissionSpec& Spec : UA9MissionProgram::All()) { const int32 No = UA9FilmSubsystem::ForMission(Spec.Id); bBrief &= No >= 1 && No <= 9; }
