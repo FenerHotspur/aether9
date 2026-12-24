@@ -41,7 +41,7 @@ public:
 	FString Debug(const TArray<FString>& Args);
 
 	// ---- ekran okur ----
-	/** 0 alt kamera, 1 pencere, 2 dışarıdan. */
+	/** 0 alt kamera, 1 pencere, 2 dışarıdan, 3 kabin. */
 	int32 View() const { return Eye0; }
 	const A9MarsLanding::FState& State() const { return S; }
 	A9MarsLanding::EEnd End() const { return Over; }
@@ -52,6 +52,8 @@ public:
 	double Slide() const { return HitSlide; }
 	const FString& Note() const { return Said; }
 	bool Project(const FVector& Metres, FVector2D& Out) const;
+	/** Kabinde: nokta ön camlardan görünüyor mu. Öteki kameralarda hep evet. */
+	bool Sees(const FVector& Metres) const;
 	/** Bu hızla ve bu itkiyle yere değeceği yer (metre); kılavuzun değil, aracın kendi yolu. */
 	const FVector& Impact() const { return Fall; }
 
@@ -69,6 +71,7 @@ private:
 
 	UPROPERTY() TObjectPtr<USceneComponent> Root;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Hull;
+	UPROPERTY(Transient) TObjectPtr<class UA9MarsCockpit> Cabin;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Flames;
 	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> FlameMat;
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Cloud;
@@ -85,6 +88,9 @@ private:
 	FVector Origin = FVector::ZeroVector, Fall = FVector::ZeroVector, RestUp = FVector::UpVector;
 	double Floor = 0.0, Slope = 0.0, HitDown = 0.0, HitSlide = 0.0, RestZ = 0.0, Think = 0.0, Spawn = 0.0, Orbit = 35.0, Swing = 0.0, Tip = -8.0;
 	int32 Eye0 = 0;
+	FVector Wind = FVector::ZeroVector, LastUp = FVector::UpVector;
+	float GuardLeft = 0.f;
+	A9MarsLanding::FInput Now;
 	bool bOpen = false, bTold = false;
 	float SaidLeft = 0.f, Since = 0.f, After = 0.f, TestLeft = 0.f;
 	A9MarsLanding::FInput TestIn;

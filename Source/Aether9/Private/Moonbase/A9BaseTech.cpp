@@ -104,7 +104,7 @@ void AA9BaseSite::FillTech()
 		S.Add(X.History);
 		S.Add(TEXT(""));
 		S.Add(X.Gives);
-		if (X.bStory) { S.Add(TEXT("In this story. Not history.")); }
+		if (X.bAhead) { S.Add(TEXT("In this story. Not history.")); }
 		if (X.Hours > 0.f && T.State[I] != A9Tech::Ready)
 		{
 			S.Add(TEXT("#What it takes"));

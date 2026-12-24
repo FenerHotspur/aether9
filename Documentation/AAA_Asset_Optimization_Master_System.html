@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aether9 — AAA Asset Optimization &amp; Technical Art Master System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Expressive × Utilitarian aerospace engineering · Answer-first numeral hero · Rotated editorial sections · Space Grotesk + IBM Plex Sans + IBM Plex Mono · Deep orbital slate #0B0F17 + cyan #38BDF8 + amber #F59E0B · 0px sharp technical geometry · Emphasis numeral (450 MB vs 3.5 GB) · Signature SVG VRAM & Frame-Time charts · Horizontal bar charts + geometric pipeline flow diagram */
+
+:root {
+  --paper: #0B0F17;
+  --band: #101724;
+  --ink: #F0F4F8;
+  --ink2: #D4E0EC;
+  --mute: #A3B5C8;
+  --hair: #223044;
+  --accent: #38BDF8;
+  --accent-text: #7DD3FC;
+  --accent-2: #F59E0B;
+  --accent-2-text: #FCD34D;
+  --pad-x: clamp(24px, 8vw, 112px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 64px var(--pad-x) 92px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: #BAE6FD;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(2.15rem, 3.8vw, 3.15rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  max-width: 22ch;
+}
+
+h2 {
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+
+h3 {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+p {
+  margin: 0 0 16px;
+  color: var(--ink2);
+  font-size: 1rem;
+  line-height: 1.68;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+.mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.875rem;
+}
+
+code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.875rem;
+  color: var(--accent-text);
+  background: rgba(56, 189, 248, 0.08);
+  padding: 1px 5px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px 32px;
+  align-items: end;
+  padding-bottom: 40px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.hero-main {
+  grid-column: 1 / 9;
+}
+
+.hero-deck {
+  font-size: 1.18rem;
+  line-height: 1.55;
+  color: var(--ink2);
+  margin: 20px 0 0;
+  max-width: 58ch;
+}
+
+.hero-emphasis {
+  grid-column: 9 / 13;
+  text-align: left;
+  border-left: 1px solid var(--hair);
+  padding-left: 28px;
+}
+
+.big-num {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: clamp(3rem, 5.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  display: block;
+}
+
+.big-num-cap {
+  margin: 10px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--mute);
+}
+
+.verdict-lead {
+  padding-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+
+.verdict-col-left {
+  grid-column: 1 / 8;
+}
+
+.verdict-col-right {
+  grid-column: 8 / 13;
+  border-left: 1px solid var(--hair);
+  padding-left: 28px;
+}
+
+.sec {
+  margin-top: 76px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hair);
+}
+
+.sec-tight {
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px 32px;
+  align-items: start;
+}
+
+.split-head {
+  grid-column: 1 / 5;
+}
+
+.split-body {
+  grid-column: 5 / 13;
+}
+
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 32px;
+  margin-top: 24px;
+}
+
+.cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+  margin-top: 24px;
+}
+
+.open-item {
+  border-top: 1px solid var(--hair);
+  padding-top: 16px;
+}
+
+.open-item-accent {
+  border-top: 2px solid var(--accent);
+  padding-top: 16px;
+}
+
+.open-item-amber {
+  border-top: 2px solid var(--accent-2);
+  padding-top: 16px;
+}
+
+.band {
+  margin-top: 76px;
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 52px var(--pad-x);
+  background: var(--band);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+ul.clean-list, ol.clean-list {
+  margin: 12px 0 18px;
+  padding-left: 20px;
+  color: var(--ink2);
+}
+
+ul.clean-list li, ol.clean-list li {
+  margin-bottom: 8px;
+  line-height: 1.58;
+}
+
+ul.compact-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--ink2);
+  font-size: 0.95rem;
+}
+
+ul.compact-list li {
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 24px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  text-align: left;
+}
+
+thead th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent-text);
+  border-bottom: 2px solid var(--accent);
+  padding: 10px 12px 12px 0;
+  vertical-align: bottom;
+}
+
+tbody td {
+  border-bottom: 1px solid var(--hair);
+  padding: 12px 12px 12px 0;
+  vertical-align: top;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+
+tbody td.num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+tbody td.game-name {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--ink);
+  min-width: 145px;
+}
+
+figure {
+  margin: 28px 0 8px;
+}
+
+.fig-title {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  color: var(--mute);
+  line-height: 1.5;
+}
+
+svg.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+svg.chart .bar-group {
+  transition: opacity 0.15s ease;
+  cursor: pointer;
+}
+
+svg.chart:hover .bar-group:not(:hover) {
+  opacity: 0.45;
+}
+
+.pull-quote {
+  margin: 40px 0 8px;
+  padding-left: 24px;
+  border-left: 3px solid var(--accent);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.32;
+  color: var(--ink);
+  max-width: 44ch;
+}
+
+.eq-block {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.92rem;
+  color: var(--ink);
+  border-left: 2px solid var(--accent-2);
+  padding: 10px 16px;
+  margin: 18px 0;
+  line-height: 1.6;
+}
+
+.sources-list {
+  columns: 2;
+  column-gap: 40px;
+  margin: 18px 0 0;
+  padding-left: 22px;
+  font-size: 0.88rem;
+  color: var(--mute);
+}
+
+.sources-list li {
+  margin-bottom: 8px;
+  break-inside: avoid;
+  line-height: 1.48;
+}
+
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin-top: 24px;
+}
+
+.phase-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--accent-text);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.code-block {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink2);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  padding: 16px 0;
+  overflow-x: auto;
+  white-space: pre;
+  margin: 18px 0;
+}
+
+@media screen and (max-width: 900px) {
+  .hero-main, .hero-emphasis, .verdict-col-left, .verdict-col-right, .split-head, .split-body {
+    grid-column: 1 / -1;
+    border-left: none;
+    padding-left: 0;
+  }
+  .cols-3, .cols-2, .phase-grid {
+    grid-template-columns: 1fr;
+  }
+  .sources-list {
+    columns: 1;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero-grid">
+    <div class="hero-main">
+      <h1>Aether9 delivers maximum visual fidelity per millisecond without brute-force hardware</h1>
+      <p class="hero-deck">Master engineering architecture, primary-source AAA research, constrained-hardware budgets, and automated UE5 asset-audit workflows calibrated for AMD Radeon RX 560X (4 GB) and Xbox Series S — as of December 24, 2026.</p>
+    </div>
+    <div class="hero-emphasis">
+      <span class="big-num">450 MB</span>
+      <p class="big-num-cap">Feasible strictly as a Texture Streaming Pool sub-budget (<code>r.Streaming.PoolSize</code>), never as total UE5 DX12 game VRAM.</p>
+    </div>
+  </header>
+
+  <div class="verdict-lead">
+    <div class="verdict-col-left">
+      <p class="measure">Aether9 should be built on a <strong>deterministic, non-Lumen, non-Nanite Unreal Engine 5 rasterization baseline</strong> that preserves NASA-grade cockpit, spacecraft, and planetary realism through mesh decals, shared master materials, baked/stationary lighting, aggressive LOD/HLOD chains, and strict per-environment streaming. Every technique in this system is anchored in publicly documented GDC, SIGGRAPH, Epic Games, and studio engineering presentations — explicitly separated from Aether9-specific design proposals.</p>
+    </div>
+    <div class="verdict-col-right">
+      <p style="margin-bottom:8px; color:var(--accent-2-text); font-weight:600;">Project Audit Scope Notice</p>
+      <p style="font-size:0.94rem; color:var(--mute); margin:0;">No Aether9 <code>.uproject</code> repository or asset library was attached in this workspace. Consequently, this blueprint reports zero fabricated FPS or repo VRAM measurements; Phase 2 execution begins by running the included read-only Python audit script (<code>aether9_asset_audit.py</code>) inside the live UE5 Editor.</p>
+    </div>
+  </div>
+
+  <section class="sec">
+    <h2>Eight AAA engines prove smart authoring beats raw GPU power</h2>
+    <p class="measure">Across eight flagship releases spanning PS4, Switch, Xbox One, Xbox Series S/X, PS5, and PC, studios consistently achieve crisp, photorealistic worlds on tight memory and bandwidth budgets by eliminating wasted overdraw, capping shader permutations, amortizing expensive atmospheric math across frames, and authoring modular detail instead of unique 4K–8K textures.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Game &amp; Engine</th>
+            <th>Verified Core Technique</th>
+            <th>Constrained Hardware Lever</th>
+            <th>Direct Aether9 UE5 Proposal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="game-name">DOOM Eternal<br><span class="mono" style="color:var(--mute); font-weight:400;">id Tech 7</span></td>
+            <td>Dropped MegaTexture for bindless tiled textures; mesh decals via 8-bit ID target; ~500 total PSOs; compute GPU skinning; unified geometry pool (<a href="https://simoncoenen.com/blog/programming/graphics/DoomEternalStudy" target="_blank" rel="noopener noreferrer">Coenen 2020</a>).</td>
+            <td>Cached 4096×8192 shadow atlas; atmospheric LUT amortized over 32 frames; Switch retains Alembic parity at lower res (<a href="https://www.digitalfoundry.net/articles/digitalfoundry-2021-doom-eternal-switch-the-most-ambitious-port-yet" target="_blank" rel="noopener noreferrer">DF 2021</a>).</td>
+            <td>Use mesh decals for hull bolts, grime, and panels; consolidate into minimal master materials to prevent PSO hitching.</td>
+          </tr>
+          <tr>
+            <td class="game-name">Ratchet &amp; Clank: Rift Apart<br><span class="mono" style="color:var(--mute); font-weight:400;">Insomniac</span></td>
+            <td>Dual-path PC DirectStorage 1.2: GPU GDeflate for high-res assets, CPU LZ4 for low-res/mips; live hardware bandwidth adaptation (<a href="https://blog.playstation.com/2023/07/18/ratchet-clank-rift-apart-pc-specs-and-new-features-revealed/" target="_blank" rel="noopener noreferrer">PS.Blog 2023</a>).</td>
+            <td>GPU decompression gated off on lower tiers; Min spec runs 720p30 on RX 470 / GTX 960; VRAM spill triggers 25–50% FPS cliff (<a href="https://www.digitalfoundry.net/articles/digitalfoundry-2023-ratchet-and-clank-rift-apart-pc-tech-analysis" target="_blank" rel="noopener noreferrer">DF 2023</a>).</td>
+            <td>Keep CPU async streaming (Oodle/LZ4) on RX 560X; size mip pools strictly below physical VRAM to prevent PCIe thrashing.</td>
+          </tr>
+          <tr>
+            <td class="game-name">Horizon Forbidden West<br><span class="mono" style="color:var(--mute); font-weight:400;">Decima</span></td>
+            <td>Loosely tiled (128×128) deferred texturing via 32-bit visibility buffer for alpha foliage; Nubis³ compressed SDF clouds; graph-packed assets (<a href="https://media.gdcvault.com/GDC+2022/Speaker+Slides/AdventuresWithDeferred_McLaren_James.pdf" target="_blank" rel="noopener noreferrer">GDC 2022</a>).</td>
+            <td>Fits in &ldquo;10s of MB&rdquo; on base PS4; software VRS on async compute; PC Min spec supports 4 GB VRAM at 720p30 (<a href="https://blog.playstation.com/2024/03/05/horizon-forbidden-west-complete-edition-pc-specifications-revealed-out-march-21/" target="_blank" rel="noopener noreferrer">PS.Blog 2024</a>).</td>
+            <td>Use IoStore graph chunking for orbital sectors and low-res SDF/procedural clouds instead of heavy raw 3D texture stacks.</td>
+          </tr>
+          <tr>
+            <td class="game-name">The Last of Us Part II<br><span class="mono" style="color:var(--mute); font-weight:400;">Naughty Dog</span></td>
+            <td>Baked ambient lighting + IBL + SSR; GPU-driven surface effects; view-space froxel fog; multi-layer eye shader kept &lt;1 ms by coverage (<a href="https://www.naughtydog.com/blog/naughty_dog_at_siggraph_2020" target="_blank" rel="noopener noreferrer">SIGGRAPH 2020</a>).</td>
+            <td>Locked 1080p30 on base PS4; PS4 Pro equiv uses 2× AF, half-res lens flares, Low volumetrics, and Medium LODs (<a href="https://www.digitalfoundry.net/articles/digitalfoundry-2025-the-last-of-us-part-2-a-better-pc-port-but-not-a-great-one" target="_blank" rel="noopener noreferrer">DF 2025</a>).</td>
+            <td>Bake ambient GI for stations/cockpits; budget hero forward shaders (visor, canopy glass) strictly by screen coverage.</td>
+          </tr>
+          <tr>
+            <td class="game-name">Red Dead Redemption 2<br><span class="mono" style="color:var(--mute); font-weight:400;">RAGE</span></td>
+            <td>Unified voxelized sky/cloud/fog scattering; earth-shadow LUTs; streamed BC3 interior cubemap G-buffers; R16_UNORM CSM atlas (<a href="https://advances.realtimerendering.com/s2019/index.htm" target="_blank" rel="noopener noreferrer">SIGGRAPH 2019</a>).</td>
+            <td>Base Xbox One runs 864p30 / PS4 1080p30 with full world parity; heavy temporal amortization of sky &amp; interior cubemaps (<a href="https://www.digitalfoundry.net/articles/digitalfoundry-2018-red-dead-redemption-2-face-off" target="_blank" rel="noopener noreferrer">DF 2018</a>).</td>
+            <td>Share one Hi-Z depth chain across SSAO/SSR/fog; update planetary sky LUTs and interior probes over multiple frames.</td>
+          </tr>
+          <tr>
+            <td class="game-name">Forza Horizon 5<br><span class="mono" style="color:var(--mute); font-weight:400;">ForzaTech</span></td>
+            <td>3-tier Simplygon HLOD: mesh LODs → same-material ClusterLOD → remeshed baked UberLOD; surfel GI probes; RT gated to garage only (<a href="https://simplygon.com/blog/324fd07d-4706-4599-8e49-0521d739afe2" target="_blank" rel="noopener noreferrer">Simplygon 2022</a>).</td>
+            <td>DRS Plus cuts cubemap/shadow updates before resolution; upfront PC shader pre-compile; 2D imposters on Xbox One (<a href="https://www.digitalfoundry.net/articles/digitalfoundry-2021-forza-horizon-5-xbox-platform-comparison" target="_blank" rel="noopener noreferrer">DF 2021</a>).</td>
+            <td>Preserve glossy spacecraft normals via elevated LOD weighting; run RT-style beauty passes only in hangar/photo modes.</td>
+          </tr>
+          <tr>
+            <td class="game-name">Marvel&rsquo;s Spider-Man 2<br><span class="mono" style="color:var(--mute); font-weight:400;">Insomniac</span></td>
+            <td>10–15 interlocking LOD systems; mid-distance building imposters; animation streaming cuts RAM 75–80% by caching every 3rd–4th frame (<a href="https://www.digitalfoundry.net/articles/digitalfoundry-2023-inside-marvels-spider-man-2-the-digital-foundry-tech-interview" target="_blank" rel="noopener noreferrer">DF 2023</a>).</td>
+            <td>Separate per-time-of-day GI bakes + global low-detail bake; PC DirectStorage 1.2.3 tuned to curb &lt;8 GB VRAM stutter (<a href="https://www.pcgamer.com/hardware/graphics-cards/spider-man-2s-pc-launch-woes-are-woe-ier-than-you-think-as-it-looks-like-gpu-powered-directstorage-is-hobbling-performance/" target="_blank" rel="noopener noreferrer">PC Gamer 2025</a>).</td>
+            <td>Pair close modular station geometry with single-mesh mid-distance imposters; stream sparse crew animation caches.</td>
+          </tr>
+          <tr>
+            <td class="game-name">Alan Wake 2<br><span class="mono" style="color:var(--mute); font-weight:400;">Northlight</span></td>
+            <td>DX12 Ultimate mesh-shader + meshlet culling; layered PBR; MBOIT transparency; SDF wind boxes blocking weather inside vehicles (<a href="https://www.remedygames.com/article/how-northlight-makes-alan-wake-2-shine" target="_blank" rel="noopener noreferrer">Remedy 2023</a>).</td>
+            <td>Non-mesh-shader GPUs face steep penalties; Mar 2024 patch lifted GTX 1060 +45%, yet AMD Polaris saw severe issues (<a href="https://www.digitalfoundry.net/articles/digitalfoundry-2024-upcoming-alan-wake-2-patch-drastically-improves-gtx-10-series-performance" target="_blank" rel="noopener noreferrer">DF 2024</a>).</td>
+            <td>Never mandate mesh shaders/Nanite on RX 560X; adopt simple SDF/box masking to keep Martian dust out of rovers/cockpits.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.86rem; color:var(--mute); margin-top:12px;">Note: Proprietary internal details not publicly disclosed (e.g., exact id Tech 7 BCn heuristics, RAGE disk ring formats, or base PS4 TLOU2 MB pool splits) are omitted rather than guessed.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Hardware reality rules out 450 MB as total UE5 VRAM</h2>
+    <p class="measure">Treating the AMD Radeon RX 560X (4 GB) and Xbox Series S as interchangeable targets causes either crashing spills on PC or under-utilized fidelity on console. On DX12 Windows, UE5&rsquo;s <code>D3D12RHI</code> automatically caps its target budget to 90% of local video memory via <code>DXGI_QUERY</code> before OS overhead (<a href="https://forums.unrealengine.com/t/dx12-vram-budget/2616586" target="_blank" rel="noopener noreferrer">UE Forums</a>). Seven 4K PBR materials alone (three BC5/BC7 maps each at 22.4 MB) consume 469.7 MB — exceeding a 450 MB cap before the GBuffer, shadow maps, or UI exist.</p>
+
+    <div class="eq-block">
+      1 × 4K BC7/BC5 texture with mip chain ≈ 22.4 MB &nbsp;|&nbsp; 1 material (BaseColor + Normal + ORM) = 67.1 MB<br>
+      7 × 4K materials = 469.7 MB &nbsp;&gt;&nbsp; 450 MB cap (excludes swapchain, GBuffer, CSM, shaders &amp; mesh buffers)
+    </div>
+
+    <figure>
+      <p class="fig-title">450 MB fits only a tight texture pool, whereas RX 560X exposes ~3.1–3.5 GB usable DX12 VRAM</p>
+      <svg class="chart" viewBox="0 0 700 320" role="img" aria-label="Horizontal bar chart comparing VRAM budgets in megabytes">
+        <line x1="210" y1="30" x2="210" y2="270" stroke="#223044" stroke-width="1"/>
+        <line x1="325" y1="30" x2="325" y2="270" stroke="#223044" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="440" y1="30" x2="440" y2="270" stroke="#223044" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="555" y1="30" x2="555" y2="270" stroke="#223044" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="670" y1="30" x2="670" y2="270" stroke="#223044" stroke-width="1" stroke-dasharray="3,4"/>
+
+        <text x="210" y="294" fill="#A3B5C8" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">0</text>
+        <text x="325" y="294" fill="#A3B5C8" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">2 GB</text>
+        <text x="440" y="294" fill="#A3B5C8" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">4 GB</text>
+        <text x="555" y="294" fill="#A3B5C8" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">6 GB</text>
+        <text x="670" y="294" fill="#A3B5C8" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">8 GB</text>
+
+        <g class="bar-group">
+          <title>Proposed 450 MB objective: feasible strictly as r.Streaming.PoolSize texture sub-budget, NOT total DX12 VRAM</title>
+          <text x="198" y="64" fill="#F0F4F8" font-family="IBM Plex Sans, sans-serif" font-size="14" text-anchor="end">450 MB Objective</text>
+          <rect x="210" y="45" width="25" height="28" fill="#F59E0B"/>
+          <text x="244" y="64" fill="#FCD34D" font-family="IBM Plex Mono, monospace" font-size="13">450 MB (Pool Only)</text>
+        </g>
+
+        <g class="bar-group">
+          <title>7 × 4K PBR materials (BaseColor + Normal + ORM, BC5/BC7 with mips): ~470 MB</title>
+          <text x="198" y="112" fill="#F0F4F8" font-family="IBM Plex Sans, sans-serif" font-size="14" text-anchor="end">7 × 4K PBR Materials</text>
+          <rect x="210" y="93" width="26.4" height="28" fill="#F59E0B" opacity="0.75"/>
+          <text x="246" y="112" fill="#FCD34D" font-family="IBM Plex Mono, monospace" font-size="13">470 MB</text>
+        </g>
+
+        <g class="bar-group">
+          <title>Aether9 Recommended RX 560X Texture Pool (1,000–1,200 MB) leaves headroom for GBuffer, CSM, shaders &amp; OS</title>
+          <text x="198" y="160" fill="#F0F4F8" font-family="IBM Plex Sans, sans-serif" font-size="14" text-anchor="end">RX 560X Target Pool</text>
+          <rect x="210" y="141" width="67.4" height="28" fill="#38BDF8"/>
+          <text x="287" y="160" fill="#7DD3FC" font-family="IBM Plex Mono, monospace" font-size="13">1,200 MB</text>
+        </g>
+
+        <g class="bar-group">
+          <title>RX 560X realistic DX12 usable game VRAM (~3,100–3,500 MB out of 4,096 MB physical GDDR5)</title>
+          <text x="198" y="208" fill="#F0F4F8" font-family="IBM Plex Sans, sans-serif" font-size="14" text-anchor="end">RX 560X Usable DX12</text>
+          <rect x="210" y="189" width="191.0" height="28" fill="#38BDF8" opacity="0.6"/>
+          <rect x="401" y="189" width="29.0" height="28" fill="#223044"/>
+          <text x="440" y="208" fill="#F0F4F8" font-family="IBM Plex Mono, monospace" font-size="13">~3.4 GB / 4 GB</text>
+        </g>
+
+        <g class="bar-group">
+          <title>Xbox Series S fast GDDR6 pool: 8 GB on 128-bit bus at 224 GB/s (plus 2 GB slow pool reserved largely for OS)</title>
+          <text x="198" y="256" fill="#F0F4F8" font-family="IBM Plex Sans, sans-serif" font-size="14" text-anchor="end">Xbox Series S Fast Pool</text>
+          <rect x="210" y="237" width="460" height="28" fill="#38BDF8" opacity="0.88"/>
+          <text x="658" y="256" fill="#0B0F17" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="500" text-anchor="end">8,192 MB (224 GB/s)</text>
+        </g>
+      </svg>
+      <figcaption>Scale: 0 to 8,192 MB (8 GB). RX 560X usable DX12 estimate reflects UE5&rsquo;s 90% <code>DXGI_QUERY</code> cap minus Windows/DWM overhead; Xbox Series S split reflects published 8 GB fast / 2 GB slow GDDR6 bus architecture.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Hardware Attribute</th>
+            <th>AMD Radeon RX 560X (4 GB)</th>
+            <th>Xbox Series S</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="game-name">Architecture &amp; CUs</td>
+            <td>Polaris (GCN 4), 14 nm; 14–16 CUs (896–1,024 shaders) (<a href="https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units" target="_blank" rel="noopener noreferrer">AMD/Wiki</a>)</td>
+            <td>Custom RDNA 2, 7 nm Enhanced; 20 CUs @ 1.565 GHz (~4.0 TFLOPS) (<a href="https://www.pushsquare.com/guides/ps5-vs-xbox-series-x-vs-xbox-series-s-full-tech-specs-comparison" target="_blank" rel="noopener noreferrer">Push Square</a>)</td>
+          </tr>
+          <tr>
+            <td class="game-name">Memory &amp; Bandwidth</td>
+            <td class="num">4 GB GDDR5 · 128-bit · 112 GB/s max</td>
+            <td class="num">10 GB GDDR6 (8 GB @ 224 + 2 GB @ 56 GB/s)</td>
+          </tr>
+          <tr>
+            <td class="game-name">DX12 / RT / Mesh Shaders</td>
+            <td>FL 12_0 · <strong>No mesh shaders · No HW RT</strong> · legacy driver risk</td>
+            <td>DX12 Ultimate · HW RT &amp; mesh shaders available</td>
+          </tr>
+          <tr>
+            <td class="game-name">Storage / I/O</td>
+            <td>System-dependent (assume SATA SSD / HDD worst case)</td>
+            <td>PCIe Gen 4 NVMe: 2.4 GB/s raw / 4.8 GB/s compressed</td>
+          </tr>
+          <tr>
+            <td class="game-name">450 MB Objective Verdict</td>
+            <td><strong>Feasible only as <code>r.Streaming.PoolSize=450</code></strong> on 1K/512px sets; recommend 1,000–1,200 MB pool + &le;2.8 GB peak total VRAM</td>
+            <td>Unnecessarily restrictive; budget 2,500–3,500 MB texture pool and ~5.5–6.5 GB total game memory target</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="band">
+    <h2 style="max-width:26ch;">Frame-time target budgets keep RX 560X inside 47–60 FPS</h2>
+    <p class="measure">Rather than relying on Lumen or Virtual Shadow Maps — which blow past Polaris&rsquo;s 112 GB/s memory bus — Aether9 budgets every GPU pass inside explicit millisecond ceilings. These figures are <strong>target engineering allocations</strong> to be validated in Unreal Insights and <code>stat gpu</code> once the repository is audited.</p>
+
+    <figure>
+      <p class="fig-title">Strict raster pass budgets protect 16.67 ms (60 FPS) with a 21.28 ms (47 FPS) safety floor</p>
+      <svg class="chart" viewBox="0 0 700 265" role="img" aria-label="Stacked horizontal bar chart comparing 60 FPS, 47 FPS, and 30 FPS target frame budgets">
+        <line x1="150" y1="32" x2="150" y2="205" stroke="#223044" stroke-width="1"/>
+        <line x1="300" y1="32" x2="300" y2="205" stroke="#223044" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="450" y1="32" x2="450" y2="205" stroke="#223044" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="600" y1="32" x2="600" y2="205" stroke="#223044" stroke-width="1" stroke-dasharray="3,4"/>
+
+        <text x="150" y="226" fill="#A3B5C8" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">0 ms</text>
+        <text x="300" y="226" fill="#A3B5C8" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">10 ms</text>
+        <text x="450" y="226" fill="#A3B5C8" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">20 ms</text>
+        <text x="600" y="226" fill="#A3B5C8" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">30 ms</text>
+
+        <g class="bar-group">
+          <title>60 FPS Target (16.67 ms): Depth/GBuffer 3.6 ms + Shadows 2.8 ms + Lighting/Cockpit 4.2 ms + Volumetrics 2.4 ms + Post/TSR/UI 2.2 ms + Headroom 1.47 ms</title>
+          <text x="138" y="68" fill="#F0F4F8" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600" text-anchor="end">60 FPS Goal</text>
+          <rect x="150" y="47" width="54" height="32" fill="#0EA5E9"/>
+          <rect x="204" y="47" width="42" height="32" fill="#38BDF8"/>
+          <rect x="246" y="47" width="63" height="32" fill="#7DD3FC"/>
+          <rect x="309" y="47" width="36" height="32" fill="#F59E0B"/>
+          <rect x="345" y="47" width="33" height="32" fill="#94A3B8"/>
+          <rect x="378" y="47" width="22" height="32" fill="#223044"/>
+          <text x="412" y="68" fill="#F0F4F8" font-family="IBM Plex Mono, monospace" font-size="13">16.67 ms</text>
+        </g>
+
+        <g class="bar-group">
+          <title>47 FPS Practical Floor (21.28 ms): Depth/GBuffer 4.6 ms + Shadows 3.8 ms + Lighting/Cockpit 5.5 ms + Volumetrics 3.2 ms + Post/TSR/UI 2.6 ms + Headroom 1.58 ms</title>
+          <text x="138" y="123" fill="#F0F4F8" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600" text-anchor="end">47 FPS Floor</text>
+          <rect x="150" y="102" width="69" height="32" fill="#0EA5E9"/>
+          <rect x="219" y="102" width="57" height="32" fill="#38BDF8"/>
+          <rect x="276" y="102" width="82.5" height="32" fill="#7DD3FC"/>
+          <rect x="358.5" y="102" width="48" height="32" fill="#F59E0B"/>
+          <rect x="406.5" y="102" width="39" height="32" fill="#94A3B8"/>
+          <rect x="445.5" y="102" width="23.7" height="32" fill="#223044"/>
+          <text x="481" y="123" fill="#F0F4F8" font-family="IBM Plex Mono, monospace" font-size="13">21.28 ms</text>
+        </g>
+
+        <g class="bar-group">
+          <title>30 FPS Fallback Ceiling (33.33 ms): cinematic / heavy dust storm headroom</title>
+          <text x="138" y="178" fill="#F0F4F8" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600" text-anchor="end">30 FPS Fallback</text>
+          <rect x="150" y="157" width="95" height="32" fill="#0EA5E9"/>
+          <rect x="245" y="157" width="82" height="32" fill="#38BDF8"/>
+          <rect x="327" y="157" width="128" height="32" fill="#7DD3FC"/>
+          <rect x="455" y="157" width="80" height="32" fill="#F59E0B"/>
+          <rect x="535" y="157" width="60" height="32" fill="#94A3B8"/>
+          <rect x="595" y="157" width="55" height="32" fill="#223044"/>
+          <text x="660" y="178" fill="#F0F4F8" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="end">33.3 ms</text>
+        </g>
+
+        <rect x="150" y="246" width="12" height="12" fill="#0EA5E9"/>
+        <text x="167" y="256" fill="#D4E0EC" font-family="IBM Plex Sans, sans-serif" font-size="12">Depth/GBuffer</text>
+        <rect x="262" y="246" width="12" height="12" fill="#38BDF8"/>
+        <text x="279" y="256" fill="#D4E0EC" font-family="IBM Plex Sans, sans-serif" font-size="12">CSM Shadows</text>
+        <rect x="372" y="246" width="12" height="12" fill="#7DD3FC"/>
+        <text x="389" y="256" fill="#D4E0EC" font-family="IBM Plex Sans, sans-serif" font-size="12">Lighting/Cockpit</text>
+        <rect x="498" y="246" width="12" height="12" fill="#F59E0B"/>
+        <text x="515" y="256" fill="#D4E0EC" font-family="IBM Plex Sans, sans-serif" font-size="12">Volumetrics</text>
+        <rect x="592" y="246" width="12" height="12" fill="#94A3B8"/>
+        <text x="609" y="256" fill="#D4E0EC" font-family="IBM Plex Sans, sans-serif" font-size="12">Post/UI</text>
+      </svg>
+      <figcaption>Proposed target GPU pass budgets (unmeasured until Aether9 repo access). Dark tail segments represent reserved pacing headroom against shader/streaming spikes.</figcaption>
+    </figure>
+  </div>
+
+  <section class="sec">
+    <h2>A four-stage automated pipeline enforces quality before cook</h2>
+    <p class="measure">Every imported mesh, texture, material, and sound asset passes through a standardized, reversible pipeline backed up prior to batch processing. Artists retain NASA-inspired imperfections — scratches, oxidation, regolith dust, heat scoring, fabric weave, and canopy reflections — through normal maps, roughness packing, and mesh decals rather than bloated unique 4K maps.</p>
+
+    <figure>
+      <p class="fig-title">Non-destructive inspection gates assets before LOD generation, BCn packing, and streaming</p>
+      <svg class="chart" viewBox="0 0 700 175" role="img" aria-label="Four-stage asset optimization flow diagram">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+          </marker>
+        </defs>
+
+        <rect x="8" y="24" width="146" height="82" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+        <text x="81" y="54" fill="#F0F4F8" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600" text-anchor="middle">1. Source DCC</text>
+        <text x="81" y="76" fill="#A3B5C8" font-family="IBM Plex Sans, sans-serif" font-size="12" text-anchor="middle">Verified backup</text>
+        <text x="81" y="94" fill="#A3B5C8" font-family="IBM Plex Sans, sans-serif" font-size="12" text-anchor="middle">Pivots &amp; scale</text>
+
+        <line x1="154" y1="65" x2="184" y2="65" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="188" y="24" width="146" height="82" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
+        <text x="261" y="54" fill="#F0F4F8" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600" text-anchor="middle">2. Auto Audit</text>
+        <text x="261" y="76" fill="#A3B5C8" font-family="IBM Plex Sans, sans-serif" font-size="12" text-anchor="middle">Python scanner</text>
+        <text x="261" y="94" fill="#A3B5C8" font-family="IBM Plex Sans, sans-serif" font-size="12" text-anchor="middle">JSON / CSV diff</text>
+
+        <line x1="334" y1="65" x2="364" y2="65" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="368" y="24" width="146" height="82" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+        <text x="441" y="54" fill="#F0F4F8" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600" text-anchor="middle">3. LOD &amp; Pack</text>
+        <text x="441" y="76" fill="#A3B5C8" font-family="IBM Plex Sans, sans-serif" font-size="12" text-anchor="middle">LOD0–3 + HLOD</text>
+        <text x="441" y="94" fill="#A3B5C8" font-family="IBM Plex Sans, sans-serif" font-size="12" text-anchor="middle">BC1/3/5/7 + ORM</text>
+
+        <line x1="514" y1="65" x2="544" y2="65" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="548" y="24" width="144" height="82" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+        <text x="620" y="54" fill="#F0F4F8" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600" text-anchor="middle">4. Runtime</text>
+        <text x="620" y="76" fill="#A3B5C8" font-family="IBM Plex Sans, sans-serif" font-size="12" text-anchor="middle">World Partition</text>
+        <text x="620" y="94" fill="#A3B5C8" font-family="IBM Plex Sans, sans-serif" font-size="12" text-anchor="middle">Insights + QA</text>
+
+        <text x="350" y="144" fill="#7DD3FC" font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle">Reversibility rule: read-only audit runs first · source DCC files stay untouched</text>
+      </svg>
+      <figcaption>Standardized Aether9 pipeline integrating native UE5 Editor Python, Texture Groups, HLOD layers, and World Partition streaming.</figcaption>
+    </figure>
+
+    <div class="cols-3">
+      <div class="open-item-accent">
+        <h3>3D Mesh &amp; Geometry</h3>
+        <ul class="compact-list">
+          <li>Audit tris, duplicate verts, non-manifold edges, hidden internal faces, UV waste, and material slot bloat.</li>
+          <li>Author screen-size-driven <strong>LOD0–LOD3 + distant imposters</strong>; never apply blind uniform decimation to hero silhouettes.</li>
+          <li>Batch repeated rocks, solar panels, fasteners, and debris via <strong>HISM/ISM</strong> and World Partition HLODs.</li>
+          <li>Enforce simplified convex collision proxies; flag <code>UseComplexAsSimple</code> immediately.</li>
+        </ul>
+      </div>
+      <div class="open-item-accent">
+        <h3>Texture &amp; Compression</h3>
+        <ul class="compact-list">
+          <li>Right-size by screen-space footprint: small cockpit switches stay 256–512 px; primary console faces keep 1K–2K sharp text.</li>
+          <li>Standardize <strong>BC1</strong> (opaque albedo), <strong>BC5</strong> (normals, linear sRGB=false), <strong>BC7</strong> (hero panels/alpha; <a href="https://dev.epicgames.com/community/learning/tutorials/Vxk9/unreal-engine-bcn-texture-compression-guide" target="_blank" rel="noopener noreferrer">Epic BCn</a>), plus packed <strong>ORM</strong> (AO/Roughness/Metallic).</li>
+          <li>Enable streaming mipmaps on all world assets; reserve Virtual Texturing (RVT/SVT) strictly for profiled landscapes to avoid 256 MB per-format fixed pool stalls (<a href="https://dev.epicgames.com/documentation/unreal-engine/virtual-texturing-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic VT</a>).</li>
+        </ul>
+      </div>
+      <div class="open-item-accent">
+        <h3>Materials &amp; Shaders</h3>
+        <ul class="compact-list">
+          <li>Consolidate into shared master materials + lightweight Material Instances (inspired by id Tech 7&rsquo;s ~500 PSO discipline).</li>
+          <li>Keep static switches lean to curb shader permutation explosion and compile stutters.</li>
+          <li>Replace unique 4K painted hull maps with <strong>mesh decals &amp; trim sheets</strong> carrying rivets, scorch marks, and oxidation.</li>
+          <li>Eliminate unnecessary WPO, two-sided masked overdraw, and dynamic material instances created per tick.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Separate streaming profiles govern Earth, Moon, and Mars</h2>
+    <p class="measure">Aether9 never keeps an entire planetary body resident in VRAM. Each celestial environment runs an independent <strong>World Partition</strong> grid, <strong>Data Layers</strong> (AND/OR conditional loading for storms, orbit, or base interiors; <a href="https://dev.epicgames.com/documentation/unreal-engine/world-partition-data-layers-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic Docs</a>), and tuned HLOD distances (<a href="https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic HLOD</a>).</p>
+
+    <div class="cols-3">
+      <div class="open-item">
+        <h3>Earth Profile</h3>
+        <p style="font-size:0.93rem; margin-bottom:8px;">High atmospheric complexity, dense urban/ocean reads from orbit.</p>
+        <ul class="compact-list">
+          <li>Precomputed multi-frame atmospheric scattering LUTs (RDR2 / id Tech 7 model).</li>
+          <li>Low-res raymarched orbital cloud layers with compressed noise/SDF maps.</li>
+          <li>City night lights baked into emissive masks; zero dynamic point-light spam from orbit.</li>
+          <li>Ocean shading blends flat orbital BRDF into detailed normal waves only below altitude thresholds.</li>
+        </ul>
+      </div>
+      <div class="open-item">
+        <h3>Moon Profile</h3>
+        <p style="font-size:0.93rem; margin-bottom:8px;">Harsh terminator shadows, zero atmosphere, crisp regolith silhouette.</p>
+        <ul class="compact-list">
+          <li>Static/Stationary directional sun CSM with tight shadow cascades tuned for near-crater clarity.</li>
+          <li>HISM rock and crater-rim scatter; aggressive LOD switching over empty grey flats.</li>
+          <li>Separate interior/exterior Data Layers for lunar bases and excavation bays.</li>
+          <li>GPU-culled regolith dust bursts triggered strictly during landing, takeoff, or rover wheel slip.</li>
+        </ul>
+      </div>
+      <div class="open-item">
+        <h3>Mars Profile</h3>
+        <p style="font-size:0.93rem; margin-bottom:8px;">Canyon depth, dust haze, windstorms, and autonomous machinery.</p>
+        <ul class="compact-list">
+          <li>Landscape LODs paired with world-aligned macro rock masks to hide tiling without extra textures.</li>
+          <li>Distance-based dust storm Data Layer blending cheap particle sheets into low-res froxel fog.</li>
+          <li>SDF/box occlusion volumes (Alan Wake 2 pattern) keep rain and Martian dust outside cockpits and rovers.</li>
+          <li>Shared drone/rover master materials with vertex-color wear variation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec split">
+    <div class="split-head">
+      <h2>Vehicles, lighting, VFX, and crew keep cinematic punch</h2>
+      <p style="color:var(--mute); font-size:0.95rem;">Specialized budgets for spacecraft, non-Lumen illumination, Niagara particles, and crew animation prevent hidden runtime spikes.</p>
+    </div>
+    <div class="split-body">
+      <div class="cols-2" style="margin-top:0;">
+        <div class="open-item-accent">
+          <h3>Spacecraft, Rovers &amp; Cockpits</h3>
+          <p style="font-size:0.93rem;">Split every craft into decoupled interior and exterior sub-meshes so distant ships never load cockpit switches or harnesses. Preserve silhouette and glossy fairing normals using elevated LOD shading weights (ForzaTech/Simplygon method). Stream optional modular pods only when attached, simplify collision hulls, and keep skeletal/IK budgets on robotic arms tightly capped.</p>
+        </div>
+        <div class="open-item-accent">
+          <h3>Non-Lumen Lighting &amp; Shadows</h3>
+          <p style="font-size:0.93rem;">Skip mandatory Lumen, Nanite, hardware RT, and VSM. Combine <strong>Static/Stationary lights</strong> (respecting UE&rsquo;s <strong>4 overlapping Stationary Light</strong> hard cap; <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/2.2---stationary-light?application_version=4.27" target="_blank" rel="noopener noreferrer">Epic Docs</a>), <strong>Shadow Map Caching</strong> (<code>r.Shadow.WholeSceneShadowCacheMb</code>), tight Sphere/Box Reflection Captures (<a href="https://dev.epicgames.com/documentation/unreal-engine/reflections-captures-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic Reflections</a>), and low-cost screen-space SSR.</p>
+        </div>
+        <div class="open-item">
+          <h3>Niagara VFX &amp; Weather</h3>
+          <p style="font-size:0.93rem;">Use <code>GPUComputeSim</code> for high-count dust, sparks, exhaust, and meteors — always enforcing <strong>Fixed Bounds</strong> (<a href="https://dev.epicgames.com/documentation/unreal-engine/how-to-create-a-gpu-sprite-effect-in-niagara-for-unreal-engine" target="_blank" rel="noopener noreferrer">Epic Niagara</a>) — and lightweight CPU emitters for simple singular flashes. Gate spawns by camera distance and visibility, pool reusable emitters, lower transparency overdraw, and run lens flares/distortion buffers at half/quarter resolution.</p>
+        </div>
+        <div class="open-item">
+          <h3>Crew, Robotics &amp; Audio</h3>
+          <p style="font-size:0.93rem;">Keep astronauts and crew actively working via UE&rsquo;s <strong>Animation Budget Allocator</strong> (<code>a.Budget.Enabled 1</code>, default <code>1.0 ms</code> cap, up to 16 interpolated components, max 4 offscreen ticks; <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-budget-allocator?application_version=4.27" target="_blank" rel="noopener noreferrer">Epic Docs</a>). Stream ambient audio, radio comms, and dialogue with concurrency limits so non-visual assets stay compact in RAM and IoStore packages.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Five hardware scalability presets scale cleanly from Ultra to Legacy</h2>
+    <p class="measure">Device profiles automatically detect GPU class and VRAM to recommend a safe preset at first launch while preserving full player override control. Even <em>Legacy Performance</em> retains readable cockpit instruments, reliable collision silhouettes, and essential mission cues.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Setting Lever</th>
+            <th>Ultra</th>
+            <th>High</th>
+            <th>Medium</th>
+            <th>Low</th>
+            <th>Legacy Performance (RX 560X)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="game-name">Resolution / Scale</td>
+            <td>Native 100%</td>
+            <td>TSR / FSR 2 Quality (~67%)</td>
+            <td>TSR / FSR 2 Balanced (~58%)</td>
+            <td>FSR 2 Perf (~50%)</td>
+            <td>720p–1080p DRS (50–75%)</td>
+          </tr>
+          <tr>
+            <td class="game-name">Texture Pool (<code>r.Streaming.PoolSize</code>)</td>
+            <td class="num">3,000+ MB</td>
+            <td class="num">2,400 MB</td>
+            <td class="num">1,800 MB</td>
+            <td class="num">1,200 MB</td>
+            <td class="num">900–1,200 MB (450 MB opt)</td>
+          </tr>
+          <tr>
+            <td class="game-name">Shadows (CSM)</td>
+            <td>4 cascades · 2048 px</td>
+            <td>3–4 cascades · 2048 px</td>
+            <td>3 cascades · 1024 px</td>
+            <td>2 cascades · 1024 px</td>
+            <td>2 cascades · 512–1024 px + baked</td>
+          </tr>
+          <tr>
+            <td class="game-name">Reflections / AO</td>
+            <td>High SSR + GTAO</td>
+            <td>Med SSR + GTAO</td>
+            <td>SSR Half + SSAO</td>
+            <td>Captures + SSAO</td>
+            <td>Static captures + baked AO</td>
+          </tr>
+          <tr>
+            <td class="game-name">Volumetrics / VFX</td>
+            <td>Full froxels · high Niag.</td>
+            <td>Med froxels · high Niag.</td>
+            <td>Low froxels · med Niag.</td>
+            <td>Low froxels · half flares</td>
+            <td>Minimal fog · strict VFX LOD</td>
+          </tr>
+          <tr>
+            <td class="game-name">LOD / View Distance</td>
+            <td>1.0× · far HLOD</td>
+            <td>0.9× · far HLOD</td>
+            <td>0.8× · mid HLOD</td>
+            <td>0.7× · early HLOD</td>
+            <td>0.6× · aggressive imposters</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Nine controlled phases take Aether9 from audit to locked QA</h2>
+    <p class="measure">All optimizations execute incrementally against a ten-scene permanent benchmark suite (Earth orbit, spacecraft cockpit, space station interior, lunar landing, lunar base, Mars surface, Mars dust storm, rover operation, drone flight, and atmospheric entry) using <a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine" target="_blank" rel="noopener noreferrer">Unreal Insights</a>, <a href="https://dev.epicgames.com/documentation/unreal-engine/memory-insights-in-unreal-engine" target="_blank" rel="noopener noreferrer">Memory Insights</a>, <a href="https://dev.epicgames.com/documentation/unreal-engine/using-renderdoc-with-unreal-engine" target="_blank" rel="noopener noreferrer">RenderDoc</a>, <code>stat gpu</code>, <code>stat rhi</code>, and <code>memreport</code>. Any optimization causing pop-in, broken collision, or visual defects is rejected immediately.</p>
+
+    <div class="phase-grid">
+      <div class="open-item"><span class="phase-num">Phase 1 · Complete</span><h3>Industry Research</h3><p style="font-size:0.9rem; margin:0;">Eight AAA titles, target hardware specs, and Epic UE5 docs verified from primary sources.</p></div>
+      <div class="open-item-amber"><span class="phase-num">Phase 2 · Needs Repo</span><h3>Project Audit</h3><p style="font-size:0.9rem; margin:0;">Confirm exact UE5 version; run <code>aether9_asset_audit.py</code> read-only against <code>/Game</code>.</p></div>
+      <div class="open-item"><span class="phase-num">Phase 3</span><h3>Asset Classification</h3><p style="font-size:0.9rem; margin:0;">Tag hero cockpit, exterior hull, terrain, prop, and VFX assets by distance &amp; priority.</p></div>
+      <div class="open-item"><span class="phase-num">Phase 4</span><h3>Optimization Pipeline</h3><p style="font-size:0.9rem; margin:0;">Automate backups, LOD0–3 chains, BCn/ORM packing, and material consolidation.</p></div>
+      <div class="open-item"><span class="phase-num">Phase 5</span><h3>Runtime Tuning</h3><p style="font-size:0.9rem; margin:0;">Deploy World Partition, Data Layers, CSM caching, Niagara bounds, and Anim Budget.</p></div>
+      <div class="open-item"><span class="phase-num">Phase 6</span><h3>Hardware Profiles</h3><p style="font-size:0.9rem; margin:0;">Author separate <code>DeviceProfiles.ini</code> presets for RX 560X PC and Xbox Series S.</p></div>
+      <div class="open-item"><span class="phase-num">Phase 7</span><h3>10-Scene Benchmark</h3><p style="font-size:0.9rem; margin:0;">Record Avg FPS, 1% lows, CPU/GPU ms, VRAM, RAM, draw calls, and load times.</p></div>
+      <div class="open-item"><span class="phase-num">Phase 8</span><h3>Final QA Gate</h3><p style="font-size:0.9rem; margin:0;">Verify gameplay stability, collision integrity, shader pre-compile, and cooked size.</p></div>
+      <div class="open-item"><span class="phase-num">Phase 9</span><h3>Report Suite</h3><p style="font-size:0.9rem; margin:0;">Emit before/after asset, benchmark, memory, rendering, and hardware sign-off logs.</p></div>
+    </div>
+
+    <blockquote class="pull-quote">Never claim an optimization improved performance without an identical-camera before-and-after benchmark proving it.</blockquote>
+
+    <h3 style="margin-top:36px;">Companion Tool: Read-Only UE5 Python Audit Script</h3>
+    <p class="measure">The standalone file <code>aether9_asset_audit.py</code> runs directly in the UE5 Editor Python Console, scans <code>/Game</code> non-destructively, flags oversized 4K/2K+ textures, non-streaming maps, missing mipmaps, sRGB normal errors, low-LOD meshes, high material slot counts, <code>UseComplexAsSimple</code> collisions, and translucent/masked overdraw materials, and exports JSON + CSV reports to <code>Saved/Aether9Audit/</code>.</p>
+    <div class="code-block">py "aether9_asset_audit.py"
+# Outputs: Saved/Aether9Audit/aether9_audit_&lt;UTC&gt;.json &amp; .csv
+# Strictly read-only: zero asset modifications or deletions.</div>
+  </section>
+
+  <section class="sec-tight">
+    <h2>Sources</h2>
+    <ol class="sources-list">
+      <li><a href="https://advances.realtimerendering.com/s2020/RenderingDoomEternal.pdf" target="_blank" rel="noopener noreferrer">SIGGRAPH 2020 — Rendering the Hellscape of DOOM Eternal (id Software)</a></li>
+      <li><a href="https://simoncoenen.com/blog/programming/graphics/DoomEternalStudy" target="_blank" rel="noopener noreferrer">Simon Coenen — DOOM Eternal Graphics Study (2020)</a></li>
+      <li><a href="https://advances.realtimerendering.com/s2025/content/SOUSA_SIGGRAPH_2025_Final.pdf" target="_blank" rel="noopener noreferrer">SIGGRAPH 2025 — FAST AS HELL, Tiago Sousa (id Software)</a></li>
+      <li><a href="https://www.digitalfoundry.net/articles/digitalfoundry-2021-doom-eternal-switch-the-most-ambitious-port-yet" target="_blank" rel="noopener noreferrer">Digital Foundry — DOOM Eternal Switch Port Analysis (2021)</a></li>
+      <li><a href="https://blog.playstation.com/2023/07/18/ratchet-clank-rift-apart-pc-specs-and-new-features-revealed/" target="_blank" rel="noopener noreferrer">PlayStation.Blog — Ratchet &amp; Clank: Rift Apart PC Specs &amp; Features (2023)</a></li>
+      <li><a href="https://www.digitalfoundry.net/articles/digitalfoundry-2023-ratchet-and-clank-rift-apart-pc-tech-analysis" target="_blank" rel="noopener noreferrer">Digital Foundry — Rift Apart PC Tech Analysis (2023)</a></li>
+      <li><a href="https://media.gdcvault.com/GDC+2022/Speaker+Slides/AdventuresWithDeferred_McLaren_James.pdf" target="_blank" rel="noopener noreferrer">GDC 2022 — Adventures with Deferred Texturing in Horizon Forbidden West (Guerrilla)</a></li>
+      <li><a href="https://www.guerrilla-games.com/read/nubis-cubed" target="_blank" rel="noopener noreferrer">Guerrilla Games — Nubis³ Volumetric Clouds (SIGGRAPH 2023)</a></li>
+      <li><a href="https://www.guerrilla-games.com/read/space-efficient-content-packaging-for-horizon-forbidden-west" target="_blank" rel="noopener noreferrer">Guerrilla Games — Space-Efficient Content Packaging (GDC 2023)</a></li>
+      <li><a href="https://blog.playstation.com/2024/03/05/horizon-forbidden-west-complete-edition-pc-specifications-revealed-out-march-21/" target="_blank" rel="noopener noreferrer">PlayStation.Blog — Horizon Forbidden West PC Specifications (2024)</a></li>
+      <li><a href="https://www.naughtydog.com/blog/naughty_dog_at_siggraph_2020" target="_blank" rel="noopener noreferrer">Naughty Dog — SIGGRAPH 2020 Talks (The Last of Us Part II)</a></li>
+      <li><a href="https://www.digitalfoundry.net/articles/digitalfoundry-2025-the-last-of-us-part-2-a-better-pc-port-but-not-a-great-one" target="_blank" rel="noopener noreferrer">Digital Foundry — The Last of Us Part II PC Port Review (2025)</a></li>
+      <li><a href="https://advances.realtimerendering.com/s2019/index.htm" target="_blank" rel="noopener noreferrer">SIGGRAPH 2019 — Atmospheric World of Red Dead Redemption 2 (Rockstar)</a></li>
+      <li><a href="https://www.digitalfoundry.net/articles/digitalfoundry-2018-red-dead-redemption-2-face-off" target="_blank" rel="noopener noreferrer">Digital Foundry — Red Dead Redemption 2 Console Analysis (2018)</a></li>
+      <li><a href="https://simplygon.com/blog/324fd07d-4706-4599-8e49-0521d739afe2" target="_blank" rel="noopener noreferrer">Simplygon — LOD Authoring in Forza Horizon 5 (2022)</a></li>
+      <li><a href="https://www.digitalfoundry.net/articles/digitalfoundry-2021-forza-horizon-5-xbox-platform-comparison" target="_blank" rel="noopener noreferrer">Digital Foundry — Forza Horizon 5 Xbox Comparison (2021)</a></li>
+      <li><a href="https://www.digitalfoundry.net/articles/digitalfoundry-2023-inside-marvels-spider-man-2-the-digital-foundry-tech-interview" target="_blank" rel="noopener noreferrer">Digital Foundry — Inside Marvel&rsquo;s Spider-Man 2 Tech Interview (2023)</a></li>
+      <li><a href="https://www.pcgamer.com/hardware/graphics-cards/spider-man-2s-pc-launch-woes-are-woe-ier-than-you-think-as-it-looks-like-gpu-powered-directstorage-is-hobbling-performance/" target="_blank" rel="noopener noreferrer">PC Gamer — Spider-Man 2 DirectStorage GPU Decompression Analysis (2025)</a></li>
+      <li><a href="https://www.remedygames.com/article/how-northlight-makes-alan-wake-2-shine" target="_blank" rel="noopener noreferrer">Remedy Games — How Northlight Makes Alan Wake 2 Shine (2023)</a></li>
+      <li><a href="https://www.digitalfoundry.net/articles/digitalfoundry-2024-upcoming-alan-wake-2-patch-drastically-improves-gtx-10-series-performance" target="_blank" rel="noopener noreferrer">Digital Foundry — Alan Wake 2 Non-Mesh-Shader Patch Analysis (2024)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units" target="_blank" rel="noopener noreferrer">AMD Radeon RX 560X Specifications Reference</a></li>
+      <li><a href="https://www.pushsquare.com/guides/ps5-vs-xbox-series-x-vs-xbox-series-s-full-tech-specs-comparison" target="_blank" rel="noopener noreferrer">Xbox Series S Full Technical Specifications</a></li>
+      <li><a href="https://dev.epicgames.com/documentation/unreal-engine/texture-streaming-configuration-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic Games — Texture Streaming Configuration (UE5)</a></li>
+      <li><a href="https://dev.epicgames.com/documentation/unreal-engine/world-partition-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic Games — World Partition, HLOD &amp; Data Layers (UE5)</a></li>
+      <li><a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic Games — Unreal Insights &amp; Memory Insights (UE5)</a></li>
+      <li><a href="https://dev.epicgames.com/documentation/unreal-engine/using-renderdoc-with-unreal-engine" target="_blank" rel="noopener noreferrer">Epic Games — Using RenderDoc with Unreal Engine</a></li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>

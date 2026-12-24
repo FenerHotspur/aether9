@@ -1,0 +1,26 @@
+Asset_ID,UE5_Asset_Name,Category,Modular_Section,Interactive_Moving_Parts,Dims_WxDxH_cm,LOD0_Tris,LOD1_Tris,LOD2_Tris,Collision_Type,Texture_Res,Material_Set
+A9-001,SM_A9_Cockpit_Shell_Main,Structural,Core_Hull,None (Static Shell),280x260x210,42000,21000,9500,UCX_Custom_Multi,4K/8K,MI_AerospaceSteel_Slate;MI_RubberSeal_Black
+A9-002,SM_A9_Cockpit_Window_Frame_L,Windows,Forward_Bulkhead,Inner Shade Latch (Separate),78x18x58,8400,4200,1800,UCX_Custom_Frame,4K,MI_Aluminum_Anodized_Dark;MI_RubberSeal_Black
+A9-003,SM_A9_Cockpit_Window_Frame_R,Windows,Forward_Bulkhead,Inner Shade Latch (Separate),78x18x58,8400,4200,1800,UCX_Custom_Frame,4K,MI_Aluminum_Anodized_Dark;MI_RubberSeal_Black
+A9-004,SM_A9_Cockpit_Window_Glass_Pane,Windows,Forward_Bulkhead,None (Shader Rain/Dust/Scratches),74x4x54,1200,600,200,Box_Simple,4K,MI_SapphireGlass_Scratched
+A9-005,SK_A9_Seat_Pilot,Seating,Crew_Station_L,Headrest Adjust;5-Pt Buckle;Armrest,68x74x118,28000,14000,6200,Physics_Capsule_Multi,4K/8K,MI_Fabric_Olive;MI_Leather_Trim;MI_Aluminum_Brushed
+A9-006,SK_A9_Seat_CoPilot,Seating,Crew_Station_R,Headrest Adjust;5-Pt Buckle;Armrest,68x74x118,28000,14000,6200,Physics_Capsule_Multi,4K/8K,MI_Fabric_Olive;MI_Leather_Trim;MI_Aluminum_Brushed
+A9-007,SM_A9_Dashboard_Main_Frame,Console,Forward_Panel,None (Hosts Modular Instruments),245x65x95,22000,11000,4800,UCX_Box_Compound,4K/8K,MI_AerospaceSteel_Slate;MI_Aluminum_Brushed
+A9-008,SM_A9_Panel_Overhead_Switches,Console,Overhead_Bay,42 Toggle Switches;6 Guard Caps,190x72x18,14500,7200,3100,UCX_Box,4K,MI_AerospaceSteel_Slate;MI_Bakelite_Black
+A9-009,SM_A9_Panel_Nav_Side_L,Console,Side_Bay_L,Rotary Knobs;Push Buttons;Dial Covers,92x32x68,11200,5600,2400,UCX_Box,4K,MI_Aluminum_Brushed;MI_Bakelite_Black
+A9-010,SM_A9_Panel_Nav_Side_R,Console,Side_Bay_R,Rotary Knobs;Push Buttons;Dial Covers,92x32x68,11200,5600,2400,UCX_Box,4K,MI_Aluminum_Brushed;MI_Bakelite_Black
+A9-011,SM_A9_FlightComputer_Central,Avionics,Center_Pedestal,16 Tactile Keypad Keys;Lock Lever;LED Display,34x30x42,16000,8000,3500,Box_Simple,4K/8K,MI_Aluminum_Brushed;MI_LED_Amber;MI_Keycap_WornPlastic
+A9-012,BP_A9_Stick_RHC_Mechanical,Controls,Center_Right_Pedestal,2-Axis Gimbal;Trigger;3 Hat/Push Buttons,18x22x36,12500,6200,2800,Capsule_Simple,4K,MI_Bakelite_Black;MI_RubberBellows;MI_Aluminum_Anodized
+A9-013,BP_A9_Throttle_Descent_Lever,Controls,Center_Left_Pedestal,Sliding Handle;Friction Lock;Detent Latch,24x44x32,14000,7000,3000,UCX_Box_Compound,4K,MI_Aluminum_Anodized;MI_PaintedSteel_Hazard
+A9-014,SM_A9_Panel_Emergency_Abort,Console,Forward_Center_Low,Red Guarded Abort Button;Master Alarm Reset,42x12x28,7800,3900,1600,Box_Simple,4K,MI_Anodized_Red;MI_PaintedSteel_Hazard
+A9-015,SM_A9_Panel_CircuitBreakers,Electrical,Aft_Side_Wall,64 Pullable Breaker Pins (2 States),88x14x72,18500,9200,4000,Box_Simple,4K,MI_AerospaceSteel_Slate;MI_BreakerCollar_White
+A9-016,BP_A9_Switch_Toggle_Kit,Hardware,Trim_Atlas_Modular,ON/OFF Lever;Metal Guard Cage (Separate),3x4x6,650,320,140,Box_Simple,4K_Atlas,MI_Chrome_Hardware;MI_Bakelite_Black
+A9-017,BP_A9_RotaryKnob_Kit,Hardware,Trim_Atlas_Modular,Rotatable Body (360/Detented),4x4x3,820,400,180,Cylinder_Simple,4K_Atlas,MI_Bakelite_Black;MI_Metal_Inlay
+A9-018,BP_A9_Gauge_Analog_Pressure,Instruments,Forward_Panel_Left,Animated Needle;Peak Bug,12x9x12,2400,1200,520,Box_Simple,4K,MI_Dial_Gauge_Set;MI_Glass_Lens_Clear
+A9-019,BP_A9_Gauge_Alt_VVI,Instruments,Forward_Panel_Center,Altitude Needle;VVI Drum/Needle;Zero Knob,14x11x14,3200,1600,700,Box_Simple,4K,MI_Dial_Gauge_Set;MI_Glass_Lens_Clear
+A9-020,BP_A9_FDAI_Attitude_8Ball,Instruments,Forward_Panel_Center,3-Axis Gimbal Sphere;Crosshair Needles,18x20x18,9800,4900,2100,Box_Simple,4K/8K,MI_FDAI_Sphere;MI_Aluminum_Anodized_Dark
+A9-021,BP_A9_CRT_Radar_TRN,Displays,Forward_Panel_Mid,Dynamic Shader/RenderTarget Scanlines & Grid,26x36x24,6400,3200,1400,Box_Simple,4K,MI_CRT_GreenPhosphor;MI_AerospaceSteel_Slate
+A9-022,SM_A9_Comms_Audio_Panel,Avionics,Side_Bay_R,PTT Toggle;Volume Knobs;Coiled Handset Cord,36x18x24,9600,4800,2100,Box_Simple,4K,MI_AerospaceSteel_Slate;MI_Rubber_Cord
+A9-023,BP_A9_Annunciator_WarningGrid,Indicators,Forward_GlareShield,24 Independent Illuminated Lamp Tiles,48x10x16,4800,2400,1000,Box_Simple,4K,MI_Annunciator_Emissive_Atlas
+A9-024,SM_A9_Lighting_Cockpit_Fixtures,Lighting,Overhead_And_Sides,Dimmer Knob;Swivel Gooseneck Head,14x10x18,3600,1800,800,Box_Simple,4K,MI_Aluminum_Anodized_Dark;MI_LightDiffuser_Warm
+A9-025,SM_A9_Storage_Equipment_Rack,Interior,Aft_Bulkhead,Latching Door Hinge;Velcro Tie-Down Straps,82x42x110,15200,7600,3300,UCX_Box,4K,MI_Aluminum_Brushed;MI_Fabric_Strap_Gray

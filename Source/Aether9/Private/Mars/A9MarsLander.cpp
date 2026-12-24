@@ -18,6 +18,7 @@
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Living/A9LunarMemory.h"
+#include "Mars/A9MarsCockpit.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Sound/SoundWave.h"
 #include "UI/A9MenuSubsystem.h"
@@ -29,6 +30,7 @@ namespace
 {
 	constexpr double LegOut = 6.04;                         // ayak merkezden, m (Tools/a9_mhlv_mesh.py)
 	constexpr int32 MostPuffs = 150;
+	const FVector CabinAt(40.0, 0.0, 600.0);               // kabin tabanı, araç ekseninde cm
 	const FVector2D PadSpot(-128.0, 74.0);               // yerleşimin pisti, m (A9MarsGround)
 
 	FAutoConsoleCommandWithWorldAndArgs CmdLander(TEXT("a9.Inis9"), TEXT("Mars inişi: ac | durum | kapat"),
@@ -130,6 +132,12 @@ bool AA9MarsLander::Setup()
 		Cloud->RegisterComponent();
 	}
 
+	Cabin = NewObject<UA9MarsCockpit>(this);
+	Cabin->SetupAttachment(Root);
+	Cabin->SetRelativeLocation(CabinAt);
+	Cabin->RegisterComponent();
+	if (!Cabin->Build([this](UMaterialInstanceDynamic* D) { Mars->Light(D); })) { Cabin->DestroyComponent(); Cabin = nullptr; }
+
 	Eye = GetWorld()->SpawnActor<ACameraActor>();
 	Eye->Tags.Add(TEXT("A9Goz"));      // yardım imleci bu kameradan bakarken gizlenir
 	UCameraComponent* C = Eye->GetCameraComponent();
@@ -153,7 +161,8 @@ bool AA9MarsLander::Setup()
 	Motor->RegisterComponent();
 	Motor->FadeIn(1.f, 0.6f);
 	bOpen = true;
-	Eye0 = 2;
+	Eye0 = Cabin ? 3 : 2;
+	Swing = 0.0;
 	++A9LunarMemory::Get().Base.MarsLanding.Tries;
 	Floor = GroundAt(S.P.X, S.P.Y);
 	Tell(Aether9CVars::IsEasyMode() ? TEXT("W A S D: Move the landing mark") : TEXT("P: Fly it yourself"), 14.f);
@@ -188,6 +197,12 @@ void AA9MarsLander::Sound(const TCHAR* Path, float Volume, float Pitch) const
 	if (USoundBase* W = LoadObject<USoundBase>(nullptr, Path, nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, W, Volume, Pitch); }
 }
 
+bool AA9MarsLander::Sees(const FVector& Metres) const
+{
+	if (Eye0 != 3 || !Eye) { return true; }
+	return UA9MarsCockpit::ThroughGlass(GetActorQuat().UnrotateVector((ToCm(Metres) - Eye->GetActorLocation()).GetSafeNormal()));
+}
+
 bool AA9MarsLander::Project(const FVector& Metres, FVector2D& Out) const
 {
 	if (!Eye) { return false; }
@@ -215,7 +230,7 @@ void AA9MarsLander::Keys(float Dt, A9MarsLanding::FInput& In)
 	In.Turn = Held({ EKeys::E, EKeys::Gamepad_FaceButton_Right }) - Held({ EKeys::Q, EKeys::Gamepad_FaceButton_Left });
 	In.Gas = Held({ EKeys::LeftShift }) - Held({ EKeys::LeftControl }) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis);
 	if (TestLeft > 0.f) { TestLeft -= Dt; In = TestIn; }
-	if (Hit({ EKeys::P, EKeys::Gamepad_DPad_Right }))
+	if (S.Mode != A9MarsLanding::EMode::Abort && Hit({ EKeys::P, EKeys::Gamepad_DPad_Right }))
 	{
 		if (S.Mode == A9MarsLanding::EMode::Autopilot) { S.Mode = Aether9CVars::IsSimpleMode() || Aether9CVars::IsEasyMode() ? A9MarsLanding::EMode::Rate : A9MarsLanding::EMode::Hands; S.Sink = FMath::Clamp(-S.V.Z, 0.0, 60.0); S.Lever = S.Throttle; Tell(S.Mode == A9MarsLanding::EMode::Rate ? TEXT("SHIFT: Slower descent      CTRL: Faster descent") : TEXT("SHIFT: More thrust      CTRL: Less thrust"), 10.f); }
 		else { S.Mode = A9MarsLanding::EMode::Autopilot; S.Target = FVector(Fall.X, Fall.Y, GroundAt(Fall.X, Fall.Y)); Tell(TEXT("Autopilot has the ship"), 5.f); }
@@ -223,8 +238,18 @@ void AA9MarsLander::Keys(float Dt, A9MarsLanding::FInput& In)
 	}
 	if (Hit({ EKeys::Tab, EKeys::V, EKeys::Gamepad_FaceButton_Top }))
 	{
-		Eye0 = (Eye0 + 1) % 3;
+		Eye0 = (Eye0 + 1) % (Cabin ? 4 : 3);
+		Swing = 0.0; Tip = -8.0;
 		if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); }
+	}
+	if (Cabin && Hit({ EKeys::L, EKeys::Gamepad_DPad_Down })) { Cabin->NextLight(); Sound(TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik"), 0.6f); }
+	// Vazgeçme iki adımdır: ilk basış kapağı açar, dört saniye içindeki ikincisi düğmeye basar.
+	GuardLeft -= Dt;
+	if (S.Mode != A9MarsLanding::EMode::Abort && Hit({ EKeys::F, EKeys::Gamepad_DPad_Up }))
+	{
+		if (GuardLeft > 0.f) { S.Mode = A9MarsLanding::EMode::Abort; GuardLeft = 1000.f; Tell(TEXT("Abort. Full thrust, climbing away"), 8.f); A9Gamepad::Kick(this, 0.6f, 0.5f); }
+		else { GuardLeft = 4.f; Tell(TEXT("F: Press again to abort the landing"), 4.f); }
+		Sound(TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik"), 0.8f);
 	}
 	float MX = 0.f, MY = 0.f;
 	PC->GetInputMouseDelta(MX, MY);
@@ -244,6 +269,8 @@ void AA9MarsLander::Pose(float Dt)
 		Flames[k]->SetRelativeScale3D(FVector(0.58, 0.58, 0.34 + 0.34 * Fire));
 		if (FlameMat.IsValidIndex(k) && FlameMat[k]) { FlameMat[k]->SetScalarParameterValue(TEXT("Saat"), FMath::Fmod(Clock, 500.f) + k * 3.1f); FlameMat[k]->SetScalarParameterValue(TEXT("Guc"), 0.9f * Fire); FlameMat[k]->SetVectorParameterValue(TEXT("Renk"), FLinearColor(0.50f, 0.52f, 1.f)); }
 	}
+	if (Hull && Hull->IsVisible() == (Eye0 == 3)) { Hull->SetVisibility(Eye0 != 3); }
+	if (Cabin) { Cabin->Show(Eye0 == 3); }
 	if (!Eye) { return; }
 	UCameraComponent* C = Eye->GetCameraComponent();
 	const FTransform Ship = GetActorTransform();
@@ -259,6 +286,14 @@ void AA9MarsLander::Pose(float Dt)
 	{
 		const FVector At = Ship.TransformPositionNoScale(FVector(262, 0, 838));
 		Eye->SetActorLocationAndRotation(At, Turn * FQuat(FRotator(FMath::Clamp(Tip, -50.0, 15.0) - 20.0 + Shake * FMath::Sin(T * 61.0), FMath::Clamp(Swing, -70.0, 70.0) + Shake * FMath::Sin(T * 47.0), 0.0)));
+		C->SetFieldOfView(80.f);
+	}
+	else if (Eye0 == 3)
+	{
+		// Pilotun gözü: omuzdan bakış, başı biraz öne gelir. Motor kabini hafifçe titretir.
+		const double Yaw = FMath::Clamp(Swing, -115.0, 115.0), Pitch = FMath::Clamp(Tip, -62.0, 40.0);
+		const FVector Lean(6.0 * FMath::Cos(FMath::DegreesToRadians(Yaw)), 6.0 * FMath::Sin(FMath::DegreesToRadians(Yaw)), 0.12 * Shake * FMath::Sin(T * 53.0));
+		Eye->SetActorLocationAndRotation(Ship.TransformPositionNoScale(CabinAt + UA9MarsCockpit::EyeAt + Lean), Turn * FQuat(FRotator(Pitch + Shake * FMath::Sin(T * 61.0), Yaw + Shake * FMath::Sin(T * 47.0), 0.0)));
 		C->SetFieldOfView(80.f);
 	}
 	else
@@ -365,7 +400,8 @@ void AA9MarsLander::Tick(float DeltaSeconds)
 	{
 		Floor = GroundAt(S.P.X, S.P.Y);
 		const double Gust = 0.6 * FMath::Sin(S.Clock * 0.23) + 0.4 * FMath::Sin(S.Clock * 0.61 + 1.7);
-		const FVector Wind(5.0 + 3.0 * Gust, 2.0 + 1.5 * FMath::Sin(S.Clock * 0.37), 0.0);
+		Now = In;
+		Wind = FVector(5.0 + 3.0 * Gust, 2.0 + 1.5 * FMath::Sin(S.Clock * 0.37), 0.0);
 		const int32 N = FMath::Clamp(FMath::CeilToInt32(Dt / 0.02), 1, 6);
 		for (int32 i = 0; i < N; ++i) { A9MarsLanding::Step(S, In, Floor, Wind, Dt / N); }
 		Think -= Dt;
@@ -383,7 +419,13 @@ void AA9MarsLander::Tick(float DeltaSeconds)
 		double Rest = Floor;
 		if (Height() < 6.0) { SlopeAt(S.P, nullptr, &Rest); }
 		if (S.P.Z <= Rest) { S.P.Z = Rest; Touch(); }
+		if (S.Mode == A9MarsLanding::EMode::Abort && S.V.Z > 15.0 && Height() > 120.0 && Over == A9MarsLanding::EEnd::None) { Over = A9MarsLanding::EEnd::Aborted; After = 0.f; Tell(TEXT("E: Leave the simulator"), 600.f); A9LunarMemory::Save(); UE_LOG(LogA9MarsLander, Display, TEXT("[A9] MARSINIS vazgeçildi: %.0f m, %.1f m/s yukarı"), Height(), S.V.Z); }
 		if (S.P.Size2D() > 8600.0 || S.P.Z > 9000.0) { Tell(TEXT("Outside the training area"), 5.f); Over = A9MarsLanding::EEnd::Lost; After = 0.f; Motor->FadeOut(0.5f, 0.f); }
+	}
+	else if (Over == A9MarsLanding::EEnd::Aborted)
+	{
+		After += Dt;
+		if (S.P.Z < 6000.0) { A9MarsLanding::Step(S, A9MarsLanding::FInput(), Floor, Wind, Dt); }
 	}
 	else
 	{
@@ -394,9 +436,21 @@ void AA9MarsLander::Tick(float DeltaSeconds)
 		S.Up = FMath::VInterpTo(S.Up, Want, Dt, Over == A9MarsLanding::EEnd::Lost ? 0.9f : 3.f).GetSafeNormal();
 		S.P.Z = FMath::FInterpTo(S.P.Z, RestZ - (Over == A9MarsLanding::EEnd::Hard ? 0.35 : 0.06), static_cast<double>(Dt), 4.0);
 	}
-	if (Motor && Motor->IsPlaying() && Over == A9MarsLanding::EEnd::None) { Motor->SetPitchMultiplier(0.72f + 0.32f * static_cast<float>(S.Throttle)); Motor->SetVolumeMultiplier((Eye0 == 2 ? 0.35f : 0.75f) * (0.35f + 0.65f * static_cast<float>(S.Throttle))); }
+	if (Motor && Motor->IsPlaying() && Over == A9MarsLanding::EEnd::None) { Motor->SetPitchMultiplier(0.72f + 0.32f * static_cast<float>(S.Throttle)); Motor->SetVolumeMultiplier((Eye0 == 2 ? 0.35f : Eye0 == 3 ? 0.6f : 0.75f) * (0.35f + 0.65f * static_cast<float>(S.Throttle))); }
 	Pose(Dt);
 	Dust(Dt);
+	if (Cabin && Eye0 == 3)
+	{
+		FA9MarsPanel P;
+		P.S = S; P.In = Over == A9MarsLanding::EEnd::None ? Now : A9MarsLanding::FInput(); P.Wind = Wind; P.Fall = S.Mode == A9MarsLanding::EMode::Autopilot ? S.Target : Fall;
+		P.Agl = FMath::Max(0.0, Height()); P.Slope = Slope; P.bDust = Puffs.Num() > 8;
+		P.bDown = Over != A9MarsLanding::EEnd::None && Over != A9MarsLanding::EEnd::Aborted;
+		P.bGuard = GuardLeft > 0.f; P.bAbort = S.Mode == A9MarsLanding::EMode::Abort;
+		P.bFast = !P.bDown && S.Mode != A9MarsLanding::EMode::Autopilot && P.Agl < 700.0 && -S.V.Z > FMath::Max(2.5, 0.85 * FMath::Sqrt(8.0 * P.Agl));
+		P.Turning = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(LastUp, S.Up), -1.0, 1.0))) / FMath::Max(0.001f, Dt) + FMath::Abs(P.In.Turn) * 14.0;
+		Cabin->Work(Dt, P, GetActorQuat(), [this](double X, double Y) { return GroundAt(X, Y); });
+	}
+	LastUp = S.Up;
 	if (Hud) { Hud->Redraw(); }
 }
 
@@ -404,10 +458,12 @@ FString AA9MarsLander::Debug(const TArray<FString>& Args)
 {
 	const FString A = Args.Num() ? Args[0] : TEXT("durum");
 	auto F = [&Args](int32 i) { return Args.IsValidIndex(i) ? FCString::Atod(*Args[i]) : 0.0; };
-	if (A == TEXT("gor")) { Eye0 = FMath::Clamp(static_cast<int32>(F(1)), 0, 2); }
+	if (A == TEXT("gor")) { Eye0 = FMath::Clamp(static_cast<int32>(F(1)), 0, Cabin ? 3 : 2); Swing = 0.0; Tip = -8.0; }
 	else if (A == TEXT("bak")) { Swing = F(1); Tip = F(2); }
 	else if (A == TEXT("kip")) { S.Mode = static_cast<A9MarsLanding::EMode>(FMath::Clamp(static_cast<int32>(F(1)), 0, 2)); S.Sink = FMath::Clamp(-S.V.Z, 0.0, 60.0); S.Lever = S.Throttle; }
 	else if (A == TEXT("it")) { TestIn.Tilt = FVector2D(F(1), F(2)); TestIn.Gas = F(3); TestLeft = static_cast<float>(F(4)); }
+	else if (A == TEXT("vazgec")) { S.Mode = A9MarsLanding::EMode::Abort; GuardLeft = 1000.f; }
+	else if (A == TEXT("lamba")) { if (Cabin) { Cabin->NextLight(); } }
 	else if (A == TEXT("isaret")) { S.Target = FVector(F(1), F(2), GroundAt(F(1), F(2))); }
 	else if (A == TEXT("git")) { S.P = S.Target + FVector(0, 0, F(1)); S.V = FVector(0, 0, -5.0); S.Up = FVector::UpVector; S.Throttle = 0.3; }
 	else if (A == TEXT("kapat")) { Close(); return TEXT("kapandi"); }

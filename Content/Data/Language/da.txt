@@ -2658,6 +2658,9 @@ The autopilot flies to the green mark. You move the mark, or fly it yourself.	Au
 The heat shield and the parachute are not in the simulator yet.	Varmeskjoldet og faldskærmen er ikke med i simulatoren endnu.
 Attempts #, safe landings #	Forsøg #, sikre landinger #
 Closest to the pad: # m	Tættest på pladsen: # m
+Abort. Full thrust, climbing away	Afbrudt. Fuld kraft, vi stiger væk
+F: Press again to abort the landing	F: Tryk igen for at afbryde landingen
+Landing aborted	Landing afbrudt
 I Can Type Now	Nu kan jeg skrive på maskine
 What Falling Feels Like	Hvordan det føles at falde
 The Chair by the Radio	Stolen ved radioen

@@ -2658,6 +2658,9 @@ The autopilot flies to the green mark. You move the mark, or fly it yourself.	Ot
 The heat shield and the parachute are not in the simulator yet.	Isı kalkanı ve paraşüt henüz simülatörde yok.
 Attempts #, safe landings #	Deneme #, güvenli iniş #
 Closest to the pad: # m	Piste en yakın: # m
+Abort. Full thrust, climbing away	Vazgeçildi. Tam güç, yükseliyoruz
+F: Press again to abort the landing	F: İnişten vazgeçmek için bir daha bas
+Landing aborted	İnişten vazgeçildi
 I Can Type Now	Artık daktilo yazabiliyorum
 What Falling Feels Like	Düşmek nasıl bir şey
 The Chair by the Radio	Radyonun yanındaki sandalye

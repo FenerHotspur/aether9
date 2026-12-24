@@ -23,8 +23,9 @@ namespace A9MarsLanding
 	constexpr double Gravity = 3.721, Dry = 26000.0, Tank = 8000.0, MaxThrust = 400000.0, Isp = 360.0, MinThrottle = 0.16;
 
 	/** Autopilot: araç işarete iner, çubuk işareti kaydırır. Rate: araç alçalma hızını tutar, eğimi oyuncu verir. Hands: gaz da oyuncunun. */
-	enum class EMode : uint8 { Autopilot, Rate, Hands };
-	enum class EEnd : uint8 { None, Safe, Hard, Lost };
+	/** Abort: tam gaz, dik; alet yerden uzaklaşır. */
+	enum class EMode : uint8 { Autopilot, Rate, Hands, Abort };
+	enum class EEnd : uint8 { None, Safe, Hard, Lost, Aborted };
 
 	struct FState
 	{

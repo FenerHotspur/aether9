@@ -70,6 +70,7 @@ void A9MarsLanding::Step(FState& S, const FInput& In, double Ground, const FVect
 		Want = F.GetSafeNormal();
 		Throttle = FMath::Max(0.0, FVector::DotProduct(F, S.Up)) * S.Mass() / MaxThrust;
 	}
+	else if (S.Mode == EMode::Abort) { Throttle = 1.0; S.Lever = S.Throttle; }      // önce doğrulur, itki hep gövde ekseninde
 	else
 	{
 		const FVector2D T = In.Tilt.GetClampedToMaxSize(1.0) * FMath::Tan(FMath::DegreesToRadians(32.0));
@@ -131,7 +132,13 @@ bool A9MarsLanding::SelfTest(FString& Out)
 	R.P = FVector(0, 0, 200); R.Target = FVector::ZeroVector; R.Mode = EMode::Rate; R.Sink = 4.0;
 	for (int32 i = 0; i < 400; ++i) { Step(R, FInput(), 0.0, FVector::ZeroVector, 0.025); }
 	bOk &= FMath::IsNearlyEqual(-R.V.Z, 4.0, 0.15);
+	// Vazgeçme: 60 m'de 12 m/s ile düşerken yere değmeden yükselmeli.
+	FState Q;
+	Q.P = FVector(0, 0, 60); Q.V = FVector(0, 0, -12); Q.Fuel = 3000.0; Q.Mode = EMode::Abort;
+	double Low = 60.0;
+	for (int32 i = 0; i < 800; ++i) { Step(Q, FInput(), 0.0, FVector::ZeroVector, 0.025); Low = FMath::Min(Low, Q.P.Z); }
+	bOk &= Low > 5.0 && Q.V.Z > 20.0;
 	bOk &= WorstMiss < 2.0 && WorstDown < 1.2 && LeastFuel > 800.0;
-	Out = FString::Printf(TEXT("12 iniş: en çok sapma %.1f m, değme %.2f m/s, en az yakıt %.0f kg, en çok yük %.2f g; yakıtsız %.0f m/s; elle alçalma %.2f"), WorstMiss, WorstDown, LeastFuel, MostLoad, -D.V.Z, -R.V.Z);
+	Out = FString::Printf(TEXT("12 iniş: en çok sapma %.1f m, değme %.2f m/s, en az yakıt %.0f kg, en çok yük %.2f g; yakıtsız %.0f m/s; elle alçalma %.2f; vazgeçme en alçak %.0f m"), WorstMiss, WorstDown, LeastFuel, MostLoad, -D.V.Z, -R.V.Z, Low);
 	return bOk;
 }

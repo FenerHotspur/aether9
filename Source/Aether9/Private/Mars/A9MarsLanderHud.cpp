@@ -28,12 +28,13 @@ int32 UA9MarsLanderHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, 
 	{
 		// Sonuç: üç sayı, bir sözcük.
 		const bool bSafe = L->End() == EEnd::Safe;
-		const FLinearColor C = bSafe ? Green : L->End() == EEnd::Hard ? Amber : Red;
-		const FString Word = T(bSafe ? TEXT("Landed on Mars") : L->End() == EEnd::Hard ? TEXT("Hard landing. The legs are damaged") : TEXT("The ship is lost"));
+		const FLinearColor C = bSafe ? Green : L->End() == EEnd::Hard || L->End() == EEnd::Aborted ? Amber : Red;
+		const FString Word = T(bSafe ? TEXT("Landed on Mars") : L->End() == EEnd::Aborted ? TEXT("Landing aborted") : L->End() == EEnd::Hard ? TEXT("Hard landing. The legs are damaged") : TEXT("The ship is lost"));
 		const double Y = H * 0.68;
 		P.Box(X0 - 330 * K, Y - 12 * K, 660 * K, 112 * K, Plate);
 		Line(X0 - 330 * K, Y - 12 * K, X0 - 330 * K, Y + 100 * K, C, 4.0);
 		P.Text(Word, Big, X0, Y, C, 0.5);
+		if (L->End() == EEnd::Aborted) { if (!Key.IsEmpty()) { P.Prompt(Key, X0, H * 0.86, 16.0, FA9Pen::Ivory, FA9Pen::Amber); } return Layer + 3; }
 		const FString V[4] = { FString::Printf(TEXT("%.1f m/s"), L->Down()), FString::Printf(TEXT("%.1f m/s"), L->Slide()), FString::Printf(TEXT("%.1f m"), L->Miss()), FString::Printf(TEXT("%.0f kg"), S.Fuel) };
 		const TCHAR* N[4] = { TEXT("DESCENT"), TEXT("DRIFT"), TEXT("FROM THE MARK"), TEXT("FUEL LEFT") };
 		for (int32 k = 0; k < 4; ++k) { const double X = X0 + (k - 1.5) * 158 * K; P.Text(T(N[k]), Small, X, Y + 42 * K, Faint, 0.5); P.Text(V[k], Mid, X, Y + 62 * K, White, 0.5); }
@@ -45,7 +46,7 @@ int32 UA9MarsLanderHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, 
 	auto Mark = [&](const FVector& M, const FLinearColor& C, bool bMain)
 	{
 		FVector2D At;
-		if (!L->Project(M, At)) { return; }
+		if (!L->Sees(M) || !L->Project(M, At)) { return; }
 		const double X = X0 + At.X * W * 0.5, Y = Y0 + At.Y * W * 0.5;
 		if (X < 40 * K || X > W - 40 * K || Y < 40 * K || Y > H - 40 * K) { return; }
 		if (bMain)
@@ -68,6 +69,7 @@ int32 UA9MarsLanderHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, 
 	const bool bSteep = L->SlopeHere() > 10.0;
 	if (S.Mode == EMode::Autopilot) { Mark(S.Target, bSteep ? Red : S.bShort ? Amber : Green, true); }
 	else { Mark(L->Impact(), White, false); }
+	if (L->View() == 3) { if (!Key.IsEmpty()) { P.Prompt(Key, X0, H * 0.94, 16.0, FA9Pen::Ivory, FA9Pen::Amber); } return Layer + 4; }      // kabinde sayılar göstergelerdedir
 
 	// ---- sol: yükseklik ve alçalma; sağ: yatay hız ve yakıt
 	auto Pair = [&](double X, double Side, double Y, const TCHAR* Name, const FString& V, const FLinearColor& C) { P.Text(T(Name), Small, X, Y, Faint, Side > 0 ? 0.0 : 1.0); P.Text(V, Big, X, Y + 17 * K, C, Side > 0 ? 0.0 : 1.0); };

@@ -33,3 +33,6 @@ The autopilot flies to the green mark. You move the mark, or fly it yourself.|Au
 The heat shield and the parachute are not in the simulator yet.|Varmeskjoldet og faldskærmen er ikke med i simulatoren endnu.|Isı kalkanı ve paraşüt henüz simülatörde yok.
 Attempts #, safe landings #|Forsøg #, sikre landinger #|Deneme #, güvenli iniş #
 Closest to the pad: # m|Tættest på pladsen: # m|Piste en yakın: # m
+Abort. Full thrust, climbing away|Afbrudt. Fuld kraft, vi stiger væk|Vazgeçildi. Tam güç, yükseliyoruz
+F: Press again to abort the landing|F: Tryk igen for at afbryde landingen|F: İnişten vazgeçmek için bir daha bas
+Landing aborted|Landing afbrudt|İnişten vazgeçildi
