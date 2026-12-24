@@ -48,7 +48,7 @@ def _():
     import re as _re
     UC='float3 w=pow(abs(nw),4.);w/=w.x+w.y+w.z;';ac=lambda k:_re.sub(r'A9U\((.*?)\);',lambda b:'(w.x*D.Sample(DSampler,(%s).yz).rgb+w.y*D.Sample(DSampler,(%s).xz).rgb+w.z*D.Sample(DSampler,(%s).xy).rgb);'%((b.group(1),)*3),k)
     BUM='float3 px=ddx(wp),py=ddy(wp),r1=cross(py,nw),r2=cross(nw,px);float de=dot(px,r1);float h=dot(c,float3(.3,.6,.1));float3 g=sign(de)*(ddx(h)*r1+ddy(h)*r2);return normalize(abs(de)*nw-g*%s);'
-    for ad,dk,kod,gir in(('M_MB_Set','Regolit','float3 c=A9U(lp/260.);float3 e=A9U(lp.yxz/71.+.37);float3 f=A9U(lp.yxz/900.+.13);c=c*(.45+.55*e/.205)*(.60+.40*f/.205);return c*.52;','55.'),
+    for ad,dk,kod,gir in(('M_MB_Set','Regolit','float3 c=A9U(lp/260.);float3 e=A9U(lp.yxz/71.+.37);float3 f=A9U(lp.yxz/900.+.13);c=c*(.45+.55*e/.205)*(.60+.40*f/.205);return c*.41;','55.'),
                          ('M_MB_Kaya','Bazalt','float3 c=A9U(lp/95.);float a=q.b(lp*.06);float t=saturate(nw.z*1.25-.35)*(.45+.8*a);return lerp(c*1.05,float3(.115,.112,.106)*(.8+2.*dot(c,.33)),saturate(t));','30.')):
         t=iceri(P+'Kaynak_Varliklar/Alet/Doku/T_AY_%s.png'%dk,'Textures','T_AY_'+dk)
         for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,max_texture_size=1024).items(): t.set_editor_property(k,v)
