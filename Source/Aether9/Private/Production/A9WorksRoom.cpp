@@ -599,6 +599,12 @@ void AA9WorksRoom::Show(float Dt)
 	Juice = FMath::FInterpConstantTo(Juice, bLight ? 1.f : 0.f, Dt, bLight ? 1.6f : 2.4f);
 	const float Room = Spark > 0.f ? 1.35f : Juice > 0.01f && Juice < 0.99f ? Juice * (FMath::Sin(Clock * 47.f) > -0.35f ? 1.f : 0.25f) : Juice;
 	for (UStaticMeshComponent* C : Parts) { if (C) { C->SetCustomPrimitiveDataFloat(18, Room); } }
+	if (Room != RoomLit)
+	{
+		RoomLit = Room;
+		if (Board) { Board->SetCustomPrimitiveDataFloat(18, Room); }
+		if (Touch) { Touch->Power(Room); }
+	}
 	// Elinle geçerken yapraklar oynar.
 	const bool bBrush = Bed >= 0 && Speed.Size2D() > 40.0 && FMath::Abs(At.Y) > 95.0;
 	Rustle = bBrush ? FMath::Min(1.f, Rustle + Dt * 3.f) : FMath::Max(0.f, Rustle - Dt * 0.8f);

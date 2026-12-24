@@ -90,6 +90,11 @@ void UA9Touch::Light(int32 Item, const FVector3f (&Six)[6])
 	Items[Item].C->SetCustomPrimitiveDataFloat(18, 1.f);
 }
 
+void UA9Touch::Power(float Room)
+{
+	for (auto& X : Items) { if (X.C) { X.C->SetCustomPrimitiveDataFloat(18, Room); } }
+}
+
 void UA9Touch::Wake(FItem& I)
 {
 	if (I.C->IsSimulatingPhysics()) { I.C->WakeRigidBody(); return; }

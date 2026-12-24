@@ -29,6 +29,8 @@ public:
 	int32 Put(const TCHAR* Path, const FVector& Local, const FRotator& Turn = FRotator::ZeroRotator);
 	/** Altı yönün pişmiş ışığı: malzemesi destekliyorsa kullanılır (ilkel veri 0-17). */
 	void Light(int32 Item, const FVector3f (&Six)[6]);
+	/** Odanın elektriği (0-1): lamba sönünce eldeki ve raftaki eşya da kararır. */
+	void Power(float Room);
 	void Work(float Dt, const ACameraActor* Eye);
 	/** Bakılanı alır; elde varsa bırakır, elin hızıyla gider. */
 	bool Grab(const ACameraActor* Eye);

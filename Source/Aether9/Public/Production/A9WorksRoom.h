@@ -85,7 +85,7 @@ private:
 	int32 Near = -1, Bed = -1, Choice = 0;
 	uint32 Drawn = 0;
 	bool bOpen = false, bFixed = false;
-	float Juice = 1.f, Spark = 0.f, Buzz = 0.f;
+	float Juice = 1.f, Spark = 0.f, Buzz = 0.f, RoomLit = -1.f;
 	int32 FirstFuse = -1, HoleSocket = -1, PatchShown = 0;
 	bool bPlugged = false;
 	int32 TestPower = -1;

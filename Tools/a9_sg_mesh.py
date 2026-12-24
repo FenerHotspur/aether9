@@ -7,7 +7,7 @@ def simge(p,k,y,z,x):                                             # boyayla basÄ
     K=lambda cy,cz,w,h,r=0.: p.kutu((x-.02,y+cy,z+cz),(.12,w,h),'BEYAZ',M.Rotation(r,3,'X'),0)
     if k==0: D(0,.6,1.9);K(0,-1.7,1.5,.9);K(0,-2.6,1.1,.4);[K(3.*math.sin(t),.6+3.*math.cos(t),.3,.9,-t) for t in(-1.1,-.55,0,.55,1.1)]
     if k==1: K(.55,-1.1,.8,4.2,.5);K(-1.2,1.6,4.,1.6,.5)
-    if k==2: p.yuz([(x,y,z+3.1)]+[(x,y+1.95*math.sin(t),z-.7+1.95*math.cos(t)) for t in [.95+(2*pi-1.9)*i/14 for i in range(15)]],'BEYAZ');p.yn.append((V((x,y,z+1)),V((1,0,0))))
+    if k==2: p.yuz([(x,y,z+3.1)]+[(x,y+1.95*math.sin(t),z-.7+1.95*math.cos(t)) for t in [.95+(2*pi-1.9)*i/14 for i in range(15)]],'BEYAZ');p.yn.append((V((x,y,z+.22)),V((1,0,0))))
     if k==3: p.yuz([(x,y-2.2,z-1.8),(x,y-.2,z-1.6),(x,y+1.7,z+.4),(x,y+2.2,z+2.6),(x,y-.2,z+2.),(x,y-2.,z+.2)],'BEYAZ');p.yn.append((V((x,y,z+.4)),V((1,0,0))));K(-2.1,-2.3,.35,2.,-.8)
 @var('SM_A9_SG_Pano')
 def _(p):
