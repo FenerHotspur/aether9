@@ -27,6 +27,9 @@
 #include "Mission/A9LandingGuideSubsystem.h"
 #include "Mission/A9MissionProgram.h"
 #include "Mission/A9StoryLoopSubsystem.h"
+#include "Components/LightComponent.h"
+#include "Environment/A9CabinSubsystem.h"
+#include "Player/A9RideShake.h"
 #include "Player/AstronautPawn.h"
 #include "Station/A9OrbitalStation.h"
 #include "Station/A9StationSim.h"
@@ -170,6 +173,9 @@ void AA9ExpeditionController::EndPlay(const EEndPlayReason::Type Reason)
 	if (Reason == EEndPlayReason::Destroyed)
 	{
 		UWorld* World = GetWorld();
+		if (SunLight.IsValid() && DawnSet > 0.f) { SunLight->SetIntensity(SunFull); SunLight->SetLightColor(SunTint); }
+		if (UA9CabinSubsystem* Cabin = World->GetSubsystem<UA9CabinSubsystem>()) { Cabin->SetSunScale(1.f); }
+		SetParam(TEXT("Safak"), 0.f); SetParam(TEXT("AlevGuc"), 0.f);
 		if (Astronaut) { Astronaut->Destroy(); Astronaut = nullptr; }
 		if (AA9HorizonSite* FarSite = AA9HorizonSite::Find(World)) { FarSite->Destroy(); }
 		EndStation();
@@ -626,7 +632,9 @@ void AA9ExpeditionController::TickCountdown(float Dt, FLines& Out)
 	if (At(-15.f)) { AutoShot(26.f); }
 	ArmAngle = FMath::SmoothStep(0.f, 1.f, FMath::Clamp((T + 13.f) / 6.f, 0.f, 1.f)) * 105.f;
 	if (At(-4.6f)) { Say(TEXT("EX_Count"), true); }
-	if (At(-3.0f)) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Atesleme"), bCinematic ? 1.f : 0.7f); }
+	// Dışarıdan ışık önce, ses sonra gelir (343 m/s); kabine gövdeden iletilir.
+	if (At(-3.0f)) { BoomWait = bCinematic ? static_cast<float>(FVector::Dist(Camera->GetComponentLocation(), Stack->GetComponentLocation()) / 34300.0) : 0.05f; }
+	if (BoomWait >= 0.f && (BoomWait -= Dt) < 0.f) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Atesleme"), bCinematic ? 1.f : 0.7f); }
 	if (T > -3.0f) { Sim.Throttle = FMath::Clamp((T + 3.0) / 2.6, 0.0, 0.80); }   // tutucular bırakana kadar ağırlığın altında
 	Out.L1 = TEXT("COUNTDOWN");
 	Out.L2 = FString::Printf(TEXT("T MINUS %d"), FMath::Max(0, FMath::CeilToInt(-T)));
@@ -653,6 +661,7 @@ void AA9ExpeditionController::TickAscent(float Dt, FLines& Out)
 	}
 	const double T = Sim.Time;
 	Warp = StageCoast >= 0.f || T < 22.0 ? 1.0 : (bManual ? 3.0 : 5.0);
+	if (Sim.Stage == 0 && Sim.DynamicQ > 21000.0) { Warp = FMath::Min(Warp, 1.6); }   // en sert bölüm hızlı geçilmez
 	if (bHurry) { Warp *= 4.0; }
 	const double Left = Sim.Stage == 0 ? Sim.Prop / (Sim.ThrustNow() / (283.0 * FSim::G0)) : 1000.0;
 	if (Left < 8.0) { Warp = 1.0; }
@@ -671,6 +680,7 @@ void AA9ExpeditionController::TickAscent(float Dt, FLines& Out)
 		if (RocketParts.IsValidIndex(Old)) { DropPart(RocketParts[Old], FVector(0, 0, -650.0), FRotator(1.6f, 0.f, 0.7f)); }
 		PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kademe"), 1.f);
 		if (Pilot.IsValid()) { Pilot->PlayImpactShake(1.2f); }
+		if (UA9RideShake* Ride = UA9RideShake::Get(GetWorld()->GetFirstPlayerController()); Ride && !bCinematic) { Ride->Kick(1.f); }
 		if (Old == 1) { Say(TEXT("EX_Stage2")); AutoShot(7.f); }
 		UE_LOG(LogA9Expedition, Display, TEXT("[A9] Kademe %d ayrıldı: t %.0f s, %.0f km, %.0f m/s"), Old + 1, T, Alt / 1000.0, Sim.V.Len());
 	}
@@ -683,7 +693,7 @@ void AA9ExpeditionController::TickAscent(float Dt, FLines& Out)
 	if (bManual && FMath::Abs(Off) > 7.0) { Out.Color = ExAmber; Say(TEXT("EX_Pitch")); }
 
 	// Adil başarısızlıklar: uyarı (sarı, telsiz) her zaman önce gelir.
-	if (Sim.DynamicQ > 15000.0 && FMath::Abs(Off) > 13.0) { Fail(TEXT("BROKE UP IN THICK AIR"), TEXT("KEEP THE ARROW SMALL BELOW 30 KM")); return; }
+	if (Sim.DynamicQ > 15000.0 && FMath::Abs(Off) > 13.0) { if (UA9RideShake* Ride = UA9RideShake::Get(GetWorld()->GetFirstPlayerController())) { Ride->Tumble(); } Fail(TEXT("BROKE UP IN THICK AIR"), TEXT("KEEP THE ARROW SMALL BELOW 30 KM")); return; }
 	if (Sim.bImpact || (T > 190.0 && Alt < 70000.0 && O.VerticalSpeed < -60.0)) { Fail(TEXT("FELL BACK TO EARTH"), TEXT("RAISE THE NOSE WHEN THE ARROW POINTS UP")); return; }
 	if (Sim.Stage == 2 && Sim.Prop <= 0.0) { Fail(TEXT("FUEL GONE BEFORE ORBIT"), TEXT("STAY CLOSER TO THE LINE")); return; }
 	if (Sim.Stage == 2 && O.HorizontalSpeed >= FMath::Sqrt(FSim::EarthMu / Sim.P.Len()))

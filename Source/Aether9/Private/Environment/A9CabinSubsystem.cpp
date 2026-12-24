@@ -281,7 +281,7 @@ void UA9CabinSubsystem::TickBounce(float Dt, bool bOn)
 	for (int32 i = 0; i < 3; ++i)
 	{
 		const float Face = static_cast<float>(FMath::Max(0.0, FVector::DotProduct(S, Panes[i].Out)));
-		const float Want = bOn && Gain > 0.01f && Face > 0.04f ? FMath::Min(SunLux * Panes[i].Area * Face * 0.22f, 6000.f) * Gain : 0.f;
+		const float Want = bOn && Gain > 0.01f && Face > 0.04f ? FMath::Min(GetSunLux() * Panes[i].Area * Face * 0.22f, 6000.f) * Gain : 0.f;
 		BounceLm[i] = FMath::FInterpTo(BounceLm[i], Want, Dt, 5.f);
 		if (BounceLm[i] < 1.f) { if (Bounce[i] && Bounce[i]->IsVisible()) { Bounce[i]->SetVisibility(false); } continue; }
 		if (!Bounce[i])

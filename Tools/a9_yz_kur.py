@@ -19,15 +19,15 @@ def _():
     zem=S.split("dunya('M_ED_Zemin',r'''")[1].split("'''")[0];pas=S.split("pas='")[1].split("'\n")[0]
     H={k:v for k,v in globals().items()};exec(S.split("@adim('Dunya malzemeleri')")[0],H);G=H['G'];SLC=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR
     Mat_,GUR_,HAVA_=H['Mat'],H['GUR'],H['HAVA']
-    def dunya2(ad,kod,dk,metal,puruz,dk2=None):                     # a9_ex_kur.dunya ile aynı; ek olarak doku girişi
-        m=Mat_(ad,'Materials');lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');uv=m.n('TextureCoordinate')
+    def dunya2(ad,kod,dk,metal,puruz,dk2=None,two=False):                     # a9_ex_kur.dunya ile aynı; ek olarak doku girişi
+        m=Mat_(ad,'Materials',two_sided=two);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');uv=m.n('TextureCoordinate')
         k=m.h(GUR_+kod,lp=lp,nw=nw,uv=uv,wp=wp,cam=cam,Y=m.n('TextureObject',texture=dk,sampler_type=SLC),Y2=m.n('TextureObject',texture=dk2 or dk,sampler_type=SLC))
         m.cik(m.h(HAVA_+'return c*T;',c=k,wp=wp,cam=cam,nw=nw),'MP_BASE_COLOR');m.cik(m.n('Constant',r=metal),'MP_METALLIC');m.cik(m.h(GUR_+'return '+puruz+';',M1,lp=lp),'MP_ROUGHNESS')
-        m.cik(m.h(HAVA_+'float3 e=(c*am*T+pus*(1.-T)*.92)*Nit.x; return e;',c=k,wp=wp,cam=cam,nw=nw,mp=('Nit',)),'MP_EMISSIVE_COLOR');m.bit()
+        m.cik(m.h(H['ISK']+HAVA_+H['SAF']()+'float3 e=(c*am*T+pus*(1.-T)*.92)*Nit.x; return e;',c=k,wp=wp,cam=cam,nw=nw,mp=H['ISM']),'MP_EMISSIVE_COLOR');m.bit()
     SG='SampleGrad(View.MaterialTextureBilinearWrapedSampler,'
     a,b=zem.rsplit('return c;',1)                          # yanık beton yalnız alevin vurduğu yerde (merkezden 9-30 m), kıyısı dağınık
     dunya2('M_ED_Zemin',a+'float3 eb=Y2.'+SG+'p/4.2,ddx(p)/4.2,ddy(p)/4.2).rgb*lerp(.75,1.25,Y2.'+SG+'p.yx/17.+.2,ddx(p.yx)/17.,ddy(p.yx)/17.).g*2.);c=lerp(c,eb*(1.-.45*dz)*lerp(.45,1.,smoothstep(8.,62.,length(p*float2(.55,1.2))+18.*(n1-.5))),bt*.85);float ye=bt*(1.-smoothstep(9.,30.,length(p*float2(.55,1.2))+16.*(n1-.5)+5.*(n2-.5)));float3 yb=Y.'+SG+'p/2.6,ddx(p)/2.6,ddy(p)/2.6).rgb;float3 yc=Y.'+SG+'p.yx/7.3+.37,ddx(p.yx)/7.3,ddy(p.yx)/7.3).rgb;c=lerp(c,yb*(.55+2.2*yc.g)*.80,ye*.92);return c;',T['yanik_betonC'],0.,'.55+.35*q.n(lp*.01)',T['eski_betonC'])
     dunya2('M_ED_Kule',EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/170.,gx/170.,gy/170.).rgb;float k=q.b(lp*.0035);return t*float3(.95,.62,.55)*(.60+.7*k);',T['kule_celigiC'],.1,'.62')
-    dunya2('M_ED_KuleKorkuluk',EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/90.,gx/90.,gy/90.).rgb;return t*(.75+.4*q.n(lp*.02));',T['galvanizC'],.55,'.45')
+    dunya2('M_ED_KuleKorkuluk',EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/90.,gx/90.,gy/90.).rgb;return t*(.75+.4*q.n(lp*.02));',T['galvanizC'],.55,'.45',two=True)
     R['hata']+=H['R']['hata'] if H['R'] is not R else []
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

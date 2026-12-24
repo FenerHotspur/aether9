@@ -11,6 +11,7 @@
 #include "Engine/Texture2D.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Player/A9RideShake.h"
 #include "Environment/A9CabinSubsystem.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
@@ -219,7 +220,7 @@ void UA9CabinLight::Tick(float DeltaTime)
 	MID->SetVectorParameterValue(TEXT("Ax"), FLinearColor(static_cast<float>(Ax.X), static_cast<float>(Ax.Y), static_cast<float>(Ax.Z)));
 	MID->SetVectorParameterValue(TEXT("Ay"), FLinearColor(static_cast<float>(Ay.X), static_cast<float>(Ay.Y), static_cast<float>(Ay.Z)));
 	MID->SetVectorParameterValue(TEXT("Az"), FLinearColor(static_cast<float>(Az.X), static_cast<float>(Az.Y), static_cast<float>(Az.Z)));
-	MID->SetScalarParameterValue(TEXT("Guc"), Gain);
+	MID->SetScalarParameterValue(TEXT("Guc"), Gain * UA9RideShake::Lamps);
 
 	if (Job.IsValid() && Job.IsReady())
 	{

@@ -26,6 +26,7 @@ class ASpacecraftActor;
 class UAudioComponent;
 class UCameraComponent;
 class UInstancedStaticMeshComponent;
+class ULightComponent;
 class UMaterialInstanceDynamic;
 class UMaterialParameterCollection;
 class UStaticMeshComponent;
@@ -70,7 +71,8 @@ public:
 
 private:
 	struct FDebris { TWeakObjectPtr<UStaticMeshComponent> Mesh; FVector Vel = FVector::ZeroVector; FRotator Spin = FRotator::ZeroRotator; float Age = 0.f; };
-	struct FPuff { FVector P = FVector::ZeroVector, V = FVector::ZeroVector; float Age = 1000.f, Life = 1.f, R0 = 1.f, R1 = 1.f, Alpha = 1.f, Heat = 0.f, Seed = 0.f; bool bSite = true; };
+	struct FPuff { FVector P = FVector::ZeroVector, V = FVector::ZeroVector; float Age = 1000.f, Life = 1.f, R0 = 1.f, R1 = 1.f, Alpha = 1.f, Heat = 0.f, Seed = 0.f, Cell = 0.f; bool bSite = true; };
+	struct FIce { FVector P = FVector::ZeroVector, V = FVector::ZeroVector; FRotator Spin = FRotator::ZeroRotator, R = FRotator::ZeroRotator; float Age = 1000.f, Size = 1.f; };
 	struct FLines { FString L1, L2, L3, Arrow; FColor Color = FColor(110, 255, 140); };
 
 	void SetPhase(EA9ExPhase New);
@@ -124,7 +126,15 @@ private:
 	void TickSmoke(float Dt);
 	void TickCamera(float Dt);
 	void TickSound(float Dt);
-	void Puff(const FVector& P, const FVector& V, float Life, float R0, float R1, float Alpha, float Heat, bool bSite);
+	void Puff(const FVector& P, const FVector& V, float Life, float R0, float R1, float Alpha, float Heat, bool bSite, float Cell = 0.f);
+	/** Kalkış sabahı: gök, güneş ışığı, projektörler, alevin rampaya vuran ışığı (MPC_EarthReturn). */
+	void TickDawn();
+	/** Depolardan düşen buz: yerde tek tük, ateşlemede sağanak. Yer çekimi gerçektir. */
+	void TickIce(float Dt);
+	/** Alev, buhar konisi ve kıvılcım kartları. */
+	void TickCards();
+	/** Sarsıntı, göz, kabin sesleri, kalp. */
+	void TickRide(float Dt);
 	bool NeedSwitch(const TCHAR* Id, const TCHAR* Title, FLines& Out, float& Timer, int32 OnPosition = 1);
 	FString PointAt(const ABaseCockpitSwitch* Sw) const;
 	/** Yanma yönü hatası: elle uçuşta çubukla sıfırlanır; derece. */
@@ -180,6 +190,13 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> CabinRocketLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> EngineLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> ShoreLoop;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> RattleLoop;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> AirLoop;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> PogoLoop;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> VentLoop;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Ice;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Cards;
+	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> CardMIDs;
 	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> Params;
 	UPROPERTY(Transient) TObjectPtr<AA9SurfaceAstronaut> Astronaut;
 	UPROPERTY(Transient) TObjectPtr<AA9OrbitalStation> Meridian;
@@ -193,6 +210,13 @@ private:
 	TArray<TWeakObjectPtr<AActor>> HiddenHull;
 	TArray<FDebris> Debris;
 	TArray<FPuff> Puffs;
+	TArray<FIce> Ices;
+	int32 NextIce = 0;
+	float IceWait = 0.f, CreakWait = 5.f, BeatWait = 0.f, BoomWait = -1.f, Dawn = 0.f, DawnSet = 0.f, SunFull = 0.f;
+	FLinearColor SunTint = FLinearColor::White;
+	TWeakObjectPtr<ULightComponent> SunLight;
+	/** Itkinin başladığı an (Clock): dış kamerada gürültü uzaklığı kadar geç gelir. */
+	float LitAt = -1.f;
 
 	FA9TrajectorySimulation Sim;
 	FA9AscentSimulation Lunar;

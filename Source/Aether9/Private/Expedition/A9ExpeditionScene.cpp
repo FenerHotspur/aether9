@@ -30,6 +30,8 @@
 #include "Materials/MaterialParameterCollection.h"
 #include "Mission/A9StoryLoopSubsystem.h"
 #include "Misc/Paths.h"
+#include "Environment/A9CabinSubsystem.h"
+#include "Player/A9RideShake.h"
 #include "Player/AstronautPawn.h"
 #include "Sound/SoundWave.h"
 #include "Spacecraft/A9LandingGear.h"
@@ -52,7 +54,7 @@ namespace
 	TAutoConsoleVariable<int32> CVarOldVehicles(TEXT("a9.AracEski"), 0, TEXT("1 = roket ve kapsülün eski modelleri (önce / sonra karşılaştırması). Sahne kurulmadan önce ayarlanır."));
 	constexpr double PivotM = 50.0;             // roketin dönme noktası, tabandan
 	constexpr double MoonDist = 3.0e6;          // cm: Ay küresinin kameraya uzaklığı
-	constexpr int32 MaxPuffs = 84;
+	constexpr int32 MaxPuffs = 120, MaxIce = 96;
 	const double PartZ[6] = { 0.0, 42.57, 73.14, 88.12, 94.93, 98.17 };
 
 	FString Asset(const FString& Path) { return Path + TEXT(".") + FPaths::GetBaseFilename(Path); }
@@ -183,7 +185,7 @@ void AA9ExpeditionController::BuildStage()
 	for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It)
 	{
 		const ULightComponent* L = It->GetLightComponent();
-		if (L && L->IsVisible() && L->Intensity > Best) { Best = L->Intensity; SunL = -L->GetForwardVector(); }
+		if (L && L->IsVisible() && L->Intensity > Best) { Best = L->Intensity; SunL = -L->GetForwardVector(); SunLight = It->GetLightComponent(); }
 	}
 	FPostProcessSettings& PP = Camera->PostProcessSettings;
 	PP.bOverride_MotionBlurAmount = true; PP.MotionBlurAmount = 0.f;
@@ -193,6 +195,20 @@ void AA9ExpeditionController::BuildStage()
 	CabinRocketLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_RoketKabin"));
 	EngineLoop = AddLoop(TEXT("/Game/_Project/Audio/A9/SW_A9_InisMotoru"));
 	ShoreLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kiyi"));
+	if (SunLight.IsValid()) { SunFull = SunLight->Intensity; SunTint = SunLight->GetLightColor(); }
+	RattleLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Takirti"));
+	AirLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Hava"));
+	PogoLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Yaylanma"));
+	VentLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Buhar"));
+	for (int32 i = 0; i < 3; ++i)
+	{
+		UStaticMeshComponent* K = AddMesh(TEXT("/Engine/BasicShapes/Plane"), Root, FTransform::Identity, false);
+		K->SetUsingAbsoluteLocation(true); K->SetUsingAbsoluteRotation(true); K->SetUsingAbsoluteScale(true);
+		K->SetVisibility(false);
+		UMaterialInstanceDynamic* M = nullptr;
+		if (UMaterialInterface* B = LoadObject<UMaterialInterface>(nullptr, *Asset(FString(ExRoot) + TEXT("Materials/M_EX_AlevKart")), nullptr, LOAD_NoWarn | LOAD_Quiet)) { M = UMaterialInstanceDynamic::Create(B, this); M->SetScalarParameterValue(TEXT("Tur"), static_cast<float>(i)); K->SetMaterial(0, M); }
+		Cards.Add(K); CardMIDs.Add(M);
+	}
 	Flame = AddMesh(FString(ExRoot) + TEXT("Meshes/SM_EX_AlevRoket"), Stack, FTransform::Identity, false);
 	Plume = AddMesh(FString(ExRoot) + TEXT("Meshes/SM_EX_AlevVakum"), Stack, FTransform::Identity, false);
 	FlameMID = Flame->CreateDynamicMaterialInstance(0);
@@ -316,7 +332,7 @@ void AA9ExpeditionController::BuildSite()
 	Smoke = NewObject<UInstancedStaticMeshComponent>(this);
 	Smoke->SetMobility(EComponentMobility::Movable);
 	Smoke->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane")));
-	Smoke->SetNumCustomDataFloats(3);
+	Smoke->SetNumCustomDataFloats(4);
 	Smoke->SetupAttachment(Root);
 	Smoke->SetUsingAbsoluteLocation(true); Smoke->SetUsingAbsoluteRotation(true);
 	Smoke->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -329,6 +345,19 @@ void AA9ExpeditionController::BuildSite()
 	Smoke->SetWorldLocation(Stage);
 	Puffs.SetNum(MaxPuffs);
 	for (int32 i = 0; i < MaxPuffs; ++i) { Smoke->AddInstance(FTransform(FQuat::Identity, FVector::ZeroVector, FVector(0.0001)), true); }
+
+	Ice = NewObject<UInstancedStaticMeshComponent>(this);
+	Ice->SetMobility(EComponentMobility::Movable);
+	Ice->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube")));
+	Ice->SetupAttachment(Root);
+	Ice->SetUsingAbsoluteLocation(true); Ice->SetUsingAbsoluteRotation(true);
+	Ice->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Ice->SetCastShadow(false);
+	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, *Asset(TEXT("/Game/Aether9/EarthSide/Materials/M_ED_Buz")), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Ice->SetMaterial(0, M); }
+	Ice->RegisterComponent();
+	Ice->SetWorldLocation(Stage);
+	Ices.SetNum(MaxIce);
+	for (int32 i = 0; i < MaxIce; ++i) { Ice->AddInstance(FTransform(FQuat::Identity, FVector::ZeroVector, FVector(0.0001)), true); }
 }
 
 void AA9ExpeditionController::BuildRocket()
@@ -480,6 +509,8 @@ void AA9ExpeditionController::TickScene(float Dt)
 		if (Phase == EA9ExPhase::Station) { PoseStation(); }
 		PoseRelay(Dt);
 		TickSmoke(Dt);
+		TickIce(Dt);
+		TickCards();
 	}
 	else if (Phase == EA9ExPhase::LunarAscent && Craft.IsValid())
 	{
@@ -529,6 +560,7 @@ void AA9ExpeditionController::TickScene(float Dt)
 	TickCamera(Dt);
 	if (bSpace) { TickSky(Dt); }
 	TickSound(Dt);
+	TickRide(Dt);
 	TickFx(Dt);
 	TickHud();
 
@@ -704,6 +736,7 @@ void AA9ExpeditionController::TickSky(float Dt)
 	SetParam(TEXT("BasisX"), FLinearColor(X.X, X.Y, X.Z)); SetParam(TEXT("BasisY"), FLinearColor(Y.X, Y.Y, Y.Z)); SetParam(TEXT("BasisZ"), FLinearColor(Z.X, Z.Y, Z.Z));
 	const FVector SunE = E.UnrotateVector(L.RotateVector(SunL));
 	SetParam(TEXT("SunDir"), FLinearColor(SunE.X, SunE.Y, SunE.Z));
+	TickDawn();
 
 	// Ay: gerçek açısal büyüklük ve yön.
 	if (Moon)
@@ -738,12 +771,12 @@ void AA9ExpeditionController::TickSky(float Dt)
 // Duman, buhar, su
 // ---------------------------------------------------------------------------
 
-void AA9ExpeditionController::Puff(const FVector& P, const FVector& V, float Life, float R0, float R1, float Alpha, float Heat, bool bSite)
+void AA9ExpeditionController::Puff(const FVector& P, const FVector& V, float Life, float R0, float R1, float Alpha, float Heat, bool bSite, float Cell)
 {
 	if (Puffs.Num() == 0) { return; }
 	FPuff& N = Puffs[NextPuff];
 	NextPuff = (NextPuff + 1) % Puffs.Num();
-	N.P = P; N.V = V; N.Age = 0.f; N.Life = Life; N.R0 = R0; N.R1 = R1; N.Alpha = Alpha; N.Heat = Heat; N.bSite = bSite; N.Seed = FMath::FRand();
+	N.P = P; N.V = V; N.Age = 0.f; N.Life = Life; N.R0 = R0; N.R1 = R1; N.Alpha = Alpha; N.Heat = Heat; N.bSite = bSite; N.Seed = FMath::FRand(); N.Cell = Cell;
 }
 
 void AA9ExpeditionController::TickSmoke(float Dt)
@@ -757,25 +790,34 @@ void AA9ExpeditionController::TickSmoke(float Dt)
 	const float T = Phase == EA9ExPhase::Countdown ? PhaseTime - 20.f : (Phase == EA9ExPhase::Ascent ? PhaseTime : -100.f);
 	const FVector Base(0, 0, DeckM * 100.0);
 	// Konumlar saha çerçevesindedir (cm). Yayım: buhar, su perdesi, alev kanalı, iz.
-	if (T < -3.f && PuffClock > 0.42f)
+	if (T < -3.f && PuffClock > 0.13f)
 	{
 		PuffClock = 0.f;
-		const double A = FMath::FRand() * UE_TWO_PI, Z = FMath::RandBool() ? 46.0 : 78.0;
-		Puff(Base + FVector(FMath::Cos(A) * 520.0, FMath::Sin(A) * 520.0, Z * 100.0), FVector(120.0 + 60.0 * FMath::FRand(), 160.0, -110.0), 5.f, 130.f, 900.f, 0.40f, 0.f, true);
-		if (T > -8.f) { for (int32 i = 0; i < 3; ++i) { const double B = FMath::FRand() * UE_TWO_PI; Puff(Base + FVector(FMath::Cos(B) * 900.0, FMath::Sin(B) * 900.0, -300.0), FVector(FMath::Cos(B) * 700.0, FMath::Sin(B) * 700.0, 250.0), 2.6f, 260.f, 1100.f, 0.55f, 0.f, true); } }
+		// Sıvı oksijen depolarının boşaltma ağızları: soğuk buhar havadan ağırdır, gövde boyunca aşağı süzülür, rüzgârla yana kayar.
+		static const FVector Vent[] = { FVector(-3.6, -4.2, 24.6), FVector(3.9, 4.0, 45.4), FVector(-3.1, -2.4, 75.6), FVector(4.9, -2.4, 40.6) };
+		const FVector& W = Vent[NextPuff & 3];
+		const FVector Outward = FVector(W.X, W.Y, 0.0).GetSafeNormal();
+		if (NextPuff % 7 == 6)
+		{
+			// Rampanın üstünde sürünen sis
+			const double A = FMath::FRand() * UE_TWO_PI;
+			Puff(Base + FVector(FMath::Cos(A) * 1150.0, FMath::Sin(A) * 1150.0, 60.0), FVector(FMath::Cos(A) * 150.0 + 60.0, FMath::Sin(A) * 150.0 + 40.0, -34.0), 9.f, 260.f, 820.f, 0.26f, 0.f, true, 3.f);
+		}
+		else { Puff(Base + W * 100.0 + Outward * 90.0, Outward * (210.0 + 120.0 * FMath::FRand()) + FVector(50.0, 35.0, -190.0 - 90.0 * FMath::FRand()), 5.5f, 70.f, 560.f, 0.46f, 0.f, true, 1.f); }
+		if (T > -8.f) { for (int32 i = 0; i < 3; ++i) { const double B = FMath::FRand() * UE_TWO_PI; Puff(Base + FVector(FMath::Cos(B) * 900.0, FMath::Sin(B) * 900.0, -300.0), FVector(FMath::Cos(B) * 700.0, FMath::Sin(B) * 700.0, 250.0), 2.6f, 260.f, 1100.f, 0.55f, 0.f, true, 3.f); } }
 	}
 	else if (T >= -3.f && T < 7.f && PuffClock > 0.085f)
 	{
 		PuffClock = 0.f;
 		// Kanaldan iki yana kabaran bulut; ilk anlarda alevle aydınlanır.
 		const double Side = NextPuff & 1 ? 1.0 : -1.0, J = FMath::FRandRange(-0.45f, 0.45f);
-		Puff(FVector(J * 1500.0, Side * 1500.0, 1700.0), FVector(J * 3600.0, Side * FMath::FRandRange(2600.f, 5200.f), FMath::FRandRange(300.f, 1300.f)), 15.f, 900.f, FMath::FRandRange(4200.f, 7000.f), 0.92f, 0.9f, true);
+		Puff(FVector(J * 1500.0, Side * 1500.0, 1700.0), FVector(J * 3600.0, Side * FMath::FRandRange(2600.f, 5200.f), FMath::FRandRange(300.f, 1300.f)), 15.f, 900.f, FMath::FRandRange(4200.f, 7000.f), 0.96f, 0.9f, true, NextPuff % 3 == 0 ? 2.f : 0.f);
 	}
 	else if (T >= 7.f && PuffClock > 0.16f)
 	{
 		PuffClock = 0.f;
 		const FVector Tail = Stack->GetComponentLocation() - Stack->GetUpVector() * (PivotM * 100.0 + 7600.0) - Site->GetComponentLocation();
-		Puff(Tail, FVector(FMath::FRandRange(-300.f, 300.f), FMath::FRandRange(-300.f, 300.f), -500.0), 9.f, 900.f, 3600.f, 0.62f * static_cast<float>(FMath::Clamp(1.4 - Alt / 22000.0, 0.0, 1.0)), 0.35f, true);
+		Puff(Tail, FVector(FMath::FRandRange(-300.f, 300.f), FMath::FRandRange(-300.f, 300.f), -500.0), 9.f, 900.f, 3600.f, 0.62f * static_cast<float>(FMath::Clamp(1.4 - Alt / 22000.0, 0.0, 1.0)), 0.35f, true, Alt > 9000.0 ? 3.f : 0.f);
 	}
 	if (!bCinematic) { return; }
 	const FVector Eye = Camera->GetComponentLocation(), Origin = Site->GetComponentLocation(), Zero = Smoke->GetComponentLocation();
@@ -798,7 +840,7 @@ void AA9ExpeditionController::TickSmoke(float Dt)
 			He = P.Heat * FMath::Exp(-P.Age * 0.75f);
 		}
 		Smoke->UpdateInstanceTransform(i, X, false, false, true);
-		Smoke->SetCustomDataValue(i, 0, P.Seed); Smoke->SetCustomDataValue(i, 1, Al); Smoke->SetCustomDataValue(i, 2, He);
+		Smoke->SetCustomDataValue(i, 0, P.Seed); Smoke->SetCustomDataValue(i, 1, Al); Smoke->SetCustomDataValue(i, 2, He); Smoke->SetCustomDataValue(i, 3, P.Cell);
 	}
 	Smoke->MarkRenderStateDirty();
 	SmokeMID->SetScalarParameterValue(TEXT("Saat"), Clock);
@@ -927,7 +969,10 @@ void AA9ExpeditionController::TickSound(float Dt)
 		C->SetPitchMultiplier(Pitch);
 	};
 	const double Alt = Sim.EarthAltitude();
-	const float P = static_cast<float>(Phase == EA9ExPhase::LunarAscent ? Lunar.Throttle : (Phase == EA9ExPhase::Docking ? 0.0 : Sim.Throttle));
+	float P = static_cast<float>(Phase == EA9ExPhase::LunarAscent ? Lunar.Throttle : (Phase == EA9ExPhase::Docking ? 0.0 : Sim.Throttle));
+	// Önce ışık, sonra ses: dış kamerada gürültü uzaklık / 343 m/s kadar geç gelir.
+	if (P <= 0.02f) { LitAt = -1.f; } else if (LitAt < 0.f) { LitAt = Clock; }
+	if (bCinematic && P > 0.02f && Phase <= EA9ExPhase::Ascent && Clock - LitAt < FVector::Dist(Camera->GetComponentLocation(), Stack->GetComponentLocation()) / 34300.0) { P = 0.f; }
 	const bool bRocket = OnRocket(Phase);
 	const float Air = Phase <= EA9ExPhase::Ascent ? static_cast<float>(FMath::Clamp(FSim::Density(Alt) / 1.225, 0.0, 1.0)) : 0.f;   // dışarıda yalnız hava varken ses
 	const float First = Phase <= EA9ExPhase::Ascent && Sim.Stage == 0 ? 1.f : 0.f;
@@ -943,6 +988,179 @@ void AA9ExpeditionController::TickSound(float Dt)
 		const float Q = Phase == EA9ExPhase::Ascent ? static_cast<float>(Sim.DynamicQ / 55000.0) : 0.f;
 		A->SetEngineVibration(FMath::Clamp(P * (First > 0.f ? 0.42f : 0.13f) + Q * 0.30f + ThrustShake, 0.f, 0.85f));
 		A->SetGForceVignette(FMath::Clamp((G - 3.f) / 5.f, 0.f, 0.5f));
-		A->SetStressLevel(FMath::Clamp(G / 8.f + (bBusFault ? 0.35f : 0.f) + (Phase == EA9ExPhase::Failed ? 0.8f : 0.f), 0.f, 1.f));
+		A->SetStressLevel(FMath::Clamp(G / 8.f + (Phase == EA9ExPhase::Countdown ? 0.10f + 0.20f * PhaseTime / 20.f : 0.f) + Q * 0.30f + (bBusFault ? 0.35f : 0.f) + (Phase == EA9ExPhase::Failed ? 0.8f : 0.f), 0.f, 1.f));
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Kalkış sabahı
+// ---------------------------------------------------------------------------
+
+namespace
+{
+	TAutoConsoleVariable<float> CVarDawn(TEXT("a9.Safak"), -1.f, TEXT("Kalkış sabahı: -1 kendiliğinden, 0 gündüz, 1 güneş doğmadan önce."));
+}
+
+void AA9ExpeditionController::TickDawn()
+{
+	const double Alt = Sim.EarthAltitude();
+	// Rampada güneş ufkun altındadır. Roket yükseldikçe Dünya'nın gölgesinden çıkar: 9 km'de gün ışığı.
+	float Want = 0.f;
+	if (Phase == EA9ExPhase::Preflight) { Want = 1.f; }
+	else if (Phase == EA9ExPhase::Countdown) { Want = 1.f - 0.10f * FMath::Clamp(PhaseTime / 20.f, 0.f, 1.f); }
+	else if (Phase == EA9ExPhase::Ascent) { Want = 0.90f * (1.f - static_cast<float>(FMath::SmoothStep(500.0, 9000.0, Alt))); }
+	if (CVarDawn.GetValueOnGameThread() >= 0.f && Phase <= EA9ExPhase::Ascent) { Want = FMath::Min(CVarDawn.GetValueOnGameThread(), 1.f); }
+	Dawn = Want;
+	SetParam(TEXT("Safak"), Dawn);
+	const bool bPad = Phase <= EA9ExPhase::Ascent;
+	SetParam(TEXT("Buzlu"), Phase < EA9ExPhase::Ascent ? 1.f : (Phase == EA9ExPhase::Ascent ? 1.f - FMath::Clamp(PhaseTime / 26.f, 0.f, 1.f) : 0.f));
+	const float Fire = bPad && Sim.Stage == 0 ? static_cast<float>(Sim.Throttle) * (0.93f + 0.07f * FMath::PerlinNoise1D(Clock * 21.f)) : 0.f;
+	SetParam(TEXT("AlevGuc"), Fire);
+	if (bPad)
+	{
+		const FVector O = Site->GetComponentLocation(), F = Stack->GetComponentLocation() - Stack->GetUpVector() * (PivotM + 16.0) * 100.0;
+		SetParam(TEXT("Saha"), FLinearColor(O.X, O.Y, O.Z));
+		SetParam(TEXT("Alev"), FLinearColor(F.X, F.Y, F.Z));
+	}
+	if (ULightComponent* L = SunLight.Get(); L && !FMath::IsNearlyEqual(DawnSet, Dawn, 0.002f))
+	{
+		DawnSet = Dawn;
+		const float K = FMath::Pow(1.f - Dawn, 1.5f);
+		L->SetIntensity(SunFull * K);
+		L->SetLightColor(FMath::Lerp(SunTint, FLinearColor(1.f, 0.52f, 0.22f), FMath::Min(Dawn * 1.3f, 1.f)));
+		if (UA9CabinSubsystem* Cabin = GetWorld()->GetSubsystem<UA9CabinSubsystem>()) { Cabin->SetSunScale(K); }
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Buz
+// ---------------------------------------------------------------------------
+
+void AA9ExpeditionController::TickIce(float Dt)
+{
+	if (!Ice) { return; }
+	const bool bOn = Phase <= EA9ExPhase::Ascent && Sim.EarthAltitude() < 2500.0;
+	Ice->SetVisibility(bOn && bCinematic);
+	if (!bOn) { return; }
+	const float T = Phase == EA9ExPhase::Countdown ? PhaseTime - 20.f : (Phase == EA9ExPhase::Ascent ? PhaseTime : -100.f);
+	const FVector Rocket = Stack->GetComponentLocation() - Site->GetComponentLocation() - FVector(0, 0, PivotM * 100.0);
+	const float Rise = Phase == EA9ExPhase::Ascent ? static_cast<float>(Sim.EarthOrbit().VerticalSpeed) * 100.f : 0.f;
+	auto Drop = [&](float Size)
+	{
+		FIce& N = Ices[NextIce];
+		NextIce = (NextIce + 1) % Ices.Num();
+		const double A = FMath::FRand() * UE_TWO_PI, Z = FMath::FRand() < 0.6f ? FMath::FRandRange(20.0, 26.5) : FMath::FRandRange(46.0, 52.0);
+		N.P = Rocket + FVector(FMath::Cos(A) * 548.0, FMath::Sin(A) * 548.0, Z * 100.0);
+		N.V = FVector(FMath::Cos(A) * FMath::FRandRange(20.0, 130.0), FMath::Sin(A) * FMath::FRandRange(20.0, 130.0), Rise);
+		N.R = FRotator(FMath::FRand() * 360.0, FMath::FRand() * 360.0, 0.0);
+		N.Spin = FRotator(FMath::FRandRange(-260.0, 260.0), FMath::FRandRange(-180.0, 180.0), FMath::FRandRange(-260.0, 260.0));
+		N.Size = Size; N.Age = 0.f;
+	};
+	IceWait -= Dt;
+	if (IceWait <= 0.f)
+	{
+		if (T < -3.f) { IceWait = FMath::FRandRange(0.7f, 2.6f); Drop(FMath::FRandRange(0.10f, 0.30f)); }
+		else if (T < 9.f) { IceWait = 0.05f; for (int32 i = 0; i < 2; ++i) { Drop(FMath::FRandRange(0.10f, 0.85f)); } }
+		else { IceWait = 1.f; }
+	}
+	const FVector To = Site->GetComponentLocation() - Ice->GetComponentLocation();
+	for (int32 i = 0; i < Ices.Num(); ++i)
+	{
+		FIce& N = Ices[i];
+		const bool bLive = N.Age < 7.f && N.P.Z > DeckM * 100.0;
+		if (bLive) { N.Age += Dt; N.V.Z -= 980.665 * Dt; N.P += N.V * Dt; N.R += N.Spin * Dt; }
+		Ice->UpdateInstanceTransform(i, bLive ? FTransform(N.R, To + N.P, FVector(N.Size, N.Size * 0.72, FMath::Max(N.Size * 0.09, 0.02))) : FTransform(FQuat::Identity, FVector::ZeroVector, FVector(0.0001)), false, false, true);
+	}
+	Ice->MarkRenderStateDirty();
+}
+
+// ---------------------------------------------------------------------------
+// Alev, buhar konisi, kıvılcım
+// ---------------------------------------------------------------------------
+
+void AA9ExpeditionController::TickCards()
+{
+	if (Cards.Num() < 3) { return; }
+	const FVector Up = Stack->GetUpVector(), Eye = Camera->GetComponentLocation();
+	const double Alt = Sim.EarthAltitude();
+	const FA9Orbit O = Sim.EarthOrbit();
+	const float P = static_cast<float>(Sim.Throttle);
+	// Kart, ekseni roket boyunca duran ve o eksende kameraya dönen bir levhadır. Düzlem 1 m, +Y aşağı.
+	auto Lay = [&](int32 i, bool bOn, const FVector& Mid, double Wide, double Long, float Power)
+	{
+		if (!Cards[i] || !CardMIDs[i]) { return; }
+		Cards[i]->SetVisibility(bOn);
+		if (!bOn) { return; }
+		const FVector N = FVector::VectorPlaneProject(Eye - Mid, Up).GetSafeNormal();
+		if (N.IsNearlyZero()) { Cards[i]->SetVisibility(false); return; }
+		Cards[i]->SetWorldLocationAndRotation(Mid, FRotationMatrix::MakeFromZY(N, -Up).ToQuat());
+		Cards[i]->SetWorldScale3D(FVector(Wide, Long, 1.0));
+		CardMIDs[i]->SetScalarParameterValue(TEXT("Guc"), Power);
+		CardMIDs[i]->SetScalarParameterValue(TEXT("Saat"), Clock);
+	};
+	const FVector Tail = Stack->GetComponentLocation() - Up * PivotM * 100.0;
+	const bool bFirst = bCinematic && Phase <= EA9ExPhase::Ascent && Sim.Stage == 0;
+	const double Thin = FMath::Clamp(Alt / 45000.0, 0.0, 1.0), Length = (70.0 + 60.0 * Thin) * (0.3 + 0.7 * P), Wide = 23.0 + 60.0 * Thin;
+	Lay(0, bFirst && P > 0.05f, Tail - Up * (Length * 50.0 + 60.0), Wide, Length, P * FMath::Lerp(1.55f, 0.10f, static_cast<float>(Thin)));
+	// Ses hızı geçişi: genişleyen havada su buharı yoğuşur, omuzda bir an koni belirir.
+	const double Speed = FMath::Sqrt(FMath::Square(O.HorizontalSpeed - 408.0) + FMath::Square(O.VerticalSpeed)), Mach = Speed / FMath::Max(340.0 - 0.0041 * Alt, 295.0);
+	const float Cone = static_cast<float>(FMath::Exp(-FMath::Square((Mach - 1.0) / 0.075)) * FMath::Clamp((12000.0 - Alt) / 3000.0, 0.0, 1.0));
+	Lay(1, bFirst && Phase == EA9ExPhase::Ascent && Cone > 0.03f, Tail + Up * 6900.0, 27.0, 27.0, Cone * 0.40f * (0.85f + 0.15f * FMath::PerlinNoise1D(Clock * 9.f)));
+	const float Spark = Phase == EA9ExPhase::Countdown ? PhaseTime - 17.f : -1.f;
+	if (CardMIDs[2]) { CardMIDs[2]->SetScalarParameterValue(TEXT("Buyu"), FMath::Clamp(Spark * 1.6f, 0.05f, 1.f)); }
+	Lay(2, bFirst && Spark > 0.f && Spark < 0.9f, Tail - Up * 500.0, 26.0, 26.0, 1.2f * FMath::Clamp(1.f - Spark / 0.9f, 0.f, 1.f));
+}
+
+// ---------------------------------------------------------------------------
+// Beden: sarsıntı, göz, kabin sesleri, kalp
+// ---------------------------------------------------------------------------
+
+void AA9ExpeditionController::TickRide(float Dt)
+{
+	auto Set = [Dt](UAudioComponent* C, float V, float Pitch) { if (C) { C->SetVolumeMultiplier(FMath::Max(FMath::FInterpTo(C->VolumeMultiplier, V, Dt, 4.f), 0.001f)); C->SetPitchMultiplier(Pitch); } };
+	const bool bClimb = Phase == EA9ExPhase::Ascent, bLaunch = bClimb || Phase == EA9ExPhase::Countdown, bPad = Phase <= EA9ExPhase::Countdown;
+	const double Alt = Sim.EarthAltitude();
+	const float P = static_cast<float>(Sim.Throttle);
+	float Rumble = 0.f, Buffet = 0.f, Pogo = 0.f, Whip = 0.f;
+	if (bLaunch)
+	{
+		const bool bFirst = Sim.Stage == 0;
+		const FA9Orbit O = Sim.EarthOrbit();
+		const double Speed = FMath::Sqrt(FMath::Square(O.HorizontalSpeed - 408.0) + FMath::Square(O.VerticalSpeed)), Mach = Speed / FMath::Max(340.0 - 0.0041 * Alt, 295.0);
+		// Gürleme en güçlü rampadadır: ses yerden geri döner. Yükseldikçe azalır.
+		Rumble = P * (bFirst ? FMath::Lerp(0.42f, 1.f, static_cast<float>(FMath::Exp(-Alt / 1400.0))) : 0.20f);
+		if (bClimb && bFirst)
+		{
+			const float Q = static_cast<float>(Sim.DynamicQ / 33000.0);
+			Buffet = Q * (0.50f + 0.80f * static_cast<float>(FMath::Exp(-FMath::Square((Mach - 1.08) / 0.38))));
+			const double Left = P > 0.05f ? Sim.Prop / (Sim.ThrustNow() / (283.0 * FSim::G0)) : 1000.0;
+			Pogo = 0.62f * static_cast<float>(FMath::Clamp((34.0 - Left) / 8.0, 0.0, 1.0) * FMath::Clamp(Left / 1.5, 0.0, 1.0));
+			Whip = FMath::Exp(-PhaseTime / 6.5f);
+		}
+	}
+	const float G = bClimb ? static_cast<float>(Sim.GLoad) : 1.f;
+	if (UA9RideShake* Ride = UA9RideShake::Get(GetWorld()->GetFirstPlayerController()); Ride && (bLaunch || Phase == EA9ExPhase::Failed))
+	{
+		const float Out = bCinematic ? 0.f : 1.f;      // dış kameranın kendi sarsıntısı vardır
+		if (Phase != EA9ExPhase::Failed) { Ride->Drive(Rumble * Out, Buffet * Out, Pogo * Out, Whip * Out, bCinematic ? 1.f : G); Ride->Strain(G, Dt * static_cast<float>(Warp)); }
+	}
+	const float In = bCinematic ? 0.f : 1.f;
+	Set(RattleLoop, In * FMath::Min(Buffet * 0.75f + Rumble * 0.34f + Pogo * 0.55f + Whip * 0.25f, 1.f), 1.f + 0.08f * Buffet);
+	Set(AirLoop, In * FMath::Min(Buffet, 1.f) * 0.95f, 0.92f + 0.14f * Buffet);
+	Set(PogoLoop, In * Pogo * 0.9f, 1.f);
+	Set(VentLoop, bPad && bCinematic ? 0.32f : 0.f, 1.f);
+
+	// Soğuyan deponun inlemesi: yakıtlı roket hiç susmaz.
+	if (bPad && (CreakWait -= Dt) <= 0.f)
+	{
+		CreakWait = FMath::FRandRange(6.f, 15.f);
+		PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Metal_%d"), FMath::RandRange(1, 3)), bCinematic ? 0.34f : 0.13f, FMath::FRandRange(0.82f, 1.08f));
+	}
+	// Kalp: Apollo 11 kalkışında ölçülen değerler 88-110 atım/dk (NASA). Sarsıntı ve G ile hızlanır.
+	const float Fear = Phase == EA9ExPhase::Countdown ? 0.25f + 0.55f * PhaseTime / 20.f : (bClimb ? FMath::Clamp(0.45f + 0.5f * Buffet + (G - 1.f) * 0.10f, 0.f, 1.f) : 0.f);
+	if (Fear > 0.2f && !bCinematic && (BeatWait -= Dt) <= 0.f)
+	{
+		BeatWait = 60.f / FMath::Lerp(84.f, 132.f, Fear);
+		PlayOne(TEXT("/Game/_Project/Audio/A9/SW_A9_Kalp"), 0.10f + 0.42f * Fear, FMath::Lerp(0.95f, 1.06f, Fear));
 	}
 }

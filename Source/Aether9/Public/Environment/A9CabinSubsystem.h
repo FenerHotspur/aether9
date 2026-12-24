@@ -33,7 +33,9 @@ public:
 	FTransform GetFrame() const;
 	bool IsBuilt() const { return Holder != nullptr && Anchor.IsValid(); }
 	FVector GetSunDirection() const { return SunDir; }
-	float GetSunLux() const { return SunLux; }
+	float GetSunLux() const { return SunLux * SunScale; }
+	/** Dünya'da şafak: güneşin kendisi kısılınca kabindeki hesap da kısılır. */
+	void SetSunScale(float K) { SunScale = K; }
 	/** Bu noktadan güneşe giden ışın pencerelerden birinden geçiyor mu? */
 	bool SunReaches(const FVector& World) const;
 	static bool RayThroughWindow(const FVector& Local, const FVector& LocalDir);
@@ -64,7 +66,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<USoundBase> CreakSounds[3];
 	UPROPERTY(Transient) TObjectPtr<UPointLightComponent> Bounce[3];
 	float BounceLm[3] = {};
-	float SunLux = 0.f;
+	float SunLux = 0.f, SunScale = 1.f;
 	float AirLevel = 0.f;
 	float LastRcs = 0.f, RcsTired = 0.f;
 	float RcsWait = 0.f;

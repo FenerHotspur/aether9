@@ -48,8 +48,8 @@ def _():
           'srgb':g('srgb'),'yesil_cevir':g('flip_green_channel'),'sikistirma':str(g('compression_settings')).split('.')[-1].split(':')[0],'adres':str(g('address_x')).split('.')[-1].split(':')[0],'akis':not g('never_stream'),'pot':str(g('power_of_two_mode')),'sonuc':'OK' if not sapma else 'SAPMA '+','.join(sapma)})
 def tx(n): return eal.load_asset(G+'Textures/'+klasor(n)+'/'+n)
 # ------------------------------------------------ parametre koleksiyonu
-SK={'AltKm':100,'RangeKm':0,'Clock':0,'Nit':17000,'Plasma':0,'Cockpit':0,'SplashTime':-1,'Downwash':0,'Dark':0,'Kara':0}
-VK={'BasisX':(1,0,0),'BasisY':(0,1,0),'BasisZ':(0,0,1),'SunDir':(-.8,-.56,.2),'WakeDir':(0,0,1)}
+SK={'AltKm':100,'RangeKm':0,'Clock':0,'Nit':17000,'Plasma':0,'Cockpit':0,'SplashTime':-1,'Downwash':0,'Dark':0,'Kara':0,'Safak':0,'AlevGuc':0,'Buzlu':0}
+VK={'BasisX':(1,0,0),'BasisY':(0,1,0),'BasisZ':(0,0,1),'SunDir':(-.8,-.56,.2),'WakeDir':(0,0,1),'Saha':(0,0,0),'Alev':(0,0,0)}
 @adim('Parametre koleksiyonu')
 def _():
     y=G+'Data/MPC_EarthReturn'
@@ -124,16 +124,20 @@ float3 sun=normalize(SunDir.xyz);float inside=Cockpit.x;
 float3 g=d*150.;float3 cel=floor(g);float rn=f.hash(cel);float st=rn>.987?saturate(1.-length(frac(g)-.5)*3.2)*frac(rn*917.):0.;
 float dipS=sqrt(max(c,0.))/(R+h);float up=max(d.z+dipS,0.);float dens=exp(-h/7.5);float skyT=1.-exp(-dens*min(1./(up+.07),14.3)*.42);
 float3 haze=float3(.50,.61,.74);float sd=saturate(dot(d,sun));
-float3 sky=lerp(float3(.085,.21,.50),haze,pow(1.-up,5.))+float3(.42,.27,.12)*pow(sd,7.)*(1.-inside);
-float3 col=st*st*.8*(1.-skyT)+sky*skyT;
+float3 sky=lerp(float3(.085,.21,.50),haze,pow(1.-up,5.))+float3(.42,.27,.12)*pow(sd,7.)*(1.-inside)*(1.-Safak.x);
+// Kalkış sabahı: Safak=1 güneş ufkun altında, 0 gündüz. Safak=0 iken aşağıdaki hiçbir terim renge dokunmaz (onaylı Dünya görünümü aynıdır).
+float sz=dot(normalize(d.xy+1e-5),normalize(sun.xy+1e-5));float sn=pow(saturate(sz*.5+.5),4.);float el=max(d.z,0.);
+float3 sfu=lerp(float3(.105,.100,.165),float3(1.02,.43,.145),sn),sfo=lerp(float3(.125,.105,.185),float3(.46,.25,.24),sn);float3 sfk=lerp(lerp(float3(.018,.034,.092),sfo,exp(-el*4.6)),sfu,exp(-el*15.));
+float3 bl=lerp(float3(1.,1.,1.),lerp(float3(.13,.12,.19),float3(1.02,.44,.27),pow(saturate(sz*.5+.5),3.)*exp(-el*1.3)),Safak.x);float bk0=1.-.45*Safak.x;sky=lerp(sky,sfk,Safak.x);
+float3 col=st*st*.8*(1.-skyT*(1.-.55*Safak.x))+sky*skyT;
 if(!hit){
  if(d.z<0.){float p=max(-disc/(2.*R),0.);float w=smoothstep(12.,70.,h);
   float3 tn=normalize(float3(0,0,R+h)-d*b);float ts=dot(tn,sun);float gu=lerp(1.,smoothstep(-.12,.10,ts),smoothstep(110.,190.,h));float3 al=lerp(float3(1.,1.,1.),lerp(float3(1.5,.52,.16),float3(1.,1.,1.),smoothstep(-.05,.22,ts)),smoothstep(110.,190.,h));
   col+=w*gu*(exp(-p/15.)*float3(.16,.38,.95)*.9+exp(-p/4.)*float3(.6,.72,.8)*.55*al+exp(-p/38.)*float3(.03,.13,.62)*lerp(.35,.55,smoothstep(110.,190.,h)));
   col+=smoothstep(110.,190.,h)*(1.-gu)*exp(-pow((p-92.)/6.,2.))*float3(.30,1.,.42)*.018;}   // gece: 92 km'de yeşilimsi hava parıltısı
- if(inside<.5) col+=(smoothstep(.99990,.99997,sd)*14.+pow(sd,1500.)*2.+pow(sd,90.)*.18)*float3(1.,.93,.82);
- if(h<8.8&&d.z>0.){float t=(9.-h)/max(d.z,.04);float4 q=KAR((d.xy*t+float2(RangeKm.x,3.))/70.,clamp(log2(t/20.),0.,6.));col=lerp(col,float3(.86,.88,.90),smoothstep(.45,.95,q.g)*.42*exp(-t/70.));}
- if(h<2.2&&d.z>0.){float t=(2.2-h)/max(d.z,.02);float2 q=(d.xy*t+float2(RangeKm.x,0.));float n=KAR(q/9.,clamp(log2(t/5.),0.,6.)).g*.6+KAR(q/31.,2.).g*.45+(KAR(q/2.1,clamp(log2(t/1.2),0.,7.)).g-.5)*.22+.06;float k=smoothstep(.56,.86,n);col=lerp(col,lerp(float3(.62,.66,.71),float3(.95,.93,.90),smoothstep(.7,1.,n))+float3(.25,.15,.05)*pow(sd,5.),k*exp(-t/26.)*.9);}
+ if(inside<.5) col+=(smoothstep(.99990,.99997,sd)*14.+pow(sd,1500.)*2.+pow(sd,90.)*.18)*float3(1.,.93,.82)*(1.-Safak.x);
+ if(h<8.8&&d.z>0.){float t=(9.-h)/max(d.z,.04);float2 ks=lerp(float2(1.,1.),float2(.42,1.7),step(.001,Safak.x));float4 q=KAR((d.xy*t+float2(RangeKm.x,3.))*ks/70.,clamp(log2(t/20.),0.,6.));col=lerp(col,float3(.86,.88,.90)*bl,smoothstep(.45,.95,q.g)*.42*exp(-t/70.)*bk0);}
+ if(h<2.2&&d.z>0.){float t=(2.2-h)/max(d.z,.02);float2 q=(d.xy*t+float2(RangeKm.x,0.));float n=KAR(q/9.,clamp(log2(t/5.),0.,6.)).g*.6+KAR(q/31.,2.).g*.45+(KAR(q/2.1,clamp(log2(t/1.2),0.,7.)).g-.5)*.22+.06;float k=smoothstep(.56,.86,n);col=lerp(col,lerp(float3(.62,.66,.71),float3(.95,.93,.90),smoothstep(.7,1.,n))*bl+float3(.25,.15,.05)*pow(sd,5.),k*exp(-t/26.)*.9*bk0);}
 }else{
  float3 G=f.ground(d,h);float2 org=float2(RangeKm.x,0.);
  float3 n=normalize(d*G.z+float3(0,0,R+h));float gz=saturate(dot(-d,n));
@@ -187,6 +191,7 @@ if(!hit){
    s=lerp(s,vv,vi);hk=lerp(hk,float3(.13,.42,1.12)*gr*gn,vi);hi=lerp(hi,.045+.90*exp(-gz*5.6),vi);
   }}
  s=lerp(s,hk,lerp(lo,hi,k));
+ if(Safak.x>.001){float uz=1.-exp(-G.z/16.);s=lerp(s,lerp(dot(s,.333)*float3(.17,.19,.30),sfu*.62,uz),Safak.x);}
  col=s;
 }
 float fd=exp(-pow((h-2.2)/.17,2.));col=lerp(col,float3(.74,.78,.82),fd*.9);
@@ -198,7 +203,7 @@ if(inside>.5&&Plasma.x>.01){
  float fl=.82+.18*sin(T*23.)*sin(T*37.);float p=Plasma.x*fl;
  col+=p*(float3(1.,.36,.13)*(.14+.42*ra+.22*n1)+st*lerp(float3(1.,.40,.14),float3(1.,.80,.66),n2*n2)*2.4+float3(1.,.78,.55)*exp(-ra*8.)*.5);
 }
-return max(col,0.)*Nit.x;''',V=m.n('CameraVectorWS'),mp=('AltKm','RangeKm','Clock','Nit','Plasma','Cockpit','Dark','Kara','BasisX','BasisY','BasisZ','SunDir','WakeDir'),
+return max(col,0.)*Nit.x;''',V=m.n('CameraVectorWS'),mp=('AltKm','RangeKm','Clock','Nit','Plasma','Cockpit','Dark','Kara','Safak','BasisX','BasisY','BasisZ','SunDir','WakeDir'),
      Storm=m.tp('Storm',tx('T_ER_StormDeck_Dikissiz')),Atmos=m.tp('Atmos',tx('T_ER_Atmosfer_Dikissiz')),Ocean=m.tp('Ocean',tx('T_ER_OceanSurface_Dikissiz_Albedo')),Earth=m.tp('Earth',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Yuzey')),EarthM=dogrusal(m.tp('EarthM',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Maske'))),Flame=m.tp('Flame',tx('A9_REENTRY_PlasmaPlume_Alpha_01')),V0=m.tp('Vista0',tx('T_ER_StormDeck_Dikissiz')),V1=m.tp('Vista1',tx('T_ER_StormDeck_Dikissiz')),Q0=m.sp('Ceyrek0',-9.),Q1=m.sp('Ceyrek1',-9.),Iz=m.tp('VistaIz',eal.load_asset('/Game/Aether9/Expedition/Vista/T_A9_VistaIz'),msk=True),Gece=m.n('TextureObjectParameter',parameter_name='VistaGece',texture=eal.load_asset('/Game/Aether9/Expedition/Vista/T_A9_VistaGece'),sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE))
     m.cik(c,'MP_EMISSIVE_COLOR');m.bit()
 # ------------------------------------------------ okyanus
