@@ -9,8 +9,11 @@
 #include "Components/AudioComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Kismet/GameplayStatics.h"
+#include "Language/A9Language.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Sound/SoundBase.h"
+#include "UI/A9Subtitle.h"
+#include "UI/A9Tablet.h"
 
 namespace
 {
@@ -234,6 +237,7 @@ void AA9ItvOrbit::PlayTape()
 		if (TapeSound) { TapeSound->FadeOut(0.08f, 0.f); }
 		TapeLeft = 0.f;
 		NoteLeft = 0.f;
+		UA9SubtitleSubsystem::Clear(this, TEXT("bant"));
 		Sound(TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik"), 0.4f);
 		return;
 	}
@@ -251,5 +255,8 @@ void AA9ItvOrbit::PlayTape()
 	TapeLeft = S ? S->GetDuration() : 8.f;
 	// Küçük odada tek kaynak: iki boyutlu çalınır; uzaklaşınca TickLoose kısar.
 	TapeSound = S ? UGameplayStatics::SpawnSound2D(this, S, 0.85f) : nullptr;
-	Say(FString::Printf(TEXT("Tape %d of 5"), N + 1), Words[N], TapeLeft);
+	const FString Title = FString::Printf(TEXT("Tape %d of 5"), N + 1);
+	const int32 Lang = A9Language::Subtitles();
+	if (A9Subs::On()) { UA9TabletSubsystem::Heard(this, Title, Words[N]); UA9SubtitleSubsystem::Say(this, TEXT("bant"), A9Subs::EVoice::Tape, A9Language::In(Title, Lang), A9Language::In(Words[N], Lang), TapeLeft, TEXT("Tape")); }
+	else { Say(Title, Words[N], TapeLeft); }
 }

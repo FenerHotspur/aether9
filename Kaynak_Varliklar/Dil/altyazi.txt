@@ -35,7 +35,7 @@ Mains are out. Reefed. Waiting on full.|Hovedskærmene er ude. Halvt åbne. Vi v
 Five hundred feet. Stand by for splashdown.|Hundrede og halvtreds meter. Gør klar til landing i havet.|Yüz elli metre. Suya inişe hazır olun.
 Splashdown! Aether 9 is home.|Landet i havet! Aether 9 er hjemme.|Suya indi! Aether 9 evde.
 Swimmers are in the water. Collar is going on.|Svømmerne er i vandet. Flydekraven kommer på.|Dalgıçlar suda. Yüzdürme halkası takılıyor.
-Aether 9, this is Recovery One. We have you in sight.|Aether 9, her er Recovery Et. Vi kan se jer.|Aether 9, burası Recovery Bir. Sizi görüyoruz.
+Aether 9, this is Recovery One. We have you in sight.|Aether 9, her er Recovery Et. Vi kan se jer.|Aether 9, burası Kurtarma Bir. Sizi görüyoruz.
 Welcome home, Aether 9.|Velkommen hjem, Aether 9.|Eve hoş geldiniz, Aether 9.
 Aether 9, Houston. Aether 9, Houston. Comm check, over.|Aether 9, Houston. Aether 9, Houston. Radioprøve, skifter.|Aether 9, Houston. Aether 9, Houston. Telsiz denemesi, tamam.
 Good morning, Aether 9. Weather is clear, and the vehicle is ready. Let's wake her up.|Godmorgen, Aether 9. Vejret er klart, og raketten er klar. Lad os vække hende.|Günaydın, Aether 9. Hava açık, araç hazır. Hadi onu uyandıralım.

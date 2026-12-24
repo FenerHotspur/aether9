@@ -28,6 +28,7 @@
 #include "Presentation/A9Moment.h"
 #include "Production/A9Production.h"
 #include "Semiotic/A9Semiotic.h"
+#include "UI/A9Subtitle.h"
 #include "Archive/A9HistoricalArchive.h"
 #include "Career/A9Career.h"
 #include "Crew/A9CrewCenter.h"
@@ -753,6 +754,7 @@ namespace
 						X.Check(TEXT("arastirma: agac, 1960 kapali, eski kayit acik, onay, deneme kusuru, ucus"), bTechOk, TechText);
 						FString LabText; const bool bLabOk = A9Lab::SelfTest(LabText);
 						X.Check(TEXT("laboratuvar: birimler, sureler, oksijen, dusme"), bLabOk, LabText);
+						FString SubText; const bool bSubOk = A9Subs::SelfTest(SubText); X.Check(TEXT("altyazi: butun sozler, uc dil, dort boy"), bSubOk, SubText);
 						FString TossWords; const bool bTossOk = AA9ItvOrbit::TossTest(TossWords); X.Check(TEXT("atilan esya: karar ve sozler"), bTossOk, TossWords);
 						FString LifeText; const bool bLifeOk = AA9ItvOrbit::LifeTest(LifeText);
 						X.Check(TEXT("gemi ekibi: nobet, ogun, uyku, meslek isleri"), bLifeOk, LifeText);

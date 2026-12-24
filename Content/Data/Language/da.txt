@@ -131,6 +131,34 @@ We read you, nine. A few people in this room built that lander.	Vi hører dig, n
 Aether 9, Houston. We've lost your data. Nine, please respond.	Aether 9, Houston. Vi har mistet jeres data. Ni, svar venligst.
 CREW	besætning
 HOUSTON	Houston
+Subtitles	Undertekster
+On or Off, Size, Background, Color and Names	Til eller fra, størrelse, baggrund, farve og navne
+Turn Them On in Audio, Subtitles	Slå dem til i Lyd, Undertekster
+Every Spoken Line: Radio, Crew, Tapes and Houston	Alt, der siges: radio, besætning, bånd og Houston
+Text Size	Tekststørrelse
+Large Is the Size Recommended for a Television	Stor er den anbefalede størrelse til fjernsyn
+BACKGROUND	baggrund
+A Shadow Behind the Words	En skygge bag ordene
+Text Color	Tekstfarve
+Color of the Words	Ordenes farve
+Text Contrast	Tekstkontrast
+High Adds a Strong Outline and a Dark Background	Høj giver en kraftig kant og en mørk baggrund
+Speaker Names	Navne på talere
+Thin Lines Beside the Name Mean Radio, Two Dots Mean a Recording	Tynde streger ved navnet betyder radio, to prikker betyder en optagelse
+Name Colors	Navnefarver
+Each Speaker Has a Quiet Color	Hver taler har sin egen dæmpede farve
+Speaker Direction	Retning til taler
+An Arrow When the Speaker Is Outside Your View	En pil, når taleren er uden for dit synsfelt
+Small	Lille
+Large	Stor
+Extra Large	Ekstra stor
+Darker	Mørkere
+Solid	Tæt
+Ivory	Elfenben
+White	Hvid
+Yellow	Gul
+Blue	Blå
+RECOVERY ONE	Recovery Et
 DRONES	DRONER
 Lunar recon drone	Månens rekognosceringsdrone
 Mars rotor drone	Mars-rotordrone
@@ -280,7 +308,6 @@ Fluent	Flydende
 Needs practice	Kræver øvelse
 The flight surgeon keeps the reasons.	Flyvelægen kender årsagerne.
 EDUCATION	uddannelse
-BACKGROUND	baggrund
 STRENGTH	styrke
 LIMITATION	begrænsning
 SEEN IN THE GROUP EXERCISE	set i gruppeøvelsen

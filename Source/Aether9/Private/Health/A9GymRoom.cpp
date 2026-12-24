@@ -365,7 +365,7 @@ void AA9GymRoom::Tick(float DeltaSeconds)
 	const float Today = (H.DoneToday * 60.f + S.Minutes - Paid);
 	Note->Strip.Reset();
 	const UA9ShipTalkSubsystem* Heard = GetWorld()->GetSubsystem<UA9ShipTalkSubsystem>();
-	Note->Lift = bShip && Heard && Heard->IsTalking() ? 0.12f : 0.f;       // altyazının üstünde dursun
+	Note->Lift = 0.f;       // altyazı düğme satırının üstüne kendisi çıkar (A9Subs::Occupy)
 	FString One, Two;
 	UA9ShipTalkSubsystem* Life = bShip ? GetWorld()->GetSubsystem<UA9ShipTalkSubsystem>() : nullptr;
 	if (Life && !bOn && Life->Options(One, Two))

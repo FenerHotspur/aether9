@@ -28,6 +28,7 @@
 #include "Misc/Parse.h"
 #include "Mission/A9MissionProgram.h"
 #include "UI/A9MainMenuWidget.h"
+#include "UI/A9Subtitle.h"
 #include "Engine/UserInterfaceSettings.h"
 #include "UI/A9MenuSubsystem.h"
 #include "Widgets/SWindow.h"
@@ -150,6 +151,30 @@ namespace
 			const FString Path = FPaths::ScreenShotDir() / (Args[2] + TEXT(".png"));
 			if (TUniquePtr<FArchive> Ar{ IFileManager::Get().CreateFileWriter(*Path) }) { FImageUtils::ExportRenderTarget2DAsPNG(RT, *Ar); }
 			UE_LOG(LogA9Pad, Display, TEXT("[A9] MENU cizim %dx%d olcek %.3f -> %s"), Size.X, Size.Y, Scale, *Path);
+		}));
+
+	// a9.AltyaziCiz <en> <boy> <ad> : ekrandaki altyazıyı istenen boyutta (4K, 21:9, 32:9, 4:3) gri zemine çizer.
+	FAutoConsoleCommandWithWorldAndArgs CmdSubDraw(
+		TEXT("a9.AltyaziCiz"),
+		TEXT("Test: altyaziyi istenen boyutta PNG olarak cizer. a9.AltyaziCiz <en> <boy> <ad>"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			const UA9SubtitleSubsystem* S = World ? World->GetSubsystem<UA9SubtitleSubsystem>() : nullptr;
+			UA9SubtitleWidget* W = S ? S->GetPanel() : nullptr;
+			if (Args.Num() < 3 || !W) { return; }
+			const FIntPoint Size(FCString::Atoi(*Args[0]), FCString::Atoi(*Args[1]));
+			const float Scale = GetDefault<UUserInterfaceSettings>()->GetDPIScaleBasedOnSize(Size);
+			UTextureRenderTarget2D* RT = NewObject<UTextureRenderTarget2D>();
+			RT->RenderTargetFormat = RTF_RGBA8;
+			RT->ClearColor = FLinearColor(0.22f, 0.23f, 0.25f, 1.f);
+			RT->InitAutoFormat(Size.X, Size.Y);
+			RT->UpdateResourceImmediate(true);
+			FWidgetRenderer Renderer(true, false);
+			for (int32 i = 0; i < 3; ++i) { Renderer.DrawWidget(RT, W->TakeWidget(), Scale, FVector2D(Size), 0.016f); }
+			FlushRenderingCommands();
+			const FString Path = FPaths::ScreenShotDir() / (Args[2] + TEXT(".png"));
+			if (TUniquePtr<FArchive> Ar{ IFileManager::Get().CreateFileWriter(*Path) }) { FImageUtils::ExportRenderTarget2DAsPNG(RT, *Ar); }
+			UE_LOG(LogA9Pad, Display, TEXT("[A9] ALTYAZI cizim %dx%d olcek %.3f -> %s"), Size.X, Size.Y, Scale, *Path);
 		}));
 
 	FAutoConsoleCommandWithWorldAndArgs CmdHorizon(

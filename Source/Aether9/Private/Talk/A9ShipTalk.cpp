@@ -558,7 +558,7 @@ void UA9ShipTalkSubsystem::Next()
 {
 	const A9ShipTalk::FLine* L = Queue[0];
 	Queue.RemoveAt(0);
-	const int32 Lang = FMath::Clamp(A9Language::Interface(), 0, 2);
+	const int32 Lang = FMath::Clamp(A9Language::Subtitles(), 0, 2);      // altyazının kendi dili (arayüzün dili kullanılıyordu)
 	const FString Text = A9ShipTalk::Fill(L->Text[Lang], Now, Crew, Lang);
 	const bool bHere = IsNear(Where, Scene);
 	float Seconds = 1.6f + Text.Len() * 0.055f;

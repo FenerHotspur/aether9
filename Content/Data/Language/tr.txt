@@ -35,7 +35,7 @@ Mains are out. Reefed. Waiting on full.	Ana paraşütler çıktı. Yarı açık.
 Five hundred feet. Stand by for splashdown.	Yüz elli metre. Suya inişe hazır olun.
 Splashdown! Aether 9 is home.	Suya indi! Aether 9 evde.
 Swimmers are in the water. Collar is going on.	Dalgıçlar suda. Yüzdürme halkası takılıyor.
-Aether 9, this is Recovery One. We have you in sight.	Aether 9, burası Recovery Bir. Sizi görüyoruz.
+Aether 9, this is Recovery One. We have you in sight.	Aether 9, burası Kurtarma Bir. Sizi görüyoruz.
 Welcome home, Aether 9.	Eve hoş geldiniz, Aether 9.
 Aether 9, Houston. Aether 9, Houston. Comm check, over.	Aether 9, Houston. Aether 9, Houston. Telsiz denemesi, tamam.
 Good morning, Aether 9. Weather is clear, and the vehicle is ready. Let's wake her up.	Günaydın, Aether 9. Hava açık, araç hazır. Hadi onu uyandıralım.
@@ -131,6 +131,34 @@ We read you, nine. A few people in this room built that lander.	Seni duyuyoruz, 
 Aether 9, Houston. We've lost your data. Nine, please respond.	Aether 9, Houston. Verinizi kaybettik. Dokuz, lütfen yanıt ver.
 CREW	mürettebat
 HOUSTON	Houston
+Subtitles	Altyazı
+On or Off, Size, Background, Color and Names	Aç kapa, boy, arka plan, renk ve adlar
+Turn Them On in Audio, Subtitles	Ses, Altyazı sayfasından açılır
+Every Spoken Line: Radio, Crew, Tapes and Houston	Söylenen her şey: telsiz, mürettebat, bantlar ve Houston
+Text Size	Yazı Boyu
+Large Is the Size Recommended for a Television	Büyük, televizyon için önerilen boydur
+BACKGROUND	geçmişi
+A Shadow Behind the Words	Sözlerin arkasında bir gölge
+Text Color	Yazı Rengi
+Color of the Words	Sözlerin rengi
+Text Contrast	Yazı Kontrastı
+High Adds a Strong Outline and a Dark Background	Yüksek, kalın kenar ve koyu arka plan ekler
+Speaker Names	Konuşan Adları
+Thin Lines Beside the Name Mean Radio, Two Dots Mean a Recording	Adın yanındaki ince çizgi telsiz, iki nokta kayıt demektir
+Name Colors	Ad Renkleri
+Each Speaker Has a Quiet Color	Her konuşanın sakin bir rengi vardır
+Speaker Direction	Konuşanın Yönü
+An Arrow When the Speaker Is Outside Your View	Konuşan görüşünün dışındaysa ok çıkar
+Small	Küçük
+Large	Büyük
+Extra Large	Çok Büyük
+Darker	Koyu
+Solid	Tam
+Ivory	Fildişi
+White	Beyaz
+Yellow	Sarı
+Blue	Mavi
+RECOVERY ONE	Kurtarma Bir
 DRONES	DRONE'LAR
 Lunar recon drone	Ay keşif drone'u
 Mars rotor drone	Mars pervaneli drone
@@ -280,7 +308,6 @@ Fluent	Akıcı
 Needs practice	Çalışma gerekiyor
 The flight surgeon keeps the reasons.	Nedenler uçuş hekiminde saklıdır.
 EDUCATION	eğitim
-BACKGROUND	geçmişi
 STRENGTH	güçlü yanı
 LIMITATION	sınırı
 SEEN IN THE GROUP EXERCISE	grup tatbikatında görülen

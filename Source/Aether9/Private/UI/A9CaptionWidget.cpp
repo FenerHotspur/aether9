@@ -2,14 +2,6 @@
 
 #include "UI/A9CaptionWidget.h"
 
-#include "Language/A9Language.h"
-#include "UI/A9Type.h"
-#include "Blueprint/WidgetTree.h"
-#include "Components/Border.h"
-#include "Components/CanvasPanel.h"
-#include "Components/CanvasPanelSlot.h"
-#include "Components/SafeZone.h"
-#include "Components/TextBlock.h"
 
 namespace
 {
@@ -151,63 +143,28 @@ namespace
 	};
 }
 
-FString UA9CaptionWidget::TextFor(FName Line)
+bool UA9CaptionWidget::Row(FName Line, FString& Who, FString& Text)
 {
 	for (const FA9CaptionRow& R : Captions)
 	{
-		if (Line == R.Line) { return FString::Printf(TEXT("%s:  %s"), R.bCrew ? TEXT("CREW") : TEXT("HOUSTON"), R.Text); }
+		if (Line != R.Line) { continue; }
+		// Kurtarma helikopteri kendi adıyla konuşur; yanlışlıkla Houston yazıyordu.
+		Who = Line == TEXT("ER_Heli") ? TEXT("RECOVERY ONE") : (R.bCrew ? TEXT("CREW") : TEXT("HOUSTON"));
+		Text = R.Text;
+		return true;
 	}
-	return FString();
+	return false;
 }
 
-TSharedRef<SWidget> UA9CaptionWidget::RebuildWidget()
+FString UA9CaptionWidget::TextFor(FName Line)
 {
-	if (WidgetTree && !WidgetTree->RootWidget)
-	{
-		USafeZone* Safe = WidgetTree->ConstructWidget<USafeZone>();
-		WidgetTree->RootWidget = Safe;
-		UCanvasPanel* Canvas = WidgetTree->ConstructWidget<UCanvasPanel>();
-		Safe->AddChild(Canvas);
-		Box = WidgetTree->ConstructWidget<UBorder>();
-		Box->SetBrushColor(FLinearColor(0.f, 0.f, 0.f, 0.30f));
-		Box->SetPadding(FMargin(22.f, 10.f));
-		Text = WidgetTree->ConstructWidget<UTextBlock>();
-		FSlateFontInfo F = A9Type::Font(A9Type::EFace::Regular, 23.0, 35);
-		F.OutlineSettings = FFontOutlineSettings(2, FLinearColor(0.f, 0.f, 0.f, 0.45f));
-		Text->SetFont(F);
-		Text->SetColorAndOpacity(FSlateColor(FLinearColor(0.86f, 0.84f, 0.76f)));
-		Text->SetJustification(ETextJustify::Center);
-		Text->SetWrapTextAt(1000.f);
-		Box->SetContent(Text);
-		UCanvasPanelSlot* S = Canvas->AddChildToCanvas(Box);
-		S->SetAnchors(FAnchors(0.5f, 1.f));
-		S->SetAlignment(FVector2D(0.5f, 1.f));
-		S->SetPosition(FVector2D(0.f, -54.f));
-		S->SetAutoSize(true);
-		Box->SetVisibility(ESlateVisibility::Hidden);
-	}
-	SetVisibility(ESlateVisibility::HitTestInvisible);
-	return Super::RebuildWidget();
+	FString Who, Text;
+	return Row(Line, Who, Text) ? Who + TEXT(":  ") + Text : FString();
 }
 
-bool UA9CaptionWidget::ShowLine(FName Line, float Seconds)
+TArray<FName> UA9CaptionWidget::All()
 {
-	const FString T = TextFor(Line);
-	if (T.IsEmpty() || !Box) { return false; }
-	Text->SetText(FText::FromString(A9Language::In(T, A9Language::Subtitles())));
-	Box->SetVisibility(ESlateVisibility::HitTestInvisible);
-	Remaining = Seconds;
-	return true;
-}
-
-void UA9CaptionWidget::HideLine()
-{
-	Remaining = 0.f;
-	if (Box) { Box->SetVisibility(ESlateVisibility::Hidden); }
-}
-
-void UA9CaptionWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
-{
-	Super::NativeTick(MyGeometry, InDeltaTime);
-	if (Remaining > 0.f && (Remaining -= InDeltaTime) <= 0.f) { HideLine(); }
+	TArray<FName> R;
+	for (const FA9CaptionRow& X : Captions) { R.Add(X.Line); }
+	return R;
 }

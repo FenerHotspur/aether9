@@ -6,6 +6,8 @@
 #include "Cinematics/A9PrologueDirector.h"
 #include "Engine/Texture2D.h"
 #include "Fonts/CompositeFont.h"
+#include "Language/A9Language.h"
+#include "UI/A9Subtitle.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
 #include "HAL/FileManager.h"
@@ -90,8 +92,12 @@ int32 UA9PrologueWidget::NativePaint(const FPaintArgs& Args, const FGeometry& Ge
 	{
 		const float A = Window(T, L.Start - 0.10f, L.End + 0.55f, 0.35f, 0.45f);
 		if (A <= 0.002f) { continue; }
-		const double Y = S.Y - 78.0 * U;
-		Text(L.Text, S.X * 0.5, Y, 28.f, false, 18, Paper.CopyWithNewOpacity(A * 0.96f), 0.5f, Layer + 4, true);
+		// Anlatıcı: oyunun altyazısıyla aynı yazı, boy, renk ve dil; adı yazılmaz.
+		A9Subs::FCue C;
+		C.Voice = A9Subs::EVoice::Narrator;
+		C.Pages = A9Subs::Pages(A9Language::In(L.Text, A9Language::Subtitles()), L.End - L.Start, A9Subs::Limit(A9Subs::Style().Size), C.End);
+		C.Age = FMath::Max(0.f, T - L.Start);
+		A9Subs::Paint(Out, Geo, Layer + 4, C, A, S.Y * 0.955);
 	}
 	// Amblem ve oyunun adı: filmlerin içindekiyle aynı yerde. Video gösterilirken çizilmez (videoda zaten var).
 	if (!D->GetVideo())

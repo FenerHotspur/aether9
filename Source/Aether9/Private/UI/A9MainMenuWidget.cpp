@@ -39,6 +39,7 @@
 #include "Radio/A9RadioSubsystem.h"
 #include "Save/A9CampaignMeta.h"
 #include "Save/A9SaveSubsystem.h"
+#include "UI/A9Subtitle.h"
 #include "UI/A9ArchiveWidget.h"
 #include "UI/A9LetterWidget.h"
 #include "UI/A9CareerWidget.h"
@@ -99,6 +100,7 @@ namespace
 		case EA9MenuPanel::Cameras:
 		case EA9MenuPanel::Credits: return EA9MenuPanel::Settings;
 		case EA9MenuPanel::Gamepad: return EA9MenuPanel::Controls;
+		case EA9MenuPanel::Subtitles:
 		case EA9MenuPanel::Talk: return EA9MenuPanel::Audio;
 		case EA9MenuPanel::Display: return EA9MenuPanel::Video;
 		case EA9MenuPanel::Challenges: return EA9MenuPanel::Missions;
@@ -133,6 +135,7 @@ namespace
 		case EA9MenuPanel::Controls: return TEXT("Controls");
 		case EA9MenuPanel::Gamepad: return TEXT("Controller");
 		case EA9MenuPanel::Talk: return TEXT("Talk to Houston");
+		case EA9MenuPanel::Subtitles: return TEXT("Subtitles");
 		case EA9MenuPanel::Play: return TEXT("Play Game");
 		case EA9MenuPanel::Missions: return TEXT("Mission Select");
 		case EA9MenuPanel::Records: return TEXT("Flight Records");
@@ -809,7 +812,7 @@ void UA9MainMenuWidget::BuildRows()
 
 	case EA9MenuPanel::Settings:
 		AddRow(I::Language, K::Stepper, TEXT("Language"), TEXT("Menus, Screens and Instructions"));
-		AddRow(I::SubtitleLanguage, K::Stepper, TEXT("Subtitles In"), TEXT("Radio Captions. Turn Them On in Audio"));
+		AddRow(I::SubtitleLanguage, K::Stepper, TEXT("Subtitles In"), TEXT("Turn Them On in Audio, Subtitles"));
 		AddRow(I::Video, K::Action, TEXT("Video"), TEXT("Graphics Quality, Resolution and Window"));
 		AddRow(I::Audio, K::Action, TEXT("Audio"), TEXT("Volume and Radio Captions"));
 		AddRow(I::Controls, K::Action, TEXT("Controls"), TEXT("Controller and Keyboard"));
@@ -867,7 +870,7 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::MusicLevel, K::Stepper, TEXT("Mission Music Level"), TEXT("Loudness of the Mission Music"));
 		AddRow(I::RadioDuck, K::Stepper, TEXT("Lower Music for the Mission"), TEXT("Quieter During Launch and Landing. Off During an Alarm"));
 		AddRow(I::RadioEra, K::Stepper, TEXT("Radio Era"), TEXT("Historical Leaves Out Every Modern Station"));
-		AddRow(I::Captions, K::Stepper, TEXT("Radio Captions"), TEXT("Show Radio Calls as Text at the Bottom of the Screen"));
+		AddRow(I::SubPage, K::Action, TEXT("Subtitles"), TEXT("On or Off, Size, Background, Color and Names"));
 		break;
 
 	case EA9MenuPanel::Flight:
@@ -876,6 +879,17 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::Thruster, K::Stepper, TEXT("Thruster Response"), TEXT("How Fast the Ship Turns for the Same Stick"));
 		AddRow(I::Guide, K::Stepper, TEXT("Mission Guide"), TEXT("Minimal: Cockpit Text and Radio. Full: Direction Arrows as Well"));
 		AddRow(I::Cinematics, K::Stepper, TEXT("Cinematic Moments"), TEXT("Short Outside Views at Key Moments. Skip With Enter, Space or A"));
+		break;
+
+	case EA9MenuPanel::Subtitles:
+		AddRow(I::Captions, K::Stepper, TEXT("Subtitles"), TEXT("Every Spoken Line: Radio, Crew, Tapes and Houston"));
+		AddRow(I::SubSize, K::Stepper, TEXT("Text Size"), TEXT("Large Is the Size Recommended for a Television"));
+		AddRow(I::SubBack, K::Stepper, TEXT("Background"), TEXT("A Shadow Behind the Words"));
+		AddRow(I::SubColor, K::Stepper, TEXT("Text Color"), TEXT("Color of the Words"));
+		AddRow(I::SubContrast, K::Stepper, TEXT("Text Contrast"), TEXT("High Adds a Strong Outline and a Dark Background"));
+		AddRow(I::SubNames, K::Stepper, TEXT("Speaker Names"), TEXT("Thin Lines Beside the Name Mean Radio, Two Dots Mean a Recording"));
+		AddRow(I::SubHues, K::Stepper, TEXT("Name Colors"), TEXT("Each Speaker Has a Quiet Color"));
+		AddRow(I::SubArrow, K::Stepper, TEXT("Speaker Direction"), TEXT("An Arrow When the Speaker Is Outside Your View"));
 		break;
 
 	case EA9MenuPanel::Talk:
@@ -1143,6 +1157,7 @@ FString UA9MainMenuWidget::ValueFor(EA9MenuItem Item) const
 	case EA9MenuItem::Upscaler: return O->GetDetailLabel(6);
 	default: break;
 	}
+	if (Item >= EA9MenuItem::SubSize && Item <= EA9MenuItem::SubArrow) { return A9Subs::SettingLabel(static_cast<int32>(Item) - static_cast<int32>(EA9MenuItem::SubSize)); }
 	if (Item >= EA9MenuItem::TalkMic && Item <= EA9MenuItem::TalkSpeed) { return A9Talk::SettingLabel(static_cast<int32>(Item) - static_cast<int32>(EA9MenuItem::TalkMic)); }
 	if (Item >= EA9MenuItem::PadNames && Item <= EA9MenuItem::Thruster) { return A9Gamepad::Label(static_cast<int32>(Item) - static_cast<int32>(EA9MenuItem::PadNames)); }
 	{
@@ -1303,6 +1318,7 @@ void UA9MainMenuWidget::ActivateSelected()
 	case I::Credits: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Credits); break;
 	case I::Gamepad: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Gamepad); break;
 	case I::TalkPage: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Talk); break;
+	case I::SubPage: O->PlayUISound(EA9UISound::Confirm); OpenPanel(EA9MenuPanel::Subtitles); break;
 	case I::PadCalibrate:
 		if (UA9GamepadSubsystem* G = GetGameInstance() ? GetGameInstance()->GetSubsystem<UA9GamepadSubsystem>() : nullptr) { O->PlayUISound(EA9UISound::Confirm); G->Calibrate(); }
 		break;
@@ -1448,6 +1464,7 @@ void UA9MainMenuWidget::AdjustSetting(int32 Direction)
 	case EA9MenuItem::Upscaler: O->CycleDetail(6, Direction); break;
 	case EA9MenuItem::Device: bControlsGamepad = !bControlsGamepad; LastIndex.Add(static_cast<uint8>(Panel), Index); BuildRows(); break;
 	default:
+		if (Rows[Index].Item >= EA9MenuItem::SubSize && Rows[Index].Item <= EA9MenuItem::SubArrow) { A9Subs::SettingStep(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::SubSize), Direction); break; }
 		if (Rows[Index].Item >= EA9MenuItem::TalkMic && Rows[Index].Item <= EA9MenuItem::TalkSpeed) { A9Talk::SettingStep(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::TalkMic), Direction); break; }
 		if (Rows[Index].Item < EA9MenuItem::PadNames || Rows[Index].Item > EA9MenuItem::Thruster) { return; }
 		A9Gamepad::Cycle(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::PadNames), Direction);
@@ -1768,6 +1785,7 @@ void UA9MainMenuWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTim
 	Super::NativeTick(MyGeometry, InDeltaTime);
 	const float Dt = FMath::Min(InDeltaTime, 0.1f);
 	Time += Dt;
+	if (Panel == EA9MenuPanel::Subtitles) { if (UA9SubtitleSubsystem* Subs = GetWorld() ? GetWorld()->GetSubsystem<UA9SubtitleSubsystem>() : nullptr) { Subs->Preview(); } }      // örnek satır
 	UpdateBackground(MyGeometry);
 	UpdateInset(Dt);
 

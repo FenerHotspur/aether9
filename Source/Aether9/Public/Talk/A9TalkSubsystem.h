@@ -56,7 +56,7 @@ public:
 	void Greet();
 	bool IsSpeaking() const { return Talking > 0.f || bPending; }
 	/** Gemide duyulan söz: yalnız altyazı. */
-	void Overhear(const FString& Who, const FString& Line, float Seconds) { if (Talking <= 0.f && !bPending && !Ear.IsOpen()) { Show(Who, Line, FString(), Seconds); } }
+	void Overhear(const FString& Who, const FString& Line, float Seconds) { if (Talking <= 0.f && !bPending && !Ear.IsOpen()) { Show(Who, Line, FString(), Seconds, true); } }
 
 private:
 	struct FJob { TAtomic<bool> bDone{ false }; bool bOk = false; FString Text; TOptional<EA9Tongue> Tongue; float Sure = 0.f; double Seconds = 0.0; FA9Speech Speech; };
@@ -64,7 +64,7 @@ private:
 	void Release();
 	void Reply(const FA9TalkReply& R);
 	void Stop();
-	void Show(const FString& Who, const FString& Line, const FString& Heard, float Seconds);
+	void Show(const FString& Who, const FString& Line, const FString& Heard, float Seconds, bool InPerson = false);
 	void Watch(float Dt);
 	void Note(A9Talk::ENote Kind, float Value);
 	/** Yanıtı hazırlar: gecikme, seslendirme. Said boşsa soru satırı çizilmez. */

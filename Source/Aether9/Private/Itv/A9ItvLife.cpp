@@ -13,6 +13,7 @@
 #include "Living/A9LunarMemory.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Talk/A9ShipTalk.h"
+#include "UI/A9Subtitle.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Life, Log, All);
 
@@ -258,6 +259,7 @@ void AA9ItvOrbit::Bodies(float Dt)
 	auto HeadOf = [&](int32 k) { return Minds[k].P + Minds[k].Q.RotateVector(FVector(8.0, 0.0, 62.0)); };
 	auto Index = [&](int32 Id) { return Minds.IndexOfByPredicate([Id](const FMind& X) { return X.Id == Id; }); };
 	CrewFights = false;
+	if (const int32 Mouth1 = Index(Says); Mouth1 >= 0) { UA9SubtitleSubsystem::At(this, TEXT("sohbet"), Room.TransformPosition(HeadOf(Mouth1))); }
 	for (int32 k = 0; k < People.Num(); ++k)
 	{
 		AA9CrewBody* B = People[k];

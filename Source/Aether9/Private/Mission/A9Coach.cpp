@@ -27,6 +27,7 @@
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 #include "Styling/CoreStyle.h"
+#include "UI/A9Subtitle.h"
 #include "UI/A9Type.h"
 #include "UI/A9MenuSubsystem.h"
 #include "Semiotic/A9Semiotic.h"
@@ -144,6 +145,7 @@ int32 UA9CoachWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 		if (!Now.IsEmpty()) { Rows.Add(Now); }
 	}
 	const double TitleW = Measure->Measure(Title, Font(22.0, TEXT("Light"))).X, Gap = bGlyph ? (bWords ? 66.0 : 48.0) * K : 0.0, Y0 = S.Y * 0.80;
+	A9Subs::Occupy(0.785);
 	const double L = (S.X - TitleW - Gap) * 0.5;
 	auto Shade = [&](const FString& Str, double X, double Y, double Size, const FLinearColor& Col, const TCHAR* Face, bool bMid, float Al)
 	{

@@ -36,6 +36,7 @@
 #include "Player/AstronautPawn.h"
 #include "Blueprint/UserWidget.h"
 #include "UI/A9CaptionWidget.h"
+#include "UI/A9Subtitle.h"
 #include "UI/A9Tablet.h"
 #include "UI/A9Type.h"
 #include "Sound/SoundBase.h"
@@ -423,7 +424,7 @@ void UA9LandingGuideSubsystem::StopRadio()
 {
 	Queue.Reset();
 	if (Voice) { Voice->Stop(); }
-	if (Caption) { Caption->HideLine(); }
+	UA9SubtitleSubsystem::Clear(this, TEXT("telsiz"));
 	RadioBusyUntil = Clock + 0.15f;
 }
 
@@ -460,13 +461,11 @@ void UA9LandingGuideSubsystem::TickRadio()
 		FString Who, Said;
 		if (UA9CaptionWidget::TextFor(Line).Split(TEXT(":  "), &Who, &Said)) { UA9TabletSubsystem::Heard(this, Who, Said); }
 	}
-	if (CVarCaptions.GetValueOnGameThread() != 0)
 	{
-		APlayerController* PC = GetWorld()->GetFirstPlayerController();
-		if (!Caption && PC) { Caption = CreateWidget<UA9CaptionWidget>(PC, UA9CaptionWidget::StaticClass()); }
-		if (Caption && !Caption->IsInViewport()) { Caption->AddToViewport(10); }
-		const bool bShown = Caption && Caption->ShowLine(Line, S->GetDuration() + 0.4f);
-		UE_LOG(LogA9Guide, Display, TEXT("[A9] Altyazı: %s"), bShown ? *UA9CaptionWidget::TextFor(Line) : TEXT("METIN YOK"));
+		FString Who, Said;
+		const int32 L = A9Language::Subtitles();
+		if (UA9CaptionWidget::Row(Line, Who, Said)) { UA9SubtitleSubsystem::Say(this, TEXT("telsiz"), Who == TEXT("CREW") ? A9Subs::EVoice::Person : A9Subs::EVoice::Radio, A9Language::In(Who, L), A9Language::In(Said, L), S->GetDuration(), Who); }
+		else { UE_LOG(LogA9Guide, Warning, TEXT("[A9] Altyazı METNİ YOK: %s"), *Line.ToString()); }
 	}
 }
 

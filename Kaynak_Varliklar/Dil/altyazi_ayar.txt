@@ -1,0 +1,29 @@
+; Altyazı ayar sayfası (25.12.2026)
+Subtitles|Undertekster|Altyazı
+On or Off, Size, Background, Color and Names|Til eller fra, størrelse, baggrund, farve og navne|Aç kapa, boy, arka plan, renk ve adlar
+Turn Them On in Audio, Subtitles|Slå dem til i Lyd, Undertekster|Ses, Altyazı sayfasından açılır
+Every Spoken Line: Radio, Crew, Tapes and Houston|Alt, der siges: radio, besætning, bånd og Houston|Söylenen her şey: telsiz, mürettebat, bantlar ve Houston
+Text Size|Tekststørrelse|Yazı Boyu
+Large Is the Size Recommended for a Television|Stor er den anbefalede størrelse til fjernsyn|Büyük, televizyon için önerilen boydur
+Background|Baggrund|Arka Plan
+A Shadow Behind the Words|En skygge bag ordene|Sözlerin arkasında bir gölge
+Text Color|Tekstfarve|Yazı Rengi
+Color of the Words|Ordenes farve|Sözlerin rengi
+Text Contrast|Tekstkontrast|Yazı Kontrastı
+High Adds a Strong Outline and a Dark Background|Høj giver en kraftig kant og en mørk baggrund|Yüksek, kalın kenar ve koyu arka plan ekler
+Speaker Names|Navne på talere|Konuşan Adları
+Thin Lines Beside the Name Mean Radio, Two Dots Mean a Recording|Tynde streger ved navnet betyder radio, to prikker betyder en optagelse|Adın yanındaki ince çizgi telsiz, iki nokta kayıt demektir
+Name Colors|Navnefarver|Ad Renkleri
+Each Speaker Has a Quiet Color|Hver taler har sin egen dæmpede farve|Her konuşanın sakin bir rengi vardır
+Speaker Direction|Retning til taler|Konuşanın Yönü
+An Arrow When the Speaker Is Outside Your View|En pil, når taleren er uden for dit synsfelt|Konuşan görüşünün dışındaysa ok çıkar
+Small|Lille|Küçük
+Large|Stor|Büyük
+Extra Large|Ekstra stor|Çok Büyük
+Darker|Mørkere|Koyu
+Solid|Tæt|Tam
+Ivory|Elfenben|Fildişi
+White|Hvid|Beyaz
+Yellow|Gul|Sarı
+Blue|Blå|Mavi
+RECOVERY ONE|Recovery Et|Kurtarma Bir

@@ -32,6 +32,7 @@
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 #include "Styling/CoreStyle.h"
 #include "UI/A9Tablet.h"
+#include "UI/A9Subtitle.h"
 #include "UI/A9Type.h"
 #include "UI/A9MenuSubsystem.h"
 
@@ -158,9 +159,10 @@ void A9Talk::SettingStep(int32 Row, int32 Dir)
 int32 UA9TalkWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Cull, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const
 {
 	Layer = Super::NativePaint(Args, G, Cull, Out, Layer, Style, bEnabled);
-	static const IConsoleVariable* Sub = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.Altyazi"));
-	const bool bWords = A9Type::Words() || (Sub && Sub->GetInt() != 0);   // altyazı açıksa sözler görünür; değilse tablette
-	const FString Said = bWords ? Line : FString(), Ear0 = bWords ? Heard : FString(), Name = bWords ? Who : FString();
+	const bool bWords = A9Type::Words() || A9Subs::On();   // altyazı açıksa sözler görünür; değilse tablette
+	// Kişinin sözünü A9Subtitle çizer; burada yalnız mikrofonun hâli, duyulan soru ve uyarılar kalır.
+	const bool bSpoken = !Who.IsEmpty() && A9Subs::On();
+	const FString Said = bWords && !bSpoken ? Line : FString(), Ear0 = bWords ? Heard : FString(), Name = bWords && !bSpoken ? Who : FString();
 	if (Level < 0.f && Said.IsEmpty() && Ear0.IsEmpty()) { return Layer; }
 	const FVector2D S = G.GetLocalSize();
 	const float K = FMath::Max(0.55f, static_cast<float>(S.Y / 1080.0));
@@ -181,6 +183,7 @@ int32 UA9TalkWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, con
 	if (!Now.IsEmpty()) { Rows.Add(Now); }
 	const double H = (Ear0.IsEmpty() ? 0 : 26) * K + (Name.IsEmpty() ? 0 : 24) * K + Rows.Num() * 31 * K + (Level >= 0.f ? 34 * K : 0) + 26 * K;
 	double Y = S.Y * 0.885 - H;
+	A9Subs::Occupy(Y / FMath::Max(1.0, S.Y));
 	double Need = 0.0;
 	for (const FString& R : Rows) { Need = FMath::Max(Need, static_cast<double>(Measure->Measure(R, Big).X)); }
 	for (int32 q = 0; q < 4; ++q) { const double In = q * 22.0 * K, Ww = Need + 190.0 * K - In * 2.0; Box((S.X - Ww) * 0.5, Y, Ww, H, FLinearColor(0.f, 0.f, 0.f, 0.17f)); }
@@ -262,7 +265,7 @@ FA9TalkFacts UA9TalkSubsystem::Facts() const
 	return F;
 }
 
-void UA9TalkSubsystem::Show(const FString& InWho, const FString& InLine, const FString& InHeard, float Seconds)
+void UA9TalkSubsystem::Show(const FString& InWho, const FString& InLine, const FString& InHeard, float Seconds, bool InPerson)
 {
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	if (!Panel && PC) { Panel = CreateWidget<UA9TalkWidget>(PC, UA9TalkWidget::StaticClass()); if (Panel) { Panel->SetVisibility(ESlateVisibility::HitTestInvisible); Panel->AddToViewport(12); } }
@@ -272,6 +275,7 @@ void UA9TalkSubsystem::Show(const FString& InWho, const FString& InLine, const F
 	if (!Panel->Line.IsEmpty() && Panel->Line != Told) { Told = Panel->Line; UA9TabletSubsystem::Heard(this, InWho.IsEmpty() ? FString(TEXT("NOTE")) : InWho, Panel->Line); }
 	ShowLeft = Seconds;
 	Panel->Redraw();
+	if (!InWho.IsEmpty() && !InLine.IsEmpty()) { UA9SubtitleSubsystem::Say(this, TEXT("sohbet"), InPerson ? A9Subs::EVoice::Person : A9Subs::EVoice::Radio, InWho, InLine, Seconds - (InPerson ? 0.8f : 1.2f)); }
 }
 
 void UA9TalkSubsystem::Stop()
@@ -280,6 +284,7 @@ void UA9TalkSubsystem::Stop()
 	Talking = 0.f;
 	Speaking.Reset();
 	bPending = false;
+	UA9SubtitleSubsystem::Clear(this, TEXT("sohbet"));
 }
 
 void UA9TalkSubsystem::Press()

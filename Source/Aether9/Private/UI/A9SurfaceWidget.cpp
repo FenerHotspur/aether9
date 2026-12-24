@@ -6,6 +6,7 @@
 #include "Language/A9Language.h"
 #include "Semiotic/A9Semiotic.h"
 #include "UI/A9Tablet.h"
+#include "UI/A9Subtitle.h"
 #include "UI/A9Type.h"
 
 void UA9SurfaceWidget::Set(const FString& S, const FString& Gl, const FString& A, const FString& P, const FString& N, bool bWarn)
@@ -67,6 +68,7 @@ int32 UA9SurfaceWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, 
 	const bool bWords = A9Type::Words();
 	const float In = FMath::SmoothStep(0.f, 0.9f, GoalAge), Fade = FMath::Clamp((7.5f - GoalAge) / 1.5f, 0.f, 1.f);
 	const double Y = P.S.Y * 0.835;
+	if (RangeOn > 0.05f || (bWords && !Goal.IsEmpty() && Fade > 0.05f)) { A9Subs::Occupy(0.835 - (bWords && Fade > 0.05f ? 0.055 : 0.012)); }
 	if (bWords && !Goal.IsEmpty() && Fade > 0.f)
 	{
 		P.Alpha = In * Fade;

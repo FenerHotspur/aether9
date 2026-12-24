@@ -10,6 +10,7 @@
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
 #include "UI/A9Tablet.h"
+#include "UI/A9Subtitle.h"
 #include "UI/A9Type.h"
 
 namespace
@@ -99,7 +100,7 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 		{
 			FString All;
 			for (const FString& Row : Strip) { if (!Row.IsEmpty()) { All += (All.IsEmpty() ? TEXT("") : TEXT("      ")) + Row; } }
-			if (!All.IsEmpty()) { UA9TabletSubsystem::Here(this, All); }
+			if (!All.IsEmpty()) { UA9TabletSubsystem::Here(this, All); if (GetRenderOpacity() > 0.05f) { A9Subs::Occupy(0.795 - Lift); } }
 		}
 		if (!A9Type::Words())
 		{

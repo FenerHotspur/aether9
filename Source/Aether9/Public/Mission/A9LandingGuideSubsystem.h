@@ -177,7 +177,6 @@ private:
 	/** Sıradaki telsiz sesi arka planda yüklenirken. */
 	FName LineLoading;
 	TSharedPtr<struct FStreamableHandle> LineLoad;
-	UPROPERTY(Transient) TObjectPtr<class UA9CaptionWidget> Caption;
 	float RadioBusyUntil = 0.f;
 
 	// Klavye kısayolu (R = RSET, Enter = PRO): bırakma zamanı
