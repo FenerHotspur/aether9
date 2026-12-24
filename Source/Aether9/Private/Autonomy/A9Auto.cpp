@@ -20,7 +20,7 @@ namespace
 	struct FJobKind { float Hours; int32 Can; bool bOutside; };
 	constexpr int32 cE = 1 << Engineer, cD = 1 << Doctor, cG = 1 << Geologist, cC = 1 << Carrier, cS = 1 << Scout, cK = 1 << Control;
 	const FJobKind JobKinds[JobCount] = {
-		{ 3.f, cE | cD | cG, true }, { 2.f, cE | cD, true }, { 0.4f, cC, true }, { 1.f, cC, true }, { 1.f, cE, true }, { 1.5f, cC, true }, { 1.f, cE, false }, { 0.1f, cK, false }, { 0.2f, cK, false },
+		{ 3.f, cE | cD | cG, true }, { 2.f, cE | cD, true }, { 0.4f, cC | cK, true }, { 1.f, cC | cK, true }, { 1.f, cE | cC, true }, { 1.5f, cC, true }, { 1.f, cE | cK, false }, { 0.1f, cK, false }, { 0.2f, cK, false },
 		{ 0.5f, cG | cD, false }, { 0.5f, cG | cD, false }, { 0.1f, cK, false }, { 5.f, cG, true }, { 0.5f, cG, false }, { 0.3f, cG, false }, { 1.f, cE, false }, { 0.5f, cS, true } };
 
 	int32 Key(uint8 Job, int32 Arg) { return Job * 1000 + Arg; }
@@ -117,6 +117,11 @@ namespace
 	bool AtWork(const FA9BaseRecord& B, int32 W, uint8 Job)
 	{
 		if (B.Auto.Workers[W].bStopped) { return false; }
+		// Üste henüz kimse oturmuyorken: robotların kendi kasası Dünya'dan açılır; ilk yapıları robotlar donatır, denemesini görev kontrol yapar. Bunun için hedef büyümek olmalı.
+		const bool bEmpty = !A9Base::Running(B, EA9Building::Habitat) && B.Auto.Goal == Expand;
+		if (W == Control && (Job == Unload || Job == CheckIn)) { return !B.bRobots; }
+		if (W == Control && Job == Commission) { return bEmpty; }
+		if (W == Carrier && Job == Unpack) { return B.bRobots && bEmpty; }
 		if (W > Geologist) { return W != Carrier || B.bRobots; }
 		static const EA9Building Home[3] = { EA9Building::Habitat, EA9Building::Medical, EA9Building::Science };      // kim, hangi yapı çalışınca gelir (A9BaseCrew)
 		if (!A9Base::Running(B, Home[W])) { return false; }
