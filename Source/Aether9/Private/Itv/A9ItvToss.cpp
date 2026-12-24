@@ -115,7 +115,7 @@ void AA9ItvOrbit::TickToss(float Dt)
 					}
 					else if (Do == EToss::Dodge && M.Duck <= 0.f)
 					{
-						// Yana ve geri: gövde gerçekten çekilir, sonra işine döner.
+						// Gövde gerçekten çekilir, eşya geçince işine döner.
 						const FVector Way = Rel.GetSafeNormal();
 						// Yana: eşyanın yoluna ve kendi boyuna dik. Hangi yan daha yakınsa, orası doluysa öteki.
 						FVector Aside = FVector::CrossProduct(Way, M.Q.GetUpVector()).GetSafeNormal(0.01, M.Q.GetRightVector());

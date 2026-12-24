@@ -15,3 +15,10 @@ Bir oda beşini de geçmeden bitmiş sayılmaz. **Görüldü** = çalışan oyun
 Sıra: seyir odası, üretim katı, ITV-01 köprü, ARES, Ay modülü, istasyon.
 
 Uyarlanır çözünürlük bugün varsayılan olarak kapalıdır; ölçüm iyi çıkarsa açılır. Menüye satır eklenmez (menüler onaylı).
+
+## Mürettebata atılan eşya (sahibin isteği, 25 Aralık 2026)
+Yalnız ITV-01 (köprü ve yemek odası). Editör oyununda görüldü, pakette daha denenmedi.
+- Gören ve yavaş gelen (170 cm/s altı) yumuşak eşyayı yakalar, geri yollar. Beşincide 40 sn el koyar. Hızlı gelen ya da görülmeyen çarpar, kişi irkilir.
+- Termos, kronometre, tornavida: yakalamaz, yana çekilir ve uyarır. Ağırlıksızlıkta kütle kalır.
+- Karar zar değildir (`AA9ItvOrbit::Judge`). Sözler `Content/Data/Talk/ship_4.txt`. Sınama: `a9.Us itv at <eşya> <kişi> <cm/s>`.
+- Yok: Ay üssü, seyir odası ve istasyon.
