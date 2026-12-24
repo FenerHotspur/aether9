@@ -1,5 +1,5 @@
 // A9ExpeditionWalk.cpp : kalkıştan önce rampada yürüyüş. Güverte -> asansör -> erişim kolu -> beyaz oda -> kapak. İstenirse Enter / A ile geçilir.
-// Ölçüler Tools/a9_ks_mesh.py ile aynıdır (saha çerçevesi, metre). Asansör hızı 3,05 m/s: hareketli rampanın asansörleri dakikada 600 ayaktı (NASA, Mobile Launcher).
+// Yer hesabı Tools/a9_ks_mesh.py çerçevesindedir (metre, sağ elli). Unreal'e geçerken Y işaret değiştirir: Out(). Bakış açıları Unreal'indir. Asansör hızı 3,05 m/s: hareketli rampanın asansörleri dakikada 600 ayaktı (NASA, Mobile Launcher).
 
 #include "Expedition/A9ExpeditionController.h"
 
@@ -18,10 +18,10 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Walk, Log, All);
 namespace
 {
 	constexpr double Deck = 28.56, Upper = 124.53, EyeUp = 1.68, CageX = 13.5, CageY = -12.2, LiftSpeed = 3.05;
-	const FVector HingeM(13.72, -6.72, 123.8);
 	const FVector2D ArmU(-0.96623, 0.25769), ArmN(-0.25769, -0.96623), ArmP(15.0, -8.5);      // kol: s ekseni, yan ekseni, başlangıç
 	constexpr double HatchS = 16.684, HatchSide = -1.0;
 	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
+	FVector Out(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
 	FVector2D ToArm(const FVector& P) { const FVector2D D = FVector2D(P.X, P.Y) - ArmP; return FVector2D(FVector2D::DotProduct(D, ArmU), FVector2D::DotProduct(D, ArmN)); }
 	bool In(const FVector& P, double X0, double X1, double Y0, double Y1) { return P.X >= X0 && P.X <= X1 && P.Y >= Y0 && P.Y <= Y1; }
 	bool InCage(const FVector& P) { return In(P, CageX - 0.78, CageX + 0.78, CageY - 0.78, CageY + 0.78); }
@@ -49,7 +49,7 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 	if (!PC) { return; }
 	bWalk = true;
 	WalkAt = FVector(-9.2, -19.6, Deck);
-	WalkYaw = 42.f; WalkPitch = 34.f;            // ilk bakış: roket boydan boya
+	WalkYaw = -48.f; WalkPitch = 34.f;            // ilk bakış: roket boydan boya
 	WalkSpeed = FVector::ZeroVector;
 	WalkTime = WalkStep = WalkStill = 0.f;
 	LiftAt = Deck; LiftV = 0.0; LiftSide = -1; WalkEnd = -1.f;
@@ -64,7 +64,7 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 		UPointLightComponent* L = NewObject<UPointLightComponent>(this);
 		L->SetMobility(EComponentMobility::Movable);
 		L->SetupAttachment(i == 3 ? static_cast<USceneComponent*>(WalkParts[1].Get()) : static_cast<USceneComponent*>(Site.Get()));
-		L->SetRelativeLocation(i == 3 ? FVector(30.0, -30.0, 215.0) : Lamp[i] * 100.0);
+		L->SetRelativeLocation(i == 3 ? FVector(30.0, 30.0, 215.0) : Out(Lamp[i]) * 100.0);
 		L->SetIntensityUnits(ELightUnits::Candelas);
 		L->SetIntensity(i >= 6 ? 9000.f : (i == 3 ? 30000.f : 90000.f));
 		L->SetLightColor(i >= 6 ? FLinearColor(0.92f, 0.97f, 1.f) : FLinearColor(1.f, 0.78f, 0.50f));
@@ -120,7 +120,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	const float Side = FMath::Clamp((Held({ EKeys::D, EKeys::Right }) ? 1.f : 0.f) - (Held({ EKeys::A, EKeys::Left }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftX), -1.f, 1.f);
 	// Giysiyle yürüyüş: ağır kalkar, ağır durur. 1 g.
 	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * 1.75;
-	WalkSpeed = FMath::Lerp(WalkSpeed, Want, 1.0 - FMath::Exp(-Dt * 5.0));
+	WalkSpeed = FMath::Lerp(WalkSpeed, Out(Want), 1.0 - FMath::Exp(-Dt * 5.0));
 	const FVector Was = WalkAt;
 	const bool bMoving = LiftSide == 0;
 	auto Try = [&](const FVector& N) { if (bMoving ? InCage(N) : Allowed(N, LiftSide)) { WalkAt = N; return true; } return false; };
@@ -142,7 +142,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	}
 	if (LiftLoop) { LiftLoop->SetVolumeMultiplier(FMath::Max(0.55f * static_cast<float>(LiftV / LiftSpeed), 0.001f)); LiftLoop->SetPitchMultiplier(0.72f + 0.28f * static_cast<float>(LiftV / LiftSpeed)); }
 	WalkAt.Z = LiftSide < 0 ? Deck : LiftAt;
-	if (WalkParts[1]) { WalkParts[1]->SetRelativeLocation(FVector(CageX, CageY, LiftAt - 0.06) * 100.0); }
+	if (WalkParts[1]) { WalkParts[1]->SetRelativeLocation(Out(FVector(CageX, CageY, LiftAt - 0.06)) * 100.0); }
 
 	const double Moved = FVector::Dist2D(WalkAt, Was);
 	WalkStep += static_cast<float>(Moved);
@@ -154,6 +154,6 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	// Göz: adımla iner kalkar, asansörde halat titrer.
 	const float Bob = FMath::Sin(WalkStep / 0.74f * UE_PI) * 0.022f * FMath::Min(static_cast<float>(WalkSpeed.Size2D()) / 1.5f, 1.f), Hum = static_cast<float>(LiftV / LiftSpeed);
 	const FVector Eye = WalkAt + FVector(0.006 * Hum * FMath::PerlinNoise1D(Clock * 5.f), 0.006 * Hum * FMath::PerlinNoise1D(Clock * 6.f + 9.f), EyeUp + Bob + 0.007 * Hum * FMath::PerlinNoise1D(Clock * 9.f + 4.f));
-	Camera->SetWorldLocationAndRotation(Site->GetComponentLocation() + Eye * 100.0, FRotator(WalkPitch, WalkYaw, 0.25f * Hum * FMath::PerlinNoise1D(Clock * 3.f)));
+	Camera->SetWorldLocationAndRotation(Site->GetComponentLocation() + Out(Eye) * 100.0, FRotator(WalkPitch, WalkYaw, 0.25f * Hum * FMath::PerlinNoise1D(Clock * 3.f)));
 	Camera->SetFieldOfView(78.f);
 }

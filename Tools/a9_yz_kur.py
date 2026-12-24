@@ -31,8 +31,8 @@ def _():
     SG='SampleGrad(View.MaterialTextureBilinearWrapedSampler,'
     a,b=zem.rsplit('return c;',1)                          # yanık beton yalnız alevin vurduğu yerde (merkezden 9-30 m), kıyısı dağınık
     dunya2('M_ED_Zemin',a+'float3 eb=Y2.'+SG+'p/4.2,ddx(p)/4.2,ddy(p)/4.2).rgb*lerp(.75,1.25,Y2.'+SG+'p.yx/17.+.2,ddx(p.yx)/17.,ddy(p.yx)/17.).g*2.);c=lerp(c,eb*(1.-.45*dz)*lerp(.45,1.,smoothstep(8.,62.,length(p*float2(.55,1.2))+18.*(n1-.5))),bt*.85);float ye=bt*(1.-smoothstep(9.,30.,length(p*float2(.55,1.2))+16.*(n1-.5)+5.*(n2-.5)));float3 yb=Y.'+SG+'p/2.6,ddx(p)/2.6,ddy(p)/2.6).rgb;float3 yc=Y.'+SG+'p.yx/7.3+.37,ddx(p.yx)/7.3,ddy(p.yx)/7.3).rgb;c=lerp(c,yb*(.55+2.2*yc.g)*.80,ye*.92);return c;',T['yanik_betonC'],0.,'.55+.35*q.n(lp*.01)',T['eski_betonC'])
-    dunya2('M_ED_Kule',EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/170.,gx/170.,gy/170.).rgb;float k=q.b(lp*.0035);float ak=q.n(float3(dot(lp.xy,float2(.045,.053)),lp.z*.0022,3.))*.65+q.n(float3(dot(lp.xy,float2(.19,.21)),lp.z*.007,8.))*.35;float is_=smoothstep(.50,.78,q.b(lp*.006+3.));return t*float3(.95,.62,.55)*(.52+.75*k)*lerp(1.,.42,smoothstep(.56,.80,ak)*.8)*lerp(1.,.50,is_*.7);',T['kule_celigiC'],.1,'.62')
-    dunya2('M_ED_KuleKorkuluk',EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/90.,gx/90.,gy/90.).rgb;return t*(.75+.4*q.n(lp*.02));',T['galvanizC'],.55,'.45',two=True)
+    dunya2('M_ED_Kule',EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/230.,gx/230.,gy/230.).rgb;float3 t2=Y.'+SG+'uk.yx/790.+.3,gx.yx/790.,gy.yx/790.).rgb;float k=q.b(lp*.0035);float uzk=smoothstep(2500.,9000.,length(wp-cam));t=lerp(t*(.45+t2.r*1.5),float3(.300,.082,.052)*(.55+.9*k),uzk*.85);t=lerp(dot(t,float3(.33,.45,.22)).xxx,t,.80);float ak=q.n(float3(dot(lp.xy,float2(.045,.053)),lp.z*.0022,3.))*.65+q.n(float3(dot(lp.xy,float2(.19,.21)),lp.z*.007,8.))*.35;float is_=smoothstep(.50,.78,q.b(lp*.006+3.));return t*float3(.95,.70,.62)*(.55+.75*k)*lerp(1.,.42,smoothstep(.56,.80,ak)*.8)*lerp(1.,.50,is_*.7);',T['kule_celigiC'],.1,'.62')
+    dunya2('M_ED_KuleKorkuluk',EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/48.,gx/48.,gy/48.).rgb;return t*(.75+.4*q.n(lp*.02));',T['galvanizC'],.55,'.45',two=True)
     # Yürüyüş parçaları (Tools/a9_ks_mesh.py)
     [yuzey_doku(n,1024) for n in('kapitone','boyali_panel','kokpit_boya','fircali_aluminyum','buzlu_metal')];BM=unreal.BlendMode
     ED_K='/Game/Aether9/EarthSide/';KP=lambda b,k,x='':EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/%s,gx/%s,gy/%s).rgb;%sreturn %s;'%(b,b,b,x,k)
@@ -59,14 +59,14 @@ def _():
     # ızgara ve tel örgü: uzakta kapanır, titremez
     for ad,mk,rk in(('M_ED_Izgara','float2 g=abs(frac(lp.xy/float2(3.,10.))-.5)*2.;float2 w=fwidth(lp.xy/float2(3.,10.));float a=max(step(.68,g.x),step(.84,g.y));return lerp(a,1.,step(.55,max(w.x,w.y)));','t*lerp(1.,.42,smoothstep(.2,.6,max(fwidth(lp.x/3.),fwidth(lp.y/10.))))'),('M_ED_Tel','float2 q=float2(lp.x+lp.y,lp.z);float2 u=float2(q.x+q.y,q.x-q.y)/5.;float2 g=abs(frac(u)-.5)*2.;float2 w=fwidth(u);return lerp(step(.87,max(g.x,g.y)),step(.5,frac(52.98*frac(dot(Parameters.SvPosition.xy,float2(.0671,.00584))))+.25)*0.+.0,step(.6,max(w.x,w.y)));','t*.6')):
         m=Mat_(ad,'Materials',two_sided=True,blend_mode=BM.BLEND_MASKED);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS')
-        k=m.h(KP('90.',rk),lp=lp,nw=nw,Y=m.n('TextureObject',texture=T['galvanizC'],sampler_type=SLC));m.cik(k,'MP_BASE_COLOR');m.cik(m.n('Constant',r=.5),'MP_METALLIC');m.cik(m.n('Constant',r=.5),'MP_ROUGHNESS');m.cik(m.h(mk,M1,lp=lp),'MP_OPACITY_MASK')
+        k=m.h(KP('46.',rk),lp=lp,nw=nw,Y=m.n('TextureObject',texture=T['galvanizC'],sampler_type=SLC));m.cik(k,'MP_BASE_COLOR');m.cik(m.n('Constant',r=.5),'MP_METALLIC');m.cik(m.n('Constant',r=.5),'MP_ROUGHNESS');m.cik(m.h(mk,M1,lp=lp),'MP_OPACITY_MASK')
         m.cik(m.h(H['ISK']+HAVA_+H['SAF'](acik=1)+'return ((c*am+isl)*T+pus*(1.-T)*.92)*Nit.x;',c=k,wp=wp,cam=cam,nw=nw,mp=H['ISM']),'MP_EMISSIVE_COLOR');m.bit()
     # tavan teli yataydır: aynı örgü, xy düzleminde
     m=Mat_('M_ED_TelTavan','Materials',two_sided=True,blend_mode=BM.BLEND_MASKED);lp=m.n('LocalPosition');m.cik(m.n('Constant3Vector',constant=unreal.LinearColor(.12,.12,.12,1)),'MP_BASE_COLOR');m.cik(m.h('float2 g=abs(frac(lp.xy/9.)-.5)*2.;return step(.93,max(g.x,g.y));',M1,lp=lp),'MP_OPACITY_MASK');m.bit()
     yuzey_doku('eski_boya',1024);AKT='float ak=q.n(float3(dot(lp.xy,float2(.11,.13)),lp.z*.005,3.));float ku=q.b(lp*.01);'
     dunya2('M_ED_OdaDis',KP('140.','t*float3(1.,.96,.88)*lerp(1.,.55,smoothstep(.55,.82,ak)*.7)*(.72+.45*ku)',AKT),T['eski_boyaC'],0.,'.6')
     for ad_,rk_,me_ in(('M_ED_Gri','t*(.70+.45*ku)*lerp(1.,.6,smoothstep(.6,.85,ak)*.6)',.45),):
-        dunya2('M_ED_GriYakin',KP('95.',rk_,AKT),T['galvanizC'],me_,'.5')
+        dunya2('M_ED_GriYakin',KP('52.',rk_,AKT),T['galvanizC'],me_,'.5')
     # izler: beyaz zeminli resim, altındaki yüzeyi çarpar
     m=Mat_('M_ED_Iz','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=BM.BLEND_MODULATE);uv=m.n('TextureCoordinate')
     m.cik(m.h('float3 t=Y.Sample(View.MaterialTextureBilinearClampedSampler,uv).rgb;return lerp(t,1.,smoothstep(.90,.985,min(t.r,min(t.g,t.b))));',uv=uv,Y=m.n('TextureObject',texture=T['kule_izleri'],sampler_type=SLC)),'MP_EMISSIVE_COLOR');m.bit()

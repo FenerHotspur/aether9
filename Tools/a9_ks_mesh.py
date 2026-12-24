@@ -161,7 +161,7 @@ r.kutu(((R0+R1)/2,0,-.02),(R1-R0,YA*2,.04),'ED_Doseme');r.yuz([(R0,-YA,YU),(R0,Y
 r.yuz([(R0-.09,-YA-.09,YU+.1),(R1+.09,-YA-.09,YU+.1),(R1+.09,YA+.09,YU+.1),(R0-.09,YA+.09,YU+.1)],'ED_Beyaz');[r.kutu(((R0+R1)/2,q,YU+.06),(R1-R0+.2,.06,.14),'ED_Beyaz') for q in(-YA-.08,YA+.08)];[r.kutu((q,0,YU+.06),(.06,YA*2+.2,.14),'ED_Beyaz') for q in(R0-.08,R1+.08)];r.kutu(((R0+R1)/2,0,-.12),(R1-R0+.2,YA*2+.2,.16),'ED_Kule')
 TA,TB=SH-.66,SH+.66                                                    # kapsüle açılan ağız
 def duvar(a,b,z0,z1,n,ic):                                              # iki yüzlü ince duvar
-    r.yuz([(a[0],a[1],z0),(b[0],b[1],z0),(b[0],b[1],z1),(a[0],a[1],z1)],n);d=Vector((b[1]-a[1],a[0]-b[0],0)).normalized()*.09;r.yuz([(b[0]+d.x,b[1]+d.y,z0),(a[0]+d.x,a[1]+d.y,z0),(a[0]+d.x,a[1]+d.y,z1),(b[0]+d.x,b[1]+d.y,z1)],'ED_Beyaz')
+    r.yuz([(a[0],a[1],z0),(b[0],b[1],z0),(b[0],b[1],z1),(a[0],a[1],z1)],n);d=Vector((b[1]-a[1],a[0]-b[0],0)).normalized()*.09;mo=Vector((a[0]+b[0],a[1]+b[1],0))/2-Vector(((R0+R1)/2,0,0));d=d if d.dot(mo)>0 else -d;r.yuz([(b[0]+d.x,b[1]+d.y,z0),(a[0]+d.x,a[1]+d.y,z0),(a[0]+d.x,a[1]+d.y,z1),(b[0]+d.x,b[1]+d.y,z1)],'ED_Beyaz')
 yk=kap*YA
 for a,b in(((R0,-yk),(R1,-yk)),): duvar(a,b,0,YU,'ED_Kapitone',1)
 duvar((R0,yk),(TA,yk),0,YU,'ED_Kapitone',1);duvar((TB,yk),(R1,yk),0,YU,'ED_Kapitone',1);duvar((TA,yk),(TB,yk),0,.46,'ED_Panel',1);duvar((TA,yk),(TB,yk),1.78,YU,'ED_Panel',1)

@@ -311,7 +311,7 @@ void AA9ExpeditionController::BuildSite()
 	Put(TEXT("Zemin"), 0, 0, 0, 0, false);
 	Put(TEXT("Kule"), 0, 0, 12);
 	// Kol kapsül kapağının hizasındadır (önceden 6,4 m yukarıda, kaçış kulesinin yanında duruyordu).
-	const FVector Hinge(0.245 * 5600.0, -0.12 * 5600.0, 12380.0);
+	const FVector Hinge(0.245 * 5600.0, 0.12 * 5600.0, 12380.0);      // Y: modelin sağ elli çerçevesi Unreal'de aynalanır
 	auto Near = [this](const TCHAR* N, USceneComponent* To, const FVector& At) -> UStaticMeshComponent*
 	{
 		const FString Path = FString(EdMesh) + TEXT("SM_KS_") + N;
@@ -320,7 +320,7 @@ void AA9ExpeditionController::BuildSite()
 	Arm = Near(TEXT("KolDis"), Site, Hinge);
 	if (!Arm) { Arm = Put(TEXT("Kol"), Hinge.X * 0.01, Hinge.Y * 0.01, Hinge.Z * 0.01); }
 	WalkParts[0] = Near(TEXT("Rampa"), Site, FVector::ZeroVector);
-	WalkParts[1] = Near(TEXT("Kabin"), Site, FVector(1350.0, -1220.0, 2850.0));
+	WalkParts[1] = Near(TEXT("Kabin"), Site, FVector(1350.0, 1220.0, 2850.0));
 	WalkParts[2] = Near(TEXT("Kol"), Arm, FVector::ZeroVector);
 	Put(TEXT("Montaj"), -5400, 330, 0, 90, false);
 	Put(TEXT("Kontrol"), -5150, -260, 0, 0, false);
@@ -486,7 +486,7 @@ void AA9ExpeditionController::TickScene(float Dt)
 		Stack->SetWorldRotation(PhaseTime < 0.1f ? Want : FQuat::Slerp(Stack->GetComponentQuat(), Want, 1.f - FMath::Exp(-Dt * 5.f)));
 		const bool bRocket = OnRocket(Phase);
 		Stack->SetWorldLocation(bRocket ? Stage + FVector(0, 0, PivotM * 100.0) : Stage);
-		if (Arm) { Arm->SetRelativeRotation(FRotator(0.0, ArmAngle, 0.0)); }
+		if (Arm) { Arm->SetRelativeRotation(FRotator(0.0, -ArmAngle, 0.0)); }
 
 		const double AltCm = Phase <= EA9ExPhase::Ascent ? FMath::Max(Sim.EarthAltitude(), 0.0) * 100.0 : 1.0e9;
 		if (Phase >= EA9ExPhase::Ascent && OnRocket(Phase)) { RangeM += (Sim.EarthOrbit().HorizontalSpeed - 408.0) * Dt * Warp; }
@@ -506,7 +506,7 @@ void AA9ExpeditionController::TickScene(float Dt)
 			Flame->SetRelativeLocation(FVector(0, 0, (-PivotM - 1.0) * 100.0));
 			Flame->SetRelativeScale3D(FVector(1.0 + 2.2 * Thin, 1.0 + 2.2 * Thin, (0.35 + 0.65 * Power) * Flick * (1.0 + 0.5 * Thin)));
 			FlameMID->SetScalarParameterValue(TEXT("Saat"), Clock);
-			FlameMID->SetScalarParameterValue(TEXT("Guc"), Power * FMath::Lerp(1.35f, 0.10f, static_cast<float>(Thin)));
+			FlameMID->SetScalarParameterValue(TEXT("Guc"), Power * FMath::Lerp(0.34f, 0.10f, static_cast<float>(Thin)));
 		}
 		else
 		{
@@ -828,7 +828,7 @@ void AA9ExpeditionController::TickSmoke(float Dt)
 			const double A = FMath::FRand() * UE_TWO_PI;
 			Puff(Base + FVector(FMath::Cos(A) * 1150.0, FMath::Sin(A) * 1150.0, 60.0), FVector(FMath::Cos(A) * 150.0 + 60.0, FMath::Sin(A) * 150.0 + 40.0, -34.0), 9.f, 260.f, 820.f, 0.26f, 0.f, true, 3.f);
 		}
-		else { Puff(Base + W * 100.0 + Outward * 90.0, Outward * (210.0 + 120.0 * FMath::FRand()) + FVector(50.0, 35.0, -190.0 - 90.0 * FMath::FRand()), 5.5f, 70.f, 560.f, 0.46f, 0.f, true, 1.f); }
+		else { Puff(Base + W * 100.0 + Outward * 90.0, Outward * (210.0 + 120.0 * FMath::FRand()) + FVector(50.0, 35.0, -190.0 - 90.0 * FMath::FRand()), 6.5f, 90.f, 780.f, 0.60f, 0.f, true, 1.f); }
 		if (T > -8.f) { for (int32 i = 0; i < 3; ++i) { const double B = FMath::FRand() * UE_TWO_PI; Puff(Base + FVector(FMath::Cos(B) * 900.0, FMath::Sin(B) * 900.0, -300.0), FVector(FMath::Cos(B) * 700.0, FMath::Sin(B) * 700.0, 250.0), 2.6f, 260.f, 1100.f, 0.55f, 0.f, true, 3.f); } }
 	}
 	else if (T >= -3.f && T < 7.f && PuffClock > 0.085f)
@@ -925,7 +925,7 @@ void AA9ExpeditionController::TickCamera(float Dt)
 	switch (Shot)
 	{
 	case 0: Pos = S0 + FVector(23000.0 - ShotTime * 90.0, -17500.0, 1500.0); Look = S0 + FVector(0, 0, 8200.0); Fov = 48.f; break;                                       // geniş, alçak
-	case 1: Pos = S0 + FVector(-2900.0, -5600.0 + ShotTime * 40.0, 13300.0); Look = S0 + FVector(150.0, 0.0, 12350.0); Fov = 42.f; break;                                // erişim kolu
+	case 1: Pos = S0 + FVector(-2900.0, 5600.0 - ShotTime * 40.0, 13300.0); Look = S0 + FVector(150.0, 0.0, 12350.0); Fov = 42.f; break;                                // erişim kolu
 	case 2: Pos = S0 + FVector(-29500.0, 11800.0 - ShotTime * 60.0, 420.0); Look = S0 + FVector(-6000.0, 3000.0, 5200.0); Fov = 38.f; break;                              // yer araçları, arkada roket
 	case 3: Pos = S0 + FVector(9500.0, -7600.0, 3300.0); Look = S0 + FVector(0, 0, 3600.0); Fov = 56.f; Shake = 0.9f * static_cast<float>(Sim.Throttle); break;           // ateşleme
 	case 4: Pos = S0 + FVector(40500.0, -30500.0, 500.0); Look = Mid; Fov = FMath::Lerp(40.f, 22.f, FMath::Clamp(ShotTime / 11.f, 0.f, 1.f)); Shake = 0.35f; break;      // sahadan izleme
@@ -1159,8 +1159,8 @@ void AA9ExpeditionController::TickCards()
 	};
 	const FVector Tail = Stack->GetComponentLocation() - Up * PivotM * 100.0;
 	const bool bFirst = bCinematic && Phase <= EA9ExPhase::Ascent && Sim.Stage == 0;
-	const double Thin = FMath::Clamp(Alt / 45000.0, 0.0, 1.0), Length = (70.0 + 60.0 * Thin) * (0.3 + 0.7 * P), Wide = 23.0 + 60.0 * Thin;
-	Lay(0, bFirst && P > 0.05f, Tail - Up * (Length * 50.0 + 60.0), Wide, Length, P * FMath::Lerp(1.55f, 0.10f, static_cast<float>(Thin)));
+	const double Thin = FMath::Clamp(Alt / 45000.0, 0.0, 1.0), Length = (120.0 + 60.0 * Thin) * (0.3 + 0.7 * P), Wide = 30.0 + 60.0 * Thin;
+	Lay(0, bFirst && P > 0.05f, Tail - Up * (Length * 50.0 + 60.0), Wide, Length, P * FMath::Lerp(0.95f, 0.12f, static_cast<float>(Thin)));
 	// Ses hızı geçişi: genişleyen havada su buharı yoğuşur, omuzda bir an koni belirir.
 	const double Speed = FMath::Sqrt(FMath::Square(O.HorizontalSpeed - 408.0) + FMath::Square(O.VerticalSpeed)), Mach = Speed / FMath::Max(340.0 - 0.0041 * Alt, 295.0);
 	const float Cone = static_cast<float>(FMath::Exp(-FMath::Square((Mach - 1.0) / 0.075)) * FMath::Clamp((12000.0 - Alt) / 3000.0, 0.0, 1.0));
