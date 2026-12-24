@@ -25,7 +25,7 @@ Run by `A9Auto::Scenarios` in the self-test. The player gives no command; the nu
 | F | Transport | 136 loads from the pit to the plant |
 | G | Growing base | ten buildings after 32 days and 7 cargo flights |
 
-In-game result: @OTON@
+In-game result, 24 December 17:05, Unreal editor run of the game on the RX 560X laptop (not the packaged demo): 174 checks passed, 0 failed. Scenarios A to G all pass there: A 230 t and 4,604 kg of water, B 342 jobs with food for 40 days left, C one breakdown repaired, D 81 jobs, E 378 hours of storm with nobody outside, F 136 loads, G ten buildings in 32 days with 7 flights. Seen in pictures of the same run: the lunar excavator, the Mars excavator at its heap, the hauler and the mission control board. The numbers of B and D differ from the container build (341 and 128 jobs) because the game run carries its own record.
 
 ## Two faults the tests found
 - The game stopped with an error when the robots began to work before their models existed (carrier task in the same frame).
