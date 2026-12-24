@@ -204,6 +204,7 @@ void AA9ItvOrbit::TickFire(float Dt)
 		const FRotator Look = Eye->GetActorRotation();
 		Bottle->SetWorldTransform(FTransform(Look + FRotator(0.0, SprayLeft > 0.f ? 176.0 : 168.0, 6.0), Cam + Look.RotateVector(FVector(46.0, 25.0, -62.0)), FVector(0.86)));
 	}
+	else if (CrewFights) { Bottle->SetWorldTransform(CrewBottle); }      // mühendis kendisi aldı
 	else { Bottle->SetRelativeTransform(FTransform(FRotator(0.0, 90.0, 0.0), BottleAt - FVector(0, 0, 30.0) + FVector(RoomAt, 0, 0))); }
 	if (FitLeft > 0.f)
 	{

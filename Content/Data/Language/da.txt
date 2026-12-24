@@ -126,6 +126,7 @@ That is not one of ours, nine. Krasnograd never told anyone about it.	Det er ikk
 Thank you, nine. The laser station already sees a stronger return.	Tak, ni. Laserstationen ser allerede et stærkere ekko.
 Three years of tape. The geologists here are cheering, nine.	Tre års bånd. Geologerne jubler her, ni.
 Poor Scout one. Bring the recorder home, nine.	Stakkels Scout Et. Tag optageren med hjem, ni.
+So that is where they left it. They walked for two hours, nine. Both of them made it.	Så det var dér, de efterlod den. De gik i to timer, ni. De klarede den begge to.
 We read you, nine. A few people in this room built that lander.	Vi hører dig, ni. Nogle i dette rum byggede det fartøj.
 Aether 9, Houston. We've lost your data. Nine, please respond.	Aether 9, Houston. Vi har mistet jeres data. Ni, svar venligst.
 CREW	besætning
@@ -3518,6 +3519,7 @@ The extinguisher hangs between the windows	Brandslukkeren hænger mellem vinduer
 Fit a spare fan at the life support rack	Monter en reserveventilator i livsstøttereolen
 ITV-01: a fan bearing in the life support rack is stuck. The motor is too hot	ITV-01: et ventilatorleje i livsstøttereolen sidder fast. Motoren er for varm
 ITV-01: the crew put out the fire. One spare part was lost	ITV-01: besætningen slukkede ilden. En reservedel gik tabt
+E: Read the last page of the log	E: Læs logbogens sidste side
 NOW	nu
 BEFORE	FØR
 NOTE	NOTE

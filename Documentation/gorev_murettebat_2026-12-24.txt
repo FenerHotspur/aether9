@@ -1,0 +1,128 @@
+AETHER9 — LIVING CREW & AUTONOMOUS ACTIVITY SYSTEM
+
+Upgrade the entire crew AI and animation system. The crew must NEVER look like static NPCs standing around waiting for the player.
+
+CORE PRINCIPLE: THE SPACESHIP MUST FEEL ALIVE.
+
+Every crew member must have a meaningful activity, daily routine, personal responsibilities and believable movement throughout the spacecraft.
+
+1. Continuous Autonomous Activities
+
+Crew members should constantly perform appropriate activities:
+
+- Walking between ship compartments.
+- Operating control panels.
+- Monitoring flight instruments.
+- Typing on computer terminals.
+- Reading mission reports.
+- Repairing equipment.
+- Inspecting cables and machinery.
+- Carrying tools and equipment.
+- Checking storage compartments.
+- Preparing meals.
+- Drinking coffee or water.
+- Cleaning workstations.
+- Exercising.
+- Stretching and resting.
+- Reading books and technical manuals.
+- Communicating with other crew members.
+- Conducting scientific experiments.
+- Reviewing holographic displays.
+- Looking through observation windows.
+- Sleeping during assigned rest periods.
+
+2. Intelligent Crew Behaviour
+
+- Each crew member must have a unique occupation.
+- Assign activities according to their professional expertise.
+- Create individual schedules and shift rotations.
+- Crew members should independently decide what task to perform next.
+- They should react to mission events and changing ship conditions.
+- Avoid repetitive animation loops.
+- Avoid unnecessary wandering.
+- Allow interruptions when important events occur.
+- Give crew members personal habits and individual behaviour.
+
+3. Realistic Interactions
+
+- Crew members should approach workstations before interacting.
+- Use their hands when operating equipment.
+- Sit when using seated workstations.
+- Stand up naturally when finished.
+- Walk to appropriate locations before starting activities.
+- Exchange information with colleagues.
+- Maintain believable personal space.
+- Use natural body language and eye contact.
+- Include contextual facial expressions.
+
+4. Dynamic Ship Environment
+
+The spacecraft should continuously operate in the background.
+
+- Control room remains active.
+- Engineers perform maintenance.
+- Scientists conduct experiments.
+- Medical personnel monitor crew health.
+- Pilots monitor navigation and flight systems.
+- Communications officers handle incoming transmissions.
+- Crew members move naturally between departments.
+
+5. Emergency Behaviour
+
+During emergencies:
+
+- Crew immediately abandon irrelevant activities.
+- Engineers respond to technical failures.
+- Medical personnel assist injured crew.
+- Pilots return to flight stations.
+- Crew follow emergency procedures.
+- Characters communicate and coordinate.
+- After the emergency, normal routines gradually resume.
+
+6. Animation Quality
+
+- Natural walking and turning.
+- Proper foot placement.
+- No sliding feet.
+- No frozen poses.
+- No teleportation.
+- Smooth sitting and standing transitions.
+- Natural hand interactions.
+- Subtle idle animations.
+- Breathing, blinking and head movement.
+- Context-aware facial expressions.
+
+Use existing MetaHuman characters and available Unreal Engine animation systems wherever appropriate.
+
+7. Technical Implementation
+
+- Build a scalable autonomous crew behaviour system.
+- Use AI State Trees or Behaviour Trees where appropriate.
+- Use Smart Objects for interactive workstations.
+- Use animation montages and motion matching where supported.
+- Implement activity selection, task priorities and interruption handling.
+- Use efficient AI updates and animation LOD.
+- Ensure compatibility with the existing Aether9 architecture.
+
+8. PERFORMANCE & QUALITY CONTROL
+
+Target hardware: AMD RX 560X 4GB and Xbox Series S.
+
+- Avoid unnecessary CPU and GPU overhead.
+- Limit expensive AI updates for distant crew.
+- Use animation LOD and efficient navigation.
+- Avoid introducing unnecessary plugins or paid dependencies.
+- Test crew behaviour in every major ship compartment.
+- Verify that characters do not get stuck, overlap or walk through objects.
+
+FINAL REQUIREMENT
+
+Do not simply add more idle animations.
+
+Create a genuinely living spacecraft where every crew member has a purpose, responsibilities, routines and believable interactions.
+
+The player should be able to walk through the spacecraft at any moment and discover crew members independently working, communicating, maintaining equipment, conducting research or relaxing.
+
+The ship must feel operational even when the player does absolutely nothing.
+
+First audit the existing implementation. Preserve the current UI, art direction, MetaHuman characters and working gameplay systems. Implement, test and optimize the complete system without breaking existing functionality.

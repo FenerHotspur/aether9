@@ -10,6 +10,21 @@
 class UPoseableMeshComponent;
 class UMaterialInstanceDynamic;
 
+/** Bedenin o anki işi. El hedefleri odanın ekseninde (cm); 0 sol, 1 sağ. Bütün değerler yumuşatılarak uygulanır. */
+struct FA9BodyAct
+{
+	FVector Hand[2] = { FVector::ZeroVector, FVector::ZeroVector };
+	float Use[2] = { 0.f, 0.f };
+	float Curl[2] = { 0.25f, 0.25f };       // parmaklar: 0 açık, 1 kavramış
+	float Sit = 0.f;
+	float Long = 0.f;                        // bacaklar uzanır: uçarken ve yatarken
+	float Bend = 0.f;                        // öne eğilme, derece
+	float Still = 0.f;                       // 1: bağlı ya da tutunuyor, süzülmez
+	float Smile = 0.f;
+	float Brow = 0.f;                        // artı: kalkık, eksi: çatık
+	bool bShut = false;
+};
+
 UCLASS()
 class AETHER9_API AA9CrewBody : public AActor
 {
@@ -23,7 +38,12 @@ public:
 	int32 Who() const { return Person; }
 	/** Yer: gövdenin kalçası, odanın ekseninde. Bakış: dünya noktası. Söz: ağız açıklığı ve yayılması, 0-1. */
 	void Place(const FTransform& Room, const FVector& Pelvis, float FacingYaw);
-	void Step(float Dt, const FVector& LookAt, bool bTalking, const FVector2D& Mouth);
+	void Place(const FTransform& Room, const FVector& Pelvis, const FQuat& Turn);
+	void Step(float Dt, const FVector& LookAt, bool bTalking, const FVector2D& Mouth, const FA9BodyAct& Act = FA9BodyAct());
+	/** Avucun ortası, dünya. */
+	FVector Palm(int32 Side) const { return PalmAt[Side]; }
+	/** El ile hedefi arasında kalan en son uzaklık, cm (ölçüm). */
+	float Miss(int32 Side) const { return Missed[Side]; }
 	FString Report() const;
 
 private:
@@ -35,6 +55,11 @@ private:
 	TArray<FNode> Nodes;
 	TMap<FString, int32> Index;
 	FTransform Home;
+	FTransform RoomNow;
+	FA9BodyAct Now;
+	bool bFirst = true;
+	FVector PalmAt[2] = { FVector::ZeroVector, FVector::ZeroVector };
+	float Missed[2] = { 0.f, 0.f };
 	int32 Person = -1;
 	float Clock = 0.f, Seed = 0.f, BlinkIn = 2.f, Blink = 0.f, Talk = 0.f, GlanceIn = 1.f, Nod = 0.f;
 	FVector2D Lips = FVector2D::ZeroVector, HeadAim = FVector2D::ZeroVector, EyeAim = FVector2D::ZeroVector, Glance = FVector2D::ZeroVector;

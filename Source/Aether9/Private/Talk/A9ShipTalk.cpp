@@ -121,6 +121,8 @@ FA9ShipLife& A9ShipTalk::Life()
 	return F ? F->Life : Loose;
 }
 
+TSet<int32>& A9ShipTalk::Asleep() { static TSet<int32> S; return S; }
+
 TArray<A9ShipTalk::FPerson> A9ShipTalk::Aboard()
 {
 	TArray<FPerson> R;
@@ -150,9 +152,9 @@ TArray<A9ShipTalk::FPerson> A9ShipTalk::Aboard()
 	{
 		R.Reset();
 		// Sertifikalı ekip yoksa tersane ekibi: programın aday listesinden üç kişi (yüzleri olanlar). Solheim, Mensah ve Ferreyra üstedir.
-		R.Add({ 1, TEXT("Aktuna"), TEXT("E"), true, 1 });
-		R.Add({ 2, TEXT("Broadnax"), TEXT("DC"), false, 2 });
-		R.Add({ 3, TEXT("Wrzos"), TEXT("S"), true, 3 });
+		R.Add({ 1, TEXT("Aktuna"), TEXT("EO"), true, 1 });
+		R.Add({ 2, TEXT("Broadnax"), TEXT("CL"), false, 2 });
+		R.Add({ 3, TEXT("Wrzos"), TEXT("DS"), true, 3 });
 	}
 	return R;
 }
@@ -349,7 +351,7 @@ bool A9ShipTalk::SelfTest(FString& Out)
 	if (Names.Num() != All.Num()) { bOk = false; Bad += TEXT(" cift-ad"); }
 	// İki kadro: üç kişilik asıl ekip ve altı kişilik sertifikalı ekip. Yirmi günlük yaşam.
 	TArray<FPerson> Trio = { { 100, TEXT("Solheim"), TEXT("E"), true, 1 }, { 101, TEXT("Mensah"), TEXT("DC"), false, 4 }, { 102, TEXT("Ferreyra"), TEXT("S"), true, 6 } };
-	TArray<FPerson> Six = { { 21, TEXT("Thorley"), TEXT("C"), true, 21 }, { 0, TEXT("Rosendahl"), TEXT("L"), false, 0 }, { 1, TEXT("Aktuna"), TEXT("E"), true, 1 }, { 3, TEXT("Wrzos"), TEXT("D"), true, 3 }, { 5, TEXT("Taveira"), TEXT("S"), true, 5 }, { 6, TEXT("Dalgleish"), TEXT("O"), false, 6 } };
+	TArray<FPerson> Six = { { 21, TEXT("Thorley"), TEXT("C"), true, 21 }, { 0, TEXT("Rosendahl"), TEXT("L"), false, 0 }, { 1, TEXT("Aktuna"), TEXT("EO"), true, 1 }, { 3, TEXT("Wrzos"), TEXT("D"), true, 3 }, { 5, TEXT("Taveira"), TEXT("S"), true, 5 }, { 6, TEXT("Dalgleish"), TEXT("O"), false, 6 } };
 	static const TCHAR* const Places[] = { TEXT("deck"), TEXT("galley"), TEXT("gym"), TEXT("night") };
 	int32 Heard[2] = { 0, 0 }, Again = 0, Follow = 0, Quiet = 0;
 	for (int32 k = 0; k < 2; ++k)
@@ -612,6 +614,7 @@ void UA9ShipTalkSubsystem::Tick(float DeltaTime)
 		Gap -= Dt;
 		if (Gap > 0.f) { return; }
 		Crew = A9ShipTalk::Aboard();
+		Crew.RemoveAll([](const A9ShipTalk::FPerson& X) { return A9ShipTalk::Asleep().Contains(X.Id); });
 		const FA9CrewFile* F = A9Crew::File();
 		// Bazen konuşma yan odadadır: oyuncu yarısında içeri girer.
 		FString Room = Where;

@@ -68,12 +68,18 @@ bool AA9CrewBody::Init(int32 InPerson)
 
 void AA9CrewBody::Place(const FTransform& Room, const FVector& Pelvis, float FacingYaw)
 {
-	Home = FTransform(FRotator(0.0, FacingYaw - 90.0, 0.0), Pelvis) * Room;      // modelin önü +Y
+	Place(Room, Pelvis, FRotator(0.0, FacingYaw, 0.0).Quaternion());
+}
+
+void AA9CrewBody::Place(const FTransform& Room, const FVector& Pelvis, const FQuat& Turn)
+{
+	RoomNow = Room;
+	Home = FTransform(Turn * FRotator(0.0, -90.0, 0.0).Quaternion(), Pelvis) * Room;      // modelin önü +Y
 	const FVector U = Room.GetUnitAxis(EAxis::Z);
 	for (UMaterialInstanceDynamic* D : Skins) { D->SetVectorParameterValue(TEXT("Yuk"), FLinearColor(static_cast<float>(U.X), static_cast<float>(U.Y), static_cast<float>(U.Z), 0.f)); }
 }
 
-void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVector2D& Mouth)
+void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVector2D& Mouth, const FA9BodyAct& Act)
 {
 	if (Nodes.Num() == 0) { return; }
 	Clock += Dt;
@@ -81,11 +87,23 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	Talk = FMath::FInterpTo(Talk, bTalking ? 1.f : 0.f, Dt, 3.f);
 	Lips = FMath::Vector2DInterpTo(Lips, bTalking ? Mouth : FVector2D::ZeroVector, Dt, 22.f);
 
+	// ---- İş değişince el, bacak ve yüz birden sıçramaz.
+	const float Quick = bFirst ? 1.f : 1.f - FMath::Exp(-Dt * 3.2f), Swift = bFirst ? 1.f : 1.f - FMath::Exp(-Dt * 7.f);
+	for (int32 k = 0; k < 2; ++k)
+	{
+		if (Act.Use[k] > 0.01f) { Now.Hand[k] = Now.Use[k] < 0.03f ? Act.Hand[k] : FMath::Lerp(Now.Hand[k], Act.Hand[k], static_cast<double>(Swift)); }
+		Now.Use[k] = FMath::Lerp(Now.Use[k], Act.Use[k], Quick);
+		Now.Curl[k] = FMath::Lerp(Now.Curl[k], Act.Curl[k], Swift);
+	}
+	Now.Sit = FMath::Lerp(Now.Sit, Act.Sit, Quick); Now.Long = FMath::Lerp(Now.Long, Act.Long, Quick); Now.Bend = FMath::Lerp(Now.Bend, Act.Bend, Quick);
+	Now.Still = FMath::Lerp(Now.Still, Act.Still, Quick); Now.Smile = FMath::Lerp(Now.Smile, Act.Smile, Quick); Now.Brow = FMath::Lerp(Now.Brow, Act.Brow, Quick);
+	bFirst = false;
+
 	// ---- Gövde yerinde yavaşça süzülür: birkaç santimetre, birkaç derece.
 	const FVector Drift(Wave(T * 0.31, Seed) * 2.6, Wave(T * 0.27, Seed + 2.0) * 2.2, Wave(T * 0.36, Seed + 4.0) * 3.0);
 	const FRotator Lean(Wave(T * 0.23, Seed + 1.0) * 2.2, Wave(T * 0.19, Seed + 3.0) * 4.0, Wave(T * 0.21, Seed + 5.0) * 2.0);
 	const FVector PelvisRef = Nodes[Bone(TEXT("pelvis"))].Joint;
-	const FTransform World = FTransform(-PelvisRef) * FTransform(Lean, Drift) * Home;
+	const FTransform World = FTransform(-PelvisRef) * FTransform(Lean * (1.0 - 0.85 * Now.Still), Drift * (1.0 - 0.85 * Now.Still)) * Home;
 	SetActorTransform(World);
 
 	// ---- Bakış: önce göz, sonra baş. Arada kısa süre başka yere bakılır.
@@ -109,7 +127,7 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	BlinkIn -= Dt;
 	if (BlinkIn <= 0.f) { BlinkIn = FMath::FRandRange(2.f, 6.2f); Blink = 0.22f; }
 	Blink = FMath::Max(0.f, Blink - Dt);
-	const double Shut = Blink > 0.f ? FMath::Sin(UE_DOUBLE_PI * (1.0 - Blink / 0.22)) : 0.0;
+	const double Shut = Act.bShut ? 1.0 : Blink > 0.f ? FMath::Sin(UE_DOUBLE_PI * (1.0 - Blink / 0.22)) : 0.0;
 
 	// ---- Kemikler: ana kemikten uca doğru. Acc: dinlenme duruşundaki noktayı bugünkü yerine taşır.
 	const double Breath = FMath::Sin(T * 1.45 + Seed), Hand = Talk * Wave(T * 2.1, Seed + 1.3), Hand2 = Talk * Wave(T * 1.7, Seed + 4.2);
@@ -120,21 +138,73 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	TMap<int32, FVector> Point;      // kemiğin gideceği yön (model ekseni) ve uç kemiği
 	auto Dir = [&](const TCHAR* Name, const FVector& To) { const int32 I = Bone(Name); if (I >= 0) { Point.Add(I, To.GetSafeNormal()); } };
 	auto Turn = [&](const TCHAR* Name, const FQuat& Q) { const int32 I = Bone(Name); if (I >= 0) { Own[I] = Q; } };
-	Turn(TEXT("spine_01"), NodQ(4.0)); Turn(TEXT("spine_02"), NodQ(3.0)); Turn(TEXT("spine_03"), NodQ(3.0 + Breath * 0.5)); Turn(TEXT("spine_04"), NodQ(-1.0 - Breath * 1.1)); Turn(TEXT("spine_05"), NodQ(-1.0));
+	const double Fold = Now.Bend;
+	Turn(TEXT("spine_01"), NodQ(4.0 + Fold * 0.34)); Turn(TEXT("spine_02"), NodQ(3.0 + Fold * 0.33)); Turn(TEXT("spine_03"), NodQ(3.0 + Fold * 0.33 + Breath * 0.5)); Turn(TEXT("spine_04"), NodQ(-1.0 - Breath * 1.1)); Turn(TEXT("spine_05"), NodQ(-1.0));
 	const FQuat Look = TurnQ(HeadAim.X) * NodQ(HeadAim.Y + Nod - 6.0);
 	Turn(TEXT("neck_01"), FQuat::Slerp(FQuat::Identity, Look, 0.28)); Turn(TEXT("neck_02"), FQuat::Slerp(FQuat::Identity, Look, 0.22)); Turn(TEXT("head"), FQuat::Slerp(FQuat::Identity, Look, 0.50));
+	// Eklemin şimdiki yeri: üst kemiklerin dönüşü sırayla uygulanır.
+	auto Where = [&](int32 I) { FVector X = Nodes[I].Joint; for (int32 Q = Nodes[I].Parent; Q >= 0; Q = Nodes[Q].Parent) { X = Own[Q].RotateVector(X - Nodes[Q].Joint) + Nodes[Q].Joint; } return X; };
+	FVector PalmN[2] = { FVector::ZeroVector, FVector::ZeroVector };
 	for (const double S : { 1.0, -1.0 })
 	{
 		const FVector Side = Left * S;
 		const double H = S > 0.0 ? Hand : Hand2, W = Wave(T * 0.5, Seed + S * 2.0) * 0.05;
 		const TCHAR* L = S > 0.0 ? TEXT("_l") : TEXT("_r");
 		auto N = [L](const TCHAR* B) { return FString(B) + L; };
-		Dir(*N(TEXT("upperarm")), Side * 0.42 + Front * (0.46 + W + H * 0.10) - Up * (0.78 - H * 0.12));
-		Dir(*N(TEXT("lowerarm")), Side * (-0.20 + H * 0.16) + Front * 0.88 + Up * (0.22 + W + H * 0.30));
-		Dir(*N(TEXT("hand")), Side * -0.22 + Front * 0.95 + Up * (0.02 + H * 0.25));
-		Dir(*N(TEXT("thigh")), Side * 0.16 + Front * (0.62 + W) - Up * 0.78);
-		Dir(*N(TEXT("calf")), Side * 0.02 - Front * (0.52 - W) - Up * 0.85);
-		Dir(*N(TEXT("foot")), Side * 0.06 + Front * 0.45 - Up * 0.89);
+		FVector UpperTo = (Side * 0.42 + Front * (0.46 + W + H * 0.10) - Up * (0.78 - H * 0.12)).GetSafeNormal();
+		FVector LowerTo = (Side * (-0.20 + H * 0.16) + Front * 0.88 + Up * (0.22 + W + H * 0.30)).GetSafeNormal();
+		FVector HandTo = (Side * -0.22 + Front * 0.95 + Up * (0.02 + H * 0.25)).GetSafeNormal();
+		// El hedefe gider: iki kemikli çözüm, dirsek aşağı ve dışarı. Uzanamıyorsa kol o yöne açılır.
+		const int32 k = S > 0.0 ? 0 : 1, Ua = Bone(*N(TEXT("upperarm"))), La = Bone(*N(TEXT("lowerarm"))), Ha = Bone(*N(TEXT("hand"))), Mi = Bone(*N(TEXT("middle_01")));
+		if (Ua >= 0 && La >= 0 && Ha >= 0 && Mi >= 0 && Now.Use[k] > 0.02f)
+		{
+			const FVector Goal = World.InverseTransformPosition(RoomNow.TransformPosition(Now.Hand[k])), Sh = Where(Ua);
+			const double A = (Nodes[La].Joint - Nodes[Ua].Joint).Size(), B = (Nodes[Ha].Joint - Nodes[La].Joint).Size();
+			const FVector Reach = ((Goal - Sh).GetSafeNormal() * 0.75 + Front * 0.45).GetSafeNormal();
+			const FVector Wrist = Goal - Reach * ((Nodes[Mi].Joint - Nodes[Ha].Joint).Size() * 1.15);
+			const FVector To = Wrist - Sh;
+			const double Far = To.Size(), D = FMath::Clamp(Far, FMath::Abs(A - B) + 2.0, A + B - 0.6);
+			const FVector Line = To.GetSafeNormal(), Pole = Side * 0.55 - Up * 0.80 - Front * 0.12, Out = (Pole - Line * FVector::DotProduct(Pole, Line)).GetSafeNormal();
+			const double Ca = FMath::Clamp((A * A + D * D - B * B) / (2.0 * A * D), -1.0, 1.0);
+			const FVector ElbowDir = Line * Ca + Out * FMath::Sqrt(1.0 - Ca * Ca);
+			const double Mix = Now.Use[k];
+			UpperTo = FMath::Lerp(UpperTo, ElbowDir, Mix).GetSafeNormal();
+			LowerTo = FMath::Lerp(LowerTo, (Line * D - ElbowDir * A).GetSafeNormal(), Mix).GetSafeNormal();
+			HandTo = FMath::Lerp(HandTo, Reach, Mix).GetSafeNormal();
+			Missed[k] = static_cast<float>(FMath::Max(0.0, Far - D));
+		}
+		Dir(*N(TEXT("upperarm")), UpperTo);
+		Dir(*N(TEXT("lowerarm")), LowerTo);
+		Dir(*N(TEXT("hand")), HandTo);
+		FVector Thigh = (Side * 0.16 + Front * (0.62 + W) - Up * 0.78).GetSafeNormal(), Calf = (Side * 0.02 - Front * (0.52 - W) - Up * 0.85).GetSafeNormal(), Foot = (Side * 0.06 + Front * 0.45 - Up * 0.89).GetSafeNormal();
+		Thigh = FMath::Lerp(FMath::Lerp(Thigh, Side * 0.12 + Front * 0.99 + Up * 0.06, static_cast<double>(Now.Sit)), Side * (0.07 + W) + Front * 0.12 - Up * 0.99, static_cast<double>(Now.Long));
+		Calf = FMath::Lerp(FMath::Lerp(Calf, Front * 0.16 - Up * 0.98, static_cast<double>(Now.Sit)), Front * (-0.12 + W) - Up * 0.99, static_cast<double>(Now.Long));
+		Foot = FMath::Lerp(FMath::Lerp(Foot, Front * 0.94 - Up * 0.34, static_cast<double>(Now.Sit)), Front * 0.40 - Up * 0.91, static_cast<double>(Now.Long));
+		Dir(*N(TEXT("thigh")), Thigh);
+		Dir(*N(TEXT("calf")), Calf);
+		Dir(*N(TEXT("foot")), Foot);
+		// Parmaklar avuca doğru kapanır.
+		const int32 In = Bone(*N(TEXT("index_01"))), Pi = Bone(*N(TEXT("pinky_01")));
+		if (Ha >= 0 && In >= 0 && Pi >= 0)
+		{
+			FVector Pn = FVector::CrossProduct(Nodes[In].Joint - Nodes[Ha].Joint, Nodes[Pi].Joint - Nodes[Ha].Joint).GetSafeNormal();
+			if (FVector::DotProduct(Pn, -Side - Up) < 0.0) { Pn = -Pn; }
+			PalmN[k] = Pn;
+			int32 Fi = 0;
+			for (const TCHAR* F : { TEXT("index"), TEXT("middle"), TEXT("ring"), TEXT("pinky"), TEXT("thumb") })
+			{
+				for (int32 j = 1; j < 4; ++j)
+				{
+					const int32 I = Bone(*N(*FString::Printf(TEXT("%s_%02d"), F, j)));
+					const int32 Next = j < 3 ? Bone(*N(*FString::Printf(TEXT("%s_%02d"), F, j + 1))) : Bone(*N(*FString::Printf(TEXT("%s_%02d"), F, 2)));
+					if (I < 0 || Next < 0) { continue; }
+					const FVector Along = (j < 3 ? Nodes[Next].Joint - Nodes[I].Joint : Nodes[I].Joint - Nodes[Next].Joint).GetSafeNormal();
+					const double Deg = Now.Curl[k] * (Fi == 4 ? 24.0 : j == 1 ? 58.0 : j == 2 ? 78.0 : 46.0) * (1.0 + 0.08 * FMath::Sin(T * 0.7 + Fi * 1.3 + S)), R0 = FMath::DegreesToRadians(Deg);
+					Own[I] = Swing(Along, Along * FMath::Cos(R0) + Pn * FMath::Sin(R0));
+				}
+				++Fi;
+			}
+		}
 	}
 	const double Lid = Shut * 27.0 + FMath::Clamp(EyeAim.Y, -8.0, 14.0) * 0.55;
 	for (const TCHAR* E : { TEXT("L"), TEXT("R") })
@@ -164,22 +234,27 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	for (const double S : { 1.0, -1.0 })
 	{
 		const TCHAR* E = S > 0.0 ? TEXT("_L") : TEXT("_R");
-		if (const int32 I = Slide(*(FString(TEXT("Dudak")) + E)); I >= 0) { Move.Add(I, Left * S * (Lips.Y * 0.35 - Lips.X * 0.12) - Up * Lips.X * 0.38 + Up * Lips.Y * 0.10); }
-		if (const int32 I = Slide(*(FString(TEXT("Kas")) + E)); I >= 0) { Move.Add(I, Up * (Talk * 0.16 * FMath::Max(0.0, Wave(T * 1.1, Seed)) + Lips.X * 0.06 - Shut * 0.05)); }
-		if (const int32 I = Slide(*(FString(TEXT("Yanak")) + E)); I >= 0) { Move.Add(I, Up * (Lips.Y * 0.10 + Shut * 0.03)); }
+		if (const int32 I = Slide(*(FString(TEXT("Dudak")) + E)); I >= 0) { Move.Add(I, Left * S * (Lips.Y * 0.35 - Lips.X * 0.12) - Up * Lips.X * 0.38 + Up * Lips.Y * 0.10 + (Left * S * 0.20 + Up * 0.26) * Now.Smile); }
+		if (const int32 I = Slide(*(FString(TEXT("Kas")) + E)); I >= 0) { Move.Add(I, Up * (Talk * 0.16 * FMath::Max(0.0, Wave(T * 1.1, Seed)) + Lips.X * 0.06 - Shut * 0.05 + Now.Brow * 0.20)); }
+		if (const int32 I = Slide(*(FString(TEXT("Yanak")) + E)); I >= 0) { Move.Add(I, Up * (Lips.Y * 0.10 + Shut * 0.03 + Now.Smile * 0.14)); }
 	}
-	TArray<FTransform> Now;
-	Now.SetNum(Nodes.Num());
+	TArray<FTransform> Posed;
+	Posed.SetNum(Nodes.Num());
 	for (int32 i = 0; i < Nodes.Num(); ++i)
 	{
 		const FNode& N = Nodes[i];
 		const FVector* Shift = Move.Find(i);
 		const FTransform Mine(Own[i], N.Joint - Own[i].RotateVector(N.Joint) + (Shift ? *Shift : FVector::ZeroVector));
 		Acc[i] = N.Parent >= 0 ? Mine * Acc[N.Parent] : Mine;
-		Now[i] = N.Ref * Acc[i];
+		Posed[i] = N.Ref * Acc[i];
+	}
+	for (int32 k = 0; k < 2; ++k)
+	{
+		const int32 Ha = Bone(k == 0 ? TEXT("hand_l") : TEXT("hand_r")), Mi = Bone(k == 0 ? TEXT("middle_01_l") : TEXT("middle_01_r"));
+		if (Ha >= 0 && Mi >= 0) { PalmAt[k] = World.TransformPosition(FMath::Lerp(Posed[Ha].GetLocation(), Posed[Mi].GetLocation(), 0.85) + Acc[Ha].TransformVectorNoScale(PalmN[k]) * 3.6); }
 	}
 	if (Body->BoneSpaceTransforms.Num() != Nodes.Num()) { return; }
-	for (int32 i = 0; i < Nodes.Num(); ++i) { Body->BoneSpaceTransforms[i] = Nodes[i].Parent >= 0 ? Now[i].GetRelativeTransform(Now[Nodes[i].Parent]) : Now[i]; }
+	for (int32 i = 0; i < Nodes.Num(); ++i) { Body->BoneSpaceTransforms[i] = Nodes[i].Parent >= 0 ? Posed[i].GetRelativeTransform(Posed[Nodes[i].Parent]) : Posed[i]; }
 	Body->RefreshBoneTransforms();
 	Body->MarkRenderDynamicDataDirty();
 }

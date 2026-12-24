@@ -45,3 +45,4 @@ The extinguisher hangs between the windows|Brandslukkeren hænger mellem vinduer
 Fit a spare fan at the life support rack|Monter en reserveventilator i livsstøttereolen|Yaşam destek rafına yedek fan tak
 ITV-01: a fan bearing in the life support rack is stuck. The motor is too hot|ITV-01: et ventilatorleje i livsstøttereolen sidder fast. Motoren er for varm|ITV-01: yaşam destek rafında bir fan yatağı sıkıştı. Motor çok ısındı
 ITV-01: the crew put out the fire. One spare part was lost|ITV-01: besætningen slukkede ilden. En reservedel gik tabt|ITV-01: mürettebat alevi söndürdü. Bir yedek parça gitti
+E: Read the last page of the log|E: Læs logbogens sidste side|E: Kayıt defterinin son sayfasını oku

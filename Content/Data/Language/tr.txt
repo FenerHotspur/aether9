@@ -126,6 +126,7 @@ That is not one of ours, nine. Krasnograd never told anyone about it.	O bizim de
 Thank you, nine. The laser station already sees a stronger return.	Teşekkürler, dokuz. Lazer istasyonu şimdiden daha güçlü yansıma alıyor.
 Three years of tape. The geologists here are cheering, nine.	Üç yıllık bant. Buradaki jeologlar sevinç içinde, dokuz.
 Poor Scout one. Bring the recorder home, nine.	Zavallı Scout Bir. Kayıt cihazını eve getir, dokuz.
+So that is where they left it. They walked for two hours, nine. Both of them made it.	Demek orada bırakmışlar. İki saat yürüdüler, dokuz. İkisi de kurtuldu.
 We read you, nine. A few people in this room built that lander.	Seni duyuyoruz, dokuz. Bu odadaki birkaç kişi o aracı yaptı.
 Aether 9, Houston. We've lost your data. Nine, please respond.	Aether 9, Houston. Verinizi kaybettik. Dokuz, lütfen yanıt ver.
 CREW	mürettebat
@@ -3518,6 +3519,7 @@ The extinguisher hangs between the windows	Yangın tüpü pencerelerin arasında
 Fit a spare fan at the life support rack	Yaşam destek rafına yedek fan tak
 ITV-01: a fan bearing in the life support rack is stuck. The motor is too hot	ITV-01: yaşam destek rafında bir fan yatağı sıkıştı. Motor çok ısındı
 ITV-01: the crew put out the fire. One spare part was lost	ITV-01: mürettebat alevi söndürdü. Bir yedek parça gitti
+E: Read the last page of the log	E: Kayıt defterinin son sayfasını oku
 NOW	şimdi
 BEFORE	ÖNCEKİLER
 NOTE	NOT

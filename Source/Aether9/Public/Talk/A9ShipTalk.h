@@ -41,6 +41,8 @@ namespace A9ShipTalk
 	AETHER9_API float Bond(const FA9ShipLife& Life, int32 A, int32 B);     // -1 oyuncu
 	AETHER9_API FString Fill(const FString& Text, const FPick& P, const TArray<FPerson>& Crew, int32 Language);
 	AETHER9_API FA9ShipLife& Life();
+	/** Uyuyanlar konuşmaya katılmaz (A9ItvLife). */
+	AETHER9_API TSet<int32>& Asleep();
 	AETHER9_API bool SelfTest(FString& Out);
 }
 

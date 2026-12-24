@@ -49,6 +49,34 @@ private:
 	bool Talking() const;
 	void Bodies(float Dt);
 	UPROPERTY(Transient) TArray<TObjectPtr<class AA9CrewBody>> People;
+	// ---- ekibin günü: iş seçimi, yol, eller (A9ItvLife.cpp) ----
+	struct FMind
+	{
+		int32 Id = -1, Deed = -1, Clips = 0, Frames = 0;
+		FString Posts;
+		FVector P = FVector::ZeroVector, V = FVector::ZeroVector, Goal = FVector::ZeroVector;
+		FQuat Q = FQuat::Identity;
+		TArray<FVector> Path;
+		TMap<int32, double> Last;
+		float Left = 0.f, Since = 0.f, Stuck = 0.f, Beat = 0.f, Owed = 0.f, Hush = 0.f, Met = 0.f, Miss = 0.f;
+		bool bThere = true, bLeapt = true;
+	};
+	TArray<FMind> Minds;
+	void WakeCrew();
+	int32 ChooseDeed(int32 K) const;
+	void GiveDeed(int32 K, int32 Deed, bool bAtOnce);
+	void Route(FMind& M, const FVector& To, bool bSeat) const;
+	bool Unseen(const FVector& P) const;
+	double ShipHour() const;
+	UStaticMeshComponent* Prop(int32 K, const TCHAR* Name);
+	FString LifeText() const;
+	void TestDeed(int32 K, const FString& Id, bool bAtOnce);
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Props;
+	TArray<FString> PropName;
+	FTransform CrewBottle;
+	bool CrewFights = false;
+	double LifeClock = 0.0;
+	float Closest = 9999.f;
 	static constexpr double GymDoor = -585.0;      // yemek odasının arka duvarı: AIRLOCK / HATCH 03, cm
 	/** Mürettebat bölümünün ortası; kapının arkası. Spor odası onun arka ucundadır. */
 	static constexpr double QuartersX = -980.0;
