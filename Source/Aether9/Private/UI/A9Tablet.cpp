@@ -134,17 +134,18 @@ int32 UA9TabletWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 	// Yedi parçalı haneler; sönük parçalar camda hayal gibi görünür.
 	auto Digits = [&](const FString& N, int32 Count, double X, double Yy, double Hh)
 	{
-		const double Dw = Hh * 0.52, Sl = Hh * 0.05, Th = Hh * 0.115;
+		const double Dw = Hh * 0.50, Th = FMath::Max(2.0, FMath::RoundToDouble(Hh * 0.12)), Gp = Th * 0.35;
 		for (int32 i = 0; i < Count; ++i)
 		{
 			const int32 At = N.Len() - Count + i, M = At >= 0 ? Segments(N[At]) : 0;
-			const double Dx = X + i * Dw * 1.42;
-			auto V = [&](double U, double Q) { return FVector2D(Dx + U * Dw + (1.0 - Q) * Sl, Yy + Q * Hh); };
-			const FVector2D A[7][2] = { { V(.14, 0), V(.86, 0) }, { V(1, .07), V(1, .43) }, { V(1, .57), V(1, .93) }, { V(.14, 1), V(.86, 1) }, { V(0, .57), V(0, .93) }, { V(0, .07), V(0, .43) }, { V(.14, .5), V(.86, .5) } };
+			const double Dx = FMath::RoundToDouble(X + i * Dw * 1.42), Dy = FMath::RoundToDouble(Yy), Hv = Hh * 0.5 - Th * 0.5 - Gp * 2.0;
+			// x, y, en, boy: üst, sağ üst, sağ alt, alt, sol alt, sol üst, orta.
+			const double A[7][4] = { { Th * .6, 0, Dw - Th * 1.2, Th }, { Dw - Th, Th * .5 + Gp, Th, Hv }, { Dw - Th, Hh * .5 + Gp, Th, Hv }, { Th * .6, Hh - Th, Dw - Th * 1.2, Th }, { 0, Hh * .5 + Gp, Th, Hv }, { 0, Th * .5 + Gp, Th, Hv }, { Th * .6, (Hh - Th) * .5, Dw - Th * 1.2, Th } };
 			for (int32 q = 0; q < 7; ++q)
 			{
 				const bool bLit = (M >> q) & 1;
-				P.Line({ A[q][0], A[q][1] }, bLit ? Ink : FLinearColor(0.012f, 0.016f, 0.014f, 0.055f), Th / K);
+				if (bLit) { P.Box(Dx + A[q][0] + 1.6 * Kt, Dy + A[q][1] + 2.0 * Kt, A[q][2], A[q][3], FLinearColor(0.012f, 0.016f, 0.014f, 0.13f)); }
+				P.Box(Dx + A[q][0], Dy + A[q][1], A[q][2], A[q][3], bLit ? Ink : FLinearColor(0.012f, 0.016f, 0.014f, 0.055f), 1);
 			}
 		}
 	};
@@ -178,6 +179,7 @@ int32 UA9TabletWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 	auto Para = [&](const FString& Raw, const FSlateFontInfo& F, const FLinearColor& C, double Step, double Indent, int32 Max)
 	{
 		int32 N = 0;
+		Step = FMath::Max(Step, P.Size(TEXT("Ag"), F).Y * 0.92);
 		for (const FString& Row : P.Wrap(Raw, F, Tr_ - Tl - Indent)) { if (N++ >= Max || Y + Step > Bot) { break; } P.Text(Row, F, Tl + Indent, Y, C, 0.0, false); Y += Step; }
 	};
 	auto Head = [&](const TCHAR* N) { P.Text(Tr(N), Px(13.0), Tl, Y, Soft, 0.0, false); Y += 22.0 * Kt; };
@@ -479,6 +481,7 @@ void UA9TabletSubsystem::Tick(float)
 	const UA9PhotoSubsystem* Photo = W->GetSubsystem<UA9PhotoSubsystem>();
 	const bool bFree = Menu && Menu->IsSessionActive() && !Menu->IsMenuOpen() && !(Radio && Radio->IsPanelOpen()) && !(Photo && Photo->IsActive()) && !A9Ops::bKeyboardBusy;
 	if (IsOpen() && (!Menu || Menu->IsMenuOpen())) { bClosing = true; Held->RemoveFromParent(); }
+	if (bFree && !Held) { Held = Make(true); }   // dokular ilk açılışta hazır olsun
 	if (bFree && !IsOpen())
 	{
 		// Kısa View; uzun basış radyodur. RB basılıyken kısa View bilgisayarın okuma sayfasını çevirir (A9PadSync).

@@ -42,7 +42,7 @@ public:
 	void Rattle(float Power);
 
 private:
-	struct FLoose { TObjectPtr<UStaticMeshComponent> C; FVector Home; uint8 Kind = 0; float Quiet = 0.f; float Still = 0.f; };
+	struct FLoose { TObjectPtr<UStaticMeshComponent> C; FVector Home; uint8 Kind = 0; float Quiet = 0.f; float Still = 0.f; double Yaw = 0.0; };
 	void BuildProps();
 	void TickProps(float Dt);
 	int32 Aim() const;

@@ -34,8 +34,8 @@ def _():
     zr+='float3 cu=float3(floor(m/.09),sd);float cr=frac(sin(dot(cu,float3(12.9,78.2,37.7)))*43758.5);float2 cp=(frac(m/.09)-.5)*.09;float cy=length(cp);float cuk=step(.945,cr);float rad=.003+.010*frac(cr*57.);'
     zm='float al=step(.86,s1)*(1.-ort);'                                                             # her yedi levhadan biri boyasız alaşım
     renk=zr+zm+'float3 c=lerp(float3(.475,.462,.430),float3(.565,.555,.530),s2);c=lerp(c,float3(.355,.350,.335),step(.80,s3)*(1.-ort));c=lerp(c,float3(.500,.470,.400),step(s3,.13));c=lerp(c,float3(.60,.590,.565),ort);c=lerp(c,float3(.40,.40,.41),al);'
-    renk+='c*=.80+.30*n1;c=lerp(c,c*float3(.88,.74,.52),smoothstep(.46,.80,n1*.7+n2*.3)*(.35+.6*s2));c*=1.-.42*smoothstep(.10,.0,kd)*(.4+.8*n2);c*=1.-.22*smoothstep(.45,.85,n2*.5+n3*.5);'
-    renk+='float bo=smoothstep(.70,.712,n3*.55+n4*.35+.16*smoothstep(.07,.0,kd))*(1.-ort)*(1.-al);c=lerp(c,float3(.40,.395,.38),bo);'                                  # kenarda dökülen boya
+    renk+='c*=.80+.30*n1;c=lerp(c,c*float3(.88,.74,.52),smoothstep(.56,.84,n1*.75+n2*.25)*(.12+.45*step(.70,s2)));c*=1.-.42*smoothstep(.12,.0,kd)*(.5+.9*n2);c*=1.-.08*smoothstep(.45,.85,n2*.5+n3*.5);'
+    renk+='float bo=smoothstep(.76,.772,n3*.55+n4*.35+.26*smoothstep(.06,.0,kd))*(1.-ort)*(1.-al);c=lerp(c,float3(.40,.395,.38),bo);'                                  # kenarda dökülen boya
     renk+='float cz=smoothstep(.885,.93,q.n(float3(lp.x*.012,lp.y*.55,lp.z*.55)+sd))+smoothstep(.90,.94,q.n(float3(lp.x*.6,lp.y*.03,lp.z*.03)+sd*2.));c=lerp(c,c*1.30+.015,saturate(cz)*.45);c*=1.-.55*ci;c=lerp(c,float3(.34,.34,.34),(1.-smoothstep(.003,.005,length(float2(kd-.040,(k2.x<k2.y?cv.y:cv.x)))))*step(.01,ci));c*=1.-.35*saturate(dik);'
     renk+='float halk=cuk*(1.-smoothstep(rad,rad*2.6,cy));c=lerp(c,float3(.62,.61,.58),halk*.55);c=lerp(c,float3(.035,.033,.030),cuk*(1.-smoothstep(rad*.55,rad*.75,cy)));return c;'
     m=Mat('M_IS_Zirh','Materials',two_sided=False);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');uv=m.n('TextureCoordinate');ub=m.n('TextureCoordinate',coordinate_index=1);g=dict(lp=lp,uv=uv,ub=ub)

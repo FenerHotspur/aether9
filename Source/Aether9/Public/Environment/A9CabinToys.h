@@ -50,6 +50,8 @@ private:
 
 	UPROPERTY(Transient) TObjectPtr<AActor> Holder;
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Threads;
+	struct FPhoto { TObjectPtr<UStaticMeshComponent> C; FVector At, Out; };
+	TArray<FPhoto> Photos;
 	UPROPERTY(Transient) TObjectPtr<USoundBase> Ring;
 	TArray<FToy> Toys;
 	TArray<FTransform> Pose;

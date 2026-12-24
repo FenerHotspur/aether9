@@ -95,12 +95,19 @@ void AA9Lounge::Begin(AA9BaseSite* InSite)
 
 namespace
 {
-	struct FPropRow { const TCHAR* Mesh; FVector At; uint8 Kind; };
+	struct FPropRow { const TCHAR* Mesh; FVector At; uint8 Kind; double Yaw = 0.0; };   // Kind: 0 seramik, 1 taş, 2 cihaz
 	const FPropRow PropRows[] = {
 #include "A9LoungeProps.inl"
+		// Sahibin eşyaları, boş konsolun üstünde: ön yüzleri odaya bakar (z: konsol üstü).
+		{ TEXT("SM_AL_Kartus"), FVector(-229, 203, 99.2), 2, 82.0 },
+		{ TEXT("SM_AL_Osiloskop"), FVector(-194, 206, 99.2), 2, 90.0 },
+		{ TEXT("SM_AL_Telsiz"), FVector(-166, 197, 99.2), 2, 104.0 },
+		{ TEXT("SM_AL_Dozimetre"), FVector(-146, 206, 99.2), 2, 94.0 },
+		{ TEXT("SM_AL_Tup"), FVector(-178, -204, 99.2), 2, 6.0 },
 	};
 	constexpr float MoonG = 162.f;      // cm/s²
 	constexpr float Reach = 230.f;
+	constexpr float PropKg[3] = { 0.25f, 0.05f, 3.f };
 	const TCHAR* const Keys = TEXT("J: World radio      L: Lights      A / D: Other chair      E: Leave");
 }
 
@@ -122,7 +129,7 @@ void AA9Lounge::BuildProps()
 		C->SetMobility(EComponentMobility::Movable);
 		C->SetupAttachment(Room);
 		C->RegisterComponent();
-		C->SetRelativeLocation(R.At);
+		C->SetRelativeLocationAndRotation(R.At, FRotator(0.0, R.Yaw, 0.0));
 		C->SetLightingChannels(false, true, false);
 		C->SetCollisionObjectType(ECC_PhysicsBody);
 		C->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
@@ -131,7 +138,7 @@ void AA9Lounge::BuildProps()
 		C->SetNotifyRigidBodyCollision(true);
 		C->OnComponentHit.AddDynamic(this, &AA9Lounge::OnPropHit);
 		for (int32 k = 0; k < C->GetNumMaterials(); ++k) { if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(k)) { Glow.Add(D); } }
-		FLoose L; L.C = C; L.Home = R.At; L.Kind = R.Kind;
+		FLoose L; L.C = C; L.Home = R.At; L.Kind = R.Kind; L.Yaw = R.Yaw;
 		Loose.Add(L);
 	}
 	ShownGlow = -1.f;
@@ -166,7 +173,7 @@ bool AA9Lounge::Grab()
 	C->SetLinearDamping(0.05f);
 	C->SetAngularDamping(0.4f);
 	C->BodyInstance.SetUseCCD(true);
-	C->SetMassOverrideInKg(NAME_None, Loose[i].Kind ? 0.05f : 0.25f, true);
+	C->SetMassOverrideInKg(NAME_None, PropKg[Loose[i].Kind], true);
 	Held = i;
 	HoldAt = 62.f;
 	if (USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Moonbase/Audio/SW_LN_Kavra.SW_LN_Kavra"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, 0.4f * UA9RadioSubsystem::Ambient(this)); }
@@ -204,7 +211,7 @@ void AA9Lounge::TickProps(float Dt)
 			else { L.C->AddForce(FVector(0, 0, -MoonG), NAME_None, true); }
 		}
 		// Odadan çıkan eşya yerine döner (cam kapalıdır; bu yalnız bir güvenlik ağıdır).
-		if (FVector::Dist(L.C->GetComponentLocation(), GetActorLocation()) > 700.0) { L.C->SetSimulatePhysics(false); L.C->AttachToComponent(Room, FAttachmentTransformRules::KeepWorldTransform); L.C->SetRelativeLocationAndRotation(L.Home, FRotator::ZeroRotator); if (i == Held) { Held = INDEX_NONE; } }
+		if (FVector::Dist(L.C->GetComponentLocation(), GetActorLocation()) > 700.0) { L.C->SetSimulatePhysics(false); L.C->AttachToComponent(Room, FAttachmentTransformRules::KeepWorldTransform); L.C->SetRelativeLocationAndRotation(L.Home, FRotator(0.0, L.Yaw, 0.0)); if (i == Held) { Held = INDEX_NONE; } }
 	}
 }
 
@@ -215,7 +222,7 @@ void AA9Lounge::OnPropHit(UPrimitiveComponent* Mine, AActor*, UPrimitiveComponen
 	// Çarpılan taş da serbest kalır.
 	if (FLoose* O = Loose.FindByPredicate([Other](const FLoose& X) { return X.C == Other; }); O && !O->C->IsSimulatingPhysics())
 	{
-		O->C->SetSimulatePhysics(true); O->C->SetEnableGravity(false); O->C->SetLinearDamping(0.05f); O->C->SetAngularDamping(0.4f); O->C->SetMassOverrideInKg(NAME_None, O->Kind ? 0.05f : 0.25f, true);
+		O->C->SetSimulatePhysics(true); O->C->SetEnableGravity(false); O->C->SetLinearDamping(0.05f); O->C->SetAngularDamping(0.4f); O->C->SetMassOverrideInKg(NAME_None, PropKg[O->Kind], true);
 	}
 	const float Mass = FMath::Max(L->C->GetMass(), 0.01f), Hard = static_cast<float>(Impulse.Size()) / Mass;     // hız değişimi, cm/s
 	if (L->Quiet > 0.f || Hard < 9.f) { return; }

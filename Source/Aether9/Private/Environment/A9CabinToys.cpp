@@ -24,6 +24,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Toys, Log, All);
 namespace
 {
 	TAutoConsoleVariable<int32> CVarToys(TEXT("a9.Oyuncak"), -1, TEXT("Kokpitte ipte sallanan oyuncaklar: -1 = kazanılanlar, 0 = yok, 1 = hepsi."));
+	TAutoConsoleVariable<float> CVarPhoto(TEXT("a9.FotoOne"), 0.f, TEXT("Test: aile fotoğraflarını yüzeyden öne al, cm."));
 	TAutoConsoleVariable<FString> CVarToyAt(TEXT("a9.OyuncakYer"), TEXT(""), TEXT("Test: ilk oyuncağın bağlandığı yer, kokpit çerçevesinde 'x y z' cm."));
 
 	struct FKind { const TCHAR* Mesh; const TCHAR* Stat; FVector At; double Length; float Yaw; };
@@ -147,6 +148,7 @@ bool UA9CabinToys::Build()
 		UStaticMeshComponent* C = Make(M);
 		C->SetRelativeLocationAndRotation(At + Out * 0.1, FMatrix(Right, Out, Up, FVector::ZeroVector).ToQuat());
 		C->SetVisibility(true);
+		Photos.Add({ C, At, Out });
 	};
 	Photo(TEXT("SM_IM_Foto_A"), FVector(91.0, -54.6, 536.8), FVector(0, UE_DOUBLE_INV_SQRT_2, -UE_DOUBLE_INV_SQRT_2));
 	Photo(TEXT("SM_IM_Foto_B"), FVector(131.5, -92.0, 484.0), FVector(-0.7357, 0.6773, 0.0).GetSafeNormal());
@@ -195,6 +197,7 @@ void UA9CabinToys::Tick(float DeltaTime)
 	const bool bShow = CVarToys.GetValueOnGameThread() != 0 && FVector::Dist(Eye, FVector(60, 0, 490)) < 130.0;
 	Holder->SetActorTransform(F);
 	Threads->SetVisibility(bShow);
+	for (const FPhoto& Q : Photos) { if (Q.C) { Q.C->SetRelativeLocation(Q.At + Q.Out * (0.1 + CVarPhoto.GetValueOnGameThread())); } }
 
 	// Kabindekilerin duyduğu ivme: serbest düşüşte sıfır; motorun itkisi ya da yere basan ayaklar verir.
 	const FQuat Now = F.GetRotation();
