@@ -26,3 +26,7 @@ Hopper scouts|Hoppende spejdere|Sıçrayan keşif araçları
 Small rocket craft that jump from place to place and look for ice and flat ground where nobody can drive.|Små raketfartøjer, der hopper fra sted til sted og leder efter is og fladt terræn, hvor ingen kan køre.|Bir yerden ötekine sıçrayan küçük roketli araçlar. Kimsenin araçla gidemediği yerlerde buz ve düz zemin ararlar.
 There is no air to fly in, so every jump costs fuel. You choose the place, the angle and the speed.|Der er ingen luft at flyve i, så hvert hop koster brændstof. Du vælger stedet, vinklen og farten.|Uçacak hava yok, bu yüzden her sıçrayış yakıt harcar. Yeri, açıyı ve hızı sen seçersin.
 This mission cannot be played yet.|Denne mission kan ikke spilles endnu.|Bu görev henüz oynanamıyor.
+E: Open the hatch      Q: Leave the ship|E: Åbn lugen      Q: Forlad skibet|E: Kapıyı aç      Q: Gemiden çık
+E: Sleep      Q: Leave the ship|E: Sov      Q: Forlad skibet|E: Uyu      Q: Gemiden çık
+Three berths, three lockers|Tre køjer, tre skabe|Üç yatak, üç dolap
+Good morning|Godmorgen|Günaydın

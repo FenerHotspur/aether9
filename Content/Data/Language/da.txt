@@ -3499,6 +3499,10 @@ Hopper scouts	Hoppende spejdere
 Small rocket craft that jump from place to place and look for ice and flat ground where nobody can drive.	Små raketfartøjer, der hopper fra sted til sted og leder efter is og fladt terræn, hvor ingen kan køre.
 There is no air to fly in, so every jump costs fuel. You choose the place, the angle and the speed.	Der er ingen luft at flyve i, så hvert hop koster brændstof. Du vælger stedet, vinklen og farten.
 This mission cannot be played yet.	Denne mission kan ikke spilles endnu.
+E: Open the hatch      Q: Leave the ship	E: Åbn lugen      Q: Forlad skibet
+E: Sleep      Q: Leave the ship	E: Sov      Q: Forlad skibet
+Three berths, three lockers	Tre køjer, tre skabe
+Good morning	Godmorgen
 NOW	nu
 BEFORE	FØR
 NOTE	NOTE

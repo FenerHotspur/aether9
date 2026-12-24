@@ -20,7 +20,7 @@ def _():
     dunya('M_IS_DisAlu','return float3(.52,.52,.53)*(.78+.30*q.n(lp*.05));',.85,'.34+.16*q.n(lp*.08)')
     dunya('M_IS_Alu','return float3(.50,.50,.50)*(.85+.2*q.n(lp*.09));',.88,'.38')
     # radyatör: siyaha yakın gri kaplama, boru yönünde ince iz
-    dunya('M_IS_Radyator','float b=smoothstep(.40,.5,abs(frac(lp.x/92.+.5)-.5));float bo=abs(frac(lp.x/7.6)-.5)*2.;float3 c=float3(.60,.57,.45)*(.90+.12*q.n(lp*.012));c=lerp(c,float3(.56,.50,.34),smoothstep(.55,.85,q.b(lp*.006))*.5);c*=1.-.34*smoothstep(.62,.80,bo)*(1.-smoothstep(.86,.98,bo));return lerp(c,float3(.42,.415,.39),b*.6);',0.,'.72')
+    dunya('M_IS_Radyator','float b=smoothstep(.40,.5,abs(frac(lp.x/92.+.5)-.5));float bo=abs(frac(lp.x/7.6)-.5)*2.;float3 c=float3(.43,.405,.32)*(.86+.20*q.n(lp*.012));c=lerp(c,float3(.37,.325,.21),smoothstep(.55,.85,q.b(lp*.006))*.5);c*=1.-.34*smoothstep(.62,.80,bo)*(1.-smoothstep(.86,.98,bo));return lerp(c,float3(.42,.415,.39),b*.6);',0.,'.72')
     dunya('M_IS_Pencere','return float3(.010,.014,.018);',.0,'.08',isik='e+=float3(1.,.74,.42)*.035*Nit.x;')
     dunya('M_IS_KumasDis','float3 c=float3(.55,.525,.46)*(.68+.46*q.b(lp*.03));'+YAS+'return c;',0.,'.88')
     dunya('M_IS_Meme','float t=saturate(q.b(lp*.012));return lerp(float3(.20,.165,.14),float3(.30,.27,.25),t);',.75,'.42',two=True)

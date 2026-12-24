@@ -49,7 +49,17 @@ private:
 	bool Talking() const;
 	void Bodies(float Dt);
 	UPROPERTY(Transient) TArray<TObjectPtr<class AA9CrewBody>> People;
-	static constexpr double GymDoor = -585.0;      // mutfağın ucundaki yuvarlak kapak, cm
+	static constexpr double GymDoor = -585.0;      // yemek odasının arka duvarı: AIRLOCK / HATCH 03, cm
+	/** Mürettebat bölümünün ortası; kapının arkası. Spor odası onun arka ucundadır. */
+	static constexpr double QuartersX = -980.0;
+	bool InQuarters() const { return HeadP.X < QuartersX + 230.0; }
+	bool NearBerth() const;
+	void Through(bool bAft);
+	void Sleep();
+	void Pass(float Dt);
+	int32 Passing = 0;      // 1 arkaya, -1 öne, 2 uyku
+	float PassLeft = 0.f;
+	UPROPERTY(Transient) TArray<TObjectPtr<class UMaterialInstanceDynamic>> Night;
 	TWeakObjectPtr<class AA9GymRoom> Gym;
 	bool bWasGym = false;
 	void Stay(FVector& P, FVector& V) const;
