@@ -134,6 +134,7 @@ void AA9BaseSite::FillAuto()
 		S.Add(FString::Printf(TEXT("Power %.0f kW, battery %.0f kWh"), A9MarsSite::PowerMade(A.Mars), A.Mars.BatteryKwh));
 		S.Add(FString::Printf(TEXT("Spare parts %.0f, repairs %d"), A.Mars.Parts, A.Mars.Repairs));
 		S.Add(A.Mars.bStorm ? FString::Printf(TEXT("Dust storm, optical depth %.1f"), A.Mars.Tau) : FString::Printf(TEXT("Clear, optical depth %.1f"), A.Mars.Tau));
+		if (A.Mars.Ascent.State > 0) { const FString Wait = A9Ascent::CannotLand(A.Mars.Ascent); S.Add(Wait.IsEmpty() ? FString(TEXT("The ascent vehicle is full of oxygen made on Mars. The crew may land")) : Wait); }
 		S.Add(TEXT("No people are there. An order needs up to 22 minutes to arrive."));
 		return;
 	}

@@ -138,9 +138,9 @@ void AA9ItvOrbit::TickLoose(float Dt)
 			{
 				// Kritik sönümlü yay, A9Touch ile aynı el: ağır eşya geç gelir.
 				const double W = UA9Touch::Grip(Kinds[L.Kind].Kg), X = 1.0 / (1.0 + W * Dt);
-				const FVector Before = L.V;
+				const FVector OldV = L.V;
 				L.V = (L.V + (Want - L.P) * W * W * Dt) * X * X;
-				const FVector D = L.Q.Inverse().RotateVector(L.V - Before);
+				const FVector D = L.Q.Inverse().RotateVector(L.V - OldV);
 				L.Q = FQuat::Slerp(L.Q, Look * LooseTurn, FMath::Min(1.0, Dt * W * 0.6)).GetNormalized();
 				L.Spin = FVector::ZeroVector;
 				LooseShake -= Dt;

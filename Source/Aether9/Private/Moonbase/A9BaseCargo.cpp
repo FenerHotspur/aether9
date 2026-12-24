@@ -1,5 +1,6 @@
 // A9BaseCargo.cpp: kargo aracının inişi (bilgisayar ya da oyuncu), motor tozu, kalkış ve üs panosu
 
+#include "Mars/A9MarsAscent.h"
 #include "Moonbase/A9BaseSite.h"
 
 #include "Drone/A9DroneFlight.h"
@@ -671,7 +672,7 @@ void AA9BaseSite::FillPanel()
 		const int32 Row = RowParam.IsValidIndex(Pick) ? RowParam[Pick] : -1;
 		if (Row == 380)
 		{
-			S.Add(TEXT("#MHLV, the Mars lander"));
+			S.Add(TEXT("#MDV-04 ARES, the Mars lander"));
 			S.Add(TEXT("The last two and a half kilometres, on engine power."));
 			S.Add(TEXT("The autopilot flies to the green mark. You move the mark, or fly it yourself."));
 			S.Add(TEXT("The heat shield and the parachute are not in the simulator yet."));
@@ -679,6 +680,11 @@ void AA9BaseSite::FillPanel()
 			S.Add(TEXT(""));
 			S.Add(FString::Printf(TEXT("Attempts %d, safe landings %d"), B.MarsLanding.Tries, B.MarsLanding.Good));
 			if (B.MarsLanding.BestMiss >= 0.f) { S.Add(FString::Printf(TEXT("Closest to the pad: %.1f m"), B.MarsLanding.BestMiss)); }
+			S.Add(TEXT(""));
+			S.Add(TEXT("#The way home"));
+			const FString Wait = A9Ascent::CannotLand(B.Auto.Mars.Ascent);
+			S.Add(Wait.IsEmpty() ? FString(TEXT("The ascent vehicle is full of oxygen made on Mars. The crew may land")) : Wait);
+			S.Add(TEXT("ARES only lands. A second ship flies ahead, waits on the ground and brings the crew back up."));
 		}
 		if (Row >= 360 && Row < 360 + A9Drone::Count)
 		{

@@ -27,7 +27,9 @@ The simulator is not ready|Simulatoren er ikke klar|Simülatör hazır değil
 MARS TRAINING|MARS-TRÆNING|MARS EĞİTİMİ
 Land on Mars, flight simulator|Land på Mars, flysimulator|Mars'a iniş, uçuş simülatörü
 Landings: #|Landinger: #|İniş: #
-MHLV, the Mars lander|MHLV, Mars-landeren|MHLV, Mars iniş aracı
+MDV-04 ARES, the Mars lander|MDV-04 ARES, Mars-landeren|MDV-04 ARES, Mars iniş aracı
+The way home|Vejen hjem|Dönüş yolu
+ARES only lands. A second ship flies ahead, waits on the ground and brings the crew back up.|ARES lander kun. Et andet fartøj flyver i forvejen, venter på jorden og bringer besætningen op igen.|ARES yalnızca iner. İkinci bir araç önden gider, yerde bekler ve mürettebatı yukarı geri götürür.
 The last two and a half kilometres, on engine power.|De sidste to en halv kilometer på motorkraft.|Son iki buçuk kilometre, motor gücüyle.
 The autopilot flies to the green mark. You move the mark, or fly it yourself.|Autopiloten flyver til det grønne mærke. Du flytter mærket eller flyver selv.|Otomatik pilot yeşil işarete uçar. İşareti sen kaydırırsın ya da kendin uçurursun.
 The heat shield and the parachute are not in the simulator yet.|Varmeskjoldet og faldskærmen er ikke med i simulatoren endnu.|Isı kalkanı ve paraşüt henüz simülatörde yok.

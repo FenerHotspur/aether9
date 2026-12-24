@@ -2652,7 +2652,9 @@ The simulator is not ready	Simulatoren er ikke klar
 MARS TRAINING	MARS-TRÆNING
 Land on Mars, flight simulator	Land på Mars, flysimulator
 Landings: #	Landinger: #
-MHLV, the Mars lander	MHLV, Mars-landeren
+MDV-04 ARES, the Mars lander	MDV-04 ARES, Mars-landeren
+The way home	Vejen hjem
+ARES only lands. A second ship flies ahead, waits on the ground and brings the crew back up.	ARES lander kun. Et andet fartøj flyver i forvejen, venter på jorden og bringer besætningen op igen.
 The last two and a half kilometres, on engine power.	De sidste to en halv kilometer på motorkraft.
 The autopilot flies to the green mark. You move the mark, or fly it yourself.	Autopiloten flyver til det grønne mærke. Du flytter mærket eller flyver selv.
 The heat shield and the parachute are not in the simulator yet.	Varmeskjoldet og faldskærmen er ikke med i simulatoren endnu.

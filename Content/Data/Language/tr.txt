@@ -2652,7 +2652,9 @@ The simulator is not ready	Simülatör hazır değil
 MARS TRAINING	MARS EĞİTİMİ
 Land on Mars, flight simulator	Mars'a iniş, uçuş simülatörü
 Landings: #	İniş: #
-MHLV, the Mars lander	MHLV, Mars iniş aracı
+MDV-04 ARES, the Mars lander	MDV-04 ARES, Mars iniş aracı
+The way home	Dönüş yolu
+ARES only lands. A second ship flies ahead, waits on the ground and brings the crew back up.	ARES yalnızca iner. İkinci bir araç önden gider, yerde bekler ve mürettebatı yukarı geri götürür.
 The last two and a half kilometres, on engine power.	Son iki buçuk kilometre, motor gücüyle.
 The autopilot flies to the green mark. You move the mark, or fly it yourself.	Otomatik pilot yeşil işarete uçar. İşareti sen kaydırırsın ya da kendin uçurursun.
 The heat shield and the parachute are not in the simulator yet.	Isı kalkanı ve paraşüt henüz simülatörde yok.
