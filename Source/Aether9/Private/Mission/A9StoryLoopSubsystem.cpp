@@ -169,6 +169,14 @@ bool UA9StoryLoopSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 void UA9StoryLoopSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 {
 	Super::OnWorldBeginPlay(InWorld);
+	// Şablon haritadan kalan gökyüzü küpü (21 MB): ışık sahneden yakalanıyorsa hiç kullanılmaz, bellekte tutulmaz.
+	for (TActorIterator<ASkyLight> It(&InWorld); It; ++It)
+	{
+		USkyLightComponent* Sky = It->GetLightComponent();
+		if (!Sky || !Sky->Cubemap) { continue; }
+		UE_LOG(LogTemp, Display, TEXT("[A9] Gök ışığı küpü: %s, kaynak %d"), *GetNameSafe(Sky->Cubemap), static_cast<int32>(Sky->SourceType));
+		if (Sky->SourceType == ESkyLightSourceType::SLS_CapturedScene) { Sky->Cubemap = nullptr; }
+	}
 	int32 CmdValue = 1;
 	if (FParse::Value(FCommandLine::Get(), TEXT("A9Hikaye="), CmdValue))
 	{

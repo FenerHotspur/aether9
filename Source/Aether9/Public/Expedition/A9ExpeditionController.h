@@ -160,6 +160,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> MoonMID;
 	/** Yörüngeden görünen gerçek Dünya: 40 030 km'lik uydu şeridinin iki çeyreği bellekte durur, altından geçilen ve sıradaki. */
 	void TickVista(double RangeKm, double AltKm);
+	/** Yeryüzünün yakın resimleri (iki dokuda 43 MB) uzakta görünmez: bellekten bırakılır, dönüşte yeniden gelir. */
+	void DropVista();
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> DomeMID;
 	int32 VistaIn[2] = { -9, -9 };
 	int32 VistaAsked[2] = { -9, -9 };

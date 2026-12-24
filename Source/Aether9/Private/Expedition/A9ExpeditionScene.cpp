@@ -110,6 +110,19 @@ UAudioComponent* AA9ExpeditionController::AddLoop(const TCHAR* Path)
 	return C;
 }
 
+void AA9ExpeditionController::DropVista()
+{
+	const UMaterialInterface* Base = DomeMID ? DomeMID->Parent.Get() : nullptr;
+	for (int32 i = 0; i < 2; ++i)
+	{
+		UTexture* Plain = nullptr;
+		const TCHAR* Name = i ? TEXT("Vista1") : TEXT("Vista0");
+		if (Base && Base->GetTextureParameterValue(FMaterialParameterInfo(Name), Plain) && Plain) { DomeMID->SetTextureParameterValue(Name, Plain); }
+		VistaIn[i] = VistaAsked[i] = -9;
+	}
+	UE_LOG(LogA9Expedition, Display, TEXT("[A9] Vista bırakıldı"));
+}
+
 void AA9ExpeditionController::TickVista(double RangeKm, double AltKm)
 {
 	if (!DomeMID || AltKm < 60.0 || AltKm > 6000.0) { return; }
