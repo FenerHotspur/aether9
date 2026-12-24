@@ -95,6 +95,12 @@ private:
 	bool bWasGym = false;
 	// ---- süzülen eşya (A9ItvLoose.cpp) ----
 	void TickLoose(float Dt);
+	/** Masadaki teyp: gemiyi kuranların beş bandı. */
+	bool NearTape() const;
+	void PlayTape();
+	int32 TapeNext = 0;
+	float TapeLeft = 0.f;
+	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> TapeSound;
 	struct FLoose { FVector P; FVector V; FVector Spin; FQuat Q; double Size = 6.0; FVector Home; bool bStuck = false; };
 	TArray<FLoose> Loose;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> LooseMesh;

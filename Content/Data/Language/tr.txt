@@ -3530,6 +3530,14 @@ ENGINE PROPELLANT	MOTOR YAKITI
 SMALL THRUSTERS	KÜÇÜK İTİCİLER
 Oxygen	Oksijen
 Put away	Kaldır
+E: Play the tape	E: Bandı çal
+E: Stop the tape	E: Bandı durdur
+Tape 5 of 5	Bant 5 / 5
+Assembly crew, tape one. We closed the last ring today. Nobody cheered. We just looked at it for a while.	Montaj ekibi, birinci bant. Bugün son halkayı kapattık. Kimse sevinç çığlığı atmadı. Bir süre sadece baktık.
+A note for whoever flies her. The left galley window creaks at sunrise. It is only the frame, warming up. It scared us too.	Onu uçuracak kişiye bir not. Mutfağın sol penceresi gün doğarken gıcırdar. Yalnızca ısınan çerçevedir. Bizi de korkuttu.
+My daughter asked me what Mars smells like. I said rust. I hope somebody on this ship finds out, and tells her.	Kızım Mars'ın nasıl koktuğunu sordu. Pas dedim. Umarım bu gemideki biri öğrenir ve ona anlatır.
+We wrote our names behind panel four. Please don't look for them. Just know that they are there.	Dördüncü panelin arkasına adlarımızı yazdık. Lütfen aramayın. Orada olduklarını bilin yeter.
+Last tape. The air is yours now. Keep the plants alive. And be kind to each other after dinner. That is when it gets hard.	Son bant. Hava artık sizin. Bitkileri yaşatın. Akşam yemeğinden sonra birbirinize iyi davranın. Zor olan o saattir.
 COLD COCKPIT	soğuk kokpit
 COLD COCKPIT # / # *	soğuk kokpit # / # *
 D-PAD RIGHT: PRO	yön tuşu sağ: PRO

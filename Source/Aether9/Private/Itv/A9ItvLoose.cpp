@@ -5,8 +5,16 @@
 #include "Itv/A9ItvOrbit.h"
 
 #include "Camera/CameraActor.h"
+#include "Components/AudioComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Sound/SoundBase.h"
+
+namespace
+{
+	const FVector TapeAt(-352.0, 34.0, -17.6);      // masanın üstü, oda ekseni
+}
 
 void AA9ItvOrbit::TickLoose(float Dt)
 {
@@ -17,7 +25,8 @@ void AA9ItvOrbit::TickLoose(float Dt)
 		{ TEXT("Y_Yumurta"), FVector(-452, -6, 14), 20, 12, 30, 8, false }, { TEXT("Y_Portakal"), FVector(-420, 22, 24), 60, 24, 10, 8, false },
 		{ TEXT("Y_KahveB"), FVector(-484, -28, 20), 130, -18, 14, 8, false }, { TEXT("Y_Tavuk"), FVector(-430, -34, 34), 80, 40, 60, 7, false },
 		{ TEXT("Y_KupA"), FVector(-392, 12, 16), 10, 60, 20, 7, false }, { TEXT("Y_Termos"), FVector(-508, 26, 30), 150, 30, 18, 12, false },
-		{ TEXT("K_Kronometre"), FVector(-384, -46, 28), 210, 5, 24, 4, false } };
+		{ TEXT("K_Kronometre"), FVector(-384, -46, 28), 210, 5, 24, 4, false },
+		{ TEXT("K_Teyp"), TapeAt, 205, -90, 0, 9, true } };
 	const FVector Room(-480.0, 0.0, 0.0);
 	if (LooseMesh.Num() == 0)
 	{
@@ -38,6 +47,8 @@ void AA9ItvOrbit::TickLoose(float Dt)
 			Loose.Add(L);
 		}
 	}
+	TapeLeft = FMath::Max(0.f, TapeLeft - Dt);
+	if (TapeSound && TapeLeft > 0.f) { TapeSound->SetVolumeMultiplier(InQuarters() ? 0.f : static_cast<float>(FMath::GetMappedRangeValueClamped(FVector2D(90.0, 620.0), FVector2D(0.85, 0.16), FVector::Dist(HeadP, TapeAt)))); }
 	const FVector Hand = HeadP + FRotator(Pitch, Yaw, 0.f).RotateVector(FVector(34.0, 0.0, -10.0));
 	for (int32 k = 0; k < Loose.Num(); ++k)
 	{
@@ -72,4 +83,38 @@ void AA9ItvOrbit::TickLoose(float Dt)
 		}
 		LooseMesh[k]->SetRelativeLocationAndRotation(L.P + Room, L.Q);
 	}
+}
+
+bool AA9ItvOrbit::NearTape() const
+{
+	if (InQuarters()) { return false; }
+	const FVector To = TapeAt - HeadP;
+	return To.Size() < 115.0 && FVector::DotProduct(To.GetSafeNormal(), FRotator(Pitch, Yaw, 0.f).Vector()) > 0.86;
+}
+
+void AA9ItvOrbit::PlayTape()
+{
+	if (TapeLeft > 0.f)
+	{
+		if (TapeSound) { TapeSound->FadeOut(0.08f, 0.f); }
+		TapeLeft = 0.f;
+		NoteLeft = 0.f;
+		Sound(TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik"), 0.4f);
+		return;
+	}
+	// Sesler Tools/a9_teyp_uret.py; sözler aynıdır.
+	static const TCHAR* const Words[5] = {
+		TEXT("Assembly crew, tape one. We closed the last ring today. Nobody cheered. We just looked at it for a while."),
+		TEXT("A note for whoever flies her. The left galley window creaks at sunrise. It is only the frame, warming up. It scared us too."),
+		TEXT("My daughter asked me what Mars smells like. I said rust. I hope somebody on this ship finds out, and tells her."),
+		TEXT("We wrote our names behind panel four. Please don't look for them. Just know that they are there."),
+		TEXT("Last tape. The air is yours now. Keep the plants alive. And be kind to each other after dinner. That is when it gets hard.") };
+	const int32 N = TapeNext % 5;
+	++TapeNext;
+	const FString Path = FString::Printf(TEXT("/Game/Aether9/Itv/Audio/SW_A9_TB_%d.SW_A9_TB_%d"), N + 1, N + 1);
+	USoundBase* S = LoadObject<USoundBase>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
+	TapeLeft = S ? S->GetDuration() : 8.f;
+	// Küçük odada tek kaynak: iki boyutlu çalınır; uzaklaşınca TickLoose kısar.
+	TapeSound = S ? UGameplayStatics::SpawnSound2D(this, S, 0.85f) : nullptr;
+	Say(FString::Printf(TEXT("Tape %d of 5"), N + 1), Words[N], TapeLeft);
 }

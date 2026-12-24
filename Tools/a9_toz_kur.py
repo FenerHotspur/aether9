@@ -53,4 +53,12 @@ def _():
     # yerçekimsiz alev: yuvarlak, soluk mavi kabuk, içi az sarı
     m=Mat('M_TZ_Alev','Materials',shading_model=UL,blend_mode=AD,two_sided=True)
     c=m.h('float r=length(uv-.5)*2.;float d=r+.05*sin(atan2(uv.y-.5,uv.x-.5)*3.+T*2.1)+.03*sin(T*7.);float k=exp(-pow((d-.62)/.13,2.));float i=1.-smoothstep(.0,.62,d);return (float3(.16,.38,1.)*k+float3(1.,.62,.20)*i*.55)*Guc*ResolvedView.OneOverPreExposure*(1.-smoothstep(.86,1.,r));',uv=m.n('TextureCoordinate'),T=m.n('Time'),Guc=m.sp('Guc',0));m.cik(c,'MP_EMISSIVE_COLOR');m.bit()
+@adim('Teyp bantlari')
+def _():
+    D='/Game/Aether9/Itv/Audio'
+    for i in range(1,6):
+        f='SW_A9_TB_%d'%i;t=unreal.AssetImportTask()
+        for k,v in dict(filename=P+'Kaynak_Varliklar/08_Ses/Teyp/'+f+'.wav',destination_path=D,automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
+        unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])
+        if not eal.does_asset_exist(D+'/'+f): R['hata'].append(f)
 R['bitti']=True;kaydet()

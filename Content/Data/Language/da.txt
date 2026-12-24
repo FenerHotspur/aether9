@@ -3530,6 +3530,14 @@ ENGINE PROPELLANT	MOTORBRÆNDSTOF
 SMALL THRUSTERS	SMÅ STYREDYSER
 Oxygen	Ilt
 Put away	Læg væk
+E: Play the tape	E: Afspil båndet
+E: Stop the tape	E: Stop båndet
+Tape 5 of 5	Bånd 5 af 5
+Assembly crew, tape one. We closed the last ring today. Nobody cheered. We just looked at it for a while.	Montageholdet, bånd et. Vi lukkede den sidste ring i dag. Ingen jublede. Vi kiggede bare på den lidt.
+A note for whoever flies her. The left galley window creaks at sunrise. It is only the frame, warming up. It scared us too.	En besked til den, der flyver hende. Det venstre vindue i kabyssen knirker ved solopgang. Det er kun rammen, der bliver varm. Den skræmte også os.
+My daughter asked me what Mars smells like. I said rust. I hope somebody on this ship finds out, and tells her.	Min datter spurgte, hvad Mars lugter af. Jeg sagde rust. Jeg håber, at en om bord finder ud af det og fortæller hende det.
+We wrote our names behind panel four. Please don't look for them. Just know that they are there.	Vi skrev vores navne bag panel fire. Led ikke efter dem. I skal bare vide, at de er der.
+Last tape. The air is yours now. Keep the plants alive. And be kind to each other after dinner. That is when it gets hard.	Sidste bånd. Luften er jeres nu. Hold planterne i live. Og vær gode ved hinanden efter aftensmaden. Det er dér, det bliver svært.
 COLD COCKPIT	koldt cockpit
 COLD COCKPIT # / # *	koldt cockpit # / # *
 D-PAD RIGHT: PRO	D-pad højre: PRO
