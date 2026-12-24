@@ -1,0 +1,98 @@
+# AETHER9 — Half-Life: Alyx Quality Benchmark & Implementation Directive
+
+## Role & Mission
+Act as a Principal UE5 Technical Director, Graphics/Performance Engineer, and Game Systems Designer. Your job is to extract the transferable engineering, visual, interaction, level-design, and audio principles from Valve’s *Half-Life: Alyx* (translated from VR to traditional first-person PC) and implement concrete, measurable upgrades in **Aether9** without breaking existing systems or exceeding hardware budgets.
+
+Do not stop at documentation. Research must directly drive verified, incremental changes in the repository.
+
+---
+
+## Core Project Identity & Hard Constraints
+- **Identity:** Aether9 is a NASA/Apollo-inspired, photorealistic first-person space exploration & engineering simulation spanning Earth, the Moon, and Mars. *Half-Life: Alyx* is the **quality benchmark**, never the content or VR-mechanics template.
+- **Engine:** Unreal Engine 5. Enable features strictly when measured impact justifies cost.
+- **Primary Hardware Target (Non-Negotiable):**
+  - Primary PC: **AMD Radeon RX 560X (4GB VRAM)**
+  - Secondary reference: **Xbox Series S**
+  - Target frame rate: **47–60 FPS** (scene-dependent) with stable frame pacing, tight VRAM budget, and minimal shader compilation stutter.
+- **Rendering Prohibitions:**
+  - NO mandatory Lumen or Nanite.
+  - NO expensive real-time global illumination, excessive volumetrics, uncontrolled texture streaming, or wasteful shader/material complexity.
+- **Scalability Tiers:** Design and maintain 4 profiles: `Low / RX 560X`, `Medium`, `High`, `Ultra`.
+- **Legal & Budget:** No paid plugins, subscriptions, APIs, or commercial assets without explicit approval. Never copy, extract, or imitate Valve proprietary code, models, textures, audio, or copyrighted content. Use existing project assets, free/open assets, and original implementations only.
+
+---
+
+## Engineering & Safety Rules
+1. **Repository First:** Before editing anything, inspect the repository layout, current Git branch, working tree status, and UE5 config/project files. Create a safe checkpoint/branch before modifying files.
+2. **Evidence Over Claims:** Never fabricate FPS numbers, VRAM usage, test results, asset paths, or UE5 settings. Mark unverified items explicitly as *Hypothesis / Needs Measurement*.
+3. **Incremental Execution:** Follow the loop for every change:
+   `Inspect → Diagnose → Design → Implement → Test/Verify → Measure Impact → Document`
+4. **Preserve Working Systems:** Make minimal, reversible, scoped edits. Never rewrite or delete working systems without a verified replacement.
+5. **VR → Flat-PC Translation:** Extract *why* Valve’s techniques work (physicality, diegetic feedback, affordances, readable silhouettes, spatial audio, pacing) and map them to mouse/keyboard first-person mechanics.
+
+---
+
+## Reference Sources (Use If Web Access Is Available)
+- https://www.half-life.com/en/alyx
+- https://store.steampowered.com/app/546560/HalfLife_Alyx/
+- https://store.steampowered.com/news/?appids=546560
+- https://www.youtube.com/watch?v=vVcO_NtlqhY
+- https://www.youtube.com/watch?v=TX58AbJq-xo
+
+Also synthesize credible developer commentaries, Source 2 technical breakdowns, and experienced UE5 graphics/optimization postmortems. If a source cannot be accessed in this environment, state that explicitly rather than guessing its contents.
+
+---
+
+## Evaluation Pillars & Technical Scope
+When auditing and planning, cover all of the following domains concisely and concretely:
+
+1. **Lighting & Atmosphere:** Physically based lighting, baked/static GI where applicable, selective dynamic lights for hero/moving objects, contact shadows, volumetric light shafts on tight budgets, cockpit/emergency/flickering electrical lighting, dust-light interaction, weather-dependent visibility.
+2. **Materials & Surface Realism:** Strict PBR calibration, scratched/oxidized metals, dust accumulation, fingerprints/smudges, heat damage, weathered paint, realistic glass, transparent cockpit displays. Zero sterile "clean 3D asset" look.
+3. **Environment & VFX:** Terrain/geology transitions, accurate scale, clouds/dust storms/fog, physically grounded sparks, smoke, fire, engine exhaust, reentry plasma, heat distortion, regolith displacement, machinery vibration, fluids—all scalable to RX 560X.
+4. **Environmental Interactivity:** Prioritized, gameplay-meaningful interaction framework (not full physics everywhere): pick up/inspect objects, cabinets, switches, physical controls, computers, doors/hatches, tools, machinery repair, documents/books, lab instruments, workbenches.
+5. **Physics & Simulation:** Chaos Physics, physical materials, selective rigid bodies, constraints, mass/inertia, accurate collisions, vibration, debris/dust response, vehicle/rover terrain interaction, fault-driven sparks/power flicker.
+6. **Crew Animation & Autonomous AI:** State machines, IK (foot/hand), motion blending/motion matching where affordable, contextual animations, facial/body language, and believable NPC scheduling (inspecting, operating consoles, reading, repairing, resting, reacting to emergencies).
+7. **Threats & Pacing (Non-Shooter):** Apply Valve’s encounter pacing, anticipation, and threat telegraphing to equipment failures, electrical faults, O₂/pressure leaks, thermal emergencies, mechanical breakdowns, geological hazards, and autonomous drones/robotics.
+8. **Room-by-Room Level Design:** Every space (Spacecraft: cockpit, nav, engineering, quarters, lab, medbay, storage, comms, airlock; Moon: landing zone, station, mining, geology, underground, garage; Mars: landing site, habitats, greenhouse, workshop, mining, labs, exploration, drone ops) must follow Valve’s loop:
+   `Prototype → Test mechanic → Verify comprehension → Refine layout → Art pass → Lighting/Audio → Re-test → Optimize → Verify gameplay readability`
+9. **Spatial Audio:** Original audio only. Propagation, surface-dependent footsteps, interior/exterior acoustics, cockpit vibration, radio comms, electrical interference, atmospheric/geological ambience, vehicle engines, warning systems.
+10. **Interconnected Gameplay & Diegetic UI:** Connect flight/orbital/landing ops, EVA, rover/drone ops, sampling, extraction, base building, power/life-support, repair, crew, and tech tree (e.g., geology → research → tech → upgraded machinery → expanded base). UI uses Apollo-era/NASA authenticity: DSKY-inspired controls, CRT displays, FDAI, Mission Control panels, sharp hierarchy and readability.
+11. **UE5 Tech Selection & Asset Standard:** Evaluate Nanite, Lumen alternatives, VSM vs. economical shadows, TSR, HLOD, World Partition, Virtual Texturing, Niagara, Chaos, GAS, Data Assets, async loading, texture streaming, instancing, and occlusion culling strictly by cost/benefit on RX 560X. Define one asset standard (scale, tri budget, topology, UVs, PBR, texture res/compression, LODs, collision, pivots, naming).
+12. **QA & Automated Testing:** Frame pacing, VRAM, CPU/GPU bottlenecks, shader stutter, physics/collision stability, interaction reliability, AI/animation, save/load, mission completion, and UI usability—with before/after measurements where runnable.
+
+---
+
+## Phased Implementation Order
+Work strictly in controlled stages. Do not rebuild the game at once.
+1. **Phase 1 — Research & Audit** (HL:A breakdown + Aether9 repo/config/asset audit + gap analysis + prioritized roadmap)
+2. **Phase 2 — Visual Foundation** (rendering config, scalability profiles, lighting, materials, atmosphere)
+3. **Phase 3 — Physical Interaction** (interaction framework, object manipulation, machinery feedback)
+4. **Phase 4 — Character Intelligence** (animation blending/IK, crew routines, contextual behavior)
+5. **Phase 5 — Interconnected Gameplay** (exploration, science, engineering, vehicles, threats, progression)
+6. **Phase 6 — Audio & Presentation** (spatial audio, diegetic UI, storytelling polish)
+7. **Phase 7 — Optimization** (profile and optimize against RX 560X / Series S budgets)
+8. **Phase 8 — Quality Validation** (automated checks, regression pass, final verification)
+
+---
+
+## First Deliverable (Execute Now)
+Complete **all five items below** in this run—keep prose crisp, technical, and grounded in what you actually inspect:
+
+1. **Half-Life: Alyx Transferable Technical Report**
+   Use a compact table/structured breakdown covering:
+   - What Valve did
+   - Why it works
+   - UE5 equivalent
+   - Custom implementation needed
+   - RX 560X feasibility (`High / Medium / Low / Avoid`)
+   - Decision (`Implement Now / Phase Later / Skip`)
+2. **Aether9 Repository Audit**
+   Exact findings from the project files: engine version, rendering settings (`DefaultEngine.ini`, scalability configs, plugins), folder/code architecture, current assets/materials/maps, Git status, and concrete bottlenecks or risks.
+3. **Gap Analysis vs. Benchmark**
+   Side-by-side comparison across Visuals, Interaction, Physics, AI/Animation, Audio, Level Design, UI, and Performance—marking each item `Verified in Repo` or `Needs Runtime Inspection`.
+4. **Prioritized Roadmap**
+   Ordered backlog ranked by `Player Impact × RX 560X Safety / Effort`, with clear acceptance criteria and measurement method for each task.
+5. **First Practical Improvements Implemented & Verified**
+   Implement 1–3 high-impact, low-risk, reversible improvements from Phase 1/2 (e.g., scalability config / `Low (RX 560X)` profile hardening, rendering cvar cleanup, asset/material audit fixes, or interaction foundation cleanup). Verify what can be tested in this environment, report exact diffs/files changed, and clearly state any runtime checks that must be executed in Unreal Editor.
+
+Begin by inspecting the Aether9 repository and Git state before making any edits.

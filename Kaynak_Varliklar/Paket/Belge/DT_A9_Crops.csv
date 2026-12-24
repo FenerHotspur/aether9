@@ -1,0 +1,12 @@
+Name,DisplayName,UnlockEra,GrowthHours,WaterL_PerHour,NutrientUnits_PerHour,PowerKW,IdealTempC,IdealHumidityPct,IdealCO2_PPM,HarvestYieldKg,CaloriesPerKg,O2Bonus_PerHour,ShelfLifeDays,StagesMeshPrefix
+Potato,Potatoes,T1,120,0.45,0.18,0.12,18,65,900,4.5,770,0.015,180,SM_A9_Crop_Potato
+Tomato,Tomatoes,T1,144,0.60,0.25,0.18,22,70,1000,3.8,180,0.020,21,SM_A9_Crop_Tomato
+Lettuce,Lettuce,T1,48,0.35,0.12,0.10,19,65,800,1.6,150,0.018,14,SM_A9_Crop_Lettuce
+Spinach,Spinach,T1,56,0.32,0.13,0.10,18,65,800,1.4,230,0.019,12,SM_A9_Crop_Spinach
+Carrot,Carrots,T2,110,0.38,0.16,0.12,18,60,850,2.9,410,0.014,90,SM_A9_Crop_Carrot
+Radish,Radishes,T1,36,0.28,0.10,0.09,17,65,800,1.2,160,0.012,28,SM_A9_Crop_Radish
+Strawberry,Strawberries,T2,96,0.50,0.22,0.16,20,68,950,1.8,320,0.017,10,SM_A9_Crop_Strawberry
+Pepper,Peppers,T2,132,0.55,0.24,0.17,23,65,1000,2.7,310,0.018,25,SM_A9_Crop_Pepper
+Cucumber,Cucumbers,T2,84,0.65,0.26,0.15,22,75,950,3.5,150,0.021,16,SM_A9_Crop_Cucumber
+Herbs,Culinary Herbs,T1,40,0.22,0.08,0.08,21,60,800,0.6,450,0.010,30,SM_A9_Crop_Herbs
+DwarfFruitTree,Dwarf Fruit Tree,T4,480,0.95,0.35,0.30,22,68,1100,6.2,520,0.045,35,SM_A9_Crop_DwarfTree

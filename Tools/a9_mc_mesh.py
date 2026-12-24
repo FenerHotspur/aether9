@@ -185,7 +185,7 @@ for a in(84,92,100): salter(pn(a,34),PN,PU,True,True);salter(pn(a,24),PN,PU,True
 # yardımcı pilot tarafı: isim plakası, küçük bölme
 HXX=YK['HX'];y=YK['SY'];rm=M.Rotation(EGIM,4,'Y').to_3x3()
 def plaka(c,n,up,w,h,x,yy,pw,ph,kal=.35):
-    c,n,up=V(c),V(n).normalized(),V(up).normalized();s_=n.cross(up)*-1;P=[c-s_*w/2-up*h/2+n*kal,c+s_*w/2-up*h/2+n*kal,c+s_*w/2+up*h/2+n*kal,c-s_*w/2+up*h/2+n*kal];g.yuz(P,[px(x,yy+ph),px(x+pw,yy+ph),px(x+pw,yy),px(x,yy)])
+    c,n,up=V(c),V(n).normalized(),V(up).normalized();s_=n.cross(up);P=[c-s_*w/2-up*h/2+n*kal,c+s_*w/2-up*h/2+n*kal,c+s_*w/2+up*h/2+n*kal,c-s_*w/2+up*h/2+n*kal];g.yuz(P,[px(x,yy+ph),px(x+pw,yy+ph),px(x+pw,yy),px(x,yy)])
     for q in range(4): a,b=P[q],P[(q+1)%4];g.yuz([b,a,a-n*kal,b-n*kal],'ALUM')
 # güneşlik
 SG=[(-104,72),(-98,82),(-34,102),(34,102),(98,82),(104,72)]

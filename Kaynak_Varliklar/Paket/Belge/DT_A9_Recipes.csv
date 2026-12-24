@@ -1,0 +1,12 @@
+Name,StationTag,UnlockEra,DisplayName,Inputs,Outputs,PowerKW,DurationMinutes,WearAdded,RequiredToolTag
+RCP_Repair_Circuit,WS_Electronics,T1,Repair Damaged Circuit,"DamagedCircuit:1;Solder:0.2;CopperWire:0.5","FunctionalCircuit:1",0.4,25,0.8,SolderingRig
+RCP_Fab_Valve,WS_MetalFab,T1,Fabricate Pressure Valve,"AlloyIngot:2.0;SealRubber:0.5","PressureValve:1",1.8,45,1.6,MetalFab
+RCP_Print_FilterHousing,WS_3DPrinter,T4,3D Print Filter Housing,"PolymerFilament:1.5","FilterHousing:1",1.2,60,1.2,3DPrinter
+RCP_Asm_SensorModule,WS_Workbench,T2,Assemble Environmental Sensor,"FunctionalCircuit:1;HousingUnit:1;SiliconChip:1","EnvSensor:1",0.5,35,0.9,Workbench
+RCP_Repair_DroneMotor,WS_Robotics,T3,Rebuild Rover/Drone Motor,"DamagedMotor:1;AlloyIngot:0.8;CopperWire:0.4","FunctionalMotor:1",1.1,50,1.4,RoboticsBay
+RCP_Test_BatteryPack,WS_Battery,T2,Recondition Battery Pack,"DepletedBattery:1","ChargedBattery:1",2.5,90,0.5,BatteryTester
+RCP_Food_Dehydrate,FD_Dehydrator,T1,Dehydrate Harvest Produce,"FreshCrop:5.0","DehydratedRation:3.0;GreyWater:1.8",0.9,120,0.7,Dehydrator
+RCP_Food_FreezePack,FD_Freezer,T2,Vacuum Freeze Pack Ration,"FreshCrop:5.0;PackFilm:0.5","FrozenRation:5.0",1.4,40,0.6,VacuumPacker
+RCP_WT_PurifyGrey,WT_ROSkid,T2,Reverse Osmosis Greywater,"GreyWater:20.0;FilterMembrane:0.05","PotableWater:18.0;BrineWaste:2.0",2.2,60,1.1,ROSkid
+RCP_LS_Electrolysis,LS_O2Gen,T1,Electrolyze Oxygen,"PotableWater:1.0","OxygenKg:0.88;HydrogenKg:0.11",3.5,60,1.0,O2Gen
+RCP_LS_CO2Scrub,LS_CO2Scrub,T1,Scrub Cabin CO2,"CO2Kg:1.2;FilterCanister:0.04","CleanAir:1.0;CarbonResidue:0.3",1.3,60,0.9,CO2Scrub

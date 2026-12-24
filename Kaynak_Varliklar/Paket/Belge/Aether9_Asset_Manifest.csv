@@ -1,0 +1,39 @@
+AssetID,Category,EraTier,UE5_MeshName,MeshType,LOD0_Tris,LOD1_Tris,LOD2_Tris,LOD3_Tris,MaxMaterialSlots,TextureSet,CollisionType,NaniteEligible,RequiredSockets,AnimationNotes
+A9-WS-001,Workshop,T1-T5,SM_A9_WS_Workbench_Core,Static,12000,6000,3000,1200,3,2K_Trim_Metal + 1K_ORM + 1K_Decal,UCX_Box,No,Socket_Interact_Player;Socket_Interact_Bot;Socket_Snap_ToolLeft;Socket_Snap_ToolRight,Drawer open/close sub-meshes
+A9-WS-002,Workshop,T1-T5,SM_A9_WS_ToolDrawer_Stack,Static,5500,2800,1400,600,2,2K_Trim_Metal + 1K_ORM,UCX_Box,No,Socket_Interact_Player;Socket_Drawer_01;Socket_Drawer_02;Socket_Drawer_03,Sliding drawer transforms
+A9-WS-003,Workshop,T1-T5,SM_A9_WS_HandTools_Kit,Static,2400,1200,600,250,1,1K_Atlas_Tools,UCX_None,No,Socket_Grip_Hand,Screwdrivers/wrenches/calipers atlas
+A9-WS-004,Workshop,T1-T5,SM_A9_WS_ElectronicsStation,Static,14000,7000,3500,1400,3,2K_Trim_Metal + 1K_UI_RT,UCX_Box,No,Socket_Interact_Player;Socket_VFX_Spark;Socket_Cable_In,Oscilloscope & circuit clamp
+A9-WS-005,Workshop,T1-T5,SM_A9_WS_SolderingRig,Static,3800,1900,900,400,2,1K_Atlas_Electronics,UCX_Box,No,Socket_VFX_Smoke;Socket_Interact_Player,Iron tip emissive + fume VFX
+A9-WS-006,Workshop,T1-T3,SM_A9_WS_CRT_Diagnostic,Static,4200,2100,1000,450,2,1K_Atlas_Electronics + 1K_UI_RT,UCX_Box,No,Socket_Cable_In,Swap to LCD in T3+
+A9-WS-007,Workshop,T2-T5,SM_A9_WS_BatteryTester,Static,6500,3200,1600,700,2,2K_Trim_Metal + 1K_UI_RT,UCX_Box,No,Socket_Interact_Player;Socket_Battery_Slot01;Socket_Battery_Slot02,Charge LED strip
+A9-WS-008,Workshop,T3-T5,SM_A9_WS_MetalFab_Station,Static,16500,8200,4100,1600,3,2K_Trim_Metal + 1K_ORM,UCX_Box,Yes,Socket_Interact_Player;Socket_VFX_Spark;Socket_Output_Tray,Press/spindle linear animation
+A9-WS-009,Workshop,T4-T5,SM_A9_WS_3DPrinter_Gen4,Static,15000,7500,3700,1500,3,2K_Trim_Metal + 1K_Glass + 1K_UI_RT,UCX_Box,No,Socket_Interact_Player;Socket_PrintBed;Socket_VFX_Heat,Gantry XYZ printhead motion
+A9-WS-010,Workshop,T3-T5,SM_A9_WS_RoboticsBay,Static,13500,6700,3300,1300,3,2K_Trim_Metal + 1K_ORM,UCX_Box,No,Socket_Interact_Player;Socket_Dock_Bot,Hydraulic lift platform
+A9-WS-011,Workshop,T1-T5,SM_A9_WS_SparePartsRack,Static,7200,3600,1800,700,2,2K_Trim_Metal + 1K_Atlas_Bins,UCX_Box,No,Socket_Interact_Player,Bin label decals
+A9-WS-012,Workshop,T1-T5,SM_A9_WS_Terminal_Blueprint,Static,5200,2600,1300,500,2,1K_Atlas_Console + 1K_UI_RT,UCX_Box,No,Socket_Interact_Player,Blueprint UI screen
+A9-HY-001,Hydroponics,T2-T5,SM_A9_HY_VerticalRack_4Tier,Static,11500,5700,2800,1100,2,2K_Trim_Alu + 1K_ORM,UCX_Box,No,Socket_Interact_Player;Socket_Interact_Bot;Socket_Pipe_In;Socket_Pipe_Out,Swapable crop tray sockets
+A9-HY-002,Hydroponics,T1-T5,SM_A9_HY_NutrientTank,Static,8400,4200,2100,800,2,2K_Trim_Alu + 1K_Glass,UCX_Cylinder,No,Socket_Pipe_In;Socket_Pipe_Out;Socket_Interact_Player,Liquid level shader param
+A9-HY-003,Hydroponics,T1-T5,SM_A9_HY_PipeKit_Spline,Static,1200,600,300,120,1,1K_Pipe_ColorCoded,UCX_Cylinder,No,Socket_Pipe_Start;Socket_Pipe_End,Color-coded flow shader
+A9-HY-004,Hydroponics,T2-T5,SM_A9_HY_GrowLight_Bar,Static,1800,900,450,180,2,1K_Atlas_Lights,UCX_Box,No,Socket_Mount_Top,Emissive spectrum parameter
+A9-HY-005,Hydroponics,T3-T5,SM_A9_HY_RootMonitor_Tray,Static,4800,2400,1200,480,2,1K_Trim_Alu + 1K_Glass,UCX_Box,No,Socket_Interact_Player;Socket_Crop_Slot01,Glass condensation mask
+A9-HY-006,Hydroponics,T1-T5,SM_A9_HY_SeedVault,Static,6200,3100,1500,600,2,2K_Trim_Metal + 1K_UI_RT,UCX_Box,No,Socket_Interact_Player,Sealed door hinge
+A9-HY-007,Hydroponics,T1-T5,SM_A9_HY_HarvestCounter,Static,5400,2700,1300,520,2,2K_Trim_Steel,UCX_Box,No,Socket_Interact_Player;Socket_Cargo_Drop,Crate snap points
+A9-HY-008,Hydroponics,T1-T5,SM_A9_HY_Crop_Stages_Atlas,Static,1200,600,300,120,1,1K_Foliage_Alpha_Atlas,UCX_None,No,Socket_Crop_Root,ISM/HISM 4-stage growth swap
+A9-WT-001,Water,T1-T5,SM_A9_WT_IceExtractor_Skid,Static,18500,9200,4600,1800,3,2K_Trim_Steel + 1K_ORM,UCX_Box,Yes,Socket_Interact_Player;Socket_Pipe_Out;Socket_VFX_Steam,Auger/heater animation
+A9-WT-002,Water,T2-T5,SM_A9_WT_RO_FiltrationSkid,Static,19500,9700,4800,1900,3,2K_Trim_Steel + 1K_ORM + 1K_Decal,UCX_Box,Yes,Socket_Interact_Player;Socket_Pipe_In;Socket_Pipe_Out;Socket_Gauge_01,Removable filter cartridges
+A9-WT-003,Water,T2-T5,SM_A9_WT_CondensationUnit,Static,9800,4900,2400,980,3,2K_Trim_Alu + 1K_Glass,UCX_Box,No,Socket_Pipe_Out;Socket_VFX_Drip,Animated drip/collector
+A9-WT-004,Water,T1-T5,SM_A9_WT_StorageTank_Cyl,Static,7600,3800,1900,760,2,2K_Trim_Steel + 1K_Decal,UCX_Cylinder,No,Socket_Pipe_In;Socket_Pipe_Out;Socket_Gauge_Level,Sight-glass water level
+A9-WT-005,Water,T1-T5,SM_A9_WT_Pump_Assembly,Static,6400,3200,1600,640,2,1K_Tile_Steel + 1K_ORM,UCX_Box,No,Socket_Pipe_In;Socket_Pipe_Out;Socket_VFX_Leak,Vibration/impeller spin
+A9-LS-001,LifeSupport,T1-T5,SM_A9_LS_O2_Electrolysis,Static,17000,8500,4200,1700,3,2K_Trim_Steel + 1K_ORM,UCX_Box,Yes,Socket_Interact_Player;Socket_Pipe_In_Water;Socket_Pipe_Out_O2,Status LED + vent VFX
+A9-LS-002,LifeSupport,T1-T5,SM_A9_LS_CO2_Scrubber,Static,14500,7200,3600,1400,3,2K_Trim_Steel + 1K_ORM,UCX_Box,No,Socket_Interact_Player;Socket_Filter_Slot01,Canister swap animation
+A9-LS-003,LifeSupport,T1-T5,SM_A9_LS_EmergencyO2_Rack,Static,8200,4100,2000,820,2,2K_Trim_Alu + 1K_Decal,UCX_Box,No,Socket_Interact_Player;Socket_Pipe_Out_O2,Green/Yellow tank coding
+A9-LS-004,LifeSupport,T1-T5,SM_A9_LS_ControlConsole,Static,11000,5500,2700,1100,3,2K_Trim_Metal + 1K_UI_RT,UCX_Box,No,Socket_Interact_Player,Analog gauges + CRT/LCD
+A9-FD-001,Food,T1-T5,SM_A9_FD_PrepCounter,Static,5200,2600,1300,520,2,2K_Trim_Steel,UCX_Box,No,Socket_Interact_Player;Socket_Crate_In,Utensil prop snap
+A9-FD-002,Food,T2-T5,SM_A9_FD_Fridge_Freezer,Static,7800,3900,1900,780,2,2K_Trim_Steel + 1K_Decal,UCX_Box,No,Socket_Interact_Player,Swing door + frost VFX
+A9-FD-003,Food,T1-T5,SM_A9_FD_Dehydrator,Static,6900,3400,1700,690,2,2K_Trim_Steel + 1K_UI_RT,UCX_Box,No,Socket_Interact_Player;Socket_Tray_01,Heat glow + vent audio
+A9-FD-004,Food,T2-T5,SM_A9_FD_VacuumPacker,Static,5600,2800,1400,560,2,1K_Atlas_FoodEquip,UCX_Box,No,Socket_Interact_Player,Lid close & seal bar
+A9-FD-005,Food,T3-T5,SM_A9_FD_NutritionTerminal,Static,4900,2400,1200,490,2,1K_Atlas_Console + 1K_UI_RT,UCX_Box,No,Socket_Interact_Player,Macro/calorie chart UI
+A9-BT-001,Bots,T4-T5,SK_A9_BT_AgriMonitor,Skeletal,16000,8000,4000,1600,2,2K_ORM + 2K_Albedo,UCX_Capsule,No,Socket_Sensor_Head;Socket_Charge_Port,22 bones wheel/arm rig
+A9-BT-002,Bots,T4-T5,SK_A9_BT_LeakInspector,Skeletal,14500,7200,3600,1400,2,2K_ORM + 2K_Albedo,UCX_Capsule,No,Socket_Scanner_Tip;Socket_Charge_Port,18 bones tripod/rover
+A9-BT-003,Bots,T4-T5,SK_A9_BT_CargoHauler,Skeletal,18500,9200,4600,1800,2,2K_ORM + 2K_Albedo,UCX_Box,No,Socket_Cargo_Mount;Socket_Charge_Port,20 bones chassis/lift
+A9-BT-004,Bots,T3-T5,SK_A9_BT_MaintArm,Skeletal,12500,6200,3100,1200,2,2K_ORM + 2K_Albedo,UCX_Capsule,No,Socket_Tool_End;Socket_Base_Mount,12 bones articulated arm

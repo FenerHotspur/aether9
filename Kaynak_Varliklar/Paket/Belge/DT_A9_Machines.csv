@@ -1,0 +1,19 @@
+Name,SystemCategory,UnlockEra,PowerPriority,BasePowerKW,WearPerHour,FailureThresholdPct,RepairPartTag,FailureConsequence
+MCH_WS_Workbench,Workshop,T1,4,0.35,0.4,20,HandTools,Slower repair & crafting speed (-50%)
+MCH_WS_Electronics,Workshop,T1,4,0.50,0.6,25,FunctionalCircuit,Cannot diagnose or repair electronics
+MCH_WS_MetalFab,Workshop,T1,4,2.40,1.1,25,PressureValve,Metal component fabrication halted
+MCH_WS_3DPrinter,Workshop,T4,4,1.60,0.9,20,PrintNozzle,Additive manufacturing halted
+MCH_WS_RoboticsBay,Workshop,T3,4,1.50,0.8,20,FunctionalMotor,Autonomous bot repair offline
+MCH_HY_VerticalRack,Hydroponics,T2,5,0.85,0.3,30,GrowLightBar,Crop growth stops; wilting after 6h
+MCH_HY_NutrientPump,Hydroponics,T1,3,0.45,0.7,25,PressureValve,Nutrient flow stops; rapid root stress
+MCH_WT_IceExtractor,Water,T1,2,4.20,1.2,25,DrillBit,No new raw water extraction from ice
+MCH_WT_ROSkid,Water,T2,2,2.20,0.8,20,FilterMembrane,Greywater recycling drops to 0%
+MCH_WT_Condensation,Water,T2,2,0.75,0.5,25,FilterCanister,Humidity rises; water recovery lost
+MCH_LS_O2Electrolysis,LifeSupport,T1,1,3.50,0.6,20,PressureValve,O2 drops; switches to emergency reserve
+MCH_LS_CO2Scrubber,LifeSupport,T1,1,1.30,0.7,20,FilterCanister,CO2 ppm climbs; crew stamina penalty
+MCH_LS_PressureReg,LifeSupport,T1,1,0.90,0.4,15,EnvSensor,Micro-leaks & pressure oscillation alarm
+MCH_FD_ColdStorage,Food,T2,3,1.10,0.4,25,CompressorUnit,Fresh produce spoilage rate x4
+MCH_FD_Dehydrator,Food,T1,3,0.95,0.5,25,HeatingCoil,Long-term ration production halted
+MCH_BT_AgriMonitor,Bots,T4,5,0.20,0.6,25,FunctionalMotor,Automated crop health alerts offline
+MCH_BT_LeakInspector,Bots,T4,5,0.20,0.7,25,EnvSensor,Manual leak detection required
+MCH_BT_CargoHauler,Bots,T4,5,0.45,0.9,25,FunctionalMotor,Player must haul harvested crates manually
