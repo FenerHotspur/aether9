@@ -19,6 +19,7 @@
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Living/A9LunarMemory.h"
+#include "Save/A9SaveStore.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Sound/SoundWave.h"
 #include "UI/A9MenuSubsystem.h"
@@ -40,6 +41,7 @@ namespace
 			{
 				FVector At = FVector::ZeroVector;
 				for (TActorIterator<AA9SurfaceAstronaut> It(World); It; ++It) { At = It->GetActorLocation() + It->GetActorForwardVector() * 700.0; }
+				if (Args.Contains(TEXT("mav")) && A9Save::IsTest()) { A9LunarMemory::Get().Base.Auto.Mars.Ascent.State = 3; }      // yalnız deneme kaydında
 				D = AA9DroneFlight::Open(World, A == TEXT("mars") ? 1 : 0, At);
 			}
 			UE_LOG(LogA9Drone, Display, TEXT("[A9] DRONE %s"), D ? *D->Debug(Args) : TEXT("kapali"));
