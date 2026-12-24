@@ -29,6 +29,7 @@ namespace
 				else if (A == TEXT("dur")) { A9Auto::SetMode(B, 3); }
 				else if (A == TEXT("hedef") && Args.Num() > 1) { B.Auto.Goal = static_cast<uint8>(FMath::Clamp(FCString::Atoi(*Args[1]), 0, 3)); }
 				else if (A == TEXT("saat") && Args.Num() > 1) { TArray<FString> E; A9Base::Tick(B, FCString::Atof(*Args[1]), E); }
+				else if (A == TEXT("robot")) { B.bRobots = true; }
 				else if (A == TEXT("kazici")) { if (AA9BaseSite* S = AA9BaseSite::Find(World)) { S->ViewDigger(); } }
 				else if (A == TEXT("sayfa")) { if (AA9BaseSite* S = AA9BaseSite::Find(World)) { S->OpenAuto(); } }
 			}

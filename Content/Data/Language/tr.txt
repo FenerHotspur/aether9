@@ -3670,6 +3670,7 @@ Mars: spare parts run low. Six are on the way, 210 days	Mars: yedek parça azald
 Mars: the service rover starts on the *	Mars: bakım aracı işe başladı: *
 Mars: the * works again	Mars: yeniden çalışıyor: *
 Mars: the * has stopped. It asks for service	Mars: durdu, bakım istiyor: *
+Mars: a dust front is on the horizon. It arrives in about six hours	Mars: ufukta bir toz cephesi var. Yaklaşık altı saat sonra burada
 CREW HEALTH	mürettebat sağlığı
 Your badge # mSv	Dozimetren # mSv
 DAILY PLAN	günlük plan

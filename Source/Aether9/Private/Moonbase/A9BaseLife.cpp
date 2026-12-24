@@ -84,7 +84,7 @@ namespace
 double AA9BaseSite::HomeHour() const
 {
 	const float Test = CVarHomeHour.GetValueOnGameThread();
-	return Test >= 0.f ? static_cast<double>(Test) : A9Ops::Today(Rec()) * 24.0;
+	return Test >= 0.f ? static_cast<double>(Test) : Rec().Hours;
 }
 
 /** Göreve atanmış kişi; atama yoksa üssün kendi insanı (Mira 24, Tomas 25, Ines 26). */

@@ -43,5 +43,5 @@ def kaya(k,alt,ad):
 for k in range(8): kaya(k,4,'SM_MR_Kaya_%d'%(k+1))
 for k in range(4): kaya((0,1,3,6)[k],3,'SM_MR_Tas_%d'%(k+1))
 # --- toz hortumu: açılan boru; UV0.y yükseklik
-n,m_=28,16;q=np.linspace(0,1,m_);RH=.35+1.1*q**1.6+.5*np.exp(-q*16);Q=[(RH[j]*math.cos(i*2*math.pi/n)+.5*math.sin(q[j]*4),RH[j]*math.sin(i*2*math.pi/n)+.35*math.sin(q[j]*3+1)-.3,q[j]*14) for j in range(m_) for i in range(n+1)]
+n,m_=28,30;q=np.linspace(0,1,m_);RH=.30+.42*q**1.3+.9*np.exp(-q*22);Q=[(RH[j]*math.cos(i*2*math.pi/n)+1.15*math.sin(q[j]*5.4)*q[j]**.6,RH[j]*math.sin(i*2*math.pi/n)+.7*(math.sin(q[j]*3.6+.8)-math.sin(.8)),q[j]*14) for j in range(m_) for i in range(n+1)]
 F_=[f for j in range(m_-1) for i in range(n) for f in((j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1),(j*(n+1)+i,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i))];mesh('SM_MR_Hortum',np.array(Q)*100,F_,[(i/n,q[j]) for j in range(m_) for i in range(n+1)],None,'M_MR_Hortum')

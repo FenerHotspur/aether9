@@ -27,6 +27,8 @@ public:
 	void ShowLander(bool bShow);
 	/** Güneş: yükseklik ve yön, derece. InDust: havadaki toz, 0-1. */
 	void SetSun(double Height, double Heading, double InDust);
+	/** Toz cephesi: uzaklık km (0 ve altı: yok), yön derece. */
+	void SetFront(double Km, double Heading);
 	const FVector& ToSun() const { return Sun; }
 	double Dust() const { return Haze; }
 	/** Yerel noktanın (cm) zemini, dünya eksenine göre. */

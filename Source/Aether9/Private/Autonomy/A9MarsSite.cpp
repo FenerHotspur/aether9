@@ -34,6 +34,17 @@ float A9MarsSite::TauAt(double Hours)
 	return static_cast<float>(Tau);
 }
 
+double A9MarsSite::FrontKm(double Hours, double* Heading)
+{
+	// Cephe saniyede 10 m ilerler ve toz artmaya başladığı anda (doruktan 18 saat önce) sahaya varır.
+	const int64 K = static_cast<int64>(FMath::FloorToDouble(Hours / SlotH));
+	const double Start = (static_cast<double>(K) + 0.25 + 0.5 * MarsHash(K * 3 + 1)) * SlotH, Km = (Start - 18.0 - Hours) * 36.0;
+	if (Heading) { *Heading = 360.0 * MarsHash(K * 7 + 5); }
+	return Km > 0.0 && FrontHeight(Km) > 0.0 ? Km : -1.0;
+}
+
+double A9MarsSite::FrontHeight(double Km) { return FMath::Atan((8.0 - Km * Km / (2.0 * 3390.0)) / FMath::Max(Km, 4.0)); }
+
 float A9MarsSite::PowerMade(const FA9MarsSiteRecord& R)
 {
 	// Güneş: sol 24,66 saat. Havadaki toz doğrudan ışığı keser, saçılan ışık bir bölümünü geri getirir.
@@ -53,6 +64,9 @@ void A9MarsSite::Tick(FA9MarsSiteRecord& R, float Hours, TArray<FString>& Out)
 		R.Tau = TauAt(R.Hours);
 		if (!R.bStorm && R.Tau > 1.4f) { R.bStorm = true; ++R.Storms; Out.Add(TEXT("Mars: dust storm. The drone and the vehicles go to shelter")); }
 		else if (R.bStorm && R.Tau < 1.0f) { R.bStorm = false; Out.Add(TEXT("Mars: the storm is over. The machines go back to work")); }
+		const bool bSeen = FrontKm(R.Hours) > 0.0;
+		if (bSeen && !R.bFront) { Out.Add(TEXT("Mars: a dust front is on the horizon. It arrives in about six hours")); }
+		R.bFront = bSeen;
 		R.PanelDust = FMath::Clamp(R.PanelDust + (0.00008f + 0.0006f * FMath::Max(0.f, R.Tau - 0.7f)) * H, 0.f, 0.7f);
 		if (R.Supply >= 0.f)
 		{
@@ -150,6 +164,16 @@ bool A9MarsSite::SelfTest(FString& Out)
 	}
 	const float Moving = R.Machines[Hauler].State == Working ? R.Machines[Hauler].Load : 0.f, Gap = R.DugT - R.PitT - R.HopperT - R.DoneT - Moving;
 	bOk &= R.DugT > 200.f && R.WaterKg > 3000.f && R.Storms >= 2 && R.Repairs >= 3 && R.Flights > 20 && FMath::Abs(Gap) < 0.5f && bShelter && R.Parts >= 0.f && R.Supply < SupplyHours;
+	// Her fırtınadan önce cephe ufukta görünür; vardığında hava hâlâ duru.
+	double Seen = -1.0;
+	int32 Fronts = 0;
+	for (double H = 0.0; H < 9600.0; H += 0.25)
+	{
+		const bool bNow = FrontKm(H) > 0.0;
+		if (bNow && Seen < 0.0) { Seen = H; }
+		else if (!bNow && Seen >= 0.0) { ++Fronts; bOk &= H - Seen > 4.0 && H - Seen < 9.0 && TauAt(H) < 0.8f && TauAt(H + 14.0) > 1.4f; Seen = -1.0; }
+	}
+	bOk &= Fronts >= 5;
 	// Durdurulan makine çalışmaz, ötekiler çalışır.
 	FA9MarsSiteRecord S;
 	S.bActive = true;

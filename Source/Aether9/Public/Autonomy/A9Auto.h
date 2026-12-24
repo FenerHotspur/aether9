@@ -16,7 +16,7 @@ namespace A9Auto
 	enum ELimit : uint8 { NoOrders = 1, NoBuilding = 2, NoField = 4, NoLab = 8 };
 
 	AETHER9_API bool IsOn(const FA9BaseRecord& B);
-	/** 0 iş saati; 1 öğün, 2 kendi zamanı, 4 uyku. Hours: J2000 gününden saat. Üs evi de bunu kullanır. */
+	/** 0 iş saati; 1 öğün, 2 kendi zamanı, 4 uyku. Hours: üs saati (panodaki saat). Üs evi de bunu kullanır. */
 	AETHER9_API uint8 ShiftOf(int32 Person, double Hours);
 	AETHER9_API const TCHAR* WorkerName(int32 W);
 	AETHER9_API const TCHAR* GoalName(int32 G);

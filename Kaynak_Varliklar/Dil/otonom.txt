@@ -97,3 +97,4 @@ Mars: spare parts run low. Six are on the way, 210 days|Mars: få reservedele ti
 Mars: the service rover starts on the *|Mars: servicevognen begynder på: *|Mars: bakım aracı işe başladı: *
 Mars: the * works again|Mars: virker igen: *|Mars: yeniden çalışıyor: *
 Mars: the * has stopped. It asks for service|Mars: stoppet, beder om service: *|Mars: durdu, bakım istiyor: *
+Mars: a dust front is on the horizon. It arrives in about six hours|Mars: en støvfront er i horisonten. Den er her om cirka seks timer|Mars: ufukta bir toz cephesi var. Yaklaşık altı saat sonra burada

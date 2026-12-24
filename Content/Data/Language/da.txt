@@ -3670,6 +3670,7 @@ Mars: spare parts run low. Six are on the way, 210 days	Mars: få reservedele ti
 Mars: the service rover starts on the *	Mars: servicevognen begynder på: *
 Mars: the * works again	Mars: virker igen: *
 Mars: the * has stopped. It asks for service	Mars: stoppet, beder om service: *
+Mars: a dust front is on the horizon. It arrives in about six hours	Mars: en støvfront er i horisonten. Den er her om cirka seks timer
 CREW HEALTH	besætningens helbred
 Your badge # mSv	Dit dosimeter # mSv
 DAILY PLAN	dagsplan

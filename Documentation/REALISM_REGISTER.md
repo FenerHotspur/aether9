@@ -102,3 +102,24 @@ Every row marked wrong or decorative is work, not a feature.
 **Limits.** Entry, heat shield and braking before this stage are not simulated, and the game says so. The pack's landing profile uses parachutes; for a crewed lander of tens of tonnes parachutes are not enough on Mars and published studies use supersonic retropropulsion, so its numbers are not used. Its order also puts leg deployment (50 m) after the dust phase (20 m).
 **Tests.** `A9MarsLanding::SelfTest`: twelve approaches from twelve headings, eight of them with the mark moved in flight. In a container build of the same source: worst miss 0.2 m, touchdown 0.83 m/s, least fuel left 1,355 kg, most load 1.30 g; a ship short of fuel falls at 64 m/s and is lost.
 **Help levels.** Physics is the same everywhere. The autopilot lands on the mark; the manual setting holds the descent rate on Easy, and leaves the throttle to the player otherwise.
+
+## Mars robot site (24 December 2026)
+- **Reference:** surface pressure near 6 mbar, gravity 3.7 m/s2, dust optical depth about 0.5 in clear weather; regional storms reach 2 to 5 and the 2018 global storm about 10. Hydrated minerals and shallow ice are measured from orbit; the water share of a given soil is not known before it is dug.
+- **Model:** a 40 kW reactor and a 12 kW array feed a battery. An excavator digs 0.9 t an hour, a hauler carries 1.5 t, a plant heats 0.25 t an hour at 25 kW and keeps 2 % of the mass as water. Machines lose charge, wear, break and wait for the service rover; parts come from Earth after 210 days. Soil is counted: dug = pit + hopper + done + on the way.
+- **Dust front:** 8 km high, moves at 10 m/s. It comes over the horizon at about 230 km (planet radius 3,390 km), so it is seen about six hours before it arrives. Its height on the sky is geometry, not a timer. After it arrives the optical depth rises in 18 hours and falls slowly.
+- **Simplifications:** the storm calendar is fixed by a formula, not by season; rates, charge and part life are game values; nobody has mined Mars yet. The front has the same shape each time (picture by the owner), only its height, heading and light change.
+- **Limits:** the plain is invented. The machines on the plain take their work from the record, but their road is a straight line.
+- **Tests:** self-test "Mars robot sahasi" (400 days alone, soil balance, shelter in storms, fronts seen 4 to 9 hours ahead), scenarios `ot2`, `hv1`.
+
+## Autonomous base (24 December 2026)
+- **Reference:** crews in space work in planned shifts of about eight and a half hours of sleep and keep one person awake; station work is planned on the ground and can be changed by the crew.
+- **Model:** each half hour the base lists what is needed from its own state (faults, wear, cargo, crates, research), ranks it by the player's goal and gives it to a person or a machine that can do it. A task ends through the same rules as the player's own work and uses the same parts, oxygen and money.
+- **The player's hand:** on, off, emergency stop, goal, four limits, do first, cancel for a day, stop one worker.
+- **Simplifications:** work times are game values; moods and quarrels do not slow the work; planning is a ranking, not an optimiser.
+- **Limits:** the first cargo landing waits for the player, because the place is not known yet. Machines on the Moon other than the digger, the carrier robots and the drone have no tasks yet.
+- **Tests:** self-test "otonom" (ten buildings without a command, then 200 days alone, off and stop, limits, cancel).
+
+## Lunar excavator, ISRU-1 look (24 December 2026)
+- **Reference:** NASA RASSOR: counter-rotating bucket drums, so the digging force of one side holds the other and a light machine can dig in one sixth gravity.
+- **Model:** the machine keeps the old digger's rules (route, load, charge). Drums turn only while it digs. Grains fall on parabolas at 1.62 m/s2 without air, on Mars at 3.72 m/s2 with a small drag.
+- **Limits:** the soil surface is not cut; the pit is a decal and a mound. Grain count is a picture choice, the tonnes come from the record.

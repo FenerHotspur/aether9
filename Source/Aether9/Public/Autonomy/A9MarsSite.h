@@ -30,6 +30,7 @@ struct FA9MarsSiteRecord
 	UPROPERTY() float PanelDust = 0.05f;     // 0..1 kayıp
 	UPROPERTY() float Tau = 0.5f;            // havadaki tozun optik derinliği
 	UPROPERTY() bool bStorm = false;
+	UPROPERTY() bool bFront = false;         // cephe ufukta
 	/** Yığınlar, ton: çukurun yanında, tesisin önünde; işlenen; kazılan. */
 	UPROPERTY() float PitT = 0.f;
 	UPROPERTY() float HopperT = 0.f;
@@ -56,6 +57,10 @@ namespace A9MarsSite
 	AETHER9_API void Init(FA9MarsSiteRecord& R);
 	/** Fırtına takvimi saatten hesaplanır, kura yoktur. Dönüş: optik derinlik. */
 	AETHER9_API float TauAt(double Hours);
+	/** Yaklaşan toz cephesinin uzaklığı, km; -1: ufukta yok. Yön: derece. */
+	AETHER9_API double FrontKm(double Hours, double* Heading = nullptr);
+	/** Cephenin ufuktan görünen yüksekliği, radyan (8 km yüksek, gezegenin eğriliği düşülür). */
+	AETHER9_API double FrontHeight(double Km);
 	AETHER9_API float PowerMade(const FA9MarsSiteRecord& R);
 	AETHER9_API void Tick(FA9MarsSiteRecord& R, float Hours, TArray<FString>& Out);
 	AETHER9_API bool SelfTest(FString& Out);

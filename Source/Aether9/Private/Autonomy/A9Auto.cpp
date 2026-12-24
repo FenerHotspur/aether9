@@ -122,7 +122,7 @@ namespace
 		if (!A9Base::Running(B, Home[W])) { return false; }
 		if (JobKinds[Job].bOutside && Stormy(B)) { return false; }
 		// Arıza uykudan uyandırır; öteki işler iş saatini bekler.
-		return Job == Repair || ShiftOf(W, A9Ops::Today(B) * 24.0) == 0;
+		return Job == Repair || ShiftOf(W, B.Hours) == 0;
 	}
 
 	bool Muted(const FA9BaseRecord& B, int32 Q)
@@ -332,7 +332,7 @@ FString A9Auto::Doing(const FA9BaseRecord& B, int32 W)
 		static const EA9Building Home[3] = { EA9Building::Habitat, EA9Building::Medical, EA9Building::Science };
 		if (!A9Base::Running(B, Home[W])) { return TEXT("Not here yet"); }
 		if (Stormy(B)) { return TEXT("In shelter from the solar storm"); }
-		const uint8 X = ShiftOf(W, A9Ops::Today(B) * 24.0);
+		const uint8 X = ShiftOf(W, B.Hours);
 		if (X) { return X == 4 ? TEXT("Asleep") : X == 1 ? TEXT("Eating") : TEXT("Free time"); }
 	}
 	if (W == Carrier && !B.bRobots) { return TEXT("Not here yet"); }

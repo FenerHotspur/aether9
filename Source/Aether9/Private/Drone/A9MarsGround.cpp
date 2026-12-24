@@ -2,6 +2,7 @@
 
 #include "Drone/A9MarsGround.h"
 
+#include "Autonomy/A9MarsSite.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -10,14 +11,26 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
+#include "Living/A9LunarMemory.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#if WITH_EDITOR
+#include "StaticMeshCompiler.h"
+#endif
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Mars, Log, All);
 
 namespace
 {
 	constexpr double SkyHigh = 6000000.0;      // cm
-	UStaticMesh* MarsMesh(const TCHAR* Name) { return LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Mars/Meshes/%s.%s"), Name, Name), nullptr, LOAD_NoWarn | LOAD_Quiet); }
+	UStaticMesh* MarsMesh(const TCHAR* Name)
+	{
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Mars/Meshes/%s.%s"), Name, Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+#if WITH_EDITOR
+		// Yeni alınan model arka planda derlenirken çarpışması yoktur; zemin ölçümü yanlış çıkmasın diye bitmesi beklenir.
+		if (M && M->IsCompiling()) { FStaticMeshCompilingManager::Get().FinishCompilation({ M }); }
+#endif
+		return M;
+	}
 }
 
 AA9MarsGround::AA9MarsGround()
@@ -130,7 +143,12 @@ bool AA9MarsGround::Begin()
 	for (UStaticMeshComponent* D : Town) { Mid(D); }
 	for (UStaticMeshComponent* D : Works) { Mid(D); }
 	for (UInstancedStaticMeshComponent* C : Rocks) { Mid(C); }
-	SetSun(38.0, 60.0, 0.12);
+	// Hava, sahanın kaydından gelir: toz miktarı ve ufuktaki cephe.
+	const FA9MarsSiteRecord& Site = A9LunarMemory::Get().Base.Auto.Mars;
+	double To = 0.0;
+	const double Km = Site.bActive ? A9MarsSite::FrontKm(Site.Hours, &To) : -1.0;
+	SetSun(38.0, 60.0, Site.bActive ? FMath::Clamp((static_cast<double>(Site.Tau) - 0.35) / 3.0, 0.03, 1.0) : 0.12);
+	SetFront(Km, To);
 	Tick(0.f);
 	UE_LOG(LogA9Mars, Display, TEXT("[A9] MARS kuruldu: %d kaya türü, gizlenen %d, kapanan ışık %d"), Rocks.Num(), Hidden.Num(), Dark.Num());
 	return true;
@@ -167,6 +185,14 @@ void AA9MarsGround::SetSun(double Height, double Heading, double InDust)
 		Lamp->SetLightColor(FLinearColor(1.f, FMath::Lerp(0.70f, 0.88f, static_cast<float>(FMath::Clamp(Sun.Z * 2.0, 0.0, 1.0))), FMath::Lerp(0.56f, 0.72f, static_cast<float>(FMath::Clamp(Sun.Z * 2.0, 0.0, 1.0)))));
 	}
 	for (UMaterialInstanceDynamic* D : Mats) { Light(D); }
+}
+
+void AA9MarsGround::SetFront(double Km, double Heading)
+{
+	UMaterialInstanceDynamic* D = Dome ? Cast<UMaterialInstanceDynamic>(Dome->GetMaterial(0)) : nullptr;
+	if (!D) { return; }
+	const FVector To = FRotator(0.0, Heading, 0.0).Vector();
+	D->SetVectorParameterValue(TEXT("Duvar"), FLinearColor(To.X, To.Y, Km > 0.0 ? FMath::Clamp(A9MarsSite::FrontHeight(Km), 0.0, 0.5) : 0.0, 0.f));
 }
 
 void AA9MarsGround::Tick(float Dt)
