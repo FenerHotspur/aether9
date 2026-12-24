@@ -27,12 +27,12 @@ namespace
 	TAutoConsoleVariable<FString> CVarToyAt(TEXT("a9.OyuncakYer"), TEXT(""), TEXT("Test: ilk oyuncağın bağlandığı yer, kokpit çerçevesinde 'x y z' cm."));
 
 	struct FKind { const TCHAR* Mesh; const TCHAR* Stat; FVector At; double Length; float Yaw; };
-	// Yerler kokpit v3 çerçevesinde (cm): iki ön pencerenin arasındaki direğin üstü ve pencere üst kenarları.
+	// Yerler kokpit v3 çerçevesinde (cm), komutanın gözünden (55, -40, 510): sol pencerenin iki üst köşesi ve pencereler arasındaki direk.
 	const FKind Kinds[] = {
-		{ TEXT("SM_OY_Turna"), nullptr, FVector(108, 0, 543), 9.0, 155.f },
-		{ TEXT("SM_OY_Kukla"), TEXT("Landings"), FVector(106, 22, 543), 7.0, 200.f },
-		{ TEXT("SM_OY_Roket"), TEXT("Dockings"), FVector(106, -22, 543), 7.5, 40.f },
-		{ TEXT("SM_OY_Zil"), TEXT("Splashdowns"), FVector(104, 40, 542), 5.0, 0.f } };
+		{ TEXT("SM_OY_Turna"), nullptr, FVector(113, -20, 535), 8.0, 155.f },
+		{ TEXT("SM_OY_Kukla"), TEXT("Landings"), FVector(111, -6, 533), 7.0, 200.f },
+		{ TEXT("SM_OY_Roket"), TEXT("Dockings"), FVector(112, -62, 532), 6.0, 40.f },
+		{ TEXT("SM_OY_Zil"), TEXT("Splashdowns"), FVector(111, 8, 533), 5.0, 0.f } };
 	// Kuklanın eklemleri: iki omuz, iki kalça (gövde çerçevesi, cm).
 	const FVector Joints[4] = { FVector(0, 1.18, -2.9), FVector(0, -1.18, -2.9), FVector(0, 0.5, -4.5), FVector(0, -0.5, -4.5) };
 	// Kabinin ağırlık merkezine göre yaklaşık yeri: dönünce savrulma bundan doğar.
@@ -228,7 +228,7 @@ void UA9CabinToys::Tick(float DeltaTime)
 		FVector& P = T.Cord.P[Beads - 1];
 		if (!FMath::IsFinite(P.X + P.Y + P.Z) || FVector::Dist(P, Hook) > Kinds[i].Length * 2.0) { for (int32 k = 0; k < Beads; ++k) { T.Cord.P[k] = T.Cord.Old[k] = Hook - FVector(0, 0, T.Cord.Link * k); } }
 		// Ön cam ve tavan: içeride kalır.
-		const FVector Kept(FMath::Clamp(P.X, 60.0, 115.0), P.Y, FMath::Min(P.Z, Hook.Z + 1.0));
+		const FVector Kept(FMath::Clamp(P.X, 60.0, 116.5), P.Y, FMath::Min(P.Z, 552.0));
 		if (!Kept.Equals(P, 1e-4)) { P = Kept; T.Cord.Old[Beads - 1] = Kept; }
 		T.Taut = FMath::FInterpTo(T.Taut, Weight > 4.0 ? 1.f : 0.f, Dt, 4.f);
 

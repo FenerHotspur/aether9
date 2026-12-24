@@ -8,7 +8,7 @@ G='/Game/Aether9/Immersion/';K=P+'Kaynak_Varliklar/Immersion/Oyuncak/'
 @adim('Oyuncak malzemesi')
 def _():
     m=Mat('M_IM_Oyuncak','Materials',two_sided=True);v=m.n('VertexColor');lp=m.n('LocalPosition')
-    N='struct Q{static float h(float3 p){p=frac(p*.3183+.1);p*=17.;return frac(p.x*p.y*p.z*(p.x+p.y+p.z));}static float n(float3 x){float3 i=floor(x),f=frac(x);f=f*f*(3.-2.*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+float3(1,1,1)),f.x),f.y),f.z);}};Q q;'
+    N='struct Q{float h(float3 p){p=frac(p*.3183+.1);p*=17.;return frac(p.x*p.y*p.z*(p.x+p.y+p.z));}float n(float3 x){float3 i=floor(x),f=frac(x);f=f*f*(3.-2.*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+float3(1,1,1)),f.x),f.y),f.z);}};Q q;'
     m.cik(m.h(N+'float w=smoothstep(.70,.78,q.n(lp*1.7)*.6+q.n(lp*7.)*.4);return lerp(c,c*float3(.55,.48,.40)+.02,w*.8)*(.88+.18*q.n(lp*4.));',c=v,lp=lp),'MP_BASE_COLOR')
     m.cik(v,'MP_METALLIC','A');m.cik(m.h(N+'return .36+.22*q.n(lp*3.);',unreal.CustomMaterialOutputType.CMOT_FLOAT1,lp=lp),'MP_ROUGHNESS')
     m.cik(m.h('return c*.012*ResolvedView.OneOverPreExposure;',c=v),'MP_EMISSIVE_COLOR');m.bit()
