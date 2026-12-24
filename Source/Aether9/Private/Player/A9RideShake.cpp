@@ -18,6 +18,10 @@ namespace
 {
 	TAutoConsoleVariable<int32> CVarRide(TEXT("a9.Sarsinti"), 100, TEXT("Kalkış ve dönüşte görüntü sarsıntısı (%), 0 = kapalı."));
 	TAutoConsoleVariable<int32> CVarEyes(TEXT("a9.GozBulanik"), 1, TEXT("Titreşimde bulanık görme: 0 kapalı, 1 açık. Bilinç kaybı her durumda çalışır."));
+	FAutoConsoleCommandWithWorld CmdOut(TEXT("a9.Bayil"), TEXT("Test: savrulma ve bilinç kaybı."), FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
+	{
+		if (UA9RideShake* R = World ? UA9RideShake::Get(World->GetFirstPlayerController()) : nullptr) { R->Tumble(); }
+	}));
 	float Wave(float X) { return FMath::Clamp(FMath::PerlinNoise1D(X) * 2.f, -1.f, 1.f); }
 }
 
