@@ -1,71 +1,62 @@
-# Görev tableti: elde tutulan, boyası aşınmış metal kutu. Blender'da modellenip saydam zeminle tek resim olarak işlenir; yazılar oyunda camın üstüne basılır.
-#   python3 Tools/a9_tablet_uret.py <çıktı.png> [genişlik]      cam: resimde beyaz maske için ikinci argümandan sonra "maske"
-import bpy, sys, math, random
-from mathutils import Vector
-CIK = sys.argv[1]; W = int(sys.argv[2]) if len(sys.argv) > 2 else 2048; H = W*3//4
-bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; random.seed(9)
-def mal(ad, kur):
-    m = bpy.data.materials.new(ad); m.use_nodes = True; n = m.node_tree.nodes; l = m.node_tree.links; b = n['Principled BSDF']; kur(n, l, b); return m
-def boya(renk, esik=.572, cok=1.):
-    def k(n, l, b):
-        tc = n.new('ShaderNodeTexCoord'); geo = n.new('ShaderNodeNewGeometry')
-        def gur(s, d=6., r=.6): t = n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = s; t.inputs['Detail'].default_value = d; t.inputs['Roughness'].default_value = r; l.new(tc.outputs['Object'], t.inputs['Vector']); return t.outputs['Fac']
-        def mat(op, a, c): t = n.new('ShaderNodeMath'); t.operation = op; [l.new(q, t.inputs[i]) if hasattr(q, 'links') else setattr(t.inputs[i], 'default_value', q) for i, q in enumerate((a, c))]; return t.outputs[0]
-        def ramp(f, a, c): t = n.new('ShaderNodeMapRange'); t.interpolation_type = 'SMOOTHSTEP'; l.new(f, t.inputs[0]); t.inputs[1].default_value = a; t.inputs[2].default_value = c; return t.outputs[0]
-        def mix(f, a, c):
-            t = n.new('ShaderNodeMix'); t.data_type = 'RGBA'; l.new(f, t.inputs[0])
-            for i, q in ((6, a), (7, c)): (l.new(q, t.inputs[i]) if hasattr(q, 'links') else setattr(t.inputs[i], 'default_value', (*q, 1)))
-            return t.outputs[2]
-        bev = n.new('ShaderNodeBevel'); bev.inputs['Radius'].default_value = .055; bev.samples = 8; dot = n.new('ShaderNodeVectorMath'); dot.operation = 'DOT_PRODUCT'; l.new(bev.outputs[0], dot.inputs[0]); l.new(geo.outputs['Normal'], dot.inputs[1])
-        kenar = ramp(dot.outputs['Value'], .999, .90)                       # keskin kenar = 1
-        g1, g2, g3 = gur(1.3), gur(7.), gur(34., 8.)
-        a = mat('ADD', mat('ADD', mat('MULTIPLY', g2, .55), mat('MULTIPLY', g3, .45)), mat('MULTIPLY', kenar, .34*cok))
-        a = mat('ADD', a, mat('MULTIPLY', mat('SUBTRACT', g1, .5), .22))
-        astar = ramp(a, esik, esik+.012); metal = ramp(a, esik+.030, esik+.042)
-        kir = ramp(mat('ADD', mat('MULTIPLY', gur(3.1), .7), mat('MULTIPLY', g3, .3)), .42, .70)
-        c = mix(kir, renk, tuple(x*.50 for x in renk)); c = mix(astar, c, (.50, .47, .39)); c = mix(metal, c, (.42, .41, .39)); l.new(c, b.inputs['Base Color']); l.new(metal, b.inputs['Metallic'])
-        r = mat('ADD', mat('MULTIPLY', g2, .35), .30); l.new(r, b.inputs['Roughness'])
-        ciz = n.new('ShaderNodeTexNoise'); mp = n.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, 0, .5); mp.inputs['Scale'].default_value = (3, 160, 3); l.new(tc.outputs['Object'], mp.inputs[0]); l.new(mp.outputs[0], ciz.inputs['Vector'])
-        bm = n.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = .7; bm.inputs['Distance'].default_value = .02; hh = mat('SUBTRACT', mat('MULTIPLY', ramp(ciz.outputs['Fac'], .70, .78), -.35), mat('MULTIPLY', astar, .6)); l.new(mat('ADD', hh, mat('MULTIPLY', gur(60.), .25)), bm.inputs['Height']); l.new(bm.outputs[0], b.inputs['Normal'])
-    return k
-def duz(renk, met=0., ruf=.5, isi=None):
-    def k(n, l, b):
-        b.inputs['Base Color'].default_value = (*renk, 1); b.inputs['Metallic'].default_value = met; b.inputs['Roughness'].default_value = ruf
-        if isi: b.inputs['Emission Color'].default_value = (*isi[:3], 1); b.inputs['Emission Strength'].default_value = isi[3]
-    return k
-GRI = mal('gri', boya((.145, .165, .135))); KOYU = mal('koyu', boya((.030, .031, .032), .635)); CELIK = mal('celik', boya((.30, .30, .29), .55)); LAST = mal('lastik', duz((.018, .018, .018), 0, .8)); TUR = mal('turuncu', boya((.42, .12, .018), .62)); KREM = mal('krem', boya((.50, .46, .36), .64))
-CAM = mal('cam', duz((.004, .006, .005), 0, .10)); KAGIT = mal('kagit', boya((.52, .46, .33), .9)); LAMBA = mal('lamba', duz((.05, .22, .07), 0, .3, (.10, .75, .22, 1.2)))
-def kutu(ad, x, y, z, w, h, d, m, bev=.04, seg=4, rot=0.):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(x, y, z), rotation=(0, 0, rot)); o = bpy.context.object; o.name = ad; o.scale = (w, h, d); bpy.ops.object.transform_apply(scale=True, location=False, rotation=False)
-    q = o.modifiers.new('b', 'BEVEL'); q.width = bev; q.segments = seg; q.limit_method = 'ANGLE'; o.data.materials.append(m); [setattr(f, 'use_smooth', True) for f in o.data.polygons]; return o
-def sil(ad, x, y, z, r, d, m, v=48, bev=.015):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=v, radius=r, depth=d, location=(x, y, z)); o = bpy.context.object; q = o.modifiers.new('b', 'BEVEL'); q.width = bev; q.segments = 3; q.limit_method = 'ANGLE'; o.data.materials.append(m); [setattr(f, 'use_smooth', True) for f in o.data.polygons]; return o
-def oyuk(o, *a, **k):
-    c = kutu('kes', *a, **k); c.hide_render = True; c.display_type = 'WIRE'; q = o.modifiers.new('o', 'BOOLEAN'); q.object = c; q.operation = 'DIFFERENCE'; q.solver = 'EXACT'
-# birim: 1 = 10 cm. gövde 7.4 x 5.3; cam 5.3 x 3.9
-g = kutu('govde', 0, 0, 0, 7.4, 5.3, .62, GRI, .16, 6); oyuk(g, -.35, .10, .30, 5.62, 4.22, .36, GRI, bev=.10)
-c = kutu('cerceve', -.35, .10, .26, 5.60, 4.20, .20, KOYU, .05); oyuk(c, -.35, .10, .30, 5.22, 3.86, .5, KOYU, bev=.16)
-kutu('cam', -.35, .10, .16, 5.3, 3.95, .06, CAM, .02)
-for sx in (-1, 1):
-    for sy in (-1, 1): kutu('kose', sx*3.52, sy*2.47, 0, .62, .62, .78, LAST, .14, 5); sil('civ', sx*3.52, sy*2.47, .40, .10, .05, CELIK)
-def vida(x, y, a):
-    sil('v', x, y, .315, .075, .05, CELIK, bev=.012); kutu('y', x, y, .345, .13, .018, .012, LAST, .001, 1, a)
-for i, x in enumerate((-2.6, -1.2, .3, 1.7)): vida(x+.75, 2.42, i*1.3); vida(x, -2.42, i*.8+.4)
-for i, y in enumerate((1.3, 0, -1.3)): vida(-3.46, y, i*1.7)
-# sağ sütun: sayfa seçici, lamba, hoparlör
-sil('halka', 3.08, 1.30, .33, .40, .06, KOYU); sil('dugme', 3.08, 1.30, .46, .31, .28, KREM, 28, .03); kutu('ibre', 3.08, 1.47, .61, .05, .24, .02, TUR, .004, 1)
-sil('lh', 3.08, .62, .33, .13, .06, CELIK); sil('lamba', 3.08, .62, .37, .09, .06, LAMBA, bev=.03)
-for i in range(3): kutu('tus', 3.08, .10-i*.46, .36, .52, .33, .16, (KREM, KREM, TUR)[i], .035); kutu('yuva', 3.08, .10-i*.46, .30, .64, .43, .05, KOYU, .02)
-for i in range(4):
-    for j in range(5): sil('d', 2.86+j*.11, -1.56-i*.11, .313, .032, .01, LAST, 12, .002)
-kutu('bant', -.45, -2.31, .37, 1.35, .26, .012, KAGIT, .004, 1, -.03)
-bpy.ops.object.text_add(location=(-.45, -2.365, .380), rotation=(0, 0, -.03)); t = bpy.context.object; t.data.body = 'AETHER 9  /  CDR'; t.data.size = .17; t.data.align_x = 'CENTER'; t.data.font = bpy.data.fonts.load('/root/.fonts/share-tech-mono-latin-400-normal.ttf'); t.data.materials.append(LAST)
-bpy.ops.object.text_add(location=(-3.05, 2.37, .312)); t = bpy.context.object; t.data.body = 'FLIGHT PLAN UNIT'; t.data.size = .10; t.data.font = bpy.data.fonts.load('/root/.fonts/michroma-latin-400-normal.ttf'); t.data.materials.append(KREM)
-# ışık: sol üstten sert, sağdan zayıf soğuk dolgu, karanlık oda
-def alan(p, s, e, r, hedef=(0, 0, 0)):
-    d = bpy.data.lights.new('l', 'AREA'); d.size = s; d.energy = e; d.color = r; o = bpy.data.objects.new('l', d); o.location = p; o.rotation_euler = (Vector(hedef)-Vector(p)).to_track_quat('-Z', 'Y').to_euler(); sc.collection.objects.link(o)
-alan((-6, 6, 6.5), 1.6, 620, (1, .95, .86)); alan((8, -2, 5), 4, 130, (.70, .82, 1)); alan((0, -8, 3), 5, 60, (1, .9, .8))
-w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.05, .055, .06, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .7
-cd = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', cd); cam.location = (0, 0, 24); cd.lens = 100; cd.sensor_width = 36; sc.collection.objects.link(cam); sc.camera = cam
-sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 48; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 4; sc.render.film_transparent = True; sc.render.resolution_x = W; sc.render.resolution_y = H; sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = 0
-sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.render.filepath = CIK; bpy.ops.render.render(write_still=True)
+# Görev tableti gövdesi: sahibin Gemini resmi (Kaynak_Varliklar/Menu/Kaynak/tablet_gemini.png) düz karşıdan bakışa çevrilir, camı boşaltılır,
+# lambalar söndürülür, tuş ve plaka yazıları Aether9'a uyarlanır. python3 Tools/a9_tablet_uret.py  -> T_A9_Tablet.png, T_A9_Tablet_Lamba.png, T_A9_Tablet_Ay.png
+import cv2,numpy as np,cairocffi as c,os
+from PIL import Image,ImageDraw,ImageFont
+D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';M=D+'Kaynak_Varliklar/Menu/'
+a=cv2.imread(M+'Kaynak/tablet_gemini.png',-1);k=a.shape[1]/2212
+P=np.array([[527,437],[1262,240],[1450,552],[690,757]],np.float32)*k
+W=1000;H=int(W/1.63);x0,y0=300,190;TW,TH=1540,2100
+H0=cv2.getPerspectiveTransform(P,np.array([[x0,y0],[x0+W,y0],[x0+W,y0+H],[x0,y0+H]],np.float32))
+f=a.astype(np.float32);f[...,:3]*=f[...,3:]/255
+o=cv2.warpPerspective(f,H0,(TW,TH),flags=cv2.INTER_CUBIC);al=np.clip(o[...,3:]/255,0,1)
+g=np.clip(np.where(al>.004,o[...,:3]/np.maximum(al,.004),90),0,255).astype(np.float32)
+# --- cam: mürekkepsiz piksellerden düzgün zemin
+gx0,gy0,gx1,gy1=x0-2,y0-4,x0+W-2,y0+H+2
+r=g[gy0:gy1,gx0:gx1].copy();h,w=r.shape[:2];Y,X=np.mgrid[0:h,0:w].astype(np.float32);u,v=X/w*2-1,Y/h*2-1
+gray=r.mean(2);yer=cv2.morphologyEx(gray,cv2.MORPH_CLOSE,np.ones((25,25)))
+ok=(gray>yer-7)&(gray>105)&(X>45)&(X<w-60)&(Y>45)&(Y<h-25);ok=cv2.erode(ok.astype(np.uint8),np.ones((5,5)))>0
+ok&=~(((X-268)/145)**2+((Y-330)/160)**2<1)
+B=np.stack([u**i*v**j for i in range(4) for j in range(4-i)],-1);i=np.random.default_rng(1).choice(np.flatnonzero(ok),20000)
+z=np.stack([B@np.linalg.lstsq(B.reshape(-1,10)[i],r[...,q].ravel()[i],rcond=None)[0] for q in range(3)],-1)
+z+=cv2.GaussianBlur(np.random.default_rng(2).normal(0,1,(h,w)).astype(np.float32),(0,0),1.2)[...,None]*2.2
+ken=np.minimum(np.minimum(X-6,w-1-X-22),np.minimum(Y-26,h-1-Y-4));t=np.clip(ken/16,0,1)[...,None];g[gy0:gy1,gx0:gx1]=r*(1-t)+z*t
+# --- yazı yardımcısı
+def yaz(p,m,cx,cy,rk,pt,ad='BarlowCondensed-Medium',egim=0,ara=0):
+    F=ImageFont.truetype(D+'Content/Slate/Fonts/%s.ttf'%ad,pt*3);L=Image.new('L',(TW,240*1),0);d=ImageDraw.Draw(L)
+    ws=[d.textlength(ch,font=F)+ara*3 for ch in m];tx=TW/2-sum(ws)/2
+    for ch,q in zip(m,ws): d.text((tx,120),ch,font=F,fill=255,anchor='lm');tx+=q
+    A=np.array([[1/3,0,cx-TW/6],[egim/3,1/3,cy-40-egim*TW/6]],np.float32);l=cv2.warpAffine(np.asarray(L),A,(p.shape[1],p.shape[0]),flags=cv2.INTER_AREA).astype(np.float32)[...,None]/255
+    p[:]=p*(1-l*.92)+np.array(rk,np.float32)*l*.92
+def bul(x,y): return cv2.perspectiveTransform(np.array([[np.array([x,y])*k]],np.float32),H0)[0,0]
+def doldur(x0,y0,x1,y1,esik,koyu):          # yazıyı siler
+    x0,y0,x1,y1=map(int,(x0,y0,x1,y1));q=np.clip(g[y0:y1,x0:x1],0,255).astype(np.uint8);l=q.mean(2);m=((l<esik) if koyu else (l>esik)).astype(np.uint8);m=cv2.dilate(m,np.ones((5,5)));g[y0:y1,x0:x1]=cv2.inpaint(q,m,5,cv2.INPAINT_TELEA)
+# --- lambalar
+L=[bul(792,868),bul(880,845),bul(971,821)];kare=[]
+gri=None
+for n,(lx,ly) in enumerate(L):
+    lx,ly=int(lx),int(ly);s=(slice(ly-42,ly+42),slice(lx-52,lx+52));q=np.clip(g[s],0,255).astype(np.uint8)
+    m=np.zeros(q.shape[:2],np.uint8);l=q.astype(np.float32).mean(2);ic=np.zeros_like(m);ic[13:-13,13:-13]=1
+    yr=cv2.morphologyEx(l,cv2.MORPH_CLOSE,np.ones((21,21)));m=((l<yr-9)&(ic>0)).astype(np.uint8);tem=cv2.inpaint(q,cv2.dilate(m,np.ones((5,5))),6,cv2.INPAINT_TELEA);kare.append((s,tem,lx,ly))
+gri=cv2.GaussianBlur(cv2.morphologyEx(kare[0][1],cv2.MORPH_CLOSE,np.ones((33,33),np.uint8)),(0,0),6).astype(np.float32);yan=kare[2][1].astype(np.float32)
+MA=np.zeros(gri.shape[:2],np.float32);cv2.rectangle(MA,(4,3),(MA.shape[1]-5,MA.shape[0]-4),1,-1);MA=cv2.GaussianBlur(MA,(0,0),2.)[...,None]
+ADL=[('COMP','ACTY'),('MASTER','ALARM'),('NEW','TASK')];S=np.zeros((84,104*3,4),np.uint8)
+for n,((s,tem,lx,ly),ad) in enumerate(zip(kare,ADL)):
+    q=g[s]*(1-MA)+gri*MA;g[s]=q
+    ya=yan.copy()
+    if n==0: l_=ya.mean(2,keepdims=True)/255;ya=l_*np.array([196,250,214],np.float32)
+    e=np.zeros((84,104,3),np.float32)+ya
+    for p,cx,cy in((g,lx,ly),(e,52,42)): yaz(p,ad[0],cx,cy-11,(38,42,44),20,ara=1);yaz(p,ad[1],cx,cy+12,(38,42,44),20,ara=1)
+    S[:,n*104:(n+1)*104,:3]=np.clip(e,0,255);S[:,n*104:(n+1)*104,3]=(MA[...,0]*255)
+# --- üç siyah tuş: sayfalar
+for (sx,sy),m in zip(((821,937),(916,911),(1010,884)),('MISSION','SHIP','LOG')):
+    x,y=bul(sx,sy);doldur(x-42,y-20,x+42,y+20,78,False);yaz(g,m,x,y,(214,226,230),25,ara=1)
+# --- plaka: gerçek kurum adı yerine kendi plakamız
+p0=[bul(*q) for q in((1254,1288),(1530,1219),(1530,1312),(1262,1377))];q=np.array([(p0[0]+np.array([22,14])),(p0[1]+np.array([-22,14])),(p0[2]+np.array([-22,-10])),(p0[3]+np.array([22,-10]))])
+m=np.zeros((TH,TW),np.float32);cv2.fillPoly(m,[q.astype(np.int32)],1.);m=cv2.GaussianBlur(m,(0,0),2)[...,None];n_=cv2.GaussianBlur(np.random.default_rng(3).normal(0,1,(TH,TW)).astype(np.float32),(0,0),2)[...,None]*10
+g=g*(1-m)+(np.array([44,42,40],np.float32)+n_)*m;or_=q.mean(0);e=(q[1]-q[0]);e=e[1]/e[0]
+for dy,t,pt in((-24,'AETHER PROGRAM',26),(0,'LUNAR MISSION TABLET',21),(23,'PART A9-1107   SERIAL 009',18)): yaz(g,t,or_[0],or_[1]+dy,(190,202,206),pt,egim=e,ara=1)
+out=np.dstack([np.clip(g,0,255),np.clip(al*255,0,255)]).astype(np.uint8);cv2.imwrite(M+'T_A9_Tablet.png',out);cv2.imwrite(M+'T_A9_Tablet_Lamba.png',S)
+print('cam',(x0+4)/TW,(y0+22)/TH,(x0+W-22)/TW,(y0+H-2)/TH,'lamba',[(lx/TW,ly/TH) for _,_,lx,ly in kare],'tus',[tuple(bul(*s)/np.array([TW,TH])) for s in((821,937),(916,911),(1010,884))])
+# --- Ay: aynı resimdeki disk, sıvı kristal grisi
+x,y=x0+268-2,y0+330-4;q=o[int(y-138):int(y+138),int(x-124):int(x+124),:3];l=cv2.resize(q,(256,256),interpolation=cv2.INTER_AREA).mean(2);Y,X=np.mgrid[0:256,0:256]
+ma=np.clip(121-np.hypot(X-127.5,Y-127.5),0,1);A=np.clip((214-l)/150,0.04,.85)*ma;cv2.imwrite(M+'T_A9_Tablet_Ay.png',np.dstack([np.full((256,256,3),(38,44,42),np.uint8),(A*255).astype(np.uint8)]))

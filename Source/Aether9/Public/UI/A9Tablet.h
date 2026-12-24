@@ -1,6 +1,6 @@
 // A9Tablet.h
 // Görev tableti (sahibin fikri, 2026-12-24): eskimiş metal bir kutu. Tab ya da kısa View ile ele alınır. Uçuş durmaz.
-// Dönem: elde taşınan ekran 1969'da yoktu; dayanak Apollo DSKY'sinin yeşil elektrolüminesan paneli ve 1964'ün düz plazma ekranıdır. Bu boya küçülmüş olması alternatif tarihtir.
+// Gövde sahibin Gemini resmidir. Dönem: ilk sıvı kristal gösterge 1968'dedir (RCA); elde taşınan böyle bir tablet 1969'da yoktu, alternatif tarihtir.
 // Sayfalar: MISSION (amaç, şimdiki iş, öncekiler), SHIP (gerçek göstergeler), LOG (telsizde söylenenler).
 // Ekrandaki görev satırları burada kalır, bu yüzden ekranda sönebilirler. Konsol: a9.Tablet ac | kapat | sayfa <0-2> | durum
 #pragma once
@@ -27,7 +27,8 @@ public:
 	UPROPERTY(Transient) TObjectPtr<UTexture2D> Body;
 	UPROPERTY(Transient) TObjectPtr<UTexture2D> Glass;
 	UPROPERTY(Transient) TObjectPtr<UTexture2D> Shine;
-	UPROPERTY(Transient) TObjectPtr<UTexture2D> Dots;
+	UPROPERTY(Transient) TObjectPtr<UTexture2D> Lamps;
+	UPROPERTY(Transient) TObjectPtr<UTexture2D> Moon;
 	void Redraw() { Invalidate(EInvalidateWidgetReason::Paint); }
 
 protected:
@@ -35,7 +36,7 @@ protected:
 	virtual FReply NativeOnKeyDown(const FGeometry& G, const FKeyEvent& E) override;
 
 private:
-	FSlateBrush BodyBrush, GlassBrush, ShineBrush, DotBrush;
+	FSlateBrush BodyBrush, GlassBrush, ShineBrush, LampBrush, MoonBrush;
 	friend class UA9TabletSubsystem;
 };
 
@@ -65,6 +66,8 @@ public:
 	FString Debug(const TArray<FString>& Args);
 
 	int32 Page = 0;
+	/** Yeni iş geldi, tablette okunmadı: NEW TASK lambası. */
+	bool bUnread = false;
 	FString Now, Why, Numbers, Hand;
 	double NowAt = 0.0, NumbersAt = -100.0, HandAt = -100.0;
 	TArray<FA9TabletLine> Before, Log;

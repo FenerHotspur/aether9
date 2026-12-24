@@ -21,6 +21,7 @@
 #include "Moonbase/A9CrewMember.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
+#include "Save/A9SaveStore.h"
 #include "UI/A9BaseBoardWidget.h"
 #include "UI/A9MenuSubsystem.h"
 

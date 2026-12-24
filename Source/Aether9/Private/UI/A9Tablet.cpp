@@ -11,11 +11,13 @@
 #include "Kismet/GameplayStatics.h"
 #include "Language/A9Language.h"
 #include "Mission/A9MissionProgram.h"
+#include "Navigation/A9NavigationSubsystem.h"
 #include "Operations/A9Operations.h"
 #include "Photo/A9PhotoSubsystem.h"
 #include "Radio/A9RadioSubsystem.h"
 #include "Rendering/DrawElements.h"
 #include "Semiotic/A9Semiotic.h"
+#include "Spacecraft/GuidanceComputerComponent.h"
 #include "Spacecraft/ShipSystemsComponent.h"
 #include "Spacecraft/SpacecraftActor.h"
 #include "UI/A9MenuSubsystem.h"
@@ -25,9 +27,16 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Tablet, Log, All);
 
 namespace
 {
-	// Resimdeki cam, 0-1 (Tools/a9_tablet_uret.py: kamera 24, mercek 100, algılayıcı 36).
-	constexpr double GlassL = 0.1545, GlassR = 0.7638, GlassT = 0.1840, GlassB = 0.7850;
-	const TCHAR* const PageNames[UA9TabletSubsystem::PagesN] = { TEXT("MISSION"), TEXT("SHIP"), TEXT("LOG") };
+	// Resimdeki yerler, 0-1 (Tools/a9_tablet_uret.py yazar): cam, üç lamba, üç sayfa tuşu.
+	constexpr double ArtW = 1540.0, ArtH = 2100.0, GlassL = 0.1974, GlassR = 0.8299, GlassT = 0.1010, GlassB = 0.3814;
+	constexpr double LampX[3] = { 0.2279, 0.3019, 0.3779 }, LampY = 0.4886, LampW = 104.0 / ArtW, LampH = 84.0 / ArtH;
+	constexpr double KeyX[3] = { 0.2237, 0.3032, 0.3824 }, KeyY = 0.5455;
+	/** Yedi parçalı hane: üst, sağ üst, sağ alt, alt, sol alt, sol üst, orta. */
+	int32 Segments(TCHAR C)
+	{
+		static const int32 D[10] = { 63, 6, 91, 79, 102, 109, 125, 7, 127, 111 };
+		return C >= TEXT('0') && C <= TEXT('9') ? D[C - TEXT('0')] : (C == TEXT('-') ? 64 : 0);
+	}
 }
 
 // ---------------------------------------------------------------------------
@@ -60,96 +69,211 @@ int32 UA9TabletWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 		return Layer + 4;
 	}
 
-	// Aşağıdan ele gelir, elde çok hafif oynar.
-	const double E = FMath::InterpEaseOut(0.0, 1.0, static_cast<double>(FMath::Clamp(Open, 0.f, 1.f)), 3.0);
+	// Önce bütünüyle aşağıdan gelir, sonra yüze yaklaşır: cam ve sayfa tuşları okunacak boya gelir. Elde çok hafif oynar.
+	const double E = FMath::InterpEaseOut(0.0, 1.0, FMath::Clamp(Open / 0.6, 0.0, 1.0), 3.0), Z = FMath::InterpEaseInOut(0.0, 1.0, FMath::Clamp((Open - 0.35) / 0.65, 0.0, 1.0), 2.4);
 	P.Alpha = static_cast<float>(FMath::Min(1.0, E * 1.6));
-	P.Box(0, 0, P.S.X, P.S.Y, FLinearColor(0.f, 0.f, 0.f, 0.38f));
-	const double H = FMath::Min(P.S.Y * 1.02, P.S.X * 0.62), W = H * 4.0 / 3.0;
-	// Tam piksele oturur: nokta ızgarası kayarken titremesin.
-	const double X0 = FMath::RoundToDouble((P.S.X - W) * 0.5 + FMath::PerlinNoise1D(Clock * 0.21f) * 5.0 * K), Y0 = FMath::RoundToDouble((P.S.Y - H) * 0.5 + (1.0 - E) * P.S.Y * 0.75 + FMath::PerlinNoise1D(Clock * 0.27f + 9.f) * 6.0 * K);
+	P.Box(0, 0, P.S.X, P.S.Y, FLinearColor(0.f, 0.f, 0.f, 0.34f));
+	const double Zoom = FMath::Lerp(0.49, 0.90, Z) * P.S.Y / 1080.0, W = ArtW * Zoom, H = ArtH * Zoom;
+	// Tam piksele oturur: yazı kayarken titremesin.
+	const double X0 = FMath::RoundToDouble((P.S.X - W) * 0.5 + FMath::PerlinNoise1D(Clock * 0.21f) * 5.0 * K), Y0 = FMath::RoundToDouble(FMath::Lerp((P.S.Y - H) * 0.5, -34.0 * K, Z) + (1.0 - E) * P.S.Y * 1.0 + FMath::PerlinNoise1D(Clock * 0.27f + 9.f) * 6.0 * K);
 	auto Image = [&](const FSlateBrush& B, double X, double Y, double Ww, double Hh, float A, int32 Up)
 	{
 		FSlateDrawElement::MakeBox(Out, Layer + Up, G.ToPaintGeometry(FVector2f(static_cast<float>(Ww), static_cast<float>(Hh)), FSlateLayoutTransform(FVector2f(static_cast<float>(X), static_cast<float>(Y)))), &B, ESlateDrawEffect::None, FLinearColor(1.f, 1.f, 1.f, A * P.Alpha));
 	};
-	if (Body) { Image(BodyBrush, X0, Y0, W, H, 1.f, 1); } else { P.Box(X0 + W * 0.07, Y0 + H * 0.09, W * 0.86, H * 0.82, FLinearColor(0.05f, 0.055f, 0.05f), 1); }
+	if (Body) { Image(BodyBrush, X0, Y0, W, H, 1.f, 1); } else { P.Box(X0 + W * 0.04, Y0 + H * 0.02, W * 0.92, H * 0.94, FLinearColor(0.55f, 0.52f, 0.42f), 1); }
 
-	// ---- Camın içi. Yazı, açılırken ve sayfa değişince tüp gibi ısınır.
-	P.Layer = Layer + 2;
-	const double L = X0 + W * GlassL + 34.0 * K, R = X0 + W * GlassR - 34.0 * K, Top = Y0 + H * GlassT + 24.0 * K, Bot = Y0 + H * GlassB - 24.0 * K, Wide = R - L;
-	const float Warm = FMath::Clamp(Turned / 0.35f, 0.f, 1.f), Flick = 0.97f + 0.03f * FMath::Sin(Clock * 47.f);
-	const float All = P.Alpha;
-	P.Alpha = All * Warm * Flick;
-	// Tek renk, beyaza yakın açık yeşil (elektrolüminesan panel; Apollo DSKY'si de böyleydi): önem parlaklıkla, durum şekille ve yanıp sönmeyle anlatılır.
-	const FLinearColor Ink(0.60f, 0.92f, 0.66f), Soft(0.155f, 0.36f, 0.20f), Rule(0.060f, 0.155f, 0.082f), Hot(0.86f, 1.f, 0.88f);
-	const double Kt = K * 1.32;
-	auto Px = [&](double N) { return Font(EFace::Mono, N * Kt); };
-	P.bPlasma = true;
-	P.Box(X0 + W * GlassL, Y0 + H * GlassT, W * (GlassR - GlassL), H * (GlassB - GlassT), FLinearColor(0.05f, 0.22f, 0.10f, 0.085f));   // katmanın zemin ışıması
-	double X = L;
-	for (int32 i = 0; i < UA9TabletSubsystem::PagesN; ++i)
+	// ---- Gerçek durum: yalnız pilotun içinde oturduğu geminin değerleri; başka yerde uydurma sayı yok.
+	const APlayerController* PC = GetOwningPlayer();
+	const APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+	const ASpacecraftActor* Craft = Pawn ? Cast<ASpacecraftActor>(Pawn->GetAttachParentActor()) : nullptr;
+	const UShipSystemsComponent* Sys = Craft ? Craft->FindComponentByClass<UShipSystemsComponent>() : nullptr;
+	const UGuidanceComputerComponent* Agc = Craft ? Craft->FindComponentByClass<UGuidanceComputerComponent>() : nullptr;
+	const UA9NavigationSubsystem* NavS = Craft && GetWorld() ? GetWorld()->GetSubsystem<UA9NavigationSubsystem>() : nullptr;
+	const FA9NavState* Nav = NavS && NavS->GetState().Target != EA9NavTarget::None ? &NavS->GetState() : nullptr;
+	auto Level = [](float V) { return V < 0.08f ? EA9State::Critical : (V < 0.20f ? EA9State::Caution : EA9State::Normal); };
+	EA9State Worst = EA9State::Normal;
+	if (Sys)
 	{
-		const bool bOn = i == T->Page;
-		const double Tw = P.Text(Tr(PageNames[i]), Px(16.0), X, Top, bOn ? Hot : Soft, 0.0, false);
-		if (bOn) { P.Box(X, Top + 28.0 * Kt, Tw - 3.0 * Kt, 2.0 * Kt, Hot, 1); }
-		X += Tw + 34.0 * Kt;
+		const FShipSystemsState& Q = Sys->GetState();
+		auto Add = [&Worst](EA9State X) { if (X == EA9State::Critical || (X == EA9State::Caution && Worst == EA9State::Normal)) { Worst = X; } };
+		Add(Level(Q.MainFuelFraction)); Add(Level(Q.RCSFuelFraction)); Add(Level(Q.O2TankFraction)); Add(Level(Q.BatteryFraction));
+		Add(Q.CabinCO2 > 15.f ? EA9State::Critical : (Q.CabinCO2 > 7.6f ? EA9State::Caution : EA9State::Normal));
+		if (Q.RCSQuadsFailed > 0) { Add(EA9State::Caution); }
+		if (Agc && Agc->IsProgramAlarmActive()) { Add(EA9State::Caution); }
 	}
-	P.Box(L, Top + 32.0 * Kt, Wide, 1.0, Rule);
-	double Y = Top + 56.0 * Kt;
+
+	// ---- Lambalar: bilgisayar çalışıyor, uyarı var, okunmamış iş var. Üç sayfa tuşundan açık olanın altında ışık.
+	if (Lamps)
+	{
+		const bool bOn[3] = { Turned < 0.30f || (Agc && Agc->GetDisplay().bPowered && Agc->GetDisplay().bCompActivity), Worst == EA9State::Critical ? FMath::Fmod(Clock, 0.8f) < 0.5f : Worst == EA9State::Caution, T->bUnread };
+		for (int32 i = 0; i < 3; ++i)
+		{
+			if (!bOn[i]) { continue; }
+			const_cast<FSlateBrush&>(LampBrush).SetUVRegion(FBox2f(FVector2f(i / 3.f, 0.f), FVector2f((i + 1) / 3.f, 1.f)));
+			Image(LampBrush, X0 + W * (LampX[i] - LampW * 0.5), Y0 + H * (LampY - LampH * 0.5), W * LampW, H * LampH, 1.f, 2);
+		}
+	}
+	P.Layer = Layer + 2;
+	P.Box(X0 + W * KeyX[T->Page] - 40.0 * Zoom, Y0 + H * KeyY + 20.0 * Zoom, 80.0 * Zoom, 5.0 * Zoom, FLinearColor(1.f, 0.62f, 0.20f), 1);
+
+	// ---- Camın içi: soluk zemin üstünde koyu sıvı kristal (ilk örneği 1968). Sayfa değişince kristal yavaş döner.
+	const double Kg = Zoom / 0.90;   // yaklaşırken yazı da büyür
+	const double L = X0 + W * GlassL + 30.0 * Kg, R = X0 + W * GlassR - 30.0 * Kg, Top = Y0 + H * GlassT + 24.0 * Kg, Bot = Y0 + H * GlassB - 18.0 * Kg, Wide = R - L;
+	const float Warm = FMath::Clamp(Turned / 0.35f, 0.f, 1.f), All = P.Alpha;
+	P.Alpha = All * Warm;
+	// Tek renk: önem koyulukla, durum şekille ve yanıp sönmeyle anlatılır.
+	const FLinearColor Ink(0.012f, 0.016f, 0.014f, 0.90f), Soft(0.012f, 0.016f, 0.014f, 0.62f), Rule(0.012f, 0.016f, 0.014f, 0.26f), Hot(0.f, 0.f, 0.f, 1.f), Paper(0.60f, 0.61f, 0.50f);
+	const double Kt = Kg * 1.10;
+	auto Px = [&](double N) { return Font(N < 18.5 ? EFace::Medium : EFace::Regular, N * 1.10 * Kt, 12); };
+	P.bLcd = true;
+	auto Tag = [&](const FString& N, double X, double Yy, double Ww)
+	{
+		P.Box(X, Yy, Ww, 23.0 * Kt, Ink);
+		P.bLcd = false; P.Text(N, Font(EFace::Medium, 17.0 * Kt, 40), X + Ww * 0.5, Yy - 0.5 * Kt, Paper, 0.5, false); P.bLcd = true;
+	};
+	// Yedi parçalı haneler; sönük parçalar camda hayal gibi görünür.
+	auto Digits = [&](const FString& N, int32 Count, double X, double Yy, double Hh)
+	{
+		const double Dw = Hh * 0.52, Sl = Hh * 0.05, Th = Hh * 0.115;
+		for (int32 i = 0; i < Count; ++i)
+		{
+			const int32 At = N.Len() - Count + i, M = At >= 0 ? Segments(N[At]) : 0;
+			const double Dx = X + i * Dw * 1.42;
+			auto V = [&](double U, double Q) { return FVector2D(Dx + U * Dw + (1.0 - Q) * Sl, Yy + Q * Hh); };
+			const FVector2D A[7][2] = { { V(.14, 0), V(.86, 0) }, { V(1, .07), V(1, .43) }, { V(1, .57), V(1, .93) }, { V(.14, 1), V(.86, 1) }, { V(0, .57), V(0, .93) }, { V(0, .07), V(0, .43) }, { V(.14, .5), V(.86, .5) } };
+			for (int32 q = 0; q < 7; ++q)
+			{
+				const bool bLit = (M >> q) & 1;
+				P.Line({ A[q][0], A[q][1] }, bLit ? Ink : FLinearColor(0.012f, 0.016f, 0.014f, 0.055f), Th / K);
+			}
+		}
+	};
+	auto Ring = [&](const FVector2D& C, double Rx, double Ry, double A0, double A1, const FLinearColor& Col, double Wd, bool bDash)
+	{
+		const int32 N = FMath::Max(8, FMath::CeilToInt32(FMath::Abs(A1 - A0) / 0.10));
+		TArray<FVector2D> Pt;
+		for (int32 i = 0; i <= N; ++i)
+		{
+			const double A = FMath::Lerp(A0, A1, static_cast<double>(i) / N);
+			Pt.Add(C + FVector2D(FMath::Sin(A) * Rx, -FMath::Cos(A) * Ry));
+			if (bDash && Pt.Num() == 2) { if (i % 2) { P.Line(Pt, Col, Wd); } Pt.RemoveAt(0); }
+		}
+		if (!bDash) { P.Line(Pt, Col, Wd); }
+	};
+	auto AltVel = [&](double X, double Yy, double Ww)
+	{
+		if (!Nav) { return; }
+		const double Alt = Nav->AltitudeM, Vel = FMath::Sqrt(FMath::Square(static_cast<double>(Nav->HorizontalSpeed)) + FMath::Square(static_cast<double>(Nav->VerticalSpeed)));
+		auto Row = [&](const TCHAR* N, const FString& V, const TCHAR* U, double Ry)
+		{
+			P.Text(N, Font(EFace::Medium, 21.0 * Kt, 20), X, Ry + 7.0 * Kt, Soft, 0.0, false);
+			P.Text(U, Font(EFace::Medium, 18.0 * Kt, 20), X + Ww, Ry + 10.0 * Kt, Soft, 1.0, false);
+			P.Text(V, Font(EFace::Medium, 30.0 * Kt), X + Ww - 44.0 * Kt, Ry, Ink, 1.0, false);
+		};
+		Row(TEXT("ALT"), !Nav->bAltitudeValid ? FString(TEXT("---")) : (Alt >= 10000.0 ? FString::Printf(TEXT("%.1f"), Alt * 0.001) : FString::Printf(TEXT("%.0f"), Alt)), Alt >= 10000.0 ? TEXT("KM") : TEXT("M"), Yy);
+		Row(TEXT("VEL"), FString::Printf(TEXT("%.*f"), Vel < 20.0 ? 1 : 0, Vel), TEXT("M/S"), Yy + 38.0 * Kt);
+	};
+	double Y = Top;
+	double Tl = L, Tr_ = R;   // yazı sütunu; geminin içinde yanlara çizim ve haneler girer
 	auto Para = [&](const FString& Raw, const FSlateFontInfo& F, const FLinearColor& C, double Step, double Indent, int32 Max)
 	{
 		int32 N = 0;
-		for (const FString& Row : P.Wrap(Raw, F, Wide - Indent)) { if (N++ >= Max || Y + Step > Bot) { break; } P.Text(Row, F, L + Indent, Y, C, 0.0, false); Y += Step; }
+		for (const FString& Row : P.Wrap(Raw, F, Tr_ - Tl - Indent)) { if (N++ >= Max || Y + Step > Bot) { break; } P.Text(Row, F, Tl + Indent, Y, C, 0.0, false); Y += Step; }
 	};
-	auto Head = [&](const TCHAR* N) { P.Text(Tr(N), Px(12.0), L, Y, Soft, 0.0, false); Y += 22.0 * Kt; };
+	auto Head = [&](const TCHAR* N) { P.Text(Tr(N), Px(13.0), Tl, Y, Soft, 0.0, false); Y += 22.0 * Kt; };
 	const double Clk = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
 	auto Ago = [&](double At) { const int32 S = FMath::Max(0, FMath::FloorToInt32(Clk - At)); return S < 60 ? FString::Printf(TEXT("-0:%02d"), S) : FString::Printf(TEXT("-%d:%02d"), S / 60, S % 60); };
 
 	if (T->Page == 0)
 	{
+		if (Craft)
+		{
+			// Solda Ay ve geminin yeri: halka 110 km'lik bekleme yörüngesi, uzaklık yüzeyden irtifayla büyür (ölçekli değildir).
+			const double Rr = 118.0 * Kt, Rm = Rr * 0.60;
+			const FVector2D C(L + Rr + 6.0 * Kt, Top + Rr + 14.0 * Kt);
+			if (Moon) { Image(MoonBrush, C.X - Rm, C.Y - Rm, Rm * 2.0, Rm * 2.0, 1.f, 3); }
+			Ring(C, Rr, Rr, 0.0, 2.0 * UE_DOUBLE_PI, Ink, 1.8, false);
+			for (int32 q = 0; q < 4; ++q) { const double A = q * UE_DOUBLE_PI * 0.5; const FVector2D D(FMath::Sin(A), -FMath::Cos(A)); P.Line({ C + D * (Rm + 6.0 * Kt), C + D * (Rr + 9.0 * Kt) }, Rule, 1.0); }
+			if (Nav && Nav->bAltitudeValid)
+			{
+				const double Up = FMath::Lerp(Rm + 5.0 * Kt, Rr, FMath::Clamp(Nav->AltitudeM / 110000.0, 0.0, 1.0)), A = Nav->Target == EA9NavTarget::Site ? -FMath::Min(1.2, Nav->GroundRangeM / 1737400.0) : 0.0;
+				if (Nav->AltitudeM > 8000.f && Nav->AltitudeM < 100000.f) { Ring(C + FVector2D(0, (Rr - Up) * 0.5), (Up + Rr) * 0.5, (Up + Rr) * 0.5, 0.0, 2.0 * UE_DOUBLE_PI, Soft, 1.6, true); }
+				const FVector2D D(FMath::Sin(A), -FMath::Cos(A)), F(-D.Y, D.X), M = C + D * Up;
+				auto Q = [&](double U, double V) { return M + F * (U * Kt) + D * (V * Kt); };
+				// Geminin küçük silueti: gövde, kabin, iki ayak.
+				P.Line({ Q(-9, -4), Q(9, -4), Q(9, 3), Q(5, 3), Q(5, 10), Q(-5, 10), Q(-5, 3), Q(-9, 3), Q(-9, -4) }, Hot, 2.6);
+				P.Line({ Q(-9, -4), Q(-13, -10) }, Hot, 2.0); P.Line({ Q(9, -4), Q(13, -10) }, Hot, 2.0); P.Line({ Q(-4, 6), Q(4, 6) }, Hot, 5.0);
+			}
+			AltVel(L + 4.0 * Kt, C.Y + Rr + 22.0 * Kt, Rr * 2.0 + 4.0 * Kt);
+			Tl = C.X + Rr + 34.0 * Kt;
+			// Sağda bilgisayarın gerçek haneleri.
+			const double Cw = 78.0 * Kt, Cx = R - Cw;
+			if (Agc && Agc->GetDisplay().bPowered)
+			{
+				const FDSKYDisplay& Q = Agc->GetDisplay();
+				const TCHAR* const N[3] = { TEXT("PROG"), TEXT("VERB"), TEXT("NOUN") };
+				const FString* const V[3] = { &Q.Prog, &Q.Verb, &Q.Noun };
+				double Cy = Top;
+				for (int32 i = 0; i < 3; ++i) { Tag(N[i], Cx, Cy, Cw); Digits(*V[i], 2, Cx + 14.0 * Kt, Cy + 35.0 * Kt, 40.0 * Kt); Cy += 97.0 * Kt; }
+				Tag(TEXT("SYS"), Cx, Cy, Cw);
+				P.Text(Worst == EA9State::Normal ? TEXT("OK") : (Worst == EA9State::Caution ? TEXT("CHECK") : TEXT("ACT")), Font(EFace::Medium, 32.0 * Kt), Cx + Cw * 0.5, Cy + 25.0 * Kt, Worst == EA9State::Critical && FMath::Fmod(Clock, 0.8f) > 0.5f ? Rule : Ink, 0.5, false);
+				Tr_ = Cx - 26.0 * Kt;
+			}
+		}
+		else if (Moon) { const double Rm = 92.0 * Kt; Image(MoonBrush, R - Rm * 2.0, Top + 4.0 * Kt, Rm * 2.0, Rm * 2.0, 0.55f, 3); Tr_ = R - Rm * 2.0 - 26.0 * Kt; }
 		const UA9MissionProgram* Pr = GetWorld() ? GetWorld()->GetSubsystem<UA9MissionProgram>() : nullptr;
 		const FA9MissionSpec* M = Pr ? Pr->GetActive() : nullptr;
 		if (M)
 		{
-			Para(Tr(M->Title), Px(34.0), Ink, 44.0 * Kt, 0.0, 2);
-			Para(Tr(M->Objective), Px(17.0), Soft, 25.0 * Kt, 0.0, 3);
-			Y += 20.0 * Kt;
+			Para(Tr(M->Title), Px(28.0), Hot, 34.0 * Kt, 0.0, 2);
+			Para(Tr(M->Objective), Px(17.0), Soft, 24.0 * Kt, 0.0, 3);
+			Y += 14.0 * Kt;
 		}
 		Head(TEXT("NOW"));
-		if (T->Now.IsEmpty()) { Para(Tr(TEXT("Nothing to do. Look around.")), Px(25.0), Ink, 34.0 * Kt, 22.0 * Kt, 1); }
+		if (T->Now.IsEmpty()) { Para(Tr(TEXT("Nothing to do. Look around.")), Px(23.0), Ink, 30.0 * Kt, 22.0 * Kt, 1); }
 		else
 		{
 			const double R0 = 5.0 * Kt, Cy = Y + 17.0 * Kt;
-			P.Line({ FVector2D(L + R0, Cy - R0), FVector2D(L + R0 * 2, Cy), FVector2D(L + R0, Cy + R0), FVector2D(L, Cy), FVector2D(L + R0, Cy - R0) }, Hot, 2.0);
-			Para(A9Language::T(A9Gamepad::Prompt(T->Now)), Px(26.0), Ink, 35.0 * Kt, 22.0 * Kt, 3);
+			P.Line({ FVector2D(Tl + R0, Cy - R0), FVector2D(Tl + R0 * 2, Cy), FVector2D(Tl + R0, Cy + R0), FVector2D(Tl, Cy), FVector2D(Tl + R0, Cy - R0) }, Hot, 2.0);
+			Para(A9Language::T(A9Gamepad::Prompt(T->Now)), Px(24.0), Ink, 31.0 * Kt, 22.0 * Kt, 3);
 			if (!T->Why.IsEmpty()) { Para(A9Gamepad::Names(A9Language::T(T->Why)), Px(17.0), Soft, 25.0 * Kt, 22.0 * Kt, 4); }
 		}
 		if (!T->Hand.IsEmpty() && FPlatformTime::Seconds() - T->HandAt < 1.0)
 		{
 			Y += 12.0 * Kt;
 			const FString Do = A9Language::T(A9Gamepad::Prompt(T->Hand));
-			P.Prompt(Do, L + 22.0 * Kt + P.PromptWidth(Do, 21.0) * 0.5, Y, 21.0, Ink, Hot);
+			P.Prompt(Do, Tl + 22.0 * Kt + P.PromptWidth(Do, 21.0) * 0.5, Y, 21.0, Ink, Hot);
 			Y += 34.0 * Kt;
 		}
-		Y += 20.0 * Kt;
+		Y += 14.0 * Kt;
 		if (T->Before.Num() && Y + 60.0 * Kt < Bot)
 		{
 			Head(TEXT("BEFORE"));
 			for (int32 i = T->Before.Num() - 1; i >= 0 && Y + 26.0 * Kt < Bot; --i)
 			{
-				P.Text(Ago(T->Before[i].At), Px(12.0), R, Y + 3.0 * Kt, Rule, 1.0, false);
+				P.Text(Ago(T->Before[i].At), Px(14.0), Tr_, Y + 3.0 * Kt, Soft, 1.0, false);
 				const FSlateFontInfo F = Px(17.0);
-				P.Text(P.Wrap(A9Language::T(A9Gamepad::Prompt(T->Before[i].Text)), F, Wide - 110.0 * Kt)[0], F, L + 22.0 * Kt, Y, Soft, 0.0, false);
+				P.Text(P.Wrap(A9Language::T(A9Gamepad::Prompt(T->Before[i].Text)), F, Tr_ - Tl - 80.0 * Kt)[0], F, Tl + 22.0 * Kt, Y, Soft, 0.0, false);
 				Y += 26.0 * Kt;
 			}
 		}
 	}
 	else if (T->Page == 1)
 	{
-		// Yalnız pilotun içinde oturduğu geminin gerçek değerleri; başka yerde uydurma sayı yok.
-		const APlayerController* PC = GetOwningPlayer();
-		const APawn* Pawn = PC ? PC->GetPawn() : nullptr;
-		const ASpacecraftActor* Craft = Pawn ? Cast<ASpacecraftActor>(Pawn->GetAttachParentActor()) : nullptr;
-		const UShipSystemsComponent* Sys = Craft ? Craft->FindComponentByClass<UShipSystemsComponent>() : nullptr;
+		if (Nav)
+		{
+			// Uçuş işareti: ekrandaki "o +" ile aynı değer.
+			const double Rr = 104.0 * Kt;
+			const FVector2D C(L + Rr + 12.0 * Kt, Top + Rr + 14.0 * Kt);
+			Ring(C, Rr, Rr, 0.0, 2.0 * UE_DOUBLE_PI, Ink, 1.8, false);
+			for (int32 q = 0; q < 4; ++q) { const double A = q * UE_DOUBLE_PI * 0.5; const FVector2D D(FMath::Sin(A), -FMath::Cos(A)); P.Line({ C + D * Rr * 0.72, C + D * (Rr + 10.0 * Kt) }, Ink, 1.8); }
+			P.Line({ C + FVector2D(-Rr * 0.34, 0), C + FVector2D(-Rr * 0.10, 0) }, Ink, 2.2); P.Line({ C + FVector2D(Rr * 0.10, 0), C + FVector2D(Rr * 0.34, 0) }, Ink, 2.2);
+			FVector2D O = Nav->bDirector ? FVector2D(Nav->Director.X, -Nav->Director.Y) / 20.0 : FVector2D::ZeroVector;
+			if (O.Size() > 0.9) { O *= 0.9 / O.Size(); }
+			Ring(C + O * Rr, Rr * 0.09, Rr * 0.09, 0.0, 2.0 * UE_DOUBLE_PI, Nav->bDirector ? Hot : Rule, 2.4, false);
+			AltVel(L + 4.0 * Kt, C.Y + Rr + 26.0 * Kt, Rr * 2.0 + 16.0 * Kt);
+			Tl = C.X + Rr + 44.0 * Kt;
+		}
 		bool bAny = false;
 		if (!T->Numbers.IsEmpty() && FPlatformTime::Seconds() - T->NumbersAt < 1.0)
 		{
@@ -160,8 +284,8 @@ int32 UA9TabletWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 			{
 				Row.TrimStartAndEndInline();
 				if (Row.IsEmpty() || Y + 34.0 * Kt > Bot) { continue; }
-				P.Text(Row, Px(20.0), L, Y, Ink, 0.0, false);
-				P.Box(L, Y + 30.0 * Kt, Wide, 1.0, Rule);
+				P.Text(Row, Px(22.0), Tl, Y, Ink, 0.0, false);
+				P.Box(Tl, Y + 30.0 * Kt, (Tr_ - Tl), 1.0, Rule);
 				Y += 42.0 * Kt;
 			}
 		}
@@ -170,7 +294,6 @@ int32 UA9TabletWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 			bAny = true;
 			const FShipSystemsState& Q = Sys->GetState();
 			struct FBar { const TCHAR* Name; float V; FString Read; EA9State St; };
-			auto Level = [](float V) { return V < 0.08f ? EA9State::Critical : (V < 0.20f ? EA9State::Caution : EA9State::Normal); };
 			const FBar Bars[] = {
 				{ TEXT("ENGINE PROPELLANT"), Q.MainFuelFraction, FString::Printf(TEXT("%.0f%%   %.0f s"), Q.MainFuelFraction * 100.f, Q.FuelSecondsRemaining), Level(Q.MainFuelFraction) },
 				{ TEXT("SMALL THRUSTERS"), Q.RCSFuelFraction, FString::Printf(TEXT("%.0f%%   %d / 4"), Q.RCSFuelFraction * 100.f, Q.RCSQuadsOpen), Q.RCSQuadsFailed > 0 ? EA9State::Caution : Level(Q.RCSFuelFraction) },
@@ -182,15 +305,15 @@ int32 UA9TabletWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 				const FLinearColor C = B.St == EA9State::Critical ? (FMath::Fmod(Clock, 0.8f) < 0.5f ? Hot : Soft) : (B.St == EA9State::Caution ? Hot : Ink);
 				if (Y + 56.0 * Kt > Bot) { break; }
 				TArray<FVector2D> Sh;
-				for (const FVector2D& V : A9Semiotic::Shape(B.St)) { Sh.Add(FVector2D(L + 8.0 * Kt, Y + 13.0 * Kt) + V * 7.0 * Kt); }
+				for (const FVector2D& V : A9Semiotic::Shape(B.St)) { Sh.Add(FVector2D(Tl + 8.0 * Kt, Y + 13.0 * Kt) + V * 7.0 * Kt); }
 				if (Sh.Num()) { Sh.Add(FVector2D(Sh[0])); P.Line(Sh, C, 1.8); }
-				P.Text(Tr(B.Name), Px(18.0), L + 30.0 * Kt, Y, Ink, 0.0, false);
+				P.Text(Tr(B.Name), Px(18.0), Tl + 30.0 * Kt, Y, Ink, 0.0, false);
 				P.Text(B.Read, Px(16.0), R, Y + 2.0 * Kt, C, 1.0, false);
-				P.Box(L + 30.0 * Kt, Y + 32.0 * Kt, Wide - 30.0 * Kt, 3.0 * Kt, Rule);
-				P.Box(L + 30.0 * Kt, Y + 32.0 * Kt, (Wide - 30.0 * Kt) * FMath::Clamp(B.V, 0.f, 1.f), 3.0 * Kt, C, 1);
-				Y += 60.0 * Kt;
+				P.Box(Tl + 30.0 * Kt, Y + 32.0 * Kt, (Tr_ - Tl) - 30.0 * Kt, 3.0 * Kt, Rule);
+				P.Box(Tl + 30.0 * Kt, Y + 32.0 * Kt, ((Tr_ - Tl) - 30.0 * Kt) * FMath::Clamp(B.V, 0.f, 1.f), 3.0 * Kt, C, 1);
+				Y += 64.0 * Kt;
 			}
-			if (Y + 24.0 * Kt < Bot) P.Text(FString::Printf(TEXT("%s %s     %s %s"), *Tr(TEXT("MAIN BUS A")), *Tr(Q.bBusAPowered ? TEXT("ON") : TEXT("OFF")), *Tr(TEXT("MAIN BUS B")), *Tr(Q.bBusBPowered ? TEXT("ON") : TEXT("OFF"))), Px(14.0), L + 30.0 * Kt, Y, Soft, 0.0, false);
+			if (Y + 24.0 * Kt < Bot) P.Text(FString::Printf(TEXT("%s %s     %s %s"), *Tr(TEXT("MAIN BUS A")), *Tr(Q.bBusAPowered ? TEXT("ON") : TEXT("OFF")), *Tr(TEXT("MAIN BUS B")), *Tr(Q.bBusBPowered ? TEXT("ON") : TEXT("OFF"))), Px(15.0), Tl + 30.0 * Kt, Y, Soft, 0.0, false);
 			Y += 34.0 * Kt;
 		}
 		if (!bAny) { Para(Tr(TEXT("No ship is connected to this tablet.")), Px(24.0), Soft, 34.0 * Kt, 0.0, 2); }
@@ -201,18 +324,17 @@ int32 UA9TabletWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 		for (int32 i = T->Log.Num() - 1; i >= 0 && Y + 50.0 * Kt < Bot; --i)
 		{
 			const FA9TabletLine& Q = T->Log[i];
-			P.Text(Tr(*Q.Who), Px(12.0), L, Y, i == T->Log.Num() - 1 ? Hot : Soft, 0.0, false);
-			P.Text(Ago(Q.At), Px(12.0), R, Y, Rule, 1.0, false);
+			P.Text(Tr(*Q.Who), Px(14.0), L, Y, i == T->Log.Num() - 1 ? Hot : Soft, 0.0, false);
+			P.Text(Ago(Q.At), Px(14.0), R, Y, Soft, 1.0, false);
 			Y += 20.0 * Kt;
-			Para(Tr(*Q.Text), Px(19.0), i == T->Log.Num() - 1 ? Ink : Soft, 27.0 * Kt, 0.0, 3);
+			Para(Tr(*Q.Text), Px(20.0), i == T->Log.Num() - 1 ? Ink : Soft, 27.0 * Kt, 0.0, 3);
 			Y += 12.0 * Kt;
 		}
 	}
-	// Üstte: panelin nokta ızgarası, sonra kalın cam: çatlak, çizik, parmak izi; en üstte elle birlikte kayan pencere yansıması.
+	// Üstte kalın cam: çatlak, çizik, parmak izi; en üstte elle birlikte kayan pencere yansıması.
 	P.Alpha = All;
-	P.bPlasma = false;
+	P.bLcd = false;
 	const double Gx = X0 + W * GlassL, Gy = Y0 + H * GlassT, Gw = W * (GlassR - GlassL), Gh = H * (GlassB - GlassT);
-	if (Dots) { Image(DotBrush, Gx, Gy, Gw, Gh, 1.f, 6); }
 	if (Glass) { Image(GlassBrush, Gx, Gy, Gw, Gh, 1.f, 7); }
 	if (Shine)
 	{
@@ -221,10 +343,11 @@ int32 UA9TabletWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 		Image(ShineBrush, Gx, Gy, Gw, Gh, 1.f, 8);
 	}
 	const bool bPad = A9Gamepad::IsPadActive();
-	const FString Keys = (bPad ? A9Gamepad::Names(TEXT("LB / RB")) : FString(TEXT("A / D"))) + TEXT(": ") + Tr(TEXT("Page")) + TEXT("      ") + (bPad ? A9Gamepad::Names(TEXT("B")) : FString(TEXT("TAB"))) + TEXT(": ") + Tr(TEXT("Put away"));
+	// Tuşlar tabletin yanında, altta; söz yalnız burada.
 	P.Layer = Layer + 9;
-	P.Alpha = All * 0.85f;
-	P.Prompt(Keys, P.S.X * 0.5, P.S.Y - 46.0 * K, 14.0, FA9Pen::Ivory, FA9Pen::Ivory);
+	P.Alpha = All * 0.85f * static_cast<float>(Z);
+	const FString Kp[2] = { (bPad ? A9Gamepad::Names(TEXT("LB / RB")) : FString(TEXT("A / D"))) + TEXT(": ") + Tr(TEXT("Page")), (bPad ? A9Gamepad::Names(TEXT("B")) : FString(TEXT("TAB"))) + TEXT(": ") + Tr(TEXT("Put away")) };
+	for (int32 i = 0; i < 2; ++i) { P.Prompt(Kp[i], P.S.X - 40.0 * K - P.PromptWidth(Kp[i], 14.0) * 0.5, P.S.Y - (96.0 - i * 42.0) * K, 14.0, FA9Pen::Ivory, FA9Pen::Ivory); }
 	return Layer + 13;
 }
 
@@ -269,7 +392,7 @@ void UA9TabletSubsystem::Goal(const UObject* Context, const FString& Text, const
 		T->Before.Add({ FString(), T->Now, At });
 		if (T->Before.Num() > 8) { T->Before.RemoveAt(0); }
 	}
-	T->Now = Text; T->Why = InWhy; T->NowAt = At;
+	T->Now = Text; T->Why = InWhy; T->NowAt = At; T->bUnread = !Text.IsEmpty();
 	if (!Text.IsEmpty() && !T->IsOpen()) { T->TipLeft = 5.f; }
 }
 
@@ -301,18 +424,11 @@ UA9TabletWidget* UA9TabletSubsystem::Make(bool bHand)
 		W->BodyBrush.SetResourceObject(W->Body); W->GlassBrush.SetResourceObject(W->Glass);
 		W->Shine = LoadObject<UTexture2D>(nullptr, TEXT("/Game/_Project/UI/Menu/T_A9_Tablet_Yansi.T_A9_Tablet_Yansi"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 		W->ShineBrush.SetResourceObject(W->Shine);
-		// Panelin noktaları: 3 x 3 piksellik göz, iki kenarı koyu.
-		W->Dots = UTexture2D::CreateTransient(3, 3, PF_B8G8R8A8);
-		if (W->Dots)
-		{
-			W->Dots->Filter = TF_Nearest; W->Dots->SRGB = true; W->Dots->NeverStream = true; W->Dots->AddressX = W->Dots->AddressY = TA_Wrap;
-			FTexture2DMipMap& Mip = W->Dots->GetPlatformData()->Mips[0];
-			FColor* Px = static_cast<FColor*>(Mip.BulkData.Lock(LOCK_READ_WRITE));
-			for (int32 i = 0; i < 9; ++i) { Px[i] = FColor(0, 0, 0, (i % 3 == 2 || i / 3 == 2) ? 118 : 0); }
-			Mip.BulkData.Unlock();
-			W->Dots->UpdateResource();
-			W->DotBrush.SetResourceObject(W->Dots); W->DotBrush.ImageSize = FVector2D(3.0, 3.0); W->DotBrush.Tiling = ESlateBrushTileType::Both; W->DotBrush.DrawAs = ESlateBrushDrawType::Image;
-		}
+		W->Lamps = LoadObject<UTexture2D>(nullptr, TEXT("/Game/_Project/UI/Menu/T_A9_Tablet_Lamba.T_A9_Tablet_Lamba"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		W->Moon = LoadObject<UTexture2D>(nullptr, TEXT("/Game/_Project/UI/Menu/T_A9_Tablet_Ay.T_A9_Tablet_Ay"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!W->Lamps || !W->Moon) { UE_LOG(LogA9Tablet, Error, TEXT("[A9] EKSIK VARLIK: T_A9_Tablet_Lamba / T_A9_Tablet_Ay")); }
+		W->LampBrush.SetResourceObject(W->Lamps); W->MoonBrush.SetResourceObject(W->Moon);
+		W->LampBrush.DrawAs = W->MoonBrush.DrawAs = ESlateBrushDrawType::Image;
 		W->ShineBrush.DrawAs = W->BodyBrush.DrawAs = W->GlassBrush.DrawAs = ESlateBrushDrawType::Image;
 	}
 	else { W->SetVisibility(ESlateVisibility::HitTestInvisible); }
@@ -375,7 +491,8 @@ void UA9TabletSubsystem::Tick(float)
 	if (Held && Held->IsInViewport())
 	{
 		Held->Clock += Dt; Held->Turned += Dt;
-		Held->Open = FMath::Clamp(Held->Open + Dt * (bClosing ? -4.2f : 2.6f), 0.f, 1.f);
+		Held->Open = FMath::Clamp(Held->Open + Dt * (bClosing ? -3.0f : 1.45f), 0.f, 1.f);
+		if (IsOpen() && Page == 0 && Held->Clock > 0.f && Held->Turned > 3.f) { bUnread = false; }
 		if (bClosing && Held->Open <= 0.f) { Held->RemoveFromParent(); } else { Held->Redraw(); }
 	}
 	TipLeft -= Dt;

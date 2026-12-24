@@ -32,8 +32,8 @@ struct AETHER9_API FA9Pen
 	FVector2D S;
 	double K = 1.0;
 	float Alpha = 1.f;
-	/** Işıyan panel (tablet): yazı noktalı tek tiptir, kenarından ışık taşar. */
-	bool bPlasma = false;
+	/** Sıvı kristal ekran (tablet): açık zemine koyu yazı, arkasında kayık gölgesi. */
+	bool bLcd = false;
 
 	FVector2D Size(const FString& T, const FSlateFontInfo& F) const;
 	/** Align 0 sol, 0.5 orta, 1 sağ. Y üst kenar. Parlak zeminde okunsun diye harfin çevresinde ince koyu hale vardır. Genişliği döndürür. */

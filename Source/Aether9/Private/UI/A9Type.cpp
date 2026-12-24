@@ -76,15 +76,11 @@ double FA9Pen::Text(const FString& T, const FSlateFontInfo& F, double X, double 
 	const FVector2D W = Size(T, F);
 	const FPaintGeometry P = G.ToPaintGeometry(FVector2f(W), FSlateLayoutTransform(FVector2f(static_cast<float>(X - W.X * Align), static_cast<float>(Y))));
 	const FLinearColor Col(C.R, C.G, C.B, C.A * Alpha);
-	if (bPlasma)
+	if (bLcd)
 	{
-		for (int32 q = 0; q < 2; ++q)
-		{
-			const FLinearColor Gl(0.10f, 0.62f, 0.24f, (q ? 0.075f : 0.17f) * Col.A);
-			FSlateFontInfo H = F;
-			H.OutlineSettings = FFontOutlineSettings(FMath::Max(1, FMath::RoundToInt((q ? 7.0 : 3.0) * K)), Gl);
-			FSlateDrawElement::MakeText(Out, Layer + 2, P, T, H, ESlateDrawEffect::None, Gl);
-		}
+		// Sıvı kristal camın önündedir; harfin gölgesi arkadaki yansıtıcıya az kayık düşer.
+		const FPaintGeometry Sh = G.ToPaintGeometry(FVector2f(W), FSlateLayoutTransform(FVector2f(static_cast<float>(X - W.X * Align + 2.2 * K), static_cast<float>(Y + 3.0 * K))));
+		FSlateDrawElement::MakeText(Out, Layer + 2, Sh, T, F, ESlateDrawEffect::None, FLinearColor(Col.R, Col.G, Col.B, 0.15f * Col.A));
 	}
 	else if (bHalo)
 	{
@@ -105,7 +101,7 @@ void FA9Pen::Line(const TArray<FVector2D>& P, const FLinearColor& C, double W) c
 {
 	TArray<FVector2f> Q;
 	for (const FVector2D& V : P) { Q.Emplace(V); }
-	FSlateDrawElement::MakeLines(Out, Layer + 1, G.ToPaintGeometry(), Q, ESlateDrawEffect::None, FLinearColor(0.f, 0.f, 0.f, 0.30f * C.A * Alpha), true, static_cast<float>((W + 1.6) * K));
+	FSlateDrawElement::MakeLines(Out, Layer + 1, G.ToPaintGeometry(), Q, ESlateDrawEffect::None, FLinearColor(0.f, 0.f, 0.f, (bLcd ? 0.10f : 0.30f) * C.A * Alpha), true, static_cast<float>((W + 1.6) * K));
 	FSlateDrawElement::MakeLines(Out, Layer + 2, G.ToPaintGeometry(), Q, ESlateDrawEffect::None, FLinearColor(C.R, C.G, C.B, C.A * Alpha), true, static_cast<float>(FMath::Max(W * K, 0.8)));
 }
 
@@ -125,7 +121,7 @@ TArray<FString> FA9Pen::Wrap(const FString& T, const FSlateFontInfo& F, double W
 
 double FA9Pen::Keys(const FString& T, double X, double Y, double Pt, const FLinearColor& C, const FLinearColor& Key, bool bDraw) const
 {
-	const FSlateFontInfo F = A9Type::Font(bPlasma ? A9Type::EFace::Mono : A9Type::EFace::Regular, Pt * K, bPlasma ? 0 : 45), Fk = A9Type::Font(bPlasma ? A9Type::EFace::Mono : A9Type::EFace::Medium, Pt * 0.80 * K, bPlasma ? 0 : 20);
+	const FSlateFontInfo F = A9Type::Font(bLcd ? A9Type::EFace::Medium : A9Type::EFace::Regular, Pt * K, bLcd ? 20 : 45), Fk = A9Type::Font(A9Type::EFace::Medium, Pt * 0.80 * K, 20);
 	const double H = Pt * 1.72 * K, X0 = X;
 	const TArray<FString> P = Parts(T);
 	for (int32 i = 0; i < P.Num(); ++i)
@@ -142,7 +138,7 @@ double FA9Pen::Keys(const FString& T, double X, double Y, double Pt, const FLine
 			{
 				// Köşesi kırık ince çerçeve: levhalardaki gibi.
 				const double Cut = H * 0.20, R = X + Kw, B = Y + H;
-				Box(X + 1.0, Y + 1.0, Kw - 2.0, H - 2.0, FLinearColor(0.f, 0.f, 0.f, 0.34f));
+				if (!bLcd) { Box(X + 1.0, Y + 1.0, Kw - 2.0, H - 2.0, FLinearColor(0.f, 0.f, 0.f, 0.34f)); }
 				Line({ FVector2D(X + Cut, Y), FVector2D(R, Y), FVector2D(R, B - Cut), FVector2D(R - Cut, B), FVector2D(X, B), FVector2D(X, Y + Cut), FVector2D(X + Cut, Y) }, Key, 1.2);
 				Text(Name, Fk, X + Kw * 0.5, Y + (H - W.Y) * 0.5, Key, 0.5, false);
 			}
