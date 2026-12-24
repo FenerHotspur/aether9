@@ -38,6 +38,32 @@ def yol(P, r, m, n=8): [boru(a, b, r, m, n) for a, b in zip(P, P[1:])]; [kure(a,
 def kure(c, r, m, n=20):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=n, ring_count=max(6, n*5//8), radius=r, location=c); o = bpy.context.object; o.data.materials.append(mat_(m)); [setattr(f, 'use_smooth', True) for f in o.data.polygons]; return o
 def donx(o, c=(0, 0, 0)): o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(pi/2, 4, 'Y') @ o.matrix_world; return o   # Z ekseni -> X
+def cark(M, R, r=None, kol=5, mil=.10):
+    """el çarkı: parmak boğumlu çember, içe çökük beş dökme kol, göbek, somun, mil. Yerel Z dışa bakar. UV.x = aşınma payı (elin tuttuğu yer 1)."""
+    r = r or R*.105; n, m = 72, 10; V, F, U = [], [], []
+    def ekle(P, sy, sm, kapali, w):
+        b = len(V); V.extend(tuple(M @ Vector(q)) for q in P)
+        for i in range(sy if kapali else sy-1):
+            for j in range(sm): a, e = i, (i+1) % sy; F.append((b+a*sm+j, b+e*sm+j, b+e*sm+(j+1) % sm, b+a*sm+(j+1) % sm)); U.append([(w(q), .5) for q in (a, e, e, a)])
+    P = []
+    for i in range(n):
+        a = 2*pi*i/n; q = C(a*kol*2); rr = r*(1+.16*q); RR = R*(1+.022*q)
+        P += [((RR+rr*C(2*pi*j/m))*C(a), (RR+rr*C(2*pi*j/m))*S(a), rr*.86*S(2*pi*j/m)) for j in range(m)]
+    ekle(P, n, m, True, lambda i: .72+.28*C(2*pi*i/n*kol*2))
+    for h in range(kol):   # kol: çemberden göbeğe incelip içe çöker, kesiti yassı
+        a = 2*pi*(h+.25)/kol; P = []; sy = 9
+        for i in range(sy):
+            t = i/(sy-1); x = R*(1-t*.80); d = -R*.30*S(t*pi/2)**1.6; g = r*(.86+.55*t**2+.5*(1-t)**6); kl = r*(.42+.22*t)
+            P += [(x*C(a)-g*C(2*pi*j/8)*S(a), x*S(a)+g*C(2*pi*j/8)*C(a), d+kl*S(2*pi*j/8)) for j in range(8)]
+        ekle(P, sy, 8, False, lambda i: .30+.25*(1-i/8))
+    def tor(pr, w, sm=24):
+        P = [(max(q, 1e-4)*C(2*pi*j/sm), max(q, 1e-4)*S(2*pi*j/sm), z) for q, z in pr for j in range(sm)]; ekle(P, len(pr), sm, False, lambda i: w)
+    z0 = -R*.30; tor([(1e-4, z0+r*1.1), (R*.17, z0+r*1.1), (R*.21, z0+r*.7), (R*.24, z0-r*.2), (R*.23, z0-r*1.1), (R*.16, z0-r*1.5), (1e-4, z0-r*1.5)], .45)
+    mesh('cark%d' % random.randrange(9**9), V, F, U, 0, ['IS_Vana'])
+    o = boru((0, 0, z0+r*.9), (0, 0, z0+r*2.0), R*.115, 'IS_Alu', 6); o.matrix_world = M @ o.matrix_world
+    o = boru((0, 0, z0+r*1.8), (0, 0, z0+r*2.7), R*.060, 'IS_Alu', 12); o.matrix_world = M @ o.matrix_world
+    o = boru((0, 0, z0-r*1.2), (0, 0, z0-mil), R*.090, 'IS_Alu', 14); o.matrix_world = M @ o.matrix_world
+def yonlu(c, d): return Matrix.Translation(c) @ Vector(d).to_track_quat('Z', 'Y').to_matrix().to_4x4()
 def halka(x, R, r, m, n=40, c=(0, 0)): o = torus('h%d' % random.randrange(9**9), R, r, n, 8, [m]); return donx(o, (x, c[0], c[1]))
 def disk(prof, n, m, c=(0, 0, 0)): return donx(lathe('l%d' % random.randrange(9**9), [(r, x, 0) for r, x in prof], n, [m]), c)
 def tup(r, x0, x1, m, delik=(), nseg=48, dx=.25, ice=True, r2=None):
@@ -174,9 +200,9 @@ levha((4.72, 1.13, .10), .46, .46, 'kilit', (0, 0, pi)); levha((2.72, 1.13, .10)
 temizle(); tup(.46, 5.5, 6.55, 'IS_Alu', (), 32, .15); halka(6.0, .455, .02, 'IS_Kaucuk'); [k((6.05, .43*C(a), .43*S(a)), (.5, .02, .05), 'IS_Isik', (a, 0, 0), pah=.004) for a in (.8, 2.35, 3.9, 5.5)]; bolum('SM_IS_Tunel', '+x')
 # kapaklar: iç (dikdörtgen) ve dış (yuvarlak). Menteşe kenarda (y = +): merkez menteşededir
 temizle(); k((0, -.50, 0), (.07, .98, 1.22), 'IS_Beyaz', pah=.03); k((.045, -.50, 0), (.03, .78, 1.0), 'IS_Zeytin', pah=.01); k((-.045, -.50, 0), (.03, .78, 1.0), 'IS_Zeytin', pah=.01)
-for s in (-1, 1): boru((s*.05, -.50, 0), (s*.12, -.50, 0), .03, 'IS_Alu'); o = halka(s*.12, .17, .016, 'IS_Sari', 28, (-.50, 0)); [boru((s*.12, -.50-.17*C(a), -.17*S(a)), (s*.12, -.50+.17*C(a), .17*S(a)), .010, 'IS_Sari', 6) for a in (0, 1.05, 2.1)]
+for s in (-1, 1): cark(yonlu((s*.135, -.50, 0), (s, 0, 0)), .17, .017, 5, .06)
 [boru((0, .0, z-.07), (0, .0, z+.07), .035, 'IS_Alu') for z in (-.4, .4)]; yaz('SM_IS_KapakIc')
-temizle(); disk([(.0001, -.05), (.44, -.05), (.47, -.02), (.47, .02), (.44, .05), (.30, .08), (.0001, .10)], 40, 'IS_Beyaz', (0, -.50, 0)); o = halka(-.10, .15, .015, 'IS_Sari', 28, (-.50, 0)); boru((-.11, -.50, 0), (-.03, -.50, 0), .03, 'IS_Alu'); [boru((-.10, -.50-.15*C(a), -.15*S(a)), (-.10, -.50+.15*C(a), .15*S(a)), .009, 'IS_Sari', 6) for a in (0, 1.05, 2.1)]; [k((-.05, -.50+.36*C(a), .36*S(a)), (.05, .10, .05), 'IS_Alu', (a, 0, 0)) for a in [pi*i/4 for i in range(8)]]; yaz('SM_IS_KapakDis')
+temizle(); disk([(.0001, -.05), (.44, -.05), (.47, -.02), (.47, .02), (.44, .05), (.30, .08), (.0001, .10)], 40, 'IS_Beyaz', (0, -.50, 0)); cark(yonlu((-.13, -.50, 0), (-1, 0, 0)), .15, .015, 5, .06); [k((-.05, -.50+.36*C(a), .36*S(a)), (.05, .10, .05), 'IS_Alu', (a, 0, 0)) for a in [pi*i/4 for i in range(8)]]; yaz('SM_IS_KapakDis')
 # canlı pano parçaları: +X yönünde uzar, dönme noktası merkezde
 temizle(); k((.047, 0, 0), (.150, .003, .0075), 'IS_Beyaz', pah=0); o = k((.128, 0, 0), (.030, .003, .004), 'IS_Beyaz', pah=0); boru((0, -.006, 0), (0, .002, 0), .012, 'IS_Koyu', 14); yaz('SM_IS_Ibre')
 temizle(); boru((0, 0, 0), (.052, 0, 0), .0055, 'IS_Alu', 10); bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=.0085, location=(.052, 0, 0)); bpy.context.object.data.materials.append(mat_('IS_Alu')); yaz('SM_IS_Kol')
@@ -203,7 +229,7 @@ levha((14.05, 1.78, .55), 1.3, .65, 'yasam', (0, 0, pi)); [tutamak((x, s*1.17, 1
 # ================================================= yakıt (+Y, 2..7.6)
 temizle(); gecit(1.98); P = [(.25, 6.3)]; tup(R0, 2.2, 7.6, 'IS_Duvar', [(a, x, .44) for a, x in P]); alin(2.2, 0, R0, 'IS_Duvar', 48, -1, (.48, .60)); alin(7.6, .0001, R0, 'IS_Duvar', 48, 1); [pencere(a, x) for a, x in P]; koridor(2.25, 7.55, 'IS_Zemin')
 for s, m in ((-1, 'IS_Kirmizi'), (1, 'IS_Mavi')):   # iki sıvı hattı: yakıt kırmızı, oksitleyici mavi
-    for i in range(2): z = .55-i*.55; yol([(2.6, s*1.55, z), (4.9 if s > 0 else 7.3, s*1.55, z), (4.9 if s > 0 else 7.3, s*1.55, z-.30)], .055, m, 12); [halka(x, .062, .018, 'IS_Alu', 14, (s*1.55, z)) for x in (2.9, 3.7, 4.5)]; o = torus('vana%d%d' % (s, i), .10, .013, 20, 6, ['IS_Sari']); o.matrix_world = Matrix.Translation((3.3, s*1.33, z)) @ Matrix.Rotation(pi/2, 4, 'X'); boru((3.3, s*1.55, z), (3.3, s*1.33, z), .02, 'IS_Alu'); k((3.3, s*1.55, z), (.18, .15, .15), 'IS_Alu')
+    for i in range(2): z = .55-i*.55; yol([(2.6, s*1.55, z), (4.9 if s > 0 else 7.3, s*1.55, z), (4.9 if s > 0 else 7.3, s*1.55, z-.30)], .055, m, 12); [halka(x, .062, .018, 'IS_Alu', 14, (s*1.55, z)) for x in (2.9, 3.7, 4.5)]; cark(yonlu((3.3, s*1.33, z), (0, -s, 0)), .115, .0125, 5, .17); boru((3.3, s*1.50, z), (3.3, s*1.42, z), .034, 'IS_Alu', 14); k((3.3, s*1.55, z), (.18, .15, .15), 'IS_Alu')
     k((3.7, s*1.62, -.85), (2.0, .48, .60), 'IS_Beyaz'); [o for x in (3.1, 4.2) for o in (donx(lathe('mt%d' % random.randrange(9**9), [(.0001, -.32, 0), (.17, -.32, 0), (.19, -.25, 0), (.19, .20, 0), (.12, .30, 0), (.0001, .32, 0)], 20, ['IS_Zeytin']), (x, s*1.30, -.80)),)]
 levha((7.57, 0, .15), 1.9, .95, 'yakit2', (0, 0, pi/2)); levha((7.55, -.52, -.72), .80, .62, 'vana', (0, 0, pi/2)); levha((7.55, .52, -.72), .80, .62, 'crt1', (0, 0, pi/2)); boru((7.25, -.45, -1.02), (7.25, .45, -1.02), .02, 'IS_Sari')
 levha((5.9, -1.35, .30), .6, .6, 't_yakit', (0, 0, 0)); levha((5.9, -1.35, -.45), .6, .6, 'e_dikkat', (0, 0, 0)); [k((5.9+e*.33, -1.40, -.05), (.03, .08, 1.5), 'IS_Alu') for e in (-1, 1)]; levha((5.35, 1.40, -.70), .6, .6, 'vana', (0, 0, pi)); kablo(2.3, 7.5, -1.08, 1.17); [tutamak((x, s*1.17, 1.12), (x+1.3, s*1.17, 1.12), (0, -s*.5, -.8)) for x in (2.6, 5.0) for s in (-1, 1)]; bolum('SM_IS_Ic_Yakit', '+y')
