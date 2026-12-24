@@ -2624,6 +2624,40 @@ The water is good	Vandet er godt
 Let a drop of water float	Lad en vanddråbe svæve
 The drop trembles # times a second	Dråben sitrer # gange i sekundet
 One centimetre in radius. From this we know the pull of its surface	En centimeter i radius. Deraf kender vi overfladens træk
+W A S D: Move the landing mark	W A S D: Flyt landingsmærket
+P: Fly it yourself	P: Flyv den selv
+SHIFT: Slower descent      CTRL: Faster descent	SHIFT: Langsommere ned      CTRL: Hurtigere ned
+SHIFT: More thrust      CTRL: Less thrust	SHIFT: Mere tryk      CTRL: Mindre tryk
+Autopilot has the ship	Autopiloten har skibet
+Outside the training area	Uden for øvelsesområdet
+Landed on Mars	Landet på Mars
+Hard landing. The legs are damaged	Hård landing. Benene er beskadiget
+The ship is lost	Skibet er tabt
+E: Leave the simulator	E: Forlad simulatoren
+Descent	Nedstigning
+Drift	Drev
+FROM THE MARK	FRA MÆRKET
+Fuel left	Brændstof tilbage
+FUEL	brændstof
+THRUST	TRYK
+HELD DESCENT	FASTHOLDT NEDSTIGNING
+AUTOPILOT	AUTOPILOT
+FLIGHT SIMULATOR	FLYSIMULATOR
+SLOPE	HÆLDNING
+NO FUEL	INTET BRÆNDSTOF
+FUEL LOW. LAND NOW	LAVT BRÆNDSTOF. LAND NU
+TOO STEEP. MOVE THE MARK	FOR STEJLT. FLYT MÆRKET
+THE MARK IS OUT OF REACH	MÆRKET ER UDEN FOR RÆKKEVIDDE
+The simulator is not ready	Simulatoren er ikke klar
+MARS TRAINING	MARS-TRÆNING
+Land on Mars, flight simulator	Land på Mars, flysimulator
+Landings: #	Landinger: #
+MHLV, the Mars lander	MHLV, Mars-landeren
+The last two and a half kilometres, on engine power.	De sidste to en halv kilometer på motorkraft.
+The autopilot flies to the green mark. You move the mark, or fly it yourself.	Autopiloten flyver til det grønne mærke. Du flytter mærket eller flyver selv.
+The heat shield and the parachute are not in the simulator yet.	Varmeskjoldet og faldskærmen er ikke med i simulatoren endnu.
+Attempts #, safe landings #	Forsøg #, sikre landinger #
+Closest to the pad: # m	Tættest på pladsen: # m
 I Can Type Now	Nu kan jeg skrive på maskine
 What Falling Feels Like	Hvordan det føles at falde
 The Chair by the Radio	Stolen ved radioen
@@ -3087,7 +3121,6 @@ Could Not Open This Record. Nothing Was Changed	Kunne ikke åbne filen. Intet er
 Approach	Indflyvning
 Visit	Besøg
 Return	Hjemrejse
-Descent	Nedstigning
 Low	Lav
 Medium	Mellem
 High	Høj
@@ -3211,7 +3244,6 @@ ARRIVAL	ankomst
 MOON	Månen
 MARS	Mars
 LANDER 2.6 T	fartøj 2,6 t
-FUEL	brændstof
 LAUNCH LIMIT 14500 KG	grænse ved start 14.500 kg
 NEEDED	krævet
 ENGINE ON	motor tændt
@@ -3725,7 +3757,6 @@ BEACONS LEFT - HOLD A	pejlemærker til venstre - hold A
 BEACONS AHEAD - HOLD W	pejlemærker forude - hold W
 EASE OFF - STICK BACK	tag farten af - stik tilbage
 EASE OFF - HOLD S	tag farten af - hold S
-Drift	Drev
 COMPUTER HAS THROTTLE - STAY LEVEL	computeren styrer gassen - hold dig vandret
 ON PROFILE - HOLD THIS RATE	på kurven - hold farten
 BEACONS # M	pejlemærker # m
@@ -3890,7 +3921,6 @@ Three crates stowed	Tre kasser stuvet
 Station	Station
 # complete deliveries	# hele leverancer
 Lunar orbit	Kredsløb om Månen
-Fuel left	Brændstof tilbage
 FLIGHT COMPLETE	flyvningen er slut
 ENTER: EVALUATION	Enter: vurdering
 Breccia	breccie

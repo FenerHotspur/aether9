@@ -2,6 +2,33 @@
 Tarama: 23 Aralık 2026, 18:50. Kaynak: 22 direktif, `Documentation/` ve kök belgeler, kod, kayıtlar, laptoptaki dosyalar. Durumlar koddan doğrulandı; belge ile kod ayrıldığında kod esas alındı.
 Boy: **K** birkaç saat, **O** yaklaşık bir gün, **B** birkaç gün, **D** haftalar. Tahmindir.
 
+## 0a. Güncelleme: 24 Aralık 2026, 15:45
+Bu bölüm aşağıdaki iki taramanın üstündedir. **Görüldü** = çalışan oyunun karesinde (editör) görüldü. **Yazıldı** = kod ya da model hazır, laptopta daha derlenmedi. **Pakette** = v31'de denendi.
+
+**23 Aralık listesinden kapananlar:** A (gemide sohbet), B'nin on kişilik kısmı (bedenler v31'de), C (spor odası), 18 (gemi içi; dört yan oda da görüldü), 34'ün bağlantısı (FSR yazıldı, çalıştırılmadı), 25'in ekip kısmı (nöbet, öğün, uyku).
+
+**Bugün başlayıp bitmeyenler**
+| # | İş | Var | Eksik |
+|---|---|---|---|
+| 49 | Demo v32 | Paket ve ölçüm betikleri | Derleme, paket, dokuz ölçüm, paketli test |
+| 50 | Mars'a motorlu iniş (MHLV) | Yazıldı: fizik, otomatik pilot, elle iki düzey, üç kamera, toz, sonuç. Fizik testi konteynerde 12 inişte geçti | Oyunda görülmesi; giriş, ısı kalkanı, frenleme aşamaları; aracın içi |
+| 51 | Mars zemini | Yerleşim, drone, fırtına görüldü | Son denemede zemin dama desenliydi: yeniden denenecek |
+| 52 | Drone sistemi | Sekiz araçtan ikisi uçuyor (Ay iticili, Mars pervaneli), dört kamera, rota, sinyal | Altı araç; hangar, şarj, bakım; görüntü içinde görüntü; ekip konuşması; itici tozu; harita |
+| 53 | SCI-02 laboratuvarı | Altı deney, teleskop, sera görüldü | Işık ve duvar düzeltmelerinin görülmesi; jeoloji masası |
+| 54 | Gemi yan odaları | Dört oda görüldü | Daire biçimli salon; dışarıdan görünüş; ITV kütle tablosu; konsol aralarındaki gri üçgenler |
+| 55 | İstasyon dış parçaları | Güneş kanatları | Çanak, kubbe, kenetlenme halkası, radyatör |
+| 56 | Yakıt ikmali, roket, rampa | Dağıtıcı ünite | Manifold, borular, hortum; üç kademeli roket ve rampa |
+| 57 | Üs eşyası | Çoğu | Tulum masası, iletişim rafı, yemek ısıtıcısının kullanılması, yatak yanı eşyaları, tork anahtarı |
+| 58 | Efektler | Duman, ark, toz, alev | Toz üfürmesi, itici kıvılcımı, donma kristali |
+| 59 | Araçların dış yüzü | Kırık gezici | İniş aracı folyosu, M-02 paletli, tulum biçimi (kare vizör kalır) |
+| 60 | Mars bölgeleri | Bir yer | Vadi, kutup, kaya kemeri; yörüngeden Mars; Deimos |
+| 61 | Ay yüzeyi 7-13 km arası bulanık ("tenis topu") | - | Orta uzaklık dokusu |
+| 62 | Bellek | v31'de istasyon dokuları 524 MB | 450 MB sınırının altına inmesi |
+| 63 | Hareket yakalama paketleri 03 ve 07 | Hesap ve adres | İndirme |
+
+**Hâlâ açık, eski numaralarıyla:** 2, 7, 8, 9, 10, 11, 12, 13, 14 (aşama 3 ve 4), 15, 17 (istasyon), 19-21, 26-33, 35-40, 48.
+**Sahibinin kararı:** 41-47; iki ücretli Fab paketi; ithaf adları; diğer laptopun kayıt dosyası; sistem şemasının yeri (kimyasal motor gösteriyor).
+
 ## 0. Güncelleme: 23 Aralık 2026, 21:40
 Bu bölüm aşağıdaki 18:50 taramasının üstündedir. "Editörde denendi" paketli oyunda denendi demek değildir.
 

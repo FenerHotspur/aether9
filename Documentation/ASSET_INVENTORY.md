@@ -3,7 +3,7 @@
 Made by `Tools/a9_envanter.py`. Source of the pictures: AI-generated with Google Gemini, directed by Alpis Bayram.
 Duplicates between packs are counted once. State: Oyunda = seen in a running game; Kuruldu = in the project, not seen yet; Bekliyor = open; Fikir kaynağı = guided shape, colour or values; Yedek = a better version is used; Belge = text or data.
 
-Belge 135 | Oyunda 68 | Bekliyor 131 | Kuruldu, denenecek 20 | Fikir kaynağı 21 | Yedek 27 | total 402
+Belge 174 | Oyunda 82 | Bekliyor 246 | Kuruldu, denenecek 11 | Fikir kaynağı 77 | Yedek 27 | total 617
 
 | Pack | File | State | Place |
 |---|---|---|---|
@@ -113,23 +113,23 @@ Belge 135 | Oyunda 68 | Bekliyor 131 | Kuruldu, denenecek 20 | Fikir kaynağı 2
 | Ana arşiv | `aether9_room_oval_observation_photo.png` | Oyunda | Mars gemisi: RING HUB, gözlem odası, sera |
 | Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
 | Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
-| Ana arşiv | `aether9_sci_astronomy_obs.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
-| Ana arşiv | `aether9_sci_bio_lab.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
-| Ana arşiv | `aether9_sci_chemistry_lab.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
-| Ana arşiv | `aether9_sci_greenhouse.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
-| Ana arşiv | `aether9_sci_microgravity_bay.png` | Bekliyor | Modeli hazır; Ay'da yerçekimi var, yeri Mars gemisi |
-| Ana arşiv | `aether9_sci_physics_lab.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
-| Ana arşiv | `aether9_sci_robotics_lab.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
-| Ana arşiv | `aether9_sci_sample_storage.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
+| Ana arşiv | `aether9_sci_astronomy_obs.png` | Oyunda | SCI-02 laboratuvarı |
+| Ana arşiv | `aether9_sci_bio_lab.png` | Oyunda | SCI-02 laboratuvarı |
+| Ana arşiv | `aether9_sci_chemistry_lab.png` | Oyunda | SCI-02 laboratuvarı |
+| Ana arşiv | `aether9_sci_greenhouse.png` | Oyunda | SCI-02 laboratuvarı |
+| Ana arşiv | `aether9_sci_microgravity_bay.png` | Oyunda | Mars gemisi, mikro yerçekimi bölmesi |
+| Ana arşiv | `aether9_sci_physics_lab.png` | Oyunda | SCI-02 laboratuvarı |
+| Ana arşiv | `aether9_sci_robotics_lab.png` | Oyunda | SCI-02 laboratuvarı |
+| Ana arşiv | `aether9_sci_sample_storage.png` | Oyunda | SCI-02 laboratuvarı |
 | Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
 | Ana arşiv | `aether9_ui_keyboard_keys.png` | Yedek | v2 kullanılıyor |
 | Ana arşiv | `aether9_ui_ps5_keys.png` | Yedek | v2 kullanılıyor |
 | Ana arşiv | `aether9_ui_xbox_keys.png` | Yedek | v2 kullanılıyor |
 | Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
 | Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
-| Ana arşiv | `aether9_ui_keyboard_keys_v2.png` | Kuruldu, denenecek | Bütün tuş ipuçları: Xbox, PlayStation, klavye |
-| Ana arşiv | `aether9_ui_ps5_keys_v2.png` | Kuruldu, denenecek | Bütün tuş ipuçları: Xbox, PlayStation, klavye |
-| Ana arşiv | `aether9_ui_xbox_keys_v2.png` | Kuruldu, denenecek | Bütün tuş ipuçları: Xbox, PlayStation, klavye |
+| Ana arşiv | `aether9_ui_keyboard_keys_v2.png` | Oyunda | Bütün tuş ipuçları: Xbox, PlayStation, klavye |
+| Ana arşiv | `aether9_ui_ps5_keys_v2.png` | Oyunda | Bütün tuş ipuçları: Xbox, PlayStation, klavye |
+| Ana arşiv | `aether9_ui_xbox_keys_v2.png` | Oyunda | Bütün tuş ipuçları: Xbox, PlayStation, klavye |
 | Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
 | Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
 | Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
@@ -210,9 +210,9 @@ Belge 135 | Oyunda 68 | Bekliyor 131 | Kuruldu, denenecek 20 | Fikir kaynağı 2
 | Drone paketi | `Fleet_Lineup_Hangar.jpg` | Bekliyor | Drone hangarı |
 | Drone paketi | `Ground_Support_Rack_Charging_Bench_Pad.jpg` | Bekliyor | Drone hangarı |
 | Drone paketi | `Modular_Payloads_And_Sensors_Kit.jpg` | Bekliyor | Drone hangarı |
-| Drone paketi | `HUD_01_Optical_And_Thermal_PiP.jpg` | Kuruldu, denenecek | Drone ekranı ve kamera kipleri |
-| Drone paketi | `HUD_02_NightVision_Monochrome.jpg` | Kuruldu, denenecek | Drone ekranı ve kamera kipleri |
-| Drone paketi | `HUD_03_Multispectral_Scientific_Mars.jpg` | Kuruldu, denenecek | Drone ekranı ve kamera kipleri |
+| Drone paketi | `HUD_01_Optical_And_Thermal_PiP.jpg` | Oyunda | Drone ekranı ve kamera kipleri |
+| Drone paketi | `HUD_02_NightVision_Monochrome.jpg` | Oyunda | Drone ekranı ve kamera kipleri |
+| Drone paketi | `HUD_03_Multispectral_Scientific_Mars.jpg` | Oyunda | Drone ekranı ve kamera kipleri |
 | Drone paketi | `Aether9_Architecture_Checklist.md` | Belge | Kaynak ya da bilgi olarak okundu |
 | Drone paketi | `Aether9_Camera_And_HUD_Spec.md` | Belge | Kaynak ya da bilgi olarak okundu |
 | Drone paketi | `Aether9_Drone_Catalog.json` | Belge | Kaynak ya da bilgi olarak okundu |
@@ -409,3 +409,218 @@ Belge 135 | Oyunda 68 | Bekliyor 131 | Kuruldu, denenecek 20 | Fikir kaynağı 2
 | Mars Expansion II | `Valles_Marineris_Hero_Preview.png` | Belge | Önizleme resmi |
 | Mars Expansion II | `Valles_Marineris_Normal_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
 | Mars Expansion II | `Valles_Marineris_Specs.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| MHLV kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| MHLV kütüphanesi | `build_aether9_mhlv_blender.py` | Belge | Kaynak ya da bilgi olarak okundu |
+| MHLV kütüphanesi | `Aether9_AtmosphericEntry_Plasma.jpg` | Bekliyor | Giriş ve paraşüt: iniş simülatörünün sonraki aşamaları |
+| MHLV kütüphanesi | `Aether9_Cockpit_Interior_Render.jpg` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `Aether9_CrewCompartment_Airlock_ECLSS.jpg` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `Aether9_Hero_Exterior_Render.jpg` | Fikir kaynağı | Mars iniş aracının biçimi, iniş tozu |
+| MHLV kütüphanesi | `Aether9_MartianSunrise_EVA.jpg` | Kuruldu, denenecek | Mars iniş aracının gövde kaplaması |
+| MHLV kütüphanesi | `Aether9_PoweredDescent_Canyon.jpg` | Kuruldu, denenecek | Mars iniş aracının gövde kaplaması |
+| MHLV kütüphanesi | `Aether9_PropulsionBay_Macro.jpg` | Kuruldu, denenecek | Mars iniş aracının gövde kaplaması |
+| MHLV kütüphanesi | `Aether9_RoboticArm_Inspection.jpg` | Kuruldu, denenecek | Mars iniş aracının gövde kaplaması |
+| MHLV kütüphanesi | `Aether9_SupersonicParachute_Mars.jpg` | Bekliyor | Giriş ve paraşüt: iniş simülatörünün sonraki aşamaları |
+| MHLV kütüphanesi | `Aether9_Touchdown_DustPlume.jpg` | Fikir kaynağı | Mars iniş aracının biçimi, iniş tozu |
+| MHLV kütüphanesi | `Asset_Manifest.csv` | Belge | Kaynak ya da bilgi olarak okundu |
+| MHLV kütüphanesi | `Asset_Manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| MHLV kütüphanesi | `Cinematic_Scenes_Spec.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| MHLV kütüphanesi | `QC_Verification_Report.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| MHLV kütüphanesi | `camera_profiles.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| MHLV kütüphanesi | `Landing_Sequence_16Stage_Manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| MHLV kütüphanesi | `SM_MHLV_Camera_Housing.glb` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_Camera_Housing.obj` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `UCX_SM_MHLV_Aeroshell.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_Airlock_Hatch.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_Airlock_Interior.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_AvionicsMast_LiDAR.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_CargoRack.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_Cockpit_Console.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_CrewAscentModule.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_CrewCompartment_Shell.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_CrewSeat.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_DescentStructure.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_ECLSS_Rack.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_EngineCluster_4x.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_EquipmentBay_Door.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_Footpad.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_FullAssembly.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_HeatShield_TPS.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_HighGainAntenna.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_LandingLegs_Assembly.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_MainEngine_Assembly.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_Parachute_Drogue.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_Parachute_Main.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_PowerDistribution_Rack.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_PropellantManifold.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_PropellantTanks.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_RCS_Cluster.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_RadiatorPanel.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_RoboticArm.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `UCX_SM_MHLV_Workstation_Foldable.glb` | Belge | Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır |
+| MHLV kütüphanesi | `SM_MHLV_Aeroshell.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_Aeroshell.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_Airlock_Hatch.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_Airlock_Hatch.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_AvionicsMast_LiDAR.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_AvionicsMast_LiDAR.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_CargoRack.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_CargoRack.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_CrewAscentModule.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_CrewAscentModule.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_DescentStructure.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_DescentStructure.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_EquipmentBay_Door.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_EquipmentBay_Door.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_Footpad.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_Footpad.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_FullAssembly.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_FullAssembly.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_HeatShield_TPS.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_HeatShield_TPS.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_HighGainAntenna.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_HighGainAntenna.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_LandingLegs_Assembly.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_LandingLegs_Assembly.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_Parachute_Drogue.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_Parachute_Drogue.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_Parachute_Main.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_Parachute_Main.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_PropellantTanks.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_PropellantTanks.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_RCS_Cluster.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_RCS_Cluster.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_RadiatorPanel.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_RadiatorPanel.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_RoboticArm.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_RoboticArm.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_Airlock_Interior.glb` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_Airlock_Interior.obj` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_Cockpit_Console.glb` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_Cockpit_Console.obj` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_CrewCompartment_Shell.glb` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_CrewCompartment_Shell.obj` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_CrewSeat.glb` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_CrewSeat.obj` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_ECLSS_Rack.glb` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_ECLSS_Rack.obj` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_PowerDistribution_Rack.glb` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_PowerDistribution_Rack.obj` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_Workstation_Foldable.glb` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_Workstation_Foldable.obj` | Bekliyor | İniş aracının içi |
+| MHLV kütüphanesi | `SM_MHLV_FullAssembly_LOD0.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_FullAssembly_LOD1.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_FullAssembly_LOD2.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_FullAssembly_LOD3.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_EngineCluster_4x.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_EngineCluster_4x.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_MainEngine_Assembly.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_MainEngine_Assembly.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_PropellantManifold.glb` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `SM_MHLV_PropellantManifold.obj` | Fikir kaynağı | Ölçü ve biçim alındı, model yeniden kuruldu |
+| MHLV kütüphanesi | `01_Exterior_Orthographic_Views.png` | Fikir kaynağı | Teknik çizim: ölçüler |
+| MHLV kütüphanesi | `02_Propulsion_System_Diagram.png` | Fikir kaynağı | Teknik çizim: ölçüler |
+| MHLV kütüphanesi | `03_LandingGear_Engineering_Diagram.png` | Fikir kaynağı | Teknik çizim: ölçüler |
+| MHLV kütüphanesi | `04_Interior_CrossSection_Layout.png` | Fikir kaynağı | Teknik çizim: ölçüler |
+| MHLV kütüphanesi | `05_Electrical_Architecture_Diagram.png` | Fikir kaynağı | Teknik çizim: ölçüler |
+| MHLV kütüphanesi | `06_Mars_EDL_Sequence_Profile.png` | Fikir kaynağı | Teknik çizim: ölçüler |
+| MHLV kütüphanesi | `07_Exploded_Assembly_Diagram.png` | Fikir kaynağı | Teknik çizim: ölçüler |
+| MHLV kütüphanesi | `08_Material_Swatches_Sheet.png` | Fikir kaynağı | Teknik çizim: ölçüler |
+| MHLV kütüphanesi | `materials_ue5.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| MHLV kütüphanesi | `MI_AerospaceAluminum_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_AerospaceAluminum_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_AerospaceAluminum_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_AerospaceAluminum_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_AerospaceAluminum_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_AerospaceAluminum_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_CarbonFiberComposite_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_CarbonFiberComposite_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_CarbonFiberComposite_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_CarbonFiberComposite_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_CarbonFiberComposite_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_CarbonFiberComposite_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_CeramicTPS_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_CeramicTPS_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_CeramicTPS_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_CeramicTPS_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_CeramicTPS_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_CeramicTPS_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_DustCoveredMetal_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_DustCoveredMetal_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_DustCoveredMetal_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_DustCoveredMetal_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_DustCoveredMetal_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_DustCoveredMetal_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_HeatResistantCoating_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_HeatResistantCoating_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_HeatResistantCoating_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_HeatResistantCoating_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_HeatResistantCoating_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_HeatResistantCoating_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_MultiLayerInsulation_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_MultiLayerInsulation_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_MultiLayerInsulation_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_MultiLayerInsulation_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_MultiLayerInsulation_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_MultiLayerInsulation_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_OxidizedSurface_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_OxidizedSurface_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_OxidizedSurface_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_OxidizedSurface_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_OxidizedSurface_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_OxidizedSurface_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_PaintedAerospacePanel_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_PaintedAerospacePanel_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_PaintedAerospacePanel_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_PaintedAerospacePanel_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_PaintedAerospacePanel_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_PaintedAerospacePanel_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_Polycarbonate_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_Polycarbonate_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_Polycarbonate_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_Polycarbonate_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_Polycarbonate_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_Polycarbonate_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_ReinforcedGlass_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_ReinforcedGlass_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_ReinforcedGlass_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_ReinforcedGlass_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_ReinforcedGlass_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_ReinforcedGlass_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_RubberSeals_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_RubberSeals_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_RubberSeals_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_RubberSeals_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_RubberSeals_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_RubberSeals_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_SpacesuitFabric_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_SpacesuitFabric_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_SpacesuitFabric_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_SpacesuitFabric_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_SpacesuitFabric_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_SpacesuitFabric_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_StainlessSteel_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_StainlessSteel_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_StainlessSteel_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_StainlessSteel_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_StainlessSteel_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_StainlessSteel_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_ThermalBlanket_BetaCloth_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_ThermalBlanket_BetaCloth_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_ThermalBlanket_BetaCloth_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_ThermalBlanket_BetaCloth_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_ThermalBlanket_BetaCloth_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_ThermalBlanket_BetaCloth_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_TitaniumAlloy_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_TitaniumAlloy_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_TitaniumAlloy_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_TitaniumAlloy_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_TitaniumAlloy_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_TitaniumAlloy_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_TitaniumFasteners_AO.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_TitaniumFasteners_BaseColor.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_TitaniumFasteners_Height.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_TitaniumFasteners_Metallic.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_TitaniumFasteners_Normal.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `MI_TitaniumFasteners_Roughness.png` | Bekliyor | Genel uzay malzemeleri: iniş aracının içi |
+| MHLV kütüphanesi | `UE5_RX560X_Optimization_Guide.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| MHLV kütüphanesi | `ue5_import_and_materials.py` | Belge | Kaynak ya da bilgi olarak okundu |

@@ -4,9 +4,11 @@ import json,os,sys,re,collections
 D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));E=json.load(open(D+'/Tools/a9_envanter.json'))
 O,K,B,F,Y,BL='Oyunda','Kuruldu, denenecek','Bekliyor','Fikir kaynağı','Yedek','Belge'
 # (dosya adında geçen parça, durum, yer) — ilk eşleşen geçerli
-R=[('_keys_v2',K,'Bütün tuş ipuçları: Xbox, PlayStation, klavye'),('ui_keyboard_keys.png|ui_ps5_keys.png|ui_xbox_keys.png',Y,'v2 kullanılıyor'),
+R=[('ConceptRenders/Aether9_(PoweredDescent|RoboticArm|PropulsionBay|MartianSunrise)',K,"Mars iniş aracının gövde kaplaması"),('ConceptRenders/.*(Entry|Parachute)',B,"Giriş ve paraşüt: iniş simülatörünün sonraki aşamaları"),('ConceptRenders/.*(Cockpit|CrewComp)',B,"İniş aracının içi"),('ConceptRenders/',F,"Mars iniş aracının biçimi, iniş tozu"),
+('Meshes/(Exterior|LODs|Propulsion)/',F,"Ölçü ve biçim alındı, model yeniden kuruldu"),('Meshes/(Interior|Cameras)/',B,"İniş aracının içi"),('Meshes/Collisions/',BL,"Çarpışma kutuları; oyundaki araç kendi zemin hesabını kullanır"),('Textures/MI_',B,"Genel uzay malzemeleri: iniş aracının içi"),('TechnicalDrawings/',F,"Teknik çizim: ölçüler"),
+('_keys_v2',O,'Bütün tuş ipuçları: Xbox, PlayStation, klavye'),('ui_keyboard_keys.png|ui_ps5_keys.png|ui_xbox_keys.png',Y,'v2 kullanılıyor'),
 ('corridor_hub_photo|observation_photo|bio_dome_photo',O,'Mars gemisi: RING HUB, gözlem odası, sera'),('ring_lounge_photo',B,'Mars gemisinin dördüncü yan odası'),('oval_ring_rooms/',Y,'Fotogerçekçi sürümü kullanılıyor'),
-('sci_microgravity',B,'Modeli hazır; Ay\'da yerçekimi var, yeri Mars gemisi'),('science_research/aether9_sci',K,'SCI-02 laboratuvarı'),
+('sci_microgravity',O,'Mars gemisi, mikro yerçekimi bölmesi'),('science_research/aether9_sci',O,'SCI-02 laboratuvarı'),
 ('indoor_control_console|indoor_crew_chair',O,'Mars gemisi, gözlem odası'),('indoor_airlock_hatch|indoor_life_support|indoor_mainframe|living_crew03|living_food_rehyd|living_hydro|living_medical|living_eva_locker|living_mess',O,'Mars gemisi'),
 ('indoor_sleep_berth',O,'HAB-01, hava kilidinin yanı'),('grabrail',O,'Mars gemisi, yaşam bölümü'),('orbit_solar_wing',O,'İstasyonun güneş kanatları'),('orbit_',B,'İstasyonun dışı'),
 ('comms_rack',B,'COMMS-06'),('geology_bench',B,'SCI-02'),('suit_bench',B,'Hava kilidi'),('power_breaker',O,'POWER-03'),('spherical_tank',O,'ISRU-04'),('valve_airlock',O,'Üssün kapıları'),('inflatable_hab',K,'İlk barınak'),('wheel_tracks|dust_tracks',B,'Gezicinin arkası'),
@@ -18,15 +20,15 @@ R=[('_keys_v2',K,'Bütün tuş ipuçları: Xbox, PlayStation, klavye'),('ui_keyb
 ('mission_tablet|tablet_studio',O,'Görev tableti'),('core_sample|dosimeter|uhf_',O,'Seyir odası'),('space_helmet',B,'Raf eşyası'),('regolith_tileable|boulder_large',O,'Ay toprağı ve kayaları'),('moon_pebbles|moon_rocks|dust_mound',F,'Taş ve set biçimi'),
 ('09_Spacecraft/|crewed_pressurized|/11_Habitats/|drill_sensor',O,'Mars yerleşimi'),('geology_rocks_sheet|dark_basalt_pbr|regolith_albedo_tile|layered_sandstone',O,'Mars zemini ve kayaları'),('frost_regolith|ice_chamber|polar_ice',B,'Kutup ve buz bölgesi'),('blue_sunset_horizon',O,'Mars göğü: Güneş çevresinde mavi'),('dust_devil|regional_dust',O,'Toz hortumu, toz fırtınası'),
 ('valles_marineris_panorama|dried_riverbed|rock_arch|olympus_mons_lava',F,'Arazi biçimi'),('phobos_deimos_twilight',B,'Mars göğündeki uydular'),('meteorites_sheet|asteroids_sheet|comet_night|meteor_entry',B,'Gökyüzü olayları, göktaşları'),('retropropulsion',B,'Mars inişinin tozu'),
-('01_Lunar_Recon|02_Mars_Coaxial',O,'DRN-01 ve DRN-02, uçuyor'),('01_Drones_Turnarounds',B,'Drone listesinde "yakında"'),('HUD_0',K,'Drone ekranı ve kamera kipleri'),('Fleet_Lineup|Ground_Support|Modular_Payloads',B,'Drone hangarı'),
+('01_Lunar_Recon|02_Mars_Coaxial',O,'DRN-01 ve DRN-02, uçuyor'),('01_Drones_Turnarounds',B,'Drone listesinde "yakında"'),('HUD_0',O,'Drone ekranı ve kamera kipleri'),('Fleet_Lineup|Ground_Support|Modular_Payloads',B,'Drone hangarı'),
 ('Landing_Pad_Decal',O,'Mars drone kalkış levhası'),('Blue_Sunset_Mie|Haboob',F,'Mars göğü ve fırtına'),('ORB_Mars|ORB_Olympus|Globe_LOD2|Global_Albedo',B,'Mars\'ın yörüngeden görünüşü'),('EDL_|CIN_EDL',B,'Mars\'a iniş'),('TEX_|GEO_|TER_|SM_Rock|SM_Boulder|SM_Outcrop',Y,'Daha iyi olan ana arşiv dokuları kullanılıyor'),('SKY_Mars',Y,'Gök hesapla çiziliyor'),
 ('Dust_Opacity|Tau_Curves|Weather_Presets|Sky_Presets|LUT_Mars|Scattering_LUT',F,'Toz ve gök değerleri'),('/T_.*_(Albedo|Normal|Roughness|AO|Height)',B,'Mineral türleri: başka Mars bölgeleri'),('Heightmap|_1009|_Height_|_Normal_1024|_Albedo_1024',B,'Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil)'),('SM_Phobos|SM_Deimos',B,'Phobos ve Deimos'),('SM_Lava|SM_Meteorite',B,'Lav tüneli, göktaşı')]
-def tur(f): e=f.rsplit('.',1)[-1].lower();return {'png':'Resim','jpg':'Resim','obj':'3B model','md':'Metin','json':'Veri','csv':'Veri','ini':'Ayar','hlsl':'Kod','html':'Sayfa'}.get(e,e)
+def tur(f): e=f.rsplit('.',1)[-1].lower();return {'py':'Kod','fbx':'3B model','glb':'3B model','gltf':'3B model','blend':'3B model','png':'Resim','jpg':'Resim','obj':'3B model','md':'Metin','json':'Veri','csv':'Veri','ini':'Ayar','hlsl':'Kod','html':'Sayfa'}.get(e,e)
 def bul(f):
     e=f.rsplit('.',1)[-1].lower()
     for k,d,y in R:
-        if re.search(k,'/'+f) and not(e in('md','json','csv','ini','html','hlsl') and not re.search('Dust_Opt|Tau_|Weather_P|Sky_Pre|Scatter',f)): return d,y
-    if e in('md','json','csv','ini','html','hlsl'): return BL,'Kaynak ya da bilgi olarak okundu'
+        if re.search(k,'/'+f) and not(e in('md','json','csv','ini','html','hlsl','py','txt') and not re.search('Dust_Opt|Tau_|Weather_P|Sky_Pre|Scatter',f)): return d,y
+    if e in('md','json','csv','ini','html','hlsl','py','txt'): return BL,'Kaynak ya da bilgi olarak okundu'
     if re.search('[Pp]review|Contact|Chart|Diagram|Sheet|Map|Palette|Catalog',f): return BL,'Önizleme resmi'
     return '?',''
 S=[]

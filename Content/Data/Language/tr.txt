@@ -2624,6 +2624,40 @@ The water is good	Su temiz
 Let a drop of water float	Bir su damlasını havada bırak
 The drop trembles # times a second	Damla saniyede # kez titriyor
 One centimetre in radius. From this we know the pull of its surface	Yarıçapı bir santimetre. Yüzeyinin çekimini bundan biliyoruz
+W A S D: Move the landing mark	W A S D: İniş işaretini kaydır
+P: Fly it yourself	P: Kendin uçur
+SHIFT: Slower descent      CTRL: Faster descent	SHIFT: Daha yavaş in      CTRL: Daha hızlı in
+SHIFT: More thrust      CTRL: Less thrust	SHIFT: Daha çok itki      CTRL: Daha az itki
+Autopilot has the ship	Gemi otomatik pilotta
+Outside the training area	Eğitim alanının dışında
+Landed on Mars	Mars'a indin
+Hard landing. The legs are damaged	Sert iniş. Ayaklar hasarlı
+The ship is lost	Gemi kaybedildi
+E: Leave the simulator	E: Simülatörden çık
+Descent	Alçalma
+Drift	Kayma
+FROM THE MARK	İŞARETE UZAKLIK
+Fuel left	Kalan yakıt
+FUEL	yakıt
+THRUST	İTKİ
+HELD DESCENT	TUTULAN ALÇALMA
+AUTOPILOT	OTOMATİK PİLOT
+FLIGHT SIMULATOR	UÇUŞ SİMÜLATÖRÜ
+SLOPE	EĞİM
+NO FUEL	YAKIT BİTTİ
+FUEL LOW. LAND NOW	YAKIT AZ. ŞİMDİ İN
+TOO STEEP. MOVE THE MARK	ÇOK EĞİMLİ. İŞARETİ KAYDIR
+THE MARK IS OUT OF REACH	İŞARETE YETİŞİLEMİYOR
+The simulator is not ready	Simülatör hazır değil
+MARS TRAINING	MARS EĞİTİMİ
+Land on Mars, flight simulator	Mars'a iniş, uçuş simülatörü
+Landings: #	İniş: #
+MHLV, the Mars lander	MHLV, Mars iniş aracı
+The last two and a half kilometres, on engine power.	Son iki buçuk kilometre, motor gücüyle.
+The autopilot flies to the green mark. You move the mark, or fly it yourself.	Otomatik pilot yeşil işarete uçar. İşareti sen kaydırırsın ya da kendin uçurursun.
+The heat shield and the parachute are not in the simulator yet.	Isı kalkanı ve paraşüt henüz simülatörde yok.
+Attempts #, safe landings #	Deneme #, güvenli iniş #
+Closest to the pad: # m	Piste en yakın: # m
 I Can Type Now	Artık daktilo yazabiliyorum
 What Falling Feels Like	Düşmek nasıl bir şey
 The Chair by the Radio	Radyonun yanındaki sandalye
@@ -3087,7 +3121,6 @@ Could Not Open This Record. Nothing Was Changed	Bu kayıt açılamadı. Hiçbir 
 Approach	Yaklaşma
 Visit	Ziyaret
 Return	Dönüş
-Descent	Alçalma
 Low	Düşük
 Medium	Orta
 High	Yüksek
@@ -3211,7 +3244,6 @@ ARRIVAL	varış
 MOON	Ay
 MARS	Mars
 LANDER 2.6 T	araç 2,6 t
-FUEL	yakıt
 LAUNCH LIMIT 14500 KG	kalkış sınırı 14.500 kg
 NEEDED	gereken
 ENGINE ON	motor açık
@@ -3725,7 +3757,6 @@ BEACONS LEFT - HOLD A	işaretler solda - A basılı tut
 BEACONS AHEAD - HOLD W	işaretler ileride - W basılı tut
 EASE OFF - STICK BACK	hızı kes - çubuk geri
 EASE OFF - HOLD S	hızı kes - S basılı tut
-Drift	Kayma
 COMPUTER HAS THROTTLE - STAY LEVEL	gaz bilgisayarda - düz kal
 ON PROFILE - HOLD THIS RATE	doğru hızda - böyle devam
 BEACONS # M	işaretler # m
@@ -3890,7 +3921,6 @@ Three crates stowed	Üç kasa yerleştirildi
 Station	İstasyon
 # complete deliveries	# eksiksiz teslimat
 Lunar orbit	Ay yörüngesi
-Fuel left	Kalan yakıt
 FLIGHT COMPLETE	uçuş tamamlandı
 ENTER: EVALUATION	Enter: değerlendirme
 Breccia	breş
