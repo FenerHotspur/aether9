@@ -59,7 +59,7 @@ void AA9ItvOrbit::TickToss(float Dt)
 		// Kırgınlık geçer: iki dakika rahat bırakılan unutur.
 		M.Calm += Dt;
 		if (M.Calm > 120.f) { M.Tosses = 0; }
-		const bool bHidden = Unseen(M.P);
+		const bool bOffView = Unseen(M.P);
 		const FVector Top = HeadOfMind(k), Chest = M.P + M.Q.RotateVector(FVector(14.0, 0.0, 34.0));
 
 		// ---- Elindeki eşya: önce bakar, sonra oyuncunun eline doğru yavaşça geri yollar.
@@ -73,9 +73,9 @@ void AA9ItvOrbit::TickToss(float Dt)
 			LooseMesh[M.Item]->SetRelativeLocationAndRotation(L.P + FVector(TossRoomAt, 0, 0), L.Q);
 			const FVector To = HeadP + FRotator(Pitch, Yaw, 0.f).RotateVector(FVector(42.0, 0.0, -10.0)) - L.P;
 			const bool bClear = Zone(HeadP) == 0 && To.Size() < 520.0 && (L.P.X > -110.0) == (HeadP.X > -110.0);
-			if (bHidden || bAlarm || (M.HoldFor <= 0.f && (bClear || M.HoldFor < -20.f)))
+			if (bOffView || bAlarm || (M.HoldFor <= 0.f && (bClear || M.HoldFor < -20.f)))
 			{
-				L.V = bClear && !bAlarm && !bHidden ? To.GetSafeNormal() * FMath::Clamp(To.Size() * 0.7, 35.0, 80.0) : FMath::VRand() * 2.0;
+				L.V = bClear && !bAlarm && !bOffView ? To.GetSafeNormal() * FMath::Clamp(To.Size() * 0.7, 35.0, 80.0) : FMath::VRand() * 2.0;
 				L.Spin = FVector(0.2, 0.5, 0.1);
 				L.Home = HeadP + FVector(0.0, 0.0, 8.0);
 				L.Holder = -1;
@@ -87,7 +87,7 @@ void AA9ItvOrbit::TickToss(float Dt)
 			continue;
 		}
 		M.Pass = FMath::Max(0.f, M.Pass - Dt);
-		if (bHidden) { continue; }
+		if (bOffView) { continue; }
 		const bool bAwake = !(M.bThere && A9ShipTalk::Asleep().Contains(M.Id));
 
 		for (int32 i = 0; i < Loose.Num(); ++i)
