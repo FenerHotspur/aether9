@@ -27,6 +27,7 @@ class UAudioComponent;
 class UCameraComponent;
 class UInstancedStaticMeshComponent;
 class ULightComponent;
+class UPointLightComponent;
 class UMaterialInstanceDynamic;
 class UMaterialParameterCollection;
 class UStaticMeshComponent;
@@ -60,6 +61,10 @@ public:
 	void SetMenuOpen(bool bOpen);
 	void Proceed();
 	void InjectFault(const FString& Name);
+	/** Kalkıştan önce rampada yürüyüş (A9ExpeditionWalk.cpp). */
+	void BeginWalk(bool bForce = false);
+	bool IsWalking() const { return bWalk; }
+	FString WalkDebug(const FString& Command, float A, float B, float C);
 	void TickBody();
 	double BodyAt = -1.0, BodyHigh = 0.0;
 	/** Test: aşamayı hızla bitirir (gerçek benzetimi hızlandırır, atlamaz). */
@@ -190,6 +195,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> CabinRocketLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> EngineLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> ShoreLoop;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> WalkParts[3];
+	UPROPERTY(Transient) TArray<TObjectPtr<UPointLightComponent>> WalkLights;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> LiftLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> RattleLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> AirLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> PogoLoop;
@@ -217,6 +225,13 @@ private:
 	TWeakObjectPtr<ULightComponent> SunLight;
 	/** Itkinin başladığı an (Clock): dış kamerada gürültü uzaklığı kadar geç gelir. */
 	float LitAt = -1.f;
+	void TickWalk(float Dt);
+	void EndWalk();
+	bool bWalk = false;
+	FVector WalkAt = FVector::ZeroVector, WalkSpeed = FVector::ZeroVector;
+	float WalkYaw = 0.f, WalkPitch = 0.f, WalkTime = 0.f, WalkStep = 0.f, WalkStill = 0.f, WalkEnd = -1.f;
+	double LiftAt = 0.0, LiftV = 0.0;
+	int32 LiftSide = -1;
 
 	FA9TrajectorySimulation Sim;
 	FA9AscentSimulation Lunar;

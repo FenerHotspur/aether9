@@ -22,7 +22,7 @@ for(int i=0;i<9;i++){float q=(i+j-.5)/8.*2.-1.;float k=.35+.65*smoothstep(.45,1.
 float l=dot(t,float3(.30,.55,.15));t=lerp(t,l.xxx*float3(.96,.98,1.),saturate(Kara*1.5));float R=lerp(1.15,-.35,Kara);return t*lerp(1.,1.-smoothstep(R,R+.42,r),saturate(Kara*4.))*(1.-smoothstep(.90,1.,Kara));''',Renk=(st,'Color'),Bulan=m.sp('Bulan',0),Kara=m.sp('Kara',0),Yon=m.sp('Yon',.5)),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Kalkis sesleri')
 def _():
-    for f in('SW_EX_Takirti','SW_EX_Hava','SW_EX_Buhar','SW_EX_Metal_1','SW_EX_Metal_2','SW_EX_Metal_3','SW_EX_Yaylanma'):
+    for f in('SW_EX_Takirti','SW_EX_Hava','SW_EX_Buhar','SW_EX_Metal_1','SW_EX_Metal_2','SW_EX_Metal_3','SW_EX_Yaylanma','SW_EX_Izgara_1','SW_EX_Izgara_2','SW_EX_Izgara_3','SW_EX_Izgara_4','SW_EX_Asansor','SW_EX_Kafes'):
         t=unreal.AssetImportTask()
         for k,v in dict(filename=P+'Kaynak_Varliklar/08_Ses/Expedition/%s.wav'%f,destination_path=EX+'Audio',automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
         at.import_asset_tasks([t])

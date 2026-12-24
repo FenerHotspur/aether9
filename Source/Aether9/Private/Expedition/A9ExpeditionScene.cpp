@@ -296,7 +296,18 @@ void AA9ExpeditionController::BuildSite()
 	};
 	Put(TEXT("Zemin"), 0, 0, 0, 0, false);
 	Put(TEXT("Kule"), 0, 0, 12);
-	Arm = Put(TEXT("Kol"), 0.245 * 56, -0.12 * 56, 12 + 1.95 * 56 + 9.0);
+	// Kol kapsül kapağının hizasındadır (önceden 6,4 m yukarıda, kaçış kulesinin yanında duruyordu).
+	const FVector Hinge(0.245 * 5600.0, -0.12 * 5600.0, 12380.0);
+	auto Near = [this](const TCHAR* N, USceneComponent* To, const FVector& At) -> UStaticMeshComponent*
+	{
+		const FString Path = FString(EdMesh) + TEXT("SM_KS_") + N;
+		return LoadObject<UStaticMesh>(nullptr, *Asset(Path), nullptr, LOAD_NoWarn | LOAD_Quiet) ? AddMesh(Path, To, FTransform(At)) : nullptr;
+	};
+	Arm = Near(TEXT("KolDis"), Site, Hinge);
+	if (!Arm) { Arm = Put(TEXT("Kol"), Hinge.X * 0.01, Hinge.Y * 0.01, Hinge.Z * 0.01); }
+	WalkParts[0] = Near(TEXT("Rampa"), Site, FVector::ZeroVector);
+	WalkParts[1] = Near(TEXT("Kabin"), Site, FVector(1350.0, -1220.0, 2850.0));
+	WalkParts[2] = Near(TEXT("Kol"), Arm, FVector::ZeroVector);
 	Put(TEXT("Montaj"), -5400, 330, 0, 90, false);
 	Put(TEXT("Kontrol"), -5150, -260, 0, 0, false);
 	Put(TEXT("Paletli"), -900, 0, 0);
@@ -873,7 +884,7 @@ void AA9ExpeditionController::SetMenuOpen(bool bOpen)
 
 void AA9ExpeditionController::TickCamera(float Dt)
 {
-	if (!bCinematic) { return; }
+	if (!bCinematic || bWalk) { return; }
 	const FVector C = Stack->GetComponentLocation();
 	const FVector S0 = Site->GetComponentLocation();
 	FVector Pos = C, Look = C;
@@ -900,7 +911,7 @@ void AA9ExpeditionController::TickCamera(float Dt)
 	switch (Shot)
 	{
 	case 0: Pos = S0 + FVector(23000.0 - ShotTime * 90.0, -17500.0, 1500.0); Look = S0 + FVector(0, 0, 8200.0); Fov = 48.f; break;                                       // geniş, alçak
-	case 1: Pos = S0 + FVector(-2900.0, -5600.0 + ShotTime * 40.0, 13900.0); Look = S0 + FVector(150.0, 0.0, 12900.0); Fov = 42.f; break;                                // erişim kolu
+	case 1: Pos = S0 + FVector(-2900.0, -5600.0 + ShotTime * 40.0, 13300.0); Look = S0 + FVector(150.0, 0.0, 12350.0); Fov = 42.f; break;                                // erişim kolu
 	case 2: Pos = S0 + FVector(-29500.0, 11800.0 - ShotTime * 60.0, 420.0); Look = S0 + FVector(-6000.0, 3000.0, 5200.0); Fov = 38.f; break;                              // yer araçları, arkada roket
 	case 3: Pos = S0 + FVector(9500.0, -7600.0, 3300.0); Look = S0 + FVector(0, 0, 3600.0); Fov = 56.f; Shake = 0.9f * static_cast<float>(Sim.Throttle); break;           // ateşleme
 	case 4: Pos = S0 + FVector(40500.0, -30500.0, 500.0); Look = Mid; Fov = FMath::Lerp(40.f, 22.f, FMath::Clamp(ShotTime / 11.f, 0.f, 1.f)); Shake = 0.35f; break;      // sahadan izleme

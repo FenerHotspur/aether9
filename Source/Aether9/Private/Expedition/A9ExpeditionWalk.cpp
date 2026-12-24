@@ -1,0 +1,157 @@
+// A9ExpeditionWalk.cpp : kalkıştan önce rampada yürüyüş. Güverte -> asansör -> erişim kolu -> beyaz oda -> kapak. İstenirse Enter / A ile geçilir.
+// Ölçüler Tools/a9_ks_mesh.py ile aynıdır (saha çerçevesi, metre). Asansör hızı 3,05 m/s: hareketli rampanın asansörleri dakikada 600 ayaktı (NASA, Mobile Launcher).
+
+#include "Expedition/A9ExpeditionController.h"
+
+#include "Camera/CameraComponent.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Components/AudioComponent.h"
+#include "Components/PointLightComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
+#include "InputCoreTypes.h"
+#include "Player/AstronautPawn.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogA9Walk, Log, All);
+
+namespace
+{
+	constexpr double Deck = 28.56, Upper = 124.53, EyeUp = 1.68, CageX = 13.5, CageY = -12.2, LiftSpeed = 3.05;
+	const FVector HingeM(13.72, -6.72, 123.8);
+	const FVector2D ArmU(-0.96623, 0.25769), ArmN(-0.25769, -0.96623), ArmP(15.0, -8.5);      // kol: s ekseni, yan ekseni, başlangıç
+	constexpr double HatchS = 16.684, HatchSide = -1.0;
+	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
+	FVector2D ToArm(const FVector& P) { const FVector2D D = FVector2D(P.X, P.Y) - ArmP; return FVector2D(FVector2D::DotProduct(D, ArmU), FVector2D::DotProduct(D, ArmN)); }
+	bool In(const FVector& P, double X0, double X1, double Y0, double Y1) { return P.X >= X0 && P.X <= X1 && P.Y >= Y0 && P.Y <= Y1; }
+	bool InCage(const FVector& P) { return In(P, CageX - 0.78, CageX + 0.78, CageY - 0.78, CageY + 0.78); }
+	/** Lift: -1 aşağıda, 0 yolda, 1 yukarıda. */
+	bool Allowed(const FVector& P, int32 Lift)
+	{
+		if (InCage(P)) { return true; }
+		if (Lift < 0) { return In(P, -9.9, 10.8, -20.5, -18.7) || In(P, -2.9, 3.1, -18.8, -17.5) || In(P, 9.0, 10.8, -20.5, -11.4) || In(P, 10.5, CageX, CageY - 0.8, CageY + 0.8); }
+		if (Lift > 0)
+		{
+			if (In(P, CageX - 0.95, CageX + 0.95, CageY, -9.0)) { return true; }
+			const FVector2D A = ToArm(P);
+			return (A.X > -0.6 && A.X < 9.7 && FMath::Abs(A.Y) < 0.58) || (A.X > 9.3 && A.X < 10.2 && FMath::Abs(A.Y) < 0.40) || (A.X > 9.8 && A.X < 17.2 && A.Y * HatchSide > -0.95 && A.Y * HatchSide < 1.12);
+		}
+		return false;
+	}
+}
+
+void AA9ExpeditionController::BeginWalk(bool bForce)
+{
+	if (bWalk || Phase != EA9ExPhase::Preflight || (!bForce && (CVarWalk.GetValueOnGameThread() == 0 || TestPilot())) || !WalkParts[0] || !Pilot.IsValid()) { return; }
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (!PC) { return; }
+	bWalk = true;
+	WalkAt = FVector(-9.2, -19.6, Deck);
+	WalkYaw = 42.f; WalkPitch = 34.f;            // ilk bakış: roket boydan boya
+	WalkSpeed = FVector::ZeroVector;
+	WalkTime = WalkStep = WalkStill = 0.f;
+	LiftAt = Deck; LiftV = 0.0; LiftSide = -1; WalkEnd = -1.f;
+	Pilot->DisableInput(PC);
+	SetCinematicView(true);
+	Camera->SetFieldOfView(78.f);
+	if (!LiftLoop) { LiftLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Asansor")); }
+	// Yalnız oyuncunun yakınındaki lambalar gerçek ışık verir; gölge yoktur.
+	static const FVector Lamp[] = { FVector(-9.6, -17.9, 31.3), FVector(-0.2, -20.6, 31.3), FVector(8.2, -17.6, 31.3), FVector(0, 0, 0), FVector(14.5, -9.5, 126.9), FVector(9.9, -7.0, 126.7), FVector(3.2, -5.4, 126.6), FVector(0.4, -4.6, 126.6) };
+	for (int32 i = 0; i < UE_ARRAY_COUNT(Lamp); ++i)
+	{
+		UPointLightComponent* L = NewObject<UPointLightComponent>(this);
+		L->SetMobility(EComponentMobility::Movable);
+		L->SetupAttachment(i == 3 ? static_cast<USceneComponent*>(WalkParts[1]) : Site.Get());
+		L->SetRelativeLocation(i == 3 ? FVector(30.0, -30.0, 215.0) : Lamp[i] * 100.0);
+		L->SetIntensityUnits(ELightUnits::Candelas);
+		L->SetIntensity(i >= 6 ? 62000.f : (i == 3 ? 30000.f : 90000.f));
+		L->SetLightColor(i >= 6 ? FLinearColor(0.92f, 0.97f, 1.f) : FLinearColor(1.f, 0.78f, 0.50f));
+		L->SetAttenuationRadius(i >= 6 ? 620.f : 900.f);
+		L->SetSourceRadius(6.f);
+		L->SetCastShadows(false);
+		L->RegisterComponent();
+		WalkLights.Add(L);
+	}
+	UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA yürüyüşü başladı"));
+}
+
+void AA9ExpeditionController::EndWalk()
+{
+	if (!bWalk) { return; }
+	bWalk = false;
+	for (UPointLightComponent* L : WalkLights) { if (L) { L->DestroyComponent(); } }
+	WalkLights.Reset();
+	if (LiftLoop) { LiftLoop->Stop(); LiftLoop->DestroyComponent(); LiftLoop = nullptr; }
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && Pilot.IsValid()) { Pilot->EnableInput(PC); }
+	SetCinematicView(false);
+	Fade(1.f, 0.f, 1.4f);
+	UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA yürüyüşü bitti: %.0f sn"), WalkTime);
+}
+
+FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, float B, float C)
+{
+	if (Command == TEXT("yuru")) { BeginWalk(true); }
+	else if (Command == TEXT("yer")) { WalkAt.X = A; WalkAt.Y = B; if (C > 0.f) { LiftAt = WalkAt.Z = C > 60.f ? Upper : Deck; LiftSide = C > 60.f ? 1 : -1; LiftV = 0.0; } }
+	else if (Command == TEXT("bak")) { WalkYaw = A; WalkPitch = B; }
+	const FVector2D Q = ToArm(WalkAt);
+	return FString::Printf(TEXT("RAMPA %d yer %.2f %.2f %.2f, kol %.2f %.2f, asansör %.1f (%d), izinli %d"), bWalk ? 1 : 0, WalkAt.X, WalkAt.Y, WalkAt.Z, Q.X, Q.Y, LiftAt, LiftSide, Allowed(WalkAt, LiftSide) ? 1 : 0);
+}
+
+void AA9ExpeditionController::TickWalk(float Dt)
+{
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (!PC) { return; }
+	WalkTime += Dt;
+	if (WalkEnd >= 0.f) { WalkEnd += Dt; if (WalkEnd > 0.75f) { EndWalk(); } return; }
+	const bool bFree = !IsMenuUp();
+	auto Hit = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
+	auto Held = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->IsInputKeyDown(K)) { return true; } } return false; };
+	auto Axis = [&](const FKey& K) { const float V = bFree ? PC->GetInputAnalogKeyState(K) : 0.f; return FMath::Abs(V) > 0.12f ? V : 0.f; };
+	auto Leave = [&]() { WalkEnd = 0.f; Fade(0.f, 1.f, 0.7f); };
+	if (WalkTime > 0.8f && (ProceedPressed() || Hit({ EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_Special_Right }))) { Leave(); return; }
+
+	float MX = 0.f, MY = 0.f;
+	if (bFree) { PC->GetInputMouseDelta(MX, MY); }
+	WalkYaw = FRotator::NormalizeAxis(WalkYaw + MX * 1.4f + Axis(EKeys::Gamepad_RightX) * 95.f * Dt);
+	WalkPitch = FMath::Clamp(WalkPitch + MY * 1.4f + Axis(EKeys::Gamepad_RightY) * 70.f * Dt, -75.f, 86.f);
+	const float Ahead = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) - (Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftY), -1.f, 1.f);
+	const float Side = FMath::Clamp((Held({ EKeys::D, EKeys::Right }) ? 1.f : 0.f) - (Held({ EKeys::A, EKeys::Left }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftX), -1.f, 1.f);
+	// Giysiyle yürüyüş: ağır kalkar, ağır durur. 1 g.
+	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * 1.75;
+	WalkSpeed = FMath::Lerp(WalkSpeed, Want, 1.0 - FMath::Exp(-Dt * 5.0));
+	const FVector Was = WalkAt;
+	const bool bMoving = LiftSide == 0;
+	auto Try = [&](const FVector& N) { if (bMoving ? InCage(N) : Allowed(N, LiftSide)) { WalkAt = N; return true; } return false; };
+	const FVector Go = WalkSpeed * Dt;
+	if (!Try(WalkAt + Go) && !Try(WalkAt + FVector(Go.X, 0, 0)) && !Try(WalkAt + FVector(0, Go.Y, 0))) { WalkSpeed = FVector::ZeroVector; }
+
+	// Asansör: içeride bir an durunca kendiliğinden kalkar.
+	if (LiftSide < 0)
+	{
+		WalkStill = InCage(WalkAt) ? WalkStill + Dt : 0.f;
+		if (WalkStill > 1.1f) { LiftSide = 0; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.7f); }
+	}
+	else if (LiftSide == 0)
+	{
+		const double Left = Upper - LiftAt;
+		LiftV = FMath::Min3(LiftV + 0.9 * Dt, LiftSpeed, FMath::Sqrt(FMath::Max(2.0 * 0.8 * Left, 0.0)) + 0.05);
+		LiftAt = FMath::Min(LiftAt + LiftV * Dt, Upper);
+		if (LiftAt >= Upper - 0.002) { LiftAt = Upper; LiftV = 0.0; LiftSide = 1; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.6f, 0.92f); }
+	}
+	if (LiftLoop) { LiftLoop->SetVolumeMultiplier(FMath::Max(0.55f * static_cast<float>(LiftV / LiftSpeed), 0.001f)); LiftLoop->SetPitchMultiplier(0.72f + 0.28f * static_cast<float>(LiftV / LiftSpeed)); }
+	WalkAt.Z = LiftSide < 0 ? Deck : LiftAt;
+	if (WalkParts[1]) { WalkParts[1]->SetRelativeLocation(FVector(CageX, CageY, LiftAt - 0.06) * 100.0); }
+
+	const double Moved = FVector::Dist2D(WalkAt, Was);
+	WalkStep += static_cast<float>(Moved);
+	if (WalkStep > 0.74f) { WalkStep = 0.f; PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Izgara_%d"), FMath::RandRange(1, 4)), 0.42f, FMath::FRandRange(0.86f, 1.06f)); }
+
+	const FVector2D Arm = ToArm(WalkAt);
+	if (LiftSide > 0 && FMath::Abs(Arm.X - HatchS) < 0.62 && Arm.Y * HatchSide > 0.92) { Leave(); return; }
+
+	// Göz: adımla iner kalkar, asansörde halat titrer.
+	const float Bob = FMath::Sin(WalkStep / 0.74f * UE_PI) * 0.022f * FMath::Min(static_cast<float>(WalkSpeed.Size2D()) / 1.5f, 1.f), Hum = static_cast<float>(LiftV / LiftSpeed);
+	const FVector Eye = WalkAt + FVector(0.006 * Hum * FMath::PerlinNoise1D(Clock * 5.f), 0.006 * Hum * FMath::PerlinNoise1D(Clock * 6.f + 9.f), EyeUp + Bob + 0.007 * Hum * FMath::PerlinNoise1D(Clock * 9.f + 4.f));
+	Camera->SetWorldLocationAndRotation(Site->GetComponentLocation() + Eye * 100.0, FRotator(WalkPitch, WalkYaw, 0.25f * Hum * FMath::PerlinNoise1D(Clock * 3.f)));
+	Camera->SetFieldOfView(78.f);
+}

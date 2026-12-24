@@ -20,3 +20,10 @@ for i,(a,b,s) in enumerate(((92,71,2.6),(138,121,1.9),(63,84,3.1))):
     x=sum(np.sin(p*h+h)*.8**h for h in(1,2.76,5.4,8.9))*(.55+.45*surt)*e+.5*vur(t,s*.7,(210,388,640,1130),.09,1.);yaz('SW_EX_Metal_%d'%(i+1),f_(x,'low',2600),-6)
 # kapsülün içinden itki dalgası (yaylanma): 5,3 Hz vurgu, dikişsiz (16 vurgu)
 k=5.3;t=z(16/k*2);x=sum(np.sin(2*np.pi*q*t)*a for q,a in((26.5,1.),(42.4,.6),(63.6,.35)))*np.maximum(np.sin(2*np.pi*k*t),0)**1.6;yaz('SW_EX_Yaylanma',x,-3)
+# rampada yürüyüş: ızgara üstünde adım, asansör motoru, kafes kapısı
+for i in range(4):
+    t=z(.55);x=f_(r.standard_normal(len(t)),'band',[90,420])*np.exp(-t/.035)*1.2+vur(t,.004,(187+23*i,421+31*i,963,1740+90*i),.05,1.1)+vur(t,.055,(243,618+40*i,1320),.035,.45);yaz('SW_EX_Izgara_%d'%(i+1),x,-8)
+t=z(9);n=r.standard_normal(len(t));x=sum(a*np.sin(2*np.pi*q*t+q)*(1+.12*np.sin(2*np.pi*(k+2)*t)) for k,(q,a) in enumerate(((48,1.),(96,.6),(192,.22),(287,.16),(574,.07))))+.8*f_(n,'band',[60,380])
+for k in np.arange(.2,9,1.115): x+=vur(t,k,(310,760,1480),.05,.9)                       # ray ekleri
+yaz('SW_EX_Asansor',dongu(x,2*SR),-7)
+t=z(1.5);yaz('SW_EX_Kafes',vur(t,.0,(143,322,617,1240,2210),.16,1.)+vur(t,.13,(181,402,888,1660),.12,.7)+vur(t,.34,(97,212,530),.2,.8)+.3*f_(r.standard_normal(len(t)),'band',[500,3000])*np.exp(-t/.07),-4)

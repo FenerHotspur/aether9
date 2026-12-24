@@ -67,6 +67,7 @@ namespace
 			else if (A == TEXT("sinema")) { C->SetCinematicView(true); }
 			else if (A == TEXT("ileri")) { C->Proceed(); }
 			else if (A == TEXT("hizli")) { C->SetHurry(!Args.IsValidIndex(1) || Args[1] != TEXT("0")); }
+			else if (A == TEXT("yuru") || A == TEXT("yer") || A == TEXT("bak")) { auto F = [&](int32 i) { return Args.IsValidIndex(i) ? FCString::Atof(*Args[i]) : 0.f; }; UE_LOG(LogA9Expedition, Display, TEXT("[A9] %s"), *C->WalkDebug(A, F(1), F(2), F(3))); }
 			else if (A == TEXT("ariza")) { C->InjectFault(Args.IsValidIndex(1) ? Args[1] : FString()); }
 			else { UE_LOG(LogA9Expedition, Display, TEXT("[A9] %s"), *C->DebugText()); }
 		}));
@@ -164,6 +165,7 @@ void AA9ExpeditionController::BeginPlay()
 	Phase = EA9ExPhase::Complete;   // SetPhase geçişi kaydetsin
 	SetPhase(First);
 	SetCinematicView(false);
+	BeginWalk();
 	Fade(1.f, 0.f, 2.f);
 	UE_LOG(LogA9Expedition, Display, TEXT("[A9] Sefer başladı: %s, görev süresi %s, %s"), FA9ExpeditionRecord::PhaseTitle(First), *Rec().TimeText(), Auto() ? TEXT("Guided") : TEXT("elle"));
 }
@@ -603,6 +605,14 @@ void AA9ExpeditionController::TickPreflight(float Dt, FLines& Out)
 {
 	UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
 	Sim.Advance(Dt);
+	if (bWalk)
+	{
+		TickWalk(Dt);
+		Out.L1 = TEXT("LAUNCH PAD");
+		Out.L2 = LiftSide < 0 ? TEXT("WALK TO THE LIFT") : (LiftSide == 0 ? TEXT("GOING UP") : TEXT("WALK TO THE HATCH"));
+		Out.L3 = TEXT("ENTER: SKIP TO THE COCKPIT");
+		return;
+	}
 	const TArray<UA9MissionProgram::FPowerStep>& Steps = UA9MissionProgram::PowerSteps();
 	const int32 I = Program ? Program->GetPowerStep() : -1;
 	if (I < 0) { SetPhase(EA9ExPhase::Countdown); return; }

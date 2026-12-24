@@ -34,7 +34,7 @@ def _():
     dunya('M_ED_Duvar','float2 g=abs(frac(float2(lp.x+lp.y,lp.z)/980.)-.5);float d=smoothstep(.488,.498,max(g.x,g.y));float a=q.n(float3(lp.x*.0011,lp.y*.0011,lp.z*.00012))*.5+q.n(float3(lp.x*.012,lp.y*.012,lp.z*.0006))*.5;return float3(.62,.62,.60)*(1.-.25*d)*(.70+.42*a);',0,'.8')
     dunya('M_ED_Pencere','return float3(.03,.05,.06)*(.6+.8*q.n(lp*.01));',.3,'.14');dunya('M_ED_Gri','return float3(.36,.37,.37)*(.72+.45*q.n(lp*.015));',.3,'.55')
     dunya('M_ED_Turuncu','return float3(.55,.24,.03)*(.7+.45*q.n(lp*.04));',0,'.5');dunya('M_ED_Kirmizi','return float3(.42,.025,.018)*(.75+.4*q.n(lp*.04));',0,'.35');dunya('M_ED_Lastik','return float3(.022,.021,.020)*(.8+.4*q.n(lp*.2));',0,'.9')
-    dunya('M_ED_Lamba','return float3(.8,.75,.6);',0,'.2',isik='e+=float3(1.,.82,.55)*.5*Nit.x;');dunya('M_ED_Projektor','return float3(.8,.8,.75);',0,'.2',isik='e+=float3(1.,.93,.80)*(1.6+7.*Safak.x)*Nit.x;')
+    dunya('M_ED_Lamba','return float3(.8,.75,.6);',0,'.2',isik='e+=float3(1.,.82,.55)*(.5+1.6*Safak.x)*Nit.x;');dunya('M_ED_Projektor','return float3(.8,.8,.75);',0,'.2',isik='e+=float3(1.,.93,.80)*(1.6+7.*Safak.x)*Nit.x;')
     dunya('M_ED_Cali','return lerp(float3(.052,.075,.022),float3(.15,.15,.060),q.n(lp*.03)*uv.y+.25*uv.y);',0,'.85',two=True)
     # zemin (1 birim = 1 cm, merkez rampa): beton tabliye, çakıl taşıyıcı yolu, yollar, lagünler, çalılık
     dunya('M_ED_Zemin',r'''
