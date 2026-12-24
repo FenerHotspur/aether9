@@ -176,6 +176,7 @@ The drone is lost	Dronen er tabt
 Layered outcrop	Lagdelt klippe
 Old crater, far wall	Gammelt krater, fjerne væg
 Shadowed slope	Skråning i skygge
+Lander on the pad	Landeren på platformen
 Flat ground for a landing	Fladt sted til landing
 Crater shadow	Kraterskygge
 Rocks that keep the heat	Sten der holder på varmen

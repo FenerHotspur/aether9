@@ -36,6 +36,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Land;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Dome;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Devils;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Town;
 	UPROPERTY(Transient) TArray<TObjectPtr<UInstancedStaticMeshComponent>> Rocks;
 	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> Mats;
 	UPROPERTY(Transient) TObjectPtr<class UDirectionalLightComponent> Lamp;

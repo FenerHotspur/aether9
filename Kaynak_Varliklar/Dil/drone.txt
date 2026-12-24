@@ -44,6 +44,7 @@ The drone is lost|Dronen er tabt|Drone kaybedildi
 Layered outcrop|Lagdelt klippe|Katmanlı kayalık
 Old crater, far wall|Gammelt krater, fjerne væg|Eski krater, uzak duvar
 Shadowed slope|Skråning i skygge|Gölgedeki yamaç
+Lander on the pad|Landeren på platformen|Pistteki iniş aracı
 Flat ground for a landing|Fladt sted til landing|İniş için düz yer
 Crater shadow|Kraterskygge|Krater gölgesi
 Rocks that keep the heat|Sten der holder på varmen|Isıyı tutan kayalar

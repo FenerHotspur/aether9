@@ -84,7 +84,8 @@ private:
 	/** Mürettebat bölümünün ortası; kapının arkası. Spor odası onun arka ucundadır. */
 	static constexpr double QuartersX = -980.0;
 	/** RING HUB 01: bölümün kıç kapısının arkası; iki yanında seyir odası (iskele) ve sera (sancak). Ölçüler Tools/a9_yan_mesh.py. */
-	static constexpr double HubX = -1350.0, SideY = 430.0;
+	static constexpr double HubX = -1350.0;
+	static constexpr double SideY = 430.0;
 	/** 0 güverte ve yemek odası, 1 mürettebat bölümü, 2 halka geçit, 3 seyir odası, 4 sera. */
 	static int32 Zone(const FVector& P) { return P.X > QuartersX + 230.0 ? 0 : P.X > -1200.0 ? 1 : FMath::Abs(P.Y) < 155.0 ? 2 : P.Y < 0.0 ? 3 : 4; }
 	bool InQuarters() const { return Zone(HeadP) == 1; }

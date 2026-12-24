@@ -116,6 +116,7 @@ bool AA9DroneFlight::Setup(int32 Which, const FVector& HomeCm)
 		Goal(TEXT("Layered outcrop"), 96.0, 54.0, A9Drone::ECam::Minerals, 60.0);
 		Goal(TEXT("Old crater, far wall"), 158.0, -112.0, A9Drone::ECam::Optical, 90.0);
 		Goal(TEXT("Shadowed slope"), -205.0, -138.0, A9Drone::ECam::Thermal, 80.0);
+		Goal(TEXT("Lander on the pad"), -128.0, 74.0, A9Drone::ECam::Optical, 60.0);
 	}
 	else
 	{
@@ -370,9 +371,9 @@ void AA9DroneFlight::Tick(float DeltaSeconds)
 		Tag = 0.2;
 		FCollisionQueryParams Q(SCENE_QUERY_STAT(A9DroneLink), true, this);
 		if (Suit.IsValid()) { Q.AddIgnoredActor(Suit.Get()); }
-		const bool bHidden = GetWorld()->LineTraceTestByChannel(ToCm(S.Home + FVector(0, 0, 3.0)), ToCm(S.P + FVector(0, 0, 1.0)), ECC_Visibility, Q);
+		const bool bCut = GetWorld()->LineTraceTestByChannel(ToCm(S.Home + FVector(0, 0, 3.0)), ToCm(S.P + FVector(0, 0, 1.0)), ECC_Visibility, Q);
 		const double Was = S.Signal;
-		S.Signal = A9Drone::Link(FVector::Dist(S.P, S.Home), bHidden && S.bFlying);
+		S.Signal = A9Drone::Link(FVector::Dist(S.P, S.Home), bCut && S.bFlying);
 		if (Was > 0.06 && S.Signal <= 0.06) { Tell(TEXT("Signal lost. The drone comes back by itself"), 8.f); }
 		if (Was <= 0.06 && S.Signal > 0.06) { Tell(TEXT("Signal is back"), 4.f); }
 		Aim();

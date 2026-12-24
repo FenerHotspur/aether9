@@ -176,6 +176,7 @@ The drone is lost	Drone kaybedildi
 Layered outcrop	Katmanlı kayalık
 Old crater, far wall	Eski krater, uzak duvar
 Shadowed slope	Gölgedeki yamaç
+Lander on the pad	Pistteki iniş aracı
 Flat ground for a landing	İniş için düz yer
 Crater shadow	Krater gölgesi
 Rocks that keep the heat	Isıyı tutan kayalar

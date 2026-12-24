@@ -18,9 +18,9 @@ def bagla(m,c,mars='1.'):                                # güneş gerçek yönl
     m.cik(m.h(GOK+HAVA+'return c*lerp(1.,tr,%s);'%mars,**o,**x),'MP_BASE_COLOR');m.cik(m.h(GOK+HAVA+'return (c*am*tr*1.05+pus*(1.-tr))*%s'%mars+PE+';',**o,**x),'MP_EMISSIVE_COLOR')
 @adim('Mars dokulari')
 def _():
-    for n,k in(('T_MR_Zemin',0),('T_MR_Bazalt',0),('T_MR_Kum',0),('T_MR_ZeminN',1),('T_MR_Kaya',0),('T_DR_Govde',0)):
+    for n,k in(('T_MR_Zemin',0),('T_MR_Bazalt',0),('T_MR_Kum',0),('T_MR_ZeminN',1),('T_MR_Kaya',0),('T_DR_Govde',0),('T_MU_Us',0)):
         t=iceri(K+'Doku/%s.png'%n,'Textures',n)
-        for a,v in dict(srgb=not k,compression_settings=TC.TC_NORMALMAP if k else TC.TC_BC7,max_texture_size=1024).items(): t.set_editor_property(a,v)
+        for a,v in dict(srgb=not k,compression_settings=TC.TC_NORMALMAP if k else TC.TC_BC7,max_texture_size=2048 if n=='T_MU_Us' else 1024).items(): t.set_editor_property(a,v)
         eal.save_loaded_asset(t);T[n]=t
 def ornek(m,n): return m.n('TextureObjectParameter',parameter_name=n,texture=T[n],sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL if n.endswith('N') else unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
 @adim('Mars malzemeleri')
@@ -42,6 +42,12 @@ float3 c=lerp(a,b,smoothstep(.45,.85,u1.x));float t=smoothstep(.55,.95,nv.z)*(.3
     m=Mat('M_DR_Govde','Materials');s=m.n('TextureSample',texture=T['T_DR_Govde']);lp=m.n('LocalPosition');vn=m.n('VertexNormalWS')
     c=m.h(GUR+'float n=q.b(lp*.09);float t=saturate((nv.z-.35)*.5*n+saturate(1.-lp.z/26.)*(.25+.5*n))*Kir;return lerp(c*c*.35+c*.62,lerp(float3(.13,.126,.118),float3(.42,.235,.13),Mars),t);',c=s,lp=lp,nv=vn,Kir=m.sp('Kir',.8),Mars=m.sp('Mars',1.))
     bagla(m,c,'Mars');m.cik(m.h('float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));float al=smoothstep(.28,.55,(mx-mn)/max(mx,.05))*step(c.b,c.r)*step(uv.x,.40);return saturate(al*.9);',M1,c=s,uv=m.n('TextureCoordinate')),'MP_METALLIC');m.cik(m.h('return .44+.25*(1.-dot(c,float3(.3,.59,.11)));',M1,c=s),'MP_ROUGHNESS');m.bit()
+    # yerleşim: boyalı metal ve bez; dipten yükselen pas rengi toz, üstlerde ince toz
+    m=Mat('M_MR_Us','Materials',two_sided=False);t=m.n('TextureSample',texture=T['T_MU_Us']);lp=m.n('LocalPosition');vn=m.n('VertexNormalWS')
+    c=m.h(GUR+'float a=q.b(lp*.013),b=q.n(lp*.11),d=q.n(lp*.6);float t=saturate(1.-lp.z/(70.+110.*a))*(.35+.6*b)+saturate(nv.z*1.3-.4)*(.18+.42*a);t=saturate(t*(.8+.4*d));float3 k=c*c*.55+c*.38;return lerp(k*(.90+.16*b),float3(.40,.215,.115)*(.8+.4*d),t*.85);',c=t,lp=lp,nv=vn);bagla(m,c)
+    m.cik(m.h('return .50+.35*(1.-dot(c,float3(.3,.59,.11)));',M1,c=t),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.35),'MP_SPECULAR');m.bit()
+    m=Mat('M_MR_UsCam','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);o=ortak(m)
+    m.cik(m.h(GOK+HAVA+'float3 r=reflect(vd,normalize(nw));return sk.g(normalize(float3(r.xy,abs(r.z)+.02)),s,Toz)*.9'+PE+';',**o),'MP_EMISSIVE_COLOR');m.cik(m.h('float f=pow(1.-saturate(abs(dot(normalize(nw),normalize(cam-wp)))),3.);return .14+.6*f;',M1,nw=o['nw'],cam=o['cam'],wp=o['wp']),'MP_OPACITY');m.bit()
     m=Mat('M_MR_Gok','Materials',shading_model=UL,two_sided=True);o=dict(wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),Gun=m.vp('Gun',(.5,.3,.7)),Toz=m.sp('Toz',0.),Fobos=m.vp('Fobos',(-.5,.2,.6)))
     # Fobos en çok 0.20 derece görünür, patates biçimli; Deimos parlak bir nokta. Güneş 0.35 derece: Dünya'dakinin üçte ikisi.
     m.cik(m.h(GUR+GOK+'''float3 v=normalize(wp-cam),s=normalize(Gun);float3 c=sk.g(v,s,Toz);float a=acos(clamp(dot(v,s),-1.,1.));c+=float3(1.,.97,.92)*(1.-smoothstep(.0028,.0034,a))*lerp(5.,.6,Toz)*smoothstep(-.02,.01,s.z);
