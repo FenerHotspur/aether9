@@ -100,6 +100,7 @@ namespace
 		if (InSpan(H, 7.0, 8.0) || InSpan(H, 13.0, 14.0) || InSpan(H, 19.0, 20.0)) { return Meal; }
 		return InSpan(H, 8.0, 19.0) ? Work : Own;
 	}
+	bool InPassage(const FVector& P) { return P.X > -240.0 && P.X < 74.0 && FMath::Abs(P.Y) < 74.0; }
 	const TCHAR* DeedName(int32 I)
 	{
 		switch (I) { case FireDeed: return TEXT("FIRE_RACK"); case SeatDeed: return TEXT("FIRE_SEAT"); case AidDeed: return TEXT("FIRE_AID"); case FightDeed: return TEXT("FIRE_FIGHT"); default: return Deeds().IsValidIndex(I) ? Deeds()[I].Id : TEXT("-"); }
@@ -209,7 +210,7 @@ void AA9ItvOrbit::GiveDeed(int32 K, int32 Deed, bool bAtOnce)
 {
 	FMind& M = Minds[K];
 	const FDeed D = Deed >= FireDeed ? Urgent(Deed) : Deeds()[Deed];
-	if (Gate == K) { Gate = -1; }
+	if (Gate == K && (bAtOnce || !InPassage(M.P))) { Gate = -1; }      // geçidin içindeyken yön değiştirse de sıra onundur
 	const bool bLeap = bAtOnce || (D.Room == 1) != (M.P.X < QuartersX + 230.0);
 	if (M.Deed >= 0) { M.Last.Add(M.Deed, LifeClock); }
 	M.Deed = Deed;
@@ -311,7 +312,7 @@ void AA9ItvOrbit::Bodies(float Dt)
 			M.Stuck = bWait ? M.Stuck + Dt : FMath::Max(0.f, M.Stuck - Dt);
 			// Yuvarlak geçit bir kişiliktir: sırası gelmeyen işinin başında bekler.
 			const bool bGate = M.Path.ContainsByPredicate([](const FVector& X) { return FMath::Abs(X.X - 52.0) < 0.5 || FMath::Abs(X.X + 222.0) < 0.5; });
-			if (bGate && Gate < 0) { Gate = k; }
+			if (bGate && Gate < 0 && (InPassage(M.P) || !Minds.ContainsByPredicate([](const FMind& X) { return InPassage(X.P); }))) { Gate = k; }
 			if (!bGate && Gate == k && (M.P.X > 82.0 || M.P.X < -262.0)) { Gate = -1; }
 			const bool bHold = bGate && Gate != k;
 			const double Top = (bAlarm ? 82.0 : 46.0) * FMath::Clamp(Rest0 / 55.0, 0.16, 1.0) * (bHold || bYou || (bWait && M.Stuck < 7.f) ? 0.0 : 1.0);
