@@ -90,7 +90,7 @@ class Mat:
         c.set_editor_property('inputs',L);c.set_editor_property('code',code)
         for k,v in inp.items():
             e,o=v if isinstance(v,tuple) else (v,'')
-            if not mel.connect_material_expressions(e,o,c,k): R['hata'].append('baglanti %oz_.%s'%(oz_.m.get_name(),k))
+            if not mel.connect_material_expressions(e,o,c,k): R['hata'].append('baglanti %s.%s'%(oz_.m.get_name(),k))
         return c
     def cik(s,e,p,o=''):
         if not mel.connect_material_property(e,o,getattr(unreal.MaterialProperty,p)): R['hata'].append('cikis %s %s'%(s.m.get_name(),p))
