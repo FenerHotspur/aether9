@@ -4,6 +4,7 @@
 #include "Production/A9WorksRoom.h"
 
 #include "Components/PoseableMeshComponent.h"
+#include "Animation/Skeleton.h"
 #include "Engine/SkeletalMesh.h"
 #include "Living/A9LunarMemory.h"
 #include "Moonbase/A9BaseSim.h"
@@ -37,7 +38,7 @@ void AA9WorksRoom::BuildBots(UMaterialInterface* Skin)
 	{
 		const FBotKind& K = Kinds()[k];
 		USkeletalMesh* M = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Production/Bots/%s.%s"), K.Mesh, K.Mesh), nullptr, LOAD_NoWarn | LOAD_Quiet);
-		if (!M) { UE_LOG(LogA9Bots, Warning, TEXT("[A9] ATOLYE robot yok: %s"), K.Mesh); continue; }
+		if (!M || !M->GetSkeleton()) { UE_LOG(LogA9Bots, Error, TEXT("[A9] ATOLYE robot ya da iskeleti yok: %s"), K.Mesh); continue; }      // iskeletsiz ağ motoru çökertir
 		UPoseableMeshComponent* C = NewObject<UPoseableMeshComponent>(this);
 		C->SetSkinnedAssetAndUpdate(M);
 		C->SetMobility(EComponentMobility::Movable);

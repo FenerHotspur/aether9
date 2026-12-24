@@ -27,8 +27,11 @@ def _():
         except Exception as e_: R.setdefault('lod',str(e_)[:200])
         for ad,(kem,yer) in v_['soket'].items():
             pass                                                          # soketler oyunda kemik + sapma olarak okunur (A9WorksBots.inl)
-        eal.save_loaded_asset(x);b=x.get_bounds();o,e=b.origin,b.box_extent
+        sk=x.get_editor_property('skeleton')
+        if sk: eal.save_loaded_asset(sk,False)
+        else: R['hata'].append('iskelet yok '+n)
+        eal.save_loaded_asset(x,False);b=x.get_bounds();o,e=b.origin,b.box_extent
         try: k=SK.get_num_verts(x,0),x.get_editor_property('lod_info') and len(x.get_editor_property('lod_info'))
         except Exception as e_: k=str(e_)[:80]
         R['robot'].append([n,len(L),k,[round(q,1) for q in(o.x-e.x,o.y-e.y,o.z-e.z,o.x+e.x,o.y+e.y,o.z+e.z)]])
-R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()
+eal.save_directory(G+'Bots',False,True);R['dosya']=[str(a) for a in eal.list_assets(G+'Bots')];R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

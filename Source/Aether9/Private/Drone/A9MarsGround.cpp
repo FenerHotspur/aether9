@@ -103,7 +103,7 @@ bool AA9MarsGround::Begin()
 			const double A = R.FRand() * UE_TWO_PI, D = bBig ? 900.0 + 42000.0 * FMath::Pow(R.FRand(), 1.6) : 250.0 + 9000.0 * FMath::Pow(R.FRand(), 0.9);
 			const FVector P = OnGround(FMath::Cos(A) * D, FMath::Sin(A) * D);
 			const double U = FMath::Max(0.02, R.FRand()), Size = bBig ? FMath::Min(2.6, 0.26 / FMath::Sqrt(U)) : FMath::Min(0.30, 0.055 / FMath::Sqrt(U));
-			if (Size > 0.12 && (D < 700.0 || FVector2D(P.X - 2800.0, P.Y).SizeSquared() < 2600.0 * 2600.0 || FVector2D(P.X + 12800.0, P.Y - 7400.0).SizeSquared() < 1300.0 * 1300.0 || FVector2D(P.X - 4600.0, P.Y - 15200.0).SizeSquared() < 1100.0 * 1100.0)) { continue; }      // kalkış yeri ve yerleşim temiz
+			if (Size > 0.12 && (D < 700.0 || FVector2D(P.X - 2800.0, P.Y).SizeSquared() < 2600.0 * 2600.0 || FVector2D(P.X + 12800.0, P.Y - 7400.0).SizeSquared() < 1300.0 * 1300.0 || FVector2D(P.X - 14800.0, P.Y - 2800.0).SizeSquared() < 1100.0 * 1100.0)) { continue; }      // kalkış yeri ve yerleşim temiz
 			All.Add(FTransform(FRotator(R.FRandRange(-12.f, 12.f), R.FRand() * 360.0, R.FRandRange(-12.f, 12.f)), P - GetActorLocation() + FVector(0, 0, Size * 14.0), FVector(Size, Size, Size * R.FRandRange(0.75f, 1.05f))));
 		}
 		C->AddInstances(All, false);
@@ -113,7 +113,7 @@ bool AA9MarsGround::Begin()
 	// Yerleşim taslağı (Tools/a9_mus_mesh.py): pist yaşam bölümünden 150 m, reaktör 80 m uzakta. Metre.
 	struct FPlace { const TCHAR* Name; double X, Y, Yaw, R; };
 	for (const FPlace& Q : { FPlace{ TEXT("SM_MU_Kalkis"), 0, 0, 0, 0.8 }, FPlace{ TEXT("SM_MU_Ev"), 28, -13, 0, 4 }, FPlace{ TEXT("SM_MU_Tunel"), 35.75, -13, 0, 2 }, FPlace{ TEXT("SM_MU_Sera"), 27, 15, 200, 4 }, FPlace{ TEXT("SM_MU_SeraCam"), 27, 15, 200, 4 }, FPlace{ TEXT("SM_MU_Isru"), 58, -34, 160, 3 },
-		FPlace{ TEXT("SM_MU_Reaktor"), -68, -44, 0, 1.5 }, FPlace{ TEXT("SM_MU_Kule"), 46, -40, 90, 1.2 }, FPlace{ TEXT("SM_MU_Gezici"), 13, -21, 24, 2 }, FPlace{ TEXT("SM_MU_Sondaj"), -24, 25, 110, 1.4 }, FPlace{ TEXT("SM_MU_Pist"), -128, 74, 0, 9 }, FPlace{ TEXT("SM_MU_Mhlv"), -128, 74, 30, 9 }, FPlace{ TEXT("SM_MU_MAV"), 46, 152, 250, 7 } })
+		FPlace{ TEXT("SM_MU_Reaktor"), -68, -44, 0, 1.5 }, FPlace{ TEXT("SM_MU_Kule"), 46, -40, 90, 1.2 }, FPlace{ TEXT("SM_MU_Gezici"), 13, -21, 24, 2 }, FPlace{ TEXT("SM_MU_Sondaj"), -24, 25, 110, 1.4 }, FPlace{ TEXT("SM_MU_Pist"), -128, 74, 0, 9 }, FPlace{ TEXT("SM_MU_Mhlv"), -128, 74, 30, 9 }, FPlace{ TEXT("SM_MU_MAV"), 148, 28, 300, 7 } })
 	{
 		// Kalkış aracı: saha çalışıyorsa yalnız gerçekten indiyse durur; saha yokken bu bir tatbikat yerleşimidir.
 		if (const FA9MarsSiteRecord& Site = A9LunarMemory::Get().Base.Auto.Mars; FCString::Strcmp(Q.Name, TEXT("SM_MU_MAV")) == 0 && Site.bActive && Site.Ascent.State != 2 && Site.Ascent.State != 3) { continue; }
