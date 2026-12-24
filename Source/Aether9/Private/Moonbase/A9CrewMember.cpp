@@ -73,6 +73,19 @@ void AA9CrewMember::Begin(int32 InWho, const FVector& At, double InYaw)
 		}
 		Parts.Add(C);
 	}
+	// Görev arması (sahibin tasarımı) göğsün solunda.
+	if (UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Is_Yama.SM_AL_Is_Yama"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+	{
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+		C->SetMobility(EComponentMobility::Movable);
+		C->SetStaticMesh(M);
+		C->SetupAttachment(Parts[Torso]);
+		C->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromXZ(FVector(-0.96, 0.12, -0.25), FVector::UpVector), FVector(14.6, -9.0, 39.0), FVector(0.44)));
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->SetCastShadow(false);
+		C->SetCullDistance(2600.f);
+		C->RegisterComponent();
+	}
 	for (int32 s = 0; s < 2; ++s)
 	{
 		FVector G;

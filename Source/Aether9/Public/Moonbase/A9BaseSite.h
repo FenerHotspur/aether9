@@ -209,6 +209,7 @@ private:
 	float DoorWait = 0.f;
 	float TubeHeat = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Shelter;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> ShelterStock;
 	FVector ShelterDoor = FVector::ZeroVector;
 	bool bShelter = false;
 	uint8 WorkSet = 0;

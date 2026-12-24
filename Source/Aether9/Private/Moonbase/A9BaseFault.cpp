@@ -346,10 +346,21 @@ void AA9BaseSite::TickShelter(float Dt)
 		Shelter->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 		Weather(Shelter, Best.Z);
 		ShelterDoor = Shelter->GetComponentTransform().TransformPosition(FVector(-520.0, 0.0, 0.0));
+		// Kapının yanında ilk günlerin erzağı ve suyu; barınakla birlikte kalkar.
+		struct FStock { const TCHAR* Name; double X, Y, Yaw; };
+		for (const FStock& Q : { FStock{ TEXT("Erzak"), -560.0, 215.0, 14.0 }, FStock{ TEXT("Bidon"), -575.0, 292.0, -22.0 }, FStock{ TEXT("Bidon"), -548.0, 318.0, 8.0 }, FStock{ TEXT("Bidon"), -590.0, -236.0, 40.0 } })
+		{
+			UStaticMeshComponent* C = FaultPart(*FString::Printf(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_%s.SM_AL_%s"), Q.Name, Q.Name));
+			FVector W = Shelter->GetComponentTransform().TransformPosition(FVector(Q.X, Q.Y, 0.0));
+			W.Z = GroundZ(W) - 1.5;
+			C->SetWorldLocationAndRotation(W, FRotator(0.0, Shelter->GetComponentRotation().Yaw + Q.Yaw, 0.0));
+			Weather(C, W.Z);
+			ShelterStock.Add(C);
+		}
 		bShelter = true;
 		UE_LOG(LogA9Fault, Display, TEXT("[A9] Şişme barınak kuruldu: iniş aracından %.0f m, eğim payı %.0f cm"), FVector::Dist2D(Best, Lander) * 0.01, 200.0 - Room);
 	}
-	if (!bWant && bShelter && !CVarShelter.GetValueOnGameThread()) { bShelter = false; Shelter->SetVisibility(false); Shelter->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
+	if (!bWant && bShelter && !CVarShelter.GetValueOnGameThread()) { bShelter = false; Shelter->SetVisibility(false); for (UStaticMeshComponent* C : ShelterStock) { C->SetVisibility(false); } Shelter->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
 }
 
 void AA9BaseSite::DebugFault(int32 I, int32 Kind)

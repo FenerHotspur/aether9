@@ -3,19 +3,19 @@
 Source: AI-generated with Google Gemini, directed by Alpis Bayram. The pictures are sources; the game uses models and atlases made from them.
 **works** = seen in a running game. **built** = in the project, not seen yet. **open** = waits. **reference** = used for shape only.
 
-Totals: open 36, works 23, built 12, reference 3.
+Totals: open 35, works 34, built 10, reference 3.
 
 | Picture | Size | State | Place |
 |---|---|---|---|
-| `aether9_char_eva_suit_turnaround.png` | 1344 x 756 | open | EVA suit |
+| `aether9_char_eva_suit_turnaround.png` | 1344 x 756 | open | mission patch on the crew suits is built; shape waits |
 | `aether9_veh_lunar_lander.png` | 864 x 1152 | open | outer hull of the lander |
-| `aether9_veh_lunar_rover_broken.png` | 1152 x 864 | open | find on the far surface |
+| `aether9_veh_lunar_rover_broken.png` | 1152 x 864 | works | Rover 2: the seventh old signal, 250 m from the landing place |
 | `aether9_veh_lunar_rover_intact.png` | 1152 x 864 | open | rover |
 | `aether9_veh_mars_crawler.png` | 1152 x 864 | open | Mars chapter |
 | `aether9_micro_damaged_components.png` | 1152 x 864 | works | fault box at the base |
-| `aether9_micro_warning_lamps_sheet.png` | 1152 x 864 | built | lamp on the fault post |
-| `aether9_vfx_cockpit_smoke_2x2.jpg` | 1152 x 864 | open | indoor fault |
-| `aether9_vfx_micro_shock_arcs_2x2.jpg` | 1152 x 864 | open | indoor fault |
+| `aether9_micro_warning_lamps_sheet.png` | 1152 x 864 | works | lamps over the ship hatch and on the fault posts |
+| `aether9_vfx_cockpit_smoke_2x2.jpg` | 1152 x 864 | works | fan fault in the Mars ship |
+| `aether9_vfx_micro_shock_arcs_2x2.jpg` | 1152 x 864 | works | fan fault in the Mars ship |
 | `moon_boulder_large.png` | 1024 x 1024 | works | soil and rock texture |
 | `moon_dust_mound.png` | 1152 x 864 | reference | shape of the soil banks |
 | `moon_dust_tracks_tileable.jpg` | 1024 x 1024 | open | paths, behind the rover |
@@ -25,8 +25,8 @@ Totals: open 36, works 23, built 12, reference 3.
 | `aether9_skybox_leo_earth.jpg` | 1344 x 756 | open | archive, loading screen (Earth in the game is locked) |
 | `aether9_skybox_mars_horizon.jpg` | 1344 x 756 | open | Mars sky |
 | `aether9_skybox_moon_earthrise.jpg` | 1344 x 756 | open | archive, loading screen |
-| `aether9_ui_analog_gauges_sheet.png` | 1152 x 864 | built | gauge board in HAB-01 |
-| `aether9_ui_cabin_decals_sheet.png` | 1152 x 864 | built | signs, sectors, patch |
+| `aether9_ui_analog_gauges_sheet.png` | 1152 x 864 | works | gauge board in HAB-01, needles on real values |
+| `aether9_ui_cabin_decals_sheet.png` | 1152 x 864 | works | signs, sectors, mission patch |
 | `aether9_core_sample_tube.png` | 1024 x 1024 | works | lounge |
 | `aether9_dosimeter_rd64.png` | 1024 x 1024 | works | lounge |
 | `aether9_fuel_dispenser_unit.png` | 864 x 1152 | works | ISRU-04 |
@@ -81,3 +81,11 @@ Totals: open 36, works 23, built 12, reference 3.
 | `aether9_vfx_mars_red_dust_stream.jpg` | 1344 x 756 | open | Mars |
 | `aether9_vfx_regolith_silt_scatter.png` | 1024 x 1024 | open | dirt on objects |
 | `aether9_vfx_thruster_sparks.jpg` | 1344 x 756 | open | launch chapter |
+| `aether9_mon_ceiling_radar.png` | 1024 x 1024 | built | hangs in HAB-01, screen not seen from below yet |
+| `aether9_mon_compact_cctv.png` | 1024 x 1024 | works | HAB-01, live values |
+| `aether9_mon_systems_schematic.png` | 1152 x 864 | open | shows three chemical engines: fits the transfer rocket, not ITV-01 |
+| `aether9_mon_triple_crt_bank.png` | 1344 x 756 | works | HAB-01, live values |
+| `aether9_food_beverages_gear.png` | 1152 x 864 | works | loose items and meals in the Mars ship |
+| `aether9_food_emergency_rations.png` | 1152 x 864 | built | beside the inflatable shelter |
+| `aether9_food_pouches_sheet.png` | 1152 x 864 | works | loose items and meals in the Mars ship |
+| `aether9_indoor_personal_clutter.png` | 1152 x 864 | works | loose items and meals in the Mars ship |
