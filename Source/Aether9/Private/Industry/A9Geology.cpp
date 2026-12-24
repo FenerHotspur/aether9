@@ -3,6 +3,7 @@
 #include "Industry/A9Geology.h"
 
 #include "Moonbase/A9BaseSim.h"
+#include "Research/A9Tech.h"
 
 const TArray<FA9GeoType>& A9Geo::Types()
 {
@@ -142,7 +143,7 @@ bool A9Geo::MakeTubes(FA9BaseRecord& B)
 	if (B.Industry.Works.Cast > 0) { --B.Industry.Works.Cast; }
 	else if (B.Parts >= 1.f) { B.Parts -= 1.f; }
 	else { return false; }
-	B.Industry.Tubes += TubesPerPart;
+	B.Industry.Tubes += A9Tech::IsOn(B) && A9Tech::Has(B, A9Tech::SampleTubes) ? 5 : TubesPerPart;
 	return true;
 }
 
@@ -169,7 +170,7 @@ void A9Geo::Tick(FA9BaseRecord& B, float H, bool bPower, TArray<FString>& Out)
 	{
 		FA9GeoSite& S = I.Sites[I.LabSite];
 		const int32 Test = NextTest(S);
-		I.LabHours += H;
+		I.LabHours += H * A9Tech::Rate(B, A9Tech::Spectrometer, 1.5f);
 		if (Test == 0) { I.LabSite = -1; }
 		else if (I.LabHours >= TestHours(Test))
 		{

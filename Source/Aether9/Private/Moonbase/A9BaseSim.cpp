@@ -3,6 +3,7 @@
 #include "Moonbase/A9BaseSim.h"
 
 #include "Autonomy/A9Auto.h"
+#include "Research/A9Tech.h"
 #include "Horizon/A9HorizonSim.h"
 #include "Industry/A9Geology.h"
 #include "Industry/A9Works.h"
@@ -276,11 +277,11 @@ float A9Base::PowerWanted(const FA9BaseRecord& B)
 	return K + A9Geo::PowerUsed(B);
 }
 
-float A9Base::BatteryMax(const FA9BaseRecord& B) { return Running(B, EA9Building::Power) ? 400.f : 0.f; }
+float A9Base::BatteryMax(const FA9BaseRecord& B) { return Running(B, EA9Building::Power) ? 400.f * A9Tech::Rate(B, A9Tech::Batteries, 1.5f) : 0.f; }
 
 FString A9Base::CanStake(const FA9BaseRecord& B, int32 I)
 {
-	if (!B.bRobots) { return TEXT("Construction robots must land first"); }
+	if (!B.bRobots) { return A9Tech::Has(B, A9Tech::Builders) ? FString(TEXT("Construction robots must land first")) : A9Tech::Lock(B, A9Tech::Builders); }
 	if (B.Buildings.IsValidIndex(I) && B.Buildings[I].State != 0) { return TEXT("Already marked out"); }
 	if (Buildings()[I].Phase > Phase(B)) { return FString(TEXT("Finish the earlier buildings first")); }
 	for (const FA9BaseBuilding& O : B.Buildings) { if (O.State == static_cast<uint8>(EA9BuildState::Staked)) { return TEXT("One plan is already waiting for the printer"); } }
@@ -297,6 +298,8 @@ FString A9Base::CanOrder(const FA9BaseRecord& B, int32 V, const TArray<int32>& L
 	for (int32 I : L)
 	{
 		const FA9ItemSpec& X = Items()[I];
+		if (I == 0 && !A9Tech::Has(B, A9Tech::Builders)) { return A9Tech::Lock(B, A9Tech::Builders); }
+		if (I == ReactorItem && !A9Tech::Has(B, A9Tech::SmallReactor)) { return A9Tech::Lock(B, A9Tech::SmallReactor); }
 		if (X.Kg > S.Kg || X.M3 > S.M3) { return FString::Printf(TEXT("%s does not fit in the %s"), X.Name, S.Name); }
 		Kg += X.Kg; M3 += X.M3; Cost += X.Cost;
 	}
@@ -554,7 +557,7 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		{
 			FA9BaseBuilding& X = B.Buildings[Job];
 			X.State = static_cast<uint8>(EA9BuildState::Printing);
-			const float Lay = FMath::Min3(PrintTph * Robots * H, B.FeedT, (1.f - X.Printed) * ShellTonnes(Job) + 0.001f);
+			const float Lay = FMath::Min3(PrintTph * Robots * H * A9Tech::Rate(B, A9Tech::SoilPrinter, 1.25f), B.FeedT, (1.f - X.Printed) * ShellTonnes(Job) + 0.001f);
 			B.FeedT -= Lay;
 			X.Printed = FMath::Min(1.f, X.Printed + Lay / ShellTonnes(Job));
 			if (X.Printed >= 0.9999f) { X.Printed = 1.f; X.State = static_cast<uint8>(EA9BuildState::Shell); BaseLog(B, &Out, FString::Printf(TEXT("%s: %d layers printed, %.0f t of local soil"), Buildings()[Job].Code, ShellLayers(Job), ShellTonnes(Job))); }
@@ -567,7 +570,7 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 			const FA9BuildingSpec& S = Buildings()[i];
 			if (X.State == static_cast<uint8>(EA9BuildState::Unpacking))
 			{
-				X.Unpacked = FMath::Min(1.f, X.Unpacked + H / UnpackHours);
+				X.Unpacked = FMath::Min(1.f, X.Unpacked + H / UnpackHours * A9Tech::Rate(B, A9Tech::Manipulator, 1.33f) * A9Tech::Rate(B, A9Tech::Modules, 1.5f));
 				if (X.Unpacked >= 1.f) { X.State = static_cast<uint8>(X.bCabled || i == static_cast<int32>(EA9Building::Power) ? EA9BuildState::Connected : EA9BuildState::Fitted); BaseLog(B, &Out, FString::Printf(TEXT("%s: equipment in place"), S.Code)); }
 			}
 			if (X.State != static_cast<uint8>(EA9BuildState::Running)) { continue; }
@@ -600,12 +603,12 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		// ---- insan ve üretim
 		// Bir kişi günde 0,84 kg oksijen; su büyük ölçüde geri kazanılır (kurgu: 1960'larda bu sistem yoktu).
 		const float Crew = static_cast<float>(People(B));
-		B.Oxygen = FMath::Max(0.f, B.Oxygen - 0.035f * Crew * H);
-		B.Water = FMath::Max(0.f, B.Water - 0.03f * Crew * H);
+		B.Oxygen = FMath::Max(0.f, B.Oxygen - 0.035f * Crew * H * A9Tech::Rate(B, A9Tech::AirRecovery, 0.7f));
+		B.Water = FMath::Max(0.f, B.Water - 0.03f * Crew * H * A9Tech::Rate(B, A9Tech::WaterRecovery, 0.6f));
 		B.Food = FMath::Max(0.f, B.Food - Crew * H / 24.f);
-		if (bPower && Powered(B, EA9Building::Isru)) { B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.40f * H); }
+		if (bPower && Powered(B, EA9Building::Isru)) { B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.40f * H * A9Tech::Rate(B, A9Tech::SoilOxygen, 1.4f)); }
 		// 9 kW lamba yaklaşık 1,8 kişiyi besler (tahmin: 3 µmol/J, mol ışık başına 0,5 g yenebilir kuru ürün, kişi başına günde 0,62 kg). Kalan yemek Dünya'dan gelir.
-		if (bPower && Powered(B, EA9Building::Greenhouse) && B.Water > 5.f) { B.Food = FMath::Min(400.f, B.Food + 0.075f * H); B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.06f * H); B.Water = FMath::Min(2000.f, B.Water + 0.06f * H); }
+		if (bPower && Powered(B, EA9Building::Greenhouse) && B.Water > 5.f) { B.Food = FMath::Min(400.f, B.Food + 0.075f * H * A9Tech::Rate(B, A9Tech::LampPlants, 1.3f)); B.Oxygen = FMath::Min(1500.f, B.Oxygen + 0.06f * H); B.Water = FMath::Min(2000.f, B.Water + 0.06f * H); }
 		if (bPower && Powered(B, EA9Building::Science)) { const float G = 0.9f * H * B.Buildings[1].Condition; B.Science += G; B.Budget += G * 0.6f; }
 		B.Budget += 0.25f * RunningCount(B) * H;       // işleyen her yapı için destek
 		// ---- aşama
@@ -615,9 +618,10 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 			B.Budget += 40.f;
 			BaseLog(B, &Out, FString::Printf(TEXT("%s: complete. Funding +40 M"), StageName(B.StagesDone)));
 		}
+		A9Tech::Tick(B, H, Out);                  // araştırma ekipleri
 		A9Auto::Tick(B, H, Out);                  // otonom ekip ve makineler
 		// ---- arıza
-		if (Running(B, EA9Building::Power)) { B.ArrayDust = FMath::Min(0.6f, B.ArrayDust + (B.Industry.Works.Slabs >= A9Works::PathSlabs ? 0.0001f : 0.00025f) * H); }
+		if (Running(B, EA9Building::Power)) { B.ArrayDust = FMath::Min(0.6f, B.ArrayDust + (B.Industry.Works.Slabs >= A9Works::PathSlabs ? 0.0001f : 0.00025f) * A9Tech::Rate(B, A9Tech::DustShield, 0.5f) * H); }
 		for (int32 i = 0; i < N; ++i)
 		{
 			FA9BaseBuilding& X = B.Buildings[i];
@@ -627,7 +631,7 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 			{
 				// Ömür yapıdan yapıya ve onarımdan onarıma değişir; bakımsız donanım, don ve garajsız iş hızlandırır.
 				const float Life = 1500.f * (0.75f + 0.5f * FMath::Frac(0.618034f * (i * 7 + B.Repairs * 3 + 1)));
-				X.Wear += H / Life * (1.f + 3.f * (1.f - X.Condition)) * (X.TempC < 0.f ? 2.f : 1.f) * (bGarage ? 0.7f : 1.f);
+				X.Wear += H / Life * (1.f + 3.f * (1.f - X.Condition)) * (X.TempC < 0.f ? 2.f : 1.f) * (bGarage ? 0.7f : 1.f) * A9Tech::Rate(B, A9Tech::FaultFinder, 0.75f);
 			}
 			const float Now = WearOf(B, i);
 			X.Wear = Now;

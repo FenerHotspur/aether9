@@ -2,6 +2,7 @@
 
 #include "Itv/A9ItvYard.h"
 
+#include "Research/A9Tech.h"
 #include "Horizon/A9HorizonSim.h"
 #include "Itv/A9ItvFlight.h"
 #include "Living/A9LunarMemory.h"
@@ -58,6 +59,7 @@ const A9Yard::FTest* A9Yard::Test()
 FString A9Yard::Closed(const FA9BaseRecord& B)
 {
 	if (B.Itv.Joined > 0 || B.Itv.Step) { return FString(); }
+	if (!A9Tech::Has(B, A9Tech::IonDrive)) { return A9Tech::Lock(B, A9Tech::IonDrive); }
 	if (!A9Base::Running(B, EA9Building::Comms)) { return TEXT("Needs COMMS-06"); }
 	if (!A9Base::Running(B, EA9Building::Landing)) { return TEXT("Needs LANDING-10"); }
 	if (B.LoxKg < A9Horizon::LoxGoalKg) { return FString::Printf(TEXT("Needs %.0f kg of oxygen for engines"), A9Horizon::LoxGoalKg); }

@@ -7,6 +7,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "HAL/IConsoleManager.h"
 #include "Living/A9LunarMemory.h"
+#include "Research/A9Tech.h"
 #include "Save/A9SaveStore.h"
 #include "UI/A9BaseBoardWidget.h"
 
@@ -147,7 +148,7 @@ void AA9BaseSite::FillAuto()
 	else if (Row == RowGoal)
 	{
 		static const TCHAR* What[] = { TEXT("Repairs, service, cargo and experiments. No new buildings."), TEXT("The crew orders the next building, chooses its place and finishes it."), TEXT("Cores and experiments come before other work. Repairs stay first."), TEXT("Bigger stores of parts, oxygen, food and water.") };
-		S.Add(TEXT("#Goal")); S.Add(What[FMath::Clamp<int32>(A.Goal, 0, 3)]); S.Add(TEXT(""));
+		S.Add(TEXT("#Goal")); S.Add(What[FMath::Clamp<int32>(A.Goal, 0, 3)]); if (!A9Tech::Has(B, A9Tech::Scheduler)) { S.Add(A9Tech::Lock(B, A9Tech::Scheduler)); } else if (!A9Tech::Has(B, A9Tech::Settlement)) { S.Add(A9Tech::Lock(B, A9Tech::Settlement)); } S.Add(TEXT(""));
 	}
 	else if (Row == RowMode) { S.Add(TEXT("#Autonomous work")); S.Add(TEXT("The base looks after itself, also while you sleep or fly. You can still do every job yourself.")); S.Add(TEXT("")); }
 	S.Add(TEXT("#What happened"));
@@ -163,7 +164,7 @@ void AA9BaseSite::UseAuto(int32 P, bool bCancel)
 	else if (P >= RowMars && A.Mars.Machines.IsValidIndex(P - RowMars)) { A.Mars.Machines[P - RowMars].bStopped = !A.Mars.Machines[P - RowMars].bStopped; }
 	else if (P >= RowWorker && A.Workers.IsValidIndex(P - RowWorker)) { A.Workers[P - RowWorker].bStopped = !A.Workers[P - RowWorker].bStopped; }
 	else if (P >= RowLimit && P < RowLimit + 4) { A.Limits ^= static_cast<uint8>(1 << (P - RowLimit)); }
-	else if (P == RowGoal) { A.Goal = static_cast<uint8>((A.Goal + 1) % A9Auto::GoalCount); }
+	else if (P == RowGoal) { for (int32 q = 0; q < A9Auto::GoalCount; ++q) { A.Goal = static_cast<uint8>((A.Goal + 1) % A9Auto::GoalCount); if (A.Goal == 0 || A9Tech::Has(B, A.Goal == 1 ? A9Tech::Settlement : A9Tech::Scheduler)) { break; } } }
 	else if (P == RowStop) { A9Auto::SetMode(B, A.Mode == 3 ? 1 : 3); }
 	else if (P == RowMode) { A9Auto::SetMode(B, A.Mode == 1 ? 2 : 1); }
 	Save(true);

@@ -10,6 +10,7 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Living/A9LunarRover.h"
 #include "Moonbase/A9CrewMember.h"
+#include "Research/A9Tech.h"
 #include "UI/A9Tablet.h"
 #include "Semiotic/A9Semiotic.h"
 #include "Components/DirectionalLightComponent.h"
@@ -177,6 +178,7 @@ FTransform AA9BaseSite::FindGround(UWorld* World)
 	B.Lander = G;
 	B.LanderYaw = static_cast<float>((Best - G).Rotation().Yaw);
 	A9Base::Init(B);
+	if (!A9Save::IsTest() && !A9Tech::IsOn(B)) { A9Tech::Begin(B); }      // kurulmuş eski üsler buradan geçmez: onlarda her şey açık kalır
 	UE_LOG(LogA9BaseSite, Display, TEXT("[A9] Üs yeri seçildi: %.0f m doğu, %.0f m kuzey, düzlük puanı %.0f"), (Best.X - Home.X) * 0.01, (Best.Y - Home.Y) * 0.01, Score);
 	A9LunarMemory::Save();
 	return FTransform(FRotator(0, B.LanderYaw, 0), G);
@@ -268,7 +270,7 @@ void AA9BaseSite::Begin(AA9SurfaceAstronaut* InWho, const FVector& InLander)
 		const float Gone = B.AwayHours;
 		B.AwayHours = 0.f;
 		B.Auto.bLive = false;
-		if (B.bFounded) { A9Base::Tick(B, Gone, While); B.Awake = 5.f; for (const FString& E : While) { UA9TabletSubsystem::Heard(this, TEXT("NOTE"), E); } }
+		if (B.bFounded) { A9Base::Tick(B, Gone, While); B.Awake = 5.f; for (const FString& E : While) { UA9TabletSubsystem::Heard(this, TEXT("NOTE"), E); Card(E); } }
 		UE_LOG(LogA9BaseSite, Display, TEXT("[A9] Üs: sen uçarken %.0f saat geçti, %d olay"), Gone, While.Num());
 		for (int32 i = 0; i < A9Base::N; ++i) { BuildVisual(i); }
 		for (const FA9Crate& C : B.Crates) { SpawnCrate(C); }
@@ -1422,6 +1424,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	for (const FString& E : Events)
 	{
 		Tell(E, 7.f);
+		Card(E);
 		if (E.Contains(TEXT("layers printed"))) { Say(TEXT("MB_Shell")); }
 		if (E.Contains(TEXT("leaking"))) { Say(TEXT("MB_Leak")); }
 	}
@@ -1507,6 +1510,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 			Board->Strip.Add(TEXT("F: fly it yourself"));
 		}
 		Board->bOpen = Panel != EPanel::Closed;
+		Board->AgeCards(Dt);
 		Board->Redraw();
 	}
 }

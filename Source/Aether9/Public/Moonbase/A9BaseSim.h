@@ -11,6 +11,7 @@
 #include "Autonomy/A9AutoRecord.h"
 #include "Drone/A9DroneRecord.h"
 #include "Mars/A9MarsLandingSim.h"
+#include "Research/A9TechRecord.h"
 #include "A9BaseSim.generated.h"
 
 /** Sıra dokuların, meshlerin ve A9BasePaths.inl dizisinin sırasıdır; değiştirme. */
@@ -166,6 +167,8 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() FA9MarsLandingRecord MarsLanding;
 	/** Otonom çalışma: görevler, çalışanlar, Mars robot sahası (A9Auto). */
 	UPROPERTY() FA9AutoRecord Auto;
+	/** Araştırma ve teknoloji (A9Tech). Boşsa eski kayıt: her şey açık. */
+	UPROPERTY() FA9TechRecord Tech;
 	/** SCI-02'nin deneyleri (A9Lab). */
 	UPROPERTY() FA9LabRecord Lab;
 	/** Kitaplık: her kitapta kalınan yer (harf). */

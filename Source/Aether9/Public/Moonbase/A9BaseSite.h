@@ -93,6 +93,9 @@ public:
 	void OpenDrone(int32 Which);
 	void OpenMarsLanding();
 	void OpenAuto();
+	void OpenTech();
+	/** Bir olayı bildirim kartı olarak sıraya koyar. */
+	void Card(const FString& T);
 	void ViewDigger();
 	FA9BaseRecord& Rec() const;
 	void CrewTest(const TArray<FString>& Args);
@@ -101,7 +104,7 @@ public:
 	FString LabTest(const TArray<FString>& Args);
 
 private:
-	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares, Geology, Works, Yard, Health, Auto, Books };
+	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares, Geology, Works, Yard, Health, Auto, Books, Tech };
 	struct FBot
 	{
 		USceneComponent* Root = nullptr;
@@ -194,6 +197,9 @@ private:
 	void BeginAuto(bool bPilot);
 	void TickAuto(float Dt);
 	void FillAuto();
+	void FillTech();
+	void UseTech(int32 P);
+	FString CanWaitWeek() const;
 	void UseAuto(int32 P, bool bCancel);
 	void TickCarrier(float Dt);
 	void SpawnCrate(const FA9Crate& C);

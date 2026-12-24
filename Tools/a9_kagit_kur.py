@@ -2,7 +2,7 @@
 import unreal,os,json,traceback
 P=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());o=dict(hata=[],bitti=False)
 try:
-    for ad in('T_A9_Kagit','T_A9_TabletCerceve','T_A9_TabletCam'):
+    for ad in('T_A9_Kagit','T_A9_TabletCerceve','T_A9_TabletCam','T_A9_MenuSimge'):
         t=unreal.AssetImportTask()
         for k,v in dict(filename=P+'Kaynak_Varliklar/Arayuz/%s.png'%ad,destination_path='/Game/_Project/UI/Menu',destination_name=ad,replace_existing=True,automated=True,save=True).items(): t.set_editor_property(k,v)
         unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t]);a=unreal.load_asset('/Game/_Project/UI/Menu/'+ad)

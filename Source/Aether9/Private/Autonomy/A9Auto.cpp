@@ -7,6 +7,7 @@
 #include "Moonbase/A9BaseSim.h"
 #include "Moonbase/A9Lab.h"
 #include "Operations/A9Operations.h"
+#include "Research/A9Tech.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Auto, Log, All);
 
@@ -48,6 +49,8 @@ namespace
 		const FA9AutoRecord& A = B.Auto;
 		const bool bGate = (Job == Order && (A.Limits & NoOrders)) || (Job == Place && (A.Limits & NoBuilding)) || (Job == Field && (A.Limits & NoField)) || ((Job == LabStart || Job == Analyse) && (A.Limits & NoLab));
 		if (bGate) { return false; }
+		// Makinelerin ve bilgisayarın işi araştırmayla açılır; insanların işi baştan beri kendilerinindir.
+		if ((Job == Order && !A9Tech::Has(B, A9Tech::AutoSupply)) || (Job == Place && !A9Tech::Has(B, A9Tech::Settlement)) || (Job == Flight && !A9Tech::Has(B, A9Tech::SelfDriving))) { return false; }
 		const EA9CargoState F = static_cast<EA9CargoState>(B.Flight.State);
 		switch (Job)
 		{
@@ -147,7 +150,8 @@ namespace
 		if (W == Control && (Job == Unload || Job == CheckIn)) { return !B.bRobots; }
 		if (W == Control && Job == Commission) { return bEmpty; }
 		if (W == Carrier && Job == Unpack) { return B.bRobots && bEmpty; }
-		if (W > Geologist) { return W != Carrier || B.bRobots; }
+		if (W == Carrier) { return B.bRobots && A9Tech::Has(B, A9Tech::LongArm); }
+		if (W > Geologist) { return true; }
 		static const EA9Building Home[3] = { EA9Building::Habitat, EA9Building::Medical, EA9Building::Science };      // kim, hangi yapı çalışınca gelir (A9BaseCrew)
 		if (!A9Base::Running(B, Home[W])) { return false; }
 		if (JobKinds[Job].bOutside && Stormy(B)) { return false; }
@@ -272,7 +276,7 @@ namespace
 				FA9AutoTask& T = A.Tasks[Best];
 				if (T.Who != W) { T.Who = W; X.Task = T.Id; Note(B, FString::Printf(TEXT("%s: %s. %s"), WorkerName(W), *Title(B, T), *Reason(B, T))); }
 				// Deneyim: otuz işten sonra beşte bir daha hızlı. Meslek dışı onarım iki kat sürer.
-				const float Rate = (1.f + 0.2f * FMath::Min(1.f, X.Jobs / 30.f)) * (T.Job == Repair && W != Engineer ? 0.5f : 1.f);
+				const float Rate = (W <= Geologist ? A9Tech::Rate(B, A9Tech::Exercise, 1.1f) : 1.f) * (1.f + 0.2f * FMath::Min(1.f, X.Jobs / 30.f)) * (T.Job == Repair && W != Engineer ? 0.5f : 1.f);
 				const float Use = FMath::Min(Left, (T.Need - T.Done) / Rate);
 				T.Done += Use * Rate;
 				X.Hours += Use;
@@ -386,6 +390,8 @@ FString A9Auto::Doing(const FA9BaseRecord& B, int32 W)
 		const uint8 X = ShiftOf(W, B.Hours);
 		if (X) { return X == 4 ? TEXT("Asleep") : X == 1 ? TEXT("Eating") : TEXT("Free time"); }
 	}
+	if (W == Carrier && B.bRobots && !A9Tech::Has(B, A9Tech::LongArm)) { return A9Tech::Lock(B, A9Tech::LongArm); }
+	if (W == Scout && !A9Tech::Has(B, A9Tech::SelfDriving)) { return A9Tech::Lock(B, A9Tech::SelfDriving); }
 	if (W == Carrier && !B.bRobots) { return TEXT("Not here yet"); }
 	return TEXT("Ready");
 }
@@ -436,7 +442,9 @@ void A9Auto::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 	if (!IsOn(B)) { return; }
 	// Mars robotları: Dünya'dan bağımsız gönderildi; üs onlarla COMMS-06 üzerinden konuşur.
 	FA9MarsSiteRecord& M = B.Auto.Mars;
-	if (!M.bActive && A9Base::Running(B, EA9Building::Comms)) { M.bActive = true; A9MarsSite::Init(M); Out.Add(TEXT("First signal from the robots on Mars")); Note(B, TEXT("First signal from the robots on Mars")); }
+	if (!M.bActive && A9Base::Running(B, EA9Building::Comms) && A9Tech::Has(B, A9Tech::MarsMachines)) { M.bActive = true; A9MarsSite::Init(M); Out.Add(TEXT("First signal from the robots on Mars")); Note(B, TEXT("First signal from the robots on Mars")); }
+	M.Away = A9Tech::IsOn(B) ? (A9Tech::Has(B, A9Tech::MarsWater) ? 0 : 1 << A9MarsSite::Plant) | (A9Tech::Has(B, A9Tech::Rotorcraft) ? 0 : 1 << A9MarsSite::Drone) | (A9Tech::Has(B, A9Tech::RobotCare) ? 0 : 1 << A9MarsSite::Mender) : 0;
+	M.Together = A9Tech::Rate(B, A9Tech::Teamwork, 1.25f);
 	TArray<FString> News;
 	A9MarsSite::Tick(M, Hours, News);
 	for (const FString& T : News) { Note(B, T); }
@@ -445,7 +453,7 @@ void A9Auto::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 
 bool A9Auto::AutoLand(FA9BaseRecord& B)
 {
-	if (!IsOn(B) || B.Auto.bLive) { return false; }
+	if (!IsOn(B) || B.Auto.bLive || !A9Tech::Has(B, A9Tech::AutoLanding)) { return false; }
 	const int32 Pad = static_cast<int32>(EA9Building::Landing);
 	const bool bPad = A9Base::Running(B, EA9Building::Landing);
 	if (!bPad && !B.bDrop && B.Flight.Target.IsNearlyZero() && B.Deliveries == 0) { return false; }      // ilk iniş: yer bilinmiyor, oyuncu beklenir

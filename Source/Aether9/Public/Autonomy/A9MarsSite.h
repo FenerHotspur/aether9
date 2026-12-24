@@ -44,6 +44,9 @@ struct FA9MarsSiteRecord
 	UPROPERTY() int32 Flights = 0;
 	UPROPERTY() int32 Repairs = 0;
 	UPROPERTY() int32 Storms = 0;
+	/** Kaydedilmez, her adımda araştırmadan gelir: daha gönderilmemiş makineler (bit), birlikte çalışmanın hızı. */
+	int32 Away = 0;
+	float Together = 1.f;
 };
 
 namespace A9MarsSite

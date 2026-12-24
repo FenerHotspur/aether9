@@ -24,6 +24,7 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "Save/A9SaveStore.h"
+#include "Research/A9Tech.h"
 #include "UI/A9BaseBoardWidget.h"
 #include "UI/A9MenuSubsystem.h"
 
@@ -370,10 +371,21 @@ void AA9BaseSite::FillPanel()
 		Add(TEXT("Processing plant"), !A9Works::Ready(B) ? FString(TEXT("Needs ISRU-04 and STORAGE-09")) : A9Works::CanRun(B, B.Industry.Works.Process).IsEmpty() ? FString(A9Works::Name(B.Industry.Works.Process)) : FString(TEXT("Stopped")), true, static_cast<int32>(EPanel::Works));
 		Add(TEXT("Crew health"), FString::Printf(TEXT("Your badge %.1f mSv"), A9LunarMemory::Get().Health.Crew.Num() ? A9LunarMemory::Get().Health.Crew[0].EquivalentMSv : 0.f), true, static_cast<int32>(EPanel::Health));
 		Add(TEXT("Mission control"), B.Auto.Mode == 1 ? FString::Printf(TEXT("%d jobs done"), B.Auto.Finished) : FString(TEXT("Autonomous work is off")), true, static_cast<int32>(EPanel::Auto));
+		{
+			int32 Asks = 0;
+			for (uint8 X : B.Tech.State) { Asks += X == A9Tech::Waiting ? 1 : 0; }
+			Add(TEXT("Research"), Asks ? FString::Printf(TEXT("%d prototypes wait for you"), Asks) : A9Tech::IsOn(B) ? FString::Printf(TEXT("Data %.0f"), B.Tech.Data) : FString(), true, static_cast<int32>(EPanel::Tech));
+		}
 		Add(TEXT("Base Log"), TEXT(""), true, static_cast<int32>(EPanel::Log));
 		Add(TEXT("Operation Dark Horizon"), A9LunarMemory::Get().Horizon.bAuthorized ? FString(TEXT("Authorized")) : FString::Printf(TEXT("Locked, %d of %d"), A9Horizon::Met(A9LunarMemory::Get()), A9Horizon::Count), true, static_cast<int32>(EPanel::Horizon));
 		Add(TEXT("Project Ares Gate"), TEXT("From the Moon to Mars"), true, static_cast<int32>(EPanel::Ares));
 		Add(TEXT("Sleep one night"), A9Save::IsTest() || B.Awake >= 10.f ? TEXT("You are tired") : TEXT("Not tired yet"), !(bShip && !bShipDown), 100);
+		{
+			// Sahibin simge levhası: her satırın tek bir anlamı ve simgesi var.
+			static const int32 Icons[] = { 10, 0, 3, 2, 5, 14, 8, 4, 14, 10, 7, 1, 8 };
+			for (int32 i = 0; i < R.Num() && i < static_cast<int32>(UE_ARRAY_COUNT(Icons)); ++i) { R[i].Icon = Icons[i]; }
+			R[8].Icon = 15;
+		}
 		S.Add(TEXT("#Next step"));
 		S.Add(A9Base::NextStep(B));
 		S.Add(TEXT(""));
@@ -651,9 +663,11 @@ void AA9BaseSite::FillPanel()
 			const A9Drone::FSpec& X = A9Drone::Fleet()[k];
 			const float Harm = B.Drone.Harm[k];
 			Add(X.bMars && X.bReady ? TEXT("Mars drone, flight simulator") : X.Name, !X.bReady ? FString(TEXT("COMING SOON")) : Harm > 0.4f && !X.bMars ? (B.Parts >= 1.f ? FString(TEXT("Repair with a spare part")) : FString(TEXT("Needs a spare part"))) : FString(TEXT("Fly")), X.bReady && (Harm <= 0.4f || X.bMars || B.Parts >= 1.f), 360 + k);
+			if (const FString No = A9Tech::Lock(B, X.bMars ? A9Tech::Rotorcraft : A9Tech::TerrainSight); X.bReady && !No.IsEmpty()) { R.Last().Value = No; R.Last().bEnabled = false; R.Last().Icon = 11; }
 		}
 		Head(TEXT("MARS TRAINING"));
 		Add(TEXT("Land on Mars, flight simulator"), B.MarsLanding.Good > 0 ? FString::Printf(TEXT("Landings: %d"), B.MarsLanding.Good) : FString(TEXT("Fly")), true, 380);
+		if (const FString No = A9Tech::Lock(B, A9Tech::RocketLanding); !No.IsEmpty()) { R.Last().Value = No; R.Last().bEnabled = false; R.Last().Icon = 11; }
 		const int32 Row = RowParam.IsValidIndex(Pick) ? RowParam[Pick] : -1;
 		if (Row == 380)
 		{
@@ -733,6 +747,7 @@ void AA9BaseSite::FillPanel()
 		break;
 	}
 	case EPanel::Auto: FillAuto(); break;
+	case EPanel::Tech: FillTech(); break;
 	case EPanel::Books: FillBooks(); break;
 	case EPanel::Log:
 		Board->Title = TEXT("Base Log");
@@ -780,7 +795,7 @@ void AA9BaseSite::PanelUse()
 			else if (!(B.Industry.Sites[k].Steps & A9Geo::Core)) { B.Industry.Track = B.Industry.Track == k ? -1 : k; Save(true); }
 		}
 		else if (P == 330 && A9Geo::MakeTubes(B)) { Save(true); }
-		else if (P == 380) { OpenMarsLanding(); return; }
+		else if (P == 380) { if (Board->Rows[Pick].bEnabled) { OpenMarsLanding(); return; } }
 		else if (P >= 360 && P < 360 + A9Drone::Count && Board->Rows[Pick].bEnabled)
 		{
 			if (!A9Drone::Fleet()[P - 360].bMars && B.Drone.Harm[P - 360] > 0.4f) { B.Parts -= 1.f; B.Drone.Harm[P - 360] = 0.f; Save(true); }
@@ -809,6 +824,7 @@ void AA9BaseSite::PanelUse()
 	}
 	case EPanel::Systems: if (P == 600) { B.NightFirst = static_cast<uint8>((B.NightFirst + 1) % 3); Save(true); } break;
 	case EPanel::Auto: UseAuto(P, false); break;
+	case EPanel::Tech: UseTech(P); break;
 	case EPanel::Books: if (Board->Rows[Pick].bEnabled) { OpenBook(P - 900); } return;
 	case EPanel::Horizon: if (P >= 200 && A9Base::TestKit(B, P - 200)) { Save(true); } break;
 	default: break;

@@ -81,6 +81,7 @@ void A9MarsSite::Tick(FA9MarsSiteRecord& R, float Hours, TArray<FString>& Out)
 		{
 			FA9MarsMachine& X = M[K];
 			if (X.bStopped) { X.State = Stopped; continue; }
+			if (R.Away & (1 << K)) { X.State = Idle; continue; }
 			if (X.State == Stopped) { X.State = Idle; X.Left = 0.f; }
 			if (X.State == Broken || X.State == Mended) { continue; }
 			if (K == Drone) { X.Load = FMath::Max(0.f, X.Load - H); }      // iki uçuş arası, saat
@@ -99,7 +100,7 @@ void A9MarsSite::Tick(FA9MarsSiteRecord& R, float Hours, TArray<FString>& Out)
 			if (X.State == Idle)
 			{
 				if (K == Digger && R.PitT < 12.f) { X.State = Working; X.Left = 4.f; }
-				else if (K == Hauler && R.PitT >= HaulT && R.HopperT < 20.f) { X.State = Working; X.Left = 0.75f; X.Load = HaulT; R.PitT -= HaulT; }
+				else if (K == Hauler && R.PitT >= HaulT && R.HopperT < (R.Away & (1 << Plant) ? 60.f : 20.f)) { X.State = Working; X.Left = 0.75f; X.Load = HaulT; R.PitT -= HaulT; }
 				else if (K == Plant && R.HopperT > 0.5f && (R.BatteryKwh > 60.f || Kw > PlantKw + 8.f)) { X.State = Working; X.Left = 6.f; }
 				else if (K == Drone && X.Charge > 0.95f && X.Load <= 0.f) { X.State = Working; X.Left = 0.25f; }
 				else if (K == Mender)
@@ -115,10 +116,10 @@ void A9MarsSite::Tick(FA9MarsSiteRecord& R, float Hours, TArray<FString>& Out)
 			X.Hours += H;
 			X.Charge = FMath::Max(0.f, X.Charge - Kinds[K].DrawPerHour * H);
 			X.Wear += H / Kinds[K].LifeHours * (1.f + 0.6f * FMath::Max(0.f, R.Tau - 0.6f));
-			if (K == Digger) { R.PitT += DigTph * H; R.DugT += DigTph * H; }
+			if (K == Digger) { R.PitT += DigTph * H * R.Together; R.DugT += DigTph * H * R.Together; }
 			if (K == Plant)
 			{
-				const float T = FMath::Min(PlantTph * H, R.HopperT);
+				const float T = FMath::Min(PlantTph * H * R.Together, R.HopperT);
 				Used += PlantKw;
 				R.HopperT -= T; R.DoneT += T; R.WaterKg += T * 1000.f * WaterShare;
 				if (R.HopperT <= 0.01f || (R.BatteryKwh < 15.f && Kw < Used)) { X.Left = 0.f; }

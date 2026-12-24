@@ -3,6 +3,9 @@
 #include "Mission/A9FlightLog.h"
 
 #include "Living/A9LunarMemory.h"
+#include "Research/A9Tech.h"
+#include "Save/A9SaveStore.h"
+#include "Living/A9LunarMemory.h"
 #include "Save/A9SaveStore.h"
 
 namespace
@@ -31,6 +34,14 @@ TArray<FA9FlightLogEntry> A9FlightLog::Load()
 
 void A9FlightLog::SetBest(const FString& MissionId, int32 Grade)
 {
+	// Araştırma ekipleri her başarılı uçuştan bilgi alır ve bir ay çalışır. Üssü kurulmuş eski kayıtta hiçbir şey kapanmaz.
+	if (FA9BaseRecord& Base = A9LunarMemory::Get().Base; Grade > 0 && !A9Save::IsTest())
+	{
+		if (!Base.bFounded && !A9Tech::IsOn(Base)) { A9Tech::Begin(Base); }
+		TArray<FString> News;
+		A9Tech::OnMission(Base, MissionId, Grade, News);
+		A9LunarMemory::Save();
+	}
 	UA9FlightLogSave* Save = Grade > 0 ? CareerLog() : nullptr;
 	if (!Save || Save->Best.FindRef(MissionId) >= Grade) { return; }
 	Save->Best.Add(MissionId, static_cast<uint8>(Grade));

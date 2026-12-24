@@ -12,6 +12,79 @@
 #include "UI/A9Tablet.h"
 #include "UI/A9Type.h"
 
+namespace
+{
+	/** Arayüz resimleri bir kez yüklenir ve kalır. */
+	UTexture2D* MenuArt(int32 I)
+	{
+		static const TCHAR* const Names[4] = { TEXT("T_A9_Kagit"), TEXT("T_A9_TabletCerceve"), TEXT("T_A9_TabletCam"), TEXT("T_A9_MenuSimge") };
+		static TWeakObjectPtr<UTexture2D> Kept[4];
+		static bool bAsked[4] = { false, false, false, false };
+		if (!bAsked[I]) { bAsked[I] = true; if (UTexture2D* Tx = LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/_Project/UI/Menu/%s.%s"), Names[I], Names[I]), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Tx->AddToRoot(); Kept[I] = Tx; } }
+		return Kept[I].Get();
+	}
+
+	/** Sahibin simge levhasından bir simge (8 x 2). */
+	void DrawIcon(FSlateWindowElementList& Out, int32 Layer, const FGeometry& G, int32 I, double X, double Mid, double Size, const FLinearColor& C)
+	{
+		UTexture2D* Tx = I >= 0 && I < 16 ? MenuArt(3) : nullptr;
+		if (!Tx) { return; }
+		FSlateBrush B;
+		B.DrawAs = ESlateBrushDrawType::Image;
+		B.SetResourceObject(Tx);
+		B.ImageSize = FVector2D(Size, Size);
+		B.SetUVRegion(FBox2f(FVector2f((I % 8) / 8.f, (I / 8) / 2.f), FVector2f((I % 8 + 1) / 8.f, (I / 8 + 1) / 2.f)));
+		FSlateDrawElement::MakeBox(Out, Layer, G.ToPaintGeometry(FVector2f(Size, Size), FSlateLayoutTransform(FVector2f(X, Mid - Size * 0.5))), &B, ESlateDrawEffect::None, C);
+	}
+	constexpr float CardLife = 7.f;
+	constexpr int32 CardsShown = 3;
+}
+
+void UA9BaseBoardWidget::AgeCards(float Dt)
+{
+	if (bOpen) { return; }      // pano açıkken bekler: bildirim kaçmaz
+	for (int32 i = 0; i < FMath::Min(CardsShown, Cards.Num()); ++i) { Cards[i].Age += Dt; }
+	Cards.RemoveAll([](const FA9Card& X) { return X.Age > (X.Kind == FA9Card::Critical ? CardLife * 1.6f : CardLife); });
+}
+
+void UA9BaseBoardWidget::PaintCards(const FGeometry& G, FSlateWindowElementList& Out, int32 Layer) const
+{
+	if (Cards.Num() == 0) { return; }
+	const FVector2D S = G.GetLocalSize();
+	const float K = FMath::Max(0.55f, static_cast<float>(S.Y / 1080.0));
+	const FSlateBrush* White = FCoreStyle::Get().GetBrush("WhiteBrush");
+	const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
+	static const TCHAR* const Heads[] = { TEXT("INFORMATION"), TEXT("MISSION UPDATE"), TEXT("CREW COMMUNICATION"), TEXT("SCIENTIFIC DISCOVERY"), TEXT("TECHNICAL WARNING"), TEXT("CRITICAL EMERGENCY"), TEXT("RESEARCH COMPLETED"), TEXT("TECHNOLOGY UNLOCKED") };
+	static const int32 Icons[] = { 10, 1, 8, 15, 12, 13, 14, 9 };
+	static const FColor Bars[] = { FColor(110, 104, 94), FColor(38, 78, 122), FColor(38, 78, 122), FColor(38, 78, 122), FColor(196, 128, 32), FColor(168, 40, 34), FColor(60, 112, 74), FColor(60, 112, 74) };
+	const FSlateFontInfo Head = A9Type::Font(A9Type::EFace::Medium, 14.5 * K, 90), Body = A9Type::Font(A9Type::EFace::Regular, 17.0 * K, 10);
+	const double W = 520.0 * K, Pad = 18.0 * K, Tx = 78.0 * K;
+	double Y = 70.0 * K;
+	for (int32 i = 0; i < FMath::Min(CardsShown, Cards.Num()); ++i)
+	{
+		const FA9Card& X = Cards[i];
+		const int32 Kind = FMath::Min<int32>(X.Kind, 7);
+		TArray<FString> Words, Lines;
+		A9Language::T(X.Text).ParseIntoArray(Words, TEXT(" "));
+		FString Now;
+		for (const FString& Word : Words) { if (!Now.IsEmpty() && Measure->Measure(Now + TEXT(" ") + Word, Body).X > W - Tx - Pad) { Lines.Add(Now); Now.Reset(); } Now += (Now.IsEmpty() ? TEXT("") : TEXT(" ")) + Word; }
+		if (!Now.IsEmpty()) { Lines.Add(Now); }
+		const double H = (56.0 + 27.0 * Lines.Num()) * K;
+		const float In = FMath::Clamp(X.Age / 0.35f, 0.f, 1.f), Gone = FMath::Clamp((X.Age - CardLife * (Kind == 5 ? 1.6f : 1.f) + 0.6f) / 0.6f, 0.f, 1.f), A = In * (1.f - Gone);
+		const double L = S.X - W - 60.0 * K + (1.0 - FMath::InterpEaseOut(0.0, 1.0, static_cast<double>(In), 2.5)) * 60.0 * K;
+		auto Box = [&](double Bx, double By, double Bw, double Bh, FLinearColor C, int32 Up) { C.A *= A; FSlateDrawElement::MakeBox(Out, Layer + Up, G.ToPaintGeometry(FVector2f(Bw, Bh), FSlateLayoutTransform(FVector2f(Bx, By))), White, ESlateDrawEffect::None, C); };
+		auto Text = [&](const FString& T, const FSlateFontInfo& F, double By, FLinearColor C) { C.A *= A; FSlateDrawElement::MakeText(Out, Layer + 3, G.ToPaintGeometry(FVector2f(Measure->Measure(T, F)), FSlateLayoutTransform(FVector2f(L + Tx, By))), T, F, ESlateDrawEffect::None, C); };
+		const FLinearColor Bar = FLinearColor::FromSRGBColor(Bars[Kind]), Ink = FLinearColor::FromSRGBColor(FColor(33, 31, 29));
+		Box(L, Y, W, H, FLinearColor::FromSRGBColor(FColor(224, 215, 194)), 1);
+		Box(L, Y, 6.0 * K, H, Bar, 2);
+		Box(L + 6.0 * K, Y + H - FMath::Max(1.0, 1.0 * K), W - 6.0 * K, FMath::Max(1.0, 1.0 * K), FLinearColor::FromSRGBColor(FColor(150, 140, 120)), 2);
+		{ FLinearColor C = Bar; C.A = A; DrawIcon(Out, Layer + 3, G, Icons[Kind], L + 20.0 * K, Y + H * 0.5, 44.0 * K, C); }
+		Text(A9Language::T(Heads[Kind]), Head, Y + 12.0 * K, Bar);
+		for (int32 q = 0; q < Lines.Num(); ++q) { Text(Lines[q], Body, Y + (38.0 + 27.0 * q) * K, Ink); }
+		Y += H + 12.0 * K;
+	}
+}
+
 int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Cull, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const
 {
 	Layer = Super::NativePaint(Args, G, Cull, Out, Layer, Style, bEnabled);
@@ -22,6 +95,7 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 	auto Box = [&](double X, double Y, double W, double H, const FLinearColor& C) { FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(FVector2f(W, H), FSlateLayoutTransform(FVector2f(X, Y))), White, ESlateDrawEffect::None, C); };
 	if (!bOpen)
 	{
+		PaintCards(G, Out, Layer + 5);
 		{
 			FString All;
 			for (const FString& Row : Strip) { if (!Row.IsEmpty()) { All += (All.IsEmpty() ? TEXT("") : TEXT("      ")) + Row; } }
@@ -30,9 +104,9 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 		if (!A9Type::Words())
 		{
 			// Yazısız kip: yalnız ilk tuş. Oyuncudan 1 ya da 2 istenen yerde seçenekler okunmalıdır, onlar kalır.
-			if (Strip.Num() > 1 && Strip[0].StartsWith(TEXT("1   "))) { FA9Pen Q(Out, G, Layer); double Yq = S.Y * (0.80 - Lift); for (const FString& Row : Strip) { Q.Prompt(Row.Left(1) + TEXT(": ") + A9Language::T(Row.Mid(4)), S.X * 0.5, Yq, 16.0, FA9Pen::Ivory, FA9Pen::Amber); Yq += 36.0 * Q.K; } return Layer + 4; }
+			if (Strip.Num() > 1 && Strip[0].StartsWith(TEXT("1   "))) { FA9Pen Q(Out, G, Layer); double Yq = S.Y * (0.80 - Lift); for (const FString& Row : Strip) { Q.Prompt(Row.Left(1) + TEXT(": ") + A9Language::T(Row.Mid(4)), S.X * 0.5, Yq, 16.0, FA9Pen::Ivory, FA9Pen::Amber); Yq += 36.0 * Q.K; } return Layer + 9; }
 			for (const FString& Row : Strip) { if (const FString Key = FA9Pen::KeyOnly(A9Gamepad::Prompt(Row)); !Key.IsEmpty()) { FA9Pen Q(Out, G, Layer); Q.Prompt(Key, S.X * 0.5, S.Y * 0.80, 16.0, FA9Pen::Ivory, FA9Pen::Amber); break; } }
-			return Layer + 4;
+			return Layer + 9;
 		}
 		// İlk satır ad ya da sayı (ince, harf arası açık), sonrakiler düğmeler. Açık duvarlı odada arkada yumuşak bir gölge.
 		FA9Pen P(Out, G, Layer);
@@ -46,7 +120,7 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 			if (i == 0) { P.Text(T, F, S.X * 0.5, Y, FA9Pen::Ivory, 0.5); Y += 40.0 * P.K; }
 			else { P.Prompt(T, S.X * 0.5, Y, 16.0, FA9Pen::Ivory, FA9Pen::Amber); Y += 36.0 * P.K; }
 		}
-		return Layer + 3;
+		return Layer + 9;
 	}
 	// Açık pano: görev arşivinden çıkmış bir belge (sahibin direktifi, 24.12.2026). Ölçüler 1080 satırlık ekrana göre.
 	auto Rgb = [](uint8 R, uint8 Gr, uint8 B, float A = 1.f) { FLinearColor C = FLinearColor::FromSRGBColor(FColor(R, Gr, B)); C.A = A; return C; };
@@ -66,11 +140,7 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 	// Kenarları kırılmış eski tablet: gövde, kâğıt sayfa ve üstünde köşesinden çatlamış cam (Tools/a9_tablet_cerceve.py).
 	auto Sheet = [&](int32 I, double X, double Y, double Bw, double Bh, int32 Up, const FLinearColor& C, bool bTile)
 	{
-		static const TCHAR* const Names[3] = { TEXT("T_A9_Kagit"), TEXT("T_A9_TabletCerceve"), TEXT("T_A9_TabletCam") };
-		static TWeakObjectPtr<UTexture2D> Kept[3];
-		static bool bAsked[3] = { false, false, false };
-		if (!bAsked[I]) { bAsked[I] = true; if (UTexture2D* Tx = LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/_Project/UI/Menu/%s.%s"), Names[I], Names[I]), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Tx->AddToRoot(); Kept[I] = Tx; } }
-		UTexture2D* Tx = Kept[I].Get();
+		UTexture2D* Tx = MenuArt(I);
 		if (!Tx) { return false; }
 		FSlateBrush B;
 		B.DrawAs = ESlateBrushDrawType::Image;
@@ -112,7 +182,8 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 		const bool bOn = i == Selected;
 		if (bOn) { Mark(L - 14 * K, Y + K, Lw + 28 * K, RowH - 2 * K, Ink); }
 		const FLinearColor C = bOn ? Cream : (X.bEnabled ? Ink : Faint);
-		Put(FString::Printf(TEXT("%02d"), No), Num, L, Mid, bOn ? Rgb(190, 178, 150) : (X.bEnabled ? Soft : Faint));
+		if (X.Icon >= 0) { DrawIcon(Out, Layer + 4, G, X.Icon, L - 3 * K, Mid, 34 * K, bOn ? Gold : (X.bEnabled ? Blue : Faint)); }
+		else { Put(FString::Printf(TEXT("%02d"), No), Num, L, Mid, bOn ? Rgb(190, 178, 150) : (X.bEnabled ? Soft : Faint)); }
 		const FString V = Fit(A9Language::T(A9Gamepad::Prompt(X.Value)), Value, Lw * 0.55);
 		const double Vw = Put(V, Value, L + Lw, Mid, bOn ? Gold : (X.bEnabled ? Soft : Faint), 1.0);
 		const double Aw = Put(Fit(A9Language::T(A9Gamepad::Prompt(X.Text)), bOn ? ItemOn : Item, Lw - 60 * K - Vw), bOn ? ItemOn : Item, L + 44 * K, Mid, C);
