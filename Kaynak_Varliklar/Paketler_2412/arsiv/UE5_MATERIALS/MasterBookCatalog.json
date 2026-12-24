@@ -1,0 +1,1000 @@
+{
+  "project": "AETHER9_HUMANITY_ARCHIVE",
+  "book_count": 20,
+  "books": [
+    {
+      "id": "01_THE_ODYSSEY",
+      "num": 1,
+      "code": "A9-HA-001",
+      "title": "The Odyssey",
+      "original_title": "Ὀδύσσεια (Odysseia)",
+      "author": "Homer",
+      "year": "c. 8th–7th c. BCE (first printed 1488)",
+      "original_language": "Ancient Greek",
+      "translation_edition": "Samuel Butler (1900, PD)",
+      "publisher": "Demetrius Chalcondyles / Bartolommeo di Libri (Florence, 1488 editio princeps)",
+      "binding_style": "Renaissance blind-tooled calfskin over wooden boards, raised spine cords",
+      "typography": "Greek minuscule / classical humanist serif",
+      "cover_color": [
+        72,
+        46,
+        30
+      ],
+      "accent_color": [
+        188,
+        152,
+        82
+      ],
+      "text_color": [
+        214,
+        184,
+        114
+      ],
+      "material_type": "leather",
+      "wear_profile": "heavy",
+      "wear_notes": "Worn wooden board corners, cracked spine hinges, tarnished blind-tooled border, deckle-edged foxed rag paper, faint Greek marginalia.",
+      "dims_cm": [
+        19.5,
+        28.0,
+        5.2
+      ],
+      "pages_est": 480,
+      "chapters_est": 24,
+      "gutenberg_id": 1727,
+      "pd_status": "Public domain (US/EU/global; Butler translation PD)",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by late-15th-century Florentine calfskin bindings.",
+      "variant": "closed_and_open",
+      "bookmark": true,
+      "configs": [
+        "B",
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "02_THE_REPUBLIC",
+      "num": 2,
+      "code": "A9-HA-002",
+      "title": "The Republic",
+      "original_title": "Πολιτεία (Politeia)",
+      "author": "Plato",
+      "year": "c. 375 BCE (first printed Greek 1513)",
+      "original_language": "Ancient Greek",
+      "translation_edition": "Benjamin Jowett (1894, PD)",
+      "publisher": "Aldine Press (Venice, 1513 complete works)",
+      "binding_style": "Aldine-style dark morocco leather with restrained gilt fillet frame",
+      "typography": "Aldine serif & classical Greek",
+      "cover_color": [
+        52,
+        34,
+        34
+      ],
+      "accent_color": [
+        196,
+        160,
+        88
+      ],
+      "text_color": [
+        218,
+        190,
+        122
+      ],
+      "material_type": "leather",
+      "wear_profile": "moderate_heavy",
+      "wear_notes": "Dry rubbed spine leather, faded gilt center medallion, uneven rag paper block, small corner tear on rear board, faded library stamp.",
+      "dims_cm": [
+        16.8,
+        25.0,
+        4.6
+      ],
+      "pages_est": 420,
+      "chapters_est": 10,
+      "gutenberg_id": 1497,
+      "pd_status": "Public domain (Jowett translation PD)",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 16th-century Venetian Aldine bindings.",
+      "variant": "closed_and_open",
+      "bookmark": true,
+      "configs": [
+        "B",
+        "C",
+        "E",
+        "H"
+      ]
+    },
+    {
+      "id": "03_MEDITATIONS",
+      "num": 3,
+      "code": "A9-HA-003",
+      "title": "Meditations",
+      "original_title": "Τὰ εἰς ἑαυτόν (Ta eis heauton)",
+      "author": "Marcus Aurelius",
+      "year": "c. 161–180 CE (first printed 1559)",
+      "original_language": "Koine Greek",
+      "translation_edition": "George Long (1862, PD)",
+      "publisher": "Andreas Gessner (Zurich, 1559 editio princeps)",
+      "binding_style": "Vellum-toned limp leather with folded fore-edge flap, hand-sewn spine",
+      "typography": "16th-century Swiss humanist serif",
+      "cover_color": [
+        158,
+        142,
+        112
+      ],
+      "accent_color": [
+        108,
+        84,
+        54
+      ],
+      "text_color": [
+        68,
+        52,
+        34
+      ],
+      "material_type": "vellum",
+      "wear_profile": "moderate",
+      "wear_notes": "Slightly warped vellum covers, thumb-darkened fore-edge, handwritten ownership inscription inside front board, warm patina.",
+      "dims_cm": [
+        12.5,
+        18.8,
+        2.8
+      ],
+      "pages_est": 260,
+      "chapters_est": 12,
+      "gutenberg_id": 2680,
+      "pd_status": "Public domain (Long translation PD)",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 16th-century Zurich vellum bindings.",
+      "variant": "closed_and_open",
+      "bookmark": true,
+      "configs": [
+        "A",
+        "C",
+        "D",
+        "H"
+      ]
+    },
+    {
+      "id": "04_THE_ART_OF_WAR",
+      "num": 4,
+      "code": "A9-HA-004",
+      "title": "The Art of War",
+      "original_title": "孫子兵法 (Sunzi Bingfa)",
+      "author": "Sun Tzu",
+      "year": "c. 5th c. BCE (classic Song woodblock tradition)",
+      "original_language": "Classical Chinese",
+      "translation_edition": "Lionel Giles (1910, PD)",
+      "publisher": "Historical Chinese woodblock / sewn-binding archival edition",
+      "binding_style": "Traditional indigo-dyed silk thread-sewn wrapper (Xianzhuang) housed in archival board case",
+      "typography": "Classical Chinese seal/regular script with English archival spine label",
+      "cover_color": [
+        34,
+        48,
+        72
+      ],
+      "accent_color": [
+        212,
+        198,
+        168
+      ],
+      "text_color": [
+        228,
+        218,
+        194
+      ],
+      "material_type": "cloth",
+      "wear_profile": "moderate_heavy",
+      "wear_notes": "Frayed indigo silk spine edge, subtle creasing along sewn tabs, yellowed bamboo/xuan paper texture, faded vermilion seal stamp.",
+      "dims_cm": [
+        15.8,
+        24.5,
+        2.2
+      ],
+      "pages_est": 180,
+      "chapters_est": 13,
+      "gutenberg_id": 132,
+      "pd_status": "Public domain (Giles 1910 translation PD)",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by traditional East Asian thread-sewn bindings.",
+      "variant": "closed",
+      "bookmark": false,
+      "configs": [
+        "B",
+        "C",
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "05_DIVINE_COMEDY",
+      "num": 5,
+      "code": "A9-HA-005",
+      "title": "The Divine Comedy",
+      "original_title": "Divina Commedia",
+      "author": "Dante Alighieri",
+      "year": "1320 (first printed 1472)",
+      "original_language": "Italian (Tuscan)",
+      "translation_edition": "Henry Wadsworth Longfellow (1867, PD)",
+      "publisher": "Johann Numeister & Evangelista Angelini (Foligno, 1472)",
+      "binding_style": "Florentine crimson goatskin with gilt corner fleurons and raised bands",
+      "typography": "Renaissance Roman / Gothic transitional serif",
+      "cover_color": [
+        106,
+        36,
+        34
+      ],
+      "accent_color": [
+        198,
+        160,
+        82
+      ],
+      "text_color": [
+        224,
+        192,
+        114
+      ],
+      "material_type": "leather",
+      "wear_profile": "heavy",
+      "wear_notes": "Torn leather at upper spine cap, scuffed crimson grain, faded gilt tooling, damp water stain along lower back edge.",
+      "dims_cm": [
+        18.5,
+        26.8,
+        5.8
+      ],
+      "pages_est": 580,
+      "chapters_est": 100,
+      "gutenberg_id": 8800,
+      "pd_status": "Public domain (Longfellow translation PD)",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by early Renaissance Italian leather bindings.",
+      "variant": "closed_and_open",
+      "bookmark": true,
+      "configs": [
+        "B",
+        "D",
+        "F",
+        "H"
+      ]
+    },
+    {
+      "id": "06_DON_QUIXOTE",
+      "num": 6,
+      "code": "A9-HA-006",
+      "title": "Don Quixote",
+      "original_title": "El ingenioso hidalgo Don Quixote de la Mancha",
+      "author": "Miguel de Cervantes",
+      "year": "1605 (Part I) / 1615 (Part II)",
+      "original_language": "Spanish",
+      "translation_edition": "John Ormsby (1885, PD)",
+      "publisher": "Juan de la Cuesta (Madrid, 1605)",
+      "binding_style": "Spanish mottled sheep leather, blind-ruled panels, marbled endpapers",
+      "typography": "17th-century Spanish Baroque serif",
+      "cover_color": [
+        96,
+        62,
+        36
+      ],
+      "accent_color": [
+        182,
+        146,
+        78
+      ],
+      "text_color": [
+        212,
+        180,
+        110
+      ],
+      "material_type": "leather",
+      "wear_profile": "heavy",
+      "wear_notes": "Cracked front hinge, peeled surface leather patches, heavily foxed thick rag paper, skewed text block.",
+      "dims_cm": [
+        15.5,
+        21.8,
+        5.6
+      ],
+      "pages_est": 640,
+      "chapters_est": 126,
+      "gutenberg_id": 996,
+      "pd_status": "Public domain (Ormsby translation PD)",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 17th-century Madrid leather bindings.",
+      "variant": "closed",
+      "bookmark": false,
+      "configs": [
+        "B",
+        "F",
+        "H"
+      ]
+    },
+    {
+      "id": "07_ROBINSON_CRUSOE",
+      "num": 7,
+      "code": "A9-HA-007",
+      "title": "Robinson Crusoe",
+      "original_title": "The Life and Strange Surprizing Adventures of Robinson Crusoe",
+      "author": "Daniel Defoe",
+      "year": "1719",
+      "original_language": "English",
+      "translation_edition": "Original English (1719)",
+      "publisher": "William Taylor (London, 25 April 1719)",
+      "binding_style": "18th-century speckled English calfskin, red morocco spine label",
+      "typography": "Early Georgian old-style serif (long-s historical reference)",
+      "cover_color": [
+        112,
+        78,
+        46
+      ],
+      "accent_color": [
+        146,
+        46,
+        36
+      ],
+      "text_color": [
+        222,
+        198,
+        134
+      ],
+      "material_type": "leather",
+      "wear_profile": "moderate_heavy",
+      "wear_notes": "Speckled acid-washed leather wear, salt-water tide mark on lower fore-edge, rounded battered corners, brittle endpaper crease.",
+      "dims_cm": [
+        13.2,
+        20.2,
+        3.6
+      ],
+      "pages_est": 364,
+      "chapters_est": 20,
+      "gutenberg_id": 521,
+      "pd_status": "Public domain",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 1719 London speckled-calf octavo bindings.",
+      "variant": "closed",
+      "bookmark": true,
+      "configs": [
+        "A",
+        "F",
+        "H"
+      ]
+    },
+    {
+      "id": "08_GULLIVERS_TRAVELS",
+      "num": 8,
+      "code": "A9-HA-008",
+      "title": "Gulliver's Travels",
+      "original_title": "Travels into Several Remote Nations of the World",
+      "author": "Jonathan Swift",
+      "year": "1726",
+      "original_language": "English",
+      "translation_edition": "Original English (1726/1735)",
+      "publisher": "Benjamin Motte (London, 1726)",
+      "binding_style": "Paneled Georgian calfskin, five raised bands, gilt spine rules",
+      "typography": "Caslon-era Georgian serif",
+      "cover_color": [
+        86,
+        56,
+        34
+      ],
+      "accent_color": [
+        190,
+        154,
+        80
+      ],
+      "text_color": [
+        218,
+        188,
+        118
+      ],
+      "material_type": "leather",
+      "wear_profile": "moderate",
+      "wear_notes": "Cracked gilt spine compartments, minor rubbing on raised bands, antique engraved map fold-out crease hints.",
+      "dims_cm": [
+        13.6,
+        20.5,
+        3.8
+      ],
+      "pages_est": 340,
+      "chapters_est": 39,
+      "gutenberg_id": 829,
+      "pd_status": "Public domain",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 1726 London paneled-calf bindings.",
+      "variant": "closed",
+      "bookmark": false,
+      "configs": [
+        "B",
+        "F",
+        "H"
+      ]
+    },
+    {
+      "id": "09_PRIDE_AND_PREJUDICE",
+      "num": 9,
+      "code": "A9-HA-009",
+      "title": "Pride and Prejudice",
+      "original_title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "year": "1813",
+      "original_language": "English",
+      "translation_edition": "Original English (1813)",
+      "publisher": "Thomas Egerton (London, 1813, 3 vols.)",
+      "binding_style": "Regency half-calf over marbled paper boards, gilt spine rules",
+      "typography": "Regency Scotch Roman / transitional serif",
+      "cover_color": [
+        44,
+        66,
+        54
+      ],
+      "accent_color": [
+        196,
+        168,
+        102
+      ],
+      "text_color": [
+        228,
+        208,
+        150
+      ],
+      "material_type": "half_leather",
+      "wear_profile": "moderate",
+      "wear_notes": "Frayed marbled board edges, rubbed green spine leather, delicate yellowing along deckled margins, neat pencil annotation.",
+      "dims_cm": [
+        12.4,
+        19.2,
+        3.9
+      ],
+      "pages_est": 432,
+      "chapters_est": 61,
+      "gutenberg_id": 1342,
+      "pd_status": "Public domain",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 1813 Regency half-calf bindings.",
+      "variant": "closed",
+      "bookmark": true,
+      "configs": [
+        "A",
+        "D",
+        "F",
+        "H"
+      ]
+    },
+    {
+      "id": "10_FRANKENSTEIN",
+      "num": 10,
+      "code": "A9-HA-010",
+      "title": "Frankenstein",
+      "original_title": "Frankenstein; or, The Modern Prometheus",
+      "author": "Mary Shelley",
+      "year": "1818",
+      "original_language": "English",
+      "translation_edition": "Original English (1818/1831)",
+      "publisher": "Lackington, Hughes, Harding, Mavor & Jones (London, 1818)",
+      "binding_style": "Regency drab paper boards with tan spine label, edge-worn archival rebind",
+      "typography": "Romantic-era transitional serif",
+      "cover_color": [
+        56,
+        58,
+        52
+      ],
+      "accent_color": [
+        168,
+        148,
+        112
+      ],
+      "text_color": [
+        212,
+        198,
+        168
+      ],
+      "material_type": "cloth",
+      "wear_profile": "heavy",
+      "wear_notes": "Peeling paper-board edge, damp discoloration, chipped spine label, darkened spine hinge, slightly bent upper cover.",
+      "dims_cm": [
+        12.8,
+        19.6,
+        3.0
+      ],
+      "pages_est": 280,
+      "chapters_est": 28,
+      "gutenberg_id": 84,
+      "pd_status": "Public domain",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 1818 London publisher boards.",
+      "variant": "closed_and_open",
+      "bookmark": true,
+      "configs": [
+        "A",
+        "E",
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "11_MOBY_DICK",
+      "num": 11,
+      "code": "A9-HA-011",
+      "title": "Moby-Dick",
+      "original_title": "Moby-Dick; or, The Whale",
+      "author": "Herman Melville",
+      "year": "1851",
+      "original_language": "English",
+      "translation_edition": "Original English (1851)",
+      "publisher": "Harper & Brothers (New York, Nov 1851)",
+      "binding_style": "Mid-19th-century blind-stamped ribbed cloth, gilt spine lettering",
+      "typography": "1850s American Victorian serif",
+      "cover_color": [
+        42,
+        48,
+        58
+      ],
+      "accent_color": [
+        182,
+        152,
+        88
+      ],
+      "text_color": [
+        214,
+        190,
+        128
+      ],
+      "material_type": "cloth",
+      "wear_profile": "heavy",
+      "wear_notes": "Frayed head and tail caps, faded spine cloth, water-ring stain across front cover, foxed page edges, loose bookmark ribbon.",
+      "dims_cm": [
+        13.5,
+        20.4,
+        5.4
+      ],
+      "pages_est": 635,
+      "chapters_est": 135,
+      "gutenberg_id": 2701,
+      "pd_status": "Public domain",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 1851 Harper & Brothers cloth bindings.",
+      "variant": "closed_and_open",
+      "bookmark": true,
+      "configs": [
+        "B",
+        "C",
+        "D",
+        "H"
+      ]
+    },
+    {
+      "id": "12_ALICE_IN_WONDERLAND",
+      "num": 12,
+      "code": "A9-HA-012",
+      "title": "Alice's Adventures in Wonderland",
+      "original_title": "Alice's Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "year": "1865",
+      "original_language": "English",
+      "translation_edition": "Original English (1865)",
+      "publisher": "Macmillan and Co. (London, 1865)",
+      "binding_style": "Victorian crimson cloth with triple-rule gilt border and central medallion motif",
+      "typography": "Victorian display serif",
+      "cover_color": [
+        132,
+        34,
+        34
+      ],
+      "accent_color": [
+        214,
+        182,
+        92
+      ],
+      "text_color": [
+        236,
+        206,
+        120
+      ],
+      "material_type": "cloth",
+      "wear_profile": "moderate",
+      "wear_notes": "Sun-faded crimson spine, softly bruised corners, light scratches on gilt border, slightly uneven illustrated page block.",
+      "dims_cm": [
+        13.2,
+        19.6,
+        2.4
+      ],
+      "pages_est": 192,
+      "chapters_est": 12,
+      "gutenberg_id": 11,
+      "pd_status": "Public domain (Tenniel 1865 illustrations PD)",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 1865 Macmillan red cloth bindings.",
+      "variant": "closed",
+      "bookmark": false,
+      "configs": [
+        "A",
+        "F",
+        "H"
+      ]
+    },
+    {
+      "id": "13_SHERLOCK_HOLMES",
+      "num": 13,
+      "code": "A9-HA-013",
+      "title": "The Adventures of Sherlock Holmes",
+      "original_title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "year": "1892",
+      "original_language": "English",
+      "translation_edition": "Original English (1892)",
+      "publisher": "George Newnes Ltd. (London, 1892)",
+      "binding_style": "Late-Victorian beveled pale-blue/slate pictorial cloth with black & gilt stamping",
+      "typography": "Late-Victorian ornamental serif",
+      "cover_color": [
+        68,
+        92,
+        114
+      ],
+      "accent_color": [
+        212,
+        184,
+        106
+      ],
+      "text_color": [
+        232,
+        212,
+        152
+      ],
+      "material_type": "cloth",
+      "wear_profile": "moderate",
+      "wear_notes": "Darkened spine edges, minor cloth bubbling, light scuffing along lower edge, faint London library ex-libris bookplate.",
+      "dims_cm": [
+        16.0,
+        23.8,
+        3.2
+      ],
+      "pages_est": 307,
+      "chapters_est": 12,
+      "gutenberg_id": 1661,
+      "pd_status": "Public domain",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 1892 George Newnes cloth bindings.",
+      "variant": "closed",
+      "bookmark": true,
+      "configs": [
+        "A",
+        "D",
+        "F",
+        "H"
+      ]
+    },
+    {
+      "id": "14_DRACULA",
+      "num": 14,
+      "code": "A9-HA-014",
+      "title": "Dracula",
+      "original_title": "Dracula",
+      "author": "Bram Stoker",
+      "year": "1897",
+      "original_language": "English",
+      "translation_edition": "Original English (1897)",
+      "publisher": "Archibald Constable and Company (London, 1897)",
+      "binding_style": "Yellow ochre cloth with bold crimson lettering",
+      "typography": "Late-19th-century heavy serif",
+      "cover_color": [
+        184,
+        150,
+        62
+      ],
+      "accent_color": [
+        128,
+        28,
+        24
+      ],
+      "text_color": [
+        118,
+        24,
+        22
+      ],
+      "material_type": "cloth",
+      "wear_profile": "moderate_heavy",
+      "wear_notes": "Soiled ochre spine cloth, frayed upper corners, faded crimson lettering, dust settled inside top page edge.",
+      "dims_cm": [
+        13.5,
+        20.0,
+        3.6
+      ],
+      "pages_est": 390,
+      "chapters_est": 27,
+      "gutenberg_id": 345,
+      "pd_status": "Public domain",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 1897 Archibald Constable yellow cloth.",
+      "variant": "closed",
+      "bookmark": false,
+      "configs": [
+        "A",
+        "F",
+        "H"
+      ]
+    },
+    {
+      "id": "15_WAR_AND_PEACE",
+      "num": 15,
+      "code": "A9-HA-015",
+      "title": "War and Peace",
+      "original_title": "Война и мир (Voyna i mir)",
+      "author": "Leo Tolstoy",
+      "year": "1869",
+      "original_language": "Russian",
+      "translation_edition": "Louise & Aylmer Maude (1922/23, PD)",
+      "publisher": "The Russian Messenger / T. Ris (Moscow, 1869)",
+      "binding_style": "Imperial Russian dark green half-morocco over textured boards, heavy spine",
+      "typography": "Cyrillic/Latin 19th-century Didone serif",
+      "cover_color": [
+        38,
+        56,
+        46
+      ],
+      "accent_color": [
+        192,
+        160,
+        88
+      ],
+      "text_color": [
+        222,
+        194,
+        124
+      ],
+      "material_type": "half_leather",
+      "wear_profile": "heavy",
+      "wear_notes": "Massive heavy-volume hinge strain, deeply creased spine, scuffed marbled boards, yellowed uneven edges, dual bookmarks.",
+      "dims_cm": [
+        16.5,
+        24.0,
+        7.2
+      ],
+      "pages_est": 1225,
+      "chapters_est": 365,
+      "gutenberg_id": 2600,
+      "pd_status": "Public domain (Maude translation PD in US)",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 19th-century Russian leather bindings.",
+      "variant": "closed_and_open",
+      "bookmark": true,
+      "configs": [
+        "B",
+        "C",
+        "H"
+      ]
+    },
+    {
+      "id": "16_CRIME_AND_PUNISHMENT",
+      "num": 16,
+      "code": "A9-HA-016",
+      "title": "Crime and Punishment",
+      "original_title": "Преступление и наказание",
+      "author": "Fyodor Dostoevsky",
+      "year": "1866",
+      "original_language": "Russian",
+      "translation_edition": "Constance Garnett (1914, PD)",
+      "publisher": "The Russian Messenger / A. Bazunov (St. Petersburg, 1866)",
+      "binding_style": "19th-century muted plum-brown cloth with blind-stamped floral corners",
+      "typography": "19th-century Russian academic serif",
+      "cover_color": [
+        68,
+        46,
+        52
+      ],
+      "accent_color": [
+        176,
+        148,
+        96
+      ],
+      "text_color": [
+        212,
+        188,
+        134
+      ],
+      "material_type": "cloth",
+      "wear_profile": "moderate_heavy",
+      "wear_notes": "Split upper inner hinge, worn lower board edge, faint tea/water ring near fore-edge, handwritten year note.",
+      "dims_cm": [
+        14.2,
+        21.5,
+        4.8
+      ],
+      "pages_est": 527,
+      "chapters_est": 41,
+      "gutenberg_id": 2554,
+      "pd_status": "Public domain (Garnett translation PD)",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 1866 St. Petersburg cloth bindings.",
+      "variant": "closed",
+      "bookmark": true,
+      "configs": [
+        "B",
+        "E",
+        "H"
+      ]
+    },
+    {
+      "id": "17_LES_MISERABLES",
+      "num": 17,
+      "code": "A9-HA-017",
+      "title": "Les Misérables",
+      "original_title": "Les Misérables",
+      "author": "Victor Hugo",
+      "year": "1862",
+      "original_language": "French",
+      "translation_edition": "Isabel F. Hapgood (1887, PD)",
+      "publisher": "A. Lacroix, Verboeckhoven & Cie (Brussels) / Pagnerre (Paris, 1862)",
+      "binding_style": "French Second Empire burgundy chagrin leather, blind-ruled compartments",
+      "typography": "French Romantic Didone serif",
+      "cover_color": [
+        84,
+        34,
+        42
+      ],
+      "accent_color": [
+        198,
+        162,
+        88
+      ],
+      "text_color": [
+        224,
+        194,
+        122
+      ],
+      "material_type": "leather",
+      "wear_profile": "heavy",
+      "wear_notes": "Cracked spine leather, frayed corner tips, uneven thick multi-volume compression marks, faded gilt title.",
+      "dims_cm": [
+        16.0,
+        23.5,
+        6.8
+      ],
+      "pages_est": 1463,
+      "chapters_est": 365,
+      "gutenberg_id": 135,
+      "pd_status": "Public domain (Hapgood translation PD)",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 1862 French chagrin leather bindings.",
+      "variant": "closed",
+      "bookmark": true,
+      "configs": [
+        "B",
+        "F",
+        "H"
+      ]
+    },
+    {
+      "id": "18_TWENTY_THOUSAND_LEAGUES",
+      "num": 18,
+      "code": "A9-HA-018",
+      "title": "Twenty Thousand Leagues Under the Seas",
+      "original_title": "Vingt mille lieues sous les mers",
+      "author": "Jules Verne",
+      "year": "1870",
+      "original_language": "French",
+      "translation_edition": "Lewis Page Mercier (1872, PD)",
+      "publisher": "Pierre-Jules Hetzel (Paris, 1870)",
+      "binding_style": "Hetzel-inspired maritime teal-blue cloth with gilt compass & rule borders",
+      "typography": "French Victorian decorative display serif",
+      "cover_color": [
+        32,
+        74,
+        88
+      ],
+      "accent_color": [
+        208,
+        178,
+        92
+      ],
+      "text_color": [
+        232,
+        206,
+        128
+      ],
+      "material_type": "cloth",
+      "wear_profile": "moderate",
+      "wear_notes": "Rubbed gilt rules on front cover, bumped bottom corners, yellowed engraved-plate paper edges, crew science bookmark.",
+      "dims_cm": [
+        17.8,
+        26.8,
+        4.4
+      ],
+      "pages_est": 434,
+      "chapters_est": 47,
+      "gutenberg_id": 164,
+      "pd_status": "Public domain",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 1870s Hetzel maritime cloth editions.",
+      "variant": "closed_and_open",
+      "bookmark": true,
+      "configs": [
+        "C",
+        "D",
+        "E",
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "19_THE_TIME_MACHINE",
+      "num": 19,
+      "code": "A9-HA-019",
+      "title": "The Time Machine",
+      "original_title": "The Time Machine: An Invention",
+      "author": "H. G. Wells",
+      "year": "1895",
+      "original_language": "English",
+      "translation_edition": "Original English (1895)",
+      "publisher": "William Heinemann (London, 1895)",
+      "binding_style": "Late-Victorian buff-grey buckram cloth with purple-red minimal geometric stamping",
+      "typography": "Fin-de-siècle geometric serif",
+      "cover_color": [
+        136,
+        128,
+        114
+      ],
+      "accent_color": [
+        92,
+        46,
+        72
+      ],
+      "text_color": [
+        72,
+        34,
+        54
+      ],
+      "material_type": "cloth",
+      "wear_profile": "light_moderate",
+      "wear_notes": "Lightly aged buckram weave, gentle spine darkening, minor crease across upper corner, crisp archival inventory tag.",
+      "dims_cm": [
+        12.8,
+        18.6,
+        2.0
+      ],
+      "pages_est": 152,
+      "chapters_est": 16,
+      "gutenberg_id": 35,
+      "pd_status": "Public domain",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 1895 Heinemann cloth editions.",
+      "variant": "closed",
+      "bookmark": true,
+      "configs": [
+        "A",
+        "D",
+        "E",
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "20_THE_WAR_OF_THE_WORLDS",
+      "num": 20,
+      "code": "A9-HA-020",
+      "title": "The War of the Worlds",
+      "original_title": "The War of the Worlds",
+      "author": "H. G. Wells",
+      "year": "1898",
+      "original_language": "English",
+      "translation_edition": "Original English (1898)",
+      "publisher": "William Heinemann (London, 1898)",
+      "binding_style": "Grey-drab linen cloth with stark black stamped typography",
+      "typography": "Late-Victorian condensed serif",
+      "cover_color": [
+        118,
+        120,
+        116
+      ],
+      "accent_color": [
+        42,
+        40,
+        38
+      ],
+      "text_color": [
+        32,
+        30,
+        28
+      ],
+      "material_type": "cloth",
+      "wear_profile": "moderate",
+      "wear_notes": "Faint rust-toned dust patina, lightly frayed cloth spine cap, softened corners, Mars habitat lending stamp inside.",
+      "dims_cm": [
+        13.4,
+        19.8,
+        2.9
+      ],
+      "pages_est": 303,
+      "chapters_est": 27,
+      "gutenberg_id": 36,
+      "pd_status": "Public domain",
+      "reconstruction_note": "Original historically accurate reconstruction inspired by 1898 Heinemann grey cloth editions.",
+      "variant": "closed_and_open",
+      "bookmark": true,
+      "configs": [
+        "A",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    }
+  ]
+}

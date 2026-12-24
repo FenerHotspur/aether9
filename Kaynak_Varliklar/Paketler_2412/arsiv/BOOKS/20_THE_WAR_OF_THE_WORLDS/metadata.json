@@ -1,0 +1,51 @@
+{
+  "id": "20_THE_WAR_OF_THE_WORLDS",
+  "num": 20,
+  "code": "A9-HA-020",
+  "title": "The War of the Worlds",
+  "original_title": "The War of the Worlds",
+  "author": "H. G. Wells",
+  "year": "1898",
+  "original_language": "English",
+  "translation_edition": "Original English (1898)",
+  "publisher": "William Heinemann (London, 1898)",
+  "binding_style": "Grey-drab linen cloth with stark black stamped typography",
+  "typography": "Late-Victorian condensed serif",
+  "cover_color": [
+    118,
+    120,
+    116
+  ],
+  "accent_color": [
+    42,
+    40,
+    38
+  ],
+  "text_color": [
+    32,
+    30,
+    28
+  ],
+  "material_type": "cloth",
+  "wear_profile": "moderate",
+  "wear_notes": "Faint rust-toned dust patina, lightly frayed cloth spine cap, softened corners, Mars habitat lending stamp inside.",
+  "dims_cm": [
+    13.4,
+    19.8,
+    2.9
+  ],
+  "pages_est": 303,
+  "chapters_est": 27,
+  "gutenberg_id": 36,
+  "pd_status": "Public domain",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 1898 Heinemann grey cloth editions.",
+  "variant": "closed_and_open",
+  "bookmark": true,
+  "configs": [
+    "A",
+    "E",
+    "F",
+    "G",
+    "H"
+  ]
+}

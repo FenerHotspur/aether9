@@ -1,0 +1,50 @@
+{
+  "id": "11_MOBY_DICK",
+  "num": 11,
+  "code": "A9-HA-011",
+  "title": "Moby-Dick",
+  "original_title": "Moby-Dick; or, The Whale",
+  "author": "Herman Melville",
+  "year": "1851",
+  "original_language": "English",
+  "translation_edition": "Original English (1851)",
+  "publisher": "Harper & Brothers (New York, Nov 1851)",
+  "binding_style": "Mid-19th-century blind-stamped ribbed cloth, gilt spine lettering",
+  "typography": "1850s American Victorian serif",
+  "cover_color": [
+    42,
+    48,
+    58
+  ],
+  "accent_color": [
+    182,
+    152,
+    88
+  ],
+  "text_color": [
+    214,
+    190,
+    128
+  ],
+  "material_type": "cloth",
+  "wear_profile": "heavy",
+  "wear_notes": "Frayed head and tail caps, faded spine cloth, water-ring stain across front cover, foxed page edges, loose bookmark ribbon.",
+  "dims_cm": [
+    13.5,
+    20.4,
+    5.4
+  ],
+  "pages_est": 635,
+  "chapters_est": 135,
+  "gutenberg_id": 2701,
+  "pd_status": "Public domain",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 1851 Harper & Brothers cloth bindings.",
+  "variant": "closed_and_open",
+  "bookmark": true,
+  "configs": [
+    "B",
+    "C",
+    "D",
+    "H"
+  ]
+}

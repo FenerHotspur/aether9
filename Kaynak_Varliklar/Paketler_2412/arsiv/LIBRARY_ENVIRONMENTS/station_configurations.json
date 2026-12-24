@@ -1,0 +1,132 @@
+{
+  "A": {
+    "name": "Crew Personal Bookshelf",
+    "books": [
+      "03_MEDITATIONS",
+      "07_ROBINSON_CRUSOE",
+      "09_PRIDE_AND_PREJUDICE",
+      "10_FRANKENSTEIN",
+      "12_ALICE_IN_WONDERLAND",
+      "13_SHERLOCK_HOLMES",
+      "14_DRACULA",
+      "19_THE_TIME_MACHINE",
+      "20_THE_WAR_OF_THE_WORLDS"
+    ],
+    "lighting": "Warm 2700K LED strip",
+    "restraints": "Low-profile bungee/velcro shelf rails"
+  },
+  "B": {
+    "name": "Historical Library Wall",
+    "books": [
+      "01_THE_ODYSSEY",
+      "02_THE_REPUBLIC",
+      "04_THE_ART_OF_WAR",
+      "05_DIVINE_COMEDY",
+      "06_DON_QUIXOTE",
+      "08_GULLIVERS_TRAVELS",
+      "11_MOBY_DICK",
+      "15_WAR_AND_PEACE",
+      "16_CRIME_AND_PUNISHMENT",
+      "17_LES_MISERABLES"
+    ],
+    "lighting": "Museum 3000K directional spotlights",
+    "restraints": "Individual magnetic spine saddles"
+  },
+  "C": {
+    "name": "Captain's Private Collection",
+    "books": [
+      "02_THE_REPUBLIC",
+      "03_MEDITATIONS",
+      "04_THE_ART_OF_WAR",
+      "11_MOBY_DICK",
+      "15_WAR_AND_PEACE",
+      "18_TWENTY_THOUSAND_LEAGUES"
+    ],
+    "lighting": "Warm desk lamp + indirect cove",
+    "restraints": "Machined titanium bookends"
+  },
+  "D": {
+    "name": "Observation Deck Reading Corner",
+    "books": [
+      "03_MEDITATIONS",
+      "05_DIVINE_COMEDY",
+      "09_PRIDE_AND_PREJUDICE",
+      "11_MOBY_DICK",
+      "13_SHERLOCK_HOLMES",
+      "18_TWENTY_THOUSAND_LEAGUES",
+      "19_THE_TIME_MACHINE"
+    ],
+    "lighting": "2700K reading sconce vs Earth/starlight",
+    "restraints": "Clear acrylic micro-gravity page clips"
+  },
+  "E": {
+    "name": "Research Laboratory Bookshelf",
+    "books": [
+      "02_THE_REPUBLIC",
+      "10_FRANKENSTEIN",
+      "16_CRIME_AND_PUNISHMENT",
+      "18_TWENTY_THOUSAND_LEAGUES",
+      "19_THE_TIME_MACHINE",
+      "20_THE_WAR_OF_THE_WORLDS"
+    ],
+    "lighting": "Cool 4800K lab ambient + 3200K shelf strip",
+    "restraints": "Sealed dust-free sliding acrylic panel"
+  },
+  "F": {
+    "name": "Mars Habitat Communal Library",
+    "books": [
+      "05_DIVINE_COMEDY",
+      "06_DON_QUIXOTE",
+      "07_ROBINSON_CRUSOE",
+      "08_GULLIVERS_TRAVELS",
+      "09_PRIDE_AND_PREJUDICE",
+      "12_ALICE_IN_WONDERLAND",
+      "13_SHERLOCK_HOLMES",
+      "14_DRACULA",
+      "17_LES_MISERABLES",
+      "20_THE_WAR_OF_THE_WORLDS"
+    ],
+    "lighting": "Warm amber habitat sconces vs Martian daylight",
+    "restraints": "Gravity-seated shelves with dust gaskets"
+  },
+  "G": {
+    "name": "Lunar Station Archive",
+    "books": [
+      "01_THE_ODYSSEY",
+      "04_THE_ART_OF_WAR",
+      "10_FRANKENSTEIN",
+      "18_TWENTY_THOUSAND_LEAGUES",
+      "19_THE_TIME_MACHINE",
+      "20_THE_WAR_OF_THE_WORLDS"
+    ],
+    "lighting": "Humidity-controlled cool amber archive bay",
+    "restraints": "Pressurized clear archival display cases"
+  },
+  "H": {
+    "name": "Central Humanity Heritage Collection",
+    "books": [
+      "01_THE_ODYSSEY",
+      "02_THE_REPUBLIC",
+      "03_MEDITATIONS",
+      "04_THE_ART_OF_WAR",
+      "05_DIVINE_COMEDY",
+      "06_DON_QUIXOTE",
+      "07_ROBINSON_CRUSOE",
+      "08_GULLIVERS_TRAVELS",
+      "09_PRIDE_AND_PREJUDICE",
+      "10_FRANKENSTEIN",
+      "11_MOBY_DICK",
+      "12_ALICE_IN_WONDERLAND",
+      "13_SHERLOCK_HOLMES",
+      "14_DRACULA",
+      "15_WAR_AND_PEACE",
+      "16_CRIME_AND_PUNISHMENT",
+      "17_LES_MISERABLES",
+      "18_TWENTY_THOUSAND_LEAGUES",
+      "19_THE_TIME_MACHINE",
+      "20_THE_WAR_OF_THE_WORLDS"
+    ],
+    "lighting": "Full 20-book museum heritage illumination",
+    "restraints": "Individual numbered archival cradles"
+  }
+}

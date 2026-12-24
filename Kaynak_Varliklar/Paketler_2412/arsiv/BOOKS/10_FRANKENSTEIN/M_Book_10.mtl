@@ -1,0 +1,8 @@
+newmtl Cover
+Kd 1 1 1
+map_Kd T_Book_10_BaseColor.png
+map_Bump T_Book_10_Normal.png
+newmtl Pages
+Kd 0.86 0.81 0.69
+newmtl Bookmark
+Kd 0.56 0.14 0.14

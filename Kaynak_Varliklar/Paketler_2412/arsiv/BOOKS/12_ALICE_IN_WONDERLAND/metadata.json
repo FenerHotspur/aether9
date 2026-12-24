@@ -1,0 +1,49 @@
+{
+  "id": "12_ALICE_IN_WONDERLAND",
+  "num": 12,
+  "code": "A9-HA-012",
+  "title": "Alice's Adventures in Wonderland",
+  "original_title": "Alice's Adventures in Wonderland",
+  "author": "Lewis Carroll",
+  "year": "1865",
+  "original_language": "English",
+  "translation_edition": "Original English (1865)",
+  "publisher": "Macmillan and Co. (London, 1865)",
+  "binding_style": "Victorian crimson cloth with triple-rule gilt border and central medallion motif",
+  "typography": "Victorian display serif",
+  "cover_color": [
+    132,
+    34,
+    34
+  ],
+  "accent_color": [
+    214,
+    182,
+    92
+  ],
+  "text_color": [
+    236,
+    206,
+    120
+  ],
+  "material_type": "cloth",
+  "wear_profile": "moderate",
+  "wear_notes": "Sun-faded crimson spine, softly bruised corners, light scratches on gilt border, slightly uneven illustrated page block.",
+  "dims_cm": [
+    13.2,
+    19.6,
+    2.4
+  ],
+  "pages_est": 192,
+  "chapters_est": 12,
+  "gutenberg_id": 11,
+  "pd_status": "Public domain (Tenniel 1865 illustrations PD)",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 1865 Macmillan red cloth bindings.",
+  "variant": "closed",
+  "bookmark": false,
+  "configs": [
+    "A",
+    "F",
+    "H"
+  ]
+}

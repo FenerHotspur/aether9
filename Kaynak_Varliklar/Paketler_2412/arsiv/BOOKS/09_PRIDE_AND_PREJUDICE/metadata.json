@@ -1,0 +1,50 @@
+{
+  "id": "09_PRIDE_AND_PREJUDICE",
+  "num": 9,
+  "code": "A9-HA-009",
+  "title": "Pride and Prejudice",
+  "original_title": "Pride and Prejudice",
+  "author": "Jane Austen",
+  "year": "1813",
+  "original_language": "English",
+  "translation_edition": "Original English (1813)",
+  "publisher": "Thomas Egerton (London, 1813, 3 vols.)",
+  "binding_style": "Regency half-calf over marbled paper boards, gilt spine rules",
+  "typography": "Regency Scotch Roman / transitional serif",
+  "cover_color": [
+    44,
+    66,
+    54
+  ],
+  "accent_color": [
+    196,
+    168,
+    102
+  ],
+  "text_color": [
+    228,
+    208,
+    150
+  ],
+  "material_type": "half_leather",
+  "wear_profile": "moderate",
+  "wear_notes": "Frayed marbled board edges, rubbed green spine leather, delicate yellowing along deckled margins, neat pencil annotation.",
+  "dims_cm": [
+    12.4,
+    19.2,
+    3.9
+  ],
+  "pages_est": 432,
+  "chapters_est": 61,
+  "gutenberg_id": 1342,
+  "pd_status": "Public domain",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 1813 Regency half-calf bindings.",
+  "variant": "closed",
+  "bookmark": true,
+  "configs": [
+    "A",
+    "D",
+    "F",
+    "H"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "15_WAR_AND_PEACE",
+  "num": 15,
+  "code": "A9-HA-015",
+  "title": "War and Peace",
+  "original_title": "Война и мир (Voyna i mir)",
+  "author": "Leo Tolstoy",
+  "year": "1869",
+  "original_language": "Russian",
+  "translation_edition": "Louise & Aylmer Maude (1922/23, PD)",
+  "publisher": "The Russian Messenger / T. Ris (Moscow, 1869)",
+  "binding_style": "Imperial Russian dark green half-morocco over textured boards, heavy spine",
+  "typography": "Cyrillic/Latin 19th-century Didone serif",
+  "cover_color": [
+    38,
+    56,
+    46
+  ],
+  "accent_color": [
+    192,
+    160,
+    88
+  ],
+  "text_color": [
+    222,
+    194,
+    124
+  ],
+  "material_type": "half_leather",
+  "wear_profile": "heavy",
+  "wear_notes": "Massive heavy-volume hinge strain, deeply creased spine, scuffed marbled boards, yellowed uneven edges, dual bookmarks.",
+  "dims_cm": [
+    16.5,
+    24.0,
+    7.2
+  ],
+  "pages_est": 1225,
+  "chapters_est": 365,
+  "gutenberg_id": 2600,
+  "pd_status": "Public domain (Maude translation PD in US)",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 19th-century Russian leather bindings.",
+  "variant": "closed_and_open",
+  "bookmark": true,
+  "configs": [
+    "B",
+    "C",
+    "H"
+  ]
+}

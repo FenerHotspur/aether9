@@ -1,0 +1,49 @@
+{
+  "id": "17_LES_MISERABLES",
+  "num": 17,
+  "code": "A9-HA-017",
+  "title": "Les Misérables",
+  "original_title": "Les Misérables",
+  "author": "Victor Hugo",
+  "year": "1862",
+  "original_language": "French",
+  "translation_edition": "Isabel F. Hapgood (1887, PD)",
+  "publisher": "A. Lacroix, Verboeckhoven & Cie (Brussels) / Pagnerre (Paris, 1862)",
+  "binding_style": "French Second Empire burgundy chagrin leather, blind-ruled compartments",
+  "typography": "French Romantic Didone serif",
+  "cover_color": [
+    84,
+    34,
+    42
+  ],
+  "accent_color": [
+    198,
+    162,
+    88
+  ],
+  "text_color": [
+    224,
+    194,
+    122
+  ],
+  "material_type": "leather",
+  "wear_profile": "heavy",
+  "wear_notes": "Cracked spine leather, frayed corner tips, uneven thick multi-volume compression marks, faded gilt title.",
+  "dims_cm": [
+    16.0,
+    23.5,
+    6.8
+  ],
+  "pages_est": 1463,
+  "chapters_est": 365,
+  "gutenberg_id": 135,
+  "pd_status": "Public domain (Hapgood translation PD)",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 1862 French chagrin leather bindings.",
+  "variant": "closed",
+  "bookmark": true,
+  "configs": [
+    "B",
+    "F",
+    "H"
+  ]
+}

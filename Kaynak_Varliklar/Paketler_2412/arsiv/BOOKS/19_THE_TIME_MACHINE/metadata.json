@@ -1,0 +1,51 @@
+{
+  "id": "19_THE_TIME_MACHINE",
+  "num": 19,
+  "code": "A9-HA-019",
+  "title": "The Time Machine",
+  "original_title": "The Time Machine: An Invention",
+  "author": "H. G. Wells",
+  "year": "1895",
+  "original_language": "English",
+  "translation_edition": "Original English (1895)",
+  "publisher": "William Heinemann (London, 1895)",
+  "binding_style": "Late-Victorian buff-grey buckram cloth with purple-red minimal geometric stamping",
+  "typography": "Fin-de-siècle geometric serif",
+  "cover_color": [
+    136,
+    128,
+    114
+  ],
+  "accent_color": [
+    92,
+    46,
+    72
+  ],
+  "text_color": [
+    72,
+    34,
+    54
+  ],
+  "material_type": "cloth",
+  "wear_profile": "light_moderate",
+  "wear_notes": "Lightly aged buckram weave, gentle spine darkening, minor crease across upper corner, crisp archival inventory tag.",
+  "dims_cm": [
+    12.8,
+    18.6,
+    2.0
+  ],
+  "pages_est": 152,
+  "chapters_est": 16,
+  "gutenberg_id": 35,
+  "pd_status": "Public domain",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 1895 Heinemann cloth editions.",
+  "variant": "closed",
+  "bookmark": true,
+  "configs": [
+    "A",
+    "D",
+    "E",
+    "G",
+    "H"
+  ]
+}

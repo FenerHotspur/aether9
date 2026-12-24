@@ -1,0 +1,50 @@
+{
+  "id": "04_THE_ART_OF_WAR",
+  "num": 4,
+  "code": "A9-HA-004",
+  "title": "The Art of War",
+  "original_title": "孫子兵法 (Sunzi Bingfa)",
+  "author": "Sun Tzu",
+  "year": "c. 5th c. BCE (classic Song woodblock tradition)",
+  "original_language": "Classical Chinese",
+  "translation_edition": "Lionel Giles (1910, PD)",
+  "publisher": "Historical Chinese woodblock / sewn-binding archival edition",
+  "binding_style": "Traditional indigo-dyed silk thread-sewn wrapper (Xianzhuang) housed in archival board case",
+  "typography": "Classical Chinese seal/regular script with English archival spine label",
+  "cover_color": [
+    34,
+    48,
+    72
+  ],
+  "accent_color": [
+    212,
+    198,
+    168
+  ],
+  "text_color": [
+    228,
+    218,
+    194
+  ],
+  "material_type": "cloth",
+  "wear_profile": "moderate_heavy",
+  "wear_notes": "Frayed indigo silk spine edge, subtle creasing along sewn tabs, yellowed bamboo/xuan paper texture, faded vermilion seal stamp.",
+  "dims_cm": [
+    15.8,
+    24.5,
+    2.2
+  ],
+  "pages_est": 180,
+  "chapters_est": 13,
+  "gutenberg_id": 132,
+  "pd_status": "Public domain (Giles 1910 translation PD)",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by traditional East Asian thread-sewn bindings.",
+  "variant": "closed",
+  "bookmark": false,
+  "configs": [
+    "B",
+    "C",
+    "G",
+    "H"
+  ]
+}

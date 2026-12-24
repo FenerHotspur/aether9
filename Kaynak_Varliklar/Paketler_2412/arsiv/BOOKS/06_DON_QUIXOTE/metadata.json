@@ -1,0 +1,49 @@
+{
+  "id": "06_DON_QUIXOTE",
+  "num": 6,
+  "code": "A9-HA-006",
+  "title": "Don Quixote",
+  "original_title": "El ingenioso hidalgo Don Quixote de la Mancha",
+  "author": "Miguel de Cervantes",
+  "year": "1605 (Part I) / 1615 (Part II)",
+  "original_language": "Spanish",
+  "translation_edition": "John Ormsby (1885, PD)",
+  "publisher": "Juan de la Cuesta (Madrid, 1605)",
+  "binding_style": "Spanish mottled sheep leather, blind-ruled panels, marbled endpapers",
+  "typography": "17th-century Spanish Baroque serif",
+  "cover_color": [
+    96,
+    62,
+    36
+  ],
+  "accent_color": [
+    182,
+    146,
+    78
+  ],
+  "text_color": [
+    212,
+    180,
+    110
+  ],
+  "material_type": "leather",
+  "wear_profile": "heavy",
+  "wear_notes": "Cracked front hinge, peeled surface leather patches, heavily foxed thick rag paper, skewed text block.",
+  "dims_cm": [
+    15.5,
+    21.8,
+    5.6
+  ],
+  "pages_est": 640,
+  "chapters_est": 126,
+  "gutenberg_id": 996,
+  "pd_status": "Public domain (Ormsby translation PD)",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 17th-century Madrid leather bindings.",
+  "variant": "closed",
+  "bookmark": false,
+  "configs": [
+    "B",
+    "F",
+    "H"
+  ]
+}

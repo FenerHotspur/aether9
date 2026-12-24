@@ -1,0 +1,49 @@
+{
+  "id": "08_GULLIVERS_TRAVELS",
+  "num": 8,
+  "code": "A9-HA-008",
+  "title": "Gulliver's Travels",
+  "original_title": "Travels into Several Remote Nations of the World",
+  "author": "Jonathan Swift",
+  "year": "1726",
+  "original_language": "English",
+  "translation_edition": "Original English (1726/1735)",
+  "publisher": "Benjamin Motte (London, 1726)",
+  "binding_style": "Paneled Georgian calfskin, five raised bands, gilt spine rules",
+  "typography": "Caslon-era Georgian serif",
+  "cover_color": [
+    86,
+    56,
+    34
+  ],
+  "accent_color": [
+    190,
+    154,
+    80
+  ],
+  "text_color": [
+    218,
+    188,
+    118
+  ],
+  "material_type": "leather",
+  "wear_profile": "moderate",
+  "wear_notes": "Cracked gilt spine compartments, minor rubbing on raised bands, antique engraved map fold-out crease hints.",
+  "dims_cm": [
+    13.6,
+    20.5,
+    3.8
+  ],
+  "pages_est": 340,
+  "chapters_est": 39,
+  "gutenberg_id": 829,
+  "pd_status": "Public domain",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 1726 London paneled-calf bindings.",
+  "variant": "closed",
+  "bookmark": false,
+  "configs": [
+    "B",
+    "F",
+    "H"
+  ]
+}

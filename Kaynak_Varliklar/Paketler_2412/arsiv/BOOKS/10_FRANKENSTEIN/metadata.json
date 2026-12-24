@@ -1,0 +1,50 @@
+{
+  "id": "10_FRANKENSTEIN",
+  "num": 10,
+  "code": "A9-HA-010",
+  "title": "Frankenstein",
+  "original_title": "Frankenstein; or, The Modern Prometheus",
+  "author": "Mary Shelley",
+  "year": "1818",
+  "original_language": "English",
+  "translation_edition": "Original English (1818/1831)",
+  "publisher": "Lackington, Hughes, Harding, Mavor & Jones (London, 1818)",
+  "binding_style": "Regency drab paper boards with tan spine label, edge-worn archival rebind",
+  "typography": "Romantic-era transitional serif",
+  "cover_color": [
+    56,
+    58,
+    52
+  ],
+  "accent_color": [
+    168,
+    148,
+    112
+  ],
+  "text_color": [
+    212,
+    198,
+    168
+  ],
+  "material_type": "cloth",
+  "wear_profile": "heavy",
+  "wear_notes": "Peeling paper-board edge, damp discoloration, chipped spine label, darkened spine hinge, slightly bent upper cover.",
+  "dims_cm": [
+    12.8,
+    19.6,
+    3.0
+  ],
+  "pages_est": 280,
+  "chapters_est": 28,
+  "gutenberg_id": 84,
+  "pd_status": "Public domain",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 1818 London publisher boards.",
+  "variant": "closed_and_open",
+  "bookmark": true,
+  "configs": [
+    "A",
+    "E",
+    "G",
+    "H"
+  ]
+}

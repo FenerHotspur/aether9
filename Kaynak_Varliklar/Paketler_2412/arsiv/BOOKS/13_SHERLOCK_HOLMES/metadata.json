@@ -1,0 +1,50 @@
+{
+  "id": "13_SHERLOCK_HOLMES",
+  "num": 13,
+  "code": "A9-HA-013",
+  "title": "The Adventures of Sherlock Holmes",
+  "original_title": "The Adventures of Sherlock Holmes",
+  "author": "Arthur Conan Doyle",
+  "year": "1892",
+  "original_language": "English",
+  "translation_edition": "Original English (1892)",
+  "publisher": "George Newnes Ltd. (London, 1892)",
+  "binding_style": "Late-Victorian beveled pale-blue/slate pictorial cloth with black & gilt stamping",
+  "typography": "Late-Victorian ornamental serif",
+  "cover_color": [
+    68,
+    92,
+    114
+  ],
+  "accent_color": [
+    212,
+    184,
+    106
+  ],
+  "text_color": [
+    232,
+    212,
+    152
+  ],
+  "material_type": "cloth",
+  "wear_profile": "moderate",
+  "wear_notes": "Darkened spine edges, minor cloth bubbling, light scuffing along lower edge, faint London library ex-libris bookplate.",
+  "dims_cm": [
+    16.0,
+    23.8,
+    3.2
+  ],
+  "pages_est": 307,
+  "chapters_est": 12,
+  "gutenberg_id": 1661,
+  "pd_status": "Public domain",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 1892 George Newnes cloth bindings.",
+  "variant": "closed",
+  "bookmark": true,
+  "configs": [
+    "A",
+    "D",
+    "F",
+    "H"
+  ]
+}

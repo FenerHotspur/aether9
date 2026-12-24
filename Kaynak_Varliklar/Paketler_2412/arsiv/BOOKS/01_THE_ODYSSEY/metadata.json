@@ -1,0 +1,49 @@
+{
+  "id": "01_THE_ODYSSEY",
+  "num": 1,
+  "code": "A9-HA-001",
+  "title": "The Odyssey",
+  "original_title": "Ὀδύσσεια (Odysseia)",
+  "author": "Homer",
+  "year": "c. 8th–7th c. BCE (first printed 1488)",
+  "original_language": "Ancient Greek",
+  "translation_edition": "Samuel Butler (1900, PD)",
+  "publisher": "Demetrius Chalcondyles / Bartolommeo di Libri (Florence, 1488 editio princeps)",
+  "binding_style": "Renaissance blind-tooled calfskin over wooden boards, raised spine cords",
+  "typography": "Greek minuscule / classical humanist serif",
+  "cover_color": [
+    72,
+    46,
+    30
+  ],
+  "accent_color": [
+    188,
+    152,
+    82
+  ],
+  "text_color": [
+    214,
+    184,
+    114
+  ],
+  "material_type": "leather",
+  "wear_profile": "heavy",
+  "wear_notes": "Worn wooden board corners, cracked spine hinges, tarnished blind-tooled border, deckle-edged foxed rag paper, faint Greek marginalia.",
+  "dims_cm": [
+    19.5,
+    28.0,
+    5.2
+  ],
+  "pages_est": 480,
+  "chapters_est": 24,
+  "gutenberg_id": 1727,
+  "pd_status": "Public domain (US/EU/global; Butler translation PD)",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by late-15th-century Florentine calfskin bindings.",
+  "variant": "closed_and_open",
+  "bookmark": true,
+  "configs": [
+    "B",
+    "G",
+    "H"
+  ]
+}

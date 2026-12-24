@@ -1,0 +1,49 @@
+{
+  "id": "07_ROBINSON_CRUSOE",
+  "num": 7,
+  "code": "A9-HA-007",
+  "title": "Robinson Crusoe",
+  "original_title": "The Life and Strange Surprizing Adventures of Robinson Crusoe",
+  "author": "Daniel Defoe",
+  "year": "1719",
+  "original_language": "English",
+  "translation_edition": "Original English (1719)",
+  "publisher": "William Taylor (London, 25 April 1719)",
+  "binding_style": "18th-century speckled English calfskin, red morocco spine label",
+  "typography": "Early Georgian old-style serif (long-s historical reference)",
+  "cover_color": [
+    112,
+    78,
+    46
+  ],
+  "accent_color": [
+    146,
+    46,
+    36
+  ],
+  "text_color": [
+    222,
+    198,
+    134
+  ],
+  "material_type": "leather",
+  "wear_profile": "moderate_heavy",
+  "wear_notes": "Speckled acid-washed leather wear, salt-water tide mark on lower fore-edge, rounded battered corners, brittle endpaper crease.",
+  "dims_cm": [
+    13.2,
+    20.2,
+    3.6
+  ],
+  "pages_est": 364,
+  "chapters_est": 20,
+  "gutenberg_id": 521,
+  "pd_status": "Public domain",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 1719 London speckled-calf octavo bindings.",
+  "variant": "closed",
+  "bookmark": true,
+  "configs": [
+    "A",
+    "F",
+    "H"
+  ]
+}

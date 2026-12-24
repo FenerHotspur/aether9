@@ -1,0 +1,50 @@
+{
+  "id": "03_MEDITATIONS",
+  "num": 3,
+  "code": "A9-HA-003",
+  "title": "Meditations",
+  "original_title": "Τὰ εἰς ἑαυτόν (Ta eis heauton)",
+  "author": "Marcus Aurelius",
+  "year": "c. 161–180 CE (first printed 1559)",
+  "original_language": "Koine Greek",
+  "translation_edition": "George Long (1862, PD)",
+  "publisher": "Andreas Gessner (Zurich, 1559 editio princeps)",
+  "binding_style": "Vellum-toned limp leather with folded fore-edge flap, hand-sewn spine",
+  "typography": "16th-century Swiss humanist serif",
+  "cover_color": [
+    158,
+    142,
+    112
+  ],
+  "accent_color": [
+    108,
+    84,
+    54
+  ],
+  "text_color": [
+    68,
+    52,
+    34
+  ],
+  "material_type": "vellum",
+  "wear_profile": "moderate",
+  "wear_notes": "Slightly warped vellum covers, thumb-darkened fore-edge, handwritten ownership inscription inside front board, warm patina.",
+  "dims_cm": [
+    12.5,
+    18.8,
+    2.8
+  ],
+  "pages_est": 260,
+  "chapters_est": 12,
+  "gutenberg_id": 2680,
+  "pd_status": "Public domain (Long translation PD)",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 16th-century Zurich vellum bindings.",
+  "variant": "closed_and_open",
+  "bookmark": true,
+  "configs": [
+    "A",
+    "C",
+    "D",
+    "H"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "14_DRACULA",
+  "num": 14,
+  "code": "A9-HA-014",
+  "title": "Dracula",
+  "original_title": "Dracula",
+  "author": "Bram Stoker",
+  "year": "1897",
+  "original_language": "English",
+  "translation_edition": "Original English (1897)",
+  "publisher": "Archibald Constable and Company (London, 1897)",
+  "binding_style": "Yellow ochre cloth with bold crimson lettering",
+  "typography": "Late-19th-century heavy serif",
+  "cover_color": [
+    184,
+    150,
+    62
+  ],
+  "accent_color": [
+    128,
+    28,
+    24
+  ],
+  "text_color": [
+    118,
+    24,
+    22
+  ],
+  "material_type": "cloth",
+  "wear_profile": "moderate_heavy",
+  "wear_notes": "Soiled ochre spine cloth, frayed upper corners, faded crimson lettering, dust settled inside top page edge.",
+  "dims_cm": [
+    13.5,
+    20.0,
+    3.6
+  ],
+  "pages_est": 390,
+  "chapters_est": 27,
+  "gutenberg_id": 345,
+  "pd_status": "Public domain",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 1897 Archibald Constable yellow cloth.",
+  "variant": "closed",
+  "bookmark": false,
+  "configs": [
+    "A",
+    "F",
+    "H"
+  ]
+}

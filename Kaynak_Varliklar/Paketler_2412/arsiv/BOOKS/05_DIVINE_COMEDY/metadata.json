@@ -1,0 +1,50 @@
+{
+  "id": "05_DIVINE_COMEDY",
+  "num": 5,
+  "code": "A9-HA-005",
+  "title": "The Divine Comedy",
+  "original_title": "Divina Commedia",
+  "author": "Dante Alighieri",
+  "year": "1320 (first printed 1472)",
+  "original_language": "Italian (Tuscan)",
+  "translation_edition": "Henry Wadsworth Longfellow (1867, PD)",
+  "publisher": "Johann Numeister & Evangelista Angelini (Foligno, 1472)",
+  "binding_style": "Florentine crimson goatskin with gilt corner fleurons and raised bands",
+  "typography": "Renaissance Roman / Gothic transitional serif",
+  "cover_color": [
+    106,
+    36,
+    34
+  ],
+  "accent_color": [
+    198,
+    160,
+    82
+  ],
+  "text_color": [
+    224,
+    192,
+    114
+  ],
+  "material_type": "leather",
+  "wear_profile": "heavy",
+  "wear_notes": "Torn leather at upper spine cap, scuffed crimson grain, faded gilt tooling, damp water stain along lower back edge.",
+  "dims_cm": [
+    18.5,
+    26.8,
+    5.8
+  ],
+  "pages_est": 580,
+  "chapters_est": 100,
+  "gutenberg_id": 8800,
+  "pd_status": "Public domain (Longfellow translation PD)",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by early Renaissance Italian leather bindings.",
+  "variant": "closed_and_open",
+  "bookmark": true,
+  "configs": [
+    "B",
+    "D",
+    "F",
+    "H"
+  ]
+}

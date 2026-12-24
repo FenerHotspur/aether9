@@ -1,0 +1,49 @@
+{
+  "id": "16_CRIME_AND_PUNISHMENT",
+  "num": 16,
+  "code": "A9-HA-016",
+  "title": "Crime and Punishment",
+  "original_title": "Преступление и наказание",
+  "author": "Fyodor Dostoevsky",
+  "year": "1866",
+  "original_language": "Russian",
+  "translation_edition": "Constance Garnett (1914, PD)",
+  "publisher": "The Russian Messenger / A. Bazunov (St. Petersburg, 1866)",
+  "binding_style": "19th-century muted plum-brown cloth with blind-stamped floral corners",
+  "typography": "19th-century Russian academic serif",
+  "cover_color": [
+    68,
+    46,
+    52
+  ],
+  "accent_color": [
+    176,
+    148,
+    96
+  ],
+  "text_color": [
+    212,
+    188,
+    134
+  ],
+  "material_type": "cloth",
+  "wear_profile": "moderate_heavy",
+  "wear_notes": "Split upper inner hinge, worn lower board edge, faint tea/water ring near fore-edge, handwritten year note.",
+  "dims_cm": [
+    14.2,
+    21.5,
+    4.8
+  ],
+  "pages_est": 527,
+  "chapters_est": 41,
+  "gutenberg_id": 2554,
+  "pd_status": "Public domain (Garnett translation PD)",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 1866 St. Petersburg cloth bindings.",
+  "variant": "closed",
+  "bookmark": true,
+  "configs": [
+    "B",
+    "E",
+    "H"
+  ]
+}

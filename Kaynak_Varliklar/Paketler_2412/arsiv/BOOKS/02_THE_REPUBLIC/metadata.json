@@ -1,0 +1,50 @@
+{
+  "id": "02_THE_REPUBLIC",
+  "num": 2,
+  "code": "A9-HA-002",
+  "title": "The Republic",
+  "original_title": "Πολιτεία (Politeia)",
+  "author": "Plato",
+  "year": "c. 375 BCE (first printed Greek 1513)",
+  "original_language": "Ancient Greek",
+  "translation_edition": "Benjamin Jowett (1894, PD)",
+  "publisher": "Aldine Press (Venice, 1513 complete works)",
+  "binding_style": "Aldine-style dark morocco leather with restrained gilt fillet frame",
+  "typography": "Aldine serif & classical Greek",
+  "cover_color": [
+    52,
+    34,
+    34
+  ],
+  "accent_color": [
+    196,
+    160,
+    88
+  ],
+  "text_color": [
+    218,
+    190,
+    122
+  ],
+  "material_type": "leather",
+  "wear_profile": "moderate_heavy",
+  "wear_notes": "Dry rubbed spine leather, faded gilt center medallion, uneven rag paper block, small corner tear on rear board, faded library stamp.",
+  "dims_cm": [
+    16.8,
+    25.0,
+    4.6
+  ],
+  "pages_est": 420,
+  "chapters_est": 10,
+  "gutenberg_id": 1497,
+  "pd_status": "Public domain (Jowett translation PD)",
+  "reconstruction_note": "Original historically accurate reconstruction inspired by 16th-century Venetian Aldine bindings.",
+  "variant": "closed_and_open",
+  "bookmark": true,
+  "configs": [
+    "B",
+    "C",
+    "E",
+    "H"
+  ]
+}

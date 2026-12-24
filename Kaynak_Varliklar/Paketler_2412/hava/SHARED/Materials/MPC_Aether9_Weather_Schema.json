@@ -1,0 +1,130 @@
+{
+  "asset_name": "MPC_Aether9_Weather",
+  "ue_version": "5.4+",
+  "scalar_parameters": {
+    "WeatherIntensity": 0.0,
+    "ParticleDensity": 0.0,
+    "WindSpeed_mps": 0.0,
+    "Visibility_m": 25000.0,
+    "CloudCoverage": 0.35,
+    "RainIntensity": 0.0,
+    "SnowIntensity": 0.0,
+    "DustConcentration": 0.0,
+    "LightningFrequency_per_min": 0.0,
+    "FogDensity": 0.002,
+    "SurfaceAccumulation": 0.0,
+    "SolarPanelDustAttenuation": 0.0
+  },
+  "vector_parameters": {
+    "WindDirection_WS": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "AtmosphericTint_Linear": [
+      0.52,
+      0.68,
+      0.92,
+      1.0
+    ],
+    "SunScatteringHalo_Linear": [
+      1.0,
+      0.96,
+      0.9,
+      1.0
+    ]
+  },
+  "planetary_presets": {
+    "EARTH_Supercell_Storm": {
+      "WeatherIntensity": 0.92,
+      "ParticleDensity": 0.95,
+      "WindSpeed_mps": 28.0,
+      "Visibility_m": 800.0,
+      "CloudCoverage": 0.96,
+      "RainIntensity": 0.95,
+      "SnowIntensity": 0.0,
+      "DustConcentration": 0.0,
+      "LightningFrequency_per_min": 14.0,
+      "FogDensity": 0.045,
+      "SurfaceAccumulation": 0.85,
+      "AtmosphericTint_Linear": [
+        0.16,
+        0.2,
+        0.24,
+        1.0
+      ]
+    },
+    "EARTH_Polar_Blizzard": {
+      "WeatherIntensity": 0.9,
+      "ParticleDensity": 0.92,
+      "WindSpeed_mps": 24.0,
+      "Visibility_m": 320.0,
+      "CloudCoverage": 1.0,
+      "RainIntensity": 0.0,
+      "SnowIntensity": 0.95,
+      "DustConcentration": 0.0,
+      "LightningFrequency_per_min": 0.0,
+      "FogDensity": 0.065,
+      "SurfaceAccumulation": 0.9,
+      "AtmosphericTint_Linear": [
+        0.42,
+        0.5,
+        0.6,
+        1.0
+      ]
+    },
+    "MARS_Regional_Dust_Storm": {
+      "WeatherIntensity": 0.88,
+      "ParticleDensity": 0.85,
+      "WindSpeed_mps": 22.0,
+      "Visibility_m": 150.0,
+      "CloudCoverage": 0.1,
+      "RainIntensity": 0.0,
+      "SnowIntensity": 0.0,
+      "DustConcentration": 0.92,
+      "LightningFrequency_per_min": 0.0,
+      "FogDensity": 0.08,
+      "SurfaceAccumulation": 0.72,
+      "SolarPanelDustAttenuation": 0.65,
+      "AtmosphericTint_Linear": [
+        0.68,
+        0.36,
+        0.2,
+        1.0
+      ],
+      "SunScatteringHalo_Linear": [
+        0.48,
+        0.68,
+        0.95,
+        1.0
+      ]
+    },
+    "MOON_Vacuum_Nominal": {
+      "WeatherIntensity": 0.0,
+      "ParticleDensity": 0.0,
+      "WindSpeed_mps": 0.0,
+      "Visibility_m": 100000.0,
+      "CloudCoverage": 0.0,
+      "RainIntensity": 0.0,
+      "SnowIntensity": 0.0,
+      "DustConcentration": 0.0,
+      "LightningFrequency_per_min": 0.0,
+      "FogDensity": 0.0,
+      "SurfaceAccumulation": 0.15,
+      "SolarPanelDustAttenuation": 0.08,
+      "AtmosphericTint_Linear": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "SunScatteringHalo_Linear": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}
