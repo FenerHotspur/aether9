@@ -282,6 +282,8 @@ A9ShipTalk::FPick A9ShipTalk::Choose(const FA9ShipLife& L, const TArray<FPerson>
 	return Best;
 }
 
+void A9ShipTalk::Warm(FA9ShipLife& L, int32 Person, float By) { AddBond(L, -1, Person, By); }
+
 void A9ShipTalk::Remember(FA9ShipLife& L, const FPick& P, float Day, uint8 Choice)
 {
 	if (!P.Scene) { return; }
@@ -345,7 +347,7 @@ bool A9ShipTalk::SelfTest(FString& Out)
 		Lines += S.Lines.Num();
 		int32 In[3] = { 0, 0, 0 };
 		for (const FLine& L : S.Lines) { ++In[FMath::Min<int32>(L.Branch, 2)]; }
-		const bool bFine = In[0] >= 2 && (S.HasChoice() ? In[1] > 0 && In[2] > 0 && !S.Option[1][2].IsEmpty() : In[1] + In[2] == 0) && (S.After.IsEmpty() || Names.Contains(S.After));
+		const bool bFine = In[0] >= (S.Place == TEXT("toss") ? 1 : 2) && (S.HasChoice() ? In[1] > 0 && In[2] > 0 && !S.Option[1][2].IsEmpty() : In[1] + In[2] == 0) && (S.After.IsEmpty() || Names.Contains(S.After));
 		if (!bFine) { Bad += TEXT(" ") + S.Id; bOk = false; }
 	}
 	if (Names.Num() != All.Num()) { bOk = false; Bad += TEXT(" cift-ad"); }
@@ -514,6 +516,23 @@ void UA9ShipTalkSubsystem::Call(const FString& Id)
 	if (!Seats(*S, A9ShipTalk::Life(), Crew, nullptr, R, P.Cast)) { UE_LOG(LogA9Ship, Display, TEXT("[A9] SOHBET: %s icin kadro eksik"), *Id); Gap = 30.f; return; }
 	Begin(P);
 	Scene = TEXT("any");
+}
+
+bool UA9ShipTalkSubsystem::CallAs(const FString& Id, int32 Person)
+{
+	const A9ShipTalk::FScene* S = A9ShipTalk::Library().FindByPredicate([&Id](const A9ShipTalk::FScene& X) { return X.Id == Id; });
+	if (!S || Where.IsEmpty() || bWaiting) { return false; }
+	Hush();
+	Queue.Reset();
+	Crew = A9ShipTalk::Aboard();
+	if (!Crew.ContainsByPredicate([Person](const A9ShipTalk::FPerson& X) { return X.Id == Person; })) { return false; }
+	A9ShipTalk::FPick P;
+	P.Scene = S;
+	P.Key = S->Id;
+	P.Cast = { Person };
+	Begin(P);
+	Scene = TEXT("any");
+	return true;
 }
 
 void UA9ShipTalkSubsystem::Prepare()

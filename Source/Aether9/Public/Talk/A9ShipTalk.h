@@ -38,6 +38,8 @@ namespace A9ShipTalk
 	AETHER9_API FPick Choose(const FA9ShipLife& Life, const TArray<FPerson>& Crew, const FString& Place, float Day, int32 Seed);
 	/** Konuşma bitti: hafıza ve ilişki. Choice: 0 oyuncu susmuş. */
 	AETHER9_API void Remember(FA9ShipLife& Life, const FPick& P, float Day, uint8 Choice);
+	/** Oyuncuyla arası: şaka ısıtır, inat soğutur. */
+	AETHER9_API void Warm(FA9ShipLife& Life, int32 Person, float By);
 	AETHER9_API float Bond(const FA9ShipLife& Life, int32 A, int32 B);     // -1 oyuncu
 	AETHER9_API FString Fill(const FString& Text, const FPick& P, const TArray<FPerson>& Crew, int32 Language);
 	AETHER9_API FA9ShipLife& Life();
@@ -64,6 +66,8 @@ public:
 	void Answer(int32 InChoice);
 	/** Olay konuşması: süren sohbeti keser (yer "alarm", ship_3.txt). Kadro eksikse sessiz kalır. */
 	void Call(const FString& Id);
+	/** Tek kişinin sözü (yer "toss"): A rolünü bu kişi söyler. Oyuncudan yanıt beklenirken araya girmez. */
+	bool CallAs(const FString& Id, int32 Person);
 	void SetAlarm(bool bOn) { bAlarm = bOn; }
 	bool IsTalking() const { return Now.Scene != nullptr; }
 	/** Şu an konuşan (A9ShipTalk::FPerson::Id) ya da -1; ağız: açıklık ve yayılma, 0-1 (sesin kendisinden). */

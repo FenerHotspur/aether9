@@ -43,7 +43,7 @@ int32 AA9ItvOrbit::AimLoose() const
 	for (int32 k = 0; k < Loose.Num(); ++k)
 	{
 		const FVector To = Loose[k].P - HeadP;
-		if (k == 9 || Loose[k].Size <= 0.0 || To.Size() > 100.0) { continue; }           // teyp masaya vidalıdır
+		if (k == 9 || Loose[k].Holder >= 0 || Loose[k].Size <= 0.0 || To.Size() > 100.0) { continue; }           // teyp masaya vidalıdır
 		const double D = FVector::DotProduct(To.GetSafeNormal(), Look);
 		if (D > Top) { Top = D; Best = k; }
 	}
@@ -70,6 +70,7 @@ void AA9ItvOrbit::DropLoose()
 	L.V = L.V.GetClampedToMaxSize(320.0);
 	// Momentum korunur: atılan eşya atanı geri iter (çok az).
 	HeadV -= (L.V - HeadV) * (Kinds[L.Kind].Kg / Body);
+	L.Thrown = L.V.Size() > 35.0 ? 6.f : 0.f;      // gerçekten atıldı mı, yoksa bırakıldı mı
 	LooseHeld = -1;
 }
 
@@ -129,6 +130,7 @@ void AA9ItvOrbit::TickLoose(float Dt)
 			continue;
 		}
 		if (L.Size <= 0.0) { continue; }
+		if (L.Holder >= 0) { continue; }      // mürettebatın elinde: TickToss taşır
 		if (k == LooseHeld)
 		{
 			const FQuat Look = FRotator(Pitch, Yaw, 0.f).Quaternion();
@@ -198,7 +200,7 @@ int32 AA9ItvOrbit::NearFood() const
 	for (int32 k = 0; k < FMath::Min(8, Loose.Num()); ++k)
 	{
 		const FVector To = Loose[k].P - HeadP;
-		if (Loose[k].Size <= 0.0 || To.Size() > 92.0) { continue; }
+		if (Loose[k].Size <= 0.0 || Loose[k].Holder >= 0 || To.Size() > 92.0) { continue; }
 		const double D = FVector::DotProduct(To.GetSafeNormal(), Look);
 		if (D > Top) { Top = D; Best = k; }
 	}

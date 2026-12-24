@@ -1,0 +1,50 @@
+; Gemi sohbetleri 4: mürettebata atılan eşya. Yer "toss" kendi kendine seçilmez; A9ItvToss atışın gerçek sonucuna göre çağırır.
+; Son harf meslek: e mühendis ve sistemci, c komutan ve pilot, d doktor ve bilimci.
+@toss_catch_e|toss|play|-|0
+A|Straight line, no drop. I could get used to this.|Lige linje, intet fald. Det kunne jeg vænne mig til.|Dümdüz geliyor, hiç düşmüyor. Buna alışırım.
+@toss_catch_c|toss|play|-|0
+A|Got it. Your release was late.|Den har jeg. Du slap for sent.|Tuttum. Geç bıraktın.
+@toss_catch_d|toss|play|-|0
+A|Reflexes fine. Mine, I mean. Here.|Reflekserne er fine. Mine, altså. Her.|Refleksler yerinde. Benimkiler yani. Al.
+@toss_food_e|toss|play|-|0
+A|If this one is chicken, it is not coming back.|Hvis det er kylling, får du den ikke igen.|Bu tavuksa geri gelmez, ona göre.
+@toss_food_c|toss|play|-|0
+A|Room service. At last.|Roomservice. Endelig.|Oda servisi. Nihayet.
+@toss_food_d|toss|play|-|0
+A|Food is for eating. Good throw, though.|Mad er til at spise. Men et godt kast.|Yemek yenir, atılmaz. Ama güzel attın.
+@toss_hit_e|toss|play|-|0
+A|Hey! I am holding a screw the size of a crumb here.|Hey! Jeg står med en skrue på størrelse med en krumme.|Hey! Elimde kırıntı kadar vida var benim.
+@toss_hit_c|toss|play|-|0
+A|Call it before you throw it.|Sig til, før du kaster.|Atmadan önce seslen.
+@toss_hit_d|toss|play|-|0
+A|Oh! You scared me. Was that on purpose?|Åh! Du forskrækkede mig. Var det med vilje?|Ay! Korkuttun beni. Bilerek mi yaptın?
+@toss_head_e|toss|play|-|0
+A|Ow. That was my head. I use that one.|Av. Det var mit hoved. Det bruger jeg.|Ah. O kafamdı. Kullanıyorum onu.
+@toss_head_c|toss|play|-|0
+A|In the head. Really.|I hovedet. Seriøst.|Kafama. Ciddi misin.
+@toss_head_d|toss|play|-|0
+A|Not the head. I would have to write a report about myself.|Ikke hovedet. Så skal jeg skrive rapport om mig selv.|Kafaya olmaz. Kendime rapor yazmak zorunda kalırım.
+@toss_stop_e|toss|play|-|0
+A|All right, it was funny. It has stopped being funny.|Okay, det var sjovt. Det er det ikke længere.|Tamam, komikti. Artık değil.
+@toss_stop_c|toss|play|-|0
+A|That is enough. Go and find something to do.|Så er det nok. Find dig noget at lave.|Yeter bu kadar. Git kendine bir iş bul.
+@toss_stop_d|toss|play|-|0
+A|You are bored. I understand. Please, stop.|Du keder dig. Det forstår jeg. Men hold op, tak.|Sıkıldın, anlıyorum. Ama lütfen dur artık.
+@toss_keep_e|toss|play|-|0
+A|Mine now. You get it back when I am done here.|Den er min nu. Du får den, når jeg er færdig her.|Artık benim. İşim bitince geri alırsın.
+@toss_keep_c|toss|play|-|0
+A|I am keeping this for a while. Captain's orders.|Den beholder jeg lidt. Kaptajnens ordre.|Bu bir süre bende kalıyor. Kaptan emri.
+@toss_keep_d|toss|play|-|0
+A|I will hold on to this. For your own good, and mine.|Den passer jeg på. For din skyld, og for min.|Bunu ben tutuyorum. Senin iyiliğin için, benimki için de.
+@toss_tool_e|toss|serious|-|0
+A|Not that! It weighs nothing up here, but it still hits like it does at home.|Ikke den! Den vejer intet heroppe, men den rammer som derhjemme.|Onu atma! Burada ağırlığı yok ama evdeki gibi vurur.
+@toss_tool_c|toss|serious|-|0
+A|Never throw hard gear in my ship. An eye or a window, and we are all in trouble.|Kast aldrig hårdt grej i mit skib. Et øje eller et vindue, og vi har alle et problem.|Bu gemide sert malzeme atılmaz. Bir göz ya da bir pencere gider, hepimizin başı yanar.
+@toss_tool_d|toss|serious|-|0
+A|No. The nearest hospital is a planet away. Hand it to me next time.|Nej. Det nærmeste hospital er en planet væk. Ræk mig den næste gang.|Hayır. En yakın hastane bir gezegen ötede. Bir dahakine elime ver.
+@toss_alarm_e|toss|work|-|0
+A|Not now! Give me light here instead.|Ikke nu! Giv mig hellere lys her.|Şimdi değil! Onun yerine buraya ışık tut.
+@toss_alarm_c|toss|work|-|0
+A|Not now!|Ikke nu!|Şimdi sırası değil!
+@toss_alarm_d|toss|work|-|0
+A|Later! Look at the rack!|Senere! Se på racket!|Sonra! Rafa bak!

@@ -734,7 +734,7 @@ void AA9ItvOrbit::Tick(float DeltaSeconds)
 		Eye->GetCameraComponent()->SetFieldOfView(bInside || (bTarget && bJoining) ? 74.f : 58.f);
 	}
 	Sky();
-	if (bInside && !Gym.IsValid()) { Bodies(Dt); TickFire(Dt); TickLoose(Dt); }
+	if (bInside && !Gym.IsValid()) { Bodies(Dt); TickFire(Dt); TickLoose(Dt); TickToss(Dt); }
 	NoteLeft -= Dt;
 	if (Note)
 	{
@@ -783,6 +783,8 @@ FString AA9ItvOrbit::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("pilot")) { bPilot = !bPilot; }
 	else if (A == TEXT("hedef")) { bTarget = F(1) > 0.5; NoteLeft = 0.f; }
 	const FA9ItvRecord& R = A9LunarMemory::Get().Base.Itv;
+	if (bInside && A == TEXT("at")) { TestToss(static_cast<int32>(F(1)), static_cast<int32>(F(2)), Args.Num() > 3 ? F(3) : 120.0); return TossText(); }
+	if (bInside && A == TEXT("atis")) { return TossText(); }
 	if (bInside && A == TEXT("hayat")) { return LifeText(); }
 	if (bInside && A == TEXT("ver")) { TestDeed(static_cast<int32>(F(1)), Args.IsValidIndex(2) ? Args[2] : FString(), F(3) > 0.5); return LifeText(); }
 	if (bInside && A == TEXT("ekip")) { FString Q; for (const AA9CrewBody* B : People) { if (B) { Q += B->Report() + TEXT(" | "); } } return Q; }

@@ -753,6 +753,7 @@ namespace
 						X.Check(TEXT("arastirma: agac, 1960 kapali, eski kayit acik, onay, deneme kusuru, ucus"), bTechOk, TechText);
 						FString LabText; const bool bLabOk = A9Lab::SelfTest(LabText);
 						X.Check(TEXT("laboratuvar: birimler, sureler, oksijen, dusme"), bLabOk, LabText);
+						FString TossWords; const bool bTossOk = AA9ItvOrbit::TossTest(TossWords); X.Check(TEXT("atilan esya: karar ve sozler"), bTossOk, TossWords);
 						FString LifeText; const bool bLifeOk = AA9ItvOrbit::LifeTest(LifeText);
 						X.Check(TEXT("gemi ekibi: nobet, ogun, uyku, meslek isleri"), bLifeOk, LifeText);
 						FString HomeText; const bool bHomeOk = AA9BaseSite::HomeCheck(HomeText);

@@ -62,8 +62,28 @@ private:
 		TMap<int32, double> Last;
 		float Left = 0.f, Since = 0.f, Stuck = 0.f, Beat = 0.f, Owed = 0.f, Hush = 0.f, Met = 0.f, Miss = 0.f;
 		bool bThere = true, bLeapt = true;
+		// ---- atılan eşya (A9ItvToss.cpp)
+		int32 Item = -1, Side = 0, Tosses = 0;      // elindeki eşya, tutan el, son zamanda kaç kez atıldığı
+		float HoldFor = 0.f, Flinch = 0.f, Duck = 0.f, Calm = 0.f, Pass = 0.f;
+		FVector Reach = FVector::ZeroVector, From = FVector::ZeroVector;
+		bool bReach = false, bCross = false, bHead = false;
 	};
 	TArray<FMind> Minds;
+	/** Eşya ile mürettebat: gören yakalar ve geri yollar, görmeyen irkilir, sert aletten çekilir. Sonuç zar değil, hız, yön ve bakıştır. */
+	void TickToss(float Dt);
+	void TossAct(int32 K, struct FA9BodyAct& Act, FVector& LookTo) const;
+	void TossSay(int32 K, const TCHAR* Kind);
+	FVector HeadOfMind(int32 K) const { return Minds[K].P + Minds[K].Q.RotateVector(FVector(8.0, 0.0, 62.0)); }
+	float TossQuiet = 0.f;
+	int32 TossCaught = 0, TossHit = 0, TossDucked = 0;
+	FString TossText() const;
+	void TestToss(int32 Item, int32 Who, double Speed);
+public:
+	enum class EToss : uint8 { Catch, Dodge, Hit };
+	/** Karar: uyanık mı, geleni görüyor mu, hız (cm/s), sert alet mi. */
+	static EToss Judge(bool bAwake, bool bSees, double Speed, bool bHard);
+	static bool TossTest(FString& Out);
+private:
 	void WakeCrew();
 	int32 ChooseDeed(int32 K) const;
 	void GiveDeed(int32 K, int32 Deed, bool bAtOnce);
@@ -134,7 +154,7 @@ private:
 	int32 TapeNext = 0;
 	float TapeLeft = 0.f;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> TapeSound;
-	struct FLoose { FVector P; FVector V; FVector Spin; FQuat Q; double Size = 6.0; FVector Home; bool bStuck = false; int32 Kind = 0; };
+	struct FLoose { FVector P; FVector V; FVector Spin; FQuat Q; double Size = 6.0; FVector Home; bool bStuck = false; int32 Kind = 0; float Thrown = 0.f; int32 Holder = -1, Skip = -1; float SkipFor = 0.f; };
 	TArray<FLoose> Loose;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> LooseMesh;
 	// ---- yaşam destek fanının arızası (A9ItvFire.cpp) ----

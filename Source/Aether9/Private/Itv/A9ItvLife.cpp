@@ -283,7 +283,7 @@ void AA9ItvOrbit::Bodies(float Dt)
 			const uint8 Now = Phase(k, Minds.Num(), ShipHour());
 			const bool bAsleep = M.Deed >= 0 && M.Deed < FireDeed && Deeds()[M.Deed].Move == EMove::Sleep;
 			// Sohbet ederken iş bitmez; uyku saatle biter.
-			if (Says != M.Id && Hears != M.Id) { M.Left -= Dt; }
+			if (Says != M.Id && Hears != M.Id && M.Item < 0) { M.Left -= Dt; }
 			if (bAsleep ? Now != Rest && Unseen(M.P) : M.Left <= 0.f || (Now == Rest && M.Left > 8.f && Unseen(M.P)))
 			{
 				int32 D = ChooseDeed(k);
@@ -511,6 +511,7 @@ void AA9ItvOrbit::Bodies(float Dt)
 		}
 		if (bAlarm) { Act.Brow = FMath::Min(Act.Brow, -0.35f); Act.Smile = 0.f; }
 
+		TossAct(k, Act, LookTo);
 		const bool bSee = !Unseen(M.P);
 		B->SetActorHiddenInGame(!bSee);
 		UStaticMeshComponent* C = Prop(k, D.Prop);
