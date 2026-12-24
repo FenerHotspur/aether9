@@ -243,7 +243,7 @@ Computers	Computere
 Scientific research	Forskning
 Emergency repair	Nødreparation
 Medical care	Lægehjælp
-Robotics	Robotteknik
+Robotics	Robotter
 No training	Ingen træning
 Trained	Trænet
 Qualified	Kvalificeret
@@ -1919,7 +1919,7 @@ Engines of the Ship	Skibets motorer
 Fuel System	Brændstofsystem
 Electrical System	Elsystem
 Temperature Control	Temperaturstyring
-Guidance Computer	Styrecomputer
+Guidance computer	Styrecomputer
 Navigation	Navigation
 Communications	Kommunikation
 Thrusters	Styredyser
@@ -3801,6 +3801,225 @@ ENGINE PROPELLANT	MOTORBRÆNDSTOF
 SMALL THRUSTERS	SMÅ STYREDYSER
 Oxygen	Ilt
 Put away	Læg væk
+Research	Forskning
+Everything is already in use	Alt er allerede i brug
+An older campaign	En ældre karriere
+This campaign began before the research program. You keep every machine you have. A new campaign begins in the 1960s.	Denne karriere begyndte før forskningsprogrammet. Du beholder alle dine maskiner. En ny karriere begynder i 1960'erne.
+DATA #      FUNDING # M	DATA #      PENGE # M
+Data #	Data #
+# prototypes wait for you	# prototyper venter på dig
+E or Enter: start or approve      Q or Backspace: back      B: close	E eller Enter: start eller godkend      Q eller Backspace: tilbage      B: luk
+RESEARCH TEAMS	FORSKERHOLD
+No project	Intet projekt
+Your priority	Din prioritet
+Start, # data	Start, # data
+In use	I brug
+In this story. Not history.	I denne fortælling. Ikke historie.
+What it takes	Hvad det kræver
+*, # days	*, # dage
+Prototype # M	Prototype # M
+missing	mangler
+E: pay for the prototype and test it	E: betal for prototypen og prøv den
+E: start this project	E: start dette projekt
+Speed #%	Hastighed #%
+They suggest: *	De foreslår: *
+Nothing is open for them now.	Der er intet åbent for dem nu.
+The teams suggest work from this field first. You decide what they start.	Holdene foreslår først arbejde fra dette område. Du bestemmer, hvad de starter.
+The teams on Earth go on working. Possible while nobody lives at the base.	Holdene på Jorden arbejder videre. Det kan lade sig gøre, mens ingen bor på basen.
+Where data comes from	Hvor data kommer fra
+Good flights, cores, experiments and discoveries.	Gode flyvninger, borekerner, forsøg og opdagelser.
+The program	Programmet
+People live here now	Der bor mennesker her nu
+A lander is on its way	En lander er på vej
+* begins: *	* begynder: *
+Prototype approved: *, # M	Prototype godkendt: *, # M
+Needs research: *	Kræver forskning: *
+Needs a discovery: *	Kræver en opdagelse: *
+Needs # more data	Mangler # data
+# M over budget	# M over budgettet
+Prototype waits for you	Prototypen venter på dig
+Correcting a fault	Retter en fejl
+Second test	Anden prøve
+Research completed: *. The prototype waits for your approval	Forskning færdig: *. Prototypen venter på din godkendelse
+*, first test: *	*, første prøve: *
+New technology: *. *	Ny teknologi: *. *
+Discovery: *	Opdagelse: *
+* has no project. It suggests: *	* har intet projekt. Det foreslår: *
+The flight brought # data for the research teams	Flyvningen gav # data til forskerholdene
+The program begins with the technology of the 1960s	Programmet begynder med 1960'ernes teknologi
+a lunar core has told us everything it can	en borekerne fra Månen har fortalt os alt, den kan
+we know what a lunar night does to machines	vi ved, hvad en månenat gør ved maskiner
+the first 20 tonnes of Martian soil	de første 20 ton jord fra Mars
+people have lived here for 60 days	mennesker har boet her i 60 dage
+Read one lunar core completely in SCI-02	Undersøg én borekerne helt i SCI-02
+Live through one lunar night	Overlev én månenat
+Dig 20 tonnes of Martian soil	Grav 20 ton jord på Mars
+Keep the base alive for 60 days	Hold basen i live i 60 dage
+Already in use	Allerede i brug
+The team is busy with another project	Holdet arbejder på et andet projekt
+No prototype yet	Ingen prototype endnu
+Machine team	Maskinholdet
+Computer team	Computerholdet
+Life team	Livsholdet
+Propulsion	Fremdrift
+Computing	Computere
+Artificial intelligence	Kunstig intelligens
+Communication	Kommunikation
+Energy	Energi
+Exploration	Udforskning
+Mining and building	Minedrift og byggeri
+Instruments	Instrumenter
+Medicine	Medicin
+Habitats	Boliger
+Logistics	Forsyning
+THE BEGINNING, 1957 TO 1969	BEGYNDELSEN, 1957 TIL 1969
+FIRST ROBOTS, 1970S	DE FØRSTE ROBOTTER, 1970'ERNE
+STATIONS, 1980S	RUMSTATIONER, 1980'ERNE
+MACHINES THAT SEE, 1990S	MASKINER DER SER, 1990'ERNE
+ROBOTS AND AUTOMATION, 2000 TO 2029	ROBOTTER OG AUTOMATIK, 2000 TIL 2029
+BETWEEN PLANETS, 2030 TO 2050	MELLEM PLANETER, 2030 TIL 2050
+AFTER 2050	EFTER 2050
+INFORMATION	INFORMATION
+MISSION UPDATE	NYT OM MISSIONEN
+CREW COMMUNICATION	FRA BESÆTNINGEN
+SCIENTIFIC DISCOVERY	VIDENSKABELIG OPDAGELSE
+TECHNICAL WARNING	TEKNISK ADVARSEL
+CRITICAL EMERGENCY	KRITISK NØDSITUATION
+RESEARCH COMPLETED	FORSKNING FÆRDIG
+TECHNOLOGY UNLOCKED	TEKNOLOGI ÅBNET
+Chemical rockets	Kemiske raketter
+Every crewed flight of the 1960s left Earth on them.	Alle bemandede flyvninger i 1960'erne forlod Jorden med dem.
+Your spacecraft and cargo landers fly on them.	Dit rumskib og fragtlanderne flyver med dem.
+The Apollo computer had 2,048 words of memory it could change.	Apollo-computeren havde 2,048 ord hukommelse, den kunne ændre.
+The display with verbs and nouns in the cockpit.	Skærmen med verber og navneord i cockpittet.
+Long distance radio	Radio over lange afstande
+Three large ground stations around the Earth kept Apollo in contact.	Tre store jordstationer rundt om Jorden holdt kontakten med Apollo.
+Houston, and the radio in your helmet.	Houston og radioen i din hjelm.
+Air cleaning canisters	Beholdere der renser luften
+Lithium hydroxide took the carbon dioxide out of the cabin. Each canister worked once.	Lithiumhydroxid fjernede kuldioxid fra kabinen. Hver beholder virkede én gang.
+People can live in a cabin for days, not for months.	Mennesker kan bo i en kabine i dage, ikke i måneder.
+Fuel cells	Brændselsceller
+Gemini 5 was the first crewed flight with them, in 1965.	Gemini 5 var den første bemandede flyvning med dem, i 1965.
+Electricity and drinking water from hydrogen and oxygen.	Strøm og drikkevand af brint og ilt.
+Hand tools and hand drill	Håndværktøj og håndbor
+Hammers, scoops, tongs and core tubes came home with rocks.	Hamre, skovle, tænger og borerør bragte sten hjem.
+You collect samples yourself.	Du samler selv prøver.
+Integrated circuits	Integrerede kredsløb
+The Apollo computer was one of the first machines built with them.	Apollo-computeren var en af de første maskiner bygget med dem.
+Smaller and safer computers. Later work is built on it.	Mindre og sikrere computere. Senere arbejde bygger på det.
+Remote manipulator	Fjernstyret arm
+Surveyor 3 dug trenches on the Moon with a small arm in 1967.	Surveyor 3 gravede render på Månen med en lille arm i 1967.
+Equipment goes into a new building a quarter faster.	Udstyr kommer en fjerdedel hurtigere ind i en ny bygning.
+The arm shakes when it stops. The team makes it slower at the end of each move.	Armen ryster, når den stopper. Holdet gør den langsommere sidst i hver bevægelse.
+Rover driven from Earth	Månebil styret fra Jorden
+Lunokhod 1 was driven from Earth in 1970. It worked for ten months.	Lunokhod 1 blev styret fra Jorden i 1970. Den virkede i ti måneder.
+Construction machines and robots need it.	Byggemaskiner og robotter kræver det.
+The driver sees the picture seconds late and hits a rock. The team adds a tilt sensor that stops the wheels.	Føreren ser billedet nogle sekunder for sent og rammer en sten. Holdet tilføjer en hældningsmåler, der stopper hjulene.
+Construction machines	Byggemaskiner
+Nobody has built with lunar soil yet. In this story it happens decades early.	Ingen har bygget med månejord endnu. I denne fortælling sker det årtier for tidligt.
+You can order the construction robots. The base can grow.	Du kan bestille byggerobotterne. Basen kan vokse.
+Dust gets into the bearings of the digger. The team changes the seals.	Der kommer støv i gravemaskinens lejer. Holdet skifter pakningerne.
+Sealed core tubes	Lukkede borerør
+Luna 16 brought 101 grams of soil home without a crew in 1970.	Luna 16 bragte 101 gram jord hjem uden besætning i 1970.
+One spare part makes five core tubes instead of three.	Én reservedel giver fem borerør i stedet for tre.
+Microprocessor	Mikroprocessor
+The Intel 4004 of 1971 was the first one on sale.	Intel 4004 fra 1971 var den første, man kunne købe.
+One chip does the work of a cabinet. Almost everything later needs it.	Én chip gør et helt skabs arbejde. Næsten alt senere kræver den.
+Automatic cargo landing	Automatisk landing af fragt
+Surveyor 1 landed on the Moon by itself in 1966.	Surveyor 1 landede selv på Månen i 1966.
+Cargo landers come down while you sleep or fly.	Fragtlandere lander, mens du sover eller flyver.
+The radar takes the edge of a crater for the ground. The team compares two beams.	Radaren tager kanten af et krater for jorden. Holdet sammenligner to stråler.
+Water from the cabin air	Vand fra kabinens luft
+Soviet stations collected water from the cabin air in the 1970s.	Sovjetiske stationer samlede vand fra kabinens luft i 1970'erne.
+The crew uses 40% less water.	Besætningen bruger 40% mindre vand.
+Exercise on long flights	Træning på lange flyvninger
+Skylab crews trained more on each flight and came home stronger.	Skylab-holdene trænede mere for hver flyvning og kom stærkere hjem.
+The crew works 10% faster.	Besætningen arbejder 10% hurtigere.
+Small mass spectrometer	Lille massespektrometer
+The Viking landers carried one to Mars in 1976.	Viking-landerne havde et med til Mars i 1976.
+Tests in SCI-02 take a third less time.	Prøver i SCI-02 tager en tredjedel mindre tid.
+Long robot arm	Lang robotarm
+The arm of the Space Shuttle flew first in 1981. It was 15 metres long.	Rumfærgens arm fløj første gang i 1981. Den var 15 meter lang.
+The carrier robot handles cargo by itself.	Bærerobotten klarer selv fragten.
+A joint slips under full load. The team fits a second brake.	Et led glider under fuld last. Holdet sætter en ekstra bremse på.
+Air recovery	Genbrug af luft
+Skylab cleaned its air with a filter that could be used again.	Skylab rensede luften med et filter, der kunne bruges igen.
+The crew uses 30% less oxygen.	Besætningen bruger 30% mindre ilt.
+Long life batteries	Batterier med lang levetid
+The Hubble telescope was launched with nickel-hydrogen batteries in 1990.	Hubble-teleskopet blev sendt op med nikkel-brint-batterier i 1990.
+The base battery holds half as much again.	Basens batteri rummer halvt så meget mere.
+Station of many modules	Station af mange moduler
+Mir was put together in orbit from modules, starting in 1986.	Mir blev samlet af moduler i kredsløb fra 1986.
+Equipment goes into buildings a third faster.	Udstyr kommer en tredjedel hurtigere ind i bygninger.
+Two docking rings do not match. The team writes one standard for all.	To dokkeringe passer ikke sammen. Holdet laver én standard for alle.
+Relay satellites	Relæsatellitter
+The first NASA relay satellite went up in 1983.	NASA's første relæsatellit blev sendt op i 1983.
+Contact with machines that do not see the Earth. Mars needs it.	Kontakt med maskiner, der ikke kan se Jorden. Mars kræver det.
+Machines that see the ground	Maskiner der ser jorden
+Sojourner went around rocks on Mars by itself in 1997.	Sojourner kørte selv uden om sten på Mars i 1997.
+The lunar drone can fly under your control.	Månedronen kan flyve, når du styrer den.
+Long shadows look like holes. The team lets the machine look twice from two places.	Lange skygger ligner huller. Holdet lader maskinen se to gange fra to steder.
+Self driving	Selvkørende
+The Mars rovers of 2004 chose their own way for part of each drive.	Marsbilerne fra 2004 valgte selv vejen på en del af turen.
+The lunar drone looks over the base every day without a pilot.	Månedronen ser til basen hver dag uden pilot.
+The machine stops for its own shadow. The team teaches it what its shadow looks like.	Maskinen stopper for sin egen skygge. Holdet lærer den, hvordan skyggen ser ud.
+Computer that finds faults	Computer der finder fejl
+In 1999 a program on Deep Space 1 ran the spacecraft for a short time and dealt with simulated faults.	I 1999 styrede et program Deep Space 1 i kort tid og klarede simulerede fejl.
+Buildings wear out 25% slower, because small faults are found early.	Bygninger slides 25% langsommere, fordi små fejl findes tidligt.
+Planning by computer	Planlægning med computer
+The observing plan of the Hubble telescope was made with a planning program.	Hubble-teleskopets observationsplan blev lavet med et planlægningsprogram.
+You can give the crew a goal: science first, or fill the stores.	Du kan give besætningen et mål: videnskab først, eller fyld lagrene.
+Ion engine	Ionmotor
+Deep Space 1 flew on one in 1998. The thrust was about the weight of a sheet of paper.	Deep Space 1 fløj med en i 1998. Kraften svarede til vægten af et ark papir.
+The shipyard can begin ITV-01.	Skibsværftet kan begynde på ITV-01.
+The grid wears away too fast. The team lowers the voltage.	Gitteret slides for hurtigt. Holdet sænker spændingen.
+Robots that repair robots	Robotter der reparerer robotter
+In 2007 one satellite refuelled another and changed a battery, without a crew.	I 2007 tankede en satellit en anden op og skiftede et batteri uden besætning.
+A service rover for Mars.	En servicebil til Mars.
+It holds a bolt so hard that the thread breaks. The team adds a force limit.	Den holder så hårdt på en bolt, at gevindet går i stykker. Holdet sætter en grænse for kraften.
+Supply without orders	Forsyning uden bestilling
+European cargo ships docked with the space station by themselves from 2008.	Europæiske fragtskibe dokkede selv med rumstationen fra 2008.
+Mission control orders parts, air and food before they run out.	Kontrolcentret bestiller dele, luft og mad, før de slipper op.
+Printing with soil	Print med jord
+In 2013 a test block of 1.5 tonnes was printed from imitation lunar soil.	I 2013 blev en prøveblok på 1.5 ton printet af efterlignet månejord.
+The printer lays 25% more soil in an hour.	Printeren lægger 25% mere jord på en time.
+Layers printed at noon crack at night. The team prints only while the ground is cool.	Lag printet ved middagstid revner om natten. Holdet printer kun, når jorden er kølig.
+Oxygen from the ground	Ilt fra jorden
+A box on the Perseverance rover made oxygen from the air of Mars in 2021.	En kasse på marsbilen Perseverance lavede ilt af luften på Mars i 2021.
+ISRU-04 makes 40% more oxygen.	ISRU-04 laver 40% mere ilt.
+Plants under lamps	Planter under lamper
+The space station crew ate lettuce they had grown themselves in 2015.	Rumstationens besætning spiste salat, de selv havde dyrket, i 2015.
+GREEN-08 grows 30% more food.	GREEN-08 dyrker 30% mere mad.
+Small reactor	Lille reaktor
+A small test reactor for space ran for 28 hours in Nevada in 2018.	En lille prøvereaktor til rummet kørte i 28 timer i Nevada i 2018.
+You can order reactors for the long night.	Du kan bestille reaktorer til den lange nat.
+The heat pipes start too slowly when cold. The team warms them first.	Varmerørene starter for langsomt, når de er kolde. Holdet varmer dem først.
+Rotorcraft for thin air	Rotorfly til tynd luft
+Ingenuity flew on Mars in April 2021. The air there is about one hundredth as dense as ours.	Ingenuity fløj på Mars i april 2021. Luften dér er omkring en hundrededel så tæt som vores.
+The Mars drone, for you and for the robot site.	Marsdronen, til dig og til robotterne.
+The blades bend at full speed. The team makes them stiffer and shorter.	Bladene bøjer ved fuld fart. Holdet gør dem stivere og kortere.
+Surfaces that throw off dust	Overflader der kaster støv af
+A dust shield with electric fields was tested on the Moon in 2025.	Et støvskjold med elektriske felter blev prøvet på Månen i 2025.
+Half as much dust settles on the solar arrays.	Der lægger sig halvt så meget støv på solpanelerne.
+Landing on an engine from high speed	Landing på motor fra høj fart
+A rocket stage came back from space and landed upright in 2015. Heavy landings on Mars need the same.	Et rakettrin kom tilbage fra rummet og landede stående i 2015. Tunge landinger på Mars kræver det samme.
+You can fly the Mars lander.	Du kan flyve marslanderen.
+The gas of the engine pushes the shield to one side. The team fires a ring of engines.	Motorens gas skubber skjoldet til siden. Holdet tænder en ring af motorer.
+Mining machines for Mars	Minemaskiner til Mars
+Nobody has mined on Mars. The parts of the machine exist, the machine does not.	Ingen har drevet mine på Mars. Maskinens dele findes, maskinen gør ikke.
+A digger and a hauler start to work on Mars.	En gravemaskine og en transportbil begynder at arbejde på Mars.
+The digger lifts itself off the ground: it weighs too little on Mars. The team gives it two drums that turn against each other.	Gravemaskinen løfter sig selv: den vejer for lidt på Mars. Holdet giver den to tromler, der drejer mod hinanden.
+Water from Martian soil	Vand fra Mars-jord
+Curiosity found about two percent water in Martian soil. Nobody has collected it.	Curiosity fandt omkring to procent vand i jorden på Mars. Ingen har samlet det.
+A plant on Mars turns soil into water.	Et anlæg på Mars laver jord til vand.
+Salt blocks the valves. The team washes them with the first water.	Salt stopper ventilerne. Holdet skyller dem med det første vand.
+Machines that work together	Maskiner der arbejder sammen
+Small groups of robots have shared a job in tests. A mine is still ahead of us.	Små grupper af robotter har delt et arbejde i forsøg. En mine har vi til gode.
+The digger and the plant on Mars do 25% more.	Gravemaskinen og anlægget på Mars når 25% mere.
+A settlement that runs itself	En bosættelse der styrer sig selv
+This is a goal, not history.	Dette er et mål, ikke historie.
+You can give the goal to expand: the base orders, places and finishes its own buildings.	Du kan give målet at udvide: basen bestiller, placerer og færdiggør selv sine bygninger.
+Two machines wait for each other for a whole day. The team gives every job an owner.	To maskiner venter på hinanden en hel dag. Holdet giver hvert arbejde en ejer.
 E: Play the tape	E: Afspil båndet
 E: Stop the tape	E: Stop båndet
 Tape 5 of 5	Bånd 5 af 5
@@ -4303,7 +4522,6 @@ All twenty run at low power. Needs xenon.	Alle tyve kører ved lav effekt. Kræv
 Needs # kg of oxygen for engines	Kræver # kg ilt til motorer
 The last delivery is not finished	Den sidste leverance er ikke færdig
 Nothing left to order	Intet mere at bestille
-# M over budget	# M over budgettet
 After the last piece	Efter den sidste del
 Another test is running	En anden prøve er i gang
 Needs xenon	Kræver xenon

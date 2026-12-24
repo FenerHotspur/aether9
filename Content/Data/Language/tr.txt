@@ -403,7 +403,7 @@ Common training is complete	Ortak eğitim tamam
 Send both crews to basic training, # days	İki ekibi temel eğitime gönder, # gün
 Send both crews to mission training, # days	İki ekibi görev eğitimine gönder, # gün
 Days pass at the Moonbase	Günler Ay üssünde geçer
-Let one week pass	Bir hafta geçir
+Let one week pass	Bir hafta geçsin
 The prime crew is certified to fly	Asıl ekip uçuş sertifikalı
 Certify the prime crew for flight	Asıl ekibe uçuş sertifikası ver
 BEFORE THE FLIGHT CERTIFICATE	sertifikadan önce
@@ -1919,7 +1919,7 @@ Engines of the Ship	Geminin motorları
 Fuel System	Yakıt sistemi
 Electrical System	Elektrik sistemi
 Temperature Control	Isı denetimi
-Guidance Computer	Güdüm bilgisayarı
+Guidance computer	Yönlendirme bilgisayarı
 Navigation	Seyir
 Communications	Haberleşme
 Thrusters	İticiler
@@ -3801,6 +3801,225 @@ ENGINE PROPELLANT	MOTOR YAKITI
 SMALL THRUSTERS	KÜÇÜK İTİCİLER
 Oxygen	Oksijen
 Put away	Kaldır
+Research	Araştırma
+Everything is already in use	Her şey zaten kullanımda
+An older campaign	Eski bir kariyer
+This campaign began before the research program. You keep every machine you have. A new campaign begins in the 1960s.	Bu kariyer araştırma programından önce başladı. Bütün makinelerin sende kalır. Yeni bir kariyer 1960'larda başlar.
+DATA #      FUNDING # M	BİLGİ #      BÜTÇE # M
+Data #	Bilgi #
+# prototypes wait for you	# prototip seni bekliyor
+E or Enter: start or approve      Q or Backspace: back      B: close	E ya da Enter: başlat ya da onayla      Q ya da Backspace: geri      B: kapat
+RESEARCH TEAMS	ARAŞTIRMA EKİPLERİ
+No project	Projesi yok
+Your priority	Önceliğin
+Start, # data	Başlat, # bilgi
+In use	Kullanımda
+In this story. Not history.	Bu hikâyede. Tarih değil.
+What it takes	Ne gerekiyor
+*, # days	*, # gün
+Prototype # M	Prototip # M
+missing	eksik
+E: pay for the prototype and test it	E: prototipi öde ve dene
+E: start this project	E: bu projeyi başlat
+Speed #%	Hız %#
+They suggest: *	Önerileri: *
+Nothing is open for them now.	Şu an onlar için açık bir iş yok.
+The teams suggest work from this field first. You decide what they start.	Ekipler önce bu alandan iş önerir. Neye başlanacağına sen karar verirsin.
+The teams on Earth go on working. Possible while nobody lives at the base.	Dünya'daki ekipler çalışmaya devam eder. Üste kimse yaşamazken olur.
+Where data comes from	Bilgi nereden gelir
+Good flights, cores, experiments and discoveries.	İyi uçuşlar, karotlar, deneyler ve keşifler.
+The program	Program
+People live here now	Artık burada insanlar yaşıyor
+A lander is on its way	Bir iniş aracı yolda
+* begins: *	* başlıyor: *
+Prototype approved: *, # M	Prototip onaylandı: *, # M
+Needs research: *	Araştırma gerekiyor: *
+Needs a discovery: *	Keşif gerekiyor: *
+Needs # more data	# bilgi daha gerekiyor
+# M over budget	Bütçeyi # M aşıyor
+Prototype waits for you	Prototip seni bekliyor
+Correcting a fault	Kusur düzeltiliyor
+Second test	İkinci deneme
+Research completed: *. The prototype waits for your approval	Araştırma bitti: *. Prototip onayını bekliyor
+*, first test: *	*, ilk deneme: *
+New technology: *. *	Yeni teknoloji: *. *
+Discovery: *	Keşif: *
+* has no project. It suggests: *	* boşta. Önerisi: *
+The flight brought # data for the research teams	Uçuş, araştırma ekiplerine # bilgi getirdi
+The program begins with the technology of the 1960s	Program 1960'ların teknolojisiyle başlıyor
+a lunar core has told us everything it can	bir Ay karotu bize anlatabileceği her şeyi anlattı
+we know what a lunar night does to machines	Ay gecesinin makinelere ne yaptığını artık biliyoruz
+the first 20 tonnes of Martian soil	Mars toprağının ilk 20 tonu
+people have lived here for 60 days	insanlar burada 60 gündür yaşıyor
+Read one lunar core completely in SCI-02	Bir Ay karotunu SCI-02'de sonuna kadar incele
+Live through one lunar night	Bir Ay gecesini atlat
+Dig 20 tonnes of Martian soil	Mars'ta 20 ton toprak kaz
+Keep the base alive for 60 days	Üssü 60 gün yaşat
+Already in use	Zaten kullanımda
+The team is busy with another project	Ekip başka bir projede
+No prototype yet	Henüz prototip yok
+Machine team	Makine ekibi
+Computer team	Bilgisayar ekibi
+Life team	Yaşam ekibi
+Propulsion	İtki
+Computing	Bilgisayar
+Artificial intelligence	Yapay zekâ
+Communication	Haberleşme
+Energy	Enerji
+Exploration	Keşif
+Mining and building	Madencilik ve yapı
+Instruments	Ölçü aletleri
+Medicine	Tıp
+Habitats	Yaşam alanları
+Logistics	Lojistik
+THE BEGINNING, 1957 TO 1969	BAŞLANGIÇ, 1957-1969
+FIRST ROBOTS, 1970S	İLK ROBOTLAR, 1970'LER
+STATIONS, 1980S	İSTASYONLAR, 1980'LER
+MACHINES THAT SEE, 1990S	GÖREN MAKİNELER, 1990'LAR
+ROBOTS AND AUTOMATION, 2000 TO 2029	ROBOTLAR VE OTOMASYON, 2000-2029
+BETWEEN PLANETS, 2030 TO 2050	GEZEGENLER ARASI, 2030-2050
+AFTER 2050	2050 SONRASI
+INFORMATION	BİLGİ
+MISSION UPDATE	GÖREV HABERİ
+CREW COMMUNICATION	MÜRETTEBATTAN
+SCIENTIFIC DISCOVERY	BİLİMSEL KEŞİF
+TECHNICAL WARNING	TEKNİK UYARI
+CRITICAL EMERGENCY	KRİTİK ACİL DURUM
+RESEARCH COMPLETED	ARAŞTIRMA BİTTİ
+TECHNOLOGY UNLOCKED	TEKNOLOJİ AÇILDI
+Chemical rockets	Kimyasal roketler
+Every crewed flight of the 1960s left Earth on them.	1960'ların bütün insanlı uçuşları Dünya'dan onlarla ayrıldı.
+Your spacecraft and cargo landers fly on them.	Uzay aracın ve kargo araçların onlarla uçuyor.
+The Apollo computer had 2,048 words of memory it could change.	Apollo bilgisayarının değiştirebildiği bellek 2,048 kelimeydi.
+The display with verbs and nouns in the cockpit.	Kokpitteki fiil ve isim ekranı.
+Long distance radio	Uzun mesafe telsizi
+Three large ground stations around the Earth kept Apollo in contact.	Dünya'nın çevresindeki üç büyük yer istasyonu Apollo ile bağı korudu.
+Houston, and the radio in your helmet.	Houston ve kaskındaki telsiz.
+Air cleaning canisters	Hava temizleme kutuları
+Lithium hydroxide took the carbon dioxide out of the cabin. Each canister worked once.	Lityum hidroksit kabindeki karbondioksiti aldı. Her kutu bir kez kullanıldı.
+People can live in a cabin for days, not for months.	İnsanlar bir kabinde günlerce yaşayabilir, aylarca değil.
+Fuel cells	Yakıt pilleri
+Gemini 5 was the first crewed flight with them, in 1965.	Onları kullanan ilk insanlı uçuş 1965'te Gemini 5 oldu.
+Electricity and drinking water from hydrogen and oxygen.	Hidrojen ve oksijenden elektrik ve içme suyu.
+Hand tools and hand drill	El aletleri ve el matkabı
+Hammers, scoops, tongs and core tubes came home with rocks.	Çekiç, kürek, maşa ve karot tüpleri eve taş getirdi.
+You collect samples yourself.	Örnekleri kendin toplarsın.
+Integrated circuits	Tümleşik devreler
+The Apollo computer was one of the first machines built with them.	Apollo bilgisayarı onlarla yapılan ilk makinelerden biriydi.
+Smaller and safer computers. Later work is built on it.	Daha küçük ve güvenli bilgisayarlar. Sonraki işler buna dayanır.
+Remote manipulator	Uzaktan kumandalı kol
+Surveyor 3 dug trenches on the Moon with a small arm in 1967.	Surveyor 3 1967'de küçük bir kolla Ay'da çukurlar kazdı.
+Equipment goes into a new building a quarter faster.	Donanım yeni binaya dörtte bir daha hızlı yerleşir.
+The arm shakes when it stops. The team makes it slower at the end of each move.	Kol dururken titriyor. Ekip her hareketin sonunu yavaşlatıyor.
+Rover driven from Earth	Dünya'dan sürülen gezici
+Lunokhod 1 was driven from Earth in 1970. It worked for ten months.	Lunokhod 1 1970'te Dünya'dan sürüldü. On ay çalıştı.
+Construction machines and robots need it.	İnşaat makineleri ve robotlar buna dayanır.
+The driver sees the picture seconds late and hits a rock. The team adds a tilt sensor that stops the wheels.	Sürücü görüntüyü saniyeler sonra görüyor ve kayaya çarpıyor. Ekip tekerlekleri durduran bir eğim ölçer ekliyor.
+Construction machines	İnşaat makineleri
+Nobody has built with lunar soil yet. In this story it happens decades early.	Ay toprağıyla henüz kimse yapı yapmadı. Bu hikâyede onlarca yıl erken oluyor.
+You can order the construction robots. The base can grow.	İnşaat robotlarını sipariş edebilirsin. Üs büyüyebilir.
+Dust gets into the bearings of the digger. The team changes the seals.	Kazıcının yataklarına toz giriyor. Ekip contaları değiştiriyor.
+Sealed core tubes	Kapalı karot tüpleri
+Luna 16 brought 101 grams of soil home without a crew in 1970.	Luna 16 1970'te mürettebatsız olarak 101 gram toprak getirdi.
+One spare part makes five core tubes instead of three.	Bir yedek parçadan üç yerine beş karot tüpü çıkar.
+Microprocessor	Mikroişlemci
+The Intel 4004 of 1971 was the first one on sale.	1971'in Intel 4004'ü satışa çıkan ilkiydi.
+One chip does the work of a cabinet. Almost everything later needs it.	Tek bir çip bir dolabın işini yapar. Sonraki hemen her şey buna dayanır.
+Automatic cargo landing	Otomatik kargo inişi
+Surveyor 1 landed on the Moon by itself in 1966.	Surveyor 1 1966'da Ay'a kendi başına indi.
+Cargo landers come down while you sleep or fly.	Kargo araçları sen uyurken ya da uçarken iner.
+The radar takes the edge of a crater for the ground. The team compares two beams.	Radar krater kenarını zemin sanıyor. Ekip iki ışını karşılaştırıyor.
+Water from the cabin air	Kabin havasından su
+Soviet stations collected water from the cabin air in the 1970s.	Sovyet istasyonları 1970'lerde kabin havasından su topladı.
+The crew uses 40% less water.	Mürettebat %# daha az su kullanır.
+Exercise on long flights	Uzun uçuşta spor
+Skylab crews trained more on each flight and came home stronger.	Skylab ekipleri her uçuşta daha çok çalıştı ve eve daha güçlü döndü.
+The crew works 10% faster.	Mürettebat %# daha hızlı çalışır.
+Small mass spectrometer	Küçük kütle spektrometresi
+The Viking landers carried one to Mars in 1976.	Viking araçları 1976'da Mars'a bir tane götürdü.
+Tests in SCI-02 take a third less time.	SCI-02'deki incelemeler üçte bir daha kısa sürer.
+Long robot arm	Uzun robot kol
+The arm of the Space Shuttle flew first in 1981. It was 15 metres long.	Uzay Mekiği'nin kolu ilk kez 1981'de uçtu. Boyu 15 metreydi.
+The carrier robot handles cargo by itself.	Taşıyıcı robot kargoyu kendi başına indirip taşır.
+A joint slips under full load. The team fits a second brake.	Tam yükte bir eklem kayıyor. Ekip ikinci bir fren takıyor.
+Air recovery	Hava geri kazanımı
+Skylab cleaned its air with a filter that could be used again.	Skylab havasını yeniden kullanılabilen bir süzgeçle temizledi.
+The crew uses 30% less oxygen.	Mürettebat %# daha az oksijen kullanır.
+Long life batteries	Uzun ömürlü aküler
+The Hubble telescope was launched with nickel-hydrogen batteries in 1990.	Hubble teleskobu 1990'da nikel-hidrojen akülerle fırlatıldı.
+The base battery holds half as much again.	Üssün aküsü yarısı kadar daha fazla enerji tutar.
+Station of many modules	Çok modüllü istasyon
+Mir was put together in orbit from modules, starting in 1986.	Mir 1986'dan başlayarak yörüngede modüllerden kuruldu.
+Equipment goes into buildings a third faster.	Donanım binalara üçte bir daha hızlı yerleşir.
+Two docking rings do not match. The team writes one standard for all.	İki kenetlenme halkası birbirine uymuyor. Ekip hepsi için tek ölçü yazıyor.
+Relay satellites	Aktarma uyduları
+The first NASA relay satellite went up in 1983.	NASA'nın ilk aktarma uydusu 1983'te fırlatıldı.
+Contact with machines that do not see the Earth. Mars needs it.	Dünya'yı görmeyen makinelerle bağ. Mars için gerekli.
+Machines that see the ground	Zemini gören makineler
+Sojourner went around rocks on Mars by itself in 1997.	Sojourner 1997'de Mars'ta kayaların çevresinden kendi dolaştı.
+The lunar drone can fly under your control.	Ay dronu senin kumandanda uçabilir.
+Long shadows look like holes. The team lets the machine look twice from two places.	Uzun gölgeler çukur gibi görünüyor. Ekip makineyi iki yerden iki kez baktırıyor.
+Self driving	Kendi kendine sürüş
+The Mars rovers of 2004 chose their own way for part of each drive.	2004'ün Mars gezicileri yolun bir bölümünü kendileri seçti.
+The lunar drone looks over the base every day without a pilot.	Ay dronu üssü her gün pilotsuz gözden geçirir.
+The machine stops for its own shadow. The team teaches it what its shadow looks like.	Makine kendi gölgesinde duruyor. Ekip ona gölgesini öğretiyor.
+Computer that finds faults	Arıza bulan bilgisayar
+In 1999 a program on Deep Space 1 ran the spacecraft for a short time and dealt with simulated faults.	1999'da bir program Deep Space 1'i kısa süre yönetti ve sanal arızaları çözdü.
+Buildings wear out 25% slower, because small faults are found early.	Binalar %# daha yavaş yıpranır, çünkü küçük kusurlar erken bulunur.
+Planning by computer	Bilgisayarla planlama
+The observing plan of the Hubble telescope was made with a planning program.	Hubble teleskobunun gözlem planı bir planlama programıyla yapıldı.
+You can give the crew a goal: science first, or fill the stores.	Mürettebata hedef verebilirsin: önce bilim ya da depoları doldur.
+Ion engine	İyon motoru
+Deep Space 1 flew on one in 1998. The thrust was about the weight of a sheet of paper.	Deep Space 1 1998'de biriyle uçtu. İtkisi bir kâğıdın ağırlığı kadardı.
+The shipyard can begin ITV-01.	Tersane ITV-01'e başlayabilir.
+The grid wears away too fast. The team lowers the voltage.	Izgara çok hızlı aşınıyor. Ekip gerilimi düşürüyor.
+Robots that repair robots	Robot onaran robotlar
+In 2007 one satellite refuelled another and changed a battery, without a crew.	2007'de bir uydu, mürettebatsız olarak ötekine yakıt verdi ve aküsünü değiştirdi.
+A service rover for Mars.	Mars için bir bakım gezicisi.
+It holds a bolt so hard that the thread breaks. The team adds a force limit.	Cıvatayı o kadar sıkıyor ki dişi bozuluyor. Ekip bir kuvvet sınırı koyuyor.
+Supply without orders	Emirsiz ikmal
+European cargo ships docked with the space station by themselves from 2008.	Avrupa kargo araçları 2008'den başlayarak istasyona kendileri kenetlendi.
+Mission control orders parts, air and food before they run out.	Görev kontrol parça, hava ve yiyeceği bitmeden sipariş eder.
+Printing with soil	Toprakla baskı
+In 2013 a test block of 1.5 tonnes was printed from imitation lunar soil.	2013'te taklit Ay toprağından 1.5 tonluk bir deneme bloku basıldı.
+The printer lays 25% more soil in an hour.	Yazıcı saatte %# daha fazla toprak serer.
+Layers printed at noon crack at night. The team prints only while the ground is cool.	Öğlen basılan katmanlar gece çatlıyor. Ekip yalnız zemin serinken basıyor.
+Oxygen from the ground	Topraktan oksijen
+A box on the Perseverance rover made oxygen from the air of Mars in 2021.	Perseverance'taki bir kutu 2021'de Mars havasından oksijen yaptı.
+ISRU-04 makes 40% more oxygen.	ISRU-04 %# daha fazla oksijen yapar.
+Plants under lamps	Lamba altında bitkiler
+The space station crew ate lettuce they had grown themselves in 2015.	İstasyon mürettebatı 2015'te kendi yetiştirdiği marulu yedi.
+GREEN-08 grows 30% more food.	GREEN-08 %# daha fazla yiyecek yetiştirir.
+Small reactor	Küçük reaktör
+A small test reactor for space ran for 28 hours in Nevada in 2018.	Uzay için küçük bir deneme reaktörü 2018'de Nevada'da 28 saat çalıştı.
+You can order reactors for the long night.	Uzun gece için reaktör sipariş edebilirsin.
+The heat pipes start too slowly when cold. The team warms them first.	Isı boruları soğukken çok yavaş başlıyor. Ekip önce onları ısıtıyor.
+Rotorcraft for thin air	İnce hava için pervaneli araç
+Ingenuity flew on Mars in April 2021. The air there is about one hundredth as dense as ours.	Ingenuity Nisan 2021'de Mars'ta uçtu. Oradaki hava bizimkinin yaklaşık yüzde biri yoğunlukta.
+The Mars drone, for you and for the robot site.	Mars dronu, senin ve robot sahası için.
+The blades bend at full speed. The team makes them stiffer and shorter.	Kanatlar tam hızda bükülüyor. Ekip onları sertleştirip kısaltıyor.
+Surfaces that throw off dust	Tozu atan yüzeyler
+A dust shield with electric fields was tested on the Moon in 2025.	Elektrik alanıyla çalışan bir toz kalkanı 2025'te Ay'da denendi.
+Half as much dust settles on the solar arrays.	Güneş panellerine yarı yarıya az toz konar.
+Landing on an engine from high speed	Yüksek hızdan motorla iniş
+A rocket stage came back from space and landed upright in 2015. Heavy landings on Mars need the same.	2015'te bir roket kademesi uzaydan dönüp dik indi. Mars'a ağır iniş de bunu gerektirir.
+You can fly the Mars lander.	Mars iniş aracını uçurabilirsin.
+The gas of the engine pushes the shield to one side. The team fires a ring of engines.	Motorun gazı kalkanı yana itiyor. Ekip halka biçiminde motorlar ateşliyor.
+Mining machines for Mars	Mars için maden makineleri
+Nobody has mined on Mars. The parts of the machine exist, the machine does not.	Mars'ta kimse maden kazmadı. Makinenin parçaları var, kendisi yok.
+A digger and a hauler start to work on Mars.	Mars'ta bir kazıcı ve bir taşıyıcı işe başlar.
+The digger lifts itself off the ground: it weighs too little on Mars. The team gives it two drums that turn against each other.	Kazıcı kendini yerden kaldırıyor: Mars'ta çok hafif. Ekip ona birbirine ters dönen iki tambur takıyor.
+Water from Martian soil	Mars toprağından su
+Curiosity found about two percent water in Martian soil. Nobody has collected it.	Curiosity Mars toprağında yüzde iki kadar su buldu. Onu kimse toplamadı.
+A plant on Mars turns soil into water.	Mars'taki bir tesis topraktan su çıkarır.
+Salt blocks the valves. The team washes them with the first water.	Tuz vanaları tıkıyor. Ekip onları ilk suyla yıkıyor.
+Machines that work together	Birlikte çalışan makineler
+Small groups of robots have shared a job in tests. A mine is still ahead of us.	Küçük robot grupları denemelerde bir işi paylaştı. Maden henüz önümüzde.
+The digger and the plant on Mars do 25% more.	Mars'taki kazıcı ve tesis %# daha çok iş yapar.
+A settlement that runs itself	Kendini yöneten yerleşim
+This is a goal, not history.	Bu bir hedef, tarih değil.
+You can give the goal to expand: the base orders, places and finishes its own buildings.	Büyüme hedefi verebilirsin: üs kendi binalarını sipariş eder, yerleştirir ve bitirir.
+Two machines wait for each other for a whole day. The team gives every job an owner.	İki makine bütün gün birbirini bekliyor. Ekip her işe bir sahip atıyor.
 E: Play the tape	E: Bandı çal
 E: Stop the tape	E: Bandı durdur
 Tape 5 of 5	Bant 5 / 5
@@ -4303,7 +4522,6 @@ All twenty run at low power. Needs xenon.	Yirmisi de düşük güçte çalışı
 Needs # kg of oxygen for engines	Motorlar için # kg oksijen gerekir
 The last delivery is not finished	Son teslimat bitmedi
 Nothing left to order	Sipariş edilecek bir şey kalmadı
-# M over budget	Bütçeyi # M aşıyor
 After the last piece	Son parçadan sonra
 Another test is running	Başka bir deneme sürüyor
 Needs xenon	Ksenon gerekir
