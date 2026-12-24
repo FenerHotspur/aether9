@@ -51,7 +51,7 @@ namespace
 	{
 		static const TArray<FChore> C = {
 			{ TEXT("console"), FVector(262, 206, 0), Nil, 38.2, EDo::Panel, FVector(316, 220, 90), FVector(289, 255, 90), FVector(318, 250, 112), nullptr, 0, Own, 30.f, 60.f, 1.6f, 0.0 },
-			{ TEXT("cook"), FVector(-20, -322, 0), Nil, -90.0, EDo::Stir, FVector(-40, -372, 98), FVector(-2, -374, 100), FVector(-16, -386, 92), nullptr, 1, Meal, 20.f, 34.f, 2.2f, 0.0 },
+			{ TEXT("cook"), FVector(-20, -322, 0), Nil, -90.0, EDo::Stir, FVector(-40, -372, 98), FVector(-2, -374, 100), FVector(-16, -386, 92), TEXT("Y_Guvec"), 0, Meal, 20.f, 34.f, 2.2f, 0.0 },
 			{ TEXT("door_camera"), FVector(54, -322, 0), Nil, -90.0, EDo::Hold, FVector(28, -370, 95), FVector(84, -370, 95), FVector(44, -388, 118), nullptr, 0, Own, 14.f, 24.f, 0.9f, 0.0 },
 			{ TEXT("eat_a"), FVector(60, -85, 0), FVector(112, -118, 0), 90.0, EDo::Eat, Nil, Nil, FVector(60, 0, 80), TEXT("Y_Guvec"), 0, Meal, 45.f, 80.f, 3.f, 46.0 },
 			{ TEXT("eat_b"), FVector(60, 85, 0), FVector(112, 118, 0), -90.0, EDo::Eat, Nil, Nil, FVector(60, 0, 80), TEXT("Y_Tavuk"), 0, Meal, 45.f, 80.f, 3.f, 46.0 },
@@ -336,7 +336,7 @@ void AA9BaseSite::TickHome(float Dt)
 			break;
 		}
 		const bool bIndoor = M.Stage == EHome::WalkIn || M.Stage == EHome::In || M.Stage == EHome::ToLock || M.Stage == EHome::SwapOut;
-		if (!bIndoor || !IsValid(M.Body)) { if (HomeProps.IsValidIndex(i) && HomeProps[i]) { HomeProps[i]->SetVisibility(false); } continue; }
+		if (!bIndoor || !IsValid(M.Body)) { if (HomeProps.IsValidIndex(i) && HomeProps[i]) { HomeProps[i]->SetVisibility(false); } for (int32 s = 0; s < 2; ++s) { if (HomeShade.IsValidIndex(i * 2 + s)) { HomeShade[i * 2 + s]->SetVisibility(false); } } continue; }
 		// Kapalı kapının arkasında kimse çizilmez: oyuncu içeride, kilitte ya da açık iç kapağa yakınsa görünür. Yürüyüş yine de sürer.
 		const bool bShow = bYouIn || bYouLock || FVector2D(Local(Hab, Eyes)).Size() < 470.0 || InOpen[Hab] > 0.f;
 		M.Body->SetActorHiddenInGame(!bShow);
@@ -558,6 +558,21 @@ void AA9BaseSite::HomeBody(int32 I, float Dt, const FTransform& Room, const FVec
 	M.Body->Place(Room, Hips, Q);
 	const FVector2D Lips = bTalk ? FVector2D(FMath::Max(0.0, FMath::Sin(T * 13.0) * 0.45 + FMath::Sin(T * 7.3) * 0.35), 0.3 + 0.3 * FMath::Sin(T * 5.1)) : FVector2D::ZeroVector;
 	M.Body->Step(Dt, Room.TransformPosition(LookTo), bTalk, Lips, Act);
+	while (HomeShade.Num() < 6)
+	{
+		UStaticMeshComponent* X = FaultPart(TEXT("/Engine/BasicShapes/Plane.Plane"));
+		X->SetCastShadow(false);
+		if (UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Crew/Materials/M_MH_Golge.M_MH_Golge"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { X->SetMaterial(0, Y); } else { X->SetHiddenInGame(true); }
+		HomeShade.Add(X);
+	}
+	for (int32 s = 0; s < 2; ++s)
+	{
+		UStaticMeshComponent* X = HomeShade[I * 2 + s];
+		X->SetVisibility(!M.Body->IsHidden() && !(bBed && E > 0.5));
+		const double High = Act.Foot[s].Z;
+		const FVector F(Act.Foot[s].X + Fwd.X * 7.0, Act.Foot[s].Y + Fwd.Y * 7.0, 0.7 + 0.1 * (I * 2 + s));
+		X->SetWorldTransform(FTransform(FRotator(0.0, M.Yaw, 0.0), F, FVector(0.46 + High * 0.012, 0.27 + High * 0.012, 1.0)) * Room);
+	}
 	M.bFirst = false;
 	++M.Frames;
 	if (bBusy && M.Beat > 3.5f) { M.Miss = FMath::Max(M.Body->Miss(0) * Act.Use[0], M.Body->Miss(1) * Act.Use[1]); }

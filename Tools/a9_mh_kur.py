@@ -30,6 +30,8 @@ def _():
     malzeme('M_MH_Goz',ISIK+'n=normalize(Nv);nl=dot(n,l);hm=.5+.5*dot(n,u);float3 i=.20+hm*.45+saturate(nl*.6+.4)*.75;i*=1.-.55*smoothstep(.15,.75,dot(n,u));float s=pow(saturate(dot(n,normalize(l+v))),520.)*2.6+pow(saturate(dot(n,normalize(u*.5+cross(u,v)*.6+v))),900.)*.9;return (T0.rgb*i+s)*.40*Guc')
     malzeme('M_MH_Dis',ISIK+'n=normalize(Nv);float3 i=.10+saturate(dot(n,v))*.75;return T0.rgb*i*.40*Guc')
     malzeme('M_MH_Sac',ISIK+'n=normalize(Nv);float f=M0.b;float3 t=normalize(cross(n,cross(u,n)));float th=dot(t,h);float sp=pow(sqrt(saturate(1.-th*th)),46.);float w=.35+.65*abs(dot(n,l));float3 i=.18+hm*.42+w*.75;return (Renk.rgb*(.65+.7*f)*i+sp*(.05+.10*f)*lerp(Renk.rgb,1.,.35))*.40*Guc',maske=True,two_sided=True,blend_mode=unreal.BlendMode.BLEND_MASKED,opacity_mask_clip_value=.33)
+    m=Mat('M_MH_Golge','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_MODULATE)      # ayağın yere değdiği yerdeki yumuşak gölge
+    m.cik(m.h('float r=length(uv-.5)*2.;float a=saturate(1.-r);a=a*a*(3.-2.*a);return lerp(1.,.34,a*Guc).xxx;',uv=m.n('TextureCoordinate'),Guc=m.sp('Guc',1.)),'MP_EMISSIVE_COLOR');m.bit()
     for a in('Deri','Kumas','Goz','Dis','Sac'): m=eal.load_asset(G+'Materials/M_MH_'+a);MEL.set_material_usage(m,unreal.MaterialUsage.MATUSAGE_SKELETAL_MESH);MEL.recompile_material(m);eal.save_loaded_asset(m)
 @adim('Modeller')
 def _():

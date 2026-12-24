@@ -145,6 +145,8 @@ private:
 	UStaticMeshComponent* HomeProp(int32 I, const TCHAR* Name);
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HomeProps;
 	TArray<FString> HomePropName;
+	/** Ayakların altındaki yumuşak gölge: kişi başına iki. */
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HomeShade;
 public:
 	void HomeTest(const TArray<FString>& Args);
 	static bool HomeCheck(FString& Out);
