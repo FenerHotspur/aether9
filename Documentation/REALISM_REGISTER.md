@@ -123,3 +123,10 @@ Every row marked wrong or decorative is work, not a feature.
 - **Reference:** NASA RASSOR: counter-rotating bucket drums, so the digging force of one side holds the other and a light machine can dig in one sixth gravity.
 - **Model:** the machine keeps the old digger's rules (route, load, charge). Drums turn only while it digs. Grains fall on parabolas at 1.62 m/s2 without air, on Mars at 3.72 m/s2 with a small drag.
 - **Limits:** the soil surface is not cut; the pit is a decal and a mound. Grain count is a picture choice, the tonnes come from the record.
+
+## Library in HAB-01 (24 December 2026)
+- **Reference:** paper books have flown; mass is the reason why there are few. The bookcase follows the owner's picture: books in clear boxes so that they stay in place when the base shakes.
+- **Model:** 19 books whose authors and translators died at least 70 years ago. Texts from Project Gutenberg with its name and licence text removed, as its terms ask for changed copies; publisher pages and the forewords of others are cut from two books. The place in each book is kept in the save.
+- **Not on the shelf:** The Art of War in the translation of Lionel Giles (he died in 1958), although it is in the owner's list.
+- **Limits:** English only. The bindings are pictures of old leather bindings, not of the first editions.
+- **Tests:** self-test "kitaplik", scenario `kt1`.

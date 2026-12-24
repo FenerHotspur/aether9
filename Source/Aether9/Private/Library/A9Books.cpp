@@ -24,7 +24,7 @@ namespace
 		{ TEXT("Moby-Dick"), TEXT("Herman Melville"), TEXT("1851") },
 		{ TEXT("War and Peace"), TEXT("Leo Tolstoy"), TEXT("English by Louise and Aylmer Maude, 1923") },
 		{ TEXT("Crime and Punishment"), TEXT("Fyodor Dostoevsky"), TEXT("English by Constance Garnett, 1914") },
-		{ TEXT("Twenty Thousand Leagues Under the Seas"), TEXT("Jules Verne"), TEXT("English by Lewis Mercier, 1872") },
+		{ TEXT("Twenty Thousand Leagues Under the Seas"), TEXT("Jules Verne"), TEXT("English by Lewis Mercier, 1872, slightly shortened") },
 		{ TEXT("Dracula"), TEXT("Bram Stoker"), TEXT("1897") },
 		{ TEXT("The Adventures of Sherlock Holmes"), TEXT("Arthur Conan Doyle"), TEXT("1892") },
 		{ TEXT("The Time Machine"), TEXT("H. G. Wells"), TEXT("1895") },

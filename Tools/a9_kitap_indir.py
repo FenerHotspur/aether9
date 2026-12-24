@@ -3,9 +3,11 @@
 import json,os,re,time,urllib.request
 P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=os.path.join(P,'Content','Data','Books');os.makedirs(D,exist_ok=True)
 # sıra: Tools/a9_kitap_doku.py ile aynı. no, kaynak no, başlıkta aranan, çevirmende aranan
-K=[(1727,'odyssey','butler'),(1497,'republic','jowett'),(15877,'aurelius','long'),(1004,'divine comedy','longfellow'),(829,'gulliver',''),(1342,'pride and prejudice',''),(521,'robinson crusoe',''),(996,'quixote','ormsby'),(84,'frankenstein',''),(11,'alice',''),(135,'mis','hapgood'),(2701,'moby',''),(2600,'war and peace','maude'),(2554,'crime and punishment','garnett'),(164,'twenty thousand leagues','mercier'),(345,'dracula',''),(1661,'sherlock',''),(35,'time machine',''),(36,'war of the worlds','')]
+K=[(1727,'odyssey','butler'),(1497,'republic','jowett'),(15877,'aurelius','long'),(1004,'divine comedy','longfellow'),(829,'gulliver',''),(1342,'pride and prejudice',''),(521,'robinson crusoe',''),(996,'quixote','ormsby'),(84,'frankenstein',''),(11,'alice',''),(135,'mis','hapgood'),(2701,'moby',''),(2600,'war and peace','maude'),(2554,'crime and punishment','garnett'),(164,'twenty thousand leagues',''),(345,'dracula',''),(1661,'sherlock',''),(35,'time machine',''),(36,'war of the worlds','')]
 R={'kitap':[],'hata':[]}
+# 164: kaynağın kendi kaydında çevirmen yazmaz; Online Books Page onu Lewis Page Mercier (ölümü 1875) çevirisi, hafif kısaltılmış, diye kaydeder.
 for n,(g,a,c) in enumerate(K):
+    if os.path.exists(os.path.join(D,'%02d.txt'%n)): continue
     try:
         for u in('https://www.gutenberg.org/cache/epub/%d/pg%d.txt'%(g,g),'https://www.gutenberg.org/files/%d/%d-0.txt'%(g,g)):
             try: t=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Aether9-Library/1.0 (one-time download)'}),timeout=120).read().decode('utf-8-sig','replace');break
