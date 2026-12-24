@@ -4,6 +4,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Mars/A9MarsAscent.h"
 #include "A9MarsSite.generated.h"
 
 USTRUCT()
@@ -44,6 +45,8 @@ struct FA9MarsSiteRecord
 	UPROPERTY() int32 Flights = 0;
 	UPROPERTY() int32 Repairs = 0;
 	UPROPERTY() int32 Storms = 0;
+	/** Mürettebatın dönüş aracı: önden gelir, oksijenini burada yapar (A9Ascent). */
+	UPROPERTY() FA9AscentRecord Ascent;
 	/** Kaydedilmez, her adımda araştırmadan gelir: daha gönderilmemiş makineler (bit), birlikte çalışmanın hızı. */
 	int32 Away = 0;
 	float Together = 1.f;

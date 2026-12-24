@@ -3794,6 +3794,105 @@ E: Greenhouse      Q: Leave the ship	E: Sera      Q: Gemiden çık
 E: Look at the plants      Q: Leave the ship	E: Bitkilere bak      Q: Gemiden çık
 Fresh food, and a little oxygen	Taze yiyecek ve biraz oksijen
 The machines still make most of the air	Havanın çoğunu yine makineler yapar
+Lunar base operations	Ay üssü çalışmaları
+Far side operations	Uzak yüz çalışmaları
+Lunar expedition	Ay keşif gezisi
+Lunar landing operations	Ay inişi
+The First Frontier	İlk Sınır
+FLIGHT PLAN    AETHER 9    TEST CARD	UÇUŞ PLANI    AETHER 9    DENEME KARTI
+FLIGHT PLAN    AETHER 9    *	UÇUŞ PLANI    AETHER 9    *
+Lunar surface operations	Ay yüzeyi çalışmaları
+Touchdown    # m/s	İniş    # m/s
+The crew's record keeps the flight. Try again when you are ready.	Uçuş mürettebat defterinde kalır. Hazır olunca yeniden dene.
+On the Moon	Ay'da
+TOUCHDOWN CONFIRMED	İNİŞ DOĞRULANDI
+INSERTION CONFIRMED	YÖRÜNGE DOĞRULANDI
+CAPTURE CONFIRMED	YAKALANMA DOĞRULANDI
+The surface of the Moon	Ay yüzeyi
+HATCH OPEN	KAPAK AÇIK
+BASE LOG    STAGE COMPLETE	ÜS GÜNLÜĞÜ    AŞAMA TAMAM
+The base is ready for the next step.	Üs bir sonraki adıma hazır.
+BASE LOG    * IN SERVICE	ÜS GÜNLÜĞÜ    * HİZMETTE
+SCIENCE DESK    DISCOVERY CONFIRMED	BİLİM MASASI    KEŞİF DOĞRULANDI
+New research is open to the teams.	Ekiplere yeni araştırma açıldı.
+*    RELEASED FOR SERVICE	*    KULLANIMA AÇILDI
+An experiment gave its result	Bir deney sonucunu verdi
+SCI-02    LABORATORY REPORT	SCI-02    LABORATUVAR RAPORU
+The numbers are in the station log.	Sayılar istasyon günlüğünde.
+LUNAR NEAR SIDE    BUILT BY HAND AND ROBOT	AY'IN YAKIN YÜZÜ    EL VE ROBOTLA KURULDU
+Drone	İHA
+From above	Yukarıdan
+REMOTE FLIGHT    SIGNAL ACQUIRED	UZAKTAN UÇUŞ    SİNYAL ALINDI
+ENTRY INTERFACE BEHIND YOU    THIN AIR AHEAD	GİRİŞ GERİDE KALDI    ÖNÜNDE İNCE HAVA
+The red shore	Kızıl kıyı
+Mars surface operations	Mars yüzeyi çalışmaları
+Best distance to the mark    # m	İşarete en iyi uzaklık    # m
+Your name is in the crew book again.	Adın yeniden mürettebat defterinde.
+TOUCHDOWN ON MARS	MARS'A İNİLDİ
+# hours to go	# saat kaldı
+# minutes to go	# dakika kaldı
+*     # % grown*	*     # % büyüdü*
+*     # hours, # kg	*     # saat, # kg
+*     condition # %	*     durumu # %
+*     worn out	*     aşındı
+*: # kg picked	*: # kg toplandı
+*: ready to pick	*: toplanmaya hazır
+*: the leaves hang. *	*: yapraklar sarkmış. *
+*: the plants died	*: bitkiler öldü
+1 / 2: other seeds      E: Sow	1 / 2: başka tohum      E: Ek
+1 / 2: other work	1 / 2: başka iş
+E: Pick	E: Topla
+Hold E: Repair	E basılı: Onar
+W A S D: walk      Q: Leave the room	W A S D: yürü      Q: Odadan çık
+Electronics bench	Elektronik masası
+Emergency oxygen	Acil oksijen
+Food dryer	Yemek kurutucu
+Air dryer	Hava kurutucu
+CO2 filter	CO2 filtresi
+Freezer	Dondurucu
+Ice melter	Buz eritici
+Metal press	Metal presi
+Nutrient	Besin
+Nutrient pump	Besin pompası
+Oxygen maker	Oksijen makinesi
+Plant rack	Bitki rafı
+Printer	Yazıcı
+Robot bench	Robot masası
+Water filter	Su filtresi
+Workbench	Tezgâh
+Solder	Lehim
+No light	Işık yok
+No seeds	Tohum yok
+No water or nutrient	Su ya da besin yok
+Not available	Kullanılamaz
+Not developed yet. See the research board	Henüz geliştirilmedi. Araştırma panosuna bak
+Repaired	Onarıldı
+Something already grows here	Burada zaten bir şey büyüyor
+Sown	Ekildi
+Started	Başladı
+Waiting for power	Güç bekliyor
+the leaves hang	yapraklar sarkmış
+ABOARD	GEMİDE
+AIR FAN	HAVA FANI
+ALL PIECES	TÜM PARÇALAR
+ARM	KOL
+SMOKE	DUMAN
+FIRE	YANGIN
+FLYING	UÇUYOR
+MOVING	HAREKETLİ
+TO LEAVE	KALKIŞA
+DAY #  *	GÜN #  *
+DAYS ON THE WAY	YOLDA GEÇEN GÜN
+DAYS TO WAIT	BEKLENECEK GÜN
+NEXT WAY TO MARS	MARS'A SONRAKİ YOL
+Mars: the ascent vehicle is on its way. It will wait there for the crew	Mars: kalkış aracı yola çıktı. Mürettebatı orada bekleyecek
+No way home: send the ascent vehicle first	Dönüş yolu yok: önce kalkış aracını gönder
+The ascent vehicle does not answer	Kalkış aracı yanıt vermiyor
+The ascent vehicle has # of # t oxygen	Kalkış aracında #2 tonun #1 tonu oksijen var
+The ascent vehicle has already flown	Kalkış aracı çoktan uçtu
+The ascent vehicle is full of oxygen made on Mars. The crew may land	Kalkış aracı Mars'ta yapılan oksijenle doldu. Mürettebat inebilir
+The ascent vehicle is still on the way	Kalkış aracı hâlâ yolda
+The ascent vehicle stands on Mars and answers by radio	Kalkış aracı Mars'ta duruyor ve telsize yanıt veriyor
 NOW	şimdi
 BEFORE	ÖNCEKİLER
 NOTE	NOT

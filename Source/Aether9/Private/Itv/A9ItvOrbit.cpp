@@ -535,6 +535,7 @@ void AA9ItvOrbit::Cabin(float Dt)
 			else if (Hit({ EKeys::Two, EKeys::Gamepad_DPad_Right })) { Life->Answer(2); }
 		}
 	}
+	if (Hit({ EKeys::LeftMouseButton, EKeys::Gamepad_FaceButton_Left })) { GrabLoose(); }
 	if (!Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom }) && !TestUse) { return; }
 	TestUse = false;
 	if (FireUse()) { return; }
@@ -773,6 +774,8 @@ FString AA9ItvOrbit::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("e")) { TestUse = true; }
 	else if (A == TEXT("teyp")) { PlayTape(); }
 	else if (A == TEXT("ye") && Args.Num() > 1) { EatFood(FCString::Atoi(*Args[1])); }
+	else if (A == TEXT("al")) { GrabLoose(); return FString::Printf(TEXT("elde %d, bakılan %d, çarpma %d"), LooseHeld, AimLoose(), LooseHits); }
+	else if (A == TEXT("don")) { Yaw += static_cast<float>(F(1)); Pitch += static_cast<float>(F(2)); }
 	else if (A == TEXT("it")) { TestGo = FVector(F(1), F(2), F(3)); TestLeft = Args.Num() > 4 ? static_cast<float>(F(4)) : 1.f; }
 	else if (A == TEXT("gir")) { Board(true); }
 	else if (A == TEXT("cik")) { Board(false); }

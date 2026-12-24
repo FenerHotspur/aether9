@@ -84,9 +84,9 @@ namespace
 	// ---- görev başlar: uçuş belgesinin kapağı, sol altta
 	void Dossier(const FStage& S, const FA9MomentCard& C, double T, double Exit, double Up)
 	{
-		const double X = S.L + 118.0, Y = 742.0 - Up, E = T - Exit, Drift = S.bReduced ? 0.0 : T;
+		const double X = S.L + 118.0, Y = 716.0 - Up, E = T - Exit, Drift = S.bReduced ? 0.0 : T;
 		const double Rule = OutQ(T / 0.8) * (1.0 - Smooth((E - 1.0) / 0.8));
-		S.Hair(X - 24.0, Y - 6.0 + 126.0 * (1.0 - Rule) * (E > 0.0 ? 1.0 : 0.0), X - 24.0, E > 0.0 ? Y + 120.0 : Y - 6.0 + 126.0 * Rule, 0.75);
+		S.Hair(X - 24.0, Y - 6.0 + 158.0 * (1.0 - Rule) * (E > 0.0 ? 1.0 : 0.0), X - 24.0, E > 0.0 ? Y + 152.0 : Y - 6.0 + 158.0 * Rule, 0.75);
 		// Belge satırı: daktilo gibi tek tek; en son o silinir.
 		const FString Meta = A9Language::T(C.Meta), Title = A9Language::T(C.Title).ToUpper(), Under = A9Language::T(C.Under);
 		const FSlateFontInfo FM = A9Type::Font(EFace::Mono, 15), FT = A9Type::Font(EFace::Light, 56), FU = A9Type::Font(EFace::Regular, 21);
@@ -98,7 +98,7 @@ namespace
 		for (int32 r = 0; r < Rows.Num(); ++r)
 		{
 			const double K = OutQ((T - 1.7 - 0.18 * r) / 1.0), Go = Smooth((E - 0.12 * r) / 0.6);
-			S.P.Text(Rows[r], FU, X - (S.bReduced ? 0.0 : 26.0 * (1.0 - K) + 30.0 * Go), Y + 92.0 + 27.0 * r, FLinearColor(0.76f, 0.74f, 0.68f, static_cast<float>(K * (1.0 - Go))));
+			S.P.Text(Rows[r], FU, X - (S.bReduced ? 0.0 : 26.0 * (1.0 - K) + 30.0 * Go), Y + 120.0 + 32.0 * r, FLinearColor(0.76f, 0.74f, 0.68f, static_cast<float>(K * (1.0 - Go))));
 		}
 		S.Dust(X - 30.0, Y - 60.0, 760.0, 220.0, T, Smooth(T / 1.5) * (1.0 - Smooth(E / 1.2)));
 	}
@@ -146,7 +146,7 @@ namespace
 		});
 		// 3. satır: sola kayarak gider.
 		const double K = OutQ((T - 2.2) / 1.1), KG = Smooth((E - 0.55) / 0.8);
-		S.Letters(Kind, A9Type::Font(EFace::Regular, 19), TEXT("k"), CX + (S.bReduced ? 0.0 : 34.0 * (1.0 - K) - 60.0 * KG), Y + 146.0, FLinearColor(0.74f, 0.72f, 0.66f), 0.5, 6.0, [&](int32, int32, double) { FGlyph G; G.A = K * (1.0 - KG); return G; });
+		S.Letters(Kind, A9Type::Font(EFace::Regular, 19), TEXT("k"), CX + (S.bReduced ? 0.0 : 34.0 * (1.0 - K) - 60.0 * KG), Y + 178.0, FLinearColor(0.74f, 0.72f, 0.66f), 0.5, 6.0, [&](int32, int32, double) { FGlyph G; G.A = K * (1.0 - KG); return G; });
 		// 4. satırlar: işaret çizilir; giderken tek tek aşağı düşer (Ay'da gibi ağır).
 		const FSlateFontInfo FR = A9Type::Font(EFace::Mono, 16);
 		for (int32 r = 0; r < FMath::Min(C.Rows.Num(), 4); ++r)
@@ -154,7 +154,7 @@ namespace
 			const FString Row = A9Language::T(C.Rows[r]);
 			const double In = OutQ((T - 3.0 - 0.32 * r) / 0.7), G = FMath::Max(0.0, E - 0.16 * (3 - r)), Fall = S.bReduced ? 0.0 : 0.5 * 160.0 * G * G, A = In * (1.0 - Smooth(G / 0.75));
 			if (A <= 0.004) { continue; }
-			const double Wd = S.P.Size(Row, FR).X, X0 = CX - Wd * 0.5 - 14.0, Y0 = Y + 198.0 + 29.0 * r + Fall, D = Clamp01((T - 3.2 - 0.32 * r) / 0.35);
+			const double Wd = S.P.Size(Row, FR).X, X0 = CX - Wd * 0.5 - 14.0, Y0 = Y + 232.0 + 32.0 * r + Fall, D = Clamp01((T - 3.2 - 0.32 * r) / 0.35);
 			const FVector2D P0(X0 - 14.0, Y0 + 11.0), P1(X0 - 9.0, Y0 + 16.0), P2(X0 + 1.0, Y0 + 4.0);
 			const FLinearColor Tick = A9Semiotic::Linear(EA9State::Normal, static_cast<float>(A));
 			if (D > 0.02) { TArray<FVector2D> L = { P0, D < 0.35 ? FMath::Lerp(P0, P1, D / 0.35) : P1 }; if (D > 0.35) { L.Add(FMath::Lerp(P1, P2, (D - 0.35) / 0.65)); } S.P.Line(L, Tick, 2.0); }
@@ -171,7 +171,7 @@ namespace
 		for (FVector2D& Q : Sh) { Q = FVector2D(CX, Y - 44.0) + Q * 9.0; }
 		if (Sh.Num()) { const FVector2D First = Sh[0]; Sh.Add(First); S.P.Line(Sh, A9Semiotic::Linear(EA9State::Critical, static_cast<float>(A * Last)), 1.8); }
 		S.P.Text(A9Language::T(C.Title), A9Type::Font(EFace::Light, 44, 60), CX, Y, FLinearColor(Ivory.R, Ivory.G, Ivory.B, static_cast<float>(A * Last)), 0.5);
-		S.P.Text(A9Language::T(C.Under), A9Type::Font(EFace::Regular, 20), CX, Y + 66.0, FLinearColor(0.70f, 0.68f, 0.62f, static_cast<float>(Smooth((T - 1.6) / 1.6) * (1.0 - Smooth(E / 1.0)))), 0.5);
+		S.P.Text(A9Language::T(C.Under), A9Type::Font(EFace::Regular, 20), CX, Y + 84.0, FLinearColor(0.70f, 0.68f, 0.62f, static_cast<float>(Smooth((T - 1.6) / 1.6) * (1.0 - Smooth(E / 1.0)))), 0.5);
 	}
 
 	// ---- yazısız işaret: çizilir, bir an durur, gider. Hedef: onay; kontrol noktası: üç çentik; kenetlenme: iki yay kapanır; tehlike geçti: halka açılır.
@@ -276,9 +276,9 @@ namespace
 		Part(Big, 0.5, 0.9, 1.8); Part(Small, 0.9, 0.8, 1.0); Part({ FVector2D(X + 48, Y - 56), FVector2D(X + 110, Y - 66) }, 1.3, 0.35, 1.4); Part({ FVector2D(X + 96, Y), FVector2D(X + 158, Y - 18) }, 1.3, 0.35, 1.4);
 		TArray<FVector2D> Back(Rib.GetData() + 11, 12); Part(Back, 1.6, 0.5, 1.4); Part({ FVector2D(X + 38, Y), FVector2D(X + 38, Y - 26), FVector2D(X + 58, Y - 26), FVector2D(X + 58, Y) }, 1.9, 0.4, 1.4);
 		const double TX = X + 214.0;
-		S.P.Text(A9Language::T(C.Meta).ToUpper(), A9Type::Font(EFace::Mono, 15), TX, Y - 74.0, FLinearColor(Stone.R, Stone.G, Stone.B, static_cast<float>(Smooth((T - 1.0) / 0.5) * (1.0 - Smooth((E - 0.9) / 0.6)))));
-		S.Letters(A9Language::T(C.Title), A9Type::Font(EFace::Light, 38), TEXT("b"), TX, Y - 56.0, Ivory, 0.0, 1.5, [&](int32 i, int32, double U) { FGlyph G = Rise(T, 1.3, 0.032, i, U, 0.0, S.bReduced, 10.0); const double Q = Smooth((E - 0.35 - 0.02 * i) / 0.6); G.A *= 1.0 - Q; G.Y += S.bReduced ? 0.0 : 8.0 * Q; return G; });
-		S.P.Text(A9Language::T(C.Under), A9Type::Font(EFace::Regular, 19), TX, Y - 6.0, FLinearColor(0.72f, 0.70f, 0.64f, static_cast<float>(Smooth((T - 2.1) / 0.8) * (1.0 - Smooth(E / 0.6)))));
+		S.P.Text(A9Language::T(C.Meta).ToUpper(), A9Type::Font(EFace::Mono, 15), TX, Y - 88.0, FLinearColor(Stone.R, Stone.G, Stone.B, static_cast<float>(Smooth((T - 1.0) / 0.5) * (1.0 - Smooth((E - 0.9) / 0.6)))));
+		S.Letters(A9Language::T(C.Title), A9Type::Font(EFace::Light, 38), TEXT("b"), TX, Y - 68.0, Ivory, 0.0, 1.5, [&](int32 i, int32, double U) { FGlyph G = Rise(T, 1.3, 0.032, i, U, 0.0, S.bReduced, 10.0); const double Q = Smooth((E - 0.35 - 0.02 * i) / 0.6); G.A *= 1.0 - Q; G.Y += S.bReduced ? 0.0 : 8.0 * Q; return G; });
+		S.P.Text(A9Language::T(C.Under), A9Type::Font(EFace::Regular, 19), TX, Y + 0.0, FLinearColor(0.72f, 0.70f, 0.64f, static_cast<float>(Smooth((T - 2.1) / 0.8) * (1.0 - Smooth(E / 0.6)))));
 	}
 
 	// ---- insan: mektup gibi tek cümle, sözcük sözcük

@@ -42,7 +42,7 @@ def _():
     # yaprak: örneklenmiş ağ; örnek verisi 0 sağlık (0 solgun 1 canlı), 1 sallanma, 2 evre
     m=Mat('M_A9_Foliage_Atlas',KL,blend_mode=unreal.BlendMode.BLEND_MASKED,two_sided=True);a=m.n('TextureSample',texture=T['Yaprak'])
     pi=lambda i,v:m.n('PerInstanceCustomData',data_index=i,const_default_value=v);s=pi(0,1.);sl=pi(1,0.);ev=pi(2,0.);lp=m.n('LocalPosition');z=m.n('Time');wp=m.n('WorldPosition')
-    c=m.h('return lerp(c*float3(1.25,.95,.45)*.75,c,saturate(s));',c=a,s=s);m.cik(c,'MP_BASE_COLOR');m.cik((a),'MP_OPACITY_MASK','A');m.cik(m.n('Constant',r=.62),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.25),'MP_SPECULAR')
+    c=m.h('return lerp(c*float3(1.25,.95,.45)*.75,c,saturate(sg));',c=a,sg=s);m.cik(c,'MP_BASE_COLOR');m.cik((a),'MP_OPACITY_MASK','A');m.cik(m.n('Constant',r=.62),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.25),'MP_SPECULAR')
     m.cik(m.h(ISIK+'return c*(g+saturate(pz)*.35)'+PE+';',c=c,**isik(m)),'MP_EMISSIVE_COLOR')
     m.cik(m.h('float h=saturate(lp.z/40.);h*=h;float t=z*5.+ev*6.28;return float3(sin(t),cos(t*.83),-abs(sin(t))*.25)*h*sl*5.;',lp=lp,z=z,ev=ev,sl=sl),'MP_WORLD_POSITION_OFFSET');mel.set_material_usage(m.m,unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES);m.bit()
     # çağ örnekleri: eski makine daha çok kullanılmıştır, boyanın tonu dönemle değişir
@@ -68,7 +68,15 @@ def _():
             q=x.find_socket(ad) or unreal.new_object(unreal.StaticMeshSocket,x)
             for a,v in dict(socket_name=ad,relative_location=unreal.Vector(*yer),relative_rotation=unreal.Rotator(roll=0,pitch=eg,yaw=yaw),relative_scale=unreal.Vector(ol,ol,ol),tag='A9').items(): q.set_editor_property(a,v)
             if not x.find_socket(ad): x.add_socket(q)
-        eal.save_loaded_asset(x,False);b=x.get_bounding_box();kutu=URT.get(n,{}).get('kutu',[])
+        kutu=URT.get(n,{}).get('kutu',[])
+        try:                                                              # çarpışma: üretim listesindeki kutular (UCX adları tanınmadı)
+            if kutu and SME.get_simple_collision_count(x)==0:
+                bs=x.get_editor_property('body_setup');ag=bs.get_editor_property('agg_geom');L=[]
+                for c_,b_ in kutu: q=unreal.KBoxElem();q.set_editor_property('center',unreal.Vector(*c_));q.set_editor_property('x',b_[0]);q.set_editor_property('y',b_[1]);q.set_editor_property('z',b_[2]);L.append(q)
+                ag.set_editor_property('box_elems',L);bs.set_editor_property('agg_geom',ag);x.set_editor_property('body_setup',bs)
+        except Exception as e_:
+            R.setdefault('carpisma',str(e_)[:200]);SME.add_simple_collisions(x,unreal.ScriptCollisionShapeType.BOX)
+        eal.save_loaded_asset(x,False);b=x.get_bounding_box()
         R['mesh'].append([n,[x.get_num_triangles(i) for i in range(x.get_num_lods())],len(x.static_materials),SME.get_simple_collision_count(x),len(kutu),len(URT.get(n,{}).get('soket',{})),bool(z.get_editor_property('enabled')),[round(v) for v in(b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z)]])
         if r:
             L=[x.get_num_triangles(i) for i in range(x.get_num_lods())]

@@ -8,6 +8,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
+#include "PhysicsEngine/BodySetup.h"
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
 
@@ -52,6 +53,7 @@ int32 UA9Touch::Put(const TCHAR* Path, const FVector& Local, const FRotator& Tur
 	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
 	const FKind* K = M ? KindOf(M->GetName()) : nullptr;
 	if (!K) { UE_LOG(LogTemp, Warning, TEXT("[A9] DOKUNMA eşyası yok: %s"), Path); return INDEX_NONE; }
+	if (!M->GetBodySetup() || M->GetBodySetup()->AggGeom.GetElementCount() == 0) { UE_LOG(LogTemp, Error, TEXT("[A9] DOKUNMA çarpışması yok, eşya kalkmaz: %s"), Path); }
 	UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(GetOwner());
 	C->SetStaticMesh(M);
 	C->SetMobility(EComponentMobility::Movable);

@@ -118,13 +118,23 @@ private:
 	/** Uzanınca alınabilen yiyecek ya da içecek; yoksa -1. */
 	int32 NearFood() const;
 	void EatFood(int32 K);
+	/** Elde tutulan eşya: yayla gelir, bırakılınca elin hızıyla gider; itiş oyuncuyu da ters yöne iter. */
+	void GrabLoose();
+	void DropLoose();
+	int32 AimLoose() const;
+	void KnockLoose(int32 K, double Speed);
+	int32 LooseHeld = -1, LooseHits = 0;
+	double LooseFar = 40.0;
+	FVector LooseHand = FVector::ZeroVector, LooseLastV = FVector::ZeroVector;
+	FQuat LooseTurn = FQuat::Identity;
+	float LooseShake = 0.f;
 	int32 Bite = -1;
 	float BiteT = 0.f;
 	FVector BiteFrom = FVector::ZeroVector;
 	int32 TapeNext = 0;
 	float TapeLeft = 0.f;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> TapeSound;
-	struct FLoose { FVector P; FVector V; FVector Spin; FQuat Q; double Size = 6.0; FVector Home; bool bStuck = false; };
+	struct FLoose { FVector P; FVector V; FVector Spin; FQuat Q; double Size = 6.0; FVector Home; bool bStuck = false; int32 Kind = 0; };
 	TArray<FLoose> Loose;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> LooseMesh;
 	// ---- yaşam destek fanının arızası (A9ItvFire.cpp) ----

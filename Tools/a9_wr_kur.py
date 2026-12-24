@@ -25,5 +25,5 @@ def _():
         x=iceri(K+'Modeller/%s.fbx'%n,KL,n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z)
         for i,s in enumerate(x.static_materials):
             y=G+KL+'/'+str(s.material_slot_name).split('.')[0];x.set_material(i,eal.load_asset(y)) if eal.does_asset_exist(y) else R['hata'].append('yuva %s %s'%(n,y))
-        eal.save_loaded_asset(x,False);b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),x.get_num_uv_channels(0),[round(v) for v in(b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z)]])
+        eal.save_loaded_asset(x,False);b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).get_num_uv_channels(x,0),[round(v) for v in(b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z)]])
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

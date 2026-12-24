@@ -11,6 +11,7 @@
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
+#include "PhysicsEngine/BodySetup.h"
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
 #include "InputCoreTypes.h"
@@ -150,6 +151,7 @@ void AA9Lounge::BuildProps()
 	{
 		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Moonbase/Meshes/%s.%s"), R.Mesh, R.Mesh), nullptr, LOAD_NoWarn | LOAD_Quiet);
 		if (!M) { UE_LOG(LogTemp, Error, TEXT("[A9] EKSIK MODEL: %s"), R.Mesh); continue; }
+		if (!M->GetBodySetup() || M->GetBodySetup()->AggGeom.GetElementCount() == 0) { UE_LOG(LogTemp, Error, TEXT("[A9] DOKUNMA çarpışması yok, eşya kalkmaz: %s"), R.Mesh); }
 		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
 		C->SetStaticMesh(M);
 		C->SetMobility(EComponentMobility::Movable);

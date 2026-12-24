@@ -68,6 +68,9 @@ void A9MarsSite::Tick(FA9MarsSiteRecord& R, float Hours, TArray<FString>& Out)
 		if (bSeen && !R.bFront) { Out.Add(TEXT("Mars: a dust front is on the horizon. It arrives in about six hours")); }
 		R.bFront = bSeen;
 		R.PanelDust = FMath::Clamp(R.PanelDust + (0.00008f + 0.0006f * FMath::Max(0.f, R.Tau - 0.7f)) * H, 0.f, 0.7f);
+		// Kalkış aracı: sahanın ilk ayından sonra yola çıkar; yerdeki tesisi, sahanın harcamadığı güçle çalışır.
+		if (R.Ascent.State == 0 && R.Hours > 720.0) { A9Ascent::Send(R.Ascent); Out.Add(TEXT("Mars: the ascent vehicle is on its way. It will wait there for the crew")); }
+		if (const FString Told = A9Ascent::Tick(R.Ascent, H, FMath::Max(0.f, PowerMade(R) - 15.f)); !Told.IsEmpty()) { Out.Add(TEXT("Mars: ") + Told); }
 		if (R.Supply >= 0.f)
 		{
 			R.Supply -= H;

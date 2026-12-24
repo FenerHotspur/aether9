@@ -3794,6 +3794,105 @@ E: Greenhouse      Q: Leave the ship	E: Drivhus      Q: Forlad skibet
 E: Look at the plants      Q: Leave the ship	E: Se på planterne      Q: Forlad skibet
 Fresh food, and a little oxygen	Frisk mad og lidt ilt
 The machines still make most of the air	Maskinerne laver stadig det meste af luften
+Lunar base operations	Månebasens drift
+Far side operations	Arbejde på bagsiden
+Lunar expedition	Måneekspedition
+Lunar landing operations	Landing på Månen
+The First Frontier	Den første grænse
+FLIGHT PLAN    AETHER 9    TEST CARD	FLYVEPLAN    AETHER 9    PRØVEKORT
+FLIGHT PLAN    AETHER 9    *	FLYVEPLAN    AETHER 9    *
+Lunar surface operations	Arbejde på Månens overflade
+Touchdown    # m/s	Landing    # m/s
+The crew's record keeps the flight. Try again when you are ready.	Flyvningen står i besætningens bog. Prøv igen, når du er klar.
+On the Moon	På Månen
+TOUCHDOWN CONFIRMED	LANDING BEKRÆFTET
+INSERTION CONFIRMED	KREDSLØB BEKRÆFTET
+CAPTURE CONFIRMED	INDFANGNING BEKRÆFTET
+The surface of the Moon	Månens overflade
+HATCH OPEN	LUGE ÅBEN
+BASE LOG    STAGE COMPLETE	BASELOG    TRIN FÆRDIGT
+The base is ready for the next step.	Basen er klar til næste trin.
+BASE LOG    * IN SERVICE	BASELOG    * I DRIFT
+SCIENCE DESK    DISCOVERY CONFIRMED	FORSKNING    OPDAGELSE BEKRÆFTET
+New research is open to the teams.	Ny forskning er åben for holdene.
+*    RELEASED FOR SERVICE	*    FRIGIVET TIL BRUG
+An experiment gave its result	Et forsøg gav sit resultat
+SCI-02    LABORATORY REPORT	SCI-02    LABORATORIERAPPORT
+The numbers are in the station log.	Tallene står i stationens log.
+LUNAR NEAR SIDE    BUILT BY HAND AND ROBOT	MÅNENS FORSIDE    BYGGET AF HÅND OG ROBOT
+Drone	Drone
+From above	Fra oven
+REMOTE FLIGHT    SIGNAL ACQUIRED	FJERNFLYVNING    SIGNAL FUNDET
+ENTRY INTERFACE BEHIND YOU    THIN AIR AHEAD	INDFLYVNINGEN ER BAG DIG    TYND LUFT FORUDE
+The red shore	Den røde kyst
+Mars surface operations	Arbejde på Mars' overflade
+Best distance to the mark    # m	Bedste afstand til mærket    # m
+Your name is in the crew book again.	Dit navn står i besætningsbogen igen.
+TOUCHDOWN ON MARS	LANDET PÅ MARS
+# hours to go	# timer tilbage
+# minutes to go	# minutter tilbage
+*     # % grown*	*     # % vokset*
+*     # hours, # kg	*     # timer, # kg
+*     condition # %	*     tilstand # %
+*     worn out	*     slidt op
+*: # kg picked	*: # kg høstet
+*: ready to pick	*: klar til høst
+*: the leaves hang. *	*: bladene hænger. *
+*: the plants died	*: planterne døde
+1 / 2: other seeds      E: Sow	1 / 2: andre frø      E: Så
+1 / 2: other work	1 / 2: andet arbejde
+E: Pick	E: Høst
+Hold E: Repair	Hold E: Reparér
+W A S D: walk      Q: Leave the room	W A S D: gå      Q: Forlad rummet
+Electronics bench	Elektronikbord
+Emergency oxygen	Nødilt
+Food dryer	Madtørrer
+Air dryer	Lufttørrer
+CO2 filter	CO2-filter
+Freezer	Fryser
+Ice melter	Issmelter
+Metal press	Metalpresse
+Nutrient	Næring
+Nutrient pump	Næringspumpe
+Oxygen maker	Iltmaskine
+Plant rack	Plantereol
+Printer	Printer
+Robot bench	Robotbord
+Water filter	Vandfilter
+Workbench	Arbejdsbord
+Solder	Loddetin
+No light	Intet lys
+No seeds	Ingen frø
+No water or nutrient	Intet vand eller næring
+Not available	Ikke tilgængelig
+Not developed yet. See the research board	Ikke udviklet endnu. Se forskningstavlen
+Repaired	Repareret
+Something already grows here	Her gror allerede noget
+Sown	Sået
+Started	Startet
+Waiting for power	Venter på strøm
+the leaves hang	bladene hænger
+ABOARD	OM BORD
+AIR FAN	LUFTBLÆSER
+ALL PIECES	ALLE DELE
+ARM	ARM
+SMOKE	RØG
+FIRE	ILD
+FLYING	FLYVER
+MOVING	BEVÆGER SIG
+TO LEAVE	TIL AFGANG
+DAY #  *	DAG #  *
+DAYS ON THE WAY	DAGE UNDERVEJS
+DAYS TO WAIT	DAGE AT VENTE
+NEXT WAY TO MARS	NÆSTE VEJ TIL MARS
+Mars: the ascent vehicle is on its way. It will wait there for the crew	Mars: opstigningsfartøjet er på vej. Det venter på besætningen
+No way home: send the ascent vehicle first	Ingen vej hjem: send opstigningsfartøjet først
+The ascent vehicle does not answer	Opstigningsfartøjet svarer ikke
+The ascent vehicle has # of # t oxygen	Opstigningsfartøjet har # af # t ilt
+The ascent vehicle has already flown	Opstigningsfartøjet er allerede fløjet
+The ascent vehicle is full of oxygen made on Mars. The crew may land	Opstigningsfartøjet er fyldt med ilt lavet på Mars. Besætningen må lande
+The ascent vehicle is still on the way	Opstigningsfartøjet er stadig på vej
+The ascent vehicle stands on Mars and answers by radio	Opstigningsfartøjet står på Mars og svarer på radioen
 NOW	nu
 BEFORE	FØR
 NOTE	NOTE

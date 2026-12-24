@@ -1,0 +1,100 @@
+; 24 Aralık 2026: sunum kartları, üretim katı, ITV-01 köprüsü, Mars kalkış aracı
+Lunar base operations|Månebasens drift|Ay üssü çalışmaları
+Far side operations|Arbejde på bagsiden|Uzak yüz çalışmaları
+Lunar expedition|Måneekspedition|Ay keşif gezisi
+Lunar landing operations|Landing på Månen|Ay inişi
+The First Frontier|Den første grænse|İlk Sınır
+FLIGHT PLAN    AETHER 9    TEST CARD|FLYVEPLAN    AETHER 9    PRØVEKORT|UÇUŞ PLANI    AETHER 9    DENEME KARTI
+FLIGHT PLAN    AETHER 9    *|FLYVEPLAN    AETHER 9    *|UÇUŞ PLANI    AETHER 9    *
+Lunar surface operations|Arbejde på Månens overflade|Ay yüzeyi çalışmaları
+Touchdown    # m/s|Landing    # m/s|İniş    # m/s
+The crew's record keeps the flight. Try again when you are ready.|Flyvningen står i besætningens bog. Prøv igen, når du er klar.|Uçuş mürettebat defterinde kalır. Hazır olunca yeniden dene.
+On the Moon|På Månen|Ay'da
+TOUCHDOWN CONFIRMED|LANDING BEKRÆFTET|İNİŞ DOĞRULANDI
+INSERTION CONFIRMED|KREDSLØB BEKRÆFTET|YÖRÜNGE DOĞRULANDI
+CAPTURE CONFIRMED|INDFANGNING BEKRÆFTET|YAKALANMA DOĞRULANDI
+The surface of the Moon|Månens overflade|Ay yüzeyi
+HATCH OPEN|LUGE ÅBEN|KAPAK AÇIK
+BASE LOG    STAGE COMPLETE|BASELOG    TRIN FÆRDIGT|ÜS GÜNLÜĞÜ    AŞAMA TAMAM
+The base is ready for the next step.|Basen er klar til næste trin.|Üs bir sonraki adıma hazır.
+BASE LOG    * IN SERVICE|BASELOG    * I DRIFT|ÜS GÜNLÜĞÜ    * HİZMETTE
+SCIENCE DESK    DISCOVERY CONFIRMED|FORSKNING    OPDAGELSE BEKRÆFTET|BİLİM MASASI    KEŞİF DOĞRULANDI
+New research is open to the teams.|Ny forskning er åben for holdene.|Ekiplere yeni araştırma açıldı.
+*    RELEASED FOR SERVICE|*    FRIGIVET TIL BRUG|*    KULLANIMA AÇILDI
+An experiment gave its result|Et forsøg gav sit resultat|Bir deney sonucunu verdi
+SCI-02    LABORATORY REPORT|SCI-02    LABORATORIERAPPORT|SCI-02    LABORATUVAR RAPORU
+The numbers are in the station log.|Tallene står i stationens log.|Sayılar istasyon günlüğünde.
+LUNAR NEAR SIDE    BUILT BY HAND AND ROBOT|MÅNENS FORSIDE    BYGGET AF HÅND OG ROBOT|AY'IN YAKIN YÜZÜ    EL VE ROBOTLA KURULDU
+Drone|Drone|İHA
+From above|Fra oven|Yukarıdan
+REMOTE FLIGHT    SIGNAL ACQUIRED|FJERNFLYVNING    SIGNAL FUNDET|UZAKTAN UÇUŞ    SİNYAL ALINDI
+ENTRY INTERFACE BEHIND YOU    THIN AIR AHEAD|INDFLYVNINGEN ER BAG DIG    TYND LUFT FORUDE|GİRİŞ GERİDE KALDI    ÖNÜNDE İNCE HAVA
+The red shore|Den røde kyst|Kızıl kıyı
+Mars surface operations|Arbejde på Mars' overflade|Mars yüzeyi çalışmaları
+Best distance to the mark    # m|Bedste afstand til mærket    # m|İşarete en iyi uzaklık    # m
+Your name is in the crew book again.|Dit navn står i besætningsbogen igen.|Adın yeniden mürettebat defterinde.
+TOUCHDOWN ON MARS|LANDET PÅ MARS|MARS'A İNİLDİ
+# hours to go|# timer tilbage|# saat kaldı
+# minutes to go|# minutter tilbage|# dakika kaldı
+*     # % grown*|*     # % vokset*|*     # % büyüdü*
+*     # hours, # kg|*     # timer, # kg|*     # saat, # kg
+*     condition # %|*     tilstand # %|*     durumu # %
+*     worn out|*     slidt op|*     aşındı
+*: # kg picked|*: # kg høstet|*: # kg toplandı
+*: ready to pick|*: klar til høst|*: toplanmaya hazır
+*: the leaves hang. *|*: bladene hænger. *|*: yapraklar sarkmış. *
+*: the plants died|*: planterne døde|*: bitkiler öldü
+1 / 2: other seeds      E: Sow|1 / 2: andre frø      E: Så|1 / 2: başka tohum      E: Ek
+1 / 2: other work|1 / 2: andet arbejde|1 / 2: başka iş
+E: Pick|E: Høst|E: Topla
+Hold E: Repair|Hold E: Reparér|E basılı: Onar
+W A S D: walk      Q: Leave the room|W A S D: gå      Q: Forlad rummet|W A S D: yürü      Q: Odadan çık
+Electronics bench|Elektronikbord|Elektronik masası
+Emergency oxygen|Nødilt|Acil oksijen
+Food dryer|Madtørrer|Yemek kurutucu
+Air dryer|Lufttørrer|Hava kurutucu
+CO2 filter|CO2-filter|CO2 filtresi
+Freezer|Fryser|Dondurucu
+Ice melter|Issmelter|Buz eritici
+Metal press|Metalpresse|Metal presi
+Nutrient|Næring|Besin
+Nutrient pump|Næringspumpe|Besin pompası
+Oxygen maker|Iltmaskine|Oksijen makinesi
+Plant rack|Plantereol|Bitki rafı
+Printer|Printer|Yazıcı
+Robot bench|Robotbord|Robot masası
+Water filter|Vandfilter|Su filtresi
+Workbench|Arbejdsbord|Tezgâh
+Solder|Loddetin|Lehim
+No light|Intet lys|Işık yok
+No seeds|Ingen frø|Tohum yok
+No water or nutrient|Intet vand eller næring|Su ya da besin yok
+Not available|Ikke tilgængelig|Kullanılamaz
+Not developed yet. See the research board|Ikke udviklet endnu. Se forskningstavlen|Henüz geliştirilmedi. Araştırma panosuna bak
+Repaired|Repareret|Onarıldı
+Something already grows here|Her gror allerede noget|Burada zaten bir şey büyüyor
+Sown|Sået|Ekildi
+Started|Startet|Başladı
+Waiting for power|Venter på strøm|Güç bekliyor
+the leaves hang|bladene hænger|yapraklar sarkmış
+ABOARD|OM BORD|GEMİDE
+AIR FAN|LUFTBLÆSER|HAVA FANI
+ALL PIECES|ALLE DELE|TÜM PARÇALAR
+ARM|ARM|KOL
+SMOKE|RØG|DUMAN
+FIRE|ILD|YANGIN
+FLYING|FLYVER|UÇUYOR
+MOVING|BEVÆGER SIG|HAREKETLİ
+TO LEAVE|TIL AFGANG|KALKIŞA
+DAY #  *|DAG #  *|GÜN #  *
+DAYS ON THE WAY|DAGE UNDERVEJS|YOLDA GEÇEN GÜN
+DAYS TO WAIT|DAGE AT VENTE|BEKLENECEK GÜN
+NEXT WAY TO MARS|NÆSTE VEJ TIL MARS|MARS'A SONRAKİ YOL
+Mars: the ascent vehicle is on its way. It will wait there for the crew|Mars: opstigningsfartøjet er på vej. Det venter på besætningen|Mars: kalkış aracı yola çıktı. Mürettebatı orada bekleyecek
+No way home: send the ascent vehicle first|Ingen vej hjem: send opstigningsfartøjet først|Dönüş yolu yok: önce kalkış aracını gönder
+The ascent vehicle does not answer|Opstigningsfartøjet svarer ikke|Kalkış aracı yanıt vermiyor
+The ascent vehicle has # of # t oxygen|Opstigningsfartøjet har # af # t ilt|Kalkış aracında #2 tonun #1 tonu oksijen var
+The ascent vehicle has already flown|Opstigningsfartøjet er allerede fløjet|Kalkış aracı çoktan uçtu
+The ascent vehicle is full of oxygen made on Mars. The crew may land|Opstigningsfartøjet er fyldt med ilt lavet på Mars. Besætningen må lande|Kalkış aracı Mars'ta yapılan oksijenle doldu. Mürettebat inebilir
+The ascent vehicle is still on the way|Opstigningsfartøjet er stadig på vej|Kalkış aracı hâlâ yolda
+The ascent vehicle stands on Mars and answers by radio|Opstigningsfartøjet står på Mars og svarer på radioen|Kalkış aracı Mars'ta duruyor ve telsize yanıt veriyor

@@ -17,5 +17,14 @@ def _():
         t=unreal.AssetImportTask()
         for k,v in dict(filename=S+f,destination_path=G+'Audio',automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
         at.import_asset_tasks([t]);R['ses'].append([f,bool(eal.load_asset(G+'Audio/'+f[:-4]))])
+@adim('Carpisma')
+def _():
+    # Çarpışması olmayan eşya fizikle yürümez: ele alınır ama yerinden kalkmaz (24 Aralık 2026, fincan).
+    SME=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['carpisma']=[]
+    L=[a.split('.')[0] for a in eal.list_assets(G+'Meshes',False) if '/SM_LN_Fincan' in a or '/SM_LN_Tas' in a or any('/SM_AL_'+k+'.' in a for k in('Osiloskop','Dozimetre','Telsiz','Kartus','Tup'))]
+    for a in sorted(L):
+        x=eal.load_asset(a);s0=SME.get_simple_collision_count(x);c0=SME.get_convex_collision_count(x)
+        if s0+c0==0: SME.add_simple_collisions(x,unreal.ScriptCollisionShapeType.CYLINDER if 0 else unreal.ScriptCollisionShapeType.NDOP18);eal.save_loaded_asset(x,False)
+        R['carpisma'].append([a.split('/')[-1],s0,c0,SME.get_simple_collision_count(x),SME.get_convex_collision_count(x),str(x.get_editor_property('body_setup').get_editor_property('collision_trace_flag'))])
 R['bitti']=True;kaydet()
 unreal.SystemLibrary.quit_editor()

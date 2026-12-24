@@ -23,6 +23,7 @@
 #include "Environment/A9CabinToys.h"
 #include "Environment/A9Slosh.h"
 #include "Environment/A9Touch.h"
+#include "Mars/A9MarsAscent.h"
 #include "Presentation/A9Moment.h"
 #include "Production/A9Production.h"
 #include "Semiotic/A9Semiotic.h"
@@ -617,6 +618,8 @@ namespace
 					X.Check(TEXT("onemli anlar: tek sira, tekrar yok, imzalar ust uste binmez, muzik cogunlukla susar"), bMoment, MomentText);
 					FString MadeText; const bool bMade = A9Prod::SelfTest(MadeText);
 					X.Check(TEXT("uretim makineleri: malzeme, elektrik, asinma, ariza, tamir"), bMade, MadeText);
+					FString HomeText; const bool bHome = A9Ascent::SelfTest(HomeText);
+					X.Check(TEXT("Mars kalkis araci: ucus ITV-01'e yeter, eksik oksijenle yetmez, hazir olmadan inilmez"), bHome, HomeText);
 					FString TouchText; const bool bTouch = UA9Touch::SelfTest(TouchText);
 					X.Check(TEXT("dokunulan esya: her esyanin kutlesi ve sesi var, el hafifi hizli agiri yavas izler"), bTouch, TouchText);
 					FString FluidText; const bool bFluid = FA9Slosh::SelfTest(FluidText);

@@ -133,3 +133,15 @@ Every row marked wrong or decorative is work, not a feature.
 - **Not on the shelf:** The Art of War in the translation of Lionel Giles (he died in 1958), although it is in the owner's list.
 - **Limits:** English only. The bindings are pictures of old leather bindings, not of the first editions.
 - **Tests:** self-test "kitaplik", scenario `kt1`.
+
+## Mars ascent vehicle (24 December 2026)
+**Reference.** [Polsgrove and others 2017, NASA](https://ntrs.nasa.gov/api/citations/20170003391/downloads/20170003391.pdf): 42.9 t at liftoff, cabin 4.2 t, 25.0 t oxygen, 7.9 t methane, 300 and 100 kN, two stages, delivered before the crew.
+**Model.** Flight in a vertical plane with real Mars gravity, thin air, rotation (239 m/s to the east) and falling mass. Result of the simulation: engine off after 463 s at 73 km, coast to 250 km, then one more burn to the one-sol orbit of ITV-01 with 1.7 t of propellant left. With 70 % of the oxygen it does not reach the ship.
+**Chosen here, not in the source.** The split of dry mass and propellant between the stages, specific impulse 360 s, frontal area 16 m2, pitch programme, 12 kWh for each kg of oxygen (the theoretical minimum is about 4.9), 25 kW plant, 500 days of filling.
+**Limits.** No steering errors, no engine failure, no rendezvous yet. There is no model and no playable flight yet.
+**Tests.** `A9Ascent::SelfTest`.
+
+## Production floor (24 December 2026)
+**Reference.** Owner's asset pack (`Kaynak_Varliklar/Paket/Belge`): recipes, machines and crops.
+**Limits.** Game values, not measurements: growth in 36 to 480 hours (real lettuce needs about 30 days, potatoes 90 to 120), one plant bed uses a tenth of its water because the dryer returns the rest, 1.8 kg of food for one person and day. The oxygen recipe uses 3.5 kWh for each kg of water; splitting water needs at least about 4.4 kWh, so this number of the pack is too low and is marked for the owner's decision.
+**Tests.** `A9Prod::SelfTest`.

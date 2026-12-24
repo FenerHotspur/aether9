@@ -16,6 +16,15 @@ for i in range(3):
     yaz('SW_DK_Pil_%d'%(i+1),topla(.4,[(.02+r.uniform(0,.01),1,vur([(690*c,1.,.010),(1720*c,.6,.007)],.1,.0004,.4,.002)),(.11+r.uniform(0,.03),.6,vur([(740*c,1.,.009),(1840*c,.6,.006)],.1,.0004,.4,.002))]),.5)
     yaz('SW_DK_Makara_%d'%(i+1),topla(.5,[(.02+k*.045+r.uniform(0,.012),.9*np.exp(-k/3),vur([(1180*c,1.,.007),(2450*c,.7,.005),(520*c,.5,.010)],.08,.0004,.5,.002)) for k in range(6)]),.45)
     yaz('SW_DK_Cam_%d'%(i+1),topla(.5,[(.02+k*.08+r.uniform(0,.03),.8**k,vur([(3150*c,1.,.05),(4820*c,.6,.035),(7100*c,.3,.02)],.3,.0004,.15,.002)) for k in range(3)]),.28)
+    n=int(.32*SR);t=np.arange(n)/SR;g=r.normal(0,1,n)
+    yaz('SW_DK_Kagit_%d'%(i+1),bant(g,700,5200)*np.exp(-t/.022)+.5*bant(np.roll(g,99),1400,7800)*np.exp(-((t-.055-.01*i)/.02)**2),.3)                      # defter, fotoğraf: kısa hışırtı
+    h=np.zeros(n)
+    for k in range(26): j=int(abs(r.normal(0,.055))*SR);q=int(.004*SR);h[j:j+q]+=r.uniform(.3,1)*r.normal(0,1,min(q,n-j))*np.exp(-np.arange(min(q,n-j))/(.0009*SR))
+    yaz('SW_DK_Folyo_%d'%(i+1),bant(h,1100,9000)+.35*bant(g,180,520)*np.exp(-t/.03),.34)                                                                   # folyo poşet: çıtırtı ve yumuşak gövde
+    if i==0:
+        n=int(.42*SR);h=np.zeros(n)
+        for k in range(150): j=int((k/150)**1.15*.30*SR);q=int(.003*SR);h[j:j+q]+=r.uniform(.3,1)*r.normal(0,1,q)*np.exp(-np.arange(q)/(.0007*SR))
+        yaz('SW_DK_Cirt_1',bant(h,900,7500),.4)                                                                                                             # cırt cırt açılması
 # uzak yazıcı: satır başına ~46 vuruş/s yerine daha seyrek duyulan mekanik tıkırtı, satır sonunda silindir
 if 1:
     P2=P.replace('/Dokunma/','/Imza/');L=[];t0=.35;q=np.random.default_rng(3)
