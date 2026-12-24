@@ -2,6 +2,7 @@
 
 #include "Audio/A9AcousticsSubsystem.h"
 
+#include "AudioMixerBlueprintLibrary.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -12,10 +13,12 @@
 #include "Kismet/GameplayStatics.h"
 #include "Mars/A9MarsLander.h"
 #include "Moonbase/A9BaseSite.h"
+#include "Player/A9RideShake.h"
 #include "Production/A9WorksRoom.h"
 #include "Sound/ReverbEffect.h"
 #include "Sound/SoundAttenuation.h"
 #include "Station/A9OrbitalStation.h"
+#include "SubmixEffects/AudioMixerSubmixEffectEQ.h"
 #include "UI/A9MenuSubsystem.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Acoustics, Log, All);
@@ -70,8 +73,11 @@ USoundAttenuation* A9Acoustics::Near(const UObject* Context)
 	return S ? S->GetNear() : nullptr;
 }
 
+float A9Acoustics::Faint(float Dark) { return FMath::SmoothStep(0.35f, 1.f, Dark); }
+
 FString A9Acoustics::SelfTest()
 {
+	if (Faint(0.f) != 0.f || Faint(0.3f) != 0.f || Faint(1.f) != 1.f || Faint(0.6f) >= Faint(0.8f)) { return TEXT("bayılmada işitme"); }
 	const float C = Decay(Room(ERoom::Cabin)), L = Decay(Room(ERoom::Lounge)), F = Decay(Room(ERoom::Works));
 	if (!(C > 0.08f && C < 0.2f)) { return FString::Printf(TEXT("kabin %.2f"), C); }
 	if (!(C < L && L < F && F < 1.6f)) { return FString::Printf(TEXT("sıra %.2f %.2f %.2f"), C, L, F); }
@@ -119,8 +125,46 @@ A9Acoustics::ERoom UA9AcousticsSubsystem::Where() const
 	return ERoom::None;
 }
 
+void UA9AcousticsSubsystem::Deinitialize()
+{
+	if (bEar && Ear) { UAudioMixerBlueprintLibrary::RemoveMasterSubmixEffect(this, Ear); bEar = false; }
+	Super::Deinitialize();
+}
+
+void UA9AcousticsSubsystem::Ears(float DeltaTime)
+{
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
+	const UA9RideShake* Ride = PC && PC->PlayerCameraManager ? Cast<UA9RideShake>(PC->PlayerCameraManager->FindCameraModifierByClass(UA9RideShake::StaticClass())) : nullptr;
+	const float Want = Ride && !(Menu && Menu->IsMenuOpen()) ? A9Acoustics::Faint(1.f - Ride->GetAwake()) : 0.f;
+	EarNow = FMath::FInterpConstantTo(EarNow, Want, DeltaTime, 1.4f);
+	if (EarNow <= 0.f)
+	{
+		if (bEar) { UAudioMixerBlueprintLibrary::RemoveMasterSubmixEffect(this, Ear); bEar = false; EarSet = -1.f; UE_LOG(LogA9Acoustics, Display, TEXT("[A9] KULAK açıldı")); }
+		return;
+	}
+	if (bEar && FMath::Abs(EarNow - EarSet) < 0.02f) { return; }
+	if (!Ear) { Ear = NewObject<USubmixEffectSubmixEQPreset>(this); }
+	// Tizden pese doğru kapanır. Tam bayılmada yalnız göğüste duyulan alçak gürleme kalır.
+	FSubmixEffectSubmixEQSettings Q;
+	static const float Hz[4] = { 700.f, 1900.f, 5000.f, 12000.f }, Db[4] = { -16.f, -30.f, -42.f, -42.f };
+	for (int32 i = 0; i < 4; ++i)
+	{
+		FSubmixEffectEQBand B;
+		B.bEnabled = true;
+		B.Frequency = Hz[i];
+		B.Bandwidth = 1.9f;
+		B.GainDb = Db[i] * EarNow;
+		Q.EQBands.Add(B);
+	}
+	Ear->SetSettings(Q);
+	EarSet = EarNow;
+	if (!bEar) { UAudioMixerBlueprintLibrary::AddMasterSubmixEffect(this, Ear); bEar = true; UE_LOG(LogA9Acoustics, Display, TEXT("[A9] KULAK boğuluyor")); }
+}
+
 void UA9AcousticsSubsystem::Tick(float DeltaTime)
 {
+	if (GetWorld()->HasBegunPlay()) { Ears(DeltaTime); }
 	Poll -= DeltaTime;
 	if (Poll > 0.f || !GetWorld()->HasBegunPlay()) { return; }
 	Poll = 0.25f;

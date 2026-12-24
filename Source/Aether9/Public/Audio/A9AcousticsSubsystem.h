@@ -25,6 +25,8 @@ namespace A9Acoustics
 	AETHER9_API void Send(FSoundAttenuationSettings& S);
 	/** Kendi ayarı olmayan yakın sesler için ortak ayar. */
 	AETHER9_API USoundAttenuation* Near(const UObject* Context);
+	/** Bayılırken kulağın payı (0 açık, 1 uzak): görme önce, işitme en son gider. */
+	AETHER9_API float Faint(float Dark);
 	AETHER9_API FString SelfTest();
 }
 
@@ -37,6 +39,7 @@ public:
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
+	virtual void Deinitialize() override;
 	USoundAttenuation* GetNear();
 	FString State() const;
 
@@ -46,4 +49,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> Shared;
 	A9Acoustics::ERoom Now = A9Acoustics::ERoom::None;
 	float Poll = 0.f;
+	/** Bilinç giderken bütün ses boğulur: ana karışımda tek süzgeç, ses başına ek yük yok. */
+	void Ears(float DeltaTime);
+	UPROPERTY(Transient) TObjectPtr<class USubmixEffectSubmixEQPreset> Ear;
+	float EarNow = 0.f, EarSet = -1.f;
+	bool bEar = false;
 };
