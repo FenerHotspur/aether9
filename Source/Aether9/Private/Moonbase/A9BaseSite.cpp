@@ -45,6 +45,7 @@
 #include "Operations/A9OpsRoom.h"
 #include "UObject/UObjectIterator.h"
 #include "UI/A9BaseBoardWidget.h"
+#include "UI/A9BookWidget.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9BaseSite, Log, All);
 

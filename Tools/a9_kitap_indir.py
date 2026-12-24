@@ -3,6 +3,7 @@
 import json,os,re,time,urllib.request
 P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=os.path.join(P,'Content','Data','Books');os.makedirs(D,exist_ok=True)
 # sıra: Tools/a9_kitap_doku.py ile aynı. no, kaynak no, başlıkta aranan, çevirmende aranan
+YENI=[]
 K=[(1727,'odyssey','butler'),(1497,'republic','jowett'),(15877,'aurelius','long'),(1004,'divine comedy','longfellow'),(829,'gulliver',''),(1342,'pride and prejudice',''),(521,'robinson crusoe',''),(996,'quixote','ormsby'),(84,'frankenstein',''),(11,'alice',''),(135,'mis','hapgood'),(2701,'moby',''),(2600,'war and peace','maude'),(2554,'crime and punishment','garnett'),(164,'twenty thousand leagues',''),(345,'dracula',''),(1661,'sherlock',''),(35,'time machine',''),(36,'war of the worlds','')]
 R={'kitap':[],'hata':[]}
 # 164: kaynağın kendi kaydında çevirmen yazmaz; Online Books Page onu Lewis Page Mercier (ölümü 1875) çevirisi, hafif kısaltılmış, diye kaydeder.
@@ -23,9 +24,10 @@ for n,(g,a,c) in enumerate(K):
             sat.append('\n'.join(q.strip() for q in L) if siir or max(map(len,L))<44 else ' '.join(q.strip() for q in L))
         x='\n\n'.join(sat).replace('_','').replace('--','\u2014');x=re.sub(r'(?i)project gutenberg\S*','',x);x=re.sub(r' {2,}',' ',x)
         ok=a in ad.lower() and (not c or c in (cv+x[:6000]).lower());f=os.path.join(D,'%02d.txt'%n)
-        if ok: open(f,'w',encoding='utf-8',newline='\n').write(x)
+        if ok: open(f,'w',encoding='utf-8',newline='\n').write(x);YENI.append(str(n))
         else: R['hata'].append([n,g,'başlık ya da çevirmen tutmadı',ad,cv])
         R['kitap'].append([n,g,ad,cv,len(x),ok,x[:300]])
     except Exception as e: R['hata'].append([n,g,str(e)[:200]])
     json.dump(R,open(os.path.join(P,'Saved','A9_Kitap.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1);time.sleep(3)
 R['bitti']=True;json.dump(R,open(os.path.join(P,'Saved','A9_Kitap.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+if YENI: import subprocess,sys;subprocess.run([sys.executable,os.path.join(P,'Tools','a9_kitap_temiz.py'),D]+YENI)
