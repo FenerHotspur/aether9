@@ -91,6 +91,7 @@ namespace
 			}
 			else if (S && A == TEXT("drone") && A9Save::IsTest()) { S->OpenDrone(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0); }
 			else if (S && A == TEXT("jeoloji") && A9Save::IsTest()) { TArray<FString> Rest = Args; Rest.RemoveAt(0); S->GeoTest(Rest); }
+			else if (S && A == TEXT("lab") && A9Save::IsTest()) { TArray<FString> Rest = Args; Rest.RemoveAt(0); UE_LOG(LogA9BaseSite, Display, TEXT("[A9] LAB %s"), *S->LabTest(Rest)); }
 			else if (S && A == TEXT("ariza")) { S->DebugFault(Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0, Args.Num() > 2 ? FCString::Atoi(*Args[2]) : -1); }
 			else if (S && A == TEXT("tamir")) { const int32 K = Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0; if (K >= 10) { S->BeginMend(K - 10); } else { S->MendKey(K); } }
 			else if (S && A == TEXT("ev")) { S->HomeTest(Args); }
@@ -885,6 +886,7 @@ FString AA9BaseSite::Prompt(const FVector& P) const
 	if (Lounge && PlanFor < 0) { if (const FString T = Lounge->Prompt(P); !T.IsEmpty()) { return T; } }
 	if (Ops && PlanFor < 0) { if (const FString T = Ops->Prompt(P); !T.IsEmpty()) { return T; } }
 	if (Geo && PlanFor < 0) { if (const FString T = Geo->Prompt(P); !T.IsEmpty()) { return T; } }
+	if (PlanFor < 0) { if (const FString T = LabPrompt(P); !T.IsEmpty()) { return T; } }
 	if (PlanFor < 0 && AtGym(P)) { return TEXT("E: Exercise room"); }
 	if (PlanFor < 0 && AtLab(P)) { return FString::Printf(TEXT("E: Hand over the cores   %d"), A9Geo::Carried(B)); }
 	if (PlanFor == A9Base::N) { return PlanWhy.IsEmpty() ? FString(TEXT("SAFE TO LAND   E: Set the cargo landing place")) : FString::Printf(TEXT("NOT SAFE   %s"), *PlanWhy); }
@@ -927,6 +929,7 @@ bool AA9BaseSite::Use(const FVector& P)
 	if (Lounge && PlanFor < 0 && Lounge->Use(P)) { return true; }
 	if (Ops && PlanFor < 0 && Ops->Use(P)) { return true; }
 	if (Geo && PlanFor < 0 && Geo->Use(P)) { Sound(TEXT("SW_EX_Bip"), 0.35f); return true; }
+	if (PlanFor < 0 && LabUse(P)) { return true; }
 	if (PlanFor < 0 && AtGym(P)) { Gym = AA9GymRoom::Open(GetWorld(), false); return true; }
 	if (PlanFor < 0 && AtLab(P))
 	{
@@ -1365,6 +1368,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	TickWorkLamps(Dt);
 	TickShelter(Dt);
 	TickScreens(Dt);
+	TickLab(Dt);
 	TickHome(Dt);
 	TickCrew(Dt);
 	if (TestJob >= 0)

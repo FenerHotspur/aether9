@@ -163,11 +163,7 @@ def modul_sci():
         a = 2*pi*i/12; q = [(3.02, 3.7), (2.77, 4.7), (1.92, 5.6), (.05, 6.07)]
         for (r0, z0), (r1, z1) in zip(q, q[1:]): boru((r0*C(a), r0*S(a), z0), (r1*C(a), r1*S(a), z1), .035)
     torus('hk', 2.77, .035, 24, 6, [AL], 4.7); kilit(4.75)
-    boru((0, 0, ZF), (0, 0, ZF+2.6), .12, 'EX_Beyaz', 16); dondur('tele', [(.0001, -1.1, 0), (.30, -1.1, 0), (.30, .9, 1), (.34, .9, 1), (.34, 1.1, 1), (.28, 1.1, 1), (.28, .3, 1), (.0001, .3, 1)], 24, ['EX_Beyaz'], 'x', (0, 0, ZF+3.15)).rotation_euler = (0, .75, .6)
-    for a in (1.15, 1.95, 2.75, 3.55, 4.35, 5.15):
-        x, y = 4.25*C(a), 4.25*S(a); k((x, y, ZF+.45), (.75, 2.3, .90), 'EX_Beyaz', rz=a); k((x, y, ZF+.92), (.80, 2.34, .04), KO, rz=a)
-        for j in range(3): d = (j-1)*.7; hh = random.uniform(.16, .42); k((x-d*S(a), y+d*C(a), ZF+.94+hh/2), (.34, .36, hh), random.choice([AL, 'EX_Beyaz', KO]), rz=a); k((x-.18*C(a)-d*S(a), y-.18*S(a)+d*C(a), ZF+1.0+hh*.4), (.02, .22, hh*.5), EK, rz=a)
-    k((1.9, -1.6, ZF+.55), (1.0, .8, 1.1), CA); [lathe('num%d' % i, [(.0001, .0, 0), (.09, 0, 0), (.07, .12, 1), (.0001, .14, 1)], 7, ['EX_Tas_1'], x0=(1.6+i*.3, -1.6, ZF+1.1)) for i in range(3)]
+    # tezgâhlar ve teleskop artık sahibin bilim paketidir (SM_LB_*, A9BaseLab.cpp)
     for a in range(8): b = 2*pi*a/8; lamba(4.0*C(b), 4.0*S(b), 3.33, .9, b+pi/2)
     yaz('SM_MB_SCI_Modul')
 def modul_power():

@@ -58,7 +58,7 @@ public:
 	bool IsOnFloor(const FVector& P) const;
 	/** Pano, dinlenme ya da kargo uçuşu girdiyi alıyor mu? */
 	bool HasInput() const { return Panel != EPanel::Closed || bResting || bFlying || Mend >= 0 || IsSeated(); }
-	bool HidesSuit() const { return Mend >= 0 || bResting || bFlying || ViewHold > 0.f || IsSeated(); }
+	bool HidesSuit() const { return Mend >= 0 || bResting || bFlying || bLabView || ViewHold > 0.f || IsSeated(); }
 	FString GoalText(FVector& OutWhere, bool& bOutHere) const;
 	void AddKeepOut(TArray<TPair<FVector, double>>& Out) const;
 	FString Notice() const { return NoticeLeft > 0.f ? NoticeText : FString(); }
@@ -91,6 +91,7 @@ public:
 	void CrewTest(const TArray<FString>& Args);
 	/** Jeoloji denemesi (yalnız test kaydı): durum | tara | git <yer> | lab | hedef <yer>. */
 	void GeoTest(const TArray<FString>& Args);
+	FString LabTest(const TArray<FString>& Args);
 
 private:
 	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares, Geology, Works, Yard, Health };
@@ -302,6 +303,17 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class AA9GeoField> Geo;
 	/** Elde karot var ve SCI-02 panelinin önünde mi? */
 	bool AtLab(const FVector& P) const;
+	// Bilim birimleri (A9BaseLab.cpp)
+	void TickLab(float Dt);
+	int32 LabNear(const FVector& P) const;
+	FString LabPrompt(const FVector& P) const;
+	bool LabUse(const FVector& P);
+	FVector LabEarth() const;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> LabParts;
+	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> LabGlow;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> LabTube;
+	float LabHeat = 0.f;
+	bool bLabView = false;
 	bool AtGym(const FVector& P) const;
 	TWeakObjectPtr<class AA9GymRoom> Gym;
 	TWeakObjectPtr<AA9SurfaceAstronaut> Who;

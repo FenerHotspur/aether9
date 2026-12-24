@@ -2591,6 +2591,36 @@ Radar noisy or lost: its transmitter is too hot. Turn LANDING RADAR off for half
 The first rooms are ready. You can go aboard from the yard: the flight deck, the passage and the galley. Nothing falls in there, so push off from a wall and drift.	De første rum er klar. I kan gå om bord fra værftet: cockpittet, gangen og kabyssen. Intet falder derinde, så skub fra ved en væg og svæv.
 Your suit warns you at that walk-back limit. The rover battery lasts about 9 km here, less uphill. The Apollo rover was built for 92 km.	Dragten advarer jer ved den grænse. Månebilens batteri rækker til omkring 9 km her, mindre op ad bakke. Apollos bil var bygget til 92 km.
 13 or 25 minutes	13 eller 25 minutter
+Biology	Biologi
+Chemistry	Kemi
+Physics	Fysik
+Sample storage	Prøvelager
+Botany	Botanik
+Test the recycled water	Test det genbrugte vand
+Make oxygen from a soil sample	Lav ilt af en jordprøve
+Drop a hammer and a feather in the bell jar	Slip en hammer og en fjer i glasklokken
+Put the cores in the cold store	Læg borekernerne i kølelageret
+Repair the drones	Reparér dronerne
+Sow lettuce	Så salat
+Look at the Earth	Se på Jorden
+Leave the telescope	Forlad teleskopet
+Read the result	Læs resultatet
+Nothing here	Intet her
+The experiment is running	Forsøget kører
+Bring a core to SCI-02 first	Bring først en borekerne til SCI-02
+No new cores to store	Ingen nye borekerner at lægge ind
+Not enough water	Ikke nok vand
+The drones are in order	Dronerne er i orden
+The drones are repaired	Dronerne er repareret
+Fresh lettuce for the crew	Frisk salat til besætningen
+The experiment has started. The result waits here	Forsøget er startet. Resultatet venter her
+EXPERIMENT RUNNING	FORSØG KØRER
+EXPERIMENT RUNNING   # h left	FORSØG KØRER   # t tilbage
+# colonies in a millilitre of water. The limit is #. *	# kolonier i en milliliter vand. Grænsen er #. *
+Service HAB-01	Efterse HAB-01
+The water is good	Vandet er godt
+#% titanium oxide. Hydrogen can free at most # g of oxygen from 100 g of this soil	#% titanoxid. Brint kan højst frigøre # g ilt af 100 g af denne jord
+25 cm in # seconds, both together. On Earth it is #	25 cm på # sekunder, begge samtidig. På Jorden er det #
 I Can Type Now	Nu kan jeg skrive på maskine
 What Falling Feels Like	Hvordan det føles at falde
 The Chair by the Radio	Stolen ved radioen

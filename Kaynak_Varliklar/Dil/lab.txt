@@ -1,0 +1,31 @@
+Biology|Biologi|Biyoloji
+Chemistry|Kemi|Kimya
+Physics|Fysik|Fizik
+Sample storage|Prøvelager|Numune deposu
+Robotics|Robotteknik|Robotik
+Botany|Botanik|Botanik
+Test the recycled water|Test det genbrugte vand|Geri kazanılan suyu sına
+Make oxygen from a soil sample|Lav ilt af en jordprøve|Toprak örneğinden oksijen çıkar
+Drop a hammer and a feather in the bell jar|Slip en hammer og en fjer i glasklokken|Fanusta bir çekiç ile bir tüyü bırak
+Put the cores in the cold store|Læg borekernerne i kølelageret|Karotları soğuk depoya koy
+Repair the drones|Reparér dronerne|Dronları onar
+Sow lettuce|Så salat|Marul ek
+Look at the Earth|Se på Jorden|Dünya'ya bak
+Leave the telescope|Forlad teleskopet|Teleskoptan ayrıl
+Read the result|Læs resultatet|Sonucu oku
+Nothing here|Intet her|Burada bir şey yok
+The experiment is running|Forsøget kører|Deney sürüyor
+Bring a core to SCI-02 first|Bring først en borekerne til SCI-02|Önce SCI-02'ye bir karot getir
+No new cores to store|Ingen nye borekerner at lægge ind|Depoya konacak yeni karot yok
+Not enough water|Ikke nok vand|Yeterli su yok
+The drones are in order|Dronerne er i orden|Dronlar sağlam
+The drones are repaired|Dronerne er repareret|Dronlar onarıldı
+Fresh lettuce for the crew|Frisk salat til besætningen|Mürettebata taze marul
+The experiment has started. The result waits here|Forsøget er startet. Resultatet venter her|Deney başladı. Sonuç burada bekler
+EXPERIMENT RUNNING|FORSØG KØRER|DENEY SÜRÜYOR
+EXPERIMENT RUNNING   # h left|FORSØG KØRER   # t tilbage|DENEY SÜRÜYOR   # sa kaldı
+# colonies in a millilitre of water. The limit is #. *|# kolonier i en milliliter vand. Grænsen er #. *|Suyun mililitresinde # koloni. Sınır #. *
+Service HAB-01|Efterse HAB-01|HAB-01'e bakım yap
+The water is good|Vandet er godt|Su temiz
+#% titanium oxide. Hydrogen can free at most # g of oxygen from 100 g of this soil|#% titanoxid. Brint kan højst frigøre # g ilt af 100 g af denne jord|%# titanyum oksit. Hidrojen bu toprağın 100 gramından en çok # g oksijen çıkarabilir
+25 cm in # seconds, both together. On Earth it is #|25 cm på # sekunder, begge samtidig. På Jorden er det #|25 cm, # saniyede, ikisi birlikte. Dünya'da bu # saniye

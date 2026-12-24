@@ -7,6 +7,7 @@
 #include "Industry/A9IndustryRecord.h"
 #include "Itv/A9ItvYard.h"
 #include "Operations/A9OpsRecord.h"
+#include "Moonbase/A9Lab.h"
 #include "Drone/A9DroneRecord.h"
 #include "A9BaseSim.generated.h"
 
@@ -159,6 +160,8 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() FA9ItvRecord Itv;
 	/** Keşif araçları (A9DroneFlight). */
 	UPROPERTY() FA9DroneRecord Drone;
+	/** SCI-02'nin deneyleri (A9Lab). */
+	UPROPERTY() FA9LabRecord Lab;
 	/** Motorlar için sıvı oksijen, kg (Ares Gate). */
 	UPROPERTY() float LoxKg = 0.f;
 	UPROPERTY() bool bDrop = false;          // oyuncunun seçtiği kargo iniş yeri

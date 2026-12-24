@@ -2591,6 +2591,36 @@ Radar noisy or lost: its transmitter is too hot. Turn LANDING RADAR off for half
 The first rooms are ready. You can go aboard from the yard: the flight deck, the passage and the galley. Nothing falls in there, so push off from a wall and drift.	İlk odalar hazır. Tersaneden gemiye girebilirsin: uçuş güvertesi, geçit ve yemek odası. İçeride hiçbir şey düşmez; duvardan güç al ve süzül.
 Your suit warns you at that walk-back limit. The rover battery lasts about 9 km here, less uphill. The Apollo rover was built for 92 km.	Elbisen bu dönüş sınırında seni uyarır. Gezicinin aküsü burada yaklaşık 9 km yeter, yokuşta daha az. Apollo aracı 92 km için yapılmıştı.
 13 or 25 minutes	13 ya da 25 dakika
+Biology	Biyoloji
+Chemistry	Kimya
+Physics	Fizik
+Sample storage	Numune deposu
+Botany	Botanik
+Test the recycled water	Geri kazanılan suyu sına
+Make oxygen from a soil sample	Toprak örneğinden oksijen çıkar
+Drop a hammer and a feather in the bell jar	Fanusta bir çekiç ile bir tüyü bırak
+Put the cores in the cold store	Karotları soğuk depoya koy
+Repair the drones	Dronları onar
+Sow lettuce	Marul ek
+Look at the Earth	Dünya'ya bak
+Leave the telescope	Teleskoptan ayrıl
+Read the result	Sonucu oku
+Nothing here	Burada bir şey yok
+The experiment is running	Deney sürüyor
+Bring a core to SCI-02 first	Önce SCI-02'ye bir karot getir
+No new cores to store	Depoya konacak yeni karot yok
+Not enough water	Yeterli su yok
+The drones are in order	Dronlar sağlam
+The drones are repaired	Dronlar onarıldı
+Fresh lettuce for the crew	Mürettebata taze marul
+The experiment has started. The result waits here	Deney başladı. Sonuç burada bekler
+EXPERIMENT RUNNING	DENEY SÜRÜYOR
+EXPERIMENT RUNNING   # h left	DENEY SÜRÜYOR   # sa kaldı
+# colonies in a millilitre of water. The limit is #. *	Suyun mililitresinde # koloni. Sınır #. *
+Service HAB-01	HAB-01'e bakım yap
+The water is good	Su temiz
+#% titanium oxide. Hydrogen can free at most # g of oxygen from 100 g of this soil	%# titanyum oksit. Hidrojen bu toprağın 100 gramından en çok # g oksijen çıkarabilir
+25 cm in # seconds, both together. On Earth it is #	25 cm, # saniyede, ikisi birlikte. Dünya'da bu # saniye
 I Can Type Now	Artık daktilo yazabiliyorum
 What Falling Feels Like	Düşmek nasıl bir şey
 The Chair by the Radio	Radyonun yanındaki sandalye

@@ -592,6 +592,7 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		// ---- jeoloji: tarama ve laboratuvar
 		TArray<FString> GeoNews;
 		A9Geo::Tick(B, H, bPower, GeoNews);
+		A9Lab::Tick(B, H, bPower && Powered(B, EA9Building::Science));
 		A9Works::Tick(B, H, Plant, GeoNews);      // fazla elektrik: motor oksijeni, metal, blok
 		for (const FString& T : GeoNews) { BaseLog(B, &Out, T); }
 		A9Yard::Tick(B, H, Out);                  // Ay yörüngesindeki tersane
