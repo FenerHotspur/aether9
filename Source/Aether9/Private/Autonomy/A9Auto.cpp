@@ -21,7 +21,7 @@ namespace
 	constexpr int32 cE = 1 << Engineer, cD = 1 << Doctor, cG = 1 << Geologist, cC = 1 << Carrier, cS = 1 << Scout, cK = 1 << Control;
 	const FJobKind JobKinds[JobCount] = {
 		{ 3.f, cE | cD | cG, true }, { 2.f, cE | cD, true }, { 0.4f, cC | cK, true }, { 1.f, cC | cK, true }, { 1.f, cE | cC, true }, { 1.5f, cC, true }, { 1.f, cE | cK, false }, { 0.1f, cK, false }, { 0.2f, cK, false },
-		{ 0.5f, cG | cD, false }, { 0.5f, cG | cD, false }, { 0.1f, cK, false }, { 5.f, cG, true }, { 0.5f, cG, false }, { 0.3f, cG, false }, { 1.f, cE, false }, { 0.5f, cS, true } };
+		{ 0.5f, cG | cD, false }, { 0.5f, cG | cD, false }, { 0.1f, cK, false }, { 5.f, cG, true }, { 0.5f, cG, false }, { 0.3f, cG, false }, { 1.f, cE, false }, { 0.5f, cS, true }, { 1.5f, cE | cD, false }, { 2.f, cG | cD, false } };
 
 	int32 Key(uint8 Job, int32 Arg) { return Job * 1000 + Arg; }
 	bool HasState(const FA9BaseRecord& B, int32 I, EA9BuildState X) { return B.Buildings[I].State == static_cast<uint8>(X); }
@@ -68,6 +68,9 @@ namespace
 		case Analyse: return !B.bSaving && A9Geo::CanAnalyse(B, Arg).IsEmpty();
 		case Tubes: return B.Industry.Sites.Num() > 0 && B.Industry.Tubes == 0 && B.Parts >= 3.f && B.Industry.Sites.ContainsByPredicate([](const FA9GeoSite& X) { return !(X.Steps & A9Geo::Core); });
 		case Flight: return A9Base::Running(B, EA9Building::Garage) && B.Drone.Harm[0] < 0.4f && !B.bDark && B.Hours - B.Auto.DayAt < 24.0;
+		// Ay gecesinde de yapılır: elektrik istemez.
+		case Inspect: return Arg != static_cast<int32>(EA9Building::Power) && A9Base::Buildings()[Arg].bPressurised && !B.Buildings[Arg].Fault && A9Base::Running(B, static_cast<EA9Building>(Arg)) && B.Buildings[Arg].Wear > 0.06f && B.Buildings[Arg].Wear < A9Base::WearNotice;
+		case Study: return A9Base::Running(B, EA9Building::Science) && (B.Science > 5.f || B.Industry.Sites.Num() > 0);
 		default: return false;
 		}
 	}
@@ -126,7 +129,7 @@ namespace
 
 	float RankOf(const FA9BaseRecord& B, uint8 Job, int32 Arg)
 	{
-		static const float Base[JobCount] = { 90.f, 60.f, 55.f, 58.f, 50.f, 52.f, 54.f, 65.f, 40.f, 22.f, 30.f, 45.f, 20.f, 32.f, 28.f, 26.f, 12.f };
+		static const float Base[JobCount] = { 90.f, 60.f, 55.f, 58.f, 50.f, 52.f, 54.f, 65.f, 40.f, 22.f, 30.f, 45.f, 20.f, 32.f, 28.f, 26.f, 12.f, 10.f, 8.f };
 		float R = Base[Job];
 		if (Job == Repair) { R += B.Buildings[Arg].Fault == static_cast<uint8>(EA9Fault::Leak) ? 8.f : 0.f; }
 		if (Job == Service) { R += 20.f * (A9Base::WearOf(B, Arg) - A9Base::WearNotice); }
@@ -178,6 +181,18 @@ namespace
 		for (int32 I = 0; I < B.Industry.Sites.Num(); ++I) { if (Wanted(B, Field, I)) { Ask(Field, I); break; } }
 		for (int32 I = 0; I < B.Industry.Sites.Num(); ++I) { if (Wanted(B, Analyse, I)) { Ask(Analyse, I); break; } }
 		Ask(HandOver, 0); Ask(Tubes, 0);
+		int32 Worst = -1;
+		for (int32 I = 0; I < A9Base::N; ++I) { if (Wanted(B, Inspect, I) && !Muted(B, Key(Inspect, I)) && (Worst < 0 || B.Buildings[I].Wear > B.Buildings[Worst].Wear)) { Worst = I; } }
+		if (Worst >= 0 && !A.Tasks.ContainsByPredicate([](const FA9AutoTask& T) { return T.Job == Inspect; })) { Ask(Inspect, Worst); }
+		Ask(Study, 0); Ask(Study, 1);
+	}
+
+	/** Bu iş bir süre yeniden istenmez. */
+	void Hush(FA9BaseRecord& B, uint8 Job, int32 Arg, double Hours)
+	{
+		for (int32 q = B.Auto.MuteKey.Num() - 1; q >= 0; --q) { if (B.Auto.MuteTill[q] <= B.Hours || B.Auto.MuteKey[q] == Key(Job, Arg)) { B.Auto.MuteKey.RemoveAt(q); B.Auto.MuteTill.RemoveAt(q); } }
+		B.Auto.MuteKey.Add(Key(Job, Arg));
+		B.Auto.MuteTill.Add(B.Hours + Hours);
 	}
 
 	/** Biten iş: üssün kendi kuralı çalışır. false = koşul kalmadı. */
@@ -207,8 +222,7 @@ namespace
 		case LabStart: return A9Lab::Start(B, T.Arg);
 		case LabRead: { const FString R = A9Lab::Collect(B, T.Arg); if (R.IsEmpty()) { return false; } B.Science += 1.f; Note(B, R);
 			// Aynı deney hemen yinelenmez: su sayımı haftada bir, kimya on günde bir, öteki birimler iki günde bir.
-			const float Pause = T.Arg == A9Lab::Biology ? 168.f : T.Arg == A9Lab::Chemistry ? 240.f : 48.f;
-			B.Auto.MuteKey.Add(Key(LabStart, T.Arg)); B.Auto.MuteTill.Add(static_cast<float>(B.Hours) + Pause);
+			Hush(B, LabStart, T.Arg, T.Arg == A9Lab::Biology ? 168.0 : T.Arg == A9Lab::Chemistry ? 240.0 : 48.0);
 			return true; }
 		case Survey: return A9Geo::StartSurvey(B);
 		case Field: { bool bAny = false; for (int32 X : { A9Geo::Spectrum, A9Geo::Magnet, A9Geo::Core }) { bAny |= A9Geo::Measure(B, T.Arg, X); } return bAny; }
@@ -216,6 +230,8 @@ namespace
 		case Analyse: return A9Geo::Analyse(B, T.Arg);
 		case Tubes: return A9Geo::MakeTubes(B);
 		case Flight: ++B.Drone.Flights; B.Drone.Hours += 0.5f; B.Drone.Shots += 4; B.Science += 0.5f; return true;
+		case Inspect: B.Buildings[T.Arg].Wear = FMath::Max(0.f, B.Buildings[T.Arg].Wear - 0.02f); Hush(B, Inspect, T.Arg, 40.0); return true;      // temizlik, sıkma: parça istemez, bakımın yerini tutmaz
+		case Study: B.Science += 0.4f; Hush(B, Study, T.Arg, 16.0); return true;
 		default: return false;
 		}
 	}
@@ -325,6 +341,8 @@ FString A9Auto::Title(const FA9BaseRecord& B, const FA9AutoTask& T)
 	case HandOver: return TEXT("Bring the cores to SCI-02");
 	case Analyse: return FString::Printf(TEXT("Analyse the core from place %d"), T.Arg + 1);
 	case Tubes: return TEXT("Make core tubes");
+	case Inspect: return FString::Printf(TEXT("Look through %s"), Code);
+	case Study: return T.Arg ? TEXT("Write the report for Earth") : TEXT("Work through the old data");
 	default: return TEXT("Look over the base from the air");
 	}
 }
@@ -339,6 +357,8 @@ FString A9Auto::Reason(const FA9BaseRecord& B, const FA9AutoTask& T)
 	case Place: return TEXT("The goal is to expand the base");
 	case Tubes: return TEXT("No empty tubes left");
 	case Field: return FString::Printf(TEXT("%d tubes ready"), B.Industry.Tubes);
+	case Inspect: return B.bSaving ? TEXT("Quiet work for the long night") : TEXT("Small faults are cheap, large ones are not");
+	case Study: return B.bSaving ? TEXT("Quiet work for the long night") : TEXT("The next step of the research");
 	case Unpack: case Cable: case Commission: return TEXT("The next step of the building");
 	case CheckIn: case Unload: return TEXT("Cargo has landed");
 	default: return TEXT("The next step of the research");
@@ -391,6 +411,8 @@ FString A9Auto::Tale(FA9BaseRecord& B, int32 W)
 	case Field: return FString::Printf(TEXT("X: I came back with a core from place %d. My shoulders know how hard it was."), X.LastArg + 1);
 	case HandOver: return TEXT("X: The cores are in the laboratory. Please do not lean on that table.");
 	case Analyse: return FString::Printf(TEXT("X: We have numbers for place %d. Somebody should go and thank the machine."), X.LastArg + 1);
+	case Inspect: return FString::Printf(TEXT("X: I went through %s with a cloth and a spanner. Two loose clamps. Nobody will ever know."), Code);
+	case Study: return TEXT("X: I have been reading old numbers all day. One of them was interesting.");
 	case Tubes: return TEXT("X: I made new core tubes from spare parts. Do not ask which parts.");
 	default: return FString();
 	}
@@ -402,8 +424,8 @@ int32 A9Auto::PlaceOf(const FA9BaseRecord& B, int32 W)
 	if (!T) { return -1; }
 	switch (T->Job)
 	{
-	case Repair: case Service: case Unpack: case Cable: case Commission: return T->Arg;
-	case LabStart: case LabRead: case HandOver: case Analyse: return static_cast<int32>(EA9Building::Science);
+	case Repair: case Service: case Unpack: case Cable: case Commission: case Inspect: return T->Arg;
+	case LabStart: case LabRead: case HandOver: case Analyse: case Study: return static_cast<int32>(EA9Building::Science);
 	case Tubes: return static_cast<int32>(EA9Building::Garage);
 	default: return -1;
 	}

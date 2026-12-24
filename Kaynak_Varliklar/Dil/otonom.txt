@@ -115,3 +115,10 @@ X: I came back with a core from place #. My shoulders know how hard it was.|X: J
 X: The cores are in the laboratory. Please do not lean on that table.|X: Borekernerne er i laboratoriet. Lad være med at læne dig op ad det bord.|X: Karotlar laboratuvarda. Lütfen o masaya yaslanma.
 X: We have numbers for place #. Somebody should go and thank the machine.|X: Vi har tal for sted #. Nogen burde gå hen og takke maskinen.|X: # numaralı yerin sayıları elimizde. Birinin gidip makineye teşekkür etmesi gerek.
 X: I made new core tubes from spare parts. Do not ask which parts.|X: Jeg har lavet nye borerør af reservedele. Spørg ikke hvilke.|X: Yedek parçalardan yeni karot tüpleri yaptım. Hangi parçalar olduğunu sorma.
+Look through *|Gå * efter|* içini gözden geçir
+Write the report for Earth|Skriv rapporten til Jorden|Dünya'ya raporu yaz
+Work through the old data|Gå de gamle data igennem|Eski verileri incele
+Quiet work for the long night|Stille arbejde til den lange nat|Uzun gecenin sessiz işi
+Small faults are cheap, large ones are not|Små fejl er billige, store er ikke|Küçük kusur ucuzdur, büyüğü değil
+X: I went through * with a cloth and a spanner. Two loose clamps. Nobody will ever know.|X: Jeg gik * igennem med en klud og en nøgle. To løse klemmer. Det får ingen nogensinde at vide.|X: * içini bir bez ve bir anahtarla dolaştım. İki gevşek kelepçe. Kimse hiç bilmeyecek.
+X: I have been reading old numbers all day. One of them was interesting.|X: Jeg har læst gamle tal hele dagen. Ét af dem var interessant.|X: Bütün gün eski sayıları okudum. Biri ilginçti.

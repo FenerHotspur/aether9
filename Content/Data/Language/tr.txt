@@ -3688,6 +3688,13 @@ X: I came back with a core from place #. My shoulders know how hard it was.	X: #
 X: The cores are in the laboratory. Please do not lean on that table.	X: Karotlar laboratuvarda. Lütfen o masaya yaslanma.
 X: We have numbers for place #. Somebody should go and thank the machine.	X: # numaralı yerin sayıları elimizde. Birinin gidip makineye teşekkür etmesi gerek.
 X: I made new core tubes from spare parts. Do not ask which parts.	X: Yedek parçalardan yeni karot tüpleri yaptım. Hangi parçalar olduğunu sorma.
+Look through *	* içini gözden geçir
+Write the report for Earth	Dünya'ya raporu yaz
+Work through the old data	Eski verileri incele
+Quiet work for the long night	Uzun gecenin sessiz işi
+Small faults are cheap, large ones are not	Küçük kusur ucuzdur, büyüğü değil
+X: I went through * with a cloth and a spanner. Two loose clamps. Nobody will ever know.	X: * içini bir bez ve bir anahtarla dolaştım. İki gevşek kelepçe. Kimse hiç bilmeyecek.
+X: I have been reading old numbers all day. One of them was interesting.	X: Bütün gün eski sayıları okudum. Biri ilginçti.
 CREW HEALTH	mürettebat sağlığı
 Your badge # mSv	Dozimetren # mSv
 DAILY PLAN	günlük plan

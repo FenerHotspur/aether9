@@ -127,7 +127,10 @@ void AA9MarsGround::TickWorks(float Dt)
 		if (Working(A9MarsSite::Hauler)) { T = 1.0 - FMath::Clamp(R.Machines[A9MarsSite::Hauler].Left / 0.75, 0.0, 1.0); }
 		const double Way = T < 0.5 ? Ease(T * 2.0) : 1.0 - Ease(T * 2.0 - 1.0);
 		HaulWay = Dt > 0.f ? FMath::FInterpTo(HaulWay, Way, static_cast<double>(Dt), 1.2) : Way;
-		const FVector D = (HopAt - HeapAt).GetSafeNormal2D(), From = HeapAt + D * 420.0 + FVector(-D.Y, D.X, 0) * 260.0, To = HopAt + FVector(-D.Y, D.X, 0) * 260.0;
+		const FVector D = (HopAt - HeapAt).GetSafeNormal2D(), Left(-D.Y, D.X, 0.0);
+		// Yol, kepçenin uzak yanından geçer: iki makine iç içe girmez.
+		const FVector Wide = Left * (FVector::DotProduct(DigAt - HeapAt, Left) > 0.0 ? -330.0 : 330.0);
+		const FVector From = HeapAt + D * 300.0 + Wide, To = HopAt + Wide;
 		const FVector P = FMath::Lerp(From, To, HaulWay);
 		const FVector At = OnGround(P.X, P.Y);
 		HaulC->SetWorldLocationAndRotation(At, Lay(At, D.Rotation().Yaw, 130.0));

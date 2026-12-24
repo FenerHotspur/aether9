@@ -11,7 +11,7 @@ struct FA9BaseRecord;
 namespace A9Auto
 {
 	enum EWorker : int32 { Engineer, Doctor, Geologist, Carrier, Scout, Control, WorkerCount };
-	enum EJob : uint8 { Repair, Service, CheckIn, Unload, Unpack, Cable, Commission, Order, Place, LabStart, LabRead, Survey, Field, HandOver, Analyse, Tubes, Flight, JobCount };
+	enum EJob : uint8 { Repair, Service, CheckIn, Unload, Unpack, Cable, Commission, Order, Place, LabStart, LabRead, Survey, Field, HandOver, Analyse, Tubes, Flight, Inspect, Study, JobCount };
 	enum EGoal : uint8 { KeepRunning, Expand, Science, Stores, GoalCount };
 	enum ELimit : uint8 { NoOrders = 1, NoBuilding = 2, NoField = 4, NoLab = 8 };
 
