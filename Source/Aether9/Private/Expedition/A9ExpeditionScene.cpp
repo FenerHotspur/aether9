@@ -207,7 +207,12 @@ void AA9ExpeditionController::BuildStage()
 	Rain->SetTranslucentSortPriority(20);
 	Rain->SetVisibility(false);
 	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, *Asset(FString(ExRoot) + TEXT("Materials/M_EX_Yagis")), nullptr, LOAD_NoWarn | LOAD_Quiet)) { RainMID = UMaterialInstanceDynamic::Create(M, this); Rain->SetMaterial(0, RainMID); }
+	Pane = AddMesh(TEXT("/Engine/BasicShapes/Plane"), Root, FTransform::Identity, false);
+	Pane->SetUsingAbsoluteLocation(true); Pane->SetUsingAbsoluteRotation(true); Pane->SetUsingAbsoluteScale(true);
+	Pane->SetVisibility(false);
+	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, *Asset(FString(ExRoot) + TEXT("Materials/M_EX_CamIzi")), nullptr, LOAD_NoWarn | LOAD_Quiet)) { PaneMID = UMaterialInstanceDynamic::Create(M, this); Pane->SetMaterial(0, PaneMID); }
 	bSnow = FMath::FRand() < 0.4f;
+	bCharged = !bSnow && FMath::FRand() < 0.35f;
 	Wet = FMath::FRandRange(0.75f, 1.f);
 	for (int32 i = 0; i < 3; ++i)
 	{
@@ -1044,6 +1049,22 @@ void AA9ExpeditionController::TickDawn()
 		const bool bSeen = Falling > 0.01f && bCinematic && !UnderRoof();
 		Rain->SetVisibility(bSeen);
 		if (bSeen) { Rain->SetWorldLocation(Camera->GetComponentLocation()); RainMID->SetScalarParameterValue(TEXT("Ortu"), 1.f - static_cast<float>(FMath::Clamp(Sim.EarthOrbit().VerticalSpeed / 60.0, 0.0, 0.8))); }
+	}
+	if (Pane && PaneMID)
+	{
+		// Pencerenin dışı: karda kenarda kırağı, yağmurda damla. Kalkışta G damlaları aşağı çeker, hızlanan hava cam yüzünü siler.
+		const UA9CabinSubsystem* Cabin = GetWorld()->GetSubsystem<UA9CabinSubsystem>();
+		const float Gone = Phase == EA9ExPhase::Ascent ? 1.f - FMath::Clamp((PhaseTime - 6.f) / 22.f, 0.f, 1.f) : 1.f;
+		const float Drops = bPad && Sky != 3 && !bFlakes ? Wet * Gone : 0.f, Rime = bPad && Sky != 3 && bFlakes ? Wet * Gone : 0.f;
+		const bool bSeen = !bCinematic && Cabin && Cabin->IsBuilt() && Drops + Rime > 0.01f;
+		Pane->SetVisibility(bSeen);
+		if (bSeen)
+		{
+			PaneSlide += GetWorld()->GetDeltaSeconds() * (Phase == EA9ExPhase::Ascent ? 0.10f * static_cast<float>(Sim.GLoad) : 0.004f);
+			const FTransform F = Cabin->GetFrame();
+			Pane->SetWorldTransform(FTransform(FRotationMatrix::MakeFromXY(FVector::RightVector, FVector::DownVector).ToQuat(), FVector(137.5, 0.0, 503.0), FVector(1.44, 0.58, 1.0)) * F);
+			PaneMID->SetScalarParameterValue(TEXT("Damla"), Drops); PaneMID->SetScalarParameterValue(TEXT("Kiragi"), Rime); PaneMID->SetScalarParameterValue(TEXT("Kay"), PaneSlide);
+		}
 	}
 	if (RainLoop)
 	{

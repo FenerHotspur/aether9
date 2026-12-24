@@ -201,6 +201,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Rain;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> RainMID;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> RainLoop;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Pane;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> PaneMID;
+	float PaneSlide = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> RattleLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> AirLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> PogoLoop;
@@ -230,6 +233,10 @@ private:
 	float LitAt = -1.f;
 	/** Her kalkışta yağış: 0 yağmur, 1 kar; güç 0-1. */
 	bool bSnow = false;
+	/** Yağmurda buluta giren roket yıldırım çekebilir (Apollo 12, 14 Kasım 1969). bCharged: bu fırlatmada bulut yüklü. */
+	bool bCharged = false, bStruck = false, bStruckOk = false;
+	float StruckTime = 0.f;
+	bool TickLightning(float Dt, FLines& Out);
 	float Wet = 0.f;
 	/** Beyaz odanın içi: yağış girmez. */
 	bool UnderRoof() const;

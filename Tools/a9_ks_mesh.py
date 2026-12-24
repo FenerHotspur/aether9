@@ -2,7 +2,7 @@
 #   python3 Tools/a9_ks_mesh.py [onizle]
 import sys,os,math,random
 BURA=os.path.dirname(os.path.abspath(__file__));CIK=os.path.join(BURA,'..','Kaynak_Varliklar','EarthSide','Yuruyus');os.makedirs(CIK,exist_ok=True)
-ON='onizle' in sys.argv;sys.argv=['x',CIK,'-']
+ON='onizle' in sys.argv;PIS='pisir' in sys.argv;sys.argv=['x',CIK,'-']
 import bpy,bmesh
 exec(open(os.path.join(BURA,'a9_er_mesh_uret.py'),encoding='utf-8').read().split('# ---- Komuta modulu')[0])
 from mathutils import Matrix
@@ -197,6 +197,14 @@ for i in range(3):
     x=R0+3.95+i*.62;r.top((x,-yk+kap*.24,1.73),.155,'ED_Beyaz',18,10);r.halka((x,-yk+kap*.24,1.60),.12,.018,'ED_Kirmizi' if i==0 else 'ED_Gri',20,6)
 r.hat([(R1-.4,-yk+kap*.12,2.2),(R1-.4,-yk+kap*.12,.5),(R1-.9,-yk+kap*.14,.3),(R1-1.6,-yk+kap*.12,.45)],.03,'ED_Koyu',7)
 etiket(r,'volt',(R1-1.2,-yk+kap*.045,1.6),(0,kap,0),.34);etiket(r,'toprak',(R0-.05,.98,1.5),(-1,0,0),.40);iz(r,'ayak',(R0+1.6,.1,.022),(0,0,1),.38,(1,.1,0));iz(r,'ayak',(R0+2.6,-.15,.022),(0,0,1),.38,(1,-.2,0))
+for x,w,k in((R0+.9,.42,'pas'),(R0+2.55,.30,'su'),(R0+4.3,.36,'pas'),(R1-.55,.34,'pas')): iz(r,k,(x,yk-kap*.004,YU-.14-w*.42),(0,-kap,0),w,do=1.3)
+for x,w,k in((R0+1.7,.5,'su'),(R0+3.0,.34,'pas'),(R0+6.4,.40,'pas')): iz(r,k,(x,-yk+kap*.004,YU-.16-w*.42),(0,kap,0),w,do=1.3)
+for x,y,w,a in((R0+.7,.2,1.5,.3),(R0+3.4,-.35,1.8,2.1),(SH-.3,.45*kap,1.6,1.1)): iz(r,'is_',(x,y,.024),(0,0,1),w,(C(a),S(a),0))
+iz(r,'yag',(R0+5.2,-.7*kap,.026),(0,0,1),.8,(1,.4,0));iz(r,'is_',(SH,yk-kap*.004,.62),(0,-kap,0),1.1)
+for i in range(5): iz(r,'ayak',(R0+.8+i*1.35,(.12 if i%2 else -.10)*kap,.028),(0,0,1),.36,(1,.12*(-1)**i,0))
+for x in(R0+.25,R1-.25): r.boru((x,-yk+kap*.05,0),(x,-yk+kap*.05,YU),.022,'ED_Gri',7)
+r.kutu((R0+2.4,yk-kap*.06,1.45),(.34,.05,.46),'ED_Gri');r.kart((R0+2.4,yk-kap*.088,1.45),Vector((kap*-1.,0,0)) if False else (Vector((0,0,1)).cross(Vector((0,-kap,0)))),(0,0,1),.30,.40,'ED_Krem',(0,0,1,1))
+for s_ in(-1,1): iz(r,'pas',(R0-.096,s_*1.2,1.7),(-1,0,0),.5,do=2.2)
 r.yaz('SM_KS_Kol')
 # NASA kolunun dışı: beyaz odanın kutusu ve sahanlık tarafındaki korkuluk çıkarılır (yerlerine yukarıdakiler gelir). Asıl dosya değişmez.
 eski=set(bpy.data.objects);bpy.ops.import_scene.fbx(filepath=os.path.join(CIK,'..','Modeller','SM_ED_Kol.fbx'),axis_forward='X',axis_up='Z');ko=[q for q in bpy.data.objects if q not in eski][0]
@@ -213,4 +221,5 @@ for q in bpy.context.selected_objects: q.select_set(False)
 ko.select_set(True);bpy.context.view_layer.objects.active=ko
 if not ON: bpy.ops.export_scene.fbx(filepath=CIK+'/SM_KS_KolDis.fbx',use_selection=True,mesh_smooth_type='FACE',add_leaf_bones=False,bake_anim=False)
 open(CIK+'/yer.txt','w').write('SH %.4f DK %.4f kap %d U %s N %s P0 %s'%(SH,DK,kap,tuple(U),tuple(N),tuple(P0)))
+if PIS: exec(open(os.path.join(BURA,'a9_ks_pisir.py'),encoding='utf-8').read())
 if ON: KABIN=70.;GOR=lambda W:[((KX,KY-.3,KABIN+1.7),(0,0,KABIN+22),16),(W(3,0,1.75),W(9,0,1.5),20),(W(10.2,-.3*kap,1.7),W(16.5,1.1*kap,1.2),18),(W(SH-.2,-.6*kap,1.6),W(SH,3*kap,1.1),22)];exec(open('/tmp/ks_on.py').read())

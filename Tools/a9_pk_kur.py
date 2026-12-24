@@ -32,7 +32,7 @@ def _():
         # sahibin yüzeyleri: BOYA -> eski boya, CELIK/FIRCA/ALU -> fırçalı alüminyum. sec: x boya, y metal
         ac=ornek(m,T['fircali_aluminyumC'],'96.',lp,vn,lin=False);an=ornek(m,T['fircali_aluminyumN'],'96.',lp,vn,lin=True);bc=ornek(m,T['eski_boyaC'],'104.',lp,vn,lin=False,kay='37.');bn=ornek(m,T['eski_boyaN'],'104.',lp,vn,lin=True,kay='37.')
         sec=m.h('float2 i=floor(u*32.);return float3(i.x==0.&&i.y==0.?1.:0.,i.y==0.&&i.x>2.5&&i.x<5.5?1.:0.,0.);',u=m.n('TextureCoordinate'))
-        yn=m.h('return s.x>.5?b:s.y>.5?a:float4(.5,.5,1.,1.);',unreal.CustomMaterialOutputType.CMOT_FLOAT4,s=sec,a=an,b=bn)
+        yn=m.h('return se.x>.5?b:se.y>.5?a:float4(.5,.5,1.,1.);',unreal.CustomMaterialOutputType.CMOT_FLOAT4,se=sec,a=an,b=bn)
         n2=normal(m,vn,a=(nm,.45),b=(nm2,.30),e=(yn,.8));m.cik(n2,'MP_NORMAL')
         As=m.sp('Asinma',.55);Kir=m.sp('Kir',.5);Tn=m.vp('CagRengi',(1.,1.,1.))
         k=m.h('float kn=(1.-ao.y)*smoothstep(.40,.62,w2.g+(w.g-.5)*.9)*(.35+Asinma);float ch=saturate((w.b-(1.-Asinma*.55))*6.)+saturate((w2.b-(1.-Asinma*.40))*6.)*.7;float kr=saturate((.80-ao.x)*1.7)*(.45+w.g)*Kir*1.5+(1.-saturate(w.r*1.12))*Kir*1.6;return float3(saturate(max(kn,ch)),saturate(kr),w2.g);',ao=ao,w=w,w2=w2,Asinma=As,Kir=Kir)      # x çıplak metal, y kir, z ince pürüz

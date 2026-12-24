@@ -4441,6 +4441,13 @@ RECEIVER   NO UNKNOWN SIGNALS	alıcı   bilinmeyen sinyal yok
 RECEIVER	alıcı
 B: Base board	B: Üs panosu
 D-pad left: Base board	Yön tuşu sol: Üs panosu
+LAUNCH PAD	fırlatma rampası
+WALK TO THE LIFT	asansöre yürü
+GOING UP	yukarı çıkılıyor
+WALK TO THE HATCH	kapağa yürü
+ENTER: SKIP TO THE COCKPIT	ENTER: kokpite geç
+LIGHTNING   MAIN BUS B OFF	yıldırım   B ana barası kapalı
+THE ROCKET FLIES ITSELF	roket kendi kendine uçuyor
 Base Board	Üs panosu
 DAY # #:# *	#. gün #:# *
 DAY #	#. gün

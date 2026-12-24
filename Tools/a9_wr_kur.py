@@ -25,7 +25,7 @@ def _():
     KAY='float2(59.33,-3.)'
     pc=ornek(m,T['boyali_panelC'],'118.667',lp,vn,lin=False,kay=KAY);pn=ornek(m,T['boyali_panelN'],'118.667',lp,vn,lin=True,kay=KAY);rc=ornek(m,T['percinli_aluminyumC'],'118.667',lp,vn,lin=False,kay=KAY);rn=ornek(m,T['percinli_aluminyumN'],'118.667',lp,vn,lin=True,kay=KAY)
     fc=ornek(m,T['zemin_sacC'],'118.667',lp,vn,lin=False,kay=KAY);fn=ornek(m,T['zemin_sacN'],'118.667',lp,vn,lin=True,kay=KAY);kc=ornek(m,T['kumasC'],'62.',lp,vn,lin=False)
-    yn=m.h('float4 d=float4(.5,.5,1.,1.);return s.x>.5?p:s.y>.5?r:s.z>.5?f:d;',F4,s=s,p=pn,r=rn,f=fn)
+    yn=m.h('float4 d=float4(.5,.5,1.,1.);return se.x>.5?p:se.y>.5?r:se.z>.5?f:d;',F4,se=s,p=pn,r=rn,f=fn)
     n2=normal(m,vn,a=(yn,.85),b=(nm,.30));m.cik(n2,'MP_NORMAL')
     # k: x çıplak metal, y kir, z ince pürüz. Kir köşede, zeminde ve ek yerlerinden aşağı akar
     k=m.h('float kn=(1.-ao.y)*smoothstep(.40,.60,w2.g+(w.g-.5)*.9)*.85;float ch=saturate((w.b-.84)*6.)*.5;float du=1.-abs(nw.z);float al=exp(-max(lp.z,0.)/13.)*du*(.35+w.g*1.1);float ks=saturate((.86-ao.x)*1.5)*(.30+w.g);float2 q=abs(nw.x)>.5?float2(lp.y,lp.z):float2(lp.x,lp.z);float ak=smoothstep(.55,.72,W.SampleLevel(WSampler,float2(q.x/64.,q.y/1400.),1.5).g+(wb.g-.5)*.8);float d1=saturate((122.-lp.z)/80.)*step(lp.z,122.),d2=saturate((lp.z-150.)/95.)*step(lp.z,244.);float str=ak*du*((lp.z<122.?1.-d1:0.)*.55+d2*.45);float ze=s.z*(saturate((wb.g-.46)*3.2)*.42+saturate((w.g-.56)*4.)*.18);return float3(saturate(max(kn,ch)),saturate(al+ks+str+ze+yn.b*0.+(1.-yn.b)*.55),w2.g);',ao=ao,w=w,w2=w2,wb=wb,nw=vn,lp=lp,s=s,yn=yn,W=m.n('TextureObject',texture=T['Y'],sampler_type=MSK))

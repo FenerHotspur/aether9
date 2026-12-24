@@ -27,6 +27,7 @@
 #include "Mission/A9LandingGuideSubsystem.h"
 #include "Mission/A9MissionProgram.h"
 #include "Mission/A9StoryLoopSubsystem.h"
+#include "Camera/PlayerCameraManager.h"
 #include "Components/LightComponent.h"
 #include "Environment/A9CabinSubsystem.h"
 #include "Player/A9RideShake.h"
@@ -652,6 +653,42 @@ void AA9ExpeditionController::TickCountdown(float Dt, FLines& Out)
 	if (T >= 0.f) { Sim.Time = 0.0; bOnPad = false; SetPhase(EA9ExPhase::Ascent); }
 }
 
+namespace { TAutoConsoleVariable<int32> CVarBolt(TEXT("a9.Yildirim"), 1, TEXT("Yağmurlu kalkışta yıldırım: 0 kapalı, 1 yüklü bulutta, 2 her zaman.")); }
+
+/** Sebep: yağmur bulutu ve kilometrelerce uzayan iyonlaşmış egzoz. Belirti: çakma, MASTER ALARM, B barası düşer. Çözüm: barayı yeniden aç. Roketi kendi bilgisayarı uçurur, uçuş sürer. */
+bool AA9ExpeditionController::TickLightning(float Dt, FLines& Out)
+{
+	const int32 Mode = CVarBolt.GetValueOnGameThread();
+	if (!bStruck)
+	{
+		if (Mode == 0 || (Mode == 1 && !bCharged) || Sim.EarthAltitude() < 1850.0 || Sim.EarthAltitude() > 2600.0) { return false; }
+		bStruck = true;
+		StruckTime = 0.f;
+		if (APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(0.72f, 0.f, 0.34f, FLinearColor(0.86f, 0.92f, 1.f)); }
+		PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Yildirim"), 1.f);
+		if (UA9RideShake* Ride = UA9RideShake::Get(GetWorld()->GetFirstPlayerController()); Ride && !bCinematic) { Ride->Kick(0.6f); }
+		if (bShotAuto) { bShotAuto = false; SetCinematicView(false); }
+		if (ABaseCockpitSwitch* B = UA9MissionProgram::FindSwitch(Craft.Get(), TEXT("MainBusB"))) { B->SetPosition(0); }
+		UE_LOG(LogA9Expedition, Display, TEXT("[A9] YILDIRIM: %.0f m, B barası düştü"), Sim.EarthAltitude());
+		return false;
+	}
+	if (bStruckOk) { return false; }
+	const float Was = StruckTime;
+	StruckTime += Dt;
+	if (Was < 2.2f && StruckTime >= 2.2f) { Say(TEXT("EX_BusTrip"), true); }
+	Out.L1 = TEXT("LIGHTNING   MAIN BUS B OFF");
+	Out.L2 = TEXT("THE ROCKET FLIES ITSELF");
+	bool bBack = StruckTime > 1.5f && NeedSwitch(TEXT("MainBusB"), TEXT("MAIN BUS B - RESET ON"), Out, SwitchTimer);
+	if (!bBack && (Aether9CVars::IsEasyMode() ? StruckTime > 25.f : StruckTime > 60.f))
+	{
+		if (ABaseCockpitSwitch* B = UA9MissionProgram::FindSwitch(Craft.Get(), TEXT("MainBusB"))) { B->SetPosition(1); }   // yardımcı pilot açar; bu arada pil harcanmıştır
+		bBack = true;
+	}
+	Rec().Battery = FMath::Max(0.f, Rec().Battery - Dt * 0.0002f);
+	if (bBack) { bStruckOk = true; ++Rec().FaultsHandled; Say(TEXT("EX_BusOk")); UE_LOG(LogA9Expedition, Display, TEXT("[A9] YILDIRIM: bara %.1f s sonra geri geldi"), StruckTime); }
+	return true;
+}
+
 void AA9ExpeditionController::TickAscent(float Dt, FLines& Out)
 {
 	const double Alt = Sim.EarthAltitude();
@@ -672,6 +709,7 @@ void AA9ExpeditionController::TickAscent(float Dt, FLines& Out)
 	const double T = Sim.Time;
 	Warp = StageCoast >= 0.f || T < 22.0 ? 1.0 : (bManual ? 3.0 : 5.0);
 	if (Sim.Stage == 0 && Sim.DynamicQ > 21000.0) { Warp = FMath::Min(Warp, 1.6); }   // en sert bölüm hızlı geçilmez
+	if (bStruck && !bStruckOk) { Warp = 1.0; }
 	if (bHurry) { Warp *= 4.0; }
 	const double Left = Sim.Stage == 0 ? Sim.Prop / (Sim.ThrustNow() / (283.0 * FSim::G0)) : 1000.0;
 	if (Left < 8.0) { Warp = 1.0; }
@@ -695,6 +733,7 @@ void AA9ExpeditionController::TickAscent(float Dt, FLines& Out)
 		UE_LOG(LogA9Expedition, Display, TEXT("[A9] Kademe %d ayrıldı: t %.0f s, %.0f km, %.0f m/s"), Old + 1, T, Alt / 1000.0, Sim.V.Len());
 	}
 
+	if (TickLightning(Dt, Out)) { return; }
 	static const TCHAR* Names[] = { TEXT("FIRST STAGE"), TEXT("SECOND STAGE"), TEXT("THIRD STAGE") };
 	Out.L1 = FString::Printf(TEXT("LAUNCH   %s"), Names[FMath::Min(Sim.Stage, 2)]);
 	Out.L2 = Km(Alt) + TEXT("   ") + Kms(O.HorizontalSpeed);

@@ -66,7 +66,7 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 		L->SetupAttachment(i == 3 ? static_cast<USceneComponent*>(WalkParts[1].Get()) : static_cast<USceneComponent*>(Site.Get()));
 		L->SetRelativeLocation(i == 3 ? FVector(30.0, -30.0, 215.0) : Lamp[i] * 100.0);
 		L->SetIntensityUnits(ELightUnits::Candelas);
-		L->SetIntensity(i >= 6 ? 62000.f : (i == 3 ? 30000.f : 90000.f));
+		L->SetIntensity(i >= 6 ? 9000.f : (i == 3 ? 30000.f : 90000.f));
 		L->SetLightColor(i >= 6 ? FLinearColor(0.92f, 0.97f, 1.f) : FLinearColor(1.f, 0.78f, 0.50f));
 		L->SetAttenuationRadius(i >= 6 ? 620.f : 900.f);
 		L->SetSourceRadius(6.f);

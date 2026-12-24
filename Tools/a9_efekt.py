@@ -19,4 +19,6 @@ def kos(src,x0,y0,x1,y1,X,W):                                     # alev: üst k
     i=kara(src[y0:y1,x0:x1]);i=cv2.resize(i,(W,2048));u=np.minimum(np.arange(W),np.arange(W)[::-1])/(W*.10);v=np.clip((np.arange(2048)[::-1])/(2048*.12),0,1);s[:,X:X+W]=i*np.clip(u,0,1)[None,:,None]*v[:,None,None]
 kos(f,540,285,915,1240,0,512);kos(f,1410,285,1970,1830,512,512)
 koy(O('halka'),1080,40,1800,940,1024,0,1024,1024,True);koy(O('kivilcim'),30,1000,930,1900,1024,1024,1024,1024)
+# cam: solda kırağı, sağda damla (yavaş geçişler çıkarılmış)
+c=O('cam');fc=lambda x,y:cv2.resize(c[y+8:y+862,x+8:x+862],(1024,1024),interpolation=cv2.INTER_CUBIC);b=fc(103,1076);b=np.clip((b-cv2.GaussianBlur(b,(0,0),30))*3.2,0,1);cv2.imwrite(K+'Doku/T_EX_CamSayfa.png',(np.clip(np.hstack([fc(103,103),b]),0,1)*255).astype(np.uint8))
 cv2.imwrite(K+'Doku/T_EX_IsikSayfa.png',(s*255+.5).astype(np.uint8))

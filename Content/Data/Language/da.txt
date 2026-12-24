@@ -4441,6 +4441,13 @@ RECEIVER   NO UNKNOWN SIGNALS	modtager   ingen ukendte signaler
 RECEIVER	modtager
 B: Base board	B: Basetavle
 D-pad left: Base board	D-pad venstre: Basetavle
+LAUNCH PAD	affyringsrampe
+WALK TO THE LIFT	gå til elevatoren
+GOING UP	på vej op
+WALK TO THE HATCH	gå til lugen
+ENTER: SKIP TO THE COCKPIT	ENTER: spring til cockpittet
+LIGHTNING   MAIN BUS B OFF	lynnedslag   hovedskinne B slukket
+THE ROCKET FLIES ITSELF	raketten flyver selv
 Base Board	Basetavle
 DAY # #:# *	Dag # kl. #:# *
 DAY #	Dag #

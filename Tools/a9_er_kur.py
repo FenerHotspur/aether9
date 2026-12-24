@@ -83,14 +83,14 @@ class Mat:
     def vp(s,k,v): return s.n('VectorParameter',parameter_name=k,default_value=unreal.LinearColor(*v,1),group='EarthReturn')
     def tp(s,k,t,nrm=False,msk=False):
         S=unreal.MaterialSamplerType;return s.n('TextureObjectParameter',parameter_name=k,texture=t,sampler_type=S.SAMPLERTYPE_NORMAL if nrm else S.SAMPLERTYPE_MASKS if msk else S.SAMPLERTYPE_COLOR)
-    def h(s,code,out=M3,mp=(),**inp):
-        for k in mp: inp[k]=s.mpc(k)
-        s.y+=60;c=mel.create_material_expression(s.m,unreal.MaterialExpressionCustom,-350,s.y);c.set_editor_property('output_type',out);L=[]
+    def h(oz_,code,out=M3,mp=(),**inp):
+        for k in mp: inp[k]=oz_.mpc(k)
+        oz_.y+=60;c=mel.create_material_expression(oz_.m,unreal.MaterialExpressionCustom,-350,oz_.y);c.set_editor_property('output_type',out);L=[]
         for k in inp: q=unreal.CustomInput();q.set_editor_property('input_name',k);L.append(q)
         c.set_editor_property('inputs',L);c.set_editor_property('code',code)
         for k,v in inp.items():
             e,o=v if isinstance(v,tuple) else (v,'')
-            if not mel.connect_material_expressions(e,o,c,k): R['hata'].append('baglanti %s.%s'%(s.m.get_name(),k))
+            if not mel.connect_material_expressions(e,o,c,k): R['hata'].append('baglanti %oz_.%s'%(oz_.m.get_name(),k))
         return c
     def cik(s,e,p,o=''):
         if not mel.connect_material_property(e,o,getattr(unreal.MaterialProperty,p)): R['hata'].append('cikis %s %s'%(s.m.get_name(),p))

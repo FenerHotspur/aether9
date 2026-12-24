@@ -294,3 +294,10 @@ RECEIVER   NO UNKNOWN SIGNALS|modtager   ingen ukendte signaler|alıcı   bilinm
 RECEIVER|modtager|alıcı
 B: Base board|B: Basetavle|B: Üs panosu
 D-pad left: Base board|D-pad venstre: Basetavle|Yön tuşu sol: Üs panosu
+LAUNCH PAD|affyringsrampe|fırlatma rampası
+WALK TO THE LIFT|gå til elevatoren|asansöre yürü
+GOING UP|på vej op|yukarı çıkılıyor
+WALK TO THE HATCH|gå til lugen|kapağa yürü
+ENTER: SKIP TO THE COCKPIT|ENTER: spring til cockpittet|ENTER: kokpite geç
+LIGHTNING   MAIN BUS B OFF|lynnedslag   hovedskinne B slukket|yıldırım   B ana barası kapalı
+THE ROCKET FLIES ITSELF|raketten flyver selv|roket kendi kendine uçuyor
