@@ -30,4 +30,4 @@ t=z(1.5);yaz('SW_EX_Kafes',vur(t,.0,(143,322,617,1240,2210),.16,1.)+vur(t,.13,(1
 # yağmur: çelik güverteye vuran damlalar (yakın tek tek, uzakta uğultu)
 t=z(13);n=r.standard_normal(len(t));x=.55*f_(n,'band',[1800,9000])+.35*f_(n,'band',[300,1800]);im=np.zeros_like(t);k=r.integers(0,len(t)-4000,2600);im[k]=r.pareto(2.4,2600)*.5+.1
 for F,s,g in((1450,.006,1.),(2600,.004,.8),(640,.014,.7)): kk=np.arange(3500)/SR;x+=g*np.convolve(np.roll(im,int(F)),np.sin(2*np.pi*F*kk)*np.exp(-kk/s),'same')
-yaz('SW_EX_Yagmur',dongu(x,3*SR),-6)
+x/=np.sqrt((x*x).mean());yaz('SW_EX_Yagmur',dongu(np.tanh(x*.45),3*SR),-6)
