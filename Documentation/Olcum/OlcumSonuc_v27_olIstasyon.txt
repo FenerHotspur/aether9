@@ -1,0 +1,8 @@
+﻿A9 BENCH | GPU: Radeon RX 560X Series | RHI: D3D12 | çözünürlük 1920x1080
+iç çözünürlük yüzdesi (r.ScreenPercentage): 80
+kare: 1660 | ölçüm 20 sn
+FPS ortalama 83.0 | %1 düşük 74.0 | en düşük 48.9 | en yüksek 109.2
+kare süresi ort 12.05 ms | GPU ort 9.66 ms
+oyun iş parçacığı 5.74 ms | çizim iş parçacığı 12.03 ms | RHI 3.51 ms
+VRAM (adanmış) 4075 MB | doku+RT akışsız 192 MB | akış havuzu 339 MB | toplam grafik 3117 MB
+RAM işlem 1196 MB (tepe 1353 MB)

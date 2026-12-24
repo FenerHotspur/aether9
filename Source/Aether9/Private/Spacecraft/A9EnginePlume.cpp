@@ -3,7 +3,11 @@
 #include "Components/PointLightComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Engine/HitResult.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "UObject/ConstructorHelpers.h"
@@ -70,7 +74,18 @@ void AA9EnginePlume::Tick(float DeltaSeconds)
 
 	const bool bOn = Level > 0.02f;
 	PlumeMesh->SetHiddenInGame(!bOn);
-	GlowLight->SetVisibility(bOn);
+	// Işık 16 m'ye ulaşır. Kokpitten bakarken ve zemin uzaktayken görünecek bir yeri yoktur; gövdenin içine sızar ve kareyi pahalılaştırır.
+	bool bSeen = bOn;
+	if (const APlayerController* PC = GetWorld()->GetFirstPlayerController(); bOn && PC && PC->PlayerCameraManager && GetAttachParentActor())
+	{
+		FHitResult Hit;
+		const FVector From = GetActorLocation();
+		FCollisionQueryParams Q(NAME_None, false, GetAttachParentActor());
+		Q.AddIgnoredActor(this);
+		const bool bInside = FVector::Dist(PC->PlayerCameraManager->GetCameraLocation(), GetAttachParentActor()->GetActorLocation()) < 620.0;
+		bSeen = !bInside || GetWorld()->LineTraceSingleByChannel(Hit, From, From - FVector(0, 0, 3000.0), ECC_Visibility, Q);
+	}
+	GlowLight->SetVisibility(bSeen);
 	if (!bOn)
 	{
 		return;

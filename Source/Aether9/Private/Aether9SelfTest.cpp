@@ -35,6 +35,7 @@
 #include "HAL/PlatformProperties.h"
 #include "Misc/App.h"
 #include "Misc/FileHelper.h"
+#include "Misc/PackageName.h"
 #include "Misc/Paths.h"
 #include "Living/A9LunarMemory.h"
 #include "Radio/A9RadioCatalog.h"
@@ -489,6 +490,14 @@ namespace
 					++Toplam;
 					const FString Yol = FString::Printf(TEXT("/Game/_Project/Audio/A9/Telsiz/SW_A9_T_%s.SW_A9_T_%s"), L, L);
 					if (!UA9CaptionWidget::TextFor(L).IsEmpty() && LoadObject<UObject>(nullptr, *Yol, nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++Var; } else { Eksik += FString(L) + TEXT(" "); }
+				}
+				{
+					// Koddan adıyla yüklenen klasörler: pakete girmeyen varlık sessizce kaybolur (v26 ve v27'de mürettebatın bedenleri ve kokpit ışığı böyle eksikti).
+					FString Lost; int32 Have = 0;
+					static const TCHAR* const Must[] = { TEXT("/Game/Aether9/Crew/Meshes/SK_A9_01"), TEXT("/Game/Aether9/Crew/Meshes/SK_A9_02"), TEXT("/Game/Aether9/Crew/Meshes/SK_A9_03"), TEXT("/Game/Aether9/Crew/Materials/M_MH_Kumas"), TEXT("/Game/_Project/Cockpit/Isik/M_A9_KokpitIsik"),
+						TEXT("/Game/Aether9/Expedition/Meshes/SM_EX_Arac_Kirik"), TEXT("/Game/Aether9/Moonbase/Materials/M_AL_Ekran"), TEXT("/Game/Aether9/Immersion/Materials/M_TZ_Duman"), TEXT("/Engine/EngineMaterials/FlatNormal"), TEXT("/Engine/EngineResources/WhiteSquareTexture") };
+					for (const TCHAR* N : Must) { if (FPackageName::DoesPackageExist(N)) { ++Have; } else { Lost += FString(N) + TEXT(" "); } }
+					X.Check(TEXT("adiyla yuklenen varliklar oyunda var"), Lost.IsEmpty() && FPaths::FileExists(FPaths::ProjectContentDir() / TEXT("Data/A9_KokpitIsik.bin")), FString::Printf(TEXT("%d / %d %s"), Have, static_cast<int32>(UE_ARRAY_COUNT(Must)), *Lost));
 				}
 				X.Check(TEXT("her telsiz satirinin sesi ve altyazisi var"), Var == Toplam, FString::Printf(TEXT("%d / %d %s"), Var, Toplam, *Eksik));
 				int32 M = 0;
