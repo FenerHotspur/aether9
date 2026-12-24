@@ -2621,6 +2621,9 @@ Service HAB-01	HAB-01'e bakım yap
 The water is good	Su temiz
 #% titanium oxide. Hydrogen can free at most # g of oxygen from 100 g of this soil	%# titanyum oksit. Hidrojen bu toprağın 100 gramından en çok # g oksijen çıkarabilir
 25 cm in # seconds, both together. On Earth it is #	25 cm, # saniyede, ikisi birlikte. Dünya'da bu # saniye
+Let a drop of water float	Bir su damlasını havada bırak
+The drop trembles # times a second	Damla saniyede # kez titriyor
+One centimetre in radius. From this we know the pull of its surface	Yarıçapı bir santimetre. Yüzeyinin çekimini bundan biliyoruz
 I Can Type Now	Artık daktilo yazabiliyorum
 What Falling Feels Like	Düşmek nasıl bir şey
 The Chair by the Radio	Radyonun yanındaki sandalye

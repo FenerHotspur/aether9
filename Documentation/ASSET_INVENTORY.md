@@ -1,91 +1,411 @@
-# Owner's picture packs: where each one is (24 December 2026)
+# Owner's asset packs of 24 December 2026
 
-Source: AI-generated with Google Gemini, directed by Alpis Bayram. The pictures are sources; the game uses models and atlases made from them.
-**works** = seen in a running game. **built** = in the project, not seen yet. **open** = waits. **reference** = used for shape only.
+Made by `Tools/a9_envanter.py`. Source of the pictures: AI-generated with Google Gemini, directed by Alpis Bayram.
+Duplicates between packs are counted once. State: Oyunda = seen in a running game; Kuruldu = in the project, not seen yet; Bekliyor = open; Fikir kaynağı = guided shape, colour or values; Yedek = a better version is used; Belge = text or data.
 
-Totals: open 35, works 34, built 10, reference 3.
+Belge 135 | Oyunda 68 | Bekliyor 131 | Kuruldu, denenecek 20 | Fikir kaynağı 21 | Yedek 27 | total 402
 
-| Picture | Size | State | Place |
+| Pack | File | State | Place |
 |---|---|---|---|
-| `aether9_char_eva_suit_turnaround.png` | 1344 x 756 | open | mission patch on the crew suits is built; shape waits |
-| `aether9_veh_lunar_lander.png` | 864 x 1152 | open | outer hull of the lander |
-| `aether9_veh_lunar_rover_broken.png` | 1152 x 864 | works | Rover 2: the seventh old signal, 250 m from the landing place |
-| `aether9_veh_lunar_rover_intact.png` | 1152 x 864 | works | rover in every Moon mission |
-| `aether9_veh_mars_crawler.png` | 1152 x 864 | open | Mars chapter |
-| `aether9_micro_damaged_components.png` | 1152 x 864 | works | fault box at the base |
-| `aether9_micro_warning_lamps_sheet.png` | 1152 x 864 | works | lamps over the ship hatch and on the fault posts |
-| `aether9_vfx_cockpit_smoke_2x2.jpg` | 1152 x 864 | works | fan fault in the Mars ship |
-| `aether9_vfx_micro_shock_arcs_2x2.jpg` | 1152 x 864 | works | fan fault in the Mars ship |
-| `moon_boulder_large.png` | 1024 x 1024 | works | soil and rock texture |
-| `moon_dust_mound.png` | 1152 x 864 | reference | shape of the soil banks |
-| `moon_dust_tracks_tileable.jpg` | 1024 x 1024 | open | paths, behind the rover |
-| `moon_pebbles_scatter.png` | 1152 x 864 | reference | scatter |
-| `moon_regolith_tileable.jpg` | 1024 x 1024 | works | soil banks and hills |
-| `moon_rocks_cluster.png` | 1152 x 864 | reference | scatter |
-| `aether9_skybox_leo_earth.jpg` | 1344 x 756 | open | archive, loading screen (Earth in the game is locked) |
-| `aether9_skybox_mars_horizon.jpg` | 1344 x 756 | open | Mars sky |
-| `aether9_skybox_moon_earthrise.jpg` | 1344 x 756 | open | archive, loading screen |
-| `aether9_ui_analog_gauges_sheet.png` | 1152 x 864 | works | gauge board in HAB-01, needles on real values |
-| `aether9_ui_cabin_decals_sheet.png` | 1152 x 864 | works | signs, sectors, mission patch |
-| `aether9_core_sample_tube.png` | 1024 x 1024 | works | lounge |
-| `aether9_dosimeter_rd64.png` | 1024 x 1024 | works | lounge |
-| `aether9_fuel_dispenser_unit.png` | 864 x 1152 | works | ISRU-04 |
-| `aether9_fuel_hose_nozzle.png` | 1024 x 1024 | open | fuelling |
-| `aether9_fuel_pipes_modular.png` | 1152 x 864 | open | fuelling |
-| `aether9_fuel_valve_manifold.png` | 1152 x 864 | open | Meridian fuel room |
-| `aether9_indoor_airlock_hatch.png` | 1024 x 1024 | works | ITV-01 |
-| `aether9_indoor_control_console.png` | 1152 x 864 | open | ITV-01 deck |
-| `aether9_indoor_crew_chair.png` | 1024 x 1024 | open | ITV-01 deck |
-| `aether9_indoor_life_support_rack.png` | 864 x 1152 | works | ITV-01 |
-| `aether9_indoor_mainframe_rack.png` | 864 x 1152 | works | ITV-01 |
-| `aether9_indoor_sleep_berth.png` | 1152 x 864 | works | HAB-01, by the airlock |
-| `aether9_launch_pad_platform.png` | 1152 x 864 | open | launch chapter |
-| `aether9_living_crew03_crate.png` | 1152 x 864 | works | ITV-01 |
-| `aether9_living_eva_locker_3bay.png` | 1152 x 864 | built | ITV-01 quarters |
-| `aether9_living_food_rehydrator.png` | 864 x 1152 | works | ITV-01 |
-| `aether9_living_hydroponics_unit.png` | 864 x 1152 | works | ITV-01 |
-| `aether9_living_medical_cabinet.png` | 1024 x 1024 | works | ITV-01 |
-| `aether9_living_mess_table_3seat.png` | 1152 x 864 | built | ITV-01 quarters |
-| `aether9_mission_tablet_front_hud.png` | 1152 x 864 | works | mission tablet |
-| `aether9_mission_tablet_iso.png` | 1152 x 864 | works | mission tablet |
-| `aether9_moonbase_indoor_comms_rack.png` | 864 x 1152 | open | COMMS-06 |
-| `aether9_moonbase_indoor_geology_bench.png` | 1152 x 864 | open | SCI-02 |
-| `aether9_moonbase_indoor_power_breaker.png` | 864 x 1152 | works | POWER-03 |
-| `aether9_moonbase_indoor_suit_bench.png` | 1152 x 864 | open | airlock |
-| `aether9_moonbase_inflatable_hab_dome.png` | 1152 x 864 | open | first shelter; model ready |
-| `aether9_moonbase_rover_wheel_tracks.png` | 1344 x 756 | open | behind the rover |
-| `aether9_moonbase_spherical_tank.png` | 1024 x 1024 | works | ISRU-04 |
-| `aether9_moonbase_valve_airlock_door.png` | 1024 x 1024 | works | base doors |
-| `aether9_orbit_comm_dish.png` | 1024 x 1024 | open | station |
-| `aether9_orbit_cupola_window.png` | 1024 x 1024 | open | station |
-| `aether9_orbit_docking_ring.png` | 1024 x 1024 | open | station |
-| `aether9_orbit_grabrail_panel.png` | 1152 x 864 | built | ITV-01 quarters |
-| `aether9_orbit_radiator_panel.png` | 1152 x 864 | open | station |
-| `aether9_orbit_solar_wing.png` | 1152 x 864 | works | station cells |
-| `aether9_rocket_stage1_booster.png` | 864 x 1152 | open | launch chapter |
-| `aether9_rocket_stage2_mid.png` | 864 x 1152 | open | launch chapter |
-| `aether9_rocket_stage3_capsule.png` | 864 x 1152 | open | launch chapter |
-| `aether9_space_helmet.png` | 1024 x 1024 | open | shelf prop |
-| `aether9_uhf_log_cartridge.png` | 1152 x 864 | works | lounge |
-| `aether9_uhf_oscilloscope.png` | 1152 x 864 | works | lounge |
-| `aether9_uhf_transceiver.png` | 1024 x 1024 | works | lounge |
-| `aether9_repair_fire_extinguisher.png` | 864 x 1152 | built | HAB-01 wall, not usable yet |
-| `aether9_repair_flight_checklist.png` | 1152 x 864 | works | four cards: ship, HAB-01 door |
-| `aether9_repair_toolkit_sheet.png` | 1152 x 864 | works | ohmmeter and fuses; wrench and screwdriver built |
-| `aether9_repair_tripod_lamp.png` | 864 x 1152 | built | night work lamp |
-| `aether9_vfx_cockpit_dust_particles.jpg` | 1344 x 756 | built | visor dust texture |
-| `aether9_vfx_cryo_ice_crystals.jpg` | 1344 x 756 | built | leaking door seal |
-| `aether9_vfx_dust_puff_2x2_sheet.jpg` | 1152 x 864 | open | airlock, Mars |
-| `aether9_vfx_electrical_sparks_2x2.jpg` | 1152 x 864 | open | indoor fault |
-| `aether9_vfx_helmet_visor_dust.jpg` | 1344 x 756 | built | visor |
-| `aether9_vfx_mars_red_dust_stream.jpg` | 1344 x 756 | open | Mars |
-| `aether9_vfx_regolith_silt_scatter.png` | 1024 x 1024 | open | dirt on objects |
-| `aether9_vfx_thruster_sparks.jpg` | 1344 x 756 | open | launch chapter |
-| `aether9_mon_ceiling_radar.png` | 1024 x 1024 | built | hangs in HAB-01, screen not seen from below yet |
-| `aether9_mon_compact_cctv.png` | 1024 x 1024 | works | HAB-01, live values |
-| `aether9_mon_systems_schematic.png` | 1152 x 864 | open | shows three chemical engines: fits the transfer rocket, not ITV-01 |
-| `aether9_mon_triple_crt_bank.png` | 1344 x 756 | works | HAB-01, live values |
-| `aether9_food_beverages_gear.png` | 1152 x 864 | works | loose items and meals in the Mars ship |
-| `aether9_food_emergency_rations.png` | 1152 x 864 | built | beside the inflatable shelter |
-| `aether9_food_pouches_sheet.png` | 1152 x 864 | works | loose items and meals in the Mars ship |
-| `aether9_indoor_personal_clutter.png` | 1152 x 864 | works | loose items and meals in the Mars ship |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_tablet_studio_green_crt.jpg` | Oyunda | Görev tableti |
+| Ana arşiv | `aether9_tablet_studio_white.jpg` | Oyunda | Görev tableti |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_core_sample_tube.png` | Oyunda | Seyir odası |
+| Ana arşiv | `aether9_dosimeter_rd64.png` | Oyunda | Seyir odası |
+| Ana arşiv | `aether9_mission_tablet_iso.png` | Oyunda | Görev tableti |
+| Ana arşiv | `aether9_space_helmet.png` | Bekliyor | Raf eşyası |
+| Ana arşiv | `aether9_uhf_log_cartridge.png` | Oyunda | Seyir odası |
+| Ana arşiv | `aether9_uhf_oscilloscope.png` | Oyunda | Seyir odası |
+| Ana arşiv | `aether9_uhf_transceiver.png` | Oyunda | Seyir odası |
+| Ana arşiv | `aether9_mission_tablet_front_hud.png` | Oyunda | Görev tableti |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_micro_damaged_components.png` | Oyunda | Arızalar |
+| Ana arşiv | `aether9_micro_warning_lamps_sheet.png` | Oyunda | Arızalar |
+| Ana arşiv | `aether9_vfx_cockpit_smoke_2x2.jpg` | Oyunda | Arızalar |
+| Ana arşiv | `aether9_vfx_micro_shock_arcs_2x2.jpg` | Oyunda | Arızalar |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_vfx_regolith_silt_scatter.png` | Bekliyor | Efektler |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_vfx_cockpit_dust_particles.jpg` | Kuruldu, denenecek | Efektler |
+| Ana arşiv | `aether9_vfx_dust_puff_2x2_sheet.jpg` | Bekliyor | Efektler |
+| Ana arşiv | `aether9_vfx_helmet_visor_dust.jpg` | Kuruldu, denenecek | Efektler |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_launch_pad_platform.png` | Bekliyor | Fırlatma bölümü |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_rocket_stage1_booster.png` | Bekliyor | Fırlatma bölümü |
+| Ana arşiv | `aether9_rocket_stage2_mid.png` | Bekliyor | Fırlatma bölümü |
+| Ana arşiv | `aether9_rocket_stage3_capsule.png` | Bekliyor | Fırlatma bölümü |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_orbit_comm_dish.png` | Bekliyor | İstasyonun dışı |
+| Ana arşiv | `aether9_orbit_cupola_window.png` | Bekliyor | İstasyonun dışı |
+| Ana arşiv | `aether9_orbit_docking_ring.png` | Bekliyor | İstasyonun dışı |
+| Ana arşiv | `aether9_orbit_grabrail_panel.png` | Oyunda | Mars gemisi, yaşam bölümü |
+| Ana arşiv | `aether9_orbit_radiator_panel.png` | Bekliyor | İstasyonun dışı |
+| Ana arşiv | `aether9_orbit_solar_wing.png` | Oyunda | İstasyonun güneş kanatları |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_vfx_cryo_ice_crystals.jpg` | Kuruldu, denenecek | Efektler |
+| Ana arşiv | `aether9_vfx_electrical_sparks_2x2.jpg` | Bekliyor | Efektler |
+| Ana arşiv | `aether9_vfx_mars_red_dust_stream.jpg` | Fikir kaynağı | Mars tozu |
+| Ana arşiv | `aether9_vfx_thruster_sparks.jpg` | Bekliyor | Efektler |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_indoor_personal_clutter.png` | Oyunda | Mars gemisi: yemek ve eşyalar |
+| Ana arşiv | `aether9_food_beverages_gear.png` | Oyunda | Mars gemisi: yemek ve eşyalar |
+| Ana arşiv | `aether9_food_emergency_rations.png` | Kuruldu, denenecek | İlk barınağın yanı |
+| Ana arşiv | `aether9_food_pouches_sheet.png` | Oyunda | Mars gemisi: yemek ve eşyalar |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_repair_fire_extinguisher.png` | Kuruldu, denenecek | HAB-01 duvarı; daha kullanılmıyor |
+| Ana arşiv | `aether9_repair_flight_checklist.png` | Oyunda | Onarım |
+| Ana arşiv | `aether9_repair_toolkit_sheet.png` | Oyunda | Onarım |
+| Ana arşiv | `aether9_repair_tripod_lamp.png` | Kuruldu, denenecek | Gece çalışma lambası |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_living_crew03_crate.png` | Oyunda | Mars gemisi |
+| Ana arşiv | `aether9_living_eva_locker_3bay.png` | Oyunda | Mars gemisi |
+| Ana arşiv | `aether9_living_food_rehydrator.png` | Oyunda | Mars gemisi |
+| Ana arşiv | `aether9_living_hydroponics_unit.png` | Oyunda | Mars gemisi |
+| Ana arşiv | `aether9_living_medical_cabinet.png` | Oyunda | Mars gemisi |
+| Ana arşiv | `aether9_living_mess_table_3seat.png` | Oyunda | Mars gemisi |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_indoor_airlock_hatch.png` | Oyunda | Mars gemisi |
+| Ana arşiv | `aether9_indoor_control_console.png` | Oyunda | Mars gemisi, gözlem odası |
+| Ana arşiv | `aether9_indoor_crew_chair.png` | Oyunda | Mars gemisi, gözlem odası |
+| Ana arşiv | `aether9_indoor_life_support_rack.png` | Oyunda | Mars gemisi |
+| Ana arşiv | `aether9_indoor_mainframe_rack.png` | Oyunda | Mars gemisi |
+| Ana arşiv | `aether9_indoor_sleep_berth.png` | Oyunda | HAB-01, hava kilidinin yanı |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `moonbase_indoor_comms_rack.png` | Bekliyor | COMMS-06 |
+| Ana arşiv | `moonbase_indoor_geology_bench.png` | Bekliyor | SCI-02 |
+| Ana arşiv | `moonbase_indoor_power_breaker.png` | Oyunda | POWER-03 |
+| Ana arşiv | `moonbase_indoor_suit_bench.png` | Bekliyor | Hava kilidi |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `moonbase_inflatable_hab_dome.png` | Kuruldu, denenecek | İlk barınak |
+| Ana arşiv | `moonbase_rover_wheel_tracks.png` | Bekliyor | Gezicinin arkası |
+| Ana arşiv | `moonbase_spherical_tank.png` | Oyunda | ISRU-04 |
+| Ana arşiv | `moonbase_valve_airlock_door.png` | Oyunda | Üssün kapıları |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `moon_dust_mound.png` | Fikir kaynağı | Taş ve set biçimi |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `moon_boulder_large.png` | Oyunda | Ay toprağı ve kayaları |
+| Ana arşiv | `moon_pebbles_scatter.png` | Fikir kaynağı | Taş ve set biçimi |
+| Ana arşiv | `moon_rocks_cluster.png` | Fikir kaynağı | Taş ve set biçimi |
+| Ana arşiv | `moon_dust_tracks_tileable.jpg` | Bekliyor | Gezicinin arkası |
+| Ana arşiv | `moon_regolith_tileable.jpg` | Oyunda | Ay toprağı ve kayaları |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_room_circular_corridor_hub.png` | Yedek | Fotogerçekçi sürümü kullanılıyor |
+| Ana arşiv | `aether9_room_circular_ring_lounge.png` | Yedek | Fotogerçekçi sürümü kullanılıyor |
+| Ana arşiv | `aether9_room_oval_bio_dome.png` | Yedek | Fotogerçekçi sürümü kullanılıyor |
+| Ana arşiv | `aether9_room_oval_observation.png` | Yedek | Fotogerçekçi sürümü kullanılıyor |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_room_circular_corridor_hub_photo.png` | Oyunda | Mars gemisi: RING HUB, gözlem odası, sera |
+| Ana arşiv | `aether9_room_circular_ring_lounge_photo.png` | Bekliyor | Mars gemisinin dördüncü yan odası |
+| Ana arşiv | `aether9_room_oval_bio_dome_photo.png` | Oyunda | Mars gemisi: RING HUB, gözlem odası, sera |
+| Ana arşiv | `aether9_room_oval_observation_photo.png` | Oyunda | Mars gemisi: RING HUB, gözlem odası, sera |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_sci_astronomy_obs.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
+| Ana arşiv | `aether9_sci_bio_lab.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
+| Ana arşiv | `aether9_sci_chemistry_lab.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
+| Ana arşiv | `aether9_sci_greenhouse.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
+| Ana arşiv | `aether9_sci_microgravity_bay.png` | Bekliyor | Modeli hazır; Ay'da yerçekimi var, yeri Mars gemisi |
+| Ana arşiv | `aether9_sci_physics_lab.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
+| Ana arşiv | `aether9_sci_robotics_lab.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
+| Ana arşiv | `aether9_sci_sample_storage.png` | Kuruldu, denenecek | SCI-02 laboratuvarı |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_ui_keyboard_keys.png` | Yedek | v2 kullanılıyor |
+| Ana arşiv | `aether9_ui_ps5_keys.png` | Yedek | v2 kullanılıyor |
+| Ana arşiv | `aether9_ui_xbox_keys.png` | Yedek | v2 kullanılıyor |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_ui_keyboard_keys_v2.png` | Kuruldu, denenecek | Bütün tuş ipuçları: Xbox, PlayStation, klavye |
+| Ana arşiv | `aether9_ui_ps5_keys_v2.png` | Kuruldu, denenecek | Bütün tuş ipuçları: Xbox, PlayStation, klavye |
+| Ana arşiv | `aether9_ui_xbox_keys_v2.png` | Kuruldu, denenecek | Bütün tuş ipuçları: Xbox, PlayStation, klavye |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_ui_cabin_decals_sheet.png` | Oyunda | HAB-01 gösterge panosu ve levhalar |
+| Ana arşiv | `aether9_skybox_leo_earth.jpg` | Bekliyor | Yükleme ekranı, arşiv |
+| Ana arşiv | `aether9_skybox_mars_horizon.jpg` | Fikir kaynağı | Mars göğü |
+| Ana arşiv | `aether9_skybox_moon_earthrise.jpg` | Bekliyor | Yükleme ekranı, arşiv |
+| Ana arşiv | `aether9_ui_analog_gauges_sheet.png` | Oyunda | HAB-01 gösterge panosu ve levhalar |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_char_eva_suit_turnaround.png` | Bekliyor | Tulumun biçimi (arması takıldı) |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_veh_lunar_lander.png` | Bekliyor | İniş aracının dış gövdesi |
+| Ana arşiv | `aether9_veh_lunar_rover_broken.png` | Oyunda | Rover 2, iniş yerinden 250 m |
+| Ana arşiv | `aether9_veh_lunar_rover_intact.png` | Oyunda | Ay görevleri |
+| Ana arşiv | `aether9_veh_mars_crawler.png` | Fikir kaynağı | Mars gezicisinin biçimi |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_fuel_dispenser_unit.png` | Oyunda | ISRU-04 |
+| Ana arşiv | `aether9_fuel_hose_nozzle.png` | Bekliyor | Yakıt ikmali |
+| Ana arşiv | `aether9_fuel_pipes_modular.png` | Bekliyor | Yakıt ikmali |
+| Ana arşiv | `aether9_fuel_valve_manifold.png` | Bekliyor | Yakıt ikmali |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `aether9_mon_ceiling_radar.png` | Oyunda | HAB-01 ekranları |
+| Ana arşiv | `aether9_mon_compact_cctv.png` | Oyunda | HAB-01 ekranları |
+| Ana arşiv | `aether9_mon_systems_schematic.png` | Bekliyor | Kimyasal motor gösteriyor: yeri aktarım roketi |
+| Ana arşiv | `aether9_mon_triple_crt_bank.png` | Oyunda | HAB-01 ekranları |
+| Ana arşiv | `mars_polar_ice_cap_horizon.jpg` | Bekliyor | Kutup ve buz bölgesi |
+| Ana arşiv | `mars_valles_marineris_panorama.jpg` | Fikir kaynağı | Arazi biçimi |
+| Ana arşiv | `mars_ancient_dried_riverbed.jpg` | Fikir kaynağı | Arazi biçimi |
+| Ana arşiv | `mars_eroded_rock_arch.jpg` | Fikir kaynağı | Arazi biçimi |
+| Ana arşiv | `mars_olympus_mons_lava_field.jpg` | Fikir kaynağı | Arazi biçimi |
+| Ana arşiv | `mars_geology_rocks_sheet_8x.png` | Oyunda | Mars zemini ve kayaları |
+| Ana arşiv | `mars_iron_nickel_meteorites_sheet.png` | Bekliyor | Gökyüzü olayları, göktaşları |
+| Ana arşiv | `mars_irregular_asteroids_sheet.png` | Bekliyor | Gökyüzü olayları, göktaşları |
+| Ana arşiv | `mars_phobos_deimos_twilight.jpg` | Bekliyor | Mars göğündeki uydular |
+| Ana arşiv | `mars_passing_comet_night.jpg` | Bekliyor | Gökyüzü olayları, göktaşları |
+| Ana arşiv | `mars_blue_sunset_horizon.jpg` | Oyunda | Mars göğü: Güneş çevresinde mavi |
+| Ana arşiv | `mars_dust_devil_plain.jpg` | Oyunda | Toz hortumu, toz fırtınası |
+| Ana arşiv | `mars_regional_dust_storm.jpg` | Oyunda | Toz hortumu, toz fırtınası |
+| Ana arşiv | `mars_crew_lander_ascent.png` | Oyunda | Mars yerleşimi |
+| Ana arşiv | `mars_crewed_pressurized_rover.png` | Oyunda | Mars yerleşimi |
+| Ana arşiv | `mars_comms_tower_dish.png` | Oyunda | Mars yerleşimi |
+| Ana arşiv | `mars_greenhouse_dome_unit.png` | Oyunda | Mars yerleşimi |
+| Ana arşiv | `mars_isru_oxygen_plant.png` | Oyunda | Mars yerleşimi |
+| Ana arşiv | `mars_kilopower_nuclear_unit.png` | Oyunda | Mars yerleşimi |
+| Ana arşiv | `mars_landing_pad_sintered.png` | Oyunda | Mars yerleşimi |
+| Ana arşiv | `mars_modular_habitat_unit.png` | Oyunda | Mars yerleşimi |
+| Ana arşiv | `mars_pressurized_tunnel_kit.png` | Oyunda | Mars yerleşimi |
+| Ana arşiv | `mars_science_drill_sensor_station.png` | Oyunda | Mars yerleşimi |
+| Ana arşiv | `mars_lava_tube_ice_chamber.jpg` | Bekliyor | Kutup ve buz bölgesi |
+| Ana arşiv | `mars_dark_basalt_pbr_tile.jpg` | Oyunda | Mars zemini ve kayaları |
+| Ana arşiv | `mars_frost_regolith_pbr_tile.jpg` | Bekliyor | Kutup ve buz bölgesi |
+| Ana arşiv | `mars_layered_sandstone_pbr_tile.jpg` | Oyunda | Mars zemini ve kayaları |
+| Ana arşiv | `mars_regolith_albedo_tile.jpg` | Oyunda | Mars zemini ve kayaları |
+| Ana arşiv | `mars_atmospheric_meteor_entry.jpg` | Bekliyor | Gökyüzü olayları, göktaşları |
+| Ana arşiv | `mars_retropropulsion_dust_plume.jpg` | Bekliyor | Mars inişinin tozu |
+| Ana arşiv | `AUDIO_REFERENCES.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `NASA_JPL_REFERENCES.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `UE5_INTEGRATION_GUIDE.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `README_Batch2.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `README_Batch3.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `README_Batch4.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest_batch2.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest_batch3.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `manifest_batch4.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Ana arşiv | `MASTER_INDEX.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Drone paketi | `01_Lunar_Recon_Thruster_Drone.jpg` | Oyunda | DRN-01 ve DRN-02, uçuyor |
+| Drone paketi | `02_Mars_Coaxial_Exploration_Drone.jpg` | Oyunda | DRN-01 ve DRN-02, uçuyor |
+| Drone paketi | `03_Heavy_Scientific_Survey_Drone.jpg` | Bekliyor | Drone listesinde "yakında" |
+| Drone paketi | `04_High_Altitude_Mapping_Drone.jpg` | Bekliyor | Drone listesinde "yakında" |
+| Drone paketi | `05_Autonomous_Micro_Scout_Drone.jpg` | Bekliyor | Drone listesinde "yakında" |
+| Drone paketi | `06_Close_Range_Inspection_Drone.jpg` | Bekliyor | Drone listesinde "yakında" |
+| Drone paketi | `07_Heavy_Cargo_Utility_Drone.jpg` | Bekliyor | Drone listesinde "yakında" |
+| Drone paketi | `08_Experimental_Hybrid_Drone.jpg` | Bekliyor | Drone listesinde "yakında" |
+| Drone paketi | `Fleet_Lineup_Hangar.jpg` | Bekliyor | Drone hangarı |
+| Drone paketi | `Ground_Support_Rack_Charging_Bench_Pad.jpg` | Bekliyor | Drone hangarı |
+| Drone paketi | `Modular_Payloads_And_Sensors_Kit.jpg` | Bekliyor | Drone hangarı |
+| Drone paketi | `HUD_01_Optical_And_Thermal_PiP.jpg` | Kuruldu, denenecek | Drone ekranı ve kamera kipleri |
+| Drone paketi | `HUD_02_NightVision_Monochrome.jpg` | Kuruldu, denenecek | Drone ekranı ve kamera kipleri |
+| Drone paketi | `HUD_03_Multispectral_Scientific_Mars.jpg` | Kuruldu, denenecek | Drone ekranı ve kamera kipleri |
+| Drone paketi | `Aether9_Architecture_Checklist.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Drone paketi | `Aether9_Camera_And_HUD_Spec.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Drone paketi | `Aether9_Drone_Catalog.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Drone paketi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `A9_Mars_Globe_LOD2.obj` | Bekliyor | Mars'ın yörüngeden görünüşü |
+| Mars kütüphanesi | `A9_Mars_Globe_Spec.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `A9_ORB_Mars_Full_Globe_01.jpg` | Bekliyor | Mars'ın yörüngeden görünüşü |
+| Mars kütüphanesi | `A9_ORB_Olympus_Mons_Oblique_01.jpg` | Bekliyor | Mars'ın yörüngeden görünüşü |
+| Mars kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `A9_TEX_Basalt_Rock_Albedo_1K.png` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars kütüphanesi | `A9_TEX_Basalt_Rock_Normal_1K.png` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars kütüphanesi | `A9_TEX_Basalt_Rock_ORM_1K.png` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars kütüphanesi | `A9_TEX_Mars_Global_Albedo_Proxy_2K.png` | Bekliyor | Mars'ın yörüngeden görünüşü |
+| Mars kütüphanesi | `A9_TEX_Regolith_Sand_Albedo_1K.png` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars kütüphanesi | `A9_TEX_Regolith_Sand_Height_1K.png` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars kütüphanesi | `A9_TEX_Regolith_Sand_Normal_1K.png` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars kütüphanesi | `A9_TEX_Regolith_Sand_ORM_1K.png` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `A9_ATM_Blue_Sunset_Mie_01.jpg` | Fikir kaynağı | Mars göğü ve fırtına |
+| Mars kütüphanesi | `A9_ATM_Scattering_LUT_Params.json` | Fikir kaynağı | Toz ve gök değerleri |
+| Mars kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `A9_EDL_HeatShield_Plasma_01.jpg` | Bekliyor | Mars'a iniş |
+| Mars kütüphanesi | `A9_EDL_Retropropulsion_Plume_01.jpg` | Bekliyor | Mars'a iniş |
+| Mars kütüphanesi | `A9_EDL_Timeline_Telemetry.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `A9_TER_Crater_Valley_Heightmap_1025.png` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars kütüphanesi | `A9_TER_Valles_Marineris_Rim_01.jpg` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `A9_GEO_Boulder_Angular_LOD0.obj` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars kütüphanesi | `A9_GEO_Sedimentary_Basalt_Macro_01.jpg` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `A9_WX_Dust_Opacity_Presets.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `A9_WX_Dust_Storm_Haboob_Wall_01.jpg` | Fikir kaynağı | Mars göğü ve fırtına |
+| Mars kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `A9_SKY_Mars_DeepSpace_2K.png` | Yedek | Gök hesapla çiziliyor |
+| Mars kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `A9_CIN_EDL_Orbital_Shotlist.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `DefaultScalability_RX560X_4GB.ini` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `M_Mars_Master_Surface_HLSL.hlsl` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `README_UE5_RX560X_Optimization.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `UE5_Import_Manifest.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `Reference_Index_URLs.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `Mars_Physical_Constants.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `Scientific_Phenomena_Classification.csv` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `LICENSING_AND_COMPLIANCE.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `MASTER_ASSET_MANIFEST.csv` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `QC_AUDIT_REPORT.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars kütüphanesi | `README_MASTER.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Atmospheric_Weather_Chart.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Dust_Opacity_Noise_512.png` | Fikir kaynağı | Toz ve gök değerleri |
+| Mars Expansion II | `Dust_Optical_Depth_Tau_Curves.csv` | Fikir kaynağı | Toz ve gök değerleri |
+| Mars Expansion II | `Weather_Presets_Library.json` | Fikir kaynağı | Toz ve gök değerleri |
+| Mars Expansion II | `Deimos_Orbit_Params.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Deimos_Preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `SM_Deimos_HighRes.obj` | Bekliyor | Phobos ve Deimos |
+| Mars Expansion II | `T_Deimos_Albedo_512.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Deimos_Normal_512.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Deimos_Roughness_512.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `Dune_Barchan_Height_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Dune_Barchan_Normal_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Dune_Library_Catalog.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Dune_Linear_Height_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Dune_Linear_Normal_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Dune_Star_Height_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Dune_Star_Normal_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Dune_Transverse_Height_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Dune_Transverse_Normal_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Ripples_DarkBasalt_Height_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Ripples_DarkBasalt_Normal_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `AETHER9_MARS_EXPANSION_README.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Asset_Catalogue.html` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Asset_Inventory_Complete.csv` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Drone_Flight_Corridors_Map.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Drone_Landing_Pad_Decal_512.png` | Oyunda | Mars drone kalkış levhası |
+| Mars Expansion II | `Drone_Survey_Zones.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Anim_DustDevil_Trajectory.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Anim_Phobos_Deimos_Orbit_Keyframes.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Anim_Rover_Wheel_Dust_Displacement.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Anim_Seasonal_Frost_Timeline.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Anim_Wind_Sand_Saltation.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `T_Basalt_Volcanic_AO.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Basalt_Volcanic_Albedo.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Basalt_Volcanic_Height.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Basalt_Volcanic_Normal.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Basalt_Volcanic_Roughness.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Carbonate_Bearing_Rock_AO.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Carbonate_Bearing_Rock_Albedo.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Carbonate_Bearing_Rock_Height.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Carbonate_Bearing_Rock_Normal.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Carbonate_Bearing_Rock_Roughness.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Clay_Phyllosilicate_AO.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Clay_Phyllosilicate_Albedo.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Clay_Phyllosilicate_Height.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Clay_Phyllosilicate_Normal.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Clay_Phyllosilicate_Roughness.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_IronOxide_Regolith_AO.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_IronOxide_Regolith_Albedo.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_IronOxide_Regolith_Height.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_IronOxide_Regolith_Normal.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_IronOxide_Regolith_Roughness.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `Material_Evidence_Classification.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `PBR_Contact_Sheet.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `T_Sedimentary_Strata_Layered_AO.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Sedimentary_Strata_Layered_Albedo.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Sedimentary_Strata_Layered_Height.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Sedimentary_Strata_Layered_Normal.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Sedimentary_Strata_Layered_Roughness.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Silica_Rich_Outcrop_AO.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Silica_Rich_Outcrop_Albedo.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Silica_Rich_Outcrop_Height.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Silica_Rich_Outcrop_Normal.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Silica_Rich_Outcrop_Roughness.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Subsurface_WaterIce_AO.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Subsurface_WaterIce_Albedo.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Subsurface_WaterIce_Height.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Subsurface_WaterIce_Normal.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Subsurface_WaterIce_Roughness.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Sulfate_Evaporite_AO.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Sulfate_Evaporite_Albedo.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Sulfate_Evaporite_Height.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Sulfate_Evaporite_Normal.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Sulfate_Evaporite_Roughness.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `Ancient_Highlands_1009.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Ancient_Highlands_preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Ancient_River_Delta_1009.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Ancient_River_Delta_preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Global_Biomes_Catalog.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Massive_Impact_Basin_Hellas_1009.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Massive_Impact_Basin_preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Northern_Lowlands_Vastitas_1009.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Northern_Lowlands_preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Volcanic_Plains_Tharsis_1009.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Volcanic_Plains_preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Wind_Eroded_Plateau_1009.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Wind_Eroded_Plateau_preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Jezero_Crater_Albedo_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Jezero_Crater_Heightmap_1009.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Jezero_Crater_Hero_Preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Jezero_Crater_Normal_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Jezero_Perseverance_Reference_Sites.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Fresh_Impact_Crater_Height_512.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Impact_Probability_And_Specs.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `SM_Meteorite_IronNickel_01.obj` | Bekliyor | Lav tüneli, göktaşı |
+| Mars Expansion II | `Secondary_Crater_Field_Height_512.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Olympus_Mons_Albedo_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Olympus_Mons_CrossSection_Diagram.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Olympus_Mons_Heightmap_1009.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Olympus_Mons_Hero_Preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Olympus_Mons_Normal_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Olympus_Mons_Specs.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Phobos_Orbit_Params.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Phobos_Preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `SM_Phobos_HighRes.obj` | Bekliyor | Phobos ve Deimos |
+| Mars Expansion II | `T_Phobos_Albedo_512.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Phobos_Normal_512.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `T_Phobos_Roughness_512.png` | Bekliyor | Mineral türleri: başka Mars bölgeleri |
+| Mars Expansion II | `North_Polar_Cap_Planum_Boreum_1009.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Polar_Cap_North_Preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Polar_Cap_South_Preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Seasonal_CO2_Frost_Cycle.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `South_Polar_Cap_Planum_Australe_1009.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Rock_Collection_Manifest.csv` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Rock_Preview_Sheet.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `SM_Boulder_Isolated_Hero_01.obj` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars Expansion II | `SM_Outcrop_Bedrock_Fractured_01.obj` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars Expansion II | `SM_Rock_Angular_Fractured_01.obj` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars Expansion II | `SM_Rock_Basalt_Boulder_01.obj` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars Expansion II | `SM_Rock_Impact_Fragment_01.obj` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars Expansion II | `SM_Rock_Rounded_Pebble_01.obj` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars Expansion II | `SM_Rock_Sedimentary_Layered_01.obj` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars Expansion II | `SM_Rock_Ventifact_Weathered_01.obj` | Yedek | Daha iyi olan ana arşiv dokuları kullanılıyor |
+| Mars Expansion II | `Mars_Geographic_Reference_Table.csv` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Mars_Scientific_Sources.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `LUT_Mars_Blue_Sunset.png` | Fikir kaynağı | Toz ve gök değerleri |
+| Mars Expansion II | `LUT_Mars_Clear_Day.png` | Fikir kaynağı | Toz ve gök değerleri |
+| Mars Expansion II | `LUT_Mars_Dust_Storm.png` | Fikir kaynağı | Toz ve gök değerleri |
+| Mars Expansion II | `LUT_Mars_Dusty_Day.png` | Fikir kaynağı | Toz ve gök değerleri |
+| Mars Expansion II | `Mars_Sky_Color_Palette_Preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Mars_Sky_Presets.json` | Fikir kaynağı | Toz ve gök değerleri |
+| Mars Expansion II | `SM_Lava_Tube_Segment_01.obj` | Bekliyor | Lav tüneli, göktaşı |
+| Mars Expansion II | `Subsurface_Layers_Spec.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Subsurface_Stratigraphy_Diagram.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `UE5_Asset_Naming_Conventions.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `UE5_Landscape_Import_Settings.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `UE5_Master_Material_Setup_Guide.md` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `UE5_Performance_Profile_RX560X_4GB.ini` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Valles_Marineris_Albedo_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Valles_Marineris_Coprates_Heightmap_1009.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Valles_Marineris_Flyover_Path.json` | Belge | Kaynak ya da bilgi olarak okundu |
+| Mars Expansion II | `Valles_Marineris_Hero_Preview.png` | Belge | Önizleme resmi |
+| Mars Expansion II | `Valles_Marineris_Normal_1024.png` | Bekliyor | Başka Mars bölgelerinin arazisi (yapay veri, gerçek ölçüm değil) |
+| Mars Expansion II | `Valles_Marineris_Specs.json` | Belge | Kaynak ya da bilgi olarak okundu |

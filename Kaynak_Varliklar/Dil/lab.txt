@@ -29,3 +29,6 @@ Service HAB-01|Efterse HAB-01|HAB-01'e bakım yap
 The water is good|Vandet er godt|Su temiz
 #% titanium oxide. Hydrogen can free at most # g of oxygen from 100 g of this soil|#% titanoxid. Brint kan højst frigøre # g ilt af 100 g af denne jord|%# titanyum oksit. Hidrojen bu toprağın 100 gramından en çok # g oksijen çıkarabilir
 25 cm in # seconds, both together. On Earth it is #|25 cm på # sekunder, begge samtidig. På Jorden er det #|25 cm, # saniyede, ikisi birlikte. Dünya'da bu # saniye
+Let a drop of water float|Lad en vanddråbe svæve|Bir su damlasını havada bırak
+The drop trembles # times a second|Dråben sitrer # gange i sekundet|Damla saniyede # kez titriyor
+One centimetre in radius. From this we know the pull of its surface|En centimeter i radius. Deraf kender vi overfladens træk|Yarıçapı bir santimetre. Yüzeyinin çekimini bundan biliyoruz

@@ -2621,6 +2621,9 @@ Service HAB-01	Efterse HAB-01
 The water is good	Vandet er godt
 #% titanium oxide. Hydrogen can free at most # g of oxygen from 100 g of this soil	#% titanoxid. Brint kan højst frigøre # g ilt af 100 g af denne jord
 25 cm in # seconds, both together. On Earth it is #	25 cm på # sekunder, begge samtidig. På Jorden er det #
+Let a drop of water float	Lad en vanddråbe svæve
+The drop trembles # times a second	Dråben sitrer # gange i sekundet
+One centimetre in radius. From this we know the pull of its surface	En centimeter i radius. Deraf kender vi overfladens træk
 I Can Type Now	Nu kan jeg skrive på maskine
 What Falling Feels Like	Hvordan det føles at falde
 The Chair by the Radio	Stolen ved radioen

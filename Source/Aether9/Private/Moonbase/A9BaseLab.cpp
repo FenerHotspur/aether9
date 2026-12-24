@@ -4,8 +4,7 @@
 #include "Moonbase/A9BaseSite.h"
 
 #include "Components/StaticMeshComponent.h"
-#include "GameFramework/Character.h"
-#include "GameFramework/Pawn.h"
+#include "Expedition/A9SurfaceAstronaut.h"
 #include "Living/A9LivingMoon.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Moonbase/A9Lab.h"

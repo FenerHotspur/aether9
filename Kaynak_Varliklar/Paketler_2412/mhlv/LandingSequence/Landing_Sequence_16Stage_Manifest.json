@@ -1,0 +1,214 @@
+[
+  {
+    "stage": 1,
+    "name": "Interplanetary Approach",
+    "altitude_km": 125.0,
+    "velocity_ms": 5800,
+    "active_assets": [
+      "SM_MHLV_Aeroshell",
+      "SM_MHLV_HeatShield_TPS"
+    ],
+    "vfx": [
+      "Starfield",
+      "MarsOrbitalRim"
+    ]
+  },
+  {
+    "stage": 2,
+    "name": "Atmospheric Entry Interface",
+    "altitude_km": 125.0,
+    "velocity_ms": 5600,
+    "active_assets": [
+      "SM_MHLV_Aeroshell",
+      "SM_MHLV_HeatShield_TPS"
+    ],
+    "vfx": [
+      "SubtleAtmosphericDrag"
+    ]
+  },
+  {
+    "stage": 3,
+    "name": "Peak Heating & Plasma Sheath",
+    "altitude_km": 42.0,
+    "velocity_ms": 4200,
+    "active_assets": [
+      "SM_MHLV_Aeroshell",
+      "SM_MHLV_HeatShield_TPS"
+    ],
+    "vfx": [
+      "PlasmaShockLayer",
+      "AblativeSparks"
+    ]
+  },
+  {
+    "stage": 4,
+    "name": "Supersonic Drogue Deployment",
+    "altitude_km": 14.5,
+    "velocity_ms": 620,
+    "active_assets": [
+      "SM_MHLV_Aeroshell",
+      "SM_MHLV_Parachute_Drogue"
+    ],
+    "vfx": [
+      "MortarFlash",
+      "ShockwaveRing"
+    ]
+  },
+  {
+    "stage": 5,
+    "name": "Main Parachute Deployment",
+    "altitude_km": 10.2,
+    "velocity_ms": 410,
+    "active_assets": [
+      "SM_MHLV_Aeroshell",
+      "SM_MHLV_Parachute_Main"
+    ],
+    "vfx": [
+      "CanopyInflation"
+    ]
+  },
+  {
+    "stage": 6,
+    "name": "Heat Shield Separation",
+    "altitude_km": 7.8,
+    "velocity_ms": 180,
+    "active_assets": [
+      "SM_MHLV_HeatShield_TPS",
+      "SM_MHLV_DescentStructure"
+    ],
+    "vfx": [
+      "PyroBolts",
+      "SeismicDustWisp"
+    ]
+  },
+  {
+    "stage": 7,
+    "name": "Parachute Separation & Back-shell Release",
+    "altitude_km": 2.4,
+    "velocity_ms": 88,
+    "active_assets": [
+      "SM_MHLV_FullAssembly",
+      "SM_MHLV_Parachute_Main"
+    ],
+    "vfx": [
+      "SepPuff"
+    ]
+  },
+  {
+    "stage": 8,
+    "name": "Powered Descent Ignition",
+    "altitude_km": 2.1,
+    "velocity_ms": 85,
+    "active_assets": [
+      "SM_MHLV_FullAssembly",
+      "SM_MHLV_EngineCluster_4x"
+    ],
+    "vfx": [
+      "LOX_CH4_MachDiamonds"
+    ]
+  },
+  {
+    "stage": 9,
+    "name": "Terrain-Relative Navigation (TRN) Lock",
+    "altitude_km": 1.4,
+    "velocity_ms": 48,
+    "active_assets": [
+      "SM_MHLV_AvionicsMast_LiDAR",
+      "SM_MHLV_Camera_Housing"
+    ],
+    "vfx": [
+      "LiDARScanOverlay_UI"
+    ]
+  },
+  {
+    "stage": 10,
+    "name": "Hazard Avoidance Divert",
+    "altitude_km": 0.45,
+    "velocity_ms": 22,
+    "active_assets": [
+      "SM_MHLV_RCS_Cluster",
+      "SM_MHLV_EngineCluster_4x"
+    ],
+    "vfx": [
+      "RCSColdGasPuffs",
+      "GimbalPlume"
+    ]
+  },
+  {
+    "stage": 11,
+    "name": "Terminal Descent",
+    "altitude_km": 0.08,
+    "velocity_ms": 6.5,
+    "active_assets": [
+      "SM_MHLV_FullAssembly"
+    ],
+    "vfx": [
+      "EnginePlumeCore"
+    ]
+  },
+  {
+    "stage": 12,
+    "name": "Engine Plume / Regolith Interaction",
+    "altitude_km": 0.02,
+    "velocity_ms": 2.8,
+    "active_assets": [
+      "SM_MHLV_EngineCluster_4x",
+      "SM_MHLV_Footpad"
+    ],
+    "vfx": [
+      "MartianDustRing",
+      "FlyingRegolith"
+    ]
+  },
+  {
+    "stage": 13,
+    "name": "Landing Leg Deployment & Lock",
+    "altitude_km": 0.05,
+    "velocity_ms": 4.0,
+    "active_assets": [
+      "SM_MHLV_LandingLegs_Assembly"
+    ],
+    "vfx": [
+      "LockIndicator"
+    ]
+  },
+  {
+    "stage": 14,
+    "name": "Surface Touchdown & Engine Shutdown",
+    "altitude_km": 0.0,
+    "velocity_ms": 0.0,
+    "active_assets": [
+      "SM_MHLV_FullAssembly"
+    ],
+    "vfx": [
+      "DamperCompression",
+      "PlumeCutoff"
+    ]
+  },
+  {
+    "stage": 15,
+    "name": "Dust Settling & Safing",
+    "altitude_km": 0.0,
+    "velocity_ms": 0.0,
+    "active_assets": [
+      "SM_MHLV_FullAssembly",
+      "SM_MHLV_RadiatorPanel"
+    ],
+    "vfx": [
+      "AmbientMarsDustDrift"
+    ]
+  },
+  {
+    "stage": 16,
+    "name": "Crew Hatch Opening & First EVA",
+    "altitude_km": 0.0,
+    "velocity_ms": 0.0,
+    "active_assets": [
+      "SM_MHLV_Airlock_Hatch",
+      "SM_MHLV_Airlock_Interior"
+    ],
+    "vfx": [
+      "AirlockVentWisp"
+    ]
+  }
+]

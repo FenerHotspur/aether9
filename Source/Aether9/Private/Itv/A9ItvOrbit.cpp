@@ -379,6 +379,7 @@ bool AA9ItvOrbit::Free(const FVector& P)
 		auto In = [U, V](double A, double B) { return U > -238.0 && FMath::Pow(FMath::Abs(U) / A, 2.6) + FMath::Pow(FMath::Abs(V) / B, 2.6) < 1.0; };
 		if (P.Z < -108.0 || P.Z > 104.0 || !In(270.0, 150.0)) { return false; }
 		if (W == 4) { return In(228.0, 108.0) && !(P.Z < -30.0 && FMath::Square((U + 10.0) / 138.0) + FMath::Square(V / 74.0) < 1.0); }
+		if (FMath::Abs(U - BayU) < 62.0 && V < BayV + 58.0 && P.Z < 78.0) { return false; }                                          // mikro yerçekimi dolabı
 		if (P.Z < 6.0 && ((V > 70.0 && U > -210.0 && U < 128.0) || (V > 36.0 && U > 112.0))) { return false; }                    // konsollar
 		for (const FVector2D& S : { FVector2D(-118, 66), FVector2D(36, 72), FVector2D(-60, -86), FVector2D(80, -86) }) { if (P.Z < 6.0 && FVector2D::DistSquared(S, FVector2D(U, V)) < 44.0 * 44.0) { return false; } }
 		return !(P.Z > 66.0 && (FMath::Square(U + 90.0) + V * V < 2500.0 || FMath::Square(U - 95.0) + V * V < 2500.0));      // halka lambalar
@@ -433,6 +434,14 @@ void AA9ItvOrbit::Board(bool bIn)
 			for (int32 k = 0; k < C->GetNumMaterials(); ++k) { if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(k)) { D->SetScalarParameterValue(TEXT("Guc"), 1.f); D->SetScalarParameterValue(TEXT("Pis"), Q.At.X == QuartersX || (Q.At.X == HubX && Q.At.Z == 0.0 && FCString::Strcmp(Q.Name, TEXT("Kapi")) != 0) ? 1.f : 0.f); if (Q.At.X == QuartersX) { Night.Add(D); } } }
 			Rooms.Add(C);
 			Wheel = C;      // sonuncusu çarktır
+		}
+		{
+			// Mikro yerçekimi dolabı (sahibin bilim paketi): Ay'da yerçekimi vardır, işi ancak burada olur. Gözlem odasının kapı yanı.
+			UStaticMeshComponent* C = Put(TEXT("/Game/Aether9/Moonbase/Meshes/SM_LB_Mikro"), Root, FTransform(FRotator(0.0, 180.0, 0.0), FVector(HubX + BayV, -(SideY + BayU), -131.0) + FVector(RoomX, 0, 0)));
+			C->SetCastShadow(false);
+			C->SetLightingChannels(false, true, false);
+			if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(0)) { D->SetScalarParameterValue(TEXT("Guc"), 1.f); }
+			Rooms.Add(C);
 		}
 		Air = NewObject<UAudioComponent>(this);
 		if (USoundWave* W = LoadObject<USoundWave>(nullptr, TEXT("/Game/Aether9/Station/Audio/SW_IS_Hava.SW_IS_Hava"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { W->bLooping = true; Air->SetSound(W); }
@@ -542,6 +551,7 @@ void AA9ItvOrbit::Cabin(float Dt)
 	{
 		if (FMath::Abs(HeadP.Y) < SideY - 150.0) { Through(FVector(HubX, W == 3 ? -85.0 : 85.0, 10), W == 3 ? 90.f : -90.f); }
 		else if (W == 4) { Say(TEXT("Fresh food, and a little oxygen"), TEXT("The machines still make most of the air"), 7.f); }
+		else if (AtBay()) { FloatDrop(); }
 		else if (AtDesk()) { ShipStatus(); }
 	}
 	else if (HeadP.X > 230.0) { ShipStatus(); }
@@ -558,6 +568,16 @@ void AA9ItvOrbit::Cabin(float Dt)
 		for (int32 q = 0; q < A9Crew::Posts; ++q) { const FString N = A9Crew::OnDuty(static_cast<EA9CrewPost>(q)); if (!N.IsEmpty() && !Names.Contains(N)) { Names += (Names.IsEmpty() ? TEXT("") : TEXT("   ")) + N; } }
 		Say(Names.IsEmpty() ? FString(TEXT("Four places, nobody yet")) : Names, Names.IsEmpty() ? TEXT("Certify a crew in the Crew Selection Center") : TEXT("Your certified crew"), 9.f);
 	}
+}
+
+bool AA9ItvOrbit::AtBay() const { return Zone(HeadP) == 3 && FMath::Abs(FMath::Abs(HeadP.Y) - SideY - BayU) < 95.0 && HeadP.X - HubX < 60.0; }
+
+/** Boşta duran su damlası titrer; titreşimin hızı yüzey gerilimini verir (Rayleigh, ikinci kip). */
+void AA9ItvOrbit::FloatDrop()
+{
+	const double R = 0.010, Tension = 0.0728, Density = 998.0;      // m, N/m, kg/m3 (20 derece)
+	Sound(TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik"), 0.3f);
+	Say(FString::Printf(TEXT("The drop trembles %.1f times a second"), FMath::Sqrt(8.0 * Tension / (Density * R * R * R)) / UE_DOUBLE_TWO_PI), TEXT("One centimetre in radius. From this we know the pull of its surface"), 11.f);
 }
 
 /** Geminin durumu: uçuş güvertesinde ve seyir odasının konsollarında. */
@@ -591,7 +611,7 @@ const TCHAR* AA9ItvOrbit::Prompt() const
 		default: return TEXT("E: Greenhouse      Q: Leave the ship");
 		}
 	}
-	if (W >= 3) { return FMath::Abs(HeadP.Y) < SideY - 150.0 ? TEXT("E: Open the hatch      Q: Leave the ship") : W == 4 ? TEXT("E: Look at the plants      Q: Leave the ship") : AtDesk() ? TEXT("E: Ship status      Q: Leave the ship") : TEXT("Q: Leave the ship"); }
+	if (W >= 3) { return FMath::Abs(HeadP.Y) < SideY - 150.0 ? TEXT("E: Open the hatch      Q: Leave the ship") : W == 4 ? TEXT("E: Look at the plants      Q: Leave the ship") : AtBay() ? TEXT("E: Let a drop of water float      Q: Leave the ship") : AtDesk() ? TEXT("E: Ship status      Q: Leave the ship") : TEXT("Q: Leave the ship"); }
 	return HeadP.X > 230.0 ? TEXT("E: Ship status      Q: Leave the ship") : (InQuarters() ? (HeadP.X > QuartersX + 120.0 ? TEXT("E: Open the hatch      Q: Leave the ship") : HeadP.X < QuartersX - 130.0 ? TEXT("E: Open the hatch      Q: Leave the ship") : NearBerth() ? TEXT("E: Sleep      Q: Leave the ship") : TEXT("Q: Leave the ship")) : HeadP.X < GymDoor ? TEXT("E: Open the hatch      Q: Leave the ship") : HeadP.X < -260.0 ? TEXT("E: Who sits at this table      Q: Leave the ship") : TEXT("Q: Leave the ship"));
 }
 

@@ -1,0 +1,689 @@
+[
+  {
+    "name": "SM_MHLV_DescentStructure",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_DescentStructure.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_DescentStructure.obj",
+    "vertices": 418,
+    "triangles": 352,
+    "dimensions_m": [
+      5.36,
+      5.36,
+      2.89
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_MultiLayerInsulation",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 20.77
+  },
+  {
+    "name": "SM_MHLV_CrewAscentModule",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_CrewAscentModule.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_CrewAscentModule.obj",
+    "vertices": 579,
+    "triangles": 648,
+    "dimensions_m": [
+      4.48,
+      4.48,
+      5.09
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_CeramicTPS",
+      "MI_PaintedAerospacePanel",
+      "MI_ReinforcedGlass",
+      "MI_StainlessSteel",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 30.27
+  },
+  {
+    "name": "SM_MHLV_LandingLegs_Assembly",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_LandingLegs_Assembly.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_LandingLegs_Assembly.obj",
+    "vertices": 1628,
+    "triangles": 1888,
+    "dimensions_m": [
+      7.958,
+      7.958,
+      4.113
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_DustCoveredMetal",
+      "MI_StainlessSteel",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 75.9
+  },
+  {
+    "name": "SM_MHLV_Footpad",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_Footpad.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_Footpad.obj",
+    "vertices": 191,
+    "triangles": 280,
+    "dimensions_m": [
+      1.24,
+      1.24,
+      0.22
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_DustCoveredMetal"
+    ],
+    "filesize_kb": 10.42
+  },
+  {
+    "name": "SM_MHLV_PropellantTanks",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_PropellantTanks.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_PropellantTanks.obj",
+    "vertices": 1284,
+    "triangles": 1920,
+    "dimensions_m": [
+      7.0,
+      6.88,
+      2.652
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_StainlessSteel",
+      "MI_ThermalBlanket_BetaCloth"
+    ],
+    "filesize_kb": 65.38
+  },
+  {
+    "name": "SM_MHLV_HeatShield_TPS",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_HeatShield_TPS.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_HeatShield_TPS.obj",
+    "vertices": 371,
+    "triangles": 540,
+    "dimensions_m": [
+      9.16,
+      9.16,
+      1.56
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_CeramicTPS",
+      "MI_HeatResistantCoating"
+    ],
+    "filesize_kb": 19.95
+  },
+  {
+    "name": "SM_MHLV_Aeroshell",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_Aeroshell.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_Aeroshell.obj",
+    "vertices": 260,
+    "triangles": 396,
+    "dimensions_m": [
+      9.1,
+      9.1,
+      9.62
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_PaintedAerospacePanel"
+    ],
+    "filesize_kb": 13.96
+  },
+  {
+    "name": "SM_MHLV_Parachute_Drogue",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_Parachute_Drogue.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_Parachute_Drogue.obj",
+    "vertices": 321,
+    "triangles": 352,
+    "dimensions_m": [
+      4.236,
+      4.236,
+      6.408
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_OxidizedSurface",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 16.19
+  },
+  {
+    "name": "SM_MHLV_Parachute_Main",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_Parachute_Main.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_Parachute_Main.obj",
+    "vertices": 409,
+    "triangles": 416,
+    "dimensions_m": [
+      9.627,
+      9.627,
+      6.715
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_ThermalBlanket_BetaCloth",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 19.7
+  },
+  {
+    "name": "SM_MHLV_HighGainAntenna",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_HighGainAntenna.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_HighGainAntenna.obj",
+    "vertices": 168,
+    "triangles": 200,
+    "dimensions_m": [
+      1.9,
+      1.9,
+      1.85
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_PaintedAerospacePanel",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 10.46
+  },
+  {
+    "name": "SM_MHLV_AvionicsMast_LiDAR",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_AvionicsMast_LiDAR.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_AvionicsMast_LiDAR.obj",
+    "vertices": 146,
+    "triangles": 116,
+    "dimensions_m": [
+      0.39,
+      0.28,
+      2.35
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_ReinforcedGlass",
+      "MI_StainlessSteel",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 9.6
+  },
+  {
+    "name": "SM_MHLV_RCS_Cluster",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_RCS_Cluster.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_RCS_Cluster.obj",
+    "vertices": 176,
+    "triangles": 140,
+    "dimensions_m": [
+      0.34,
+      0.68,
+      0.68
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_OxidizedSurface"
+    ],
+    "filesize_kb": 9.18
+  },
+  {
+    "name": "SM_MHLV_RoboticArm",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_RoboticArm.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_RoboticArm.obj",
+    "vertices": 271,
+    "triangles": 280,
+    "dimensions_m": [
+      2.14,
+      0.42,
+      1.04
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_CarbonFiberComposite",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 16.05
+  },
+  {
+    "name": "SM_MHLV_Airlock_Hatch",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_Airlock_Hatch.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_Airlock_Hatch.obj",
+    "vertices": 172,
+    "triangles": 124,
+    "dimensions_m": [
+      0.41,
+      1.15,
+      1.85
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_PaintedAerospacePanel",
+      "MI_ReinforcedGlass",
+      "MI_RubberSeals",
+      "MI_TitaniumFasteners"
+    ],
+    "filesize_kb": 11.39
+  },
+  {
+    "name": "SM_MHLV_RadiatorPanel",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_RadiatorPanel.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_RadiatorPanel.obj",
+    "vertices": 62,
+    "triangles": 44,
+    "dimensions_m": [
+      2.4,
+      0.08,
+      1.395
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_PaintedAerospacePanel",
+      "MI_StainlessSteel"
+    ],
+    "filesize_kb": 4.49
+  },
+  {
+    "name": "SM_MHLV_CargoRack",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_CargoRack.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_CargoRack.obj",
+    "vertices": 72,
+    "triangles": 36,
+    "dimensions_m": [
+      2.2,
+      1.6,
+      0.56
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_CarbonFiberComposite"
+    ],
+    "filesize_kb": 4.67
+  },
+  {
+    "name": "SM_MHLV_EquipmentBay_Door",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_EquipmentBay_Door.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_EquipmentBay_Door.obj",
+    "vertices": 62,
+    "triangles": 44,
+    "dimensions_m": [
+      0.11,
+      1.295,
+      1.45
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_PaintedAerospacePanel",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 4.48
+  },
+  {
+    "name": "SM_MHLV_FullAssembly",
+    "category": "Exterior",
+    "glb_path": "Meshes/Exterior/SM_MHLV_FullAssembly.glb",
+    "obj_path": "Meshes/Exterior/SM_MHLV_FullAssembly.obj",
+    "vertices": 6483,
+    "triangles": 7604,
+    "dimensions_m": [
+      7.958,
+      7.958,
+      10.85
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_CeramicTPS",
+      "MI_DustCoveredMetal",
+      "MI_MultiLayerInsulation",
+      "MI_OxidizedSurface",
+      "MI_PaintedAerospacePanel",
+      "MI_ReinforcedGlass",
+      "MI_StainlessSteel",
+      "MI_ThermalBlanket_BetaCloth",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 326.52
+  },
+  {
+    "name": "SM_MHLV_MainEngine_Assembly",
+    "category": "Propulsion",
+    "glb_path": "Meshes/Propulsion/SM_MHLV_MainEngine_Assembly.glb",
+    "obj_path": "Meshes/Propulsion/SM_MHLV_MainEngine_Assembly.obj",
+    "vertices": 389,
+    "triangles": 480,
+    "dimensions_m": [
+      1.08,
+      1.08,
+      1.63
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_OxidizedSurface",
+      "MI_StainlessSteel",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 21.34
+  },
+  {
+    "name": "SM_MHLV_EngineCluster_4x",
+    "category": "Propulsion",
+    "glb_path": "Meshes/Propulsion/SM_MHLV_EngineCluster_4x.glb",
+    "obj_path": "Meshes/Propulsion/SM_MHLV_EngineCluster_4x.obj",
+    "vertices": 1556,
+    "triangles": 1920,
+    "dimensions_m": [
+      2.325,
+      2.325,
+      1.63
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_OxidizedSurface",
+      "MI_StainlessSteel",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 83.36
+  },
+  {
+    "name": "SM_MHLV_PropellantManifold",
+    "category": "Propulsion",
+    "glb_path": "Meshes/Propulsion/SM_MHLV_PropellantManifold.glb",
+    "obj_path": "Meshes/Propulsion/SM_MHLV_PropellantManifold.obj",
+    "vertices": 908,
+    "triangles": 1280,
+    "dimensions_m": [
+      7.0,
+      6.88,
+      2.654
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_StainlessSteel",
+      "MI_ThermalBlanket_BetaCloth"
+    ],
+    "filesize_kb": 46.13
+  },
+  {
+    "name": "SM_MHLV_Camera_Housing",
+    "category": "Cameras",
+    "glb_path": "Meshes/Cameras/SM_MHLV_Camera_Housing.glb",
+    "obj_path": "Meshes/Cameras/SM_MHLV_Camera_Housing.obj",
+    "vertices": 188,
+    "triangles": 152,
+    "dimensions_m": [
+      0.302,
+      0.14,
+      0.25
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_CarbonFiberComposite",
+      "MI_ReinforcedGlass",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 11.41
+  },
+  {
+    "name": "SM_MHLV_Cockpit_Console",
+    "category": "Interior",
+    "glb_path": "Meshes/Interior/SM_MHLV_Cockpit_Console.glb",
+    "obj_path": "Meshes/Interior/SM_MHLV_Cockpit_Console.obj",
+    "vertices": 220,
+    "triangles": 136,
+    "dimensions_m": [
+      1.96,
+      0.835,
+      0.92
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_CarbonFiberComposite",
+      "MI_HeatResistantCoating",
+      "MI_ReinforcedGlass",
+      "MI_RubberSeals"
+    ],
+    "filesize_kb": 12.17
+  },
+  {
+    "name": "SM_MHLV_CrewSeat",
+    "category": "Interior",
+    "glb_path": "Meshes/Interior/SM_MHLV_CrewSeat.glb",
+    "obj_path": "Meshes/Interior/SM_MHLV_CrewSeat.obj",
+    "vertices": 96,
+    "triangles": 48,
+    "dimensions_m": [
+      0.56,
+      0.62,
+      1.43
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_SpacesuitFabric"
+    ],
+    "filesize_kb": 5.57
+  },
+  {
+    "name": "SM_MHLV_CrewCompartment_Shell",
+    "category": "Interior",
+    "glb_path": "Meshes/Interior/SM_MHLV_CrewCompartment_Shell.glb",
+    "obj_path": "Meshes/Interior/SM_MHLV_CrewCompartment_Shell.obj",
+    "vertices": 332,
+    "triangles": 312,
+    "dimensions_m": [
+      4.1,
+      4.1,
+      2.155
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_MultiLayerInsulation",
+      "MI_TitaniumAlloy",
+      "MI_TitaniumFasteners"
+    ],
+    "filesize_kb": 17.7
+  },
+  {
+    "name": "SM_MHLV_ECLSS_Rack",
+    "category": "Interior",
+    "glb_path": "Meshes/Interior/SM_MHLV_ECLSS_Rack.glb",
+    "obj_path": "Meshes/Interior/SM_MHLV_ECLSS_Rack.obj",
+    "vertices": 202,
+    "triangles": 172,
+    "dimensions_m": [
+      0.95,
+      0.845,
+      1.85
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_CarbonFiberComposite",
+      "MI_StainlessSteel"
+    ],
+    "filesize_kb": 11.2
+  },
+  {
+    "name": "SM_MHLV_PowerDistribution_Rack",
+    "category": "Interior",
+    "glb_path": "Meshes/Interior/SM_MHLV_PowerDistribution_Rack.glb",
+    "obj_path": "Meshes/Interior/SM_MHLV_PowerDistribution_Rack.obj",
+    "vertices": 96,
+    "triangles": 48,
+    "dimensions_m": [
+      0.9,
+      0.63,
+      1.8
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_CarbonFiberComposite",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 5.61
+  },
+  {
+    "name": "SM_MHLV_Airlock_Interior",
+    "category": "Interior",
+    "glb_path": "Meshes/Interior/SM_MHLV_Airlock_Interior.glb",
+    "obj_path": "Meshes/Interior/SM_MHLV_Airlock_Interior.obj",
+    "vertices": 90,
+    "triangles": 64,
+    "dimensions_m": [
+      2.3,
+      2.3,
+      1.95
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_PaintedAerospacePanel"
+    ],
+    "filesize_kb": 6.3
+  },
+  {
+    "name": "SM_MHLV_Workstation_Foldable",
+    "category": "Interior",
+    "glb_path": "Meshes/Interior/SM_MHLV_Workstation_Foldable.glb",
+    "obj_path": "Meshes/Interior/SM_MHLV_Workstation_Foldable.obj",
+    "vertices": 86,
+    "triangles": 56,
+    "dimensions_m": [
+      0.68,
+      0.47,
+      0.911
+    ],
+    "pivot": "Origin (0,0,0) base-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_ReinforcedGlass",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 6.24
+  },
+  {
+    "name": "SM_MHLV_FullAssembly_LOD0",
+    "category": "LODs",
+    "glb_path": "Meshes/LODs/SM_MHLV_FullAssembly_LOD0.glb",
+    "obj_path": "",
+    "vertices": 6483,
+    "triangles": 7604,
+    "dimensions_m": [
+      7.958,
+      7.958,
+      10.85
+    ],
+    "pivot": "Origin (0,0,0) ground-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_CeramicTPS",
+      "MI_DustCoveredMetal",
+      "MI_MultiLayerInsulation",
+      "MI_OxidizedSurface",
+      "MI_PaintedAerospacePanel",
+      "MI_ReinforcedGlass",
+      "MI_StainlessSteel",
+      "MI_ThermalBlanket_BetaCloth",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 326.54
+  },
+  {
+    "name": "SM_MHLV_FullAssembly_LOD1",
+    "category": "LODs",
+    "glb_path": "Meshes/LODs/SM_MHLV_FullAssembly_LOD1.glb",
+    "obj_path": "",
+    "vertices": 4634,
+    "triangles": 4940,
+    "dimensions_m": [
+      7.958,
+      7.958,
+      10.85
+    ],
+    "pivot": "Origin (0,0,0) ground-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_CeramicTPS",
+      "MI_DustCoveredMetal",
+      "MI_MultiLayerInsulation",
+      "MI_OxidizedSurface",
+      "MI_PaintedAerospacePanel",
+      "MI_ReinforcedGlass",
+      "MI_StainlessSteel",
+      "MI_ThermalBlanket_BetaCloth",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 237.51
+  },
+  {
+    "name": "SM_MHLV_FullAssembly_LOD2",
+    "category": "LODs",
+    "glb_path": "Meshes/LODs/SM_MHLV_FullAssembly_LOD2.glb",
+    "obj_path": "",
+    "vertices": 3698,
+    "triangles": 3632,
+    "dimensions_m": [
+      7.958,
+      7.958,
+      10.85
+    ],
+    "pivot": "Origin (0,0,0) ground-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_CeramicTPS",
+      "MI_DustCoveredMetal",
+      "MI_MultiLayerInsulation",
+      "MI_OxidizedSurface",
+      "MI_PaintedAerospacePanel",
+      "MI_ReinforcedGlass",
+      "MI_StainlessSteel",
+      "MI_ThermalBlanket_BetaCloth",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 192.84
+  },
+  {
+    "name": "SM_MHLV_FullAssembly_LOD3",
+    "category": "LODs",
+    "glb_path": "Meshes/LODs/SM_MHLV_FullAssembly_LOD3.glb",
+    "obj_path": "",
+    "vertices": 3547,
+    "triangles": 3412,
+    "dimensions_m": [
+      7.958,
+      7.958,
+      10.85
+    ],
+    "pivot": "Origin (0,0,0) ground-center",
+    "materials": [
+      "MI_AerospaceAluminum",
+      "MI_CeramicTPS",
+      "MI_DustCoveredMetal",
+      "MI_MultiLayerInsulation",
+      "MI_OxidizedSurface",
+      "MI_PaintedAerospacePanel",
+      "MI_ReinforcedGlass",
+      "MI_StainlessSteel",
+      "MI_ThermalBlanket_BetaCloth",
+      "MI_TitaniumAlloy"
+    ],
+    "filesize_kb": 185.54
+  }
+]
