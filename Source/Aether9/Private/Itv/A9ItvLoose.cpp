@@ -53,6 +53,22 @@ void AA9ItvOrbit::TickLoose(float Dt)
 	for (int32 k = 0; k < Loose.Num(); ++k)
 	{
 		FLoose& L = Loose[k];
+		if (k == Bite)
+		{
+			// Poşet ağza gelir, üç lokma, boş poşet çöpe gider. Bir sonraki ziyarette dolap yenisini verir.
+			BiteT += Dt;
+			const FQuat Look = FRotator(Pitch, Yaw, 0.f).Quaternion();
+			double Up1 = 0.0;
+			for (const double At : { 1.5, 3.0, 4.5 }) { Up1 = FMath::Max(Up1, FMath::SmoothStep(At - 0.45, At - 0.05, static_cast<double>(BiteT)) * (1.0 - FMath::SmoothStep(At + 0.55, At + 0.95, static_cast<double>(BiteT)))); }
+			const FVector Hold = HeadP + Look.RotateVector(FVector(FMath::Lerp(34.0, 21.0, Up1), 5.0, FMath::Lerp(-17.0, -10.5, Up1)));
+			const double In = FMath::SmoothStep(0.0, 0.8, static_cast<double>(BiteT)), Away = FMath::SmoothStep(5.6, 6.2, static_cast<double>(BiteT));
+			L.P = FMath::Lerp(BiteFrom, Hold, In) + Look.RotateVector(FVector(0.0, 0.0, -34.0)) * Away;
+			L.Q = FQuat::Slerp(L.Q, Look * FRotator(-24.0 * Up1, 0.0, 0.0).Quaternion(), FMath::Min(1.0, Dt * 7.0));
+			if (BiteT > 6.2f) { L.Size = 0.0; LooseMesh[k]->SetVisibility(false); Bite = -1; }
+			LooseMesh[k]->SetRelativeLocationAndRotation(L.P + Room, L.Q);
+			continue;
+		}
+		if (L.Size <= 0.0) { continue; }
 		if (!L.bStuck)
 		{
 			// Dokunma: gövdenin ya da elin hızı eşyaya geçer; merkezden kaçık vuruş döndürür.
@@ -83,6 +99,35 @@ void AA9ItvOrbit::TickLoose(float Dt)
 		}
 		LooseMesh[k]->SetRelativeLocationAndRotation(L.P + Room, L.Q);
 	}
+}
+
+int32 AA9ItvOrbit::NearFood() const
+{
+	// 0-7 yiyecek ve içecek; 8 kronometre, 9 teyp.
+	if (InQuarters() || Bite >= 0) { return -1; }
+	int32 Best = -1;
+	double Top = 0.93;
+	const FVector Look = FRotator(Pitch, Yaw, 0.f).Vector();
+	for (int32 k = 0; k < FMath::Min(8, Loose.Num()); ++k)
+	{
+		const FVector To = Loose[k].P - HeadP;
+		if (Loose[k].Size <= 0.0 || To.Size() > 92.0) { continue; }
+		const double D = FVector::DotProduct(To.GetSafeNormal(), Look);
+		if (D > Top) { Top = D; Best = k; }
+	}
+	return Best;
+}
+
+void AA9ItvOrbit::EatFood(int32 K)
+{
+	if (!Loose.IsValidIndex(K) || K > 7 || Bite >= 0 || Loose[K].Size <= 0.0) { return; }
+	static const TCHAR* const Taste[8] = { TEXT("Beef stew, warm. The best thing on board."), TEXT("Peaches. The last one always gets away."), TEXT("Scrambled eggs. They hold on to the spoon."), TEXT("Orange drink. Sweet, and a little like metal."),
+		TEXT("Coffee, black. It hardly smells of anything up here."), TEXT("Chicken and rice. It needs the hot sauce."), TEXT("Water. Last week it was somebody's breath."), TEXT("Tea. Somebody made it far too strong.") };
+	Bite = K;
+	BiteT = 0.f;
+	BiteFrom = Loose[K].P;
+	Sound(TEXT("/Game/Aether9/Itv/Audio/SW_A9_TB_Lokma"), 0.7f);
+	Say(FString(), Taste[K], 6.2f);
 }
 
 bool AA9ItvOrbit::NearTape() const

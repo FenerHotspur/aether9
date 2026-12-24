@@ -98,6 +98,12 @@ private:
 	/** Masadaki teyp: gemiyi kuranların beş bandı. */
 	bool NearTape() const;
 	void PlayTape();
+	/** Uzanınca alınabilen yiyecek ya da içecek; yoksa -1. */
+	int32 NearFood() const;
+	void EatFood(int32 K);
+	int32 Bite = -1;
+	float BiteT = 0.f;
+	FVector BiteFrom = FVector::ZeroVector;
 	int32 TapeNext = 0;
 	float TapeLeft = 0.f;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> TapeSound;

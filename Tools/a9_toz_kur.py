@@ -56,8 +56,8 @@ def _():
 @adim('Teyp bantlari')
 def _():
     D='/Game/Aether9/Itv/Audio'
-    for i in range(1,6):
-        f='SW_A9_TB_%d'%i;t=unreal.AssetImportTask()
+    for i in(1,2,3,4,5,'Lokma'):
+        f='SW_A9_TB_%s'%i;t=unreal.AssetImportTask()
         for k,v in dict(filename=P+'Kaynak_Varliklar/08_Ses/Teyp/'+f+'.wav',destination_path=D,automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
         unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])
         if not eal.does_asset_exist(D+'/'+f): R['hata'].append(f)

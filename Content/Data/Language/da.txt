@@ -3538,6 +3538,16 @@ A note for whoever flies her. The left galley window creaks at sunrise. It is on
 My daughter asked me what Mars smells like. I said rust. I hope somebody on this ship finds out, and tells her.	Min datter spurgte, hvad Mars lugter af. Jeg sagde rust. Jeg håber, at en om bord finder ud af det og fortæller hende det.
 We wrote our names behind panel four. Please don't look for them. Just know that they are there.	Vi skrev vores navne bag panel fire. Led ikke efter dem. I skal bare vide, at de er der.
 Last tape. The air is yours now. Keep the plants alive. And be kind to each other after dinner. That is when it gets hard.	Sidste bånd. Luften er jeres nu. Hold planterne i live. Og vær gode ved hinanden efter aftensmaden. Det er dér, det bliver svært.
+E: Eat	E: Spis
+E: Drink	E: Drik
+Beef stew, warm. The best thing on board.	Oksegryde, varm. Det bedste om bord.
+Peaches. The last one always gets away.	Ferskner. Den sidste slipper altid væk.
+Scrambled eggs. They hold on to the spoon.	Røræg. Det holder fast i skeen.
+Orange drink. Sweet, and a little like metal.	Appelsindrik. Sød og lidt metallisk.
+Coffee, black. It hardly smells of anything up here.	Kaffe, sort. Den dufter næsten ikke heroppe.
+Chicken and rice. It needs the hot sauce.	Kylling og ris. Den mangler chilisauce.
+Water. Last week it was somebody's breath.	Vand. I sidste uge var det nogens ånde.
+Tea. Somebody made it far too strong.	Te. Nogen har lavet den alt for stærk.
 COLD COCKPIT	koldt cockpit
 COLD COCKPIT # / # *	koldt cockpit # / # *
 D-PAD RIGHT: PRO	D-pad højre: PRO

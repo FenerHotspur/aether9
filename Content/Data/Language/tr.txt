@@ -3538,6 +3538,16 @@ A note for whoever flies her. The left galley window creaks at sunrise. It is on
 My daughter asked me what Mars smells like. I said rust. I hope somebody on this ship finds out, and tells her.	Kızım Mars'ın nasıl koktuğunu sordu. Pas dedim. Umarım bu gemideki biri öğrenir ve ona anlatır.
 We wrote our names behind panel four. Please don't look for them. Just know that they are there.	Dördüncü panelin arkasına adlarımızı yazdık. Lütfen aramayın. Orada olduklarını bilin yeter.
 Last tape. The air is yours now. Keep the plants alive. And be kind to each other after dinner. That is when it gets hard.	Son bant. Hava artık sizin. Bitkileri yaşatın. Akşam yemeğinden sonra birbirinize iyi davranın. Zor olan o saattir.
+E: Eat	E: Ye
+E: Drink	E: İç
+Beef stew, warm. The best thing on board.	Et güveci, ılık. Gemideki en iyi şey.
+Peaches. The last one always gets away.	Şeftali. Sonuncusu hep kaçar.
+Scrambled eggs. They hold on to the spoon.	Çırpılmış yumurta. Kaşığa tutunuyor.
+Orange drink. Sweet, and a little like metal.	Portakallı içecek. Tatlı, biraz da metal tadında.
+Coffee, black. It hardly smells of anything up here.	Sade kahve. Burada neredeyse hiç kokmuyor.
+Chicken and rice. It needs the hot sauce.	Tavuklu pilav. Acı sos istiyor.
+Water. Last week it was somebody's breath.	Su. Geçen hafta birinin nefesiydi.
+Tea. Somebody made it far too strong.	Çay. Biri fazla demlemiş.
 COLD COCKPIT	soğuk kokpit
 COLD COCKPIT # / # *	soğuk kokpit # / # *
 D-PAD RIGHT: PRO	yön tuşu sağ: PRO

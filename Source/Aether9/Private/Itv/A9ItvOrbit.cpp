@@ -504,6 +504,7 @@ void AA9ItvOrbit::Cabin(float Dt)
 	}
 	if (!Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { return; }
 	if (FireUse()) { return; }
+	if (const int32 F = NearFood(); F >= 0) { EatFood(F); return; }
 	if (NearTape()) { PlayTape(); return; }
 	if (HeadP.X > 230.0)
 	{
@@ -668,6 +669,7 @@ void AA9ItvOrbit::Tick(float DeltaSeconds)
 		else if (bInside && !Gym.IsValid() && FireJob() != 0) { Note->Strip = { FString(), FirePrompt() }; }      // alarmda konuşma ipucunu gizlemez
 		else if (bInside && (Gym.IsValid() || Talking())) { }        // altyazı ya da spor odası kendi satırını yazar
 		else if (const FString Job = bInside ? FirePrompt() : FString(); !Job.IsEmpty()) { Note->Strip = { FString(), Job }; }
+		else if (bInside && NearFood() >= 0) { const int32 F = NearFood(); Note->Strip = { FString(), F == 3 || F == 4 || F >= 6 ? TEXT("E: Drink") : TEXT("E: Eat") }; }
 		else if (bInside && NearTape()) { Note->Strip = { FString(), TapeLeft > 0.f ? TEXT("E: Stop the tape") : TEXT("E: Play the tape") }; }
 		else if (bInside) { Note->Strip = { FString(), HeadP.X > 230.0 ? TEXT("E: Ship status      Q: Leave the ship") : (InQuarters() ? (HeadP.X > QuartersX + 120.0 ? TEXT("E: Open the hatch      Q: Leave the ship") : HeadP.X < QuartersX - 130.0 ? TEXT("E: Exercise room      Q: Leave the ship") : NearBerth() ? TEXT("E: Sleep      Q: Leave the ship") : TEXT("Q: Leave the ship")) : HeadP.X < GymDoor ? TEXT("E: Open the hatch      Q: Leave the ship") : HeadP.X < -260.0 ? TEXT("E: Who sits at this table      Q: Leave the ship") : TEXT("Q: Leave the ship")) }; }
 		else if (PodV.Size() > 0.05) { Note->Strip = { FString(), FString::Printf(TEXT("%.1f m/s"), PodV.Size()) }; }
@@ -690,6 +692,7 @@ FString AA9ItvOrbit::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("yangin")) { TestFire(); }
 	else if (A == TEXT("bas")) { FireUse(); }
 	else if (A == TEXT("teyp")) { PlayTape(); }
+	else if (A == TEXT("ye") && Args.Num() > 1) { EatFood(FCString::Atoi(*Args[1])); }
 	else if (A == TEXT("it")) { TestGo = FVector(F(1), F(2), F(3)); TestLeft = Args.Num() > 4 ? static_cast<float>(F(4)) : 1.f; }
 	else if (A == TEXT("gir")) { Board(true); }
 	else if (A == TEXT("cik")) { Board(false); }
