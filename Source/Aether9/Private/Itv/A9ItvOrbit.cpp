@@ -662,6 +662,7 @@ void AA9ItvOrbit::Tick(float DeltaSeconds)
 			Note->Strip = { FString::Printf(TEXT("%.1f m     %.2f m/s"), FMath::Max(0.0, -J.P.X), J.V.X),
 				FString::Printf(TEXT("right %+.2f m     up %+.2f m     contact below %.2f m/s"), J.P.Y, J.P.Z, A9Yard::MaxClose) };
 		}
+		else if (bInside && !Gym.IsValid() && FireJob() != 0) { Note->Strip = { FString(), FirePrompt() }; }      // alarmda konuşma ipucunu gizlemez
 		else if (bInside && (Gym.IsValid() || Talking())) { }        // altyazı ya da spor odası kendi satırını yazar
 		else if (const FString Job = bInside ? FirePrompt() : FString(); !Job.IsEmpty()) { Note->Strip = { FString(), Job }; }
 		else if (bInside) { Note->Strip = { FString(), HeadP.X > 230.0 ? TEXT("E: Ship status      Q: Leave the ship") : (InQuarters() ? (HeadP.X > QuartersX + 120.0 ? TEXT("E: Open the hatch      Q: Leave the ship") : HeadP.X < QuartersX - 130.0 ? TEXT("E: Exercise room      Q: Leave the ship") : NearBerth() ? TEXT("E: Sleep      Q: Leave the ship") : TEXT("Q: Leave the ship")) : HeadP.X < GymDoor ? TEXT("E: Open the hatch      Q: Leave the ship") : HeadP.X < -260.0 ? TEXT("E: Who sits at this table      Q: Leave the ship") : TEXT("Q: Leave the ship")) }; }
