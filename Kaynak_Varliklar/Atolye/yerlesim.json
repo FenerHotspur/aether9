@@ -1,0 +1,290 @@
+{
+"SM_A9_WS_Workbench_Core_0": {
+"ad": "SM_A9_WS_Workbench_Core",
+"x": -215,
+"y": -241.0,
+"z": 0,
+"yaw": 90,
+"mch": "MCH_WS_Workbench"
+},
+"SM_A9_WS_ElectronicsStation_1": {
+"ad": "SM_A9_WS_ElectronicsStation",
+"x": 0,
+"y": -242.0,
+"z": 0,
+"yaw": 90,
+"mch": "MCH_WS_Electronics"
+},
+"SM_A9_WS_ToolDrawer_Stack_2": {
+"ad": "SM_A9_WS_ToolDrawer_Stack",
+"x": 132,
+"y": -255.0,
+"z": 0,
+"yaw": 90,
+"mch": ""
+},
+"SM_A9_WS_SparePartsRack_3": {
+"ad": "SM_A9_WS_SparePartsRack",
+"x": 252,
+"y": -258.0,
+"z": 0,
+"yaw": 90,
+"mch": ""
+},
+"SM_A9_WS_MetalFab_Station_4": {
+"ad": "SM_A9_WS_MetalFab_Station",
+"x": -245,
+"y": 235.0,
+"z": 0,
+"yaw": -90,
+"mch": "MCH_WS_MetalFab"
+},
+"SM_A9_WS_3DPrinter_Gen4_5": {
+"ad": "SM_A9_WS_3DPrinter_Gen4",
+"x": -96,
+"y": 239.0,
+"z": 0,
+"yaw": -90,
+"mch": "MCH_WS_3DPrinter"
+},
+"SM_A9_WS_RoboticsBay_6": {
+"ad": "SM_A9_WS_RoboticsBay",
+"x": 52,
+"y": 206.0,
+"z": 0,
+"yaw": -90,
+"mch": "MCH_WS_RoboticsBay"
+},
+"SM_A9_WS_BatteryTester_7": {
+"ad": "SM_A9_WS_BatteryTester",
+"x": 190,
+"y": 256.0,
+"z": 0,
+"yaw": -90,
+"mch": ""
+},
+"SM_A9_WS_Terminal_Blueprint_8": {
+"ad": "SM_A9_WS_Terminal_Blueprint",
+"x": 282,
+"y": 246.0,
+"z": 0,
+"yaw": -90,
+"mch": ""
+},
+"SM_A9_WT_StorageTank_Cyl_9": {
+"ad": "SM_A9_WT_StorageTank_Cyl",
+"x": 442,
+"y": -227.0,
+"z": 0,
+"yaw": 90,
+"mch": ""
+},
+"SM_A9_WT_RO_FiltrationSkid_10": {
+"ad": "SM_A9_WT_RO_FiltrationSkid",
+"x": 592,
+"y": -225.0,
+"z": 0,
+"yaw": 90,
+"mch": "MCH_WT_ROSkid"
+},
+"SM_A9_WT_CondensationUnit_11": {
+"ad": "SM_A9_WT_CondensationUnit",
+"x": 738,
+"y": -239.0,
+"z": 0,
+"yaw": 90,
+"mch": "MCH_WT_Condensation"
+},
+"SM_A9_WT_IceExtractor_Skid_12": {
+"ad": "SM_A9_WT_IceExtractor_Skid",
+"x": 930,
+"y": -213.0,
+"z": 0,
+"yaw": 90,
+"mch": "MCH_WT_IceExtractor"
+},
+"SM_A9_LS_ControlConsole_13": {
+"ad": "SM_A9_LS_ControlConsole",
+"x": 462,
+"y": 237.0,
+"z": 0,
+"yaw": -90,
+"mch": ""
+},
+"SM_A9_LS_O2_Electrolysis_14": {
+"ad": "SM_A9_LS_O2_Electrolysis",
+"x": 626,
+"y": 231.0,
+"z": 0,
+"yaw": -90,
+"mch": "MCH_LS_O2Electrolysis"
+},
+"SM_A9_LS_CO2_Scrubber_15": {
+"ad": "SM_A9_LS_CO2_Scrubber",
+"x": 752,
+"y": 235.0,
+"z": 0,
+"yaw": -90,
+"mch": "MCH_LS_CO2Scrubber"
+},
+"SM_A9_LS_EmergencyO2_Rack_16": {
+"ad": "SM_A9_LS_EmergencyO2_Rack",
+"x": 870,
+"y": 246.0,
+"z": 0,
+"yaw": -90,
+"mch": "MCH_LS_PressureReg"
+},
+"SM_A9_WT_Pump_Assembly_17": {
+"ad": "SM_A9_WT_Pump_Assembly",
+"x": 980,
+"y": 252.0,
+"z": 0,
+"yaw": -90,
+"mch": ""
+},
+"SM_A9_HY_VerticalRack_4Tier_18": {
+"ad": "SM_A9_HY_VerticalRack_4Tier",
+"x": 1200,
+"y": -239.0,
+"z": 0,
+"yaw": 90,
+"mch": "MCH_HY_VerticalRack"
+},
+"SM_A9_HY_VerticalRack_4Tier_19": {
+"ad": "SM_A9_HY_VerticalRack_4Tier",
+"x": 1392,
+"y": -239.0,
+"z": 0,
+"yaw": 90,
+"mch": ""
+},
+"SM_A9_HY_VerticalRack_4Tier_20": {
+"ad": "SM_A9_HY_VerticalRack_4Tier",
+"x": 1584,
+"y": -239.0,
+"z": 0,
+"yaw": 90,
+"mch": ""
+},
+"SM_A9_HY_NutrientTank_21": {
+"ad": "SM_A9_HY_NutrientTank",
+"x": 1722,
+"y": -242.0,
+"z": 0,
+"yaw": 90,
+"mch": "MCH_HY_NutrientPump"
+},
+"SM_A9_HY_SeedVault_22": {
+"ad": "SM_A9_HY_SeedVault",
+"x": 1150,
+"y": 242.0,
+"z": 0,
+"yaw": -90,
+"mch": ""
+},
+"SM_A9_HY_HarvestCounter_23": {
+"ad": "SM_A9_HY_HarvestCounter",
+"x": 1290,
+"y": 238.0,
+"z": 0,
+"yaw": -90,
+"mch": ""
+},
+"SM_A9_FD_Dehydrator_24": {
+"ad": "SM_A9_FD_Dehydrator",
+"x": 1420,
+"y": 251.0,
+"z": 0,
+"yaw": -90,
+"mch": "MCH_FD_Dehydrator"
+},
+"SM_A9_FD_Fridge_Freezer_25": {
+"ad": "SM_A9_FD_Fridge_Freezer",
+"x": 1516,
+"y": 243.0,
+"z": 0,
+"yaw": -90,
+"mch": "MCH_FD_ColdStorage"
+},
+"SM_A9_FD_PrepCounter_26": {
+"ad": "SM_A9_FD_PrepCounter",
+"x": 1658,
+"y": 246.0,
+"z": 0,
+"yaw": -90,
+"mch": ""
+},
+"SM_A9_FD_NutritionTerminal_27": {
+"ad": "SM_A9_FD_NutritionTerminal",
+"x": 1768,
+"y": 259.0,
+"z": 0,
+"yaw": -90,
+"mch": ""
+},
+"SM_A9_WS_CRT_Diagnostic_28": {
+"ad": "SM_A9_WS_CRT_Diagnostic",
+"x": -279.0,
+"y": -247.0,
+"z": 90,
+"yaw": 90,
+"mch": ""
+},
+"SM_A9_WS_HandTools_Kit_29": {
+"ad": "SM_A9_WS_HandTools_Kit",
+"x": -229.0,
+"y": -227.0,
+"z": 90,
+"yaw": 180,
+"mch": ""
+},
+"SM_A9_WS_SolderingRig_30": {
+"ad": "SM_A9_WS_SolderingRig",
+"x": 10.0,
+"y": -230.0,
+"z": 88,
+"yaw": 90,
+"mch": ""
+},
+"SM_A9_HY_RootMonitor_Tray_31": {
+"ad": "SM_A9_HY_RootMonitor_Tray",
+"x": 1284.0,
+"y": 234.0,
+"z": 89,
+"yaw": -90,
+"mch": ""
+},
+"SM_A9_FD_VacuumPacker_32": {
+"ad": "SM_A9_FD_VacuumPacker",
+"x": 1714.0,
+"y": 244.0,
+"z": 89,
+"yaw": -90,
+"mch": ""
+},
+"SM_A9_WS_3DPrinter_Gen4_Kafa_33": {
+"ad": "SM_A9_WS_3DPrinter_Gen4_Kafa",
+"x": -96,
+"y": 239.0,
+"z": 0,
+"yaw": -90,
+"mch": ">WS_3DPrinter_Gen4"
+},
+"SM_A9_WS_MetalFab_Station_Baski_34": {
+"ad": "SM_A9_WS_MetalFab_Station_Baski",
+"x": -245,
+"y": 235.0,
+"z": 0,
+"yaw": -90,
+"mch": ">WS_MetalFab_Station"
+},
+"SM_A9_WS_ToolDrawer_Stack_Cekmece_35": {
+"ad": "SM_A9_WS_ToolDrawer_Stack_Cekmece",
+"x": 132,
+"y": -255.0,
+"z": 0,
+"yaw": 90,
+"mch": ">WS_ToolDrawer_Stack"
+}
+}

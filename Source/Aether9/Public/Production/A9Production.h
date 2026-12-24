@@ -28,6 +28,55 @@ struct AETHER9_API FA9StockItem
 	UPROPERTY() float Amount = 0.f;
 };
 
+/** Seradaki bir raf katı. */
+USTRUCT()
+struct AETHER9_API FA9BedSave
+{
+	GENERATED_BODY()
+	UPROPERTY() FName Crop;                  // boş = ekilmemiş
+	UPROPERTY() float Hours = 0.f;           // büyümüş saat
+	UPROPERTY() float Health = 1.f;          // 0..1; su, besin ya da ışık kesilince düşer
+};
+
+/** Üsteki üretim katı: atölye, su ve hava, sera. Üs kaydının içinde saklanır. */
+USTRUCT()
+struct AETHER9_API FA9FloorRecord
+{
+	GENERATED_BODY()
+	UPROPERTY() bool bOpen = false;
+	UPROPERTY() TArray<FA9MachineSave> Machines;
+	UPROPERTY() TArray<FA9StockItem> Stock;
+	UPROPERTY() TArray<FA9BedSave> Beds;
+};
+
+struct FA9BaseRecord;
+
+namespace A9Floor
+{
+	constexpr int32 Beds = 12;
+	/** Bir kişinin bir günlük yemeği, kg (ambalajıyla; ISS'te yaklaşık bu kadar). */
+	constexpr float MealKg = 1.8f;
+
+	AETHER9_API const FA9MachineData* Machine(FName Id);
+	AETHER9_API const FA9RecipeData* Recipe(FName Id);
+	AETHER9_API const FA9CropData* Crop(FName Id);
+	/** Bu makinede bugünkü çağda yapılabilen tarifler. */
+	AETHER9_API TArray<FName> Recipes(FName Machine, int32 Tier);
+	AETHER9_API TArray<FName> Crops(int32 Tier);
+
+	AETHER9_API void Open(FA9BaseRecord& B);
+	AETHER9_API FA9MachineSave* Find(FA9BaseRecord& B, FName Machine);
+	AETHER9_API bool Unlocked(FName Machine, int32 Tier);
+	AETHER9_API bool Start(FA9BaseRecord& B, FName Machine, FName RecipeId, FString& Why);
+	AETHER9_API bool Repair(FA9BaseRecord& B, FName Machine, FString& Why);
+	AETHER9_API bool Sow(FA9BaseRecord& B, int32 Bed, FName CropId, FString& Why);
+	AETHER9_API float Harvest(FA9BaseRecord& B, int32 Bed);
+	AETHER9_API float Growth(const FA9BedSave& Bed);              // 0..1
+	/** Şu an çektiği güç, kW. */
+	AETHER9_API float Draw(const FA9BaseRecord& B);
+	AETHER9_API void Tick(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& News);
+}
+
 namespace A9Prod
 {
 	using FList = TArray<TPair<FName, float>>;

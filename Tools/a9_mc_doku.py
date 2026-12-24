@@ -65,12 +65,12 @@ etiket('ATTITUDE',-42,40.6);etiket('LANDING RADAR',10,42.6);etiket('TERRAIN MAP'
 def sira(ad,a0,b,L,ara,ust=3.0):
     a1=a0+ara*(len(L)-1);p,q=ana(a0-ara*.42,b+ust+1.4),ana(a1+ara*.42,b+ust+1.4);cizgi([(p[0],p[1]+9),(p[0],p[1]),(q[0],q[1]),(q[0],q[1]+9)],w=2);w=yazi(ad,(p[0]+q[0])/2,p[1],0.1);dik((p[0]+q[0])/2-len(ad)*4.6-6,p[1]-9,len(ad)*9.2+12,18,'#73818C');yazi(ad,(p[0]+q[0])/2,p[1],17,ar=1)
     for i,t in enumerate(L): x,y=ana(a0+i*ara,b);yazi(t,x,y-ust*Q*.92,12.5);yazi('OFF',x,y+ust*Q*.95,10,'#B9B6AA')
-SIRA=[('ENGINE VALVES',-99,6.6,['FUEL A','FUEL B','OXID A','OXID B'],5.2),('LEGS',-75,6.6,['LOCK 1','LOCK 2','LOCK 3'],5.0),('SMALL ENGINES',-18.6,6.6,['FWD','AFT','LEFT','RIGHT'],4.4),('RADAR',19.1,45.2,['POWER','BEAM','TEST'],4.2),('PUMPS',45.6,45.2,['COOL A','COOL B','WATER'],4.2),('CABIN AIR',70.2,45.2,['FAN 1','FAN 2','DUMP'],4.2),('POWER',84,8,['BUS A','BUS B','TIE','SPARE'],5.2)]
+SIRA=[('ENGINE VALVES',-99,6.6,['FUEL A','FUEL B','OXID A','OXID B'],5.2),('LEGS',-75,6.6,['LOCK 1','LOCK 2','LOCK 3'],5.0),('SMALL ENGINES',-19.2,6.6,['FWD','AFT','LEFT','RIGHT'],4.4),('RADAR',19.1,45.2,['POWER','BEAM','TEST'],4.2),('PUMPS',45.6,45.2,['COOL A','COOL B','WATER'],4.2),('CABIN AIR',69.4,45.2,['FAN 1','FAN 2','DUMP'],4.2),('POWER',84,8,['BUS A','BUS B','TIE','SPARE'],5.2)]
 [sira(*z) for z in SIRA]
 def levha(a,b,w,h,L,r='#C9C2AE',t='#26241F'):
     x,y=ana(a,b);dik(x-w*Q/2,y-h*Q/2,w*Q,h*Q,r,.24);[yazi(q,x,y-h*Q/2+h*Q*(i+.5)/len(L),h*Q/len(L)*.72,t,ar=.6) for i,q in enumerate(L)]
 levha(-9.2,26,8.8,9,['THIS BALL','FLEW TO THE','MOON IN 1969.','NOW IT FLIES','TO MARS.'],'#A98444')
-levha(93.5,41.6,19,2.6,['SET AND WIRED SHUT BEFORE DESCENT'])
+levha(100,42,24,4.2,['SET AND WIRED SHUT','BEFORE DESCENT'])
 # baş üstü 190 x 60 -> 1216 x 384 ; sigortalar 88 x 60 -> 640 x 436 ; yan paneller 92 x 32 -> 736 x 256
 OY=PY+440;Q2=1216/190.;panel(0,OY,1216,384)
 GR=['CABIN LIGHTS','CABIN AIR','WATER','POWER A','POWER B','RADIO','HEATERS']
@@ -102,4 +102,19 @@ YK=dict(LISTE=(LX,LY),SIRA=SIRA,PALET=PX,N=N,D=D,PY=PY,OY=OY,SY=SY,BX=BX,TX=TX,H
 if __name__=='__main__':
     b=np.ndarray((N,N,4),np.uint8,buffer=s.get_data()).copy()
     n=cv2.GaussianBlur(np.random.default_rng(4).normal(0,1,(N,N)).astype(np.float32),(0,0),1.2)*2.2
-    b[:,:,:3]=np.clip(b[:,:,:3]+n[:,:,None],0,255);b[:,:,3]=np.clip(al*255,0,255);cv2.imwrite('Kaynak_Varliklar/MarsKokpit/Doku/T_MC_Atlas.png',b);cv2.imwrite('/tmp/atlas.jpg',cv2.resize(b[:,:,:3],(1400,1400),interpolation=cv2.INTER_AREA))
+    b[:,:,:3]=np.clip(b[:,:,:3]+n[:,:,None],0,255);
+    # yıpranma: boya yalnız panel kenarında, parça arasında ve elin gidip geldiği yerde kalkar; altından astar, en derinde alüminyum çıkar
+    R_=np.random.default_rng(12);bl=lambda g:cv2.GaussianBlur(R_.normal(0,1,(N,N)).astype(np.float32),(0,0),g);nz=lambda a:(a-a.mean())/a.std()
+    gr=nz(bl(2.2))*.6+nz(bl(6.))*.5+nz(bl(22.))*.45
+    pn_=np.zeros((N,N),np.uint8)
+    for x,y,w,h in((0,PY,2048,436),(0,OY,1216,384),(BX,OY,832,384),(0,SY,736,256),(740,SY,736,256)): pn_[int(y):int(y+h),int(x):int(x+w)]=1
+    renk=np.array([140,129,115],np.float32);boya=(np.abs(b[:,:,:3].astype(np.float32)-renk).max(2)<16)&(pn_>0)            # yalnız boyalı yüzey: yazı ve kadran sağlam kalır
+    kn=np.zeros((N,N),np.uint8);kn[int(PY):int(PY+436),:]=0
+    for a0,a1,b0,b1 in((-121,-111,1,51),(-110,-4,1,51),(-3,80,1,51),(81,121,1,51)): p,q=ana(a0,b1),ana(a1,b0);cv2.rectangle(kn,(int(p[0]),int(p[1])),(int(q[0]),int(q[1])),1,2)
+    for x,y,w,h in((0,OY,1216,384),(BX,OY,832,384),(0,SY,736,256),(740,SY,736,256)): cv2.rectangle(kn,(int(x)+2,int(y)+2),(int(x+w)-3,int(y+h)-3),1,2)
+    for ad_,a0,b0,L_,ar_ in SIRA:
+        for k_ in range(len(L_)): p=ana(a0+k_*ar_,b0);cv2.circle(kn,(int(p[0]),int(p[1])),5,1,-1)
+    uz=cv2.distanceTransform(1-kn,cv2.DIST_L2,5);es=2.35-1.75*np.exp(-uz/9.);as_=boya&(gr>es);der=boya&(gr>es+.38)
+    as_y=cv2.GaussianBlur(as_.astype(np.float32),(0,0),.8)[:,:,None]*boya[:,:,None];b[:,:,:3]=np.clip(b[:,:,:3]*(1-as_y)+np.array([120,150,150],np.float32)*as_y,0,255);b[der,:3]=(182,180,174);al[der]=.22
+    kir=np.clip(nz(bl(40.))*.5+.3,0,1)*.13*(pn_>0);b[:,:,:3]=np.clip(b[:,:,:3]*(1-kir[:,:,None]*np.array([1.25,1.05,.85])),0,255)
+    b[:,:,3]=np.clip(al*255,0,255);cv2.imwrite('Kaynak_Varliklar/MarsKokpit/Doku/T_MC_Atlas.png',b);cv2.imwrite('/tmp/atlas.jpg',cv2.resize(b[:,:,:3],(1400,1400),interpolation=cv2.INTER_AREA))

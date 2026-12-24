@@ -23,7 +23,7 @@ OL=1./np.percentile(a[a.sum(2)>0].mean(1),97);a=cv2.bilateralFilter(a*OL,5,.10,1
 out=['// Tools/a9_wr_pisir.py yazar. Model, yer (cm), yön, DT_A9_Machines satırı ya da ">" ile bağlı olduğu model, altı yönün ışığı (+X -X +Y -Y +Z -Z).']
 for q in Y:
     e=np.mean(D_[id(q)],0)*OL if id(q) in D_ else np.mean(D_[id(next(w for w in Y if w['ad']=='SM_A9_'+q['mch'][1:]))],0)*OL
-    out.append('{ TEXT("%s"), FVector(%.1f, %.1f, %.1f), %.0ff, TEXT("%s"), { %s } },'%(q['ad'],q['x'],q['y'],q['z'],q['yaw'],q['mch'],', '.join('FVector3f(%.3ff, %.3ff, %.3ff)'%tuple(w) for w in e)))
+    out.append('{ TEXT("%s"), FVector(%.1f, %.1f, %.1f), %.1ff, TEXT("%s"), { %s } },'%(q['ad'],q['x'],q['y'],q['z'],q['yaw'],q['mch'],', '.join('FVector3f(%.3ff, %.3ff, %.3ff)'%tuple(w) for w in e)))
 open('Source/Aether9/Private/Production/A9WorksPlaces.inl','w').write('\n'.join(out)+'\n')
 json.dump({q['ad']+'_%d'%i:q for i,q in enumerate(Y)},open(K+'yerlesim.json','w'),indent=0)
 for o in(kabuk,lamb): OK(o);o.data.uv_layers.active=o.data.uv_layers['UV0'];o.data.uv_layers['UV0'].active_render=True;bpy.ops.export_scene.fbx(filepath=K+'Modeller/%s.fbx'%o.name,use_selection=True,apply_unit_scale=False,global_scale=.01,axis_forward='X',axis_up='Z',mesh_smooth_type='FACE',use_tspace=False,bake_anim=False)

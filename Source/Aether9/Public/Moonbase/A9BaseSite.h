@@ -343,6 +343,9 @@ private:
 	float LabHeat = 0.f;
 	bool bLabView = false;
 	bool AtGym(const FVector& P) const;
+	/** Deponun kapıdan uzak ucu: üretim katının kapağı. */
+	bool AtWorks(const FVector& P) const;
+	TWeakObjectPtr<class AA9WorksRoom> Works;
 	TWeakObjectPtr<class AA9GymRoom> Gym;
 	TWeakObjectPtr<AA9SurfaceAstronaut> Who;
 	TWeakObjectPtr<AActor> ViewBefore;

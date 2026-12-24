@@ -12,6 +12,7 @@
 #include "Drone/A9DroneRecord.h"
 #include "Mars/A9MarsLandingSim.h"
 #include "Research/A9TechRecord.h"
+#include "Production/A9Production.h"
 #include "A9BaseSim.generated.h"
 
 /** Sıra dokuların, meshlerin ve A9BasePaths.inl dizisinin sırasıdır; değiştirme. */
@@ -171,6 +172,8 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() FA9TechRecord Tech;
 	/** SCI-02'nin deneyleri (A9Lab). */
 	UPROPERTY() FA9LabRecord Lab;
+	/** Atölye, su ve hava, sera katı (A9Floor). */
+	UPROPERTY() FA9FloorRecord Floor;
 	/** Kitaplık: her kitapta kalınan yer (harf). */
 	UPROPERTY() TArray<int32> BookAt;
 	/** Motorlar için sıvı oksijen, kg (Ares Gate). */

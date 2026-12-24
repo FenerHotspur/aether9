@@ -1,0 +1,485 @@
+// A9WorksRoom.cpp
+
+#include "Production/A9WorksRoom.h"
+
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Components/AudioComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/IConsoleManager.h"
+#include "Kismet/GameplayStatics.h"
+#include "Living/A9LunarMemory.h"
+#include "Moonbase/A9BaseSim.h"
+#include "Production/A9Production.h"
+#include "Research/A9Tech.h"
+#include "Sound/SoundWave.h"
+#include "UI/A9BaseBoardWidget.h"
+#include "UI/A9MenuSubsystem.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogA9Floor, Log, All);
+
+namespace
+{
+	struct FWorksPlace { const TCHAR* Mesh; FVector At; float Yaw; const TCHAR* Machine; FVector3f Light[6]; };
+	const FWorksPlace Places[] = {
+#include "A9WorksPlaces.inl"
+	};
+	constexpr float Reach = 190.f, RepairSeconds = 4.f;
+	const TCHAR* Klik = TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik");
+
+	FA9BaseRecord& Rec() { return A9LunarMemory::Get().Base; }
+	FString Plain(FName N) { return FName::NameToDisplayString(N.ToString(), false); }
+	/** SM_A9_WS_MetalFab_Station -> okunur ad. */
+	FString Title(FName Machine)
+	{
+		static const TMap<FName, FString> T = {
+			{ TEXT("MCH_WS_Workbench"), TEXT("Workbench") }, { TEXT("MCH_WS_Electronics"), TEXT("Electronics bench") }, { TEXT("MCH_WS_MetalFab"), TEXT("Metal press") }, { TEXT("MCH_WS_3DPrinter"), TEXT("Printer") },
+			{ TEXT("MCH_WS_RoboticsBay"), TEXT("Robot bench") }, { TEXT("MCH_HY_VerticalRack"), TEXT("Plant rack") }, { TEXT("MCH_HY_NutrientPump"), TEXT("Nutrient pump") }, { TEXT("MCH_WT_IceExtractor"), TEXT("Ice melter") },
+			{ TEXT("MCH_WT_ROSkid"), TEXT("Water filter") }, { TEXT("MCH_WT_Condensation"), TEXT("Air dryer") }, { TEXT("MCH_LS_O2Electrolysis"), TEXT("Oxygen maker") }, { TEXT("MCH_LS_CO2Scrubber"), TEXT("CO2 filter") },
+			{ TEXT("MCH_LS_PressureReg"), TEXT("Emergency oxygen") }, { TEXT("MCH_FD_ColdStorage"), TEXT("Freezer") }, { TEXT("MCH_FD_Dehydrator"), TEXT("Food dryer") } };
+		const FString* F = T.Find(Machine);
+		return F ? *F : Plain(Machine);
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs CmdFloor(TEXT("a9.Atolye"), TEXT("Uretim kati: ac | git <x> <y> <yaw> <pitch> | bas | sec <n> | basla <makine> <tarif> | ek <kat 0-11> <bitki> | saat <n> | boz <makine> | durum | cik"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			if (!World) { return; }
+			AA9WorksRoom* G = nullptr;
+			for (TActorIterator<AA9WorksRoom> It(World); It; ++It) { G = *It; }
+			if (Args.Num() && Args[0] == TEXT("ac") && !G) { G = AA9WorksRoom::Open(World); }
+			UE_LOG(LogA9Floor, Display, TEXT("[A9] ATOLYE %s"), G ? *G->Debug(Args) : TEXT("oda kapali"));
+		}));
+}
+
+AA9WorksRoom::AA9WorksRoom()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+	SetRootComponent(Root);
+}
+
+AA9WorksRoom* AA9WorksRoom::Open(UWorld* World)
+{
+	APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+	if (!PC) { return nullptr; }
+	auto Mesh = [](const TCHAR* Path) { return LoadObject<UStaticMesh>(nullptr, Path, nullptr, LOAD_NoWarn | LOAD_Quiet); };
+	if (!Mesh(TEXT("/Game/Aether9/Production/Room/SM_A9_WR_Kabuk.SM_A9_WR_Kabuk"))) { UE_LOG(LogA9Floor, Warning, TEXT("[A9] ATOLYE modelleri yok")); return nullptr; }
+	AA9WorksRoom* G = World->SpawnActor<AA9WorksRoom>(FVector(0.0, 60000.0, -900000.0), FRotator::ZeroRotator);
+	if (!G) { return nullptr; }
+	auto Put = [G](UStaticMesh* M, const FVector& Where, float InYaw)
+	{
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(G);
+		C->SetStaticMesh(M);
+		C->SetMobility(EComponentMobility::Movable);
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->SetCastShadow(false);
+		C->SetLightingChannels(false, true, false);
+		C->SetupAttachment(G->Root);
+		C->SetRelativeLocationAndRotation(Where, FRotator(0.0, InYaw, 0.0));
+		C->RegisterComponent();
+		G->Parts.Add(C);
+		return C;
+	};
+	for (const TCHAR* N : { TEXT("Kabuk"), TEXT("Lamba") }) { if (UStaticMesh* M = Mesh(*FString::Printf(TEXT("/Game/Aether9/Production/Room/SM_A9_WR_%s.SM_A9_WR_%s"), N, N))) { Put(M, FVector::ZeroVector, 0.f); } }
+	A9Floor::Open(Rec());
+	const int32 Era = FMath::Clamp(A9Tech::Era(Rec()), 0, 4);
+	UMaterialInterface* Skin[2] = {
+		LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Production/Materials/MI_A9_Trim_Metal_T%d.MI_A9_Trim_Metal_T%d"), Era + 1, Era + 1), nullptr, LOAD_NoWarn | LOAD_Quiet),
+		LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Production/Materials/MI_A9_Pipe_ColorCoded_T%d.MI_A9_Pipe_ColorCoded_T%d"), Era + 1, Era + 1), nullptr, LOAD_NoWarn | LOAD_Quiet) };
+	for (int32 i = 0; i < UE_ARRAY_COUNT(Places); ++i)
+	{
+		const FWorksPlace& P = Places[i];
+		const FString N(P.Mesh), Row(P.Machine);
+		UStaticMesh* M = Mesh(*FString::Printf(TEXT("/Game/Aether9/Production/Meshes/%s.%s"), P.Mesh, P.Mesh));
+		if (!M) { UE_LOG(LogA9Floor, Warning, TEXT("[A9] ATOLYE model yok: %s"), P.Mesh); continue; }
+		UStaticMeshComponent* C = Put(M, P.At, P.Yaw);
+		for (int32 k = 0; k < C->GetNumMaterials(); ++k)
+		{
+			const FString Was = GetNameSafe(C->GetMaterial(k));
+			if (Was.Contains(TEXT("Trim_Metal")) && Skin[0]) { C->SetMaterial(k, Skin[0]); } else if (Was.Contains(TEXT("Pipe_ColorCoded")) && Skin[1]) { C->SetMaterial(k, Skin[1]); }
+		}
+		for (int32 k = 0; k < 6; ++k) { C->SetCustomPrimitiveDataVector3(k * 3, FVector(P.Light[k])); }
+		C->SetCustomPrimitiveDataFloat(18, 1.f);
+		C->SetCustomPrimitiveDataFloat(19, 1.f);
+		FThing T;
+		T.Place = i;
+		T.Machine = Row.StartsWith(TEXT(">")) ? NAME_None : FName(*Row);
+		T.Mesh = C;
+		if (N.Contains(TEXT("VerticalRack"))) { G->Racks.Add(G->Things.Num()); }
+		G->Things.Add(T);
+	}
+	auto Loop = [G](const TCHAR* Path, bool bPlaced)
+	{
+		UAudioComponent* A = NewObject<UAudioComponent>(G);
+		if (USoundWave* W = LoadObject<USoundWave>(nullptr, Path, nullptr, LOAD_NoWarn | LOAD_Quiet)) { W->bLooping = true; A->SetSound(W); }
+		A->SetupAttachment(G->Root);
+		A->bAutoActivate = false;
+		A->bAllowSpatialization = bPlaced;
+		if (bPlaced) { A->bOverrideAttenuation = true; A->AttenuationOverrides.FalloffDistance = 620.f; A->AttenuationOverrides.AttenuationShapeExtents = FVector(90.0); }
+		A->RegisterComponent();
+		return A;
+	};
+	G->Air = Loop(TEXT("/Game/Aether9/Station/Audio/SW_IS_Hava.SW_IS_Hava"), false);
+	G->Air->FadeIn(0.8f, 0.45f);
+	G->Hum = Loop(TEXT("/Game/Aether9/Station/Audio/SW_IS_Hava.SW_IS_Hava"), true);
+	G->Hum->SetPitchMultiplier(0.55f);
+
+	G->Eye = World->SpawnActor<ACameraActor>();
+	UCameraComponent* C = G->Eye->GetCameraComponent();
+	C->bConstrainAspectRatio = false;
+	C->SetFieldOfView(80.f);
+	G->Before = PC->GetViewTarget();
+	if (G->Before.IsValid()) { if (const UCameraComponent* Old = G->Before->FindComponentByClass<UCameraComponent>()) { C->PostProcessSettings = Old->PostProcessSettings; } }
+	FPostProcessSettings& PP = C->PostProcessSettings;
+	PP.bOverride_AutoExposureMinBrightness = PP.bOverride_AutoExposureMaxBrightness = PP.bOverride_AutoExposureBias = true;
+	PP.AutoExposureMinBrightness = PP.AutoExposureMaxBrightness = 14.2f;
+	PP.AutoExposureBias = 0.f;
+	PP.bOverride_MotionBlurAmount = true; PP.MotionBlurAmount = 0.f;
+	PC->SetViewTargetWithBlend(G->Eye, 0.f);
+	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 0.9f, FLinearColor::Black); }
+	G->Note = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
+	if (G->Note) { G->Note->SetVisibility(ESlateVisibility::HitTestInvisible); G->Note->AddToViewport(10); G->Note->bPlate = true; }
+	G->bOpen = true;
+	G->Show(0.f);
+	UE_LOG(LogA9Floor, Display, TEXT("[A9] ATOLYE açıldı: %d eşya, çağ T%d"), G->Things.Num(), Era + 1);
+	return G;
+}
+
+void AA9WorksRoom::Leave()
+{
+	if (!bOpen) { return; }
+	bOpen = false;
+	A9LunarMemory::Save();
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+	{
+		PC->SetViewTargetWithBlend(Before.IsValid() ? Before.Get() : PC->GetPawn(), 0.f);
+		if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 0.7f, FLinearColor::Black); }
+	}
+	Destroy();
+}
+
+void AA9WorksRoom::EndPlay(const EEndPlayReason::Type Reason)
+{
+	if (Note) { Note->RemoveFromParent(); Note = nullptr; }
+	if (Eye) { Eye->Destroy(); Eye = nullptr; }
+	Super::EndPlay(Reason);
+}
+
+void AA9WorksRoom::Sound(const TCHAR* Path, float Volume, float InPitch, const FVector& Where) const
+{
+	if (USoundBase* W = LoadObject<USoundBase>(nullptr, Path, nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySoundAtLocation(this, W, GetActorLocation() + Where, Volume, InPitch); }
+}
+
+// ---------------------------------------------------------------- neye bakıyor
+void AA9WorksRoom::Look()
+{
+	const int32 WasNear = Near, WasBed = Bed;
+	Near = Bed = -1;
+	const FVector Dir = FRotator(Pitch, Yaw, 0.f).Vector();
+	float Best = 0.72f;
+	for (int32 i = 0; i < Things.Num(); ++i)
+	{
+		if (Things[i].Machine.IsNone() && !Racks.Contains(i)) { continue; }
+		FVector Aim = Places[Things[i].Place].At;
+		Aim.Z = FMath::Clamp(At.Z + Dir.Z * 120.0, 40.0, 210.0);
+		const FVector To = Aim - At;
+		if (To.Size2D() > Reach + 60.f) { continue; }
+		const float Dot = static_cast<float>(FVector::DotProduct(To.GetSafeNormal2D(), Dir.GetSafeNormal2D()));
+		if (Dot > Best) { Best = Dot; Near = i; }
+	}
+	if (const int32 Rack = Racks.IndexOfByKey(Near); Rack != INDEX_NONE)
+	{
+		// Rafın katı bakış yüksekliğinden: ön yüz yaklaşık bir metre ötede.
+		const double Face = FMath::Max(60.0, FMath::Abs(Places[Things[Near].Place].At.Y - At.Y) - 25.0);
+		const double Z = At.Z + Face * FMath::Tan(FMath::DegreesToRadians(static_cast<double>(Pitch)));
+		Bed = Rack * 4 + FMath::Clamp(FMath::FloorToInt32((Z - 32.0) / 48.0), 0, 3);
+	}
+	if (Near != WasNear || Bed != WasBed) { Choice = 0; Work = 0.f; }
+}
+
+void AA9WorksRoom::Use()
+{
+	FA9BaseRecord& B = Rec();
+	if (Near < 0) { return; }
+	const FVector Where = Places[Things[Near].Place].At + FVector(0, 0, 110);
+	const int32 Era = A9Tech::Era(B);
+	FString Why;
+	if (Bed >= 0)
+	{
+		const FA9BedSave Was = B.Floor.Beds[Bed];
+		if (Was.Crop.IsNone())
+		{
+			const TArray<FName> L = A9Floor::Crops(Era);
+			if (L.Num() && A9Floor::Sow(B, Bed, L[Choice % L.Num()], Why)) { Why = TEXT("Sown"); Sound(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Ornek"), 0.45f, 1.1f, Where); }
+		}
+		else if (A9Floor::Growth(Was) >= 1.f)
+		{
+			const FA9CropData* C = A9Floor::Crop(Was.Crop);
+			const float Kg = A9Floor::Harvest(B, Bed);
+			Why = FString::Printf(TEXT("%s: %.1f kg picked"), C ? *C->DisplayName.ToString() : TEXT(""), Kg);
+			Rustle = 1.f;
+			Sound(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Ornek"), 0.5f, 0.85f, Where);
+		}
+	}
+	else
+	{
+		const FName M = Things[Near].Machine;
+		const TArray<FName> L = A9Floor::Recipes(M, Era);
+		if (!L.Num()) { return; }
+		if (A9Floor::Start(B, M, L[Choice % L.Num()], Why)) { Why = TEXT("Started"); Sound(Klik, 0.4f, 0.7f, Where); } else { Sound(Klik, 0.25f, 0.45f, Where); }
+	}
+	Said = Why;
+	SaidFor = 3.f;
+}
+
+void AA9WorksRoom::Keys(float Dt)
+{
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (!PC) { return; }
+	auto Hit = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
+	auto Held = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->IsInputKeyDown(K)) { return true; } } return false; };
+	auto Axis = [PC](const FKey& K) { const float V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.12f ? V : 0.f; };
+	float MX = 0.f, MY = 0.f;
+	PC->GetInputMouseDelta(MX, MY);
+	Yaw = FRotator::NormalizeAxis(Yaw + MX * 1.4f + Axis(EKeys::Gamepad_RightX) * 95.f * Dt);
+	Pitch = FMath::Clamp(Pitch + MY * 1.4f + Axis(EKeys::Gamepad_RightY) * 70.f * Dt, -80.f, 80.f);
+	if (Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { Leave(); return; }
+	const float Ahead = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) - (Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftY), -1.f, 1.f);
+	const float Side = FMath::Clamp((Held({ EKeys::D, EKeys::Right }) ? 1.f : 0.f) - (Held({ EKeys::A, EKeys::Left }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftX), -1.f, 1.f);
+	// Ay'da içeride yürüyüş: hızlanma ve duruş ağırdır, hız Dünya'dakinden düşük.
+	const FVector Want = FRotator(0.f, Yaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * 135.0;
+	Speed = FMath::Lerp(Speed, Want, 1.0 - FMath::Exp(-Dt * 4.5));
+	FVector Next = At + Speed * Dt;
+	Next.X = FMath::Clamp(Next.X, -305.0, 1750.0);
+	const bool bDoor = FMath::Abs(Next.X - 360.0) < 34.0 || FMath::Abs(Next.X - 1080.0) < 34.0;
+	if (bDoor && FMath::Abs(Next.Y) > 56.0)
+	{
+		// Bölme duvarı: kapının yanından girilmez; içindeyken kenara değilse geri itilir.
+		if (FMath::Abs(At.X - 360.0) < 34.0 || FMath::Abs(At.X - 1080.0) < 34.0) { Next.Y = FMath::Clamp(Next.Y, -56.0, 56.0); } else { Next.X = At.X; Speed.X = 0.0; }
+	}
+	Next.Y = FMath::Clamp(Next.Y, -125.0, 125.0);
+	Step += static_cast<float>(FVector::Dist2D(Next, At));
+	if (Step > 78.f) { Step = 0.f; Sound(TEXT("/Game/Aether9/Immersion/Audio/SW_IM_Citirti_1"), 0.12f, FMath::FRandRange(0.6f, 0.72f), FVector(Next.X, Next.Y, 5.0)); }
+	At = Next;
+
+	Look();
+	if (Hit({ EKeys::One, EKeys::Gamepad_DPad_Left, EKeys::Gamepad_LeftShoulder })) { Choice = Choice > 0 ? Choice - 1 : 11 * 10 * 9 - 1; Sound(Klik, 0.12f, 1.2f, At); }
+	if (Hit({ EKeys::Two, EKeys::Gamepad_DPad_Right, EKeys::Gamepad_RightShoulder })) { ++Choice; Sound(Klik, 0.12f, 1.3f, At); }
+	const bool bHold = Held({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom });
+	const FA9MachineSave* M = Near >= 0 && Bed < 0 ? A9Floor::Find(Rec(), Things[Near].Machine) : nullptr;
+	const bool bBroken = M && M->State == static_cast<uint8>(EA9MachineState::Faulted);
+	if (bBroken)
+	{
+		// Tamir bir tuş değil bir iştir: basılı tutulur, sesi duyulur, bırakılırsa geri kalmaz.
+		if (bHold)
+		{
+			const float Was = Work;
+			Work += Dt;
+			if (FMath::FloorToInt32(Was * 1.6f) != FMath::FloorToInt32(Work * 1.6f)) { Sound(Klik, 0.4f, FMath::FRandRange(0.5f, 0.75f), Places[Things[Near].Place].At + FVector(0, 0, 90)); }
+			if (Work >= RepairSeconds) { Work = 0.f; FString Why; Said = A9Floor::Repair(Rec(), Things[Near].Machine, Why) ? FString(TEXT("Repaired")) : Why; SaidFor = 3.f; }
+		}
+	}
+	else if (Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { Use(); }
+}
+
+// ---------------------------------------------------------------- görünen durum
+void AA9WorksRoom::Plants()
+{
+	const FA9FloorRecord& F = Rec().Floor;
+	// Yalnız ekim, evre, sağlık ya da el sallaması değişince yeniden kurulur.
+	uint32 Now = GetTypeHash(FMath::RoundToInt32(Rustle * 8.f));
+	for (const FA9BedSave& X : F.Beds) { Now = HashCombine(Now, HashCombine(GetTypeHash(X.Crop), GetTypeHash(FMath::RoundToInt32(A9Floor::Growth(X) * 24.f) * 100 + FMath::RoundToInt32(X.Health * 10.f)))); }
+	Now = HashCombine(Now, GetTypeHash(Rustle > 0.f ? Bed : -1));
+	if (Now == Drawn) { return; }
+	Drawn = Now;
+	for (auto& G : Green) { if (G.Value) { G.Value->ClearInstances(); } }
+	for (int32 b = 0; b < F.Beds.Num(); ++b)
+	{
+		const FA9BedSave& X = F.Beds[b];
+		const FA9CropData* C = A9Floor::Crop(X.Crop);
+		if (!C || !Racks.IsValidIndex(b / 4)) { continue; }
+		const float Grown = A9Floor::Growth(X), Four = Grown * 4.f;
+		const int32 Stage = FMath::Clamp(FMath::FloorToInt32(Four), 0, 3) + 1;
+		const FName Key(*FString::Printf(TEXT("%s_S%d"), *C->StagesMeshPrefix.ToString(), Stage));
+		TObjectPtr<UInstancedStaticMeshComponent>& I = Green.FindOrAdd(Key);
+		if (!I)
+		{
+			UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Production/Crops/%s.%s"), *Key.ToString(), *Key.ToString()), nullptr, LOAD_NoWarn | LOAD_Quiet);
+			if (!M) { UE_LOG(LogA9Floor, Warning, TEXT("[A9] ATOLYE bitki yok: %s"), *Key.ToString()); continue; }
+			I = NewObject<UInstancedStaticMeshComponent>(this);
+			I->SetStaticMesh(M);
+			I->SetMobility(EComponentMobility::Movable);
+			I->SetNumCustomDataFloats(3);
+			I->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			I->SetCastShadow(false);
+			I->SetLightingChannels(false, true, false);
+			I->SetupAttachment(Root);
+			for (int32 k = 0; k < 6; ++k) { I->SetCustomPrimitiveDataVector3(k * 3, FVector(Places[Things[Racks[0]].Place].Light[k]) * 1.6); }
+			I->SetCustomPrimitiveDataFloat(18, 1.f);
+			I->RegisterComponent();
+		}
+		const FWorksPlace& P = Places[Things[Racks[b / 4]].Place];
+		const FTransform Rack(FRotator(0.0, P.Yaw, 0.0), P.At);
+		const double Tall = FMath::Max(1.0, I->GetStaticMesh()->GetBoundingBox().GetSize().Z), Fit = FMath::Min(1.0, 31.0 / Tall) * FMath::Lerp(0.72, 1.0, static_cast<double>(FMath::Frac(FMath::Min(Four, 3.999f))));
+		for (int32 i = 0; i < 6; ++i)
+		{
+			for (int32 j = 0; j < 2; ++j)
+			{
+				const FVector Local(-13.0 + j * 26.0, -68.0 + i * 27.2, 32.0 + (b % 4) * 48.0 + 11.4);
+				const FTransform T = FTransform(FRotator(0.0, (i * 77 + j * 40 + b * 13) % 360, 0.0), Local, FVector(Fit * (0.92 + 0.02 * ((i * 5 + j * 3 + b) % 5)))) * Rack;
+				const int32 N = I->AddInstance(T, false);
+				I->SetCustomDataValue(N, 0, X.Health);
+				I->SetCustomDataValue(N, 1, b == Bed ? Rustle : 0.f);
+				I->SetCustomDataValue(N, 2, FMath::Frac((i * 7 + j * 3 + b) * 0.37f), true);
+			}
+		}
+	}
+}
+
+void AA9WorksRoom::Show(float Dt)
+{
+	if (Eye && !bFixed)
+	{
+		const double Bob = FMath::Sin(Step / 78.0 * PI) * 1.6 * FMath::Min(1.0, Speed.Size2D() / 120.0);
+		Eye->SetActorLocationAndRotation(GetActorLocation() + At + FVector(0, 0, Bob), FRotator(Pitch, Yaw, 0.f));
+	}
+	FA9BaseRecord& B = Rec();
+	const int32 Era = A9Tech::Era(B);
+	const bool bPower = A9Base::Powered(B, EA9Building::Storage) || bFixed;
+	// Elinle geçerken yapraklar oynar.
+	const bool bBrush = Bed >= 0 && Speed.Size2D() > 40.0 && FMath::Abs(At.Y) > 95.0;
+	Rustle = bBrush ? FMath::Min(1.f, Rustle + Dt * 3.f) : FMath::Max(0.f, Rustle - Dt * 0.8f);
+	int32 Loud = -1;
+	double LoudAt = 1.0e9;
+	for (int32 i = 0; i < Things.Num(); ++i)
+	{
+		const FWorksPlace& P = Places[Things[i].Place];
+		const FString Row(P.Machine), N(P.Mesh);
+		// Bağlı parça (kafa, pres, çekmece) sahibinin durumunu izler.
+		const FThing* Own = &Things[i];
+		if (Row.StartsWith(TEXT(">"))) { const FString Host = TEXT("SM_A9_") + Row.Mid(1); for (const FThing& T : Things) { if (Host == Places[T.Place].Mesh) { Own = &T; break; } } }
+		const FA9MachineSave* M = Own->Machine.IsNone() ? nullptr : A9Floor::Find(B, Own->Machine);
+		const bool bKnown = !M || A9Floor::Unlocked(Own->Machine, Era);
+		const bool bRun = M && M->State == static_cast<uint8>(EA9MachineState::Running);
+		float Lamp = 0.f;
+		if (bPower && bKnown) { Lamp = !M ? 1.f : (M->State == static_cast<uint8>(EA9MachineState::Faulted) ? 3.f : (M->State == static_cast<uint8>(EA9MachineState::Starved) || M->Condition < 40.f ? 2.f : 1.f)); }
+		UStaticMeshComponent* C = Things[i].Mesh;
+		C->SetCustomPrimitiveDataFloat(18, bPower ? 1.f : 0.f);
+		C->SetCustomPrimitiveDataFloat(19, Lamp);
+		if (N.EndsWith(TEXT("_Kafa")))      // yazıcının başı: iş sürerken tablanın üstünde satır satır gezer, iş ilerledikçe yükselir
+		{
+			const FA9RecipeData* R = bRun ? A9Floor::Recipe(M->Recipe) : nullptr;
+			const float Done = R ? M->Minutes / FMath::Max(R->DurationMinutes, 1.f) : 0.f;
+			const FVector Off = bRun && bPower ? FVector(8.0 * FMath::Sin(Clock * 0.7), 14.0 * FMath::Sin(Clock * 3.1), 10.0 * Done) : FVector::ZeroVector;
+			C->SetRelativeLocation(P.At + FRotator(0.0, P.Yaw, 0.0).RotateVector(Off));
+		}
+		else if (N.EndsWith(TEXT("_Baski"))) { const float T = FMath::Frac(Clock * 0.35f); C->SetRelativeLocation(P.At - FVector(0, 0, bRun && bPower ? 9.0 * FMath::Square(FMath::Max(0.f, FMath::Sin(T * PI))) : 0.0)); }
+		else if (N.EndsWith(TEXT("_Cekmece")))
+		{
+			Drawer = FMath::FInterpTo(Drawer, FVector::Dist2D(At, P.At) < 150.0 && FVector::DotProduct((P.At - At).GetSafeNormal2D(), FRotator(0.f, Yaw, 0.f).Vector()) > 0.9 ? 1.f : 0.f, Dt, 3.f);
+			C->SetRelativeLocation(P.At + FRotator(0.0, P.Yaw, 0.0).RotateVector(FVector(26.0 * Drawer, 0, 0)));
+		}
+		if (bRun && bPower) { const double D = FVector::Dist2D(P.At, At); if (D < LoudAt) { LoudAt = D; Loud = i; } }
+	}
+	if (Hum)
+	{
+		if (Loud >= 0) { Hum->SetRelativeLocation(Places[Things[Loud].Place].At + FVector(0, 0, 90)); if (!Hum->IsPlaying()) { Hum->FadeIn(0.5f, 0.6f); } }
+		else if (Hum->IsPlaying()) { Hum->FadeOut(0.5f, 0.f); }
+	}
+	Plants();
+}
+
+void AA9WorksRoom::Words()
+{
+	if (!Note) { return; }
+	const FA9BaseRecord& B = Rec();
+	const int32 Era = A9Tech::Era(B);
+	Note->Strip.Reset();
+	if (SaidFor > 0.f && !Said.IsEmpty()) { Note->Strip = { Said }; }
+	else if (Bed >= 0 && B.Floor.Beds.IsValidIndex(Bed))
+	{
+		const FA9BedSave& X = B.Floor.Beds[Bed];
+		if (const FA9CropData* C = A9Floor::Crop(X.Crop))
+		{
+			const float Grown = A9Floor::Growth(X);
+			Note->Strip = { FString::Printf(TEXT("%s     %.0f %% grown%s"), *C->DisplayName.ToString(), Grown * 100.f, X.Health < 0.5f ? TEXT("     the leaves hang") : TEXT("")),
+				Grown >= 1.f ? FString(TEXT("E: Pick")) : FString::Printf(TEXT("%.0f hours to go"), (1.f - Grown) * C->GrowthHours) };
+		}
+		else
+		{
+			const TArray<FName> L = A9Floor::Crops(Era);
+			const FA9CropData* Pick = L.Num() ? A9Floor::Crop(L[Choice % L.Num()]) : nullptr;
+			Note->Strip = { Pick ? FString::Printf(TEXT("%s     %.0f hours, %.1f kg"), *Pick->DisplayName.ToString(), Pick->GrowthHours, Pick->HarvestYieldKg) : FString(TEXT("No seeds")), TEXT("1 / 2: other seeds      E: Sow") };
+		}
+	}
+	else if (Near >= 0)
+	{
+		const FName Id = Things[Near].Machine;
+		const FA9MachineSave* M = B.Floor.Machines.FindByPredicate([Id](const FA9MachineSave& S) { return S.Machine == Id; });
+		const FA9MachineData* D = A9Floor::Machine(Id);
+		if (M && D)
+		{
+			const FString Name = Title(Id);
+			if (!A9Floor::Unlocked(Id, Era)) { Note->Strip = { Name, TEXT("Not developed yet. See the research board") }; }
+			else if (M->State == static_cast<uint8>(EA9MachineState::Faulted)) { Note->Strip = { FString::Printf(TEXT("%s     worn out"), *Name), Work > 0.f ? FString::Printf(TEXT("%.0f %%"), Work / RepairSeconds * 100.f) : FString(TEXT("Hold E: Repair")) }; }
+			else if (!M->Recipe.IsNone())
+			{
+				const FA9RecipeData* R = A9Floor::Recipe(M->Recipe);
+				Note->Strip = { FString::Printf(TEXT("%s     %s"), *Name, R ? *R->DisplayName.ToString() : TEXT("")),
+					M->State == static_cast<uint8>(EA9MachineState::Starved) ? FString(TEXT("Waiting for power")) : FString::Printf(TEXT("%.0f minutes to go"), R ? FMath::Max(0.f, R->DurationMinutes - M->Minutes) : 0.f) };
+			}
+			else
+			{
+				const TArray<FName> L = A9Floor::Recipes(Id, Era);
+				const FA9RecipeData* R = L.Num() ? A9Floor::Recipe(L[Choice % L.Num()]) : nullptr;
+				Note->Strip = { FString::Printf(TEXT("%s     condition %.0f %%"), *Name, M->Condition), R ? FString::Printf(TEXT("%s%s"), L.Num() > 1 ? TEXT("1 / 2: other work      ") : TEXT(""), *FString::Printf(TEXT("E: %s"), *R->DisplayName.ToString())) : FString() };
+				if (!R) { Note->Strip.SetNum(1); }
+			}
+		}
+	}
+	else if (Clock < 6.f) { Note->Strip = { TEXT("W A S D: walk      Q: Leave the room") }; }
+	Note->Redraw();
+}
+
+void AA9WorksRoom::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	if (!bOpen || !Eye) { return; }
+	const float Dt = FMath::Min(DeltaSeconds, 0.1f);
+	Clock += Dt;
+	SaidFor = FMath::Max(0.f, SaidFor - Dt);
+	const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
+	if (!(Menu && Menu->IsMenuOpen())) { Keys(Dt); }
+	if (!bOpen) { return; }
+	Show(Dt);
+	Words();
+}
+
+FString AA9WorksRoom::Debug(const TArray<FString>& Args)
+{
+	FA9BaseRecord& B = Rec();
+	const FString A = Args.Num() ? Args[0] : TEXT("durum");
+	FString Why;
+	auto F = [&Args](int32 i) { return Args.IsValidIndex(i) ? FCString::Atof(*Args[i]) : 0.f; };
+	if (A == TEXT("git") && Args.Num() > 4) { At = FVector(F(1), F(2), 168.0); Yaw = F(3); Pitch = F(4); Speed = FVector::ZeroVector; Look(); }
+	else if (A == TEXT("bas")) { Use(); Why = Said; }
+	else if (A == TEXT("sec")) { Choice = FMath::Max(0, FMath::RoundToInt32(F(1))); }
+	else if (A == TEXT("basla") && Args.Num() > 2) { A9Floor::Start(B, FName(*Args[1]), FName(*Args[2]), Why); }
+	else if (A == TEXT("ek") && Args.Num() > 2) { A9Floor::Sow(B, FCString::Atoi(*Args[1]), FName(*Args[2]), Why); }
+	else if (A == TEXT("saat")) { TArray<FString> News; for (float t = 0.f; t < F(1); t += 0.25f) { A9Floor::Tick(B, 0.25f, true, News); } Why = FString::Join(News, TEXT(" | ")); }
+	else if (A == TEXT("boz") && Args.Num() > 1) { if (FA9MachineSave* M = A9Floor::Find(B, FName(*Args[1]))) { M->Condition = 15.f; M->State = static_cast<uint8>(EA9MachineState::Faulted); } }
+	else if (A == TEXT("tamir") && Args.Num() > 1) { A9Floor::Repair(B, FName(*Args[1]), Why); }
+	else if (A == TEXT("cik")) { Leave(); return TEXT("cikildi"); }
+	FString M, S, P;
+	for (const FA9MachineSave& X : B.Floor.Machines) { if (X.State || X.Made || X.Condition < 100.f) { M += FString::Printf(TEXT(" %s:%d/%.0f%%/%d"), *X.Machine.ToString().Mid(4), X.State, X.Condition, X.Made); } }
+	for (const FA9StockItem& X : B.Floor.Stock) { S += FString::Printf(TEXT(" %s=%.2f"), *X.Tag.ToString(), X.Amount); }
+	for (const FA9BedSave& X : B.Floor.Beds) { P += X.Crop.IsNone() ? FString(TEXT(" -")) : FString::Printf(TEXT(" %s:%.0f%%"), *X.Crop.ToString(), A9Floor::Growth(X) * 100.f); }
+	return FString::Printf(TEXT("yer %.0f,%.0f yakin %s kat %d cag T%d guc %.1f kW su %.1f O2 %.1f yemek %.1f |%s |%s |%s | %s"), At.X, At.Y, Near >= 0 ? Places[Things[Near].Place].Mesh : TEXT("-"), Bed, A9Tech::Era(B) + 1, A9Floor::Draw(B), B.Water, B.Oxygen, B.Food, *M, *P, *S, *Why);
+}

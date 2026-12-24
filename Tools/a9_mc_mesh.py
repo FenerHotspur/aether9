@@ -314,7 +314,7 @@ def sarmal(a,b,sark,tur=26,r=1.0,k=.28,u='SIYAH'):          # iki uca asılı sp
     a,b=V(a),V(b);P=[]
     for i in range(tur*8+1): t=i/(tur*8);c=a.lerp(b,t)-V((0,0,sark*4*t*(1-t)));e=(b-a).normalized();n1=e.cross(V((0,0,1))).normalized();n2=e.cross(n1);w=2*pi*tur*t;P.append(c+(n1*math.cos(w)+n2*math.sin(w))*r)
     g.boru(P,k,u,5)
-sarmal((14,-58,158),(30,-20,158),16);sarmal((14,62,158),(34,24,158),12,20);sarmal((-20,-128,100),(16,-122,80),10,18,.8,.24)
+sarmal((8,-58,160),(30,-20,158),7);sarmal((8,62,160),(34,24,158),6,20);sarmal((-20,-128,100),(16,-122,80),10,18,.8,.24)
 g.boru([(30,-20,160),(30,-20,150)],1.5,'SIYAH',10);g.boru([(34,24,160),(34,24,152)],1.5,'SIYAH',10)
 for k,(u,r) in enumerate((('KAYIS',.8),('SIYAH',.7),('ALUK',1.1),('SARI',.5),('SIYAH',.9))): g.boru([(-112,-108+k*3.2,170-k*.3),(-60,-108+k*3.2,171),(-10,-100+k*3.2,169),(24,-92+k*2.6,163),(40,-84+k*2.4,161)],r,u,7)
 for x in(-90,-50,-14): g.kutu((x,-102,171),(3,20,2.6),'KAYIS')

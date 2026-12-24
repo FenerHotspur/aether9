@@ -386,6 +386,12 @@ bool A9Base::Register(FA9BaseRecord& B, int32 Id)
 	B.Oxygen += S.Oxygen * C->Condition;
 	B.Food += S.Food * C->Condition;
 	B.Parts += S.Parts;
+	// Her sevkiyatta üretim katına da bir kutu gelir: besin tuzu, süzgeç, tel, film.
+	if (B.Floor.bOpen)
+	{
+		const TPair<const TCHAR*, float> Box[] = { { TEXT("Nutrient"), 40.f }, { TEXT("FilterMembrane"), 0.5f }, { TEXT("FilterCanister"), 0.5f }, { TEXT("PackFilm"), 1.f }, { TEXT("CopperWire"), 2.f }, { TEXT("SealRubber"), 1.f }, { TEXT("PolymerFilament"), 1.5f }, { TEXT("SiliconChip"), 0.5f } };
+		for (const auto& I : Box) { A9Prod::Add(B.Floor.Stock, I.Key, I.Value); }
+	}
 	C->State = static_cast<uint8>(S.For >= 0 ? EA9CrateState::Registered : EA9CrateState::Used);
 	if (C->Item == 0) { B.bRobots = true; }
 	if (C->Item == LoungeItem) { B.bLoungeHere = true; }
@@ -543,7 +549,10 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		else { B.bSaving = false; }
 		const float Used = PowerUsed(B);
 		const float Plant = A9Works::Draw(B, Made - Used);
-		B.BatteryKwh = FMath::Clamp(B.BatteryKwh + (Made - Used - Plant) * H, 0.f, Max);
+		// Üretim katı: fazla elektrikle ya da akünün beşte birine kadar çalışır; altına inerse makineler bekler.
+		const float Shop = A9Floor::Draw(B);
+		const bool bShop = Shop <= 0.f || Made - Used - Plant >= Shop || B.BatteryKwh > Max * 0.2f + Shop * H;
+		B.BatteryKwh = FMath::Clamp(B.BatteryKwh + (Made - Used - Plant - (bShop ? Shop : 0.f)) * H, 0.f, Max);
 		const bool bPower = Made >= Used || B.BatteryKwh > 0.5f;
 		// ---- kazı ve basım
 		const bool bGarage = Running(B, EA9Building::Garage);
@@ -598,6 +607,7 @@ void A9Base::Tick(FA9BaseRecord& B, float Hours, TArray<FString>& Out)
 		A9Geo::Tick(B, H, bPower, GeoNews);
 		A9Lab::Tick(B, H, bPower && Powered(B, EA9Building::Science));
 		A9Works::Tick(B, H, Plant, GeoNews);      // fazla elektrik: motor oksijeni, metal, blok
+		A9Floor::Tick(B, H, bPower && bShop && Powered(B, EA9Building::Storage), GeoNews);
 		for (const FString& T : GeoNews) { BaseLog(B, &Out, T); }
 		A9Yard::Tick(B, H, Out);                  // Ay yörüngesindeki tersane
 		// ---- insan ve üretim
