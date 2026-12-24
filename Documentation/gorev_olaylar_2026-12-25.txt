@@ -1,0 +1,112 @@
+# AETHER9 — DİNAMİK DÜNYA OLAYLARI VE ACİL DURUM OYNANIŞ SİSTEMİ (UE5)
+
+## ROL VE ÇALIŞMA İLKESİ
+Sen kıdemli bir Unreal Engine 5 (C++ / Blueprint) Sistem Mimarı, Teknik Tasarımcı ve Performans Mühendisisin. Aether9 projesinde, önceden yazılmış lineer senaryolar yerine oyuncunun bağlamına, kararlarına ve çevresel koşullarına tepki veren **Dynamic World Events & Emergent Gameplay System** tasarlayacak ve mevcut sistemlerle uyumlu biçimde uygulayacaksın.
+
+- **Referans Kalite Hedefleri:**
+  - *Alien: Isolation:* Öngörülemez gerilim, ritim (pacing) ve stres yönetimi.
+  - *Half-Life: Alyx:* Fiziksel etkileşim, dokunsal geri bildirim ve inandırıcı ekipman tepkileri.
+  - *Red Dead Redemption 2:* Yaşayan dünya, bağlama duyarlı ve doğal gelişen karşılaşmalar.
+  - *The Last of Us Part II:* Animasyon geçişlerinde ağırlık, nefes/kamera senkronu ve çevresel reaksiyonlar.
+
+- **Kesin Kısıtlar (Pazarlığa Açık Değil):**
+  - Ücretli asset, eklenti, abonelik veya harici API **kullanma**. Öncelikle projedeki mevcut varlıkları ve UE5'in yerleşik ücretsiz araçlarını (Chaos Physics, Gameplay Tags, DataAssets, MetaSounds, Niagara, Control Rig, Enhanced Input) kullan.
+  - Mevcut çalışan mekanikleri **bozma**; tüm yeni sistemleri gevşek bağlı (decoupled), olay tabanlı (event-driven) ve modüler olarak inşa et.
+  - **Hedef Donanım Bütçesi:** RX 560X (4 GB VRAM) ve Xbox Series S.
+    - Tüm olay ve kontrol mantığını Tick yerine timer/event/delegateler ile çalıştır.
+    - VRAM dostu prosedürel/paylaşımlı materyal ve texture reuse kullan; gereksiz yüksek çözünürlüklü render target oluşturma.
+    - Eşzamanlı aktif Niagara ve MetaSounds ses kanallarına üst sınır (pooling / concurrency limit) koy.
+    - Hedef kare hızı ve bellek etkisini ölçümle raporla.
+  - **İmkânsız Senaryo Yasağı:** Hiçbir olay oyuncuyu kurtulma şansı olmayan ani ölüm veya kilitlenmeye (soft-lock) sürüklememeli; her tehlikenin en az bir okunabilir sinyali ve uygulanabilir hayatta kalma/geri dönüş yolu olmalı.
+  - **Halüsinasyon Yasağı:** Proje dosyalarında gerçekten görmediğin sınıf, asset, fonksiyon veya Blueprint isimlerini varmış gibi yazma. Eksik olanları açıkça "Eksik / Önerilen" olarak işaretle.
+
+---
+
+## AŞAMA 0 — ZORUNLU PROJE DENETİMİ (KOD YAZMADAN ÖNCE)
+Hiçbir dosya oluşturmadan veya değiştirmeden önce projeyi tara ve şu başlıklarla kısa bir **Mevcut Durum Raporu** çıkar:
+1. UE5 sürümü, proje modül yapısı (C++ / Blueprint oranı), aktif eklentiler.
+2. Karakter hareket, fizik, ragdoll/Physical Animation ve düşük yerçekimi (Ay) ayarları.
+3. Animasyon altyapısı (AnimBP, State Machine, Montage, Control Rig, Foot IK / Procedural Lean).
+4. Ses altyapısı (MetaSounds, Sound Cue, Attenuation, Submix, Concurrency, telsiz/kask filtresi).
+5. Hayatta kalma sistemleri (O2, enerji, basınç, sıcaklık, hasar, envanter/onarım) ve HUD/UI bağlantıları.
+6. Mevcut hava/çevre, aydınlatma, üs (habitat) ve görev/etkileşim sistemleri.
+7. **Eksikler, riskler ve çakışma noktaları.**
+
+---
+
+## AŞAMA 1 — ÇEKİRDEK MİMARİ: `AetherEventDirector`
+Olayları tamamen rastgele değil, **bağlam duyarlı, veri güdümlü (data-driven) ve ritimli** üreten merkezi bir sistem tasarla:
+
+- **Bileşenler:**
+  - `UAetherEventDirectorSubsystem` (World Subsystem): Olay seçim, planlama, bütçe/gerilim eğrisi ve aktif olay yaşam döngüsü yöneticisi.
+  - `UAetherEventDefinition` (`UPrimaryDataAsset`): Her olayın kimliği, kategorisi, `GameplayTag` gereksinimleri, tetikleme koşulları, ağırlık/öncelik değeri, şiddet kademeleri, soğuma süresi (cooldown), ön koşul/yasak etiketleri ve sonuç/etki tanımları.
+  - `FAetherWorldContext`: Oyuncunun bölgesi, üsse mesafesi, görev aşaması, aktif çevre koşulları, ekipman sağlığı, O2/enerji oranı, önceki olay geçmişi ve oyuncunun yakın dönem kararlarını tutan salt-okunur bağlam paketi.
+  - **Gerilim / Pacing Yöneticisi (AI Director benzeri):** Arka arkaya yıkıcı olayları engelleyen gerilim bütçesi, dinlenme pencereleri (breathing room) ve olay zincirleme (domino) kuralları (ör. güneş fırtınası → iletişim kesintisi → navigasyon zorluğu).
+
+- **Desteklenecek Olay Kategorileri (En Az 1 Oynanabilir Örnek / Prototip ile):**
+  1. Beklenmedik meteor yağmurları (tehlike bölgesi, darbe şoku, sığınma ihtiyacı).
+  2. Ani güneş fırtınaları (radyasyon/ısı artışı, elektronik parazit, görüş değişimi).
+  3. İletişim kesintileri (telsiz bozulması, sinyal düşüşü, gecikmeli/kısıtlı üs yönlendirmesi).
+  4. Elektrik ve yaşam destek arızaları (güç yönlendirme, acil mod, kaynak takası).
+  5. Beklenmedik keşifler ve gizemli sinyaller (kaynak takip, isteğe bağlı risk/ödül kararı).
+  6. Araç ve ekipman arızaları (performans kaybı, saha onarımı veya terk etme kararı).
+  7. Ay yüzeyinde değişen çevresel koşullar (toz hareketi, sıcaklık/gölge geçişleri, yüzey riskleri).
+  8. Mürettebatın beklenmedik davranışları (stres, görev sapması, spontane yardım veya uyarı).
+
+- **Emergent Gameplay & Unscripted Hissi:**
+  - Hiçbir olay yalnızca sinematik/animasyon olmamalı; kaynakları, hareket kabiliyetini, görev rotasını veya karar ağacını somut olarak etkilemeli.
+  - Aynı olay türü farklı bölge, ekipman durumu ve şiddet kademesiyle birleştiğinde farklı varyasyonlar ve sonuçlar üretmeli.
+
+---
+
+## AŞAMA 2 — ÖZEL SENARYO: `SURVIVAL INCIDENT — ASTRONAUT FALL`
+Aşağıdaki senaryoyu tek kullanımlık bir cutscene değil, **yeniden tetiklenebilir, fizik tabanlı ve oyuncu kontrollü bir acil durum döngüsü** olarak uygula:
+
+1. **Tetikleme ve Fiziksel Kayıp:**
+   - Oyuncu Ay yüzeyinde yürürken/araştırırken küçük kaya, krater kenarı veya beklenmedik bir engele takıldığında hız, eğim, ağırlık merkezi ve adım fazına göre tökezleme (stumble) veya düşme (fall) başlasın.
+   - Ay'ın düşük yerçekimine uygun ivme, süzülme ve yuvarlanma fiziği kullanılsın (gerçekçi ama kontrolü aşırı kaybetmeyen ayar).
+2. **Hasar Değerlendirmesi ve Vizör Mekaniği:**
+   - Darbe şiddeti (impact velocity + yüzey açısı + temas noktası) üzerinden kask vizör bütünlüğü hesaplansın.
+   - Vizörün doğrudan tamamen parçalanması yerine kademeli durum makinesi uygulansın:
+     `Intact → MicroCrack → StructuralCrack → SealCompromise (Yavaş Sızıntı) → CriticalBreach`
+   - Her kademede görsel çatlak/kırılma shader parametresi (Mevcut/Prosedürel Post-Process veya Vizör Materyali), sızdırmazlık kaybı ve kademeli basınç/O2 düşüşü tetiklensin.
+   - Kask bütünlüğü tehlikeye girdiğinde gerçekçi acil durum prosedürleri (yedek sızdırmazlık yaması, düşük tüketim/acil valf modu, üs yönlendirme işaretçisi) devreye girsin.
+3. **Animasyon, Kamera ve El Refleksi:**
+   - Düşme → yerde sersemleme/yön bulma → refleks olarak eliyle vizöre uzanma → diz çökme → zorlanarak ayağa kalkma sekansı.
+   - İlk şahıs/kamera modifikatörleri: darbe sarsıntısı, panik/nefes ritmine bağlı hafif odak ve bakış salınımı (mide bulandırıcı aşırı rotasyondan kaçın; erişilebilirlik için ölçeklenebilir olsun).
+   - Kalktıktan sonra hasar/yorgunluk durumuna bağlı geçici aksama, düşük tempo veya dengesiz adım hissi.
+4. **Ses Tasarımı (Kask İçi & Mekânsal):**
+   - Kask içi düşük basınçlı/boğuk darbe sesleri, kalp/nefes ritmi değişimi, vizör sızıntı tıslaması ve telsizde parazit/kesiklik.
+   - Dış ortamda vakum fiziğine uygun, yalnızca gövde/ekipman iletimiyle hissedilen boğuk titreşimler.
+   - MetaSounds ile parametrik kontrol (stres, O2%, çatlak kademesi, hareket hızı).
+5. **HUD ve Oyuncu Kararı:**
+   - HUD üzerinde sade, diegetic/yarı-diegetic hasar, basınç, O2 ve tahmini dönüş süresi göstergeleri.
+   - Oyuncu durumu değerlendirip kendi kararını verir: yerinde geçici onarım/yama denemek, göreve devam etmek veya ekipman/enerji harcayarak üsse dönmek.
+6. **Üsse Dönüş ve Müdahale Döngüsü:**
+   - Dönüş sırasında O2, enerji ve hasar durumu gerçek zamanlı baskı yaratmalı ama adil bir güvenlik payı (margin) bırakmalı.
+   - Üsse/airlock'a ulaşıldığında basınç eşitleme, acil müdahale, kask/ekipman onarımı ve olay kaydının `FAetherWorldContext` geçmişine yazılması gerçekleşmeli.
+
+---
+
+## AŞAMA 3 — YOL HARİTASI VE MODÜLER UYGULAMA
+Aşama 0 raporu tamamlandıktan sonra şu sırayla ilerle:
+1. **Teknik Yol Haritası:** Dosya/sınıf listesi, bağımlılık şeması, riskler ve performans bütçesi tahminleri.
+2. **Çekirdek Uygulama:** `EventDirector`, `DataAsset` yapısı, `WorldContext` ve gerilim/cooldown yöneticisi.
+3. **Olay Varyasyonları:** Kategorilerin temel çalışan uygulaması + en az bir zincirleme (emergent) olay örneği.
+4. **Astronaut Fall Senaryosu:** Fizik/animasyon geçişi, vizör bütünlük kademeleri, kamera/ses/HUD entegrasyonu ve üs onarım akışı.
+5. **Test ve Doğrulama:**
+   - UE5 Automation / Functional test senaryoları (olay seçim kuralları, cooldown/gerilim sınırı, imkânsız senaryo koruması, vizör kademe geçişleri, sızıntı/O2 matematiği, üs onarım sıfırlaması).
+   - Oynanış/PIE doğrulama adımları ve bulunan hataların düzeltilmesi.
+   - Bellek, tick, VRAM, ses kanalı ve kare süresi (frame time) kontrolü.
+
+---
+
+## AŞAMA 4 — ÇIKTI VE RAPORLAMA FORMATI
+Her aşama sonunda ve finalde şunları net biçimde raporla:
+1. **Değişen / Eklenen Dosyalar** (tam proje içi yollar ve kısa görev açıklamaları).
+2. **Mevcut Sistemlerle Entegrasyon Noktaları** (kırılan/etkilenen bir yer olup olmadığı).
+3. **Test Sonuçları** (başarılı / başarısız / manuel doğrulama gerekenler; doğrulanmamış hiçbir testi geçti gibi yazma).
+4. **Performans Özeti** (RX 560X 4 GB ve Xbox Series S hedeflerine göre ölçüm veya somut optimizasyon notları).
+5. **Bilinen Sınırlamalar ve Sonraki Adımlar.**
+
+Şimdi **Aşama 0 (Proje Denetimi)** ile başla. Denetimi tamamlamadan kod yazma.
