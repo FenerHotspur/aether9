@@ -54,9 +54,27 @@ def govde():
     akinti=np.clip(ak*.8+ss(.4,2.4,ip*.8+ip2*.5+buyuk*.35)*.55,0,1)
     kop=ss(2.55,2.65,orta*.55+ince*.80+.25*buyuk+1.0*np.exp(-np.minimum(dx,dy)/3.))
     surt=np.zeros((N,N),np.float32)
-    for _ in range(70):                                      # hizmet kollarının ve halatların sürtme izleri
+    for _ in range(170):                                      # hizmet kollarının ve halatların sürtme izleri
         x0,y0=R.integers(0,N),R.integers(0,N);u=R.integers(12,70);a=R.normal(0,.25)+(np.pi/2 if R.random()<.35 else 0);t=np.arange(u*2)/2.;surt[(y0+np.sin(a)*t).astype(int)%N,(x0+np.cos(a)*t).astype(int)%N]=R.uniform(.3,1)
     surt=np.clip(g(surt,.7)*1.8,0,1)*.6
+    # servis kapakları: çevresinde aşınmış çizgi ve kazınma; şablon yazılar ayrı dokuda (T_AV_Izler)
+    from PIL import ImageDraw,ImageFont
+    F=[f for f in('/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') if os.path.exists(f)][0];S2=2
+    izler=Image.new('L',(N*S2,N*S2),0);cz=ImageDraw.Draw(izler);kap=np.zeros((N,N),np.float32);dolu=[];RR=np.random.default_rng(204)
+    YZ=['A9-204','STA 117','LOX 3','VENT','NO STEP','PURGE 6','HOIST','RP-1','31','07','12','UMB 2','LH2','DRAIN','19','44','GSE','STA 860','TANK P','24']
+    say=0
+    while say<84:
+        x,y=int(RR.uniform(40,N-150)),int(RR.uniform(30,N-90));w,h=int(RR.integers(26,58)),int(RR.integers(24,50))
+        if any(abs(x-a)<104 and abs(y-b)<66 for a,b in dolu): continue
+        dolu.append((x,y));say+=1;ax=np.abs(X-x)-w/2;ay=np.abs(Y-y)-h/2;r=6.;ux=np.maximum(ax+r,0);uy=np.maximum(ay+r,0);d=np.hypot(ux,uy)+np.minimum(np.maximum(ax,ay)+r,0)-r
+        if say%5: kap=np.maximum(kap,np.exp(-(d/1.15)**2)*ss(-.9,.5,orta+.7*ince+.2)+np.exp(-np.maximum(np.abs(d)-1.,0)/3.2)*ss(.75,1.0,ince*.8+orta*.35))      # çerçeve + çevresindeki kalkma
+        t=YZ[int(RR.integers(0,len(YZ)))];b=int(RR.integers(15,27))*S2;f=ImageFont.truetype(F,b);cz.text(((x-w/2)*S2,(y+h/2+5)*S2),t,font=f,fill=255)
+        if say%4==0: cz.line([((x+w/2+6)*S2,(y-h/2)*S2),((x+w/2+6)*S2,(y+h/2)*S2)],fill=255,width=5);cz.polygon([((x+w/2+2)*S2,(y-h/2+8)*S2),((x+w/2+10)*S2,(y-h/2+8)*S2),((x+w/2+6)*S2,(y-h/2-2)*S2)],fill=255)
+    iz=np.asarray(izler.resize((N,N),Image.LANCZOS)).astype(np.float32)/255.;iz*=ss(1.75,1.2,ince*.8+orta*.35)*np.clip(.86+.10*orta,.55,1)
+    yaz(P+'Vehicles/Dokular/T_AV_Izler.png',iz)
+    # levha dikişi boyunca kalkan boya: kümeler hâlinde, her yerde değil
+    dik2=np.minimum(dx,dy);kum=ss(.2,1.2,orta*.75+.45*buyuk);dkk=np.exp(-dik2/4.5)*ss(.40,.68,ince*.75+orta*.4)*kum
+    kop=np.maximum(kop,np.maximum(np.clip(kap,0,1),dkk))
     tonu=np.clip(.5+.30*(ton-.5)+.13*buyuk+.05*orta-.30*np.exp(-(np.minimum(dx,dy)/1.1)**2),0,1)
     erime=np.clip(.5+.22*ip2+.20*ip+.10*orta,0,1)
     yaz(P+'Vehicles/Dokular/T_AV_Govde.png',np.dstack([akinti,np.clip(np.maximum(kop,surt),0,1),tonu,erime]))
