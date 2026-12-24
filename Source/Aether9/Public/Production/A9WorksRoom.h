@@ -38,6 +38,10 @@ private:
 	void Use();
 	void BuildFuses(const FVector3f (&Six)[6]);
 	void ShowFuses(float Dt, bool bGrid);
+	void BuildHole(const FVector3f (&Six)[6]);
+	void ShowHole(float Dt);
+	void PlugWith(int32 Item);
+	bool AtHole() const;
 	void Sound(const TCHAR* Path, float Volume, float InPitch, const FVector& Where) const;
 
 	/** Robotlar (A9WorksBots.cpp). */
@@ -67,6 +71,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Air;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Hum;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> BoardHum;
+	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Hiss;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Hole;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Board;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Lamps;
 	TWeakObjectPtr<AActor> Before;
@@ -80,6 +86,7 @@ private:
 	uint32 Drawn = 0;
 	bool bOpen = false, bFixed = false;
 	float Juice = 1.f, Spark = 0.f, Buzz = 0.f;
-	int32 FirstFuse = -1;
+	int32 FirstFuse = -1, HoleSocket = -1, PatchShown = 0;
+	bool bPlugged = false;
 	int32 TestPower = -1;
 };

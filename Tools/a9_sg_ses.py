@@ -4,6 +4,7 @@ from scipy.signal import butter,sosfilt
 from scipy.io import wavfile
 O='Kaynak_Varliklar/08_Ses/Sigorta';os.makedirs(O,exist_ok=True);SR=48000;r=np.random.default_rng(16)
 bp=lambda x,a,b,n=2:sosfilt(butter(n,[a,b],'band',fs=SR,output='sos'),x)
+lp_=lambda x:sosfilt(butter(2,700,'low',fs=SR,output='sos'),x)
 z=lambda s:np.arange(int(s*SR))/SR
 n=lambda t:r.standard_normal(len(t))
 def kay(x,s): k=int(s*SR);y=np.zeros_like(x);y[k:]=x[:len(x)-k];return y
@@ -21,3 +22,7 @@ yaz('SW_SG_Yan',u+kay(p*1.6,.34)+kay(mod(t,((3100,.02,.6),(4700,.01,.4))),.41)+.
 t=z(.5);g=(r.random(len(t))>.9985).astype(float);g=np.convolve(g,np.exp(-np.arange(900)/140),'same');yaz('SW_SG_Ark',bp(n(t),1500,11000)*np.minimum(g,1.5)*np.exp(-t/.09)+.5*np.sin(2*np.pi*100*t)*np.exp(-t/.05)+.5*bp(n(t),3000,9000)*np.exp(-t/.02),-4)
 # uğultu: 50 Hz şebekenin 100 Hz manyetik sesi; 2 sn, kesintisiz döner
 t=z(2.);x=sum(a*np.sin(2*np.pi*f*t+p) for f,a,p in((100,1,0),(200,.55,1),(300,.40,2),(400,.18,.4),(600,.14,1.7),(900,.07,.2),(1300,.03,2.2)))*(1+.10*np.sin(2*np.pi*.5*t)+.05*np.sin(2*np.pi*3*t));yaz('SW_SG_Ugultu',x,-10,0)
+# kaçak: boğulmuş akışın geniş bantlı tıslaması; 3 sn, uçları kaynaştırılmış döngü
+t=z(3.4);x=bp(n(t),1800,8500)+.5*bp(n(t),5200,6400)*(1+.3*np.sin(2*np.pi*7*t))+.25*bp(n(t),300,1200);k=int(.4*SR);a=np.linspace(0,1,k);y=x[:-k].copy();y[:k]=y[:k]*np.sqrt(a)+x[-k:]*np.sqrt(1-a);yaz('SW_SG_Kacak',y,-9,0)
+# emme: eşya deliğe yapışır
+t=z(.6);yaz('SW_SG_Emme',bp(n(t),900,6000)*np.exp(-((t-.05)/.05)**2)+kay(1.6*mod(t,((150,.05,1.),(290,.03,.6)))+.5*lp_(n(t))*np.exp(-t/.03),.10)+.25*kay(bp(n(t),3000,8000)*np.exp(-t/.2),.12),-5)

@@ -72,5 +72,39 @@
 ]
 ]
 ]
+},
+"SM_A9_SG_Kagit": {
+"ucgen": 792,
+"butce": 1200,
+"yuva": 1,
+"soket": {},
+"kutu": [
+[
+[
+0,
+0,
+0
+],
+[
+1.2,
+15,
+21
+]
+]
+]
+},
+"SM_A9_SG_Delik": {
+"ucgen": 349,
+"butce": 1200,
+"yuva": 1,
+"soket": {},
+"kutu": []
+},
+"SM_A9_SG_Yama": {
+"ucgen": 196,
+"butce": 1200,
+"yuva": 1,
+"soket": {},
+"kutu": []
 }
 }

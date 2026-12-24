@@ -3960,6 +3960,14 @@ A fuse melted: workshop	En sikring er smeltet: værksted
 A fuse melted: water and air	En sikring er smeltet: vand og luft
 A fuse melted: garden and kitchen	En sikring er smeltet: have og køkken
 Smoke behind the fuse board. The wire does not melt, the machines pay for it	Røg bag sikringstavlen. Tråden smelter ikke, det er maskinerne, der betaler
+The pressure falls in the production floor. Something came through the wall	Trykket falder på produktionsdækket. Noget er gået gennem væggen
+The production floor lost its air. The door is shut	Produktionsdækket har mistet sin luft. Døren er lukket
+The crew closed the hole in the production floor from outside	Besætningen lukkede hullet i produktionsdækket udefra
+The air blows the sealant away. Cover the hole first	Luften blæser tætningsmassen væk. Dæk hullet først
+Needs seal rubber or one spare part	Kræver tætningsgummi eller en reservedel
+Sealed	Tættet
+Hold E: Seal the hole	Hold E: Tæt hullet
+Air rushes out here. Cover the hole	Luften strømmer ud her. Dæk hullet
 Resistance machine	Styrkemaskine
 Treadmill	Løbebånd
 Bicycle	Cykel

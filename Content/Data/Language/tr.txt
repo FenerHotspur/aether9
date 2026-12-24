@@ -3960,6 +3960,14 @@ A fuse melted: workshop	Bir sigorta eridi: atölye
 A fuse melted: water and air	Bir sigorta eridi: su ve hava
 A fuse melted: garden and kitchen	Bir sigorta eridi: sera ve mutfak
 Smoke behind the fuse board. The wire does not melt, the machines pay for it	Sigorta panosunun arkasından duman geliyor. Tel erimez, bedelini makineler öder
+The pressure falls in the production floor. Something came through the wall	Üretim katında basınç düşüyor. Duvardan bir şey girdi
+The production floor lost its air. The door is shut	Üretim katının havası boşaldı. Kapı kapandı
+The crew closed the hole in the production floor from outside	Mürettebat üretim katındaki deliği dışarıdan kapattı
+The air blows the sealant away. Cover the hole first	Hava macunu üflüyor. Önce deliği kapat
+Needs seal rubber or one spare part	Conta lastiği ya da bir yedek parça gerekli
+Sealed	Kapatıldı
+Hold E: Seal the hole	E basılı: Deliği kapat
+Air rushes out here. Cover the hole	Hava buradan kaçıyor. Deliği kapat
 Resistance machine	Direnç aleti
 Treadmill	Koşu bandı
 Bicycle	Bisiklet

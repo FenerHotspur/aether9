@@ -53,6 +53,15 @@ struct AETHER9_API FA9FloorRecord
 	UPROPERTY() TArray<uint8> Fuses;
 	/** Telin ısısı: 1'de erir. */
 	UPROPERTY() TArray<float> FuseHeat;
+	/** Duvardaki delik, mm (0 yok); hangi noktada; önünü ne kadar kapattık (0-1) ve o kapak kaç saat dayanır. */
+	UPROPERTY() float HoleMm = 0.f;
+	UPROPERTY() uint8 HoleSpot = 0;
+	UPROPERTY() float Plug = 0.f;
+	UPROPERTY() float PlugHours = 0.f;
+	UPROPERTY() float HoleHours = 0.f;
+	UPROPERTY() float AirKpa = 34.5f;
+	/** Kalıcı yamalar: duvarda kalır. */
+	UPROPERTY() TArray<uint8> Patches;
 };
 
 /** Yuvada ne var. Köprü teli her yükü taşır, hiçbir şeyi korumaz. */
@@ -100,6 +109,18 @@ namespace A9Floor
 	AETHER9_API float Heat(const FA9BaseRecord& B, int32 Circuit);
 	AETHER9_API void Fuses(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& News);
 	AETHER9_API bool FuseTest(FString& Out);
+
+	// ---- hava kaçağı. Oda 365 m3, 34,5 kPa saf oksijen. Boğulmuş akış: P'nin saatte azalan payı = 0,8 A 0,685 kök(RT) / V.
+	constexpr float RoomM3 = 365.f, RoomKpa = 34.5f, OutKpa = 16.f, RoomKg = 18.f;
+	constexpr int32 HoleSpots = 6;
+	/** Delikten geçen hacim, m3/s (kapak hesaba katılır). */
+	AETHER9_API float LeakFlow(const FA9BaseRecord& B);
+	/** Deliğe Cm uzaktaki kağıda etkiyen ivme, cm/s2. */
+	AETHER9_API float LeakPull(const FA9BaseRecord& B, float Cm);
+	AETHER9_API bool Puncture(FA9BaseRecord& B, float Mm);
+	AETHER9_API bool Patch(FA9BaseRecord& B, FString& Why);
+	AETHER9_API void Air(FA9BaseRecord& B, float Hours, TArray<FString>& News);
+	AETHER9_API bool AirTest(FString& Out);
 }
 
 namespace A9Prod

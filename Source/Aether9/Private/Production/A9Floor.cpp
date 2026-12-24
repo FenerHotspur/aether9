@@ -179,6 +179,7 @@ void A9Floor::Tick(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& 
 {
 	if (!B.Floor.bOpen || Hours <= 0.f) { return; }
 	Fuses(B, Hours, bPower, News);
+	Air(B, Hours, News);
 	const bool bGarden = bPower && Live(B, 3);
 	FShared Tanks(B);
 	TArray<FA9StockItem>& S = B.Floor.Stock;
@@ -356,6 +357,90 @@ bool A9Floor::FuseTest(FString& Out)
 	const bool bOld = Live(Old, 0) && Live(Old, 3);
 	Out = FString::Printf(TEXT("tek makine %.0f sa dayanır, iki %.1f sa, üç %.2f sa; yalnız o devre %d, yer değişir %d, tel makineyi yer %d (%.0f %%), eski kayıt %d"), T1, T2, T3, bAlone, bSwap, bWire, M ? M->Condition : -1.f, bOld);
 	return T1 >= 47.9f && T2 > 1.f && T2 < 12.f && T3 < 0.6f && bAlone && bSwap && bWire && bOld;
+}
+
+// ---------------------------------------------------------------- hava kaçağı
+float A9Floor::LeakFlow(const FA9BaseRecord& B)
+{
+	const float R = B.Floor.HoleMm * 0.0005f;
+	return 0.8f * UE_PI * R * R * 0.685f * FMath::Sqrt(259.8f * 293.f) * (1.f - FMath::Clamp(B.Floor.Plug, 0.f, 1.f));
+}
+
+float A9Floor::LeakPull(const FA9BaseRecord& B, float Cm)
+{
+	// Yarım küreden toplanan akış; 5 g, 300 cm2 kağıt, sürükleme katsayısı 1,2.
+	const float R = FMath::Max(Cm, 3.f) * 0.01f, V = LeakFlow(B) / (2.f * UE_PI * R * R), Rho = B.Floor.AirKpa * 1000.f / (259.8f * 293.f);
+	return 0.5f * Rho * V * V * 0.03f * 1.2f / 0.005f * 100.f;
+}
+
+bool A9Floor::Puncture(FA9BaseRecord& B, float Mm)
+{
+	FA9FloorRecord& F = B.Floor;
+	if (!F.bOpen || F.HoleMm > 0.f || F.Patches.Num() >= HoleSpots) { return false; }
+	F.HoleMm = Mm; F.Plug = 0.f; F.PlugHours = 0.f; F.HoleHours = 0.f;
+	F.HoleSpot = static_cast<uint8>((F.Patches.Num() * 5 + 2) % HoleSpots);
+	return true;
+}
+
+bool A9Floor::Patch(FA9BaseRecord& B, FString& Why)
+{
+	FA9FloorRecord& F = B.Floor;
+	if (F.HoleMm <= 0.f) { Why = TEXT("Nothing to repair"); return false; }
+	if (F.Plug < 0.5f) { Why = TEXT("The air blows the sealant away. Cover the hole first"); return false; }
+	if (A9Prod::Have(F.Stock, TEXT("SealRubber")) >= 0.5f) { A9Prod::Add(F.Stock, TEXT("SealRubber"), -0.5f); }
+	else if (B.Parts >= 1.f) { B.Parts -= 1.f; }
+	else { Why = TEXT("Needs seal rubber or one spare part"); return false; }
+	F.Patches.AddUnique(F.HoleSpot);
+	F.HoleMm = F.Plug = F.PlugHours = 0.f;
+	Why.Reset();
+	return true;
+}
+
+void A9Floor::Air(FA9BaseRecord& B, float Hours, TArray<FString>& News)
+{
+	FA9FloorRecord& F = B.Floor;
+	if (F.HoleMm > 0.f)
+	{
+		if (F.PlugHours > 0.f && (F.PlugHours -= Hours) <= 0.f) { F.Plug = 0.f; F.PlugHours = 0.f; }
+		const float Was = F.AirKpa;
+		if (F.HoleHours == 0.f) { News.Add(TEXT("The pressure falls in the production floor. Something came through the wall")); }
+		F.AirKpa *= FMath::Exp(-LeakFlow(B) / RoomM3 * 3600.f * Hours);
+		if (Was >= OutKpa && F.AirKpa < OutKpa) { News.Add(TEXT("The production floor lost its air. The door is shut")); }
+		// Oyuncu gelmezse mürettebat dört saat sonra dışarıdan yamalar.
+		F.HoleHours += Hours;
+		if (F.HoleHours > 4.f && A9Base::People(B) > 0 && B.Parts >= 1.f) { B.Parts -= 1.f; F.Patches.AddUnique(F.HoleSpot); F.HoleMm = F.Plug = 0.f; News.Add(TEXT("The crew closed the hole in the production floor from outside")); }
+	}
+	else if (F.AirKpa < RoomKpa)
+	{
+		const float Up = FMath::Min(RoomKpa - F.AirKpa, 40.f * Hours), Kg = Up / RoomKpa * RoomKg;
+		if (B.Oxygen > Kg + 5.f) { B.Oxygen -= Kg; F.AirKpa += Up; }
+	}
+}
+
+bool A9Floor::AirTest(FString& Out)
+{
+	FA9BaseRecord B;
+	B.Oxygen = 100.f; B.Parts = 2.f;
+	Open(B);
+	TArray<FString> N;
+	FString Why;
+	const bool bHole = Puncture(B, 30.f) && !Puncture(B, 30.f);
+	const float Far = LeakPull(B, 40.f), Close = LeakPull(B, 10.f);
+	float T = 0.f;
+	while (B.Floor.AirKpa > OutKpa && T < 5.f) { Air(B, 0.01f, N); T += 0.01f; }
+	const bool bShut = N.Num() == 1, bBlown = !Patch(B, Why);                          // önü açıkken macun tutmaz
+	B.Floor.Plug = 0.8f; B.Floor.PlugHours = 0.05f;
+	const float P0 = B.Floor.AirKpa;
+	Air(B, 0.02f, N);
+	const float Slow = P0 - B.Floor.AirKpa;
+	Air(B, 0.04f, N);
+	const bool bTears = B.Floor.Plug == 0.f;                                             // kağıt bir süre dayanır
+	B.Floor.Plug = 0.95f;
+	const bool bFixed = Patch(B, Why) && B.Floor.HoleMm == 0.f && B.Floor.Patches.Num() == 1;
+	for (int32 i = 0; i < 100; ++i) { Air(B, 0.01f, N); }
+	const bool bBack = B.Floor.AirKpa > RoomKpa - 0.1f && B.Oxygen < 95.f;
+	Out = FString::Printf(TEXT("30 mm delik: kapı %.0f dk sonra kapanır; kağıda ivme 40 cm'de %.1f, 10 cm'de %.0f cm/s2; açıkken macun tutmaz %d, kağıt yırtılır %d (%.2f kPa), yama %d, hava döner %d"), T * 60.f, Far, Close, bBlown, bTears, Slow, bFixed, bBack);
+	return bHole && T > 0.3f && T < 2.f && Close > 162.f && Far < 20.f && bShut && bBlown && Slow < 0.6f && bTears && bFixed && bBack;
 }
 
 bool A9Floor::RobotsTest(FString& Out)

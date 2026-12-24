@@ -72,6 +72,7 @@ AA9WorksRoom* AA9WorksRoom::Open(UWorld* World)
 	APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
 	if (!PC) { return nullptr; }
 	auto Mesh = [](const TCHAR* Path) { return LoadObject<UStaticMesh>(nullptr, Path, nullptr, LOAD_NoWarn | LOAD_Quiet); };
+	if (Rec().Floor.bOpen && Rec().Floor.AirKpa < A9Floor::OutKpa) { UE_LOG(LogA9Floor, Display, TEXT("[A9] ATOLYE kapısı kapalı: %.1f kPa"), Rec().Floor.AirKpa); return nullptr; }
 	if (!Mesh(TEXT("/Game/Aether9/Production/Room/SM_A9_WR_Kabuk.SM_A9_WR_Kabuk"))) { UE_LOG(LogA9Floor, Warning, TEXT("[A9] ATOLYE modelleri yok")); return nullptr; }
 	AA9WorksRoom* G = World->SpawnActor<AA9WorksRoom>(FVector(0.0, 60000.0, -900000.0), FRotator::ZeroRotator);
 	if (!G) { return nullptr; }
@@ -155,6 +156,8 @@ AA9WorksRoom* AA9WorksRoom::Open(UWorld* World)
 	G->Hum->SetPitchMultiplier(0.55f);
 	G->BoardHum = Loop(TEXT("/Game/Aether9/Moonbase/Audio/SW_SG_Ugultu.SW_SG_Ugultu"), true);
 	G->BoardHum->SetRelativeLocation(FVector(132.0, -276.0, 150.0));
+	G->Hiss = Loop(TEXT("/Game/Aether9/Moonbase/Audio/SW_SG_Kacak.SW_SG_Kacak"), true);
+	G->Hiss->AttenuationOverrides.FalloffDistance = 1300.f;
 
 	G->Eye = World->SpawnActor<ACameraActor>();
 	UCameraComponent* C = G->Eye->GetCameraComponent();
@@ -222,6 +225,7 @@ void AA9WorksRoom::BuildFuses(const FVector3f (&Six)[6])
 	}
 	for (int32 k = 0; k < 2; ++k) { const int32 I = Touch->Put(FuseMesh[1], FVector(118.0 + k * 7.0, -243.0 - k * 3.0, 88.9), FRotator(90.0, 20.0 + k * 34.0, 0.0)); Touch->Light(I, Six); Touch->SetMark(I, static_cast<uint8>(EA9Fuse::Good), nullptr); }
 	{ const int32 I = Touch->Put(FuseMesh[3], FVector(40.0, -222.0, 89.2), FRotator(90.0, 60.0, 0.0)); Touch->Light(I, Six); Touch->SetMark(I, static_cast<uint8>(EA9Fuse::Wire), nullptr); }
+	BuildHole(Six);
 	Touch->Recall();
 	FA9BaseRecord& B = Rec();
 	for (int32 i = FirstFuse; i < FirstFuse + A9Floor::Circuits + 3; ++i) { if (Touch->Mark(i) == static_cast<uint8>(EA9Fuse::Blown)) { Touch->SetMark(i, Touch->Mark(i), FuseMesh[2]); } }
@@ -235,12 +239,108 @@ void AA9WorksRoom::BuildFuses(const FVector3f (&Six)[6])
 	Touch->OnSocket = [this](int32 S, int32 I)
 	{
 		FA9BaseRecord& R = Rec();
+		if (S == HoleSocket) { PlugWith(I); return; }
 		const bool bWas = A9Floor::Live(R, S);
 		const float Load = bWas ? A9Floor::Load(R, S) : 0.f;
 		A9Floor::SetFuse(R, S, I < 0 ? EA9Fuse::Empty : static_cast<EA9Fuse>(Touch->Mark(I)));
 		// Yük altında çekilen sigorta kıvılcım atar.
 		if (I < 0 && Load > 0.3f) { Sound(TEXT("/Game/Aether9/Moonbase/Audio/SW_SG_Ark"), FMath::Clamp(0.25f + Load * 0.12f, 0.25f, 0.8f), 1.f, BoardAt); Spark = 0.12f; }
 	};
+}
+
+// ---------------------------------------------------------------- duvardaki delik
+namespace
+{
+	// Makinelerin üstünde, gözün ilk bakmadığı yerler: kulak ve kağıt bulur.
+	const FVector HoleAt[A9Floor::HoleSpots] = { FVector(-150, 284, 222), FVector(470, -284, 228), FVector(700, 284, 226), FVector(860, -284, 226), FVector(1290, -284, 232), FVector(1480, 284, 230) };
+	/** Eşyanın 30 mm deliği kapatma payı ve dayandığı saat. */
+	FVector2f Cover(const FString& N)
+	{
+		if (N.Contains(TEXT("Kagit"))) { return FVector2f(0.80f, 0.030f); }                          // bir buçuk dakikada yırtılır
+		if (N.Contains(TEXT("Fincan"))) { return FVector2f(0.93f, 2.0f); }                            // düz ağız, basınç bastırır
+		if (N.Contains(TEXT("Kartus")) || N.Contains(TEXT("Dozimetre"))) { return FVector2f(0.72f, 1.0f); }
+		if (N.Contains(TEXT("Telsiz"))) { return FVector2f(0.60f, 1.0f); }
+		if (N.Contains(TEXT("Sigorta"))) { return FVector2f(0.35f, 0.5f); }                           // yuvarlak gövde boşluk bırakır
+		return FVector2f(0.1f, 0.2f);
+	}
+}
+
+void AA9WorksRoom::BuildHole(const FVector3f (&Six)[6])
+{
+	for (int32 k = 0; k < 2; ++k)
+	{
+		const int32 I = Touch->Put(TEXT("/Game/Aether9/Production/Meshes/SM_A9_SG_Kagit.SM_A9_SG_Kagit"), k ? FVector(-178, -214, 90.4) : FVector(-24, -220, 88.4), FRotator(90.0, k ? 24.0 : -14.0, 0.0));
+		Touch->Light(I, Six);
+	}
+	HoleSocket = Touch->Socket(HoleAt[0], FRotator::ZeroRotator, TEXT(""));
+	Touch->Shut(HoleSocket, true);
+	Touch->Wind = [this](int32 Item, const FVector& Where)
+	{
+		const FA9BaseRecord& B = Rec();
+		if (B.Floor.HoleMm <= 0.f || !Touch->Name(Item).Contains(TEXT("Kagit"))) { return FVector::ZeroVector; }
+		const FVector To = GetActorLocation() + HoleAt[B.Floor.HoleSpot % A9Floor::HoleSpots] - Where;
+		return To.GetSafeNormal() * FMath::Min(A9Floor::LeakPull(B, static_cast<float>(To.Size())), 900.f);
+	};
+}
+
+void AA9WorksRoom::PlugWith(int32 Item)
+{
+	FA9FloorRecord& F = Rec().Floor;
+	const FVector2f C = Item >= 0 ? Cover(Touch->Name(Item)) : FVector2f(0.f, 0.f);
+	F.Plug = C.X; F.PlugHours = C.Y;
+	if (Item >= 0) { Sound(TEXT("/Game/Aether9/Moonbase/Audio/SW_SG_Emme"), 0.8f, 1.f, HoleAt[F.HoleSpot % A9Floor::HoleSpots]); }
+}
+
+bool AA9WorksRoom::AtHole() const
+{
+	const FA9FloorRecord& F = Rec().Floor;
+	if (F.HoleMm <= 0.f || !Eye) { return false; }
+	const FVector To = GetActorLocation() + HoleAt[F.HoleSpot % A9Floor::HoleSpots] - Eye->GetActorLocation();
+	return To.Size() < 215.0 && FVector::DotProduct(To.GetSafeNormal(), Eye->GetActorForwardVector()) > 0.93;
+}
+
+void AA9WorksRoom::ShowHole(float Dt)
+{
+	if (HoleSocket < 0) { return; }
+	FA9FloorRecord& F = Rec().Floor;
+	auto Put = [&](const TCHAR* N, int32 Spot) -> UStaticMeshComponent*
+	{
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Production/Meshes/%s.%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!M) { return nullptr; }
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+		C->SetStaticMesh(M);
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->SetCastShadow(false);
+		C->SetLightingChannels(false, true, false);
+		C->SetupAttachment(Root);
+		C->SetRelativeLocationAndRotation(HoleAt[Spot], FRotator(0.0, HoleAt[Spot].Y < 0 ? 90.0 : -90.0, 0.0));
+		for (int32 k = 0; k < 6; ++k) { C->SetCustomPrimitiveDataVector3(k * 3, FVector(0.16)); }
+		C->SetCustomPrimitiveDataFloat(18, 1.f);
+		C->RegisterComponent();
+		return C;
+	};
+	for (; PatchShown < F.Patches.Num(); ++PatchShown) { Put(TEXT("SM_A9_SG_Yama"), F.Patches[PatchShown] % A9Floor::HoleSpots); }
+	const bool bHole = F.HoleMm > 0.f;
+	if (bHole && !Hole)
+	{
+		const FVector At0 = HoleAt[F.HoleSpot % A9Floor::HoleSpots];
+		Hole = Put(TEXT("SM_A9_SG_Delik"), F.HoleSpot % A9Floor::HoleSpots);
+		Touch->MoveSocket(HoleSocket, At0 + FVector(0, At0.Y < 0 ? 2.5 : -2.5, 0), FRotator(0.0, At0.Y < 0 ? 90.0 : -90.0, 0.0));
+		Touch->Shut(HoleSocket, false);
+		if (const int32 I = Touch->InSocket(HoleSocket); I >= 0) { Touch->Seat(I, HoleSocket); }
+		if (Hiss) { Hiss->SetRelativeLocation(At0); }
+	}
+	else if (!bHole && Hole) { Hole->DestroyComponent(); Hole = nullptr; Touch->Shut(HoleSocket, true); Touch->Drop(HoleSocket); }
+	if (bHole && F.Plug <= 0.f && Touch->InSocket(HoleSocket) >= 0 && F.HoleHours > 0.f && bPlugged) { Touch->Drop(HoleSocket); Sound(TEXT("/Game/Aether9/Moonbase/Audio/SW_DK_Kagit_1"), 0.9f, 0.8f, HoleAt[F.HoleSpot % A9Floor::HoleSpots]); }     // kapak dayanamadı
+	bPlugged = F.Plug > 0.f;
+	if (Hiss)
+	{
+		// Tıslama akışla orantılı; kapak onu boğar.
+		const float Loud = bHole ? FMath::Clamp(A9Floor::LeakFlow(Rec()) / 0.107f, 0.f, 1.2f) * FMath::Clamp(F.AirKpa / A9Floor::RoomKpa, 0.2f, 1.f) : 0.f;
+		if (Loud > 0.01f) { if (!Hiss->IsPlaying()) { Hiss->Play(); } Hiss->SetVolumeMultiplier(0.10f + 0.75f * Loud); Hiss->SetPitchMultiplier(1.f + 0.25f * F.Plug); }
+		else if (Hiss->IsPlaying()) { Hiss->Stop(); }
+	}
+	if (F.AirKpa < A9Floor::OutKpa && !bFixed) { Leave(); }
 }
 
 void AA9WorksRoom::ShowFuses(float Dt, bool bGrid)
@@ -400,7 +500,19 @@ void AA9WorksRoom::Keys(float Dt)
 	const bool bHold = Held({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom });
 	const FA9MachineSave* M = Near >= 0 && Bed < 0 ? A9Floor::Find(Rec(), Things[Near].Machine) : nullptr;
 	const bool bBroken = M && M->State == static_cast<uint8>(EA9MachineState::Faulted);
-	if (bBroken)
+	if (AtHole())
+	{
+		// Macun yalnız akım kesilince tutar: önce kapat, sonra yapıştır.
+		if (bHold && Rec().Floor.Plug >= 0.5f)
+		{
+			const float Was = Work;
+			Work += Dt;
+			if (FMath::FloorToInt32(Was * 1.3f) != FMath::FloorToInt32(Work * 1.3f)) { Sound(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Ornek"), 0.35f, FMath::FRandRange(0.7f, 0.9f), At); }
+			if (Work >= RepairSeconds) { Work = 0.f; FString Why; Said = A9Floor::Patch(Rec(), Why) ? FString(TEXT("Sealed")) : Why; SaidFor = 3.f; }
+		}
+		else if (Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { FString Why; A9Floor::Patch(Rec(), Why); Said = Why; SaidFor = 3.f; }
+	}
+	else if (bBroken)
 	{
 		// Tamir bir tuş değil bir iştir: basılı tutulur, sesi duyulur, bırakılırsa geri kalmaz.
 		if (bHold)
@@ -526,6 +638,8 @@ void AA9WorksRoom::Show(float Dt)
 	}
 	Plants();
 	ShowFuses(Dt, bPower);
+	ShowHole(Dt);
+	if (!bOpen) { return; }
 	TickBots(Dt, bPower && A9Floor::Live(B, 3));
 }
 
@@ -536,6 +650,7 @@ void AA9WorksRoom::Words()
 	const int32 Era = A9Tech::Era(B);
 	Note->Strip.Reset();
 	if (SaidFor > 0.f && !Said.IsEmpty()) { Note->Strip = { Said }; }
+	else if (AtHole()) { Note->Strip = { FString::Printf(TEXT("%.0f kPa"), B.Floor.AirKpa), Work > 0.f ? FString::Printf(TEXT("%.0f %%"), Work / RepairSeconds * 100.f) : FString(B.Floor.Plug >= 0.5f ? TEXT("Hold E: Seal the hole") : TEXT("Air rushes out here. Cover the hole")) }; }
 	else if (Bed >= 0 && B.Floor.Beds.IsValidIndex(Bed))
 	{
 		const FA9BedSave& X = B.Floor.Beds[Bed];
@@ -612,7 +727,10 @@ FString AA9WorksRoom::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("boz") && Args.Num() > 1) { if (FA9MachineSave* M = A9Floor::Find(B, FName(*Args[1]))) { M->Condition = 15.f; M->State = static_cast<uint8>(EA9MachineState::Faulted); } }
 	else if (A == TEXT("tamir") && Args.Num() > 1) { A9Floor::Repair(B, FName(*Args[1]), Why); }
 	else if (A == TEXT("al") && Touch) { Touch->Grab(Eye); }
+	else if (A == TEXT("el") && Touch) { if (Eye) { Eye->SetActorLocationAndRotation(GetActorLocation() + At, FRotator(Pitch, Yaw, 0.f)); } Touch->Hand(FCString::Atoi(Args.IsValidIndex(1) ? *Args[1] : TEXT("0")), Eye); }
 	else if (A == TEXT("robot")) { return BotState(); }
+	else if (A == TEXT("delik")) { A9Floor::Puncture(B, F(1) > 1.f ? F(1) : 30.f); return FString::Printf(TEXT("delik %.0f mm nokta %d kapak %.2f (%.3f sa) hava %.2f kPa yama %d | %s"), B.Floor.HoleMm, B.Floor.HoleSpot, B.Floor.Plug, B.Floor.PlugHours, B.Floor.AirKpa, B.Floor.Patches.Num(), Touch ? *Touch->State() : TEXT("")); }
+	else if (A == TEXT("yama")) { A9Floor::Patch(B, Why); }
 	else if (A == TEXT("sigorta"))      // sigorta [tak <eşya> <göz> | cek <göz> | isit <göz> <saat>]
 	{
 		if (Args.Num() > 3 && Args[1] == TEXT("tak")) { const int32 I = FirstFuse + FCString::Atoi(*Args[2]), S = FCString::Atoi(*Args[3]); if (Touch->InSocket(S) < 0) { Touch->Seat(I, S); if (Touch->OnSocket) { Touch->OnSocket(S, I); } } }

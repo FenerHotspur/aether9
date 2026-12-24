@@ -609,10 +609,10 @@ namespace
 							TEXT("Aether9/Station/Meshes/SM_IS_Ibre"), TEXT("Aether9/Station/Meshes/SM_IS_Kol"), TEXT("Aether9/Station/Meshes/SM_IS_Lamba1") };
 						for (const TCHAR* One : Assets) { ++V19All; const FString OnePath = FString::Printf(TEXT("/Game/%s.%s"), One, *FPaths::GetBaseFilename(One)); if (LoadObject<UObject>(nullptr, *OnePath, nullptr, LOAD_NoWarn | LOAD_Quiet)) { ++V19Got; } else { V19Missing += FPaths::GetBaseFilename(One) + TEXT(" "); } }
 						X.Check(TEXT("v19 varliklari pakette"), V19Got == V19All, FString::Printf(TEXT("%d / %d %s"), V19Got, V19All, *V19Missing));
-						bool bLetters = A9Letters::All().Num() == 11;
+						bool bLetters = A9Letters::All().Num() == 12;
 						int32 Longest = 0;
 						for (const FA9Letter& Post : A9Letters::All()) { const int32 Len = FString(Post.Body).Len(); Longest = FMath::Max(Longest, Len); bLetters = bLetters && Len > 200 && Len < 900 && Post.Arrived != nullptr; }
-						X.Check(TEXT("mektuplar: on bir tane, tek sayfaya sigar"), bLetters, FString::Printf(TEXT("%d mektup, en uzun %d harf"), A9Letters::All().Num(), Longest));
+						X.Check(TEXT("mektuplar: on iki tane, tek sayfaya sigar"), bLetters, FString::Printf(TEXT("%d mektup, en uzun %d harf"), A9Letters::All().Num(), Longest));
 					}
 					FString SignText; const bool bSign = A9Semiotic::SelfTest(SignText);
 					X.Check(TEXT("isaret dili: renk, sekil ve ses tek anlamli"), bSign, SignText);
@@ -626,6 +626,8 @@ namespace
 					X.Check(TEXT("atolye robotlari: tasir, uyarir, bozulur, onarilir, elektriksiz durur"), bBots, CrewText2);
 					FString FuseText; const bool bFuse = A9Floor::FuseTest(FuseText);
 					X.Check(TEXT("sigorta: asiri yukte erir, yer degisir, tel makineyi yer"), bFuse, FuseText);
+					FString AirText; const bool bAir = A9Floor::AirTest(AirText);
+					X.Check(TEXT("hava kacagi: akis, kagit, yama, geri dolum"), bAir, AirText);
 					FString RiseText; const bool bRise = A9Ascent::SelfTest(RiseText);
 					X.Check(TEXT("Mars kalkis araci: ucus ITV-01'e yeter, eksik oksijenle yetmez, hazir olmadan inilmez"), bRise, RiseText);
 					FString TouchText; const bool bTouch = UA9Touch::SelfTest(TouchText);

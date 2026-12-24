@@ -14,6 +14,7 @@
 #include "Living/A9MeteorSubsystem.h"
 #include "Moonbase/A9BaseSite.h"
 #include "Operations/A9Operations.h"
+#include "Production/A9Production.h"
 #include "Player/A9Fall.h"
 #include "Player/A9VisorDust.h"
 #include "Sound/SoundBase.h"
@@ -224,6 +225,12 @@ void UAetherEventDirectorSubsystem::Finish(bool bSolved)
 		Who->EventPrompt.Reset();
 		Who->CoolingLoad = 1.f;
 		if (AA9LunarRover* R = Who->GetRover()) { R->PowerLimit = 1.f; }
+	}
+	// Yağmur geçti: bir tanesi üretim katının duvarını deldi. Ses ve kağıt bulur.
+	if (Live->Category == EAetherEventCategory::Meteor)
+	{
+		FA9BaseRecord& B = A9LunarMemory::Get().Base;
+		if (A9Base::Powered(B, EA9Building::Storage) && A9Floor::Puncture(B, 30.f)) { UE_LOG(LogA9Event, Display, TEXT("[A9] OLAY zinciri: üretim katı delindi")); }
 	}
 	Pace.End(*Live);
 	Live = nullptr;

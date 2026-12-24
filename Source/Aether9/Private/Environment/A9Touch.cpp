@@ -28,6 +28,7 @@ namespace
 		{ TEXT("SM_AL_Tup"), 2.f, TEXT("DK_Sac"), nullptr },
 		{ TEXT("SM_A9_WS_HandTools_Kit"), 4.f, TEXT("DK_Sac"), TEXT("Pil") },
 		{ TEXT("SM_A9_SG_Sigorta"), 0.12f, TEXT("LN_Seramik"), nullptr },
+		{ TEXT("SM_A9_SG_Kagit"), 0.02f, TEXT("DK_Kagit"), TEXT("Kagit") },
 		{ TEXT("SM_A9_SG_Tel"), 0.02f, TEXT("DK_Pil"), nullptr } };
 }
 
@@ -171,7 +172,22 @@ void UA9Touch::Work(float Dt, const ACameraActor* Eye)
 			if (FVector::Dist(To, S.At) < 0.4) { const int32 At = I.Socket; Seat(i, At); Voice(TEXT("DK_Sigorta"), I.C->GetComponentLocation(), 0.8f, 0.95f); if (OnSocket) { OnSocket(At, i); } }
 			continue;
 		}
-		if (!I.C->IsSimulatingPhysics()) { continue; }
+		const FVector Draught = Wind && I.Socket == INDEX_NONE ? Wind(i, I.C->GetComponentLocation()) : FVector::ZeroVector;
+		if (!I.C->IsSimulatingPhysics()) { if (Draught.Size() > Gravity * 1.2 && Gravity > 1.f) { Wake(I); I.bMoved = true; } else { continue; } }
+		if (i != Held && Draught.SizeSquared() > 25.0)
+		{
+			I.Still = 0.f;
+			I.C->WakeRigidBody();
+			I.C->AddForce(Draught, NAME_None, true);
+			// Deliğe varan eşyayı basınç farkı yerine çeker.
+			if (const int32 S = Draught.Size() > Gravity * 1.5 ? FreeSocket(I, nullptr) : INDEX_NONE; S != INDEX_NONE)
+			{
+				I.C->SetSimulatePhysics(false);
+				I.C->AttachToComponent(this, FAttachmentTransformRules::KeepWorldTransform);
+				I.Socket = S; I.bSliding = true;
+				continue;
+			}
+		}
 		const FVector V = I.C->GetPhysicsLinearVelocity();
 		I.Accel = FMath::VInterpTo(I.Accel, ((V - I.LastV) / Step).GetClampedToMaxSize(6000.0), Dt, 22.f);
 		I.LastV = V;
@@ -184,7 +200,10 @@ void UA9Touch::Work(float Dt, const ACameraActor* Eye)
 			const FVector Off = (To - I.C->GetComponentLocation()).GetClampedToMaxSize(60.0);
 			I.C->SetPhysicsLinearVelocity(((V + (Off * W * W + HandV * 2.0 * W) * Step) / Den).GetClampedToMaxSize(420.0));
 			const FVector Lean = FVector::CrossProduct(FVector::UpVector, I.Accel) * (0.00045 * FMath::Min(1.f + I.Kind->Kg * 0.15f, 2.5f));
-			FQuat Turn = FQuat::MakeFromRotationVector(Lean.GetClampedToMaxSize(0.45)) * FRotator(0.0, Eye->GetActorRotation().Yaw, 0.0).Quaternion() * HeldTurn * I.C->GetComponentQuat().Inverse();
+			// Akımdaki kağıt: üstten tutulur, altı akıma gider ve çırpınır.
+			const double Pull = FMath::Atan(Draught.Size() / FMath::Max(Gravity, 20.f));
+			const FVector Sway = Draught.IsNearlyZero(1.0) ? FVector::ZeroVector : FVector::CrossProduct(Draught.GetSafeNormal(), FVector::UpVector) * (Pull * (1.0 + 0.35 * FMath::Sin(GetWorld()->GetTimeSeconds() * 31.0)));
+			FQuat Turn = FQuat::MakeFromRotationVector(Lean.GetClampedToMaxSize(0.45) + Sway.GetClampedToMaxSize(1.2)) * FRotator(0.0, Eye->GetActorRotation().Yaw, 0.0).Quaternion() * HeldTurn * I.C->GetComponentQuat().Inverse();
 			Turn.EnforceShortestArcWith(FQuat::Identity);
 			I.C->SetPhysicsAngularVelocityInRadians((Turn.ToRotationVector() * W * 0.7).GetClampedToMaxSize(9.0));
 			if (I.Kind->Shake && I.Shake <= 0.f && I.Accel.Size() > 900.0)
@@ -230,7 +249,7 @@ int32 UA9Touch::FreeSocket(const FItem& I, const ACameraActor* Eye) const
 	double Near2 = 15.0;
 	for (int32 s = 0; s < Sockets.Num(); ++s)
 	{
-		if (!FString(I.Kind->Mesh).StartsWith(Sockets[s].Kind) || InSocket(s) != INDEX_NONE) { continue; }
+		if (Sockets[s].bShut || (!Sockets[s].Kind.IsEmpty() && !FString(I.Kind->Mesh).StartsWith(Sockets[s].Kind)) || InSocket(s) != INDEX_NONE) { continue; }
 		const FVector At = GetComponentTransform().TransformPosition(Sockets[s].At);
 		double D = FVector::Dist(At, I.C->GetComponentLocation());
 		if (Eye && FVector::Dist(At, Eye->GetActorLocation()) < Reach) { D = FMath::Min(D, FMath::PointDistToLine(At, Eye->GetActorForwardVector(), Eye->GetActorLocation()) * 1.6); }
@@ -246,6 +265,27 @@ void UA9Touch::Seat(int32 Item, int32 S)
 	if (I.C->IsSimulatingPhysics()) { I.C->SetSimulatePhysics(false); I.C->AttachToComponent(this, FAttachmentTransformRules::KeepWorldTransform); }
 	I.C->SetRelativeLocationAndRotation(Sockets[S].At, Sockets[S].Turn);
 	I.Socket = S; I.bSliding = false; I.bMoved = true;
+}
+
+void UA9Touch::Hand(int32 Item, const ACameraActor* Eye)
+{
+	if (!Items.IsValidIndex(Item) || !Eye) { return; }
+	Held = INDEX_NONE;
+	const int32 Was = Items[Item].Socket;
+	Items[Item].Socket = INDEX_NONE; Items[Item].bSliding = false; Items[Item].bMoved = true;
+	Items[Item].C->SetWorldLocationAndRotation(Eye->GetActorLocation() + Eye->GetActorForwardVector() * 60.0, FRotator(0.0, Eye->GetActorRotation().Yaw + 180.0, 0.0), false, nullptr, ETeleportType::TeleportPhysics);
+	if (Was != INDEX_NONE && OnSocket) { OnSocket(Was, INDEX_NONE); }
+	Wake(Items[Item]);
+	Held = Item; HoldAt = 62.f; HandAt = Items[Item].C->GetComponentLocation(); HandV = FVector::ZeroVector;
+	HeldTurn = FRotator(0.0, 180.0, 0.0).Quaternion();
+}
+
+void UA9Touch::Drop(int32 Which)
+{
+	const int32 i = InSocket(Which);
+	if (i == INDEX_NONE) { return; }
+	Items[i].Socket = INDEX_NONE; Items[i].bSliding = false;
+	Wake(Items[i]);
 }
 
 void UA9Touch::SetMark(int32 Item, uint8 NewMark, const TCHAR* Mesh)

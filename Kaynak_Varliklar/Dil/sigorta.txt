@@ -3,3 +3,11 @@ A fuse melted: workshop|En sikring er smeltet: værksted|Bir sigorta eridi: atö
 A fuse melted: water and air|En sikring er smeltet: vand og luft|Bir sigorta eridi: su ve hava
 A fuse melted: garden and kitchen|En sikring er smeltet: have og køkken|Bir sigorta eridi: sera ve mutfak
 Smoke behind the fuse board. The wire does not melt, the machines pay for it|Røg bag sikringstavlen. Tråden smelter ikke, det er maskinerne, der betaler|Sigorta panosunun arkasından duman geliyor. Tel erimez, bedelini makineler öder
+The pressure falls in the production floor. Something came through the wall|Trykket falder på produktionsdækket. Noget er gået gennem væggen|Üretim katında basınç düşüyor. Duvardan bir şey girdi
+The production floor lost its air. The door is shut|Produktionsdækket har mistet sin luft. Døren er lukket|Üretim katının havası boşaldı. Kapı kapandı
+The crew closed the hole in the production floor from outside|Besætningen lukkede hullet i produktionsdækket udefra|Mürettebat üretim katındaki deliği dışarıdan kapattı
+The air blows the sealant away. Cover the hole first|Luften blæser tætningsmassen væk. Dæk hullet først|Hava macunu üflüyor. Önce deliği kapat
+Needs seal rubber or one spare part|Kræver tætningsgummi eller en reservedel|Conta lastiği ya da bir yedek parça gerekli
+Sealed|Tættet|Kapatıldı
+Hold E: Seal the hole|Hold E: Tæt hullet|E basılı: Deliği kapat
+Air rushes out here. Cover the hole|Luften strømmer ud her. Dæk hullet|Hava buradan kaçıyor. Deliği kapat

@@ -39,5 +39,20 @@ def _(p):
     p.boru([(0,0,-7.4),(0,0,-5.4),(.9,.3,-3.6),(1.5,-.2,0),(.9,.2,3.6),(0,0,5.4),(0,0,7.4)],.32,'BAKIR',8)
     for q in(-1,1): p.boru([(.35*math.cos(t*1.7),.35*math.sin(t*1.7),q*(5.2+t*.28)) for t in range(8)],.16,'BAKIR',6)
     p.k=[((.6,0,0),(2.4,1.4,15))]
+@var('SM_A9_SG_Kagit')
+def _(p):                                                         # el çizimi plan: krater, rota, üç durak. İki yüzlü, 15x21 cm
+    p.kutu((0,0,0),(.12,15,21),'BEYAZ',None,0);L=lambda a,b,w=.16,u='KOYU':p.kutu((.08,(a[0]+b[0])/2,(a[1]+b[1])/2),(.05,w,math.dist(a,b)+w),u,M.Rotation(-math.atan2(b[0]-a[0],b[1]-a[1]),3,'X'),0)
+    C=lambda y,z,r,n=14,u='KOYU':[L((y+r*math.cos(2*pi*i/n),z+r*math.sin(2*pi*i/n)),(y+r*math.cos(2*pi*(i+1)/n),z+r*math.sin(2*pi*(i+1)/n)),.13,u) for i in range(n)]
+    C(-2.5,3,3.1);C(-2.5,3,2.5,12);C(4.2,-3.4,1.3,9);R_=[(5.6,8.4),(3.4,6.6),(2.6,3.2),(3.6,-.6),(1.2,-4.2),(-3.6,-5.6)];[L(a,b,.2,'KIRMIZI') for a,b in zip(R_,R_[1:])];[C(y,z,.55,7,'MAVI') for y,z in(R_[0],R_[2],R_[5])]
+    [L((-6,-7.6-k*.95),(-6+(9.,6.5,7.8)[k],-7.6-k*.95),.12) for k in range(3)];L((-6,9.2),(1.5,9.2),.2);p.k=[((0,0,0),(1.2,15,21))]
+@var('SM_A9_SG_Delik')
+def _(p):                                                         # içe kıvrılmış sac, çevresinde buz
+    import random as r_;Q=r_.Random(7);n=13;I=[(1.5*Q.uniform(.8,1.15)) for _ in range(n)];pt=lambda r,i,x:(x,r*math.cos(2*pi*i/n),r*math.sin(2*pi*i/n))
+    p.yuz([pt(1.75,i,.15) for i in range(n)],'SIYAH');p.yn.append((V((.15,0,0)),V((1,0,0))))
+    for i in range(n): j=(i+1)%n;p.yuz([pt(I[i],i,1.1*I[i]/1.5),pt(I[j],j,1.1*I[j]/1.5),pt(2.7,j,.1),pt(2.7,i,.1)],'CELIK')
+    for i in range(26): a=Q.uniform(0,2*pi);d=Q.uniform(2.8,7.5);l=Q.uniform(.5,1.7)*(1-d/10);p.kutu((.12,d*math.cos(a),d*math.sin(a)),(.12,l*.35,l*2.4),'BEYAZ',M.Rotation(a+pi/2,3,'X'),0)
+@var('SM_A9_SG_Yama')
+def _(p):
+    p.kutu((.25,0,0),(.5,15,13),'FIRCA',M.Rotation(.12,3,'X'),.15);[p.viz(M.Rotation(.12,3,'X')@V((.5,y,z)),(1,0,0),.55) for y in(-6,0,6) for z in(-5,5)];p.kutu((.05,0,0),(.2,17,15),'LASTIK',M.Rotation(.10,3,'X'),.05)
 D='Kaynak_Varliklar/Paket/';_w=_s.split("if __name__=='__main__':")[1].replace("D+'Modeller/%s.fbx'","D+'Sigorta/%s.fbx'").replace("uretilen.json","sigorta.json")
 import textwrap;os.makedirs(D+'Sigorta',exist_ok=True);sys.argv=['x','yaz'];exec(textwrap.dedent(_w))

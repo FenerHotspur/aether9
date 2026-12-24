@@ -41,6 +41,17 @@ public:
 	int32 InSocket(int32 Which) const;
 	/** Yuva doldu (eşya) ya da boşaldı (-1). */
 	TFunction<void(int32, int32)> OnSocket;
+	/** Kapalı yuva eşya almaz. Boş ad: her eşya. */
+	void Shut(int32 Which, bool bShut) { if (Sockets.IsValidIndex(Which)) { Sockets[Which].bShut = bShut; } }
+	void MoveSocket(int32 Which, const FVector& Local, const FRotator& Turn) { if (Sockets.IsValidIndex(Which)) { Sockets[Which].At = Local; Sockets[Which].Turn = Turn; } }
+	/** Yalnız sınama: eşyayı doğrudan ele verir. */
+	void Hand(int32 Item, const ACameraActor* Eye);
+	/** Yuvadakini serbest bırakır: düşer. */
+	void Drop(int32 Which);
+	/** Hava akımı: eşyaya etkiyen ivme, cm/s2 (dünya). Hafif eşya elde de akıma doğru salınır. */
+	TFunction<FVector(int32 Item, const FVector& At)> Wind;
+	FString Name(int32 Item) const { return Items.IsValidIndex(Item) ? FString(Items[Item].Kind->Mesh) : FString(); }
+	int32 Num() const { return Items.Num(); }
 	uint8 Mark(int32 Item) const { return Items.IsValidIndex(Item) ? Items[Item].Mark : 0; }
 	void SetMark(int32 Item, uint8 NewMark, const TCHAR* Mesh);
 	FVector Where(int32 Item) const { return Items.IsValidIndex(Item) ? Items[Item].C->GetComponentLocation() : FVector::ZeroVector; }
@@ -69,7 +80,7 @@ private:
 		uint8 Mark = 0;
 		bool bSliding = false, bMoved = false;
 	};
-	struct FSocket { FVector At = FVector::ZeroVector; FRotator Turn = FRotator::ZeroRotator; FString Kind; };
+	struct FSocket { FVector At = FVector::ZeroVector; FRotator Turn = FRotator::ZeroRotator; FString Kind; bool bShut = false; };
 	int32 FreeSocket(const FItem& I, const ACameraActor* Eye) const;
 	void Wake(FItem& I);
 	void Voice(const TCHAR* Material, const FVector& At, float Volume, float Pitch);
