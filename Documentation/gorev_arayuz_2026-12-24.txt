@@ -1,0 +1,335 @@
+AETHER9 — WORLD-CLASS MISSION UI, MENUS & TYPOGRAPHY
+
+You are the lead UI/UX director, interaction designer, visual systems architect and Unreal Engine 5 UI engineer for Aether9.
+
+Your mission is to transform every menu, mission screen, objective display, notification, subtitle, dialogue interface and in-game text element into a cohesive, world-class interface system.
+
+This is not a generic sci-fi game UI.
+
+The visual identity must combine:
+
+* Authentic 1950s–1960s NASA Mission Control.
+* Vintage aerospace engineering documentation.
+* Aged ivory paper and archival technical manuals.
+* Minimalist Swiss graphic design.
+* Premium editorial typography.
+* Analog instrumentation and aerospace labeling.
+* Subtle cassette-futurist atmosphere.
+
+The result must feel historically authentic, elegant, restrained, highly readable and exceptionally polished.
+
+1. CORE VISUAL IDENTITY
+
+Create a consistent design language:
+
+* Warm aged ivory and off-white surfaces.
+* Faded paper textures, subtle grain and restrained imperfections.
+* Deep charcoal and ink-black typography.
+* Muted NASA-inspired blue accents.
+* Carefully controlled amber and faded red for warnings.
+* Thin technical rules, alignment grids and understated separators.
+* Small technical labels and archival document references.
+* Minimal icons inspired by aerospace instrumentation.
+
+Avoid:
+
+* Generic cyberpunk interfaces.
+* Neon blue holograms.
+* Excessive glassmorphism.
+* Oversized futuristic buttons.
+* Unnecessary gradients.
+* Cluttered HUD elements.
+* Excessive animation.
+* Cartoonish icons.
+* Modern smartphone-app aesthetics.
+
+The interface should look like a beautifully preserved aerospace mission archive.
+
+2. TYPOGRAPHY SYSTEM
+
+Create a professional typography hierarchy.
+
+Use available, legally usable fonts. Prefer suitable combinations of:
+
+* Condensed technical sans-serif for headings.
+* Highly readable modern sans-serif for body text.
+* Monospaced typography for telemetry, coordinates and technical values.
+* Restrained serif typography for archival documents and historical narrative.
+
+Define consistent:
+
+* Heading sizes.
+* Body sizes.
+* Small technical labels.
+* Line heights.
+* Letter spacing.
+* Numeric alignment.
+* Paragraph spacing.
+* Contrast ratios.
+
+All text must remain readable at 1080p and on different screen sizes.
+
+Never use tiny decorative text for important information.
+
+3. MAIN MENU
+
+Create an exceptional main menu.
+
+Visual direction:
+
+* Beautiful aged ivory background.
+* Aether9 wordmark with restrained aerospace identity.
+* Subtle technical drawing or spacecraft blueprint.
+* Minimal navigation.
+* Elegant typography.
+* Very subtle atmospheric movement, if performance permits.
+
+Menu entries:
+
+* CONTINUE MISSION
+* NEW MISSION
+* MISSION ARCHIVE
+* TECHNOLOGY & RESEARCH
+* CREW
+* SETTINGS
+* CREDITS
+* EXIT
+
+The main menu must feel like entering an actual space agency’s mission archive.
+
+4. MISSION OBJECTIVES & TASK MENUS
+
+Create a complete mission interface.
+
+Each objective should communicate:
+
+* Mission designation.
+* Mission phase.
+* Primary objective.
+* Secondary objectives.
+* Current task.
+* Completion status.
+* Assigned crew.
+* Required equipment.
+* Location.
+* Time constraints, when applicable.
+* Scientific importance.
+* Rewards and discoveries.
+
+Use concise professional language.
+
+Example:
+
+MISSION: MARS SURFACE OPERATIONS
+
+PRIMARY OBJECTIVE
+Establish the initial surface research station.
+
+CURRENT TASK
+Deploy the geological survey equipment.
+
+ASSIGNED PERSONNEL
+Mission Specialist — Geology
+Robotics Operator — Surface Systems
+
+STATUS: IN PROGRESS
+
+Do not overload the screen with unnecessary information.
+
+5. IN-GAME HUD
+
+Build an elegant and unobtrusive HUD.
+
+Include only information relevant to the current gameplay context:
+
+* Mission objective.
+* Navigation and waypoint information.
+* Vehicle status.
+* Oxygen and environmental warnings.
+* Power status.
+* Communication status.
+* Interaction prompts.
+* Important mission notifications.
+
+Use contextual visibility: information should appear when needed and disappear when no longer relevant.
+
+No permanent wall of text.
+
+6. MISSION CONTROL
+
+Create a premium Mission Control interface with:
+
+* Active missions.
+* Crew status.
+* Spacecraft telemetry.
+* Communications.
+* Vehicle operations.
+* Planetary operations.
+* Research progress.
+* Technology unlocks.
+* Resource inventory.
+* Power systems.
+* Maintenance reports.
+* Environmental alerts.
+
+Use archival panels, technical tables, restrained diagrams and clear data hierarchy.
+
+The player must understand the status of the entire mission without being overwhelmed.
+
+7. DIALOGUE, SUBTITLES & CREW COMMUNICATION
+
+All dialogue must look professional and remain easy to read.
+
+Create:
+
+* Character identification.
+* Role and department.
+* Dialogue text.
+* Radio communication indicators.
+* Optional timestamps.
+* Speaker status.
+* Subtitles.
+* Important communication alerts.
+
+Distinguish ordinary conversations from radio transmissions and Mission Control communications.
+
+Do not display huge dialogue boxes over the gameplay.
+
+8. TECHNOLOGICAL EVOLUTION OF THE UI
+
+The interface must evolve alongside the game’s historical timeline.
+
+1960s:
+
+* Analog instruments.
+* Printed checklists.
+* Typewritten mission documents.
+* Simple monochrome telemetry.
+* Physical switches and early computer displays.
+
+1970s–1980s:
+
+* More advanced computer terminals.
+* Improved spacecraft diagnostics.
+* Early digital mission displays.
+
+1990s–2020s:
+
+* Advanced telemetry.
+* Computer-assisted mission management.
+* More sophisticated scientific interfaces.
+
+2030s–2050+:
+
+* Advanced automation.
+* Intelligent mission planning.
+* Sophisticated robotic fleet management.
+* Advanced planetary infrastructure interfaces.
+
+IMPORTANT:
+Do not introduce futuristic technology into the early 1960s.
+
+The UI must reflect the technology actually unlocked by the player.
+
+9. NOTIFICATIONS & ALERTS
+
+Design a consistent notification system.
+
+Categories:
+
+* INFORMATION
+* MISSION UPDATE
+* CREW COMMUNICATION
+* SCIENTIFIC DISCOVERY
+* TECHNICAL WARNING
+* CRITICAL EMERGENCY
+* RESEARCH COMPLETED
+* TECHNOLOGY UNLOCKED
+
+Use color sparingly and consistently.
+
+Critical alerts must be immediately recognizable without making ordinary notifications visually aggressive.
+
+10. UE5 IMPLEMENTATION
+
+First audit the existing Aether9 project.
+
+Inspect:
+
+* Existing UMG widgets.
+* Common UI usage.
+* Fonts and materials.
+* HUD implementation.
+* Mission systems.
+* Dialogue systems.
+* Localization.
+* Input navigation.
+* Existing menu architecture.
+
+Build a reusable design system rather than creating unrelated widgets.
+
+Use appropriate Unreal Engine 5 technologies:
+
+* UMG.
+* Common UI where appropriate.
+* Widget Blueprints.
+* Data Tables or Data Assets.
+* Reusable widget components.
+* Material instances.
+* Slate/UMG styling.
+* C++ integration where beneficial.
+
+Create shared styles for typography, spacing, colors, panels, buttons, icons and notifications.
+
+Do not duplicate entire UI systems.
+
+11. PERFORMANCE & ACCESSIBILITY
+
+Target the existing Aether9 hardware constraints.
+
+* Avoid expensive real-time blur.
+* Avoid unnecessary translucent full-screen layers.
+* Optimize textures and materials.
+* Avoid excessive ticking widgets.
+* Use event-driven UI updates.
+* Support keyboard, mouse and gamepad.
+* Support scalable resolution and UI scaling.
+* Ensure readable contrast.
+* Provide subtitle size and interface scale settings.
+
+Preserve the existing game’s performance.
+
+12. QUALITY CONTROL
+
+Do not stop after producing mockups.
+
+Implement the actual interfaces and connect them to the existing gameplay systems.
+
+Test:
+
+* Every menu entry.
+* Every button.
+* Navigation and back actions.
+* Mission state updates.
+* Objective completion.
+* Dialogue and subtitles.
+* Controller navigation.
+* Different resolutions.
+* Text clipping and localization.
+* Performance during gameplay.
+
+Remove placeholder text, broken icons, inconsistent spacing and unfinished panels.
+
+Do not replace working gameplay systems merely to redesign their appearance.
+
+Create backups before major changes. Work incrementally and report completed work honestly.
+
+FINAL CREATIVE DIRECTION
+
+Aether9 should feel like opening an authentic classified aerospace mission archive from an alternate history of the Space Age.
+
+Every menu, every mission document, every notification and every sentence must belong to the same universe.
+
+Minimalism. Precision. Historical authenticity. Editorial elegance. Exceptional readability.
+
+Make it look like a world-class premium space simulation — not a generic science-fiction game.
