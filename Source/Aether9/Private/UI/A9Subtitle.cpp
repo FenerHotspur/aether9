@@ -293,7 +293,7 @@ double A9Subs::Paint(FSlateWindowElementList& Out, const FGeometry& G, int32 Lay
 		const bool bHard = S.Contrast || S.Back == 3;
 		const double Soft = (bHard ? 26.0 : 120.0) * U, W = Wide + 2.0 * (Soft + 18.0 * U), Over = bHard ? 0.0 : 16.0 * U;
 		const double Y0 = Y - Over, High = Tall + Over * 2.0;
-		const int32 Strips = bHard ? 1 : 18;
+		const int32 Strips = bHard ? 1 : FMath::Clamp(FMath::RoundToInt(High / 3.0), 18, 64);
 		for (int32 i = 0; i < Strips; ++i)
 		{
 			const double A0 = FMath::RoundToDouble(Y0 + High * i / Strips), A1 = FMath::RoundToDouble(Y0 + High * (i + 1) / Strips), V = (i + 0.5) / Strips;
@@ -416,10 +416,14 @@ void UA9SubtitleSubsystem::Say(const UObject* World, FName Channel, A9Subs::EVoi
 	UWorld* W = GEngine ? GEngine->GetWorldFromContextObject(World, EGetWorldErrorMode::ReturnNull) : nullptr;
 	UA9SubtitleSubsystem* S = W ? W->GetSubsystem<UA9SubtitleSubsystem>() : nullptr;
 	if (!S || !A9Subs::On() || Text.IsEmpty()) { return; }
+	// Yer açılmadan yeni söz görünmez: iki yazı geçişte de birbirine değmez. Aynı kişi konuşuyorsa eskisi üste çıkmaz, söner.
+	const FString Who = A9Language::Upper(Name, A9Language::Subtitles());
+	float Wait = 0.f;
 	for (A9Subs::FCue& C : S->Cues)
 	{
 		// Bitmemiş söz: hâlâ okunuyorsa kısa süre üstte, soluk kalır; değilse hemen söner.
-		const bool bUnread = C.Age < C.End - 0.35f && !C.bOld && C.Pages.Num() && A9Subs::PageAt(C) == C.Pages.Num() - 1;
+		const bool bUnread = C.Age < C.End - 0.35f && !C.bOld && C.Pages.Num() && A9Subs::PageAt(C) == C.Pages.Num() - 1 && C.Name != Who;
+		if (C.Age > 0.f && C.Age < C.End + FadeOut) { Wait = FMath::Max(Wait, bUnread ? 0.20f : FMath::Max(0.f, FMath::Min(C.End, C.Age) + FadeOut - C.Age) * 0.85f); }
 		C.End = FMath::Min(C.End, C.Age + (bUnread ? 1.3f : 0.f));
 		C.bOld = true;
 	}
@@ -427,7 +431,8 @@ void UA9SubtitleSubsystem::Say(const UObject* World, FName Channel, A9Subs::EVoi
 	A9Subs::FCue& C = S->Cues.AddDefaulted_GetRef();
 	C.Channel = Channel;
 	C.Voice = Voice;
-	C.Name = A9Language::Upper(Name, A9Language::Subtitles());
+	C.Name = Who;
+	C.Age = -Wait;
 	C.Key = Key.IsEmpty() ? Name : Key;
 	C.Pages = A9Subs::Pages(Text, Speech, A9Subs::Limit(A9Subs::Style().Size), C.End);
 	FString Log;
@@ -468,7 +473,7 @@ void UA9SubtitleSubsystem::Tick(float DeltaTime)
 		{
 			A9Subs::FCue& C = Cues[i];
 			C.Age += Dt;
-			C.Rise = i == Cues.Num() - 1 ? 0.f : FMath::FInterpTo(C.Rise, static_cast<float>(Above), Dt, 14.f);
+			C.Rise = i == Cues.Num() - 1 ? 0.f : FMath::FInterpTo(C.Rise, static_cast<float>(Above), Dt, 24.f);
 			Above += A9Subs::Height(C) + 4.0;
 			float Want = 0.f;
 			if (C.Place.IsSet() && PC->PlayerCameraManager)
