@@ -86,7 +86,7 @@ enum class EA9MenuItem : uint8
 	// Değerler
 	Quality, Resolution, WindowMode, FrameLimit, Volume, FlightModel, Guide, Device, Captions, InvertPitch, LookSpeed,
 	Cameras, CameraKey, CameraPad, CameraSpeed, CameraDistance, CameraBlend, WindowSight, MotionBlur,
-	HelmetOn, Reflections, HelmetEffects, AntiAliasing, Textures, Shadows, Effects, PostProcess, VSync, Cinematics,
+	HelmetOn, Reflections, HelmetEffects, AntiAliasing, Textures, Shadows, Effects, PostProcess, VSync, Upscaler, Cinematics,
 	RadioLevel, MusicLevel, AmbientLevel, CommLevel, BreathLevel, MissionMusic, RadioEra, RadioDuck, SoundOut, AlarmLevel, SoundRange,
 	Gamepad, PadCalibrate,
 	Language, SubtitleLanguage,

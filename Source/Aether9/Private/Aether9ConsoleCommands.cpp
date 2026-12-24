@@ -32,6 +32,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Mission/A9StoryLoopSubsystem.h"
 #include "Player/AstronautPawn.h"
+#include "Rendering/A9Upscale.h"
 #include "Spacecraft/CautionWarningComponent.h"
 #include "Spacecraft/FailureDirectorComponent.h"
 #include "Spacecraft/GuidanceComputerComponent.h"
@@ -252,10 +253,22 @@ namespace
 			IConsoleVariable* SPct = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"));
 			Out += FString::Printf(TEXT("iç çözünürlük yüzdesi (r.ScreenPercentage): %.0f\n"), SPct ? SPct->GetFloat() : -1.f);
 		}
+		Out += A9Upscale::Describe() + TEXT("\n");
 		Out += FString::Printf(TEXT("kare: %d | ölçüm %.0f sn\n"), S.Num(), B.Duration);
 		Out += FString::Printf(TEXT("FPS ortalama %.1f | %%1 düşük %.1f | en düşük %.1f | en yüksek %.1f\n"),
 			1000.0 / AvgMs, 1000.0 / S[P99], 1000.0 / S.Last(), 1000.0 / S[0]);
 		Out += FString::Printf(TEXT("kare süresi ort %.2f ms | GPU ort %.2f ms\n"), AvgMs, GSum / FMath::Max(B.GpuMs.Num(), 1));
+		{
+			// Kare düzeni: komşu iki karenin süre farkı ve uzun kareler
+			double Jitter = 0.0; int32 Long = 0;
+			for (int32 i = 0; i < B.FrameMs.Num(); ++i)
+			{
+				if (i > 0) { Jitter += FMath::Abs(B.FrameMs[i] - B.FrameMs[i - 1]); }
+				if (B.FrameMs[i] > 50.f) { ++Long; }
+			}
+			Out += FString::Printf(TEXT("kare düzeni: %%95 %.1f ms | %%99 %.1f ms | en uzun %.1f ms | 50 ms üstü %d kare | komşu fark %.2f ms\n"),
+				S[FMath::Clamp(FMath::FloorToInt(N * 0.95f), 0, N - 1)], S[P99], S.Last(), Long, Jitter / FMath::Max(N - 1, 1));
+		}
 		Out += FString::Printf(TEXT("oyun iş parçacığı %.2f ms | çizim iş parçacığı %.2f ms | RHI %.2f ms\n"), B.GameMs / N, B.DrawMs / N, B.RhiMs / N);
 		Out += FString::Printf(TEXT("VRAM (adanmış) %.0f MB | doku+RT akışsız %.0f MB | akış havuzu %.0f MB | toplam grafik %.0f MB\n"),
 			TM.DedicatedVideoMemory / MB, TM.NonStreamingMemorySize / MB, TM.StreamingMemorySize / MB, TM.TotalGraphicsMemory / MB);

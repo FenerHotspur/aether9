@@ -3159,6 +3159,9 @@ no connection	bağlantı yok
 Strong	Çok
 Motion Blur	Hareket bulanıklığı
 Only in the Outside Flight Camera	Yalnız dış uçuş kamerasında
+Upscaling	Görüntü büyütme
+How the Picture Is Enlarged to Your Screen	Görüntü ekranına nasıl büyütülür
+AMD FSR 4.1.2 plugin, Advanced Micro Devices, Inc. (MIT)	AMD FSR 4.1.2 eklentisi, Advanced Micro Devices, Inc. (MIT)
 Easy Drive	Kolay Sürüş
 The Computer Flies and Lands. You Only Choose Where to Go	Bilgisayar uçurur ve indirir. Sen yalnız nereye gideceğini seçersin
 Learn to Fly	Uçmayı Öğren

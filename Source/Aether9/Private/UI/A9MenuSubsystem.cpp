@@ -40,6 +40,7 @@
 #include "Photo/A9PhotoSubsystem.h"
 #include "Player/A9HelmetSubsystem.h"
 #include "Player/AstronautPawn.h"
+#include "Rendering/A9Upscale.h"
 #include "Scalability.h"
 #include "Sound/SoundBase.h"
 #include "Spacecraft/SpacecraftActor.h"
@@ -576,12 +577,12 @@ namespace
 {
 	// Oyunun kendi dört düzeyi (Cinematic güçlü kartlar içindir; RX 560X hedefi Medium). Motorun hazır düzeyleri kullanılmaz: gölgeyi kapatır (güneş gövdeden sızar) ve
 	// çözünürlüğü %50'ye indirir. Medium = ölçülen ve yayınlanan ayar (RX 560X, 1080p).
-	struct FA9Quality { int32 View, AA, GI, Reflection, Post, Texture, Effects, Foliage, Shading; float ScreenPercent; };
+	struct FA9Quality { int32 View, AA, GI, Reflection, Post, Texture, Effects, Foliage, Shading; };   // iç çözünürlük: A9Upscale::PercentFor
 	const FA9Quality Qualities[4] = {
-		{ 2, 1, 1, 1, 0, 2, 1, 0, 2, 60.f },
-		{ 3, 2, 2, 2, 1, 3, 2, 1, 3, 80.f },
-		{ 3, 3, 2, 2, 2, 3, 3, 2, 3, 100.f },
-		{ 3, 3, 3, 3, 3, 3, 3, 3, 3, 125.f } };
+		{ 2, 1, 1, 1, 0, 2, 1, 0, 2 },
+		{ 3, 2, 2, 2, 1, 3, 2, 1, 3 },
+		{ 3, 3, 2, 2, 2, 3, 3, 2, 3 },
+		{ 3, 3, 3, 3, 3, 3, 3, 3, 3 } };
 	const TCHAR* DetailKeys[5] = { TEXT("AntiAliasing"), TEXT("Textures"), TEXT("Shadows"), TEXT("Effects"), TEXT("PostProcess") };
 }
 
@@ -608,11 +609,12 @@ void UA9MenuSubsystem::ApplyQuality()
 	GS->SetVisualEffectQuality(DetailValue(3));
 	GS->SetFoliageQuality(Q.Foliage);
 	GS->SetShadingQuality(Q.Shading);
-	GS->SetResolutionScaleValueEx(Q.ScreenPercent);
+	const float Percent = A9Upscale::PercentFor(A9Upscale::Active(), QualityStep);
+	GS->SetResolutionScaleValueEx(Percent);
 	GS->ApplyNonResolutionSettings();
-	if (IConsoleVariable* SP = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) { SP->SetWithCurrentPriority(Q.ScreenPercent); }
+	A9Upscale::Apply(QualityStep);   // yöntem ve iç çözünürlük
 	if (IConsoleVariable* VS = IConsoleManager::Get().FindConsoleVariable(TEXT("r.VSync"))) { VS->SetWithCurrentPriority(VSync); }
-	UE_LOG(LogA9Menu, Display, TEXT("[A9] Grafik düzeyi: %s (%%%.0f)"), *GetQualityLabel(), Q.ScreenPercent);
+	UE_LOG(LogA9Menu, Display, TEXT("[A9] Grafik düzeyi: %s (%%%.0f)"), *GetQualityLabel(), Percent);
 }
 
 void UA9MenuSubsystem::CycleQuality(int32 Direction)
@@ -634,6 +636,7 @@ void UA9MenuSubsystem::CycleQuality(int32 Direction)
 
 FString UA9MenuSubsystem::GetDetailLabel(int32 Which) const
 {
+	if (Which == 6) { return A9Upscale::Name(A9Upscale::Active()); }
 	if (Which == 5) { return VSync ? TEXT("On") : TEXT("Off"); }
 	static const TCHAR* Names[4] = { TEXT("Low"), TEXT("Medium"), TEXT("High"), TEXT("Ultra") };
 	return Names[FMath::Clamp(DetailValue(Which), 0, 3)];
@@ -642,6 +645,7 @@ FString UA9MenuSubsystem::GetDetailLabel(int32 Which) const
 void UA9MenuSubsystem::CycleDetail(int32 Which, int32 Direction)
 {
 	if (Which == 5) { VSync = VSync ? 0 : 1; }
+	else if (Which == 6) { A9Upscale::ForcePercent(0.f); A9Upscale::SetWanted(A9Upscale::Next(A9Upscale::Active(), Direction)); }
 	else
 	{
 		const int32 Min = Which == 2 ? 1 : 0;   // gölge kapatılamaz: güneş gövdeden sızar
@@ -959,6 +963,7 @@ void UA9MenuSubsystem::LoadGameplaySettings()
 	GConfig->GetInt(A9SettingsSection, TEXT("VSync"), VSync, GGameUserSettingsIni);
 	for (int32 i = 0; i < 5; ++i) { if (GConfig->GetInt(A9SettingsSection, DetailKeys[i], Value, GGameUserSettingsIni)) { Detail[i] = FMath::Clamp(Value, -1, 3); } }
 	if (GConfig->GetInt(A9SettingsSection, TEXT("Quality"), Value, GGameUserSettingsIni)) { QualityStep = FMath::Clamp(Value, 0, 3); }
+	if (GConfig->GetInt(A9SettingsSection, TEXT("Upscaler"), Value, GGameUserSettingsIni)) { A9Upscale::SetWanted(static_cast<A9Upscale::EMode>(FMath::Clamp(Value, 0, 2))); }
 	if (!FParse::Param(FCommandLine::Get(), TEXT("A9HamAyar"))) { ApplyQuality(); }
 	if (GConfig->GetInt(A9SettingsSection, TEXT("Volume"), Value, GGameUserSettingsIni))
 	{
@@ -976,6 +981,7 @@ void UA9MenuSubsystem::SaveGameplaySettings() const
 	GConfig->SetInt(A9SettingsSection, TEXT("Guide"), ReadCVar(TEXT("a9.Rehber"), 1), GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("Volume"), VolumeStep, GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("Quality"), QualityStep, GGameUserSettingsIni);
+	GConfig->SetInt(A9SettingsSection, TEXT("Upscaler"), static_cast<int32>(A9Upscale::Wanted()), GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("RandomFailures"), ReadCVar(TEXT("a9.RastgeleAriza"), 1), GGameUserSettingsIni);
 	GConfig->SetInt(A9SettingsSection, TEXT("Cinematics"), ReadCVar(TEXT("a9.Sinematik"), 1), GGameUserSettingsIni);
 	for (const FA9CameraSetting& S : CameraSettings) { if (const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(S.CVar)) { GConfig->SetInt(A9SettingsSection, S.Key, S.Count == 0 ? FMath::RoundToInt(V->GetFloat() * 100.f) : V->GetInt(), GGameUserSettingsIni); } }

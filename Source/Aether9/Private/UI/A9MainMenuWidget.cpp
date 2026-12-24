@@ -829,6 +829,7 @@ void UA9MainMenuWidget::BuildRows()
 		break;
 
 	case EA9MenuPanel::Display:
+		AddRow(I::Upscaler, K::Stepper, TEXT("Upscaling"), TEXT("How the Picture Is Enlarged to Your Screen"));
 		AddRow(I::AntiAliasing, K::Stepper, TEXT("Anti-Aliasing"), TEXT("Smoother Edges"));
 		AddRow(I::Textures, K::Stepper, TEXT("Texture Quality"), TEXT("Higher Uses More Graphics Memory"));
 		AddRow(I::Shadows, K::Stepper, TEXT("Shadow Quality"), TEXT("Sharper Sunlight Edges"));
@@ -982,6 +983,7 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::Info, K::Info, TEXT("Moon and Earth data"), TEXT(""), true, TEXT("NASA, NASA/GSFC/Arizona State University (LROC), LOLA"));
 		AddRow(I::Info, K::Info, TEXT("Archive models and pictures"), TEXT(""), true, TEXT("NASA 3D Resources, and drawings made for this game"));
 		AddRow(I::Info, K::Info, TEXT("Typeface"), TEXT(""), true, TEXT("Archivo (SIL Open Font License)"));
+		AddRow(I::Info, K::Info, TEXT("Upscaling"), TEXT(""), true, TEXT("AMD FSR 4.1.2 plugin, Advanced Micro Devices, Inc. (MIT)"));
 		AddRow(I::Info, K::Info, TEXT("Engine"), TEXT(""), true, TEXT("Unreal Engine 5.8"));
 		AddRow(I::Info, K::Info, TEXT("Notice"), TEXT(""), true, TEXT("The story is fictional. Historical Missions describes real flights"));
 		break;
@@ -1138,6 +1140,7 @@ FString UA9MainMenuWidget::ValueFor(EA9MenuItem Item) const
 	case EA9MenuItem::Effects: return O->GetDetailLabel(3);
 	case EA9MenuItem::PostProcess: return O->GetDetailLabel(4);
 	case EA9MenuItem::VSync: return O->GetDetailLabel(5);
+	case EA9MenuItem::Upscaler: return O->GetDetailLabel(6);
 	default: break;
 	}
 	if (Item >= EA9MenuItem::TalkMic && Item <= EA9MenuItem::TalkSpeed) { return A9Talk::SettingLabel(static_cast<int32>(Item) - static_cast<int32>(EA9MenuItem::TalkMic)); }
@@ -1442,6 +1445,7 @@ void UA9MainMenuWidget::AdjustSetting(int32 Direction)
 	case EA9MenuItem::Effects: O->CycleDetail(3, Direction); break;
 	case EA9MenuItem::PostProcess: O->CycleDetail(4, Direction); break;
 	case EA9MenuItem::VSync: O->CycleDetail(5, Direction); break;
+	case EA9MenuItem::Upscaler: O->CycleDetail(6, Direction); break;
 	case EA9MenuItem::Device: bControlsGamepad = !bControlsGamepad; LastIndex.Add(static_cast<uint8>(Panel), Index); BuildRows(); break;
 	default:
 		if (Rows[Index].Item >= EA9MenuItem::TalkMic && Rows[Index].Item <= EA9MenuItem::TalkSpeed) { A9Talk::SettingStep(static_cast<int32>(Rows[Index].Item) - static_cast<int32>(EA9MenuItem::TalkMic), Direction); break; }

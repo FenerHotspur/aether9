@@ -131,7 +131,7 @@ public:
 	/** Kask ve vizör. */
 	FString GetHelmetLabel(int32 Which) const;
 	void CycleHelmet(int32 Which, int32 Direction);
-	/** Ayrıntılı görüntü ayarları: 0 kenar yumuşatma, 1 doku, 2 gölge, 3 efekt, 4 son işlem, 5 VSync. */
+	/** Ayrıntılı görüntü ayarları: 0 kenar yumuşatma, 1 doku, 2 gölge, 3 efekt, 4 son işlem, 5 VSync, 6 ölçekleyici. */
 	FString GetDetailLabel(int32 Which) const;
 	void CycleDetail(int32 Which, int32 Direction);
 	/** Ses, kolay mod ve rehber seçimini GameUserSettings.ini'den okur / yazar. */
