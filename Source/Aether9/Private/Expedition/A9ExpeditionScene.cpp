@@ -200,6 +200,15 @@ void AA9ExpeditionController::BuildStage()
 	AirLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Hava"));
 	PogoLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Yaylanma"));
 	VentLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Buhar"));
+	RainLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Yagmur"));
+	Rain = AddMesh(TEXT("/Engine/BasicShapes/Sphere"), Root, FTransform::Identity, false);
+	Rain->SetUsingAbsoluteLocation(true); Rain->SetUsingAbsoluteRotation(true); Rain->SetUsingAbsoluteScale(true);
+	Rain->SetWorldScale3D(FVector(1.2));
+	Rain->SetTranslucentSortPriority(20);
+	Rain->SetVisibility(false);
+	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, *Asset(FString(ExRoot) + TEXT("Materials/M_EX_Yagis")), nullptr, LOAD_NoWarn | LOAD_Quiet)) { RainMID = UMaterialInstanceDynamic::Create(M, this); Rain->SetMaterial(0, RainMID); }
+	bSnow = FMath::FRand() < 0.4f;
+	Wet = FMath::FRandRange(0.75f, 1.f);
 	for (int32 i = 0; i < 3; ++i)
 	{
 		UStaticMeshComponent* K = AddMesh(TEXT("/Engine/BasicShapes/Plane"), Root, FTransform::Identity, false);
@@ -1009,6 +1018,7 @@ void AA9ExpeditionController::TickSound(float Dt)
 
 namespace
 {
+	TAutoConsoleVariable<int32> CVarSky(TEXT("a9.RampaHava"), 0, TEXT("Kalkış günü: 0 kendiliğinden (yağmur ya da kar), 1 yağmur, 2 kar, 3 kuru."));
 	TAutoConsoleVariable<float> CVarDawn(TEXT("a9.Safak"), -1.f, TEXT("Kalkış sabahı: -1 kendiliğinden, 0 gündüz, 1 güneş doğmadan önce."));
 }
 
@@ -1024,6 +1034,23 @@ void AA9ExpeditionController::TickDawn()
 	Dawn = Want;
 	SetParam(TEXT("Safak"), Dawn);
 	const bool bPad = Phase <= EA9ExPhase::Ascent;
+	const int32 Sky = CVarSky.GetValueOnGameThread();
+	const bool bFlakes = Sky == 2 || (Sky == 0 && bSnow);
+	const float Falling = !bPad || Sky == 3 ? 0.f : Wet * (1.f - static_cast<float>(FMath::SmoothStep(1700.0, 2300.0, Alt)));      // bulut tabanı 2,2 km
+	SetParam(TEXT("Yagis"), Falling);
+	SetParam(TEXT("Karli"), bFlakes ? 1.f : 0.f);
+	if (Rain && RainMID)
+	{
+		const bool bSeen = Falling > 0.01f && bCinematic && !UnderRoof();
+		Rain->SetVisibility(bSeen);
+		if (bSeen) { Rain->SetWorldLocation(Camera->GetComponentLocation()); RainMID->SetScalarParameterValue(TEXT("Ortu"), 1.f - static_cast<float>(FMath::Clamp(Sim.EarthOrbit().VerticalSpeed / 60.0, 0.0, 0.8))); }
+	}
+	if (RainLoop)
+	{
+		const float V = bFlakes ? 0.f : Falling * (bCinematic ? (UnderRoof() ? 0.34f : 0.62f) : (Phase <= EA9ExPhase::Countdown ? 0.16f : 0.f));
+		RainLoop->SetVolumeMultiplier(FMath::Max(FMath::FInterpTo(RainLoop->VolumeMultiplier, V, GetWorld()->GetDeltaSeconds(), 3.f), 0.001f));
+		RainLoop->SetPitchMultiplier(UnderRoof() || !bCinematic ? 0.8f : 1.f);
+	}
 	SetParam(TEXT("Buzlu"), Phase < EA9ExPhase::Ascent ? 1.f : (Phase == EA9ExPhase::Ascent ? 1.f - FMath::Clamp(PhaseTime / 26.f, 0.f, 1.f) : 0.f));
 	const float Fire = bPad && Sim.Stage == 0 ? static_cast<float>(Sim.Throttle) * (0.93f + 0.07f * FMath::PerlinNoise1D(Clock * 21.f)) : 0.f;
 	SetParam(TEXT("AlevGuc"), Fire);

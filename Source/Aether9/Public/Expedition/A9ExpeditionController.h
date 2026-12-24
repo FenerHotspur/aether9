@@ -198,6 +198,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> WalkParts[3];
 	UPROPERTY(Transient) TArray<TObjectPtr<UPointLightComponent>> WalkLights;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> LiftLoop;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Rain;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> RainMID;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> RainLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> RattleLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> AirLoop;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> PogoLoop;
@@ -225,6 +228,11 @@ private:
 	TWeakObjectPtr<ULightComponent> SunLight;
 	/** Itkinin başladığı an (Clock): dış kamerada gürültü uzaklığı kadar geç gelir. */
 	float LitAt = -1.f;
+	/** Her kalkışta yağış: 0 yağmur, 1 kar; güç 0-1. */
+	bool bSnow = false;
+	float Wet = 0.f;
+	/** Beyaz odanın içi: yağış girmez. */
+	bool UnderRoof() const;
 	void TickWalk(float Dt);
 	void EndWalk();
 	bool bWalk = false;

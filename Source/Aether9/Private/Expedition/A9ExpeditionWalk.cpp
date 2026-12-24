@@ -40,6 +40,8 @@ namespace
 	}
 }
 
+bool AA9ExpeditionController::UnderRoof() const { return bWalk && LiftSide > 0 && ToArm(WalkAt).X > 9.45; }
+
 void AA9ExpeditionController::BeginWalk(bool bForce)
 {
 	if (bWalk || Phase != EA9ExPhase::Preflight || (!bForce && (CVarWalk.GetValueOnGameThread() == 0 || TestPilot())) || !WalkParts[0] || !Pilot.IsValid()) { return; }
@@ -72,7 +74,7 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 		L->RegisterComponent();
 		WalkLights.Add(L);
 	}
-	UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA yürüyüşü başladı"));
+	UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA yürüyüşü başladı, hava %s %.2f"), bSnow ? TEXT("kar") : TEXT("yağmur"), Wet);
 }
 
 void AA9ExpeditionController::EndWalk()

@@ -12,16 +12,27 @@ G=ED
 HAVA='float T=exp(-length(wp-cam)/2.2e6);float3 am=float3(.30,.40,.56)*(.42+.30*nw.z);float3 pus=float3(.50,.61,.74);'
 # Kalkış sabahı (MPC Safak 1 = güneş ufkun altında): loş gök dolgusu, rampanın dört projektörü ve motor alevi, hepsi çözümsel. Saha: rampa merkezi (cm), Alev: motor çıkışı (cm), AlevGuc 0-1.
 # Safak=0 ve AlevGuc=0 iken sonuç eski gündüzle birebir aynıdır. Konumlar metre; projektörler A9ExpeditionScene.cpp BuildSite ile aynıdır.
-ISK='struct IS{float3 g(float3 p,float3 n,float iso,float S,float A,float3 F){float3 r=0.;if(S>.001){[unroll]for(int i=0;i<4;i++){float3 o=float3((i&1)?98.:-98.,(i&2)?92.:-92.,43.);float3 L=o-p;float d2=dot(L,L)+4.;float3 l=L/sqrt(d2);float3 ax=normalize(float3(-o.xy,26.));r+=float3(1.,.89,.70)*(.05+smoothstep(.72,.95,dot(-l,ax)))*lerp(saturate(dot(n,l)),.42,iso)*1.15e4/d2;}r*=S;}if(A>.001){float3 L=F-p;float d2=dot(L,L);r+=A*float3(1.,.53,.20)*lerp(saturate(dot(n,L/sqrt(d2))*.8+.2),.7,iso)*7500./(d2+700.);}return r;}};IS isi;'
-ISM=('Nit','Safak','AlevGuc','Saha','Alev','SunDir')
-def SAF(iso='0.',nn='nw'): return 'float3 gy=normalize(float3(SunDir.xy,.0001));float bak=pow(saturate(dot(normalize(wp-cam),gy)*.5+.5),4.);am=lerp(am,float3(.026,.036,.068)*(.62+.38*%s.z)+float3(.150,.060,.028)*saturate(dot(%s,gy)*.7+.3),Safak.x);pus=lerp(pus,lerp(float3(.085,.085,.145),float3(.78,.34,.13),bak)*.8,Safak.x);am+=isi.g((wp-Saha.xyz)*.01,%s,%s,Safak.x,AlevGuc.x,(Alev.xyz-Saha.xyz)*.01);'%(nn,nn,nn,iso)
+ISK='''struct IS{float h(float2 p){return frac(sin(dot(p,float2(41.3,289.1)))*43758.5453);}float n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3.-2.*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1.),f.x),f.y);}
+float3 o(int i){return float3((i&1)?98.:-98.,(i&2)?92.:-92.,43.);}
+float3 g(float3 p,float3 n,float iso,float S,float A,float3 F){float3 r=0.;if(S>.001){[unroll]for(int i=0;i<4;i++){float3 L=o(i)-p;float d2=dot(L,L)+4.;float3 l=L/sqrt(d2);float3 ax=normalize(float3(-o(i).xy,26.));r+=float3(1.,.89,.70)*(.05+smoothstep(.72,.95,dot(-l,ax)))*lerp(saturate(dot(n,l)),.42,iso)*1.15e4/d2;}r*=S;}if(A>.001){float3 L=F-p;float d2=dot(L,L);r+=A*float3(1.,.53,.20)*lerp(saturate(dot(n,L/sqrt(d2))*.8+.2),.7,iso)*7500./(d2+700.);}return r;}
+// su birikintisi maskesi: yalnız üst yüzeyler; kıyısı ızgara gibi değil, leke leke
+float su(float3 p,float nz){return smoothstep(.72,.95,nz)*smoothstep(.44,.60,n(p.xy*.31)*.6+n(p.xy*1.7+7.)*.4);}
+// ıslak yüzeyde gök, projektör ve alev yansıması
+float3 y(float3 p,float3 nr,float3 v,float3 gy,float S,float W,float A,float3 F,float t){float b=su(p,nr.z);float ge=lerp(.30,1.,b)*saturate(nr.z*.8+.35)*W;if(ge<.01)return 0.;
+float2 dm=p.xy*3.;float2 hc=floor(dm);float2 fc=frac(dm)-.5;float ph=frac(t*1.3+h(hc));float hr=length(fc)-ph*.5;float2 ha=normalize(fc+1e-4)*sin(hr*40.)*exp(-abs(hr)*18.)*(1.-ph)*b;
+float2 pr=(float2(n(p.xy*9.),n(p.xy*9.+31.))-.5)*lerp(.30,.035,b)+ha*.10;float3 m=normalize(nr+float3(pr,0.));float3 R=reflect(v,m);float fr=.025+.975*pow(1.-saturate(dot(-v,m)),5.);
+float bk=pow(saturate(dot(normalize(R.xy+1e-4),gy.xy)*.5+.5),4.);float3 c=lerp(float3(.045,.052,.072),lerp(float3(.10,.10,.15),float3(.80,.35,.13),bk),exp(-max(R.z,0.)*9.));
+float us=lerp(26.,420.,b);[unroll]for(int i=0;i<4;i++){float3 L=normalize(o(i)-p);c+=float3(1.,.89,.70)*pow(saturate(dot(R,L)),us)*lerp(1.2,26.,b)*S;}if(A>.001)c+=A*float3(1.,.55,.22)*pow(saturate(dot(R,normalize(F-p))),lerp(5.,22.,b))*7.;return c*fr*ge;}};IS isi;'''
+ISM=('Nit','Safak','AlevGuc','Saha','Alev','SunDir','Yagis','Karli','Clock')
+# SAF: am (dolgu ışığı) ve pus'u şafağa çevirir, isl'e ıslak yansımayı yazar; kar yağıyorsa c'yi üst yüzeylerde beyazlatır. acik=1: yağış alan yüzey.
+def SAF(iso='0.',nn='nw',acik=0): return 'float3 gy=normalize(float3(SunDir.xy,.0001));float3 vw=normalize(wp-cam);float3 pm=(wp-Saha.xyz)*.01;float3 fm=(Alev.xyz-Saha.xyz)*.01;float bak=pow(saturate(dot(vw,gy)*.5+.5),4.);am=lerp(am,float3(.026,.036,.068)*(.62+.38*%s.z)+float3(.150,.060,.028)*saturate(dot(%s,gy)*.7+.3),Safak.x);pus=lerp(pus,lerp(float3(.085,.085,.145),float3(.78,.34,.13),bak)*lerp(.8,.55,Yagis.x),Safak.x);am+=isi.g(pm,%s,%s,Safak.x,AlevGuc.x,fm);float3 isl=0.;'%(nn,nn,nn,iso)+('if(Yagis.x*Safak.x>.01){float yg=Yagis.x*Safak.x;float kr=yg*Karli.x*smoothstep(.45,.80,%s.z+(isi.n(pm.xy*2.3)-.5)*.5)*smoothstep(.22,.55,isi.n(pm.xy*.9)*.65+isi.n(pm.xy*5.)*.35);float ys=yg*(1.-Karli.x*.85);c*=lerp(1.,.60,ys*saturate(%s.z+.35));c=lerp(c,float3(.74,.79,.86)*(.82+.25*isi.n(pm.xy*17.)),kr);isl=isi.y(pm,normalize(%s),vw,gy,Safak.x,ys*(1.-kr),AlevGuc.x,fm,Clock.x);}'%(nn,nn,nn) if acik else '')
 def dunya(ad,kod,metal=0.,puruz='.6',isik='',two=False,golge=1.):
     """kod: taban renk (float3 döndüren gövde; lp yerel cm, nw normal)."""
     m=Mat(ad,'Materials',two_sided=two);lp=m.n('LocalPosition') if hasattr(unreal,'MaterialExpressionLocalPosition') else m.n('WorldPosition')
     wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');uv=m.n('TextureCoordinate')
     k=m.h(GUR+kod,lp=lp,nw=nw,uv=uv,wp=wp,cam=cam)
     m.cik(m.h(HAVA+'return c*T;',c=k,wp=wp,cam=cam,nw=nw),'MP_BASE_COLOR');m.cik(m.n('Constant',r=metal),'MP_METALLIC');m.cik(m.h(GUR+'return '+puruz+';',M1,lp=lp),'MP_ROUGHNESS')
-    m.cik(m.h(ISK+HAVA+SAF()+'float3 e=(c*am*T+pus*(1.-T)*.92)*Nit.x;%s return e;'%isik,c=k,wp=wp,cam=cam,nw=nw,mp=ISM),'MP_EMISSIVE_COLOR');m.bit()
+    m.cik(m.h(ISK+HAVA+SAF(acik=1)+'float3 e=((c*am+isl)*T+pus*(1.-T)*.92)*Nit.x;%s return e;'%isik,c=k,wp=wp,cam=cam,nw=nw,mp=ISM),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Dunya malzemeleri')
 def _():
     # panel çizgisi + akıntı: gövde rengi düz plastik görünmesin
@@ -109,6 +120,17 @@ def _():
     # alev, buhar konisi, kıvılcım kartları (toplamalı). Tur 0 alev, 1 koni, 2 kıvılcım. Alev iki evreli akışla aşağı akar.
     m=Mat('M_EX_AlevKart','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_ADDITIVE,two_sided=True)
     m.cik(m.h(GUR+'if(Tur>.5){float2 o=Tur>1.5?float2(.5,.5):float2(.5,0.);float2 u=Tur>1.5?(uv-.5)/max(Buyu,.05)+.5:uv;if(any(u<.01)||any(u>.99))return 0.;return S.SampleLevel(SSampler,o+u*.5,0.).rgb*Guc'+PE+';}float t=uv.y;float3 c=0.;for(int i=0;i<2;i++){float f=frac(Saat*1.7+i*.5);float2 w=float2(q.n(float3(uv.x*4.,t*9.-Saat*7.,i*5.+Saat*.7)),q.n(float3(uv.x*3.+9.,t*6.-Saat*6.,i*3.)))-.5;float2 u=float2(uv.x+w.x*.30*t,saturate(t-(f-.5)*.20*t+w.y*.10*t));u.x=clamp(u.x,.01,.99);c+=lerp(S.SampleLevel(SSampler,float2(u.x*.25,u.y),0.).rgb,S.SampleLevel(SSampler,float2(.25+u.x*.25,u.y),0.).rgb,.5+.5*sin(Saat*1.3+i*2.)*.8)*(1.-abs(f*2.-1.));}float ce=exp(-pow((uv.x-.5)*7.,2.))*exp(-t*5.);return (c*(1.+1.2*exp(-t*3.))+ce*float3(1.6,1.25,.8))*smoothstep(0.,.02,t)*Guc'+PE+';',uv=m.n('TextureCoordinate'),S=m.tp('S',eal.load_asset(G+'Textures/T_EX_IsikSayfa')),Saat=m.sp('Saat',0),Guc=m.sp('Guc',0),Tur=m.sp('Tur',0),Buyu=m.sp('Buyu',1)),'MP_EMISSIVE_COLOR');m.bit()
+    # Yağış: kamerayı saran küre; her bakış ışını dört dik silindirle kesişir, derinlikle örtülür. Damla ve taneleri rampanın projektörü ve alev aydınlatır. Ortu: çatı altında 0.
+    m=Mat('M_EX_Yagis','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_ADDITIVE,two_sided=True);m.m.set_editor_property('disable_depth_test',True)
+    m.cik(m.h(ISK+GUR+r"""float3 d=normalize(wp-cam);float yat=max(length(d.xy),.02);float az=atan2(d.y,d.x)*.1591549;float3 top=0.;float t=Clock.x;
+for(int i=0;i<4;i++){float R=i==0?1.1:i==1?3.2:i==2?8.5:22.;float s=R/yat;float gor=smoothstep(s*100.-15.,s*100.+15.,Dz/max(dot(d,View.ViewForward),.05));if(gor<.01)continue;
+ float3 p=d*s;float N=i==0?64.:i==1?150.:i==2?330.:620.;float x=az*N+(Karli.x>.5?.35*sin(p.z*1.1+t*.8+i):.0)+p.z*.10*N/(6.28*R);float hx=floor(x);float r1=isi.h(float2(hx,i*7.+1.));
+ float hiz=Karli.x>.5?1.15+r1*.5:8.2+r1*1.6;float boy=Karli.x>.5?.55+.25*i:1.7+.5*i;float z=((p.z+cam.z*.01)+t*hiz)/boy+r1*13.;float hz=floor(z);float2 rr=float2(isi.h(float2(hx+.5,hz)),isi.h(float2(hx+3.7,hz+9.)));
+ float2 u=float2(frac(x)-.2-.6*rr.x,frac(z)-.25-.5*rr.y);float g=2.*3.14159*R/N;float k;
+ if(Karli.x>.5){float yc=.011+.012*rr.x;float2 q=float2(u.x*g,u.y*boy);k=smoothstep(yc,yc*.35,length(q))*.55;}
+ else{float w=max(.0016,R*.00075);k=smoothstep(w,0.,abs(u.x*g))*smoothstep(.5,.0,abs(u.y)*boy/(.16+.05*i))*.30;}
+ k*=step(rr.y,Karli.x>.5?.75:.60)*exp(-abs(p.z)/(R*5.));float3 pm=(cam-Saha.xyz)*.01+p;float3 is_=isi.g(pm,float3(0.,0.,1.),1.,Safak.x,AlevGuc.x,(Alev.xyz-Saha.xyz)*.01);top+=k*gor*(is_+float3(.05,.06,.085));}
+return top*Yagis.x*Ortu*.92"""+PE+';',wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),Dz=m.n('SceneDepth'),Ortu=m.sp('Ortu',1),mp=ISM),'MP_EMISSIVE_COLOR');m.bit()
     # göktaşı: Cizgi=0 yuvarlak parlama, Cizgi=1 havada yanan iz (baş uv.x=1). Renk: uzaydan çekilmiş karelerdeki gibi beyaz baş, yeşilimsi kuyruk
     m=Mat('M_EX_Goktasi','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_ADDITIVE,two_sided=True)
     m.cik(m.h('float2 c=(uv-.5)*2.;float r=length(c);float3 g=float3(1.,.90,.74)*(exp(-r*r*26.)*1.6+exp(-r*5.)*.35)*saturate((1.-r)*4.);float t=saturate(uv.x);float w=abs(c.y)/(.10+.55*t*t);float3 s=lerp(float3(.30,1.,.62),float3(1.,1.,.96),smoothstep(.80,.99,t))*exp(-w*w*4.)*pow(t,2.6)*(1.-smoothstep(.985,1.,t))*(1.-smoothstep(.8,1.,abs(c.y)));return lerp(g,s,Cizgi)*Guc'+PE+';',uv=m.n('TextureCoordinate'),Guc=m.sp('Guc',1),Cizgi=m.sp('Cizgi',0)),'MP_EMISSIVE_COLOR');m.bit()

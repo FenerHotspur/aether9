@@ -27,7 +27,7 @@ def _():
         m=Mat_(ad,'Materials',two_sided=two);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');uv=m.n('TextureCoordinate')
         k=m.h(GUR_+kod,lp=lp,nw=nw,uv=uv,wp=wp,cam=cam,Y=m.n('TextureObject',texture=dk,sampler_type=SLC),Y2=m.n('TextureObject',texture=dk2 or dk,sampler_type=SLC))
         m.cik(m.h(HAVA_+'return c*T;',c=k,wp=wp,cam=cam,nw=nw),'MP_BASE_COLOR');m.cik(m.n('Constant',r=metal),'MP_METALLIC');m.cik(m.h(GUR_+'return '+puruz+';',M1,lp=lp),'MP_ROUGHNESS')
-        m.cik(m.h(H['ISK']+HAVA_+H['SAF']()+'float3 e=(c*am*T+pus*(1.-T)*.92)*Nit.x; return e;',c=k,wp=wp,cam=cam,nw=nw,mp=H['ISM']),'MP_EMISSIVE_COLOR');m.bit()
+        m.cik(m.h(H['ISK']+HAVA_+H['SAF'](acik=1)+'float3 e=((c*am+isl)*T+pus*(1.-T)*.92)*Nit.x; return e;',c=k,wp=wp,cam=cam,nw=nw,mp=H['ISM']),'MP_EMISSIVE_COLOR');m.bit()
     SG='SampleGrad(View.MaterialTextureBilinearWrapedSampler,'
     a,b=zem.rsplit('return c;',1)                          # yanık beton yalnız alevin vurduğu yerde (merkezden 9-30 m), kıyısı dağınık
     dunya2('M_ED_Zemin',a+'float3 eb=Y2.'+SG+'p/4.2,ddx(p)/4.2,ddy(p)/4.2).rgb*lerp(.75,1.25,Y2.'+SG+'p.yx/17.+.2,ddx(p.yx)/17.,ddy(p.yx)/17.).g*2.);c=lerp(c,eb*(1.-.45*dz)*lerp(.45,1.,smoothstep(8.,62.,length(p*float2(.55,1.2))+18.*(n1-.5))),bt*.85);float ye=bt*(1.-smoothstep(9.,30.,length(p*float2(.55,1.2))+16.*(n1-.5)+5.*(n2-.5)));float3 yb=Y.'+SG+'p/2.6,ddx(p)/2.6,ddy(p)/2.6).rgb;float3 yc=Y.'+SG+'p.yx/7.3+.37,ddx(p.yx)/7.3,ddy(p.yx)/7.3).rgb;c=lerp(c,yb*(.55+2.2*yc.g)*.80,ye*.92);return c;',T['yanik_betonC'],0.,'.55+.35*q.n(lp*.01)',T['eski_betonC'])
@@ -50,7 +50,7 @@ def _():
     for ad,mk,rk in(('M_ED_Izgara','float2 g=abs(frac(lp.xy/float2(3.,10.))-.5)*2.;float2 w=fwidth(lp.xy/float2(3.,10.));float a=max(step(.68,g.x),step(.84,g.y));return lerp(a,1.,step(.55,max(w.x,w.y)));','t*lerp(1.,.42,smoothstep(.2,.6,max(fwidth(lp.x/3.),fwidth(lp.y/10.))))'),('M_ED_Tel','float2 q=float2(lp.x+lp.y,lp.z);float2 u=float2(q.x+q.y,q.x-q.y)/5.;float2 g=abs(frac(u)-.5)*2.;float2 w=fwidth(u);return lerp(step(.87,max(g.x,g.y)),step(.5,frac(52.98*frac(dot(Parameters.SvPosition.xy,float2(.0671,.00584))))+.25)*0.+.0,step(.6,max(w.x,w.y)));','t*.6')):
         m=Mat_(ad,'Materials',two_sided=True,blend_mode=BM.BLEND_MASKED);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS')
         k=m.h(KP('90.',rk),lp=lp,nw=nw,Y=m.n('TextureObject',texture=T['galvanizC'],sampler_type=SLC));m.cik(k,'MP_BASE_COLOR');m.cik(m.n('Constant',r=.5),'MP_METALLIC');m.cik(m.n('Constant',r=.5),'MP_ROUGHNESS');m.cik(m.h(mk,M1,lp=lp),'MP_OPACITY_MASK')
-        m.cik(m.h(H['ISK']+HAVA_+H['SAF']()+'return (c*am*T+pus*(1.-T)*.92)*Nit.x;',c=k,wp=wp,cam=cam,nw=nw,mp=H['ISM']),'MP_EMISSIVE_COLOR');m.bit()
+        m.cik(m.h(H['ISK']+HAVA_+H['SAF'](acik=1)+'return ((c*am+isl)*T+pus*(1.-T)*.92)*Nit.x;',c=k,wp=wp,cam=cam,nw=nw,mp=H['ISM']),'MP_EMISSIVE_COLOR');m.bit()
     # tavan teli yataydır: aynı örgü, xy düzleminde
     m=Mat_('M_ED_TelTavan','Materials',two_sided=True,blend_mode=BM.BLEND_MASKED);lp=m.n('LocalPosition');m.cik(m.n('Constant3Vector',constant=unreal.LinearColor(.12,.12,.12,1)),'MP_BASE_COLOR');m.cik(m.h('float2 g=abs(frac(lp.xy/9.)-.5)*2.;return step(.93,max(g.x,g.y));',M1,lp=lp),'MP_OPACITY_MASK');m.bit()
     # izler: beyaz zeminli resim, altındaki yüzeyi çarpar

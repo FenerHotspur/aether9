@@ -48,7 +48,7 @@ def _():
           'srgb':g('srgb'),'yesil_cevir':g('flip_green_channel'),'sikistirma':str(g('compression_settings')).split('.')[-1].split(':')[0],'adres':str(g('address_x')).split('.')[-1].split(':')[0],'akis':not g('never_stream'),'pot':str(g('power_of_two_mode')),'sonuc':'OK' if not sapma else 'SAPMA '+','.join(sapma)})
 def tx(n): return eal.load_asset(G+'Textures/'+klasor(n)+'/'+n)
 # ------------------------------------------------ parametre koleksiyonu
-SK={'AltKm':100,'RangeKm':0,'Clock':0,'Nit':17000,'Plasma':0,'Cockpit':0,'SplashTime':-1,'Downwash':0,'Dark':0,'Kara':0,'Safak':0,'AlevGuc':0,'Buzlu':0}
+SK={'AltKm':100,'RangeKm':0,'Clock':0,'Nit':17000,'Plasma':0,'Cockpit':0,'SplashTime':-1,'Downwash':0,'Dark':0,'Kara':0,'Safak':0,'AlevGuc':0,'Buzlu':0,'Yagis':0,'Karli':0}
 VK={'BasisX':(1,0,0),'BasisY':(0,1,0),'BasisZ':(0,0,1),'SunDir':(-.8,-.56,.2),'WakeDir':(0,0,1),'Saha':(0,0,0),'Alev':(0,0,0)}
 @adim('Parametre koleksiyonu')
 def _():
@@ -129,6 +129,9 @@ float3 sky=lerp(float3(.085,.21,.50),haze,pow(1.-up,5.))+float3(.42,.27,.12)*pow
 float sz=dot(normalize(d.xy+1e-5),normalize(sun.xy+1e-5));float sn=pow(saturate(sz*.5+.5),4.);float el=max(d.z,0.);
 float3 sfu=lerp(float3(.105,.100,.165),float3(1.02,.43,.145),sn),sfo=lerp(float3(.125,.105,.185),float3(.46,.25,.24),sn);float3 sfk=lerp(lerp(float3(.018,.034,.092),sfo,exp(-el*4.6)),sfu,exp(-el*15.));
 float3 bl=lerp(float3(1.,1.,1.),lerp(float3(.13,.12,.19),float3(1.02,.44,.27),pow(saturate(sz*.5+.5),3.)*exp(-el*1.3)),Safak.x);float bk0=1.-.45*Safak.x;sky=lerp(sky,sfk,Safak.x);
+// Yağışlı sabah: 2,2 km altında kapalı gök; ufukta bulutun altından sızan ince ışık şeridi kalır. Bulutun üstü açıktır.
+float kp=Yagis.x*Safak.x*smoothstep(2.35,1.9,h);float kn=f.vn(float3(d.xy/max(d.z,.05)*1.1,1.))*.6+f.vn(float3(d.xy/max(d.z,.05)*3.1,5.))*.4;
+float3 ko=lerp(float3(.030,.036,.052),float3(.062,.066,.082),kn)*(1.+.5*sn);ko=lerp(ko,sfu*.55,exp(-el*26.)*(.25+.75*sn));sky=lerp(sky,ko,kp*.94);st*=1.-kp;bk0*=1.-kp;
 float3 col=st*st*.8*(1.-skyT*(1.-.55*Safak.x))+sky*skyT;
 if(!hit){
  if(d.z<0.){float p=max(-disc/(2.*R),0.);float w=smoothstep(12.,70.,h);
@@ -203,7 +206,7 @@ if(inside>.5&&Plasma.x>.01){
  float fl=.82+.18*sin(T*23.)*sin(T*37.);float p=Plasma.x*fl;
  col+=p*(float3(1.,.36,.13)*(.14+.42*ra+.22*n1)+st*lerp(float3(1.,.40,.14),float3(1.,.80,.66),n2*n2)*2.4+float3(1.,.78,.55)*exp(-ra*8.)*.5);
 }
-return max(col,0.)*Nit.x;''',V=m.n('CameraVectorWS'),mp=('AltKm','RangeKm','Clock','Nit','Plasma','Cockpit','Dark','Kara','Safak','BasisX','BasisY','BasisZ','SunDir','WakeDir'),
+return max(col,0.)*Nit.x;''',V=m.n('CameraVectorWS'),mp=('AltKm','RangeKm','Clock','Nit','Plasma','Cockpit','Dark','Kara','Safak','Yagis','BasisX','BasisY','BasisZ','SunDir','WakeDir'),
      Storm=m.tp('Storm',tx('T_ER_StormDeck_Dikissiz')),Atmos=m.tp('Atmos',tx('T_ER_Atmosfer_Dikissiz')),Ocean=m.tp('Ocean',tx('T_ER_OceanSurface_Dikissiz_Albedo')),Earth=m.tp('Earth',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Yuzey')),EarthM=dogrusal(m.tp('EarthM',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Maske'))),Flame=m.tp('Flame',tx('A9_REENTRY_PlasmaPlume_Alpha_01')),V0=m.tp('Vista0',tx('T_ER_StormDeck_Dikissiz')),V1=m.tp('Vista1',tx('T_ER_StormDeck_Dikissiz')),Q0=m.sp('Ceyrek0',-9.),Q1=m.sp('Ceyrek1',-9.),Iz=m.tp('VistaIz',eal.load_asset('/Game/Aether9/Expedition/Vista/T_A9_VistaIz'),msk=True),Gece=m.n('TextureObjectParameter',parameter_name='VistaGece',texture=eal.load_asset('/Game/Aether9/Expedition/Vista/T_A9_VistaGece'),sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE))
     m.cik(c,'MP_EMISSIVE_COLOR');m.bit()
 # ------------------------------------------------ okyanus
