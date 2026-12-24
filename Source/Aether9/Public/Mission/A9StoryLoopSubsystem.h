@@ -325,6 +325,7 @@ private:
 	float HeartKick = 0.f;
 	float BreathHeld = 0.f;
 	bool bMemory = false;
+	TMap<TWeakObjectPtr<class USkyLightComponent>, float> SkySaved;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> PanicMID;
 	UPROPERTY(Transient) TObjectPtr<USoundBase> SndHeart;
 	TWeakObjectPtr<AActor> MemoryCamera;

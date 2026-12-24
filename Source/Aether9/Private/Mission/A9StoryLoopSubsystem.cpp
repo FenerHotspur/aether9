@@ -20,6 +20,8 @@
 #include "Components/PrimitiveComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/PostProcessVolume.h"
+#include "Engine/SkyLight.h"
+#include "Components/SkyLightComponent.h"
 #include "Components/LightComponent.h"
 #include "Components/LightComponentBase.h"
 #include "Components/MeshComponent.h"
@@ -868,6 +870,15 @@ void UA9StoryLoopSubsystem::ShowMemory(bool bShow, int32 View, float Seconds)
 	if (bShow != bMemory || (bShow && PC->GetViewTarget() != Want))
 	{
 		bMemory = bShow;
+		// Gök ışığı kanal tanımaz: Ay zemininden gelen aydınlık 1957 kabinine de doluyordu. Anı sürerken kısılır.
+		for (TActorIterator<ASkyLight> It(World); It; ++It)
+		{
+			USkyLightComponent* Sky = It->GetLightComponent();
+			if (!Sky) { continue; }
+			if (bShow) { SkySaved.Add(Sky, Sky->Intensity); Sky->SetIntensity(0.f); }
+			else if (const float* Was = SkySaved.Find(Sky)) { Sky->SetIntensity(*Was); }
+		}
+		if (!bShow) { SkySaved.Reset(); }
 		PC->SetViewTargetWithBlend(Want, 0.f);
 		if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); }
 	}
