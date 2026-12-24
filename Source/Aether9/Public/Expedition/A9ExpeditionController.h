@@ -240,6 +240,7 @@ private:
 	bool bSnow = false;
 	/** Yağmurda buluta giren roket yıldırım çekebilir (Apollo 12, 14 Kasım 1969). bCharged: bu fırlatmada bulut yüklü. */
 	bool bCharged = false, bStruck = false, bStruckOk = false;
+	int32 Morning = -1;                    // 0 şafaktan önce ve yağışlı, 1 gündüz ve açık; ilk kalkış hep şafak
 	double MeteorAt = 0.0;                 // kalkışta göktaşının görüleceği yükseklik, m; < 0 = bu kalkışta yok ya da geçti
 	float StruckTime = 0.f;
 	bool TickLightning(float Dt, FLines& Out);

@@ -720,7 +720,7 @@ void AA9ExpeditionController::TickAscent(float Dt, FLines& Out)
 	if (MeteorAt == 0.0)
 	{
 		static int32 Flown = 0;
-		MeteorAt = Flown++ == 0 || FMath::FRand() < 0.34f ? FMath::FRandRange(5000.0, 13000.0) : -1.0;
+		MeteorAt = Morning != 1 && (Flown++ == 0 || FMath::FRand() < 0.34f) ? FMath::FRandRange(5000.0, 13000.0) : -1.0;
 	}
 	if (MeteorAt > 0.0 && Alt > MeteorAt)
 	{
