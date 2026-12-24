@@ -4,9 +4,13 @@
 
 #include "Async/Async.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Components/LightComponent.h"
+#include "Components/PointLightComponent.h"
+#include "Engine/DirectionalLight.h"
 #include "Engine/PostProcessVolume.h"
 #include "Engine/Texture2D.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "Environment/A9CabinSubsystem.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
@@ -20,6 +24,8 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9CabinLight, Log, All);
 namespace
 {
 	TAutoConsoleVariable<float> CVarCabinLight(TEXT("a9.KokpitIsik"), 1.f, TEXT("Kokpitte önceden hesaplanmış seken ışık: 0 = yok, 1 = fiziksel, 2 = iki kat."));
+
+	TAutoConsoleVariable<float> CVarFill(TEXT("a9.KokpitDolgu"), 0.40f, TEXT("Seken ışık açıkken haritanın sabit dolgu ışıklarının payı: 1 = eski düz aydınlık."));
 
 	/** Yönün sekizyüzlü haritadaki yeri, 0..1 (Tools/isik/gi.c ile aynı). */
 	FVector2f Octa(const FVector3f& D)
@@ -100,6 +106,31 @@ bool UA9CabinLight::Build()
 	return true;
 }
 
+void UA9CabinLight::Fill(float Scale)
+{
+	if (Fills.Num() == 0)
+	{
+		for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+		{
+			ULightComponent* L = nullptr;
+			if (const ADirectionalLight* D = Cast<ADirectionalLight>(*It)) { L = D->GetLightComponent(); if (L && L->Intensity > 5000.f) { L = nullptr; } }      // güneş değil, zayıf dolgu
+			else if (It->ActorHasTag(TEXT("A9_Demo_Isik"))) { L = It->FindComponentByClass<UPointLightComponent>(); }
+			if (L && L->Mobility != EComponentMobility::Static && L->Intensity > 0.f) { Fills.Emplace(L, L->Intensity); }
+		}
+		UE_LOG(LogA9CabinLight, Display, TEXT("[A9] Kokpit dolgu ışığı: %d"), Fills.Num());
+		if (Fills.Num() == 0) { Fills.Emplace(nullptr, 0.f); }
+	}
+	if (FMath::IsNearlyEqual(Scale, FillNow, 0.001f)) { return; }
+	for (TPair<TWeakObjectPtr<ULightComponent>, float>& L : Fills)
+	{
+		if (!L.Key.IsValid()) { continue; }
+		// Başka bir sistem değiştirdiyse onun değeri esas alınır.
+		if (!FMath::IsNearlyEqual(L.Key->Intensity, L.Value * FillNow, FMath::Max(0.5f, L.Value * 0.01f))) { L.Value = L.Key->Intensity / FMath::Max(FillNow, 0.05f); }
+		L.Key->SetIntensity(L.Value * Scale);
+	}
+	FillNow = Scale;
+}
+
 void UA9CabinLight::Upload()
 {
 	const int32 X = Table->X, Y = Table->Y, Z = Table->Z, W = X * Z;
@@ -125,6 +156,7 @@ void UA9CabinLight::Tick(float DeltaTime)
 	const FVector Eye = F.InverseTransformPosition(PC->PlayerCameraManager->GetCameraLocation());
 	const bool bOn = Gain > 0.01f && FBox(FVector(Table->Low), FVector(Table->High)).ExpandBy(12.0).IsInside(Eye);
 	if (Volume->bEnabled != bOn) { Volume->bEnabled = bOn; bFirst = bFirst || bOn; }
+	Fill(bOn ? FMath::Lerp(1.f, FMath::Clamp(CVarFill.GetValueOnGameThread(), 0.f, 1.f), FMath::Min(Gain, 1.f)) : 1.f);
 	if (!bOn) { return; }
 
 	const FVector O = F.GetLocation(), Ax = F.GetUnitAxis(EAxis::X), Ay = F.GetUnitAxis(EAxis::Y), Az = F.GetUnitAxis(EAxis::Z);

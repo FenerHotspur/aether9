@@ -13,6 +13,7 @@
 #include "A9CabinLight.generated.h"
 
 class APostProcessVolume;
+class ULightComponent;
 class UMaterialInstanceDynamic;
 class UTexture2D;
 
@@ -33,6 +34,8 @@ private:
 	struct FTable { int32 X = 0, Y = 0, Z = 0, Dirs = 0; FVector3f Low, High; TArray<FFloat16> Data; };
 	bool Build();
 	void Upload();
+	/** Haritanın sabit dolgu ışıkları: gerçek seken ışık varken kısılır, dışarı çıkınca eski değerine döner. */
+	void Fill(float Scale);
 
 	TSharedPtr<const FTable, ESPMode::ThreadSafe> Table;
 	TFuture<TArray<FVector4f>> Job;
@@ -40,6 +43,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<APostProcessVolume> Volume;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> MID;
 	UPROPERTY(Transient) TObjectPtr<UTexture2D> Texture;
+	TArray<TPair<TWeakObjectPtr<ULightComponent>, float>> Fills;
+	float FillNow = 1.f;
 	float Wait = 0.f;
 	bool bFailed = false, bFirst = true;
 };

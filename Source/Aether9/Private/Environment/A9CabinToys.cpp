@@ -176,7 +176,8 @@ void UA9CabinToys::Tick(float DeltaTime)
 	Clock += Dt;
 	Look -= Dt;
 	RingWait -= Dt;
-	if (Look <= 0.f) { Look = 2.f; Owned(); }
+	const bool bReport = Look <= 0.f;
+	if (bReport) { Look = 2.f; Owned(); }
 	const FTransform F = GetWorld()->GetSubsystem<UA9CabinSubsystem>()->GetFrame();
 	const FVector Eye = F.InverseTransformPosition(PC->PlayerCameraManager->GetCameraLocation());
 	const bool bShow = CVarToys.GetValueOnGameThread() != 0 && FVector::Dist(Eye, FVector(60, 0, 490)) < 130.0;
@@ -267,4 +268,9 @@ void UA9CabinToys::Tick(float DeltaTime)
 		}
 	}
 	Threads->BatchUpdateInstancesTransforms(0, Pose, false, true, true);
+	if (bReport)
+	{
+		const FVector W = Toys[0].Body->GetComponentLocation();
+		UE_LOG(LogA9Toys, Verbose, TEXT("[A9] Oyuncak: goz %s turna %s dunya %s cerceve %s gorunur %d agirlik %.0f cizildi %.1f"), *Eye.ToCompactString(), *Toys[0].Cord.P[Beads - 1].ToCompactString(), *W.ToCompactString(), *F.GetLocation().ToCompactString(), Toys[0].Body->IsVisible() ? 1 : 0, Weight, GetWorld()->GetTimeSeconds() - Toys[0].Body->GetLastRenderTime());
+	}
 }
