@@ -39,3 +39,11 @@ Every row marked wrong or decorative is work, not a feature.
 | Mission tablet | The Apollo DSKY used a green electroluminescent panel. The flat plasma panel was invented in 1964 at the University of Illinois (Bitzer, Slottow, Willson). | A hand-held box with a one-colour dotted panel. The SHIP page reads the same component as the cockpit gauges. | A panel of this size with free text did not exist in 1969: alternate history. Real crews carried a paper flight plan. | See DURUM.md |
 | Soil banks and spoil hills | Regolith cover is a studied protection against radiation and small meteoroids. | Slope 33 degrees, inside the range measured on lunar soil. The bank starts at the printed wall and meets the measured ground. | No settling, no slides, no change over time. Shielding value is not calculated from the bank. | See DURUM.md |
 
+### Owner's object packs in play (2026-12-24)
+| System | Reference | Model | Simplification | Tests |
+|---|---|---|---|---|
+| Dust on the visor | Apollo crews reported that lunar dust clings to everything and scratches visors when wiped. | Dust collects from steps, jumps, digging and the rover, lower edge first. Wiping clears the path of the glove and adds fine scratches that stay. A brush in the airlock removes dust, not scratches. | Amounts are game values. Charge on the grains is not simulated. | See DURUM.md |
+| Leaking door seal | Gas that leaves into vacuum expands and its moisture freezes. | Straight jet of ice grains from the seal while pressure lasts. No curling mist: there is no air to curl it. | Jet size is drawn, not calculated from the leak rate. | See DURUM.md |
+| Fuse repair | A sound fuse reads near zero ohms, a blown fuse reads infinite. | Needle with spring and damping. Three fuses, one blown. Replacing a sound one wastes a spare part. | One spare part of the base store counts as one fuse. The circuit is not drawn. | See DURUM.md |
+| Gauge board | - | Needles read the base simulation: pressure, temperature, battery, oxygen, water, dose rate. | During a solar storm the dose needle shows the mean of the event, not the changing rate. | See DURUM.md |
+| No smoking sign | Fire spreads more easily when the oxygen share is high. | Sign only. | - | - |

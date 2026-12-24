@@ -732,7 +732,7 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 	const int32 Left = FMath::CeilToInt(Oxygen * SuitLife() / (bPurge ? 2.5f : 1.f));
 	// Su ve akü yalnız sınırlayıcı olunca yazılır.
 	const FString Thin = (Cooling < 0.30f || Cooling < Oxygen - 0.12f ? FString::Printf(TEXT("      COOLING WATER %.0f%%"), Cooling * 100.f) : FString()) + (SuitCell < 0.20f ? FString::Printf(TEXT("      SUIT BATTERY %.0f%%"), SuitCell * 100.f) : FString()) + (bDriving && Rover ? FString::Printf(TEXT("      ROVER BATTERY %.0f%%"), Rover->GetCharge() * 100.f) : FString());
-	if (Visor && Prompt.IsEmpty() && Visor->Mean() > 0.42f) { Prompt = TEXT("Z: Wipe the visor"); }
+	if (Visor && Prompt.IsEmpty() && Visor->Mean() > 0.36f) { Prompt = TEXT("Z: Wipe the visor"); }
 	Panel->Set(FString::Printf(TEXT("OXYGEN %.0f%%   %d:%02d      %s      LANDER %.0f M"), Oxygen * 100.f, Left / 60, Left % 60, Far ? *Far->StatusText() : *FString::Printf(TEXT("SCIENCE %d"), R.Science()), FVector::Dist2D(GetActorLocation(), CraftGround) * 0.01) + (bDriving && Rover ? FString::Printf(TEXT("      %.0f KM/H"), FMath::Abs(Rover->GetSpeed()) * 0.036) : FString()) + Thin + (ReceiverText.IsEmpty() ? FString() : TEXT("\n") + ReceiverText),
 		Dist > 2.6 ? FString::Printf(TEXT("%s   %.0f m"), *G.Text, Dist) : G.Text, Arrow, Prompt, Clock < NoteUntil ? Note : FString(), Oxygen < 0.25f);
 	const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();

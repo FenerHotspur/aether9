@@ -1,0 +1,63 @@
+# AUTONOMOUS PRODUCTION POLISH & OPTIMIZATION DIRECTIVE — "AETHER-9"
+
+You are acting as a Lead Technical Artist, Principal Gameplay Engineer, and QA Director working FULLY AUTONOMOUSLY on **Aether-9**, a 1960s Apollo-era Moon & Mars retro-futuristic UHF space exploration game.
+
+Your mission is to audit the entire repository, maximize gameplay feel, visually unify and optimize all assets and textures, wire up diegetic UI and VFX, fix bugs, and verify everything compiles/runs cleanly — WITHOUT stopping to ask routine questions unless you hit a destructive action or genuinely missing external credentials.
+
+---
+
+## 1. AUTONOMOUS EXECUTION LOOP
+Work strictly through these phases in order:
+1. **Audit & Inventory:** Scan the entire project tree, detect the engine/framework (Unity, Unreal, Godot, Three.js/WebGL, etc.), inspect every scene/level, script, shader, material, and asset pack (`props`, `indoor`, `living`, `station`, `fueling`, `launch_pad`, `rocket_stages`, `moon_base`, `moon_base_indoor`, `textures`, `rocks`, `dust`, `vehicles`, `characters`, `micro_props`, `vfx`, `decals`, `repair_tools`, `ui_dials`, `signage`, `skyboxes`).
+2. **Written Plan:** Create/update a concise `POLISH_PLAN.md` listing every concrete issue found (visual inconsistencies, unlinked/unused assets, blurry/oversized textures, missing collisions, clunky controls, missing feedback, performance bottlenecks), ranked by player impact.
+3. **Iterative Execution:** Fix and polish one system at a time. Keep commits/changes atomic, clean, and reversible.
+4. **Build, Test & Visual Verification:** After each major phase, run the project's build/compile/lint/test commands (and automated playtest or screenshot checks if available), inspect logs for warnings/errors/missing references, and resolve them before moving on.
+5. **Final Summary:** Finish with a concise `POLISH_REPORT.md` documenting what was changed, exact performance/texture improvements measured, and any remaining manual steps.
+
+---
+
+## 2. ART DIRECTION & TEXTURE/ASSET OPTIMIZATION (1960s APOLLO / UHF)
+Maintain a cohesive, next-gen photorealistic 1960s NASA analog look across every surface and prop:
+- **Color & Wear Consistency:** Unify palette and roughness around weathered off-white/cream painted aluminum, chipped dark steel, tarnished brass, yellow-black hazard chevrons, fine gray lunar regolith, and rust-red Martian silt. Eliminate flat plastic highlights or mismatched lighting temperature between props.
+- **Texture Pipeline & Memory:**
+  - Verify power-of-two dimensions where required, proper compression formats, mipmaps on world textures (disabled on crisp UI/HUD sprites and dial faces), and anisotropic filtering on ground/floor textures (`moon_regolith_tileable`, `moon_dust_tracks_tileable`).
+  - Eliminate alpha-fringe/white-halo artifacts on transparent RGBA PNG cutouts (alpha dilation / premultiplied alpha check).
+  - Ensure tiling ground textures show zero visible seams and blend naturally with terrain decals (`moonbase_rover_wheel_tracks`, `aether9_vfx_regolith_silt_scatter`).
+  - Strip or optimize unused/duplicate assets without breaking any references.
+- **Material & Lighting Quality:**
+  - Add subtle micro-surface variation (normal/roughness detail where supported) on metals, glass visors, fabric seats, and rocks.
+  - Tune stark airless lunar sunlight vs. hazy pale butterscotch Martian atmosphere vs. low-Earth-orbit blue limb bounce lighting matching the `skyboxes/` backgrounds.
+  - Ensure additive/screen VFX textures on pure black (`#000000`) use true Additive/Screen blending with zero rectangular border glow.
+
+---
+
+## 3. GAMEPLAY, DIEGETIC UI & IMMERSION POLISH
+Transform static assets into responsive, tactile, playable systems:
+- **Diegetic Analog Gauges & Warning Lamps:**
+  - Slice and wire `aether9_ui_analog_gauges_sheet.png` (needle-free `FUEL`, `O2`, `BATTERY`, `PRESSURE`, `RAD`, `TEMP` dials) with the separate needles so every needle rotates smoothly in code with subtle analog jitter/damping tied to real gameplay state.
+  - Slice and wire `aether9_micro_warning_lamps_sheet.png` (`MASTER ALARM`, `CABIN LEAK`, `O2 LOW`, `FUEL CRIT`, `POWER FAIL`, `THERMAL`, `COMMS LOST`, `FIRE`) to actual failure states with pulsing emissive glow and crisp audio cues if audio hooks exist.
+- **Interactive Malfunction & Repair Loop:**
+  - Connect damaged components (`aether9_micro_damaged_components.png`), localized smoke wisps (`aether9_vfx_cockpit_smoke_2x2.jpg`), micro shock arcs (`aether9_vfx_micro_shock_arcs_2x2.jpg`), and electrical sparks (`aether9_vfx_electrical_sparks_2x2.jpg`) to triggerable ship malfunctions.
+  - Make repair tools (`aether9_repair_toolkit_sheet.png`, `aether9_repair_fire_extinguisher.png`, `aether9_repair_flight_checklist.png`) genuinely usable with clear interaction prompts, progress feedback, and satisfying restored states.
+- **Cockpit, Visor & Atmospheric VFX:**
+  - Layer `aether9_vfx_cockpit_dust_particles.jpg` softly in zero-G interiors, `aether9_vfx_helmet_visor_dust.jpg` on EVA camera HUD (edge-weighted so center visibility stays crystal clear), `aether9_vfx_cryo_ice_crystals.jpg` near LOX/LH2 fueling valves, `aether9_vfx_thruster_sparks.jpg` on engine events, and `aether9_vfx_mars_red_dust_stream.jpg` on Mars exterior scenes.
+- **Game Feel & Controls:**
+  - Tighten camera inertia, interaction raycast/hitbox precision, movement responsiveness across Moon low-G vs. Mars gravity vs. orbital zero-G, and clear visual/UI feedback for every interactive prop (doors, valves, rover, tablet, checklist).
+  - Ensure all sprite sheets (2×2 VFX flipbooks, 2×4 warning lamps, decal sheets) are sliced accurately with clean padding and zero bleed between cells.
+
+---
+
+## 4. PERFORMANCE, STABILITY & CODE QUALITY
+- Check and eliminate frame-time spikes, excessive draw calls (batch/atlas repeated decals, rocks, pebbles, and signage), memory leaks, null/missing asset references, and console warnings.
+- Use object pooling for dust puffs, sparks, smoke, and shock VFX.
+- Keep scripts modular, documented, and strictly separated between gameplay state, rendering/VFX, and UI presentation.
+- Verify responsive scaling across target aspect ratios (16:9 baseline plus ultrawide/smaller viewports).
+
+---
+
+## 5. SAFETY & AUTONOMY RULES
+- Proceed autonomously through all non-destructive edits, refactors, asset optimizations, shader tweaks, and test runs.
+- Before deleting source art originals or overwriting major scene files irreversibly, back them up or keep changes version-controlled.
+- Never fabricate test results: explicitly run available build/test checks, report exact errors fixed, and note anything you could not verify locally.
+
+Begin immediately with Phase 1 (Audit & Inventory) and carry through to Phase 5 without waiting for confirmation.

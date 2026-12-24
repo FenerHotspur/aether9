@@ -16,12 +16,13 @@ float tane=d.r,cz=d.g,bul=d.b;float k=saturate(o*1.15-.10*bul);
 float toz=k*(.16+.84*bul)*.75+smoothstep(.95-o*.95,1.02-o*.62,tane)*saturate(o*3.);toz=saturate(toz);
 float ciz=saturate(cz*(.10+1.1*Cizik));
 float3 c=float3(.58,.565,.54)*toz*Isik*.62+float3(.9,.92,.95)*ciz*Isik*.45;float a=saturate(toz*.50);
-// eldiven: gözün hemen önünde, bulanık; avuç, dört parmak, bilek
-float2 g=(u-Eldiven.xy)*float2(16./9.,1.);g.x*=Yon;float ka=length(g/float2(.135,.17));float el=1.-smoothstep(.70,1.12,ka);
-for(int i=0;i<4;i++){float2 f=g-float2(-.080+.054*i,-.20+.022*abs(i-1.5));el=max(el,1.-smoothstep(.60,1.15,length(f/float2(.034,.125))));}
-float2 b=g-float2(-.150,.035);b=float2(b.x*.77-b.y*.64,b.x*.64+b.y*.77);el=max(el,1.-smoothstep(.60,1.15,length(b/float2(.095,.040))));
-el=max(el,(1.-smoothstep(.105,.150,abs(g.x-.02*g.y)))*smoothstep(.10,.16,g.y));el*=Eldiven.z;
-float3 ec=float3(.30,.30,.29)*(.35+.65*saturate(.6-g.y*1.4+g.x*.8))*(Isik*.55+.03);
+// eldiven: gözün 11 cm önünde, odak dışı ve büyük; avuç, dört parmak, başparmak, aşağıdan çapraz gelen kol
+float2 g=(u-Eldiven.xy)*float2(16./9.,1.);g.x*=Yon;g/=1.75;g.x+=max(g.y-.05,0.)*.62;float ka=length(g/float2(.135,.17));float el=1.-smoothstep(.62,1.20,ka);float ucu=0.;
+for(int i=0;i<4;i++){float2 f=g-float2(-.078+.052*i+.010*(i-1.5)*(-g.y*4.),-.185+.020*abs(i-1.5));float q=1.-smoothstep(.45,1.30,length(f/float2(.036,.120)));el=max(el,q);ucu=max(ucu,q*smoothstep(-.16,-.27,g.y));}
+float2 b=g-float2(-.150,.030);b=float2(b.x*.77-b.y*.64,b.x*.64+b.y*.77);el=max(el,1.-smoothstep(.45,1.25,length(b/float2(.095,.042))));
+el=max(el,(1.-smoothstep(.085,.150,abs(g.x)))*smoothstep(.08,.18,g.y));el*=Eldiven.z;
+float yan=saturate(.62-g.y*.9+g.x*2.2);float kat=.88+.12*sin(g.y*62.+sin(g.x*21.)*1.4);
+float3 ec=lerp(float3(.60,.585,.555)*kat,float3(.20,.21,.22),ucu)*(.22+.78*yan)*(min(Isik,1.6)*.42+.012);ec=lerp(ec,ec*.55,smoothstep(.10,.16,g.y)*(1.-smoothstep(.16,.20,g.y)));
 c=lerp(c,ec,el);a=lerp(a,1.,el);return float4(c*ResolvedView.OneOverPreExposure,a);''',F4,uv=m.n('TextureCoordinate'),D=m.n('TextureObjectParameter',parameter_name='Doku',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),O=m.n('TextureObjectParameter',parameter_name='Orten',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),Isik=m.sp('Isik',0),Cizik=m.sp('Cizik',0),Eldiven=m.vp('Eldiven',(-1,.5,0)),Yon=m.sp('Yon',1))
     e=m.n('ComponentMask',r=True,g=True,b=True,a=False);mel.connect_material_expressions(c,'',e,'');m.cik(e,'MP_EMISSIVE_COLOR')
     a=m.n('ComponentMask',r=False,g=False,b=False,a=True);mel.connect_material_expressions(c,'',a,'');m.cik(a,'MP_OPACITY');m.bit()

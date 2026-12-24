@@ -66,7 +66,9 @@ void UA9VisorDust::Add(float Amount)
 			const float U = (x + 0.5f) / W * 2.f - 1.f, V = (y + 0.5f) / H;
 			const float N = 0.55f + 0.9f * FMath::PerlinNoise2D(FVector2D(x * 0.17 + Amount * 91.0, y * 0.17));
 			float& C = Cells[y * W + x];
-			C = FMath::Min(1.f, C + Amount * (0.55f + 0.75f * V + 0.35f * U * U) * FMath::Max(N, 0.1f) * (1.f - 0.6f * C));
+			// Orta her zaman okunur kalır (sahibin kuralı): merkezde en çok %22, kenarda tam örtü.
+			const float R = FMath::Sqrt(U * U * 0.82f + FMath::Square((V - 0.44f) * 2.f) * 0.78f), Cap = 0.22f + 0.78f * FMath::SmoothStep(0.38f, 0.98f, R);
+			C = FMath::Min(FMath::Max(C, Cap), C + Amount * (0.35f + 1.15f * R + 0.35f * V) * FMath::Max(N, 0.1f) * (1.f - 0.5f * C));
 		}
 	}
 	bChanged = true;
@@ -114,7 +116,7 @@ void UA9VisorDust::Step(float Dt, const FVector& ToSun, const FVector& Forward, 
 	if (bChanged) { Upload(); }
 	Sun = FMath::FInterpTo(Sun, bSunlit ? 1.f : 0.f, Dt, 5.f);
 	const float Into = FMath::Max(0.f, static_cast<float>(FVector::DotProduct(ToSun, Forward)));
-	Glass->SetScalarParameterValue(TEXT("Isik"), Sun * (0.22f + 0.9f * FMath::Pow(Into, 3.f)) + 0.03f);
+	Glass->SetScalarParameterValue(TEXT("Isik"), Sun * (1.05f + 3.2f * FMath::Pow(Into, 3.f)) + 0.05f);
 	Glass->SetScalarParameterValue(TEXT("Cizik"), Scratch);
 	Glass->SetVectorParameterValue(TEXT("Eldiven"), FLinearColor(static_cast<float>(Glove.X), static_cast<float>(Glove.Y), IsWiping() ? 1.f : 0.f, 0.f));
 	Glass->SetScalarParameterValue(TEXT("Yon"), Pass & 1 ? -1.f : 1.f);

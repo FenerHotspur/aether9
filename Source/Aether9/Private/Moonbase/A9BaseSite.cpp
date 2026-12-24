@@ -1311,6 +1311,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	TickFaults(Dt);
 	TickMend(Dt);
 	TickGauges(Dt);
+	TickWorkLamps(Dt);
 	TickCrew(Dt);
 	if (TestJob >= 0)
 	{

@@ -340,3 +340,10 @@ YENI: ITV-01 TERSANESI (v23)
 YENI: HOUSTON ILE KONUSMA (v23)
   Options > Audio > Talk to Houston. Mikrofon kapali gelir. Sag Ctrl ya da LB+RB basiliyken konusulur.
   Windows'ta internetsiz konusma tanima yoksa mikrofonla sorma calismaz; oyun bunu yazar.
+
+YENI: 24 ARALIK
+  Gorev tableti: Tab ya da View. Sayfa: LB/RB ya da Q/E. Yakinlastirma tabletin uzerinde yazar.
+  Vizoru silme (Ay yuzeyi): Z ya da sag cubuga bas. Toz gider, ince cizik kalir. Usse girince firca tozu alir.
+  Sigorta tamiri (yuruyus aracinin ve yakit binasinin arizasi): direkte E. W/S sec, E olc, F (X dugmesi) degistir, Q (B dugmesi) geri cekil.
+  Ibre saga giderse sigorta saglam, solda kalirsa yanmis.
+  Mars gemisi: yemek odasinda HATCH 03, E ile gec. Murettebat odasinda yorgunsan yatakta E ile uyu.

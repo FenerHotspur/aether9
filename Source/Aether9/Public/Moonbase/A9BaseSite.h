@@ -191,6 +191,12 @@ private:
 	void TickGauges(float Dt);
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Hands;
 	TArray<float> HandAt;
+	/** Ay gecesinde yanan sehpalı çalışma lambaları. */
+	void TickWorkLamps(float Dt);
+	UPROPERTY(Transient) TArray<TObjectPtr<class USpotLightComponent>> WorkLamps;
+	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> WorkGlow;
+	float WorkHeat = 0.f;
+	uint8 WorkSet = 0;
 	/** Sigorta tamiri: hangi direk, seçili göz, yanmış göz. Mend < 0: tamir yok. */
 	void TickMend(float Dt);
 	void EndMend();

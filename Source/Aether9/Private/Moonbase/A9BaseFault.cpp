@@ -5,6 +5,7 @@
 
 #include "Moonbase/A9BaseSite.h"
 
+#include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/Aether9CVars.h"
 #include "Engine/StaticMesh.h"
@@ -237,6 +238,7 @@ void AA9BaseSite::TickGauges(float Dt)
 		Part_(TEXT("Is_Cikis"))->SetWorldTransform(FTransform(FVector(444.0, 0.0, 291.0)) * Place(H));
 		Part_(TEXT("Is_Basinc"))->SetWorldTransform(FTransform(FRotator(0.0, -20.0, 0.0), FVector(421.0, -153.0, 196.0)) * Place(H));
 		Part_(TEXT("Is_Duman"))->SetWorldTransform(FTransform(FRotator(0.0, 19.0, 0.0), FVector(423.0, 146.0, 196.0)) * Place(H));
+		Part_(TEXT("Tup9"))->SetWorldTransform(FTransform(FRotator(0.0, 19.0, 0.0), FVector(415.0, 143.0, 92.0)) * Place(H));
 	}
 	// Ölçekler Tools/a9_alet8_doku.py ile aynıdır.
 	static const float Lo[6] = { 0.f, -40.f, 0.f, 0.f, 0.f, 0.f }, Hi[6] = { 60.f, 50.f, 500.f, 1500.f, 2000.f, 2.f };
@@ -253,6 +255,53 @@ void AA9BaseSite::TickGauges(float Dt)
 		HandAt[k] = FMath::FInterpTo(HandAt[k], Want, Dt, 2.4f);
 		Hands[k]->SetWorldTransform(FTransform(FQuat(FVector::ForwardVector, FMath::DegreesToRadians(-HandAt[k])), FVector(-3.6, (k % 3 - 1) * 23.0, k < 3 ? 36.5 : 13.5)) * Board_);
 	}
+}
+
+void AA9BaseSite::TickWorkLamps(float Dt)
+{
+	// Yeri: yaşam modülünün ve yakıt binasının hizmet noktası; yapı çalışmaya başlayınca kurulur, ışığı işin yapıldığı yere bakar.
+	static const EA9Building At[2] = { EA9Building::Habitat, EA9Building::Isru };
+	for (int32 k = 0; k < 2; ++k)
+	{
+		const int32 I = static_cast<int32>(At[k]);
+		if ((WorkSet & (1 << k)) || Rec().Buildings[I].State < static_cast<uint8>(EA9BuildState::Running) || !(Banked & (1 << I)) || Clock < 6.f) { continue; }
+		WorkSet |= 1 << k;
+		const FTransform T = Place(I);
+		const FVector Look = T.TransformPosition(Service(I) + FVector(-20.0, -88.0, 0.0));
+		FVector Best, P;
+		double Room = 0.0;
+		for (int32 a = 0; a < 16; ++a)
+		{
+			const FVector W = Look + FRotator(0.0, a * 22.5, 0.0).Vector() * 330.0;
+			const double Free = Clearance(W, I);
+			if (Free > Room && FVector::Dist2D(W, T.TransformPosition(Service(I))) > 210.0 && BareGround(W, P)) { Room = Free; Best = P; }
+		}
+		if (Room < 60.0) { continue; }
+		UStaticMeshComponent* C = FaultPart(TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Tripod.SM_AL_Tripod"));
+		C->SetWorldLocationAndRotation(Best - FVector(0, 0, 2.0), FRotator(0.0, (Best - Look).Rotation().Yaw, 0.0));
+		C->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+		if (UMaterialInstanceDynamic* D = C->CreateDynamicMaterialInstance(0)) { WorkGlow.Add(D); }
+		USpotLightComponent* L = NewObject<USpotLightComponent>(this);
+		L->SetupAttachment(Root);
+		L->SetMobility(EComponentMobility::Movable);
+		L->SetIntensityUnits(ELightUnits::Candelas);
+		L->SetIntensity(0.f);
+		L->SetLightColor(FLinearColor(1.f, 0.80f, 0.55f));
+		L->SetInnerConeAngle(20.f);
+		L->SetOuterConeAngle(52.f);
+		L->SetAttenuationRadius(2200.f);
+		L->SetCastShadows(false);
+		L->SetLightingChannels(true, true, false);
+		L->RegisterComponent();
+		const FVector From = Best + FVector(0.0, 0.0, 137.0) + (Look - Best).GetSafeNormal2D() * 24.0;
+		L->SetWorldLocationAndRotation(From, (Look + FVector(0.0, 0.0, 95.0) - From).Rotation());
+		WorkLamps.Add(L);
+	}
+	// Akkor lamba: ısınması ve sönmesi yarım saniyeyi bulur. Elektrik yoksa yanmaz.
+	const bool bOn = GA9SunNow < 0.12f && (A9Base::PowerMade(Rec()) > 0.f || Rec().BatteryKwh > 1.f);
+	WorkHeat = FMath::FInterpTo(WorkHeat, bOn ? 1.f : 0.f, Dt, 5.f);
+	for (USpotLightComponent* L : WorkLamps) { L->SetVisibility(WorkHeat > 0.01f); L->SetIntensity(5200.f * WorkHeat * WorkHeat); }
+	for (UMaterialInstanceDynamic* D : WorkGlow) { D->SetScalarParameterValue(TEXT("Yanik"), WorkHeat); }
 }
 
 void AA9BaseSite::DebugFault(int32 I, int32 Kind)
