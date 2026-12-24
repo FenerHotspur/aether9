@@ -3671,6 +3671,12 @@ Mars: the service rover starts on the *	Mars: servicevognen begynder på: *
 Mars: the * works again	Mars: virker igen: *
 Mars: the * has stopped. It asks for service	Mars: stoppet, beder om service: *
 Mars: a dust front is on the horizon. It arrives in about six hours	Mars: en støvfront er i horisonten. Den er her om cirka seks timer
+Library	Bibliotek
+Up / Down: choose      E or Enter: read      Q or Backspace: back	Op / Ned: vælg      E eller Enter: læs      Q eller Backspace: tilbage
+Not on board	Ikke om bord
+The books are in English. Your place is kept.	Bøgerne er på engelsk. Din side bliver husket.
+E: Choose a book	E: Vælg en bog
+Left / Right: Turn the page      Q: Close the book	Venstre / Højre: Vend siden      Q: Luk bogen
 CREW HEALTH	besætningens helbred
 Your badge # mSv	Dit dosimeter # mSv
 DAILY PLAN	dagsplan

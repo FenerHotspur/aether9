@@ -113,7 +113,7 @@ namespace A9Gamepad
 			{ TEXT("W / S: FOLLOW"), TEXT("LEFT STICK: FOLLOW") },
 			{ TEXT("W A S D:"), TEXT("Left stick:") }, { TEXT("A / D:"), TEXT("Left stick:") }, { TEXT("W / S:"), TEXT("Left stick:") }, { TEXT("  A / D"), TEXT("  LEFT STICK") },
 			{ TEXT("LEFT RIGHT: CHANGE, SHIFT x10"), TEXT("D-PAD: CHANGE, LB x10") }, { TEXT("LEFT RIGHT:"), TEXT("D-PAD LEFT RIGHT:") }, { TEXT("UP DOWN:"), TEXT("D-PAD UP DOWN:") },
-			{ TEXT("Up / Down:"), TEXT("D-pad:") }, { TEXT("Arrows:"), TEXT("D-pad:") },
+			{ TEXT("Up / Down:"), TEXT("D-pad:") }, { TEXT("Left / Right:"), TEXT("D-pad:") }, { TEXT("Arrows:"), TEXT("D-pad:") },
 			{ TEXT("E or Enter:"), TEXT("A:") }, { TEXT("Q or Backspace:"), TEXT("B:") }, { TEXT("X or Delete:"), TEXT("X:") }, { TEXT("E or Q:"), TEXT("A or B:") },
 			{ TEXT("BACKSPACE:"), TEXT("B:") }, { TEXT("ENTER:"), TEXT("A:") }, { TEXT("Enter:"), TEXT("A:") }, { TEXT("Esc:"), TEXT("B:") }, { TEXT("TAB:"), TEXT("RB:") },
 			{ TEXT("SHIFT:"), TEXT("RT:") }, { TEXT("CTRL:"), TEXT("LT:") }, { TEXT("H:"), TEXT("Y:") }, { TEXT("M:"), TEXT("X:") }, { TEXT("E:"), TEXT("A:") }, { TEXT("Q:"), TEXT("B:") } };

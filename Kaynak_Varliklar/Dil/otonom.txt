@@ -98,3 +98,9 @@ Mars: the service rover starts on the *|Mars: servicevognen begynder på: *|Mars
 Mars: the * works again|Mars: virker igen: *|Mars: yeniden çalışıyor: *
 Mars: the * has stopped. It asks for service|Mars: stoppet, beder om service: *|Mars: durdu, bakım istiyor: *
 Mars: a dust front is on the horizon. It arrives in about six hours|Mars: en støvfront er i horisonten. Den er her om cirka seks timer|Mars: ufukta bir toz cephesi var. Yaklaşık altı saat sonra burada
+Library|Bibliotek|Kitaplık
+Up / Down: choose      E or Enter: read      Q or Backspace: back|Op / Ned: vælg      E eller Enter: læs      Q eller Backspace: tilbage|Yukarı / Aşağı: seç      E ya da Enter: oku      Q ya da Backspace: geri
+Not on board|Ikke om bord|Burada yok
+The books are in English. Your place is kept.|Bøgerne er på engelsk. Din side bliver husket.|Kitaplar İngilizce. Kaldığın yer saklanır.
+E: Choose a book|E: Vælg en bog|E: Kitap seç
+Left / Right: Turn the page      Q: Close the book|Venstre / Højre: Vend siden      Q: Luk bogen|Sol / Sağ: Sayfayı çevir      Q: Kitabı kapat

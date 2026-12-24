@@ -733,6 +733,7 @@ void AA9BaseSite::FillPanel()
 		break;
 	}
 	case EPanel::Auto: FillAuto(); break;
+	case EPanel::Books: FillBooks(); break;
 	case EPanel::Log:
 		Board->Title = TEXT("Base Log");
 		for (int32 i = B.Log.Num() - 1; i >= 0; --i) { Add(B.Log[i], TEXT(""), true, -1); }
@@ -808,6 +809,7 @@ void AA9BaseSite::PanelUse()
 	}
 	case EPanel::Systems: if (P == 600) { B.NightFirst = static_cast<uint8>((B.NightFirst + 1) % 3); Save(true); } break;
 	case EPanel::Auto: UseAuto(P, false); break;
+	case EPanel::Books: if (Board->Rows[Pick].bEnabled) { OpenBook(P - 900); } return;
 	case EPanel::Horizon: if (P >= 200 && A9Base::TestKit(B, P - 200)) { Save(true); } break;
 	default: break;
 	}
@@ -820,6 +822,13 @@ void AA9BaseSite::PanelInput(float Dt)
 	if (!PC || (Menu && Menu->IsMenuOpen())) { return; }
 	auto Hit = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
 	if (bFlying || (IsValid(Orbit) && Orbit->IsOpen())) { return; }
+	if (IsReading())
+	{
+		if (Hit({ EKeys::Right, EKeys::D, EKeys::SpaceBar, EKeys::PageDown, EKeys::Gamepad_DPad_Right, EKeys::Gamepad_RightShoulder })) { BookKey(1); }
+		else if (Hit({ EKeys::Left, EKeys::A, EKeys::PageUp, EKeys::Gamepad_DPad_Left, EKeys::Gamepad_LeftShoulder })) { BookKey(-1); }
+		else if (Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { BookKey(0); }
+		return;
+	}
 	if (Mend >= 0)
 	{
 		const float Y = PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftY);
@@ -849,7 +858,7 @@ void AA9BaseSite::PanelInput(float Dt)
 		RepeatIn = 0.17f;
 		for (int32 k = 0; k < Board->Rows.Num(); ++k) { Pick = (Pick + (bUp ? -1 : 1) + Board->Rows.Num()) % Board->Rows.Num(); if (!Board->Rows[Pick].bHead) { break; } }
 	}
-	if (Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { OpenPanel(Panel == EPanel::Main ? EPanel::Closed : (Panel == EPanel::Manifest ? EPanel::Cargo : (Panel == EPanel::Yard ? EPanel::Ares : EPanel::Main))); return; }
+	if (Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { OpenPanel(Panel == EPanel::Main || Panel == EPanel::Books ? EPanel::Closed : (Panel == EPanel::Manifest ? EPanel::Cargo : (Panel == EPanel::Yard ? EPanel::Ares : EPanel::Main))); return; }
 	if (Panel == EPanel::Manifest && Hit({ EKeys::X, EKeys::Delete, EKeys::Gamepad_FaceButton_Left }) && RowParam.IsValidIndex(Pick)) { const int32 At = Load.FindLast(RowParam[Pick]); if (At != INDEX_NONE) { Load.RemoveAt(At); } }
 	if (Panel == EPanel::Auto && Hit({ EKeys::X, EKeys::Delete, EKeys::Gamepad_FaceButton_Left }) && RowParam.IsValidIndex(Pick)) { UseAuto(RowParam[Pick], true); }
 	if (Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { PanelUse(); if (Panel == EPanel::Closed) { return; } }

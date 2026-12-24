@@ -3671,6 +3671,12 @@ Mars: the service rover starts on the *	Mars: bakım aracı işe başladı: *
 Mars: the * works again	Mars: yeniden çalışıyor: *
 Mars: the * has stopped. It asks for service	Mars: durdu, bakım istiyor: *
 Mars: a dust front is on the horizon. It arrives in about six hours	Mars: ufukta bir toz cephesi var. Yaklaşık altı saat sonra burada
+Library	Kitaplık
+Up / Down: choose      E or Enter: read      Q or Backspace: back	Yukarı / Aşağı: seç      E ya da Enter: oku      Q ya da Backspace: geri
+Not on board	Burada yok
+The books are in English. Your place is kept.	Kitaplar İngilizce. Kaldığın yer saklanır.
+E: Choose a book	E: Kitap seç
+Left / Right: Turn the page      Q: Close the book	Sol / Sağ: Sayfayı çevir      Q: Kitabı kapat
 CREW HEALTH	mürettebat sağlığı
 Your badge # mSv	Dozimetren # mSv
 DAILY PLAN	günlük plan

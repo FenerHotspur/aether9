@@ -59,6 +59,7 @@
 #include "Industry/A9Geology.h"
 #include "Industry/A9Works.h"
 #include "Language/A9Language.h"
+#include "Library/A9Books.h"
 #include "Talk/A9TalkMind.h"
 #include "Talk/A9ShipTalk.h"
 #include "Health/A9GymRoom.h"
@@ -690,6 +691,9 @@ namespace
 						X.Check(TEXT("Mars inisi: kilavuz, sapma, yakitsiz dusus, elle alcalma"), bMarsOk, MarsText);
 						FString RoboText; const bool bRoboOk = A9MarsSite::SelfTest(RoboText);
 						X.Check(TEXT("Mars robot sahasi: kazi, tasima, su, firtina, onarim"), bRoboOk, RoboText);
+						FString BookText;
+						const bool bBookOk = A9Books::SelfTest(BookText);
+						X.Check(TEXT("kitaplik: sayfa dizme, metinler"), bBookOk, BookText);
 						FString AutoText; const bool bAutoOk = A9Auto::SelfTest(AutoText);
 						X.Check(TEXT("otonom us: komutsuz kurulus, 200 gun yasam, durdurma, sinir, iptal"), bAutoOk, AutoText);
 						FString LabText; const bool bLabOk = A9Lab::SelfTest(LabText);

@@ -281,6 +281,7 @@ void AA9BaseSite::Begin(AA9SurfaceAstronaut* InWho, const FVector& InLander)
 void AA9BaseSite::EndPlay(const EEndPlayReason::Type Reason)
 {
 	if (Board) { Board->RemoveFromParent(); Board = nullptr; }
+	if (Reader) { Reader->RemoveFromParent(); Reader = nullptr; }
 	if (Lounge) { Lounge->Destroy(); Lounge = nullptr; }
 	if (Ops) { Ops->Destroy(); Ops = nullptr; }
 	if (IsValid(Orbit)) { Orbit->Destroy(); Orbit = nullptr; }
@@ -737,6 +738,7 @@ FVector AA9BaseSite::DropFor(const FA9Crate& C) const
 
 void AA9BaseSite::TickCarrier(float Dt)
 {
+	if (!bBots && Rec().bRobots) { BuildBots(Centre); }      // robotlar bu karede çalışmaya başlamış olabilir
 	FA9BaseRecord& B = Rec();
 	const double Max = bResting ? 2600.0 : 330.0;
 	const float Fast = bResting ? 8.f : 1.f;
@@ -953,6 +955,7 @@ FString AA9BaseSite::Prompt(const FVector& P) const
 	if (Ops && PlanFor < 0) { if (const FString T = Ops->Prompt(P); !T.IsEmpty()) { return T; } }
 	if (Geo && PlanFor < 0) { if (const FString T = Geo->Prompt(P); !T.IsEmpty()) { return T; } }
 	if (PlanFor < 0) { if (const FString T = LabPrompt(P); !T.IsEmpty()) { return T; } }
+	if (PlanFor < 0 && AtBooks(P)) { return TEXT("E: Choose a book"); }
 	if (PlanFor < 0 && AtGym(P)) { return TEXT("E: Exercise room"); }
 	if (PlanFor < 0 && AtLab(P)) { return FString::Printf(TEXT("E: Hand over the cores   %d"), A9Geo::Carried(B)); }
 	if (PlanFor == A9Base::N) { return PlanWhy.IsEmpty() ? FString(TEXT("SAFE TO LAND   E: Set the cargo landing place")) : FString::Printf(TEXT("NOT SAFE   %s"), *PlanWhy); }
@@ -996,6 +999,7 @@ bool AA9BaseSite::Use(const FVector& P)
 	if (Ops && PlanFor < 0 && Ops->Use(P)) { return true; }
 	if (Geo && PlanFor < 0 && Geo->Use(P)) { Sound(TEXT("SW_EX_Bip"), 0.35f); return true; }
 	if (PlanFor < 0 && LabUse(P)) { return true; }
+	if (PlanFor < 0 && AtBooks(P)) { OpenPanel(EPanel::Books); Sound(TEXT("SW_EX_Bip"), 0.3f); return true; }
 	if (PlanFor < 0 && AtGym(P)) { Gym = AA9GymRoom::Open(GetWorld(), false); return true; }
 	if (PlanFor < 0 && AtLab(P))
 	{
@@ -1436,6 +1440,7 @@ void AA9BaseSite::Tick(float DeltaSeconds)
 	TickShelter(Dt);
 	TickScreens(Dt);
 	TickLab(Dt);
+	TickBooks();
 	TickHome(Dt);
 	TickCrew(Dt);
 	if (TestJob >= 0)

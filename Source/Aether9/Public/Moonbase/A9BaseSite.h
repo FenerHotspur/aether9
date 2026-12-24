@@ -57,9 +57,11 @@ public:
 	bool IsBreathable(const FVector& P) const;
 	bool IsOnFloor(const FVector& P) const;
 	/** Pano, dinlenme ya da kargo uçuşu girdiyi alıyor mu? */
+	bool IsReading() const;
+	void BookTest(const TArray<FString>& Args);
 	/** Oyuncu drone ya da iniş benzetimindedir: kaskın kendi yazıları görünmez. */
 	bool IsAway() const;
-	bool HasInput() const { return Panel != EPanel::Closed || bResting || bFlying || Mend >= 0 || IsSeated(); }
+	bool HasInput() const { return Panel != EPanel::Closed || IsReading() || bResting || bFlying || Mend >= 0 || IsSeated(); }
 	bool HidesSuit() const { return Mend >= 0 || bResting || bFlying || bLabView || ViewHold > 0.f || IsSeated(); }
 	FString GoalText(FVector& OutWhere, bool& bOutHere) const;
 	void AddKeepOut(TArray<TPair<FVector, double>>& Out) const;
@@ -99,7 +101,7 @@ public:
 	FString LabTest(const TArray<FString>& Args);
 
 private:
-	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares, Geology, Works, Yard, Health, Auto };
+	enum class EPanel : uint8 { Closed, Main, Build, Cargo, Manifest, Systems, Stock, Log, Horizon, Ares, Geology, Works, Yard, Health, Auto, Books };
 	struct FBot
 	{
 		USceneComponent* Root = nullptr;
@@ -314,6 +316,15 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class AA9GeoField> Geo;
 	/** Elde karot var ve SCI-02 panelinin önünde mi? */
 	bool AtLab(const FVector& P) const;
+	// Kitaplık (A9BaseBooks.cpp)
+	void TickBooks();
+	bool AtBooks(const FVector& P) const;
+	void FillBooks();
+	void OpenBook(int32 I);
+	/** 1 sonraki sayfa, -1 önceki, 0 kapat. */
+	void BookKey(int32 Way);
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Shelf;
+	UPROPERTY(Transient) TObjectPtr<class UA9BookWidget> Reader;
 	// Bilim birimleri (A9BaseLab.cpp)
 	void TickLab(float Dt);
 	int32 LabNear(const FVector& P) const;

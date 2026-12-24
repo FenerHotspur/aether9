@@ -168,6 +168,8 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() FA9AutoRecord Auto;
 	/** SCI-02'nin deneyleri (A9Lab). */
 	UPROPERTY() FA9LabRecord Lab;
+	/** Kitaplık: her kitapta kalınan yer (harf). */
+	UPROPERTY() TArray<int32> BookAt;
 	/** Motorlar için sıvı oksijen, kg (Ares Gate). */
 	UPROPERTY() float LoxKg = 0.f;
 	UPROPERTY() bool bDrop = false;          // oyuncunun seçtiği kargo iniş yeri
