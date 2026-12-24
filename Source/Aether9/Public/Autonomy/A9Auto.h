@@ -25,6 +25,8 @@ namespace A9Auto
 	AETHER9_API FString Reason(const FA9BaseRecord& B, const FA9AutoTask& T);
 	/** Çalışan şimdi ne yapıyor (bir satır). */
 	AETHER9_API FString Doing(const FA9BaseRecord& B, int32 W);
+	/** Mürettebatın son işi hakkında tek cümlesi; bir kez söylenir. Boş: anlatacak bir şey yok. */
+	AETHER9_API FString Tale(FA9BaseRecord& B, int32 W);
 	/** Çalışanın gideceği yapı; -1: yok. */
 	AETHER9_API int32 PlaceOf(const FA9BaseRecord& B, int32 W);
 	AETHER9_API const FA9AutoTask* TaskOf(const FA9BaseRecord& B, int32 W);

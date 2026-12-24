@@ -244,6 +244,7 @@ FString AA9BaseSite::CrewTalk(int32 i, bool bChosen)
 	if (i == 0) { for (int32 k = 0; k < A9Base::N; ++k) { if (B.Buildings[k].Fault) { return B.Parts < 1.f ? FString::Printf(TEXT("Mira: %s is down and the parts shelf is empty. Order some, would you?"), A9Base::Buildings()[k].Code) : FString::Printf(TEXT("Mira: %s is acting up. I am on it."), A9Base::Buildings()[k].Code); } } }
 	if (i == 1 && B.Oxygen < 12.f) { return TEXT("Tomas: Oxygen stock is low. I would like that fixed before I start to count breaths."); }
 	if (i == 1 && A9Base::FoodDays(B) < 4.f) { return TEXT("Tomas: We are down to the lentils. Morale is a medical matter."); }
+	if (const FString Tale = A9Auto::Tale(Rec(), i); !Tale.IsEmpty()) { return Tale; }
 	const TArray<const TCHAR*>& L = bChosen ? Work(i) : Small(i);
 	C.Line = (C.Line + 1 + FMath::RandHelper(L.Num() - 1)) % L.Num();
 	return L[C.Line];

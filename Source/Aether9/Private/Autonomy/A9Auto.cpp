@@ -265,7 +265,7 @@ namespace
 				const FA9AutoTask Copy = T;
 				A.Tasks.RemoveAt(Best);
 				X.Task = 0;
-				if (Apply(B, Copy, Out)) { ++X.Jobs; ++A.Finished; }
+				if (Apply(B, Copy, Out)) { ++X.Jobs; ++A.Finished; X.LastJob = Copy.Job; X.LastArg = Copy.Arg; X.LastAt = B.Hours; }
 				Left = FMath::Max(0.f, Left - 0.01f);
 			}
 		}
@@ -368,6 +368,32 @@ FString A9Auto::Doing(const FA9BaseRecord& B, int32 W)
 	}
 	if (W == Carrier && !B.bRobots) { return TEXT("Not here yet"); }
 	return TEXT("Ready");
+}
+
+FString A9Auto::Tale(FA9BaseRecord& B, int32 W)
+{
+	if (!B.Auto.Workers.IsValidIndex(W)) { return FString(); }
+	FA9AutoWorker& X = B.Auto.Workers[W];
+	const uint8 Job = X.LastJob;
+	X.LastJob = 255;
+	// Fırtına ortak haberdir; onun dışında herkes kendi bitirdiği işi anlatır, bir günden eskisini anlatmaz.
+	if (B.Auto.Mars.bStorm && W == Geologist && B.Auto.ToldStorm != B.Auto.Mars.Storms) { B.Auto.ToldStorm = B.Auto.Mars.Storms; return TEXT("X: Mars has gone brown. The machines sit in their shelter and wait. Clever machines."); }
+	if (Job == 255 || B.Hours - X.LastAt > 24.0) { return FString(); }
+	const TCHAR* Code = A9Base::Buildings()[FMath::Clamp(X.LastArg, 0, A9Base::N - 1)].Code;
+	switch (Job)
+	{
+	case Repair: return FString::Printf(TEXT("X: %s is back. I have kept the broken part. You learn more from it than from the new one."), Code);
+	case Service: return FString::Printf(TEXT("X: I have serviced %s. It was not broken. That is the point."), Code);
+	case Unpack: return FString::Printf(TEXT("X: Everything is inside %s now. I counted the bolts. One is missing. One is always missing."), Code);
+	case Commission: return FString::Printf(TEXT("X: %s works. I stood there for a while and listened to it."), Code);
+	case LabStart: return FString::Printf(TEXT("X: I have started a new experiment: %s. Now we wait. That is most of science."), A9Lab::Bench(FMath::Clamp(X.LastArg, 0, A9Lab::Count - 1)).Name);
+	case LabRead: return FString::Printf(TEXT("X: The result is in: %s. Read it on the base board before I start to explain it."), A9Lab::Bench(FMath::Clamp(X.LastArg, 0, A9Lab::Count - 1)).Name);
+	case Field: return FString::Printf(TEXT("X: I came back with a core from place %d. My shoulders know how hard it was."), X.LastArg + 1);
+	case HandOver: return TEXT("X: The cores are in the laboratory. Please do not lean on that table.");
+	case Analyse: return FString::Printf(TEXT("X: We have numbers for place %d. Somebody should go and thank the machine."), X.LastArg + 1);
+	case Tubes: return TEXT("X: I made new core tubes from spare parts. Do not ask which parts.");
+	default: return FString();
+	}
 }
 
 int32 A9Auto::PlaceOf(const FA9BaseRecord& B, int32 W)

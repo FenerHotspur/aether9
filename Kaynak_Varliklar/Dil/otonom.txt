@@ -104,3 +104,14 @@ Not on board|Ikke om bord|Burada yok
 The books are in English. Your place is kept.|Bøgerne er på engelsk. Din side bliver husket.|Kitaplar İngilizce. Kaldığın yer saklanır.
 E: Choose a book|E: Vælg en bog|E: Kitap seç
 Left / Right: Turn the page      Q: Close the book|Venstre / Højre: Vend siden      Q: Luk bogen|Sol / Sağ: Sayfayı çevir      Q: Kitabı kapat
+X: Mars has gone brown. The machines sit in their shelter and wait. Clever machines.|X: Mars er blevet brun. Maskinerne sidder i ly og venter. Kloge maskiner.|X: Mars kahverengi oldu. Makineler sığınakta oturup bekliyor. Akıllı makineler.
+X: * is back. I have kept the broken part. You learn more from it than from the new one.|X: * kører igen. Jeg har gemt den ødelagte del. Man lærer mere af den end af den nye.|X: * yine çalışıyor. Bozuk parçayı sakladım. İnsan ondan yenisinden çok şey öğreniyor.
+X: I have serviced *. It was not broken. That is the point.|X: Jeg har efterset *. Den var ikke i stykker. Det er netop pointen.|X: * bakımını yaptım. Bozuk değildi. Zaten amaç bu.
+X: Everything is inside * now. I counted the bolts. One is missing. One is always missing.|X: Alt er inde i * nu. Jeg talte boltene. Der mangler én. Der mangler altid én.|X: Her şey artık * içinde. Cıvataları saydım. Biri eksik. Hep biri eksiktir.
+X: * works. I stood there for a while and listened to it.|X: * virker. Jeg stod der lidt og lyttede til den.|X: * çalışıyor. Bir süre durup onu dinledim.
+X: I have started a new experiment: *. Now we wait. That is most of science.|X: Jeg har startet et nyt forsøg: *. Nu venter vi. Det er det meste af videnskab.|X: Yeni bir deney başlattım: *. Şimdi bekliyoruz. Bilimin çoğu budur.
+X: The result is in: *. Read it on the base board before I start to explain it.|X: Resultatet er klar: *. Læs det på basens tavle, før jeg begynder at forklare det.|X: Sonuç geldi: *. Ben anlatmaya başlamadan üs panosundan oku.
+X: I came back with a core from place #. My shoulders know how hard it was.|X: Jeg kom tilbage med en borekerne fra sted #. Mine skuldre ved, hvor hård den var.|X: # numaralı yerden bir karotla döndüm. Ne kadar sert olduğunu omuzlarım biliyor.
+X: The cores are in the laboratory. Please do not lean on that table.|X: Borekernerne er i laboratoriet. Lad være med at læne dig op ad det bord.|X: Karotlar laboratuvarda. Lütfen o masaya yaslanma.
+X: We have numbers for place #. Somebody should go and thank the machine.|X: Vi har tal for sted #. Nogen burde gå hen og takke maskinen.|X: # numaralı yerin sayıları elimizde. Birinin gidip makineye teşekkür etmesi gerek.
+X: I made new core tubes from spare parts. Do not ask which parts.|X: Jeg har lavet nye borerør af reservedele. Spørg ikke hvilke.|X: Yedek parçalardan yeni karot tüpleri yaptım. Hangi parçalar olduğunu sorma.

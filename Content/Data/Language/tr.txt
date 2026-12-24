@@ -3677,6 +3677,17 @@ Not on board	Burada yok
 The books are in English. Your place is kept.	Kitaplar İngilizce. Kaldığın yer saklanır.
 E: Choose a book	E: Kitap seç
 Left / Right: Turn the page      Q: Close the book	Sol / Sağ: Sayfayı çevir      Q: Kitabı kapat
+X: Mars has gone brown. The machines sit in their shelter and wait. Clever machines.	X: Mars kahverengi oldu. Makineler sığınakta oturup bekliyor. Akıllı makineler.
+X: * is back. I have kept the broken part. You learn more from it than from the new one.	X: * yine çalışıyor. Bozuk parçayı sakladım. İnsan ondan yenisinden çok şey öğreniyor.
+X: I have serviced *. It was not broken. That is the point.	X: * bakımını yaptım. Bozuk değildi. Zaten amaç bu.
+X: Everything is inside * now. I counted the bolts. One is missing. One is always missing.	X: Her şey artık * içinde. Cıvataları saydım. Biri eksik. Hep biri eksiktir.
+X: * works. I stood there for a while and listened to it.	X: * çalışıyor. Bir süre durup onu dinledim.
+X: I have started a new experiment: *. Now we wait. That is most of science.	X: Yeni bir deney başlattım: *. Şimdi bekliyoruz. Bilimin çoğu budur.
+X: The result is in: *. Read it on the base board before I start to explain it.	X: Sonuç geldi: *. Ben anlatmaya başlamadan üs panosundan oku.
+X: I came back with a core from place #. My shoulders know how hard it was.	X: # numaralı yerden bir karotla döndüm. Ne kadar sert olduğunu omuzlarım biliyor.
+X: The cores are in the laboratory. Please do not lean on that table.	X: Karotlar laboratuvarda. Lütfen o masaya yaslanma.
+X: We have numbers for place #. Somebody should go and thank the machine.	X: # numaralı yerin sayıları elimizde. Birinin gidip makineye teşekkür etmesi gerek.
+X: I made new core tubes from spare parts. Do not ask which parts.	X: Yedek parçalardan yeni karot tüpleri yaptım. Hangi parçalar olduğunu sorma.
 CREW HEALTH	mürettebat sağlığı
 Your badge # mSv	Dozimetren # mSv
 DAILY PLAN	günlük plan

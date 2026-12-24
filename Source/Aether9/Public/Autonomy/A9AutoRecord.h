@@ -28,6 +28,10 @@ struct FA9AutoWorker
 	UPROPERTY() int32 Jobs = 0;              // bitirdiği iş
 	UPROPERTY() float Hours = 0.f;
 	UPROPERTY() bool bStopped = false;
+	/** Son biten iş: mürettebat onu bir kez anlatır. 255 = anlatacak bir şey yok. */
+	UPROPERTY() uint8 LastJob = 255;
+	UPROPERTY() int32 LastArg = 0;
+	UPROPERTY() double LastAt = 0.0;
 };
 
 USTRUCT()
@@ -53,6 +57,7 @@ struct FA9AutoRecord
 	UPROPERTY() float DayDug = 0.f;
 	UPROPERTY() float DayScience = 0.f;
 	UPROPERTY() FA9MarsSiteRecord Mars;
+	UPROPERTY() int32 ToldStorm = 0;         // anlatılan son Mars fırtınası
 	/** Kaydedilmez: üs sahnesi açık mı; sahnenin yer bulması istenen yapı. */
 	bool bLive = false;
 	int32 PlaceWish = -1;
