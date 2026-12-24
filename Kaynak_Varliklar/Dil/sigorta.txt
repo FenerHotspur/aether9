@@ -1,0 +1,5 @@
+A fuse melted: lights|En sikring er smeltet: lys|Bir sigorta eridi: ışık
+A fuse melted: workshop|En sikring er smeltet: værksted|Bir sigorta eridi: atölye
+A fuse melted: water and air|En sikring er smeltet: vand og luft|Bir sigorta eridi: su ve hava
+A fuse melted: garden and kitchen|En sikring er smeltet: have og køkken|Bir sigorta eridi: sera ve mutfak
+Smoke behind the fuse board. The wire does not melt, the machines pay for it|Røg bag sikringstavlen. Tråden smelter ikke, det er maskinerne, der betaler|Sigorta panosunun arkasından duman geliyor. Tel erimez, bedelini makineler öder

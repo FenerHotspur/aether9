@@ -178,13 +178,15 @@ float A9Floor::Draw(const FA9BaseRecord& B)
 void A9Floor::Tick(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& News)
 {
 	if (!B.Floor.bOpen || Hours <= 0.f) { return; }
+	Fuses(B, Hours, bPower, News);
+	const bool bGarden = bPower && Live(B, 3);
 	FShared Tanks(B);
 	TArray<FA9StockItem>& S = B.Floor.Stock;
 	for (FA9MachineSave& M : B.Floor.Machines)
 	{
 		const FA9MachineData* D = Machine(M.Machine);
 		if (!D) { continue; }
-		const FString Said = A9Prod::Tick(M, *D, Recipe(M.Recipe), S, Hours, bPower);
+		const FString Said = A9Prod::Tick(M, *D, Recipe(M.Recipe), S, Hours, bPower && Live(B, CircuitOf(M.Machine)));
 		if (!Said.IsEmpty()) { News.Add(Said); }
 	}
 	// Mürettebatın verdiği: kişi başına günde yaklaşık 1 kg CO2 ve temizlenecek su (NASA BVAD'daki sıra). Depo sınırlı.
@@ -201,7 +203,7 @@ void A9Floor::Tick(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& 
 		const float W = C->WaterL_PerHour * Hours * 0.1f, N = C->NutrientUnits_PerHour * Hours;
 		const bool bFed = A9Prod::Have(S, TagWater) > W + 5.f;                                           // son 5 kg su insanındır
 		const bool bRich = A9Prod::Have(S, TagNutrient) >= N;                                            // besin bitince bitki ölmez, durur gibi yavaşlar
-		if (bPower && bFed)
+		if (bGarden && bFed)
 		{
 			A9Prod::Add(S, TagWater, -W);
 			if (!bRipe)
@@ -216,12 +218,12 @@ void A9Floor::Tick(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& 
 		else
 		{
 			const float Was = X.Health;
-			X.Health = FMath::Max(0.f, X.Health - (bPower ? 0.035f : 0.012f) * Hours);                    // susuzluk karanlıktan çabuk öldürür
-			if (Was >= 0.5f && X.Health < 0.5f) { News.Add(FString::Printf(TEXT("%s: the leaves hang. %s"), *C->DisplayName.ToString(), bPower ? TEXT("No water") : TEXT("No light"))); }
+			X.Health = FMath::Max(0.f, X.Health - (bGarden ? 0.035f : 0.012f) * Hours);                    // susuzluk karanlıktan çabuk öldürür
+			if (Was >= 0.5f && X.Health < 0.5f) { News.Add(FString::Printf(TEXT("%s: the leaves hang. %s"), *C->DisplayName.ToString(), bGarden ? TEXT("No water") : TEXT("No light"))); }
 			if (X.Health <= 0.f) { News.Add(FString::Printf(TEXT("%s: the plants died"), *C->DisplayName.ToString())); X = FA9BedSave(); }
 		}
 	}
-	Robots(B, Hours, bPower, News);
+	Robots(B, Hours, bGarden, News);
 }
 
 void A9Floor::Robots(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& News)
@@ -277,6 +279,83 @@ void A9Floor::Robots(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>
 		FString Why;
 		if (M && D && R && M->Recipe.IsNone() && M->State != static_cast<uint8>(EA9MachineState::Faulted) && A9Prod::Start(*M, *D, TEXT("RCP_Food_Dehydrate"), *R, S, Why)) { News.Add(TEXT("The cart took the harvest to the food dryer")); }
 	}
+}
+
+// ---------------------------------------------------------------- sigortalar
+int32 A9Floor::CircuitOf(FName Id)
+{
+	const FString N = Id.ToString();
+	return N.Contains(TEXT("_WS_")) ? 1 : (N.Contains(TEXT("_WT_")) || N.Contains(TEXT("_LS_")) ? 2 : 3);
+}
+
+EA9Fuse A9Floor::Fuse(const FA9BaseRecord& B, int32 C) { return B.Floor.Fuses.IsValidIndex(C) ? static_cast<EA9Fuse>(B.Floor.Fuses[C]) : EA9Fuse::Good; }
+bool A9Floor::Live(const FA9BaseRecord& B, int32 C) { const EA9Fuse F = Fuse(B, C); return F == EA9Fuse::Good || F == EA9Fuse::Wire; }
+float A9Floor::Heat(const FA9BaseRecord& B, int32 C) { return B.Floor.FuseHeat.IsValidIndex(C) ? B.Floor.FuseHeat[C] : 0.f; }
+
+void A9Floor::SetFuse(FA9BaseRecord& B, int32 C, EA9Fuse State)
+{
+	if (C < 0 || C >= Circuits) { return; }
+	while (B.Floor.Fuses.Num() < Circuits) { B.Floor.Fuses.Add(static_cast<uint8>(EA9Fuse::Good)); }
+	while (B.Floor.FuseHeat.Num() < Circuits) { B.Floor.FuseHeat.Add(0.f); }
+	if (B.Floor.Fuses[C] != static_cast<uint8>(State)) { B.Floor.Fuses[C] = static_cast<uint8>(State); B.Floor.FuseHeat[C] = 0.f; }      // yeni parça soğuktur
+}
+
+float A9Floor::Load(const FA9BaseRecord& B, int32 C)
+{
+	if (C == 0) { return LightKw; }
+	float Kw = 0.f;
+	for (const FA9MachineSave& M : B.Floor.Machines)
+	{
+		if (CircuitOf(M.Machine) != C || M.Recipe.IsNone() || M.State == static_cast<uint8>(EA9MachineState::Faulted) || M.State == static_cast<uint8>(EA9MachineState::Offline)) { continue; }
+		if (const FA9RecipeData* R = Recipe(M.Recipe)) { Kw += R->PowerKW; }
+	}
+	if (C == 3) { for (const FA9BedSave& X : B.Floor.Beds) { if (const FA9CropData* P = Growth(X) < 1.f ? Crop(X.Crop) : nullptr) { Kw += P->PowerKW; } } }
+	return Kw;
+}
+
+void A9Floor::Fuses(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& News)
+{
+	static const TCHAR* Dead[Circuits] = { TEXT("A fuse melted: lights"), TEXT("A fuse melted: workshop"), TEXT("A fuse melted: water and air"), TEXT("A fuse melted: garden and kitchen") };
+	for (int32 c = 0; c < Circuits; ++c) { SetFuse(B, c, Fuse(B, c)); }
+	for (int32 c = 0; c < Circuits; ++c)
+	{
+		float& Q = B.Floor.FuseHeat[c];
+		const EA9Fuse F = Fuse(B, c);
+		const float R = bPower && Live(B, c) ? Load(B, c) / FuseKw : 0.f, Over = R * R - FuseHold * FuseHold;
+		if (Over <= 0.f) { Q *= FMath::Exp(-Hours / 0.3f); continue; }
+		const float Was = Q;
+		Q = FMath::Min(4.f, Q + Over / FuseHours * Hours);
+		if (F == EA9Fuse::Good && Q >= 1.f) { SetFuse(B, c, EA9Fuse::Blown); News.Add(Dead[c]); }
+		else if (F == EA9Fuse::Wire && Q >= 1.f)
+		{
+			// Tel erimez; ısıyı o devrenin makineleri öder.
+			if (Was < 1.f) { News.Add(TEXT("Smoke behind the fuse board. The wire does not melt, the machines pay for it")); }
+			for (FA9MachineSave& M : B.Floor.Machines) { if (!M.Recipe.IsNone() && CircuitOf(M.Machine) == c) { M.Condition = FMath::Max(0.f, M.Condition - 12.f * Over * Hours); } }
+		}
+	}
+}
+
+bool A9Floor::FuseTest(FString& Out)
+{
+	auto Run = [](FA9BaseRecord& B, std::initializer_list<TPair<const TCHAR*, const TCHAR*>> L) { Open(B); for (const auto& P : L) { if (FA9MachineSave* M = Find(B, P.Key)) { M->Recipe = P.Value; M->State = static_cast<uint8>(EA9MachineState::Running); } } };
+	auto Until = [](FA9BaseRecord& B, int32 C, float Max) { TArray<FString> N; float T = 0.f; while (T < Max && Fuse(B, C) == EA9Fuse::Good) { Fuses(B, 0.02f, true, N); T += 0.02f; } return T; };
+	const TPair<const TCHAR*, const TCHAR*> O2(TEXT("MCH_LS_O2Electrolysis"), TEXT("RCP_LS_Electrolysis")), Co(TEXT("MCH_LS_CO2Scrubber"), TEXT("RCP_LS_CO2Scrub")), Ro(TEXT("MCH_WT_ROSkid"), TEXT("RCP_WT_PurifyGrey"));
+	FA9BaseRecord One, Two, All, Wire;
+	Run(One, { O2 }); Run(Two, { O2, Co }); Run(All, { O2, Co, Ro }); Run(Wire, { O2, Co, Ro });
+	const float T1 = Until(One, 2, 48.f), T2 = Until(Two, 2, 48.f), T3 = Until(All, 2, 48.f);
+	// Bir devre yanınca öbürleri yaşar; sökülen sigorta başka gözde çalışır.
+	const bool bAlone = !Live(All, 2) && Live(All, 0) && Live(All, 1) && Live(All, 3);
+	SetFuse(All, 3, EA9Fuse::Empty); SetFuse(All, 2, EA9Fuse::Good);
+	const bool bSwap = Live(All, 2) && !Live(All, 3);
+	SetFuse(Wire, 2, EA9Fuse::Wire);
+	TArray<FString> N;
+	for (int32 i = 0; i < 100; ++i) { Fuses(Wire, 0.02f, true, N); }
+	const FA9MachineSave* M = Find(Wire, TEXT("MCH_LS_O2Electrolysis"));
+	const bool bWire = Live(Wire, 2) && N.Num() == 1 && M && M->Condition < 90.f;
+	FA9BaseRecord Old;
+	const bool bOld = Live(Old, 0) && Live(Old, 3);
+	Out = FString::Printf(TEXT("tek makine %.0f sa dayanır, iki %.1f sa, üç %.2f sa; yalnız o devre %d, yer değişir %d, tel makineyi yer %d (%.0f %%), eski kayıt %d"), T1, T2, T3, bAlone, bSwap, bWire, M ? M->Condition : -1.f, bOld);
+	return T1 >= 47.9f && T2 > 1.f && T2 < 12.f && T3 < 0.6f && bAlone && bSwap && bWire && bOld;
 }
 
 bool A9Floor::RobotsTest(FString& Out)

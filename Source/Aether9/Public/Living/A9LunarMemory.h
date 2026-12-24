@@ -60,6 +60,19 @@ struct AETHER9_API FA9EventNote
 	UPROPERTY() FDateTime When = FDateTime(0);
 };
 
+/** Oyuncunun yerini değiştirdiği eşya: bırakıldığı yerde bulunur. */
+USTRUCT()
+struct AETHER9_API FA9ThingSave
+{
+	GENERATED_BODY()
+	UPROPERTY() FName Room;
+	UPROPERTY() uint8 Item = 0;              // odadaki sırası
+	UPROPERTY() int8 Socket = -1;            // takılı olduğu yuva
+	UPROPERTY() uint8 Mark = 0;              // eşyanın kendi hali (sigorta: EA9Fuse)
+	UPROPERTY() FVector At = FVector::ZeroVector;
+	UPROPERTY() FRotator Turn = FRotator::ZeroRotator;
+};
+
 USTRUCT()
 struct AETHER9_API FA9LunarMemoryRecord
 {
@@ -87,6 +100,8 @@ struct AETHER9_API FA9LunarMemoryRecord
 	UPROPERTY() bool bLaunchStar = false;
 	/** Yüzeyde yaşanan olaylar, en çok 40. */
 	UPROPERTY() TArray<FA9EventNote> Events;
+	/** Yeri değişen eşyalar, en çok 200. */
+	UPROPERTY() TArray<FA9ThingSave> Things;
 };
 
 UCLASS()

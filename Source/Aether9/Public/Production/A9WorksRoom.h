@@ -36,6 +36,8 @@ private:
 	void Plants();
 	void Words();
 	void Use();
+	void BuildFuses(const FVector3f (&Six)[6]);
+	void ShowFuses(float Dt, bool bGrid);
 	void Sound(const TCHAR* Path, float Volume, float InPitch, const FVector& Where) const;
 
 	/** Robotlar (A9WorksBots.cpp). */
@@ -64,6 +66,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class UA9Touch> Touch;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Air;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Hum;
+	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> BoardHum;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Board;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Lamps;
 	TWeakObjectPtr<AActor> Before;
 	TArray<FThing> Things;
 	TArray<int32> Racks;                 // Things sırası
@@ -74,6 +79,7 @@ private:
 	int32 Near = -1, Bed = -1, Choice = 0;
 	uint32 Drawn = 0;
 	bool bOpen = false, bFixed = false;
-	float Juice = 1.f;
+	float Juice = 1.f, Spark = 0.f, Buzz = 0.f;
+	int32 FirstFuse = -1;
 	int32 TestPower = -1;
 };

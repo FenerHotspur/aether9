@@ -624,6 +624,8 @@ namespace
 					X.Check(TEXT("uretim makineleri: malzeme, elektrik, asinma, ariza, tamir"), bMade, MadeText);
 					FString CrewText2; const bool bBots = A9Floor::RobotsTest(CrewText2);
 					X.Check(TEXT("atolye robotlari: tasir, uyarir, bozulur, onarilir, elektriksiz durur"), bBots, CrewText2);
+					FString FuseText; const bool bFuse = A9Floor::FuseTest(FuseText);
+					X.Check(TEXT("sigorta: asiri yukte erir, yer degisir, tel makineyi yer"), bFuse, FuseText);
 					FString RiseText; const bool bRise = A9Ascent::SelfTest(RiseText);
 					X.Check(TEXT("Mars kalkis araci: ucus ITV-01'e yeter, eksik oksijenle yetmez, hazir olmadan inilmez"), bRise, RiseText);
 					FString TouchText; const bool bTouch = UA9Touch::SelfTest(TouchText);

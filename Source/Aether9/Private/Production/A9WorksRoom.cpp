@@ -137,6 +137,7 @@ AA9WorksRoom* AA9WorksRoom::Open(UWorld* World)
 		{ TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Telsiz.SM_AL_Telsiz"), FVector(58, -226, 88.5), 100.0 },
 		{ TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Kartus.SM_AL_Kartus"), FVector(-62, -224, 88.5), 84.0 } };
 	for (const FLay& L : Lay) { const int32 I = G->Touch->Put(L.Path, L.At, FRotator(0.0, L.Turn, 0.0)); G->Touch->Light(I, Bench); }
+	G->BuildFuses(Bench);
 	auto Loop = [G](const TCHAR* Path, bool bPlaced)
 	{
 		UAudioComponent* A = NewObject<UAudioComponent>(G);
@@ -152,6 +153,8 @@ AA9WorksRoom* AA9WorksRoom::Open(UWorld* World)
 	G->Air->FadeIn(0.8f, 0.45f);
 	G->Hum = Loop(TEXT("/Game/Aether9/Station/Audio/SW_IS_Hava.SW_IS_Hava"), true);
 	G->Hum->SetPitchMultiplier(0.55f);
+	G->BoardHum = Loop(TEXT("/Game/Aether9/Moonbase/Audio/SW_SG_Ugultu.SW_SG_Ugultu"), true);
+	G->BoardHum->SetRelativeLocation(FVector(132.0, -276.0, 150.0));
 
 	G->Eye = World->SpawnActor<ACameraActor>();
 	UCameraComponent* C = G->Eye->GetCameraComponent();
@@ -174,10 +177,109 @@ AA9WorksRoom* AA9WorksRoom::Open(UWorld* World)
 	return G;
 }
 
+// Sigorta panosu: çekmece dolabının üstündeki duvar. Yuvadaki eşya devrenin kendisidir.
+namespace
+{
+	const FVector BoardAt(132.0, -279.0, 150.0);
+	const TCHAR* FuseMesh[4] = { nullptr, TEXT("/Game/Aether9/Production/Meshes/SM_A9_SG_Sigorta.SM_A9_SG_Sigorta"), TEXT("/Game/Aether9/Production/Meshes/SM_A9_SG_SigortaYanik.SM_A9_SG_SigortaYanik"), TEXT("/Game/Aether9/Production/Meshes/SM_A9_SG_Tel.SM_A9_SG_Tel") };
+}
+
+void AA9WorksRoom::BuildFuses(const FVector3f (&Six)[6])
+{
+	auto Put = [&](const TCHAR* N, const FVector& Where) -> UStaticMeshComponent*
+	{
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Production/Meshes/%s.%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!M) { return nullptr; }
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+		C->SetStaticMesh(M);
+		C->SetMobility(EComponentMobility::Movable);
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->SetCastShadow(false);
+		C->SetLightingChannels(false, true, false);
+		C->SetupAttachment(Root);
+		C->SetRelativeLocationAndRotation(Where, FRotator(0.0, 90.0, 0.0));
+		for (int32 k = 0; k < 6; ++k) { C->SetCustomPrimitiveDataVector3(k * 3, FVector(Six[k])); }
+		C->SetCustomPrimitiveDataFloat(18, 1.f);
+		C->RegisterComponent();
+		return C;
+	};
+	Touch->Room = TEXT("Works");
+	Board = Put(TEXT("SM_A9_SG_Pano"), BoardAt);
+	if (!Board) { UE_LOG(LogA9Floor, Warning, TEXT("[A9] ATOLYE sigorta panosu yok")); Touch->Recall(); return; }
+	Touch->Solid(FBox(FVector(104, -281, 74), FVector(160, -229, 86.5)));                // çekmece dolabının üstü
+	FirstFuse = -1;
+	for (int32 c = 0; c < A9Floor::Circuits; ++c)
+	{
+		// Panonun y'si odada -x'tir (90 derece dönük).
+		const FVector At = BoardAt + FVector(24.0 - 16.0 * c, 7.6, -4.0);
+		Lamps.Add(Put(TEXT("SM_A9_SG_Lamba"), BoardAt + FVector(24.0 - 16.0 * c, 5.0, -18.5)));
+		Touch->Socket(At, FRotator(0.0, 90.0, 0.0), TEXT("SM_A9_SG_"));
+		const int32 I = Touch->Put(FuseMesh[1], At, FRotator(0.0, 90.0, 0.0));
+		if (FirstFuse < 0) { FirstFuse = I; }
+		Touch->Light(I, Six);
+		Touch->SetMark(I, static_cast<uint8>(EA9Fuse::Good), nullptr);
+		if (I >= 0) { Touch->Seat(I, c); }
+	}
+	for (int32 k = 0; k < 2; ++k) { const int32 I = Touch->Put(FuseMesh[1], FVector(118.0 + k * 7.0, -243.0 - k * 3.0, 88.9), FRotator(90.0, 20.0 + k * 34.0, 0.0)); Touch->Light(I, Six); Touch->SetMark(I, static_cast<uint8>(EA9Fuse::Good), nullptr); }
+	{ const int32 I = Touch->Put(FuseMesh[3], FVector(40.0, -222.0, 89.2), FRotator(90.0, 60.0, 0.0)); Touch->Light(I, Six); Touch->SetMark(I, static_cast<uint8>(EA9Fuse::Wire), nullptr); }
+	Touch->Recall();
+	FA9BaseRecord& B = Rec();
+	for (int32 i = FirstFuse; i < FirstFuse + A9Floor::Circuits + 3; ++i) { if (Touch->Mark(i) == static_cast<uint8>(EA9Fuse::Blown)) { Touch->SetMark(i, Touch->Mark(i), FuseMesh[2]); } }
+	for (int32 c = 0; c < A9Floor::Circuits; ++c)
+	{
+		const int32 I = Touch->InSocket(c);
+		if (I < 0) { A9Floor::SetFuse(B, c, EA9Fuse::Empty); }
+		else if (A9Floor::Fuse(B, c) == EA9Fuse::Blown) { Touch->SetMark(I, static_cast<uint8>(EA9Fuse::Blown), FuseMesh[2]); }      // oyuncu yokken erimiş
+		else { A9Floor::SetFuse(B, c, static_cast<EA9Fuse>(Touch->Mark(I))); }
+	}
+	Touch->OnSocket = [this](int32 S, int32 I)
+	{
+		FA9BaseRecord& R = Rec();
+		const bool bWas = A9Floor::Live(R, S);
+		const float Load = bWas ? A9Floor::Load(R, S) : 0.f;
+		A9Floor::SetFuse(R, S, I < 0 ? EA9Fuse::Empty : static_cast<EA9Fuse>(Touch->Mark(I)));
+		// Yük altında çekilen sigorta kıvılcım atar.
+		if (I < 0 && Load > 0.3f) { Sound(TEXT("/Game/Aether9/Moonbase/Audio/SW_SG_Ark"), FMath::Clamp(0.25f + Load * 0.12f, 0.25f, 0.8f), 1.f, BoardAt); Spark = 0.12f; }
+	};
+}
+
+void AA9WorksRoom::ShowFuses(float Dt, bool bGrid)
+{
+	if (!Board || FirstFuse < 0) { return; }
+	FA9BaseRecord& B = Rec();
+	float Hot = 0.f;
+	for (int32 c = 0; c < A9Floor::Circuits; ++c)
+	{
+		const int32 I = Touch->InSocket(c);
+		const EA9Fuse F = A9Floor::Fuse(B, c);
+		if (I >= 0 && F == EA9Fuse::Blown && Touch->Mark(I) == static_cast<uint8>(EA9Fuse::Good))
+		{
+			Touch->SetMark(I, static_cast<uint8>(EA9Fuse::Blown), FuseMesh[2]);
+			Sound(TEXT("/Game/Aether9/Moonbase/Audio/SW_SG_Yan"), 0.9f, 1.f, BoardAt);
+			Spark = 0.09f;
+		}
+		const bool bLive = bGrid && A9Floor::Live(B, c);
+		const float Q = A9Floor::Heat(B, c);
+		if (bLive) { Hot = FMath::Max(Hot, Q); }
+		// Yeşil: akım var. Sarı: tel ısınıyor. Kırmızı: erimiş. Sönük: boş yuva ya da şebeke yok.
+		if (Lamps.IsValidIndex(c) && Lamps[c]) { Lamps[c]->SetCustomPrimitiveDataFloat(19, F == EA9Fuse::Blown && bGrid ? 3.f : (!bLive ? 0.f : (Q > 0.35f ? 2.f : 1.f))); }
+	}
+	// Uğultu sıcaklıkla yükselir: göz başka yerdeyken kulak haber verir.
+	const float Want = Hot > 0.05f ? FMath::Clamp(Hot, 0.f, 1.2f) : 0.f;
+	Buzz = FMath::FInterpTo(Buzz, Want, Dt, 2.f);
+	if (BoardHum)
+	{
+		if (Buzz > 0.03f) { if (!BoardHum->IsPlaying()) { BoardHum->Play(); } BoardHum->SetVolumeMultiplier(0.15f + 0.75f * Buzz); BoardHum->SetPitchMultiplier(0.96f + 0.10f * Buzz); }
+		else if (BoardHum->IsPlaying()) { BoardHum->Stop(); }
+	}
+	Spark = FMath::Max(0.f, Spark - Dt);
+}
+
 void AA9WorksRoom::Leave()
 {
 	if (!bOpen) { return; }
 	bOpen = false;
+	if (Touch) { Touch->Remember(); }
 	A9LunarMemory::Save();
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
 	{
@@ -377,9 +479,9 @@ void AA9WorksRoom::Show(float Dt)
 	const int32 Era = A9Tech::Era(B);
 	const bool bPower = TestPower >= 0 ? TestPower > 0 : (A9Base::Powered(B, EA9Building::Storage) || bFixed);
 	// Elektrik gidince lambalar bir an titrer ve söner; pilli kırmızı acil lamba kalır (malzemede).
-	const float Goal = bPower ? 1.f : 0.f;
-	Juice = FMath::FInterpConstantTo(Juice, Goal, Dt, bPower ? 1.6f : 2.4f);
-	const float Room = Juice > 0.01f && Juice < 0.99f ? Juice * (FMath::Sin(Clock * 47.f) > -0.35f ? 1.f : 0.25f) : Juice;
+	const bool bLight = bPower && A9Floor::Live(B, 0);
+	Juice = FMath::FInterpConstantTo(Juice, bLight ? 1.f : 0.f, Dt, bLight ? 1.6f : 2.4f);
+	const float Room = Spark > 0.f ? 1.35f : Juice > 0.01f && Juice < 0.99f ? Juice * (FMath::Sin(Clock * 47.f) > -0.35f ? 1.f : 0.25f) : Juice;
 	for (UStaticMeshComponent* C : Parts) { if (C) { C->SetCustomPrimitiveDataFloat(18, Room); } }
 	// Elinle geçerken yapraklar oynar.
 	const bool bBrush = Bed >= 0 && Speed.Size2D() > 40.0 && FMath::Abs(At.Y) > 95.0;
@@ -397,7 +499,8 @@ void AA9WorksRoom::Show(float Dt)
 		const bool bKnown = !M || A9Floor::Unlocked(Own->Machine, Era);
 		const bool bRun = M && M->State == static_cast<uint8>(EA9MachineState::Running);
 		float Lamp = 0.f;
-		if (bPower && bKnown) { Lamp = !M ? 1.f : (M->State == static_cast<uint8>(EA9MachineState::Faulted) ? 3.f : (M->State == static_cast<uint8>(EA9MachineState::Starved) || M->Condition < 40.f ? 2.f : 1.f)); }
+		const bool bOn = bPower && (Own->Machine.IsNone() || A9Floor::Live(B, A9Floor::CircuitOf(Own->Machine)));
+		if (bOn && bKnown) { Lamp = !M ? 1.f : (M->State == static_cast<uint8>(EA9MachineState::Faulted) ? 3.f : (M->State == static_cast<uint8>(EA9MachineState::Starved) || M->Condition < 40.f ? 2.f : 1.f)); }
 		UStaticMeshComponent* C = Things[i].Mesh;
 		C->SetCustomPrimitiveDataFloat(18, Room);
 		C->SetCustomPrimitiveDataFloat(19, Lamp);
@@ -405,16 +508,16 @@ void AA9WorksRoom::Show(float Dt)
 		{
 			const FA9RecipeData* R = bRun ? A9Floor::Recipe(M->Recipe) : nullptr;
 			const float Done = R ? M->Minutes / FMath::Max(R->DurationMinutes, 1.f) : 0.f;
-			const FVector Off = bRun && bPower ? FVector(8.0 * FMath::Sin(Clock * 0.7), 14.0 * FMath::Sin(Clock * 3.1), 10.0 * Done) : FVector::ZeroVector;
+			const FVector Off = bRun && bOn ? FVector(8.0 * FMath::Sin(Clock * 0.7), 14.0 * FMath::Sin(Clock * 3.1), 10.0 * Done) : FVector::ZeroVector;
 			C->SetRelativeLocation(P.At + FRotator(0.0, P.Yaw, 0.0).RotateVector(Off));
 		}
-		else if (N.EndsWith(TEXT("_Baski"))) { const float T = FMath::Frac(Clock * 0.35f); C->SetRelativeLocation(P.At - FVector(0, 0, bRun && bPower ? 9.0 * FMath::Square(FMath::Max(0.f, FMath::Sin(T * PI))) : 0.0)); }
+		else if (N.EndsWith(TEXT("_Baski"))) { const float T = FMath::Frac(Clock * 0.35f); C->SetRelativeLocation(P.At - FVector(0, 0, bRun && bOn ? 9.0 * FMath::Square(FMath::Max(0.f, FMath::Sin(T * PI))) : 0.0)); }
 		else if (N.EndsWith(TEXT("_Cekmece")))
 		{
 			Drawer = FMath::FInterpTo(Drawer, FVector::Dist2D(At, P.At) < 150.0 && FVector::DotProduct((P.At - At).GetSafeNormal2D(), FRotator(0.f, Yaw, 0.f).Vector()) > 0.9 ? 1.f : 0.f, Dt, 3.f);
 			C->SetRelativeLocation(P.At + FRotator(0.0, P.Yaw, 0.0).RotateVector(FVector(26.0 * Drawer, 0, 0)));
 		}
-		if (bRun && bPower) { const double D = FVector::Dist2D(P.At, At); if (D < LoudAt) { LoudAt = D; Loud = i; } }
+		if (bRun && bOn) { const double D = FVector::Dist2D(P.At, At); if (D < LoudAt) { LoudAt = D; Loud = i; } }
 	}
 	if (Hum)
 	{
@@ -422,7 +525,8 @@ void AA9WorksRoom::Show(float Dt)
 		else if (Hum->IsPlaying()) { Hum->FadeOut(0.5f, 0.f); }
 	}
 	Plants();
-	TickBots(Dt, bPower);
+	ShowFuses(Dt, bPower);
+	TickBots(Dt, bPower && A9Floor::Live(B, 3));
 }
 
 void AA9WorksRoom::Words()
@@ -509,6 +613,14 @@ FString AA9WorksRoom::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("tamir") && Args.Num() > 1) { A9Floor::Repair(B, FName(*Args[1]), Why); }
 	else if (A == TEXT("al") && Touch) { Touch->Grab(Eye); }
 	else if (A == TEXT("robot")) { return BotState(); }
+	else if (A == TEXT("sigorta"))      // sigorta [tak <eşya> <göz> | cek <göz> | isit <göz> <saat>]
+	{
+		if (Args.Num() > 3 && Args[1] == TEXT("tak")) { const int32 I = FirstFuse + FCString::Atoi(*Args[2]), S = FCString::Atoi(*Args[3]); if (Touch->InSocket(S) < 0) { Touch->Seat(I, S); if (Touch->OnSocket) { Touch->OnSocket(S, I); } } }
+		else if (Args.Num() > 3 && Args[1] == TEXT("isit")) { TArray<FString> News; for (float t = 0.f; t < F(3); t += 0.02f) { A9Floor::Fuses(B, 0.02f, true, News); } Why = FString::Join(News, TEXT(" | ")); }
+		FString X = Why;
+		for (int32 c = 0; c < A9Floor::Circuits; ++c) { X += FString::Printf(TEXT(" | %d: hal %d yük %.1f kW ısı %.2f eşya %d"), c, static_cast<int32>(A9Floor::Fuse(B, c)), A9Floor::Load(B, c), A9Floor::Heat(B, c), Touch->InSocket(c)); }
+		return X + TEXT(" | ") + Touch->State();
+	}
 	else if (A == TEXT("isle")) { TArray<FString> News; A9Floor::Tick(B, F(1), true, News); Why = FString::Join(News, TEXT(" | ")); }
 	else if (A == TEXT("cik")) { Leave(); return TEXT("cikildi"); }
 	FString M, S, P;

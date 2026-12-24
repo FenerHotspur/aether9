@@ -3955,6 +3955,11 @@ Dose equivalent	Dosisækvivalent
 Solar storms	Solstorme
 Offline speech recognition	Talegenkendelse uden internet
 whisper.cpp, The ggml authors (MIT)	whisper.cpp, The ggml authors (MIT)
+A fuse melted: lights	En sikring er smeltet: lys
+A fuse melted: workshop	En sikring er smeltet: værksted
+A fuse melted: water and air	En sikring er smeltet: vand og luft
+A fuse melted: garden and kitchen	En sikring er smeltet: have og køkken
+Smoke behind the fuse board. The wire does not melt, the machines pay for it	Røg bag sikringstavlen. Tråden smelter ikke, det er maskinerne, der betaler
 Resistance machine	Styrkemaskine
 Treadmill	Løbebånd
 Bicycle	Cykel

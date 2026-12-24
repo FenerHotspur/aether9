@@ -30,10 +30,25 @@ public:
 	void Work(float Dt, const ACameraActor* Eye);
 	/** Bakılanı alır; elde varsa bırakır, elin hızıyla gider. */
 	bool Grab(const ACameraActor* Eye);
-	void Release(const FVector& Push = FVector::ZeroVector);
+	void Release(const FVector& Push = FVector::ZeroVector, const ACameraActor* Eye = nullptr);
 	bool IsHolding() const { return Held != INDEX_NONE; }
 	int32 Aim(const ACameraActor* Eye) const;
 	FString State() const;
+
+	/** Yuva: uyan eşya yakınında bırakılınca yerine oturur, çekilince boşalır. Dönüş: sıra. */
+	int32 Socket(const FVector& Local, const FRotator& Turn, const TCHAR* Kind);
+	void Seat(int32 Item, int32 Which);
+	int32 InSocket(int32 Which) const;
+	/** Yuva doldu (eşya) ya da boşaldı (-1). */
+	TFunction<void(int32, int32)> OnSocket;
+	uint8 Mark(int32 Item) const { return Items.IsValidIndex(Item) ? Items[Item].Mark : 0; }
+	void SetMark(int32 Item, uint8 NewMark, const TCHAR* Mesh);
+	FVector Where(int32 Item) const { return Items.IsValidIndex(Item) ? Items[Item].C->GetComponentLocation() : FVector::ZeroVector; }
+
+	/** Oda adı verilirse yeri değişen eşyalar kampanya kaydına yazılır ve geri gelir. */
+	FName Room;
+	void Recall();
+	void Remember();
 
 	/** Kütlesi ve sesi bilinen eşyalar; tabloda olmayan eşya konulmaz. */
 	struct FKind { const TCHAR* Mesh; float Kg; const TCHAR* Hit; const TCHAR* Shake; };
@@ -50,7 +65,12 @@ private:
 		FVector Home = FVector::ZeroVector, LastV = FVector::ZeroVector, Accel = FVector::ZeroVector;
 		FRotator Turn = FRotator::ZeroRotator;
 		float Quiet = 0.f, Still = 0.f, Shake = 0.f;
+		int32 Socket = INDEX_NONE;
+		uint8 Mark = 0;
+		bool bSliding = false, bMoved = false;
 	};
+	struct FSocket { FVector At = FVector::ZeroVector; FRotator Turn = FRotator::ZeroRotator; FString Kind; };
+	int32 FreeSocket(const FItem& I, const ACameraActor* Eye) const;
 	void Wake(FItem& I);
 	void Voice(const TCHAR* Material, const FVector& At, float Volume, float Pitch);
 	UFUNCTION() void OnHit(UPrimitiveComponent* Mine, AActor* OtherActor, UPrimitiveComponent* Other, FVector Impulse, const FHitResult& Hit);
@@ -58,6 +78,7 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UPrimitiveComponent>> Kept;
 	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> Near;
 	TArray<FItem> Items;
+	TArray<FSocket> Sockets;
 	int32 Held = INDEX_NONE, Hits = 0, Shakes = 0;
 	float HoldAt = 60.f;
 	FVector HandAt = FVector::ZeroVector, HandV = FVector::ZeroVector;

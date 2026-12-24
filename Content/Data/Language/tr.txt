@@ -3955,6 +3955,11 @@ Dose equivalent	Doz eşdeğeri
 Solar storms	Güneş fırtınaları
 Offline speech recognition	İnternetsiz konuşma tanıma
 whisper.cpp, The ggml authors (MIT)	whisper.cpp, The ggml authors (MIT)
+A fuse melted: lights	Bir sigorta eridi: ışık
+A fuse melted: workshop	Bir sigorta eridi: atölye
+A fuse melted: water and air	Bir sigorta eridi: su ve hava
+A fuse melted: garden and kitchen	Bir sigorta eridi: sera ve mutfak
+Smoke behind the fuse board. The wire does not melt, the machines pay for it	Sigorta panosunun arkasından duman geliyor. Tel erimez, bedelini makineler öder
 Resistance machine	Direnç aleti
 Treadmill	Koşu bandı
 Bicycle	Bisiklet

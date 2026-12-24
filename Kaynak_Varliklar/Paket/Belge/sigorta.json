@@ -1,0 +1,76 @@
+{
+"SM_A9_SG_Pano": {
+"ucgen": 2732,
+"butce": 1200,
+"yuva": 1,
+"soket": {},
+"kutu": []
+},
+"SM_A9_SG_Lamba": {
+"ucgen": 114,
+"butce": 1200,
+"yuva": 2,
+"soket": {},
+"kutu": []
+},
+"SM_A9_SG_Sigorta": {
+"ucgen": 806,
+"butce": 1200,
+"yuva": 1,
+"soket": {},
+"kutu": [
+[
+[
+0,
+0,
+0
+],
+[
+4.2,
+4.2,
+15
+]
+]
+]
+},
+"SM_A9_SG_SigortaYanik": {
+"ucgen": 926,
+"butce": 1200,
+"yuva": 1,
+"soket": {},
+"kutu": [
+[
+[
+0,
+0,
+0
+],
+[
+4.2,
+4.2,
+15
+]
+]
+]
+},
+"SM_A9_SG_Tel": {
+"ucgen": 292,
+"butce": 1200,
+"yuva": 1,
+"soket": {},
+"kutu": [
+[
+[
+0.6,
+0,
+0
+],
+[
+2.4,
+1.4,
+15
+]
+]
+]
+}
+}

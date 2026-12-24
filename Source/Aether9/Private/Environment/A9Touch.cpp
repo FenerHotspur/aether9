@@ -8,6 +8,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
+#include "Living/A9LunarMemory.h"
 #include "PhysicsEngine/BodySetup.h"
 #include "Audio/A9AcousticsSubsystem.h"
 #include "Sound/SoundAttenuation.h"
@@ -25,7 +26,9 @@ namespace
 		{ TEXT("SM_AL_Telsiz"), 0.9f, TEXT("DK_Plastik"), TEXT("Pil") },
 		{ TEXT("SM_AL_Kartus"), 1.2f, TEXT("DK_Plastik"), TEXT("Makara") },
 		{ TEXT("SM_AL_Tup"), 2.f, TEXT("DK_Sac"), nullptr },
-		{ TEXT("SM_A9_WS_HandTools_Kit"), 4.f, TEXT("DK_Sac"), TEXT("Pil") } };
+		{ TEXT("SM_A9_WS_HandTools_Kit"), 4.f, TEXT("DK_Sac"), TEXT("Pil") },
+		{ TEXT("SM_A9_SG_Sigorta"), 0.12f, TEXT("LN_Seramik"), nullptr },
+		{ TEXT("SM_A9_SG_Tel"), 0.02f, TEXT("DK_Pil"), nullptr } };
 }
 
 const UA9Touch::FKind* UA9Touch::KindOf(const FString& Mesh)
@@ -112,12 +115,15 @@ int32 UA9Touch::Aim(const ACameraActor* Eye) const
 
 bool UA9Touch::Grab(const ACameraActor* Eye)
 {
-	if (Held != INDEX_NONE) { Release(); return true; }
+	if (Held != INDEX_NONE) { Release(FVector::ZeroVector, Eye); return true; }
 	const int32 i = Aim(Eye);
 	if (i == INDEX_NONE) { return false; }
 	FItem& I = Items[i];
+	const int32 Was = I.Socket;
+	I.Socket = INDEX_NONE; I.bSliding = false; I.bMoved = true;
 	Wake(I);
 	Held = i;
+	if (Was != INDEX_NONE) { Voice(TEXT("DK_Sigorta"), I.C->GetComponentLocation(), 0.55f, 1.12f); if (OnSocket) { OnSocket(Was, INDEX_NONE); } }
 	HoldAt = I.Kind->Kg > 6.f ? 78.f : 62.f;
 	HandAt = I.C->GetComponentLocation();
 	HandV = FVector::ZeroVector;
@@ -126,10 +132,20 @@ bool UA9Touch::Grab(const ACameraActor* Eye)
 	return true;
 }
 
-void UA9Touch::Release(const FVector& Push)
+void UA9Touch::Release(const FVector& Push, const ACameraActor* Eye)
 {
 	if (Items.IsValidIndex(Held))
 	{
+		if (const int32 S = Push.IsNearlyZero() ? FreeSocket(Items[Held], Eye) : INDEX_NONE; S != INDEX_NONE)
+		{
+			// Yuvaya kayar: yer ve ses Work içinde tamamlanır.
+			FItem& I = Items[Held];
+			I.C->SetSimulatePhysics(false);
+			I.C->AttachToComponent(this, FAttachmentTransformRules::KeepWorldTransform);
+			I.Socket = S; I.bSliding = true;
+			Held = INDEX_NONE;
+			return;
+		}
 		// Atış yönünü geciken eşya değil el belirler; ağır eşya elin hızına yetişemez.
 		UStaticMeshComponent* C = Items[Held].C;
 		const double Share = 1.0 / (1.0 + 0.12 * Items[Held].Kind->Kg);
@@ -146,6 +162,15 @@ void UA9Touch::Work(float Dt, const ACameraActor* Eye)
 		FItem& I = Items[i];
 		I.Quiet -= Dt;
 		I.Shake -= Dt;
+		if (I.bSliding && Sockets.IsValidIndex(I.Socket))
+		{
+			const FSocket& S = Sockets[I.Socket];
+			const float K = 1.f - FMath::Exp(-Dt * 16.f);
+			const FVector To = FMath::Lerp(I.C->GetRelativeLocation(), S.At, K);
+			I.C->SetRelativeLocationAndRotation(To, FQuat::Slerp(I.C->GetRelativeRotation().Quaternion(), S.Turn.Quaternion(), K));
+			if (FVector::Dist(To, S.At) < 0.4) { const int32 At = I.Socket; Seat(i, At); Voice(TEXT("DK_Sigorta"), I.C->GetComponentLocation(), 0.8f, 0.95f); if (OnSocket) { OnSocket(At, i); } }
+			continue;
+		}
 		if (!I.C->IsSimulatingPhysics()) { continue; }
 		const FVector V = I.C->GetPhysicsLinearVelocity();
 		I.Accel = FMath::VInterpTo(I.Accel, ((V - I.LastV) / Step).GetClampedToMaxSize(6000.0), Dt, 22.f);
@@ -183,7 +208,84 @@ void UA9Touch::Work(float Dt, const ACameraActor* Eye)
 			I.C->SetSimulatePhysics(false);
 			I.C->AttachToComponent(this, FAttachmentTransformRules::KeepWorldTransform);
 			I.C->SetRelativeLocationAndRotation(I.Home, I.Turn);
+			I.bMoved = false;
 		}
+	}
+}
+
+// ---------------------------------------------------------------- yuva ve hatırlama
+int32 UA9Touch::Socket(const FVector& Local, const FRotator& Turn, const TCHAR* Kind)
+{
+	FSocket S;
+	S.At = Local; S.Turn = Turn; S.Kind = Kind;
+	return Sockets.Add(S);
+}
+
+int32 UA9Touch::InSocket(int32 Which) const { return Which < 0 ? INDEX_NONE : Items.IndexOfByPredicate([Which](const FItem& I) { return I.Socket == Which; }); }
+
+int32 UA9Touch::FreeSocket(const FItem& I, const ACameraActor* Eye) const
+{
+	// Eşya yuvaya yakınsa ya da bakış yuvadan geçiyorsa: insan eli son santimetreyi kendi bulur.
+	int32 Best = INDEX_NONE;
+	double Near2 = 15.0;
+	for (int32 s = 0; s < Sockets.Num(); ++s)
+	{
+		if (!FString(I.Kind->Mesh).StartsWith(Sockets[s].Kind) || InSocket(s) != INDEX_NONE) { continue; }
+		const FVector At = GetComponentTransform().TransformPosition(Sockets[s].At);
+		double D = FVector::Dist(At, I.C->GetComponentLocation());
+		if (Eye && FVector::Dist(At, Eye->GetActorLocation()) < Reach) { D = FMath::Min(D, FMath::PointDistToLine(At, Eye->GetActorForwardVector(), Eye->GetActorLocation()) * 1.6); }
+		if (D < Near2) { Near2 = D; Best = s; }
+	}
+	return Best;
+}
+
+void UA9Touch::Seat(int32 Item, int32 S)
+{
+	if (!Items.IsValidIndex(Item) || !Sockets.IsValidIndex(S)) { return; }
+	FItem& I = Items[Item];
+	if (I.C->IsSimulatingPhysics()) { I.C->SetSimulatePhysics(false); I.C->AttachToComponent(this, FAttachmentTransformRules::KeepWorldTransform); }
+	I.C->SetRelativeLocationAndRotation(Sockets[S].At, Sockets[S].Turn);
+	I.Socket = S; I.bSliding = false; I.bMoved = true;
+}
+
+void UA9Touch::SetMark(int32 Item, uint8 NewMark, const TCHAR* Mesh)
+{
+	if (!Items.IsValidIndex(Item)) { return; }
+	Items[Item].Mark = NewMark;
+	if (UStaticMesh* M = Mesh ? LoadObject<UStaticMesh>(nullptr, Mesh, nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr) { Items[Item].C->SetStaticMesh(M); }
+}
+
+void UA9Touch::Remember()
+{
+	if (Room.IsNone()) { return; }
+	TArray<FA9ThingSave>& All = A9LunarMemory::Get().Things;
+	All.RemoveAll([this](const FA9ThingSave& X) { return X.Room == Room; });
+	for (int32 i = 0; i < Items.Num() && i < 255; ++i)
+	{
+		const FItem& I = Items[i];
+		if (!I.bMoved && I.Mark == 0) { continue; }
+		FA9ThingSave X;
+		X.Room = Room; X.Item = static_cast<uint8>(i); X.Socket = static_cast<int8>(I.Socket); X.Mark = I.Mark;
+		// Eldeki eşya kapıda bırakılmaz: yerine döner.
+		X.At = i == Held ? I.Home : GetComponentTransform().InverseTransformPosition(I.C->GetComponentLocation());
+		X.Turn = i == Held ? I.Turn : GetComponentTransform().InverseTransformRotation(I.C->GetComponentQuat()).Rotator();
+		All.Add(X);
+	}
+	if (All.Num() > 200) { All.RemoveAt(0, All.Num() - 200); }
+}
+
+void UA9Touch::Recall()
+{
+	for (const FA9ThingSave& X : A9LunarMemory::Get().Things)
+	{
+		if (X.Room != Room || !Items.IsValidIndex(X.Item)) { continue; }
+		FItem& I = Items[X.Item];
+		I.Mark = X.Mark;
+		if (Sockets.IsValidIndex(X.Socket) && InSocket(X.Socket) == INDEX_NONE) { Seat(X.Item, X.Socket); continue; }
+		I.Socket = INDEX_NONE;
+		const bool bSane = !X.At.ContainsNaN() && !X.Turn.ContainsNaN() && FVector::Dist(X.At, I.Home) < 900.0;
+		I.C->SetRelativeLocationAndRotation(bSane ? X.At : I.Home, bSane ? X.Turn : I.Turn);
+		I.bMoved = bSane;
 	}
 }
 
@@ -191,7 +293,7 @@ void UA9Touch::OnHit(UPrimitiveComponent* Mine, AActor*, UPrimitiveComponent* Ot
 {
 	FItem* I = Items.FindByPredicate([Mine](const FItem& X) { return X.C == Mine; });
 	if (!I || !I->C->IsSimulatingPhysics()) { return; }
-	if (FItem* O = Items.FindByPredicate([Other](const FItem& X) { return X.C == Other; }); O && !O->C->IsSimulatingPhysics()) { Wake(*O); }
+	if (FItem* O = Items.FindByPredicate([Other](const FItem& X) { return X.C == Other; }); O && O->Socket == INDEX_NONE && !O->C->IsSimulatingPhysics()) { Wake(*O); O->bMoved = true; }
 	const float Hard = static_cast<float>(Impulse.Size()) / FMath::Max(I->Kind->Kg, 0.01f);      // hız değişimi, cm/s
 	if (I->Quiet > 0.f || Hard < 9.f) { return; }
 	I->Quiet = 0.09f;

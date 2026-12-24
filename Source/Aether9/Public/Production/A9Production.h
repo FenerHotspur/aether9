@@ -49,7 +49,14 @@ struct AETHER9_API FA9FloorRecord
 	UPROPERTY() TArray<FA9MachineSave> Machines;
 	UPROPERTY() TArray<FA9StockItem> Stock;
 	UPROPERTY() TArray<FA9BedSave> Beds;
+	/** Dört devre: ışık, atölye, su ve hava, sera. EA9Fuse; boş dizi = hepsi sağlam (eski kayıt). */
+	UPROPERTY() TArray<uint8> Fuses;
+	/** Telin ısısı: 1'de erir. */
+	UPROPERTY() TArray<float> FuseHeat;
 };
+
+/** Yuvada ne var. Köprü teli her yükü taşır, hiçbir şeyi korumaz. */
+enum class EA9Fuse : uint8 { Empty, Good, Blown, Wire };
 
 struct FA9BaseRecord;
 
@@ -80,6 +87,19 @@ namespace A9Floor
 	/** Dört robot: bitki denetçisi, sızıntı denetçisi, yük taşıyıcı, bakım kolu. İşleri gerçek kayıtta sonuç verir; bozulunca iş insana kalır. */
 	AETHER9_API void Robots(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& News);
 	AETHER9_API bool RobotsTest(FString& Out);
+
+	// ---- sigorta panosu. 16 A, 230 V: 3,7 kW. Ana mekanik sigortanın genel davranışı: 1,25 katın altında erimez, üstünde ısı yükün karesiyle artar.
+	constexpr int32 Circuits = 4;
+	constexpr float FuseKw = 3.7f, FuseHold = 1.25f, FuseHours = 0.5f, LightKw = 0.6f;
+	/** 0 ışık, 1 atölye, 2 su ve hava, 3 sera ve yemek (robotların şarjı da). */
+	AETHER9_API int32 CircuitOf(FName Machine);
+	AETHER9_API EA9Fuse Fuse(const FA9BaseRecord& B, int32 Circuit);
+	AETHER9_API void SetFuse(FA9BaseRecord& B, int32 Circuit, EA9Fuse State);
+	AETHER9_API bool Live(const FA9BaseRecord& B, int32 Circuit);
+	AETHER9_API float Load(const FA9BaseRecord& B, int32 Circuit);
+	AETHER9_API float Heat(const FA9BaseRecord& B, int32 Circuit);
+	AETHER9_API void Fuses(FA9BaseRecord& B, float Hours, bool bPower, TArray<FString>& News);
+	AETHER9_API bool FuseTest(FString& Out);
 }
 
 namespace A9Prod

@@ -1,0 +1,36 @@
+(Sahibin mesajı, 25 Aralık 2026, 01:57, aynen)
+AETHER9 – Immersive Environmental Interaction & Emergent Gameplay
+
+Oyuna Half-Life: Alyx seviyesinde, fizik tabanlı ve tamamen etkileşimli bir dünya sistemi kazandır. Oyuncu yalnızca görevleri takip etmesin; çevreyi kullanarak kendi çözümlerini üretsin.
+
+- Object Persistence: Kaybolan, taşınan veya sökülen eşyalar mantıklı yerlerinde yeniden bulunabilsin; oyuncu eşyaları taşıyabilsin, yerleştirebilsin ve geri takabilsin.
+- Repair & Restoration: Boyama, tamir etme, parça değiştirme, kablo bağlama ve mekanizmaları yeniden çalıştırma.
+- Environmental Survival: Mağarada mahsur kalma, çevredeki malzemelerle ateş yakma, ısınma, ışık sağlama ve hayatta kalma.
+- Physical Planning: Oyuncu fincan, fotoğraf, harita, not veya araçları masaya koyarak kendi görev planını oluşturabilsin.
+- Cause & Effect: Bir parçayı doğru yerine takmak elektriği, ışıkları, kapıları veya makineleri yeniden çalıştırsın.
+- Emergent Gameplay: Beklenmedik olaylar, çevresel tehlikeler ve oyuncunun yaratıcı çözümleri doğal oyun deneyimleri oluştursun.
+
+ÖNEMLİ: Her etkileşim fiziksel olarak inandırıcı, animasyonlu, ses tasarımlı ve sonuç odaklı olsun. Etkileşimler dekoratif kalmasın; dünyayı ve görevlerin gidişatını gerçekten değiştirsin. Aether9'un 1950–60'lar NASA atmosferini, tarihsel gerçekçiliğini ve düşük donanım performans hedeflerini koru.
+
+Önce mevcut sistemi analiz et, uygulanabilir mekanikleri tasarla, test et ve performansı ölç. Mevcut çalışan sistemleri bozma.
+
+(Sahibin ikinci mesajı, 25 Aralık 2026, 01:58, aynen)
+AETHER9 – Genius Emergent Gameplay
+
+Invent and implement brilliant, unexpected, deeply playable mechanics inspired by the greatest immersive games. Think beyond conventional missions:
+
+- Objects remember where they belong; missing components must be found and restored.
+- Improvise tools from spacecraft debris.
+- Repair, paint, dismantle and repurpose equipment.
+- Survive unexpected lunar storms by building emergency shelters.
+- Use oxygen leaks, shadows, reflections and sound to solve environmental puzzles.
+- Leave physical notes, maps and objects as personal mission plans.
+- Create fires, emergency heat sources and temporary camps where physically plausible.
+- Experience accidental falls, equipment failures, damaged visors and desperate returns.
+- Let small decisions create unexpected chain reactions.
+- Make every room, object and environment offer multiple solutions.
+
+Be radically creative. Invent mechanics players will remember for years. No repetitive scripted interactions. Prioritize physical realism, player freedom, meaningful consequences, immersive sound and technical performance. Research world-class game design, then implement and test original ideas without breaking existing systems.
+
+(Sahibin üçüncü mesajı, 25 Aralık 2026, 02:03, aynen)
+Also;  Transform Aether9 into an extraordinary Moon & Mars survival experience. Invent original, highly playable survival systems involving environmental hazards, resource scarcity, exploration, improvised crafting, equipment failures, emergency shelters, vehicle recovery, underground caves, scientific discoveries and expandable human settlements. Every mechanic must create meaningful player decisions, physical interactions and unexpected consequences. Prioritize fun, realism, replayability and immersion. Research the best survival games, invent beyond their conventions, and implement in modular systems. Preserve Unreal Engine 5 performance targets (RX 560X, 4GB VRAM). Audit first, protect existing systems, test every implementation and never overwrite or remove anything without permission.
