@@ -75,3 +75,24 @@ Every new room, vehicle, prop, screen or sign passes these five questions first.
 3. **Could it exist in its year?** Name the real technology behind it. If it is earlier or smaller than in history, say that it is alternate history.
 4. **Is the colour quiet?** Few colours, pale and close to white, period paint. No neon.
 5. **Does it belong to someone?** No empty or generic place: each thing shows who used it and for what.
+
+### Reference object: the owner's tablet (2026-12-24)
+
+Picture: `Documentation/Referans/sahibin_tableti.jpg` (AI-generated with Google Gemini, directed by Alpis Bayram). It is the measuring stick for every panel, box, console and hand tool.
+
+| Part | What it is | Colour measured on it (sRGB) |
+|---|---|---|
+| Body | Thick cast box, matt warm cream paint, rounded corners | 212 208 193 |
+| Edges | Paint gone only at corners, lips and screw recesses; grey metal below | not measured |
+| Screen | Set deep behind a bevelled frame; dark ink on a pale grey-green ground | 213 210 189 |
+| Keys | Black, dished, square, one short engraved word each | 61 60 59 |
+| Hook-and-loop strips | Stitched, worn, where a hand or a wall holds it | 170 163 146 |
+| Lamps | Small windows; the only warm light on the object, lit for a reason | amber |
+
+Rules taken from it:
+1. **Heavy and made to be held.** Visible screws, a metal guard beside every toggle switch, one real connector. Every part has a job.
+2. **One body colour, one dark, one metal, one accent.** The accent (amber, hazard stripe) covers very little of the surface.
+3. **Wear sits where hands and corners are.** Large flat areas stay nearly clean. Evenly spread chips or patches look like camouflage and are wrong.
+4. **Dirt is thin and collects in corners.** No brown filter over everything.
+5. **The screen is quiet.** Thin line drawing, a few large numbers, much empty ground. No glow, no boxes in boxes.
+6. **Type is small, plain, engraved or stencilled,** and always names something that is there.
