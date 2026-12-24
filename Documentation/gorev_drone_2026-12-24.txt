@@ -1,0 +1,545 @@
+AETHER9 — ADVANCED PLANETARY DRONE OPERATIONS SYSTEM
+
+MOON & MARS | PHOTOREALISTIC FLIGHT | MILITARY-GRADE RECONNAISSANCE INTERFACE | NASA-INSPIRED SIMULATION
+
+You are the lead aerospace systems engineer, Unreal Engine 5 gameplay programmer, flight simulation specialist, military reconnaissance interface designer and cinematic VFX director for Aether9.
+
+Your mission is to design and implement a complete, deeply immersive planetary drone operations system.
+
+This must become a permanent gameplay feature of Aether9.
+
+Do not create a simple flying camera or arcade drone.
+
+Create a sophisticated planetary reconnaissance and exploration platform inspired by NASA robotic exploration missions, modern military reconnaissance technology, aerospace engineering and professional remote-operated camera systems.
+
+The player must be able to deploy, pilot, operate, recover and maintain drones on BOTH the Moon and Mars.
+
+The experience must feel like operating real aerospace equipment.
+
+1. DRONE FLEET
+
+Create a modular drone ecosystem.
+
+Include:
+
+- Compact planetary reconnaissance quadcopter.
+- Long-range exploration drone.
+- Heavy scientific survey drone.
+- High-altitude aerial mapping drone.
+- Autonomous scouting drone.
+- Close-range inspection drone.
+- Cargo-capable utility drone.
+- Experimental next-generation exploration drone.
+
+Each drone must have:
+
+- Unique physical design.
+- Realistic propulsion.
+- Battery and power management.
+- Flight controller.
+- Navigation computer.
+- Communication system.
+- Camera payload.
+- Scientific instruments.
+- Realistic weight and inertia.
+- Damage and maintenance systems.
+
+Do not make every drone identical.
+
+2. REALISTIC LUNAR FLIGHT
+
+Implement a dedicated lunar flight model.
+
+Simulate:
+
+- Lunar gravity (approximately 1.62 m/s²).
+- Vacuum conditions.
+- No aerodynamic lift from atmospheric air.
+- Reaction-based propulsion.
+- Realistic momentum and inertia.
+- Thruster orientation.
+- Attitude stabilization.
+- Vertical ascent and descent.
+- Horizontal translation.
+- Controlled hovering through propulsion.
+- Landing dynamics.
+- Dust disturbance from nearby exhaust where physically appropriate.
+- Battery consumption.
+- Propellant limitations.
+
+Flight must feel distinctly different from flying on Earth.
+
+3. REALISTIC MARTIAN FLIGHT
+
+Implement a separate Martian flight model.
+
+Simulate:
+
+- Martian gravity (approximately 3.71 m/s²).
+- Thin atmospheric density.
+- Atmospheric drag.
+- Wind influence.
+- Rotor performance limitations.
+- Dust storms.
+- Temperature-related battery performance.
+- Flight stability.
+- Terrain clearance.
+- Landing and takeoff conditions.
+
+Use NASA Ingenuity as an important real-world reference.
+
+Do not simply reuse the lunar flight model.
+
+4. PROFESSIONAL CAMERA SYSTEM
+
+This is one of the most important components.
+
+Create a fully operational multi-camera payload system.
+
+CAMERA MODES:
+
+A. Optical Camera
+
+- Realistic optical zoom.
+- Wide-angle lens.
+- Standard lens.
+- Telephoto lens.
+- Manual focus.
+- Autofocus.
+- Exposure control.
+- Aperture simulation.
+- Shutter speed simulation.
+- White balance.
+- Sensor noise.
+- Lens distortion.
+- Realistic depth of field.
+- Image stabilization.
+
+B. Thermal Camera
+
+- Thermal imaging.
+- Temperature visualization.
+- Heat signatures.
+- Equipment inspection.
+- Habitat thermal inspection.
+- Engine and electrical system inspection.
+
+C. Night Vision
+
+- Low-light amplification.
+- Adjustable gain.
+- Sensor noise.
+- Monochrome night vision.
+- Realistic visibility limitations.
+
+D. Scientific Imaging
+
+- Multispectral imaging.
+- Surface composition visualization.
+- Geological inspection.
+- Mineral identification overlays.
+- Scientific sampling camera.
+
+E. Navigation Camera
+
+- Forward-facing camera.
+- Downward-facing camera.
+- Rear camera.
+- Landing camera.
+- Obstacle inspection camera.
+
+All camera modes must have their own visual characteristics.
+
+5. ADVANCED CAMERA OPERATOR INTERFACE
+
+Create a professional aerospace reconnaissance interface.
+
+Include:
+
+- Full-screen drone camera.
+- Picture-in-picture.
+- Optical zoom indicator.
+- Altitude.
+- Ground speed.
+- Vertical speed.
+- Heading.
+- Pitch and roll.
+- Battery percentage.
+- Remaining flight time.
+- Signal strength.
+- Communication latency.
+- Camera mode.
+- Recording indicator.
+- Storage capacity.
+- GPS or local navigation status.
+- Distance from operator.
+- Distance from landing point.
+- Wind speed on Mars.
+- Propulsion status.
+- Temperature.
+- System warnings.
+
+Use a restrained military aerospace design language.
+
+Avoid excessive futuristic graphics.
+
+The interface must be readable, functional and believable.
+
+6. FLIGHT CONTROL
+
+Implement comprehensive keyboard, mouse and gamepad controls.
+
+Support:
+
+- Takeoff.
+- Landing.
+- Ascend.
+- Descend.
+- Forward.
+- Backward.
+- Strafe left/right.
+- Rotate left/right.
+- Pitch.
+- Roll.
+- Hover stabilization where physically possible.
+- Camera rotation.
+- Camera zoom.
+- Camera mode switching.
+- Emergency stop or safe-flight mode.
+- Return to landing point.
+- Autonomous waypoint navigation.
+
+Allow sensitivity adjustments and control inversion.
+
+Provide controller vibration where supported.
+
+7. RECONNAISSANCE OPERATIONS
+
+Create actual gameplay objectives.
+
+Examples:
+
+- Survey an unexplored crater.
+- Locate a safe landing area.
+- Inspect a damaged habitat.
+- Search for geological formations.
+- Map a valley.
+- Investigate unusual surface structures.
+- Locate lost scientific equipment.
+- Inspect a rover route.
+- Find obstacles ahead of a crew expedition.
+- Monitor approaching dust storms.
+- Locate suitable locations for future installations.
+- Inspect solar panels.
+- Survey potential water-ice deposits.
+- Document scientific discoveries.
+
+The player should be able to complete operations without physically travelling to every location.
+
+8. ADVANCED NAVIGATION AND MAPPING
+
+Implement:
+
+- Live terrain mapping.
+- Waypoint placement.
+- Flight path visualization.
+- Return-to-home navigation.
+- Distance measurement.
+- Terrain elevation.
+- Obstacle detection.
+- Landing-zone assessment.
+- Geological points of interest.
+- Exploration boundaries.
+- Previously surveyed areas.
+- Map annotation.
+- Saved exploration routes.
+
+Generate persistent exploration maps.
+
+Drone discoveries must become available to the crew and Mission Control.
+
+9. COMMUNICATION AND SIGNAL SYSTEM
+
+Simulate realistic communications.
+
+Include:
+
+- Drone-to-habitat communication.
+- Drone-to-rover relay.
+- Drone-to-spacecraft relay where appropriate.
+- Signal strength.
+- Terrain obstruction.
+- Antenna orientation.
+- Communication delay.
+- Data transmission.
+- Temporary signal loss.
+- Automatic reconnection.
+- Emergency return protocols.
+
+Do not treat Moon and Mars communication as identical.
+
+Mars must account for realistic long-distance communication latency when communicating with Earth.
+
+Local drone control and Earth communication must be separate systems.
+
+10. AUTONOMOUS DRONE OPERATIONS
+
+Create an intelligent autonomous flight system.
+
+The player must be able to:
+
+- Assign destinations.
+- Create waypoints.
+- Define survey areas.
+- Set altitude limits.
+- Schedule inspection missions.
+- Configure return conditions.
+- Monitor autonomous flight.
+- Interrupt autonomous operations.
+- Resume interrupted missions.
+
+Drones must have believable autonomous behaviours.
+
+They should not fly randomly or behave like scripted toys.
+
+11. SCIENTIFIC PAYLOADS
+
+Create modular equipment:
+
+- High-resolution imaging system.
+- Thermal sensor.
+- Spectrometer.
+- Ground-proximity sensor.
+- Terrain scanner.
+- Environmental sensor.
+- Radiation measurement instrument.
+- Atmospheric measurement instruments for Mars.
+- Geological survey instruments.
+
+Display actual collected scientific readings where supported by simulation.
+
+Clearly distinguish simulated measurements from real scientific data.
+
+12. PHOTOREALISTIC VISUAL DESIGN
+
+Drone models must have:
+
+- Realistic aerospace construction.
+- Metallic surfaces.
+- Composite materials.
+- Mechanical joints.
+- Wiring.
+- Sensors.
+- Antennas.
+- Camera gimbals.
+- Landing structures.
+- Surface dust accumulation.
+- Realistic wear and tear.
+- Functional indicator lights.
+
+Camera footage must look like actual recorded planetary exploration footage.
+
+Use realistic exposure, sensor behaviour, motion, lighting and atmospheric conditions.
+
+13. DRONE DEPLOYMENT AND RECOVERY
+
+The player must physically interact with the system.
+
+Implement:
+
+- Drone storage racks.
+- Charging stations.
+- Maintenance benches.
+- Deployment platforms.
+- Equipment inspection.
+- Battery replacement.
+- Payload replacement.
+- Pre-flight checklist.
+- Launch sequence.
+- Landing sequence.
+- Recovery procedure.
+- Post-flight inspection.
+
+Crew members should be able to assist with preparation and maintenance.
+
+14. CREW INTEGRATION
+
+Make drones part of everyday spacecraft and planetary operations.
+
+Crew members should:
+
+- Prepare drones.
+- Inspect equipment.
+- Monitor incoming footage.
+- Analyse discoveries.
+- Discuss exploration targets.
+- Repair damaged equipment.
+- Recharge batteries.
+- Review mission recordings.
+
+Allow the player to request drone assistance.
+
+Create authentic mission dialogue and radio communication.
+
+Example:
+
+"Mission Control, drone telemetry is nominal."
+
+"Surface team, we have identified a potential landing area."
+
+"Drone camera switching to thermal imaging."
+
+"Communication signal weakening behind the ridge."
+
+"Returning to designated recovery point."
+
+Avoid repetitive dialogue.
+
+15. CINEMATIC PRESENTATION
+
+Create cinematic sequences:
+
+- Drone deployment.
+- Rotor or thruster activation.
+- First takeoff.
+- Low-altitude terrain flyover.
+- Crater inspection.
+- Autonomous flight.
+- Landing approach.
+- Drone recovery.
+- Scientific discovery.
+
+Use realistic sound design:
+
+- Motor noise.
+- Propeller acoustics.
+- Thruster sounds.
+- Mechanical movements.
+- Radio communication.
+- Sensor activation.
+- Warning signals.
+- Landing contact.
+
+Account for the absence of sound propagation through the vacuum outside the spacecraft on the Moon. External audio must be appropriately isolated or transmitted through equipment.
+
+16. PERFORMANCE AND TECHNICAL ARCHITECTURE
+
+Aether9 uses Unreal Engine 5.
+
+Critical hardware target:
+AMD RX 560X 4GB.
+
+Target 47–60 FPS.
+
+Requirements:
+
+- No mandatory Lumen.
+- Avoid expensive volumetric effects.
+- Avoid unnecessary Nanite dependencies.
+- Efficient shadow rendering.
+- Optimized camera render targets.
+- Texture streaming.
+- LODs.
+- Scalable post-processing.
+- Efficient physics.
+- Modular Blueprints and C++.
+- Reusable camera and flight components.
+
+Use 1024–2048 textures where practical.
+
+Drone camera feeds must not consume excessive GPU resources.
+
+Create scalable quality presets.
+
+17. IMPLEMENTATION ARCHITECTURE
+
+First inspect the existing Aether9 source code, Blueprints, input system, flight physics, planetary environments, crew systems and UI.
+
+Build on the existing architecture.
+
+Suggested modular architecture:
+
+- BP_DroneBase
+- BP_LunarDrone
+- BP_MartianDrone
+- BP_DroneFlightController
+- BP_DroneCameraSystem
+- BP_DroneGimbal
+- BP_DroneNavigation
+- BP_DroneCommunication
+- BP_DroneMissionManager
+- BP_DroneRecoverySystem
+- BP_DroneMaintenance
+- WBP_DroneOperations
+- WBP_DroneCameraHUD
+- WBP_DroneMissionPlanner
+
+These are architectural suggestions, not permission to create duplicate systems.
+
+Use existing systems wherever possible.
+
+18. QUALITY ASSURANCE
+
+Test everything.
+
+Verify:
+
+- Lunar flight physics.
+- Martian flight physics.
+- Camera switching.
+- Optical zoom.
+- Thermal imaging.
+- Night vision.
+- Gamepad controls.
+- Keyboard and mouse controls.
+- Signal loss.
+- Return-to-home.
+- Autonomous waypoints.
+- Battery consumption.
+- Drone recovery.
+- Mission persistence.
+- Save/load functionality.
+- Performance on target hardware.
+
+No broken controls.
+No fake UI buttons.
+No nonfunctional camera modes.
+No placeholder systems presented as finished features.
+
+19. AUTONOMOUS DEVELOPMENT RULES
+
+Work independently.
+
+Research NASA references and freely available aerospace assets.
+
+Use free assets and original procedural models where necessary.
+
+Respect licenses and document asset sources.
+
+Do not purchase assets, subscriptions or APIs.
+
+Do not overwrite unrelated working Aether9 systems.
+
+Use isolated implementation branches and preserve working project states.
+
+Build, test, profile and fix problems before considering the feature complete.
+
+Document all completed systems, limitations and outstanding tasks.
+
+FINAL VISION
+
+Aether9 must allow the player to experience planetary exploration from multiple perspectives.
+
+One moment the player is standing on the Moon.
+
+The next moment, they deploy a drone and remotely explore a distant crater.
+
+They switch to a high-zoom optical camera, inspect geological formations, activate thermal imaging, mark a landing zone and send the collected data to Mission Control.
+
+On Mars, they deploy an aerial exploration drone, fly through a dusty valley, inspect the terrain and discover a location suitable for a future human settlement.
+
+This must feel like operating real planetary exploration equipment.
+
+Build it as a permanent, polished and fully integrated Aether9 gameplay system.
+
+Do not stop at the prototype stage. Deliver the best complete implementation achievable within the existing hardware and project constraints.

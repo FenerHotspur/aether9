@@ -1,0 +1,29 @@
+{
+  "asset_id": "A9_ATM_Scattering_LUT_Params",
+  "composition": {
+    "CO2_pct": 95.32,
+    "N2_pct": 2.7,
+    "Ar_pct": 1.6,
+    "O2_pct": 0.13
+  },
+  "surface_pressure_pa_avg": 610,
+  "scale_height_km": 11.1,
+  "ue5_sky_atmosphere_settings": {
+    "GroundRadius_km": 3389.5,
+    "AtmosphereHeight_km": 100.0,
+    "RayleighScattering_RGB": [
+      0.199,
+      0.135,
+      0.058
+    ],
+    "MieScatteringScale_Clear": 0.0085,
+    "MieScatteringScale_Dusty": 0.045,
+    "MieAnisotropy_g": 0.76,
+    "BlueSunsetNote": "Forward Mie scattering of fine micron-sized Martian dust produces cool blue-white solar halos at sunset/sunrise (observed by Curiosity)."
+  },
+  "sources": [
+    "https://www.jpl.nasa.gov/news/nasas-curiosity-views-first-sun-rays-on-mars/",
+    "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-captures-colorful-clouds-drifting-over-mars/",
+    "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/MAVEN/maven_main.html"
+  ]
+}

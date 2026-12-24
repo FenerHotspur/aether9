@@ -1,0 +1,11 @@
+{
+  "surface_gravity_m_s2": 3.72076,
+  "mean_radius_km": 3389.5,
+  "solar_irradiance_mean_w_m2": 586.2,
+  "atmosphere_surface_pressure_pa": 610,
+  "atmosphere_composition_CO2_pct": 95.32,
+  "atmosphere_scale_height_km": 11.1,
+  "water_ice_cloud_altitude_km_approx": 50,
+  "co2_twilight_cloud_layer": "Above ~50 km water-ice layer (noctilucent, iridescent)",
+  "provenance_note": "Standard planetary constants paired with NASA JPL Curiosity/Perseverance observational summaries."
+}

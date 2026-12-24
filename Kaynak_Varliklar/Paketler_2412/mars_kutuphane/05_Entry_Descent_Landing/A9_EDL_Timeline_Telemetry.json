@@ -1,0 +1,45 @@
+{
+  "asset_id": "A9_EDL_Timeline_Telemetry",
+  "reference_mission": "NASA Mars 2020 Perseverance (MEDLI2 + EDLCAM)",
+  "edl_sensors_referenced": {
+    "MEDLI2": "17 pressure transducers (0-7000 Pa supersonic, 0-700 Pa backshell), 17 thermal plugs, 3 heat flux sensors (Gardon/Schmidt-Boelter)",
+    "EDLCAM": "3 Parachute Uplook Cameras (PUCs), 1 Descent stage Downlook Camera (DDC), 1 Rover Uplook Camera (RUC), 1 Rover Downlook Camera (RDC), 1 LCAM + chassis microphone"
+  },
+  "peak_heating_celsius_approx": 1300,
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Atmospheric Entry Interface",
+      "vfx": "Initial bow shock glow, dim amber plasma"
+    },
+    {
+      "phase": 2,
+      "name": "Peak Aerothermal Heating",
+      "vfx": "Incandescent PICA heat shield, pale orange-white/magenta plasma wake, ablation sparks"
+    },
+    {
+      "phase": 3,
+      "name": "Supersonic Parachute Deploy",
+      "vfx": "Shock inflation, high-G turbulence, backshell view"
+    },
+    {
+      "phase": 4,
+      "name": "Heat Shield Separation & LVS Scan",
+      "vfx": "Tumbling shield, crisp Jezero Crater floor reveal"
+    },
+    {
+      "phase": 5,
+      "name": "Powered Descent & Sky Crane Retropropulsion",
+      "vfx": "8 throttleable thruster plumes, concentric radial dust scouring"
+    },
+    {
+      "phase": 6,
+      "name": "Touchdown & Dust Settling",
+      "vfx": "Low-velocity contact, lingering micron-dust drift"
+    }
+  ],
+  "source_urls": [
+    "https://www.allaboutcircuits.com/news/MEDLI2-sensors-monitored-perseverance-rovers-landing-mars/",
+    "https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/"
+  ]
+}

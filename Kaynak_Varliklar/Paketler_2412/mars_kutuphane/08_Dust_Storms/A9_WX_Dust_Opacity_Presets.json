@@ -1,0 +1,30 @@
+{
+  "asset_id": "A9_WX_Dust_Opacity_Presets",
+  "rx560x_rendering_strategy": "Use ExponentialHeightFog + animated scrolling dust flipbook cards instead of dense raymarched Volumetric Fog.",
+  "presets": [
+    {
+      "tier": "Clear Sol",
+      "optical_depth_tau": 0.35,
+      "fog_density": 0.00012,
+      "sun_intensity_scale": 1.0
+    },
+    {
+      "tier": "Moderate Haze",
+      "optical_depth_tau": 1.1,
+      "fog_density": 0.00055,
+      "sun_intensity_scale": 0.72
+    },
+    {
+      "tier": "Regional Dust Storm",
+      "optical_depth_tau": 3.5,
+      "fog_density": 0.0022,
+      "sun_intensity_scale": 0.3
+    },
+    {
+      "tier": "Global Dust Storm",
+      "optical_depth_tau": 8.5,
+      "fog_density": 0.0065,
+      "sun_intensity_scale": 0.08
+    }
+  ]
+}

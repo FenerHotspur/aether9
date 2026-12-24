@@ -1,0 +1,168 @@
+﻿A9 OZ-TEST | paketli EXE | GECTI 166 | KALDI 0
+(yazilim testi; gercek kumanda / donanim testi degildir)
+GECTI | donus: otomatik ucus suya iner | 10.2 m/s
+GECTI | donus: tepe g Apollo araliginda (6-8.5) | 6.8 g
+GECTI | donus: tepe isi akisi 120-260 W/cm2 | 170
+GECTI | donus: kaldirma asagi -> g siniri | 15.5 g
+GECTI | donus: kaldirma hep yukari -> sekme | 135 km
+GECTI | donus: dik giris -> g siniri | -9.5
+GECTI | donus: sig giris -> sekme | -4.5
+GECTI | donus: parasutsuz carpma basari sayilmaz (>15 m/s) | 76 m/s
+GECTI | donus: iki ana parasut -> sert ama kurtulur | 12.5 m/s
+GECTI | donus: varliklar yukleniyor | 25 / 25 
+GECTI | inis karari: yumusak | karar 1 sebep 0
+GECTI | inis karari: sinir 3.0 | karar 1 sebep 0
+GECTI | inis karari: sert hiz | karar 2 sebep 1
+GECTI | inis karari: sert kayma | karar 2 sebep 2
+GECTI | inis karari: sert egim | karar 2 sebep 3
+GECTI | inis karari: kaza hiz | karar 3 sebep 1
+GECTI | inis karari: kaza kayma | karar 3 sebep 2
+GECTI | inis karari: kaza egim | karar 3 sebep 3
+GECTI | rehber profili irtifayla artiyor | 0-3000 m
+GECTI | dusey hiz = d(konum)/dt (ort. hata m/s) | okunan 0.000, beklenen 0.000, tolerans 0.300
+GECTI | yatay hiz = d(konum)/dt (ort. hata m/s) | okunan 0.000, beklenen 0.000, tolerans 0.300
+GECTI | dusey hiz isareti: alcalirken eksi | -8.30 m/s
+GECTI | radar irtifasi degisimi = konum degisimi (m) | okunan -53.954, beklenen -53.983, tolerans 6.000
+GECTI | radar kilidi | 822.5 m
+GECTI | pitch (derece) | okunan -0.549, beklenen -0.549, tolerans 0.300
+GECTI | roll (derece) | okunan 0.506, beklenen 0.506, tolerans 0.500
+GECTI | yakit tuketimi = itki/(Isp g0) (kg) | okunan 28.831, beklenen 28.831, tolerans 2.306
+GECTI | batarya azaliyor | 2020 W
+GECTI | oksijen azaliyor (pompa acik) | %63.64
+GECTI | kabin havasi: CO2 once tehlikeli olur, fan temizler | 1 sa 6.2, 3 sa 16.5 mmHg (kalite 0.58), fandan sonra 0.6, fan 1
+GECTI | asiri yuk: sigorta yukten atar, yuk azalinca tutar | tam yuk 750 W, bozuk 1092 W | 1 1 1 1 1
+GECTI | govde isisi makul | 40.7 C
+GECTI | DSKY N60 R2 dusey hiz (0.1 m/s) | okunan -81.000, beklenen -79.305, tolerans 14.000
+GECTI | DSKY N60 R1 yatay hiz (0.1 m/s) | okunan 2.000, beklenen 2.077, tolerans 8.000
+GECTI | DSKY N60 R3 irtifa (m) | okunan 814.000, beklenen 809.456, tolerans 30.000
+GECTI | kadran RadarAltitude | ibre 810.54, kaynak 809.46, tolerans 90.00
+GECTI | kadran MainFuel | ibre 0.12, kaynak 0.12, tolerans 0.03
+GECTI | kadran PitchDeg | ibre -0.55, kaynak -0.55, tolerans 5.40
+GECTI | kadran RollDeg | ibre -0.48, kaynak -0.48, tolerans 5.40
+GECTI | kadran EngineThrottle | ibre 0.32, kaynak 0.32, tolerans 0.03
+GECTI | kadran RCSFuel | ibre 0.54, kaynak 0.54, tolerans 0.03
+GECTI | kadran VerticalSpeed | ibre -7.96, kaynak -7.93, tolerans 1.80
+GECTI | kadran HorizontalSpeed | ibre 0.20, kaynak 0.21, tolerans 1.80
+GECTI | gorunur kadran sayisi | 8
+GECTI | DSKY N61 R1 yakit yuzdesi | okunan 12.000, beklenen 11.533, tolerans 1.100
+GECTI | DSKY V37E64E program degistirir | 64
+GECTI | DSKY gecersiz VERB -> OPR ERR | V99E
+GECTI | DSKY RSET hatayi siler | 
+GECTI | 1202 alarmi + MASTER ALARM | 
+GECTI | RSET 1202'yi siler, MASTER ALARM susar | 
+GECTI | Bara A kesik: DSKY kapali | 
+GECTI | Bara A kesik: radar kilidi yok | 
+GECTI | Bara A kesik: arka aydinlatma sifir | 0.0
+GECTI | INSTRUMENT BACKLIGHT 1.0 | okunan 1.000, beklenen 1.000, tolerans 0.010
+GECTI | Bara B kesik: motor durur | okunan 0.000, beklenen 0.000, tolerans 0.020
+GECTI | Bara B kesik: RCS yetkisi yok | okunan 0.000, beklenen 0.000, tolerans 0.010
+GECTI | Bara B gelince motor calisir | 0.64
+GECTI | es zamanli uyarilar: yakit + RCS + batarya | 1 1 1
+GECTI | MASTER ALARM susar, lambalar yanik kalir | 
+GECTI | yakit bitince tank sifir (kg) | okunan 0.000, beklenen 0.000, tolerans 0.010
+GECTI | yakit bitince motor durur | okunan 0.000, beklenen 0.000, tolerans 0.020
+GECTI | yakit sifirda degerler gecerli (NaN yok) | 
+GECTI | salter ve tuslar konum degistirip geri doner | 29 / 29 
+GECTI | INSTRUMENT BACKLIGHT kadrani kurulu | Panel 5
+GECTI | kolay mod varsayilan acik | a9.Kolay
+GECTI | saat: Mars24 ornegi (Ls, Mars saati) | Ls 277.18759 saat 23.99425
+GECTI | saat: Ay gunu 29,3-29,8 gun, gunduz yarisi | 29.53 gun, gunduz 14.94
+GECTI | saat: 2021 kavusumunda Mars baglantisi kesik, 21,9 dakika | 21.9 dk 0.66 derece
+GECTI | saat: 8 yil sonra saniyelik adimlar kaybolmaz | 70010.00000
+GECTI | takvim: olaylar hesaplanir ve siralidir | 7 olay
+GECTI | kumanda: olu bolge icinde sifir, disinda sicramasiz artar, uste tam | 1.000
+GECTI | kumanda: capraz yon korunur | 0.278 0.278
+GECTI | kumanda: kayan cubuk ortalaninca durur, ters bakis calisir | 
+GECTI | kumanda: tetik basi ve sonu | 
+GECTI | kumanda: DualSense ve DualShock 4 raporu cozulur (yapay veri) | 1 1
+GECTI | kumanda: ekrandaki tus adlari kumandaya cevrilir | D-pad: choose      A: open      B: back      D-pad left: close | D-pad: choose      Cross: open      Circle: back      D-pad left: close
+GECTI | kumanda: cumledeki A harfi dugme sayilmaz | Cross: next place. A place can be used
+GECTI | gunes golgesi kokpiti ortecek duzeyde (kademe >= 3, golge acik) | kademe 3, r.ShadowQuality 3
+GECTI | grafik duzeyleri: Low/Medium/High/Ultra doner, golge hep acik | High Ultra Low Medium 
+GECTI | adiyla yuklenen varliklar oyunda var | 11 / 11 
+GECTI | her telsiz satirinin sesi ve altyazisi var | 130 / 130 
+GECTI | menu varliklari ve fontu pakette | varlik 5 / 5, font 1
+GECTI | gorev tableti ve levha yazisi pakette | doku 2 / 2, yazi 1
+GECTI | puan: yardimsiz yumusak inis = Exceptional | 
+GECTI | puan: yardimli inis en fazla Skilled | 
+GECTI | puan: isaretten 60 m uzak = basarisiz | 
+GECTI | puan: kaza = 0 | 
+GECTI | sefer: kalkis 170-210 km yorungeye varir, 6 g altinda | 185 x 185 km, 5.0 g, 614 s
+GECTI | sefer: Ay'a varir ve yorungeye girer | duzeltme -2.3 m/s, 106 x 111 km, yakit 6097 kg
+GECTI | sefer: Ay'dan kalkis yorungeye varir, kenetlenme yumusak | 16.9 km, 0.18 m/s
+GECTI | sefer: eve donus yanmasi atmosfere ulasir, yakit yeter | aci -7.35, kalan 1195 kg, 61 saat
+GECTI | v19 varliklari pakette | 19 / 19 
+GECTI | mektuplar: on bir tane, tek sayfaya sigar | 11 mektup, en uzun 530 harf
+GECTI | isaret dili: renk, sekil ve ses tek anlamli | 6 durum, 6 sekil, 6 ses, en dusuk karsitlik 6.3:1
+GECTI | kokpit oyuncagi: ay saliniminin suresi, agirliksiz durus | ay salınımı 1.46 s (beklenen 1.48), ağırlıksız kayma 0.00 cm
+GECTI | kayit katmani: donen kopya, yarim yazma, bozuk dosya, silme, yeni surum | dönen kopya 1, yarım yazma 1, sonraki yazma 1, tek bit 1, silme/geri alma 1, bozukta ret 1, yeni sürümde ret 1
+GECTI | Easy Drive: el degmeden iner, duz yeri bulur, birakinca durur | [0: 121 sn, -1.20 m/s, kayma 0.00, uzak 11 m, yol 0 m] [1: 121 sn, -1.20 m/s, kayma 0.00, uzak 0 m, yol 140 m] [2: 90 sn, -1.20 m/s, kayma 0.00, uzak 67 m, yol 67 m] 
+GECTI | ay hafizasi: yaz, oku, bozuk yuvadan kurtul, iz paketleme | yaz/oku 1 (6052 bayt), konum hatası en çok 1.4 cm
+GECTI | dunya radyosu: yerel sesler pakette, izinsiz istasyon calinamaz | ses 14 / 14, kart 10
+GECTI | radyo listesi: satir okunur, aciklama ve bozuk adres alinmaz | a
+GECTI | Dark Horizon: on sart gercek kayittan okunur, eksikken kapali | bos kayit 0 / 10, tam kayit 10 / 10, tek basina tutan sart 10 / 10, yetki bir kez evet
+GECTI | uzak yuz: Dunya batar, role baglar, uc sismometre kaynagi bulur, yuk siniri | Dunya yorungenin %39'inde gorunmez; role -36/41 derece, bag 1.00 / 0.00 / 0.28; kaynak hatasi 14.0 m; yuk 70 kg'dan 45'i, en iyi 92 puan (45 kg), skor 100 / 53
+GECTI | uzak yuz varliklari ve arazisi yuklu | 14 / 14 
+GECTI | istasyon: yakit kutlesi korunur, dort ugrama, teslimat ve buyume | aktarma 124.8 m/s, 4 uğrama, 4 dolum, 21287 kg pompalandı, kütle farkı 0.00 kg, teslimat 4, düzey 2
+GECTI | istasyon varliklari pakette | 28 / 28 
+GECTI | gorev merkezi: sekiz gorev kazanilir, odul bir kez, kargo rotasi isler | 8 / 8 görev kazanıldı, 8 zamanlama oyunu, 24 soru, kargo rotası 66 saat, hesap makinesi 7.793
+GECTI | gorev merkezi varliklari pakette | 12 / 12 
+GECTI | gorev merkezi: ekran ve pano malzemesi adiyla bulunur | 2 / 2
+GECTI | jeoloji: tarama, olcum, karot, laboratuvar ve dort gorev | 8 yer, 8 karot, laboratuvar 152 sa, görev 15, ödül 230 M, kalan tüp 0
+GECTI | kariyer: belgeler, madalyalar, armalar, sinavlar | 56 kayit, 94 kosul, 5 halka, 5 sinav 
+GECTI | ekip merkezi: 24 aday, alti gorev, asil ve yedek, imza | 24 aday, gorev basina 7/6/12/3/5/4, en yuksek toplam 20 
+GECTI | arizalar nedene bagli: radar isisi, bilgisayar yuku, yolculuk asinmasi | radar gurultu 81 s, kesme 120, donus 133 | 1202 1 | fan 5.3-11.8 sa
+GECTI | ekip gelisimi: kurs, usta, deneyim, tazelik, sertifika, yedek | inis kazanci 8.0 sonra 5.9, robotik kursu 21 gun, gun 416, defter 14 
+GECTI | kokpit sesleri: on iki ses, arkadaki boguk | 12 ses, on 18060 yan 12542 arka 4200 Hz
+GECTI | spor odasi: direnc, bant, bisiklet, nabiz | direnc 15 iyi / 27 dusen, bant 204 adim 30 dk, bisiklet nabiz 139, zayif kiside 157
+GECTI | gemi sohbeti: uc dil, kadro, hafiza, barisma, yineleme yok | 39 konusma, 250 satir; uc kisiyle 93, alti kisiyle 100 ayri; yineleme 0, devam 13, sessiz 7; 210 gun: 121 ayri sohbet, ilk yineleme 30. gun, en yakin yineleme 30 gun
+GECTI | gemi ekibi: nobet, ogun, uyku, meslek isleri | 32 iş, meslek başına en az 5, yeri dar 0
+GECTI | us ekibi evde: vardiya, ogun, uyku, isler | 16 iş, aynı anda uyuyan en çok 2, yeri yanlış 0
+GECTI | Houston: uc dilde sorular, gercek veri, hafiza | 24 / 24 soru, dil değişimi ve hafıza 1, devam sorusu 1, bilmediğini söyler 1
+GECTI | dil: kurallar ve iki sozluk | 6 / 6 kural, bilinmeyen olduğu gibi kalır 1, Danca 4552 satır, Türkçe 4552 satır
+GECTI | Codex: sayfalar, kosullar, baglar, cizimler | 70 sayfa, 40 çizim, hata 0
+GECTI | eller: iskelet, ayna, tutuslar | kemik hatası 0.000, ayna 0.000 cm | tutuşta uçlar arası 2.0, kadranda 3.6, basışta parmak 8.6 cm önde
+GECTI | saglik: kemik, kas, kondisyon, uyku, doz, firtina ve siginak | 6 ay: kemik 9.0 / 2.8, kas 29 / 12, kondisyon 31 / 15, 335 mSv 87 mGy | fırtına 1299, 100, 0.7 mGy-Eq | 21 yılda 155 olay, 7 büyük
+GECTI | ITV-01: sekiz parca, yakit, denemeler, elle birlestirme | 8 parça, 3 yük, 2480 M, 459 t, elle birleştirme 82 sn, gaz 1.36 m/s, kör pilot reddedildi 1
+GECTI | tesis: dort surec, kutle ve enerji dengesi, atolye | lav 51.9 kWh/kg O2, açık taş 157, süreler 9 / 17 / 46 / 132 sa, kütle farkı -0.000 kg, ödül 250 M
+GECTI | us: uc evre bastan sona kurulur, kutle ve butce tutar | 10 / 10 yapı, 91 gün, 10 uçuş, ithal 33.5 t, yerel 1346 t, kütle farkı 0.01 t, bütçe 4365, arıza 6 onarım 6, teslimat 9, aşama 5
+GECTI | us varliklari pakette | 37 / 37 
+GECTI | yasayan ay varliklari pakette | 14 / 14 
+GECTI | sefer ve firlatma alani varliklari pakette | 23 / 23 
+GECTI | gorev listesi: 26 gorev, kimlikler tekil | 
+GECTI | Dark Horizon hazir olmadan baslatilamaz, diger gorevler acik | 
+GECTI | koridor: -7.3 ve -5.6 derece kurtarilabilir | 
+GECTI | koridor: -5.2 seker, -8.0 g siniri | 
+GECTI | kask ve isaret modelleri pakette | 3 / 3
+GECTI | fizik: ekran ara degeri 4 adim gerisinden (alcalmada takilma olmaz) | 4.0
+GECTI | inis takimi: dort ayak tabani bulunur, taban payi 429 cm | 429 cm
+GECTI | yeni kask ve kokpit ek modelleri pakette | 6 / 6
+GECTI | gunes isini: pencereden girer, duvardan girmez | 
+GECTI | kask acilip kapanir | 
+GECTI | isaret: tam onde -> ekran ortasi | X=960.000 Y=540.000
+GECTI | isaret: sag onde -> x 1440 | X=1440.000 Y=540.000
+GECTI | isaret: sagda kadraj disi -> sag kenar | X=1824.000 Y=540.000
+GECTI | isaret: solda kadraj disi -> sol kenar | X=96.000 Y=540.000
+GECTI | isaret: yukarida -> ust kenar | X=960.000 Y=54.000
+GECTI | isaret: asagida -> alt kenar | X=960.000 Y=1026.000
+GECTI | isaret: arkada saga yakin -> sag kenar, ters donmez | X=1824.000 Y=540.000
+GECTI | isaret: kamera hedefe donunce ortada | X=960.000 Y=540.000
+GECTI | isaret: 90 derece gecisinde sicrama yok | 0.00 px
+GECTI | yon: -10 -> 350, 725 -> 5 | 
+GECTI | direktor: hedef sagda -> saga yat | X=11.860 Y=0.000
+GECTI | direktor: arac hedefe donukse -> ileri yat | X=-0.000 Y=11.860
+GECTI | direktor: ileri suruklenme -> geri yat | X=0.000 Y=-11.860
+GECTI | prolog: 13 anlatici satiri ust uste binmez | 13
+GECTI | prolog: muzik ve 13 ses paketli | 
+GECTI | prolog: altyazi suresi sesle esit | 
+GECTI | film: on anlatimli film diskte | 
+GECTI | film: on sessiz klip diskte | 
+GECTI | prolog: klip araliklari dosya icinde | 
+GECTI | film: her gorevin brifing klibi var | 
+GECTI | arsiv: gorev sayisi ve programlar | 234 gorev, 25 program
+GECTI | arsiv: her gorev COMING SOON, hicbiri baslatilamaz | 
+GECTI | arsiv: zorunlu alanlar dolu, tarih sirasi dogru | 
+GECTI | kariyer: on basamak, 1957-1969, hepsi oynanabilir goreve bagli | ilerleme 0
+GECTI | arsiv: her resim diskte | 
+GECTI | arsiv: arama | apollo 11 6, armstrong 2
+GECTI | arsiv: suzgecler | Apollo 15, 1969 4, Hindistan 5, ESA 9

@@ -1,0 +1,18 @@
+{
+  "asset_id": "A9_Mars_Globe_Spec",
+  "mean_radius_km": 3389.5,
+  "equatorial_radius_km": 3396.2,
+  "polar_radius_km": 3376.2,
+  "axial_tilt_deg": 25.19,
+  "sidereal_rotation_hours": 24.6229,
+  "sol_duration_hours": 24.6597,
+  "ue5_scale_recommendations": {
+    "orbital_mode": "1 UE unit = 1 km (Globe R=3389.5 UU, avoids single-precision float jitter)",
+    "surface_mode": "1 UE unit = 1 cm (World Partition / flat-to-curved horizon blend)"
+  },
+  "recommended_nasa_source_maps": {
+    "global_dem_200m": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_mex_hrsc_blended_dem_global_200m",
+    "albedo_mosaic_232m": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m",
+    "grayscale_mdim21_232m": "https://astrogeology.usgs.gov/search/map/viking_mdim2_1_grayscale_global_mosaic_232m"
+  }
+}

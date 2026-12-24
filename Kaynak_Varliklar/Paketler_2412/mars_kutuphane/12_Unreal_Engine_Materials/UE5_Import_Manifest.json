@@ -1,0 +1,39 @@
+{
+  "target_gpu": "AMD Radeon RX 560X 4GB VRAM",
+  "max_texture_streaming_pool_mb": 1400,
+  "compression_rules": {
+    "Albedo (*_Albedo_*.png)": {
+      "compression": "BC7 (or DXT1 if no alpha)",
+      "sRGB": true,
+      "max_res_rx560x": 2048
+    },
+    "Normal (*_Normal_*.png)": {
+      "compression": "BC5 (Normalmap)",
+      "sRGB": false,
+      "convention": "DirectX (Y-down)",
+      "max_res_rx560x": 2048
+    },
+    "ORM (*_ORM_*.png)": {
+      "compression": "BC7 / Masks (No sRGB)",
+      "sRGB": false,
+      "channels": "R=AO, G=Roughness, B=Metallic"
+    },
+    "Height (*_Height_*.png)": {
+      "compression": "BC4 Grayscale (16-bit source)",
+      "sRGB": false
+    }
+  },
+  "lod_budgets": {
+    "Mars_Globe": {
+      "LOD0": "16k tris",
+      "LOD1": "8k tris",
+      "LOD2": "4k tris (included OBJ)"
+    },
+    "Basalt_Boulder": {
+      "LOD0": "400-1200 tris",
+      "LOD1": "200 tris",
+      "LOD2": "80 tris",
+      "CullDistance_m": 180
+    }
+  }
+}

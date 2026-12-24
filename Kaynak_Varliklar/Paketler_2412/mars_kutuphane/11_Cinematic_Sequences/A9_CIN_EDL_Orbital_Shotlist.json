@@ -1,0 +1,48 @@
+{
+  "sequence_id": "A9_CIN_Mars_Mission_Showcase",
+  "frame_rate": 24,
+  "shots": [
+    {
+      "id": "SH010",
+      "title": "High-Orbit Terminator Reveal",
+      "asset": "A9_ORB_Mars_Full_Globe_01.jpg",
+      "lens_mm": 85,
+      "duration_s": 8
+    },
+    {
+      "id": "SH020",
+      "title": "Olympus Mons Oblique Flyover",
+      "asset": "A9_ORB_Olympus_Mons_Oblique_01.jpg",
+      "lens_mm": 50,
+      "duration_s": 7
+    },
+    {
+      "id": "SH030",
+      "title": "Hypersonic Entry Plasma",
+      "asset": "A9_EDL_HeatShield_Plasma_01.jpg",
+      "lens_mm": 35,
+      "duration_s": 6
+    },
+    {
+      "id": "SH040",
+      "title": "Retropropulsion Dust Plume",
+      "asset": "A9_EDL_Retropropulsion_Plume_01.jpg",
+      "lens_mm": 24,
+      "duration_s": 6
+    },
+    {
+      "id": "SH050",
+      "title": "Valles Marineris Rim Panorama",
+      "asset": "A9_TER_Valles_Marineris_Rim_01.jpg",
+      "lens_mm": 28,
+      "duration_s": 8
+    },
+    {
+      "id": "SH060",
+      "title": "Blue Sunset & CO2 Twilight Clouds",
+      "asset": "A9_ATM_Blue_Sunset_Mie_01.jpg",
+      "lens_mm": 50,
+      "duration_s": 9
+    }
+  ]
+}
