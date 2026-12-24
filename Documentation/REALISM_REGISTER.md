@@ -47,3 +47,12 @@ Every row marked wrong or decorative is work, not a feature.
 | Fuse repair | A sound fuse reads near zero ohms, a blown fuse reads infinite. | Needle with spring and damping. Three fuses, one blown. Replacing a sound one wastes a spare part. | One spare part of the base store counts as one fuse. The circuit is not drawn. | See DURUM.md |
 | Gauge board | - | Needles read the base simulation: pressure, temperature, battery, oxygen, water, dose rate. | During a solar storm the dose needle shows the mean of the event, not the changing rate. | See DURUM.md |
 | No smoking sign | Fire spreads more easily when the oxygen share is high. | Sign only. | - | - |
+
+### Crew life aboard ITV-01 (2026-12-24)
+| System | Reference | Model | Simplification | Tests |
+|---|---|---|---|---|
+| Moving without weight | Crews on stations glide head first, push off with the hands and hold on with feet and rails. Skylab measured the relaxed posture without weight. | Nobody walks in the ship. Short ways upright, long ways head first, about 0.5 m/s. Hands reach for real panels by two-bone solving. | Push-off forces on the ship are not simulated. | See DURUM.md |
+| Day and watch | Stations plan the day by one clock, with one person able to answer alarms. | Work, three meals, own time and sleep. One person has the night watch; it changes every seven days. | The ship day runs in 32 minutes of play. Pairs of real crews often sleep at the same time. | See DURUM.md |
+| Fire drill | Cut the power, fight the fire with CO2, watch the crew's air. | Engineer to the rack, pilot to the seat, doctor to the first aid. They leave the work to the player first and act alone late. | Smoke does not harm lungs in the model yet. | See DURUM.md |
+| Fan bearing fault | A stuck motor draws more current and heats up. | Stages: smoke, flame, dead. Power off first, or the flame returns. | Bearing life (620 h) is a game value. | See DURUM.md |
+| Hatch 03 | - | The hatch mesh does not open. Crew change rooms only while neither place is in view. | A picture trick, written here so nobody calls it simulation. | - |

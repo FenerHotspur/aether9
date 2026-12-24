@@ -347,3 +347,5 @@ YENI: 24 ARALIK
   Sigorta tamiri (yuruyus aracinin ve yakit binasinin arizasi): direkte E. W/S sec, E olc, F (X dugmesi) degistir, Q (B dugmesi) geri cekil.
   Ibre saga giderse sigorta saglam, solda kalirsa yanmis.
   Mars gemisi: yemek odasinda HATCH 03, E ile gec. Murettebat odasinda yorgunsan yatakta E ile uyu.
+  Gemide duman ya da yangin: rafa git, E ile gucu kes; alev varsa pencerelerin arasindaki tupu E ile al, rafta E ile sik; sonra E ile yeni fani tak.
+  Ay yuzeyinde sisme barinak (HAB-01): yanina gidince giysinin havasi dolar.
