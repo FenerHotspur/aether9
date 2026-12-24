@@ -128,12 +128,12 @@ g = g.filter_smooth_taubin(30)
 def kabarcik(g):
     """Poisson yüzeyinin gövdede bıraktığı top ve çukurlar: ağır yumuşatmadan 6 mm'den çok ayrılan bölge yumuşak yüzeye çekilir"""
     P0 = np.asarray(g.vertices).copy(); S = np.asarray(g.filter_smooth_laplacian(120, .5).vertices); d = np.linalg.norm(P0-S, axis=1)
-    m = (d > .6) & (np.abs(P0[:, 0]) < abs(J['upperarm_l'][0])*.80) & (P0[:, 2] > J['pelvis'][2]+2) & (P0[:, 2] < J['spine_05'][2]-2); w = m.astype(float); T0 = np.asarray(g.triangles)
+    m = (d > .6) & (np.abs(P0[:, 0]) < abs(J['upperarm_l'][0])*1.02) & (P0[:, 2] > J['pelvis'][2]+2) & (P0[:, 2] < J['spine_05'][2]-2); w = m.astype(float); T0 = np.asarray(g.triangles)
     for _ in range(10):
         y = np.zeros(len(w)); say = np.zeros(len(w))
         for a_, b_ in ((0, 1), (1, 2), (2, 0)): np.add.at(y, T0[:, a_], w[T0[:, b_]]); np.add.at(y, T0[:, b_], w[T0[:, a_]]); np.add.at(say, T0[:, a_], 1); np.add.at(say, T0[:, b_], 1)
         w = np.maximum(m, y/np.maximum(say, 1))
-    zz = P0[:, 2]; w = np.maximum(w, np.clip((zz-J['calf_l'][2]-3)/7, 0, 1)*np.clip((J['pelvis'][2]+14-zz)/7, 0, 1)*(np.linalg.norm(P0-J['hand_l'], axis=1) > 16)*(np.linalg.norm(P0-J['hand_r'], axis=1) > 16))  # şort ve tişört eteğinin basamağı tulumda olmaz
+    zz = P0[:, 2]; w = np.maximum(w, np.clip((zz-J['calf_l'][2]-3)/7, 0, 1)*np.clip((J['pelvis'][2]+14-zz)/7, 0, 1)*(np.linalg.norm(P0-J['hand_l'], axis=1) > 11)*(np.linalg.norm(P0-J['hand_r'], axis=1) > 11))  # şort ve tişört eteğinin basamağı tulumda olmaz
     print('kabarcık', int(m.sum()), 'nokta'); g.vertices = o3d.utility.Vector3dVector(P0*(1-w[:, None])+S*w[:, None]); return g
 g = kabarcik(g); g.compute_vertex_normals(); P, n = np.asarray(g.vertices).copy(), np.asarray(g.vertex_normals).copy()
 agac = cKDTree(bed['P'])
