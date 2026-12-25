@@ -494,6 +494,7 @@ void AA9ExpeditionController::BuildSite()
 			return AddMesh(FString(EdMesh) + TEXT("SM_DV_") + Name, Site, FTransform(FRotator(0.0, 260.0 + Yaw, 0.0), FVector(P.X, P.Y, Z) * 100.0), false);
 		};
 		// Üs mahalle mahalle kurulur; her yapı bir yola bağlıdır (Tools/a9_dv_yol.py). Z = 0,12: tünel yolunun zemini.
+		Place(TEXT("Cayir"), 0.0, 0.0, 0.12, 0.0);
 		Place(TEXT("Yollar"), 0.0, 0.0, 0.12, 0.0);
 		Place(TEXT("Kontrol"), 75.0, 104.0, 0.12, 0.0);                      // 2. görev kontrol: otoparkın karşısında
 		Place(TEXT("Bayrak"), 88.5, 87.0, 12.0, -20.0);

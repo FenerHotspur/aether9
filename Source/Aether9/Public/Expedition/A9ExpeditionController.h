@@ -48,6 +48,9 @@ class AETHER9_API AA9ExpeditionController : public AActor
 	GENERATED_BODY()
 
 public:
+	/** Oyuncunun üste sürebildiği araçlar: 0 minibüs, 1 yakıt tankeri. */
+	static constexpr int32 RideCount = 2;
+
 	AA9ExpeditionController();
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
@@ -288,6 +291,9 @@ private:
 	/** Yeraltı koridoru: odası, tünele açılan kanadı ve saatin üç ibresi (0 oda, 1 kanat, 2 akrep, 3 yelkovan, 4 saniye). */
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Hall[5];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Van;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RideMesh[RideCount];
+	int32 RideNow = 0;
+	float DriveAir = 95.f;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Yard;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Street;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Motes;
@@ -297,12 +303,13 @@ private:
 	/** Fırlatmaya kalan süre, saniye; kalkıştan önce eksi. Yolculuklar kesmeyle geçer, kabindeki kontrol listesi T-20 beklemesindedir. */
 	double CountdownClock() const;
 	/** Minibüs: E ile binilir ve inilir; W/S ya da tetikler, A/D ya da sol çubuk, boşluk el freni, H korna. */
-	void EnterVan();
+	void EnterVan(int32 Which = 0);
 	void LeaveVan();
 	void TickDrive(float Dt, float Gas, float Turn, bool bHand);
 	void TickTraffic(float Dt);
 	bool bDriving = false;
 	bool AtVan() const;
+	bool AtTruck() const;
 	double DriveV = 0.0, DriveSteer = 0.0, DriveGas = 0.0, DriveAcc = 0.0, DriveRpm = 0.0, PatrolAt = 40.0;
 	float DriveShift = 0.f, DriveStart = 0.f, DriveJolt = 0.f, DriveTest = 0.f, DriveTestGas = 0.f, DriveTestTurn = 0.f, EngineHeat = 0.12f, PatrolV = 0.f;
 	float Needle[5] = { -135.f, -60.f, -60.f, -60.f, -60.f };

@@ -72,10 +72,51 @@ namespace
 	// Minibüs ağzın önünde bekler, ön yüzü ve şoför kapısı tünelden çıkana bakar. Kendi ekseni: +X ön, +Y sol, ön teker x = 0.
 	const FVector VanPark(15.3, 4.4, 0.02);
 	constexpr double VanParkYaw = 152.0;
-	FVector VanAt = VanPark;                            // oyuncu sürdükçe değişir
+	FVector VanAt = VanPark;                            // direksiyonundaki ya da son sürülen araç; sürdükçe değişir
 	double VanYaw = VanParkYaw;
-	FVector ToVan(const FVector& L) { return FRotator(0.0, VanYaw, 0.0).UnrotateVector(L - VanAt); }
-	bool AtVanDoor(const FVector& L) { const FVector V = ToVan(L); return V.X > -1.4 && V.X < 0.5 && V.Y > 1.0 && V.Y < 2.3; }
+	/** Oyuncunun sürebildiği araçlar. Eksen: +X ön, +Y sol, ön dingil x = 0, metre. Ölçüler: Tools/a9_tn_minibus.py, a9_dv_tanker.py; göstergeler: a9_dv_kabin.py, a9_dv_kabin2.py. */
+	constexpr int32 RideN = AA9ExpeditionController::RideCount;
+	enum EDial : uint8 { DialSpeed, DialFuel, DialHeat, DialOil, DialAmps, DialRpm, DialAir };
+	struct FRideSpec
+	{
+		const TCHAR* Mesh; const TCHAR* Cab; const TCHAR* Wheel; const TCHAR* Lever;
+		double Base, Mass, Power, Pull[4], Drag, Grip, Lock;                     // dingil arası, kg, W, tekerdeki en büyük kuvvet (geri, 1, 2, 3), N/(m/s)2, m/s2, derece
+		double Nose, Tail, Half;                                                 // ön dingilden öne, arkaya, yana
+		FVector Eye, WheelAt, LeverAt; float Voice;
+		EDial Dial[5]; FVector DialAt[5]; float DialSize[5];
+	};
+	const FRideSpec Rides[RideN] = {
+		{ TEXT("SM_TN_Van"), TEXT("Kabin"), TEXT("Direksiyon"), TEXT("Vites"), 2.67, 1900.0, 75000.0, { 5200.0, 5600.0, 3600.0, 2200.0 }, 0.87, 4.5, 32.0, 0.60, 3.45, 0.92,
+			FVector(-0.60, 0.42, 1.66), FVector(-0.215, 0.42, 1.24), FVector(-0.28, 0.0, 0.72), 1.f,
+			{ DialSpeed, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-0.062, 0.40, 1.198), FVector(-0.062, 0.704, 1.21), FVector(-0.062, 0.5904, 1.21), FVector(-0.062, 0.2096, 1.21), FVector(-0.062, 0.096, 1.21) }, { 1.f, 0.6f, 0.6f, 0.6f, 0.6f } },
+		// Yakıt tankeri: 5,4 t boş, 4500 litre JP-4 (3,4 t). Sıvı yükle yanal ivme 2,4 m/s2'de tutulur.
+		{ TEXT("SM_DV_Tanker"), TEXT("Kabin2"), TEXT("Direksiyon2"), TEXT("Vites2"), 4.16, 8800.0, 135000.0, { 21000.0, 23000.0, 13000.0, 7000.0 }, 2.9, 2.4, 34.0, 0.82, 5.56, 1.20,
+			FVector(-1.28, 0.42, 1.92), FVector(-0.94, 0.42, 1.46), FVector(-0.92, 0.0, 1.0), 0.72f,
+			{ DialSpeed, DialRpm, DialAir, DialFuel, DialHeat }, { FVector(-0.717, 0.5917, 1.44), FVector(-0.717, 0.4213, 1.44), FVector(-0.722, 0.3033, 1.4924), FVector(-0.722, 0.7134, 1.4924), FVector(-0.714, 0.7134, 1.3876) }, { 1.12f, 1.12f, 0.56f, 0.56f, 0.56f } } };
+	const FVector RidePark[RideN] = { VanPark, FVector(131.2, 29.5, 0.02) };   // tanker: helikopter pistinin yakıt cebinde, burnu ana yola bakar
+	const double RideParkYaw[RideN] = { VanParkYaw, -90.0 };
+	FVector RideAt[RideN] = { RidePark[0], RidePark[1] };
+	double RideYaw[RideN] = { RideParkYaw[0], RideParkYaw[1] };
+	FVector InRideFrame(int32 i, const FVector& L) { return FRotator(0.0, RideYaw[i], 0.0).UnrotateVector(L - RideAt[i]); }
+	bool InAnyRide(const FVector& L, double Grow, int32 Skip = -1)
+	{
+		for (int32 i = 0; i < RideN; ++i)
+		{
+			const FVector V = InRideFrame(i, L);
+			if (i != Skip && V.X < Rides[i].Nose + Grow && V.X > -Rides[i].Tail - Grow && FMath::Abs(V.Y) < Rides[i].Half + Grow) { return true; }
+		}
+		return false;
+	}
+	/** Şoför kapısının önünde durulan araç; yoksa -1. */
+	int32 RideDoor(const FVector& L)
+	{
+		for (int32 i = 0; i < RideN; ++i)
+		{
+			const FVector V = InRideFrame(i, L);
+			if (V.X > Rides[i].Eye.X - 0.9 && V.X < Rides[i].Eye.X + 1.1 && V.Y > Rides[i].Half && V.Y < Rides[i].Half + 1.4) { return i; }
+		}
+		return -1;
+	}
 	const FVector CabinetAt(-49.0, -0.5, 1.45);         // koridorun sağ duvarı, tünel ekseninde
 	// ---- Üssün açık alanı (tünel ekseni, metre; düzen: Tools/a9_dv_yol.py). Yürüyen de minibüs de bu kutulardan geçemez.
 	struct FBlock { double X, Y, HX, HY; };
@@ -110,7 +151,7 @@ namespace
 		if (Lift < -1) { const FVector L = ToTunnel(P); return
 			// Brifing odası: masa, koltuk ve dosya dolabı yolu keser; kapıdan geçilir.
 			In(L, -58.1, -52.6, -0.85, 1.42) || In(L, -58.1, -53.5, -1.4, -0.8) || In(L, -58.1, -56.55, 1.4, 3.4) || In(L, -53.95, -52.6, 1.4, 3.4) || In(L, -56.6, -55.85, 1.4, 1.95) || In(L, -54.95, -53.9, 1.4, 1.95) || In(L, -53.0, -51.2, 0.86, 1.36) ||
-			(In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25) || ((In(L, 1.0, 4.5, -2.2, 3.9) || (InYard(L) && !Hits(L, 0.28) && !A9Base::HitsCar(L, 0.28))) && !In(ToVan(L), -3.9, 1.0, -1.35, 1.35)); }
+			(In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25) || ((In(L, 1.0, 4.5, -2.2, 3.9) || (InYard(L) && !Hits(L, 0.28) && !A9Base::HitsCar(L, 0.28))) && !InAnyRide(L, 0.42)); }
 		if (InCage(P)) { return true; }
 		if (Lift < 0) { return In(P, -9.9, 10.8, -20.5, -18.7) || In(P, -2.9, 3.1, -18.8, -17.5) || In(P, 9.0, 10.8, -20.5, -11.4) || In(P, 10.5, CageX, CageY - 0.8, CageY + 0.8); }
 		if (Lift > 0)
@@ -124,49 +165,54 @@ namespace
 }
 
 /**
- * Minibüsü oyuncu sürer. Bisiklet modeli: ön teker açısı ve dingil arası (2,67 m) dönüşü verir; yanal ivme lastiğin tuttuğu 4,5 m/s2 ile sınırlıdır.
+ * Aracı oyuncu sürer; sayılar Rides tablosundadır (aşağıdakiler minibüsün). Bisiklet modeli: ön teker açısı ve dingil arası (2,67 m) dönüşü verir; yanal ivme lastiğin tuttuğu 4,5 m/s2 ile sınırlıdır.
  * 1900 kg, 75 kW, üç ileri bir geri vites; debriyajı oyun basar. Hava direnci 0,87 v2, yuvarlanma asfaltta 0,015, çimende 0,07.
  */
-void AA9ExpeditionController::EnterVan()
+void AA9ExpeditionController::EnterVan(int32 Which)
 {
-	if (bDriving || !Van) { return; }
+	if (bDriving || Which < 0 || Which >= RideCount || !RideMesh[Which]) { return; }
+	RideNow = Which; Van = RideMesh[Which]; VanAt = RideAt[Which]; VanYaw = RideYaw[Which];
 	bDriving = true; DriveV = DriveSteer = DriveGas = 0.0; DriveGear = 1; DriveShift = 0.f; DriveStart = 0.f; DriveAcc = 0.0;
 	WalkSpeed = FVector::ZeroVector; WalkYaw = 0.f; WalkPitch = -7.f;
-	static const TCHAR* const Names[] = { TEXT("Kabin"), TEXT("Direksiyon"), TEXT("Vites"), TEXT("Ibre"), TEXT("Ibre"), TEXT("Ibre"), TEXT("Ibre"), TEXT("Ibre") };
-	// Göstergeler: hız, yakıt, ısı, yağ, akım. Yerleri Tools/a9_dv_kabin.py yazdırır.
-	static const FVector At[] = { FVector::ZeroVector, FVector(-0.215, 0.42, 1.24), FVector(-0.28, 0.0, 0.72), FVector(-0.062, 0.40, 1.198), FVector(-0.062, 0.704, 1.21), FVector(-0.062, 0.5904, 1.21), FVector(-0.062, 0.2096, 1.21), FVector(-0.062, 0.096, 1.21) };
+	const FRideSpec& R = Rides[Which];
 	for (int32 i = 0; i < 8; ++i)
 	{
 		if (Cab[i]) { continue; }
-		Cab[i] = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_")) + Names[i], Van, FTransform(FRotator::ZeroRotator, Out(At[i]) * 100.0, FVector(i > 3 ? 0.6 : 1.0)), false);
+		const TCHAR* const Part = i == 0 ? R.Cab : (i == 1 ? R.Wheel : (i == 2 ? R.Lever : TEXT("Ibre")));
+		const FVector At = i == 0 ? FVector::ZeroVector : (i == 1 ? R.WheelAt : (i == 2 ? R.LeverAt : R.DialAt[i - 3]));
+		Cab[i] = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_")) + Part, Van, FTransform(FRotator::ZeroRotator, Out(At) * 100.0, FVector(i > 2 ? R.DialSize[i - 3] : 1.0)), false);
 	}
+	for (int32 i = 0; i < 5; ++i) { Needle[i] = R.Dial[i] == DialSpeed || R.Dial[i] == DialRpm ? -135.f : -60.f; }
 	Van->SetVisibility(false, false);
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.40f, 0.85f);
-	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Mars"), 0.55f);
+	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Mars"), 0.55f, R.Voice);
 	if (!MotorLoop) { MotorLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Motor")); }
-	UE_LOG(LogA9Walk, Display, TEXT("[A9] MINIBUS bindi"));
+	UE_LOG(LogA9Walk, Display, TEXT("[A9] ARAC %d bindi"), Which);
 }
 
 void AA9ExpeditionController::LeaveVan()
 {
 	if (!bDriving) { return; }
 	bDriving = false; DriveV = 0.0;
+	RideAt[RideNow] = VanAt; RideYaw[RideNow] = VanYaw;
 	for (TObjectPtr<UStaticMeshComponent>& C : Cab) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (Van) { Van->SetVisibility(true, false); }
 	if (MotorLoop) { MotorLoop->SetVolumeMultiplier(0.001f); }
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.40f, 0.80f);
-	for (const FVector& Side : { FVector(-0.5, 1.7, 0.0), FVector(-0.5, -1.7, 0.0), FVector(1.5, 0.0, 0.0), FVector(-4.4, 0.0, 0.0) })
+	const FRideSpec& R = Rides[RideNow];
+	for (const FVector& Side : { FVector(R.Eye.X, R.Half + 0.78, 0.0), FVector(R.Eye.X, -R.Half - 0.78, 0.0), FVector(R.Nose + 0.9, 0.0, 0.0), FVector(-R.Tail - 0.95, 0.0, 0.0) })
 	{
 		WalkAt = FromTunnel(VanAt + FRotator(0.0, VanYaw, 0.0).RotateVector(Side)); WalkAt.Z = Mouth.Z;
 		if (Allowed(WalkAt, LiftSide)) { break; }
 	}
 	WalkYaw = FRotator::NormalizeAxis(260.0 - VanYaw); WalkPitch = 0.f;
-	UE_LOG(LogA9Walk, Display, TEXT("[A9] MINIBUS indi: %.1f %.1f"), VanAt.X, VanAt.Y);
+	UE_LOG(LogA9Walk, Display, TEXT("[A9] ARAC %d indi: %.1f %.1f"), RideNow, VanAt.X, VanAt.Y);
 }
 
 void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bHand)
 {
-	constexpr double Base = 2.67, Mass = 1900.0, Power = 75000.0;
+	const FRideSpec& R = Rides[RideNow];
+	const double Base = R.Base, Mass = R.Mass, Power = R.Power;
 	DriveStart += Dt;
 	if (DriveTest > 0.f) { DriveTest -= Dt; Gas = DriveTestGas; Turn = DriveTestTurn; }
 	if (DriveStart < 1.1f) { Gas = 0.f; }                                      // marş
@@ -177,27 +223,34 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	if (Want != DriveGear) { DriveGear = Want; DriveShift = 0.35f; }
 	DriveShift = FMath::Max(DriveShift - Dt, 0.f);
 	const bool bBrake = (Gas < 0.f && DriveV > 0.25) || (Gas > 0.f && DriveV < -0.25);
-	static const double Pull[] = { 5200.0, 5600.0, 3600.0, 2200.0 };          // R, 1, 2, 3: tekerdeki en büyük kuvvet, N
+	const double (&Pull)[4] = R.Pull;
+	// Tankerin freni havalıdır: kompresör 120 psi'ye doldurur, her fren biraz harcar; 60 psi altında yaylı fren kendiliğinden tutar.
+	if (RideNow == 1)
+	{
+		DriveAir = FMath::Clamp(DriveAir + Dt * (DriveRpm > 400.0 ? 1.2f + 2.4f * static_cast<float>(DriveRpm / 3000.0) : 0.f) - Dt * (bBrake ? 7.f * FMath::Abs(Gas) : 0.f), 0.f, 120.f);
+		if (DriveAir < 60.f) { bHand = true; }
+	}
 	const double Drive = bBrake || DriveShift > 0.f || bHand ? 0.0 : Gas * FMath::Min(Pull[FMath::Max(DriveGear, 0)], Power * 0.8 / FMath::Max(V, 1.0));
 	double Acc = Drive / Mass;
-	const double Resist = (0.87 * V * V) / Mass + 9.81 * (bRoad ? 0.015 : 0.07) + (FMath::Abs(Gas) < 0.05 ? 0.35 : 0.0) + (bBrake ? 6.5 * FMath::Abs(Gas) : 0.0) + (bHand ? 5.0 : 0.0);
+	const double Resist = (R.Drag * V * V) / Mass + 9.81 * (bRoad ? 0.015 : 0.07) + (FMath::Abs(Gas) < 0.05 ? 0.35 : 0.0) + (bBrake ? 6.5 * FMath::Abs(Gas) : 0.0) + (bHand ? 5.0 : 0.0);
 	const double Before = DriveV;
 	DriveV += Acc * Dt;
 	DriveV = FMath::Sign(DriveV) * FMath::Max(FMath::Abs(DriveV) - Resist * Dt, 0.0);
 	if (DriveGear < 0) { DriveV = FMath::Max(DriveV, -4.0); }
 	// Direksiyon: en çok 32 derece; hızlandıkça lastiğin tuttuğu kadar.
-	const double Lock = FMath::Min(FMath::DegreesToRadians(32.0), FMath::Atan(Base * 4.5 / FMath::Max(V * V, 0.5)));
+	const double Lock = FMath::Min(FMath::DegreesToRadians(R.Lock), FMath::Atan(Base * R.Grip / FMath::Max(V * V, 0.5)));
 	DriveSteer = FMath::FInterpConstantTo(static_cast<float>(DriveSteer), static_cast<float>(-Turn * Lock), Dt, FMath::Abs(Turn) > 0.05f ? 0.62f : 0.85f);
 	// Arka dingil izlediği yolda gider; araç onun çevresinde döner.
 	const FVector Rear = VanAt - FRotator(0.0, VanYaw, 0.0).Vector() * Base;
 	const double NewYaw = VanYaw + FMath::RadiansToDegrees(DriveV * FMath::Tan(DriveSteer) / Base * Dt);
 	const FVector NewAt = Rear + FRotator(0.0, (VanYaw + NewYaw) * 0.5, 0.0).Vector() * DriveV * Dt + FRotator(0.0, NewYaw, 0.0).Vector() * Base;
 	bool bHit = false;
-	for (const FVector2D& K : { FVector2D(0.60, 0.92), FVector2D(0.60, -0.92), FVector2D(0.60, 0.0), FVector2D(-1.4, 0.95), FVector2D(-1.4, -0.95), FVector2D(-3.45, 0.92), FVector2D(-3.45, -0.92), FVector2D(-3.45, 0.0) })
+	const double Mid = (R.Nose - R.Tail) * 0.5, H = R.Half;
+	for (const FVector2D& K : { FVector2D(R.Nose, H), FVector2D(R.Nose, -H), FVector2D(R.Nose, 0.0), FVector2D(Mid, H), FVector2D(Mid, -H), FVector2D(-R.Tail, H), FVector2D(-R.Tail, -H), FVector2D(-R.Tail, 0.0) })
 	{
 		const FVector P = NewAt + FRotator(0.0, NewYaw, 0.0).RotateVector(FVector(K.X, K.Y, 0.0));
-		const bool bLane = P.X >= 135.0 && P.X < 190.0 && P.Y > -3.6 && P.Y < 4.9;       // rampaya giden yol yalnız araca açık
-		if (!(InYard(P) || bLane) || Hits(P, 0.0) || A9Base::HitsCar(P, 0.0)) { bHit = true; break; }
+		const bool bLane = RideNow == 0 && P.X >= 135.0 && P.X < 190.0 && P.Y > -3.6 && P.Y < 4.9;       // rampaya giden yol yalnız araca açık
+		if (!(InYard(P) || bLane) || Hits(P, 0.0) || A9Base::HitsCar(P, 0.0) || InAnyRide(P, 0.0, RideNow)) { bHit = true; break; }
 	}
 	if (bHit)
 	{
@@ -210,7 +263,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	static const double Ratio[] = { 620.0, 600.0, 330.0, 205.0 };
 	const double Rpm = DriveStart < 1.0f ? 0.0 : FMath::Clamp(FMath::Max(V * Ratio[FMath::Max(DriveGear, 0)], 700.0 + 900.0 * FMath::Max(Gas, 0.f) * (V < 1.5 ? 1.0 : 0.0)), 700.0, 3800.0);
 	DriveRpm = FMath::FInterpTo(static_cast<float>(DriveRpm), static_cast<float>(Rpm), Dt, 7.f);
-	if (MotorLoop) { MotorLoop->SetPitchMultiplier(FMath::Clamp(static_cast<float>(DriveRpm) / 820.f, 0.5f, 4.f)); MotorLoop->SetVolumeMultiplier(DriveRpm < 200.0 ? 0.001f : 0.34f + 0.22f * FMath::Abs(Gas)); }
+	if (MotorLoop) { MotorLoop->SetPitchMultiplier(FMath::Clamp(static_cast<float>(DriveRpm) / 820.f * R.Voice, 0.35f, 4.f)); MotorLoop->SetVolumeMultiplier(DriveRpm < 200.0 ? 0.001f : 0.34f + 0.22f * FMath::Abs(Gas)); }
 
 	const double Side = DriveV * DriveV * FMath::Tan(DriveSteer) / Base;      // yanal ivme, sola artı
 	const float Rough = static_cast<float>(FMath::Min(V / 8.0, 1.0)) * (bRoad ? 0.22f : 1.f);
@@ -226,15 +279,27 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	}
 	const float On = DriveStart > 0.3f ? 1.f : 0.f;
 	EngineHeat = FMath::Min(EngineHeat + Dt / 240.f * On, 0.5f);
-	const float Dial[] = { static_cast<float>(-135.0 + 270.0 * FMath::Min(V * 2.23694 / 80.0, 1.0)), -60.f + 120.f * 0.72f * On, -60.f + 120.f * EngineHeat, -60.f + 120.f * (DriveRpm > 400.0 ? 0.45f + 0.1f * static_cast<float>(DriveRpm / 3000.0) : 0.f), -60.f + 120.f * (0.5f * On + (DriveRpm > 400.0 ? 0.08f : -0.18f * On)) };
-	for (int32 i = 0; i < 5; ++i) { Needle[i] = FMath::FInterpTo(Needle[i], i && On < 0.5f ? -60.f : Dial[i], Dt, 6.f); if (Cab[3 + i]) { Cab[3 + i]->SetRelativeRotation(FRotator(0.0, 0.0, Needle[i])); } }
+	auto Shown = [&](EDial D) -> float
+	{
+		switch (D)
+		{
+		case DialSpeed: return static_cast<float>(-135.0 + 270.0 * FMath::Min(V * 2.23694 / 80.0, 1.0));
+		case DialRpm: return static_cast<float>(-135.0 + 270.0 * FMath::Clamp(DriveRpm / 4000.0, 0.0, 1.0));
+		case DialAir: return -60.f + 120.f * DriveAir / 150.f;
+		case DialFuel: return -60.f + 120.f * 0.72f * On;
+		case DialHeat: return -60.f + 120.f * EngineHeat;
+		case DialOil: return -60.f + 120.f * (DriveRpm > 400.0 ? 0.45f + 0.1f * static_cast<float>(DriveRpm / 3000.0) : 0.f);
+		default: return -60.f + 120.f * (0.5f * On + (DriveRpm > 400.0 ? 0.08f : -0.18f * On));
+		}
+	};
+	for (int32 i = 0; i < 5; ++i) { Needle[i] = FMath::FInterpTo(Needle[i], Shown(R.Dial[i]), Dt, 6.f); if (Cab[3 + i]) { Cab[3 + i]->SetRelativeRotation(FRotator(0.0, 0.0, Needle[i])); } }
 
 	WalkAt = FromTunnel(VanAt); WalkAt.Z = Mouth.Z;
 	if (Van)
 	{
 		// Göz araca bağlıdır: yalpa ve silkinme aynı anda gelir.
 		const FTransform T = Van->GetComponentTransform();
-		Camera->SetWorldLocationAndRotation(T.TransformPosition(Out(FVector(-0.60, 0.42, 1.66)) * 100.0), T.TransformRotation(FRotator(WalkPitch, WalkYaw, 0.f).Quaternion()));
+		Camera->SetWorldLocationAndRotation(T.TransformPosition(Out(R.Eye) * 100.0), T.TransformRotation(FRotator(WalkPitch, WalkYaw, 0.f).Quaternion()));
 	}
 	Camera->SetFieldOfView(82.f);
 }
@@ -264,7 +329,7 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 	const double Bend = FMath::Acos(FMath::Clamp(FVector2D::DotProduct(Way, (Ahead - Front).GetSafeNormal()), -1.0, 1.0));
 	double Want = FMath::Lerp(6.7, 2.6, FMath::Clamp(Bend / 0.7, 0.0, 1.0));
 	auto Yield = [&](const FVector& L, double Wide) { const FVector2D D = FVector2D(L.X, L.Y) - Front; const double F = FVector2D::DotProduct(D, Way), S = FMath::Abs(FVector2D::CrossProduct(Way, D)); if (F > -0.5 && F < 15.0 && S < Wide) { Want = FMath::Min(Want, FMath::Sqrt(FMath::Max(2.0 * 2.6 * (F - 4.0), 0.0))); } };
-	if (bWalk && LiftSide < -1) { Yield(ToTunnel(WalkAt), 1.9); Yield(VanAt, 2.3); }
+	if (bWalk && LiftSide < -1) { Yield(ToTunnel(WalkAt), 1.9); Yield(VanAt, 2.3); for (int32 i = 0; i < RideCount; ++i) { if (!bDriving || i != RideNow) { Yield(RideAt[i], 2.3); } } }
 	PatrolV = FMath::FInterpConstantTo(PatrolV, static_cast<float>(Want), Dt, Want < PatrolV ? 4.5f : 1.3f);
 	PatrolAt = FMath::Fmod(PatrolAt + PatrolV * Dt, Lap);
 	const FVector2D P = FVector2D(57.0, 325.0) + FVector2D(Front.X, -Front.Y).GetRotated(260.0);
@@ -273,7 +338,8 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 
 bool AA9ExpeditionController::UnderRoof() const { return bWalk && LiftSide > 0 && ToArm(WalkAt).X > 9.45; }
 
-bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && AtVanDoor(ToTunnel(WalkAt)); }
+bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 0; }
+bool AA9ExpeditionController::AtTruck() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 1; }
 
 float AA9ExpeditionController::InTunnel() const { return bWalk && LiftSide < -1 ? static_cast<float>(ToTunnel(WalkAt).X < HallEnd ? 1.4 : FMath::Clamp(-ToTunnel(WalkAt).X / 12.0, 0.0, 1.0)) : 0.f; }
 
@@ -300,7 +366,8 @@ void AA9ExpeditionController::EnterTunnel()
 		CountShown = MAX_int32;
 		Motes = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Toz"), Tunnel, FTransform::Identity, false);
 		Bike = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Bisiklet"), Tunnel, FTransform(FRotator(0.0, 90.0, 0.0), Out(FVector(16.42, 8.25, 0.0)) * 100.0), false);   // bisiklet parkında
-		Van = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Van"), Tunnel, FTransform(FRotator(0.0, -VanYaw, 0.0), Out(VanAt) * 100.0));
+		for (int32 i = 0; i < RideCount; ++i) { RideMesh[i] = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/")) + Rides[i].Mesh, Tunnel, FTransform(FRotator(0.0, -RideYaw[i], 0.0), Out(RideAt[i]) * 100.0)); }
+		Van = RideMesh[0];
 		Grass = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Cim"), Tunnel, FTransform::Identity, false);
 		// Yangın dolabı: sağ duvarda, E ile açılıp kapanır.
 		for (int32 i = 0; i < 2; ++i)
@@ -319,7 +386,8 @@ void AA9ExpeditionController::EnterTunnel()
 	if (!BirdLoop) { BirdLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Kus")); }
 	if (!TunnelHum) { TunnelHum = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Ugultu")); }
 	LiftSide = -2; TunnelOut = -1.f;
-	VanAt = VanPark; VanYaw = VanParkYaw; bDriving = false;
+	VanAt = VanPark; VanYaw = VanParkYaw; bDriving = false; RideNow = 0; DriveAir = 95.f;
+	for (int32 i = 0; i < RideCount; ++i) { RideAt[i] = RidePark[i]; RideYaw[i] = RideParkYaw[i]; }
 	WalkAt = FromTunnel(FVector(HallStart, 0.7, 0.0));
 	WalkYaw = static_cast<float>(FRotator::NormalizeAxis(-MouthYaw)); WalkPitch = 2.f;
 	WalkSpeed = FVector::ZeroVector;
@@ -344,7 +412,8 @@ void AA9ExpeditionController::LeaveTunnel()
 	bDriving = false;
 	for (TObjectPtr<UStaticMeshComponent>& C : Cab) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (MotorLoop) { MotorLoop->Stop(); MotorLoop->DestroyComponent(); MotorLoop = nullptr; }
-	if (Van) { Van->DestroyComponent(); Van = nullptr; }
+	for (TObjectPtr<UStaticMeshComponent>& Ride : RideMesh) { if (Ride) { Ride->DestroyComponent(); Ride = nullptr; } }
+	Van = nullptr;
 	for (TObjectPtr<UStaticMeshComponent>& C : Hall) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (TunnelHum) { TunnelHum->Stop(); TunnelHum->DestroyComponent(); TunnelHum = nullptr; }
 	WalkAt = FVector(-9.2, -19.6, Deck);
@@ -487,15 +556,15 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("dolap")) { UseCabinet(); }
 	else if (Command == TEXT("tunel")) { if (bWalk) { EnterTunnel(); WalkAt = FromTunnel(FVector(A, B, 0.0)); } }
 	else if (Command == TEXT("yer")) { LeaveTunnel(); WalkAt.X = A; WalkAt.Y = B; if (C > 0.f) { LiftAt = WalkAt.Z = C > 60.f ? Upper : Deck; LiftSide = C > 60.f ? 1 : -1; LiftV = 0.0; } }
-	else if (Command == TEXT("bin")) { EnterVan(); }
+	else if (Command == TEXT("bin")) { EnterVan(FMath::RoundToInt(A)); }
 	else if (Command == TEXT("in")) { LeaveVan(); }
-	else if (Command == TEXT("van")) { VanAt.X = A; VanAt.Y = B; VanYaw = C; DriveV = 0.0; if (Van) { Van->SetRelativeLocationAndRotation(Out(VanAt) * 100.0, FRotator(0.0, -VanYaw, 0.0)); } }
+	else if (Command == TEXT("van")) { VanAt.X = A; VanAt.Y = B; VanYaw = C; RideAt[RideNow] = VanAt; RideYaw[RideNow] = C; DriveV = 0.0; if (Van) { Van->SetRelativeLocationAndRotation(Out(VanAt) * 100.0, FRotator(0.0, -VanYaw, 0.0)); } }
 	else if (Command == TEXT("sur")) { DriveTestGas = A; DriveTestTurn = B; DriveTest = C; }
 	else if (Command == TEXT("comel")) { WalkDuck = 1.f; WalkFall = -A; }
 	else if (Command == TEXT("bak")) { WalkYaw = A; WalkPitch = B; }
 	else if (Command == TEXT("alarm")) { PullAlarm(); }
 	const FVector2D Q = ToArm(WalkAt);
-	if (bDriving) { return FString::Printf(TEXT("MINIBUS yer %.2f %.2f yön %.1f hız %.2f m/s vites %d devir %.0f, yolda %d"), VanAt.X, VanAt.Y, VanYaw, DriveV, DriveGear, DriveRpm, OnRoad(VanAt) ? 1 : 0); }
+	if (bDriving) { return FString::Printf(TEXT("ARAC %d yer %.2f %.2f yön %.1f hız %.2f m/s vites %d devir %.0f, yolda %d hava %.0f"), RideNow, VanAt.X, VanAt.Y, VanYaw, DriveV, DriveGear, DriveRpm, OnRoad(VanAt) ? 1 : 0, DriveAir); }
 	return FString::Printf(TEXT("RAMPA %d yer %.2f %.2f %.2f, kol %.2f %.2f, asansör %.1f (%d), izinli %d"), bWalk ? 1 : 0, WalkAt.X, WalkAt.Y, WalkAt.Z, Q.X, Q.Y, LiftAt, LiftSide, Allowed(WalkAt, LiftSide) ? 1 : 0);
 }
 
@@ -583,7 +652,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		TickTunnel(Dt);
 		return;
 	}
-	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && AtVanDoor(ToTunnel(WalkAt))) { EnterVan(); return; }
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && RideDoor(ToTunnel(WalkAt)) >= 0) { EnterVan(RideDoor(ToTunnel(WalkAt))); return; }
 	// Çömelme: C ya da B basılı tutulur. Düşen birkaç saniyede kalkar. (WalkFall < 0: sınamada çömelik tutar.)
 	WalkFall = WalkFall > 0.f ? FMath::Max(WalkFall - Dt, 0.f) : FMath::Min(WalkFall + Dt, 0.f);
 	const bool bDown = WalkFall != 0.f || Held({ EKeys::C, EKeys::LeftControl, EKeys::Gamepad_FaceButton_Right });
