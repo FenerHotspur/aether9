@@ -79,3 +79,7 @@ Karar: müze oyuncunun geçmişiyle dolar. Boş kaideler görevler tamamlandık�
 Ad: ULUMAY LAGOON. Banana River'ın eski haritalardaki adı (Indian River Lagoon maddesi, "Original place names on the map"; indianriverlagoonnews.org "Banana River").
 Gerçek değerler: hafif tuzlu, ortalama derinlik 1,2 m, genişlik 0,8-8 km, gelgitten çok rüzgârla hareket eder (sjrwmd.com). Üs kurgusal olduğu için lagün de kurgusal kıyıda, gerçek adı ve özellikleriyle durur.
 11_su_pbr: sol üst kum dalgaları ve kehribar su, sağ üst rüzgârlı yüzey, sol alt yosun ve köpük, sağ alt ışık ağları. İki gölün de dip ve kıyı malzemesi. Sıra: önce küçük göle eklenir.
+
+## 21. Orman yolu (4 resim, 2026-12-25 16:44)
+Sahibin sözü: "İnsanlar bu escapism, meditasyon tarzı şeyleri seviyor, bu bisiklet ile yolculukları gerçek gibi yapmanı istiyorum, her anlamda ses, toprak effekti, rüzgar, güneş, kuşlar etc."
+Karar: 3 km asfalt + 1 km toprak, sonu Ulumay Lagünü; bisikletle yaklaşık 11 dakika (21 km/s). Müzik yok. Rüzgâr sesi hıza bağlı; lastik sesi zemine bağlı; kuşlar yönlü ve ürkek; çam ile palmiye ayrı ses; toprakta iz kolay, ortadaki ot yavaş; kuru yerde toz, birikintide su sesi; direkler eşit aralıklı; son virajda manzara açılır.

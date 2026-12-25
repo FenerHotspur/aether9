@@ -28,3 +28,4 @@ Durum yalnız kanıta göre yazılır. OYUNDA: oyun içi resimde ya da kayıtta 
 | Yaşayan hava (16:25: "yağmur, kar, fırtına, yaz") | YARIM | kalkışta yağmur, kar, açık hava var; üssün tepkisi (birikinti, ıslak fren, yan rüzgâr, eğilen palmiye, göl halkaları, sıcak hava titremesi, yıldırımda erteleme) sırada |
 | Yaşayan evren (16:26: "RedDead Redemption, GTA seviyesinde yaşayan bir evren istiyorum") | SIRADA | dört kural: herkesin günü var (saat çizelgesi, ekranda olmasa da yeri belli); iş oyuncusuz da yürür; oyuncuya tepki; hava ve hayvanlar aynı kurallara uyar. 6-8 kişiyle başlanır, ölçülerek artırılır |
 | Ulumay Lagünü (16:38, deniz gibi ikinci göl) | SIRADA | üsten uzakta, bisiklet yoluyla; su malzemesi önce küçük gölde denenir |
+| Orman yolu ve bisiklet yolculuğu (16:44) | SIRADA | 3 km asfalt, 1 km toprak, Ulumay Lagünü; ses, toz, rüzgâr, gölge |
