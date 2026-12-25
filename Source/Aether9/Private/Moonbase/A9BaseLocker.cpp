@@ -16,7 +16,7 @@ namespace
 {
 	constexpr int32 LockHab = static_cast<int32>(EA9Building::Habitat);
 	constexpr double LockYaw = -114.5, LockR = 400.0, LockFloor = 30.0, HingeY = 53.0;      // cm, yapı ekseni: mutfakla yatak bölmesi arası
-	constexpr double IceYaw = -128.5;
+	const FVector IcePlace(-239.5, -215.0, LockFloor);
 	constexpr float FoldSeen = 0.15f;                        // bundan azı gözle görülmez
 	constexpr float HelmetHours = 24.f, HelmetParts = 1.f;
 
@@ -45,17 +45,8 @@ void AA9BaseSite::TickLocker(float Dt)
 		}
 		Pel[0]->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 		PelAt = W;
-		// İç giysi dolabın solunda duvardaki askıda. Duvar nerede ise orada: ışın yapının ortasından dışarı bakar.
-		const FRotator G(0.0, IceYaw, 0.0);
-		const FTransform Hab = Place(LockHab);
-		const FVector Mid(0.0, 0.0, LockFloor + 120.0);
-		FHitResult Hit;
-		FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Garment), true);
-		for (int32 i = 0; i < Pel.Num(); ++i) { Q.AddIgnoredComponent(Pel[i].Get()); }
-		double Wall = 455.0;
-		if (GetWorld()->LineTraceSingleByChannel(Hit, Hab.TransformPosition(Mid + G.Vector() * 250.0), Hab.TransformPosition(Mid + G.Vector() * 700.0), ECC_Visibility, Q)) { Wall = 250.0 + Hit.Distance; }
-		IceAt = FTransform(G, G.Vector() * (Wall - 0.5) + FVector(0, 0, LockFloor)) * Hab;
-		UE_LOG(LogA9Locker, Display, TEXT("[A9] GIYSI askısı: duvar %.0f cm (%s)"), Wall, Hit.GetComponent() ? *Hit.GetComponent()->GetName() : TEXT("ışın boş"));
+		// İç giysi dolabın yanındaki yatak bölmesi duvarında, askıda (duvarın yüzü modelden ölçüldü: x = -240 cm).
+		IceAt = FTransform(FRotator(0.0, 180.0, 0.0), IcePlace) * Place(LockHab);
 		for (const TCHAR* N : { TEXT("Ic"), TEXT("Hortum"), TEXT("HortumKivrik") })
 		{
 			UStaticMeshComponent* C = FaultPart(*FString::Printf(TEXT("/Game/Aether9/Moonbase/Meshes/SM_A7_%s.SM_A7_%s"), N, N));
