@@ -2225,6 +2225,9 @@ They are away. Almost six hundred kilograms of metal and a camera each, and noth
 Contact. The picture stopped in the middle of a stone. That is exactly what we wanted.	Kontakt. Billedet stoppede midt på en sten. Det er præcis, hvad vi ville.
 It has gone by, and it missed the gap. Nobody down there will ever know its name. Well done.	Den er forbi, og den gik uden om hullet. Ingen dernede får nogensinde dens navn at vide. Godt gået.
 It went through. Not today, and not this year. But it is coming back, and now we know it better.	Den gik igennem. Ikke i dag og ikke i år. Men den kommer tilbage, og nu kender vi den bedre.
+Craft #   # km   # km/s	Fartøj #   # km   # km/s
+One picture a second. This happened four minutes ago	Ét billede i sekundet. Det skete for fire minutter siden
+No more pictures	Ikke flere billeder
 CODEX	Codex
 Space, Your Ship, and What the Program Has Learned	Rummet, dit skib og det, programmet har lært
 What the program knows about space, its ship and its people. It grows with your flights.	Det, programmet ved om rummet, sit skib og sine folk. Det vokser med dine flyvninger.

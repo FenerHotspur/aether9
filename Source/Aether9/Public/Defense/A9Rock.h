@@ -19,6 +19,8 @@ struct AETHER9_API FA9RockRecord
 	UPROPERTY() double Track = 9000.0, Size = 0.45, Mass = 0.80;
 	UPROPERTY() double ScoutDay = -1.0;           // kâşifin varış günü; -1 gönderilmedi
 	UPROPERTY() bool bMapped = false, bWeighed = false;
+	/** Son resimler zemini gösterdi. */
+	UPROPERTY() bool bSeen = false;
 	UPROPERTY() uint8 Craft = 1, Aim = 0;
 	UPROPERTY() double LaunchDay = -1.0;
 	UPROPERTY() uint8 Next = 0, Struck = 0;       // sıradaki araç, isabet sayısı

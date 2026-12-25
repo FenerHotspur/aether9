@@ -38,6 +38,7 @@ void A9Rock::Wait(FA9RockRecord& R, double Days)
 		const double Push = A9Defense::Push(Body(R), CraftKg, CraftMs) * AimShare(R);
 		R.Drift += A9Defense::DriftKm(Push, PassDay - H);
 		++R.Struck;
+		R.bSeen = true;
 		R.Report.Add(FString::Printf(TEXT("Day %.0f   Craft %d struck"), H, R.Next));
 		// Geri tepme yalnız yanında duran bir kâşif varsa ölçülür; yerden ancak yörünge yeniden izlenerek anlaşılır.
 		if (R.ScoutDay >= 0.0 && R.ScoutDay <= H) { R.Beta = Truth(R).Beta; R.Report.Add(FString::Printf(TEXT("Day %.0f   The scout measured the push: %.1f mm/s"), H, Push * 1000.0)); }
@@ -82,7 +83,7 @@ FVector2D A9Rock::Expect(const FA9RockRecord& R, double HitDay, int32 N)
 	const FTruth& T = Truth(R);
 	const double True = A9Defense::MassKg(Body(R));
 	const double Low = R.bWeighed ? True * (1.0 - R.Mass) : 2.2e9, High = R.bWeighed ? True * (1.0 + R.Mass) : 9.0e9;
-	const double B0 = R.Beta > 0.0 ? R.Beta * 0.95 : (R.bMapped ? (T.bLoose ? 3.0 : 1.4) : 1.3), B1 = R.Beta > 0.0 ? R.Beta * 1.05 : (R.bMapped ? (T.bLoose ? 5.0 : 2.4) : 5.0);
+	const double B0 = R.Beta > 0.0 ? R.Beta * 0.95 : (R.bMapped || R.bSeen ? (T.bLoose ? 3.0 : 1.4) : 1.3), B1 = R.Beta > 0.0 ? R.Beta * 1.05 : (R.bMapped || R.bSeen ? (T.bLoose ? 5.0 : 2.4) : 5.0);
 	FVector2D Out(0.0, 0.0);
 	for (int32 i = 0; i < N; ++i)
 	{

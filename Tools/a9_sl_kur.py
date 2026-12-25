@@ -46,11 +46,15 @@ float a=dot(d,normalize(float3(-.72,-.25,.65)));o+=step(cos(.00155),a)*float3(1.
     m.cik(m.h('''struct Q{float h(float2 p){return frac(sin(dot(p,float2(12.9898,78.233)))*43758.5453);}float n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3.-2.*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1.),f.x),f.y);}};Q q;
 float y=saturate((uv.y-.5)*2.);if(uv.y<.5)return 0.;float x=(uv.x-.5)*2.;float w=.03+.42*y;float e=exp(-pow(x/w,2.)*2.2);float2 k=float2(x/w*3.,y*7.-t*.05);float n=q.n(k)*.6+q.n(k*2.3+7.)*.4;
 return float3(1.,.97,.92)*Guc*e*smoothstep(0.,.04,y)*pow(1.-y,1.8)*(.35+.9*n);''',uv=m.n('TextureCoordinate'),t=m.n('Time'),Guc=m.sp('Guc',170.)),'MP_EMISSIVE_COLOR');m.bit()
+@adim('Kaya goruntusu')
+def _():
+    for ad,k in(('M_RK_Kara','return float3(0.,0.,0.);'),('M_RK_Cizgi','return float3(1.,1.,1.)*520.;')):
+        m=Mat(ad,'Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,two_sided=True);m.cik(m.h(k),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Modeller')
 def _():
     R['mesh']=[]
-    for n in('SM_SL_Arazi','SM_SL_Role','SM_SL_Sonda','SM_SL_Gok','SM_CK_Arazi','SM_CK_Arac','SM_CK_Gok'):
-        x=iceri((K if 'SL' in n else P+'Kaynak_Varliklar/Kuyruk/')+n+'.fbx','Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);SME.remove_collisions(x)
+    for n in('SM_SL_Arazi','SM_SL_Role','SM_SL_Sonda','SM_SL_Gok','SM_CK_Arazi','SM_CK_Arac','SM_CK_Gok','SM_RK_Gevsek','SM_RK_Sert'):
+        x=iceri((K if 'SL' in n else P+'Kaynak_Varliklar/'+('Kaya/' if 'RK' in n else 'Kuyruk/'))+n+'.fbx','Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);SME.remove_collisions(x)
         for i,q in enumerate(x.static_materials):
             s=str(q.material_slot_name).split('.')[0].replace('EX_Ekran','EX_Panel');y=(G+'Materials/' if s[:4] in('M_SL','M_CK') else '/Game/Aether9/Expedition/Materials/M_')+s
             x.set_material(i,eal.load_asset(y)) if eal.does_asset_exist(y) else R['hata'].append('yuva %s %s'%(n,y))

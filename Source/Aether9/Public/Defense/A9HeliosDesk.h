@@ -44,7 +44,9 @@ public:
 	void Open();
 	bool IsOpen() const { return bOpen; }
 	/** Oyuncu iniş aracının kamerasında. */
-	bool IsAway() const { return Comet.IsValid(); }
+	bool IsAway() const { return Comet.IsValid() || Strike.IsValid(); }
+	/** Çarpma görüntüsü bitince sonucu işler, masayı yeniden açar. Her karede çağrılır. */
+	void Watch(bool bNow = false);
 	/** Masa açıkken tuşlar burada; her karede çağrılır. */
 	void Work();
 	void Close();
@@ -60,8 +62,11 @@ private:
 	/** A9-NEO-442 dosyası: aynı masada ikinci sayfa (A9RockDesk.cpp). */
 	void FillRock();
 	void PressRock();
+	void Outcome(uint8 Was);
+	void Click();
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Board;
 	TWeakObjectPtr<class AA9CometRun> Comet;
+	TWeakObjectPtr<class AA9RockStrike> Strike;
 	int32 Pick = 1;
 	bool bOpen = false, bRock = false;
 };

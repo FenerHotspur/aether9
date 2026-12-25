@@ -67,3 +67,6 @@ They are away. Almost six hundred kilograms of metal and a camera each, and noth
 Contact. The picture stopped in the middle of a stone. That is exactly what we wanted.|Kontakt. Billedet stoppede midt på en sten. Det er præcis, hvad vi ville.|Temas. Görüntü bir taşın ortasında kesildi. Tam istediğimiz bu.
 It has gone by, and it missed the gap. Nobody down there will ever know its name. Well done.|Den er forbi, og den gik uden om hullet. Ingen dernede får nogensinde dens navn at vide. Godt gået.|Geçip gitti ve aralığı ıskaladı. Aşağıda kimse adını bile bilmeyecek. Eline sağlık.
 It went through. Not today, and not this year. But it is coming back, and now we know it better.|Den gik igennem. Ikke i dag og ikke i år. Men den kommer tilbage, og nu kender vi den bedre.|Aralıktan geçti. Bugün değil, bu yıl da değil. Ama geri geliyor ve artık onu daha iyi tanıyoruz.
+Craft #   # km   # km/s|Fartøj #   # km   # km/s|Araç #   # km   # km/s
+One picture a second. This happened four minutes ago|Ét billede i sekundet. Det skete for fire minutter siden|Saniyede bir resim. Bu dört dakika önce oldu
+No more pictures|Ikke flere billeder|Başka resim yok

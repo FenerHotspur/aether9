@@ -280,6 +280,7 @@ FString UA9HeliosDesk::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("kapat")) { Close(); }
 	else if (A == TEXT("nivis") && bOpen) { Pick = 10; Press(); }
 	else if (A == TEXT("kaya") && bOpen) { bRock = true; if (N(1) > 0) { Pick = N(1); Press(); } else { Pick = 1; Fill(); } return FString::Join(A9LunarMemory::Get().Rock.Report, TEXT(" | ")); }
+	else if (A == TEXT("gor")) { Watch(true); }
 	else if (A == TEXT("emir")) { FA9HeliosRecord& R = Rec(); R.Near = N(1); R.Wheels = N(2); R.One = N(3); R.Two = N(4); R.Panel = N(5); R.Memory = N(6); }
 	else if (A == TEXT("yolla") && bOpen) { Pick = 8; Press(); }
 	else if (A == TEXT("bitir")) { Rec().Until = 0.0; Advance(A9LunarMemory::Get().Base.Hours); }

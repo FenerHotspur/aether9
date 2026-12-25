@@ -300,7 +300,7 @@ void AA9ItvOrbit::Keys(float Dt)
 	auto Hit = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
 	auto Held = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->IsInputKeyDown(K)) { return 1.0; } } return 0.0; };
 	auto Axis = [PC](const FKey& K) { const double V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.02 ? V : 0.0; };
-	if (Helios->IsAway()) { return; }
+	if (Helios->IsAway()) { Helios->Watch(); return; }
 	if (Helios->IsOpen()) { Helios->Work(); return; }
 	if (bInside) { Cabin(Dt); return; }
 	if (!bJoining && CanBoard() && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Bottom })) { Board(true); return; }

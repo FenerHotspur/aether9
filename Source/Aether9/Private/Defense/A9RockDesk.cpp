@@ -4,6 +4,7 @@
 #include "Core/Aether9CVars.h"
 #include "Defense/A9HeliosDesk.h"
 #include "Defense/A9Rock.h"
+#include "Defense/A9RockStrike.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
 #include "Living/A9LunarMemory.h"
@@ -56,7 +57,7 @@ void UA9HeliosDesk::FillRock()
 		S.Add(TEXT("#What we know"));
 		S.Add(FString::Printf(TEXT("Where it will pass: give or take %.0f km"), R.Track));
 		S.Add(R.bWeighed ? FString::Printf(TEXT("Weight: %.1f million tonnes, give or take %.0f %%"), UE_DOUBLE_PI / 6.0 * FMath::Pow(A9Rock::Truth(R).DiameterM, 3.0) * A9Rock::Truth(R).Density * 1.0e-9, R.Mass * 100.0) : FString(TEXT("Weight: only a guess, 2 to 9 million tonnes")));
-		S.Add(R.bMapped ? (A9Rock::Truth(R).bLoose ? TEXT("Ground: a loose heap. A blow throws much out, and that pushes too") : TEXT("Ground: one hard piece. A blow throws little out")) : TEXT("Ground: nobody has seen it"));
+		S.Add(R.bMapped || R.bSeen ? (A9Rock::Truth(R).bLoose ? TEXT("Ground: a loose heap. A blow throws much out, and that pushes too") : TEXT("Ground: one hard piece. A blow throws little out")) : TEXT("Ground: nobody has seen it"));
 		S.Add(FString::Printf(TEXT("Chance that it goes through a gap and comes back: %.0f %%"), A9Rock::Chance(R) * 100.0));
 		S.Add(TEXT(""));
 		S.Add(TEXT("#The gaps"));
@@ -91,8 +92,8 @@ void UA9HeliosDesk::PressRock()
 	FA9RockRecord& R = A9LunarMemory::Get().Rock;
 	if (!Board->Rows.IsValidIndex(Pick) || !Board->Rows[Pick].bEnabled || Board->Rows[Pick].bHead) { return; }
 	auto Say = [this](const TCHAR* Line) { if (UA9LandingGuideSubsystem* G = GetWorld()->GetSubsystem<UA9LandingGuideSubsystem>()) { G->ExternalSay(Line, true); } };
-	const uint8 Struck = R.Struck;
 	const bool bPassed = R.Stage == 1;
+	const uint8 Struck = R.Struck;
 	if (bPassed)
 	{
 		const bool bBack = R.Report.Num() && R.Report.Last().Contains(TEXT("seven years"));
@@ -117,21 +118,54 @@ void UA9HeliosDesk::PressRock()
 		case 9:
 		{
 			const double Hit = A9Rock::NextHit(R), Next = Hit >= 0.0 ? Hit : A9Rock::PassDay;
+			// Vuruş sırası geldiyse önce aracın gönderdiği resimler: sonuç onlardan sonra işlenir.
+			if (Hit >= 0.0 && !R.bTurnAway && !(R.ScoutDay > R.Day && R.ScoutDay < Next) && !Strike.IsValid())
+			{
+				if (AA9RockStrike* V = AA9RockStrike::Open(GetWorld(), R)) { Close(); Strike = V; return; }
+			}
 			A9Rock::Wait(R, (R.ScoutDay > R.Day && R.ScoutDay < Next ? R.ScoutDay : Next) - R.Day);
 			break;
 		}
 		default: return;
 		}
-		if (R.Stage == 1)
-		{
-			const bool bBack = R.Report.Num() && R.Report.Last().Contains(TEXT("seven years"));
-			Say(bBack ? TEXT("RK_Back") : TEXT("RK_Clear"));
-			A9FlightLog::AddStat(bBack ? TEXT("RockBack") : TEXT("RockCleared"));
-			Pick = 1;
-		}
-		else if (R.Struck > Struck) { Say(TEXT("RK_Strike")); }
+		Outcome(Struck);
 	}
-	if (USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik.SW_A9_SalterKlik"))) { UGameplayStatics::PlaySound2D(this, S, 0.35f); }
+	Click();
 	A9LunarMemory::Save();
 	Fill();
+}
+
+void UA9HeliosDesk::Watch(bool bNow)
+{
+	AA9RockStrike* V = Strike.Get();
+	if (!V || !(bNow || V->IsOver())) { return; }
+	V->Leave();
+	Strike = nullptr;
+	FA9RockRecord& R = A9LunarMemory::Get().Rock;
+	const uint8 Was = R.Struck;
+	const double Hit = A9Rock::NextHit(R);
+	if (Hit >= 0.0) { A9Rock::Wait(R, Hit - R.Day); }
+	A9LunarMemory::Save();
+	Open();
+	if (!bOpen) { return; }
+	bRock = true;
+	Pick = 7;
+	Outcome(Was);
+	Fill();
+}
+
+void UA9HeliosDesk::Click() { if (USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik.SW_A9_SalterKlik"))) { UGameplayStatics::PlaySound2D(this, S, 0.35f); } }
+
+void UA9HeliosDesk::Outcome(uint8 Was)
+{
+	FA9RockRecord& R = A9LunarMemory::Get().Rock;
+	auto Say = [this](const TCHAR* Line) { if (UA9LandingGuideSubsystem* G = GetWorld()->GetSubsystem<UA9LandingGuideSubsystem>()) { G->ExternalSay(Line, true); } };
+	if (R.Stage == 1)
+	{
+		const bool bBack = R.Report.Num() && R.Report.Last().Contains(TEXT("seven years"));
+		Say(bBack ? TEXT("RK_Back") : TEXT("RK_Clear"));
+		A9FlightLog::AddStat(bBack ? TEXT("RockBack") : TEXT("RockCleared"));
+		Pick = 1;
+	}
+	else if (R.Struck > Was) { Say(TEXT("RK_Strike")); }
 }
