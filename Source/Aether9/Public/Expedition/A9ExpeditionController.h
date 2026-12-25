@@ -44,6 +44,23 @@ namespace A9Base
 	double GroundUp(double X, double Y);
 }
 
+/** Vincin hareketli parçaları. */
+USTRUCT()
+struct FA9CraneParts
+{
+	GENERATED_BODY()
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Carrier;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> House;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Boom;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Hook;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cab;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Frame;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Rope[7];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Load[3];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Lever[3];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Needle[4];
+};
+
 UCLASS()
 class AETHER9_API AA9ExpeditionController : public AActor
 {
@@ -297,6 +314,27 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RideMesh[RideCount];
 	int32 RideNow = 0;
 	float DriveAir = 95.f;
+	// ---- vinç (A9ExpeditionCrane.cpp)
+	void BuildCrane(USceneComponent* Parent);
+	void ClearCrane();
+	void PoseCrane();
+	void TickCrane(float Dt);
+	void EnterCrane();
+	void LeaveCrane();
+	void RigCrane();
+	bool AtCrane(const FVector& L) const;
+	bool NearCrane() const;
+	bool HitsCrane(const FVector& L, double Grow) const;
+	FVector CraneTip() const;
+	double CraneFloor(const FVector& L) const;
+	FString CraneText() const;
+	UPROPERTY(Transient) FA9CraneParts Crane;
+	bool bCrane = false, bCraneDown = false;
+	double CraneSlew = 200.0, CraneLuff = 52.0, CraneRope = 9.0, CraneLifted = 450.0, CraneTwist = 0.0;
+	FVector CraneInput = FVector::ZeroVector, CraneRate = FVector::ZeroVector, CraneHook = FVector::ZeroVector, CraneHookV = FVector::ZeroVector;
+	FVector CraneLoadAt[3]; double CraneLoadYaw[3] = {};
+	int32 CraneHeld = -1, CraneDone = 0;
+	float CraneDial[4] = {}, CraneLever[3] = {}, CraneTest = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Yard;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Street;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Motes;

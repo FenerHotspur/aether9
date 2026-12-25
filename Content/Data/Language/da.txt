@@ -4938,6 +4938,9 @@ DRIVE TO THE PAD	kør til rampen
 E: DRIVE THE VAN	E: kør varevognen
 E: DRIVE THE FUEL TRUCK	E: kør tankbilen
 FUEL TRUCK: STAY ON THE BASE	tankbilen: bliv på basen
+E: CLIMB INTO THE CRANE	E: klatr op i kranen
+E: HOOK ON     F: CLIMB DOWN	E: hægt på     F: klatr ned
+E: UNHOOK ON THE GROUND     F: CLIMB DOWN	E: hægt af på jorden     F: klatr ned
 WALK TO THE LIFT	gå til elevatoren
 GOING UP	på vej op
 WALK TO THE HATCH	gå til lugen
