@@ -964,6 +964,33 @@
    "build": "Development build",
    "caption": "A dust jet rises from a pit.",
    "alt": "Pale column of dust above a grey uneven horizon in black space"
+  },
+  {
+   "id": "rock-desk",
+   "category": "Mission control",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "The file of A9-NEO-442 on day 134: weighed, with two craft on the way.",
+   "alt": "Paper-like board in a worn metal frame with a list of orders and what is known about an asteroid"
+  },
+  {
+   "id": "crew-coverall",
+   "category": "Spacecraft",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "The coverall of the crew. The cloth is made from a picture the developer directed with an image generator.",
+   "alt": "Blue flight coverall with zips, pockets, a round patch and the name strip Rosendahl in a white spacecraft cabin"
+  },
+  {
+   "id": "crew-suit",
+   "category": "Moonbase",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "The new surface suit. She waves back.",
+   "alt": "Astronaut in a white suit with blue and red hose ports and a gold visor raising a hand on the Moon"
   }
  ]
 }

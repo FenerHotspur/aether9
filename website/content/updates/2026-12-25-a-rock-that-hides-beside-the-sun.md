@@ -5,7 +5,7 @@ milestone: Development build
 category: MISSIONS
 summary: Too little push is a mistake. Too much push is a mistake too. A new mission, new clothes for the crew, and a frame rate we have to win back.
 media: rock-desk, crew-coverall, crew-suit
-commit: CCCCCCC
+commit: 05430c9
 order: 23
 ---
 A9-NEO-442 is 180 metres of dark rock. It comes from the direction of the Sun, so telescopes on the ground cannot see it for the first four months. It passes the Earth in 426 days. The file lies on a desk in ITV-01, and the player has to decide.
@@ -25,14 +25,14 @@ If it goes wrong the Earth is not destroyed. The rock comes back seven years lat
 The blue coveralls of the crew now have zips, pockets, a belt and name strips. They were made from a picture by the developer. So was the suit for the surface: hose ports in blue and red, hoses to the backpack, straps, grey joints that can bend, pockets that close.
 
 ## What we found while measuring
-The view of the Moon through the cockpit window became slower between v34 and v35. We ran both packages in the same scene, one after the other: 61.3 and 51.8 frames per second. So the loss is real, about three milliseconds of work for the graphics card. PPPPPPP
+The view of the Moon through the cockpit window became slower between v34 and v35. We ran both packages in the same scene, one after the other: 61.3 and 51.8 frames per second. So the loss is real, about three milliseconds of work for the graphics card. It sits in the layer where transparent things are drawn. Our first idea was the drawing of a crack in a visor. We were wrong: the build with that repair is not faster. Then we switched off the helmet, its reflection, the Sun and the Earth, one by one. Nothing changed. So the search goes on, and the number stays on the list below.
 
 ## Checked
-204 of 204 software checks pass in the editor build. The mission was run by script in the game, in three languages.
+Demo v37 is packaged with all of this. 204 of 204 software checks pass in the package, for the first time without an exception. The mission was run by script in the game, in three languages.
 
 ## Known issues
 
-- The mission is not in Demo v36. It is planned for the next package
+- The view of the surface: 52.7 frames per second, about 3 milliseconds slower than in v34
 - The desk has its own calendar. 426 days pass there, not in the rest of the game
 - The rock, its gaps and its three kinds of ground are fictional. The way they behave is not
 - You read the strike as a report. There is no picture of it yet

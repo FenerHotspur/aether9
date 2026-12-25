@@ -3,6 +3,53 @@
   "source": "AETHER9_CHANGELOG.md, CHANGELOG.md, DURUM.md and the Git history of FenerHotspur/aether9",
   "entries": [
     {
+      "build": "Demo_v37",
+      "date": "2026-12-25",
+      "commit": "05430c9",
+      "added": [
+        "A9-NEO-442: a dark rock that hides beside the Sun. Look, weigh, strike, and turn craft away in time",
+        "Crew coveralls with zips, pockets and name strips",
+        "A new surface suit for the crew"
+      ],
+      "changed": [
+        "Station: large maps of the Moon leave the memory while the player is in Earth orbit (542 to 509 MB)"
+      ],
+      "fixed": [
+        "A software check for listening through metal was stricter than the numbers of the computer allow"
+      ],
+      "performance": [
+        "Radeon RX 560X, 1080p, 30 or 12 seconds each, window without focus: orbit 70.8, descent 54.0, view of the surface 52.7, base 69.7, Mars 67.4, inside the ship for Mars 82.1 frames per second on average"
+      ],
+      "known": [
+        "The view of the surface is about 3 ms slower than in v34. The loss is in the layer of transparent things",
+        "Station from outside: 509 MB of graphics memory. Limit 450 MB",
+        "No person and no real controller has tested this build"
+      ]
+    },
+    {
+      "build": "Demo_v36",
+      "date": "2026-12-25",
+      "commit": "2610743",
+      "added": [
+        "SHADOWLINE-14: a probe in a crater without sunlight, a chain of radio masts, one lamp",
+        "CASCADE-09: 37 minutes to move the station out of the way",
+        "HELIOS-9: write six orders, then wait for the answer from behind the Sun",
+        "A landing on the comet Nivis"
+      ],
+      "changed": [
+        "Room dust is hidden while you look through the lander's camera"
+      ],
+      "fixed": [],
+      "performance": [
+        "Radeon RX 560X, 1080p, 30 or 12 seconds each, window without focus: orbit 71.2, descent 53.9, view of the surface 53.0, base 69.1, Mars 67.9, inside the ship for Mars 81.3 frames per second on average"
+      ],
+      "known": [
+        "Station from outside: 542 MB of graphics memory. Limit 450 MB",
+        "One of 203 software checks fails in the package and passes in the editor",
+        "No person and no real controller has tested this build"
+      ]
+    },
+    {
       "build": "Demo_v35",
       "date": "2026-12-25",
       "commit": "865566a",

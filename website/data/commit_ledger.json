@@ -5696,6 +5696,216 @@
       "summary": "Shadowline: sun on the rover, eye meters the bright part; comet: jets rise from the pits.",
       "update": "four-missions-you-can-play",
       "reviewed": true
+    },
+    "d2786d8": {
+      "date": "2026-12-25",
+      "kind": "docs",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit.",
+      "summary": "Documents: planetary defense, suit pack, realism register.",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "fbceb17": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "At the time of this commit: not compiled in the engine yet. Later results are in the dev log entry.",
+      "summary": "Pad alarm: a handle, a siren, and people who get away from the windows in time or not (not compiled in the engine yet).",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "5966cc5": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "At the time of this commit: not compiled in the engine yet. Later results are in the dev log entry.",
+      "summary": "A9-NEO-442: the last pictures of the craft, one a second, at true angular size; they show whether the ground is loose or hard (not compiled in the engine yet).",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "05430c9": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit.",
+      "summary": "Demo v37 scripts, controls sheet, changelog; suit colours darker so joints read in full sun.",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "3abf3a2": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "Measured in Demo v37: no gain in the view of the surface. The 3 ms named in the commit message have another cause.",
+      "summary": "Visor glass: crack and glove are drawn only when they are there.",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "16e1b21": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit.",
+      "summary": "Crew suit: closed shoulder, hips and ankles; clean re-import.",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "0255659": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "At the time of this commit: not measured yet. Later results are in the dev log entry.",
+      "summary": "Crew surface suit after the owner's picture: ports, hoses, straps, grey joints, pockets, boots, cloth pack; cached textures dropped on arrival at the station (not measured yet).",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "1bc2fd5": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "Names corrected, numbers unchanged.",
+      "summary": "Correction: the numbers listed as inside the station were measured inside ITV-01. Planetary defense documents.",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "cefe019": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit.",
+      "summary": "Compile fix.",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "44998a5": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "At the time of this commit: rules tested in g++, not run in the engine yet. Later results are in the dev log entry.",
+      "summary": "A9-NEO-442: look, weigh, strike. Planetary defense missions 1 and 2 as one file at the probe desk (rules tested in g++, not run in the engine yet).",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "bf45de8": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "OPTIMIZATION",
+      "areas": [
+        "OPTIMIZATION"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "At the time of this commit: not measured yet. Later results are in the dev log entry.",
+      "summary": "Station memory: Moon maps stream, held at full size only while the player is at the Moon (not measured yet).",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "2fe8f1f": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit.",
+      "summary": "Ear test: tolerance fits a float (default 1e-8 is below float precision; cause is likely, package run will tell).",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "3ff25a6": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit.",
+      "summary": "Crew kur: pictures only.",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "633e082": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "At the time of this commit: textures made, not in the game yet. Later results are in the dev log entry.",
+      "summary": "Crew coverall from the owner's picture: zips, pockets, belt, back seams (textures made, not in the game yet).",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
+    },
+    "be0be21": {
+      "date": "2026-12-25",
+      "kind": "docs",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit.",
+      "summary": "Realism register, milestones, status.",
+      "update": "a-rock-that-hides-beside-the-sun",
+      "reviewed": true
     }
   }
 }
