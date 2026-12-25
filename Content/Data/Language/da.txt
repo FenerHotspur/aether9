@@ -4939,6 +4939,9 @@ E: DRIVE THE VAN	E: kør varevognen
 E: DRIVE THE FUEL TRUCK	E: kør tankbilen
 FUEL TRUCK: STAY ON THE BASE	tankbilen: bliv på basen
 E: CLIMB INTO THE CRANE	E: klatr op i kranen
+Click: Pick up	Klik: Tag op
+Click: Let go	Klik: Slip
+F: TORCH ON OR OFF     CLICK: LET GO	F: lygte til eller fra     KLIK: slip
 E: HOOK ON     F: CLIMB DOWN	E: hægt på     F: klatr ned
 E: UNHOOK ON THE GROUND     F: CLIMB DOWN	E: hægt af på jorden     F: klatr ned
 WALK TO THE LIFT	gå til elevatoren
@@ -5458,8 +5461,6 @@ Needs power from POWER-03	Mangler strøm fra POWER-03
 Needs air from HAB-01	Mangler luft fra HAB-01
 E: Go in and sit down	E: Gå ind, og sæt dig
 E: Go into OPS-01	E: Gå ind i OPS-01
-Click: Let go	Klik: Slip
-Click: Pick up	Klik: Tag op
 Right click: Push	Højreklik: Skub
 Doctor	Læge
 Geologist	Geolog

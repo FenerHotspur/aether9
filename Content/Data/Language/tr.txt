@@ -4939,6 +4939,9 @@ E: DRIVE THE VAN	E: minibüsü sür
 E: DRIVE THE FUEL TRUCK	E: tankeri sür
 FUEL TRUCK: STAY ON THE BASE	tanker: üste kal
 E: CLIMB INTO THE CRANE	E: vince çık
+Click: Pick up	Tıkla: Al
+Click: Let go	Tıkla: Bırak
+F: TORCH ON OR OFF     CLICK: LET GO	F: feneri aç ya da kapat     TIKLA: bırak
 E: HOOK ON     F: CLIMB DOWN	E: kancayı tak     F: in
 E: UNHOOK ON THE GROUND     F: CLIMB DOWN	E: yerde kancayı çıkar     F: in
 WALK TO THE LIFT	asansöre yürü
@@ -5458,8 +5461,6 @@ Needs power from POWER-03	POWER-03'ten elektrik gerekir
 Needs air from HAB-01	HAB-01'den hava gerekir
 E: Go in and sit down	E: Gir ve otur
 E: Go into OPS-01	E: OPS-01'e gir
-Click: Let go	Tıkla: Bırak
-Click: Pick up	Tıkla: Al
 Right click: Push	Sağ tık: İt
 Doctor	Doktor
 Geologist	Jeolog

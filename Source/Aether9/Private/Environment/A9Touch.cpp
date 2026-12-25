@@ -32,7 +32,14 @@ namespace
 		{ TEXT("SM_MG_Folyo"), 1.6f, TEXT("DK_Folyo"), TEXT("Folyo"), true },
 		{ TEXT("SM_MG_Aku"), 14.f, TEXT("DK_Sac"), nullptr },
 		{ TEXT("SM_MG_Lamba"), 1.1f, TEXT("DK_Plastik"), nullptr },
-		{ TEXT("SM_A9_SG_Tel"), 0.02f, TEXT("DK_Pil"), nullptr } };
+		{ TEXT("SM_A9_SG_Tel"), 0.02f, TEXT("DK_Pil"), nullptr },
+		{ TEXT("SM_SL_Fener"), 0.45f, TEXT("DK_Pil"), nullptr, false, true },
+		{ TEXT("SM_SL_Anahtar"), 0.34f, TEXT("DK_Celik"), nullptr },
+		{ TEXT("SM_SL_Tornavida"), 0.18f, TEXT("DK_Celik"), nullptr },
+		{ TEXT("SM_SL_Cekic"), 0.72f, TEXT("DK_Celik"), nullptr },
+		{ TEXT("SM_SL_Yagdanlik"), 0.42f, TEXT("DK_Sac"), TEXT("Su") },
+		{ TEXT("SM_SL_Baret"), 0.45f, TEXT("DK_Plastik"), nullptr },
+		{ TEXT("SM_SL_Kupa"), 0.22f, TEXT("DK_Sac"), nullptr } };
 }
 
 const UA9Touch::FKind* UA9Touch::KindOf(const FString& Mesh)
@@ -41,12 +48,13 @@ const UA9Touch::FKind* UA9Touch::KindOf(const FString& Mesh)
 	return nullptr;
 }
 
-void UA9Touch::Solid(const FBox& Local)
+void UA9Touch::Solid(const FBox& Local, double Yaw)
 {
 	UBoxComponent* B = NewObject<UBoxComponent>(GetOwner());
 	B->SetBoxExtent(Local.GetExtent());
 	B->SetupAttachment(this);
 	B->SetRelativeLocation(Local.GetCenter());
+	if (Yaw != 0.0) { B->SetRelativeRotation(FRotator(0.0, Yaw, 0.0)); }      // kutunun kendi ortasında döner
 	B->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 	B->SetCollisionObjectType(ECC_WorldStatic);
 	B->SetCollisionResponseToAllChannels(ECR_Ignore);
@@ -54,6 +62,12 @@ void UA9Touch::Solid(const FBox& Local)
 	B->SetHiddenInGame(true);
 	B->RegisterComponent();
 	Kept.Add(B);
+}
+
+void UA9Touch::ClearSolids()
+{
+	for (UPrimitiveComponent* C : Kept) { if (IsValid(C) && C->IsA<UBoxComponent>()) { C->DestroyComponent(); } }
+	Kept.Reset(); Items.Reset(); Sockets.Reset(); Held = INDEX_NONE;
 }
 
 int32 UA9Touch::Put(const TCHAR* Path, const FVector& Local, const FRotator& Turn)
@@ -137,7 +151,7 @@ bool UA9Touch::Grab(const ACameraActor* Eye)
 	HandAt = I.C->GetComponentLocation();
 	HandV = FVector::ZeroVector;
 	HeldTurn = FRotator(0.0, Eye->GetActorRotation().Yaw, 0.0).Quaternion().Inverse() * I.C->GetComponentQuat();
-	if (I.Kind->bStand) { HeldTurn = FQuat::Identity; }        // yüzü bakışla aynı yöne döner: aynayı gözünle nişanlarsın
+	if (I.Kind->bStand || I.Kind->bLook) { HeldTurn = FQuat::Identity; }        // yüzü bakışla aynı yöne döner: aynayı gözünle nişanlarsın
 	Voice(TEXT("LN_Kavra"), HandAt, 0.4f, 1.f);
 	return true;
 }
@@ -169,7 +183,7 @@ void UA9Touch::Release(const FVector& Push, const ACameraActor* Eye)
 		// Atış yönünü geciken eşya değil el belirler; ağır eşya elin hızına yetişemez.
 		UStaticMeshComponent* C = Items[Held].C;
 		const double Share = 1.0 / (1.0 + 0.12 * Items[Held].Kind->Kg);
-		C->SetPhysicsLinearVelocity(FMath::Lerp(C->GetPhysicsLinearVelocity(), HandV, Share).GetClampedToMaxSize(180.0) + Push * Share);
+		C->SetPhysicsLinearVelocity(FMath::Lerp(C->GetPhysicsLinearVelocity(), HandV, Share).GetClampedToMaxSize(Throw) + Push * Share);
 	}
 	Held = INDEX_NONE;
 }
@@ -222,7 +236,7 @@ void UA9Touch::Work(float Dt, const ACameraActor* Eye)
 			// Akımdaki kağıt: üstten tutulur, altı akıma gider ve çırpınır.
 			const double Pull = FMath::Atan(Draught.Size() / FMath::Max(Gravity, 20.f));
 			const FVector Sway = Draught.IsNearlyZero(1.0) ? FVector::ZeroVector : FVector::CrossProduct(Draught.GetSafeNormal(), FVector::UpVector) * (Pull * (1.0 + 0.35 * FMath::Sin(GetWorld()->GetTimeSeconds() * 31.0)));
-			FQuat Turn = FQuat::MakeFromRotationVector(Lean.GetClampedToMaxSize(0.45) + Sway.GetClampedToMaxSize(1.2)) * (I.Kind->bStand ? Eye->GetActorQuat() : FRotator(0.0, Eye->GetActorRotation().Yaw, 0.0).Quaternion()) * HeldTurn * I.C->GetComponentQuat().Inverse();
+			FQuat Turn = FQuat::MakeFromRotationVector(Lean.GetClampedToMaxSize(0.45) + Sway.GetClampedToMaxSize(1.2)) * (I.Kind->bStand || I.Kind->bLook ? Eye->GetActorQuat() : FRotator(0.0, Eye->GetActorRotation().Yaw, 0.0).Quaternion()) * HeldTurn * I.C->GetComponentQuat().Inverse();
 			Turn.EnforceShortestArcWith(FQuat::Identity);
 			I.C->SetPhysicsAngularVelocityInRadians((Turn.ToRotationVector() * W * 0.7).GetClampedToMaxSize(9.0));
 			if (I.Kind->Shake && I.Shake <= 0.f && I.Accel.Size() > 900.0)
@@ -240,7 +254,7 @@ void UA9Touch::Work(float Dt, const ACameraActor* Eye)
 			else { I.C->AddForce(FVector(0, 0, -Gravity), NAME_None, true); }
 		}
 		// Güvenlik ağı: odadan çıkan eşya yerine döner.
-		if (FVector::Dist(I.C->GetComponentLocation(), GetComponentTransform().TransformPosition(I.Home)) > Range)
+		if (FVector::Dist(I.C->GetComponentLocation(), GetComponentTransform().TransformPosition(I.Home)) > Range || GetComponentTransform().InverseTransformPosition(I.C->GetComponentLocation()).Z < Bottom)
 		{
 			if (i == Held) { Held = INDEX_NONE; }
 			I.C->SetSimulatePhysics(false);
@@ -296,7 +310,7 @@ void UA9Touch::Hand(int32 Item, const ACameraActor* Eye)
 	if (Was != INDEX_NONE && OnSocket) { OnSocket(Was, INDEX_NONE); }
 	Wake(Items[Item]);
 	Held = Item; HoldAt = 62.f; HandAt = Items[Item].C->GetComponentLocation(); HandV = FVector::ZeroVector;
-	HeldTurn = Items[Item].Kind->bStand ? FQuat::Identity : FRotator(0.0, 180.0, 0.0).Quaternion();
+	HeldTurn = Items[Item].Kind->bStand || Items[Item].Kind->bLook ? FQuat::Identity : FRotator(0.0, 180.0, 0.0).Quaternion();
 }
 
 void UA9Touch::Drop(int32 Which)

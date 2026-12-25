@@ -49,6 +49,7 @@ namespace A9Base
 	bool OnDock(double X, double Y);
 	bool ByLake(double X, double Y);
 	constexpr double SiloFloor = -30.0;       // SILO-4'ün zemini, m
+	FVector VanSpot();                         // sürülen aracın tünel eksenindeki yeri, m
 	bool InSilo(double X, double Y);
 	double SiloUp(double X, double Y);
 	bool SiloFree(double X, double Y, double Grow);
@@ -402,6 +403,20 @@ private:
 	bool NearSiloSwitch() const;
 	void PullSiloSwitch();
 	bool bSiloDown = false;
+	// Dokunulan aletler ve sayım panosu
+	void BuildSiloTools();
+	void TickSiloTools(float Dt);
+	void HandSiloTools();                     // al / bırak, feneri aç / kapat
+	FString SiloToolsHint() const;
+	FString SiloToolsText() const;
+	bool bTorchOn = true;
+	float SiloAll = 0.f;                      // yanan lambaların payı, 0-1
+	UPROPERTY(Transient) TObjectPtr<class UA9Touch> SiloTouch;
+	UPROPERTY(Transient) TObjectPtr<class ACameraActor> SiloEye;
+	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> Torch;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloBench;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloCrate;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloCount;
 	float SiloPower = -1.f;                   // < 0: ana şalter açık devre; sonra çekilişten bu yana saniye
 	float SiloCreak = 22.f;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> SiloLit;
