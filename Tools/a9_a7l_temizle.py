@@ -33,6 +33,8 @@ if __name__=='__main__':
     os.makedirs(C,exist_ok=True);R=lambda n:cv2.imread(A+n+'.jpg');W=lambda n,a:cv2.imwrite(C+n+'.jpg',a,[1,92])
     a=R('01_dolap');o=kutu(700,1330,0,0)[:2]+[60]
     m=renk(a,kutu(765,780,845,860))|renk(a,kutu(908,780,972,858),45)|cok(a,[(983,757),(998,762),(1040,824),(1016,832),(984,790)]);a=sil(a,m,(int(850*S),int(1010*S)-0,44));a=yama(a,939,819,29,34)
+    k=cok(a,[(945,722),(985,750),(1012,775),(1034,812),(1052,850),(1120,850),(1120,700),(945,700)]);w=cv2.GaussianBlur(k,(0,0),1.2).astype('f')[...,None]/255;a=(a*(1-w)+R('01_dolap')*w).astype('uint8')      # omuzun dışı asıl resimdir
+    b=cok(a,[(990,750),(1016,775),(1040,812),(1048,835),(1030,835),(985,765)])[...,None]/255.;g=cv2.cvtColor(a,6)[...,None]*np.float32([.93,.98,1.]);d=np.clip((a.max(2)-a.min(2)-26)/20.,0,1)[...,None];g=np.maximum(g,140);a=np.clip(a*(1-b*d)+g*b*d,0,255).astype('uint8')
     m=cok(a,[(180,556),(291,556),(291,735),(180,735)])|cok(a,[(180,362),(208,352),(208,434),(180,434)])|cok(a,[(1330,718),(1400,718),(1400,732),(1330,732)]);a=sil(a,m,(int(215*S),int(850*S),60))
     for i,(t,b) in enumerate((('AETHER-9',.95),('PERSONAL',.8),('EQUIPMENT',.8),('PEL-A9-03',.95))): a=yazi(a,t,190,602+i*36,b*.8,-.10)
     W('01_dolap',a)
