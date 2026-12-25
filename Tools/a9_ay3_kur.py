@@ -71,7 +71,7 @@ try:
         for k, v in dict(filename=os.path.join(SRC, ad + ".png"), destination_path="/Game/_Project/Art/Textures/Ay", automated=True, replace_existing=True, save=False).items(): t.set_editor_property(k, v)
         tools.import_asset_tasks([t]); x = eal.load_asset("/Game/_Project/Art/Textures/Ay/" + ad)
         for k, v in dict(srgb=False, compression_settings=sik, flip_green_channel=False, address_x=unreal.TextureAddress.TA_CLAMP, address_y=unreal.TextureAddress.TA_CLAMP,
-                         never_stream=True,      # sahne geçişinde bulanık başlamasın (iki doku ~30 MB)
+                         never_stream=False,     # Ay sahnesinde kod tam çözünürlükte tutar (A9MoonMaps::Hold); Dünya yörüngesinde bırakır
                          lod_group=unreal.TextureGroup.TEXTUREGROUP_WORLD_NORMAL_MAP if "Normal" in ad else unreal.TextureGroup.TEXTUREGROUP_WORLD).items(): x.set_editor_property(k, v)
         eal.save_loaded_asset(x); log("%s %dx%d" % (ad, x.blueprint_get_size_x(), x.blueprint_get_size_y())); return x
     RN = bolge("T_A9_Bolge_Normal", TC.TC_NORMALMAP); RC = bolge("T_A9_Bolge_Renk", TC.TC_MASKS)

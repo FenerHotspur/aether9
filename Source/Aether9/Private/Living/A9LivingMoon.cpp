@@ -13,6 +13,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/Texture2D.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Environment/A9EarthSubsystem.h"
@@ -70,8 +71,27 @@ bool UA9LivingMoonSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 
 TStatId UA9LivingMoonSubsystem::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UA9LivingMoonSubsystem, STATGROUP_Tickables); }
 
+void A9MoonMaps::Hold(bool bFull, bool bWait)
+{
+	static const TCHAR* const Paths[5] = {
+		TEXT("/Game/_Project/Orbit/T_A9_Ay_Albedo.T_A9_Ay_Albedo"), TEXT("/Game/_Project/Orbit/T_A9_Ay_Normal.T_A9_Ay_Normal"), TEXT("/Game/_Project/Orbit/T_A9_Ay_Egim.T_A9_Ay_Egim"),
+		TEXT("/Game/_Project/Art/Textures/Ay/T_A9_Bolge_Normal.T_A9_Bolge_Normal"), TEXT("/Game/_Project/Art/Textures/Ay/T_A9_Bolge_Renk.T_A9_Bolge_Renk") };
+	int32 Done = 0;
+	for (const TCHAR* Path : Paths)
+	{
+		// Yalnız bellekte olanlar: bu sahnenin kullanmadığı dokuyu buradan yüklemeyiz.
+		UTexture2D* T = FindObject<UTexture2D>(nullptr, Path);
+		if (!T || T->NeverStream) { continue; }
+		T->bForceMiplevelsToBeResident = bFull;
+		if (bFull && bWait) { T->SetForceMipLevelsToBeResident(30.f, 0, true); T->WaitForStreaming(); }
+		++Done;
+	}
+	UE_LOG(LogA9Moon, Display, TEXT("[A9] Ay dokuları %s: %d"), bFull ? TEXT("tam tutuluyor") : TEXT("bırakıldı"), Done);
+}
+
 void UA9LivingMoonSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 {
+	A9MoonMaps::Hold(true, true);
 	Super::OnWorldBeginPlay(InWorld);
 	for (TActorIterator<ASpacecraftActor> It(&InWorld); It; ++It) { Craft = *It; BaseHome = It->GetActorLocation(); break; }
 }

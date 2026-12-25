@@ -6,6 +6,7 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Living/A9LivingMoon.h"
 #include "Core/Aether9CVars.h"
 
 #include "Gamepad/A9Gamepad.h"
@@ -50,7 +51,7 @@ void AA9ExpeditionController::BeginStation(bool bFresh)
 	bAssist = false;
 	UE_LOG(LogA9Expedition, Display, TEXT("[A9] Istasyona tırmanış: %.1f m/s, yığın %.0f kg, harcanan %.0f kg, gemide kalan %.0f kg"), Dv, Sim.Mass, ClimbKg, ShipTank);
 	Meridian = GetWorld()->SpawnActor<AA9OrbitalStation>();
-	if (Meridian) { Meridian->Refresh(); Meridian->SetActorHiddenInGame(true); }
+	if (Meridian) { Meridian->Refresh(); Meridian->SetActorHiddenInGame(true); A9MoonMaps::Hold(false); }
 	Say(TEXT("IS_Go"));
 	AutoShot(8.f);
 }

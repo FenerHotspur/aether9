@@ -1,6 +1,7 @@
 // A9OrbitalStation.cpp
 
 #include "Station/A9OrbitalStation.h"
+#include "Living/A9LivingMoon.h"
 #include "Radio/A9RadioSubsystem.h"
 
 #include "Audio/A9AcousticsSubsystem.h"
@@ -325,6 +326,7 @@ void AA9OrbitalStation::EndPlay(const EEndPlayReason::Type Reason)
 {
 	if (Reason == EEndPlayReason::Destroyed) { Leave(); }
 	ShipKg = nullptr;
+	A9MoonMaps::Hold(true);
 	Super::EndPlay(Reason);
 }
 

@@ -20,6 +20,9 @@ struct FA9MoonSite;
 /** Üste Ay gecesi: 1 gündüz, 0 gece. Üs ayarlar ve kapanırken 1'e döndürür; vizör ve kask lambası okur. */
 inline float GA9SunNow = 1.f;
 
+/** Ay'ın büyük dokuları (66 MB). Ay sahnesinde tam çözünürlükte tutulur; oyuncu Dünya yörüngesindeyken bırakılır, akış onları küçültür. */
+namespace A9MoonMaps { AETHER9_API void Hold(bool bFull, bool bWait = false); }
+
 UCLASS()
 class AETHER9_API UA9LivingMoonSubsystem : public UTickableWorldSubsystem
 {
