@@ -179,7 +179,7 @@ for ad,(kay,x0,y0,x1,y1,mt) in sorted(B.items(),key=boyu):
     r1=OL.get(ad,.72);t=cv2.resize(np.dstack([t,p*255]).clip(0,255).astype('uint8'),None,fx=r1,fy=r1,interpolation=cv2.INTER_AREA);H,Wd=t.shape[:2]
     if xx+Wd>2046: xx=2;yy+=sh+6;sh=0
     AB[yy:yy+H,xx:xx+Wd]=t;YB[ad]=(xx,yy,Wd,H,mt);xx+=Wd+6;sh=max(sh,H)
-print('bitki atlası',yy+sh);assert yy+sh<2048;cv2.imwrite(K+'T_DV_GolBitki.png',AB);k_=AB[...,3:]/255.;cv2.imwrite('/tmp/gb.jpg',cv2.resize((AB[...,:3]*k_+np.full_like(AB[...,:3],(200,150,210))*(1-k_)).astype('uint8'),(1300,1300),interpolation=3))
+print('bitki atlası',yy+sh);assert yy+sh<2048;cv2.imwrite(K+'T_DV_GolBitki.png',AB);__import__('json').dump(YB,open(K+'golbitki.json','w'));k_=AB[...,3:]/255.;cv2.imwrite('/tmp/gb.jpg',cv2.resize((AB[...,:3]*k_+np.full_like(AB[...,:3],(200,150,210))*(1-k_)).astype('uint8'),(1300,1300),interpolation=3))
 VB=[];FB=[];U0=[];U1=[];r=np.random.default_rng(7)
 def dik(ad,x,y,z,b,yaw):
     X_,Y_,W1,H1,mt=YB[ad];g1=mt*b*W1/H1;fa=r.random()
