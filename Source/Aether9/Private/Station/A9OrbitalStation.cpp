@@ -56,6 +56,8 @@ namespace
 		{ FVector(-29, -17, -236), FVector(29, 17, -122) },
 		{ FVector(-88, -88, -286), FVector(88, 88, -230) },           // kubbe
 		{ FVector(-40, -40, -338), FVector(40, 40, -280) } };
+	/** Seyir penceresinin bakışı: ufuk 400 km yukarıdan yaklaşık 20 derece aşağıdadır; resimdeki gibi hafif yatık. */
+	const FRotator GazeWay(-21.0, 25.0, 8.0);
 	/** Geçit eksenleri: eksen (0 x, 1 y, 2 z) ve geçidin ortası. */
 	struct FThroat { int32 Axis; double Mid; };
 	const FThroat Throats[] = { { 0, 183 }, { 0, 580 }, { 0, -183 }, { 0, -910 }, { 1, 183 }, { 1, -183 }, { 2, 183 }, { 2, -183 } };
@@ -73,6 +75,7 @@ namespace
 			if (A == TEXT("git")) { if (UA9MenuSubsystem* M = World ? World->GetSubsystem<UA9MenuSubsystem>() : nullptr) { M->StartExpeditionAt(EA9ExPhase::Station); } }
 			else if (A == TEXT("sil")) { AA9OrbitalStation::Rec() = FA9StationRecord(); A9LunarMemory::Save(); }
 			else if (A == TEXT("nokta") && S && Args.Num() > 1) { S->Spot(Args[1]); }
+			else if (A == TEXT("seyir") && S) { auto F = [&Args](int32 i) { return Args.IsValidIndex(i) ? FCString::Atod(*Args[i]) : 0.0; }; S->GazeTest(F(1) > 0.5, FVector(F(2), F(3), F(4)), FVector2D(F(5), F(6))); }
 			else if (A == TEXT("bak") && S && Args.Num() > 2) { S->Look(FCString::Atof(*Args[1]), FCString::Atof(*Args[2])); }
 			else { UE_LOG(LogA9Meridian, Display, TEXT("[A9] %s"), S ? *S->DebugText() : TEXT("Istasyon sahnede yok")); }
 		}));
@@ -297,6 +300,7 @@ void AA9OrbitalStation::Enter(float* InShipKg, float InShipMax, const FVector& I
 void AA9OrbitalStation::Leave()
 {
 	if (!bInside) { return; }
+	if (bGaze) { Gaze(false); }
 	bInside = false;
 	bPumping = false;
 	Panel = EPanel::Closed;
@@ -374,6 +378,16 @@ void AA9OrbitalStation::Input(float Dt, FVector& Wish, bool& bUse)
 	PC->GetInputMouseDelta(MX, MY);
 	if (Panel != EPanel::Closed) { PanelInput(); return; }
 	const float Turn = MX * 1.6f + Axis(EKeys::Gamepad_RightX) * 110.f * Dt, Nod = MY * 1.6f + Axis(EKeys::Gamepad_RightY) * 80.f * Dt;
+	if (bGaze)
+	{
+		Glance.X = FMath::Clamp(Glance.X + Turn * 0.6, -15.0, 15.0);
+		Glance.Y = FMath::Clamp(Glance.Y + Nod * 0.6, -7.0, 7.0);
+		LeanTo.Y = 13.0 * FMath::Clamp(Key(EKeys::D, EKeys::Right) - Key(EKeys::A, EKeys::Left) + Axis(EKeys::Gamepad_LeftX), -1.f, 1.f);
+		LeanTo.Z = 7.0 * FMath::Clamp(Key(EKeys::SpaceBar, EKeys::Gamepad_RightShoulder) - Key(EKeys::LeftControl, EKeys::Gamepad_LeftShoulder), -1.f, 1.f);
+		LeanTo.X = 18.0 * FMath::Clamp(Key(EKeys::W, EKeys::Up) - Key(EKeys::S, EKeys::Down) + Axis(EKeys::Gamepad_LeftY), -0.35f, 1.f);
+		bUse = PC->WasInputKeyJustPressed(EKeys::E) || PC->WasInputKeyJustPressed(EKeys::Enter) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Right);
+		return;
+	}
 	if (FMath::Abs(Turn) + FMath::Abs(Nod) > 0.01f) { bFree = false; }
 	ViewYaw = FMath::UnwindDegrees(ViewYaw + Turn);
 	ViewPitch = FMath::Clamp(ViewPitch + Nod, -88.f, 88.f);
@@ -413,6 +427,8 @@ FString AA9OrbitalStation::Prompt() const
 {
 	if (Panel != EPanel::Closed) { return FString(); }
 	const FA9StationRecord& R = Rec();
+	if (bGaze) { return FString(); }
+	if (At.Z < -240.0 && !Hands) { return TEXT("E: Lean to the window"); }
 	if (At.X > 560.0) { return TEXT("E: Return to your ship"); }
 	if (At.X > 205.0 && At.X < 330.0 && !bOpenIn) { return TEXT("E: Open the inner hatch"); }
 	if (Hands)
@@ -432,6 +448,8 @@ FString AA9OrbitalStation::Prompt() const
 void AA9OrbitalStation::Use()
 {
 	FA9StationRecord& R = Rec();
+	if (bGaze) { Gaze(false); return; }
+	if (At.Z < -240.0 && !Hands) { Gaze(true); return; }
 	if (At.X > 560.0) { if (Hands) { Tell(TEXT("Put the crate down first")); return; } if (bPumping) { Tell(TEXT("Stop the propellant transfer first")); return; } bWantsShip = true; return; }
 	if (At.X > 205.0 && At.X < 330.0 && !bOpenIn) { bOpenIn = true; Sound(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kenetlenme"), 0.35f, 1.2f); return; }
 	if (Hands)
@@ -663,7 +681,8 @@ void AA9OrbitalStation::Tick(float DeltaSeconds)
 	// Nefesle birlikte çok hafif süzülme.
 	const FVector Drift(FMath::PerlinNoise1D(Clock * 0.23f) * 1.6, FMath::PerlinNoise1D(Clock * 0.19f + 20.f) * 1.6, FMath::PerlinNoise1D(Clock * 0.27f + 40.f) * 1.8);
 	const FRotator View(ViewPitch + FMath::PerlinNoise1D(Clock * 0.21f + 9.f) * 0.5f, ViewYaw, FMath::PerlinNoise1D(Clock * 0.17f + 3.f) * 1.1f);
-	Eye->SetRelativeLocationAndRotation(At + Drift, View);
+	if (bGaze) { TickGaze(Dt); }
+	else { Eye->SetRelativeLocationAndRotation(At + Drift, View); }
 	if (Hands)
 	{
 		if (!Carried) { Carried = Part(TEXT("Kasa1")); Carried->SetCastShadow(false); }
@@ -684,6 +703,57 @@ void AA9OrbitalStation::Tick(float DeltaSeconds)
 	}
 	FillPanel();
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) { PC->UpdateCameraManager(0.f); }
+}
+
+void AA9OrbitalStation::Gaze(bool bOn)
+{
+	static const TCHAR* const Names[3] = { TEXT("Cerceve"), TEXT("Tutamak"), TEXT("Cam") };
+	if (bOn && Pane.Num() == 0)
+	{
+		for (const TCHAR* N : Names)
+		{
+			const FString Root0 = FString::Printf(TEXT("/Game/Aether9/Station/Pencere/SM_PN_%s.SM_PN_%s"), N, N);
+			UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *Root0, nullptr, LOAD_NoWarn | LOAD_Quiet);
+			if (!M) { UE_LOG(LogA9Meridian, Error, TEXT("[A9] EKSIK VARLIK: %s"), *Root0); Pane.Reset(); return; }
+			UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+			C->SetMobility(EComponentMobility::Movable);
+			C->SetStaticMesh(M);
+			C->SetupAttachment(Root);
+			// İstasyonun altında, gövdeden uzakta: resim çekildiği noktadan, ufka bakar.
+			C->SetRelativeLocationAndRotation(FVector(0, 0, -1500.0), GazeWay);
+			C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			C->SetCastShadow(false);
+			C->RegisterComponent();
+			PaneMID.Add(C->CreateDynamicMaterialInstance(0));
+			Pane.Add(C);
+		}
+	}
+	if (Pane.Num() == 0) { return; }
+	bGaze = bOn;
+	for (UStaticMeshComponent* C : Pane) { C->SetVisibility(bOn); }
+	Lean = LeanTo = FVector::ZeroVector;
+	Glance = FVector2D::ZeroVector;
+	Vel = FVector::ZeroVector;
+	if (bOn) { EyeFov = Eye->FieldOfView; }
+	Eye->SetFieldOfView(bOn ? 74.f : EyeFov);
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager)
+	{
+		PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 0.7f, FLinearColor::Black);
+		PC->PlayerCameraManager->SetGameCameraCutThisFrame();
+	}
+	UE_LOG(LogA9Meridian, Display, TEXT("[A9] SEYIR penceresi %d"), bOn ? 1 : 0);
+}
+
+void AA9OrbitalStation::TickGaze(float Dt)
+{
+	Lean = FMath::VInterpTo(Lean, LeanTo, Dt, 2.2f);
+	const FVector Breath(FMath::PerlinNoise1D(Clock * 0.23f) * 0.5, FMath::PerlinNoise1D(Clock * 0.19f + 20.f) * 0.8, FMath::PerlinNoise1D(Clock * 0.27f + 40.f) * 0.7);
+	const FQuat Q = GazeWay.Quaternion();
+	Eye->SetRelativeLocationAndRotation(FVector(0, 0, -1500.0) + Q.RotateVector(Lean + Breath), Q * FRotator(Glance.Y, Glance.X, 0.0).Quaternion());
+	// İstasyon Dünya'nın gölgesine girince pencerenin güneşi de söner.
+	const FVector S = GetActorTransform().InverseTransformVectorNoScale(Sun);
+	const float Day = static_cast<float>(FMath::SmoothStep(-0.37, -0.27, S.Z));
+	for (UMaterialInstanceDynamic* M : PaneMID) { if (M) { M->SetScalarParameterValue(TEXT("Gun"), Day); } }
 }
 
 bool AA9OrbitalStation::Spot(const FString& Name)

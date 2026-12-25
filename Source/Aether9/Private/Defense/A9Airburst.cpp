@@ -19,8 +19,8 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Burst, Log, All);
 namespace
 {
 	constexpr double EntryKm = 95.0, EntrySpeed = 17000.0, EntryAngle = 30.0, StonyDensity = 2600.0;
-	constexpr double DomeCm = 5.0e6;               // çizim uzaklığı; açılar korunur
-	TAutoConsoleVariable<float> CVarBurstLux(TEXT("a9.BolitIsik"), 9.f, TEXT("Hava patlamasının tepe ışığı (yönlü ışık şiddeti)."));
+	constexpr double DomeCm = 1.5e6;               // çizim uzaklığı; açılar korunur
+	TAutoConsoleVariable<float> CVarBurstLux(TEXT("a9.BolitIsik"), 30000.f, TEXT("Hava patlamasının tepe ışığı (yönlü ışık şiddeti)."));
 
 	FAutoConsoleCommandWithWorldAndArgs CmdBurst(TEXT("a9.Bolit"), TEXT("Hava patlaması: basla [km] [çap m] | sok | durum"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)

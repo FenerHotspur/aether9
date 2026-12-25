@@ -3929,6 +3929,7 @@ Quiet work for the long night	Uzun gecenin sessiz işi
 Small faults are cheap, large ones are not	Küçük kusur ucuzdur, büyüğü değil
 X: I went through * with a cloth and a spanner. Two loose clamps. Nobody will ever know.	X: * içini bir bez ve bir anahtarla dolaştım. İki gevşek kelepçe. Kimse hiç bilmeyecek.
 X: I have been reading old numbers all day. One of them was interesting.	X: Bütün gün eski sayıları okudum. Biri ilginçti.
+E: Lean to the window	E: Pencereye yaslan
 CREW HEALTH	mürettebat sağlığı
 Your badge # mSv	Dozimetren # mSv
 DAILY PLAN	günlük plan

@@ -43,6 +43,8 @@ public:
 	void Refresh();
 	/** Test ve ekran görüntüsü: içerideki bir noktaya koyar. */
 	bool Spot(const FString& Name);
+	/** Sınama: başı oynatır (cm, derece). */
+	void GazeTest(bool bOn, const FVector& Head, const FVector2D& Turn) { if (bOn != bGaze) { Gaze(bOn); } LeanTo = Lean = Head; Glance = Turn; }
 	void Look(float InYaw, float InPitch) { ViewYaw = InYaw; ViewPitch = InPitch; bFree = true; }
 	FString DebugText() const;
 	int32 GetStowed() const { return StowCount; }
@@ -68,6 +70,15 @@ private:
 	void Save() const;
 	FVector Facing() const { return FRotator(ViewPitch, ViewYaw, 0.f).Vector(); }
 	int32 SlotInView(bool bFree_, bool bMoonOnly) const;
+	/** Seyir penceresi (sahibin A9-CAS resmi): kubbede E ile cama yaslanılır, baş birkaç santim oynar. */
+	void Gaze(bool bOn);
+	void TickGaze(float Dt);
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Pane;
+	UPROPERTY() TArray<TObjectPtr<class UMaterialInstanceDynamic>> PaneMID;
+	FVector Lean = FVector::ZeroVector, LeanTo = FVector::ZeroVector;
+	FVector2D Glance = FVector2D::ZeroVector;
+	float EyeFov = 0.f;
+	bool bGaze = false;
 
 	UPROPERTY() TObjectPtr<USceneComponent> Root;
 	UPROPERTY() TObjectPtr<UCameraComponent> Eye;
