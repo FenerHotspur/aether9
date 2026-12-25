@@ -1029,6 +1029,42 @@
    "alt": "White rocket and red tower behind a green meadow and a road under a blue sky"
   },
   {
+   "id": "forest-road",
+   "category": "Launch",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "A new, pale road through the pine forest south of the base. Bicycle recommended.",
+   "alt": "Pale concrete road with wild flowers on both sides between pines and oaks under a blue sky"
+  },
+  {
+   "id": "forest-sand-road",
+   "category": "Launch",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "After three kilometres the road turns into white sand.",
+   "alt": "Two sandy wheel tracks with grass in the middle, wild flowers and palms"
+  },
+  {
+   "id": "silo-4",
+   "category": "Launch",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "Silo-4, thirty metres down. The lamps come on one after another when you pull the main switch.",
+   "alt": "Underground concrete dome with lamp beams, a lunar module and a capsule under canvas"
+  },
+  {
+   "id": "base-lake",
+   "category": "Launch",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "The lake of the base. There is a chair at the end of the pier.",
+   "alt": "Two cypress trees in brown water with lily pads, a pipe bridge behind them"
+  },
+  {
    "id": "pressure-door",
    "category": "Moonbase",
    "kind": "In-game capture (editor build)",
