@@ -258,6 +258,11 @@ private:
 	FVector2D Stick() const;
 	void Say(const TCHAR* Line, bool bUrgent = false) const;
 	void Fade(float From, float To, float Seconds) const;
+	/** Siyahtan açılış, istenen dokular gelince başlar (en çok 1,5 sn): yüzeyler oyuncunun gözü önünde netleşmez. */
+	void TickCurtain(float Dt);
+	mutable float CurtainOpen = 0.f;      // bekleyen açılışın süresi, 0 bekleyen yok
+	mutable float CurtainWait = 0.f;
+	mutable int32 CurtainSeen = 0;
 	void AutoShot(float Seconds);
 	void PlayOne(const TCHAR* Path, float Volume = 1.f, float Pitch = 1.f) const;
 	UStaticMeshComponent* AddMesh(const FString& Path, USceneComponent* Parent, const FTransform& T = FTransform::Identity, bool bShadow = true);

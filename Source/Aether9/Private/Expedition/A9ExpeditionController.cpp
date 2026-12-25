@@ -472,6 +472,7 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	const float Dt = FMath::Min(DeltaSeconds, 0.1f);
+	TickCurtain(DeltaSeconds);
 	if (const UA9FilmSubsystem* Films = GetWorld()->GetSubsystem<UA9FilmSubsystem>(); Films && Films->IsPlaying()) { return; }
 	Clock += Dt;
 	PhaseTime += Dt;

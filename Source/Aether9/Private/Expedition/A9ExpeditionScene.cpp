@@ -13,6 +13,7 @@
 #include "Cinematics/A9CinematicDirector.h"
 #include "Cockpit/CockpitAnnunciatorPanel.h"
 #include "Components/AudioComponent.h"
+#include "ContentStreaming.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -201,7 +202,31 @@ void AA9ExpeditionController::SetParam(FName N, const FLinearColor& V) const { i
 
 void AA9ExpeditionController::Fade(float From, float To, float Seconds) const
 {
-	if (APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(From, To, Seconds, FLinearColor::Black, false, To > 0.f); }
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (!PC || !PC->PlayerCameraManager) { return; }
+	CurtainOpen = 0.f;
+	if (From >= 0.99f && To <= 0.f)      // siyahtan açılış: önce dokular
+	{
+		CurtainOpen = FMath::Max(Seconds, 0.05f);
+		CurtainWait = 0.f;
+		CurtainSeen = IStreamingManager::Get().GetNumWantingResourcesID();
+		PC->PlayerCameraManager->StartCameraFade(1.f, 1.f, 0.05f, FLinearColor::Black, false, true);
+		return;
+	}
+	PC->PlayerCameraManager->StartCameraFade(From, To, Seconds, FLinearColor::Black, false, To > 0.f);
+}
+
+void AA9ExpeditionController::TickCurtain(float Dt)
+{
+	if (CurtainOpen <= 0.f) { return; }
+	CurtainWait += Dt;
+	IStreamingManager& Stream = IStreamingManager::Get();
+	const int32 Want = Stream.GetNumWantingResources();
+	const bool bFresh = Stream.GetNumWantingResourcesID() - CurtainSeen >= 2;      // sayı, sahne kurulduktan sonra yeniden sayılmış olsun
+	if (CurtainWait < 1.5f && (!bFresh || Want > 0)) { return; }
+	UE_LOG(LogA9Expedition, Display, TEXT("[A9] Perde: %.2f sn beklendi, bekleyen doku %d"), CurtainWait, Want);
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, CurtainOpen, FLinearColor::Black, false, false); }
+	CurtainOpen = 0.f;
 }
 
 void AA9ExpeditionController::AutoShot(float Seconds)
