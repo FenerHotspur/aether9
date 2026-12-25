@@ -92,7 +92,7 @@ void AA9ExpeditionController::BuildBike(USceneComponent* Parent)
 	for (int32 i = 0; i < 2; ++i) { Cycle.Pedal[i] = AddMesh(Path(TEXT("Pedal")), Cycle.Crank, FTransform::Identity, false); }
 	Cycle.Needle = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Ibre"), Cycle.Fork, FTransform(FRotator(DialTilt, 0.0, 0.0), Ue(DialAt - HeadPivot) * 100.0, FVector(0.62)), false);
 	// Yoldaki taşlar: fiziğin gördüğü taşların aynıları.
-	if (UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *Asset(Path(TEXT("Tas"))), nullptr, LOAD_NoWarn | LOAD_Quiet))
+	if (UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *(Path(TEXT("Tas")) + TEXT(".SM_BK_Tas")), nullptr, LOAD_NoWarn | LOAD_Quiet))
 	{
 		Cycle.Stones = NewObject<UInstancedStaticMeshComponent>(this);
 		Cycle.Stones->SetStaticMesh(M);
