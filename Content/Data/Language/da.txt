@@ -3967,6 +3967,9 @@ Dose equivalent	Dosisækvivalent
 Solar storms	Solstorme
 Offline speech recognition	Talegenkendelse uden internet
 whisper.cpp, The ggml authors (MIT)	whisper.cpp, The ggml authors (MIT)
+Halcyon Control to everyone outside. That was an air burst. You have seen the light. The sound is still coming. Get down, and stay away from glass.	Halcyon Control til alle udenfor. Det var en eksplosion i luften. I har set lyset. Lyden er stadig på vej. Kom ned, og hold jer fra glas.
+Ten seconds. Hold on to something.	Ti sekunder. Hold fast i noget.
+The wave has passed. Everyone call in. Slowly, one at a time.	Trykbølgen er forbi. Alle melder sig. Roligt, én ad gangen.
 A fuse melted: lights	En sikring er smeltet: lys
 A fuse melted: workshop	En sikring er smeltet: værksted
 A fuse melted: water and air	En sikring er smeltet: vand og luft

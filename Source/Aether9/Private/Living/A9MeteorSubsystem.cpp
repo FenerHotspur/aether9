@@ -93,6 +93,7 @@ bool UA9MeteorSubsystem::Build()
 	UMaterialInterface* GM = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Expedition/Materials/M_EX_Goktasi.M_EX_Goktasi"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 	if (UMaterialInterface* Fine = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Immersion/Materials/M_TZ_Goktasi.M_TZ_Goktasi"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { GM = Fine; }
 	UMaterialInterface* DM = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Expedition/Materials/M_EX_AracTozu.M_EX_AracTozu"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (UMaterialInterface* Grain = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Immersion/Materials/M_TZ_Tane.M_TZ_Tane"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { DM = Grain; }
 	if (!Plane || !GM || !DM) { UE_LOG(LogA9Meteor, Error, TEXT("[A9] EKSIK VARLIK: göktaşı malzemesi")); return false; }
 	Actor = GetWorld()->SpawnActor<AActor>();
 	USceneComponent* Root = NewObject<USceneComponent>(Actor);
@@ -170,23 +171,25 @@ bool UA9MeteorSubsystem::StrikeNear(double DistanceM, bool bFlash)
 	At = Spot; Kind = EKind::Moon; Age = 0.f; Life = 24.f; bShine = bFlash; Scale = 0.006f;
 	Power = FMath::FRandRange(0.8f, 1.2f);
 	TremorAt = static_cast<float>(FVector::Dist(At, Eye) * 0.01 / 200.0);        // gevşek regolitte dalga yavaştır
-	Clods.SetNum(260);
+	Clods.SetNum(420);
 	for (FClod& X : Clods)
 	{
 		const double Fast = FMath::Pow(FMath::FRand(), 2.4f), Speed = (1.2 + 11.0 * Fast) * Power * 100.0;
 		X.P = At;
 		X.V = FRotator(FMath::FRandRange(43.0, 58.0), FMath::FRandRange(0.0, 360.0), 0).Vector() * Speed;
-		X.Size = FMath::Lerp(FMath::FRandRange(0.10f, 0.22f), FMath::FRandRange(0.015f, 0.05f), static_cast<float>(FMath::Sqrt(Fast))) * Power;
+		X.Size = FMath::Lerp(FMath::FRandRange(0.30f, 0.62f), FMath::FRandRange(0.05f, 0.13f), static_cast<float>(FMath::Sqrt(Fast))) * Power;
 		X.bDown = false;
 	}
 	Dust->ClearInstances();
 	for (int32 i = 0; i < Clods.Num(); ++i) { Dust->AddInstance(FTransform(FQuat::Identity, At, FVector(0.001)), true); }
 	if (UMaterialInterface* Splash = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Expedition/Materials/M_EX_Supurme.M_EX_Supurme"), nullptr, LOAD_NoWarn | LOAD_Quiet))
 	{
+		if (UMaterialInterface* Fresh = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Immersion/Materials/M_TZ_TazeKrater.M_TZ_TazeKrater"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Splash = Fresh; }
 		if (ADecalActor* D = GetWorld()->SpawnActor<ADecalActor>(At, FRotator(-90, FMath::FRandRange(0.0, 360.0), 0)))
 		{
 			D->SetDecalMaterial(Splash);
-			D->GetDecal()->DecalSize = FVector(60.0, 95.0 * Power, 95.0 * Power);
+			D->GetDecal()->SetFadeScreenSize(0.f);
+			D->GetDecal()->DecalSize = FVector(60.0, 170.0 * Power, 170.0 * Power);
 			D->SetLifeSpan(1800.f);
 		}
 	}

@@ -8,6 +8,7 @@
 #include "Components/AudioComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Defense/A9Airburst.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "InputCoreTypes.h"
@@ -52,6 +53,8 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 	WalkYaw = -48.f; WalkPitch = 34.f;            // ilk bakış: roket boydan boya
 	WalkSpeed = FVector::ZeroVector;
 	WalkTime = WalkStep = WalkStill = 0.f;
+	WalkDuck = WalkFall = 0.f;
+	if (UA9AirburstSubsystem* Burst = GetWorld()->GetSubsystem<UA9AirburstSubsystem>()) { ShockHandle = Burst->OnShock.AddUObject(this, &AA9ExpeditionController::WalkShock); }
 	LiftAt = Deck; LiftV = 0.0; LiftSide = -1; WalkEnd = -1.f;
 	Pilot->DisableInput(PC);
 	SetCinematicView(true);
@@ -81,6 +84,7 @@ void AA9ExpeditionController::EndWalk()
 {
 	if (!bWalk) { return; }
 	bWalk = false;
+	if (UA9AirburstSubsystem* Burst = GetWorld()->GetSubsystem<UA9AirburstSubsystem>()) { Burst->OnShock.Remove(ShockHandle); }
 	for (UPointLightComponent* L : WalkLights) { if (L) { L->DestroyComponent(); } }
 	WalkLights.Reset();
 	if (LiftLoop) { LiftLoop->Stop(); LiftLoop->DestroyComponent(); LiftLoop = nullptr; }
@@ -94,9 +98,21 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 {
 	if (Command == TEXT("yuru")) { BeginWalk(true); }
 	else if (Command == TEXT("yer")) { WalkAt.X = A; WalkAt.Y = B; if (C > 0.f) { LiftAt = WalkAt.Z = C > 60.f ? Upper : Deck; LiftSide = C > 60.f ? 1 : -1; LiftV = 0.0; } }
+	else if (Command == TEXT("comel")) { WalkDuck = 1.f; WalkFall = -A; }
 	else if (Command == TEXT("bak")) { WalkYaw = A; WalkPitch = B; }
 	const FVector2D Q = ToArm(WalkAt);
 	return FString::Printf(TEXT("RAMPA %d yer %.2f %.2f %.2f, kol %.2f %.2f, asansör %.1f (%d), izinli %d"), bWalk ? 1 : 0, WalkAt.X, WalkAt.Y, WalkAt.Z, Q.X, Q.Y, LiftAt, LiftSide, Allowed(WalkAt, LiftSide) ? 1 : 0);
+}
+
+void AA9ExpeditionController::WalkShock(const FVector& Way, double KPa)
+{
+	if (!bWalk) { return; }
+	// Dalganın arkasındaki rüzgâr: u = 5 dp / (7 p0) x ses hızı; 5 kPa'da yaklaşık 12 m/s.
+	const double Wind = 5.0 * KPa / (7.0 * 101.3) * 340.0;
+	const bool bShelter = UnderRoof() || InCage(WalkAt), bLow = WalkDuck > 0.6f;
+	if (!bShelter) { WalkSpeed += Out(Way) * Wind * (bLow ? 0.03 : 0.20); }
+	if (!bShelter && !bLow && Wind > 6.0) { WalkFall = 3.6f; }
+	UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA dalga: rüzgâr %.0f m/s, %s"), Wind, bShelter ? TEXT("korunaklı") : (bLow ? TEXT("çömelmiş, ayakta kaldı") : TEXT("düştü")));
 }
 
 void AA9ExpeditionController::TickWalk(float Dt)
@@ -118,8 +134,12 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	WalkPitch = FMath::Clamp(WalkPitch + MY * 1.4f + Axis(EKeys::Gamepad_RightY) * 70.f * Dt, -75.f, 86.f);
 	const float Ahead = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) - (Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftY), -1.f, 1.f);
 	const float Side = FMath::Clamp((Held({ EKeys::D, EKeys::Right }) ? 1.f : 0.f) - (Held({ EKeys::A, EKeys::Left }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftX), -1.f, 1.f);
+	// Çömelme: C ya da B basılı tutulur. Düşen birkaç saniyede kalkar. (WalkFall < 0: sınamada çömelik tutar.)
+	WalkFall = WalkFall > 0.f ? FMath::Max(WalkFall - Dt, 0.f) : FMath::Min(WalkFall + Dt, 0.f);
+	const bool bDown = WalkFall != 0.f || Held({ EKeys::C, EKeys::LeftControl, EKeys::Gamepad_FaceButton_Right });
+	WalkDuck = FMath::FInterpTo(WalkDuck, bDown ? 1.f : 0.f, Dt, WalkFall > 0.f ? 9.f : 4.5f);
 	// Giysiyle yürüyüş: ağır kalkar, ağır durur. 1 g.
-	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * 1.75;
+	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * (WalkFall > 0.f ? 0.0 : 1.75 * (1.0 - 0.65 * WalkDuck));
 	WalkSpeed = FMath::Lerp(WalkSpeed, Out(Want), 1.0 - FMath::Exp(-Dt * 5.0));
 	const FVector Was = WalkAt;
 	const bool bMoving = LiftSide == 0;
@@ -153,7 +173,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 
 	// Göz: adımla iner kalkar, asansörde halat titrer.
 	const float Bob = FMath::Sin(WalkStep / 0.74f * UE_PI) * 0.022f * FMath::Min(static_cast<float>(WalkSpeed.Size2D()) / 1.5f, 1.f), Hum = static_cast<float>(LiftV / LiftSpeed);
-	const FVector Eye = WalkAt + FVector(0.006 * Hum * FMath::PerlinNoise1D(Clock * 5.f), 0.006 * Hum * FMath::PerlinNoise1D(Clock * 6.f + 9.f), EyeUp + Bob + 0.007 * Hum * FMath::PerlinNoise1D(Clock * 9.f + 4.f));
+	const FVector Eye = WalkAt + FVector(0.006 * Hum * FMath::PerlinNoise1D(Clock * 5.f), 0.006 * Hum * FMath::PerlinNoise1D(Clock * 6.f + 9.f), EyeUp - (WalkFall > 0.f ? 1.25 : 0.78) * WalkDuck + Bob + 0.007 * Hum * FMath::PerlinNoise1D(Clock * 9.f + 4.f));
 	Camera->SetWorldLocationAndRotation(Site->GetComponentLocation() + Out(Eye) * 100.0, FRotator(WalkPitch, WalkYaw, 0.25f * Hum * FMath::PerlinNoise1D(Clock * 3.f)));
 	Camera->SetFieldOfView(78.f);
 }

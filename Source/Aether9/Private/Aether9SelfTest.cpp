@@ -12,6 +12,7 @@
 #include "Autonomy/A9Auto.h"
 #include "Mars/A9MarsLandingSim.h"
 #include "Defense/A9Defense.h"
+#include "Defense/A9Helios.h"
 #include "Drone/A9DroneSim.h"
 #include "Moonbase/A9Lab.h"
 #include "Mission/A9Coach.h"
@@ -749,6 +750,7 @@ namespace
 						}
 						FString GymText; const bool bGymOk = A9Gym::SelfTest(GymText);
 						X.Check(TEXT("spor odasi: direnc, bant, bisiklet, nabiz"), bGymOk, GymText);
+						{ FString SunText; const bool bSun = A9Helios::SelfTest(SunText); X.Check(TEXT("HELIOS-9: isinim, kalkan acisi ve tekerlekler"), bSun, SunText); }
 						{ FString DefText; const bool bDef = A9Defense::SelfTest(DefText); X.Check(TEXT("gezegen savunmasi: DART ve Celyabinsk ile olculur"), bDef, DefText); }
 						FString ShipText; const bool bShipOk = A9ShipTalk::SelfTest(ShipText);
 						{ FString VoiceText; const bool bVoice = A9CrewVoice::SelfTest(VoiceText); X.Check(TEXT("murettebat sesi: kayitli cumleler acilir"), bVoice, VoiceText); }

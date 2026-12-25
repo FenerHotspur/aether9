@@ -256,6 +256,10 @@ private:
 	float WalkYaw = 0.f, WalkPitch = 0.f, WalkTime = 0.f, WalkStep = 0.f, WalkStill = 0.f, WalkEnd = -1.f;
 	double LiftAt = 0.0, LiftV = 0.0;
 	int32 LiftSide = -1;
+	/** Patlama dalgası: çömelen, asansörde ya da beyaz odada olan ayakta kalır; açıkta dikilen düşer ve birkaç saniyede kalkar. */
+	void WalkShock(const FVector& Way, double KPa);
+	float WalkDuck = 0.f, WalkFall = 0.f;
+	FDelegateHandle ShockHandle;
 
 	FA9TrajectorySimulation Sim;
 	FA9AscentSimulation Lunar;

@@ -86,4 +86,12 @@ float3 s=lerp(float3(.22,.85,.50),float3(.80,1.,.90),smoothstep(.62,1.,t))*(ip*1
 return lerp(g,(s+b)*saturate((1.-abs(c.y))*5.)*saturate((1.-uv.x)*14.),Cizgi)*Guc*ResolvedView.OneOverPreExposure;''',uv=m.n('TextureCoordinate'),Guc=m.sp('Guc',1),Cizgi=m.sp('Cizgi',0),Oran=m.sp('Oran',8)),'MP_EMISSIVE_COLOR');m.bit()
     m=Mat('M_TZ_Yildiz','Materials',used_with_instanced_static_meshes=True,**AD)
     m.cik(m.h('float2 c=(uv-.5)*2.;float r2=dot(c,c);return float3(1.,.93,.80)*(exp(-r2*260.)*1.5+exp(-r2*22.)*.07)*ResolvedView.OneOverPreExposure;',uv=m.n('TextureCoordinate')),'MP_EMISSIVE_COLOR');m.bit()
+    # Ay'da savrulan taze toprak: güneşte çevresinden açık, sıkı çekirdekli tane kümesi. Saydamlık = tane verisi.
+    m=Mat('M_TZ_Tane','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True,used_with_instanced_static_meshes=True)
+    m.cik(m.h('return float3(.80,.785,.75)*lerp(.55,1.,saturate(1.2-uv.y))*ResolvedView.OneOverPreExposure;',uv=m.n('TextureCoordinate')),'MP_EMISSIVE_COLOR')
+    m.cik(m.h('float2 c=(uv-.5)*2.;float a=atan2(c.y,c.x);float r=length(c)*(1.+.22*sin(a*3.+al*9.)+.13*sin(a*7.+al*31.));return smoothstep(1.,.35,r)*saturate(al*.9);',uv=m.n('TextureCoordinate'),al=m.n('PerInstanceCustomData',data_index=0)),'MP_OPACITY');m.bit()
+    # Taze küçük krater: koyu çukur, açık renkli halka ve ışınlar (uzay aşındırmasına uğramamış toprak daha parlaktır).
+    m=Mat('M_TZ_TazeKrater','Materials',material_domain=unreal.MaterialDomain.MD_DEFERRED_DECAL,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT);uv=m.n('TextureCoordinate')
+    m.cik(m.h('float r=length((uv-.5)*2.);return lerp(float3(.07,.068,.064),float3(.46,.45,.43),smoothstep(.07,.13,r));',uv=uv),'MP_BASE_COLOR');m.cik(m.n('Constant',r=.96),'MP_ROUGHNESS')
+    m.cik(m.h('float2 c=(uv-.5)*2.;float r=length(c),a=atan2(c.y,c.x);float ray=.5+.28*sin(a*9.+1.7*sin(a*2.))+.22*sin(a*17.+2.3*sin(a*3.));float u=.42+.55*ray;return saturate(smoothstep(u,.10,r)*(.45+.55*ray)+smoothstep(.13,.07,r))*.9;',uv=uv),'MP_OPACITY');m.bit()
 R['bitti']=True;kaydet()

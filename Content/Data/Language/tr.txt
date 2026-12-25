@@ -3967,6 +3967,9 @@ Dose equivalent	Doz eşdeğeri
 Solar storms	Güneş fırtınaları
 Offline speech recognition	İnternetsiz konuşma tanıma
 whisper.cpp, The ggml authors (MIT)	whisper.cpp, The ggml authors (MIT)
+Halcyon Control to everyone outside. That was an air burst. You have seen the light. The sound is still coming. Get down, and stay away from glass.	Halcyon Kontrol'den dışarıdaki herkese. Havada bir patlama oldu. Işığını gördünüz. Sesi hâlâ yolda. Yere çökün, camdan uzak durun.
+Ten seconds. Hold on to something.	On saniye. Bir yere tutunun.
+The wave has passed. Everyone call in. Slowly, one at a time.	Dalga geçti. Herkes ses versin. Sakince, sırayla.
 A fuse melted: lights	Bir sigorta eridi: ışık
 A fuse melted: workshop	Bir sigorta eridi: atölye
 A fuse melted: water and air	Bir sigorta eridi: su ve hava
