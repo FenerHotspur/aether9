@@ -37,8 +37,11 @@ YB=dict(Cali1=(700,882,998,1053,1.5),Cali2=(1052,858,1342,1053,1.7),Cali3=(1402,
 e_=cv2.imread(R+'Kaynak_Varliklar/Paketler_2412/dis_1969/asil/buyuk/21_yaz_bitki.jpg').astype('f');xx_,yy_,sh2=930,1306,0
 for n,(x0,y0,x1,y1,_) in YB.items():
     t=e_[y0:y1,x0:x1];h2,w2=t.shape[:2];mx=t.max(2);mn=t.min(2);sat=(mx-mn)/(mx+1);mavi=np.clip((t[...,0]-np.maximum(t[...,1],t[...,2])+6)/10,0,1);q=np.clip((sat-.10)/.10,0,1)*(1-mavi);q=np.maximum(q,np.clip((62-mx)/20,0,1)*(1-np.clip((t[...,0]-t[...,1]-2)/8,0,1)))
-    yy=np.mgrid[:h2,:w2][0];kum=(t[...,2]>t[...,1]*1.04)&(yy>h2*.62)&(mx>120)&(n[:3]!='Cic');q[kum]=0;q=cv2.GaussianBlur(q,(0,0),.6)
-    k,Lb,st,_=cv2.connectedComponentsWithStats((q>.4).astype('uint8'),connectivity=8);bu=st[1:,4].max();q[np.isin(Lb,[i for i in range(1,k) if st[i,4]<14 or (st[i,4]<bu*.4 and (st[i,0]<=1 or st[i,0]+st[i,2]>=w2-1 or st[i,1]<=3 or st[i,1]+st[i,3]>=h2-3))])]=0
+    yy=np.mgrid[:h2,:w2][0];kum=(t[...,2]>t[...,1]*1.04)&(yy>h2*.62)&(mx>120)&(n[:3]!='Cic');q[kum]=0;
+    if n=='Cali5': q[:27,:95]=0;q[:27,:160][t[:27,:160,2]>t[:27,:160,1]*1.06]=0
+    if n=='Ot2': q[:38]=0
+    q=cv2.GaussianBlur(q,(0,0),.6)
+    k,Lb,st,_=cv2.connectedComponentsWithStats((q>.4).astype('uint8'),connectivity=8);bu=st[1:,4].max();q[np.isin(Lb,[i for i in range(1,k) if st[i,4]<14 or (st[i,4]<bu*.4 and st[i,2]>st[i,3]*2.6 and (st[i,1]+st[i,3]<h2*.22 or st[i,1]>h2*.8)) or (st[i,4]<bu*.4 and (st[i,0]<=1 or st[i,0]+st[i,2]>=w2-1 or st[i,1]<=3 or st[i,1]+st[i,3]>=h2-3))])]=0
     w_=(q>.7).astype('f');d1=cv2.GaussianBlur(t*w_[...,None],(0,0),4)/(cv2.GaussianBlur(w_,(0,0),4)[...,None]+1e-4);o2=(t*w_[...,None]).sum((0,1))/w_.sum();tt=np.clip(cv2.GaussianBlur(w_,(0,0),4)*30,0,1)[...,None];t=np.where(q[...,None]>.7,t,d1*tt+o2*(1-tt));t=cv2.resize(np.dstack([t,q*255]).clip(0,255).astype('uint8'),None,fx=.8,fy=.8,interpolation=cv2.INTER_AREA)
     if xx_+t.shape[1]>2044: xx_=930;yy_+=sh2+6;sh2=0
     A[yy_:yy_+t.shape[0],xx_:xx_+t.shape[1]]=t;Y[n]=(xx_,yy_,t.shape[1],t.shape[0],YB[n][4]);xx_+=t.shape[1]+6;sh2=max(sh2,t.shape[0])

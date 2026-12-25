@@ -83,7 +83,7 @@ for s,y in((1,Y1+.35),(-1,Y0-.35)):
 for s,y in((1,YL-.14),(-1,YR+.14)): kutu((-2.15,y,2.30),(3.75,.16,4.4),'TN_Kapi',I)
 # tünelin üstü ve yanları: otlu toprak set
 def set_(P): q(P,[(v[0]/6,v[1]/6) for v in P],'TN_Toprak',1.)
-XB=-56.;YA,YB=YL+4,YR-4;ZT=7.05
+XB=-64.;YA,YB=YL+4,YR-4;ZT=7.05
 for i in range(8):
     x0,x1=.35+(XB-.35)*i/8,.35+(XB-.35)*(i+1)/8;set_([(x1,YB,ZT),(x0,YB,ZT),(x0,YA,ZT),(x1,YA,ZT)]);set_([(x1,YA,ZT),(x0,YA,ZT),(x0,YA+17,0),(x1,YA+17,0)]);set_([(x1,YB-17,0),(x0,YB-17,0),(x0,YB,ZT),(x1,YB,ZT)])
 set_([(.35,YA,0),(.35,YA+17,0),(.35,YA,ZT)]);set_([(.35,YB,0),(.35,YB,ZT),(.35,YB-17,0)]);set_([(XB,YA,ZT),(XB,YA,0),(XB,YB,0),(XB,YB,ZT)])
