@@ -1,0 +1,19 @@
+Aether9 Living World Pack (6 Assets) - Prompts (16:9)
+
+01_1969_nasa_npc_characters.jpg
+Photorealistic 3D game character asset sheet showing six distinct 1969 NASA Apollo-era personnel standing full-body side by side on a neutral soft gray studio background: a flight controller in a crisp short-sleeve white dress shirt, skinny black tie, horn-rimmed glasses, holding a clipboard; a launch pad technician in worn blue coveralls and yellow hard hat; a uniform security guard with cap; an engineer carrying a coffee mug and rolled blueprints; a press photographer with a vintage film camera around his neck; and an astronaut in a slate-blue flight suit. Realistic skin, hair, natural cloth folds, authentic late-1960s styling, even crisp studio lighting.
+
+02_florida_coastal_wildlife_sheet.jpg
+Photorealistic 3D game environment wildlife asset sheet laid out cleanly on a neutral soft gray studio background: coastal Florida laughing seagulls both perched and mid-flight with spread wings, a slender white snowy egret wading bird, a small green anole lizard, two monarch butterflies and a blue-green dragonfly macro-detailed, and a resting American alligator. High-detail feathers, scales, delicate wings, natural colors, crisp even studio lighting.
+
+03_1969_ranch_house_living_kitchen.jpg
+Photorealistic first-person interior photograph of an occupied 1969 American NASA base ranch-house living room and adjoining kitchen. Faded walnut wood-paneled walls, retro beige sofa and mustard armchair, heavy wooden cabinet CRT television, warm mid-century floor lamp, vintage dial tabletop radio, pale mint-green rounded refrigerator, formica dining table with ceramic coffee pot, mugs, and morning newspaper. Warm sunny Florida afternoon daylight filtering softly through dusty aluminum venetian blinds. Authentic late-1960s lived-in atmosphere, no modern electronics.
+
+04_everyday_micro_props_kit.jpg
+Photorealistic 3D game environment micro-props asset kit arranged neatly side by side on a neutral soft gray studio background: a heavy 1969 manual desktop typewriter, a vintage aluminum reel-to-reel magnetic tape recorder, two scuffed yellow and white construction hard hats, a black brick walkie-talkie radio with telescoping antenna, a metal cylindrical flashlight, a worn red steel mechanic toolbox, folded newspapers beside rolled blueprints, yellow metal oil cans, and a battered brown leather briefcase. Authentic scuffs, dust, and patina, crisp even studio lighting.
+
+05_lox_vapor_flag_beacon_puddle_vfx.jpg
+Photorealistic VFX game engine atmospheric reference sheet combining live infrastructure details on a clean dark-to-gray studio backdrop: billowing white cryogenic LOX venting vapor plume drifting horizontally, a weathered fabric American flag mid-wave catching crisp sunlight, two glowing red glass aviation obstruction beacon lights inside wire cages, and a close-up realistic flat rain-slicked cracked asphalt puddle patch reflecting sky light. Crisp ultra-detailed realistic textures, no text overlays.
+
+06_night_rain_floodlit_launch_pad.jpg
+Ultra-photorealistic wide cinematic photograph of a 1969 NASA Saturn-era rocket launch pad complex in Florida at night after a brief summer rain shower. Towering rocket and red umbilical service tower brightly illuminated by massive banks of industrial halogen floodlight towers cutting crisp white beams through coastal humidity, billowing white cryogenic LOX vapor clouds drifting sideways in the breeze, glowing red warning beacons, crisp wet-asphalt reflections across the dark service road and parked vintage NASA pickup trucks under a deep starry night sky. Strictly 1960s-1970s historical realism.

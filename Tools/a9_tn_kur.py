@@ -201,11 +201,12 @@ def _():
 def _():
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['mesh']=[];R['yuva']=[]
     for n in('SM_TN_Tunel','SM_TN_Cim','SM_TN_Van','SM_TN_Saha','SM_DV_Sokak','SM_DV_Hangar','SM_DV_SuKulesi','SM_DV_Trafo','SM_DV_CanakTaban','SM_DV_CanakBoyun','SM_DV_Canak','SM_DV_Bulut','SM_DV_Marti','SM_DV_Toz','SM_DV_Basin','SM_DV_Saat','SM_DV_Paletli','SM_DV_OptikTaban','SM_DV_OptikBoyun','SM_DV_OptikBas','SM_DV_Pist','SM_DV_Tulum','SM_DV_Romork','SM_DV_Vagon','SM_DV_Kontrol','SM_DV_Iskele','SM_DV_Yollar','SM_DV_Cayir','SM_DV_Tanker','SM_DV_Kabin2','SM_DV_Direksiyon2','SM_DV_Vites2','SM_DV_VincAlt','SM_DV_VincUst','SM_DV_VincBom','SM_DV_VincKanca','SM_DV_VincKabin','SM_DV_VincKol','SM_DV_Halat','SM_DV_Yuk1','SM_DV_Yuk2','SM_DV_Yuk3','SM_DV_Santiye','SM_DV_Bayrak','SM_DV_Ev','SM_DV_Lojman','SM_DV_Postane','SM_DV_Kabin','SM_DV_Direksiyon','SM_DV_Ibre','SM_DV_Vites','SM_BR_Oda','SM_BR_Kanat','SM_KR_Koridor','SM_KR_Dolap','SM_KR_DolapKapak','SM_KR_Kanat','SM_KR_Akrep','SM_KR_Yelkovan','SM_KR_Saniye'): model(sms,n)
+MOTOR=['SW_DV_Yol']+['SW_DV_M%d_%d_%s'%(e,i,t) for e in range(3) for i in range(4) for t in'YB']   # Tools/a9_motor_ses.py
 @adim('Sesler')
 def _():
-    for f in['SW_TN_Adim_%d'%i for i in(1,2,3,4)]+['SW_TN_Ugultu','SW_TN_Kus','SW_DV_Motor','SW_DV_Korna','SW_DV_Mars']+['SW_DV_Anons_%d'%i for i in range(1,7)]:
+    for f in['SW_TN_Adim_%d'%i for i in(1,2,3,4)]+['SW_TN_Ugultu','SW_TN_Kus','SW_DV_Korna']+MOTOR+['SW_DV_M%d_%s'%(e,n) for e in range(3) for n in('Mars','Dur')]+['SW_DV_Anons_%d'%i for i in range(1,7)]:
         t=unreal.AssetImportTask()
         for k,v in dict(filename=P+'Kaynak_Varliklar/08_Ses/Expedition/%s.wav'%f,destination_path=EX+'Audio',automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
         at.import_asset_tasks([t]);eal.does_asset_exist(EX+'Audio/'+f) or R['hata'].append('ses '+f)
-    for f in('SW_TN_Ugultu','SW_TN_Kus','SW_DV_Motor'): w=eal.load_asset(EX+'Audio/'+f);w.set_editor_property('looping',True);eal.save_loaded_asset(w)
+    for f in['SW_TN_Ugultu','SW_TN_Kus']+MOTOR: w=eal.load_asset(EX+'Audio/'+f);w.set_editor_property('looping',True);eal.save_loaded_asset(w)
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

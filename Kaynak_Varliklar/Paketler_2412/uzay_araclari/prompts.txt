@@ -1,0 +1,25 @@
+Aether9 Spacecraft, Rovers, Suit-Up Room & Analog UI Pack (8 Assets) - Prompts (16:9)
+
+01_apollo_lrv_lunar_rover.jpg
+Photorealistic 3D game asset render of a standalone 1971 NASA Apollo Lunar Roving Vehicle (LRV), front three-quarter view. Authentic lightweight aluminum tubular frame, four woven wire-mesh titanium wheels with chevron treads dusted lightly with gray lunar regolith, two folding nylon-strap seats with armrests, central hand-controller joystick console, gold thermal foil battery housings, parabolic mesh high-gain antenna dish, color TV camera mast, and tool caddy at the rear. Isolated on a neutral soft gray studio background, crisp even studio lighting.
+
+02_pressurized_mars_rover_exterior.jpg
+Photorealistic 3D game asset render of a standalone NASA-inspired pressurized Mars Exploration Rover, front three-quarter view. Six large rugged dusty metal-mesh wheels on heavy rocker-bogie suspension, white insulated cylindrical pressurized cabin dusted heavily with reddish Martian regolith, curved panoramic front cockpit bubble window, rear airlock suitport docking hatch, compact robotic sampling arm, roof-mounted antenna masts and camera turret, subtle scuffs and NASA markings. Isolated on a neutral soft gray studio background, crisp even daylight lighting.
+
+03_mars_rover_cockpit_pov.jpg
+Photorealistic first-person driver POV interior photograph inside a NASA-inspired pressurized Mars Exploration Rover cockpit. Wraparound dark gray aerospace control console with analog pressure dials, physical toggle switches, dual joystick drive controllers, rugged backlit telemetry screens displaying terrain elevation and battery levels, blue anodized grab handles, scuffed metal floorboards dusted with faint orange Martian regolith. Thick panoramic curved windshield looking out across vast rocky red Martian desert under a dusty pale butterscotch sky. Ultra-detailed realism.
+
+04_alsep_lunar_science_drill_kit.jpg
+Photorealistic 3D game asset kit render of 1969-1971 NASA Apollo Lunar Surface Experiments Package (ALSEP) scientific tools laid out cleanly on a neutral soft gray studio background: gold-foiled passive seismometer, cylindrical black finned RTG power generator, angled laser ranging retroreflector mirror array, electric core-sample lunar drill with auger bits, long-handled lunar sample tongs, and a dusty aluminum rock collection box. Realistic faint gray lunar dust coating the bases, crisp even studio lighting.
+
+05_saturn_v_csm_lm_lineup.jpg
+Photorealistic 3D game asset lineup sheet showing three iconic 1969 NASA Apollo spacecraft displayed cleanly side by side on a neutral soft gray studio background: the full Saturn V three-stage rocket in classic black-and-white roll-pattern paint with USA markings, the metallic silver conical Apollo Command and Service Module (CSM) with engine bell, and the four-legged Apollo Lunar Module (LM) wrapped in wrinkled reflective gold Kapton thermal foil and black-and-white descent panels. Ultra-detailed aerospace realism, crisp even studio lighting.
+
+06_apollo_cm_cockpit_pov.jpg
+Photorealistic first-person interior photograph inside a cramped 1969 NASA Apollo Command Module (CM) spacecraft cockpit. Iconic gray painted instrument panel packed densely with hundreds of silver metal toggle switches, row of amber/green caution warning lamps, authentic DSKY Apollo Guidance Computer keypad with glowing green numeric readouts, circular analog FDAI 8-ball attitude indicator, coiled headset cords, and velcro strips. Tiny thick recessed triangular spacecraft window showing the bright blue curved Earth hanging in pitch-black space. Authentic 1969 engineering realism.
+
+07_1969_apollo_suitup_room.jpg
+Photorealistic wide interior photograph of a 1969 NASA Kennedy Space Center Apollo Suit-Up Room (cleanroom dressing facility). Glossy white painted walls, suspended fluorescent grid ceiling, two iconic reclining blue-vinyl astronaut dressing chairs connected by thick gray air-conditioning hoses, wheeled stainless-steel technician carts holding folded gloves and toolkits, analog green-painted pressure-test leak-check consoles, white Apollo A7L spacesuit hanging neatly on a mobile rack, subtle scuffs on waxed tile floor. Strictly 1969 historical realism.
+
+08_analog_checklists_plaques_gauges.jpg
+Photorealistic flat-lay top-down game texture and prop reference sheet on a neutral light gray studio background: two spiral-bound yellowed 1969 Apollo flight checklist books opened to technical step tables, laminated wrist cuff cue cards with Velcro tabs, four stamped metal NASA warning plaques reading "CAUTION - OXYGEN" and "MAIN BUS A", and six vintage circular analog aerospace pressure/voltage/oxygen gauge faces with crisp black dials and red indicator needles. Ultra-sharp authentic paper grain, metal scratches, and glass reflections.

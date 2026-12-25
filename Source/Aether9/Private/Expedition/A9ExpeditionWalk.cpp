@@ -173,6 +173,54 @@ namespace
 }
 
 /**
+ * Motor sesi: Tools/a9_motor_ses.c silindirleri tek tek hesaplar (yanma, egzoz borusu, susturucu, emme, blok, supaplar). Dört devirde yük altında ve gaz kesikken
+ * birer döngü vardır; hepsi 48 motor çevrimi sürer ve birlikte başlar, bu yüzden aynı çevrim hızında çalınıp devre ve gaza göre birbirine karışır.
+ * 0 minibüs (sıra altı), 1 tanker (V8), 2 vinç (altı silindirli dizel).
+ */
+namespace { constexpr float MotorRpm[3][4] = { { 700.f, 1300.f, 2200.f, 3400.f }, { 600.f, 1150.f, 2000.f, 3000.f }, { 600.f, 1000.f, 1500.f, 2100.f } }; }
+
+void AA9ExpeditionController::StartMotor(int32 Which)
+{
+	StopMotor(false);
+	MotorKind = Which; MotorLoad = 0.f;
+	for (int32 i = 0; i < 8; ++i) { Motor[i] = AddLoop(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_M%d_%d_%s"), Which, i / 2, i % 2 ? TEXT("Y") : TEXT("B"))); }
+	Motor[8] = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Yol"));
+	PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_M%d_Mars"), Which), 1.f);
+}
+
+void AA9ExpeditionController::StopMotor(bool bRunDown)
+{
+	if (bRunDown && Motor[0]) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_M%d_Dur"), MotorKind), 1.f); }
+	for (TObjectPtr<UAudioComponent>& C : Motor) { if (C) { C->Stop(); C->DestroyComponent(); C = nullptr; } }
+}
+
+/** Marştan sonra motor bir an yükselir, sonra rölantiye oturur; marş kaydındaki eğrinin aynısı. */
+double AA9ExpeditionController::MotorIdle(float Since) const
+{
+	const double U = (Since - 1.05 - 0.42) / 0.34;
+	return MotorRpm[MotorKind][0] * (1.0 + 0.95 * FMath::Exp(-U * U));
+}
+
+void AA9ExpeditionController::TickMotor(float Since, float Rpm, float Load, float Speed, bool bRoad, float Dt)
+{
+	if (!Motor[0]) { return; }
+	MotorLoad = FMath::FInterpTo(MotorLoad, FMath::Clamp(Load, 0.f, 1.f), Dt, 9.f);
+	const float (&At)[4] = MotorRpm[MotorKind];
+	int32 K = 0;
+	while (K < 2 && Rpm > At[K + 1]) { ++K; }
+	const float Mix = FMath::Clamp((Rpm - At[K]) / (At[K + 1] - At[K]), 0.f, 1.f), In = FMath::SmoothStep(1.7f, 2.3f, Since);
+	for (int32 i = 0; i < 8; ++i)
+	{
+		const float Station = i / 2 == K ? 1.f - Mix : (i / 2 == K + 1 ? Mix : 0.f);
+		Motor[i]->SetPitchMultiplier(FMath::Clamp(Rpm / At[i / 2], 0.15f, 6.f));   // duyulmayan döngüler de aynı çevrimde kalır
+		Motor[i]->SetVolumeMultiplier(FMath::Max(In * Station * (i % 2 ? MotorLoad : 1.f - MotorLoad), 0.001f));
+	}
+	const float Roll = FMath::Clamp(Speed / 18.f, 0.f, 1.f);
+	Motor[8]->SetPitchMultiplier(0.75f + 0.45f * Roll);
+	Motor[8]->SetVolumeMultiplier(FMath::Max(FMath::Pow(Roll, 1.3f) * (bRoad ? 1.f : 1.5f), 0.001f));
+}
+
+/**
  * Aracı oyuncu sürer; sayılar Rides tablosundadır (aşağıdakiler minibüsün). Bisiklet modeli: ön teker açısı ve dingil arası (2,67 m) dönüşü verir; yanal ivme lastiğin tuttuğu 4,5 m/s2 ile sınırlıdır.
  * 1900 kg, 75 kW, üç ileri bir geri vites; debriyajı oyun basar. Hava direnci 0,87 v2, yuvarlanma asfaltta 0,015, çimende 0,07.
  */
@@ -193,8 +241,7 @@ void AA9ExpeditionController::EnterVan(int32 Which)
 	for (int32 i = 0; i < 5; ++i) { Needle[i] = R.Dial[i] == DialSpeed || R.Dial[i] == DialRpm ? -135.f : -60.f; }
 	Van->SetVisibility(false, false);
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.40f, 0.85f);
-	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Mars"), 0.55f, R.Voice);
-	if (!MotorLoop) { MotorLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Motor")); }
+	StartMotor(Which);
 	UE_LOG(LogA9Walk, Display, TEXT("[A9] ARAC %d bindi"), Which);
 }
 
@@ -205,7 +252,7 @@ void AA9ExpeditionController::LeaveVan()
 	RideAt[RideNow] = VanAt; RideYaw[RideNow] = VanYaw;
 	for (TObjectPtr<UStaticMeshComponent>& C : Cab) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (Van) { Van->SetVisibility(true, false); }
-	if (MotorLoop) { MotorLoop->SetVolumeMultiplier(0.001f); }
+	StopMotor(true);
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.40f, 0.80f);
 	const FRideSpec& R = Rides[RideNow];
 	for (const FVector& Side : { FVector(R.Eye.X, R.Half + 0.78, 0.0), FVector(R.Eye.X, -R.Half - 0.78, 0.0), FVector(R.Nose + 0.9, 0.0, 0.0), FVector(-R.Tail - 0.95, 0.0, 0.0) })
@@ -228,7 +275,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	const bool bRoad = OnRoad(VanAt);
 	// Geri vites ancak araç durunca girer; vites değişirken güç 0,35 sn kesilir.
 	const int32 Want = DriveV < -0.05 || (V < 0.25 && Gas < 0.f) ? -1 : (V > 10.0 || (DriveGear == 3 && V > 8.2) ? 3 : (V > 5.0 || (DriveGear == 2 && V > 3.8) ? 2 : 1));
-	if (Want != DriveGear) { DriveGear = Want; DriveShift = 0.35f; }
+	if (Want != DriveGear) { DriveGear = Want; DriveShift = 0.35f; if (DriveStart > 1.1f) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.16f, 0.62f); } }
 	DriveShift = FMath::Max(DriveShift - Dt, 0.f);
 	const bool bBrake = (Gas < 0.f && DriveV > 0.25) || (Gas > 0.f && DriveV < -0.25);
 	const double (&Pull)[4] = R.Pull;
@@ -269,9 +316,9 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	DriveJolt = FMath::FInterpTo(DriveJolt, 0.f, Dt, 5.f);
 	DriveAcc = FMath::FInterpTo(static_cast<float>(DriveAcc), static_cast<float>((DriveV - Before) / FMath::Max(Dt, 0.001f)), Dt, 4.f);
 	static const double Ratio[] = { 620.0, 600.0, 330.0, 205.0 };
-	const double Rpm = DriveStart < 1.0f ? 0.0 : FMath::Clamp(FMath::Max(V * Ratio[FMath::Max(DriveGear, 0)], 700.0 + 900.0 * FMath::Max(Gas, 0.f) * (V < 1.5 ? 1.0 : 0.0)), 700.0, 3800.0);
+	const double Rpm = DriveStart < 1.05f ? 0.0 : FMath::Clamp(FMath::Max(V * Ratio[FMath::Max(DriveGear, 0)], MotorIdle(DriveStart) + 900.0 * FMath::Max(Gas, 0.f) * (V < 1.5 ? 1.0 : 0.0)), 600.0, 3800.0);
 	DriveRpm = FMath::FInterpTo(static_cast<float>(DriveRpm), static_cast<float>(Rpm), Dt, 7.f);
-	if (MotorLoop) { MotorLoop->SetPitchMultiplier(FMath::Clamp(static_cast<float>(DriveRpm) / 820.f * R.Voice, 0.35f, 4.f)); MotorLoop->SetVolumeMultiplier(DriveRpm < 200.0 ? 0.001f : 0.34f + 0.22f * FMath::Abs(Gas)); }
+	TickMotor(DriveStart, static_cast<float>(DriveRpm), Drive != 0.0 ? FMath::Abs(Gas) : (V < 0.3 ? FMath::Max(Gas, 0.f) : 0.f), static_cast<float>(V), bRoad, Dt);
 
 	const double Side = DriveV * DriveV * FMath::Tan(DriveSteer) / Base;      // yanal ivme, sola artı
 	const float Rough = static_cast<float>(FMath::Min(V / 8.0, 1.0)) * (bRoad ? 0.22f : 1.f);
@@ -427,7 +474,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	if (Bike) { Bike->DestroyComponent(); Bike = nullptr; }
 	bDriving = false;
 	for (TObjectPtr<UStaticMeshComponent>& C : Cab) { if (C) { C->DestroyComponent(); C = nullptr; } }
-	if (MotorLoop) { MotorLoop->Stop(); MotorLoop->DestroyComponent(); MotorLoop = nullptr; }
+	StopMotor(false);
 	for (TObjectPtr<UStaticMeshComponent>& Ride : RideMesh) { if (Ride) { Ride->DestroyComponent(); Ride = nullptr; } }
 	Van = nullptr;
 	for (TObjectPtr<UStaticMeshComponent>& C : Hall) { if (C) { C->DestroyComponent(); C = nullptr; } }
