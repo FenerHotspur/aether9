@@ -378,7 +378,7 @@ void AA9OrbitalStation::BuildTouch()
 			}
 		}
 	}
-	struct FLay { const TCHAR* Path; FVector P; FRotator Turn; };
+	struct FLay { const TCHAR* Mesh; FVector P; FRotator Turn; };
 	const FLay Lay[] = {
 		{ TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Telsiz"), FVector(-372, 34, 6), FRotator(18, 40, 8) },
 		{ TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Dozimetre"), FVector(-610, -38, 12), FRotator(-12, 110, 20) },
@@ -389,7 +389,7 @@ void AA9OrbitalStation::BuildTouch()
 	const FVector3f Room[6] = { FVector3f(0.42f, 0.38f, 0.32f), FVector3f(0.30f, 0.27f, 0.22f), FVector3f(0.52f, 0.47f, 0.40f), FVector3f(0.20f, 0.18f, 0.15f), FVector3f(0.66f, 0.60f, 0.51f), FVector3f(0.18f, 0.16f, 0.13f) };
 	for (const FLay& L : Lay)
 	{
-		const int32 I = Touch->Put(*StAsset(L.Path), L.P, L.Turn);
+		const int32 I = Touch->Put(*StAsset(L.Mesh), L.P, L.Turn);
 		if (I == INDEX_NONE) { continue; }
 		UStaticMeshComponent* C = Touch->Body(I);
 		if (Touch->Name(I).StartsWith(TEXT("SM_SL_"))) { C->SetCustomPrimitiveDataFloat(0, 0.7f); C->SetCustomPrimitiveDataFloat(1, 0.f); }      // 0: çevre ışığı, 1: fenerin camı
