@@ -172,6 +172,14 @@ void AA9ExpeditionController::PassSilo(bool bDown)
 		WalkPitch = 0.f;
 		WalkSpeed = FVector::ZeroVector;
 	}
+	// Bisiklet yeraltında güneş almaz: yalnız silonun lambalarının kanalında kalır.
+	if (Cycle.Frame)
+	{
+		TArray<USceneComponent*> Parts;
+		Cycle.Frame->GetChildrenComponents(true, Parts);
+		Parts.Add(Cycle.Frame);
+		for (USceneComponent* C : Parts) { if (UPrimitiveComponent* M = Cast<UPrimitiveComponent>(C)) { M->SetLightingChannels(!bDown, !bDown, bDown); } }
+	}
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Kapi"), 0.55f, bDown ? 1.f : 1.12f);
 	UE_LOG(LogA9Silo, Display, TEXT("[A9] SILO %s, bisiklet %d"), bDown ? TEXT("içeri") : TEXT("dışarı"), bBike ? 1 : 0);
 }
