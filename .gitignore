@@ -30,3 +30,6 @@ __pycache__/
 # Mocap kaydı (Anderson Rohr; oyunda serbest, tek başına dağıtmak yasak): yalnız bilgisayarda durur, Tools/a9_hareket_uret.py yapar
 /Content/Data/A9_Hareket.bin
 Kaynak_Varliklar/Yuzey/Doku/
+
+# Mürettebat gövdeleri (MetaHuman dışa aktarımından türedi): oyunda serbest; ham dosyaları herkese açık dağıtmanın lisansı netleşene kadar yalnız bilgisayarda durur
+/Kaynak_Varliklar/Ekip/Beden/

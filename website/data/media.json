@@ -831,6 +831,33 @@
    "alt": "Workshop wall with a safety poster, a rocket drawing, a calendar and a hand print"
   },
   {
+   "id": "window-seat",
+   "category": "Orbital station",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "The window seat. The frame comes from a picture the developer made with an image generator. The view outside is live.",
+   "alt": "Dark window frame with bolts and handrails, blue Earth with white clouds behind it"
+  },
+  {
+   "id": "window-aurora",
+   "category": "Orbital station",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "The same window over the night side during a magnetic storm.",
+   "alt": "Green and red curtains of light seen through a dark station window"
+  },
+  {
+   "id": "air-burst",
+   "category": "Launch",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "An asteroid breaks apart 19 kilometres up. The sound will arrive more than a minute later.",
+   "alt": "White ball of light with a long pale trail in a dusk sky with clouds"
+  },
+  {
    "id": "aurora-orbit",
    "category": "Orbital station",
    "kind": "In-game capture (editor build)",

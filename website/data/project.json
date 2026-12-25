@@ -1,17 +1,17 @@
 {
   "name": "AETHER9",
   "tagline": "Space is not your destination. It's your responsibility.",
-  "summary": "An alternate-history lunar simulation inspired by the engineering ambition of the Apollo era.",
+  "summary": "An alternate-history space simulation inspired by the engineering ambition of the Apollo era.",
   "description": "AETHER9 puts you at the controls of a lunar lander in an alternate 1969, with a crew that depends on you. What you need to know is on the panel in front of you: needles, lamps, green phosphor and a radio. Leave lunar orbit, brake, handle a program alarm, settle on the surface, then ride a burning capsule home.",
   "engine": "Unreal Engine 5.8",
   "platforms": "Windows PC (in development). Xbox Series X|S is a target, not yet tested on hardware.",
   "developer": "FenerHotspur — independent, one-person studio in Copenhagen",
   "status": {
     "phase": "In development",
-    "label": "From one landing to a lunar base",
-    "detail": "The internal development build covers the journey from the launch pad to recovery at sea, a lunar base, a station in Earth orbit and a first mission control. An automatic test pilot has flown every part. No person and no real controller has flown it from start to end, and no public build has been released.",
-    "latest_build": "Demo_v20",
-    "latest_build_date": "2026-12-23",
+    "label": "From the launch pad to the first steps on Mars",
+    "detail": "The internal development build covers the walk to the rocket, the journey to the Moon and home, a lunar base with people in it, a station in Earth orbit, the ship for Mars and a powered landing there. An automatic test pilot and scripted checks have run its parts. No person and no real controller has flown it from start to end, and no public build has been released.",
+    "latest_build": "Demo_v34",
+    "latest_build_date": "2026-12-24",
     "latest_build_kind": "Internal Windows development build"
   },
   "repository": "https://github.com/FenerHotspur/aether9",
@@ -40,8 +40,8 @@
     {
       "year": "2029",
       "name": "Odyssey-1",
-      "text": "Mars. The 1969 lander is meant to be found where you left it. Design only.",
-      "status": "Planned"
+      "text": "Mars. The ship, the landing, drones and a first settlement can be played as separate parts. The whole journey in one piece is still missing.",
+      "status": "In Progress"
     }
   ]
 }

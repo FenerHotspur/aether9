@@ -6,6 +6,17 @@ First-person lunar-lander cockpit game in Unreal Engine 5.8 (C++ + Blueprints/Ed
 
 **Official website:** https://fenerhotspur.github.io/aether9/ — source in [`website/`](website/README.md).
 
+## What is new (25 December 2026)
+
+| | |
+|---|---|
+| ![Aurora from orbit](website/assets/media/aurora-orbit-800.webp) | ![Blue sunset on Mars](website/assets/media/mars-blue-sunset-800.webp) |
+| Aurora from orbit | Blue sunset on Mars |
+| ![Workshop](website/assets/media/workshop-800.webp) | ![Asteroid air burst](website/assets/media/air-burst-800.webp) |
+| A workshop somebody lives in | An asteroid breaks up over the launch pad |
+
+Pictures are from the editor version of the game. What each one means, the science behind it and what is not finished: [development log](https://fenerhotspur.github.io/aether9/).
+
 ## Quick start
 1. Install Unreal Engine 5.8 (Epic Games Launcher) and Visual Studio 2022 with "Game development with C++".
 2. Right-click Aether9.uproject → Generate Visual Studio project files, or run Derle.bat / Kolay_Derle.bat (edit the engine path inside if UE is not in the default location).

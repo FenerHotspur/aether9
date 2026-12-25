@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "source": "AETHER9_MASTER_COMPLETION_REGISTER.md, AETHER9_BLOCKERS.md, Documentation/Steam_Release_Roadmap.md",
   "statuses": {
     "Planned": "Designed or intended; no working code yet.",
@@ -150,9 +150,85 @@
           "note": ""
         },
         {
-          "task": "Mars program",
+          "task": "Lunar industry: survey, laboratory, four processes, workshop",
+          "status": "Implemented",
+          "note": "Seen working in the editor."
+        },
+        {
+          "task": "Crew living in the first house",
+          "status": "Implemented",
+          "note": "Shifts, meals, sleep, airlock. Faces are still simple."
+        },
+        {
+          "task": "Cave 'The Hollow Sea'",
+          "status": "Implemented",
+          "note": "Seen in the editor. Not in a packaged build yet."
+        }
+      ]
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "status": "In Progress",
+      "summary": "A ship built in lunar orbit, a landing on engines and a base that works by itself.",
+      "items": [
+        {
+          "task": "ITV-01 assembled in lunar orbit from eight pieces",
+          "status": "Implemented",
+          "note": "Seen in the editor."
+        },
+        {
+          "task": "Powered landing with three levels of help",
+          "status": "Implemented",
+          "note": "The scene was measured in Demo_v34."
+        },
+        {
+          "task": "Helicopter, dust fronts, blue sunset and frost",
+          "status": "Implemented",
+          "note": "Sunset and frost are newer than Demo_v34."
+        },
+        {
+          "task": "Autonomous settlement",
+          "status": "Implemented",
+          "note": "Seven scenarios run as a self-test."
+        },
+        {
+          "task": "Way up with a separate vehicle",
+          "status": "In Progress",
+          "note": "Rules and model exist. The flight does not."
+        },
+        {
+          "task": "One journey from Earth to Mars and back",
           "status": "Planned",
-          "note": "A foundation document only."
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "deep-missions",
+      "name": "New Missions",
+      "status": "In Progress",
+      "summary": "Five missions whose arithmetic is done before the game.",
+      "items": [
+        {
+          "task": "Planetary defense, four missions",
+          "status": "In Progress",
+          "note": "Rules checked against DART and Chelyabinsk. The air burst is visible in the editor. Not playable."
+        },
+        {
+          "task": "SHADOWLINE-14, a rescue in eternal darkness",
+          "status": "In Progress",
+          "note": "Rules tested. Not playable."
+        },
+        {
+          "task": "CASCADE-09, 37 minutes to move a station",
+          "status": "In Progress",
+          "note": "Rules tested. Not playable."
+        },
+        {
+          "task": "HELIOS-9, the solar probe",
+          "status": "In Progress",
+          "note": "Rules tested. Not playable."
         }
       ]
     },
@@ -235,8 +311,8 @@
       "items": [
         {
           "task": "47 FPS or more on the RX 560X, under 450 MB game VRAM",
-          "status": "Verified",
-          "note": "Demo_v16: descent 52.1, orbit 56.4, re-entry from the cabin 54.0, outside views above 90 FPS. 235 to 264 MB."
+          "status": "In Progress",
+          "note": "Demo_v34: averages from 56.3 (descent) to 86.6. Memory 318 to 425 MB, but the station needs 546 MB."
         },
         {
           "task": "Self-test inside the packaged game",

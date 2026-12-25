@@ -3,6 +3,37 @@
   "source": "AETHER9_CHANGELOG.md, CHANGELOG.md, DURUM.md and the Git history of FenerHotspur/aether9",
   "entries": [
     {
+      "build": "Demo_v34",
+      "date": "2026-12-24",
+      "commit": "0e178fa",
+      "added": [
+        "Lunar industry, career papers, health and radiation, crew center with 24 candidates",
+        "ITV-01, the ship for Mars, with a living crew and side rooms",
+        "Powered landing on Mars, drones, dust fronts and a first settlement",
+        "Workshop and greenhouse with working machines",
+        "Codex with 70 pages, a library of 19 public domain books, 39 technologies",
+        "English, Danish and Turkish text"
+      ],
+      "changed": [
+        "Faults come from causes, not from chance",
+        "Lunar gravity is the same in every difficulty",
+        "Real satellite Earth in orbit",
+        "Field tablet in place of words on the screen"
+      ],
+      "fixed": [
+        "Crew bodies had lumps and steps in their clothes",
+        "Crew bodies and cockpit light were missing in two packages"
+      ],
+      "performance": [
+        "Radeon RX 560X, 1080p, 30 seconds each, window without focus: orbit 72.6, descent 56.3, surface 62.7, base 69.6, Mars 73.7, inside the station 86.6 frames per second on average"
+      ],
+      "known": [
+        "The station uses 546 MB of graphics memory, over the limit of 450 MB",
+        "Lowest single moment in the descent: 38.1 frames per second",
+        "No person and no real controller has tested this build"
+      ]
+    },
+    {
       "build": "Demo_v20",
       "date": "2026-12-23",
       "commit": "ce30bb0",

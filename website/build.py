@@ -260,7 +260,7 @@ def page_home(p, roadmap, updates, media):
     up = ""
     latest = updates[0]
     st = p["status"]
-    shots = "".join(fig(M[i], up) for i in ("moon-window", "panel-labels", "er-mains", "window-scale"))
+    shots = "".join(fig(M[i], up) for i in ("workshop", "mars-landing", "moon-cave", "crew-table"))
     eras = "".join(f'<li class="era"><span class="era-year">{e(x["year"])}</span><b>{e(x["name"])}</b><p>{e(x["text"])}</p>{pill(x["status"])}</li>' for x in p["eras"])
     phases = "".join(f'<li><a href="roadmap/#{ph["id"]}"><span>{e(ph["name"])}</span>{pill(ph["status"])}</a></li>' for ph in roadmap["phases"])
     lm = M.get(latest["media"][0]) if latest["media"] else None
@@ -285,7 +285,7 @@ def page_home(p, roadmap, updates, media):
       <div><dt>Phase</dt><dd>{e(st['phase'])}</dd></div>
       <div><dt>Milestone</dt><dd>{e(st['label'])}</dd></div>
       <div><dt>Latest build</dt><dd>{e(st['latest_build'])} <small>{e(st['latest_build_kind'])}</small></dd></div>
-      <div><dt>Measured</dt><dd>54.0 FPS re-entry · 52.1 FPS descent <small>RX 560X 4 GB, 1080p</small></dd></div>
+      <div><dt>Measured</dt><dd>56.3 FPS descent · 73.7 FPS Mars <small>RX 560X 4 GB, 1080p, average</small></dd></div>
     </dl>
     <p class="term-foot">{e(st['detail'])}</p>
   </div>
@@ -308,14 +308,14 @@ def page_home(p, roadmap, updates, media):
 </section>
 
 <section class="wrap" aria-labelledby="exp-title">
-  <div class="sec-head"><div><p class="kicker">New in this build</p><h2 id="exp-title">Through a curved visor</h2></div><a class="link" href="experience/">The Experience →</a></div>
+  <div class="sec-head"><div><p class="kicker">The experience</p><h2 id="exp-title">Through a curved visor</h2></div><a class="link" href="experience/">The Experience →</a></div>
   <div class="grid-4 exp-home">{"".join(fig(M[i], up) for i in ("helmet-worn", "helmet-shelf", "dust-landing", "canyon"))}</div>
 </section>
 
 <section class="er-band" aria-labelledby="erb-title">
   {picture(M["er-plasma-window"], up, cls="er-band-img", sizes="100vw")}
-  <div class="wrap er-band-in"><p class="kicker">New mission · Earth Return</p><h2 id="erb-title">Eleven kilometres per second. Heat shield first.</h2>
-  <p>Separate, turn, burn, and wait for the parachutes. The new mission flies the whole way from 20,000 km out to a helicopter over the sea.</p>
+  <div class="wrap er-band-in"><p class="kicker">Mission · Earth Return</p><h2 id="erb-title">Eleven kilometres per second. Heat shield first.</h2>
+  <p>Separate, turn, burn, and wait for the parachutes. The mission flies the whole way from 20,000 km out to a helicopter over the sea.</p>
   <div class="actions"><a class="btn btn-primary" href="earth-return/">Follow the mission</a><a class="btn" href="manual/#earth-return">Flight manual</a></div></div>
 </section>
 
