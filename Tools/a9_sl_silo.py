@@ -19,8 +19,8 @@ for i in range(32): y=i*64;kal[y:y+64]+=rg.uniform(-.5,.5);kal[y:y+2]-=2.2
 dz=np.minimum(np.abs((yy%683)-0),683-np.abs(yy%683));kal-=3.5*np.exp(-(dz/3.)**2);dm=np.zeros((N,N),'f')
 for i in range(8):
     for j in range(6): cv2.circle(dm,(int(128+i*256),int(114+j*341)),9,1.,-1)
-dm=cv2.GaussianBlur(dm,(0,0),1.5);tane=.55*don(1.)+.6*don(3.5);gz=np.clip(don(2.2)-2.35,0,1);yi=don(26,90);kir=don(60);ak=np.clip(don(9,170)-1.5,0,2);pas=np.clip(don(5,120)-2.1,0,2);oy=kal+.5*tane-5*gz-4*dm+.7*don(14)
-b=np.float32((138,143,146))[None,None]*(1+.055*tane+.045*yi+.10*kir*.7+.03*kal-.45*gz-.35*dm)[...,None]
+dm=cv2.GaussianBlur(dm,(0,0),1.5);tane=.55*don(1.)+.6*don(3.5);gz=np.clip(don(2.2)-2.35,0,1);yi=don(26,90);kir=don(60);ak=np.clip(don(5,150)-1.9,0,2);pas=np.clip(don(3,110)-2.5,0,2);oy=kal+.5*tane-5*gz-4*dm+.7*don(14)
+b=np.float32((138,143,146))[None,None]*(1+.055*tane+0.022*yi+.035*kir+.045*kal-.45*gz-.35*dm)[...,None]
 b=b*(1-np.clip(ak*.42,0,.55))[...,None]+np.float32((186,192,196))*np.clip(ak*.42,0,.55)[...,None];b=b*(1-np.clip(pas*.4,0,.6))[...,None]+np.float32((52,78,112))*np.clip(pas*.4,0,.6)[...,None]
 def kaydet(ad,c,h,puruz,g=1.6):
     dx=(np.roll(h,-1,1)-np.roll(h,1,1))*g*.5;dy=(np.roll(h,-1,0)-np.roll(h,1,0))*g*.5;n=np.dstack([-dx,dy,np.full_like(dx,6.)]);n/=np.linalg.norm(n,axis=2,keepdims=True)
@@ -32,8 +32,8 @@ for _ in range(13):
     for _ in range(90): a+=rg.normal(0,.22);p=p+np.array((math.cos(a),math.sin(a)))*14;P.append(p.copy())
     for ox in(-N,0,N):
         for oy_ in(-N,0,N): cv2.polylines(cat,[np.int32(np.array(P)+(ox,oy_))],False,1.,2 if _%3 else 3,cv2.LINE_AA)
-cat=cv2.GaussianBlur(cat,(0,0),.8);yag=np.clip(don(38)-1.15,0,1.2);dam=np.clip(don(7)-2.5,0,1);is_=don(90);su=np.clip((don(75)+.25*don(12)-1.05)*2.6,0,1);hz=.35*tane+.5*don(9)-7*cat
-z=np.float32((112,119,123))[None,None]*(1+.06*tane+.06*don(16)+.12*is_*.7-.55*cat)[...,None];z*=(1-.55*np.clip(yag,0,1)-.4*dam)[...,None];z*=(1-.42*su)[...,None]
+cat=cv2.GaussianBlur(cat,(0,0),.8);yag=np.clip(don(30)-1.75,0,1.0);dam=np.clip(don(7)-2.5,0,1);is_=don(90);su=np.clip((don(75)+.25*don(12)-1.55)*2.6,0,1);hz=.35*tane+.5*don(9)-7*cat
+z=np.float32((112,119,123))[None,None]*(1+.06*tane+.06*don(16)+.05*is_-.55*cat)[...,None];z*=(1-.55*np.clip(yag,0,1)-.4*dam)[...,None];z*=(1-.42*su)[...,None]
 kaydet('Zemin',z,hz*(1-su),np.clip(.62+.06*tane-.12*np.clip(yag,0,1),0,1)*(1-su)+.06*su)
 # ------------------------------------------------ demir ve eşya atlası
 def celik(c,h,w,pk=.35): t=rnk(c,h,w,.05,1);p=np.clip((cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype('f'),(0,0),3)*7+gur(h,w,14,9)[...,0]-1.6+pk),0,1)[...,None];return t*(1-p*.8)+rnk((92,54,34),h,w,.12,2)*p*.8
@@ -216,4 +216,9 @@ def iskele(x,y,z,h):                                                      # ara�
     [bo((x+a,y+b,z),(x+a,y+b,z+h+1.0),.024,'krom',6) for a in(-.6,.6) for b in(-.5,.5)];ku((x,y,z+h),(1.3,1.1,.05),'izgara');[bo((x-.6,y+b,z+k),(x+.6,y+b,z+k),.018,'krom',5) for b in(-.5,.5) for k in(.4,h*.5,h+.5,h+1.0)];[bo((x+a,y-.5,z+k),(x+a,y+.5,z+k),.018,'krom',5) for a in(-.6,.6) for k in np.arange(.3,h+.2,.32)]
 iskele(cx-3.6,1.1,TZ,1.5);iskele(cx+3.4,6.9,TZ,2.1);iskele(cx+1.6,-1.1,TZ,1.3)
 [ku((x,y,z),(1.2,1.2,1.0),'ahsap') for x,y,z in((12.4,-13.2,.5),(13.7,-12.3,.5),(12.9,-12.9,1.5))]
+# ------------------------------------------------ tozlu örtüler: aracın üst yüzeyine düşen bez (Tools/a9_sl_ortu.py'nin yükseklik haritası)
+import json
+if os.path.exists(K+'ortu.json'):
+    for ad,(P,Fo) in json.load(open(K+'ortu.json')).items():
+        for f in Fo: v=[P[i] for i in f];q([p[:3] for p in v],[bol('muslin',(p[3]*.37)%1*.98,(p[4]*.37)%1*.98) if False else bol('muslin',abs((p[3]*.25)%2-1),abs((p[4]*.25)%2-1)) for p in v])
 print('LAMBA',LA,LF,'TABLA',TX0,TX1,TY,TZ);bit('SM_SL_Demir')
