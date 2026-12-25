@@ -23,8 +23,10 @@ def _():
     zem=S.split("dunya('M_ED_Zemin',r'''")[1].split("'''")[0];pas=S.split("pas='")[1].split("'\n")[0]
     H={k:v for k,v in globals().items()};exec(S.split("@adim('Dunya malzemeleri')")[0],H);G=H['G'];SLC=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR
     Mat_,GUR_,HAVA_=H['Mat'],H['GUR'],H['HAVA']
-    def dunya2(ad,kod,dk,metal,puruz,dk2=None,two=False):                     # a9_ex_kur.dunya ile aynı; ek olarak doku girişi
-        m=Mat_(ad,'Materials',two_sided=two);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');uv=m.n('TextureCoordinate')
+    def dunya2(ad,kod,dk,metal,puruz,dk2=None,two=False,nor=None):                     # a9_ex_kur.dunya ile aynı; ek olarak doku girişi
+        m=Mat_(ad,'Materials',two_sided=two,tangent_space_normal=nor is None);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');uv=m.n('TextureCoordinate')
+        if nor:                                                              # nor=(doku, cm, güç): yakında gerçek kabartma, uzakta söner
+            nn=m.h(EK.replace('uv','uk')+'float2 t=(W.SampleGrad(View.MaterialTextureBilinearWrapedSampler,uk/%s,gx/%s,gy/%s).rg*2.-1.)*%s*(1.-smoothstep(600.,4000.,length(wp-cam)));t.y=-t.y;float3 d=_x?float3(0.,t.x,t.y):_y?float3(t.x,0.,t.y):float3(t.x,t.y,0.);return normalize(normalize(nw)+d);'%(nor[1],nor[1],nor[1],nor[2]),lp=lp,nw=nw,wp=wp,cam=cam,W=m.n('TextureObject',texture=nor[0],sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR));m.cik(nn,'MP_NORMAL');nw=nn
         k=m.h(GUR_+kod,lp=lp,nw=nw,uv=uv,wp=wp,cam=cam,Y=m.n('TextureObject',texture=dk,sampler_type=SLC),Y2=m.n('TextureObject',texture=dk2 or dk,sampler_type=SLC))
         m.cik(m.h(HAVA_+'return c*T;',c=k,wp=wp,cam=cam,nw=nw),'MP_BASE_COLOR');m.cik(m.n('Constant',r=metal),'MP_METALLIC');m.cik(m.h(GUR_+'return '+puruz+';',M1,lp=lp),'MP_ROUGHNESS')
         m.cik(m.h(H['ISK']+HAVA_+H['SAF'](acik=1)+'float3 e=((c*am+isl)*T+pus*(1.-T)*.92)*Nit.x; return e;',c=k,wp=wp,cam=cam,nw=nw,mp=H['ISM']),'MP_EMISSIVE_COLOR');m.bit()
