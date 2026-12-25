@@ -158,6 +158,12 @@ void AA9ExpeditionController::BuildTrail()
 	const TCHAR* const Loops[] = { TEXT("Cam"), TEXT("Palm"), TEXT("Bocek"), TEXT("Gol") };
 	for (const TCHAR* N : Loops) { TrailLoop.Add(AddLoop(*(FString(TrailSnd) + N))); }
 	for (int32 i = 0; i < 5; ++i) { UStaticMeshComponent* C = AddMesh(FString::Printf(TEXT("%sSincap%d"), TrailWood, i), Tunnel, FTransform::Identity, false); C->SetVisibility(false); TrailSigns.Add(C); Squirrel[i] = C; }
+	for (int32 i = 0; i < UE_ARRAY_COUNT(TrailPuff); ++i)
+	{
+		UStaticMeshComponent* C = AddMesh(FString(TrailWood) + TEXT("Duman"), Tunnel, FTransform::Identity, false);
+		if (C) { C->SetVisibility(false); C->SetBoundsScale(400.f); C->SetCastShadow(false); }
+		TrailSigns.Add(C); TrailDust.Add(C); TrailPuff[i] = FTrailPuff();
+	}
 	SquirrelAt = 70.0; SquirrelDo = 0;
 	TrailTile = -1000;
 	TrailBird = 3.f;
@@ -170,6 +176,7 @@ void AA9ExpeditionController::ClearTrail()
 	Trail.Reset();
 	for (UStaticMeshComponent* C : TrailSigns) { if (C) { C->DestroyComponent(); } }
 	TrailSigns.Reset();
+	TrailDust.Reset();
 	for (TObjectPtr<UStaticMeshComponent>& C : Squirrel) { C = nullptr; }
 	for (UAudioComponent* L : TrailLoop) { if (L) { L->Stop(); L->DestroyComponent(); } }
 	TrailLoop.Reset();
@@ -268,6 +275,7 @@ void AA9ExpeditionController::TickTrail(float Dt)
 	const float Vol[] = { 0.34f * Gust * Pine, 0.22f * Gust * Gust * (0.4f + 0.6f * FMath::Clamp(0.5f + FMath::PerlinNoise1D(static_cast<float>(S) * 0.013f), 0.f, 1.f)), 0.15f * Pine * (1.f - 0.5f * FMath::Min(V / 6.f, 1.f)), 0.5f * Lake };
 	for (int32 i = 0; i < TrailLoop.Num() && i < 4; ++i) { if (TrailLoop[i]) { TrailLoop[i]->SetVolumeMultiplier(FMath::Max(Vol[i], 0.001f)); } }
 	TickSquirrel(Dt, S, FVector2D(Me.X, Me.Y));
+	TickTrailDust(Dt, S);
 	// Kuşlar: ağaçların içinden, bir yönden. Hızlı geçerken susar, durunca geri başlar.
 	TrailBird -= Dt * (V > 5.5f ? 0.45f : 1.f);
 	if (TrailBird <= 0.f && S < TrailOpen + 40.0)
@@ -288,6 +296,43 @@ void AA9ExpeditionController::TickTrail(float Dt)
 		{
 			UGameplayStatics::PlaySoundAtLocation(this, B, Tunnel->GetComponentTransform().TransformPosition(T.GetTranslation()), FMath::FRandRange(0.35f, 0.75f), FMath::FRandRange(0.94f, 1.06f), 0.f, TrailFar);
 		}
+	}
+}
+
+/** Kum yolda iki teker toz kaldırır: hızla artar, frende öne geçer, rüzgârla yana gider. Asfaltta toz yoktur. */
+void AA9ExpeditionController::TickTrailDust(float Dt, double S)
+{
+	const double V = bBike ? BikeNow.V : 0.0;
+	const FVector Fwd(FMath::Cos(BikeNow.Yaw), FMath::Sin(BikeNow.Yaw), 0.0);
+	TrailPuffWait -= Dt;
+	if (bBike && S > TrailPaved + 2.0 && V > 1.4 && TrailPuffWait <= 0.f)
+	{
+		TrailPuffWait = FMath::Clamp(0.42f / static_cast<float>(V), 0.05f, 0.22f);
+		FTrailPuff& P = TrailPuff[TrailPuffNext];
+		const bool bFront = TrailPuffNext % 3 == 0;
+		TrailPuffNext = (TrailPuffNext + 1) % UE_ARRAY_COUNT(TrailPuff);
+		P.At = FVector(BikeNow.X, BikeNow.Y, 0.0) + Fwd * (bFront ? 0.62 : -0.50) + FVector(-Fwd.Y, Fwd.X, 0.0) * FMath::FRandRange(-0.10, 0.10);
+		P.At.Z = A9Base::TrailUp(P.At.X, P.At.Y) + 0.06;
+		P.V = Fwd * (V * 0.22) + FVector(0.25, 0.45, 0.0) + FVector(0.0, 0.0, FMath::FRandRange(0.18, 0.42));
+		P.Age = 0.f;
+		P.Life = FMath::FRandRange(1.1f, 2.0f);
+		P.Thick = FMath::Clamp(static_cast<float>(V - 1.0) / 6.f, 0.08f, 0.75f) * (bFront ? 0.6f : 1.f);
+	}
+	for (int32 i = 0; i < TrailDust.Num() && i < UE_ARRAY_COUNT(TrailPuff); ++i)
+	{
+		FTrailPuff& P = TrailPuff[i];
+		UStaticMeshComponent* C = TrailDust[i];
+		if (!C) { continue; }
+		const bool bOn = P.Age < 1.f;
+		C->SetVisibility(bOn);
+		if (!bOn) { continue; }
+		P.Age += Dt / P.Life;
+		P.V *= FMath::Exp(-1.6 * Dt);
+		P.At += P.V * Dt;
+		C->SetRelativeLocation(TrailUe(P.At));
+		C->SetCustomPrimitiveDataFloat(0, FMath::Min(P.Age, 1.f));
+		C->SetCustomPrimitiveDataFloat(1, 0.07f * (i + 1));
+		C->SetCustomPrimitiveDataFloat(2, P.Thick);
 	}
 }
 
