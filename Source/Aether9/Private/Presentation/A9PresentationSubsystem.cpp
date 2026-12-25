@@ -2,6 +2,7 @@
 
 #include "Presentation/A9PresentationSubsystem.h"
 
+#include "Historic/A9SoyuzCabin.h"
 #include "Audio/A9WorldMusic.h"
 #include "Blueprint/UserWidget.h"
 #include "Cinematics/A9CinematicDirector.h"
@@ -163,7 +164,7 @@ void UA9PresentationSubsystem::Watch()
 	const AA9ExpeditionController* X = AA9ExpeditionController::Find(W);
 	const FA9BaseRecord& B = A9LunarMemory::Get().Base;
 	const FA9MissionSpec* Spec = Program ? Program->GetActive() : nullptr;
-	const bool bOpen = IsOpen();
+	const bool bOpen = IsOpen() && !AA9SoyuzCabin::Find(GetWorld());      // tarihi uçuşun kendi sayfaları vardır; seferin kapağı üstüne gelmez
 
 	FSeen N;
 	N.bValid = true;

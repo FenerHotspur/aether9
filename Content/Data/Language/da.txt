@@ -2275,7 +2275,7 @@ UPDATED	opdateret
 HOW TO UNLOCK THIS PAGE	sådan låser du siden op
 OPEN PAGE	åbn siden
 This page will grow as you learn more.	Siden vokser, når du lærer mere.
-SOURCES	KILDER
+SOURCES	kilder
 SEE ALSO	se også
 Drawn to the same scale	Tegnet i samme målestok
 This campaign so far	Kampagnen indtil nu
@@ -3202,7 +3202,7 @@ Qualifications	Kvalifikationer
 Film Archive	Filmarkiv
 Letters From Home	Breve hjemmefra
 Personnel File	Personalemappe
-HISTORICAL MISSIONS	HISTORISKE MISSIONER
+Historical Missions	Historiske missioner
 Career, 1957 to 1969	Karriere, 1957 til 1969
 Statistics	Statistik
 Lunar Log	Månelog
@@ -4517,6 +4517,7 @@ Drop test. The capsule is empty. The small parachute slows it down	Kasteprøve. 
 The small parachute is out. It must pull the big one free	Den lille faldskærm er ude. Den skal trække den store fri
 The ship comes apart in a moment	Om lidt skilles skibet ad
 A field near Orsk. Vladimir Komarov is home	En mark nær Orsk. Vladimir Komarov er hjemme
+The valve was closed too late. Nobody was inside. Try again and turn it at once, or change the plan.	Ventilen blev lukket for sent. Der var ingen i kabinen. Prøv igen, og drej den med det samme, eller lav planen om.
 Research	Forskning
 Everything is already in use	Alt er allerede i brug
 An older campaign	En ældre karriere

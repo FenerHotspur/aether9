@@ -10,7 +10,6 @@ After 23 days in space the cabin lost its air when the modules separated, 168 km
 The separation charges fired all at once. The shock opened a pressure valve that should open only near the ground, and nobody could reach it.|Sprængladningerne gik af på samme tid. Stødet åbnede en trykventil, som først skulle åbne nær jorden, og ingen kunne nå den.|Ayırma patlayıcıları hep birden ateşlendi. Sarsıntı, yalnız yere yakın açılması gereken bir basınç valfini açtı ve kimse ona ulaşamadı.
 This is alternate history. You know what the investigators learned later. Change the ship before the flight and bring all three men home.|Dette er alternativ historie. Du ved, hvad efterforskerne lærte senere. Lav skibet om før flyvningen, og få alle tre mænd hjem.|Bu alternatif tarihtir. Araştırmacıların sonradan öğrendiğini sen biliyorsun. Gemiyi uçuştan önce değiştir ve üç adamı da eve getir.
 First you test your plan in a chamber on the ground, with nobody in the cabin. The crew flies only with a plan that holds.|Først prøver du din plan i et kammer på jorden, uden nogen i kabinen. Besætningen flyver kun med en plan, der holder.|Önce planını yerdeki bir odada, kabinde kimse yokken denersin. Mürettebat ancak işe yarayan bir planla uçar.
-SOURCES|KILDER|KAYNAKLAR
 CHOOSE UP TO TWO CHANGES|VÆLG HØJST TO ÆNDRINGER|EN ÇOK İKİ DEĞİŞİKLİK SEÇ
 Hand valve within reach|Håndventil inden for rækkevidde|Elin yetiştiği bir valf
 A second valve in the same line. The crew closes it from the seat.|En ekstra ventil på samme rør. Besætningen lukker den fra sædet.|Aynı boruda ikinci bir valf. Mürettebat onu koltuktan kapatır.
@@ -69,8 +68,6 @@ The steppe near Dzhezkazgan. Everyone is breathing|Steppen ved Dzjezkazgan. Alle
 STATUS: PLAYABLE|STATUS: KAN SPILLES|DURUM: OYNANABİLİR
 FLY THIS MISSION|FLYV DENNE MISSION|BU GÖREVİ UÇ
 Alternate history. In this version the whole crew comes home.|Alternativ historie. I denne version kommer hele besætningen hjem.|Alternatif tarih. Burada bütün mürettebat eve döner.
-# Soyuz 1
-HISTORICAL MISSIONS|HISTORISKE MISSIONER|TARİHİ GÖREVLER
 23 to 24 April 1967|23. til 24. april 1967|23 - 24 Nisan 1967
 The main parachute stayed in its container and the capsule hit the ground. Vladimir Komarov died.|Hovedfaldskærmen blev siddende i sin beholder, og kapslen ramte jorden. Vladimir Komarov døde.|Ana paraşüt kabında kaldı ve kapsül yere çarptı. Vladimir Komarov öldü.
 The drogue could not pull the main parachute out of its container, and the reserve parachute could not fill.|Den lille faldskærm kunne ikke trække hovedfaldskærmen ud, og reserven kunne ikke folde sig ud.|Küçük paraşüt ana paraşütü kabından çekemedi, yedek paraşüt de hava dolamadı.
@@ -106,3 +103,4 @@ Drop test. The capsule is empty. The small parachute slows it down|Kasteprøve. 
 The small parachute is out. It must pull the big one free|Den lille faldskærm er ude. Den skal trække den store fri|Küçük paraşüt çıktı. Büyüğü çekip kurtarmalı
 The ship comes apart in a moment|Om lidt skilles skibet ad|Gemi birazdan ayrılacak
 A field near Orsk. Vladimir Komarov is home|En mark nær Orsk. Vladimir Komarov er hjemme|Orsk yakınında bir tarla. Vladimir Komarov evde
+The valve was closed too late. Nobody was inside. Try again and turn it at once, or change the plan.|Ventilen blev lukket for sent. Der var ingen i kabinen. Prøv igen, og drej den med det samme, eller lav planen om.|Valf geç kapandı. İçeride kimse yoktu. Yeniden dene ve hemen çevir ya da planı değiştir.

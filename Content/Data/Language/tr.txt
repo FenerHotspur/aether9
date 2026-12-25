@@ -2275,7 +2275,7 @@ UPDATED	güncellendi
 HOW TO UNLOCK THIS PAGE	bu sayfa nasıl açılır
 OPEN PAGE	sayfayı aç
 This page will grow as you learn more.	Öğrendikçe bu sayfa büyüyecek.
-SOURCES	KAYNAKLAR
+SOURCES	kaynaklar
 SEE ALSO	ayrıca bak
 Drawn to the same scale	Aynı ölçekte çizildi
 This campaign so far	Bu kampanya, şimdiye dek
@@ -3202,7 +3202,7 @@ Qualifications	Yeterlilikler
 Film Archive	Film arşivi
 Letters From Home	Evden mektuplar
 Personnel File	Personel dosyası
-HISTORICAL MISSIONS	TARİHİ GÖREVLER
+Historical Missions	Tarihî görevler
 Career, 1957 to 1969	Kariyer, 1957-1969
 Statistics	İstatistikler
 Lunar Log	Ay günlüğü
@@ -4517,6 +4517,7 @@ Drop test. The capsule is empty. The small parachute slows it down	Bırakma dene
 The small parachute is out. It must pull the big one free	Küçük paraşüt çıktı. Büyüğü çekip kurtarmalı
 The ship comes apart in a moment	Gemi birazdan ayrılacak
 A field near Orsk. Vladimir Komarov is home	Orsk yakınında bir tarla. Vladimir Komarov evde
+The valve was closed too late. Nobody was inside. Try again and turn it at once, or change the plan.	Valf geç kapandı. İçeride kimse yoktu. Yeniden dene ve hemen çevir ya da planı değiştir.
 Research	Araştırma
 Everything is already in use	Her şey zaten kullanımda
 An older campaign	Eski bir kariyer

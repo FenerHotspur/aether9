@@ -24,12 +24,12 @@ g.don((8,0,0),(-1,0,0),[(0,98),(5,90),(8,60),(9,0)],'KUMAS',48)
 # kaplama: dikişli yastık dilimleri
 X_=[14,46,78,110,140,164]
 for i,(xa,xb) in enumerate(zip(X_,X_[1:])):
-    n_=18 if i<3 else 14 if i<4 else 10
+    n_=20 if i<3 else 16 if i<4 else 12
     for j in range(n_):
-        a=2*pi*(j+.5)/n_;xm=(xa+xb)/2;p=duvar(xm,a,2.4)
-        if any((p-duvar(*q)).length<25 for q in PEN): continue
+        a=2*pi*(j+.5)/n_;xm=(xa+xb)/2;p=duvar(xm,a,1.0)
+        if any((p-duvar(*q)).length<27 for q in PEN): continue
         t=(duvar(xb,a)-duvar(xa,a)).normalized();w=V((0,math.cos(a),-math.sin(a)));n=t.cross(w).normalized();m=M((t,w,n)).transposed()
-        g.yastik(p,(xb-xa-.8,2*pi*yarici(xm)/n_-.8,5.0),'KEPLIN' if (i+j)%5 else 'KEPLIN2',m,3.2,2.6)
+        g.yastik(p,(xb-xa+1.0,2*pi*yarici(xm)/n_+1.0,4.2),'KEPLIN' if (i+j)%5 else 'KEPLIN2',m,3.2,5.2)
         [civata(g,p+t*s_*(xb-xa)*.0+w*q*(2*pi*yarici(xm)/n_)*.0-n*0,-n if n.dot(p*-1)<0 else n,.0001) for s_,q in()]
 for x in(46,110,164):                                   # taşıyıcı kuşaklar
     R=[duvar(x,2*pi*q/64,3.2) for q in range(65)]

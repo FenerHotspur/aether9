@@ -2,8 +2,10 @@
 # python3 Tools/a9_hareket_uret.py <npz klasörü>      npz: her kemiğin T duruşuna göre dünya dönüşü, 30 kare/sn. Kayıt ve .bin depoya konmaz (.gitignore).
 import numpy as np,sys,os,struct
 K=sys.argv[1];C=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/Content/Data/A9_Hareket.bin'
-# tür: 0 ayakta bekler, 1 oturur (eller kucakta / dizde), 2 masada, 3 konuşur
+# tür: 0 ayakta bekler, 1 oturur (eller kucakta / dizde), 2 masada, 3 konuşur, 5 oturarak konuşur
 P=[(0,'04_Open_Window',228,346),(0,'03_Open_Curtain_and_Window',372,456),(0,'08_Open_Door',140,195),(0,'11_Greet_Visitor_Door',212,292),(1,'12_Sit',312,438),(1,'16_Watch_TV_v2',285,436),(1,'14_Sit_Sofa',335,518),(2,'17_Walk_TakePlate_SetTable_Sit',660,926),(3,'11_Greet_Visitor_Door',170,420)]
+# Paket 03 "Talking and Interacting" ve 07 "Everyday Actions 2" (aynı sanatçı, aynı izin; sahibi indirdi, 26 Aralık): etrafa bakış, ayakta sohbet, oturarak sohbet (tür 5), daktilo
+P+=[(0,'01_Standing_Looking_Around',95,255),(0,'01_Standing_Looking_Around',905,1070),(3,'02_Standing_Conversation_01',65,280),(3,'03_Standing_Conversation_02',45,430),(3,'03_Standing_Conversation_02',460,745),(3,'03_Standing_Conversation_02',865,1290),(3,'03_Standing_Conversation_02',1290,1455),(5,'10_Sitting_Chair_Conversation_Gesturing',45,515),(5,'19_Seated_Conversation',45,520),(2,'17_Seated_Typing',45,445)]
 KM=[a+s for s in('_l','_r') for a in ['clavicle','upperarm','lowerarm','hand']+[f+k for f in('index','middle','ring','pinky') for k in('_metacarpal','_01','_02','_03')]+['thumb_01','thumb_02','thumb_03']]
 KM=['pelvis','spine_01','spine_02','spine_03','spine_04','spine_05','neck_01','neck_02','head']+KM+['thigh_l','calf_l','foot_l','ball_l','thigh_r','calf_r','foot_r','ball_r']
 def carp(a,b): w,x,y,z=np.moveaxis(a,-1,0);W,X,Y,Z=np.moveaxis(b,-1,0);return np.stack([w*W-x*X-y*Y-z*Z,w*X+x*W+y*Z-z*Y,w*Y-x*Z+y*W+z*X,w*Z+x*Y-y*X+z*W],-1)

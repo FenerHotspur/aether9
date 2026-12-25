@@ -4,6 +4,7 @@
 
 #include "Audio/A9AcousticsSubsystem.h"
 #include "Camera/CameraActor.h"
+#include "Core/Aether9CVars.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
@@ -372,7 +373,7 @@ void AA9SoyuzCabin::Work(float Dt)
 		const bool bEarly = !bOne && (Plan & FSoyuzAir::CloseBefore) && !bParted;
 		Tell(!bParted ? (bEarly && !Air.bShut ? TEXT("Close both valves before the ship comes apart") : bTrial ? TEXT("Test chamber. The cabin is empty. All twelve charges will fire at once") : bOne ? TEXT("The ship comes apart in a moment") : TEXT("The ship comes apart in a moment. Watch the big gauge"))
 			: Air.bLeak && Air.HandClosed < 1.0 && Since < 60.0 ? ((Plan & FSoyuzAir::HandValve) ? TEXT("Air is escaping. Close the red valve") : TEXT("Air is escaping. The bottle feeds the cabin"))
-			: bChute ? TEXT("The parachute is open. Under four kilometres the outside air comes in, as planned") : Since > 200.0 && !bTrial ? TEXT("Fire outside. The pressure holds") : TEXT("The pressure holds"));
+			: bChute && !bOne ? TEXT("The parachute is open. Under four kilometres the outside air comes in, as planned") : Since > 200.0 && !bTrial ? TEXT("Fire outside. The pressure holds") : TEXT("The pressure holds"));
 		if (Air.bDone)
 		{
 			if (bTrial) { Go(EA9SoyuzStage::Report); }
@@ -601,7 +602,7 @@ int32 UA9HistoricPage::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 		Say(bGood ? TEXT("THE PLAN HOLDS") : TEXT("THE PLAN DOES NOT HOLD"), EFace::Medium, 16.0, X0, Y, 900.0, Amber); Y += 16.0 * K;
 		if (S->bOne) { Say(FString::Printf(TEXT("The empty capsule reached the ground at %.0f metres per second. The limit is %.0f."), S->Chute.V, A9Historic::FSoyuzChute::SafeMS), EFace::Regular, 24.0, X0, Y, 1300.0, Ivory); Y += 18.0 * K; }
 		else { Say(FString::Printf(TEXT("Lowest pressure in the empty cabin: %.0f mm. The limit is %.0f mm."), S->Air.Lowest * 7.5006, A9Historic::FSoyuzAir::SafeKPa * 7.5006), EFace::Regular, 24.0, X0, Y, 1300.0, Ivory); Y += 18.0 * K; }
-		Say(bGood ? TEXT("The crew can fly with this ship.") : TEXT("Nobody was inside. Go back and change the plan."), EFace::Regular, 21.0, X0, Y, 1300.0, Dim);
+		Say(bGood ? TEXT("The crew can fly with this ship.") : !S->bOne && (S->Plan & A9Historic::FSoyuzAir::HandValve) ? TEXT("The valve was closed too late. Nobody was inside. Try again and turn it at once, or change the plan.") : TEXT("Nobody was inside. Go back and change the plan."), EFace::Regular, 21.0, X0, Y, 1300.0, Dim);
 	}
 	else
 	{

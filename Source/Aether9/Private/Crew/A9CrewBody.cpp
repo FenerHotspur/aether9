@@ -212,7 +212,8 @@ void AA9CrewBody::TickTake(float Dt, bool bTalking)
 	const float Sw = Now.Gait > 0.3f ? 0.f : FMath::Max(FMath::Abs(Now.Swing[0]), FMath::Abs(Now.Swing[1]));
 	Walking = FMath::FInterpTo(Walking, Sw > 0.05f ? 1.f : 0.f, Dt, Sw > 0.05f ? 5.f : 2.2f);
 	TakeW = FMath::FInterpTo(TakeW, FMath::Max(Now.Stand * (1.f - Walking), Now.Sit), Dt, 3.f);
-	const int32 Want = Now.Sit > 0.5f ? 1 : (bTalking && Now.Use[0] < 0.2f && Now.Use[1] < 0.2f ? 3 : 0);
+	const bool bFree = Now.Use[0] < 0.2f && Now.Use[1] < 0.2f;
+	const int32 Want = Now.Sit > 0.5f ? (bTalking && bFree && K.All.ContainsByPredicate([](const FTakes::FTake& X) { return X.Kind == 5; }) ? 5 : 1) : (bTalking && bFree ? 3 : 0);
 	TakeT += Dt; OldT += Dt;
 	TakeMix = FMath::Min(1.f, TakeMix + Dt / 0.9f);
 	const bool bEnd = Take < 0 || TakeT > K.All[Take].Frames / 30.f - 1.0f;

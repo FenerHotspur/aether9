@@ -1,0 +1,25 @@
+AETHER9 — NANO BANANA MACRO MATERIAL TEXTURES (1024x1024)
+
+[K01_cotton_twill_white.jpg] (1024x1024)
+Real macro photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, one uniform pattern filling the entire frame, seamless tiling on all four edges: white cotton twill fabric of a 1960s aerospace technician coverall, visible diagonal twill weave, washed many times, slightly softened fibers, faint grey handling marks and subtle creases. No people, no logos, no text, no buttons, no zippers, no modern sportswear fabric, no CGI gloss.
+
+[K02_cotton_twill_blue.jpg] (1024x1024)
+Real macro photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, one uniform pattern filling the entire frame, seamless tiling on all four edges: faded blue 1960s work-shirt cotton twill fabric, fine tight weave, slightly lighter faded tone along raised weave threads, authentic washed cotton grain. No people, no logos, no text, no buttons, no zippers, no modern sportswear fabric, no CGI gloss.
+
+[K03_khaki_drill.jpg] (1024x1024)
+Real macro photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, one uniform pattern filling the entire frame, seamless tiling on all four edges: khaki tan cotton drill fabric of a 1960s uniform, tight crisp diagonal twill weave, subtle matte surface wear and slight natural fiber variation. No people, no logos, no text, no buttons, no zippers, no modern sportswear fabric, no CGI gloss.
+
+[K04_grey_wool_suit.jpg] (1024x1024)
+Real macro photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, one uniform pattern filling the entire frame, seamless tiling on all four edges: dark charcoal grey 1960s wool worsted suit fabric, very fine tight woven texture, subtle matte natural wool nap and faint tonal depth. No people, no logos, no text, no buttons, no zippers, no modern sportswear fabric, no CGI gloss.
+
+[K05_denim_worn.jpg] (1024x1024)
+Real macro photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, one uniform pattern filling the entire frame, seamless tiling on all four edges: worn dark indigo denim fabric of a road worker, heavy cotton diagonal weave, soft honest fading across raised threads, very light dry dust settled in grain. No people, no logos, no text, no buttons, no zippers, no modern sportswear fabric, no CGI gloss.
+
+[K06_leather_boot.jpg] (1024x1024)
+Real macro photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, one uniform pattern filling the entire frame, seamless tiling on all four edges: black full-grain work-boot leather, fine natural grain, realistic micro-creases, dull worn polish, light scuffs from honest use. No people, no logos, no text, no buttons, no zippers, no modern sportswear fabric, no CGI gloss.
+
+[K07_leather_glove.jpg] (1024x1024)
+Real macro photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, one uniform pattern filling the entire frame, seamless tiling on all four edges: tan utility work-glove leather, supple pebbled natural grain, fine worn creases darkened naturally from oil and honest handling. No people, no logos, no text, no buttons, no zippers, no modern sportswear fabric, no CGI gloss.
+
+[K08_suit_glove_rubber.jpg] (1024x1024)
+Real macro photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, one uniform pattern filling the entire frame, seamless tiling on all four edges: dark blue-grey molded silicone rubber of a 1969 spacesuit glove fingertip, matte low-sheen finish, uniform pattern of tiny subtle tactile grip surface dimples, faint handling wear. No people, no logos, no text, no buttons, no zippers, no modern sportswear fabric, no CGI gloss.
