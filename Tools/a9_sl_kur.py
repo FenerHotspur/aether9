@@ -30,7 +30,7 @@ def _():
     a=ornek(m,t,'1400.',lp,vn);b=ornek(m,t,'210.',lp,vn,kay='13.');d=ornek(m,t,'9000.',lp,vn,kay='90.')
     nn=normal(m,vn,a=(a,.34),b=(b,.30),e=(d,.40));m.cik(nn,'MP_NORMAL')
     # Kömür karası (yansıtma .05); dik kırık yüzlerde açık renk buz (tahmin). Güneş 3 birim uzakta: 14.400 lüks.
-    c=m.h('float g=.050*(.72+.28*a.a+.20*b.a+.22*d.a);float k=v.z*smoothstep(.35,.75,d.a+.25*a.a);return lerp(g*float3(1.05,1.,.94),float3(.22,.24,.26),saturate(k));',a=a,b=b,d=d,v=v)
+    c=m.h('float g=.050*(.72+.28*a.a+.20*b.a+.22*d.a);float k=v.z*smoothstep(.62,.95,d.a+.30*a.a);return lerp(g*float3(1.05,1.,.94),float3(.17,.19,.21),saturate(k));',a=a,b=b,d=d,v=v)
     m.cik(c,'MP_BASE_COLOR');m.sabit(1.,'MP_ROUGHNESS') if hasattr(m,'sabit') else m.cik(m.n('Constant',r=1.),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.1),'MP_SPECULAR')
     m.cik(m.h('float gs=v.x*v.x*saturate(1.+dot(n-normalize(vn),'+SU+')*1.5);return c*(gs*14400.+v.y*v.y*55.)*.3183;',c=c,v=v,n=nn,vn=vn),'MP_EMISSIVE_COLOR');m.bit()
     m=Mat('M_CK_Kaya','Materials');m.kullan('INSTANCED_STATIC_MESHES') if hasattr(m,'kullan') else m.m.set_editor_property('used_with_instanced_static_meshes',True)
@@ -45,7 +45,7 @@ float a=dot(d,normalize(float3(-.72,-.25,.65)));o+=step(cos(.00155),a)*float3(1.
     # Düzlemin alt kenarından açılan ince toz; saniyede birkaç metre hızla akar.
     m.cik(m.h('''struct Q{float h(float2 p){return frac(sin(dot(p,float2(12.9898,78.233)))*43758.5453);}float n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3.-2.*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1.),f.x),f.y);}};Q q;
 float y=saturate((uv.y-.5)*2.);if(uv.y<.5)return 0.;float x=(uv.x-.5)*2.;float w=.03+.42*y;float e=exp(-pow(x/w,2.)*2.2);float2 k=float2(x/w*3.,y*7.-t*.05);float n=q.n(k)*.6+q.n(k*2.3+7.)*.4;
-return float3(1.,.97,.92)*Guc*e*smoothstep(0.,.04,y)*pow(1.-y,1.8)*(.35+.9*n);''',uv=m.n('TextureCoordinate'),t=m.n('Time'),Guc=m.sp('Guc',55.)),'MP_EMISSIVE_COLOR');m.bit()
+return float3(1.,.97,.92)*Guc*e*smoothstep(0.,.04,y)*pow(1.-y,1.8)*(.35+.9*n);''',uv=m.n('TextureCoordinate'),t=m.n('Time'),Guc=m.sp('Guc',170.)),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Modeller')
 def _():
     R['mesh']=[]

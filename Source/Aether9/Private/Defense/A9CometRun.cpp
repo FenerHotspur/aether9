@@ -359,9 +359,9 @@ void AA9CometRun::Show()
 	Turned = FQuat::Slerp(Turned, FQuat::FindBetweenNormals(FVector::UpVector, Want), 0.06f);
 	Craft->SetWorldLocationAndRotation(O, Turned);
 	if (!Eye) { return; }
-	// Kamera aracın direğindedir: ayaklar ve gövdenin kenarı görünür.
+	// Kamera gövdenin yanındaki raydadır: baktığı yöne döner, altındaki ayakları görür.
 	const FQuat View = Turned * FRotator(LookPitch, LookYaw, 0.0).Quaternion();
-	Eye->SetActorLocationAndRotation(O + Turned.RotateVector(FVector(0.0, 0.0, 168.0)) + View.RotateVector(FVector(38.0, 0.0, 0.0)), View);
+	Eye->SetActorLocationAndRotation(O + Turned.RotateVector(FRotator(0.0, LookYaw, 0.0).RotateVector(FVector(82.0, 0.0, 0.0)) + FVector(0.0, 0.0, 74.0)), View);
 	Sky->SetWorldLocation(Eye->GetActorLocation());
 	for (UStaticMeshComponent* C : Jet)
 	{
