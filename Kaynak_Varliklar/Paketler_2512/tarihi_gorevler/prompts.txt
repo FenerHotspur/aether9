@@ -1,0 +1,61 @@
+AETHER9 — NANO BANANA GENERATED PHOTOREALISTIC ASSETS
+Total images: 18 (8 Textures, 5 Backdrops, 5 References)
+
+NOTE ON NATIVE OUTPUT RESOLUTION:
+- Square assets (T01-T08, R01-R05) generated natively at 1024x1024 px.
+- Wide panorama backdrops (M01-M05) generated natively at 1493x640 px (21:9 aspect ratio).
+- No destructive synthetic upscaling was applied; upscale cleanly in your UE5 pipeline if 2048/4096/8192 masters are needed.
+
+[TEXTURES/T01_soyuz_liner.jpg] (1024x1024)
+Real photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, seamless tiling on all four edges: quilted grey-green 1970 spacecraft cabin liner fabric, fine tight weave, light utilitarian stitching in diamond pattern, slightly faded from age and honest handling wear, matte surface. No people, no logos, no flags, no text, no numbers, no modern elements, no CGI gloss.
+
+[TEXTURES/T02_apollo_nylon_net.jpg] (1024x1024)
+Real photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, seamless tiling on all four edges: beige woven nylon storage netting stretched tightly over matte grey painted 1967 spacecraft aluminum panel, subtle scuffs and light dust wear around knots and metal edge. No people, no logos, no flags, no text, no numbers, no modern elements, no CGI gloss.
+
+[TEXTURES/T03_apollo_beta_cloth.jpg] (1024x1024)
+Real photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, seamless tiling on all four edges: off-white fireproof woven glass-fiber beta cloth fabric, matte finish, tight industrial plain weave, very soft natural creases and subtle handling wear. No people, no logos, no flags, no text, no numbers, no modern elements, no CGI gloss.
+
+[TEXTURES/T04_parachute_canopy.jpg] (1024x1024)
+Real photograph, flat straight-on material texture, evenly backlit softly with diffused natural light, zero hard shadows, zero perspective, seamless tiling on all four edges: 1967 orange and white striped parachute nylon canopy, visible ripstop grid weave, sewn flat reinforcement tapes and stitching seams, slight creasing and authentic woven fabric grain. No people, no logos, no flags, no text, no numbers, no modern elements, no CGI gloss.
+
+[TEXTURES/T05_shuttle_white_tiles.jpg] (1024x1024)
+Real photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, seamless tiling on all four edges: white silica spacecraft heat-protection tiles arranged in staggered grid, thin dark expansion gaps between tiles, tiny realistic micro-chips on edges, light heat and handling discoloration, matte ceramic texture. No people, no logos, no flags, no text, no numbers, no modern elements, no CGI gloss.
+
+[TEXTURES/T06_shuttle_black_tiles.jpg] (1024x1024)
+Real photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, seamless tiling on all four edges: matte black silica spacecraft thermal protection tiles in staggered grid, thin dark gaps, a few slightly darker replaced tiles showing subtle tonal variation, light wear and tiny surface flecks. No people, no logos, no flags, no text, no numbers, no modern elements, no CGI gloss.
+
+[TEXTURES/T07_carbon_panel.jpg] (1024x1024)
+Real photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, seamless tiling on all four edges: dark grey reinforced carbon-carbon spacecraft wing leading-edge panel surface, silicon carbide coating, fine micro-crazing network, subtle oxidation and light wear. No people, no logos, no flags, no text, no numbers, no modern elements, no CGI gloss.
+
+[TEXTURES/T08_booster_paint.jpg] (1024x1024)
+Real photograph, flat straight-on overhead material texture, evenly diffused natural light, zero shadows, zero perspective, seamless tiling on all four edges: white painted solid rocket booster steel casing, horizontal factory joint seam line, clean row of recessed metal pin heads along joint, faint realistic rust streaks and light dust weathering. No people, no logos, no flags, no text, no numbers, no modern elements, no CGI gloss.
+
+[BACKDROPS/M01_kazakh_steppe_dawn.jpg] (1493x640)
+Real photograph, wide 360-degree equirectangular panorama aesthetic, horizon perfectly level and exactly across the vertical center, seamless left-to-right edges: empty flat Kazakh steppe at sunrise in early summer, dry golden-green grass stretching to infinity, thin morning haze, soft warm low sunlight, pale dawn sky. No roads, no buildings, no people, no vehicles, no logos, no text, no CGI gloss.
+
+[BACKDROPS/M02_orsk_steppe_spring.jpg] (1493x640)
+Real photograph, wide 360-degree equirectangular panorama aesthetic, horizon perfectly level and exactly across the vertical center, seamless left-to-right edges: open flat farmland steppe in April spring, dark wet plowed soil, remnants of melting snow inside furrows, cool overcast morning sky, soft muted natural light. No buildings, no roads, no people, no vehicles, no logos, no text, no CGI gloss.
+
+[BACKDROPS/M03_florida_pad_1967.jpg] (1493x640)
+Real photograph, wide 360-degree equirectangular panorama aesthetic, horizon perfectly level and exactly across the vertical center, seamless left-to-right edges: elevated view looking out from the top of a 1967 steel launch tower on the Florida coast, flat coastal scrubland and palmetto bushes below, calm Atlantic ocean along one side, warm late afternoon sunlight, light haze. No people, no logos, no flags, no readable text, no modern buildings, no CGI gloss.
+
+[BACKDROPS/M04_florida_frozen_morning.jpg] (1493x640)
+Real photograph, wide 360-degree equirectangular panorama aesthetic, horizon perfectly level and exactly across the vertical center, seamless left-to-right edges: empty Florida coastal launch pad perimeter before sunrise in January, hard white frost across ground and dry grass, small icicles hanging from raw painted steel railings in the foreground edge, deep blue pre-dawn clear cold sky. No people, no logos, no flags, no text, no modern LED lights, no CGI gloss.
+
+[BACKDROPS/M05_shuttle_runway_morning.jpg] (1493x640)
+Real photograph, wide 360-degree equirectangular panorama aesthetic, horizon perfectly level and exactly across the vertical center, seamless left-to-right edges: long empty weathered concrete aerospace runway in Florida on a clear winter morning, low golden sunrise light, calm lagoon water and distant palm trees along the far horizon, pale crisp sky. No people, no logos, no flags, no readable text or numbers, no vehicles, no CGI gloss.
+
+[REFERENCES/R01_apollo_block1_hatch.jpg] (1024x1024)
+Real photograph style engineering reference sheet on a plain neutral flat grey background, sharp, evenly lit, zero shadows, two horizontal rows with no text labels: Top row shows three clean views of a 1967 conical spacecraft command module side hatch with separate inner and outer covers, mechanical latches, and rubber edge seals. Bottom row shows three clean views of a redesigned unified one-piece outward-opening hatch with a compact cylindrical gas counterbalance strut and lever handle. Honest machined metal wear, matte grey paint. No people, no logos, no text, no numbers, no CGI gloss.
+
+[REFERENCES/R02_apollo_block1_cabin.jpg] (1024x1024)
+Real photograph style engineering reference sheet on a plain neutral flat grey background, sharp, evenly lit, showing several angles of an empty 1967 conical spacecraft command module interior cabin: three contoured metallic crew couches, curved main analog instrument panel with toggle switches and round dials, thick braided wire bundles clamped along the floor, beige nylon storage netting along sidewalls, honest dust and scuff wear. No people, no crew, no logos, no readable text or numbers, no LED screens, no CGI gloss.
+
+[REFERENCES/R03_booster_joint_cutaway.jpg] (1024x1024)
+Real photograph style plain unlabelled engineering cutaway reference sheet on a neutral flat grey background, sharp, evenly lit, showing multiple cross-section angles of a solid rocket booster steel field joint: upper tang sliding into lower clevis, two black rubber O-rings seated in machined grooves, grey putty thermal barrier filler, heavy steel locking pins, honest machined steel grain and light lubricant residue. No text, no labels, no numbers, no arrows, no logos, no CGI gloss.
+
+[REFERENCES/R04_shuttle_flight_deck_1986.jpg] (1024x1024)
+Real photograph style engineering reference sheet on a plain neutral flat grey background, sharp, evenly lit, showing several angles of an empty 1986 space shuttle orbiter forward flight deck: banks of round analog gauges, three small recessed vintage green monochrome CRT monitor screens, hundreds of mechanical toggle switches with metal guards, two empty padded grey forward pilot seats, honest matte paint wear from gloved hands. No people, no logos, no flags, no readable text or numbers, no modern touchscreens or LEDs, no CGI gloss.
+
+[REFERENCES/R05_shuttle_wing_edge.jpg] (1024x1024)
+Real photograph style engineering reference sheet on a plain neutral flat grey background, sharp, evenly lit, showing several close-up angles of a space shuttle left wing leading edge under crisp orbital sunlight: curved dark grey reinforced carbon-carbon panels with fine crazing, one panel showing a realistic circular impact breach hole about 20 cm wide revealing matte black ceramic thermal tiles and insulation structure behind it. No people, no logos, no flags, no text, no numbers, no fire, no CGI gloss.

@@ -400,6 +400,7 @@ void AA9SoyuzCabin::Pose(float Dt)
 		D->SetScalarParameterValue(TEXT("Saat"), FMath::Fmod(Clock, 600.f));
 		D->SetScalarParameterValue(TEXT("Plazma"), Glow);
 		D->SetScalarParameterValue(TEXT("Gok"), Sky);
+		D->SetScalarParameterValue(TEXT("Yer"), H == 0.0 ? 1.f : 0.f);      // yerde: pencerede sabahın bozkırı
 		D->SetScalarParameterValue(TEXT("Gun"), bTrial ? 0.f : 1.f);
 		D->SetScalarParameterValue(TEXT("Is"), !bTrial && (Sky > 0.f || Glow > 0.4f) ? 0.55f : 0.f);      // pencere dönüşte islenir
 	}
