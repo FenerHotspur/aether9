@@ -694,12 +694,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	}
 	else if (Command == TEXT("kadro")) { if (A > 0.f) { StaffBell = A; } return StaffText(); }
 	else if (Command == TEXT("orman")) { if (A > 0.f) { PutOnTrail(A, B); } return TrailText(); }
-	else if (Command == TEXT("alet"))
-	{
-		// alet i: eline verir; alet -1: birakir; alet 10+i: yerine asar; alet 99: feneri ac/kapat
-		if (SiloTouch && Args.Num() > 1) { const int32 K = FCString::Atoi(*Args[1]); if (K == 99) { bTorchOn = !bTorchOn; } else if (K >= 10) { SiloTouch->Seat(K - 10, K - 10); } else if (K < 0) { SiloTouch->Release(FVector::ZeroVector, SiloEye); } else { SiloTouch->Hand(K, SiloEye); } }
-		return SiloToolsText();
-	}
+	else if (Command == TEXT("alet")) { return SiloToolsTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("salter")) { const bool bNear = NearSiloSwitch(); PullSiloSwitch(); return FString::Printf(TEXT("SALTER yakin %d guc %.2f"), bNear ? 1 : 0, SiloPower); }
 	else if (Command == TEXT("gol"))
 	{
