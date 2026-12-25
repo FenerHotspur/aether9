@@ -179,6 +179,9 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HomeShade;
 public:
 	void HomeTest(const TArray<FString>& Args);
+	/** Yaşam modülündeki donanım dolabı kurulu mu; sınama. */
+	bool HasLocker() const { return Pel.Num() > 0; }
+	void LockerTest(const TArray<FString>& Args);
 	static bool HomeCheck(FString& Out);
 private:
 	float CrewQuiet = 6.f;
@@ -354,6 +357,16 @@ private:
 	void BookKey(int32 Way);
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Shelf;
 	UPROPERTY(Transient) TObjectPtr<class UA9BookWidget> Reader;
+	// Donanım dolabı (A9BaseLocker.cpp)
+	void TickLocker(float Dt);
+	bool AtLocker(const FVector& P) const;
+	bool SpareHelmet() const;
+	FString LockerPrompt() const;
+	void UseLocker();
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Pel;      // gövde, giysi, kask, sağ ve sol kapı
+	FTransform PelAt;
+	float PelOpen = -1.f;
+	bool bPelOpen = false;
 	// Bilim birimleri (A9BaseLab.cpp)
 	void TickLab(float Dt);
 	int32 LabNear(const FVector& P) const;

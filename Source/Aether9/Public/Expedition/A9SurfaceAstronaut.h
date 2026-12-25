@@ -52,6 +52,9 @@ public:
 	bool IsActive() const { return bActive; }
 	/** Dışarıdan hava (doktorun yedek şişesi). %80 üstünde vermez. true = verildi. */
 	bool GiveAir(float Amount) { if (!bActive || bDriving || Oxygen > 0.8f) { return false; } Oxygen = FMath::Min(1.f, Oxygen + Amount); if (Oxygen > 0.4f) { bWarned = bWarnedLow = false; } return true; }
+	/** Camı çatlak ya da kaçaklı mı; yedek kaskla değiştir (A9BaseLocker). */
+	bool VisorHurt() const;
+	void NewHelmet();
 	/** Kask bir duvara dayanırken baş öne eğilir (0-1). */
 	float Lean = 0.f;
 	float LookYawDeg() const { return Yaw; }

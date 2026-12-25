@@ -693,7 +693,8 @@ void AA9SurfaceAstronaut::TickFall(float Dt, bool bAir)
 	if (bAir && Hull.Stage() >= EA9Visor::MicroCrack)
 	{
 		MendT += Dt;
-		if (MendT > 6.f)
+		// Yaşam modülündeki dolapta yedek kask varsa oyuncu onu kendi alır; almazsa 40 saniyede kendiliğinden değişir (kilitlenme olmaz).
+		if (MendT > (Base && Base->HasLocker() ? 40.f : 6.f))
 		{
 			UE_LOG(LogA9Expedition, Display, TEXT("[A9] VİZÖR değişti: %s, delik %.2f mm, yama %d"), FA9SuitHull::Name(Hull.Stage()), Hull.HoleMm, Hull.Patches);
 			if (UAetherEventDirectorSubsystem* D = GetWorld()->GetSubsystem<UAetherEventDirectorSubsystem>()) { D->Remember(TEXT("Suit.VisorChanged"), static_cast<int32>(Hull.Stage())); }
@@ -704,6 +705,17 @@ void AA9SurfaceAstronaut::TickFall(float Dt, bool bAir)
 		}
 	}
 	else { MendT = 0.f; }
+}
+
+bool AA9SurfaceAstronaut::VisorHurt() const { return Fall && Fall->Hull.Stage() >= EA9Visor::MicroCrack; }
+
+void AA9SurfaceAstronaut::NewHelmet()
+{
+	if (!VisorHurt()) { return; }
+	if (UAetherEventDirectorSubsystem* D = GetWorld()->GetSubsystem<UAetherEventDirectorSubsystem>()) { D->Remember(TEXT("Suit.VisorChanged"), static_cast<int32>(Fall->Hull.Stage())); }
+	Fall->Hull.Repair();
+	MendT = 0.f;
+	Tip(TEXT("New visor fitted. The seal holds"), 7.f);
 }
 
 double AA9SurfaceAstronaut::AirAway() const

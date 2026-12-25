@@ -1,0 +1,5 @@
+; Donanım dolabı (25.12.2026)
+E: Open the suit locker|E: Åbn dragtskabet|E: Giysi dolabını aç
+E: Close the suit locker|E: Luk dragtskabet|E: Giysi dolabını kapat
+E: Take the spare helmet|E: Tag reservehjelmen|E: Yedek kaskı al
+The spare helmet is back in # h|Reservehjelmen er klar om # t|Yedek kask # saat sonra hazır

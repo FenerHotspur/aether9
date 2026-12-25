@@ -160,6 +160,10 @@ Yellow	Sarı
 Blue	Mavi
 RECOVERY ONE	Kurtarma Bir
 There is no sound outside, but a wall carries it. Rest your helmet on a wall and you hear the pumps. A hiss or a knock tells you which house needs work, before the panel does.	Dışarıda ses yoktur, ama duvar sesi taşır. Kaskını duvara daya, pompaları duyarsın. Bir tıslama ya da vuruş, hangi evin bakım istediğini panelden önce söyler.
+E: Open the suit locker	E: Giysi dolabını aç
+E: Close the suit locker	E: Giysi dolabını kapat
+E: Take the spare helmet	E: Yedek kaskı al
+The spare helmet is back in # h	Yedek kask # saat sonra hazır
 DRONES	DRONE'LAR
 Lunar recon drone	Ay keşif drone'u
 Mars rotor drone	Mars pervaneli drone

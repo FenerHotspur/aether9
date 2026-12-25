@@ -133,7 +133,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		if (BurstIn <= 0.f)
 		{
 			UA9AirburstSubsystem* Burst = GetWorld()->GetSubsystem<UA9AirburstSubsystem>();
-			if (Burst && Burst->Begin(-48.0, 24.0, 35.0)) { A9FlightLog::AddStat(TEXT("AirBurst")); }
+			if (Burst && Burst->Begin(4.0, 24.0, 35.0)) { A9FlightLog::AddStat(TEXT("AirBurst")); }
 		}
 	}
 	auto Hit = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
