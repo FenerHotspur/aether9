@@ -14,7 +14,7 @@ def _():
     x=iceri(KI+'Dokular/T_IV_Isik.png','Textures','T_IV_Isik')
     for k,v in dict(srgb=False,compression_settings=T.TC_BC7,max_texture_size=2048,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): x.set_editor_property(k,v)
     eal.save_loaded_asset(x);D['isik']=x
-exec(open(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())+'Tools/a9_yansima.py',encoding='utf-8').read())   # odaların lamba ve oda yansıması
+YANSI_GUC=1.8;exec(open(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())+'Tools/a9_yansima.py',encoding='utf-8').read())   # odaların lamba ve oda yansıması
 @adim('Ic malzemeler')
 def _():
     global T;TC=T;SAK=T;T={}
