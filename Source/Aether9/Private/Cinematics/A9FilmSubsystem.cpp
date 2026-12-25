@@ -192,7 +192,9 @@ const TArray<FA9Film>& UA9FilmSubsystem::All()
 		{ 10, TEXT("Project Ares Gate"), TEXT("Concept Film: Where Aether9 Is Heading") },
 		{ 11, TEXT("Staging"), TEXT("One Engine Ends, the Next Begins") },
 		{ 12, TEXT("First Light on the Moon"), TEXT("One Window, and Then Another") },
-		{ 13, TEXT("Departure"), TEXT("The Cities Slide Away") } };
+		{ 13, TEXT("Departure"), TEXT("The Cities Slide Away") },
+		{ 14, TEXT("Touchdown"), TEXT("Dust Settles on Mars") },
+		{ 15, TEXT("Home"), TEXT("Three Circles, and the Sea") } };
 	return F;
 }
 
@@ -285,6 +287,14 @@ bool UA9FilmSubsystem::PlayFilm(int32 No, TFunction<void()> Done)
 	}
 	UE_LOG(LogA9Film, Display, TEXT("[A9] Film %d açılıyor"), No);
 	return true;
+}
+
+void UA9FilmSubsystem::PlayOnce(UWorld* World, int32 No)
+{
+	static TSet<int32> Shown;
+	UA9FilmSubsystem* Films = World ? World->GetSubsystem<UA9FilmSubsystem>() : nullptr;
+	if (!Films || Films->IsPlaying() || Shown.Contains(No) || !TransitionsEnabled()) { return; }
+	if (Films->PlayFilm(No, []() {})) { Shown.Add(No); }
 }
 
 void UA9FilmSubsystem::SkipFilm() { if (Film && SkipAt < 0.f && Elapsed > 0.3f) { SkipAt = 0.f; } }

@@ -738,6 +738,10 @@ First Light on the Moon	Ay'da İlk Işık
 One Window, and Then Another	Bir Pencere, Sonra Bir Tane Daha
 DEPARTURE	ayrılış
 The Cities Slide Away	Şehirler Geride Kalıyor
+Touchdown	Temas
+Dust Settles on Mars	Mars'ta Toz Yere İniyor
+Home	Ev
+Three Circles, and the Sea	Üç Çember ve Deniz
 Night reactor, 20 kW	Gece reaktörü, 20 kW
 Keeps more of the base awake in the lunar night. Stays in its shielded container	Ay gecesinde üssün daha çoğunu açık tutar. Korumalı kabında kalır
 Food for four, 60 days	Dört kişilik yemek, 60 gün
@@ -1048,7 +1052,6 @@ LIFT THE RED GUARD FIRST	ÖNCE KIRMIZI KAPAĞI KALDIR
 COMPUTER - PRESS PRO	BİLGİSAYAR - PRO'YA BAS
 GO FOR POWERED FLIGHT	MOTORLU UÇUŞA HAZIR
 *, # points	*, # puan
-Touchdown	Temas
 Down # m/s      Drift # m/s      Tilt # degrees	İniş # m/s      Kayma # m/s      Eğim # derece
 Optional goals	İsteğe bağlı hedefler
 Distance to beacons	Fenerlere uzaklık

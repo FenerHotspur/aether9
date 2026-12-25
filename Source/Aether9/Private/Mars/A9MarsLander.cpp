@@ -1,6 +1,7 @@
 // A9MarsLander.cpp
 
 #include "Mars/A9MarsLander.h"
+#include "Cinematics/A9FilmSubsystem.h"
 
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -438,6 +439,7 @@ void AA9MarsLander::Tick(float DeltaSeconds)
 	{
 		// Yerde: ayaklar zemine oturur, gövde zeminin eğimini alır. Kaybedilen araç yana yatar.
 		After += Dt;
+		if (Over == A9MarsLanding::EEnd::Safe && After >= 4.f && After - Dt < 4.f) { UA9FilmSubsystem::PlayOnce(GetWorld(), 14); }      // "Touchdown"
 		const FVector Side = FRotator(0.0, S.Yaw + 70.0, 0.0).Vector();
 		const FVector Want = Over == A9MarsLanding::EEnd::Lost ? (RestUp + Side * 1.1).GetSafeNormal() : RestUp;
 		S.Up = FMath::VInterpTo(S.Up, Want, Dt, Over == A9MarsLanding::EEnd::Lost ? 0.9f : 3.f).GetSafeNormal();

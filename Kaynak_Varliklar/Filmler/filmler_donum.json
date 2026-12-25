@@ -73,5 +73,55 @@
   ],
   "telsiz": [],
   "ses_uste_dB": 14.3
+ },
+ {
+  "no": 14,
+  "ad": "TOUCHDOWN",
+  "asil": "gemini_generated_video_17c1bf4et.mp4",
+  "film": "A9_Film_14.mp4",
+  "satir": [
+   {
+    "bas": 0.8,
+    "son": 3.72,
+    "metin": "The air is thin here. It barely holds you."
+   },
+   {
+    "bas": 5.9,
+    "son": 7.58,
+    "metin": "The dust settles."
+   },
+   {
+    "bas": 8.0,
+    "son": 9.7,
+    "metin": "Somebody is here."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 13.0
+ },
+ {
+  "no": 15,
+  "ad": "HOME",
+  "asil": "gemini_generated_video_e1f16338.mp4",
+  "film": "A9_Film_15.mp4",
+  "satir": [
+   {
+    "bas": 0.5,
+    "son": 2.56,
+    "metin": "Three circles, and the sea."
+   },
+   {
+    "bas": 5.0,
+    "son": 6.84,
+    "metin": "The metal is still hot."
+   },
+   {
+    "bas": 8.1,
+    "son": 9.61,
+    "metin": "Welcome home."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 11.5
  }
 ]

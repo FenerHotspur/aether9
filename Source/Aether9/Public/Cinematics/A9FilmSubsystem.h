@@ -98,6 +98,8 @@ public:
 
 	/** Tam ekran oynatır; bitince, atlanınca ya da açılamazsa Done çağrılır. Oyun bu sürede duraklar. */
 	bool PlayFilm(int32 No, TFunction<void()> Done);
+	/** Dönüm noktası filmi: oyun her açıldığında en çok bir kez, atlanabilir; a9.Filmler 0 iken hiç. */
+	static void PlayOnce(UWorld* World, int32 No);
 	void SkipFilm();
 	bool IsPlaying() const { return Film != nullptr; }
 	float GetFade() const { return Fade; }

@@ -592,6 +592,7 @@ void UA9MissionProgram::OnReturnResult(const FA9FlightLogEntry& Entry, bool bRec
 		A9FlightLog::SetRecord(TEXT("LowestPeakG"), Entry.HorizontalSpeed, true);
 		if (IsExpedition()) { A9FlightLog::AddStat(TEXT("Launches")); A9FlightLog::AddStat(TEXT("Dockings")); A9FlightLog::AddStat(TEXT("Samples"), ExpeditionRecord.SampleCount()); A9FlightLog::AddStat(TEXT("Walked"), ExpeditionRecord.EvaDistance); }
 		Award(TEXT("Splashdown"));
+		UA9FilmSubsystem::PlayOnce(GetWorld(), 15);        // "Home": sonuç sayfasından önce
 		if (!Home.bAssisted) { Award(TEXT("ManualEntry")); }
 		if (bChain && !IsExpedition()) { Award(TEXT("MoonHome")); }
 		if (bChain && IsExpedition())
