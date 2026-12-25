@@ -6228,6 +6228,1058 @@
       "summary": "Guard house, fence with open gate, light tower and liquid oxygen sphere in front of the tunnel: models, materials, code.",
       "update": null,
       "reviewed": true
+    },
+    "9f13bea": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Freight lift between Hangar B and Silo-4 without a loading screen.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "1ca6671": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Hangar B light, lagoon water colour, squirrel visible and calmer, softer sand ruts.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "6444d91": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "COCKPIT",
+      "areas": [
+        "COCKPIT"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Silo: count lamp colours, torch clear of its own body, test command reachable.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "e847378": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Hangar B on the base: levelled ground, walls to walk around, materials, sun shafts.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "e75b758": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Maintenance hangar: model and light bake scripts.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "bfb6a98": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Silo tools: test command moved next to the tools.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "1e905ac": {
+      "date": "2026-12-25",
+      "kind": "docs",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Docs: forest road, silo tools, squirrel, staff status.",
+      "update": null,
+      "reviewed": true
+    },
+    "49b11d3": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Lake: a squirrel comes along the pier to someone who sits still.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "ff2bca9": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Forest road: wheels raise sand dust on the dirt part.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "49531a1": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Silo tools: name fix.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "a23ef8a": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Forest road becomes new: pale road, fresh lines, grass, wild flowers and butterflies. Silo-4: five touchable tools, a tool count board and a torch.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "a61f5e2": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Forest road: warmer sun, brighter shade, hedge behind the trees; squirrel stays put when the test walks up.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "3631559": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Staff: guide and cleaner on their rounds.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "82a11a7": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Base staff: two women with skirts, calmer backs; twelve people in all.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "9910fa4": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Base staff: two women with skirts, calmer backs; twelve people in all.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "2495e1d": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Living base: ten people with jobs, routes, greetings and right of way; hand tools.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "6fda717": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Silo gate reveal, bicycle unlit by the sun underground, clearer lake water.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "24b1db9": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Silo-4: soft canvas covers, stronger light contrast; squirrel test reset.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "9706a4e": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "COCKPIT",
+      "areas": [
+        "COCKPIT"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: a model only, not in the game. Later results are in the dev log entry.",
+      "summary": "Base staff: ten men with hats and helmets; import fix for the switch.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "7135403": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: a model only, not in the game. Later results are in the dev log entry.",
+      "summary": "Base staff: technician and janitor dressed from the owner's sheets.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "a141e72": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Dirt road: loose ridge in the middle.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "1800d32": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Forest road: squirrel with the owner's five poses; compile fix.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "d1738b1": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Silo-4: dome and steelwork light rebaked.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "16d451e": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Silo-4: end wall faces the tunnel.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "d0fd573": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Base staff brief: twelve people.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "eff447b": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "COCKPIT",
+      "areas": [
+        "COCKPIT",
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Silo-4: faces turned inward, main light switch, lamp beams, distant steel; forest road and Ulumay Lagoon in code.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "c0d96b7": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Trees stay on the surface above SILO-4; squirrel brief.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "e4458e6": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: a model only, not in the game. Later results are in the dev log entry.",
+      "summary": "Forest road: asphalt and sand tiles, six forest kits, poles, wire, fence, signs.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "cf71804": {
+      "date": "2026-12-25",
+      "kind": "docs",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Forest road brief: 4 km ride to Ulumay Lagoon.",
+      "update": null,
+      "reviewed": true
+    },
+    "d089d1c": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Lake water: amber shallows, rippled bed, caustics, thin foam from the owner's water pictures; Ulumay Lagoon named.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "36d1ade": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Lake: ground mask fixed, tower reflection on the right side, sun glint smaller.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "dcd7ac6": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "SILO-4: baked light for steelwork and tunnel end.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "712b968": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "AUDIO",
+      "areas": [
+        "AUDIO",
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "SILO-4: gate, walk and ride inside, materials, sound.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "da51b6b": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "One-page list of everything the owner has given, with honest status.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "79f93fb": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "SILO-4: tarps by cloth simulation, vehicles in place, route noted.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "764d647": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: a model only, not in the game. Later results are in the dev log entry.",
+      "summary": "SILO-4: first model (shell, rail tunnel, balconies, lift, blast doors).",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "aa2c576": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Lake: name clash.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "69bcfb3": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Bicycle holds its heading when the bars are released; steadier start.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "f4f37ef": {
+      "date": "2026-12-25",
+      "kind": "docs",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Silo-4 first.",
+      "update": null,
+      "reviewed": true
+    },
+    "a7bf611": {
+      "date": "2026-12-25",
+      "kind": "docs",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Hangar order noted.",
+      "update": null,
+      "reviewed": true
+    },
+    "92af77a": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "AUDIO",
+      "areas": [
+        "AUDIO"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "The lake: carved terrain, water, dock, chair, radio, books, jumping mullet, plants from the owner's pictures.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "4f03ac0": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Bicycle: fix mesh path lookup.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "e850373": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Bicycle state renamed (name clash).",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "869d6ab": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "AUDIO",
+      "areas": [
+        "AUDIO",
+        "PHYSICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Base bicycle: lean and steer physics, road surface felt wheel by wheel, model, hands, sounds, stones.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "4d440ae": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Weathering: scrap yard corner, potholes that shake the vehicle, broken curb; Mars ship propellant is priced.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "24b4bde": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Base roads from the owner's road pictures: photographed asphalt and paint, junction markings, curbs, grates, guardrail; crawler moved to level ground.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "bcd6efc": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "OPTIMIZATION",
+      "areas": [
+        "OPTIMIZATION"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Vehicle engines computed cylinder by cylinder: rpm and load layers, starter, run-down, tyre noise; asset memory and three new packs.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "c0ec482": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Crane: operator cab, slew, boom, hoist, pendulum hook, load chart, three loads for the building site.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "bc74565": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Base roads, vehicles and walking follow the rising ground; airfield on flat land with its own road.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "4fd04c4": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: a model only, not in the game. Later results are in the dev log entry.",
+      "summary": "Lattice boom crane modelled in four moving parts.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "12b4bf7": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Transit network: travel page on the operations computer, licences, price, trip log.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "a7a7930": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Transit core: one answer for time and propellant between six stops.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "1ce9ab7": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS",
+        "PHYSICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Fuel truck materials, base lawn, softer concrete, bounce light in the shade.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "8e15c88": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "PHYSICS",
+      "areas": [
+        "PHYSICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Fuel truck drive model: air brakes, own gauges, own cab.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "4db9e8e": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "PHYSICS",
+      "areas": [
+        "PHYSICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Fuel truck is modelled and drivable, base lawn, softer concrete, brighter shade.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "0be5f17": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Base loudspeaker announces the real countdown.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "4a3608a": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Self-test knows the moved oxygen sphere; no shadowed names.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "c40ba4a": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Cape Halcyon planned as seven districts along roads: free walking, a drivable van with working dials, a filled car park, a town, moving traffic.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "251925c": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Observation pier with a rainwater pond, culvert, reeds and warning buoys.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "1dd5407": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Concrete mission control building of Cape Halcyon.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "9fb3383": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Self-test knows the longer earth bank over the briefing room.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "6ef0448": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Countdown digits read right, warning signs face the reader, crawler stands on the line to the pad.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "a63eecf": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Station wagon: bumper ends face out.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "94f043f": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit itself. Later results are in the dev log entry.",
+      "summary": "Station wagon: bumper ends closed.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "159444c": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Blue 1969 station wagon in the car park, projected from the owner's picture.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "fcfc987": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Helium and nitrogen tube trailer by the oxygen sphere.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "a4f4737": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Coastal airfield: helipad, control tower, maintenance shed and a moving windsock.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "59da8c8": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Road runs on into the site, signs read the right way, softer sunlit plants, briefing room no longer cut by the tunnel's earth bank.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "9d9d884": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Crawler-transporter on its gravel road and a telescope tracking camera that follows the rocket.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "4a3585f": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Press site with a countdown clock that shows the real mission countdown, bleachers, film cameras, soda machine, newspaper box, bicycle rack, signs.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "0e8fdf6": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Launch site landmarks and life: water tower, substation, tracking dish that follows the rocket, summer shrubs and flowers, cumulus clouds, gulls, dust in the sunbeam, bicycle, power line.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "c9d51be": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Street kit at the tunnel gate and the A-9 hangar from the owner's exterior pack.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "67486d1": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Florida plants cut from the owner's picture: pines, sabal palms, saw palmetto, sea oats instead of the old dark bushes.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "ea44a93": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Crew van rebuilt from the owner's picture: camera solved, photo projected back onto the model; the player walks to its door.",
+      "update": "a-town-beside-the-rocket",
+      "reviewed": true
+    },
+    "f2795b8": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
     }
   }
 }
