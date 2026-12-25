@@ -81,6 +81,14 @@ for i,(x,y,ad) in enumerate(((9.5,-2.75,'koni'),(10.2,-3.15,'koni'),(7.6,-2.85,'
 for lx,ly,dy in((22.0,-5.9,1),(6.3,6.2,-1)):
     z=KH if lx>10 else 0;ku((lx,ly,z+.02),(.42,.42,.04),'direk');lat((lx,ly,z+.04),[(.125,0,1),(.12,.10,.93),(.105,.13,.90),(.105,.68,.05),(.125,.72,.02),(.09,.78,0),(.0001,.78,0)],'govde',18);bo((lx,ly,z+.8),(lx,ly,z+2.7),.055,'direk',12);bo((lx,ly,z+2.68),(lx,ly,z+2.80),.068,'direk',12);boru([(lx,ly,z+2.75),(lx,ly,z+3.75)]+[(lx,ly+dy*(.36-.36*math.cos(t)),z+3.75+.36*math.sin(t)) for t in np.linspace(.25,math.pi,10)]+[(lx,ly+dy*.72,z+3.55)],.033,'direk',10)
     lat((lx,ly+dy*.72,z+3.16),[(.075,-.02,1),(.27,-.0,.95),(.26,.03,.8),(.11,.09,.4),(.085,.16,.3),(.085,.26,.2),(.045,.36,.1),(.034,.42,0)],'sapka',22);lat((lx,ly+dy*.72,z+3.16),[(.0001,-.22,1),(.05,-.20,.8),(.075,-.12,.5),(.075,-.02,.2)],'cam',14);[boru([(lx+.08*math.cos(t),ly+dy*.72+.08*math.sin(t),z+3.14),(lx+.08*math.cos(t),ly+dy*.72+.08*math.sin(t),z+3.02),(lx,ly+dy*.72,z+2.93)],.005,'celik',4) for t in np.arange(6)*math.pi/3]
+# elektrik direkleri ve sarkan teller: yolun sağında, tünelden sahaya doğru
+DX=[-2+31*i for i in range(5)];DY_=-13.5;UC=[]
+for x in DX:
+    bo((x,DY_,-.2),(x,DY_,9.6),.15,'tahta1',10,.11);ku((x,DY_,8.9),(.10,2.5,.12),'tahta1',cev=True);[bo((x,DY_+s*.75,8.85),(x,DY_,8.1),.022,'celik',5) for s in(-1,1)];u_=[]
+    for s in(-1.1,-.45,.45,1.1): bo((x,DY_+s,8.96),(x,DY_+s,9.13),.045,'cam',8);u_.append((x,DY_+s,9.14))
+    UC.append(u_+[(x,DY_+.16,7.3)])
+for a,b in zip(UC,UC[1:]):
+    for i,(p0,p1) in enumerate(zip(a,b)): k_=9;boru([(p0[0]+(p1[0]-p0[0])*t/k_,p0[1],p0[2]-(.55 if i<4 else .8)*4*(t/k_)*(1-t/k_)) for t in range(k_+1)],.012 if i<4 else .022,'koyu',3)
 for x,y,w,h_ in((16.6,-5.3,2.6,1.3),(14.7,-5.35,1.2,1.2),(12.0,-5.,1.7,1.5),(19.9,-5.45,1.8,1.8)): q([(x-w/2,y-h_/2,KH+.013),(x+w/2,y-h_/2,KH+.013),(x+w/2,y+h_/2,KH+.013),(x-w/2,y+h_/2,KH+.013)],[(0,0),(1,0),(1,1),(0,1)],'TN_Golge')
 def fbx(ad):
     bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new(ad);me.from_pydata([tuple(100*c for c in p) for p in V],[],F);ml=sorted(set(M));[me.materials.append(bpy.data.materials.new(x)) for x in ml];me.polygons.foreach_set('material_index',[ml.index(x) for x in M]);l=me.uv_layers.new(name='UV0');l.data.foreach_set('uv',np.float32([c for k in U for (a,b) in k for c in(a,1-b)]))

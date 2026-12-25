@@ -282,6 +282,16 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Van;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Yard;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Street;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Motes;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Bike;
+	/** Sahadaki canlı parçalar: izleme çanağı roketi izler, martılar gündüz uçar, yaz bulutları açık havada görünür. */
+	void TickGrounds(float Dt);
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> DishNeck;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> DishFace;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cumulus;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Gulls;
+	float DishYaw = 0.f, DishPitch = 35.f, GullFear = 0.f;
+	bool bFairDay = false;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Grass;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> BirdLoop;
 	float HallDoor = 0.f, Adapt = 1.f;

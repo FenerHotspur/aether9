@@ -424,6 +424,7 @@ void AA9ExpeditionController::BuildSite()
 	struct FPlant { const TCHAR* Name; int32 Count; double Near, Span; float Small, Large; bool bTree; };
 	static const FPlant Plants[] = {
 		{ TEXT("Sabal1"), 170, 205, 620, 0.8f, 1.25f, false }, { TEXT("Sabal2"), 210, 205, 620, 0.8f, 1.3f, false }, { TEXT("Sabal3"), 210, 205, 620, 0.8f, 1.4f, false },
+		{ TEXT("Cali1"), 230, 205, 560, 0.8f, 1.4f, false }, { TEXT("Cali2"), 230, 205, 560, 0.8f, 1.4f, false }, { TEXT("Cali3"), 230, 205, 560, 0.8f, 1.4f, false }, { TEXT("Cali4"), 210, 215, 560, 0.8f, 1.4f, false }, { TEXT("Cali5"), 210, 215, 560, 0.8f, 1.4f, false }, { TEXT("Cicek1"), 90, 205, 300, 0.8f, 1.3f, false }, { TEXT("Cicek2"), 80, 205, 300, 0.8f, 1.2f, false }, { TEXT("Ot1"), 260, 205, 330, 0.8f, 1.4f, false }, { TEXT("Ot2"), 260, 205, 330, 0.8f, 1.4f, false },
 		{ TEXT("Yulaf1"), 190, 205, 420, 0.8f, 1.2f, false }, { TEXT("Yulaf2"), 220, 205, 420, 0.8f, 1.2f, false }, { TEXT("Yulaf3"), 220, 205, 420, 0.8f, 1.3f, false }, { TEXT("Yulaf4"), 260, 205, 420, 0.8f, 1.5f, false },
 		{ TEXT("Cam1"), 70, 470, 700, 0.8f, 1.15f, true }, { TEXT("Cam2"), 80, 450, 700, 0.8f, 1.2f, true }, { TEXT("Cam3"), 60, 440, 700, 0.8f, 1.2f, true }, { TEXT("Cam4"), 40, 420, 600, 0.8f, 1.2f, true },
 		{ TEXT("Palm1"), 60, 430, 700, 0.8f, 1.15f, true }, { TEXT("Palm2"), 50, 430, 700, 0.8f, 1.15f, true }, { TEXT("Palm3"), 50, 420, 600, 0.8f, 1.2f, true }, { TEXT("Palm4"), 60, 400, 600, 0.8f, 1.3f, true } };
@@ -431,12 +432,35 @@ void AA9ExpeditionController::BuildSite()
 	struct FSpot { const TCHAR* Name; double X, Y; float Size; };
 	static const FSpot Spots[] = {
 		{ TEXT("Palm1"), 27.5, 14.5, 0.95f }, { TEXT("Palm2"), 31.0, 18.5, 1.0f }, { TEXT("Palm3"), 22.0, 13.5, 0.9f }, { TEXT("Cam2"), 47.0, -31.0, 1.0f }, { TEXT("Cam1"), 56.0, -38.0, 1.0f }, { TEXT("Cam4"), 29.5, -14.0, 1.0f }, { TEXT("Palm4"), 8.0, -8.5, 0.9f },
+		{ TEXT("Cicek2"), 8.2, 5.6, 0.9f }, { TEXT("Cicek1"), 11.6, 7.0, 0.9f }, { TEXT("Cicek2"), 9.6, -6.6, 0.8f }, { TEXT("Cicek1"), 24.0, -7.4, 1.0f }, { TEXT("Cicek1"), 14.0, 8.4, 1.0f }, { TEXT("Cali1"), 26.5, 13.0, 1.0f }, { TEXT("Cali3"), 28.5, -10.5, 1.0f }, { TEXT("Cali2"), 4.2, 9.2, 0.9f }, { TEXT("Cali4"), 31.0, -17.0, 1.0f }, { TEXT("Cali5"), 15.5, 11.6, 0.9f }, { TEXT("Cali2"), 17.0, -8.6, 0.9f }, { TEXT("Cali4"), 35.0, 14.0, 1.0f }, { TEXT("Ot1"), 12.4, 5.9, 0.9f }, { TEXT("Ot2"), 18.0, -7.0, 0.9f }, { TEXT("Ot2"), 6.6, 6.0, 0.9f }, { TEXT("Ot1"), 28.0, 5.6, 1.0f }, { TEXT("Ot2"), 30.0, -5.8, 1.0f },
 		{ TEXT("Sabal1"), 10.5, 9.5, 0.9f }, { TEXT("Sabal2"), 6.5, 7.6, 0.9f }, { TEXT("Sabal3"), 13.5, -7.2, 1.0f }, { TEXT("Sabal2"), 23.6, -9.0, 1.0f }, { TEXT("Sabal1"), 27.0, 10.8, 1.0f }, { TEXT("Yulaf1"), 5.0, -6.4, 0.9f }, { TEXT("Yulaf2"), 17.5, -6.0, 0.9f }, { TEXT("Yulaf1"), 23.8, 5.9, 0.8f }, { TEXT("Yulaf3"), 11.0, -5.4, 0.9f }, { TEXT("Yulaf3"), 9.0, 6.2, 0.9f }, { TEXT("Yulaf4"), 20.5, -5.2, 1.0f }, { TEXT("Yulaf4"), 7.0, -5.0, 1.0f }, { TEXT("Yulaf2"), 26.8, -6.6, 1.0f } };
 	const FVector2D MouthAt(57.0, 325.0);
 	{
 		// A-9 montaj hangarı: çevre yolunun dışında, büyük kapısı tünele ve rampaya bakar.
 		const FVector2D At = MouthAt + FVector2D(520.0, -300.0).GetRotated(260.0), Face = MouthAt - At;
 		AddMesh(FString(EdMesh) + TEXT("SM_DV_Hangar"), Site, FTransform(FRotator(0.0, FMath::RadiansToDegrees(FMath::Atan2(Face.Y, Face.X)), 0.0), FVector(At, 0.0) * 100.0), false);
+	}
+	{
+		// Uzak yapılar (tünel ekseninden yer): su kulesi, trafo sahası, izleme çanağı.
+		auto Place = [&](const TCHAR* Name, double X, double Y, double Z, double Yaw)
+		{
+			const FVector2D P = MouthAt + FVector2D(X, -Y).GetRotated(260.0);
+			return AddMesh(FString(EdMesh) + TEXT("SM_DV_") + Name, Site, FTransform(FRotator(0.0, 260.0 + Yaw, 0.0), FVector(P.X, P.Y, Z) * 100.0), false);
+		};
+		Place(TEXT("SuKulesi"), 170.0, -105.0, 0.0, 150.0);
+		Place(TEXT("Trafo"), 62.0, -58.0, 0.0, 160.0);
+		Place(TEXT("CanakTaban"), 95.0, -38.0, 0.0, 175.0);
+		DishNeck = Place(TEXT("CanakBoyun"), 95.0, -38.0, 7.35, 0.0);
+		DishFace = AddMesh(FString(EdMesh) + TEXT("SM_DV_Canak"), DishNeck, FTransform(FVector(0.0, 0.0, 500.0)), false);
+		Cumulus = AddMesh(FString(EdMesh) + TEXT("SM_DV_Bulut"), Site, FTransform::Identity, false);
+		if (Cumulus) { Cumulus->SetVisibility(false); }
+		for (int32 i = 0; i < 11; ++i)
+		{
+			UStaticMeshComponent* Gull = AddMesh(FString(EdMesh) + TEXT("SM_DV_Marti"), Site, FTransform::Identity, false);
+			Gull->SetCustomPrimitiveDataFloat(0, i * 0.37f);
+			Gull->SetVisibility(false);
+			Gulls.Add(Gull);
+		}
 	}
 	for (const FPlant& Plant : Plants)
 	{
@@ -880,6 +904,7 @@ void AA9ExpeditionController::TickSky(float Dt)
 	SetParam(TEXT("DunyaHava"), A9EarthMood(Sim.Time));
 	SetParam(TEXT("Kutup"), FMath::Clamp(CVarAurora.GetValueOnGameThread(), 0.f, 1.f));
 	TickDawn();
+	TickGrounds(GetWorld()->GetDeltaSeconds());
 
 	// Ay: gerçek açısal büyüklük ve yön.
 	if (Moon)
@@ -1153,6 +1178,44 @@ namespace
 	TAutoConsoleVariable<float> CVarDawn(TEXT("a9.Safak"), -1.f, TEXT("Kalkış sabahı: -1 kendiliğinden, 0 gündüz, 1 güneş doğmadan önce."));
 }
 
+void AA9ExpeditionController::TickGrounds(float Dt)
+{
+	if (Phase > EA9ExPhase::Ascent) { return; }
+	// İzleme çanağı roketin ortasına döner; gerçek anten gibi yavaş ve sınırlıdır: yatayda ve dikeyde en çok saniyede 4 derece.
+	if (DishNeck && DishFace)
+	{
+		const FVector To = Site->GetComponentTransform().InverseTransformPosition(Stack->GetComponentLocation()) - (DishNeck->GetRelativeLocation() + FVector(0.0, 0.0, 500.0));
+		const FRotator Aim = To.Rotation();
+		DishYaw += FMath::Clamp(FMath::FindDeltaAngleDegrees(DishYaw, static_cast<float>(Aim.Yaw)), -4.f * Dt, 4.f * Dt);
+		DishPitch = FMath::FInterpConstantTo(DishPitch, FMath::Clamp(static_cast<float>(Aim.Pitch), 5.f, 88.f), Dt, 4.f);
+		DishNeck->SetRelativeRotation(FRotator(0.0, DishYaw, 0.0));
+		DishFace->SetRelativeRotation(FRotator(DishPitch, 0.0, 0.0));
+	}
+	const double Alt = Sim.EarthAltitude();
+	if (Cumulus)
+	{
+		const float Seen = bFairDay ? 1.f - static_cast<float>(FMath::SmoothStep(250.0, 900.0, Alt)) : 0.f;       // roket yükselirken resim olduğu anlaşılmadan söner
+		Cumulus->SetVisibility(Seen > 0.01f);
+		Cumulus->SetCustomPrimitiveDataFloat(0, Seen);
+	}
+	// Martılar: süzülür, ara sıra çırpar; motorlar yanınca kaçar.
+	GullFear = Phase == EA9ExPhase::Ascent ? GullFear + Dt * 13.f : 0.f;
+	const bool bFly = bFairDay && GullFear < 400.f && Alt < 600.0;
+	for (int32 i = 0; i < Gulls.Num(); ++i)
+	{
+		UStaticMeshComponent* Gull = Gulls[i];
+		if (!Gull) { continue; }
+		Gull->SetVisibility(bFly);
+		if (!bFly) { continue; }
+		const double Turn = i % 3 == 0 ? -1.0 : 1.0, R = 34.0 + 7.5 * i + 6.0 * FMath::Sin(Clock * 0.11 + i) + GullFear, A = Turn * (Clock * 8.5 / R) + i * 1.9;
+		const FVector2D Mid = FVector2D(57.0, 325.0) + FVector2D(62.0 + 5.0 * (i % 4), 14.0 - 9.0 * (i % 5)).GetRotated(260.0);
+		const FVector Where(Mid.X + FMath::Cos(A) * R, Mid.Y + FMath::Sin(A) * R, 17.0 + 3.1 * i + 2.2 * FMath::Sin(Clock * 0.23 + i * 2.1) + GullFear * 0.3);
+		Gull->SetRelativeLocationAndRotation(Where * 100.0, FRotator(3.0 * FMath::Cos(Clock * 0.23 + i * 2.1), FMath::RadiansToDegrees(A) + 90.0 * Turn, 17.0 * Turn));
+		const float Flap = GullFear > 0.f ? 1.f : static_cast<float>(FMath::SmoothStep(0.15, 0.55, FMath::Sin(Clock * 0.45 + i * 1.7)));
+		Gull->SetCustomPrimitiveDataFloat(1, Flap);
+	}
+}
+
 void AA9ExpeditionController::TickDawn()
 {
 	const double Alt = Sim.EarthAltitude();
@@ -1167,6 +1230,7 @@ void AA9ExpeditionController::TickDawn()
 	const bool bDayTime = Morning == 1 && !bClearDawn && CVarDawn.GetValueOnGameThread() < 0.f && CVarSky.GetValueOnGameThread() == 0;
 	if (bDayTime && Phase <= EA9ExPhase::Ascent) { Want = 0.f; }
 	Dawn = Want;
+	bFairDay = bDayTime && Phase <= EA9ExPhase::Ascent;
 	SetParam(TEXT("Safak"), Dawn);
 	const bool bPad = Phase <= EA9ExPhase::Ascent;
 	const int32 Sky = bDayTime || bClearDawn ? 3 : CVarSky.GetValueOnGameThread();

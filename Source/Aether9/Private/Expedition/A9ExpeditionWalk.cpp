@@ -36,7 +36,7 @@ namespace
 	constexpr double VanYaw = 152.0;
 	FVector ToVan(const FVector& L) { return FRotator(0.0, VanYaw, 0.0).UnrotateVector(L - VanAt); }
 	bool AtVanDoor(const FVector& L) { const FVector V = ToVan(L); return V.X > -1.0 && V.X < 0.15 && V.Y > 1.0 && V.Y < 1.85; }
-	const FVector CabinetAt(-49.0, -0.5, 1.02);         // koridorun sağ duvarı, tünel ekseninde
+	const FVector CabinetAt(-49.0, -0.5, 1.45);         // koridorun sağ duvarı, tünel ekseninde
 	const FVector AlarmPost(5.0, -20.62, 28.56);       // güverte korkuluğunun önünde
 	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
 	FVector Out(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
@@ -83,6 +83,8 @@ void AA9ExpeditionController::EnterTunnel()
 		// Rampaya götüren minibüs ağzın önünde bekler: ona varınca ekran kararır, güvertede açılır.
 		Yard = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Saha"), Tunnel);   // Kapı 3 kulübesi, tel örgü, projektör kulesi, oksijen küresi
 		Street = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Sokak"), Tunnel);  // kaldırım, telefon kulübesi, bank, varil, sandık, lambalar
+		Motes = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Toz"), Tunnel, FTransform::Identity, false);
+		Bike = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Bisiklet"), Tunnel, FTransform(FRotator(0.0, 0.0, -7.0), Out(FVector(20.7, 5.92, 0.17)) * 100.0), false);   // nöbetçi kulübesine yaslı
 		Van = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Van"), Tunnel, FTransform(FRotator(0.0, -VanYaw, 0.0), Out(VanAt) * 100.0));
 		Grass = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Cim"), Tunnel, FTransform::Identity, false);
 		// Yangın dolabı: sağ duvarda, E ile açılıp kapanır.
@@ -119,6 +121,8 @@ void AA9ExpeditionController::LeaveTunnel()
 	if (BirdLoop) { BirdLoop->Stop(); BirdLoop->DestroyComponent(); BirdLoop = nullptr; }
 	if (Yard) { Yard->DestroyComponent(); Yard = nullptr; }
 	if (Street) { Street->DestroyComponent(); Street = nullptr; }
+	if (Motes) { Motes->DestroyComponent(); Motes = nullptr; }
+	if (Bike) { Bike->DestroyComponent(); Bike = nullptr; }
 	if (Van) { Van->DestroyComponent(); Van = nullptr; }
 	for (TObjectPtr<UStaticMeshComponent>& C : Hall) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (TunnelHum) { TunnelHum->Stop(); TunnelHum->DestroyComponent(); TunnelHum = nullptr; }
@@ -158,7 +162,7 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	Adapt = FMath::FInterpTo(Adapt, Deep, Dt, Deep > Adapt ? 0.6f : 1.1f);
 	const float Stops = Adapt * FMath::Lerp(1.25f, 0.45f, Dawn);
 	Camera->PostProcessSettings.AutoExposureBias = Stops;
-	for (UStaticMeshComponent* C : { Tunnel.Get(), Hall[0].Get(), Hall[1].Get(), Hall[2].Get(), Hall[3].Get(), Hall[4].Get(), Cabinet[0].Get(), Cabinet[1].Get(), Room[0].Get(), Room[1].Get() })
+	for (UStaticMeshComponent* C : { Tunnel.Get(), Hall[0].Get(), Hall[1].Get(), Hall[2].Get(), Hall[3].Get(), Hall[4].Get(), Cabinet[0].Get(), Cabinet[1].Get(), Room[0].Get(), Room[1].Get(), Motes.Get() })
 	{
 		if (C) { C->SetCustomPrimitiveDataFloat(0, FMath::Pow(2.f, Stops)); C->SetCustomPrimitiveDataFloat(1, FMath::Lerp(0.85f, 0.10f, Dawn)); C->SetCustomPrimitiveDataFloat(2, 1.f - Dawn); }
 	}

@@ -1,4 +1,4 @@
-# Açılan yangın dolabı -> Paket/Koridor/SM_KR_Dolap (gövde + tüp), SM_KR_DolapKapak (menteşe x=0, kapı +x'e uzanır), T_KR_Cam (cam yazısı). Merkez duvarda, +y odaya, metre. Koridor modelindeki kapalı kutuyu da çıkarır.
+# Açılan yangın dolabı -> Paket/Koridor/SM_KR_Dolap (gövde + tüp), SM_KR_DolapKapak (menteşe x=0, kapı +x'e uzanır), T_KR_Cam (cam yazısı). Merkez duvarda (z=1,45), +y odaya, metre. Koridor modelindeki kapalı kutuyu da çıkarır.
 import bpy,math,glob,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
 R='/home/claude/aether9/';K=R+'Kaynak_Varliklar/Paket/Koridor/';W,H,D=.50,.86,.20
