@@ -4949,6 +4949,9 @@ LIGHTNING   MAIN BUS B OFF	lynnedslag   hovedskinne B slukket
 THE ROCKET FLIES ITSELF	raketten flyver selv
 E: RIDE THE BICYCLE	E: kør på cyklen
 SHIFT: PEDAL HARD     H: BELL     E: GET OFF	SHIFT: træd hårdt     H: klokke     E: stå af
+E: SIT DOWN	E: sæt dig
+R: RADIO     LEFT / RIGHT: STATION     B: READ     E: STAND UP	R: radio     venstre / højre: station     B: læs     E: rejs dig
+UP / DOWN: OTHER BOOK	op / ned: anden bog
 TRAVEL	rejse
 MARS ORBIT	marskredsløb
 MARS SITE	marspladsen

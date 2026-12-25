@@ -44,6 +44,10 @@ namespace A9Base
 	bool HitsCar(const FVector& L, double Grow);
 	/** Rampaya doğru yükselen arazinin yüksekliği, m (tünel ekseni). */
 	double GroundUp(double X, double Y);
+	constexpr double LakeZ = -0.55;          // göl yüzeyi, m
+	double Shore(double X, double Y);
+	bool OnDock(double X, double Y);
+	bool ByLake(double X, double Y);
 	/** Yoldaki çukurun derinliği (0 ya da eksi, m). */
 	double PotholeDepth(double X, double Y);
 }
@@ -332,6 +336,32 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RideMesh[RideCount];
 	int32 RideNow = 0;
 	float DriveAir = 95.f;
+	// ---- göl (A9ExpeditionLake.cpp)
+	void BuildLake();
+	void ClearLake();
+	void TickLake(float Dt);
+	void SitDown();
+	void StandUp();
+	void TickSeat(float Dt);
+	bool NearSeat() const;
+	/** 0 aç ya da kapat, +1 -1 istasyon. */
+	void LakeRadio(int32 Way);
+	/** 0 aç ya da kapat, +1 -1 sayfa, +2 -2 başka kitap. */
+	void LakeRead(int32 Way);
+	bool IsLakeReading() const;
+	void Splash(const FVector& At, float Size);
+	FString LakeText() const;
+	FVector InTunnelFrame(const FVector& P) const;
+	bool bSeated = false;
+	float SeatFor = 0.f, FishIn = 6.f, FishAge = -1.f;
+	FVector FishFrom = FVector::ZeroVector, FishV = FVector::ZeroVector;
+	int32 LakeBook = 0, FishCount = 0;
+	FVector4f Rings[4] = { FVector4f(0, 0, 0, -1), FVector4f(0, 0, 0, -1), FVector4f(0, 0, 0, -1), FVector4f(0, 0, 0, -1) };      // x, y, boy, yaş (s; eksi yok)
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Fish;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RingMesh[4];
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Fry;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> LakeLoop[2];             // 0 su, 1 sazlık
+	UPROPERTY(Transient) TObjectPtr<class UA9BookWidget> LakeReader;
 	// ---- bisiklet (A9ExpeditionBike.cpp)
 	void BuildBike(USceneComponent* Parent);
 	void ClearBike();

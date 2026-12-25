@@ -24,11 +24,29 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Walk, Log, All);
 namespace A9Base
 {
 #include "A9BaseGround.inl"
-	double GroundUp(double X, double Y)
+	double PlainUp(double X, double Y)
 	{
 		const double U = FMath::Clamp((X - BaseGroundX) / BaseGroundStep, 0.0, BaseGroundNX - 1.001), W = FMath::Clamp((Y - BaseGroundY) / BaseGroundStep, 0.0, BaseGroundNY - 1.001);
 		const int32 i = static_cast<int32>(U), j = static_cast<int32>(W);
 		return FMath::BiLerp<double>(BaseGround[j][i], BaseGround[j][i + 1], BaseGround[j + 1][i], BaseGround[j + 1][i + 1], U - i, W - j);
+	}
+	/** Gölün kıyısından uzaklık, yaklaşık metre: artı karada, eksi suda. Tools/a9_dv_gol.py ile aynı eğri. */
+	double Shore(double X, double Y)
+	{
+		const double U = (X - 84.0) / 26.0, V = (Y + 105.0) / 18.0, T = FMath::Atan2(V, U);
+		return (FMath::Sqrt(U * U + V * V) / (1.0 + 0.10 * FMath::Sin(2.0 * T + 0.6) + 0.07 * FMath::Sin(3.0 * T + 1.9) + 0.04 * FMath::Sin(5.0 * T + 0.4)) - 1.0) * 22.0;
+	}
+	bool OnDock(double X, double Y) { return X > 55.7 && X < 67.75 && FMath::Abs(Y + 105.0) < 1.12; }
+	bool ByLake(double X, double Y) { return X > 42.0 && X < 126.0 && Y > -136.0 && Y < -72.5; }
+	double GroundUp(double X, double Y)
+	{
+		const double G = PlainUp(X, Y);
+		if (!ByLake(X, Y)) { return G; }
+		if (OnDock(X, Y)) { return FMath::Lerp(G, 0.18, FMath::Clamp((X - 55.7) / 0.5, 0.0, 1.0)); }
+		const double S = Shore(X, Y);
+		if (S >= 5.0) { return G; }
+		if (S > 0.0) { const double K = S / 5.0; return FMath::Lerp(LakeZ, G, K * K * (3.0 - 2.0 * K)); }
+		return LakeZ - FMath::Min(1.7, -0.16 * S);
 	}
 	const TArray<FCar>& Cars()
 	{
@@ -150,6 +168,8 @@ namespace
 		return false;
 	}
 	bool InYard(const FVector& L) { return L.X >= 4.0 && L.X < (L.Y > 50.0 ? 172.0 : 135.6) && L.Y > -73.0 && L.Y < 193.0; }
+	/** Göl kıyısı ve iskele: suya ancak ayak bileğine kadar girilir. */
+	bool LakeWalk(const FVector& L) { return A9Base::ByLake(L.X, L.Y) && (A9Base::OnDock(L.X, L.Y) || A9Base::Shore(L.X, L.Y) > -0.7) && !InBlock(L, 66.55, -105.05, 0.05, 0.05, 0.42) && !InBlock(L, 66.35, -104.43, 0.18, 0.27, 0.12) && !InBlock(L, 54.9, -97.8, 0.10, 0.62, 0.25); }
 	bool OnRoad(const FVector& L) { return (L.Y > -2.9 && L.Y < 4.2) || (L.X > 43.6 && L.X < 50.9) || (L.X > 51.0 && L.X < 96.0 && L.Y > 46.0 && L.Y < 83.0) || (L.X > 50.0 && L.X < 122.5 && L.Y > 121.0 && L.Y < 134.0) || (L.X > 95.5 && L.X < 102.5 && L.Y > -52.5 && L.Y < 0.0) || FVector::Dist2D(L, FVector(128.3, 124.5, 0.0)) < 8.7 || (L.X > 50.0 && L.X < 96.0 && L.Y > -52.0 && L.Y < -46.5) || FVector::Dist2D(L, FVector(47.25, 184.0, 0.0)) < 10.6 || (L.X > 103.0 && L.X < 172.0 && L.Y > 55.0 && L.Y < 90.0); }
 	const FVector AlarmPost(5.0, -20.62, 28.56);       // güverte korkuluğunun önünde
 	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
@@ -162,7 +182,7 @@ namespace
 		if (Lift < -1) { const FVector L = ToTunnel(P); return
 			// Brifing odası: masa, koltuk ve dosya dolabı yolu keser; kapıdan geçilir.
 			In(L, -58.1, -52.6, -0.85, 1.42) || In(L, -58.1, -53.5, -1.4, -0.8) || In(L, -58.1, -56.55, 1.4, 3.4) || In(L, -53.95, -52.6, 1.4, 3.4) || In(L, -56.6, -55.85, 1.4, 1.95) || In(L, -54.95, -53.9, 1.4, 1.95) || In(L, -53.0, -51.2, 0.86, 1.36) ||
-			(In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25) || ((In(L, 1.0, 4.5, -2.2, 3.9) || (InYard(L) && !Hits(L, 0.28) && !A9Base::HitsCar(L, 0.28))) && !InAnyRide(L, 0.42)); }
+			(In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25) || ((In(L, 1.0, 4.5, -2.2, 3.9) || ((InYard(L) || LakeWalk(L)) && !Hits(L, 0.28) && !A9Base::HitsCar(L, 0.28))) && !InAnyRide(L, 0.42)); }
 		if (InCage(P)) { return true; }
 		if (Lift < 0) { return In(P, -9.9, 10.8, -20.5, -18.7) || In(P, -2.9, 3.1, -18.8, -17.5) || In(P, 9.0, 10.8, -20.5, -11.4) || In(P, 10.5, CageX, CageY - 0.8, CageY + 0.8); }
 		if (Lift > 0)
@@ -418,7 +438,8 @@ bool AA9ExpeditionController::UnderRoof() const { return bWalk && LiftSide > 0 &
 
 bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 0; }
 bool AA9ExpeditionController::NearBike() const { return bWalk && LiftSide < -1 && !bDriving && !bCrane && AtBike(ToTunnel(WalkAt)); }
-bool AA9ExpeditionController::BikeFits(const FVector& L) const { return L.X > 1.2 && (InYard(L) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
+bool AA9ExpeditionController::BikeFits(const FVector& L) const { return L.X > 1.2 && (InYard(L) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
+FVector AA9ExpeditionController::InTunnelFrame(const FVector& P) const { return ToTunnel(P); }
 FVector AA9ExpeditionController::AtTunnel(const FVector& L) const { FVector P = FromTunnel(L); P.Z = Mouth.Z + GroundAt(P); return P; }
 void AA9ExpeditionController::PutWalker(const FVector& L) { WalkAt = AtTunnel(L); }
 bool AA9ExpeditionController::WalkerFits() const { return Allowed(WalkAt, LiftSide) && !HitsCrane(ToTunnel(WalkAt), 0.3); }
@@ -455,6 +476,7 @@ void AA9ExpeditionController::EnterTunnel()
 		CraneSlew = 200.0; CraneLuff = 52.0; CraneRope = 9.0; CraneHeld = -1; CraneDone = 0; bCrane = false; CraneRate = CraneHookV = FVector::ZeroVector; CraneHook = CraneTip();
 		BuildCrane(Tunnel);
 		BuildBike(Tunnel);
+		BuildLake();
 		Grass = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Cim"), Tunnel, FTransform::Identity, false);
 		// Yangın dolabı: sağ duvarda, E ile açılıp kapanır.
 		for (int32 i = 0; i < 2; ++i)
@@ -487,6 +509,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	Camera->PostProcessSettings.AutoExposureBias = 0.f;
 	ClearCrane();
 	ClearBike();
+	ClearLake();
 	if (Tunnel) { Tunnel->DestroyComponent(); Tunnel = nullptr; }
 	for (TObjectPtr<UStaticMeshComponent>& C : Cabinet) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	for (TObjectPtr<UStaticMeshComponent>& C : Room) { if (C) { C->DestroyComponent(); C = nullptr; } }
@@ -522,6 +545,7 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	if (LiftSide >= -1) { return; }
 	if (TunnelHum) { TunnelHum->SetVolumeMultiplier(FMath::Max(0.30f * InTunnel(), 0.001f)); }
 	const double Along = ToTunnel(WalkAt).X;
+	TickLake(Dt);
 	// Kuşlar yalnız gündüz öter; kapalı kapının ardında duyulmaz, tünelde uzaktan gelir.
 	if (BirdLoop) { const float Out01 = static_cast<float>(FMath::GetMappedRangeValueClamped(FVector2D(-34.0, 1.0), FVector2D(0.04, 1.0), Along)); BirdLoop->SetVolumeMultiplier(FMath::Max(0.34f * (1.f - Dawn) * Out01 * (Along < HallEnd ? HallDoor : 1.f), 0.001f)); }
 	// Kapı itince açılır, arkadan kendi kapanır. Oyuncu ancak kanat yeterince açıkken geçer.
@@ -657,6 +681,13 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 		else if (A == 6.f) { BikeTestIn = FVector(0.0, 0.0, 1.0); BikeTest = 4.f; }
 		return BikeText();
 	}
+	else if (Command == TEXT("gol"))
+	{
+		// 1 otur, 2 kalk, 3 balık şimdi sıçrasın, 4 radyo, 5 istasyon <yön>, 6 kitap aç ya da kapat, 7 sayfa <yön>, 8 bakış <yön> <yukarı>
+		if (A == 1.f) { SitDown(); } else if (A == 2.f) { StandUp(); } else if (A == 3.f) { FishIn = 0.f; } else if (A == 4.f) { LakeRadio(0); } else if (A == 5.f) { LakeRadio(B < 0.f ? -1 : 1); }
+		else if (A == 6.f) { LakeRead(0); } else if (A == 7.f) { LakeRead(B < 0.f ? -1 : 1); } else if (A == 8.f) { WalkYaw = B; WalkPitch = C; }
+		return LakeText();
+	}
 	else if (Command == TEXT("vinc"))
 	{
 		// vinc bin | in | kol <dönüş> <bom> <halat> 6 sn | tak: 1 bin, 2 in, 3 tak ya da bırak, 4 kolları bırak; 10: konum (dönüş, bom)
@@ -737,7 +768,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	auto Held = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->IsInputKeyDown(K)) { return true; } } return false; };
 	auto Axis = [&](const FKey& K) { const float V = bFree ? PC->GetInputAnalogKeyState(K) : 0.f; return FMath::Abs(V) > 0.12f ? V : 0.f; };
 	auto Leave = [&]() { WalkEnd = 0.f; Fade(0.f, 1.f, 0.7f); };
-	const bool bSkip = bDriving || bCrane || bBike ? Hit({ EKeys::Enter, EKeys::Gamepad_Special_Right }) : (ProceedPressed() || Hit({ EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_Special_Right }));
+	const bool bSkip = bDriving || bCrane || bBike || bSeated ? Hit({ EKeys::Enter, EKeys::Gamepad_Special_Right }) : (ProceedPressed() || Hit({ EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_Special_Right }));
 	if (WalkTime > 0.8f && bSkip) { Leave(); return; }
 
 	float MX = 0.f, MY = 0.f;
@@ -770,6 +801,30 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		TickTunnel(Dt);
 		return;
 	}
+	if (bSeated)
+	{
+		// Göl: R ya da Y radyo, sol sağ istasyon; B ya da sağ omuz kitap, içindeyken sol sağ sayfa, yukarı aşağı başka kitap; E kalkar.
+		if (IsLakeReading())
+		{
+			WalkYaw -= MX * 1.4f + Axis(EKeys::Gamepad_RightX) * 95.f * Dt; WalkPitch -= MY * 1.4f + Axis(EKeys::Gamepad_RightY) * 70.f * Dt;
+			if (Hit({ EKeys::Right, EKeys::D, EKeys::Gamepad_DPad_Right, EKeys::Gamepad_RightShoulder })) { LakeRead(1); }
+			if (Hit({ EKeys::Left, EKeys::A, EKeys::Gamepad_DPad_Left, EKeys::Gamepad_LeftShoulder })) { LakeRead(-1); }
+			if (Hit({ EKeys::Up, EKeys::W, EKeys::Gamepad_DPad_Up })) { LakeRead(-2); }
+			if (Hit({ EKeys::Down, EKeys::S, EKeys::Gamepad_DPad_Down })) { LakeRead(2); }
+			if (Hit({ EKeys::Q, EKeys::B, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { LakeRead(0); }
+		}
+		else
+		{
+			if (Hit({ EKeys::R, EKeys::Gamepad_FaceButton_Top })) { LakeRadio(0); }
+			if (Hit({ EKeys::Right, EKeys::Gamepad_DPad_Right })) { LakeRadio(1); }
+			if (Hit({ EKeys::Left, EKeys::Gamepad_DPad_Left })) { LakeRadio(-1); }
+			if (Hit({ EKeys::B, EKeys::Gamepad_RightShoulder })) { LakeRead(0); }
+			if (SeatFor > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { StandUp(); TickTunnel(Dt); return; }
+		}
+		TickSeat(Dt);
+		TickTunnel(Dt);
+		return;
+	}
 	if (bDriving)
 	{
 		WalkYaw = FMath::Clamp(WalkYaw, -160.f, 160.f);
@@ -782,6 +837,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	}
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && RideDoor(ToTunnel(WalkAt)) >= 0) { EnterVan(RideDoor(ToTunnel(WalkAt))); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && AtBike(ToTunnel(WalkAt))) { EnterBike(); return; }
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && NearSeat()) { SitDown(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && AtCrane(ToTunnel(WalkAt))) { EnterCrane(); return; }
 	// Çömelme: C ya da B basılı tutulur. Düşen birkaç saniyede kalkar. (WalkFall < 0: sınamada çömelik tutar.)
 	WalkFall = WalkFall > 0.f ? FMath::Max(WalkFall - Dt, 0.f) : FMath::Min(WalkFall + Dt, 0.f);
