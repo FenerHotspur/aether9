@@ -123,5 +123,80 @@
   ],
   "telsiz": [],
   "ses_uste_dB": 11.5
+ },
+ {
+  "no": 16,
+  "ad": "ONE STEP",
+  "asil": "gemini_generated_video_287019dc.mp4",
+  "film": "A9_Film_16.mp4",
+  "satir": [
+   {
+    "bas": 0.6,
+    "son": 2.06,
+    "metin": "The last rung."
+   },
+   {
+    "bas": 5.3,
+    "son": 7.77,
+    "metin": "The ground takes the shape of a boot."
+   },
+   {
+    "bas": 8.2,
+    "son": 9.53,
+    "metin": "And keeps it."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 15.4
+ },
+ {
+  "no": 17,
+  "ad": "RED GROUND",
+  "asil": "gemini_generated_video_3b05c130.mp4",
+  "film": "A9_Film_17.mp4",
+  "satir": [
+   {
+    "bas": 0.7,
+    "son": 3.14,
+    "metin": "Seven months, for one small ladder."
+   },
+   {
+    "bas": 4.9,
+    "son": 7.3,
+    "metin": "Here, the sand moves by itself."
+   },
+   {
+    "bas": 7.6,
+    "son": 9.62,
+    "metin": "And the sunset is blue."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 15.2
+ },
+ {
+  "no": 18,
+  "ad": "FIRST FIRE",
+  "asil": "gemini_generated_video_b778d802.mp4",
+  "film": "A9_Film_18.mp4",
+  "satir": [
+   {
+    "bas": 0.4,
+    "son": 2.6,
+    "metin": "Wet snow, and a few warm lamps."
+   },
+   {
+    "bas": 5.0,
+    "son": 7.61,
+    "metin": "Nobody here has done this before."
+   },
+   {
+    "bas": 8.2,
+    "son": 9.46,
+    "metin": "It climbs."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 11.5
  }
 ]

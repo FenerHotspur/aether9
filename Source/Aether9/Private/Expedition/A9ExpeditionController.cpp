@@ -355,6 +355,7 @@ void AA9ExpeditionController::SetPhase(EA9ExPhase New)
 		Astronaut = GetWorld()->SpawnActorDeferred<AA9SurfaceAstronaut>(AA9SurfaceAstronaut::StaticClass(), FTransform::Identity, this, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
 		if (Astronaut) { Astronaut->Setup(Craft.Get(), this); Astronaut->FinishSpawning(Astronaut->StartTransform()); Astronaut->Activate(); }
 		if (bHorizon && TestPilot()) { Rec().FarSide.bRelay = true; }   // sınama yüzeyden başlayabilir
+		if (!bHorizon) { UA9FilmSubsystem::PlayOnce(GetWorld(), 16); }   // "One Step"
 		if (!bHorizon) { Say(TEXT("EX_Eva")); }                          // uzak yüzde ilk adımlar sessizdir
 		Say(TEXT("EX_EvaCrew"));
 		break;

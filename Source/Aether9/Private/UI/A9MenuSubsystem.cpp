@@ -437,7 +437,7 @@ void UA9MenuSubsystem::ActionMission(int32 Index)
 	if (UA9MissionProgram::All()[Index].bBase) { ActionMoonbase(); return; }
 	const EA9MissionStart Start = UA9MissionProgram::All()[Index].Start;
 	if (Start == EA9MissionStart::Expedition) { Program->Expedition() = FA9ExpeditionRecord(); StartExpeditionAt(EA9ExPhase::Preflight); return; }
-	if (Start == EA9MissionStart::Segment) { Program->Expedition() = FA9ExpeditionRecord(); StartExpeditionAt(UA9MissionProgram::All()[Index].SegFrom); return; }
+	if (Start == EA9MissionStart::Segment) { Program->Expedition() = FA9ExpeditionRecord(); StartExpeditionAt(UA9MissionProgram::All()[Index].SegFrom); if (FCString::Strcmp(UA9MissionProgram::All()[Index].Id, TEXT("CFirstOrbit")) == 0) { UA9FilmSubsystem::PlayOnce(GetWorld(), 18); } return; }      // "First Fire"
 	if (AA9ExpeditionController* Expedition = AA9ExpeditionController::Find(GetWorld())) { Expedition->Destroy(); }
 	if (Start != EA9MissionStart::EarthReturn) { StartSession(Start == EA9MissionStart::Orbit); return; }
 	HideMenu();

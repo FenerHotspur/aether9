@@ -742,6 +742,12 @@ Touchdown	Landing
 Dust Settles on Mars	Støvet lægger sig på Mars
 Home	Hjemme
 Three Circles, and the Sea	Tre cirkler, og havet
+One Step	Ét skridt
+The Ground Keeps the Shape of a Boot	Jorden gemmer støvlens form
+Red Ground	Rød jord
+Where the Sunset Is Blue	Hvor solnedgangen er blå
+First Fire	Den første ild
+Wet Snow and a Few Warm Lamps	Våd sne og et par varme lamper
 Night reactor, 20 kW	Natreaktor, 20 kW
 Keeps more of the base awake in the lunar night. Stays in its shielded container	Holder mere af basen vågen i månenatten. Bliver i sin afskærmede container
 Food for four, 60 days	Mad til fire, 60 dage

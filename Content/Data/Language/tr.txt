@@ -742,6 +742,12 @@ Touchdown	Temas
 Dust Settles on Mars	Mars'ta Toz Yere İniyor
 Home	Ev
 Three Circles, and the Sea	Üç Çember ve Deniz
+One Step	Bir Adım
+The Ground Keeps the Shape of a Boot	Zemin Botun İzini Saklar
+Red Ground	Kızıl Toprak
+Where the Sunset Is Blue	Gün Batımının Mavi Olduğu Yer
+First Fire	İlk Ateş
+Wet Snow and a Few Warm Lamps	Sulu Kar ve Birkaç Sıcak Lamba
 Night reactor, 20 kW	Gece reaktörü, 20 kW
 Keeps more of the base awake in the lunar night. Stays in its shielded container	Ay gecesinde üssün daha çoğunu açık tutar. Korumalı kabında kalır
 Food for four, 60 days	Dört kişilik yemek, 60 gün
