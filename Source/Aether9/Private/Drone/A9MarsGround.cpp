@@ -221,6 +221,8 @@ void AA9MarsGround::Tick(float Dt)
 	{
 		const double A = Clock * (k ? 0.006 : 0.011) + k * 2.4 + 0.7, D = k ? 92000.0 : 41000.0;
 		Devils[k]->SetWorldLocationAndRotation(OnGround(FMath::Cos(A) * D, FMath::Sin(A) * D), FRotator(0.0, Clock * 70.0, 0.0));
+		// Hortumu ısınan zemin kaldırır: alçak güneşte olmaz.
+		Devils[k]->SetVisibility(Sun.Z > 0.38);
 	}
 }
 

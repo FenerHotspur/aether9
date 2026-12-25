@@ -366,7 +366,7 @@ void UA9MeteorSubsystem::TickMoon(float Dt, const FVector& Eye)
 		const float Alpha = C.bDown ? 0.f : FMath::Clamp(Age * 4.f, 0.f, 1.f) * FMath::Clamp(1.15f - Age / (bNear ? 22.f : 70.f), 0.f, 1.f) * (C.V.Size() > 2500.0 ? 1.f : 0.85f);
 		// Parça uçarken biraz dağılır.
 		const double S = C.Size * (0.35 + 0.65 * FMath::Min(Age * 0.5, 1.0) + Age * (bNear ? 0.f : 0.03f));
-		Dust->UpdateInstanceTransform(i, FTransform(Face, C.P, FVector(C.bDown ? 0.001 : S)), true, false, true);
+		Dust->UpdateInstanceTransform(i, FTransform(Face * FQuat(FVector::UpVector, i * 2.4), C.P, FVector(C.bDown ? 0.001 : S)), true, false, true);
 		Dust->SetCustomDataValue(i, 0, Alpha, false);
 	}
 	Dust->MarkRenderStateDirty();
