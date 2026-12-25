@@ -104,8 +104,8 @@ LB=[(100,s_*40,58) for s_ in(-1,1)]
 for p in LB: p=V(p);n=(V((40,0,0))-p).normalized();g.don(p-n*3,n,[(0,0),(0,6),(4,7),(5,6.4)],'GRI',28);g.don(p-n*3,n,[(3.6,0),(3.6,6.2)],'BEYAZ',28)
 def ag(m0,w,h,n):                                         # yük filesi
     e=(duvar(96,.9,9)-duvar(56,.9,9));
-g.yastik(duvar(52,2*pi-1.05,13),(34,26,16),'KEPLIN2',None,2.6,2.4);g.yastik(duvar(48,1.05,13),(38,24,17),'KAYIS',None,2.6,2.4)
-for s_ in(-1,1):
+g.yastik(duvar(48,1.05,13),(38,24,17),'KAYIS',None,2.6,2.4)
+for s_ in(1,):   # yalnız sağda: solda pencereye bakılır
     for q in range(5): g.boru([duvar(34+q*9,s_*(.72+z*.11),19+4*math.sin(z/6*pi)*0+2) for z in range(7)],.28,'KAYIS',5)
     for z in range(7): g.boru([duvar(34+q*9,s_*(.72+z*.11),21) for q in range(5)],.28,'KAYIS',5)
 # elle çevrilen valf (1971'den sonra eklenen): sol koltuğun önünde, panelin sol kenarında

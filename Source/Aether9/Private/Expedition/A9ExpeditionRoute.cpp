@@ -159,8 +159,9 @@ FString A9Base::RouteGap()
 		{
 			if (!R.Lead(P, To, Left)) { Bad += FString::Printf(TEXT("%.0f %.0f: yol yok | "), From.X, From.Y); break; }
 			if (Left < 0.5) { break; }
-			if (Left > Was + 0.5) { Bad += FString::Printf(TEXT("%.0f %.0f: %.1f %.1f noktasında uzaklaşıyor | "), From.X, From.Y, P.X, P.Y); break; }
-			Was = Left;
+			if (Left > Was + 2.5) {      // köşede komşu kare değişince sayı bir iki metre oynar; asıl ölçü varıştır
+				 Bad += FString::Printf(TEXT("%.0f %.0f: %.1f %.1f noktasında uzaklaşıyor | "), From.X, From.Y, P.X, P.Y); break; }
+			Was = FMath::Min(Was, Left);
 			const FVector2D D = To - P;
 			P = D.Size() < 0.5 ? To : P + D.GetSafeNormal() * 0.5;
 		}

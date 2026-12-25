@@ -28,14 +28,15 @@ namespace
 			{ 31, TEXT("teknisyen"), nullptr, 1.0f, true, { { SX + 3.3, SY + 0.7, 150.0, 26.f, D::Wait }, { SX + 1.9, SY - 2.7, 215.0, 34.f, D::Wait }, { SX - 3.4, SY - 2.4, 90.0, 12.f, D::Wait }, { SX - 4.2, SY - 1.0, 60.0, 40.f, D::Wait } } },
 			{ 36, TEXT("sef"), TEXT("Pano"), 0.9f, true, { { SX + 16.2, SY + 3.4, 175.0, 40.f, D::Write }, { SX + 9.2, SY + 1.9, 180.0, 28.f, D::Wait }, { SX + 14.0, SY - 6.0, 160.0, 36.f, D::Write } } },
 			{ 32, TEXT("hademe"), TEXT("Firca"), 0.75f, false, { { 52.55, 13.0, 90.0, 14.f, D::Sweep }, { 52.55, 19.0, 90.0, 16.f, D::Sweep }, { 52.55, 25.0, 90.0, 14.f, D::Sweep }, { 52.55, 32.0, 90.0, 18.f, D::Sweep }, { 52.55, 38.0, 180.0, 20.f, D::Wait } } },
-			{ 33, TEXT("muhendis"), TEXT("Pano"), 1.15f, false, { { 56.5, 84.1, 0.0, 18.f, D::Write }, { 74.0, 84.1, -90.0, 14.f, D::Wait }, { 92.0, 84.1, 180.0, 24.f, D::Write } } },
+			// 33 ile 41'in turu aynı uzunluktadır (130 s): her turda 53 saniye aynı yerde durup konuşurlar.
+			{ 33, TEXT("muhendis"), TEXT("Pano"), 1.15f, false, { { 56.5, 84.1, 0.0, 20.00f, D::Write }, { 75.2, 84.1, -90.0, 46.00f, D::Wait }, { 92.0, 84.1, 180.0, 10.11f, D::Write } } },
 			{ 34, TEXT("guvenlik"), nullptr, 0.9f, false, { { 51.3, -68.6, 170.0, 60.f, D::Guard }, { 51.4, -61.5, 180.0, 22.f, D::Guard } } },
 			{ 35, TEXT("biletci"), nullptr, 1.0f, false, { { 39.6, 57.5, 0.0, 30.f, D::Wait }, { 39.8, 66.5, -30.0, 24.f, D::Wait } } },
 			{ 37, TEXT("yol iscisi"), TEXT("Kurek"), 0.8f, false, { { 70.0, 121.9, 90.0, 40.f, D::Dig }, { 71.3, 122.4, 150.0, 30.f, D::Dig }, { 68.4, 121.8, 0.0, 14.f, D::Wait } } },
 			{ 38, TEXT("hatci"), nullptr, 0.9f, false, { { 60.0, -8.4, 90.0, 40.f, D::Wait }, { 66.0, -9.2, 100.0, 12.f, D::Wait }, { 61.0, -8.7, 120.0, 26.f, D::Wait } } },
 			{ 39, TEXT("korucu"), TEXT("Durbun"), 0.95f, false, { { 53.2, -99.0, -20.0, 45.f, D::Watch }, { 50.6, -91.0, -60.0, 18.f, D::Wait }, { 54.0, -101.8, 10.0, 38.f, D::Watch } } },
 			{ 40, TEXT("supurgeci"), TEXT("Supurge"), 0.7f, false, { { 42.25, 12.0, 90.0, 16.f, D::Sweep }, { 42.25, 18.5, 90.0, 14.f, D::Sweep }, { 42.25, 26.0, 90.0, 18.f, D::Sweep }, { 42.25, 34.0, 0.0, 16.f, D::Wait } } },
-			{ 41, TEXT("rehber"), nullptr, 1.0f, false, { { 63.5, 84.4, -90.0, 34.f, D::Wait }, { 82.0, 84.0, -80.0, 28.f, D::Wait }, { 74.0, 83.8, -100.0, 20.f, D::Wait } } },
+			{ 41, TEXT("rehber"), nullptr, 1.0f, false, { { 63.5, 84.4, -90.0, 8.00f, D::Wait }, { 82.0, 84.0, -80.0, 41.88f, D::Wait }, { 73.9, 83.8, -100.0, 46.00f, D::Wait } } },
 			{ 42, TEXT("temizlikci"), TEXT("Supurge"), 0.75f, false, { { 53.6, 134.0, 20.0, 18.f, D::Sweep }, { 53.8, 140.5, 0.0, 16.f, D::Sweep }, { 53.6, 147.0, -20.0, 20.f, D::Sweep }, { 53.2, 151.5, 180.0, 14.f, D::Wait } } } };
 		return J;
 	}
@@ -193,6 +194,19 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 	const FVector Dir = To.GetSafeNormal();
 	double WantYaw = bThere ? -At.Yaw : Dir.Rotation().Yaw, WantV = 0.0;
 	if (bThere && J.Stops[Stop].Do != EStaffDo::Dig && S.Hello > 0.f) { WantYaw = FMath::RadiansToDegrees(FMath::Atan2(-(You.Y - Here.Y), You.X - Here.X)); }
+	// Yan yana duran iki kişi birbirine döner ve sırayla konuşur (gerçek sohbet kayıtları). Sesleri kaydedilmedi: oyuncu beş metreye gelince susup ona bakarlar, sessiz konuşan ağız görülmez.
+	int32 Mate = -1;
+	if (bThere && At.Do == EStaffDo::Wait)
+	{
+		for (int32 k = 0; k < Staff.Num(); ++k)
+		{
+			if (k == I || !Staff[k].Body || !Staff[k].bThere || FVector::Dist2D(Staff[k].P, S.P) > 260.0) { continue; }
+			FVector2D P2; int32 St2; double In2; bool bGo2;
+			StaffAt(StaffJobs()[k], Clock, P2, St2, In2, bGo2);
+			if (StaffJobs()[k].Stops[St2].Do == EStaffDo::Wait) { Mate = k; break; }
+		}
+	}
+	if (Mate >= 0 && S.Hello <= 0.f) { WantYaw = (Staff[Mate].P - S.P).Rotation().Yaw; }
 	if (!bThere)
 	{
 		const double Err = FMath::Abs(FMath::FindDeltaAngleDegrees(S.Yaw, WantYaw)), Top = J.Pace * StaffBrisk * 100.0 * (S.Hold > 0.f ? 1.7 : 1.12);
@@ -360,7 +374,9 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 	}
 	S.Body->SetPower((J.bSilo ? 1.35f * FMath::Clamp(SiloPower < 0.f ? 0.12f : SiloPower / 5.f, 0.12f, 1.f) : FMath::Lerp(1.42f, 0.09f, Dawn)));
 	S.Body->Place(RoomNow, Hips, S.Yaw);
-	S.Body->Step(Dt, RoomNow.TransformPosition(LookTo), false, FVector2D::ZeroVector, Act);
+	const bool bTurn = Mate >= 0 && ((FMath::FloorToInt(Clock / 9.0) + (I < Mate ? 0 : 1)) & 1) == 0;
+	if (Mate >= 0 && Far > 5.0) { LookTo = Staff[Mate].P + FVector(0.0, 0.0, Staff[Mate].Up + 158.0); }
+	S.Body->Step(Dt, RoomNow.TransformPosition(LookTo), bTurn && Far > 5.0, FVector2D::ZeroVector, Act);
 
 	// ---- Elindeki ve ayağının dibindeki gölge
 	if (S.Prop)

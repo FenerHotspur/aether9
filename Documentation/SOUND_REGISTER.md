@@ -37,4 +37,4 @@ Made by `python3 Tools/a9_ses_kaydi.py` on 24 December 2026. One line for each o
 ## Open
 - Nobody has mixed the whole game by ear on headphones and on speakers.
 - The station and the rover still use flat sound without a place.
-- Sonniss GDC, Freesound and NASA audio were allowed by the owner. None has been added so far.
+- Sonniss GDC, Freesound and NASA audio were allowed by the owner. First one added on 26 December 2026: crane idle and start (`SW_DV_M2_0_B`, `_0_Y`, `_Mars`) from freesound.org 487161, craigsmith, "Old Large Truck Start Idle Out", CC0, HQ mp3 preview. A six-cylinder engine at about 585 rpm. Higher engine speeds are still computed. Not heard in the game yet.

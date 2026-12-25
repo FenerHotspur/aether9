@@ -15,7 +15,7 @@
 | 8 Audio, music, cinematics | Music pieces exist, owner's ear needed | Room and door graph for occlusion |
 | 9 History and science | `REALISM_REGISTER.md` | White room and tower entries |
 | 10 Progression | Career, stations, base growth exist | Reasons to come back to places |
-| 11 Performance | v40 is the last measured chain | Cost of new shadows and reflections; Low, Medium, High |
+| 11 Performance | The newest full measurement on file is v31 (`Documentation/Olcum`): menu 59.5, descent 55.3, base 67.6, surface 59.0 FPS. v32 to v40 have no complete chain on file | Cost of new shadows and reflections; Low, Medium, High |
 | 12 Regression and package | Release gate never run on v36 to v40 | v41: package, measure, gate |
 
 ## Dependency map

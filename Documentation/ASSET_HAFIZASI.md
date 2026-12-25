@@ -87,3 +87,15 @@ Sincap (05_sincap, 16:49; beş poz: dört ayak, dikilme, koşu, tırmanma, palam
 
 ## 22. Kadro (25 Aralık 17:03, 3 pafta, 12 kişi)
 `Paketler_2412/kadro/prompts.txt`. Mühendis, güvenlikçi (güney kapısı), müze rehberi, biletçi, hademe, temizlikçi, teknisyen ve şefi (Silo-4, hangar), yol işçisi, hatçı, korucu (göl ve orman yolu), süpürgeci. Herkesin gün programı ve bilinen bir yeri olur; önce iki kişiyle denenir. Armalar kurgusal Cape Halcyon armasıdır.
+
+## 23. Tarihi görevler (18 resim, 2026-12-26 01:00) `Paketler_2512/tarihi_gorevler`
+T01 Soyuz kaplaması ve M01/M02 bozkırları Soyuz kabininde. T02-T08, M03-M05 ve R01-R05 Apollo 1, Challenger ve Columbia görevlerini bekler. Manzaralar 1493x640: yalnız küçük pencere ve uzak ufuk. R resimlerinin ölçüsü ve düğme yeri gerçek değildir, yalnız örnektir.
+
+## 24. Kumaşlar (8 resim, 2026-12-26 01:09) `Paketler_2512/kumas`
+K01, K02, K04, K05 çalışanların kıyafetinde iplik kabartısı (`Tools/a9_kms_kur.py`). AÇIK: K03 bekçi, K06 bot, K07 iş eldiveni, K08 uzay eldiveni parmakları.
+
+## 25. Hareket kayıtları (2026-12-26 01:17)
+Anderson Rohr 03 "Talking and Interacting", 07 "Everyday Actions 2": ticari kullanım serbest, tek başına dağıtılmaz; depoya konmaz. Oyunda: etrafa bakış, ayakta ve oturarak sohbet. AÇIK: kitap okuma, araç sürme, uyanma, yatma, kahvaltı.
+
+## Ses kararı (2026-12-26 01:17)
+Thomas Marlow'un sesi 1 numaradır (sahibin seçimi).

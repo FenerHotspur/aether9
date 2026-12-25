@@ -223,3 +223,18 @@ Every row marked wrong or decorative is work, not a feature.
 - Model: masses from 0.18 to 0.72 kg, gravity 9.81 m/s2, sound by material.
 - Simplifications: masses, torch brightness (15,000 cd) and the count lamp are estimates. A tool that falls into the pit comes back to its place, so the count can always be finished.
 - Tests: not seen in the game yet.
+
+## Soyuz 11, alternate history (2026-12-26)
+- Reference: NASA Office of Safety and Mission Assurance, "Descent Into the Void"; Sven Grahn, "The Soyuz-11 disaster"; russianspaceweb.com.
+- Model: choked flow out of a 4.0 m3 cabin. Only a 35 mm opening empties it in about the recorded time (computed 121 s, recorded 112 s); 10 mm does not. Limit for the crew 55 kPa.
+- Simplifications: the height curve between separation and landing is approximate. Burn length differs between sources; 187 s is used. The cabin layout is approximate.
+- Alternate history: the changes the player chooses were made after 1971. All three men live in every difficulty. The recorded loss is told on its own page and never shown.
+- Tests: self-test "tarihi ucuslar" passed on 26 December (editor). Trial seen in the editor.
+
+## Soyuz 1, alternate history (2026-12-26)
+- Reference: The Space Review 3226 and 3229; russianspaceweb.com "Soyuz-1 investigation".
+- Model: capsule 2,800 kg from 9.5 km, small parachute 17 s to about 40 m/s, main parachute 1,000 m2, reserve 570 m2. Under the small parachute alone it lands at 25 m/s (sources give 26 to 30, one gives 40) and 11.6 minutes early (source: more than 10).
+- Assumptions: contact area and friction in the container are not published. They were chosen to give the recorded result and are marked as assumptions in the code.
+- Simplifications: turning the ship is one axis only; the capsule has no wind and does not swing.
+- Alternate history: Vladimir Komarov lives in every difficulty. If the player is late, the reserve is freed automatically.
+- Tests: numbers checked outside the game; self-test written, not run yet.
