@@ -107,6 +107,7 @@
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 #include "Spacecraft/SpacecraftWarnings.h"
+#include "Materials/Material.h"
 
 namespace
 {
@@ -761,6 +762,12 @@ namespace
 						{ FString WatchText; const bool bWatch = A9Cascade::WatchTest(WatchText); X.Check(TEXT("CASCADE-09: kararlar ve sonuc"), bWatch, WatchText); }
 						{ FString DeskText; const bool bDesk = A9Helios::DeskTest(DeskText); X.Check(TEXT("HELIOS-9: emirler ve sonuc"), bDesk, DeskText); }
 						{ FString NivText; const bool bNiv = A9Comet::SelfTest(NivText); X.Check(TEXT("Kuyruklu yildiza konus"), bNiv, NivText); }
+						{
+							// Kokpit penceresinin iç camı ucuz malzemeye bağlı kalmalı: pahalısı RX 560X'te kare başına 2,9 ms (ProfileGPU, 25 Aralık 2026).
+							const UMaterialInterface* Pane = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/_Project/Cockpit/v3/Malzeme/MI_A9_Ic_Cam.MI_A9_Ic_Cam"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+							const UMaterial* PaneBase = Pane ? Pane->GetMaterial() : nullptr;
+							X.Check(TEXT("kokpit cami: ucuz malzeme bagli"), PaneBase && PaneBase->GetFName() == FName(TEXT("M_A9_Cam_Hafif")), PaneBase ? PaneBase->GetName() : FString(TEXT("cam yok")));
+						}
 						{ FString RockText; const bool bRockOk = A9Rock::SelfTest(RockText); X.Check(TEXT("A9-NEO-442: bak, tart, vur"), bRockOk, RockText); }
 						{ FString SunText; const bool bSun = A9Helios::SelfTest(SunText); X.Check(TEXT("HELIOS-9: isinim, kalkan acisi ve tekerlekler"), bSun, SunText); }
 						{ FString DefText; const bool bDef = A9Defense::SelfTest(DefText); X.Check(TEXT("gezegen savunmasi: DART ve Celyabinsk ile olculur"), bDef, DefText); }

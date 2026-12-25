@@ -1,7 +1,11 @@
 AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development)
 ==============================================================================
 
-YENI: DEMO v37 (25 ARALIK 2026)  -  KARANLIK KAYA
+YENI: DEMO v38 (25 ARALIK 2026)  -  SON RESIMLER VE ALARM
+  A9-NEO-442     Vurustan once aracin gonderdigi son resimler gelir. Q: gec.
+  Rampa          Guvertede kirmizi ALARM kutusu: onunde durup bak, E (X). Goktasi parlarsa kolu hemen cek.
+
+ONCEKI: DEMO v37 (25 ARALIK 2026)  -  KARANLIK KAYA
   A9-NEO-442     Mars gemisinin gozlem odasindaki masa (E), en alt satir: Dosyayi ac. Kasif gonder, haritasini cikar, tart, sonra vur.
                  Her aracin son gune kadar yolu cevrilebilir. Ikinci araliga dikkat: fazla itmek de hatadir.
 

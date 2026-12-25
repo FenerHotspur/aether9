@@ -1,12 +1,19 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
+## 2026-12-25 - Demo_v38
+### Added
+- A9-NEO-442: the last pictures of the craft, one a second, before each blow. They show whether the ground is loose or hard.
+- Launch pad: an alarm handle and a siren. After the flash of the air burst there are 99 seconds to get people away from the windows.
+### Fixed
+- Cockpit window: the inner glass had fallen back to an expensive material on 25 December at 01:39. It cost 2.9 ms in every frame with a view through the window. A software check now guards it.
+
 ## 2026-12-25 - Demo_v37
 ### Added
 - A9-NEO-442: a dark rock beside the Sun. Look, send a scout, weigh, strike, and turn craft away in time. Too much push is also a mistake.
 - Crew: coveralls with zips, pockets and name strips, and a new surface suit, both after the developer's pictures.
 ### Fixed
-- Helmet glass: the drawing of a crack was calculated on every pixel even without a crack. It cost 3 ms since v35.
+- Helmet glass: the drawing of a crack is skipped when there is no crack. (No measurable gain; the loss since v35 had another cause, see v38.)
 - Station: large textures of the Moon are let go while the player is in Earth orbit.
 
 ## 2026-12-25 - Demo_v36

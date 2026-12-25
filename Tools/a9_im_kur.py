@@ -96,7 +96,9 @@ def _():
         m=eal.load_asset(y)
         if not m: R['hata'].append('cam yok '+y);continue
         pr=m.get_editor_property('parent');D[y]={'ebeveyn':pr.get_path_name().split('.')[0],'skaler':{str(k):mel.get_material_instance_scalar_parameter_value(m,k) for k in mel.get_scalar_parameter_names(m)}}
-        mel.set_material_instance_parent(m,eal.load_asset('/Game/_Project/Art/Materials/Kokpit/M_A9_Cam'))
+        # Ucuz cam (a9_wk_kur.py) varsa o kalır: bu betik 25 Aralık'ta pahalısını geri bağlayıp her karede 2,9 ms yemişti
+        hf='/Game/_Project/Art/Materials/Kokpit/M_A9_Cam_Hafif'
+        mel.set_material_instance_parent(m,eal.load_asset(hf if y.endswith('MI_A9_Ic_Cam') and eal.does_asset_exist(hf) else '/Game/_Project/Art/Materials/Kokpit/M_A9_Cam'))
         mel.set_material_instance_texture_parameter_value(m,'WearTex',eal.load_asset('/Game/_Project/Art/Cockpit/Dokular/Asinma/T_A9_Asinma'))
         mel.set_material_instance_scalar_parameter_value(m,'BaseOpacity',.010);mel.set_material_instance_scalar_parameter_value(m,'GlassDust',.035)
         mel.set_material_instance_vector_parameter_value(m,'Tint',unreal.LinearColor(.020,.022,.024,1));mel.update_material_instance(m);eal.save_loaded_asset(m)
