@@ -13,17 +13,20 @@
     {
      "name": "Virgil I. Grissom",
      "role": "Command Pilot",
-     "photo": ""
+     "photo": "Virgil_I_Grissom",
+     "photo_id": "s64-32110"
     },
     {
      "name": "Edward H. White II",
      "role": "Senior Pilot",
-     "photo": ""
+     "photo": "Edward_H_White_II",
+     "photo_id": "S66-35219"
     },
     {
      "name": "Roger B. Chaffee",
      "role": "Pilot",
-     "photo": ""
+     "photo": "Roger_B_Chaffee",
+     "photo_id": "S64-31447"
     }
    ],
    "real": "A fire during a launch rehearsal on the pad took the lives of all three men.",
@@ -133,37 +136,44 @@
     {
      "name": "Francis R. Scobee",
      "role": "Commander",
-     "photo": ""
+     "photo": "Francis_R_Scobee",
+     "photo_id": "S84-39408"
     },
     {
      "name": "Michael J. Smith",
      "role": "Pilot",
-     "photo": ""
+     "photo": "Michael_J_Smith",
+     "photo_id": "Michael_Smith_(NASA)"
     },
     {
      "name": "Ellison S. Onizuka",
      "role": "Mission Specialist",
-     "photo": ""
+     "photo": "Ellison_S_Onizuka",
+     "photo_id": "S86-25964"
     },
     {
      "name": "Judith A. Resnik",
      "role": "Mission Specialist",
-     "photo": ""
+     "photo": "Judith_A_Resnik",
+     "photo_id": "Judith_A._Resnik,_official_portrait"
     },
     {
      "name": "Ronald E. McNair",
      "role": "Mission Specialist",
-     "photo": ""
+     "photo": "Ronald_E_McNair",
+     "photo_id": "S85-36539"
     },
     {
      "name": "Gregory B. Jarvis",
      "role": "Payload Specialist",
-     "photo": ""
+     "photo": "Gregory_B_Jarvis",
+     "photo_id": "S85-25624"
     },
     {
      "name": "S. Christa McAuliffe",
      "role": "Payload Specialist, Teacher in Space",
-     "photo": ""
+     "photo": "S_Christa_McAuliffe",
+     "photo_id": "S85-41239"
     }
    ],
    "real": "The vehicle broke apart 73 seconds after launch. All seven died.",
@@ -183,37 +193,44 @@
     {
      "name": "Rick D. Husband",
      "role": "Commander",
-     "photo": ""
+     "photo": "Rick_D_Husband",
+     "photo_id": "KSC-00pp1520"
     },
     {
      "name": "William C. McCool",
      "role": "Pilot",
-     "photo": ""
+     "photo": "William_C_McCool",
+     "photo_id": "KSC-02pp0491"
     },
     {
      "name": "Kalpana Chawla",
      "role": "Mission Specialist",
-     "photo": ""
+     "photo": "Kalpana_Chawla",
+     "photo_id": "KSC-02pd1127"
     },
     {
      "name": "David M. Brown",
      "role": "Mission Specialist",
-     "photo": ""
+     "photo": "David_M_Brown",
+     "photo_id": "KSC-02pp0488"
     },
     {
      "name": "Laurel B. Clark",
      "role": "Mission Specialist",
-     "photo": ""
+     "photo": "Laurel_B_Clark",
+     "photo_id": "KSC-02pd1055"
     },
     {
      "name": "Michael P. Anderson",
      "role": "Payload Commander",
-     "photo": ""
+     "photo": "Michael_P_Anderson",
+     "photo_id": "S95-10761"
     },
     {
      "name": "Ilan Ramon",
      "role": "Payload Specialist",
-     "photo": ""
+     "photo": "Ilan_Ramon",
+     "photo_id": "KSC-02pp0490"
     }
    ],
    "real": "The ship broke up on the way home. All seven died.",
