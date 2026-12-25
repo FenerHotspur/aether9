@@ -27,7 +27,7 @@ KD={'31':dict(ad='teknisyen',taban='00',resim='02_temizlik_bakim.jpg',ort=850,
   z=[(726,0),(685,11.5),(555,50.4),(444,82.5),(350,108.7),(244,135),(189,150),(158,157.5)],
   gov=[(162, 475, 544), (190, 434, 589), (244, 441, 585), (290, 441, 578), (350, 441, 582), (400, 439, 584), (444, 437, 584)],
   bac=[(444, 437, 508, 509, 584), (500, 436, 496, 520, 584), (555, 436, 490, 525, 584), (620, 436, 488, 529, 584), (685, 434, 486, 532, 585)],
-  bot=(423, 477, 543, 594),kol=((438, 205), (417, 306), (403, 399)),siva=0.68,kolr=[(0,9.),(.4,8.6),(.66,8.2),(.69,6.3),(1,5.6),(1.3,5.2),(1.6,4.4),(2,3.3)],kumas=(470, 290, 500, 335),pan=(445, 470, 487, 640),sac=[0.012, 0.01, 0.009],
+  bot=(423, 477, 543, 594),kol=((438, 205), (417, 306), (403, 399)),siva=0.68,kolr=[(0,9.),(.4,8.6),(.66,8.2),(.69,6.3),(1,5.6),(1.3,5.2),(1.6,4.4),(2,3.3)],kumas=(470, 290, 500, 335),pan=(446,470,480,640),sac=[0.012, 0.01, 0.009],
   yuz=dict(goz=((497, 108), (523, 108)),burun=124,agiz=136,cene=155,sac=99),bel=(344, 368),sapka=dict(x=508,h=[(45,4),(48,24),(60,45),(72,47),(82,38),(94,34),(99,33)],siper=5)),
  '35':dict(ad='biletci',taban='00',resim='01_istasyon_muze.jpg',ort=1166,
   z=[(727,0),(686,11.5),(555,50.4),(447,82.5),(361,108.7),(247,135),(190,150),(164,157.5)],
@@ -51,7 +51,7 @@ KD={'31':dict(ad='teknisyen',taban='00',resim='02_temizlik_bakim.jpg',ort=850,
   z=[(713,0),(675,11.5),(547,50.4),(441,82.5),(355,108.7),(252,135),(199,150),(166,157.5)],
   gov=[(166, 486, 561), (199, 439, 604), (252, 450, 593), (300, 450, 593), (349, 454, 589), (400, 454, 593), (441, 450, 593)],
   bac=[(441, 450, 519, 521, 593), (495, 446, 511, 536, 595), (547, 443, 500, 546, 598), (620, 446, 489, 554, 596), (675, 436, 486, 555, 604)],
-  bot=(425, 486, 555, 612),kol=((444, 213), (425, 309), (414, 388)),siva=1.1,kolr=[(0,8.6),(.35,7.6),(.9,6.8),(1.08,6.8),(1.11,4.8),(1.6,4.2),(2,3.2)],kumas=(470, 290, 508, 338),pan=(460, 500, 498, 570),sac=[0.03, 0.022, 0.016],
+  bot=(425, 486, 555, 612),kol=((444, 213), (425, 309), (414, 388)),siva=1.1,kolr=[(0,8.6),(.35,7.6),(.9,6.8),(1.08,6.8),(1.11,4.8),(1.6,4.2),(2,3.2)],kumas=(470, 290, 508, 338),pan=(456,505,490,556),sac=[0.03, 0.022, 0.016],
   yuz=dict(goz=((509, 112), (534, 112)),burun=129,agiz=139.6,cene=157,sac=107),bel=(349, 374),sapka=dict(x=520,h=[(53,3),(55,13),(62,24),(75,31),(93,35),(98,40),(103,45),(106,46)])),
  '39':dict(ad='korucu',taban='00',resim='03_yol_saha.jpg',ort=842,
   z=[(713,0),(670,11.5),(549,50.4),(449,82.5),(354,108.7),(252,135),(195,150),(163,157.5)],
@@ -89,7 +89,7 @@ def bolge(V,T,UV,S,Q):                                                     # ü�
         A[y0:y1+1,x0:x1+1][q]=np.c_[(a[...,None]*q_[0]+b[...,None]*q_[1]+c[...,None]*q_[2])[q],np.ones(q.sum())]
     return A
 def karo(I,k,x,y,ol):                                                      # temiz kumaş parçası, aynalı döşeme; büyük lekeler tekrarlanmasın diye alçak frekansı yumuşar
-    x0,y0,x1,y1=k;p=I[y0:y1,x0:x1];p=cv2.resize(p,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC);dus=cv2.GaussianBlur(p,(0,0),50);p=p/np.maximum(dus,.03)*p.reshape(-1,3).mean(0)*(.55+.45*dus/dus.mean());h,w=p.shape[:2]
+    x0,y0,x1,y1=k;p=I[y0:y1,x0:x1];p=cv2.resize(p,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC);dus=cv2.GaussianBlur(p,(0,0),50);p=p/np.maximum(dus,.03)*p.reshape(-1,3).mean(0)*(.55+.45*dus/dus.mean());or_=p.reshape(-1,3).mean(0);p=or_+(p-or_)*.42;h,w=p.shape[:2]
     u=np.abs((x/ol*4)%(2*w-2)-(w-1));v=np.abs((y/ol*4)%(2*h-2)-(h-1));a=cv2.remap(p.astype('f'),u.astype('f'),v.astype('f'),cv2.INTER_LINEAR);u2=np.abs((x*.83/ol*4+y*.21*4+371)%(2*w-2)-(w-1));v2=np.abs((y*.87/ol*4-x*.19*4+533)%(2*h-2)-(h-1));b=cv2.remap(p.astype('f'),u2.astype('f'),v2.astype('f'),cv2.INTER_LINEAR)
     g=np.clip(.5+1.1*(np.sin(x*.052+1.3*np.sin(y*.031))+np.sin(y*.043+1.7*np.sin(x*.027)))/2,0,1)[...,None];return a*g+b*(1-g)      # iki döşeme karışır: ayna deseni göze batmaz
 def yap(no):
@@ -146,7 +146,7 @@ def yap(no):
     arka=karo(I,ka_,kx/CM+300,ky/CM+900,1.);arp=karo(I,pa_,kx/CM+300,ky/CM+900,1.);bl=((y>(C['bel'][0]+C['bel'][1])/2)&~ku).reshape(sh);arka=np.where(bl[...,None],arp,arka)
     if 'kolk' in C: arka=np.where(ku.reshape(sh)[...,None],karo(I,C['kolk'],kx/CM+300,ky/CM+900,1.),arka)
     sm_=(ku&(tk<min(C['siva']-.1,.9))&(tk>.05)&(on>.45)&v.ravel()).reshape(sh)&~fon                # sırtın rengi, kolun önündeki kumaşa uyar
-    if sm_.sum()>200: arka=arka*np.clip(np.median(re[sm_],0)/np.maximum(np.median(arka[ku.reshape(sh)&v],0),.02),.7,1.6)*(1. if 'pan' not in C else np.where(bl[...,None],1/np.clip(np.median(re[sm_],0)/np.maximum(np.median(arka[ku.reshape(sh)&v],0),.02),.7,1.6),1.))
+    if sm_.sum()>200 and 'etek' not in C: arka=arka*np.clip(np.median(re[sm_],0)/np.maximum(np.median(arka[ku.reshape(sh)&v],0),.02),.7,1.6)*(1. if 'pan' not in C else np.where(bl[...,None],1/np.clip(np.median(re[sm_],0)/np.maximum(np.median(arka[ku.reshape(sh)&v],0),.02),.7,1.6),1.))
     ten=cv2.GaussianBlur(BG,(0,0),4)[int(O[1:,1].mean()*3)+30,int(O[1:,0].mean()*3)];ko=(ku&(tk>C['siva'])).reshape(sh);tn=np.ones((S,S,3),'f')*ten
     arka=np.where(ko[...,None],tn*(.94+.06*np.sin(tk*9).reshape(sh)[...,None]),arka);bo=(bt&~ku).reshape(sh);br=np.median(I[int(C['z'][0][0])-30:int(C['z'][0][0])-12,(b0+b1)//2-15:(b0+b1)//2+15].reshape(-1,3),0)
     if 'etek' in C: arka=np.where(((y>C['etek'][-1][0]-12)&~ku).reshape(sh)[...,None],np.median(BG[int((C['etek'][-1][0]+25)*3):int((C['etek'][-1][0]+60)*3),int((C['bac'][3][1]+8)*3):int((C['bac'][3][2]-8)*3)].reshape(-1,3),0),arka)
