@@ -160,6 +160,8 @@ public:
 	void SetHurry(bool bOn) { bHurry = bOn; }
 	void ApplyWay(int32 Way);
 	FString DebugText() const;
+	/** Sınama: beyaz odadaki dokunulan eşya. */
+	FString RoomText() const;
 	const FA9TrajectorySimulation& GetSim() const { return Sim; }
 	/** Yerel çerçeve (dünya eksenleri) -> eylemsiz: X ilerleme, Z referans cisimden yukarı. */
 	FQuat LocalFrame(bool& bMoon) const;
@@ -436,7 +438,6 @@ private:
 	// ---- Beyaz oda (A9ExpeditionRoom.cpp): dokunulan eşya
 	void TickRoom(float Dt);
 	void ClearRoom();
-	FString RoomText() const;
 	UPROPERTY(Transient) TObjectPtr<class UA9Touch> RoomTouch;
 	UPROPERTY(Transient) TObjectPtr<class ACameraActor> RoomEye;
 

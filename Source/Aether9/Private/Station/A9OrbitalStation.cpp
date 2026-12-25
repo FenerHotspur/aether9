@@ -910,6 +910,6 @@ bool AA9OrbitalStation::Spot(const FString& Name)
 FString AA9OrbitalStation::DebugText() const
 {
 	const FA9StationRecord& R = Rec();
-	return FString::Printf(TEXT("Istasyon: konum %s, elde %d, gemi %.0f kg, depo %.0f kg, alınan %.0f, rafta %d + %d, bekleyen %d, yüklenen %d, teslimat %d, düzey %d, pilot %d"), *At.ToCompactString(), Hands, ShipKg ? *ShipKg : -1.f, R.TankKg, VisitKg,
-		A9Station::Count(R, false), A9Station::Count(R, true), R.Arrived.Num(), R.ShipLoad, R.Deliveries, R.Level, PilotStep);
+	return FString::Printf(TEXT("Istasyon: konum %s, elde %d, gemi %.0f kg, depo %.0f kg, alınan %.0f, rafta %d + %d, bekleyen %d, yüklenen %d, teslimat %d, düzey %d, pilot %d, %s"), *At.ToCompactString(), Hands, ShipKg ? *ShipKg : -1.f, R.TankKg, VisitKg,
+		A9Station::Count(R, false), A9Station::Count(R, true), R.Arrived.Num(), R.ShipLoad, R.Deliveries, R.Level, PilotStep, Touch ? *Touch->State() : TEXT("dokunma yok"));
 }
