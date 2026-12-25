@@ -25,6 +25,22 @@ namespace
 	constexpr double FishG = 9.81, RingLife = 3.4;
 	constexpr int32 FryCount = 14;
 	FVector LakeUe(const FVector& P) { return FVector(P.X, -P.Y, P.Z) * 100.0; }
+	/** Sincabın iskeledeki yolu: kıyıdan, sandalyenin sağından öne. */
+	const FVector2D FriendRoad[] = { { 57.2, -105.2 }, { 60.5, -105.5 }, { 63.6, -105.80 }, { 66.2, -105.95 }, { 67.22, -105.66 } };
+	FVector2D FriendAt(double& S, FVector2D& Way, bool& bEnd)
+	{
+		bEnd = false;
+		double Left = FMath::Max(S, 0.0);
+		for (int32 i = 0; i + 1 < UE_ARRAY_COUNT(FriendRoad); ++i)
+		{
+			const FVector2D D = FriendRoad[i + 1] - FriendRoad[i];
+			Way = D.GetSafeNormal();
+			if (Left < D.Size()) { return FriendRoad[i] + Way * Left; }
+			Left -= D.Size();
+		}
+		S -= Left; bEnd = true;
+		return FriendRoad[UE_ARRAY_COUNT(FriendRoad) - 1];
+	}
 	FString LakeMesh(const TCHAR* N) { return FString(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_")) + N; }
 }
 
@@ -47,6 +63,8 @@ void AA9ExpeditionController::BuildLake()
 		Fry->RegisterComponent();
 		for (int32 i = 0; i < FryCount; ++i) { Fry->AddInstance(FTransform::Identity); }
 	}
+	for (int32 i = 0; i < 5; ++i) { Friend[i] = AddMesh(FString::Printf(TEXT("/Game/Aether9/EarthSide/Meshes/SM_OY_Sincap%d"), i), Tunnel, FTransform::Identity, false); if (Friend[i]) { Friend[i]->SetVisibility(false); } }
+	FriendDo = 0; FriendStill = 0.f;
 	LakeLoop[0] = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_GL_Su"));
 	LakeLoop[1] = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_GL_Sazlik"));
 	bSeated = false; FishAge = -1.f; FishIn = 6.f; FishCount = 0;
@@ -59,6 +77,7 @@ void AA9ExpeditionController::ClearLake()
 	if (Fish) { Fish->DestroyComponent(); Fish = nullptr; }
 	for (TObjectPtr<UStaticMeshComponent>& R : RingMesh) { if (R) { R->DestroyComponent(); R = nullptr; } }
 	if (Fry) { Fry->DestroyComponent(); Fry = nullptr; }
+	for (TObjectPtr<UStaticMeshComponent>& C : Friend) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	for (TObjectPtr<UAudioComponent>& L : LakeLoop) { if (L) { L->Stop(); L->DestroyComponent(); L = nullptr; } }
 }
 
@@ -225,10 +244,67 @@ void AA9ExpeditionController::TickLake(float Dt)
 	}
 }
 
+void AA9ExpeditionController::TickLakeFriend(float Dt)
+{
+	if (!Friend[0]) { return; }
+	const float Turn = FMath::Abs(FRotator::NormalizeAxis(WalkYaw - FriendYaw)) / FMath::Max(Dt, 0.001f);
+	FriendYaw = WalkYaw;
+	FriendFor += Dt;
+	auto Next = [this](int32 To) { FriendDo = To; FriendFor = 0.f; };
+	FriendStill = !bSeated ? 0.f : Turn > 70.f ? FMath::Max(FriendStill - 6.f * Dt * 10.f, 0.f) : FriendStill + Dt;
+	const bool bScare = !bSeated || Turn > 210.f;
+	double S = FriendWay;
+	FVector2D Way(1.0, 0.0);
+	bool bEnd = false;
+	int32 Pose = -1;
+	double Up = 0.0;
+	switch (FriendDo)
+	{
+	case 0:
+		if (FriendStill > 24.f) { FriendWay = 0.f; S = 0.0; FriendRest = 1.2f; Next(1); UE_LOG(LogA9Lake, Display, TEXT("[A9] GOL sincap iskelede")); }
+		break;
+	case 1:
+		if (bScare) { Next(4); break; }
+		// Birkaç sıçrayış, sonra durup dinler; yaklaştıkça daha çekingen.
+		if (FriendRest > 0.f) { FriendRest -= Dt; Pose = FriendRest > 0.7f && FriendWay > 5.f ? 1 : 0; break; }
+		S += (FriendWay > 7.f ? 0.9 : 1.9) * Dt;
+		Pose = 2; Up = 0.05 * FMath::Abs(FMath::Sin(FriendFor * 9.5f));
+		if (FMath::FRand() < Dt * (FriendWay > 6.f ? 1.6f : 0.8f)) { FriendRest = FMath::FRandRange(0.6f, FriendWay > 6.f ? 2.8f : 1.5f); }
+		break;
+	case 2:
+		Pose = 4;
+		if (bScare) { Next(4); }
+		else if (Turn > 95.f || (FriendFor > 9.f && FMath::FRand() < Dt * 0.10f)) { Next(3); }
+		else if (FriendFor > 90.f) { Next(4); }
+		break;
+	case 3:
+		Pose = 1;
+		if (bScare) { Next(4); } else if (FriendFor > 2.4f) { Next(2); }
+		break;
+	default:
+		S -= 4.6 * Dt; Pose = 2; Up = 0.08 * FMath::Abs(FMath::Sin(FriendFor * 13.f));
+		if (S <= 0.0) { S = 0.0; Pose = -1; FriendStill = -30.f; Next(0); }
+		break;
+	}
+	const FVector2D At = FriendAt(S, Way, bEnd);
+	FriendWay = static_cast<float>(S);
+	if (FriendDo == 1 && bEnd) { Next(2); UE_LOG(LogA9Lake, Display, TEXT("[A9] GOL sincap yanina geldi")); }
+	if (FriendDo == 4) { Way = -Way; }
+	const FVector You = InTunnelFrame(WalkAt);
+	const FVector2D To = (FVector2D(bSeated ? SeatEye.X : You.X, bSeated ? SeatEye.Y : You.Y) - At).GetSafeNormal();
+	const double Face = FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)), Right = Pose == 2 || Pose == 0 ? Way.X * -To.Y + Way.Y * To.X : 1.0;
+	for (int32 i = 0; i < 5; ++i)
+	{
+		if (!Friend[i]) { continue; }
+		Friend[i]->SetVisibility(i == Pose);
+		if (i == Pose) { Friend[i]->SetRelativeTransform(FTransform(FRotator(0.0, -Face, 0.0), LakeUe(FVector(At.X, At.Y, FMath::Max(A9Base::GroundUp(At.X, At.Y), 0.18) + Up)), FVector(1.0, Right >= 0.0 ? 1.0 : -1.0, 1.0))); }
+	}
+}
+
 FString AA9ExpeditionController::LakeText() const
 {
 	const UA9RadioSubsystem* Radio = UA9RadioSubsystem::Get(this);
 	const FVector Me = InTunnelFrame(WalkAt);
-	return FString::Printf(TEXT("GOL yer %.1f %.1f kıyı %.1f m, oturuyor %d, radyo %s, kitap %d yer %d, balık %d"), Me.X, Me.Y, A9Base::Shore(Me.X, Me.Y), bSeated ? 1 : 0,
-		Radio && Radio->IsOn() ? *(FString(Radio->Current().Name) + TEXT(" ") + Radio->Status()) : TEXT("kapalı"), IsLakeReading() ? LakeReader->GetBook() : -1, IsLakeReading() ? LakeReader->GetAt() : 0, FishCount);
+	return FString::Printf(TEXT("GOL yer %.1f %.1f kıyı %.1f m, oturuyor %d, radyo %s, kitap %d yer %d, balık %d, sincap %d yol %.1f"), Me.X, Me.Y, A9Base::Shore(Me.X, Me.Y), bSeated ? 1 : 0,
+		Radio && Radio->IsOn() ? *(FString(Radio->Current().Name) + TEXT(" ") + Radio->Status()) : TEXT("kapalı"), IsLakeReading() ? LakeReader->GetBook() : -1, IsLakeReading() ? LakeReader->GetAt() : 0, FishCount, FriendDo, FriendWay);
 }
