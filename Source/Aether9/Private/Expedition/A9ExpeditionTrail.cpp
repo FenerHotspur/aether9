@@ -116,7 +116,7 @@ namespace A9Base
 		const double A = FMath::Abs(W);
 		if (S > TrailOpen) { return A9Bike::Sand; }
 		if (S < TrailPaved) { return A < 3.35 ? A9Bike::Asphalt : A < 4.5 ? A9Bike::Gravel : A9Bike::Grass; }
-		return A < 0.38 ? A9Bike::Grass : A < 1.25 ? A9Bike::Gravel : A < 1.9 ? A9Bike::Sand : A9Bike::Grass;      // ot şeridi, tekerlek izi, gevşek kenar
+		return A < 0.38 ? A9Bike::Sand : A < 1.25 ? A9Bike::Gravel : A < 1.9 ? A9Bike::Sand : A9Bike::Grass;      // gevşek kum sırtı, tekerlek izi, gevşek kenar
 	}
 	bool TrailFree(double X, double Y, double Grow)
 	{
