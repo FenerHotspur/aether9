@@ -20,7 +20,7 @@ namespace
 {
 	constexpr double EntryKm = 95.0, EntrySpeed = 17000.0, EntryAngle = 30.0, StonyDensity = 2600.0;
 	constexpr double DomeCm = 1.5e6;               // çizim uzaklığı; açılar korunur
-	TAutoConsoleVariable<float> CVarBurstLux(TEXT("a9.BolitIsik"), 30000.f, TEXT("Hava patlamasının tepe ışığı (yönlü ışık şiddeti)."));
+	TAutoConsoleVariable<float> CVarBurstLux(TEXT("a9.BolitIsik"), 220000.f, TEXT("Hava patlamasının tepe ışığı (yönlü ışık şiddeti)."));
 
 	FAutoConsoleCommandWithWorldAndArgs CmdBurst(TEXT("a9.Bolit"), TEXT("Hava patlaması: basla [km] [çap m] | sok | durum"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
@@ -132,9 +132,9 @@ void UA9AirburstSubsystem::Tick(float Dt)
 	const double K = FMath::Clamp(Age / FallTime, 0.0, 1.0), After = Age - FallTime;
 	const FVector Head = FMath::Lerp(From, To, K), Dir = Head.GetSafeNormal(), Path = (To - From).GetSafeNormal();
 	const double Fit = DomeCm / Head.Size();
-	// Parlaklık hava yoğunluğuyla (yükseklikle üstel) artar; parçalanınca bütün enerji bir saniyede boşalır.
+	// Parlaklık hava yoğunluğuyla (yükseklikle üstel) artar; parçalanınca enerjinin çoğu ilk birkaç saniyede boşalır (Çelyabinsk'te de parlama birkaç saniye sürdü; Güneş'ten parlaktı).
 	const double Rise = FMath::Exp((Burst.BurstKm - Head.Z) / 8.0), Flicker = 0.88 + 0.12 * FMath::PerlinNoise1D(static_cast<float>(Age * 19.0));
-	const double Shine = After < 0.0 ? 0.42 * Rise * Flicker : FMath::Max(FMath::Exp(-After * 1.5), 0.05 * FMath::Exp(-After * 0.16));
+	const double Shine = After < 0.0 ? 0.42 * Rise * Flicker : FMath::Max(FMath::Exp(-After * 0.7), 0.05 * FMath::Exp(-After * 0.16));
 	const bool bLit = After < 26.0;
 	Light->SetVisibility(Shine > 0.004 && bLit);
 	Light->SetIntensity(static_cast<float>(CVarBurstLux.GetValueOnGameThread() * Shine));

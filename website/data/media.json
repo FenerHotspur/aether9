@@ -620,8 +620,8 @@
    "kind": "In-game capture",
    "date": "2026-12-23",
    "build": "Demo_v23",
-   "caption": "One of 70 Codex pages: how the ship makes and shares its electricity.",
-   "alt": "Diagram of fuel cells, batteries and two power buses with explaining text"
+   "caption": "One of 70 Codex pages: how one battery feeds two separate power lines.",
+   "alt": "Diagram of one battery feeding two power buses, with explaining text"
   },
   {
    "id": "itv-exterior",
@@ -820,6 +820,24 @@
    "build": "Development build",
    "caption": "A comet over the base. Fictional, but its tail points away from the Sun, as it must.",
    "alt": "Small comet with a faint tail in a black sky seen from a helmet"
+  },
+  {
+   "id": "safety-poster",
+   "category": "Moonbase",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-24",
+   "build": "Development build",
+   "caption": "Somebody lives here: a poster, a child's drawing, a calendar and a handprint.",
+   "alt": "Workshop wall with a safety poster, a rocket drawing, a calendar and a hand print"
+  },
+  {
+   "id": "aurora-orbit",
+   "category": "Orbital station",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "Aurora below the station during a strong magnetic storm. The night glow of the air forms the thin line on the right.",
+   "alt": "Green and red curtains of light above the dark Earth behind a spacecraft and a station"
   },
   {
    "id": "mars-blue-sunset",
