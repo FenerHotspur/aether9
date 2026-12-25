@@ -134,8 +134,8 @@ AA9ShadowRun* AA9ShadowRun::Open(UWorld* World)
 	G->Lamp->IntensityUnits = ELightUnits::Candelas;
 	G->Lamp->SetIntensity(42000.f);
 	G->Lamp->SetLightColor(FLinearColor(1.f, 0.94f, 0.84f));
-	G->Lamp->SetInnerConeAngle(12.f);
-	G->Lamp->SetOuterConeAngle(36.f);
+	G->Lamp->SetInnerConeAngle(16.f);
+	G->Lamp->SetOuterConeAngle(50.f);
 	G->Lamp->SetAttenuationRadius(9000.f);
 	G->Lamp->SetCastShadows(true);
 	G->Lamp->SetLightingChannels(false, true, false);
@@ -154,9 +154,24 @@ AA9ShadowRun* AA9ShadowRun::Open(UWorld* World)
 	G->Dash->SetCastShadows(false);
 	G->Dash->SetLightingChannels(false, true, false);
 	G->Dash->RegisterComponent();
+	// Güneş: araziye önceden pişti; araç, direk ve sonda onu buradan alır (2. kanal). Gölgeye giren araçta söner.
+	G->Rim = NewObject<UDirectionalLightComponent>(G);
+	G->Rim->SetMobility(EComponentMobility::Movable);
+	G->Rim->SetupAttachment(G->Root);
+	G->Rim->SetRelativeRotation(FRotator(-1.5, 0.0, 0.0));
+	G->Rim->SetIntensity(0.f);
+	G->Rim->SetLightColor(FLinearColor(1.f, 0.97f, 0.92f));
+	G->Rim->SetCastShadows(false);
+	G->Rim->bAffectsWorld = true;
+	G->Rim->SetLightingChannels(false, false, true);
+	G->Body->SetLightingChannels(false, true, true);
+	for (UStaticMeshComponent* T : G->Wheel) { T->SetLightingChannels(false, true, true); }
 	// Haritanın gök ışığı buraya ulaşmaz: krater kendi karanlığındadır.
 	for (TObjectIterator<USkyLightComponent> It; It; ++It) { if (It->GetWorld() == World && It->IsVisible()) { It->SetVisibility(false); G->Skies.Add(*It); } }
 	for (TObjectIterator<UDirectionalLightComponent> It; It; ++It) { if (It->GetWorld() == World && It->IsVisible() && It->LightingChannels.bChannel1) { UE_LOG(LogA9Dark, Display, TEXT("[A9] GOLGE ışık söndü: %s %.0f"), *GetNameSafe(It->GetOwner()), It->Intensity); It->SetVisibility(false); G->Skies.Add(*It); } }
+
+	G->Rim->RegisterComponent();
+	G->Masts[0]->SetLightingChannels(false, true, true);
 
 	if (USoundBase* W = LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Expedition/Audio/SW_EX_AracMotor.SW_EX_AracMotor"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { G->Motor = UGameplayStatics::SpawnSound2D(G, W, 0.001f, 1.f, 0.f, nullptr, true, false); }
 
@@ -175,6 +190,8 @@ AA9ShadowRun* AA9ShadowRun::Open(UWorld* World)
 	PP.bOverride_AutoExposureMethod = PP.bOverride_AutoExposureMinBrightness = PP.bOverride_AutoExposureMaxBrightness = PP.bOverride_AutoExposureBias = PP.bOverride_AutoExposureSpeedUp = PP.bOverride_AutoExposureSpeedDown = true;
 	PP.AutoExposureMethod = AEM_Histogram;
 	PP.AutoExposureMinBrightness = 3.2f; PP.AutoExposureMaxBrightness = 15.f;      // EV100 PP.AutoExposureBias = -0.7f; PP.AutoExposureSpeedUp = 3.f; PP.AutoExposureSpeedDown = 0.8f;
+	// Göz ışığı arar: ölçüm karanlık göğe değil, aydınlık yere bakar.
+	PP.bOverride_AutoExposureLowPercent = PP.bOverride_AutoExposureHighPercent = true; PP.AutoExposureLowPercent = 72.f; PP.AutoExposureHighPercent = 97.f;
 	PP.bOverride_MotionBlurAmount = true; PP.MotionBlurAmount = 0.f;
 	PC->SetViewTargetWithBlend(G->Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 2.2f, FLinearColor::Black); }
@@ -336,6 +353,8 @@ void AA9ShadowRun::Show(float Dt)
 	const bool bPower = Heat.ChargeWh > 0.0;
 	Lamp->SetVisibility(bLamp && bPower);
 	Dash->SetVisibility(bPower);
+	SunNow = Dt > 0.f ? FMath::FInterpTo(SunNow, bSun ? 1.f : 0.f, Dt, 3.f) : (bSun ? 1.f : 0.f);
+	Rim->SetIntensity(26000.f * SunNow);
 	if (Eye)
 	{
 		const float Shake = static_cast<float>(FMath::Abs(Speed) / Top);
@@ -352,7 +371,6 @@ void AA9ShadowRun::Show(float Dt)
 		}
 	}
 	if (Motor) { Motor->SetVolumeMultiplier(bPower ? FMath::Max(0.001f, 0.10f + 0.5f * FMath::Abs(Gas)) * (FMath::Abs(Gas) > 0.04f || FMath::Abs(Speed) > 8.0 ? 1.f : 0.01f) : 0.001f); Motor->SetPitchMultiplier(FMath::Clamp(0.7f + 0.5f * static_cast<float>(FMath::Abs(Speed) / Top) - 0.12f * static_cast<float>(Heat.Drag() - 1.0), 0.5f, 1.4f)); }
-	(void)Dt;
 }
 
 void AA9ShadowRun::Finish(bool bWalked)

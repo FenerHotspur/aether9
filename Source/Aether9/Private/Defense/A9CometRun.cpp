@@ -126,7 +126,7 @@ AA9CometRun* AA9CometRun::Open(UWorld* World)
 	G->Rocks->SetupAttachment(G->Root);
 	G->Rocks->RegisterComponent();
 	// Toz fıskiyeleri: çukurlardan çıkar, yalnız güneşte görünür.
-	static const FVector Pits[] = { FVector(-330, 260, -90), FVector(-420, -330, -170), FVector(60, -470, -130) };
+	static const FVector Pits[] = { FVector(-330, 260, -132), FVector(-420, -330, -183), FVector(60, -470, -160) };
 	UStaticMesh* Plane = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"));
 	UMaterialInterface* Mist = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Cave/Materials/M_CK_Jet.M_CK_Jet"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 	for (const FVector& Q : Pits)
@@ -146,7 +146,7 @@ AA9CometRun* AA9CometRun::Open(UWorld* World)
 	FPostProcessSettings& PP = C->PostProcessSettings;
 	PP.bOverride_AutoExposureMethod = PP.bOverride_AutoExposureMinBrightness = PP.bOverride_AutoExposureMaxBrightness = PP.bOverride_AutoExposureBias = true;
 	PP.AutoExposureMethod = AEM_Histogram;
-	PP.AutoExposureMinBrightness = 7.f; PP.AutoExposureMaxBrightness = 13.f;      // EV100 PP.AutoExposureBias = -0.4f;
+	PP.AutoExposureMinBrightness = 10.0f; PP.AutoExposureMaxBrightness = 12.f;      // EV100 PP.AutoExposureBias = -0.4f;
 	PP.bOverride_MotionBlurAmount = true; PP.MotionBlurAmount = 0.f;
 	PC->SetViewTargetWithBlend(G->Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 2.f, FLinearColor::Black); }

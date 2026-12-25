@@ -56,6 +56,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Tracks;
 	UPROPERTY(Transient) TObjectPtr<USpotLightComponent> Lamp;
 	UPROPERTY(Transient) TObjectPtr<class UPointLightComponent> Dash;
+	UPROPERTY(Transient) TObjectPtr<class UDirectionalLightComponent> Rim;
+	float SunNow = 1.f;
 	TArray<TWeakObjectPtr<class ULightComponentBase>> Skies;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Motor;
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;

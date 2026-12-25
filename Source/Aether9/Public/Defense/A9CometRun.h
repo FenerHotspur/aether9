@@ -69,7 +69,7 @@ private:
 	TArray<FString> Told;
 	FString Said;
 	double GasLeft = A9Comet::Gas, Wh = A9Comet::Battery, Mission = 0.0, High = 1500.0, Rate = 60.0, TestRate = 0.0;
-	float LookYaw = 20.f, LookPitch = -62.f, Clock = 0.f, SaidFor = 0.f, Beat = 0.f, Working = 0.f, Closing = -1.f, TestFor = 0.f;
+	float LookYaw = 20.f, LookPitch = -76.f, Clock = 0.f, SaidFor = 0.f, Beat = 0.f, Working = 0.f, Closing = -1.f, TestFor = 0.f;
 	int32 Bounces = 0, Done = 0, Pick = 0;
 	bool bOpen = false, bRest = false, bHeld = false, bFired = false, bLit = false, bSunUsed = false, bStrewn = false;
 };
