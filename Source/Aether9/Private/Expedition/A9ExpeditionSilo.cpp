@@ -75,6 +75,7 @@ namespace A9Base
 		const double L = X - SiloAt.X, W = Y - SiloAt.Y, A = FMath::Abs(W);
 		if (FMath::Abs(L - SiloCrateAt.X) < 0.40 + Grow && FMath::Abs(W - SiloCrateAt.Y) < 0.25 + Grow) { return false; }       // sandık
 		if (L > TubeX - 0.2) { return L < TubeX + TubeLong - 0.2 && A < 2.75 - Grow; }
+		if (const FVector H = HoistLocal(1, FVector(X, Y, SiloFloor)); H.X < 1.6 && H.X > -3.0 + Grow && FMath::Abs(H.Y) < 1.58 - Grow) { return true; }      // yük asansörü
 		if (L > 20.6 && A < 3.55 - Grow) { return true; }                            // kapı boğazı
 		if (L * L + W * W > FMath::Square(20.9 - Grow)) { return false; }
 		const bool bDeck = L > -8.0 + Grow && L < 4.4 - Grow && A < 8.8 - Grow, bSteps = L >= 4.4 - Grow && L < 6.5 && A < 0.75 - 0.5 * Grow;
@@ -134,6 +135,7 @@ void AA9ExpeditionController::BuildSilo()
 		if (UStaticMeshComponent* B = Add(Dir + TEXT("SM_SL_Huzme"), SiloLampAt[i], 0.0)) { B->SetCastShadow(false); SiloBeam.Add(B); }
 	}
 	BuildSiloTools();
+	BuildHoistEnd(1);
 	LightSilo();
 	if (!SiloLoop) { SiloLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Kubbe")); }
 	UE_LOG(LogA9Silo, Display, TEXT("[A9] SILO kuruldu, %d parça"), Silo.Num());
@@ -175,6 +177,7 @@ void AA9ExpeditionController::ClearSilo()
 	SiloBench = SiloCrate = SiloCount = nullptr;
 	for (UStaticMeshComponent* C : Silo) { if (C) { C->DestroyComponent(); } }
 	Silo.Reset();
+	HoistLeaf[2] = HoistLeaf[3] = nullptr;
 	for (USpotLightComponent* L : SiloLamp) { if (L) { L->DestroyComponent(); } }
 	SiloLamp.Reset();
 	SiloLit.Reset();

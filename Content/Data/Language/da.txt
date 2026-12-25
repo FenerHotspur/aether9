@@ -4939,6 +4939,9 @@ E: DRIVE THE VAN	E: kør varevognen
 E: DRIVE THE FUEL TRUCK	E: kør tankbilen
 FUEL TRUCK: STAY ON THE BASE	tankbilen: bliv på basen
 E: CLIMB INTO THE CRANE	E: klatr op i kranen
+E: DOWN TO SILO-4	E: ned til SILO-4
+E: UP TO HANGAR B	E: op til HANGAR B
+E: CALL THE LIFT	E: tilkald elevatoren
 Click: Pick up	Klik: Tag op
 Click: Let go	Klik: Slip
 F: TORCH ON OR OFF     CLICK: LET GO	F: lygte til eller fra     KLIK: slip

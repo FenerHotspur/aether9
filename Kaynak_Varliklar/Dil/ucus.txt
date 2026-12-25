@@ -302,6 +302,9 @@ E: DRIVE THE VAN|E: kør varevognen|E: minibüsü sür
 E: DRIVE THE FUEL TRUCK|E: kør tankbilen|E: tankeri sür
 FUEL TRUCK: STAY ON THE BASE|tankbilen: bliv på basen|tanker: üste kal
 E: CLIMB INTO THE CRANE|E: klatr op i kranen|E: vince çık
+E: DOWN TO SILO-4|E: ned til SILO-4|E: SILO-4'e in
+E: UP TO HANGAR B|E: op til HANGAR B|E: HANGAR B'ye çık
+E: CALL THE LIFT|E: tilkald elevatoren|E: asansörü çağır
 CLICK: PICK UP|KLIK: tag op|TIKLA: al
 CLICK: LET GO|KLIK: slip|TIKLA: bırak
 F: TORCH ON OR OFF     CLICK: LET GO|F: lygte til eller fra     KLIK: slip|F: feneri aç ya da kapat     TIKLA: bırak
