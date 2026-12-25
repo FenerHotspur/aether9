@@ -351,7 +351,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> BikeLoop[BikeSounds];
 	UPROPERTY(Transient) TObjectPtr<UPoseableMeshComponent> BikeHand[2];      // 0 sağ, 1 sol
 	FTransform BikeBones[2][16];
-	A9Bike::FState Ride;
+	A9Bike::FState BikeNow;
 	bool bBike = false;
 	FVector BikeTestIn = FVector::ZeroVector;
 	float BikeMix[BikeSounds] = {}, BikeSince = 0.f, BikeTurn = 0.f, BikeKick = 0.f, BikeQuiet = 0.f, BikeTest = 0.f, BikeFov = 88.f, BikeNeedle = -135.f, BikeWorst = 0.f;

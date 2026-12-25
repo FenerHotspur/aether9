@@ -653,7 +653,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	{
 		// 1 bin, 2 in, 3 pedal dönüş (8 sn), 4 x y yön(yalnız iki sayı: 4 x y), 5 yön hız, 6 fren (4 sn)
 		if (A == 1.f) { EnterBike(); } else if (A == 2.f) { LeaveBike(); } else if (A == 3.f) { BikeTestIn = FVector(B, C, 0.0); BikeTest = 8.f; }
-		else if (A == 4.f) { Ride.X = B; Ride.Y = C; Ride.bReady = false; PoseBike(0.f); } else if (A == 5.f) { Ride.Yaw = FMath::DegreesToRadians(static_cast<double>(B)); Ride.V = C; Ride.Lean = Ride.Steer = 0.0; Ride.bReady = false; BikeHits = 0; BikeWorst = 0.f; }
+		else if (A == 4.f) { BikeNow.X = B; BikeNow.Y = C; BikeNow.bReady = false; PoseBike(0.f); } else if (A == 5.f) { BikeNow.Yaw = FMath::DegreesToRadians(static_cast<double>(B)); BikeNow.V = C; BikeNow.Lean = BikeNow.Steer = 0.0; BikeNow.bReady = false; BikeHits = 0; BikeWorst = 0.f; }
 		else if (A == 6.f) { BikeTestIn = FVector(0.0, 0.0, 1.0); BikeTest = 4.f; }
 		return BikeText();
 	}
@@ -766,7 +766,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		const float Push = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis), 0.f, 1.f), Stop = FMath::Clamp((Held({ EKeys::S, EKeys::Down, EKeys::SpaceBar }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftTriggerAxis), 0.f, 1.f);
 		if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_BK_Zil"), 0.7f); }
 		TickBike(Dt, Push, Stop, Side, Held({ EKeys::LeftShift, EKeys::Gamepad_FaceButton_Bottom }));
-		if (Ride.V < 1.2 && BikeSince > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { LeaveBike(); }
+		if (BikeNow.V < 1.2 && BikeSince > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { LeaveBike(); }
 		TickTunnel(Dt);
 		return;
 	}
