@@ -45,6 +45,7 @@ public:
 	bool Spot(const FString& Name);
 	void NextPane(int32 By);
 	/** Sınama: başı oynatır (cm, derece). */
+	bool IsGazing() const { return bGaze; }
 	void GazeTest(bool bOn, const FVector& Head, const FVector2D& Turn) { if (bOn != bGaze) { Gaze(bOn); } LeanTo = Lean = Head; Glance = Turn; }
 	void Look(float InYaw, float InPitch) { ViewYaw = InYaw; ViewPitch = InPitch; bFree = true; }
 	FString DebugText() const;

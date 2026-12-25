@@ -12,6 +12,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "HAL/IConsoleManager.h"
 #include "EngineUtils.h"
 #include "Expedition/A9ExpeditionController.h"
 #include "GameFramework/PlayerController.h"
@@ -57,7 +58,7 @@ namespace
 		{ FVector(-88, -88, -286), FVector(88, 88, -230) },           // kubbe
 		{ FVector(-40, -40, -338), FVector(40, 40, -280) } };
 	/** Seyir penceresinin bakışı: ufuk 400 km yukarıdan yaklaşık 20 derece aşağıdadır; resimdeki gibi hafif yatık. */
-	const FRotator GazeWay(-21.0, 25.0, 8.0);
+	const FRotator GazeWay(-21.0, 25.0, -8.0);
 	FQuat PaneTurn(int32 I) { return FRotator(0.0, I * 60.0, 0.0).Quaternion() * GazeWay.Quaternion(); }
 	/** Geçit eksenleri: eksen (0 x, 1 y, 2 z) ve geçidin ortası. */
 	struct FThroat { int32 Axis; double Mid; };
@@ -769,7 +770,9 @@ void AA9OrbitalStation::TickGaze(float Dt)
 	Eye->SetRelativeLocationAndRotation(FVector(0, 0, -1500.0) + Q.RotateVector(Lean + Breath), Q * FRotator(Glance.Y, Glance.X, 0.0).Quaternion());
 	// İstasyon Dünya'nın gölgesine girince pencerenin güneşi de söner.
 	const FVector S = GetActorTransform().InverseTransformVectorNoScale(Sun);
-	const float Day = static_cast<float>(FMath::SmoothStep(-0.37, -0.27, S.Z));
+	double High = S.Z;
+	if (const IConsoleVariable* Test = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.VistaGunes")); Test && Test->GetFloat() > -90.f) { High = FMath::Sin(FMath::DegreesToRadians(Test->GetFloat())); }
+	const float Day = static_cast<float>(FMath::SmoothStep(-0.37, -0.27, High));
 	for (UMaterialInstanceDynamic* M : PaneMID) { if (M) { M->SetScalarParameterValue(TEXT("Gun"), Day); } }
 }
 
