@@ -143,6 +143,17 @@ def _():
     m.cik(m.h(HAVA.replace('nw.z','1.')+'am=lerp(am,float3(.030,.040,.070),Safak.x);float3 S=normalize(SunDir.xyz);float g=.42+.55*pow(saturate(dot(normalize(wp-cam),S)*.5+.5),3.);return (c*(am+float3(1.40,1.15,.62)*g*(1.-Safak.x))*T+pus*(1.-T)*.92)*Nit.x;',c=k,wp=wp,cam=cam,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR')
     m.cik(m.h(GUR+'float r=length(lp.xy-float2(1500.,0.))*.01+14.*(q.b(lp*.0012)-.5);return step(frac(52.98*frac(dot(Parameters.SvPosition.xy,float2(.0671,.00584)))),1.-smoothstep(38.,66.,r));',M1,lp=lp),'MP_OPACITY_MASK');m.bit()
     z=eal.load_asset(G+'Materials/M_ED_Zemin');mel.connect_material_property(mel.create_material_expression(z,unreal.MaterialExpressionConstant,-300,900),'',unreal.MaterialProperty.MP_SPECULAR);mel.recompile_material(z);eal.save_loaded_asset(z)
+@adim('Bitkiler')
+def _():
+    # Florida bitkileri: sahibin resminden kesilmiş çapraz yüzler; güneş yaprağın içinden geçer
+    t=iceri(P+'Kaynak_Varliklar/Paket/Dis/T_DV_Bitki.png','Textures','T_DV_Bitki')
+    for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_DEFAULT,compression_no_alpha=False,max_texture_size=2048,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t);m=Mat('M_DV_Bitki','Materials',two_sided=True,blend_mode=unreal.BlendMode.BLEND_MASKED,used_with_instanced_static_meshes=True);s=m.n('TextureSample',texture=t);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
+    m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.9),'MP_ROUGHNESS');m.cik(m.n('Constant',r=0.),'MP_SPECULAR');m.cik(m.h('return s.rgb*0.;',s=(s,'RGBA')),'MP_BASE_COLOR');m.cik(m.h('return s.a*1.25;',M1,s=(s,'RGBA')),'MP_OPACITY_MASK')
+    m.cik(m.h('float3 nw=float3(0.,0.,1.);'+HAVA+'float3 c=s.rgb*1.05;am=lerp(float3(.34,.42,.55),float3(.030,.040,.070),Safak.x);float3 S=normalize(SunDir.xyz);float3 V=normalize(wp-cam);float g=.40+.75*pow(saturate(dot(V,S)*.5+.5),2.);float3 e=c*am+c*float3(1.30,1.08,.72)*g*(1.-Safak.x);return (e*T+pus*(1.-T)*.92)*Nit.x;',s=(s,'RGBA'),wp=wp,cam=cam,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR');m.bit()
+    sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    for n in('Cam1','Cam2','Cam3','Cam4','Palm1','Palm2','Palm3','Palm4','Sabal1','Sabal2','Sabal3','Yulaf1','Yulaf2','Yulaf3','Yulaf4'):
+        x=iceri(P+'Kaynak_Varliklar/Paket/Dis/SM_DV_%s.fbx'%n,'Meshes','SM_DV_'+n);x.set_material(0,eal.load_asset(G+'Materials/M_DV_Bitki'));sms.remove_collisions(x);eal.save_loaded_asset(x)
 @adim('Model')
 def _():
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['mesh']=[];R['yuva']=[]

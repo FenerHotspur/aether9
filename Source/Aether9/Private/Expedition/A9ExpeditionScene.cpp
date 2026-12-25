@@ -419,26 +419,48 @@ void AA9ExpeditionController::BuildSite()
 	Put(TEXT("Itfaiye"), -285, 96, 0, 70); Put(TEXT("Itfaiye"), -291, 76, 0, 75); Put(TEXT("Tanker"), 212, -214, 0, 130); Put(TEXT("Tanker"), 246, 262, 0, -140);
 	Put(TEXT("Minibus"), -297, 40, 0, 88); Put(TEXT("Minibus"), -240, -180, 0, 40); Put(TEXT("Vinc"), -205, -222, 0, 45); Put(TEXT("Vinc"), 120, 276, 0, 200); Put(TEXT("Minibus"), -520, 34, 0, 0); Put(TEXT("Tanker"), -640, -33, 0, 180);
 
+	// Bitki örtüsü: Florida kıyısı (saban palmiyesi, çam, saz). Rampanın yakınında ağaç durmaz; ağaçlar çevre yolunun dışındadır.
 	FRandomStream Rng(39);
-	for (int32 k = 0; k < 2; ++k)
+	struct FPlant { const TCHAR* Name; int32 Count; double Near, Span; float Small, Large; bool bTree; };
+	static const FPlant Plants[] = {
+		{ TEXT("Sabal1"), 170, 205, 620, 0.8f, 1.25f, false }, { TEXT("Sabal2"), 210, 205, 620, 0.8f, 1.3f, false }, { TEXT("Sabal3"), 210, 205, 620, 0.8f, 1.4f, false },
+		{ TEXT("Yulaf1"), 190, 205, 420, 0.8f, 1.2f, false }, { TEXT("Yulaf2"), 220, 205, 420, 0.8f, 1.2f, false }, { TEXT("Yulaf3"), 220, 205, 420, 0.8f, 1.3f, false }, { TEXT("Yulaf4"), 260, 205, 420, 0.8f, 1.5f, false },
+		{ TEXT("Cam1"), 70, 470, 700, 0.8f, 1.15f, true }, { TEXT("Cam2"), 80, 450, 700, 0.8f, 1.2f, true }, { TEXT("Cam3"), 60, 440, 700, 0.8f, 1.2f, true }, { TEXT("Cam4"), 40, 420, 600, 0.8f, 1.2f, true },
+		{ TEXT("Palm1"), 60, 430, 700, 0.8f, 1.15f, true }, { TEXT("Palm2"), 50, 430, 700, 0.8f, 1.15f, true }, { TEXT("Palm3"), 50, 420, 600, 0.8f, 1.2f, true }, { TEXT("Palm4"), 60, 400, 600, 0.8f, 1.3f, true } };
+	// Tünel ağzının çevresinde elle dikilenler (tünel ekseni, metre): x çıkış yönü, y sol.
+	struct FSpot { const TCHAR* Name; double X, Y; float Size; };
+	static const FSpot Spots[] = {
+		{ TEXT("Palm1"), 27.5, 14.5, 0.95f }, { TEXT("Palm2"), 31.0, 18.5, 1.0f }, { TEXT("Palm3"), 22.0, 13.5, 0.9f }, { TEXT("Cam2"), 47.0, -31.0, 1.0f }, { TEXT("Cam1"), 56.0, -38.0, 1.0f }, { TEXT("Cam4"), 29.5, -14.0, 1.0f }, { TEXT("Palm4"), 8.0, -8.5, 0.9f },
+		{ TEXT("Sabal1"), 10.5, 9.5, 0.9f }, { TEXT("Sabal2"), 6.5, 7.6, 0.9f }, { TEXT("Sabal3"), 13.5, -7.2, 1.0f }, { TEXT("Sabal2"), 23.6, -9.0, 1.0f }, { TEXT("Sabal1"), 27.0, 10.8, 1.0f }, { TEXT("Yulaf1"), 5.0, -6.4, 0.9f }, { TEXT("Yulaf2"), 17.5, -6.0, 0.9f }, { TEXT("Yulaf1"), 23.8, 5.9, 0.8f }, { TEXT("Yulaf3"), 11.0, -5.4, 0.9f }, { TEXT("Yulaf3"), 9.0, 6.2, 0.9f }, { TEXT("Yulaf4"), 20.5, -5.2, 1.0f }, { TEXT("Yulaf4"), 7.0, -5.0, 1.0f }, { TEXT("Yulaf2"), 26.8, -6.6, 1.0f } };
+	const FVector2D MouthAt(57.0, 325.0);
+	for (const FPlant& Plant : Plants)
 	{
+		UStaticMesh* PlantMesh = LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + TEXT("SM_DV_") + Plant.Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!PlantMesh) { continue; }
 		UHierarchicalInstancedStaticMeshComponent* H = NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
 		H->SetMobility(EComponentMobility::Movable);
-		H->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + (k ? TEXT("SM_ED_Cali2") : TEXT("SM_ED_Cali1"))), nullptr, LOAD_NoWarn | LOAD_Quiet));
+		H->SetStaticMesh(PlantMesh);
 		H->SetupAttachment(Site);
 		H->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		H->SetCastShadow(false);
-		H->SetCullDistances(60000, 110000);
+		if (!Plant.bTree) { H->SetCullDistances(45000, 80000); }
 		H->RegisterComponent();
 		TArray<FTransform> T;
-		for (int32 i = 0; i < 700; ++i)
+		for (int32 i = 0; i < Plant.Count; ++i)
 		{
-			const double A = Rng.FRand() * UE_TWO_PI, D = 205.0 + 620.0 * FMath::Square(Rng.FRand());
+			const double A = Rng.FRand() * UE_TWO_PI, D = Plant.Near + Plant.Span * FMath::Square(Rng.FRand());
+			const double Yaw = Rng.FRand() * 360.0; const float Size = Rng.FRandRange(Plant.Small, Plant.Large);
 			const FVector2D P(FMath::Cos(A) * D, FMath::Sin(A) * D);
-			if (FMath::Abs(D - 300.0) < 9.0 || (P.X < 0.0 && FMath::Abs(P.Y) < 26.0)) { continue; }
-			const FVector2D Q = (P - FVector2D(57.0, 325.0)).GetRotated(-260.0);      // çıkış tünelinin yeri
-			if (Q.X > -62.0 && Q.X < 30.0 && FMath::Abs(Q.Y) < 26.0) { continue; }
-			T.Add(FTransform(FRotator(0, Rng.FRand() * 360.0, 0), FVector(P.X, P.Y, 0.0) * 100.0, FVector(Rng.FRandRange(0.9f, 2.3f))));
+			if (FMath::Abs(D - 300.0) < 9.0 || (P.X < 0.0 && FMath::Abs(P.Y) < (Plant.bTree ? 45.0 : 26.0))) { continue; }
+			const FVector2D Q = (P - MouthAt).GetRotated(-260.0);      // çıkış tünelinin yeri
+			if (Q.X > -62.0 && Q.X < 110.0 && FMath::Abs(Q.Y) < (Plant.bTree ? 50.0 : 26.0)) { continue; }
+			T.Add(FTransform(FRotator(0, Yaw, 0), FVector(P.X, P.Y, 0.0) * 100.0, FVector(Size)));
+		}
+		for (const FSpot& Spot : Spots)
+		{
+			if (FCString::Strcmp(Spot.Name, Plant.Name) != 0) { continue; }
+			const FVector2D P = MouthAt + FVector2D(Spot.X, -Spot.Y).GetRotated(260.0);
+			T.Add(FTransform(FRotator(0, Spot.X * 47.0, 0), FVector(P.X, P.Y, 0.08) * 100.0, FVector(Spot.Size)));
 		}
 		H->AddInstances(T, false);
 	}
