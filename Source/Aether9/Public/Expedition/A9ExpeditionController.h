@@ -675,6 +675,10 @@ private:
 	float CommTime = 0.f, CommHold = 0.f;
 	double Lead = 190.0;
 	FVector SunL = FVector(0.8, 0.56, 0.2);
+	FVector SunHome = FVector(0.8, 0.56, 0.2);
+	float SunShadowFar = 30000.f, SunContact = 0.f;
+	bool bSunNear = false;
+	void AimSun();
 	FQuat WindowBasis = FQuat::Identity;
 	bool bWindowValid = false;
 	bool bLastMoonFrame = false;

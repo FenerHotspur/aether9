@@ -16,6 +16,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Core/Aether9CVars.h"
 #include "EarthReturn/A9EarthReturnController.h"
+#include "Components/DirectionalLightComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Expedition/A9SurfaceAstronaut.h"
@@ -181,6 +182,13 @@ void AA9ExpeditionController::EndPlay(const EEndPlayReason::Type Reason)
 	{
 		UWorld* World = GetWorld();
 		if (SunLight.IsValid() && DawnSet >= 0.f) { SunLight->SetIntensity(SunFull); SunLight->SetLightColor(SunTint); }
+		if (UDirectionalLightComponent* Sun = Cast<UDirectionalLightComponent>(SunLight.Get()))
+		{
+			if (Sun->GetOwner()) { Sun->GetOwner()->SetActorRotation((-SunHome).Rotation()); }
+			Sun->SetDynamicShadowDistanceMovableLight(SunShadowFar);
+			Sun->ContactShadowLength = SunContact;
+			Sun->MarkRenderStateDirty();
+		}
 		if (UA9CabinSubsystem* Cabin = World->GetSubsystem<UA9CabinSubsystem>()) { Cabin->SetSunScale(1.f); }
 		SetParam(TEXT("Safak"), 0.f); SetParam(TEXT("AlevGuc"), 0.f); SetParam(TEXT("Yagis"), 0.f); SetParam(TEXT("DunyaHava"), 0.f); SetParam(TEXT("Kutup"), 0.f);
 		if (Astronaut) { Astronaut->Destroy(); Astronaut = nullptr; }

@@ -51,6 +51,7 @@ namespace
 	TAutoConsoleVariable<FString> CVarFrame(TEXT("a9.SeferKadraj"), TEXT(""), TEXT("Test: rampa karesi, metre: x y z bakX bakY bakZ fov (boş = kapalı)"));
 	TAutoConsoleVariable<float> CVarVistaKm(TEXT("a9.VistaKm"), 0.f, TEXT("Test: yörünge altındaki yeri kaydırır (km, Kennedy'den doğuya 0..40030)."));
 	TAutoConsoleVariable<float> CVarVistaSun(TEXT("a9.VistaGunes"), -99.f, TEXT("Test: yörünge altındaki Dünya'da güneşin yüksekliği, derece (-99 = kapalı)."));
+	TAutoConsoleVariable<float> CVarBaseSun(TEXT("a9.UsGunes"), 38.f, TEXT("Cape Halcyon'da güneşin yüksekliği, derece (0 = haritanın 12 derecesi)."));
 	TAutoConsoleVariable<float> CVarAurora(TEXT("a9.Kutup"), 0.f, TEXT("Kutup ışığı 0-1 (1 = G5 jeomanyetik fırtına)."));
 	TAutoConsoleVariable<float> CVarMood(TEXT("a9.DunyaHava"), -1.f, TEXT("Dünya'nın havası: -1 kendiliğinden değişir, 0 açık (onaylı görünüm), 1 fırtınalı."));
 	constexpr double DeckM = 28.8;              // roketin tabanı, saha sıfırından
@@ -209,6 +210,28 @@ void AA9ExpeditionController::AutoShot(float Seconds)
 // Kurulum
 // ---------------------------------------------------------------------------
 
+// Haritanın güneşi Ay için 12 derecede durur. Üste bu açı zemini neredeyse hiç aydınlatmaz, bu yüzden hiçbir şeyin yerde gölgesi görünmezdi.
+// Rampada güneş gerçek bir sabah yüksekliğindedir; tırmanış sırasında yavaşça uzaydaki yerine döner (gökteki güneş, ışık ve gölge hep aynı yöndedir).
+void AA9ExpeditionController::AimSun()
+{
+	UDirectionalLightComponent* Sun = Cast<UDirectionalLightComponent>(SunLight.Get());
+	if (!Sun) { return; }
+	const float High = CVarBaseSun.GetValueOnGameThread();
+	const double Low = Phase <= EA9ExPhase::Ascent && High > 0.f ? 1.0 - FMath::SmoothStep(3000.0, 90000.0, Sim.EarthAltitude()) : 0.0;
+	const FVector Pad = FRotator(High, SunHome.Rotation().Yaw, 0.0).Vector();
+	const FVector New = FMath::Lerp(SunHome, Pad, Low).GetSafeNormal();
+	if (!New.Equals(SunL, 1.e-4)) { SunL = New; }
+	if (AActor* Lamp = Sun->GetOwner(); Lamp && FVector::DotProduct(Lamp->GetActorForwardVector(), -SunL) < 1.0 - 1.e-7) { Lamp->SetActorRotation((-SunL).Rotation()); }
+	const bool bFoot = Low > 0.99 && bWalk;
+	if (bFoot != bSunNear)      // yürürken gölge haritası yakına toplanır: ayak, tekerlek ve korkuluk gölgesi keskin
+	{
+		bSunNear = bFoot;
+		Sun->SetDynamicShadowDistanceMovableLight(bFoot ? 11000.f : SunShadowFar);
+		Sun->ContactShadowLength = bFoot ? 0.035f : SunContact;
+		Sun->MarkRenderStateDirty();
+	}
+}
+
 void AA9ExpeditionController::BuildStage()
 {
 	Params = LoadObject<UMaterialParameterCollection>(nullptr, TEXT("/Game/Aether9/EarthReturn/Data/MPC_EarthReturn.MPC_EarthReturn"));
@@ -226,7 +249,8 @@ void AA9ExpeditionController::BuildStage()
 	CabinRocketLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_RoketKabin"));
 	EngineLoop = AddLoop(TEXT("/Game/_Project/Audio/A9/SW_A9_InisMotoru"));
 	ShoreLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kiyi"));
-	if (SunLight.IsValid()) { SunFull = SunLight->Intensity; SunTint = SunLight->GetLightColor(); }
+	SunHome = SunL;
+	if (SunLight.IsValid()) { if (const UDirectionalLightComponent* D = Cast<UDirectionalLightComponent>(SunLight.Get())) { SunShadowFar = D->DynamicShadowDistanceMovableLight; SunContact = D->ContactShadowLength; } SunFull = SunLight->Intensity; SunTint = SunLight->GetLightColor(); }
 	RattleLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Takirti"));
 	AirLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Hava"));
 	PogoLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Yaylanma"));
@@ -1009,6 +1033,7 @@ void AA9ExpeditionController::TickSky(float Dt)
 	auto ToSky = [&](const FVector& W) { return E.UnrotateVector(L.RotateVector(Q.RotateVector(W))); };
 	const FVector X = ToSky(FVector::ForwardVector), Y = ToSky(FVector::RightVector), Z = ToSky(FVector::UpVector);
 	SetParam(TEXT("BasisX"), FLinearColor(X.X, X.Y, X.Z)); SetParam(TEXT("BasisY"), FLinearColor(Y.X, Y.Y, Y.Z)); SetParam(TEXT("BasisZ"), FLinearColor(Z.X, Z.Y, Z.Z));
+	AimSun();
 	FVector SunE = E.UnrotateVector(L.RotateVector(SunL));
 	if (CVarVistaSun.GetValueOnGameThread() > -90.f) { SunE = FRotator(CVarVistaSun.GetValueOnGameThread(), 205.0, 0.0).Vector(); }
 	SetParam(TEXT("SunDir"), FLinearColor(SunE.X, SunE.Y, SunE.Z));
