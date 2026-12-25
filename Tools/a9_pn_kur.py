@@ -18,7 +18,7 @@ def _():
         x=al(n+'.png');x.set_editor_property('srgb',True);x.set_editor_property('address_x',unreal.TextureAddress.TA_MIRROR);x.set_editor_property('address_y',unreal.TextureAddress.TA_MIRROR);eal.save_loaded_asset(x);T[n]=x
     UL=unreal.MaterialShadingModel.MSM_UNLIT;BM=unreal.BlendMode
     # Resim zaten ekrana göre pozlanmış: dokulara oyunun ton eğrisinin ölçülmüş tersi işlendi (seyir denemesi, 25 Aralık), 2.2 = en parlak nokta. Gun 0 = Dünya'nın gölgesi: yalnız kabinin zayıf ışığı.
-    RENK='float3 c=pow(max(t.rgb,0.),Us)*Guc;float3 g=dot(c,float3(.3,.55,.15))*float3(.62,.78,1.)*.085;return lerp(g,c,Gun)*ResolvedView.OneOverPreExposure;'
+    RENK='float3 c=pow(max(t.rgb,0.),Us)*Guc;float3 g=dot(c,float3(.3,.55,.15))*float3(.62,.78,1.)*.17;return lerp(g,c,Gun)*ResolvedView.OneOverPreExposure;'
     m=Mat('M_PN_Cerceve','Pencere',shading_model=UL,blend_mode=BM.BLEND_MASKED,two_sided=True);t=m.tp('Doku',T['T_PN_Cerceve'])
     m.cik(m.h('float4 t=Texture2DSample(Doku,DokuSampler,uv);'+RENK,Doku=t,uv=m.n('TextureCoordinate'),Us=m.sp('Us',1.),Guc=m.sp('Guc',2.2),Gun=m.sp('Gun',1.)),'MP_EMISSIVE_COLOR')
     m.cik(m.h('return Texture2DSample(Doku,DokuSampler,uv).a;',M1,Doku=t,uv=m.n('TextureCoordinate')),'MP_OPACITY_MASK');m.bit()

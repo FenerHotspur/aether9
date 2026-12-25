@@ -1135,12 +1135,12 @@ void AA9ExpeditionController::TickDawn()
 	if (CVarDawn.GetValueOnGameThread() >= 0.f && Phase <= EA9ExPhase::Ascent) { Want = FMath::Min(CVarDawn.GetValueOnGameThread(), 1.f); }
 	// Kalkışlar sırayla şafakta ve gündüz olur; gündüz hava açıktır.
 	if (Morning < 0) { static int32 Seen = 0; Morning = Seen++ % 2; UE_LOG(LogA9Expedition, Display, TEXT("[A9] Kalkış sabahı: %s"), Morning ? TEXT("gündüz") : TEXT("şafak")); }
-	const bool bDayTime = Morning == 1 && CVarDawn.GetValueOnGameThread() < 0.f && CVarSky.GetValueOnGameThread() == 0;
+	const bool bDayTime = Morning == 1 && !bClearDawn && CVarDawn.GetValueOnGameThread() < 0.f && CVarSky.GetValueOnGameThread() == 0;
 	if (bDayTime && Phase <= EA9ExPhase::Ascent) { Want = 0.f; }
 	Dawn = Want;
 	SetParam(TEXT("Safak"), Dawn);
 	const bool bPad = Phase <= EA9ExPhase::Ascent;
-	const int32 Sky = bDayTime ? 3 : CVarSky.GetValueOnGameThread();
+	const int32 Sky = bDayTime || bClearDawn ? 3 : CVarSky.GetValueOnGameThread();
 	const bool bFlakes = Sky == 2 || (Sky == 0 && bSnow);
 	const float Falling = !bPad || Sky == 3 ? 0.f : Wet * (1.f - static_cast<float>(FMath::SmoothStep(1700.0, 2300.0, Alt)));      // bulut tabanı 2,2 km
 	SetParam(TEXT("Yagis"), Falling);

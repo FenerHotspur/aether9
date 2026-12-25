@@ -12,6 +12,7 @@
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "InputCoreTypes.h"
+#include "Mission/A9FlightLog.h"
 #include "Player/AstronautPawn.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Walk, Log, All);
@@ -21,6 +22,7 @@ namespace
 	constexpr double Deck = 28.56, Upper = 124.53, EyeUp = 1.68, CageX = 13.5, CageY = -12.2, LiftSpeed = 3.05;
 	const FVector2D ArmU(-0.96623, 0.25769), ArmN(-0.25769, -0.96623), ArmP(15.0, -8.5);      // kol: s ekseni, yan ekseni, başlangıç
 	constexpr double HatchS = 16.684, HatchSide = -1.0;
+	TAutoConsoleVariable<int32> CVarLastLine(TEXT("a9.SonHat"), 0, TEXT("Rampa yürüyüşünde göktaşı patlaması: 0 kariyerde bir kez (altıncı kalkış), 1 bu yürüyüşte, -1 hiç."));
 	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
 	FVector Out(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
 	FVector2D ToArm(const FVector& P) { const FVector2D D = FVector2D(P.X, P.Y) - ArmP; return FVector2D(FVector2D::DotProduct(D, ArmU), FVector2D::DotProduct(D, ArmN)); }
@@ -56,6 +58,9 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 	WalkDuck = WalkFall = 0.f;
 	if (UA9AirburstSubsystem* Burst = GetWorld()->GetSubsystem<UA9AirburstSubsystem>()) { ShockHandle = Burst->OnShock.AddUObject(this, &AA9ExpeditionController::WalkShock); }
 	LiftAt = Deck; LiftV = 0.0; LiftSide = -1; WalkEnd = -1.f;
+	const int32 Force = CVarLastLine.GetValueOnGameThread();
+	bClearDawn = Force > 0 || (Force == 0 && !bForce && A9FlightLog::GetStat(TEXT("Launches")) >= 5.f && A9FlightLog::GetStat(TEXT("AirBurst")) < 1.f);
+	BurstIn = bClearDawn ? 9.f : -1.f;
 	Pilot->DisableInput(PC);
 	SetCinematicView(true);
 	Camera->SetFieldOfView(78.f);
@@ -122,6 +127,15 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	WalkTime += Dt;
 	if (WalkEnd >= 0.f) { WalkEnd += Dt; if (WalkEnd > 0.75f) { EndWalk(); } return; }
 	const bool bFree = !IsMenuUp();
+	if (BurstIn > 0.f && bFree)
+	{
+		BurstIn -= Dt;
+		if (BurstIn <= 0.f)
+		{
+			UA9AirburstSubsystem* Burst = GetWorld()->GetSubsystem<UA9AirburstSubsystem>();
+			if (Burst && Burst->Begin(-48.0, 24.0, 35.0)) { A9FlightLog::AddStat(TEXT("AirBurst")); }
+		}
+	}
 	auto Hit = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
 	auto Held = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->IsInputKeyDown(K)) { return true; } } return false; };
 	auto Axis = [&](const FKey& K) { const float V = bFree ? PC->GetInputAnalogKeyState(K) : 0.f; return FMath::Abs(V) > 0.12f ? V : 0.f; };

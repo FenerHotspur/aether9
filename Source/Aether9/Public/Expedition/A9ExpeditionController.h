@@ -254,6 +254,9 @@ private:
 	bool bWalk = false;
 	FVector WalkAt = FVector::ZeroVector, WalkSpeed = FVector::ZeroVector;
 	float WalkYaw = 0.f, WalkPitch = 0.f, WalkTime = 0.f, WalkStep = 0.f, WalkStill = 0.f, WalkEnd = -1.f;
+	/** Son Hat: altıncı kalkış sabahı kuru ve açıktır; oyuncu güvertedeyken 35 m'lik bir taş 19 km yukarıda patlar. Kariyerde bir kez. */
+	bool bClearDawn = false;
+	float BurstIn = -1.f;
 	double LiftAt = 0.0, LiftV = 0.0;
 	int32 LiftSide = -1;
 	/** Patlama dalgası: çömelen, asansörde ya da beyaz odada olan ayakta kalır; açıkta dikilen düşer ve birkaç saniyede kalkar. */
