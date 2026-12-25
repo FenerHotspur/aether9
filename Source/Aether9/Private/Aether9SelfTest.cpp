@@ -17,6 +17,7 @@
 #include "Defense/A9HeliosDesk.h"
 #include "Defense/A9Defense.h"
 #include "Defense/A9Helios.h"
+#include "Defense/A9Rock.h"
 #include "Defense/A9Shadowline.h"
 #include "Drone/A9DroneSim.h"
 #include "Moonbase/A9Lab.h"
@@ -760,6 +761,7 @@ namespace
 						{ FString WatchText; const bool bWatch = A9Cascade::WatchTest(WatchText); X.Check(TEXT("CASCADE-09: kararlar ve sonuc"), bWatch, WatchText); }
 						{ FString DeskText; const bool bDesk = A9Helios::DeskTest(DeskText); X.Check(TEXT("HELIOS-9: emirler ve sonuc"), bDesk, DeskText); }
 						{ FString NivText; const bool bNiv = A9Comet::SelfTest(NivText); X.Check(TEXT("Kuyruklu yildiza konus"), bNiv, NivText); }
+						{ FString RockText; const bool bRockOk = A9Rock::SelfTest(RockText); X.Check(TEXT("A9-NEO-442: bak, tart, vur"), bRockOk, RockText); }
 						{ FString SunText; const bool bSun = A9Helios::SelfTest(SunText); X.Check(TEXT("HELIOS-9: isinim, kalkan acisi ve tekerlekler"), bSun, SunText); }
 						{ FString DefText; const bool bDef = A9Defense::SelfTest(DefText); X.Check(TEXT("gezegen savunmasi: DART ve Celyabinsk ile olculur"), bDef, DefText); }
 						FString ShipText; const bool bShipOk = A9ShipTalk::SelfTest(ShipText);

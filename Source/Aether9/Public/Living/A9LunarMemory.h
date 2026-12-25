@@ -5,6 +5,7 @@
 
 #include "CoreMinimal.h"
 #include "Defense/A9HeliosDesk.h"
+#include "Defense/A9Rock.h"
 #include "Health/A9Health.h"
 #include "GameFramework/SaveGame.h"
 #include "Horizon/A9HorizonSim.h"
@@ -103,6 +104,8 @@ struct AETHER9_API FA9LunarMemoryRecord
 	/** Meridian yörünge istasyonu. */
 	UPROPERTY() FA9StationRecord Station;
 	UPROPERTY() FA9HeliosRecord Helios;
+	/** Karanlık kaya A9-NEO-442: gözlem, tartma, çarpma. */
+	UPROPERTY() FA9RockRecord Rock;
 	/** Dark Horizon ve Ares Gate programları. */
 	UPROPERTY() FA9HorizonRecord Horizon;
 	/** Houston'ın aklında kalan olaylar: dilden bağımsız, en çok 24. */

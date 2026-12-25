@@ -2158,6 +2158,73 @@ Tank struck. # kg lost, valves closed by hand	Tank ramt. # kg tabt, ventiler luk
 Tank struck and left open. It emptied into space	Tank ramt og efterladt åben. Den tømtes ud i rummet
 Debris cloud passed # km away. Station whole	Vragskyen passerede # km væk. Stationen er hel
 Debris cloud passed. One tank struck	Vragskyen passerede. Én tank ramt
+ROCK A9-NEO-442	STEN A9-NEO-442
+Open the file	Åbn sagen
+IT HAS PASSED	DEN ER PASSERET
+day # of 426	dag # af 426
+Up / Down: choose      E or Enter: confirm      Q or Backspace: back	Op / Ned: vælg      E eller Enter: bekræft      Q eller Backspace: tilbage
+What happened	Hvad der skete
+Seven years later: open the file again	Syv år senere: åbn sagen igen
+Open the next file	Åbn den næste sag
+DARK ROCK      DAY # OF #	MØRK STEN      DAG # AF #
+Look	Se
+Ask the telescopes on the ground	Spørg teleskoperne på jorden
+Ask the heat camera	Spørg varmekameraet
+# days	# dage
+Send the scout	Send spejderen
+# days to get there	# dage derud
+The scout is on its way	Spejderen er undervejs
+there on day #	fremme på dag #
+Map it from # km	Kortlæg den fra # km
+Go down to # km and weigh it	Gå ned til # km og vej den
+The scout stays and watches	Spejderen bliver og holder øje
+STRIKE	RAM
+How many craft	Hvor mange fartøjer
+Aim at	Sigt efter
+The middle of the rock	Stenens midte
+The middle of the light	Lysets midte
+Launch them	Send dem op
+first blow on day #	første slag på dag #
+Craft #, day #	Fartøj #, dag #
+Turn it away	Drej det væk
+Let it strike	Lad det ramme
+No craft left	Ingen fartøjer tilbage
+TIME	tid
+WAIT	vent
+until the scout is there, day #	til spejderen er fremme, dag #
+until the next blow, day #	til næste slag, dag #
+until it passes, day #	til den passerer, dag #
+What we know	Hvad vi ved
+Where it will pass: give or take # km	Hvor den passerer: plus minus # km
+Weight: # million tonnes, give or take # %	Vægt: # millioner ton, plus minus # %
+Weight: only a guess, # to # million tonnes	Vægt: kun et gæt, # til # millioner ton
+Ground: a loose heap. A blow throws much out, and that pushes too	Overflade: en løs bunke. Et slag kaster meget ud, og det skubber også
+Ground: one hard piece. A blow throws little out	Overflade: ét hårdt stykke. Et slag kaster kun lidt ud
+Ground: nobody has seen it	Overflade: ingen har set den
+Chance that it goes through a gap and comes back: # %	Risiko for at den går gennem et hul og kommer tilbage: # %
+The gaps	Hullerne
+This time it misses the Earth. If it goes through a gap # km wide, the Earth bends its path and it hits years later.	Denne gang rammer den ikke Jorden. Går den gennem et hul på # km, bøjer Jorden dens bane, og den rammer år senere.
+There is a second gap, # km wide, # km further on. Too hard a push is also a mistake.	Der er et andet hul, # km bredt, # km længere fremme. Et for hårdt skub er også en fejl.
+The push	Skubbet
+One blow on day # moves it # to # km	Ét slag på dag # flytter den # til # km
+Two blows from day #: # to # km	To slag fra dag #: # til # km
+Three blows from day #: # to # km	Tre slag fra dag #: # til # km
+Blows so far: #	Slag indtil nu: #
+They have moved it # km by the day it passes	De har flyttet den # km, når den passerer
+From the ground it stands too close to the Sun to be seen.	Fra jorden står den for tæt på Solen til at blive set.
+Day #   The scout is beside the rock	Dag #   Spejderen er ved stenen
+Day #   Craft # turned away and flew past	Dag #   Fartøj # drejede væk og fløj forbi
+Day #   Craft # struck	Dag #   Fartøj # ramte
+Day #   The scout measured the push: # mm/s	Dag #   Spejderen målte skubbet: # mm/s
+Day #   Nobody was there to measure the push	Dag #   Ingen var der til at måle skubbet
+Day #   It passed the Earth. The blows had moved it # km	Dag #   Den passerede Jorden. Slagene havde flyttet den # km
+It went through the gap. It will be back in seven years	Den gik gennem hullet. Den er tilbage om syv år
+It missed the first gap and went through the second. It will be back in seven years	Den gik uden om det første hul og gennem det andet. Den er tilbage om syv år
+It missed both gaps. It is only a rock again	Den gik uden om begge huller. Den er bare en sten igen
+They are away. Almost six hundred kilograms of metal and a camera each, and nothing inside that explodes.	De er af sted. Næsten seks hundrede kilo metal og et kamera hver, og intet i dem kan eksplodere.
+Contact. The picture stopped in the middle of a stone. That is exactly what we wanted.	Kontakt. Billedet stoppede midt på en sten. Det er præcis, hvad vi ville.
+It has gone by, and it missed the gap. Nobody down there will ever know its name. Well done.	Den er forbi, og den gik uden om hullet. Ingen dernede får nogensinde dens navn at vide. Godt gået.
+It went through. Not today, and not this year. But it is coming back, and now we know it better.	Den gik igennem. Ikke i dag og ikke i år. Men den kommer tilbage, og nu kender vi den bedre.
 CODEX	Codex
 Space, Your Ship, and What the Program Has Learned	Rummet, dit skib og det, programmet har lært
 What the program knows about space, its ship and its people. It grows with your flights.	Det, programmet ved om rummet, sit skib og sine folk. Det vokser med dine flyvninger.
@@ -3360,7 +3427,6 @@ Helmet on or off / recentre view	Hjelm af eller på / centrer blikket
 Pause	Pause
 Silence alarm and computer RSET	Sluk alarmen og computer RSET
 Computer PRO	Computer PRO
-Look	Se
 Panel mode: click a switch, wheel turns a knob	Paneltilstand: klik på en kontakt, hjulet drejer en knap
 Controller Settings	Controllerindstillinger
 Sticks, Triggers, Vibration and Button Names	Stik, aftrækkere, vibration og knapnavne
@@ -3631,7 +3697,6 @@ I have no lesson for you. I only wanted somebody to have it.	Jeg har ingen lære
 SKY MAP	himmelkort
 LOGBOOK	logbog
 CALCULATOR	lommeregner
-TIME	tid
 IT WORKS	det virker
 EXCELLENT	fremragende
 TYPE A NUMBER OR A FORMULA. EXAMPLE: SQRT( 398600 / 6563 )	skriv et tal eller en formel. eksempel: SQRT( 398600 / 6563 )
@@ -3935,7 +4000,6 @@ TURN BURN	drejning
 ORBIT REACHES	banen når
 DEG SOUTH	grader syd
 PASS DISTANCE	afstand ved passage
-WAIT	vent
 TIME LEFT	tid tilbage
 MISS WITH NO BURN	afvigelse uden rettelse
 TRACKING ERROR	målefejl
@@ -4052,7 +4116,6 @@ The crew orders the next building, chooses its place and finishes it.	Besætning
 Cores and experiments come before other work. Repairs stay first.	Borekerner og forsøg kommer før andet arbejde. Reparationer er stadig først.
 Bigger stores of parts, oxygen, food and water.	Større lagre af reservedele, ilt, mad og vand.
 The base looks after itself, also while you sleep or fly. You can still do every job yourself.	Basen passer sig selv, også mens du sover eller flyver. Du kan stadig gøre alt selv.
-What happened	Hvad der skete
 First signal from the robots on Mars	Første signal fra robotterne på Mars
 Mission control ordered a * from Earth	Missionskontrol bestilte en * fra Jorden
 *: the crew has marked a place	*: besætningen har afmærket en plads
@@ -4954,7 +5017,6 @@ Soil already printed	Jord, der er printet
 OXYGEN, WATER AND FOOD	Ilt, vand og mad
 Water	Vand
 Food	Mad
-# days	# dage
 FROM EARTH	Fra Jorden
 Spare parts	Reservedele
 on the lander	på fartøjet

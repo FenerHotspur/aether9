@@ -1,0 +1,69 @@
+; A9-NEO-442 (25.12.2026)
+ROCK A9-NEO-442|STEN A9-NEO-442|KAYA A9-NEO-442
+Open the file|Åbn sagen|Dosyayı aç
+It has passed|Den er passeret|Geçti
+day # of 426|dag # af 426|gün # / 426
+Up / Down: choose      E or Enter: confirm      Q or Backspace: back|Op / Ned: vælg      E eller Enter: bekræft      Q eller Backspace: tilbage|Yukarı / Aşağı: seç      E ya da Enter: onayla      Q ya da Backspace: geri
+IT HAS PASSED|DEN ER PASSERET|GEÇTİ
+WHAT HAPPENED|HVAD DER SKETE|NELER OLDU
+Seven years later: open the file again|Syv år senere: åbn sagen igen|Yedi yıl sonra: dosyayı yeniden aç
+Open the next file|Åbn den næste sag|Sıradaki dosyayı aç
+DARK ROCK      DAY # OF #|MØRK STEN      DAG # AF #|KARANLIK KAYA      GÜN # / #
+LOOK|SE|BAK
+Ask the telescopes on the ground|Spørg teleskoperne på jorden|Yerdeki teleskoplara sor
+Ask the heat camera|Spørg varmekameraet|Isı kamerasına sor
+# days|# dage|# gün
+Send the scout|Send spejderen|Kâşifi gönder
+# days to get there|# dage derud|varması # gün
+The scout is on its way|Spejderen er undervejs|Kâşif yolda
+there on day #|fremme på dag #|#. gün orada
+Map it from # km|Kortlæg den fra # km|# km'den haritasını çıkar
+Go down to # km and weigh it|Gå ned til # km og vej den|# km'ye in ve tart
+The scout stays and watches|Spejderen bliver og holder øje|Kâşif yanında kalıp izliyor
+STRIKE|RAM|VUR
+How many craft|Hvor mange fartøjer|Kaç araç
+Aim at|Sigt efter|Nişan
+The middle of the rock|Stenens midte|Kayanın ortası
+The middle of the light|Lysets midte|Işığın ortası
+Launch them|Send dem op|Fırlat
+first blow on day #|første slag på dag #|ilk vuruş #. gün
+Craft #, day #|Fartøj #, dag #|Araç #, gün #
+Turn it away|Drej det væk|Yolundan çevir
+Let it strike|Lad det ramme|Bırak vursun
+No craft left|Ingen fartøjer tilbage|Araç kalmadı
+TIME|TID|ZAMAN
+Wait|Vent|Bekle
+until the scout is there, day #|til spejderen er fremme, dag #|kâşif varana kadar, gün #
+until the next blow, day #|til næste slag, dag #|sıradaki vuruşa kadar, gün #
+until it passes, day #|til den passerer, dag #|geçene kadar, gün #
+What we know|Hvad vi ved|Bildiklerimiz
+Where it will pass: give or take # km|Hvor den passerer: plus minus # km|Geçeceği yer: artı eksi # km
+Weight: # million tonnes, give or take # %|Vægt: # millioner ton, plus minus # %|Ağırlık: # milyon ton, artı eksi %#
+Weight: only a guess, # to # million tonnes|Vægt: kun et gæt, # til # millioner ton|Ağırlık: yalnız tahmin, # ile # milyon ton arası
+Ground: a loose heap. A blow throws much out, and that pushes too|Overflade: en løs bunke. Et slag kaster meget ud, og det skubber også|Zemin: gevşek yığın. Vuruş çok toprak fırlatır, o da iter
+Ground: one hard piece. A blow throws little out|Overflade: ét hårdt stykke. Et slag kaster kun lidt ud|Zemin: tek sert parça. Vuruş az toprak fırlatır
+Ground: nobody has seen it|Overflade: ingen har set den|Zemin: kimse görmedi
+Chance that it goes through a gap and comes back: # %|Risiko for at den går gennem et hul og kommer tilbage: # %|Bir aralıktan geçip geri dönme olasılığı: %#
+The gaps|Hullerne|Aralıklar
+This time it misses the Earth. If it goes through a gap # km wide, the Earth bends its path and it hits years later.|Denne gang rammer den ikke Jorden. Går den gennem et hul på # km, bøjer Jorden dens bane, og den rammer år senere.|Bu kez Dünya'ya çarpmıyor. # km genişliğindeki bir aralıktan geçerse Dünya yolunu büker ve yıllar sonra çarpar.
+There is a second gap, # km wide, # km further on. Too hard a push is also a mistake.|Der er et andet hul, # km bredt, # km længere fremme. Et for hårdt skub er også en fejl.|İkinci bir aralık var: # km geniş, # km ileride. Fazla itmek de hatadır.
+The push|Skubbet|İtiş
+One blow on day # moves it # to # km|Ét slag på dag # flytter den # til # km|#. gün tek vuruş onu # ile # km arası kaydırır
+Two blows from day #: # to # km|To slag fra dag #: # til # km|#. günden iki vuruş: # ile # km arası
+Three blows from day #: # to # km|Tre slag fra dag #: # til # km|#. günden üç vuruş: # ile # km arası
+Blows so far: #|Slag indtil nu: #|Şimdiye kadarki vuruş: #
+They have moved it # km by the day it passes|De har flyttet den # km, når den passerer|Geçeceği güne kadar onu # km kaydırmış olacaklar
+From the ground it stands too close to the Sun to be seen.|Fra jorden står den for tæt på Solen til at blive set.|Yerden bakınca Güneş'e çok yakın, görülmüyor.
+Day #   The scout is beside the rock|Dag #   Spejderen er ved stenen|Gün #   Kâşif kayanın yanında
+Day #   Craft # turned away and flew past|Dag #   Fartøj # drejede væk og fløj forbi|Gün #   Araç # yolunu çevirip yanından geçti
+Day #   Craft # struck|Dag #   Fartøj # ramte|Gün #   Araç # vurdu
+Day #   The scout measured the push: # mm/s|Dag #   Spejderen målte skubbet: # mm/s|Gün #   Kâşif itişi ölçtü: # mm/s
+Day #   Nobody was there to measure the push|Dag #   Ingen var der til at måle skubbet|Gün #   İtişi ölçecek kimse orada değildi
+Day #   It passed the Earth. The blows had moved it # km|Dag #   Den passerede Jorden. Slagene havde flyttet den # km|Gün #   Dünya'nın yanından geçti. Vuruşlar onu # km kaydırmıştı
+It went through the gap. It will be back in seven years|Den gik gennem hullet. Den er tilbage om syv år|Aralıktan geçti. Yedi yıl sonra dönecek
+It missed the first gap and went through the second. It will be back in seven years|Den gik uden om det første hul og gennem det andet. Den er tilbage om syv år|İlk aralığı ıskaladı, ikincisinden geçti. Yedi yıl sonra dönecek
+It missed both gaps. It is only a rock again|Den gik uden om begge huller. Den er bare en sten igen|İki aralığı da ıskaladı. Yine sıradan bir kaya
+They are away. Almost six hundred kilograms of metal and a camera each, and nothing inside that explodes.|De er af sted. Næsten seks hundrede kilo metal og et kamera hver, og intet i dem kan eksplodere.|Yola çıktılar. Her biri altı yüz kiloya yakın metal ve bir kamera; içlerinde patlayan hiçbir şey yok.
+Contact. The picture stopped in the middle of a stone. That is exactly what we wanted.|Kontakt. Billedet stoppede midt på en sten. Det er præcis, hvad vi ville.|Temas. Görüntü bir taşın ortasında kesildi. Tam istediğimiz bu.
+It has gone by, and it missed the gap. Nobody down there will ever know its name. Well done.|Den er forbi, og den gik uden om hullet. Ingen dernede får nogensinde dens navn at vide. Godt gået.|Geçip gitti ve aralığı ıskaladı. Aşağıda kimse adını bile bilmeyecek. Eline sağlık.
+It went through. Not today, and not this year. But it is coming back, and now we know it better.|Den gik igennem. Ikke i dag og ikke i år. Men den kommer tilbage, og nu kender vi den bedre.|Aralıktan geçti. Bugün değil, bu yıl da değil. Ama geri geliyor ve artık onu daha iyi tanıyoruz.

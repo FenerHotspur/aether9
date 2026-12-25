@@ -2158,6 +2158,73 @@ Tank struck. # kg lost, valves closed by hand	Depo vuruldu. # kg kayıp, vanalar
 Tank struck and left open. It emptied into space	Depo vuruldu ve açık bırakıldı. Uzaya boşaldı
 Debris cloud passed # km away. Station whole	Enkaz bulutu # km uzaktan geçti. İstasyon sağlam
 Debris cloud passed. One tank struck	Enkaz bulutu geçti. Bir depo vuruldu
+ROCK A9-NEO-442	KAYA A9-NEO-442
+Open the file	Dosyayı aç
+IT HAS PASSED	GEÇTİ
+day # of 426	gün # / 426
+Up / Down: choose      E or Enter: confirm      Q or Backspace: back	Yukarı / Aşağı: seç      E ya da Enter: onayla      Q ya da Backspace: geri
+What happened	Ne oldu
+Seven years later: open the file again	Yedi yıl sonra: dosyayı yeniden aç
+Open the next file	Sıradaki dosyayı aç
+DARK ROCK      DAY # OF #	KARANLIK KAYA      GÜN # / #
+Look	Bak
+Ask the telescopes on the ground	Yerdeki teleskoplara sor
+Ask the heat camera	Isı kamerasına sor
+# days	# gün
+Send the scout	Kâşifi gönder
+# days to get there	varması # gün
+The scout is on its way	Kâşif yolda
+there on day #	#. gün orada
+Map it from # km	# km'den haritasını çıkar
+Go down to # km and weigh it	# km'ye in ve tart
+The scout stays and watches	Kâşif yanında kalıp izliyor
+STRIKE	VUR
+How many craft	Kaç araç
+Aim at	Nişan
+The middle of the rock	Kayanın ortası
+The middle of the light	Işığın ortası
+Launch them	Fırlat
+first blow on day #	ilk vuruş #. gün
+Craft #, day #	Araç #, gün #
+Turn it away	Yolundan çevir
+Let it strike	Bırak vursun
+No craft left	Araç kalmadı
+TIME	zaman
+WAIT	bekle
+until the scout is there, day #	kâşif varana kadar, gün #
+until the next blow, day #	sıradaki vuruşa kadar, gün #
+until it passes, day #	geçene kadar, gün #
+What we know	Bildiklerimiz
+Where it will pass: give or take # km	Geçeceği yer: artı eksi # km
+Weight: # million tonnes, give or take # %	Ağırlık: # milyon ton, artı eksi %#
+Weight: only a guess, # to # million tonnes	Ağırlık: yalnız tahmin, # ile # milyon ton arası
+Ground: a loose heap. A blow throws much out, and that pushes too	Zemin: gevşek yığın. Vuruş çok toprak fırlatır, o da iter
+Ground: one hard piece. A blow throws little out	Zemin: tek sert parça. Vuruş az toprak fırlatır
+Ground: nobody has seen it	Zemin: kimse görmedi
+Chance that it goes through a gap and comes back: # %	Bir aralıktan geçip geri dönme olasılığı: %#
+The gaps	Aralıklar
+This time it misses the Earth. If it goes through a gap # km wide, the Earth bends its path and it hits years later.	Bu kez Dünya'ya çarpmıyor. # km genişliğindeki bir aralıktan geçerse Dünya yolunu büker ve yıllar sonra çarpar.
+There is a second gap, # km wide, # km further on. Too hard a push is also a mistake.	İkinci bir aralık var: # km geniş, # km ileride. Fazla itmek de hatadır.
+The push	İtiş
+One blow on day # moves it # to # km	#. gün tek vuruş onu # ile # km arası kaydırır
+Two blows from day #: # to # km	#. günden iki vuruş: # ile # km arası
+Three blows from day #: # to # km	#. günden üç vuruş: # ile # km arası
+Blows so far: #	Şimdiye kadarki vuruş: #
+They have moved it # km by the day it passes	Geçeceği güne kadar onu # km kaydırmış olacaklar
+From the ground it stands too close to the Sun to be seen.	Yerden bakınca Güneş'e çok yakın, görülmüyor.
+Day #   The scout is beside the rock	Gün #   Kâşif kayanın yanında
+Day #   Craft # turned away and flew past	Gün #   Araç # yolunu çevirip yanından geçti
+Day #   Craft # struck	Gün #   Araç # vurdu
+Day #   The scout measured the push: # mm/s	Gün #   Kâşif itişi ölçtü: # mm/s
+Day #   Nobody was there to measure the push	Gün #   İtişi ölçecek kimse orada değildi
+Day #   It passed the Earth. The blows had moved it # km	Gün #   Dünya'nın yanından geçti. Vuruşlar onu # km kaydırmıştı
+It went through the gap. It will be back in seven years	Aralıktan geçti. Yedi yıl sonra dönecek
+It missed the first gap and went through the second. It will be back in seven years	İlk aralığı ıskaladı, ikincisinden geçti. Yedi yıl sonra dönecek
+It missed both gaps. It is only a rock again	İki aralığı da ıskaladı. Yine sıradan bir kaya
+They are away. Almost six hundred kilograms of metal and a camera each, and nothing inside that explodes.	Yola çıktılar. Her biri altı yüz kiloya yakın metal ve bir kamera; içlerinde patlayan hiçbir şey yok.
+Contact. The picture stopped in the middle of a stone. That is exactly what we wanted.	Temas. Görüntü bir taşın ortasında kesildi. Tam istediğimiz bu.
+It has gone by, and it missed the gap. Nobody down there will ever know its name. Well done.	Geçip gitti ve aralığı ıskaladı. Aşağıda kimse adını bile bilmeyecek. Eline sağlık.
+It went through. Not today, and not this year. But it is coming back, and now we know it better.	Aralıktan geçti. Bugün değil, bu yıl da değil. Ama geri geliyor ve artık onu daha iyi tanıyoruz.
 CODEX	Bilgi arşivi
 Space, Your Ship, and What the Program Has Learned	Uzay, gemin ve programın öğrendikleri
 What the program knows about space, its ship and its people. It grows with your flights.	Programın uzay, gemisi ve insanları hakkında bildikleri. Uçuşlarınla büyür.
@@ -3360,7 +3427,6 @@ Helmet on or off / recentre view	Kaskı tak, çıkar / görüntüyü ortala
 Pause	Duraklat
 Silence alarm and computer RSET	Alarmı sustur ve bilgisayar RSET
 Computer PRO	Bilgisayar PRO
-Look	Bak
 Panel mode: click a switch, wheel turns a knob	Panel modu: şaltere tıkla, tekerlek düğmeyi çevirir
 Controller Settings	Kumanda ayarları
 Sticks, Triggers, Vibration and Button Names	Çubuklar, tetikler, titreşim ve düğme adları
@@ -3631,7 +3697,6 @@ I have no lesson for you. I only wanted somebody to have it.	Sana verecek bir de
 SKY MAP	gök haritası
 LOGBOOK	defter
 CALCULATOR	hesap makinesi
-TIME	zaman
 IT WORKS	işe yarıyor
 EXCELLENT	çok iyi
 TYPE A NUMBER OR A FORMULA. EXAMPLE: SQRT( 398600 / 6563 )	bir sayı ya da formül yaz. örnek: SQRT( 398600 / 6563 )
@@ -3935,7 +4000,6 @@ TURN BURN	dönüş ateşlemesi
 ORBIT REACHES	yörünge ulaşır
 DEG SOUTH	derece güney
 PASS DISTANCE	geçiş uzaklığı
-WAIT	bekle
 TIME LEFT	kalan süre
 MISS WITH NO BURN	düzeltmesiz sapma
 TRACKING ERROR	izleme hatası
@@ -4052,7 +4116,6 @@ The crew orders the next building, chooses its place and finishes it.	Müretteba
 Cores and experiments come before other work. Repairs stay first.	Karotlar ve deneyler öteki işlerden önce gelir. Onarım yine en önde.
 Bigger stores of parts, oxygen, food and water.	Daha çok yedek parça, oksijen, yemek ve su.
 The base looks after itself, also while you sleep or fly. You can still do every job yourself.	Üs kendine bakar, sen uyurken ya da uçarken de. Yine her işi kendin yapabilirsin.
-What happened	Ne oldu
 First signal from the robots on Mars	Mars'taki robotlardan ilk sinyal
 Mission control ordered a * from Earth	Görev kontrol Dünya'dan * istedi
 *: the crew has marked a place	*: mürettebat yer işaretledi
@@ -4954,7 +5017,6 @@ Soil already printed	Basılmış toprak
 OXYGEN, WATER AND FOOD	Oksijen, su ve yiyecek
 Water	Su
 Food	Yiyecek
-# days	# gün
 FROM EARTH	Dünya'dan
 Spare parts	Yedek parça
 on the lander	araçta

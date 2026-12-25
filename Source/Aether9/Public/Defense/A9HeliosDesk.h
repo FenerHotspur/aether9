@@ -57,8 +57,11 @@ public:
 private:
 	void Fill();
 	void Press();
+	/** A9-NEO-442 dosyası: aynı masada ikinci sayfa (A9RockDesk.cpp). */
+	void FillRock();
+	void PressRock();
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Board;
 	TWeakObjectPtr<class AA9CometRun> Comet;
 	int32 Pick = 1;
-	bool bOpen = false;
+	bool bOpen = false, bRock = false;
 };

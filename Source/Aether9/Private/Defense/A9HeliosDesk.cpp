@@ -147,6 +147,7 @@ void UA9HeliosDesk::Open()
 	Board->SetVisibility(ESlateVisibility::HitTestInvisible);
 	Board->AddToViewport(11);
 	bOpen = true;
+	bRock = false;
 	Pick = 1;
 	Advance(A9LunarMemory::Get().Base.Hours);
 	Fill();
@@ -162,6 +163,7 @@ void UA9HeliosDesk::EndPlay(const EEndPlayReason::Type Reason) { Close(); Board 
 
 void UA9HeliosDesk::Fill()
 {
+	if (bRock) { FillRock(); return; }
 	const FA9HeliosRecord& R = Rec();
 	const double Hours = A9LunarMemory::Get().Base.Hours;
 	Board->bOpen = true;
@@ -216,6 +218,8 @@ void UA9HeliosDesk::Fill()
 		Board->Side.Add(TEXT("#Sensors"));
 		Board->Side.Add(TEXT("Seven, just inside the shade. Dust is fast there."));
 	}
+	Add(TEXT("ROCK A9-NEO-442"), TEXT(""), true, true);
+	Add(TEXT("Open the file"), A9LunarMemory::Get().Rock.Stage ? FString(TEXT("It has passed")) : FString::Printf(TEXT("day %.0f of 426"), A9LunarMemory::Get().Rock.Day));
 	Pick = FMath::Clamp(Pick, 0, Board->Rows.Num() - 1);
 	if (Board->Rows[Pick].bHead) { ++Pick; }
 	Board->Selected = Pick;
@@ -224,8 +228,10 @@ void UA9HeliosDesk::Fill()
 
 void UA9HeliosDesk::Press()
 {
+	if (bRock) { PressRock(); return; }
 	FA9HeliosRecord& R = Rec();
 	if (!Board->Rows.IsValidIndex(Pick) || !Board->Rows[Pick].bEnabled) { return; }
+	if (Board->Rows[Pick].Text == TEXT("Open the file")) { bRock = true; Pick = 1; Fill(); return; }
 	auto Turn = [](uint8& V, int32 N) { V = static_cast<uint8>((V + 1) % N); };
 	if (R.Stage == 2) { R.Stage = 0; R.Report.Reset(); Pick = 1; }
 	else if (R.Stage == 0)
@@ -258,7 +264,7 @@ void UA9HeliosDesk::Work()
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	if (!bOpen || !PC || !Board) { return; }
 	auto Hit = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
-	if (Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { Close(); return; }
+	if (Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { if (!bRock) { Close(); return; } bRock = false; Pick = 1; }
 	const int32 D = Hit({ EKeys::Down, EKeys::S, EKeys::Gamepad_DPad_Down, EKeys::Gamepad_LeftStick_Down }) ? 1 : (Hit({ EKeys::Up, EKeys::W, EKeys::Gamepad_DPad_Up, EKeys::Gamepad_LeftStick_Up }) ? -1 : 0);
 	if (D) { for (int32 i = 0; i < Board->Rows.Num(); ++i) { Pick = (Pick + D + Board->Rows.Num()) % Board->Rows.Num(); if (!Board->Rows[Pick].bHead) { break; } } }
 	if (Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { Press(); if (!bOpen) { return; } }
@@ -273,6 +279,7 @@ FString UA9HeliosDesk::Debug(const TArray<FString>& Args)
 	if (A == TEXT("ac")) { Open(); }
 	else if (A == TEXT("kapat")) { Close(); }
 	else if (A == TEXT("nivis") && bOpen) { Pick = 10; Press(); }
+	else if (A == TEXT("kaya") && bOpen) { bRock = true; if (N(1) > 0) { Pick = N(1); Press(); } else { Pick = 1; Fill(); } return FString::Join(A9LunarMemory::Get().Rock.Report, TEXT(" | ")); }
 	else if (A == TEXT("emir")) { FA9HeliosRecord& R = Rec(); R.Near = N(1); R.Wheels = N(2); R.One = N(3); R.Two = N(4); R.Panel = N(5); R.Memory = N(6); }
 	else if (A == TEXT("yolla") && bOpen) { Pick = 8; Press(); }
 	else if (A == TEXT("bitir")) { Rec().Until = 0.0; Advance(A9LunarMemory::Get().Base.Hours); }

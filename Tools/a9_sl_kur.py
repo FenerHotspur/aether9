@@ -59,7 +59,7 @@ def _():
 @adim('Telsiz')
 def _():
     at=unreal.AssetToolsHelpers.get_asset_tools();R['ses']=[]
-    for n in('SL_Start','SL_Link','SL_Key','SL_Heavy','SL_Sun','SL_Home','SL_Walk','CS_Warn','CS_Upset','CS_Five','CS_Clear','CS_Hit','CS_Wrong','CS_Back','HE_Sent','CK_Go','CK_Bounce','CK_Lift','CK_DownSun','CK_DownDark','CK_Home'):
+    for n in('SL_Start','SL_Link','SL_Key','SL_Heavy','SL_Sun','SL_Home','SL_Walk','CS_Warn','CS_Upset','CS_Five','CS_Clear','CS_Hit','CS_Wrong','CS_Back','HE_Sent','RK_Launch','RK_Strike','RK_Clear','RK_Back','CK_Go','CK_Bounce','CK_Lift','CK_DownSun','CK_DownDark','CK_Home'):
         t=unreal.AssetImportTask();f='SW_A9_T_'+n
         for k,v in dict(filename=P+'Kaynak_Varliklar/08_Ses/Telsiz/'+f+'.wav',destination_path='/Game/_Project/Audio/A9/Telsiz',automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
         at.import_asset_tasks([t]);R['ses'].append([f,eal.does_asset_exist('/Game/_Project/Audio/A9/Telsiz/'+f)])
