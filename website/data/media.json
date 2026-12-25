@@ -892,6 +892,78 @@
    "build": "Development build",
    "caption": "The night side of Earth: cities below, a thin green glow above the horizon.",
    "alt": "Rocket stage above a dark Earth with small orange city lights"
+  },
+  {
+   "id": "suit-locker",
+   "category": "Moonbase",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Demo_v35",
+   "caption": "The suit locker in the first house on the Moon. Modelled from a picture the developer made with an image generator.",
+   "alt": "Open metal cabinet with a white space suit and a gold visor helmet"
+  },
+  {
+   "id": "shadow-lamp",
+   "category": "Surface",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "Eternal shadow. The only light is the lamp of the rover.",
+   "alt": "Small lost probe in a pool of lamp light on dark rippled ground"
+  },
+  {
+   "id": "shadow-rim",
+   "category": "Surface",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "The last place with sunlight: only the far wall of the crater is lit.",
+   "alt": "Bright far crater wall above a black valley, seen from a rover"
+  },
+  {
+   "id": "debris-lines",
+   "category": "Orbital station",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "Debris at 7.8 kilometres per second. The eye sees a line of light, not a piece.",
+   "alt": "Thin white line across a station window above white clouds"
+  },
+  {
+   "id": "debris-own",
+   "category": "Orbital station",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "After a hit: these slow pieces are our own.",
+   "alt": "Small metal pieces drifting below a round station window over brown land"
+  },
+  {
+   "id": "helios-desk",
+   "category": "Spacecraft",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "Six orders for a probe that nobody can reach.",
+   "alt": "Worn cream screen with a list of orders for the solar probe HELIOS-9"
+  },
+  {
+   "id": "comet-above",
+   "category": "Surface",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "Comet Nivis from 1,500 metres, with one foot of the lander.",
+   "alt": "Grey round comet with cliffs and pits in black space beside a golden lander foot"
+  },
+  {
+   "id": "comet-jet",
+   "category": "Surface",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "A dust jet rises from a pit.",
+   "alt": "Pale column of dust above a grey uneven horizon in black space"
   }
  ]
 }

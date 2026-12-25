@@ -14,6 +14,8 @@ First-person lunar-lander cockpit game in Unreal Engine 5.8 (C++ + Blueprints/Ed
 | Aurora from orbit | Blue sunset on Mars |
 | ![Workshop](website/assets/media/workshop-800.webp) | ![Asteroid air burst](website/assets/media/air-burst-800.webp) |
 | A workshop somebody lives in | An asteroid breaks up over the launch pad |
+| ![Eternal shadow](website/assets/media/shadow-lamp-800.webp) | ![Comet Nivis](website/assets/media/comet-above-800.webp) |
+| A lost probe in eternal shadow | Falling towards a comet |
 
 Pictures are from the editor version of the game. What each one means, the science behind it and what is not finished: [development log](https://fenerhotspur.github.io/aether9/).
 

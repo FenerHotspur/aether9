@@ -5402,6 +5402,300 @@
       "summary": "Station window: tones matched to the owner's picture, tilt, no dust before the glass, shadow in the test.",
       "update": "five-missions-with-real-numbers",
       "reviewed": true
+    },
+    "0eb628c": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Last Line, first version: one air burst during the sixth launch morning; window frame a little brighter at night.",
+      "update": "a-suit-in-the-locker-demo-v35",
+      "reviewed": true
+    },
+    "98b8b0d": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Records of the night, v35 package scripts.",
+      "update": "a-suit-in-the-locker-demo-v35",
+      "reviewed": true
+    },
+    "f828962": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Suit and locker pack: cleaned pictures, plan (nothing in the game yet).",
+      "update": "a-suit-in-the-locker-demo-v35",
+      "reviewed": true
+    },
+    "9db0d29": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Crew voices: four voices, 456 lines each, made offline (Kokoro).",
+      "update": "a-suit-in-the-locker-demo-v35",
+      "reviewed": true
+    },
+    "24add67": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Suit locker: model from the owner's picture (cabinet, suit, helmet, two doors), not in the game yet.",
+      "update": "a-suit-in-the-locker-demo-v35",
+      "reviewed": true
+    },
+    "c1388d9": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Suit locker in HAB-01: doors, spare suit, one spare helmet that really replaces a cracked visor (not compiled yet); air burst beside the tower.",
+      "update": "a-suit-in-the-locker-demo-v35",
+      "reviewed": true
+    },
+    "865566a": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Controls sheet, changelog and scripts for Demo v35.",
+      "update": "a-suit-in-the-locker-demo-v35",
+      "reviewed": true
+    },
+    "4e4f5d8": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Locker meshes in centimetres.",
+      "update": "a-suit-in-the-locker-demo-v35",
+      "reviewed": true
+    },
+    "74f000c": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Locker: doors face the right way and can always be closed.",
+      "update": "a-suit-in-the-locker-demo-v35",
+      "reviewed": true
+    },
+    "762eaea": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "AUDIO",
+      "areas": [
+        "AUDIO"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "SHADOWLINE-14: terrain, rover drive, masts, probe, radio lines (not compiled yet).",
+      "update": "four-missions-you-can-play",
+      "reviewed": true
+    },
+    "d4b6f6e": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "CASCADE-09: debris watch on the station, decisions, strike, leak (not compiled yet).",
+      "update": "four-missions-you-can-play",
+      "reviewed": true
+    },
+    "7a9408c": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "At the time of this commit: rules tested outside the engine, not compiled yet. Later results are in the dev log entry.",
+      "summary": "HELIOS-9: probe desk in the ship's observation room, orders, 40 hours of silence, hour-by-hour report (rules tested outside the engine, not compiled yet).",
+      "update": "four-missions-you-can-play",
+      "reviewed": true
+    },
+    "8816ae1": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "At the time of this commit: not compiled yet. Later results are in the dev log entry.",
+      "summary": "Comet Nivis: terrain, lander, slow fall, harpoon, bounce, battery choices (not compiled yet).",
+      "update": "four-missions-you-can-play",
+      "reviewed": true
+    },
+    "71aca9e": {
+      "date": "2026-12-25",
+      "kind": "docs",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Docs: what the four missions contain.",
+      "update": "four-missions-you-can-play",
+      "reviewed": true
+    },
+    "7b1f1dd": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Ear test: no equality at the edge.",
+      "update": "four-missions-you-can-play",
+      "reviewed": true
+    },
+    "3173540": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Shadowline: stronger lamp, darker shadow, smooth Earth; comet: stones after collision is ready.",
+      "update": "four-missions-you-can-play",
+      "reviewed": true
+    },
+    "39bd891": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Shadowline: exposure in EV, real darkness, dash light; comet exposure; white debris lines.",
+      "update": "four-missions-you-can-play",
+      "reviewed": true
+    },
+    "99dfacf": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Shadowline: no fill light from the map inside the crater.",
+      "update": "four-missions-you-can-play",
+      "reviewed": true
+    },
+    "47c33a8": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Comet: camera on the hull rail, darker rock, less ice, brighter jets.",
+      "update": "four-missions-you-can-play",
+      "reviewed": true
+    },
+    "2610743": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Demo v36 scripts, controls sheet, changelog, mission documents.",
+      "update": "four-missions-you-can-play",
+      "reviewed": true
+    },
+    "799f35c": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "Reviewed from the commit message.",
+      "limits": "No test is stated in the commit itself. What was seen in the game and what is still open is in the dev log entry.",
+      "summary": "Shadowline: sun on the rover, eye meters the bright part; comet: jets rise from the pits.",
+      "update": "four-missions-you-can-play",
+      "reviewed": true
     }
   }
 }

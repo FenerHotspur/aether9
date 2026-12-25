@@ -218,17 +218,17 @@
         {
           "task": "SHADOWLINE-14, a rescue in eternal darkness",
           "status": "In Progress",
-          "note": "Rules tested. Not playable."
+          "note": "Playable in the editor build, run by script. Not yet played by a person."
         },
         {
           "task": "CASCADE-09, 37 minutes to move a station",
           "status": "In Progress",
-          "note": "Rules tested. Not playable."
+          "note": "Playable in the editor build, run by script. Not yet played by a person."
         },
         {
           "task": "HELIOS-9, the solar probe",
           "status": "In Progress",
-          "note": "Rules tested. Not playable."
+          "note": "Playable in the editor build, run by script. Not yet played by a person."
         }
       ]
     },

@@ -42,4 +42,4 @@ Editor version, Radeon RX 560X, 1280x720: aurora view 100 frames per second on a
 
 - The asteroid air burst is visible above the launch pad. Whether its light also throws moving shadows is still being tested
 - The window seat shows the Earth brighter than the picture it was made from
-- The recorded voices for the crew are not in the game yet
+- The recorded voices for the crew were not in the game when this was written. They arrived in Demo v35

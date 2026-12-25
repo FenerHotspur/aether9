@@ -3,6 +3,35 @@
   "source": "AETHER9_CHANGELOG.md, CHANGELOG.md, DURUM.md and the Git history of FenerHotspur/aether9",
   "entries": [
     {
+      "build": "Demo_v35",
+      "date": "2026-12-25",
+      "commit": "865566a",
+      "added": [
+        "Recorded voices for the crew: four voices, 456 lines each, made offline",
+        "Suit locker with doors and one spare helmet",
+        "Launch pad: once in a career an asteroid breaks up high above the sea",
+        "Window seat in the station dome with the live Earth, aurora and city lights",
+        "A lunar cave, falls and suit leaks, fuses, a leak to find by sound and paper",
+        "Blue sunset and morning frost on Mars",
+        "One subtitle system in three languages, off by default"
+      ],
+      "changed": [
+        "Crew voices are no longer synthetic system voices"
+      ],
+      "fixed": [
+        "Room dust looked like stars in front of the night side of Earth"
+      ],
+      "performance": [
+        "Radeon RX 560X, 1080p, 30 or 12 seconds each, window without focus: orbit 71.0, descent 54.1, view of the surface 52.8, base 68.9, Mars 67.0, inside the station 81.4 frames per second on average"
+      ],
+      "known": [
+        "The view of the surface was faster in v34 (62.7). Cause not found yet",
+        "Station: 549 MB of graphics memory from outside, 457 MB inside. Limit 450 MB",
+        "One of 200 software checks fails in the package and passes in the editor",
+        "No person and no real controller has tested this build"
+      ]
+    },
+    {
       "build": "Demo_v34",
       "date": "2026-12-24",
       "commit": "0e178fa",
