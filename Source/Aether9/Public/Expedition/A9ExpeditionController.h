@@ -286,6 +286,11 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Bike;
 	/** Sahadaki canlı parçalar: izleme çanağı roketi izler, martılar gündüz uçar, yaz bulutları açık havada görünür. */
 	void TickGrounds(float Dt);
+	/** Fırlatmaya kalan süre, saniye; kalkıştan önce eksi. Yolculuklar kesmeyle geçer, kabindeki kontrol listesi T-20 beklemesindedir. */
+	double CountdownClock() const;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Press;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> CountClock;
+	int32 CountShown = MAX_int32;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> DishNeck;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> DishFace;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cumulus;
