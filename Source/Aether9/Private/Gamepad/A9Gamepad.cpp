@@ -540,8 +540,13 @@ void UA9GamepadSubsystem::Feel(float Dt)
 	{
 		NextRumble = 0.12f;
 		if (Thrust > 0.02f) { A9Gamepad::Kick(this, 0.06f + 0.16f * Thrust, 0.16f); }
-		else if (F->GetRCSActivity() > 0.35f && !C->HasLanded()) { A9Gamepad::Kick(this, 0.10f, 0.05f, false); }
 	}
+	// Küçük iticiler: her ateşlemede tek kısa vuruş. Basılı tutulurken sürekli titremez (sahibin isteği, 25 Aralık 2026).
+	const float Rcs = F->GetRCSActivity();
+	RcsQuiet += Dt;
+	if (Rcs > 0.35f && !bWasRcs && RcsQuiet > 0.5f && Thrust <= 0.02f && !C->HasLanded()) { A9Gamepad::Kick(this, 0.10f, 0.05f, false); }
+	bWasRcs = Rcs > 0.2f;
+	if (bWasRcs) { RcsQuiet = 0.f; }
 	WasThrust = Thrust;
 	// Temas: vuruş, son düşey hızla büyür.
 	const float Sink = FMath::Max(-static_cast<float>(C->GetVelocity().Z) * 0.01f, 0.f);

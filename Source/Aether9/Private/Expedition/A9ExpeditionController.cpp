@@ -506,7 +506,7 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 	if (Phase != EA9ExPhase::Docking && Phase != EA9ExPhase::Station) { bHurryNow = Warp > 3000.0; }
 	if (Phase < EA9ExPhase::Surface || Phase > EA9ExPhase::LunarAscent) { Rec().MissionTime = Sim.Time; }
 	TickBody();
-	if (const float Push = FMath::Max3(static_cast<float>(Sim.Throttle), static_cast<float>(Lunar.Throttle), ThrustShake); Push > 0.05f && Phase != EA9ExPhase::Failed && !(Meridian && Meridian->IsInside())) { A9Gamepad::SetHum(this, Push); }
+	if (const float Push = FMath::Max3(static_cast<float>(Sim.Throttle), static_cast<float>(Lunar.Throttle), ThrustShake > 0.2f ? ThrustShake : 0.f); Push > 0.05f && Phase != EA9ExPhase::Failed && !(Meridian && Meridian->IsInside())) { A9Gamepad::SetHum(this, Push); }
 	if (Warp > 1.05 && Phase != EA9ExPhase::Failed) { L.L1 += FString::Printf(TEXT("   TIME X%.0f"), FMath::Max(Warp, 2.0)); }
 	if (UA9LandingGuideSubsystem* G = GetWorld()->GetSubsystem<UA9LandingGuideSubsystem>()) 
 	{

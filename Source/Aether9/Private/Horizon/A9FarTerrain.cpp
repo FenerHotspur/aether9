@@ -29,6 +29,7 @@ void A9FarTerrain::Set(UWorld* World, bool bFar)
 	for (TActorIterator<AStaticMeshActor> It(World); It; ++It)
 	{
 		if (It->ActorHasTag(FarTag)) { Far.Add(*It); continue; }
+		if (It->ActorHasTag(TEXT("A9_Ay_Etek"))) { continue; }      // etek kendi yolunu seçer (UA9StoryLoopSubsystem::ShowApron)
 		const UStaticMeshComponent* C = It->GetStaticMeshComponent();
 		if (C && C->GetStaticMesh() && C->GetStaticMesh()->GetPathName().Contains(TEXT("/Meshes/Ay/"))) { Near.Add(*It); }
 	}

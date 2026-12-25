@@ -1,6 +1,7 @@
 // A9StoryLoopSubsystem.cpp — bkz. A9StoryLoopSubsystem.h
 
 #include "Mission/A9StoryLoopSubsystem.h"
+#include "Horizon/A9FarTerrain.h"
 #include "Audio/A9SoundscapeSubsystem.h"
 #include "Radio/A9RadioSubsystem.h"
 #include "Mission/A9FlightLog.h"
@@ -1162,6 +1163,7 @@ void UA9StoryLoopSubsystem::SetMoonBackdropEnabled(bool bEnable)
 	bMoonBackdrop = bEnable;
 	if (!bEnable && !bOrbitActive && MoonActor)
 	{
+		ShowApron(false);
 		MoonActor->Destroy();
 		MoonActor = nullptr;
 		MoonMID = nullptr;
@@ -1373,6 +1375,7 @@ void UA9StoryLoopSubsystem::EndOrbit(bool bKeepBackdrop)
 	}
 	else if (MoonActor)
 	{
+		ShowApron(false);
 		MoonActor->Destroy();
 		MoonActor = nullptr;
 		MoonMID = nullptr;
@@ -1431,7 +1434,7 @@ void UA9StoryLoopSubsystem::HideSurface(bool bHide)
 	for (TActorIterator<AActor> It(World); It; ++It)
 	{
 		AActor* A = *It;
-		if (!A || A == C || A == MoonActor.Get() || A->IsHidden() || A->IsAttachedTo(C) || A->FindComponentByClass<ULightComponentBase>())
+		if (!A || A == C || A == MoonActor.Get() || A == MoonApron.Get() || A->IsHidden() || A->IsAttachedTo(C) || A->FindComponentByClass<ULightComponentBase>())
 		{
 			continue;
 		}
@@ -1557,6 +1560,45 @@ void UA9StoryLoopSubsystem::SpawnMoon()
 	bMoonDirCaptured = false;
 }
 
+void UA9StoryLoopSubsystem::ShowApron(bool bShow)
+{
+	bApronShown = bShow;
+	UWorld* World = GetWorld();
+	if (!World) { return; }
+	if (!bShow) { if (MoonApron) { MoonApron->SetActorHiddenInGame(true); } return; }
+	const bool bFar = A9FarTerrain::IsFar(World);
+	UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, bFar ? TEXT("/Game/Aether9/DarkHorizon/Arazi/SM_A9_Ay_Etek/SM_A9_Ay_Etek/StaticMeshes/SM_A9_Ay_Etek.SM_A9_Ay_Etek")
+		: TEXT("/Game/Meshes/Ay/SM_A9_Ay_Etek/SM_A9_Ay_Etek/StaticMeshes/SM_A9_Ay_Etek.SM_A9_Ay_Etek"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!Mesh) { UE_LOG(LogA9Story, Error, TEXT("[A9] EKSIK VARLIK: arazinin eteği")); return; }
+	if (!MoonApron)
+	{
+		FActorSpawnParameters SP;
+		SP.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		MoonApron = World->SpawnActor<AStaticMeshActor>(AStaticMeshActor::StaticClass(), FTransform::Identity, SP);
+		if (!MoonApron) { return; }
+		UStaticMeshComponent* C = MoonApron->GetStaticMeshComponent();
+		C->SetMobility(EComponentMobility::Movable);
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->SetCastShadow(false);
+		C->bAffectDistanceFieldLighting = false;
+		C->SetGenerateOverlapEvents(false);
+		MoonApron->Tags.Add(TEXT("A9_Ay_Etek"));
+	}
+	MoonApron->GetStaticMeshComponent()->SetStaticMesh(Mesh);
+	// Haritadaki arazi parçalarıyla aynı yer, yön ve ışık kanalı.
+	for (TActorIterator<AStaticMeshActor> It(World); It; ++It)
+	{
+		const UStaticMeshComponent* C = It->GetStaticMeshComponent();
+		if (*It == MoonApron || !C || !C->GetStaticMesh() || !C->GetStaticMesh()->GetName().StartsWith(TEXT("SM_A9_Ay_H3_"))) { continue; }
+		MoonApron->SetActorTransform(It->GetActorTransform());
+		MoonApron->GetStaticMeshComponent()->LightingChannels = C->LightingChannels;
+		MoonApron->GetStaticMeshComponent()->MarkRenderStateDirty();
+		break;
+	}
+	MoonApron->SetActorHiddenInGame(false);
+	UE_LOG(LogA9Story, Display, TEXT("[A9] Arazi eteği: %s"), bFar ? TEXT("uzak yüz") : TEXT("yakın yüz"));
+}
+
 void UA9StoryLoopSubsystem::UpdateMoon(float GameDt, float E)
 {
 	ASpacecraftActor* C = Craft.Get();
@@ -1628,7 +1670,9 @@ void UA9StoryLoopSubsystem::UpdateMoon(float GameDt, float E)
 	const float SpinGoal = MoonSpinAtDescent + FMath::FindDeltaAngleDegrees(MoonSpinAtDescent, CVarHorizonSpin.GetValueOnGameThread());
 	const FQuat Spin(MoonSpinAxis, static_cast<double>(FMath::DegreesToRadians(FMath::Lerp(MoonSpinDeg, SpinGoal, S))));
 	MoonActor->SetActorScale3D(FVector(Radius / static_cast<double>(MoonMeshRadius)));
-	MoonActor->SetActorLocationAndRotation(CraftLoc + Dir * Dist, Spin * MoonBaseRotation, false, nullptr, ETeleportType::TeleportPhysics);
+	// Yerdeyken küre araçla birlikte kaymaz: arazinin merkezine (0, 0) oturur, eteğin kenarı her yerde küreye değer.
+	const FVector Ball = CraftLoc + Dir * Dist, Seat(FMath::Lerp(Ball.X, 0.0, static_cast<double>(S * S)), FMath::Lerp(Ball.Y, 0.0, static_cast<double>(S * S)), Ball.Z);
+	MoonActor->SetActorLocationAndRotation(Seat, Spin * MoonBaseRotation, false, nullptr, ETeleportType::TeleportPhysics);
 
 	if (MoonMID)
 	{
@@ -1658,7 +1702,10 @@ void UA9StoryLoopSubsystem::UpdateMoon(float GameDt, float E)
 		MoonMID->SetScalarParameterValue(TEXT("DetailBlend"), Octave - OctaveFloor);
 		MoonMID->SetScalarParameterValue(TEXT("EgimGuc"), FMath::Lerp(0.70f, 1.f, S));      // uzaktan gerçek harita konuşur, yaklaşınca ince kraterler belirir
 		// Yüzey sahnesi açıkken arazinin altındaki küre parçası çizilmez (arazi ±6144 m; kenarı küre yüzeyine iner).
-		MoonMID->SetScalarParameterValue(TEXT("DelikCm"), HiddenSurface.Num() == 0 && !bOrbitActive ? 608000.f : 0.f);
+		// Etek 13,5 km'ye kadar opaktır; kürenin deliği onun altında kalır. Etek yoksa eski delik (arazinin karesi).
+		const bool bGround = HiddenSurface.Num() == 0 && !bOrbitActive;
+		if (bGround != bApronShown) { ShowApron(bGround); }
+		MoonMID->SetScalarParameterValue(TEXT("DelikCm"), !bGround ? 0.f : (MoonApron ? 1330000.f : 600000.f));
 	}
 }
 

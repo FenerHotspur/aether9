@@ -313,6 +313,10 @@ private:
 	/** Uzak ufuk açıkken sonsuza itilen gök cisimleri (ör. Dünya) ve özgün dönüşümleri. */
 	TArray<TPair<TWeakObjectPtr<AActor>, FTransform>> SkyBodies;
 	UPROPERTY(Transient) TObjectPtr<AStaticMeshActor> MoonActor;
+	/** Arazinin eteği (6-20 km): ayrıntılı arazi ile ufuk küresi arasında yuvarlak, noktalanarak sönen geçiş. */
+	UPROPERTY(Transient) TObjectPtr<AStaticMeshActor> MoonApron;
+	void ShowApron(bool bShow);
+	bool bApronShown = false;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> MoonMID;
 
 	TWeakObjectPtr<ASpacecraftActor> Craft;

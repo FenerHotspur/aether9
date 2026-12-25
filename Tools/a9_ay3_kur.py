@@ -106,6 +106,8 @@ try:
         for n, (nd, o) in girdi.items(): g.c(nd, c, n, o)
         return c
     CT = unreal.CustomMaterialOutputType
+    # Bölge dokuları ±6144 m'dir: ötesinde (etek) ağın kendi normali ve düz renk konuşur, dokunun kenarı uzamaz.
+    ic = cust("return 1.-smoothstep(5650.,6100.,max(abs(Xy.x),abs(Xy.y)));", dict(Xy=(xy, "")), CT.CMOT_FLOAT1)
     # Orta uzaklık (60 m - 5 km): DTM'in 3 m'lik pikseli ile ayak dibindeki toz arasında kalan 0,5-40 m kraterler. Küreyle aynı eğim dokusu, altıgen örnekleme.
     EG = eal.load_asset("/Game/_Project/Orbit/T_A9_Ay_Egim")
     HEX = open(os.path.join(PROJ, "Tools", "a9_o1_ay_kur.py"), encoding="utf-8").read(); HEX = HEX[HEX.index("struct K{"):HEX.index("K z;float3 p=")]
@@ -113,16 +115,16 @@ try:
     egim = cust(HEX + """float w=smoothstep(55.,160.,Dist)*Arazi;float2 dx=ddx(Xy),dy=ddy(Xy);[branch]if(w<.01)return float3(0.,0.,0.);
 K z;float3 a=z.s(D,DSampler,Xy/260.,dx/260.,dy/260.),b=z.s(D,DSampler,Xy/57.+.3,dx/57.,dy/57.);return (a*.85+b*.7*saturate(1.6-Dist/900.))*w*Guc2;""", dict(Xy=(xy, ""), D=(ego, ""), Dist=(dist, ""), Arazi=(arazi, ""), Guc2=(g.scalar("KraterGucu", 0.8), "")), unreal.CustomMaterialOutputType.CMOT_FLOAT3)
     # bölge normali 45 m'den sonra devreye girer; ayrıntı normalleri uzakta söner
-    nrm = cust("""float k=smoothstep(45.,170.,Dist)*Arazi;float3 r=normalize(Rn);float3 b=normalize(lerp(Vn,r,k));
+    nrm = cust("""float k=smoothstep(45.,170.,Dist)*Arazi*Ic;float3 r=normalize(Rn);float3 b=normalize(lerp(Vn,r,k));
 float2 d=(Na.xy*.62+Nb.xy*.5*(1.-saturate(Dist/520.)))*(1.-saturate(Dist/260.))+Kn.xy*.75*saturate(1.-Dist/14.);
 b=normalize(b);b=normalize(b-float3(Eg.xy,0.)*saturate(b.z*1.5));
-return normalize(b+float3(d,0.)*Guc);""", dict(Eg=(egim, ""), Dist=(dist, ""), Arazi=(arazi, ""), Rn=(rn, "RGB"), Vn=(vn, ""), Na=(na, "RGB"), Nb=(nb, "RGB"), Kn=(kn, "RGB"), Guc=(g.scalar("NormalGucu", 0.85), "")), CT.CMOT_FLOAT3)
+return normalize(b+float3(d,0.)*Guc);""", dict(Ic=(ic, ""), Eg=(egim, ""), Dist=(dist, ""), Arazi=(arazi, ""), Rn=(rn, "RGB"), Vn=(vn, ""), Na=(na, "RGB"), Nb=(nb, "RGB"), Kn=(kn, "RGB"), Guc=(g.scalar("NormalGucu", 0.85), "")), CT.CMOT_FLOAT3)
     base = cust("""float kn=dot(Kb,float3(.3,.59,.11));float gn=dot(Gb,float3(.3,.59,.11));
 float c=Con*.9+.35;c*=lerp(1.,.55+kn*1.05,saturate(1.-Dist/14.)*.75);c*=lerp(1.,.72+gn*.65,.6);
-float bolge=lerp(Vc,Rc.b/.55*.75*(.82+.36*Rc.r),Arazi);
-float sh=lerp(1.,lerp(Golge,1.,Rc.g),smoothstep(210.,290.,Dist)*Arazi);
+float bolge=lerp(Vc,lerp(.75,Rc.b/.55*.75*(.82+.36*Rc.r),Ic),Arazi);
+float sh=lerp(1.,lerp(Golge,1.,Rc.g),smoothstep(210.,290.,Dist)*Arazi*Ic);
 float3 V=normalize(Cam-Wp);float ph=saturate(dot(V,normalize(Gun.xyz)));float opp=1.+.38*exp((ph-1.)*9.);
-return c*bolge*sh*opp*Alb*Tin*(1.+1.7*Eg.z);""", dict(Eg=(egim, ""), Con=(contrast, ""), Kb=(kb, "RGB"), Gb=(gb, "RGB"), Dist=(dist, ""), Vc=(vc, ""), Rc=(rc, "RGB"), Arazi=(arazi, ""), Golge=(g.scalar("GolgeTabani", 0.05), ""),
+return c*bolge*sh*opp*Alb*Tin*(1.+1.7*Eg.z);""", dict(Ic=(ic, ""), Eg=(egim, ""), Con=(contrast, ""), Kb=(kb, "RGB"), Gb=(gb, "RGB"), Dist=(dist, ""), Vc=(vc, ""), Rc=(rc, "RGB"), Arazi=(arazi, ""), Golge=(g.scalar("GolgeTabani", 0.05), ""),
         Cam=(cam, ""), Wp=(wp, ""), Gun=(g.vec("GunesYonu", LC(-0.8012, -0.5610, 0.2079)), ""), Alb=(g.scalar("Albedo", 0.16), ""), Tin=(g.vec("Tint", LC(1.0, 0.985, 0.96)), "")), CT.CMOT_FLOAT3)
     # ---- toz (organik)
     di = g.e(unreal.MaterialExpressionCollectionParameter, collection=col, parameter_name="DustIntensity")
@@ -153,10 +155,17 @@ return c*bolge*sh*opp*Alb*Tin*(1.+1.7*Eg.z);""", dict(Eg=(egim, ""), Con=(contra
     mel.connect_material_property(nrm, "", MP.MP_NORMAL)
     mel.connect_material_property(g.const(0.96), "", MP.MP_ROUGHNESS)
     mel.connect_material_property(g.const(0.25), "", MP.MP_SPECULAR)
+    # Etek (6-20 km) 13,5-19,5 km arasında noktalanarak söner; yalnız maskeli örnek (MI_A9_Regolit_Etek) bunu kullanır, asıl arazi opaktır.
+    sol = cust("float f=smoothstep(13500.,19500.,length(Xy));return InterleavedGradientNoise(Parameters.SvPosition.xy,View.StateFrameIndexMod8)>=f?1.:0.;", dict(Xy=(xy, "")), CT.CMOT_FLOAT1)
+    mel.connect_material_property(sol, "", MP.MP_OPACITY_MASK)
     mel.recompile_material(m); eal.save_loaded_asset(m)
     mi = eal.load_asset(DIR + "/MI_A9_Regolit")
     mi.set_editor_property("parent", m); mel.update_material_instance(mi); eal.save_loaded_asset(mi)
     log("MI_A9_Regolit -> M_A9_Regolit3")
+    ye = DIR + "/MI_A9_Regolit_Etek"
+    if eal.does_asset_exist(ye): eal.delete_asset(ye)
+    me = eal.duplicate_asset(DIR + "/MI_A9_Regolit", ye); bo = me.get_editor_property("base_property_overrides")
+    bo.set_editor_property("override_blend_mode", True); bo.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED); me.set_editor_property("base_property_overrides", bo); mel.update_material_instance(me); eal.save_loaded_asset(me)
     log("M_A9_Regolit3 kuruldu: organik toz (kutupsal kümeler + yarıçap iplikleri, tek bükük ışın)")
     # ---- arazi ağları: aynı yollara yeniden içe aktar (harita aktörleri değişmez)
     import glob
@@ -171,12 +180,12 @@ return c*bolge*sh*opp*Alb*Tin*(1.+1.7*Eg.z);""", dict(Eg=(egim, ""), Con=(contra
         if not sm: raise RuntimeError("mesh yok " + y)
         ns = sm.get_editor_property("nanite_settings"); ns.set_editor_property("enabled", False); sms.set_nanite_settings(sm, ns, apply_changes=False)
         sms.remove_collisions(sm); sm.get_editor_property("body_setup").set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
-        if "_H3_" not in n:
+        if "_H3_" not in n and "Etek" not in n:
             o = unreal.EditorScriptingMeshReductionOptions(); st = []
             for pct, scr in ((1.0, 1.0), (0.45, 0.30), (0.18, 0.10)):
                 q = unreal.EditorScriptingMeshReductionSettings(); q.set_editor_property("percent_triangles", pct); q.set_editor_property("screen_size", scr); st.append(q)
             o.set_editor_property("reduction_settings", st); o.set_editor_property("auto_compute_lod_screen_size", False); sms.set_lods(sm, o)
-        sm.set_material(0, mi); eal.save_loaded_asset(sm); top += sm.get_num_triangles(0)
+        sm.set_material(0, me if "Etek" in n else mi); eal.save_loaded_asset(sm); top += sm.get_num_triangles(0)
         b = sm.get_bounding_box(); log("%s LOD %s kutu %.0f..%.0f %.0f..%.0f m" % (n, [sm.get_num_triangles(i) for i in range(sm.get_num_lods())], b.min.x/100, b.max.x/100, b.min.y/100, b.max.y/100))
     log("arazi LOD0 toplam %d" % top)
     log("BITTI")

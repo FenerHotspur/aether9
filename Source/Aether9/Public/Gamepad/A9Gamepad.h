@@ -94,6 +94,8 @@ public:
 	bool TestSony(const uint8* Report, int32 Bytes, uint16 Product);
 
 	/** Başka bir motorun sürekli titreşimi (fırlatma, yörünge ateşlemesi); her kare yenilenir. */
+	float RcsQuiet = 10.f;
+	bool bWasRcs = false;
 	void SetHum(float Level) { Hum = FMath::Max(Hum, Level); HumFor = 0.2f; }
 	int32 NumKicks = 0, NumLost = 0;
 	float LastKick = 0.f;

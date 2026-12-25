@@ -118,7 +118,7 @@ return r*Guc;""", unreal.CustomMaterialOutputType.CMOT_FLOAT4, {"P": (yer, ""), 
     # Yüzey sahnesinde arazinin kapladığı kare küreden kesilir (gerçek kanyon tabanı kürenin altında kalır): DelikCm = 0 ise kesik yok
     sp(mat, "blend_mode", unreal.BlendMode.BLEND_MASKED)
     wp = E(unreal.MaterialExpressionWorldPosition, -400, 700); dl = E(unreal.MaterialExpressionScalarParameter, -400, 820); sp(dl, "parameter_name", "DelikCm"); sp(dl, "default_value", 0.0)
-    cu = E(unreal.MaterialExpressionCustom, -100, 700); cu.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT1); cu.set_editor_property("code", "return max(abs(P.x),abs(P.y))<D?0.:1.;")
+    cu = E(unreal.MaterialExpressionCustom, -100, 700); cu.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT1); cu.set_editor_property("code", "return length(P.xy)<D?0.:1.;")
     gi = []
     for ad in ("P", "D"): q = unreal.CustomInput(); q.set_editor_property("input_name", ad); gi.append(q)
     cu.set_editor_property("inputs", gi); C(wp, "", cu, "P"); C(dl, "", cu, "D")

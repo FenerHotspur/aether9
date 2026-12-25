@@ -88,9 +88,10 @@ def crater_h(x, y):
 def pad_mask(x, y):
     t = np.clip((np.hypot(x, y) - 10) / 24, 0, 1); return t * t * (3 - 2 * t)
 def kenar(x, y, h):
-    # Dış 1.4 km: arazi, ufuk küresinin yüzeyine (150 m aşağıda, yarıçap 300 km) yumuşakça iner; basamak görünmez.
-    m = np.maximum(np.abs(x), np.abs(y)); t = np.clip((m - 4700) / 1400, 0, 1); t = t * t * (3 - 2 * t)
-    return h * (1 - t) + (-149.0 - (x * x + y * y) / 6.0e5) * t
+    # 5,2 km'den 13 km'ye: arazi, ufuk küresinin yüzeyine (150 m aşağıda, yarıçap 300 km) yuvarlak ve uzun bir geçişle iner.
+    # (Önceki kare ve 1,4 km'lik iniş alçak güneşte karanlık bir çerçeve gibi görünüyordu; sahibin resmi, 25 Aralık 2026.)
+    r = np.hypot(x, y); t = np.clip((r - 5200) / 7800, 0, 1); t = t * t * t * (t * (6 * t - 15) + 10)
+    return h * (1 - t) + (-148.0 - (x * x + y * y) / 6.0e5) * t
 def height(x, y): return kenar(x, y, (dtm(x, y) + fine(x, y) + crater_h(x, y)) * pad_mask(x, y))
 
 # ---------------------------------------------------------------- bölge dokuları
@@ -212,5 +213,16 @@ for k, cells in enumerate(H2):
     write("SM_A9_Ay_H2_%d" % k, p)
 E3 = 6144; J = 2048
 for k, (x0, x1, y0, y1) in enumerate([(-E3, E3, -E3, -J), (-E3, E3, J, E3), (-E3, -J, -J, J), (J, E3, -J, J)]): write("SM_A9_Ay_H3_%d" % k, grid(x0, x1, y0, y1, 64.0, skirt=70.0))
+# ---- etek: 6,1-20,5 km. Malzemesi 13,5-19,5 km arasında noktalanarak söner; altında ufuk küresi belirir (kürenin deliği 13,3 km).
+def etek(st, dis, ic):
+    global D
+    eski = D; D = cv2.GaussianBlur(D, (0, 0), st / GSD * 0.4); n = int(round(2 * dis / st)); ax_ = np.linspace(-dis, dis, n + 1); GX, GY = np.meshgrid(ax_, ax_, indexing="ij")
+    H = kenar(GX, GY, dtm(GX, GY)); D = eski
+    hx = np.gradient(H, st, axis=0); hy = np.gradient(H, st, axis=1); Nn = np.stack([-hx, -hy, np.ones_like(hx)], -1); Nn /= np.linalg.norm(Nn, axis=-1, keepdims=True)
+    V = np.stack([GX * 100, GY * 100, H * 100], -1).reshape(-1, 3); idx = np.arange((n + 1) ** 2).reshape(n + 1, n + 1); a, b, c, dd = idx[:-1, :-1], idx[1:, :-1], idx[:-1, 1:], idx[1:, 1:]
+    q = (ax_[:-1] + ax_[1:]) / 2; qx, qy = np.meshgrid(q, q, indexing="ij"); k = ~((np.abs(qx) < ic) & (np.abs(qy) < ic)) & (np.hypot(qx, qy) < dis)
+    F = np.concatenate([np.stack([a[k], b[k], dd[k]], -1), np.stack([a[k], dd[k], c[k]], -1)]); v = V[F]; fl = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0])[:, 2] < 0; F[fl] = F[fl][:, ::-1]
+    kul = np.unique(F); yeni = np.full(len(V), -1); yeni[kul] = np.arange(len(kul)); return [(V[kul], yeni[F], Nn.reshape(-1, 3)[kul], V[kul][:, :2] / 400, np.full(len(kul), .55 * .75 / .55))]
+write("SM_A9_Ay_Etek", etek(192.0, 20352.0, 6144.0))
 print("TOPLAM", tot, "ucgen", len(CR), "krater", nr, "kaya; yukseklik", round(Hm.min()), round(Hm.max()), "golge orani", round(1 - float(shadow.mean()), 3))
 os.makedirs("/tmp/ay", exist_ok=True); np.save("/tmp/ay/Hm%s.npy" % ("" if TOHUM == 1971 else TOHUM), Hm.astype(np.float32))
