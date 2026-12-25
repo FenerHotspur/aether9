@@ -396,7 +396,9 @@ void AA9ExpeditionController::BuildSite()
 		const bool bNew = CVarOldVehicles.GetValueOnGameThread() == 0 && FCString::Strcmp(N, TEXT("Minibus")) == 0;
 		return AddMesh((bNew ? FString(AvMesh) : FString(EdMesh) + TEXT("SM_ED_")) + N, Site, FTransform(FRotator(0.0, Yaw, 0.0), FVector(X, Y, Z) * 100.0, FVector(Scale)), bShadow);
 	};
-	Put(TEXT("Zemin"), 0, 0, 0, 0, false);
+	UStaticMeshComponent* Land = Put(TEXT("Zemin"), 0, 0, 0, 0, false);
+	// Göl gerçek bir çukurdur: arazinin göl dikdörtgeni kesilmiş hali (Tools/a9_dv_gol.py). Yoksa asıl arazi durur.
+	if (UStaticMesh* Cut = LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + TEXT("SM_ED_ZeminGol")), nullptr, LOAD_NoWarn | LOAD_Quiet)) { if (Land) { Land->SetStaticMesh(Cut); } }
 	Put(TEXT("Kule"), 0, 0, 12);
 	// Kol kapsül kapağının hizasındadır (önceden 6,4 m yukarıda, kaçış kulesinin yanında duruyordu).
 	const FVector Hinge(0.245 * 5600.0, 0.12 * 5600.0, 12380.0);      // Y: modelin sağ elli çerçevesi Unreal'de aynalanır
@@ -496,6 +498,7 @@ void AA9ExpeditionController::BuildSite()
 		// Üs mahalle mahalle kurulur; her yapı bir yola bağlıdır (Tools/a9_dv_yol.py). Z = 0,12: tünel yolunun zemini.
 		Place(TEXT("Cayir"), 0.0, 0.0, 0.12, 0.0);
 		Place(TEXT("Yollar"), 0.0, 0.0, 0.12, 0.0);
+		for (const TCHAR* N : { TEXT("GolZemin"), TEXT("GolIz"), TEXT("GolSu"), TEXT("GolEsya"), TEXT("GolBitki") }) { Place(N, 0.0, 0.0, 0.12, 0.0); }   // göl: caddenin güney ucu
 		Place(TEXT("Hurda"), 60.5, 170.5, 0.10, 0.0);                       // şantiyenin söküntüsü, lojmanın arkasında
 		Place(TEXT("Kontrol"), 75.0, 104.0, 0.12, 0.0);                      // 2. görev kontrol: otoparkın karşısında
 		Place(TEXT("Bayrak"), 88.5, 87.0, 12.0, -20.0);
@@ -569,7 +572,7 @@ void AA9ExpeditionController::BuildSite()
 				// Üssün içi bakımlıdır: ağaç ve yaban otu yolların, yapıların, otoparkın dışında kalır.
 				const double X = Q.X, Y = -Q.Y, M = Plant.bTree ? 5.0 : 1.5;
 				auto Box = [&](double X0, double X1, double Y0, double Y1) { return X > X0 - M && X < X1 + M && Y > Y0 - M && Y < Y1 + M; };
-				if (Box(42.5, 52.0, -75.0, 196.0) || Box(52.0, 97.0, 4.0, 120.0) || Box(52.0, 98.0, -70.0, -2.0) || Box(95.0, 146.0, 119.0, 172.0) || Box(50.0, 138.0, 119.0, 134.0) || Box(94.0, 104.0, -54.0, 6.0) || Box(20.0, 43.0, 50.0, 158.0) || Box(52.0, 70.0, 128.0, 162.0) || Box(130.0, 168.0, -50.0, 0.0) || Box(-64.0, 200.0, -6.0, 8.0)) { continue; }
+				if (Box(42.5, 52.0, -75.0, 196.0) || Box(36.0, 132.0, -142.0, -70.0) || Box(52.0, 97.0, 4.0, 120.0) || Box(52.0, 98.0, -70.0, -2.0) || Box(95.0, 146.0, 119.0, 172.0) || Box(50.0, 138.0, 119.0, 134.0) || Box(94.0, 104.0, -54.0, 6.0) || Box(20.0, 43.0, 50.0, 158.0) || Box(52.0, 70.0, 128.0, 162.0) || Box(130.0, 168.0, -50.0, 0.0) || Box(-64.0, 200.0, -6.0, 8.0)) { continue; }
 			}
 			T.Add(FTransform(FRotator(0, Yaw, 0), FVector(P.X, P.Y, A9Base::GroundUp(Q.X, -Q.Y)) * 100.0, FVector(Size)));
 		}

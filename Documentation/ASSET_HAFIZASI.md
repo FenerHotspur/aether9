@@ -59,3 +59,8 @@ Gerçek kayıt adayı: freesound.org craigsmith 487161 (CC0, eski büyük kamyon
 ## 17. aether9_nasa_bicycle_fpp_pack (4 resim, 2026-12-25 15:32, sahibin isteği: "bu görevi başa al")
 Bisiklet: `Tools/a9_dv_bisiklet.py` (model), `A9BikeSim.h` (fizik), `A9ExpeditionBike.cpp` (oyun), `Tools/a9_bisiklet_ses.py` (sesler), `Tools/a9_bisiklet_test.cpp` (sınama). Kadroda kurum adı yerine CAPE HALCYON yazar; seleye marka konmadı.
 Hazır Fab sistemleri incelendi, kullanılmadı: çoğu üçüncü şahıs animasyonu üzerine kurulu, biz birinci şahıs his ve kendi yol yüzeyimizi istiyoruz.
+
+## 18. Göl ve sahil resimleri (10 resim, 2026-12-25 15:44 ve 15:49)
+Sahibin sözü: "göl çok önemli benim için bisiklet ile gidip oturmak istiyorum orada. Radyo dinleyerek, kitap okumak isterim gölde." ve "göl yaşasın istedim".
+Göl: `Tools/a9_dv_gol.py` (arazi, su, iskele, bitki), `A9ExpeditionLake.cpp` (oturma, radyo, kitap, kefal), `Tools/a9_dv_gol_ses.py` (sesler). Üs caddesinin güney ucunda.
+Sahile ayrılanlar (deniz işi, gölde kullanılmaz): sargassum, deniz kabukları, çıplak ayak izleri, kum tepesi çiti, şezlong. Resimlerdeki kurum amblemli bina kullanılmadı.

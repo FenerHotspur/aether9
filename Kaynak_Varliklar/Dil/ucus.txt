@@ -312,3 +312,6 @@ LIGHTNING   MAIN BUS B OFF|lynnedslag   hovedskinne B slukket|yıldırım   B an
 THE ROCKET FLIES ITSELF|raketten flyver selv|roket kendi kendine uçuyor
 E: RIDE THE BICYCLE|E: kør på cyklen|E: bisiklete bin
 SHIFT: PEDAL HARD     H: BELL     E: GET OFF|SHIFT: træd hårdt     H: klokke     E: stå af|SHIFT: asıl     H: zil     E: in
+E: SIT DOWN|E: sæt dig|E: otur
+R: RADIO     LEFT / RIGHT: STATION     B: READ     E: STAND UP|R: radio     venstre / højre: station     B: læs     E: rejs dig|R: radyo     sol / sağ: istasyon     B: oku     E: kalk
+UP / DOWN: OTHER BOOK|op / ned: anden bog|yukarı / aşağı: başka kitap

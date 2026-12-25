@@ -71,7 +71,7 @@ namespace
 			else if (A == TEXT("sinema")) { C->SetCinematicView(true); }
 			else if (A == TEXT("ileri")) { C->Proceed(); }
 			else if (A == TEXT("hizli")) { C->SetHurry(!Args.IsValidIndex(1) || Args[1] != TEXT("0")); }
-			else if (A == TEXT("yuru") || A == TEXT("tunel") || A == TEXT("dolap") || A == TEXT("yer") || A == TEXT("bak") || A == TEXT("comel") || A == TEXT("alarm") || A == TEXT("bin") || A == TEXT("in") || A == TEXT("van") || A == TEXT("sur") || A == TEXT("arac") || A == TEXT("vinc") || A == TEXT("bisiklet")) { auto F = [&](int32 i) { return Args.IsValidIndex(i) ? FCString::Atof(*Args[i]) : 0.f; }; UE_LOG(LogA9Expedition, Display, TEXT("[A9] %s"), *C->WalkDebug(A, F(1), F(2), F(3))); }
+			else if (A == TEXT("yuru") || A == TEXT("tunel") || A == TEXT("dolap") || A == TEXT("yer") || A == TEXT("bak") || A == TEXT("comel") || A == TEXT("alarm") || A == TEXT("bin") || A == TEXT("in") || A == TEXT("van") || A == TEXT("sur") || A == TEXT("arac") || A == TEXT("vinc") || A == TEXT("bisiklet") || A == TEXT("gol")) { auto F = [&](int32 i) { return Args.IsValidIndex(i) ? FCString::Atof(*Args[i]) : 0.f; }; UE_LOG(LogA9Expedition, Display, TEXT("[A9] %s"), *C->WalkDebug(A, F(1), F(2), F(3))); }
 			else if (A == TEXT("ariza")) { C->InjectFault(Args.IsValidIndex(1) ? Args[1] : FString()); }
 			else { UE_LOG(LogA9Expedition, Display, TEXT("[A9] %s"), *C->DebugText()); }
 		}));
@@ -623,7 +623,7 @@ void AA9ExpeditionController::TickPreflight(float Dt, FLines& Out)
 	{
 		TickWalk(Dt);
 		Out.L1 = TEXT("LAUNCH PAD");
-		Out.L2 = LiftSide < -1 ? (InTunnel() > 0.02f ? TEXT("WALK OUT TO THE PAD") : bDriving ? (RideNow == 0 ? TEXT("DRIVE TO THE PAD") : TEXT("FUEL TRUCK: STAY ON THE BASE")) : bBike ? TEXT("SHIFT: PEDAL HARD     H: BELL     E: GET OFF") : NearBike() ? TEXT("E: RIDE THE BICYCLE") : AtVan() ? TEXT("E: DRIVE THE VAN") : AtTruck() ? TEXT("E: DRIVE THE FUEL TRUCK") : bCrane ? (CraneHeld >= 0 ? TEXT("E: UNHOOK ON THE GROUND     F: CLIMB DOWN") : TEXT("E: HOOK ON     F: CLIMB DOWN")) : NearCrane() ? TEXT("E: CLIMB INTO THE CRANE") : TEXT("GET INTO THE VAN")) : LiftSide < 0 ? TEXT("WALK TO THE LIFT") : (LiftSide == 0 ? TEXT("GOING UP") : TEXT("WALK TO THE HATCH"));
+		Out.L2 = LiftSide < -1 ? (InTunnel() > 0.02f ? TEXT("WALK OUT TO THE PAD") : bDriving ? (RideNow == 0 ? TEXT("DRIVE TO THE PAD") : TEXT("FUEL TRUCK: STAY ON THE BASE")) : bBike ? TEXT("SHIFT: PEDAL HARD     H: BELL     E: GET OFF") : bSeated ? (IsLakeReading() ? TEXT("UP / DOWN: OTHER BOOK") : TEXT("R: RADIO     LEFT / RIGHT: STATION     B: READ     E: STAND UP")) : NearBike() ? TEXT("E: RIDE THE BICYCLE") : NearSeat() ? TEXT("E: SIT DOWN") : AtVan() ? TEXT("E: DRIVE THE VAN") : AtTruck() ? TEXT("E: DRIVE THE FUEL TRUCK") : bCrane ? (CraneHeld >= 0 ? TEXT("E: UNHOOK ON THE GROUND     F: CLIMB DOWN") : TEXT("E: HOOK ON     F: CLIMB DOWN")) : NearCrane() ? TEXT("E: CLIMB INTO THE CRANE") : TEXT("GET INTO THE VAN")) : LiftSide < 0 ? TEXT("WALK TO THE LIFT") : (LiftSide == 0 ? TEXT("GOING UP") : TEXT("WALK TO THE HATCH"));
 		Out.L3 = TEXT("ENTER: SKIP TO THE COCKPIT");
 		return;
 	}

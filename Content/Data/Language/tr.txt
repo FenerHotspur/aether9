@@ -4949,6 +4949,9 @@ LIGHTNING   MAIN BUS B OFF	yıldırım   B ana barası kapalı
 THE ROCKET FLIES ITSELF	roket kendi kendine uçuyor
 E: RIDE THE BICYCLE	E: bisiklete bin
 SHIFT: PEDAL HARD     H: BELL     E: GET OFF	SHIFT: asıl     H: zil     E: in
+E: SIT DOWN	E: otur
+R: RADIO     LEFT / RIGHT: STATION     B: READ     E: STAND UP	R: radyo     sol / sağ: istasyon     B: oku     E: kalk
+UP / DOWN: OTHER BOOK	yukarı / aşağı: başka kitap
 TRAVEL	yolculuk
 MARS ORBIT	Mars yörüngesi
 MARS SITE	Mars sahası

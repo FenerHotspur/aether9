@@ -49,6 +49,7 @@ namespace
 		for (const FPatch& P : Patches) { if (X >= P.X0 && X <= P.X1 && Y >= P.Y0 && Y <= P.Y1) { Up = P.Up; return P.Kind; } }
 		if (FMath::Square(X - 47.25) + FMath::Square(Y - 184.0) < 110.0 || FMath::Square(X - 128.3) + FMath::Square(Y - 124.5) < 74.0) { Up = 0.018; return A9Bike::Asphalt; }
 		Up = 0.0;
+		if (A9Base::ByLake(X, Y) && (A9Base::Shore(X, Y) < 4.0 || (X < 54.0 && Y > -104.0))) { return A9Bike::Sand; }   // göle inen kum patika
 		return A9Bike::Grass;
 	}
 	/** Tekerleğin altındaki yükseklik: arazi, döşeme, bordür, hendek, çukur, taş ve pürüz. */
