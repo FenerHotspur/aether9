@@ -269,6 +269,9 @@ private:
 	/** Koridordaki yangın dolabı: 0 gövde ve tüp, 1 kapak. */
 	void UseCabinet();
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cabinet[2];
+	/** Brifing odası ve kapısı. */
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Room[2];
+	float RoomDoor = 0.f;
 	bool bCabinet = false;
 	float CabinetTurn = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Tunnel;

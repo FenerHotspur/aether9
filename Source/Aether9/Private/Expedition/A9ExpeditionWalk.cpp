@@ -1,4 +1,4 @@
-// A9ExpeditionWalk.cpp : kalkıştan önce rampada yürüyüş. Yeraltı koridoru -> çıkış tüneli -> güverte -> asansör -> erişim kolu -> beyaz oda -> kapak. İstenirse Enter / A ile geçilir.
+// A9ExpeditionWalk.cpp : kalkıştan önce rampada yürüyüş. Brifing odası -> yeraltı koridoru -> çıkış tüneli -> güverte -> asansör -> erişim kolu -> beyaz oda -> kapak. İstenirse Enter / A ile geçilir.
 // Yer hesabı Tools/a9_ks_mesh.py çerçevesindedir (metre, sağ elli). Unreal'e geçerken Y işaret değiştirir: Out(). Bakış açıları Unreal'indir. Asansör hızı 3,05 m/s: hareketli rampanın asansörleri dakikada 600 ayaktı (NASA, Mobile Launcher).
 
 #include "Expedition/A9ExpeditionController.h"
@@ -27,7 +27,7 @@ namespace
 	TAutoConsoleVariable<int32> CVarLastLine(TEXT("a9.SonHat"), 0, TEXT("Rampa yürüyüşünde göktaşı patlaması: 0 kariyerde bir kez (altıncı kalkış), 1 bu yürüyüşte, -1 hiç."));
 	// Çıkış tüneli (Tools/a9_tn_mesh.py): ağzı rampadan 330 m ötede, rokete bakar; sabah güneşi (yaw 215, 12 derece) sol önden içeri girer. Yerel eksen: +X çıkış, +Y sol, zemin z = 0.
 	const FVector Mouth(57.0, -325.0, 0.12);
-	constexpr double MouthYaw = -260.0, HallStart = -50.6, HallEnd = -34.0, TunnelEnd = 11.0;
+	constexpr double MouthYaw = -260.0, HallStart = -57.7, HallEnd = -34.0, TunnelEnd = 11.0;
 	FVector FromTunnel(const FVector& L) { return Mouth + FRotator(0.0, MouthYaw, 0.0).RotateVector(L); }
 	FVector ToTunnel(const FVector& P) { return FRotator(0.0, MouthYaw, 0.0).UnrotateVector(P - Mouth); }
 	const FVector CabinetAt(-49.0, -0.5, 1.02);         // koridorun sağ duvarı, tünel ekseninde
@@ -40,7 +40,10 @@ namespace
 	/** Lift: -2 tünelde, -1 aşağıda, 0 yolda, 1 yukarıda. */
 	bool Allowed(const FVector& P, int32 Lift)
 	{
-		if (Lift < -1) { const FVector L = ToTunnel(P); return (In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25); }
+		if (Lift < -1) { const FVector L = ToTunnel(P); return
+			// Brifing odası: masa, koltuk ve dosya dolabı yolu keser; kapıdan geçilir.
+			In(L, -58.1, -52.6, -0.85, 1.42) || In(L, -58.1, -53.5, -1.4, -0.8) || In(L, -58.1, -56.55, 1.4, 3.4) || In(L, -53.95, -52.6, 1.4, 3.4) || In(L, -56.6, -55.85, 1.4, 1.95) || In(L, -54.95, -53.9, 1.4, 1.95) || In(L, -53.0, -51.2, 0.86, 1.36) ||
+			(In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25); }
 		if (InCage(P)) { return true; }
 		if (Lift < 0) { return In(P, -9.9, 10.8, -20.5, -18.7) || In(P, -2.9, 3.1, -18.8, -17.5) || In(P, 9.0, 10.8, -20.5, -11.4) || In(P, 10.5, CageX, CageY - 0.8, CageY + 0.8); }
 		if (Lift > 0)
@@ -83,12 +86,17 @@ void AA9ExpeditionController::EnterTunnel()
 			if (Cabinet[i]) { Cabinet[i]->SetRelativeLocation(Out(CabinetAt + (i ? FVector(-0.25, 0.20, 0.0) : FVector::ZeroVector)) * 100.0); }
 		}
 		bCabinet = false; CabinetTurn = 0.f;
-		HallDoor = 0.f; Adapt = 1.f;
+		for (int32 i = 0; i < 2; ++i)
+		{
+			Room[i] = AddMesh(i ? TEXT("/Game/Aether9/EarthSide/Meshes/SM_BR_Kanat") : TEXT("/Game/Aether9/EarthSide/Meshes/SM_BR_Oda"), Tunnel, FTransform::Identity, false);
+			if (Room[i] && i) { Room[i]->SetRelativeLocation(Out(FVector(-52.1, 0.566, 0.0)) * 100.0); }
+		}
+		RoomDoor = 0.f; HallDoor = 0.f; Adapt = 1.f;
 	}
 	if (!BirdLoop) { BirdLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Kus")); }
 	if (!TunnelHum) { TunnelHum = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Ugultu")); }
 	LiftSide = -2; TunnelOut = -1.f;
-	WalkAt = FromTunnel(FVector(HallStart, 1.1, 0.0));
+	WalkAt = FromTunnel(FVector(HallStart, 0.7, 0.0));
 	WalkYaw = static_cast<float>(FRotator::NormalizeAxis(-MouthYaw)); WalkPitch = 2.f;
 	WalkSpeed = FVector::ZeroVector;
 }
@@ -100,6 +108,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	Camera->PostProcessSettings.AutoExposureBias = 0.f;
 	if (Tunnel) { Tunnel->DestroyComponent(); Tunnel = nullptr; }
 	for (TObjectPtr<UStaticMeshComponent>& C : Cabinet) { if (C) { C->DestroyComponent(); C = nullptr; } }
+	for (TObjectPtr<UStaticMeshComponent>& C : Room) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (Grass) { Grass->DestroyComponent(); Grass = nullptr; }
 	if (BirdLoop) { BirdLoop->Stop(); BirdLoop->DestroyComponent(); BirdLoop = nullptr; }
 	if (Yard) { Yard->DestroyComponent(); Yard = nullptr; }
@@ -131,12 +140,18 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	if (Was <= 0.f && HallDoor > 0.f) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.34f, 1.25f); }
 	if (Was > 0.f && HallDoor <= 0.f) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.42f, 0.70f); }
 	if (Hall[1] && Was != HallDoor) { Hall[1]->SetRelativeRotation(FRotator(0.0, 98.0 * FMath::SmoothStep(0.f, 1.f, HallDoor), 0.0)); }
+	// Brifing odasının kapısı aynı kurala uyar.
+	const float RoomWas = RoomDoor;
+	RoomDoor = FMath::Clamp(RoomDoor + (Along > -53.6 && Along < -50.5 ? 1.15f : -0.55f) * Dt, 0.f, 1.f);
+	if (RoomWas <= 0.f && RoomDoor > 0.f) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.34f, 1.25f); }
+	if (RoomWas > 0.f && RoomDoor <= 0.f) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.42f, 0.70f); }
+	if (Room[1] && RoomWas != RoomDoor) { Room[1]->SetRelativeRotation(FRotator(0.0, 98.0 * FMath::SmoothStep(0.f, 1.f, RoomDoor), 0.0)); }
 	// Göz karanlığa alışkındır: içeride dışarısı parlak görünür, ağza yaklaşınca yatışır. İç malzemeler Ac'a bölünür, iç parlaklık değişmez.
 	const float Deep = static_cast<float>(1.0 - FMath::SmoothStep(-15.0, -0.5, Along));
 	Adapt = FMath::FInterpTo(Adapt, Deep, Dt, Deep > Adapt ? 0.6f : 1.1f);
 	const float Stops = Adapt * FMath::Lerp(1.25f, 0.45f, Dawn);
 	Camera->PostProcessSettings.AutoExposureBias = Stops;
-	for (UStaticMeshComponent* C : { Tunnel.Get(), Hall[0].Get(), Hall[1].Get(), Hall[2].Get(), Hall[3].Get(), Hall[4].Get(), Cabinet[0].Get(), Cabinet[1].Get() })
+	for (UStaticMeshComponent* C : { Tunnel.Get(), Hall[0].Get(), Hall[1].Get(), Hall[2].Get(), Hall[3].Get(), Hall[4].Get(), Cabinet[0].Get(), Cabinet[1].Get(), Room[0].Get(), Room[1].Get() })
 	{
 		if (C) { C->SetCustomPrimitiveDataFloat(0, FMath::Pow(2.f, Stops)); C->SetCustomPrimitiveDataFloat(1, FMath::Lerp(0.85f, 0.10f, Dawn)); C->SetCustomPrimitiveDataFloat(2, 1.f - Dawn); }
 	}
@@ -329,7 +344,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	WalkSpeed = FMath::Lerp(WalkSpeed, Out(Want), 1.0 - FMath::Exp(-Dt * 5.0));
 	const FVector Was = WalkAt;
 	const bool bMoving = LiftSide == 0;
-	auto Try = [&](const FVector& N) { const double Gate = LiftSide < -1 ? ToTunnel(N).X : 0.0; const bool bShut = HallDoor < 0.6f && Gate > -34.85 && Gate < -33.35; if (bMoving ? InCage(N) : Allowed(N, LiftSide) && !bShut) { WalkAt = N; return true; } return false; };
+	auto Try = [&](const FVector& N) { const double Gate = LiftSide < -1 ? ToTunnel(N).X : 0.0; const bool bShut = (HallDoor < 0.6f && Gate > -34.85 && Gate < -33.35) || (RoomDoor < 0.6f && Gate > -52.75 && Gate < -51.25); if (bMoving ? InCage(N) : Allowed(N, LiftSide) && !bShut) { WalkAt = N; return true; } return false; };
 	const FVector Go = WalkSpeed * Dt;
 	if (!Try(WalkAt + Go) && !Try(WalkAt + FVector(Go.X, 0, 0)) && !Try(WalkAt + FVector(0, Go.Y, 0))) { WalkSpeed = FVector::ZeroVector; }
 

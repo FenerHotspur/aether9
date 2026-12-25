@@ -3,6 +3,50 @@
   "source": "AETHER9_CHANGELOG.md, CHANGELOG.md, DURUM.md and the Git history of FenerHotspur/aether9",
   "entries": [
     {
+      "build": "Demo_v40",
+      "date": "2026-12-25",
+      "commit": "ae71487",
+      "added": [
+        "Cape Halcyon: underground corridor, steel door and exit tunnel as the start of the walk to the rocket",
+        "Moon base: pressure door with a hand wheel for the inner door of the airlock"
+      ],
+      "changed": [
+        "The first launch is on a clear, sunny morning. Rain and snow come at later launches"
+      ],
+      "fixed": [
+        "Bushes, fence and towers of the launch site were drawn with a dark replacement material"
+      ],
+      "performance": [
+        "Radeon RX 560X, 1080p, 12 to 30 seconds each: menu 59.7, orbit 72.6, descent 56.3, view of the surface 62.6, base 67.2, Mars 68.0, inside the ship for Mars 82.3 frames per second on average"
+      ],
+      "known": [
+        "Single slow frames of up to 0.15 seconds, cause unknown",
+        "Station from outside: 502 MB of graphics memory. Limit 450 MB",
+        "No person and no real controller has tested this build"
+      ]
+    },
+    {
+      "build": "Demo_v39",
+      "date": "2026-12-25",
+      "commit": "6a21041",
+      "added": [
+        "Two films: Touchdown after the first safe landing on Mars, Home after splashdown"
+      ],
+      "changed": [
+        "Cooling garment in a darker, truer colour"
+      ],
+      "fixed": [
+        "The alarm box on the launch pad has its own lamp and can be read"
+      ],
+      "performance": [
+        "Radeon RX 560X, 1080p, 12 to 30 seconds each: orbit 72.2, descent 56.6, view of the surface 63.2, base 69.8, Mars 67.6 frames per second on average"
+      ],
+      "known": [
+        "Station from outside: 502 MB of graphics memory. Limit 450 MB",
+        "No person and no real controller has tested this build"
+      ]
+    },
+    {
       "build": "Demo_v38",
       "date": "2026-12-25",
       "commit": "bb86e7a",

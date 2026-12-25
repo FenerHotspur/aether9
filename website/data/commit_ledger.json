@@ -6059,9 +6059,8 @@
     "6f579ba": {
       "date": "2026-12-25",
       "kind": "game",
-      "area": "ENVIRONMENTS",
+      "area": "GRAPHICS",
       "areas": [
-        "ENVIRONMENTS",
         "GRAPHICS"
       ],
       "verification": [
@@ -6076,9 +6075,8 @@
     "3df25ff": {
       "date": "2026-12-25",
       "kind": "game",
-      "area": "ENVIRONMENTS",
+      "area": "AUDIO",
       "areas": [
-        "ENVIRONMENTS",
         "AUDIO",
         "GAMEPLAY"
       ],
@@ -6094,9 +6092,9 @@
     "8cab6ca": {
       "date": "2026-12-25",
       "kind": "game",
-      "area": "ENGINEERING",
+      "area": "GRAPHICS",
       "areas": [
-        "ENGINEERING"
+        "GRAPHICS"
       ],
       "verification": [],
       "evidence": "",
@@ -6108,9 +6106,8 @@
     "77c78d1": {
       "date": "2026-12-25",
       "kind": "game",
-      "area": "ENVIRONMENTS",
+      "area": "GAMEPLAY",
       "areas": [
-        "ENVIRONMENTS",
         "GAMEPLAY"
       ],
       "verification": [
@@ -6141,9 +6138,9 @@
     "6a21041": {
       "date": "2026-12-25",
       "kind": "game",
-      "area": "RELEASES",
+      "area": "PERFORMANCE",
       "areas": [
-        "RELEASES"
+        "PERFORMANCE"
       ],
       "verification": [
         "packaged"
@@ -6190,26 +6187,47 @@
     "b07853e": {
       "date": "2026-12-25",
       "kind": "game",
-      "area": "GAMEPLAY",
-      "areas": [],
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
       "verification": [],
       "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
+      "limits": "Not compiled and not seen in the game when it was made.",
+      "summary": "New crew van and a fire cabinet that opens: models, materials, code.",
       "update": null,
-      "reviewed": false
+      "reviewed": true
     },
     "ae71487": {
       "date": "2026-12-25",
       "kind": "game",
-      "area": "GAMEPLAY",
-      "areas": [],
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS",
+        "RELEASES"
+      ],
+      "verification": [
+        "packaged"
+      ],
+      "evidence": "Package v40: 209 of 209 checks, ten speed measurements, 13 pictures of the walk.",
+      "limits": "Not walked by hand.",
+      "summary": "Sunlit meadow at the tunnel gate; scripts and texts for Demo v40.",
+      "update": "the-way-to-the-rocket",
+      "reviewed": true
+    },
+    "f8013aa": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
       "verification": [],
       "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
+      "limits": "Not compiled and not seen in the game when it was made.",
+      "summary": "Guard house, fence with open gate, light tower and liquid oxygen sphere in front of the tunnel: models, materials, code.",
       "update": null,
-      "reviewed": false
+      "reviewed": true
     }
   }
 }

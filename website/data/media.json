@@ -1000,6 +1000,42 @@
    "build": "Demo_v38",
    "caption": "Four of the last pictures before the blow. A rock this lumpy may be a loose heap.",
    "alt": "Four grey pictures of a lumpy asteroid coming closer behind white aiming marks"
+  },
+  {
+   "id": "cape-corridor",
+   "category": "Launch",
+   "kind": "In-game capture",
+   "date": "2026-12-25",
+   "build": "Demo_v40",
+   "caption": "The walk to the rocket starts underground. The clock shows the real time of the launch morning.",
+   "alt": "Concrete corridor with coloured pipes, signs, a wall clock and yellow floor marks"
+  },
+  {
+   "id": "cape-tunnel",
+   "category": "Launch",
+   "kind": "In-game capture",
+   "date": "2026-12-25",
+   "build": "Demo_v40",
+   "caption": "The exit tunnel. The light in it was calculated beforehand, with bounces.",
+   "alt": "Old concrete tunnel with open blast doors, puddles, a white van and a rocket far away"
+  },
+  {
+   "id": "cape-morning",
+   "category": "Launch",
+   "kind": "In-game capture",
+   "date": "2026-12-25",
+   "build": "Demo_v40",
+   "caption": "Out of the dark. The first launch day is a clear, sunny morning.",
+   "alt": "White rocket and red tower behind a green meadow and a road under a blue sky"
+  },
+  {
+   "id": "pressure-door",
+   "category": "Moonbase",
+   "kind": "In-game capture (editor build)",
+   "date": "2026-12-25",
+   "build": "Development build",
+   "caption": "The inner door of the airlock. First the wheel turns, then the door moves.",
+   "alt": "Heavy white pressure door with a hand wheel in a lunar base"
   }
  ]
 }
