@@ -55,6 +55,8 @@ public:
 	/** Oyuncu gemisine dönünce kalan geçiş onsuz yaşanır. */
 	void Abandon();
 	void Sighted();
+	/** Oyuncu depolara ne kadar yakın, 0..1: fırtına siperi. */
+	void SetBehind(double Share) { Behind = Share; }
 	void CloseValves();
 	/** Nöbet panosu. */
 	void Fill(TArray<FA9BoardRow>& Rows, TArray<FString>& Side, FString& Sub) const;
@@ -62,6 +64,7 @@ public:
 	FString Debug(const TArray<FString>& Args);
 
 private:
+	void WriteDose();
 	void PassNow(float Dt);
 	void Strike();
 	void Lines(float Dt);
@@ -76,6 +79,6 @@ private:
 	TArray<FVector> ShardAt, ShardGo;
 	TArray<float> LineLeft;
 	float LightNow = 1.f, Passing = -1.f, NextLine = 0.f, Thrust = 0.f, Since = 0.f;
-	double LostKg = 0.0;
+	double LostKg = 0.0, Dose = 0.0, Behind = 0.0;
 	bool bOn = false, bLeak = false, bStruck = false, bFive = false, bUpset = false;
 };

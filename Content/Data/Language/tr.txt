@@ -2160,6 +2160,10 @@ Tank struck. # kg lost, valves closed by hand	Depo vuruldu. # kg kayıp, vanalar
 Tank struck and left open. It emptied into space	Depo vuruldu ve açık bırakıldı. Uzaya boşaldı
 Debris cloud passed # km away. Station whole	Enkaz bulutu # km uzaktan geçti. İstasyon sağlam
 Debris cloud passed. One tank struck	Enkaz bulutu geçti. Bir depo vuruldu
+Dose where you float: # mGy-Eq an hour	Bulunduğun yerde doz: saatte # mGy-Eq
+Close behind the tanks: #	Depoların hemen arkasında: #
+Taken so far: #	Şimdiye kadar alınan: #
+The tanks stop protons. They are also what the debris can hit.	Depolar protonları durdurur. Enkazın vurabileceği yer de orasıdır.
 ROCK A9-NEO-442	KAYA A9-NEO-442
 Open the file	Dosyayı aç
 IT HAS PASSED	GEÇTİ

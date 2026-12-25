@@ -8,6 +8,7 @@
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "Health/A9Health.h"
 #include "Kismet/GameplayStatics.h"
 #include "Living/A9LunarMemory.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -104,7 +105,7 @@ void UA9CascadeWatch::Begin()
 	W = A9Cascade::FWatch();
 	bOn = true;
 	bLeak = bStruck = bFive = bUpset = false;
-	Passing = -1.f; Since = 0.f; LostKg = 0.0;
+	Passing = -1.f; Since = 0.f; LostKg = 0.0; Dose = 0.0;
 	SetComponentTickEnabled(true);
 	Say(TEXT("CS_Warn"));
 	Sound(TEXT("/Game/Aether9/Immersion/Audio/SW_IM_Zil"), 0.35f, 0.9f);
@@ -144,6 +145,14 @@ void UA9CascadeWatch::Fill(TArray<FA9BoardRow>& Rows, TArray<FString>& Side, FSt
 	Side.Add(TEXT("#Attitude"));
 	Side.Add(W.bSight ? TEXT("Zero confirmed by the horizon.") : TEXT("The computer has restarted. Its zero is not proven. Look at the horizon through the lower window, then burn."));
 	if (W.bWrong) { Side.Add(TEXT("The last burn went sideways.")); }
+	Side.Add(TEXT(""));
+	// Fırtına ile enkaz iki ayrı tehlikedir; sayılar hangisinin acele ettiğini gösterir.
+	const double Tank = AA9OrbitalStation::Rec().TankKg;
+	Side.Add(TEXT("#Solar storm"));
+	Side.Add(FString::Printf(TEXT("Dose where you float: %.2f mGy-Eq an hour"), A9Cascade::StormRate(Tank, Behind)));
+	Side.Add(FString::Printf(TEXT("Close behind the tanks: %.2f"), A9Cascade::StormRate(Tank, 1.0)));
+	Side.Add(FString::Printf(TEXT("Taken so far: %.2f"), Dose));
+	Side.Add(TEXT("The tanks stop protons. They are also what the debris can hit."));
 	Side.Add(TEXT(""));
 	Side.Add(TEXT("#Remember"));
 	Side.Add(TEXT("A small push early moves us further than a large push late."));
@@ -255,6 +264,16 @@ void UA9CascadeWatch::Close(bool bWhole)
 	A9LunarMemory::Save();
 }
 
+void UA9CascadeWatch::WriteDose()
+{
+	FA9HealthRecord& H = A9LunarMemory::Get().Health;
+	if (Dose <= 0.0) { return; }
+	A9Health::Init(H);
+	H.Crew[0].StormMGyEq += static_cast<float>(Dose);
+	UE_LOG(LogA9Cascade, Display, TEXT("[A9] KASKAD fırtına dozu %.2f mGy-Eq"), Dose);
+	Dose = 0.0;
+}
+
 void UA9CascadeWatch::PassNow(float Dt)
 {
 	const float Was = Passing;
@@ -264,13 +283,14 @@ void UA9CascadeWatch::PassNow(float Dt)
 	Passing = -1.f;
 	if (!bStruck) { Say(W.Pass == 1 ? TEXT("CS_Clear") : TEXT("CS_Back")); }
 	if (W.Pass == 1) { Close(!bStruck); W.Again(); bFive = false; }
-	else { bOn = false; }
+	else { bOn = false; WriteDose(); }
 	W.bEdge = false;
 }
 
 void UA9CascadeWatch::Abandon()
 {
 	if (!bOn) { return; }
+	WriteDose();
 	FA9StationRecord& R = AA9OrbitalStation::Rec();
 	if (bLeak) { R.TankKg = FMath::Max(0.f, R.TankKg - 2600.f); A9Station::Note(R, TEXT("Tank struck and left open. It emptied into space")); bLeak = false; }
 	if (W.Pass == 1)
@@ -291,6 +311,7 @@ void UA9CascadeWatch::TickComponent(float InDt, ELevelTick Type, FActorComponent
 	Super::TickComponent(InDt, Type, Fn);
 	const float Dt = FMath::Min(InDt, 0.1f);
 	Since += Dt;
+	if (bOn) { Dose += A9Cascade::StormRate(AA9OrbitalStation::Rec().TankKg, Behind) * Dt * Rush / 3600.0; }
 	if (bOn && Passing < 0.f)
 	{
 		const bool bWasEdge = W.bEdge;
@@ -333,6 +354,6 @@ FString UA9CascadeWatch::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("it")) { Choose(V > 1.4 ? 6 : (V > 0.8 ? 5 : 4), false); }
 	else if (A == TEXT("vana")) { CloseValves(); }
 	else if (A == TEXT("sifirla")) { bOn = false; Begin(); }
-	return FString::Printf(TEXT("açık %d, geçiş %d, kalan %.1f dk, ufuk %d, sapma %.2f km, isabet %%%.1f, yer %%%.2f, yan %d, akü %.2f, vuruldu %d, sızıntı %d, kayıp %.0f kg, depo %.0f kg, ışık %.2f"),
-		bOn, W.Pass, W.Left / 60.0, W.bSight, W.Moved.Size(), W.Chance() * 100.0, W.Ground() * 100.0, W.bEdge, W.Cells, bStruck, bLeak, LostKg, AA9OrbitalStation::Rec().TankKg, LightNow);
+	return FString::Printf(TEXT("açık %d, geçiş %d, kalan %.1f dk, ufuk %d, sapma %.2f km, isabet %%%.1f, yer %%%.2f, yan %d, akü %.2f, vuruldu %d, sızıntı %d, kayıp %.0f kg, depo %.0f kg, ışık %.2f, doz %.3f mGy-Eq (hız %.2f, siper %.2f)"),
+		bOn, W.Pass, W.Left / 60.0, W.bSight, W.Moved.Size(), W.Chance() * 100.0, W.Ground() * 100.0, W.bEdge, W.Cells, bStruck, bLeak, LostKg, AA9OrbitalStation::Rec().TankKg, LightNow, Dose, A9Cascade::StormRate(AA9OrbitalStation::Rec().TankKg, Behind), Behind);
 }

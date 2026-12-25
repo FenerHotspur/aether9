@@ -19,5 +19,7 @@ namespace A9Cascade
 	AETHER9_API double DropPerDay(double AltitudeKm, double KgPerM2, double Storm);
 	/** Yörüngeden dönüşte giriş açısı, derece: yavaşlama Dv ile 120 km'de. */
 	AETHER9_API double EntryAngle(double AltitudeKm, double DeorbitDv);
+	/** Güneş fırtınasında istasyonun içinde kan yapıcı organ dozunun hızı, mGy-Eq/saat. Behind: yakıt depolarına ne kadar yaslanıldı, 0..1; TankKg: depoda kalan. */
+	AETHER9_API double StormRate(double TankKg, double Behind);
 	AETHER9_API bool SelfTest(FString& Out);
 }

@@ -681,6 +681,7 @@ void AA9OrbitalStation::Tick(float DeltaSeconds)
 	Stayed += Dt;
 	if (Stayed > 100.f && !Watch->IsOn() && R.Cascade == 0 && R.Visits >= 3 && !Hands && !bGaze && Panel == EPanel::Closed && !CVarStationPilot.GetValueOnGameThread()) { Watch->Begin(); }
 	Move(Dt, Wish);
+	Watch->SetBehind(FMath::GetMappedRangeValueClamped(FVector2D(-300.0, -540.0), FVector2D(0.0, 1.0), At.Y));
 
 	if (bPumping && ShipKg)
 	{

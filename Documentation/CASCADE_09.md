@@ -22,7 +22,8 @@ State: playable in the editor game (25 December, 07:01): horizon check, burn, hi
 ## What is in the game
 Once per career, on the third visit or later, after 100 seconds in Meridian Station. The station clock runs four times faster: 37 minutes are about nine. The panel in the command module shows Houston's forecast, our own radar once it is pointed, three burns and the wings. The attitude computer has restarted; a burn before looking at the horizon through the lower window goes 71 degrees sideways. Wings edge-on hold for 30 minutes of battery. **No dice:** a chance above 30 % hits, below it does not, so the same decisions always give the same result.
 A hit punctures a tank. The leak is stopped by hand at the propellant panel. Leaving for the ship is allowed; the decisions already made then play out without the player.
-**Not built:** decision 4 (shelter), radiation dose of the storm inside the station, bringing a crewmate in from outside.
+**Decision 4, shelter (10:20, not compiled yet):** the propellant tanks stop protons, and they are also what the debris can hit. The watch panel shows the storm dose where you float, behind the tanks, and what you have taken; the dose goes into the health record as mGy-Eq. The numbers are small on purpose: in low orbit the magnetic field lets protons in only near the poles, so in these 37 minutes the debris is the danger, not the radiation. Chosen values: storm 30 % of August 1972, 12 % of the orbit open.
+**Not built:** bringing a crewmate in from outside.
 
 ## Sound
 Nothing from outside. Only what travels through metal: thrusters, panel motors, hits, and after a hit the air.

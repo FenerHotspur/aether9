@@ -1,6 +1,6 @@
 // A9Garment.h
 // Su soğutmalı iç giysi: ince hortumlardan geçen su bedenin ısısını sırt çantasındaki süblimatöre taşır. Dünyadan bağımsız kural; sınama: SelfTest.
-// Dayanak: Apollo A7L yüzey görevlerinde ölçülen ortalama iş 270 W dolayı; giysinin sürekli taşıyabildiği ısı 2000 Btu/saat (585 W).
+// Dayanak: Apollo yüzey görevlerinde ölçülen iş 780-1200 Btu/saat (229-352 W, NASA TN D-7883); sırt çantasının en yüksek ısı atımı 2000 Btu/saat (585 W, Apollo News Reference).
 // Basitleştirme: ezilen hortumun payı seçilmiştir (ölçümü yok); beden tek sıcaklıklı bir depodur (70 kg, 3,5 kJ/kg/°C). Bkz. REALISM_REGISTER.
 #pragma once
 

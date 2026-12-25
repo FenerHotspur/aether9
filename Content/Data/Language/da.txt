@@ -2160,6 +2160,10 @@ Tank struck. # kg lost, valves closed by hand	Tank ramt. # kg tabt, ventiler luk
 Tank struck and left open. It emptied into space	Tank ramt og efterladt åben. Den tømtes ud i rummet
 Debris cloud passed # km away. Station whole	Vragskyen passerede # km væk. Stationen er hel
 Debris cloud passed. One tank struck	Vragskyen passerede. Én tank ramt
+Dose where you float: # mGy-Eq an hour	Dosis hvor du svæver: # mGy-Eq i timen
+Close behind the tanks: #	Tæt bag tankene: #
+Taken so far: #	Modtaget indtil nu: #
+The tanks stop protons. They are also what the debris can hit.	Tankene stopper protoner. De er også det, vragresterne kan ramme.
 ROCK A9-NEO-442	STEN A9-NEO-442
 Open the file	Åbn sagen
 IT HAS PASSED	DEN ER PASSERET
