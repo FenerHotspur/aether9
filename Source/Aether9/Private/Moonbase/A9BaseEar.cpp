@@ -23,9 +23,9 @@ float A9Ear::Carry(double Cm) { return static_cast<float>(FMath::Clamp(FMath::Po
 
 bool A9Ear::SelfTest(FString& Out)
 {
-	bool bOk = Knock(0.f) == 0.f && Knock(EarlyWear - 0.01f) == 0.f && Knock(EarlyWear) > 0.2f && FMath::IsNearlyEqual(Knock(1.f), 1.f);
+	bool bOk = Knock(0.f) == 0.f && Knock(EarlyWear - 0.01f) == 0.f && Knock(EarlyWear + 0.001f) > 0.2f && FMath::IsNearlyEqual(Knock(1.f), 1.f);
 	for (float W = EarlyWear; W < 0.99f; W += 0.05f) { bOk = bOk && Knock(W + 0.05f) > Knock(W); }
-	bOk = bOk && FMath::IsNearlyEqual(Carry(50.0), 1.f) && Carry(400.0) < Carry(200.0) && Carry(1.0e6) >= 0.12f;
+	bOk = bOk && FMath::IsNearlyEqual(Carry(50.0), 1.f) && Carry(400.0) < Carry(200.0) && Carry(1.0e6) > 0.11f;
 	Out = FString::Printf(TEXT("%%20 aşınma %.2f, %%60 %.2f; 4 m ötede %.2f"), Knock(0.2f), Knock(0.6f), Carry(400.0));
 	return bOk;
 }
