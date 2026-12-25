@@ -9,6 +9,7 @@ def topla(sure,L):
 for i in range(3):
     c=1+.06*(i-1)
     yaz('SW_DK_Sac_%d'%(i+1),vur([(172*c,1.,.075),(318*c,.8,.060),(545*c,.6,.045),(1130*c,.32,.032),(2210*c,.16,.020)],.45,.0012,.35,.006),.75)
+    yaz('SW_DK_Celik_%d'%(i+1),vur([(2140*c,1.,.17),(5630*c,.55,.10),(3480*c,.30,.13),(9100*c,.22,.05),(760*c,.25,.02)],.7,.0006,.35,.003),.62)                    # dövme çelik alet: serbest çubuk titreşimi (1 : 2,76 : 5,4 oranına yakın)
     yaz('SW_DK_Plastik_%d'%(i+1),vur([(410*c,1.,.016),(820*c,.7,.012),(1510*c,.45,.008),(2900*c,.2,.005)],.25,.0006,.5,.003),.6)
     t=np.arange(int(.5*SR))/SR;su=bant(r.normal(0,1,len(t)),240,1500)*np.exp(-((t-.12)/.07)**2)                                                      # kahve: yumuşak dalga + iki küçük kabarcık
     for k in range(3): t0=.08+.07*k+r.uniform(0,.03);f=r.uniform(520,900);q=np.maximum(t-t0,0);su+=.5*np.sin(2*np.pi*(f*q+f*1.6*q*q))*np.exp(-q/.018)*(t>t0)

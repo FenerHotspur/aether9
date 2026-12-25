@@ -75,7 +75,7 @@ void AA9ExpeditionController::TickStaff(float Dt)
 	if (!Tunnel) { return; }
 	const TArray<FStaffJob>& Jobs = StaffJobs();
 	if (Staff.Num() != Jobs.Num()) { ClearStaff(); Staff.SetNum(Jobs.Num()); }
-	const FVector Me = bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : bDriving ? VanAt : InTunnelFrame(WalkAt);
+	const FVector Me = bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : bDriving ? A9Base::VanSpot() : InTunnelFrame(WalkAt);
 	const FVector2D You(Me.X, Me.Y);
 	const FVector2D Moved = (You - StaffYou) / FMath::Max(Dt, 0.001f);
 	StaffYou = You;

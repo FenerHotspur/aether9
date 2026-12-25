@@ -210,6 +210,8 @@ double A9Base::PotholeDepth(double X, double Y)
  */
 namespace { constexpr float MotorRpm[3][4] = { { 700.f, 1300.f, 2200.f, 3400.f }, { 600.f, 1150.f, 2000.f, 3000.f }, { 600.f, 1000.f, 1500.f, 2100.f } }; }
 
+FVector A9Base::VanSpot() { return VanAt; }
+
 void AA9ExpeditionController::StartMotor(int32 Which)
 {
 	StopMotor(false);
@@ -691,6 +693,12 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	}
 	else if (Command == TEXT("kadro")) { if (A > 0.f) { StaffBell = A; } return StaffText(); }
 	else if (Command == TEXT("orman")) { if (A > 0.f) { PutOnTrail(A, B); } return TrailText(); }
+	else if (Command == TEXT("alet"))
+	{
+		// alet i: eline verir; alet -1: birakir; alet 10+i: yerine asar; alet 99: feneri ac/kapat
+		if (SiloTouch && Args.Num() > 1) { const int32 K = FCString::Atoi(*Args[1]); if (K == 99) { bTorchOn = !bTorchOn; } else if (K >= 10) { SiloTouch->Seat(K - 10, K - 10); } else if (K < 0) { SiloTouch->Release(FVector::ZeroVector, SiloEye); } else { SiloTouch->Hand(K, SiloEye); } }
+		return SiloToolsText();
+	}
 	else if (Command == TEXT("salter")) { const bool bNear = NearSiloSwitch(); PullSiloSwitch(); return FString::Printf(TEXT("SALTER yakin %d guc %.2f"), bNear ? 1 : 0, SiloPower); }
 	else if (Command == TEXT("gol"))
 	{
@@ -849,6 +857,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && RideDoor(ToTunnel(WalkAt)) >= 0) { EnterVan(RideDoor(ToTunnel(WalkAt))); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && AtBike(ToTunnel(WalkAt))) { EnterBike(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && NearSiloSwitch()) { PullSiloSwitch(); }
+	if (LiftSide < -1 && Silo.Num()) { HandSiloTools(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && NearSeat()) { SitDown(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && AtCrane(ToTunnel(WalkAt))) { EnterCrane(); return; }
 	// Çömelme: C ya da B basılı tutulur. Düşen birkaç saniyede kalkar. (WalkFall < 0: sınamada çömelik tutar.)

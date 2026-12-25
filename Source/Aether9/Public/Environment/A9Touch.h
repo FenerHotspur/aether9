@@ -22,9 +22,13 @@ public:
 	float Gravity = 162.f;
 	/** Eşya ilk yerinden bu kadar uzaklaşırsa geri döner, cm. */
 	double Range = 900.0;
+	/** Bu yüksekliğin (yerel, cm) altına düşen eşya kaybolmaz, yerine döner. */
+	double Bottom = -1.0e9;
+	/** Bırakılan eşyanın en yüksek hızı, cm/s: Ay'da yavaş, Dünya'da kol gücüyle. */
+	double Throw = 180.0;
 
 	/** Çarpılan görünmez katı: masa, zemin, duvar (bileşenin yerel ekseninde, cm). */
-	void Solid(const FBox& Local);
+	void Solid(const FBox& Local, double Yaw = 0.0);
 	/** Eşya koyar. Dönüş: sıra, model yoksa -1. */
 	int32 Put(const TCHAR* Path, const FVector& Local, const FRotator& Turn = FRotator::ZeroRotator);
 	/** Altı yönün pişmiş ışığı: malzemesi destekliyorsa kullanılır (ilkel veri 0-17). */
@@ -36,6 +40,9 @@ public:
 	bool Grab(const ACameraActor* Eye);
 	void Release(const FVector& Push = FVector::ZeroVector, const ACameraActor* Eye = nullptr);
 	bool IsHolding() const { return Held != INDEX_NONE; }
+	int32 HeldItem() const { return Held; }
+	/** Oda silinirken görünmez katıları kaldırır. */
+	void ClearSolids();
 	int32 Aim(const ACameraActor* Eye) const;
 	FString State() const;
 
@@ -67,7 +74,7 @@ public:
 	void Remember();
 
 	/** Kütlesi ve sesi bilinen eşyalar; tabloda olmayan eşya konulmaz. */
-	struct FKind { const TCHAR* Mesh; float Kg; const TCHAR* Hit; const TCHAR* Shake; bool bStand = false; };
+	struct FKind { const TCHAR* Mesh; float Kg; const TCHAR* Hit; const TCHAR* Shake; bool bStand = false; bool bLook = false; };      // bLook: yüzü bakışı izler ama bırakılınca düşer (el feneri)
 	static const FKind* KindOf(const FString& Mesh);
 	/** Elin yayı: kütle arttıkça yumuşar (rad/s). */
 	static double Grip(double Kg) { return 18.0 / (1.0 + 0.7 * FMath::Sqrt(FMath::Max(Kg, 0.0))); }

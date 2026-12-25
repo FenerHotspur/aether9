@@ -4,9 +4,15 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
 #include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/World.h"
+#include "Environment/A9Touch.h"
+#include "GameFramework/PlayerController.h"
+#include "InputCoreTypes.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Silo, Log, All);
 
@@ -20,6 +26,22 @@ namespace
 	/** Ana şalter: kapı boğazının sağ duvarında, tünelden çıkarken. Lambalar oyuncuya yakından uzağa yanar. */
 	const FVector SiloSwitchAt(23.3, 3.79, 1.35);
 	constexpr double SiloSwitchReach = 1.7;
+	/** Sayım tezgâhı duvar dibinde, yüzü kubbenin ortasına; sandık tünelin sonunda, sağda. */
+	const FVector SiloBenchAt(16.4, 11.0, 0.0), SiloCrateAt(30.5, 2.36, 0.0);
+	constexpr double SiloBenchYaw = 213.0, SiloBoardX = -0.33;
+	struct FSiloTool { const TCHAR* Mesh; FVector At; FRotator Turn; double BoardY, BoardZ, BoardOut; };      // yer: silo ekseni m; pano: tezgâh ekseni
+	/** Panodaki sıra: anahtar, tornavida, çekiç, yağdanlık, fener. Sonrakiler sayıma girmez. Yatan aletin boyu yere paraleldir. */
+	const FSiloTool SiloTools[] = {
+		{ TEXT("SM_SL_Anahtar"), FVector(1.3, -2.5, 1.165), FRotator(0.0, 35.0, 90.0), -0.60, 1.50, 0.028 },
+		{ TEXT("SM_SL_Tornavida"), FVector(0.7, -6.3, 1.175), FRotator(0.0, -20.0, 90.0), -0.32, 1.49, 0.035 },
+		{ TEXT("SM_SL_Cekic"), FVector(12.02, -13.3, 1.03), FRotator(0.0, 70.0, 90.0), -0.02, 1.49, 0.037 },
+		{ TEXT("SM_SL_Yagdanlik"), FVector(-13.05, 7.45, 1.17), FRotator(0.0, 25.0, 0.0), 0.32, 1.385, 0.075 },
+		{ TEXT("SM_SL_Fener"), SiloCrateAt + FVector(0.0, -0.06, 0.548), FRotator(0.0, 172.0, 0.0), 0.62, 1.42, 0.06 },
+		{ TEXT("SM_SL_Baret"), FVector(), FRotator(0.0, 20.0, 0.0), 0.45, 0.988, 0.45 },
+		{ TEXT("SM_SL_Kupa"), FVector(), FRotator(0.0, 60.0, 0.0), -0.20, 0.959, 0.43 } };
+	constexpr int32 SiloCounted = 5, SiloTorchItem = 4;
+	constexpr float TorchCandela = 15000.f;
+	FVector OnBench(double X, double Y, double Z) { return SiloBenchAt + FRotator(0.0, SiloBenchYaw, 0.0).RotateVector(FVector(X, Y, 0.0)) + FVector(0.0, 0.0, Z); }
 	const float SiloLampOn[] = { 1.0f, 1.9f, 2.75f, 3.6f, 4.6f };
 	const FVector SiloLampAt[] = { FVector(5.4, 5.6, 11.9), FVector(5.4, -5.6, 11.9), FVector(-6.5, 7.2, 11.1), FVector(-6.5, -7.2, 11.1), FVector(-14.5, 0.0, 12.3) };
 	constexpr float SiloCandela = 62000.f, SiloStandBy = 0.07f;
@@ -34,7 +56,7 @@ namespace
 	struct FRound { double X, Y, R; };
 	/** Yolu kesen yuvarlaklar: araç gövdesi ve ayakları, kapsül, arabalar, variller. */
 	const FRound Rounds[] = { { -1.8, 4.0, 2.5 }, { -6.6, 2.3, 0.6 }, { 0.0, -0.8, 0.6 }, { 3.0, 5.7, 0.6 }, { -3.5, 8.8, 0.6 }, { -1.8, -5.2, 2.1 }, { -5.4, 1.1, 0.8 }, { 1.6, 6.9, 0.8 }, { -0.2, -1.1, 0.8 },
-		{ -13.0, -9.2, 0.6 }, { -9.5, 14.2, 0.6 }, { -3.0, -15.8, 0.6 }, { 9.5, -14.6, 0.6 }, { -16.6, 8.6, 0.6 }, { -13.6, 7.6, 0.85 }, { -18.3, 8.6, 0.8 }, { -18.9, -6.4, 0.4 }, { 12.9, 14.3, 0.8 }, { 13.0, -12.8, 1.2 } };
+		{ -13.0, -9.2, 0.6 }, { -9.5, 14.2, 0.6 }, { -3.0, -15.8, 0.6 }, { 9.5, -14.6, 0.6 }, { -16.6, 8.6, 0.6 }, { -13.6, 7.6, 0.85 }, { -18.3, 8.6, 0.8 }, { -18.9, -6.4, 0.4 }, { 12.9, 14.3, 0.8 }, { 13.0, -12.8, 1.2 }, { 16.4, 11.0, 0.95 } };
 }
 
 namespace A9Base
@@ -51,6 +73,7 @@ namespace A9Base
 	bool SiloFree(double X, double Y, double Grow)
 	{
 		const double L = X - SiloAt.X, W = Y - SiloAt.Y, A = FMath::Abs(W);
+		if (FMath::Abs(L - SiloCrateAt.X) < 0.40 + Grow && FMath::Abs(W - SiloCrateAt.Y) < 0.25 + Grow) { return false; }       // sandık
 		if (L > TubeX - 0.2) { return L < TubeX + TubeLong - 0.2 && A < 2.75 - Grow; }
 		if (L > 20.6 && A < 3.55 - Grow) { return true; }                            // kapı boğazı
 		if (L * L + W * W > FMath::Square(20.9 - Grow)) { return false; }
@@ -69,7 +92,7 @@ void AA9ExpeditionController::BuildSilo()
 	{
 		UStaticMeshComponent* C = AddMesh(Path, Tunnel, FTransform(FRotator(0.0, -Yaw, 0.0), SiloUe(SiloAt + At)), false);
 		// Kendi malzemelerinin sayıları: 0 ışığın payı, 1-3 lamba camının rengi
-		if (C && Path.Contains(TEXT("SM_SL_"))) { const float V[] = { 1.f, 5.5f, 4.4f, 2.9f }; for (int32 i = 0; i < 4; ++i) { C->SetCustomPrimitiveDataFloat(i, V[i]); } }
+		if (C && Path.Contains(TEXT("SM_SL_"))) { const float V[] = { 1.f, 5.5f, 4.4f, 2.9f }; for (int32 i = 0; i < 4; ++i) { C->SetCustomPrimitiveDataFloat(i, V[i]); } C->SetLightingChannels(false, true, false); }      // kabuk kendi pişmiş ışığıyla görünür, yalnız el feneri vurur
 		Silo.Add(C);
 		return C;
 	};
@@ -110,6 +133,7 @@ void AA9ExpeditionController::BuildSilo()
 		SiloLamp.Add(L);
 		if (UStaticMeshComponent* B = Add(Dir + TEXT("SM_SL_Huzme"), SiloLampAt[i], 0.0)) { B->SetCastShadow(false); SiloBeam.Add(B); }
 	}
+	BuildSiloTools();
 	LightSilo();
 	if (!SiloLoop) { SiloLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Kubbe")); }
 	UE_LOG(LogA9Silo, Display, TEXT("[A9] SILO kuruldu, %d parça"), Silo.Num());
@@ -126,6 +150,7 @@ void AA9ExpeditionController::LightSilo()
 		if (SiloLamp.IsValidIndex(i) && SiloLamp[i]) { SiloLamp[i]->SetIntensity(SiloCandela * FMath::Max(On, 0.012f)); }
 		if (SiloBeam.IsValidIndex(i) && SiloBeam[i]) { SiloBeam[i]->SetCustomPrimitiveDataFloat(0, On); }
 	}
+	SiloAll = All;
 	for (int32 i = 0; i < SiloLit.Num(); ++i) { const float Rest = i < 2 ? SiloStandBy : 0.22f; if (SiloLit[i]) { SiloLit[i]->SetCustomPrimitiveDataFloat(0, Rest + (1.f - Rest) * All); } }   // şalteri pilot lambası aydınlatır
 	// Kol 0,30 saniyede iner: yukarıdan (boşta) aşağı (kapalı devre).
 	const float Pull = SiloPower < 0.f ? 0.f : FMath::Square(FMath::Clamp(SiloPower / 0.30f, 0.f, 1.f));
@@ -144,6 +169,10 @@ void AA9ExpeditionController::PullSiloSwitch()
 
 void AA9ExpeditionController::ClearSilo()
 {
+	if (SiloTouch) { SiloTouch->Remember(); for (int32 i = 0; i < SiloTouch->Num(); ++i) { if (UStaticMeshComponent* C = SiloTouch->Body(i)) { C->DestroyComponent(); } } SiloTouch->ClearSolids(); SiloTouch->DestroyComponent(); SiloTouch = nullptr; }
+	if (Torch) { Torch->DestroyComponent(); Torch = nullptr; }
+	if (SiloEye) { SiloEye->Destroy(); SiloEye = nullptr; }
+	SiloBench = SiloCrate = SiloCount = nullptr;
 	for (UStaticMeshComponent* C : Silo) { if (C) { C->DestroyComponent(); } }
 	Silo.Reset();
 	for (USpotLightComponent* L : SiloLamp) { if (L) { L->DestroyComponent(); } }
@@ -196,6 +225,7 @@ void AA9ExpeditionController::TickSilo(float Dt)
 			for (int32 i = 0; i < UE_ARRAY_COUNT(SiloLampOn); ++i) { if (Was < SiloLampOn[i] && SiloPower >= SiloLampOn[i]) { PlayOne(i % 2 ? TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Lamba_2") : TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Lamba_1"), 0.95f - 0.10f * i, 1.04f - 0.035f * i); } }
 			LightSilo();
 		}
+		TickSiloTools(Dt);
 		// Isınıp soğuyan çelik: ara sıra, uzakta
 		SiloCreak -= Dt;
 		if (SiloCreak <= 0.f) { SiloCreak = FMath::FRandRange(28.f, 70.f); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Gicirti"), FMath::FRandRange(0.25f, 0.5f), FMath::FRandRange(0.8f, 1.15f)); }
@@ -214,4 +244,134 @@ void AA9ExpeditionController::TickSilo(float Dt)
 	bSiloDown = bGate;
 	SiloMove = 0.75f;
 	Fade(0.f, 1.f, 0.6f);
+}
+
+// ---------------------------------------------------------------- dokunulan aletler
+/** Beş alet siloya dağılmıştır; panodaki boyalı gölgeler hangisinin eksik olduğunu söyler. Hepsi yerine asılınca sayım lambası yeşile döner. */
+void AA9ExpeditionController::BuildSiloTools()
+{
+	const FString Dir = TEXT("/Game/Aether9/EarthSide/Meshes/");
+	auto Set = [&](const TCHAR* Name, const FVector& At, double Yaw)
+	{
+		UStaticMeshComponent* C = AddMesh(Dir + Name, Tunnel, FTransform(FRotator(0.0, -Yaw, 0.0), SiloUe(SiloAt + At)), false);
+		if (C) { C->SetLightingChannels(false, true, true); C->SetCastShadow(true); }
+		Silo.Add(C);
+		return C;
+	};
+	SiloBench = Set(TEXT("SM_SL_Tezgah"), SiloBenchAt, SiloBenchYaw);
+	SiloCrate = Set(TEXT("SM_SL_Sandik"), SiloCrateAt, 0.0);
+	SiloCount = Set(TEXT("SM_SL_Pilot"), OnBench(SiloBoardX + 0.05, 0.0, 1.99), SiloBenchYaw);
+	if (SiloCount) { SiloCount->SetLightingChannels(false, true, false); }
+
+	SiloTouch = NewObject<UA9Touch>(this);
+	SiloTouch->Gravity = 981.f;
+	SiloTouch->Range = 16000.0;
+	SiloTouch->Bottom = -45.0;                          // çukura düşen alet yerine döner: sayım hiç kilitlenmez
+	SiloTouch->Throw = 620.0;
+	SiloTouch->Room = TEXT("Silo4");
+	SiloTouch->SetupAttachment(Tunnel);
+	SiloTouch->SetRelativeLocation(SiloUe(SiloAt));
+	SiloTouch->RegisterComponent();
+	auto Box = [this](double X0, double X1, double Y0, double Y1, double Z0, double Z1) { SiloTouch->Solid(FBox(FVector(X0, -Y1, Z0) * 100.0, FVector(X1, -Y0, Z1) * 100.0)); };
+	auto Turned = [this](const FVector& C, const FVector& Half, double Yaw) { SiloTouch->Solid(FBox(SiloUe(C) - Half * 100.0, SiloUe(C) + Half * 100.0), -Yaw); };
+	Box(5.5, 25.0, -22.0, 22.0, -0.4, 0.0); Box(-22.0, -9.0, -22.0, 22.0, -0.4, 0.0); Box(-9.0, 5.5, 9.8, 22.0, -0.4, 0.0); Box(-9.0, 5.5, -22.0, -9.8, -0.4, 0.0);
+	Box(25.0, TubeX + TubeLong + 1.0, -3.4, 3.4, -0.4, 0.0);
+	for (const double S : { -1.0, 1.0 }) { Box(20.9, TubeX + TubeLong, S > 0 ? 2.85 : -3.35, S > 0 ? 3.35 : -2.85, 0.0, 4.0); }
+	Box(-8.2, 4.6, -9.0, 9.0, 0.85, 1.15);                                                        // tabla
+	for (int32 i = 0; i < 5; ++i) { Box(4.6 + 0.35 * i, 4.95 + 0.35 * i, -0.75, 0.75, -0.2, 1.15 - 0.23 * i); }    // basamaklar
+	for (int32 i = 0; i < 24; ++i) { const double A = 15.0 * i; if (i == 0) { continue; } Turned(FVector(21.6 * FMath::Cos(FMath::DegreesToRadians(A)), 21.6 * FMath::Sin(FMath::DegreesToRadians(A)), 5.0), FVector(0.4, 3.0, 5.0), A); }
+	Turned(LanderAt + FVector(0.0, 0.0, 1.8), FVector(1.7, 1.7, 1.0), LanderYaw);
+	Turned(CapsuleAt + FVector(0.0, 0.0, 1.2), FVector(1.5, 1.5, 1.2), 0.0);
+	Turned(OnBench(0.0, 0.0, 0.70), FVector(0.37, 0.86, 0.215), SiloBenchYaw);                    // tezgâhın üstü
+	Turned(OnBench(SiloBoardX - 0.01, 0.0, 1.51), FVector(0.02, 0.80, 0.40), SiloBenchYaw);
+	Turned(SiloCrateAt + FVector(0.0, 0.0, 0.223), FVector(0.39, 0.235, 0.223), 0.0);
+	Turned(FVector(12.4, -13.2, 0.5), FVector(0.6, 0.6, 0.5), 0.0); Turned(FVector(13.7, -12.3, 0.5), FVector(0.6, 0.6, 0.5), 0.0); Turned(FVector(12.9, -12.9, 1.5), FVector(0.6, 0.6, 0.5), 0.0);
+	Turned(FVector(-13.6, 7.6, 0.55), FVector(0.75, 0.4, 0.545), 0.0);
+	for (const FVector4& C : { FVector4(-13.0, -9.2, 0.5, 0), FVector4(-9.5, 14.2, 2.7, 0), FVector4(-3.0, -15.8, 0.1, 0), FVector4(9.5, -14.6, 1.2, 0), FVector4(-16.6, 8.6, 1.0, 0) }) { Turned(FVector(C.X, C.Y, 0.44), FVector(0.55, 0.31, 0.445), FMath::RadiansToDegrees(C.Z)); }
+
+	for (int32 i = 0; i < UE_ARRAY_COUNT(SiloTools); ++i)
+	{
+		const FSiloTool& T = SiloTools[i];
+		const FString Path = Dir + T.Mesh + TEXT(".") + T.Mesh;
+		const FVector At = i < SiloCounted ? T.At : OnBench(SiloBoardX + T.BoardOut, T.BoardY, T.BoardZ);
+		const int32 Item = SiloTouch->Put(*Path, SiloUe(At), T.Turn);
+		if (i < SiloCounted) { SiloTouch->Socket(SiloUe(OnBench(SiloBoardX + T.BoardOut, T.BoardY, T.BoardZ)), FRotator(0.0, -(SiloBenchYaw + 90.0), 0.0), T.Mesh); }
+		if (UStaticMeshComponent* C = SiloTouch->Body(Item)) { C->SetLightingChannels(false, true, true); C->SetCastShadow(true); }
+	}
+	SiloTouch->Recall();
+	SiloTouch->OnSocket = [this](int32, int32) { int32 N = 0; for (int32 s = 0; s < SiloCounted; ++s) { N += SiloTouch->InSocket(s) >= 0 ? 1 : 0; } if (N == SiloCounted) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Lamba_1"), 0.35f, 1.5f); } UE_LOG(LogA9Silo, Display, TEXT("[A9] SILO sayim %d / %d"), N, SiloCounted); };
+	SiloEye = GetWorld()->SpawnActor<ACameraActor>();
+	if (UStaticMeshComponent* Body = SiloTouch->Body(SiloTorchItem))
+	{
+		Torch = NewObject<USpotLightComponent>(this);
+		Torch->SetMobility(EComponentMobility::Movable);
+		Torch->SetupAttachment(Body);
+		Torch->SetRelativeLocation(FVector(4.2, 0.0, 7.8));
+		Torch->SetIntensityUnits(ELightUnits::Candelas);
+		Torch->SetLightColor(FLinearColor(1.f, 0.80f, 0.52f));
+		Torch->SetAttenuationRadius(3200.f);
+		Torch->SetOuterConeAngle(21.f);
+		Torch->SetInnerConeAngle(4.f);
+		Torch->SetSourceRadius(1.5f);
+		Torch->SetCastShadows(true);
+		Torch->LightingChannels.bChannel0 = false;
+		Torch->LightingChannels.bChannel1 = true;
+		Torch->LightingChannels.bChannel2 = true;
+		Torch->RegisterComponent();
+	}
+}
+
+void AA9ExpeditionController::TickSiloTools(float Dt)
+{
+	if (!SiloTouch || !SiloEye || !Camera) { return; }
+	SiloEye->SetActorLocationAndRotation(Camera->GetComponentLocation(), Camera->GetComponentRotation());
+	SiloTouch->Work(Dt, SiloEye);
+	if (Torch) { Torch->SetIntensity(bTorchOn ? TorchCandela : 0.f); }
+	// Çevre ışığı: tünelde duvar lambaları, kubbede ana lambaların payı
+	const FTransform SiloFrame = SiloTouch->GetComponentTransform();
+	auto Shade = [&](UStaticMeshComponent* C, bool bTorchBody)
+	{
+		if (!C) { return; }
+		const double X = SiloFrame.InverseTransformPosition(C->GetComponentLocation()).X * 0.01;
+		C->SetCustomPrimitiveDataFloat(0, FMath::Lerp(0.05f + 0.75f * SiloAll, 1.f, static_cast<float>(FMath::Clamp((X - TubeX) / 2.5, 0.0, 1.0))));
+		C->SetCustomPrimitiveDataFloat(1, bTorchBody && bTorchOn ? 1.f : 0.f);
+	};
+	for (int32 i = 0; i < SiloTouch->Num(); ++i) { Shade(SiloTouch->Body(i), i == SiloTorchItem); }
+	Shade(SiloBench, false);
+	Shade(SiloCrate, false);
+	int32 N = 0;
+	for (int32 s = 0; s < SiloCounted; ++s) { N += SiloTouch->InSocket(s) >= 0 ? 1 : 0; }
+	if (SiloCount)
+	{
+		const bool bAll = N == SiloCounted;
+		SiloCount->SetCustomPrimitiveDataFloat(0, 1.f);
+		SiloCount->SetCustomPrimitiveDataFloat(1, bAll ? 0.5f : 6.f);
+		SiloCount->SetCustomPrimitiveDataFloat(2, bAll ? 5.5f : 0.5f);
+		SiloCount->SetCustomPrimitiveDataFloat(3, bAll ? 0.9f : 0.2f);
+	}
+}
+
+void AA9ExpeditionController::HandSiloTools()
+{
+	if (!SiloTouch || !SiloEye || bBike) { return; }
+	auto Struck = [this](std::initializer_list<FKey> Keys) { const APlayerController* Pilot = GetWorld()->GetFirstPlayerController(); for (const FKey& K : Keys) { if (Pilot && Pilot->WasInputKeyJustPressed(K)) { return true; } } return false; };
+	if (Struck({ EKeys::LeftMouseButton, EKeys::Gamepad_RightTrigger })) { SiloTouch->Grab(SiloEye); }
+	const bool bTorchHeld = SiloTouch->HeldItem() == SiloTorchItem;
+	if (bTorchHeld && Struck({ EKeys::F, EKeys::Gamepad_LeftShoulder })) { bTorchOn = !bTorchOn; PlayOne(TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik"), 0.35f, 1.3f); }
+}
+
+FString AA9ExpeditionController::SiloToolsHint() const
+{
+	if (!SiloTouch || !SiloEye) { return FString(); }
+	if (SiloTouch->HeldItem() == SiloTorchItem) { return TEXT("F: TORCH ON OR OFF     CLICK: LET GO"); }
+	if (SiloTouch->IsHolding()) { return TEXT("CLICK: LET GO"); }
+	return SiloTouch->Aim(SiloEye) != INDEX_NONE ? TEXT("CLICK: PICK UP") : TEXT("");
+}
+
+FString AA9ExpeditionController::SiloToolsText() const
+{
+	if (!SiloTouch) { return TEXT("ALET yok"); }
+	FString X = FString::Printf(TEXT("ALET elde %d, fener %d |"), SiloTouch->HeldItem(), bTorchOn ? 1 : 0);
+	for (int32 i = 0; i < SiloTouch->Num(); ++i) { const FVector P = SiloTouch->GetComponentTransform().InverseTransformPosition(SiloTouch->Where(i)) * 0.01; X += FString::Printf(TEXT(" %s %.2f %.2f %.2f%s"), *SiloTouch->Name(i).RightChop(6), P.X, -P.Y, P.Z, i < SiloCounted && SiloTouch->InSocket(i) == i ? TEXT(" asili") : TEXT("")); }
+	return X;
 }
