@@ -1,6 +1,6 @@
 # HELIOS-9 (owner's mission, 25 December 2026)
 
-An uncrewed probe goes as near to the Sun as a real one has: 9.86 solar radii from the centre. Set in 2029, fictional probe, own design and marks. State: rules written, not compiled yet; no scene in the game yet.
+An uncrewed probe goes as near to the Sun as a real one has: 9.86 solar radii from the centre. Set in 2029, fictional probe, own design and marks. State: STATE_LINE
 
 ## Checked numbers
 | | In the brief | Result |
@@ -20,6 +20,11 @@ An uncrewed probe goes as near to the Sun as a real one has: 9.86 solar radii fr
 4. **Panels**: pulled in is safe and cold; further out gives power and heat.
 5. **Rules before silence**: the probe is alone behind the Sun. The player writes its orders beforehand: what to do if one sensor sees light, if two do, if a wheel fails. Then waits. This is the heart of the mission: trusting a machine you prepared.
 6. **Downlink**: 555 kbit/s at best. Which data comes first?
+
+## What is in the game
+The probe desk in the observation room of the ship ITV-01. The player sets six orders, sends them, and then hears nothing for 40 base hours. Sleeping or working passes the time. The report then tells hour by hour what the probe did, computed second by second from the player's own orders. A grain of dust blinds one sensor three hours after the nearest point: an order that trusts a single sensor pays for it.
+Results of the rules (run outside the engine, 25 December): good orders 51 gigabits; panels fully out 23; stop on one sensor 30; full wheels and "carry on" lose the probe after about an hour of light. A sister probe arrives 10 days later.
+**Not built:** Venus passes, choosing what to send home first, any view of the Sun. The owner's pictures are not used yet.
 
 ## Failure
 Always with a sign first: sensor lit, temperature rising, wheel nearly full. The report shows the player's own order that led to it.

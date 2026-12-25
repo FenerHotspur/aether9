@@ -1,6 +1,6 @@
 # CASCADE-09, "37 minutes" (owner's mission, 25 December 2026)
 
-State: rules and aurora written, not compiled yet; no mission in the game yet. Set late in the timeline, fictional. Our own station and marks; the ISS pictures are a reference for light and wear.
+State: STATE_LINE Set late in the timeline, fictional. Our own station and marks; the ISS pictures are a reference for light and wear.
 
 ## Checked numbers
 | In the brief | Result |
@@ -18,6 +18,11 @@ State: rules and aurora written, not compiled yet; no mission in the game yet. S
 3. **Star cameras blind:** steer by gyros that drift, by the Sun, or by eye through the window on the Earth's edge.
 4. **Shelter:** the best radiation shelter and the return craft are at opposite ends of the station.
 5. The cloud **comes back every orbit**, about 90 minutes later, thinner and wider. One escape is not the end.
+
+## What is in the game
+Once per career, on the third visit or later, after 100 seconds in Meridian Station. The station clock runs four times faster: 37 minutes are about nine. The panel in the command module shows Houston's forecast, our own radar once it is pointed, three burns and the wings. The attitude computer has restarted; a burn before looking at the horizon through the lower window goes 71 degrees sideways. Wings edge-on hold for 30 minutes of battery. **No dice:** a chance above 30 % hits, below it does not, so the same decisions always give the same result.
+A hit punctures a tank. The leak is stopped by hand at the propellant panel. Leaving for the ship is allowed; the decisions already made then play out without the player.
+**Not built:** decision 4 (shelter), radiation dose of the storm inside the station, bringing a crewmate in from outside.
 
 ## Sound
 Nothing from outside. Only what travels through metal: thrusters, panel motors, hits, and after a hit the air.

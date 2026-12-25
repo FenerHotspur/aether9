@@ -1,6 +1,13 @@
 # SHADOWLINE-14, "Eternal shadow" (owner's mission, 25 December 2026)
 
-State: rules written, not compiled yet; no mission in the game yet. **Nearest to playable of the owner's five new missions:** the game already has a drivable rover, a relay mast, walking on the Moon, a base and night lamps.
+State: STATE_LINE
+
+## How it is played
+Start at the right-hand side of the garage door once the garage runs. The rover drives itself nowhere: gas, steering, lamp (L), wheel heaters (H). E sets up one of three masts, or picks it up again. The link is a soft tick; when it is gone there is only silence, no warning text. The probe opens its clamps only when a chain of masts reaches it. Then the choice: the log (E), the ice core (R), or both, which is heavy for the last slope. Look down to read battery and wheel temperature.
+If the battery is empty in the dark, the astronaut walks out along the blinking masts and can carry the log but not the ice. There is no dead end.
+One minute of play is one hour of the base clock, so the cold really arrives.
+
+**Not built:** frost glitter on the visor, the wreck's own story pictures, a separate rescue trip for a rover left behind (it is simply back next time).
 
 ## Checked numbers
 | In the brief | Result |
