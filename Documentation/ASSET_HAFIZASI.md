@@ -84,3 +84,6 @@ Gerçek değerler: hafif tuzlu, ortalama derinlik 1,2 m, genişlik 0,8-8 km, gel
 Sahibin sözü: "İnsanlar bu escapism, meditasyon tarzı şeyleri seviyor, bu bisiklet ile yolculukları gerçek gibi yapmanı istiyorum, her anlamda ses, toprak effekti, rüzgar, güneş, kuşlar etc."
 Karar: 3 km asfalt + 1 km toprak, sonu Ulumay Lagünü; bisikletle yaklaşık 11 dakika (21 km/s). Müzik yok. Rüzgâr sesi hıza bağlı; lastik sesi zemine bağlı; kuşlar yönlü ve ürkek; çam ile palmiye ayrı ses; toprakta iz kolay, ortadaki ot yavaş; kuru yerde toz, birikintide su sesi; direkler eşit aralıklı; son virajda manzara açılır.
 Sincap (05_sincap, 16:49; beş poz: dört ayak, dikilme, koşu, tırmanma, palamut): orman yolunda ve gölde yaşar. Uzaktayken kemirir, yaklaşınca dikilir, sonra koşup ağaca çıkar ve gövdenin arkasına geçer; bankta uzun süre kıpırdamadan oturana kendiliğinden yaklaşır.
+
+## 22. Kadro (25 Aralık 17:03, 3 pafta, 12 kişi)
+`Paketler_2412/kadro/prompts.txt`. Mühendis, güvenlikçi (güney kapısı), müze rehberi, biletçi, hademe, temizlikçi, teknisyen ve şefi (Silo-4, hangar), yol işçisi, hatçı, korucu (göl ve orman yolu), süpürgeci. Herkesin gün programı ve bilinen bir yeri olur; önce iki kişiyle denenir. Armalar kurgusal Cape Halcyon armasıdır.
