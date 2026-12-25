@@ -459,6 +459,7 @@ void AA9ExpeditionController::BuildSite()
 		Place(TEXT("Paletli"), 186.0, 33.0, 0.0, 12.8);
 		Place(TEXT("Vagon"), 33.2, 12.45, 0.0, 90.0);   // otopark: burnu yola dönük
 		Place(TEXT("Kontrol"), 115.0, 118.0, 0.0, 42.0);   // görev kontrol binası
+		Place(TEXT("Iskele"), 41.0, 31.0, 0.0, 62.0);   // gözlem iskelesi ve gölet
 		Place(TEXT("Romork"), 64.0, 20.0, 0.0, 66.0);   // helyum ve azot tüpleri, oksijen küresinin yanında
 		UStaticMeshComponent* Pad = Place(TEXT("Pist"), 66.0, 60.0, 0.0, 43.0);   // helikopter pisti, uçuş kulesi, sundurma
 		WindSock = AddMesh(FString(EdMesh) + TEXT("SM_DV_Tulum"), Pad, FTransform(FVector(-1300.0, -1100.0, 630.0)), false);
