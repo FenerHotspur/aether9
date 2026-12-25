@@ -4754,6 +4754,8 @@ Wipe the visor	Tør visiret af
 Next window	Næste vindue
 Lean	Læn dig
 Leave the window	Forlad vinduet
+Van	Minibus
+Lift	Elevator
 COLD COCKPIT	koldt cockpit
 COLD COCKPIT # / # *	koldt cockpit # / # *
 D-PAD RIGHT: PRO	D-pad højre: PRO

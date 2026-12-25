@@ -4754,6 +4754,8 @@ Wipe the visor	Vizörü sil
 Next window	Yandaki pencere
 Lean	Eğil
 Leave the window	Pencereden ayrıl
+Van	Minibüs
+Lift	Asansör
 COLD COCKPIT	soğuk kokpit
 COLD COCKPIT # / # *	soğuk kokpit # / # *
 D-PAD RIGHT: PRO	yön tuşu sağ: PRO

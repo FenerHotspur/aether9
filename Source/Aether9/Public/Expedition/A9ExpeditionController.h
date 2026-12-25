@@ -64,6 +64,12 @@ namespace A9Base
 	double FloorUp(double X, double Y);
 	/** Yoldaki çukurun derinliği (0 ya da eksi, m). */
 	FString WalkGaps();                      // bütün yürünebilir alanlarda kopukluk
+	bool WalkOpen(double X, double Y);       // tünel ekseninde yürünebilir mi
+	FVector ToBase(const FVector& P);
+	FVector FromBase(const FVector& L);
+	/** Güvertede ve kolda sıradaki duraklar (ilki en yakını). */
+	void PadWay(const FVector& P, int32 Lift, TArray<FVector>& Out);
+	FString RouteGap();                      // yaya yönünün sınaması
 	FString ArmPathGap();                    // kuledeki kolda yol sınaması
 	double PotholeDepth(double X, double Y);
 }
@@ -355,6 +361,8 @@ private:
 	/** Yürüyüş tünelde başlar: yalnız oyuncu içindeyken vardır, güverteye geçince silinir. */
 	void EnterTunnel();
 	void LeaveTunnel();
+	void TickRoute(float Dt);                // Kolay: sıradaki yerin yönü (A9ExpeditionRoute.cpp)
+	void ClearRoute();
 	void TickTunnel(float Dt);
 	/** Koridordaki yangın dolabı: 0 gövde ve tüp, 1 kapak. */
 	void UseCabinet();

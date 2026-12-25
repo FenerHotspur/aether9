@@ -45,6 +45,8 @@ public:
 	/** Place: durumun kısa adı ("Van", "Drone"). Rank büyük olan kazanır; bildirilmeyen liste çeyrek saniyede düşer. */
 	static void Offer(const UObject* Context, const TCHAR* Place, TArray<FA9Tip>&& Tips, int32 Rank = 1);
 
+	/** Sıradaki yerin yönü: Turn bakışa göre derece (sağ artı), Metres yol uzunluğu. Her karede yenilenir; bildirilmezse söner. Yalnız düzey 2'de çizilir. */
+	static void Point(const UObject* Context, float Turn, float Metres, const TCHAR* What);
 	/** 0 kapalı, 1 gerektiğinde, 2 hep. */
 	static int32 Level();
 	/** Tuşun resimdeki adı; bilinmiyorsa boş. */
@@ -54,7 +56,8 @@ public:
 	const TArray<FA9Tip>& GetTips() const { return Tips; }
 	FString Debug() const;
 
-	FString Goal;
+	FString Goal, WayName;
+	float WayTurn = 0.f, WayLeft = 0.f, WayShow = 0.f, WayAge = 9.f;
 	float Show = 0.f, PlaceAge = 0.f, Idle = 0.f, Help = 0.f, Clock = 0.f;
 	/** Yeni beliren tuş bir süre vurgulanır. */
 	float FreshOf(int32 I) const { return Fresh.IsValidIndex(I) ? Fresh[I] : 0.f; }

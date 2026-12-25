@@ -112,3 +112,5 @@ Wipe the visor|Tør visiret af|Vizörü sil
 Next window|Næste vindue|Yandaki pencere
 Lean|Læn dig|Eğil
 Leave the window|Forlad vinduet|Pencereden ayrıl
+Van|Minibus|Minibüs
+Lift|Elevator|Asansör

@@ -207,6 +207,29 @@ namespace
 	}
 }
 
+bool A9Base::WalkOpen(double X, double Y) { return Allowed(FromTunnel(FVector(X, Y, 0.0)), -2); }
+FVector A9Base::ToBase(const FVector& P) { return ToTunnel(P); }
+FVector A9Base::FromBase(const FVector& L) { return FromTunnel(L); }
+
+void A9Base::PadWay(const FVector& P, int32 Lift, TArray<FVector>& Way)
+{
+	auto ArmAt = [](double S, double A) { return FVector(ArmP.X + ArmU.X * S + ArmN.X * A, ArmP.Y + ArmU.Y * S + ArmN.Y * A, 0.0); };
+	if (Lift < 0)
+	{
+		if (InCage(P)) { return; }
+		if (P.X < 8.9) { Way.Add(FVector(9.9, -19.6, 0.0)); }
+		if (P.X < 10.4 && P.Y < -12.8) { Way.Add(FVector(10.0, -12.2, 0.0)); }
+		Way.Add(FVector(CageX, CageY, 0.0));
+		return;
+	}
+	const double S = ToArm(P).X;
+	if (P.Y < -9.3 && P.X > 11.0) { Way.Add(FVector(CageX, -9.0, 0.0)); }
+	if (S < 1.2 || Way.Num()) { Way.Add(ArmAt(1.6, 0.0)); }
+	if (S < 9.6 || Way.Num()) { Way.Add(ArmAt(9.9, 0.0)); }
+	if (S < HatchS - 0.5 || Way.Num()) { Way.Add(ArmAt(HatchS, 0.0)); }
+	Way.Add(ArmAt(HatchS, HatchSide * 1.0));
+}
+
 /** Sınama: asansörden kapsülün kapağına kesintisiz yol var mı? 5 mm'lik adımla yürünür (kare hızından bağımsız). Boşsa açık, değilse kesildiği yer. */
 FString A9Base::ArmPathGap()
 {
@@ -596,6 +619,7 @@ void AA9ExpeditionController::EnterTunnel()
 	if (!BirdLoop) { BirdLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Kus")); }
 	if (!TunnelHum) { TunnelHum = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Ugultu")); }
 	LiftSide = -2; TunnelOut = -1.f;
+	ClearRoute();
 	VanAt = VanPark; VanYaw = VanParkYaw; bDriving = false; RideNow = 0; DriveAir = 95.f;
 	for (int32 i = 0; i < RideCount; ++i) { RideAt[i] = RidePark[i]; RideYaw[i] = RideParkYaw[i]; }
 	WalkAt = FromTunnel(FVector(HallStart, 0.7, 0.0));
@@ -607,6 +631,7 @@ void AA9ExpeditionController::LeaveTunnel()
 {
 	if (LiftSide >= -1) { return; }
 	LiftSide = -1; TunnelOut = -1.f;
+	ClearRoute();
 	Camera->PostProcessSettings.AutoExposureBias = 0.f;
 	ClearCrane();
 	ClearBike();

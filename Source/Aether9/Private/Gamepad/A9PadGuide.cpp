@@ -93,6 +93,16 @@ bool UA9PadGuide::Wants(const UObject* Context)
 	return U && U->bAsk;
 }
 
+void UA9PadGuide::Point(const UObject* Context, float Turn, float Metres, const TCHAR* What)
+{
+	const UWorld* W = Context ? Context->GetWorld() : nullptr;
+	UA9PadGuide* U = W ? W->GetSubsystem<UA9PadGuide>() : nullptr;
+	if (!U) { return; }
+	const bool bNew = U->WayAge > 0.5f || U->WayName != What;
+	U->WayTurn = bNew ? Turn : FRotator::NormalizeAxis(U->WayTurn + FRotator::NormalizeAxis(Turn - U->WayTurn) * FMath::Min(1.f, static_cast<float>(FApp::GetDeltaTime()) * 9.f));
+	U->WayLeft = Metres; U->WayName = What; U->WayAge = 0.f;
+}
+
 void UA9PadGuide::Offer(const UObject* Context, const TCHAR* InPlace, TArray<FA9Tip>&& InTips, int32 InRank)
 {
 	const UWorld* W = Context ? Context->GetWorld() : nullptr;
@@ -123,7 +133,8 @@ void UA9PadGuide::Tick(float)
 	Ask -= Dt;
 	bAsk = Lv > 0 && Ask <= 0.f;
 	if (Ask <= 0.f) { Ask = 0.1f; }
-	Since += Dt; PlaceAge += Dt; Clock += Dt;
+	Since += Dt; PlaceAge += Dt; Clock += Dt; WayAge += Dt;
+	WayShow = FMath::FInterpConstantTo(WayShow, Lv == 2 && WayAge < 0.3f ? 1.f : 0.f, Dt, 4.f);
 	Help = FMath::Max(0.f, Help - Dt);
 	Wrong = FMath::Max(0.f, Wrong - Dt * 0.3f);
 	for (float& F : Fresh) { F = FMath::Max(0.f, F - Dt); }
@@ -189,7 +200,8 @@ int32 UA9PadGuideWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G,
 	if (Rows.Num() == 0) { return Layer; }
 	const double Rh = Pt * 2.5 * K, Bottom = P.S.Y * 0.962, Top = Bottom - Rows.Num() * Rh;
 	const bool bGoal = UA9PadGuide::Level() == 2 && !U->Goal.IsEmpty();
-	A9Subs::Occupy((Top - (bGoal ? 40.0 * K * Grow : 8.0 * K)) / P.S.Y);
+	const bool bWay = U->WayShow > 0.01f;
+	A9Subs::Occupy((Top - (bGoal ? 40.0 * K * Grow : 8.0 * K) - (bWay ? 58.0 * K * Grow : 0.0)) / P.S.Y);
 
 	// Arkada yumuşak bir karartı: kar, Ay tozu ve gökyüzü üstünde de okunur.
 	P.Alpha = See;
@@ -200,6 +212,19 @@ int32 UA9PadGuideWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G,
 		const FSlateFontInfo F = A9Type::Font(A9Type::EFace::Light, 21.0 * K * Grow, 50);
 		const TArray<FString> Line = P.Wrap(A9Language::T(A9Gamepad::Prompt(U->Goal)), F, P.S.X * 0.62);
 		if (Line.Num()) { P.Text(Line[0] + (Line.Num() > 1 ? TEXT(" …") : TEXT("")), F, P.S.X * 0.5, Top - 36.0 * K * Grow, FA9Pen::Ivory, 0.5); }
+	}
+	if (bWay)
+	{
+		// Yön: yukarı "önünde", aşağı "arkanda". Yanında yerin adı ve yol uzunluğu.
+		const double Y = Top - (bGoal ? 74.0 : 42.0) * K * Grow, A = FMath::DegreesToRadians(U->WayTurn), R = 15.0 * K * Grow;
+		const FSlateFontInfo F = A9Type::Font(A9Type::EFace::Light, 21.0 * K * Grow, 50);
+		const FString Name = A9Language::T(U->WayName) + FString::Printf(TEXT("  %d m"), FMath::Max(1, FMath::RoundToInt32(U->WayLeft)));
+		const FVector2D D(FMath::Sin(A), -FMath::Cos(A)), N(-D.Y, D.X), O(P.S.X * 0.5, Y);
+		const FLinearColor Ink = FMath::Abs(U->WayTurn) < 20.f ? FA9Pen::Ivory : FA9Pen::Amber;
+		P.Alpha = See * U->WayShow;
+		P.Line({ O - D * R, O + D * R }, Ink, 2.6);
+		P.Line({ O + D * R * 0.25 + N * R * 0.7, O + D * R, O + D * R * 0.25 - N * R * 0.7 }, Ink, 2.6);
+		P.Text(Name, F, P.S.X * 0.5 + 30.0 * K * Grow, Y - 13.0 * K * Grow, FA9Pen::Ivory, 0.0);
 	}
 	for (int32 r = 0; r < Rows.Num(); ++r)
 	{
@@ -234,7 +259,7 @@ FString UA9PadGuide::Debug() const
 {
 	FString R;
 	for (const FA9Tip& T : Tips) { R += FString::Printf(TEXT("%s%s | "), T.bHot ? TEXT("* ") : TEXT(""), *GuideRow(T)); }
-	return FString::Printf(TEXT("TUS düzey %d, yer %s, görünürlük %.1f, kumanda %d, PlayStation %d, iş \"%s\": %s"), Level(), *Place, Show, A9Gamepad::IsPadActive() ? 1 : 0, A9Gamepad::IsPlayStation() ? 1 : 0, *Goal, *R);
+	return FString::Printf(TEXT("TUS düzey %d, yer %s, görünürlük %.1f, yön %s, kumanda %d, PlayStation %d, iş \"%s\": %s"), Level(), *Place, Show, WayAge < 0.5f ? *FString::Printf(TEXT("%s %.0f derece %.0f m"), *WayName, WayTurn, WayLeft) : TEXT("yok"), A9Gamepad::IsPadActive() ? 1 : 0, A9Gamepad::IsPlayStation() ? 1 : 0, *Goal, *R);
 }
 
 bool UA9PadGuide::SelfTest(FString& Out)
