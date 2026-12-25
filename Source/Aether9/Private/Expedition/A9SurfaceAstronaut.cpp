@@ -783,7 +783,7 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 			const FVector From = Eye->GetComponentLocation();
 			bSunny = Best > 0.f && GA9SunNow > 0.05f && !bAir && !GetWorld()->LineTraceSingleByChannel(H, From + SunTo * 40.0, From + SunTo * 6000.0, ECC_Visibility, Q);
 		}
-		Visor->Step(Dt, SunTo, Eye->GetForwardVector(), bSunny);
+		Visor->Step(Dt, SunTo, Eye->GetForwardVector(), bSunny, Garment.Fever());
 	}
 	TickFall(Dt, bAir);
 	if (bAir && Garment.StoredKj > 0.f) { Garment.StoredKj = FMath::Max(0.f, Garment.StoredKj - Dt * 12.f); }

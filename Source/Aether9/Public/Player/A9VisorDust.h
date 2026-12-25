@@ -19,7 +19,7 @@ public:
 	void Add(float Amount);
 	void Wipe();
 	bool IsWiping() const { return WipeT >= 0.f; }
-	void Step(float Dt, const FVector& ToSun, const FVector& Forward, bool bSunlit);
+	void Step(float Dt, const FVector& ToSun, const FVector& Forward, bool bSunlit, float Effort = 0.f);      // Effort: giysinin ısı yükü 0-1, buğuyu yavaşça getirir
 	/** Üste girince fırçalanır: toz gider, çizik kalır. */
 	void Brush() { for (float& V : Cells) { V *= 0.12f; } bChanged = true; }
 	float Mean() const;
@@ -35,7 +35,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class UTexture2D> Mask;
 	UPROPERTY(Transient) TObjectPtr<class UMaterialInstanceDynamic> Glass;
 	TArray<float> Cells;
-	float WipeT = -1.f, Sun = 0.f;
+	float WipeT = -1.f, Sun = 0.f, Fog = 0.f;
 	int32 Pass = 0;
 	bool bChanged = true;
 };

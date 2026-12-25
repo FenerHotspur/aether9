@@ -9,7 +9,9 @@ G='/Game/Aether9/Immersion/'
 def _():
     t=iceri(P+'Kaynak_Varliklar/Alet/Doku/T_TZ_Vizor.png','Textures','T_TZ_Vizor')
     for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_BC7,never_stream=True).items(): t.set_editor_property(k,v)
-    eal.save_loaded_asset(t);F4=unreal.CustomMaterialOutputType.CMOT_FLOAT4
+    eal.save_loaded_asset(t);mk=iceri(P+'Kaynak_Varliklar/Paketler_2512/kokpit_eva/temiz/T_TZ_MikroCizik.png','Textures','T_TZ_MikroCizik')
+    for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_GRAYSCALE,max_texture_size=2048).items(): mk.set_editor_property(k,v)
+    eal.save_loaded_asset(mk);F4=unreal.CustomMaterialOutputType.CMOT_FLOAT4
     m=Mat('M_TZ_Vizor','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_ALPHA_COMPOSITE,two_sided=True,disable_depth_test=True)
     c=m.h('''float2 u=uv;float3 d=D.Sample(DSampler,u).rgb;float o=O.Sample(OSampler,u).r;
 float tane=d.r,cz=d.g,bul=d.b;float k=saturate(o*1.15-.10*bul);
@@ -31,9 +33,19 @@ for(int j=1;j<4;j++){float R=Catlak.z*(.035+.055*j)*(1.+.10*sin(an*5.+j*2.)+.05*
 float hale=exp(-r*r*900.)*Catlak.z;float ya=0.;if(Yama>0.){float2 b2=float2(q.x*.94+q.y*.34,q.y*.94-q.x*.34);ya=(1.-smoothstep(.115,.122,abs(b2.x)))*(1.-smoothstep(.034,.038,abs(b2.y)))*Yama;}
 float ck=saturate(cr+hale*.35);c=c*(1.-ck*.3)+float3(.92,.96,1.)*ck*(.05+Isik*.30);a=saturate(a+ck*.34);
 float3 yc=float3(.70,.69,.65)*(.05+Isik*.34)*(.93+.07*sin(uv.x*900.));c=lerp(c,yc,ya);a=lerp(a,1.,ya*.97);}
-c=lerp(c,ec,el);a=lerp(a,1.,el);return float4(c*ResolvedView.OneOverPreExposure,a);''',F4,uv=m.n('TextureCoordinate'),D=m.n('TextureObjectParameter',parameter_name='Doku',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),O=m.n('TextureObjectParameter',parameter_name='Orten',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),Isik=m.sp('Isik',0),Cizik=m.sp('Cizik',0),Eldiven=m.vp('Eldiven',(-1,.5,0)),Yon=m.sp('Yon',1),Catlak=m.vp('Catlak',(.6,.4,0)),Yama=m.sp('Yama',0))
+// sahibin vizör paketi: doğuştan ince çizik ve toz, yalnız güneşe bakınca parlar; çerçevede keskin güneş; kenardan yürüyen nefes buğusu
+float kn=smoothstep(.28,.72,length(uv-.5));float mk=MK.Sample(MKSampler,uv*float2(1.,.5625)+.11).r;float pr=pow(saturate(Parla),6.);
+c+=float3(.92,.95,1.)*mk*(.05+1.45*pr)*(.45+.9*kn)*min(Isik,2.2)*.30;
+float bg=saturate(Bugu*1.25-(1.-kn)*.9);bg*=.80+.20*d.b;c=lerp(c,float3(.75,.80,.85)*(.035+.26*min(Isik,2.)),bg*.62);a=saturate(a+(1.-a)*bg*.55);
+c=lerp(c,ec,el);a=lerp(a,1.,el);return float4(c*ResolvedView.OneOverPreExposure,a);''',F4,uv=m.n('TextureCoordinate'),D=m.n('TextureObjectParameter',parameter_name='Doku',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),O=m.n('TextureObjectParameter',parameter_name='Orten',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),Isik=m.sp('Isik',0),Cizik=m.sp('Cizik',0),Eldiven=m.vp('Eldiven',(-1,.5,0)),Yon=m.sp('Yon',1),Catlak=m.vp('Catlak',(.6,.4,0)),Yama=m.sp('Yama',0),Parla=m.sp('Parla',0),Bugu=m.sp('Bugu',0),MK=m.n('TextureObjectParameter',parameter_name='Mikro',texture=mk,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE))
     e=m.n('ComponentMask',r=True,g=True,b=True,a=False);mel.connect_material_expressions(c,'',e,'');m.cik(e,'MP_EMISSIVE_COLOR')
     a=m.n('ComponentMask',r=False,g=False,b=False,a=True);mel.connect_material_expressions(c,'',a,'');m.cik(a,'MP_OPACITY');m.bit()
+@adim('Zikzak teker izi')
+def _():
+    t=iceri(P+'Kaynak_Varliklar/Paketler_2512/kokpit_eva/temiz/T_EX_TekeriziZ.png','Textures','T_EX_TekeriziZ')
+    for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_MASKS,max_texture_size=1024).items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t);m=Mat('M_EX_TekeriziZ','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_MODULATE,used_with_instanced_static_meshes=True)
+    m.cik(m.h('float2 e=float2(1./512.,1./1024.)*2.;float h0=T.Sample(TSampler,uv).r;float hx=T.Sample(TSampler,uv+float2(e.x,0)).r-T.Sample(TSampler,uv-float2(e.x,0)).r;float hy=T.Sample(TSampler,uv+float2(0,e.y)).r-T.Sample(TSampler,uv-float2(0,e.y)).r;float a=T.Sample(TSampler,uv).g;float3 L=normalize(Gunes.xyz);float3 N=normalize(tx*(-hx*3.4)+ty*(-hy*3.4)+tz);float s=saturate(dot(N,L))/max(dot(tz,L),.06);s=lerp(s,.35,saturate((.5-h0)*1.6));return lerp(1.,clamp(s,.20,1.7),a).xxx;',uv=m.n('TextureCoordinate'),T=m.n('TextureObjectParameter',parameter_name='T',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS),Gunes=m.vp('Gunes',(.5,.5,.4)),tx=m.n('VertexTangentWS'),ty=m.h('return normalize(cross(n,t));',n=m.n('VertexNormalWS'),t=m.n('VertexTangentWS')),tz=m.n('VertexNormalWS')),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Buz taneleri')
 def _():
     t=iceri(P+'Kaynak_Varliklar/Alet/Doku/T_TZ_Buz.png','Textures','T_TZ_Buz')

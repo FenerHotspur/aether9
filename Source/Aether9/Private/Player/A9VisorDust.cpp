@@ -96,7 +96,7 @@ float UA9VisorDust::Mean() const
 	return Cells.Num() ? S / Cells.Num() : 0.f;
 }
 
-void UA9VisorDust::Step(float Dt, const FVector& ToSun, const FVector& Forward, bool bSunlit)
+void UA9VisorDust::Step(float Dt, const FVector& ToSun, const FVector& Forward, bool bSunlit, float Effort)
 {
 	if (!Glass) { return; }
 	FVector2D Glove(-1.0, 0.5);
@@ -124,6 +124,10 @@ void UA9VisorDust::Step(float Dt, const FVector& ToSun, const FVector& Forward, 
 	Sun = FMath::FInterpTo(Sun, bSunlit ? 1.f : 0.f, Dt, 5.f);
 	const float Into = FMath::Max(0.f, static_cast<float>(FVector::DotProduct(ToSun, Forward)));
 	Glass->SetScalarParameterValue(TEXT("Isik"), Sun * (1.05f + 3.2f * FMath::Pow(Into, 3.f)) + 0.05f);
+	Glass->SetScalarParameterValue(TEXT("Parla"), Sun * Into);
+	// Buğu dakikalar içinde gelir ve gider: nem camda yoğuşur, giysinin hava akışı onu kurutur. Orta görüş açık kalır.
+	Fog = FMath::FInterpTo(Fog, FMath::Clamp(Effort, 0.f, 1.f), Dt, Effort > Fog ? 0.035f : 0.06f);
+	Glass->SetScalarParameterValue(TEXT("Bugu"), Fog);
 	Glass->SetScalarParameterValue(TEXT("Cizik"), Scratch);
 	Glass->SetVectorParameterValue(TEXT("Eldiven"), FLinearColor(static_cast<float>(Glove.X), static_cast<float>(Glove.Y), IsWiping() ? 1.f : 0.f, 0.f));
 	Glass->SetScalarParameterValue(TEXT("Yon"), Pass & 1 ? -1.f : 1.f);

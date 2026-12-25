@@ -217,7 +217,9 @@ UInstancedStaticMeshComponent* UA9LivingMoonSubsystem::MakePrints(AActor* Owner,
 	I->SetCastShadow(false);
 	I->SetCullDistances(bWheel ? 9000 : 5000, bWheel ? 14000 : 8000);
 	const TCHAR* Path = bWheel ? TEXT("/Game/Aether9/Expedition/Materials/M_EX_Tekerizi.M_EX_Tekerizi") : TEXT("/Game/Aether9/Expedition/Materials/M_EX_Ayakizi.M_EX_Ayakizi");
-	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, Path, nullptr, LOAD_NoWarn | LOAD_Quiet))
+	// Tel örgü tekerin perçinli çeliği zikzak iz bırakır (sahibin paketi, 25 Aralık 2026). Yoksa eski iz.
+	UMaterialInterface* Chevron = bWheel ? LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Immersion/Materials/M_EX_TekeriziZ.M_EX_TekeriziZ"), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr;
+	if (UMaterialInterface* M = Chevron ? Chevron : LoadObject<UMaterialInterface>(nullptr, Path, nullptr, LOAD_NoWarn | LOAD_Quiet))
 	{
 		UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(M, Owner);
 		float Best = -1.f;
