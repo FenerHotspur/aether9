@@ -123,7 +123,7 @@ void UA9VisorDust::Step(float Dt, const FVector& ToSun, const FVector& Forward, 
 	if (bChanged) { Upload(); }
 	Sun = FMath::FInterpTo(Sun, bSunlit ? 1.f : 0.f, Dt, 5.f);
 	const float Into = FMath::Max(0.f, static_cast<float>(FVector::DotProduct(ToSun, Forward)));
-	Glass->SetScalarParameterValue(TEXT("Isik"), Sun * (1.05f + 3.2f * FMath::Pow(Into, 3.f)) + 0.05f);
+	Glass->SetScalarParameterValue(TEXT("Isik"), Sun * (0.75f + 3.5f * FMath::Pow(Into, 4.f)) + 0.03f);
 	Glass->SetScalarParameterValue(TEXT("Parla"), Sun * Into);
 	// Buğu dakikalar içinde gelir ve gider: nem camda yoğuşur, giysinin hava akışı onu kurutur. Orta görüş açık kalır.
 	Fog = FMath::FInterpTo(Fog, FMath::Clamp(Effort, 0.f, 1.f), Dt, Effort > Fog ? 0.035f : 0.06f);

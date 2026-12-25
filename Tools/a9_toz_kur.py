@@ -17,7 +17,7 @@ def _():
 float tane=d.r,cz=d.g,bul=d.b;float k=saturate(o*1.15-.10*bul);
 float toz=k*(.16+.84*bul)*.75+smoothstep(.95-o*.95,1.02-o*.62,tane)*saturate(o*3.);toz=saturate(toz);
 float ciz=saturate(cz*(.10+1.1*Cizik));
-float3 c=float3(.58,.565,.54)*toz*Isik*.62+float3(.9,.92,.95)*ciz*Isik*.45;float a=saturate(toz*.50);
+float3 c=float3(.58,.565,.54)*toz*Isik*.34+float3(.9,.92,.95)*ciz*Isik*.45;float a=saturate(toz*.50);
 // eldiven: gözün 11 cm önünde, odak dışı ve büyük; avuç, dört parmak, başparmak, aşağıdan çapraz gelen kol
 float el=0.;float3 ec=0.;
 [branch]if(Eldiven.z>.001){float2 g=(u-Eldiven.xy)*float2(16./9.,1.);g.x*=Yon;g/=1.75;g.x+=max(g.y-.05,0.)*.62;float ka=length(g/float2(.135,.17));el=1.-smoothstep(.62,1.20,ka);float ucu=0.;
@@ -35,7 +35,7 @@ float ck=saturate(cr+hale*.35);c=c*(1.-ck*.3)+float3(.92,.96,1.)*ck*(.05+Isik*.3
 float3 yc=float3(.70,.69,.65)*(.05+Isik*.34)*(.93+.07*sin(uv.x*900.));c=lerp(c,yc,ya);a=lerp(a,1.,ya*.97);}
 // sahibin vizör paketi: doğuştan ince çizik ve toz, yalnız güneşe bakınca parlar; çerçevede keskin güneş; kenardan yürüyen nefes buğusu
 float kn=smoothstep(.28,.72,length(uv-.5));float mk=MK.Sample(MKSampler,uv*float2(1.,.5625)+.11).r;float pr=pow(saturate(Parla),6.);
-c+=float3(.92,.95,1.)*mk*(.05+1.45*pr)*(.45+.9*kn)*min(Isik,2.2)*.30;
+c+=float3(.92,.95,1.)*mk*(.003+1.5*pr)*(.45+.9*kn)*min(Isik,2.2)*.30;
 float bg=saturate(Bugu*1.25-(1.-kn)*.9);bg*=.80+.20*d.b;c=lerp(c,float3(.75,.80,.85)*(.035+.26*min(Isik,2.)),bg*.62);a=saturate(a+(1.-a)*bg*.55);
 c=lerp(c,ec,el);a=lerp(a,1.,el);return float4(c*ResolvedView.OneOverPreExposure,a);''',F4,uv=m.n('TextureCoordinate'),D=m.n('TextureObjectParameter',parameter_name='Doku',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),O=m.n('TextureObjectParameter',parameter_name='Orten',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),Isik=m.sp('Isik',0),Cizik=m.sp('Cizik',0),Eldiven=m.vp('Eldiven',(-1,.5,0)),Yon=m.sp('Yon',1),Catlak=m.vp('Catlak',(.6,.4,0)),Yama=m.sp('Yama',0),Parla=m.sp('Parla',0),Bugu=m.sp('Bugu',0),MK=m.n('TextureObjectParameter',parameter_name='Mikro',texture=mk,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE))
     e=m.n('ComponentMask',r=True,g=True,b=True,a=False);mel.connect_material_expressions(c,'',e,'');m.cik(e,'MP_EMISSIVE_COLOR')
