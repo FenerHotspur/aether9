@@ -32,3 +32,5 @@ Durum yalnız kanıta göre yazılır. OYUNDA: oyun içi resimde ya da kayıtta 
 | Sincap (16:49, 5 poz) | YARIM | orman yolunda yazıldı; gölde kıpırdamadan oturana gelen sincap yazıldı; ikisi de oyunda henüz görülmedi |
 | Üs kadrosu (17:03, 12 kişi) | YARIM | modeller ve iş çizelgeleri hazır, oyunda henüz görülmedi; tepkiler, konuşma, amblem sırada |
 | Dünya görevleri müziği (18:53, üç tema, 8 durum, uyarlanır) | YARIM | belge `WORLD_MUSIC.md`; üç tema bestelendi, bisiklet, lagün ve Silo-4 bağlandı; tarihî yer, gün batımı, hazırlık ve geçiş parçaları sırada; sahibin kulağıyla onayı bekliyor |
+| Kokpit, EVA vizörü, Mars yaşam kümesi, teker izi, gezegen sesi paketi (20:26) | YARIM | belge `COCKPIT_EVA_KIT.md`; vizör çiziği, buğu, zikzak iz, Mars kümesi ve ince hava sesi yazıldı, oyunda henüz görülmedi; cam ekranlı kokpit 2029 gemisine kalacak |
+| Mimari paket (20:50: "Dünya üssü için, tüm mahalleye kur bu Assetleri") | YARIM | `Tools/a9_dv_mahalle.py`: dört ev, lojman 14-B, kalıp izli beton (görev kontrol, postane), kaldırım plakaları; oyunda henüz görülmedi |
