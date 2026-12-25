@@ -65,7 +65,16 @@ KD={'31':dict(ad='teknisyen',taban='00',resim='02_temizlik_bakim.jpg',ort=850,
   bac=[(463, 1103, 1170, 1172, 1246), (510, 1103, 1162, 1187, 1248), (560, 1104, 1160, 1193, 1249), (620, 1107, 1160, 1196, 1251), (677, 1110, 1159, 1201, 1251)],
   bot=(1095, 1160, 1206, 1251),kol=((1243, 215), (1262, 320), (1259, 388)),siva=0.62,kolr=[(0,8.4),(.4,7.7),(0.61,7.3),(0.63,5.2),(1,5.),(1.3,4.6),(1.6,4.),(2,3.)],kumas=(1130, 290, 1180, 390),pan=(1110, 500, 1155, 640),sac=[0.2, 0.18, 0.16],
   yuz=dict(goz=((1152, 130), (1176, 130)),burun=148,agiz=157,cene=174,sac=122),bel=(398, 404),kemer=0,kolsag=1,botkaysol=-14,sapka=dict(x=1166,h=[(81,6),(84,21),(90,30),(100,33),(112,34),(119,34)],siper=6)),
+ '41':dict(ad='rehber',taban='03',resim='01_istasyon_muze.jpg',ort=838,z=[(725,0),(680,11.5),(550,50.4),(438,82.5),(347,108.7),(255,135),(203,150),(177,157.5)],
+  gov=[(177,794,873),(203,765,913),(255,777,906),(300,779,901),(347,772,904),(400,764,913),(438,763,915)],bac=[(438,763,838,839,915),(500,775,830,846,902),(563,786,826,849,890),(600,787,825,851,889),(650,793,822,854,885),(680,797,820,856,880)],
+  bot=(780,822,851,892),kol=((778,212),(750,330),(746,405)),siva=2.02,kolr=[(0,7.6),(.5,6.4),(1,5.8),(1.5,5.4),(1.95,5.),(2.1,2.9)],kumas=(785,420,828,540),kemer=0,sac=[.10,.06,.035],etek=[(392,766,911),(420,765,913),(450,761,917),(500,757,920),(555,753,924),(561,753,924)],
+  yuz=dict(goz=((825,132),(851.7,132)),burun=148,agiz=157.5,cene=173,sac=121),bel=(340,352)),
+ '42':dict(ad='temizlikci',taban='05',resim='02_temizlik_bakim.jpg',ort=516,z=[(715,0),(676,11.5),(544,50.4),(434,82.5),(345,108.7),(256,135),(205,150),(179,157.5)],
+  gov=[(179,484,542),(205,449,568),(256,456,570),(300,455,563),(345,448,575),(400,441,584),(434,435,584)],bac=[(434,435,512,513,584),(500,447,500,512,560),(563,447,494,506,554),(600,449,489,508,549),(650,455,480,513,535),(676,456,479,513,533)],
+  bot=(451,494,504,548),botkay=-12,kol=((443,212),(426,310),(435,405)),siva=.73,kolr=[(0,7.4),(.4,6.9),(.71,6.7),(.75,4.6),(1,4.4),(1.3,4.),(1.6,3.5),(2,2.7)],kumas=(428,505,500,548),kemer=0,sac=[.045,.027,.018],etek=[(322,456,560),(335,452,566),(350,446,577),(400,441,584),(450,432,584),(500,425,585),(550,420,588),(556,420,588)],
+  yuz=dict(goz=((503,132.5),(526.7,132.5)),burun=148,agiz=158,cene=175,sac=107),bel=(322,334)),
 }
+
 def FON(I):                                                                 # resmin gri fonu (resim düzleminde), iki piksel taşar
     m=((I.min(2)>.62)&(I.max(2)-I.min(2)<.05)).astype('uint8');n,l,k,_=cv2.connectedComponentsWithStats(m);b=np.isin(l,[a for a in range(1,n) if k[a,4]>600]).astype('uint8');return cv2.dilate(b,np.ones((5,5),'uint8')).astype('f')
 def oku(yol): return cv2.imread(yol).astype('f')/255.
@@ -88,6 +97,7 @@ def yap(no):
     J={b.name:np.array(b.head_local) for b in ao.data.bones};mn=[m.name.split('.')[0].replace('MH_','') for m in me.materials]
     import bmesh;bm=bmesh.new();bm.from_mesh(me);ya=mn.index('Yama');bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.material_index==ya],context='FACES');bm.to_mesh(me);bm.free()
     P=np.array([v.co for v in me.vertices]);me.calc_loop_triangles();T=np.array([t.vertices[:] for t in me.loop_triangles]);L=np.array([t.loops[:] for t in me.loop_triangles]);M=np.array([t.material_index for t in me.loop_triangles]);UV=np.array([d.uv[:] for d in me.uv_layers[0].data])[L]
+    OL=J['neck_01'][2]/158.5;P=P/OL;J={k_:v_/OL for k_,v_ in J.items()}                    # ölçüler 00 bedenine göredir; sonunda geri büyür
     tu=np.zeros(len(P),bool);tu[np.unique(T[M==mn.index('Tulum')])]=1;G={g.index:g.name for g in ob.vertex_groups}
     kw=np.array([sum(g.weight for g in v.groups if any(a in G[g.group] for a in('upperarm','lowerarm','hand'))) for v in me.vertices]);yz=lambda z:np.interp(z,[b for a,b in C['z']],[a for a,b in C['z']]);
     # ---- kol: 0 omuz, 1 dirsek, 2 bilek; e: eksenden uzaklık, o: önden bakışta dışa doğru pay
@@ -107,14 +117,14 @@ def yap(no):
     P[ust,0]=N0[ust,0]*q[ust];P[ust,1]=oy+(N0[ust,1]-oy)*(1+(q[ust]-1)*.75)
     alt=gd&(y>zk);sg=np.where(N0[:,0]>0,1,-1);bx=np.interp(N0[:,2],[8.7,50.4,96.5],[J[k+'_l'][0] for k in('foot','calf','thigh')]);by=np.interp(N0[:,2],[8.7,50.4,96.5],[J[k+'_l'][1] for k in('foot','calf','thigh')])-1.
     hw=np.interp(y,[a[0] for a in C['bac']],[((a[2]-a[1])+(a[4]-a[3]))/4*CM for a in C['bac']]);rr=np.hypot(np.abs(N0[:,0])-bx,N0[:,1]-by);Bz=np.linspace(10,83,40);mr=np.array([np.percentile(rr[alt&(np.abs(N0[:,2]-b)<2.)],80) if (alt&(np.abs(N0[:,2]-b)<2.)).any() else 8 for b in Bz]);mr=gaussian_filter1d(mr,1.2)
-    q=np.clip(hw/np.interp(N0[:,2],Bz,mr),.95,2.);bz=11.0;q=np.where(N0[:,2]<bz,1.10,q);q=1+(q-1)*np.clip((86-N0[:,2])/14,0,1)
+    q=np.clip(hw/np.interp(N0[:,2],Bz,mr),.45 if 'etek' in C else .95,2.);bz=11.0;q=np.where(N0[:,2]<bz,.92 if 'etek' in C else 1.10,q);q=1+(q-1)*np.clip((86-N0[:,2])/14,0,1)
     q0=np.clip((tg/np.interp(N0[:,2],np.linspace(78,158,40),mw)),.9,1.45);gz=np.clip((85-N0[:,2])/13,0,1);gz=gz*gz*(3-2*gz);tam=sg*(bx+(np.abs(N0[:,0])-bx)*q);tamy=by+(N0[:,1]-by)*q;bas=N0[:,0]*np.interp(82.5,np.linspace(78,158,40),1/mw)*(dis+.6)
     P[alt,0]=(bas*(1-gz)+tam*gz)[alt];P[alt,1]=((oy+(N0[:,1]-oy)*1.12)*(1-gz)+tamy*gz)[alt]
     # paça botun üstüne düşer
-    pc=alt&(N0[:,2]>=bz)&(N0[:,2]<15);P[pc,2]-=(15-N0[pc,2])*.9
+    pc=alt&(N0[:,2]>=bz)&(N0[:,2]<15)&('etek' not in C);P[pc,2]-=(15-N0[pc,2])*.9
     E_=np.array([e.vertices[:] for e in me.edges]);E_=E_[tu[E_].all(1)];dg=np.bincount(E_.ravel(),minlength=len(P)).clip(1);yw=(tu&(kw<.3))*np.clip((N0[:,2]-62)/10,0,1)*np.clip((100-N0[:,2])/10,0,1)*.6
     for _ in range(26): Y_=np.zeros_like(P);np.add.at(Y_,E_[:,0],P[E_[:,1]]);np.add.at(Y_,E_[:,1],P[E_[:,0]]);P=P+(Y_/dg[:,None]-P)*yw[:,None]        # kalça ile bacağın birleştiği yer yumuşar
-    me.vertices.foreach_set('co',P.ravel());me.update();N=np.array([v.normal[:] for v in me.vertices])
+    me.vertices.foreach_set('co',(P*OL).ravel());me.update();N=np.array([v.normal[:] for v in me.vertices])
     # ---- kumaş dokusu
     S=1024;t,e,r,o,s=kolda(P);sel=M==mn.index('Tulum');A=bolge(P,T[sel],UV[sel],S,np.c_[N0,N,kw,P]);v=A[...,-1]>.5;F=A.reshape(-1,A.shape[-1]);p0=F[:,:3];n=F[:,3:6];k_=F[:,6];on=-n[:,1]
     y=yz(p0[:,2]);X=F[:,7]
@@ -135,11 +145,15 @@ def yap(no):
     ka_=C['kumas'];pa_=C.get('pan',ka_);D3=F[:,7:10].reshape(S,S,3);kx=np.where(ku,np.arctan2(ek[:,1],ok)*7.,F[:,7]).reshape(sh);ky=np.where(ku,-tk*28,-p0[:,2]).reshape(sh)
     arka=karo(I,ka_,kx/CM+300,ky/CM+900,1.);arp=karo(I,pa_,kx/CM+300,ky/CM+900,1.);bl=((y>(C['bel'][0]+C['bel'][1])/2)&~ku).reshape(sh);arka=np.where(bl[...,None],arp,arka)
     if 'kolk' in C: arka=np.where(ku.reshape(sh)[...,None],karo(I,C['kolk'],kx/CM+300,ky/CM+900,1.),arka)
+    sm_=(ku&(tk<min(C['siva']-.1,.9))&(tk>.05)&(on>.45)&v.ravel()).reshape(sh)&~fon                # sırtın rengi, kolun önündeki kumaşa uyar
+    if sm_.sum()>200: arka=arka*np.clip(np.median(re[sm_],0)/np.maximum(np.median(arka[ku.reshape(sh)&v],0),.02),.7,1.6)*(1. if 'pan' not in C else np.where(bl[...,None],1/np.clip(np.median(re[sm_],0)/np.maximum(np.median(arka[ku.reshape(sh)&v],0),.02),.7,1.6),1.))
     ten=cv2.GaussianBlur(BG,(0,0),4)[int(O[1:,1].mean()*3)+30,int(O[1:,0].mean()*3)];ko=(ku&(tk>C['siva'])).reshape(sh);tn=np.ones((S,S,3),'f')*ten
-    arka=np.where(ko[...,None],tn*(.94+.06*np.sin(tk*9).reshape(sh)[...,None]),arka);bo=(bt&~ku).reshape(sh);br=np.median(I[668:690,(b0+b1)//2-15:(b0+b1)//2+15].reshape(-1,3),0);arka=np.where(bo[...,None],br*(.85+.15*karo(I,ka_,kx*9,ky*9,1.).mean(2,keepdims=True)/max(I[ka_[1]:ka_[3],ka_[0]:ka_[2]].mean(),.05)),arka)
+    arka=np.where(ko[...,None],tn*(.94+.06*np.sin(tk*9).reshape(sh)[...,None]),arka);bo=(bt&~ku).reshape(sh);br=np.median(I[int(C['z'][0][0])-30:int(C['z'][0][0])-12,(b0+b1)//2-15:(b0+b1)//2+15].reshape(-1,3),0)
+    if 'etek' in C: arka=np.where(((y>C['etek'][-1][0]-12)&~ku).reshape(sh)[...,None],np.median(BG[int((C['etek'][-1][0]+25)*3):int((C['etek'][-1][0]+60)*3),int((C['bac'][3][1]+8)*3):int((C['bac'][3][2]-8)*3)].reshape(-1,3),0),arka)
+    arka=np.where(bo[...,None],br*(.85+.15*karo(I,ka_,kx*9,ky*9,1.).mean(2,keepdims=True)/max(I[ka_[1]:ka_[3],ka_[0]:ka_[2]].mean(),.05)),arka)
     if 'pan' in C and C.get('kemer',1):                                                         # kemer arkada da sürer
         km=((y>C['bel'][0]+3)&(y<C['bel'][1]-2)&~ku).reshape(sh);arka=np.where(km[...,None],np.float32((.045,.065,.10)),arka)
-    w=np.clip((on+np.where(y<205,.75,.05))/.35,0,1).reshape(sh);w=np.where(ku.reshape(sh),np.clip((on+.75)/.35,0,1).reshape(sh),w);w=(np.where(fon,0,w)*v).astype('f');w=cv2.GaussianBlur(w,(0,0),1.5)/np.maximum(cv2.GaussianBlur(v.astype('f'),(0,0),1.5),1e-3)
+    w=np.clip((on+np.where(y<C['z'][-2][0]+10,.80,.05))/.35,0,1).reshape(sh);w=np.where(ku.reshape(sh),np.clip((on+.75)/.35,0,1).reshape(sh),w);w=(np.where(fon,0,w)*v).astype('f');w=cv2.GaussianBlur(w,(0,0),1.5)/np.maximum(cv2.GaussianBlur(v.astype('f'),(0,0),1.5),1e-3)
     son=arka*(1-w[...,None])+re*w[...,None];dk=(.5+.5*np.sin((kx+ky)*2*np.pi/.42));son=np.where((ko|bo)[...,None],son,son*(.965+.05*dk[...,None]))
     i=distance_transform_edt(~v,return_distances=False,return_indices=True);son=son[i[0],i[1]];f=KK+'Dokular/T_A9_%s_'%no;cv2.imwrite(f+'Tulum_BC.png',(np.clip(son,0,1)*255).astype('uint8'))
     l=cv2.cvtColor(np.clip(son,0,1).astype('f'),cv2.COLOR_BGR2GRAY);l=np.clip(l/np.maximum(cv2.GaussianBlur(l,(0,0),18),.02),.5,1.6);l=cv2.GaussianBlur(l,(0,0),.8);nx,ny=cv2.Sobel(l,cv2.CV_32F,1,0),cv2.Sobel(l,cv2.CV_32F,0,1);nn=np.dstack([-nx*1.1,ny*1.1,np.ones_like(l)]);nn/=np.linalg.norm(nn,axis=2,keepdims=True);cv2.imwrite(f+'Tulum_N.png',((nn*.5+.5)[:,:,::-1]*255).astype('uint8'))
@@ -158,11 +172,27 @@ def yap(no):
             for i_ in range(n):
                 f_=2*np.pi*i_/n;c,s_=np.cos(f_),np.sin(f_);rx=b/sc;ry=rx*(1.16 if b<44 or 'siper' in H else 1.08)+(H.get('siper',0)*max(-s_,0)**2 if j==len(hy)-1 else 0);VV.append((go[0]*0+c*rx,oy+s_*ry,zv(a)-(1.2*max(-s_,0) if 'siper' in H and j==len(hy)-1 else 0)));UU.append(((H['x']+c*b*.93-x0)/(x1-x0),1-(min(a,hy[-1]-1)+.6-y0_)/(y1_-y0_)))
         kb=cv2.resize(I[int(y0_):int(y1_),int(x0):int(x1)],(512,256),interpolation=cv2.INTER_CUBIC);fk=cv2.resize(FM[int(y0_):int(y1_),int(x0):int(x1)],(512,256))>.2;i=distance_transform_edt(fk,return_distances=False,return_indices=True);cv2.imwrite(f+'Yama.png',(np.clip(kb[i[0],i[1]],0,1)*255).astype('uint8'))
-        F_=[(j*n+i_,j*n+(i_+1)%n,(j+1)*n+(i_+1)%n,(j+1)*n+i_) for j in range(len(hy)-1) for i_ in range(n)];hm=bpy.data.meshes.new('sapka');hm.from_pydata(VV+[(0,oy,zv(hy[0])+.15)],[],[q[::-1] for q in F_]+[(i_,(i_+1)%n,len(VV)) for i_ in range(n)]);UU.append((.5,1-3/(y1_-y0_)));hu=hm.uv_layers.new(name=me.uv_layers[0].name)
+        F_=[(j*n+i_,j*n+(i_+1)%n,(j+1)*n+(i_+1)%n,(j+1)*n+i_) for j in range(len(hy)-1) for i_ in range(n)];hm=bpy.data.meshes.new('sapka');VV=[tuple(c_*OL for c_ in v_) for v_ in VV];hm.from_pydata(VV+[(0,oy*OL,(zv(hy[0])+.15)*OL)],[],[q[::-1] for q in F_]+[(i_,(i_+1)%n,len(VV)) for i_ in range(n)]);UU.append((.5,1-3/(y1_-y0_)));hu=hm.uv_layers.new(name=me.uv_layers[0].name)
         for l_ in hm.loops: hu.data[l_.index].uv=UU[l_.vertex_index]
         hm.materials.append(bpy.data.materials.get('MH_Yama') or bpy.data.materials.new('MH_Yama'));hm.polygons.foreach_set('use_smooth',[True]*len(hm.polygons));ho=bpy.data.objects.new('sapka',hm);bpy.context.scene.collection.objects.link(ho);ho.vertex_groups.new(name='head').add(list(range(len(hm.vertices))),1.,'REPLACE')
         if 'Hair' in mn:                                                   # şapkanın altındaki saç çıkarılır
-            bm=bmesh.new();bm.from_mesh(me);hi=mn.index('Hair');lim=zv(hy[-1])+.2;bmesh.ops.delete(bm,geom=[q for q in bm.faces if q.material_index==hi and max(v_.co.z for v_ in q.verts)>lim],context='FACES');bm.to_mesh(me);bm.free()
+            bm=bmesh.new();bm.from_mesh(me);hi=mn.index('Hair');lim=(zv(hy[-1])+.2)*OL;bmesh.ops.delete(bm,geom=[q for q in bm.faces if q.material_index==hi and max(v_.co.z for v_ in q.verts)>lim],context='FACES');bm.to_mesh(me);bm.free()
+        bpy.ops.object.select_all(action='DESELECT');ho.select_set(True);ob.select_set(True);bpy.context.view_layer.objects.active=ob;bpy.ops.object.join()
+    if 'etek' in C:
+        # etek: belden dize kapalı koni; ağırlık yukarıda leğen, aşağıda iki uyluk arasında paylaşılır. Doku: solda resimden ön, sağda düz kumaş arka
+        E_=C['etek'];n=48;ys=np.concatenate([np.linspace(E_[0][0],E_[-2][0],13),[E_[-1][0]]]);el_=np.interp(ys,[a[0] for a in E_],[a[1] for a in E_]);er=np.interp(ys,[a[0] for a in E_],[a[2] for a in E_]);zy_=lambda a:np.interp(-a,[-b for b,_ in C['z']],[c for _,c in C['z']]);H_=256;x0,x1,y0_,y1_=min(el_)-1,max(er)+1,E_[0][0],E_[-1][0];VV=[];UU=[];WW=[]
+        for a,l_,r_ in zip(ys,el_,er):
+            R_=(r_-l_)/2*CM;cx=((r_+l_)/2-C['ort'])*CM*.5;z_=float(zy_(a));k=float(np.clip((92-z_)/42,0,1))*.72
+            for i_ in range(n):
+                f_=2*np.pi*i_/n;c_,s_=np.cos(f_),np.sin(f_);kiv=1+.018*np.sin(f_*9)*k*1.4;VV.append(((cx+c_*R_*kiv)*OL,(-2.2+s_*R_*.74*kiv-.8*k)*OL,z_*OL));sl_=.5+.5*np.sin(np.clip(c_*1.35,-1,1)*np.pi/2);WW.append((1-k,k*sl_,k*(1-sl_)));UU.append((np.clip((( (l_+r_)/2+c_*(r_-l_)/2*.965)-x0)/(x1-x0),0,1),(min(a,y1_-1.5)-y0_)/(y1_-y0_),s_))
+        on_=cv2.resize(BG[int(y0_*3):int(y1_*3),int(x0*3):int(x1*3)],(512,512),interpolation=cv2.INTER_CUBIC);fk=cv2.resize(FM[int(y0_):int(y1_),int(x0):int(x1)],(512,512))>.2;i=distance_transform_edt(fk,return_distances=False,return_indices=True);on_=on_[i[0],i[1]];X_,Y_=np.meshgrid(np.linspace(0,x1-x0,512),np.linspace(0,y1_-y0_,512));ar_=karo(I,C['kumas'],X_+300,Y_+500,1.);cv2.imwrite(f+'Yama.png',(np.clip(np.hstack([on_,ar_]),0,1)*255).astype('uint8'))
+        hm=bpy.data.meshes.new('etek');F_=[(j*n+i_,(j+1)*n+i_,(j+1)*n+(i_+1)%n,j*n+(i_+1)%n) for j in range(len(ys)-1) for i_ in range(n)];hm.from_pydata([tuple(float(q) for q in v_) for v_ in VV],[],F_);hu=hm.uv_layers.new(name=me.uv_layers[0].name)
+        for p_ in hm.polygons:
+            geri=np.mean([UU[v_][2] for v_ in p_.vertices])>0
+            for l_ in p_.loop_indices: u_,v_,_=UU[hm.loops[l_].vertex_index];hu.data[l_].uv=((.5 if geri else 0)+.5*(.004+.992*u_),1-v_)
+        hm.materials.append(bpy.data.materials.get('MH_Yama') or bpy.data.materials.new('MH_Yama'));hm.polygons.foreach_set('use_smooth',[True]*len(hm.polygons));ho=bpy.data.objects.new('etek',hm);bpy.context.scene.collection.objects.link(ho)
+        for g_,k_ in(('pelvis',0),('thigh_l',1),('thigh_r',2)):
+            vg=ho.vertex_groups.new(name=g_);[vg.add([i_],float(w_[k_]),'REPLACE') for i_,w_ in enumerate(WW) if w_[k_]>.001]
         bpy.ops.object.select_all(action='DESELECT');ho.select_set(True);ob.select_set(True);bpy.context.view_layer.objects.active=ob;bpy.ops.object.join()
     R=json.load(open(KK+'renk.json'));R['A9_'+no]=C['sac'];json.dump(R,open(KK+'renk.json','w'))
     ob.name='SK_A9_'+no;bpy.context.scene.unit_settings.system='METRIC';bpy.context.scene.unit_settings.scale_length=.01;bpy.ops.object.select_all(action='DESELECT');ob.select_set(True);ao.select_set(True)
