@@ -110,17 +110,29 @@ void AA9BaseSite::EarTest(int32 I, float Wear)
 	AA9SurfaceAstronaut* W = Who.Get();
 	if (!W || I < 0 || I >= A9Base::N || !Rec().Buildings.IsValidIndex(I)) { return; }
 	if (Wear >= 0.f) { Rec().Buildings[I].Wear = Wear; }
-	// Servis panelinin yanından kabuğa doğru: ilk çarpılan yüzeyin önüne durur.
+	// Yapının çevresinde dolaşılır; servis paneline en yakın açık duvarın önüne durulur.
 	const FTransform T = Place(I);
-	const FVector S = Service(I);
-	const FVector Out = T.TransformPosition(S * 1.0 + FVector(0, -120.0, 0)), In = T.TransformPosition(FVector(S.X * 0.2, S.Y - 120.0, 0));
-	const FVector D = (In - Out).GetSafeNormal2D();
+	const FVector Mid = T.GetLocation(), Panel = T.TransformPosition(Service(I));
 	FHitResult H;
-	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9EarTest), false, W);
-	const FVector Up(0, 0, GroundZ(Out) - Out.Z + 165.0);
-	if (GetWorld()->LineTraceSingleByChannel(H, Out + Up + D * -300.0, In + Up, ECC_Visibility, Q))
+	double Best = 1.0e9;
+	for (int32 k = 0; k < 48; ++k)
 	{
-		const FVector P = H.ImpactPoint - D * 42.0;
+		const FVector D = FRotator(0.0, k * 7.5, 0.0).Vector();
+		for (const double High : { 165.0, 120.0 })
+		{
+			FHitResult X;
+			FCollisionQueryParams Q(SCENE_QUERY_STAT(A9EarTest), false, W);
+			const FVector Out = Mid + D * 2600.0, From(Out.X, Out.Y, GroundZ(Mid) + High), To(Mid.X, Mid.Y, GroundZ(Mid) + High);
+			if (!GetWorld()->LineTraceSingleByChannel(X, From, To, ECC_Visibility, Q)) { continue; }
+			const UPrimitiveComponent* C = X.GetComponent();
+			const bool bMine = (Shell.IsValidIndex(I) && Shell[I] == C) || (Fit.IsValidIndex(I) && Fit[I] == C) || (HatchOut.IsValidIndex(I) && HatchOut[I] == C);
+			const double Far = FVector::Dist2D(X.ImpactPoint, Panel);
+			if (bMine && Far < Best) { Best = Far; H = X; }
+		}
+	}
+	if (H.bBlockingHit)
+	{
+		const FVector D = (H.TraceEnd - H.TraceStart).GetSafeNormal2D(), P = H.ImpactPoint - D * 42.0;
 		W->SetActorLocation(FVector(P.X, P.Y, GroundZ(P) + 98.0), false, nullptr, ETeleportType::TeleportPhysics);
 		W->FaceYaw(static_cast<float>(D.Rotation().Yaw));
 		W->FacePitch(0.f);
