@@ -1,0 +1,302 @@
+// A9ExpeditionTrail.cpp : orman yolu. Üssün güney kapısından Ulumay Lagünü'ne 4 km: 3 km çatlak asfalt, 1 km toprak. Bisikletle ya da yürüyerek.
+// Yol bir eğridir; 24 m'lik parçalar ve orman kümeleri yalnız yolcunun çevresinde dizilir, geride kalan öne taşınır (4 GB kart). Model: Tools/a9_oy_orman.py.
+// Eksen: tünel ekseni, metre, sağ elli. Orman, üssün öbür yerleriyle karışmasın diye X > 1000'de durur.
+
+#include "Expedition/A9ExpeditionController.h"
+
+#include "Components/AudioComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Expedition/A9BikeSim.h"
+#include "Kismet/GameplayStatics.h"
+#include "Sound/SoundAttenuation.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogA9Trail, Log, All);
+
+namespace
+{
+	constexpr double TrailTileLen = 24.0, TrailGrid = 4.0, TrailPaved = 3000.0, TrailOpen = 3936.0, TrailShore = 4010.0, TrailWade = 90.0;     // m: parça, eğri adımı, asfaltın sonu, ormanın sonu, su kıyısı, girilen sığlık
+	constexpr int32 TrailNodes = 1080;                              // 4320 m
+	constexpr double TrailRaise = 0.60;                             // ormanın zemini, m
+	constexpr int32 TrailBehind = 3, TrailAhead = 13;                    // parça
+	const FVector2D TrailGate(47.25, -71.4);                    // üssün güney kapısı
+	struct FTrailNode { double X, Y, H; };
+
+	const TArray<FTrailNode>& TrailCurve()
+	{
+		static TArray<FTrailNode> C;
+		if (!C.Num())
+		{
+			C.Reserve(TrailNodes + 1);
+			FTrailNode N{ 2000.0, 0.0, 0.0 };
+			for (int32 i = 0; i <= TrailNodes; ++i)
+			{
+				const double S = i * TrailGrid, Calm = FMath::SmoothStep(20.0, 160.0, S) * (1.0 - FMath::SmoothStep(3820.0, 3940.0, S));
+				N.H = -UE_DOUBLE_HALF_PI + Calm * (0.55 * FMath::Sin(S * 0.0103) + 0.30 * FMath::Sin(S * 0.0270 + 1.1) + 0.22 * FMath::Sin(S * 0.0056 + 2.0));
+				C.Add(N);
+				N.X += TrailGrid * FMath::Cos(N.H); N.Y += TrailGrid * FMath::Sin(N.H);
+			}
+		}
+		return C;
+	}
+	void TrailPoint(double S, FVector2D& P, double& H)
+	{
+		const TArray<FTrailNode>& C = TrailCurve();
+		const double U = FMath::Clamp(S / TrailGrid, 0.0, TrailNodes - 0.001);
+		const int32 I = FMath::FloorToInt32(U);
+		const double F = U - I;
+		P = FVector2D(FMath::Lerp(C[I].X, C[I + 1].X, F), FMath::Lerp(C[I].Y, C[I + 1].Y, F));
+		H = FMath::Lerp(C[I].H, C[I + 1].H, F);
+		if (S < 0.0) { P += FVector2D(FMath::Cos(H), FMath::Sin(H)) * S; }
+	}
+	/** Noktanın yol boyundaki yeri ve ortasından uzaklığı (+ sol). Son bulunan yerden başlar; uzaksa baştan arar. */
+	void TrailFind(double X, double Y, double& S, double& W)
+	{
+		static double Last = 0.0;
+		FVector2D P; double H;
+		const FVector2D Q(X, Y);
+		TrailPoint(Last, P, H);
+		if (FVector2D::DistSquared(P, Q) > 900.0)
+		{
+			double Best = MAX_dbl;
+			for (int32 i = 0; i <= TrailNodes; i += 2) { const FTrailNode& N = TrailCurve()[i]; const double D = FMath::Square(N.X - X) + FMath::Square(N.Y - Y); if (D < Best) { Best = D; Last = i * TrailGrid; } }
+		}
+		for (int32 i = 0; i < 4; ++i)
+		{
+			TrailPoint(Last, P, H);
+			const FVector2D T(FMath::Cos(H), FMath::Sin(H));
+			const double D = FVector2D::DotProduct(Q - P, T);
+			Last = FMath::Clamp(Last + D, -20.0, (TrailNodes - 1) * TrailGrid);
+			if (FMath::Abs(D) < 0.002) { break; }
+		}
+		TrailPoint(Last, P, H);
+		S = Last;
+		W = (Q.Y - P.Y) * FMath::Cos(H) - (Q.X - P.X) * FMath::Sin(H);
+	}
+	double TrailProfile(const double (*T)[2], int32 N, double W)
+	{
+		if (W <= T[0][0]) { return T[0][1]; }
+		for (int32 i = 1; i < N; ++i) { if (W < T[i][0]) { return FMath::Lerp(T[i - 1][1], T[i][1], (W - T[i - 1][0]) / (T[i][0] - T[i - 1][0])); } }
+		return T[N - 1][1];
+	}
+	// Enine kesitler, SM_OY_Asfalt ve SM_OY_Toprak ile aynı sayılar
+	const double TrailTar[][2] = { { 0.0, 0.12 }, { 3.2, 0.07 }, { 4.5, 0.02 }, { 7.5, 0.0 } };
+	const double TrailDirt[][2] = { { 0.0, 0.07 }, { 0.35, 0.07 }, { 0.65, -0.02 }, { 0.95, -0.02 }, { 1.35, 0.05 }, { 3.0, 0.06 }, { 7.5, 0.0 } };
+	FVector TrailUe(const FVector& P) { return FVector(P.X, -P.Y, P.Z) * 100.0; }
+	FTransform TrailPlace(double S, double W, double Up, double Turn = 0.0, double Size = 1.0)
+	{
+		FVector2D P; double H;
+		TrailPoint(S, P, H);
+		return FTransform(FRotator(0.0, -(FMath::RadiansToDegrees(H) + Turn), 0.0), TrailUe(FVector(P.X - W * FMath::Sin(H), P.Y + W * FMath::Cos(H), TrailRaise + Up)), FVector(Size));
+	}
+	const TCHAR* const TrailWood = TEXT("/Game/Aether9/EarthSide/Meshes/SM_OY_");
+	const TCHAR* const TrailSnd = TEXT("/Game/Aether9/Expedition/Audio/SW_OY_");
+}
+
+namespace A9Base
+{
+	bool InTrail(double X, double Y) { return X > 1000.0; }
+	double TrailUp(double X, double Y)
+	{
+		double S, W;
+		TrailFind(X, Y, S, W);
+		const double A = FMath::Abs(W);
+		if (S > TrailOpen) { return TrailRaise - 0.9 * FMath::SmoothStep(TrailOpen, TrailShore + 60.0, S); }      // kumsal suya iner, su kıyıdan sonra da sığdır
+		return TrailRaise + (S < TrailPaved ? TrailProfile(TrailTar, UE_ARRAY_COUNT(TrailTar), A) : TrailProfile(TrailDirt, UE_ARRAY_COUNT(TrailDirt), A));
+	}
+	int TrailKind(double X, double Y)
+	{
+		double S, W;
+		TrailFind(X, Y, S, W);
+		const double A = FMath::Abs(W);
+		if (S > TrailOpen) { return A9Bike::Sand; }
+		if (S < TrailPaved) { return A < 3.35 ? A9Bike::Asphalt : A < 4.5 ? A9Bike::Gravel : A9Bike::Grass; }
+		return A < 0.38 ? A9Bike::Grass : A < 1.25 ? A9Bike::Gravel : A < 1.9 ? A9Bike::Sand : A9Bike::Grass;      // ot şeridi, tekerlek izi, gevşek kenar
+	}
+	bool TrailFree(double X, double Y, double Grow)
+	{
+		double S, W;
+		TrailFind(X, Y, S, W);
+		if (S < 0.6) { return false; }
+		if (S > TrailOpen) { return S < TrailShore + TrailWade && FMath::Abs(W) < 60.0 - Grow; }
+		return FMath::Abs(W) < 6.6 - Grow;                                                             // ötesi sık orman
+	}
+	double TrailAlong(double X, double Y) { double S, W; TrailFind(X, Y, S, W); return S; }
+}
+
+void AA9ExpeditionController::BuildTrail()
+{
+	if (Trail.Num() || !Tunnel) { return; }
+	auto Many = [&](const TCHAR* Name, bool bShadow)
+	{
+		UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this);
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *Asset(FString(TrailWood) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!M) { UE_LOG(LogA9Trail, Error, TEXT("[A9] EKSIK VARLIK: %s%s"), TrailWood, Name); }
+		C->SetMobility(EComponentMobility::Movable);
+		C->SetStaticMesh(M);
+		C->SetupAttachment(Tunnel);
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->SetCastShadow(bShadow);
+		C->bReceivesDecals = false;
+		C->RegisterComponent();
+		Trail.Add(C);
+	};
+	// Sıra LayTrail ile aynıdır: 0 asfalt, 1 toprak, 2-7 kümeler, 8 direk, 9 tel, 10 çit, 11 km taşı
+	for (const TCHAR* N : { TEXT("Asfalt"), TEXT("Toprak"), TEXT("Kume0"), TEXT("Kume1"), TEXT("Kume2"), TEXT("Kume3"), TEXT("Kume4"), TEXT("Kume5"), TEXT("Direk"), TEXT("Tel"), TEXT("Cit"), TEXT("Tas") }) { Many(N, false); }
+	auto One = [&](const TCHAR* N, const FTransform& T) { TrailSigns.Add(AddMesh(FString(TrailWood) + N, Tunnel, T, false)); };
+	One(TEXT("LevhaUs"), TrailPlace(5.0, 4.9, 0.0, 180.0));
+	One(TEXT("Bariyer"), TrailPlace(2.2, 0.0, 0.0));
+	One(TEXT("LevhaGol"), TrailPlace(790.0, -5.0, 0.0));
+	One(TEXT("LevhaSon"), TrailPlace(TrailPaved - 60.0, -5.0, 0.0));
+	One(TEXT("Kutu"), TrailPlace(1496.0, -5.4, 0.0, 180.0));
+	for (const TCHAR* N : { TEXT("GolKum"), TEXT("GolSu"), TEXT("GolKiyi") }) { One(N, TrailPlace(TrailShore, 0.0, 0.0)); }
+	const TCHAR* const Loops[] = { TEXT("Cam"), TEXT("Palm"), TEXT("Bocek"), TEXT("Gol") };
+	for (const TCHAR* N : Loops) { TrailLoop.Add(AddLoop(*(FString(TrailSnd) + N))); }
+	TrailTile = -1000;
+	TrailBird = 3.f;
+	UE_LOG(LogA9Trail, Display, TEXT("[A9] ORMAN kuruldu, %d kalem"), Trail.Num());
+}
+
+void AA9ExpeditionController::ClearTrail()
+{
+	for (UInstancedStaticMeshComponent* C : Trail) { if (C) { C->DestroyComponent(); } }
+	Trail.Reset();
+	for (UStaticMeshComponent* C : TrailSigns) { if (C) { C->DestroyComponent(); } }
+	TrailSigns.Reset();
+	for (UAudioComponent* L : TrailLoop) { if (L) { L->Stop(); L->DestroyComponent(); } }
+	TrailLoop.Reset();
+}
+
+/** Yolcunun parçası değişince pencereyi yeniden dizer: 16 parça, iki yanda birer küme. */
+void AA9ExpeditionController::LayTrail(double S)
+{
+	const int32 Now = FMath::FloorToInt32(S / TrailTileLen);
+	if (Now == TrailTile || Trail.Num() < 12) { return; }
+	TrailTile = Now;
+	TArray<FTransform> At[12];
+	const int32 First = FMath::Max(Now - TrailBehind, -2), Last = FMath::Min(Now + TrailAhead, FMath::FloorToInt32(TrailOpen / TrailTileLen) - 1);
+	for (int32 K = First; K <= Last; ++K)
+	{
+		const double A = K * TrailTileLen;
+		// Parça düzdür: iki ucu eğrinin üstünde durur.
+		FVector2D P0, P1; double H0, H1;
+		TrailPoint(A, P0, H0); TrailPoint(A + TrailTileLen, P1, H1);
+		const double Way = FMath::RadiansToDegrees(FMath::Atan2(P1.Y - P0.Y, P1.X - P0.X));
+		const FTransform L(FRotator(0.0, -Way, 0.0), TrailUe(FVector(P0.X, P0.Y, TrailRaise)));
+		const FTransform R(FRotator(0.0, -(Way + 180.0), 0.0), TrailUe(FVector(P1.X, P1.Y, TrailRaise)));
+		At[A + 1.0 < TrailPaved ? 0 : 1].Add(L);
+		const uint32 Seed = GetTypeHash(K * 7919 + 13);
+		At[2 + Seed % 6].Add(L);
+		At[2 + (Seed / 6 + 1 + Seed % 6) % 6].Add(R);
+		if (A < TrailPaved && (K & 1) == 0)
+		{
+			FVector2D Q0, Q1; double J;
+			TrailPoint(A + 2.0, Q0, J); const FVector2D N0(-FMath::Sin(J), FMath::Cos(J)); Q0 += N0 * 6.9;
+			TrailPoint(A + 50.0, Q1, J); const FVector2D N1(-FMath::Sin(J), FMath::Cos(J)); Q1 += N1 * 6.9;
+			const double Line = FMath::RadiansToDegrees(FMath::Atan2(Q1.Y - Q0.Y, Q1.X - Q0.X));
+			At[8].Add(FTransform(FRotator(0.0, -Line, 0.0), TrailUe(FVector(Q0.X, Q0.Y, TrailRaise))));
+			if (A + 48.0 < TrailPaved) { At[9].Add(FTransform(FRotator(0.0, -Line, 0.0), TrailUe(FVector(Q0.X, Q0.Y, TrailRaise)), FVector((Q1 - Q0).Size() / 48.0, 1.0, 1.0))); }
+		}
+		if ((K >= 0 && K < 20) || (K > 52 && K < 71)) { FTransform F = R; F.AddToTranslation(R.GetRotation().RotateVector(FVector(0.0, -740.0, 0.0))); At[10].Add(F); }
+		if (K > 0 && K % 67 == 0) { At[11].Add(TrailPlace(A, -4.8, 0.0, 180.0)); }                       // 1608 m = 1 mil
+	}
+	for (int32 i = 0; i < 12; ++i)
+	{
+		if (!Trail[i]) { continue; }
+		Trail[i]->ClearInstances();
+		if (At[i].Num()) { Trail[i]->AddInstances(At[i], false); }
+	}
+}
+
+/** Üsten ormana, ormandan üsse. Aradaki kararmada kurulur ve silinir. */
+void AA9ExpeditionController::PassTrail(bool bOut)
+{
+	if (bOut) { BuildTrail(); }
+	FVector2D P; double H;
+	TrailPoint(9.0, P, H);
+	const FVector At = bOut ? FVector(P.X, P.Y, 0.0) : FVector(TrailGate.X, TrailGate.Y + 4.5, 0.0);
+	const double Way = bOut ? H : UE_DOUBLE_HALF_PI;
+	if (bBike)
+	{
+		BikeNow.X = At.X; BikeNow.Y = At.Y; BikeNow.Yaw = Way; BikeNow.Lean = BikeNow.Steer = BikeNow.LeanRate = BikeNow.SteerRate = 0.0; BikeNow.bReady = false;
+		PoseBike(0.f);
+	}
+	else
+	{
+		PutWalker(At);
+		WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - FMath::RadiansToDegrees(Way)));
+		WalkPitch = 0.f;
+		WalkSpeed = FVector::ZeroVector;
+	}
+	if (!bOut) { ClearTrail(); } else { LayTrail(9.0); }
+	UE_LOG(LogA9Trail, Display, TEXT("[A9] ORMAN %s, bisiklet %d"), bOut ? TEXT("giris") : TEXT("cikis"), bBike ? 1 : 0);
+}
+
+void AA9ExpeditionController::TickTrail(float Dt)
+{
+	const FVector Me = bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : InTunnelFrame(WalkAt);
+	if (TrailMove > 0.f)
+	{
+		TrailMove -= Dt;
+		if (TrailMove <= 0.f) { TrailMove = 0.f; PassTrail(bTrailOut); Fade(1.f, 0.f, 1.6f); }
+		return;
+	}
+	if (bDriving || bCrane) { return; }
+	const bool bIn = A9Base::InTrail(Me.X, Me.Y);
+	if (!bIn)
+	{
+		if (Trail.Num()) { ClearTrail(); }
+		if (FMath::Abs(Me.X - TrailGate.X) < 3.4 && Me.Y < TrailGate.Y && Me.Y > TrailGate.Y - 4.0) { bTrailOut = true; TrailMove = 0.75f; Fade(0.f, 1.f, 0.6f); }
+		return;
+	}
+	if (!Trail.Num()) { BuildTrail(); }
+	double S, W;
+	TrailFind(Me.X, Me.Y, S, W);
+	LayTrail(S);
+	if (S < 3.2) { bTrailOut = false; TrailMove = 0.75f; Fade(0.f, 1.f, 0.6f); return; }
+	// Rüzgâr dalga dalga gelir: çam uğuldar, palmiye hışırdar, lagün açıldıkça su duyulur.
+	const float Gust = 0.55f + 0.45f * FMath::PerlinNoise1D(Clock * 0.13f) + 0.20f * FMath::PerlinNoise1D(Clock * 0.41f + 7.f);
+	const float Lake = static_cast<float>(FMath::SmoothStep(TrailOpen - 420.0, TrailShore, S)), Pine = 1.f - 0.8f * Lake;
+	const float V = bBike ? static_cast<float>(BikeNow.V) : 0.f;
+	const float Vol[] = { 0.34f * Gust * Pine, 0.22f * Gust * Gust * (0.4f + 0.6f * FMath::Clamp(0.5f + FMath::PerlinNoise1D(static_cast<float>(S) * 0.013f), 0.f, 1.f)), 0.15f * Pine * (1.f - 0.5f * FMath::Min(V / 6.f, 1.f)), 0.5f * Lake };
+	for (int32 i = 0; i < TrailLoop.Num() && i < 4; ++i) { if (TrailLoop[i]) { TrailLoop[i]->SetVolumeMultiplier(FMath::Max(Vol[i], 0.001f)); } }
+	// Kuşlar: ağaçların içinden, bir yönden. Hızlı geçerken susar, durunca geri başlar.
+	TrailBird -= Dt * (V > 5.5f ? 0.45f : 1.f);
+	if (TrailBird <= 0.f && S < TrailOpen + 40.0)
+	{
+		TrailBird = FMath::FRandRange(2.2f, 8.5f);
+		const double Side = FMath::RandBool() ? 1.0 : -1.0;
+		const FTransform T = TrailPlace(S + FMath::FRandRange(-14.0, 55.0), Side * FMath::FRandRange(9.0, 22.0), FMath::FRandRange(3.0, 11.0));
+		if (!TrailFar)
+		{
+			TrailFar = NewObject<USoundAttenuation>(this);
+			TrailFar->Attenuation.bAttenuate = true;
+			TrailFar->Attenuation.bSpatialize = true;
+			TrailFar->Attenuation.AttenuationShapeExtents = FVector(700.0, 0.0, 0.0);
+			TrailFar->Attenuation.FalloffDistance = 6500.f;
+		}
+		const FString Name = FString::Printf(TEXT("%sKus_%d"), TrailSnd, FMath::RandRange(1, 5));
+		if (USoundBase* B = LoadObject<USoundBase>(nullptr, *Asset(Name), nullptr, LOAD_NoWarn | LOAD_Quiet))
+		{
+			UGameplayStatics::PlaySoundAtLocation(this, B, Tunnel->GetComponentTransform().TransformPosition(T.GetTranslation()), FMath::FRandRange(0.35f, 0.75f), FMath::FRandRange(0.94f, 1.06f), 0.f, TrailFar);
+		}
+	}
+}
+
+FString AA9ExpeditionController::TrailText() const
+{
+	const FVector Me = bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : InTunnelFrame(WalkAt);
+	return FString::Printf(TEXT("ORMAN yol %.1f m, kalem %d, hiz %.2f"), A9Base::TrailAlong(Me.X, Me.Y), Trail.Num(), bBike ? BikeNow.V : 0.0);
+}
+
+/** Sınama: yolun S. metresine koyar (yönü yol boyunca). */
+void AA9ExpeditionController::PutOnTrail(double S, double W)
+{
+	BuildTrail();
+	FVector2D P; double H;
+	TrailPoint(S, P, H);
+	const FVector At(P.X - W * FMath::Sin(H), P.Y + W * FMath::Cos(H), 0.0);
+	if (bBike) { BikeNow.X = At.X; BikeNow.Y = At.Y; BikeNow.Yaw = H; BikeNow.V = 0.0; BikeNow.bReady = false; PoseBike(0.f); }
+	else { PutWalker(At); WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - FMath::RadiansToDegrees(H))); }
+	LayTrail(S);
+}

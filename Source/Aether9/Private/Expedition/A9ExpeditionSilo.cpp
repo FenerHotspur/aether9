@@ -17,6 +17,19 @@ namespace
 	constexpr double TubeX = 24.67, TubeLong = 70.0;                           // rayların başladığı yer ve tünelin boyu
 	const FVector LanderAt(-1.8, 4.0, 1.15), CapsuleAt(-1.8, -5.2, 1.21);
 	constexpr double LanderYaw = 200.0;
+	/** Ana şalter: kapı boğazının sağ duvarında, tünelden çıkarken. Lambalar oyuncuya yakından uzağa yanar. */
+	const FVector SiloSwitchAt(23.3, 3.79, 1.35);
+	constexpr double SiloSwitchReach = 1.7;
+	const float SiloLampOn[] = { 1.0f, 1.9f, 2.75f, 3.6f, 4.6f };
+	const FVector SiloLampAt[] = { FVector(5.4, 5.6, 11.9), FVector(5.4, -5.6, 11.9), FVector(-6.5, 7.2, 11.1), FVector(-6.5, -7.2, 11.1), FVector(-14.5, 0.0, 12.3) };
+	constexpr float SiloCandela = 62000.f, SiloStandBy = 0.07f;
+	/** Cıva buharlı lamba: vurur, titrer, yarım saniyede oturur. */
+	float SiloLampLevel(float Since)
+	{
+		if (Since <= 0.f) { return 0.f; }
+		if (Since > 0.9f) { return 1.f; }
+		return FMath::Clamp(0.35f + 0.65f * Since / 0.9f, 0.f, 1.f) * (FMath::Frac(Since * 7.3f) < 0.32f * (1.f - Since) ? 0.15f : 1.f);
+	}
 	FVector SiloUe(const FVector& P) { return FVector(P.X, -P.Y, P.Z) * 100.0; }
 	struct FRound { double X, Y, R; };
 	/** Yolu kesen yuvarlaklar: araç gövdesi ve ayakları, kapsül, arabalar, variller. */
@@ -55,12 +68,14 @@ void AA9ExpeditionController::BuildSilo()
 	auto Add = [&](const FString& Path, const FVector& At, double Yaw)
 	{
 		UStaticMeshComponent* C = AddMesh(Path, Tunnel, FTransform(FRotator(0.0, -Yaw, 0.0), SiloUe(SiloAt + At)), false);
+		// Kendi malzemelerinin sayıları: 0 ışığın payı, 1-3 lamba camının rengi
+		if (C && Path.Contains(TEXT("SM_SL_"))) { const float V[] = { 1.f, 5.5f, 4.4f, 2.9f }; for (int32 i = 0; i < 4; ++i) { C->SetCustomPrimitiveDataFloat(i, V[i]); } }
 		Silo.Add(C);
 		return C;
 	};
 	const FString Dir = TEXT("/Game/Aether9/EarthSide/Meshes/");
-	Add(Dir + TEXT("SM_SL_Kabuk"), FVector::ZeroVector, 0.0);
-	Add(Dir + TEXT("SM_SL_Demir"), FVector::ZeroVector, 0.0);
+	SiloLit.Add(Add(Dir + TEXT("SM_SL_Kabuk"), FVector::ZeroVector, 0.0));
+	SiloLit.Add(Add(Dir + TEXT("SM_SL_Demir"), FVector::ZeroVector, 0.0));
 	for (int32 i = 0; i < 5; ++i) { Add(Dir + TEXT("SM_SL_Tunel"), FVector(TubeX + 14.0 * i, 0.0, 0.0), 0.0); }
 	Add(Dir + TEXT("SM_SL_Son"), FVector(TubeX + TubeLong, 0.0, 0.0), 0.0);
 	// Depodaki araçlar oyunun gerçek araçlarıdır; onları yalnız kendi kanalındaki iki lamba aydınlatır, dışarının güneşi girmez.
@@ -70,15 +85,19 @@ void AA9ExpeditionController::BuildSilo()
 	for (const TCHAR* L : { TEXT("On"), TEXT("Arka"), TEXT("Sol"), TEXT("Sag") }) { Craft2.Add(Add(FString(TEXT("/Game/_Project/Exterior/LM/SM_A9_LM_Bacak_")) + L, LanderAt, LanderYaw)); }
 	Craft2.Add(Add(TEXT("/Game/Aether9/EarthReturn/Environments/Meshes/SM_ER_Kapsul"), CapsuleAt, 0.0));
 	for (UStaticMeshComponent* C : Craft2) { C->SetLightingChannels(false, false, true); C->SetCastShadow(true); }
-	const FVector Lamp[] = { FVector(-6.5, 7.2, 11.1), FVector(-6.5, -7.2, 11.1), FVector(5.4, 5.6, 11.9), FVector(5.4, -5.6, 11.9), FVector(-14.5, 0.0, 12.3) };
-	for (int32 i = 0; i < UE_ARRAY_COUNT(Lamp); ++i)
+	SiloLit.Add(Add(Dir + TEXT("SM_SL_Salter"), SiloSwitchAt, 0.0));
+	SiloArm = Add(Dir + TEXT("SM_SL_Kol"), SiloSwitchAt + FVector(0.0, -0.20, 0.0), 0.0);
+	SiloLit.Add(SiloArm);
+	UStaticMeshComponent* RedLamp = Add(Dir + TEXT("SM_SL_Pilot"), SiloSwitchAt + FVector(0.0, -0.05, 0.62), 0.0);
+	RedLamp->SetCustomPrimitiveDataFloat(1, 7.f); RedLamp->SetCustomPrimitiveDataFloat(2, 0.55f); RedLamp->SetCustomPrimitiveDataFloat(3, 0.25f); RedLamp->SetCustomPrimitiveDataFloat(0, 1.f);
+	for (int32 i = 0; i < UE_ARRAY_COUNT(SiloLampAt); ++i)
 	{
 		USpotLightComponent* L = NewObject<USpotLightComponent>(this);
 		L->SetMobility(EComponentMobility::Movable);
 		L->SetupAttachment(Tunnel);
-		L->SetRelativeLocationAndRotation(SiloUe(SiloAt + Lamp[i]), FRotator(-90.0, 0.0, 0.0));
+		L->SetRelativeLocationAndRotation(SiloUe(SiloAt + SiloLampAt[i]), FRotator(-90.0, 0.0, 0.0));
 		L->SetIntensityUnits(ELightUnits::Candelas);
-		L->SetIntensity(62000.f);
+		L->SetIntensity(0.f);
 		L->SetLightColor(FLinearColor(1.f, 0.78f, 0.52f));
 		L->SetAttenuationRadius(2200.f);
 		L->SetOuterConeAngle(78.f);
@@ -89,9 +108,38 @@ void AA9ExpeditionController::BuildSilo()
 		L->LightingChannels.bChannel2 = true;
 		L->RegisterComponent();
 		SiloLamp.Add(L);
+		if (UStaticMeshComponent* B = Add(Dir + TEXT("SM_SL_Huzme"), SiloLampAt[i], 0.0)) { B->SetCastShadow(false); SiloBeam.Add(B); }
 	}
+	LightSilo();
 	if (!SiloLoop) { SiloLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Kubbe")); }
 	UE_LOG(LogA9Silo, Display, TEXT("[A9] SILO kuruldu, %d parça"), Silo.Num());
+}
+
+/** Şalterin çekilişinden bu yana geçen süreye göre lambalar, önceden hesaplı ışığın payı, huzmeler ve kol. Kapalıyken yalnız tünelden sızan ışık kalır. */
+void AA9ExpeditionController::LightSilo()
+{
+	float All = 0.f;
+	for (int32 i = 0; i < UE_ARRAY_COUNT(SiloLampAt); ++i)
+	{
+		const float On = SiloPower < 0.f ? 0.f : SiloLampLevel(SiloPower - SiloLampOn[i]);
+		All += On / UE_ARRAY_COUNT(SiloLampAt);
+		if (SiloLamp.IsValidIndex(i) && SiloLamp[i]) { SiloLamp[i]->SetIntensity(SiloCandela * FMath::Max(On, 0.012f)); }
+		if (SiloBeam.IsValidIndex(i) && SiloBeam[i]) { SiloBeam[i]->SetCustomPrimitiveDataFloat(0, On); }
+	}
+	for (int32 i = 0; i < SiloLit.Num(); ++i) { const float Rest = i < 2 ? SiloStandBy : 0.22f; if (SiloLit[i]) { SiloLit[i]->SetCustomPrimitiveDataFloat(0, Rest + (1.f - Rest) * All); } }   // şalteri pilot lambası aydınlatır
+	// Kol 0,30 saniyede iner: yukarıdan (boşta) aşağı (kapalı devre).
+	const float Pull = SiloPower < 0.f ? 0.f : FMath::Square(FMath::Clamp(SiloPower / 0.30f, 0.f, 1.f));
+	if (SiloArm) { SiloArm->SetRelativeRotation(FQuat(FVector::ForwardVector, FMath::DegreesToRadians(-24.0 - 128.0 * Pull))); }
+}
+
+bool AA9ExpeditionController::NearSiloSwitch() const { return Silo.Num() && SiloPower < 0.f && !bBike && bWalk && FVector::Dist2D(InTunnelFrame(WalkAt), SiloAt + SiloSwitchAt) < SiloSwitchReach; }
+
+void AA9ExpeditionController::PullSiloSwitch()
+{
+	if (!Silo.Num() || SiloPower >= 0.f) { return; }
+	SiloPower = 0.f;
+	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Kol"), 0.9f);
+	UE_LOG(LogA9Silo, Display, TEXT("[A9] SILO ana salter cekildi"));
 }
 
 void AA9ExpeditionController::ClearSilo()
@@ -100,6 +148,9 @@ void AA9ExpeditionController::ClearSilo()
 	Silo.Reset();
 	for (USpotLightComponent* L : SiloLamp) { if (L) { L->DestroyComponent(); } }
 	SiloLamp.Reset();
+	SiloLit.Reset();
+	SiloBeam.Reset();
+	SiloArm = nullptr;
 	if (SiloLoop) { SiloLoop->Stop(); SiloLoop->DestroyComponent(); SiloLoop = nullptr; }
 	SiloMove = 0.f;
 }
@@ -128,6 +179,19 @@ void AA9ExpeditionController::PassSilo(bool bDown)
 void AA9ExpeditionController::TickSilo(float Dt)
 {
 	if (SiloLoop) { SiloLoop->SetVolumeMultiplier(0.55f); }
+	if (Silo.Num())
+	{
+		if (SiloPower >= 0.f && SiloPower < 7.f)
+		{
+			const float Was = SiloPower;
+			SiloPower += Dt;
+			for (int32 i = 0; i < UE_ARRAY_COUNT(SiloLampOn); ++i) { if (Was < SiloLampOn[i] && SiloPower >= SiloLampOn[i]) { PlayOne(i % 2 ? TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Lamba_2") : TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Lamba_1"), 0.95f - 0.10f * i, 1.04f - 0.035f * i); } }
+			LightSilo();
+		}
+		// Isınıp soğuyan çelik: ara sıra, uzakta
+		SiloCreak -= Dt;
+		if (SiloCreak <= 0.f) { SiloCreak = FMath::FRandRange(28.f, 70.f); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Gicirti"), FMath::FRandRange(0.25f, 0.5f), FMath::FRandRange(0.8f, 1.15f)); }
+	}
 	const FVector Me = bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : InTunnelFrame(WalkAt);
 	if (SiloMove > 0.f)
 	{

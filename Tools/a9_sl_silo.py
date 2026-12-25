@@ -45,11 +45,12 @@ def tab(ad,L,x,y,w,h,zem_=(196,150,44)):
     I=Image.new('RGB',(w*2,h*2),zem_);d=ImageDraw.Draw(I)
     for s,py,yk in L: d.text((w,py*h*2),s,font=F_(yk*2),fill=(38,36,32),anchor='mm')
     t=np.asarray(I.resize((w,h),Image.LANCZOS))[:,:,::-1].astype('f')*(1+gur(h,w,2,.5)+gur(h,w,12,2.));m=np.clip((cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype('f'),(0,0),4)*9-1.15)*3,0,1)[...,None];koy(ad,t*(1-m)+np.float32((128,133,136))*m,x,y,200)
-tab('t_silo',(('SILO-4',.32,92),('LEVEL 2',.74,66)),0,612,420,230);tab('t_yuk',(('MAX LOAD',.30,74),('150 TONS',.72,74)),424,612,420,230);tab('t_dik',(('CAUTION',.30,70),('SUSPENDED LOADS',.72,46)),848,612,420,230);tab('t_sec',(('SEC-60',.5,60),),1272,612,240,110);tab('t_ust',(('CAPE HALCYON',.5,62),),1516,612,460,100);tab('serit',(),1272,728,600,40)
+tab('t_silo',(('SILO-4',.32,92),('LEVEL 2',.74,66)),0,612,420,230);tab('t_yuk',(('MAX LOAD',.30,74),('150 TONS',.72,74)),424,612,420,230);tab('t_dik',(('CAUTION',.30,70),('SUSPENDED LOADS',.72,46)),848,612,420,230);tab('t_sec',(('SEC-60',.5,60),),1272,612,240,110);tab('t_ust',(('CAPE HALCYON',.5,62),),1516,612,380,100);tab('serit',(),1272,728,600,40)
 t=np.zeros((120,600,3),'f');[cv2.fillPoly(t,[np.int32([(i*60-60,120),(i*60-30,120),(i*60+60,0),(i*60+30,0)])],(36,146,196)) for i in range(12)];t[t.sum(2)==0]=(30,30,30);koy('ikaz',t*(1+gur(120,600,2,.6)),1272,772,190)
 # dev kapının levhası, dolap yüzleri: resimden
 koy('dolap',ac(S,[(1088,523),(1164,528),(1164,586),(1088,580)],300,240),0,850,120);koy('dolap2',ac(S,[(88,606),(122,606),(124,662),(90,662)],180,300),304,850,120);koy('takim',ac(S,[(1530,684),(1572,690),(1572,752),(1530,742)],220,300),488,850,90);koy('kutu',ac(S,[(312,694),(376,686),(376,722),(314,746)],300,220),712,850,110)
 koy('isik',np.full((60,60,3),255,'f'),1900,612,20);koy('ahsap',rnk((118,92,60),200,300,.08,2),1016,900,210)
+tab('t_ana',(('MAIN LIGHTS',.30,60),('PULL',.72,72)),1240,1500,420,230,(178,176,166))
 cv2.imwrite(K+'T_SL_Esya.png',A)
 # ------------------------------------------------ model araçları
 MT=['SL_Esya'];kod=s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("m='DV_Esya'","m=None").replace("U.append(uv);M.append(m)","U.append(uv);M.append(m or MT[0])");exec(kod)
@@ -108,7 +109,33 @@ q([(XK,-KG,KY),(XK,KG,KY),(XB,KG,KY),(XB,-KG,KY)][::-1],T8((0,0),(7.6,0),(7.6,3)
 kem=[(-TR,0),(-TR,TH)]+[(-TR*math.cos(a),TH+TR*math.sin(a)) for a in np.linspace(0,math.pi,17)[1:-1]]+[(TR,TH),(TR,0)]
 dis=[(-KG,0),(-KG,TH)]+[(max(-KG,min(KG,-9*math.cos(a))),min(KY,TH+9*math.sin(a))) for a in np.linspace(0,math.pi,17)[1:-1]]+[(KG,TH),(KG,0)]
 for (a,b),(c,d) in zip(zip(kem,kem[1:]),zip(dis,dis[1:])): v=[(XB,a[0],a[1]),(XB,b[0],b[1]),(XB,d[0],d[1]),(XB,c[0],c[1])];q(v,T8(*[(p[1],-p[2]) for p in v]))
-bit('SM_SL_Kabuk')
+def ice(p):                                                               # nokta silonun içindeki boşlukta mı?
+    x,y,z=p;r=math.hypot(x,y)
+    if PX0<x<PX1 and abs(y)<PY and CZ<z<=.001: return True
+    if z<0: return False
+    if XK-.5<x<XB and abs(y)<KG and z<KY: return True
+    for f,w,h in OG:
+        d=x*math.cos(f)+y*math.sin(f);t=-x*math.sin(f)+y*math.cos(f);ri=math.sqrt(RS*RS-w*w)
+        if ri-.5<d<ri+5 and abs(t)<w and z<h: return True
+    if r>=RS: return False
+    if z<ZD: return True
+    if z<ZD+.8: return r<RS-.55*min(1,(z-ZD)/.15)
+    if r<kp[-1][0]: return z<kp[-1][1]
+    for (r0,z0),(r1,z1) in zip(kp,kp[1:]):
+        if r1<=r<=r0: return z<z0+(z1-z0)*(r0-r)/(r0-r1)
+    return z<kp[0][1]
+def cevir(ice):                                                           # beton ve zemin yüzleri oyuncunun durduğu boşluğa bakar (tek yüzlü malzeme)
+    n=0
+    for i,f in enumerate(F):
+        if M[i] not in('SL_Beton','SL_Zemin'): continue
+        P=np.array([V[k] for k in f],float);c=P.mean(0);m=np.zeros(3)
+        for a,b in zip(P,np.roll(P,-1,0)): m+=np.cross(a-c,b-c)
+        L=np.linalg.norm(m)
+        if L<1e-9: continue
+        m*=.04/L
+        if not ice(c+m) and ice(c-m): F[i]=tuple(f)[::-1];U[i]=list(U[i])[::-1];n+=1
+    print('çevrilen yüz',n)
+cevir(ice);bit('SM_SL_Kabuk')
 # ------------------------------------------------ TÜNEL parçası: 14 m, uç uca dizilir (x 0..14)
 TL=14.;MT[0]='SL_Beton';kl=np.cumsum([0]+[math.hypot(a[0]-b[0],a[1]-b[1]) for a,b in zip(kem,kem[1:])])
 for i,(a,b) in enumerate(zip(kem,kem[1:])):
@@ -126,7 +153,12 @@ for y,z,r in((-2.94,2.55,.055),(-2.94,2.72,.04),(-2.94,2.86,.03),(2.95,2.62,.07)
 def kafes(c,ek,ad=True):                                                  # duvar lambası: ampul, kafes, gövde
     c=np.array(c,float);d=np.array(ek,float);ku(c-d*.02,(.16 if d[0]==0 else .06,.06 if d[0]==0 else .16,.16),'gri2');bo(c,c+d*.05,.075,'gri2',10);tup([c+d*.05,c+d*.15,c+d*.20],[.050,.055,.02],'isik',8);[tup([c+d*.05+np.array(o),c+d*.17+np.array(o)*.9,c+d*.235],.005,'pas',4) for o in((0,0,.075),(0,0,-.075),(.075*(d[0]==0),.075*(d[0]!=0),0),(-.075*(d[0]==0),-.075*(d[0]!=0),0))]
 kafes((3.5+3.5,-3.04,3.55),(0,1,0));kafes((0+.01,3.04,3.55),(0,-1,0))
-bit('SM_SL_Tunel')
+def icet(p):
+    x,y,z=p
+    if z<-.012: return False
+    k=TR if min(abs(x-3.5),abs(x-10.5))>.25 else TR*(1-.16/3.4);u=3. if k==TR else TH
+    return abs(y)<k if z<TH else math.hypot(y,z-TH)<(TR if k==TR else TR-.155)*math.cos(math.pi/32)
+cevir(icet);bit('SM_SL_Tunel')
 # ------------------------------------------------ DEMİR: balkonlar, merdivenler, kapı kanatları, asansör tablası, lambalar, eşya
 def kork(P,ad='gri',b=1.05,ara=1.8):                                     # korkuluk: iki yatay boru, etek sacı, direkler
     P=[np.array(p,float) for p in P];u=np.array((0,0,1.))
@@ -230,7 +262,7 @@ for a,b in zip(kc,kc[1:]):
     for i in range(3): f=lambda p,k:(0,p[0]+(mz[0]-p[0])*k/3,p[1]+(mz[1]-p[1])*k/3);v=[f(a,i),f(b,i),f(b,i+1),f(a,i+1)];q(v[::-1],T8(*[(p[1],-p[2]) for p in v[::-1]]))
 q([(0,-TR,0),(0,TR,0),(0,0,2.6)][::-1],T8((-3,0),(3,0),(0,-2.6))[::-1]);MT[0]='SL_Esya'
 for s in(1,-1): ku((-.10,s*.98,1.8),(.16,1.92,3.6),'mavi');[ku((-.20,s*.98,z),(.10,1.86,.12),'gri') for z in(.10,.95,1.8,2.65,3.5)];[ku((-.20,s*y,1.8),(.10,.12,3.5),'gri') for y in(.08,.98,1.88)];bo((-.34,s*.26,1.0),(-.34,s*.26,1.5),.022,'krom',7);ku((-.05,s*2.10,1.8),(.08,.22,3.6),'ikaz')
-kafes((-.02,0,4.35),(-1,0,0));bit('SM_SL_Son')
+kafes((-.02,0,4.35),(-1,0,0));cevir(lambda p:p[0]<0);bit('SM_SL_Son')
 # ------------------------------------------------ GİRİŞ: yamaçtaki beton ağız; yüzü -X'e bakar, zemin z=0 (dışarıda, gün ışığında)
 MT[0]='SL_Beton';OY,OZ,DER=1.75,3.5,2.2
 def yuz(P,n_=None): d=[(p[1],-p[2]) for p in P];q(P,T8(*d))
@@ -249,3 +281,33 @@ for s in(1,-1): ku((-.02,s*(OY+.14),OZ/2),(.05,.26,OZ),'ikaz')
 q([(-.02,1.5,3.62),(-.02,-1.5,3.62),(-.02,-1.5,4.62),(-.02,1.5,4.62)],[bol('t_silo',*v) for v in UV4]);tup([(-.05,2.6,4.2),(-.35,2.6,4.2),(-.42,2.6,4.05)],.03,'gri2',7);bo((-.42,2.6,3.86),(-.42,2.6,4.05),.07,'isik',10)
 kork([(.1,-7.4,4.9),(.1,7.4,4.9)]);bo((-.6,-3.2,0),(-.6,-3.2,1.0),.09,'sari',10);bo((-.6,3.2,0),(-.6,3.2,1.0),.09,'sari',10)
 bit('SM_SL_Giris')
+
+# ------------------------------------------------ ANA ŞALTER ve lamba huzmesi: köşe rengiyle doğrudan isikli/ klasörüne
+def bitr(ad,renk):
+    global K
+    k0=K;K=K+'isikli/';bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new(ad);me.from_pydata([tuple(100*float(c) for c in p) for p in V],[],F);ml=sorted(set(M));[me.materials.append(bpy.data.materials.new(x)) for x in ml];me.polygons.foreach_set('material_index',[ml.index(x) for x in M]);l=me.uv_layers.new(name='UV0');l.data.foreach_set('uv',np.float32([c for k in U for (a,b) in k for c in(a,1-b)]))
+    c=me.color_attributes.new('Isik','BYTE_COLOR','CORNER');C=[]
+    for q_ in me.polygons: b=renk*(.80+.30*max(q_.normal.z,0)-.25*max(-q_.normal.z,0));C+=[b,b*.93,b*.84,1.]*len(q_.vertices)
+    c.data.foreach_set('color_srgb',np.float32(C));o=bpy.data.objects.new(ad,me);bpy.context.scene.collection.objects.link(o);o.select_set(True);bpy.context.view_layer.objects.active=o
+    bpy.ops.export_scene.fbx(filepath=K+ad+'.fbx',use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP',colors_type='SRGB');print(ad,len(F),ml);K=k0;V.clear();F.clear();U.clear();M.clear()
+# Salter: sırtı y=0'da duvara dayalı, yüzü -Y'ye bakar; kolun mili (0,-.20,0)
+MT[0]='SL_Esya';ku((0,-.02,0),(.74,.04,1.10),'gri2');ku((0,-.10,-.02),(.50,.16,.80),'gri')
+for z in(-.40,.36): ku((0,-.185,z),(.52,.012,.05),'ikaz')
+for x in(-.31,.31):
+    for z in(-.48,.48): bo((x,-.04,z),(x,-.055,z),.018,'krom',6)
+for x in(-.075,.075): ku((x,-.215,0),(.022,.09,.16),'siyah')
+bo((-.10,-.20,0),(.10,-.20,0),.022,'krom',10)
+for z in(-.27,.25):                                                      # bakır çeneler
+    for x in(-.03,.03): ku((x,-.215,z),(.014,.07,.09),'pas')
+tup([(.14,-.05,.40),(.14,-.05,.95),(.14,-.05,4.2)],.030,'gri2',8);[ku((.14,-.03,z),(.13,.05,.05),'pas') for z in(.75,1.9,3.0)]
+q([(-.42,-.03,1.02),(.02,-.03,1.02),(.02,-.03,.72),(-.42,-.03,.72)][::-1],[bol('t_ana',*v) for v in((0,1),(1,1),(1,0),(0,0))])
+bitr('SM_SL_Salter',.36)
+for x in(-.045,.045): ku((x,-.01,.15),(.016,.035,.34),'krom')
+ku((0,-.01,.31),(.12,.045,.05),'siyah');bo((-.10,-.02,.36),(.10,-.02,.36),.026,'kirmizi',12);ku((0,-.015,.335),(.03,.03,.06),'siyah')
+bitr('SM_SL_Kol',.42)
+bo((0,0,0),(0,-.05,0),.036,'gri2',12);tup([(0,-.05,0),(0,-.075,0),(0,-.09,0)],[.028,.026,.008],'isik',12);bitr('SM_SL_Pilot',.5)
+MT[0]='SL_Huzme';n=40                                                      # birim huzme: tepe z=0'da, aşağı 10,6 m
+for i in range(n):
+    a,b=2*math.pi*i/n,2*math.pi*(i+1)/n
+    for j in range(6): z0,z1=j/6,(j+1)/6;R_=lambda z:.42+4.3*z;q([(R_(z0)*math.cos(a),R_(z0)*math.sin(a),-10.6*z0),(R_(z0)*math.cos(b),R_(z0)*math.sin(b),-10.6*z0),(R_(z1)*math.cos(b),R_(z1)*math.sin(b),-10.6*z1),(R_(z1)*math.cos(a),R_(z1)*math.sin(a),-10.6*z1)],[(i/n,z0),((i+1)/n,z0),((i+1)/n,z1),(i/n,z1)])
+bitr('SM_SL_Huzme',.5)
