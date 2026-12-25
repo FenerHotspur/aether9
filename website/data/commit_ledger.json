@@ -5906,6 +5906,75 @@
       "summary": "Realism register, milestones, status.",
       "update": "a-rock-that-hides-beside-the-sun",
       "reviewed": true
+    },
+    "d3f0db9": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "b65eb8c": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "371c753": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "bb86e7a": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "COCKPIT",
+      "areas": [
+        "COCKPIT",
+        "GRAPHICS",
+        "PERFORMANCE"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "587ccca": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "CONTROLS",
+      "areas": [
+        "CONTROLS",
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
     }
   }
 }

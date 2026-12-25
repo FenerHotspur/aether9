@@ -94,6 +94,21 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 		L->RegisterComponent();
 		WalkLights.Add(L);
 	}
+	{
+		// Alarm kutusunun kendi başlığı: levhayı ve kolu her havada, her saatte okutur.
+		UPointLightComponent* L = NewObject<UPointLightComponent>(this);
+		L->SetMobility(EComponentMobility::Movable);
+		L->SetupAttachment(Site.Get());
+		L->SetRelativeLocation(Out(AlarmPost + FVector(0.0, 0.30, 1.60)) * 100.0);
+		L->SetIntensityUnits(ELightUnits::Candelas);
+		L->SetIntensity(700.f);
+		L->SetLightColor(FLinearColor(1.f, 0.78f, 0.50f));
+		L->SetAttenuationRadius(130.f);
+		L->SetSourceRadius(4.f);
+		L->SetCastShadows(false);
+		L->RegisterComponent();
+		WalkLights.Add(L);
+	}
 	UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA yürüyüşü başladı, hava %s %.2f"), bSnow ? TEXT("kar") : TEXT("yağmur"), Wet);
 }
 

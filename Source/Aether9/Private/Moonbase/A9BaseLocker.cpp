@@ -51,7 +51,7 @@ void AA9BaseSite::TickLocker(float Dt)
 		const FVector Mid(0.0, 0.0, LockFloor + 120.0);
 		FHitResult Hit;
 		FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Garment), true);
-		for (int32 i = 0; i < Pel.Num(); ++i) { Q.AddIgnoredComponent(Pel[i]); }
+		for (int32 i = 0; i < Pel.Num(); ++i) { Q.AddIgnoredComponent(Pel[i].Get()); }
 		double Wall = 455.0;
 		if (GetWorld()->LineTraceSingleByChannel(Hit, Hab.TransformPosition(Mid + G.Vector() * 250.0), Hab.TransformPosition(Mid + G.Vector() * 700.0), ECC_Visibility, Q)) { Wall = 250.0 + Hit.Distance; }
 		IceAt = FTransform(G, G.Vector() * (Wall - 0.5) + FVector(0, 0, LockFloor)) * Hab;

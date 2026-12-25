@@ -23,5 +23,7 @@ sil((0,0,.52),.030,1.04,'EX_Koyu');kutu((0,0,.012),(.20,.20,.024),'EX_Koyu');[si
 kutu((.02,0,1.20),(.13,.24,.34),'EX_Turuncu',.012);kutu((.089,0,1.17),(.010,.150,.220),'EX_Koyu',.003);[sil((.088,y,z),.008,.012,'EX_Alu','X',6) for y in(-.10,.10) for z in(1.05,1.35)]
 kutu((.040,0,1.455),(.018,.30,.115),'EX_Beyaz',.004);yazi('ALARM',.082,(.0495,0,1.455),'EX_Koyu');[sil((.045,y,1.455),.006,.014,'EX_Alu','X',6) for y in(-.135,.135)]
 [kutu((.098,s*.060,1.25),(.030,.016,.040),'EX_Alu',.003) for s in(-1,1)];sil((-.055,.05,.60),.012,1.16,'EX_Alu')
+# küçük başlık: levhayı ve kolu geceleyin okutur (ışığı A9ExpeditionWalk.cpp)
+sil((.0,0,1.605),.009,.20,'EX_Koyu');sil((.125,0,1.700),.009,.262,'EX_Koyu','X');sil((.25,0,1.682),.052,.050,'EX_Koyu',n=28);sil((.25,0,1.6565),.044,.002,'EX_Beyaz',n=28)
 yaz('SM_PS_Alarm');bpy.ops.wm.read_factory_settings(use_empty=True)
 sil((0,0,0),.010,.115,'EX_Alu','Y');[kutu((.006,s*.040,-.070),(.010,.014,.150),'EX_Alu',.003) for s in(-1,1)];sil((.010,0,-.148),.0155,.125,'EX_Turuncu','Y');yaz('SM_PS_AlarmKol')
