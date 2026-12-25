@@ -45,8 +45,7 @@ def _():
     for i_,q_ in enumerate(x.get_editor_property('static_materials')):
         if str(q_.get_editor_property('imported_material_slot_name')).split('.')[0]=='ED_Kule': x.set_material(i_,ta);R['taban']+=1
     eal.save_loaded_asset(x)
-    dunya2('M_ED_KuleKorkuluk',EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/15.,gx/15.,gy/15.).rgb;float3 g2=Y.'+SG+'uk.yx/41.+.3,gx.yx/41.,gy.yx/41.).rgb;const float3 LM=float3(.3,.59,.11);float l=dot(t,LM)*.7+dot(g2,LM)*.3;float uz=length(wp-cam);float yk=1.-smoothstep(150.,900.,uz);
-float3 c=float3(.300,.310,.315)*(1.+(l/.30-1.)*.26*yk);float ak=smoothstep(.45,.85,q.n(float3((lp.x+lp.y)*.09,(lp.x-lp.y)*.09,lp.z*.006)));c=lerp(c,float3(.43,.43,.41),ak*.35*q.b(lp*.02));float ps=smoothstep(.72,.92,q.n(lp*.05+7.))*smoothstep(.4,.7,q.n(lp*.4));c=lerp(c,float3(.17,.075,.032),ps*.8);return c*(.80+.35*q.n(lp*.02));',T['galvanizC'],.45,'.42+.25*q.n(lp*.15)',two=True)
+    dunya2('M_ED_KuleKorkuluk',EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/15.,gx/15.,gy/15.).rgb;float3 g2=Y.'+SG+'uk.yx/41.+.3,gx.yx/41.,gy.yx/41.).rgb;const float3 LM=float3(.3,.59,.11);float l=dot(t,LM)*.7+dot(g2,LM)*.3;float uz=length(wp-cam);float yk=1.-smoothstep(150.,900.,uz);float3 c=float3(.300,.310,.315)*(1.+(l/.30-1.)*.26*yk);float ak=smoothstep(.45,.85,q.n(float3((lp.x+lp.y)*.09,(lp.x-lp.y)*.09,lp.z*.006)));c=lerp(c,float3(.43,.43,.41),ak*.35*q.b(lp*.02));float ps=smoothstep(.72,.92,q.n(lp*.05+7.))*smoothstep(.4,.7,q.n(lp*.4));c=lerp(c,float3(.17,.075,.032),ps*.8);return c*(.80+.35*q.n(lp*.02));',T['galvanizC'],.45,'.42+.25*q.n(lp*.15)',two=True)
     # Yürüyüş parçaları (Tools/a9_ks_mesh.py)
     [yuzey_doku(n,1024) for n in('kapitone','boyali_panel','kokpit_boya','fircali_aluminyum','buzlu_metal')];BM=unreal.BlendMode
     ED_K='/Game/Aether9/EarthSide/';KP=lambda b,k,x='':EK.replace('uv','uk')+'float3 t=Y.'+SG+'uk/%s,gx/%s,gy/%s).rgb;%sreturn %s;'%(b,b,b,x,k)
