@@ -76,7 +76,9 @@ def zemin(ad,mat,gen,boy,prof,dis):                                       # yol 
 zemin('SM_OY_Asfalt','OY_Asfalt',9.,6.,[(-4.5,.02),(-3.2,.07),(0,.12),(3.2,.07),(4.5,.02)],0)
 zemin('SM_OY_Toprak','OY_Toprak',6.,4.,[(-3.,.06),(-1.35,.05),(-.95,-.02),(-.65,-.02),(-.35,.07),(.35,.07),(.65,-.02),(.95,-.02),(1.35,.05),(3.,.06)],0)
 U1=[]
+GOV=[]
 def dik(ad,x,y,z,b,yaw,n=2,eg=0.):
+    if ad in('Cam1','Cam2','Cam') and 8<y<15 and n==2: GOV[-1:]and GOV[-1].append((float(x),float(y)))
     X_,Y_,W1,H1,m=YB[ad];g=m*b*W1/H1;fa=r.random()
     for k in range(n):
         f=yaw+math.pi*k/n;d=(math.cos(f),math.sin(f));b0=len(V);uv=[]
@@ -85,6 +87,7 @@ def dik(ad,x,y,z,b,yaw,n=2,eg=0.):
 # altı küme, her biri 24 m; +Y yanı içindir, sağ yanda döndürülerek kullanılır. y yolun ortasından ölçülür.
 for v_ in range(6):
     r=np.random.default_rng(100+v_)
+    GOV.append([])
     for x in np.arange(.6,24,1.25): dik(r.choice(['Ot1','Ot2','Yulaf2','Yulaf1'],p=[.4,.3,.2,.1]),x+r.uniform(-.4,.4),r.uniform(5.0,7.2),0,r.uniform(.45,.9),r.random()*3)
     for x in np.arange(.8,24,2.1): dik(r.choice(['Pal1','Pal2','Sabal1','Sabal2']),x+r.uniform(-.7,.7),r.uniform(7.4,10.5),0,r.uniform(.8,1.25),r.random()*3)
     for x in np.arange(.5,24,2.4): dik(r.choice(['Uzum','Cali1','Cali2','Cali4']),x+r.uniform(-.8,.8),r.uniform(9.5,14),0,r.uniform(1.1,1.7),r.random()*3)
@@ -94,6 +97,7 @@ for v_ in range(6):
     for x in np.arange(1,24,3.1): dik(r.choice(['Mese','Uzum','Cam2','Palm1'],p=[.5,.2,.2,.1]),x+r.uniform(-1,1),r.uniform(17,23),0,r.uniform(1.0,1.6) if True else 1,r.uniform(-.25,.25),1)
     for x in np.arange(2,24,5.): dik(r.choice(['Cam1','Cam','Mese']),x,r.uniform(24,30),0,r.uniform(1.0,1.3),r.uniform(-.2,.2),1)
     yaz_('SM_OY_Kume%d'%v_,U1);U1.clear()
+open('/home/claude/aether9/Source/Aether9/Private/Expedition/A9TrailTrees.inl','w',encoding='utf-8').write('// Tools/a9_oy_orman.py yazar: her orman kümesinde yola yakın çam gövdeleri (parça ekseni, m).\nconst TArray<FVector2D> TrailTrees[6] = {\n'+''.join('\t{ '+', '.join('{ %.2f, %.2f }'%t for t in g)+' },\n' for g in GOV)+'};\n');GOV.append([])
 # --- direk (10,5 m), teller 48 m aralıkla sarkar; kazıklı dikenli tel çit 24 m
 MT[0]='OY_Esya';bo((0,0,-.3),(0,0,10.2),.15,'direk',12,.115);ku((0,0,9.35),(.10,2.6,.13),'kol')
 for y in(-1.15,-.55,.55,1.15): bo((0,y,9.42),(0,y,9.50),.018,'pas',6);bo((0,y,9.50),(0,y,9.62),.055,'seramik',10,.035)
