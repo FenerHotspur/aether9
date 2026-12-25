@@ -7,6 +7,7 @@
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/DirectionalLightComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/SpotLightComponent.h"
@@ -147,7 +148,7 @@ AA9ShadowRun* AA9ShadowRun::Open(UWorld* World)
 	G->Dash->SetupAttachment(G->Body);
 	G->Dash->SetRelativeLocation(FVector(18.0, -40.0, 128.0));
 	G->Dash->IntensityUnits = ELightUnits::Candelas;
-	G->Dash->SetIntensity(5.f);
+	G->Dash->SetIntensity(1.2f);
 	G->Dash->SetLightColor(FLinearColor(1.f, 0.62f, 0.30f));
 	G->Dash->SetAttenuationRadius(260.f);
 	G->Dash->SetCastShadows(false);
@@ -155,6 +156,7 @@ AA9ShadowRun* AA9ShadowRun::Open(UWorld* World)
 	G->Dash->RegisterComponent();
 	// Haritanın gök ışığı buraya ulaşmaz: krater kendi karanlığındadır.
 	for (TObjectIterator<USkyLightComponent> It; It; ++It) { if (It->GetWorld() == World && It->IsVisible()) { It->SetVisibility(false); G->Skies.Add(*It); } }
+	for (TObjectIterator<UDirectionalLightComponent> It; It; ++It) { if (It->GetWorld() == World && It->IsVisible() && It->LightingChannels.bChannel1) { UE_LOG(LogA9Dark, Display, TEXT("[A9] GOLGE ışık söndü: %s %.0f"), *GetNameSafe(It->GetOwner()), It->Intensity); It->SetVisibility(false); G->Skies.Add(*It); } }
 
 	if (USoundBase* W = LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Expedition/Audio/SW_EX_AracMotor.SW_EX_AracMotor"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { G->Motor = UGameplayStatics::SpawnSound2D(G, W, 0.001f, 1.f, 0.f, nullptr, true, false); }
 
@@ -202,7 +204,7 @@ void AA9ShadowRun::EndPlay(const EEndPlayReason::Type Reason)
 	if (Motor) { Motor->Stop(); Motor->DestroyComponent(); Motor = nullptr; }
 	if (Note) { Note->RemoveFromParent(); Note = nullptr; }
 	if (Eye) { Eye->Destroy(); Eye = nullptr; }
-	for (const TWeakObjectPtr<USkyLightComponent>& S : Skies) { if (S.IsValid()) { S->SetVisibility(true); } }
+	for (const TWeakObjectPtr<ULightComponentBase>& S : Skies) { if (S.IsValid()) { S->SetVisibility(true); } }
 	Skies.Reset();
 	Super::EndPlay(Reason);
 }

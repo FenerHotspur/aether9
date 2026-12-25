@@ -56,7 +56,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Tracks;
 	UPROPERTY(Transient) TObjectPtr<USpotLightComponent> Lamp;
 	UPROPERTY(Transient) TObjectPtr<class UPointLightComponent> Dash;
-	TArray<TWeakObjectPtr<class USkyLightComponent>> Skies;
+	TArray<TWeakObjectPtr<class ULightComponentBase>> Skies;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Motor;
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Note;
