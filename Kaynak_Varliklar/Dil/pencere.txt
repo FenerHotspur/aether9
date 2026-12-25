@@ -1,2 +1,3 @@
 ; Seyir penceresi (25.12.2026)
 E: Lean to the window|E: Læn dig mod vinduet|E: Pencereye yaslan
+Q / R: Next window|Q / R: Næste vindue|Q / R: Yandaki cam

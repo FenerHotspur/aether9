@@ -43,6 +43,7 @@ public:
 	void Refresh();
 	/** Test ve ekran görüntüsü: içerideki bir noktaya koyar. */
 	bool Spot(const FString& Name);
+	void NextPane(int32 By);
 	/** Sınama: başı oynatır (cm, derece). */
 	void GazeTest(bool bOn, const FVector& Head, const FVector2D& Turn) { if (bOn != bGaze) { Gaze(bOn); } LeanTo = Lean = Head; Glance = Turn; }
 	void Look(float InYaw, float InPitch) { ViewYaw = InYaw; ViewPitch = InPitch; bFree = true; }
@@ -73,6 +74,7 @@ private:
 	/** Seyir penceresi (sahibin A9-CAS resmi): kubbede E ile cama yaslanılır, baş birkaç santim oynar. */
 	void Gaze(bool bOn);
 	void TickGaze(float Dt);
+	int32 PaneAt = 0;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Pane;
 	UPROPERTY() TArray<TObjectPtr<class UMaterialInstanceDynamic>> PaneMID;
 	FVector Lean = FVector::ZeroVector, LeanTo = FVector::ZeroVector;

@@ -3930,6 +3930,7 @@ Small faults are cheap, large ones are not	Små fejl er billige, store er ikke
 X: I went through * with a cloth and a spanner. Two loose clamps. Nobody will ever know.	X: Jeg gik * igennem med en klud og en nøgle. To løse klemmer. Det får ingen nogensinde at vide.
 X: I have been reading old numbers all day. One of them was interesting.	X: Jeg har læst gamle tal hele dagen. Ét af dem var interessant.
 E: Lean to the window	E: Læn dig mod vinduet
+Q / R: Next window	Q / R: Næste vindue
 CREW HEALTH	besætningens helbred
 Your badge # mSv	Dit dosimeter # mSv
 DAILY PLAN	dagsplan
