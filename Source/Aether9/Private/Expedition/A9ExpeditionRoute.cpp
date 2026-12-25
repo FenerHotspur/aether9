@@ -12,7 +12,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Route, Log, All);
 namespace
 {
 	/** Tünel ekseninde yol alanı (m). */
-	struct FRoute
+	struct FWalkField
 	{
 		static constexpr double X0 = -59.0, Y0 = -73.0, Step = 0.25;
 		static constexpr int32 W = 926, H = 1065, Never = 65535;
@@ -92,11 +92,11 @@ namespace
 			return true;
 		}
 	};
-	TUniquePtr<FRoute> Route;
-	float RouteAsk = 0.f;
+	TUniquePtr<FWalkField> WalkField;
+	float WalkFieldAsk = 0.f;
 }
 
-void AA9ExpeditionController::ClearRoute() { Route.Reset(); }
+void AA9ExpeditionController::ClearRoute() { WalkField.Reset(); }
 
 void AA9ExpeditionController::TickRoute(float Dt)
 {
@@ -104,45 +104,45 @@ void AA9ExpeditionController::TickRoute(float Dt)
 	FVector2D To = FVector2D::ZeroVector;
 	double Left = 0.0;
 	const TCHAR* What = TEXT("");
-	FVector Step = FVector::ZeroVector;
+	FVector Toward = FVector::ZeroVector;
 	if (LiftSide < -1)
 	{
 		const FVector Me = A9Base::ToBase(WalkAt), Bus = A9Base::VanSpot();
-		if (Me.X < FRoute::X0 || (bDriving && RideNow != 0)) { return; }
+		if (Me.X < FWalkField::X0 || (bDriving && RideNow != 0)) { return; }
 		if (bDriving && Me.X > 128.0) { To = FVector2D(176.0, 0.65); Left = 172.0 - Me.X; }      // rampa yolu: yalnız araca açık
 		else
 		{
-			if (!Route) { Route = MakeUnique<FRoute>(); }
-			if (!Route->bScanned) { Route->Scan(10); return; }
+			if (!WalkField) { WalkField = MakeUnique<FWalkField>(); }
+			if (!WalkField->bScanned) { WalkField->Scan(10); return; }
 			const FVector2D Goal = bDriving ? FVector2D(133.0, 0.65) : FVector2D(Bus.X, Bus.Y);
-			if (Route->Far.Num() == 0 || FVector2D::Distance(Goal, Route->Goal) > 2.0) { Route->Aim(Goal, bDriving ? 2.0 : 3.4); }
-			if (!Route->bFar) { Route->Spread(30000); return; }
-			if (!Route->Lead(FVector2D(Me.X, Me.Y), To, Left)) { return; }
+			if (WalkField->Far.Num() == 0 || FVector2D::Distance(Goal, WalkField->Goal) > 2.0) { WalkField->Aim(Goal, bDriving ? 2.0 : 3.4); }
+			if (!WalkField->bFar) { WalkField->Spread(30000); return; }
+			if (!WalkField->Lead(FVector2D(Me.X, Me.Y), To, Left)) { return; }
 			if (bDriving) { Left += 39.0; } else if (Left < 0.5) { return; }      // yanında: tuş yardımı zaten yazar
 		}
 		What = bDriving ? TEXT("Launch pad") : TEXT("Van");
-		Step = A9Base::FromBase(FVector(To.X, To.Y, 0.0)) - WalkAt;
+		Toward = A9Base::FromBase(FVector(To.X, To.Y, 0.0)) - WalkAt;
 	}
 	else
 	{
 		TArray<FVector> Way;
 		A9Base::PadWay(WalkAt, LiftSide, Way);
 		if (Way.Num() == 0) { return; }
-		Step = Way[0] - WalkAt; Left = Step.Size2D();
+		Toward = Way[0] - WalkAt; Left = Toward.Size2D();
 		for (int32 i = 1; i < Way.Num(); ++i) { Left += FVector::Dist2D(Way[i - 1], Way[i]); }
 		What = LiftSide < 0 ? TEXT("Lift") : TEXT("Spacecraft");
 	}
-	if (Step.Size2D() < 0.15) { return; }
-	const double Turn = FRotator::NormalizeAxis(FVector(Step.X, -Step.Y, 0.0).Rotation().Yaw - Camera->GetComponentRotation().Yaw);
+	if (Toward.Size2D() < 0.15) { return; }
+	const double Turn = FRotator::NormalizeAxis(FVector(Toward.X, -Toward.Y, 0.0).Rotation().Yaw - Camera->GetComponentRotation().Yaw);
 	UA9PadGuide::Point(this, static_cast<float>(Turn), static_cast<float>(Left), What);
-	RouteAsk -= Dt;
-	if (RouteAsk <= 0.f) { RouteAsk = 5.f; UE_LOG(LogA9Route, Verbose, TEXT("[A9] YON %s: %.0f derece, %.0f m"), What, Turn, Left); }
+	WalkFieldAsk -= Dt;
+	if (WalkFieldAsk <= 0.f) { WalkFieldAsk = 5.f; UE_LOG(LogA9Route, Verbose, TEXT("[A9] YON %s: %.0f derece, %.0f m"), What, Turn, Left); }
 }
 
 /** Sınama: başlangıçtan minibüse yol var, ok yönünde yürüyen oraya varır ve her adımı yürünebilir. */
 FString A9Base::RouteGap()
 {
-	FRoute R;
+	FWalkField R;
 	while (!R.bScanned) { R.Scan(400); }
 	const FVector Bus = VanSpot();
 	R.Aim(FVector2D(Bus.X, Bus.Y), 3.4);
