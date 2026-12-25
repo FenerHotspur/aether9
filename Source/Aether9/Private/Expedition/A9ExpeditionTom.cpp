@@ -3,6 +3,7 @@
 #include "Expedition/A9ExpeditionController.h"
 
 #include "Expedition/A9SurfaceAstronaut.h"
+#include "Mission/A9StoryLoopSubsystem.h"
 #include "Player/A9Fall.h"
 #include "Talk/A9TomVoice.h"
 
@@ -25,7 +26,9 @@ void AA9ExpeditionController::TickTom(float Dt)
 		}
 		else if (bSilo) { if (SiloAll > 0.98f) { Say(TEXT("silolamps")); } else if (SiloPower < 0.f) { Say(TEXT("silodark")); } }
 		else if (bSeated) { if (SeatFor > 7.f) { Say(TEXT("lake")); } }
-		else if (Me.X < -8.0 && Me.X > -80.0) { Say(TEXT("tunnel")); }
+		else if (Me.X < -36.0 && Me.X > -51.0) { Say(TEXT("corridor")); }
+		else if (Me.X < -8.0 && Me.X > -34.0) { Say(TEXT("tunnel")); }
+		if (bDriving && FMath::Abs(DriveV) > 3.0) { Say(TEXT("van")); }
 		if (bBike && FMath::Abs(BikeNow.V) > 3.0) { Say(TEXT("bike")); }
 		// Selamlayan kadro: görevli önce davrandıysa.
 		for (const FA9StaffOne& S : Staff) { if (S.Body && S.Hello > 0.f && S.Hello < 0.6f && !bBike) { Say(TEXT("greeted")); break; } }
@@ -36,8 +39,21 @@ void AA9ExpeditionController::TickTom(float Dt)
 		if (TomStill > 45.f && !Staff.ContainsByPredicate([](const FA9StaffOne& S) { return S.Body != nullptr; })) { Say(TEXT("idle")); TomStill = 0.f; }
 	}
 
+	else if (bWalk && LiftSide >= -1 && FMath::Abs(LiftV) > 0.3) { Say(TEXT("padlift")); }
+
 	// Uçuş: her aşamanın kendi sessiz anı.
-	if (Phase == EA9ExPhase::EarthOrbit) { if (PhaseTime > 2.f && PhaseTime < 12.f) { Say(TEXT("cutoff")); } else if (PhaseTime > 50.f) { Say(TEXT("earth")); } }
+	if (Phase == EA9ExPhase::Countdown) { if (PhaseTime > 14.f) { Say(TEXT("seated")); } }
+	else if (Phase == EA9ExPhase::Landing)
+	{
+		if (const UA9StoryLoopSubsystem* Story = GetWorld()->GetSubsystem<UA9StoryLoopSubsystem>())
+		{
+			if (Story->GetPhase() == EA9StoryPhase::Crisis) { Say(TEXT("alarm")); }
+			if (Story->GetVerdict() == EA9LandingVerdict::Soft) { Say(TEXT("landed")); } else if (Story->GetVerdict() == EA9LandingVerdict::Hard) { Say(TEXT("landedhard")); }
+		}
+	}
+	else if (Phase == EA9ExPhase::Docking) { if (PhaseTime > 25.f) { Say(TEXT("docking")); } }
+	else if (Phase == EA9ExPhase::Complete) { if (PhaseTime > 2.f) { Say(TEXT("splash")); } }
+	else if (Phase == EA9ExPhase::EarthOrbit) { if (PhaseTime > 2.f && PhaseTime < 12.f) { Say(TEXT("cutoff")); } else if (PhaseTime > 50.f) { Say(TEXT("earth")); } }
 	else if (Phase == EA9ExPhase::Outbound) { if (PhaseTime > 20.f) { Say(TEXT("cardlost")); } if (PhaseTime > 110.f) { Say(TEXT("openmic")); } if (PhaseTime > 200.f) { Say(TEXT("switches")); } }
 	else if (Phase == EA9ExPhase::LunarOrbit) { if (PhaseTime > 15.f && GetEarthSignal() <= 0.0) { Say(TEXT("farside")); } }
 	else if (Phase == EA9ExPhase::LunarAscent) { if (PhaseTime > 25.f) { Say(TEXT("liftoff")); } }

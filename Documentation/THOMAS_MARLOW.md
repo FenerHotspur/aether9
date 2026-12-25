@@ -31,4 +31,4 @@ Script `Content/Data/Talk/tom.txt` (English, Danish, Turkish). Voices `Tools/a9_
 - English only. Danish and Turkish are subtitles, not localized audio. The translations have not had a professional review.
 
 ## Written but not yet connected to the game
-corridor, packer, wetfloor, suit, card, van, padlift, seated, hold, oprerr, alarm, landed, landedhard, wiped, oldthing, crater, docking, splash, bell, bikefall, freightlift, dropped, threwat.
+bell, bikefall, card, crater, dropped, freightlift, hold, oldthing, oprerr, packer, suit, threwat, wetfloor, wiped.
