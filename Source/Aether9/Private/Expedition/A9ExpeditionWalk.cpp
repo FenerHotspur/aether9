@@ -175,6 +175,12 @@ namespace
 	}
 }
 
+double A9Base::PotholeDepth(double X, double Y)
+{
+	for (const FVector2D& H : Pothole) { const double R = FMath::Square((X - H.X) / 0.55) + FMath::Square((Y - H.Y) / 0.55); if (R < 1.0) { return -0.050 * (1.0 - R * R * R); } }
+	return 0.0;
+}
+
 /**
  * Motor sesi: Tools/a9_motor_ses.c silindirleri tek tek hesaplar (yanma, egzoz borusu, susturucu, emme, blok, supaplar). Dört devirde yük altında ve gaz kesikken
  * birer döngü vardır; hepsi 48 motor çevrimi sürer ve birlikte başlar, bu yüzden aynı çevrim hızında çalınıp devre ve gaza göre birbirine karışır.
@@ -411,6 +417,11 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 bool AA9ExpeditionController::UnderRoof() const { return bWalk && LiftSide > 0 && ToArm(WalkAt).X > 9.45; }
 
 bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 0; }
+bool AA9ExpeditionController::NearBike() const { return bWalk && LiftSide < -1 && !bDriving && !bCrane && AtBike(ToTunnel(WalkAt)); }
+bool AA9ExpeditionController::BikeFits(const FVector& L) const { return L.X > 1.2 && (InYard(L) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
+FVector AA9ExpeditionController::AtTunnel(const FVector& L) const { FVector P = FromTunnel(L); P.Z = Mouth.Z + GroundAt(P); return P; }
+void AA9ExpeditionController::PutWalker(const FVector& L) { WalkAt = AtTunnel(L); }
+bool AA9ExpeditionController::WalkerFits() const { return Allowed(WalkAt, LiftSide) && !HitsCrane(ToTunnel(WalkAt), 0.3); }
 bool AA9ExpeditionController::NearCrane() const { return bWalk && LiftSide < -1 && !bDriving && AtCrane(ToTunnel(WalkAt)); }
 bool AA9ExpeditionController::AtTruck() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 1; }
 
@@ -443,6 +454,7 @@ void AA9ExpeditionController::EnterTunnel()
 		Van = RideMesh[0];
 		CraneSlew = 200.0; CraneLuff = 52.0; CraneRope = 9.0; CraneHeld = -1; CraneDone = 0; bCrane = false; CraneRate = CraneHookV = FVector::ZeroVector; CraneHook = CraneTip();
 		BuildCrane(Tunnel);
+		BuildBike(Tunnel);
 		Grass = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Cim"), Tunnel, FTransform::Identity, false);
 		// Yangın dolabı: sağ duvarda, E ile açılıp kapanır.
 		for (int32 i = 0; i < 2; ++i)
@@ -474,6 +486,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	LiftSide = -1; TunnelOut = -1.f;
 	Camera->PostProcessSettings.AutoExposureBias = 0.f;
 	ClearCrane();
+	ClearBike();
 	if (Tunnel) { Tunnel->DestroyComponent(); Tunnel = nullptr; }
 	for (TObjectPtr<UStaticMeshComponent>& C : Cabinet) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	for (TObjectPtr<UStaticMeshComponent>& C : Room) { if (C) { C->DestroyComponent(); C = nullptr; } }
@@ -636,6 +649,14 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("in")) { LeaveVan(); }
 	else if (Command == TEXT("van")) { VanAt.X = A; VanAt.Y = B; VanYaw = C; RideAt[RideNow] = VanAt; RideYaw[RideNow] = C; DriveV = 0.0; if (Van) { Van->SetRelativeLocationAndRotation(Out(VanAt) * 100.0, FRotator(0.0, -VanYaw, 0.0)); } }
 	else if (Command == TEXT("sur")) { DriveTestGas = A; DriveTestTurn = B; DriveTest = C; }
+	else if (Command == TEXT("bisiklet"))
+	{
+		// 1 bin, 2 in, 3 pedal dönüş (8 sn), 4 x y yön(yalnız iki sayı: 4 x y), 5 yön hız, 6 fren (4 sn)
+		if (A == 1.f) { EnterBike(); } else if (A == 2.f) { LeaveBike(); } else if (A == 3.f) { BikeTestIn = FVector(B, C, 0.0); BikeTest = 8.f; }
+		else if (A == 4.f) { Ride.X = B; Ride.Y = C; Ride.bReady = false; PoseBike(0.f); } else if (A == 5.f) { Ride.Yaw = FMath::DegreesToRadians(static_cast<double>(B)); Ride.V = C; Ride.Lean = Ride.Steer = 0.0; Ride.bReady = false; BikeHits = 0; BikeWorst = 0.f; }
+		else if (A == 6.f) { BikeTestIn = FVector(0.0, 0.0, 1.0); BikeTest = 4.f; }
+		return BikeText();
+	}
 	else if (Command == TEXT("vinc"))
 	{
 		// vinc bin | in | kol <dönüş> <bom> <halat> 6 sn | tak: 1 bin, 2 in, 3 tak ya da bırak, 4 kolları bırak; 10: konum (dönüş, bom)
@@ -716,7 +737,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	auto Held = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->IsInputKeyDown(K)) { return true; } } return false; };
 	auto Axis = [&](const FKey& K) { const float V = bFree ? PC->GetInputAnalogKeyState(K) : 0.f; return FMath::Abs(V) > 0.12f ? V : 0.f; };
 	auto Leave = [&]() { WalkEnd = 0.f; Fade(0.f, 1.f, 0.7f); };
-	const bool bSkip = bDriving || bCrane ? Hit({ EKeys::Enter, EKeys::Gamepad_Special_Right }) : (ProceedPressed() || Hit({ EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_Special_Right }));
+	const bool bSkip = bDriving || bCrane || bBike ? Hit({ EKeys::Enter, EKeys::Gamepad_Special_Right }) : (ProceedPressed() || Hit({ EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_Special_Right }));
 	if (WalkTime > 0.8f && bSkip) { Leave(); return; }
 
 	float MX = 0.f, MY = 0.f;
@@ -738,6 +759,17 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		TickTunnel(Dt);
 		return;
 	}
+	if (bBike)
+	{
+		// Bisiklet: W ya da sağ tetik pedal, S ya da sol tetik fren (dururken geri iter), Shift ya da A asılma, H zil, E iner.
+		WalkYaw = FMath::Clamp(WalkYaw, -125.f, 125.f);
+		const float Push = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis), 0.f, 1.f), Stop = FMath::Clamp((Held({ EKeys::S, EKeys::Down, EKeys::SpaceBar }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftTriggerAxis), 0.f, 1.f);
+		if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_BK_Zil"), 0.7f); }
+		TickBike(Dt, Push, Stop, Side, Held({ EKeys::LeftShift, EKeys::Gamepad_FaceButton_Bottom }));
+		if (Ride.V < 1.2 && BikeSince > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { LeaveBike(); }
+		TickTunnel(Dt);
+		return;
+	}
 	if (bDriving)
 	{
 		WalkYaw = FMath::Clamp(WalkYaw, -160.f, 160.f);
@@ -749,6 +781,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		return;
 	}
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && RideDoor(ToTunnel(WalkAt)) >= 0) { EnterVan(RideDoor(ToTunnel(WalkAt))); return; }
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && AtBike(ToTunnel(WalkAt))) { EnterBike(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && AtCrane(ToTunnel(WalkAt))) { EnterCrane(); return; }
 	// Çömelme: C ya da B basılı tutulur. Düşen birkaç saniyede kalkar. (WalkFall < 0: sınamada çömelik tutar.)
 	WalkFall = WalkFall > 0.f ? FMath::Max(WalkFall - Dt, 0.f) : FMath::Min(WalkFall + Dt, 0.f);

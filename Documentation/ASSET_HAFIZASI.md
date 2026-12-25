@@ -55,3 +55,7 @@ Gerçek kayıt adayı: freesound.org craigsmith 487161 (CC0, eski büyük kamyon
 | 02 paslı çelik, yanık ızgara | AÇIK: bakım hangarı ve rampa ızgarası |
 | 03 hurdalık | `Tools/a9_dv_hurda.py`: şantiyenin ve lojmanın arkasında; levhalardaki kurum adı Cape Halcyon oldu |
 | 04 zemin ve duvar kiri | Hurdalığın döşemesi; duvardaki pas akıntısı ve yosun AÇIK |
+
+## 17. aether9_nasa_bicycle_fpp_pack (4 resim, 2026-12-25 15:32, sahibin isteği: "bu görevi başa al")
+Bisiklet: `Tools/a9_dv_bisiklet.py` (model), `A9BikeSim.h` (fizik), `A9ExpeditionBike.cpp` (oyun), `Tools/a9_bisiklet_ses.py` (sesler), `Tools/a9_bisiklet_test.cpp` (sınama). Kadroda kurum adı yerine CAPE HALCYON yazar; seleye marka konmadı.
+Hazır Fab sistemleri incelendi, kullanılmadı: çoğu üçüncü şahıs animasyonu üzerine kurulu, biz birinci şahıs his ve kendi yol yüzeyimizi istiyoruz.

@@ -4947,6 +4947,8 @@ WALK TO THE HATCH	kapağa yürü
 ENTER: SKIP TO THE COCKPIT	ENTER: kokpite geç
 LIGHTNING   MAIN BUS B OFF	yıldırım   B ana barası kapalı
 THE ROCKET FLIES ITSELF	roket kendi kendine uçuyor
+E: RIDE THE BICYCLE	E: bisiklete bin
+SHIFT: PEDAL HARD     H: BELL     E: GET OFF	SHIFT: asıl     H: zil     E: in
 TRAVEL	yolculuk
 MARS ORBIT	Mars yörüngesi
 MARS SITE	Mars sahası
