@@ -14,6 +14,7 @@
 #include "UI/A9Subtitle.h"
 #include "UI/A9Tablet.h"
 #include "UI/A9Type.h"
+#include "Widgets/SWidget.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Guide, Log, All);
 
@@ -159,7 +160,7 @@ void UA9PadGuide::Tick(float)
 		Panel = CreateWidget<UA9PadGuideWidget>(PC, UA9PadGuideWidget::StaticClass());
 		if (Panel) { Panel->SetVisibility(ESlateVisibility::HitTestInvisible); Panel->AddToViewport(13); }
 	}
-	if (Panel && Show > 0.f) { Panel->Invalidate(EInvalidateWidgetReason::Paint); }
+	if (Panel && Show > 0.f) { if (const TSharedPtr<SWidget> Drawn = Panel->GetCachedWidget()) { Drawn->Invalidate(EInvalidateWidgetReason::Paint); } }
 }
 
 int32 UA9PadGuideWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Cull, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const

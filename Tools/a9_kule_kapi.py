@@ -28,6 +28,10 @@ def isle(gir,cik,at):
             Q=np.array([(w.co+A)[:] for q in F for w in q.verts]);en=Q.max(0)-Q.min(0)
             if len(F)>60 or max(en)>6 or Q[:,2].min()<UST-.2: continue                       # yalnız kısa çaprazlar; taşıyıcılara dokunulmaz
             if any(ici(np.array(q.verts[i].co+A)*(1-t)+np.array(q.verts[(i+1)%len(q.verts)].co+A)*t) for q in F for i in range(len(q.verts)) for t in np.linspace(0,1,12)): sil|=set(F);n1+=1
+    if 'KolDis' in cik:                                                                        # köprünün düz zemini gerçek ızgarayı örtüyordu: kaldırılır, ızgaradan aşağısı görünür
+        for q in bm.faces:
+            c=q.calc_center_median()+A;e=np.array((c.x,c.y))-P0;s,a=e@U,e@N
+            if abs(q.normal.z)>.9 and -1.2<s<9.5 and abs(a)<1.1 and UST-.45<c.z<UST+.1: sil.add(q);n1+=1
     # levha korkuluklar: aynı düzlemdeki komşu yüzler birlikte
     LV=[q for q in bm.faces if q.material_index==kk and q not in sil and abs(q.normal.z)<.05];gr={}
     for q in LV: gr.setdefault((f(q.verts[0].index),round(abs(q.normal.x),2),round(q.normal.x*q.normal.y,2),round(abs(q.normal.dot(q.verts[0].co)),1)),[]).append(q)
