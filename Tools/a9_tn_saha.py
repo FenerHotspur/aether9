@@ -124,7 +124,7 @@ def kure(cx,cy,rx=5.2,rz=3.7,zc=6.1):
     for z in np.arange(2.8,zt+.9,1.1): tor([tuple(B+r*.25+(0,0,z))]+[tuple(B+e*(.38+.38*math.sin(t))*1+r*(.38*math.cos(t))+(0,0,z)) for t in np.linspace(0,math.pi,8)]+[tuple(B-r*.25+(0,0,z))],.014,k=4)
     bo(B+(0,0,zt-.3),np.array((cx,cy,zt-.3))+e*2.2,.06);ku(tuple((B+np.array((cx,cy,0))+e*2.2)/2+(0,0,zt-.25)),(2.6,1.0,.05),'celik',R3=np.array([[e[0],r[0],0],[e[1],r[1],0],[0,0,1.]]))
     for o in(-1.2,0,1.2): tor([(cx+o,cy,zc-rz+.3),(cx+o,cy,1.0),(cx+o,cy-6.6,1.0),(cx+o,cy-6.6,.0)],.13,'dam',10);cember((cx+o,cy-3.2,1.55),.24,.022,14,ad='kirmizi');bo((cx+o,cy-3.2,1.1),(cx+o,cy-3.2,1.55),.03);ku((cx+o,cy-3.2,1.05),(.36,.36,.36),'celik')
-kure(84,34)
+kure(150,-32)
 bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new('SM_TN_Saha');me.from_pydata([tuple(100*c for c in p) for p in V],[],F);ml=sorted(set(M));[me.materials.append(bpy.data.materials.new(x)) for x in ml];me.polygons.foreach_set('material_index',[ml.index(x) for x in M]);l=me.uv_layers.new(name='UV0');l.data.foreach_set('uv',np.float32([c for k in U for (a,b) in k for c in(a,1-b)]))
 b=bmesh.new();b.from_mesh(me);bmesh.ops.remove_doubles(b,verts=b.verts,dist=.05);[x.__setattr__('smooth',True) for x in b.faces];[e.__setattr__('smooth',e.calc_face_angle(0)<.95) for e in b.edges];b.to_mesh(me);b.free()
 o=bpy.data.objects.new('SM_TN_Saha',me);bpy.context.scene.collection.objects.link(o);o.select_set(True);bpy.context.view_layer.objects.active=o

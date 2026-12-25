@@ -431,8 +431,54 @@ void AA9ExpeditionController::BuildSite()
 	// Tünel ağzının çevresinde elle dikilenler (tünel ekseni, metre): x çıkış yönü, y sol.
 	struct FSpot { const TCHAR* Name; double X, Y; float Size; };
 	static const FSpot Spots[] = {
-		{ TEXT("Palm1"), 27.5, 14.5, 0.95f }, { TEXT("Palm2"), 31.0, 18.5, 1.0f }, { TEXT("Palm3"), 22.0, 13.5, 0.9f }, { TEXT("Cam2"), 47.0, -31.0, 1.0f }, { TEXT("Cam1"), 56.0, -38.0, 1.0f }, { TEXT("Cam4"), 29.0, -18.5, 1.0f }, { TEXT("Palm4"), 8.0, -8.5, 0.9f },
-		{ TEXT("Cicek2"), 8.2, 5.6, 0.9f }, { TEXT("Cicek1"), 11.6, 7.0, 0.9f }, { TEXT("Cicek2"), 9.6, -6.6, 0.8f }, { TEXT("Cicek1"), 24.0, -7.4, 1.0f }, { TEXT("Cicek1"), 13.6, 9.4, 1.0f }, { TEXT("Cali1"), 26.5, 13.0, 1.0f }, { TEXT("Cali3"), 27.6, -13.0, 1.0f }, { TEXT("Cali2"), 4.2, 9.2, 0.9f }, { TEXT("Cali4"), 31.0, -17.0, 1.0f }, { TEXT("Cali5"), 15.5, 11.6, 0.9f }, { TEXT("Cali2"), 17.0, -8.6, 0.9f }, { TEXT("Cali4"), 38.5, 14.0, 1.0f }, { TEXT("Ot1"), 12.4, 5.9, 0.9f }, { TEXT("Ot2"), 18.0, -7.0, 0.9f }, { TEXT("Ot2"), 6.6, 6.0, 0.9f }, { TEXT("Ot1"), 28.0, 5.6, 1.0f }, { TEXT("Ot2"), 30.0, -5.8, 1.0f },
+		{ TEXT("Palm1"), 27.5, 14.5, 0.95f }, { TEXT("Palm2"), 31.0, 18.5, 1.0f }, { TEXT("Palm3"), 22.0, 13.5, 0.9f }, { TEXT("Cam2"), 40.0, -34.0, 1.0f }, { TEXT("Cam1"), 53.6, -38.0, 1.0f }, { TEXT("Cam4"), 29.0, -18.5, 1.0f }, { TEXT("Palm4"), 8.0, -8.5, 0.9f },
+		{ TEXT("Palm1"), 58, 87.4, 0.80f },
+		{ TEXT("Palm2"), 64, 87.4, 0.85f },
+		{ TEXT("Palm3"), 70, 87.4, 0.80f },
+		{ TEXT("Palm2"), 54.5, 14, 0.95f },
+		{ TEXT("Palm1"), 54.6, 38, 0.95f },
+		{ TEXT("Palm3"), 41.0, 74.5, 0.90f },
+		{ TEXT("Palm1"), 41.2, 96.2, 0.90f },
+		{ TEXT("Palm2"), 41.0, 116.4, 0.95f },
+		{ TEXT("Palm3"), 41.2, 136.3, 0.90f },
+		{ TEXT("Palm1"), 53.6, 126, 0.95f },
+		{ TEXT("Palm2"), 53.4, 164, 1.00f },
+		{ TEXT("Palm3"), 41.6, 166, 0.95f },
+		{ TEXT("Cali1"), 33.5, 73.6, 0.80f },
+		{ TEXT("Cali3"), 38.2, 77.0, 0.60f },
+		{ TEXT("Cali2"), 38.0, 86.5, 0.55f },
+		{ TEXT("Cicek1"), 38.4, 80.2, 0.70f },
+		{ TEXT("Cicek2"), 38.2, 99.2, 0.70f },
+		{ TEXT("Cali3"), 38.1, 106.4, 0.55f },
+		{ TEXT("Cicek1"), 38.3, 120.6, 0.70f },
+		{ TEXT("Cali2"), 38.2, 127.0, 0.55f },
+		{ TEXT("Cali1"), 38.0, 139.4, 0.55f },
+		{ TEXT("Cicek2"), 38.4, 146.0, 0.70f },
+		{ TEXT("Sabal1"), 54.5, 24, 0.90f },
+		{ TEXT("Sabal2"), 55.5, 34, 0.90f },
+		{ TEXT("Cicek2"), 57.5, 30.5, 0.80f },
+		{ TEXT("Cali3"), 87.5, 85.4, 0.50f },
+		{ TEXT("Cali2"), 72.0, 86.4, 0.50f },
+		{ TEXT("Cali1"), 98.5, 50, 0.90f },
+		{ TEXT("Cali4"), 98.6, 62, 0.90f },
+		{ TEXT("Cali2"), 98.4, 75, 0.90f },
+		{ TEXT("Cam3"), 100.5, 40, 0.90f },
+		{ TEXT("Cam2"), 101, 94, 0.95f },
+		{ TEXT("Yulaf1"), 56, 7.4, 0.70f },
+		{ TEXT("Yulaf3"), 66, 8.0, 0.70f },
+		{ TEXT("Yulaf2"), 79, 7.6, 0.70f },
+		{ TEXT("Ot2"), 92, 8.2, 0.90f },
+		{ TEXT("Ot1"), 105, 7.8, 0.90f },
+		{ TEXT("Yulaf4"), 114, 8.0, 0.80f },
+		{ TEXT("Ot2"), 59, -33.6, 0.90f },
+		{ TEXT("Yulaf2"), 79, -33.8, 0.80f },
+		{ TEXT("Sabal3"), 55, -9.5, 0.80f },
+		{ TEXT("Cali5"), 90.8, -9.4, 0.80f },
+		{ TEXT("Palm2"), 39.5, -10.5, 0.90f },
+		{ TEXT("Sabal1"), 31.5, 8.6, 0.90f },
+		{ TEXT("Cali3"), 37.5, 9.2, 0.80f },
+		{ TEXT("Yulaf1"), 41.5, 8.0, 0.70f },
+		{ TEXT("Cicek2"), 8.2, 5.6, 0.9f }, { TEXT("Cicek1"), 11.6, 7.0, 0.9f }, { TEXT("Cicek2"), 9.6, -6.6, 0.8f }, { TEXT("Cicek1"), 24.0, -7.4, 1.0f }, { TEXT("Cicek1"), 13.6, 9.4, 1.0f }, { TEXT("Cali1"), 26.5, 13.0, 1.0f }, { TEXT("Cali3"), 27.6, -13.0, 1.0f }, { TEXT("Cali2"), 4.2, 9.2, 0.9f }, { TEXT("Cali4"), 31.0, -16.0, 1.0f }, { TEXT("Cali5"), 15.5, 11.6, 0.9f }, { TEXT("Cali2"), 17.0, -8.6, 0.9f }, { TEXT("Cali4"), 38.5, 14.0, 1.0f }, { TEXT("Ot1"), 12.4, 5.9, 0.9f }, { TEXT("Ot2"), 18.0, -7.0, 0.9f }, { TEXT("Ot2"), 6.6, 6.0, 0.9f }, { TEXT("Ot1"), 28.0, 5.6, 1.0f }, { TEXT("Ot2"), 30.0, -5.8, 1.0f },
 		{ TEXT("Sabal1"), 10.5, 9.5, 0.9f }, { TEXT("Sabal2"), 6.5, 7.6, 0.9f }, { TEXT("Sabal3"), 13.5, -7.2, 1.0f }, { TEXT("Sabal2"), 23.6, -9.0, 1.0f }, { TEXT("Sabal1"), 27.0, 10.8, 1.0f }, { TEXT("Yulaf1"), 5.0, -6.4, 0.9f }, { TEXT("Yulaf2"), 17.5, -6.0, 0.9f }, { TEXT("Yulaf1"), 23.8, 5.9, 0.8f }, { TEXT("Yulaf3"), 11.0, -5.4, 0.9f }, { TEXT("Yulaf3"), 9.0, 6.2, 0.9f }, { TEXT("Yulaf4"), 20.5, -5.2, 1.0f }, { TEXT("Yulaf4"), 7.0, -5.0, 1.0f }, { TEXT("Yulaf2"), 26.8, -6.6, 1.0f } };
 	const FVector2D MouthAt(57.0, 325.0);
 	{
@@ -447,22 +493,45 @@ void AA9ExpeditionController::BuildSite()
 			const FVector2D P = MouthAt + FVector2D(X, -Y).GetRotated(260.0);
 			return AddMesh(FString(EdMesh) + TEXT("SM_DV_") + Name, Site, FTransform(FRotator(0.0, 260.0 + Yaw, 0.0), FVector(P.X, P.Y, Z) * 100.0), false);
 		};
-		Place(TEXT("SuKulesi"), 170.0, -105.0, 0.0, 150.0);
-		Place(TEXT("Trafo"), 62.0, -58.0, 0.0, 160.0);
-		Place(TEXT("CanakTaban"), 95.0, -38.0, 0.0, 175.0);
-		TrackNeck[0] = Place(TEXT("CanakBoyun"), 95.0, -38.0, 7.35, 0.0);
+		// Üs mahalle mahalle kurulur; her yapı bir yola bağlıdır (Tools/a9_dv_yol.py). Z = 0,12: tünel yolunun zemini.
+		Place(TEXT("Yollar"), 0.0, 0.0, 0.12, 0.0);
+		Place(TEXT("Kontrol"), 75.0, 104.0, 0.12, 0.0);                      // 2. görev kontrol: otoparkın karşısında
+		Place(TEXT("Bayrak"), 88.5, 87.0, 12.0, -20.0);
+		Place(TEXT("Iskele"), 72.0, 24.0, 0.10, 90.0);
+		Place(TEXT("Trafo"), 68.0, -62.0, 0.08, 0.0);                        // 4. izleme istasyonu
+		Place(TEXT("CanakTaban"), 92.0, -62.0, 0.0, 175.0);
+		TrackNeck[0] = Place(TEXT("CanakBoyun"), 92.0, -62.0, 7.35, 0.0);
 		TrackHead[0] = AddMesh(FString(EdMesh) + TEXT("SM_DV_Canak"), TrackNeck[0], FTransform(FVector(0.0, 0.0, 500.0)), false);
-		// Teleskoplu izleme kamerası basın yerinin karşısında; paletli taşıyıcı çakıl yolunda, burnu rampada.
-		Place(TEXT("OptikTaban"), 50.0, 11.0, 0.0, 20.0);
-		TrackNeck[1] = Place(TEXT("OptikBoyun"), 50.0, 11.0, 4.12, 0.0);
+		Place(TEXT("OptikTaban"), 62.0, -42.0, 0.08, 20.0);
+		TrackNeck[1] = Place(TEXT("OptikBoyun"), 62.0, -42.0, 4.20, 0.0);
 		TrackHead[1] = AddMesh(FString(EdMesh) + TEXT("SM_DV_OptikBas"), TrackNeck[1], FTransform(FVector(0.0, 0.0, 115.0)), false);
-		Place(TEXT("Paletli"), 186.0, 33.0, 0.0, 12.8);
-		Place(TEXT("Vagon"), 33.2, 12.45, 0.0, 90.0);   // otopark: burnu yola dönük
-		Place(TEXT("Kontrol"), 115.0, 118.0, 0.0, 42.0);   // görev kontrol binası
-		Place(TEXT("Iskele"), 41.0, 31.0, 0.0, 62.0);   // gözlem iskelesi ve gölet
-		Place(TEXT("Romork"), 64.0, 20.0, 0.0, 66.0);   // helyum ve azot tüpleri, oksijen küresinin yanında
-		UStaticMeshComponent* Pad = Place(TEXT("Pist"), 66.0, 60.0, 0.0, 43.0);   // helikopter pisti, uçuş kulesi, sundurma
+		Place(TEXT("Romork"), 140.5, -33.0, 0.15, 90.0);                     // 5. yakıt sahası
+		Place(TEXT("SuKulesi"), 170.0, -105.0, 0.0, 150.0);
+		Place(TEXT("Paletli"), 215.0, 36.0, 0.0, 17.0);
+		UStaticMeshComponent* Pad = Place(TEXT("Pist"), 124.0, 66.0, 0.10, 0.0);   // 6. hava alanı
 		WindSock = AddMesh(FString(EdMesh) + TEXT("SM_DV_Tulum"), Pad, FTransform(FVector(-1300.0, -1100.0, 630.0)), false);
+		Place(TEXT("Postane"), 36.0, 62.0, 0.12, -90.0);                     // 7. kasaba
+		Place(TEXT("Bayrak"), 38.4, 51.3, 9.0, -20.0);
+		for (const double Y : { 84.0, 104.0, 124.0, 144.0 }) { Place(TEXT("Ev"), 36.2, Y, 0.12, -90.0); }
+		Place(TEXT("Lojman"), 57.0, 145.0, 0.12, 90.0);
+		Patrol = Place(TEXT("Vagon"), 45.6, 120.0, 0.145, 90.0);
+		if (UStaticMesh* CarMesh = LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + TEXT("SM_DV_Vagon")), nullptr, LOAD_NoWarn | LOAD_Quiet))
+		{
+			UHierarchicalInstancedStaticMeshComponent* Lot = NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
+			Lot->SetMobility(EComponentMobility::Movable);
+			Lot->SetStaticMesh(CarMesh);
+			Lot->SetNumCustomDataFloats(1);
+			Lot->SetupAttachment(Site);
+			Lot->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			Lot->SetCastShadow(false);
+			Lot->RegisterComponent();
+			for (const A9Base::FCar& Car : A9Base::Cars())
+			{
+				const FVector2D P = MouthAt + FVector2D(Car.X, -Car.Y).GetRotated(260.0);
+				const int32 At = Lot->AddInstance(FTransform(FRotator(0.0, 260.0 - Car.Yaw, 0.0), FVector(P.X, P.Y, 0.15) * 100.0));
+				Lot->SetCustomDataValue(At, 0, static_cast<float>(Car.Paint), true);
+			}
+		}
 		Cumulus = AddMesh(FString(EdMesh) + TEXT("SM_DV_Bulut"), Site, FTransform::Identity, false);
 		if (Cumulus) { Cumulus->SetVisibility(false); }
 		for (int32 i = 0; i < 11; ++i)
@@ -494,7 +563,12 @@ void AA9ExpeditionController::BuildSite()
 			if (FMath::Abs(D - 300.0) < 9.0 || (P.X < 0.0 && FMath::Abs(P.Y) < (Plant.bTree ? 45.0 : 26.0))) { continue; }
 			const FVector2D Q = (P - MouthAt).GetRotated(-260.0);      // çıkış tünelinin yeri
 			if (Q.X > -62.0 && Q.X < 110.0 && FMath::Abs(Q.Y) < (Plant.bTree ? 50.0 : 26.0)) { continue; }
-			if (FVector2D::Distance(Q, FVector2D(72.0, -72.0)) < 36.0 || FVector2D::Distance(Q, FVector2D(110.0, -112.0)) < 32.0) { continue; }                                    // helikopter pisti
+{
+				// Üssün içi bakımlıdır: ağaç ve yaban otu yolların, yapıların, otoparkın dışında kalır.
+				const double X = Q.X, Y = -Q.Y, M = Plant.bTree ? 5.0 : 1.5;
+				auto Box = [&](double X0, double X1, double Y0, double Y1) { return X > X0 - M && X < X1 + M && Y > Y0 - M && Y < Y1 + M; };
+				if (Box(42.5, 52.0, -75.0, 196.0) || Box(52.0, 97.0, 4.0, 120.0) || Box(52.0, 98.0, -70.0, -2.0) || Box(103.0, 174.0, 2.0, 92.0) || Box(20.0, 43.0, 50.0, 158.0) || Box(52.0, 70.0, 128.0, 162.0) || Box(130.0, 168.0, -50.0, 0.0) || Box(-64.0, 200.0, -6.0, 8.0)) { continue; }
+			}
 			T.Add(FTransform(FRotator(0, Yaw, 0), FVector(P.X, P.Y, 0.0) * 100.0, FVector(Size)));
 		}
 		for (const FSpot& Spot : Spots)
@@ -1200,6 +1274,7 @@ double AA9ExpeditionController::CountdownClock() const
 void AA9ExpeditionController::TickGrounds(float Dt)
 {
 	if (Phase > EA9ExPhase::Ascent) { return; }
+	if (Phase < EA9ExPhase::Ascent) { TickTraffic(Dt); }
 	if (CountClock)
 	{
 		const double T = CountdownClock();

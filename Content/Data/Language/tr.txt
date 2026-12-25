@@ -4934,6 +4934,8 @@ B: Base board	B: Üs panosu
 D-pad left: Base board	Yön tuşu sol: Üs panosu
 WALK OUT TO THE PAD	rampaya yürü
 GET INTO THE VAN	minibüse bin
+DRIVE TO THE PAD	rampaya sür
+E: DRIVE THE VAN	E: minibüsü sür
 WALK TO THE LIFT	asansöre yürü
 GOING UP	yukarı çıkılıyor
 WALK TO THE HATCH	kapağa yürü

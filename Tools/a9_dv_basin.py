@@ -36,7 +36,7 @@ def yer(b,x,y,yaw,z=0.):                                                  # b'de
     c,s=math.cos(math.radians(yaw)),math.sin(math.radians(yaw))
     for i in range(b,len(V)): a,e,h=V[i];V[i]=(x+a*c-e*s,y+a*s+e*c,h+z)
 def golge(w,h,x=0,y=0): q([(x-w/2,y-h/2,.013),(x+w/2,y-h/2,.013),(x+w/2,y+h/2,.013),(x-w/2,y+h/2,.013)],[(0,0),(1,0),(1,1),(0,1)],'TN_Golge')
-KW,KH_,KB=5.2,1.733,1.95;SAAT=(44.,-9.4,8.)                              # saat: genişlik, boy, alt kenar; yer ve dönüş
+KW,KH_,KB=5.2,1.733,1.95;SAAT=(86.,-20.,0.)                              # saat: genişlik, boy, alt kenar; yer ve dönüş
 P_=lambda u,v,x=0.:(x,KW/2-u/1200*KW,KB+KH_-v/400*KH_)
 def saat():
     q([P_(1200,400),P_(1200,0),P_(0,0),P_(0,400)],[bol('saat',*v) for v in((1,1),(1,0),(0,0),(0,1))]);d=.42;y,z0,z1=KW/2,KB,KB+KH_
@@ -70,7 +70,7 @@ for i in range(3):                                                       # sıra
     bo((x,-1.85,z-.10),(x,1.85,z-.10),.024,'boru',6)
 for y in(-1.85,0,1.85): bo((.02,y,.14),(-2.05,y,.14),.024,'boru',6);bo((-2.05,y,0),(-2.05,y,2.32),.030,'boru',8);bo((-1.5,y,1.2),(-2.05,y,1.2),.024,'boru',6);ku((-2.05,y,.012),(.16,.16,.02),'pas')
 for s in(-1,1): bo((-2.05,s*1.85,.2),(-2.05,0,1.2),.020,'boru',6);bo((-2.05,s*1.85,1.2),(-2.05,0,.2),.020,'boru',6);y=s*2.0;bo((.18,y,0),(.18,y,1.25),.030,'boru',8);bo((-.95,y,0),(-.95,y,1.85),.030,'boru',8);bo((-2.05,y,0),(-2.05,y,2.32),.030,'boru',8);bo((.22,y,.70),(-2.05,y,1.78),.024,'boru',6);e=math.atan2(1.08,2.27);D=np.array([[math.cos(e),0,math.sin(e)],[0,1,0],[-math.sin(e),0,math.cos(e)]]);ku((-.92,y+s*.045,1.74),(2.60,.045,.13),'ray',D=D)
-bo((-2.05,-2.,1.78),(-2.05,2.,1.78),.024,'boru',6);ku((-2.1,0,2.28),(.045,4.2,.14),'ray');golge(3.2,5.,-.9);yer(b,33.5,-10.4,-5)
+bo((-2.05,-2.,1.78),(-2.05,2.,1.78),.024,'boru',6);ku((-2.1,0,2.28),(.045,4.2,.14),'ray');golge(3.2,5.,-.9);yer(b,66.5,-20.,0)
 # --- film kameraları: roketin ayağına bakar
 def kamera(govde,mag,e):
     H=1.32
@@ -80,7 +80,7 @@ def kamera(govde,mag,e):
     ku(J(0,0,.0),(.26,.12,.03),'siyah',D=D);ku(J(-.02,0,.13),(.20,.12,.21),govde,D=D);bo(J(-.09,-.055,.33),J(-.09,.055,.33),.105,mag,20);bo(J(.05,-.058,.36),J(.05,.058,.36),.105,mag,20);ku(J(-.02,0,.345),(.14,.104,.205),mag,D=D);[bo(J(x,-.068,z),J(x,-.055,z),.022,'siyah' if mag=='beyaz' else 'celik',10) for x,z in((-.09,.33),(.05,.36),(-.05,.15),(.03,.10))]
     for x0,x1,r0,r1,ad in((.08,.14,.05,.055,'siyah'),(.14,.30,.058,.062,'beyaz'),(.30,.36,.066,.066,'siyah'),(.36,.40,.066,.066,'beyaz'),(.40,.44,.066,.066,'siyah'),(.44,.66,.068,.088,'beyaz'),(.66,.72,.092,.092,'siyah')): bo(J(x0,0,.13),J(x1,0,.13),r0,ad,18,r1)
     bo(J(.70,0,.13),J(.722,0,.13),.080,'mercek',18);bo(J(-.12,.03,.18),J(-.20,.03,.18),.022,'siyah',10);bo(J(-.05,.08,-.0),J(-.42,.16,-.14),.009,'celik',5);bo(J(-.42,.16,-.14),J(-.52,.18,-.18),.017,'siyah',6);boru([J(-.12,-.03,.04),(-.22,-.05,H-.2),(-.16,-.04,.5),(-.3,-.1,.02)],.006,'siyah',4);golge(1.3,1.3)
-b=len(V);kamera('beyaz','beyaz',.10);yer(b,31.6,-7.3,4);b=len(V);kamera('siyah','siyah',.10);yer(b,33.0,-7.0,1)
+b=len(V);kamera('beyaz','beyaz',.10);yer(b,73.,-15.,2);b=len(V);kamera('siyah','siyah',.10);yer(b,73.4,-23.6,-2)
 # --- içecek otomatı ve gazetelik: kulübenin yanında, yola (-y) bakar; ikisi beton tabla üstünde
 b=len(V);ku((.55,.1,.06),(2.5,1.1,.12),'beton');ku((0,.10,1.03),(.76,.62,1.70),'otoyan',yz={3:'oto',4:'ototep',2:'otoyan'});ku((0,.12,.155),(.72,.56,.07),'pas');ku((1.0,.12,.60),(.50,.44,.92),'gazyan',yz={3:'gazete',4:'sac'});ku((.96,.10,1.20),(.24,.24,.28),'gazyan',yz={3:'kumbara',4:'sac'});bo((1.08,.06,1.13),(1.17,.06,1.13),.018,'celik',8);golge(3.3,2.,.5);yer(b,22.6,7.5,0)
 # --- bisiklet parkı
@@ -90,12 +90,12 @@ for s in(-1,1):
 for y,z in((0,.87),(-.36,.15),(.36,.15),(0,.16)): bo((-W/2,y,z),(W/2,y,z),.024,'boru',8)
 [bo((x+o,0,.16),(x+o,0,.87),.012,'boru',6) for x in(-.54,-.18,.18,.54) for o in(-.045,.045)];golge(2.3,1.5);yer(b,16.6,8.9,0)
 # --- tekerlek takozları ve levhalar
-for x,y,yw in((30.5,11.2,90),(33.2,11.2,90),(35.9,11.2,90)):
+for x,y,yw in[(56.1+3*k,y,90) for k in range(13) for y in(47.4,82.2)]:
     b=len(V);p=[(-.09,0),(.09,0),(.085,.08),(.055,.14),(-.055,.14),(-.085,.08)]
     for (a0,z0),(a1,z1) in zip(p[1:],p[2:]+p[:1]): u_='stopu' if z0>.1 and z1>.1 else 'stop';q([(a0,-.9,z0),(a0,.9,z0),(a1,.9,z1),(a1,-.9,z1)],[bol(u_,*v) for v in((0,1),(1,1),(1,0),(0,0))])
     for s in(-1,1): q([(a,s*.9,z) for a,z in p][::-s],[bol('stop',.02+.03*i,.5) for i in range(6)]);
     golge(.5,2.1);yer(b,x,y,yw)
 def levha(ad,x,y,yw):
     b=len(V);ku((0,0,.62),(.05,.05,1.30),'dirg');ku((0,0,.012),(.18,.18,.02),'pas');w,h,c=.38,.255,.045;p=[(-w+c,-h),(w-c,-h),(w,-h+c),(w,h-c),(w-c,h),(-w+c,h),(-w,h-c),(-w,-h+c)];q([(-.032,-a,1.42+z) for a,z in p][::1],[bol(ad,(a/w+1)/2,(1-z/h)/2) for a,z in p]);q([(-.029,-a,1.42+z) for a,z in p][::-1],[bol('sac',(a/w+1)/2,(1-z/h)/2) for a,z in p]);bo((0,0,1.27),(0,0,1.71),.024,'dirg',4);yer(b,x,y,yw)
-levha('baret',24.2,-3.4,8);levha('lox',27.6,5.6,-14);fbx('SM_DV_Basin')
+levha('baret',24.2,-3.4,8);levha('lox',145.2,-5.2,0);fbx('SM_DV_Basin')
 V.clear();F.clear();U.clear();M.clear();rakam();yer(0,*SAAT);fbx('SM_DV_Saat')

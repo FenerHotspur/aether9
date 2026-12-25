@@ -34,6 +34,14 @@ class UStaticMeshComponent;
 
 float A9EarthMood(double Seconds);
 
+/** Üsteki park etmiş arabalar (tünel ekseni, metre): ön dingilin yeri, yönü, boyası. */
+namespace A9Base
+{
+	struct FCar { double X, Y, Yaw; int32 Paint; };
+	const TArray<FCar>& Cars();
+	bool HitsCar(const FVector& L, double Grow);
+}
+
 UCLASS()
 class AETHER9_API AA9ExpeditionController : public AActor
 {
@@ -288,6 +296,22 @@ private:
 	void TickGrounds(float Dt);
 	/** Fırlatmaya kalan süre, saniye; kalkıştan önce eksi. Yolculuklar kesmeyle geçer, kabindeki kontrol listesi T-20 beklemesindedir. */
 	double CountdownClock() const;
+	/** Minibüs: E ile binilir ve inilir; W/S ya da tetikler, A/D ya da sol çubuk, boşluk el freni, H korna. */
+	void EnterVan();
+	void LeaveVan();
+	void TickDrive(float Dt, float Gas, float Turn, bool bHand);
+	void TickTraffic(float Dt);
+	bool bDriving = false;
+	bool AtVan() const;
+	double DriveV = 0.0, DriveSteer = 0.0, DriveGas = 0.0, DriveAcc = 0.0, DriveRpm = 0.0, PatrolAt = 40.0;
+	float DriveShift = 0.f, DriveStart = 0.f, DriveJolt = 0.f, DriveTest = 0.f, DriveTestGas = 0.f, DriveTestTurn = 0.f, Heat = 0.12f, PatrolV = 0.f;
+	float Needle[5] = { -135.f, -60.f, -60.f, -60.f, -60.f };
+	int32 DriveGear = 1;
+	FVector2D LeverAt = FVector2D::ZeroVector;
+	/** Kabin, direksiyon, vites kolu, beş ibre. */
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cab[8];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Patrol;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> MotorLoop;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Press;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> CountClock;
 	int32 CountShown = MAX_int32;

@@ -1,0 +1,79 @@
+# Üs planı: ara cadde, otopark, yürüyüş yolları, basın alanı, yakıt sahası, hendek, bayrak, barikat -> Paket/Dis/SM_DV_Yollar.fbx + SM_DV_Bayrak.fbx + T_DV_Yollar.png.  python3 Tools/a9_dv_yol.py
+# Düzen kaynağı: NASA KSC-66C-5748 (1966, MSO binası): bina caddeye paralel, iki yanı araba dolu, girişe kısa yol çıkar, yol boyunca yağmur hendeği. Tünel ekseni, metre: +x roket, +y sol.
+import bpy,bmesh,math,glob,numpy as np,cv2
+from PIL import Image,ImageDraw,ImageFont
+s_=open('/home/claude/aether9/Tools/a9_dv_esya.py',encoding='utf-8').read();exec(s_[s_.index("R='/home"):s_.index("O=2576/1600")]);A=np.zeros((2048,2048,4),'uint8');A[:]=(150,154,152,255);Y={}
+exec(s_[s_.index("def koy("):s_.index("koy('tel_on'")]);gur=lambda h,w,s,g:cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype('f'),(0,0),s)[...,None]*g
+def catlak(t,n,k):
+    h,w=t.shape[:2]
+    for _ in range(n):
+        x,y,a=rg.uniform(0,w),rg.uniform(0,h),rg.uniform(0,6.3);P=[(x,y)]
+        for _ in range(int(rg.integers(8,26))): a+=rg.normal(0,.5);x+=math.cos(a)*14;y+=math.sin(a)*14;P.append((x,y))
+        cv2.polylines(t,[np.int32(P)],False,k,int(rg.integers(1,3)),cv2.LINE_AA)
+def zemin(h,w,c,a=16,b=120): return np.float32(c[::-1])+gur(h,w,1.,a)+gur(h,w,3.,a*1.6)+gur(h,w,26,b*2)
+t=np.ascontiguousarray(zemin(700,700,(112,110,104)));catlak(t,16,(58,60,62));koy('asf',t,0,0)
+t=np.ascontiguousarray(zemin(700,700,(104,102,97)));catlak(t,10,(56,58,60))
+for _ in range(16): cv2.ellipse(t,(int(rg.uniform(40,660)),int(rg.uniform(40,660))),(int(rg.uniform(8,26)),int(rg.uniform(6,18))),0,0,360,(62,64,66),-1,cv2.LINE_AA)
+koy('park',cv2.GaussianBlur(t,(0,0),.8),704,0);t=np.ascontiguousarray(zemin(400,400,(166,160,148),9,90));cv2.rectangle(t,(0,0),(399,399),(112,116,118),4);catlak(t,2,(110,112,114));koy('beton',t,1408,0);koy('kum',zemin(400,400,(172,158,126),22,120),0,704);t=zemin(400,400,(158,150,132),46,70);koy('cakil',t,404,704)
+t=zemin(400,400,(70,86,40),26,120);koy('hendek',t,808,704);as_=np.clip(.78+gur(120,300,2.,1.1),.15,1.);koy('beyaz',np.float32((206,210,212))*as_+np.float32((98,102,106))*(1-as_),1212,704);koy('sari',np.float32((52,166,206))*as_+np.float32((98,102,106))*(1-as_),1212,828)
+def tab(w,h,bg,sat):
+    im=Image.new('RGB',(w*3,h*3),bg);d=ImageDraw.Draw(im);d.rectangle([12,12,w*3-13,h*3-13],outline=sat[0][3],width=8)
+    for s,y,b,c in sat: d.text((w*1.5,y*3),s,font=F_(b*3),fill=c,anchor='mm')
+    return np.asarray(im.resize((w,h),Image.LANCZOS))[:,:,::-1].astype('f')+gur(h,w,1.2,5)
+koy('tehlike',tab(420,220,(208,204,190),[('PAD DANGER AREA',52,58,(156,30,24)),('NO VEHICLES OR PERSONNEL',112,34,(40,42,46)),('BEYOND THIS POINT',150,34,(40,42,46)),('CREW VAN ONLY',192,32,(156,30,24))]),0,1108)
+koy('yon',tab(420,300,(38,66,52),[('MISSION CONTROL   <',52,46,(224,220,204)),('AIRFIELD   <',118,46,(224,220,204)),('PRESS SITE   >',184,46,(224,220,204)),('RANGE TRACKING   >',250,46,(224,220,204))]),424,1108);koy('cadde',tab(300,90,(38,66,52),[('KINGFISHER AVE',46,44,(224,220,204))]),848,1108);koy('basin',tab(300,160,(208,204,190),[('PRESS SITE',48,56,(34,52,78)),('BADGES MUST BE WORN',112,30,(40,42,46))]),848,1202)
+koy('hiz',tab(150,200,(214,210,198),[('SPEED',40,40,(30,30,32)),('LIMIT',80,40,(30,30,32)),('15',146,84,(30,30,32))]),1152,1108);koy('oto',tab(420,120,(208,204,190),[('LAUNCH TEAM PARKING',42,44,(34,52,78)),('DAY SHIFT 0600 - 1800',90,30,(40,42,46))]),0,1412)
+b=np.zeros((90,480,3),'f');xx=np.mgrid[:90,:480];m=(((xx[1]+xx[0])//60)%2)[...,None];koy('barikat',np.float32((50,110,206))*m+np.float32((206,212,214))*(1-m)+gur(90,480,1.5,14),424,1412)
+im=Image.new('RGB',(960,600),(228,224,210));d=ImageDraw.Draw(im);d.rectangle([0,0,960,150],fill=(34,52,78));d.rectangle([0,450,960,600],fill=(34,52,78));L=lambda p,c:d.polygon([(480+x*1500,300-y*1500) for x,y in p],fill=c)
+L([(-.125,.030),(-.060,.048),(-.030,.066),(.004,.064),(.026,.042),(.040,.010),(.070,-.060),(.086,-.098),(.060,-.080),(.030,-.052),(-.004,-.034),(-.030,-.010),(-.050,.026)],(34,52,78));L([(-.010,.030),(.060,.105),(.066,.050),(.050,.000),(.020,-.010)],(196,116,40));koy('bayrak',np.asarray(im.resize((480,300),Image.LANCZOS))[:,:,::-1].astype('f'),1306,1108)
+for i,(ad,c) in enumerate(dict(celik=(140,142,140),ahsap=(150,130,100),koyu=(44,44,44),kahve=(116,84,52),kirmizi=(160,34,26),mavi=(58,92,130)).items()): koy(ad,np.float32(c[::-1])*(1+gur(90,90,4,.35)),i*94,1540)
+cv2.imwrite(K+'T_DV_Yollar.png',A)
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Yollar'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+def duz(x0,x1,y0,y1,ad,z=.02,adim=7.):                                   # doku tekrar etmesin diye kareler çevrilir
+    nx,ny=max(1,round((x1-x0)/adim)),max(1,round((y1-y0)/adim))
+    for i in range(nx):
+        for j in range(ny): a,b,c,d_=x0+(x1-x0)*i/nx,x0+(x1-x0)*(i+1)/nx,y0+(y1-y0)*j/ny,y0+(y1-y0)*(j+1)/ny;k=(i*3+j*5)%4;uv=[(0,1),(1,1),(1,0),(0,0)];q([(a,c,z),(b,c,z),(b,d_,z),(a,d_,z)],[bol(ad,*v) for v in uv[k:]+uv[:k]])
+def cizgi(x0,x1,y0,y1,ad='beyaz',z=.034): L=max(x1-x0,y1-y0);n=max(1,round(L/2.4));[q([(x0+(x1-x0)*i/n*(x1-x0>y1-y0),y0+(y1-y0)*i/n*(x1-x0<=y1-y0),z),((x0+(x1-x0)*(i+1)/n) if x1-x0>y1-y0 else x1,y0+(y1-y0)*i/n*(x1-x0<=y1-y0),z),((x0+(x1-x0)*(i+1)/n) if x1-x0>y1-y0 else x1,y1 if x1-x0>y1-y0 else y0+(y1-y0)*(i+1)/n,z),(x0+(x1-x0)*i/n*(x1-x0>y1-y0),y1 if x1-x0>y1-y0 else y0+(y1-y0)*(i+1)/n,z)],[bol(ad,*v) for v in(((0,1),(1,1),(1,0),(0,0)) if x1-x0>y1-y0 else ((0,0),(0,1),(1,1),(1,0)))]) for i in range(n)]
+def kaldirim(x0,x1,y0,y1): n=max(1,round(max(x1-x0,y1-y0)/2));ku(((x0+x1)/2,(y0+y1)/2,.05),(x1-x0,y1-y0,.12),'beton',yz={4:None});duz(x0,x1,y0,y1,'beton',.112,min(2.2,min(x1-x0,y1-y0)))
+def levha(ad,x,y,yw,w,h,z=1.7,cift=False,dirk=2):                        # yüzü yerel -x'e bakar
+    c,s=math.cos(math.radians(yw)),math.sin(math.radians(yw));P=lambda a,b,z_:(x+a*c-b*s,y+a*s+b*c,z_)
+    for o in((-w*.4,w*.4) if dirk==2 else (0,)): bo(P(.03,o,0),P(.03,o,z+h/2),.03,'celik',6)
+    q([P(-.01,w/2,z-h/2),P(-.01,-w/2,z-h/2),P(-.01,-w/2,z+h/2),P(-.01,w/2,z+h/2)],[bol(ad,*v) for v in((0,1),(1,1),(1,0),(0,0))]);q([P(.01,-w/2,z-h/2),P(.01,w/2,z-h/2),P(.01,w/2,z+h/2),P(.01,-w/2,z+h/2)],[bol(ad if cift else 'celik',*v) for v in((0,1),(1,1),(1,0),(0,0))])
+# --- ana yolun kum omuzları ve Kingfisher Caddesi
+for a,b in((30,43),(51.5,121),(127,145),(153,200)): duz(a,b,3.9,5.1,'kum',.012,6)
+for a,b in((30,43),(51.5,145),(153,200)): duz(a,b,-3.8,-2.6,'kum',.012,6)
+for y0,y1 in((-74,-2.6),(3.9,176)): duz(44,50.5,y0,y1,'asf',.02);duz(42.8,44,y0,y1,'kum',.012,6);duz(50.5,51.7,y0,y1,'kum',.012,6);[cizgi(47.25+o-.05,47.25+o+.05,y0+3 if y0>0 else y0,y1 if y0>0 else y1-3,'sari') for o in(-.12,.12)]
+k=36;q([(47.25+10.5*math.cos(2*math.pi*j/k),184+10.5*math.sin(2*math.pi*j/k),.018) for j in range(k)],[bol('asf',.5+.5*math.cos(2*math.pi*j/k),.5+.5*math.sin(2*math.pi*j/k)) for j in range(k)]);q([(47.25+3.6*math.cos(2*math.pi*j/k),184+3.6*math.sin(2*math.pi*j/k),.03) for j in range(k)],[bol('kum',.5+.5*math.cos(2*math.pi*j/k),.5+.5*math.sin(2*math.pi*j/k)) for j in range(k)])
+cizgi(44.3,47,6.6,6.95);cizgi(47.5,50.2,-5.65,-5.3)
+# --- otopark: dört sıra, iki geçit; gündüz vardiyası
+duz(54,96,46,83,'park',.024);[duz(51.6,54,y,y+6,'asf',.022) for y in(53.5,70.5)]
+for x in np.arange(54.6,96,3.0): [cizgi(x-.05,x+.05,y0,y1) for y0,y1 in((47.6,53.2),(59.2,64.7),(64.9,70.4),(76.4,82.0))]
+cizgi(54.6,95.6,64.72,64.88);[(ku((96.1,64.5,.07),(.2,37,.16),'beton'),ku((75,45.9,.07),(42.4,.2,.16),'beton'))]
+kaldirim(54,96,83.2,85.0);kaldirim(79.6,82.4,85.0,86.9);kaldirim(51.7,53.4,8,46);kaldirim(51.7,53.4,83.2,86);levha('oto',53.2,51.6,0,1.8,.52,1.9)
+# --- bayrak direği ve ağaç tarhları
+FX_,FY=88.5,87.0;ku((FX_,FY,.12),(2.2,2.2,.3),'beton');bo((FX_,FY,.2),(FX_,FY,12.),.07,'celik',10,.04);bo((FX_,FY,12.),(FX_,FY,12.2),.11,'sari',10)
+[(ku((x,87.4,.12),(2.4,2.4,.24),'beton',yz={4:'kum'})) for x in(58,64,70)]
+# --- yağmur hendeği (yolun solunda) ve menfez ağızları
+for a,b in((52.5,119),(129,144)):
+    for (y0,z0),(y1,z1) in zip([(6.2,.0),(6.9,.22),(7.6,.02),(8.6,.02),(9.3,.22),(10.2,.0)],[(6.9,.22),(7.6,.02),(8.6,.02),(9.3,.22),(10.2,.0)]):
+        for x in np.arange(a,b,6): x1=min(x+6,b);q([(x,y0,z0),(x1,y0,z0),(x1,y1,z1),(x,y1,z1)],[bol('hendek',*v) for v in((0,1),(1,1),(1,0),(0,0))])
+    [ku((x,8.1,.18),(.3,3.4,.42),'beton') for x in(a,b)]
+# --- basın alanı
+duz(56,90,-32,-8,'cakil',.02);duz(66,72,-8,-3.8,'cakil',.018);[bo((x,y,0),(x,y,.8),.05,'ahsap',6) for x in np.arange(56,91,4.25) for y in(-32,-8) if not(y==-8 and 65<x<73)];levha('basin',65.2,-6.2,0,1.3,.70,1.6)
+[boru([(73,-15+k*-8.6,.03),(70,-17-k*5,.03),(66,-26,.03),(60.5,-27.5,.03)],.018,'koyu',4) for k in(0,1)];ku((59.5,-28,.35),(.8,.6,.7),'mavi')
+for i,(x,y,a) in enumerate(((70.6,-13.2,.2),(70.2,-11.8,-.3),(71.2,-25.8,.1),(69.6,-27.2,.5))):  # katlanır sandalyeler
+    D=np.array([[math.cos(a),-math.sin(a),0],[math.sin(a),math.cos(a),0],[0,0,1]]);J=lambda p:np.array((x,y,.02))+D@np.array(p);ku(J((0,0,.44)),(.42,.44,.03),'ahsap',D=D);ku(J((-.22,0,.72)),(.03,.44,.24),'ahsap',D=D);[(bo(J((-.2,s*.2,.84)),J((.2,s*.2,0)),.012,'celik',4),bo(J((.18,s*.2,.44)),J((-.22,s*.2,0)),.012,'celik',4)) for s in(-1,1)]
+# --- izleme istasyonu ve trafo yolu, hava alanı yolu, yakıt sahası
+duz(50.5,96,-52,-46.5,'asf',.02);duz(121,127,3.9,55.2,'asf',.02);duz(146,152,-20,-2.6,'asf',.02);duz(136,164,-46,-20,'beton',.03,5.);[ku((x,-33,.12),(.3,26,.24),'beton') for x in(136,164)];ku((150,-46,.12),(28,.3,.24),'beton')
+# --- yön levhaları, hız sınırı, cadde adı, barikat
+levha('yon',40.6,-5.4,0,2.1,1.5,2.0);levha('hiz',33.,5.7,0,.6,.8,1.9,dirk=1);levha('cadde',43.2,6.0,90,1.2,.36,2.6,True,1)
+for y in(2.9,): ku((137,y,.95),(.06,2.2,.28),'barikat',yz={2:'ahsap',3:'ahsap',4:'ahsap',5:'ahsap'});ku((137,y,.55),(.06,2.2,.2),'barikat',yz={2:'ahsap',3:'ahsap',4:'ahsap',5:'ahsap'});[bo((137+a*.32,y+s*.95,0),(137,y+s*.95,1.1),.028,'ahsap',4) for a in(-1,1) for s in(-1,1)]
+levha('tehlike',136.6,-4.6,0,2.0,1.05,1.7)
+# --- insan izleri: mola masası, öğle yemeği kutusu, termos, asılı ceket, unutulmuş baret
+MX,MY=59.5,28.;ku((MX,MY,.74),(1.8,.75,.05),'ahsap');[(ku((MX,MY+s*.68,.44),(1.8,.28,.04),'ahsap'),[bo((MX+k*.65,MY+s*.72,0),(MX+k*.65,MY+s*.2,.74),.035,'ahsap',4) for k in(-1,1)]) for s in(-1,1)]
+ku((MX-.3,MY+.1,.84),(.32,.17,.15),'kirmizi');bo((MX+.15,MY-.1,.765),(MX+.15,MY-.1,1.04),.045,'mavi',12);bo((MX+.15,MY-.1,1.04),(MX+.15,MY-.1,1.10),.036,'celik',12);bo((MX+.35,MY+.05,.765),(MX+.35,MY+.05,.84),.035,'beyaz',10);bo((MX+.7,MY-.66,.46),(MX+.7,MY-.66,.56),.15,'sari',14,.09);bo((MX+.7,MY-.66,.46),(MX+.7,MY-.66,.475),.19,'sari',14)
+kaldirim(53.4,63,26.6,29.4);fbx('SM_DV_Yollar')
+V.clear();F.clear();U.clear();M.clear();n,m_=14,6                         # bayrak: uv yanında x, dalgalanmayı malzeme yapar
+for i in range(n):
+    for j in range(m_): P=[(i/n*3.0,0,-j/m_*1.9),((i+1)/n*3.0,0,-j/m_*1.9),((i+1)/n*3.0,0,-(j+1)/m_*1.9),(i/n*3.0,0,-(j+1)/m_*1.9)];q(P,[bol('bayrak',a/n,b/m_) for a,b in((i,j),(i+1,j),(i+1,j+1),(i,j+1))],'DV_Bayrak')
+fbx('SM_DV_Bayrak')
