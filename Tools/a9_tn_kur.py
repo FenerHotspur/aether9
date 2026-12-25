@@ -85,10 +85,10 @@ return e;}};LL ll;'''
     def dis(ad,kod,t):                                                      # dışarısı: a9_ex_kur.dunya ile aynı ışık
         m=Mat(ad,'Materials',two_sided=True);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');uv=m.n('TextureCoordinate')
         k=m.h(GUR+kod,lp=lp,nw=nw,uv=uv,wp=wp,cam=cam,Y=m.n('TextureObject',texture=t,sampler_type=SLC))
-        m.cik(m.h(HAVA+'return c*T;',c=k,wp=wp,cam=cam,nw=nw),'MP_BASE_COLOR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.82),'MP_ROUGHNESS')
+        m.cik(m.h(HAVA+'return c*T;',c=k,wp=wp,cam=cam,nw=nw),'MP_BASE_COLOR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.88),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.12),'MP_SPECULAR')
         m.cik(m.h(ISK+HAVA+SAF(acik=1)+'return ((c*am+isl*.3)*T+pus*(1.-T)*.92)*Nit.x;',c=k,wp=wp,cam=cam,nw=nw,mp=ISM),'MP_EMISSIVE_COLOR');m.bit()
     S='Y.Sample(View.MaterialTextureBilinearWrapedSampler,'
-    dis('M_TN_Dis','return saturate(%suv).rgb*2.4)*(.8+.35*q.b(lp*.004));'%S,TK['Sag']);dis('M_TN_YolDis','return saturate(%suv).rgb*2.0)*(.8+.3*q.b(lp*.006));'%S,TK['Yol'])
+    dis('M_TN_Dis','return saturate(%suv).rgb*2.4)*(.8+.35*q.b(lp*.004));'%S,TK['Sag']);dis('M_TN_YolDis','return saturate(%suv).rgb*float3(2.02,1.86,1.62))*(.8+.3*q.b(lp*.006));'%S,TK['Yol'])
     dis('M_TN_Toprak','float a=q.b(lp*.011),b=q.b(lp*.0011),d=q.n(lp*.17);return lerp(float3(.070,.085,.030),float3(.165,.155,.080),smoothstep(.35,.68,b*.6+a*.4))*(.62+.62*d);',TK['Yol'])
 def ad_(n,k):
     k=__import__('re').sub(r'_\d{3}$','',k)
@@ -157,7 +157,7 @@ def _():
     for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_DEFAULT,compression_no_alpha=False,max_texture_size=2048,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): t.set_editor_property(k,v)
     eal.save_loaded_asset(t);m=Mat('M_DV_Bitki','Materials',two_sided=True,blend_mode=unreal.BlendMode.BLEND_MASKED,used_with_instanced_static_meshes=True);s=m.n('TextureSample',texture=t);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
     m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.9),'MP_ROUGHNESS');m.cik(m.n('Constant',r=0.),'MP_SPECULAR');m.cik(m.h('return s.rgb*0.;',s=(s,'RGBA')),'MP_BASE_COLOR');m.cik(m.h('return s.a*1.25;',M1,s=(s,'RGBA')),'MP_OPACITY_MASK')
-    m.cik(m.h('float3 nw=float3(0.,0.,1.);'+HAVA+'float3 c=s.rgb*1.05;am=lerp(float3(.34,.42,.55),float3(.030,.040,.070),Safak.x);float3 S=normalize(SunDir.xyz);float3 V=normalize(wp-cam);float g=.40+.75*pow(saturate(dot(V,S)*.5+.5),2.);float3 e=c*am+c*float3(1.30,1.08,.72)*g*(1.-Safak.x);return (e*T+pus*(1.-T)*.92)*Nit.x;',s=(s,'RGBA'),wp=wp,cam=cam,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR');m.bit()
+    m.cik(m.h('float3 nw=float3(0.,0.,1.);'+HAVA+'float l0=dot(s.rgb,float3(.3,.59,.11));float3 c=max(lerp(l0.xxx,s.rgb,1.18),0.)*.86;am=lerp(float3(.34,.42,.55),float3(.030,.040,.070),Safak.x);float3 S=normalize(SunDir.xyz);float3 V=normalize(wp-cam);float g=.40+.30*pow(saturate(dot(V,S)*.5+.5),2.);float3 e=c*am+c*float3(1.30,1.08,.72)*g*(1.-Safak.x);return (e*T+pus*(1.-T)*.92)*Nit.x;',s=(s,'RGBA'),wp=wp,cam=cam,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR');m.bit()
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
     for n in('Cam1','Cam2','Cam3','Cam4','Palm1','Palm2','Palm3','Palm4','Sabal1','Sabal2','Sabal3','Yulaf1','Yulaf2','Yulaf3','Yulaf4','Bisiklet','Cali1','Cali2','Cali3','Cali4','Cali5','Cicek1','Cicek2','Ot1','Ot2'):
         x=iceri(P+'Kaynak_Varliklar/Paket/Dis/SM_DV_%s.fbx'%n,'Meshes','SM_DV_'+n);x.set_material(0,eal.load_asset(G+'Materials/M_DV_Bitki'));sms.remove_collisions(x);eal.save_loaded_asset(x)
