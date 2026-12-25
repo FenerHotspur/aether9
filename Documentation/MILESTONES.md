@@ -55,3 +55,9 @@ Reading: on this card FSR costs about 4 to 6 ms more than our own method at the 
 **Performance, package v35.** RX 560X, 1920x1080, window without focus. Average / 1 % low / lowest FPS, GPU ms: menu 60.0 / 59.9 / 59.6, 1.57. Orbit 71.0 / 50.8 / 36.8, 12.06. Descent 54.1 / 49.2 / 35.9, 16.46. Surface view 52.8 / 48.9 / 47.6, 16.82. Base 68.9 / 63.3 / 48.1, 12.28. Cruise 70.8 / 62.9 / 35.5, 11.72. Station outside 79.4 / 72.1 / 67.8, 10.14. Ship ITV-01 inside 81.4 / 65.8 / 18.5, 9.90. Mars 67.0 / 61.7 / 55.3, 12.54. Archive 56.8 / 52.9 / 39.6, 15.23. Textures and targets 318 to 427 MB, station outside 549 MB, inside 457 MB.
 **Open.** Surface view 16 % slower than v34, cause unknown. Station memory.
 **Next.** Package v36, then the coverall for the crew.
+
+## Demo v40: the way to the rocket (25 December 2026, midday)
+**Problem.** The walk began on the launcher deck, in the dark. The owner calls this the most important place of the game and wants the depth of light of the best first-person games.
+**Built.** Corridor and exit tunnel from the owner's pictures, light computed beforehand with bounces, mirrored lamps, sky and sun, a clear first morning, grass, birds, a door, a running clock. Pressure door with a wheel on the Moon.
+**Found on the way.** Bushes, fence and light towers of the launch site were drawn with the spare material: the setting for repeated meshes was missing on nine materials. The first light bake had seams on every small face; welding the faces before the light layout removed them.
+**Tests.** Editor self-test 208 of 209; the failing check held the old length of the tunnel and is changed. Looked at in day and dawn light.

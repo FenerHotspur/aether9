@@ -30,6 +30,7 @@ namespace
 	constexpr double MouthYaw = -260.0, HallStart = -50.6, HallEnd = -34.0, TunnelEnd = 11.0;
 	FVector FromTunnel(const FVector& L) { return Mouth + FRotator(0.0, MouthYaw, 0.0).RotateVector(L); }
 	FVector ToTunnel(const FVector& P) { return FRotator(0.0, MouthYaw, 0.0).UnrotateVector(P - Mouth); }
+	const FVector CabinetAt(-49.0, -0.5, 1.02);         // koridorun sağ duvarı, tünel ekseninde
 	const FVector AlarmPost(5.0, -20.62, 28.56);       // güverte korkuluğunun önünde
 	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
 	FVector Out(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
@@ -72,8 +73,15 @@ void AA9ExpeditionController::EnterTunnel()
 			if (Hall[i] && i) { Hall[i]->SetRelativeLocation(Out(i == 1 ? FVector(-34.22, 0.566, 0.0) : FVector(-44.6, -0.08, 2.16)) * 100.0); }
 		}
 		// Rampaya götüren minibüs ağzın önünde bekler: ona varınca ekran kararır, güvertede açılır.
-		Van = AddMesh(TEXT("/Game/Aether9/Vehicles/Meshes/SM_AV_Minibus"), Tunnel, FTransform(FRotator(0.0, -8.0, 0.0), Out(FVector(16.5, -2.4, 0.02)) * 100.0));
+		Van = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Van"), Tunnel, FTransform(FRotator(0.0, -8.0, 0.0), Out(FVector(16.5, -2.4, 0.02)) * 100.0));
 		Grass = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Cim"), Tunnel, FTransform::Identity, false);
+		// Yangın dolabı: sağ duvarda, E ile açılıp kapanır.
+		for (int32 i = 0; i < 2; ++i)
+		{
+			Cabinet[i] = AddMesh(i ? TEXT("/Game/Aether9/EarthSide/Meshes/SM_KR_DolapKapak") : TEXT("/Game/Aether9/EarthSide/Meshes/SM_KR_Dolap"), Tunnel, FTransform::Identity, false);
+			if (Cabinet[i]) { Cabinet[i]->SetRelativeLocation(Out(CabinetAt + (i ? FVector(-0.25, 0.20, 0.0) : FVector::ZeroVector)) * 100.0); }
+		}
+		bCabinet = false; CabinetTurn = 0.f;
 		HallDoor = 0.f; Adapt = 1.f;
 	}
 	if (!BirdLoop) { BirdLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Kus")); }
@@ -90,6 +98,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	LiftSide = -1; TunnelOut = -1.f;
 	Camera->PostProcessSettings.AutoExposureBias = 0.f;
 	if (Tunnel) { Tunnel->DestroyComponent(); Tunnel = nullptr; }
+	for (TObjectPtr<UStaticMeshComponent>& C : Cabinet) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (Grass) { Grass->DestroyComponent(); Grass = nullptr; }
 	if (BirdLoop) { BirdLoop->Stop(); BirdLoop->DestroyComponent(); BirdLoop = nullptr; }
 	if (Van) { Van->DestroyComponent(); Van = nullptr; }
@@ -98,6 +107,13 @@ void AA9ExpeditionController::LeaveTunnel()
 	WalkAt = FVector(-9.2, -19.6, Deck);
 	WalkYaw = -48.f; WalkPitch = 34.f;            // güvertede ilk bakış: roket boydan boya
 	WalkSpeed = FVector::ZeroVector;
+}
+
+void AA9ExpeditionController::UseCabinet()
+{
+	if (!Cabinet[1]) { return; }
+	bCabinet = !bCabinet;
+	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.20f, bCabinet ? 1.75f : 1.45f);
 }
 
 void AA9ExpeditionController::TickTunnel(float Dt)
@@ -118,10 +134,12 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	Adapt = FMath::FInterpTo(Adapt, Deep, Dt, Deep > Adapt ? 0.6f : 1.1f);
 	const float Stops = Adapt * FMath::Lerp(1.25f, 0.45f, Dawn);
 	Camera->PostProcessSettings.AutoExposureBias = Stops;
-	for (UStaticMeshComponent* C : { Tunnel.Get(), Hall[0].Get(), Hall[1].Get(), Hall[2].Get(), Hall[3].Get(), Hall[4].Get() })
+	for (UStaticMeshComponent* C : { Tunnel.Get(), Hall[0].Get(), Hall[1].Get(), Hall[2].Get(), Hall[3].Get(), Hall[4].Get(), Cabinet[0].Get(), Cabinet[1].Get() })
 	{
 		if (C) { C->SetCustomPrimitiveDataFloat(0, FMath::Pow(2.f, Stops)); C->SetCustomPrimitiveDataFloat(1, FMath::Lerp(0.85f, 0.10f, Dawn)); C->SetCustomPrimitiveDataFloat(2, 1.f - Dawn); }
 	}
+	CabinetTurn = FMath::FInterpTo(CabinetTurn, bCabinet ? 1.f : 0.f, Dt, bCabinet ? 4.2f : 6.f);
+	if (Cabinet[1]) { Cabinet[1]->SetRelativeRotation(FRotator(0.0, -118.0 * CabinetTurn, 0.0)); }
 	// Duvar saati sabahın saatini gösterir: şafak kalkışı 05:40, gündüz kalkışı 09:20; yürüyüş boyunca ilerler.
 	const double Clock12 = (Dawn < 0.5f ? 33600.0 : 20400.0) + WalkTime;
 	const double Turn[3] = { Clock12 / 43200.0, FMath::Fmod(Clock12, 3600.0) / 3600.0, FMath::FloorToDouble(FMath::Fmod(Clock12, 60.0)) / 60.0 };
@@ -217,6 +235,7 @@ void AA9ExpeditionController::EndWalk()
 FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, float B, float C)
 {
 	if (Command == TEXT("yuru")) { BeginWalk(true); }
+	else if (Command == TEXT("dolap")) { UseCabinet(); }
 	else if (Command == TEXT("tunel")) { if (bWalk) { EnterTunnel(); WalkAt = FromTunnel(FVector(A, B, 0.0)); } }
 	else if (Command == TEXT("yer")) { LeaveTunnel(); WalkAt.X = A; WalkAt.Y = B; if (C > 0.f) { LiftAt = WalkAt.Z = C > 60.f ? Upper : Deck; LiftSide = C > 60.f ? 1 : -1; LiftV = 0.0; } }
 	else if (Command == TEXT("comel")) { WalkDuck = 1.f; WalkFall = -A; }
@@ -312,6 +331,11 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	const FVector Go = WalkSpeed * Dt;
 	if (!Try(WalkAt + Go) && !Try(WalkAt + FVector(Go.X, 0, 0)) && !Try(WalkAt + FVector(0, Go.Y, 0))) { WalkSpeed = FVector::ZeroVector; }
 
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }))
+	{
+		const FVector To = FromTunnel(CabinetAt) - WalkAt;
+		if (To.Size2D() < 1.6 && FVector::DotProduct(Out(To).GetSafeNormal2D(), FRotator(0.f, WalkYaw, 0.f).Vector()) > 0.6) { UseCabinet(); }
+	}
 	// Alarm kolu: önünde durup bakınca E ya da X.
 	if (LiftSide == -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && FVector::Dist2D(WalkAt, AlarmPost) < 1.7)
 	{

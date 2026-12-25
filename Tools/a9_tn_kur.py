@@ -50,8 +50,8 @@ return e;}};LL ll;'''
         su='float2 z=p.xy;' if kt!='TN_Yol' else 'float b=q.b(float3(lp.xy*.0052,3.))*.7+q.b(float3(lp.xy*.021,9.))*.3;float su=smoothstep(.535,.60,b+.05*smoothstep(-24.,-4.,p.x)-.05);float ne=smoothstep(.47,.56,b);r=lerp(lerp(r,r*.72,ne),.10,su);c*=(1.-.22*ne)*(1.-.38*su);N=normalize(lerp(N,Ng,su*.86));'
         m.cik(r,'MP_ROUGHNESS')
         L=m.n('TextureSample',texture=LM['KR' if kor else 'TN'],sampler_type=LIN);mel.connect_material_expressions(u1,'',L,'UVs')
-        fark=ad in('M_KR_Saat','M_KR_Kanat','M_KR_Ibre','M_KR_IbreK')
-        kod=(GUR if kt=='TN_Yol' else '')+LAMBA+'float3 p=lp*.01%s;float3 Ng=ll.yer(normalize(ng)),N=ll.yer(normalize(n)),V=ll.yer(normalize(cam-wp));float uz=length(cam-wp)*.01;%sfloat4 l=%s;l=l*l*4.;float3 e=ll.is(p,Ng,N,V,saturate(r),c,l,%s,Gok*Ac,%s,%s,Gun*Ac,uz,frac(52.98*frac(dot(Parameters.SvPosition.xy,float2(.0671,.00584)))));%s;float pu=1.-exp(-uz/70.);e=lerp(e,float3(.105,.105,.092),pu*.55);return e*Nit.x/Ac;'%('+float3(-34.22,-.566,0.)' if ad=='M_KR_Kanat' else '*0.+float3(-44.7,.08,2.16)' if fark and ad!='M_KR_Saat' else '',su,'float4(.47,.47,.45,.0)' if ad=='M_KR_Saat' else 'float4(.36,.37,.34,.0)' if fark else 'L',metal,'1.' if kor else '0.','0.' if kor or fark else 'G.rgb*G.rgb*4.',ek)
+        fark=ad in('M_KR_Dolap','M_KR_DolapIc','M_KR_Tup','M_KR_Etiket','M_KR_DolapKoyu','M_KR_DolapCelik','M_KR_Saat','M_KR_Kanat','M_KR_Ibre','M_KR_IbreK')
+        kod=(GUR if kt=='TN_Yol' else '')+LAMBA+'float3 p=lp*.01%s;float3 Ng=ll.yer(normalize(ng)),N=ll.yer(normalize(n)),V=ll.yer(normalize(cam-wp));float uz=length(cam-wp)*.01;%sfloat4 l=%s;l=l*l*4.;float3 e=ll.is(p,Ng,N,V,saturate(r),c,l,%s,Gok*Ac,%s,%s,Gun*Ac,uz,frac(52.98*frac(dot(Parameters.SvPosition.xy,float2(.0671,.00584)))));%s;float pu=1.-exp(-uz/70.);e=lerp(e,float3(.105,.105,.092),pu*.55);return e*Nit.x/Ac;'%('+float3(-34.22,-.566,0.)' if ad=='M_KR_Kanat' else '+float3(-49.,.40,1.02)' if ad in('M_KR_Dolap','M_KR_DolapIc','M_KR_Tup','M_KR_Etiket','M_KR_DolapKoyu','M_KR_DolapCelik') else '*0.+float3(-44.7,.08,2.16)' if fark and ad!='M_KR_Saat' else '',su,'float4(.47,.47,.45,.0)' if ad=='M_KR_Saat' else 'float4(.33,.33,.31,.0)' if ad=='M_KR_DolapIc' else 'float4(.42,.42,.40,.0)' if ad in('M_KR_Dolap','M_KR_Tup','M_KR_Etiket','M_KR_DolapKoyu','M_KR_DolapCelik') else 'float4(.36,.37,.34,.0)' if fark else 'L',metal,'1.' if kor else '0.','0.' if kor or fark else 'G.rgb*G.rgb*4.',ek)
         ac=m.n('ScalarParameter',parameter_name='Ac',default_value=1.,use_custom_primitive_data=True,primitive_data_index=0);gk=m.n('ScalarParameter',parameter_name='Gok',default_value=.6,use_custom_primitive_data=True,primitive_data_index=1)
         gu=m.n('ScalarParameter',parameter_name='Gun',default_value=1.,use_custom_primitive_data=True,primitive_data_index=2)
         gir=dict(Gun=gu,lp=lp,ng=m.n('VertexNormalWS'),n=m.n('PixelNormalWS'),cam=m.n('CameraPositionWS'),wp=m.n('WorldPosition'),c=c,r=r,Ac=ac,Gok=gk,mp=('Nit',))
@@ -67,7 +67,14 @@ return e;}};LL ll;'''
         for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_DEFAULT,max_texture_size=b).items(): t.set_editor_property(k,v)
         eal.save_loaded_asset(t);TK['KR_'+n]=t
     for n,kz,pz in(('Duvar',1.25,'.62'),('Yol',1.25,'.55'),('Kapi',1.3,'.48'),('Esya',1.2,'.45')): ic('M_KR_'+n,TK['KR_'+n],kaz=kz,puruz=pz)
-    ic('M_KR_Kanat',TK['KR_Kapi'],kaz=1.3,puruz='.45');ic('M_KR_Saat',TK['KR_Esya'],kaz=1.2,puruz='.4');ic('M_KR_Ibre',renk='.03,.03,.032',puruz='.6');ic('M_KR_IbreK',renk='.5,.02,.015',puruz='.6');ic('M_KR_Celik',renk='.24,.25,.26',puruz='.42',metal=.5);ic('M_KR_Koyu',renk='.045,.047,.052',puruz='.45');ic('M_KR_Kirmizi',renk='.5,.02,.015',puruz='.4')
+    ic('M_KR_Kanat',TK['KR_Kapi'],kaz=1.3,puruz='.45');ic('M_KR_Saat',TK['KR_Esya'],kaz=1.2,puruz='.4');DO=('M_KR_Dolap','M_KR_DolapIc','M_KR_Tup','M_KR_Etiket','M_KR_DolapKoyu','M_KR_DolapCelik')
+    ic('M_KR_Dolap',TK['KR_Esya'],kaz=1.2,puruz='.36');ic('M_KR_DolapIc',renk='.16,.016,.012',puruz='.5');ic('M_KR_Tup',renk='.52,.022,.016',puruz='.22');ic('M_KR_Etiket',renk='.62,.57,.46',puruz='.5');ic('M_KR_DolapKoyu',renk='.03,.03,.03',puruz='.5');ic('M_KR_DolapCelik',renk='.42,.42,.43',puruz='.28',metal=.6)
+    # dolap camı: tozlu, üstünde beyaz FIRE
+    t_=iceri(KK+'T_KR_Cam.png','Textures','T_KR_Cam')
+    for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_DEFAULT,max_texture_size=512).items(): t_.set_editor_property(k,v)
+    eal.save_loaded_asset(t_);m=Mat('M_KR_Cam','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);s_=m.n('TextureSample',texture=t_,sampler_type=LIN);ac=m.n('ScalarParameter',parameter_name='Ac',default_value=1.,use_custom_primitive_data=True,primitive_data_index=0)
+    m.cik(m.h('return lerp(float3(.30,.31,.29),float3(.36,.35,.32),s.r)*Nit.x/max(Ac,.1);',s=s_,Ac=ac,mp=('Nit',)),'MP_EMISSIVE_COLOR');m.cik(m.h('return saturate(s.r*.92+s.b*.9+.03);',M1,s=s_),'MP_OPACITY');m.bit()
+    ic('M_KR_Ibre',renk='.03,.03,.032',puruz='.6');ic('M_KR_IbreK',renk='.5,.02,.015',puruz='.6');ic('M_KR_Celik',renk='.24,.25,.26',puruz='.42',metal=.5);ic('M_KR_Koyu',renk='.045,.047,.052',puruz='.45');ic('M_KR_Kirmizi',renk='.5,.02,.015',puruz='.4')
     def dis(ad,kod,t):                                                      # dışarısı: a9_ex_kur.dunya ile aynı ışık
         m=Mat(ad,'Materials',two_sided=True);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('VertexNormalWS');uv=m.n('TextureCoordinate')
         k=m.h(GUR+kod,lp=lp,nw=nw,uv=uv,wp=wp,cam=cam,Y=m.n('TextureObject',texture=t,sampler_type=SLC))
@@ -78,7 +85,7 @@ return e;}};LL ll;'''
     dis('M_TN_Toprak','float a=q.b(lp*.011),b=q.b(lp*.0011),d=q.n(lp*.17);return lerp(float3(.070,.085,.030),float3(.165,.155,.080),smoothstep(.35,.68,b*.6+a*.4))*(.62+.62*d);',TK['Yol'])
 def ad_(n,k):
     k=__import__('re').sub(r'_\d{3}$','',k)
-    return 'KR_Kanat' if n=='SM_KR_Kanat' and k=='KR_Kapi' else 'KR_Ibre' if n in('SM_KR_Akrep','SM_KR_Yelkovan') else 'KR_IbreK' if n=='SM_KR_Saniye' else k+'_K' if n=='SM_KR_Koridor' and k in('TN_Tup','TN_Boya','TN_Tavan') else k
+    return dict(KR_Koyu='KR_DolapKoyu',KR_Celik='KR_DolapCelik').get(k,k) if 'Dolap' in n else 'KR_Kanat' if n=='SM_KR_Kanat' and k=='KR_Kapi' else 'KR_Ibre' if n in('SM_KR_Akrep','SM_KR_Yelkovan') else 'KR_IbreK' if n=='SM_KR_Saniye' else k+'_K' if n=='SM_KR_Koridor' and k in('TN_Tup','TN_Boya','TN_Tavan') else k
 def model(sms,n):
     x=iceri((KT if 'TN' in n else P+'Kaynak_Varliklar/Paket/Koridor/')+n+'.fbx','Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z)
     [x.set_material(i,eal.load_asset(G+'Materials/M_'+ad_(n,str(q.material_slot_name).split('.')[0]))) for i,q in enumerate(x.static_materials)]
@@ -97,6 +104,20 @@ def _():
     m.cik(m.h('return c*.6;',c=k),'MP_BASE_COLOR');m.cik(m.n('Constant',r=.7),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.1),'MP_SPECULAR')
     m.cik(m.h('float3 nw=float3(0.,0.,1.);'+HAVA+'am=float3(.30,.40,.56)*.62;am=lerp(am,float3(.030,.040,.070),Safak.x);float3 S=normalize(SunDir.xyz);float3 V=normalize(wp-cam);float ge=pow(saturate(dot(V,S)),3.)*.9+.22;float3 g=float3(1.75,1.45,.65)*ge*uv.y*(1.-Safak.x);return (c*am+c*g)*Nit.x;',c=k,wp=wp,cam=cam,uv=uv,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR')
     m.cik(m.h('float a=sin(t*1.7+p.x*.004+p.y*.003)*.6+sin(t*4.1+p.y*.02)*.25;return float3(a*3.2,a*1.6,0.)*uv.y*uv.y;',t=saat,p=wp,uv=uv),'MP_WORLD_POSITION_OFFSET');m.bit()
+@adim('Minibus')
+def _():
+    t=iceri(KT+'T_TN_Van.png','Textures','T_TN_Van')
+    for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,compression_no_alpha=False,max_texture_size=2048).items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t)
+    # çevre yansıması formülle: mavi gök, ak ufuk, yeşil çayır; güneşin parlaması gerçek ışıktandır
+    CEV='float3 V=normalize(wp-cam);float3 R=reflect(V,normalize(nw));float3 gk=lerp(float3(.72,.80,.92),float3(.16,.30,.62),pow(saturate(R.z),.55));gk=lerp(gk,float3(.030,.036,.070),Safak.x);float3 yr=lerp(float3(.10,.13,.045),float3(.012,.014,.016),Safak.x);float3 cv=lerp(yr,gk,smoothstep(-.06,.05,R.z));float fz=pow(1.-saturate(dot(-V,normalize(nw))),5.);'
+    def m_(ad,taban,met,puruz,isi,tek=False):
+        m=Mat(ad,'Materials',two_sided=False);uv=m.n('TextureCoordinate');s=m.n('TextureSample',texture=t);g=dict(s=(s,'RGBA')) if tek else {}
+        c=m.h('return %s;'%taban,**g) if tek else m.h('return float3(%s);'%taban);m.cik(m.h('return c*%s;'%(1-met*.9),c=c),'MP_BASE_COLOR');m.cik(m.n('Constant',r=0.),'MP_METALLIC')
+        r=m.h('return %s;'%puruz,M1,**(g or dict(c=c)));m.cik(r,'MP_ROUGHNESS');nw=m.n('PixelNormalWS')
+        m.cik(m.h('float3 am=lerp(float3(.30,.40,.56),float3(.026,.036,.068),Safak.x)*(.42+.30*nw.z);'+CEV+'return (c*am+%s)*Nit.x;'%isi,c=c,r=r,nw=nw,wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),mp=('Nit','Safak'),**g),'MP_EMISSIVE_COLOR');m.bit()
+    m_('M_TN_Van','s.rgb*.95',0.,'lerp(.06,.40,s.a)','cv*lerp(.05+.95*fz,.035+.40*fz,s.a)',True);m_('M_TN_Krom','.55,.56,.57',1.,'.2','cv*c*1.05');m_('M_TN_Lastik','.020,.020,.019',0.,'.85','0.');m_('M_TN_Merdiven','.45,.45,.43',.6,'.4','cv*c*.5')
+    m=Mat('M_TN_Golge','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_MODULATE);uv=m.n('TextureCoordinate');m.cik(m.h('float2 d=abs(uv-.5)*2.;float a=(1.-smoothstep(.45,1.,d.x))*(1.-smoothstep(.30,1.,d.y));return lerp(1.,.22,a).xxx;',uv=uv),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Saha')
 def _():
     # tünel ağzındaki çimenlik (yalnız bu sahnede): kıyısı titrek örtüyle zemine karışır; saha zemininin camsı parlaması kapanır
@@ -109,7 +130,7 @@ def _():
 @adim('Model')
 def _():
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['mesh']=[];R['yuva']=[]
-    for n in('SM_TN_Tunel','SM_TN_Cim','SM_KR_Koridor','SM_KR_Kanat','SM_KR_Akrep','SM_KR_Yelkovan','SM_KR_Saniye'): model(sms,n)
+    for n in('SM_TN_Tunel','SM_TN_Cim','SM_TN_Van','SM_KR_Koridor','SM_KR_Dolap','SM_KR_DolapKapak','SM_KR_Kanat','SM_KR_Akrep','SM_KR_Yelkovan','SM_KR_Saniye'): model(sms,n)
 @adim('Sesler')
 def _():
     for f in['SW_TN_Adim_%d'%i for i in(1,2,3,4)]+['SW_TN_Ugultu','SW_TN_Kus']:

@@ -266,6 +266,11 @@ private:
 	void EnterTunnel();
 	void LeaveTunnel();
 	void TickTunnel(float Dt);
+	/** Koridordaki yangın dolabı: 0 gövde ve tüp, 1 kapak. */
+	void UseCabinet();
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cabinet[2];
+	bool bCabinet = false;
+	float CabinetTurn = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Tunnel;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> TunnelHum;
 	float TunnelOut = -1.f;
