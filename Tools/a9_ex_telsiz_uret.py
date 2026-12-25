@@ -96,6 +96,13 @@ L = {
  'PS_Flash': "Halcyon Control to everyone outside. That was an air burst. You have seen the light. The sound is still coming. Get down, and stay away from glass.",
  'PS_Ten': "Ten seconds. Hold on to something.",
  'PS_Clear': "The wave has passed. Everyone call in. Slowly, one at a time.",
+ 'SL_Start': "The probe slid down that slope and went silent. The Sun has never reached the place it lies in. We can hear you only while you can see a mast that sees us. Go carefully.",
+ 'SL_Link': "Good, there you are. Faint, but clear.",
+ 'SL_Key': "The key is on its way. The clamps should open now.",
+ 'SL_Heavy': "That is a heavy load for the last slope. It is your decision.",
+ 'SL_Sun': "and if you can hear any of this, keep driving. You are almost. Wait. There you are. There you are!",
+ 'SL_Home': "The log is complete. It slid for nine minutes, and it kept writing the whole way down.",
+ 'SL_Walk': "Leave the rover. Follow your masts, they are still blinking. We will fetch it another day.",
  'EX_Lost': "Aether nine, Houston. We've lost your data. Nine, please respond.",
 }
 def yaz(): 

@@ -32,6 +32,7 @@
 #include "Mars/A9MarsLander.h"
 #include "Health/A9GymRoom.h"
 #include "Production/A9WorksRoom.h"
+#include "Defense/A9ShadowRun.h"
 #include "Living/A9Cave.h"
 #include "Industry/A9Geology.h"
 #include "InputCoreTypes.h"
@@ -851,7 +852,7 @@ bool AA9BaseSite::IsOnFloor(const FVector& P) const
 	return false;
 }
 
-bool AA9BaseSite::IsSeated() const { return (Lounge && Lounge->IsSeated()) || (Ops && Ops->IsInside()) || (IsValid(Orbit) && Orbit->IsOpen()) || Gym.IsValid() || Works.IsValid() || Cave.IsValid() || (Drone.IsValid() && Drone->IsOpen()) || (MarsShip.IsValid() && MarsShip->IsOpen()); }
+bool AA9BaseSite::IsSeated() const { return (Lounge && Lounge->IsSeated()) || (Ops && Ops->IsInside()) || (IsValid(Orbit) && Orbit->IsOpen()) || Gym.IsValid() || Works.IsValid() || Cave.IsValid() || DarkRun.IsValid() || (Drone.IsValid() && Drone->IsOpen()) || (MarsShip.IsValid() && MarsShip->IsOpen()); }
 
 void AA9BaseSite::OpenDrone(int32 Which)
 {
@@ -936,6 +937,15 @@ bool AA9BaseSite::AtWorks(const FVector& P) const
 	const FVector L = Local(H, P);
 	const double D = A9Base::Buildings()[H].DoorM * 100.0;
 	return L.X < -D * 0.35 && L.X > -D && FMath::Abs(L.Y) < 160.0;
+}
+
+bool AA9BaseSite::AtDark(const FVector& P) const
+{
+	constexpr int32 H = static_cast<int32>(EA9Building::Garage);
+	if (!A9Base::Running(Rec(), EA9Building::Garage) || !AA9ShadowRun::Ready()) { return false; }
+	const FVector L = Local(H, P);
+	const double D = A9Base::Buildings()[H].DoorM * 100.0;
+	return L.X > D + 60.0 && L.X < D + 420.0 && L.Y > 170.0 && L.Y < 420.0;      // kapının sağ yanı; kapının önü onarım ve hizmetindir
 }
 
 void AA9BaseSite::OpenOrbit(bool bJoin)
@@ -1023,6 +1033,7 @@ FString AA9BaseSite::Prompt(const FVector& P) const
 	if (PlanFor < 0 && AtBooks(P)) { return TEXT("E: Choose a book"); }
 	if (PlanFor < 0 && AtGym(P)) { return TEXT("E: Exercise room"); }
 	if (PlanFor < 0 && AtWorks(P)) { return TEXT("E: Workshop, water and garden"); }
+	if (PlanFor < 0 && AtDark(P)) { return TEXT("E: Drive to the dark crater   SHADOWLINE-14"); }
 	if (PlanFor < 0 && AtCave(P)) { return TEXT("E: Go down the rope into the cave"); }
 	if (PlanFor < 0 && AtLab(P)) { return FString::Printf(TEXT("E: Hand over the cores   %d"), A9Geo::Carried(B)); }
 	if (PlanFor == A9Base::N) { return PlanWhy.IsEmpty() ? FString(TEXT("SAFE TO LAND   E: Set the cargo landing place")) : FString::Printf(TEXT("NOT SAFE   %s"), *PlanWhy); }
@@ -1070,6 +1081,7 @@ bool AA9BaseSite::Use(const FVector& P)
 	if (PlanFor < 0 && AtBooks(P)) { OpenPanel(EPanel::Books); Sound(TEXT("SW_EX_Bip"), 0.3f); return true; }
 	if (PlanFor < 0 && AtGym(P)) { Gym = AA9GymRoom::Open(GetWorld(), false); return true; }
 	if (PlanFor < 0 && AtWorks(P)) { Works = AA9WorksRoom::Open(GetWorld()); return true; }
+	if (PlanFor < 0 && AtDark(P)) { DarkRun = AA9ShadowRun::Open(GetWorld()); return DarkRun.IsValid(); }
 	if (PlanFor < 0 && AtCave(P)) { Cave = AA9Cave::Open(GetWorld()); return Cave.IsValid(); }
 	if (PlanFor < 0 && AtLab(P))
 	{

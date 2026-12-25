@@ -856,6 +856,31 @@ Arrays, batteries, small night reactor, radiator	Paneller, aküler, küçük gec
 CARBON DIOXIDE	KARBONDİOKSİT
 MAIN BUS B OFF   CABIN FAN STOPPED   CO2 # MMHG	ana bara B kapalı   kabin fanı durdu   CO2 # mmHg
 CARBON DIOXIDE IN THE CABIN	kabinde karbondioksit
+The probe slid down that slope and went silent. The Sun has never reached the place it lies in. We can hear you only while you can see a mast that sees us. Go carefully.	Sonda o yamaçtan kaydı ve sustu. Yattığı yere Güneş hiç ulaşmadı. Seni ancak bizi gören bir direği görürken duyabiliriz. Dikkatli git.
+Good, there you are. Faint, but clear.	Güzel, işte oradasın. Zayıf ama net.
+The key is on its way. The clamps should open now.	Anahtar yolda. Kelepçeler şimdi açılmalı.
+That is a heavy load for the last slope. It is your decision.	Son yokuş için ağır bir yük. Karar senin.
+and if you can hear any of this, keep driving. You are almost. Wait. There you are. There you are!	ve bunun bir kısmını bile duyuyorsan sürmeye devam et. Neredeyse. Dur. İşte oradasın. İşte oradasın!
+The log is complete. It slid for nine minutes, and it kept writing the whole way down.	Kayıt eksiksiz. Dokuz dakika kaydı ve aşağı inene kadar yazmayı bırakmadı.
+Leave the rover. Follow your masts, they are still blinking. We will fetch it another day.	Aracı bırak. Direklerini izle, hâlâ yanıp sönüyorlar. Onu başka bir gün alırız.
+E: Drive to the dark crater   SHADOWLINE-14	E: Karanlık kratere git   SHADOWLINE-14
+E: Set up a mast   # left	E: Direk dik   # kaldı
+E: Pick the mast up	E: Direği topla
+Stop first	Önce dur
+Too steep for a mast	Direk için fazla dik
+The clamps are locked. The key can only come by radio	Kelepçeler kilitli. Anahtar yalnız telsizle gelebilir
+E: Take the probe's log   R: Take the ice core	E: Sondanın kaydını al   R: Buz karotunu al
+E: Take the probe's log	E: Sondanın kaydını al
+R: Take the ice core	R: Buz karotunu al
+E: Drive home	E: Eve dön
+Battery # %   Wheels # C	Akü % #   Tekerler # C
+Charging in the Sun	Güneşte şarj oluyor
+Wheel heaters on	Teker ısıtıcıları açık
+The grease is stiff. The motors pull harder	Yağ koyulaştı. Motorlar zorlanıyor
+The wheels only dig	Tekerler yalnız kazıyor
+You nearly rolled over. Slower in the turns	Az kalsın deviriyordun. Dönüşlerde yavaş
+Turn back	Geri dön
+Air for the way back only. Turn round	Yalnız dönüşe yetecek hava var. Geri dön
 Down # m/s, drift # m/s, tilt # degrees	İniş # m/s, kayma # m/s, eğim # derece
 # g for the crew, # m/s into the water	Ekibe # g, suya # m/s
 The Complete Expedition	Tam sefer

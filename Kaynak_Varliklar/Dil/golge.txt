@@ -1,0 +1,26 @@
+; SHADOWLINE-14 (25.12.2026). Sesler İngilizce kalır.
+The probe slid down that slope and went silent. The Sun has never reached the place it lies in. We can hear you only while you can see a mast that sees us. Go carefully.|Sonden gled ned ad skråningen og blev tavs. Solen har aldrig nået det sted, hvor den ligger. Vi kan kun høre jer, når I kan se en mast, der kan se os. Kør forsigtigt.|Sonda o yamaçtan kaydı ve sustu. Yattığı yere Güneş hiç ulaşmadı. Seni ancak bizi gören bir direği görürken duyabiliriz. Dikkatli git.
+Good, there you are. Faint, but clear.|Godt, der er du. Svagt, men klart.|Güzel, işte oradasın. Zayıf ama net.
+The key is on its way. The clamps should open now.|Nøglen er på vej. Klemmerne burde åbne nu.|Anahtar yolda. Kelepçeler şimdi açılmalı.
+That is a heavy load for the last slope. It is your decision.|Det er tung last til den sidste skråning. Det er din beslutning.|Son yokuş için ağır bir yük. Karar senin.
+and if you can hear any of this, keep driving. You are almost. Wait. There you are. There you are!|og hvis du kan høre noget af det her, så kør videre. Du er næsten. Vent. Der er du. Der er du!|ve bunun bir kısmını bile duyuyorsan sürmeye devam et. Neredeyse. Dur. İşte oradasın. İşte oradasın!
+The log is complete. It slid for nine minutes, and it kept writing the whole way down.|Loggen er komplet. Den gled i ni minutter, og den skrev hele vejen ned.|Kayıt eksiksiz. Dokuz dakika kaydı ve aşağı inene kadar yazmayı bırakmadı.
+Leave the rover. Follow your masts, they are still blinking. We will fetch it another day.|Efterlad køretøjet. Følg dine master, de blinker stadig. Vi henter det en anden dag.|Aracı bırak. Direklerini izle, hâlâ yanıp sönüyorlar. Onu başka bir gün alırız.
+E: Drive to the dark crater   SHADOWLINE-14|E: Kør til det mørke krater   SHADOWLINE-14|E: Karanlık kratere git   SHADOWLINE-14
+E: Set up a mast   # left|E: Rejs en mast   # tilbage|E: Direk dik   # kaldı
+E: Pick the mast up|E: Tag masten med|E: Direği topla
+Stop first|Stands først|Önce dur
+Too steep for a mast|For stejlt til en mast|Direk için fazla dik
+The clamps are locked. The key can only come by radio|Klemmerne er låst. Nøglen kan kun komme over radioen|Kelepçeler kilitli. Anahtar yalnız telsizle gelebilir
+E: Take the probe's log   R: Take the ice core|E: Tag sondens log   R: Tag iskernen|E: Sondanın kaydını al   R: Buz karotunu al
+E: Take the probe's log|E: Tag sondens log|E: Sondanın kaydını al
+R: Take the ice core|R: Tag iskernen|R: Buz karotunu al
+E: Drive home|E: Kør hjem|E: Eve dön
+Battery # %   Wheels # C|Batteri # %   Hjul # C|Akü % #   Tekerler # C
+Charging in the Sun|Lader i Solen|Güneşte şarj oluyor
+Wheel heaters on|Hjulvarmere tændt|Teker ısıtıcıları açık
+The grease is stiff. The motors pull harder|Fedtet er stift. Motorerne trækker hårdere|Yağ koyulaştı. Motorlar zorlanıyor
+The wheels only dig|Hjulene graver kun|Tekerler yalnız kazıyor
+You nearly rolled over. Slower in the turns|Du var ved at vælte. Langsommere i svingene|Az kalsın deviriyordun. Dönüşlerde yavaş
+Turn back|Vend om|Geri dön
+Air for the way back only. Turn round|Kun luft til hjemturen. Vend om|Yalnız dönüşe yetecek hava var. Geri dön

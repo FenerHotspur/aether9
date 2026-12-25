@@ -385,6 +385,9 @@ private:
 	void PlaceCave();
 	bool AtCave(const FVector& P) const;
 	TWeakObjectPtr<class AA9Cave> Cave;
+	/** SHADOWLINE-14: garajın kapısından yola çıkılır. */
+	bool AtDark(const FVector& P) const;
+	TWeakObjectPtr<class AA9ShadowRun> DarkRun;
 	FVector CaveAt = FVector::ZeroVector;
 	bool bCaveSought = false;
 	TWeakObjectPtr<class AA9GymRoom> Gym;
