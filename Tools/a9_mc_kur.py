@@ -9,6 +9,7 @@ def _():
         t=iceri(K+'Doku/%s.png'%n,KL,n)
         for a,v in dict(srgb=s,compression_settings=TC.TC_BC7,compression_no_alpha=False,max_texture_size=b,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): t.set_editor_property(a,v)
         eal.save_loaded_asset(t);T[n]=t
+exec(open(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())+'Tools/a9_yansima.py',encoding='utf-8').read())   # odaların lamba ve oda yansıması
 @adim('Malzemeler')
 def _():
     for ad,lm in(('M_MC_Kokpit',1),('M_MC_Parca',0)):

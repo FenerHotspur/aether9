@@ -24,6 +24,7 @@ def _():
             L.append(doku(PH+'%s/textures/%s_%s_2k.jpg'%(kl,ad,ek),'T_LN_%s_%s'%(ad,ek[0].upper()),c,s,mx,**kw))
         D[ad]=L
 UST='4.'   # a9_ln_mesh.py ISIK_UST
+exec(open(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())+'Tools/a9_yansima.py',encoding='utf-8').read())   # odaların lamba ve oda yansıması
 @adim('Oda malzemeleri')
 def _():
     # Işık önceden pişti: taban renk x ışık, ışıma çıkışından verilir (Guc = lambaların açıklığı). Güneş ve üs lambaları yine gerçek zamanlıdır.

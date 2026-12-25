@@ -5,6 +5,7 @@ _p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_e=ope
 exec(_e.split("@adim('Dunya malzemeleri')")[0]);exec('def modeller('+_e.split('def modeller(')[1].split("@adim(")[0])
 def kaydet(): json.dump(R,open(P+'Saved/A9_US_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
 G='/Game/Aether9/Moonbase/';KM=P+'Kaynak_Varliklar/Moonbase/Modeller/'
+exec(open(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())+'Tools/a9_yansima.py',encoding='utf-8').read())   # odaların lamba ve oda yansıması
 @adim('Us malzemeleri')
 def _():
     # basılan kabuk: Kesim = basılan katman (kesirli). Son kordon hâlâ sıcaktır (Sicak).
