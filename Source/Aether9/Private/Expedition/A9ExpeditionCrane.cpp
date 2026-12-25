@@ -94,8 +94,8 @@ void AA9ExpeditionController::EnterCrane()
 	const double Dy[] = { 1.2816, 1.0272, 0.7728, 0.5184 };
 	for (int32 i = 0; i < 4; ++i) { Crane.Needle[i] = AddMesh(Root9 + TEXT("Ibre"), Crane.House, FTransform(FRotator(-23.0, 0.0, 0.0), ToUe(FVector(2.910, Dy[i], 0.9292)) * 100.0, FVector(1.5)), false); CraneDial[i] = -135.f; }
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.40f, 0.8f);
-	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Mars"), 0.55f, 0.62f);
-	if (!MotorLoop) { MotorLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Motor")); }
+	DriveRpm = 0.0; CraneStart = 0.f;
+	StartMotor(2);
 	UE_LOG(LogA9Crane, Display, TEXT("[A9] VINC bindi"));
 }
 
@@ -105,7 +105,7 @@ void AA9ExpeditionController::LeaveCrane()
 	bCrane = false;
 	for (TObjectPtr<UStaticMeshComponent>* C : { &Crane.Cab, &Crane.Lever[0], &Crane.Lever[1], &Crane.Lever[2], &Crane.Needle[0], &Crane.Needle[1], &Crane.Needle[2], &Crane.Needle[3] }) { if (*C) { (*C)->DestroyComponent(); *C = nullptr; } }
 	if (Crane.House) { Crane.House->SetVisibility(true, false); }
-	if (MotorLoop) { MotorLoop->SetVolumeMultiplier(0.001f); }
+	StopMotor(true);
 	CraneInput = FVector::ZeroVector;
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.40f, 0.8f);
 	UE_LOG(LogA9Crane, Display, TEXT("[A9] VINC indi"));
@@ -191,8 +191,9 @@ void AA9ExpeditionController::TickCrane(float Dt)
 
 	if (!bCrane) { return; }
 	const double Work = FMath::Clamp(FMath::Abs(CraneRate.X) / SlewMax + FMath::Abs(CraneRate.Y) / LuffMax + FMath::Abs(CraneRate.Z) / HoistMax, 0.0, 1.0);
-	DriveRpm = FMath::FInterpTo(static_cast<float>(DriveRpm), static_cast<float>(700.0 + 1100.0 * Work + 300.0 * Share), Dt, 3.f);
-	if (MotorLoop) { MotorLoop->SetPitchMultiplier(FMath::Clamp(static_cast<float>(DriveRpm) / 1300.f, 0.4f, 2.f)); MotorLoop->SetVolumeMultiplier(0.30f + 0.20f * static_cast<float>(Work)); }
+	CraneStart += Dt;
+	DriveRpm = FMath::FInterpTo(static_cast<float>(DriveRpm), static_cast<float>(CraneStart < 1.05f ? 0.0 : FMath::Max(MotorIdle(CraneStart), 600.0 + 1150.0 * Work + 300.0 * Share * Work)), Dt, CraneStart < 2.5f ? 7.f : 3.f);
+	TickMotor(CraneStart, static_cast<float>(DriveRpm), static_cast<float>(FMath::Clamp(0.65 * Work + 0.5 * Share * Work, 0.0, 1.0)), 0.f, true, Dt);
 	const float Show[] = { static_cast<float>(CraneLuff / 90.0), static_cast<float>(CraneLifted / 30000.0), static_cast<float>(Reach / 24.0), static_cast<float>(Share / 1.2) };
 	for (int32 i = 0; i < 4; ++i)
 	{

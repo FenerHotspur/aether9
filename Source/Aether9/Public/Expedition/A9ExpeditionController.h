@@ -359,7 +359,13 @@ private:
 	/** Kabin, direksiyon, vites kolu, beş ibre. */
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cab[8];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Patrol;
-	UPROPERTY(Transient) TObjectPtr<UAudioComponent> MotorLoop;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Motor[9];      // dört devir x (gaz kesik, yük), yol sesi
+	int32 MotorKind = 0;
+	float MotorLoad = 0.f, CraneStart = 0.f;
+	void StartMotor(int32 Which);
+	void StopMotor(bool bRunDown);
+	double MotorIdle(float Since) const;
+	void TickMotor(float Since, float Rpm, float Load, float Speed, bool bRoad, float Dt);
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Press;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> CountClock;
 	int32 CountShown = MAX_int32;
