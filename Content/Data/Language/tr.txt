@@ -3983,6 +3983,7 @@ Needs seal rubber or one spare part	Conta lastiği ya da bir yedek parça gerekl
 Sealed	Kapatıldı
 Hold E: Seal the hole	E basılı: Deliği kapat
 Air rushes out here. Cover the hole	Hava buradan kaçıyor. Deliği kapat
+The leak robot welded a plate over the hole in the production floor	Kaçak robotu üretim katındaki deliğe sac kaynattı
 Resistance machine	Direnç aleti
 Treadmill	Koşu bandı
 Bicycle	Bisiklet

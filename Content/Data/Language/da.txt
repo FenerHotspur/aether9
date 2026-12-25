@@ -3983,6 +3983,7 @@ Needs seal rubber or one spare part	Kræver tætningsgummi eller en reservedel
 Sealed	Tættet
 Hold E: Seal the hole	Hold E: Tæt hullet
 Air rushes out here. Cover the hole	Luften strømmer ud her. Dæk hullet
+The leak robot welded a plate over the hole in the production floor	Lækagerobotten svejsede en plade over hullet i produktionshallen
 Resistance machine	Styrkemaskine
 Treadmill	Løbebånd
 Bicycle	Cykel

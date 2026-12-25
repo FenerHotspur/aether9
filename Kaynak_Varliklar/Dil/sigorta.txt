@@ -11,3 +11,4 @@ Needs seal rubber or one spare part|Kræver tætningsgummi eller en reservedel|C
 Sealed|Tættet|Kapatıldı
 Hold E: Seal the hole|Hold E: Tæt hullet|E basılı: Deliği kapat
 Air rushes out here. Cover the hole|Luften strømmer ud her. Dæk hullet|Hava buradan kaçıyor. Deliği kapat
+The leak robot welded a plate over the hole in the production floor|Lækagerobotten svejsede en plade over hullet i produktionshallen|Kaçak robotu üretim katındaki deliğe sac kaynattı

@@ -409,6 +409,8 @@ void A9Floor::Air(FA9BaseRecord& B, float Hours, TArray<FString>& News)
 		// Oyuncu gelmezse mürettebat dört saat sonra dışarıdan yamalar.
 		F.HoleHours += Hours;
 		if (F.HoleHours > 4.f && A9Base::People(B) > 0 && B.Parts >= 1.f) { B.Parts -= 1.f; F.Patches.AddUnique(F.HoleSpot); F.HoleMm = F.Plug = 0.f; News.Add(TEXT("The crew closed the hole in the production floor from outside")); }
+		// Mürettebat ya da yedek parça yoksa da oda sonsuza dek kapalı kalmaz: kaçak robotu 10 saatte sac kaynatır.
+		else if (F.HoleHours > 10.f) { F.Patches.AddUnique(F.HoleSpot); F.HoleMm = F.Plug = F.PlugHours = 0.f; News.Add(TEXT("The leak robot welded a plate over the hole in the production floor")); }
 	}
 	else if (F.AirKpa < RoomKpa)
 	{
@@ -439,8 +441,15 @@ bool A9Floor::AirTest(FString& Out)
 	const bool bFixed = Patch(B, Why) && B.Floor.HoleMm == 0.f && B.Floor.Patches.Num() == 1;
 	for (int32 i = 0; i < 100; ++i) { Air(B, 0.01f, N); }
 	const bool bBack = B.Floor.AirKpa > RoomKpa - 0.1f && B.Oxygen < 95.f;
+	// Kimse yok, parça yok: oda yine de kurtulur.
+	FA9BaseRecord Alone;
+	Alone.Oxygen = 100.f; Alone.Parts = 0.f;
+	Open(Alone);
+	Puncture(Alone, 60.f);
+	for (int32 i = 0; i < 1300; ++i) { Air(Alone, 0.01f, N); }
+	const bool bAlone = Alone.Floor.HoleMm == 0.f && Alone.Floor.AirKpa > OutKpa;
 	Out = FString::Printf(TEXT("60 mm delik: kapı %.0f dk sonra kapanır; kağıda ivme 40 cm'de %.1f, 10 cm'de %.0f cm/s2; açıkken macun tutmaz %d, kağıt yırtılır %d (%.2f kPa), yama %d, hava döner %d"), T * 60.f, Far, Close, bBlown, bTears, Slow, bFixed, bBack);
-	return bHole && T > 0.1f && T < 0.5f && Close > 162.f && Far < 40.f && bShut && bBlown && Slow < 0.6f && bTears && bFixed && bBack;
+	return bHole && T > 0.1f && T < 0.5f && Close > 162.f && Far < 40.f && bShut && bBlown && Slow < 0.6f && bTears && bFixed && bBack && bAlone;
 }
 
 bool A9Floor::RobotsTest(FString& Out)

@@ -55,6 +55,7 @@ namespace
 			if (!World) { return; }
 			AA9WorksRoom* G = nullptr;
 			for (TActorIterator<AA9WorksRoom> It(World); It; ++It) { G = *It; }
+			if (Args.Num() > 1 && Args[0] == TEXT("ac")) { Rec().Floor.HoleMm = 0.f; Rec().Floor.AirKpa = A9Floor::RoomKpa; Rec().Floor.Patches.Reset(); }      // sınama: hava dolu, yamasız
 			if (Args.Num() && Args[0] == TEXT("ac") && !G) { G = AA9WorksRoom::Open(World); }
 			UE_LOG(LogA9Floor, Display, TEXT("[A9] ATOLYE %s"), G ? *G->Debug(Args) : TEXT("oda kapali"));
 		}));
