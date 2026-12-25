@@ -131,9 +131,9 @@ void AA9ExpeditionController::LakeRead(int32 Way)
 	}
 	// Kapalıyken: en son okunan (yarım kalan) kitap; açıkken yukarı aşağı başka kitaba geçer. Metni olmayan kitap atlanır.
 	if (Way == 0 && At[LakeBook] == 0) { for (int32 i = 0; i < A9Books::Count; ++i) { if (At[i] > 0) { LakeBook = i; break; } } }
-	const int32 Step = Way < 0 ? -1 : 1;
-	if (Way != 0) { LakeBook = (LakeBook + Step + A9Books::Count) % A9Books::Count; }
-	for (int32 i = 0; i < A9Books::Count && !A9Books::Exists(LakeBook); ++i) { LakeBook = (LakeBook + Step + A9Books::Count) % A9Books::Count; }
+	const int32 Hop = Way < 0 ? -1 : 1;
+	if (Way != 0) { LakeBook = (LakeBook + Hop + A9Books::Count) % A9Books::Count; }
+	for (int32 i = 0; i < A9Books::Count && !A9Books::Exists(LakeBook); ++i) { LakeBook = (LakeBook + Hop + A9Books::Count) % A9Books::Count; }
 	if (!A9Books::Exists(LakeBook)) { return; }
 	LakeReader->Open(LakeBook, At[LakeBook]);
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kayit"), 0.2f);
