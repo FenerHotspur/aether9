@@ -6,6 +6,7 @@
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Audio/A9PlanetAir.h"
 #include "Components/AudioComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -445,6 +446,12 @@ void AA9MarsLander::Tick(float DeltaSeconds)
 		const FVector Want = Over == A9MarsLanding::EEnd::Lost ? (RestUp + Side * 1.1).GetSafeNormal() : RestUp;
 		S.Up = FMath::VInterpTo(S.Up, Want, Dt, Over == A9MarsLanding::EEnd::Lost ? 0.9f : 3.f).GetSafeNormal();
 		S.P.Z = FMath::FInterpTo(S.P.Z, RestZ - (Over == A9MarsLanding::EEnd::Hard ? 0.35 : 0.06), static_cast<double>(Dt), 4.0);
+	}
+	// Kabinde ses gövdeden gelir ve toktur; dışarıda ince karbondioksit tizleri yutar, uzaklaştıkça daha çok.
+	if (Motor)
+	{
+		Motor->SetLowPassFilterEnabled(true);
+		Motor->SetLowPassFilterFrequency(Eye0 == 3 || !Eye ? 5200.f : A9PlanetAir::Ceiling(A9PlanetAir::EWorld::Mars, FVector::Dist(Eye->GetActorLocation(), GetActorLocation()) * 0.01));
 	}
 	if (Motor && Motor->IsPlaying() && Over == A9MarsLanding::EEnd::None) { Motor->SetPitchMultiplier(0.72f + 0.32f * static_cast<float>(S.Throttle)); Motor->SetVolumeMultiplier((Eye0 == 2 ? 0.35f : Eye0 == 3 ? 0.6f : 0.75f) * (0.35f + 0.65f * static_cast<float>(S.Throttle))); }
 	Pose(Dt);

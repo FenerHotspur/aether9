@@ -1,0 +1,27 @@
+AETHER9 - Architecture & PBR Surface Asset Pack (1969-1974)
+
+=================================================================
+
+FILE: 01_sidewalk_concrete_slabs.jpg
+CATEGORY: Kaldırım (Weathered Concrete Sidewalk)
+PROMPT: Ultra-photorealistic high-detail top-down and three-quarter architectural texture reference photograph of weathered 1969-1974 coastal Florida residential and base concrete sidewalks, expansion joints filled with fine sand and tiny tufts of green crabgrass, brushed broom-finish aggregate concrete slabs, subtle hairline cracks, faint sunlit tire marks, slight chipped curb edges, crisp afternoon sunlight revealing micro-pitting and salt weathering, strictly late-1960s to early-1970s realism, 35mm Kodak film photography, ultra-sharp PBR texture detail.
+
+FILE: 02_poured_concrete_wall.jpg
+CATEGORY: Beton (Board-Form Poured Concrete)
+PROMPT: Ultra-photorealistic straight-on orthographic architectural PBR texture reference photograph of aged 1969-1974 poured-in-place reinforced concrete walls for NASA base structures and coastal Florida foundations. Visible wooden board-form impressions, recessed form-tie bolt holes, subtle moisture staining, faint vertical rust streaks below embedded steel plates, salt efflorescence patches, tiny air-bubble pitting, hairline shrinkage cracks, bright even daylight with crisp surface relief, strictly 1960s-1970s historical realism, ultra-sharp material fidelity.
+
+FILE: 03_ranch_house_exterior_walls.jpg
+CATEGORY: Ev Duvarları (1969-1974 Stucco & Siding Walls)
+PROMPT: Ultra-photorealistic straight-on architectural material reference photograph showcasing weathered 1969-1974 Florida mid-century ranch house exterior walls side by side: pale pastel mint-green and sun-faded cream painted stucco over concrete block, subtle chalking paint wear, horizontal painted redwood siding accents, concrete foundation baseboard with slight coastal algae stains, exterior electrical conduit box, crisp bright afternoon sunlight casting micro-shadow texture across the stucco bumps, strictly late-1960s suburban base housing realism, ultra-sharp detail.
+
+FILE: 04_ranch_house_exterior_doors.jpg
+CATEGORY: Ev Kapıları (1969-1974 Exterior Doors Collection)
+PROMPT: Ultra-photorealistic crisp front-facing architectural asset sheet photograph of three authentic weathered 1969-1974 Florida mid-century ranch house exterior doors mounted in painted stucco wall bays: (1) sun-faded turquoise wooden mid-century front door with three small geometric frosted glass windows and tarnished brass knob, (2) cream solid-panel wooden door with aluminum-framed mesh screen door and rusted hinges, (3) weathered utility steel service door with louvered vent grille and chipped paint. Concrete doorstep, vintage wall porch sconce, crisp even afternoon sunlight, strictly 1969-1974 historical realism, ultra-sharp PBR detail.
+
+FILE: 05_ranch_house_windows.jpg
+CATEGORY: Pencereler (1969-1974 Jalousie, Sliding & Picture Windows)
+PROMPT: Ultra-photorealistic crisp front-facing architectural asset reference photograph of authentic 1969-1974 coastal Florida mid-century ranch house windows set into weathered cream painted stucco walls: classic aluminum-framed jalousie louver glass window, horizontal sliding aluminum frame window with weathered bug screen and salt oxidation spots, and wide picture window with dusty glass reflections of pine trees and blue sky, concrete window sills with faint rainwater drip streaks and tiny flaking paint edges, crisp bright natural daylight, strictly late-1960s to early-1970s realism, ultra-sharp detail.
+
+FILE: 06_ranch_house_roof_shingles.jpg
+CATEGORY: Çatılar (Asphalt 3-Tab Shingles, Flashing & Gutters)
+PROMPT: Ultra-photorealistic elevated three-quarter architectural photograph of authentic weathered 1969-1974 Florida coastal ranch house roof materials and assemblies under bright afternoon sun: worn charcoal-gray and sun-bleached brown asphalt 3-tab shingles with curling corners, granular mineral wear, faint dark algae streaks, tarnished galvanized metal flashing and roof vent pipe, rusted aluminum rain gutter with dried pine needles, white painted wooden fascia board showing slight peeling paint, blue sky and pine treetops, strictly 1969-1974 historical realism, ultra-sharp PBR material detail.

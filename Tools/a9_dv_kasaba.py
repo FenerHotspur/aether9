@@ -23,6 +23,7 @@ koy('beton',np.float32((140,148,152))+gur(300,300,1.,10)+gur(300,300,12,90),1046
 for i,(ad,c) in enumerate(dict(celik=(146,148,146),koyu=(46,44,42),beyaz=(212,210,200),krem=(206,198,172),mavi=(38,66,112),kahve=(110,82,54)).items()): koy(ad,np.float32(c[::-1])*(1+gur(90,90,4,.3)),1350+i*94,1394)
 cv2.imwrite(K+'T_DV_Kasaba.png',A)
 exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Kasaba'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
+import json;_j=json.load(open(K+'T_DV_Mahalle.json'));MY,MOL,MAY=_j['Y'],_j['OL'],_j['AY'];exec(open('/home/claude/aether9/Tools/a9_dv_kapla.py',encoding='utf-8').read())
 def bit(ad): fbx(ad);V.clear();F.clear();U.clear();M.clear()
 UV4=((0,1),(1,1),(1,0),(0,0))
 def on(x0,x1,z0,z1,ad,y=0.,uv=UV4): q([(x0,y,z0),(x1,y,z0),(x1,y,z1),(x0,y,z1)],[bol(ad,*v) for v in uv])       # -y'ye bakan
@@ -30,13 +31,13 @@ def yan(y0,y1,z0,z1,ad,x,s=1,uv=UV4): q([(x,y0,z0),(x,y1,z0),(x,y1,z1),(x,y0,z1)
 def ust(x0,x1,y0,y1,z,ad): q([(x0,y0,z),(x1,y0,z),(x1,y1,z),(x0,y1,z)],[bol(ad,*v) for v in UV4])
 def arka(x0,x1,z0,z1,ad,y): q([(x1,y,z0),(x0,y,z0),(x0,y,z1),(x1,y,z1)],[bol(ad,*v) for v in UV4])
 # ---- postane 18 x 13 m
-W,D,H=9.,13.,5.1;on(-W,W,.0,3.2,'p_on');on(-W,W,3.2,H,'p_ust');yan(0,D,0,H,'p_yan',W);yan(0,D,0,H,'p_yan',-W,-1,((1,1),(0,1),(0,0),(1,0)));arka(-W,W,0,H,'p_ust',D);ust(-W,W,0,D,H-.25,'p_cati')
+W,D,H=9.,13.,5.1;on(-W,W,.0,3.2,'p_on');on(-W,W,3.2,H,'p_ust');yan(0,8.4,0,H-.5,'p_yan',W+.02)
+kapla([(W,0,0),(W,D,0),(W,D,H),(W,0,H)],'krem');kapla([(-W,D,0),(-W,0,0),(-W,0,H),(-W,D,H)],'krem');kapla([(W,D,0),(-W,D,0),(-W,D,H),(W,D,H)],'krem')
+for a,b in(((W+.03,0),(W+.03,D)),((-W-.03,D),(-W-.03,0)),((W,D+.03),(-W,D+.03))): kapla([(*a,.1),(*b,.1),(*b,.42),(*a,.42)],'temel',o=(0,0,.1));kapla([(*a,H-.55),(*b,H-.55),(*b,H),(*a,H)],'kalip');ust(-W,W,0,D,H-.25,'p_cati')
 on(-W-1.2,W-.9,3.0,3.95,'p_sac',-1.7);ust(-W-1.2,W-.9,-1.7,0,3.95,'p_cati');q([(-W-1.2,0,3.),(W-.9,0,3.),(W-.9,-1.7,3.),(-W-1.2,-1.7,3.)],[bol('beton',.5,.5)]*4);yan(-1.7,0,3.,3.95,'beton',W-.9);yan(-1.7,0,3.,3.95,'beton',-W-1.2,-1)
 for a in(-W-.1,W+.1): ku((a,D/2,H),(.3,D+.3,.25),'beton')
 for b in(-.1,D+.1): ku((0,b,H),(2*W+.3,.3,.25),'beton')
-ku((0,D/2-1.6,.05),(2*W+7,D+6.2,.12),'beton',yz={4:None})
-for i in range(8):
-    for j in range(6): ust(-W-3.5+i*3.125,-W-3.5+(i+1)*3.125,-4.7+j*3.2,-4.7+(j+1)*3.2,.112,'p_kal')
+kaplakutu((0,D/2-1.6,.05),(2*W+7,D+6.2,.12),'kaldirim',yok=(5,))
 ku((-1,5,H+.4),(1.6,1.2,1.0),'l_hava');bo((4,7,H-.2),(4,7,H+.7),.08,'celik',8);bo((-W-1.7,-2.4,.1),(-W-1.7,-2.4,9.),.055,'celik',10,.035);bo((-W-1.7,-2.4,9.),(-W-1.7,-2.4,9.15),.09,'celik',10)
 bit('SM_DV_Postane')
 # ---- lojman 25 x 10 m, iki kat; galeri önde

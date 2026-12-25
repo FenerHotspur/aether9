@@ -528,8 +528,10 @@ void AA9ExpeditionController::BuildSite()
 		WindSock = AddMesh(FString(EdMesh) + TEXT("SM_DV_Tulum"), Pad, FTransform(FVector(-1300.0, -1100.0, 630.0)), false);
 		Place(TEXT("Postane"), 36.0, 62.0, 0.12, -90.0);                     // 7. kasaba
 		Place(TEXT("Bayrak"), 38.4, 51.3, 9.0, -20.0);
-		for (const double Y : { 84.0, 104.0, 124.0, 144.0 }) { Place(TEXT("Ev"), 36.2, Y, 0.12, -90.0); }
-		Place(TEXT("Lojman"), 57.0, 145.0, 0.12, 90.0);
+		// Dört ev, dört boya ve kapı (Tools/a9_dv_mahalle.py, sahibin mimari paketi). Model yoksa eski ev durur.
+		const TCHAR* Homes[] = { TEXT("EvA"), TEXT("EvC"), TEXT("EvB"), TEXT("EvD") };
+		for (int32 i = 0; i < 4; ++i) { if (!Place(Homes[i], 36.2, 84.0 + 20.0 * i, 0.12, -90.0)) { Place(TEXT("Ev"), 36.2, 84.0 + 20.0 * i, 0.12, -90.0); } }
+		if (!Place(TEXT("Blok"), 57.0, 145.0, 0.12, 90.0)) { Place(TEXT("Lojman"), 57.0, 145.0, 0.12, 90.0); }
 		Patrol = Place(TEXT("Vagon"), 45.6, 120.0, 0.145, 90.0);
 		if (UStaticMesh* CarMesh = LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + TEXT("SM_DV_Vagon")), nullptr, LOAD_NoWarn | LOAD_Quiet))
 		{

@@ -23,7 +23,15 @@ exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya
 W,De,Z1,Z2,Z3=18.,12.,4.6,8.0,13.0;YZ=[(1,0,W,De),(0,1,De,W),(-1,0,W,De),(0,-1,De,W)]
 def f_(i):                                                               # i. cephenin yerel ekseni: u sağa, v dışa
     c,s=[(1,0),(0,1),(-1,0),(0,-1)][i];d=De if i%2==0 else W;return lambda u,v,z:(u*c+(d+v)*s,u*s-(d+v)*c,z)
-def pl(r,u0,u1,z0,z1,ad,v=0.,v1=None,uv=(0,1)): v1=v if v1 is None else v1;q([r(u0,v,z0),r(u1,v,z0),r(u1,v1,z1),r(u0,v1,z1)],[bol(ad,uv[0],1),bol(ad,uv[1],1),bol(ad,uv[1],0),bol(ad,uv[0],0)])
+import json;_j=json.load(open(K+'T_DV_Mahalle.json'));MY,MOL,MAY=_j['Y'],_j['OL'],_j['AY'];exec(open('/home/claude/aether9/Tools/a9_dv_kapla.py',encoding='utf-8').read())
+_ku=ku
+def ku(c,s,ad,yz={},**x):                                                # düz beton: kalıp izli, gerçek ölçüde (sahibin mimari paketi)
+    if ad!='dbeton': return _ku(c,s,ad,yz,**x)
+    kaplakutu(c,s,'kalip',yok=tuple(yz)+(5,));[_ku(c,s,v,{k:(v if k==n else None) for k in range(6)}) for n,v in yz.items() if v]
+def pl(r,u0,u1,z0,z1,ad,v=0.,v1=None,uv=(0,1)):
+    v1=v if v1 is None else v1;P=[r(u0,v,z0),r(u1,v,z0),r(u1,v1,z1),r(u0,v1,z1)]
+    if ad=='dbeton': return kapla(P,'kalip')
+    q([r(u0,v,z0),r(u1,v,z0),r(u1,v1,z1),r(u0,v1,z1)],[bol(ad,uv[0],1),bol(ad,uv[1],1),bol(ad,uv[1],0),bol(ad,uv[0],0)])
 def kt(r,u0,u1,v0,v1,z0,z1,ad): a,b=np.array(r((u0+u1)/2,(v0+v1)/2,(z0+z1)/2)),np.abs(np.array(r(u1,v1,z1))-np.array(r(u0,v0,z0)));ku(a,b,ad)
 for i in range(4):
     r=f_(i);h=W if i%2==0 else De;n=6 if i%2==0 else 4;b=2*h/n
@@ -39,7 +47,7 @@ for i in range(4):
         pl(r,a0+.6,a1-.6,zw0,zw1,'ust',.35);q([r(a0,.0,zb1),r(a0+.0,D,zw1+.25),r(a1,D,zw1+.25),r(a1,0,zb1)],[bol('egim',*t) for t in((0,0),(0,1),(1,1),(1,0))]);pl(r,a0,a1,zw1,zw1+.25,'kor',D);pl(r,a0,a1,zw0-.25,zw0,'kor',D);q([r(a0,.0,zb0),r(a1,0,zb0),r(a1,D,zw0-.25),r(a0,D,zw0-.25)],[bol('egima',*t) for t in((0,1),(1,1),(1,0),(0,0))])
         q([r(a0,D,zw0),r(a1,D,zw0),r(a1-.6,.35,zw0),r(a0+.6,.35,zw0)],[bol('egim',*t) for t in((0,1),(1,1),(1,0),(0,0))]);q([r(a0,D,zw1),r(a0+.6,.35,zw1),r(a1-.6,.35,zw1),r(a1,D,zw1)],[bol('koyu',.5,.5)]*4)
         for u,s in((a0,1),(a1,-1)):
-            p=[r(u,0,zb0),r(u,D,zw0-.25),r(u,D,zw1+.25),r(u,0,zb1)];q(p if s>0 else p[::-1],[bol('dbeton',*t) for t in((0,1),(.4,.8),(.4,.2),(0,0))][::1 if s>0 else -1]);p=[r(u,D,zw0),r(u,D,zw1),r(u+s*.6,.35,zw1),r(u+s*.6,.35,zw0)];q(p if s<0 else p[::-1],[bol('dbeton',*t) for t in((.5,.8),(.5,.2),(.8,.2),(.8,.8))][::1 if s<0 else -1])
+            p=[r(u,0,zb0),r(u,D,zw0-.25),r(u,D,zw1+.25),r(u,0,zb1)];kapla(p if s>0 else p[::-1],'kalip');p=[r(u,D,zw0),r(u,D,zw1),r(u+s*.6,.35,zw1),r(u+s*.6,.35,zw0)];kapla(p if s<0 else p[::-1],'kalip')
         if k: pl(r,-h+k*g-.8,-h+k*g+.8,Z2+.3,Z3-1.5,'izgara',.03)
 ku((0,0,Z2/2),(2*W-3.7,2*De-3.7,Z2-.1),'koyu');r=f_(0);kt(r,1,11,-1.6,4.,0,.54,'zemin');pl(r,0,12,Z1+.3,Z2-.4,'yazi',-.25);kt(r,-.35,.35,-1,-.1,0,Z2,'dbeton');pl(r,0,12,Z1-.6,Z1+.3,'kor',-.25);pl(r,1.,11.,.55,Z1-.6,'kapi',-1.6);[kt(r,u0,u1,-1.7,-.4,0,Z1-.5,'dbeton') for u0,u1 in((0,1.),(11.,12.))];q([r(1,4.,.55),r(11,4.,.55),r(11,-1.6,.55),r(1,-1.6,.55)],[bol('zemin',*t) for t in((0,0),(1,0),(1,1),(0,1))])
 [kt(r,.6,11.4,4.+.4*j,4.4+.4*j,0,.42-.14*j,'zemin') for j in range(3)];kt(r,-1.,13.,-.2,7.,Z1-.75,Z1-.15,'kor');[kt(r,u-.18,u+.18,v-.18,v+.18,0,Z1-.7,'koyu') for u in(-.3,12.3) for v in(1.2,6.2)]

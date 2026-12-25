@@ -1,6 +1,6 @@
 # Üs planı: ara cadde, otopark, yürüyüş yolları, basın alanı, yakıt sahası, hendek, bayrak, barikat -> Paket/Dis/SM_DV_Yollar.fbx + SM_DV_Bayrak.fbx + T_DV_Yollar.png.  python3 Tools/a9_dv_yol.py
 # Düzen kaynağı: NASA KSC-66C-5748 (1966, MSO binası): bina caddeye paralel, iki yanı araba dolu, girişe kısa yol çıkar, yol boyunca yağmur hendeği. Tünel ekseni, metre: +x roket, +y sol.
-import bpy,bmesh,math,glob,numpy as np,cv2
+import json,bpy,bmesh,math,glob,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
 s_=open('/home/claude/aether9/Tools/a9_dv_esya.py',encoding='utf-8').read();exec(s_[s_.index("R='/home"):s_.index("O=2576/1600")]);A=np.zeros((2048,2048,4),'uint8');A[:]=(150,154,152,255);Y={}
 exec(s_[s_.index("def koy("):s_.index("koy('tel_on'")]);gur=lambda h,w,s,g:cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype('f'),(0,0),s)[...,None]*g
@@ -14,7 +14,7 @@ def zemin(h,w,c,a=16,b=120): return np.float32(c[::-1])+gur(h,w,1.,a)+gur(h,w,3.
 t=np.ascontiguousarray(zemin(700,700,(112,110,104)));catlak(t,16,(58,60,62));f_=np.load(K+'yol_foto.npz');koy('asf',cv2.resize(f_['A'],(700,700),interpolation=cv2.INTER_AREA).astype('f'),0,0)
 t=np.ascontiguousarray(zemin(700,700,(104,102,97)));catlak(t,10,(56,58,60))
 for _ in range(16): cv2.ellipse(t,(int(rg.uniform(40,660)),int(rg.uniform(40,660))),(int(rg.uniform(8,26)),int(rg.uniform(6,18))),0,0,360,(62,64,66),-1,cv2.LINE_AA)
-koy('park',cv2.GaussianBlur(t,(0,0),.8),704,0);t=np.ascontiguousarray(zemin(400,400,(166,160,148),9,90));cv2.rectangle(t,(0,0),(399,399),(112,116,118),4);catlak(t,2,(110,112,114));koy('beton',t,1408,0);koy('kum',zemin(400,400,(172,158,126),22,120),0,704);t=zemin(400,400,(158,150,132),46,70);koy('cakil',t,404,704)
+koy('park',cv2.GaussianBlur(t,(0,0),.8),704,0);t=np.ascontiguousarray(zemin(400,400,(166,160,148),9,90));cv2.rectangle(t,(0,0),(399,399),(112,116,118),4);catlak(t,2,(110,112,114));_m=json.load(open(K+'T_DV_Mahalle.json'));_x,_y,_w,_h=_m['Y']['kaldirim'];_k=cv2.imread(K+'T_DV_Mahalle.png')[_y:_y+_h,_x:_x+_w];koy('beton',cv2.resize(_k,(400,400),interpolation=cv2.INTER_AREA).astype('f'),1408,0);koy('kum',zemin(400,400,(172,158,126),22,120),0,704);t=zemin(400,400,(158,150,132),46,70);koy('cakil',t,404,704)
 t=zemin(400,400,(70,86,40),26,120);koy('hendek',t,808,704);as_=np.clip(.78+gur(120,300,2.,1.1),.15,1.);koy('beyaz',np.float32((206,210,212))*as_+np.float32((98,102,106))*(1-as_),1212,704);koy('sari',np.float32((52,166,206))*as_+np.float32((98,102,106))*(1-as_),1212,828)
 def tab(w,h,bg,sat):
     im=Image.new('RGB',(w*3,h*3),bg);d=ImageDraw.Draw(im);d.rectangle([12,12,w*3-13,h*3-13],outline=sat[0][3],width=8)
@@ -34,7 +34,7 @@ t=zemin(120,240,(70,58,46),20,60);[cv2.rectangle(t,(10+i*19,12),(20+i*19,108),(1
 t=zemin(160,160,(92,72,54),14,60);cv2.circle(t,(80,80),74,(50,60,72),4,cv2.LINE_AA);[cv2.circle(t,(80,80),r_,(44,52,64),2,cv2.LINE_AA) for r_ in(56,38,20)];[cv2.line(t,(80,80),(int(80+72*math.cos(a)),int(80+72*math.sin(a))),(44,52,64),2,cv2.LINE_AA) for a in np.arange(0,6.28,.524)];koy('kapak',t,1592,1642)
 koy('cukur',cv2.resize(f_['cukur'],(400,464),interpolation=cv2.INTER_AREA).astype('f'),1560,640)
 cv2.imwrite(K+'T_DV_Yollar.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Yollar'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Yollar'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")].replace('duz(x,y)','duzB(x,y)'))
 def duz(x0,x1,y0,y1,ad,z=.02,adim=7.):                                   # doku tekrar etmesin diye kareler çevrilir
     nx,ny=max(1,round((x1-x0)/adim)),max(1,round((y1-y0)/adim))
     for i in range(nx):

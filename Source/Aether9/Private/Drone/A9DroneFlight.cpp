@@ -5,6 +5,7 @@
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Audio/A9PlanetAir.h"
 #include "Components/AudioComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -160,6 +161,7 @@ bool AA9DroneFlight::Setup(int32 Which, const FVector& HomeCm)
 	Motor->SetupAttachment(Root);
 	Motor->bAutoActivate = false;
 	Motor->bAllowSpatialization = false;
+	if (A.bMars) { Motor->SetLowPassFilterEnabled(true); Motor->SetLowPassFilterFrequency(A9PlanetAir::Ceiling(A9PlanetAir::EWorld::Mars, 1.0)); }      // mikrofon pervanenin 1 m altında
 	Motor->RegisterComponent();
 	bOpen = true;
 	++A9LunarMemory::Get().Base.Drone.Flights;
