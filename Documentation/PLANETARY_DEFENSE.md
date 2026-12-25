@@ -1,6 +1,6 @@
 # Planetary defense (owner's campaign, 25 December 2026)
 
-Source: `gorev_gezegen_savunma_2026-12-25.txt`. Set in 2029, fictional. Physics is real, or says so when it is not. State: rules written and not compiled yet; no scene, no mission in the game yet.
+Source: `gorev_gezegen_savunma_2026-12-25.txt`. Set in 2029, fictional. Physics is real, or says so when it is not. State (25 December, 04:45): rules compiled and self-tested. Mission 4 has a first version inside the launch walk: light, 99 s of waiting, shock; crouching or shelter decides whether you fall. Siren, shutters, towers and sea lane are not built. Missions 1 to 3 are not built. The first version happens in the launch year of the career, without a warning, as at Chelyabinsk in 2013.
 
 ## Checked numbers, and what changes
 | Mission | In the brief | Calculated | Decision |
