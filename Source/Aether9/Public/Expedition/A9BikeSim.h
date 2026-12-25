@@ -62,6 +62,7 @@ namespace A9Bike
 		double GroundF = 0, GroundR = 0;                    // tekerleklerin altındaki yükseklik
 		double Buzz = 0, Hit = 0, Effort = 0, Accel = 0;    // gidondaki titreşim (m/s2, yumuşatılmış), bu adımdaki en sert darbe (m/s2), pedal gücü (0-1), ivme
 		void VfKick(double Speed) { Vf += Speed; HeadV += 0.5 * Speed; }
+		double Course = 0;                                  // sürücünün baktığı yön: gidon bırakılınca bisiklet oraya döner
 		bool bCoast = false, bReady = false;
 		int Kind = 0;
 	};
@@ -75,7 +76,7 @@ namespace A9Bike
 		int Kf = 0, Kr = 0;
 		auto Rolled = [&](double X, double Y, int& K) { int A = 0; const double Mid = Ground(X, Y, K), Fore = Ground(X + 0.045 * C, Y + 0.045 * N, A), Aft = Ground(X - 0.045 * C, Y - 0.045 * N, A); return (Fore > Mid ? Fore : Mid) * 0.34 + Mid * 0.33 + (Aft > Mid ? Aft : Mid) * 0.33; };
 		const double Gf = Rolled(S.X, S.Y, Kf), Gr = Rolled(S.X - Base * C, S.Y - Base * N, Kr);
-		if (!S.bReady) { S.bReady = true; S.Zf = S.GroundF = Gf; S.Zr = S.GroundR = Gr; S.Head = 0.5 * (Gf + Gr); }
+		if (!S.bReady) { S.bReady = true; S.Course = S.Yaw; S.Zf = S.GroundF = Gf; S.Zr = S.GroundR = Gr; S.Head = 0.5 * (Gf + Gr); }
 		S.Kind = Kf;
 		const double Crr = 0.4 * Surface(Kf).Crr + 0.6 * Surface(Kr).Crr, Grip = Surface(Kf).Grip < Surface(Kr).Grip ? Surface(Kf).Grip : Surface(Kr).Grip;
 		const double Slope = (S.Zf - S.Zr) / Base;
@@ -99,9 +100,16 @@ namespace A9Bike
 		if (S.V < 0.0) { S.V = 0.0; }
 
 		// ---- denge
-		const double V = S.V > 0.9 ? S.V : 0.9, Free = Smooth(0.45, 1.15, S.V);              // Free: ayaklar pedalda
+		const double V = S.V > 0.9 ? S.V : 0.9, Free = Smooth(0.60, 1.50, S.V);              // Free: ayaklar pedalda
 		const double SteerMax = 0.70 * (1.0 - Smooth(1.5, 5.0, S.V)) + 0.22, Side = Grip * G * 0.62 < 3.9 ? Grip * G * 0.62 : 3.9;
-		const double KMax = std::tan(SteerMax) / Base, KGrip = Side / (V * V), K = Clamp(In.Turn, -1.0, 1.0) * (KMax < KGrip ? KMax : KGrip);
+		const double KMax = std::tan(SteerMax) / Base, KGrip = Side / (V * V); double K = Clamp(In.Turn, -1.0, 1.0) * (KMax < KGrip ? KMax : KGrip);
+		// Kumanda bırakılınca sürücü gittiği yönü tutar: sapmayı küçük yatmalarla düzeltir (kalkışta gidon oynar ama yol bozulmaz).
+		if (std::fabs(In.Turn) > 0.04) { S.Course = S.Yaw + 0.40 * S.V * std::tan(S.Steer) / Base; }
+		else
+		{
+			const double Top = 0.45 * (KMax < KGrip ? KMax : KGrip), Err = std::remainder(S.Course - S.Yaw, 2.0 * Pi);
+			K = Clamp(0.85 * Err / V, -Top, Top);
+		}
 		const double LeanAsk = std::atan(V * V * K / G);
 		S.Want += Clamp(LeanAsk - S.Want, -1.15 * Dt, 1.15 * Dt);
 		const double Wave = 3.1, Damp = 0.80, Gain = Base * Height / (V * V);
@@ -112,9 +120,9 @@ namespace A9Bike
 		S.SteerRate += (RateAsk - S.SteerRate) * (1.0 - std::exp(-Dt / 0.030));
 		S.Steer += S.SteerRate * Dt;
 		const double Rough = (S.Kind == Gravel ? 0.55 : S.Kind == Sand ? 0.95 : S.Kind == Grass ? 0.45 : 0.12);
-		const double Upset = 0.34 * S.Effort * Fade * std::sin(S.Crank) * 1.6 + 0.55 * S.Drift + Rough * Noise(S.X * 1.7 + 40.0, S.Y * 1.7) * Smooth(0.5, 3.0, S.V);
+		const double Upset = 0.34 * S.Effort * Fade * std::sin(S.Crank) * 1.6 * (0.25 + 0.75 * Smooth(1.0, 3.0, S.V)) + 0.34 * S.Drift + Rough * Noise(S.X * 1.7 + 40.0, S.Y * 1.7) * Smooth(0.5, 3.0, S.V);
 		const double Acc = G / Height * std::sin(S.Lean) - (S.V * S.V / (Base * Height) * std::tan(S.Steer) + ComBack * S.V / (Base * Height) * S.SteerRate) * std::cos(S.Lean) + Upset;
-		const double Feet = -26.0 * (S.Lean - 0.05) - 8.5 * S.LeanRate;                      // yere basan ayak: sola hafif yaslı
+		const double Feet = -26.0 * (S.Lean - 0.05 * (1.0 - Smooth(0.0, 0.5, S.V))) - 8.5 * S.LeanRate;                      // yere basan ayak: sola hafif yaslı
 		S.LeanRate += (Acc * Free + Feet * (1.0 - Free)) * Dt; S.Lean += S.LeanRate * Dt;
 		if (std::fabs(S.Lean) > 0.62) { S.Lean = S.Lean > 0 ? 0.62 : -0.62; S.LeanRate *= -0.1; S.V *= 1.0 - 1.5 * Dt; }
 
