@@ -259,7 +259,7 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 			Act.Heel[s] = static_cast<float>(Tilt);
 		}
 		const FA9Gait::FAt H0 = G9.Sample(S.Phase);
-		Hips += Fwd * (H0.HipOn * Reach) - Right * (H0.HipLeft * 0.55) + FVector(0.0, 0.0, FMath::Lerp(0.0, 2.6 + H0.HipUp * LegK - FMath::Max(0.0, Big * Big - 1.0) * 3.6, S.Gait));
+		Hips += Fwd * (H0.HipOn * Reach) - Right * (H0.HipLeft * 0.55) + FVector(0.0, 0.0, FMath::Lerp(0.0, 4.4 + H0.HipUp * LegK - FMath::Max(0.0, Big * Big - 1.0) * 3.6, S.Gait));
 		Act.Phase = static_cast<float>(S.Phase); Act.Gait = static_cast<float>(StaffEase(S.Gait));
 	}
 	else
