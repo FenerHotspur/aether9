@@ -1,0 +1,43 @@
+Aether9 Earth Space Research & Mission Control Base - Exterior Environment Pack (14 Assets)
+
+01_1969_nasa_pickup_truck.jpg (4:3)
+Photorealistic 3D game asset render of a standalone 1969 NASA-era white utility pickup truck, front three-quarter view. Authentic late-1960s boxy American pickup body with painted steel bumper, classic blue NASA meatball logo decal on the door, stenciled "U.S. GOVERNMENT" markings, amber rotating roof beacon light, rusted rear tool rack inside the bed, subtle dirt and coastal salt wear on the tires and lower fenders. Isolated on a neutral soft gray studio background, crisp even studio lighting.
+
+02_1969_nasa_utility_van.jpg (4:3)
+Photorealistic 3D game asset render of a standalone 1969 NASA-era boxy white utility maintenance van, front three-quarter view. Authentic late-1960s Econoline-style flat-nose van body, small chrome bumpers, faded blue NASA meatball logo and black fleet numbers on the side panel, painted metal roof ladder rack, minor paint chips, road grime on tires and rocker panels. Isolated on a neutral soft gray studio background, crisp even studio lighting, ultra-detailed photography style.
+
+03_launch_pad_floodlight_tower.jpg (3:4)
+Photorealistic 3D game asset render of a standalone 1960s-1970s NASA launch pad industrial steel lattice floodlight tower, full height three-quarter view. Faded gray galvanized cross-braced truss structure rising to a bank of 12 vintage round aluminum halogen floodlight fixtures, maintenance cage ladder running up the side, bolted concrete base plates, subtle coastal rust and weathered cables. Isolated on a neutral soft gray studio background, crisp even studio lighting.
+
+04_security_chain_link_fence_gate.jpg (16:9)
+Photorealistic 3D game asset render of a standalone modular 1960s-1970s NASA launch complex perimeter galvanized chain-link security fence and vehicle gate section, three-quarter view. Steel posts with angled top arms carrying three strands of barbed wire, weathered faded metal sign reading "RESTRICTED AREA - AUTHORIZED PERSONNEL ONLY", minor rust on hinges and padlock latch. Isolated on a neutral soft gray studio background, crisp even studio lighting, ultra-detailed realistic metal textures.
+
+05_lox_cryogenic_spherical_tank.jpg (3:4)
+Photorealistic 3D game asset render of a standalone 1960s-1970s NASA launch pad spherical cryogenic liquid oxygen storage tank, three-quarter view. Large weathered off-white painted steel sphere supported on diagonal cross-braced tubular steel legs, caged vertical access ladder, stenciled "LOX - LIQUID OXYGEN" markings, heavy flanged frost-dusted discharge pipes and red valve wheels at the bottom, subtle rust streaks and paint peeling. Isolated on a neutral soft gray studio background, crisp even studio lighting.
+
+06_gate3_security_guard_booth.jpg (4:3)
+Photorealistic 3D game asset render of a standalone 1960s-1970s NASA launch complex exterior security guard booth shack, front three-quarter view. Compact square weathered gray painted steel and concrete gatehouse structure, sliding glass windows all around, vintage boxy wall-mounted air conditioner unit, small red roof beacon lamp, stenciled "GATE 3 - SECURITY" placard, steel door with worn handle, slight rust stains and coastal weathering. Isolated on a neutral soft gray studio background, crisp even studio lighting.
+
+07_a9_vehicle_assembly_hangar.jpg (16:9)
+Photorealistic 3D game environment asset render of a massive standalone 1960s-1970s NASA-era aerospace Vehicle Assembly hangar building inspired by Kennedy Space Center, front three-quarter view. Towering rectangular steel-framed structure clad in weathered off-white and faded gray corrugated aluminum panels, enormous vertical sliding bay doors, bold faded black "A-9" and classic blue NASA meatball insignia painted high on the facade, exterior service balconies, coastal rust streaks and humidity staining. Isolated on a neutral soft gray studio background, crisp even daylight lighting, Unreal Engine 5 photogrammetry quality.
+
+08_concrete_research_mission_control.jpg (4:3)
+Photorealistic 3D game environment asset render of a standalone 1960s-1970s brutalist precast concrete NASA aerospace research and mission control building, front three-quarter view. Three-story low-slung geometric concrete facade with recessed horizontal bands of aged tinted glass windows, cantilevered flat entrance canopy with steel columns, rooftop galvanized HVAC units, subtle rain runoff stains and coastal weathering. Isolated on a neutral soft gray studio background, crisp even daylight lighting, photogrammetry quality.
+
+09_asphalt_road_intersection_module.jpg (16:9)
+Photorealistic 3D game environment modular kit render of a 1960s-1970s American aerospace base asphalt road intersection and concrete sidewalk section, elevated three-quarter cutaway view. Weathered cracked dark gray asphalt with faded yellow double center lines, white painted stop bars and parking stall stripes, poured concrete curb with weathered expansion joints, recessed cast-iron storm drain grate, subtle oil drips and sandy coastal dust collected in the gutter. Isolated on a neutral soft gray studio background, crisp even daylight lighting.
+
+10_1970s_crew_bus_and_ambulance.jpg (16:9)
+Photorealistic 3D game asset render of two standalone 1960s-1970s American aerospace facility vehicles parked side by side: a vintage white and light-blue 1970s rectangular crew transfer bus with chrome bumper and tinted windows, and a classic 1970s boxy white aerospace emergency ambulance with red stripe, rooftop rotating red beacon lights, and cross emblem. Authentic aged paint, subtle road grime, realistic rubber tires. Isolated on a neutral soft gray studio background, crisp even studio lighting.
+
+11_deep_space_radar_dish_antenna.jpg (3:4)
+Photorealistic 3D game environment asset render of a massive standalone 1960s-1970s NASA deep space parabolic radar dish and tracking antenna tower, front three-quarter view. Large weathered white-painted steel mesh dish supported on a heavy riveted steel azimuth-elevation yoke atop a concrete cylindrical pedestal base, narrow caged maintenance ladder, red aviation warning beacons, faint coastal rust streaks and chipped paint. Isolated on a neutral soft gray studio background, crisp even daylight lighting.
+
+12_water_tower_and_substation.jpg (16:9)
+Photorealistic 3D game environment asset render of two standalone 1960s-1970s NASA facility utility structures displayed side by side: a tall weathered off-white painted steel elevated water tower on cross-braced tubular legs with stenciled facility numbers, and a heavy industrial electrical substation yard featuring gray oil-cooled transformers, ceramic insulators, overhead steel busbars, and backup diesel generator unit on a concrete slab. Authentic rust streaks and aging. Isolated on a neutral soft gray studio background, crisp even daylight lighting.
+
+13_florida_pine_palm_vegetation_kit.jpg (16:9)
+Photorealistic 3D game environment modular vegetation kit laid out cleanly side by side: authentic coastal Florida slash pine trees, weathered Sabal palmetto palm trees, low saw palmetto scrub bushes, clumps of dry coastal dune grass, and flat sandy-soil ground patches. High-detail bark, needles, dry palm fronds, natural color variation, photogrammetry-grade foliage. Isolated on a neutral soft gray studio background, crisp even daylight lighting.
+
+14_outdoor_street_props_kit.jpg (16:9)
+Photorealistic 3D game environment outdoor prop kit arranged cleanly on a neutral gray studio background: a weathered precast concrete park bench with slatted wood seat, a 1960s brushed aluminum outdoor glass payphone booth, a dented dark green painted steel drum trash bin, a tall galvanized gooseneck street lamp post, faded orange rubber traffic cones, a wooden crate stacked with coils of steel cable, and a rusted rolling hydraulic floor jack. Authentic coastal aerospace wear, crisp even daylight lighting.
