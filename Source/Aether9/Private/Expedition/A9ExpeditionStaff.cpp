@@ -33,7 +33,9 @@ namespace
 			{ 37, TEXT("yol iscisi"), TEXT("Kurek"), 0.8f, false, { { 70.0, 121.9, 90.0, 40.f, D::Dig }, { 71.3, 122.4, 150.0, 30.f, D::Dig }, { 68.4, 121.8, 0.0, 14.f, D::Wait } } },
 			{ 38, TEXT("hatci"), nullptr, 0.9f, false, { { 60.0, -8.4, 90.0, 40.f, D::Wait }, { 66.0, -9.2, 100.0, 12.f, D::Wait }, { 61.0, -8.7, 120.0, 26.f, D::Wait } } },
 			{ 39, TEXT("korucu"), TEXT("Durbun"), 0.95f, false, { { 53.2, -99.0, -20.0, 45.f, D::Watch }, { 50.6, -91.0, -60.0, 18.f, D::Wait }, { 54.0, -101.8, 10.0, 38.f, D::Watch } } },
-			{ 40, TEXT("supurgeci"), TEXT("Supurge"), 0.7f, false, { { 42.25, 12.0, 90.0, 16.f, D::Sweep }, { 42.25, 18.5, 90.0, 14.f, D::Sweep }, { 42.25, 26.0, 90.0, 18.f, D::Sweep }, { 42.25, 34.0, 0.0, 16.f, D::Wait } } } };
+			{ 40, TEXT("supurgeci"), TEXT("Supurge"), 0.7f, false, { { 42.25, 12.0, 90.0, 16.f, D::Sweep }, { 42.25, 18.5, 90.0, 14.f, D::Sweep }, { 42.25, 26.0, 90.0, 18.f, D::Sweep }, { 42.25, 34.0, 0.0, 16.f, D::Wait } } },
+			{ 41, TEXT("rehber"), nullptr, 1.0f, false, { { 63.5, 84.4, -90.0, 34.f, D::Wait }, { 82.0, 84.0, -80.0, 28.f, D::Wait }, { 74.0, 83.8, -100.0, 20.f, D::Wait } } },
+			{ 42, TEXT("temizlikci"), TEXT("Supurge"), 0.75f, false, { { 53.6, 134.0, 20.0, 18.f, D::Sweep }, { 53.8, 140.5, 0.0, 16.f, D::Sweep }, { 53.6, 147.0, -20.0, 20.f, D::Sweep }, { 53.2, 151.5, 180.0, 14.f, D::Wait } } } };
 		return J;
 	}
 	/** Saatten yer: tur boyunca nerede, hangi durakta ne zamandır. bWalk: durağa giderken. */
