@@ -85,7 +85,7 @@ def cicek(ad,w,h,m,ton,adet,ob,sek):
     global xx,yy,sh
     k=3;I=Image.new('RGBA',(w*k,h*k),(0,0,0,0));d_=ImageDraw.Draw(I);r0=np.random.default_rng(len(ad)*31+adet);W_,H_=w*k,h*k
     for _ in range(420):                                                   # yapraklar
-        x=r0.normal(.5,.19)*W_;L=H_*r0.uniform(.22,.55);e=x+r0.normal(0,.10)*W_;g=r0.uniform(.75,1.25);d_.line([(x,H_-2),((x+e)/2+r0.normal(0,6),H_-L*.6),(e,H_-L)],fill=(int(66*g),int(136*g),int(44*g),255),width=int(r0.uniform(3,7)))
+        x=r0.normal(.5,.19)*W_;L=H_*r0.uniform(.22,.55);e=x+r0.normal(0,.10)*W_;g=r0.uniform(.75,1.25);d_.line([(x,H_-2),((x+e)/2+r0.normal(0,6),H_-L*.6),(e,H_-L)],fill=(int(50*g),int(92*g),int(34*g),255),width=int(r0.uniform(3,7)))
     F_c=[]
     for _ in range(adet): F_c.append((r0.normal(.5,.20),r0.uniform(.30,.93),r0.uniform(.75,1.2)))
     for fx,fy,fs in sorted(F_c,key=lambda q_:q_[1]*0+q_[2]):
@@ -138,7 +138,7 @@ def zemin(ad,mat,gen,boy,prof,dis):                                       # yol 
             for a in range(5): P=[(x0,s*yk[a],zk[a]),(x1,s*yk[a],zk[a]),(x1,s*yk[a+1],zk[a+1]),(x0,s*yk[a+1],zk[a+1])];uv=[(p[0]/3.,p[1]/3.) for p in P];q(P if s>0 else P[::-1],uv if s>0 else uv[::-1])
     yaz_(ad)
 zemin('SM_OY_Asfalt','OY_Asfalt',9.,6.,[(-4.5,.02),(-3.2,.07),(0,.12),(3.2,.07),(4.5,.02)],0)
-zemin('SM_OY_Toprak','OY_Toprak',6.,4.,[(-3.,.06),(-1.35,.05),(-.95,-.02),(-.65,-.02),(-.35,.07),(.35,.07),(.65,-.02),(.95,-.02),(1.35,.05),(3.,.06)],0)
+zemin('SM_OY_Toprak','OY_Toprak',6.,4.,[(-3.,.055),(-1.45,.050),(-1.10,.030),(-.80,.022),(-.50,.032),(-.20,.055),(.20,.055),(.50,.032),(.80,.022),(1.10,.030),(1.45,.050),(3.,.055)],0)
 U1=[]
 GOV=[]
 def dik(ad,x,y,z,b,yaw,n=2,eg=0.):
@@ -193,7 +193,7 @@ ku((0,-3.9,.62),(.16,.16,1.24),'cubuk');ku((0,.2,1.12),(.10,8.2,.12),'cubuk');ku
 # --- tekerin kaldırdığı toz: dört köşesi aynı noktada, malzeme kameraya çevirip büyütür
 MT[0]='OY_Duman';q([(0,-.001,-.001),(0,.001,-.001),(0,.001,.001),(0,-.001,.001)],[(0,1),(1,1),(1,0),(0,0)]);yaz_('SM_OY_Duman')
 # --- Ulumay Lagünü: x=0 kıyı çizgisi, +X suya doğru. Kumsal ve sığlık TrailUp ile aynı eğri; su ufka gider
-kz=lambda x:-.9*(lambda t:t*t*(3-2*t))(min(1,max(0,(x+74)/134.)))
+kz=lambda x:-.05*max(0,min(1,(-62-x)/8.))-.9*(lambda t:t*t*(3-2*t))(min(1,max(0,(x+74)/134.)))
 MT[0]='OY_Kum';xs=[-80,-74,-60,-45,-30,-18,-9,0,9,20,35,60,100,160];ys=[-420,-200,-110,-60,-30,-14,-5,5,14,30,60,110,200,420]
 for a,b in zip(xs,xs[1:]):
     for c,d in zip(ys,ys[1:]): e=lambda x,y:kz(x)+(.12*math.sin(x*.13+y*.07)*math.sin(y*.05) if abs(y)>62 and x<-8 else 0);q([(a,c,e(a,c)),(b,c,e(b,c)),(b,d,e(b,d)),(a,d,e(a,d))],[(p_[0]/4.,p_[1]/4.) for p_ in((a,c),(b,c),(b,d),(a,d))])
@@ -207,5 +207,7 @@ for s in(1,-1):
     for y in np.arange(8,330,3.4): dik(r.choice(['Mese','Cam1','Cam2','Palm1','Palm2']),-88+r.uniform(-9,9)+.02*y,s*(y+r.uniform(-1,1)),0,r.uniform(.95,1.35),r.random()*3)
     for y in np.arange(6.5,330,2.2): dik(r.choice(['Pal1','Pal2','Uzum','Cali1','Cali2']),-77+r.uniform(-4,4),s*(y+r.uniform(-.8,.8)),0,r.uniform(.9,1.5),r.random()*3)
     for y in np.arange(9,300,1.5): x=r.uniform(-70,-16);dik(r.choice(['Yulaf1','Yulaf2','Ot1','Ot2']),x,s*(y+r.uniform(-.6,.6)+4),kz(x),r.uniform(.7,1.2),r.random()*3)
+for y in np.arange(-60,60,.8):                                                # ormanın bittiği çizgi: kumla çim ot öbekleriyle karışır
+    if abs(y)>2.2: dik(r.choice(['Ot1','Yulaf1','Pal1','Ot2'],p=[.5,.25,.1,.15]),-71.5+r.uniform(-2.6,2.6),y+r.uniform(-.4,.4),-.02,r.uniform(.6,1.1),r.random()*3)
 for x,y in((-34,11),(-41,-13),(-26,24),(-30,-31),(-22,-52),(-37,47),(-20,78),(-28,-88),(-24,120),(-31,-140)): dik(r.choice(['Palm2','Palm3','Sabal1']) if abs(y)<60 else 'Palm1',x,y,kz(x),r.uniform(.8,1.1),r.random()*3,2,r.uniform(.2,.9))
 yaz_('SM_OY_GolKiyi',U1);U1.clear()

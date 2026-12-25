@@ -452,7 +452,7 @@ private:
 	/** Kıpırdamadan oturanın yanına sincap gelir; ani hareket onu kaçırır. */
 	void TickLakeFriend(float Dt);
 	int32 FriendDo = 0;                       // 0 yok, 1 gelir, 2 yanında yer, 3 dikilip bakar, 4 kaçar
-	float FriendFor = 0.f, FriendStill = 0.f, FriendWay = 0.f, FriendRest = 0.f, FriendYaw = 0.f;
+	float FriendFor = 0.f, FriendStill = 0.f, FriendWay = 0.f, FriendRest = 0.f, FriendYaw = 0.f, FriendTurn = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Friend[5];
 	FVector InTunnelFrame(const FVector& P) const;
 	bool bSeated = false;

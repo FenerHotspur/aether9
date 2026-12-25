@@ -274,7 +274,7 @@ def _():
         for k,v in dict(srgb=sr,compression_settings=TC.TC_DEFAULT if ad=='Sac' else TC.TC_BC7,compression_no_alpha=al,max_texture_size=b,address_x=kn,address_y=kn).items(): t.set_editor_property(k,v)
         eal.save_loaded_asset(t);D[ad]=t
     for ad in('Zemin','Zemin_N','Beton','Beton_N'): D[ad]=eal.load_asset(G+'Textures/T_SL_'+ad)
-    ISI='float3 lg=gunI.rgb;lg=lg*lg*4.*lerp(float3(1.75,1.70,1.62),float3(.030,.038,.062),Safak.x);float ll=gunI.a*gunI.a*4.*lerp(.75,1.25,Safak.x);float3 l=lg+ll*float3(1.,.80,.54);'
+    ISI='float3 lg=gunI.rgb;lg=lg*lg*4.*lerp(float3(.44,.42,.39),float3(.012,.015,.024),Safak.x);float ll=gunI.a*gunI.a*4.*lerp(.75,1.25,Safak.x);float3 l=lg+ll*float3(1.,.80,.54);'
     for ad,kt in(('BH_Zemin','Zemin'),('BH_Blok','Beton'),('BH_Sac','Sac')):
         m=Mat('M_'+ad,'Materials',tangent_space_normal=True);s=m.n('TextureSample',texture=D[kt]);nt=m.n('TextureSample',texture=D[kt+'_N'],sampler_type=LIN);g=m.n('PixelNormalWS');vg=m.n('VertexNormalWS');lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');u1=m.n('TextureCoordinate',coordinate_index=1);L=m.n('TextureSample',texture=D['Isik'],sampler_type=LIN);mel.connect_material_expressions(u1,'',L,'UVs')
         m.cik(m.h('return s.rgb;',s=(s,'RGBA')),'MP_BASE_COLOR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.35),'MP_SPECULAR');m.cik(m.h('return clamp(s.a,.16,1.);',M1,s=(s,'RGBA')),'MP_ROUGHNESS');m.cik(m.n('Constant',r=0.),'MP_AMBIENT_OCCLUSION')
@@ -324,10 +324,10 @@ def _():
     assert SU2.count('V=Vw;')==1 and SU2.count('p=wp.xy')==1
     m=Mat('M_OY_Su','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');uv=m.n('TextureCoordinate');tm=m.n('Time');ks=m.n('TextureSample',texture=D['Kum'])
     ku=m.n('TextureCoordinate',u_tiling=.25,v_tiling=.25);mel.connect_material_expressions(ku,'',ks,'UVs')
-    m.cik(m.h(SU2+"""float3 gk=lerp(float3(.72,.80,.92),float3(.16,.30,.62),pow(saturate(R.z),.55));gk=lerp(gk,float3(.030,.036,.070),Safak.x);float2 b0=R.xy/max(R.z,.03);float bl=smoothstep(.50,.72,q.b(float3(b0*.55+float2(tt*.004,0.),4.)))*smoothstep(.03,.16,R.z);gk=lerp(gk,float3(.92,.93,.95)*lerp(1.,.05,Safak.x),bl*.7);
-float fz=.02+.98*pow(1.-saturate(dot(-V,Nl)),5.);float3 S=normalize(SunDir.xyz);float pr=pow(saturate(dot(R,S)),900.)*2.4*(1.-Safak.x);float x=uv.x;float sm=saturate((x+74.)/134.);float d=max(.9*sm*sm*(3.-2.*sm)-.52,0.)+max(x-60.,0.)*.004;
+    m.cik(m.h(SU2+"""float3 gk=lerp(float3(.40,.56,.78),float3(.10,.24,.56),pow(saturate(R.z),.45));gk=lerp(gk,float3(.030,.036,.070),Safak.x);float2 b0=R.xy/max(R.z,.03);float bl=smoothstep(.50,.72,q.b(float3(b0*.55+float2(tt*.004,0.),4.)))*smoothstep(.03,.16,R.z);gk=lerp(gk,float3(.92,.93,.95)*lerp(1.,.05,Safak.x),bl*.28);
+float fz=.02+.80*pow(1.-saturate(dot(-V,Nl)),5.);float3 S=normalize(SunDir.xyz);float pr=pow(saturate(dot(R,S)),900.)*2.4*(1.-Safak.x);float x=uv.x;float sm=saturate((x+74.)/134.);float d=max(.9*sm*sm*(3.-2.*sm)-.52,0.)+max(x-60.,0.)*.004;
 float gun=lerp(1.45,.05,Safak.x);float3 dip=kum.rgb*gun*exp(-d*float3(1.1,.75,1.5)*1.7);float em=1.-exp(-d*1.25);float3 gv=lerp(dip,float3(.050,.062,.036)*gun,em);float kp=smoothstep(.10,.0,abs(d-.020-.016*sin(tt*.8+uv.y*.35)))*smoothstep(.42,.66,q.n(float3(p*5.,tt*.15))*.6+q.n(float3(p*1.3,3.))*.5);
-float3 su=gv*(1.-fz)+gk*fz+pr*float3(1.,.9,.7);su=lerp(su,float3(.80,.80,.76)*lerp(1.,.06,Safak.x),kp*.75);float T=exp(-length(wp-cam)/3.2e5);return lerp(float3(.56,.66,.78)*lerp(1.,.06,Safak.x),su,T)*Nit.x;""",wp=wp,cam=cam,uv=uv,Time=tm,kum=ks,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR');m.bit()
+float3 su=gv*(1.-fz)+gk*fz+pr*float3(1.,.9,.7);su=lerp(su,float3(.80,.80,.76)*lerp(1.,.06,Safak.x),kp*.75);float T=exp(-length(wp-cam)/1.1e6);return lerp(float3(.50,.63,.80)*lerp(1.,.06,Safak.x),su,T)*Nit.x;""",wp=wp,cam=cam,uv=uv,Time=tm,kum=ks,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Vagon renkleri ve bayrak')
 def _():
     # otoparktaki arabalar aynı kalıptan çıkar; boyası örnek başına değişir (0 mavi, 1 krem, 2 kırmızı, 3 yeşil, 4 ten, 5 koyu mavi). Ahşap kaplamalı yan da boyanır.

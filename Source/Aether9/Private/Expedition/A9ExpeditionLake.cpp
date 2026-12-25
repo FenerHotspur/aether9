@@ -247,12 +247,15 @@ void AA9ExpeditionController::TickLake(float Dt)
 void AA9ExpeditionController::TickLakeFriend(float Dt)
 {
 	if (!Friend[0]) { return; }
-	const float Turn = FMath::Abs(FRotator::NormalizeAxis(WalkYaw - FriendYaw)) / FMath::Max(Dt, 0.001f);
+	// Başın hızı 0,3 saniyelik ortalamadır: farenin tek bir tıkı onu kaçırmaz, gerçek bir dönüş kaçırır.
+	FriendTurn += (FMath::Abs(FRotator::NormalizeAxis(WalkYaw - FriendYaw)) - FriendTurn * Dt) / 0.3f;
+	const float Turn = FriendTurn;
 	FriendYaw = WalkYaw;
 	FriendFor += Dt;
 	auto Next = [this](int32 To) { FriendDo = To; FriendFor = 0.f; };
 	FriendStill = !bSeated ? 0.f : Turn > 70.f ? FMath::Max(FriendStill - 6.f * Dt * 10.f, 0.f) : FriendStill + Dt;
 	const bool bScare = !bSeated || Turn > 210.f;
+	if (bScare && FriendDo > 0 && FriendDo < 4) { UE_LOG(LogA9Lake, Display, TEXT("[A9] GOL sincap kacti: donus %.0f, oturuyor %d, yol %.1f"), Turn, bSeated ? 1 : 0, FriendWay); }
 	double S = FriendWay;
 	FVector2D Way(1.0, 0.0);
 	bool bEnd = false;
