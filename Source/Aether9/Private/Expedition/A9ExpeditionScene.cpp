@@ -500,6 +500,13 @@ void AA9ExpeditionController::BuildSite()
 		Place(TEXT("Yollar"), 0.0, 0.0, 0.12, 0.0);
 		for (const TCHAR* N : { TEXT("GolZemin"), TEXT("GolIz"), TEXT("GolSu"), TEXT("GolEsya"), TEXT("GolBitki") }) { Place(N, 0.0, 0.0, 0.12, 0.0); }   // göl: caddenin güney ucu
 		AddMesh(FString(EdMesh) + TEXT("SM_SL_Giris"), Site, FTransform(FRotator(0.0, 260.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(150.0, -96.0).GetRotated(260.0)), 0.12 + A9Base::GroundUp(150.0, 96.0)) * 100.0), false);   // SILO-4'ün kapısı, yamaçta
+		{
+			// HANGAR B, araçların bakım hangarı: içi önceden hesaplı ışıkla görünür (kanal 1, güneş girmez), dışı üssün ışığındadır. +X ekseni tünelin +Y'sine bakar.
+			const FTransform T(FRotator(0.0, 170.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(120.0, -34.0).GetRotated(260.0)), 0.12 + A9Base::GroundUp(120.0, 34.0)) * 100.0);
+			for (const TCHAR* N : { TEXT("Kabuk"), TEXT("Demir"), TEXT("Huzme") }) { if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_BH_") + N, Site, T, false)) { C->SetLightingChannels(false, true, false); C->SetCastShadow(false); } }
+			if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_BH_Dis"), Site, T, false)) { C->SetCastShadow(true); }
+			AddMesh(FString(EdMesh) + TEXT("SM_BH_Arazi"), Site, FTransform(FRotator(0.0, 260.0, 0.0), FVector(MouthAt, 0.12) * 100.0), false);
+		}
 		Place(TEXT("Hurda"), 60.5, 170.5, 0.10, 0.0);                       // şantiyenin söküntüsü, lojmanın arkasında
 		Place(TEXT("Kontrol"), 75.0, 104.0, 0.12, 0.0);                      // 2. görev kontrol: otoparkın karşısında
 		Place(TEXT("Bayrak"), 88.5, 87.0, 12.0, -20.0);
