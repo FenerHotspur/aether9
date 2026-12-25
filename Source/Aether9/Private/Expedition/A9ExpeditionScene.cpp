@@ -506,6 +506,9 @@ void AA9ExpeditionController::BuildSite()
 			for (const TCHAR* N : { TEXT("Kabuk"), TEXT("Demir"), TEXT("Huzme") }) { if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_BH_") + N, Site, T, false)) { C->SetLightingChannels(false, true, false); C->SetCastShadow(false); } }
 			if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_BH_Dis"), Site, T, false)) { C->SetCastShadow(true); }
 			AddMesh(FString(EdMesh) + TEXT("SM_BH_Arazi"), Site, FTransform(FRotator(0.0, 260.0, 0.0), FVector(MouthAt, 0.12) * 100.0), false);
+			Place(TEXT("Vagon"), 125.5, 38.0, 0.13, -90.0);                     // bakımdaki iki araç; burnu kapıda ve burnu içeride
+			const FVector2D VanSpot = MouthAt + FVector2D(115.5, -44.0).GetRotated(260.0);
+			AddMesh(FString(EdMesh) + TEXT("SM_TN_Van"), Site, FTransform(FRotator(0.0, 350.0, 0.0), FVector(VanSpot, 0.13 + A9Base::GroundUp(115.5, 44.0)) * 100.0), false);
 		}
 		Place(TEXT("Hurda"), 60.5, 170.5, 0.10, 0.0);                       // şantiyenin söküntüsü, lojmanın arkasında
 		Place(TEXT("Kontrol"), 75.0, 104.0, 0.12, 0.0);                      // 2. görev kontrol: otoparkın karşısında

@@ -27,7 +27,7 @@ namespace
 	const FVector SiloSwitchAt(23.3, 3.79, 1.35);
 	constexpr double SiloSwitchReach = 1.7;
 	/** Sayım tezgâhı duvar dibinde, yüzü kubbenin ortasına; sandık tünelin sonunda, sağda. */
-	const FVector SiloBenchAt(16.4, 11.0, 0.0), SiloCrateAt(30.5, 2.36, 0.0);
+	const FVector SiloBenchAt(16.4, 11.0, 0.0), SiloCrateAt(31.7, 2.36, 0.0);
 	constexpr double SiloBenchYaw = 213.0, SiloBoardX = -0.33;
 	struct FSiloTool { const TCHAR* Mesh; FVector At; FRotator Turn; double BoardY, BoardZ, BoardOut; };      // yer: silo ekseni m; pano: tezgâh ekseni
 	/** Panodaki sıra: anahtar, tornavida, çekiç, yağdanlık, fener. Sonrakiler sayıma girmez. Yatan aletin boyu yere paraleldir. */
@@ -267,7 +267,7 @@ void AA9ExpeditionController::BuildSiloTools()
 	struct FContact { FVector At; double Yaw, L, W; };
 	for (const FContact& K : { FContact{ SiloCrateAt, 0.0, 1.20, 0.86 }, FContact{ SiloBenchAt, SiloBenchYaw, 2.70, 1.35 } })
 	{
-		UStaticMeshComponent* C = AddMesh(TEXT("/Engine/BasicShapes/Plane"), Tunnel, FTransform(FRotator(0.0, -K.Yaw, 0.0), SiloUe(SiloAt + K.At + FVector(0.0, 0.0, 0.008)), FVector(K.L, K.W, 1.0)), false);
+		UStaticMeshComponent* C = AddMesh(TEXT("/Engine/BasicShapes/Plane"), Tunnel, FTransform(FRotator(0.0, -K.Yaw, 0.0), SiloUe(SiloAt + K.At + FVector(0.0, 0.0, 0.02)), FVector(K.L, K.W, 1.0)), false);
 		UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Crew/Materials/M_MH_Golge.M_MH_Golge"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 		if (C && Y) { C->SetMaterial(0, Y); C->SetCastShadow(false); } else if (C) { C->SetVisibility(false); }
 		Silo.Add(C);

@@ -13,5 +13,6 @@ for i in range(4):
 sil=[f for f in bm.faces if ic(f.calc_center_median())];al=sum(f.calc_area() for f in sil);print('kesilen',len(sil),round(al),'m2; beklenen 2000')
 if al>100:
     bmesh.ops.delete(bm,geom=sil,context='FACES');bm.faces.ensure_lookup_table();bm.verts.index_update();yaz(R+'Paket/Dis/SM_ED_ZeminGol.fbx','SM_ED_ZeminGol',[tuple(v.co) for v in bm.verts],[tuple(v.index for v in f.verts) for f in bm.faces],[(0,0)]*len(bm.verts),'ED_Zemin')
-X=np.arange(AX[0],AX[1]+.5,1.);Y=np.arange(AX[2],AX[3]+.5,1.);n=len(X);P=[(x,y,zem(x,y)-.06) for y in Y for x in X];F=[(j*n+i,j*n+i+1,(j+1)*n+i+1,(j+1)*n+i) for j in range(len(Y)-1) for i in range(n-1)]
+X=np.arange(AX[0],AX[1]+.5,1.);Y=np.arange(AX[2],AX[3]+.5,1.);n=len(X);CUKUR=lambda x,y:x in(110,111,112,113) and y in(11,12,13)      # asansör kuyusunun altında çimen olmaz
+P=[(x,y,zem(x,y)-.06-(1.6 if CUKUR(x,y) else 0.)) for y in Y for x in X];F=[(j*n+i,j*n+i+1,(j+1)*n+i+1,(j+1)*n+i) for j in range(len(Y)-1) for i in range(n-1)]
 os.makedirs(R+'Paket/Hangar/isikli',exist_ok=True);yaz(R+'Paket/Hangar/isikli/SM_BH_Arazi.fbx','SM_BH_Arazi',P,F,[(p[0]/10,p[1]/10) for p in P],'DV_Cayir')
