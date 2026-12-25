@@ -82,6 +82,7 @@ public:
 	double BodyAt = -1.0, BodyHigh = 0.0;
 	/** Test: aşamayı hızla bitirir (gerçek benzetimi hızlandırır, atlamaz). */
 	void SetHurry(bool bOn) { bHurry = bOn; }
+	void ApplyWay(int32 Way);
 	FString DebugText() const;
 	const FA9TrajectorySimulation& GetSim() const { return Sim; }
 	/** Yerel çerçeve (dünya eksenleri) -> eylemsiz: X ilerleme, Z referans cisimden yukarı. */

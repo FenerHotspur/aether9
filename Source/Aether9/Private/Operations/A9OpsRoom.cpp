@@ -26,6 +26,11 @@
 #include "Sound/SoundBase.h"
 #include "UI/A9BaseBoardWidget.h"
 #include "UI/A9MenuSubsystem.h"
+#include "Core/Aether9CVars.h"
+#include "Expedition/A9ExpeditionController.h"
+#include "Expedition/A9ExpeditionSave.h"
+#include "Mission/A9MissionProgram.h"
+#include "Transit/A9TransitBook.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Ops, Log, All);
 
@@ -357,6 +362,7 @@ void AA9OpsRoom::Tick(float DeltaSeconds)
 	case 4: Sound(TEXT("SW_OC_Yazici"), 0.5f); PrintLeft = 2.6f; break;
 	default: break;
 	}
+	{ A9Transit::FAsk Ask; A9Transit::FQuote Fare; int32 Way = 0; if (Term.TakeTravel(Ask, Fare, Way) && Travel(Ask, Fare, Way)) { return; } }
 	if (Term.TakeFiled()) { CheckStage(false); if (Site.IsValid()) { A9LunarMemory::Save(); } }
 	DrawScreen(Dt);
 	DrawBoard();
@@ -384,6 +390,39 @@ void AA9OpsRoom::Tick(float DeltaSeconds)
 	Eye->GetCameraComponent()->SetFieldOfView(EyeFov);
 }
 
+/**
+ * TRAVEL sayfasından yola çıkış. Anında yolculukta ücret ve saat kayda geçer, oyuncu varış yerinde uyanır; ötekilerde aynı yol gerçekten uçulur.
+ * Yarım kalan bir sefer varsa hiçbir şey ezilmez: önce o biter.
+ */
+bool AA9OpsRoom::Travel(const A9Transit::FAsk& Ask, const A9Transit::FQuote& Fare, int32 Way)
+{
+	UWorld* World = GetWorld();
+	UA9MenuSubsystem* Menu = World ? World->GetSubsystem<UA9MenuSubsystem>() : nullptr;
+	UA9MissionProgram* Program = World ? World->GetSubsystem<UA9MissionProgram>() : nullptr;
+	if (!Menu || !Program) { return false; }
+	if (FA9ExpeditionRecord Old; A9ExpeditionSave::Read(Old) && Old.Phase != EA9ExPhase::Complete && Old.Phase != EA9ExPhase::Failed)
+	{
+		Term.Refuse(TEXT("AN EXPEDITION IS WAITING FOR YOU. FINISH IT FIRST."));
+		Sound(TEXT("SW_OC_Ret"), 0.35f);
+		return false;
+	}
+	FA9BaseRecord& B = A9LunarMemory::Get().Base;
+	const FA9ExpeditionRecord Here = Program->Expedition();
+	EA9ExPhase First = EA9ExPhase::LunarAscent;
+	if (Way == A9TransitBook::Instant)
+	{
+		A9TransitBook::Settle(B, Ask, Fare, Aether9CVars::IsEasyMode());
+		First = Ask.To == A9Transit::EarthBase ? EA9ExPhase::Preflight : (Ask.To == A9Transit::Meridian ? EA9ExPhase::Station : EA9ExPhase::LunarOrbit);
+	}
+	A9LunarMemory::Save();
+	UE_LOG(LogA9Ops, Display, TEXT("[A9] YOLCULUK %s -> %s, %s, %.1f gün, %.1f t yakıt, bütçe %.0f"), A9Transit::StopName(Ask.From), A9Transit::StopName(Ask.To), A9TransitBook::WayName(Way), Fare.Days, Fare.AllFuel() / 1000.0, B.Budget);
+	Program->Select(UA9MissionProgram::Find(TEXT("Expedition")));
+	Program->Expedition() = First == EA9ExPhase::LunarAscent ? Here : FA9ExpeditionRecord();
+	Menu->StartExpeditionAt(First);        // bu oda da burada kapanır: bundan sonra üyelere dokunulmaz
+	if (Way != A9TransitBook::Instant) { if (AA9ExpeditionController* Flight = AA9ExpeditionController::Find(World)) { Flight->ApplyWay(Way); } }
+	return true;
+}
+
 FString AA9OpsRoom::Debug(const TArray<FString>& Args)
 {
 	FA9BaseRecord& B = A9LunarMemory::Get().Base;
@@ -399,6 +438,7 @@ FString AA9OpsRoom::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("yaz") && Args.Num() > 1) { for (const TCHAR C : Args[1]) { Term.Type(C); } }
 	else if (A == TEXT("zaman")) { Term.DebugTime(FMath::Clamp(static_cast<int32>(Num(1)), 0, 4)); }
 	else if (A == TEXT("plan")) { Term.DebugPlan(B, static_cast<int32>(Num(1)) - 1, Num(2), Num(3), Num(4)); }
+	else if (A == TEXT("yol")) { SetView(EView::Screen); Term.DebugTravel(B, static_cast<int32>(Num(1)), static_cast<int32>(Num(2))); if (Num(3) > 0.0) { Term.Key(EA9OpsKey::Enter, B); } }
 	else if (A == TEXT("bas")) { bTestPress = true; }
 	else if (A == TEXT("oyna")) { SetView(EView::Screen); Term.DebugPlay(B, static_cast<int32>(Num(1)) - 1); }
 	else if (A == TEXT("dis")) { if (!bInside) { Enter(true); } bOutside = !bOutside; }

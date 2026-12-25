@@ -6,12 +6,14 @@
 #include "Gamepad/A9Gamepad.h"
 #include "Moonbase/A9BaseSim.h"
 #include "Operations/A9VectorPen.h"
+#include "Transit/A9TransitBook.h"
+#include "Async/Async.h"
 
 namespace
 {
 	// Tek fosfor: yalnız parlaklık değişir, rengi tüpün malzemesi verir.
 	const FLinearColor Full(1.f, 1.f, 1.f, 1.f), Mid(1.f, 1.f, 1.f, 0.62f), Low(1.f, 1.f, 1.f, 0.34f), Faint(1.f, 1.f, 1.f, 0.16f);
-	const TCHAR* const TabName[] = { TEXT("MISSIONS"), TEXT("SKY MAP"), TEXT("LOGBOOK"), TEXT("CALCULATOR"), TEXT("TIME") };
+	const TCHAR* const TabName[] = { TEXT("MISSIONS"), TEXT("SKY MAP"), TEXT("LOGBOOK"), TEXT("CALCULATOR"), TEXT("TIME"), TEXT("TRAVEL") };
 	const TCHAR* const GradeName[] = { TEXT("-"), TEXT("IT WORKS"), TEXT("GOOD"), TEXT("EXCELLENT") };
 	using A9Orbit::EBody;
 	using A9Orbit::FV;
@@ -92,6 +94,7 @@ void FA9OpsTerminal::StartPlay()
 
 void FA9OpsTerminal::Tick(float Dt)
 {
+	if (Working && Working->IsReady()) { Fare = Working->Get(); Working.Reset(); Noise = 2; }
 	if (Page == EPage::Play && Phase == 0)
 	{
 		// Pencere her görevde yaklaşık 1,8 saniye açık kalır; her denemeden sonra biraz daha uzun.
@@ -139,7 +142,7 @@ bool FA9OpsTerminal::Key(EA9OpsKey K, FA9BaseRecord& B)
 	Noise = 1;
 	if (bIdea) { bIdea = false; return true; }
 	const bool bSimple = Aether9CVars::IsSimpleMode();
-	if (K == EA9OpsKey::Tab && Page <= EPage::Time) { Open(static_cast<EPage>((static_cast<int32>(Page) + (bSimple && Page == EPage::Book ? 2 : 1)) % 5)); Entry.Reset(); return true; }
+	if (K == EA9OpsKey::Tab && Page <= EPage::Travel) { Open(static_cast<EPage>((static_cast<int32>(Page) + (bSimple && Page == EPage::Book ? 2 : 1)) % 6)); Entry.Reset(); if (Page == EPage::Travel) { AskWay(B); } return true; }
 	if (K == EA9OpsKey::Mode && !Typing() && !bSimple)
 	{
 		Mode = 1 - Mode;
@@ -262,6 +265,7 @@ bool FA9OpsTerminal::Key(EA9OpsKey K, FA9BaseRecord& B)
 		if (K == EA9OpsKey::Up) { Row = FMath::Max(0, Row - 1); }
 		if (K == EA9OpsKey::Down) { Row = FMath::Min(FMath::Max(0, B.Ops.Log.Num() - 9), Row + 1); }
 		return K != EA9OpsKey::Back;
+	case EPage::Travel: return TravelKey(K, B);
 	case EPage::Time:
 		TimeKey(K, B);
 		return K != EA9OpsKey::Back;
@@ -561,12 +565,12 @@ void FA9OpsTerminal::Draw(FA9VectorPen& P, const FA9BaseRecord& B) const
 		return;
 	}
 	const TCHAR* const ModeName = Mode ? TEXT("FLIGHT DYNAMICS") : TEXT("EXPLORER");
-	if (Page <= EPage::Time)
+	if (Page <= EPage::Travel)
 	{
-		const TCHAR* const Foot[] = { TEXT("UP DOWN: CHOOSE     ENTER: OPEN     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("LEFT RIGHT: 5 DAYS    UP DOWN: ZOOM    ENTER: NEXT PLANET    M: RUN TIME    TAB: PAGE"), TEXT("UP DOWN: SCROLL     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("TYPE A FORMULA     ENTER: WORK IT OUT     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("LEFT RIGHT: VIEW     UP DOWN: DAY OR LINE     ENTER: TODAY     TAB: PAGE") };
+		const TCHAR* const Foot[] = { TEXT("UP DOWN: CHOOSE     ENTER: OPEN     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("LEFT RIGHT: 5 DAYS    UP DOWN: ZOOM    ENTER: NEXT PLANET    M: RUN TIME    TAB: PAGE"), TEXT("UP DOWN: SCROLL     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("TYPE A FORMULA     ENTER: WORK IT OUT     TAB: NEXT PAGE     BACKSPACE: STAND UP"), TEXT("LEFT RIGHT: VIEW     UP DOWN: DAY OR LINE     ENTER: TODAY     TAB: PAGE"), TEXT("UP DOWN: LINE     LEFT RIGHT: CHANGE     ENTER: GO     TAB: PAGE     BACKSPACE: STAND UP") };
 		DrawFrame(P, B, TEXT(""), Foot[static_cast<int32>(Page)]);
 		float Tx = 46;
-		for (int32 i = 0; i < 5; ++i) { if (i == static_cast<int32>(EPage::Calc) && Aether9CVars::IsSimpleMode()) { continue; } const bool b = i == static_cast<int32>(Page); const float Wd = P.Text(TabName[i], Tx, 80, 18, b ? Full : Low, 0, b ? 1.3f : 1.f); if (b) { P.Line(FVector2D(Tx, 107), FVector2D(Tx + Wd, 107), Full); } Tx += Wd + 38; }
+		for (int32 i = 0; i < 6; ++i) { if (i == static_cast<int32>(EPage::Calc) && Aether9CVars::IsSimpleMode()) { continue; } const bool b = i == static_cast<int32>(Page); const float Wd = P.Text(TabName[i], Tx, 80, 18, b ? Full : Low, 0, b ? 1.3f : 1.f); if (b) { P.Line(FVector2D(Tx, 107), FVector2D(Tx + Wd, 107), Full); } Tx += Wd + 30; }
 	}
 	switch (Page)
 	{
@@ -591,6 +595,7 @@ void FA9OpsTerminal::Draw(FA9VectorPen& P, const FA9BaseRecord& B) const
 	}
 	case EPage::Sky: DrawSkyPage(P, B); break;
 	case EPage::Time: DrawTimePage(P, B); break;
+	case EPage::Travel: DrawTravel(P, B); break;
 	case EPage::Book:
 	{
 		const FA9OpsRecord& O = B.Ops;

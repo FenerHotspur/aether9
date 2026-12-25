@@ -41,10 +41,10 @@ namespace A9Transit
 		{
 			const double Full = A9Itv::DryAll + Cargo + (bHome ? 0.55 * (A9Itv::ChemMax + A9Itv::XenonMax) : A9Itv::ChemMax + A9Itv::XenonMax);
 			// Önce yakın fırsat: 400 gün içinde yol varsa daha ucuzu için iki yıl beklenmez.
-			A9Itv::FLeg F = A9Itv::Best(Day, Day + 400.0, Full, bHome);
+			A9Itv::FLeg F = A9Itv::Best(Day + 12.0, Day + 400.0, Full, bHome);
 			if (!F.bOk) { F = A9Itv::Best(Day + 400.0, Day + 800.0, Full, bHome); }
 			if (!F.bOk) { return NoWindow; }
-			L.Wait = F.Depart - Day; L.Days = F.Days; L.Dv = F.DvOut + F.DvIn + F.ElectricDv;
+			L.Wait = std::fmax(F.Depart - Day, 0.0); L.Days = F.Days; L.Dv = F.DvOut + F.DvIn + F.ElectricDv;
 			L.Fuel[Methalox] = F.Chem; L.Fuel[Xenon] = F.Xenon;
 			return Fine;
 		}

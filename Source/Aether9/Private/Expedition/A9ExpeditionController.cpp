@@ -42,6 +42,8 @@
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 #include "UI/A9MenuSubsystem.h"
 #include "Semiotic/A9Semiotic.h"
+#include "Moonbase/A9BaseSim.h"
+#include "Transit/A9TransitBook.h"
 
 DEFINE_LOG_CATEGORY(LogA9Expedition);
 
@@ -225,6 +227,16 @@ void AA9ExpeditionController::SetPhase(EA9ExPhase New)
 	const EA9ExPhase Old = Phase;
 	if (const UA9MissionProgram* Career = GetWorld()->GetSubsystem<UA9MissionProgram>(); Career && Career->IsSegment() && Old == Career->GetActive()->SegTo && New != EA9ExPhase::Failed && New != Old) { FinishSegment(); return; }
 	Phase = New;
+	// Ulaşım ağı: oyuncunun kendi uçtuğu parça kalıcı izin kazanır (yalnız sırayla geçilen aşamalar, testle atlananlar değil).
+	{
+		int32 From = -1, To = -1;
+		if (New == EA9ExPhase::Station && Old == EA9ExPhase::EarthOrbit) { From = A9Transit::EarthBase; To = A9Transit::Meridian; }
+		else if (New == EA9ExPhase::LunarOrbit && Old == EA9ExPhase::OrbitInsertion) { From = A9Transit::Meridian; To = A9Transit::LunarOrbit; }
+		else if (New == EA9ExPhase::Surface && Old == EA9ExPhase::Landing) { From = A9Transit::LunarOrbit; To = A9Transit::MoonBase; }
+		else if (New == EA9ExPhase::HomeBurn && Old == EA9ExPhase::Docking) { From = A9Transit::MoonBase; To = A9Transit::LunarOrbit; }
+		else if (New == EA9ExPhase::EarthReturn && Old == EA9ExPhase::Inbound) { From = A9Transit::LunarOrbit; To = A9Transit::EarthBase; }
+		if (From >= 0) { A9TransitBook::Flew(A9LunarMemory::Get().Base, From, To); A9LunarMemory::Save(); }
+	}
 	PhaseTime = StepTime = SwitchTimer = 0.f;
 	Step = 0;
 	Warp = 1.0;
@@ -1450,4 +1462,12 @@ FString AA9ExpeditionController::DebugText() const
 	return FString::Printf(TEXT("Sefer: %s, %.0f s | Dünya %.0f km, Ay %.0f km, hız %.0f | kademe %d yakıt %.0f | zaman x%.0f | geçiş %.0f km açı %.2f | sinema %d uzay %d | bilim %d"),
 		FA9ExpeditionRecord::PhaseTitle(Phase), PhaseTime, Sim.EarthAltitude() / 1000.0, Sim.MoonAltitude() / 1000.0, Sim.V.Len(), Sim.Stage, Sim.Prop, Warp, Predict.PeriluneM / 1000.0, Predict.EntryAngleDeg,
 		bCinematic ? 1 : 0, bSpace ? 1 : 0, Rec().Science());
+}
+
+/** Ulaşım ağından gelen yolculuk şekli (A9TransitBook::EWay). Fizik aynıdır; yalnız kimin uçtuğu, saatin hızı ve bakış değişir. */
+void AA9ExpeditionController::ApplyWay(int32 Way)
+{
+	Rec().bAssisted = Way != A9TransitBook::Manual;
+	SetHurry(Way == A9TransitBook::Faster);
+	if (Way == A9TransitBook::Cinematic) { SetCinematicView(true); }
 }

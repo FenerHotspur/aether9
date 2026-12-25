@@ -65,6 +65,7 @@
 #include "Living/A9LunarMemory.h"
 #include "Radio/A9RadioCatalog.h"
 #include "Letters/A9Letters.h"
+#include "Transit/A9TransitBook.h"
 #include "Research/A9Tech.h"
 #include "Save/A9SaveStore.h"
 #include "Sound/SoundBase.h"
@@ -789,6 +790,8 @@ namespace
 						X.Check(TEXT("kitaplik: sayfa dizme, metinler"), bBookOk, BookText);
 						FString AutoText; const bool bAutoOk = A9Auto::SelfTest(AutoText);
 						X.Check(TEXT("otonom us: komutsuz kurulus, 200 gun yasam, durdurma, sinir, iptal"), bAutoOk, AutoText);
+						FString WayText; const bool bWayOk = A9TransitBook::SelfTest(WayText);
+						X.Check(TEXT("ulasim agi: izin, ucret, saat, borcsuz kurtarma, Mars kapali"), bWayOk, WayText);
 						FString TechText; const bool bTechOk = A9Tech::SelfTest(TechText);
 						X.Check(TEXT("arastirma: agac, 1960 kapali, eski kayit acik, onay, deneme kusuru, ucus"), bTechOk, TechText);
 						FString LabText; const bool bLabOk = A9Lab::SelfTest(LabText);

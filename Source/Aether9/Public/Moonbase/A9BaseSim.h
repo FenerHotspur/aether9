@@ -13,6 +13,7 @@
 #include "Mars/A9MarsLandingSim.h"
 #include "Research/A9TechRecord.h"
 #include "Production/A9Production.h"
+#include "Transit/A9TransitRecord.h"
 #include "A9BaseSim.generated.h"
 
 /** Sıra dokuların, meshlerin ve A9BasePaths.inl dizisinin sırasıdır; değiştirme. */
@@ -174,6 +175,8 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() FA9LabRecord Lab;
 	/** Atölye, su ve hava, sera katı (A9Floor). */
 	UPROPERTY() FA9FloorRecord Floor;
+	/** Ulaşım ağı: uçulan yollar, yolculuk defteri (A9TransitBook). */
+	UPROPERTY() FA9TransitRecord Transit;
 	/** Kitaplık: her kitapta kalınan yer (harf). */
 	UPROPERTY() TArray<int32> BookAt;
 	/** Yedek kaskın dolaba döneceği üs saati; 0 yerinde (A9BaseLocker). */

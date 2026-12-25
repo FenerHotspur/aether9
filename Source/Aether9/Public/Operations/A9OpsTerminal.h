@@ -6,6 +6,9 @@
 #include "Operations/A9Calendar.h"
 #include "Operations/A9Operations.h"
 
+#include "Async/Future.h"
+#include "Transit/A9Transit.h"
+
 class FA9VectorPen;
 struct FA9BaseRecord;
 
@@ -15,7 +18,7 @@ class FA9OpsTerminal
 {
 public:
 	static constexpr float W = 1024.f, H = 768.f;
-	enum class EPage : uint8 { Missions, Sky, Book, Calc, Time, Brief, Plan, Ask, Result, Play };
+	enum class EPage : uint8 { Missions, Sky, Book, Calc, Time, Travel, Brief, Plan, Ask, Result, Play };
 
 	void Start(const FA9BaseRecord& B);
 	/** true: tuş işlendi. false + Back: oyuncu ekrandan kalkar. */
@@ -33,6 +36,12 @@ public:
 	bool RightNow() const { return Playing() && Phase == 0 && A9Ops::GameWon(Mission, Out.Grade); }
 	/** Test: bu görevin zamanlama oyununu açar. */
 	void DebugPlay(const FA9BaseRecord& B, int32 M) { Mode = 0; Load(FMath::Clamp(M, 0, A9Ops::N - 1), B); StartPlay(); }
+	/** Bir kez okunur: oyuncu yola çıktı. */
+	bool TakeTravel(A9Transit::FAsk& OutAsk, A9Transit::FQuote& OutFare, int32& OutWay) { const bool b = bGo; bGo = false; if (b) { OutAsk = Trip; OutFare = Fare; OutWay = WayPick; } return b; }
+	/** Test: TRAVEL sayfasını bu hedef ve şekille açar. */
+	void DebugTravel(const FA9BaseRecord& B, int32 To, int32 Way) { Open(EPage::Travel); ToPick = To; WayPick = Way; AskWay(B); }
+	/** Yola çıkılamadı: nedeni sayfanın altında yazar, sonraki tuşta silinir. */
+	void Refuse(const TCHAR* Text) { Refusal = Text; }
 	bool TakeFiled() { const bool b = bFiled; bFiled = false; return b; }
 	/** Test: görevi açar ve girdileri yazar. */
 	void DebugPlan(const FA9BaseRecord& B, int32 M, double A, double C, double D);
@@ -88,4 +97,17 @@ private:
 	double TimeShift = 0.0, EventsAt = -1.0, SkyAt = -1.0;
 	TArray<A9Calendar::FEvent> Events, SkyEvents;
 	TArray<A9Orbit::FMarsTrip> Trips;
+
+	// TRAVEL: ulaşım ağı
+	bool TravelKey(EA9OpsKey K, FA9BaseRecord& B);
+	void DrawTravel(FA9VectorPen& P, const FA9BaseRecord& B) const;
+	void AskWay(const FA9BaseRecord& B);
+	int32 ToPick = 0, WayPick = 0;
+	double TripCargo = 0.0, TripDays = 3.0;
+	A9Transit::FAsk Trip;
+	A9Transit::FQuote Fare;
+	/** Mars yolu saniyeler sürer: arka planda hesaplanır, bitince buradan alınır. */
+	TSharedPtr<TFuture<A9Transit::FQuote>, ESPMode::ThreadSafe> Working;
+	bool bGo = false;
+	FString Refusal;
 };
