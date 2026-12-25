@@ -450,8 +450,13 @@ void AA9ExpeditionController::BuildSite()
 		Place(TEXT("SuKulesi"), 170.0, -105.0, 0.0, 150.0);
 		Place(TEXT("Trafo"), 62.0, -58.0, 0.0, 160.0);
 		Place(TEXT("CanakTaban"), 95.0, -38.0, 0.0, 175.0);
-		DishNeck = Place(TEXT("CanakBoyun"), 95.0, -38.0, 7.35, 0.0);
-		DishFace = AddMesh(FString(EdMesh) + TEXT("SM_DV_Canak"), DishNeck, FTransform(FVector(0.0, 0.0, 500.0)), false);
+		TrackNeck[0] = Place(TEXT("CanakBoyun"), 95.0, -38.0, 7.35, 0.0);
+		TrackHead[0] = AddMesh(FString(EdMesh) + TEXT("SM_DV_Canak"), TrackNeck[0], FTransform(FVector(0.0, 0.0, 500.0)), false);
+		// Teleskoplu izleme kamerası basın yerinin karşısında; paletli taşıyıcı çakıl yolunda, burnu rampada.
+		Place(TEXT("OptikTaban"), 50.0, 11.0, 0.0, 20.0);
+		TrackNeck[1] = Place(TEXT("OptikBoyun"), 50.0, 11.0, 4.12, 0.0);
+		TrackHead[1] = AddMesh(FString(EdMesh) + TEXT("SM_DV_OptikBas"), TrackNeck[1], FTransform(FVector(0.0, 0.0, 115.0)), false);
+		Place(TEXT("Paletli"), 165.0, 72.0, 0.0, 23.6);
 		Cumulus = AddMesh(FString(EdMesh) + TEXT("SM_DV_Bulut"), Site, FTransform::Identity, false);
 		if (Cumulus) { Cumulus->SetVisibility(false); }
 		for (int32 i = 0; i < 11; ++i)
@@ -1200,15 +1205,18 @@ void AA9ExpeditionController::TickGrounds(float Dt)
 			CountClock->SetCustomPrimitiveDataFloat(6, T < 0.0 ? 1.f : 0.f);
 		}
 	}
-	// İzleme çanağı roketin ortasına döner; gerçek anten gibi yavaş ve sınırlıdır: yatayda ve dikeyde en çok saniyede 4 derece.
-	if (DishNeck && DishFace)
+	// İzleme çanağı ve kamera roketin ortasına döner; gerçekleri gibi hızları sınırlıdır: çanak saniyede 4, kamera 30 derece.
+	for (int32 i = 0; i < 2; ++i)
 	{
-		const FVector To = Site->GetComponentTransform().InverseTransformPosition(Stack->GetComponentLocation()) - (DishNeck->GetRelativeLocation() + FVector(0.0, 0.0, 500.0));
-		const FRotator Aim = To.Rotation();
-		DishYaw += FMath::Clamp(FMath::FindDeltaAngleDegrees(DishYaw, static_cast<float>(Aim.Yaw)), -4.f * Dt, 4.f * Dt);
-		DishPitch = FMath::FInterpConstantTo(DishPitch, FMath::Clamp(static_cast<float>(Aim.Pitch), 5.f, 88.f), Dt, 4.f);
-		DishNeck->SetRelativeRotation(FRotator(0.0, DishYaw, 0.0));
-		DishFace->SetRelativeRotation(FRotator(DishPitch, 0.0, 0.0));
+		UStaticMeshComponent* Neck = TrackNeck[i];
+		if (!Neck || !TrackHead[i]) { continue; }
+		const FVector Pivot = Neck->GetRelativeLocation() + FVector(0.0, 0.0, TrackHead[i]->GetRelativeLocation().Z);
+		const FRotator Aim = (Site->GetComponentTransform().InverseTransformPosition(Stack->GetComponentLocation()) - Pivot).Rotation();
+		const float Rate = i ? 30.f : 4.f;
+		TrackYaw[i] += FMath::Clamp(FMath::FindDeltaAngleDegrees(TrackYaw[i], static_cast<float>(Aim.Yaw)), -Rate * Dt, Rate * Dt);
+		TrackPitch[i] = FMath::FInterpConstantTo(TrackPitch[i], FMath::Clamp(static_cast<float>(Aim.Pitch), i ? -5.f : 5.f, 88.f), Dt, Rate);
+		Neck->SetRelativeRotation(FRotator(0.0, TrackYaw[i], 0.0));
+		TrackHead[i]->SetRelativeRotation(FRotator(TrackPitch[i], 0.0, 0.0));
 	}
 	const double Alt = Sim.EarthAltitude();
 	if (Cumulus)
