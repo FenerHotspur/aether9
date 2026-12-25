@@ -95,7 +95,7 @@ void A9World::FScore::Tick(float Dt, const FSense& S)
 	if (bEnding && Now != ETheme::None && IsSilent())
 	{
 		// Ara: uzun süre çaldıysa uzun, kısa kesildiyse kısa. Sessizlik parçanın bir bölümüdür.
-		Rest = FMath::Max(Rest, FMath::GetMappedRangeValueClamped(FVector2f(10.f, 120.f), FVector2f(12.f, 130.f), Played));
+		Rest = FMath::Max(Rest, FMath::GetMappedRangeValueClamped(FVector2f(10.f, 120.f), FVector2f(12.f, Now == ETheme::Freedom ? 130.f : 25.f), Played));      // keşiften sonra yola çıkan oyuncu uzun beklemez
 		Now = ETheme::None; bEnding = false; Moving = 0.f;
 	}
 }
