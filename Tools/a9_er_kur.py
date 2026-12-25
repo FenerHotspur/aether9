@@ -227,7 +227,7 @@ if(Kutup.x>.001&&h>60.&&d.y<-.002){
   float3 kp3=float3(d.x*t,d.y*t,O+d.z*t);float a=length(kp3)-R;if(a<85.||a>450.) continue;
   float ince=f.vn(float3(ax/17.+T*.03,k*3.,T*.10))*.68+f.vn(float3(ax/5.5-T*.05,k*9.,5.))*.32;float gen=smoothstep(.30,.72,f.vn(float3(ax/330.-T*.006,k*13.+2.,T*.012)));float isn=smoothstep(.25,.85,ince);
   float yg=smoothstep(94.,108.,a)*exp(-max(a-108.,0.)/(14.+30.*isn))*(.35+.9*isn),kr=smoothstep(120.,210.,a)*exp(-max(a-230.,0.)/60.)*(.55+.45*isn),mr=smoothstep(150.,240.,a)*exp(-max(a-250.,0.)/70.)*isn*isn;
-  float pk=(1.-smoothstep(290.,415.,a+70.*(f.vn(float3(ax/60.,k*4.,8.))-.5)))*min(1./max(abs(d.y),.12),5.)*.30*gen*Kutup.x*(k==0?1.:(k==1?.7:.45))*(1.-smoothstep(-.10,.06,dot(kp3/(R+a),sun)));
+  float pk=(1.-smoothstep(290.,415.,a+70.*(f.vn(float3(ax/60.,k*4.,8.))-.5)))*min(1./max(abs(d.y),.12),5.)*smoothstep(.015,.11,-d.y)*.30*gen*Kutup.x*(k==0?1.:(k==1?.7:.45))*(1.-smoothstep(-.10,.06,dot(kp3/(R+a),sun)));
   col+=pk*(yg*float3(.16,1.,.36)+Kutup.x*(kr*float3(.95,.07,.14)*.34+mr*float3(.42,.10,.85)*.22));
  }}
 float fd=exp(-pow((h-2.2)/.17,2.));col=lerp(col,float3(.74,.78,.82),fd*.9);
