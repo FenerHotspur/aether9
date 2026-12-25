@@ -21,7 +21,7 @@ def _():
     m.cik(m.h('''float3 d=normalize(p);struct Q{float h(float3 p){return frac(sin(dot(p,float3(12.9898,78.233,37.719)))*43758.5453);}};Q q;
 float3 g=d*210.,c=floor(g);float r=q.h(c);float s=r>.9925?saturate(1.-length(frac(g)-.5)*3.4):0.;float3 o=s*s*pow(q.h(c+7.),5.)*26.*lerp(float3(.80,.88,1.),float3(1.,.90,.76),q.h(c+3.));
 float3 e=normalize(float3(-cos(.40)*cos(.075),sin(.40)*cos(.075),sin(.075)));float3 ex=normalize(cross(e,float3(0,0,1))),ey=cross(ex,e);float2 u=float2(dot(d,ex),dot(d,ey))/.0166;float l=dot(u,u);
-if(l<1.&&dot(d,e)>0.){float3 n=float3(u,sqrt(1.-l));float t=saturate(dot(n,normalize(float3(.75,.12,.42)))*1.3);float w=sin(n.x*6.+2.3*sin(n.y*5.+n.x*3.))*sin(n.y*8.+1.7*sin(n.x*7.));float3 k=lerp(float3(.05,.16,.42),float3(.86,.90,.95),smoothstep(-.1,.8,w+.25*sin(n.y*17.+n.x*11.)));o=k*t*2600.;}
+if(l<1.&&dot(d,e)>0.){float3 n=float3(u,sqrt(1.-l));float t=saturate(dot(n,normalize(float3(.75,.12,.42)))*1.3);float w=sin(n.x*6.+2.3*sin(n.y*5.+n.x*3.))*sin(n.y*8.+1.7*sin(n.x*7.));float3 k=lerp(float3(.11,.24,.52),float3(.86,.90,.95),smoothstep(-.1,.8,w+.25*sin(n.y*17.+n.x*11.)));o=k*t*2600.;}
 float3 su=float3(-cos(.0262),0.,sin(.0262));float a=dot(d,su);o+=step(cos(.00465),a)*float3(1.,.97,.92)*4.e6;return o;''',p=m.n('LocalPosition')),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Kuyruklu yildiz')
 def _():

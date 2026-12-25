@@ -146,7 +146,7 @@ AA9CometRun* AA9CometRun::Open(UWorld* World)
 	FPostProcessSettings& PP = C->PostProcessSettings;
 	PP.bOverride_AutoExposureMethod = PP.bOverride_AutoExposureMinBrightness = PP.bOverride_AutoExposureMaxBrightness = PP.bOverride_AutoExposureBias = true;
 	PP.AutoExposureMethod = AEM_Histogram;
-	PP.AutoExposureMinBrightness = 40.f; PP.AutoExposureMaxBrightness = 1200.f; PP.AutoExposureBias = -0.4f;
+	PP.AutoExposureMinBrightness = 7.f; PP.AutoExposureMaxBrightness = 13.f;      // EV100 PP.AutoExposureBias = -0.4f;
 	PP.bOverride_MotionBlurAmount = true; PP.MotionBlurAmount = 0.f;
 	PC->SetViewTargetWithBlend(G->Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 2.f, FLinearColor::Black); }

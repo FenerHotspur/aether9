@@ -83,7 +83,8 @@ float k=saturate((1.-uv.x)*8.)*saturate(uv.x*30.)*saturate((.5-abs(uv.y-.5))*14.
 float t=saturate(uv.x/.90);float2 h=float2((uv.x-.90)*2.*Oran,c.y);float d=length(h);float3 b=float3(1.,1.,.95)*(exp(-d*d*420.)*2.2+exp(-d*d*60.)*.30+exp(-d*5.5)*.10);
 float w=lerp(.012,.050,t*t);float on=smoothstep(.905,.885,uv.x);float ip=exp(-c.y*c.y/(w*w));float hl=exp(-abs(c.y)*9.);float kir=.82+.18*sin(uv.x*61.)*sin(uv.x*23.+1.);
 float3 s=lerp(float3(.22,.85,.50),float3(.80,1.,.90),smoothstep(.62,1.,t))*(ip*1.1+hl*.045*t)*pow(t,2.1)*on*kir;s=lerp(s,s*float3(1.5,.75,.45),smoothstep(.45,.10,t)*.6);
-return lerp(g,(s+b)*saturate((1.-abs(c.y))*5.)*saturate((1.-uv.x)*14.),Cizgi)*Guc*ResolvedView.OneOverPreExposure;''',uv=m.n('TextureCoordinate'),Guc=m.sp('Guc',1),Cizgi=m.sp('Cizgi',0),Oran=m.sp('Oran',8)),'MP_EMISSIVE_COLOR');m.bit()
+s=lerp(s,dot(s,.4)*float3(1.,.97,.92),Beyaz);
+return lerp(g,(s+b)*saturate((1.-abs(c.y))*5.)*saturate((1.-uv.x)*14.),Cizgi)*Guc*ResolvedView.OneOverPreExposure;''',uv=m.n('TextureCoordinate'),Guc=m.sp('Guc',1),Cizgi=m.sp('Cizgi',0),Oran=m.sp('Oran',8),Beyaz=m.sp('Beyaz',0)),'MP_EMISSIVE_COLOR');m.bit()
     m=Mat('M_TZ_Yildiz','Materials',used_with_instanced_static_meshes=True,**AD)
     m.cik(m.h('float2 c=(uv-.5)*2.;float r2=dot(c,c);return float3(1.,.93,.80)*(exp(-r2*260.)*1.5+exp(-r2*22.)*.07)*ResolvedView.OneOverPreExposure;',uv=m.n('TextureCoordinate')),'MP_EMISSIVE_COLOR');m.bit()
     # Ay'da savrulan taze toprak: güneşte çevresinden açık, sıkı çekirdekli tane kümesi. Saydamlık = tane verisi.

@@ -31,6 +31,8 @@ public:
 	void Leave();
 	bool IsOpen() const { return bOpen; }
 	bool IsInside() const { return bOpen && bInside; }
+	/** Oyuncu masadan bir sondanın kamerasına geçti. */
+	bool IsAway() const;
 	/** Geminin içi: uçuş güvertesi, geçit, yemek odası. Ön iki parça birleşince girilir. */
 	bool CanBoard() const;
 	void Board(bool bIn);

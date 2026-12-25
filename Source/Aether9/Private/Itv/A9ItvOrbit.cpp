@@ -607,6 +607,8 @@ void AA9ItvOrbit::ShipStatus()
 	}
 }
 
+bool AA9ItvOrbit::IsAway() const { return Helios && Helios->IsAway(); }
+
 const TCHAR* AA9ItvOrbit::Prompt() const
 {
 	const int32 W = Zone(HeadP);

@@ -7,6 +7,8 @@
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
+#include "Components/SkyLightComponent.h"
 #include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -25,6 +27,7 @@
 #include "Sound/SoundBase.h"
 #include "UI/A9BaseBoardWidget.h"
 #include "UI/A9MenuSubsystem.h"
+#include "UObject/UObjectIterator.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Dark, Log, All);
 
@@ -126,7 +129,7 @@ AA9ShadowRun* AA9ShadowRun::Open(UWorld* World)
 	G->Lamp = NewObject<USpotLightComponent>(G);
 	G->Lamp->SetMobility(EComponentMobility::Movable);
 	G->Lamp->SetupAttachment(G->Body);
-	G->Lamp->SetRelativeLocationAndRotation(FVector(158.0, 0.0, 92.0), FRotator(-6.0, 0.0, 0.0));
+	G->Lamp->SetRelativeLocationAndRotation(FVector(178.0, 0.0, 84.0), FRotator(-5.0, 0.0, 0.0));
 	G->Lamp->IntensityUnits = ELightUnits::Candelas;
 	G->Lamp->SetIntensity(42000.f);
 	G->Lamp->SetLightColor(FLinearColor(1.f, 0.94f, 0.84f));
@@ -137,6 +140,21 @@ AA9ShadowRun* AA9ShadowRun::Open(UWorld* World)
 	G->Lamp->SetLightingChannels(false, true, false);
 	G->Lamp->VolumetricScatteringIntensity = 0.f;                          // hava yok: ışık huzmesi yandan görünmez
 	G->Lamp->RegisterComponent();
+
+	// Gösterge ışığı: zifiri karanlıkta kucağı aydınlatan tek şey.
+	G->Dash = NewObject<UPointLightComponent>(G);
+	G->Dash->SetMobility(EComponentMobility::Movable);
+	G->Dash->SetupAttachment(G->Body);
+	G->Dash->SetRelativeLocation(FVector(18.0, -40.0, 128.0));
+	G->Dash->IntensityUnits = ELightUnits::Candelas;
+	G->Dash->SetIntensity(5.f);
+	G->Dash->SetLightColor(FLinearColor(1.f, 0.62f, 0.30f));
+	G->Dash->SetAttenuationRadius(260.f);
+	G->Dash->SetCastShadows(false);
+	G->Dash->SetLightingChannels(false, true, false);
+	G->Dash->RegisterComponent();
+	// Haritanın gök ışığı buraya ulaşmaz: krater kendi karanlığındadır.
+	for (TObjectIterator<USkyLightComponent> It; It; ++It) { if (It->GetWorld() == World && It->IsVisible()) { It->SetVisibility(false); G->Skies.Add(*It); } }
 
 	if (USoundBase* W = LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Expedition/Audio/SW_EX_AracMotor.SW_EX_AracMotor"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { G->Motor = UGameplayStatics::SpawnSound2D(G, W, 0.001f, 1.f, 0.f, nullptr, true, false); }
 
@@ -154,7 +172,7 @@ AA9ShadowRun* AA9ShadowRun::Open(UWorld* World)
 	// Göz: güneşten gölgeye girince uzun süre hiçbir şey görmez; geri dönünce ışık bir an kör eder.
 	PP.bOverride_AutoExposureMethod = PP.bOverride_AutoExposureMinBrightness = PP.bOverride_AutoExposureMaxBrightness = PP.bOverride_AutoExposureBias = PP.bOverride_AutoExposureSpeedUp = PP.bOverride_AutoExposureSpeedDown = true;
 	PP.AutoExposureMethod = AEM_Histogram;
-	PP.AutoExposureMinBrightness = 0.9f; PP.AutoExposureMaxBrightness = 400.f; PP.AutoExposureBias = -0.7f; PP.AutoExposureSpeedUp = 3.f; PP.AutoExposureSpeedDown = 0.8f;
+	PP.AutoExposureMinBrightness = 3.2f; PP.AutoExposureMaxBrightness = 15.f;      // EV100 PP.AutoExposureBias = -0.7f; PP.AutoExposureSpeedUp = 3.f; PP.AutoExposureSpeedDown = 0.8f;
 	PP.bOverride_MotionBlurAmount = true; PP.MotionBlurAmount = 0.f;
 	PC->SetViewTargetWithBlend(G->Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 2.2f, FLinearColor::Black); }
@@ -184,6 +202,8 @@ void AA9ShadowRun::EndPlay(const EEndPlayReason::Type Reason)
 	if (Motor) { Motor->Stop(); Motor->DestroyComponent(); Motor = nullptr; }
 	if (Note) { Note->RemoveFromParent(); Note = nullptr; }
 	if (Eye) { Eye->Destroy(); Eye = nullptr; }
+	for (const TWeakObjectPtr<USkyLightComponent>& S : Skies) { if (S.IsValid()) { S->SetVisibility(true); } }
+	Skies.Reset();
 	Super::EndPlay(Reason);
 }
 
@@ -313,6 +333,7 @@ void AA9ShadowRun::Show(float Dt)
 	for (int32 i = 0; i < 4; ++i) { Wheel[i]->SetWorldLocationAndRotation(O + At + Tilt.RotateVector(Hub[i]), Tilt * FRotator(0.0, i < 2 ? Steer * 18.0 : -Steer * 18.0, 0.0).Quaternion() * FRotator(FMath::RadiansToDegrees(Spin), 0.0, 0.0).Quaternion()); }
 	const bool bPower = Heat.ChargeWh > 0.0;
 	Lamp->SetVisibility(bLamp && bPower);
+	Dash->SetVisibility(bPower);
 	if (Eye)
 	{
 		const float Shake = static_cast<float>(FMath::Abs(Speed) / Top);
@@ -356,8 +377,8 @@ void AA9ShadowRun::Words()
 	if (SaidFor > 0.f) { Note->Strip = { Said }; }
 	else if (FMath::Abs(Speed) < 15.0)
 	{
-		if (ToProbe < 8.0 && !bKey) { Note->Strip = { TEXT("The clamps are locked. The key can only come by radio") }; }
-		else if (ToProbe < 8.0 && Load != 3) { Note->Strip = { Load == 0 ? TEXT("E: Take the probe's log   R: Take the ice core") : (Load == 2 ? TEXT("E: Take the probe's log") : TEXT("R: Take the ice core")) }; }
+		if (ToProbe < 10.0 && !bKey) { Note->Strip = { TEXT("The clamps are locked. The key can only come by radio") }; }
+		else if (ToProbe < 10.0 && Load != 3) { Note->Strip = { Load == 0 ? TEXT("E: Take the probe's log   R: Take the ice core") : (Load == 2 ? TEXT("E: Take the probe's log") : TEXT("R: Take the ice core")) }; }
 		else if (At.X < -1500.0 && (Load || Clock > 40.f)) { Note->Strip = { Load ? TEXT("E: Drive home") : TEXT("Turn back") }; }
 		else if (Near) { Note->Strip = { TEXT("E: Pick the mast up") }; }
 		else if (Left > 0 && At.X > 1000.0) { Note->Strip = { FString::Printf(TEXT("E: Set up a mast   %d left"), Left) }; }
@@ -426,7 +447,7 @@ FString AA9ShadowRun::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("isit")) { bWarm = F(1) > 0.5f; }
 	else if (A == TEXT("pil")) { Heat.ChargeWh = F(1) * A9Shadow::FHeat::Full; }
 	else if (A == TEXT("cik")) { Leave(); return TEXT("çıkıldı"); }
-	else if (A == TEXT("al") && ToProbe < 8.0 && bStill && bKey)
+	else if (A == TEXT("al") && ToProbe < 10.0 && bStill && bKey)
 	{
 		const int32 What = FCString::Atoi(Args.IsValidIndex(1) ? *Args[1] : TEXT("1"));
 		if (!(Load & What)) { Load |= What; Sound(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Ornek"), 0.5f, What == 1 ? 0.9f : 1.1f); if (Load == 3) { Say(TEXT("SL_Heavy")); } }
@@ -437,7 +458,7 @@ FString AA9ShadowRun::Debug(const TArray<FString>& Args)
 		int32 Near = 0;
 		for (int32 i = 1; i < 4; ++i) { if (Masts[i]->IsVisible() && FVector::Dist2D(Masts[i]->GetRelativeLocation(), At) < 420.0) { Near = i; } }
 		if (!bStill) { Tell(TEXT("Stop first"), 2.f); }
-		else if (ToProbe < 8.0) { if (bKey && !(Load & 1)) { TArray<FString> B = { TEXT("al"), TEXT("1") }; return Debug(B); } }
+		else if (ToProbe < 10.0) { if (bKey && !(Load & 1)) { TArray<FString> B = { TEXT("al"), TEXT("1") }; return Debug(B); } }
 		else if (At.X < -1500.0) { if (Load || Clock > 40.f) { Finish(false); } }
 		else if (Near) { Masts[Near]->SetVisibility(false); ++Left; Sound(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.35f, 1.2f); Signal(); }
 		else if (Left > 0 && At.X > 1000.0)

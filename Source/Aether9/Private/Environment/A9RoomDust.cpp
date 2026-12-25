@@ -68,7 +68,7 @@ int32 UA9RoomDust::Room()
 	{
 		Inside = W;
 		if (const AA9OrbitalStation* S = Cast<AA9OrbitalStation>(W.Get()); S && S->IsInside()) { return S->IsGazing() ? 0 : 1; }   // camda taneler gece Dünya'nın önünde yıldız gibi görünüyordu
-		if (const AA9ItvOrbit* I = Cast<AA9ItvOrbit>(W.Get()); I && I->IsInside()) { return 1; }
+		if (const AA9ItvOrbit* I = Cast<AA9ItvOrbit>(W.Get()); I && I->IsInside()) { return I->IsAway() ? 0 : 1; }
 		if (const AA9OpsRoom* O = Cast<AA9OpsRoom>(W.Get()); O && O->IsInside()) { return 2; }
 	}
 	return 0;

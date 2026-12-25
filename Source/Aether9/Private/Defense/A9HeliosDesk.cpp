@@ -272,6 +272,7 @@ FString UA9HeliosDesk::Debug(const TArray<FString>& Args)
 	auto N = [&Args](int32 i) { return Args.IsValidIndex(i) ? FCString::Atoi(*Args[i]) : 0; };
 	if (A == TEXT("ac")) { Open(); }
 	else if (A == TEXT("kapat")) { Close(); }
+	else if (A == TEXT("nivis") && bOpen) { Pick = 10; Press(); }
 	else if (A == TEXT("emir")) { FA9HeliosRecord& R = Rec(); R.Near = N(1); R.Wheels = N(2); R.One = N(3); R.Two = N(4); R.Panel = N(5); R.Memory = N(6); }
 	else if (A == TEXT("yolla") && bOpen) { Pick = 8; Press(); }
 	else if (A == TEXT("bitir")) { Rec().Until = 0.0; Advance(A9LunarMemory::Get().Base.Hours); }

@@ -211,6 +211,7 @@ void UA9CascadeWatch::Lines(float Dt)
 		LineMID = UMaterialInstanceDynamic::Create(M, this);
 		LineMID->SetScalarParameterValue(TEXT("Cizgi"), 1.f);
 		LineMID->SetScalarParameterValue(TEXT("Guc"), 9000.f);
+		LineMID->SetScalarParameterValue(TEXT("Beyaz"), 1.f);
 		for (int32 i = 0; i < 6; ++i)
 		{
 			UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(GetOwner());
