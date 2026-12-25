@@ -4936,6 +4936,8 @@ WALK OUT TO THE PAD	rampaya yürü
 GET INTO THE VAN	minibüse bin
 DRIVE TO THE PAD	rampaya sür
 E: DRIVE THE VAN	E: minibüsü sür
+E: DRIVE THE FUEL TRUCK	E: tankeri sür
+FUEL TRUCK: STAY ON THE BASE	tanker: üste kal
 WALK TO THE LIFT	asansöre yürü
 GOING UP	yukarı çıkılıyor
 WALK TO THE HATCH	kapağa yürü
