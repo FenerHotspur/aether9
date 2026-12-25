@@ -1281,6 +1281,12 @@ void AA9ExpeditionController::TickGrounds(float Dt)
 		const int32 Whole = FMath::FloorToInt32(T);
 		if (Whole != CountShown)
 		{
+			// Üs hoparlörü geri sayımla aynı saate bağlıdır; yalnız açık alanda duyulur, içeride boğuk gelir.
+			static const int32 Calls[] = { -10740, -10620, -10500, -10350, -10200, -10080 };
+			for (int32 i = 0; i < UE_ARRAY_COUNT(Calls); ++i)
+			{
+				if (Whole >= Calls[i] && Whole <= Calls[i] + 2 && CountShown < Calls[i]) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Anons_%d"), i + 1), InTunnel() > 0.5f ? 0.12f : (bDriving ? 0.26f : 0.42f)); }
+			}
 			CountShown = Whole;
 			const int32 S = FMath::Min(T < 0.0 ? -Whole : Whole, 359999), Digits[6] = { S / 36000, S / 3600 % 10, S / 600 % 6, S / 60 % 10, S / 10 % 6, S % 10 };
 			for (int32 i = 0; i < 6; ++i) { CountClock->SetCustomPrimitiveDataFloat(i, Digits[i]); }
