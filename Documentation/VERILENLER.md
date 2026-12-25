@@ -25,3 +25,5 @@ Durum yalnız kanıta göre yazılır. OYUNDA: oyun içi resimde ya da kayıtta 
 | Gezegenler arası ulaşım | YARIM | zaman hızı, terminaller, ikmal, keşif günlüğü |
 | Görevler: SHADOWLINE, CASCADE, HELIOS, Nivis, A9-NEO-442, havada patlama | YARIM | görev 4'ün kalanı, Güneş görünümü |
 | Anlatı, yerelleştirme, olay yönergeleri | YARIM | teslim listeleri `MILESTONES.md` içinde |
+| Yaşayan hava (16:25: "yağmur, kar, fırtına, yaz") | YARIM | kalkışta yağmur, kar, açık hava var; üssün tepkisi (birikinti, ıslak fren, yan rüzgâr, eğilen palmiye, göl halkaları, sıcak hava titremesi, yıldırımda erteleme) sırada |
+| Yaşayan evren (16:26: "RedDead Redemption, GTA seviyesinde yaşayan bir evren istiyorum") | SIRADA | dört kural: herkesin günü var (saat çizelgesi, ekranda olmasa da yeri belli); iş oyuncusuz da yürür; oyuncuya tepki; hava ve hayvanlar aynı kurallara uyar. 6-8 kişiyle başlanır, ölçülerek artırılır |

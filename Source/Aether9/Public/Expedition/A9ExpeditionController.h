@@ -48,6 +48,10 @@ namespace A9Base
 	double Shore(double X, double Y);
 	bool OnDock(double X, double Y);
 	bool ByLake(double X, double Y);
+	constexpr double SiloFloor = -30.0;       // SILO-4'ün zemini, m
+	bool InSilo(double X, double Y);
+	double SiloUp(double X, double Y);
+	bool SiloFree(double X, double Y, double Grow);
 	/** Yoldaki çukurun derinliği (0 ya da eksi, m). */
 	double PotholeDepth(double X, double Y);
 }
@@ -336,6 +340,16 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RideMesh[RideCount];
 	int32 RideNow = 0;
 	float DriveAir = 95.f;
+	// ---- SILO-4 (A9ExpeditionSilo.cpp)
+	void BuildSilo();
+	void ClearSilo();
+	void PassSilo(bool bDown);
+	void TickSilo(float Dt);
+	bool bSiloDown = false;
+	float SiloMove = 0.f;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Silo;
+	UPROPERTY(Transient) TArray<TObjectPtr<class USpotLightComponent>> SiloLamp;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> SiloLoop;
 	// ---- göl (A9ExpeditionLake.cpp)
 	void BuildLake();
 	void ClearLake();

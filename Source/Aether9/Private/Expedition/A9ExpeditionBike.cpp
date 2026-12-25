@@ -46,6 +46,7 @@ namespace
 
 	int KindAt(double X, double Y, double& Up)
 	{
+		if (X < -90.0) { Up = 0.0; return A9Bike::Concrete; }       // SILO-4
 		for (const FPatch& P : Patches) { if (X >= P.X0 && X <= P.X1 && Y >= P.Y0 && Y <= P.Y1) { Up = P.Up; return P.Kind; } }
 		if (FMath::Square(X - 47.25) + FMath::Square(Y - 184.0) < 110.0 || FMath::Square(X - 128.3) + FMath::Square(Y - 124.5) < 74.0) { Up = 0.018; return A9Bike::Asphalt; }
 		Up = 0.0;

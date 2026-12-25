@@ -499,6 +499,7 @@ void AA9ExpeditionController::BuildSite()
 		Place(TEXT("Cayir"), 0.0, 0.0, 0.12, 0.0);
 		Place(TEXT("Yollar"), 0.0, 0.0, 0.12, 0.0);
 		for (const TCHAR* N : { TEXT("GolZemin"), TEXT("GolIz"), TEXT("GolSu"), TEXT("GolEsya"), TEXT("GolBitki") }) { Place(N, 0.0, 0.0, 0.12, 0.0); }   // göl: caddenin güney ucu
+		AddMesh(FString(EdMesh) + TEXT("SM_SL_Giris"), Site, FTransform(FRotator(0.0, 260.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(150.0, -96.0).GetRotated(260.0)), 0.12 + A9Base::GroundUp(150.0, 96.0)) * 100.0), false);   // SILO-4'ün kapısı, yamaçta
 		Place(TEXT("Hurda"), 60.5, 170.5, 0.10, 0.0);                       // şantiyenin söküntüsü, lojmanın arkasında
 		Place(TEXT("Kontrol"), 75.0, 104.0, 0.12, 0.0);                      // 2. görev kontrol: otoparkın karşısında
 		Place(TEXT("Bayrak"), 88.5, 87.0, 12.0, -20.0);
