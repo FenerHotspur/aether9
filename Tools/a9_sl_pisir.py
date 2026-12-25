@@ -8,9 +8,10 @@ def al(f,kaydir=(0,0,0)):
     for o in n: o.data.transform(o.matrix_world);o.parent=None;o.matrix_world.identity();o.location=kaydir
     return n
 XB=24.67;ob={}
-if NE!='tunel': ob['kabuk']=al(K+'SM_SL_Kabuk.fbx')[0];ob['demir']=al(K+'SM_SL_Demir.fbx')[0]
-TN=[al(K+'SM_SL_Tunel.fbx',(XB+14*i,0,0))[0] for i in(range(-1,2) if NE=='tunel' else range(3))];ob['tunel']=TN[1]
-if NE!='tunel':
+if NE in('kabuk','demir'): ob['kabuk']=al(K+'SM_SL_Kabuk.fbx')[0];ob['demir']=al(K+'SM_SL_Demir.fbx')[0]
+TN=[al(K+'SM_SL_Tunel.fbx',(XB+14*i,0,0))[0] for i in(range(-1,2) if NE in('tunel','son') else range(3))];ob['tunel']=TN[1]
+if NE=='son': ob['son']=al(K+'SM_SL_Son.fbx',(XB+28,0,0))[0]
+if NE in('kabuk','demir'):
     B=R+'Blender/Aether9_Dis/UE_M2/SM_A9_LM_'
     def yer(fs,x,y,a):
         L=[o for f in fs for o in al(f)];z=min(v.co.z for o in L for v in o.data.vertices);a=math.radians(a)
@@ -25,19 +26,20 @@ def isik(loc,g,s,c,tip='POINT',aci=160):
     if tip=='SPOT': l.spot_size=math.radians(aci);l.spot_blend=.6
     o=bpy.data.objects.new('l',l);sc.collection.objects.link(o);o.location=loc;return o
 AK=(1,.74,.46);FL=(.93,1,.86)
-if NE!='tunel':
+if NE in('kabuk','demir'):
     for x,y,z in((-6.5,7.2,11.2),(-6.5,-7.2,11.2),(5.4,5.6,12.0),(5.4,-5.6,12.0),(-14.5,0,12.4)): isik((x,y,z-.02),3300,.32,AK,'SPOT')
     for f,z in((150,11.6),(-150,11.6),(118,3.62),(-118,3.62),(88,11.6),(-88,11.6)):
         f=math.radians(f)
         for d in(-.45,0,.45): isik((21.68*math.cos(f)-d*math.sin(f),21.68*math.sin(f)+d*math.cos(f),z-.12),170,.10,FL)
     for f in(118,-118): f=math.radians(f);isik((24.6*math.cos(f),24.6*math.sin(f),2.7),260,.2,FL)
     isik((0,0,20.6),500,1.4,(.78,.88,1))
-a0,a1=(XB-14,XB+28) if NE=='tunel' else (XB,XB+42)
+a0,a1=(XB-14,XB+28) if NE in('tunel','son') else (XB,XB+42)
 for i in range(int((a1-a0)/7)+1): isik((a0+7*i+.02,(2.78 if i%2==0 else -2.78),3.55),170,.06,AK)
+if NE=='son': isik((XB+27.72,0,4.35),170,.06,AK)
 sc.render.engine='CYCLES';sc.cycles.samples=OR;sc.cycles.max_bounces=8;sc.cycles.diffuse_bounces=6;sc.cycles.use_denoising=False;sc.world=bpy.data.worlds.new('w');sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[1].default_value=0
 o=ob[NE];bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;sc.render.bake.use_pass_color=False
 exec(open('/home/claude/aether9/Tools/a9_oidn.py').read().split('if __name__')[0]);t0=time.time()
-if NE=='demir':
+if NE in('demir','son'):
     c=o.data.color_attributes.new('Col','FLOAT_COLOR','CORNER');o.data.color_attributes.active_color=c;sc.render.bake.target='VERTEX_COLORS';bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'});a=np.empty(len(c.data)*4,'f');c.data.foreach_get('color',a);a=a.reshape(-1,4);print('yüzdelik',np.percentile(a[:,:3].mean(1),[2,20,50,80,98]));a[:,:3]=np.sqrt(np.clip(a[:,:3]/4,0,1));a[:,3]=1
     d=o.data.color_attributes.new('Isik','BYTE_COLOR','CORNER');d.data.foreach_set('color_srgb',a.ravel());o.data.color_attributes.remove(o.data.color_attributes['Col'])
 else:

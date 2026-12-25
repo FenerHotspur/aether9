@@ -40,6 +40,7 @@ namespace A9Base
 	bool ByLake(double X, double Y) { return X > 42.0 && X < 126.0 && Y > -136.0 && Y < -72.5; }
 	double GroundUp(double X, double Y)
 	{
+		if (X < -90.0) { return InSilo(X, Y) ? SiloUp(X, Y) : 0.0; }
 		const double G = PlainUp(X, Y);
 		if (!ByLake(X, Y)) { return G; }
 		if (OnDock(X, Y)) { return FMath::Lerp(G, 0.18, FMath::Clamp((X - 55.7) / 0.5, 0.0, 1.0)); }
@@ -155,7 +156,7 @@ namespace
 		{ 69.0, 24.0, 7.6, 11.5 }, { 59.5, 28.0, 1.0, 0.95 },                                                                                                                                                                            // gölet, mola masası
 		{ 62.0, -42.0, 1.6, 1.6 }, { 92.0, -62.0, 4.0, 4.0 }, { 68.0, -62.0, 8.4, 5.9 },                                                                                                                                                   // izleme istasyonu
 		{ 126.5, 159.5, 2.8, 2.8 }, { 123.1, 158.5, 0.9, 3.2 }, { 139.0, 158.0, 4.6, 3.2 }, { 99.0, 156.0, 0.6, 0.6 },                                                                                                                         // hava alanı
-		{ 29.5, 62.0, 6.7, 9.2 }, { 62.0, 145.0, 5.3, 13.0 }, { 55.5, 158.3, 2.5, 0.9 }, { 137.0, 2.9, 0.35, 1.2 }, { 119.0, -4.4, 14.1, 0.14 }, { 62.2, 170.5, 1.9, 5.5 }, { 59.0, 170.5, 0.9, 2.4 } };                                                                                                                      // postane, lojman, barikat
+		{ 29.5, 62.0, 6.7, 9.2 }, { 62.0, 145.0, 5.3, 13.0 }, { 55.5, 158.3, 2.5, 0.9 }, { 137.0, 2.9, 0.35, 1.2 }, { 119.0, -4.4, 14.1, 0.14 }, { 62.2, 170.5, 1.9, 5.5 }, { 151.3, 100.8, 1.3, 3.05 }, { 151.3, 91.2, 1.3, 3.05 }, { 155.8, 96.0, 3.3, 7.6 }, { 147.9, 104.4, 2.1, 0.9 }, { 147.9, 87.6, 2.1, 0.9 }, { 59.0, 170.5, 0.9, 2.4 } };                                                                                                                      // postane, lojman, barikat
 	const double Homes[] = { 84.0, 104.0, 124.0, 144.0 };
 	/** Yoldaki çukurlar: Tools/a9_dv_yol.py, CUK. Tekerlek içine girince araç hızına göre sarsılır. */
 	const FVector2D Pothole[] = { { 70.0, 123.0 }, { 88.4, 126.0 }, { 100.4, -22.0 }, { 60.0, -50.6 }, { 149.0, -12.0 }, { 54.6, 125.8 } };
@@ -182,7 +183,7 @@ namespace
 		if (Lift < -1) { const FVector L = ToTunnel(P); return
 			// Brifing odası: masa, koltuk ve dosya dolabı yolu keser; kapıdan geçilir.
 			In(L, -58.1, -52.6, -0.85, 1.42) || In(L, -58.1, -53.5, -1.4, -0.8) || In(L, -58.1, -56.55, 1.4, 3.4) || In(L, -53.95, -52.6, 1.4, 3.4) || In(L, -56.6, -55.85, 1.4, 1.95) || In(L, -54.95, -53.9, 1.4, 1.95) || In(L, -53.0, -51.2, 0.86, 1.36) ||
-			(In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25) || ((In(L, 1.0, 4.5, -2.2, 3.9) || ((InYard(L) || LakeWalk(L)) && !Hits(L, 0.28) && !A9Base::HitsCar(L, 0.28))) && !InAnyRide(L, 0.42)); }
+			(In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25) || ((In(L, 1.0, 4.5, -2.2, 3.9) || ((InYard(L) || LakeWalk(L) || (A9Base::InSilo(L.X, L.Y) && A9Base::SiloFree(L.X, L.Y, 0.30))) && !Hits(L, 0.28) && !A9Base::HitsCar(L, 0.28))) && !InAnyRide(L, 0.42)); }
 		if (InCage(P)) { return true; }
 		if (Lift < 0) { return In(P, -9.9, 10.8, -20.5, -18.7) || In(P, -2.9, 3.1, -18.8, -17.5) || In(P, 9.0, 10.8, -20.5, -11.4) || In(P, 10.5, CageX, CageY - 0.8, CageY + 0.8); }
 		if (Lift > 0)
@@ -438,7 +439,7 @@ bool AA9ExpeditionController::UnderRoof() const { return bWalk && LiftSide > 0 &
 
 bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 0; }
 bool AA9ExpeditionController::NearBike() const { return bWalk && LiftSide < -1 && !bDriving && !bCrane && AtBike(ToTunnel(WalkAt)); }
-bool AA9ExpeditionController::BikeFits(const FVector& L) const { return L.X > 1.2 && (InYard(L) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
+bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::InSilo(L.X, L.Y)) { return A9Base::SiloFree(L.X, L.Y, 0.25) && A9Base::SiloUp(L.X, L.Y) < A9Base::SiloFloor + 0.5; } return L.X > 1.2 && (InYard(L) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
 FVector AA9ExpeditionController::InTunnelFrame(const FVector& P) const { return ToTunnel(P); }
 FVector AA9ExpeditionController::AtTunnel(const FVector& L) const { FVector P = FromTunnel(L); P.Z = Mouth.Z + GroundAt(P); return P; }
 void AA9ExpeditionController::PutWalker(const FVector& L) { WalkAt = AtTunnel(L); }
@@ -510,6 +511,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	ClearCrane();
 	ClearBike();
 	ClearLake();
+	ClearSilo();
 	if (Tunnel) { Tunnel->DestroyComponent(); Tunnel = nullptr; }
 	for (TObjectPtr<UStaticMeshComponent>& C : Cabinet) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	for (TObjectPtr<UStaticMeshComponent>& C : Room) { if (C) { C->DestroyComponent(); C = nullptr; } }
@@ -543,9 +545,10 @@ void AA9ExpeditionController::UseCabinet()
 void AA9ExpeditionController::TickTunnel(float Dt)
 {
 	if (LiftSide >= -1) { return; }
-	if (TunnelHum) { TunnelHum->SetVolumeMultiplier(FMath::Max(0.30f * InTunnel(), 0.001f)); }
+	if (TunnelHum) { TunnelHum->SetVolumeMultiplier(FMath::Max((Silo.Num() ? 0.12f : 0.30f) * InTunnel(), 0.001f)); }
 	const double Along = ToTunnel(WalkAt).X;
 	TickLake(Dt);
+	TickSilo(Dt);
 	// Kuşlar yalnız gündüz öter; kapalı kapının ardında duyulmaz, tünelde uzaktan gelir.
 	if (BirdLoop) { const float Out01 = static_cast<float>(FMath::GetMappedRangeValueClamped(FVector2D(-34.0, 1.0), FVector2D(0.04, 1.0), Along)); BirdLoop->SetVolumeMultiplier(FMath::Max(0.34f * (1.f - Dawn) * Out01 * (Along < HallEnd ? HallDoor : 1.f), 0.001f)); }
 	// Kapı itince açılır, arkadan kendi kapanır. Oyuncu ancak kanat yeterince açıkken geçer.
@@ -561,7 +564,7 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	if (RoomWas > 0.f && RoomDoor <= 0.f) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.42f, 0.70f); }
 	if (Room[1] && RoomWas != RoomDoor) { Room[1]->SetRelativeRotation(FRotator(0.0, 98.0 * FMath::SmoothStep(0.f, 1.f, RoomDoor), 0.0)); }
 	// Göz karanlığa alışkındır: içeride dışarısı parlak görünür, ağza yaklaşınca yatışır. İç malzemeler Ac'a bölünür, iç parlaklık değişmez.
-	const float Deep = static_cast<float>(1.0 - FMath::SmoothStep(-15.0, -0.5, Along));
+	const float Deep = static_cast<float>(1.0 - FMath::SmoothStep(-15.0, -0.5, Along));   // SILO-4 de (x < -90) karanlıktır
 	Adapt = FMath::FInterpTo(Adapt, Deep, Dt, Deep > Adapt ? 0.6f : 1.1f);
 	const float Stops = Adapt * FMath::Lerp(1.25f, 0.45f, Dawn);
 	Camera->PostProcessSettings.AutoExposureBias = Stops;
@@ -844,7 +847,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	const bool bDown = WalkFall != 0.f || Held({ EKeys::C, EKeys::LeftControl, EKeys::Gamepad_FaceButton_Right });
 	WalkDuck = FMath::FInterpTo(WalkDuck, bDown ? 1.f : 0.f, Dt, WalkFall > 0.f ? 9.f : 4.5f);
 	// Giysiyle yürüyüş: ağır kalkar, ağır durur. 1 g.
-	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * (WalkFall > 0.f ? 0.0 : (LiftSide < -1 && ToTunnel(WalkAt).X > 0.0 && Held({ EKeys::LeftShift, EKeys::Gamepad_LeftThumbstick }) ? 3.6 : 1.75) * (1.0 - 0.65 * WalkDuck));   // açıkta Shift: koşar adım
+	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * (WalkFall > 0.f ? 0.0 : (LiftSide < -1 && (ToTunnel(WalkAt).X > 0.0 || ToTunnel(WalkAt).X < -90.0) && Held({ EKeys::LeftShift, EKeys::Gamepad_LeftThumbstick }) ? 3.6 : 1.75) * (1.0 - 0.65 * WalkDuck));   // açıkta Shift: koşar adım
 	WalkSpeed = FMath::Lerp(WalkSpeed, Out(Want), 1.0 - FMath::Exp(-Dt * 5.0));
 	const FVector Was = WalkAt;
 	const bool bMoving = LiftSide == 0;
