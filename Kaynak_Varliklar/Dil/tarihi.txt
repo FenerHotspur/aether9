@@ -1,0 +1,71 @@
+# Tarihi uçuşlar (Historic/A9SoyuzCabin, Content/Data/HistoricFlights.json). İngilizce|Danca|Türkçe
+HISTORICAL MISSIONS   LATER YEARS|HISTORISKE MISSIONER   SENERE ÅR|TARİHİ GÖREVLER   SONRAKİ YILLAR
+6 to 30 June 1971|6. til 30. juni 1971|6 - 30 Haziran 1971
+Commander|Kaptajn|Komutan
+Flight Engineer|Flyveingeniør|Uçuş mühendisi
+Test Engineer|Testingeniør|Test mühendisi
+WHAT REALLY HAPPENED|HVAD DER VIRKELIG SKETE|GERÇEKTE NE OLDU
+WHAT YOU WILL DO|DET SKAL DU GØRE|NE YAPACAKSIN
+After 23 days in space the cabin lost its air when the modules separated, 168 km up. All three men died before landing.|Efter 23 dage i rummet mistede kabinen sin luft, da modulerne blev skilt, 168 km oppe. Alle tre mænd døde før landingen.|Uzayda 23 günün ardından, bölmeler 168 km yüksekte ayrılırken kabin havasını kaybetti. Üç adam da inişten önce öldü.
+The separation charges fired all at once. The shock opened a pressure valve that should open only near the ground, and nobody could reach it.|Sprængladningerne gik af på samme tid. Stødet åbnede en trykventil, som først skulle åbne nær jorden, og ingen kunne nå den.|Ayırma patlayıcıları hep birden ateşlendi. Sarsıntı, yalnız yere yakın açılması gereken bir basınç valfini açtı ve kimse ona ulaşamadı.
+This is alternate history. You know what the investigators learned later. Change the ship before the flight and bring all three men home.|Dette er alternativ historie. Du ved, hvad efterforskerne lærte senere. Lav skibet om før flyvningen, og få alle tre mænd hjem.|Bu alternatif tarihtir. Araştırmacıların sonradan öğrendiğini sen biliyorsun. Gemiyi uçuştan önce değiştir ve üç adamı da eve getir.
+First you test your plan in a chamber on the ground, with nobody in the cabin. The crew flies only with a plan that holds.|Først prøver du din plan i et kammer på jorden, uden nogen i kabinen. Besætningen flyver kun med en plan, der holder.|Önce planını yerdeki bir odada, kabinde kimse yokken denersin. Mürettebat ancak işe yarayan bir planla uçar.
+SOURCES|KILDER|KAYNAKLAR
+CHOOSE UP TO TWO CHANGES|VÆLG HØJST TO ÆNDRINGER|EN ÇOK İKİ DEĞİŞİKLİK SEÇ
+Hand valve within reach|Håndventil inden for rækkevidde|Elin yetiştiği bir valf
+A second valve in the same line. The crew closes it from the seat.|En ekstra ventil på samme rør. Besætningen lukker den fra sædet.|Aynı boruda ikinci bir valf. Mürettebat onu koltuktan kapatır.
+Added to Soyuz after 1971.|Kom i Soyuz efter 1971.|1971'den sonra Soyuz'a eklendi.
+Valve that holds against the shock|Ventil, der kan tåle stødet|Sarsıntıya dayanan valf
+Tested with all twelve charges at once.|Prøvet med alle tolv ladninger på én gang.|On iki patlayıcının hepsi birden ateşlenerek denendi.
+The valve was redesigned after 1971.|Ventilen blev lavet om efter 1971.|Valf 1971'den sonra yeniden tasarlandı.
+Emergency air supply|Nødluft|Yedek hava
+A bottle feeds the cabin while it leaks. It buys time. It does not stop the leak.|En flaske giver kabinen luft, mens den lækker. Det giver tid. Det stopper ikke lækagen.|Kabin kaçırırken bir tüp hava verir. Zaman kazandırır. Kaçağı durdurmaz.
+Close both valves by hand before separation|Luk begge ventiler med hånden før adskillelsen|İki valfi de ayrılmadan önce elle kapat
+Open them again under the parachute.|Åbn dem igen under faldskærmen.|Paraşüt açılınca yeniden aç.
+Alexei Leonov wrote later that he had advised this. A memoir, not a commission finding.|Aleksej Leonov skrev senere, at han havde rådet til dette. En erindring, ikke en konklusion fra kommissionen.|Aleksey Leonov sonradan bunu öğütlediğini yazdı. Bir anıdır, komisyonun bulgusu değildir.
+Pressure suits|Trykdragter|Basınç giysileri
+Safe, but there is no room for three men in suits. One would stay behind.|Sikkert, men der er ikke plads til tre mænd i dragter. En måtte blive tilbage.|Güvenli, ama giysili üç adama yer yok. Biri geride kalırdı.
+From 1973 crews of two flew in suits.|Fra 1973 fløj to mand ad gangen i dragter.|1973'ten sonra iki kişilik mürettebat giysiyle uçtu.
+Test this plan in the empty cabin|Prøv planen i den tomme kabine|Bu planı boş kabinde dene
+Choose at least one change.|Vælg mindst én ændring.|En az bir değişiklik seç.
+There is time for two changes before the flight.|Der er tid til to ændringer før flyvningen.|Uçuştan önce iki değişikliğe vakit var.
+Three men in suits do not fit. This plan leaves one of them behind.|Der er ikke plads til tre mænd i dragter. Denne plan efterlader en af dem.|Giysili üç adam sığmaz. Bu plan birini geride bırakır.
+THE PLAN HOLDS|PLANEN HOLDER|PLAN İŞE YARIYOR
+THE PLAN DOES NOT HOLD|PLANEN HOLDER IKKE|PLAN İŞE YARAMIYOR
+Lowest pressure in the empty cabin: # mm. The limit is # mm.|Laveste tryk i den tomme kabine: # mm. Grænsen er # mm.|Boş kabindeki en düşük basınç: # mm. Sınır # mm.
+The crew can fly with this ship.|Besætningen kan flyve med dette skib.|Mürettebat bu gemiyle uçabilir.
+Nobody was inside. Go back and change the plan.|Der var ingen i kabinen. Gå tilbage, og lav planen om.|İçeride kimse yoktu. Geri dön ve planı değiştir.
+IN AETHER9, AN ALTERNATE HISTORY|I AETHER9, EN ALTERNATIV HISTORIE|AETHER9'DA, ALTERNATİF TARİH
+All three men came home. The valve that failed them in our world became the reason every later crew could reach one by hand.|Alle tre mænd kom hjem. Ventilen, der svigtede dem i vores verden, blev grunden til, at alle senere besætninger kunne nå en med hånden.|Üç adam da eve döndü. Bizim dünyamızda onları yarı yolda bırakan valf, burada sonraki her mürettebatın eliyle ulaşabildiği bir valfin sebebi oldu.
+E: Choose|E: Vælg|E: Seç
+E: Back to the archive|E: Tilbage til arkivet|E: Arşive dön
+Hold: turn the hatch wheel to close|Hold: drej lugens hjul for at lukke|Basılı tut: kapağın çarkını kapat
+Hold: turn it back to open|Hold: drej tilbage for at åbne|Basılı tut: açmak için geri çevir
+Hold: close the red valve|Hold: luk den røde ventil|Basılı tut: kırmızı valfi kapat
+Hold: let the air out of the other cabin|Hold: luk luften ud af den anden kabine|Basılı tut: öbür kabinin havasını boşalt
+Undock|Kobl fra|Ayrıl
+Start the engine at zero|Start motoren ved nul|Sıfırda motoru çalıştır
+The lamp is out. The hatch is closed|Lampen er slukket. Lugen er lukket|Lamba söndü. Kapak kapalı
+The wheel stops, but the lamp still burns. Open the hatch all the way|Hjulet stopper, men lampen lyser stadig. Åbn lugen helt|Çark durdu ama lamba hâlâ yanıyor. Kapağı sonuna kadar aç
+The lamp says the hatch is open. Close it with the wheel|Lampen siger, at lugen er åben. Luk den med hjulet|Lamba kapağın açık olduğunu söylüyor. Çarkla kapat
+Now close it again: six and a half turns, with full force|Luk den nu igen: seks en halv omgang, med fuld kraft|Şimdi yeniden kapat: altı buçuk tur, bütün gücünle
+Test the seal: lower the pressure on the other side to 160|Prøv tætningen: sænk trykket på den anden side til 160|Sızdırmazlığı dene: öbür taraftaki basıncı 160'a indir
+Watch the big gauge. It must not move|Hold øje med den store måler. Den må ikke flytte sig|Büyük göstergeyi izle. Oynamamalı
+Salyut falls away behind you|Saljut bliver mindre bag dig|Salyut arkanda uzaklaşıyor
+The seal holds. Undock from the station|Tætningen holder. Kobl fra stationen|Kapak sızdırmıyor. İstasyondan ayrıl
+Three orbits later. The return lamp comes on, as it should|Tre omløb senere. Returlampen tænder, som den skal|Üç tur sonra. Dönüş lambası yandı, olması gerektiği gibi
+Start the engine when the second hand reaches twelve|Start motoren, når sekundviseren står på tolv|Saniye ibresi on ikiye gelince motoru çalıştır
+The engine slows the ship down|Motoren bremser skibet|Motor gemiyi yavaşlatıyor
+Engine off. You are falling home|Motoren er slukket. Du falder hjemad|Motor sustu. Eve doğru düşüyorsun
+Close both valves before the ship comes apart|Luk begge ventiler, før skibet skilles ad|Gemi ayrılmadan iki valfi de kapat
+Test chamber. The cabin is empty. All twelve charges will fire at once|Prøvekammer. Kabinen er tom. Alle tolv ladninger går af på én gang|Deneme odası. Kabin boş. On iki patlayıcının hepsi birden ateşlenecek
+The ship comes apart in a moment. Watch the big gauge|Om lidt skilles skibet ad. Hold øje med den store måler|Gemi birazdan ayrılacak. Büyük göstergeyi izle
+Air is escaping. Close the red valve|Luften siver ud. Luk den røde ventil|Hava kaçıyor. Kırmızı valfi kapat
+Air is escaping. The bottle feeds the cabin|Luften siver ud. Flasken giver kabinen luft|Hava kaçıyor. Tüp kabini besliyor
+The parachute is open. Under four kilometres the outside air comes in, as planned|Faldskærmen er åben. Under fire kilometer kommer luften ind udefra, som planlagt|Paraşüt açık. Dört kilometrenin altında dışarının havası içeri girer, planlandığı gibi
+Fire outside. The pressure holds|Ild udenfor. Trykket holder|Dışarısı alev. Basınç yerinde
+The pressure holds|Trykket holder|Basınç yerinde
+The steppe near Dzhezkazgan. Everyone is breathing|Steppen ved Dzjezkazgan. Alle trækker vejret|Cezkazgan yakınında bozkır. Herkes nefes alıyor
+STATUS: PLAYABLE|STATUS: KAN SPILLES|DURUM: OYNANABİLİR
+FLY THIS MISSION|FLYV DENNE MISSION|BU GÖREVİ UÇ
+Alternate history. In this version the whole crew comes home.|Alternativ historie. I denne version kommer hele besætningen hjem.|Alternatif tarih. Burada bütün mürettebat eve döner.

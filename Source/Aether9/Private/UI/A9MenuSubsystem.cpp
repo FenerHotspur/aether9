@@ -2,6 +2,8 @@
 
 #include "UI/A9MenuSubsystem.h"
 
+#include "Historic/A9HistoricFlights.h"
+#include "Historic/A9SoyuzCabin.h"
 #include "Operations/A9Operations.h"
 #include "AudioDevice.h"
 #include "Camera/PlayerCameraManager.h"
@@ -447,6 +449,17 @@ void UA9MenuSubsystem::ActionMission(int32 Index)
 
 void UA9MenuSubsystem::ActionFinalApproach() { ActionMission(UA9MissionProgram::Find(TEXT("Approach"))); }
 void UA9MenuSubsystem::ActionEarthReturn() { ActionMission(UA9MissionProgram::Find(TEXT("Return"))); }
+
+void UA9MenuSubsystem::ActionHistoric(const FString& Id)
+{
+	const A9Historic::FFlight* F = A9Historic::Find(Id);
+	if (!F || !F->bBuilt) { return; }
+	if (AA9ExpeditionController* Expedition = AA9ExpeditionController::Find(GetWorld())) { Expedition->Destroy(); }
+	HideMenu();
+	bSessionActive = AA9SoyuzCabin::Open(GetWorld()) != nullptr;
+	UE_LOG(LogA9Menu, Display, TEXT("[A9] Görev başladı: tarihi uçuş %s (%d)"), *Id, bSessionActive ? 1 : 0);
+	if (!bSessionActive) { ShowMenu(false); }
+}
 
 void UA9MenuSubsystem::ReturnFromEarthReturn()
 {

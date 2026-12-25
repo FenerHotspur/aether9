@@ -96,6 +96,7 @@ public:
 	void StartSession(bool bFromOrbit);
 
 	/** Dünya'ya dönüş bitti: ana menüye dön. */
+	void ActionHistoric(const FString& Id);
 	void ReturnFromEarthReturn();
 
 	UFUNCTION(BlueprintCallable, Category = "Aether9|Menu")

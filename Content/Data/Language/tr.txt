@@ -261,7 +261,7 @@ Prime crew	Asıl ekip
 Backup crew	Yedek ekip
 Mission commander	Görev komutanı
 Flight pilot	Uçuş pilotu
-Flight engineer	Uçuş mühendisi
+Flight Engineer	Uçuş mühendisi
 Medical officer	Sağlık subayı
 Science officer	Bilim subayı
 Life-support specialist	Yaşam destek uzmanı
@@ -2275,7 +2275,7 @@ UPDATED	güncellendi
 HOW TO UNLOCK THIS PAGE	bu sayfa nasıl açılır
 OPEN PAGE	sayfayı aç
 This page will grow as you learn more.	Öğrendikçe bu sayfa büyüyecek.
-SOURCES	kaynaklar
+SOURCES	KAYNAKLAR
 SEE ALSO	ayrıca bak
 Drawn to the same scale	Aynı ölçekte çizildi
 This campaign so far	Bu kampanya, şimdiye dek
@@ -4414,6 +4414,74 @@ SMALL THRUSTERS	KÜÇÜK İTİCİLER
 Oxygen	Oksijen
 Put away	Kaldır
 Timer	Geri sayım
+# Tarihi uçuşlar (Historic/A9SoyuzCabin, Content/Data/HistoricFlights.json). İngilizce	Türkçe
+HISTORICAL MISSIONS   LATER YEARS	TARİHİ GÖREVLER   SONRAKİ YILLAR
+6 to 30 June 1971	6 - 30 Haziran 1971
+Test Engineer	Test mühendisi
+WHAT REALLY HAPPENED	GERÇEKTE NE OLDU
+WHAT YOU WILL DO	NE YAPACAKSIN
+After 23 days in space the cabin lost its air when the modules separated, 168 km up. All three men died before landing.	Uzayda 23 günün ardından, bölmeler 168 km yüksekte ayrılırken kabin havasını kaybetti. Üç adam da inişten önce öldü.
+The separation charges fired all at once. The shock opened a pressure valve that should open only near the ground, and nobody could reach it.	Ayırma patlayıcıları hep birden ateşlendi. Sarsıntı, yalnız yere yakın açılması gereken bir basınç valfini açtı ve kimse ona ulaşamadı.
+This is alternate history. You know what the investigators learned later. Change the ship before the flight and bring all three men home.	Bu alternatif tarihtir. Araştırmacıların sonradan öğrendiğini sen biliyorsun. Gemiyi uçuştan önce değiştir ve üç adamı da eve getir.
+First you test your plan in a chamber on the ground, with nobody in the cabin. The crew flies only with a plan that holds.	Önce planını yerdeki bir odada, kabinde kimse yokken denersin. Mürettebat ancak işe yarayan bir planla uçar.
+CHOOSE UP TO TWO CHANGES	EN ÇOK İKİ DEĞİŞİKLİK SEÇ
+Hand valve within reach	Elin yetiştiği bir valf
+A second valve in the same line. The crew closes it from the seat.	Aynı boruda ikinci bir valf. Mürettebat onu koltuktan kapatır.
+Added to Soyuz after 1971.	1971'den sonra Soyuz'a eklendi.
+Valve that holds against the shock	Sarsıntıya dayanan valf
+Tested with all twelve charges at once.	On iki patlayıcının hepsi birden ateşlenerek denendi.
+The valve was redesigned after 1971.	Valf 1971'den sonra yeniden tasarlandı.
+Emergency air supply	Yedek hava
+A bottle feeds the cabin while it leaks. It buys time. It does not stop the leak.	Kabin kaçırırken bir tüp hava verir. Zaman kazandırır. Kaçağı durdurmaz.
+Close both valves by hand before separation	İki valfi de ayrılmadan önce elle kapat
+Open them again under the parachute.	Paraşüt açılınca yeniden aç.
+Alexei Leonov wrote later that he had advised this. A memoir, not a commission finding.	Aleksey Leonov sonradan bunu öğütlediğini yazdı. Bir anıdır, komisyonun bulgusu değildir.
+Pressure suits	Basınç giysileri
+Safe, but there is no room for three men in suits. One would stay behind.	Güvenli, ama giysili üç adama yer yok. Biri geride kalırdı.
+From 1973 crews of two flew in suits.	1973'ten sonra iki kişilik mürettebat giysiyle uçtu.
+Test this plan in the empty cabin	Bu planı boş kabinde dene
+Choose at least one change.	En az bir değişiklik seç.
+There is time for two changes before the flight.	Uçuştan önce iki değişikliğe vakit var.
+Three men in suits do not fit. This plan leaves one of them behind.	Giysili üç adam sığmaz. Bu plan birini geride bırakır.
+THE PLAN HOLDS	PLAN İŞE YARIYOR
+THE PLAN DOES NOT HOLD	PLAN İŞE YARAMIYOR
+Lowest pressure in the empty cabin: # mm. The limit is # mm.	Boş kabindeki en düşük basınç: # mm. Sınır # mm.
+The crew can fly with this ship.	Mürettebat bu gemiyle uçabilir.
+Nobody was inside. Go back and change the plan.	İçeride kimse yoktu. Geri dön ve planı değiştir.
+IN AETHER9, AN ALTERNATE HISTORY	AETHER9'DA, ALTERNATİF TARİH
+All three men came home. The valve that failed them in our world became the reason every later crew could reach one by hand.	Üç adam da eve döndü. Bizim dünyamızda onları yarı yolda bırakan valf, burada sonraki her mürettebatın eliyle ulaşabildiği bir valfin sebebi oldu.
+E: Choose	E: Seç
+E: Back to the archive	E: Arşive dön
+Hold: turn the hatch wheel to close	Basılı tut: kapağın çarkını kapat
+Hold: turn it back to open	Basılı tut: açmak için geri çevir
+Hold: close the red valve	Basılı tut: kırmızı valfi kapat
+Hold: let the air out of the other cabin	Basılı tut: öbür kabinin havasını boşalt
+Undock	Ayrıl
+Start the engine at zero	Sıfırda motoru çalıştır
+The lamp is out. The hatch is closed	Lamba söndü. Kapak kapalı
+The wheel stops, but the lamp still burns. Open the hatch all the way	Çark durdu ama lamba hâlâ yanıyor. Kapağı sonuna kadar aç
+The lamp says the hatch is open. Close it with the wheel	Lamba kapağın açık olduğunu söylüyor. Çarkla kapat
+Now close it again: six and a half turns, with full force	Şimdi yeniden kapat: altı buçuk tur, bütün gücünle
+Test the seal: lower the pressure on the other side to 160	Sızdırmazlığı dene: öbür taraftaki basıncı 160'a indir
+Watch the big gauge. It must not move	Büyük göstergeyi izle. Oynamamalı
+Salyut falls away behind you	Salyut arkanda uzaklaşıyor
+The seal holds. Undock from the station	Kapak sızdırmıyor. İstasyondan ayrıl
+Three orbits later. The return lamp comes on, as it should	Üç tur sonra. Dönüş lambası yandı, olması gerektiği gibi
+Start the engine when the second hand reaches twelve	Saniye ibresi on ikiye gelince motoru çalıştır
+The engine slows the ship down	Motor gemiyi yavaşlatıyor
+Engine off. You are falling home	Motor sustu. Eve doğru düşüyorsun
+Close both valves before the ship comes apart	Gemi ayrılmadan iki valfi de kapat
+Test chamber. The cabin is empty. All twelve charges will fire at once	Deneme odası. Kabin boş. On iki patlayıcının hepsi birden ateşlenecek
+The ship comes apart in a moment. Watch the big gauge	Gemi birazdan ayrılacak. Büyük göstergeyi izle
+Air is escaping. Close the red valve	Hava kaçıyor. Kırmızı valfi kapat
+Air is escaping. The bottle feeds the cabin	Hava kaçıyor. Tüp kabini besliyor
+The parachute is open. Under four kilometres the outside air comes in, as planned	Paraşüt açık. Dört kilometrenin altında dışarının havası içeri girer, planlandığı gibi
+Fire outside. The pressure holds	Dışarısı alev. Basınç yerinde
+The pressure holds	Basınç yerinde
+The steppe near Dzhezkazgan. Everyone is breathing	Cezkazgan yakınında bozkır. Herkes nefes alıyor
+STATUS: PLAYABLE	DURUM: OYNANABİLİR
+FLY THIS MISSION	BU GÖREVİ UÇ
+Alternate history. In this version the whole crew comes home.	Alternatif tarih. Burada bütün mürettebat eve döner.
 Research	Araştırma
 Everything is already in use	Her şey zaten kullanımda
 An older campaign	Eski bir kariyer

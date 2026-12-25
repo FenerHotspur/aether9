@@ -2,6 +2,8 @@
 
 #include "UI/A9ArchiveWidget.h"
 
+#include "Historic/A9HistoricFlights.h"
+#include "UI/A9MenuSubsystem.h"
 #include "Language/A9Language.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Engine/Texture2D.h"
@@ -235,9 +237,21 @@ void UA9ArchiveWidget::StepFilter(int32 Row, int32 Direction)
 	Requery(true);
 }
 
+namespace
+{
+	const A9Historic::FFlight* HistoricOf(const FString& Record)
+	{
+		return Record.IsEmpty() ? nullptr : A9Historic::Flights().FindByPredicate([&Record](const A9Historic::FFlight& F) { return F.bBuilt && F.Archive == Record; });
+	}
+}
+
 void UA9ArchiveWidget::PressLaunch()
 {
-	// Bütün kayıtlar COMING SOON: başlatma yolu bilerek yoktur. Bir görev gerçekten yapıldığında burada UA9MissionProgram'a bağlanır.
+	// Yalnız gerçekten yapılmış alternatif tarih uçuşu başlar (Historic/A9HistoricFlights, "built"). Öteki kayıtlar tarihtir.
+	if (const A9Historic::FFlight* F = HistoricOf(Shown.IsValidIndex(Sel) ? FA9HistoricalArchive::Get().Missions[Shown[Sel]].Id : FString()))
+	{
+		if (UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>()) { Sound(1); Menu->ActionHistoric(F->Id); return; }
+	}
 	Notice = 2.6f;
 	Sound(2);
 }
@@ -584,13 +598,15 @@ void UA9ArchiveWidget::PaintDetail(FPen& P) const
 	Block(TEXT("RESULT"), M->Result, ArAmber);
 
 	// ---- Durum ve kapalı düğme ----
-	P.Text(R, 746.f, TEXT("STATUS: COMING SOON"), 22.f, ArAmber, true, 60);
-	const bool bHot = Notice > 0.f;
+	const bool bFly = HistoricOf(M->Id) != nullptr;
+	P.Text(R, 746.f, bFly ? TEXT("STATUS: PLAYABLE") : TEXT("STATUS: COMING SOON"), 22.f, ArAmber, true, 60);
+	const bool bHot = bFly || Notice > 0.f;
 	P.Rect(R, 786.f, RW, 56.f, bHot ? ArC(0x2C, 0x20, 0x12) : ArC(0x14, 0x12, 0x0F));
 	P.Frame(R, 786.f, RW, 56.f, bHot ? ArAmber : ArLine);
-	if (bHot) { P.Text(R + RW * 0.5f, 802.f, TEXT("HISTORICAL SIMULATION IN DEVELOPMENT"), 20.f, ArAmber, true, 50, 0.5f); }
+	if (bFly) { P.Text(R + RW * 0.5f, 802.f, TEXT("FLY THIS MISSION"), 20.f, ArAmber, true, 70, 0.5f); }
+	else if (bHot) { P.Text(R + RW * 0.5f, 802.f, TEXT("HISTORICAL SIMULATION IN DEVELOPMENT"), 20.f, ArAmber, true, 50, 0.5f); }
 	else { P.Text(R + RW * 0.5f, 802.f, TEXT("LAUNCH UNAVAILABLE"), 20.f, ArC(0x6E, 0x69, 0x5D), true, 70, 0.5f); }
-	P.Text(R, 856.f, TEXT("This record is history, not a playable mission."), 17.f, ArMuted);
+	P.Text(R, 856.f, bFly ? TEXT("Alternate history. In this version the whole crew comes home.") : TEXT("This record is history, not a playable mission."), 17.f, ArMuted);
 	Hits.Add({ FBox2D(FVector2D(R, 786.f), FVector2D(R + RW, 842.f)), EHit::Launch, 0 });
 }
 

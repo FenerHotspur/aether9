@@ -25,7 +25,7 @@ namespace A9Historic
 	 * Kabin 4,0 m3; delik 35 mm. NASA'nın belgesi 10 ve 35 mm'yi birlikte yazar; kaydedilen 112 saniyelik boşalma yalnız 35 mm ile tutar.
 	 * Zamanlar ateşlemeden sayılır: ayrılma 723 s (belge), iniş 22:47:28 ile 23:16:52 arasından. Aradaki yükseklik eğrisi yaklaşıktır.
 	 */
-	struct AETHER9_API FSoyuzAir
+	struct FSoyuzAir
 	{
 		enum EFix : uint8 { HandValve = 1, Hardened = 2, AirSupply = 4, CloseBefore = 8, Suits = 16 };
 		static constexpr double SeparationS = 723.0, LandingS = 2487.0, ChuteS = 1290.0, OpenAtM = 4000.0;

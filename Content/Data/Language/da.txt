@@ -261,7 +261,7 @@ Prime crew	Besætning
 Backup crew	Reservebesætning
 Mission commander	Missionschef
 Flight pilot	Pilot
-Flight engineer	Flyveingeniør
+Flight Engineer	Flyveingeniør
 Medical officer	Læge om bord
 Science officer	Videnskabelig medarbejder
 Life-support specialist	Specialist i livsopretholdelse
@@ -2275,7 +2275,7 @@ UPDATED	opdateret
 HOW TO UNLOCK THIS PAGE	sådan låser du siden op
 OPEN PAGE	åbn siden
 This page will grow as you learn more.	Siden vokser, når du lærer mere.
-SOURCES	kilder
+SOURCES	KILDER
 SEE ALSO	se også
 Drawn to the same scale	Tegnet i samme målestok
 This campaign so far	Kampagnen indtil nu
@@ -4414,6 +4414,74 @@ SMALL THRUSTERS	SMÅ STYREDYSER
 Oxygen	Ilt
 Put away	Læg væk
 Timer	Nedtælling
+# Tarihi uçuşlar (Historic/A9SoyuzCabin, Content/Data/HistoricFlights.json). İngilizce	Danca
+HISTORICAL MISSIONS   LATER YEARS	HISTORISKE MISSIONER   SENERE ÅR
+6 to 30 June 1971	6. til 30. juni 1971
+Test Engineer	Testingeniør
+WHAT REALLY HAPPENED	HVAD DER VIRKELIG SKETE
+WHAT YOU WILL DO	DET SKAL DU GØRE
+After 23 days in space the cabin lost its air when the modules separated, 168 km up. All three men died before landing.	Efter 23 dage i rummet mistede kabinen sin luft, da modulerne blev skilt, 168 km oppe. Alle tre mænd døde før landingen.
+The separation charges fired all at once. The shock opened a pressure valve that should open only near the ground, and nobody could reach it.	Sprængladningerne gik af på samme tid. Stødet åbnede en trykventil, som først skulle åbne nær jorden, og ingen kunne nå den.
+This is alternate history. You know what the investigators learned later. Change the ship before the flight and bring all three men home.	Dette er alternativ historie. Du ved, hvad efterforskerne lærte senere. Lav skibet om før flyvningen, og få alle tre mænd hjem.
+First you test your plan in a chamber on the ground, with nobody in the cabin. The crew flies only with a plan that holds.	Først prøver du din plan i et kammer på jorden, uden nogen i kabinen. Besætningen flyver kun med en plan, der holder.
+CHOOSE UP TO TWO CHANGES	VÆLG HØJST TO ÆNDRINGER
+Hand valve within reach	Håndventil inden for rækkevidde
+A second valve in the same line. The crew closes it from the seat.	En ekstra ventil på samme rør. Besætningen lukker den fra sædet.
+Added to Soyuz after 1971.	Kom i Soyuz efter 1971.
+Valve that holds against the shock	Ventil, der kan tåle stødet
+Tested with all twelve charges at once.	Prøvet med alle tolv ladninger på én gang.
+The valve was redesigned after 1971.	Ventilen blev lavet om efter 1971.
+Emergency air supply	Nødluft
+A bottle feeds the cabin while it leaks. It buys time. It does not stop the leak.	En flaske giver kabinen luft, mens den lækker. Det giver tid. Det stopper ikke lækagen.
+Close both valves by hand before separation	Luk begge ventiler med hånden før adskillelsen
+Open them again under the parachute.	Åbn dem igen under faldskærmen.
+Alexei Leonov wrote later that he had advised this. A memoir, not a commission finding.	Aleksej Leonov skrev senere, at han havde rådet til dette. En erindring, ikke en konklusion fra kommissionen.
+Pressure suits	Trykdragter
+Safe, but there is no room for three men in suits. One would stay behind.	Sikkert, men der er ikke plads til tre mænd i dragter. En måtte blive tilbage.
+From 1973 crews of two flew in suits.	Fra 1973 fløj to mand ad gangen i dragter.
+Test this plan in the empty cabin	Prøv planen i den tomme kabine
+Choose at least one change.	Vælg mindst én ændring.
+There is time for two changes before the flight.	Der er tid til to ændringer før flyvningen.
+Three men in suits do not fit. This plan leaves one of them behind.	Der er ikke plads til tre mænd i dragter. Denne plan efterlader en af dem.
+THE PLAN HOLDS	PLANEN HOLDER
+THE PLAN DOES NOT HOLD	PLANEN HOLDER IKKE
+Lowest pressure in the empty cabin: # mm. The limit is # mm.	Laveste tryk i den tomme kabine: # mm. Grænsen er # mm.
+The crew can fly with this ship.	Besætningen kan flyve med dette skib.
+Nobody was inside. Go back and change the plan.	Der var ingen i kabinen. Gå tilbage, og lav planen om.
+IN AETHER9, AN ALTERNATE HISTORY	I AETHER9, EN ALTERNATIV HISTORIE
+All three men came home. The valve that failed them in our world became the reason every later crew could reach one by hand.	Alle tre mænd kom hjem. Ventilen, der svigtede dem i vores verden, blev grunden til, at alle senere besætninger kunne nå en med hånden.
+E: Choose	E: Vælg
+E: Back to the archive	E: Tilbage til arkivet
+Hold: turn the hatch wheel to close	Hold: drej lugens hjul for at lukke
+Hold: turn it back to open	Hold: drej tilbage for at åbne
+Hold: close the red valve	Hold: luk den røde ventil
+Hold: let the air out of the other cabin	Hold: luk luften ud af den anden kabine
+Undock	Kobl fra
+Start the engine at zero	Start motoren ved nul
+The lamp is out. The hatch is closed	Lampen er slukket. Lugen er lukket
+The wheel stops, but the lamp still burns. Open the hatch all the way	Hjulet stopper, men lampen lyser stadig. Åbn lugen helt
+The lamp says the hatch is open. Close it with the wheel	Lampen siger, at lugen er åben. Luk den med hjulet
+Now close it again: six and a half turns, with full force	Luk den nu igen: seks en halv omgang, med fuld kraft
+Test the seal: lower the pressure on the other side to 160	Prøv tætningen: sænk trykket på den anden side til 160
+Watch the big gauge. It must not move	Hold øje med den store måler. Den må ikke flytte sig
+Salyut falls away behind you	Saljut bliver mindre bag dig
+The seal holds. Undock from the station	Tætningen holder. Kobl fra stationen
+Three orbits later. The return lamp comes on, as it should	Tre omløb senere. Returlampen tænder, som den skal
+Start the engine when the second hand reaches twelve	Start motoren, når sekundviseren står på tolv
+The engine slows the ship down	Motoren bremser skibet
+Engine off. You are falling home	Motoren er slukket. Du falder hjemad
+Close both valves before the ship comes apart	Luk begge ventiler, før skibet skilles ad
+Test chamber. The cabin is empty. All twelve charges will fire at once	Prøvekammer. Kabinen er tom. Alle tolv ladninger går af på én gang
+The ship comes apart in a moment. Watch the big gauge	Om lidt skilles skibet ad. Hold øje med den store måler
+Air is escaping. Close the red valve	Luften siver ud. Luk den røde ventil
+Air is escaping. The bottle feeds the cabin	Luften siver ud. Flasken giver kabinen luft
+The parachute is open. Under four kilometres the outside air comes in, as planned	Faldskærmen er åben. Under fire kilometer kommer luften ind udefra, som planlagt
+Fire outside. The pressure holds	Ild udenfor. Trykket holder
+The pressure holds	Trykket holder
+The steppe near Dzhezkazgan. Everyone is breathing	Steppen ved Dzjezkazgan. Alle trækker vejret
+STATUS: PLAYABLE	STATUS: KAN SPILLES
+FLY THIS MISSION	FLYV DENNE MISSION
+Alternate history. In this version the whole crew comes home.	Alternativ historie. I denne version kommer hele besætningen hjem.
 Research	Forskning
 Everything is already in use	Alt er allerede i brug
 An older campaign	En ældre karriere
