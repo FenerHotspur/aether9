@@ -1,6 +1,14 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
+## 2026-12-25 - Demo_v37
+### Added
+- A9-NEO-442: a dark rock beside the Sun. Look, send a scout, weigh, strike, and turn craft away in time. Too much push is also a mistake.
+- Crew: coveralls with zips, pockets and name strips, and a new surface suit, both after the developer's pictures.
+### Fixed
+- Helmet glass: the drawing of a crack was calculated on every pixel even without a crack. It cost 3 ms since v35.
+- Station: large textures of the Moon are let go while the player is in Earth orbit.
+
 ## 2026-12-25 - Demo_v36
 ### Added
 - SHADOWLINE-14: a rover drive into a crater without sunlight, three radio masts, a lost probe, a choice of load.

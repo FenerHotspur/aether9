@@ -49,10 +49,10 @@ def _():
     k=kaplama('M_KP_Kumas','Kumas',(.300,.294,.280),60.,0.,'c*=.90+.20*M.g;c=lerp(c,c*float3(.62,.58,.52),saturate(M.b*Kir));','Puruz+.34+(M.r-.5)*.3',1.)
     f=eal.load_asset(G+'Materials/M_KP_Folyo');T0=G;G='/Game/Aether9/Moonbase/Crew/'
     # parça başına toz: oyun kodu Toz değerini botta yüksek, kaskta düşük verir
-    ornek('MI_MR_Kumas',k,dict(Zemin=.50,Kir=.5,TozRenk=.62));ornek('MI_MR_Eldiven',k,dict(Zemin=.50,Kir=.7,TozRenk=.62),dict(Renk=(.15,.15,.145)));ornek('MI_MR_Seri',k,dict(Zemin=.45,Kir=.3,TozRenk=.62),dict(Renk=(.30,.085,.012)));ornek('MI_MR_Lastik',k,dict(Zemin=.45,Kir=.9,TozRenk=.62),dict(Renk=(.060,.066,.075)))
-    ornek('MI_MR_Gri',k,dict(Zemin=.45,Kir=.6,TozRenk=.62),dict(Renk=(.085,.090,.086)));ornek('MI_MR_Kayis',k,dict(Zemin=.45,Kir=.6,TozRenk=.62),dict(Renk=(.24,.19,.12)))
+    ornek('MI_MR_Kumas',k,dict(Zemin=.50,Kir=.8,TozRenk=.50),dict(Renk=(.215,.207,.190)));ornek('MI_MR_Eldiven',k,dict(Zemin=.50,Kir=.7,TozRenk=.26),dict(Renk=(.032,.034,.033)));ornek('MI_MR_Seri',k,dict(Zemin=.45,Kir=.3,TozRenk=.62),dict(Renk=(.30,.085,.012)));ornek('MI_MR_Lastik',k,dict(Zemin=.45,Kir=.9,TozRenk=.36),dict(Renk=(.030,.034,.040)))
+    ornek('MI_MR_Gri',k,dict(Zemin=.45,Kir=.6,TozRenk=.22),dict(Renk=(.022,.024,.023)));ornek('MI_MR_Kayis',k,dict(Zemin=.45,Kir=.6,TozRenk=.50),dict(Renk=(.125,.090,.050)))
     # eloksallı bağlantılar: düz, hafif parlak
-    ornek('MI_MR_MaviAlu',k,dict(Zemin=.50,Kir=.25,Kabartma=.04,Puruz=.12,TozRenk=.62),dict(Renk=(.010,.040,.170)));ornek('MI_MR_KirmiziAlu',k,dict(Zemin=.50,Kir=.25,Kabartma=.04,Puruz=.12,TozRenk=.62),dict(Renk=(.200,.010,.012)))
+    ornek('MI_MR_MaviAlu',k,dict(Zemin=.50,Kir=.25,Kabartma=.04,Puruz=.12,TozRenk=.40),dict(Renk=(.004,.018,.100)));ornek('MI_MR_KirmiziAlu',k,dict(Zemin=.50,Kir=.25,Kabartma=.04,Puruz=.12,TozRenk=.40),dict(Renk=(.110,.004,.005)))
     ornek('MI_MR_Beyaz',k,dict(Zemin=.50,Kir=.35,Kabartma=.10,Puruz=.40,TozRenk=.62),dict(Renk=(.315,.310,.296)))
     ex='/Game/Aether9/Expedition/Materials/M_EX_';Y={'MR_'+a:eal.load_asset(b) for a,b in(('Kumas',G+'Materials/MI_MR_Kumas'),('Eldiven',G+'Materials/MI_MR_Eldiven'),('Seri',G+'Materials/MI_MR_Seri'),('Lastik',G+'Materials/MI_MR_Lastik'),('Beyaz',G+'Materials/MI_MR_Beyaz'),('Koyu',ex+'Koyu'),('Alu',ex+'Alu'),('Turuncu',ex+'Turuncu'),
         ('Vizor','/Game/Aether9/Immersion/Materials/M_IM_AltinVizor'),('Kirmizi',G+'Materials/MI_MR_KirmiziAlu'),('Mavi',G+'Materials/MI_MR_MaviAlu'),('Gri',G+'Materials/MI_MR_Gri'),('Kayis',G+'Materials/MI_MR_Kayis'),('Ekran',ex+'Cam'),('Lamba','/Game/Aether9/Moonbase/Materials/M_MB_Isik'))}
