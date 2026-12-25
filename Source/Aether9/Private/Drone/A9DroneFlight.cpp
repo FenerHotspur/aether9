@@ -2,6 +2,8 @@
 
 #include "Drone/A9DroneFlight.h"
 
+#include "Player/AstronautPawn.h"
+#include "Gamepad/A9PadGuide.h"
 #include "Cinematics/A9CinematicDirector.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -154,6 +156,7 @@ bool AA9DroneFlight::Setup(int32 Which, const FVector& HomeCm)
 		Lens->SetScalarParameterValue(TEXT("Ust"), A.bMars ? 300.f : 395.f);
 		C->AddOrUpdateBlendable(Lens, 1.f);
 	}
+	Eye->Tags.AddUnique(AAstronautPawn::AwayTag);
 	PC->SetViewTargetWithBlend(Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.0f, FLinearColor::Black); }
 	Hud = CreateWidget<UA9DroneHud>(PC, UA9DroneHud::StaticClass());
@@ -271,6 +274,19 @@ void AA9DroneFlight::Keys(float Dt, A9Drone::FInput& In)
 	}
 	if (Hit({ EKeys::N, EKeys::Gamepad_DPad_Right }) || Test == TEXT("r")) { if (S.Route.Num()) { In.bRoute = true; Tell(TEXT("Flying the route"), 4.f); } }
 	if (Hit({ EKeys::X, EKeys::Gamepad_DPad_Left })) { S.Route.Reset(); S.Next = 0; }
+	if (UA9PadGuide::Wants(this))
+	{
+		UA9PadGuide::Offer(this, TEXT("Drone"), {
+			{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("G"), S.bFlying ? TEXT("Land") : TEXT("Take off"), !S.bFlying },
+			{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Fly") },
+			{ { EKeys::Gamepad_RightTriggerAxis, EKeys::Gamepad_LeftTriggerAxis }, TEXT("SPACE / C"), TEXT("Climb / descend") },
+			{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Turn and tilt the camera") },
+			{ { EKeys::Gamepad_FaceButton_Left }, TEXT("LMB"), TEXT("Take a picture") },
+			{ { EKeys::Gamepad_FaceButton_Top }, TEXT("TAB"), TEXT("Camera type") },
+			{ { EKeys::Gamepad_LeftShoulder }, TEXT("H"), TEXT("Fly home") },
+			{ { EKeys::Gamepad_RightShoulder }, TEXT("M"), TEXT("Add a route point") },
+			{ { EKeys::Gamepad_FaceButton_Right }, TEXT("Q"), TEXT("Exit") } }, 2);
+	}
 }
 
 void AA9DroneFlight::Aim()

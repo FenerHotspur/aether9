@@ -190,7 +190,7 @@ Nobody has reached Mars yet. This is the simulator the crew trains with.	Mars'a 
 Flights #, pictures #	Uçuş #, fotoğraf #
 This one cannot be flown yet.	Bu henüz uçurulamıyor.
 Repair with a spare part	Yedek parçayla onar
-Fly	Uçur
+Fly	Uç
 The drone is not ready	Drone hazır değil
 G: Take off	G: Kalk
 Landing	İniyor
@@ -519,7 +519,7 @@ mentor	usta
 start	başlat
 Flight	Uçuş
 show one person	tek kişiyi göster
-Up / Down	Yukarı / Aşağı
+Up / down	Yukarı / aşağı
 Left / Right	Sol / Sağ
 Landed on the Moon	Ay'a indi
 # points	# puan
@@ -1050,7 +1050,7 @@ COMPUTER, RADAR, DISPLAYS	BİLGİSAYAR, RADAR, EKRANLAR
 MAIN BUS B - ON	MAIN BUS B - AÇ
 ENGINE, THRUSTERS, PUMPS	MOTOR, İTİCİLER, POMPALAR
 INSTRUMENT LIGHT - UP	GÖSTERGE IŞIĞI - ARTIR
-TURN THE KNOB	DÜĞMEYİ ÇEVİR
+Turn the knob	Düğmeyi çevir
 RCS QUAD # - OPEN	RCS QUAD # - AÇ
 ATTITUDE THRUSTERS	DURUŞ İTİCİLERİ
 DESCENT ENGINE - ARM	DESCENT ENGINE - HAZIRLA
@@ -3088,7 +3088,7 @@ Fuel left	Kalan yakıt
 FUEL	yakıt
 THRUST	İTKİ
 HELD DESCENT	TUTULAN ALÇALMA
-AUTOPILOT	OTOMATİK PİLOT
+Autopilot	Otomatik pilot
 FLIGHT SIMULATOR	UÇUŞ SİMÜLATÖRÜ
 SLOPE	EĞİM
 NO FUEL	YAKIT BİTTİ
@@ -3473,7 +3473,7 @@ Hard landing	Sert iniş
 Failed	Başarısız
 too fast	çok hızlı
 sideways drift	yana kayma
-tilt	eğim
+Tilt	Yatır
 fuel exhausted	yakıt bitti
 tipped over	devrildi
 hard splashdown	sert deniz inişi
@@ -3628,7 +3628,7 @@ Learn the Controls in Four Minutes. Nothing Can Go Wrong	Kumandayı dört dakika
 Do what the card on the screen says, one button at a time	Ekrandaki kart ne diyorsa onu yap, her seferinde tek düğme
 Welcome aboard	Gemiye hoş geldin
 You are 120 m above the Moon. ADA, the ship's computer, holds the ship still. Press the button.	Ay'ın 120 m üstündesin. Gemiyi ADA, geminin bilgisayarı, sabit tutuyor. Düğmeye bas.
-Look around	Etrafına bak
+Look around	Etrafa bak
 Move the right stick. Find the Moon through the window.	Sağ çubuğu oynat. Pencereden Ay'ı bul.
 Go forward	İleri git
 Push the left stick forward and keep it there. The ship is heavy. She needs a few seconds.	Sol çubuğu ileri it ve öyle tut. Gemi ağırdır, hızlanması birkaç saniye sürer.
@@ -3638,7 +3638,7 @@ Take your thumb off the stick. The ship stops by herself.	Parmağını çubuktan
 She stopped	Gemi durdu
 Left and right	Sağa ve sola
 Now push the left stick to one side.	Şimdi sol çubuğu bir yana it.
-Land	İniş
+Land	İn
 Press the button. ADA goes down and lands. Use the left stick if you want another place.	Düğmeye bas. ADA alçalır ve iner. Başka bir yere inmek istersen sol çubuğu kullan.
 Going down	Alçalıyoruz
 Nothing to press. The engine gets louder near the ground, and dust will hide it.	Basman gereken bir şey yok. Yere yaklaşınca motorun sesi artar, toz zemini gizler.
@@ -3862,7 +3862,7 @@ AT ARRIVAL: LS #, RADIO # MIN	varışta: Ls #, telsiz # dk
 A WINDOW OPENS ABOUT EVERY 780 DAYS, WHEN THE EARTH CATCHES UP WITH MARS	Dünya Mars'a yetiştiğinde, yaklaşık 780 günde bir pencere açılır
 MARS SEASON	Mars mevsimi
 SUNLIGHT	güneş ışığı
-RADIO	telsiz
+Radio	Radyo
 LAUNCH WINDOW	fırlatma penceresi
 SUNSET AT THE BASE. # DAYS OF NIGHT	üste gün batımı. # gün gece
 SUNRISE AT THE BASE	üste gün doğumu
@@ -4651,6 +4651,106 @@ Coffee, black. It hardly smells of anything up here.	Sade kahve. Burada neredeys
 Chicken and rice. It needs the hot sauce.	Tavuklu pilav. Acı sos istiyor.
 Water. Last week it was somebody's breath.	Su. Geçen hafta birinin nefesiydi.
 Tea. Somebody made it far too strong.	Çay. Biri fazla demlemiş.
+# Tuş rehberi (UI/A9PadGuide). İngilizce	Türkçe
+Abort	Vazgeç
+Add a route point	Rota noktası ekle
+Back to flying	Uçuşa dön
+Back to the cockpit	Kokpite dön
+Brake	Fren
+Brake and reverse	Fren ve geri
+Cable up / down	Halat yukarı / aşağı
+Camera type	Kamera türü
+Change view	Görünümü değiştir
+Climb / descend	Yüksel / alçal
+Climb down	Aşağı in
+Climb into the crane	Vince çık
+Close the book	Kitabı kapat
+Closer / slower	Yaklaş / yavaşla
+Crouch	Çömel
+Do what the screen says	Ekranda yazanı yap
+Dock it yourself	Kendin kenetlen
+Docking camera	Kenetlenme kamerası
+Down	Aşağı
+Drive	Sür
+Drive / brake	Sür / fren
+Drive the truck	Kamyonu sür
+Drive the van	Minibüsü sür
+Float	Süzül
+Fly home	Eve dön
+Fly it yourself	Kendin uçur
+Get off	İn
+Get out	Araçtan in
+Give it back to the computer	Bilgisayara geri ver
+Go	İlerle
+Go aboard	Gemiye bin
+Grab or throw	Tut ya da at
+Handbrake	El freni
+Heater	Isıtıcı
+Hold the nose on the mark	Burnu işarette tut
+Hold: pass the time	Basılı tut: zamanı ilerlet
+Hold: patch the suit	Basılı tut: giysiyi yamala
+Hold: use the switches	Basılı tut: şalterleri kullan
+Hook on the load	Yükü kancaya tak
+Horn	Korna
+Jump	Zıpla
+Lamp off	Lambayı söndür
+Lamp on	Lambayı yak
+Lamps	Farlar
+Exit	Çık
+Leave the room	Odadan çık
+Leave the ship	Gemiden ayrıl
+Less thrust	Gazı azalt
+Let the ship dock	Gemi kenetlensin
+Lights	Işıklar
+Look at a switch	Bir şaltere bak
+Look closer	Yakından bak
+Main lights	Ana ışıklar
+More / less thrust	Gazı artır / azalt
+More thrust	Gazı artır
+Move faster	Daha hızlı yürü
+Move the pod	Kapsülü hareket ettir
+Next station	Sonraki istasyon
+Open the cabinet	Dolabı aç
+Other book	Başka kitap
+Other chair	Diğer koltuk
+Outside view	Dışarıdan bak
+Pedal	Pedal çevir
+Pedal hard	Asıl
+Pick up	Eline al
+Press again to abort	Vazgeçmek için yeniden bas
+Previous / next choice	Önceki / sonraki seçim
+Pull the alarm	Alarmı çek
+Push	İt
+Push off and float	İt ve süzül
+Read a book	Kitap oku
+Ride the bicycle	Bisiklete bin
+Ring the bell	Zili çal
+Run	Koş
+Sit down	Otur
+Skip to the cockpit	Kokpite atla
+Slower / faster descent	Daha yavaş / hızlı alçal
+Stand up	Ayağa kalk
+Steer	Yön ver
+Steer to the ship	Gemiye yönel
+Step off	Araçtan in
+Stop the pod	Kapsülü durdur
+Switch the receiver	Alıcıyı değiştir
+Take a picture	Fotoğraf çek
+Take off	Kalk
+Tilt the cargo ship	Kargo gemisini yatır
+Tilt the ship	Gemiyi yatır
+Time faster / slower	Zaman hızlı / yavaş
+Turn and tilt the camera	Kamerayı çevir ve eğ
+Turn left / right	Sola / sağa dön
+Turn the crane and raise the boom	Vinci çevir, bomu kaldır
+Turn the page	Sayfayı çevir
+Unhook the load	Yükü kancadan çıkar
+Use	Kullan
+Use it	Kullan
+Use, or hold to work	Kullan ya da çalışmak için basılı tut
+Visit the station	İstasyonu ziyaret et
+Walk	Yürü
+Wipe the visor	Vizörü sil
 COLD COCKPIT	soğuk kokpit
 COLD COCKPIT # / # *	soğuk kokpit # / # *
 D-PAD RIGHT: PRO	yön tuşu sağ: PRO

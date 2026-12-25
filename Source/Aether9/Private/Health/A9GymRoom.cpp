@@ -2,6 +2,7 @@
 
 #include "Health/A9GymRoom.h"
 
+#include "Player/AstronautPawn.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -227,6 +228,7 @@ AA9GymRoom* AA9GymRoom::Open(UWorld* World, bool bInShip)
 	PP.AutoExposureMinBrightness = PP.AutoExposureMaxBrightness = 14.2f;          // geminin içiyle aynı pozlama
 	PP.AutoExposureBias = 0.f;
 	PP.bOverride_MotionBlurAmount = true; PP.MotionBlurAmount = 0.f;
+	G->Eye->Tags.AddUnique(AAstronautPawn::AwayTag);
 	PC->SetViewTargetWithBlend(G->Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 0.9f, FLinearColor::Black); }
 	G->Note = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());

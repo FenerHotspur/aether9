@@ -54,6 +54,10 @@ public:
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	virtual void PawnClientRestart() override;
+	/** Girdi kesilince basılı kalan çubuk ve tetik de bırakılır; yoksa "bırakıldı" haberi hiç gelmez ve boş gemi iticilerini çalıştırır. */
+	virtual void DisableInput(APlayerController* PlayerController) override;
+	/** Bu etiketi taşıyan bir bakışta (insansız uçak, Mars gemisi, odalar) kokpitin tuşları kapalıdır: aynı çubuk iki aracı birden sürmez. */
+	static const FName AwayTag;
 
 	// ---- Kontrol modu ----
 	UFUNCTION(BlueprintPure, Category = "Astronaut|Input")
@@ -449,11 +453,14 @@ private:
 
 	/** Kilit ve basılı tutma durumundan etkin modu hesaplar; değiştiyse uygular. */
 	void RefreshControlMode();
+	void GuideTips();                        // tuş rehberi: etkin eşlemeden
 	/** Yalnızca mod bağlamını (Flight/Panel) değiştirir; taban bağlamına dokunmaz. */
 	void ApplyModeContext();
 	void SetFocusedActor(AActor* NewFocus);
 	void ReleasePressedInteractable();
 	void ResetFlightInputs();
+	void WatchAway();
+	bool bAwayOff = false;
 	UEnhancedInputLocalPlayerSubsystem* GetInputSubsystem() const;
 	APlayerCameraManager* GetCameraManager() const;
 

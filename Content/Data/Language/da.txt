@@ -519,7 +519,7 @@ mentor	mentor
 start	start
 Flight	Flyvning
 show one person	vis én person
-Up / Down	Op / Ned
+Up / down	Op / ned
 Left / Right	Venstre / Højre
 Landed on the Moon	Landede på månen
 # points	# point
@@ -1050,7 +1050,7 @@ COMPUTER, RADAR, DISPLAYS	COMPUTER, RADAR, SKÆRME
 MAIN BUS B - ON	MAIN BUS B - TIL
 ENGINE, THRUSTERS, PUMPS	MOTOR, STYREDYSER, PUMPER
 INSTRUMENT LIGHT - UP	INSTRUMENTLYS - OP
-TURN THE KNOB	DREJ KNAPPEN
+Turn the knob	Drej på knappen
 RCS QUAD # - OPEN	RCS QUAD # - ÅBN
 ATTITUDE THRUSTERS	STYREDYSER
 DESCENT ENGINE - ARM	DESCENT ENGINE - ARMÉR
@@ -3088,7 +3088,7 @@ Fuel left	Brændstof tilbage
 FUEL	brændstof
 THRUST	TRYK
 HELD DESCENT	FASTHOLDT NEDSTIGNING
-AUTOPILOT	AUTOPILOT
+Autopilot	Autopilot
 FLIGHT SIMULATOR	FLYSIMULATOR
 SLOPE	HÆLDNING
 NO FUEL	INTET BRÆNDSTOF
@@ -3473,7 +3473,7 @@ Hard landing	Hård landing
 Failed	Mislykket
 too fast	for hurtigt
 sideways drift	drev til siden
-tilt	hældning
+Tilt	Hæld
 fuel exhausted	brændstof opbrugt
 tipped over	væltede
 hard splashdown	hårdt vandnedslag
@@ -3862,7 +3862,7 @@ AT ARRIVAL: LS #, RADIO # MIN	ved ankomst: Ls #, radio # min.
 A WINDOW OPENS ABOUT EVERY 780 DAYS, WHEN THE EARTH CATCHES UP WITH MARS	et vindue åbner cirka hver 780. dag, når Jorden indhenter Mars
 MARS SEASON	årstid på Mars
 SUNLIGHT	sollys
-RADIO	radio
+Radio	Radio
 LAUNCH WINDOW	opsendelsesvindue
 SUNSET AT THE BASE. # DAYS OF NIGHT	solnedgang ved basen. # døgns nat
 SUNRISE AT THE BASE	solopgang ved basen
@@ -4651,6 +4651,106 @@ Coffee, black. It hardly smells of anything up here.	Kaffe, sort. Den dufter næ
 Chicken and rice. It needs the hot sauce.	Kylling og ris. Den mangler chilisauce.
 Water. Last week it was somebody's breath.	Vand. I sidste uge var det nogens ånde.
 Tea. Somebody made it far too strong.	Te. Nogen har lavet den alt for stærk.
+# Tuş rehberi (UI/A9PadGuide). İngilizce	Danca
+Abort	Afbryd
+Add a route point	Tilføj et rutepunkt
+Back to flying	Tilbage til flyvningen
+Back to the cockpit	Tilbage til cockpittet
+Brake	Brems
+Brake and reverse	Brems og bak
+Cable up / down	Kabel op / ned
+Camera type	Kameratype
+Change view	Skift udsyn
+Climb / descend	Stig / synk
+Climb down	Kravl ned
+Climb into the crane	Kravl op i kranen
+Close the book	Luk bogen
+Closer / slower	Tættere på / langsommere
+Crouch	Duk dig
+Do what the screen says	Gør det, skærmen siger
+Dock it yourself	Dok selv
+Docking camera	Dokningskamera
+Down	Ned
+Drive	Kør
+Drive / brake	Kør / brems
+Drive the truck	Kør lastbilen
+Drive the van	Kør varevognen
+Float	Svæv
+Fly home	Flyv hjem
+Fly it yourself	Flyv selv
+Get off	Stå af
+Get out	Stig ud
+Give it back to the computer	Giv styringen tilbage til computeren
+Go	Af sted
+Go aboard	Gå om bord
+Grab or throw	Grib eller kast
+Handbrake	Håndbremse
+Heater	Varmer
+Hold the nose on the mark	Hold næsen på mærket
+Hold: pass the time	Hold: lad tiden gå
+Hold: patch the suit	Hold: lap dragten
+Hold: use the switches	Hold: brug kontakterne
+Hook on the load	Hæng lasten på
+Horn	Horn
+Jump	Hop
+Lamp off	Sluk lampen
+Lamp on	Tænd lampen
+Lamps	Lygter
+Exit	Ud
+Leave the room	Forlad rummet
+Leave the ship	Forlad skibet
+Less thrust	Mindre kraft
+Let the ship dock	Lad skibet dokke
+Lights	Lys
+Look at a switch	Se på en kontakt
+Look closer	Se nærmere
+Main lights	Hovedlys
+More / less thrust	Mere / mindre kraft
+More thrust	Mere kraft
+Move faster	Gå hurtigere
+Move the pod	Flyt kapslen
+Next station	Næste station
+Open the cabinet	Åbn skabet
+Other book	En anden bog
+Other chair	En anden stol
+Outside view	Udsyn udefra
+Pedal	Træd i pedalerne
+Pedal hard	Træd hårdt til
+Pick up	Saml op
+Press again to abort	Tryk igen for at afbryde
+Previous / next choice	Forrige / næste valg
+Pull the alarm	Træk i alarmen
+Push	Skub
+Push off and float	Sæt af og svæv
+Read a book	Læs en bog
+Ride the bicycle	Tag cyklen
+Ring the bell	Ring med klokken
+Run	Løb
+Sit down	Sæt dig
+Skip to the cockpit	Spring til cockpittet
+Slower / faster descent	Langsommere / hurtigere nedstigning
+Stand up	Rejs dig
+Steer	Styr
+Steer to the ship	Styr mod skibet
+Step off	Stig af
+Stop the pod	Stop kapslen
+Switch the receiver	Skift modtager
+Take a picture	Tag et billede
+Take off	Let
+Tilt the cargo ship	Hæld lastskibet
+Tilt the ship	Hæld skibet
+Time faster / slower	Tiden hurtigere / langsommere
+Turn and tilt the camera	Drej og vip kameraet
+Turn left / right	Drej til venstre / højre
+Turn the crane and raise the boom	Drej kranen og hæv bommen
+Turn the page	Vend siden
+Unhook the load	Tag lasten af krogen
+Use	Brug
+Use it	Brug den
+Use, or hold to work	Brug, eller hold for at arbejde
+Visit the station	Besøg stationen
+Walk	Gå
+Wipe the visor	Tør visiret af
 COLD COCKPIT	koldt cockpit
 COLD COCKPIT # / # *	koldt cockpit # / # *
 D-PAD RIGHT: PRO	D-pad højre: PRO

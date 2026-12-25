@@ -1,6 +1,7 @@
 // A9OrbitalStation.cpp
 
 #include "Station/A9OrbitalStation.h"
+#include "Gamepad/A9PadGuide.h"
 #include "Living/A9LivingMoon.h"
 #include "Radio/A9RadioSubsystem.h"
 
@@ -402,6 +403,15 @@ void AA9OrbitalStation::Input(float Dt, FVector& Wish, bool& bUse)
 	ViewYaw = FMath::UnwindDegrees(ViewYaw + Turn);
 	ViewPitch = FMath::Clamp(ViewPitch + Nod, -88.f, 88.f);
 	const FRotator R(ViewPitch, ViewYaw, 0.f);
+	if (UA9PadGuide::Wants(this))
+	{
+		UA9PadGuide::Offer(this, TEXT("Station"), {
+			{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Float") },
+			{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
+			{ { EKeys::Gamepad_RightTriggerAxis, EKeys::Gamepad_LeftTriggerAxis }, TEXT("SPACE / CTRL"), TEXT("Up / down") },
+			{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), TEXT("Use") },
+			{ { EKeys::Gamepad_FaceButton_Left }, TEXT("V"), TEXT("Change view") } }, 2);
+	}
 	const float Fwd = Key(EKeys::W, EKeys::Up) - Key(EKeys::S, EKeys::Down) + Axis(EKeys::Gamepad_LeftY);
 	const float Side = Key(EKeys::D, EKeys::Right) - Key(EKeys::A, EKeys::Left) + Axis(EKeys::Gamepad_LeftX);
 	const float Up = Key(EKeys::SpaceBar, EKeys::Gamepad_RightShoulder) - Key(EKeys::LeftControl, EKeys::Gamepad_LeftShoulder) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis);

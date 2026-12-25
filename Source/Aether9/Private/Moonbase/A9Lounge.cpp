@@ -2,6 +2,8 @@
 
 #include "Moonbase/A9Lounge.h"
 
+#include "Player/AstronautPawn.h"
+#include "Gamepad/A9PadGuide.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -436,6 +438,7 @@ void AA9Lounge::Sit(bool bDown)
 	BuildProps();
 	for (FLoose& L : Loose) { if (L.Drink && !L.C->IsSimulatingPhysics()) { L.Fluid = FA9Slosh(); L.Fluid.Level = CupFull; } }   // masadaki fincan her oturuşta dolu
 	Before = PC->GetViewTarget();
+	Eye->Tags.AddUnique(AAstronautPawn::AwayTag);
 	PC->SetViewTargetWithBlend(Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.2f, FLinearColor::Black); }
 	Note = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
@@ -484,6 +487,15 @@ void AA9Lounge::Tick(float DeltaSeconds)
 		if (FMath::Abs(MX) + FMath::Abs(MY) > 2.f && NoteLeft < 0.f && NoteLeft > -0.5f) { NoteLeft = 0.f; }
 		if (PC->WasInputKeyJustPressed(EKeys::A) || PC->WasInputKeyJustPressed(EKeys::D) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left)) { Chair = -Chair; }
 		if (PC->WasInputKeyJustPressed(EKeys::L) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top)) { SetBright(!bBright); }
+		if (UA9PadGuide::Wants(this))
+		{
+			UA9PadGuide::Offer(this, TEXT("Lounge"), {
+				{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), TEXT("Stand up") },
+				{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
+				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("A / D"), TEXT("Other chair") },
+				{ { EKeys::Gamepad_FaceButton_Top }, TEXT("L"), TEXT("Lights") },
+				{ { EKeys::Gamepad_RightTrigger }, TEXT("LMB"), TEXT("Pick up") } }, 2);
+		}
 		if (PC->WasInputKeyJustPressed(EKeys::LeftMouseButton) || PC->WasInputKeyJustPressed(EKeys::Gamepad_RightTrigger)) { Grab(); }
 		if (Held != INDEX_NONE)
 		{

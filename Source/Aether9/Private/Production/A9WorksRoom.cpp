@@ -2,6 +2,8 @@
 
 #include "Production/A9WorksRoom.h"
 
+#include "Player/AstronautPawn.h"
+#include "Gamepad/A9PadGuide.h"
 #include "Audio/A9AcousticsSubsystem.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -179,6 +181,7 @@ AA9WorksRoom* AA9WorksRoom::Open(UWorld* World)
 	PP.AutoExposureMinBrightness = PP.AutoExposureMaxBrightness = 14.2f;
 	PP.AutoExposureBias = 0.f;
 	PP.bOverride_MotionBlurAmount = true; PP.MotionBlurAmount = 0.f;
+	G->Eye->Tags.AddUnique(AAstronautPawn::AwayTag);
 	PC->SetViewTargetWithBlend(G->Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 0.9f, FLinearColor::Black); }
 	G->Note = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
@@ -487,6 +490,16 @@ void AA9WorksRoom::Keys(float Dt)
 	PC->GetInputMouseDelta(MX, MY);
 	Yaw = FRotator::NormalizeAxis(Yaw + MX * 1.4f + Axis(EKeys::Gamepad_RightX) * 95.f * Dt);
 	Pitch = FMath::Clamp(Pitch + MY * 1.4f + Axis(EKeys::Gamepad_RightY) * 70.f * Dt, -80.f, 80.f);
+	if (UA9PadGuide::Wants(this))
+	{
+		UA9PadGuide::Offer(this, TEXT("Works"), {
+			{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Walk") },
+			{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
+			{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), TEXT("Use, or hold to work") },
+			{ { EKeys::Gamepad_RightTrigger }, TEXT("LMB"), TEXT("Pick up") },
+			{ { EKeys::Gamepad_LeftShoulder, EKeys::Gamepad_RightShoulder }, TEXT("1 / 2"), TEXT("Previous / next choice") },
+			{ { EKeys::Gamepad_FaceButton_Right }, TEXT("Q"), TEXT("Exit") } }, 2);
+	}
 	if (Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { Leave(); return; }
 	const float Ahead = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) - (Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftY), -1.f, 1.f);
 	const float Side = FMath::Clamp((Held({ EKeys::D, EKeys::Right }) ? 1.f : 0.f) - (Held({ EKeys::A, EKeys::Left }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftX), -1.f, 1.f);

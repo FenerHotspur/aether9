@@ -2,6 +2,8 @@
 
 #include "Defense/A9ShadowRun.h"
 
+#include "Player/AstronautPawn.h"
+#include "Gamepad/A9PadGuide.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -193,6 +195,7 @@ AA9ShadowRun* AA9ShadowRun::Open(UWorld* World)
 	// Göz ışığı arar: ölçüm karanlık göğe değil, aydınlık yere bakar.
 	PP.bOverride_AutoExposureLowPercent = PP.bOverride_AutoExposureHighPercent = true; PP.AutoExposureLowPercent = 72.f; PP.AutoExposureHighPercent = 97.f;
 	PP.bOverride_MotionBlurAmount = true; PP.MotionBlurAmount = 0.f;
+	G->Eye->Tags.AddUnique(AAstronautPawn::AwayTag);
 	PC->SetViewTargetWithBlend(G->Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 2.2f, FLinearColor::Black); }
 	G->Note = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
@@ -278,6 +281,17 @@ void AA9ShadowRun::Keys(float Dt)
 	Gas = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) - (Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis), -1.f, 1.f);
 	Wheels = FMath::Clamp((Held({ EKeys::D, EKeys::Right }) ? 1.f : 0.f) - (Held({ EKeys::A, EKeys::Left }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftX), -1.f, 1.f);
 	if (bTest) { Gas = TestGas; Wheels = TestWheels; }
+	if (UA9PadGuide::Wants(this))
+	{
+		UA9PadGuide::Offer(this, TEXT("Shadow"), {
+			{ { EKeys::Gamepad_RightTriggerAxis, EKeys::Gamepad_LeftTriggerAxis }, TEXT("W / S"), TEXT("Drive / brake") },
+			{ { EKeys::Gamepad_LeftX }, TEXT("A / D"), TEXT("Steer") },
+			{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
+			{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), TEXT("Use") },
+			{ { EKeys::Gamepad_FaceButton_Top }, TEXT("R"), TEXT("Drill a core") },
+			{ { EKeys::Gamepad_DPad_Up }, TEXT("L"), TEXT("Lamps") },
+			{ { EKeys::Gamepad_DPad_Down }, TEXT("H"), TEXT("Heater") } }, 2);
+	}
 	if (Hit({ EKeys::L, EKeys::Gamepad_DPad_Up })) { bLamp = !bLamp; Sound(Klik, 0.4f, 1.f); }
 	if (Hit({ EKeys::H, EKeys::Gamepad_DPad_Down })) { bWarm = !bWarm; Sound(Klik, 0.4f, 0.8f); }
 	const bool bUse = Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom }), bCore = Hit({ EKeys::R, EKeys::Gamepad_FaceButton_Top });

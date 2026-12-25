@@ -1,0 +1,111 @@
+# Tuş rehberi (UI/A9PadGuide). İngilizce|Danca|Türkçe
+Abort|Afbryd|Vazgeç
+Add a route point|Tilføj et rutepunkt|Rota noktası ekle
+Autopilot|Autopilot|Otomatik pilot
+Back to flying|Tilbage til flyvningen|Uçuşa dön
+Back to the cockpit|Tilbage til cockpittet|Kokpite dön
+Brake|Brems|Fren
+Brake and reverse|Brems og bak|Fren ve geri
+Cable up / down|Kabel op / ned|Halat yukarı / aşağı
+Camera type|Kameratype|Kamera türü
+Change view|Skift udsyn|Görünümü değiştir
+Climb / descend|Stig / synk|Yüksel / alçal
+Climb down|Kravl ned|Aşağı in
+Climb into the crane|Kravl op i kranen|Vince çık
+Close the book|Luk bogen|Kitabı kapat
+Closer / slower|Tættere på / langsommere|Yaklaş / yavaşla
+Crouch|Duk dig|Çömel
+Do what the screen says|Gør det, skærmen siger|Ekranda yazanı yap
+Dock it yourself|Dok selv|Kendin kenetlen
+Docking camera|Dokningskamera|Kenetlenme kamerası
+Down|Ned|Aşağı
+Drill a core|Bor en kerne|Karot al
+Drive|Kør|Sür
+Drive / brake|Kør / brems|Sür / fren
+Drive the truck|Kør lastbilen|Kamyonu sür
+Drive the van|Kør varevognen|Minibüsü sür
+Float|Svæv|Süzül
+Fly|Flyv|Uç
+Fly home|Flyv hjem|Eve dön
+Fly it yourself|Flyv selv|Kendin uçur
+Get off|Stå af|İn
+Get out|Stig ud|Araçtan in
+Give it back to the computer|Giv styringen tilbage til computeren|Bilgisayara geri ver
+Go|Af sted|İlerle
+Go aboard|Gå om bord|Gemiye bin
+Grab or throw|Grib eller kast|Tut ya da at
+Handbrake|Håndbremse|El freni
+Heater|Varmer|Isıtıcı
+Hold the nose on the mark|Hold næsen på mærket|Burnu işarette tut
+Hold: pass the time|Hold: lad tiden gå|Basılı tut: zamanı ilerlet
+Hold: patch the suit|Hold: lap dragten|Basılı tut: giysiyi yamala
+Hold: use the switches|Hold: brug kontakterne|Basılı tut: şalterleri kullan
+Hook on the load|Hæng lasten på|Yükü kancaya tak
+Horn|Horn|Korna
+Jump|Hop|Zıpla
+Lamp off|Sluk lampen|Lambayı söndür
+Lamp on|Tænd lampen|Lambayı yak
+Lamps|Lygter|Farlar
+Land|Land|İn
+Exit|Ud|Çık
+Leave the room|Forlad rummet|Odadan çık
+Leave the ship|Forlad skibet|Gemiden ayrıl
+Less thrust|Mindre kraft|Gazı azalt
+Let the ship dock|Lad skibet dokke|Gemi kenetlensin
+Lights|Lys|Işıklar
+Look around|Se dig omkring|Etrafa bak
+Look at a switch|Se på en kontakt|Bir şaltere bak
+Look at the computer|Se på computeren|Bilgisayara bak
+Look closer|Se nærmere|Yakından bak
+Main lights|Hovedlys|Ana ışıklar
+More / less thrust|Mere / mindre kraft|Gazı artır / azalt
+More thrust|Mere kraft|Gazı artır
+Move faster|Gå hurtigere|Daha hızlı yürü
+Move the pod|Flyt kapslen|Kapsülü hareket ettir
+Next station|Næste station|Sonraki istasyon
+Open the cabinet|Åbn skabet|Dolabı aç
+Other book|En anden bog|Başka kitap
+Other chair|En anden stol|Diğer koltuk
+Outside view|Udsyn udefra|Dışarıdan bak
+Pedal|Træd i pedalerne|Pedal çevir
+Pedal hard|Træd hårdt til|Asıl
+Pick up|Saml op|Eline al
+Press again to abort|Tryk igen for at afbryde|Vazgeçmek için yeniden bas
+Previous / next choice|Forrige / næste valg|Önceki / sonraki seçim
+Pull the alarm|Træk i alarmen|Alarmı çek
+Push|Skub|İt
+Push off and float|Sæt af og svæv|İt ve süzül
+Radio|Radio|Radyo
+Read a book|Læs en bog|Kitap oku
+Ride the bicycle|Tag cyklen|Bisiklete bin
+Ring the bell|Ring med klokken|Zili çal
+Run|Løb|Koş
+Sit down|Sæt dig|Otur
+Skip to the cockpit|Spring til cockpittet|Kokpite atla
+Slower / faster descent|Langsommere / hurtigere nedstigning|Daha yavaş / hızlı alçal
+Stand up|Rejs dig|Ayağa kalk
+Steer|Styr|Yön ver
+Steer to the ship|Styr mod skibet|Gemiye yönel
+Step off|Stig af|Araçtan in
+Stop the pod|Stop kapslen|Kapsülü durdur
+Switch the receiver|Skift modtager|Alıcıyı değiştir
+Take a picture|Tag et billede|Fotoğraf çek
+Take off|Let|Kalk
+Tilt|Hæld|Yatır
+Tilt the cargo ship|Hæld lastskibet|Kargo gemisini yatır
+Tilt the ship|Hæld skibet|Gemiyi yatır
+Time faster / slower|Tiden hurtigere / langsommere|Zaman hızlı / yavaş
+Turn and tilt the camera|Drej og vip kameraet|Kamerayı çevir ve eğ
+Turn left / right|Drej til venstre / højre|Sola / sağa dön
+Turn the crane and raise the boom|Drej kranen og hæv bommen|Vinci çevir, bomu kaldır
+Turn the knob|Drej på knappen|Düğmeyi çevir
+Turn the page|Vend siden|Sayfayı çevir
+Unhook the load|Tag lasten af krogen|Yükü kancadan çıkar
+Up|Op|Yukarı
+Up / down|Op / ned|Yukarı / aşağı
+Use|Brug|Kullan
+Use it|Brug den|Kullan
+Use, or hold to work|Brug, eller hold for at arbejde|Kullan ya da çalışmak için basılı tut
+Visit the station|Besøg stationen|İstasyonu ziyaret et
+Walk|Gå|Yürü
+Wipe the visor|Tør visiret af|Vizörü sil

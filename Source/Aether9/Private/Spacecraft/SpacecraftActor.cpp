@@ -375,7 +375,18 @@ void ASpacecraftActor::UpdatePilotInput(float DeltaSeconds)
 		}
 		FlightComponent->SetRotationInput(FVector::ZeroVector);
 		FlightComponent->SetTranslationInput(FVector::ZeroVector);
-		FlightComponent->SetMainThrottle(ControlScheme == ESpacecraftControlScheme::Landing ? ThrottleLever : 0.f);
+		FlightComponent->SetMainThrottle(ControlScheme == ESpacecraftControlScheme::Landing && !FlightComponent->IsHeldFull() ? ThrottleLever : 0.f);
+		return;
+	}
+
+	// Sefer gemiyi yerinde tutarken (kenetlenme, istasyon, dönüş) iniş aracının ana motoru yanmaz; tetikler yalnız küçük iticilerdir.
+	if (FlightComponent->IsHeldFull())
+	{
+		ThrottleLever = 0.f;
+		FlightComponent->SetMainThrottle(0.f);
+		FlightComponent->SetTranslationInput(FVector::ZeroVector);
+		const FVector2D S = SeatedPilot->GetAttitudeInput();
+		FlightComponent->SetRotationInput(FVector(S.X, S.Y, SeatedPilot->GetYawInput()));
 		return;
 	}
 

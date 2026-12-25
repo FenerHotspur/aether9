@@ -2,6 +2,9 @@
 
 #include "Player/AstronautPawn.h"
 
+#include "Gamepad/A9Gamepad.h"
+#include "Core/Aether9CVars.h"
+#include "Gamepad/A9PadGuide.h"
 #include "InputModifiers.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/CameraShakeBase.h"
@@ -112,8 +115,10 @@ void AAstronautPawn::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 
+	WatchAway();
 	UpdateModeSwitchGuards(DeltaSeconds);
 	UpdateDskyKeyboard();
+	if (UA9PadGuide::Wants(this)) { GuideTips(); }
 	if (bInteractDeferred)
 	{
 		const APlayerController* TrigPC = Cast<APlayerController>(GetController());
@@ -425,6 +430,26 @@ void AAstronautPawn::SetPanelLocked(bool bLocked)
 	RefreshControlMode();
 }
 
+const FName AAstronautPawn::AwayTag(TEXT("A9Uzakta"));
+
+void AAstronautPawn::DisableInput(APlayerController* PlayerController)
+{
+	Super::DisableInput(PlayerController);
+	ResetFlightInputs();
+	LookInput = FVector2D::ZeroVector;
+	if (bInteractHeld) { HandleInteractCompleted(FInputActionValue(false)); }
+	HandleHoldPanelCompleted(FInputActionValue(false));
+}
+
+void AAstronautPawn::WatchAway()
+{
+	APlayerController* PC = Cast<APlayerController>(GetController());
+	const AActor* View = PC ? PC->GetViewTarget() : nullptr;
+	const bool bAway = View && View != this && View->ActorHasTag(AwayTag);
+	if (bAway && InputEnabled()) { DisableInput(PC); bAwayOff = true; }
+	else if (!bAway && bAwayOff) { bAwayOff = false; EnableInput(PC); }
+}
+
 void AAstronautPawn::ResetFlightInputs()
 {
 	AttitudeInput = FVector2D::ZeroVector;
@@ -436,6 +461,53 @@ void AAstronautPawn::ResetFlightInputs()
 // ---------------------------------------------------------------------------
 // Girdi işleyicileri
 // ---------------------------------------------------------------------------
+
+/** Kokpit tuşları: ad ve yer, şu an etkin olan giriş eşlemesinden okunur. Eşleme değişirse rehber de değişir. */
+void AAstronautPawn::GuideTips()
+{
+	const APlayerController* PC = Cast<APlayerController>(GetController());
+	const UEnhancedInputLocalPlayerSubsystem* In = GetInputSubsystem();
+	if (!PC || !In || PC->GetViewTarget() != this) { return; }
+	TArray<FA9Tip> L;
+	auto Add = [&](const UInputAction* Action, const TCHAR* Board, const TCHAR* Do, bool bHot = false)
+	{
+		if (!Action) { return; }
+		FA9Tip T;
+		T.Board = Board; T.Do = Do; T.bHot = bHot;
+		for (const FKey& K : In->QueryKeysMappedToAction(Action)) { if (K.IsGamepadKey() && !UA9PadGuide::NameOf(K, false).IsEmpty()) { T.Pad.AddUnique(K); } }
+		if (T.Pad.Num() || !A9Gamepad::IsPadActive()) { L.Add(T); }
+	};
+	const bool bFocus = FocusedActor.IsValid();
+	if (Aether9CVars::IsSimpleMode())
+	{
+		// Easy Drive: gemiyi bilgisayar uçurur; iki tuş yeter.
+		L.Add({ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), TEXT("Do what the screen says"), true });
+		Add(AttitudeAction, TEXT("W A S D"), TEXT("Go"));
+		Add(ThrottleIncreaseAction, TEXT("SHIFT"), TEXT("Up"));
+		Add(ThrottleDecreaseAction, TEXT("CTRL"), TEXT("Down"));
+		Add(LookAction, TEXT("MOUSE"), TEXT("Look around"));
+	}
+	else if (ControlMode == EAstronautControlMode::Panel)
+	{
+		Add(LookAction, TEXT("MOUSE"), TEXT("Look at a switch"), !bFocus);
+		Add(InteractAction, TEXT("LMB"), TEXT("Use it"), bFocus);
+		Add(DialAdjustAction, TEXT("Wheel"), bFocus ? TEXT("Turn the knob") : TEXT(""));
+		Add(FocusZoomAction, TEXT("RMB"), TEXT("Look closer"));
+		Add(TogglePanelLockAction, TEXT("TAB"), TEXT("Back to flying"));
+	}
+	else
+	{
+		Add(AttitudeAction, TEXT("W A S D"), TEXT("Tilt the ship"));
+		Add(ThrottleIncreaseAction, TEXT("SHIFT"), TEXT("More thrust"));
+		Add(ThrottleDecreaseAction, TEXT("CTRL"), TEXT("Less thrust"));
+		Add(YawAction, TEXT("Q / E"), TEXT("Turn left / right"));
+		Add(LookAction, TEXT("MOUSE"), TEXT("Look around"));
+		Add(HoldPanelAction, TEXT("SPACE"), TEXT("Hold: use the switches"));
+		Add(QuickFocusAction, TEXT("RMB"), TEXT("Look at the computer"));
+		Add(CycleExternalCameraAction, TEXT("V"), TEXT("Change view"));
+	}
+	UA9PadGuide::Offer(this, ControlMode == EAstronautControlMode::Panel ? TEXT("Panel") : TEXT("Cockpit"), MoveTemp(L), 0);
+}
 
 void AAstronautPawn::HandleLook(const FInputActionValue& Value)
 {

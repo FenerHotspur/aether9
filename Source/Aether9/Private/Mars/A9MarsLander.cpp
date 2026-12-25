@@ -1,6 +1,8 @@
 // A9MarsLander.cpp
 
 #include "Mars/A9MarsLander.h"
+#include "Player/AstronautPawn.h"
+#include "Gamepad/A9PadGuide.h"
 #include "Cinematics/A9CinematicDirector.h"
 #include "Cinematics/A9FilmSubsystem.h"
 
@@ -153,6 +155,7 @@ bool AA9MarsLander::Setup()
 	PP.bOverride_AutoExposureMinBrightness = PP.bOverride_AutoExposureMaxBrightness = PP.bOverride_AutoExposureBias = true;
 	PP.AutoExposureMinBrightness = PP.AutoExposureMaxBrightness = 13.4f;
 	PP.AutoExposureBias = 0.f;
+	Eye->Tags.AddUnique(AAstronautPawn::AwayTag);
 	PC->SetViewTargetWithBlend(Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.2f, FLinearColor::Black); }
 	Hud = CreateWidget<UA9MarsLanderHud>(PC, UA9MarsLanderHud::StaticClass());
@@ -227,6 +230,11 @@ void AA9MarsLander::Keys(float Dt, A9MarsLanding::FInput& In)
 	if (Over != A9MarsLanding::EEnd::None)
 	{
 		if (After > 3.f && Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom, EKeys::Q, EKeys::Gamepad_FaceButton_Right })) { Close(); }
+		if (UA9PadGuide::Wants(this))
+		{
+			UA9PadGuide::Offer(this, TEXT("MarsDown"), {
+				{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), TEXT("Continue"), After > 3.f } }, 2);
+		}
 		return;
 	}
 	In.Tilt = FVector2D(Held({ EKeys::W, EKeys::Up }) - Held({ EKeys::S, EKeys::Down }) + Axis(EKeys::Gamepad_LeftY), Held({ EKeys::D, EKeys::Right }) - Held({ EKeys::A, EKeys::Left }) + Axis(EKeys::Gamepad_LeftX));
@@ -234,6 +242,16 @@ void AA9MarsLander::Keys(float Dt, A9MarsLanding::FInput& In)
 	In.Turn = Held({ EKeys::E, EKeys::Gamepad_FaceButton_Right }) - Held({ EKeys::Q, EKeys::Gamepad_FaceButton_Left });
 	In.Gas = Held({ EKeys::LeftShift }) - Held({ EKeys::LeftControl }) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis);
 	if (TestLeft > 0.f) { TestLeft -= Dt; In = TestIn; }
+	if (UA9PadGuide::Wants(this))
+	{
+		UA9PadGuide::Offer(this, TEXT("MarsLanding"), {
+			{ { EKeys::Gamepad_RightTriggerAxis, EKeys::Gamepad_LeftTriggerAxis }, TEXT("SHIFT / CTRL"), TEXT("More / less thrust") },
+			{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Tilt") },
+			{ { EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Right }, TEXT("Q / E"), TEXT("Turn left / right") },
+			{ { EKeys::Gamepad_DPad_Right }, TEXT("P"), S.Mode == A9MarsLanding::EMode::Autopilot ? TEXT("Fly it yourself") : TEXT("Autopilot") },
+			{ { EKeys::Gamepad_FaceButton_Top }, TEXT("TAB"), TEXT("Change view") },
+			{ { EKeys::Gamepad_DPad_Up }, TEXT("F"), GuardLeft > 0.f ? TEXT("Press again to abort") : TEXT("Abort") } }, 2);
+	}
 	if (S.Mode != A9MarsLanding::EMode::Abort && Hit({ EKeys::P, EKeys::Gamepad_DPad_Right }))
 	{
 		if (S.Mode == A9MarsLanding::EMode::Autopilot) { S.Mode = Aether9CVars::IsSimpleMode() || Aether9CVars::IsEasyMode() ? A9MarsLanding::EMode::Rate : A9MarsLanding::EMode::Hands; S.Sink = FMath::Clamp(-S.V.Z, 0.0, 60.0); S.Lever = S.Throttle; Tell(S.Mode == A9MarsLanding::EMode::Rate ? TEXT("SHIFT: Slower descent      CTRL: Faster descent") : TEXT("SHIFT: More thrust      CTRL: Less thrust"), 10.f); }

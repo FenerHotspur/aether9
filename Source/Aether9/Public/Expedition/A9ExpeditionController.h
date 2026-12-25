@@ -373,6 +373,7 @@ private:
 	void TickStaff(float Dt);
 	void TickMusic();                         // A9ExpeditionMusic.cpp
 	void TickTom(float Dt);                   // A9ExpeditionTom.cpp
+	void GuideTips(const FString& Ask);       // A9ExpeditionGuide.cpp
 	float TomNext = 3.f, TomStill = 0.f, TomMoon = 0.f, TomDrive = 0.f;
 	int32 TomFalls = 0;
 	FVector TomWas = FVector::ZeroVector;

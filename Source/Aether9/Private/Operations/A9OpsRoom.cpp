@@ -2,6 +2,8 @@
 
 #include "Operations/A9OpsRoom.h"
 
+#include "Player/AstronautPawn.h"
+#include "Gamepad/A9PadGuide.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -187,6 +189,7 @@ void AA9OpsRoom::Enter(bool bIn)
 	Stand = FVector2D(-140.0, 10.0);
 	Yaw = -6.f; Pitch = -5.f; Blend = 1.f; Warm = 0.f; Drawn = 0; DrawIn = 0.f;
 	Before = PC->GetViewTarget();
+	Eye->Tags.AddUnique(AAstronautPawn::AwayTag);
 	PC->SetViewTargetWithBlend(Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.0f, FLinearColor::Black); }
 	Note = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
@@ -288,6 +291,14 @@ void AA9OpsRoom::Keys(float Dt)
 	}
 	const ELook L = LookingAt();
 	if (Note && L != ELook::None) { Note->Strip = { TEXT(""), L == ELook::Computer ? TEXT("E: Use the computer") : (L == ELook::Board ? TEXT("E: Look at the board") : TEXT("E: Leave")) }; NoteLeft = FMath::Max(NoteLeft, 0.35f); }
+	if (UA9PadGuide::Wants(this))
+	{
+		UA9PadGuide::Offer(this, TEXT("Ops"), {
+			{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Walk") },
+			{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
+			{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), TEXT("Use") },
+			{ { EKeys::Gamepad_FaceButton_Right }, TEXT("Q"), TEXT("Leave the room") } }, 2);
+	}
 	if (Hit({ EKeys::Q, EKeys::Gamepad_FaceButton_Right })) { Enter(false); return; }
 	if (Hit({ EKeys::E, EKeys::Enter, EKeys::LeftMouseButton, EKeys::Gamepad_FaceButton_Bottom }))
 	{

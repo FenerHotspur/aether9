@@ -262,6 +262,7 @@ public:
 	enum class EHold : uint8 { None, Position, Full };
 	/** Easy Drive: bilgisayar eğimi daha çabuk kurar (itici gücü değişmez, yalnız istenen dönüş hızı). */
 	void SetQuickTilt(bool bOn) { bQuickTilt.store(bOn, std::memory_order_relaxed); }
+	bool IsHeldFull() const { return HoldMode.load(std::memory_order_relaxed) == static_cast<uint8>(EHold::Full); }
 	void SetHold(EHold InHold) { HoldMode.store(static_cast<uint8>(InHold), std::memory_order_relaxed); }
 
 	/** İniş takımı yüzeyde: RCS yönelim tutmayı bırakır, takım sönümler, araç durulunca park eder. Gaz verilince çözülür. */

@@ -1,6 +1,8 @@
 // A9ItvOrbit.cpp
 
 #include "Itv/A9ItvOrbit.h"
+#include "Player/AstronautPawn.h"
+#include "Gamepad/A9PadGuide.h"
 #include "Health/A9GymRoom.h"
 
 #include "Blueprint/UserWidget.h"
@@ -236,6 +238,7 @@ bool AA9ItvOrbit::Begin(AA9BaseSite* InSite, bool bJoin)
 	const FRotator To = (FVector(bJoining ? End - 6.0 : End * 0.42, 0, 0) - PodP).Rotation();
 	Yaw = static_cast<float>(To.Yaw); Pitch = static_cast<float>(To.Pitch);
 	Before = PC->GetViewTarget();
+	Eye->Tags.AddUnique(AAstronautPawn::AwayTag);
 	PC->SetViewTargetWithBlend(Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.2f, FLinearColor::Black); }
 	Note = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
@@ -312,6 +315,17 @@ void AA9ItvOrbit::Keys(float Dt)
 	FVector Go(Held({ EKeys::W, EKeys::Up }) - Held({ EKeys::S, EKeys::Down }) + Axis(EKeys::Gamepad_LeftY), Held({ EKeys::D, EKeys::Right }) - Held({ EKeys::A, EKeys::Left }) + Axis(EKeys::Gamepad_LeftX),
 		Held({ EKeys::SpaceBar }) - Held({ EKeys::C, EKeys::LeftControl }) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis));
 	if (TestLeft > 0.f) { TestLeft -= Dt; Go = TestGo; }
+	if (UA9PadGuide::Wants(this))
+	{
+		UA9PadGuide::Offer(this, TEXT("Pod"), {
+			{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), !bJoining && CanBoard() ? TEXT("Go aboard") : TEXT(""), true },
+			{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Move the pod") },
+			{ { EKeys::Gamepad_RightTriggerAxis, EKeys::Gamepad_LeftTriggerAxis }, TEXT("SPACE / C"), TEXT("Up / down") },
+			{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
+			{ { EKeys::Gamepad_LeftShoulder }, TEXT("X"), bJoining ? TEXT("") : TEXT("Stop the pod") },
+			{ { EKeys::Gamepad_FaceButton_Top }, TEXT("V"), bJoining ? TEXT("Docking camera") : TEXT("") },
+			{ { EKeys::Gamepad_FaceButton_Right }, TEXT("Q"), TEXT("Exit") } }, 2);
+	}
 	if (!bJoining)
 	{
 		const FVector Acc = FRotator(Pitch, Yaw, 0).RotateVector(FVector(Go.X, Go.Y, 0.0)) + FVector(0, 0, Go.Z);
@@ -505,6 +519,16 @@ void AA9ItvOrbit::Cabin(float Dt)
 	FVector Go(Held({ EKeys::W, EKeys::Up }) - Held({ EKeys::S, EKeys::Down }) + Axis(EKeys::Gamepad_LeftY), Held({ EKeys::D, EKeys::Right }) - Held({ EKeys::A, EKeys::Left }) + Axis(EKeys::Gamepad_LeftX),
 		Held({ EKeys::SpaceBar, EKeys::Gamepad_RightShoulder }) - Held({ EKeys::C, EKeys::LeftControl, EKeys::Gamepad_LeftShoulder }) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis));
 	if (TestLeft > 0.f) { TestLeft -= Dt; Go = TestGo; }
+	if (UA9PadGuide::Wants(this))
+	{
+		UA9PadGuide::Offer(this, TEXT("Ship"), {
+			{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Push off and float") },
+			{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
+			{ { EKeys::Gamepad_RightTriggerAxis, EKeys::Gamepad_LeftTriggerAxis }, TEXT("SPACE / C"), TEXT("Up / down") },
+			{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), TEXT("Use") },
+			{ { EKeys::Gamepad_FaceButton_Left }, TEXT("LMB"), TEXT("Grab or throw") },
+			{ { EKeys::Gamepad_FaceButton_Right }, TEXT("Q"), TEXT("Leave the ship") } }, 2);
+	}
 	const FVector Wish = (FRotator(Pitch, Yaw, 0).RotateVector(FVector(Go.X, Go.Y, 0.0)) + FVector(0, 0, Go.Z)).GetClampedToMaxSize(1.0);
 	// Kol boyu: altı yönde 60 cm içinde yüzey varsa tutunulur.
 	double Grip = 0.18;

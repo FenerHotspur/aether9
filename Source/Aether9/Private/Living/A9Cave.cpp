@@ -2,6 +2,8 @@
 
 #include "Living/A9Cave.h"
 
+#include "Player/AstronautPawn.h"
+#include "Gamepad/A9PadGuide.h"
 #include "Audio/A9AcousticsSubsystem.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -174,6 +176,7 @@ AA9Cave* AA9Cave::Open(UWorld* World)
 	PP.AutoExposureMethod = AEM_Histogram;
 	PP.AutoExposureMinBrightness = 1.5f; PP.AutoExposureMaxBrightness = 11.f; PP.AutoExposureBias = -0.6f; PP.AutoExposureSpeedUp = 4.f; PP.AutoExposureSpeedDown = 1.2f;
 	PP.bOverride_MotionBlurAmount = true; PP.MotionBlurAmount = 0.f;
+	G->Eye->Tags.AddUnique(AAstronautPawn::AwayTag);
 	PC->SetViewTargetWithBlend(G->Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.6f, FLinearColor::Black); }
 	G->Note = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
@@ -263,6 +266,15 @@ void AA9Cave::Keys(float Dt)
 		if (Step > 70.f) { Step = 0.f; Sound(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Adim_1"), 0.4f, FMath::FRandRange(0.88f, 1.02f)); }
 	}
 	if (Touch && Hit({ EKeys::LeftMouseButton, EKeys::Gamepad_RightTrigger })) { Touch->Grab(Eye); }
+	if (UA9PadGuide::Wants(this))
+	{
+		UA9PadGuide::Offer(this, TEXT("Cave"), {
+			{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Walk") },
+			{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
+			{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), TEXT("Use") },
+			{ { EKeys::Gamepad_RightTrigger }, TEXT("LMB"), TEXT("Pick up") },
+			{ { EKeys::Gamepad_DPad_Up }, TEXT("L"), bLamp ? TEXT("Lamp off") : TEXT("Lamp on"), !bLamp } }, 2);
+	}
 	if (Hit({ EKeys::L, EKeys::Gamepad_DPad_Up })) { bLamp = !bLamp; Sound(TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik"), 0.4f, 1.f); }
 	if (Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom }))
 	{

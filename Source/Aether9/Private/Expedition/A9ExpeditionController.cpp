@@ -2,6 +2,7 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Gamepad/A9PadGuide.h"
 #include "Expedition/A9ChaseHud.h"
 
 #include "Mission/A9Coach.h"
@@ -501,10 +502,11 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 	}
 	if (IsActorBeingDestroyed()) { return; }
 	bProceed = false;
+	if (UA9PadGuide::Wants(this)) { GuideTips(L.L3); }
 	if (Phase != EA9ExPhase::Docking && Phase != EA9ExPhase::Station) { bHurryNow = Warp > 3000.0; }
 	if (Phase < EA9ExPhase::Surface || Phase > EA9ExPhase::LunarAscent) { Rec().MissionTime = Sim.Time; }
 	TickBody();
-	if (const float Push = FMath::Max3(static_cast<float>(Sim.Throttle), static_cast<float>(Lunar.Throttle), ThrustShake); Push > 0.05f && Phase != EA9ExPhase::Failed) { A9Gamepad::SetHum(this, Push); }
+	if (const float Push = FMath::Max3(static_cast<float>(Sim.Throttle), static_cast<float>(Lunar.Throttle), ThrustShake); Push > 0.05f && Phase != EA9ExPhase::Failed && !(Meridian && Meridian->IsInside())) { A9Gamepad::SetHum(this, Push); }
 	if (Warp > 1.05 && Phase != EA9ExPhase::Failed) { L.L1 += FString::Printf(TEXT("   TIME X%.0f"), FMath::Max(Warp, 2.0)); }
 	if (UA9LandingGuideSubsystem* G = GetWorld()->GetSubsystem<UA9LandingGuideSubsystem>()) 
 	{

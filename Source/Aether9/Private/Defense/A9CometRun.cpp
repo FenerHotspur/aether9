@@ -2,6 +2,8 @@
 
 #include "Defense/A9CometRun.h"
 
+#include "Player/AstronautPawn.h"
+#include "Gamepad/A9PadGuide.h"
 #include "Blueprint/UserWidget.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -148,6 +150,7 @@ AA9CometRun* AA9CometRun::Open(UWorld* World)
 	PP.AutoExposureMethod = AEM_Histogram;
 	PP.AutoExposureMinBrightness = 10.0f; PP.AutoExposureMaxBrightness = 12.f;      // EV100 PP.AutoExposureBias = -0.4f;
 	PP.bOverride_MotionBlurAmount = true; PP.MotionBlurAmount = 0.f;
+	G->Eye->Tags.AddUnique(AAstronautPawn::AwayTag);
 	PC->SetViewTargetWithBlend(G->Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 2.f, FLinearColor::Black); }
 	G->Note = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
@@ -254,6 +257,14 @@ void AA9CometRun::Keys(float Dt)
 	}
 	if (bUse && !bFired && High < 60.0) { bFired = true; Sound(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.6f, 1.4f); if (High > 7.0) { Said = TEXT("Too early. The harpoon did not reach"); SaidFor = 5.f; } }
 	const FRotator Way(0.0, LookYaw, 0.0);
+	if (UA9PadGuide::Wants(this))
+	{
+		UA9PadGuide::Offer(this, TEXT("Comet"), {
+			{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Push") },
+			{ { EKeys::Gamepad_RightTriggerAxis, EKeys::Gamepad_LeftTriggerAxis }, TEXT("SPACE / C"), TEXT("Up / down") },
+			{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
+			{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), TEXT("Use") } }, 2);
+	}
 	Push = Way.RotateVector(FVector(Held({ EKeys::W, EKeys::Up }) - Held({ EKeys::S, EKeys::Down }) + Axis(EKeys::Gamepad_LeftY), Held({ EKeys::D, EKeys::Right }) - Held({ EKeys::A, EKeys::Left }) + Axis(EKeys::Gamepad_LeftX), 0.0));
 	Push.Z = Held({ EKeys::SpaceBar }) - Held({ EKeys::LeftControl, EKeys::C }) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis);
 	if (TestFor > 0.f) { TestFor -= Dt; Push = TestPush; }

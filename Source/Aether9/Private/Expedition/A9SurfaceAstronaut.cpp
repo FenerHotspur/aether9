@@ -1,6 +1,7 @@
 // A9SurfaceAstronaut.cpp
 
 #include "Expedition/A9SurfaceAstronaut.h"
+#include "Gamepad/A9PadGuide.h"
 #include "Events/AetherEventDirector.h"
 #include "Player/A9Fall.h"
 #include "Health/A9Health.h"
@@ -534,6 +535,15 @@ void AA9SurfaceAstronaut::TickMove(float Dt)
 		if (FMath::Abs(MX) < 0.01f && FMath::Abs(Move.X) > 0.1) { LookYaw = FMath::FInterpTo(LookYaw, 0.f, Dt, 0.6f); }
 		if (ExPilotOn() && !TickFarPilot(Dt, Move, bRun)) { TickExplore(Dt, Move, bRun); }
 		const float Trigger = Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis);
+		if (UA9PadGuide::Wants(this))
+		{
+			UA9PadGuide::Offer(this, TEXT("Rover"), {
+				{ { EKeys::Gamepad_RightTriggerAxis }, TEXT("W"), TEXT("Drive"), Rover && Rover->GetSpeed() < 5.0 },
+				{ { EKeys::Gamepad_LeftTriggerAxis }, TEXT("S"), TEXT("Brake and reverse") },
+				{ { EKeys::Gamepad_LeftX }, TEXT("A / D"), TEXT("Steer") },
+				{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), Rover && Rover->GetSpeed() < 30.0 ? TEXT("Step off") : TEXT("") },
+				{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") } }, 2);
+		}
 		TickDrive(Dt, FMath::Clamp(static_cast<float>(Move.X) + Trigger, -1.f, 1.f), static_cast<float>(Move.Y));
 		return;
 	}
@@ -870,6 +880,23 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 	// Su ve akü yalnız sınırlayıcı olunca yazılır.
 	const FString Thin = (Fall && Fall->Hull.Stage() >= EA9Visor::StructuralCrack ? FString::Printf(TEXT("      SUIT %.1f KPA"), Fall->Hull.KPa) : FString()) + (Cooling < 0.30f || Cooling < Oxygen - 0.12f ? FString::Printf(TEXT("      COOLING WATER %.0f%%"), Cooling * 100.f) : FString()) + (SuitCell < 0.20f ? FString::Printf(TEXT("      SUIT BATTERY %.0f%%"), SuitCell * 100.f) : FString()) + (bDriving && Rover ? FString::Printf(TEXT("      ROVER BATTERY %.0f%%"), Rover->GetCharge() * 100.f) : FString());
 	if (Visor && Prompt.IsEmpty() && Visor->Mean() > 0.36f) { Prompt = TEXT("Z: Wipe the visor"); }
+	if (!bDriving && UA9PadGuide::Wants(this))
+	{
+		// Ekrandaki iş neyse rehber de odur.
+		FString Use = Prompt, Rest;
+		int32 At = Prompt.Find(TEXT("E: "), ESearchCase::CaseSensitive);
+		Use = At == 0 || (At > 0 && Prompt[At - 1] == TEXT(' ')) ? Prompt.Mid(At + 3) : FString();
+		if (Use.Split(TEXT("   "), &Use, &Rest)) { Use.TrimStartAndEndInline(); }
+		UA9PadGuide::Offer(this, TEXT("Surface"), {
+			{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), Use, true },
+			{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Walk") },
+			{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
+			{ { EKeys::Gamepad_FaceButton_Top }, TEXT("SPACE"), TEXT("Jump") },
+			{ { EKeys::Gamepad_LeftShoulder }, TEXT("SHIFT"), TEXT("Move faster") },
+			{ { EKeys::Gamepad_FaceButton_Left }, TEXT("F"), Fall && Fall->Hull.CanPatch() ? TEXT("Hold: patch the suit") : TEXT(""), true },
+			{ { EKeys::Gamepad_RightThumbstick }, TEXT("Z"), Visor && Visor->Mean() > 0.2f ? TEXT("Wipe the visor") : TEXT("") },
+			{ { EKeys::Gamepad_DPad_Right }, TEXT("R"), TEXT("Switch the receiver") } }, 2);
+	}
 	Panel->Set(FString::Printf(TEXT("OXYGEN %.0f%%   %d:%02d      %s      LANDER %.0f M"), Oxygen * 100.f, Left / 60, Left % 60, Far ? *Far->StatusText() : *FString::Printf(TEXT("SCIENCE %d"), R.Science()), FVector::Dist2D(GetActorLocation(), CraftGround) * 0.01) + (bDriving && Rover ? FString::Printf(TEXT("      %.0f KM/H"), FMath::Abs(Rover->GetSpeed()) * 0.036) : FString()) + Thin + (ReceiverText.IsEmpty() ? FString() : TEXT("\n") + ReceiverText),
 		Dist > 2.6 ? FString::Printf(TEXT("%s   %.0f m"), *G.Text, Dist) : G.Text, Arrow, Prompt, Clock < NoteUntil ? Note : FString(), Oxygen < 0.25f || (Fall && Fall->Hull.HoleMm > 0.f && !Fall->Hull.bPatched));
 	const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();

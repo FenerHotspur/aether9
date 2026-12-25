@@ -1,6 +1,7 @@
 // A9BaseCargo.cpp: kargo aracının inişi (bilgisayar ya da oyuncu), motor tozu, kalkış ve üs panosu
 
 #include "Mars/A9MarsAscent.h"
+#include "Gamepad/A9PadGuide.h"
 #include "Moonbase/A9BaseSite.h"
 
 #include "Drone/A9DroneFlight.h"
@@ -163,6 +164,13 @@ void AA9BaseSite::TickDescent(float Dt)
 		FlyTilt.Y = FMath::Clamp(Down(EKeys::D) - Down(EKeys::A) + Axis(EKeys::Gamepad_LeftX), -1.f, 1.f);
 		FlyRate = FMath::Clamp(FlyRate + (Down(EKeys::Up) - Down(EKeys::Down) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis)) * 380.0 * Dt, -3000.0, 300.0);
 		if (PC->WasInputKeyJustPressed(EKeys::B) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Right)) { bFlying = false; ShowView(false, FVector::ZeroVector, FVector::ZeroVector); }
+		if (UA9PadGuide::Wants(this))
+		{
+			UA9PadGuide::Offer(this, TEXT("Cargo"), {
+				{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Tilt the cargo ship") },
+				{ { EKeys::Gamepad_RightTriggerAxis, EKeys::Gamepad_LeftTriggerAxis }, TEXT("Up / Down"), TEXT("Slower / faster descent") },
+				{ { EKeys::Gamepad_FaceButton_Right }, TEXT("B"), TEXT("Give it back to the computer") } }, 3);
+		}
 	}
 	for (int32 s = 0; s < Steps; ++s)
 	{
