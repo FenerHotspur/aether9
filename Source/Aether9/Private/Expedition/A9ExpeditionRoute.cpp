@@ -87,7 +87,9 @@ namespace
 				for (int32 J = -1; J <= 1; ++J) { for (int32 I = -1; I <= 1; ++I) { const int32 T = K + J * W + I; if (Open[T] && Far[T] < Far[M]) { M = T; } } }
 				if (M == K) { break; }
 				K = M;
-				if (i % 4 == 3 || Far[K] == 0) { if (!See(Start, Spot(K))) { break; } Out = Spot(K); }
+				// İlk iki adım komşu karedir, hep gösterilir: köşe dönüşünde ok yerinde sayıyordu.
+				if (i < 2) { Out = Spot(K); }
+				else if (i % 4 == 3 || Far[K] == 0) { if (!See(Start, Spot(K))) { break; } Out = Spot(K); }
 			}
 			return true;
 		}
@@ -148,21 +150,21 @@ FString A9Base::RouteGap()
 	R.Aim(FVector2D(Bus.X, Bus.Y), 3.4);
 	while (!R.bFar) { R.Spread(1000000); }
 	FString Bad;
-	for (const FVector2D& From : { FVector2D(121.0, 22.0), FVector2D(-56.0, 0.7), FVector2D(60.0, 100.0), FVector2D(47.0, 116.0) })
+	for (const FVector2D& From : { FVector2D(121.0, 22.0), FVector2D(-56.0, 0.7), FVector2D(47.0, 75.0), FVector2D(47.0, 116.0) })
 	{
 		FVector2D P = From, To;
 		double Left = 0.0, Was = 1.0e9;
 		int32 i = 0;
-		for (; i < 400; ++i)
+		for (; i < 900; ++i)
 		{
 			if (!R.Lead(P, To, Left)) { Bad += FString::Printf(TEXT("%.0f %.0f: yol yok | "), From.X, From.Y); break; }
 			if (Left < 0.5) { break; }
 			if (Left > Was + 0.5) { Bad += FString::Printf(TEXT("%.0f %.0f: %.1f %.1f noktasında uzaklaşıyor | "), From.X, From.Y, P.X, P.Y); break; }
 			Was = Left;
 			const FVector2D D = To - P;
-			P = D.Size() < 1.0 ? To : P + D.GetSafeNormal();
+			P = D.Size() < 0.5 ? To : P + D.GetSafeNormal() * 0.5;
 		}
-		if (i >= 400) { Bad += FString::Printf(TEXT("%.0f %.0f: varamadı, kalan %.0f m | "), From.X, From.Y, Left); }
+		if (i >= 900) { Bad += FString::Printf(TEXT("%.0f %.0f: varamadı, kalan %.0f m | "), From.X, From.Y, Left); }
 	}
 	return Bad;
 }
