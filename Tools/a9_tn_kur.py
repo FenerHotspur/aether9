@@ -95,7 +95,7 @@ def _():
     m=Mat('M_TN_Cim','Materials',two_sided=True);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');uv=m.n('TextureCoordinate');saat=m.n('Time')
     k=m.h('float t=uv.x,h=uv.y;float3 a=lerp(float3(.045,.085,.016),float3(.13,.19,.035),t);a=lerp(a,float3(.30,.27,.10),step(.86,t));return a*(.35+.85*h);',uv=uv)
     m.cik(m.h('return c*.6;',c=k),'MP_BASE_COLOR');m.cik(m.n('Constant',r=.7),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.1),'MP_SPECULAR')
-    m.cik(m.h('float3 nw=float3(0.,0.,1.);'+HAVA+'am=float3(.30,.40,.56)*.62;am=lerp(am,float3(.030,.040,.070),Safak.x);float3 S=normalize(SunDir.xyz);float3 V=normalize(wp-cam);float ge=pow(saturate(dot(V,S)),3.)*.9+.22;float3 g=float3(1.35,1.18,.55)*ge*uv.y*(1.-Safak.x);return (c*am+c*g)*Nit.x;',c=k,wp=wp,cam=cam,uv=uv,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR')
+    m.cik(m.h('float3 nw=float3(0.,0.,1.);'+HAVA+'am=float3(.30,.40,.56)*.62;am=lerp(am,float3(.030,.040,.070),Safak.x);float3 S=normalize(SunDir.xyz);float3 V=normalize(wp-cam);float ge=pow(saturate(dot(V,S)),3.)*.9+.22;float3 g=float3(1.75,1.45,.65)*ge*uv.y*(1.-Safak.x);return (c*am+c*g)*Nit.x;',c=k,wp=wp,cam=cam,uv=uv,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR')
     m.cik(m.h('float a=sin(t*1.7+p.x*.004+p.y*.003)*.6+sin(t*4.1+p.y*.02)*.25;return float3(a*3.2,a*1.6,0.)*uv.y*uv.y;',t=saat,p=wp,uv=uv),'MP_WORLD_POSITION_OFFSET');m.bit()
 @adim('Saha')
 def _():
@@ -103,7 +103,7 @@ def _():
     m=Mat('M_TN_Cayir','Materials',blend_mode=unreal.BlendMode.BLEND_MASKED);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
     k=m.h(GUR+'float a=q.b(lp*.0031),b=q.b(lp*.019),d=q.n(lp*.31),e=q.n(lp*.09);float3 c=lerp(float3(.040,.078,.014),float3(.115,.155,.035),smoothstep(.32,.70,a*.55+b*.45));c=lerp(c,float3(.17,.15,.075),smoothstep(.60,.74,b)*.55);return c*(.50+.75*d)*(.8+.4*e);',lp=lp)
     m.cik(m.h(HAVA.replace('nw.z','1.')+'return c*T;',c=k,wp=wp,cam=cam),'MP_BASE_COLOR');m.cik(m.n('Constant',r=1.),'MP_ROUGHNESS');m.cik(m.n('Constant',r=0.),'MP_SPECULAR')
-    m.cik(m.h(HAVA.replace('nw.z','1.')+'am=lerp(am,float3(.030,.040,.070),Safak.x);return (c*am*T+pus*(1.-T)*.92)*Nit.x;',c=k,wp=wp,cam=cam,mp=('Nit','Safak')),'MP_EMISSIVE_COLOR')
+    m.cik(m.h(HAVA.replace('nw.z','1.')+'am=lerp(am,float3(.030,.040,.070),Safak.x);float3 S=normalize(SunDir.xyz);float g=.42+.55*pow(saturate(dot(normalize(wp-cam),S)*.5+.5),3.);return (c*(am+float3(1.40,1.15,.62)*g*(1.-Safak.x))*T+pus*(1.-T)*.92)*Nit.x;',c=k,wp=wp,cam=cam,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR')
     m.cik(m.h(GUR+'float r=length(lp.xy-float2(1500.,0.))*.01+14.*(q.b(lp*.0012)-.5);return step(frac(52.98*frac(dot(Parameters.SvPosition.xy,float2(.0671,.00584)))),1.-smoothstep(38.,66.,r));',M1,lp=lp),'MP_OPACITY_MASK');m.bit()
     z=eal.load_asset(G+'Materials/M_ED_Zemin');mel.connect_material_property(mel.create_material_expression(z,unreal.MaterialExpressionConstant,-300,900),'',unreal.MaterialProperty.MP_SPECULAR);mel.recompile_material(z);eal.save_loaded_asset(z)
 @adim('Model')

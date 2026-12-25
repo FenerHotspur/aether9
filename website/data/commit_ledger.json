@@ -6005,6 +6005,153 @@
       "summary": "A small hood lamp over the alarm sign; compile fix.",
       "update": null,
       "reviewed": true
+    },
+    "c372c4e": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "0927608": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "f96fa9f": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "6f579ba": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "3df25ff": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "AUDIO",
+      "areas": [
+        "AUDIO",
+        "GRAPHICS"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "8cab6ca": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "77c78d1": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "d2c6555": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "6a21041": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "35bc42e": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
+    },
+    "1e6f700": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "COCKPIT",
+      "areas": [
+        "COCKPIT"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "No test is stated in the commit.",
+      "summary": "",
+      "update": null,
+      "reviewed": false
     }
   }
 }

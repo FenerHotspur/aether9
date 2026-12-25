@@ -88,7 +88,7 @@ for i in range(8):
     x0,x1=.35+(XB-.35)*i/8,.35+(XB-.35)*(i+1)/8;set_([(x1,YB,ZT),(x0,YB,ZT),(x0,YA,ZT),(x1,YA,ZT)]);set_([(x1,YA,ZT),(x0,YA,ZT),(x0,YA+17,0),(x1,YA+17,0)]);set_([(x1,YB-17,0),(x0,YB-17,0),(x0,YB,ZT),(x1,YB,ZT)])
 set_([(.35,YA,0),(.35,YA+17,0),(.35,YA,ZT)]);set_([(.35,YB,0),(.35,YB,ZT),(.35,YB-17,0)]);set_([(XB,YA,ZT),(XB,YA,0),(XB,YB,0),(XB,YB,ZT)])
 # dışarıda yol: tünel yolunun devamı, sonra saha yoluna karışır
-duvar(0,26,2,lambda x,t:(x,YS-1.+(3.9+2.6)*t,.0),lambda x,t:((x+L)/7.06,1-t),'TN_YolDis',1)
+duvar(0,31,2,lambda x,t:(x,YS-1.+(3.9+2.6)*t,.0),lambda x,t:((x+L)/7.06,1-t),'TN_YolDis',1)
 bpy.ops.wm.read_factory_settings(use_empty=True);ml=sorted(set(M));me=bpy.data.meshes.new('SM_TN_Tunel');me.from_pydata([tuple(100*c for c in v) for v in V],[],F)
 MT={}
 for n in ml:
