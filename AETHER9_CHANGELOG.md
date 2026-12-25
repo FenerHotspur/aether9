@@ -1,6 +1,16 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
+## 2026-12-25 - Demo_v35
+### Added
+- Recorded voices for the crew: four voices, 456 lines each, made offline.
+- Launch pad: crouching, and once in a career an asteroid that breaks up above the pad.
+- Station dome: a window seat with the live Earth, aurora and city lights.
+- Moon house: a suit locker with doors and one spare helmet.
+- Workshop: four fuses, a leak to find by sound and paper. The crew of the Mars ship catches thrown things.
+- A cave under the Moon, falls and suit leaks, a comet, dynamic events, Cape Halcyon by day and night.
+- Mars: blue sunset, morning frost. One subtitle system in three languages (off by default).
+
 ## 2026-12-24 - Demo_v27
 ### Added
 - Mission computer in Easy Drive: eight timing games instead of formulas. One value runs by itself, the player presses one button at the right moment. The same orbit and rocket calculations as in the other levels judge the result. No failure is final.

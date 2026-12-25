@@ -1,7 +1,15 @@
 AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development)
 ==============================================================================
 
-YENI: DEMO v27 (24 ARALIK 2026)
+YENI: DEMO v35 (25 ARALIK 2026)
+  Rampa          Yururken C ya da B: comel. Altinci kalkis sabahi gokyuzune bak; telsiz ne derse onu yap.
+  Istasyon       Kubbede E: cama yaslan. Q / R (LB / RB): yandaki cam.
+  Ay'daki ev     E: giysi dolabini ac. Kaskin cami catladiysa yedek kaski dolaptan al; yenisi bir gunde gelir.
+  Atolye         E: sigorta cek / tak. Duvarda tislama duyarsan kagidi delige yaklastir, sonra macunla kapat.
+  Mars gemisi    Sol tik / RT: tut ve firlat. Murettebat yakalar, kacar ya da kizar.
+  Dinleme        Kaski duvara daya: pompa ve kacak metalden duyulur.
+
+DEMO v27 (24 ARALIK 2026)
   Gorev merkezi  Kolay Surus'te formul ve sayi yok. Isaret dolu bolgeye gelince A'ya bas (klavyede Enter). Sol cubuk ya da D-pad ile secilir.
   Radyo          Kendi istasyonlarin: Belgeler\Aether9\Radyo\istasyonlar.txt   her satir:  Ad | adres | aciklama
                  Kendi muziklerin: Belgeler\Aether9\Radyo\Muzik klasorune mp3, m4a, wma, flac, wav koy; radyoda MUZIKLERIM olur.
