@@ -305,7 +305,7 @@ void AA9SoyuzCabin::Work(float Dt)
 		if (Turns <= 0.0 && !bFullyOpened) { bFullyOpened = true; Sound(Thump, 0.35f, 1.3f); }
 		Lamp(LHatch, Turns >= HatchSealed ? 0.f : 1.f);
 		Tell(Turns >= HatchSealed ? TEXT("The lamp is out. The hatch is closed") : !bFullyOpened ? (Turns >= HatchStop ? TEXT("The wheel stops, but the lamp still burns. Open the hatch all the way") : TEXT("The lamp says the hatch is open. Close it with the wheel")) : TEXT("Now close it again: six and a half turns, with full force"));
-		if (Turns >= HatchSealed && (Orbital -= 0.0001) > 0.0 && StageTime > 2.f) { StageTime += Dt * 3.f; if (LampOn[LHatch] == 0.f && Turning <= 0.f) { Go(EA9SoyuzStage::SealCheck); } }
+		if (Turns >= HatchSealed && Turning <= 0.f) { Go(EA9SoyuzStage::SealCheck); }
 		break;
 	}
 	case EA9SoyuzStage::SealCheck:
@@ -486,7 +486,6 @@ int32 UA9HistoricPage::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 	P.Alpha = 1.f;
 	P.Box(0.0, 0.0, W, H, FLinearColor(0.006f, 0.006f, 0.007f, S->Stage == EA9SoyuzStage::Memorial ? FMath::Min(1.f, S->StageTime * 0.6f) : 0.94f));
 	P.Alpha = In;
-	const FString Key = TEXT("E");
 	double Y = H * 0.10;
 	if (S->Stage != EA9SoyuzStage::Memorial)
 	{
