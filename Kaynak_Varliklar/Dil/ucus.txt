@@ -301,6 +301,9 @@ DRIVE TO THE PAD|kør til rampen|rampaya sür
 E: DRIVE THE VAN|E: kør varevognen|E: minibüsü sür
 E: DRIVE THE FUEL TRUCK|E: kør tankbilen|E: tankeri sür
 FUEL TRUCK: STAY ON THE BASE|tankbilen: bliv på basen|tanker: üste kal
+E: CLIMB INTO THE CRANE|E: klatr op i kranen|E: vince çık
+E: HOOK ON     F: CLIMB DOWN|E: hægt på     F: klatr ned|E: kancayı tak     F: in
+E: UNHOOK ON THE GROUND     F: CLIMB DOWN|E: hægt af på jorden     F: klatr ned|E: yerde kancayı çıkar     F: in
 WALK TO THE LIFT|gå til elevatoren|asansöre yürü
 GOING UP|på vej op|yukarı çıkılıyor
 WALK TO THE HATCH|gå til lugen|kapağa yürü

@@ -4938,6 +4938,9 @@ DRIVE TO THE PAD	rampaya sür
 E: DRIVE THE VAN	E: minibüsü sür
 E: DRIVE THE FUEL TRUCK	E: tankeri sür
 FUEL TRUCK: STAY ON THE BASE	tanker: üste kal
+E: CLIMB INTO THE CRANE	E: vince çık
+E: HOOK ON     F: CLIMB DOWN	E: kancayı tak     F: in
+E: UNHOOK ON THE GROUND     F: CLIMB DOWN	E: yerde kancayı çıkar     F: in
 WALK TO THE LIFT	asansöre yürü
 GOING UP	yukarı çıkılıyor
 WALK TO THE HATCH	kapağa yürü
