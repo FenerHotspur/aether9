@@ -3,6 +3,7 @@
 #include "Living/A9LivingMoon.h"
 
 #include "Camera/CameraActor.h"
+#include "Containers/Ticker.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/HullCameraDirectorComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -85,6 +86,15 @@ void A9MoonMaps::Hold(bool bFull, bool bWait)
 		T->bForceMiplevelsToBeResident = bFull;
 		if (bFull && bWait) { T->SetForceMipLevelsToBeResident(30.f); T->WaitForStreaming(); }
 		++Done;
+	}
+	if (!bFull && Done)
+	{
+		// Havuzda yer varken motor eski dokuları önbellekte bırakır; varışta beş saniye boyunca bırakması istenir, sonra eski düzenine döner.
+		if (IConsoleVariable* Drop = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Streaming.DropMips")))
+		{
+			Drop->Set(1, ECVF_SetByCode);
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([](float) { if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Streaming.DropMips"))) { V->Set(0, ECVF_SetByCode); } return false; }), 5.f);
+		}
 	}
 	UE_LOG(LogA9Moon, Display, TEXT("[A9] Ay dokuları %s: %d"), bFull ? TEXT("tam tutuluyor") : TEXT("bırakıldı"), Done);
 }
