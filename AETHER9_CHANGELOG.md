@@ -1,6 +1,13 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
+## 2026-12-25 - Demo_v39
+### Added
+- Cooling garment (from the owner's picture) in the first house on the Moon. Falls and long rides pinch its tubes: less water is used, the body gets hot, the breath in the helmet gets loud and fast. Slow down outside; straighten the tube at home.
+- CASCADE-09: the watch panel shows the storm dose where the player floats and behind the tanks. The dose goes into the health record.
+### Fixed
+- Launch pad: the alarm sign has its own small lamp. It was too dark to read in the package.
+
 ## 2026-12-25 - Demo_v38
 ### Added
 - A9-NEO-442: the last pictures of the craft, one a second, before each blow. They show whether the ground is loose or hard.

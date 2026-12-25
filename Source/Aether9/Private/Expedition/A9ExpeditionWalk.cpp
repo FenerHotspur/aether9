@@ -101,7 +101,7 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 		L->SetupAttachment(Site.Get());
 		L->SetRelativeLocation(Out(AlarmPost + FVector(0.0, 0.30, 1.60)) * 100.0);
 		L->SetIntensityUnits(ELightUnits::Candelas);
-		L->SetIntensity(700.f);
+		L->SetIntensity(2600.f);
 		L->SetLightColor(FLinearColor(1.f, 0.78f, 0.50f));
 		L->SetAttenuationRadius(130.f);
 		L->SetSourceRadius(4.f);
