@@ -833,7 +833,8 @@ void AA9ExpeditionController::TickSky(float Dt)
 
 	const double CamAlt = FMath::Max(Sim.EarthAltitude() + (bCinematic && Phase <= EA9ExPhase::Ascent ? (Cam.Z - Stage.Z) * 0.01 + DeckM : (Phase <= EA9ExPhase::Countdown ? 120.0 : 0.0)), 1.5);
 	SetParam(TEXT("AltKm"), static_cast<float>(CamAlt * 0.001));
-	const double TrackKm = FMath::Fmod((OnRocket(Phase) ? RangeM : RangeM + Sim.Time * 7400.0) * 0.001 + CVarVistaKm.GetValueOnGameThread(), 40030.0);   // büyük çemberin tamamı
+	const double TestKm = CVarVistaKm.GetValueOnGameThread();        // eksi değer: yer sabit
+	const double TrackKm = TestKm < 0.0 ? -TestKm : FMath::Fmod((OnRocket(Phase) ? RangeM : RangeM + Sim.Time * 7400.0) * 0.001 + TestKm, 40030.0);   // büyük çemberin tamamı
 	SetParam(TEXT("RangeKm"), static_cast<float>(TrackKm));
 	TickVista(TrackKm, CamAlt * 0.001);
 	SetParam(TEXT("Kara"), OnRocket(Phase) ? 1.f : 0.f);   // kalkış ve Dünya yörüngesi: gerçek kıyılar
