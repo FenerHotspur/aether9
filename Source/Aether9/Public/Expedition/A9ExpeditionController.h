@@ -281,6 +281,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Hall[5];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Van;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Yard;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Street;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Grass;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> BirdLoop;
 	float HallDoor = 0.f, Adapt = 1.f;
