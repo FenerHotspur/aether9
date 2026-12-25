@@ -17,14 +17,15 @@ float toz=k*(.16+.84*bul)*.75+smoothstep(.95-o*.95,1.02-o*.62,tane)*saturate(o*3
 float ciz=saturate(cz*(.10+1.1*Cizik));
 float3 c=float3(.58,.565,.54)*toz*Isik*.62+float3(.9,.92,.95)*ciz*Isik*.45;float a=saturate(toz*.50);
 // eldiven: gözün 11 cm önünde, odak dışı ve büyük; avuç, dört parmak, başparmak, aşağıdan çapraz gelen kol
-float2 g=(u-Eldiven.xy)*float2(16./9.,1.);g.x*=Yon;g/=1.75;g.x+=max(g.y-.05,0.)*.62;float ka=length(g/float2(.135,.17));float el=1.-smoothstep(.62,1.20,ka);float ucu=0.;
+float el=0.;float3 ec=0.;
+[branch]if(Eldiven.z>.001){float2 g=(u-Eldiven.xy)*float2(16./9.,1.);g.x*=Yon;g/=1.75;g.x+=max(g.y-.05,0.)*.62;float ka=length(g/float2(.135,.17));el=1.-smoothstep(.62,1.20,ka);float ucu=0.;
 for(int i=0;i<4;i++){float2 f=g-float2(-.078+.052*i+.010*(i-1.5)*(-g.y*4.),-.185+.020*abs(i-1.5));float q=1.-smoothstep(.45,1.30,length(f/float2(.036,.120)));el=max(el,q);ucu=max(ucu,q*smoothstep(-.16,-.27,g.y));}
 float2 b=g-float2(-.150,.030);b=float2(b.x*.77-b.y*.64,b.x*.64+b.y*.77);el=max(el,1.-smoothstep(.45,1.25,length(b/float2(.095,.042))));
 el=max(el,(1.-smoothstep(.085,.150,abs(g.x)))*smoothstep(.08,.18,g.y));el*=Eldiven.z;
 float yan=saturate(.62-g.y*.9+g.x*2.2);float kat=.88+.12*sin(g.y*62.+sin(g.x*21.)*1.4);
-float3 ec=lerp(float3(.60,.585,.555)*kat,float3(.20,.21,.22),ucu)*(.22+.78*yan)*(min(Isik,1.6)*.42+.012);ec=lerp(ec,ec*.55,smoothstep(.10,.16,g.y)*(1.-smoothstep(.16,.20,g.y)));
+ec=lerp(float3(.60,.585,.555)*kat,float3(.20,.21,.22),ucu)*(.22+.78*yan)*(min(Isik,1.6)*.42+.012);ec=lerp(ec,ec*.55,smoothstep(.10,.16,g.y)*(1.-smoothstep(.16,.20,g.y)));}
 // çatlak: ışınsal kollar ve yarım halkalar; ışığa göre parlar. Orta görüş açık kalır, yama bir şerittir.
-if(Catlak.z>.001){float2 q=(uv-Catlak.xy)*float2(16./9.,1.);float r=length(q),an=atan2(q.y,q.x);float cr=0.;
+[branch]if(Catlak.z>.001){float2 q=(uv-Catlak.xy)*float2(16./9.,1.);float r=length(q),an=atan2(q.y,q.x);float cr=0.;
 for(int i=0;i<9;i++){float s=frac(sin(i*12.9898+4.1)*43758.5);float s2=frac(sin(i*78.233+1.7)*24634.6);float a0=(i+.75*s)*.698;float L=Catlak.z*(.10+.42*s2);float w=.030*sin(r*(13.+11.*s)+s*20.)+.007*sin(r*83.+s2*9.);float d=abs(sin(clamp(an-a0-w,-1.57,1.57)*1.))*r;float da=cos(an-a0-w);cr=max(cr,(da>0.?1.:0.)*(1.-smoothstep(.0006,.0026*(1.-r/max(L,.001))+.0008,d))*(1.-smoothstep(L*.75,L,r)));}
 for(int j=1;j<4;j++){float R=Catlak.z*(.035+.055*j)*(1.+.10*sin(an*5.+j*2.)+.05*sin(an*11.+j));float g0=step(.15,sin(an*2.+j*1.9)+.3*sin(an*5.));cr=max(cr,g0*(1.-smoothstep(.0005,.0018,abs(r-R)))*.8);}
 float hale=exp(-r*r*900.)*Catlak.z;float ya=0.;if(Yama>0.){float2 b2=float2(q.x*.94+q.y*.34,q.y*.94-q.x*.34);ya=(1.-smoothstep(.115,.122,abs(b2.x)))*(1.-smoothstep(.034,.038,abs(b2.y)))*Yama;}
