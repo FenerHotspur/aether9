@@ -5,6 +5,7 @@ Latest entries. Older ones are in `CHANGELOG.md`.
 ### Added
 - Cooling garment (from the owner's picture) in the first house on the Moon. Falls and long rides pinch its tubes: less water is used, the body gets hot, the breath in the helmet gets loud and fast. Slow down outside; straighten the tube at home.
 - CASCADE-09: the watch panel shows the storm dose where the player floats and behind the tanks. The dose goes into the health record.
+- Two films from the owner's videos, with narrator and music: Touchdown (after the first safe landing on Mars) and Home (after splashdown). In the film Touchdown the engines no longer light again after the landing.
 ### Fixed
 - Launch pad: the alarm sign has its own small lamp. It was too dark to read in the package.
 
