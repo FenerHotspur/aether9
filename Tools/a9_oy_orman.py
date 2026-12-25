@@ -96,6 +96,7 @@ for v_ in range(6):
     if v_ in(1,2,4,5): dik('Mese',r.uniform(6,18),r.uniform(9.0,10.5),0,r.uniform(1.05,1.3),r.uniform(-.4,.4)+math.pi/2*0,2)    # dalları yolun üstüne uzanır
     for x in np.arange(1,24,3.1): dik(r.choice(['Mese','Uzum','Cam2','Palm1'],p=[.5,.2,.2,.1]),x+r.uniform(-1,1),r.uniform(17,23),0,r.uniform(1.0,1.6) if True else 1,r.uniform(-.25,.25),1)
     for x in np.arange(2,24,5.): dik(r.choice(['Cam1','Cam','Mese']),x,r.uniform(24,30),0,r.uniform(1.0,1.3),r.uniform(-.2,.2),1)
+    for k,x in enumerate(np.arange(1.2,24,2.4)): dik(['Uzum','Cali1','Cali2','Cali4'][k%4],x+r.uniform(-.3,.3),r.uniform(31,34),0,r.uniform(3.0,3.8),r.uniform(-.15,.15),1)   # arka çalı duvarı: gövdelerin altından ufuk görünmesin
     yaz_('SM_OY_Kume%d'%v_,U1);U1.clear()
 open('/home/claude/aether9/Source/Aether9/Private/Expedition/A9TrailTrees.inl','w',encoding='utf-8').write('// Tools/a9_oy_orman.py yazar: her orman kümesinde yola yakın çam gövdeleri (parça ekseni, m).\nconst TArray<FVector2D> TrailTrees[6] = {\n'+''.join('\t{ '+', '.join('{ %.2f, %.2f }'%t for t in g)+' },\n' for g in GOV)+'};\n');GOV.append([])
 # --- direk (10,5 m), teller 48 m aralıkla sarkar; kazıklı dikenli tel çit 24 m
