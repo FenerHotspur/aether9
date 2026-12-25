@@ -433,6 +433,11 @@ void AA9ExpeditionController::BuildSite()
 		{ TEXT("Palm1"), 27.5, 14.5, 0.95f }, { TEXT("Palm2"), 31.0, 18.5, 1.0f }, { TEXT("Palm3"), 22.0, 13.5, 0.9f }, { TEXT("Cam2"), 47.0, -31.0, 1.0f }, { TEXT("Cam1"), 56.0, -38.0, 1.0f }, { TEXT("Cam4"), 29.5, -14.0, 1.0f }, { TEXT("Palm4"), 8.0, -8.5, 0.9f },
 		{ TEXT("Sabal1"), 10.5, 9.5, 0.9f }, { TEXT("Sabal2"), 6.5, 7.6, 0.9f }, { TEXT("Sabal3"), 13.5, -7.2, 1.0f }, { TEXT("Sabal2"), 23.6, -9.0, 1.0f }, { TEXT("Sabal1"), 27.0, 10.8, 1.0f }, { TEXT("Yulaf1"), 5.0, -6.4, 0.9f }, { TEXT("Yulaf2"), 17.5, -6.0, 0.9f }, { TEXT("Yulaf1"), 23.8, 5.9, 0.8f }, { TEXT("Yulaf3"), 11.0, -5.4, 0.9f }, { TEXT("Yulaf3"), 9.0, 6.2, 0.9f }, { TEXT("Yulaf4"), 20.5, -5.2, 1.0f }, { TEXT("Yulaf4"), 7.0, -5.0, 1.0f }, { TEXT("Yulaf2"), 26.8, -6.6, 1.0f } };
 	const FVector2D MouthAt(57.0, 325.0);
+	{
+		// A-9 montaj hangarı: çevre yolunun dışında, büyük kapısı tünele ve rampaya bakar.
+		const FVector2D At = MouthAt + FVector2D(520.0, -300.0).GetRotated(260.0), Face = MouthAt - At;
+		AddMesh(FString(EdMesh) + TEXT("SM_DV_Hangar"), Site, FTransform(FRotator(0.0, FMath::RadiansToDegrees(FMath::Atan2(Face.Y, Face.X)), 0.0), FVector(At, 0.0) * 100.0), false);
+	}
 	for (const FPlant& Plant : Plants)
 	{
 		UStaticMesh* PlantMesh = LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + TEXT("SM_DV_") + Plant.Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
