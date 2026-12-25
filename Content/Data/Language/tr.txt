@@ -4939,6 +4939,9 @@ E: DRIVE THE VAN	E: minibüsü sür
 E: DRIVE THE FUEL TRUCK	E: tankeri sür
 FUEL TRUCK: STAY ON THE BASE	tanker: üste kal
 E: CLIMB INTO THE CRANE	E: vince çık
+E: DOWN TO SILO-4	E: SILO-4'e in
+E: UP TO HANGAR B	E: HANGAR B'ye çık
+E: CALL THE LIFT	E: asansörü çağır
 Click: Pick up	Tıkla: Al
 Click: Let go	Tıkla: Bırak
 F: TORCH ON OR OFF     CLICK: LET GO	F: feneri aç ya da kapat     TIKLA: bırak

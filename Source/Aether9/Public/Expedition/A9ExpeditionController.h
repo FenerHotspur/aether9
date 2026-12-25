@@ -50,6 +50,8 @@ namespace A9Base
 	bool ByLake(double X, double Y);
 	constexpr double SiloFloor = -30.0;       // SILO-4'ün zemini, m
 	FVector VanSpot();                         // sürülen aracın tünel eksenindeki yeri, m
+	/** Yük asansörünün kabini mi? Katın kapı düzleminde sıfır, +X dışarı (m). */
+	FVector HoistLocal(int32 End, const FVector& P);
 	bool InSilo(double X, double Y);
 	double SiloUp(double X, double Y);
 	bool SiloFree(double X, double Y, double Grow);
@@ -400,6 +402,22 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> TrailSigns;
 	UPROPERTY(Transient) TArray<TObjectPtr<UAudioComponent>> TrailLoop;
 	UPROPERTY(Transient) TObjectPtr<class USoundAttenuation> TrailFar;
+	// ---- yük asansörü, Hangar B <-> SILO-4 (A9ExpeditionHoist.cpp)
+	void BuildHoistEnd(int32 End);            // 0 hangar, 1 silo: kat kapısı
+	void ClearHoist();
+	void TickHoist(float Dt);
+	bool PressHoist();                        // E: içerideyken gönderir, dışarıdayken çağırır
+	bool HoistBlocks(const FVector& To) const;
+	const TCHAR* HoistHint() const;
+	FString HoistText() const;
+	int32 HoistEnd = 0, HoistGo = 0;          // kabinin katı; 0 durur, 1 kapı kapanır, 2 yolda, 3 kapı açılır
+	float HoistFor = 0.f, HoistOpen = 1.f;
+	bool bHoistRider = false;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> HoistLeaf[4];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> HoistCar;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HoistParts;      // hangar ucu ve kabin
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> HoistShaft;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> HoistNeedle;
 	// ---- SILO-4 (A9ExpeditionSilo.cpp)
 	void BuildSilo();
 	void ClearSilo();

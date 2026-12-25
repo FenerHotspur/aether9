@@ -519,6 +519,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	ClearCrane();
 	ClearBike();
 	ClearLake();
+	ClearHoist();
 	ClearSilo();
 	ClearTrail();
 	ClearStaff();
@@ -560,6 +561,7 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	TickLake(Dt);
 	TickLakeFriend(Dt);
 	TickSilo(Dt);
+	TickHoist(Dt);
 	TickTrail(Dt);
 	TickStaff(Dt);
 	// Kuşlar yalnız gündüz öter; kapalı kapının ardında duyulmaz, tünelde uzaktan gelir.
@@ -699,6 +701,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	}
 	else if (Command == TEXT("kadro")) { if (A > 0.f) { StaffBell = A; } return StaffText(); }
 	else if (Command == TEXT("orman")) { if (A > 0.f) { PutOnTrail(A, B); } return TrailText(); }
+	else if (Command == TEXT("asansor")) { if (A > 0.f) { PressHoist(); } return HoistText(); }
 	else if (Command == TEXT("alet")) { return SiloToolsTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("salter")) { const bool bNear = NearSiloSwitch(); PullSiloSwitch(); return FString::Printf(TEXT("SALTER yakin %d guc %.2f"), bNear ? 1 : 0, SiloPower); }
 	else if (Command == TEXT("gol"))
@@ -858,6 +861,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && RideDoor(ToTunnel(WalkAt)) >= 0) { EnterVan(RideDoor(ToTunnel(WalkAt))); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && AtBike(ToTunnel(WalkAt))) { EnterBike(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && NearSiloSwitch()) { PullSiloSwitch(); }
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && PressHoist()) { return; }
 	if (LiftSide < -1 && Silo.Num()) { HandSiloTools(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && NearSeat()) { SitDown(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && AtCrane(ToTunnel(WalkAt))) { EnterCrane(); return; }
@@ -870,7 +874,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	WalkSpeed = FMath::Lerp(WalkSpeed, Out(Want), 1.0 - FMath::Exp(-Dt * 5.0));
 	const FVector Was = WalkAt;
 	const bool bMoving = LiftSide == 0;
-	auto Try = [&](const FVector& N) { const double Gate = LiftSide < -1 ? ToTunnel(N).X : 0.0; const bool bShut = (HallDoor < 0.6f && Gate > -34.85 && Gate < -33.35) || (RoomDoor < 0.6f && Gate > -52.75 && Gate < -51.25); if (bMoving ? InCage(N) : Allowed(N, LiftSide) && !(LiftSide < -1 && HitsCrane(ToTunnel(N), 0.3)) && !bShut) { WalkAt = N; return true; } return false; };
+	auto Try = [&](const FVector& N) { const double Gate = LiftSide < -1 ? ToTunnel(N).X : 0.0; const bool bShut = (HallDoor < 0.6f && Gate > -34.85 && Gate < -33.35) || (RoomDoor < 0.6f && Gate > -52.75 && Gate < -51.25) || (LiftSide < -1 && HoistBlocks(ToTunnel(N))); if (bMoving ? InCage(N) : Allowed(N, LiftSide) && !(LiftSide < -1 && HitsCrane(ToTunnel(N), 0.3)) && !bShut) { WalkAt = N; return true; } return false; };
 	const FVector Go = WalkSpeed * Dt;
 	if (!Try(WalkAt + Go) && !Try(WalkAt + FVector(Go.X, 0, 0)) && !Try(WalkAt + FVector(0, Go.Y, 0))) { WalkSpeed = FVector::ZeroVector; }
 

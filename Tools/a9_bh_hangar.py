@@ -176,7 +176,7 @@ for x0,ac_,ters in((-HL-.12,[],True),(HL+.12,[(-KY_,KY_,KZ)],False)):
 MT[0]='BH_EsyaD'
 q([(HL+.20,-3.6,KZ+.7),(HL+.20,3.6,KZ+.7),(HL+.20,3.6,KZ+2.43),(HL+.20,-3.6,KZ+2.43)],[bol('t_isim',*u,1) for u in((0,1),(1,1),(1,0),(0,0))]);[kir((HL+.16,s*(KY_+.02),0),(HL+.16,s*(KY_+.02),KZ),.34,.24,'serit') for s in(1,-1)];kir((HL+.2,-KY_-.1,KZ+.12),(HL+.2,KY_+.1,KZ+.12),.4,.28,'koyu')
 for s in(1,-1): tor((HL+.3,s*5.2,KZ+1.2),(1,0,-.9),[(0,.05),(.5,.06),(.6,.20),(.66,.22)],'yesil',16);kir((HL,s*(HW+.55),HE-.05),(-HL,s*(HW+.55),HE-.05),.16,.16,'celik');[boru([(x,s*(HW+.24),-.3),(x,s*(HW+.24),HE-.1)],.06,'celik',8) for x in(-HL+.4,0,HL-.4)]
-MT[0]='BH_SacD';a,b,h=LF;xa,xb,ya,yb,zt=-HL-3.5,-HL-.1,a-.35,b+.35,h+.35                      # asansör kulübesi, arka duvarın dışında
+MT[0]='BH_SacD';a,b,h=LF;xa,xb,ya,yb,zt=-HL-3.5,-HL-.1,a-.35,b+.35,h+1.35                      # asansör kulübesi, arka duvarın dışında
 for P in([(xa,ya,-.6),(xb,ya,-.6),(xb,ya,zt),(xa,ya,zt)],[(xb,yb,-.6),(xa,yb,-.6),(xa,yb,zt),(xb,yb,zt)],[(xa,yb,-.6),(xa,ya,-.6),(xa,ya,zt),(xa,yb,zt)],[(xa,ya,zt),(xb,ya,zt),(xb,yb,zt),(xa,yb,zt)]): q(P,T4(*[((p[0]+p[1]),p[2] if P[0][2]<0 else p[0]) for p in P]))
 MT[0]='BH_ZeminD'
 for x in np.arange(HL,HL+6,2.): [q([(x,y,-.004-.02*(x-HL)),(x+2,y,-.004-.02*(x+2-HL)),(x+2,y+2,-.004-.02*(x+2-HL)),(x,y+2,-.004-.02*(x-HL))],T8((x,y),(x+2,y),(x+2,y+2),(x,y+2))) for y in np.arange(-10,10,2.)]
