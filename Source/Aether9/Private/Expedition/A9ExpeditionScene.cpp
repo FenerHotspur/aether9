@@ -458,6 +458,7 @@ void AA9ExpeditionController::BuildSite()
 		TrackHead[1] = AddMesh(FString(EdMesh) + TEXT("SM_DV_OptikBas"), TrackNeck[1], FTransform(FVector(0.0, 0.0, 115.0)), false);
 		Place(TEXT("Paletli"), 186.0, 33.0, 0.0, 12.8);
 		Place(TEXT("Vagon"), 33.2, 12.45, 0.0, 90.0);   // otopark: burnu yola dönük
+		Place(TEXT("Kontrol"), 115.0, 118.0, 0.0, 42.0);   // görev kontrol binası
 		Place(TEXT("Romork"), 64.0, 20.0, 0.0, 66.0);   // helyum ve azot tüpleri, oksijen küresinin yanında
 		UStaticMeshComponent* Pad = Place(TEXT("Pist"), 66.0, 60.0, 0.0, 43.0);   // helikopter pisti, uçuş kulesi, sundurma
 		WindSock = AddMesh(FString(EdMesh) + TEXT("SM_DV_Tulum"), Pad, FTransform(FVector(-1300.0, -1100.0, 630.0)), false);
@@ -492,7 +493,7 @@ void AA9ExpeditionController::BuildSite()
 			if (FMath::Abs(D - 300.0) < 9.0 || (P.X < 0.0 && FMath::Abs(P.Y) < (Plant.bTree ? 45.0 : 26.0))) { continue; }
 			const FVector2D Q = (P - MouthAt).GetRotated(-260.0);      // çıkış tünelinin yeri
 			if (Q.X > -62.0 && Q.X < 110.0 && FMath::Abs(Q.Y) < (Plant.bTree ? 50.0 : 26.0)) { continue; }
-			if (FVector2D::Distance(Q, FVector2D(72.0, -72.0)) < 36.0) { continue; }                                    // helikopter pisti
+			if (FVector2D::Distance(Q, FVector2D(72.0, -72.0)) < 36.0 || FVector2D::Distance(Q, FVector2D(110.0, -112.0)) < 32.0) { continue; }                                    // helikopter pisti
 			T.Add(FTransform(FRotator(0, Yaw, 0), FVector(P.X, P.Y, 0.0) * 100.0, FVector(Size)));
 		}
 		for (const FSpot& Spot : Spots)
