@@ -193,7 +193,7 @@ if(!hit){
    // Kasırga (sahibin A9-E-HUR-001 resmi): yalnız hava bozukken, Atlantik'in ortasında. Kuzey yarıkürede saat yönünün tersine döner; göz açık, duvarı güneşe göre gölgeli.
    if(DunyaHava.x>.001){float2 kp=float2(ax-3400.-Clock.x*.004,cr-140.);kp.x-=round(kp.x/40030.)*40030.;float kr=length(kp);if(kr<760.){float ka=atan2(-kp.y,kp.x)+Clock.x*.0006*saturate(60./(kr+40.)),kl=log(max(kr,8.)/20.);
     float2 ks=float2(cos(ka+kl*1.9),sin(ka+kl*1.9));float kb=f.vn(float3(ks*3.2,kl*2.2))*.55+f.vn(float3(ks*8.5+3.,kl*6.))*.30+f.vn(float3(kp/26.,9.))*.15;
-    float ko=smoothstep(700.,210.,kr);float kv=saturate(smoothstep(.62-.72*ko,.92-.62*ko,kb))*smoothstep(18.,34.,kr+7.*(f.vn(float3(kp/9.,2.))-.5));
+    float ko=smoothstep(700.,210.,kr);float kv=saturate(smoothstep(.62-.72*ko,.92-.62*ko,kb))*smoothstep(18.,34.,kr+7.*(f.vn(float3(kp/9.,2.))-.5))*smoothstep(755.,520.,kr);
     float2 kn=kp/max(kr,1.);float kd=dot(kn,float2(dot(sun,normalize(float3(n.z,0.,-n.x))),sun.y));float duvar=smoothstep(62.,34.,kr)*smoothstep(12.,28.,kr);
     float3 kc=float3(.80,.83,.87)*(.74+.30*kb+.10*ko)*(1.-duvar*(.30+.45*kd));v=lerp(v,lerp(v*.55+float3(.012,.030,.045),kc,kv),smoothstep(.10,.55,DunyaHava.x)*max(kv,smoothstep(70.,20.,kr)));}}
    float t=min(v.r,min(v.g,v.b));float ns=dot(n,sun);float sz=max(ns,.16);float2 sh=float2(dot(sun,normalize(float3(n.z,0.,-n.x))),sun.y)/sz;float2 km=float2(1./10007.5,1./4913.);
@@ -207,6 +207,8 @@ if(!hit){
    float de=smoothstep(.0,.05,v.b-v.r)*(1.-bu);float gn=smoothstep(-.07,.20,ns);float3 gr=lerp(float3(1.25,.46,.17),float3(1.,.98,.95),smoothstep(-.02,.30,ns));
    float3 Hn=normalize(sun-d);float ch=max(dot(n,Hn),.05);float ta=(1.-ch*ch)/(ch*ch);float ru=.020+.016*f.vn(float3(K/140.,8.));float gl=exp(-ta/ru)/(ch*ch*ch*ch)*(.02+.98*pow(1.-saturate(dot(-d,Hn)),5.))*.9;
    float li=Gece.SampleLevel(GeceSampler,float2(frac(ax/40030.),vu.y),clamp(log2(fp/4.9),0.,6.)).r;
+   // 4,9 km'lik gece haritası yakından bakınca lekeye dönmesin: mahalle ve cadde ölçeğinde kırılır, toplam ışık aynı kalır.
+   if(li>.02){float ye=smoothstep(5.5,1.2,fp);if(ye>0.){float so=f.vn(float3(K/3.1,5.))*.45+f.vn(float3(K/1.15,15.))*.35+f.vn(float3(K/.46,25.))*.20*smoothstep(1.6,.5,fp);li*=lerp(1.,smoothstep(.30,.78,so+li*.16)*1.45,ye);}}
    v=lerp(v,dot(v,float3(.30,.55,.15))*float3(1.15,1.18,1.22),bu*.75);v+=float3(.0,.020,.075)*de*(1.-saturate(t*4.));      // bembeyaz bulut, derin mavi deniz
    float3 vv=v*1.36*gr*gn*(.34+.78*saturate(ns*1.25))+gr*gl*de*gn+(lerp(float3(1.,.62,.27),float3(1.,.86,.65),saturate(li*1.15-.35))*pow(li,1.35)*1.55*(1.-bu*.88)+float3(1.,.62,.30)*pow(li,.55)*bu*(1.-bu*.45)*.30)*(1.-smoothstep(-.14,.04,ns))+float3(.010,.014,.024)*t*(1.-gn);
    s=lerp(s,vv,vi);hk=lerp(hk,float3(.13,.42,1.12)*gr*gn,vi);hi=lerp(hi,.045+.90*exp(-gz*5.6),vi);
