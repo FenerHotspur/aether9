@@ -1,0 +1,226 @@
+{
+ "version": 1,
+ "rule": "All crew members survive every playable mission in every difficulty (owner, 26 December 2026). Trials with a wrong plan use an empty cabin.",
+ "flights": [
+  {
+   "id": "Apollo1",
+   "archive": "apollo-1",
+   "title": "Apollo 1",
+   "date": "27 January 1967",
+   "later_archive": false,
+   "craft": "Apollo Command Module 012",
+   "crew": [
+    {
+     "name": "Virgil I. Grissom",
+     "role": "Command Pilot",
+     "photo": ""
+    },
+    {
+     "name": "Edward H. White II",
+     "role": "Senior Pilot",
+     "photo": ""
+    },
+    {
+     "name": "Roger B. Chaffee",
+     "role": "Pilot",
+     "photo": ""
+    }
+   ],
+   "real": "A fire during a launch rehearsal on the pad took the lives of all three men.",
+   "cause": "Pure oxygen above sea-level pressure, much burnable material, worn wiring, and a hatch that opened inward and took too long.",
+   "fixes": [
+    "Air with nitrogen in the cabin on the ground",
+    "A hatch that opens outward in seconds",
+    "Materials that do not burn",
+    "Protected wiring"
+   ],
+   "sources": [],
+   "built": false
+  },
+  {
+   "id": "Soyuz1",
+   "archive": "soyuz-1",
+   "title": "Soyuz 1",
+   "date": "23 to 24 April 1967",
+   "later_archive": false,
+   "craft": "Soyuz 7K-OK",
+   "crew": [
+    {
+     "name": "Vladimir Komarov",
+     "role": "Commander",
+     "photo": ""
+    }
+   ],
+   "real": "The main parachute stayed in its container and the capsule hit the ground. Vladimir Komarov died.",
+   "cause": "The drogue could not pull the main parachute out of its container, and the reserve parachute could not fill.",
+   "fixes": [],
+   "sources": [],
+   "built": false
+  },
+  {
+   "id": "Soyuz11",
+   "archive": "soyuz-11",
+   "title": "Soyuz 11",
+   "date": "6 to 30 June 1971",
+   "later_archive": true,
+   "craft": "Soyuz 7K-OKS",
+   "crew": [
+    {
+     "name": "Georgy Dobrovolsky",
+     "role": "Commander",
+     "photo": ""
+    },
+    {
+     "name": "Vladislav Volkov",
+     "role": "Flight Engineer",
+     "photo": ""
+    },
+    {
+     "name": "Viktor Patsayev",
+     "role": "Test Engineer",
+     "photo": ""
+    }
+   ],
+   "real": "After 23 days in space the cabin lost its air when the modules separated, 168 km up. All three men died before landing.",
+   "cause": "The separation charges fired all at once. The shock opened a pressure valve that should open only near the ground, and nobody could reach it.",
+   "fixes": [
+    {
+     "id": "HandValve",
+     "name": "Hand valve within reach",
+     "text": "A second valve in the same line. The crew closes it from the seat.",
+     "basis": "Added to Soyuz after 1971."
+    },
+    {
+     "id": "Hardened",
+     "name": "Valve that holds against the shock",
+     "text": "Tested with all twelve charges at once.",
+     "basis": "The valve was redesigned after 1971."
+    },
+    {
+     "id": "AirSupply",
+     "name": "Emergency air supply",
+     "text": "A bottle feeds the cabin while it leaks. It buys time. It does not stop the leak.",
+     "basis": "Added to Soyuz after 1971."
+    },
+    {
+     "id": "CloseBefore",
+     "name": "Close both valves by hand before separation",
+     "text": "Open them again under the parachute.",
+     "basis": "Alexei Leonov wrote later that he had advised this. A memoir, not a commission finding."
+    },
+    {
+     "id": "Suits",
+     "name": "Pressure suits",
+     "text": "Safe, but there is no room for three men in suits. One would stay behind.",
+     "basis": "From 1973 crews of two flew in suits."
+    }
+   ],
+   "sources": [
+    "NASA Office of Safety and Mission Assurance, \"Descent Into the Void\"",
+    "Sven Grahn, \"The Soyuz-11 disaster\"",
+    "russianspaceweb.com, \"Soyuz-11 crew lost at landing\""
+   ],
+   "built": false
+  },
+  {
+   "id": "STS51L",
+   "archive": "sts-51-l",
+   "title": "Challenger, STS-51-L",
+   "date": "28 January 1986",
+   "later_archive": true,
+   "craft": "Space Shuttle Challenger",
+   "crew": [
+    {
+     "name": "Francis R. Scobee",
+     "role": "Commander",
+     "photo": ""
+    },
+    {
+     "name": "Michael J. Smith",
+     "role": "Pilot",
+     "photo": ""
+    },
+    {
+     "name": "Ellison S. Onizuka",
+     "role": "Mission Specialist",
+     "photo": ""
+    },
+    {
+     "name": "Judith A. Resnik",
+     "role": "Mission Specialist",
+     "photo": ""
+    },
+    {
+     "name": "Ronald E. McNair",
+     "role": "Mission Specialist",
+     "photo": ""
+    },
+    {
+     "name": "Gregory B. Jarvis",
+     "role": "Payload Specialist",
+     "photo": ""
+    },
+    {
+     "name": "S. Christa McAuliffe",
+     "role": "Payload Specialist, Teacher in Space",
+     "photo": ""
+    }
+   ],
+   "real": "The vehicle broke apart 73 seconds after launch. All seven died.",
+   "cause": "Cold weather kept a rubber seal in the right booster from closing. Engineers had warned about the cold the evening before.",
+   "fixes": [],
+   "sources": [],
+   "built": false
+  },
+  {
+   "id": "STS107",
+   "archive": "sts-107",
+   "title": "Columbia, STS-107",
+   "date": "16 January to 1 February 2003",
+   "later_archive": true,
+   "craft": "Space Shuttle Columbia",
+   "crew": [
+    {
+     "name": "Rick D. Husband",
+     "role": "Commander",
+     "photo": ""
+    },
+    {
+     "name": "William C. McCool",
+     "role": "Pilot",
+     "photo": ""
+    },
+    {
+     "name": "Kalpana Chawla",
+     "role": "Mission Specialist",
+     "photo": ""
+    },
+    {
+     "name": "David M. Brown",
+     "role": "Mission Specialist",
+     "photo": ""
+    },
+    {
+     "name": "Laurel B. Clark",
+     "role": "Mission Specialist",
+     "photo": ""
+    },
+    {
+     "name": "Michael P. Anderson",
+     "role": "Payload Commander",
+     "photo": ""
+    },
+    {
+     "name": "Ilan Ramon",
+     "role": "Payload Specialist",
+     "photo": ""
+    }
+   ],
+   "real": "The ship broke up on the way home. All seven died.",
+   "cause": "Foam from the tank had broken the edge of the left wing during launch. The damage was not seen from space.",
+   "fixes": [],
+   "sources": [],
+   "built": false
+  }
+ ]
+}
