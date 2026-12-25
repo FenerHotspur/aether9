@@ -8,7 +8,7 @@ F = [
  ("2383b46e", "STAGING", -15, [(.7, "One engine has given all it had.", .84), (3.7, "A ring of sparks, and it is gone.", .84), (6.9, "The next one carries on alone.", .82)], [], "kademe"),
  ("fbe0daf5t", "FIRST LIGHT ON THE MOON", 2, [(.6, "For four billion years, nobody lit a lamp here.", .84), (4.3, "Tonight, one window.", .78), (7.2, "And then another.", .78)], [], "isik"),
  ("026ee2aa", "DEPARTURE", -15, [(.8, "There is no last call.", .82), (3.4, "The engines come on, and the cities slide away.", .84), (7.3, "Next stop, Mars.", .80)], [], "yola"),
- ("17c1bf4et", "TOUCHDOWN", -9, [(.8, "The air is thin here. It barely holds you.", .84), (5.9, "The dust settles.", .80), (8.0, "Somebody is here.", .78)], [], "mars"),
+ ("64a3549ft", "TOUCHDOWN", -9, [(.8, "The air is thin here. It barely holds you.", .84), (5.9, "The dust settles.", .80), (8.0, "Somebody is here.", .78)], [], "mars"),
  ("e1f16338", "HOME", -9, [(.5, "Three circles, and the sea.", .82), (5.0, "The metal is still hot.", .82), (8.1, "Welcome home.", .78)], [], "ev")]''' + _s[_j:]
 _s = _s.replace('    G[tur]();', '''    G["kademe"] = lambda: (alt(38.89, .055), yay((77.8, 116.5), -.5, 4.6, 380, .050, 1.5, 1.2), yay((103.8, 155.6, 233.1), 4.6, 10.6, 760, .070, 2.0), can(622.3, 3.6, .016))
     G["isik"] = lambda: (alt(32.7, .035), yay((130.8, 196), 1.9, 10.6, 420, .036, 3), yay((164.8, 246.9, 329.6), 6.4, 10.6, 900, .060, 2.4), can(659.3, 2.1, .022), can(987.8, 6.6, .020))

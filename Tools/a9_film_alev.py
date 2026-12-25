@@ -1,4 +1,5 @@
-# 14. filmde araç konduktan sonra motorlar yeniden yanıyordu: iki memenin altı, sönük oldukları son andaki zeminle örtülür. Asıl dosya değişmez.
+# 14. film: sahibin 25 Aralık 10:58 tarihli düzeltilmiş videosu 20 saniyedir; ilk 10 saniyenin sonunda ve devamının başında motorlar hâlâ yeniden yanar.
+# Motorların sönük olduğu iki bölüm birleştirilir: 0-7,4 sn (konuş) ve 14,4 sn sonrası (toz inmiş, motorlar soğuk). Görüntüye bir şey boyanmaz. Asıl dosya değişmez.
 # python3 a9_film_alev.py <giriş.mp4> <çıkış.mp4>
 import cv2, numpy as np, subprocess, sys
 g, c = sys.argv[1:3]; v = cv2.VideoCapture(g); F = []
@@ -6,13 +7,11 @@ while True:
     ok, f = v.read()
     if not ok: break
     F.append(f)
-T0 = 177; TEMIZ = F[T0 - 1].astype(np.float32)            # 7,4 sn
-m = np.zeros((720, 1280), np.float32); [cv2.rectangle(m, a, b, 1., -1) for a, b in (((512, 449), (598, 548)), ((708, 449), (800, 548)))]
-m = cv2.GaussianBlur(m, (0, 0), 5); m[:448] = 0; m = m[..., None]
-dis = (cv2.dilate((m[..., 0] > .02).astype(np.uint8), np.ones((61, 61))) > 0) & (m[..., 0] < .01); dis[:470] = False
-o = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1280x720", "-r", "24", "-i", "-", "-i", g, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "10", "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "copy", c], stdin=subprocess.PIPE)
-for i, f in enumerate(F):
-    if i >= T0:
-        x = f.astype(np.float32); k = x[dis].mean(0) / TEMIZ[dis].mean(0); a = min(1., (i - T0 + 1) / 3.); f = (x * (1 - m * a) + np.clip(TEMIZ * k, 0, 255) * m * a).astype(np.uint8)
-    o.stdin.write(f.tobytes())
-o.stdin.close(); o.wait(); print(len(F))
+A, B, G, N = 153, 346, 24, 240                 # geçişin ilk karesi, ikinci bölümün ilk karesi, geçiş boyu, toplam
+O = F[:A]                                      # zaman geçişi: bir saniyelik yumuşak karışma
+for i in range(A, N):
+    a = np.clip((i - A + 1) / G, 0, 1); a = a * a * (3 - 2 * a); b = F[B + i - A]; O.append(cv2.addWeighted(F[min(i, A + G)], 1 - a, b, a, 0) if a < 1 else b)
+ta, tb, tg = A / 24, B / 24, G / 24
+o = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1280x720", "-r", "24", "-i", "-", "-i", g, "-filter_complex", "[1:a]atrim=0:%f,asetpts=PTS-STARTPTS[a];[1:a]atrim=%f,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=%f[c]" % (ta + tg, tb, tg), "-map", "0:v", "-map", "[c]", "-t", "10", "-c:v", "libx264", "-crf", "10", "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", c], stdin=subprocess.PIPE)
+for f in O: o.stdin.write(f.tobytes())
+o.stdin.close(); o.wait(); print(len(O))
