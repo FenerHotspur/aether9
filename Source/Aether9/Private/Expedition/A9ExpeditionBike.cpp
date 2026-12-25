@@ -112,8 +112,8 @@ void AA9ExpeditionController::BuildBike(USceneComponent* Parent)
 		Cycle.Stones->AddInstances(At, false);
 		UE_LOG(LogA9Bike, Display, TEXT("[A9] BISIKLET %d tas"), At.Num());
 	}
-	Ride = A9Bike::FState();
-	Ride.X = BikeParkAt.X; Ride.Y = BikeParkAt.Y; Ride.Yaw = FMath::DegreesToRadians(BikeParkYaw); Ride.Crank = 0.9;
+	BikeNow = A9Bike::FState();
+	BikeNow.X = BikeParkAt.X; BikeNow.Y = BikeParkAt.Y; BikeNow.Yaw = FMath::DegreesToRadians(BikeParkYaw); BikeNow.Crank = 0.9;
 	PoseBike(0.f);
 }
 
@@ -127,7 +127,7 @@ void AA9ExpeditionController::ClearBike()
 bool AA9ExpeditionController::AtBike(const FVector& L) const
 {
 	if (!Cycle.Frame || bBike) { return false; }
-	const FVector D = FRotator(0.0, FMath::RadiansToDegrees(Ride.Yaw), 0.0).UnrotateVector(L - FVector(Ride.X, Ride.Y, L.Z));
+	const FVector D = FRotator(0.0, FMath::RadiansToDegrees(BikeNow.Yaw), 0.0).UnrotateVector(L - FVector(BikeNow.X, BikeNow.Y, L.Z));
 	return D.X > -1.7 && D.X < 0.7 && FMath::Abs(D.Y) < 1.15;
 }
 
@@ -136,7 +136,7 @@ void AA9ExpeditionController::EnterBike()
 	if (bBike || bDriving || bCrane || !Cycle.Frame) { return; }
 	bBike = true;
 	WalkSpeed = FVector::ZeroVector; WalkYaw = 0.f; WalkPitch = -13.f; BikeSince = 0.f; BikeTurn = 0.f; BikeKick = 0.f;
-	Ride.V = 0.0; Ride.bReady = false; Ride.LeanRate = Ride.SteerRate = 0.0;
+	BikeNow.V = 0.0; BikeNow.bReady = false; BikeNow.LeanRate = BikeNow.SteerRate = 0.0;
 	for (int32 i = 0; i < BikeSounds; ++i)
 	{
 		static const TCHAR* const N[BikeSounds] = { TEXT("Asfalt"), TEXT("Cakil"), TEXT("Cimen"), TEXT("Ruzgar"), TEXT("Zincir"), TEXT("Tikirti"), TEXT("Fren") };
@@ -166,19 +166,19 @@ void AA9ExpeditionController::EnterBike()
 void AA9ExpeditionController::LeaveBike()
 {
 	if (!bBike) { return; }
-	bBike = false; BikeTest = 0.f; Ride.V = 0.0;
+	bBike = false; BikeTest = 0.f; BikeNow.V = 0.0;
 	for (TObjectPtr<UAudioComponent>& C : BikeLoop) { if (C) { C->Stop(); C->DestroyComponent(); C = nullptr; } }
 	for (TObjectPtr<UPoseableMeshComponent>& H : BikeHand) { if (H) { H->DestroyComponent(); H = nullptr; } }
 	A9Gamepad::SetHum(this, 0.f);
-	const FRotator Way(0.0, FMath::RadiansToDegrees(Ride.Yaw), 0.0);
+	const FRotator Way(0.0, FMath::RadiansToDegrees(BikeNow.Yaw), 0.0);
 	for (const FVector& Side : { FVector(-0.6, 0.75, 0.0), FVector(-0.6, -0.75, 0.0), FVector(-2.1, 0.0, 0.0), FVector(0.9, 0.0, 0.0) })
 	{
-		PutWalker(FVector(Ride.X, Ride.Y, 0.0) + Way.RotateVector(Side));
+		PutWalker(FVector(BikeNow.X, BikeNow.Y, 0.0) + Way.RotateVector(Side));
 		if (WalkerFits()) { break; }
 	}
 	WalkYaw = FRotator::NormalizeAxis(260.0 - Way.Yaw + WalkYaw); WalkPitch = 0.f;
 	PoseBike(0.f);
-	UE_LOG(LogA9Bike, Display, TEXT("[A9] BISIKLET indi: %.1f %.1f"), Ride.X, Ride.Y);
+	UE_LOG(LogA9Bike, Display, TEXT("[A9] BISIKLET indi: %.1f %.1f"), BikeNow.X, BikeNow.Y);
 }
 
 void AA9ExpeditionController::TickBike(float Dt, float Pedal, float Brake, float Turn, bool bSprint)
@@ -192,24 +192,24 @@ void AA9ExpeditionController::TickBike(float Dt, float Pedal, float Brake, float
 	In.Pedal = Pedal; In.Brake = Brake; In.Turn = BikeTurn; In.bSprint = bSprint;
 	const int32 Steps = FMath::Clamp(FMath::CeilToInt32(Dt * 240.f), 1, 24);
 	const double H = Dt / Steps;
-	Ride.Hit = 0.0;
+	BikeNow.Hit = 0.0;
 	bool bHit = false;
 	for (int32 i = 0; i < Steps && !bHit; ++i)
 	{
-		const A9Bike::FState Was = Ride;
-		A9Bike::Step(Ride, In, H, RoadAt);
-		const FVector Way(FMath::Cos(Ride.Yaw), FMath::Sin(Ride.Yaw), 0.0), At(Ride.X, Ride.Y, 0.0);
-		if (!BikeFits(At + Way * 0.36) || !BikeFits(At - Way * 0.9)) { const double Hard = Was.V; Ride = Was; Ride.V = 0.0; bHit = true; if (Hard > 0.6) { Ride.Hit = 40.0 + 45.0 * Hard; Ride.VfKick(-0.12 * Hard); } }
+		const A9Bike::FState Was = BikeNow;
+		A9Bike::Step(BikeNow, In, H, RoadAt);
+		const FVector Way(FMath::Cos(BikeNow.Yaw), FMath::Sin(BikeNow.Yaw), 0.0), At(BikeNow.X, BikeNow.Y, 0.0);
+		if (!BikeFits(At + Way * 0.36) || !BikeFits(At - Way * 0.9)) { const double Hard = Was.V; BikeNow = Was; BikeNow.V = 0.0; bHit = true; if (Hard > 0.6) { BikeNow.Hit = 40.0 + 45.0 * Hard; BikeNow.VfKick(-0.12 * Hard); } }
 	}
 	// Dururken fren: sürücü ayaklarıyla geri iter (duvara dayanınca kurtulur).
-	if (Ride.V < 0.12 && Brake > 0.5f && BikeSince > 0.6f)
+	if (BikeNow.V < 0.12 && Brake > 0.5f && BikeSince > 0.6f)
 	{
-		const FVector Way(FMath::Cos(Ride.Yaw), FMath::Sin(Ride.Yaw), 0.0), To = FVector(Ride.X, Ride.Y, 0.0) - Way * 0.55 * Dt;
-		if (BikeFits(To - Way * 1.45)) { Ride.X = To.X; Ride.Y = To.Y; Ride.Yaw += 0.35 * BikeTurn * Dt * -1.0; Ride.Spin -= 0.55 * Dt / A9Bike::WheelR; }
+		const FVector Way(FMath::Cos(BikeNow.Yaw), FMath::Sin(BikeNow.Yaw), 0.0), To = FVector(BikeNow.X, BikeNow.Y, 0.0) - Way * 0.55 * Dt;
+		if (BikeFits(To - Way * 1.45)) { BikeNow.X = To.X; BikeNow.Y = To.Y; BikeNow.Yaw += 0.35 * BikeTurn * Dt * -1.0; BikeNow.Spin -= 0.55 * Dt / A9Bike::WheelR; }
 	}
 
 	// ---- darbe: ses, kumanda, gözün silkinmesi
-	const float V = static_cast<float>(Ride.V), Hit = static_cast<float>(Ride.Hit);
+	const float V = static_cast<float>(BikeNow.V), Hit = static_cast<float>(BikeNow.Hit);
 	BikeQuiet = FMath::Max(BikeQuiet - Dt, 0.f);
 	if (Hit > 17.f && BikeQuiet <= 0.f)
 	{
@@ -220,35 +220,35 @@ void AA9ExpeditionController::TickBike(float Dt, float Pedal, float Brake, float
 		++BikeHits; BikeWorst = FMath::Max(BikeWorst, Hit);
 	}
 	BikeKick = FMath::FInterpTo(BikeKick, 0.f, Dt, 7.f);
-	A9Gamepad::SetHum(this, FMath::Clamp(static_cast<float>(Ride.Buzz) / 26.f, 0.f, 0.55f));
+	A9Gamepad::SetHum(this, FMath::Clamp(static_cast<float>(BikeNow.Buzz) / 26.f, 0.f, 0.55f));
 
 	// ---- sesler: zemin, rüzgâr, zincir, boşta tıkırtı, fren
 	const float Roll = FMath::Clamp(V / 7.f, 0.f, 1.4f), Wind = FMath::Clamp((V - 1.5f) / 8.f, 0.f, 1.2f);
-	const bool bLoose = Ride.Kind == A9Bike::Gravel || Ride.Kind == A9Bike::Sand, bGrass = Ride.Kind == A9Bike::Grass;
-	const float Go = FMath::Clamp(static_cast<float>(Ride.Effort) * 2.2f, 0.f, 1.f);
+	const bool bLoose = BikeNow.Kind == A9Bike::Gravel || BikeNow.Kind == A9Bike::Sand, bGrass = BikeNow.Kind == A9Bike::Grass;
+	const float Go = FMath::Clamp(static_cast<float>(BikeNow.Effort) * 2.2f, 0.f, 1.f);
 	auto Loop = [&](int32 i, float Volume, float Pitch) { if (BikeLoop[i]) { BikeMix[i] = FMath::FInterpTo(BikeMix[i], Volume, Dt, 9.f); BikeLoop[i]->SetVolumeMultiplier(FMath::Max(BikeMix[i], 0.001f)); BikeLoop[i]->SetPitchMultiplier(FMath::Clamp(Pitch, 0.3f, 2.2f)); } };
 	Loop(0, bLoose || bGrass ? 0.f : 0.55f * Roll, 0.65f + 0.45f * Roll);
-	Loop(1, bLoose ? (Ride.Kind == A9Bike::Sand ? 0.45f : 0.85f) * FMath::Min(Roll * 1.8f, 1.f) : 0.f, 0.7f + 0.5f * Roll);
+	Loop(1, bLoose ? (BikeNow.Kind == A9Bike::Sand ? 0.45f : 0.85f) * FMath::Min(Roll * 1.8f, 1.f) : 0.f, 0.7f + 0.5f * Roll);
 	Loop(2, bGrass ? 0.60f * FMath::Min(Roll * 1.6f, 1.f) : 0.f, 0.75f + 0.45f * Roll);
 	Loop(3, 0.75f * Wind * Wind, 0.75f + 0.5f * Wind);
 	Loop(4, Go * 0.34f * FMath::Min(V, 1.f), FMath::Clamp(V / 5.f, 0.35f, 1.8f));
-	Loop(5, Ride.bCoast && V > 0.5f ? 0.40f : 0.f, V / 4.2f);
+	Loop(5, BikeNow.bCoast && V > 0.5f ? 0.40f : 0.f, V / 4.2f);
 	Loop(6, Brake > 0.1f && V > 0.4f ? 0.30f * Brake : 0.f, 0.85f + 0.05f * V);
 	PoseBike(Brake);
 
 	// ---- göz: baş yatmanın yarısını düzeltir, sele yayı darbeyi yumuşatır, her basışta gövde hafifçe yana gider
-	WalkAt = AtTunnel(FVector(Ride.X, Ride.Y, 0.0));
+	WalkAt = AtTunnel(FVector(BikeNow.X, BikeNow.Y, 0.0));
 	if (USceneComponent* Root9 = Cycle.Frame ? Cycle.Frame->GetAttachParent() : nullptr)
 	{
 		const FTransform T = Root9->GetComponentTransform();
-		const double Yaw = Ride.Yaw, Sway = 0.013 * Ride.Effort * FMath::Sin(Ride.Crank) * (Ride.bCoast ? 0.0 : 1.0), Tilt = FMath::Sin(Ride.Lean * 0.86);
-		const double Rise = Ride.Head + 0.35 * (0.5 * (Ride.Zf + Ride.Zr) - Ride.Head);
+		const double Yaw = BikeNow.Yaw, Sway = 0.013 * BikeNow.Effort * FMath::Sin(BikeNow.Crank) * (BikeNow.bCoast ? 0.0 : 1.0), Tilt = FMath::Sin(BikeNow.Lean * 0.86);
+		const double Rise = BikeNow.Head + 0.35 * (0.5 * (BikeNow.Zf + BikeNow.Zr) - BikeNow.Head);
 		const FVector Fore(FMath::Cos(Yaw), FMath::Sin(Yaw), 0.0), Left(-FMath::Sin(Yaw), FMath::Cos(Yaw), 0.0);
 		const double Settle = FMath::SmoothStep(0.f, 0.7f, BikeSince);
-		const FVector Eye = FVector(Ride.X, Ride.Y, 0.0) + Fore * (RiderEye.X + 0.012 * Ride.Accel) + Left * (Tilt * RiderEye.Z + Sway) + FVector(0.0, 0.0, Rise + RiderEye.Z * FMath::Cos(Ride.Lean) + 0.09 * (1.0 - Settle) + 0.004 * FMath::Cos(2.0 * Ride.Crank) * Ride.Effort);
-		const double Pitch = FMath::RadiansToDegrees(FMath::Atan2(Ride.Zf - Ride.Zr, A9Bike::Base)) * 0.6 + 0.35 * Ride.Accel;
-		const double Buzz = FMath::Min(Ride.Buzz / 40.0, 0.5);
-		const FRotator Look(WalkPitch + Pitch - 1.6 * BikeKick + 0.35 * Buzz * FMath::PerlinNoise1D(Clock * 27.f), -FMath::RadiansToDegrees(Yaw) + WalkYaw - FMath::RadiansToDegrees(Ride.Want) * 0.35, -FMath::RadiansToDegrees(Ride.Lean) * 0.52 - Sway * 45.0 + 0.5 * BikeKick * FMath::PerlinNoise1D(Clock * 13.f + 5.f));
+		const FVector Eye = FVector(BikeNow.X, BikeNow.Y, 0.0) + Fore * (RiderEye.X + 0.012 * BikeNow.Accel) + Left * (Tilt * RiderEye.Z + Sway) + FVector(0.0, 0.0, Rise + RiderEye.Z * FMath::Cos(BikeNow.Lean) + 0.09 * (1.0 - Settle) + 0.004 * FMath::Cos(2.0 * BikeNow.Crank) * BikeNow.Effort);
+		const double Pitch = FMath::RadiansToDegrees(FMath::Atan2(BikeNow.Zf - BikeNow.Zr, A9Bike::Base)) * 0.6 + 0.35 * BikeNow.Accel;
+		const double Buzz = FMath::Min(BikeNow.Buzz / 40.0, 0.5);
+		const FRotator Look(WalkPitch + Pitch - 1.6 * BikeKick + 0.35 * Buzz * FMath::PerlinNoise1D(Clock * 27.f), -FMath::RadiansToDegrees(Yaw) + WalkYaw - FMath::RadiansToDegrees(BikeNow.Want) * 0.35, -FMath::RadiansToDegrees(BikeNow.Lean) * 0.52 - Sway * 45.0 + 0.5 * BikeKick * FMath::PerlinNoise1D(Clock * 13.f + 5.f));
 		Camera->SetWorldLocationAndRotation(T.TransformPosition(Ue(Eye) * 100.0), T.TransformRotation(Look.Quaternion()));
 		BikeFov = FMath::FInterpTo(BikeFov, 88.f + 7.f * FMath::Clamp((V - 3.f) / 6.f, 0.f, 1.f), Dt, 1.6f);     // hız: görüş hafifçe açılır
 		Camera->SetFieldOfView(BikeFov);
@@ -259,18 +259,18 @@ void AA9ExpeditionController::PoseBike(float Brake)
 {
 	if (!Cycle.Frame) { return; }
 	int Kind = 0;
-	const double C = FMath::Cos(Ride.Yaw), N = FMath::Sin(Ride.Yaw);
-	if (!bBike) { Ride.Zf = RoadAt(Ride.X, Ride.Y, Kind); Ride.Zr = RoadAt(Ride.X - A9Bike::Base * C, Ride.Y - A9Bike::Base * N, Kind); Ride.Lean = 0.085; Ride.Steer = 0.32; Ride.Buzz = 0.0; }       // ayaklığa yaslı
-	const FQuat Way = FRotator(FMath::RadiansToDegrees(FMath::Atan2(Ride.Zf - Ride.Zr, A9Bike::Base)), -FMath::RadiansToDegrees(Ride.Yaw), 0.0).Quaternion() * FRotator(0.0, 0.0, -FMath::RadiansToDegrees(Ride.Lean)).Quaternion();
-	Cycle.Frame->SetRelativeLocationAndRotation(Ue(FVector(Ride.X, Ride.Y, Ride.Zf)) * 100.0, Way);
+	const double C = FMath::Cos(BikeNow.Yaw), N = FMath::Sin(BikeNow.Yaw);
+	if (!bBike) { BikeNow.Zf = RoadAt(BikeNow.X, BikeNow.Y, Kind); BikeNow.Zr = RoadAt(BikeNow.X - A9Bike::Base * C, BikeNow.Y - A9Bike::Base * N, Kind); BikeNow.Lean = 0.085; BikeNow.Steer = 0.32; BikeNow.Buzz = 0.0; }       // ayaklığa yaslı
+	const FQuat Way = FRotator(FMath::RadiansToDegrees(FMath::Atan2(BikeNow.Zf - BikeNow.Zr, A9Bike::Base)), -FMath::RadiansToDegrees(BikeNow.Yaw), 0.0).Quaternion() * FRotator(0.0, 0.0, -FMath::RadiansToDegrees(BikeNow.Lean)).Quaternion();
+	Cycle.Frame->SetRelativeLocationAndRotation(Ue(FVector(BikeNow.X, BikeNow.Y, BikeNow.Zf)) * 100.0, Way);
 	// Gidon kendi eğik ekseninde döner; çakılda titrer.
-	const double Shake = FMath::Min(Ride.Buzz, 30.0) * 0.00035 * FMath::PerlinNoise1D(Clock * 31.f);
-	Cycle.Fork->SetRelativeRotation(FQuat(Ue(HeadAxis).GetSafeNormal(), -(Ride.Steer + Shake)));
-	const double Turn = FMath::RadiansToDegrees(FMath::Fmod(Ride.Spin, 2.0 * UE_DOUBLE_PI)), Foot = FMath::RadiansToDegrees(FMath::Fmod(Ride.Crank, 2.0 * UE_DOUBLE_PI));
+	const double Shake = FMath::Min(BikeNow.Buzz, 30.0) * 0.00035 * FMath::PerlinNoise1D(Clock * 31.f);
+	Cycle.Fork->SetRelativeRotation(FQuat(Ue(HeadAxis).GetSafeNormal(), -(BikeNow.Steer + Shake)));
+	const double Turn = FMath::RadiansToDegrees(FMath::Fmod(BikeNow.Spin, 2.0 * UE_DOUBLE_PI)), Foot = FMath::RadiansToDegrees(FMath::Fmod(BikeNow.Crank, 2.0 * UE_DOUBLE_PI));
 	Cycle.Wheel[0]->SetRelativeRotation(FRotator(-Turn, 0.0, 0.0)); Cycle.Wheel[1]->SetRelativeRotation(FRotator(-Turn, 0.0, 0.0));
 	Cycle.Crank->SetRelativeRotation(FRotator(-Foot, 0.0, 0.0));
 	for (int32 i = 0; i < 2; ++i) { const double S = i ? -1.0 : 1.0; Cycle.Pedal[i]->SetRelativeLocationAndRotation(FVector(0.0, S * PedalOut, -S * PedalR) * 100.0, FRotator(Foot, 0.0, 0.0)); }
-	BikeNeedle = FMath::FInterpTo(BikeNeedle, static_cast<float>(-135.0 + 270.0 * FMath::Min(Ride.V * 2.23694 / 30.0, 1.0)), 0.016f, 6.f);
+	BikeNeedle = FMath::FInterpTo(BikeNeedle, static_cast<float>(-135.0 + 270.0 * FMath::Min(BikeNow.V * 2.23694 / 30.0, 1.0)), 0.016f, 6.f);
 	if (Cycle.Needle) { Cycle.Needle->SetRelativeRotation(FQuat(FRotator(DialTilt, 0.0, 0.0)) * FQuat(FRotator(0.0, 0.0, BikeNeedle))); }
 	for (int32 s = 0; s < 2; ++s)
 	{
@@ -288,5 +288,5 @@ void AA9ExpeditionController::PoseBike(float Brake)
 FString AA9ExpeditionController::BikeText() const
 {
 	static const TCHAR* const K[] = { TEXT("asfalt"), TEXT("beton"), TEXT("cakil"), TEXT("kum"), TEXT("cimen") };
-	return FString::Printf(TEXT("BISIKLET %d yer %.2f %.2f yön %.1f hız %.2f m/s yatma %.1f gidon %.1f zemin %s titreşim %.1f darbe %d en sert %.0f"), bBike ? 1 : 0, Ride.X, Ride.Y, FMath::RadiansToDegrees(Ride.Yaw), Ride.V, FMath::RadiansToDegrees(Ride.Lean), FMath::RadiansToDegrees(Ride.Steer), K[FMath::Clamp(Ride.Kind, 0, 4)], Ride.Buzz, BikeHits, BikeWorst);
+	return FString::Printf(TEXT("BISIKLET %d yer %.2f %.2f yön %.1f hız %.2f m/s yatma %.1f gidon %.1f zemin %s titreşim %.1f darbe %d en sert %.0f"), bBike ? 1 : 0, BikeNow.X, BikeNow.Y, FMath::RadiansToDegrees(BikeNow.Yaw), BikeNow.V, FMath::RadiansToDegrees(BikeNow.Lean), FMath::RadiansToDegrees(BikeNow.Steer), K[FMath::Clamp(BikeNow.Kind, 0, 4)], BikeNow.Buzz, BikeHits, BikeWorst);
 }
