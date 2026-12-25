@@ -33,6 +33,8 @@ public:
 	void Enter(bool bIn);
 	/** Test: gir | cik | ekran | pano | bak <yaw> <pitch> | yer <x> <y> | tus <ad> | yaz <metin> | plan <no> <a> <b> [c] | dis | asama <n> | durum */
 	FString Debug(const TArray<FString>& Args);
+	/** TRAVEL sayfasından yola çıkış; true: oyuncu odadan ayrıldı. */
+	bool Travel(const A9Transit::FAsk& Ask, const A9Transit::FQuote& Fare, int32 Way);
 
 private:
 	enum class EView : uint8 { Walk, Screen, Board };

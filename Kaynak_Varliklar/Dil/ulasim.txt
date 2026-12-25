@@ -1,0 +1,38 @@
+; TRAVEL sayfası: ulaşım ağı (A9OpsTravel.cpp, A9TransitBook.cpp)
+TRAVEL|rejse|yolculuk
+MARS ORBIT|marskredsløb|Mars yörüngesi
+MARS SITE|marspladsen|Mars sahası
+SHIP PROPELLANT|skibets brændstof|gemi yakıtı
+LANDER PROPELLANT|landerens brændstof|iniş aracı yakıtı
+YOU ARE HERE|du er her|buradasın
+TOO MUCH CARGO|for meget last|yük fazla
+NO DEPARTURE WINDOW|intet afrejsevindue|kalkış fırsatı yok
+NO PATH FOR THIS TRIP TIME|ingen bane til denne rejsetid|bu süreye uyan yol yok
+INSTANT|straks|anında
+FAST TIME|hurtig tid|hızlı zaman
+CINEMATIC|film|sinematik
+YOU ARRIVE AT ONCE. THE CALENDAR AND THE BUDGET MOVE.|Du er fremme med det samme. Kalenderen og budgettet ændrer sig.|Hemen varırsın. Takvim ilerler, bütçe azalır.
+THE COMPUTER FLIES. TAKE THE CONTROLS WHENEVER YOU LIKE.|Computeren flyver. Tag styringen, når du vil.|Bilgisayar uçar. İstediğin an kumandayı al.
+THE COMPUTER FLIES AND THE QUIET HOURS PASS QUICKLY.|Computeren flyver, og de stille timer går hurtigt.|Bilgisayar uçar, sakin saatler çabuk geçer.
+YOU FLY EVERY BURN.|Du flyver hver eneste motorbrænding.|Her ateşlemeyi sen uçurursun.
+WATCH THE FLIGHT FROM OUTSIDE. TAKE OVER WHENEVER YOU LIKE.|Se flyvningen udefra. Tag over, når du vil.|Uçuşu dışarıdan izle. İstediğin an devral.
+SOLVE MISSION 001 OR FLY IT ONCE|løs mission 001, eller flyv turen én gang|001 görevini çöz ya da bir kez kendin uç
+SOLVE MISSION 003 OR FLY IT ONCE|løs mission 003, eller flyv turen én gang|003 görevini çöz ya da bir kez kendin uç
+THE MARS SHIP IS NOT READY|marsskibet er ikke klar|Mars gemisi hazır değil
+MARS TRAVEL OPENS LATER|rejser til Mars åbner senere|Mars yolculuğu daha sonra açılacak
+NOT ENOUGH BUDGET. FLYING IT YOURSELF IS FREE.|Budgettet rækker ikke. Det er gratis at flyve selv.|Bütçe yetmiyor. Kendin uçmak ücretsiz.
+DESTINATION|mål|hedef
+EARTH TO MOON|fra Jorden til Månen|Dünya'dan Ay'a
+WAY TO TRAVEL|rejsemåde|yolculuk şekli
+SEARCHING THE SKY FOR A WAY|leder efter en vej på himlen|gökyüzünde yol aranıyor
+LEAVE|afgang|kalkış
+ARRIVE|ankomst|varış
+TRAVEL TIME|rejsetid|yol süresi
+SPEED CHANGE|hastighedsændring|hız değişimi
+CREW OXYGEN AND FOOD|ilt og mad til besætningen|mürettebatın oksijeni ve yiyeceği
+ENTER: GO|ENTER: afsted|ENTER: yola çık
+UP DOWN: LINE     LEFT RIGHT: CHANGE     ENTER: GO     TAB: PAGE     BACKSPACE: STAND UP|OP NED: linje     VENSTRE HØJRE: skift     ENTER: afsted     TAB: side     BACKSPACE: rejs dig|YUKARI AŞAĞI: satır     SOL SAĞ: değiştir     ENTER: yola çık     TAB: sayfa     BACKSPACE: kalk
+AN EXPEDITION IS WAITING FOR YOU. FINISH IT FIRST.|En ekspedition venter på dig. Afslut den først.|Bir sefer seni bekliyor. Önce onu bitir.
+# KG  OF  #|# kg  af  #|# kg  /  #
+# M  OF  #|# M  af  #|# M  /  #
+TRIPS #     DISTANCE # THOUSAND KM|rejser #     afstand # tusind km|yolculuk #     mesafe # bin km

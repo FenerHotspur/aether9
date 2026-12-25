@@ -4944,6 +4944,42 @@ WALK TO THE HATCH	kapağa yürü
 ENTER: SKIP TO THE COCKPIT	ENTER: kokpite geç
 LIGHTNING   MAIN BUS B OFF	yıldırım   B ana barası kapalı
 THE ROCKET FLIES ITSELF	roket kendi kendine uçuyor
+TRAVEL	yolculuk
+MARS ORBIT	Mars yörüngesi
+MARS SITE	Mars sahası
+SHIP PROPELLANT	gemi yakıtı
+LANDER PROPELLANT	iniş aracı yakıtı
+YOU ARE HERE	buradasın
+TOO MUCH CARGO	yük fazla
+NO DEPARTURE WINDOW	kalkış fırsatı yok
+NO PATH FOR THIS TRIP TIME	bu süreye uyan yol yok
+INSTANT	anında
+FAST TIME	hızlı zaman
+CINEMATIC	sinematik
+YOU ARRIVE AT ONCE. THE CALENDAR AND THE BUDGET MOVE.	Hemen varırsın. Takvim ilerler, bütçe azalır.
+THE COMPUTER FLIES. TAKE THE CONTROLS WHENEVER YOU LIKE.	Bilgisayar uçar. İstediğin an kumandayı al.
+THE COMPUTER FLIES AND THE QUIET HOURS PASS QUICKLY.	Bilgisayar uçar, sakin saatler çabuk geçer.
+YOU FLY EVERY BURN.	Her ateşlemeyi sen uçurursun.
+WATCH THE FLIGHT FROM OUTSIDE. TAKE OVER WHENEVER YOU LIKE.	Uçuşu dışarıdan izle. İstediğin an devral.
+SOLVE MISSION 003 OR FLY IT ONCE	003 görevini çöz ya da bir kez kendin uç
+THE MARS SHIP IS NOT READY	Mars gemisi hazır değil
+MARS TRAVEL OPENS LATER	Mars yolculuğu daha sonra açılacak
+NOT ENOUGH BUDGET. FLYING IT YOURSELF IS FREE.	Bütçe yetmiyor. Kendin uçmak ücretsiz.
+DESTINATION	hedef
+EARTH TO MOON	Dünya'dan Ay'a
+WAY TO TRAVEL	yolculuk şekli
+SEARCHING THE SKY FOR A WAY	gökyüzünde yol aranıyor
+LEAVE	kalkış
+ARRIVE	varış
+TRAVEL TIME	yol süresi
+SPEED CHANGE	hız değişimi
+CREW OXYGEN AND FOOD	mürettebatın oksijeni ve yiyeceği
+ENTER: GO	ENTER: yola çık
+UP DOWN: LINE     LEFT RIGHT: CHANGE     ENTER: GO     TAB: PAGE     BACKSPACE: STAND UP	YUKARI AŞAĞI: satır     SOL SAĞ: değiştir     ENTER: yola çık     TAB: sayfa     BACKSPACE: kalk
+AN EXPEDITION IS WAITING FOR YOU. FINISH IT FIRST.	Bir sefer seni bekliyor. Önce onu bitir.
+# KG  OF  #	# kg  /  #
+# M  OF  #	# M  /  #
+TRIPS #     DISTANCE # THOUSAND KM	yolculuk #     mesafe # bin km
 Base Board	Üs panosu
 DAY # #:# *	#. gün #:# *
 DAY #	#. gün

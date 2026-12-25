@@ -4944,6 +4944,42 @@ WALK TO THE HATCH	gå til lugen
 ENTER: SKIP TO THE COCKPIT	ENTER: spring til cockpittet
 LIGHTNING   MAIN BUS B OFF	lynnedslag   hovedskinne B slukket
 THE ROCKET FLIES ITSELF	raketten flyver selv
+TRAVEL	rejse
+MARS ORBIT	marskredsløb
+MARS SITE	marspladsen
+SHIP PROPELLANT	skibets brændstof
+LANDER PROPELLANT	landerens brændstof
+YOU ARE HERE	du er her
+TOO MUCH CARGO	for meget last
+NO DEPARTURE WINDOW	intet afrejsevindue
+NO PATH FOR THIS TRIP TIME	ingen bane til denne rejsetid
+INSTANT	straks
+FAST TIME	hurtig tid
+CINEMATIC	film
+YOU ARRIVE AT ONCE. THE CALENDAR AND THE BUDGET MOVE.	Du er fremme med det samme. Kalenderen og budgettet ændrer sig.
+THE COMPUTER FLIES. TAKE THE CONTROLS WHENEVER YOU LIKE.	Computeren flyver. Tag styringen, når du vil.
+THE COMPUTER FLIES AND THE QUIET HOURS PASS QUICKLY.	Computeren flyver, og de stille timer går hurtigt.
+YOU FLY EVERY BURN.	Du flyver hver eneste motorbrænding.
+WATCH THE FLIGHT FROM OUTSIDE. TAKE OVER WHENEVER YOU LIKE.	Se flyvningen udefra. Tag over, når du vil.
+SOLVE MISSION 003 OR FLY IT ONCE	løs mission 003, eller flyv turen én gang
+THE MARS SHIP IS NOT READY	marsskibet er ikke klar
+MARS TRAVEL OPENS LATER	rejser til Mars åbner senere
+NOT ENOUGH BUDGET. FLYING IT YOURSELF IS FREE.	Budgettet rækker ikke. Det er gratis at flyve selv.
+DESTINATION	mål
+EARTH TO MOON	fra Jorden til Månen
+WAY TO TRAVEL	rejsemåde
+SEARCHING THE SKY FOR A WAY	leder efter en vej på himlen
+LEAVE	afgang
+ARRIVE	ankomst
+TRAVEL TIME	rejsetid
+SPEED CHANGE	hastighedsændring
+CREW OXYGEN AND FOOD	ilt og mad til besætningen
+ENTER: GO	ENTER: afsted
+UP DOWN: LINE     LEFT RIGHT: CHANGE     ENTER: GO     TAB: PAGE     BACKSPACE: STAND UP	OP NED: linje     VENSTRE HØJRE: skift     ENTER: afsted     TAB: side     BACKSPACE: rejs dig
+AN EXPEDITION IS WAITING FOR YOU. FINISH IT FIRST.	En ekspedition venter på dig. Afslut den først.
+# KG  OF  #	# kg  af  #
+# M  OF  #	# M  af  #
+TRIPS #     DISTANCE # THOUSAND KM	rejser #     afstand # tusind km
 Base Board	Basetavle
 DAY # #:# *	Dag # kl. #:# *
 DAY #	Dag #
