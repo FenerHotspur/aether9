@@ -8,6 +8,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "Health/A9Garment.h"
 #include "A9SurfaceAstronaut.generated.h"
 
 class AA9ExpeditionController;
@@ -79,6 +80,8 @@ public:
 	double SecondsLeft() const;
 	/** Olay yöneticisi: soğutma pompasının yükü (1 = sağlam), kask içi not. */
 	float CoolingLoad = 1.f;
+	/** Soğutma giysisi: bedende biriken ısı (A9Garment). */
+	FA9Garment Garment;
 	void Tip(const FString& T, float Seconds) { Note = T; NoteUntil = Clock + Seconds; }
 	/** Olayın istediği tuş satırı; başka iş yoksa gösterilir. Basılınca bUseEvent. */
 	FString EventPrompt;
@@ -109,6 +112,10 @@ private:
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Helmet;
 	UPROPERTY(Transient) TObjectPtr<class UA9VisorDust> Visor;
 	UPROPERTY(Transient) TObjectPtr<class UA9Fall> Fall;
+	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> HotBreath;      // giysi soğutamayınca hızlanan nefes, kaskın içinde
+	int32 FallsSeen = 0;
+	bool bHotTold = false;
+	float TickGarment(float Dt, float Heat, bool bSeated);
 	bool bInAir = false, bEventUse = false;
 	float MendT = 0.f;
 	void TickFall(float Dt, bool bAir);

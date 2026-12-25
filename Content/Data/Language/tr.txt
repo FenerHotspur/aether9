@@ -164,6 +164,8 @@ E: Open the suit locker	E: Giysi dolabını aç
 E: Close the suit locker	E: Giysi dolabını kapat
 E: Take the spare helmet	E: Yedek kaskı al
 The spare helmet is back in # h      E: Close the suit locker	Yedek kask # saat sonra hazır      E: Giysi dolabını kapat
+E: Straighten the pinched cooling tube	E: Ezilen soğutma hortumunu düzelt
+You are overheating and the water hardly moves: a cooling tube is pinched. Slow down	Isınıyorsun ama su neredeyse azalmıyor: bir soğutma hortumu ezilmiş. Yavaşla
 DRONES	DRONE'LAR
 Lunar recon drone	Ay keşif drone'u
 Mars rotor drone	Mars pervaneli drone

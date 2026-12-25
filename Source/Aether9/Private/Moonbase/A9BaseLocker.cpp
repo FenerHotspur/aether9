@@ -16,9 +16,11 @@ namespace
 {
 	constexpr int32 LockHab = static_cast<int32>(EA9Building::Habitat);
 	constexpr double LockYaw = -114.5, LockR = 400.0, LockFloor = 30.0, HingeY = 53.0;      // cm, yapı ekseni: mutfakla yatak bölmesi arası
+	constexpr double IceYaw = -128.5;
+	constexpr float FoldSeen = 0.15f;                        // bundan azı gözle görülmez
 	constexpr float HelmetHours = 24.f, HelmetParts = 1.f;
 
-	FAutoConsoleCommandWithWorldAndArgs CmdLocker(TEXT("a9.Dolap"), TEXT("Donanım dolabı: bak [yakın] | kapi | al | durum"),
+	FAutoConsoleCommandWithWorldAndArgs CmdLocker(TEXT("a9.Dolap"), TEXT("Donanım dolabı: bak [yakın] | giysi [pay|duzelt] [yakın] | kapi | al | durum"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			if (AA9BaseSite* S = AA9BaseSite::Find(World)) { S->LockerTest(Args); }
@@ -43,8 +45,28 @@ void AA9BaseSite::TickLocker(float Dt)
 		}
 		Pel[0]->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 		PelAt = W;
+		// İç giysi dolabın solunda duvardaki askıda. Duvar nerede ise orada: ışın yapının ortasından dışarı bakar.
+		const FRotator G(0.0, IceYaw, 0.0);
+		const FTransform Hab = Place(LockHab);
+		const FVector Mid(0.0, 0.0, LockFloor + 120.0);
+		FHitResult Hit;
+		FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Garment), true);
+		for (int32 i = 0; i < Pel.Num(); ++i) { Q.AddIgnoredComponent(Pel[i]); }
+		double Wall = 455.0;
+		if (GetWorld()->LineTraceSingleByChannel(Hit, Hab.TransformPosition(Mid + G.Vector() * 250.0), Hab.TransformPosition(Mid + G.Vector() * 700.0), ECC_Visibility, Q)) { Wall = 250.0 + Hit.Distance; }
+		IceAt = FTransform(G, G.Vector() * (Wall - 0.5) + FVector(0, 0, LockFloor)) * Hab;
+		UE_LOG(LogA9Locker, Display, TEXT("[A9] GIYSI askısı: duvar %.0f cm (%s)"), Wall, Hit.GetComponent() ? *Hit.GetComponent()->GetName() : TEXT("ışın boş"));
+		for (const TCHAR* N : { TEXT("Ic"), TEXT("Hortum"), TEXT("HortumKivrik") })
+		{
+			UStaticMeshComponent* C = FaultPart(*FString::Printf(TEXT("/Game/Aether9/Moonbase/Meshes/SM_A7_%s.SM_A7_%s"), N, N));
+			C->SetWorldTransform(IceAt);
+			Ice.Add(C);
+		}
 		PelOpen = -1.f;
 	}
+	const bool bFold = B.TubeFold > FoldSeen;
+	if (Ice[1]->IsVisible() == bFold) { Ice[1]->SetVisibility(!bFold); }
+	if (Ice[2]->IsVisible() != bFold) { Ice[2]->SetVisibility(bFold); }
 	// Ağır kapı: yavaş kalkar, durağına yumuşak dayanır.
 	const float Was = PelOpen;
 	PelOpen = Was < 0.f ? 0.f : FMath::FInterpConstantTo(Was, bPelOpen ? 1.f : 0.f, Dt, 0.75f);
@@ -65,6 +87,20 @@ bool AA9BaseSite::AtLocker(const FVector& P) const
 {
 	if (!Pel.Num() || !A9Base::Running(Rec(), EA9Building::Habitat)) { return false; }
 	return FVector::Dist2D(Local(LockHab, P), FRotator(0.0, LockYaw, 0.0).Vector() * (LockR - 95.0)) < 100.0;
+}
+
+bool AA9BaseSite::AtGarment(const FVector& P) const
+{
+	if (!Ice.Num() || Rec().TubeFold <= FoldSeen || !A9Base::Running(Rec(), EA9Building::Habitat)) { return false; }
+	const double Mine = FVector::Dist2D(P, IceAt.TransformPosition(FVector(-85.0, 0.0, 0.0)));
+	return Mine < 85.0 && Mine < FVector::Dist2D(Local(LockHab, P), FRotator(0.0, LockYaw, 0.0).Vector() * (LockR - 95.0));
+}
+
+void AA9BaseSite::UseGarment()
+{
+	UE_LOG(LogA9Locker, Display, TEXT("[A9] GIYSI hortumu düzeltildi (katlanma %.2f idi)"), Rec().TubeFold);
+	Rec().TubeFold = 0.f;
+	Sound(TEXT("SW_DU_Bant"), 0.35f);
 }
 
 FString AA9BaseSite::LockerPrompt() const
@@ -96,7 +132,15 @@ void AA9BaseSite::LockerTest(const TArray<FString>& Args)
 {
 	const FString A = Args.Num() ? Args[0] : TEXT("durum");
 	if (!A9Save::IsTest()) { return; }
-	if (A == TEXT("kapi") || A == TEXT("al")) { UseLocker(); }
+	if (A == TEXT("giysi") && Ice.Num())
+	{
+		if (Args.Num() > 1) { if (Args[1] == TEXT("duzelt")) { UseGarment(); } else { Rec().TubeFold = FCString::Atof(*Args[1]); } }
+		const bool bNear = Args.Num() > 2;
+		ShowView(true, IceAt.TransformPosition(bNear ? FVector(-95.0, 45.0, 122.0) : FVector(-270.0, 30.0, 135.0)), IceAt.TransformPosition(bNear ? FVector(-14.0, 8.0, 103.0) : FVector(-5.0, 0.0, 105.0)));
+		ViewHold = 8.f;
+		UE_LOG(LogA9Locker, Display, TEXT("[A9] GIYSI katlanma %.2f, sağlam %d, ezik %d"), Rec().TubeFold, Ice[1]->IsVisible(), Ice[2]->IsVisible());
+	}
+	else if (A == TEXT("kapi") || A == TEXT("al")) { UseLocker(); }
 	else if (A == TEXT("bak") && Pel.Num())
 	{
 		const bool bClose = Args.Num() > 1;

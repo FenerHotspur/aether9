@@ -164,6 +164,8 @@ E: Open the suit locker	E: Åbn dragtskabet
 E: Close the suit locker	E: Luk dragtskabet
 E: Take the spare helmet	E: Tag reservehjelmen
 The spare helmet is back in # h      E: Close the suit locker	Reservehjelmen er klar om # t      E: Luk dragtskabet
+E: Straighten the pinched cooling tube	E: Ret den klemte køleslange ud
+You are overheating and the water hardly moves: a cooling tube is pinched. Slow down	Du overopheder, og vandet bruges knap nok: en køleslange er klemt. Sæt farten ned
 DRONES	DRONER
 Lunar recon drone	Månens rekognosceringsdrone
 Mars rotor drone	Mars-rotordrone

@@ -6,6 +6,7 @@
 #include "Moonbase/A9BaseSite.h"
 #include "Events/AetherEventDirector.h"
 #include "Player/A9Fall.h"
+#include "Health/A9Garment.h"
 #include "Audio/A9AcousticsSubsystem.h"
 #include "CoreMinimal.h"
 #include "Itv/A9ItvOrbit.h"
@@ -794,6 +795,7 @@ namespace
 						X.Check(TEXT("laboratuvar: birimler, sureler, oksijen, dusme"), bLabOk, LabText);
 						FString SubText; const bool bSubOk = A9Subs::SelfTest(SubText); X.Check(TEXT("altyazi: butun sozler, uc dil, dort boy"), bSubOk, SubText);
 						FString HullText; const bool bHullOk = FA9SuitHull::SelfTest(HullText); X.Check(TEXT("elbise: cam kademeleri, kacak, yama, donus payi"), bHullOk, HullText);
+						FString IceText; const bool bIceOk = FA9Garment::SelfTest(IceText); X.Check(TEXT("sogutma giysisi: akis, isi, dinlenme"), bIceOk, IceText);
 						FString FallText; const bool bFallOk = UA9Fall::SelfTest(FallText); X.Check(TEXT("dusme: sebep, kurtulma, kalkma"), bFallOk, FallText);
 						FString EventText; const bool bEventOk = UAetherEventDirectorSubsystem::SelfTest(EventText); X.Check(TEXT("olaylar: tur, tempo, tohum"), bEventOk, EventText);
 						FString TossWords; const bool bTossOk = AA9ItvOrbit::TossTest(TossWords); X.Check(TEXT("atilan esya: karar ve sozler"), bTossOk, TossWords);

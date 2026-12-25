@@ -7,6 +7,7 @@
 #include "Player/A9VisorDust.h"
 
 #include "Camera/CameraComponent.h"
+#include "Components/AudioComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -707,6 +708,20 @@ void AA9SurfaceAstronaut::TickFall(float Dt, bool bAir)
 	else { MendT = 0.f; }
 }
 
+float AA9SurfaceAstronaut::TickGarment(float Dt, float Heat, bool bSeated)
+{
+	// Hortumu düşüş ezer, koltukta oturmak katlar. Üste düzeltilene kadar öyle kalır (A9BaseLocker).
+	float& Fold = A9LunarMemory::Get().Base.TubeFold;
+	const float Scale = 8.f * 3600.f / FMath::Max(1.f, SuitLife());       // elbisenin öteki depolarıyla aynı saat
+	if (Fall && Fall->Falls != FallsSeen) { if (Fall->Falls > FallsSeen) { Fold = FMath::Min(1.f, Fold + FA9Garment::FallFold * (Fall->Falls - FallsSeen)); } FallsSeen = Fall->Falls; }
+	if (bSeated) { Fold = FMath::Min(1.f, Fold + FA9Garment::SeatFoldPerHour * Dt * Scale / 3600.f); }
+	const float Share = Garment.Step(Dt, Heat, Fold, Scale);
+	const float Fever = Garment.Fever();
+	if (!bHotTold && Fever > 0.35f) { bHotTold = true; Tip(TEXT("You are overheating and the water hardly moves: a cooling tube is pinched. Slow down"), 9.f); UE_LOG(LogA9Expedition, Display, TEXT("[A9] GIYSI sıcak: %.0f kJ, katlanma %.2f, akış %.2f"), Garment.StoredKj, Fold, FA9Garment::Flow(Fold)); }
+	else if (bHotTold && Fever < 0.05f) { bHotTold = false; }
+	return Share;
+}
+
 bool AA9SurfaceAstronaut::VisorHurt() const { return Fall && Fall->Hull.Stage() >= EA9Visor::MicroCrack; }
 
 void AA9SurfaceAstronaut::NewHelmet()
@@ -771,6 +786,22 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 		Visor->Step(Dt, SunTo, Eye->GetForwardVector(), bSunny);
 	}
 	TickFall(Dt, bAir);
+	if (bAir && Garment.StoredKj > 0.f) { Garment.StoredKj = FMath::Max(0.f, Garment.StoredKj - Dt * 12.f); }
+	{
+		const float Fever = Garment.Fever();
+		if (Fever > 0.12f && !HotBreath)
+		{
+			if (USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/_Project/Audio/A9/SW_A9_Nefes.SW_A9_Nefes"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { HotBreath = UGameplayStatics::SpawnSound2D(this, S, 0.01f, 1.f, 0.f, nullptr, false, false); }
+		}
+		if (HotBreath)
+		{
+			const bool bOn = Fever > 0.08f;
+			if (bOn && !HotBreath->IsPlaying()) { HotBreath->Play(); }
+			else if (!bOn && HotBreath->IsPlaying()) { HotBreath->Stop(); }
+			HotBreath->SetVolumeMultiplier(FMath::GetMappedRangeValueClamped(FVector2f(0.08f, 0.8f), FVector2f(0.02f, 0.55f), Fever));
+			HotBreath->SetPitchMultiplier(FMath::Lerp(1.05f, 1.55f, Fever));
+		}
+	}
 	const bool bHose = !bAir && Base && (FVector::Dist2D(GetActorLocation(), Ladder) < 300.0 || Base->AtShelter(GetActorLocation())), bHeld = (Base && Base->HasInput()) || (Far && Far->HasInput());
 	const double Pace = GetVelocity().Size2D();
 	if (bAir || bHose) { Cooling = FMath::Min(1.f, Cooling + Dt * 0.05f); SuitCell = FMath::Min(1.f, SuitCell + Dt * 0.05f); if (Cooling > 0.3f) { bPurge = false; } }
@@ -778,7 +809,9 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 	{
 		// Isı işten gelir: koşan insan yürüyenden çok, oturan az üretir. Güneşte biraz daha.
 		const float Heat = bDriving ? 0.6f : (Pace > 230.0 ? 1.7f : (Pace > 40.0 ? 1.f : 0.65f));
-		Cooling = FMath::Max(0.f, Cooling - Dt / SuitLife() * 0.82f * Heat * CoolingLoad * (GA9SunNow > 0.05f ? 1.1f : 0.85f));
+		const float Load = Heat * (GA9SunNow > 0.05f ? 1.1f : 0.85f);
+		// Süblimatör taşınan ısı kadar su harcar: ezik hortumda su yavaş azalır, beden ısınır.
+		Cooling = FMath::Max(0.f, Cooling - Dt / SuitLife() * 0.82f * Load * CoolingLoad * TickGarment(Dt, Load, bDriving));
 		SuitCell = FMath::Max(0.f, SuitCell - Dt / SuitLife() * (0.80f + 0.25f * LampOn));
 		if (!bPurge && (Cooling <= 0.f || SuitCell <= 0.f)) { bPurge = true; Note = TEXT("No cooling: emergency oxygen flow. Walk, do not run"); NoteUntil = Clock + 8.f; UE_LOG(LogA9Expedition, Display, TEXT("[A9] Elbise: acil akış, su %.0f%% akü %.0f%% oksijen %.0f%%"), Cooling * 100.f, SuitCell * 100.f, Oxygen * 100.f); }
 		// Geri dönüş sınırı: araç bozulsa bile yürüyerek dönecek oksijen kalmalı.
@@ -789,7 +822,7 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 	if (Rover && !bDriving && (Base || Far) && FVector::Dist2D(Rover->GetActorLocation(), Far ? Far->NearestAir(Rover->GetActorLocation()) : Ladder) < 3000.0) { Rover->Charge(Dt / 240.f); }
 	if (bAir) { Oxygen = FMath::Min(1.f, Oxygen + Dt * 0.06f); if (Oxygen > 0.4f) { bWarned = bWarnedLow = false; } }
 	else if (Base && FVector::Dist2D(GetActorLocation(), Ladder) < 300.0) { Oxygen = FMath::Min(1.f, Oxygen + Dt * 0.03f); if (Oxygen > 0.4f) { bWarned = bWarnedLow = false; } }   // merdivendeki hortum
-	else if (!(Base && Base->HasInput()) && !(Far && Far->HasInput())) { Oxygen = FMath::Max(0.f, Oxygen - Dt / SuitLife() * ((Pace > 230.0 ? 1.35f : 1.f) * (bPurge ? 2.5f : 1.f) + (Fall ? Fall->Hull.Burn() : 0.f))); }
+	else if (!(Base && Base->HasInput()) && !(Far && Far->HasInput())) { Oxygen = FMath::Max(0.f, Oxygen - Dt / SuitLife() * ((Pace > 230.0 ? 1.35f : 1.f) * (bPurge ? 2.5f : 1.f) * Garment.OxygenLoad() + (Fall ? Fall->Hull.Burn() : 0.f))); }
 	if (!bWarned && Oxygen < 0.25f) { bWarned = true; Say(TEXT("EX_Oxygen"), true); }
 	if (!bWarnedLow && Oxygen < 0.10f) { bWarnedLow = true; Say(TEXT("EX_OxygenLow"), true); }
 	if (bCarrying && Carried) { Carried->SetWorldLocationAndRotation(Eye->GetComponentLocation() + FRotator(0, Yaw, 0).RotateVector(FVector(66, 0, -84)), FRotator(0, Yaw + 90.f, 0)); }

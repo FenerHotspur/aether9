@@ -178,6 +178,8 @@ struct AETHER9_API FA9BaseRecord
 	UPROPERTY() TArray<int32> BookAt;
 	/** Yedek kaskın dolaba döneceği üs saati; 0 yerinde (A9BaseLocker). */
 	UPROPERTY() float HelmetBack = 0.f;
+	/** Soğutma giysisinin ezik hortum payı, 0..1 (A9Garment). */
+	UPROPERTY() float TubeFold = 0.f;
 	/** Motorlar için sıvı oksijen, kg (Ares Gate). */
 	UPROPERTY() float LoxKg = 0.f;
 	UPROPERTY() bool bDrop = false;          // oyuncunun seçtiği kargo iniş yeri

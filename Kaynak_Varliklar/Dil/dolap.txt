@@ -3,3 +3,5 @@ E: Open the suit locker|E: Åbn dragtskabet|E: Giysi dolabını aç
 E: Close the suit locker|E: Luk dragtskabet|E: Giysi dolabını kapat
 E: Take the spare helmet|E: Tag reservehjelmen|E: Yedek kaskı al
 The spare helmet is back in # h      E: Close the suit locker|Reservehjelmen er klar om # t      E: Luk dragtskabet|Yedek kask # saat sonra hazır      E: Giysi dolabını kapat
+E: Straighten the pinched cooling tube|E: Ret den klemte køleslange ud|E: Ezilen soğutma hortumunu düzelt
+You are overheating and the water hardly moves: a cooling tube is pinched. Slow down|Du overopheder, og vandet bruges knap nok: en køleslange er klemt. Sæt farten ned|Isınıyorsun ama su neredeyse azalmıyor: bir soğutma hortumu ezilmiş. Yavaşla

@@ -1029,6 +1029,7 @@ FString AA9BaseSite::Prompt(const FVector& P) const
 	if (Ops && PlanFor < 0) { if (const FString T = Ops->Prompt(P); !T.IsEmpty()) { return T; } }
 	if (Geo && PlanFor < 0) { if (const FString T = Geo->Prompt(P); !T.IsEmpty()) { return T; } }
 	if (PlanFor < 0) { if (const FString T = LabPrompt(P); !T.IsEmpty()) { return T; } }
+	if (PlanFor < 0 && AtGarment(P)) { return TEXT("E: Straighten the pinched cooling tube"); }
 	if (PlanFor < 0 && AtLocker(P)) { return LockerPrompt(); }
 	if (PlanFor < 0 && AtBooks(P)) { return TEXT("E: Choose a book"); }
 	if (PlanFor < 0 && AtGym(P)) { return TEXT("E: Exercise room"); }
@@ -1077,6 +1078,7 @@ bool AA9BaseSite::Use(const FVector& P)
 	if (Ops && PlanFor < 0 && Ops->Use(P)) { return true; }
 	if (Geo && PlanFor < 0 && Geo->Use(P)) { Sound(TEXT("SW_EX_Bip"), 0.35f); return true; }
 	if (PlanFor < 0 && LabUse(P)) { return true; }
+	if (PlanFor < 0 && AtGarment(P)) { UseGarment(); return true; }
 	if (PlanFor < 0 && AtLocker(P)) { UseLocker(); return true; }
 	if (PlanFor < 0 && AtBooks(P)) { OpenPanel(EPanel::Books); Sound(TEXT("SW_EX_Bip"), 0.3f); return true; }
 	if (PlanFor < 0 && AtGym(P)) { Gym = AA9GymRoom::Open(GetWorld(), false); return true; }

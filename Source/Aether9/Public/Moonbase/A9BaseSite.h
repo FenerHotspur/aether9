@@ -363,8 +363,11 @@ private:
 	bool SpareHelmet() const;
 	FString LockerPrompt() const;
 	void UseLocker();
+	bool AtGarment(const FVector& P) const;
+	void UseGarment();
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Pel;      // gövde, giysi, kask, sağ ve sol kapı
-	FTransform PelAt;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Ice;      // iç giysi, sağlam hortum, ezik hortum
+	FTransform PelAt, IceAt;
 	float PelOpen = -1.f;
 	bool bPelOpen = false;
 	// Bilim birimleri (A9BaseLab.cpp)
