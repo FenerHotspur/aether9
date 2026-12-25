@@ -90,9 +90,9 @@ void UA9Touch::Light(int32 Item, const FVector3f (&Six)[6])
 	Items[Item].C->SetCustomPrimitiveDataFloat(18, 1.f);
 }
 
-void UA9Touch::Power(float Room)
+void UA9Touch::Power(float Level)
 {
-	for (auto& X : Items) { if (X.C) { X.C->SetCustomPrimitiveDataFloat(18, Room); } }
+	for (auto& X : Items) { if (X.C) { X.C->SetCustomPrimitiveDataFloat(18, Level); } }
 }
 
 void UA9Touch::Wake(FItem& I)

@@ -970,8 +970,8 @@ void AA9SurfaceAstronaut::TickDrive(float Dt, float Throttle, float Steer)
 	const FVector E = Rover->SeatEye();
 	SetActorLocation(E - FVector(0, 0, 78.0), false, nullptr, ETeleportType::TeleportPhysics);
 	Yaw = static_cast<float>(Rover->GetHeading()) + LookYaw;
-	const FRotator Lean = Rover->GetActorRotation();
-	Eye->SetWorldLocationAndRotation(E, FRotator(Pitch + Lean.Pitch * FMath::Cos(FMath::DegreesToRadians(LookYaw)) * 0.8, Yaw, Lean.Roll * 0.6));
+	const FRotator Car = Rover->GetActorRotation();
+	Eye->SetWorldLocationAndRotation(E, FRotator(Pitch + Car.Pitch * FMath::Cos(FMath::DegreesToRadians(LookYaw)) * 0.8, Yaw, Car.Roll * 0.6));
 }
 
 int32 AA9SurfaceAstronaut::NearestFind(bool bUnfoundOnly, double& OutM) const
