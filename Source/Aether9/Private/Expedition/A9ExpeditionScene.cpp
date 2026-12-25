@@ -496,6 +496,7 @@ void AA9ExpeditionController::BuildSite()
 		// Üs mahalle mahalle kurulur; her yapı bir yola bağlıdır (Tools/a9_dv_yol.py). Z = 0,12: tünel yolunun zemini.
 		Place(TEXT("Cayir"), 0.0, 0.0, 0.12, 0.0);
 		Place(TEXT("Yollar"), 0.0, 0.0, 0.12, 0.0);
+		Place(TEXT("Hurda"), 60.5, 170.5, 0.10, 0.0);                       // şantiyenin söküntüsü, lojmanın arkasında
 		Place(TEXT("Kontrol"), 75.0, 104.0, 0.12, 0.0);                      // 2. görev kontrol: otoparkın karşısında
 		Place(TEXT("Bayrak"), 88.5, 87.0, 12.0, -20.0);
 		Place(TEXT("Iskele"), 72.0, 24.0, 0.10, 90.0);

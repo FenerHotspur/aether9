@@ -360,7 +360,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cab[8];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Patrol;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Motor[9];      // dört devir x (gaz kesik, yük), yol sesi
-	int32 MotorKind = 0;
+	int32 MotorKind = 0, DriveHoles = 0;
 	float MotorLoad = 0.f, CraneStart = 0.f;
 	void StartMotor(int32 Which);
 	void StopMotor(bool bRunDown);

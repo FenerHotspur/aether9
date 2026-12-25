@@ -18,5 +18,8 @@ if __name__=='__main__':
     a=rek('01_1km_yellow_centerline_1969_1972.jpg',(1288,460),0,2576,1212,880,2000);b=rek('03_3km_solid_yellow_line_1971_1973.jpg',(1290,620),0,2576,1310,960,2000)
     a=a[:640];b=b[-757:-60];u=b[:,440:486].astype(int);k=np.where((u[...,2]-u[...,0]>50).mean(0)>.72)[0];sari=b[:,440+k[0]:441+k[-1]].copy()
     A=sil(sil(a.astype('f'),455,512,62),0,1,0)[:,14:936];B=b[:,16:440].astype('f');B=np.hstack([B,B[:,::-1]])
-    np.savez_compressed('/home/claude/aether9/Kaynak_Varliklar/Paket/Dis/yol_foto.npz',A=np.clip(dik(ort(A)),0,255).astype('u1'),B=np.clip(dik(ort(B)),0,255).astype('u1'),sari=sari)
+    P=cv2.imread(D+'../../asinma/asil/01_damaged_asphalt_and_broken_curbs.jpg');P=cv2.resize(P,(2576,1449),interpolation=cv2.INTER_CUBIC)      # pothole: horizon y 188, eye 1.1 m
+    v,u=np.mgrid[:1001,:780].astype('f');d=5.6-(v+.5)/260;X=-2.4+(u+.5)/260;c=cv2.remap(P,1288+X*2000/d,188+1.1*2000/d,cv2.INTER_LINEAR)
+    cukur=c[60:640,20:520].astype('f');k=np.concatenate([cukur[:60].reshape(-1,3),cukur[-60:].reshape(-1,3)]).mean(0);cukur=np.clip(cukur*(np.float32((104,110,115))/k),0,255).astype('u1')
+    np.savez_compressed('/home/claude/aether9/Kaynak_Varliklar/Paket/Dis/yol_foto.npz',A=np.clip(dik(ort(A)),0,255).astype('u1'),B=np.clip(dik(ort(B)),0,255).astype('u1'),sari=sari,cukur=cukur)
     cv2.imwrite('/tmp/r.jpg',np.vstack([cv2.resize(np.vstack([z,z]),(700,900)) for z in(ort(A),)]+[cv2.resize(np.vstack([dik(ort(B)),dik(ort(B))]),(700,900))]))
