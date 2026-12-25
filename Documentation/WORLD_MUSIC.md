@@ -40,7 +40,7 @@ What the music avoids: sidechain pumping, trailer hits, gated 1980s drums, stock
 | Major discoveries | Wonder + Humanity together | composed, connected to the first full light in Silo-4 |
 | Ocean or lagoon comes into view | Wonder, once per session | composed, connected |
 | Mission transitions | 8-bar bridges between themes | planned |
-| Historical Earth exploration | Humanity in 1960s colours: vibraphone, brushes, muted brass, tape | planned |
+| Historical Earth exploration | *The Year We Looked Up*: a jazz waltz from the same four notes; vibraphone, brushes, double bass, tape flutter | composed, waits for the museum |
 | Golden hour and sunset | Wonder at half density, solo cello | planned |
 | Mission preparation and departure | Humanity, growing from the suit-up room to the pad | theme composed, not connected |
 | Mars and later settlements | Humanity again, thinner, slower, one instrument lost and one gained | planned |
@@ -75,6 +75,7 @@ The music is not placed in the world: it is the player's inner voice, so it is p
 ```
 python3 Tools/muzik/ozgurluk.py          # Freedom, stems and a listening mix
 python3 Tools/muzik/hayret_insanlik.py   # Wonder and Humanity
+python3 Tools/muzik/altmislar.py         # 1960s waltz
 python3 Tools/muzik/kokler.py            # stems -> Kaynak_Varliklar/08_Ses/Dunya_Muzigi
 ```
 Import into Unreal: step "Dunya muzigi" in `Tools/a9_tn_kur.py`.
