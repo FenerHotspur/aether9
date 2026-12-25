@@ -4933,6 +4933,7 @@ RECEIVER	modtager
 B: Base board	B: Basetavle
 D-pad left: Base board	D-pad venstre: Basetavle
 WALK OUT TO THE PAD	gå ud til rampen
+GET INTO THE VAN	sæt dig ind i varevognen
 WALK TO THE LIFT	gå til elevatoren
 GOING UP	på vej op
 WALK TO THE HATCH	gå til lugen

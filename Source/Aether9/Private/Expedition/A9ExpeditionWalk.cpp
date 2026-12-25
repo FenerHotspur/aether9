@@ -27,15 +27,20 @@ namespace
 	TAutoConsoleVariable<int32> CVarLastLine(TEXT("a9.SonHat"), 0, TEXT("Rampa yürüyüşünde göktaşı patlaması: 0 kariyerde bir kez (altıncı kalkış), 1 bu yürüyüşte, -1 hiç."));
 	// Çıkış tüneli (Tools/a9_tn_mesh.py): ağzı rampadan 330 m ötede, rokete bakar; sabah güneşi (yaw 215, 12 derece) sol önden içeri girer. Yerel eksen: +X çıkış, +Y sol, zemin z = 0.
 	const FVector Mouth(57.0, -325.0, 0.12);
-	constexpr double MouthYaw = -260.0, HallStart = -57.7, HallEnd = -34.0, TunnelEnd = 11.0;
+	constexpr double MouthYaw = -260.0, HallStart = -57.7, HallEnd = -34.0;
 	FVector FromTunnel(const FVector& L) { return Mouth + FRotator(0.0, MouthYaw, 0.0).RotateVector(L); }
 	FVector ToTunnel(const FVector& P) { return FRotator(0.0, MouthYaw, 0.0).UnrotateVector(P - Mouth); }
+	bool In(const FVector& P, double X0, double X1, double Y0, double Y1) { return P.X >= X0 && P.X <= X1 && P.Y >= Y0 && P.Y <= Y1; }
+	// Minibüs ağzın önünde bekler, ön yüzü ve şoför kapısı tünelden çıkana bakar. Kendi ekseni: +X ön, +Y sol, ön teker x = 0.
+	const FVector VanAt(15.3, 4.4, 0.02);
+	constexpr double VanYaw = 152.0;
+	FVector ToVan(const FVector& L) { return FRotator(0.0, VanYaw, 0.0).UnrotateVector(L - VanAt); }
+	bool AtVanDoor(const FVector& L) { const FVector V = ToVan(L); return V.X > -1.0 && V.X < 0.15 && V.Y > 1.0 && V.Y < 1.85; }
 	const FVector CabinetAt(-49.0, -0.5, 1.02);         // koridorun sağ duvarı, tünel ekseninde
 	const FVector AlarmPost(5.0, -20.62, 28.56);       // güverte korkuluğunun önünde
 	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
 	FVector Out(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
 	FVector2D ToArm(const FVector& P) { const FVector2D D = FVector2D(P.X, P.Y) - ArmP; return FVector2D(FVector2D::DotProduct(D, ArmU), FVector2D::DotProduct(D, ArmN)); }
-	bool In(const FVector& P, double X0, double X1, double Y0, double Y1) { return P.X >= X0 && P.X <= X1 && P.Y >= Y0 && P.Y <= Y1; }
 	bool InCage(const FVector& P) { return In(P, CageX - 0.78, CageX + 0.78, CageY - 0.78, CageY + 0.78); }
 	/** Lift: -2 tünelde, -1 aşağıda, 0 yolda, 1 yukarıda. */
 	bool Allowed(const FVector& P, int32 Lift)
@@ -43,7 +48,7 @@ namespace
 		if (Lift < -1) { const FVector L = ToTunnel(P); return
 			// Brifing odası: masa, koltuk ve dosya dolabı yolu keser; kapıdan geçilir.
 			In(L, -58.1, -52.6, -0.85, 1.42) || In(L, -58.1, -53.5, -1.4, -0.8) || In(L, -58.1, -56.55, 1.4, 3.4) || In(L, -53.95, -52.6, 1.4, 3.4) || In(L, -56.6, -55.85, 1.4, 1.95) || In(L, -54.95, -53.9, 1.4, 1.95) || In(L, -53.0, -51.2, 0.86, 1.36) ||
-			(In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25); }
+			(In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25) || (In(L, 1.0, 23.5, -3.3, 3.9) && !In(ToVan(L), -3.9, 1.0, -1.35, 1.35)); }
 		if (InCage(P)) { return true; }
 		if (Lift < 0) { return In(P, -9.9, 10.8, -20.5, -18.7) || In(P, -2.9, 3.1, -18.8, -17.5) || In(P, 9.0, 10.8, -20.5, -11.4) || In(P, 10.5, CageX, CageY - 0.8, CageY + 0.8); }
 		if (Lift > 0)
@@ -77,7 +82,7 @@ void AA9ExpeditionController::EnterTunnel()
 		}
 		// Rampaya götüren minibüs ağzın önünde bekler: ona varınca ekran kararır, güvertede açılır.
 		Yard = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Saha"), Tunnel);   // Kapı 3 kulübesi, tel örgü, projektör kulesi, oksijen küresi
-		Van = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Van"), Tunnel, FTransform(FRotator(0.0, -8.0, 0.0), Out(FVector(16.5, -2.4, 0.02)) * 100.0));
+		Van = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Van"), Tunnel, FTransform(FRotator(0.0, -VanYaw, 0.0), Out(VanAt) * 100.0));
 		Grass = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Cim"), Tunnel, FTransform::Identity, false);
 		// Yangın dolabı: sağ duvarda, E ile açılıp kapanır.
 		for (int32 i = 0; i < 2; ++i)
@@ -161,8 +166,8 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	const double Clock12 = (Dawn < 0.5f ? 33600.0 : 20400.0) + WalkTime;
 	const double Turn[3] = { Clock12 / 43200.0, FMath::Fmod(Clock12, 3600.0) / 3600.0, FMath::FloorToDouble(FMath::Fmod(Clock12, 60.0)) / 60.0 };
 	for (int32 i = 0; i < 3; ++i) { if (Hall[2 + i]) { Hall[2 + i]->SetRelativeRotation(FQuat(FVector::ForwardVector, -Turn[i] * UE_DOUBLE_TWO_PI)); } }
-	// Ağızdan birkaç adım sonra kararır; servis arabasının yolu gösterilmez, güvertede açılır.
-	if (TunnelOut < 0.f) { if (Along > TunnelEnd) { TunnelOut = 0.f; Fade(0.f, 1.f, 0.9f); } return; }
+	// Oyuncu minibüsün kapısına kadar yürür, orada biner; yol gösterilmez, güvertede açılır.
+	if (TunnelOut < 0.f) { if (AtVanDoor(ToTunnel(WalkAt))) { TunnelOut = 0.f; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.40f, 0.85f); Fade(0.f, 1.f, 0.9f); } return; }
 	TunnelOut += Dt;
 	if (TunnelOut > 1.1f) { LeaveTunnel(); Fade(1.f, 0.f, 1.2f); UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA tünelden güverteye, %.0f sn"), WalkTime); }
 }
