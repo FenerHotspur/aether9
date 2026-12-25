@@ -48,7 +48,7 @@ def _():
           'srgb':g('srgb'),'yesil_cevir':g('flip_green_channel'),'sikistirma':str(g('compression_settings')).split('.')[-1].split(':')[0],'adres':str(g('address_x')).split('.')[-1].split(':')[0],'akis':not g('never_stream'),'pot':str(g('power_of_two_mode')),'sonuc':'OK' if not sapma else 'SAPMA '+','.join(sapma)})
 def tx(n): return eal.load_asset(G+'Textures/'+klasor(n)+'/'+n)
 # ------------------------------------------------ parametre koleksiyonu
-SK={'AltKm':100,'RangeKm':0,'Clock':0,'Nit':17000,'Plasma':0,'Cockpit':0,'SplashTime':-1,'Downwash':0,'Dark':0,'Kara':0,'Safak':0,'AlevGuc':0,'Buzlu':0,'Yagis':0,'Karli':0,'DunyaHava':0}
+SK={'AltKm':100,'RangeKm':0,'Clock':0,'Nit':17000,'Plasma':0,'Cockpit':0,'SplashTime':-1,'Downwash':0,'Dark':0,'Kara':0,'Safak':0,'AlevGuc':0,'Buzlu':0,'Yagis':0,'Karli':0,'DunyaHava':0,'Kutup':0}
 VK={'BasisX':(1,0,0),'BasisY':(0,1,0),'BasisZ':(0,0,1),'SunDir':(-.8,-.56,.2),'WakeDir':(0,0,1),'Saha':(0,0,0),'Alev':(0,0,0)}
 @adim('Parametre koleksiyonu')
 def _():
@@ -217,6 +217,19 @@ if(!hit){
  if(Safak.x>.001){float uz=1.-exp(-G.z/16.);s=lerp(s,lerp(dot(s,.333)*float3(.17,.19,.30),sfu*.62,uz),Safak.x);}
  col=s;
 }
+// Kutup ışığı (sahibin CASCADE-09 resmi): üç kıvrımlı perde, kuzeyde. Yeşil 100-160 km (557,7 nm), kırmızı 200-300 km (630 nm), en üstte güneş gören azotun moru. Tools/a9_kutup_dene.py ile aynı hesap.
+if(Kutup.x>.001&&h>60.&&d.y<-.002){
+ float O=R+h,tg=hit?-b-sqrt(max(disc,0.)):1e9,T=Clock.x;
+ [loop] for(int k=0;k<3;k++){
+  float Y0=k==0?-820.:(k==1?-1130.:-1500.),t=Y0/d.y,ax=0.;
+  [loop] for(int j=0;j<3;j++){ax=atan2(d.x*t,O+d.z*t)*R+RangeKm.x;float kv=(f.vn(float3(ax/520.+T*.004,k*7.,T*.01))-.5)*420.+(f.vn(float3(ax/140.-T*.012,k*3.+11.,T*.02))-.5)*120.+(f.vn(float3(ax/38.+T*.03,k*5.+23.,0.))-.5)*26.;t=(Y0+kv)/d.y;}
+  if(t<=0.||t>=tg) continue;
+  float3 kp3=float3(d.x*t,d.y*t,O+d.z*t);float a=length(kp3)-R;if(a<85.||a>450.) continue;
+  float ince=f.vn(float3(ax/17.+T*.03,k*3.,T*.10))*.68+f.vn(float3(ax/5.5-T*.05,k*9.,5.))*.32;float gen=smoothstep(.30,.72,f.vn(float3(ax/330.-T*.006,k*13.+2.,T*.012)));float isn=smoothstep(.25,.85,ince);
+  float yg=smoothstep(94.,108.,a)*exp(-max(a-108.,0.)/(14.+30.*isn))*(.35+.9*isn),kr=smoothstep(120.,210.,a)*exp(-max(a-230.,0.)/60.)*(.55+.45*isn),mr=smoothstep(150.,240.,a)*exp(-max(a-250.,0.)/70.)*isn*isn;
+  float pk=(1.-smoothstep(290.,415.,a+70.*(f.vn(float3(ax/60.,k*4.,8.))-.5)))*min(1./max(abs(d.y),.12),5.)*.30*gen*Kutup.x*(k==0?1.:(k==1?.7:.45))*(1.-smoothstep(-.10,.06,dot(kp3/(R+a),sun)));
+  col+=pk*(yg*float3(.16,1.,.36)+Kutup.x*(kr*float3(.95,.07,.14)*.34+mr*float3(.42,.10,.85)*.22));
+ }}
 float fd=exp(-pow((h-2.2)/.17,2.));col=lerp(col,float3(.74,.78,.82),fd*.9);
 if(inside>.5&&Plasma.x>.01){
  float3 w=normalize(WakeDir.xyz);float ca=dot(d,w);float ra=acos(clamp(ca,-1.,1.))/3.14159;float3 u=normalize(cross(w,float3(.1,1,.2)));float an=atan2(dot(d,cross(w,u)),dot(d,u))/6.28318;
@@ -226,7 +239,7 @@ if(inside>.5&&Plasma.x>.01){
  float fl=.82+.18*sin(T*23.)*sin(T*37.);float p=Plasma.x*fl;
  col+=p*(float3(1.,.36,.13)*(.14+.42*ra+.22*n1)+st*lerp(float3(1.,.40,.14),float3(1.,.80,.66),n2*n2)*2.4+float3(1.,.78,.55)*exp(-ra*8.)*.5);
 }
-return max(col,0.)*Nit.x;''',V=m.n('CameraVectorWS'),mp=('AltKm','RangeKm','Clock','Nit','Plasma','Cockpit','Dark','Kara','Safak','Yagis','DunyaHava','BasisX','BasisY','BasisZ','SunDir','WakeDir'),
+return max(col,0.)*Nit.x;''',V=m.n('CameraVectorWS'),mp=('AltKm','RangeKm','Clock','Nit','Plasma','Cockpit','Dark','Kara','Safak','Yagis','DunyaHava','Kutup','BasisX','BasisY','BasisZ','SunDir','WakeDir'),
      Storm=m.tp('Storm',tx('T_ER_StormDeck_Dikissiz')),Atmos=m.tp('Atmos',tx('T_ER_Atmosfer_Dikissiz')),Ocean=m.tp('Ocean',tx('T_ER_OceanSurface_Dikissiz_Albedo')),Earth=m.tp('Earth',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Yuzey')),EarthM=dogrusal(m.tp('EarthM',eal.load_asset('/Game/_Project/Orbit/Dunya/T_A9_Dunya_Maske'))),Flame=m.tp('Flame',tx('A9_REENTRY_PlasmaPlume_Alpha_01')),V0=m.tp('Vista0',tx('T_ER_StormDeck_Dikissiz')),V1=m.tp('Vista1',tx('T_ER_StormDeck_Dikissiz')),Q0=m.sp('Ceyrek0',-9.),Q1=m.sp('Ceyrek1',-9.),Iz=m.tp('VistaIz',eal.load_asset('/Game/Aether9/Expedition/Vista/T_A9_VistaIz'),msk=True),Bulut=m.n('TextureObjectParameter',parameter_name='DunyaBulut',texture=_bulut(),sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE),Gece=m.n('TextureObjectParameter',parameter_name='VistaGece',texture=eal.load_asset('/Game/Aether9/Expedition/Vista/T_A9_VistaGece'),sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE))
     m.cik(c,'MP_EMISSIVE_COLOR');m.bit()
 # ------------------------------------------------ okyanus

@@ -50,6 +50,7 @@ namespace
 	TAutoConsoleVariable<FString> CVarFrame(TEXT("a9.SeferKadraj"), TEXT(""), TEXT("Test: rampa karesi, metre: x y z bakX bakY bakZ fov (boş = kapalı)"));
 	TAutoConsoleVariable<float> CVarVistaKm(TEXT("a9.VistaKm"), 0.f, TEXT("Test: yörünge altındaki yeri kaydırır (km, Kennedy'den doğuya 0..40030)."));
 	TAutoConsoleVariable<float> CVarVistaSun(TEXT("a9.VistaGunes"), -99.f, TEXT("Test: yörünge altındaki Dünya'da güneşin yüksekliği, derece (-99 = kapalı)."));
+	TAutoConsoleVariable<float> CVarAurora(TEXT("a9.Kutup"), 0.f, TEXT("Kutup ışığı 0-1 (1 = G5 jeomanyetik fırtına)."));
 	TAutoConsoleVariable<float> CVarMood(TEXT("a9.DunyaHava"), -1.f, TEXT("Dünya'nın havası: -1 kendiliğinden değişir, 0 açık (onaylı görünüm), 1 fırtınalı."));
 	constexpr double DeckM = 28.8;              // roketin tabanı, saha sıfırından
 	/** Yenilenen araç modelleri (Tools/a9_av_mesh.py). 1 = karşılaştırma için eski modeller. */
@@ -848,6 +849,7 @@ void AA9ExpeditionController::TickSky(float Dt)
 	if (CVarVistaSun.GetValueOnGameThread() > -90.f) { SunE = FRotator(CVarVistaSun.GetValueOnGameThread(), 205.0, 0.0).Vector(); }
 	SetParam(TEXT("SunDir"), FLinearColor(SunE.X, SunE.Y, SunE.Z));
 	SetParam(TEXT("DunyaHava"), A9EarthMood(Sim.Time));
+	SetParam(TEXT("Kutup"), FMath::Clamp(CVarAurora.GetValueOnGameThread(), 0.f, 1.f));
 	TickDawn();
 
 	// Ay: gerçek açısal büyüklük ve yön.
