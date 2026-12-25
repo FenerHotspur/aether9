@@ -31,3 +31,4 @@ Durum yalnız kanıta göre yazılır. OYUNDA: oyun içi resimde ya da kayıtta 
 | Orman yolu ve bisiklet yolculuğu (16:44) | YARIM | 25 Aralık'ta oyunda görüldü (3 km yol, 1 km kum). 18:01 ve 18:02 istekleri: yol yeni ve açık renk ("beyaz ve yeni bir sayfa açmak gibi olsun hayatta"), ağaçlar daha yeşil, "güneşli rengarenk bir bisiklet yolculuğu": çim, yaban çiçekleri, kelebekler, kum tozu yazıldı, oyunda görülmedi |
 | Sincap (16:49, 5 poz) | YARIM | orman yolunda yazıldı; gölde kıpırdamadan oturana gelen sincap yazıldı; ikisi de oyunda henüz görülmedi |
 | Üs kadrosu (17:03, 12 kişi) | YARIM | modeller ve iş çizelgeleri hazır, oyunda henüz görülmedi; tepkiler, konuşma, amblem sırada |
+| Dünya görevleri müziği (18:53, üç tema, 8 durum, uyarlanır) | YARIM | belge `WORLD_MUSIC.md`; üç tema bestelendi, bisiklet, lagün ve Silo-4 bağlandı; tarihî yer, gün batımı, hazırlık ve geçiş parçaları sırada; sahibin kulağıyla onayı bekliyor |

@@ -15,6 +15,7 @@ namespace A9World
 {
 	/** Kökler: 0-4 Özgürlük (tel, ritim, bas, gitar, geniş), 5-8 Hayret (gök, yaylı, parıltı, zirve), 9-12 İnsanlık (yol, vurma, yaylı, korno). */
 	constexpr int32 StemCount = 13, WonderFirst = 5, HumanFirst = 9;
+	constexpr float FreedomLong = 110.769f, PieceLong = 80.f, FreedomBar = 2.3077f;      // s
 	enum class ETheme : uint8 { None, Freedom, Wonder, Humanity, Both };
 
 	/** Oyuncunun o anki hâli. */
@@ -37,7 +38,6 @@ namespace A9World
 		float Moving = 0.f, Still = 0.f, Rest = 0.f, Drive = 0.f, Duck = 1.f, Played = 0.f;
 		bool bEnding = false;
 		int32 Starts = 0;
-		static constexpr float FreedomLong = 110.769f, PieceLong = 80.f, FreedomBar = 2.3077f;
 		void Tick(float Dt, const FSense& S);
 		/** Bir keşif anı: Hayret, İnsanlık ya da ikisi bir kez baştan sona çalar. Çalan müzik varsa ya da ara yeni başladıysa beklemeden vazgeçer. */
 		bool Reveal(ETheme T, const FSense& S);
