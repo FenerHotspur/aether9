@@ -372,6 +372,10 @@ private:
 	// ---- üssün kadrosu (A9ExpeditionStaff.cpp)
 	void TickStaff(float Dt);
 	void TickMusic();                         // A9ExpeditionMusic.cpp
+	void TickTom(float Dt);                   // A9ExpeditionTom.cpp
+	float TomNext = 3.f, TomStill = 0.f, TomMoon = 0.f, TomDrive = 0.f;
+	int32 TomFalls = 0;
+	FVector TomWas = FVector::ZeroVector;
 	void StaffBody(int32 I, float Dt, const FTransform& RoomNow, const FVector2D& You);
 	void ClearStaff();
 	FString StaffText() const;
@@ -481,6 +485,7 @@ private:
 	float FriendFor = 0.f, FriendStill = 0.f, FriendWay = 0.f, FriendRest = 0.f, FriendYaw = 0.f, FriendTurn = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Friend[5];
 	FVector InTunnelFrame(const FVector& P) const;
+	static FVector FromTunnelFrame(const FVector& L);
 	bool bSeated = false;
 	float SeatFor = 0.f, FishIn = 6.f, FishAge = -1.f;
 	FVector FishFrom = FVector::ZeroVector, FishV = FVector::ZeroVector;

@@ -1,0 +1,53 @@
+// A9ExpeditionTom.cpp - seferde yaşanan anları Thomas'a haber verir. Söyleyip söylememeye A9TomVoice karar verir (bir kez, sessiz bir anda).
+
+#include "Expedition/A9ExpeditionController.h"
+
+#include "Expedition/A9SurfaceAstronaut.h"
+#include "Player/A9Fall.h"
+#include "Talk/A9TomVoice.h"
+
+void AA9ExpeditionController::TickTom(float Dt)
+{
+	TomNext -= Dt;
+	if (TomNext > 0.f) { return; }
+	TomNext = 0.25f;
+	auto Say = [this](const TCHAR* Key) { UA9TomVoice::Say(this, FName(Key)); };
+
+	if (Tunnel && bWalk && LiftSide < -1)
+	{
+		const FVector Me = bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : InTunnelFrame(WalkAt);
+		const bool bTrail = A9Base::InTrail(Me.X, Me.Y), bSilo = A9Base::InSilo(Me.X, Me.Y);
+		if (bTrail)
+		{
+			const double Along = A9Base::TrailAlong(Me.X, Me.Y);
+			if (Along > 3925.0) { Say(TEXT("lagoon")); }
+			if (!bBike && SquirrelNow.SizeSquared() > 1.0 && FVector::Dist2D(SquirrelNow, Me) < 6.0) { Say(TEXT("squirrel")); }
+		}
+		else if (bSilo) { if (SiloAll > 0.98f) { Say(TEXT("silolamps")); } else if (SiloPower < 0.f) { Say(TEXT("silodark")); } }
+		else if (bSeated) { if (SeatFor > 7.f) { Say(TEXT("lake")); } }
+		else if (Me.X < -8.0 && Me.X > -80.0) { Say(TEXT("tunnel")); }
+		if (bBike && FMath::Abs(BikeNow.V) > 3.0) { Say(TEXT("bike")); }
+		// Selamlayan kadro: görevli önce davrandıysa.
+		for (const FA9StaffOne& S : Staff) { if (S.Body && S.Hello > 0.f && S.Hello < 0.6f && !bBike) { Say(TEXT("greeted")); break; } }
+		// Bir yerde oyalanmak: yanında kimse yokken.
+		const bool bStill = !bBike && !bDriving && !bSeated && FVector::DistSquared(Me, TomWas) < 0.04;
+		TomStill = bStill ? TomStill + 0.25f : 0.f;
+		TomWas = Me;
+		if (TomStill > 45.f && !Staff.ContainsByPredicate([](const FA9StaffOne& S) { return S.Body != nullptr; })) { Say(TEXT("idle")); TomStill = 0.f; }
+	}
+
+	// Uçuş: her aşamanın kendi sessiz anı.
+	if (Phase == EA9ExPhase::EarthOrbit) { if (PhaseTime > 2.f && PhaseTime < 12.f) { Say(TEXT("cutoff")); } else if (PhaseTime > 50.f) { Say(TEXT("earth")); } }
+	else if (Phase == EA9ExPhase::Outbound) { if (PhaseTime > 20.f) { Say(TEXT("cardlost")); } if (PhaseTime > 110.f) { Say(TEXT("openmic")); } if (PhaseTime > 200.f) { Say(TEXT("switches")); } }
+	else if (Phase == EA9ExPhase::LunarOrbit) { if (PhaseTime > 15.f && GetEarthSignal() <= 0.0) { Say(TEXT("farside")); } }
+	else if (Phase == EA9ExPhase::LunarAscent) { if (PhaseTime > 25.f) { Say(TEXT("liftoff")); } }
+	else if (Phase == EA9ExPhase::Inbound) { if (PhaseTime > 40.f) { Say(TEXT("home")); } }
+	else if (Phase == EA9ExPhase::Surface && IsValid(Astronaut) && Astronaut->IsActive())
+	{
+		const AA9SurfaceAstronaut* A = Astronaut.Get();
+		if (!A->IsAboard()) { TomMoon += 0.25f; if (TomMoon > 1.5f) { Say(TEXT("firststep")); } if (TomMoon > 150.f) { Say(TEXT("marble")); } }
+		if (const UA9Fall* F = A->GetFall()) { if (F->Falls > TomFalls) { Say(TEXT("fell")); } TomFalls = F->Falls; }
+		if (A->IsDriving()) { TomDrive += 0.25f; if (TomDrive > 6.f) { Say(TEXT("rover")); } } else if (TomDrive > 20.f) { Say(TEXT("parked")); TomDrive = 0.f; }
+		if (A->GetOxygen() < 0.25f && A->GetOxygen() > 0.f) { Say(TEXT("lowair")); }
+	}
+}

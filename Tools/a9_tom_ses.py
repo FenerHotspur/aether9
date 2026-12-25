@@ -38,14 +38,14 @@ def kirp(x):
 def cumle(t,ref):
     """en iyi söyleyiş: önce doğru duyulan, sonra ezgisi düz ve temposu ağır olan"""
     en=None;w=max(1,len(t.split()))
-    for s in range(1,9):
+    for s in range(1,7):
         x=kirp(soyle(t,ref,s*7+3));n=len(x)/SR
         if n<.12 or n>w*.62+1.1: continue
         r=difflib.SequenceMatcher(None,' '.join(kelime(t)),' '.join(kelime(duy(x)))).ratio();f,_,_=librosa.pyin(x,fmin=55,fmax=300,sr=SR,frame_length=2048);f=f[~np.isnan(f)]
         oy=12*np.std(np.log2(f/np.median(f))) if len(f)>6 else 3.;son=12*np.log2(np.median(f[-6:])/np.median(f)) if len(f)>12 else 0.
         puan=-6*max(0,.9-r)-abs(oy-2.1)*.35-max(0,son)*.10*(t[-1]!='?')-abs(n/w-.40)*1.2
         if en is None or puan>en[0]: en=(puan,x,r,s)
-        if r>.93 and puan>-.55 and s>=3: break
+        if r>.93 and puan>-.75 and s>=2: break
     return en
 def telsiz(x):
     from scipy.signal import butter,sosfilt

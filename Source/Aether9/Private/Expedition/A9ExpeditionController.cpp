@@ -464,6 +464,7 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 	if (const UA9FilmSubsystem* Films = GetWorld()->GetSubsystem<UA9FilmSubsystem>(); Films && Films->IsPlaying()) { return; }
 	Clock += Dt;
 	PhaseTime += Dt;
+	TickTom(Dt);
 	if ((VistaIn[0] >= 0 || VistaIn[1] >= 0) && Sim.EarthAltitude() > 8.0e6) { DropVista(); }
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	if (Phase != EA9ExPhase::Surface && PC && (PC->WasInputKeyJustPressed(EKeys::Enter) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom))) { bProceed = true; }

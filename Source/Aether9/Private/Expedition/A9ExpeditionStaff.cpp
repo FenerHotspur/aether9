@@ -136,7 +136,7 @@ void AA9ExpeditionController::TickStaff(float Dt)
 		const FA9StaffOne& S = Staff[BesideWho];
 		const FVector Side = FRotator(0.0, S.Yaw, 0.0).Vector();
 		const FVector2D At(S.P.X * 0.01 - Side.Y * BesideFar, -(S.P.Y * 0.01 + Side.X * BesideFar)), To = FVector2D(S.P.X * 0.01, -S.P.Y * 0.01) - At;
-		WalkAt = FromTunnel(FVector(At.X, At.Y, 0.0));
+		WalkAt = FromTunnelFrame(FVector(At.X, At.Y, 0.0));
 		WalkYaw = 260.0 - FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)); WalkPitch = -9.0;
 	}
 }

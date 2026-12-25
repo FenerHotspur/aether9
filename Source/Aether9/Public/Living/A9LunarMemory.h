@@ -119,6 +119,8 @@ struct AETHER9_API FA9LunarMemoryRecord
 	/** Yeri değişen eşyalar, en çok 200. */
 	UPROPERTY() TArray<FA9ThingSave> Things;
 	UPROPERTY() FA9CaveRecord Cave;
+	/** Thomas'ın kendi kendine söyledikleri: anahtar ve kaç kez (A9TomVoice). */
+	UPROPERTY() TMap<FName, uint8> Tom;
 };
 
 UCLASS()

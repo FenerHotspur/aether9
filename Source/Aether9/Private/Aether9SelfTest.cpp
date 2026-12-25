@@ -86,6 +86,7 @@
 #include "Library/A9Books.h"
 #include "Talk/A9TalkMind.h"
 #include "Talk/A9CrewVoice.h"
+#include "Talk/A9TomVoice.h"
 #include "Talk/A9ShipTalk.h"
 #include "Health/A9GymRoom.h"
 #include "Audio/A9SoundscapeSubsystem.h"
@@ -779,6 +780,7 @@ namespace
 						{ FString DefText; const bool bDef = A9Defense::SelfTest(DefText); X.Check(TEXT("gezegen savunmasi: DART ve Celyabinsk ile olculur"), bDef, DefText); }
 						FString ShipText; const bool bShipOk = A9ShipTalk::SelfTest(ShipText);
 						{ FString VoiceText; const bool bVoice = A9CrewVoice::SelfTest(VoiceText); X.Check(TEXT("murettebat sesi: kayitli cumleler acilir"), bVoice, VoiceText); }
+						{ FString TomText; const bool bTom = A9Tom::SelfTest(TomText); X.Check(TEXT("Thomas: her sozun sesi ve uc dilde altyazisi var"), bTom, TomText); }
 						X.Check(TEXT("gemi sohbeti: uc dil, kadro, hafiza, barisma, yineleme yok"), bShipOk, ShipText);
 						FString DroneText; const bool bDroneOk = A9Drone::Test(DroneText);
 						X.Check(TEXT("drone: Ay iticisi, Mars pervanesi, donus, telsiz, rota"), bDroneOk, DroneText);
