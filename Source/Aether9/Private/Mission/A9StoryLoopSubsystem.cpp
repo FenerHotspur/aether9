@@ -119,6 +119,18 @@ namespace
 			UE_LOG(LogA9Story, Display, TEXT("[A9] Hikâye aşaması: %s"), UA9StoryLoopSubsystem::PhaseName(S->GetPhase()));
 		}));
 
+	FAutoConsoleCommandWithWorldAndArgs CmdSky(TEXT("a9.Gok"), TEXT("Gök ışığı: durum | yenile (sahneyi yeniden yakalar)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			for (TActorIterator<ASkyLight> It(World); It; ++It)
+			{
+				USkyLightComponent* Sky = It->GetLightComponent();
+				if (!Sky) { continue; }
+				if (Args.Num() && Args[0] == TEXT("yenile")) { Sky->SetCaptureIsDirty(); }
+				UE_LOG(LogTemp, Display, TEXT("[A9] GOK %s: şiddet %.3f, görünür %d, hareket %d, kaynak %d, sürekli %d, yer %s"), *It->GetName(), Sky->Intensity, Sky->IsVisible(), static_cast<int32>(Sky->Mobility), static_cast<int32>(Sky->SourceType), Sky->bRealTimeCapture, *It->GetActorLocation().ToCompactString());
+			}
+		}));
+
 	FAutoConsoleCommandWithWorldAndArgs CmdOrbit(
 		TEXT("a9.Yorunge"),
 		TEXT("Yörünge yaklaşması: a9.Yorunge 0 (kapalı) | 1 (açık, baştan) | atla (yüzeye geç) | zemin0 / zemin1 (uzak ufuk küresi) | durum"),
