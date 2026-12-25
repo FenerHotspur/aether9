@@ -5,7 +5,7 @@ milestone: Development build
 category: ENVIRONMENTS
 summary: Behind the tunnel there is now a whole base. You can walk it, drive it, or take the bicycle to the sea.
 media: forest-road, forest-sand-road, silo-4, base-lake
-commit: 9f13bea
+commit: b0bfd7f
 order: 26
 ---
 This morning the walk to the rocket was one road. By the evening there was a town beside it.
