@@ -27,6 +27,8 @@ public:
 
 	/** Şimdi bir tane düşür. DistanceM <= 0: rastgele. false = burada olmaz (menü, film, uzay). */
 	bool StrikeMoon(double DistanceM = 0.0);
+	/** Yakına düşen mikro göktaşı (sahibin A9-L-MIC-001 resmi): 70 ms parlama, dar koni, duman yok. bFlash = false: uzak çarpmadan savrulan yavaş tane, parlamaz. */
+	bool StrikeNear(double DistanceM = 0.0, bool bFlash = true);
 	bool StreakBelow();
 	/** Kalkışta, bulutların üstünde: başın üstünde, 95 km'de yanan tek bir iz. Bakılan göğün kıyısından geçer; ses gelmez (hava yolu en az beş dakika). */
 	bool StreakAbove();
@@ -53,6 +55,9 @@ private:
 
 	EKind Kind = EKind::None;
 	float Age = 0.f, Life = 0.f, Power = 1.f, TremorAt = -1.f;
+	/** 1: ufuktaki büyük çarpma. Yakındakinde küçük: bütün ölçüler bununla çarpılır. */
+	float Scale = 1.f;
+	bool bShine = true;
 	FVector At = FVector::ZeroVector, SkyA = FVector::ZeroVector, SkyB = FVector::ZeroVector;
 	TArray<FClod> Clods;
 	int32 Moons = 0, Earths = 0;

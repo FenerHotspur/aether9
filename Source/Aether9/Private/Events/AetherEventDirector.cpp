@@ -260,6 +260,7 @@ void UAetherEventDirectorSubsystem::Run(float Dt)
 		if (Stage == 1 && Left <= 0.0)
 		{
 			Stage = 2;
+			if (Sky && !Now.bInAir) { Sky->StrikeNear(0.0, false); }        // savrulan taneler çevreye de düşer
 			const bool bShelter = Now.bInAir || Now.bDriving || A->IsSheltered();
 			if (!bShelter)
 			{

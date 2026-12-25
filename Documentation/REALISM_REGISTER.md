@@ -176,3 +176,12 @@ Every row marked wrong or decorative is work, not a feature.
 **Chosen, not measured.** Number and height of the arms, size and distance of the tanks (oxygen and hydrogen about 690 m apart), fence at 440 m.
 **Limits.** All arms move together; on real rockets several of them move after first motion. Pumps, tanks and the substation are scenery: no fuelling simulation. The mission control console of the pack is not built.
 **Tests.** See MILESTONES for the date it was seen in the game.
+
+## Weather library (owner's pictures, 25 December 2026)
+| Subject | Reference | Model | Simplified or chosen | State |
+|---|---|---|---|---|
+| Blue sunset on Mars | Fine dust scatters blue light forward (Pathfinder, Spirit, Curiosity pictures) | Sky formula fitted with least squares to the owner's picture A9-M-ATM-001 | The picture is a generated reference, not a measurement | Written |
+| Time of day on Mars | One turn in 24.66 h | Each drone flight falls on the next local hour of a fixed sequence, 7.0 to 18.3 | Highest sun 45 degrees is a chosen season and latitude | Written |
+| Morning frost on Mars | Thin water frost seen by Viking 2 and Phoenix | Sits on surfaces that face up, gone when the sun has climbed | Thickness and patches are chosen | Written |
+| Small meteoroid near the player | Bodies of a centimetre at 10 to 70 km/s give a flash far below a second and a cone of soil without smoke | 70 ms flash, 45 to 58 degree cone, every clod flies its own parabola at 1.62 m/s2, never closer than about 12 m | **Far more frequent than in reality**; grains thrown from a distant impact are slow and do not flash | Written |
+| Solar wind | The Moon has no global magnetic field: the wind hits the surface and is absorbed, an empty wake stays behind (ARTEMIS, Kaguya, Chandrayaan-1) | Not built. The owner's picture shows the wind bending round the Moon, which is not what happens there | Will be an instrument view, not weather | Open |

@@ -36,7 +36,7 @@ namespace
 	// Bölüm yeniden yüklenince sayaç sıfırlanmasın diye dünyanın dışında tutulur (oynanan süre, sn).
 	float MeteorWait = -1.f;
 
-	FAutoConsoleCommandWithWorldAndArgs CmdMeteor(TEXT("a9.Meteor"), TEXT("Göktaşı: durum | ay [metre] | yorunge | kalkis"),
+	FAutoConsoleCommandWithWorldAndArgs CmdMeteor(TEXT("a9.Meteor"), TEXT("Göktaşı: durum | ay [metre] | yakin [metre] | yorunge | kalkis"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			UA9MeteorSubsystem* M = World ? World->GetSubsystem<UA9MeteorSubsystem>() : nullptr;
@@ -44,6 +44,7 @@ namespace
 			const FString A = Args.Num() ? Args[0] : TEXT("durum");
 			bool bOk = true;
 			if (A == TEXT("ay")) { bOk = M->StrikeMoon(Args.Num() > 1 ? FCString::Atod(*Args[1]) : 0.0); }
+			else if (A == TEXT("yakin")) { bOk = M->StrikeNear(Args.Num() > 1 ? FCString::Atod(*Args[1]) : 0.0); }
 			else if (A == TEXT("yorunge")) { bOk = M->StreakBelow(); }
 			else if (A == TEXT("kalkis")) { bOk = M->StreakAbove(); }
 			UE_LOG(LogA9Meteor, Display, TEXT("[A9] GOKTASI %s: %s"), bOk ? TEXT("tamam") : TEXT("burada olmaz"), *M->DebugText());
@@ -135,6 +136,63 @@ void UA9MeteorSubsystem::Clear()
 	Clods.Reset();
 	Kind = EKind::None;
 	TremorAt = -1.f;
+	Scale = 1.f;
+	bShine = true;
+}
+
+bool UA9MeteorSubsystem::StrikeNear(double DistanceM, bool bFlash)
+{
+	bool bMoon = false;
+	FQuat F;
+	double Alt = 0.0;
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
+	if ((Kind != EKind::None && (bFlash || Kind != EKind::Moon)) || !Allowed() || InSpace(bMoon, F, Alt) || AA9ExpeditionController::IsExternalMission(GetWorld()) && AA9ExpeditionController::IsSpaceStage(GetWorld()) || !PC || !PC->PlayerCameraManager || !Moon) { return false; }
+	const FVector Eye = PC->PlayerCameraManager->GetCameraLocation();
+	FVector Spot, N = FVector::UpVector;
+	bool bClear = false;
+	for (int32 Try = 0; Try < 10 && !bClear; ++Try)
+	{
+		const double Dist = DistanceM > 0.0 ? DistanceM : FMath::FRandRange(18.0, 45.0);
+		const double Way = PC->PlayerCameraManager->GetCameraRotation().Yaw + FMath::FRandRange(-26.0, 26.0);
+		if (!Moon->GroundAt(Eye + FRotator(0, Way, 0).Vector() * Dist * 100.0, Spot, N) || FMath::Abs(Spot.Z - Eye.Z) > 1200.0) { continue; }
+		// Göz ile arası açık ve üstü kapalı değil: yapının ya da aracın içine düşmez.
+		FHitResult Hit;
+		FCollisionQueryParams Q(SCENE_QUERY_STAT(A9MeteorNear), false);
+		if (const APawn* P = PC->GetPawn()) { Q.AddIgnoredActor(P); }
+		if (const AActor* V = PC->GetViewTarget()) { Q.AddIgnoredActor(V); }
+		const FVector Over = Spot + FVector(0, 0, 60.0);
+		bClear = !GetWorld()->LineTraceSingleByChannel(Hit, Eye, Over, ECC_Visibility, Q) && !GetWorld()->LineTraceSingleByChannel(Hit, Over, Over + FVector(0, 0, 6000.0), ECC_Visibility, Q);
+	}
+	if (!bClear) { return false; }
+	Clear();
+	if (!Build()) { return false; }
+	At = Spot; Kind = EKind::Moon; Age = 0.f; Life = 24.f; bShine = bFlash; Scale = 0.006f;
+	Power = FMath::FRandRange(0.8f, 1.2f);
+	TremorAt = static_cast<float>(FVector::Dist(At, Eye) * 0.01 / 200.0);        // gevşek regolitte dalga yavaştır
+	Clods.SetNum(260);
+	for (FClod& X : Clods)
+	{
+		const double Fast = FMath::Pow(FMath::FRand(), 2.4f), Speed = (1.2 + 11.0 * Fast) * Power * 100.0;
+		X.P = At;
+		X.V = FRotator(FMath::FRandRange(43.0, 58.0), FMath::FRandRange(0.0, 360.0), 0).Vector() * Speed;
+		X.Size = FMath::Lerp(FMath::FRandRange(0.10f, 0.22f), FMath::FRandRange(0.015f, 0.05f), static_cast<float>(FMath::Sqrt(Fast))) * Power;
+		X.bDown = false;
+	}
+	Dust->ClearInstances();
+	for (int32 i = 0; i < Clods.Num(); ++i) { Dust->AddInstance(FTransform(FQuat::Identity, At, FVector(0.001)), true); }
+	if (UMaterialInterface* Splash = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Expedition/Materials/M_EX_Supurme.M_EX_Supurme"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+	{
+		if (ADecalActor* D = GetWorld()->SpawnActor<ADecalActor>(At, FRotator(-90, FMath::FRandRange(0.0, 360.0), 0)))
+		{
+			D->SetDecalMaterial(Splash);
+			D->GetDecal()->DecalSize = FVector(60.0, 95.0 * Power, 95.0 * Power);
+			D->SetLifeSpan(1800.f);
+		}
+	}
+	++Moons;
+	UE_LOG(LogA9Meteor, Display, TEXT("[A9] Yakına %s: %.0f m"), bFlash ? TEXT("mikro göktaşı") : TEXT("savrulan tane"), FVector::Dist(At, Eye) * 0.01);
+	return true;
 }
 
 bool UA9MeteorSubsystem::StrikeMoon(double DistanceM)
@@ -270,19 +328,20 @@ bool UA9MeteorSubsystem::StreakAbove()
 void UA9MeteorSubsystem::TickMoon(float Dt, const FVector& Eye)
 {
 	// Parlama: 0,05 sn'de tepe, sonra hızla söner. Büyük olaylarda gerçek parlamalar da bir saniye kadar sürer.
-	const float Flash = Age < 0.05f ? Age / 0.05f : FMath::Exp(-(Age - 0.05f) * 3.4f);
-	const bool bLit = Age < 2.2f;
+	const bool bNear = Scale < 1.f;
+	const float Flash = bNear ? (bShine ? FMath::Clamp(1.f - Age / 0.07f, 0.f, 1.f) : 0.f) : (Age < 0.05f ? Age / 0.05f : FMath::Exp(-(Age - 0.05f) * 3.4f));
+	const bool bLit = bNear ? bShine && Age < 0.09f : Age < 2.2f;
 	const FVector To = (Eye - At).GetSafeNormal();
 	Glow->SetVisibility(bLit);
 	Light->SetVisibility(bLit);
 	if (bLit)
 	{
-		const double Size = (110.0 + 420.0 * Flash) * Power;      // m; parlak çekirdek bunun beşte biri
-		Glow->SetWorldTransform(FTransform(FRotationMatrix::MakeFromZX(To, FVector::UpVector).ToQuat(), At + FVector(0, 0, 2200.0) + To * 3000.0, FVector(Size, Size, 1.0)));
+		const double Size = (110.0 + 420.0 * Flash) * Power * Scale;      // m; parlak çekirdek bunun beşte biri
+		Glow->SetWorldTransform(FTransform(FRotationMatrix::MakeFromZX(To, FVector::UpVector).ToQuat(), At + (FVector(0, 0, 2200.0) + To * 3000.0) * Scale, FVector(Size, Size, 1.0)));
 		GlowMID->SetScalarParameterValue(TEXT("Guc"), Flash * 9.f * Power);
 		GlowMID->SetScalarParameterValue(TEXT("Cizgi"), 0.f);
-		Light->SetWorldLocation(At + FVector(0, 0, 2500.0));
-		Light->SetIntensity(Flash * 2.2e9f * Power);
+		Light->SetWorldLocation(At + FVector(0, 0, bNear ? 30.0 : 2500.0));
+		Light->SetIntensity(Flash * (bNear ? 6.0e6f : 2.2e9f) * Power);
 	}
 	const FQuat Face = FRotationMatrix::MakeFromZX(To, FVector::UpVector).ToQuat();
 	int32 Up = 0;
@@ -296,9 +355,9 @@ void UA9MeteorSubsystem::TickMoon(float Dt, const FVector& Eye)
 			C.bDown = C.V.Z < 0.0 && C.P.Z < At.Z;
 			++Up;
 		}
-		const float Alpha = C.bDown ? 0.f : FMath::Clamp(Age * 4.f, 0.f, 1.f) * FMath::Clamp(1.15f - Age / 70.f, 0.f, 1.f) * (C.V.Size() > 2500.0 ? 1.f : 0.85f);
+		const float Alpha = C.bDown ? 0.f : FMath::Clamp(Age * 4.f, 0.f, 1.f) * FMath::Clamp(1.15f - Age / (bNear ? 22.f : 70.f), 0.f, 1.f) * (C.V.Size() > 2500.0 ? 1.f : 0.85f);
 		// Parça uçarken biraz dağılır.
-		const double S = C.Size * (0.35 + 0.65 * FMath::Min(Age * 0.5, 1.0) + Age * 0.03);
+		const double S = C.Size * (0.35 + 0.65 * FMath::Min(Age * 0.5, 1.0) + Age * (bNear ? 0.f : 0.03f));
 		Dust->UpdateInstanceTransform(i, FTransform(Face, C.P, FVector(C.bDown ? 0.001 : S)), true, false, true);
 		Dust->SetCustomDataValue(i, 0, Alpha, false);
 	}
@@ -338,7 +397,8 @@ void UA9MeteorSubsystem::TickSky(float Dt, const FVector& Eye)
 void UA9MeteorSubsystem::Tremble()
 {
 	// Ses değil: bota ve koltuğa gelen titreşim. Çok kısık çalınır; seyir odasındaki fincanlar şıngırdar.
-	if (USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Expedition/Audio/SW_EX_YerTitresimi.SW_EX_YerTitresimi"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, 0.55f * Power); }
+	if (USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Expedition/Audio/SW_EX_YerTitresimi.SW_EX_YerTitresimi"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, (Scale < 1.f ? 0.10f : 0.55f) * Power); }
+	if (Scale < 1.f) { return; }
 	for (TActorIterator<AA9Lounge> It(GetWorld()); It; ++It) { It->Rattle(Power); }
 	UE_LOG(LogA9Meteor, Display, TEXT("[A9] Zemin titredi"));
 }
@@ -362,5 +422,5 @@ void UA9MeteorSubsystem::Tick(float Dt)
 	MeteorWait -= Dt;
 	if (MeteorWait > 0.f) { return; }
 	// Uygun yerde değilsek (ara yol, dönüş) bir dakika sonra yeniden bakılır.
-	MeteorWait = StreakBelow() || StrikeMoon() ? NextGap() : 60.f;
+	MeteorWait = StreakBelow() || (FMath::FRand() < 0.3f && StrikeNear()) || StrikeMoon() ? NextGap() : 60.f;
 }
