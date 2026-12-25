@@ -6,10 +6,12 @@ exec(_e.split("@adim('Dunya malzemeleri')")[0])
 def kaydet(): json.dump(R,open(P+'Saved/A9_MH_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
 G='/Game/Aether9/Crew/';KI=P+'Kaynak_Varliklar/Ekip/Beden/';T=unreal.TextureCompressionSettings;MEL=unreal.MaterialEditingLibrary;AT=unreal.AssetToolsHelpers.get_asset_tools()
 unreal.SystemLibrary.execute_console_command(None,'Interchange.FeatureFlags.Import.FBX 0')
-KISI=sorted(f[3:-4] for f in os.listdir(KI+'Modeller') if f.endswith('.fbx'));R['kisi']=KISI
+KISI=sorted(f[3:-4] for f in os.listdir(KI+'Modeller') if f.endswith('.fbx'));YENI=[k for k in KISI if not eal.does_asset_exist(G+'Meshes/SK_'+k)];HEP=os.path.exists(P+'Saved/A9_MH_Hepsi.txt') or not YENI
+if not HEP: KISI=YENI                                                      # yeni gelen varsa yalnız o alınır, malzemelere dokunulmaz
+R['kisi']=KISI
 @adim('Dokular')
 def _():
-    for f in sorted(x for x in os.listdir(KI+'Dokular') if x.endswith('.png')):
+    for f in sorted(x for x in os.listdir(KI+'Dokular') if x.endswith('.png') and(HEP or x[2:7] in KISI)):
         n=f[:-4];x=iceri(KI+'Dokular/'+f,'Textures',n);nr=n.endswith('_N');ms=n.endswith('SRMF') or n.endswith('_Hair')
         x.set_editor_property('srgb',not(nr or ms));x.set_editor_property('compression_settings',T.TC_NORMALMAP if nr else (T.TC_BC7 if ms else T.TC_DEFAULT));eal.save_loaded_asset(x)
 ISIK='float3 n=normalize(N0);float3 v=normalize(V);float3 u=normalize(Yuk);float3 l=normalize(u*.85+v*.45);float nl=dot(n,l);float hm=.5+.5*dot(n,u);float nv=saturate(dot(n,v));float3 h=normalize(l+v);float nh=saturate(dot(n,h));'
@@ -25,6 +27,7 @@ def malzeme(ad,kod,maske=None,**k):
     m.cik(m.h(kod+PE+';',**a),'MP_EMISSIVE_COLOR');m.bit();return m
 @adim('Malzemeler')
 def _():
+    if not HEP: return
     malzeme('M_MH_Deri',ISIK+'float w=saturate((nl+.42)/1.42);float3 k=float3(pow(w,1.),pow(w,1.16),pow(w,1.28));float3 i=.26+hm*float3(.72,.69,.64)+k*float3(1.02,.96,.88);float s=pow(nh,26.)*.10+pow(1.-nv,4.)*.10;return (T0.rgb*i+s*float3(1.,.95,.88))*.60*Guc')
     malzeme('M_MH_Kumas',ISIK+'float w=saturate((nl+.15)/1.15);float3 i=.14+hm*float3(.50,.47,.42)+w*float3(1.0,.93,.82);float s=pow(1.-nv,3.)*.05;return (T0.rgb*i+s*float3(.7,.8,1.))*.52*Guc',two_sided=True)      # kumaşın içi de görünür
     malzeme('M_MH_Goz',ISIK+'n=normalize(Nv);nl=dot(n,l);hm=.5+.5*dot(n,u);float3 i=.20+hm*.45+saturate(nl*.6+.4)*.75;i*=1.-.55*smoothstep(.15,.75,dot(n,u));float s=pow(saturate(dot(n,normalize(l+v))),520.)*2.6+pow(saturate(dot(n,normalize(u*.5+cross(u,v)*.6+v))),900.)*.9;return (T0.rgb*i+s)*.40*Guc')

@@ -57,9 +57,27 @@ namespace A9Base
 	int TrailKind(double X, double Y);
 	bool TrailFree(double X, double Y, double Grow);
 	double TrailAlong(double X, double Y);
+	/** Yürünen yüzey: arazi, döşeme ya da kaldırım (m). */
+	double FloorUp(double X, double Y);
 	/** Yoldaki çukurun derinliği (0 ya da eksi, m). */
 	double PotholeDepth(double X, double Y);
 }
+
+/** Üs kadrosundan görünen bir kişi (A9ExpeditionStaff.cpp). Yerler tünelin kendi ekseninde, cm. */
+USTRUCT()
+struct FA9StaffOne
+{
+	GENERATED_BODY()
+	UPROPERTY(Transient) TObjectPtr<class AA9CrewBody> Body;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Prop;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Shade[2];
+	FVector P = FVector::ZeroVector, Plant[2] = { FVector::ZeroVector, FVector::ZeroVector }, From[2] = { FVector::ZeroVector, FVector::ZeroVector }, Foot[2] = { FVector::ZeroVector, FVector::ZeroVector };
+	FVector2D Aside = FVector2D::ZeroVector;
+	double Yaw = 0.0, Speed = 0.0, Hip = 92.0, Up = 0.0;
+	float Step[2] = { 1.f, 1.f }, Beat = 0.f, Met = 0.f, Hello = 0.f, Hold = 0.f;
+	int32 Stop = 0, Times = 0;
+	bool bFirst = true, bThere = false, bMissing = false;
+};
 
 /** Bisikletin hareketli parçaları. */
 USTRUCT()
@@ -345,6 +363,14 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RideMesh[RideCount];
 	int32 RideNow = 0;
 	float DriveAir = 95.f;
+	// ---- üssün kadrosu (A9ExpeditionStaff.cpp)
+	void TickStaff(float Dt);
+	void StaffBody(int32 I, float Dt, const FTransform& RoomNow, const FVector2D& You);
+	void ClearStaff();
+	FString StaffText() const;
+	UPROPERTY(Transient) TArray<FA9StaffOne> Staff;
+	FVector2D StaffYou = FVector2D::ZeroVector, StaffGo = FVector2D::ZeroVector;
+	float StaffPick = 0.f, StaffBell = 0.f;
 	// ---- orman yolu ve Ulumay Lagünü (A9ExpeditionTrail.cpp)
 	void BuildTrail();
 	void ClearTrail();

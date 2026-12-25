@@ -49,6 +49,8 @@ public:
 	/** El ile hedefi arasında kalan en son uzaklık, cm (ölçüm). */
 	float Miss(int32 Side) const { return Missed[Side]; }
 	FString Report() const;
+	/** Bulunduğu yerin parlaklığı: oda 1, açık hava sahnenin birimiyle. */
+	void SetPower(float Power);
 	/** Ayakta kalçanın yerden yüksekliği, cm. */
 	double HipUp() const;
 
