@@ -1,7 +1,13 @@
 AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development)
 ==============================================================================
 
-YENI: DEMO v40 (25 ARALIK 2026)  -  CIKIS TUNELI
+YENI: DEMO v41 (26 ARALIK 2026)  -  YASAYAN UZAY USSU
+  Dunya ussu     Kontrol merkezinden cik: tunel, meydan, hangar, yeralti silosu, gol ve orman yolu. Minibus ve bisiklet surulur.
+  Yardim         Dugme adlari yalniz gerektiginde cikar. Kolay modda yerde yon oku hedefi gosterir. Acik havada kosmak: Shift / sol cubuga bas.
+  Kumanda        Sag cubuk birakilinca bakis durur. Bakisi ters cevirme: Options menusunde Invert satirlari.
+  Tarihi gorev   Archive > Historical Missions > Soyuz 1 ya da Soyuz 11 > FLY THIS MISSION. Alternatif tarih: plani kur, bos kabinde dene, murettebati eve getir.
+
+ONCEKI: DEMO v40 (25 ARALIK 2026)  -  CIKIS TUNELI
   Ilk kalkis     Gunesli bir sabah. Yeralti koridorunda uyanirsin: kapiya yuru, kendisi acilir. Tuneli gec, minibuse var.
   Gecmek icin    Enter (A). Yurumek: W A S D / sol cubuk. Bakmak: fare / sag cubuk.
   Yasam modulu   Hava kilidinin ic kapisi artik carkli basinc kapisi.
