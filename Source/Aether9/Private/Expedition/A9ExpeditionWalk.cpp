@@ -225,8 +225,8 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 		Cab[2]->SetRelativeRotation(FRotator(-LeverAt.X, 0.0, LeverAt.Y));
 	}
 	const float On = DriveStart > 0.3f ? 1.f : 0.f;
-	Heat = FMath::Min(Heat + Dt / 240.f * On, 0.5f);
-	const float Dial[] = { static_cast<float>(-135.0 + 270.0 * FMath::Min(V * 2.23694 / 80.0, 1.0)), -60.f + 120.f * 0.72f * On, -60.f + 120.f * Heat, -60.f + 120.f * (DriveRpm > 400.0 ? 0.45f + 0.1f * static_cast<float>(DriveRpm / 3000.0) : 0.f), -60.f + 120.f * (0.5f * On + (DriveRpm > 400.0 ? 0.08f : -0.18f * On)) };
+	EngineHeat = FMath::Min(EngineHeat + Dt / 240.f * On, 0.5f);
+	const float Dial[] = { static_cast<float>(-135.0 + 270.0 * FMath::Min(V * 2.23694 / 80.0, 1.0)), -60.f + 120.f * 0.72f * On, -60.f + 120.f * EngineHeat, -60.f + 120.f * (DriveRpm > 400.0 ? 0.45f + 0.1f * static_cast<float>(DriveRpm / 3000.0) : 0.f), -60.f + 120.f * (0.5f * On + (DriveRpm > 400.0 ? 0.08f : -0.18f * On)) };
 	for (int32 i = 0; i < 5; ++i) { Needle[i] = FMath::FInterpTo(Needle[i], i && On < 0.5f ? -60.f : Dial[i], Dt, 6.f); if (Cab[3 + i]) { Cab[3 + i]->SetRelativeRotation(FRotator(0.0, 0.0, Needle[i])); } }
 
 	WalkAt = FromTunnel(VanAt); WalkAt.Z = Mouth.Z;
@@ -263,7 +263,7 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 	const FVector2D Way = (Front - Rear).GetSafeNormal();
 	const double Bend = FMath::Acos(FMath::Clamp(FVector2D::DotProduct(Way, (Ahead - Front).GetSafeNormal()), -1.0, 1.0));
 	double Want = FMath::Lerp(6.7, 2.6, FMath::Clamp(Bend / 0.7, 0.0, 1.0));
-	auto Yield = [&](const FVector& L, double Room) { const FVector2D D = FVector2D(L.X, L.Y) - Front; const double F = FVector2D::DotProduct(D, Way), S = FMath::Abs(FVector2D::CrossProduct(Way, D)); if (F > -0.5 && F < 15.0 && S < Room) { Want = FMath::Min(Want, FMath::Sqrt(FMath::Max(2.0 * 2.6 * (F - 4.0), 0.0))); } };
+	auto Yield = [&](const FVector& L, double Wide) { const FVector2D D = FVector2D(L.X, L.Y) - Front; const double F = FVector2D::DotProduct(D, Way), S = FMath::Abs(FVector2D::CrossProduct(Way, D)); if (F > -0.5 && F < 15.0 && S < Wide) { Want = FMath::Min(Want, FMath::Sqrt(FMath::Max(2.0 * 2.6 * (F - 4.0), 0.0))); } };
 	if (bWalk && LiftSide < -1) { Yield(ToTunnel(WalkAt), 1.9); Yield(VanAt, 2.3); }
 	PatrolV = FMath::FInterpConstantTo(PatrolV, static_cast<float>(Want), Dt, Want < PatrolV ? 4.5f : 1.3f);
 	PatrolAt = FMath::Fmod(PatrolAt + PatrolV * Dt, Lap);
