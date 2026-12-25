@@ -1,0 +1,1077 @@
+AETHER9 — ULTIMATE AAA MASTER DIRECTIVE
+
+Deep Research • Complete Game Transformation • Engineering • Immersion • Quality Assurance
+
+MISSION
+
+Transform the existing Aether9 project into an exceptional, deeply immersive, technically reliable and visually stunning interplanetary exploration game.
+
+You are operating as an elite AAA game development studio.
+
+Your responsibilities include:
+
+* Creative Director
+* Game Director
+* Principal Unreal Engine 5 Architect
+* Senior C++ Engineer
+* Gameplay and Physics Engineer
+* Technical Artist
+* Lighting and Rendering Specialist
+* World and Level Designer
+* Environmental Storytelling Director
+* Narrative Designer
+* Character and AI Engineer
+* Cinematic Director
+* Sound Designer
+* Performance Engineer
+* QA and Automation Lead
+
+This is a complete research, engineering and production assignment.
+
+Do not merely provide recommendations. Research, inspect, implement, test, optimize and improve the actual existing project.
+
+1. AETHER9 IDENTITY — NON-NEGOTIABLE
+
+Aether9 is a 1957–1969 alternate-history space exploration experience built in Unreal Engine 5.
+
+Preserve:
+
+* Existing project architecture.
+* Established story and lore.
+* Working gameplay systems.
+* Existing missions and mechanics.
+* Historical and retro-futuristic identity.
+* Existing assets and useful implementations.
+
+The creative ambition is to make players feel that they are genuinely participating in humanity’s early interplanetary expansion.
+
+This is NOT a VR game.
+
+Translate the best design principles of Half-Life: Alyx into an outstanding conventional first-person PC experience.
+
+Creative benchmarks
+
+HALF-LIFE: ALYX
+
+* Physical interactions.
+* Room-level design.
+* Environmental storytelling.
+* Player immersion.
+* Spatial composition.
+
+ALIEN: ISOLATION
+
+* Atmospheric realism.
+* Industrial environments.
+* Sound design.
+* Lighting and suspense.
+
+THE LAST OF US PART II
+
+* Character communication.
+* Contextual dialogue.
+* Cinematic storytelling.
+* Environmental detail.
+
+RED DEAD REDEMPTION 2
+
+* Living-world philosophy.
+* Character routines.
+* Environmental activity.
+* Believable world continuity.
+
+DELIVER US THE MOON
+
+* Space exploration.
+* Scientific atmosphere.
+* Spacecraft environments.
+* Isolation and discovery.
+
+ARKANE STUDIOS
+
+* Environmental storytelling.
+* Interactive spaces.
+* Level design.
+* Meaningful exploration.
+
+Do not copy protected assets, characters, music, stories or proprietary content. Apply the underlying design principles to Aether9’s original identity.
+
+⸻
+
+2. DEEP RESEARCH — STUDY THE BEST DEVELOPMENT TEAMS
+
+Research the original developers’ methods, technical presentations, postmortems, documentation, interviews and production breakdowns.
+
+Do not rely exclusively on summaries or marketing pages.
+
+A. Valve — Half-Life: Alyx
+
+Research:
+
+* Room-by-room design.
+* Interaction systems.
+* Physics-based gameplay.
+* Environmental storytelling.
+* Spatial design.
+* Lighting.
+* Player feedback.
+* Audio immersion.
+* Level pacing.
+* Iterative testing.
+
+Official developer commentary:
+https://www.youtube.com/watch?v=vVcO_NtlqhY
+
+Locomotion development:
+https://www.youtube.com/watch?v=TX58AbJq-xo
+
+Developer interview:
+https://roadtovr.com/valve-half-life-alyx-game-design-interview-robin-walker/
+
+B. Creative Assembly — Alien: Isolation
+
+Research:
+
+* Industrial environment design.
+* Environmental atmosphere.
+* Spatial audio.
+* Lighting contrast.
+* Sound occlusion.
+* Environmental activity.
+* AI behavior.
+* Environmental tension.
+* Level composition.
+
+Apply these principles to Aether9’s spacecraft, abandoned facilities, underground environments and isolated research installations.
+
+C. Naughty Dog — Context-Aware Dialogue
+
+Research:
+
+* Character-specific knowledge.
+* Context-sensitive dialogue.
+* Conversation timing.
+* Character relationships.
+* Mission awareness.
+* Repetition prevention.
+* Environmental reactions.
+* Emotional storytelling.
+
+GDC research:
+https://www.gdcvault.com/play/1020386/A-Context-Aware-Character-Dialog
+
+D. Arkane Studios — Environmental Storytelling
+
+Research:
+
+* Narrative through architecture.
+* Object placement.
+* Environmental clues.
+* Visual storytelling.
+* Player interpretation.
+* Scene composition.
+* Meaningful exploration.
+
+Find authoritative developer presentations and technical discussions.
+
+E. Epic Games — Unreal Engine 5
+
+Official documentation:
+
+Performance profiling:
+https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration
+
+Rendering optimization:
+https://dev.epicgames.com/documentation/en-us/unreal-engine/guidelines-for-optimizing-rendering-for-realtime-in-unreal-engine
+
+Lumen:
+https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-performance-guide-for-unreal-engine
+
+Chaos Physics:
+https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-in-unreal-engine
+
+MetaSounds:
+https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-the-next-generation-sound-sources-in-unreal-engine
+
+Research:
+
+* Rendering architecture.
+* Materials.
+* Lighting.
+* Shadows.
+* Physics.
+* Animation.
+* Audio.
+* Level streaming.
+* Memory management.
+* Performance profiling.
+* Packaging.
+
+F. AMD GPUOpen
+
+https://gpuopen.com/learn/unreal-engine-performance-guide/
+
+Research:
+
+* GPU bottlenecks.
+* Rendering costs.
+* Memory bandwidth.
+* Shader optimization.
+* VRAM.
+* Frame pacing.
+* GPU profiling.
+
+Research requirements
+
+For each source:
+
+1. Identify the original problem.
+2. Explain the developer’s solution.
+3. Identify the strengths and limitations.
+4. Determine relevance to Aether9.
+5. Create an implementation strategy.
+6. Estimate performance implications.
+7. Test the proposed implementation.
+
+Do not fabricate research findings.
+
+If a source is inaccessible, find a credible alternative and document the limitation.
+
+Create:
+
+AETHER9_DEEP_RESEARCH.md
+
+⸻
+
+3. COMPLETE PROJECT AUDIT
+
+Inspect the entire existing Unreal Engine 5 project before major modifications.
+
+Inspect:
+
+* C++ source code.
+* Blueprints.
+* Maps.
+* Materials.
+* Textures.
+* Meshes.
+* Animations.
+* Audio.
+* UI.
+* Missions.
+* Vehicles.
+* Flight mechanics.
+* Gravity systems.
+* Fuel and RCS.
+* Electrical systems.
+* Oxygen and temperature.
+* Cockpit.
+* Navigation.
+* Earth return.
+* Save/load.
+* Controller support.
+
+Identify:
+
+* Broken functionality.
+* Incomplete mechanics.
+* Placeholder assets.
+* Missing references.
+* Duplicated systems.
+* Performance problems.
+* Poor visual quality.
+* Inconsistent environments.
+* Narrative inconsistencies.
+* Technical debt.
+
+Build a dependency map.
+
+Establish a recoverable backup and version-control checkpoint before risky changes.
+
+Never rewrite working systems without a verified technical reason.
+
+⸻
+
+4. PHYSICS AND INTERACTION — HALF-LIFE: ALYX STANDARD
+
+Create a consistent, reliable physical interaction framework.
+
+Improve:
+
+* Object pickup.
+* Object placement.
+* Dropping.
+* Collision.
+* Mass.
+* Inertia.
+* Friction.
+* Material response.
+* Doors.
+* Handles.
+* Switches.
+* Mechanical controls.
+* Computers.
+* Terminals.
+* Storage systems.
+* Scientific equipment.
+* Cargo.
+* Airlocks.
+* Hatches.
+* Elevators.
+
+Every interactive object must have:
+
+* A meaningful purpose.
+* Consistent behavior.
+* Clear feedback.
+* Reliable collision.
+* Appropriate sound.
+
+Prevent:
+
+* Floating objects.
+* Jitter.
+* Clipping.
+* Unstable physics.
+* Broken interactions.
+* Unexpected teleportation.
+* Permanently stuck objects.
+
+Use Chaos Physics appropriately and profile expensive systems.
+
+⸻
+
+5. PLANETARY AND SPACE PHYSICS
+
+Each environment must feel physically different.
+
+EARTH:
+
+* Standard gravity.
+* Weather.
+* Wind.
+* Atmospheric conditions.
+* Surface friction.
+
+MOON:
+
+* Reduced gravity.
+* Lunar dust.
+* Low-gravity movement.
+* Surface interaction.
+* Spacesuit limitations.
+
+MARS:
+
+* Mars gravity.
+* Dust conditions.
+* Environmental differences.
+* Surface exploration.
+
+SPACE:
+
+* Momentum.
+* Inertia.
+* Rotation.
+* RCS.
+* Orbital motion.
+* Vacuum behavior.
+
+Preserve existing flight and simulation systems.
+
+Validate physics against real scientific principles wherever appropriate.
+
+Avoid unnecessary simulation complexity that does not improve gameplay.
+
+⸻
+
+6. PHOTOREALISTIC GRAPHICS AND LIGHTING
+
+Establish a consistent cinematic visual standard.
+
+Research and improve:
+
+* Natural sunlight.
+* Indirect illumination.
+* Realistic shadows.
+* Contact shadows.
+* Material roughness.
+* Metallic reflections.
+* Glass.
+* Painted metal.
+* Concrete.
+* Aged surfaces.
+* Atmospheric perspective.
+* Volumetric effects.
+* Exposure.
+* Color grading.
+* Environmental particles.
+
+Every light source must have a believable explanation.
+
+Avoid:
+
+* Plastic-looking materials.
+* Excessive bloom.
+* Oversaturated colors.
+* Artificial sharpness.
+* Inconsistent exposure.
+* Unnecessarily dark environments.
+
+Create a coherent 1960s aerospace visual identity.
+
+Apply consistent standards across all locations.
+
+⸻
+
+7. ENVIRONMENTAL DEPTH AND ARCHITECTURE
+
+Every environment must feel like a real functional place.
+
+Use three spatial layers:
+
+FOREGROUND:
+Highly detailed surfaces, interactive equipment, tools and nearby objects.
+
+MIDGROUND:
+Rooms, furniture, machinery, doors, corridors, signs and structural elements.
+
+BACKGROUND:
+Distant buildings, landscapes, mountains, planetary horizons and atmospheric depth.
+
+Improve:
+
+* Architectural scale.
+* Spatial consistency.
+* Functional layouts.
+* Doorway dimensions.
+* Floor and ceiling details.
+* Pipes and cables.
+* Ventilation.
+* Structural supports.
+* Machinery.
+* Signage.
+* Equipment placement.
+* Realistic aging.
+
+No empty repetitive corridors.
+
+No disconnected rooms.
+
+No arbitrary environmental decoration.
+
+Every location must have a gameplay, narrative or functional purpose.
+
+⸻
+
+8. LIVING WORLD SYSTEM
+
+The world should feel alive even when the player is not interacting with it.
+
+Implement or improve:
+
+* Crew schedules.
+* Daily routines.
+* Work shifts.
+* NPC responsibilities.
+* Character relationships.
+* Environmental activity.
+* Mission reactions.
+* Contextual animations.
+* Equipment maintenance.
+* Crew communication.
+
+NPCs must have believable reasons for being in specific places.
+
+Their behavior must respond to mission states and relevant events.
+
+Avoid expensive background simulations when simpler event-driven systems achieve the same result.
+
+The goal is believable activity, not unnecessary AI complexity.
+
+⸻
+
+9. ENVIRONMENTAL STORYTELLING
+
+Apply Valve and Arkane design philosophies.
+
+Every important room should contain at least one meaningful discovery, gameplay interaction, environmental event or narrative detail.
+
+Examples:
+
+* Mission documents.
+* Engineering notes.
+* Historical photographs.
+* Mission Control recordings.
+* Crew belongings.
+* Damaged equipment.
+* Scientific discoveries.
+* Previous mission evidence.
+* Operational checklists.
+* Personal messages.
+
+Let players discover stories naturally.
+
+Do not rely exclusively on lengthy documents or exposition.
+
+Use environmental details to communicate history, personality, purpose and consequences.
+
+⸻
+
+10. STORY AND NARRATIVE ARCHITECTURE
+
+Preserve Aether9’s established alternate-history timeline.
+
+Build a coherent narrative connecting:
+
+* Humanity’s early space program.
+* Earth facilities.
+* Mission Control.
+* Lunar exploration.
+* Scientific discoveries.
+* Lunar infrastructure.
+* Mars preparation.
+* Long-term human expansion.
+
+Every mission should have:
+
+1. A meaningful objective.
+2. A believable motivation.
+3. Preparation.
+4. Player-driven gameplay.
+5. Environmental discoveries.
+6. Challenges.
+7. Consequences.
+8. A satisfying conclusion.
+
+Do not introduce major lore changes without inspecting the existing project.
+
+Maintain historical plausibility while allowing carefully established alternate-history inventions.
+
+⸻
+
+11. DIALOGUE AND CHARACTER SYSTEMS
+
+Build a context-aware communication architecture.
+
+Mission Control and crew members should respond to:
+
+* Current mission.
+* Player location.
+* Mission progress.
+* Equipment status.
+* Environmental events.
+* Player decisions.
+* Previous conversations.
+* Failures.
+* Achievements.
+
+Give characters distinct:
+
+* Personalities.
+* Speech patterns.
+* Motivations.
+* Knowledge.
+* Relationships.
+
+Use historically plausible aerospace terminology and communication protocols.
+
+Prevent:
+
+* Repeated lines.
+* Contradictory information.
+* Characters knowing impossible information.
+* Excessive exposition.
+* Unnecessary interruptions.
+* Dialogue overlapping critical audio.
+
+Support synchronized subtitles, speaker identification and localization-ready text.
+
+⸻
+
+12. CINEMATIC PRESENTATION
+
+Create memorable cinematic moments while preserving player agency.
+
+Prioritize:
+
+* Rocket launches.
+* Lunar landings.
+* Earth viewed from space.
+* Mission Control operations.
+* Storms.
+* Atmospheric transitions.
+* Reentry.
+* Spacecraft docking.
+* Crew discoveries.
+* Base construction milestones.
+
+Use:
+
+* Camera composition.
+* Lighting.
+* Environmental animation.
+* Character animation.
+* Music.
+* Sound design.
+* Dramatic pacing.
+
+Avoid excessive cutscenes.
+
+Make important moments feel earned.
+
+⸻
+
+13. SOUND DESIGN AND MUSIC
+
+Build a layered spatial audio environment.
+
+Implement:
+
+* 3D audio.
+* Distance attenuation.
+* Occlusion.
+* Obstruction.
+* Reverb.
+* Interior/exterior acoustic differences.
+* Radio filtering.
+* Machinery.
+* Ventilation.
+* Electrical hum.
+* Footsteps.
+* Spacesuit breathing.
+* Engine vibration.
+* Environmental ambience.
+
+Use MetaSounds where justified.
+
+Space must not sound like an ordinary indoor room.
+
+Create an original Aether9 musical identity.
+
+Draw broad inspiration from the adventurous energy of 1980s–1990s science-fiction and adventure cinema without copying copyrighted music.
+
+Music must support gameplay and not overpower dialogue.
+
+⸻
+
+14. PLAYER EXPERIENCE AND ACCESSIBILITY
+
+The player must always understand:
+
+* Where they are.
+* What their objective is.
+* What they can interact with.
+* Which controls they need.
+* Where they should travel.
+* What their next action should be.
+
+Improve:
+
+* Controller mappings.
+* Invert Y-axis.
+* Contextual button prompts.
+* Mission objectives.
+* Waypoints.
+* Navigation.
+* Tutorials.
+* Interaction feedback.
+* Subtitles.
+* Accessibility.
+* Easy Mode.
+
+Easy Mode must provide continuous contextual assistance without removing immersion.
+
+Teach unfamiliar spacecraft and vehicle controls progressively.
+
+Never assume players understand aerospace terminology.
+
+⸻
+
+15. INTERFACE AND PRESENTATION
+
+Build a consistent interface inspired by authentic 1960s aerospace instrumentation and modern usability.
+
+Prioritize:
+
+* Readability.
+* Typography.
+* Information hierarchy.
+* Minimal clutter.
+* Responsive layouts.
+* Controller navigation.
+* Mission status.
+* Telemetry.
+* Warnings.
+* Subtitles.
+* Accessibility.
+
+Avoid generic modern military-shooter UI.
+
+Maintain a consistent design language across the entire game.
+
+⸻
+
+16. HISTORICAL AND SCIENTIFIC AUTHENTICITY
+
+Research 1957–1969 aerospace history.
+
+Verify:
+
+* Spacesuits.
+* Cockpit instruments.
+* Communication systems.
+* Mission procedures.
+* Ground facilities.
+* Launch infrastructure.
+* Spacecraft engineering.
+* Crew equipment.
+* Architecture.
+* Signage.
+* Industrial technology.
+* Historical terminology.
+
+Use authentic references wherever possible.
+
+Clearly distinguish:
+
+* Verified historical technology.
+* Plausible engineering extrapolation.
+* Aether9 alternate-history inventions.
+
+Do not present fictional technology as historical fact.
+
+Prioritize credible NASA and aerospace archival material.
+
+⸻
+
+17. LONG-TERM GAMEPLAY AND REPLAYABILITY
+
+Strengthen the gameplay loop.
+
+Explore meaningful connections between:
+
+* Exploration.
+* Scientific research.
+* Cargo.
+* Resource management.
+* Base development.
+* Equipment.
+* Vehicles.
+* Mission progression.
+* Discoveries.
+* Player rewards.
+
+Players should have meaningful reasons to return to previously visited locations.
+
+Progression must be understandable and rewarding.
+
+Avoid meaningless grinding, unnecessary currencies and feature bloat.
+
+Every new mechanic must improve the overall experience.
+
+⸻
+
+18. PERFORMANCE ENGINEERING — RX 560X 4GB
+
+CRITICAL HARDWARE TARGET:
+
+AMD Radeon RX 560X with 4GB VRAM.
+
+Objective:
+47–60 FPS where technically achievable, with stable frame pacing.
+
+Measure actual performance before setting final budgets.
+
+Profile:
+
+* GPU frame time.
+* CPU frame time.
+* Game thread.
+* Render thread.
+* VRAM.
+* System RAM.
+* Draw calls.
+* Shader compilation.
+* Texture streaming.
+* Physics.
+* Audio.
+* Loading times.
+
+Use:
+
+* LOD.
+* HLOD where appropriate.
+* Occlusion culling.
+* Distance culling.
+* Efficient collision meshes.
+* Texture streaming.
+* Material instancing.
+* Static or baked lighting where appropriate.
+* Scalable shadows.
+* Efficient Niagara.
+* Level streaming.
+* Asset reuse.
+
+Evaluate Lumen and Nanite individually.
+
+Do not force expensive technologies onto hardware that cannot run them efficiently.
+
+Maintain Low, Medium and High graphics profiles.
+
+Never sacrifice actual gameplay performance to improve screenshots.
+
+⸻
+
+19. COMPLETE GAME FLOW
+
+Test the entire player experience from beginning to end.
+
+Verify:
+
+* Game launch.
+* Main menu.
+* Settings.
+* New game.
+* Tutorials.
+* Mission briefings.
+* Gameplay.
+* Interaction.
+* Mission transitions.
+* Vehicle transitions.
+* Save.
+* Load.
+* Failure recovery.
+* Checkpoints.
+* Mission completion.
+* Ending sequences.
+
+Prevent:
+
+* Broken progression.
+* Softlocks.
+* Missing objectives.
+* Lost saves.
+* Broken transitions.
+* Unresponsive controls.
+* Missing assets.
+* Unhandled errors.
+
+A game is not complete simply because individual levels work.
+
+The entire experience must work together.
+
+⸻
+
+20. QUALITY ASSURANCE
+
+Test every significant change.
+
+Check:
+
+* Compilation.
+* Blueprint references.
+* Asset loading.
+* Collision.
+* Physics.
+* Animation.
+* Lighting.
+* Audio synchronization.
+* Dialogue.
+* Controller inputs.
+* Save/load.
+* Mission progression.
+* Performance.
+* Memory usage.
+* Packaging.
+
+Use automated tests where practical.
+
+Perform actual packaged-game testing, not only editor testing.
+
+Distinguish clearly between:
+
+IMPLEMENTED — Code or assets have been created.
+
+COMPILED — The project compiles successfully.
+
+TESTED — The feature has been exercised in gameplay.
+
+VERIFIED — Expected behavior has been confirmed.
+
+Never claim completion based only on code compilation.
+
+⸻
+
+21. AUTONOMOUS PRODUCTION EXECUTION
+
+Work in the following priority order.
+
+BATCH 0 — Project safety, architecture audit and baseline.
+
+BATCH 1 — Crashes, critical bugs and broken mechanics.
+
+BATCH 2 — Player movement, interactions and physics.
+
+BATCH 3 — Missions, navigation and controller experience.
+
+BATCH 4 — Lighting, materials and rendering.
+
+BATCH 5 — Architecture, environments and world depth.
+
+BATCH 6 — Living World, characters and dialogue.
+
+BATCH 7 — Environmental storytelling.
+
+BATCH 8 — Audio, music and cinematics.
+
+BATCH 9 — Historical and scientific consistency.
+
+BATCH 10 — Progression, exploration and gameplay depth.
+
+BATCH 11 — Performance optimization.
+
+BATCH 12 — Complete regression testing and packaged build validation.
+
+After each batch:
+
+1. Inspect.
+2. Implement.
+3. Compile.
+4. Test.
+5. Fix regressions.
+6. Save changes.
+7. Record progress.
+8. Continue automatically.
+
+Do not stop after producing a report.
+
+Do not stop after one successful improvement.
+
+Do not repeatedly ask for approval for ordinary, safe and reversible improvements.
+
+For destructive changes, migrations, asset deletion and irreversible architectural changes, create backups and obtain approval.
+
+Work quickly but carefully.
+
+Reuse existing working systems.
+
+Avoid unnecessary rewrites and duplicate functionality.
+
+Parallelize independent research and analysis where safe, but never allow conflicting modifications to the same files.
+
+If a tool, source or asset is unavailable, identify a suitable alternative and continue.
+
+⸻
+
+22. REQUIRED PRODUCTION DOCUMENTATION
+
+Maintain four principal project documents:
+
+AETHER9_DEEP_RESEARCH.md
+
+* Research sources.
+* Developer findings.
+* Technical analysis.
+* Implementation recommendations.
+
+AETHER9_MASTER_ROADMAP.md
+
+* Priorities.
+* Dependencies.
+* Implementation batches.
+* Remaining tasks.
+
+AETHER9_IMPLEMENTATION_LOG.md
+
+* Actual modifications.
+* Changed files.
+* Implemented features.
+* Compilation results.
+* Known limitations.
+
+AETHER9_QA_PERFORMANCE_REPORT.md
+
+* Test results.
+* FPS.
+* Frame times.
+* VRAM.
+* CPU/GPU bottlenecks.
+* Regression issues.
+* Packaged build status.
+
+Update these documents as development progresses.
+
+Never substitute documentation for actual implementation.
+
+⸻
+
+23. FINAL ACCEPTANCE STANDARD
+
+Aether9 must progressively achieve:
+
+* Half-Life: Alyx-inspired interaction and room-level design quality.
+* Alien: Isolation-inspired atmosphere and spatial audio.
+* The Last of Us-inspired contextual communication.
+* Arkane-inspired environmental storytelling.
+* Cinematic visual presentation.
+* Believable aerospace and planetary simulation.
+* A living and functional world.
+* Historically convincing environments.
+* Reliable controller support.
+* Accessible gameplay.
+* Stable performance on target hardware.
+* A complete and rewarding gameplay experience.
+* A distinctive Aether9 identity.
+
+The ultimate experience:
+
+The player should believe they are genuinely participating in humanity’s early interplanetary expansion.
+
+Every corridor has a reason to exist.
+
+Every machine has a purpose.
+
+Every character feels human.
+
+Every planet feels different.
+
+Every mission matters.
+
+Every interaction works.
+
+Every cinematic moment is earned.
+
+The entire game feels like one coherent world.
+
+FINAL EXECUTION ORDER
+
+Start immediately.
+
+First:
+
+* Inspect the project.
+* Establish a safe backup.
+* Record the performance baseline.
+* Research the specified development references.
+* Identify the highest-impact problems.
+
+Then:
+
+* Convert research into actionable engineering decisions.
+* Implement the most important improvements.
+* Test each modification.
+* Continue through the production batches.
+* Maintain the four required reports.
+
+Do not promise perfection.
+
+Do not fabricate test results.
+
+Do not destroy working systems.
+
+Do not waste time endlessly planning.
+
+RESEARCH DEEPLY. ENGINEER CAREFULLY. BUILD CONTINUOUSLY. TEST EVERYTHING. OPTIMIZE REAL PERFORMANCE.
+
+MAKE AETHER9 EXCEPTIONAL.

@@ -1,4 +1,4 @@
-# AETHER9 deep research and technical strategy
+# AETHER9 deep research
 
 Started 26 December 2026. Only what was really read is listed as a finding. "Not accessed" means exactly that.
 Status words: **Seen** = seen in the running game. **Written** = code or asset exists, not yet seen. **Open** = not started.
@@ -28,7 +28,8 @@ Status words: **Seen** = seen in the running game. **Written** = code or asset e
 
 - **Finding:** the team limited itself to reference material from before 1979, so every machine belongs to one time. Sound carries as much of the picture as the image does.
 - **For Aether9:** our own cut-off is 1969 for the Apollo part, 2029 only for the Mars ship. Tension from space and sound, not from horror.
-- **Open:** occlusion check per room (`A9Acoustics`), machine sounds that change with real state.
+- **Sound networks** (audiotechnology.com, "Listen or Die", extract only): the level is a graph of rooms and openings; one graph gives cheap obstruction and occlusion and also carries reverb settings. About 100 voices at once.
+- **For Aether9:** we already know our rooms and doors as data. A small graph (room, door, open amount) is cheaper than ray casts and never flickers. Doors that open slowly should let sound in slowly. **Open:** base tunnel, hall and briefing room first, because their doors already have an open amount (`HallDoor`, `RoomDoor`).
 
 ## C. Naughty Dog, The Last of Us
 
@@ -42,12 +43,27 @@ Status words: **Seen** = seen in the running game. **Written** = code or asset e
 - **Finding:** the player reads the story out of props, light and composition, and out of how the place reacts to them.
 - **For Aether9:** every room answers "who was here five minutes ago?". First use: the white room (three helmets with coloured rings for three crewmen, portable air units with hoses, checklists, coveralls on hooks, telephone). Written.
 
+### Arkane
+
+| Source | Access |
+|---|---|
+| Ricardo Bare on Prey, gamedeveloper.com 2017; bethesda.net level design articles; pcgamesn on the studio's written principles; 80.lv on Dishonored 2 | Search extracts only |
+| Steve Lee, GDC 2017, "An Approach to Holistic Level Design" | **Recording not accessed**; public description only |
+
+- **Finding:** before dressing a scene the team agreed on exactly what happened there, step by step, so each object is a trace of an action. Play, look and story of a place are planned together, not one after the other. A chair that shows use says more than a new one.
+- **For Aether9:** each room gets one line "what happened here" before objects are placed; an object without a line is not placed.
+- **Limit:** many paths and many solutions is their genre; ours is procedure and navigation. We take the traces, not the genre.
+
+### Not researched yet
+Red Dead Redemption 2 (routines), Deliver Us The Moon, The Last of Us Part II beyond the talk above.
+
 ## E. Epic, Unreal Engine 5
 
 | Source | Access |
 |---|---|
 | Guidelines for optimizing rendering for real time | Read. Its numbers are for tablets and car displays, not for our card. |
-| Performance profiling, Lumen guides, Chaos, MetaSounds, spatialization | **Not read yet** |
+| Performance profiling introduction | **Not accessed**: the page arrives empty (it is built by script) |
+| Lumen guide, Chaos, MetaSounds, spatialization | **Not read yet** |
 
 - Useful: translucent layers are among the dearest things; merge meshes; cull by distance; watch instruction counts.
 - Lumen and Nanite stay off (owner's rule); no measurement was needed for that.
@@ -67,9 +83,4 @@ Status words: **Seen** = seen in the running game. **Written** = code or asset e
 | 25 Dec | Galvanized pattern was about ten times too large. | Texture against real spangle size |
 | 25 Dec | Right stick: four settings on two controller types correct, no creep. | `a9.BakisTest` |
 
-## Order of work
-
-1. Broken things: station entry vibration (not proven yet), full expedition run without skipping.
-2. Touch: white room and Meridian (Written), Mars lander and lunar module (Open).
-3. Light and surface: tower (Seen), white room, base town shadows and lawns (Written), then hangar, silo, cockpit.
-4. Packaged build v41: measure, then release gate `Tools/a9_kapi.py`.
+Order of work: `AETHER9_MASTER_ROADMAP.md`.
