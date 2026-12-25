@@ -8,6 +8,7 @@
 
 #include "Audio/A9AcousticsSubsystem.h"
 #include "Blueprint/UserWidget.h"
+#include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
@@ -328,6 +329,7 @@ void AA9OrbitalStation::Leave()
 
 void AA9OrbitalStation::EndPlay(const EEndPlayReason::Type Reason)
 {
+	if (TouchEye) { TouchEye->Destroy(); TouchEye = nullptr; }
 	if (Reason == EEndPlayReason::Destroyed) { Leave(); }
 	ShipKg = nullptr;
 	A9MoonMaps::Hold(true);
@@ -350,6 +352,9 @@ void AA9OrbitalStation::BuildTouch()
 	Touch->Gravity = 0.f;
 	Touch->SetupAttachment(Root);
 	Touch->RegisterComponent();
+	// Elin baktığı yön: göze bağlı boş kamera.
+	TouchEye = GetWorld()->SpawnActor<ACameraActor>();
+	if (TouchEye) { TouchEye->AttachToComponent(Eye, FAttachmentTransformRules::SnapToTargetNotIncludingScale); }
 	// Her odanın duvarları; geçit olan yüzde ortadaki açıklık boş kalır.
 	constexpr double Thick = 14.0, HoleA = 34.0, HoleB = 34.0;
 	for (const FAirBox& B : AirBoxes)
@@ -481,16 +486,16 @@ void AA9OrbitalStation::Input(float Dt, FVector& Wish, bool& bUse)
 			{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), TEXT("Use") },
 			{ { EKeys::Gamepad_FaceButton_Left }, TEXT("V"), TEXT("Change view") } }, 2);
 		if (Touch && !Hands && Touch->IsHolding()) { UA9PadGuide::Offer(this, TEXT("StationThing"), { { { EKeys::Gamepad_FaceButton_Left }, TEXT("LMB"), TEXT("Let go"), true } }, 3); }
-		else if (Touch && !Hands && Touch->Aim(Eye) != INDEX_NONE) { UA9PadGuide::Offer(this, TEXT("StationThing"), { { { EKeys::Gamepad_FaceButton_Left }, TEXT("LMB"), TEXT("Pick up"), true } }, 3); }
+		else if (Touch && !Hands && Touch->Aim(TouchEye) != INDEX_NONE) { UA9PadGuide::Offer(this, TEXT("StationThing"), { { { EKeys::Gamepad_FaceButton_Left }, TEXT("LMB"), TEXT("Pick up"), true } }, 3); }
 	}
 	const float Fwd = Key(EKeys::W, EKeys::Up) - Key(EKeys::S, EKeys::Down) + Axis(EKeys::Gamepad_LeftY);
 	const float Side = Key(EKeys::D, EKeys::Right) - Key(EKeys::A, EKeys::Left) + Axis(EKeys::Gamepad_LeftX);
 	const float Up = Key(EKeys::SpaceBar, EKeys::Gamepad_RightShoulder) - Key(EKeys::LeftControl, EKeys::Gamepad_LeftShoulder) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis);
 	Wish = R.Vector() * Fwd + FRotationMatrix(R).GetUnitAxis(EAxis::Y) * Side + FVector::UpVector * Up;
 	// X: bakılan küçük eşyayı al ya da bırak; eşya yoksa görünümü değiştirir.
-	const bool bThing = Touch && !Hands && (Touch->IsHolding() || Touch->Aim(Eye) != INDEX_NONE);
+	const bool bThing = Touch && !Hands && (Touch->IsHolding() || Touch->Aim(TouchEye) != INDEX_NONE);
 	const bool bLeft = PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left);
-	if (bThing && (bLeft || PC->WasInputKeyJustPressed(EKeys::LeftMouseButton))) { Touch->Grab(Eye); }
+	if (bThing && (bLeft || PC->WasInputKeyJustPressed(EKeys::LeftMouseButton))) { Touch->Grab(TouchEye); }
 	if (PC->WasInputKeyJustPressed(EKeys::V) || PC->WasInputKeyJustPressed(EKeys::C) || (bLeft && !bThing)) { if (AA9ExpeditionController* Boss = AA9ExpeditionController::Find(GetWorld())) { Boss->SetCinematicView(!Boss->IsCinematicView()); } }   // dış denetim kameraları
 	bUse = PC->WasInputKeyJustPressed(EKeys::E) || PC->WasInputKeyJustPressed(EKeys::Enter) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom);
 }
@@ -780,7 +785,7 @@ void AA9OrbitalStation::Tick(float DeltaSeconds)
 			Save();
 		}
 	}
-	if (Touch) { Touch->Work(Dt, Eye); }
+	if (Touch) { Touch->Work(Dt, TouchEye); }
 	FuelPanel(Dt);
 	PanelClock();
 	if (ServiceT >= 0.f)

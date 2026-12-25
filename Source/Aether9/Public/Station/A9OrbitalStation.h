@@ -112,6 +112,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Air;
 	/** Süzülen küçük eşya. */
 	UPROPERTY(Transient) TObjectPtr<class UA9Touch> Touch;
+	UPROPERTY(Transient) TObjectPtr<class ACameraActor> TouchEye;
 	void BuildTouch();
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> PumpSound;
 	UPROPERTY(Transient) TObjectPtr<UA9SurfaceWidget> Strip;
