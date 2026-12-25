@@ -69,3 +69,40 @@ The steppe near Dzhezkazgan. Everyone is breathing|Steppen ved Dzjezkazgan. Alle
 STATUS: PLAYABLE|STATUS: KAN SPILLES|DURUM: OYNANABİLİR
 FLY THIS MISSION|FLYV DENNE MISSION|BU GÖREVİ UÇ
 Alternate history. In this version the whole crew comes home.|Alternativ historie. I denne version kommer hele besætningen hjem.|Alternatif tarih. Burada bütün mürettebat eve döner.
+# Soyuz 1
+HISTORICAL MISSIONS|HISTORISKE MISSIONER|TARİHİ GÖREVLER
+23 to 24 April 1967|23. til 24. april 1967|23 - 24 Nisan 1967
+The main parachute stayed in its container and the capsule hit the ground. Vladimir Komarov died.|Hovedfaldskærmen blev siddende i sin beholder, og kapslen ramte jorden. Vladimir Komarov døde.|Ana paraşüt kabında kaldı ve kapsül yere çarptı. Vladimir Komarov öldü.
+The drogue could not pull the main parachute out of its container, and the reserve parachute could not fill.|Den lille faldskærm kunne ikke trække hovedfaldskærmen ud, og reserven kunne ikke folde sig ud.|Küçük paraşüt ana paraşütü kabından çekemedi, yedek paraşüt de hava dolamadı.
+This is alternate history. You know what the investigators learned later. Change the parachutes before the flight and bring Vladimir Komarov home.|Dette er alternativ historie. Du ved, hvad efterforskerne lærte senere. Lav faldskærmene om før flyvningen, og få Vladimir Komarov hjem.|Bu alternatif tarihtir. Araştırmacıların sonradan öğrendiğini sen biliyorsun. Paraşütleri uçuştan önce değiştir ve Vladimir Komarov'u eve getir.
+First an aircraft drops the empty capsule with your parachutes. Vladimir Komarov flies only with a plan that holds.|Først kaster et fly den tomme kapsel ud med dine faldskærme. Vladimir Komarov flyver kun med en plan, der holder.|Önce bir uçak boş kapsülü senin paraşütlerinle bırakır. Vladimir Komarov ancak işe yarayan bir planla uçar.
+Vladimir Komarov came home. A stuck parachute was found in an empty capsule, not in his, and after that no crew flew before an empty ship had landed well.|Vladimir Komarov kom hjem. Den fastklemte faldskærm blev fundet i en tom kapsel, ikke i hans, og siden fløj ingen besætning, før et tomt skib var landet godt.|Vladimir Komarov eve döndü. Sıkışan paraşüt onun kapsülünde değil, boş bir kapsülde bulundu. Ondan sonra boş bir gemi sağlam inmeden hiçbir mürettebat uçmadı.
+A container shaped like a cone|En beholder formet som en kegle|Koni biçiminde bir kap
+It is wider at the top and has more room. The first pull frees the parachute.|Den er bredere foroven og har mere plads. Det første træk frigør faldskærmen.|Üstü daha geniş ve içi daha ferah. İlk çekişte paraşüt serbest kalır.
+Adopted after the accident.|Indført efter ulykken.|Kazadan sonra uygulandı.
+Polished walls inside the container|Polerede vægge inde i beholderen|Kabın içinde parlatılmış duvarlar
+The parachute slides out with half the pull.|Faldskærmen glider ud med det halve træk.|Paraşüt yarı çekişle kayıp çıkar.
+A way to cut the small parachute loose|En måde at skære den lille faldskærm fri på|Küçük paraşütü kesip ayırma yolu
+If the main parachute sticks, the reserve can fill. Without it, the two tangle.|Hvis hovedfaldskærmen sidder fast, kan reserven folde sig ud. Uden den filtrer de sig sammen.|Ana paraşüt sıkışırsa yedek hava dolabilir. Bu olmadan ikisi birbirine dolanır.
+Keep glue out of the container|Hold lim ude af beholderen|Kaba yapıştırıcı bulaştırma
+Take the container out before the heat shield is baked. It helps, but the cabin air still squeezes the walls.|Tag beholderen ud, før varmeskjoldet bages. Det hjælper, men kabinens luft klemmer stadig væggene.|Isı kalkanı fırınlanmadan önce kabı çıkar. Yardımı olur, ama kabin havası duvarları yine sıkar.
+Boris Chertok's explanation. The commission did not confirm it.|Boris Tjertoks forklaring. Kommissionen bekræftede den ikke.|Boris Çertok'un açıklaması. Komisyon bunu doğrulamadı.
+Photograph every step of the packing|Fotografér hvert trin i pakningen|Paketlemenin her adımını fotoğrafla
+Good practice. It shows mistakes in the work. The container itself stays the same.|God skik. Det viser fejl i arbejdet. Selve beholderen er den samme.|İyi bir alışkanlık. İşteki hataları gösterir. Kabın kendisi aynı kalır.
+The empty capsule reached the ground at # metres per second. The limit is #.|Den tomme kapsel ramte jorden med # meter i sekundet. Grænsen er #.|Boş kapsül yere saniyede # metreyle indi. Sınır #.
+Hold: turn the ship to the right|Hold: drej skibet til højre|Basılı tut: gemiyi sağa çevir
+Hold: turn the ship to the left|Hold: drej skibet til venstre|Basılı tut: gemiyi sola çevir
+Hold: cut the small parachute loose|Hold: skær den lille faldskærm fri|Basılı tut: küçük paraşütü ayır
+One solar panel never opened. The sensors cannot find the way down|Det ene solpanel åbnede aldrig. Sensorerne kan ikke finde vejen ned|Güneş panellerinden biri hiç açılmadı. Algılayıcılar yönü bulamıyor
+Hold it there|Hold den der|Öyle tut
+Turn the ship until the horizon in the left window lies flat|Drej skibet, til horisonten i venstre vindue ligger vandret|Sol penceredeki ufuk düz durana kadar gemiyi çevir
+The reserve parachute is full|Reservefaldskærmen er foldet ud|Yedek paraşüt açıldı
+The main parachute is full|Hovedfaldskærmen er foldet ud|Ana paraşüt açıldı
+It is opening|Den folder sig ud|Açılıyor
+The reserve is out, but the small parachute is in its way. Cut it loose|Reserven er ude, men den lille faldskærm er i vejen. Skær den fri|Yedek çıktı ama küçük paraşüt önünü kesiyor. Onu ayır
+The reserve is out, but it tangles with the small parachute|Reserven er ude, men den filtrer sig ind i den lille faldskærm|Yedek çıktı ama küçük paraşüte dolanıyor
+The main parachute is stuck in its container|Hovedfaldskærmen sidder fast i sin beholder|Ana paraşüt kabında sıkıştı
+Drop test. The capsule is empty. The small parachute slows it down|Kasteprøve. Kapslen er tom. Den lille faldskærm bremser den|Bırakma denemesi. Kapsül boş. Küçük paraşüt onu yavaşlatıyor
+The small parachute is out. It must pull the big one free|Den lille faldskærm er ude. Den skal trække den store fri|Küçük paraşüt çıktı. Büyüğü çekip kurtarmalı
+The ship comes apart in a moment|Om lidt skilles skibet ad|Gemi birazdan ayrılacak
+A field near Orsk. Vladimir Komarov is home|En mark nær Orsk. Vladimir Komarov er hjemme|Orsk yakınında bir tarla. Vladimir Komarov evde

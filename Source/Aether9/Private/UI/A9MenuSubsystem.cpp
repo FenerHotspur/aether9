@@ -456,7 +456,7 @@ void UA9MenuSubsystem::ActionHistoric(const FString& Id)
 	if (!F || !F->bBuilt) { return; }
 	if (AA9ExpeditionController* Expedition = AA9ExpeditionController::Find(GetWorld())) { Expedition->Destroy(); }
 	HideMenu();
-	bSessionActive = AA9SoyuzCabin::Open(GetWorld()) != nullptr;
+	bSessionActive = AA9SoyuzCabin::Open(GetWorld(), F->Id) != nullptr;
 	UE_LOG(LogA9Menu, Display, TEXT("[A9] Görev başladı: tarihi uçuş %s (%d)"), *Id, bSessionActive ? 1 : 0);
 	if (!bSessionActive) { ShowMenu(false); }
 }

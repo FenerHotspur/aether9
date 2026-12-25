@@ -30,6 +30,7 @@ const TArray<A9Historic::FFlight>& A9Historic::Flights()
 		FFlight& F = List.AddDefaulted_GetRef();
 		F.Id = S(O, TEXT("id")); F.Archive = S(O, TEXT("archive")); F.Title = S(O, TEXT("title")); F.Date = S(O, TEXT("date"));
 		F.Craft = S(O, TEXT("craft")); F.Real = S(O, TEXT("real")); F.Cause = S(O, TEXT("cause"));
+		F.Task = S(O, TEXT("task")); F.Trial = S(O, TEXT("trial")); F.Alt = S(O, TEXT("alt"));
 		O->TryGetBoolField(TEXT("later_archive"), F.bLater);
 		O->TryGetBoolField(TEXT("built"), F.bBuilt);
 		for (const TSharedPtr<FJsonValue>& C : O->GetArrayField(TEXT("crew"))) { const TSharedPtr<FJsonObject> P = C->AsObject(); F.Crew.Add({ S(P, TEXT("name")), S(P, TEXT("role")), S(P, TEXT("photo")) }); }

@@ -7,6 +7,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Historic/A9HistoricFlights.h"
+#include "Historic/A9SoyuzChute.h"
 #include "A9SoyuzCabin.generated.h"
 
 class ACameraActor;
@@ -36,7 +37,7 @@ class AETHER9_API AA9SoyuzCabin : public AActor
 
 public:
 	AA9SoyuzCabin();
-	static AA9SoyuzCabin* Open(UWorld* World);
+	static AA9SoyuzCabin* Open(UWorld* World, const FString& FlightId);
 	static AA9SoyuzCabin* Find(UWorld* World);
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
@@ -45,6 +46,9 @@ public:
 
 	EA9SoyuzStage Stage = EA9SoyuzStage::Brief;
 	A9Historic::FSoyuzAir Air;
+	A9Historic::FSoyuzChute Chute;          // yalnız Soyuz 1
+	bool bOne = false;                      // Soyuz 1: tek kişi, paraşüt zinciri; değilse Soyuz 11: kabin havası
+	bool Holds() const { return bOne ? Chute.Passed() : Air.Passed(); }
 	const A9Historic::FFlight* Flight = nullptr;
 	uint8 Plan = 0;
 	int32 Row = 0;
@@ -53,7 +57,10 @@ public:
 	bool IsPage() const { return Stage == EA9SoyuzStage::Brief || Stage == EA9SoyuzStage::Plan || Stage == EA9SoyuzStage::Report || Stage == EA9SoyuzStage::Memorial; }
 
 private:
-	bool Setup();
+	bool Setup(const FString& FlightId);
+	void WorkOrient(float Dt);
+	void WorkChute(float Dt);
+	double HeightNow() const;
 	void Go(EA9SoyuzStage New);
 	void Keys(float Dt);
 	void Work(float Dt);
@@ -78,6 +85,7 @@ private:
 	TWeakObjectPtr<AActor> Before;
 	FString Told;
 	double Turns = 3.2, Orbital = 101.3, Now = 0.0, Rate = 1.0, G = 0.0;
+	float Tilt = 0.f, TiltRate = 0.f, Level = 0.f;
 	float Yaw = 0.f, Pitch = 0.f, Clock = 0.f, Shake = 0.f, TestRate = 1.f, Turning = 0.f, TestTurn = 0.f, Glow = 0.f, LampOn[8] = {};
 	bool bOpen = false, bFullyOpened = false, bPressed = false, bParted = false, bChute = false;
 };

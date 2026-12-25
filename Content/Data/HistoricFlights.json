@@ -56,9 +56,46 @@
    ],
    "real": "The main parachute stayed in its container and the capsule hit the ground. Vladimir Komarov died.",
    "cause": "The drogue could not pull the main parachute out of its container, and the reserve parachute could not fill.",
-   "fixes": [],
-   "sources": [],
-   "built": false
+   "fixes": [
+    {
+     "id": "Cone",
+     "name": "A container shaped like a cone",
+     "text": "It is wider at the top and has more room. The first pull frees the parachute.",
+     "basis": "Adopted after the accident."
+    },
+    {
+     "id": "Polish",
+     "name": "Polished walls inside the container",
+     "text": "The parachute slides out with half the pull.",
+     "basis": "Adopted after the accident."
+    },
+    {
+     "id": "DrogueCut",
+     "name": "A way to cut the small parachute loose",
+     "text": "If the main parachute sticks, the reserve can fill. Without it, the two tangle.",
+     "basis": "Adopted after the accident."
+    },
+    {
+     "id": "CleanBox",
+     "name": "Keep glue out of the container",
+     "text": "Take the container out before the heat shield is baked. It helps, but the cabin air still squeezes the walls.",
+     "basis": "Boris Chertok's explanation. The commission did not confirm it."
+    },
+    {
+     "id": "Photos",
+     "name": "Photograph every step of the packing",
+     "text": "Good practice. It shows mistakes in the work. The container itself stays the same.",
+     "basis": "Adopted after the accident."
+    }
+   ],
+   "sources": [
+    "The Space Review, \"Fifty years later: Soyuz-1 revisited\"",
+    "russianspaceweb.com, \"Investigation into the Soyuz-1 accident\""
+   ],
+   "built": true,
+   "task": "This is alternate history. You know what the investigators learned later. Change the parachutes before the flight and bring Vladimir Komarov home.",
+   "trial": "First an aircraft drops the empty capsule with your parachutes. Vladimir Komarov flies only with a plan that holds.",
+   "alt": "Vladimir Komarov came home. A stuck parachute was found in an empty capsule, not in his, and after that no crew flew before an empty ship had landed well."
   },
   {
    "id": "Soyuz11",
@@ -123,7 +160,10 @@
     "Sven Grahn, \"The Soyuz-11 disaster\"",
     "russianspaceweb.com, \"Soyuz-11 crew lost at landing\""
    ],
-   "built": true
+   "built": true,
+   "task": "This is alternate history. You know what the investigators learned later. Change the ship before the flight and bring all three men home.",
+   "trial": "First you test your plan in a chamber on the ground, with nobody in the cabin. The crew flies only with a plan that holds.",
+   "alt": "All three men came home. The valve that failed them in our world became the reason every later crew could reach one by hand."
   },
   {
    "id": "STS51L",

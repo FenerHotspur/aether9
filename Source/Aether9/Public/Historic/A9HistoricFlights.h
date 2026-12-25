@@ -11,7 +11,7 @@ namespace A9Historic
 	struct FFix { FString Id, Name, Text, Basis; };
 	struct FFlight
 	{
-		FString Id, Archive, Title, Date, Craft, Real, Cause;
+		FString Id, Archive, Title, Date, Craft, Real, Cause, Task, Trial, Alt;
 		TArray<FPerson> Crew;
 		TArray<FFix> Fixes;
 		TArray<FString> Sources;

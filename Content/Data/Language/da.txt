@@ -3202,7 +3202,7 @@ Qualifications	Kvalifikationer
 Film Archive	Filmarkiv
 Letters From Home	Breve hjemmefra
 Personnel File	Personalemappe
-Historical Missions	Historiske missioner
+HISTORICAL MISSIONS	HISTORISKE MISSIONER
 Career, 1957 to 1969	Karriere, 1957 til 1969
 Statistics	Statistik
 Lunar Log	Månelog
@@ -4482,6 +4482,41 @@ The steppe near Dzhezkazgan. Everyone is breathing	Steppen ved Dzjezkazgan. Alle
 STATUS: PLAYABLE	STATUS: KAN SPILLES
 FLY THIS MISSION	FLYV DENNE MISSION
 Alternate history. In this version the whole crew comes home.	Alternativ historie. I denne version kommer hele besætningen hjem.
+23 to 24 April 1967	23. til 24. april 1967
+The main parachute stayed in its container and the capsule hit the ground. Vladimir Komarov died.	Hovedfaldskærmen blev siddende i sin beholder, og kapslen ramte jorden. Vladimir Komarov døde.
+The drogue could not pull the main parachute out of its container, and the reserve parachute could not fill.	Den lille faldskærm kunne ikke trække hovedfaldskærmen ud, og reserven kunne ikke folde sig ud.
+This is alternate history. You know what the investigators learned later. Change the parachutes before the flight and bring Vladimir Komarov home.	Dette er alternativ historie. Du ved, hvad efterforskerne lærte senere. Lav faldskærmene om før flyvningen, og få Vladimir Komarov hjem.
+First an aircraft drops the empty capsule with your parachutes. Vladimir Komarov flies only with a plan that holds.	Først kaster et fly den tomme kapsel ud med dine faldskærme. Vladimir Komarov flyver kun med en plan, der holder.
+Vladimir Komarov came home. A stuck parachute was found in an empty capsule, not in his, and after that no crew flew before an empty ship had landed well.	Vladimir Komarov kom hjem. Den fastklemte faldskærm blev fundet i en tom kapsel, ikke i hans, og siden fløj ingen besætning, før et tomt skib var landet godt.
+A container shaped like a cone	En beholder formet som en kegle
+It is wider at the top and has more room. The first pull frees the parachute.	Den er bredere foroven og har mere plads. Det første træk frigør faldskærmen.
+Adopted after the accident.	Indført efter ulykken.
+Polished walls inside the container	Polerede vægge inde i beholderen
+The parachute slides out with half the pull.	Faldskærmen glider ud med det halve træk.
+A way to cut the small parachute loose	En måde at skære den lille faldskærm fri på
+If the main parachute sticks, the reserve can fill. Without it, the two tangle.	Hvis hovedfaldskærmen sidder fast, kan reserven folde sig ud. Uden den filtrer de sig sammen.
+Keep glue out of the container	Hold lim ude af beholderen
+Take the container out before the heat shield is baked. It helps, but the cabin air still squeezes the walls.	Tag beholderen ud, før varmeskjoldet bages. Det hjælper, men kabinens luft klemmer stadig væggene.
+Boris Chertok's explanation. The commission did not confirm it.	Boris Tjertoks forklaring. Kommissionen bekræftede den ikke.
+Photograph every step of the packing	Fotografér hvert trin i pakningen
+Good practice. It shows mistakes in the work. The container itself stays the same.	God skik. Det viser fejl i arbejdet. Selve beholderen er den samme.
+The empty capsule reached the ground at # metres per second. The limit is #.	Den tomme kapsel ramte jorden med # meter i sekundet. Grænsen er #.
+Hold: turn the ship to the right	Hold: drej skibet til højre
+Hold: turn the ship to the left	Hold: drej skibet til venstre
+Hold: cut the small parachute loose	Hold: skær den lille faldskærm fri
+One solar panel never opened. The sensors cannot find the way down	Det ene solpanel åbnede aldrig. Sensorerne kan ikke finde vejen ned
+HOLD IT THERE	hold den der
+Turn the ship until the horizon in the left window lies flat	Drej skibet, til horisonten i venstre vindue ligger vandret
+The reserve parachute is full	Reservefaldskærmen er foldet ud
+The main parachute is full	Hovedfaldskærmen er foldet ud
+It is opening	Den folder sig ud
+The reserve is out, but the small parachute is in its way. Cut it loose	Reserven er ude, men den lille faldskærm er i vejen. Skær den fri
+The reserve is out, but it tangles with the small parachute	Reserven er ude, men den filtrer sig ind i den lille faldskærm
+The main parachute is stuck in its container	Hovedfaldskærmen sidder fast i sin beholder
+Drop test. The capsule is empty. The small parachute slows it down	Kasteprøve. Kapslen er tom. Den lille faldskærm bremser den
+The small parachute is out. It must pull the big one free	Den lille faldskærm er ude. Den skal trække den store fri
+The ship comes apart in a moment	Om lidt skilles skibet ad
+A field near Orsk. Vladimir Komarov is home	En mark nær Orsk. Vladimir Komarov er hjemme
 Research	Forskning
 Everything is already in use	Alt er allerede i brug
 An older campaign	En ældre karriere
@@ -5034,7 +5069,6 @@ KEEP CORRECTIONS SMALL	hold rettelserne små
 ENTER: TRY AGAIN FROM HERE	Enter: prøv igen herfra
 NO RADIO CONTACT	ingen radiokontakt
 SIGNAL FROM EARTH #%	signal fra Jorden #%
-HOLD IT THERE	hold den der
 TURN THE ANTENNA TO EARTH	drej antennen mod Jorden
 Orbit	Kredsløb
 # x # km      Planned 185 x 185	# x # km      Planlagt # x #
