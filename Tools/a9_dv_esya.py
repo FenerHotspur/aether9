@@ -91,8 +91,11 @@ for a,b in zip(UC,UC[1:]):
     for i,(p0,p1) in enumerate(zip(a,b)): k_=9;boru([(p0[0]+(p1[0]-p0[0])*t/k_,p0[1],p0[2]-(.55 if i<4 else .8)*4*(t/k_)*(1-t/k_)) for t in range(k_+1)],.012 if i<4 else .022,'koyu',3)
 for x,y,w,h_ in((16.6,-5.3,2.6,1.3),(14.7,-5.35,1.2,1.2),(12.0,-5.,1.7,1.5),(19.9,-5.45,1.8,1.8)): q([(x-w/2,y-h_/2,KH+.013),(x+w/2,y-h_/2,KH+.013),(x+w/2,y+h_/2,KH+.013),(x-w/2,y+h_/2,KH+.013)],[(0,0),(1,0),(1,1),(0,1)],'TN_Golge')
 # x 31'den sonraki yol a9_dv_yol.py'de (fotoğraftan asfalt)
-def zem(x,y,G=__import__('json').load(open('/home/claude/aether9/Tools/a9_dv_zemin.json'))):   # arazinin yüksekliği (tünel ekseni)
+def zem(x,y): w=duz(x,y);return zem0(x,y)*(1-w)+.55*w
+def zem0(x,y,G=__import__('json').load(open('/home/claude/aether9/Tools/a9_dv_zemin.json'))):   # arazinin yüksekliği (tünel ekseni)
     a=min(max((x-G['x0'])/G['d'],0),G['nx']-1.001);b=min(max((y-G['y0'])/G['d'],0),G['ny']-1.001);i,j=int(a),int(b);a-=i;b-=j;g=G['g'];return (g[j][i]*(1-a)+g[j][i+1]*a)*(1-b)+(g[j+1][i]*(1-a)+g[j+1][i+1]*a)*b
+def duz(x,y):                                                             # Hangar B'nin düzlüğü (Tools/a9_bh_arazi.py, A9ExpeditionWalk.cpp PlainUp ile aynı)
+    r=lambda t:(lambda k:k*k*(3-2*k))(min(1.,max(0.,t)));return r((x-100)/4.8)*r((140-x)/4.8)*r((y-10)/3.2)*r((60-y)/5.4)
 def fbx(ad):
     if ad in('SM_DV_Sokak','SM_DV_Yollar','SM_DV_Basin'): V[:]=[(x,y,z+zem(x,y)) for x,y,z in V]   # üsse yayılan modeller araziye oturur
     bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new(ad);me.from_pydata([tuple(100*c for c in p) for p in V],[],F);ml=sorted(set(M));[me.materials.append(bpy.data.materials.new(x)) for x in ml];me.polygons.foreach_set('material_index',[ml.index(x) for x in M]);l=me.uv_layers.new(name='UV0');l.data.foreach_set('uv',np.float32([c for k in U for (a,b) in k for c in(a,1-b)]))
