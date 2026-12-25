@@ -28,7 +28,7 @@ im=Image.new('RGB',(960,600),(228,224,210));d=ImageDraw.Draw(im);d.rectangle([0,
 L([(-.125,.030),(-.060,.048),(-.030,.066),(.004,.064),(.026,.042),(.040,.010),(.070,-.060),(.086,-.098),(.060,-.080),(.030,-.052),(-.004,-.034),(-.030,-.010),(-.050,.026)],(34,52,78));L([(-.010,.030),(.060,.105),(.066,.050),(.050,.000),(.020,-.010)],(196,116,40));koy('bayrak',np.asarray(im.resize((480,300),Image.LANCZOS))[:,:,::-1].astype('f'),1306,1108)
 for i,(ad,c) in enumerate(dict(celik=(140,142,140),ahsap=(150,130,100),koyu=(44,44,44),kahve=(116,84,52),kirmizi=(160,34,26),mavi=(58,92,130)).items()): koy(ad,np.float32(c[::-1])*(1+gur(90,90,4,.35)),i*94,1540)
 cv2.imwrite(K+'T_DV_Yollar.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Yollar'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Yollar'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 def duz(x0,x1,y0,y1,ad,z=.02,adim=7.):                                   # doku tekrar etmesin diye kareler çevrilir
     nx,ny=max(1,round((x1-x0)/adim)),max(1,round((y1-y0)/adim))
     for i in range(nx):
@@ -40,8 +40,8 @@ def levha(ad,x,y,yw,w,h,z=1.7,cift=False,dirk=2):                        # yüz�
     for o in((-w*.4,w*.4) if dirk==2 else (0,)): bo(P(.03,o,0),P(.03,o,z+h/2),.03,'celik',6)
     q([P(-.01,w/2,z-h/2),P(-.01,-w/2,z-h/2),P(-.01,-w/2,z+h/2),P(-.01,w/2,z+h/2)],[bol(ad,*v) for v in((0,1),(1,1),(1,0),(0,0))]);q([P(.01,-w/2,z-h/2),P(.01,w/2,z-h/2),P(.01,w/2,z+h/2),P(.01,-w/2,z+h/2)],[bol(ad if cift else 'celik',*v) for v in((0,1),(1,1),(1,0),(0,0))])
 # --- ana yolun kum omuzları ve Kingfisher Caddesi
-for a,b in((30,43),(51.5,121),(127,145),(153,200)): duz(a,b,3.9,5.1,'kum',.012,6)
-for a,b in((30,43),(51.5,145),(153,200)): duz(a,b,-3.8,-2.6,'kum',.012,6)
+for a,b in((30,43),(51.5,145),(153,200)): duz(a,b,3.9,5.1,'kum',.012,6)
+for a,b in((30,43),(51.5,96),(102,145),(153,200)): duz(a,b,-3.8,-2.6,'kum',.012,6)
 for y0,y1 in((-74,-2.6),(3.9,176)): duz(44,50.5,y0,y1,'asf',.02);duz(42.8,44,y0,y1,'kum',.012,6);duz(50.5,51.7,y0,y1,'kum',.012,6);[cizgi(47.25+o-.05,47.25+o+.05,y0+3 if y0>0 else y0,y1 if y0>0 else y1-3,'sari') for o in(-.12,.12)]
 k=36;q([(47.25+10.5*math.cos(2*math.pi*j/k),184+10.5*math.sin(2*math.pi*j/k),.018) for j in range(k)],[bol('asf',.5+.5*math.cos(2*math.pi*j/k),.5+.5*math.sin(2*math.pi*j/k)) for j in range(k)]);q([(47.25+3.6*math.cos(2*math.pi*j/k),184+3.6*math.sin(2*math.pi*j/k),.03) for j in range(k)],[bol('kum',.5+.5*math.cos(2*math.pi*j/k),.5+.5*math.sin(2*math.pi*j/k)) for j in range(k)])
 cizgi(44.3,47,6.6,6.95);cizgi(47.5,50.2,-5.65,-5.3)
@@ -54,7 +54,7 @@ kaldirim(54,96,83.2,85.0);kaldirim(79.6,82.4,85.0,86.9);kaldirim(51.7,53.4,8,46)
 FX_,FY=88.5,87.0;ku((FX_,FY,.12),(2.2,2.2,.3),'beton');bo((FX_,FY,.2),(FX_,FY,12.),.07,'celik',10,.04);bo((FX_,FY,12.),(FX_,FY,12.2),.11,'sari',10)
 [(ku((x,87.4,.12),(2.4,2.4,.24),'beton',yz={4:'kum'})) for x in(58,64,70)]
 # --- yağmur hendeği (yolun solunda) ve menfez ağızları
-for a,b in((52.5,119),(129,144)):
+for a,b in((52.5,144),):
     for (y0,z0),(y1,z1) in zip([(6.2,.0),(6.9,.22),(7.6,.02),(8.6,.02),(9.3,.22),(10.2,.0)],[(6.9,.22),(7.6,.02),(8.6,.02),(9.3,.22),(10.2,.0)]):
         for x in np.arange(a,b,6): x1=min(x+6,b);q([(x,y0,z0),(x1,y0,z0),(x1,y1,z1),(x,y1,z1)],[bol('hendek',*v) for v in((0,1),(1,1),(1,0),(0,0))])
     [ku((x,8.1,.18),(.3,3.4,.42),'beton') for x in(a,b)]
@@ -64,7 +64,9 @@ duz(56,90,-32,-8,'cakil',.02);duz(66,72,-8,-3.8,'cakil',.018);[bo((x,y,0),(x,y,.
 for i,(x,y,a) in enumerate(((70.6,-13.2,.2),(70.2,-11.8,-.3),(71.2,-25.8,.1),(69.6,-27.2,.5))):  # katlanır sandalyeler
     D=np.array([[math.cos(a),-math.sin(a),0],[math.sin(a),math.cos(a),0],[0,0,1]]);J=lambda p:np.array((x,y,.02))+D@np.array(p);ku(J((0,0,.44)),(.42,.44,.03),'ahsap',D=D);ku(J((-.22,0,.72)),(.03,.44,.24),'ahsap',D=D);[(bo(J((-.2,s*.2,.84)),J((.2,s*.2,0)),.012,'celik',4),bo(J((.18,s*.2,.44)),J((-.22,s*.2,0)),.012,'celik',4)) for s in(-1,1)]
 # --- izleme istasyonu ve trafo yolu, hava alanı yolu, yakıt sahası
-duz(50.5,96,-52,-46.5,'asf',.02);duz(121,127,3.9,55.2,'asf',.02);duz(127,135.4,24,42,'beton',.022,4.5);duz(146,152,-20,-2.6,'asf',.02);duz(136,164,-46,-20,'beton',.03,5.);[ku((x,-33,.12),(.3,26,.24),'beton') for x in(136,164)];ku((150,-46,.12),(28,.3,.24),'beton')
+duz(50.5,96,-52,-46.5,'asf',.02);duz(96,102,-52,-2.6,'asf',.02);duz(50.5,122,121.5,127.5,'asf',.02);duz(97,122,127.5,133.5,'beton',.022,4.5);cizgi(53,121,124.45,124.55,'sari')
+k=30;q([(128.3+8.6*math.cos(2*math.pi*j/k),124.5+8.6*math.sin(2*math.pi*j/k),.018) for j in range(k)],[bol('asf',.5+.5*math.cos(2*math.pi*j/k),.5+.5*math.sin(2*math.pi*j/k)) for j in range(k)])
+duz(146,152,-20,-2.6,'asf',.02);duz(136,164,-46,-20,'beton',.03,5.);[ku((x,-33,.12),(.3,26,.24),'beton') for x in(136,164)];ku((150,-46,.12),(28,.3,.24),'beton')
 # --- yön levhaları, hız sınırı, cadde adı, barikat
 levha('yon',40.6,-5.4,0,2.1,1.5,2.0);levha('hiz',33.,5.7,0,.6,.8,1.9,dirk=1);levha('cadde',43.2,6.0,90,1.2,.36,2.6,True,1)
 for y in(2.9,): ku((137,y,.95),(.06,2.2,.28),'barikat',yz={2:'ahsap',3:'ahsap',4:'ahsap',5:'ahsap'});ku((137,y,.55),(.06,2.2,.2),'barikat',yz={2:'ahsap',3:'ahsap',4:'ahsap',5:'ahsap'});[bo((137+a*.32,y+s*.95,0),(137,y+s*.95,1.1),.028,'ahsap',4) for a in(-1,1) for s in(-1,1)]

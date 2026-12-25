@@ -25,7 +25,7 @@ koy('sari',b,996,FH+8)
 im=np.zeros((60,600,3),'f');yy,xx=np.mgrid[:60,:600];im[:]=np.where((((xx+yy)//30)%2)[...,None]>0,np.float32((40,150,196)),np.float32((34,34,34)));koy('serit',im*(1+gur(60,600,4,.4)),1300,FH+8)
 for i,(ad,c) in enumerate(dict(celik=(74,76,80),koyu=(34,34,35),krom=(140,142,142),lastik=(44,42,40),cam=(58,72,80),pas=(104,76,56),amber=(214,120,20),halat=(58,54,50)).items()): koy(ad,np.float32(c[::-1])*(1+gur(110,110,4,.5)),1300+(i%6)*116,FH+74+(i//6)*116)
 cv2.imwrite(K+'T_DV_Vinc.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Vinc'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Vinc'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 def fu(P): p=(proj(np.array(P,float))-(OX,OY))*SK;return [(min(max(a,1),FW-2)/2048,min(max(b,1),FH-2)/2048) for a,b in p]
 def ara(a,b,n): return [np.array(a,float)*(1-i/n)+np.array(b,float)*i/n for i in range(n+1)]
 def yuz(P,uv=None): uv=uv or fu(P);q(P,uv)

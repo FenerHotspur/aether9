@@ -491,7 +491,7 @@ void AA9ExpeditionController::BuildSite()
 		auto Place = [&](const TCHAR* Name, double X, double Y, double Z, double Yaw)
 		{
 			const FVector2D P = MouthAt + FVector2D(X, -Y).GetRotated(260.0);
-			return AddMesh(FString(EdMesh) + TEXT("SM_DV_") + Name, Site, FTransform(FRotator(0.0, 260.0 + Yaw, 0.0), FVector(P.X, P.Y, Z) * 100.0), false);
+			return AddMesh(FString(EdMesh) + TEXT("SM_DV_") + Name, Site, FTransform(FRotator(0.0, 260.0 + Yaw, 0.0), FVector(P.X, P.Y, Z + A9Base::GroundUp(X, Y)) * 100.0), false);
 		};
 		// Üs mahalle mahalle kurulur; her yapı bir yola bağlıdır (Tools/a9_dv_yol.py). Z = 0,12: tünel yolunun zemini.
 		Place(TEXT("Cayir"), 0.0, 0.0, 0.12, 0.0);
@@ -509,7 +509,7 @@ void AA9ExpeditionController::BuildSite()
 		Place(TEXT("Romork"), 140.5, -33.0, 0.15, 90.0);                     // 5. yakıt sahası
 		Place(TEXT("SuKulesi"), 170.0, -105.0, 0.0, 150.0);
 		Place(TEXT("Paletli"), 215.0, 36.0, 0.0, 17.0);
-		UStaticMeshComponent* Pad = Place(TEXT("Pist"), 124.0, 66.0, 0.10, 0.0);   // 6. hava alanı
+		UStaticMeshComponent* Pad = Place(TEXT("Pist"), 112.0, 145.0, 0.10, 0.0);   // 6. hava alanı
 		WindSock = AddMesh(FString(EdMesh) + TEXT("SM_DV_Tulum"), Pad, FTransform(FVector(-1300.0, -1100.0, 630.0)), false);
 		Place(TEXT("Postane"), 36.0, 62.0, 0.12, -90.0);                     // 7. kasaba
 		Place(TEXT("Bayrak"), 38.4, 51.3, 9.0, -20.0);
@@ -568,15 +568,15 @@ void AA9ExpeditionController::BuildSite()
 				// Üssün içi bakımlıdır: ağaç ve yaban otu yolların, yapıların, otoparkın dışında kalır.
 				const double X = Q.X, Y = -Q.Y, M = Plant.bTree ? 5.0 : 1.5;
 				auto Box = [&](double X0, double X1, double Y0, double Y1) { return X > X0 - M && X < X1 + M && Y > Y0 - M && Y < Y1 + M; };
-				if (Box(42.5, 52.0, -75.0, 196.0) || Box(52.0, 97.0, 4.0, 120.0) || Box(52.0, 98.0, -70.0, -2.0) || Box(103.0, 174.0, 2.0, 92.0) || Box(20.0, 43.0, 50.0, 158.0) || Box(52.0, 70.0, 128.0, 162.0) || Box(130.0, 168.0, -50.0, 0.0) || Box(-64.0, 200.0, -6.0, 8.0)) { continue; }
+				if (Box(42.5, 52.0, -75.0, 196.0) || Box(52.0, 97.0, 4.0, 120.0) || Box(52.0, 98.0, -70.0, -2.0) || Box(95.0, 146.0, 119.0, 172.0) || Box(50.0, 138.0, 119.0, 134.0) || Box(94.0, 104.0, -54.0, 6.0) || Box(20.0, 43.0, 50.0, 158.0) || Box(52.0, 70.0, 128.0, 162.0) || Box(130.0, 168.0, -50.0, 0.0) || Box(-64.0, 200.0, -6.0, 8.0)) { continue; }
 			}
-			T.Add(FTransform(FRotator(0, Yaw, 0), FVector(P.X, P.Y, 0.0) * 100.0, FVector(Size)));
+			T.Add(FTransform(FRotator(0, Yaw, 0), FVector(P.X, P.Y, A9Base::GroundUp(Q.X, -Q.Y)) * 100.0, FVector(Size)));
 		}
 		for (const FSpot& Spot : Spots)
 		{
 			if (FCString::Strcmp(Spot.Name, Plant.Name) != 0) { continue; }
 			const FVector2D P = MouthAt + FVector2D(Spot.X, -Spot.Y).GetRotated(260.0);
-			T.Add(FTransform(FRotator(0, Spot.X * 47.0, 0), FVector(P.X, P.Y, 0.08) * 100.0, FVector(Spot.Size)));
+			T.Add(FTransform(FRotator(0, Spot.X * 47.0, 0), FVector(P.X, P.Y, 0.08 + A9Base::GroundUp(Spot.X, Spot.Y)) * 100.0, FVector(Spot.Size)));
 		}
 		H->AddInstances(T, false);
 	}

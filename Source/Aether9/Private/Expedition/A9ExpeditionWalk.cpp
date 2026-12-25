@@ -23,6 +23,13 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Walk, Log, All);
 /** Otoparktaki ve evlerin önündeki arabalar: hem çizim hem çarpışma aynı listeyi okur. */
 namespace A9Base
 {
+#include "A9BaseGround.inl"
+	double GroundUp(double X, double Y)
+	{
+		const double U = FMath::Clamp((X - BaseGroundX) / BaseGroundStep, 0.0, BaseGroundNX - 1.001), W = FMath::Clamp((Y - BaseGroundY) / BaseGroundStep, 0.0, BaseGroundNY - 1.001);
+		const int32 i = static_cast<int32>(U), j = static_cast<int32>(W);
+		return FMath::BiLerp<double>(BaseGround[j][i], BaseGround[j][i + 1], BaseGround[j + 1][i], BaseGround[j + 1][i + 1], U - i, W - j);
+	}
 	const TArray<FCar>& Cars()
 	{
 		static TArray<FCar> List;
@@ -68,6 +75,7 @@ namespace
 	constexpr double MouthYaw = -260.0, HallStart = -57.7, HallEnd = -34.0;
 	FVector FromTunnel(const FVector& L) { return Mouth + FRotator(0.0, MouthYaw, 0.0).RotateVector(L); }
 	FVector ToTunnel(const FVector& P) { return FRotator(0.0, MouthYaw, 0.0).UnrotateVector(P - Mouth); }
+	double GroundAt(const FVector& P) { const FVector L = ToTunnel(P); return A9Base::GroundUp(L.X, L.Y); }
 	bool In(const FVector& P, double X0, double X1, double Y0, double Y1) { return P.X >= X0 && P.X <= X1 && P.Y >= Y0 && P.Y <= Y1; }
 	// Minibüs ağzın önünde bekler, ön yüzü ve şoför kapısı tünelden çıkana bakar. Kendi ekseni: +X ön, +Y sol, ön teker x = 0.
 	const FVector VanPark(15.3, 4.4, 0.02);
@@ -93,8 +101,8 @@ namespace
 		{ TEXT("SM_DV_Tanker"), TEXT("Kabin2"), TEXT("Direksiyon2"), TEXT("Vites2"), 4.16, 8800.0, 135000.0, { 21000.0, 23000.0, 13000.0, 7000.0 }, 2.9, 2.4, 34.0, 0.82, 5.56, 1.20,
 			FVector(-1.28, 0.42, 1.92), FVector(-0.94, 0.42, 1.46), FVector(-0.92, 0.0, 1.0), 0.72f,
 			{ DialSpeed, DialRpm, DialAir, DialFuel, DialHeat }, { FVector(-0.717, 0.5917, 1.44), FVector(-0.717, 0.4213, 1.44), FVector(-0.722, 0.3033, 1.4924), FVector(-0.722, 0.7134, 1.4924), FVector(-0.714, 0.7134, 1.3876) }, { 1.12f, 1.12f, 0.56f, 0.56f, 0.56f } } };
-	const FVector RidePark[RideN] = { VanPark, FVector(131.2, 29.5, 0.02) };   // tanker: helikopter pistinin yakıt cebinde, burnu ana yola bakar
-	const double RideParkYaw[RideN] = { VanParkYaw, -90.0 };
+	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02) };   // tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
+	const double RideParkYaw[RideN] = { VanParkYaw, 180.0 };
 	FVector RideAt[RideN] = { RidePark[0], RidePark[1] };
 	double RideYaw[RideN] = { RideParkYaw[0], RideParkYaw[1] };
 	FVector InRideFrame(int32 i, const FVector& L) { return FRotator(0.0, RideYaw[i], 0.0).UnrotateVector(L - RideAt[i]); }
@@ -128,7 +136,7 @@ namespace
 		{ 65.5, -20.0, 1.3, 2.2 }, { 86.2, -20.0, 1.0, 1.5 }, { 73.0, -15.0, 0.6, 0.6 }, { 73.4, -23.6, 0.6, 0.6 }, { 59.5, -28.0, 0.5, 0.4 }, { 65.2, -6.2, 0.1, 0.6 },                                                                   // basın yeri
 		{ 69.0, 24.0, 7.6, 11.5 }, { 59.5, 28.0, 1.0, 0.95 },                                                                                                                                                                            // gölet, mola masası
 		{ 62.0, -42.0, 1.6, 1.6 }, { 92.0, -62.0, 4.0, 4.0 }, { 68.0, -62.0, 8.4, 5.9 },                                                                                                                                                   // izleme istasyonu
-		{ 138.5, 80.5, 2.8, 2.8 }, { 135.1, 79.5, 0.9, 3.2 }, { 151.0, 79.0, 4.6, 3.2 }, { 111.0, 77.0, 0.6, 0.6 },                                                                                                                         // hava alanı
+		{ 126.5, 159.5, 2.8, 2.8 }, { 123.1, 158.5, 0.9, 3.2 }, { 139.0, 158.0, 4.6, 3.2 }, { 99.0, 156.0, 0.6, 0.6 },                                                                                                                         // hava alanı
 		{ 29.5, 62.0, 6.7, 9.2 }, { 62.0, 145.0, 5.3, 13.0 }, { 55.5, 158.3, 2.5, 0.9 }, { 137.0, 2.9, 0.35, 1.2 } };                                                                                                                      // postane, lojman, barikat
 	const double Homes[] = { 84.0, 104.0, 124.0, 144.0 };
 	bool InBlock(const FVector& L, double X, double Y, double HX, double HY, double Grow) { return FMath::Abs(L.X - X) < HX + Grow && FMath::Abs(L.Y - Y) < HY + Grow; }
@@ -139,7 +147,7 @@ namespace
 		return false;
 	}
 	bool InYard(const FVector& L) { return L.X >= 4.0 && L.X < (L.Y > 50.0 ? 172.0 : 135.6) && L.Y > -73.0 && L.Y < 193.0; }
-	bool OnRoad(const FVector& L) { return (L.Y > -2.9 && L.Y < 4.2) || (L.X > 43.6 && L.X < 50.9) || (L.X > 51.0 && L.X < 96.0 && L.Y > 46.0 && L.Y < 83.0) || (L.X > 121.0 && L.X < 127.0 && L.Y > 0.0 && L.Y < 56.0) || (L.X > 50.0 && L.X < 96.0 && L.Y > -52.0 && L.Y < -46.5) || FVector::Dist2D(L, FVector(47.25, 184.0, 0.0)) < 10.6 || (L.X > 103.0 && L.X < 172.0 && L.Y > 55.0 && L.Y < 90.0); }
+	bool OnRoad(const FVector& L) { return (L.Y > -2.9 && L.Y < 4.2) || (L.X > 43.6 && L.X < 50.9) || (L.X > 51.0 && L.X < 96.0 && L.Y > 46.0 && L.Y < 83.0) || (L.X > 50.0 && L.X < 122.5 && L.Y > 121.0 && L.Y < 134.0) || (L.X > 95.5 && L.X < 102.5 && L.Y > -52.5 && L.Y < 0.0) || FVector::Dist2D(L, FVector(128.3, 124.5, 0.0)) < 8.7 || (L.X > 50.0 && L.X < 96.0 && L.Y > -52.0 && L.Y < -46.5) || FVector::Dist2D(L, FVector(47.25, 184.0, 0.0)) < 10.6 || (L.X > 103.0 && L.X < 172.0 && L.Y > 55.0 && L.Y < 90.0); }
 	const FVector AlarmPost(5.0, -20.62, 28.56);       // güverte korkuluğunun önünde
 	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
 	FVector Out(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
@@ -202,7 +210,7 @@ void AA9ExpeditionController::LeaveVan()
 	const FRideSpec& R = Rides[RideNow];
 	for (const FVector& Side : { FVector(R.Eye.X, R.Half + 0.78, 0.0), FVector(R.Eye.X, -R.Half - 0.78, 0.0), FVector(R.Nose + 0.9, 0.0, 0.0), FVector(-R.Tail - 0.95, 0.0, 0.0) })
 	{
-		WalkAt = FromTunnel(VanAt + FRotator(0.0, VanYaw, 0.0).RotateVector(Side)); WalkAt.Z = Mouth.Z;
+		WalkAt = FromTunnel(VanAt + FRotator(0.0, VanYaw, 0.0).RotateVector(Side)); WalkAt.Z = Mouth.Z + GroundAt(WalkAt);
 		if (Allowed(WalkAt, LiftSide)) { break; }
 	}
 	WalkYaw = FRotator::NormalizeAxis(260.0 - VanYaw); WalkPitch = 0.f;
@@ -267,8 +275,12 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 
 	const double Side = DriveV * DriveV * FMath::Tan(DriveSteer) / Base;      // yanal ivme, sola artı
 	const float Rough = static_cast<float>(FMath::Min(V / 8.0, 1.0)) * (bRoad ? 0.22f : 1.f);
-	const FRotator Lean(-0.45 * DriveAcc - DriveJolt + 0.5 * Rough * FMath::PerlinNoise1D(Clock * 5.3f), -VanYaw, 0.55 * Side + 0.6 * Rough * FMath::PerlinNoise1D(Clock * 4.1f + 7.f));
-	if (Van) { Van->SetRelativeLocationAndRotation(Out(VanAt + FVector(0.0, 0.0, 0.012 * Rough * FMath::PerlinNoise1D(Clock * 7.f + 3.f))) * 100.0, Lean); }
+	// Araç araziye oturur: ön ve arka dingilin altındaki zemin yüksekliği ve eğimi verir; yokuş aşağı çeker.
+	const FVector Back = VanAt - FRotator(0.0, VanYaw, 0.0).Vector() * Base;
+	const double HereUp = A9Base::GroundUp(VanAt.X, VanAt.Y), Climb = (HereUp - A9Base::GroundUp(Back.X, Back.Y)) / Base;
+	if (!bHit && !bHand && V > 0.02) { DriveV -= 9.81 * Climb * Dt; }
+	const FRotator Lean(FMath::RadiansToDegrees(FMath::Atan(Climb)) - 0.45 * DriveAcc - DriveJolt + 0.5 * Rough * FMath::PerlinNoise1D(Clock * 5.3f), -VanYaw, 0.55 * Side + 0.6 * Rough * FMath::PerlinNoise1D(Clock * 4.1f + 7.f));
+	if (Van) { Van->SetRelativeLocationAndRotation(Out(VanAt + FVector(0.0, 0.0, HereUp + 0.012 * Rough * FMath::PerlinNoise1D(Clock * 7.f + 3.f))) * 100.0, Lean); }
 	if (Cab[1]) { Cab[1]->SetRelativeRotation(FRotator(0.0, 0.0, -FMath::RadiansToDegrees(DriveSteer) * 14.0)); }
 	if (Cab[2])
 	{
@@ -294,7 +306,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	};
 	for (int32 i = 0; i < 5; ++i) { Needle[i] = FMath::FInterpTo(Needle[i], Shown(R.Dial[i]), Dt, 6.f); if (Cab[3 + i]) { Cab[3 + i]->SetRelativeRotation(FRotator(0.0, 0.0, Needle[i])); } }
 
-	WalkAt = FromTunnel(VanAt); WalkAt.Z = Mouth.Z;
+	WalkAt = FromTunnel(VanAt); WalkAt.Z = Mouth.Z + GroundAt(WalkAt);
 	if (Van)
 	{
 		// Göz araca bağlıdır: yalpa ve silkinme aynı anda gelir.
@@ -304,14 +316,14 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	Camera->SetFieldOfView(82.f);
 }
 
-/** Üs çalışıyor: bir araba caddeyle hava alanı arasında gidip gelir. Hız sınırına uyar, dönüşte yavaşlar, önüne çıkana yol verir. */
+/** Üs çalışıyor: bir araba izleme istasyonu, ana yol, cadde ve hava alanı arasında döner. Hız sınırına uyar, dönüşte yavaşlar, önüne çıkana yol verir. */
 void AA9ExpeditionController::TickTraffic(float Dt)
 {
 	if (!Patrol) { return; }
 	static TArray<FVector2D> Path; static TArray<double> Mile;
 	if (Path.Num() == 0)
 	{
-		Path = { FVector2D(45.6, 170), FVector2D(45.6, -1), FVector2D(125.5, -1), FVector2D(125.5, 49), FVector2D(122.4, 49), FVector2D(122.4, 2.3), FVector2D(48.9, 2.3), FVector2D(48.9, 172), FVector2D(55, 178), FVector2D(54.4, 190), FVector2D(47.2, 191.6), FVector2D(40.2, 190), FVector2D(39.6, 178) };
+		Path = { FVector2D(45.6, -50.6), FVector2D(100.5, -50.6), FVector2D(100.5, 2.3), FVector2D(48.9, 2.3), FVector2D(48.9, 123), FVector2D(122, 123), FVector2D(127, 118.4), FVector2D(133, 120), FVector2D(134.6, 124.5), FVector2D(133, 129), FVector2D(127, 130.6), FVector2D(122, 126), FVector2D(45.6, 126) };
 		for (const double Cut : { 5.0, 2.0, 0.9, 0.4 })
 		{
 			TArray<FVector2D> Soft;
@@ -333,7 +345,7 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 	PatrolV = FMath::FInterpConstantTo(PatrolV, static_cast<float>(Want), Dt, Want < PatrolV ? 4.5f : 1.3f);
 	PatrolAt = FMath::Fmod(PatrolAt + PatrolV * Dt, Lap);
 	const FVector2D P = FVector2D(57.0, 325.0) + FVector2D(Front.X, -Front.Y).GetRotated(260.0);
-	Patrol->SetRelativeLocationAndRotation(FVector(P.X, P.Y, 0.145) * 100.0, FRotator(0.0, 260.0 - FMath::RadiansToDegrees(FMath::Atan2(Way.Y, Way.X)), 0.0));
+	Patrol->SetRelativeLocationAndRotation(FVector(P.X, P.Y, 0.145 + A9Base::GroundUp(Front.X, Front.Y)) * 100.0, FRotator(0.0, 260.0 - FMath::RadiansToDegrees(FMath::Atan2(Way.Y, Way.X)), 0.0));
 }
 
 bool AA9ExpeditionController::UnderRoof() const { return bWalk && LiftSide > 0 && ToArm(WalkAt).X > 9.45; }
@@ -366,7 +378,7 @@ void AA9ExpeditionController::EnterTunnel()
 		CountShown = MAX_int32;
 		Motes = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Toz"), Tunnel, FTransform::Identity, false);
 		Bike = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Bisiklet"), Tunnel, FTransform(FRotator(0.0, 90.0, 0.0), Out(FVector(16.42, 8.25, 0.0)) * 100.0), false);   // bisiklet parkında
-		for (int32 i = 0; i < RideCount; ++i) { RideMesh[i] = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/")) + Rides[i].Mesh, Tunnel, FTransform(FRotator(0.0, -RideYaw[i], 0.0), Out(RideAt[i]) * 100.0)); }
+		for (int32 i = 0; i < RideCount; ++i) { RideMesh[i] = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/")) + Rides[i].Mesh, Tunnel, FTransform(FRotator(0.0, -RideYaw[i], 0.0), Out(RideAt[i] + FVector(0.0, 0.0, A9Base::GroundUp(RideAt[i].X, RideAt[i].Y))) * 100.0)); }
 		Van = RideMesh[0];
 		Grass = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Cim"), Tunnel, FTransform::Identity, false);
 		// Yangın dolabı: sağ duvarda, E ile açılıp kapanır.
@@ -696,7 +708,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		if (LiftAt >= Upper - 0.002) { LiftAt = Upper; LiftV = 0.0; LiftSide = 1; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.6f, 0.92f); }
 	}
 	if (LiftLoop) { LiftLoop->SetVolumeMultiplier(FMath::Max(0.55f * static_cast<float>(LiftV / LiftSpeed), 0.001f)); LiftLoop->SetPitchMultiplier(0.72f + 0.28f * static_cast<float>(LiftV / LiftSpeed)); }
-	WalkAt.Z = LiftSide < -1 ? Mouth.Z : (LiftSide < 0 ? Deck : LiftAt);
+	WalkAt.Z = LiftSide < -1 ? Mouth.Z + GroundAt(WalkAt) : (LiftSide < 0 ? Deck : LiftAt);
 	if (WalkParts[1]) { WalkParts[1]->SetRelativeLocation(Out(FVector(CageX, CageY, LiftAt - 0.06)) * 100.0); }
 
 	const double Moved = FVector::Dist2D(WalkAt, Was);

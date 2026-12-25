@@ -26,7 +26,7 @@ koy('ped',ac(S,[(1090,590),(1960,590),(2380,690),(1060,690)],1200,120),0,224);ko
 koy('sirt',ac(Kl,[(720,190),(1860,290),(1810,900),(650,690)],640,380),0,348);koy('otur',ac(Kl,[(640,740),(1760,950),(1400,1040),(320,810)],640,240),0,732);koy('tavan',ac(S,[(300,4),(2300,4),(2300,30),(300,26)],600,60),644,648);koy('on',ac(Kl,[(300,850),(1350,1090),(1340,1240),(310,960)],640,130),0,976)
 for i,(ad,c) in enumerate(dict(siyah=(26,26,27),krom=(180,182,182),beyaz=(206,206,198),deri=(66,58,54),lastik=(38,37,36),kirmizi=(150,30,24)).items()): koy(ad,np.float32(c[::-1])*(1+gur(90,90,4,.25)),700+i*94,724)
 cv2.imwrite(K+'T_DV_Kabin2.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Kabin2'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Kabin2'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 def bit(ad): fbx(ad);V.clear();F.clear();U.clear();M.clear()
 UV4=((0,1),(1,1),(1,0),(0,0));yb=.88;xg=lambda z:-.72+.06*(1.56-z);Z0,Z1=1.32,1.56;yo=yb-1.76*680/1880
 q([(xg(Z0),yb,Z0),(xg(Z0),yo,Z0),(xg(Z1),yo,Z1),(xg(Z1),yb,Z1)],[bol('sol',*v) for v in UV4]);q([(xg(Z0),yo,Z0),(xg(Z0),-yb,Z0),(xg(Z1),-yb,Z1),(xg(Z1),yo,Z1)],[bol('sag',*v) for v in UV4])

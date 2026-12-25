@@ -22,7 +22,7 @@ koy('e_sol',ac(E_,[(277,585),(851,604),(854,953),(289,896)],560,330),1004,756);k
 koy('beton',np.float32((140,148,152))+gur(300,300,1.,10)+gur(300,300,12,90),1046,1394)
 for i,(ad,c) in enumerate(dict(celik=(146,148,146),koyu=(46,44,42),beyaz=(212,210,200),krem=(206,198,172),mavi=(38,66,112),kahve=(110,82,54)).items()): koy(ad,np.float32(c[::-1])*(1+gur(90,90,4,.3)),1350+i*94,1394)
 cv2.imwrite(K+'T_DV_Kasaba.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Kasaba'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Kasaba'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 def bit(ad): fbx(ad);V.clear();F.clear();U.clear();M.clear()
 UV4=((0,1),(1,1),(1,0),(0,0))
 def on(x0,x1,z0,z1,ad,y=0.,uv=UV4): q([(x0,y,z0),(x1,y,z0),(x1,y,z1),(x0,y,z1)],[bol(ad,*v) for v in uv])       # -y'ye bakan

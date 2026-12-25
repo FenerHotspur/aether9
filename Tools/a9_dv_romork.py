@@ -14,7 +14,7 @@ g=ac(S,[(1373,722),(1431,747),(1434,992),(1373,964)],170,600).astype('f');doldur
 koy('beyaz',np.float32((196,206,208))+gur(300,300,1.1,8)+gur(300,300,20,130),1368,604);koy('kapak',ac(S,[(1656,730),(1700,738),(1700,958),(1656,985)],120,560),1672,604)
 for i,(ad,c) in enumerate(dict(siyah=(34,34,35),celik=(130,134,136),koyu=(62,62,60),sari=(206,120,30),lastik=(38,37,36),kirmizi=(170,34,26)).items()): koy(ad,np.float32(c[::-1])*(1+gur(90,90,4,.3)),i*94,640)
 cv2.imwrite(K+'T_DV_Romork.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Romork'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Romork'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 def tup(y,z,r,ad,x0=-3.9,x1=4.3,k=18):
     kes=[(x0-.32,.10),(x0-.24,.55),(x0-.10,.88),(x0,1.),(x1,1.),(x1+.10,.88),(x1+.24,.55),(x1+.32,.10)];ux=lambda x:min(max((x-x0)/(x1-x0),0),1)
     for (xa,ra),(xb,rb) in zip(kes,kes[1:]):

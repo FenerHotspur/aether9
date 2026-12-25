@@ -40,6 +40,8 @@ namespace A9Base
 	struct FCar { double X, Y, Yaw; int32 Paint; };
 	const TArray<FCar>& Cars();
 	bool HitsCar(const FVector& L, double Grow);
+	/** Rampaya doğru yükselen arazinin yüksekliği, m (tünel ekseni). */
+	double GroundUp(double X, double Y);
 }
 
 UCLASS()

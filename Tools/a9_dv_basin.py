@@ -31,7 +31,7 @@ w_=ac(S26,[(1015,981),(1655,1064),(1640,1083),(980,1000)],900,60);koy('ahsap',w_
 koy('mavi',ac(S26,[(84,402),(134,404),(146,738),(94,732)],110,500),1872,0);koy('beton',np.float32((128,140,144))+gur(300,300,1.1,16)+gur(300,300,9,90),1308,1204);t=np.float32((52,92,146))*(1+cv2.resize(gur(300,60,1.,.5)[...,0],(60,300))[...,None]*.5+cv2.GaussianBlur(rg.normal(0,1,(300,60)).astype('f'),(0,0),sigmaX=.8,sigmaY=30)[...,None]*1.6);koy('tahtam',t,1872,504)
 for i,(ad,c) in enumerate(dict(beyaz=(214,214,206),siyah=(34,34,35),celik=(130,134,136),mercek=(26,46,44),pas=(96,62,44)).items()): koy(ad,np.float32(c[::-1])*(1+gur(90,90,4,.22)),i*94,1500,60 if ad=='mercek' else 255)
 cv2.imwrite(K+'T_DV_Basin.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Basin'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Basin'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 def yer(b,x,y,yaw,z=0.):                                                  # b'den sonra eklenenleri yerine taşır
     c,s=math.cos(math.radians(yaw)),math.sin(math.radians(yaw))
     for i in range(b,len(V)): a,e,h=V[i];V[i]=(x+a*c-e*s,y+a*s+e*c,h+z)

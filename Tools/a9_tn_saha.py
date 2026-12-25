@@ -125,6 +125,7 @@ def kure(cx,cy,rx=5.2,rz=3.7,zc=6.1):
     bo(B+(0,0,zt-.3),np.array((cx,cy,zt-.3))+e*2.2,.06);ku(tuple((B+np.array((cx,cy,0))+e*2.2)/2+(0,0,zt-.25)),(2.6,1.0,.05),'celik',R3=np.array([[e[0],r[0],0],[e[1],r[1],0],[0,0,1.]]))
     for o in(-1.2,0,1.2): tor([(cx+o,cy,zc-rz+.3),(cx+o,cy,1.0),(cx+o,cy-6.6,1.0),(cx+o,cy-6.6,.0)],.13,'dam',10);cember((cx+o,cy-3.2,1.55),.24,.022,14,ad='kirmizi');bo((cx+o,cy-3.2,1.1),(cx+o,cy-3.2,1.55),.03);ku((cx+o,cy-3.2,1.05),(.36,.36,.36),'celik')
 kure(150,-32)
+z_=open('/home/claude/aether9/Tools/a9_dv_esya.py',encoding='utf-8').read();exec(z_[z_.index('def zem('):z_.index('def fbx(ad)')]);V[:]=[(p[0],p[1],p[2]+zem(p[0],p[1])) for p in V]      # rampaya doğru yükselen araziye oturur
 bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new('SM_TN_Saha');me.from_pydata([tuple(100*c for c in p) for p in V],[],F);ml=sorted(set(M));[me.materials.append(bpy.data.materials.new(x)) for x in ml];me.polygons.foreach_set('material_index',[ml.index(x) for x in M]);l=me.uv_layers.new(name='UV0');l.data.foreach_set('uv',np.float32([c for k in U for (a,b) in k for c in(a,1-b)]))
 b=bmesh.new();b.from_mesh(me);bmesh.ops.remove_doubles(b,verts=b.verts,dist=.05);[x.__setattr__('smooth',True) for x in b.faces];[e.__setattr__('smooth',e.calc_face_angle(0)<.95) for e in b.edges];b.to_mesh(me);b.free()
 o=bpy.data.objects.new('SM_TN_Saha',me);bpy.context.scene.collection.objects.link(o);o.select_set(True);bpy.context.view_layer.objects.active=o

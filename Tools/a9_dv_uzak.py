@@ -27,7 +27,7 @@ koy('govde',ac(S11,[(305,590),(482,590),(476,638),(300,638)],560,170,a11),0,1140
 koy('boya',ac(S11,[(222,240),(236,240),(232,380),(216,380)],60,500,a11),1110,1316);koy('besleme',ac(S11,[(334,290),(366,280),(388,352),(346,356)],200,300,a11),1180,1316)
 for i,(ad,c) in enumerate(dict(celik=(138,142,146),koyu=(40,42,44),kirmizi=(150,24,18),kahve=(86,40,32),beyaz=(204,206,204),krem=(202,198,178)).items()): koy(ad,np.full((90,90,3),c[::-1],'f')*(1+.05*cv2.GaussianBlur(rg.normal(0,1,(90,90)).astype('f'),(0,0),4)[...,None]*4),i*94,1830)
 cv2.imwrite(K+'T_DV_Uzak.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Uzak'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Uzak'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 def bit(ad): fbx(ad);V.clear();F.clear();U.clear();M.clear()
 def dl(c,P,ad,k=40,tur=1.):                                              # döner yüzey, u tam tur; P (r,z,v)
     for (r0,z0,v0),(r1,z1,v1) in zip(P,P[1:]):
