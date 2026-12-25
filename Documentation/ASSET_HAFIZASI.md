@@ -68,3 +68,8 @@ Sahile ayrılanlar (deniz işi, gölde kullanılmaz): sargassum, deniz kabuklar�
 ### Hangar kararı (2026-12-25 15:58, sahibin sorusu: "o devasa hangarı o ölçülerde ve o araç zenginliği ile yapmak mümkün mü?")
 Cevap: evet, gerçek ölçüde; üçü aynı anda bellekte durmaz (kapı, tünel, asansör arasında yüklenir). Sıra (16:02, sahibi en çok Silo-4ü sevdi): 1 Silo-4 (yeraltı; örtülü Ay modülü ve komuta modülü, bisikletle geçilen raylı koridor, pişmiş ışık), 2 bakım hangarı (vinç, minibüs sürülür), 3 montaj binası (roket, köprü vinci). Akıcılık: ölçülecek (Needs Measurement).
 Yol (16:17): üs -> raylı tünel -> Silo-4 -> yan kapı ve yük asansörü -> bakım hangarı -> sürgülü kapı -> üs. Yükleme tünelde ve asansörde olur.
+
+## 19. aether9_space_museum_assets (4 resim, 2026-12-25 16:19)
+Uzay müzesi: mimari (terrazzo, kalıplı beton, ceviz, pirinç), araçlar (Mercury, Gemini, F-1, Apollo CM ve LM, iki giysi), vitrin ve mobilya, tabela ve poster.
+Karar: müze oyuncunun geçmişiyle dolar. Boş kaideler görevler tamamlandıkça dolar; levhalar uçuş günlüğündeki gerçek kayıtları yazar (tarih, iniş hızı, kalan yakıt, getirilen taşlar). Gerçek tarihin parçaları (Mercury, Gemini, Apollo) ayrı kanatta ve gerçek tarihleriyle durur; oyunun kurgusuyla karıştırılmaz.
+"EXPLORATION" posterindeki uzay mekiği 1981'de uçtu: 1969 bölümünde asılmaz. Kurum amblemleri kullanılmaz. Sıra: göl, Silo-4, bakım hangarı, sonra müze.
