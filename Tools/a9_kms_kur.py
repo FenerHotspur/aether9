@@ -1,11 +1,11 @@
 # Gerçek kumaş dokusu (Paketler_2512/kumas): çalışanların kıyafetine yakından görülen iplik. Resmin rengi değil yalnız iplik kabartısı alınır; kıyafetin rengi değişmez.
 # T_KM_Kumas kanalları: R fitilli pamuk, G düz pamuk, B yün, A kot. Rapor: Saved/A9_KMS_Kur.json
 import unreal
-_p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_e=open(_p+'Tools/a9_mh_kur.py',encoding='utf-8').read()
-exec(_e.split("@adim('Dokular')")[0])
+_p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_mh=open(_p+'Tools/a9_mh_kur.py',encoding='utf-8').read()          # _e adı kullanılmaz: çalıştırılan bölüm onu değiştiriyor
+exec(_mh.split("@adim('Dokular')")[0])
 def kaydet(): json.dump(R,open(P+'Saved/A9_KMS_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
 KISI=sorted(f[3:-4] for f in os.listdir(KI+'Modeller') if f.endswith('.fbx'));HEP=True;YUN={'33','35','36','41'};KOT={'37'};DUZ={'32','40','42'}
-exec('ISIK='+_e.split('\nISIK=',1)[1].split('\n',1)[0])
+exec('ISIK='+_mh.split('\nISIK=',1)[1].split('\n',1)[0])
 @adim('Kumas')
 def _():
     t=iceri(P+'Kaynak_Varliklar/Ekip/T_KM_Kumas.png','Textures','T_KM_Kumas')
