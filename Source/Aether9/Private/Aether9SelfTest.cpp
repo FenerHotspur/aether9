@@ -32,6 +32,7 @@
 #include "Operations/A9Calendar.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Gamepad/A9PadGuide.h"
+#include "Expedition/A9ExpeditionController.h"
 #include "Operations/A9Operations.h"
 #include "Horizon/A9FarSide.h"
 #include "Horizon/A9HorizonSim.h"
@@ -803,6 +804,7 @@ namespace
 						{ FString DefText; const bool bDef = A9Defense::SelfTest(DefText); X.Check(TEXT("gezegen savunmasi: DART ve Celyabinsk ile olculur"), bDef, DefText); }
 						FString ShipText; const bool bShipOk = A9ShipTalk::SelfTest(ShipText);
 						{ FString VoiceText; const bool bVoice = A9CrewVoice::SelfTest(VoiceText); X.Check(TEXT("murettebat sesi: kayitli cumleler acilir"), bVoice, VoiceText); }
+						{ const FString Gap = A9Base::ArmPathGap(); X.Check(TEXT("rampa: asansorden kapsulun kapagina yol acik"), Gap.IsEmpty(), Gap); }
 						{ FString GuideText; const bool bGuide = UA9PadGuide::SelfTest(GuideText); X.Check(TEXT("tus rehberi: her tusun Xbox ve PlayStation adi ve resmi var"), bGuide, GuideText); }
 						{ FString TomText; const bool bTom = A9Tom::SelfTest(TomText); X.Check(TEXT("Thomas: her sozun sesi ve uc dilde altyazisi var"), bTom, TomText); }
 						X.Check(TEXT("gemi sohbeti: uc dil, kadro, hafiza, barisma, yineleme yok"), bShipOk, ShipText);

@@ -197,12 +197,27 @@ namespace
 		if (Lift < 0) { return In(P, -9.9, 10.8, -20.5, -18.7) || In(P, -2.9, 3.1, -18.8, -17.5) || In(P, 9.0, 10.8, -20.5, -11.4) || In(P, 10.5, CageX, CageY - 0.8, CageY + 0.8); }
 		if (Lift > 0)
 		{
-			if (In(P, CageX - 0.95, CageX + 0.95, CageY, -9.0)) { return true; }
+			// Sahanlık ile kol arasındaki kapı: iki alan 5 cm ayrıktı, yüksek kare hızında adım o aralığı aşamıyor ve oyuncu görünmez duvara çarpıyordu (25 Aralık 2026).
+			if (In(P, CageX - 0.95, CageX + 0.95, CageY, -9.0) || In(P, 12.75, 14.35, -9.1, -8.35)) { return true; }
 			const FVector2D A = ToArm(P);
 			return (A.X > -0.6 && A.X < 9.7 && FMath::Abs(A.Y) < 0.58) || (A.X > 9.3 && A.X < 10.2 && FMath::Abs(A.Y) < 0.40) || (A.X > 9.8 && A.X < 17.2 && A.Y * HatchSide > -0.95 && A.Y * HatchSide < 1.12);
 		}
 		return false;
 	}
+}
+
+/** Sınama: asansörden kapsülün kapağına kesintisiz yol var mı? 5 mm'lik adımla yürünür (kare hızından bağımsız). Boşsa açık, değilse kesildiği yer. */
+FString A9Base::ArmPathGap()
+{
+	auto ArmAt = [](double S, double A) { return FVector(ArmP.X + ArmU.X * S + ArmN.X * A, ArmP.Y + ArmU.Y * S + ArmN.Y * A, 0.0); };
+	const FVector Way[] = { FVector(CageX, CageY, 0.0), FVector(CageX, -9.2, 0.0), ArmAt(1.6, 0.0), ArmAt(9.9, 0.0), ArmAt(HatchS, 0.0), ArmAt(HatchS, HatchSide * 1.0) };
+	for (int32 i = 0; i + 1 < UE_ARRAY_COUNT(Way); ++i)
+	{
+		const FVector D = Way[i + 1] - Way[i];
+		const int32 N = FMath::CeilToInt32(D.Size() / 0.005);
+		for (int32 k = 0; k <= N; ++k) { const FVector P = Way[i] + D * (static_cast<double>(k) / N); if (!Allowed(P, 1)) { return FString::Printf(TEXT("parca %d, yer %.2f %.2f"), i, P.X, P.Y); } }
+	}
+	return FString();
 }
 
 double A9Base::PotholeDepth(double X, double Y)

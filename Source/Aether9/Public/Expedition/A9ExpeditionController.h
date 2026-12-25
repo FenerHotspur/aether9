@@ -63,6 +63,7 @@ namespace A9Base
 	/** Yürünen yüzey: arazi, döşeme ya da kaldırım (m). */
 	double FloorUp(double X, double Y);
 	/** Yoldaki çukurun derinliği (0 ya da eksi, m). */
+	FString ArmPathGap();                    // kuledeki kolda yol sınaması
 	double PotholeDepth(double X, double Y);
 }
 

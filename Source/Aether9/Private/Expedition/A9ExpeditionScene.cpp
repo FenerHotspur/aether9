@@ -400,7 +400,6 @@ void AA9ExpeditionController::BuildSite()
 	UStaticMeshComponent* Land = Put(TEXT("Zemin"), 0, 0, 0, 0, false);
 	// Göl gerçek bir çukurdur: arazinin göl dikdörtgeni kesilmiş hali (Tools/a9_dv_gol.py). Yoksa asıl arazi durur.
 	if (UStaticMesh* Cut = LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + TEXT("SM_ED_ZeminGol")), nullptr, LOAD_NoWarn | LOAD_Quiet)) { if (Land) { Land->SetStaticMesh(Cut); } }
-	Put(TEXT("Kule"), 0, 0, 12);
 	// Kol kapsül kapağının hizasındadır (önceden 6,4 m yukarıda, kaçış kulesinin yanında duruyordu).
 	const FVector Hinge(0.245 * 5600.0, 0.12 * 5600.0, 12380.0);      // Y: modelin sağ elli çerçevesi Unreal'de aynalanır
 	auto Near = [this](const TCHAR* N, USceneComponent* To, const FVector& At) -> UStaticMeshComponent*
@@ -408,6 +407,8 @@ void AA9ExpeditionController::BuildSite()
 		const FString Path = FString(EdMesh) + TEXT("SM_KS_") + N;
 		return LoadObject<UStaticMesh>(nullptr, *Asset(Path), nullptr, LOAD_NoWarn | LOAD_Quiet) ? AddMesh(Path, To, FTransform(At)) : nullptr;
 	};
+	// Kule: kolun girişindeki çaprazlar kaldırılmış, levha korkulukları boruya çevrilmiş hali (Tools/a9_kule_kapi.py). Yoksa asıl kule.
+	if (!Near(TEXT("Kule"), Site, FVector(0.0, 0.0, 1200.0))) { Put(TEXT("Kule"), 0, 0, 12); }
 	Arm = Near(TEXT("KolDis"), Site, Hinge);
 	if (!Arm) { Arm = Put(TEXT("Kol"), Hinge.X * 0.01, Hinge.Y * 0.01, Hinge.Z * 0.01); }
 	WalkParts[0] = Near(TEXT("Rampa"), Site, FVector::ZeroVector);
