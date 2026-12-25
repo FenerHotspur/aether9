@@ -249,6 +249,8 @@ private:
 	float Wet = 0.f;
 	/** Beyaz odanın içi: yağış girmez. */
 	bool UnderRoof() const;
+	/** Tünelin içi: 1 dipte, ağızda sıfıra iner. */
+	float InTunnel() const;
 	void TickWalk(float Dt);
 	void EndWalk();
 	bool bWalk = false;
@@ -258,7 +260,15 @@ private:
 	bool bClearDawn = false;
 	float BurstIn = -1.f;
 	double LiftAt = 0.0, LiftV = 0.0;
+	/** -2 çıkış tünelinde (yerde), -1 güvertede, 0 asansör yolda, 1 yukarıda. */
 	int32 LiftSide = -1;
+	/** Yürüyüş tünelde başlar: yalnız oyuncu içindeyken vardır, güverteye geçince silinir. */
+	void EnterTunnel();
+	void LeaveTunnel();
+	void TickTunnel(float Dt);
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Tunnel;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> TunnelHum;
+	float TunnelOut = -1.f;
 	/** Patlama dalgası: çömelen, asansörde ya da beyaz odada olan ayakta kalır; açıkta dikilen düşer ve birkaç saniyede kalkar. */
 	void WalkShock(const FVector& Way, double KPa);
 	float WalkDuck = 0.f, WalkFall = 0.f;

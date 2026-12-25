@@ -1169,7 +1169,7 @@ void AA9ExpeditionController::TickDawn()
 	}
 	if (RainLoop)
 	{
-		const float V = bFlakes ? 0.f : Falling * (bCinematic ? (UnderRoof() ? 0.34f : 0.62f) : (Phase <= EA9ExPhase::Countdown ? 0.16f : 0.f));
+		const float V = bFlakes ? 0.f : Falling * (bCinematic ? (UnderRoof() ? 0.34f : 0.62f - 0.44f * InTunnel()) : (Phase <= EA9ExPhase::Countdown ? 0.16f : 0.f));
 		RainLoop->SetVolumeMultiplier(FMath::Max(FMath::FInterpTo(RainLoop->VolumeMultiplier, V, GetWorld()->GetDeltaSeconds(), 3.f), 0.001f));
 		RainLoop->SetPitchMultiplier(UnderRoof() || !bCinematic ? 0.8f : 1.f);
 	}

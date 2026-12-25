@@ -1,4 +1,4 @@
-// A9ExpeditionWalk.cpp : kalkıştan önce rampada yürüyüş. Güverte -> asansör -> erişim kolu -> beyaz oda -> kapak. İstenirse Enter / A ile geçilir.
+// A9ExpeditionWalk.cpp : kalkıştan önce rampada yürüyüş. Çıkış tüneli -> güverte -> asansör -> erişim kolu -> beyaz oda -> kapak. İstenirse Enter / A ile geçilir.
 // Yer hesabı Tools/a9_ks_mesh.py çerçevesindedir (metre, sağ elli). Unreal'e geçerken Y işaret değiştirir: Out(). Bakış açıları Unreal'indir. Asansör hızı 3,05 m/s: hareketli rampanın asansörleri dakikada 600 ayaktı (NASA, Mobile Launcher).
 
 #include "Expedition/A9ExpeditionController.h"
@@ -25,15 +25,21 @@ namespace
 	const FVector2D ArmU(-0.96623, 0.25769), ArmN(-0.25769, -0.96623), ArmP(15.0, -8.5);      // kol: s ekseni, yan ekseni, başlangıç
 	constexpr double HatchS = 16.684, HatchSide = -1.0;
 	TAutoConsoleVariable<int32> CVarLastLine(TEXT("a9.SonHat"), 0, TEXT("Rampa yürüyüşünde göktaşı patlaması: 0 kariyerde bir kez (altıncı kalkış), 1 bu yürüyüşte, -1 hiç."));
+	// Çıkış tüneli (Tools/a9_tn_mesh.py): ağzı rampadan 330 m ötede, kuleye bakar. Yerel eksen: +X çıkış, +Y sol, zemin z = 0.
+	const FVector Mouth(-300.0, 136.0, 0.12);
+	constexpr double MouthYaw = -24.4, TunnelStart = -31.0, TunnelEnd = 8.5;
+	FVector FromTunnel(const FVector& L) { return Mouth + FRotator(0.0, MouthYaw, 0.0).RotateVector(L); }
+	FVector ToTunnel(const FVector& P) { return FRotator(0.0, MouthYaw, 0.0).UnrotateVector(P - Mouth); }
 	const FVector AlarmPost(5.0, -20.62, 28.56);       // güverte korkuluğunun önünde
 	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
 	FVector Out(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
 	FVector2D ToArm(const FVector& P) { const FVector2D D = FVector2D(P.X, P.Y) - ArmP; return FVector2D(FVector2D::DotProduct(D, ArmU), FVector2D::DotProduct(D, ArmN)); }
 	bool In(const FVector& P, double X0, double X1, double Y0, double Y1) { return P.X >= X0 && P.X <= X1 && P.Y >= Y0 && P.Y <= Y1; }
 	bool InCage(const FVector& P) { return In(P, CageX - 0.78, CageX + 0.78, CageY - 0.78, CageY + 0.78); }
-	/** Lift: -1 aşağıda, 0 yolda, 1 yukarıda. */
+	/** Lift: -2 tünelde, -1 aşağıda, 0 yolda, 1 yukarıda. */
 	bool Allowed(const FVector& P, int32 Lift)
 	{
+		if (Lift < -1) { const FVector L = ToTunnel(P); return In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 12.0, -1.22, 3.25); }
 		if (InCage(P)) { return true; }
 		if (Lift < 0) { return In(P, -9.9, 10.8, -20.5, -18.7) || In(P, -2.9, 3.1, -18.8, -17.5) || In(P, 9.0, 10.8, -20.5, -11.4) || In(P, 10.5, CageX, CageY - 0.8, CageY + 0.8); }
 		if (Lift > 0)
@@ -48,6 +54,43 @@ namespace
 
 bool AA9ExpeditionController::UnderRoof() const { return bWalk && LiftSide > 0 && ToArm(WalkAt).X > 9.45; }
 
+float AA9ExpeditionController::InTunnel() const { return bWalk && LiftSide < -1 ? static_cast<float>(FMath::Clamp(-ToTunnel(WalkAt).X / 12.0, 0.0, 1.0)) : 0.f; }
+
+void AA9ExpeditionController::EnterTunnel()
+{
+	if (!Tunnel)
+	{
+		Tunnel = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Tunel"), Site);
+		if (Tunnel) { Tunnel->SetRelativeLocationAndRotation(Out(Mouth) * 100.0, FRotator(0.0, -MouthYaw, 0.0)); }
+	}
+	if (!TunnelHum) { TunnelHum = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Ugultu")); }
+	LiftSide = -2; TunnelOut = -1.f;
+	WalkAt = FromTunnel(FVector(TunnelStart, 1.1, 0.0));
+	WalkYaw = static_cast<float>(-MouthYaw); WalkPitch = 2.f;
+	WalkSpeed = FVector::ZeroVector;
+}
+
+void AA9ExpeditionController::LeaveTunnel()
+{
+	if (LiftSide >= -1) { return; }
+	LiftSide = -1; TunnelOut = -1.f;
+	if (Tunnel) { Tunnel->DestroyComponent(); Tunnel = nullptr; }
+	if (TunnelHum) { TunnelHum->Stop(); TunnelHum->DestroyComponent(); TunnelHum = nullptr; }
+	WalkAt = FVector(-9.2, -19.6, Deck);
+	WalkYaw = -48.f; WalkPitch = 34.f;            // güvertede ilk bakış: roket boydan boya
+	WalkSpeed = FVector::ZeroVector;
+}
+
+void AA9ExpeditionController::TickTunnel(float Dt)
+{
+	if (LiftSide >= -1) { return; }
+	if (TunnelHum) { TunnelHum->SetVolumeMultiplier(FMath::Max(0.30f * InTunnel(), 0.001f)); }
+	// Ağızdan birkaç adım sonra kararır; servis arabasının yolu gösterilmez, güvertede açılır.
+	if (TunnelOut < 0.f) { if (ToTunnel(WalkAt).X > TunnelEnd) { TunnelOut = 0.f; Fade(0.f, 1.f, 0.9f); } return; }
+	TunnelOut += Dt;
+	if (TunnelOut > 1.1f) { LeaveTunnel(); Fade(1.f, 0.f, 1.2f); UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA tünelden güverteye, %.0f sn"), WalkTime); }
+}
+
 void AA9ExpeditionController::BeginWalk(bool bForce)
 {
 	if (bWalk || Phase != EA9ExPhase::Preflight || (!bForce && (CVarWalk.GetValueOnGameThread() == 0 || TestPilot())) || !WalkParts[0] || !Pilot.IsValid()) { return; }
@@ -61,6 +104,7 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 	WalkDuck = WalkFall = 0.f;
 	if (UA9AirburstSubsystem* Burst = GetWorld()->GetSubsystem<UA9AirburstSubsystem>()) { ShockHandle = Burst->OnShock.AddUObject(this, &AA9ExpeditionController::WalkShock); }
 	LiftAt = Deck; LiftV = 0.0; LiftSide = -1; WalkEnd = -1.f;
+	EnterTunnel();
 	const int32 Force = CVarLastLine.GetValueOnGameThread();
 	bClearDawn = Force > 0 || (Force == 0 && !bForce && A9FlightLog::GetStat(TEXT("Launches")) >= 5.f && A9FlightLog::GetStat(TEXT("AirBurst")) < 1.f);
 	BurstIn = bClearDawn ? 9.f : -1.f;
@@ -115,6 +159,7 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 void AA9ExpeditionController::EndWalk()
 {
 	if (!bWalk) { return; }
+	LeaveTunnel();
 	bWalk = false;
 	if (UA9AirburstSubsystem* Burst = GetWorld()->GetSubsystem<UA9AirburstSubsystem>()) { Burst->OnShock.Remove(ShockHandle); }
 	for (UPointLightComponent* L : WalkLights) { if (L) { L->DestroyComponent(); } }
@@ -131,7 +176,8 @@ void AA9ExpeditionController::EndWalk()
 FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, float B, float C)
 {
 	if (Command == TEXT("yuru")) { BeginWalk(true); }
-	else if (Command == TEXT("yer")) { WalkAt.X = A; WalkAt.Y = B; if (C > 0.f) { LiftAt = WalkAt.Z = C > 60.f ? Upper : Deck; LiftSide = C > 60.f ? 1 : -1; LiftV = 0.0; } }
+	else if (Command == TEXT("tunel")) { if (bWalk) { EnterTunnel(); WalkAt = FromTunnel(FVector(A, B, 0.0)); } }
+	else if (Command == TEXT("yer")) { LeaveTunnel(); WalkAt.X = A; WalkAt.Y = B; if (C > 0.f) { LiftAt = WalkAt.Z = C > 60.f ? Upper : Deck; LiftSide = C > 60.f ? 1 : -1; LiftV = 0.0; } }
 	else if (Command == TEXT("comel")) { WalkDuck = 1.f; WalkFall = -A; }
 	else if (Command == TEXT("bak")) { WalkYaw = A; WalkPitch = B; }
 	else if (Command == TEXT("alarm")) { PullAlarm(); }
@@ -191,7 +237,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	WalkTime += Dt;
 	if (WalkEnd >= 0.f) { WalkEnd += Dt; if (WalkEnd > 0.75f) { EndWalk(); } return; }
 	const bool bFree = !IsMenuUp();
-	if (BurstIn > 0.f && bFree)
+	if (BurstIn > 0.f && bFree && LiftSide > -2)
 	{
 		BurstIn -= Dt;
 		if (BurstIn <= 0.f)
@@ -226,7 +272,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (!Try(WalkAt + Go) && !Try(WalkAt + FVector(Go.X, 0, 0)) && !Try(WalkAt + FVector(0, Go.Y, 0))) { WalkSpeed = FVector::ZeroVector; }
 
 	// Alarm kolu: önünde durup bakınca E ya da X.
-	if (LiftSide < 0 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && FVector::Dist2D(WalkAt, AlarmPost) < 1.7)
+	if (LiftSide == -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && FVector::Dist2D(WalkAt, AlarmPost) < 1.7)
 	{
 		const FVector To = Out(AlarmPost - WalkAt).GetSafeNormal2D();
 		if (FVector::DotProduct(To, FRotator(0.f, WalkYaw, 0.f).Vector()) > 0.6) { PullAlarm(); }
@@ -235,8 +281,9 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	AlarmTurn = FMath::FInterpConstantTo(AlarmTurn, AlarmDown ? 130.f : 0.f, Dt, AlarmDown ? 520.f : 90.f);
 	if (Alarm[1]) { Alarm[1]->SetRelativeRotation(FQuat(FRotator(0.0, -90.0, 0.0)) * FQuat(FRotator(155.0 - AlarmTurn, 0.0, 0.0))); }
 
+	TickTunnel(Dt);
 	// Asansör: içeride bir an durunca kendiliğinden kalkar.
-	if (LiftSide < 0)
+	if (LiftSide == -1)
 	{
 		WalkStill = InCage(WalkAt) ? WalkStill + Dt : 0.f;
 		if (WalkStill > 1.1f) { LiftSide = 0; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.7f); }
@@ -249,12 +296,12 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		if (LiftAt >= Upper - 0.002) { LiftAt = Upper; LiftV = 0.0; LiftSide = 1; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.6f, 0.92f); }
 	}
 	if (LiftLoop) { LiftLoop->SetVolumeMultiplier(FMath::Max(0.55f * static_cast<float>(LiftV / LiftSpeed), 0.001f)); LiftLoop->SetPitchMultiplier(0.72f + 0.28f * static_cast<float>(LiftV / LiftSpeed)); }
-	WalkAt.Z = LiftSide < 0 ? Deck : LiftAt;
+	WalkAt.Z = LiftSide < -1 ? Mouth.Z : (LiftSide < 0 ? Deck : LiftAt);
 	if (WalkParts[1]) { WalkParts[1]->SetRelativeLocation(Out(FVector(CageX, CageY, LiftAt - 0.06)) * 100.0); }
 
 	const double Moved = FVector::Dist2D(WalkAt, Was);
 	WalkStep += static_cast<float>(Moved);
-	if (WalkStep > 0.74f) { WalkStep = 0.f; PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Izgara_%d"), FMath::RandRange(1, 4)), 0.42f, FMath::FRandRange(0.86f, 1.06f)); }
+	if (WalkStep > 0.74f) { WalkStep = 0.f; const int32 K = FMath::RandRange(1, 4); PlayOne(LiftSide < -1 ? *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Adim_%d"), K) : *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Izgara_%d"), K), 0.42f, FMath::FRandRange(0.86f, 1.06f)); }
 
 	const FVector2D Spot = ToArm(WalkAt);
 	if (LiftSide > 0 && FMath::Abs(Spot.X - HatchS) < 0.62 && Spot.Y * HatchSide > 0.92) { Leave(); return; }
