@@ -1,0 +1,16 @@
+1969 NASA Apollo A7L Assets - Prompts
+
+01_apollo_equipment_locker_PEL.jpg (Aspect Ratio 3:4)
+Photorealistic 3D game asset render of a 1969 NASA Apollo Astronaut Personal Equipment Locker (PEL) opened up, with an authentic Apollo A7L Lunar EVA Spacesuit stored inside. Industrial brushed aluminum and off-white painted metal cabinet with heavy-duty latches, stenciled NASA markings, Velcro retention straps, hose brackets, subtle scuffs and wear from lunar/Mars base use. Neutral soft gray studio background, crisp even studio lighting, ultra-detailed realistic fabric and metal textures, clean product photography composition, no text overlays.
+
+02_apollo_a7l_spacesuit.jpg (Aspect Ratio 3:4)
+Photorealistic 3D game asset render of a standalone 1969 NASA Apollo A7L Lunar EVA Spacesuit, full-body front three-quarter view. Authentic white Beta cloth outer layer with gray convoluted rubber joints at elbows, knees, and shoulders, red and blue anodized aluminum wrist and chest connectors, umbilical life-support ports, stitched American flag patch on left shoulder, NASA meatball patch on chest, worn utility straps, realistic fabric folds and faint gray lunar dust on the boots and lower legs. Neutral soft gray studio background, even studio lighting, ultra-detailed photography style.
+
+03_apollo_lcvg_inner_garment.jpg (Aspect Ratio 3:4)
+Photorealistic 3D game asset render of a standalone 1969 NASA Apollo Liquid Cooling and Ventilation Garment (LCVG) displayed on an invisible mannequin, front view. Authentic white stretchy nylon-spandex mesh full-body inner suit interwoven with fine clear plastic water-cooling tubes running along the torso, arms, and legs, connected to a small metal and plastic manifold connector at the waist. Crisp micro-texture of the woven mesh, flexible tubing, subtle stitched seams, realistic folds. Neutral soft gray studio background, clean even studio lighting, high-detail studio photography.
+
+04_apollo_flight_suit_coverall.jpg (Aspect Ratio 3:4)
+Photorealistic 3D game asset render of a standalone 1969 NASA Apollo-era Flight Suit Coverall displayed on an invisible mannequin, front view. Authentic light slate-blue Nomex/cotton twill jumpsuit with heavy-duty metal zippers, buttoned chest and thigh utility pockets, stitched NASA meatball logo patch on the left chest, embroidered crew name patch area, tapered cuffs, slight natural creases and realistic fabric weave. Neutral soft gray studio background, even crisp studio lighting, high-detail product photography style.
+
+05_apollo_lunar_eva_helmet.jpg (Aspect Ratio 1:1)
+Photorealistic 3D game asset render of a standalone 1969 NASA Apollo Lunar EVA Helmet Assembly (bubble helmet with Lunar Extravehicular Visor Assembly - LEVA), front three-quarter view. Clear polycarbonate pressure bubble underneath a white protective outer shell, reflective gold-coated sun visor partially lowered, adjustable side sun shields, blue anodized aluminum neck disconnect ring, subtle micro-scratches and authentic studio reflections. Neutral soft gray studio background, crisp even studio lighting, ultra-detailed realistic materials.
