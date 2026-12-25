@@ -2,6 +2,7 @@
 
 #include "EarthReturn/A9EarthReturnController.h"
 
+#include "Misc/PackageName.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/HullCameraDirectorComponent.h"
 #include "Components/AudioComponent.h"
@@ -241,7 +242,8 @@ void AA9EarthReturnController::BeginPlay()
 	Params = Cast<UMaterialParameterCollection>(LoadPack(TEXT("Data/MPC_EarthReturn")));
 
 	Body = AddMesh(TEXT("SM_ER_Kapsul"), Capsule);
-	ServiceModule = AddMesh(TEXT("SM_ER_ServisModulu"), Capsule);
+	const bool bNewSm = FPackageName::DoesPackageExist(TEXT("/Game/Aether9/Vehicles/Meshes/SM_SV_Servis"));      // panelli yeni model; yoksa eskisi
+	ServiceModule = AddMesh(bNewSm ? TEXT("/Game/Aether9/Vehicles/Meshes/SM_SV_Servis.SM_SV_Servis") : TEXT("SM_ER_ServisModulu"), Capsule);
 	// Kapsülün pencereleri, kapağı, iticileri (yenilenen araçlar). a9.AracEski 1 = eski görünüm.
 	if (const IConsoleVariable* Old = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.AracEski")); !Old || Old->GetInt() == 0) { AddMesh(TEXT("/Game/Aether9/Vehicles/Meshes/SM_AV_KapsulEk.SM_AV_KapsulEk"), Body); }
 	Dome = AddMesh(TEXT("/Engine/BasicShapes/Sphere.Sphere"), Root, false);

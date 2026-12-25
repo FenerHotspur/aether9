@@ -83,7 +83,7 @@ namespace
 	{
 		UWorld* W = R.World.Get();
 		const APlayerController* PC = W ? W->GetFirstPlayerController() : nullptr;
-		constexpr int32 Steps = 2 * 4 * 5;      // yol x ayar x (sağ, sol, yukarı, aşağı, ölü bölge)
+		constexpr int32 Steps = 2 * 4 * 6;      // yol x ayar x (sağ, sol, yukarı, aşağı, ölü bölge, yana iterken kaçak)
 		if (!PC || !PC->PlayerCameraManager || R.Step >= Steps)
 		{
 			LookSet(TEXT("a9.PadBakisTersX"), R.OldX); LookSet(TEXT("a9.PadBakisTers"), R.OldY);
@@ -91,8 +91,8 @@ namespace
 			return false;
 		}
 		const bool bSony = R.Step >= Steps / 2;
-		const int32 Set = (R.Step / 5) % 4, Move = R.Step % 5;
-		const float X = Move == 0 ? 0.8f : Move == 1 ? -0.8f : Move == 4 ? 0.09f : 0.f, Y = Move == 2 ? 0.8f : Move == 3 ? -0.8f : 0.f;
+		const int32 Set = (R.Step / 6) % 4, Move = R.Step % 6;
+		const float X = Move == 0 ? 0.8f : Move == 1 ? -0.8f : Move == 4 ? 0.09f : Move == 5 ? 0.8f : 0.f, Y = Move == 2 ? 0.8f : Move == 3 ? -0.8f : Move == 5 ? 0.16f : 0.f;
 		R.T += Dt;
 		if (!R.bPushed)
 		{
@@ -103,12 +103,12 @@ namespace
 		if (R.T < 0.30) { LookPush(W, bSony, X, Y); return true; }
 		const FVector2D To = LookAngles(PC), D(FMath::FindDeltaAngleDegrees(R.From.X, To.X), FMath::FindDeltaAngleDegrees(R.From.Y, To.Y));
 		LookPush(W, bSony, 0.f, 0.f);
-		const double WantX = Move < 2 ? (Move == 0 ? 1.0 : -1.0) * (Set & 1 ? -1.0 : 1.0) : 0.0, WantY = Move == 2 || Move == 3 ? (Move == 2 ? 1.0 : -1.0) * (Set & 2 ? -1.0 : 1.0) : 0.0;
+		const double WantX = Move < 2 || Move == 5 ? (Move == 1 ? -1.0 : 1.0) * (Set & 1 ? -1.0 : 1.0) : 0.0, WantY = Move == 2 || Move == 3 ? (Move == 2 ? 1.0 : -1.0) * (Set & 2 ? -1.0 : 1.0) : 0.0;
 		auto Fits = [](double Got, double Want) { return Want == 0.0 ? FMath::Abs(Got) < 0.6 : Got * Want > 1.0; };
 		const bool bOk = Fits(D.X, WantX) && Fits(D.Y, WantY);
 		R.Bad += bOk ? 0 : 1;
 		static const TCHAR* const Sets[4] = { TEXT("normal"), TEXT("ters X"), TEXT("ters Y"), TEXT("ikisi ters") };
-		static const TCHAR* const Moves[5] = { TEXT("sağ"), TEXT("sol"), TEXT("yukarı"), TEXT("aşağı"), TEXT("ölü bölge") };
+		static const TCHAR* const Moves[6] = { TEXT("sağ"), TEXT("sol"), TEXT("yukarı"), TEXT("aşağı"), TEXT("ölü bölge"), TEXT("sağa, hafif yukarı kaçak") };
 		UE_LOG(LogA9Look, Display, TEXT("[A9] BAKIS %s | %s | çubuk %s | kamera yatay %+.1f dikey %+.1f | %s"), bSony ? TEXT("PlayStation") : TEXT("Xbox"), Sets[Set], Moves[Move], D.X, D.Y, bOk ? TEXT("GEÇTİ") : TEXT("KALDI"));
 		++R.Step; R.T = 0.0; R.bPushed = false;
 		return true;

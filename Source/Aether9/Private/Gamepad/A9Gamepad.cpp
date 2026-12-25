@@ -37,6 +37,8 @@ namespace
 	TAutoConsoleVariable<int32> CVarLookY(TEXT("a9.PadBakisY"), 100, TEXT("Kumandayla dikey bakış hızı (%)."));
 	TAutoConsoleVariable<int32> CVarInvertY(TEXT("a9.PadBakisTers"), 0, TEXT("1 = kumandada dikey bakış ters."));
 	TAutoConsoleVariable<int32> CVarInvertX(TEXT("a9.PadBakisTersX"), 0, TEXT("1 = kumandada yatay bakış ters."));
+	TAutoConsoleVariable<int32> CVarCross(TEXT("a9.PadBakisKacak"), 24, TEXT("Yana bakarken dikeye (ve tersine) kaçan payın yok sayılan bölümü (%)."));
+	TAutoConsoleVariable<int32> CVarRest(TEXT("a9.PadKendiOrtala"), 1, TEXT("1 = bırakılmış çubuğun kaymış ortası kendiliğinden öğrenilir."));
 	TAutoConsoleVariable<int32> CVarSmooth(TEXT("a9.PadYumusatma"), 0, TEXT("Yumuşatma: 0 kapalı, 1 hafif (20 ms), 2 orta (45 ms)."));
 	TAutoConsoleVariable<int32> CVarTrigLow(TEXT("a9.PadTetikBas"), 4, TEXT("Tetiğin başladığı yer (%)."));
 	TAutoConsoleVariable<int32> CVarTrigHigh(TEXT("a9.PadTetikSon"), 95, TEXT("Tetiğin tam sayıldığı yer (%)."));
@@ -57,6 +59,7 @@ namespace
 		T.Inner = FMath::Clamp(Pct(CVarInner), 0.f, 0.5f);
 		T.Outer = FMath::Clamp(Pct(CVarOuter), 0.f, 0.4f);
 		T.Power = CurveOf((Role ? CVarLookCurve : CVarFlightCurve).GetValueOnAnyThread());
+		if (Role) { T.Cross = FMath::Clamp(Pct(CVarCross), 0.f, 0.5f); }
 		if (Role) { T.Speed = FVector2f(Pct(CVarLookX), Pct(CVarLookY)); T.bInvertY = CVarInvertY.GetValueOnAnyThread() != 0; T.bInvertX = CVarInvertX.GetValueOnAnyThread() != 0; }
 		return T;
 	}
@@ -75,7 +78,15 @@ namespace A9Gamepad
 		const float Top = FMath::Max(1.f - T.Outer, T.Inner + 0.05f);
 		if (!FMath::IsFinite(Mag) || Mag <= T.Inner) { return FVector2f::ZeroVector; }
 		const float Out = FMath::Pow(FMath::Clamp((Mag - T.Inner) / (Top - T.Inner), 0.f, 1.f), FMath::Max(T.Power, 0.2f));
-		FVector2f R = V / Mag * Out * T.Speed;
+		// Başparmak düz itemez: küçük eksen, büyük eksenin Cross payından azsa yoktur; üstünde sıçramasız başlar, 45 derecede tam değerindedir.
+		FVector2f Dir = V;
+		if (T.Cross > 0.f)
+		{
+			const int32 Small = FMath::Abs(V.X) < FMath::Abs(V.Y) ? 0 : 1;
+			const float Big = FMath::Abs(V[1 - Small]);
+			Dir[Small] = FMath::Sign(V[Small]) * FMath::Max(0.f, FMath::Abs(V[Small]) - T.Cross * Big) / (1.f - T.Cross);
+		}
+		FVector2f R = Dir.GetSafeNormal() * Out * T.Speed;
 		if (T.bInvertX) { R.X = -R.X; }
 		if (T.bInvertY) { R.Y = -R.Y; }
 		return R;
@@ -273,6 +284,8 @@ public:
 	FVector2f Raw[2] = { FVector2f::ZeroVector, FVector2f::ZeroVector };   // aygıttan gelen
 	FVector2f Sent[2] = { FVector2f::ZeroVector, FVector2f::ZeroVector };  // oyuna verilen
 	FVector2f Now[2] = { FVector2f::ZeroVector, FVector2f::ZeroVector };
+	FVector2f RestRaw[2] = { FVector2f::ZeroVector, FVector2f::ZeroVector };
+	float RestFor[2] = { 0.f, 0.f };
 	float TrigSent[2] = { 0.f, 0.f };
 	float CalLeft = -1.f;
 	int32 CalCount = 0;
@@ -336,6 +349,17 @@ public:
 				}
 				A9Gamepad::SaveSettings();
 				UE_LOG(LogA9Gamepad, Display, TEXT("[A9] Çubuk ortası: sol %.3f %.3f sağ %.3f %.3f"), GCenter[0].X, GCenter[0].Y, GCenter[1].X, GCenter[1].Y);
+			}
+		}
+		// Eskimiş çubuk bırakılınca tam ortaya dönmez. Elde tutulan çubuk hep biraz titrer; kıpırtısız ve ortaya yakın duran çubuk bırakılmıştır: ortası odur.
+		if (CVarRest.GetValueOnGameThread() != 0 && CalLeft <= 0.f)
+		{
+			for (int32 S = 0; S < 2; ++S)
+			{
+				const bool bRest = Raw[S].Size() < 0.24f && (Raw[S] - RestRaw[S]).Size() < 0.004f;
+				RestFor[S] = bRest ? RestFor[S] + Dt : 0.f;
+				RestRaw[S] = Raw[S];
+				if (RestFor[S] > 1.f) { GCenter[S] += (Raw[S] - GCenter[S]) * (1.f - FMath::Exp(-Dt * 4.f)); }
 			}
 		}
 		// Yumuşatma sürerken değer her kare ilerler (çubuk bırakıldığında yeni olay gelmez).

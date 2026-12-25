@@ -4,6 +4,7 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Misc/PackageName.h"
 #include "Expedition/A9ChaseHud.h"
 #include "InputCoreTypes.h"
 #include "UI/A9MenuSubsystem.h"
@@ -643,7 +644,12 @@ void AA9ExpeditionController::BuildCruise(bool bLander)
 	if (CruiseParts.Num() == 0)
 	{
 		CruiseParts.Add(AddMesh(TEXT("/Game/Aether9/EarthReturn/Environments/Meshes/SM_ER_Kapsul"), Stack));
-		CruiseParts.Add(AddMesh(TEXT("/Game/Aether9/EarthReturn/Environments/Meshes/SM_ER_ServisModulu"), Stack));
+		{
+			// Panelli yeni servis modülü (Tools/a9_sv_servis.py); a9.AracEski 1 iken ya da model yoksa eskisi.
+			const TCHAR* New = TEXT("/Game/Aether9/Vehicles/Meshes/SM_SV_Servis");
+			const bool bNewSm = CVarOldVehicles.GetValueOnGameThread() == 0 && FPackageName::DoesPackageExist(New);
+			CruiseParts.Add(AddMesh(bNewSm ? New : TEXT("/Game/Aether9/EarthReturn/Environments/Meshes/SM_ER_ServisModulu"), Stack));
+		}
 		if (CVarOldVehicles.GetValueOnGameThread() == 0) { AddMesh(FString(AvMesh) + TEXT("KapsulEk"), CruiseParts[0], FTransform::Identity); }
 	}
 	if (LanderParts.Num() == 0)

@@ -29,7 +29,7 @@ def kur():
     m=D+'sherpa-onnx-whisper-base.en/';ASR=so.OfflineRecognizer.from_whisper(encoder=m+'base.en-encoder.int8.onnx',decoder=m+'base.en-decoder.int8.onnx',tokens=m+'base.en-tokens.txt')
     so_=so;globals()['so']=so_
 def soyle(t,ref,seed):
-    q=so.GenerationConfig();q.reference_audio=RF[ref];q.reference_sample_rate=SR;q.speed=1.;q.num_steps=10;q.extra={'max_reference_audio_len':'12','seed':str(seed),'temperature':'0.62'};return np.array(T.generate(t,q).samples,'float32')
+    q=so.GenerationConfig();q.reference_audio=RF[ref];q.reference_sample_rate=SR;q.speed=1.;q.num_steps=10;q.extra={'max_reference_audio_len':'12','seed':str(seed),'temperature':'0.62','max_frames':str(int(12.5*(len(t.split())*.75+2.2)))};return np.array(T.generate(t,q).samples,'float32')
 def duy(x): s=ASR.create_stream();s.accept_waveform(16000,librosa.resample(np.pad(x,(SR//4,SR//4)),orig_sr=SR,target_sr=16000));ASR.decode_stream(s);return s.result.text.strip()
 def kirp(x):
     e=np.convolve(np.abs(x),np.ones(240)/240,'same');k=np.where(e>max(.012,.045*e.max()))[0]

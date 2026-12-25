@@ -495,6 +495,14 @@ namespace
 					}
 					X.Check(TEXT("kumanda: ters X ve ters Y birbirinden bagimsiz"), bAll && Base.X > 0.1f && Base.Y > 0.1f, Seen);
 				}
+				{
+					// Yana itişte küçük dikey kaçak görüşü kaydırmaz; çapraz ve düz itiş değişmez; geçiş sıçramasızdır.
+					FA9StickTune K; K.Cross = 0.24f; FA9StickTune Plain;
+					const FVector2f Side = A9Gamepad::Shape(FVector2f(0.8f, 0.17f), K), Up = A9Gamepad::Shape(FVector2f(-0.12f, 0.8f), K), Dia = A9Gamepad::Shape(FVector2f(0.6f, 0.6f), K), Dia0 = A9Gamepad::Shape(FVector2f(0.6f, 0.6f), Plain);
+					float Jump = 0.f, Was = 0.f;
+					for (int32 i = 0; i <= 200; ++i) { const float Y = A9Gamepad::Shape(FVector2f(0.8f, i * 0.004f), K).Y; Jump = FMath::Max(Jump, FMath::Abs(Y - Was)); Was = Y; }
+					X.Check(TEXT("kumanda: yana bakarken gorus dikey kaymaz"), Side.Y == 0.f && Side.X > 0.5f && Up.X == 0.f && Up.Y > 0.5f && (Dia - Dia0).Size() < 1.0e-3f && Jump < 0.02f, FString::Printf(TEXT("yan %.2f %.3f, yukari %.3f %.2f, sicrama %.3f"), Side.X, Side.Y, Up.X, Up.Y, Jump));
+				}
 				X.Check(TEXT("kumanda: tetik basi ve sonu"), A9Gamepad::ShapeTrigger(0.03f, 0.04f, 0.95f) == 0.f && A9Gamepad::ShapeTrigger(0.96f, 0.04f, 0.95f) == 1.f, TEXT(""));
 				uint8 R[78] = {}; FA9SonyState S;
 				R[0] = 1; R[1] = 255; R[2] = 0; R[3] = 128; R[4] = 128; R[5] = 0; R[6] = 255; R[8] = 0x20 | 2; R[9] = 0x20;   // DualSense USB: sağ ileri, R2, çarpı, sağ yön, Options

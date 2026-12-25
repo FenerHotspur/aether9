@@ -14,6 +14,8 @@ class ASpacecraftActor;
 struct FA9StickTune
 {
 	float Inner = 0.12f, Outer = 0.05f, Power = 1.5f;
+	/** Eksene yakın itişte öbür eksene kaçan pay (0-1): yana bakarken görüş yukarı aşağı kaymaz. Çapraz yön değişmez. */
+	float Cross = 0.f;
 	FVector2f Speed = FVector2f(1.f, 1.f);
 	FVector2f Center = FVector2f::ZeroVector;
 	bool bInvertX = false, bInvertY = false;
