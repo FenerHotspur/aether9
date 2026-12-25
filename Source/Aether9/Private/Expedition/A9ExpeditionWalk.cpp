@@ -701,6 +701,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 		else if (A == 6.f) { BikeTestIn = FVector(0.0, 0.0, 1.0); BikeTest = 4.f; }
 		return BikeText();
 	}
+	else if (Command == TEXT("yan")) { return StaffBeside(FMath::RoundToInt(A), B); }
 	else if (Command == TEXT("kadro")) { if (A > 0.f) { StaffBell = A; } return StaffText(); }
 	else if (Command == TEXT("orman")) { if (A > 0.f) { PutOnTrail(A, B); } return TrailText(); }
 	else if (Command == TEXT("asansor")) { if (A > 0.f) { PressHoist(); } return HoistText(); }

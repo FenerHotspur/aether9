@@ -18,6 +18,7 @@ namespace
 	struct FStaffStop { double X, Y, Yaw; float Stay; EStaffDo Do; };
 	struct FStaffJob { int32 Person; const TCHAR* Name; const TCHAR* Prop; float Pace; bool bSilo; TArray<FStaffStop> Stops; };
 	constexpr int32 StaffMost = 4;
+	constexpr double StaffBrisk = 1.25;                        // tempo: iş yerinde insan saniyede 1,1-1,4 m yürür
 	constexpr double StaffNear = 55.0, StaffFar = 68.0;        // m
 	const double SX = -190.0, SY = 150.0;                      // SILO-4'ün ortası
 	const TArray<FStaffJob>& StaffJobs()
@@ -43,14 +44,14 @@ namespace
 	{
 		double Round = 0.0;
 		const int32 N = J.Stops.Num();
-		for (int32 i = 0; i < N; ++i) { const FStaffStop &A = J.Stops[i], &B = J.Stops[(i + 1) % N]; Round += A.Stay + FVector2D(B.X - A.X, B.Y - A.Y).Size() / J.Pace + 1.5; }
+		for (int32 i = 0; i < N; ++i) { const FStaffStop &A = J.Stops[i], &B = J.Stops[(i + 1) % N]; Round += A.Stay + FVector2D(B.X - A.X, B.Y - A.Y).Size() / (J.Pace * StaffBrisk) + 1.5; }
 		double T = FMath::Fmod(Clock + J.Person * 37.0, Round);
 		for (int32 i = 0; i < N; ++i)
 		{
 			const FStaffStop &A = J.Stops[i], &B = J.Stops[(i + 1) % N];
 			if (T < A.Stay) { P = FVector2D(A.X, A.Y); Stop = i; In = T; bWalk = false; return; }
 			T -= A.Stay;
-			const double Go = FVector2D(B.X - A.X, B.Y - A.Y).Size() / J.Pace + 1.5;
+			const double Go = FVector2D(B.X - A.X, B.Y - A.Y).Size() / (J.Pace * StaffBrisk) + 1.5;
 			if (T < Go) { P = FMath::Lerp(FVector2D(A.X, A.Y), FVector2D(B.X, B.Y), FMath::Clamp(T / Go, 0.0, 1.0)); Stop = (i + 1) % N; In = T; bWalk = true; return; }
 			T -= Go;
 		}
@@ -130,6 +131,30 @@ void AA9ExpeditionController::TickStaff(float Dt)
 		}
 	}
 	for (int32 i = 0; i < Jobs.Num(); ++i) { if (Staff[i].Body) { StaffBody(i, Dt, RoomNow, You); } }
+	if (Staff.IsValidIndex(BesideWho) && Staff[BesideWho].Body && bWalk)
+	{
+		const FA9StaffOne& S = Staff[BesideWho];
+		const FVector Side = FRotator(0.0, S.Yaw, 0.0).Vector();
+		const FVector2D At(S.P.X * 0.01 - Side.Y * BesideFar, -(S.P.Y * 0.01 + Side.X * BesideFar)), To = FVector2D(S.P.X * 0.01, -S.P.Y * 0.01) - At;
+		WalkAt = FromTunnel(FVector(At.X, At.Y, 0.0));
+		WalkYaw = 260.0 - FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)); WalkPitch = -9.0;
+	}
+}
+
+FString AA9ExpeditionController::StaffBeside(int32 Person, double Metres)
+{
+	BesideWho = -1;
+	const TArray<FStaffJob>& Jobs = StaffJobs();
+	for (int32 i = 0; i < Jobs.Num() && i < Staff.Num(); ++i)
+	{
+		if (Jobs[i].Person != Person || FMath::Abs(Metres) < 0.1) { continue; }
+		if (!Staff[i].Body) { return FString::Printf(TEXT("KADRO %d uzakta"), Person); }
+		const TArray<FStaffStop>& Stops = Jobs[i].Stops;
+		const FStaffStop& From = Stops[(Staff[i].Stop + Stops.Num() - 1) % Stops.Num()];
+		Staff[i].P = FVector(From.X, -From.Y, 0.0) * 100.0; Staff[i].bFirst = true; Staff[i].bThere = false; Staff[i].Speed = 0.0;
+		BesideWho = i; BesideFar = Metres;
+	}
+	return StaffText();
 }
 
 /** Bir kişinin bir karesi: saatin gösterdiği yere yürür, işini yapar, gelene bakar, yol verir. */
@@ -169,12 +194,12 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 	if (bThere && J.Stops[Stop].Do != EStaffDo::Dig && S.Hello > 0.f) { WantYaw = FMath::RadiansToDegrees(FMath::Atan2(-(You.Y - Here.Y), You.X - Here.X)); }
 	if (!bThere)
 	{
-		const double Err = FMath::Abs(FMath::FindDeltaAngleDegrees(S.Yaw, WantYaw)), Top = J.Pace * 100.0 * (S.Hold > 0.f ? 1.7 : 1.12);
+		const double Err = FMath::Abs(FMath::FindDeltaAngleDegrees(S.Yaw, WantYaw)), Top = J.Pace * StaffBrisk * 100.0 * (S.Hold > 0.f ? 1.7 : 1.12);
 		// Yana bir adım: gövde dönmeden atılır.
 		if (S.Hold > 0.f && Left < 160.0) { WantYaw = S.Yaw; WantV = FMath::Min(Top, 20.0 + Left * 2.2); }
 		else { WantV = FMath::Min(Top, 9.0 + Left * 1.1) * FMath::Clamp(1.25 - Err / 62.0, 0.0, 1.0); }
 	}
-	S.Speed = FMath::FInterpConstantTo(S.Speed, WantV, Dt, WantV > S.Speed ? 95.0 : 170.0);
+	S.Speed = FMath::FInterpConstantTo(S.Speed, WantV, Dt, WantV > S.Speed ? 130.0 : 170.0);
 	S.Yaw = FRotator::NormalizeAxis(S.Yaw + (S.bFirst ? 0.0 : FMath::Clamp(FMath::FindDeltaAngleDegrees(S.Yaw, WantYaw) * 3.4, -135.0, 135.0) * Dt));
 	const FVector Fwd = FRotator(0.0, S.Yaw, 0.0).Vector(), Right(-Fwd.Y, Fwd.X, 0.0);
 	const FVector Vel = bThere ? FVector::ZeroVector : Dir * S.Speed;
@@ -184,38 +209,88 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 	const double Ground = Floor(S.P);
 	S.Up = S.bFirst ? Ground : FMath::FInterpTo(S.Up, Ground, Dt, 9.f);
 
-	// ---- Ayaklar: basan ayak yerinden oynamaz.
-	FVector Hips(S.P.X, S.P.Y, S.Up + S.Hip - 2.6);
+	// ---- Ayaklar: basan ayak yerinden oynamaz. Yol yürürken adım gerçek insan kaydındandır (FA9Gait); yerinde düzeltme ve yana kaçış küçük tek adımlardır.
+	const FA9Gait& G9 = AA9CrewBody::Gait();
+	const double LegK = S.Body->LegCm() / FMath::Max(40.f, G9.Leg), Usual = G9.Ok() ? G9.Stride * 0.826 : 85.0;      // Usual: kaydın hızı, cm/s (tur 1,21 s)
+	const double Big = FMath::Clamp(FMath::Sqrt(FMath::Max(S.Speed, 1.0) / Usual), 0.50, 1.32);
+	const bool bGait = G9.Ok() && !bThere && S.Hold <= 0.f && S.Speed > (S.Gait > 0.5 ? 28.0 : 36.0);
+	S.Gait = S.bFirst ? (bGait ? 1.0 : 0.0) : FMath::FInterpConstantTo(S.Gait, bGait ? 1.0 : 0.0, static_cast<double>(Dt), 3.6);
 	const FVector Body0(S.P.X, S.P.Y, 0.0);
-	auto Ideal = [&](int32 s) { return Body0 + Right * (s ? 11.5 : -11.5); };
-	const double Span = FMath::Lerp(0.40, 0.52, FMath::Clamp(S.Speed / 100.0, 0.0, 1.0));
-	if (S.bFirst) { for (int32 s = 0; s < 2; ++s) { S.Plant[s] = S.Foot[s] = Ideal(s); S.Step[s] = 1.f; } }
-	if (S.Step[0] >= 1.f && S.Step[1] >= 1.f)
+	if (bGait && (S.bFirst || !S.bLock[0]))
 	{
-		const FVector G = Vel.GetSafeNormal();
-		const double D0 = FVector::Dist2D(S.Plant[0], Ideal(0)), D1 = FVector::Dist2D(S.Plant[1], Ideal(1)), B0 = FVector::DotProduct(Ideal(0) - S.Plant[0], G), B1 = FVector::DotProduct(Ideal(1) - S.Plant[1], G);
-		const int32 s = S.Speed > 8.0 ? (B0 > B1 ? 0 : 1) : (D0 > D1 ? 0 : 1);
-		if (FMath::Max(D0, D1) > 6.0) { S.From[s] = S.Plant[s]; S.Step[s] = 0.f; }
+		if (S.bFirst) { S.Foot[0] = Body0 - Right * 9.5; S.Foot[1] = Body0 + Right * 9.5; }
+		// Geride kalan ayak ilk kalkandır.
+		const double B0 = FVector::DotProduct(S.Foot[0] - S.P, Fwd), B1 = FVector::DotProduct(S.Foot[1] - S.P, Fwd);
+		S.Phase = B0 < B1 ? 0.56 : 0.06;
+		for (int32 s = 0; s < 2; ++s) { S.Lock[s] = S.Foot[s]; S.bLock[s] = true; }
 	}
+	FVector Hips(S.P.X, S.P.Y, S.Up + S.Hip - 2.6);
+	auto Ideal = [&](int32 s) { return Body0 + Right * (s ? 9.5 : -9.5); };
 	FA9BodyAct Act;
 	double Dip = 0.0;
-	for (int32 s = 0; s < 2; ++s)
+	if (S.Gait > 0.0 && bGait)
 	{
-		if (S.Step[s] < 1.f)
+		const double Tour = G9.Stride * LegK * Big, Reach = LegK * Big, Mild = FMath::Clamp(Big, 0.55, 1.1), Toe = S.Body->FootCm();
+		constexpr double Off = 0.56, Rest = 0.15;      // Off: parmak ucu yerden kalkar; Rest: taban tümüyle yerde
+		const double Was = S.Phase;
+		S.Phase = FMath::Fmod(S.Phase + S.Speed * Dt / Tour, 1.0);
+		const double RestOn = (G9.Sample(Rest).On + 4.0) * Reach - Toe;      // 4: bacak önde ve arkada eşit uzansın
+		for (int32 s = 0; s < 2; ++s)
 		{
-			const FVector To1 = Ideal(s) + Vel * ((1.0 - S.Step[s]) * Span + Span * 0.5);
-			S.Step[s] = FMath::Min(1.f, S.Step[s] + Dt / static_cast<float>(Span));
-			S.Foot[s] = FMath::Lerp(S.From[s], To1, StaffEase(S.Step[s]));
-			S.Foot[s].Z = FMath::Sin(UE_DOUBLE_PI * FMath::Pow(static_cast<double>(S.Step[s]), 0.85)) * FMath::Clamp(FVector::Dist2D(S.From[s], To1) * 0.15, 2.5, 11.0);
-			Act.Heel[s] = static_cast<float>((S.Step[s] < 0.5f ? 24.0 * (1.0 - S.Step[s] * 2.0) : -11.0 * FMath::Sin((S.Step[s] - 0.5) * 2.0 * UE_DOUBLE_PI)) * FMath::Clamp(S.Speed / 60.0, 0.0, 1.0));
-			if (S.Step[s] >= 1.f) { S.Plant[s] = FVector(S.Foot[s].X, S.Foot[s].Y, 0.0); S.Foot[s] = S.Plant[s]; }
+			const double Q = FMath::Fmod(S.Phase + (s ? 0.5 : 0.0), 1.0), Q0 = FMath::Fmod(Was + (s ? 0.5 : 0.0), 1.0);
+			const FA9Gait::FAt A = G9.Sample(Q);
+			// Topuk yere değdiği anda ayak kilitlenir (Lock) ve parmak ucu kalkana kadar oynamaz. Havadayken yerde sabit bir noktaya gider: gövde oraya vardığında ayak tam yerinde olur.
+			if (Q < Off)
+			{
+				if (Q0 >= Off) { S.Lock[s] = S.Foot[s]; }
+				S.Foot[s] = S.Lock[s];
+			}
+			else
+			{
+				const FVector Land = Ideal(s) + Fwd * ((1.0 - Q + Rest) * Tour + RestOn);
+				S.Foot[s] = FMath::Lerp(S.Lock[s], Land, StaffEase((Q - Off) / (0.985 - Off)));
+			}
+			S.Foot[s].Z = 0.0;
+			// Kayıttaki kalkma parmak kökünündür. Topuk basışında parmak zaten eğimle havadadır; o pay düşülür.
+			const double Tilt = A.Tilt * Mild, Up = FMath::Max(0.0, A.Lift * Mild - FMath::Max(0.0, FMath::Sin(FMath::DegreesToRadians(-Tilt))) * (Toe + 5.0));
+			S.Plant[s] = S.Foot[s];
+			S.From[s] = S.Foot[s]; S.Step[s] = Q < Off ? 1.f : 0.f;      // yürüyüş burada kesilirse havadaki ayak kısa bir adımla iner
+			Act.Foot[s] = S.Foot[s] + FVector(0.0, 0.0, Floor(S.Foot[s] + Fwd * Toe) + (Q < Off ? 0.0 : Up));
+			Act.Heel[s] = static_cast<float>(Tilt);
 		}
-		else { S.Foot[s] = S.Plant[s]; Act.Heel[s] = static_cast<float>(FMath::Clamp((FVector::DotProduct(Body0 - S.Plant[s], Fwd) - 8.0) * 1.5, 0.0, 26.0) * FMath::Clamp(S.Speed / 50.0, 0.0, 1.0)); }
-		Dip = FMath::Max(Dip, FMath::Abs(FVector::DotProduct(S.Foot[s] - Body0, Fwd)));
-		Act.Foot[s] = S.Foot[s] + FVector(0.0, 0.0, Floor(S.Foot[s]));
-		Act.Swing[1 - s] = static_cast<float>(FMath::Clamp(FVector::DotProduct(S.Foot[s] - Body0, Fwd) / 40.0, -1.0, 1.0) * FMath::Clamp(S.Speed / 55.0, 0.0, 1.0));
+		const FA9Gait::FAt H0 = G9.Sample(S.Phase);
+		Hips += Fwd * (H0.HipOn * Reach) - Right * (H0.HipLeft * 0.55) + FVector(0.0, 0.0, FMath::Lerp(0.0, 2.6 + H0.HipUp * LegK - FMath::Max(0.0, Big * Big - 1.0) * 3.6, S.Gait));
+		Act.Phase = static_cast<float>(S.Phase); Act.Gait = static_cast<float>(StaffEase(S.Gait));
 	}
-	Hips.Z -= FMath::Min(7.0, Dip * Dip / 190.0);
+	else
+	{
+		const double Span = FMath::Lerp(0.36, 0.46, FMath::Clamp(S.Speed / 100.0, 0.0, 1.0));
+		if (S.bFirst) { for (int32 s = 0; s < 2; ++s) { S.Plant[s] = S.Foot[s] = Ideal(s); S.Step[s] = 1.f; } }
+		if (S.Step[0] >= 1.f && S.Step[1] >= 1.f)
+		{
+			const FVector G = Vel.GetSafeNormal();
+			const double D0 = FVector::Dist2D(S.Plant[0], Ideal(0)), D1 = FVector::Dist2D(S.Plant[1], Ideal(1)), B0 = FVector::DotProduct(Ideal(0) - S.Plant[0], G), B1 = FVector::DotProduct(Ideal(1) - S.Plant[1], G);
+			const int32 s = S.Speed > 8.0 ? (B0 > B1 ? 0 : 1) : (D0 > D1 ? 0 : 1);
+			if (FMath::Max(D0, D1) > 6.0) { S.From[s] = S.Plant[s]; S.Step[s] = 0.f; }
+		}
+		for (int32 s = 0; s < 2; ++s)
+		{
+			if (S.Step[s] < 1.f)
+			{
+				const FVector To1 = Ideal(s) + Vel * ((1.0 - S.Step[s]) * Span + Span * 0.5);
+				S.Step[s] = FMath::Min(1.f, S.Step[s] + Dt / static_cast<float>(Span));
+				S.Foot[s] = FMath::Lerp(S.From[s], To1, StaffEase(S.Step[s]));
+				S.Foot[s].Z = FMath::Sin(UE_DOUBLE_PI * FMath::Pow(static_cast<double>(S.Step[s]), 0.85)) * FMath::Clamp(FVector::Dist2D(S.From[s], To1) * 0.09, 1.2, 4.0);
+				if (S.Step[s] >= 1.f) { S.Plant[s] = FVector(S.Foot[s].X, S.Foot[s].Y, 0.0); S.Foot[s] = S.Plant[s]; }
+			}
+			else { S.Foot[s] = S.Plant[s]; }
+			Dip = FMath::Max(Dip, FMath::Abs(FVector::DotProduct(S.Foot[s] - Body0, Fwd)));
+			Act.Foot[s] = S.Foot[s] + FVector(0.0, 0.0, Floor(S.Foot[s]));
+			S.bLock[s] = false;
+		}
+		Hips.Z += 1.6 - FMath::Min(6.0, Dip * Dip / 210.0);
+		Act.Phase = static_cast<float>(S.Phase); Act.Gait = static_cast<float>(StaffEase(S.Gait));      // gövde yürüyüşten duruşa yumuşak döner
+	}
 	Act.Stand = 1.f; Act.Still = 1.f;
 
 	// ---- İş, bakış, selam

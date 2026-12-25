@@ -78,6 +78,9 @@ struct FA9StaffOne
 	FVector2D Aside = FVector2D::ZeroVector;
 	double Yaw = 0.0, Speed = 0.0, Hip = 92.0, Up = 0.0;
 	float Step[2] = { 1.f, 1.f }, Beat = 0.f, Met = 0.f, Hello = 0.f, Hold = 0.f;
+	double Phase = 0.0, Gait = 0.0;                                     // insan yürüyüşünün evresi ve ağırlığı
+	FVector Lock[2] = { FVector::ZeroVector, FVector::ZeroVector };
+	bool bLock[2] = { false, false };
 	int32 Stop = 0, Times = 0;
 	bool bFirst = true, bThere = false, bMissing = false;
 };
@@ -372,6 +375,10 @@ private:
 	void StaffBody(int32 I, float Dt, const FTransform& RoomNow, const FVector2D& You);
 	void ClearStaff();
 	FString StaffText() const;
+	/** Ölçüm için: kişiyi önceki durağına koyar ve yolu boyunca yanından izler (metre; 0 bırakır). */
+	FString StaffBeside(int32 Person, double Metres);
+	int32 BesideWho = -1;
+	double BesideFar = 0.0;
 	UPROPERTY(Transient) TArray<FA9StaffOne> Staff;
 	FVector2D StaffYou = FVector2D::ZeroVector, StaffGo = FVector2D::ZeroVector;
 	float StaffPick = 0.f, StaffBell = 0.f;

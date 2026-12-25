@@ -1,0 +1,124 @@
+# Thomas Marlow, 1957-1969: the player's own voice. Rules: Documentation/THOMAS_MARLOW.md. Tool: Tools/a9_tom_ses.py. Code: A9TomVoice.
+# @key [! = also in a tense moment]   blocks with the same key follow each other, one per occasion; the last one is not repeated.
+# Speaker|English|Dansk|Türkçe     T = Thomas, P = Uncle Pete on the radio.   [.5] = silence in seconds.
+@corridor
+T|Good morning. [.6] Good morning. [.5] Morning. [.8] That's the one. Casual. [.5] Like a man who's been up for hours. [.7] Which I have.|Godmorgen. [.6] Godmorgen. [.5] Morgen. [.8] Dér er den. Afslappet. [.5] Som en mand, der har været oppe i timevis. [.7] Hvilket jeg har.|Günaydın. [.6] Günaydın. [.5] 'Naydın. [.8] İşte bu. Rahat. [.5] Saatlerdir ayakta olan bir adam gibi. [.7] Ki öyleyim.
+@greeted
+T|He said good morning first. [.9] I had it ready.|Han sagde godmorgen først. [.9] Jeg havde den klar.|Önce o günaydın dedi. [.9] Ben hazırlamıştım oysa.
+@greeted
+T|She asked how I was. I said, "Tuesday." [1.0] It's not even Tuesday.|Hun spurgte, hvordan jeg havde det. Jeg sagde "tirsdag". [1.0] Det er ikke engang tirsdag.|Nasılsın diye sordu. "Salı" dedim. [1.0] Bugün salı bile değil.
+@packer
+T|That's the man who folds the parachutes. [.7] I always say hello to him. [.5] I say it very nicely.|Dér er manden, der folder faldskærmene. [.7] Ham hilser jeg altid på. [.5] Meget pænt.|Paraşütleri katlayan adam bu. [.7] Ona her zaman selam veririm. [.5] Çok kibar bir selam.
+@wetfloor
+T|I've walked on his floor. [.9] We both saw it.|Jeg gik på hans gulv. [.9] Vi så det begge to.|Adamın sildiği yere bastım. [.9] İkimiz de gördük.
+@wetfloor
+T|If I walk backwards, it'll look like I was leaving.|Hvis jeg går baglæns, ligner det, at jeg var på vej ud.|Geri geri yürürsem çıkıyormuşum gibi görünür.
+@suit
+T|Twenty-one layers, this suit. [.8] I'm the twenty-second. [.7] I'm the only one they didn't test.|Enogtyve lag har den her dragt. [.8] Jeg er det toogtyvende. [.7] Det eneste, de ikke har testet.|Bu giysi yirmi bir kat. [.8] Yirmi ikincisi benim. [.7] Test edilmeyen tek kat.
+@card
+T|First words on the Moon. I've got them on a card. [.7] Nine drafts. [.8] The first draft was just "Hello." [.7] I've come a long way since "Hello."|De første ord på Månen. Jeg har dem på et kort. [.7] Ni udkast. [.8] Det første var bare "Hej". [.7] Jeg er nået langt siden "Hej".|Ay'daki ilk sözler. Kartta yazılı. [.7] Dokuz taslak. [.8] İlki sadece "Merhaba"ydı. [.7] O "Merhaba"dan bu yana çok yol aldım.
+@van
+T|If they ask how I feel, I say "fine." [.7] If they ask twice, that's a different question. [.6] I haven't got anything for twice.|Hvis de spørger, hvordan jeg har det, siger jeg "fint". [.7] Spørger de to gange, er det et andet spørgsmål. [.6] Jeg har ikke noget til to gange.|Nasılsın diye sorarlarsa "iyiyim" derim. [.7] İki kere sorarlarsa o başka bir soru olur. [.6] İki kereye hazırlığım yok.
+@tunnel
+T|Long tunnel. [.9] Somebody worked out how far a man walks before he changes his mind. [.6] And then built it a bit shorter.|Lang tunnel. [.9] Nogen har regnet ud, hvor langt en mand går, før han ombestemmer sig. [.6] Og så byggede de den lidt kortere.|Uzun tünel. [.9] Biri, bir adamın kaç adımda fikrini değiştirdiğini hesaplamış. [.6] Sonra tüneli ondan biraz kısa yapmış.
+@padlift
+T|I'm not afraid of heights. [.8] I'm afraid of how calm everyone else is.|Jeg er ikke bange for højder. [.8] Jeg er bange for, hvor rolige alle andre er.|Yükseklikten korkmuyorum. [.8] Diğer herkesin bu kadar sakin olmasından korkuyorum.
+@seated
+T|Did I lock the front door? [1.4] I'm going to say yes.|Låste jeg hoveddøren? [1.4] Jeg siger ja.|Sokak kapısını kilitledim mi? [1.4] Kilitledim diyorum.
+@hold
+T|A hold. [.8] Nobody look at me. [.7] I haven't touched anything.|Et stop. [.8] Der er ingen, der skal se på mig. [.7] Jeg har ikke rørt noget.|Sayım durdu. [.8] Kimse bana bakmasın. [.7] Hiçbir şeye dokunmadım.
+@cutoff !
+T|[.9] Whee.|[.9] Juhu.|[.9] Yihuu.
+P|Say again, Nine?|Gentag, Ni?|Tekrar et, Dokuz?
+T|[1.1] Nominal.|[1.1] Nominelt.|[1.1] Değerler normal.
+@earth
+T|There's everybody. [1.6] Every single person I owe a phone call. [.8] One window.|Dér er alle sammen. [1.6] Hver eneste, jeg skylder et opkald. [.8] I ét vindue.|İşte herkes orada. [1.6] Telefon borcum olan herkes. [.8] Tek pencerede.
+@cardlost
+T|The card's floated off. [1.0] It's behind something. [.9] History is behind the coolant pump.|Kortet er svævet væk. [1.0] Det er bag ved noget. [.9] Historien ligger bag kølepumpen.|Kart uçup gitti. [1.0] Bir şeyin arkasında. [.9] Tarih, soğutma pompasının arkasında.
+@openmic
+T|If you hum, the time goes faster. [.6] That's not science. [.5] I asked science.|Hvis man nynner, går tiden hurtigere. [.6] Det er ikke videnskab. [.5] Jeg spurgte videnskaben.|Mırıldanınca zaman hızlı geçiyor. [.6] Bu bilim değil. [.5] Bilime sordum.
+P|Nine, your microphone's open.|Ni, din mikrofon er åben.|Dokuz, mikrofonun açık.
+T|[1.0] How long?|[1.0] Hvor længe?|[1.0] Ne zamandır?
+P|[.9] Since Tuesday.|[.9] Siden tirsdag.|[.9] Salıdan beri.
+@switches
+T|I've given the switches names. [.7] Not all of them. [.8] The others know.|Jeg har givet kontakterne navne. [.7] Ikke dem alle. [.8] De andre ved det godt.|Düğmelere isim verdim. [.7] Hepsine değil. [.8] Diğerleri farkında.
+@oprerr
+T|That's not an error. [.6] That's a difference of opinion.|Det er ikke en fejl. [.6] Det er en meningsforskel.|Bu hata değil. [.6] Fikir ayrılığı.
+@oprerr
+T|The light's on again. [.8] It can see that I can see it.|Lampen lyser igen. [.8] Den kan se, at jeg kan se den.|Işık yine yandı. [.8] Gördüğümü görüyor.
+@oprerr
+T|We're not speaking, the computer and I. [1.0] It hasn't noticed.|Vi taler ikke sammen, computeren og jeg. [1.0] Den har ikke opdaget det.|Bilgisayarla konuşmuyoruz. [1.0] Henüz fark etmedi.
+@farside
+T|Loss of signal. [.9] Forty-seven minutes. Nobody can hear me. [2.2] So. [2.8] Turns out I haven't got anything.|Intet signal. [.9] Syvogfyrre minutter. Ingen kan høre mig. [2.2] Nå. [2.8] Det viser sig, at jeg ikke har noget at sige.|Sinyal kesildi. [.9] Kırk yedi dakika. Kimse beni duyamaz. [2.2] Evet. [2.8] Meğer söyleyecek bir şeyim yokmuş.
+@alarm !
+T|Twelve-oh-two. [.7] Is that for me?|Tolv-nul-to. [.7] Er det til mig?|On iki sıfır iki. [.7] Bu bana mı?
+@landed !
+T|[2.2] All right. [1.0] Nobody move. [1.4] That's just me, then.|[2.2] Så. [1.0] Ingen rører sig. [1.4] Det er så bare mig.|[2.2] Tamam. [1.0] Kimse kıpırdamasın. [1.4] Yani bir tek ben.
+@landedhard !
+T|[1.6] That was the ground. [1.0] It was exactly where they said it would be.|[1.6] Det var jorden. [1.0] Den var præcis dér, hvor de sagde.|[1.6] Bu yerdi. [1.0] Tam da dedikleri yerdeydi.
+@marble
+T|Still there. [1.2] I'm not keeping it. [.8] I've just got it with me.|Den er der endnu. [1.2] Jeg beholder den ikke. [.8] Jeg har den bare med.|Hâlâ yerinde. [1.2] Sahiplenmiyorum. [.8] Sadece yanımda.
+@firststep !
+T|[2.4] Hello.|[2.4] Hej.|[2.4] Merhaba.
+P|[1.8] Copy hello, Nine. [1.6] Was that it?|[1.8] Hej modtaget, Ni. [1.6] Var det det?|[1.8] Merhaba alındı, Dokuz. [1.6] Bu kadar mı?
+T|[1.7] It was a good first draft.|[1.7] Det var et godt første udkast.|[1.7] İlk taslak iyiymiş.
+@fell
+T|I've sat down. [.9] I meant to. [.8] I'm looking at it from here.|Jeg har sat mig. [.9] Det var meningen. [.8] Jeg ser på det herfra.|Oturdum. [.9] Bilerek. [.8] Buradan inceliyorum.
+@fell
+T|Second inspection.|Anden inspektion.|İkinci inceleme.
+@fell
+T|It's a very thorough survey.|Det er en meget grundig undersøgelse.|Çok titiz bir araştırma bu.
+@wiped
+T|That's worse. [.8] It was dirty before. [.7] Now it's dirty and I've touched it.|Det blev værre. [.8] Før var det snavset. [.7] Nu er det snavset, og jeg har rørt ved det.|Daha kötü oldu. [.8] Önceden kirliydi. [.7] Şimdi hem kirli hem ben dokundum.
+@rover
+T|Mirror. [.8] Signal. [1.1] There's no mirror. [1.0] There's nobody to signal.|Spejl. [.8] Blink. [1.1] Der er ikke noget spejl. [1.0] Der er ingen at blinke til.|Ayna. [.8] Sinyal. [1.1] Ayna yok. [1.0] Sinyal verecek kimse de yok.
+@parked
+T|There. [1.0] That is parked, Nora. [1.2] That is a parked car.|Dér. [1.0] Den er parkeret, Nora. [1.2] Dét er en parkeret bil.|İşte. [1.0] Park buna denir, Nora. [1.2] Bu, park edilmiş bir araba.
+@oldthing
+T|Somebody's been here. [1.3] I ought to have brought something.|Her har været nogen. [1.3] Jeg skulle have haft noget med.|Buraya biri gelmiş. [1.3] Eli boş gelmemeliydim.
+@crater
+T|It's deep. [1.2] I'm not going down there. [.8] I'm saying it out loud so that it's a decision.|Den er dyb. [1.2] Jeg går ikke derned. [.8] Jeg siger det højt, så det er en beslutning.|Derinmiş. [1.2] Oraya inmiyorum. [.8] Karar sayılsın diye yüksek sesle söylüyorum.
+@lowair !
+T|Oxygen's low. [.7] I'll have smaller thoughts.|Der er ikke meget ilt. [.7] Jeg tænker mindre tanker.|Oksijen az. [.7] Daha küçük düşüneceğim.
+@liftoff
+T|I keep feeling I've left something behind. [1.3] It's the bottom half. [.9] We're meant to.|Jeg har hele tiden en følelse af, at jeg har glemt noget. [1.3] Det er den nederste halvdel. [.9] Det skal vi.|Geride bir şey bıraktım gibi geliyor. [1.3] Alt yarısı. [.9] Bırakmamız gerekiyordu.
+@docking
+T|Gently. [1.2] Gentler than the car. [1.3] They all go on about the car.|Blidt. [1.2] Blidere end bilen. [1.3] De bliver alle sammen ved med den bil.|Yavaş. [1.2] Arabadan daha yavaş. [1.3] Hepsinin dilinde o araba.
+@splash
+T|Water. [1.2] Right planet. [1.0] That's most of it.|Vand. [1.2] Rigtig planet. [1.0] Det er det meste.|Su. [1.2] Doğru gezegen. [1.0] Gerisi ayrıntı.
+@home
+T|When they ring her, I'll say it went well. [1.4] It went well. [1.0] It went... [1.8] It went well.|Når de ringer til hende, siger jeg, at det gik godt. [1.4] Det gik godt. [1.0] Det gik... [1.8] Det gik godt.|Onu aradıklarında iyi geçti diyeceğim. [1.4] İyi geçti. [1.0] Şey geçti... [1.8] İyi geçti.
+@bike
+T|They won't let me near the rocket until it's time. [.9] Nobody said anything about a bicycle.|De vil ikke have mig i nærheden af raketten, før det er tid. [.9] Der er ingen, der har sagt noget om en cykel.|Zamanı gelene kadar beni rokete yaklaştırmıyorlar. [.9] Bisiklet hakkında kimse bir şey demedi.
+@bell
+T|That was for me. [.8] I'm letting me through.|Den var til mig. [.8] Jeg lader mig komme forbi.|O kendimeydi. [.8] Kendime yol veriyorum.
+@bikefall
+T|The road moved. [1.0] They should put up a sign.|Vejen flyttede sig. [1.0] De burde sætte et skilt op.|Yol oynadı. [1.0] Levha koymaları lazım.
+@squirrel
+T|There's a squirrel. [1.0] He isn't wearing a badge.|Dér er et egern. [1.0] Han har ikke noget adgangskort på.|Bir sincap. [1.0] Yaka kartı takmamış.
+@squirrel
+T|Him again. [1.0] I looked into it. [.8] He's been here longer than I have.|Ham igen. [1.0] Jeg har undersøgt det. [.8] Han har været her længere end mig.|Yine o. [1.0] Araştırdım. [.8] Benden daha uzun süredir buradaymış.
+@squirrel
+T|I told him about Nora. [1.4] He left. [1.0] But he left at the right moment.|Jeg fortalte ham om Nora. [1.4] Han gik. [1.0] Men han gik på det rigtige tidspunkt.|Ona Nora'yı anlattım. [1.4] Gitti. [1.0] Ama doğru anda gitti.
+@silodark
+T|Hello? [2.2] Good. [.9] I don't know what I'd have done if something had answered.|Hallo? [2.2] Godt. [.9] Jeg ved ikke, hvad jeg havde gjort, hvis nogen havde svaret.|Merhaba? [2.2] İyi. [.9] Biri cevap verseydi ne yapardım bilmiyorum.
+@silolamps
+T|[3.6] I'd like to say I knew it would do that.|[3.6] Jeg ville gerne sige, at jeg vidste, den ville gøre dét.|[3.6] Böyle olacağını biliyordum demek isterdim.
+@freightlift
+T|"Freight only." [1.4] I'm freight today.|"Kun gods." [1.4] I dag er jeg gods.|"Yalnız yük taşır." [1.4] Bugün yüküm ben.
+@lake
+T|Nice lake. [1.4] Nobody's told it what day it is.|Fin sø. [1.4] Ingen har fortalt den, hvilken dag det er.|Güzel göl. [1.4] Kimse ona bugün günlerden ne olduğunu söylememiş.
+@lagoon
+T|[1.8] Oh. [2.6] Nobody said.|[1.8] Nå. [2.6] Det var der ingen, der sagde.|[1.8] Aa. [2.6] Kimse söylemedi.
+@idle
+T|I'm only standing here. [1.0] From a distance it'll look like thinking.|Jeg står her bare. [1.0] På afstand ligner det, at jeg tænker.|Öylece duruyorum. [1.0] Uzaktan düşünüyormuşum gibi görünür.
+@idle
+T|My wife says I say more to the car than to her. [1.4] The car asks less.|Min kone siger, at jeg taler mere med bilen end med hende. [1.4] Bilen spørger om mindre.|Karım, arabayla ondan çok konuştuğumu söylüyor. [1.4] Araba daha az soru soruyor.
+@idle
+T|I practise what I'm going to tell them at home. [1.0] All the way home, I practise. [1.6] Then I say it went well.|Jeg øver mig på, hvad jeg vil fortælle dem derhjemme. [1.0] Hele vejen hjem øver jeg mig. [1.6] Og så siger jeg, at det gik godt.|Evde anlatacaklarımı prova ediyorum. [1.0] Bütün yol boyunca prova. [1.6] Sonra iyi geçti diyorum.
+@dropped
+T|It slipped.|Den smuttede.|Elimden kaydı.
+@dropped
+T|It slipped again. [.8] Further.|Den smuttede igen. [.8] Længere.|Yine kaydı. [.8] Daha uzağa.
+@threwat
+T|Sorry. [1.0] That was for science. [.8] He's a scientist. He'll understand.|Undskyld. [1.0] Det var for videnskaben. [.8] Han er videnskabsmand. Han forstår det.|Pardon. [1.0] Bilim içindi. [.8] Adam bilimci. Anlar.

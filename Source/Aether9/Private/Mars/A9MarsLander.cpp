@@ -1,6 +1,7 @@
 // A9MarsLander.cpp
 
 #include "Mars/A9MarsLander.h"
+#include "Cinematics/A9CinematicDirector.h"
 #include "Cinematics/A9FilmSubsystem.h"
 
 #include "Camera/CameraActor.h"
@@ -79,6 +80,7 @@ double AA9MarsLander::SlopeAt(const FVector& P, FVector* OutUp, double* OutZ) co
 bool AA9MarsLander::Setup()
 {
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (UA9CinematicDirector* Film = GetWorld()->GetSubsystem<UA9CinematicDirector>()) { Film->Stop(TEXT("başka kamera açıldı")); }      // süren sekans görüşü geri almasın
 	Before = PC->GetViewTarget();
 	Mars = GetWorld()->SpawnActor<AA9MarsGround>();
 	if (!Mars || !Mars->Begin()) { if (Mars) { Mars->Destroy(); Mars = nullptr; } return false; }

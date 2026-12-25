@@ -2,6 +2,7 @@
 
 #include "Drone/A9DroneFlight.h"
 
+#include "Cinematics/A9CinematicDirector.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -69,6 +70,7 @@ bool AA9DroneFlight::Setup(int32 Which, const FVector& HomeCm)
 	Kind = Which;
 	const A9Drone::FSpec& A = Spec();
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (UA9CinematicDirector* Film = GetWorld()->GetSubsystem<UA9CinematicDirector>()) { Film->Stop(TEXT("başka kamera açıldı")); }      // süren sekans görüşü geri almasın
 	Before = PC->GetViewTarget();
 	if (A.bMars)
 	{

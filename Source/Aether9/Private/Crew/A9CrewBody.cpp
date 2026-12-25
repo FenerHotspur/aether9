@@ -33,6 +33,8 @@ namespace
 		TArray<FString> Bones;
 		TArray<FVector> Joints;
 		TArray<FTake> All;
+		int32 Walk = -1;      // tür 4: tek yürüyüş turu
+		FA9Gait Gait;
 		FTakes()
 		{
 			TArray<uint8> Raw;
@@ -55,7 +57,18 @@ namespace
 				K.Q.SetNumUninitialized(static_cast<int32>(N * NB));
 				for (int32 i = 0; i < K.Q.Num(); ++i) { K.Q[i] = FQuat4f(V[i * 4] / 32767.f, V[i * 4 + 1] / 32767.f, V[i * 4 + 2] / 32767.f, V[i * 4 + 3] / 32767.f).GetNormalized(); }
 			}
-			UE_LOG(LogA9Body, Display, TEXT("[A9] İnsan hareketi: %d kayıt, %d kemik"), All.Num(), Bones.Num());
+			for (int32 i = 0; i < All.Num(); ++i) { if (All[i].Kind == 4) { Walk = i; } }
+			char Tag[4] = {};
+			uint32 NG = 0;
+			float V[3];
+			if (Get(Tag, 4) && FMemory::Memcmp(Tag, "A9YR", 4) == 0 && Get(&NG, 4) && NG > 2 && NG < 400 && Get(V, 12))
+			{
+				Gait.Stride = V[0]; Gait.Off = V[1]; Gait.Leg = V[2];
+				Gait.Curve.SetNum(static_cast<int32>(NG));
+				static_assert(sizeof(FA9Gait::FAt) == 24, "A9YR");
+				if (!Get(Gait.Curve.GetData(), static_cast<int64>(NG) * 24)) { Gait.Curve.Reset(); }
+			}
+			UE_LOG(LogA9Body, Display, TEXT("[A9] İnsan hareketi: %d kayıt, %d kemik, yürüyüş turu %.0f cm"), All.Num(), Bones.Num(), Gait.Stride);
 		}
 		FQuat At(int32 T, int32 B, double Sec) const
 		{
@@ -77,6 +90,32 @@ AA9CrewBody::AA9CrewBody()
 	Body->SetCastShadow(false);
 	Body->SetReceivesDecals(false);
 	Body->BoundsScale = 1.4f;
+}
+
+FA9Gait::FAt FA9Gait::Sample(double Phase) const
+{
+	const double F = (Phase - FMath::FloorToDouble(Phase)) * (Curve.Num() - 1);
+	const int32 I = FMath::Clamp(static_cast<int32>(F), 0, Curve.Num() - 2);
+	const float K = static_cast<float>(F - I);
+	const FAt &A = Curve[I], &B = Curve[I + 1];
+	FAt O;
+	O.On = FMath::Lerp(A.On, B.On, K); O.Tilt = FMath::Lerp(A.Tilt, B.Tilt, K); O.Lift = FMath::Lerp(A.Lift, B.Lift, K);
+	O.HipUp = FMath::Lerp(A.HipUp, B.HipUp, K); O.HipLeft = FMath::Lerp(A.HipLeft, B.HipLeft, K); O.HipOn = FMath::Lerp(A.HipOn, B.HipOn, K);
+	return O;
+}
+
+const FA9Gait& AA9CrewBody::Gait() { return Takes().Gait; }
+
+double AA9CrewBody::LegCm() const
+{
+	const int32 *T = Index.Find(TEXT("thigh_l")), *K = Index.Find(TEXT("calf_l")), *F = Index.Find(TEXT("foot_l"));
+	return T && K && F ? (Nodes[*K].Joint - Nodes[*T].Joint).Size() + (Nodes[*F].Joint - Nodes[*K].Joint).Size() : 85.0;
+}
+
+double AA9CrewBody::FootCm() const
+{
+	const int32 *F = Index.Find(TEXT("foot_l")), *B = Index.Find(TEXT("ball_l"));
+	return F && B ? FVector::Dist2D(Nodes[*F].Joint, Nodes[*B].Joint) : 14.0;
 }
 
 bool AA9CrewBody::Has(int32 Person) { return Person >= 0 && Person < 100 && FPackageName::DoesPackageExist(BodyPath(Person)); }
@@ -170,7 +209,7 @@ void AA9CrewBody::TickTake(float Dt, bool bTalking)
 {
 	const FTakes& K = Takes();
 	if (K.All.Num() == 0) { return; }
-	const float Sw = FMath::Max(FMath::Abs(Now.Swing[0]), FMath::Abs(Now.Swing[1]));
+	const float Sw = Now.Gait > 0.3f ? 0.f : FMath::Max(FMath::Abs(Now.Swing[0]), FMath::Abs(Now.Swing[1]));
 	Walking = FMath::FInterpTo(Walking, Sw > 0.05f ? 1.f : 0.f, Dt, Sw > 0.05f ? 5.f : 2.2f);
 	TakeW = FMath::FInterpTo(TakeW, FMath::Max(Now.Stand * (1.f - Walking), Now.Sit), Dt, 3.f);
 	const int32 Want = Now.Sit > 0.5f ? 1 : (bTalking && Now.Use[0] < 0.2f && Now.Use[1] < 0.2f ? 3 : 0);
@@ -196,6 +235,7 @@ bool AA9CrewBody::TakeAt(int32 I, FQuat& Out) const
 	const FTakes& K = Takes();
 	FQuat Q = K.At(Take, TakeBone[I], TakeT);
 	if (TakeMix < 1.f && OldTake >= 0) { Q = FQuat::Slerp(K.At(OldTake, TakeBone[I], OldT), Q, FMath::SmoothStep(0.f, 1.f, TakeMix)); }
+	if (Now.Gait > 0.001f && K.Walk >= 0) { Q = FQuat::Slerp(Q, K.At(K.Walk, TakeBone[I], Now.Phase * (K.All[K.Walk].Frames - 1) / 30.0), Now.Gait); }
 	Out = Q * Fit[I];
 	return true;
 }
@@ -233,6 +273,7 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	Now.Still = FMath::Lerp(Now.Still, Act.Still, Quick); Now.Smile = FMath::Lerp(Now.Smile, Act.Smile, Quick); Now.Brow = FMath::Lerp(Now.Brow, Act.Brow, Quick);
 	Now.Stand = FMath::Lerp(Now.Stand, Act.Stand, bFirst ? 1.f : Quick);
 	for (int32 k = 0; k < 2; ++k) { Now.Foot[k] = Act.Foot[k]; Now.Heel[k] = Act.Heel[k]; Now.Swing[k] = FMath::Lerp(Now.Swing[k], Act.Swing[k], Swift); }
+	Now.Phase = Act.Phase; Now.Gait = Act.Gait;      // yumuşatması yürütendedir: ayaklarla aynı evrede kalmalı
 	const double Grip = 1.0 - Now.Stand;
 	TickTake(Dt, bTalking);
 	bFirst = false;
@@ -282,6 +323,7 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	// Gövde: insan kaydı ne kadar geçerliyse o kadar. Eğilme işin kendisindendir, üstüne eklenir.
 	const double Tw0 = TakeW;
 	auto Blend = [&](int32 I, double W) { FQuat Q; if (I >= 0 && W > 0.001 && TakeAt(I, Q)) { Own[I] = FQuat::Slerp(Own[I], AboveOf(I).Inverse() * Q, W); } };
+	if (Now.Gait > 0.001f) { Blend(Bone(TEXT("pelvis")), Now.Gait); }      // yürürken kalça döner ve yatar
 	if (Tw0 > 0.001)
 	{
 		for (const TCHAR* B : { TEXT("spine_01"), TEXT("spine_02"), TEXT("spine_03"), TEXT("spine_04"), TEXT("spine_05") }) { Blend(Bone(B), Tw0); }
@@ -395,7 +437,11 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 			// Ayak yerde durur, diz öne bükülür: iki kemikli çözüm. Topuk kalkınca bilek parmak ucunun çevresinde yükselir.
 			const FVector Flat = Nodes[Ba].Joint - Nodes[Fo].Joint, Toe = NodQ(Now.Heel[k]).RotateVector(Flat);
 			const FVector Sole = World.InverseTransformPosition(RoomNow.TransformPosition(Now.Foot[k])), HipJ = Where(Th);
-			const FVector Goal = Sole + FVector(0, 0, Nodes[Fo].Joint.Z + SoleCm) + (Flat - Toe);
+			// Eksi eğim topuk basışıdır: parmaklar havada, ayak topuğun çevresinde döner (yoksa topuk yere gömülür).
+			const double AnkleCm = Nodes[Fo].Joint.Z + SoleCm;
+			const FVector HeelP = FVector(-Flat.X, -Flat.Y, 0.0).GetSafeNormal() * 5.0 - FVector(0, 0, AnkleCm);
+			const FVector Shift = Now.Heel[k] < 0.f ? HeelP - NodQ(Now.Heel[k]).RotateVector(HeelP) : Flat - Toe;
+			const FVector Goal = Sole + FVector(0, 0, AnkleCm) + Shift;
 			const double A = (Nodes[Ca2].Joint - Nodes[Th].Joint).Size(), B = (Nodes[Fo].Joint - Nodes[Ca2].Joint).Size();
 			const FVector To = Goal - HipJ, Line = To.GetSafeNormal();
 			const double D = FMath::Clamp(To.Size(), FMath::Abs(A - B) + 3.0, A + B - 0.4);

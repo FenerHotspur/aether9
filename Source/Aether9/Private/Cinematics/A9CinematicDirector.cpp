@@ -182,13 +182,16 @@ void UA9CinematicDirector::Stop(const TCHAR* Why)
 	Pending.Reset();
 	UWorld* World = GetWorld();
 	const bool bWas = !Current.IsEmpty();
+	// Görüş hâlâ bizde mi: sekans sürerken başka bir sistem (dron, iniş, oda) kendi kamerasını açtıysa geri alınmaz.
+	APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+	AActor* Seen = PC ? PC->GetViewTarget() : nullptr;
+	const bool bMine = !Seen || Seen == PC->GetPawn() || Seen == SavedView.Get() || Cameras.ContainsByPredicate([Seen](const ACineCameraActor* C) { return C == Seen; });
 	if (Player) { Player->Stop(); }
 	Player = nullptr;
 	if (SequenceActor) { SequenceActor->Destroy(); SequenceActor = nullptr; }
-	APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
 	if (PC && bWas)
 	{
-		AActor* Back = SavedView.IsValid() ? SavedView.Get() : static_cast<AActor*>(PC->GetPawn());
+		AActor* Back = !bMine ? Seen : SavedView.IsValid() ? SavedView.Get() : static_cast<AActor*>(PC->GetPawn());
 		if (Back) { PC->SetViewTargetWithBlend(Back, 0.f); }
 		if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); }
 	}

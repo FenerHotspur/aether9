@@ -41,7 +41,7 @@ for ad in(sys.argv[1:] or AD):
         if len(q)>1: w=(LN[q]@LN[q].T>.7).astype('f');R[q]=w@R0[q]/w.sum(1)[:,None]
     R=np.sqrt(np.clip(R,0,1));bpy.data.objects.remove(G);bpy.data.objects.remove(S);sc.collection.objects.link(o)
     if ad in YAPI and ad!='Hangar':      # yapının dibinde göğü kesilen yer: yumuşak gölge, kenarda koyu, 3-4 m'de sıfır
-        x0,y0,x1,y1=LP[:,0].min(),LP[:,1].min(),LP[:,0].max(),LP[:,1].max();mx,my=(x1-x0)*.13+1.2,(y1-y0)*.13+1.2;bm=bmesh.new();bm.from_mesh(me);u=bm.loops.layers.uv[0];f=bm.faces.new([bm.verts.new(v) for v in((x0-mx,y0-my,.035),(x1+mx,y0-my,.035),(x1+mx,y1+my,.035),(x0-mx,y1+my,.035))]);f.material_index=len(me.materials)
+        x0,y0,x1,y1=dict(Ev=(-6,-.4,11.2,8),Blok=(-14.5,-1.5,12.5,10),Kontrol=(-18.7,-12.7,18.7,12.7),Postane=(-9,-1.2,9,13)).get('Ev' if ad[:2]=='Ev' else ad,(LP[:,0].min(),LP[:,1].min(),LP[:,0].max(),LP[:,1].max()));mx,my=(x1-x0)*.10+.9,(y1-y0)*.10+.9;bm=bmesh.new();bm.from_mesh(me);u=bm.loops.layers.uv[0];f=bm.faces.new([bm.verts.new(v) for v in((x0-mx,y0-my,.035),(x1+mx,y0-my,.035),(x1+mx,y1+my,.035),(x0-mx,y1+my,.035))]);f.material_index=len(me.materials)
         for l,t in zip(f.loops,((0,0),(1,0),(1,1),(0,1))): l[u].uv=t
         bm.to_mesh(me);bm.free();me.materials.append(bpy.data.materials.new('TN_Golge'));R=np.concatenate([R,np.ones((4,3),'f')])
     d=me.color_attributes.new('Isik','BYTE_COLOR','CORNER');me.color_attributes.active_color=d;me.color_attributes.render_color_index=0;d.data.foreach_set('color_srgb',np.float32(np.concatenate([R,np.ones((len(R),1),'f')],1)).ravel())

@@ -24,9 +24,21 @@ struct FA9BodyAct
 	FVector Foot[2] = { FVector::ZeroVector, FVector::ZeroVector };      // tabanın yeri, odanın ekseninde
 	float Heel[2] = { 0.f, 0.f };            // topuk kalkıklığı, derece
 	float Swing[2] = { 0.f, 0.f };           // yürürken kolun salınımı, -1..1
+	float Phase = 0.f;                       // insan yürüyüşünün evresi, 0-1 (sol topuk yere değdiğinde 0)
+	float Gait = 0.f;                        // 1: kalça, gövde ve kollar insan yürüyüşünden gelir
 	float Smile = 0.f;
 	float Brow = 0.f;                        // artı: kalkık, eksi: çatık
 	bool bShut = false;
+};
+
+/** Gerçek insan yürüyüşünün ayak ve kalça eğrileri (Tools/a9_yuruyus_uret.py; dosyada A9YR bölümü). Uzunluklar cm, Leg boyundaki bacak için. */
+struct FA9Gait
+{
+	struct FAt { float On = 0.f, Tilt = 0.f, Lift = 0.f, HipUp = 0.f, HipLeft = 0.f, HipOn = 0.f; };      // On: parmak kökü kalçanın ne kadar önünde
+	float Stride = 0.f, Off = 0.6f, Leg = 85.f;
+	TArray<FAt> Curve;
+	bool Ok() const { return Curve.Num() > 2 && Stride > 10.f; }
+	AETHER9_API FAt Sample(double Phase) const;
 };
 
 UCLASS()
@@ -53,6 +65,10 @@ public:
 	void SetPower(float Power);
 	/** Ayakta kalçanın yerden yüksekliği, cm. */
 	double HipUp() const;
+	/** Uyluk ve baldır, cm; bilekten parmak köküne yatay uzaklık, cm. */
+	double LegCm() const;
+	double FootCm() const;
+	static const FA9Gait& Gait();
 
 private:
 	struct FNode { int32 Parent = -1; FVector Joint = FVector::ZeroVector; FTransform Ref; };
