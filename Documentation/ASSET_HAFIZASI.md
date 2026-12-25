@@ -67,3 +67,4 @@ Sahile ayrılanlar (deniz işi, gölde kullanılmaz): sargassum, deniz kabuklar�
 
 ### Hangar kararı (2026-12-25 15:58, sahibin sorusu: "o devasa hangarı o ölçülerde ve o araç zenginliği ile yapmak mümkün mü?")
 Cevap: evet, gerçek ölçüde; üçü aynı anda bellekte durmaz (kapı, tünel, asansör arasında yüklenir). Sıra (16:02, sahibi en çok Silo-4ü sevdi): 1 Silo-4 (yeraltı; örtülü Ay modülü ve komuta modülü, bisikletle geçilen raylı koridor, pişmiş ışık), 2 bakım hangarı (vinç, minibüs sürülür), 3 montaj binası (roket, köprü vinci). Akıcılık: ölçülecek (Needs Measurement).
+Yol (16:17): üs -> raylı tünel -> Silo-4 -> yan kapı ve yük asansörü -> bakım hangarı -> sürgülü kapı -> üs. Yükleme tünelde ve asansörde olur.
