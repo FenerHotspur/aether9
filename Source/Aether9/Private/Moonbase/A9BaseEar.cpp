@@ -42,7 +42,7 @@ void AA9BaseSite::TickEar(float Dt)
 		FHitResult H;
 		FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Ear), false, W);
 		const FVector From = E->GetComponentLocation();
-		if (GetWorld()->LineTraceSingleByChannel(H, From, From + E->GetForwardVector() * 72.0, ECC_Visibility, Q))
+		if (GetWorld()->LineTraceSingleByChannel(H, From, From + E->GetForwardVector() * 72.0, ECC_Pawn, Q))
 		{
 			for (int32 i = 0; i < A9Base::N && At < 0; ++i)
 			{
@@ -123,7 +123,7 @@ void AA9BaseSite::EarTest(int32 I, float Wear)
 			FHitResult X;
 			FCollisionQueryParams Q(SCENE_QUERY_STAT(A9EarTest), false, W);
 			const FVector Out = Mid + D * 2600.0, From(Out.X, Out.Y, GroundZ(Mid) + High), To(Mid.X, Mid.Y, GroundZ(Mid) + High);
-			if (!GetWorld()->LineTraceSingleByChannel(X, From, To, ECC_Visibility, Q)) { continue; }
+			if (!GetWorld()->LineTraceSingleByChannel(X, From, To, ECC_Pawn, Q)) { continue; }
 			const UPrimitiveComponent* C = X.GetComponent();
 			const bool bMine = (Shell.IsValidIndex(I) && Shell[I] == C) || (Fit.IsValidIndex(I) && Fit[I] == C) || (HatchOut.IsValidIndex(I) && HatchOut[I] == C);
 			const double Far = FVector::Dist2D(X.ImpactPoint, Desk);

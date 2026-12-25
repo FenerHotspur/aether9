@@ -163,7 +163,12 @@ bool UA9MeteorSubsystem::StrikeNear(double DistanceM, bool bFlash)
 		if (const APawn* P = PC->GetPawn()) { Q.AddIgnoredActor(P); }
 		if (const AActor* V = PC->GetViewTarget()) { Q.AddIgnoredActor(V); }
 		const FVector Over = Spot + FVector(0, 0, 60.0);
-		bClear = !GetWorld()->LineTraceSingleByChannel(Hit, Eye, Over, ECC_Visibility, Q) && !GetWorld()->LineTraceSingleByChannel(Hit, Over, Over + FVector(0, 0, 6000.0), ECC_Visibility, Q);
+		bClear = true;
+		// Üs yapıları yalnız Pawn kanalını keser; iki kanala da bakılır.
+		for (const ECollisionChannel Ch : { ECC_Visibility, ECC_Pawn })
+		{
+			bClear = bClear && !GetWorld()->LineTraceSingleByChannel(Hit, Eye, Over, Ch, Q) && !GetWorld()->LineTraceSingleByChannel(Hit, Over, Over + FVector(0, 0, 6000.0), Ch, Q);
+		}
 	}
 	if (!bClear) { return false; }
 	Clear();
