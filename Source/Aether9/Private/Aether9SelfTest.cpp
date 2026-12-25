@@ -797,7 +797,7 @@ namespace
 						FString HullText; const bool bHullOk = FA9SuitHull::SelfTest(HullText); X.Check(TEXT("elbise: cam kademeleri, kacak, yama, donus payi"), bHullOk, HullText);
 						FString IceText; const bool bIceOk = FA9Garment::SelfTest(IceText); X.Check(TEXT("sogutma giysisi: akis, isi, dinlenme"), bIceOk, IceText);
 						// 25 Aralık paketleri: tünel ve çarklı kapı; ölçüsü santimetredir, köşe rengi (ışık payı) taşınmıştır.
-						for (const TPair<const TCHAR*, FVector>& Piece : { TPair<const TCHAR*, FVector>(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Tunel.SM_TN_Tunel"), FVector(7200, 5100, 720)), TPair<const TCHAR*, FVector>(TEXT("/Game/Aether9/Moonbase/Meshes/SM_HP_Kapi.SM_HP_Kapi"), FVector::ZeroVector), TPair<const TCHAR*, FVector>(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KR_Koridor.SM_KR_Koridor"), FVector(1800, 320, 288)) })
+						for (const TPair<const TCHAR*, FVector>& Piece : { TPair<const TCHAR*, FVector>(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Tunel.SM_TN_Tunel"), FVector(8200, 5100, 732)), TPair<const TCHAR*, FVector>(TEXT("/Game/Aether9/Moonbase/Meshes/SM_HP_Kapi.SM_HP_Kapi"), FVector::ZeroVector), TPair<const TCHAR*, FVector>(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KR_Koridor.SM_KR_Koridor"), FVector(1800, 320, 288)) })
 						{
 							const UStaticMesh* PieceMesh = LoadObject<UStaticMesh>(nullptr, Piece.Key, nullptr, LOAD_NoWarn | LOAD_Quiet);
 							const FVector PieceSize = PieceMesh ? PieceMesh->GetBoundingBox().GetSize() : FVector::ZeroVector;

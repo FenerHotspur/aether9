@@ -1,6 +1,17 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
+## 2026-12-25 - Demo_v40
+### Added
+- The walk to the rocket now starts underground (owner's pictures 02 and 05 and his prop pack): a corridor with a wall clock, switchgear, signs, a fire cabinet and a door that swings open, then the 34 m exit tunnel, the blast doors, and a van waiting in front of the rocket.
+- The light in both rooms is computed beforehand with bounces and real shadows. Lamps, sky and sun are mirrored in the worn floor. On a clear morning the sun shines through the gate.
+- Grass, birds and a green field at the gate. Footsteps echo in the concrete.
+- First house on the Moon: the inner door of the airlock is a pressure door with a wheel (owner's picture 03).
+### Changed
+- The first launch is on a clear, sunny morning. Rain and snow come with later launches.
+### Fixed
+- Launch site: bushes, fence and light towers were drawn with the engine's spare material because one setting was missing. They were black or grey.
+
 ## 2026-12-25 - Demo_v39
 ### Added
 - Cooling garment (from the owner's picture) in the first house on the Moon. Falls and long rides pinch its tubes: less water is used, the body gets hot, the breath in the helmet gets loud and fast. Slow down outside; straighten the tube at home.

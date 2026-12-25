@@ -1,7 +1,12 @@
 AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development)
 ==============================================================================
 
-YENI: DEMO v39 (25 ARALIK 2026)  -  SOGUTMA GIYSISI
+YENI: DEMO v40 (25 ARALIK 2026)  -  CIKIS TUNELI
+  Ilk kalkis     Gunesli bir sabah. Yeralti koridorunda uyanirsin: kapiya yuru, kendisi acilir. Tuneli gec, minibuse var.
+  Gecmek icin    Enter (A). Yurumek: W A S D / sol cubuk. Bakmak: fare / sag cubuk.
+  Yasam modulu   Hava kilidinin ic kapisi artik carkli basinc kapisi.
+
+ONCEKI: DEMO v39 (25 ARALIK 2026)  -  SOGUTMA GIYSISI
   Yasam modulu   Giysi dolabinin yanindaki duvarda sogutma giysisi asili. Dususte hortumu ezilir: E ile duzelt.
   Disarida       Nefesin hizlaniyor, su az azaliyorsa hortum ezik demektir. Yavasla, isi duser.
   CASCADE-09     Nobet panosu firtina dozunu da gosterir. Depolarin arkasi siperdir, ama enkaz da orayi vurur.

@@ -47,11 +47,11 @@ return e;}};LL ll;'''
         if nt:
             ns=m.n('TextureSample',texture=nt,sampler_type=LIN);m.cik(m.h('float2 a=n.rg*2.-1.;return normalize(float3(a.x,a.y,sqrt(saturate(1.-dot(a,a)))));',n=ns),'MP_NORMAL');r=m.h('return n.b;',M1,n=ns)
         else: r=m.h('return %s;'%puruz,M1,c=c)
-        su='float2 z=p.xy;' if kt!='TN_Yol' else 'float b=sin(p.x*.9+1.3)*sin(p.y*1.7+p.x*.35)+.45*sin(p.x*2.3+p.y*3.1);float su=smoothstep(.62,.80,b)*smoothstep(-26.,-3.,p.x);r=lerp(r,.07,su);c*=1.-.45*su;N=normalize(lerp(N,Ng,su*.92));'
+        su='float2 z=p.xy;' if kt!='TN_Yol' else 'float b=q.b(float3(lp.xy*.0052,3.))*.7+q.b(float3(lp.xy*.021,9.))*.3;float su=smoothstep(.535,.60,b+.05*smoothstep(-24.,-4.,p.x)-.05);float ne=smoothstep(.47,.56,b);r=lerp(lerp(r,r*.72,ne),.10,su);c*=(1.-.22*ne)*(1.-.38*su);N=normalize(lerp(N,Ng,su*.86));'
         m.cik(r,'MP_ROUGHNESS')
         L=m.n('TextureSample',texture=LM['KR' if kor else 'TN'],sampler_type=LIN);mel.connect_material_expressions(u1,'',L,'UVs')
         fark=ad in('M_KR_Saat','M_KR_Kanat','M_KR_Ibre','M_KR_IbreK')
-        kod=LAMBA+'float3 p=lp*.01%s;float3 Ng=ll.yer(normalize(ng)),N=ll.yer(normalize(n)),V=ll.yer(normalize(cam-wp));float uz=length(cam-wp)*.01;%sfloat4 l=%s;l=l*l*4.;float3 e=ll.is(p,Ng,N,V,saturate(r),c,l,%s,Gok*Ac,%s,%s,Gun*Ac,uz,frac(52.98*frac(dot(Parameters.SvPosition.xy,float2(.0671,.00584)))));%s;float pu=1.-exp(-uz/70.);e=lerp(e,float3(.105,.105,.092),pu*.55);return e*Nit.x/Ac;'%('+float3(-34.22,-.566,0.)' if ad=='M_KR_Kanat' else '*0.+float3(-44.7,.08,2.16)' if fark and ad!='M_KR_Saat' else '',su,'float4(.47,.47,.45,.0)' if ad=='M_KR_Saat' else 'float4(.36,.37,.34,.0)' if fark else 'L',metal,'1.' if kor else '0.','0.' if kor or fark else 'G.rgb*G.rgb*4.',ek)
+        kod=(GUR if kt=='TN_Yol' else '')+LAMBA+'float3 p=lp*.01%s;float3 Ng=ll.yer(normalize(ng)),N=ll.yer(normalize(n)),V=ll.yer(normalize(cam-wp));float uz=length(cam-wp)*.01;%sfloat4 l=%s;l=l*l*4.;float3 e=ll.is(p,Ng,N,V,saturate(r),c,l,%s,Gok*Ac,%s,%s,Gun*Ac,uz,frac(52.98*frac(dot(Parameters.SvPosition.xy,float2(.0671,.00584)))));%s;float pu=1.-exp(-uz/70.);e=lerp(e,float3(.105,.105,.092),pu*.55);return e*Nit.x/Ac;'%('+float3(-34.22,-.566,0.)' if ad=='M_KR_Kanat' else '*0.+float3(-44.7,.08,2.16)' if fark and ad!='M_KR_Saat' else '',su,'float4(.47,.47,.45,.0)' if ad=='M_KR_Saat' else 'float4(.36,.37,.34,.0)' if fark else 'L',metal,'1.' if kor else '0.','0.' if kor or fark else 'G.rgb*G.rgb*4.',ek)
         ac=m.n('ScalarParameter',parameter_name='Ac',default_value=1.,use_custom_primitive_data=True,primitive_data_index=0);gk=m.n('ScalarParameter',parameter_name='Gok',default_value=.6,use_custom_primitive_data=True,primitive_data_index=1)
         gu=m.n('ScalarParameter',parameter_name='Gun',default_value=1.,use_custom_primitive_data=True,primitive_data_index=2)
         gir=dict(Gun=gu,lp=lp,ng=m.n('VertexNormalWS'),n=m.n('PixelNormalWS'),cam=m.n('CameraPositionWS'),wp=m.n('WorldPosition'),c=c,r=r,Ac=ac,Gok=gk,mp=('Nit',))
@@ -97,6 +97,15 @@ def _():
     m.cik(m.h('return c*.6;',c=k),'MP_BASE_COLOR');m.cik(m.n('Constant',r=.7),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.1),'MP_SPECULAR')
     m.cik(m.h('float3 nw=float3(0.,0.,1.);'+HAVA+'am=float3(.30,.40,.56)*.62;am=lerp(am,float3(.030,.040,.070),Safak.x);float3 S=normalize(SunDir.xyz);float3 V=normalize(wp-cam);float ge=pow(saturate(dot(V,S)),3.)*.9+.22;float3 g=float3(1.35,1.18,.55)*ge*uv.y*(1.-Safak.x);return (c*am+c*g)*Nit.x;',c=k,wp=wp,cam=cam,uv=uv,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR')
     m.cik(m.h('float a=sin(t*1.7+p.x*.004+p.y*.003)*.6+sin(t*4.1+p.y*.02)*.25;return float3(a*3.2,a*1.6,0.)*uv.y*uv.y;',t=saat,p=wp,uv=uv),'MP_WORLD_POSITION_OFFSET');m.bit()
+@adim('Saha')
+def _():
+    # tünel ağzındaki çimenlik (yalnız bu sahnede): kıyısı titrek örtüyle zemine karışır; saha zemininin camsı parlaması kapanır
+    m=Mat('M_TN_Cayir','Materials',blend_mode=unreal.BlendMode.BLEND_MASKED);lp=m.n('LocalPosition');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
+    k=m.h(GUR+'float a=q.b(lp*.0031),b=q.b(lp*.019),d=q.n(lp*.31),e=q.n(lp*.09);float3 c=lerp(float3(.040,.078,.014),float3(.115,.155,.035),smoothstep(.32,.70,a*.55+b*.45));c=lerp(c,float3(.17,.15,.075),smoothstep(.60,.74,b)*.55);return c*(.50+.75*d)*(.8+.4*e);',lp=lp)
+    m.cik(m.h(HAVA.replace('nw.z','1.')+'return c*T;',c=k,wp=wp,cam=cam),'MP_BASE_COLOR');m.cik(m.n('Constant',r=1.),'MP_ROUGHNESS');m.cik(m.n('Constant',r=0.),'MP_SPECULAR')
+    m.cik(m.h(HAVA.replace('nw.z','1.')+'am=lerp(am,float3(.030,.040,.070),Safak.x);return (c*am*T+pus*(1.-T)*.92)*Nit.x;',c=k,wp=wp,cam=cam,mp=('Nit','Safak')),'MP_EMISSIVE_COLOR')
+    m.cik(m.h(GUR+'float r=length(lp.xy-float2(1500.,0.))*.01+14.*(q.b(lp*.0012)-.5);return step(frac(52.98*frac(dot(Parameters.SvPosition.xy,float2(.0671,.00584)))),1.-smoothstep(38.,66.,r));',M1,lp=lp),'MP_OPACITY_MASK');m.bit()
+    z=eal.load_asset(G+'Materials/M_ED_Zemin');mel.connect_material_property(mel.create_material_expression(z,unreal.MaterialExpressionConstant,-300,900),'',unreal.MaterialProperty.MP_SPECULAR);mel.recompile_material(z);eal.save_loaded_asset(z)
 @adim('Model')
 def _():
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['mesh']=[];R['yuva']=[]
