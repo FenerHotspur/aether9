@@ -1,0 +1,38 @@
+; CASCADE-09 (25.12.2026). Sesler İngilizce kalır.
+Meridian, Houston. The storm has thickened the upper air, and a cloud of debris is not where we thought. It crosses your orbit in thirty seven minutes. We say one in nine hundred. Your own radar will know better before we do. Decide early.|Meridian, Houston. Stormen har gjort den øvre luft tættere, og en sky af vragdele er ikke dér, hvor vi troede. Den krydser jeres bane om syvogtredive minutter. Vi siger én ud af ni hundrede. Jeres egen radar ved bedre besked før os. Beslut jer tidligt.|Meridian, burası Houston. Fırtına üst havayı kalınlaştırdı; bir enkaz bulutu sandığımız yerde değil. Otuz yedi dakika sonra yörüngenizi kesiyor. Biz dokuz yüzde bir diyoruz. Kendi radarınız bizden önce doğrusunu bilir. Erken karar verin.
+Your star cameras are blind and the attitude computer has restarted. Do not trust its zero until you have seen the horizon yourself.|Jeres stjernekameraer er blinde, og stillingscomputeren er genstartet. Stol ikke på dens nulpunkt, før I selv har set horisonten.|Yıldız kameralarınız kör, yönelim bilgisayarı yeniden başladı. Ufku kendi gözünüzle görmeden sıfırına güvenmeyin.
+Five minutes. Whatever you have done, it is done.|Fem minutter. Hvad I end har gjort, er det gjort.|Beş dakika. Ne yaptıysanız yaptınız.
+That was the last of it. Meridian, you are whole. It comes round again in ninety three minutes, thinner and wider.|Det var det sidste. Meridian, I er hele. Den kommer igen om treoghalvfems minutter, tyndere og bredere.|Sonuncusu buydu. Meridian, sağlamsınız. Doksan üç dakika sonra yine gelecek, daha seyrek ve daha geniş.
+You are losing propellant. Close the tank valves at the panel. Go.|I mister drivmiddel. Luk tankventilerne ved panelet. Nu.|Yakıt kaybediyorsunuz. Panodan depo vanalarını kapatın. Haydi.
+Meridian, your orbit moved the wrong way. Look at the horizon and try again.|Meridian, jeres bane flyttede sig den forkerte vej. Se på horisonten, og prøv igen.|Meridian, yörüngeniz yanlış yöne kaydı. Ufka bakın ve yeniden deneyin.
+Second pass is behind you. Get some sleep, Meridian.|Anden passage er overstået. Få noget søvn, Meridian.|İkinci geçiş geride kaldı. Biraz uyuyun, Meridian.
+E: Close the tank valves|E: Luk tankventilerne|E: Depo vanalarını kapat
+E: Debris watch   # MIN|E: Vragvagt   # MIN|E: Enkaz nöbeti   # DK
+Debris watch|Vragvagt|Enkaz nöbeti
+DEBRIS CROSSES IN # MIN      BATTERIES # %|VRAGDELE KRYDSER OM # MIN      BATTERIER # %|ENKAZ # DK SONRA GEÇİYOR      AKÜ % #
+DEBRIS IS CROSSING NOW|VRAGDELENE KRYDSER NU|ENKAZ ŞİMDİ GEÇİYOR
+CHANCE OF A HIT|RISIKO FOR TRÆF|İSABET OLASILIĞI
+Houston's forecast|Houstons forudsigelse|Houston'ın tahmini
+Our own radar|Vores egen radar|Kendi radarımız
+Searching|Søger|Arıyor
+Point it at the cloud|Ret den mod skyen|Buluta çevir
+# in #|# ud af #|#/#
+under # in #|under # ud af #|#/# altında
+MOVE THE STATION FORWARD|FLYT STATIONEN FREMAD|İSTASYONU İLERİ İT
+Burn # m/s|Brænd # m/s|# m/s it
+# kg, # km clear|# kg, # km fri|# kg, # km uzak
+MAKE THE STATION SMALL|GØR STATIONEN LILLE|İSTASYONU KÜÇÜLT
+Turn the wings edge-on|Drej vingerne på kant|Kanatları yan çevir
+Turn the wings back to the Sun|Drej vingerne mod Solen igen|Kanatları yine Güneş'e çevir
+# min left|# min tilbage|# dk kaldı
+lasts # min|varer # min|# dk dayanır
+Attitude|Stilling|Yönelim
+Zero confirmed by the horizon.|Nulpunkt bekræftet af horisonten.|Sıfır, ufukla doğrulandı.
+The computer has restarted. Its zero is not proven. Look at the horizon through the lower window, then burn.|Computeren er genstartet. Dens nulpunkt er ikke bevist. Se på horisonten gennem det nedre vindue, og brænd så.|Bilgisayar yeniden başladı. Sıfırı kanıtlı değil. Alt pencereden ufka bak, sonra it.
+The last burn went sideways.|Den sidste brænding gik til siden.|Son itki yana gitti.
+Remember|Husk|Unutma
+A small push early moves us further than a large push late.|Et lille skub tidligt flytter os længere end et stort skub sent.|Erken küçük bir itki, geç büyük bir itkiden daha uzağa taşır.
+Tank struck. # kg lost, valves closed by hand|Tank ramt. # kg tabt, ventiler lukket i hånden|Depo vuruldu. # kg kayıp, vanalar elle kapatıldı
+Tank struck and left open. It emptied into space|Tank ramt og efterladt åben. Den tømtes ud i rummet|Depo vuruldu ve açık bırakıldı. Uzaya boşaldı
+Debris cloud passed # km away. Station whole|Vragskyen passerede # km væk. Stationen er hel|Enkaz bulutu # km uzaktan geçti. İstasyon sağlam
+Debris cloud passed. One tank struck|Vragskyen passerede. Én tank ramt|Enkaz bulutu geçti. Bir depo vuruldu

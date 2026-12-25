@@ -12,6 +12,7 @@
 #include "Autonomy/A9Auto.h"
 #include "Mars/A9MarsLandingSim.h"
 #include "Defense/A9Cascade.h"
+#include "Defense/A9CascadeWatch.h"
 #include "Defense/A9Defense.h"
 #include "Defense/A9Helios.h"
 #include "Defense/A9Shadowline.h"
@@ -754,6 +755,7 @@ namespace
 						X.Check(TEXT("spor odasi: direnc, bant, bisiklet, nabiz"), bGymOk, GymText);
 						{ FString DarkText; const bool bDark = A9Shadow::SelfTest(DarkText); X.Check(TEXT("SHADOWLINE-14: isi, egim, durus ve role"), bDark, DarkText); }
 						{ FString CasText; const bool bCas = A9Cascade::SelfTest(CasText); X.Check(TEXT("CASCADE-09: kacis, carpma ve surtunme"), bCas, CasText); }
+						{ FString WatchText; const bool bWatch = A9Cascade::WatchTest(WatchText); X.Check(TEXT("CASCADE-09: kararlar ve sonuc"), bWatch, WatchText); }
 						{ FString SunText; const bool bSun = A9Helios::SelfTest(SunText); X.Check(TEXT("HELIOS-9: isinim, kalkan acisi ve tekerlekler"), bSun, SunText); }
 						{ FString DefText; const bool bDef = A9Defense::SelfTest(DefText); X.Check(TEXT("gezegen savunmasi: DART ve Celyabinsk ile olculur"), bDef, DefText); }
 						FString ShipText; const bool bShipOk = A9ShipTalk::SelfTest(ShipText);

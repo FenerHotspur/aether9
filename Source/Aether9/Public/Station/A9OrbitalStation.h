@@ -53,7 +53,7 @@ public:
 	float GetPumped() const { return VisitKg; }
 
 private:
-	enum class EPanel : uint8 { Closed, Fuel, Status };
+	enum class EPanel : uint8 { Closed, Fuel, Status, Watch };
 	UStaticMeshComponent* Part(const TCHAR* Mesh, USceneComponent* Parent = nullptr, const FTransform& T = FTransform::Identity);
 	static bool InVolume(const FVector& P);
 	static FTransform SlotAt(int32 Slot);
@@ -85,6 +85,9 @@ private:
 
 	UPROPERTY() TObjectPtr<USceneComponent> Root;
 	UPROPERTY() TObjectPtr<UCameraComponent> Eye;
+	/** CASCADE-09: enkaz nöbeti. */
+	UPROPERTY() TObjectPtr<class UA9CascadeWatch> Watch;
+	float Stayed = 0.f, WingEdge = 0.f, GazeFor = 0.f;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Wing;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Inside;
 	TArray<float> LampCd;

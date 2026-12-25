@@ -28,6 +28,8 @@ struct AETHER9_API FA9StationRecord
 	UPROPERTY() TArray<uint8> Arrived;
 	/** Ay üssüne giden kasa (gemiye yüklenen); ayrılınca üssün kaydına geçer. */
 	UPROPERTY() int32 ShipLoad = 0;
+	/** CASCADE-09: 0 olmadı, 1 istasyon sağlam, 2 depo vuruldu. */
+	UPROPERTY() uint8 Cascade = 0;
 	UPROPERTY() TArray<FString> Log;
 };
 

@@ -10,6 +10,7 @@
 #include "Components/AudioComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Defense/A9CascadeWatch.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "HAL/IConsoleManager.h"
@@ -106,6 +107,7 @@ AA9OrbitalStation::AA9OrbitalStation()
 	Eye = CreateDefaultSubobject<UCameraComponent>(TEXT("Goz"));
 	Eye->SetupAttachment(Root);
 	Eye->SetFieldOfView(82.f);
+	Watch = CreateDefaultSubobject<UA9CascadeWatch>(TEXT("Nobet"));
 }
 
 UStaticMeshComponent* AA9OrbitalStation::Part(const TCHAR* Name, USceneComponent* Parent, const FTransform& T)
@@ -295,6 +297,7 @@ void AA9OrbitalStation::Enter(float* InShipKg, float InShipMax, const FVector& I
 	if (APawn* P = PC->GetPawn()) { P->DisableInput(PC); }
 	Refresh();
 	PilotStep = 0; PilotT = 0.f; Path.Reset();
+	Stayed = 0.f;
 	Say(TEXT("IS_Welcome"));
 	UE_LOG(LogA9Meridian, Display, TEXT("[A9] Istasyona girildi: gemi %.0f / %.0f kg, depo %.0f kg, teslimat %d, düzey %d"), ShipStart, ShipMax, Rec().TankKg, Rec().Deliveries, Rec().Level);
 }
@@ -303,6 +306,7 @@ void AA9OrbitalStation::Leave()
 {
 	if (!bInside) { return; }
 	if (bGaze) { Gaze(false); }
+	Watch->Abandon();
 	bInside = false;
 	bPumping = false;
 	Panel = EPanel::Closed;
@@ -432,6 +436,8 @@ FString AA9OrbitalStation::Prompt() const
 	if (Panel != EPanel::Closed) { return FString(); }
 	const FA9StationRecord& R = Rec();
 	if (bGaze) { return TEXT("Q / R: Next window"); }
+	if (Watch->IsLeaking() && FVector::Dist(At, FuelAt) < 170.0 && At.Y < -520.0) { return TEXT("E: Close the tank valves"); }
+	if (Watch->IsOn() && !Hands && FVector::Dist(At, StatusAt) < 95.0) { return FString::Printf(TEXT("E: Debris watch   %.0f MIN"), FMath::Max(0.0, FMath::CeilToDouble(Watch->Minutes()))); }
 	if (At.Z < -240.0 && !Hands) { return TEXT("E: Lean to the window"); }
 	if (At.X > 560.0) { return TEXT("E: Return to your ship"); }
 	if (At.X > 205.0 && At.X < 330.0 && !bOpenIn) { return TEXT("E: Open the inner hatch"); }
@@ -453,6 +459,8 @@ void AA9OrbitalStation::Use()
 {
 	FA9StationRecord& R = Rec();
 	if (bGaze) { Gaze(false); return; }
+	if (Watch->IsLeaking() && FVector::Dist(At, FuelAt) < 170.0 && At.Y < -520.0) { Watch->CloseValves(); Save(); return; }
+	if (Watch->IsOn() && !Hands && FVector::Dist(At, StatusAt) < 95.0) { Panel = EPanel::Watch; Pick = 2; return; }
 	if (At.Z < -240.0 && !Hands) { Gaze(true); return; }
 	if (At.X > 560.0) { if (Hands) { Tell(TEXT("Put the crate down first")); return; } if (bPumping) { Tell(TEXT("Stop the propellant transfer first")); return; } bWantsShip = true; return; }
 	if (At.X > 205.0 && At.X < 330.0 && !bOpenIn) { bOpenIn = true; Sound(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kenetlenme"), 0.35f, 1.2f); return; }
@@ -521,6 +529,12 @@ void AA9OrbitalStation::FillPanel()
 		Board->Side.Add(TEXT("#Why refuel"));
 		Board->Side.Add(TEXT("The third stage can restart only once, and that burn is for the Moon. The ship's own engine climbed to the station. Without a full tank it cannot enter lunar orbit and come home."));
 	}
+	else if (Panel == EPanel::Watch)
+	{
+		if (!Watch->IsOn()) { Panel = EPanel::Closed; Board->bOpen = false; Board->Redraw(); return; }
+		Board->Title = TEXT("Debris watch");
+		Watch->Fill(Board->Rows, Board->Side, Board->Sub);
+	}
 	else
 	{
 		Board->Title = TEXT("Meridian Station");
@@ -555,6 +569,15 @@ void AA9OrbitalStation::PanelInput()
 	if (Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { Panel = EPanel::Closed; return; }
 	const int32 D = Hit({ EKeys::Down, EKeys::S, EKeys::Gamepad_DPad_Down, EKeys::Gamepad_LeftStick_Down }) ? 1 : (Hit({ EKeys::Up, EKeys::W, EKeys::Gamepad_DPad_Up, EKeys::Gamepad_LeftStick_Up }) ? -1 : 0);
 	if (D && Board && Board->Rows.Num()) { for (int32 i = 0; i < Board->Rows.Num(); ++i) { Pick = (Pick + D + Board->Rows.Num()) % Board->Rows.Num(); if (!Board->Rows[Pick].bHead) { break; } } }
+	if (Panel == EPanel::Watch)
+	{
+		if (Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom }) && Board && Board->Rows.IsValidIndex(Pick) && Board->Rows[Pick].bEnabled)
+		{
+			if (bPumping && Pick >= 4 && Pick <= 6) { Tell(TEXT("Stop the propellant transfer first")); }
+			else if (Watch->Choose(Pick, bPumping)) { Save(); }
+		}
+		return;
+	}
 	if (!Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom }) || Panel != EPanel::Fuel || !Board || !Board->Rows.IsValidIndex(Pick) || !Board->Rows[Pick].bEnabled || !ShipKg) { return; }
 	Sound(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Bip"), 0.3f);
 	if (Pick >= 1 && Pick <= 3) { GoalKg = Pick == 1 ? ShipMax : *ShipKg + (Pick == 2 ? 1000.f : 3000.f); bPumping = true; Say(TEXT("IS_Pump")); }
@@ -633,10 +656,11 @@ void AA9OrbitalStation::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	const float Dt = FMath::Min(DeltaSeconds, 0.1f);
 	Clock += Dt;
-	for (int32 i = 0; i < Lights.Num(); ++i) { Lights[i]->SetIntensity(LampCd[i] * CVarStationLight.GetValueOnGameThread()); }
+	for (int32 i = 0; i < Lights.Num(); ++i) { Lights[i]->SetIntensity(LampCd[i] * CVarStationLight.GetValueOnGameThread() * Watch->Light()); }
 	// Kanatlar güneşi izler: mil Y ekseni, yüzey +Z.
 	const FVector S = GetActorTransform().InverseTransformVectorNoScale(Sun);
-	const double Tilt = FMath::RadiansToDegrees(FMath::Atan2(S.X, S.Z));
+	WingEdge = FMath::FInterpConstantTo(WingEdge, Watch->IsEdge() ? 90.f : 0.f, Dt, 6.f);           // enkaz geçerken yan döner
+	const double Tilt = FMath::RadiansToDegrees(FMath::Atan2(S.X, S.Z)) + WingEdge;
 	for (int32 i = 0; i < Wing.Num(); ++i) { Wing[i]->SetRelativeRotation(FRotator(0, i & 1 ? 0.0 : 180.0, 0).Quaternion() * FRotator(i & 1 ? -Tilt : Tilt, 0, 0).Quaternion()); }
 	OpenIn = FMath::FInterpConstantTo(OpenIn, bOpenIn ? 1.f : 0.f, Dt, 0.45f);
 	OpenOut = FMath::FInterpConstantTo(OpenOut, bOpenOut ? 1.f : 0.f, Dt, 0.40f);
@@ -651,6 +675,9 @@ void AA9OrbitalStation::Tick(float DeltaSeconds)
 	if (CVarStationPilot.GetValueOnGameThread() && !bFree) { Pilot(Dt, Wish, bUse); }
 	if (bUse) { Use(); }
 	if (!bInside) { return; }
+	// CASCADE-09: istasyonu tanıyan oyuncuya, kariyerde bir kez, eli boşken.
+	Stayed += Dt;
+	if (Stayed > 100.f && !Watch->IsOn() && R.Cascade == 0 && R.Visits >= 3 && !Hands && !bGaze && Panel == EPanel::Closed && !CVarStationPilot.GetValueOnGameThread()) { Watch->Begin(); }
 	Move(Dt, Wish);
 
 	if (bPumping && ShipKg)
@@ -734,6 +761,7 @@ void AA9OrbitalStation::Gaze(bool bOn)
 	}
 	if (Pane.Num() == 0) { return; }
 	bGaze = bOn;
+	GazeFor = 0.f;
 	for (UStaticMeshComponent* C : Pane) { C->SetVisibility(bOn); }
 	Lean = LeanTo = FVector::ZeroVector;
 	Glance = FVector2D::ZeroVector;
@@ -765,6 +793,8 @@ void AA9OrbitalStation::NextPane(int32 By)
 void AA9OrbitalStation::TickGaze(float Dt)
 {
 	Lean = FMath::VInterpTo(Lean, LeanTo, Dt, 2.2f);
+	GazeFor += Dt;
+	if (GazeFor > 5.f) { Watch->Sighted(); }                                // ufuk kendi gözüyle görüldü
 	const FVector Breath(FMath::PerlinNoise1D(Clock * 0.23f) * 0.5, FMath::PerlinNoise1D(Clock * 0.19f + 20.f) * 0.8, FMath::PerlinNoise1D(Clock * 0.27f + 40.f) * 0.7);
 	const FQuat Q = PaneTurn(PaneAt);
 	Eye->SetRelativeLocationAndRotation(FVector(0, 0, -1500.0) + Q.RotateVector(Lean + Breath), Q * FRotator(Glance.Y, Glance.X, 0.0).Quaternion());

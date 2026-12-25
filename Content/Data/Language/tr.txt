@@ -2047,6 +2047,43 @@ Enter: back to the file	Enter: dosyaya dön
 Question # of #	Soru # / #
 # right	# doğru
 A: next	A: sonraki
+Meridian, Houston. The storm has thickened the upper air, and a cloud of debris is not where we thought. It crosses your orbit in thirty seven minutes. We say one in nine hundred. Your own radar will know better before we do. Decide early.	Meridian, burası Houston. Fırtına üst havayı kalınlaştırdı; bir enkaz bulutu sandığımız yerde değil. Otuz yedi dakika sonra yörüngenizi kesiyor. Biz dokuz yüzde bir diyoruz. Kendi radarınız bizden önce doğrusunu bilir. Erken karar verin.
+Your star cameras are blind and the attitude computer has restarted. Do not trust its zero until you have seen the horizon yourself.	Yıldız kameralarınız kör, yönelim bilgisayarı yeniden başladı. Ufku kendi gözünüzle görmeden sıfırına güvenmeyin.
+Five minutes. Whatever you have done, it is done.	Beş dakika. Ne yaptıysanız yaptınız.
+That was the last of it. Meridian, you are whole. It comes round again in ninety three minutes, thinner and wider.	Sonuncusu buydu. Meridian, sağlamsınız. Doksan üç dakika sonra yine gelecek, daha seyrek ve daha geniş.
+You are losing propellant. Close the tank valves at the panel. Go.	Yakıt kaybediyorsunuz. Panodan depo vanalarını kapatın. Haydi.
+Meridian, your orbit moved the wrong way. Look at the horizon and try again.	Meridian, yörüngeniz yanlış yöne kaydı. Ufka bakın ve yeniden deneyin.
+Second pass is behind you. Get some sleep, Meridian.	İkinci geçiş geride kaldı. Biraz uyuyun, Meridian.
+E: Close the tank valves	E: Depo vanalarını kapat
+E: Debris watch   # MIN	E: Enkaz nöbeti   # DK
+Debris watch	Enkaz nöbeti
+DEBRIS CROSSES IN # MIN      BATTERIES # %	ENKAZ # DK SONRA GEÇİYOR      AKÜ % #
+DEBRIS IS CROSSING NOW	ENKAZ ŞİMDİ GEÇİYOR
+CHANCE OF A HIT	İSABET OLASILIĞI
+Houston's forecast	Houston'ın tahmini
+Our own radar	Kendi radarımız
+Searching	Arıyor
+Point it at the cloud	Buluta çevir
+# in #	#/#
+under # in #	#/# altında
+MOVE THE STATION FORWARD	İSTASYONU İLERİ İT
+Burn # m/s	# m/s it
+# kg, # km clear	# kg, # km uzak
+MAKE THE STATION SMALL	İSTASYONU KÜÇÜLT
+Turn the wings edge-on	Kanatları yan çevir
+Turn the wings back to the Sun	Kanatları yine Güneş'e çevir
+# min left	# dk kaldı
+lasts # min	# dk dayanır
+Attitude	Yönelim
+Zero confirmed by the horizon.	Sıfır, ufukla doğrulandı.
+The computer has restarted. Its zero is not proven. Look at the horizon through the lower window, then burn.	Bilgisayar yeniden başladı. Sıfırı kanıtlı değil. Alt pencereden ufka bak, sonra it.
+The last burn went sideways.	Son itki yana gitti.
+Remember	Unutma
+A small push early moves us further than a large push late.	Erken küçük bir itki, geç büyük bir itkiden daha uzağa taşır.
+Tank struck. # kg lost, valves closed by hand	Depo vuruldu. # kg kayıp, vanalar elle kapatıldı
+Tank struck and left open. It emptied into space	Depo vuruldu ve açık bırakıldı. Uzaya boşaldı
+Debris cloud passed # km away. Station whole	Enkaz bulutu # km uzaktan geçti. İstasyon sağlam
+Debris cloud passed. One tank struck	Enkaz bulutu geçti. Bir depo vuruldu
 CODEX	Bilgi arşivi
 Space, Your Ship, and What the Program Has Learned	Uzay, gemin ve programın öğrendikleri
 What the program knows about space, its ship and its people. It grows with your flights.	Programın uzay, gemisi ve insanları hakkında bildikleri. Uçuşlarınla büyür.

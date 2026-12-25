@@ -2047,6 +2047,43 @@ Enter: back to the file	Enter: tilbage til mappen
 Question # of #	Spørgsmål # af #
 # right	# rigtige
 A: next	A: næste
+Meridian, Houston. The storm has thickened the upper air, and a cloud of debris is not where we thought. It crosses your orbit in thirty seven minutes. We say one in nine hundred. Your own radar will know better before we do. Decide early.	Meridian, Houston. Stormen har gjort den øvre luft tættere, og en sky af vragdele er ikke dér, hvor vi troede. Den krydser jeres bane om syvogtredive minutter. Vi siger én ud af ni hundrede. Jeres egen radar ved bedre besked før os. Beslut jer tidligt.
+Your star cameras are blind and the attitude computer has restarted. Do not trust its zero until you have seen the horizon yourself.	Jeres stjernekameraer er blinde, og stillingscomputeren er genstartet. Stol ikke på dens nulpunkt, før I selv har set horisonten.
+Five minutes. Whatever you have done, it is done.	Fem minutter. Hvad I end har gjort, er det gjort.
+That was the last of it. Meridian, you are whole. It comes round again in ninety three minutes, thinner and wider.	Det var det sidste. Meridian, I er hele. Den kommer igen om treoghalvfems minutter, tyndere og bredere.
+You are losing propellant. Close the tank valves at the panel. Go.	I mister drivmiddel. Luk tankventilerne ved panelet. Nu.
+Meridian, your orbit moved the wrong way. Look at the horizon and try again.	Meridian, jeres bane flyttede sig den forkerte vej. Se på horisonten, og prøv igen.
+Second pass is behind you. Get some sleep, Meridian.	Anden passage er overstået. Få noget søvn, Meridian.
+E: Close the tank valves	E: Luk tankventilerne
+E: Debris watch   # MIN	E: Vragvagt   # MIN
+Debris watch	Vragvagt
+DEBRIS CROSSES IN # MIN      BATTERIES # %	VRAGDELE KRYDSER OM # MIN      BATTERIER # %
+DEBRIS IS CROSSING NOW	VRAGDELENE KRYDSER NU
+CHANCE OF A HIT	RISIKO FOR TRÆF
+Houston's forecast	Houstons forudsigelse
+Our own radar	Vores egen radar
+Searching	Søger
+Point it at the cloud	Ret den mod skyen
+# in #	# ud af #
+under # in #	under # ud af #
+MOVE THE STATION FORWARD	FLYT STATIONEN FREMAD
+Burn # m/s	Brænd # m/s
+# kg, # km clear	# kg, # km fri
+MAKE THE STATION SMALL	GØR STATIONEN LILLE
+Turn the wings edge-on	Drej vingerne på kant
+Turn the wings back to the Sun	Drej vingerne mod Solen igen
+# min left	# min tilbage
+lasts # min	varer # min
+Attitude	Stilling
+Zero confirmed by the horizon.	Nulpunkt bekræftet af horisonten.
+The computer has restarted. Its zero is not proven. Look at the horizon through the lower window, then burn.	Computeren er genstartet. Dens nulpunkt er ikke bevist. Se på horisonten gennem det nedre vindue, og brænd så.
+The last burn went sideways.	Den sidste brænding gik til siden.
+Remember	Husk
+A small push early moves us further than a large push late.	Et lille skub tidligt flytter os længere end et stort skub sent.
+Tank struck. # kg lost, valves closed by hand	Tank ramt. # kg tabt, ventiler lukket i hånden
+Tank struck and left open. It emptied into space	Tank ramt og efterladt åben. Den tømtes ud i rummet
+Debris cloud passed # km away. Station whole	Vragskyen passerede # km væk. Stationen er hel
+Debris cloud passed. One tank struck	Vragskyen passerede. Én tank ramt
 CODEX	Codex
 Space, Your Ship, and What the Program Has Learned	Rummet, dit skib og det, programmet har lært
 What the program knows about space, its ship and its people. It grows with your flights.	Det, programmet ved om rummet, sit skib og sine folk. Det vokser med dine flyvninger.
