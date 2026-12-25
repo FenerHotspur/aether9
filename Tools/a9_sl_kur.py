@@ -48,7 +48,7 @@ float y=saturate((uv.y-.5)*2.);if(uv.y<.5)return 0.;float x=(uv.x-.5)*2.;float w
 return float3(1.,.97,.92)*Guc*e*smoothstep(0.,.04,y)*pow(1.-y,1.8)*(.35+.9*n);''',uv=m.n('TextureCoordinate'),t=m.n('Time'),Guc=m.sp('Guc',170.)),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Kaya goruntusu')
 def _():
-    for ad,k in(('M_RK_Kara','return float3(0.,0.,0.);'),('M_RK_Cizgi','return float3(1.,1.,1.)*520.;')):
+    for ad,k in(('M_RK_Kara','return float3(0.,0.,0.);'),('M_RK_Cizgi','return float3(1.,1.,1.)*3200.;')):
         m=Mat(ad,'Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,two_sided=True);m.cik(m.h(k),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Modeller')
 def _():

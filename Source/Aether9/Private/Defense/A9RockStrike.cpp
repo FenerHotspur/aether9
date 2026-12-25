@@ -6,6 +6,7 @@
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Components/SkyLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Defense/A9Rock.h"
 #include "Engine/StaticMesh.h"
@@ -16,6 +17,7 @@
 #include "Materials/MaterialInterface.h"
 #include "Sound/SoundBase.h"
 #include "UI/A9BaseBoardWidget.h"
+#include "UObject/UObjectIterator.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Strike, Log, All);
 
@@ -78,6 +80,7 @@ AA9RockStrike* AA9RockStrike::Open(UWorld* World, const FA9RockRecord& R)
 	G->Start = FVector(R.Next % 2 ? 260.0 : -210.0, 0.0, R.Next % 2 ? -90.0 : 130.0);
 	G->Craft = R.Next + 1;
 
+	for (TObjectIterator<USkyLightComponent> It; It; ++It) { if (It->GetWorld() == World && It->IsVisible()) { It->SetVisibility(false); G->Skies.Add(*It); } }
 	G->Eye = World->SpawnActor<ACameraActor>();
 	UCameraComponent* C = G->Eye->GetCameraComponent();
 	C->bConstrainAspectRatio = false;
@@ -118,7 +121,7 @@ void AA9RockStrike::Picture(double Left)
 	for (int32 i = 0; i < 4; ++i)
 	{
 		const bool bFlat = i < 2;
-		const double S = i % 2 ? 1.0 : -1.0, Gap = Half * 0.10, Long = Half * 0.10, Thin = Half * 0.0022;
+		const double S = i % 2 ? 1.0 : -1.0, Gap = Half * 0.10, Long = Half * 0.10, Thin = Half * 0.0040;
 		Cross[i]->SetWorldLocation(O + FVector(bFlat ? S * (Gap + Long * 0.5) : 0.0, 1000.0, bFlat ? 0.0 : S * (Gap + Long * 0.5)));
 		Cross[i]->SetWorldScale3D(FVector(bFlat ? Long : Thin, Thin, bFlat ? Thin : Long) * 0.01);
 	}
@@ -140,6 +143,8 @@ void AA9RockStrike::EndPlay(const EEndPlayReason::Type Reason)
 {
 	if (Note) { Note->RemoveFromParent(); Note = nullptr; }
 	if (Eye) { Eye->Destroy(); Eye = nullptr; }
+	for (const TWeakObjectPtr<USkyLightComponent>& L : Skies) { if (L.IsValid()) { L->SetVisibility(true); } }
+	Skies.Reset();
 	Super::EndPlay(Reason);
 }
 

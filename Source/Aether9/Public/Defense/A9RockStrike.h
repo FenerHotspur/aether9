@@ -37,6 +37,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Note;
 	TWeakObjectPtr<AActor> Before;
+	TArray<TWeakObjectPtr<class USkyLightComponent>> Skies;       // haritanın gök ışığı: görüntü boyunca kapalı
 	FVector Aim = FVector::ZeroVector, Start = FVector::ZeroVector;       // m, kayanın yerelinde
 	double Size = 1.0;
 	float Clock = -1.5f;
