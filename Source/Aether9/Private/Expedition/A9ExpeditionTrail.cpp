@@ -9,6 +9,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Expedition/A9BikeSim.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/Paths.h"
 #include "Sound/SoundAttenuation.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Trail, Log, All);
@@ -83,6 +84,10 @@ namespace
 	const double TrailTar[][2] = { { 0.0, 0.12 }, { 3.2, 0.07 }, { 4.5, 0.02 }, { 7.5, 0.0 } };
 	const double TrailDirt[][2] = { { 0.0, 0.07 }, { 0.35, 0.07 }, { 0.65, -0.02 }, { 0.95, -0.02 }, { 1.35, 0.05 }, { 3.0, 0.06 }, { 7.5, 0.0 } };
 	FVector TrailUe(const FVector& P) { return FVector(P.X, -P.Y, P.Z) * 100.0; }
+#include "A9TrailTrees.inl"
+	FString TrailAsset(const FString& Path) { return Path + TEXT(".") + FPaths::GetCleanFilename(Path); }
+	/** K. parçanın sol (Side 1) ya da sağ yanındaki küme; LayTrail ile aynı seçim. */
+	int32 TrailKit(int32 K, bool bLeft) { const uint32 Seed = GetTypeHash(K * 7919 + 13); return static_cast<int32>(bLeft ? Seed % 6 : (Seed / 6 + 1 + Seed % 6) % 6); }
 	FTransform TrailPlace(double S, double W, double Up, double Turn = 0.0, double Size = 1.0)
 	{
 		FVector2D P; double H;
@@ -130,7 +135,7 @@ void AA9ExpeditionController::BuildTrail()
 	auto Many = [&](const TCHAR* Name, bool bShadow)
 	{
 		UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this);
-		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *Asset(FString(TrailWood) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *TrailAsset(FString(TrailWood) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
 		if (!M) { UE_LOG(LogA9Trail, Error, TEXT("[A9] EKSIK VARLIK: %s%s"), TrailWood, Name); }
 		C->SetMobility(EComponentMobility::Movable);
 		C->SetStaticMesh(M);
@@ -152,6 +157,8 @@ void AA9ExpeditionController::BuildTrail()
 	for (const TCHAR* N : { TEXT("GolKum"), TEXT("GolSu"), TEXT("GolKiyi") }) { One(N, TrailPlace(TrailShore, 0.0, 0.0)); }
 	const TCHAR* const Loops[] = { TEXT("Cam"), TEXT("Palm"), TEXT("Bocek"), TEXT("Gol") };
 	for (const TCHAR* N : Loops) { TrailLoop.Add(AddLoop(*(FString(TrailSnd) + N))); }
+	for (int32 i = 0; i < 5; ++i) { UStaticMeshComponent* C = AddMesh(FString::Printf(TEXT("%sSincap%d"), TrailWood, i), Tunnel, FTransform::Identity, false); C->SetVisibility(false); TrailSigns.Add(C); Squirrel[i] = C; }
+	SquirrelAt = 70.0; SquirrelDo = 0;
 	TrailTile = -1000;
 	TrailBird = 3.f;
 	UE_LOG(LogA9Trail, Display, TEXT("[A9] ORMAN kuruldu, %d kalem"), Trail.Num());
@@ -163,6 +170,7 @@ void AA9ExpeditionController::ClearTrail()
 	Trail.Reset();
 	for (UStaticMeshComponent* C : TrailSigns) { if (C) { C->DestroyComponent(); } }
 	TrailSigns.Reset();
+	for (TObjectPtr<UStaticMeshComponent>& C : Squirrel) { C = nullptr; }
 	for (UAudioComponent* L : TrailLoop) { if (L) { L->Stop(); L->DestroyComponent(); } }
 	TrailLoop.Reset();
 }
@@ -185,9 +193,8 @@ void AA9ExpeditionController::LayTrail(double S)
 		const FTransform L(FRotator(0.0, -Way, 0.0), TrailUe(FVector(P0.X, P0.Y, TrailRaise)));
 		const FTransform R(FRotator(0.0, -(Way + 180.0), 0.0), TrailUe(FVector(P1.X, P1.Y, TrailRaise)));
 		At[A + 1.0 < TrailPaved ? 0 : 1].Add(L);
-		const uint32 Seed = GetTypeHash(K * 7919 + 13);
-		At[2 + Seed % 6].Add(L);
-		At[2 + (Seed / 6 + 1 + Seed % 6) % 6].Add(R);
+		At[2 + TrailKit(K, true)].Add(L);
+		At[2 + TrailKit(K, false)].Add(R);
 		if (A < TrailPaved && (K & 1) == 0)
 		{
 			FVector2D Q0, Q1; double J;
@@ -260,6 +267,7 @@ void AA9ExpeditionController::TickTrail(float Dt)
 	const float V = bBike ? static_cast<float>(BikeNow.V) : 0.f;
 	const float Vol[] = { 0.34f * Gust * Pine, 0.22f * Gust * Gust * (0.4f + 0.6f * FMath::Clamp(0.5f + FMath::PerlinNoise1D(static_cast<float>(S) * 0.013f), 0.f, 1.f)), 0.15f * Pine * (1.f - 0.5f * FMath::Min(V / 6.f, 1.f)), 0.5f * Lake };
 	for (int32 i = 0; i < TrailLoop.Num() && i < 4; ++i) { if (TrailLoop[i]) { TrailLoop[i]->SetVolumeMultiplier(FMath::Max(Vol[i], 0.001f)); } }
+	TickSquirrel(Dt, S, FVector2D(Me.X, Me.Y));
 	// Kuşlar: ağaçların içinden, bir yönden. Hızlı geçerken susar, durunca geri başlar.
 	TrailBird -= Dt * (V > 5.5f ? 0.45f : 1.f);
 	if (TrailBird <= 0.f && S < TrailOpen + 40.0)
@@ -276,17 +284,85 @@ void AA9ExpeditionController::TickTrail(float Dt)
 			TrailFar->Attenuation.FalloffDistance = 6500.f;
 		}
 		const FString Name = FString::Printf(TEXT("%sKus_%d"), TrailSnd, FMath::RandRange(1, 5));
-		if (USoundBase* B = LoadObject<USoundBase>(nullptr, *Asset(Name), nullptr, LOAD_NoWarn | LOAD_Quiet))
+		if (USoundBase* B = LoadObject<USoundBase>(nullptr, *TrailAsset(Name), nullptr, LOAD_NoWarn | LOAD_Quiet))
 		{
 			UGameplayStatics::PlaySoundAtLocation(this, B, Tunnel->GetComponentTransform().TransformPosition(T.GetTranslation()), FMath::FRandRange(0.35f, 0.75f), FMath::FRandRange(0.94f, 1.06f), 0.f, TrailFar);
 		}
 	}
 }
 
+/** Sincap: yol kenarında palamut kemirir; yaklaşanı görünce dikilir, sonra en yakın çama koşar, tırmanır ve gövdenin arkasına geçer. Biri gidince ileride bir başkası vardır. */
+void AA9ExpeditionController::TickSquirrel(float Dt, double S, const FVector2D& Me)
+{
+	enum { Eat, Look, Run, Climb, Gone };
+	SquirrelFor += Dt;
+	auto Next = [&](int32 To) { SquirrelDo = To; SquirrelFor = 0.f; };
+	if (SquirrelDo == Eat && SquirrelFor <= Dt * 1.5f)
+	{
+		const int32 K = FMath::Max(FMath::FloorToInt32(SquirrelAt / TrailTileLen), 0);
+		const bool bLeft = (GetTypeHash(K * 31 + 7) & 1) != 0;
+		FVector2D P0, P1; double H0, H1;
+		TrailPoint(K * TrailTileLen, P0, H0); TrailPoint((K + 1) * TrailTileLen, P1, H1);
+		const FVector2D T = (P1 - P0).GetSafeNormal(), N(-T.Y, T.X);
+		const TArray<FVector2D>& Trees = TrailTrees[TrailKit(K, bLeft)];
+		if (!Trees.Num()) { SquirrelAt += TrailTileLen; SquirrelFor = 0.f; return; }
+		const FVector2D& Tree = Trees[K % Trees.Num()];
+		SquirrelTree = bLeft ? P0 + T * Tree.X + N * Tree.Y : P1 - T * Tree.X - N * Tree.Y;
+		double Ts, Tw;
+		TrailFind(SquirrelTree.X, SquirrelTree.Y, Ts, Tw);
+		FVector2D C; double H;
+		TrailPoint(Ts - 2.5, C, H);
+		SquirrelNow = FVector(C.X - (Tw > 0 ? 5.6 : -5.6) * FMath::Sin(H), C.Y + (Tw > 0 ? 5.6 : -5.6) * FMath::Cos(H), 0.0);
+		TrailFind(Me.X, Me.Y, Ts, Tw);                                    // arama yeri yolcuya döner
+	}
+	const double Far = FVector2D::Distance(Me, FVector2D(SquirrelNow.X, SquirrelNow.Y));
+	int32 Pose = -1;
+	FVector2D Way = FVector2D(Me.X - SquirrelNow.X, Me.Y - SquirrelNow.Y).GetSafeNormal();
+	double Up = 0.0;
+	switch (SquirrelDo)
+	{
+	case Eat: Pose = 4; if (Far < 13.0) { Next(Look); } break;
+	case Look: Pose = 1; if (Far < 7.5 || (SquirrelFor > 2.2f && Far < 11.0)) { Next(Run); } else if (Far > 17.0) { Next(Eat); SquirrelFor = 1.f; } break;
+	case Run:
+	{
+		const FVector2D To = SquirrelTree - FVector2D(SquirrelNow.X, SquirrelNow.Y);
+		Way = To.GetSafeNormal();
+		const double Go = FMath::Min(4.8 * Dt, To.Size());
+		SquirrelNow.X += Way.X * Go; SquirrelNow.Y += Way.Y * Go;
+		const float Hop = FMath::Frac(SquirrelFor * 3.1f);
+		Up = 0.11 * FMath::Sin(Hop * UE_PI); Pose = Hop < 0.7f ? 2 : 0;
+		if (To.Size() < 0.22) { SquirrelNow.Z = 0.25; Next(Climb); }
+		break;
+	}
+	case Climb:
+		Pose = 3;
+		if (FMath::Frac(SquirrelFor * 1.7f) < 0.62f) { SquirrelNow.Z += 2.3 * Dt; }                 // kesik kesik tırmanır
+		if (SquirrelNow.Z > 3.4) { Next(Gone); }
+		break;
+	default:
+		if (SquirrelFor > 14.f || S > SquirrelAt + 60.0) { SquirrelAt = FMath::Max(S, SquirrelAt) + 90.0 + 150.0 * FMath::FRand(); if (SquirrelAt < TrailOpen - 60.0) { Next(Eat); } else { SquirrelAt = 1.0e9; } }
+		break;
+	}
+	if (SquirrelDo == Eat && S > SquirrelAt + 70.0) { Next(Gone); }
+	const FVector2D Eye2 = (Me - FVector2D(SquirrelNow.X, SquirrelNow.Y)).GetSafeNormal();
+	const double Face = FMath::RadiansToDegrees(FMath::Atan2(Eye2.Y, Eye2.X));
+	const double Right = SquirrelDo == Run ? (Way.X * -Eye2.Y + Way.Y * Eye2.X) : 1.0;             // kartın sağı, bakana göre
+	const FVector2D Out2 = SquirrelDo == Climb ? Eye2 * 0.17 : FVector2D::ZeroVector;
+	const double Ground = Far < 90.0 ? A9Base::TrailUp(SquirrelNow.X, SquirrelNow.Y) : 0.0;
+	for (int32 i = 0; i < 5; ++i)
+	{
+		if (!Squirrel[i]) { continue; }
+		const bool bOn = i == Pose && SquirrelAt < 1.0e8 && Far < 90.0;
+		Squirrel[i]->SetVisibility(bOn);
+		if (bOn) { Squirrel[i]->SetRelativeTransform(FTransform(FRotator(0.0, -Face, 0.0), TrailUe(FVector(SquirrelNow.X + Out2.X, SquirrelNow.Y + Out2.Y, Ground + SquirrelNow.Z + Up)), FVector(1.0, Right >= 0.0 ? 1.0 : -1.0, 1.0))); }
+	}
+	TrailFind(Me.X, Me.Y, S, Way.X);
+}
+
 FString AA9ExpeditionController::TrailText() const
 {
 	const FVector Me = bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : InTunnelFrame(WalkAt);
-	return FString::Printf(TEXT("ORMAN yol %.1f m, kalem %d, hiz %.2f"), A9Base::TrailAlong(Me.X, Me.Y), Trail.Num(), bBike ? BikeNow.V : 0.0);
+	return FString::Printf(TEXT("ORMAN yol %.1f m, kalem %d, hiz %.2f, sincap %.0f m durum %d"), A9Base::TrailAlong(Me.X, Me.Y), Trail.Num(), bBike ? BikeNow.V : 0.0, SquirrelAt, SquirrelDo);
 }
 
 /** Sınama: yolun S. metresine koyar (yönü yol boyunca). */

@@ -353,6 +353,13 @@ private:
 	void TickTrail(float Dt);
 	void PutOnTrail(double S, double W);
 	FString TrailText() const;
+	void TickSquirrel(float Dt, double S, const FVector2D& Me);
+	double SquirrelAt = 70.0;                 // yolun kaçıncı metresinde
+	int32 SquirrelDo = 0;
+	float SquirrelFor = 0.f;
+	FVector2D SquirrelTree = FVector2D::ZeroVector;
+	FVector SquirrelNow = FVector::ZeroVector;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Squirrel[5];
 	bool bTrailOut = false;
 	float TrailMove = 0.f, TrailBird = 3.f;
 	int32 TrailTile = -1000;
