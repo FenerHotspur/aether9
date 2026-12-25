@@ -456,7 +456,7 @@ void AA9ExpeditionController::BuildSite()
 		Place(TEXT("OptikTaban"), 50.0, 11.0, 0.0, 20.0);
 		TrackNeck[1] = Place(TEXT("OptikBoyun"), 50.0, 11.0, 4.12, 0.0);
 		TrackHead[1] = AddMesh(FString(EdMesh) + TEXT("SM_DV_OptikBas"), TrackNeck[1], FTransform(FVector(0.0, 0.0, 115.0)), false);
-		Place(TEXT("Paletli"), 165.0, 72.0, 0.0, 23.6);
+		Place(TEXT("Paletli"), 186.0, 33.0, 0.0, 12.8);
 		Place(TEXT("Vagon"), 33.2, 12.45, 0.0, 90.0);   // otopark: burnu yola dönük
 		Place(TEXT("Romork"), 64.0, 20.0, 0.0, 66.0);   // helyum ve azot tüpleri, oksijen küresinin yanında
 		UStaticMeshComponent* Pad = Place(TEXT("Pist"), 66.0, 60.0, 0.0, 43.0);   // helikopter pisti, uçuş kulesi, sundurma

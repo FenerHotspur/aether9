@@ -73,7 +73,7 @@ def tel(a,b,z0=.10,z1=H,levha=None):
     a,b=np.array(a),np.array(b);L=np.linalg.norm(b-a);p=[(*a,z0),(*b,z0),(*b,z1),(*a,z1)];s=1/.16;q(p,[(0,(z1-z0)*s),(L*s,(z1-z0)*s),(L*s,0),(0,0)],'TN_Tel')
     if levha is not None:
         o=(a+b)/2;t=(b-a)/L;n=np.array((t[1],-t[0]))*levha
-        for sg in(1,-1): e=n*.03*sg;l=[(*(o+e+t*u*.62*sg*levha),1.62+w*.29) for u,w in((-1,-1),(1,-1),(1,1),(-1,1))];q(l[::-1],[bol('lev',*v) for v in((0,0),(1,0),(1,1),(0,1))])
+        for sg in(1,-1): e=n*.03*sg;l=[(*(o+e+t*u*.62*sg*levha),1.62+w*.29) for u,w in((-1,-1),(1,-1),(1,1),(-1,1))];q(l,[bol('lev',*v) for v in((0,1),(1,1),(1,0),(0,0))])
 def direk(x,y,kol=True):
     bo((x,y,-.1),(x,y,H+.05),.038,k=8);ku((x,y,.03),(.34,.34,.12),'beton')
     if kol: [bo((x,y,H),(x+s*.30,y,H+.38),.018,k=5) for s in(-1,1)]
