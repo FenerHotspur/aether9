@@ -572,6 +572,20 @@ bool AA9ExpeditionController::AtTruck() const { return bWalk && LiftSide < -1 &&
 
 float AA9ExpeditionController::InTunnel() const { return bWalk && LiftSide < -1 ? static_cast<float>(ToTunnel(WalkAt).X < HallEnd ? 1.4 : FMath::Clamp(-ToTunnel(WalkAt).X / 12.0, 0.0, 1.0)) : 0.f; }
 
+A9Acoustics::ERoom AA9ExpeditionController::WalkRoom() const
+{
+	using A9Acoustics::ERoom;
+	if (!bWalk) { return ERoom::None; }
+	if (LiftSide > 0) { return ToArm(WalkAt).X > 9.7 ? ERoom::WhiteRoom : ERoom::None; }
+	if (LiftSide > -2) { return ERoom::None; }
+	const FVector L = ToTunnel(WalkAt);
+	if (A9Base::InSilo(L.X, L.Y)) { return ERoom::Silo; }
+	if (L.X < -52.4) { return ERoom::Briefing; }
+	if (L.X < -34.3) { return ERoom::Hall; }
+	if (L.X < -1.0) { return ERoom::Tunnel; }
+	return In(L, 105.5, 134.5, 13.5, 53.6) ? ERoom::Hangar : ERoom::None;
+}
+
 void AA9ExpeditionController::EnterTunnel()
 {
 	if (!Tunnel)

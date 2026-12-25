@@ -7,6 +7,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Environment/A9CabinSubsystem.h"
+#include "Expedition/A9ExpeditionController.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Itv/A9ItvOrbit.h"
@@ -45,7 +46,14 @@ const A9Acoustics::FRoom& A9Acoustics::Room(ERoom R)
 		{ TEXT("üretim katı"), 130.f, 175.f, 0.11f, 0.80f },
 		{ TEXT("ITV-01"), 140.f, 190.f, 0.26f, 0.62f },
 		{ TEXT("istasyon"), 90.f, 150.f, 0.24f, 0.65f },
-		{ TEXT("ARES kabini"), 11.f, 30.f, 0.34f, 0.60f } };
+		{ TEXT("ARES kabini"), 11.f, 30.f, 0.34f, 0.60f },
+		// Yeryüzü üssü: ölçüler yürünen alandan. Açık ağız ve kapı tam yutan yüzey sayılır (boyalı beton 0,03, açıklık 1).
+		{ TEXT("brifing odası"), 69.f, 106.f, 0.16f, 0.62f },
+		{ TEXT("koridor"), 106.f, 182.f, 0.07f, 0.70f },
+		{ TEXT("tünel"), 630.f, 620.f, 0.06f, 0.62f },
+		{ TEXT("Hangar B"), 15700.f, 4140.f, 0.09f, 0.48f },
+		{ TEXT("Silo-4"), 19400.f, 4160.f, 0.11f, 0.45f },
+		{ TEXT("beyaz oda"), 61.f, 106.f, 0.18f, 0.62f } };
 	return Table[FMath::Clamp(static_cast<int32>(R), 0, static_cast<int32>(ERoom::Count) - 1)];
 }
 
@@ -73,6 +81,13 @@ USoundAttenuation* A9Acoustics::Near(const UObject* Context)
 	return S ? S->GetNear() : nullptr;
 }
 
+USoundAttenuation* A9Acoustics::Around(const UObject* Context)
+{
+	const UWorld* W = Context ? Context->GetWorld() : nullptr;
+	UA9AcousticsSubsystem* S = W ? W->GetSubsystem<UA9AcousticsSubsystem>() : nullptr;
+	return S ? S->GetAround() : nullptr;
+}
+
 float A9Acoustics::Faint(float Dark) { return FMath::SmoothStep(0.35f, 1.f, Dark); }
 
 FString A9Acoustics::SelfTest()
@@ -81,6 +96,8 @@ FString A9Acoustics::SelfTest()
 	const float C = Decay(Room(ERoom::Cabin)), L = Decay(Room(ERoom::Lounge)), F = Decay(Room(ERoom::Works));
 	if (!(C > 0.08f && C < 0.2f)) { return FString::Printf(TEXT("kabin %.2f"), C); }
 	if (!(C < L && L < F && F < 1.6f)) { return FString::Printf(TEXT("sıra %.2f %.2f %.2f"), C, L, F); }
+	const float B = Decay(Room(ERoom::Briefing)), H = Decay(Room(ERoom::Hall)), T = Decay(Room(ERoom::Tunnel)), G = Decay(Room(ERoom::Hangar)), D = Decay(Room(ERoom::Silo)), P = Decay(Room(ERoom::WhiteRoom));
+	if (!(P < B && B < H && H < T && T < G && G < 8.f && D > T && D < 8.f)) { return FString::Printf(TEXT("yeryüzü %.2f %.2f %.2f %.2f %.2f %.2f"), P, B, H, T, G, D); }
 	if (Decay(Room(ERoom::None)) != 0.f || Wet(Room(ERoom::None)) != 0.f) { return TEXT("boşlukta yankı"); }
 	return FString();
 }
@@ -108,6 +125,18 @@ USoundAttenuation* UA9AcousticsSubsystem::GetNear()
 	return Shared;
 }
 
+USoundAttenuation* UA9AcousticsSubsystem::GetAround()
+{
+	if (!Own)
+	{
+		Own = NewObject<USoundAttenuation>(this);
+		Own->Attenuation.bAttenuate = false;
+		Own->Attenuation.bSpatialize = false;
+		A9Acoustics::Send(Own->Attenuation);
+	}
+	return Own;
+}
+
 A9Acoustics::ERoom UA9AcousticsSubsystem::Where() const
 {
 	using A9Acoustics::ERoom;
@@ -119,6 +148,7 @@ A9Acoustics::ERoom UA9AcousticsSubsystem::Where() const
 	for (TActorIterator<AA9MarsLander> It(W); It; ++It) { if (It->IsOpen()) { return It->View() == 1 || It->View() == 3 ? ERoom::Ares : ERoom::None; } }
 	if (const AA9BaseSite* Site = AA9BaseSite::Find(W); Site && Site->IsSeated()) { return ERoom::Lounge; }
 	if (const AA9OrbitalStation* S = AA9OrbitalStation::Find(W); S && S->IsInside()) { return ERoom::Station; }
+	for (TActorIterator<AA9ExpeditionController> It(W); It; ++It) { if (const ERoom R = It->WalkRoom(); R != ERoom::None) { return R; } }
 	const APlayerController* PC = W->GetFirstPlayerController();
 	const UA9CabinSubsystem* Cabin = W->GetSubsystem<UA9CabinSubsystem>();
 	if (PC && PC->PlayerCameraManager && Cabin && Cabin->IsBuilt() && FBox(FVector(-120, -130, 380), FVector(150, 130, 600)).IsInside(Cabin->GetFrame().InverseTransformPosition(PC->PlayerCameraManager->GetCameraLocation()))) { return ERoom::Cabin; }

@@ -14,7 +14,7 @@ struct FSoundAttenuationSettings;
 
 namespace A9Acoustics
 {
-	enum class ERoom : uint8 { None, Cabin, Lounge, Works, Itv, Station, Ares, Count };
+	enum class ERoom : uint8 { None, Cabin, Lounge, Works, Itv, Station, Ares, Briefing, Hall, Tunnel, Hangar, Silo, WhiteRoom, Count };
 	struct FRoom { const TCHAR* Name; float Volume, Surface, Absorb, Bright; };      // m3, m2, ortalama yutma 0..1, tizlerin sönme oranı
 	AETHER9_API const FRoom& Room(ERoom R);
 	/** Yankılanma süresi, sn. */
@@ -25,6 +25,8 @@ namespace A9Acoustics
 	AETHER9_API void Send(FSoundAttenuationSettings& S);
 	/** Kendi ayarı olmayan yakın sesler için ortak ayar. */
 	AETHER9_API USoundAttenuation* Near(const UObject* Context);
+	/** Oyuncunun kendi yaptığı ses (adım, kapı kolu): uzaklığı ve yönü yoktur, yalnız odaya gider. */
+	AETHER9_API USoundAttenuation* Around(const UObject* Context);
 	/** Bayılırken kulağın payı (0 açık, 1 uzak): görme önce, işitme en son gider. */
 	AETHER9_API float Faint(float Dark);
 	AETHER9_API FString SelfTest();
@@ -41,12 +43,14 @@ public:
 	virtual TStatId GetStatId() const override;
 	virtual void Deinitialize() override;
 	USoundAttenuation* GetNear();
+	USoundAttenuation* GetAround();
 	FString State() const;
 
 private:
 	A9Acoustics::ERoom Where() const;
 	UPROPERTY(Transient) TArray<TObjectPtr<UReverbEffect>> Effects;
 	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> Shared;
+	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> Own;
 	A9Acoustics::ERoom Now = A9Acoustics::ERoom::None;
 	float Poll = 0.f;
 	/** Bilinç giderken bütün ses boğulur: ana karışımda tek süzgeç, ses başına ek yük yok. */

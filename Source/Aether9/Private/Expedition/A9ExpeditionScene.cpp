@@ -187,7 +187,12 @@ void AA9ExpeditionController::TickVista(double RangeKm, double AltKm)
 
 void AA9ExpeditionController::PlayOne(const TCHAR* Path, float Volume, float Pitch) const
 {
-	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *Asset(Path), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, Volume, Pitch); }
+	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *Asset(Path), nullptr, LOAD_NoWarn | LOAD_Quiet))
+	{
+		// Odadayken ses odanın yankısına da gider; açık havada ve uçuşta kuru kalır.
+		if (WalkRoom() != A9Acoustics::ERoom::None && Camera) { UGameplayStatics::PlaySoundAtLocation(this, S, Camera->GetComponentLocation(), FRotator::ZeroRotator, Volume, Pitch, 0.f, A9Acoustics::Around(this)); }
+		else { UGameplayStatics::PlaySound2D(this, S, Volume, Pitch); }
+	}
 	else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK SES: %s"), Path); }
 }
 

@@ -15,6 +15,7 @@
 #include "GameFramework/Actor.h"
 #include "Spacecraft/A9CraftWear.h"
 #include "Expedition/A9BikeSim.h"
+#include "Audio/A9AcousticsSubsystem.h"
 #include "A9ExpeditionController.generated.h"
 
 DECLARE_LOG_CATEGORY_EXTERN(LogA9Expedition, Log, All);
@@ -166,6 +167,8 @@ public:
 	void SetHurry(bool bOn) { bHurry = bOn; }
 	void ApplyWay(int32 Way);
 	FString DebugText() const;
+	/** Yürürken içinde bulunulan oda: yankı ona göre hesaplanır. Açık havada None. */
+	A9Acoustics::ERoom WalkRoom() const;
 	/** Sınama: beyaz odadaki dokunulan eşya. */
 	FString RoomText() const;
 	const FA9TrajectorySimulation& GetSim() const { return Sim; }
