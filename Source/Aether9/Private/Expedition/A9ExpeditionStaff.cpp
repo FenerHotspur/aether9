@@ -282,7 +282,7 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 			else { Take(1, Near(24.0, 30.0 + 5.0 * FMath::Sin(T * 8.0), 62.0), 0.05f); }
 		}
 	}
-	S.Body->SetPower((J.bSilo ? 0.62f * FMath::Clamp(SiloPower < 0.f ? 0.12f : SiloPower / 5.f, 0.12f, 1.f) : FMath::Lerp(1.42f, 0.09f, Dawn)));
+	S.Body->SetPower((J.bSilo ? 1.35f * FMath::Clamp(SiloPower < 0.f ? 0.12f : SiloPower / 5.f, 0.12f, 1.f) : FMath::Lerp(1.42f, 0.09f, Dawn)));
 	S.Body->Place(RoomNow, Hips, S.Yaw);
 	S.Body->Step(Dt, RoomNow.TransformPosition(LookTo), false, FVector2D::ZeroVector, Act);
 
