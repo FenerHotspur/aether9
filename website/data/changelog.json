@@ -3,6 +3,27 @@
   "source": "AETHER9_CHANGELOG.md, CHANGELOG.md, DURUM.md and the Git history of FenerHotspur/aether9",
   "entries": [
     {
+      "build": "Demo_v38",
+      "date": "2026-12-25",
+      "commit": "bb86e7a",
+      "added": [
+        "A9-NEO-442: the last pictures of the craft before each blow",
+        "Launch pad: an alarm handle and a siren for the air burst"
+      ],
+      "changed": [],
+      "fixed": [
+        "The inner glass of the cockpit window had fallen back to an expensive material. It cost 2.9 ms in every frame with a view through the window"
+      ],
+      "performance": [
+        "Radeon RX 560X, 1080p, 12 to 30 seconds each: orbit 73.2, descent 56.3, view of the surface 61.8 (v37: 52.7), base 67.9, Mars 67.6, inside the ship for Mars 81.0 frames per second on average"
+      ],
+      "known": [
+        "Station from outside: 502 MB of graphics memory. Limit 450 MB",
+        "The alarm box is too dark to read in the package",
+        "No person and no real controller has tested this build"
+      ]
+    },
+    {
       "build": "Demo_v37",
       "date": "2026-12-25",
       "commit": "05430c9",

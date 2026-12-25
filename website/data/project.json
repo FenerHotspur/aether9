@@ -10,7 +10,7 @@
     "phase": "In development",
     "label": "From the launch pad to the first steps on Mars",
     "detail": "The internal development build covers the walk to the rocket, the journey to the Moon and home, a lunar base with people in it, a station in Earth orbit, the ship for Mars and a powered landing there. An automatic test pilot and scripted checks have run its parts. No person and no real controller has flown it from start to end, and no public build has been released.",
-    "latest_build": "Demo_v37",
+    "latest_build": "Demo_v38",
     "latest_build_date": "2026-12-25",
     "latest_build_kind": "Internal Windows development build"
   },

@@ -5916,10 +5916,10 @@
       ],
       "verification": [],
       "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
+      "limits": "Tool only.",
+      "summary": "Console command to test the sky light; script for pictures from the package.",
       "update": null,
-      "reviewed": false
+      "reviewed": true
     },
     "b65eb8c": {
       "date": "2026-12-25",
@@ -5928,10 +5928,10 @@
       "areas": [],
       "verification": [],
       "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
+      "limits": "Not compiled at the time of this commit.",
+      "summary": "Storm dose inside the station and shelter behind the tanks; garment figures checked against NASA sources.",
       "update": null,
-      "reviewed": false
+      "reviewed": true
     },
     "371c753": {
       "date": "2026-12-25",
@@ -5940,10 +5940,10 @@
       "areas": [],
       "verification": [],
       "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
+      "limits": "Not compiled at the time of this commit.",
+      "summary": "Cooling garment modelled from the owner's picture; a pinched tube makes the suit hot.",
       "update": null,
-      "reviewed": false
+      "reviewed": true
     },
     "bb86e7a": {
       "date": "2026-12-25",
@@ -5954,12 +5954,14 @@
         "GRAPHICS",
         "PERFORMANCE"
       ],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "verification": [
+        "packaged"
+      ],
+      "evidence": "Package v38: surface view 61.8 FPS (v37: 52.7), 205 of 205 checks.",
+      "limits": "Measured on one graphics card.",
+      "summary": "The cheap inner window glass is kept by both set-up scripts and guarded by a self-test. Demo v38 scripts.",
+      "update": "the-pane-of-glass",
+      "reviewed": true
     },
     "587ccca": {
       "date": "2026-12-25",
@@ -5969,12 +5971,40 @@
         "CONTROLS",
         "GRAPHICS"
       ],
+      "verification": [
+        "packaged"
+      ],
+      "evidence": "Pictures from package v38.",
+      "limits": "Not played by hand.",
+      "summary": "Last pictures of the strike craft: map sky light off, aiming marks readable.",
+      "update": "the-pane-of-glass",
+      "reviewed": true
+    },
+    "109236a": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [],
       "verification": [],
       "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
+      "limits": "Not seen in the game at the time of this commit.",
+      "summary": "The cooling garment moves to the bunk partition wall.",
       "update": null,
-      "reviewed": false
+      "reviewed": true
+    },
+    "04382fd": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "COCKPIT",
+      "areas": [
+        "COCKPIT"
+      ],
+      "verification": [],
+      "evidence": "",
+      "limits": "Not seen in the game at the time of this commit.",
+      "summary": "A small hood lamp over the alarm sign; compile fix.",
+      "update": null,
+      "reviewed": true
     }
   }
 }
