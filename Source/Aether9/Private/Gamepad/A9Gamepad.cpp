@@ -36,6 +36,7 @@ namespace
 	TAutoConsoleVariable<int32> CVarLookX(TEXT("a9.PadBakisX"), 100, TEXT("Kumandayla yatay bakış hızı (%)."));
 	TAutoConsoleVariable<int32> CVarLookY(TEXT("a9.PadBakisY"), 100, TEXT("Kumandayla dikey bakış hızı (%)."));
 	TAutoConsoleVariable<int32> CVarInvertY(TEXT("a9.PadBakisTers"), 0, TEXT("1 = kumandada dikey bakış ters."));
+	TAutoConsoleVariable<int32> CVarInvertX(TEXT("a9.PadBakisTersX"), 0, TEXT("1 = kumandada yatay bakış ters."));
 	TAutoConsoleVariable<int32> CVarSmooth(TEXT("a9.PadYumusatma"), 0, TEXT("Yumuşatma: 0 kapalı, 1 hafif (20 ms), 2 orta (45 ms)."));
 	TAutoConsoleVariable<int32> CVarTrigLow(TEXT("a9.PadTetikBas"), 4, TEXT("Tetiğin başladığı yer (%)."));
 	TAutoConsoleVariable<int32> CVarTrigHigh(TEXT("a9.PadTetikSon"), 95, TEXT("Tetiğin tam sayıldığı yer (%)."));
@@ -56,7 +57,7 @@ namespace
 		T.Inner = FMath::Clamp(Pct(CVarInner), 0.f, 0.5f);
 		T.Outer = FMath::Clamp(Pct(CVarOuter), 0.f, 0.4f);
 		T.Power = CurveOf((Role ? CVarLookCurve : CVarFlightCurve).GetValueOnAnyThread());
-		if (Role) { T.Speed = FVector2f(Pct(CVarLookX), Pct(CVarLookY)); T.bInvertY = CVarInvertY.GetValueOnAnyThread() != 0; }
+		if (Role) { T.Speed = FVector2f(Pct(CVarLookX), Pct(CVarLookY)); T.bInvertY = CVarInvertY.GetValueOnAnyThread() != 0; T.bInvertX = CVarInvertX.GetValueOnAnyThread() != 0; }
 		return T;
 	}
 }
@@ -75,11 +76,14 @@ namespace A9Gamepad
 		if (!FMath::IsFinite(Mag) || Mag <= T.Inner) { return FVector2f::ZeroVector; }
 		const float Out = FMath::Pow(FMath::Clamp((Mag - T.Inner) / (Top - T.Inner), 0.f, 1.f), FMath::Max(T.Power, 0.2f));
 		FVector2f R = V / Mag * Out * T.Speed;
+		if (T.bInvertX) { R.X = -R.X; }
 		if (T.bInvertY) { R.Y = -R.Y; }
 		return R;
 	}
 
 	float ShapeTrigger(float Raw, float Start, float End) { return FMath::Clamp((Raw - Start) / FMath::Max(End - Start, 0.05f), 0.f, 1.f); }
+
+	float LookSignX() { return CVarInvertX.GetValueOnAnyThread() != 0 ? -1.f : 1.f; }
 
 	bool IsPadActive() { return GPad; }
 	bool IsPlayStation()
@@ -199,6 +203,7 @@ namespace A9Gamepad
 			{ TEXT("a9.PadBakisX"), TEXT("LookSpeedX"), 25, 200, 25, {} },
 			{ TEXT("a9.PadBakisY"), TEXT("LookSpeedY"), 25, 200, 25, {} },
 			{ TEXT("a9.PadBakisTers"), TEXT("InvertLook"), 0, 1, 1, { TEXT("Off"), TEXT("On") } },
+			{ TEXT("a9.PadBakisTersX"), TEXT("InvertLookX"), 0, 1, 1, { TEXT("Off"), TEXT("On") } },
 			{ TEXT("a9.PadYumusatma"), TEXT("Smoothing"), 0, 2, 1, { TEXT("Off"), TEXT("Light"), TEXT("Medium") } },
 			{ TEXT("a9.PadTetikBas"), TEXT("TriggerStart"), 0, 40, 4, {} },
 			{ TEXT("a9.PadTetikSon"), TEXT("TriggerEnd"), 60, 100, 5, {} },
@@ -459,6 +464,14 @@ void UA9GamepadSubsystem::SonyKick(float Strength, float Seconds, bool bHeavy)
 	if (!Processor || !Processor->Sony.IsOpen()) { return; }
 	Processor->SonyHeavy = bHeavy ? Strength : 0.f; Processor->SonyLight = Strength; Processor->SonyFor = Seconds;
 	Processor->Sony.Rumble(Processor->SonyHeavy, Processor->SonyLight);
+}
+
+bool UA9GamepadSubsystem::TestSony(const uint8* Report, int32 Bytes, uint16 Product)
+{
+	FA9SonyState S;
+	if (!Processor || !FSlateApplication::IsInitialized() || !A9Gamepad::ParseSony(Report, Bytes, Product, S)) { return false; }
+	Processor->Send(FSlateApplication::Get(), S);
+	return true;
 }
 
 void UA9GamepadSubsystem::Tick(float)

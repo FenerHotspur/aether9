@@ -3424,8 +3424,11 @@ Turn Speed	Fart til siden
 Looking Left and Right With the Controller	Når du ser til siden med controlleren
 Look Up Speed	Fart op og ned
 Looking Up and Down With the Controller	Når du ser op og ned med controlleren
-Invert Look	Omvendt blik
-Up on the Stick Looks Down	Op på stikket ser ned
+Invert Y-Axis	Omvendt Y-akse
+Invert X-Axis	Omvendt X-akse
+Camera: Up on the Stick Looks Down	Kamera: Op på stikket ser ned
+Camera: Right on the Stick Looks Left	Kamera: Højre på stikket ser til venstre
+Flight Stick Only. The Camera Has Its Own Invert Settings	Kun flyvestikket. Kameraet har sine egne omvendte akser
 Smoothing	Udjævning
 Adds a Small Delay. Off Is the Most Direct	Giver en lille forsinkelse. Fra er mest direkte
 Trigger Start	Aftrækker, start

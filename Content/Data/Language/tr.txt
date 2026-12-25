@@ -3424,8 +3424,11 @@ Turn Speed	Yana bakış hızı
 Looking Left and Right With the Controller	Kumandayla sağa sola bakarken
 Look Up Speed	Yukarı bakış hızı
 Looking Up and Down With the Controller	Kumandayla yukarı aşağı bakarken
-Invert Look	Ters bakış
-Up on the Stick Looks Down	Çubuk yukarı gidince aşağı bakar
+Invert Y-Axis	Y eksenini ters çevir
+Invert X-Axis	X eksenini ters çevir
+Camera: Up on the Stick Looks Down	Kamera: çubuk yukarı gidince aşağı bakar
+Camera: Right on the Stick Looks Left	Kamera: çubuk sağa gidince sola bakar
+Flight Stick Only. The Camera Has Its Own Invert Settings	Yalnız uçuş çubuğu. Kameranın kendi ters çevirme ayarları var
 Smoothing	Yumuşatma
 Adds a Small Delay. Off Is the Most Direct	Küçük bir gecikme ekler. Kapalı en doğrudan olanıdır
 Trigger Start	Tetik başlangıcı

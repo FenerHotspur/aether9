@@ -246,7 +246,7 @@ void AA9DroneFlight::Keys(float Dt, A9Drone::FInput& In)
 	PC->GetInputMouseDelta(MX, MY);
 	const double Fine = 1.0 / FMath::Sqrt(ZoomNow);
 	S.Yaw = FRotator::NormalizeAxis(S.Yaw + (S.Signal > 0.06 ? MX * 1.1 * Fine : 0.0));
-	In.Turn = Axis(EKeys::Gamepad_RightX) * Fine;
+	In.Turn = Axis(EKeys::Gamepad_RightX) * A9Gamepad::LookSignX() * Fine;      // aracı döndürür, bakışı değil
 	Look = FMath::Clamp(Look + (MY * 1.1 + Axis(EKeys::Gamepad_RightY) * 55.0 * Dt) * Fine, -90.0, 20.0);
 	In.Move = FVector(Held({ EKeys::W, EKeys::Up }) - Held({ EKeys::S, EKeys::Down }) + Axis(EKeys::Gamepad_LeftY), Held({ EKeys::D, EKeys::Right }) - Held({ EKeys::A, EKeys::Left }) + Axis(EKeys::Gamepad_LeftX),
 		Held({ EKeys::SpaceBar }) - Held({ EKeys::C, EKeys::LeftControl }) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis));

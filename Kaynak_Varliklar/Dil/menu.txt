@@ -244,8 +244,11 @@ Turn Speed|Fart til siden|Yana bakış hızı
 Looking Left and Right With the Controller|Når du ser til siden med controlleren|Kumandayla sağa sola bakarken
 Look Up Speed|Fart op og ned|Yukarı bakış hızı
 Looking Up and Down With the Controller|Når du ser op og ned med controlleren|Kumandayla yukarı aşağı bakarken
-Invert Look|Omvendt blik|Ters bakış
-Up on the Stick Looks Down|Op på stikket ser ned|Çubuk yukarı gidince aşağı bakar
+Invert Y-Axis|Omvendt Y-akse|Y eksenini ters çevir
+Invert X-Axis|Omvendt X-akse|X eksenini ters çevir
+Camera: Up on the Stick Looks Down|Kamera: Op på stikket ser ned|Kamera: çubuk yukarı gidince aşağı bakar
+Camera: Right on the Stick Looks Left|Kamera: Højre på stikket ser til venstre|Kamera: çubuk sağa gidince sola bakar
+Flight Stick Only. The Camera Has Its Own Invert Settings|Kun flyvestikket. Kameraet har sine egne omvendte akser|Yalnız uçuş çubuğu. Kameranın kendi ters çevirme ayarları var
 Smoothing|Udjævning|Yumuşatma
 Adds a Small Delay. Off Is the Most Direct|Giver en lille forsinkelse. Fra er mest direkte|Küçük bir gecikme ekler. Kapalı en doğrudan olanıdır
 Trigger Start|Aftrækker, start|Tetik başlangıcı

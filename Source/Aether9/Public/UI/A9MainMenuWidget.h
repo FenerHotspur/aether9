@@ -93,7 +93,7 @@ enum class EA9MenuItem : uint8
 	Language, SubtitleLanguage,
 	TalkPage, TalkMic, TalkDevice, TalkAsk, TalkAnswer, TalkText, TalkVoice, TalkSpeed,   // sıra A9Talk::SettingLabel ile aynı
 	SubPage, SubSize, SubBack, SubColor, SubContrast, SubNames, SubHues, SubArrow,   // sıra A9Subs::SettingLabel ile aynı
-	PadNames, PadRumble, PadSwap, PadInner, PadOuter, PadFlightCurve, PadLookCurve, PadLookX, PadLookY, PadInvertY, PadSmooth, PadTrigLow, PadTrigHigh, FlightControl, Thruster,   // sıra A9Gamepad::Settings ile aynı
+	PadNames, PadRumble, PadSwap, PadInner, PadOuter, PadFlightCurve, PadLookCurve, PadLookX, PadLookY, PadInvertY, PadInvertX, PadSmooth, PadTrigLow, PadTrigHigh, FlightControl, Thruster,   // sıra A9Gamepad::Settings ile aynı
 	// Kariyer kayıtları
 	Campaigns, Slot, SlotLoad, SlotNew, SlotSave, SlotName, SlotPick, SlotCopy, SlotDelete, SlotDeleteYes, SlotUndo, SlotAside, SlotBack
 };

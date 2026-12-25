@@ -481,6 +481,20 @@ namespace
 				X.Check(TEXT("kumanda: capraz yon korunur"), FMath::IsNearlyEqual(Diag.X, Diag.Y, 1.0e-4f) && Diag.X > 0.05f, FString::Printf(TEXT("%.3f %.3f"), Diag.X, Diag.Y));
 				T.Center = FVector2f(0.18f, -0.05f); T.bInvertY = true;
 				X.Check(TEXT("kumanda: kayan cubuk ortalaninca durur, ters bakis calisir"), A9Gamepad::Shape(FVector2f(0.18f, -0.05f), T).IsZero() && A9Gamepad::Shape(FVector2f(0.18f, 0.7f), T).Y < -0.3f, TEXT(""));
+				{
+					// Bakış: dört ayar da yalnız kendi eksenini çevirir; büyüklük ve ölü bölge değişmez.
+					bool bAll = true; FString Seen;
+					const FVector2f In(0.6f, 0.45f);
+					FA9StickTune N; const FVector2f Base = A9Gamepad::Shape(In, N);
+					for (int32 i = 0; i < 4; ++i)
+					{
+						FA9StickTune Q; Q.bInvertX = (i & 1) != 0; Q.bInvertY = (i & 2) != 0;
+						const FVector2f V = A9Gamepad::Shape(In, Q);
+						bAll &= FMath::IsNearlyEqual(V.X, Base.X * (i & 1 ? -1.f : 1.f), 1.0e-5f) && FMath::IsNearlyEqual(V.Y, Base.Y * (i & 2 ? -1.f : 1.f), 1.0e-5f) && A9Gamepad::Shape(FVector2f(0.08f, 0.f), Q).IsZero();
+						Seen += FString::Printf(TEXT("%.2f %.2f  "), V.X, V.Y);
+					}
+					X.Check(TEXT("kumanda: ters X ve ters Y birbirinden bagimsiz"), bAll && Base.X > 0.1f && Base.Y > 0.1f, Seen);
+				}
 				X.Check(TEXT("kumanda: tetik basi ve sonu"), A9Gamepad::ShapeTrigger(0.03f, 0.04f, 0.95f) == 0.f && A9Gamepad::ShapeTrigger(0.96f, 0.04f, 0.95f) == 1.f, TEXT(""));
 				uint8 R[78] = {}; FA9SonyState S;
 				R[0] = 1; R[1] = 255; R[2] = 0; R[3] = 128; R[4] = 128; R[5] = 0; R[6] = 255; R[8] = 0x20 | 2; R[9] = 0x20;   // DualSense USB: sağ ileri, R2, çarpı, sağ yön, Options

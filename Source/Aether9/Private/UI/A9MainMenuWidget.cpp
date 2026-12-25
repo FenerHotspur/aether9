@@ -912,7 +912,8 @@ void UA9MainMenuWidget::BuildRows()
 		AddRow(I::PadLookCurve, K::Stepper, TEXT("Look Stick"), TEXT("Soft Is Finer Near the Center"));
 		AddRow(I::PadLookX, K::Stepper, TEXT("Turn Speed"), TEXT("Looking Left and Right With the Controller"));
 		AddRow(I::PadLookY, K::Stepper, TEXT("Look Up Speed"), TEXT("Looking Up and Down With the Controller"));
-		AddRow(I::PadInvertY, K::Stepper, TEXT("Invert Look"), TEXT("Up on the Stick Looks Down"));
+		AddRow(I::PadInvertY, K::Stepper, TEXT("Invert Y-Axis"), TEXT("Camera: Up on the Stick Looks Down"));
+		AddRow(I::PadInvertX, K::Stepper, TEXT("Invert X-Axis"), TEXT("Camera: Right on the Stick Looks Left"));
 		AddRow(I::PadSmooth, K::Stepper, TEXT("Smoothing"), TEXT("Adds a Small Delay. Off Is the Most Direct"));
 		AddRow(I::PadTrigLow, K::Stepper, TEXT("Trigger Start"), TEXT("How Far a Trigger Moves Before It Counts"));
 		AddRow(I::PadTrigHigh, K::Stepper, TEXT("Trigger Full"), TEXT("Where a Trigger Counts as Fully Pressed"));
@@ -932,7 +933,9 @@ void UA9MainMenuWidget::BuildRows()
 			{ TEXT("Right Mouse  /  F"), TEXT("Look at the computer") }, { TEXT("Space  (hold)   Tab  (lock)"), TEXT("Panel mode: click a switch, wheel turns a knob") },
 			{ TEXT("V  /  B     F1 - F5, F7"), TEXT("Next camera / cockpit     choose") }, { TEXT("H  /  C"), TEXT("Helmet on or off / recentre view") }, { TEXT("Esc  /  M"), TEXT("Pause") } };
 		AddRow(I::Gamepad, K::Action, TEXT("Controller Settings"), TEXT("Sticks, Triggers, Vibration and Button Names"));
-		AddRow(I::InvertPitch, K::Stepper, TEXT("Invert Pitch"), TEXT("Reverse Forward and Back on the Flight Stick"));
+		AddRow(I::InvertPitch, K::Stepper, TEXT("Invert Pitch"), TEXT("Flight Stick Only. The Camera Has Its Own Invert Settings"));
+		AddRow(I::PadInvertY, K::Stepper, TEXT("Invert Y-Axis"), TEXT("Camera: Up on the Stick Looks Down"));
+		AddRow(I::PadInvertX, K::Stepper, TEXT("Invert X-Axis"), TEXT("Camera: Right on the Stick Looks Left"));
 		AddRow(I::LookSpeed, K::Stepper, TEXT("Look Speed"), TEXT("How Fast the View Turns"));
 		AddRow(I::Device, K::Stepper, TEXT("Layout"), TEXT("Show Controller or Keyboard"));
 		for (int32 i = 0; i < 11; ++i)

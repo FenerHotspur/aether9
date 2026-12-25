@@ -16,7 +16,7 @@ struct FA9StickTune
 	float Inner = 0.12f, Outer = 0.05f, Power = 1.5f;
 	FVector2f Speed = FVector2f(1.f, 1.f);
 	FVector2f Center = FVector2f::ZeroVector;
-	bool bInvertY = false;
+	bool bInvertX = false, bInvertY = false;
 };
 
 /** Sony raporundan çıkarılan durum; düğmeler Unreal'ın kumanda tuşu sırasıyla. */
@@ -37,6 +37,9 @@ namespace A9Gamepad
 	AETHER9_API void Kick(const UObject* Context, float Strength, float Seconds, bool bHeavy = true);
 
 	AETHER9_API void SetHum(const UObject* Context, float Level);
+
+	/** Yatay bakış tersken -1. Sağ çubuğu bakış için değil araç döndürmek için okuyan yer bununla çarpar: ayar yalnız kamerayı çevirir. */
+	AETHER9_API float LookSignX();
 
 	AETHER9_API bool IsPadActive();
 	AETHER9_API bool IsPlayStation();
@@ -85,6 +88,8 @@ public:
 	void PadLost();
 	void SonyKick(float Strength, float Seconds, bool bHeavy);
 	FString Report() const;
+	/** Test: Sony raporunu gerçek aygıttan gelmiş gibi aynı yoldan verir. */
+	bool TestSony(const uint8* Report, int32 Bytes, uint16 Product);
 
 	/** Başka bir motorun sürekli titreşimi (fırlatma, yörünge ateşlemesi); her kare yenilenir. */
 	void SetHum(float Level) { Hum = FMath::Max(Hum, Level); HumFor = 0.2f; }
