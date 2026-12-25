@@ -1,0 +1,323 @@
+// A9ExpeditionStaff.cpp : üssün kadrosu. Herkesin bir işi, bir yolu ve saatten bilinen bir yeri vardır: oyuncu görmese de gün sürer, yanına gelince kaldığı yerde bulunur.
+// Beden ve yürüyüş AA9CrewBody'dendir (gerçek insan kaydı); modeller Tools/a9_kadro.py, ellerindekiler Tools/a9_kd_esya.py. En çok StaffMost kişi çizilir (4 GB kart).
+// Eksen: tünel ekseni, metre, sağ elli. Bedenin odası tünelin kendisidir (cm, y ters).
+
+#include "Expedition/A9ExpeditionController.h"
+
+#include "Components/StaticMeshComponent.h"
+#include "Crew/A9CrewBody.h"
+#include "Engine/World.h"
+#include "Materials/MaterialInterface.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogA9Staff, Log, All);
+
+namespace
+{
+	enum class EStaffDo : uint8 { Wait, Sweep, Dig, Write, Watch, Guard };
+	/** Durak: yer, baktığı yön (derece), orada geçen süre (sn), yaptığı iş. */
+	struct FStaffStop { double X, Y, Yaw; float Stay; EStaffDo Do; };
+	struct FStaffJob { int32 Person; const TCHAR* Name; const TCHAR* Prop; float Pace; bool bSilo; TArray<FStaffStop> Stops; };
+	constexpr int32 StaffMost = 4;
+	constexpr double StaffNear = 55.0, StaffFar = 68.0;        // m
+	const double SX = -190.0, SY = 150.0;                      // SILO-4'ün ortası
+	const TArray<FStaffJob>& StaffJobs()
+	{
+		using D = EStaffDo;
+		static const TArray<FStaffJob> J = {
+			{ 31, TEXT("teknisyen"), nullptr, 1.0f, true, { { SX + 3.3, SY + 0.7, 150.0, 26.f, D::Wait }, { SX + 1.9, SY - 2.7, 215.0, 34.f, D::Wait }, { SX - 3.4, SY - 2.4, 90.0, 12.f, D::Wait }, { SX - 4.2, SY - 1.0, 60.0, 40.f, D::Wait } } },
+			{ 36, TEXT("sef"), TEXT("Pano"), 0.9f, true, { { SX + 16.2, SY + 3.4, 175.0, 40.f, D::Write }, { SX + 9.2, SY + 1.9, 180.0, 28.f, D::Wait }, { SX + 14.0, SY - 6.0, 160.0, 36.f, D::Write } } },
+			{ 32, TEXT("hademe"), TEXT("Firca"), 0.75f, false, { { 52.55, 13.0, 90.0, 14.f, D::Sweep }, { 52.55, 19.0, 90.0, 16.f, D::Sweep }, { 52.55, 25.0, 90.0, 14.f, D::Sweep }, { 52.55, 32.0, 90.0, 18.f, D::Sweep }, { 52.55, 38.0, 180.0, 20.f, D::Wait } } },
+			{ 33, TEXT("muhendis"), TEXT("Pano"), 1.15f, false, { { 56.5, 84.1, 0.0, 18.f, D::Write }, { 74.0, 84.1, -90.0, 14.f, D::Wait }, { 92.0, 84.1, 180.0, 24.f, D::Write } } },
+			{ 34, TEXT("guvenlik"), nullptr, 0.9f, false, { { 51.3, -68.6, 170.0, 60.f, D::Guard }, { 51.4, -61.5, 180.0, 22.f, D::Guard } } },
+			{ 35, TEXT("biletci"), nullptr, 1.0f, false, { { 39.6, 57.5, 0.0, 30.f, D::Wait }, { 39.8, 66.5, -30.0, 24.f, D::Wait } } },
+			{ 37, TEXT("yol iscisi"), TEXT("Kurek"), 0.8f, false, { { 70.0, 121.9, 90.0, 40.f, D::Dig }, { 71.3, 122.4, 150.0, 30.f, D::Dig }, { 68.4, 121.8, 0.0, 14.f, D::Wait } } },
+			{ 38, TEXT("hatci"), nullptr, 0.9f, false, { { 60.0, -8.4, 90.0, 40.f, D::Wait }, { 66.0, -9.2, 100.0, 12.f, D::Wait }, { 61.0, -8.7, 120.0, 26.f, D::Wait } } },
+			{ 39, TEXT("korucu"), TEXT("Durbun"), 0.95f, false, { { 53.2, -99.0, -20.0, 45.f, D::Watch }, { 50.6, -91.0, -60.0, 18.f, D::Wait }, { 54.0, -101.8, 10.0, 38.f, D::Watch } } },
+			{ 40, TEXT("supurgeci"), TEXT("Supurge"), 0.7f, false, { { 42.25, 12.0, 90.0, 16.f, D::Sweep }, { 42.25, 18.5, 90.0, 14.f, D::Sweep }, { 42.25, 26.0, 90.0, 18.f, D::Sweep }, { 42.25, 34.0, 0.0, 16.f, D::Wait } } } };
+		return J;
+	}
+	/** Saatten yer: tur boyunca nerede, hangi durakta ne zamandır. bWalk: durağa giderken. */
+	void StaffAt(const FStaffJob& J, double Clock, FVector2D& P, int32& Stop, double& In, bool& bWalk)
+	{
+		double Round = 0.0;
+		const int32 N = J.Stops.Num();
+		for (int32 i = 0; i < N; ++i) { const FStaffStop &A = J.Stops[i], &B = J.Stops[(i + 1) % N]; Round += A.Stay + FVector2D(B.X - A.X, B.Y - A.Y).Size() / J.Pace + 1.5; }
+		double T = FMath::Fmod(Clock + J.Person * 37.0, Round);
+		for (int32 i = 0; i < N; ++i)
+		{
+			const FStaffStop &A = J.Stops[i], &B = J.Stops[(i + 1) % N];
+			if (T < A.Stay) { P = FVector2D(A.X, A.Y); Stop = i; In = T; bWalk = false; return; }
+			T -= A.Stay;
+			const double Go = FVector2D(B.X - A.X, B.Y - A.Y).Size() / J.Pace + 1.5;
+			if (T < Go) { P = FMath::Lerp(FVector2D(A.X, A.Y), FVector2D(B.X, B.Y), FMath::Clamp(T / Go, 0.0, 1.0)); Stop = (i + 1) % N; In = T; bWalk = true; return; }
+			T -= Go;
+		}
+		P = FVector2D(J.Stops[0].X, J.Stops[0].Y); Stop = 0; In = 0.0; bWalk = false;
+	}
+	double StaffEase(double X) { X = FMath::Clamp(X, 0.0, 1.0); return X * X * (3.0 - 2.0 * X); }
+}
+
+void AA9ExpeditionController::ClearStaff()
+{
+	for (FA9StaffOne& S : Staff)
+	{
+		if (IsValid(S.Body)) { S.Body->Destroy(); }
+		if (S.Prop) { S.Prop->DestroyComponent(); }
+		for (TObjectPtr<UStaticMeshComponent>& X : S.Shade) { if (X) { X->DestroyComponent(); } }
+	}
+	Staff.Reset();
+}
+
+void AA9ExpeditionController::TickStaff(float Dt)
+{
+	if (!Tunnel) { return; }
+	const TArray<FStaffJob>& Jobs = StaffJobs();
+	if (Staff.Num() != Jobs.Num()) { ClearStaff(); Staff.SetNum(Jobs.Num()); }
+	const FVector Me = bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : bDriving ? VanAt : InTunnelFrame(WalkAt);
+	const FVector2D You(Me.X, Me.Y);
+	const FVector2D Moved = (You - StaffYou) / FMath::Max(Dt, 0.001f);
+	StaffYou = You;
+	if (Moved.Size() < 40.0) { StaffGo = FMath::Vector2DInterpTo(StaffGo, Moved, Dt, 5.f); }
+	StaffBell = FMath::Max(0.f, StaffBell - Dt);
+	const FTransform RoomNow = Tunnel->GetComponentTransform();
+	// En yakın birkaç kişi: her saniye bir kez seçilir.
+	StaffPick -= Dt;
+	if (StaffPick <= 0.f)
+	{
+		StaffPick = 0.7f;
+		TArray<TPair<double, int32>> Order;
+		for (int32 i = 0; i < Jobs.Num(); ++i)
+		{
+			FVector2D P; int32 St; double In; bool bGo;
+			StaffAt(Jobs[i], Clock, P, St, In, bGo);
+			if (Staff[i].Body) { P = FVector2D(Staff[i].P.X, -Staff[i].P.Y) * 0.01; }
+			const double D = FVector2D::Distance(P, You);
+			if (D < (Staff[i].Body ? StaffFar : StaffNear) && (!Jobs[i].bSilo || Silo.Num())) { Order.Emplace(D, i); }
+		}
+		Order.Sort([](const TPair<double, int32>& A, const TPair<double, int32>& B) { return A.Key < B.Key; });
+		if (Order.Num() > StaffMost) { Order.SetNum(StaffMost); }
+		bool bMade = false;
+		for (int32 i = 0; i < Jobs.Num(); ++i)
+		{
+			const bool bWant = Order.ContainsByPredicate([i](const TPair<double, int32>& O) { return O.Value == i; });
+			FA9StaffOne& S = Staff[i];
+			if (!bWant && S.Body)
+			{
+				S.Body->Destroy(); S.Body = nullptr;
+				if (S.Prop) { S.Prop->DestroyComponent(); S.Prop = nullptr; }
+				for (TObjectPtr<UStaticMeshComponent>& X : S.Shade) { if (X) { X->DestroyComponent(); X = nullptr; } }
+			}
+			if (bWant && !S.Body && !S.bMissing && !bMade)       // karede en çok bir beden kurulur
+			{
+				if (!AA9CrewBody::Has(Jobs[i].Person)) { S.bMissing = true; UE_LOG(LogA9Staff, Error, TEXT("[A9] KADRO modeli yok: %d %s"), Jobs[i].Person, Jobs[i].Name); continue; }
+				AA9CrewBody* B = GetWorld()->SpawnActor<AA9CrewBody>();
+				if (!B || !B->Init(Jobs[i].Person)) { S.bMissing = true; if (B) { B->Destroy(); } continue; }
+				bMade = true;
+				S.Body = B; S.bFirst = true; S.Hip = B->HipUp();
+				FVector2D P; double In; bool bGo;
+				StaffAt(Jobs[i], Clock, P, S.Stop, In, bGo);
+				S.P = FVector(P.X, -P.Y, 0.0) * 100.0; S.Yaw = -Jobs[i].Stops[S.Stop].Yaw; S.Speed = 0.0; S.Aside = FVector2D::ZeroVector; S.Beat = static_cast<float>(In);
+				if (Jobs[i].Prop) { S.Prop = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/SM_OY_")) + Jobs[i].Prop, Tunnel, FTransform::Identity, false); }
+				for (TObjectPtr<UStaticMeshComponent>& X : S.Shade)
+				{
+					X = AddMesh(TEXT("/Engine/BasicShapes/Plane"), Tunnel, FTransform::Identity, false);
+					if (UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Crew/Materials/M_MH_Golge.M_MH_Golge"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { X->SetMaterial(0, Y); } else { X->SetVisibility(false); }
+				}
+				UE_LOG(LogA9Staff, Display, TEXT("[A9] KADRO %s geldi: %.1f %.1f"), Jobs[i].Name, P.X, P.Y);
+			}
+		}
+	}
+	for (int32 i = 0; i < Jobs.Num(); ++i) { if (Staff[i].Body) { StaffBody(i, Dt, RoomNow, You); } }
+}
+
+/** Bir kişinin bir karesi: saatin gösterdiği yere yürür, işini yapar, gelene bakar, yol verir. */
+void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& RoomNow, const FVector2D& You)
+{
+	const FStaffJob& J = StaffJobs()[I];
+	FA9StaffOne& S = Staff[I];
+	FVector2D Plan; int32 Stop; double In; bool bGo;
+	StaffAt(J, Clock, Plan, Stop, In, bGo);
+	const FStaffStop& At = J.Stops[Stop];
+	S.Beat += Dt; S.Met = FMath::Max(0.f, S.Met - Dt); S.Hello = FMath::Max(0.f, S.Hello - Dt);
+	const FVector2D Here(S.P.X * 0.01, -S.P.Y * 0.01);
+	const double Far = FVector2D::Distance(Here, You), Fast = StaffGo.Size();
+
+	// ---- Yol verme: üstüne gelen bisiklet ya da araç bir buçuk saniye içinde yanından geçecekse kenara çekilir.
+	FVector2D Want = FVector2D::ZeroVector;
+	if (Fast > 1.6 && Far < 14.0)
+	{
+		const FVector2D Way = StaffGo / Fast, To = Here - You;
+		const double Ahead = FVector2D::DotProduct(To, Way), Off = Way.X * To.Y - Way.Y * To.X;
+		if (Ahead > 0.0 && Ahead < FMath::Max(3.5, Fast * 1.7) && FMath::Abs(Off) < 1.35) { Want = FVector2D(-Way.Y, Way.X) * (Off >= 0.0 ? 1.0 : -1.0) * (1.45 - FMath::Abs(Off)); S.Hold = 1.6f; }
+	}
+	else if (Far < 0.75) { Want = (Here - You).GetSafeNormal() * 0.5; S.Hold = 0.8f; }
+	S.Hold = FMath::Max(0.f, S.Hold - Dt);
+	if (!Want.IsNearlyZero() || S.Hold <= 0.f) { S.Aside = FMath::Vector2DInterpConstantTo(S.Aside, Want, Dt, Want.IsNearlyZero() ? 0.5f : 1.7f); }
+
+	// ---- Yürüyüş
+	const FVector2D Goal2 = (bGo ? FVector2D(At.X, At.Y) : Plan) + S.Aside;
+	const FVector Goal(Goal2.X * 100.0, -Goal2.Y * 100.0, 0.0);
+	const FVector To = FVector(Goal.X - S.P.X, Goal.Y - S.P.Y, 0.0);
+	const double Left = To.Size();
+	const bool bThere = Left < (S.bThere ? 14.0 : 4.0);
+	if (bThere && !S.bThere) { S.Beat = 0.f; }
+	S.bThere = bThere;
+	const FVector Dir = To.GetSafeNormal();
+	double WantYaw = bThere ? -At.Yaw : Dir.Rotation().Yaw, WantV = 0.0;
+	if (bThere && J.Stops[Stop].Do != EStaffDo::Dig && S.Hello > 0.f) { WantYaw = FMath::RadiansToDegrees(FMath::Atan2(-(You.Y - Here.Y), You.X - Here.X)); }
+	if (!bThere)
+	{
+		const double Err = FMath::Abs(FMath::FindDeltaAngleDegrees(S.Yaw, WantYaw)), Top = J.Pace * 100.0 * (S.Hold > 0.f ? 1.7 : 1.12);
+		// Yana bir adım: gövde dönmeden atılır.
+		if (S.Hold > 0.f && Left < 160.0) { WantYaw = S.Yaw; WantV = FMath::Min(Top, 20.0 + Left * 2.2); }
+		else { WantV = FMath::Min(Top, 9.0 + Left * 1.1) * FMath::Clamp(1.25 - Err / 62.0, 0.0, 1.0); }
+	}
+	S.Speed = FMath::FInterpConstantTo(S.Speed, WantV, Dt, WantV > S.Speed ? 95.0 : 170.0);
+	S.Yaw = FRotator::NormalizeAxis(S.Yaw + (S.bFirst ? 0.0 : FMath::Clamp(FMath::FindDeltaAngleDegrees(S.Yaw, WantYaw) * 3.4, -135.0, 135.0) * Dt));
+	const FVector Fwd = FRotator(0.0, S.Yaw, 0.0).Vector(), Right(-Fwd.Y, Fwd.X, 0.0);
+	const FVector Vel = bThere ? FVector::ZeroVector : Dir * S.Speed;
+	S.P += Dir * FMath::Min(S.Speed * Dt, Left);
+	S.P.Z = 0.0;
+	auto Floor = [](const FVector& X) { return A9Base::FloorUp(X.X * 0.01, -X.Y * 0.01) * 100.0; };
+	const double Ground = Floor(S.P);
+	S.Up = S.bFirst ? Ground : FMath::FInterpTo(S.Up, Ground, Dt, 9.f);
+
+	// ---- Ayaklar: basan ayak yerinden oynamaz.
+	FVector Hips(S.P.X, S.P.Y, S.Up + S.Hip - 2.6);
+	const FVector Body0(S.P.X, S.P.Y, 0.0);
+	auto Ideal = [&](int32 s) { return Body0 + Right * (s ? 11.5 : -11.5); };
+	const double Span = FMath::Lerp(0.40, 0.52, FMath::Clamp(S.Speed / 100.0, 0.0, 1.0));
+	if (S.bFirst) { for (int32 s = 0; s < 2; ++s) { S.Plant[s] = S.Foot[s] = Ideal(s); S.Step[s] = 1.f; } }
+	if (S.Step[0] >= 1.f && S.Step[1] >= 1.f)
+	{
+		const FVector G = Vel.GetSafeNormal();
+		const double D0 = FVector::Dist2D(S.Plant[0], Ideal(0)), D1 = FVector::Dist2D(S.Plant[1], Ideal(1)), B0 = FVector::DotProduct(Ideal(0) - S.Plant[0], G), B1 = FVector::DotProduct(Ideal(1) - S.Plant[1], G);
+		const int32 s = S.Speed > 8.0 ? (B0 > B1 ? 0 : 1) : (D0 > D1 ? 0 : 1);
+		if (FMath::Max(D0, D1) > 6.0) { S.From[s] = S.Plant[s]; S.Step[s] = 0.f; }
+	}
+	FA9BodyAct Act;
+	double Dip = 0.0;
+	for (int32 s = 0; s < 2; ++s)
+	{
+		if (S.Step[s] < 1.f)
+		{
+			const FVector To1 = Ideal(s) + Vel * ((1.0 - S.Step[s]) * Span + Span * 0.5);
+			S.Step[s] = FMath::Min(1.f, S.Step[s] + Dt / static_cast<float>(Span));
+			S.Foot[s] = FMath::Lerp(S.From[s], To1, StaffEase(S.Step[s]));
+			S.Foot[s].Z = FMath::Sin(UE_DOUBLE_PI * FMath::Pow(static_cast<double>(S.Step[s]), 0.85)) * FMath::Clamp(FVector::Dist2D(S.From[s], To1) * 0.15, 2.5, 11.0);
+			Act.Heel[s] = static_cast<float>((S.Step[s] < 0.5f ? 24.0 * (1.0 - S.Step[s] * 2.0) : -11.0 * FMath::Sin((S.Step[s] - 0.5) * 2.0 * UE_DOUBLE_PI)) * FMath::Clamp(S.Speed / 60.0, 0.0, 1.0));
+			if (S.Step[s] >= 1.f) { S.Plant[s] = FVector(S.Foot[s].X, S.Foot[s].Y, 0.0); S.Foot[s] = S.Plant[s]; }
+		}
+		else { S.Foot[s] = S.Plant[s]; Act.Heel[s] = static_cast<float>(FMath::Clamp((FVector::DotProduct(Body0 - S.Plant[s], Fwd) - 8.0) * 1.5, 0.0, 26.0) * FMath::Clamp(S.Speed / 50.0, 0.0, 1.0)); }
+		Dip = FMath::Max(Dip, FMath::Abs(FVector::DotProduct(S.Foot[s] - Body0, Fwd)));
+		Act.Foot[s] = S.Foot[s] + FVector(0.0, 0.0, Floor(S.Foot[s]));
+		Act.Swing[1 - s] = static_cast<float>(FMath::Clamp(FVector::DotProduct(S.Foot[s] - Body0, Fwd) / 40.0, -1.0, 1.0) * FMath::Clamp(S.Speed / 55.0, 0.0, 1.0));
+	}
+	Hips.Z -= FMath::Min(7.0, Dip * Dip / 190.0);
+	Act.Stand = 1.f; Act.Still = 1.f;
+
+	// ---- İş, bakış, selam
+	auto Near = [&](double X, double Y, double Z) { return Hips + Fwd * X + Right * Y + FVector(0.0, 0.0, Z); };
+	auto Take = [&Act](int32 K, const FVector& P, float Curl) { Act.Hand[K] = P; Act.Use[K] = 1.f; Act.Curl[K] = Curl; };
+	const double T = S.Beat + I * 1.7, YouZ = Ground + (bDriving ? 130.0 : 158.0);
+	const FVector YouAt(You.X * 100.0, -You.Y * 100.0, YouZ);
+	const EStaffDo Do = bThere ? At.Do : EStaffDo::Wait;
+	FVector LookTo = Near(420.0, 60.0 * FMath::Sin(T * 0.23), 40.0), From = FVector::ZeroVector, Tip = FVector::ZeroVector;
+	const bool bPole = J.Prop && FCString::Strcmp(J.Prop, TEXT("Pano")) != 0 && FCString::Strcmp(J.Prop, TEXT("Durbun")) != 0;
+	if (bPole)
+	{
+		if (Do == EStaffDo::Sweep)
+		{
+			const double A = FMath::Sin(T * 2.5), Lift = FMath::Max(0.0, -FMath::Cos(T * 2.5)) * 5.0;
+			From = Near(17.0, 5.0 + 3.0 * A, 36.0);
+			Tip = FVector(S.P.X, S.P.Y, S.Up) + Fwd * (66.0 + 9.0 * FMath::Cos(T * 1.25)) + Right * (34.0 * A) + FVector(0, 0, 0.5 + Lift);
+			Act.Bend = 13.f; LookTo = Tip;
+		}
+		else if (Do == EStaffDo::Dig)
+		{
+			const double Q = FMath::Fmod(T, 4.2) / 4.2, Push = StaffEase(Q / 0.28) * (1.0 - StaffEase((Q - 0.36) / 0.2)), Throw = StaffEase((Q - 0.46) / 0.18) * (1.0 - StaffEase((Q - 0.74) / 0.24));
+			From = Near(19.0 + 6.0 * Push, 7.0, 24.0 - 12.0 * Push + 10.0 * Throw);
+			Tip = FVector(S.P.X, S.P.Y, S.Up) + Fwd * (84.0 - 8.0 * Push) + Right * (58.0 * Throw) + FVector(0, 0, -4.0 * Push + 34.0 * Throw);
+			Act.Bend = 17.f + 9.f * static_cast<float>(Push); Act.Brow = -0.4f; LookTo = Tip;
+		}
+		else
+		{
+			// Taşırken sap sağ elde, dik; dururken ucu yerde.
+			From = Near(16.0, 27.0, 36.0); Tip = FVector(From.X, From.Y, S.Up + (bThere ? 0.5 : 9.0)) + Fwd * 10.0;
+		}
+		const FVector Line = (Tip - From).GetSafeNormal();
+		const double Reach = (Tip - From).Size();
+		if (Reach > 60.0) { From = Tip - Line * 138.0; }
+		const bool bWork = Do == EStaffDo::Sweep || Do == EStaffDo::Dig;
+		Take(1, bWork ? From + Line * 10.0 : From + Line * 24.0, 0.85f);
+		if (bWork) { Take(0, From + Line * 58.0, 0.85f); }
+	}
+	else if (J.Prop && FCString::Strcmp(J.Prop, TEXT("Pano")) == 0)
+	{
+		const bool bWrite = Do == EStaffDo::Write;
+		Take(0, bWrite ? Near(27.0, -9.0, 24.0) : Near(10.0, -25.0, -2.0), 0.7f);
+		if (bWrite) { Take(1, Near(29.0 + 0.6 * FMath::Sin(T * 7.0), 1.0 + 7.0 * FMath::Frac(T * 0.22), 31.0 + 0.8 * FMath::Sin(T * 8.3)), 0.75f); LookTo = FMath::Fmod(T, 11.0) < 7.5 ? Near(32.0, -4.0, 26.0) : Near(400.0, 30.0, 60.0); Act.Bend = 5.f; }
+	}
+	else if (J.Prop)
+	{
+		const double Raise = Do == EStaffDo::Watch ? StaffEase((FMath::Fmod(T, 16.0) - 1.5) / 1.0) * (1.0 - StaffEase((FMath::Fmod(T, 16.0) - 12.0) / 1.0)) : 0.0;
+		Take(0, FMath::Lerp(Near(20.0, -8.0, 26.0), Near(17.0, -7.0, 70.0), Raise), 0.6f); Take(1, FMath::Lerp(Near(20.0, 8.0, 26.0), Near(17.0, 7.0, 70.0), Raise), 0.6f);
+		if (Raise < 0.05 && Do != EStaffDo::Watch) { Act.Use[0] = Act.Use[1] = 0.f; }
+		LookTo = Near(2000.0, 700.0 * FMath::Sin(T * 0.12), 90.0);
+	}
+	// Tanıma: ilk gelişte baş selamı, bisiklet zilinde dönüp el sallar; görevi başındaki bekçi asker gibi selamlar.
+	if (S.Met <= 0.f && Far < 6.5) { S.Met = 75.f; S.Hello = 2.8f; ++S.Times; }
+	if (StaffBell > 0.f && Far < 16.0 && S.Hello <= 0.f && S.Met < 70.f) { S.Hello = 2.4f; S.Met = 75.f; }
+	const bool bHands = !(Do == EStaffDo::Dig || Do == EStaffDo::Sweep);
+	if (Far < 9.0 && (S.Hello > 0.f || (bHands && FMath::Fmod(T, 9.0) < 5.0)) && !(Do == EStaffDo::Watch && S.Hello <= 0.f)) { LookTo = YouAt; }
+	if (S.Hello > 0.f)
+	{
+		const float K = static_cast<float>(StaffEase(S.Hello / 0.4) * StaffEase((2.8 - S.Hello) / 0.4 + 0.1));
+		Act.Smile = 0.6f; Act.Brow = 0.4f;
+		if (bHands && K > 0.3f && !(J.Prop && bPole))
+		{
+			if (Do == EStaffDo::Guard) { Take(1, Near(15.0, 15.0, 73.0), 0.05f); }
+			else { Take(1, Near(24.0, 30.0 + 5.0 * FMath::Sin(T * 8.0), 62.0), 0.05f); }
+		}
+	}
+	S.Body->SetPower(1500.f * (J.bSilo ? 0.62f * FMath::Clamp(SiloPower < 0.f ? 0.12f : SiloPower / 5.f, 0.12f, 1.f) : FMath::Lerp(1.42f, 0.09f, Dawn)));
+	S.Body->Place(RoomNow, Hips, S.Yaw);
+	S.Body->Step(Dt, RoomNow.TransformPosition(LookTo), false, FVector2D::ZeroVector, Act);
+
+	// ---- Elindeki ve ayağının dibindeki gölge
+	if (S.Prop)
+	{
+		if (bPole)
+		{
+			const FVector Down = (Tip - From).GetSafeNormal();
+			S.Prop->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromZY(-Down, Do == EStaffDo::Sweep ? Fwd : Right).ToQuat(), From));
+		}
+		else if (FCString::Strcmp(J.Prop, TEXT("Pano")) == 0)
+		{
+			const FVector L = RoomNow.InverseTransformPosition(S.Body->Palm(0));
+			const bool bWrite = Act.Use[1] > 0.f && Do == EStaffDo::Write;
+			S.Prop->SetRelativeTransform(bWrite ? FTransform(FRotationMatrix::MakeFromZX(Fwd * 0.72 + FVector(0, 0, 0.69), Right).ToQuat(), L + Right * 9.0 + Fwd * 4.0 + FVector(0, 0, 4.0)) : FTransform(FRotationMatrix::MakeFromZX(Fwd * 0.96 - FVector(0, 0, 0.25), FVector(0, 0, 1)).ToQuat(), L + FVector(0, 0, -3.0)));
+		}
+		else
+		{
+			const FVector A = RoomNow.InverseTransformPosition(S.Body->Palm(0)), B = RoomNow.InverseTransformPosition(S.Body->Palm(1));
+			const bool bUp = Act.Use[0] > 0.f;
+			S.Prop->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromYZ(-Fwd, FVector::UpVector).ToQuat(), bUp ? (A + B) * 0.5 : Near(15.5, 0.0, 33.0)));
+		}
+	}
+	for (int32 s = 0; s < 2; ++s)
+	{
+		if (!S.Shade[s]) { continue; }
+		const double High = S.Foot[s].Z;
+		S.Shade[s]->SetRelativeTransform(FTransform(FRotator(0.0, S.Yaw, 0.0), FVector(S.Foot[s].X + Fwd.X * 7.0, S.Foot[s].Y + Fwd.Y * 7.0, Floor(S.Foot[s]) + 0.9 + 0.1 * s), FVector(0.50 + High * 0.012, 0.30 + High * 0.012, 1.0)));
+	}
+	S.bFirst = false;
+}
+
+FString AA9ExpeditionController::StaffText() const
+{
+	FString R;
+	const TArray<FStaffJob>& Jobs = StaffJobs();
+	for (int32 i = 0; i < Staff.Num() && i < Jobs.Num(); ++i) { if (Staff[i].Body) { R += FString::Printf(TEXT("%s %.1f %.1f durak %d hiz %.0f selam %d | "), Jobs[i].Name, Staff[i].P.X * 0.01, -Staff[i].P.Y * 0.01, Staff[i].Stop, Staff[i].Speed, Staff[i].Times); } }
+	return FString::Printf(TEXT("KADRO %s"), *R);
+}

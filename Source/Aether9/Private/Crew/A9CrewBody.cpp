@@ -481,6 +481,8 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 	Body->MarkRenderDynamicDataDirty();
 }
 
+void AA9CrewBody::SetPower(float Power) { for (UMaterialInstanceDynamic* D : Skins) { D->SetScalarParameterValue(TEXT("Guc"), Power); } }
+
 double AA9CrewBody::HipUp() const { const int32* I = Index.Find(TEXT("pelvis")); return (I ? Nodes[*I].Joint.Z : 92.0) + SoleCm; }
 
 FString AA9CrewBody::Report() const

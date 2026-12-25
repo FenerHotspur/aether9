@@ -513,6 +513,8 @@ void AA9ExpeditionController::LeaveTunnel()
 	ClearBike();
 	ClearLake();
 	ClearSilo();
+	ClearTrail();
+	ClearStaff();
 	if (Tunnel) { Tunnel->DestroyComponent(); Tunnel = nullptr; }
 	for (TObjectPtr<UStaticMeshComponent>& C : Cabinet) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	for (TObjectPtr<UStaticMeshComponent>& C : Room) { if (C) { C->DestroyComponent(); C = nullptr; } }
@@ -551,6 +553,7 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	TickLake(Dt);
 	TickSilo(Dt);
 	TickTrail(Dt);
+	TickStaff(Dt);
 	// Kuşlar yalnız gündüz öter; kapalı kapının ardında duyulmaz, tünelde uzaktan gelir.
 	if (BirdLoop) { const float Out01 = static_cast<float>(FMath::GetMappedRangeValueClamped(FVector2D(-34.0, 1.0), FVector2D(0.04, 1.0), Along)); BirdLoop->SetVolumeMultiplier(FMath::Max(0.34f * (1.f - Dawn) * Out01 * (Along < HallEnd ? HallDoor : 1.f), 0.001f)); }
 	// Kapı itince açılır, arkadan kendi kapanır. Oyuncu ancak kanat yeterince açıkken geçer.
@@ -686,6 +689,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 		else if (A == 6.f) { BikeTestIn = FVector(0.0, 0.0, 1.0); BikeTest = 4.f; }
 		return BikeText();
 	}
+	else if (Command == TEXT("kadro")) { if (A > 0.f) { StaffBell = A; } return StaffText(); }
 	else if (Command == TEXT("orman")) { if (A > 0.f) { PutOnTrail(A, B); } return TrailText(); }
 	else if (Command == TEXT("salter")) { const bool bNear = NearSiloSwitch(); PullSiloSwitch(); return FString::Printf(TEXT("SALTER yakin %d guc %.2f"), bNear ? 1 : 0, SiloPower); }
 	else if (Command == TEXT("gol"))
@@ -802,7 +806,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		// Bisiklet: W ya da sağ tetik pedal, S ya da sol tetik fren (dururken geri iter), Shift ya da A asılma, H zil, E iner.
 		WalkYaw = FMath::Clamp(WalkYaw, -125.f, 125.f);
 		const float Push = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis), 0.f, 1.f), Stop = FMath::Clamp((Held({ EKeys::S, EKeys::Down, EKeys::SpaceBar }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftTriggerAxis), 0.f, 1.f);
-		if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_BK_Zil"), 0.7f); }
+		if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_BK_Zil"), 0.7f); StaffBell = 0.6f; }
 		TickBike(Dt, Push, Stop, Side, Held({ EKeys::LeftShift, EKeys::Gamepad_FaceButton_Bottom }));
 		if (BikeNow.V < 1.2 && BikeSince > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { LeaveBike(); }
 		TickTunnel(Dt);

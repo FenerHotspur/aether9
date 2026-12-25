@@ -83,6 +83,8 @@ namespace
 	}
 }
 
+double A9Base::FloorUp(double X, double Y) { double Up = 0.0; KindAt(X, Y, Up); return GroundUp(X, Y) + Up; }
+
 void AA9ExpeditionController::BuildBike(USceneComponent* Parent)
 {
 	if (Cycle.Frame || !Parent) { return; }
