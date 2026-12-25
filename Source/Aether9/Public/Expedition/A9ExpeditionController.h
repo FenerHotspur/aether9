@@ -291,11 +291,12 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Press;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> CountClock;
 	int32 CountShown = MAX_int32;
-	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> DishNeck;
-	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> DishFace;
+	/** Roketi izleyenler: [0] radyo çanağı, [1] teleskoplu film kamerası. */
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> TrackNeck[2];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> TrackHead[2];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cumulus;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Gulls;
-	float DishYaw = 0.f, DishPitch = 35.f, GullFear = 0.f;
+	float TrackYaw[2] = { 0.f, 40.f }, TrackPitch[2] = { 35.f, 12.f }, GullFear = 0.f;
 	bool bFairDay = false;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Grass;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> BirdLoop;
