@@ -32,6 +32,7 @@ s1=np.rot90(f_['sari'][:640]).astype('f');koy('cizgiS',cv2.resize(s1,(640,40)),7
 s2=cv2.resize(s1,(640,52));koy('boya',np.vstack([s2,s2[::-1,::-1],s2[:,::-1],s2[::-1]]),704,1728)          # geniş sarı boya: dur çizgisi, ok, yazı, bordür
 t=zemin(120,240,(70,58,46),20,60);[cv2.rectangle(t,(10+i*19,12),(20+i*19,108),(14,16,18),-1) for i in range(12)];koy('izgara',t,1348,1642)
 t=zemin(160,160,(92,72,54),14,60);cv2.circle(t,(80,80),74,(50,60,72),4,cv2.LINE_AA);[cv2.circle(t,(80,80),r_,(44,52,64),2,cv2.LINE_AA) for r_ in(56,38,20)];[cv2.line(t,(80,80),(int(80+72*math.cos(a)),int(80+72*math.sin(a))),(44,52,64),2,cv2.LINE_AA) for a in np.arange(0,6.28,.524)];koy('kapak',t,1592,1642)
+koy('cukur',cv2.resize(f_['cukur'],(400,464),interpolation=cv2.INTER_AREA).astype('f'),1560,640)
 cv2.imwrite(K+'T_DV_Yollar.png',A)
 exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Yollar'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 def duz(x0,x1,y0,y1,ad,z=.02,adim=7.):                                   # doku tekrar etmesin diye kareler çevrilir
@@ -91,7 +92,7 @@ boy(44.25,47.0,6.6,7.15,'boya');boy(47.5,50.25,-5.85,-5.3,'boya');boy(41.6,42.15
 for y0,y1 in((4.35,6.05),(-4.85,-3.15)): [boy(x,x+.36,y0,y1,'boya') for x in np.arange(44.35,50.2,.74)]
 [boy(51.9,53.6,y,y+.36,'boya') for y in np.arange(-2.2,3.6,.74)]
 ok(45.65,14.2,-90,('d','l','r'));ok(48.85,-12.9,90,('d','l','r'));ok(35.6,-.95,0,('d','l','r'));yazi('15',58.6,-.95,0,2.4,1.3);yazi('SPEED',61.6,-.95,0,1.6,2.1);yazi('15',45.65,36.6,-90,2.4,1.3);yazi('SPEED',45.65,33.6,-90,1.6,2.1)
-bordur(43.88,6.4,118,((6.4,16),));bordur(43.88,-46,-5.2,((-16,-5.2),));[bordur(50.62,a,b,((6.4,16),(51.4,53.4),(59.6,61.6))) for a,b in((6.4,53.4),(59.6,70.4),(76.6,121.2))];bordur(50.62,-46,-5.2,((-16,-5.2),))
+bordur(43.88,6.4,118,((6.4,16),));bordur(43.88,-46,-5.2,((-16,-5.2),));[bordur(50.62,a,b,((6.4,16),(51.4,53.4),(59.6,61.6))) for a,b in((6.4,53.4),(59.8,70.4),(76.6,121.2))];bordur(50.62,-46,-5.2,((-16,-5.2),))
 [kaldirim(41.7,42.8,a,b) for a,b in((8,40),)]
 for x,y in((44.32,17.2),(50.18,17.2),(44.32,-17.2),(50.18,-17.2),(44.32,60),(50.18,95)): q([(x-.24,y-.5,.034),(x+.24,y-.5,.034),(x+.24,y+.5,.034),(x-.24,y+.5,.034)],[bol('izgara',*v) for v in((0,1),(0,0),(1,0),(1,1))])
 for x,y in((46.,26.),(48.7,78.),(46.,-30.),(70.,-1.2),(88.,2.4)): k=20;q([(x+.38*math.cos(2*math.pi*j/k),y+.38*math.sin(2*math.pi*j/k),.035) for j in range(k)],[bol('kapak',.5+.46*math.cos(2*math.pi*j/k),.5+.46*math.sin(2*math.pi*j/k)) for j in range(k)])
@@ -99,6 +100,17 @@ for x,y in((46.,26.),(48.7,78.),(46.,-30.),(70.,-1.2),(88.,2.4)): k=20;q([(x+.38
 prof=[(0,.46),(.05,.50),(.05,.56),(0,.61),(.05,.66),(.05,.72),(0,.76)]
 for x in np.arange(105,133,2.): ku((x,-4.46,.32),(.15,.2,.95),'ahsap');[q([(x,-4.34+a0,z0),(x+2,-4.34+a0,z0),(x+2,-4.34+a1,z1),(x,-4.34+a1,z1)],[bol('celik',*v) for v in((0,1),(1,1),(1,0),(0,0))]) for (a0,z0),(a1,z1) in zip(prof,prof[1:])]
 ku((133,-4.46,.32),(.15,.2,.95),'ahsap')
+# --- çukurlar: tankerin ve taşıyıcıların döndüğü yerler; oyunda tekerlek girince sarsar (A9ExpeditionWalk.cpp, Pothole)
+CUK=((70.,123.0,20),(88.4,126.0,200),(100.4,-22.,95),(60.,-50.6,-10),(149.,-12.,80),(54.6,125.8,150))
+for no,(x,y,a) in enumerate(CUK):
+    c_,s_n=math.cos(math.radians(a)),math.sin(math.radians(a));g_=np.random.default_rng(no);k=22;R_=[g_.uniform(.80,.98) for _ in range(k)];P=[]
+    for j in range(k): t=2*math.pi*j/k;P.append((R_[j]*math.cos(t),R_[j]*math.sin(t)))
+    q([(x+(u*.94)*c_-(v*1.09)*s_n,y+(u*.94)*s_n+(v*1.09)*c_,.031) for u,v in P],[bol('cukur',.5+.5*u,.5-.5*v) for u,v in P])
+    for i in range(9): u,v=g_.normal(0,.75),g_.normal(0,.75);r=g_.uniform(.012,.032);ku((x+u,y+v,.03+r*.5),(r*2,r*1.5,r*1.3),'beton',D=np.array([[math.cos(i),-math.sin(i),0],[math.sin(i),math.cos(i),0],[0,0,1]]))
+# --- kırılmış bordür köşesi: park girişini kesen kamyonların işi; demiri dışarıda
+g_=np.random.default_rng(5)
+for i in range(46): u,v=g_.normal(0,.22),g_.normal(0,.55);r=g_.uniform(.012,.06)*(1 if i>5 else 1.8);a=i*1.3;ku((50.62+u,59.2+v,.025+r*.55),(r*2,r*1.6,r*1.4),'beton',D=np.array([[math.cos(a),-math.sin(a)*.9,.3],[math.sin(a),math.cos(a),-.2],[.1,.25,.95]]))
+for y,z in((59.75,.07),(59.72,.03)): bo((50.62,y,z),(50.58,y-.38,z+.05),.008,'kahve',6)
 # --- apronda park edilmez alanı
 for u in((97.4,100.6,128,128.12),(97.4,100.6,132.88,133),(97.4,97.52,128,133),(100.48,100.6,128,133)): boy(*u,'cizgiS',.038)
 [sekil([[(0,0),(3.0,1.1),(3.0,1.24),(0,.14)]],97.5,y,0,.038) for y in np.arange(128.2,131.8,.8)]

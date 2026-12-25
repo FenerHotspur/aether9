@@ -137,8 +137,11 @@ namespace
 		{ 69.0, 24.0, 7.6, 11.5 }, { 59.5, 28.0, 1.0, 0.95 },                                                                                                                                                                            // gölet, mola masası
 		{ 62.0, -42.0, 1.6, 1.6 }, { 92.0, -62.0, 4.0, 4.0 }, { 68.0, -62.0, 8.4, 5.9 },                                                                                                                                                   // izleme istasyonu
 		{ 126.5, 159.5, 2.8, 2.8 }, { 123.1, 158.5, 0.9, 3.2 }, { 139.0, 158.0, 4.6, 3.2 }, { 99.0, 156.0, 0.6, 0.6 },                                                                                                                         // hava alanı
-		{ 29.5, 62.0, 6.7, 9.2 }, { 62.0, 145.0, 5.3, 13.0 }, { 55.5, 158.3, 2.5, 0.9 }, { 137.0, 2.9, 0.35, 1.2 }, { 119.0, -4.4, 14.1, 0.14 } };                                                                                                                      // postane, lojman, barikat
+		{ 29.5, 62.0, 6.7, 9.2 }, { 62.0, 145.0, 5.3, 13.0 }, { 55.5, 158.3, 2.5, 0.9 }, { 137.0, 2.9, 0.35, 1.2 }, { 119.0, -4.4, 14.1, 0.14 }, { 62.2, 170.5, 1.9, 5.5 }, { 59.0, 170.5, 0.9, 2.4 } };                                                                                                                      // postane, lojman, barikat
 	const double Homes[] = { 84.0, 104.0, 124.0, 144.0 };
+	/** Yoldaki çukurlar: Tools/a9_dv_yol.py, CUK. Tekerlek içine girince araç hızına göre sarsılır. */
+	const FVector2D Pothole[] = { { 70.0, 123.0 }, { 88.4, 126.0 }, { 100.4, -22.0 }, { 60.0, -50.6 }, { 149.0, -12.0 }, { 54.6, 125.8 } };
+	bool InPothole(const FVector& P) { for (const FVector2D& H : Pothole) { if (FVector2D::DistSquared(FVector2D(P.X, P.Y), H) < 0.55 * 0.55) { return true; } } return false; }
 	bool InBlock(const FVector& L, double X, double Y, double HX, double HY, double Grow) { return FMath::Abs(L.X - X) < HX + Grow && FMath::Abs(L.Y - Y) < HY + Grow; }
 	bool Hits(const FVector& L, double Grow)
 	{
@@ -313,6 +316,16 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 		DriveV = 0.0;
 	}
 	else { VanAt = NewAt; VanYaw = NewYaw; }
+	int32 Down = 0;
+	for (int32 i = 0; i < 4; ++i) { if (InPothole(VanAt + FRotator(0.0, VanYaw, 0.0).RotateVector(FVector(i < 2 ? 0.0 : -Base, (i % 2 ? 0.80 : -0.80) * H, 0.0)))) { Down |= 1 << i; } }
+	if ((Down & ~DriveHoles) && V > 0.8)
+	{
+		const float Hard = FMath::Clamp(static_cast<float>(V) / 9.f, 0.15f, 1.f);
+		DriveJolt = 2.4f * Hard; DriveV *= 1.0 - 0.06 * Hard;
+		PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Metal_2"), 0.18f + 0.45f * Hard, 0.42f);
+		UE_LOG(LogA9Walk, Display, TEXT("[A9] CUKUR tekerlek %d, %.1f m/s"), Down, V);
+	}
+	DriveHoles = Down;
 	DriveJolt = FMath::FInterpTo(DriveJolt, 0.f, Dt, 5.f);
 	DriveAcc = FMath::FInterpTo(static_cast<float>(DriveAcc), static_cast<float>((DriveV - Before) / FMath::Max(Dt, 0.001f)), Dt, 4.f);
 	static const double Ratio[] = { 620.0, 600.0, 330.0, 205.0 };

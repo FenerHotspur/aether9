@@ -47,3 +47,11 @@ Gerçek kayıt adayı: freesound.org craigsmith 487161 (CC0, eski büyük kamyon
 | 04 kesik çizgi | Hava alanı yolu (3,05 m çizgi, 9,15 m boşluk); lagün üstündeki uzun yol AÇIK |
 | 05 sarı kenar çizgisi, orta refüjlü yol | AÇIK: üssün dışına çıkan uzun yol |
 | 06 kavşak | Kingfisher kavşağı: STOP, dur çizgisi, yaya geçidi, ok, hız yazısı, boyalı bordür, ızgara, taralı alan |
+
+## 16. aether9_weathering_damage_pack (4 resim, 2026-12-25 15:26)
+| Resim | Oyunda |
+|---|---|
+| 01 çukur, kırık bordür | Altı çukur, yalnız ağır araç yollarında (`Pothole`: tekerlek girince sarsıntı, yavaşlama, ses); park girişinde kırık bordür köşesi ve demiri |
+| 02 paslı çelik, yanık ızgara | AÇIK: bakım hangarı ve rampa ızgarası |
+| 03 hurdalık | `Tools/a9_dv_hurda.py`: şantiyenin ve lojmanın arkasında; levhalardaki kurum adı Cape Halcyon oldu |
+| 04 zemin ve duvar kiri | Hurdalığın döşemesi; duvardaki pas akıntısı ve yosun AÇIK |

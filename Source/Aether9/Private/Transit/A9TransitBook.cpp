@@ -70,7 +70,7 @@ FString A9TransitBook::Blocked(const FA9BaseRecord& B, const FQuote& Q, int32 Wa
 
 float A9TransitBook::Price(const FQuote& Q, bool bEasy)
 {
-	const float M = (Q.Fuel[LaunchFuel] > 0.0 ? RocketPrice : 0.f) + static_cast<float>((Q.Fuel[ShipFuel] + Q.Fuel[LanderFuel]) * 0.001) * ShipPerTonne + static_cast<float>(Q.Fuel[UpperFuel] * 0.001) * UpperPerTonne;
+	const float M = (Q.Fuel[LaunchFuel] > 0.0 ? RocketPrice : 0.f) + static_cast<float>((Q.Fuel[ShipFuel] + Q.Fuel[LanderFuel] + Q.Fuel[Methalox] + Q.Fuel[Xenon]) * 0.001) * ShipPerTonne + static_cast<float>(Q.Fuel[UpperFuel] * 0.001) * UpperPerTonne;
 	return FMath::RoundToFloat(bEasy ? M * 0.5f : M);
 }
 

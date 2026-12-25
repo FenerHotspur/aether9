@@ -1,0 +1,19 @@
+AETHER9 - Weathering, Damage, Rust & Grime Asset Pack (1969-1974)
+
+======================================================================
+
+FILE: 01_damaged_asphalt_and_broken_curbs.jpg
+CATEGORY: Damaged Asphalt & Broken Concrete Sidewalks
+PROMPT: Ultra-photorealistic wide cinematic close-to-midground reference photograph of severely weathered 1969-1974 coastal Florida asphalt road damage and broken concrete sidewalk kit at an aging NASA aerospace base. Deep crumbled potholes exposing crushed limestone aggregate, jagged black tar-sealed alligator cracks, spalled and shattered concrete curb corners exposing rusted rebar tips, weeds and crabgrass pushing through sidewalk expansion joints, loose gravel debris, sun-bleached faded yellow edge line flakes, crisp bright afternoon sunlight casting sharp shadows into cracks, strictly 1970s historical realism, 35mm Kodak film texture.
+
+FILE: 02_rusted_and_scorched_metal_steel.jpg
+CATEGORY: Rusted & Scorched Metal / Launch Pad Steel
+PROMPT: Ultra-photorealistic wide cinematic photograph of weathered, corroded, and scorched 1969-1974 NASA coastal Florida industrial metal and steel surfaces arranged inside an aging launch pad maintenance apron. Heavily salt-rusted riveted steel I-beams, flaking industrial yellow and battleship-gray painted corrugated hangar panels revealing deep orange iron oxide corrosion, exhaust-scorched blackened steel launch pad blast grates with peeling heat-blistered paint, corroded galvanized bolts and chains dripping rust streaks down stained concrete, humid afternoon sunlight, strictly 1960s-1970s aerospace realism, 35mm film grain.
+
+FILE: 03_broken_scrap_facility_props.jpg
+CATEGORY: Broken & Discarded Industrial Facility Props
+PROMPT: Ultra-photorealistic wide studio-like outdoor daylight photograph of a curated 1969-1974 NASA facility salvage yard corner packed with broken, dented, and discarded industrial props on cracked concrete. Crushed and rusted yellow 55-gallon chemical drums, bent and bullet-chipped faded caution signs, shattered glass industrial cage lamps, cracked concrete rubble chunks with bent rebar, frayed rubber power cables coiled over oil-stained wooden pallets, rusted broken toolboxes and dented metal buckets, coastal grass at the edges, crisp sunny afternoon light, strictly early-1970s realism, 35mm Kodak film grain.
+
+FILE: 04_surface_weathering_decals_and_grime.jpg
+CATEGORY: Surface Weathering Decals & Grime Reference
+PROMPT: Ultra-photorealistic high-angle orthographic reference photograph showing an aged 1969-1974 NASA hangar concrete floor and weathered stucco wall junction packed with authentic natural surface weathering decals and grime patterns. Dark iridescent motor oil leak pools, heavy vertical rust runoff streaks, curved black rubber tire skid marks, peeling painted safety stripe flakes, damp dark rainwater stain rings, subtle green coastal algae and moss creeping along damp concrete wall bases, scattered grit and fine sand, crisp flat daylight for PBR texture reference, strictly 1970s historical realism, 35mm film grain.
