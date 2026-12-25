@@ -357,7 +357,7 @@ void AA9ExpeditionController::TickSquirrel(float Dt, double S, const FVector2D& 
 		TrailFind(SquirrelTree.X, SquirrelTree.Y, Ts, Tw);
 		FVector2D C; double H;
 		TrailPoint(Ts - 2.5, C, H);
-		SquirrelNow = FVector(C.X - (Tw > 0 ? 5.6 : -5.6) * FMath::Sin(H), C.Y + (Tw > 0 ? 5.6 : -5.6) * FMath::Cos(H), 0.0);
+		SquirrelNow = FVector(C.X - (Tw > 0 ? 4.35 : -4.35) * FMath::Sin(H), C.Y + (Tw > 0 ? 4.35 : -4.35) * FMath::Cos(H), 0.0);
 		TrailFind(Me.X, Me.Y, Ts, Tw);                                    // arama yeri yolcuya döner
 	}
 	const double Far = FVector2D::Distance(Me, FVector2D(SquirrelNow.X, SquirrelNow.Y));
