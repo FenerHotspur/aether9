@@ -519,7 +519,9 @@ void AA9ExpeditionController::BuildSite()
 		auto Place = [&](const TCHAR* Name, double X, double Y, double Z, double Yaw)
 		{
 			const FVector2D P = MouthAt + FVector2D(X, -Y).GetRotated(260.0);
-			return AddMesh(FString(EdMesh) + TEXT("SM_DV_") + Name, Site, FTransform(FRotator(0.0, 260.0 + Yaw, 0.0), FVector(P.X, P.Y, Z + A9Base::GroundUp(X, Y)) * 100.0), false);
+			const FString Flat(Name);
+			const bool bFlat = Flat == TEXT("Cayir") || Flat == TEXT("Yollar") || Flat.StartsWith(TEXT("Gol"));      // zemin gölge düşürmez, gölge alır
+			return AddMesh(FString(EdMesh) + TEXT("SM_DV_") + Name, Site, FTransform(FRotator(0.0, 260.0 + Yaw, 0.0), FVector(P.X, P.Y, Z + A9Base::GroundUp(X, Y)) * 100.0), !bFlat);
 		};
 		// Üs mahalle mahalle kurulur; her yapı bir yola bağlıdır (Tools/a9_dv_yol.py). Z = 0,12: tünel yolunun zemini.
 		Place(TEXT("Cayir"), 0.0, 0.0, 0.12, 0.0);
@@ -534,7 +536,7 @@ void AA9ExpeditionController::BuildSite()
 			AddMesh(FString(EdMesh) + TEXT("SM_BH_Arazi"), Site, FTransform(FRotator(0.0, 260.0, 0.0), FVector(MouthAt, 0.12) * 100.0), false);
 			Place(TEXT("Vagon"), 125.5, 38.0, 0.13, -90.0);                     // bakımdaki iki araç; burnu kapıda ve burnu içeride
 			const FVector2D VanSpot = MouthAt + FVector2D(115.5, -44.0).GetRotated(260.0);
-			AddMesh(FString(EdMesh) + TEXT("SM_TN_Van"), Site, FTransform(FRotator(0.0, 350.0, 0.0), FVector(VanSpot, 0.13 + A9Base::GroundUp(115.5, 44.0)) * 100.0), false);
+			AddMesh(FString(EdMesh) + TEXT("SM_TN_Van"), Site, FTransform(FRotator(0.0, 350.0, 0.0), FVector(VanSpot, 0.13 + A9Base::GroundUp(115.5, 44.0)) * 100.0), true);
 		}
 		Place(TEXT("Hurda"), 60.5, 170.5, 0.10, 0.0);                       // şantiyenin söküntüsü, lojmanın arkasında
 		Place(TEXT("Kontrol"), 75.0, 104.0, 0.12, 0.0);                      // 2. görev kontrol: otoparkın karşısında
@@ -567,7 +569,7 @@ void AA9ExpeditionController::BuildSite()
 			Lot->SetNumCustomDataFloats(1);
 			Lot->SetupAttachment(Site);
 			Lot->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-			Lot->SetCastShadow(false);
+			Lot->SetCastShadow(true);
 			Lot->RegisterComponent();
 			for (const A9Base::FCar& Car : A9Base::Cars())
 			{
@@ -595,7 +597,7 @@ void AA9ExpeditionController::BuildSite()
 		H->SetStaticMesh(PlantMesh);
 		H->SetupAttachment(Site);
 		H->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		H->SetCastShadow(false);
+		H->SetCastShadow(Plant.bTree);
 		if (!Plant.bTree) { H->SetCullDistances(45000, 80000); }
 		H->RegisterComponent();
 		TArray<FTransform> T;

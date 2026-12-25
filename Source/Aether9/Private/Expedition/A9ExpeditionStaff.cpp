@@ -116,6 +116,7 @@ void AA9ExpeditionController::TickStaff(float Dt)
 				AA9CrewBody* B = GetWorld()->SpawnActor<AA9CrewBody>();
 				if (!B || !B->Init(Jobs[i].Person)) { S.bMissing = true; if (B) { B->Destroy(); } continue; }
 				bMade = true;
+				if (UPrimitiveComponent* Skin = Cast<UPrimitiveComponent>(B->GetRootComponent())) { Skin->SetCastShadow(true); }      // dışarıda gerçek gölge; odalarda ışık pişmiştir
 				S.Body = B; S.bFirst = true; S.Hip = B->HipUp();
 				FVector2D P; double In; bool bGo;
 				StaffAt(Jobs[i], Clock, P, S.Stop, In, bGo);
