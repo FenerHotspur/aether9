@@ -83,7 +83,7 @@ for ad,s in(('KapiSag',1),('KapiSol',-1)):                   # menteşe: x=-3, y
     ic2=(lambda a_,t:IC(a_,t)) if s>0 else (lambda a_,t:IC(1-a_,t))
     p=kutu(-4,0,y0,y1,5,YZ,dict(arka=ic2,on=BOYA));m=y0+4 if s>0 else y1-4;p+=kutu(-7.5,-6,m-1.2,m+1.2,96,122)+kutu(-6,-4,m-1,m+1,97,100)+kutu(-6,-4,m-1,m+1,118,121);yaz(ad,p)
 for n,o in O.items():
-    bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.export_scene.fbx(filepath=P+'SM_A7_%s.fbx'%n,use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=1.,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP')
+    bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.export_scene.fbx(filepath=P+'SM_A7_%s.fbx'%n,use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP')
 # önizleme
 sc=bpy.context.scene;O['KapiSag'].location=(-3,-YG,0);O['KapiSag'].rotation_euler=(0,0,np.radians(115));O['KapiSol'].location=(-3,YG,0);O['KapiSol'].rotation_euler=(0,0,np.radians(-115))
 cd=bpy.data.cameras.new('c');cm=bpy.data.objects.new('c',cd);sc.collection.objects.link(cm);sc.camera=cm;cd.clip_end=5000;cd.lens=58
