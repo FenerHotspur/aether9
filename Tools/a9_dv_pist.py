@@ -17,7 +17,7 @@ koy('direk',ac(S,[(2028,830),(2042,830),(2040,1025),(2026,1025)],50,500),1812,56
 koy('bant',ac(S,[(298,500),(314,500),(330,820),(314,820)],50,900),1866,564);koy('bez1',ac(S,[(345,425),(384,424),(386,484),(345,486)],150,200),1136,958);koy('bez2',ac(S,[(392,426),(420,436),(405,478),(392,480)],150,200),1290,958);koy('varilk',ac(S,[(1790,905),(1822,905),(1822,955),(1790,955)],140,180),1444,958);koy('varilm',ac(S,[(1830,900),(1856,900),(1856,950),(1830,950)],140,180),1588,958)
 for i,(ad,c) in enumerate(dict(ray=(150,128,112),siyah=(40,42,42),celik=(134,138,138),kirmizi=(158,30,24),yesil=(86,108,84),beyaz=(206,204,192),turuncu=(196,78,40),sari=(204,160,34)).items()): koy(ad,np.float32(c[::-1])*(1+gur(90,90,4,.3)),i*94,1364)
 cv2.imwrite(K+'T_DV_Pist.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Pist'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Pist'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 def pl(p,ad,uv=((0,1),(1,1),(1,0),(0,0))): q(p,[bol(ad,*v) for v in uv])
 # zemin ve pist
 for i in range(-3,7):

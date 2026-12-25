@@ -27,7 +27,7 @@ S[448:518,1446:1610]=S[448:518,1282:1446][:,::-1];S=S.copy();p=ac(S,[(1300,415),
 koy('sirt',ac(Kl,[(420,250),(830,240),(990,900),(500,1010)],320,400),0,442);koy('otur',ac(Kl,[(490,1010),(980,920),(1270,1040),(780,1160)],400,240),324,442);koy('duvar',ac(I_,[(1950,250),(2050,210),(2050,420),(1960,440)],300,300),728,668);koy('tavan',ac(I_,[(960,30),(1580,30),(1500,92),(1050,92)],600,120),324,686);koy('kutu',ac(I_,[(5,640),(420,600),(420,740),(5,790)],400,200),1032,668);koy('zem',ac(I_,[(1050,1190),(1520,1190),(1640,1440),(930,1440)],400,300),1436,548)
 for i,(ad,c) in enumerate(dict(siyah=(26,26,27),krom=(186,188,188),krem=(200,198,186),deri=(74,64,56),lastik=(40,40,40),turuncu=(236,110,40)).items()): koy(ad,np.float32(c[::-1])*(1+gur(90,90,4,.25)),i*94,980)
 cv2.imwrite(K+'T_DV_Kabin.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Kabin'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Kabin'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 def bit(ad): fbx(ad);V.clear();F.clear();U.clear();M.clear()
 UV4=((0,1),(1,1),(1,0),(0,0))
 # --- ön göğüs: yüzü geriye (-x) bakar; sürücü sol (+y)

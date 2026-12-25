@@ -19,7 +19,7 @@ koy('cam1',ac(S24,[(304,367),(394,367),(394,467),(304,467)],240,240),404,1116);k
 im=Image.new('L',(1500,150),0);ImageDraw.Draw(im).text((750,78),'HALCYON RANGE OPTICS   STATION 4',font=F_(92),fill=255,anchor='mm');t=np.asarray(im.resize((500,50),Image.LANCZOS)).astype('f')[...,None]/255*.85;koy('yazi',b[300:350,:].repeat(2,1)[:, :500]*(1-t)+30*t,204,1360)
 for i,(ad,c) in enumerate(dict(siyah=(32,33,34),celik=(120,124,124),pas=(92,64,48),sari=(196,152,30),koyu=(58,60,60)).items()): koy(ad,np.float32(c[::-1])*(1+gur(90,90,4,.25)),204+i*94,1414)
 cv2.imwrite(K+'T_DV_Agir.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Agir'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Agir'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 def bit(ad): fbx(ad);V.clear();F.clear();U.clear();M.clear()
 UV4=((0,1),(1,1),(1,0),(0,0))
 def pl(p,ad,uv=UV4): q(p,[bol(ad,*v) for v in uv])

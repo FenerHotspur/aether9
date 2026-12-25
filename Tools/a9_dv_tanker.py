@@ -32,7 +32,7 @@ yazi('tankyazi',1400,120,0,FH+8,[((700,62),'FLAMMABLE  -  AVIATION FUEL  RP-1 / 
 im=Image.new('RGB',(128,128),(206,212,214)[::-1]);d=ImageDraw.Draw(im);d.polygon([(64,3),(125,64),(64,125),(3,64)],fill=(176,34,30),outline=(240,240,236));d.rectangle([22,48,106,80],fill=(238,238,232));d.text((64,64),'1223',font=F_(30),fill=(20,20,20),anchor='mm');koy('levha',np.asarray(im)[:,:,::-1],1840,FH+76)
 for i,(ad,c) in enumerate(dict(beyaz=(214,212,204),koyu=(28,28,28),krom=(150,152,152),amber=(214,120,20),lastik=(38,37,36),cam=(60,72,78),pas=(96,74,58),gri=(120,122,120),kirmizi=(140,24,20)).items()): koy(ad,np.float32(c[::-1])*(1+gur(120,120,5,.35)),i*126,FH+230,90 if ad in('krom','cam') else 235)
 cv2.imwrite(K+'T_DV_Tanker.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Tanker'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Tanker'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 def fu(P): p=(proj(np.array(P,float))-(OX,OY))*SK;return [(min(max(a,1),FW-2)/2048,min(max(b,1),FH-2)/2048) for a,b in p]
 def iki(P,ters=False,uv=None):                       # sağ yan resimden, sol yan onun aynası
     P=[tuple(p) for p in P];uv=uv or fu(P);R_=[(a,-b,c) for a,b,c in P];s=-1 if ters else 1;q(P[::s],uv[::s]);q(R_[::-s],uv[::-s])

@@ -19,7 +19,7 @@ L([(-.125,.030),(-.060,.048),(-.030,.066),(.004,.064),(.026,.042),(.040,.010),(.
 koy('zemin',np.float32((138,150,154))+gur(300,300,1.,12)+gur(300,300,12,90),0,606)
 for i,(ad,c) in enumerate(dict(celik=(140,142,142),koyu=(48,48,48),cati=(120,118,112)).items()): koy(ad,np.float32(c[::-1])*(1+gur(90,90,4,.3)),304+i*94,672)
 cv2.imwrite(K+'T_DV_Kontrol.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Kontrol'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Kontrol'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 W,De,Z1,Z2,Z3=18.,12.,4.6,8.0,13.0;YZ=[(1,0,W,De),(0,1,De,W),(-1,0,W,De),(0,-1,De,W)]
 def f_(i):                                                               # i. cephenin yerel ekseni: u sağa, v dışa
     c,s=[(1,0),(0,1),(-1,0),(0,-1)][i];d=De if i%2==0 else W;return lambda u,v,z:(u*c+(d+v)*s,u*s-(d+v)*c,z)

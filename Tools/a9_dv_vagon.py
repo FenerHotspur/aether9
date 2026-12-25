@@ -27,7 +27,7 @@ koy('foto',f,0,0,215)
 im=Image.new('RGB',(480,240),(196,206,196));d=ImageDraw.Draw(im);d.rectangle([8,8,471,231],outline=(40,84,120),width=8);d.text((240,140),'CH 1969',font=F_(150),fill=(40,84,120),anchor='mm');d.text((240,38),'CAPE HALCYON',font=F_(44),fill=(150,50,34),anchor='mm');koy('plaka',np.asarray(im)[:,:,::-1].astype('f'),0,1124)
 for i,(ad,c) in enumerate(dict(mavi=(112,146,168),koyu=(26,27,28),krom=(168,170,170),kirmizi=(150,24,20),cam=(66,78,82),lastik=(36,36,35)).items()): koy(ad,np.float32(c[::-1])*(1+gur(90,90,4,.25)),484+i*94,1124,90 if ad in('cam','krom') else 235)
 cv2.imwrite(K+'T_DV_Vagon.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Vagon'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Vagon'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 def fu(P): p=(proj(np.array(P,float))-(OX,OY))*SK;return [tuple(np.clip(c,1,(1978,1118))/2048) for c in p]
 G=np.array([[(x,y,z) for y,z in k] for x,k in KES]);n=5;H=[]                                                    # ara kesitler: yansıtma her karede doğru kalsın
 for a,b in zip(G,G[1:]): H+=[a*(1-i/n)+b*i/n for i in range(n)]

@@ -16,7 +16,7 @@ l=np.float32((210,216,214))+gur(240,320,1.2,8);l[:86]=np.float32((36,38,158))+gu
 w=np.float32((34,46,40))+gur(500,500,2,14)+gur(500,500,30,240);yo=cv2.GaussianBlur(rg.normal(0,1,(500,500)).astype('f'),(0,0),9)*22;m=np.clip((yo-1.15)*1.6,0,1)[...,None];koy('su',w*(1-m)+(np.float32((44,118,98))+gur(500,500,1.5,60))*m,0,650,(np.clip(m[...,0]*255,0,220)).astype('uint8'))
 for i,(ad,c) in enumerate(dict(yesil=(84,112,46),sari=(128,122,60),kahve=(88,52,30),pas=(108,62,42),halat=(160,140,104),koyu=(34,32,30)).items()): koy(ad,np.float32(c[::-1])*(1+gur(90,90,4,.35)),504+i*94,650)
 cv2.imwrite(K+'T_DV_Iskele.png',A)
-exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Iskele'"));exec(s_[s_.index("def fbx(ad)"):s_.index("fbx('SM_DV_Sokak')")])
+exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Iskele'"));exec(s_[s_.index("def zem("):s_.index("fbx('SM_DV_Sokak')")])
 # --- gölet ve toprak set
 n=40;cx,cy=.6,-3.0;rr=[1+.07*math.sin(3*t)+.05*math.cos(5*t+1) for t in np.arange(n)*2*math.pi/n];H=lambda s,z:[(cx+7.2*s*rr[j]*math.cos(2*math.pi*j/n),cy+4.8*s*rr[j]*math.sin(2*math.pi*j/n),z) for j in range(n)]
 RZ=[H(1.62,0.),H(1.42,.22),H(1.24,.52),H(1.10,.50),H(.96,.15)]
