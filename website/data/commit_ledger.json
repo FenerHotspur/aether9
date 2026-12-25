@@ -6009,95 +6009,118 @@
     "c372c4e": {
       "date": "2026-12-25",
       "kind": "game",
-      "area": "GAMEPLAY",
-      "areas": [],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "area": "GRAPHICS",
+      "areas": [
+        "GRAPHICS"
+      ],
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Looked at in the editor game; graphics card 5.4 to 5.6 ms at 1280x720.",
+      "limits": "",
+      "summary": "Natural puddles, a meadow and denser grass at the tunnel gate.",
+      "update": "the-way-to-the-rocket",
+      "reviewed": true
     },
     "0927608": {
       "date": "2026-12-25",
       "kind": "game",
       "area": "GRAPHICS",
       "areas": [
-        "GRAPHICS"
+        "GRAPHICS",
+        "BUG FIXES"
       ],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Before and after pictures from the editor game.",
+      "limits": "",
+      "summary": "Nine materials of the launch site got the missing setting for repeated meshes: bushes and fence are no longer black.",
+      "update": "the-way-to-the-rocket",
+      "reviewed": true
     },
     "f96fa9f": {
       "date": "2026-12-25",
       "kind": "game",
       "area": "GRAPHICS",
       "areas": [
-        "GRAPHICS"
+        "GRAPHICS",
+        "AUDIO"
       ],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Looked at in day and dawn light in the editor game.",
+      "limits": "The bird sound was not listened to in the game.",
+      "summary": "Light with bounces computed beforehand for both rooms; sun through the gate, grass, birds.",
+      "update": "the-way-to-the-rocket",
+      "reviewed": true
     },
     "6f579ba": {
       "date": "2026-12-25",
       "kind": "game",
-      "area": "GRAPHICS",
+      "area": "ENVIRONMENTS",
       "areas": [
+        "ENVIRONMENTS",
         "GRAPHICS"
       ],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Compiled later the same day; door, clock and corridor seen in the editor game.",
+      "limits": "This commit itself was not compiled when it was made.",
+      "summary": "Underground corridor with door, clock and signs; first launch moved to a clear morning.",
+      "update": "the-way-to-the-rocket",
+      "reviewed": true
     },
     "3df25ff": {
       "date": "2026-12-25",
       "kind": "game",
-      "area": "AUDIO",
+      "area": "ENVIRONMENTS",
       "areas": [
+        "ENVIRONMENTS",
         "AUDIO",
-        "GRAPHICS"
+        "GAMEPLAY"
       ],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Compiled and looked at later the same day.",
+      "limits": "This commit itself was not compiled when it was made.",
+      "summary": "Exit tunnel as the new start of the walk to the rocket: model, materials, echoing steps.",
+      "update": "the-way-to-the-rocket",
+      "reviewed": true
     },
     "8cab6ca": {
       "date": "2026-12-25",
       "kind": "game",
-      "area": "GAMEPLAY",
-      "areas": [],
+      "area": "ENGINEERING",
+      "areas": [
+        "ENGINEERING"
+      ],
       "verification": [],
       "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
+      "limits": "A document. Nothing in the game changed with this commit.",
+      "summary": "Plan for the launch facility rooms from the owner's six pictures.",
       "update": null,
-      "reviewed": false
+      "reviewed": true
     },
     "77c78d1": {
       "date": "2026-12-25",
       "kind": "game",
-      "area": "GAMEPLAY",
-      "areas": [],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "area": "ENVIRONMENTS",
+      "areas": [
+        "ENVIRONMENTS",
+        "GAMEPLAY"
+      ],
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Compiled later the same day; wheel and leaf seen moving in the editor game.",
+      "limits": "Moved by a test command, not by a player.",
+      "summary": "Pressure door with a wheel for the inner door of the airlock in the Moon base.",
+      "update": "the-way-to-the-rocket",
+      "reviewed": true
     },
     "d2c6555": {
       "date": "2026-12-25",
@@ -6106,14 +6129,65 @@
       "areas": [
         "GAMEPLAY"
       ],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
+      "verification": [
+        "packaged"
+      ],
+      "evidence": "Film photographed in package v39.",
+      "limits": "",
+      "summary": "Film Touchdown re-cut: after the landing the engines stay off.",
+      "update": "the-way-to-the-rocket",
+      "reviewed": true
     },
     "6a21041": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "RELEASES",
+      "areas": [
+        "RELEASES"
+      ],
+      "verification": [
+        "packaged"
+      ],
+      "evidence": "Package v39: 206 of 206 software checks, ten speed measurements.",
+      "limits": "",
+      "summary": "Scripts and texts for Demo v39; cooling garment in a darker, truer colour.",
+      "update": "the-way-to-the-rocket",
+      "reviewed": true
+    },
+    "35bc42e": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "GAMEPLAY",
+      "areas": [
+        "GAMEPLAY",
+        "AUDIO"
+      ],
+      "verification": [
+        "packaged"
+      ],
+      "evidence": "Both films were started by command and photographed in package v39.",
+      "limits": "The moments in the game that start them were not played through.",
+      "summary": "Two films from the owner's videos: Touchdown after the first safe landing on Mars, Home after splashdown.",
+      "update": "the-way-to-the-rocket",
+      "reviewed": true
+    },
+    "1e6f700": {
+      "date": "2026-12-25",
+      "kind": "game",
+      "area": "COCKPIT",
+      "areas": [
+        "COCKPIT"
+      ],
+      "verification": [
+        "editor"
+      ],
+      "evidence": "Looked at in the running editor game; readable in the pictures of package v39.",
+      "limits": "Not operated by hand.",
+      "summary": "Launch pad alarm box gets its own lamp so the sign can be read.",
+      "update": "the-way-to-the-rocket",
+      "reviewed": true
+    },
+    "b07853e": {
       "date": "2026-12-25",
       "kind": "game",
       "area": "GAMEPLAY",
@@ -6125,27 +6199,11 @@
       "update": null,
       "reviewed": false
     },
-    "35bc42e": {
+    "ae71487": {
       "date": "2026-12-25",
       "kind": "game",
       "area": "GAMEPLAY",
-      "areas": [
-        "GAMEPLAY"
-      ],
-      "verification": [],
-      "evidence": "",
-      "limits": "No test is stated in the commit.",
-      "summary": "",
-      "update": null,
-      "reviewed": false
-    },
-    "1e6f700": {
-      "date": "2026-12-25",
-      "kind": "game",
-      "area": "COCKPIT",
-      "areas": [
-        "COCKPIT"
-      ],
+      "areas": [],
       "verification": [],
       "evidence": "",
       "limits": "No test is stated in the commit.",
