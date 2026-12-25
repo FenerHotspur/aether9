@@ -144,7 +144,7 @@ if(!hit){
  if(d.z<.6){float p=d.z<0.?max(-disc/(2.*R),0.):h;float w=smoothstep(12.,70.,h);float qz=exp(-abs(d.z)/.085)*.5;w*=d.z<0.?lerp(1.-qz,1.,smoothstep(110.,190.,h)):qz;
   float3 tn=normalize(float3(0,0,R+h)-d*b);float ts=dot(tn,sun);float gu=lerp(1.,smoothstep(-.12,.10,ts),smoothstep(110.,190.,h));float3 al=lerp(float3(1.,1.,1.),lerp(float3(1.5,.52,.16),float3(1.,1.,1.),smoothstep(-.05,.22,ts)),smoothstep(110.,190.,h));
   col+=w*gu*(exp(-p/15.)*float3(.16,.38,.95)*.9+exp(-p/4.)*float3(.6,.72,.8)*.55*al+exp(-p/38.)*float3(.03,.13,.62)*lerp(.35,.55,smoothstep(110.,190.,h)));
-  col+=smoothstep(110.,190.,h)*(1.-gu)*exp(-pow((p-92.)/6.,2.))*float3(.30,1.,.42)*.018;}   // gece: 92 km'de yeşilimsi hava parıltısı
+  col+=smoothstep(110.,190.,h)*(1.-gu)*(exp(-pow((p-97.)/5.,2.))*float3(.30,1.,.42)*.030+exp(-pow((p-87.)/7.,2.))*float3(1.,.74,.20)*.026+exp(-p/30.)*float3(.10,.30,.80)*.010);}   // gece: oksijenin yeşili 97 km'de, sodyum ve OH'nin altın rengi 87 km dolayında (sahibin A9-E-NGT-001 resmi)
  if(inside<.5) col+=(smoothstep(.99990,.99997,sd)*14.+pow(sd,1500.)*2.+pow(sd,90.)*.18)*float3(1.,.93,.82)*(1.-Safak.x);
  if(h<8.8&&d.z>0.){float t=(9.-h)/max(d.z,.04);float2 ks=lerp(float2(1.,1.),float2(.42,1.7),step(.001,Safak.x));float4 q=KAR((d.xy*t+float2(RangeKm.x,3.))*ks/70.,clamp(log2(t/20.),0.,6.));col=lerp(col,float3(.86,.88,.90)*bl,smoothstep(.45,.95,q.g)*.42*exp(-t/70.)*bk0);}
  if(h<2.2&&d.z>0.){float t=(2.2-h)/max(d.z,.02);float2 q=(d.xy*t+float2(RangeKm.x,0.));float n=KAR(q/9.,clamp(log2(t/5.),0.,6.)).g*.6+KAR(q/31.,2.).g*.45+(KAR(q/2.1,clamp(log2(t/1.2),0.,7.)).g-.5)*.22+.06;float k=smoothstep(.56,.86,n);col=lerp(col,lerp(float3(.62,.66,.71),float3(.95,.93,.90),smoothstep(.7,1.,n))*bl+float3(.25,.15,.05)*pow(sd,5.),k*exp(-t/26.)*.9*bk0);}
@@ -189,7 +189,14 @@ if(!hit){
 #define VH(q) (Bulut.SampleLevel(BulutSampler,float2(frac((qi+(q).x)*.25+Clock.x*.000012),((q).y-.5)*.24547+.5),max(ml-3.,0.)).r+(Iz.SampleLevel(IzSampler,(q)*float2(19.546,9.596),max(ml,1.)).r-.5)*.34)
 #define VB(q,l) (iki?V1.SampleLevel(V1Sampler,q,l):V0.SampleLevel(V0Sampler,q,l)).rgb
 #define VS(q,l) (mo>.001?lerp(VB(q,l),float3(.80,.83,.87)*(.30+.80*pow(saturate(VH(q)*1.05),1.35)),smoothstep(.66-.44*mo,1.00-.30*mo,VH(q))*.96):VB(q,l))
-   float3 v=VS(vu,ml);float t=min(v.r,min(v.g,v.b));float ns=dot(n,sun);float sz=max(ns,.16);float2 sh=float2(dot(sun,normalize(float3(n.z,0.,-n.x))),sun.y)/sz;float2 km=float2(1./10007.5,1./4913.);
+   float3 v=VS(vu,ml);
+   // Kasırga (sahibin A9-E-HUR-001 resmi): yalnız hava bozukken, Atlantik'in ortasında. Kuzey yarıkürede saat yönünün tersine döner; göz açık, duvarı güneşe göre gölgeli.
+   if(DunyaHava.x>.001){float2 kp=float2(ax-3400.-Clock.x*.004,cr-140.);kp.x-=round(kp.x/40030.)*40030.;float kr=length(kp);if(kr<760.){float ka=atan2(-kp.y,kp.x)+Clock.x*.0006*saturate(60./(kr+40.)),kl=log(max(kr,8.)/20.);
+    float2 ks=float2(cos(ka+kl*1.9),sin(ka+kl*1.9));float kb=f.vn(float3(ks*3.2,kl*2.2))*.55+f.vn(float3(ks*8.5+3.,kl*6.))*.30+f.vn(float3(kp/26.,9.))*.15;
+    float ko=smoothstep(700.,210.,kr);float kv=saturate(smoothstep(.62-.72*ko,.92-.62*ko,kb))*smoothstep(18.,34.,kr+7.*(f.vn(float3(kp/9.,2.))-.5));
+    float2 kn=kp/max(kr,1.);float kd=dot(kn,float2(dot(sun,normalize(float3(n.z,0.,-n.x))),sun.y));float duvar=smoothstep(62.,34.,kr)*smoothstep(12.,28.,kr);
+    float3 kc=float3(.80,.83,.87)*(.74+.30*kb+.10*ko)*(1.-duvar*(.30+.45*kd));v=lerp(v,lerp(v*.55+float3(.012,.030,.045),kc,kv),smoothstep(.10,.55,DunyaHava.x)*max(kv,smoothstep(70.,20.,kr)));}}
+   float t=min(v.r,min(v.g,v.b));float ns=dot(n,sun);float sz=max(ns,.16);float2 sh=float2(dot(sun,normalize(float3(n.z,0.,-n.x))),sun.y)/sz;float2 km=float2(1./10007.5,1./4913.);
    float3 vp=VS(vu+sh*2.4*km,ml),vq=VS(vu+sh*7.5*km,ml);float t1=min(vp.r,min(vp.g,vp.b)),t2=min(vq.r,min(vq.g,vq.b));
    float bu=smoothstep(.13,.50,t);
    // 250 m ayrıntı: gerçek bulut kareleri, iki yönde karışır (tekrar görünmez); yakından bakınca belirir
@@ -201,7 +208,7 @@ if(!hit){
    float3 Hn=normalize(sun-d);float ch=max(dot(n,Hn),.05);float ta=(1.-ch*ch)/(ch*ch);float ru=.020+.016*f.vn(float3(K/140.,8.));float gl=exp(-ta/ru)/(ch*ch*ch*ch)*(.02+.98*pow(1.-saturate(dot(-d,Hn)),5.))*.9;
    float li=Gece.SampleLevel(GeceSampler,float2(frac(ax/40030.),vu.y),clamp(log2(fp/4.9),0.,6.)).r;
    v=lerp(v,dot(v,float3(.30,.55,.15))*float3(1.15,1.18,1.22),bu*.75);v+=float3(.0,.020,.075)*de*(1.-saturate(t*4.));      // bembeyaz bulut, derin mavi deniz
-   float3 vv=v*1.36*gr*gn*(.34+.78*saturate(ns*1.25))+gr*gl*de*gn+float3(1.,.70,.36)*pow(li,1.5)*1.25*(1.-smoothstep(-.10,.05,ns))*(1.-bu*.75)+float3(.010,.014,.024)*t*(1.-gn);
+   float3 vv=v*1.36*gr*gn*(.34+.78*saturate(ns*1.25))+gr*gl*de*gn+(lerp(float3(1.,.62,.27),float3(1.,.86,.65),saturate(li*1.15-.35))*pow(li,1.35)*1.55*(1.-bu*.88)+float3(1.,.62,.30)*pow(li,.55)*bu*(1.-bu*.45)*.30)*(1.-smoothstep(-.14,.04,ns))+float3(.010,.014,.024)*t*(1.-gn);
    s=lerp(s,vv,vi);hk=lerp(hk,float3(.13,.42,1.12)*gr*gn,vi);hi=lerp(hi,.045+.90*exp(-gz*5.6),vi);
   }}
  s=lerp(s,hk,lerp(lo,hi,k));
