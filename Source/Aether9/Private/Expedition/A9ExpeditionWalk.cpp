@@ -553,6 +553,7 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	if (TunnelHum) { TunnelHum->SetVolumeMultiplier(FMath::Max((Silo.Num() ? 0.12f : 0.30f) * InTunnel(), 0.001f)); }
 	const double Along = ToTunnel(WalkAt).X;
 	TickLake(Dt);
+	TickLakeFriend(Dt);
 	TickSilo(Dt);
 	TickTrail(Dt);
 	TickStaff(Dt);
@@ -704,7 +705,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	{
 		// 1 otur, 2 kalk, 3 balık şimdi sıçrasın, 4 radyo, 5 istasyon <yön>, 6 kitap aç ya da kapat, 7 sayfa <yön>, 8 bakış <yön> <yukarı>
 		if (A == 1.f) { SitDown(); } else if (A == 2.f) { StandUp(); } else if (A == 3.f) { FishIn = 0.f; } else if (A == 4.f) { LakeRadio(0); } else if (A == 5.f) { LakeRadio(B < 0.f ? -1 : 1); }
-		else if (A == 6.f) { LakeRead(0); } else if (A == 7.f) { LakeRead(B < 0.f ? -1 : 1); } else if (A == 8.f) { WalkYaw = B; WalkPitch = C; }
+		else if (A == 6.f) { LakeRead(0); } else if (A == 7.f) { LakeRead(B < 0.f ? -1 : 1); } else if (A == 8.f) { WalkYaw = B; WalkPitch = C; } else if (A == 9.f) { FriendStill = 60.f; }
 		return LakeText();
 	}
 	else if (Command == TEXT("vinc"))

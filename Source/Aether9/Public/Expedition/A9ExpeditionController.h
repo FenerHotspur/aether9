@@ -447,6 +447,11 @@ private:
 	bool IsLakeReading() const;
 	void Splash(const FVector& At, float Size);
 	FString LakeText() const;
+	/** Kıpırdamadan oturanın yanına sincap gelir; ani hareket onu kaçırır. */
+	void TickLakeFriend(float Dt);
+	int32 FriendDo = 0;                       // 0 yok, 1 gelir, 2 yanında yer, 3 dikilip bakar, 4 kaçar
+	float FriendFor = 0.f, FriendStill = 0.f, FriendWay = 0.f, FriendRest = 0.f, FriendYaw = 0.f;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Friend[5];
 	FVector InTunnelFrame(const FVector& P) const;
 	bool bSeated = false;
 	float SeatFor = 0.f, FishIn = 6.f, FishAge = -1.f;
