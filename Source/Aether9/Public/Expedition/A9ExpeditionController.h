@@ -14,6 +14,7 @@
 #include "Expedition/A9TrajectorySimulation.h"
 #include "GameFramework/Actor.h"
 #include "Spacecraft/A9CraftWear.h"
+#include "Expedition/A9BikeSim.h"
 #include "A9ExpeditionController.generated.h"
 
 DECLARE_LOG_CATEGORY_EXTERN(LogA9Expedition, Log, All);
@@ -30,6 +31,7 @@ class ULightComponent;
 class UPointLightComponent;
 class UMaterialInstanceDynamic;
 class UMaterialParameterCollection;
+class UPoseableMeshComponent;
 class UStaticMeshComponent;
 
 float A9EarthMood(double Seconds);
@@ -42,7 +44,23 @@ namespace A9Base
 	bool HitsCar(const FVector& L, double Grow);
 	/** Rampaya doğru yükselen arazinin yüksekliği, m (tünel ekseni). */
 	double GroundUp(double X, double Y);
+	/** Yoldaki çukurun derinliği (0 ya da eksi, m). */
+	double PotholeDepth(double X, double Y);
 }
+
+/** Bisikletin hareketli parçaları. */
+USTRUCT()
+struct FA9BikeParts
+{
+	GENERATED_BODY()
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Frame;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Fork;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Wheel[2];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Crank;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Pedal[2];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Needle;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Stones;
+};
 
 /** Vincin hareketli parçaları. */
 USTRUCT()
@@ -314,6 +332,31 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RideMesh[RideCount];
 	int32 RideNow = 0;
 	float DriveAir = 95.f;
+	// ---- bisiklet (A9ExpeditionBike.cpp)
+	void BuildBike(USceneComponent* Parent);
+	void ClearBike();
+	void EnterBike();
+	void LeaveBike();
+	void TickBike(float Dt, float Pedal, float Brake, float Turn, bool bSprint);
+	void PoseBike(float Brake);
+	bool AtBike(const FVector& L) const;
+	bool NearBike() const;
+	bool BikeFits(const FVector& L) const;
+	FVector AtTunnel(const FVector& L) const;
+	void PutWalker(const FVector& L);
+	bool WalkerFits() const;
+	FString BikeText() const;
+	static constexpr int32 BikeSounds = 7;
+	UPROPERTY(Transient) FA9BikeParts Cycle;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> BikeLoop[BikeSounds];
+	UPROPERTY(Transient) TObjectPtr<UPoseableMeshComponent> BikeHand[2];      // 0 sağ, 1 sol
+	FTransform BikeBones[2][16];
+	A9Bike::FState Ride;
+	bool bBike = false;
+	FVector BikeTestIn = FVector::ZeroVector;
+	float BikeMix[BikeSounds] = {}, BikeSince = 0.f, BikeTurn = 0.f, BikeKick = 0.f, BikeQuiet = 0.f, BikeTest = 0.f, BikeFov = 88.f, BikeNeedle = -135.f, BikeWorst = 0.f;
+	int32 BikeHits = 0;
+
 	// ---- vinç (A9ExpeditionCrane.cpp)
 	void BuildCrane(USceneComponent* Parent);
 	void ClearCrane();

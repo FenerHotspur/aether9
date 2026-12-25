@@ -26,6 +26,7 @@
 #include "Codex/A9Codex.h"
 #include "Health/A9Health.h"
 #include "Player/A9HandSubsystem.h"
+#include "Expedition/A9BikeSim.h"
 #include "Moonbase/A9BaseSim.h"
 #include "Operations/A9Calendar.h"
 #include "Gamepad/A9Gamepad.h"
@@ -792,6 +793,15 @@ namespace
 						X.Check(TEXT("otonom us: komutsuz kurulus, 200 gun yasam, durdurma, sinir, iptal"), bAutoOk, AutoText);
 						FString WayText; const bool bWayOk = A9TransitBook::SelfTest(WayText);
 						X.Check(TEXT("ulasim agi: izin, ucret, saat, borcsuz kurtarma, Mars kapali"), bWayOk, WayText);
+						{
+							// Üs bisikleti: hız, viraj yatması, çukur (Tools/a9_bisiklet_test.cpp'nin kısası)
+							auto Flat = [](double PX, double PY, int& K) { K = A9Bike::Asphalt; const double R = (PX - 60.0) * (PX - 60.0) + PY * PY; return A9Bike::Texture(K, PX, PY) - (R < 0.3 ? 0.05 : 0.0); };
+							A9Bike::FState Bs; A9Bike::FInput Bi; Bi.Pedal = 1.0; double Worst = 0.0;
+							for (int32 n = 0; n < 240 * 30; ++n) { Bs.Hit = 0.0; A9Bike::Step(Bs, Bi, 1.0 / 240.0, Flat); Worst = FMath::Max(Worst, Bs.Hit); }
+							const double Fast = Bs.V, Upright = FMath::Abs(Bs.Lean); Bi.Turn = 0.6;
+							for (int32 n = 0; n < 240 * 3; ++n) { A9Bike::Step(Bs, Bi, 1.0 / 240.0, Flat); }
+							X.Check(TEXT("bisiklet: hiz, denge, viraj, darbe"), Fast > 5.0 && Fast < 7.0 && Upright < 0.12 && Bs.Lean > 0.10 && Bs.Lean < 0.45, FString::Printf(TEXT("%.1f km/s, virajda %.0f derece, en sert darbe %.0f m/s2"), Fast * 3.6, FMath::RadiansToDegrees(Bs.Lean), Worst));
+						}
 						FString TechText; const bool bTechOk = A9Tech::SelfTest(TechText);
 						X.Check(TEXT("arastirma: agac, 1960 kapali, eski kayit acik, onay, deneme kusuru, ucus"), bTechOk, TechText);
 						FString LabText; const bool bLabOk = A9Lab::SelfTest(LabText);

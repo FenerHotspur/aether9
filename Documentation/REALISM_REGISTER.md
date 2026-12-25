@@ -205,3 +205,9 @@ Every row marked wrong or decorative is work, not a feature.
 | A9-NEO-442, looking | How impact chances of real asteroids rise and fall; 25 degree limit near the Sun | Error falls with the square root of observing time. Chance = share of a bell curve inside the gap | Ranges and hours per order are chosen. One dimension only | Self-test |
 | A9-NEO-442, weighing | Hayabusa2 and OSIRIS-REx stayed beside their targets | At 1 km the pull is larger than the push of sunlight, at 10 km smaller | Error after 14 days: 6 %, chosen | Self-test |
 | A9-NEO-442, blow | DART, 2022 | Momentum with recoil factor, drift = 3 x push x time | Three fictional rocks. Second gap is chosen. Aim at the bright side loses 12 % | Self-test and game |
+
+## Base bicycle (2026-12-25)
+- Reference: Meijaard, Papadopoulos, Ruina, Schwab, "Linearized dynamics equations for the balance and steer of a bicycle", Proc. R. Soc. A 463 (2007); Martin et al., "Validation of a mathematical model for road cycling power", J. Appl. Biomech. 14 (1998).
+- Model: point-mass lean dynamics with steer angle and steer rate; a rider who steers into the fall (lag 75 ms, limited hand speed); power balance of air, rolling and slope; wheels follow the height of the road surface; tyre, saddle and arms as springs. 240 steps a second.
+- Simplifications: no tyre slip angle, no gyroscopic terms, no fall (the rider puts a foot down). Rolling and grip values per surface, CdA 0.62 m2, rider power 125 W (330 W sprint) and roughness heights are our estimates, not measurements.
+- Tests: Tools/a9_bisiklet_test.cpp (13 checks), self-test entry "bisiklet".

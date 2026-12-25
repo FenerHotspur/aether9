@@ -1,0 +1,19 @@
+AETHER9 - Slightly Advanced 1969-1973 NASA Aerospace Bicycle FPP Pack
+
+========================================================================
+
+FILE: 01_nasa_bike_cockpit_fpp_pov.jpg
+CATEGORY: First-Person Cockpit & Analog Dashboard POV
+PROMPT: Ultra-photorealistic first-person POV photograph looking straight down from the rider's eyes onto the cockpit and handlebars of an aerospace-grade slightly advanced 1969-1973 NASA engineering utility bicycle on a sunny Florida space base road. Brushed anodized aluminum and raw titanium alloy tubular handlebars, a compact riveted brushed-metal analog dashboard pod mounted at the stem featuring round mechanical speedometer and odometer dials, small amber warning bulb, and metallic toggle switches for dual round halogen headlamps, stitched vintage brown leather grips gripped by hands wearing a 1969 white short-sleeve NASA technician shirt sleeve and mechanical steel wristwatch, braided steel brake cables, front alloy rack, weathered concrete sidewalk and faded yellow-striped asphalt road ahead. Strictly plausible late-1960s aerospace engineering, zero modern LCD screens or sci-fi neon, 35mm Kodak film grain.
+
+FILE: 02_nasa_bike_causeway_riding_fpp_pov.jpg
+CATEGORY: First-Person Riding Along Coastal Causeway to VAB
+PROMPT: Ultra-photorealistic dynamic first-person riding POV photograph from the seat of a slightly advanced 1969-1973 NASA brushed-alloy aerospace utility bicycle cruising briskly along a colossal straight coastal Florida asphalt causeway with weathered concrete sidewalks and faded double yellow lines stretching miles ahead toward the giant Vehicle Assembly Building and distant launch towers on the horizon. Slight natural motion blur on the spinning rubber front tire and passing asphalt shoulder, rider's hands on vintage leather grips framing the analog round speedometer pod mounted on the aluminum handlebars, bright humid summer sunlight, cumulus clouds, pine trees and lagoon water on both sides, strictly 1969-1973 NASA aerospace realism, 35mm Kodak film photography.
+
+FILE: 03_nasa_bike_hangar_riding_fpp_pov.jpg
+CATEGORY: First-Person Riding Inside Maintenance Hangar Bay
+PROMPT: Ultra-photorealistic first-person POV photograph from a slightly advanced 1969-1973 NASA brushed-aluminum aerospace bicycle rolling slowly across the scuffed, oil-stained concrete floor inside a gigantic riveted steel-truss NASA vehicle maintenance hangar bay. Hands on leather handlebar grips, compact analog mechanical speedometer dial and toggle-switch lamp pod visible in the lower foreground, warm dual halogen headlamp beam gently illuminating faded yellow safety lane markings ahead. Massive yellow-and-gray mobile crane, vintage white NASA maintenance vans, rolling steel scaffolding ladders, red tool chests, and wide-open sliding hangar doors revealing bright sunny Florida tarmac in the distance, 35mm Kodak film grain.
+
+FILE: 04_nasa_bike_full_side_profile_asset.jpg
+CATEGORY: Aerospace Utility Bicycle Full Three-Quarter Side Profile
+PROMPT: Ultra-photorealistic crisp three-quarter side profile photograph of a slightly advanced 1969-1973 NASA aerospace-engineered utility bicycle parked on a sun-bleached weathered concrete sidewalk beside a faded yellow-striped asphalt base road in coastal Florida. Brushed raw titanium and anodized aluminum welded tubular frame with subtle stenciled NASA utility numbering, heavy-duty reinforced front and rear brushed-alloy cargo racks with coiled gray comm cord and leather straps, dual round vintage glass halogen headlights wired to a small riveted analog speedometer/switch console on the handlebars, wide rugged tread tires on spoked alloy rims, drilled-metal disc-like early aerospace drum brakes, worn brown leather sprung saddle, sunlit corrugated hangar wall in background, strictly plausible 1969-1973 engineering, 35mm Kodak film grain.
