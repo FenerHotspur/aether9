@@ -6,6 +6,7 @@
 #include "Moonbase/A9BaseSite.h"
 #include "Historic/A9HistoricFlights.h"
 #include "Historic/A9SoyuzChute.h"
+#include "Historic/A9ApolloFire.h"
 #include "Audio/A9WorldMusic.h"
 #include "Events/AetherEventDirector.h"
 #include "Player/A9Fall.h"
@@ -811,6 +812,7 @@ namespace
 						{ const FString Gap = A9Base::ArmPathGap(); X.Check(TEXT("rampa: asansorden kapsulun kapagina yol acik"), Gap.IsEmpty(), Gap); }
 						{ FString Hist; const bool bHist = A9Historic::SelfTest(Hist); X.Check(TEXT("tarihi ucuslar: 21 kisi, hepsi her yolda kurtulur; kaza hesabi belgeyle ayni"), bHist, Hist); }
 						{ FString Cht; const bool bCht = A9Historic::SelfTestChute(Cht); X.Check(TEXT("Soyuz 1: parasut zinciri; gercek duzen belgedeki hizla iner, ucan her plan Komarov'u indirir"), bCht, Cht); }
+						{ FString Fr; const bool bFr = A9Historic::SelfTestFire(Fr); X.Check(TEXT("Apollo 1: yangin egrisi belgedeki dort ana uyar; ucan her planda uc kisi cikar"), bFr, Fr); }
 						{ FString GuideText; const bool bGuide = UA9PadGuide::SelfTest(GuideText); X.Check(TEXT("tus rehberi: her tusun Xbox ve PlayStation adi ve resmi var"), bGuide, GuideText); }
 						{ FString TomText; const bool bTom = A9Tom::SelfTest(TomText); X.Check(TEXT("Thomas: her sozun sesi ve uc dilde altyazisi var"), bTom, TomText); }
 						X.Check(TEXT("gemi sohbeti: uc dil, kadro, hafiza, barisma, yineleme yok"), bShipOk, ShipText);
