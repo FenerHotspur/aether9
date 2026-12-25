@@ -44,6 +44,6 @@ def main():
     for L in TU: cv2.fillPoly(T,[P(L).astype(int)],255)
     T2=cv2.dilate(T,np.ones((9,9)));kk=cv2.inpaint(cv2.resize(A,None,fx=.5,fy=.5),cv2.resize(T2,None,fx=.5,fy=.5,interpolation=0),9,cv2.INPAINT_TELEA);arka=A.copy();u=cv2.resize(kk,(W,H));arka[T2>0]=u[T2>0]
     rng=np.random.default_rng(1);arka[T2>0]=np.clip(arka[T2>0]+rng.normal(0,3,(int((T2>0).sum()),1)),0,255)
-    cv2.imwrite('cerceve.png',np.dstack([arka,255-tum]));cv2.imwrite('tutamak.png',np.dstack([A,cv2.GaussianBlur(T,(0,0),1.)]));json.dump(TU,open('tu.json','w'))
+    cv2.imwrite('cerceve.png',np.dstack([arka,255-tum]));cv2.imwrite('tutamak.png',np.dstack([A,cv2.GaussianBlur(T,(0,0),1.)]));cv2.imwrite('tam.png',np.dstack([A,np.full((H,W),255,np.uint8)]));json.dump(TU,open('tu.json','w'))
     o=A.copy();o[tum>128]=(200,60,200);o=cv2.addWeighted(o,.8,cv2.merge([T*0,T,T]),.3,0);cv2.imwrite('kontrol.jpg',cv2.vconcat([cv2.resize(o,(1400,788)),cv2.resize(cv2.convertScaleAbs(cv2.imread('ek.png'),alpha=2),(1400,788))]))
 if __name__=='__main__': main()

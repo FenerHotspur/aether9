@@ -26,13 +26,26 @@ for t,dz in PR:
 for r in range(len(PR)-1):
     for i in range(N): j=(i+1)%N;F.append((r*N+i,r*N+j,(r+1)*N+j,(r+1)*N+i))
 nesne('pervaz',V,F,U,mc)
+YP=[(0,0),(.10,-.5),(.25,.8),(.40,2.2),(.50,4.2),(.65,6.),(.80,9.),(.95,10.),(1.12,11.2)]
+yk=[]
+for D_1,I_1 in((SOLD,SOL),(SAGD,SAG)):
+    a_,b_=egri(D_1,120,False),egri(I_1,120,False);yk.append(a_);V,U,F=[],[],[]
+    for t,dz in YP:
+        for p,r in zip(a_,b_): q=p+(r-p)*t;V.append(ray(q,Z0+dz));U.append((min(max(q[0]/W,0.0005),.9995),1-q[1]/H))
+    n=len(a_)
+    for r in range(len(YP)-1):
+        for k in range(n-1): F.append((r*n+k,r*n+k+1,(r+1)*n+k+1,(r+1)*n+k))
+    nesne('yanpervaz',V,F,U,mc)
 # taban levhası: dış çevreden resmin kenarına; yan pencereler alfa ile kesik
 from mathutils.geometry import delaunay_2d_cdt
 from mathutils import Vector
 kon=[Vector(dis[i]+(ic[i]-dis[i])*-.06) for i in range(N)];B=[Vector(q) for q in[(0,0),(W,0),(W,H),(0,H)]]
 g=[Vector((x,y)) for x in np.arange(80,W,120) for y in np.arange(80,H,120) if cv2.pointPolygonTest(np.array(kon,np.float32),(float(x),float(y)),True)<-25]
-v,_,f,_,_,_=delaunay_2d_cdt(kon+B+g,[],[list(range(N)),list(range(N,N+4))],0,1e-3)
+kp=[[Vector((min(max(float(x),0.),W),min(max(float(y),0.),H))) for x,y in y_] for y_ in yk]
+n0=N+4+len(g);ke=[(n0+j*121+i,n0+j*121+i+1) for j in(0,1) for i in range(len(kp[j])-1)]
+v,_,f,_,_,_=delaunay_2d_cdt(kon+B+g+kp[0]+kp[1],ke,[list(range(N)),list(range(N,N+4))],0,1e-3)
 F=[q for q in f if cv2.pointPolygonTest(np.array(kon,np.float32),tuple(float(z) for z in sum((v[i] for i in q),Vector((0,0)))/len(q)),False)<0]
+YO=[np.r_[y_, [[-14.,H+20.]] if y_[0][0]<W/2 else [[W+14.,H+20.]]].astype(np.float32) for y_ in yk];F=[q for q in F if all(cv2.pointPolygonTest(Y,tuple(float(z) for z in sum((v[i] for i in q),Vector((0,0)))/len(q)),False)<0 for Y in YO)]
 yan=[egri(SOLD,160,False),egri(SAGD,160,False)]
 def der(q):                                          # yan pencerelerin contası da içeri çöker
     z=0
@@ -40,18 +53,27 @@ def der(q):                                          # yan pencerelerin contası
         P_=np.r_[Y];d=cv2.pointPolygonTest(P_.astype(np.float32),(float(q[0]),float(q[1])),True)
         if d>0: z=max(z,min(d/90.,1)*9.)
     return z
-nesne('taban',[ray(q,Z0+der(q)) for q in v],F,[uv(q) for q in v],mc)
+nesne('taban',[ray(q,Z0) for q in v],F,[uv(q) for q in v],mc)
 # cam üstü
 Q=[(0,0),(W,0),(W,H),(0,H)];nesne('cam',[ray(q,ZC+1.) for q in Q],[(0,1,2,3)],[uv(q) for q in Q],mat('e','/tmp/pen/ek.png',add=True))
 # tutamaklar: önde yarım silindir kabartması
 mt=mat('t','/tmp/pen/tutamak.png')
-for L in json.load(open('/tmp/pen/tu.json')):
-    p=P(L);x0,y0=p.min(0)-8;x1,y1=p.max(0)+8;M_=np.zeros((H,W),np.uint8);cv2.fillPoly(M_,[p.astype(int)],255);D=cv2.distanceTransform(M_,cv2.DIST_L2,5);nx,ny=40,110;V,U,F=[],[],[]
-    for j in range(ny+1):
-        for i in range(nx+1):
-            q=(x0+(x1-x0)*i/nx,y0+(y1-y0)*j/ny);d=D[min(int(q[1]),H-1),min(max(int(q[0]),0),W-1)];r=34.;h_=math.sqrt(max(r*r-(r-min(d,r))**2,0))/r
-            u_=abs((q[1]-p[:,1].min())/(p[:,1].max()-p[:,1].min())-.5)*2;V.append(ray(q,Z0-4.6*min(1,(1-u_)*9+.15)-1.9*h_));U.append(uv(q))
-    F=[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(ny) for i in range(nx)];nesne('tutamak',V,F,U,mt)
+def boru_(a,b,w,up=5.2):                      # yarım silindir: a, b eksen uçları (resim), w yarıçap (px)
+    a,b=P(a),P(b);w*=K;e=(b-a)/np.linalg.norm(b-a);n=np.array((-e[1],e[0]));V,U,F=[],[],[];m=24;L=16
+    for i in range(L+1):
+        c=a+(b-a)*i/L
+        for k in range(m+1):
+            t=math.pi*(k/m*1.36-.18);x=math.cos(t)*w;q=c+n*x;rc=w/FX*Z0;z=Z0-up+rc-math.sin(t)*rc;V.append(ray(q,z));q2=c+n*np.clip(x,-w*.97,w*.97);U.append(uv(q2))
+    F=[(i*(m+1)+k,i*(m+1)+k+1,(i+1)*(m+1)+k+1,(i+1)*(m+1)+k) for i in range(L) for k in range(m)];nesne('boru',V,F,U,mt)
+def blok(L,up,dip=0.):                       # kabartma: ön yüz ve yanlar
+    p=P(L);c=p.mean(0);n=len(p);V=[ray(q,Z0-up) for q in p]+[ray(q,Z0-dip) for q in p];ic_=[uv(c+(q-c)*.94) for q in p];U=[uv(q) for q in p]+ic_;F=[tuple(range(n))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)];nesne('blok',V,F,U,mb)
+mb=mat('b','/tmp/pen/tam.png')
+blok([(243,352),(308,342),(312,350),(328,378),(329,400),(318,418),(272,424),(247,404)],1.0);blok([(262,366),(312,362),(327,412),(277,420)],6.2,1.)
+blok([(345,775),(414,790),(425,835),(424,862),(412,872),(352,832)],1.0);blok([(366,825),(412,820),(425,866),(384,878)],6.2,1.)
+boru_((300,410),(391,830),27)
+blok([(1698,352),(1766,354),(1768,372),(1764,420),(1727,440),(1694,418)],1.0);blok([(1740,370),(1797,373),(1796,424),(1734,425)],6.2,1.)
+blok([(1612,732),(1650,735),(1660,800),(1632,820),(1600,800),(1598,762)],1.0);blok([(1645,792),(1690,798),(1677,844),(1636,838)],6.2,1.)
+boru_((1753,418),(1674,800),30)
 # dışarısı: oyunun Dünya'sı (oyundan alınan kare), çok uzakta
 D_=cv2.imread('/tmp/k_ge_kas/t/ER_01.png');par=D_[395:720,740:1280];par=np.vstack([np.zeros((230,540,3),np.uint8),par]);  # ufkun üstü siyah
 ust=cv2.imread('/tmp/k_ge_kas/t/ER_00.png')[250:395,740:1280];par[230-145:230]=ust;cv2.imwrite('/tmp/pen/dis.png',cv2.resize(par,None,fx=3,fy=3,interpolation=cv2.INTER_CUBIC))
