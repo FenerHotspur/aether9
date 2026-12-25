@@ -90,8 +90,7 @@ for x in DX:
 for a,b in zip(UC,UC[1:]):
     for i,(p0,p1) in enumerate(zip(a,b)): k_=9;boru([(p0[0]+(p1[0]-p0[0])*t/k_,p0[1],p0[2]-(.55 if i<4 else .8)*4*(t/k_)*(1-t/k_)) for t in range(k_+1)],.012 if i<4 else .022,'koyu',3)
 for x,y,w,h_ in((16.6,-5.3,2.6,1.3),(14.7,-5.35,1.2,1.2),(12.0,-5.,1.7,1.5),(19.9,-5.45,1.8,1.8)): q([(x-w/2,y-h_/2,KH+.013),(x+w/2,y-h_/2,KH+.013),(x+w/2,y+h_/2,KH+.013),(x-w/2,y+h_/2,KH+.013)],[(0,0),(1,0),(1,1),(0,1)],'TN_Golge')
-# yol sahanın içine sürer (tünel yoluyla aynı malzeme ve doku adımı)
-for i in range(24): x0,x1=31+i*7.06,31+(i+1)*7.06;q([(x0,-2.6,.0),(x1,-2.6,.0),(x1,3.9,.0),(x0,3.9,.0)],[((x+34)/7.06,1-t) for x,t in((x0,0),(x1,0),(x1,1),(x0,1))],'TN_YolDis')
+# x 31'den sonraki yol a9_dv_yol.py'de (fotoğraftan asfalt)
 def zem(x,y,G=__import__('json').load(open('/home/claude/aether9/Tools/a9_dv_zemin.json'))):   # arazinin yüksekliği (tünel ekseni)
     a=min(max((x-G['x0'])/G['d'],0),G['nx']-1.001);b=min(max((y-G['y0'])/G['d'],0),G['ny']-1.001);i,j=int(a),int(b);a-=i;b-=j;g=G['g'];return (g[j][i]*(1-a)+g[j][i+1]*a)*(1-b)+(g[j+1][i]*(1-a)+g[j+1][i+1]*a)*b
 def fbx(ad):

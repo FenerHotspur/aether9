@@ -38,3 +38,12 @@
 ## Araç sesi (sahibin isteği, 14:56: "gerçek mekanik motor sesi")
 `Tools/a9_motor_ses.c` ve `.py`: üç motor silindir silindir hesaplanır; 24 döngü, marş, duruş, yol sesi. Kayıt değil hesaptır. Oyunda dinlenmedi, derlenmedi.
 Gerçek kayıt adayı: freesound.org craigsmith 487161 (CC0, eski büyük kamyon, 1:37); çalışma ortamı o siteye erişemiyor.
+
+## 15. aether9_modular_roads_yellow_markings_pack (6 resim, 2026-12-25 15:18)
+| Resim | Oyunda |
+|---|---|
+| 01 tek sarı çizgi, 03 sürekli çizgi ve bariyer | Asfalt ve boya dokusu bu ikisinden (`Tools/a9_dv_yol_rek.py`); ana yolun çizgileri, çelik bariyer |
+| 02 çift sarı çizgi | Kingfisher Caddesi |
+| 04 kesik çizgi | Hava alanı yolu (3,05 m çizgi, 9,15 m boşluk); lagün üstündeki uzun yol AÇIK |
+| 05 sarı kenar çizgisi, orta refüjlü yol | AÇIK: üssün dışına çıkan uzun yol |
+| 06 kavşak | Kingfisher kavşağı: STOP, dur çizgisi, yaya geçidi, ok, hız yazısı, boyalı bordür, ızgara, taralı alan |

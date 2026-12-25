@@ -508,7 +508,7 @@ void AA9ExpeditionController::BuildSite()
 		TrackHead[1] = AddMesh(FString(EdMesh) + TEXT("SM_DV_OptikBas"), TrackNeck[1], FTransform(FVector(0.0, 0.0, 115.0)), false);
 		Place(TEXT("Romork"), 140.5, -33.0, 0.15, 90.0);                     // 5. yakıt sahası
 		Place(TEXT("SuKulesi"), 170.0, -105.0, 0.0, 150.0);
-		Place(TEXT("Paletli"), 215.0, 36.0, 0.0, 17.0);
+		Place(TEXT("Paletli"), 275.0, 54.0, 0.0, 17.0);                      // rampa düzlüğü: çakıl yolu düz zemin ister
 		UStaticMeshComponent* Pad = Place(TEXT("Pist"), 112.0, 145.0, 0.10, 0.0);   // 6. hava alanı
 		WindSock = AddMesh(FString(EdMesh) + TEXT("SM_DV_Tulum"), Pad, FTransform(FVector(-1300.0, -1100.0, 630.0)), false);
 		Place(TEXT("Postane"), 36.0, 62.0, 0.12, -90.0);                     // 7. kasaba
