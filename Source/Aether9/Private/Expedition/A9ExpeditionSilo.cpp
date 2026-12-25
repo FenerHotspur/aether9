@@ -112,7 +112,7 @@ void AA9ExpeditionController::BuildSilo()
 	SiloArm = Add(Dir + TEXT("SM_SL_Kol"), SiloSwitchAt + FVector(0.0, -0.20, 0.0), 0.0);
 	SiloLit.Add(SiloArm);
 	UStaticMeshComponent* RedLamp = Add(Dir + TEXT("SM_SL_Pilot"), SiloSwitchAt + FVector(0.0, -0.05, 0.62), 0.0);
-	RedLamp->SetCustomPrimitiveDataFloat(1, 7.f); RedLamp->SetCustomPrimitiveDataFloat(2, 0.55f); RedLamp->SetCustomPrimitiveDataFloat(3, 0.25f); RedLamp->SetCustomPrimitiveDataFloat(0, 1.f);
+	RedLamp->SetCustomPrimitiveDataFloat(1, 2.2f); RedLamp->SetCustomPrimitiveDataFloat(2, 0.08f); RedLamp->SetCustomPrimitiveDataFloat(3, 0.03f); RedLamp->SetCustomPrimitiveDataFloat(0, 1.f);
 	for (int32 i = 0; i < UE_ARRAY_COUNT(SiloLampAt); ++i)
 	{
 		USpotLightComponent* L = NewObject<USpotLightComponent>(this);
@@ -303,10 +303,11 @@ void AA9ExpeditionController::BuildSiloTools()
 	SiloEye = GetWorld()->SpawnActor<ACameraActor>();
 	if (UStaticMeshComponent* Body = SiloTouch->Body(SiloTorchItem))
 	{
+		Body->SetCastShadow(false);                    // kendi gövdesi ışığını kesmesin
 		Torch = NewObject<USpotLightComponent>(this);
 		Torch->SetMobility(EComponentMobility::Movable);
 		Torch->SetupAttachment(Body);
-		Torch->SetRelativeLocation(FVector(4.2, 0.0, 7.8));
+		Torch->SetRelativeLocation(FVector(6.0, 0.0, 7.8));
 		Torch->SetIntensityUnits(ELightUnits::Candelas);
 		Torch->SetLightColor(FLinearColor(1.f, 0.80f, 0.52f));
 		Torch->SetAttenuationRadius(3200.f);
@@ -345,9 +346,9 @@ void AA9ExpeditionController::TickSiloTools(float Dt)
 	{
 		const bool bAll = N == SiloCounted;
 		SiloCount->SetCustomPrimitiveDataFloat(0, 1.f);
-		SiloCount->SetCustomPrimitiveDataFloat(1, bAll ? 0.5f : 6.f);
-		SiloCount->SetCustomPrimitiveDataFloat(2, bAll ? 5.5f : 0.5f);
-		SiloCount->SetCustomPrimitiveDataFloat(3, bAll ? 0.9f : 0.2f);
+		SiloCount->SetCustomPrimitiveDataFloat(1, bAll ? 0.10f : 2.2f);
+		SiloCount->SetCustomPrimitiveDataFloat(2, bAll ? 1.7f : 0.08f);
+		SiloCount->SetCustomPrimitiveDataFloat(3, bAll ? 0.24f : 0.03f);
 	}
 }
 
@@ -372,6 +373,7 @@ FString AA9ExpeditionController::SiloToolsText() const
 {
 	if (!SiloTouch) { return TEXT("ALET yok"); }
 	FString X = FString::Printf(TEXT("ALET elde %d, fener %d |"), SiloTouch->HeldItem(), bTorchOn ? 1 : 0);
+	if (Torch) { const FVector P = SiloTouch->GetComponentTransform().InverseTransformPosition(Torch->GetComponentLocation()) * 0.01; X += FString::Printf(TEXT(" isik %.0f cd %d%d%d %.2f %.2f %.2f yon %s |"), Torch->Intensity, Torch->LightingChannels.bChannel0 ? 1 : 0, Torch->LightingChannels.bChannel1 ? 1 : 0, Torch->LightingChannels.bChannel2 ? 1 : 0, P.X, -P.Y, P.Z, *Torch->GetForwardVector().ToCompactString()); }
 	for (int32 i = 0; i < SiloTouch->Num(); ++i) { const FVector P = SiloTouch->GetComponentTransform().InverseTransformPosition(SiloTouch->Where(i)) * 0.01; X += FString::Printf(TEXT(" %s %.2f %.2f %.2f%s"), *SiloTouch->Name(i).RightChop(6), P.X, -P.Y, P.Z, i < SiloCounted && SiloTouch->InSocket(i) == i ? TEXT(" asili") : TEXT("")); }
 	return X;
 }
