@@ -436,6 +436,8 @@ void AA9ExpeditionController::BuildSite()
 			const double A = Rng.FRand() * UE_TWO_PI, D = 205.0 + 620.0 * FMath::Square(Rng.FRand());
 			const FVector2D P(FMath::Cos(A) * D, FMath::Sin(A) * D);
 			if (FMath::Abs(D - 300.0) < 9.0 || (P.X < 0.0 && FMath::Abs(P.Y) < 26.0)) { continue; }
+			const FVector2D Q = (P - FVector2D(57.0, 325.0)).GetRotated(-260.0);      // çıkış tünelinin yeri
+			if (Q.X > -62.0 && Q.X < 30.0 && FMath::Abs(Q.Y) < 26.0) { continue; }
 			T.Add(FTransform(FRotator(0, Rng.FRand() * 360.0, 0), FVector(P.X, P.Y, 0.0) * 100.0, FVector(Rng.FRandRange(0.9f, 2.3f))));
 		}
 		H->AddInstances(T, false);
@@ -1133,8 +1135,8 @@ void AA9ExpeditionController::TickDawn()
 	else if (Phase == EA9ExPhase::Countdown) { Want = 1.f - 0.10f * FMath::Clamp(PhaseTime / 20.f, 0.f, 1.f); }
 	else if (Phase == EA9ExPhase::Ascent) { Want = 0.90f * (1.f - static_cast<float>(FMath::SmoothStep(500.0, 9000.0, Alt))); }
 	if (CVarDawn.GetValueOnGameThread() >= 0.f && Phase <= EA9ExPhase::Ascent) { Want = FMath::Min(CVarDawn.GetValueOnGameThread(), 1.f); }
-	// Kalkışlar sırayla şafakta ve gündüz olur; gündüz hava açıktır.
-	if (Morning < 0) { static int32 Seen = 0; Morning = Seen++ % 2; UE_LOG(LogA9Expedition, Display, TEXT("[A9] Kalkış sabahı: %s"), Morning ? TEXT("gündüz") : TEXT("şafak")); }
+	// İlk kalkış güneşli, açık bir sabahtır (sahibin kararı, 25 Aralık); sonrakiler sırayla yağışlı şafak ve açık gündüz.
+	if (Morning < 0) { static int32 Seen = 0; Morning = (Seen++ + 1) % 2; UE_LOG(LogA9Expedition, Display, TEXT("[A9] Kalkış sabahı: %s"), Morning ? TEXT("gündüz") : TEXT("şafak")); }
 	const bool bDayTime = Morning == 1 && !bClearDawn && CVarDawn.GetValueOnGameThread() < 0.f && CVarSky.GetValueOnGameThread() == 0;
 	if (bDayTime && Phase <= EA9ExPhase::Ascent) { Want = 0.f; }
 	Dawn = Want;

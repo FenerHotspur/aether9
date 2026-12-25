@@ -249,7 +249,7 @@ private:
 	float Wet = 0.f;
 	/** Beyaz odanın içi: yağış girmez. */
 	bool UnderRoof() const;
-	/** Tünelin içi: 1 dipte, ağızda sıfıra iner. */
+	/** Tünelin içi: 1 dipte, koridorda 1,4, ağızda sıfır. */
 	float InTunnel() const;
 	void TickWalk(float Dt);
 	void EndWalk();
@@ -269,6 +269,10 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Tunnel;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> TunnelHum;
 	float TunnelOut = -1.f;
+	/** Yeraltı koridoru: odası, tünele açılan kanadı ve saatin üç ibresi (0 oda, 1 kanat, 2 akrep, 3 yelkovan, 4 saniye). */
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Hall[5];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Van;
+	float HallDoor = 0.f, Adapt = 1.f;
 	/** Patlama dalgası: çömelen, asansörde ya da beyaz odada olan ayakta kalır; açıkta dikilen düşer ve birkaç saniyede kalkar. */
 	void WalkShock(const FVector& Way, double KPa);
 	float WalkDuck = 0.f, WalkFall = 0.f;

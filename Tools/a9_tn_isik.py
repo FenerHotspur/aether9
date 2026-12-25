@@ -1,0 +1,4 @@
+# Pişmiş ışığı oyunun okuduğu dokuya çevirir + bakış denemesi (oyundaki formülün benzeri değil, yalnız ışık x renk).  python3 Tools/a9_tn_isik.py koridor|tunel
+import numpy as np,cv2,sys
+h=sys.argv[1];z=np.load('/tmp/pis_%s.npz'%h);a,g,d=z['a'],z['g'],z['d'];m=a.mean(2);p=np.percentile(m[d&(m>.004)],[10,50,75,90,99]);k=.62/p[2] if len(sys.argv)<3 else float(sys.argv[2]);print('yüzdelik',p,'kat',k)
+a=np.clip(a*k,0,4);a=a+.012;g=np.clip(g*1.,0,4);q=np.dstack([a[:,:,::-1],g]);q=(np.sqrt(np.clip(q/4,0,1))*255+.5).astype('uint8');ad='TN' if h=='tunel' else 'KR';cv2.imwrite('/home/claude/aether9/Kaynak_Varliklar/Paket/%s/T_%s_Isik.png'%('Tunel' if h=='tunel' else 'Koridor',ad),q);h=='tunel' and cv2.imwrite('/home/claude/aether9/Kaynak_Varliklar/Paket/Tunel/T_TN_Gun.png',(np.sqrt(np.clip(z['gn'][:,:,::-1]/4,0,1))*255+.5).astype('uint8'));cv2.imwrite('/tmp/isik_%s.jpg'%h,cv2.resize(q[:,:,:3],(1000,1000)))
