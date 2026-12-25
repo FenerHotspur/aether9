@@ -19,7 +19,7 @@ Impactor (570 kg, 6.6 km/s), scout orbiter (1,100 kg) and comet lander (100 kg).
 - The solar wing mesh in the pack is a single flat box and the dish is plain: used for size only, detailed models are to be built.
 
 ## Comet lander: what is in the game (mission 3)
-STATE_LINE
+Playable in the editor game (25 December, 07:05): fall, bounce, rest, instruments and sending were run by script. Not yet played by a person.
 Opened from the probe desk in ITV-01. Comet Nivis: a round body of 1 km radius and 530 kg/m3 (assumed), gravity 0.00015 m/s2, escape speed 0.54 m/s. Released at 1,500 m the lander falls for about 66 minutes and touches at about 0.5 m/s. Dust takes 82 % of that speed, crust half. The harpoon (E, last 7 m) holds only in hard ground. After a hard bounce it comes down about 82 minutes later. On the ground four instruments and the transmission need more energy than the battery holds, unless the lander stands in the Sun. Drilling without a hold lifts the lander.
 **Chosen, not measured:** share of speed lost in each ground, energy per instrument, push of the drill. **Simplified:** a lander about to leave the area is held back; the comet does not turn; the dust jets do not push.
 

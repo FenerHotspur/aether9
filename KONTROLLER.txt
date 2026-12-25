@@ -1,7 +1,14 @@
 AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development)
 ==============================================================================
 
-YENI: DEMO v35 (25 ARALIK 2026)
+YENI: DEMO v36 (25 ARALIK 2026)  -  DORT GOREV
+  SHADOWLINE-14  Ay ussu, garaj calisinca kapisinin sag yani: E. W/S gaz, A/D direksiyon, E direk dik / topla, L far, H teker isiticisi, asagi bak: pil.
+                 Sondanin kelepcesi yalniz telsizle acilir: birbirini goren direklerle zincir kur. E kayit, R buz karotu.
+  CASCADE-09     Meridian istasyonuna ucuncu gelisinde, iceride 100 saniye sonra. Komuta bolumunde pano (E). Itmeden once kubbeden ufka bak.
+  HELIOS-9       Mars gemisinin gozlem odasi (yan kapak), masa: E. Alti emir yaz, gonder, 40 us saati bekle ya da uyu.
+  NIVIS          Ayni masada en alt satir. W A S D + Bosluk / Ctrl: kucuk itisler. Son 7 metrede E: zipkin.
+
+ONCEKI: DEMO v35 (25 ARALIK 2026)
   Rampa          Yururken C ya da B: comel. Altinci kalkis sabahi gokyuzune bak; telsiz ne derse onu yap.
   Istasyon       Kubbede E: cama yaslan. Q / R (LB / RB): yandaki cam.
   Ay'daki ev     E: giysi dolabini ac. Kaskin cami catladiysa yedek kaski dolaptan al; yenisi bir gunde gelir.

@@ -1,6 +1,6 @@
 # CASCADE-09, "37 minutes" (owner's mission, 25 December 2026)
 
-State: STATE_LINE Set late in the timeline, fictional. Our own station and marks; the ISS pictures are a reference for light and wear.
+State: playable in the editor game (25 December, 07:01): horizon check, burn, hit, leak and valves were run by script, seen from the window. Not yet played by a person Set late in the timeline, fictional. Our own station and marks; the ISS pictures are a reference for light and wear.
 
 ## Checked numbers
 | In the brief | Result |

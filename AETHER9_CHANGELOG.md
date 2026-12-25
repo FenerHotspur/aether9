@@ -1,6 +1,13 @@
 # AETHER9 changelog
 Latest entries. Older ones are in `CHANGELOG.md`.
 
+## 2026-12-25 - Demo_v36
+### Added
+- SHADOWLINE-14: a rover drive into a crater without sunlight, three radio masts, a lost probe, a choice of load.
+- CASCADE-09: a debris watch in the station. Four decisions, no dice: the same decisions give the same result.
+- HELIOS-9: six orders for a solar probe, 40 hours of silence, a report hour by hour.
+- Comet Nivis: a lander that falls for about an hour, bounces, and has too little battery for everything.
+
 ## 2026-12-25 - Demo_v35
 ### Added
 - Recorded voices for the crew: four voices, 456 lines each, made offline.

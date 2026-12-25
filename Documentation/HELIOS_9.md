@@ -1,6 +1,6 @@
 # HELIOS-9 (owner's mission, 25 December 2026)
 
-An uncrewed probe goes as near to the Sun as a real one has: 9.86 solar radii from the centre. Set in 2029, fictional probe, own design and marks. State: STATE_LINE
+An uncrewed probe goes as near to the Sun as a real one has: 9.86 solar radii from the centre. Set in 2029, fictional probe, own design and marks. State: playable in the editor game (25 December, 06:28): orders, silence and report were run by script. Not yet played by a person
 
 ## Checked numbers
 | | In the brief | Result |

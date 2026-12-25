@@ -1,6 +1,6 @@
 # SHADOWLINE-14, "Eternal shadow" (owner's mission, 25 December 2026)
 
-State: STATE_LINE
+State: playable in the editor game (25 December, 06:58): drive, masts, link, clamps, return and radio were run by script. Not yet played by a person
 
 ## How it is played
 Start at the right-hand side of the garage door once the garage runs. The rover drives itself nowhere: gas, steering, lamp (L), wheel heaters (H). E sets up one of three masts, or picks it up again. The link is a soft tick; when it is gone there is only silence, no warning text. The probe opens its clamps only when a chain of masts reaches it. Then the choice: the log (E), the ice core (R), or both, which is heavy for the last slope. Look down to read battery and wheel temperature.
