@@ -48,17 +48,28 @@ The wheels|Hjulene|Tekerlekler
 Sunlight pushes on the shield. Spinning wheels hold it straight, and fill up in about four hours close in. Full wheels cannot hold anything.|Sollyset skubber på skjoldet. Roterende hjul holder det lige og fyldes på omkring fire timer tæt på. Fulde hjul kan ikke holde noget.|Güneş ışığı kalkanı iter. Dönen tekerlekler onu düz tutar ve yakında yaklaşık dört saatte dolar. Dolu tekerlek hiçbir şeyi tutamaz.
 Sensors|Sensorer|Algılayıcılar
 Seven, just inside the shade. Dust is fast there.|Syv, lige inden for skyggen. Støv er hurtigt dér.|Yedi tane, gölgenin hemen içinde. Orada toz hızlıdır.
-# h   Wheels are full|# t   Hjulene er fulde|# sa   Tekerlekler doldu
-# h   Sensor # sees light. The other six see nothing|# t   Sensor # ser lys. De andre seks ser intet|# sa   # numaralı algılayıcı ışık görüyor. Öbür altısı görmüyor
-# h   By your order it turned away. There was no light. Now there is|# t   På din ordre drejede den væk. Der var intet lys. Nu er der|# sa   Emrinle döndü. Işık yoktu. Şimdi var
-# h   By your order everything stopped, for one grain of dust|# t   På din ordre stoppede alt, for ét støvkorn|# sa   Emrinle her şey durdu, bir toz tanesi için
-# h   First true light. It stopped everything and straightened up|# t   Første rigtige lys. Den stoppede alt og rettede sig op|# sa   İlk gerçek ışık. Her şeyi durdurdu ve doğruldu
-# h   First true light. It turned back into the shade|# t   Første rigtige lys. Den drejede tilbage i skyggen|# sa   İlk gerçek ışık. Gölgeye geri döndü
-# h   Two sensors see light. The shade has slipped|# t   To sensorer ser lys. Skyggen er gledet|# sa   İki algılayıcı ışık görüyor. Gölge kaydı
-# h   By your order it turned back into the shade|# t   På din ordre drejede den tilbage i skyggen|# sa   Emrinle gölgeye geri döndü
-# h   It turned back and switched the instruments off|# t   Den drejede tilbage og slukkede instrumenterne|# sa   Geri döndü ve aletleri kapattı
-# h   Last words: the box behind the shield is at # C|# t   Sidste ord: kassen bag skjoldet er på # C|# sa   Son sözleri: kalkanın arkasındaki kutu # C
-# h   The panels are too hot. Half the cells are gone|# t   Panelerne er for varme. Halvdelen af cellerne er væk|# sa   Paneller çok sıcak. Hücrelerin yarısı gitti
+# h before   Wheels are full|# t før   Hjulene er fulde|# sa önce   Tekerlekler doldu
+# h after   Wheels are full|# t efter   Hjulene er fulde|# sa sonra   Tekerlekler doldu
+# h before   Sensor # sees light. The other six see nothing|# t før   Sensor # ser lys. De andre seks ser intet|# sa önce   # numaralı algılayıcı ışık görüyor. Öbür altısı görmüyor
+# h after   Sensor # sees light. The other six see nothing|# t efter   Sensor # ser lys. De andre seks ser intet|# sa sonra   # numaralı algılayıcı ışık görüyor. Öbür altısı görmüyor
+# h before   By your order it turned away. There was no light. Now there is|# t før   På din ordre drejede den væk. Der var intet lys. Nu er der|# sa önce   Emrinle döndü. Işık yoktu. Şimdi var
+# h after   By your order it turned away. There was no light. Now there is|# t efter   På din ordre drejede den væk. Der var intet lys. Nu er der|# sa sonra   Emrinle döndü. Işık yoktu. Şimdi var
+# h before   By your order everything stopped, for one grain of dust|# t før   På din ordre stoppede alt, for ét støvkorn|# sa önce   Emrinle her şey durdu, bir toz tanesi için
+# h after   By your order everything stopped, for one grain of dust|# t efter   På din ordre stoppede alt, for ét støvkorn|# sa sonra   Emrinle her şey durdu, bir toz tanesi için
+# h before   First true light. It stopped everything and straightened up|# t før   Første rigtige lys. Den stoppede alt og rettede sig op|# sa önce   İlk gerçek ışık. Her şeyi durdurdu ve doğruldu
+# h after   First true light. It stopped everything and straightened up|# t efter   Første rigtige lys. Den stoppede alt og rettede sig op|# sa sonra   İlk gerçek ışık. Her şeyi durdurdu ve doğruldu
+# h before   First true light. It turned back into the shade|# t før   Første rigtige lys. Den drejede tilbage i skyggen|# sa önce   İlk gerçek ışık. Gölgeye geri döndü
+# h after   First true light. It turned back into the shade|# t efter   Første rigtige lys. Den drejede tilbage i skyggen|# sa sonra   İlk gerçek ışık. Gölgeye geri döndü
+# h before   Two sensors see light. The shade has slipped|# t før   To sensorer ser lys. Skyggen er gledet|# sa önce   İki algılayıcı ışık görüyor. Gölge kaydı
+# h after   Two sensors see light. The shade has slipped|# t efter   To sensorer ser lys. Skyggen er gledet|# sa sonra   İki algılayıcı ışık görüyor. Gölge kaydı
+# h before   By your order it turned back into the shade|# t før   På din ordre drejede den tilbage i skyggen|# sa önce   Emrinle gölgeye geri döndü
+# h after   By your order it turned back into the shade|# t efter   På din ordre drejede den tilbage i skyggen|# sa sonra   Emrinle gölgeye geri döndü
+# h before   It turned back and switched the instruments off|# t før   Den drejede tilbage og slukkede instrumenterne|# sa önce   Geri döndü ve aletleri kapattı
+# h after   It turned back and switched the instruments off|# t efter   Den drejede tilbage og slukkede instrumenterne|# sa sonra   Geri döndü ve aletleri kapattı
+# h before   Last words: the box behind the shield is at # C|# t før   Sidste ord: kassen bag skjoldet er på # C|# sa önce   Son sözleri: kalkanın arkasındaki kutu # C
+# h after   Last words: the box behind the shield is at # C|# t efter   Sidste ord: kassen bag skjoldet er på # C|# sa sonra   Son sözleri: kalkanın arkasındaki kutu # C
+# h before   The panels are too hot. Half the cells are gone|# t før   Panelerne er for varme. Halvdelen af cellerne er væk|# sa önce   Paneller çok sıcak. Hücrelerin yarısı gitti
+# h after   The panels are too hot. Half the cells are gone|# t efter   Panelerne er for varme. Halvdelen af cellerne er væk|# sa sonra   Paneller çok sıcak. Hücrelerin yarısı gitti
 The shade slipped # times. Each time cost two hours|Skyggen gled # gange. Hver gang kostede to timer|Gölge # kez kaydı. Her biri iki saate mal oldu
 Wheels emptied # times, # min without measuring|Hjul tømt # gange, # min uden måling|Tekerlekler # kez boşaltıldı, # dk ölçüm yok
 # gigabits, # hours to send home|# gigabit, # timer at sende hjem|# gigabit, eve göndermesi # saat

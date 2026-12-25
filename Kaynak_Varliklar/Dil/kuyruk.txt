@@ -1,0 +1,31 @@
+; Kuyruklu yıldız Nivis (25.12.2026)
+Lander is away. It weighs less than a letter down there. Do not hurry it.|Landeren er sluppet. Dernede vejer den mindre end et brev. Skynd ikke på den.|İniş aracı ayrıldı. Orada bir mektuptan hafif. Onu acele ettirme.
+It touched, and it is rising again. There is nothing to do now but wait.|Den rørte ved, og den stiger igen. Nu er der intet andet at gøre end at vente.|Değdi ve yeniden yükseliyor. Şimdi beklemekten başka yapacak bir şey yok.
+The drill did not go in. The lander went up.|Boret gik ikke ind. Landeren gik op.|Matkap içeri girmedi. Araç yukarı kalktı.
+It has stopped. There is sun on the cells. We are standing on a comet.|Den er standset. Der er sol på cellerne. Vi står på en komet.|Durdu. Hücrelerde güneş var. Bir kuyruklu yıldızın üstünde duruyoruz.
+It has stopped, in the shadow of the cliff. What is in the battery is all there is. Choose well.|Den er standset i klippens skygge. Det, der er i batteriet, er alt, hvad der er. Vælg godt.|Yarın gölgesinde durdu. Aküde ne varsa o kadar. İyi seç.
+We have all of it. Good night, little one.|Vi har det hele. Godnat, lille ven.|Hepsi bizde. İyi geceler ufaklık.
+COMET NIVIS|KOMETEN NIVIS|KUYRUKLU YILDIZ NIVIS
+Let the lander go|Slip landeren|İniş aracını bırak
+# of # answers home|# af # svar hjemme|# / # cevap evde
+Waiting above it|Venter over den|Üstünde bekliyor
+Too early. The harpoon did not reach|For tidligt. Harpunen nåede ikke|Çok erken. Zıpkın yetişmedi
+E: Harpoon, in the last metres|E: Harpun, i de sidste meter|E: Zıpkın, son metrelerde
+# m   # m/s   gas # %|# m   # m/s   gas # %|# m   # m/s   gaz % #
+On the ground|På jorden|Yerde
+BATTERY # WH      SUN ON THE CELLS|BATTERI # WH      SOL PÅ CELLERNE|AKÜ # WH      HÜCRELERDE GÜNEŞ
+BATTERY # WH      IN SHADOW|BATTERI # WH      I SKYGGE|AKÜ # WH      GÖLGEDE
+Pictures all round|Billeder hele vejen rundt|Çepeçevre resim
+Smell the gas|Lugt til gassen|Gazı kokla
+Drill|Bor|Matkap
+Radar through the comet|Radar gennem kometen|Kuyruklu yıldızın içinden radar
+Send everything home|Send alt hjem|Hepsini eve gönder
+Not enough in the battery|Ikke nok i batteriet|Aküde yeterince yok
+Then nothing is left to send it with. Press again if you mean it|Så er der intet tilbage at sende med. Tryk igen, hvis du mener det|O zaman göndermeye bir şey kalmaz. Eminsen yeniden bas
+The harpoon holds.|Harpunen holder.|Zıpkın tutuyor.
+Nothing holds us. A dog could push us over.|Intet holder os. En hund kunne vælte os.|Bizi tutan bir şey yok. Bir köpek bile devirebilir.
+A drill pushes back.|Et bor skubber igen.|Matkap geri iter.
+Black as coal, with bright ice where the cliff broke off.|Sort som kul, med lys is, hvor klippen brækkede af.|Kömür gibi kara; yarın koptuğu yerde parlak buz var.
+Water, and carbon compounds in the gas. Some are the building blocks of life.|Vand og kulstofforbindelser i gassen. Nogle er livets byggesten.|Gazda su ve karbon bileşikleri var. Bazıları yaşamın yapı taşları.
+Under a hand's width of dust the ground is as hard as frozen sand.|Under en håndsbredde støv er jorden hård som frosset sand.|Bir karış tozun altında yer donmuş kum kadar sert.
+The radar went right through. Inside it is mostly empty: dust, ice and holes.|Radaren gik lige igennem. Indeni er den mest tom: støv, is og huller.|Radar içinden geçti. İçi çoğunlukla boş: toz, buz ve oyuklar.

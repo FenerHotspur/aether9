@@ -1143,17 +1143,28 @@ The wheels	Tekerlekler
 Sunlight pushes on the shield. Spinning wheels hold it straight, and fill up in about four hours close in. Full wheels cannot hold anything.	Güneş ışığı kalkanı iter. Dönen tekerlekler onu düz tutar ve yakında yaklaşık dört saatte dolar. Dolu tekerlek hiçbir şeyi tutamaz.
 Sensors	Algılayıcılar
 Seven, just inside the shade. Dust is fast there.	Yedi tane, gölgenin hemen içinde. Orada toz hızlıdır.
-# h   Wheels are full	# sa   Tekerlekler doldu
-# h   Sensor # sees light. The other six see nothing	# sa   # numaralı algılayıcı ışık görüyor. Öbür altısı görmüyor
-# h   By your order it turned away. There was no light. Now there is	# sa   Emrinle döndü. Işık yoktu. Şimdi var
-# h   By your order everything stopped, for one grain of dust	# sa   Emrinle her şey durdu, bir toz tanesi için
-# h   First true light. It stopped everything and straightened up	# sa   İlk gerçek ışık. Her şeyi durdurdu ve doğruldu
-# h   First true light. It turned back into the shade	# sa   İlk gerçek ışık. Gölgeye geri döndü
-# h   Two sensors see light. The shade has slipped	# sa   İki algılayıcı ışık görüyor. Gölge kaydı
-# h   By your order it turned back into the shade	# sa   Emrinle gölgeye geri döndü
-# h   It turned back and switched the instruments off	# sa   Geri döndü ve aletleri kapattı
-# h   Last words: the box behind the shield is at # C	# sa   Son sözleri: kalkanın arkasındaki kutu # C
-# h   The panels are too hot. Half the cells are gone	# sa   Paneller çok sıcak. Hücrelerin yarısı gitti
+# h before   Wheels are full	# sa önce   Tekerlekler doldu
+# h after   Wheels are full	# sa sonra   Tekerlekler doldu
+# h before   Sensor # sees light. The other six see nothing	# sa önce   # numaralı algılayıcı ışık görüyor. Öbür altısı görmüyor
+# h after   Sensor # sees light. The other six see nothing	# sa sonra   # numaralı algılayıcı ışık görüyor. Öbür altısı görmüyor
+# h before   By your order it turned away. There was no light. Now there is	# sa önce   Emrinle döndü. Işık yoktu. Şimdi var
+# h after   By your order it turned away. There was no light. Now there is	# sa sonra   Emrinle döndü. Işık yoktu. Şimdi var
+# h before   By your order everything stopped, for one grain of dust	# sa önce   Emrinle her şey durdu, bir toz tanesi için
+# h after   By your order everything stopped, for one grain of dust	# sa sonra   Emrinle her şey durdu, bir toz tanesi için
+# h before   First true light. It stopped everything and straightened up	# sa önce   İlk gerçek ışık. Her şeyi durdurdu ve doğruldu
+# h after   First true light. It stopped everything and straightened up	# sa sonra   İlk gerçek ışık. Her şeyi durdurdu ve doğruldu
+# h before   First true light. It turned back into the shade	# sa önce   İlk gerçek ışık. Gölgeye geri döndü
+# h after   First true light. It turned back into the shade	# sa sonra   İlk gerçek ışık. Gölgeye geri döndü
+# h before   Two sensors see light. The shade has slipped	# sa önce   İki algılayıcı ışık görüyor. Gölge kaydı
+# h after   Two sensors see light. The shade has slipped	# sa sonra   İki algılayıcı ışık görüyor. Gölge kaydı
+# h before   By your order it turned back into the shade	# sa önce   Emrinle gölgeye geri döndü
+# h after   By your order it turned back into the shade	# sa sonra   Emrinle gölgeye geri döndü
+# h before   It turned back and switched the instruments off	# sa önce   Geri döndü ve aletleri kapattı
+# h after   It turned back and switched the instruments off	# sa sonra   Geri döndü ve aletleri kapattı
+# h before   Last words: the box behind the shield is at # C	# sa önce   Son sözleri: kalkanın arkasındaki kutu # C
+# h after   Last words: the box behind the shield is at # C	# sa sonra   Son sözleri: kalkanın arkasındaki kutu # C
+# h before   The panels are too hot. Half the cells are gone	# sa önce   Paneller çok sıcak. Hücrelerin yarısı gitti
+# h after   The panels are too hot. Half the cells are gone	# sa sonra   Paneller çok sıcak. Hücrelerin yarısı gitti
 The shade slipped # times. Each time cost two hours	Gölge # kez kaydı. Her biri iki saate mal oldu
 Wheels emptied # times, # min without measuring	Tekerlekler # kez boşaltıldı, # dk ölçüm yok
 # gigabits, # hours to send home	# gigabit, eve göndermesi # saat
@@ -2910,6 +2921,34 @@ Radar noisy or lost: its transmitter is too hot. Turn LANDING RADAR off for half
 The first rooms are ready. You can go aboard from the yard: the flight deck, the passage and the galley. Nothing falls in there, so push off from a wall and drift.	İlk odalar hazır. Tersaneden gemiye girebilirsin: uçuş güvertesi, geçit ve yemek odası. İçeride hiçbir şey düşmez; duvardan güç al ve süzül.
 Your suit warns you at that walk-back limit. The rover battery lasts about 9 km here, less uphill. The Apollo rover was built for 92 km.	Elbisen bu dönüş sınırında seni uyarır. Gezicinin aküsü burada yaklaşık 9 km yeter, yokuşta daha az. Apollo aracı 92 km için yapılmıştı.
 13 or 25 minutes	13 ya da 25 dakika
+Lander is away. It weighs less than a letter down there. Do not hurry it.	İniş aracı ayrıldı. Orada bir mektuptan hafif. Onu acele ettirme.
+It touched, and it is rising again. There is nothing to do now but wait.	Değdi ve yeniden yükseliyor. Şimdi beklemekten başka yapacak bir şey yok.
+The drill did not go in. The lander went up.	Matkap içeri girmedi. Araç yukarı kalktı.
+It has stopped. There is sun on the cells. We are standing on a comet.	Durdu. Hücrelerde güneş var. Bir kuyruklu yıldızın üstünde duruyoruz.
+It has stopped, in the shadow of the cliff. What is in the battery is all there is. Choose well.	Yarın gölgesinde durdu. Aküde ne varsa o kadar. İyi seç.
+We have all of it. Good night, little one.	Hepsi bizde. İyi geceler ufaklık.
+COMET NIVIS	KUYRUKLU YILDIZ NIVIS
+Let the lander go	İniş aracını bırak
+# of # answers home	# / # cevap evde
+Waiting above it	Üstünde bekliyor
+Too early. The harpoon did not reach	Çok erken. Zıpkın yetişmedi
+E: Harpoon, in the last metres	E: Zıpkın, son metrelerde
+# m   # m/s   gas # %	# m   # m/s   gaz % #
+BATTERY # WH      SUN ON THE CELLS	AKÜ # WH      HÜCRELERDE GÜNEŞ
+BATTERY # WH      IN SHADOW	AKÜ # WH      GÖLGEDE
+Pictures all round	Çepeçevre resim
+Smell the gas	Gazı kokla
+Radar through the comet	Kuyruklu yıldızın içinden radar
+Send everything home	Hepsini eve gönder
+Not enough in the battery	Aküde yeterince yok
+Then nothing is left to send it with. Press again if you mean it	O zaman göndermeye bir şey kalmaz. Eminsen yeniden bas
+The harpoon holds.	Zıpkın tutuyor.
+Nothing holds us. A dog could push us over.	Bizi tutan bir şey yok. Bir köpek bile devirebilir.
+A drill pushes back.	Matkap geri iter.
+Black as coal, with bright ice where the cliff broke off.	Kömür gibi kara; yarın koptuğu yerde parlak buz var.
+Water, and carbon compounds in the gas. Some are the building blocks of life.	Gazda su ve karbon bileşikleri var. Bazıları yaşamın yapı taşları.
+Under a hand's width of dust the ground is as hard as frozen sand.	Bir karış tozun altında yer donmuş kum kadar sert.
+The radar went right through. Inside it is mostly empty: dust, ice and holes.	Radar içinden geçti. İçi çoğunlukla boş: toz, buz ve oyuklar.
 Biology	Biyoloji
 Chemistry	Kimya
 Physics	Fizik

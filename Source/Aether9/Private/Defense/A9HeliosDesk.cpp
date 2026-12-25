@@ -3,6 +3,7 @@
 #include "Defense/A9HeliosDesk.h"
 
 #include "Blueprint/UserWidget.h"
+#include "Defense/A9CometRun.h"
 #include "Defense/A9Helios.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
@@ -45,7 +46,7 @@ A9Helios::FOutcome A9Helios::Fly(const FA9HeliosRecord& R)
 	double Soak = 0.0, Away = 0.0;
 	int32 Dumps = 0, Fills = 0, Slips = 0;
 	constexpr double Scramble = 7200.0;                       // telaşla dönüş: iki saat ölçüm yok
-	auto Say = [&Q](double Hour, const TCHAR* What) { Q.Lines.Add(FString::Printf(TEXT("%+.0f h   %s"), Hour, What)); };
+	auto Say = [&Q](double Hour, const TCHAR* What) { Q.Lines.Add(Hour < 0.0 ? FString::Printf(TEXT("%.0f h before   %s"), -Hour, What) : FString::Printf(TEXT("%.0f h after   %s"), Hour, What)); };
 	const int32 Steps = static_cast<int32>(QuietHours * 3600.0);
 	double Dist = Near;
 	for (int32 i = 0; i < Steps; ++i)
@@ -202,6 +203,8 @@ void UA9HeliosDesk::Fill()
 		Add(TEXT("Memory is kept for"), MemoryText[R.Memory % 3]);
 		Add(TEXT("SEND"), TEXT(""), true, true);
 		Add(TEXT("Send the orders and let it go"), FString::Printf(TEXT("%.0f hours of silence"), QuietHours));
+		Add(TEXT("COMET NIVIS"), TEXT(""), true, true);
+		Add(TEXT("Let the lander go"), R.Comet & 16 ? FString::Printf(TEXT("%d of 4 answers home"), FMath::CountBits(static_cast<uint64>(R.Comet & 15))) : FString(TEXT("Waiting above it")), AA9CometRun::Ready());
 		Board->Side.Add(TEXT("#The place"));
 		const double Dist = (R.Near == 0 ? 9.86 : 14.0) * A9Helios::SunRadius;
 		Board->Side.Add(FString::Printf(TEXT("Sunlight %.0f times ours. Shield %.0f C."), A9Helios::Flux(Dist), A9Helios::FaceTemp(Dist)));
@@ -240,6 +243,7 @@ void UA9HeliosDesk::Press()
 			R.Until = A9LunarMemory::Get().Base.Hours + QuietHours;
 			if (UA9LandingGuideSubsystem* G = GetWorld()->GetSubsystem<UA9LandingGuideSubsystem>()) { G->ExternalSay(TEXT("HE_Sent"), true); }
 			break;
+		case 10: Close(); Comet = AA9CometRun::Open(GetWorld()); return;
 		default: return;
 		}
 	}
@@ -257,7 +261,7 @@ void UA9HeliosDesk::Work()
 	if (Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { Close(); return; }
 	const int32 D = Hit({ EKeys::Down, EKeys::S, EKeys::Gamepad_DPad_Down, EKeys::Gamepad_LeftStick_Down }) ? 1 : (Hit({ EKeys::Up, EKeys::W, EKeys::Gamepad_DPad_Up, EKeys::Gamepad_LeftStick_Up }) ? -1 : 0);
 	if (D) { for (int32 i = 0; i < Board->Rows.Num(); ++i) { Pick = (Pick + D + Board->Rows.Num()) % Board->Rows.Num(); if (!Board->Rows[Pick].bHead) { break; } } }
-	if (Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { Press(); }
+	if (Hit({ EKeys::E, EKeys::Enter, EKeys::Gamepad_FaceButton_Bottom })) { Press(); if (!bOpen) { return; } }
 	Advance(A9LunarMemory::Get().Base.Hours);
 	Fill();
 }

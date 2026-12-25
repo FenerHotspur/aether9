@@ -23,6 +23,8 @@ struct AETHER9_API FA9HeliosRecord
 	/** Bit 0 manyetik alan, 1 parçacık, 2 resim: hangi bulgular eve ulaştı. */
 	UPROPERTY() uint8 Found = 0;
 	UPROPERTY() TArray<FString> Report;
+	/** Kuyruklu yıldız Nivis: eve ulaşan ölçümler (bit 0 resim, 1 gaz, 2 matkap, 3 radar, 4 gönderildi). */
+	UPROPERTY() uint8 Comet = 0;
 };
 
 namespace A9Helios
@@ -41,6 +43,8 @@ class AETHER9_API UA9HeliosDesk : public UActorComponent
 public:
 	void Open();
 	bool IsOpen() const { return bOpen; }
+	/** Oyuncu iniş aracının kamerasında. */
+	bool IsAway() const { return Comet.IsValid(); }
 	/** Masa açıkken tuşlar burada; her karede çağrılır. */
 	void Work();
 	void Close();
@@ -54,6 +58,7 @@ private:
 	void Fill();
 	void Press();
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Board;
+	TWeakObjectPtr<class AA9CometRun> Comet;
 	int32 Pick = 1;
 	bool bOpen = false;
 };
