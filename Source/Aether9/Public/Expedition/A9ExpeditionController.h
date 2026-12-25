@@ -277,6 +277,7 @@ private:
 	/** Yeraltı koridoru: odası, tünele açılan kanadı ve saatin üç ibresi (0 oda, 1 kanat, 2 akrep, 3 yelkovan, 4 saniye). */
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Hall[5];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Van;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Yard;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Grass;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> BirdLoop;
 	float HallDoor = 0.f, Adapt = 1.f;

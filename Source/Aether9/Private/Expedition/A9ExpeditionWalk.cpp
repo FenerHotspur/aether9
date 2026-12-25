@@ -73,6 +73,7 @@ void AA9ExpeditionController::EnterTunnel()
 			if (Hall[i] && i) { Hall[i]->SetRelativeLocation(Out(i == 1 ? FVector(-34.22, 0.566, 0.0) : FVector(-44.6, -0.08, 2.16)) * 100.0); }
 		}
 		// Rampaya götüren minibüs ağzın önünde bekler: ona varınca ekran kararır, güvertede açılır.
+		Yard = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Saha"), Tunnel);   // Kapı 3 kulübesi, tel örgü, projektör kulesi, oksijen küresi
 		Van = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Van"), Tunnel, FTransform(FRotator(0.0, -8.0, 0.0), Out(FVector(16.5, -2.4, 0.02)) * 100.0));
 		Grass = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Cim"), Tunnel, FTransform::Identity, false);
 		// Yangın dolabı: sağ duvarda, E ile açılıp kapanır.
@@ -101,6 +102,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	for (TObjectPtr<UStaticMeshComponent>& C : Cabinet) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (Grass) { Grass->DestroyComponent(); Grass = nullptr; }
 	if (BirdLoop) { BirdLoop->Stop(); BirdLoop->DestroyComponent(); BirdLoop = nullptr; }
+	if (Yard) { Yard->DestroyComponent(); Yard = nullptr; }
 	if (Van) { Van->DestroyComponent(); Van = nullptr; }
 	for (TObjectPtr<UStaticMeshComponent>& C : Hall) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (TunnelHum) { TunnelHum->Stop(); TunnelHum->DestroyComponent(); TunnelHum = nullptr; }

@@ -117,6 +117,14 @@ def _():
         r=m.h('return %s;'%puruz,M1,**(g or dict(c=c)));m.cik(r,'MP_ROUGHNESS');nw=m.n('PixelNormalWS')
         m.cik(m.h('float3 am=lerp(float3(.30,.40,.56),float3(.026,.036,.068),Safak.x)*(.42+.30*nw.z);'+CEV+'return (c*am+%s)*Nit.x;'%isi,c=c,r=r,nw=nw,wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),mp=('Nit','Safak'),**g),'MP_EMISSIVE_COLOR');m.bit()
     m_('M_TN_Van','s.rgb*.95',0.,'lerp(.06,.40,s.a)','cv*lerp(.05+.95*fz,.035+.40*fz,s.a)',True);m_('M_TN_Krom','.55,.56,.57',1.,'.2','cv*c*1.05');m_('M_TN_Lastik','.020,.020,.019',0.,'.85','0.');m_('M_TN_Merdiven','.45,.45,.43',.6,'.4','cv*c*.5')
+    # saha eşyası aynı kalıpla; örgü tel yarı saydam çizilir: uzakta pırıldamaz, incelir
+    t=iceri(KT+'T_TN_Saha.png','Textures','T_TN_Saha')
+    for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,compression_no_alpha=False,max_texture_size=2048).items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t);m_('M_TN_Saha','s.rgb*.92',0.,'lerp(.08,.62,s.a)','cv*lerp(.05+.95*fz,.012+.10*fz,s.a)',True)
+    t=iceri(KT+'T_TN_Tel.png','Textures','T_TN_Tel')
+    for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_DEFAULT,compression_no_alpha=False).items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t);m=Mat('M_TN_Tel','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);s=m.n('TextureSample',texture=t)
+    m.cik(m.h('return float3(.27,.28,.27)*lerp(float3(1.25,1.18,1.02),float3(.050,.060,.095),Safak.x)*Nit.x;',s=(s,'RGBA'),mp=('Nit','Safak')),'MP_EMISSIVE_COLOR');m.cik(m.h('return s.a;',M1,s=(s,'RGBA')),'MP_OPACITY');m.bit()
     m=Mat('M_TN_Golge','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_MODULATE);uv=m.n('TextureCoordinate');m.cik(m.h('float2 d=abs(uv-.5)*2.;float a=(1.-smoothstep(.45,1.,d.x))*(1.-smoothstep(.30,1.,d.y));return lerp(1.,.22,a).xxx;',uv=uv),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Saha')
 def _():
@@ -130,7 +138,7 @@ def _():
 @adim('Model')
 def _():
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['mesh']=[];R['yuva']=[]
-    for n in('SM_TN_Tunel','SM_TN_Cim','SM_TN_Van','SM_KR_Koridor','SM_KR_Dolap','SM_KR_DolapKapak','SM_KR_Kanat','SM_KR_Akrep','SM_KR_Yelkovan','SM_KR_Saniye'): model(sms,n)
+    for n in('SM_TN_Tunel','SM_TN_Cim','SM_TN_Van','SM_TN_Saha','SM_KR_Koridor','SM_KR_Dolap','SM_KR_DolapKapak','SM_KR_Kanat','SM_KR_Akrep','SM_KR_Yelkovan','SM_KR_Saniye'): model(sms,n)
 @adim('Sesler')
 def _():
     for f in['SW_TN_Adim_%d'%i for i in(1,2,3,4)]+['SW_TN_Ugultu','SW_TN_Kus']:
