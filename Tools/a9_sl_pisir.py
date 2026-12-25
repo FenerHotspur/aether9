@@ -40,8 +40,15 @@ sc.render.engine='CYCLES';sc.cycles.samples=OR;sc.cycles.max_bounces=8;sc.cycles
 o=ob[NE];bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;sc.render.bake.use_pass_color=False
 exec(open('/home/claude/aether9/Tools/a9_oidn.py').read().split('if __name__')[0]);t0=time.time()
 if NE in('demir','son'):
-    c=o.data.color_attributes.new('Col','FLOAT_COLOR','CORNER');o.data.color_attributes.active_color=c;sc.render.bake.target='VERTEX_COLORS';bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'});a=np.empty(len(c.data)*4,'f');c.data.foreach_get('color',a);a=a.reshape(-1,4);print('yüzdelik',np.percentile(a[:,:3].mean(1),[2,20,50,80,98]));a[:,:3]=np.sqrt(np.clip(a[:,:3]/4,0,1));a[:,3]=1
-    d=o.data.color_attributes.new('Isik','BYTE_COLOR','CORNER');d.data.foreach_set('color_srgb',a.ravel());o.data.color_attributes.remove(o.data.color_attributes['Col'])
+    # köşeler çoğu kez başka parçanın içindedir ve kararır: ölçü, her yüzün ortasına doğru %30 içeride alınır, sonra asıl köşeye yazılır
+    me=o.data;W=[];FY=[];UV=[];u0=me.uv_layers['UV0'].data
+    for p in me.polygons:
+        P=[me.vertices[i].co.copy() for i in p.vertices];m_=sum(P,Vector())/len(P);n0=len(W);W+=[q+(m_-q)*.30+p.normal*.004 for q in P];FY.append(tuple(range(n0,n0+len(P))));UV+=[tuple(u0[k].uv) for k in p.loop_indices]
+    g=bpy.data.meshes.new('g');g.from_pydata([tuple(w) for w in W],[],FY);[g.materials.append(m) for m in me.materials];g.polygons.foreach_set('material_index',[p.material_index for p in me.polygons]);g.uv_layers.new(name='UV0').data.foreach_set('uv',[c for u in UV for c in u]);G_=bpy.data.objects.new('g',g);sc.collection.objects.link(G_);G_.location=o.location;G_.visible_diffuse=False;G_.visible_shadow=False
+    bpy.ops.object.select_all(action='DESELECT');G_.select_set(True);bpy.context.view_layer.objects.active=G_;c=g.color_attributes.new('Col','FLOAT_COLOR','CORNER');g.color_attributes.active_color=c;sc.render.bake.target='VERTEX_COLORS';bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'});a=np.empty(len(c.data)*4,'f');c.data.foreach_get('color',a);a=a.reshape(-1,4)
+    for f in FY: k=list(f);x=a[k,:3];a[k,:3]=x*.75+x.mean(0)*.25                    # gürültü yüz içinde yatışır
+    print('yüzdelik',np.percentile(a[:,:3].mean(1),[2,20,50,80,98]));a[:,:3]=np.sqrt(np.clip(a[:,:3]/4,0,1));a[:,3]=1
+    d=me.color_attributes.new('Isik','BYTE_COLOR','CORNER');d.data.foreach_set('color_srgb',a.ravel());bpy.data.objects.remove(G_)
 else:
     B_=2048 if NE=='kabuk' else 1024;l=o.data.uv_layers.new(name='UV1');o.data.uv_layers.active=l;bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=math.radians(40),island_margin=.0018,area_weight=.2,scale_to_bounds=False);bpy.ops.object.mode_set(mode='OBJECT')
     li=bpy.data.images.new('LM',B_,B_,float_buffer=True);li.colorspace_settings.name='Non-Color'

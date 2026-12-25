@@ -194,7 +194,7 @@ def _():
         m=Mat('M_'+ad,'Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,two_sided=True);s=m.n('TextureSample',texture=D['Esya']);uv=m.n('TextureCoordinate');vg=m.n('VertexNormalWS');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
         if ad[-2:]=='_T': u1=m.n('TextureCoordinate',coordinate_index=1);l0=m.n('TextureSample',texture=D['Tunel_Isik'],sampler_type=LIN);mel.connect_material_expressions(u1,'',l0,'UVs')
         else: l0=m.n('VertexColor')
-        m.cik(m.h('float3 l=l0.rgb;l=l*l*4.;float2 t=uv*2048.;float lamba=step(1898.,t.x)*step(t.x,1962.)*step(610.,t.y)*step(t.y,674.);float f=.04+.5*pow(1.-abs(dot(normalize(wp-cam),normalize(vg))),4.);float3 e=s.rgb*l*1.55+f*dot(l,.33)*(1.-s.a)*.8;e=lerp(e,float3(5.5,4.4,2.9),lamba);return e*Nit.x;',s=(s,'RGBA'),l0=l0,uv=uv,vg=vg,wp=wp,cam=cam,mp=('Nit',)),'MP_EMISSIVE_COLOR');m.bit()
+        m.cik(m.h('float3 l=l0.rgb;l=max(l*l*4.,.045);float2 t=uv*2048.;float lamba=step(1898.,t.x)*step(t.x,1962.)*step(610.,t.y)*step(t.y,674.);float f=.04+.5*pow(1.-abs(dot(normalize(wp-cam),normalize(vg))),4.);float3 e=s.rgb*l*1.55+f*dot(l,.33)*(1.-s.a)*.8;e=lerp(e,float3(5.5,4.4,2.9),lamba);return e*Nit.x;',s=(s,'RGBA'),l0=l0,uv=uv,vg=vg,wp=wp,cam=cam,mp=('Nit',)),'MP_EMISSIVE_COLOR');m.bit()
     for ad in('SL_Beton_G','SL_Zemin_G','SL_Esya_G'):                     # dışarıda: üssün öbür betonlarıyla aynı kalıp
         kt=ad[3:].replace('_G','');m=Mat('M_'+ad,'Materials',two_sided=kt=='Esya');s=m.n('TextureSample',texture=D[kt]);nw=m.n('PixelNormalWS')
         m.cik(m.h('return s.rgb*.80;',s=(s,'RGBA')),'MP_BASE_COLOR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return lerp(.5,.95,s.a);',M1,s=(s,'RGBA')),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.2),'MP_SPECULAR')
