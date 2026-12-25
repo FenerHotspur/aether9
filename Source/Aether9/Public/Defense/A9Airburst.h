@@ -29,6 +29,10 @@ public:
 	/** Patlamadan sonra dalgaya kalan süre, s; dalga yoksa -1. */
 	double ShockIn() const { return bOn && !bHit && Age >= FallTime ? FallTime + Delay - Age : -1.0; }
 	void SkipToShock() { if (bOn && !bHit) { Age = FMath::Max(Age, FallTime + Delay - 12.0); } }
+	/** Işık görüldü, dalga daha gelmedi. */
+	bool IsWaiting() const { return ShockIn() >= 0.0; }
+	/** Dalga geçince söylenecek cümle (kalıcı metin). */
+	void SetEnd(const TCHAR* Line) { EndLine = Line; }
 	FString DebugText() const;
 	FA9ShockArrives OnShock;
 
@@ -45,6 +49,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UDirectionalLightComponent> Light;
 	A9Defense::FBurst Burst;
 	FVector From = FVector::ZeroVector, To = FVector::ZeroVector;      // km, gözden
+	const TCHAR* EndLine = TEXT("PS_Clear");
 	double Age = 0.0, FallTime = 0.0, Delay = 0.0, Press = 0.0;
 	bool bOn = false, bHit = false, bSaid = false, bTen = false, bClear = false;
 };

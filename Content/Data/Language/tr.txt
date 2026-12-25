@@ -2228,6 +2228,10 @@ It went through. Not today, and not this year. But it is coming back, and now we
 Craft #   # km   # km/s	Araç #   # km   # km/s
 One picture a second. This happened four minutes ago	Saniyede bir resim. Bu dört dakika önce oldu
 No more pictures	Başka resim yok
+The wave has passed. Every window on the north side is gone, and nobody was standing behind one. Whoever pulled that handle: thank you.	Dalga geçti. Kuzey yüzündeki bütün camlar gitti ve hiçbirinin arkasında kimse yoktu. O kolu kim çektiyse, teşekkürler.
+The wave has passed. The siren came late. Nine people are cut by glass, all of them will be fine. It would have been many more.	Dalga geçti. Siren geç çaldı. Dokuz kişiyi cam kesti, hepsi iyileşecek. Çok daha fazlası olabilirdi.
+The wave has passed. Thirty one people are cut by glass. They had gone to the windows to look at the light.	Dalga geçti. Otuz bir kişiyi cam kesti. Işığa bakmak için pencerelere gitmişlerdi.
+Pad, that is the alarm. We see nothing wrong down there. Let go of the handle, please.	Rampa, bu alarm. Aşağıda bir sorun görmüyoruz. Kolu bırakın lütfen.
 CODEX	Bilgi arşivi
 Space, Your Ship, and What the Program Has Learned	Uzay, gemin ve programın öğrendikleri
 What the program knows about space, its ship and its people. It grows with your flights.	Programın uzay, gemisi ve insanları hakkında bildikleri. Uçuşlarınla büyür.

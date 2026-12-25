@@ -262,6 +262,12 @@ private:
 	/** Patlama dalgası: çömelen, asansörde ya da beyaz odada olan ayakta kalır; açıkta dikilen düşer ve birkaç saniyede kalkar. */
 	void WalkShock(const FVector& Way, double KPa);
 	float WalkDuck = 0.f, WalkFall = 0.f;
+	/** Rampadaki alarm: kutu ve kol. Göktaşı parlamasından sonra çekilirse binadakiler camdan uzaklaşır. */
+	void PullAlarm();
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Alarm[2];
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Siren;
+	bool AlarmDown = false;
+	float AlarmTurn = 0.f, AlarmBack = -1.f;
 	FDelegateHandle ShockHandle;
 
 	FA9TrajectorySimulation Sim;

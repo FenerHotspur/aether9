@@ -14,6 +14,8 @@
 #include "InputCoreTypes.h"
 #include "Mission/A9FlightLog.h"
 #include "Player/AstronautPawn.h"
+#include "Sound/SoundAttenuation.h"
+#include "Sound/SoundBase.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Walk, Log, All);
 
@@ -23,6 +25,7 @@ namespace
 	const FVector2D ArmU(-0.96623, 0.25769), ArmN(-0.25769, -0.96623), ArmP(15.0, -8.5);      // kol: s ekseni, yan ekseni, başlangıç
 	constexpr double HatchS = 16.684, HatchSide = -1.0;
 	TAutoConsoleVariable<int32> CVarLastLine(TEXT("a9.SonHat"), 0, TEXT("Rampa yürüyüşünde göktaşı patlaması: 0 kariyerde bir kez (altıncı kalkış), 1 bu yürüyüşte, -1 hiç."));
+	const FVector AlarmPost(5.0, -20.62, 28.56);       // güverte korkuluğunun önünde
 	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
 	FVector Out(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
 	FVector2D ToArm(const FVector& P) { const FVector2D D = FVector2D(P.X, P.Y) - ArmP; return FVector2D(FVector2D::DotProduct(D, ArmU), FVector2D::DotProduct(D, ArmN)); }
@@ -64,6 +67,15 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 	Pilot->DisableInput(PC);
 	SetCinematicView(true);
 	Camera->SetFieldOfView(78.f);
+	AlarmDown = false; AlarmTurn = 0.f; AlarmBack = -1.f;
+	for (int32 i = 0; i < 2; ++i)
+	{
+		UStaticMeshComponent* C = AddMesh(i ? TEXT("/Game/Aether9/Expedition/Meshes/SM_PS_AlarmKol") : TEXT("/Game/Aether9/Expedition/Meshes/SM_PS_Alarm"), Site);
+		if (!C) { continue; }
+		// Yüzü yürüyüş yoluna bakar; kolun menteşesi kutunun önündedir.
+		C->SetRelativeLocationAndRotation(Out(AlarmPost + (i ? FVector(0.0, 0.113, 1.25) : FVector::ZeroVector)) * 100.0, FRotator(0.0, -90.0, 0.0));
+		Alarm[i] = C;
+	}
 	if (!LiftLoop) { LiftLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Asansor")); }
 	// Yalnız oyuncunun yakınındaki lambalar gerçek ışık verir; gölge yoktur.
 	static const FVector Lamp[] = { FVector(-9.6, -17.9, 31.3), FVector(-0.2, -20.6, 31.3), FVector(8.2, -17.6, 31.3), FVector(0, 0, 0), FVector(14.5, -9.5, 126.9), FVector(9.9, -7.0, 126.7), FVector(3.2, -5.4, 126.6), FVector(0.4, -4.6, 126.6) };
@@ -92,6 +104,8 @@ void AA9ExpeditionController::EndWalk()
 	if (UA9AirburstSubsystem* Burst = GetWorld()->GetSubsystem<UA9AirburstSubsystem>()) { Burst->OnShock.Remove(ShockHandle); }
 	for (UPointLightComponent* L : WalkLights) { if (L) { L->DestroyComponent(); } }
 	WalkLights.Reset();
+	for (TObjectPtr<UStaticMeshComponent>& C : Alarm) { if (C) { C->DestroyComponent(); C = nullptr; } }
+	if (Siren && !AlarmDown) { Siren->Stop(); }
 	if (LiftLoop) { LiftLoop->Stop(); LiftLoop->DestroyComponent(); LiftLoop = nullptr; }
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && Pilot.IsValid()) { Pilot->EnableInput(PC); }
 	SetCinematicView(false);
@@ -105,8 +119,43 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("yer")) { WalkAt.X = A; WalkAt.Y = B; if (C > 0.f) { LiftAt = WalkAt.Z = C > 60.f ? Upper : Deck; LiftSide = C > 60.f ? 1 : -1; LiftV = 0.0; } }
 	else if (Command == TEXT("comel")) { WalkDuck = 1.f; WalkFall = -A; }
 	else if (Command == TEXT("bak")) { WalkYaw = A; WalkPitch = B; }
+	else if (Command == TEXT("alarm")) { PullAlarm(); }
 	const FVector2D Q = ToArm(WalkAt);
 	return FString::Printf(TEXT("RAMPA %d yer %.2f %.2f %.2f, kol %.2f %.2f, asansör %.1f (%d), izinli %d"), bWalk ? 1 : 0, WalkAt.X, WalkAt.Y, WalkAt.Z, Q.X, Q.Y, LiftAt, LiftSide, Allowed(WalkAt, LiftSide) ? 1 : 0);
+}
+
+void AA9ExpeditionController::PullAlarm()
+{
+	if (AlarmDown) { return; }
+	AlarmDown = true;
+	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.55f, 1.5f);
+	UA9AirburstSubsystem* Burst = GetWorld()->GetSubsystem<UA9AirburstSubsystem>();
+	const bool bReal = Burst && Burst->IsWaiting();
+	const double Left = bReal ? Burst->ShockIn() : 0.0;
+	if (!Siren)
+	{
+		// Siren rampanın dışındaki kulededir: uzaktan, bir yönden gelir.
+		Siren = NewObject<UAudioComponent>(this);
+		Siren->SetupAttachment(Site);
+		Siren->SetSound(LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Expedition/Audio/SW_PS_Siren.SW_PS_Siren"), nullptr, LOAD_NoWarn | LOAD_Quiet));
+		Siren->bAllowSpatialization = true;
+		Siren->bOverrideAttenuation = true;
+		Siren->AttenuationOverrides.bAttenuate = false;
+		Siren->AttenuationOverrides.bSpatialize = true;
+		Siren->bAutoActivate = false;
+		Siren->SetRelativeLocation(Out(FVector(-60.0, -75.0, 40.0)) * 100.0);
+		Siren->RegisterComponent();
+	}
+	Siren->SetVolumeMultiplier(0.55f);
+	Siren->Play();
+	if (bReal)
+	{
+		// Camlardan uzaklaşmak zaman ister: yirmi saniyeden azı herkese yetmez.
+		Burst->SetEnd(Left >= 20.0 ? TEXT("PS_Safe") : TEXT("PS_Late"));
+		A9FlightLog::AddStat(Left >= 20.0 ? TEXT("AlarmInTime") : TEXT("AlarmLate"));
+	}
+	else { AlarmBack = 4.f; Say(TEXT("PS_False")); }
+	UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA alarm: %s, dalgaya %.0f s"), bReal ? TEXT("gerçek") : TEXT("boş"), Left);
 }
 
 void AA9ExpeditionController::WalkShock(const FVector& Way, double KPa)
@@ -133,7 +182,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		if (BurstIn <= 0.f)
 		{
 			UA9AirburstSubsystem* Burst = GetWorld()->GetSubsystem<UA9AirburstSubsystem>();
-			if (Burst && Burst->Begin(4.0, 24.0, 35.0)) { A9FlightLog::AddStat(TEXT("AirBurst")); }
+			if (Burst && Burst->Begin(4.0, 24.0, 35.0)) { Burst->SetEnd(TEXT("PS_Hurt")); A9FlightLog::AddStat(TEXT("AirBurst")); }
 		}
 	}
 	auto Hit = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
@@ -160,6 +209,16 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	auto Try = [&](const FVector& N) { if (bMoving ? InCage(N) : Allowed(N, LiftSide)) { WalkAt = N; return true; } return false; };
 	const FVector Go = WalkSpeed * Dt;
 	if (!Try(WalkAt + Go) && !Try(WalkAt + FVector(Go.X, 0, 0)) && !Try(WalkAt + FVector(0, Go.Y, 0))) { WalkSpeed = FVector::ZeroVector; }
+
+	// Alarm kolu: önünde durup bakınca E ya da X.
+	if (LiftSide < 0 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && FVector::Dist2D(WalkAt, AlarmPost) < 1.7)
+	{
+		const FVector To = Out(AlarmPost - WalkAt).GetSafeNormal2D();
+		if (FVector::DotProduct(To, FRotator(0.f, WalkYaw, 0.f).Vector()) > 0.6) { PullAlarm(); }
+	}
+	if (AlarmBack > 0.f) { AlarmBack -= Dt; if (AlarmBack <= 0.f) { AlarmDown = false; if (Siren) { Siren->FadeOut(3.f, 0.f); } } }
+	AlarmTurn = FMath::FInterpConstantTo(AlarmTurn, AlarmDown ? 130.f : 0.f, Dt, AlarmDown ? 520.f : 90.f);
+	if (Alarm[1]) { Alarm[1]->SetRelativeRotation(FQuat(FRotator(0.0, -90.0, 0.0)) * FQuat(FRotator(155.0 - AlarmTurn, 0.0, 0.0))); }
 
 	// Asansör: içeride bir an durunca kendiliğinden kalkar.
 	if (LiftSide < 0)

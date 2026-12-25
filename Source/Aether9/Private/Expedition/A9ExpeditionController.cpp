@@ -69,7 +69,7 @@ namespace
 			else if (A == TEXT("sinema")) { C->SetCinematicView(true); }
 			else if (A == TEXT("ileri")) { C->Proceed(); }
 			else if (A == TEXT("hizli")) { C->SetHurry(!Args.IsValidIndex(1) || Args[1] != TEXT("0")); }
-			else if (A == TEXT("yuru") || A == TEXT("yer") || A == TEXT("bak") || A == TEXT("comel")) { auto F = [&](int32 i) { return Args.IsValidIndex(i) ? FCString::Atof(*Args[i]) : 0.f; }; UE_LOG(LogA9Expedition, Display, TEXT("[A9] %s"), *C->WalkDebug(A, F(1), F(2), F(3))); }
+			else if (A == TEXT("yuru") || A == TEXT("yer") || A == TEXT("bak") || A == TEXT("comel") || A == TEXT("alarm")) { auto F = [&](int32 i) { return Args.IsValidIndex(i) ? FCString::Atof(*Args[i]) : 0.f; }; UE_LOG(LogA9Expedition, Display, TEXT("[A9] %s"), *C->WalkDebug(A, F(1), F(2), F(3))); }
 			else if (A == TEXT("ariza")) { C->InjectFault(Args.IsValidIndex(1) ? Args[1] : FString()); }
 			else { UE_LOG(LogA9Expedition, Display, TEXT("[A9] %s"), *C->DebugText()); }
 		}));

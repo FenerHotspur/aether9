@@ -114,6 +114,7 @@ void UA9AirburstSubsystem::Clear()
 	Actor = nullptr; Streak = nullptr; Ball = nullptr; StreakMID = nullptr; BallMID = nullptr; Light = nullptr;
 	bOn = bHit = bSaid = bTen = bClear = false;
 	Age = 0.0;
+	EndLine = TEXT("PS_Clear");
 }
 
 void UA9AirburstSubsystem::Say(const TCHAR* Line) const
@@ -165,6 +166,6 @@ void UA9AirburstSubsystem::Tick(float Dt)
 		OnShock.Broadcast(-FVector(To.X, To.Y, 0.0).GetSafeNormal(), Press);
 		UE_LOG(LogA9Burst, Display, TEXT("[A9] BOLIT dalga geldi: patlamadan %.1f s sonra, %.1f kPa"), After, Press);
 	}
-	if (bHit && !bClear && After > Delay + 12.0) { bClear = true; Say(TEXT("PS_Clear")); }
+	if (bHit && !bClear && After > Delay + 12.0) { bClear = true; Say(EndLine); }
 	if (After > Delay + 20.0) { Clear(); }
 }

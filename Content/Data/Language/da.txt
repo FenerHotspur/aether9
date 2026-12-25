@@ -2228,6 +2228,10 @@ It went through. Not today, and not this year. But it is coming back, and now we
 Craft #   # km   # km/s	Fartøj #   # km   # km/s
 One picture a second. This happened four minutes ago	Ét billede i sekundet. Det skete for fire minutter siden
 No more pictures	Ikke flere billeder
+The wave has passed. Every window on the north side is gone, and nobody was standing behind one. Whoever pulled that handle: thank you.	Bølgen er forbi. Alle vinduer mod nord er væk, og ingen stod bag dem. Til den, der trak i håndtaget: tak.
+The wave has passed. The siren came late. Nine people are cut by glass, all of them will be fine. It would have been many more.	Bølgen er forbi. Sirenen kom sent. Ni mennesker har snitsår fra glas, alle klarer sig. Det kunne være blevet mange flere.
+The wave has passed. Thirty one people are cut by glass. They had gone to the windows to look at the light.	Bølgen er forbi. Enogtredive mennesker har snitsår fra glas. De var gået hen til vinduerne for at se på lyset.
+Pad, that is the alarm. We see nothing wrong down there. Let go of the handle, please.	Rampe, det er alarmen. Vi ser intet galt dernede. Slip håndtaget, tak.
 CODEX	Codex
 Space, Your Ship, and What the Program Has Learned	Rummet, dit skib og det, programmet har lært
 What the program knows about space, its ship and its people. It grows with your flights.	Det, programmet ved om rummet, sit skib og sine folk. Det vokser med dine flyvninger.
