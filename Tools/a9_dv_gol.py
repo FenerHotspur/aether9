@@ -45,6 +45,9 @@ cik('SM_ED_ZeminGol',[tuple(v.co) for v in bm.verts],[tuple(v.index for v in f.v
 def dose(t,n,w=110):
     t=t.astype('f');h,b=t.shape[:2];k=np.linspace(0,1,w)[None,:,None];t[:,:w]=t[:,:w]*k+t[:,b-w:]*(1-k);t=t[:,:b-w];k=k.transpose(1,0,2);t[:w]=t[:w]*k+t[h-w:]*(1-k);t=t[:h-w];t=t-cv2.GaussianBlur(t,(0,0),70,borderType=cv2.BORDER_WRAP if False else cv2.BORDER_REFLECT)+t.mean((0,1));return cv2.resize(t.clip(0,255).astype('uint8'),(n,n),interpolation=cv2.INTER_LANCZOS4)
 cv2.imwrite(K+'T_DV_GolKum.png',dose(S4[4:374,4:666],1024));cv2.imwrite(K+'T_DV_GolCamur.png',dose(S4[384:752,4:666],1024))
+# dip: kum dalgası (resim 11 sol üst; kehribarı suyun kendisi verir, burada nötrlenir), ışık ağları (sağ alt), kıyı köpüğü ve yosun (sol alt)
+S11=im('11');t=S11[120:372,60:640].astype('f');t*=np.float32((118,150,176))/cv2.GaussianBlur(t,(0,0),60).clip(8,None);cv2.imwrite(K+'T_DV_GolDip.png',dose(t.clip(0,255).astype('uint8'),1024,60))
+t=S11[384:752,680:1340].astype('f').mean(2);t=t-cv2.GaussianBlur(t,(0,0),16);t=cv2.GaussianBlur(np.clip(t-6,0,None)/60,(0,0),.8)*255;t=np.dstack([t]*3).clip(0,255).astype('uint8');cv2.imwrite(K+'T_DV_GolAg.png',dose((t*.9).astype('uint8')+20,1024,80))
 # --- eşya atlası
 KA=[(677,780),(788,890),(900,1005),(1013,1119),(1128,1233),(1243,1340)]
 for i,(a,b) in enumerate(KA): t=S4[384:754,a:b];koy('ta%d'%i,cv2.resize(cv2.rotate(t,cv2.ROTATE_90_CLOCKWISE),(740,200),interpolation=cv2.INTER_CUBIC),0 if i%2==0 else 744,(i//2)*204,215)

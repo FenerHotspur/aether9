@@ -73,3 +73,9 @@ Yol (16:17): üs -> raylı tünel -> Silo-4 -> yan kapı ve yük asansörü -> b
 Uzay müzesi: mimari (terrazzo, kalıplı beton, ceviz, pirinç), araçlar (Mercury, Gemini, F-1, Apollo CM ve LM, iki giysi), vitrin ve mobilya, tabela ve poster.
 Karar: müze oyuncunun geçmişiyle dolar. Boş kaideler görevler tamamlandıkça dolar; levhalar uçuş günlüğündeki gerçek kayıtları yazar (tarih, iniş hızı, kalan yakıt, getirilen taşlar). Gerçek tarihin parçaları (Mercury, Gemini, Apollo) ayrı kanatta ve gerçek tarihleriyle durur; oyunun kurgusuyla karıştırılmaz.
 "EXPLORATION" posterindeki uzay mekiği 1981'de uçtu: 1969 bölümünde asılmaz. Kurum amblemleri kullanılmaz. Sıra: göl, Silo-4, bakım hangarı, sonra müze.
+
+## 20. Göl suyu resimleri ve ikinci göl (2 resim, 2026-12-25 16:38)
+İstek: "Üs'den uzakta büyük deniz gibi büyüklükte devasa bir göl daha... adını sen seç Historical accurate olsun."
+Ad: ULUMAY LAGOON. Banana River'ın eski haritalardaki adı (Indian River Lagoon maddesi, "Original place names on the map"; indianriverlagoonnews.org "Banana River").
+Gerçek değerler: hafif tuzlu, ortalama derinlik 1,2 m, genişlik 0,8-8 km, gelgitten çok rüzgârla hareket eder (sjrwmd.com). Üs kurgusal olduğu için lagün de kurgusal kıyıda, gerçek adı ve özellikleriyle durur.
+11_su_pbr: sol üst kum dalgaları ve kehribar su, sağ üst rüzgârlı yüzey, sol alt yosun ve köpük, sağ alt ışık ağları. İki gölün de dip ve kıyı malzemesi. Sıra: önce küçük göle eklenir.
