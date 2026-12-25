@@ -362,14 +362,14 @@ void AA9ExpeditionController::TickSquirrel(float Dt, double S, const FVector2D& 
 FString AA9ExpeditionController::TrailText() const
 {
 	const FVector Me = bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : InTunnelFrame(WalkAt);
-	return FString::Printf(TEXT("ORMAN yol %.1f m, kalem %d, hiz %.2f, sincap %.0f m durum %d"), A9Base::TrailAlong(Me.X, Me.Y), Trail.Num(), bBike ? BikeNow.V : 0.0, SquirrelAt, SquirrelDo);
+	return FString::Printf(TEXT("ORMAN yol %.1f m, kalem %d, hiz %.2f, sincap %.0f m (%.1f m) durum %d"), A9Base::TrailAlong(Me.X, Me.Y), Trail.Num(), bBike ? BikeNow.V : 0.0, A9Base::TrailAlong(SquirrelNow.X, SquirrelNow.Y), FVector2D::Distance(FVector2D(Me.X, Me.Y), FVector2D(SquirrelNow.X, SquirrelNow.Y)), SquirrelDo);
 }
 
 /** Sınama: yolun S. metresine koyar (yönü yol boyunca). */
 void AA9ExpeditionController::PutOnTrail(double S, double W)
 {
 	BuildTrail();
-	SquirrelAt = S + 32.0; SquirrelDo = 0; SquirrelFor = 0.f;
+	if (S < SquirrelAt - 60.0 || S > SquirrelAt) { SquirrelAt = S + 32.0; SquirrelDo = 0; SquirrelFor = 0.f; }   // sincabın önündeysek yerinde kalsın
 	FVector2D P; double H;
 	TrailPoint(S, P, H);
 	const FVector At(P.X - W * FMath::Sin(H), P.Y + W * FMath::Cos(H), 0.0);
