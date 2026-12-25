@@ -190,6 +190,8 @@ for ad,l in(('Gol','l_gol'),('Son','l_yol'),('Us','l_us')): ku((0,0,1.15),(.05,.
 ku((0,0,.65),(.10,.10,1.3),'kutdik');ku((0,0,1.58),(.36,.42,.56),'kutu');q([(-.24,-.27,1.86),(-.24,.27,1.86),(.24,.27,1.98),(.24,-.27,1.98)][::-1],[bol('cati',*v) for v in UV4]);yaz_('SM_OY_Kutu')
 ku((0,-3.9,.62),(.16,.16,1.24),'cubuk');ku((0,.2,1.12),(.10,8.2,.12),'cubuk');ku((0,-4.5,1.12),(.34,.40,.34),'pas');bo((0,-3.8,.35),(0,-1.4,1.08),.045,'cubuk',6);ku((0,4.2,.52),(.18,.18,1.04),'beton');yaz_('SM_OY_Bariyer')
 
+# --- tekerin kaldırdığı toz: dört köşesi aynı noktada, malzeme kameraya çevirip büyütür
+MT[0]='OY_Duman';q([(0,-.001,-.001),(0,.001,-.001),(0,.001,.001),(0,-.001,.001)],[(0,1),(1,1),(1,0),(0,0)]);yaz_('SM_OY_Duman')
 # --- Ulumay Lagünü: x=0 kıyı çizgisi, +X suya doğru. Kumsal ve sığlık TrailUp ile aynı eğri; su ufka gider
 kz=lambda x:-.9*(lambda t:t*t*(3-2*t))(min(1,max(0,(x+74)/134.)))
 MT[0]='OY_Kum';xs=[-80,-74,-60,-45,-30,-18,-9,0,9,20,35,60,100,160];ys=[-420,-200,-110,-60,-30,-14,-5,5,14,30,60,110,200,420]
