@@ -52,6 +52,11 @@ namespace A9Base
 	bool InSilo(double X, double Y);
 	double SiloUp(double X, double Y);
 	bool SiloFree(double X, double Y, double Grow);
+	bool InTrail(double X, double Y);         // orman yolu (A9ExpeditionTrail.cpp)
+	double TrailUp(double X, double Y);
+	int TrailKind(double X, double Y);
+	bool TrailFree(double X, double Y, double Grow);
+	double TrailAlong(double X, double Y);
 	/** Yoldaki çukurun derinliği (0 ya da eksi, m). */
 	double PotholeDepth(double X, double Y);
 }
@@ -340,12 +345,35 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RideMesh[RideCount];
 	int32 RideNow = 0;
 	float DriveAir = 95.f;
+	// ---- orman yolu ve Ulumay Lagünü (A9ExpeditionTrail.cpp)
+	void BuildTrail();
+	void ClearTrail();
+	void LayTrail(double S);
+	void PassTrail(bool bOut);
+	void TickTrail(float Dt);
+	void PutOnTrail(double S, double W);
+	FString TrailText() const;
+	bool bTrailOut = false;
+	float TrailMove = 0.f, TrailBird = 3.f;
+	int32 TrailTile = -1000;
+	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> Trail;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> TrailSigns;
+	UPROPERTY(Transient) TArray<TObjectPtr<UAudioComponent>> TrailLoop;
+	UPROPERTY(Transient) TObjectPtr<class USoundAttenuation> TrailFar;
 	// ---- SILO-4 (A9ExpeditionSilo.cpp)
 	void BuildSilo();
 	void ClearSilo();
 	void PassSilo(bool bDown);
 	void TickSilo(float Dt);
+	void LightSilo();
+	bool NearSiloSwitch() const;
+	void PullSiloSwitch();
 	bool bSiloDown = false;
+	float SiloPower = -1.f;                   // < 0: ana şalter açık devre; sonra çekilişten bu yana saniye
+	float SiloCreak = 22.f;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> SiloLit;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> SiloBeam;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloArm;
 	float SiloMove = 0.f;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Silo;
 	UPROPERTY(Transient) TArray<TObjectPtr<class USpotLightComponent>> SiloLamp;
