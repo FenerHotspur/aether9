@@ -611,7 +611,7 @@ void AA9ExpeditionController::TickPreflight(float Dt, FLines& Out)
 	{
 		TickWalk(Dt);
 		Out.L1 = TEXT("LAUNCH PAD");
-		Out.L2 = LiftSide < -1 ? TEXT("WALK OUT TO THE PAD") : LiftSide < 0 ? TEXT("WALK TO THE LIFT") : (LiftSide == 0 ? TEXT("GOING UP") : TEXT("WALK TO THE HATCH"));
+		Out.L2 = LiftSide < -1 ? (InTunnel() > 0.02f ? TEXT("WALK OUT TO THE PAD") : TEXT("GET INTO THE VAN")) : LiftSide < 0 ? TEXT("WALK TO THE LIFT") : (LiftSide == 0 ? TEXT("GOING UP") : TEXT("WALK TO THE HATCH"));
 		Out.L3 = TEXT("ENTER: SKIP TO THE COCKPIT");
 		return;
 	}
