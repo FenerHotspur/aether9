@@ -93,7 +93,7 @@ return e;}};LL ll;'''
 def ad_(n,k):
     k=__import__('re').sub(r'_\d{3}$','',k)
     if k=='DV_Orgu': return 'TN_Tel'
-    if n[:5]=='SM_SL': return k+dict(Kabuk='',Demir='',Tunel='_T',Son='_S',Giris='_G')[n[6:]]
+    if n[:5]=='SM_SL': return k+dict(Kabuk='',Demir='',Tunel='_T',Son='_S',Giris='_G').get(n[6:],'')
     if n[:5]=='SM_BR': return 'BR_Kanat' if k=='KR_Kapi' else k+'_B' if k[:2]=='TN' else k
     return dict(KR_Koyu='KR_DolapKoyu',KR_Celik='KR_DolapCelik').get(k,k) if 'Dolap' in n else 'KR_Kanat' if n=='SM_KR_Kanat' and k=='KR_Kapi' else 'KR_Ibre' if n in('SM_KR_Akrep','SM_KR_Yelkovan') else 'KR_IbreK' if n=='SM_KR_Saniye' else k+'_K' if n=='SM_KR_Koridor' and k in('TN_Tup','TN_Boya','TN_Tavan') else k
 def model(sms,n):
