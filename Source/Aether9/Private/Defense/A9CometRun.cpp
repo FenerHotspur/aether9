@@ -125,22 +125,6 @@ AA9CometRun* AA9CometRun::Open(UWorld* World)
 	G->Rocks->SetLightingChannels(false, false, false);
 	G->Rocks->SetupAttachment(G->Root);
 	G->Rocks->RegisterComponent();
-	const double Across = G->Rocks->GetStaticMesh() ? FMath::Max(G->Rocks->GetStaticMesh()->GetBounds().BoxExtent.X * 2.0, 1.0) : 100.0;
-	FRandomStream Rng(67);
-	for (int32 i = 0; i < 900; ++i)
-	{
-		const FVector S(Rng.FRandRange(-600.f, 420.f), Rng.FRandRange(-600.f, 600.f), 400.0);
-		double Down = 0.0; FVector N;
-		if (!G->Below(S, Down, N)) { continue; }
-		const FVector On = S - FVector(0, 0, Down);
-		const bool bDust = G->Kind(On, N) == A9Comet::EGround::Dust;
-		const double Size = (bDust ? 25.0 : 60.0) + (bDust ? 90.0 : 900.0) * FMath::Pow(Rng.FRand(), 6.f);
-		// Gölgede kalan taş aydınlık görünmesin: yalnız güneş gören yere konur.
-		FHitResult H;
-		const FVector O = G->GetActorLocation() + On * 100.0 + N * 60.0;
-		if (G->Land->LineTraceComponent(H, O, O + SunWay * 90000.0, FCollisionQueryParams(SCENE_QUERY_STAT(A9CometSun), true))) { continue; }
-		G->Rocks->AddInstance(FTransform(FRotator(Rng.FRandRange(-60.f, 60.f), Rng.FRandRange(0.f, 360.f), Rng.FRandRange(-60.f, 60.f)), On * 100.0 - N * Size * 0.15, FVector(Size / Across)));
-	}
 	// Toz fıskiyeleri: çukurlardan çıkar, yalnız güneşte görünür.
 	static const FVector Pits[] = { FVector(-330, 260, -90), FVector(-420, -330, -170), FVector(60, -470, -130) };
 	UStaticMesh* Plane = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"));
@@ -172,8 +156,33 @@ AA9CometRun* AA9CometRun::Open(UWorld* World)
 	G->Show();
 	G->Say(TEXT("CK_Go"));
 	A9FlightLog::AddStat(TEXT("CometRuns"));
-	UE_LOG(LogA9Comet, Display, TEXT("[A9] KUYRUK açıldı: %d kaya"), G->Rocks->GetInstanceCount());
+	UE_LOG(LogA9Comet, Display, TEXT("[A9] KUYRUK açıldı"));
 	return G;
+}
+
+void AA9CometRun::Strew()
+{
+	// İlk açılışta arazinin çarpışması birkaç kare sonra hazır olur; taşlar o zaman serpilir.
+	double Test = 0.0; FVector Dir;
+	if (bStrewn || !Rocks || !Below(FVector(0.0, 0.0, 400.0), Test, Dir)) { return; }
+	bStrewn = true;
+	const double Across = Rocks->GetStaticMesh() ? FMath::Max(Rocks->GetStaticMesh()->GetBounds().BoxExtent.X * 2.0, 1.0) : 100.0;
+	FRandomStream Rng(67);
+	for (int32 i = 0; i < 900; ++i)
+	{
+		const FVector S(Rng.FRandRange(-600.f, 420.f), Rng.FRandRange(-600.f, 600.f), 400.0);
+		double Down = 0.0; FVector N;
+		if (!Below(S, Down, N)) { continue; }
+		const FVector On = S - FVector(0, 0, Down);
+		const bool bDust = Kind(On, N) == A9Comet::EGround::Dust;
+		const double Size = (bDust ? 25.0 : 60.0) + (bDust ? 90.0 : 900.0) * FMath::Pow(Rng.FRand(), 6.f);
+		// Gölgede kalan taş aydınlık görünmesin: yalnız güneş gören yere konur.
+		FHitResult H;
+		const FVector O = GetActorLocation() + On * 100.0 + N * 60.0;
+		if (Land->LineTraceComponent(H, O, O + SunWay * 90000.0, FCollisionQueryParams(SCENE_QUERY_STAT(A9CometSun), true))) { continue; }
+		Rocks->AddInstance(FTransform(FRotator(Rng.FRandRange(-60.f, 60.f), Rng.FRandRange(0.f, 360.f), Rng.FRandRange(-60.f, 60.f)), On * 100.0 - N * Size * 0.15, FVector(Size / Across)));
+	}
+	UE_LOG(LogA9Comet, Display, TEXT("[A9] KUYRUK %d kaya"), Rocks->GetInstanceCount());
 }
 
 void AA9CometRun::Leave()
@@ -404,6 +413,7 @@ void AA9CometRun::Tick(float DeltaSeconds)
 	if (Menu && Menu->IsMenuOpen()) { return; }
 	Clock += Dt;
 	Working = FMath::Max(0.f, Working - Dt);
+	Strew();
 	if (Closing >= 0.f)
 	{
 		const float Was = Closing;

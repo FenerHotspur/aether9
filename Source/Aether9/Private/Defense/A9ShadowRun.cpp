@@ -128,7 +128,7 @@ AA9ShadowRun* AA9ShadowRun::Open(UWorld* World)
 	G->Lamp->SetupAttachment(G->Body);
 	G->Lamp->SetRelativeLocationAndRotation(FVector(158.0, 0.0, 92.0), FRotator(-6.0, 0.0, 0.0));
 	G->Lamp->IntensityUnits = ELightUnits::Candelas;
-	G->Lamp->SetIntensity(9000.f);
+	G->Lamp->SetIntensity(42000.f);
 	G->Lamp->SetLightColor(FLinearColor(1.f, 0.94f, 0.84f));
 	G->Lamp->SetInnerConeAngle(12.f);
 	G->Lamp->SetOuterConeAngle(36.f);
@@ -316,7 +316,7 @@ void AA9ShadowRun::Show(float Dt)
 	if (Eye)
 	{
 		const float Shake = static_cast<float>(FMath::Abs(Speed) / Top);
-		const FVector Head(-34.0, -34.0, SeatUp + 8.0 + 1.6 * Shake * FMath::PerlinNoise1D(Clock * 5.f));
+		const FVector Head(-34.0, -52.0, SeatUp + 8.0 + 1.6 * Shake * FMath::PerlinNoise1D(Clock * 5.f));
 		Eye->SetActorLocationAndRotation(O + At + Tilt.RotateVector(Head), Tilt * FRotator(LookPitch, LookYaw, 0.0).Quaternion());
 		Sky->SetWorldLocation(Eye->GetActorLocation());
 		for (int32 i = 0; i < 4; ++i)

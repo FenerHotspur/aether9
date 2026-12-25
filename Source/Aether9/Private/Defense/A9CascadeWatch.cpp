@@ -331,6 +331,7 @@ FString UA9CascadeWatch::Debug(const TArray<FString>& Args)
 	else if (A == TEXT("yan")) { Choose(8, false); }
 	else if (A == TEXT("it")) { Choose(V > 1.4 ? 6 : (V > 0.8 ? 5 : 4), false); }
 	else if (A == TEXT("vana")) { CloseValves(); }
+	else if (A == TEXT("sifirla")) { bOn = false; Begin(); }
 	return FString::Printf(TEXT("açık %d, geçiş %d, kalan %.1f dk, ufuk %d, sapma %.2f km, isabet %%%.1f, yer %%%.2f, yan %d, akü %.2f, vuruldu %d, sızıntı %d, kayıp %.0f kg, depo %.0f kg, ışık %.2f"),
 		bOn, W.Pass, W.Left / 60.0, W.bSight, W.Moved.Size(), W.Chance() * 100.0, W.Ground() * 100.0, W.bEdge, W.Cells, bStruck, bLeak, LostKg, AA9OrbitalStation::Rec().TankKg, LightNow);
 }
