@@ -1,0 +1,19 @@
+{
+  "mission_id": "A9-SHADOWLINE-14",
+  "title": "Ebedi Golge (Shackleton Crater PSR Rescue)",
+  "location": "Lunar South Pole - Shackleton Crater",
+  "psr_temperature_kelvin": [
+    30,
+    50
+  ],
+  "lunar_axial_tilt_deg": 1.5,
+  "lunar_gravity_mps2": 1.62,
+  "shadow_penetration_km": 1.4,
+  "portable_mini_relays": 3,
+  "hazards": [
+    "Cryogenic battery & actuator freeze in 30-50 K darkness",
+    "Zero-atmosphere sharp LED headlight drop-off (no fog scattering)",
+    "Line-of-sight radio blackout behind crater walls",
+    "Low-gravity loose regolith wheel slip on steep crater slopes"
+  ]
+}
