@@ -1,6 +1,7 @@
 // A9OrbitalStation.cpp
 
 #include "Station/A9OrbitalStation.h"
+#include "Environment/A9Touch.h"
 #include "Gamepad/A9PadGuide.h"
 #include "Living/A9LivingMoon.h"
 #include "Radio/A9RadioSubsystem.h"
@@ -290,6 +291,7 @@ void AA9OrbitalStation::Enter(float* InShipKg, float InShipMax, const FVector& I
 		PumpSound->Play();
 	}
 	for (UPointLightComponent* C : Lights) { C->SetVisibility(true); }
+	BuildTouch();
 	Strip = CreateWidget<UA9SurfaceWidget>(PC, UA9SurfaceWidget::StaticClass());
 	if (Strip) { Strip->AddToViewport(8); }
 	Board = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());
@@ -339,6 +341,62 @@ void AA9OrbitalStation::Say(const TCHAR* Line) const { if (UA9LandingGuideSubsys
 // ---------------------------------------------------------------------------
 // Hareket
 // ---------------------------------------------------------------------------
+
+// Ağırlıksız eşya: aynı el, aynı kütle, aynı malzeme sesi (UA9Touch, yerçekimi 0). Atılan eşya düz gider, duvardan seker.
+void AA9OrbitalStation::BuildTouch()
+{
+	if (Touch) { return; }
+	Touch = NewObject<UA9Touch>(this);
+	Touch->Gravity = 0.f;
+	Touch->SetupAttachment(Root);
+	Touch->RegisterComponent();
+	// Her odanın duvarları; geçit olan yüzde ortadaki açıklık boş kalır.
+	constexpr double Thick = 14.0, HoleA = 34.0, HoleB = 34.0;
+	for (const FAirBox& B : AirBoxes)
+	{
+		const FVector Size = B.Hi - B.Lo;
+		if (Size.GetMin() < 100.0) { continue; }
+		for (int32 a = 0; a < 3; ++a)
+		{
+			const int32 b = (a + 1) % 3, c = (a + 2) % 3;
+			for (const bool bHi : { false, true })
+			{
+				const double Face = bHi ? B.Hi[a] : B.Lo[a];
+				bool bGate = false;
+				for (const FThroat& T : Throats) { bGate |= T.Axis == a && FMath::Abs(T.Mid - Face) < 70.0 && B.Lo[b] < 0.0 && B.Hi[b] > 0.0 && B.Lo[c] < 0.0 && B.Hi[c] > 0.0; }
+				auto Wall = [&](double B0, double B1, double C0, double C1)
+				{
+					if (B1 - B0 < 1.0 || C1 - C0 < 1.0) { return; }
+					FVector Lo, Hi;
+					Lo[a] = bHi ? Face : Face - Thick; Hi[a] = bHi ? Face + Thick : Face;
+					Lo[b] = B0; Hi[b] = B1; Lo[c] = C0; Hi[c] = C1;
+					Touch->Solid(FBox(Lo, Hi));
+				};
+				if (!bGate) { Wall(B.Lo[b], B.Hi[b], B.Lo[c], B.Hi[c]); continue; }
+				Wall(B.Lo[b], -HoleA, B.Lo[c], B.Hi[c]); Wall(HoleA, B.Hi[b], B.Lo[c], B.Hi[c]);
+				Wall(-HoleA, HoleA, B.Lo[c], -HoleB); Wall(-HoleA, HoleA, HoleB, B.Hi[c]);
+			}
+		}
+	}
+	struct FLay { const TCHAR* Path; FVector P; FRotator Turn; };
+	const FLay Lay[] = {
+		{ TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Telsiz"), FVector(-372, 34, 6), FRotator(18, 40, 8) },
+		{ TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Dozimetre"), FVector(-610, -38, 12), FRotator(-12, 110, 20) },
+		{ TEXT("/Game/Aether9/Moonbase/Meshes/SM_AL_Kartus"), FVector(-1120, 44, -6), FRotator(30, 200, -14) },
+		{ TEXT("/Game/Aether9/EarthSide/Meshes/SM_SL_Fener"), FVector(-70, 66, 34), FRotator(20, 70, 0) },
+		{ TEXT("/Game/Aether9/EarthSide/Meshes/SM_SL_Tornavida"), FVector(38, 30, 300), FRotator(50, 20, 10) },
+		{ TEXT("/Game/Aether9/EarthSide/Meshes/SM_SL_Anahtar"), FVector(-44, 26, 396), FRotator(-30, 140, 24) } };
+	const FVector3f Room[6] = { FVector3f(0.42f, 0.38f, 0.32f), FVector3f(0.30f, 0.27f, 0.22f), FVector3f(0.52f, 0.47f, 0.40f), FVector3f(0.20f, 0.18f, 0.15f), FVector3f(0.66f, 0.60f, 0.51f), FVector3f(0.18f, 0.16f, 0.13f) };
+	for (const FLay& L : Lay)
+	{
+		const int32 I = Touch->Put(*StAsset(L.Path), L.P, L.Turn);
+		if (I == INDEX_NONE) { continue; }
+		UStaticMeshComponent* C = Touch->Body(I);
+		if (Touch->Name(I).StartsWith(TEXT("SM_SL_"))) { C->SetCustomPrimitiveDataFloat(0, 0.7f); C->SetCustomPrimitiveDataFloat(1, 0.f); }      // 0: çevre ışığı, 1: fenerin camı
+		else { Touch->Light(I, Room); }
+		C->SetLightingChannels(false, false, true);
+	}
+}
 
 bool AA9OrbitalStation::InVolume(const FVector& P)
 {
@@ -422,12 +480,18 @@ void AA9OrbitalStation::Input(float Dt, FVector& Wish, bool& bUse)
 			{ { EKeys::Gamepad_RightTriggerAxis, EKeys::Gamepad_LeftTriggerAxis }, TEXT("SPACE / CTRL"), TEXT("Up / down") },
 			{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("E"), TEXT("Use") },
 			{ { EKeys::Gamepad_FaceButton_Left }, TEXT("V"), TEXT("Change view") } }, 2);
+		if (Touch && !Hands && Touch->IsHolding()) { UA9PadGuide::Offer(this, TEXT("StationThing"), { { { EKeys::Gamepad_FaceButton_Left }, TEXT("LMB"), TEXT("Let go"), true } }, 3); }
+		else if (Touch && !Hands && Touch->Aim(Eye) != INDEX_NONE) { UA9PadGuide::Offer(this, TEXT("StationThing"), { { { EKeys::Gamepad_FaceButton_Left }, TEXT("LMB"), TEXT("Pick up"), true } }, 3); }
 	}
 	const float Fwd = Key(EKeys::W, EKeys::Up) - Key(EKeys::S, EKeys::Down) + Axis(EKeys::Gamepad_LeftY);
 	const float Side = Key(EKeys::D, EKeys::Right) - Key(EKeys::A, EKeys::Left) + Axis(EKeys::Gamepad_LeftX);
 	const float Up = Key(EKeys::SpaceBar, EKeys::Gamepad_RightShoulder) - Key(EKeys::LeftControl, EKeys::Gamepad_LeftShoulder) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis);
 	Wish = R.Vector() * Fwd + FRotationMatrix(R).GetUnitAxis(EAxis::Y) * Side + FVector::UpVector * Up;
-	if (PC->WasInputKeyJustPressed(EKeys::V) || PC->WasInputKeyJustPressed(EKeys::C) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left)) { if (AA9ExpeditionController* Boss = AA9ExpeditionController::Find(GetWorld())) { Boss->SetCinematicView(!Boss->IsCinematicView()); } }   // dış denetim kameraları
+	// X: bakılan küçük eşyayı al ya da bırak; eşya yoksa görünümü değiştirir.
+	const bool bThing = Touch && !Hands && (Touch->IsHolding() || Touch->Aim(Eye) != INDEX_NONE);
+	const bool bLeft = PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left);
+	if (bThing && (bLeft || PC->WasInputKeyJustPressed(EKeys::LeftMouseButton))) { Touch->Grab(Eye); }
+	if (PC->WasInputKeyJustPressed(EKeys::V) || PC->WasInputKeyJustPressed(EKeys::C) || (bLeft && !bThing)) { if (AA9ExpeditionController* Boss = AA9ExpeditionController::Find(GetWorld())) { Boss->SetCinematicView(!Boss->IsCinematicView()); } }   // dış denetim kameraları
 	bUse = PC->WasInputKeyJustPressed(EKeys::E) || PC->WasInputKeyJustPressed(EKeys::Enter) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom);
 }
 
@@ -716,6 +780,7 @@ void AA9OrbitalStation::Tick(float DeltaSeconds)
 			Save();
 		}
 	}
+	if (Touch) { Touch->Work(Dt, Eye); }
 	FuelPanel(Dt);
 	PanelClock();
 	if (ServiceT >= 0.f)

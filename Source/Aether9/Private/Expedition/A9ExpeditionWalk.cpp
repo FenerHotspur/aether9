@@ -768,6 +768,7 @@ void AA9ExpeditionController::EndWalk()
 	if (!bWalk) { return; }
 	LeaveTunnel();
 	bWalk = false;
+	ClearRoom();
 	if (UA9AirburstSubsystem* Burst = GetWorld()->GetSubsystem<UA9AirburstSubsystem>()) { Burst->OnShock.Remove(ShockHandle); }
 	for (UPointLightComponent* L : WalkLights) { if (L) { L->DestroyComponent(); } }
 	WalkLights.Reset();
@@ -1063,6 +1064,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (Alarm[1]) { Alarm[1]->SetRelativeRotation(FQuat(FRotator(0.0, -90.0, 0.0)) * FQuat(FRotator(155.0 - AlarmTurn, 0.0, 0.0))); }
 
 	TickTunnel(Dt);
+	TickRoom(Dt);
 	// Asansör: içeride bir an durunca kendiliğinden kalkar.
 	if (LiftSide == -1)
 	{

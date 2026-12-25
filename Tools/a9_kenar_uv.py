@@ -4,7 +4,7 @@
 #   python3 Tools/a9_kenar_uv.py         Yuruyus/SM_KS_{Kule,KolDis,Kol,Rampa}.fbx yerinde; a9_kule_kapi.py'den sonra
 import bpy,bmesh,math,os,sys
 from mathutils import Vector
-K=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','Kaynak_Varliklar','EarthSide','Yuruyus','');MZ={'ED_Kule','ED_Beyaz','ED_Gri','ED_Koyu','ED_Turuncu','ED_Krem','ED_Kirmizi','ED_Aluminyum'}
+K=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','Kaynak_Varliklar','EarthSide','Yuruyus','');MZ={'ED_Kule','ED_Beyaz','ED_Gri','ED_Koyu','ED_Turuncu','ED_Krem','ED_Kirmizi','ED_Aluminyum'}|{'ED_Ic'+k for k in('Beyaz','Gri','Krem','Kirmizi','Turuncu','Sari','Celik')}
 def yakin(p,ad):                                                     # ağ yerleşimi sahada 12 m yukarıdadır
     p=p+Vector((0,0,12))
     if ad=='SM_KS_KolDis': return True
@@ -98,6 +98,7 @@ for ad in sys.argv[1:] or('SM_KS_Kule','SM_KS_KolDis','SM_KS_Kol','SM_KS_Rampa')
         if ad=='SM_KS_KolDis':
             for i,p,x,T in bosta(bm,ad)[1]: print('  boşta uç',i,[round(q,2) for q in p],[round(q,2) for q in x],round(T,2))
         baglanti(bm,o,ad)
+    if ad not in('SM_KS_Kule','SM_KS_KolDis'): bmesh.ops.remove_doubles(bm,verts=bm.verts[:],dist=.0002);bm.normal_update()
     while len(bm.loops.layers.uv)<2: bm.loops.layers.uv.new('UV%d'%len(bm.loops.layers.uv))
     u2=bm.loops.layers.uv.new('KenarYer');u3=bm.loops.layers.uv.new('KenarBoy');s=0;al=0
     for f in bm.faces:
@@ -112,6 +113,10 @@ for ad in sys.argv[1:] or('SM_KS_Kule','SM_KS_KolDis','SM_KS_Kol','SM_KS_Rampa')
         if W<.004 or H<.004: continue
         for l in f.loops: p=l.vert.co;l[u2].uv=((p.dot(x)-min(a))*100,(p.dot(y)-min(b))*100);l[u3].uv=(W*100,H*100)
         s+=1;al+=f.calc_area()
+    for f in bm.faces:                                                        # eğri yüzey yumuşak, köşe keskin
+        if len(f.verts) in(3,4) and sum(1 for e in f.edges for g in e.link_faces if g is not f and 1<math.degrees(f.normal.angle(g.normal,0))<50)>=2: f.smooth=True
+    for e in bm.edges:
+        if len(e.link_faces)==2 and math.degrees(e.link_faces[0].normal.angle(e.link_faces[1].normal,0))>50: e.smooth=False
     me=bpy.data.meshes.new(ad);[me.materials.append(m) for m in o.data.materials];bm.to_mesh(me);o2=bpy.data.objects.new(ad,me);bpy.context.collection.objects.link(o2);bpy.data.objects.remove(o);o2.name=ad
     bpy.ops.object.select_all(action='DESELECT');o2.select_set(True);bpy.context.view_layer.objects.active=o2;bpy.ops.export_scene.fbx(filepath=K+ad+'.fbx',use_selection=True,mesh_smooth_type='FACE',add_leaf_bones=False,bake_anim=False)
     print(ad,'yüz',n0,'->',len(me.polygons),'kenarlı',s,'%.0f m2'%al,[u.name for u in me.uv_layers])

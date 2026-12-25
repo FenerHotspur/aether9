@@ -110,6 +110,9 @@ private:
 	void FuelPanel(float Dt);
 	float DialAt[5] = { 0, 0, 0, 0, 0 }, LeverAt[6] = { 0, 0, 0, 0, 0, 0 }, PurgeLeft = 0.f;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Air;
+	/** Süzülen küçük eşya. */
+	UPROPERTY(Transient) TObjectPtr<class UA9Touch> Touch;
+	void BuildTouch();
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> PumpSound;
 	UPROPERTY(Transient) TObjectPtr<UA9SurfaceWidget> Strip;
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Board;

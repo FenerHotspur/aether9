@@ -433,6 +433,13 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HoistParts;      // hangar ucu ve kabin
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> HoistShaft;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> HoistNeedle;
+	// ---- Beyaz oda (A9ExpeditionRoom.cpp): dokunulan eşya
+	void TickRoom(float Dt);
+	void ClearRoom();
+	FString RoomText() const;
+	UPROPERTY(Transient) TObjectPtr<class UA9Touch> RoomTouch;
+	UPROPERTY(Transient) TObjectPtr<class ACameraActor> RoomEye;
+
 	// ---- SILO-4 (A9ExpeditionSilo.cpp)
 	void BuildSilo();
 	void ClearSilo();
