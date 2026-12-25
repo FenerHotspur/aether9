@@ -9,6 +9,9 @@
 //                            Sonuç: Saved/A9Bench.txt (+ log'a rhi.DumpMemory). "quit" -> bitince oyundan çıkar.
 
 #include "CoreMinimal.h"
+#if WITH_EDITOR
+#include "ShaderCompiler.h"
+#endif
 #include "Engine/Engine.h"
 #include "Engine/PostProcessVolume.h"
 #include "Engine/World.h"
@@ -363,6 +366,7 @@ namespace
 	{
 		TArray<TPair<float, FString>> Steps;
 		float T = 0.f;
+		float Held = 0.f;
 		int32 Next = 0;
 	};
 	TSharedPtr<FA9Script> GScript;
@@ -371,6 +375,15 @@ namespace
 	{
 		if (!GScript.IsValid()) { return false; }
 		FA9Script& S = *GScript;
+#if WITH_EDITOR
+		// Editör çalıştırıcısı gölgelendiricileri ilk görüldüğünde derler; o sırada yüzey düz beyaz-gri çizilir. Resim, derleme bitince çekilir.
+		if (S.Next < S.Steps.Num() && S.T + FApp::GetDeltaTime() >= S.Steps[S.Next].Key && S.Steps[S.Next].Value.StartsWith(TEXT("HighResShot"))
+			&& GShaderCompilingManager && GShaderCompilingManager->GetNumRemainingJobs() > 0 && S.Held < 150.f)
+		{
+			S.Held += FApp::GetDeltaTime();
+			return true;
+		}
+#endif
 		S.T += FApp::GetDeltaTime();
 		while (S.Next < S.Steps.Num() && S.T >= S.Steps[S.Next].Key)
 		{

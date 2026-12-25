@@ -16,7 +16,7 @@ S_=bpy.context.scene;S_.render.engine='CYCLES';S_.cycles.samples=int(os.environ.
 S_.world=bpy.data.worlds.new('w');S_.world.use_nodes=True;S_.world.node_tree.nodes['Background'].inputs[0].default_value=(.03,.04,.08,1)
 bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
 l=o.data.uv_layers.new(name='UV1');o.data.uv_layers.active=l;bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=math.radians(60),island_margin=.0015,area_weight=.3);bpy.ops.object.mode_set(mode='OBJECT')
-RK=dict(ED_Panel=(.62,.58,.48),ED_Kapitone=(.66,.62,.52),ED_Doseme=(.26,.27,.24),ED_Aluminyum=(.5,.5,.5),ED_Beyaz=(.6,.58,.52),ED_Korukk=(.25,.23,.2),ED_Koyu=(.04,.04,.04),ED_Gri=(.35,.35,.35),ED_Kule=(.22,.08,.05),ED_Turuncu=(.45,.18,.04),ED_Kirmizi=(.35,.03,.02),ED_Krem=(.55,.5,.4))
+RK=dict(ED_IcBeyaz=(.66,.64,.58),ED_IcGri=(.30,.31,.32),ED_IcKoyu=(.05,.05,.052),ED_IcTuruncu=(.45,.18,.04),ED_IcKrem=(.55,.49,.38),ED_IcKirmizi=(.35,.03,.02),ED_IcMavi=(.05,.10,.20),ED_IcSari=(.50,.36,.05),ED_IcCelik=(.42,.42,.42),ED_IcCam=(.03,.028,.022),ED_IcKagit=(.70,.67,.58),ED_Panel=(.62,.58,.48),ED_Kapitone=(.66,.62,.52),ED_Doseme=(.26,.27,.24),ED_Aluminyum=(.5,.5,.5),ED_Beyaz=(.6,.58,.52),ED_Korukk=(.25,.23,.2),ED_Koyu=(.04,.04,.04),ED_Gri=(.35,.35,.35),ED_Kule=(.22,.08,.05),ED_Turuncu=(.45,.18,.04),ED_Kirmizi=(.35,.03,.02),ED_Krem=(.55,.5,.4))
 B_=2048;li=bpy.data.images.new('LM',B_,B_,float_buffer=True)
 for m in o.data.materials:
     n=m.name.split('.')[0];m.use_nodes=True;t=m.node_tree;b=t.nodes.get('Principled BSDF');b.inputs['Base Color'].default_value=(*RK.get(n,(.4,.4,.4)),1);b.inputs['Roughness'].default_value=.8

@@ -8,8 +8,9 @@ exec(open(os.path.join(BURA,'a9_er_mesh_uret.py'),encoding='utf-8').read().split
 from mathutils import Matrix
 random.seed(12);C,S=math.cos,math.sin;PARCA={}
 class P:                                                            # tek örgü biriktirici: küçük parçalar için hızlı
-    def __init__(s): s.v=[];s.f=[];s.u=[];s.m=[];s.k=[];s.M=Matrix()
+    def __init__(s): s.v=[];s.f=[];s.u=[];s.m=[];s.k=[];s.M=Matrix();s.ic={}
     def mat(s,n):
+        n=s.ic.get(n,n)
         if n not in s.k: s.k.append(n)
         return s.k.index(n)
     def yuz(s,L,n,uv=None):
@@ -175,6 +176,7 @@ for i in range(6):                                                    # çıtala
         r.kutu((x,s*(YA-.02),YU/2),(.07,.05,YU),'ED_Aluminyum')
 for s in(-1,1): r.kutu(((R0+R1)/2,s*(YA-.03),.10),(R1-R0,.05,.20),'ED_Aluminyum') if s!=kap else [r.kutu(((a+b)/2,s*(YA-.03),.10),(b-a,.05,.20),'ED_Aluminyum') for a,b in((R0,TA),(TB,R1))]
 for i in range(3): x=R0+1.4+i*2.6;r.kutu((x,0,YU-.05),(1.5,.24,.08),'ED_Aluminyum');r.kutu((x,0,YU-.10),(1.4,.15,.03),'ED_LambaBeyaz')
+r.ic={'ED_'+k:'ED_Ic'+k for k in('Beyaz','Gri','Koyu','Turuncu','Krem','Kirmizi')}      # buradan sonrası odanın içi
 # körük ve kapak: içeride kapsülün sıcak ışığı
 D=abs(DK)-1.42;zc=1.12
 for i in range(10):
@@ -192,12 +194,7 @@ for k in range(12): a=2*pi*k/12+.13;r.boru((SH+.54*C(a),yh-kap*.02,zc+.54*S(a)),
 # açık duran kapak, basamak, ayakkabı temizleme kutusu, raf, kask, tahta, sandalye
 r.boru((SH-1.15,yk-kap*.14,zc),(SH-1.15,yk-kap*.04,zc),.47,'ED_Aluminyum',28);r.yuz([(SH-1.15+.46*C(2*pi*k/28),yk-kap*.142,zc+.46*S(2*pi*k/28)) for k in range(28)],'ED_Beyaz',[(0,0)]*28);r.halka((SH-1.15,yk-kap*.17,zc),.17,.016,'ED_Gri',20,6,'x');[r.boru((SH-1.15,yk-kap*.17,zc),(SH-1.15+.17*C(k*2.09),yk-kap*.17,zc+.17*S(k*2.09)),.011,'ED_Gri',5) for k in range(3)]
 r.kutu((SH,yk-kap*.42,.16),(1.0,.55,.32),'ED_Doseme');etiket(r,'basma',(SH-1.15,yk-kap*.148,zc+.30),(0,-kap,0),.26,arka=False)
-r.kutu((R0+.9,-yk+kap*.32,.44),(1.3,.46,.05),'ED_Aluminyum');[r.kutu((R0+.9+s*.6,-yk+kap*.32,.22),(.05,.42,.42),'ED_Aluminyum') for s in(-1,1)]
-r.kutu((R0+4.6,-yk+kap*.24,.95),(2.3,.40,.05),'ED_Aluminyum');r.kutu((R0+4.6,-yk+kap*.24,1.55),(2.3,.34,.04),'ED_Aluminyum')
-for i,(w,h,n) in enumerate(((.34,.24,'ED_Gri'),(.26,.30,'ED_Beyaz'),(.40,.18,'ED_Krem'),(.22,.22,'ED_Turuncu'),(.30,.26,'ED_Gri'))): r.kutu((R0+3.7+i*.45,-yk+kap*.24,.975+h/2),(w,.28,h),n)
-for i in range(3):
-    x=R0+3.95+i*.62;r.top((x,-yk+kap*.24,1.73),.155,'ED_Beyaz',18,10);r.halka((x,-yk+kap*.24,1.60),.12,.018,'ED_Kirmizi' if i==0 else 'ED_Gri',20,6)
-r.hat([(R1-.4,-yk+kap*.12,2.2),(R1-.4,-yk+kap*.12,.5),(R1-.9,-yk+kap*.14,.3),(R1-1.6,-yk+kap*.12,.45)],.03,'ED_Koyu',7)
+exec(open(os.path.join(BURA,'a9_ks_beyaz.py'),encoding='utf-8').read())
 etiket(r,'volt',(R1-1.2,-yk+kap*.045,1.6),(0,kap,0),.34);etiket(r,'toprak',(R0-.05,.98,1.5),(-1,0,0),.40);iz(r,'ayak',(R0+1.6,.1,.022),(0,0,1),.38,(1,.1,0));iz(r,'ayak',(R0+2.6,-.15,.022),(0,0,1),.38,(1,-.2,0))
 for x,w,k in((R0+.9,.42,'pas'),(R0+2.55,.30,'su'),(R0+4.3,.36,'pas'),(R1-.55,.34,'pas')): iz(r,k,(x,yk-kap*.004,YU-.14-w*.42),(0,-kap,0),w,do=1.3)
 for x,w,k in((R0+1.7,.5,'su'),(R0+3.0,.34,'pas'),(R0+6.4,.40,'pas')): iz(r,k,(x,-yk+kap*.004,YU-.16-w*.42),(0,kap,0),w,do=1.3)
@@ -205,7 +202,7 @@ for x,y,w,a in((R0+.7,.2,1.5,.3),(R0+3.4,-.35,1.8,2.1),(SH-.3,.45*kap,1.6,1.1)):
 iz(r,'yag',(R0+5.2,-.7*kap,.026),(0,0,1),.8,(1,.4,0));iz(r,'is_',(SH,yk-kap*.004,.62),(0,-kap,0),1.1)
 for i in range(5): iz(r,'ayak',(R0+.8+i*1.35,(.12 if i%2 else -.10)*kap,.028),(0,0,1),.36,(1,.12*(-1)**i,0))
 for x in(R0+.25,R1-.25): r.boru((x,-yk+kap*.05,0),(x,-yk+kap*.05,YU),.022,'ED_Gri',7)
-r.kutu((R0+2.4,yk-kap*.06,1.45),(.34,.05,.46),'ED_Gri');r.kart((R0+2.4,yk-kap*.088,1.45),Vector((kap*-1.,0,0)) if False else (Vector((0,0,1)).cross(Vector((0,-kap,0)))),(0,0,1),.30,.40,'ED_Krem',(0,0,1,1))
+r.ic={}
 for s_ in(-1,1): iz(r,'pas',(R0-.096,s_*1.2,1.7),(-1,0,0),.5,do=2.2)
 r.yaz('SM_KS_Kol')
 # NASA kolunun dışı: beyaz odanın kutusu ve sahanlık tarafındaki korkuluk çıkarılır (yerlerine yukarıdakiler gelir). Asıl dosya değişmez.
