@@ -457,6 +457,7 @@ void AA9ExpeditionController::BuildSite()
 		TrackNeck[1] = Place(TEXT("OptikBoyun"), 50.0, 11.0, 4.12, 0.0);
 		TrackHead[1] = AddMesh(FString(EdMesh) + TEXT("SM_DV_OptikBas"), TrackNeck[1], FTransform(FVector(0.0, 0.0, 115.0)), false);
 		Place(TEXT("Paletli"), 165.0, 72.0, 0.0, 23.6);
+		Place(TEXT("Romork"), 64.0, 20.0, 0.0, 66.0);   // helyum ve azot tüpleri, oksijen küresinin yanında
 		UStaticMeshComponent* Pad = Place(TEXT("Pist"), 66.0, 60.0, 0.0, 43.0);   // helikopter pisti, uçuş kulesi, sundurma
 		WindSock = AddMesh(FString(EdMesh) + TEXT("SM_DV_Tulum"), Pad, FTransform(FVector(-1300.0, -1100.0, 630.0)), false);
 		Cumulus = AddMesh(FString(EdMesh) + TEXT("SM_DV_Bulut"), Site, FTransform::Identity, false);
