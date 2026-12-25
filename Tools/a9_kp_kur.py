@@ -56,7 +56,11 @@ def _():
     ornek('MI_MR_Beyaz',k,dict(Zemin=.50,Kir=.35,Kabartma=.10,Puruz=.40,TozRenk=.62),dict(Renk=(.315,.310,.296)))
     ex='/Game/Aether9/Expedition/Materials/M_EX_';Y={'MR_'+a:eal.load_asset(b) for a,b in(('Kumas',G+'Materials/MI_MR_Kumas'),('Eldiven',G+'Materials/MI_MR_Eldiven'),('Seri',G+'Materials/MI_MR_Seri'),('Lastik',G+'Materials/MI_MR_Lastik'),('Beyaz',G+'Materials/MI_MR_Beyaz'),('Koyu',ex+'Koyu'),('Alu',ex+'Alu'),('Turuncu',ex+'Turuncu'),
         ('Vizor','/Game/Aether9/Immersion/Materials/M_IM_AltinVizor'),('Kirmizi',G+'Materials/MI_MR_KirmiziAlu'),('Mavi',G+'Materials/MI_MR_MaviAlu'),('Gri',G+'Materials/MI_MR_Gri'),('Kayis',G+'Materials/MI_MR_Kayis'),('Ekran',ex+'Cam'),('Lamba','/Game/Aether9/Moonbase/Materials/M_MB_Isik'))}
-    R['mr_eksik']=[k for k,v in Y.items() if not v];modeller(P+'Kaynak_Varliklar/Crew/Modeller/','M_','MR_',Y)
+    R['mr_eksik']=[k for k,v in Y.items() if not v];
+    # eski ağın yuva sırası yeni ağa karışmasın: kaynağı duran modeller temiz alınır
+    for f in sorted(os.listdir(P+'Kaynak_Varliklar/Crew/Modeller')):
+        if f.endswith('.fbx') and eal.does_asset_exist(G+'Meshes/'+f[:-4]): eal.delete_asset(G+'Meshes/'+f[:-4])
+    modeller(P+'Kaynak_Varliklar/Crew/Modeller/','M_','MR_',Y)
     # parçalar küçüktür: varsayılan eşikler yakında bile en kaba LOD'u seçiyordu
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
     for f in sorted(os.listdir(P+'Kaynak_Varliklar/Crew/Modeller')):
