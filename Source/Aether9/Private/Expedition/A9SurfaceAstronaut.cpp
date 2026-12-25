@@ -523,7 +523,7 @@ void AA9SurfaceAstronaut::TickMove(float Dt)
 	Pitch = FMath::Clamp(Pitch + MY * 1.6f + Axis(EKeys::Gamepad_RightY) * 80.f * Dt, -72.f, 62.f);
 	Move.X = (PC->IsInputKeyDown(EKeys::W) || PC->IsInputKeyDown(EKeys::Up) ? 1.f : 0.f) - (PC->IsInputKeyDown(EKeys::S) || PC->IsInputKeyDown(EKeys::Down) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftY);
 	Move.Y = (PC->IsInputKeyDown(EKeys::D) || PC->IsInputKeyDown(EKeys::Right) ? 1.f : 0.f) - (PC->IsInputKeyDown(EKeys::A) || PC->IsInputKeyDown(EKeys::Left) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftX);
-	bRun = PC->IsInputKeyDown(EKeys::LeftShift) || PC->IsInputKeyDown(EKeys::Gamepad_LeftShoulder);
+	bRun = PC->IsInputKeyDown(EKeys::LeftShift) || PC->IsInputKeyDown(EKeys::Gamepad_LeftShoulder) || PC->IsInputKeyDown(EKeys::Gamepad_LeftThumbstick);      // sol çubuğa basmak her yerde koşmadır
 	bJump = PC->WasInputKeyJustPressed(EKeys::SpaceBar) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top);
 	if (PC->WasInputKeyJustPressed(EKeys::E) || PC->WasInputKeyJustPressed(EKeys::Enter) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom)) { bUse = true; }
 	if (PC->WasInputKeyJustPressed(EKeys::R) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right)) { Receiver = static_cast<EReceiver>((static_cast<uint8>(Receiver) + 1) % 3); Sound(TEXT("SW_EX_Bip"), 0.35f); }
@@ -892,7 +892,7 @@ void AA9SurfaceAstronaut::Tick(float DeltaSeconds)
 			{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Walk") },
 			{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
 			{ { EKeys::Gamepad_FaceButton_Top }, TEXT("SPACE"), TEXT("Jump") },
-			{ { EKeys::Gamepad_LeftShoulder }, TEXT("SHIFT"), TEXT("Move faster") },
+			{ { EKeys::Gamepad_LeftThumbstick }, TEXT("SHIFT"), TEXT("Run") },
 			{ { EKeys::Gamepad_FaceButton_Left }, TEXT("F"), Fall && Fall->Hull.CanPatch() ? TEXT("Hold: patch the suit") : TEXT(""), true },
 			{ { EKeys::Gamepad_RightThumbstick }, TEXT("Z"), Visor && Visor->Mean() > 0.2f ? TEXT("Wipe the visor") : TEXT("") },
 			{ { EKeys::Gamepad_DPad_Right }, TEXT("R"), TEXT("Switch the receiver") } }, 2);

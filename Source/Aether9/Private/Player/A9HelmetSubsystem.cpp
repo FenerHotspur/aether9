@@ -195,7 +195,8 @@ void UA9HelmetSubsystem::Tick(float DeltaTime)
 
 	const UA9MenuSubsystem* Menu = World->GetSubsystem<UA9MenuSubsystem>();
 	const bool bMenu = Pilot->IsMenuLookActive() || (Menu && Menu->IsMenuOpen());
-	if (!bMenu && (PC->WasInputKeyJustPressed(EKeys::H) || (!Aether9CVars::IsSimpleMode() && PC->WasInputKeyJustPressed(EKeys::Gamepad_LeftThumbstick))))
+	// Kask tuşu yalnız kabindedir: dışarıda H korna, sol çubuğa basmak koşmadır.
+	if (!bMenu && PC->GetPawn() && PC->GetPawn()->InputEnabled() && (PC->WasInputKeyJustPressed(EKeys::H) || (!Aether9CVars::IsSimpleMode() && PC->WasInputKeyJustPressed(EKeys::Gamepad_LeftThumbstick))))
 	{
 		SetHelmetOn(!IsHelmetOn());
 		if (USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/_Project/Audio/A9/SW_A9_KapakKapa.SW_A9_KapakKapa"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, 0.45f, IsHelmetOn() ? 0.8f : 1.05f); }
