@@ -188,3 +188,16 @@ Every row marked wrong or decorative is work, not a feature.
 | Air burst of a 35 m piece | Collins, Melosh, Marcus 2005; checked with Chelyabinsk 2013 (model 31 km, 511 kt; observed about 30 km, 500 kt) | Path, height of break-up, energy, light, delay of the sound and wind behind the wave from `A9Defense` | Pressure on the ground is a rough far-field rule without reflection; brightness is chosen for the screen | Written, not compiled |
 | Asteroid deflection | DART 2022 (model 3.0 mm/s, measured about 2.7) | Push with beta, drift of three times push times time, keyhole share | Real orbits need full integration | Rules only |
 | Probe near the Sun | Parker Solar Probe: 9.86 solar radii, 7 limb sensors | Speed, sunlight, shield temperature, shadow geometry, wheel filling from `A9Helios` | Mass, inertia and pressure offset of our probe are own estimates | Rules only |
+
+## Four missions and the locker (25 December 2026)
+| Subject | Reference | Model | Chosen or simplified | Tests |
+|---|---|---|---|---|
+| SHADOWLINE-14, cold and power | Heat radiation (Stefan-Boltzmann), LRO Diviner temperatures of shadowed craters | Two heat stores: insulated body, bare wheel motors. Grease thickens below 220 K. Ground 200 K in the Sun, 90 K in shadow, 40 K in the pit | Rover mass, areas and motor power are assumptions. One minute of play is one base hour | Self-test; route simulated outside the engine: 4,534 Wh left at the probe on a good route |
+| SHADOWLINE-14, radio | Straight-line propagation | Ray between antenna tops over the real terrain mesh | No diffraction, no fading with distance | Link lost and restored in the game, 25 December |
+| SHADOWLINE-14, light | Sun 1.5 degrees high near the pole | Sunlight and light from the lit rim computed beforehand per vertex | Fictional crater. Lamp 42,000 candela is chosen. Eye adaptation is faster than in reality | Seen in the game |
+| CASCADE-09, escape | Clohessy-Wiltshire equations | Shift of the orbit from burn time to crossing | A chance above 30 % always hits. Real chance would be a draw; here the same decision must give the same result | Self-test and game |
+| CASCADE-09, debris | Relative speed near 7.8 km/s | Lines of light for 0.12 s, no sound | Density of the cloud is chosen. Brightness is chosen | Seen from the window |
+| CASCADE-09, attitude | Radiation can restart a computer | Before the horizon check every burn goes 71 degrees sideways | The angle is chosen | Self-test |
+| HELIOS-9 | Parker Solar Probe | Kepler orbit, sunlight pressure, wheel filling, shadow of the shield, second by second for 40 h | Mass, inertia, data rates and the 30 minutes a part survives in light are own estimates | All combinations of orders run outside the engine |
+| Comet Nivis | Rosetta and Philae, 2014 | Gravity of a sphere of 530 kg/m3, bounce from measured speed | Share of speed lost in dust, crust and ice; energy per instrument. The comet does not turn, jets do not push | Self-test and game |
+| Suit locker | Look of 1960s suits | Spare helmet replaces a cracked visor, back after 24 base hours | How the spare arrives is not shown | Seen in the game and in package v35 |
