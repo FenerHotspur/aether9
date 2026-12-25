@@ -6,6 +6,9 @@ exec(_mh.split("@adim('Dokular')")[0])
 def kaydet(): json.dump(R,open(P+'Saved/A9_KMS_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
 KISI=sorted(f[3:-4] for f in os.listdir(KI+'Modeller') if f.endswith('.fbx'));HEP=True;YUN={'33','35','36','41'};KOT={'37'};DUZ={'32','40','42'}
 exec('ISIK='+_mh.split('\nISIK=',1)[1].split('\n',1)[0])
+@adim('Rengi esitlenen kiyafet')       # Tools/a9_kadro_renk.py
+def _():
+    for n in('T_A9_41_Tulum_BC','T_A9_41_Yama'): x=iceri(KI+'Dokular/'+n+'.png','Textures',n);x.set_editor_property('srgb',True);x.set_editor_property('compression_settings',T.TC_DEFAULT);eal.save_loaded_asset(x)
 @adim('Kumas')
 def _():
     t=iceri(P+'Kaynak_Varliklar/Ekip/T_KM_Kumas.png','Textures','T_KM_Kumas')
