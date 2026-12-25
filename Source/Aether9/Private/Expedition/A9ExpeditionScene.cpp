@@ -580,7 +580,7 @@ void AA9ExpeditionController::BuildSite()
 				// Üssün içi bakımlıdır: ağaç ve yaban otu yolların, yapıların, otoparkın dışında kalır.
 				const double X = Q.X, Y = -Q.Y, M = Plant.bTree ? 5.0 : 1.5;
 				auto Box = [&](double X0, double X1, double Y0, double Y1) { return X > X0 - M && X < X1 + M && Y > Y0 - M && Y < Y1 + M; };
-				if (Box(42.5, 52.0, -75.0, 196.0) || Box(36.0, 132.0, -142.0, -70.0) || Box(52.0, 97.0, 4.0, 120.0) || Box(52.0, 98.0, -70.0, -2.0) || Box(95.0, 146.0, 119.0, 172.0) || Box(50.0, 138.0, 119.0, 134.0) || Box(94.0, 104.0, -54.0, 6.0) || Box(20.0, 43.0, 50.0, 158.0) || Box(52.0, 70.0, 128.0, 162.0) || Box(130.0, 168.0, -50.0, 0.0) || Box(-64.0, 200.0, -6.0, 8.0)) { continue; }
+				if (Box(100.0, 140.0, 10.0, 60.0) || Box(42.5, 52.0, -75.0, 196.0) || Box(36.0, 132.0, -142.0, -70.0) || Box(52.0, 97.0, 4.0, 120.0) || Box(52.0, 98.0, -70.0, -2.0) || Box(95.0, 146.0, 119.0, 172.0) || Box(50.0, 138.0, 119.0, 134.0) || Box(94.0, 104.0, -54.0, 6.0) || Box(20.0, 43.0, 50.0, 158.0) || Box(52.0, 70.0, 128.0, 162.0) || Box(130.0, 168.0, -50.0, 0.0) || Box(-64.0, 200.0, -6.0, 8.0)) { continue; }
 			}
 			T.Add(FTransform(FRotator(0, Yaw, 0), FVector(P.X, P.Y, Q.X < -90.0 ? 0.0 : A9Base::GroundUp(Q.X, -Q.Y)) * 100.0, FVector(Size)));   // x < -90: SILO-4 aşağıdadır, ağaç yüzeyde kalır
 		}

@@ -4,6 +4,7 @@
 // Sonuç: Saved/A9_OzTest.txt (satır başına GECTI / KALDI). Bu bir YAZILIM testidir; gerçek kumanda testi değildir.
 
 #include "Moonbase/A9BaseSite.h"
+#include "Audio/A9WorldMusic.h"
 #include "Events/AetherEventDirector.h"
 #include "Player/A9Fall.h"
 #include "Health/A9Garment.h"
@@ -635,6 +636,8 @@ namespace
 					X.Check(TEXT("kokpit oyuncagi: ay saliniminin suresi, agirliksiz durus"), bToy, ToyText);
 					FString MomentText; const bool bMoment = A9Moments::SelfTest(MomentText);
 					X.Check(TEXT("onemli anlar: tek sira, tekrar yok, imzalar ust uste binmez, muzik cogunlukla susar"), bMoment, MomentText);
+					FString ThemeText; const bool bTheme = A9World::SelfTest(ThemeText);
+					X.Check(TEXT("dunya muzigi: yolda buyur, durunca susar, konusmada kisilir, kesif bir kez calar"), bTheme, ThemeText);
 					FString MadeText; const bool bMade = A9Prod::SelfTest(MadeText);
 					X.Check(TEXT("uretim makineleri: malzeme, elektrik, asinma, ariza, tamir"), bMade, MadeText);
 					FString CrewText2; const bool bBots = A9Floor::RobotsTest(CrewText2);

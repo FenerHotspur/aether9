@@ -51,7 +51,7 @@ for x in np.arange(-HL,HL,2.5):
 PZ=(6.9,8.7)                                                              # yan pencere kuşağı
 for s in(1,-1):
     for x in np.arange(-HL,HL,2.5):
-        for z0,z1 in((0,2.4),(2.4,4.6),(4.6,PZ[0]),(PZ[1],HE)): P=[(x,s*HW,z0),(x+2.5,s*HW,z0),(x+2.5,s*HW,z1),(x,s*HW,z1)];yuz(P,s>0,'BH_Blok' if z1<2.5 else 'BH_Sac',T8((x,z0),(x+2.5,z0),(x+2.5,z1),(x,z1)) if z1<2.5 else T4((x,z0),(x+2.5,z0),(x+2.5,z1),(x,z1)))
+        for z0,z1 in((0,2.4),(2.4,4.6),(4.6,PZ[0]),(PZ[1],HE)): P=[(x,s*HW,z0),(x+2.5,s*HW,z0),(x+2.5,s*HW,z1),(x,s*HW,z1)];yuz(P,s<0,'BH_Blok' if z1<2.5 else 'BH_Sac',T8((x,z0),(x+2.5,z0),(x+2.5,z1),(x,z1)) if z1<2.5 else T4((x,z0),(x+2.5,z0),(x+2.5,z1),(x,z1)))
 def ucduvar(x0,ac_,ters):                                                 # uç duvar, kapı boşluklarıyla
     ys=sorted(set(list(np.arange(-HW,HW+.1,2.))+[v for a in ac_ for v in a[:2]]))
     for a,b in zip(ys,ys[1:]):
@@ -62,11 +62,11 @@ LF=(6.6,10.2,3.6);ucduvar(-HL,[LF],False);ucduvar(HL,[(-KY_,KY_,KZ)],True)
 GP=((3.0,5.6),)                                                           # çatı ışıklığı (|y| aralığı)
 for s in(1,-1):
     for x in np.arange(-HL,HL,2.5):
-        for a,b in((0,3.0),(5.6,8.4),(8.4,HW)): P=[(x,s*a,cati(a)),(x+2.5,s*a,cati(a)),(x+2.5,s*b,cati(b)),(x,s*b,cati(b))];yuz(P,s<0,'BH_Sac',T4((x,a),(x+2.5,a),(x+2.5,b),(x,b)))
+        for a,b in((0,3.0),(5.6,8.4),(8.4,HW)): P=[(x,s*a,cati(a)),(x+2.5,s*a,cati(a)),(x+2.5,s*b,cati(b)),(x,s*b,cati(b))];yuz(P,s>0,'BH_Sac',T4((x,a),(x+2.5,a),(x+2.5,b),(x,b)))
 # asansör kuyusu: üç duvar, tavan; platform sac
 a,b,h=LF;d=3.2;xk=-HL
-for P in([(xk,a,0),(xk-d,a,0),(xk-d,a,h),(xk,a,h)],[(xk-d,a,0),(xk-d,b,0),(xk-d,b,h),(xk-d,a,h)],[(xk-d,b,0),(xk,b,0),(xk,b,h),(xk-d,b,h)]): w_=np.linalg.norm(np.subtract(P[1],P[0]));yuz(P,True,'BH_Blok',T8((0,0),(w_,0),(w_,h),(0,h)))
-yuz([(xk,a,h),(xk-d,a,h),(xk-d,b,h),(xk,b,h)],True,'BH_Sac',T4((0,0),(d,0),(d,b-a),(0,b-a)));yuz([(xk,a,.0),(xk,b,.0),(xk-d,b,.0),(xk-d,a,.0)],False,'BH_Zemin',T8((0,a),(0,b),(-d,b),(-d,a)))
+for P in([(xk,a,0),(xk-d,a,0),(xk-d,a,h),(xk,a,h)],[(xk-d,a,0),(xk-d,b,0),(xk-d,b,h),(xk-d,a,h)],[(xk-d,b,0),(xk,b,0),(xk,b,h),(xk-d,b,h)]): w_=np.linalg.norm(np.subtract(P[1],P[0]));yuz(P,False,'BH_Blok',T8((0,0),(w_,0),(w_,h),(0,h)))
+yuz([(xk,a,h),(xk-d,a,h),(xk-d,b,h),(xk,b,h)],False,'BH_Sac',T4((0,0),(d,0),(d,b-a),(0,b-a)));yuz([(xk,a,.0),(xk,b,.0),(xk-d,b,.0),(xk-d,a,.0)],False,'BH_Zemin',T8((0,a),(0,b),(-d,b),(-d,a)))
 yaz('SM_BH_Kabuk')
 # ================ DEMİR: çerçeveler, vinç, borular, lambalar, eşya
 XS=np.arange(-HL+.3,HL+.1,(2*HL-.6)/8)
@@ -85,10 +85,10 @@ for s in(1,-1):
     for i in(0,3,7): kir((XS[i],s*(HW-.12),.4),(XS[i+1],s*(HW-.12),6.6),.05,.12);kir((XS[i+1],s*(HW-.12),.4),(XS[i],s*(HW-.12),6.6),.05,.12)
     for z,r_ in((5.7,.09),(5.42,.05),(5.25,.05)): boru([(-HL,s*(HW-.16),z),(HL,s*(HW-.16),z)],r_,'bej' if r_>.06 else 'krom',10)
     for x in np.arange(-HL,HL,2.5):                                       # pencere kuşağı: aydınlık cam ve kayıtlar
-        q([(x+.05,s*(HW-.02),PZ[0]),(x+2.45,s*(HW-.02),PZ[0]),(x+2.45,s*(HW-.02),PZ[1]),(x+.05,s*(HW-.02),PZ[1])][::-1 if s>0 else 1],[bol('gok',*u) for u in((.2,.8),(.8,.8),(.8,.2),(.2,.2))])
+        q([(x+.05,s*(HW-.02),PZ[0]),(x+2.45,s*(HW-.02),PZ[0]),(x+2.45,s*(HW-.02),PZ[1]),(x+.05,s*(HW-.02),PZ[1])][::1 if s>0 else -1],[bol('gok',*u) for u in((.2,.8),(.8,.8),(.8,.2),(.2,.2))])
         for a_ in np.linspace(0,2.5,5): kir((x+a_,s*(HW-.06),PZ[0]),(x+a_,s*(HW-.06),PZ[1]),.05,.05,'koyu')
         for z in np.linspace(*PZ,4): kir((x,s*(HW-.06),z),(x+2.5,s*(HW-.06),z),.05,.05,'koyu')
-        a_,b_=GP[0];q([(x,s*a_,cati(a_)+.02),(x+2.5,s*a_,cati(a_)+.02),(x+2.5,s*b_,cati(b_)+.02),(x,s*b_,cati(b_)+.02)][::1 if s>0 else -1],[bol('gok',*u) for u in((.2,.8),(.8,.8),(.8,.2),(.2,.2))])
+        a_,b_=GP[0];q([(x,s*a_,cati(a_)+.02),(x+2.5,s*a_,cati(a_)+.02),(x+2.5,s*b_,cati(b_)+.02),(x,s*b_,cati(b_)+.02)][::-1 if s>0 else 1],[bol('gok',*u) for u in((.2,.8),(.8,.8),(.8,.2),(.2,.2))])
         for a__ in np.linspace(0,2.5,4)[:-1]: kir((x+a__,s*a_,cati(a_)-.03),(x+a__,s*b_,cati(b_)-.03),.05,.07,'koyu')
     kir((-HL,s*4.3,cati(4.3)-.03),(HL,s*4.3,cati(4.3)-.03),.05,.07,'koyu')
 # köprülü vinç

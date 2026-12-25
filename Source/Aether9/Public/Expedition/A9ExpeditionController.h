@@ -368,6 +368,7 @@ private:
 	float DriveAir = 95.f;
 	// ---- üssün kadrosu (A9ExpeditionStaff.cpp)
 	void TickStaff(float Dt);
+	void TickMusic();                         // A9ExpeditionMusic.cpp
 	void StaffBody(int32 I, float Dt, const FTransform& RoomNow, const FVector2D& You);
 	void ClearStaff();
 	FString StaffText() const;

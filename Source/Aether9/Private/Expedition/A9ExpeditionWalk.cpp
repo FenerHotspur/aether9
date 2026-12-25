@@ -564,6 +564,7 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	TickHoist(Dt);
 	TickTrail(Dt);
 	TickStaff(Dt);
+	TickMusic();
 	// Kuşlar yalnız gündüz öter; kapalı kapının ardında duyulmaz, tünelde uzaktan gelir.
 	if (BirdLoop) { const float Out01 = static_cast<float>(FMath::GetMappedRangeValueClamped(FVector2D(-34.0, 1.0), FVector2D(0.04, 1.0), Along)); BirdLoop->SetVolumeMultiplier(FMath::Max(0.34f * (1.f - Dawn) * Out01 * (Along < HallEnd ? HallDoor : 1.f), 0.001f)); }
 	// Kapı itince açılır, arkadan kendi kapanır. Oyuncu ancak kanat yeterince açıkken geçer.

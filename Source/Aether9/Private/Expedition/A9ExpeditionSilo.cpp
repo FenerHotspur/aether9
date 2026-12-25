@@ -263,6 +263,15 @@ void AA9ExpeditionController::BuildSiloTools()
 	};
 	SiloBench = Set(TEXT("SM_SL_Tezgah"), SiloBenchAt, SiloBenchYaw);
 	SiloCrate = Set(TEXT("SM_SL_Sandik"), SiloCrateAt, 0.0);
+	// Yere değen eşyanın temas gölgesi: gölgesiz sandık havada duruyor gibi görünüyordu.
+	struct FContact { FVector At; double Yaw, L, W; };
+	for (const FContact& K : { FContact{ SiloCrateAt, 0.0, 1.20, 0.86 }, FContact{ SiloBenchAt, SiloBenchYaw, 2.70, 1.35 } })
+	{
+		UStaticMeshComponent* C = AddMesh(TEXT("/Engine/BasicShapes/Plane"), Tunnel, FTransform(FRotator(0.0, -K.Yaw, 0.0), SiloUe(SiloAt + K.At + FVector(0.0, 0.0, 0.008)), FVector(K.L, K.W, 1.0)), false);
+		UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Crew/Materials/M_MH_Golge.M_MH_Golge"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (C && Y) { C->SetMaterial(0, Y); C->SetCastShadow(false); } else if (C) { C->SetVisibility(false); }
+		Silo.Add(C);
+	}
 	SiloCount = Set(TEXT("SM_SL_Pilot"), OnBench(SiloBoardX + 0.05, 0.0, 1.99), SiloBenchYaw);
 	if (SiloCount) { SiloCount->SetLightingChannels(false, true, false); }
 

@@ -2,6 +2,7 @@
 
 #include "Presentation/A9PresentationSubsystem.h"
 
+#include "Audio/A9WorldMusic.h"
 #include "Blueprint/UserWidget.h"
 #include "Cinematics/A9CinematicDirector.h"
 #include "Cinematics/A9FilmSubsystem.h"
@@ -299,7 +300,7 @@ void UA9PresentationSubsystem::Score(float Dt)
 	const UA9LandingGuideSubsystem* G = GetWorld()->GetSubsystem<UA9LandingGuideSubsystem>();
 	const bool bRadio = R && R->IsOn();
 	const float Level = CVarLayers.GetValueOnGameThread() ? FMath::Square(FMath::Clamp((R ? R->GetLevel(1) : 5) / 10.f, 0.f, 1.f)) * 2.4f : 0.f;
-	const bool bOpen = IsOpen(), bWants = bOpen && Level > 0.001f && !bRadio && Was.Mission >= 0;
+	const bool bOpen = IsOpen(), bWants = bOpen && Level > 0.001f && !bRadio && Was.Mission >= 0 && !(GetWorld()->GetSubsystem<UA9WorldMusic>() && GetWorld()->GetSubsystem<UA9WorldMusic>()->IsSounding());      // iki müzik üst üste çalmaz
 	const bool bHush = Now < VoiceEnds || (G && G->IsRadioTalking());
 	Music.Tick(Dt, bWants ? Danger() : 0.f, bWants && !Was.bDebrief, bHush);
 	if (Music.IsSilent())

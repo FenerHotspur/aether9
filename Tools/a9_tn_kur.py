@@ -293,7 +293,7 @@ def _():
     m.cik(m.h('float z=uv.y*4.+k;float d=abs(frac(z/8.)-.5)*8.;float lm=exp(-d*d*.9);float cz=step(frac(z/4.),.012);return s.rgb*(float3(.050,.045,.036)+float3(1.,.78,.50)*lm*.42)*(1.-.6*cz)*Nit.x;',s=(s,'RGBA'),uv=uv,k=kay,mp=('Nit',)),'MP_EMISSIVE_COLOR');m.bit()
     # kapıdan giren tozlu güneş: dikey perdeler; yandan bakınca silinir, zemine ve kapıya doğru yumuşar
     m=Mat('M_BH_Huzme','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_ADDITIVE,two_sided=True);uv=m.n('TextureCoordinate');vg=m.n('VertexNormalWS');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');df=m.n('DepthFade',fade_distance_default=160.)
-    m.cik(m.h(GUR+'float3 V=wp-cam;float u=length(V);V/=u;float k=abs(dot(V,normalize(vg)));k=smoothstep(.05,.55,k);float3 q0=wp*.0030+float3(t*.008,-t*.006,-t*.010);float g=.55+.60*q.b(q0)+.40*q.b(q0*3.3);float d=smoothstep(0.,.05,uv.x)*pow(saturate(1.-uv.x),.8)*smoothstep(0.,.16,uv.y)*smoothstep(1.02,.80,uv.y);return float3(1.,.84,.58)*k*g*d*df*saturate(u*.003)*.060*(1.-Safak.x)*Nit.x;',uv=uv,vg=vg,wp=wp,cam=cam,df=df,t=m.n('Time'),mp=('Nit','Safak')),'MP_EMISSIVE_COLOR');m.bit()
+    m.cik(m.h(GUR+'float3 V=wp-cam;float u=length(V);V/=u;float k=abs(dot(V,normalize(vg)));k=smoothstep(.05,.55,k);float3 q0=wp*.0030+float3(t*.008,-t*.006,-t*.010);float g=.55+.60*q.b(q0)+.40*q.b(q0*3.3);float d=smoothstep(0.,.05,uv.x)*pow(saturate(1.-uv.x),.8)*smoothstep(0.,.16,uv.y)*smoothstep(1.02,.80,uv.y);return float3(1.,.84,.58)*k*g*d*df*saturate(u*.003)*.034*(1.-Safak.x)*Nit.x;',uv=uv,vg=vg,wp=wp,cam=cam,df=df,t=m.n('Time'),mp=('Nit','Safak')),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Orman yolu')
 def _():
     # Orman yolu ve Ulumay Lagünü (Tools/a9_oy_orman.py): zeminlere tepedeki dallardan benek benek güneş düşer, benekler rüzgârla kıpırdar
@@ -363,4 +363,14 @@ def _():
         for k,v in dict(filename=P+'Kaynak_Varliklar/08_Ses/Dokunma/SW_DK_Celik_%d.wav'%i,destination_path='/Game/Aether9/Moonbase/Audio',automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
         at.import_asset_tasks([t]);eal.does_asset_exist('/Game/Aether9/Moonbase/Audio/SW_DK_Celik_%d'%i) or R['hata'].append('ses celik')
     for f in['SW_TN_Ugultu','SW_TN_Kus']+MOTOR: w=eal.load_asset(EX+'Audio/'+f);w.set_editor_property('looping',True);eal.save_loaded_asset(w)
+@adim('Dunya muzigi')
+def _():
+    # Tools/muzik: üç temanın kökleri; hepsi döngülü, aynı temanın kökleri aynı uzunlukta
+    KM=P+'Kaynak_Varliklar/08_Ses/Dunya_Muzigi/'
+    for f in sorted(x[:-4] for x in os.listdir(KM) if x.endswith('.ogg')):
+        t=unreal.AssetImportTask()
+        for k,v in dict(filename=KM+f+'.ogg',destination_path='/Game/_Project/Audio/A9/Dunya',automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
+        at.import_asset_tasks([t]);y='/Game/_Project/Audio/A9/Dunya/'+f
+        if not eal.does_asset_exist(y): R['hata'].append('muzik '+f);continue
+        w=eal.load_asset(y);w.set_editor_property('looping',True);eal.save_loaded_asset(w);R.setdefault('muzik',{})[f]=round(w.get_editor_property('duration'),2)
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()
