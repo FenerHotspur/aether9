@@ -17,7 +17,7 @@ Durum yalnız kanıta göre yazılır. OYUNDA: oyun içi resimde ya da kayıtta 
 | Göl ve sahil (10) | YARIM | göl derleniyor; sahil sırada |
 | Yaşayan dünya (6) | SIRADA | insanlar, hayvanlar, ev içi, küçük eşya, gece yağmuru |
 | Uzay araçları ve giyinme (8) | SIRADA | |
-| Silo ve hangarlar (4) | YARIM | Silo-4 modeli çizildi, oyunda değil; bakım hangarı, montaj binası, gömülü silo sırada |
+| Silo ve hangarlar (4) | YARIM | Silo-4 oyunda (şalter, sırayla yanan lambalar, huzmeler); dokunulan aletler, sayım panosu ve el feneri yazıldı, oyunda görülmedi. Bakım hangarı, montaj binası, gömülü silo sırada |
 | Müze (4) | SIRADA | oyuncunun kayıtlarıyla dolan müze |
 | Habitat (10) | YARIM | bakılıp tamamlanacak |
 | Apollo giysisi (5) | YARIM | elde tutulan kask |
@@ -28,4 +28,6 @@ Durum yalnız kanıta göre yazılır. OYUNDA: oyun içi resimde ya da kayıtta 
 | Yaşayan hava (16:25: "yağmur, kar, fırtına, yaz") | YARIM | kalkışta yağmur, kar, açık hava var; üssün tepkisi (birikinti, ıslak fren, yan rüzgâr, eğilen palmiye, göl halkaları, sıcak hava titremesi, yıldırımda erteleme) sırada |
 | Yaşayan evren (16:26: "RedDead Redemption, GTA seviyesinde yaşayan bir evren istiyorum") | SIRADA | dört kural: herkesin günü var (saat çizelgesi, ekranda olmasa da yeri belli); iş oyuncusuz da yürür; oyuncuya tepki; hava ve hayvanlar aynı kurallara uyar. 6-8 kişiyle başlanır, ölçülerek artırılır |
 | Ulumay Lagünü (16:38, deniz gibi ikinci göl) | SIRADA | üsten uzakta, bisiklet yoluyla; su malzemesi önce küçük gölde denenir |
-| Orman yolu ve bisiklet yolculuğu (16:44) | SIRADA | 3 km asfalt, 1 km toprak, Ulumay Lagünü; ses, toz, rüzgâr, gölge |
+| Orman yolu ve bisiklet yolculuğu (16:44) | YARIM | 25 Aralık'ta oyunda görüldü (3 km yol, 1 km kum). 18:01 ve 18:02 istekleri: yol yeni ve açık renk ("beyaz ve yeni bir sayfa açmak gibi olsun hayatta"), ağaçlar daha yeşil, "güneşli rengarenk bir bisiklet yolculuğu": çim, yaban çiçekleri, kelebekler, kum tozu yazıldı, oyunda görülmedi |
+| Sincap (16:49, 5 poz) | YARIM | orman yolunda yazıldı; gölde kıpırdamadan oturana gelen sincap yazıldı; ikisi de oyunda henüz görülmedi |
+| Üs kadrosu (17:03, 12 kişi) | YARIM | modeller ve iş çizelgeleri hazır, oyunda henüz görülmedi; tepkiler, konuşma, amblem sırada |

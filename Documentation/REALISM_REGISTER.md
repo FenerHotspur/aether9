@@ -211,3 +211,15 @@ Every row marked wrong or decorative is work, not a feature.
 - Model: point-mass lean dynamics with steer angle and steer rate; a rider who steers into the fall (lag 75 ms, limited hand speed); power balance of air, rolling and slope; wheels follow the height of the road surface; tyre, saddle and arms as springs. 240 steps a second.
 - Simplifications: no tyre slip angle, no gyroscopic terms, no fall (the rider puts a foot down). Rolling and grip values per surface, CdA 0.62 m2, rider power 125 W (330 W sprint) and roughness heights are our estimates, not measurements.
 - Tests: Tools/a9_bisiklet_test.cpp (13 checks), self-test entry "bisiklet".
+
+## Forest road and Ulumay Lagoon (2026-12-25)
+- Reference: the name follows old maps, where the lagoon now called Banana River appears as Ulumay Lagoon. The plants are common in Brevard County: slash pine, live oak with Spanish moss, cabbage palm, saw palmetto, sea grape; roadside flowers: Coreopsis, Gaillardia, Phlox drummondii, Lupinus.
+- Model: 3.0 km paved, about 1 km of sand road, then the shore. The road is a curve table; tiles of 24 m follow it.
+- Simplifications: the length and shape of the road are fictional. Lupines bloom in spring and the other flowers mostly from spring to autumn, so all of them together is an artistic choice by the owner. Light spots under the trees are noise, not computed shadows. Dust is a set of growing sprites, its amount is an estimate.
+- Tests: seen in the editor on 2026-12-25 (first version with old asphalt). The new road, flowers and dust are not seen in the game yet.
+
+## Silo-4 tools (2026-12-25)
+- Reference: painted outlines and counting tools back are long-standing practice against foreign objects left in a vehicle. The torch is a generic angle-head flashlight.
+- Model: masses from 0.18 to 0.72 kg, gravity 9.81 m/s2, sound by material.
+- Simplifications: masses, torch brightness (15,000 cd) and the count lamp are estimates. A tool that falls into the pit comes back to its place, so the count can always be finished.
+- Tests: not seen in the game yet.
