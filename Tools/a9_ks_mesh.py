@@ -192,7 +192,7 @@ for k in range(24):
 r.yuz([(SH+.42*C(2*pi*k/24),yh+kap*.18,zc+.42*S(2*pi*k/24)) for k in range(24)],'ED_Kabin',[(.5+.5*C(2*pi*k/24),.5+.5*S(2*pi*k/24)) for k in range(24)])
 for k in range(12): a=2*pi*k/12+.13;r.boru((SH+.54*C(a),yh-kap*.02,zc+.54*S(a)),(SH+.54*C(a),yh,zc+.54*S(a)),.028,'ED_Gri',6)
 # açık duran kapak, basamak, ayakkabı temizleme kutusu, raf, kask, tahta, sandalye
-r.boru((SH-1.15,yk-kap*.14,zc),(SH-1.15,yk-kap*.04,zc),.47,'ED_Aluminyum',28);r.yuz([(SH-1.15+.46*C(2*pi*k/28),yk-kap*.142,zc+.46*S(2*pi*k/28)) for k in range(28)],'ED_Beyaz',[(0,0)]*28);r.halka((SH-1.15,yk-kap*.17,zc),.17,.016,'ED_Gri',20,6,'x');[r.boru((SH-1.15,yk-kap*.17,zc),(SH-1.15+.17*C(k*2.09),yk-kap*.17,zc+.17*S(k*2.09)),.011,'ED_Gri',5) for k in range(3)]
+r.boru((SH-1.15,yk-kap*.14,zc),(SH-1.15,yk-kap*.04,zc),.47,'ED_Aluminyum',28);r.yuz([(SH-1.15+.46*C(2*pi*k/28),yk-kap*.142,zc+.46*S(2*pi*k/28)) for k in range(28)][::-1],'ED_Beyaz',[(0,0)]*28);r.halka((SH-1.15,yk-kap*.17,zc),.17,.016,'ED_Gri',20,6,'x');[r.boru((SH-1.15,yk-kap*.17,zc),(SH-1.15+.17*C(k*2.09),yk-kap*.17,zc+.17*S(k*2.09)),.011,'ED_Gri',5) for k in range(3)]
 r.kutu((SH,yk-kap*.42,.16),(1.0,.55,.32),'ED_Doseme');etiket(r,'basma',(SH-1.15,yk-kap*.148,zc+.30),(0,-kap,0),.26,arka=False)
 exec(open(os.path.join(BURA,'a9_ks_beyaz.py'),encoding='utf-8').read())
 etiket(r,'volt',(R1-1.2,-yk+kap*.045,1.6),(0,kap,0),.34);etiket(r,'toprak',(R0-.05,.98,1.5),(-1,0,0),.40);iz(r,'ayak',(R0+1.6,.1,.022),(0,0,1),.38,(1,.1,0));iz(r,'ayak',(R0+2.6,-.15,.022),(0,0,1),.38,(1,-.2,0))

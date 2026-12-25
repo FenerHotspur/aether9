@@ -9,10 +9,10 @@ for f in bm.faces:                                                     # tek yü
     h=Vector((SH,c.y,zc)) if abs(c.y)>YA+.05 else Vector((min(max(c.x,R0+.4),R1-.4),0,1.2))
     if mt[f.material_index]=='ED_Aluminyum' and len(f.verts)==4 and abs(c.y)<=YA+.001 and abs(abs(c.y)-YA)>.002: continue   # kutular zaten doğru
     if (f.normal).dot(r.M.to_3x3()@(h-c))<0: cev.append(f)
-bmesh.ops.reverse_faces(bm,faces=cev);bm.to_mesh(o.data);bm.free();print('cevrilen',len(cev))
+bmesh.ops.reverse_faces(bm,faces=cev);bmesh.ops.remove_doubles(bm,verts=bm.verts[:],dist=.0002);bmesh.ops.dissolve_degenerate(bm,edges=bm.edges[:],dist=.0001);bm.to_mesh(o.data);bm.free();print('cevrilen',len(cev))
 for q in list(bpy.data.objects):
     if q is not o: bpy.data.objects.remove(q)
-S_=bpy.context.scene;S_.render.engine='CYCLES';S_.cycles.samples=int(os.environ.get('OR','96'));S_.cycles.max_bounces=7;S_.cycles.diffuse_bounces=6
+S_=bpy.context.scene;S_.render.engine='CYCLES';S_.cycles.samples=int(os.environ.get('OR','96'));S_.cycles.max_bounces=7;S_.cycles.diffuse_bounces=6;S_.cycles.sample_clamp_indirect=2.;S_.cycles.sample_clamp_direct=12.
 S_.world=bpy.data.worlds.new('w');S_.world.use_nodes=True;S_.world.node_tree.nodes['Background'].inputs[0].default_value=(.03,.04,.08,1)
 bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
 l=o.data.uv_layers.new(name='UV1');o.data.uv_layers.active=l;bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=math.radians(60),island_margin=.0015,area_weight=.3);bpy.ops.object.mode_set(mode='OBJECT')
@@ -27,7 +27,16 @@ for m in o.data.materials:
         if n=='ED_Iz': tr=t.nodes.new('ShaderNodeBsdfTransparent');t.links.new(tr.outputs[0],t.nodes['Material Output'].inputs[0])
     i=t.nodes.new('ShaderNodeTexImage');i.image=li;u=t.nodes.new('ShaderNodeUVMap');u.uv_map='UV1';t.links.new(u.outputs[0],i.inputs[0]);t.nodes.active=i
 bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},margin=4);a=np.array(li.pixels[:],np.float32).reshape(B_,B_,4)[::-1,:,:3].copy();dolu=a.sum(2)>1e-5
-exec(open(os.path.join(BURA,'a9_oidn.py')).read().split('if __name__')[0]);k=.42/np.percentile(a[dolu].mean(1),70);a=oidn(a*k)*dolu[:,:,None];print('olcek',k,np.percentile(a[dolu],[5,50,95,99]))
+# Kaplanmayan ya da tek başına kararmış teksel komşusundan dolar (haritadan küçük adalar siyah nokta bırakıyordu)
+def doldur(a,m):
+    W=[(a*m[:,:,None],m.astype(np.float32))]
+    while min(W[-1][1].shape)>2:
+        x,w=W[-1];W.append((cv2.resize(x,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA),cv2.resize(w,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA)))
+    u=W[-1][0]/np.maximum(W[-1][1],1e-6)[:,:,None]
+    for x,w in W[-2::-1]: u=cv2.resize(u,(w.shape[1],w.shape[0]),interpolation=cv2.INTER_LINEAR);q=np.clip(w*4,0,1)[:,:,None];u=np.where(w[:,:,None]>1e-4,x/np.maximum(w,1e-6)[:,:,None]*q+u*(1-q),u)
+    return np.where(m[:,:,None],a,u)
+g_=a.mean(2);md=cv2.blur(g_*dolu,(25,25))/np.maximum(cv2.blur(dolu.astype(np.float32),(25,25)),1e-3);dolu&=~((g_<.12*md)&(md>np.percentile(g_[dolu],30)));a=doldur(a,dolu)
+exec(open(os.path.join(BURA,'a9_oidn.py')).read().split('if __name__')[0]);k=.42/np.percentile(a[dolu].mean(1),70);a=oidn(a*k);print('olcek',k,np.percentile(a[dolu],[5,50,95,99]))
 cv2.imwrite(CIK+'/T_KS_Isik.png',(np.clip(a/3.,0,1)[:,:,::-1]**.5*255+.5).astype(np.uint8))
 o.data.uv_layers.active=o.data.uv_layers['UV0'];o.data.uv_layers['UV0'].active_render=True
 for m in o.data.materials: m.name=m.name.split('.')[0]

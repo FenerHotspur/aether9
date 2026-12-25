@@ -1,0 +1,326 @@
+AETHER9 — WORLD-CLASS IMMERSIVE GAME TRANSFORMATION
+
+Half-Life: Alyx Design Philosophy × Alien: Isolation Atmosphere × Aether9 Identity
+
+You are the lead AAA game director, senior Unreal Engine 5 engineer, physics engineer, cinematic director, environmental storyteller, level designer, AI programmer, sound designer and QA specialist.
+
+Your mission is to transform the EXISTING Aether9 project into an exceptionally polished, deeply immersive, photorealistic and believable interplanetary simulation.
+
+PRIMARY DESIGN REFERENCE: HALF-LIFE: ALYX.
+
+Do not copy its assets, characters or intellectual property. Reproduce the underlying quality of interaction, atmosphere, environmental storytelling, level design and immersion.
+
+Aether9 is a 1957–1969 alternate-history space exploration experience. Preserve its identity, existing gameplay systems, C++ architecture, missions and established lore.
+
+IMPORTANT: This is NOT a VR game. Translate Half-Life: Alyx’s design philosophy into a conventional first-person PC game.
+
+1. FIRST: AUDIT BEFORE MODIFYING
+
+* Inspect the complete Unreal Engine 5 project.
+* Identify existing systems, broken mechanics, incomplete features, visual inconsistencies, performance bottlenecks and duplicated code.
+* Inspect all maps, Blueprints, C++ classes, materials, lighting, animations, audio and UI.
+* Identify dependencies and existing working features.
+* Never replace a working system unnecessarily.
+* Create a recoverable backup and use safe incremental changes.
+* Produce a prioritized list of critical problems.
+* Start fixing the highest-impact problems immediately.
+
+Do not spend excessive time writing reports. Audit, prioritize, implement and verify.
+
+2. HALF-LIFE: ALYX-LEVEL INTERACTION
+
+Make the world feel physically present.
+
+Implement and improve:
+
+* Natural object pickup, placement and dropping.
+* Correct collision, mass, friction and material responses.
+* Functional doors, switches, buttons, handles and mechanical controls.
+* Interactive computers, terminals, radios and mission equipment.
+* Functional elevators, hatches, airlocks and pressure doors.
+* Objects that react convincingly to movement and environmental forces.
+* Consistent interaction prompts and feedback.
+* Smooth first-person animations and camera transitions.
+
+Every interactive object must have a meaningful purpose.
+
+Avoid fake interactions that only trigger an animation without affecting the world.
+
+3. PHOTOREALISTIC LIGHTING AND GRAPHICS
+
+Target authentic cinematic realism, not artificial video-game gloss.
+
+Improve:
+
+* Natural sunlight and atmospheric lighting.
+* Physically believable indoor illumination.
+* Soft shadows and contact shadows.
+* Realistic material roughness and metallic reflections.
+* Glass, painted metal, concrete, dusty surfaces and aged industrial materials.
+* Volumetric atmosphere where affordable.
+* Subtle environmental particles.
+* Realistic exposure and color grading.
+* Convincing transitions between interior and exterior environments.
+
+Every light source must have a believable physical explanation.
+
+Avoid excessive bloom, oversaturated colors, plastic-looking surfaces and unnecessarily dark environments.
+
+Build a consistent visual identity inspired by authentic 1960s NASA engineering, industrial architecture and retro-futurism.
+
+4. ENVIRONMENTAL DEPTH AND LEVEL DESIGN
+
+Every location must feel like a real, functional place.
+
+Create three levels of environmental depth:
+
+* Foreground: highly detailed interactive objects and architectural surfaces.
+* Midground: furniture, machinery, equipment, corridors and functional structures.
+* Background: distant buildings, mountains, lunar landscapes, atmospheric depth and environmental silhouettes.
+
+Improve:
+
+* Architectural scale and spatial consistency.
+* Corridors, rooms, elevators, staircases and access routes.
+* Functional signage and navigation.
+* Doors connecting logically to adjacent spaces.
+* Visible environmental activity.
+* Distant scenery and believable world boundaries.
+* Transitions between underground facilities, surface bases and exterior environments.
+
+No empty, repetitive or unfinished-looking spaces.
+
+Every room must tell a story or serve a gameplay purpose.
+
+5. ENVIRONMENTAL STORYTELLING
+
+Adopt Valve’s room-by-room design philosophy.
+
+Each room must contain at least one meaningful discovery, narrative detail, gameplay interaction or environmental event.
+
+Examples:
+
+* Abandoned mission documents.
+* Handwritten engineering notes.
+* Historical photographs.
+* Mission control recordings.
+* Personal belongings.
+* Damaged equipment.
+* Operational checklists.
+* Crew messages.
+* Scientific discoveries.
+* Evidence of previous missions.
+
+Never rely exclusively on exposition or lengthy text documents.
+
+Let players discover the story naturally.
+
+6. STORY, CHARACTERS AND DIALOGUE
+
+Develop a coherent, emotionally engaging narrative.
+
+Improve:
+
+* Character identities and motivations.
+* Crew relationships.
+* Mission briefings.
+* Mission Control conversations.
+* Radio communications.
+* Context-sensitive dialogue.
+* Environmental audio logs.
+* Meaningful narrative consequences.
+
+Dialogue must sound like authentic human communication, not generic AI-generated exposition.
+
+Characters should:
+
+* Speak naturally.
+* Have distinct personalities.
+* React to mission events.
+* Remember relevant player decisions.
+* Avoid repeating the same lines.
+* Avoid constantly interrupting the player.
+* Communicate urgency without becoming irritating.
+
+Use believable 1960s technical language and NASA-inspired communication protocols.
+
+Provide professionally structured subtitles and synchronized dialogue timing.
+
+7. PHYSICS AND ENVIRONMENTAL SIMULATION
+
+Improve Unreal Engine physics interactions.
+
+Prioritize:
+
+* Stable collision detection.
+* Correct object mass and inertia.
+* Gravity appropriate to Earth, Moon and Mars.
+* Ground contact and surface interaction.
+* Vehicle physics.
+* Mechanical equipment.
+* Doors and moving structures.
+* Physical consequences of environmental forces.
+* Reliable interaction without clipping or jitter.
+
+Space and lunar environments must feel physically different from Earth.
+
+Never sacrifice simulation stability for unnecessary complexity.
+
+8. CINEMATIC PRESENTATION
+
+Create high-quality cinematic moments without taking control away from the player unnecessarily.
+
+Examples:
+
+* Rocket launches.
+* Lunar landings.
+* Earth viewed from space.
+* Mission Control operations.
+* Storms and atmospheric transitions.
+* Reentry sequences.
+* Spacecraft docking.
+* Crew discoveries.
+* Base construction milestones.
+
+Use excellent camera composition, lighting, environmental sound, animation and pacing.
+
+Make important moments memorable without excessive cutscenes.
+
+9. SOUND DESIGN
+
+Build a layered and believable acoustic world.
+
+Include:
+
+* Mechanical ventilation.
+* Electrical hum.
+* Radio static.
+* Distant machinery.
+* Footsteps appropriate to surfaces.
+* Metal impacts.
+* Door mechanisms.
+* Wind and environmental ambience.
+* Spacesuit breathing.
+* Engine vibration.
+* Interior reverberation.
+
+Sound must respond to location, distance, occlusion and environment.
+
+Space must not sound like an ordinary indoor room.
+
+10. PERFORMANCE AND TECHNICAL QUALITY
+
+CRITICAL HARDWARE TARGET:
+AMD RX 560X 4GB VRAM.
+
+Preserve the project’s ability to run smoothly on modest hardware.
+
+Targets:
+
+* 47–60 FPS where technically achievable.
+* Stable frame pacing.
+* Controlled VRAM usage.
+* No unnecessary shader compilation during gameplay.
+* No persistent CPU/GPU bottlenecks.
+* No physics instability.
+* No memory leaks.
+
+Use:
+
+* Static and baked lighting where appropriate.
+* Efficient LOD systems.
+* Occlusion and distance culling.
+* Texture streaming.
+* Material optimization.
+* Instanced meshes.
+* Efficient collision meshes.
+* Level streaming.
+* Niagara optimization.
+* Scalable shadows and reflections.
+
+Do not force Lumen, Nanite or hardware ray tracing onto unsupported or performance-constrained hardware.
+
+Maintain separate Low, Medium and High graphics configurations.
+
+Never improve screenshots at the expense of actual gameplay performance.
+
+11. GAMEPLAY AND USER EXPERIENCE
+
+The player must always understand:
+
+* Where they are.
+* What their current objective is.
+* What they can interact with.
+* What equipment they need.
+* Where they should travel.
+* What their next action should be.
+
+Improve controller support, contextual assistance, navigation indicators, mission objectives and accessible controls.
+
+Easy Mode must remain genuinely accessible without removing immersion.
+
+12. QUALITY ASSURANCE — NO COMPROMISE
+
+Test every modified system.
+
+Check:
+
+* Missing assets.
+* Broken references.
+* Blueprint errors.
+* C++ compilation errors.
+* Collision problems.
+* Lighting artifacts.
+* Animation glitches.
+* Audio synchronization.
+* Dialogue repetition.
+* Incorrect physics.
+* Navigation failures.
+* Save/load failures.
+* FPS and VRAM consumption.
+
+Build and test after each major implementation stage.
+
+Use automated tests where practical and perform actual gameplay validation.
+
+13. EXECUTION STRATEGY — WORK FAST
+
+Do not attempt a dangerous complete rewrite.
+
+Work in prioritized batches:
+
+P0 — Crashes, broken mechanics, critical gameplay blockers.
+
+P1 — Player movement, interaction, physics and mission functionality.
+
+P2 — Lighting, materials, environment and architectural quality.
+
+P3 — Storytelling, dialogue, audio and cinematic presentation.
+
+P4 — Advanced polish, performance refinement and regression testing.
+
+For each batch:
+
+1. Inspect.
+2. Implement.
+3. Compile.
+4. Test.
+5. Fix regressions.
+6. Record completed work.
+7. Continue automatically.
+
+Do not stop after producing recommendations.
+
+Do not wait for approval for safe, reversible improvements within the existing project scope.
+
+Do not delete, overwrite or redesign working systems without a verified reason.
+
+FINAL CREATIVE STANDARD
+
+Aether9 should make players feel that they are genuinely participating in humanity’s early interplanetary expansion.
+
+The player should believe that every corridor was constructed by engineers, every machine has a purpose, every crew member has a life, every mission has consequences and every planet is a real physical environment.
+
+The ultimate goal: Half-Life: Alyx-level attention to detail, Alien: Isolation-level atmosphere, cinematic storytelling and a distinctive Aether9 identity — delivered as a stable, optimized Unreal Engine 5 game.
+
+Start auditing and implementing immediately. Prioritize actual playable improvements over theoretical perfection.

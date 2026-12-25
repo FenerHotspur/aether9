@@ -122,7 +122,7 @@ def tulum(x,y,z,n):                                                       # ask�
     for k in range(18):
         for j in range(12):
             def q(k,j): t=k/18;v=j/12;g=(.13+.10*min(1,v*5))*(1.+.10*v);kv=.016*S(t*31+v*2.)*(.3+v)+.008*S(t*67);return (x-.05-kv-.05*S(pi*t)*min(1,v*4),y+(t-.5)*2*g,z-v*.92-.02*C((t-.5)*pi)*(1-v))
-            r.yuz([q(k,j),q(k,j+1),q(k+1,j+1),q(k+1,j)],n)
+            r.yuz([q(k,j),q(k+1,j),q(k+1,j+1),q(k,j+1)],n)
 tulum(R1-.035,-.505,1.68,'ED_IcBeyaz');tulum(R1-.035,-.02,1.68,'ED_IcBeyaz')
 # --- kapsül ağzının çevresi: tutamaklar, cıvata halkası, çalışma lambası, aletler
 for s in(-1,1): r.hat([(SH+s*.60,ey(.01),1.92),(SH+s*.60,ey(.065),1.92),(SH+s*.60,ey(.065),1.62),(SH+s*.60,ey(.01),1.62)],.013,'ED_IcSari',14)
