@@ -9,7 +9,7 @@ unreal.SystemLibrary.execute_console_command(None,'Interchange.FeatureFlags.Impo
 KISI=sorted(f[3:-4] for f in os.listdir(KI+'Modeller') if f.endswith('.fbx'));R['kisi']=KISI
 @adim('Dokular')
 def _():
-    for f in sorted(os.listdir(KI+'Dokular')):
+    for f in sorted(x for x in os.listdir(KI+'Dokular') if x.endswith('.png')):
         n=f[:-4];x=iceri(KI+'Dokular/'+f,'Textures',n);nr=n.endswith('_N');ms=n.endswith('SRMF') or n.endswith('_Hair')
         x.set_editor_property('srgb',not(nr or ms));x.set_editor_property('compression_settings',T.TC_NORMALMAP if nr else (T.TC_BC7 if ms else T.TC_DEFAULT));eal.save_loaded_asset(x)
 ISIK='float3 n=normalize(N0);float3 v=normalize(V);float3 u=normalize(Yuk);float3 l=normalize(u*.85+v*.45);float nl=dot(n,l);float hm=.5+.5*dot(n,u);float nv=saturate(dot(n,v));float3 h=normalize(l+v);float nh=saturate(dot(n,h));'
