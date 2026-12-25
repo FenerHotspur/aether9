@@ -58,6 +58,7 @@ namespace
 	const TCHAR* const MeshRoot = TEXT("/Game/Aether9/Moonbase/Meshes/");
 	const TCHAR* const ShortName[A9Base::N] = { TEXT("HAB"), TEXT("SCI"), TEXT("POWER"), TEXT("ISRU"), TEXT("GARAGE"), TEXT("COMMS"), TEXT("MED"), TEXT("GREEN"), TEXT("STORAGE"), TEXT("LANDING") };
 	constexpr double ArmLen = 520.0, FloorZ = 30.0, LockLen = 230.0;
+	constexpr float WheelShare = 0.4f;
 	constexpr float NormalRate = 1.f / 60.f, RestRate = 2.f, TiredHours = 10.f;       // üs saati / gerçek saniye
 	constexpr float TestSeconds = 9.f, LockSeconds = 4.f;
 
@@ -246,7 +247,7 @@ void AA9BaseSite::Begin(AA9SurfaceAstronaut* InWho, const FVector& InLander)
 		for (int32 i : Loose) { Was.Add(B.Buildings[i].State); B.Buildings[i].State = 0; }
 		for (int32 k = 0; k < Loose.Num(); ++k) { FA9BaseBuilding& X = B.Buildings[Loose[k]]; FVector At; float Yaw = 0.f; if (Suggest(Loose[k], At, Yaw)) { X.At = At; X.Yaw = Yaw; } X.State = Was[k]; }
 	}
-	Shell.SetNum(A9Base::N); Fit.SetNum(A9Base::N); HatchOut.SetNum(A9Base::N); HatchIn.SetNum(A9Base::N); ShellMat.SetNum(A9Base::N);
+	Shell.SetNum(A9Base::N); Fit.SetNum(A9Base::N); HatchOut.SetNum(A9Base::N); HatchIn.SetNum(A9Base::N); Wheel.SetNum(A9Base::N); ShellMat.SetNum(A9Base::N);
 	for (int32 i = 0; i < A9Base::N; ++i) { Lock[i] = 1.f; BuildVisual(i); }
 	Heap = Part(TEXT("SM_MB_Yigin"));
 	Heap->SetVisibility(false);
@@ -329,7 +330,8 @@ void AA9BaseSite::BuildVisual(int32 I)
 		{
 			HatchOut[I] = Part(TEXT("SM_AL_UsKapi"), nullptr, true);      // sahibin vanalı kapısı
 			Weather(HatchOut[I], Place(I).GetLocation().Z);
-			HatchIn[I] = Part(TEXT("SM_MB_Kapak"), nullptr, true);
+			HatchIn[I] = Part(TEXT("SM_HP_Kapi"), nullptr, true);         // sahibin çarklı basınç kapısı (yaşam alanı paketi 03)
+			Wheel[I] = Part(TEXT("SM_HP_Cark"));
 			const double Long = I == static_cast<int32>(EA9Building::Greenhouse) ? 380.0 : 0.0;
 			for (int32 k = 0; k < 2; ++k)
 			{
@@ -399,7 +401,15 @@ void AA9BaseSite::RefreshVisual(int32 I, float Dt)
 		const FTransform T = Place(I);
 		const double X = S.DoorM * 100.0;
 		HatchOut[I]->SetWorldTransform(FTransform(FVector(X + 9.0, -196.0 * FMath::SmoothStep(0.f, 1.f, OutOpen[I]), FloorZ)) * T);
-		HatchIn[I]->SetWorldTransform(FTransform(FVector(X - LockLen - 9.0, -196.0 * FMath::SmoothStep(0.f, 1.f, InOpen[I]), FloorZ)) * T);
+		// Önce çark döner ve pimler çekilir, kanat ancak ondan sonra kayar; kapanırken tersi.
+		const FTransform Leaf(FVector(X - LockLen - 9.0, -196.0 * FMath::SmoothStep(0.f, 1.f, (InOpen[I] - WheelShare) / (1.f - WheelShare)), FloorZ));
+		HatchIn[I]->SetWorldTransform(Leaf * T);
+		if (Wheel[I])
+		{
+			const double Turn = 540.0 * FMath::SmoothStep(0.f, 1.f, InOpen[I] / WheelShare);
+			Wheel[I]->SetWorldTransform(FTransform(FRotator(0.0, 0.0, Turn), FVector(0.0, 0.0, 121.0)) * Leaf * T);
+			Wheel[I]->SetVisibility(B.Unpacked >= 1.f);
+		}
 		const bool bShow = B.Unpacked >= 1.f;
 		HatchOut[I]->SetVisibility(bShow); HatchIn[I]->SetVisibility(bShow);
 		for (UStaticMeshComponent* H : { HatchOut[I].Get(), HatchIn[I].Get() }) { H->SetCollisionEnabled(bShow ? ECollisionEnabled::QueryOnly : ECollisionEnabled::NoCollision); }
@@ -837,7 +847,7 @@ void AA9BaseSite::TickLocks(float Dt)
 		const float WantP = WantOut[i] ? 0.f : (WantIn[i] ? 1.f : Lock[i]);
 		if (OutOpen[i] <= 0.f && InOpen[i] <= 0.f && Lock[i] != WantP) { const float Was = Lock[i]; Lock[i] = FMath::FInterpConstantTo(Lock[i], WantP, Dt, 1.f / LockSeconds); if (Was == 1.f || Was == 0.f) { Sound(TEXT("SW_EX_Kademe"), 0.12f); } }
 		OutOpen[i] = FMath::FInterpConstantTo(OutOpen[i], bRun && WantOut[i] && Lock[i] <= 0.f ? 1.f : 0.f, Dt, 0.9f);
-		InOpen[i] = FMath::FInterpConstantTo(InOpen[i], bRun && WantIn[i] && Lock[i] >= 1.f ? 1.f : 0.f, Dt, 0.9f);
+		InOpen[i] = FMath::FInterpConstantTo(InOpen[i], bRun && WantIn[i] && Lock[i] >= 1.f ? 1.f : 0.f, Dt, 0.5f);
 	}
 }
 

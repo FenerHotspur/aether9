@@ -20,7 +20,7 @@ namespace
 	constexpr float FoldSeen = 0.15f;                        // bundan azı gözle görülmez
 	constexpr float HelmetHours = 24.f, HelmetParts = 1.f;
 
-	FAutoConsoleCommandWithWorldAndArgs CmdLocker(TEXT("a9.Dolap"), TEXT("Donanım dolabı: bak [yakın] | giysi [pay|duzelt] [yakın] | kapi | al | durum"),
+	FAutoConsoleCommandWithWorldAndArgs CmdLocker(TEXT("a9.Dolap"), TEXT("Donanım dolabı: bak [yakın] | giysi [pay|duzelt] [yakın] | kapi | kapak <0|1> [kilit] | al | durum"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			if (AA9BaseSite* S = AA9BaseSite::Find(World)) { S->LockerTest(Args); }
@@ -130,6 +130,15 @@ void AA9BaseSite::LockerTest(const TArray<FString>& Args)
 		ShowView(true, IceAt.TransformPosition(bNear ? FVector(-95.0, 45.0, 122.0) : FVector(-270.0, 30.0, 135.0)), IceAt.TransformPosition(bNear ? FVector(-14.0, 8.0, 103.0) : FVector(-5.0, 0.0, 105.0)));
 		ViewHold = 8.f;
 		UE_LOG(LogA9Locker, Display, TEXT("[A9] GIYSI katlanma %.2f, sağlam %d, ezik %d"), Rec().TubeFold, Ice[1]->IsVisible(), Ice[2]->IsVisible());
+	}
+	else if (A == TEXT("kapak"))
+	{
+		const FTransform T = Place(LockHab);
+		const double X = A9Base::Buildings()[LockHab].DoorM * 100.0 - 239.0, Side = Args.Num() > 2 ? 190.0 : -270.0;
+		WantIn[LockHab] = Args.Num() > 1 && Args[1] == TEXT("1");
+		ShowView(true, T.TransformPosition(FVector(X + Side, 45.0, LockFloor + 150.0)), T.TransformPosition(FVector(X, 0.0, LockFloor + 121.0)));
+		ViewHold = 9.f;
+		UE_LOG(LogA9Locker, Display, TEXT("[A9] KAPAK istek %d, açıklık %.2f, basınç %.2f"), WantIn[LockHab] ? 1 : 0, InOpen[LockHab], Lock[LockHab]);
 	}
 	else if (A == TEXT("kapi") || A == TEXT("al")) { UseLocker(); }
 	else if (A == TEXT("bak") && Pel.Num())

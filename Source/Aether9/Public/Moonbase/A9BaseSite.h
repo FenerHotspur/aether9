@@ -248,6 +248,7 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Fit;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HatchOut;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HatchIn;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Wheel;      // iç kapının elle dönen çarkı
 	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> ShellMat;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Arrays;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Dish;
