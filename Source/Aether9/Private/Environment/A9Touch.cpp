@@ -335,6 +335,8 @@ void UA9Touch::Remember()
 
 void UA9Touch::Recall()
 {
+	// Önce kayıttaki eşyalar yuvalarından çıkar: yoksa kendi yuvasına geri konmuş sigorta, yuvayı dolu sanıp dışarıda kalıyordu.
+	for (const FA9ThingSave& X : A9LunarMemory::Get().Things) { if (X.Room == Room && Items.IsValidIndex(X.Item)) { Items[X.Item].Socket = INDEX_NONE; } }
 	for (const FA9ThingSave& X : A9LunarMemory::Get().Things)
 	{
 		if (X.Room != Room || !Items.IsValidIndex(X.Item)) { continue; }

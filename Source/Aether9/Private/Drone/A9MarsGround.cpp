@@ -33,6 +33,13 @@ namespace
 	}
 }
 
+// Yerel saat, güneşin doğuşundan batışına (6.2 - 18.5). Zar değildir: her uçuş sırayla başka bir saate düşer.
+double AA9MarsGround::LocalHour(int32 Flight) { return 7.0 + FMath::Frac(0.655 + FMath::Max(Flight, 0) * 0.382) * 11.3; }
+double AA9MarsGround::HeightAt(double Hour) { return 45.0 * FMath::Sin(UE_DOUBLE_PI * (Hour - 6.17) / 12.33); }
+double AA9MarsGround::HeadingAt(double Hour) { return 60.0 + (Hour - 14.4) * 14.0; }
+/** İnce su kırağısı gece oturur, güneş yükselince buharlaşır (Viking 2 ve Phoenix gördü). Kalınlığı seçilmiş değerdir. */
+float AA9MarsGround::FrostAt(double Hour) { return static_cast<float>(1.0 - FMath::SmoothStep(7.4, 9.8, Hour)); }
+
 AA9MarsGround::AA9MarsGround()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -149,7 +156,11 @@ bool AA9MarsGround::Begin()
 	const FA9MarsSiteRecord& Site = A9LunarMemory::Get().Base.Auto.Mars;
 	double To = 0.0;
 	const double Km = Site.bActive ? A9MarsSite::FrontKm(Site.Hours, &To) : -1.0;
-	SetSun(38.0, 60.0, Site.bActive ? FMath::Clamp((static_cast<double>(Site.Tau) - 0.35) / 3.0, 0.03, 1.0) : 0.12);
+	// Yerel saat uçuştan uçuşa ilerler: sabah kırağı, öğle, mavi gün batımı. İlk uçuşun ışığı eskisi gibidir (38 derece).
+	const double Hour = LocalHour(A9LunarMemory::Get().Base.Drone.Flights);
+	SetSun(HeightAt(Hour), HeadingAt(Hour), Site.bActive ? FMath::Clamp((static_cast<double>(Site.Tau) - 0.35) / 3.0, 0.03, 1.0) : 0.12);
+	Frost = FrostAt(Hour); for (UMaterialInstanceDynamic* D : Mats) { Light(D); }
+	UE_LOG(LogA9Mars, Display, TEXT("[A9] MARS yerel saat %.1f, güneş %.0f derece, kırağı %.2f"), Hour, HeightAt(Hour), Frost);
 	SetFront(Km, To);
 	Tick(0.f);
 	UE_LOG(LogA9Mars, Display, TEXT("[A9] MARS kuruldu: %d kaya türü, gizlenen %d, kapanan ışık %d"), Rocks.Num(), Hidden.Num(), Dark.Num());
@@ -170,6 +181,7 @@ void AA9MarsGround::Light(UMaterialInstanceDynamic* D) const
 	if (!D) { return; }
 	D->SetVectorParameterValue(TEXT("Gun"), FLinearColor(Sun.X, Sun.Y, Sun.Z, 0.f));
 	D->SetScalarParameterValue(TEXT("Toz"), static_cast<float>(Haze));
+	D->SetScalarParameterValue(TEXT("Kir"), Frost);
 }
 
 void AA9MarsGround::ShowLander(bool bShow) { if (Parked) { Parked->SetVisibility(bShow); Parked->SetCollisionEnabled(bShow ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision); } }

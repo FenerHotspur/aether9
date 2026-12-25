@@ -27,6 +27,12 @@ public:
 	void ShowLander(bool bShow);
 	/** Güneş: yükseklik ve yön, derece. InDust: havadaki toz, 0-1. */
 	void SetSun(double Height, double Heading, double InDust);
+	/** Yerel saat (6.2 doğuş, 18.5 batış), güneşin yüksekliği ve yönü (derece), kırağı payı (0-1). */
+	static double LocalHour(int32 Flight);
+	static double HeightAt(double Hour);
+	static double HeadingAt(double Hour);
+	static float FrostAt(double Hour);
+	void SetFrost(float Share) { Frost = Share; }
 	/** Toz cephesi: uzaklık km (0 ve altı: yok), yön derece. */
 	void SetFront(double Km, double Heading);
 	const FVector& ToSun() const { return Sun; }
@@ -67,4 +73,5 @@ private:
 	TArray<TWeakObjectPtr<class ULightComponent>> Dark;
 	FVector Sun = FVector(0.5, 0.3, 0.8);
 	double Haze = 0.12, Clock = 0.0;
+	float Frost = 0.f;
 };

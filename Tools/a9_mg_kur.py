@@ -13,7 +13,7 @@ def _():
     for ad,isik in(('M_MG_Kaya',1),('M_MG_Set',0)):
         m=Mat(ad,'Materials',tangent_space_normal=False);lp=m.n('LocalPosition');vn=m.n('VertexNormalWS')
         a=ornek(m,t,'330.',lp,vn);b=ornek(m,t,'71.',lp,vn,kay='13.');d=ornek(m,t,'1490.',lp,vn,kay='90.')
-        nn=normal(m,vn,a=(a,1.1),b=(b,.55),e=(d,.7));m.cik(nn,'MP_NORMAL')
+        nn=normal(m,vn,a=(a,.62 if isik else .40),b=(b,.24 if isik else .16),e=(d,1.05 if isik else .8));m.cik(nn,'MP_NORMAL')
         # Ay bazaltı koyudur (yansıtma .10 dolayı); yatay yüzlerde ince, açık toz
         c=m.h(GUR+'float k=a.a*.62+b.a*.38;float g=lerp(.045,.150,saturate(k*1.15-.05))*(.72+.55*d.a);float to=smoothstep(.55,.92,nw.z+(b.a-.5)*.35)*(.45+.55*q.b(lp*.006));float3 r=lerp(g*float3(1.03,1.,.965),float3(.135,.131,.124)*(.82+.36*b.a),to*.72);return r;',a=a,b=b,d=d,nw=vn,lp=lp)
         m.cik(c,'MP_BASE_COLOR');m.cik(m.h('return .92-.22*b.a;',M1,b=b),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.25),'MP_SPECULAR')
