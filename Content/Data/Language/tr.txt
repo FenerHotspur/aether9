@@ -4751,6 +4751,9 @@ Use, or hold to work	Kullan ya da çalışmak için basılı tut
 Visit the station	İstasyonu ziyaret et
 Walk	Yürü
 Wipe the visor	Vizörü sil
+Next window	Yandaki pencere
+Lean	Eğil
+Leave the window	Pencereden ayrıl
 COLD COCKPIT	soğuk kokpit
 COLD COCKPIT # / # *	soğuk kokpit # / # *
 D-PAD RIGHT: PRO	yön tuşu sağ: PRO

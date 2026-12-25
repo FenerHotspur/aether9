@@ -84,7 +84,7 @@ def nisan(hedef_id):
     if (abs(ye) < 0.5 and abs(pe) < 0.5) or time.time() - n["t0"] > 12: return True
     k = lambda e: max(-0.6, min(0.6, e * 0.06)) if abs(e) > 0.25 else 0.0
     if k(ye): pad("Gamepad_RightX", round(k(ye), 3), 0.08)
-    if k(pe): pad("Gamepad_RightY", round(-k(pe), 3), 0.08)
+    if k(pe): pad("Gamepad_RightY", round(k(pe), 3), 0.08)
     return False
 
 def arm_bas():

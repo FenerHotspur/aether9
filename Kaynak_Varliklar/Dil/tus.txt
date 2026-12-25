@@ -109,3 +109,6 @@ Use, or hold to work|Brug, eller hold for at arbejde|Kullan ya da çalışmak i�
 Visit the station|Besøg stationen|İstasyonu ziyaret et
 Walk|Gå|Yürü
 Wipe the visor|Tør visiret af|Vizörü sil
+Next window|Næste vindue|Yandaki pencere
+Lean|Læn dig|Eğil
+Leave the window|Forlad vinduet|Pencereden ayrıl

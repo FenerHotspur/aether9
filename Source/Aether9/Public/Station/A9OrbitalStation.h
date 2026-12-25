@@ -75,7 +75,8 @@ private:
 	/** Seyir penceresi (sahibin A9-CAS resmi): kubbede E ile cama yaslanılır, baş birkaç santim oynar. */
 	void Gaze(bool bOn);
 	void TickGaze(float Dt);
-	int32 PaneAt = 0;
+	double GlideTo = 0.0;
+	bool bGlide = false;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Pane;
 	UPROPERTY() TArray<TObjectPtr<class UMaterialInstanceDynamic>> PaneMID;
 	FVector Lean = FVector::ZeroVector, LeanTo = FVector::ZeroVector;

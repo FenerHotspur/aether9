@@ -79,7 +79,7 @@ def nisan():
     if (abs(ye) < 0.6 and abs(pe) < 0.6) or time.time() - G["nisan_t0"] > 10: return True
     k = lambda e: max(-0.6, min(0.6, e * 0.06)) if abs(e) > 0.3 else 0.0
     if k(ye): pad("Gamepad_RightX", round(k(ye), 3), 0.08)
-    if k(pe): pad("Gamepad_RightY", round(-k(pe), 3), 0.08)
+    if k(pe): pad("Gamepad_RightY", round(k(pe), 3), 0.08)
     return False
 P3 = [
  (0.0, lambda: snap("baslangic_menu")),
@@ -108,7 +108,7 @@ def nisan2():
     if (abs(ye) < 0.35 and abs(pe) < 0.35) or time.time() - G["nisan_t0"] > 15: return True
     u = lambda e: (math.copysign(min(0.75, 0.30 + 0.05 * abs(e)), e) if abs(e) > 0.35 else 0.0)
     if u(ye): pad("Gamepad_RightX", round(u(ye), 3), 0.08)
-    if u(pe): pad("Gamepad_RightY", round(-u(pe), 3), 0.08)
+    if u(pe): pad("Gamepad_RightY", round(u(pe), 3), 0.08)
     return False
 def odak_id():
     f = G["pc"].get_controlled_pawn().get_focused_interactable(); return str(f.get_switch_id()) if f else None

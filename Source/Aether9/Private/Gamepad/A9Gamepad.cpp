@@ -120,6 +120,7 @@ namespace A9Gamepad
 		const FSwap Swaps[] = {
 			{ TEXT("E: GO BACK INSIDE"), TEXT("B: GO BACK INSIDE") }, { TEXT("Z: Wipe the visor"), TEXT("Press right stick: Wipe the visor") },
 			{ TEXT("Up / Down: slower / faster"), TEXT("LT / RT: slower / faster") },
+			{ TEXT("Q / R:"), TEXT("LB / RB:") },
 			{ TEXT("B: close"), TEXT("D-pad left: close") }, { TEXT("B: Base board"), TEXT("D-pad left: Base board") },
 			{ TEXT("A / D: Other chair"), TEXT("X: Other chair") }, { TEXT("J: World radio"), TEXT("Hold View: World radio") }, { TEXT("L: Lights"), TEXT("Y: Lights") },
 			{ TEXT("F: fly it yourself"), TEXT("X: fly it yourself") },
@@ -322,7 +323,7 @@ public:
 				Id = E.GetInputDeviceId();
 				++NumEvents;
 				if (Raw[S].Size() > 0.45f) { GPad = true; }
-				Resolve(App, S, 0.f);
+				Resolve(App, S, 0.f, A);
 				return true;
 			}
 		}
@@ -363,7 +364,7 @@ public:
 			}
 		}
 		// Yumuşatma sürerken değer her kare ilerler (çubuk bırakıldığında yeni olay gelmez).
-		for (int32 S = 0; S < 2; ++S) { if (!(Now[S] - Target(S)).IsNearlyZero(0.001f)) { Resolve(App, S, Dt); } }
+		for (int32 S = 0; S < 2; ++S) { if (!(Now[S] - Target(S)).IsNearlyZero(0.001f) || Sent[S] != Now[S]) { Resolve(App, S, Dt, -1); } }
 	}
 
 	/** Sony kumandası: yeni rapordaki farkları Slate'e, gerçek bir Xbox kumandası gibi verir. */
@@ -407,7 +408,11 @@ private:
 		return A9Gamepad::Shape(Raw[S], T);
 	}
 
-	void Resolve(FSlateApplication& App, int32 S, float Dt)
+	/**
+	 * Only >= 0: gelen olay hangi eksense yalnız o gönderilir. Motor aynı karede gelen değerlerin ortalamasını alır: X olayında Y'nin eski değeri de gönderilince,
+	 * bırakılan çubuk (eski + 0) / 2 değerinde takılı kalıyor ve bakış kendi kendine kayıyordu (25 Aralık 2026, a9.BakisTest).
+	 */
+	void Resolve(FSlateApplication& App, int32 S, float Dt, int32 Only)
 	{
 		const FVector2f Want = Target(S);
 		const int32 Mode = CVarSmooth.GetValueOnAnyThread();
@@ -416,7 +421,7 @@ private:
 		const int32 Role = CVarSwap.GetValueOnAnyThread() ? 1 - S : S;
 		for (int32 A = 0; A < 2; ++A)
 		{
-			if (Now[S][A] == Sent[S][A] && FMath::Abs(Now[S][A]) < 0.001f) { continue; }
+			if ((Only >= 0 && A != Only) || (Now[S][A] == Sent[S][A] && FMath::Abs(Now[S][A]) < 0.001f)) { continue; }
 			Sent[S][A] = Now[S][A];
 			Emit(App, StickKeys[Role][A], Now[S][A], User, Id);
 		}
@@ -425,7 +430,8 @@ private:
 	void Emit(FSlateApplication& App, const FKey& K, float V, int32 InUser, FInputDeviceId Dev)
 	{
 		TGuardValue<bool> Guard(bEmitting, true);
-		const FAnalogInputEvent Out(K, App.GetModifierKeys(), Dev, false, 0, 0, V, InUser);
+		// Motorun görüntü penceresi Gamepad_RightY'yi işaret değiştirerek verir (yukarı = eksi). Oyunda her yerde yukarı artıdır: burada geri çevrilir.
+		const FAnalogInputEvent Out(K, App.GetModifierKeys(), Dev, false, 0, 0, K == EKeys::Gamepad_RightY ? -V : V, InUser);
 		App.ProcessAnalogInputEvent(Out);
 	}
 

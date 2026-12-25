@@ -4751,6 +4751,9 @@ Use, or hold to work	Brug, eller hold for at arbejde
 Visit the station	Besøg stationen
 Walk	Gå
 Wipe the visor	Tør visiret af
+Next window	Næste vindue
+Lean	Læn dig
+Leave the window	Forlad vinduet
 COLD COCKPIT	koldt cockpit
 COLD COCKPIT # / # *	koldt cockpit # / # *
 D-PAD RIGHT: PRO	D-pad højre: PRO

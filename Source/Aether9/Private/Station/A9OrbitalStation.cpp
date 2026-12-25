@@ -60,9 +60,9 @@ namespace
 		{ FVector(-29, -17, -236), FVector(29, 17, -122) },
 		{ FVector(-88, -88, -286), FVector(88, 88, -230) },           // kubbe
 		{ FVector(-40, -40, -338), FVector(40, 40, -280) } };
-	/** Seyir penceresinin bakışı: ufuk 400 km yukarıdan yaklaşık 20 derece aşağıdadır; resimdeki gibi hafif yatık. */
-	const FRotator GazeWay(-21.0, 25.0, -8.0);
-	FQuat PaneTurn(int32 I) { return FRotator(0.0, I * 60.0, 0.0).Quaternion() * GazeWay.Quaternion(); }
+	// Kubbe (Tools/a9_pn_kubbe.py): altı dilim gerçek açılarıyla kapanır, ekseni Dünya'ya bakar. Göz, resmin çekildiği yerdedir.
+	constexpr double DomeYaw = 25.0, PanePitch = -23.3;
+	const FVector DomeAt(0, 0, -1500.0), DomeEye(5.6, -1.1, 0.0);
 	/** Geçit eksenleri: eksen (0 x, 1 y, 2 z) ve geçidin ortası. */
 	struct FThroat { int32 Axis; double Mid; };
 	const FThroat Throats[] = { { 0, 183 }, { 0, 580 }, { 0, -183 }, { 0, -910 }, { 1, 183 }, { 1, -183 }, { 2, 183 }, { 2, -183 } };
@@ -389,8 +389,18 @@ void AA9OrbitalStation::Input(float Dt, FVector& Wish, bool& bUse)
 	const float Turn = MX * 1.6f + Axis(EKeys::Gamepad_RightX) * 110.f * Dt, Nod = MY * 1.6f + Axis(EKeys::Gamepad_RightY) * 80.f * Dt;
 	if (bGaze)
 	{
-		Glance.X = FMath::Clamp(Glance.X + Turn * 0.6, -15.0, 15.0);
-		Glance.Y = FMath::Clamp(Glance.Y + Nod * 0.6, -7.0, 7.0);
+		if (UA9PadGuide::Wants(this))
+		{
+			UA9PadGuide::Offer(this, TEXT("Dome"), {
+				{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
+				{ { EKeys::Gamepad_LeftShoulder, EKeys::Gamepad_RightShoulder }, TEXT("Q / R"), TEXT("Next window") },
+				{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Lean") },
+				{ { EKeys::Gamepad_FaceButton_Right }, TEXT("E"), TEXT("Leave the window") } }, 2);
+		}
+		// Kubbede baş serbesttir: altı pencere ve alttaki yuvarlak pencere.
+		if (FMath::Abs(Turn) > 0.01f) { bGlide = false; }
+		Glance.X += Turn * 0.7;
+		Glance.Y = FMath::Clamp(Glance.Y + Nod * 0.7, -62.0, 34.0);
 		LeanTo.Y = 13.0 * FMath::Clamp(Key(EKeys::D, EKeys::Right) - Key(EKeys::A, EKeys::Left) + Axis(EKeys::Gamepad_LeftX), -1.f, 1.f);
 		LeanTo.Z = 7.0 * FMath::Clamp(Key(EKeys::SpaceBar, EKeys::Gamepad_RightTrigger) - Key(EKeys::LeftControl, EKeys::Gamepad_LeftTrigger), -1.f, 1.f);
 		if (PC->WasInputKeyJustPressed(EKeys::R) || PC->WasInputKeyJustPressed(EKeys::Gamepad_RightShoulder)) { NextPane(1); }
@@ -751,7 +761,7 @@ void AA9OrbitalStation::Tick(float DeltaSeconds)
 
 void AA9OrbitalStation::Gaze(bool bOn)
 {
-	static const TCHAR* const Names[3] = { TEXT("Cerceve"), TEXT("Tutamak"), TEXT("Cam") };
+	static const TCHAR* const Names[4] = { TEXT("Cerceve"), TEXT("Tutamak"), TEXT("Cam"), TEXT("Sac") };
 	if (bOn && Pane.Num() == 0)
 	{
 		for (const TCHAR* N : Names)
@@ -763,8 +773,8 @@ void AA9OrbitalStation::Gaze(bool bOn)
 			C->SetMobility(EComponentMobility::Movable);
 			C->SetStaticMesh(M);
 			C->SetupAttachment(Root);
-			// İstasyonun altında, gövdeden uzakta: resim çekildiği noktadan, ufka bakar.
-			C->SetRelativeLocationAndRotation(FVector(0, 0, -1500.0), PaneTurn(PaneAt));
+			// İstasyonun altında, gövdeden uzakta.
+			C->SetRelativeLocationAndRotation(DomeAt, FRotator(0.0, DomeYaw, 0.0));
 			C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 			C->SetCastShadow(false);
 			C->RegisterComponent();
@@ -778,6 +788,7 @@ void AA9OrbitalStation::Gaze(bool bOn)
 	for (UStaticMeshComponent* C : Pane) { C->SetVisibility(bOn); }
 	Lean = LeanTo = FVector::ZeroVector;
 	Glance = FVector2D::ZeroVector;
+	bGlide = false;
 	Vel = FVector::ZeroVector;
 	if (bOn) { EyeFov = Eye->FieldOfView; }
 	Eye->SetFieldOfView(bOn ? 74.f : EyeFov);
@@ -791,16 +802,10 @@ void AA9OrbitalStation::Gaze(bool bOn)
 
 void AA9OrbitalStation::NextPane(int32 By)
 {
-	// Kubbenin altı yan camı: yandaki cama kayılır.
-	PaneAt = (PaneAt + By + 6) % 6;
-	for (UStaticMeshComponent* C : Pane) { C->SetRelativeRotation(PaneTurn(PaneAt)); }
-	if (APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager)
-	{
-		PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 0.5f, FLinearColor::Black);
-		PC->PlayerCameraManager->SetGameCameraCutThisFrame();
-	}
-	Lean = LeanTo = FVector::ZeroVector;
-	Glance = FVector2D::ZeroVector;
+	// Yandaki pencereye baş çevrilerek geçilir; görüntü kararmaz.
+	const double From = bGlide ? GlideTo : Glance.X;
+	GlideTo = (FMath::RoundToDouble(From / 60.0) + By) * 60.0;
+	bGlide = true;
 }
 
 void AA9OrbitalStation::TickGaze(float Dt)
@@ -809,8 +814,16 @@ void AA9OrbitalStation::TickGaze(float Dt)
 	GazeFor += Dt;
 	if (GazeFor > 5.f) { Watch->Sighted(); }                                // ufuk kendi gözüyle görüldü
 	const FVector Breath(FMath::PerlinNoise1D(Clock * 0.23f) * 0.5, FMath::PerlinNoise1D(Clock * 0.19f + 20.f) * 0.8, FMath::PerlinNoise1D(Clock * 0.27f + 40.f) * 0.7);
-	const FQuat Q = PaneTurn(PaneAt);
-	Eye->SetRelativeLocationAndRotation(FVector(0, 0, -1500.0) + Q.RotateVector(Lean + Breath), Q * FRotator(Glance.Y, Glance.X, 0.0).Quaternion());
+	if (bGlide)
+	{
+		Glance.X = FMath::FInterpTo(Glance.X, GlideTo, Dt, 3.2f);
+		Glance.Y = FMath::FInterpTo(Glance.Y, 0.0, Dt, 2.4f);
+		if (FMath::Abs(Glance.X - GlideTo) < 0.05) { bGlide = false; }
+	}
+	// İlk bakış resimdeki gibi hafif yatıktır; baş çevrilince doğrulur.
+	const double Level = FMath::Clamp(1.0 - Glance.Size() / 22.0, 0.0, 1.0), Way = DomeYaw + Glance.X;
+	const FQuat Turned = FRotator(0.0, Way, 0.0).Quaternion();
+	Eye->SetRelativeLocationAndRotation(DomeAt + Turned.RotateVector(DomeEye + Lean + Breath), FRotator(PanePitch + Glance.Y, Way, -6.0 * FMath::SmoothStep(0.0, 1.0, Level)).Quaternion());
 	// İstasyon Dünya'nın gölgesine girince pencerenin güneşi de söner.
 	const FVector S = GetActorTransform().InverseTransformVectorNoScale(Sun);
 	double High = S.Z;
