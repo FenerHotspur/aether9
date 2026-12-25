@@ -101,6 +101,7 @@ namespace
 	double GroundAt(const FVector& P) { const FVector L = ToTunnel(P); return A9Base::GroundUp(L.X, L.Y); }
 	bool In(const FVector& P, double X0, double X1, double Y0, double Y1) { return P.X >= X0 && P.X <= X1 && P.Y >= Y0 && P.Y <= Y1; }
 	// Minibüs ağzın önünde bekler, ön yüzü ve şoför kapısı tünelden çıkana bakar. Kendi ekseni: +X ön, +Y sol, ön teker x = 0.
+	const FVector HangarStart(121.0, 22.0, 0.0);      // tünel ekseninde, m
 	const FVector VanPark(15.3, 4.4, 0.02);
 	constexpr double VanParkYaw = 152.0;
 	FVector VanAt = VanPark;                            // direksiyonundaki ya da son sürülen araç; sürdükçe değişir
@@ -616,6 +617,12 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 	if (UA9AirburstSubsystem* Burst = GetWorld()->GetSubsystem<UA9AirburstSubsystem>()) { ShockHandle = Burst->OnShock.AddUObject(this, &AA9ExpeditionController::WalkShock); }
 	LiftAt = Deck; LiftV = 0.0; LiftSide = -1; WalkEnd = -1.f;
 	EnterTunnel();
+	if (A9Base::FloorUp(HangarStart.X, HangarStart.Y) > -2.0 && Allowed(FromTunnel(HangarStart), LiftSide))
+	{
+		// Sefer Hangar B'de, yük asansörünün önünde başlar: açık kapıdan güneş girer, dışarısı üssün şehridir (sahibin isteği, 25 Aralık). Koridor yerinde durur, yürüyerek gidilir.
+		WalkAt = FromTunnel(HangarStart);
+		WalkYaw = 170.f; WalkPitch = 3.f;
+	}
 	const int32 Force = CVarLastLine.GetValueOnGameThread();
 	bClearDawn = Force > 0 || (Force == 0 && !bForce && A9FlightLog::GetStat(TEXT("Launches")) >= 5.f && A9FlightLog::GetStat(TEXT("AirBurst")) < 1.f);
 	BurstIn = bClearDawn ? 9.f : -1.f;
