@@ -182,7 +182,7 @@ bool UA9MeteorSubsystem::StrikeNear(double DistanceM, bool bFlash)
 		const double Fast = FMath::Pow(FMath::FRand(), 2.4f), Speed = (1.2 + 11.0 * Fast) * Power * 100.0;
 		X.P = At;
 		X.V = FRotator(FMath::FRandRange(43.0, 58.0), FMath::FRandRange(0.0, 360.0), 0).Vector() * Speed;
-		X.Size = FMath::Lerp(FMath::FRandRange(0.30f, 0.62f), FMath::FRandRange(0.05f, 0.13f), static_cast<float>(FMath::Sqrt(Fast))) * Power;
+		X.Size = FMath::Lerp(FMath::FRandRange(0.13f, 0.30f), FMath::FRandRange(0.03f, 0.08f), static_cast<float>(FMath::Sqrt(Fast))) * Power;
 		X.bDown = false;
 	}
 	Dust->ClearInstances();
