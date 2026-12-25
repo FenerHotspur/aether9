@@ -1,0 +1,22 @@
+NASA DART, OSIRIS-REx ve ESA Hera görev mimarilerine dayanan, gerçekçi fizik ve mühendislik kısıtlarıyla tasarlanmış 4 aşamalı Aether9 Gezegen Savunma Kampanyası:
+Görev 1 — Kör Nokta (Keşif & Erken Yörünge Doğrulaması)
+ * Tehdit: Güneş yönünden yaklaşan (solar elongation < 25°), düşük albedolu (~0.05) ve 180 m çaplı karbonlu bir asteroit (A9-NEO-442). Yer tabanlı teleskoplar yörünge hatasını daraltamıyor.
+ * Amaç: Alçak Dünya yörüngesinden kalkıp termal/kızılötesi gözlem aracını asteroitle aynı yörünge düzlemine sokmak, LIDAR ile dönüş eksenini ve gözenekliliğini (rubble-pile vs. monolitik kaya) haritalamak.
+ * Kullanılan Assetler: SM_Asteroid_Carbonaceous_A.obj, T_Asteroid_Carbonaceous_*, MF_Earth_TerminatorNightLights.hlsl.
+ * Gerçekçi Mekanik & Risk: Karanlık yüzey Güneş arkadan vurduğunda neredeyse görünmezdir; pozlama ve yıldız izleyici hizalaması yanlış yapılırsa hedef kaçırılır. Doğru kütle ve iç yapı tahmini yapılmazsa 2. görevdeki sapma açısı yetersiz kalır.
+Görev 2 — Kinetik Sapma (DART Sınıfı Çarpışma)
+ * Tehdit: A9-NEO-442'nin 14 ay sonraki geçişinde çarpışma koridoruna girme olasılığı %68.
+ * Amaç: Otonom optik kılavuzlu kinetik çarpıcıyı ~6–7 km/s bağıl hızla asteroitin ağırlık merkezine yakın yüksek yoğunluklu bir noktaya çarptırıp yörünge hızını yalnızca birkaç milimetre/saniye değiştirmek.
+ * Kullanılan Assetler: REF_Threat_Asteroid_EarthApproach.jpg, NS_Moon_PSI_LandingPlume (düşük yerçekimli ejekta konisi olarak yeniden kullanılır).
+ * Gerçekçi Mekanik & Risk: "Sadece parçalamak" çözüm değildir—bölünmüş kaya sürüsü Dünya'ya daha geniş alanda çarpar (pompalı tüfek etkisi). Çarpmadan sonra çıkan ejekta bulutunun geri tepme katsayısını (\beta faktörü) doğru ölçmek için ikinci bir gözlem uydusu (Hera rolü) gerekir.
+Görev 3 — Buz Devi (Aktif Kuyruklu Yıldız Müdahalesi)
+ * Tehdit: Uzun periyotlu, yüksek hızlı (~42 km/s) çift loblu bir kuyruklu yıldız (C/2029 Aether) Güneş'e yaklaştıkça buharlaşma jetleri yüzünden yörüngesini öngörülemez biçimde değiştiriyor (yerçekimi dışı ivmelenme).
+ * Amaç: Gaz/toz jetlerinin oluşturduğu koma içinde ilerleyip yüzeyde en aktif çatlağa yakın yörüngede kalmak, yerçekimi çekicisi (gravity tractor) veya yönlendirilmiş güneş yoğunlaştırıcı ablasyon ile jet itişini dengede tutarak geçiş mesafesini açmak.
+ * Kullanılan Assetler: SM_Comet_Nucleus_Bilobed.obj, T_CometTail_IonNoise_Tile.png, MF_Comet_DualTail.hlsl.
+ * Gerçekçi Mekanik & Risk: Düşük hızlı buz parçacıkları ve elektrostatik toz güneş panellerini kaplar (MF_ProgressiveDustAccumulation.hlsl); dar boyunlu gövdeye çok yaklaşmak veya yanlış çatlağı ısıtmak çekirdeğin ikiye bölünmesine yol açar.
+Görev 4 — Son Savunma Hattı: Süper Bolit ve Tahliye Penceresi
+ * Tehdit: Ana gövde saptırılsa da kopan ~35 m'lik yoğun bir parça okyanus kıyı şeridine doğru atmosfere giriyor (Tunguska / Chelyabinsk ölçeği).
+ * Amaç: Yörüngeden re-entry plazma izi ve ısı kızılötesi imzasını takip ederek gerçek zamanlı hava patlaması (airburst) irtifasını ve şok dalgası varış süresini hesaplamak, kıyı araştırma/fırlatma kompleksinde kuleleri güvenli moda alıp personel tahliyesini yönetmek.
+ * Kullanılan Assetler: REF_Threat_Superbolide_Airburst.jpg, REF_Threat_ImpactPlume_Orbital.jpg, SM_Shockwave_Ring.obj, MF_ReEntry_PlasmaSheath.hlsl, MF_Impact_ShockwaveRing.hlsl.
+ * Gerçekçi Mekanik & Risk: Işık flaşı saniyeler içinde ulaşır ancak akustik şok dalgası ses hızıyla gecikmeli gelir (ışığı izlemek için cama yaklaşanların yaralanması gibi gerçek Chelyabinsk dinamiği). Doğru zamanlama penceresinde hava sahası ve deniz hattı boşaltılırsa görev başarıyla kapanır.
+İstersen bu 4 görevi Aether9'un Unreal Engine 5 görev akışına uygun şekilde JSON/Markdown görev veri dosyası (AETHER9_MISSIONS_PLANETARY_DEFENSE.json) olarak paketleyip AETHER9_WEATHER_LIBRARY.zip içine ekleyebilirim.
