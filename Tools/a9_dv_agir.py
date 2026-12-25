@@ -51,7 +51,7 @@ for s in(-1,1):                                                          # uçla
     [bo((-9.4,s*11.6,z),(9.4,s*11.6,z),.035,'beyaz',4) for z in(5.05,5.6)];[bo((-10,s*(9.9+.0*i),3.7+.32*i),(10,s*(9.9),3.7+.32*i),.12,'gri',8) for i in(0,1)]
     for o in(-.45,.45): boru([(4+o,s*10.1,5.6),(4+o,s*10.1,7.7),(4.15+o,s*10.3,8.0),(4.3+o,s*10.7,8.2)],.20,'pas',10)
     kx,ky=s*18.6,-s*15.8;ku((kx,ky,6.1),(2.6,2.4,2.9),'kabyan',yz={0 if s>0 else 1:'kabon',4:'beyaz',5:'koyu'});ku((kx,ky,7.62),(2.8,2.6,.12),'beyaz');bo((kx,ky,7.65),(kx,ky,7.95),.12,'sari',8);ku((s*17.6,-s*14.6,4.6),(3.,2.,.12),'koyu')
-for i in range(-4,5):                                                    # çakıl yolu, uçları çimene karışsın diye saha rengi gerekmez: kenarı alçalır
+for i in range(-2,3):                                                    # çakıl yolu, uçları çimene karışsın diye saha rengi gerekmez: kenarı alçalır
     for j in range(-2,2): x0,x1,y0,y1=i*13-6.5,i*13+6.5,j*10.,j*10.+10.;pl([(x0,y0,.05),(x1,y0,.05),(x1,y1,.05),(x0,y1,.05)],'cakil',UV4 if (i+j)%2 else ((1,1),(0,1),(0,0),(1,0)))
 bit('SM_DV_Paletli')
 # ================= izleme kamerası

@@ -1,0 +1,27 @@
+AETHER9 - Modular Long Asphalt Roads & Sidewalks (1-5 km, 1969-1975 MUTCD Yellow Markings)
+
+================================================================================
+
+FILE: 01_1km_yellow_centerline_1969_1972.jpg
+CATEGORY: 1 km - Yellow Centerline (1969-1972)
+PROMPT: Ultra-photorealistic wide low-angle cinematic photograph of a long 1 km straight 1969-1972 NASA Kennedy Space Center coastal Florida two-lane asphalt road stretching straight to the distant horizon with worn vintage concrete sidewalks along both sides, weathered sun-bleached charcoal asphalt with hairline cracks and gravel shoulders. Featuring a crisp slightly faded Yellow Centerline painted down the middle of the road dividing opposing lanes, authentic 1970s US highway paint texture with tire scuffs, pine trees, scrub palmetto, grassy drainage swales, vintage wooden utility poles, bright Florida afternoon sunlight, distant white horizon haze, strictly 1968-1973 historical realism, 35mm Kodak film grain.
+
+FILE: 02_2km_double_yellow_lines_1970_1973.jpg
+CATEGORY: 2 km - Double Yellow Lines (1970-1973)
+PROMPT: Ultra-photorealistic wide elevated cinematic photograph of a massive 2 km sweeping asphalt highway segment on a 1970-1973 NASA aerospace base in coastal Florida with raised weathered concrete sidewalks and drainage curbs running continuously along the sides. Prominent slightly worn Double Yellow Lines (dual solid no-passing yellow stripes) running smoothly down the center of the aging aggregate asphalt, subtle oil stains, patched tar seams, sandy shoulder weeds, coastal slash pines and flat marsh grass stretching toward a far horizon, crisp sunny summer daylight with soft cumulus clouds, strictly early-1970s historical US DOT realism, 35mm Kodak film photography.
+
+FILE: 03_3km_solid_yellow_line_1971_1973.jpg
+CATEGORY: 3 km - Solid Yellow Line (1971-1973)
+PROMPT: Ultra-photorealistic wide cinematic photograph of a long 3 km straight-to-gentle-curve industrial asphalt base road at a 1971-1973 NASA launch complex corridor in Florida, bordered by cracked concrete sidewalks, painted curbs, and low steel guardrails along one embankment. Featuring a prominent continuous Solid Yellow Line painted cleanly down the lane divider with authentic weathered thermoplastic road paint wear, tar-filled expansion cracks, distant concrete bunker and water tower silhouettes on the horizon for immense 3 km depth, humid golden-afternoon coastal sunlight, fluffy clouds, strictly early-1970s historical realism, 35mm film grain.
+
+FILE: 04_4km_dashed_yellow_line_1971_1974.jpg
+CATEGORY: 4 km - Dashed Yellow Line (1971-1974)
+PROMPT: Ultra-photorealistic wide low-altitude aerial photograph looking straight down a colossal 4 km rural coastal Florida asphalt causeway leading toward a distant 1971-1974 NASA aerospace facility on the horizon, continuous narrow concrete sidewalks flanking the embankment. Crisp slightly weathered Dashed Yellow Line segments spaced evenly down the exact center of the sun-baked gray-black asphalt, realistic perspective convergence disappearing miles into atmospheric haze, salty lagoon wetlands, coastal scrub grass, wooden power poles marching alongside the road, bright clear afternoon sunlight, strictly 1970s US MUTCD highway realism, 35mm Kodak film aesthetic.
+
+FILE: 05_5km_yellow_edge_line_1972_1975.jpg
+CATEGORY: 5 km - Yellow Edge Line (1972-1975)
+PROMPT: Ultra-photorealistic wide cinematic photograph of an expansive 5 km multi-lane divided asphalt aerospace highway stretching endlessly across flat 1972-1975 Florida coastal terrain toward a distant vanishing point, wide weathered concrete sidewalks and concrete storm drains along the outer edges. Featuring a crisp slightly worn continuous Yellow Edge Line painted firmly along the inner median shoulder edge of each asphalt carriageway, sun-faded lane grit, aggregate texture, tire tracks, dry grass median, distant tiny vintage white utility pickup truck miles ahead for massive 5 km scale, bright sunny daylight, wispy clouds, strictly 1970s historical realism, 35mm film grain.
+
+FILE: 06_yellow_road_markings_junction_1970_1973.jpg
+CATEGORY: Yellow Road Markings - Junction & Sidewalks (1970-1973)
+PROMPT: Ultra-photorealistic wide elevated three-quarter architectural photograph of a 1970-1973 NASA base asphalt road junction, crosswalk, and turn-lane apron in sunny coastal Florida, complete with wide cracked concrete sidewalks, wheelchair-free vintage square 1970s concrete curbs, and storm grates. Richly showcasing authentic weathered Yellow Road Markings across the dark worn asphalt: hatched yellow no-parking chevron islands, stenciled yellow speed limit numbers and turn arrows, yellow curb paint, stop bar markings, and double yellow centerlines merging into a dashed yellow line. Natural sun-bleached paint wear, dust, oil marks, pine trees, crisp afternoon shadows, strictly 1970s historical realism, 35mm Kodak film grain.
