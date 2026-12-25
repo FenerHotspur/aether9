@@ -11,6 +11,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
+#include "Living/A9LivingMoon.h"
 #include "Living/A9LunarMemory.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #if WITH_EDITOR
@@ -110,7 +111,7 @@ bool AA9MarsGround::Begin()
 			const double A = R.FRand() * UE_TWO_PI, D = bBig ? 900.0 + 42000.0 * FMath::Pow(R.FRand(), 1.6) : 250.0 + 9000.0 * FMath::Pow(R.FRand(), 0.9);
 			const FVector P = OnGround(FMath::Cos(A) * D, FMath::Sin(A) * D);
 			const double U = FMath::Max(0.02, R.FRand()), Size = bBig ? FMath::Min(2.6, 0.26 / FMath::Sqrt(U)) : FMath::Min(0.30, 0.055 / FMath::Sqrt(U));
-			if (Size > 0.12 && (D < 700.0 || FVector2D(P.X - 2800.0, P.Y).SizeSquared() < 2600.0 * 2600.0 || FVector2D(P.X + 12800.0, P.Y - 7400.0).SizeSquared() < 1300.0 * 1300.0 || FVector2D(P.X - 14800.0, P.Y - 2800.0).SizeSquared() < 1100.0 * 1100.0)) { continue; }      // kalkış yeri ve yerleşim temiz
+			if (Size > 0.12 && (D < 700.0 || FVector2D(P.X - 2800.0, P.Y).SizeSquared() < 2600.0 * 2600.0 || FVector2D(P.X + 12800.0, P.Y - 7400.0).SizeSquared() < 1300.0 * 1300.0 || FVector2D(P.X - 14800.0, P.Y - 2800.0).SizeSquared() < 1100.0 * 1100.0 || FVector2D(P.X - 800.0, P.Y - 2400.0).SizeSquared() < 700.0 * 700.0)) { continue; }      // kalkış yeri ve yerleşim temiz
 			All.Add(FTransform(FRotator(R.FRandRange(-12.f, 12.f), R.FRand() * 360.0, R.FRandRange(-12.f, 12.f)), P - GetActorLocation() + FVector(0, 0, Size * 14.0), FVector(Size, Size, Size * R.FRandRange(0.75f, 1.05f))));
 		}
 		C->AddInstances(All, false);
@@ -119,9 +120,44 @@ bool AA9MarsGround::Begin()
 
 	// Yerleşim taslağı (Tools/a9_mus_mesh.py): pist yaşam bölümünden 150 m, reaktör 80 m uzakta. Metre.
 	struct FPlace { const TCHAR* Name; double X, Y, Yaw, R; };
-	for (const FPlace& Q : { FPlace{ TEXT("SM_MU_Kalkis"), 0, 0, 0, 0.8 }, FPlace{ TEXT("SM_MU_Ev"), 28, -13, 0, 4 }, FPlace{ TEXT("SM_MU_Tunel"), 35.75, -13, 0, 2 }, FPlace{ TEXT("SM_MU_Sera"), 27, 15, 200, 4 }, FPlace{ TEXT("SM_MU_SeraCam"), 27, 15, 200, 4 }, FPlace{ TEXT("SM_MU_Isru"), 58, -34, 160, 3 },
+	// Yaşam kümesi (Tools/a9_mu_kume.py, sahibin 25 Aralık resmi): modeli bu arazinin gerçek yüksekliğine göre kuruldu, o yüzden sahnenin sıfırına konur. Model yoksa eski yaşam bölümü durur.
+	UStaticMeshComponent* Cluster = Put(TEXT("SM_MU_Kume"), true);
+	if (Cluster)
+	{
+		Cluster->SetWorldLocationAndRotation(GetActorLocation(), FRotator::ZeroRotator);
+		Cluster->SetCastShadow(true);
+		Town.Add(Cluster);
+		// Gezicinin dışarıya giden izi: araç geri geri yanaştı. Uzaktaki iz daha eski, rüzgâr onu daha çok örttü.
+		if (UInstancedStaticMeshComponent* Marks = UA9LivingMoonSubsystem::MakePrints(this, true))
+		{
+			Marks->SetNumCustomDataFloats(1);
+			Marks->SetCullDistances(12000, 18000);
+			FVector2D At(2746.0, 636.0);
+			double Head = 97.1;
+			for (int32 i = 0; i < 90; ++i)
+			{
+				const FVector F = FRotator(0.0, Head, 0.0).Vector(), Side(-F.Y, F.X, 0.0);
+				At += FVector2D(F.X, F.Y) * 60.0;
+				Head += i < 12 ? 0.0 : -1.15 * FMath::Sin((i - 12) * 0.045);
+				for (const double Y : { -152.0, 152.0 })
+				{
+					const FVector P = FVector(At.X, At.Y, 0.0) + Side * Y, G = OnGround(P.X, P.Y), Gf = OnGround(P.X + F.X * 30.0, P.Y + F.Y * 30.0), Gs = OnGround(P.X + Side.X * 20.0, P.Y + Side.Y * 20.0);
+					FVector N = FVector::CrossProduct(Gf - G, Gs - G).GetSafeNormal();
+					if (N.Z < 0.0) { N = -N; }
+					FTransform T = UA9LivingMoonSubsystem::PrintTransform(G, N, Head, true);
+					T.SetScale3D(FVector(0.50, 0.62, 1.0));
+					const int32 Id = Marks->AddInstance(T, true);
+					Marks->SetCustomDataValue(Id, 0, FMath::Clamp(0.12f + i * 0.0088f, 0.f, 0.94f), i == 89);
+				}
+			}
+			TrackMat = Cast<UMaterialInstanceDynamic>(Marks->GetMaterial(0));
+		}
+	}
+	const double Sx = Cluster ? 8.0 : 27.0, Sy = Cluster ? 24.0 : 15.0;
+	for (const FPlace& Q : { FPlace{ TEXT("SM_MU_Kalkis"), 0, 0, 0, 0.8 }, FPlace{ TEXT("SM_MU_Ev"), 28, -13, 0, 4 }, FPlace{ TEXT("SM_MU_Tunel"), 35.75, -13, 0, 2 }, FPlace{ TEXT("SM_MU_Sera"), Sx, Sy, 200, 4 }, FPlace{ TEXT("SM_MU_SeraCam"), Sx, Sy, 200, 4 }, FPlace{ TEXT("SM_MU_Isru"), 58, -34, 160, 3 },
 		FPlace{ TEXT("SM_MU_Reaktor"), -68, -44, 0, 1.5 }, FPlace{ TEXT("SM_MU_Kule"), 46, -40, 90, 1.2 }, FPlace{ TEXT("SM_MU_Gezici"), 13, -21, 24, 2 }, FPlace{ TEXT("SM_MU_Sondaj"), -24, 25, 110, 1.4 }, FPlace{ TEXT("SM_MU_Pist"), -128, 74, 0, 9 }, FPlace{ TEXT("SM_MU_Mhlv"), -128, 74, 30, 9 }, FPlace{ TEXT("SM_MU_MAV"), 148, 28, 300, 7 } })
 	{
+		if (Cluster && (FCString::Strcmp(Q.Name, TEXT("SM_MU_Ev")) == 0 || FCString::Strcmp(Q.Name, TEXT("SM_MU_Tunel")) == 0 || FCString::Strcmp(Q.Name, TEXT("SM_MU_Gezici")) == 0)) { continue; }
 		// Kalkış aracı: saha çalışıyorsa yalnız gerçekten indiyse durur; saha yokken bu bir tatbikat yerleşimidir.
 		if (const FA9MarsSiteRecord& Site = A9LunarMemory::Get().Base.Auto.Mars; FCString::Strcmp(Q.Name, TEXT("SM_MU_MAV")) == 0 && Site.bActive && Site.Ascent.State != 2 && Site.Ascent.State != 3) { continue; }
 		UStaticMeshComponent* C = Put(Q.Name, !FString(Q.Name).EndsWith(TEXT("Cam")));
@@ -199,6 +235,7 @@ void AA9MarsGround::SetSun(double Height, double Heading, double InDust)
 		Lamp->SetLightColor(FLinearColor(1.f, FMath::Lerp(0.70f, 0.88f, static_cast<float>(FMath::Clamp(Sun.Z * 2.0, 0.0, 1.0))), FMath::Lerp(0.56f, 0.72f, static_cast<float>(FMath::Clamp(Sun.Z * 2.0, 0.0, 1.0)))));
 	}
 	for (UMaterialInstanceDynamic* D : Mats) { Light(D); }
+	if (TrackMat) { TrackMat->SetVectorParameterValue(TEXT("Gunes"), FLinearColor(Sun.X, Sun.Y, Sun.Z)); }
 }
 
 void AA9MarsGround::SetFront(double Km, double Heading)

@@ -55,6 +55,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Parked;
 	UPROPERTY(Transient) TArray<TObjectPtr<UInstancedStaticMeshComponent>> Rocks;
 	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> Mats;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> TrackMat;      // gezicinin zikzak izi: güneşi ayrı adla okur
 	UPROPERTY(Transient) TObjectPtr<class UDirectionalLightComponent> Lamp;
 	// ---- cevher tesisi ve robotlar (A9MarsWorks.cpp)
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Works;
