@@ -1412,7 +1412,8 @@ void AA9ExpeditionController::TickDawn()
 		DawnSet = Dawn;
 		const float K = FMath::Pow(1.f - Dawn, 1.5f);
 		L->SetIntensity(SunFull * K);
-		L->SetLightColor(FMath::Lerp(SunTint, FLinearColor(1.f, 0.52f, 0.22f), FMath::Min(Dawn * 1.3f, 1.f)));
+		// Sabah güneşi hava içinden geçer: Dünya'da ışık Ay'dakinden sıcaktır, gölge gökten mavi kalır.
+		L->SetLightColor(FMath::Lerp(SunTint * FLinearColor(1.f, 0.94f, 0.83f), FLinearColor(1.f, 0.52f, 0.22f), FMath::Min(Dawn * 1.3f, 1.f)));
 		if (UA9CabinSubsystem* Cabin = GetWorld()->GetSubsystem<UA9CabinSubsystem>()) { Cabin->SetSunScale(K); }
 	}
 }

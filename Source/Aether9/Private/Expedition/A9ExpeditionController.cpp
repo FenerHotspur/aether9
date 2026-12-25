@@ -179,7 +179,7 @@ void AA9ExpeditionController::EndPlay(const EEndPlayReason::Type Reason)
 	if (Reason == EEndPlayReason::Destroyed)
 	{
 		UWorld* World = GetWorld();
-		if (SunLight.IsValid() && DawnSet > 0.f) { SunLight->SetIntensity(SunFull); SunLight->SetLightColor(SunTint); }
+		if (SunLight.IsValid() && DawnSet >= 0.f) { SunLight->SetIntensity(SunFull); SunLight->SetLightColor(SunTint); }
 		if (UA9CabinSubsystem* Cabin = World->GetSubsystem<UA9CabinSubsystem>()) { Cabin->SetSunScale(1.f); }
 		SetParam(TEXT("Safak"), 0.f); SetParam(TEXT("AlevGuc"), 0.f); SetParam(TEXT("Yagis"), 0.f); SetParam(TEXT("DunyaHava"), 0.f); SetParam(TEXT("Kutup"), 0.f);
 		if (Astronaut) { Astronaut->Destroy(); Astronaut = nullptr; }

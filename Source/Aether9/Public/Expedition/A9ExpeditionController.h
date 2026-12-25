@@ -316,7 +316,7 @@ private:
 	TArray<FPuff> Puffs;
 	TArray<FIce> Ices;
 	int32 NextIce = 0;
-	float IceWait = 0.f, CreakWait = 5.f, BeatWait = 0.f, BoomWait = -1.f, Dawn = 0.f, DawnSet = 0.f, SunFull = 0.f;
+	float IceWait = 0.f, CreakWait = 5.f, BeatWait = 0.f, BoomWait = -1.f, Dawn = 0.f, DawnSet = -1.f, SunFull = 0.f;
 	FLinearColor SunTint = FLinearColor::White;
 	TWeakObjectPtr<ULightComponent> SunLight;
 	/** Itkinin başladığı an (Clock): dış kamerada gürültü uzaklığı kadar geç gelir. */
