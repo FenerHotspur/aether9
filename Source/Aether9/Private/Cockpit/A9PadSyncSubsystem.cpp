@@ -142,7 +142,7 @@ void UA9PadSyncSubsystem::Tick(float DeltaTime)
 
 	if (bFlight)
 	{
-		UpdateFlightButtons(DeltaTime, PC, Pawn);
+		if (Pawn->InputEnabled()) { UpdateFlightButtons(DeltaTime, PC, Pawn); }
 	}
 	else
 	{

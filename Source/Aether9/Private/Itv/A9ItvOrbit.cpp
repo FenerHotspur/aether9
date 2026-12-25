@@ -239,6 +239,7 @@ bool AA9ItvOrbit::Begin(AA9BaseSite* InSite, bool bJoin)
 	Yaw = static_cast<float>(To.Yaw); Pitch = static_cast<float>(To.Pitch);
 	Before = PC->GetViewTarget();
 	Eye->Tags.AddUnique(AAstronautPawn::AwayTag);
+	Eye->Tags.AddUnique(TEXT("A9ViewTusu"));      // burada View ve Tab sahnenindir, tablet açmaz
 	PC->SetViewTargetWithBlend(Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.2f, FLinearColor::Black); }
 	Note = CreateWidget<UA9BaseBoardWidget>(PC, UA9BaseBoardWidget::StaticClass());

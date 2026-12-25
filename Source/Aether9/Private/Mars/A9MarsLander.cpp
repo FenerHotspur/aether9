@@ -156,6 +156,7 @@ bool AA9MarsLander::Setup()
 	PP.AutoExposureMinBrightness = PP.AutoExposureMaxBrightness = 13.4f;
 	PP.AutoExposureBias = 0.f;
 	Eye->Tags.AddUnique(AAstronautPawn::AwayTag);
+	Eye->Tags.AddUnique(TEXT("A9ViewTusu"));      // burada View ve Tab sahnenindir, tablet açmaz
 	PC->SetViewTargetWithBlend(Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.2f, FLinearColor::Black); }
 	Hud = CreateWidget<UA9MarsLanderHud>(PC, UA9MarsLanderHud::StaticClass());

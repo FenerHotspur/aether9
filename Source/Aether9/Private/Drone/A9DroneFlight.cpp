@@ -157,6 +157,7 @@ bool AA9DroneFlight::Setup(int32 Which, const FVector& HomeCm)
 		C->AddOrUpdateBlendable(Lens, 1.f);
 	}
 	Eye->Tags.AddUnique(AAstronautPawn::AwayTag);
+	Eye->Tags.AddUnique(TEXT("A9ViewTusu"));      // burada View ve Tab sahnenindir, tablet açmaz
 	PC->SetViewTargetWithBlend(Eye, 0.f);
 	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.0f, FLinearColor::Black); }
 	Hud = CreateWidget<UA9DroneHud>(PC, UA9DroneHud::StaticClass());
