@@ -354,7 +354,7 @@ void AA9ExpeditionController::TickSiloTools(float Dt)
 void AA9ExpeditionController::HandSiloTools()
 {
 	if (!SiloTouch || !SiloEye || bBike) { return; }
-	auto Struck = [this](std::initializer_list<FKey> Keys) { const APlayerController* Pilot = GetWorld()->GetFirstPlayerController(); for (const FKey& K : Keys) { if (Pilot && Pilot->WasInputKeyJustPressed(K)) { return true; } } return false; };
+	auto Struck = [this](std::initializer_list<FKey> Keys) { const APlayerController* Hands = GetWorld()->GetFirstPlayerController(); for (const FKey& K : Keys) { if (Hands && Hands->WasInputKeyJustPressed(K)) { return true; } } return false; };
 	if (Struck({ EKeys::LeftMouseButton, EKeys::Gamepad_RightTrigger })) { SiloTouch->Grab(SiloEye); }
 	const bool bTorchHeld = SiloTouch->HeldItem() == SiloTorchItem;
 	if (bTorchHeld && Struck({ EKeys::F, EKeys::Gamepad_LeftShoulder })) { bTorchOn = !bTorchOn; PlayOne(TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik"), 0.35f, 1.3f); }
