@@ -112,7 +112,7 @@ void AA9BaseSite::EarTest(int32 I, float Wear)
 	if (Wear >= 0.f) { Rec().Buildings[I].Wear = Wear; }
 	// Yapının çevresinde dolaşılır; servis paneline en yakın açık duvarın önüne durulur.
 	const FTransform T = Place(I);
-	const FVector Mid = T.GetLocation(), Panel = T.TransformPosition(Service(I));
+	const FVector Mid = T.GetLocation(), Desk = T.TransformPosition(Service(I));
 	FHitResult H;
 	double Best = 1.0e9;
 	for (int32 k = 0; k < 48; ++k)
@@ -126,7 +126,7 @@ void AA9BaseSite::EarTest(int32 I, float Wear)
 			if (!GetWorld()->LineTraceSingleByChannel(X, From, To, ECC_Visibility, Q)) { continue; }
 			const UPrimitiveComponent* C = X.GetComponent();
 			const bool bMine = (Shell.IsValidIndex(I) && Shell[I] == C) || (Fit.IsValidIndex(I) && Fit[I] == C) || (HatchOut.IsValidIndex(I) && HatchOut[I] == C);
-			const double Far = FVector::Dist2D(X.ImpactPoint, Panel);
+			const double Far = FVector::Dist2D(X.ImpactPoint, Desk);
 			if (bMine && Far < Best) { Best = Far; H = X; }
 		}
 	}

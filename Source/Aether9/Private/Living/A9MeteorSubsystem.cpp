@@ -371,7 +371,7 @@ void UA9MeteorSubsystem::TickSky(float Dt, const FVector& Eye)
 	const float K = FMath::Clamp(Age / FMath::Max(Life, 0.1f), 0.f, 1.f);
 	if (K >= 1.f) { Clear(); return; }
 	const FVector Head = FMath::Lerp(SkyA, SkyB, static_cast<double>(K)), Dir = Head.GetSafeNormal();
-	const double Scale = ShellDraw / Head.Size();      // cm / km: açılar korunur
+	const double Fit = ShellDraw / Head.Size();      // cm / km: açılar korunur
 	const bool bStreak = Kind == EKind::Earth;
 	// Sonlara doğru parlayıp kopar.
 	const float Shine = bStreak ? FMath::Sin(PI * FMath::Pow(K, 1.7f)) * (0.8f + 0.2f * FMath::PerlinNoise1D(Age * 23.f)) : FMath::Exp(-Age * 5.f);
@@ -388,7 +388,7 @@ void UA9MeteorSubsystem::TickSky(float Dt, const FVector& Eye)
 		Center = Head - Along * Long * 0.4;      // baş, düzlemin onda dokuzunda
 	}
 	Glow->SetVisibility(true);
-	Glow->SetWorldTransform(FTransform(FRotationMatrix::MakeFromXZ(Along, -Dir).ToQuat(), Eye + Center * Scale, FVector(Long * Scale * 0.01, Wide * Scale * 0.01, 1.0)));
+	Glow->SetWorldTransform(FTransform(FRotationMatrix::MakeFromXZ(Along, -Dir).ToQuat(), Eye + Center * Fit, FVector(Long * Fit * 0.01, Wide * Fit * 0.01, 1.0)));
 	GlowMID->SetScalarParameterValue(TEXT("Cizgi"), bStreak ? 1.f : 0.f);
 	GlowMID->SetScalarParameterValue(TEXT("Oran"), static_cast<float>(Long / FMath::Max(Wide, 0.1)));
 	GlowMID->SetScalarParameterValue(TEXT("Guc"), Shine * 5.f * Power);
