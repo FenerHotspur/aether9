@@ -1,0 +1,35 @@
+{
+  "pack_name": "Aether9 Planetary Defense Spacecraft",
+  "spacecraft": [
+    {
+      "id": "A9-CRAFT-IMPACTOR",
+      "inspiration": "NASA DART",
+      "role": "Kinetic Impact Deflection",
+      "mass_kg": 570,
+      "impact_velocity_kms": 6.6,
+      "solar_arrays": "2 x Roll-Out Solar Arrays (8.5 m each)",
+      "propulsion": "Xenon Ion Thruster + Hydrazine RCS",
+      "key_material_notes": "Gold/Silver MLI foil (Metallic 1.0, Roughness 0.18-0.32), dark blue-black solar cells with subtle grid specular"
+    },
+    {
+      "id": "A9-CRAFT-ORBITER",
+      "inspiration": "ESA Hera / NASA OSIRIS-REx",
+      "role": "Asteroid Reconnaissance & LIDAR Mapping",
+      "mass_kg": 1100,
+      "instruments": [
+        "LIDAR Altimeter",
+        "Thermal IR Spectrometer",
+        "High-Gain Parabolic Dish (1.5 m)"
+      ],
+      "key_material_notes": "Matte white thermal dish paint (Albedo 0.85, Roughness 0.55), gold MLI bus, thin additive green LIDAR fan"
+    },
+    {
+      "id": "A9-CRAFT-COMETLANDER",
+      "inspiration": "ESA Rosetta Philae",
+      "role": "Low-Gravity Comet Surface Anchoring & Analysis",
+      "mass_kg": 100,
+      "landing_system": "3-leg damped tripod with ice screws and dual anchoring harpoons",
+      "key_material_notes": "Dark faceted carbon-silicon solar body panels; hook up MF_ProgressiveDustAccumulation.hlsl for comet dust coating"
+    }
+  ]
+}

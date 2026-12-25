@@ -10,6 +10,14 @@ Source: `gorev_gezegen_savunma_2026-12-25.txt`. Set in 2029, fictional. Physics 
 | 3 Ice giant | Gravity tractor beside a comet at 42 km/s | 42 km/s is right for a long-period comet near the Earth's orbit, but no craft can match that speed to stay beside it. A 1,000 kg tractor pulls with about 0.005 N; the jets push with thousands of N | A fly-by at high speed (as Giotto did in 1986): dust hits the shield, the jets are measured, the forecast becomes sharp. Staying beside a comet is possible only with a slow short-period one (as Rosetta did). Deflecting an active comet is **not built as real** |
 | 4 Last line | 35 m piece, flash first, shock later | About 19 km high and 2,000 kt at 17 km/s and 30 degrees; the shock needs one to several minutes | As written. The task is time: siren, windows, towers, sea lane |
 
+## Update 03:45: three craft from the owner
+Impactor (570 kg, 6.6 km/s), scout orbiter (1,100 kg) and comet lander (100 kg). All three get our own shape and marks; the pictures sit very close to real craft, so they are references for material and wear, not blueprints.
+- The lander changes mission 3: the target becomes a **slow, short-period comet**, reached after years of cruise, as Rosetta did. Staying beside it and landing are then real. The fast C/2029 comet stays in the sky as a sight.
+- **Landing is a slow fall.** On a body like 67P escape speed is about 1 m/s. In 2014 Philae's harpoons did not fire and it bounced for almost two hours. In the game: arrive too fast or fail to anchor and the lander rises again; the player has a long, silent wait and must choose what to do with battery and instruments until it comes down somewhere else, perhaps in shadow.
+- **The laser beam is not visible from the side in vacuum.** Only the spot on the ground is drawn, and the beam itself only where jet dust crosses it. That makes the beam a sign: when it becomes visible, dust is near.
+- Dust on the lander's cells takes real power away.
+- The solar wing mesh in the pack is a single flat box and the dish is plain: used for size only, detailed models are to be built.
+
 ## Rules
 Mass, push with beta, drift along the track (three times push times time), keyhole share, what can be observed, break-up in the air (Collins, Melosh and Marcus 2005), sound delay, pressure on the ground. `Source/Aether9/*/Defense/A9Defense.*`. Checked against DART (2022) and Chelyabinsk (2013).
 

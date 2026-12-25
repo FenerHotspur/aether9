@@ -58,6 +58,19 @@ double A9Defense::Overpressure(double Kilotons, double BurstKm, double GroundKm)
 	return FMath::Pow(10000.0 / FMath::Max(Z, 200.0), 1.1);
 }
 
+double A9Defense::Gravity(double R, double Rho) { return 4.0 / 3.0 * UE_DOUBLE_PI * 6.674e-11 * Rho * R; }
+double A9Defense::Escape(double R, double Rho) { return FMath::Sqrt(2.0 * Gravity(R, Rho) * R); }
+
+double A9Defense::BounceSeconds(double R, double Rho, double Up)
+{
+	if (Up >= Escape(R, Rho)) { return -1.0; }
+	// Dikey sıçrama, yerçekimi uzaklıkla azalır: küçük adımlı toplam.
+	const double G0 = Gravity(R, Rho);
+	double H = 0.0, V = Up, T = 0.0;
+	while (H >= 0.0 && T < 1.0e6) { V -= G0 * FMath::Square(R / (R + H)) * 2.0; H += V * 2.0; T += 2.0; }
+	return T;
+}
+
 bool A9Defense::SelfTest(FString& Out)
 {
 	// DART: 580 kg, 6,1 km/s, Dimorphos 4,3e9 kg, beta 3,6: ölçülen yaklaşık 2,7 mm/s.
@@ -74,9 +87,11 @@ bool A9Defense::SelfTest(FString& Out)
 	Observe(K, 8.0, 60.0, 5.0e4); const double Far = K.Mass;
 	Observe(K, 24.0, 60.0, 1.0);
 	const double Before = KeyholeChance(0.0, 60.0, 60.0), After = KeyholeChance(One, 60.0, 60.0);
-	Out = FString::Printf(TEXT("DART %.2f mm/s (ölçülen 2,7); Çelyabinsk %.0f km, %.0f kt, ses %.0f s; 14 ayda kayma %.0f km (Dünya yarıçapı 6378); delik %%%.0f -> %%%.2f; yörünge ±%.0f km, kütle ±%%%.0f"),
-		Dart, C.BurstKm, C.Kilotons, Late, One, Before * 100.0, After * 100.0, K.TrackKm, K.Mass * 100.0);
-	return FMath::IsWithin(Dart, 2.2, 3.4) && C.bBursts && FMath::IsWithin(C.BurstKm, 26.0, 35.0) && FMath::IsWithin(C.Kilotons, 400.0, 620.0) && Late > 90.0 && Late < 200.0
+	// Philae 2014: 67P (yarıçap 1650 m, 533 kg/m3); 0,38 m/s ile zıpladı, 1 saat 50 dakika sonra indi.
+	const double Hop = BounceSeconds(1650.0, 533.0, 0.38) / 60.0, Away = Escape(1650.0, 533.0);
+	Out = FString::Printf(TEXT("kuyruklu yıldızda zıplama %.0f dk (Philae 110), kaçış %.2f m/s; DART %.2f mm/s (ölçülen 2,7); Çelyabinsk %.0f km, %.0f kt, ses %.0f s; 14 ayda kayma %.0f km (Dünya yarıçapı 6378); delik %%%.0f -> %%%.2f; yörünge ±%.0f km, kütle ±%%%.0f"),
+		Hop, Away, Dart, C.BurstKm, C.Kilotons, Late, One, Before * 100.0, After * 100.0, K.TrackKm, K.Mass * 100.0);
+	return FMath::IsWithin(Hop, 60.0, 180.0) && FMath::IsWithin(Away, 0.7, 1.2) && FMath::IsWithin(Dart, 2.2, 3.4) && C.bBursts && FMath::IsWithin(C.BurstKm, 26.0, 35.0) && FMath::IsWithin(C.Kilotons, 400.0, 620.0) && Late > 90.0 && Late < 200.0
 		&& One > 200.0 && One < 600.0 && bBlind && Far > 0.3 && K.Mass < 0.2 && FMath::IsWithin(Before, 0.66, 0.70) && After < 0.01
 		&& Overpressure(500.0, 30.0, 0.0) > 1.0 && Overpressure(500.0, 30.0, 0.0) < 6.0;
 }

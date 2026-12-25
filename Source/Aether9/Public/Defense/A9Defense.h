@@ -29,5 +29,9 @@ namespace A9Defense
 	AETHER9_API double ShockDelay(double BurstKm, double GroundKm);
 	/** Yerdeki aşırı basınç, kPa (havada patlama, yaklaşık). Pencere camı 1-3 kPa'da kırılır. */
 	AETHER9_API double Overpressure(double Kilotons, double BurstKm, double GroundKm);
+	/** Kuyruklu yıldıza konuş: yerçekimi (m/s2), kaçış hızı (m/s) ve zıplayan aracın geri düşme süresi (s; kaçarsa -1). Yuvarlak cisim. */
+	AETHER9_API double Gravity(double RadiusM, double DensityKgM3);
+	AETHER9_API double Escape(double RadiusM, double DensityKgM3);
+	AETHER9_API double BounceSeconds(double RadiusM, double DensityKgM3, double UpMs);
 	AETHER9_API bool SelfTest(FString& Out);
 }
