@@ -457,6 +457,8 @@ void AA9ExpeditionController::BuildSite()
 		TrackNeck[1] = Place(TEXT("OptikBoyun"), 50.0, 11.0, 4.12, 0.0);
 		TrackHead[1] = AddMesh(FString(EdMesh) + TEXT("SM_DV_OptikBas"), TrackNeck[1], FTransform(FVector(0.0, 0.0, 115.0)), false);
 		Place(TEXT("Paletli"), 165.0, 72.0, 0.0, 23.6);
+		UStaticMeshComponent* Pad = Place(TEXT("Pist"), 66.0, 60.0, 0.0, 43.0);   // helikopter pisti, uçuş kulesi, sundurma
+		WindSock = AddMesh(FString(EdMesh) + TEXT("SM_DV_Tulum"), Pad, FTransform(FVector(-1300.0, -1100.0, 630.0)), false);
 		Cumulus = AddMesh(FString(EdMesh) + TEXT("SM_DV_Bulut"), Site, FTransform::Identity, false);
 		if (Cumulus) { Cumulus->SetVisibility(false); }
 		for (int32 i = 0; i < 11; ++i)
@@ -488,6 +490,7 @@ void AA9ExpeditionController::BuildSite()
 			if (FMath::Abs(D - 300.0) < 9.0 || (P.X < 0.0 && FMath::Abs(P.Y) < (Plant.bTree ? 45.0 : 26.0))) { continue; }
 			const FVector2D Q = (P - MouthAt).GetRotated(-260.0);      // çıkış tünelinin yeri
 			if (Q.X > -62.0 && Q.X < 110.0 && FMath::Abs(Q.Y) < (Plant.bTree ? 50.0 : 26.0)) { continue; }
+			if (FVector2D::Distance(Q, FVector2D(72.0, -72.0)) < 36.0) { continue; }                                    // helikopter pisti
 			T.Add(FTransform(FRotator(0, Yaw, 0), FVector(P.X, P.Y, 0.0) * 100.0, FVector(Size)));
 		}
 		for (const FSpot& Spot : Spots)
@@ -1218,6 +1221,7 @@ void AA9ExpeditionController::TickGrounds(float Dt)
 		Neck->SetRelativeRotation(FRotator(0.0, TrackYaw[i], 0.0));
 		TrackHead[i]->SetRelativeRotation(FRotator(TrackPitch[i], 0.0, 0.0));
 	}
+	if (WindSock) { WindSock->SetRelativeRotation(FRotator(3.0 * FMath::Sin(Clock * 0.9) + 2.0 * FMath::Sin(Clock * 2.3), 9.0 * FMath::Sin(Clock * 0.21) + 5.0 * FMath::Sin(Clock * 0.67 + 1.0), 0.0)); }
 	const double Alt = Sim.EarthAltitude();
 	if (Cumulus)
 	{

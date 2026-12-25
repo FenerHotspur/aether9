@@ -90,12 +90,12 @@ for x in DX:
 for a,b in zip(UC,UC[1:]):
     for i,(p0,p1) in enumerate(zip(a,b)): k_=9;boru([(p0[0]+(p1[0]-p0[0])*t/k_,p0[1],p0[2]-(.55 if i<4 else .8)*4*(t/k_)*(1-t/k_)) for t in range(k_+1)],.012 if i<4 else .022,'koyu',3)
 for x,y,w,h_ in((16.6,-5.3,2.6,1.3),(14.7,-5.35,1.2,1.2),(12.0,-5.,1.7,1.5),(19.9,-5.45,1.8,1.8)): q([(x-w/2,y-h_/2,KH+.013),(x+w/2,y-h_/2,KH+.013),(x+w/2,y+h_/2,KH+.013),(x-w/2,y+h_/2,KH+.013)],[(0,0),(1,0),(1,1),(0,1)],'TN_Golge')
+# yol sahanın içine sürer (tünel yoluyla aynı malzeme ve doku adımı)
+for i in range(24): x0,x1=31+i*7.06,31+(i+1)*7.06;q([(x0,-2.6,.0),(x1,-2.6,.0),(x1,3.9,.0),(x0,3.9,.0)],[((x+34)/7.06,1-t) for x,t in((x0,0),(x1,0),(x1,1),(x0,1))],'TN_YolDis')
 def fbx(ad):
     bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new(ad);me.from_pydata([tuple(100*c for c in p) for p in V],[],F);ml=sorted(set(M));[me.materials.append(bpy.data.materials.new(x)) for x in ml];me.polygons.foreach_set('material_index',[ml.index(x) for x in M]);l=me.uv_layers.new(name='UV0');l.data.foreach_set('uv',np.float32([c for k in U for (a,b) in k for c in(a,1-b)]))
     b=bmesh.new();b.from_mesh(me);bmesh.ops.remove_doubles(b,verts=b.verts,dist=.03);[x.__setattr__('smooth',True) for x in b.faces];[e.__setattr__('smooth',e.calc_face_angle(0)<.8) for e in b.edges];b.to_mesh(me);b.free();o=bpy.data.objects.new(ad,me);bpy.context.scene.collection.objects.link(o);o.select_set(True);bpy.context.view_layer.objects.active=o
     bpy.ops.export_scene.fbx(filepath=K+ad+'.fbx',use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP');print(ad,'üçgen',sum(len(p.vertices)-2 for p in me.polygons),ml)
-# yol sahanın içine sürer (tünel yoluyla aynı malzeme ve doku adımı)
-for i in range(24): x0,x1=31+i*7.06,31+(i+1)*7.06;q([(x0,-2.6,.0),(x1,-2.6,.0),(x1,3.9,.0),(x0,3.9,.0)],[((x+34)/7.06,1-t) for x,t in((x0,0),(x1,0),(x1,1),(x0,1))],'TN_YolDis')
 fbx('SM_DV_Sokak')
 # ---- hangar: 48 x 40 x 45 m (kapıdaki insan kapısı 2,1 m)
 V.clear();F.clear();U.clear();M.clear();A=np.zeros((2048,2048,4),'uint8');A[:]=(140,146,146,255);Y.clear()

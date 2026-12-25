@@ -291,6 +291,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Press;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> CountClock;
 	int32 CountShown = MAX_int32;
+	/** Rüzgâr tulumu: deniz melteminin gittiği yönü gösterir, ağır ağır oynar. */
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> WindSock;
 	/** Roketi izleyenler: [0] radyo çanağı, [1] teleskoplu film kamerası. */
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> TrackNeck[2];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> TrackHead[2];
