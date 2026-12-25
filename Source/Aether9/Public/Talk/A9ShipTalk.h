@@ -41,6 +41,8 @@ namespace A9ShipTalk
 	/** Oyuncuyla arası: şaka ısıtır, inat soğutur. */
 	AETHER9_API void Warm(FA9ShipLife& Life, int32 Person, float By);
 	AETHER9_API float Bond(const FA9ShipLife& Life, int32 A, int32 B);     // -1 oyuncu
+	/** Listeler dolu, adlar ({E}, {P}) daha boş: kayıtlı sesin anahtarı. */
+	AETHER9_API FString Raw(const FString& Text, const FPick& P, int32 Language);
 	AETHER9_API FString Fill(const FString& Text, const FPick& P, const TArray<FPerson>& Crew, int32 Language);
 	AETHER9_API FA9ShipLife& Life();
 	/** Uyuyanlar konuşmaya katılmaz (A9ItvLife). */

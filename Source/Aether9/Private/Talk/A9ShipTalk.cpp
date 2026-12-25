@@ -19,6 +19,7 @@
 #include "Sound/SoundWaveProcedural.h"
 #include "Career/A9Career.h"
 #include "Talk/A9TalkSubsystem.h"
+#include "Talk/A9CrewVoice.h"
 #include "Talk/A9Voice.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Ship, Log, All);
@@ -300,7 +301,7 @@ void A9ShipTalk::Remember(FA9ShipLife& L, const FPick& P, float Day, uint8 Choic
 	}
 }
 
-FString A9ShipTalk::Fill(const FString& Text, const FPick& P, const TArray<FPerson>& Crew, int32 Language)
+FString A9ShipTalk::Raw(const FString& Text, const FPick& P, int32 Language)
 {
 	FString R = Text;
 	for (int32 w = 0; P.Scene && w < P.Scene->Slots.Num() && w < P.Words.Num(); ++w)
@@ -311,6 +312,12 @@ FString A9ShipTalk::Fill(const FString& Text, const FPick& P, const TArray<FPers
 		(*List)[P.Words[w]].Text[FMath::Clamp(Language, 0, 2)].ParseIntoArray(Part, TEXT("~"), false);
 		for (int32 q = 0; q < Part.Num(); ++q) { R.ReplaceInline(*(TEXT("<") + P.Scene->Slots[w] + (q ? FString::Printf(TEXT(":%d>"), q) : FString(TEXT(">")))), *Part[q], ESearchCase::CaseSensitive); }
 	}
+	return R;
+}
+
+FString A9ShipTalk::Fill(const FString& Text, const FPick& P, const TArray<FPerson>& Crew, int32 Language)
+{
+	FString R = Raw(Text, P, Language);
 	if (!R.Contains(TEXT("{")) || !P.Scene) { return R; }
 	const FString Roles = P.Scene->Roles();
 	for (int32 i = 0; i < Roles.Len(); ++i)
@@ -543,6 +550,16 @@ void UA9ShipTalkSubsystem::Prepare()
 	int32 Slot;
 	if (!Now.Scene->Roles().FindChar(L->Role, Slot)) { return; }
 	const A9ShipTalk::FPerson* Who = Crew.FindByPredicate([&](const A9ShipTalk::FPerson& X) { return X.Id == Now.Cast[Slot]; });
+	// Kayıtlı ses: aynı kişi her zaman aynı sesle konuşur.
+	const FString Line = A9ShipTalk::Raw(L->Text[0], Now, 0);
+	const int32 Mouth = Who ? A9CrewVoice::VoiceOf(Who->bFemale, Who->Manner) : 0;
+	if (Who && A9CrewVoice::Has(Line, Mouth))
+	{
+		Job = MakeShared<FJob>();
+		Job->Line = L;
+		Async(EAsyncExecution::ThreadPool, [J = Job, Line, Mouth]() { A9CrewVoice::Load(Line, Mouth, J->Speech); J->bDone = true; });
+		return;
+	}
 	const int32 Lang = Spoken();
 	const FA9VoiceToken* V = Who ? VoiceFor(Lang, *Who) : nullptr;
 	if (!V) { return; }
