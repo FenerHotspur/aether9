@@ -2,6 +2,7 @@
 
 #include "Player/AstronautPawn.h"
 
+#include "Photo/A9PhotoSubsystem.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Core/Aether9CVars.h"
 #include "Gamepad/A9PadGuide.h"
@@ -431,6 +432,14 @@ void AAstronautPawn::SetPanelLocked(bool bLocked)
 }
 
 const FName AAstronautPawn::AwayTag(TEXT("A9Uzakta"));
+
+bool AAstronautPawn::IsAway(const UWorld* World)
+{
+	const APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+	const AActor* View = PC ? PC->GetViewTarget() : nullptr;
+	const UA9PhotoSubsystem* Photo = World ? World->GetSubsystem<UA9PhotoSubsystem>() : nullptr;
+	return (View && View->ActorHasTag(AwayTag)) || (Photo && Photo->IsActive());
+}
 
 void AAstronautPawn::DisableInput(APlayerController* PlayerController)
 {

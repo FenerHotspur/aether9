@@ -58,6 +58,8 @@ public:
 	virtual void DisableInput(APlayerController* PlayerController) override;
 	/** Bu etiketi taşıyan bir bakışta (insansız uçak, Mars gemisi, odalar) kokpitin tuşları kapalıdır: aynı çubuk iki aracı birden sürmez. */
 	static const FName AwayTag;
+	/** Oyuncu şu an başka bir sahnede mi (insansız uçak, Mars gemisi, odalar, istasyon içi, fotoğraf)? O sırada kabin, sefer, kamera ve tablet tuş dinlemez. */
+	static bool IsAway(const UWorld* World);
 
 	// ---- Kontrol modu ----
 	UFUNCTION(BlueprintPure, Category = "Astronaut|Input")

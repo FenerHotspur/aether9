@@ -3,6 +3,7 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Async/ParallelFor.h"
 #include "Gamepad/A9PadGuide.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -218,6 +219,78 @@ FString A9Base::ArmPathGap()
 		for (int32 k = 0; k <= N; ++k) { const FVector P = Way[i] + D * (static_cast<double>(k) / N); if (!Allowed(P, 1)) { return FString::Printf(TEXT("parca %d, yer %.2f %.2f"), i, P.X, P.Y); } }
 	}
 	return FString();
+}
+
+namespace
+{
+	/** Yürünebilir alanın taşkın taraması: Lift düzeyinde, dikdörtgende, From'dan başlayarak Step'lik adımla ulaşılan hücreler. */
+	struct FWalkFlood
+	{
+		double X0, Y0, Step; int32 W, H, Lift; bool bTunnel;
+		TArray<uint8> Cell;      // 0 kapalı, 1 açık, 2 ulaşıldı
+		bool Open(double X, double Y) const { const FVector L(X, Y, 0.0); return Allowed(bTunnel ? FromTunnel(L) : L, Lift); }
+		int32 At(double X, double Y) const { const int32 I = FMath::RoundToInt32((X - X0) / Step), J = FMath::RoundToInt32((Y - Y0) / Step); return I < 0 || J < 0 || I >= W || J >= H ? INDEX_NONE : J * W + I; }
+		FWalkFlood(int32 InLift, bool bInTunnel, double A, double B, double C, double D, double InStep) : X0(A), Y0(C), Step(InStep), W(FMath::CeilToInt32((B - A) / InStep) + 1), H(FMath::CeilToInt32((D - C) / InStep) + 1), Lift(InLift), bTunnel(bInTunnel)
+		{
+			Cell.SetNumZeroed(W * H);
+			ParallelFor(H, [this](int32 J) { for (int32 I = 0; I < W; ++I) { Cell[J * W + I] = Open(X0 + I * Step, Y0 + J * Step) ? 1 : 0; } });
+		}
+		void Fill(double X, double Y)
+		{
+			TArray<int32> Q; const int32 S = At(X, Y);
+			if (S == INDEX_NONE || Cell[S] != 1) { return; }
+			Cell[S] = 2; Q.Add(S);
+			while (Q.Num())
+			{
+				const int32 K = Q.Pop(EAllowShrinking::No), I = K % W, J = K / W;
+				const int32 N[4] = { I > 0 ? K - 1 : -1, I < W - 1 ? K + 1 : -1, J > 0 ? K - W : -1, J < H - 1 ? K + W : -1 };
+				for (int32 M : N) { if (M >= 0 && Cell[M] == 1) { Cell[M] = 2; Q.Add(M); } }
+			}
+		}
+		/** Hedefin R çevresinde ulaşılmış hücre var mı? */
+		bool Reached(double X, double Y, double R) const
+		{
+			const int32 N = FMath::CeilToInt32(R / Step);
+			for (int32 J = -N; J <= N; ++J) { for (int32 I = -N; I <= N; ++I) { const int32 K = At(X + I * Step, Y + J * Step); if (K != INDEX_NONE && Cell[K] == 2) { return true; } } }
+			return false;
+		}
+		/** Ulaşılamayan açık alanlar (m2'den büyük olanların sayısı ve en büyüğünün yeri). */
+		FString Islands(double Least)
+		{
+			FString R; int32 Count = 0;
+			for (int32 K = 0; K < Cell.Num(); ++K)
+			{
+				if (Cell[K] != 1) { continue; }
+				TArray<int32> Q; Q.Add(K); Cell[K] = 3; int32 Size = 0; double Sx = 0.0, Sy = 0.0;
+				while (Q.Num())
+				{
+					const int32 C = Q.Pop(EAllowShrinking::No), I = C % W, J = C / W; ++Size; Sx += I; Sy += J;
+					const int32 N[4] = { I > 0 ? C - 1 : -1, I < W - 1 ? C + 1 : -1, J > 0 ? C - W : -1, J < H - 1 ? C + W : -1 };
+					for (int32 M : N) { if (M >= 0 && Cell[M] == 1) { Cell[M] = 3; Q.Add(M); } }
+				}
+				if (Size * Step * Step > Least) { ++Count; R += FString::Printf(TEXT("[%.1f %.1f: %.1f m2] "), X0 + Sx / Size * Step, Y0 + Sy / Size * Step, Size * Step * Step); }
+			}
+			return Count ? FString::Printf(TEXT("%d kopuk alan "), Count) + R : FString();
+		}
+	};
+}
+
+/** Sınama: üssün yürünen her yeri birbirine bağlı mı? 2 cm (dar yerler) ve 15 cm (açık alan). Boş dönerse hepsi bağlı. */
+FString A9Base::WalkGaps()
+{
+	FString Out0;
+	auto Note = [&Out0](const TCHAR* Where, const FString& T) { if (!T.IsEmpty()) { Out0 += FString(Where) + TEXT(": ") + T + TEXT(" | "); } };
+	{ FWalkFlood F(-1, false, -11.0, 15.0, -21.5, -10.0, 0.02); F.Fill(CageX, CageY); Note(TEXT("rampa güvertesi"), F.Islands(0.05)); }
+	{ FWalkFlood F(1, false, -4.0, 17.0, -13.5, -1.0, 0.02); F.Fill(CageX, CageY); Note(TEXT("kol"), F.Islands(0.05)); }
+	{ FWalkFlood F(-2, true, -59.0, 6.0, -3.0, 5.0, 0.02); F.Fill(-20.0, 1.0); Note(TEXT("tünel"), F.Islands(0.05)); }
+	{
+		FWalkFlood F(-2, true, 1.0, 172.0, -73.0, 193.0, 0.15); F.Fill(HangarStart.X, HangarStart.Y);
+		struct FSpot { const TCHAR* N; double X, Y; };
+		const FSpot Spots[] = { { TEXT("tünel ağzı"), 3.0, 1.0 }, { TEXT("minibüs"), VanPark.X, VanPark.Y }, { TEXT("tanker"), RidePark[1].X, RidePark[1].Y }, { TEXT("hangar kapısı"), 121.0, 56.0 }, { TEXT("görev kontrol"), 57.0, 104.0 }, { TEXT("hava alanı"), 130.0, 150.0 }, { TEXT("basın yeri"), 70.0, -12.0 }, { TEXT("ev 1"), 38.0, 84.0 }, { TEXT("ev 4"), 38.0, 144.0 } };
+		for (const FSpot& S : Spots) { if (!F.Reached(S.X, S.Y, 3.2)) { Note(S.N, TEXT("ULAŞILAMIYOR")); } }
+		Note(TEXT("açık alan"), F.Islands(1.5));
+	}
+	return Out0;
 }
 
 double A9Base::PotholeDepth(double X, double Y)

@@ -396,7 +396,7 @@ void UA9CameraManager::Tick(float DeltaTime)
 	const bool bCine = Cine && Cine->IsPlaying();
 	if (bCine) { ModeAge = FMath::Min(ModeAge, 1.f); }
 	const bool bMenu = (Menu && Menu->IsMenuOpen()) || Pilot->IsMenuLookActive();
-	if (!bCine && !bMenu)
+	if (!bCine && !bMenu && !AAstronautPawn::IsAway(World) && Pilot->InputEnabled())
 	{
 		static const FKey Direct[5] = { EKeys::F1, EKeys::F2, EKeys::F3, EKeys::F4, EKeys::F5 };
 		for (int32 i = 0; i < 5; ++i) { if (PC->WasInputKeyJustPressed(Direct[i])) { bCineCycled = false; SetMode(static_cast<EA9CameraMode>(i)); } }

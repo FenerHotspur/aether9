@@ -468,9 +468,11 @@ void AA9ExpeditionController::Tick(float DeltaSeconds)
 	TickTom(Dt);
 	if ((VistaIn[0] >= 0 || VistaIn[1] >= 0) && Sim.EarthAltitude() > 8.0e6) { DropVista(); }
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
-	if (Phase != EA9ExPhase::Surface && PC && (PC->WasInputKeyJustPressed(EKeys::Enter) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom))) { bProceed = true; }
+	const bool bAway = AAstronautPawn::IsAway(GetWorld());      // başka sahnenin A tuşu seferi ilerletmesin
+	if (bAway) { bProceed = false; }
+	if (Phase != EA9ExPhase::Surface && PC && !bAway && (PC->WasInputKeyJustPressed(EKeys::Enter) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom))) { bProceed = true; }
 	if (bShotAuto && Clock > ShotUntil) { bShotAuto = false; SetCinematicView(bChase && CanChase()); }
-	if (PC && !IsMenuUp() && Phase != EA9ExPhase::Surface && !(Meridian && Meridian->IsInside()) && (PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Up) || PC->WasInputKeyJustPressed(EKeys::V)))
+	if (PC && !IsMenuUp() && !bWalk && !bAway && Phase != EA9ExPhase::Surface && !(Meridian && Meridian->IsInside()) && (PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Up) || PC->WasInputKeyJustPressed(EKeys::V)))
 	{
 		bChase = !bCinematic;
 		bShotAuto = false;
@@ -805,7 +807,7 @@ void AA9ExpeditionController::TickEarthOrbit(float Dt, FLines& Out)
 	{
 		const APlayerController* PC = GetWorld()->GetFirstPlayerController();
 		Out.L3 = Rec().bStation || TestPilot() ? TEXT("DEPARTURE BURN IN ") + Clocked(IgnitionIn) : FString(TEXT("M: VISIT THE STATION FIRST"));
-		if (!Rec().bStation && PC && (PC->WasInputKeyJustPressed(EKeys::M) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Down))) { SetPhase(EA9ExPhase::Station); }
+		if (!Rec().bStation && PC && !AAstronautPawn::IsAway(GetWorld()) && (PC->WasInputKeyJustPressed(EKeys::M) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Down))) { SetPhase(EA9ExPhase::Station); }
 		return;
 	}
 	if (!bAligned) { Out.L3 = TEXT("TURN TO THE BURN ATTITUDE"); Out.Arrow = AttitudeArrow(); Out.Color = ExAmber; }
@@ -985,7 +987,7 @@ void AA9ExpeditionController::TickCoast(float Dt, FLines& Out)
 	{
 		// Dört yolculuk hızı; olay yaklaşınca saat kendiliğinden yavaşlar.
 		static const double Speeds[4] = { 0.12, 0.4, 1.0, 2.5 };
-		if (const APlayerController* PC = GetWorld()->GetFirstPlayerController())
+		if (const APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && !AAstronautPawn::IsAway(GetWorld()))
 		{
 			if (PC->WasInputKeyJustPressed(EKeys::Gamepad_RightTrigger) || PC->WasInputKeyJustPressed(EKeys::Up)) { Cruise = FMath::Min(Cruise + 1, 3); }
 			if (PC->WasInputKeyJustPressed(EKeys::Gamepad_LeftTrigger) || PC->WasInputKeyJustPressed(EKeys::Down)) { Cruise = FMath::Max(Cruise - 1, 0); }

@@ -804,6 +804,7 @@ namespace
 						{ FString DefText; const bool bDef = A9Defense::SelfTest(DefText); X.Check(TEXT("gezegen savunmasi: DART ve Celyabinsk ile olculur"), bDef, DefText); }
 						FString ShipText; const bool bShipOk = A9ShipTalk::SelfTest(ShipText);
 						{ FString VoiceText; const bool bVoice = A9CrewVoice::SelfTest(VoiceText); X.Check(TEXT("murettebat sesi: kayitli cumleler acilir"), bVoice, VoiceText); }
+						{ const FString Gap = A9Base::WalkGaps(); X.Check(TEXT("yuruyus: butun alanlar birbirine bagli"), Gap.IsEmpty(), Gap.Left(900)); }
 						{ const FString Gap = A9Base::ArmPathGap(); X.Check(TEXT("rampa: asansorden kapsulun kapagina yol acik"), Gap.IsEmpty(), Gap); }
 						{ FString GuideText; const bool bGuide = UA9PadGuide::SelfTest(GuideText); X.Check(TEXT("tus rehberi: her tusun Xbox ve PlayStation adi ve resmi var"), bGuide, GuideText); }
 						{ FString TomText; const bool bTom = A9Tom::SelfTest(TomText); X.Check(TEXT("Thomas: her sozun sesi ve uc dilde altyazisi var"), bTom, TomText); }

@@ -2,6 +2,7 @@
 
 #include "UI/A9Tablet.h"
 
+#include "Player/AstronautPawn.h"
 #include "Engine/Texture2D.h"
 #include "Engine/World.h"
 #include "Gamepad/A9Gamepad.h"
@@ -557,7 +558,7 @@ void UA9TabletSubsystem::Tick(float)
 		const bool bView = PC->IsInputKeyDown(EKeys::Gamepad_Special_Left);
 		const bool bTap = !bView && ViewHeld > 0.f && ViewHeld < 0.45f && !PC->IsInputKeyDown(EKeys::Gamepad_RightShoulder);
 		ViewHeld = bView ? ViewHeld + Dt : 0.f;
-		if (PC->WasInputKeyJustPressed(EKeys::Tab) || bTap) { ViewHeld = 0.f; Toggle(); }
+		if ((PC->WasInputKeyJustPressed(EKeys::Tab) || bTap) && !AAstronautPawn::IsAway(W)) { ViewHeld = 0.f; Toggle(); }
 	}
 	else { ViewHeld = 0.f; }
 	// Süre doldu: iki saniye arayla üç kez çalar, tablet kapalıysa simgesi belirir. CLR ya da yeni süre susturur.
