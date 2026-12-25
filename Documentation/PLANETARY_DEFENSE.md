@@ -1,6 +1,6 @@
 # Planetary defense (owner's campaign, 25 December 2026)
 
-Source: `gorev_gezegen_savunma_2026-12-25.txt`. Set in 2029, fictional. Physics is real, or says so when it is not. State (25 December, 04:45): rules compiled and self-tested. Mission 4 has a first version inside the launch walk: light, 99 s of waiting, shock; crouching or shelter decides whether you fall. Siren, shutters, towers and sea lane are not built. Missions 1, 2 and 3 are played from the probe desk in ITV-01 (below). The first version happens in the launch year of the career, without a warning, as at Chelyabinsk in 2013.
+Source: `gorev_gezegen_savunma_2026-12-25.txt`. Set in 2029, fictional. Physics is real, or says so when it is not. State (25 December, 04:45): rules compiled and self-tested. Mission 4 has a first version inside the launch walk: light, 99 s of waiting, shock; crouching or shelter decides whether you fall. The pad has an alarm handle and a siren (below). Shutters, towers and sea lane are not built. Missions 1, 2 and 3 are played from the probe desk in ITV-01 (below). The first version happens in the launch year of the career, without a warning, as at Chelyabinsk in 2013.
 
 ## Checked numbers, and what changes
 | Mission | In the brief | Calculated | Decision |
@@ -28,6 +28,12 @@ One file at the probe desk in ITV-01, 426 days long. The player looks, sends a s
 - If it goes through a gap the Earth is not hit. The file opens again seven years later, and what was learned stays.
 
 **Chosen, not measured:** three rocks (180 m loose, 170 m hard, 200 m light), their recoil factors (3.6, 1.7, 4.6; DART measured about 3.6), place and width of the gaps, 12 % for the wrong aim, travel times. **Simplified:** the desk has its own calendar, one order moves it on by days; drift is three times push times time; one orbit direction only.
+
+### The last pictures (written 25 December, 09:00; run in the engine: see MILESTONES)
+Before a blow is counted, the player sees what the craft sent: one picture a second from 151 km to 2 km, at the true angular size for a camera of 0.5 degrees (DART: 0.29). The last picture arrives half finished. The player cannot steer. The light needs four minutes, so all of it has already happened; a hand on the stick would be fake physics. What the pictures give is knowledge: a heap of stones or one hard piece, and with that a narrower forecast for the next craft. Two rock models of 167,000 triangles, sunlight and shadow computed beforehand.
+
+## The alarm on the pad (mission 4)
+A handle on the deck. After the flash 99 seconds are left. Pulled with 20 seconds or more in hand, nobody is behind a window when the shock comes. Later than that, nine people are cut by glass; not at all, thirty one. In Chelyabinsk in 2013 about 1,500 people were hurt, most of them by glass. **Chosen:** 20 seconds, nine and thirty one. Pulled without a reason, the handle goes back up and Control asks for quiet.
 
 ## Comet lander: what is in the game (mission 3)
 Playable in the editor game (25 December, 07:05): fall, bounce, rest, instruments and sending were run by script. Not yet played by a person.
