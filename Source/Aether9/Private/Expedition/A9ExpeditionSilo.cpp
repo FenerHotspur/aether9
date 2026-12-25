@@ -375,3 +375,15 @@ FString AA9ExpeditionController::SiloToolsText() const
 	for (int32 i = 0; i < SiloTouch->Num(); ++i) { const FVector P = SiloTouch->GetComponentTransform().InverseTransformPosition(SiloTouch->Where(i)) * 0.01; X += FString::Printf(TEXT(" %s %.2f %.2f %.2f%s"), *SiloTouch->Name(i).RightChop(6), P.X, -P.Y, P.Z, i < SiloCounted && SiloTouch->InSocket(i) == i ? TEXT(" asili") : TEXT("")); }
 	return X;
 }
+
+FString AA9ExpeditionController::SiloToolsTest(int32 K)
+{
+	if (SiloTouch)
+	{
+		if (K == 99) { bTorchOn = !bTorchOn; }
+		else if (K >= 11 && K <= 10 + SiloCounted) { SiloTouch->Seat(K - 11, K - 11); }
+		else if (K >= 1 && K <= SiloTouch->Num()) { SiloTouch->Hand(K - 1, SiloEye); }
+		else if (K < 0) { SiloTouch->Release(FVector::ZeroVector, SiloEye); }
+	}
+	return SiloToolsText();
+}

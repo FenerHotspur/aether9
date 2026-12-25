@@ -415,6 +415,8 @@ private:
 	void HandSiloTools();                     // al / bırak, feneri aç / kapat
 	FString SiloToolsHint() const;
 	FString SiloToolsText() const;
+	/** Sınama: 1-7 aleti ele verir, 11-15 yerine asar, -1 bırakır, 99 feneri açar ya da kapatır, 0 yalnız yazar. */
+	FString SiloToolsTest(int32 K);
 	bool bTorchOn = true;
 	float SiloAll = 0.f;                      // yanan lambaların payı, 0-1
 	UPROPERTY(Transient) TObjectPtr<class UA9Touch> SiloTouch;
