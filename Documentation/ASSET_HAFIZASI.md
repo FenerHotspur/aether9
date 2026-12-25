@@ -66,4 +66,4 @@ Göl: `Tools/a9_dv_gol.py` (arazi, su, iskele, bitki), `A9ExpeditionLake.cpp` (o
 Sahile ayrılanlar (deniz işi, gölde kullanılmaz): sargassum, deniz kabukları, çıplak ayak izleri, kum tepesi çiti, şezlong. Resimlerdeki kurum amblemli bina kullanılmadı.
 
 ### Hangar kararı (2026-12-25 15:58, sahibin sorusu: "o devasa hangarı o ölçülerde ve o araç zenginliği ile yapmak mümkün mü?")
-Cevap: evet, gerçek ölçüde; üçü aynı anda bellekte durmaz (kapı, tünel, asansör arasında yüklenir). Sıra: 1 bakım hangarı (vinç, minibüs sürülür), 2 Silo-4 (örtülü eski gemiler, bisikletle geçilen raylı koridor), 3 montaj binası (roket, köprü vinci). Akıcılık: ölçülecek (Needs Measurement).
+Cevap: evet, gerçek ölçüde; üçü aynı anda bellekte durmaz (kapı, tünel, asansör arasında yüklenir). Sıra (16:02, sahibi en çok Silo-4ü sevdi): 1 Silo-4 (yeraltı; örtülü Ay modülü ve komuta modülü, bisikletle geçilen raylı koridor, pişmiş ışık), 2 bakım hangarı (vinç, minibüs sürülür), 3 montaj binası (roket, köprü vinci). Akıcılık: ölçülecek (Needs Measurement).
