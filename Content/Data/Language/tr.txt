@@ -163,7 +163,7 @@ There is no sound outside, but a wall carries it. Rest your helmet on a wall and
 E: Open the suit locker	E: Giysi dolabını aç
 E: Close the suit locker	E: Giysi dolabını kapat
 E: Take the spare helmet	E: Yedek kaskı al
-The spare helmet is back in # h	Yedek kask # saat sonra hazır
+The spare helmet is back in # h      E: Close the suit locker	Yedek kask # saat sonra hazır      E: Giysi dolabını kapat
 DRONES	DRONE'LAR
 Lunar recon drone	Ay keşif drone'u
 Mars rotor drone	Mars pervaneli drone

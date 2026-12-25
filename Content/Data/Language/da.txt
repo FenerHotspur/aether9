@@ -163,7 +163,7 @@ There is no sound outside, but a wall carries it. Rest your helmet on a wall and
 E: Open the suit locker	E: Åbn dragtskabet
 E: Close the suit locker	E: Luk dragtskabet
 E: Take the spare helmet	E: Tag reservehjelmen
-The spare helmet is back in # h	Reservehjelmen er klar om # t
+The spare helmet is back in # h      E: Close the suit locker	Reservehjelmen er klar om # t      E: Luk dragtskabet
 DRONES	DRONER
 Lunar recon drone	Månens rekognosceringsdrone
 Mars rotor drone	Mars-rotordrone

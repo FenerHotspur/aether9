@@ -22,7 +22,7 @@ dis=np.zeros((1024,1024,3),'uint8');dis[:]=(168,178,180)
 dis[:,0:400]=duz([(1237,316),(1533,280),(1534,1942),(1233,1886)],400,1024)            # kapının içi
 dis[:,404:704]=duz([(158,306),(288,258),(290,2040),(162,1902)],300,1024)               # yan yüz
 c=duz([(500,216),(1180,272),(1180,300),(500,252)],1024,40);dis[984:1024,:]=cv2.resize(c,(1024,40));bo=dis[300:560,440:560].copy();dis[0:980,708:1024]=cv2.resize(cv2.GaussianBlur(bo,(0,0),1.2),(316,980),interpolation=2)
-nn=cv2.resize(rg.rand(60,20).astype('f'),(316,980),interpolation=2);z=np.clip((nn-.86)*9,0,1)[...,None];dis[0:980,708:1024]=(dis[0:980,708:1024]*(1-.45*z)).astype('uint8');cv2.imwrite(P+'T_A7_Dis.png',dis)
+nn=cv2.resize(rg.rand(60,20).astype('f'),(316,980),interpolation=2);z=np.clip((nn-.86)*9,0,1)[...,None];dis[0:980,708:1024]=(dis[0:980,708:1024]*(1-.16*z)).astype('uint8');cv2.imwrite(P+'T_A7_Dis.png',dis)
 UZ,SX,SZ=250.,-70.,105.                                     # göz
 def nokta(px,py,d):
     y=(px/W-.5)*BG;z=Z0+(1-py/H)*BY;t=(UZ+d)/UZ;return np.stack([np.clip(d,0,61.),np.clip(SX+(y-SX)*t,-BG/2-.0,BG/2+1.5),np.clip(SZ+(z-SZ)*t,Z0+.3,Z0+BY-.3)],-1)      # hiçbir parça gövdeden taşmaz
@@ -52,7 +52,7 @@ def kat(d,m,adim,mt,kop):
     return V.reshape(-1,3)[kul],[no[f] for f in map(np.array,F)],u[kul],mt
 R=lambda x0,y0,x1,y1:lambda s,t:((x0+(x1-x0)*s)/1024,1-(y0+(y1-y0)*(1-t))/1024)
 IC,YAN,BOYA,CER=R(3,3,397,1021),R(407,3,701,1021),R(712,4,1020,976),R(4,988,1020,1020)
-def dort(p,uv=BOYA,mt='Dis'): return (p,[(0,1,2,3)],[uv(0,0),uv(1,0),uv(1,1),uv(0,1)],mt)
+def dort(p,uv=BOYA,mt='Dis'): return (p,[(3,2,1,0)],[uv(0,0),uv(1,0),uv(1,1),uv(0,1)],mt)
 def kutu(x0,x1,y0,y1,z0,z1,yuz={}):
     r=[]                                                    # yüz sırası: dışarı bakar
     for ad,p in dict(on=[(x0,y0,z0),(x0,y1,z0),(x0,y1,z1),(x0,y0,z1)],arka=[(x1,y1,z0),(x1,y0,z0),(x1,y0,z1),(x1,y1,z1)],sol=[(x1,y0,z0),(x0,y0,z0),(x0,y0,z1),(x1,y0,z1)],sag=[(x0,y1,z0),(x1,y1,z0),(x1,y1,z1),(x0,y1,z1)],ust=[(x0,y0,z1),(x0,y1,z1),(x1,y1,z1),(x1,y0,z1)],alt=[(x1,y0,z0),(x1,y1,z0),(x0,y1,z0),(x0,y0,z0)]).items():
@@ -81,7 +81,7 @@ kg=YG-.4
 for ad,s in(('KapiSag',1),('KapiSol',-1)):                   # menteşe: x=-3, y=±YG; mesh kapalı durur, kenarı kendi sıfırında
     y0,y1=(-kg,0) if s>0 else (0,kg);ic=IC if s>0 else (lambda a_,t:IC(1-a_,t))
     ic2=(lambda a_,t:IC(a_,t)) if s>0 else (lambda a_,t:IC(1-a_,t))
-    p=kutu(-4,0,y0,y1,5,YZ,dict(arka=ic2,on=BOYA));m=y0+4 if s>0 else y1-4;p+=kutu(-7.5,-6,m-1.2,m+1.2,96,122)+kutu(-6,-4,m-1,m+1,97,100)+kutu(-6,-4,m-1,m+1,118,121);yaz(ad,p)
+    p=kutu(-4,0,y0,y1,5,YZ,dict(arka=ic2,on=YAN));m=y0+4 if s>0 else y1-4;p+=kutu(-7.5,-6,m-1.2,m+1.2,96,122)+kutu(-6,-4,m-1,m+1,97,100)+kutu(-6,-4,m-1,m+1,118,121);yaz(ad,p)
 for n,o in O.items():
     bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.export_scene.fbx(filepath=P+'SM_A7_%s.fbx'%n,use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP')
 # önizleme

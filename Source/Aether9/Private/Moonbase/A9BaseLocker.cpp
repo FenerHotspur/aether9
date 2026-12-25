@@ -70,16 +70,15 @@ bool AA9BaseSite::AtLocker(const FVector& P) const
 FString AA9BaseSite::LockerPrompt() const
 {
 	if (!bPelOpen) { return TEXT("E: Open the suit locker"); }
-	if (Who.IsValid() && Who->VisorHurt()) { return SpareHelmet() ? FString(TEXT("E: Take the spare helmet")) : FString::Printf(TEXT("The spare helmet is back in %.0f h"), Rec().HelmetBack - Rec().Hours); }
+	if (Who.IsValid() && Who->VisorHurt()) { return SpareHelmet() ? FString(TEXT("E: Take the spare helmet")) : FString::Printf(TEXT("The spare helmet is back in %.0f h      E: Close the suit locker"), Rec().HelmetBack - Rec().Hours); }
 	return TEXT("E: Close the suit locker");
 }
 
 void AA9BaseSite::UseLocker()
 {
 	FA9BaseRecord& B = Rec();
-	if (bPelOpen && Who.IsValid() && Who->VisorHurt())
+	if (bPelOpen && Who.IsValid() && Who->VisorHurt() && SpareHelmet())
 	{
-		if (!SpareHelmet()) { return; }
 		Who->NewHelmet();
 		// Parça varsa yenisi bir günde hazırdır; yoksa üç gün sürer (sökülen kaskın sağlam parçaları kullanılır).
 		const bool bPart = B.Parts >= HelmetParts;
@@ -101,7 +100,7 @@ void AA9BaseSite::LockerTest(const TArray<FString>& Args)
 	else if (A == TEXT("bak") && Pel.Num())
 	{
 		const bool bClose = Args.Num() > 1;
-		ShowView(true, PelAt.TransformPosition(bClose ? FVector(-120.0, 26.0, 150.0) : FVector(-255.0, -52.0, 148.0)), PelAt.TransformPosition(bClose ? FVector(10.0, 0.0, 138.0) : FVector(10.0, 0.0, 104.0)));
+		ShowView(true, PelAt.TransformPosition(bClose ? FVector(-120.0, 26.0, 150.0) : FVector(-330.0, -20.0, 150.0)), PelAt.TransformPosition(bClose ? FVector(10.0, 0.0, 138.0) : FVector(10.0, 0.0, 104.0)));
 		ViewHold = 8.f;
 	}
 	UE_LOG(LogA9Locker, Display, TEXT("[A9] DOLAP parça %d, kapı %.2f, yedek kask %d (dönüş %.0f, saat %.0f), vizör hasarlı %d, yazı: %s"), Pel.Num(), PelOpen, SpareHelmet() ? 1 : 0, Rec().HelmetBack, Rec().Hours, Who.IsValid() && Who->VisorHurt() ? 1 : 0, *LockerPrompt());
