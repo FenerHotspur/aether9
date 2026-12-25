@@ -23,7 +23,7 @@ def bant(ad, kx, ky, pw, ph, w, cx, cz, a, taban):
         for i in range(n+1): u = i/n; x, z = (u-.5)*w, (.5-j)*h; y = taban[0]*(1-u)+taban[1]*u+.03*math.sin(u*14+cx); V.append(((cx+x*c-z*s)/100, -y/100, (cz+x*s+z*c)/100))
     for i in range(n): F.append((n+1+i, n+2+i, i+1, i)); U.append([((kx+pw*p)/2048, 1-(ky+ph*q)/2048) for p, q in ((i/n, 1), ((i+1)/n, 1), ((i+1)/n, 0), (i/n, 0))])
     mesh(ad, V, F, U, 0, ['IM_Foto'])
-# A: gülen kare, başın sol üstünde. B: poz verdikleri kare, sol duvarda; tek bantla asılı.
+# A: gülen kare, başın sol üstünde. B: Nora'nın pastel boya roketi (Tools/a9_nora_resim.py), sol duvarda; tek bantla asılı.
 yeni(); yaprak('on', 0, 0, 10.6, 7.14, 0, 0, math.radians(3.5), .10, [(1, 1, 1.25), (1, 0, .30)], [.41], [.476])
 bant('b1', 1530, 40, 470, 170, 3.9, -4.6, 3.1, math.radians(47), (.05, .24)); bant('b3', 1530, 480, 380, 160, 3.1, -3.0, -3.6, math.radians(-38), (.05, .22)); bant('b2', 1530, 260, 420, 170, 3.0, 4.4, 3.4, math.radians(-52), (.40, .05)); yaz('SM_IM_Foto_A')
 yeni(); yaprak('arka', 0, 1024, 12.2, 8.2, 0, 0, math.radians(-4), .10, [(1, 0, .5), (0, 1, 1.0), (1, 1, 1.2)], [], [.47]); bant('b4', 1530, 40, 470, 170, 4.6, -.3, 4.3, math.radians(3), (.24, .26)); yaz('SM_IM_Foto_B')
