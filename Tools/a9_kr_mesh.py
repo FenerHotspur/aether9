@@ -50,7 +50,7 @@ for k in(-.3,-.12,.2): boru((-40.6+k,YL-.16,2.04),(-40.6+k,YL-.16,H),.026,'KR_Ce
 SX,SY,SZ,SR=-44.6,YR+.42,2.16,.19;SD=48
 for i in range(SD):
     f0,f1=2*math.pi*i/SD,2*math.pi*(i+1)/SD;u=lambda f,r,x:(x,SY-math.sin(f)*r,SZ+math.cos(f)*r);T=lambda f:((880+220+math.sin(f)*216)/2048,(910+220-math.cos(f)*216)/2048);c0=((880+220)/2048,(910+220)/2048)
-    q([(SX,SY,SZ),u(f1,SR,SX),u(f0,SR,SX)],[c0,T(f1),T(f0)],'KR_Esya',1.25)
+    q([(SX,SY,SZ),u(f1,SR,SX),u(f0,SR,SX)],[c0,T(f1),T(f0)],'KR_Saat',1.25)
     for (r0,x0),(r1,x1) in(((SR,SX),(SR,SX-.018)),((SR,SX-.018),(SR+.014,SX-.026)),((SR+.014,SX-.026),(SR+.028,SX-.014)),((SR+.028,SX-.014),(SR+.028,SX+.075)),((SR+.028,SX+.075),(0.001,SX+.085))): q([u(f0,r0,x0),u(f1,r0,x0),u(f1,r1,x1),u(f0,r1,x1)],[(0,0),(.05,0),(.05,.05),(0,.05)],'KR_Koyu',I)
 kutu((SX+.03,YR+.10,SZ),(.04,.22,.05),'KR_Koyu');kutu((SX+.03,YR+.01,SZ),(.10,.02,.16),'KR_Koyu')
 # tavan hatları: yeşil soğutma suyu, sarı azot, beyaz hava; flanşlar, kelepçeler; sağda havalandırma kanalı
@@ -88,7 +88,7 @@ q([(0,0,h),(t,0,h),(t,w,h),(0,w,h)],[(0,0)]*4,'KR_Celik',.7);kutu((-.035,w*.48,.
 def ibre(ad,b,g,kuy,x,m): q([(x,g/2,-kuy),(x,-g/2,-kuy),(x,-g*.32,b),(x,g*.32,b)][::1],[(0,0)]*4,m,1.);bitir(ad)
 ibre('SM_KR_Akrep',.105,.016,.03,-.004,'KR_Koyu');ibre('SM_KR_Yelkovan',.160,.011,.035,-.007,'KR_Koyu');ibre('SM_KR_Saniye',.168,.0045,.045,-.010,'KR_Kirmizi')
 bpy.ops.wm.read_factory_settings(use_empty=True);T='/home/claude/aether9/Kaynak_Varliklar/Paket/Tunel/T_TN_%s.png'
-DK=dict(KR_Duvar=K+'T_KR_Duvar.png',KR_Yol=K+'T_KR_Yol.png',KR_Kapi=K+'T_KR_Kapi.png',KR_Esya=K+'T_KR_Esya.png',TN_Tavan=T%'Tavan');RK=dict(KR_Celik=(.22,.23,.24),KR_Koyu=(.045,.047,.052),KR_Kirmizi=(.5,.02,.015),TN_Boya=(.5,.5,.46),TN_Tup=(3,3.2,2.9))
+DK=dict(KR_Duvar=K+'T_KR_Duvar.png',KR_Yol=K+'T_KR_Yol.png',KR_Kapi=K+'T_KR_Kapi.png',KR_Esya=K+'T_KR_Esya.png',KR_Saat=K+'T_KR_Esya.png',TN_Tavan=T%'Tavan');RK=dict(KR_Celik=(.22,.23,.24),KR_Koyu=(.045,.047,.052),KR_Kirmizi=(.5,.02,.015),TN_Boya=(.5,.5,.46),TN_Tup=(3,3.2,2.9))
 def malz(n):
     m=bpy.data.materials.get(n)
     if m: return m

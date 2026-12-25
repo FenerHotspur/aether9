@@ -10,10 +10,13 @@ for o in(T,Kd,Kn): o.data.transform(o.matrix_world);o.matrix_world.identity()
 bb=np.array(Kd.bound_box);print('koridor sınır',bb.min(0),bb.max(0));OL=1.
 import bmesh
 for o in(T,Kd):
-    b_=bmesh.new();b_.from_mesh(o.data);bmesh.ops.remove_doubles(b_,verts=b_.verts,dist=.0006);b_.to_mesh(o.data);b_.free()
+    b_=bmesh.new();b_.from_mesh(o.data);
+    # uzun tünel kaburgaların altından üç parçaya bölünür: ışık dokusu sık kalsın
+    for x0,x1 in(((-99,-20.42),(-20.42,-6.84),(-6.84,99)) if o is T else ((-99,99),)): bmesh.ops.remove_doubles(b_,verts=list({v for f in b_.faces if x0<=f.calc_center_median().x<x1 for v in f.verts}),dist=.0006)
+    b_.to_mesh(o.data);b_.free()
 Kn.location=(-34.22*OL,.566*OL,0)
 S.render.engine='CYCLES';S.cycles.samples=OR;S.cycles.max_bounces=8;S.cycles.diffuse_bounces=6;S.cycles.use_denoising=False;S.world=bpy.data.worlds.new('w');S.world.use_nodes=True;W=S.world.node_tree.nodes['Background'];W.inputs[0].default_value=(1,1,1,1);W.inputs[1].default_value=0
-DK=dict(TN_Sol='Tunel',TN_Sag='Tunel',TN_Yol='Tunel',TN_Tavan='Tunel',TN_Kapi='Tunel',KR_Duvar='Koridor',KR_Yol='Koridor',KR_Kapi='Koridor',KR_Esya='Koridor',TN_Dis='Tunel',TN_YolDis='Tunel');AD=dict(TN_Dis='TN_Sag',TN_YolDis='TN_Yol')
+DK=dict(TN_Sol='Tunel',TN_Sag='Tunel',TN_Yol='Tunel',TN_Tavan='Tunel',TN_Kapi='Tunel',KR_Duvar='Koridor',KR_Yol='Koridor',KR_Kapi='Koridor',KR_Esya='Koridor',KR_Saat='Koridor',TN_Dis='Tunel',TN_YolDis='Tunel');AD=dict(KR_Saat='KR_Esya',TN_Dis='TN_Sag',TN_YolDis='TN_Yol')
 RK=dict(KR_Celik=(.24,.25,.26),KR_Koyu=(.045,.047,.052),KR_Kirmizi=(.5,.02,.015),TN_Boya=(.42,.43,.40),TN_Sari=(.5,.33,.035),TN_Koyu=(.035,.035,.032),TN_Tup=(.8,.8,.8),TN_Toprak=(.08,.09,.04))
 KZ=dict(TN_Kapi=1.25,KR_Duvar=1.25,KR_Yol=1.25,KR_Kapi=1.3,KR_Esya=1.2);HE=[]
 for m in list(bpy.data.materials):

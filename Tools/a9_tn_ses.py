@@ -10,3 +10,15 @@ for i in range(4):
     N=2**int(np.ceil(np.log2(2*len(t))));y=np.fft.irfft(np.fft.rfft(x,N)*np.fft.rfft(ir,N),N)[:len(t)];son=np.clip((t[-1]-t)/.5,0,1)
     yaz('SW_TN_Adim_%d'%(i+1),(x/np.abs(x).max()+.55*y/np.abs(y).max())*son,-8)
 t=z(12);x=sum(a*np.sin(2*np.pi*f*t+f)*(1+.10*np.sin(2*np.pi*(j+1)*t/6)) for j,(f,a) in enumerate(((120,1.),(240,.55),(360,.22),(480,.16),(600,.07))))+.5*f_(r.standard_normal(len(t)),'band',[60,420]);yaz('SW_TN_Ugultu',dongu(x,2*SR),-14)
+# sabah kuşları: dört uydurma ötüş (kayıt yok), çok hafif ot hışırtısı; dikişsiz 20 sn
+t=z(24);x=np.zeros_like(t)
+def not_(k,s,f0,f1,a,tr=0.,td=0.):
+    i=int(k*SR);u=np.arange(int(s*SR))/SR;f=f0+(f1-f0)*u/s+td*np.sin(2*np.pi*tr*u);e=np.sin(np.pi*np.clip(u/s,0,1))**.7;y=np.sin(2*np.pi*np.cumsum(f)/SR)*e*a;j=min(len(y),len(x)-i);x[i:i+j]+=y[:j]
+for k in np.sort(r.uniform(.2,22.6,26)):
+    c=r.integers(4);a=r.uniform(.12,1.)**1.6
+    if c==0: [not_(k+.13*j,.09,3900+120*j,4700-90*j,a) for j in range(int(r.integers(3,6)))]
+    elif c==1: not_(k,.62,2500,2350,a*.8,28,260)
+    elif c==2: not_(k,.16,2900,3500,a);not_(k+.21,.34,3300,2450,a)
+    else: [not_(k+.075*j,.05,5200,4300,a*.6) for j in range(int(r.integers(5,11)))]
+N=2**21;y=np.fft.irfft(np.fft.rfft(x,N)*np.fft.rfft(np.exp(-np.arange(int(.5*SR))/SR/.13)*r.standard_normal(int(.5*SR)),N),N)[:len(x)];y/=np.abs(y).max();h=f_(r.standard_normal(len(t)),'band',[900,5200])*(1+.5*np.sin(2*np.pi*t/7))*.05
+yaz('SW_TN_Kus',dongu(x/np.abs(x).max()*.8+.22*y+h,4*SR),-9)

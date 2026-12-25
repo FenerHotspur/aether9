@@ -73,8 +73,10 @@ void AA9ExpeditionController::EnterTunnel()
 		}
 		// Rampaya götüren minibüs ağzın önünde bekler: ona varınca ekran kararır, güvertede açılır.
 		Van = AddMesh(TEXT("/Game/Aether9/Vehicles/Meshes/SM_AV_Minibus"), Tunnel, FTransform(FRotator(0.0, -8.0, 0.0), Out(FVector(16.5, -2.4, 0.02)) * 100.0));
+		Grass = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Cim"), Tunnel, FTransform::Identity, false);
 		HallDoor = 0.f; Adapt = 1.f;
 	}
+	if (!BirdLoop) { BirdLoop = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Kus")); }
 	if (!TunnelHum) { TunnelHum = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Ugultu")); }
 	LiftSide = -2; TunnelOut = -1.f;
 	WalkAt = FromTunnel(FVector(HallStart, 1.1, 0.0));
@@ -88,6 +90,8 @@ void AA9ExpeditionController::LeaveTunnel()
 	LiftSide = -1; TunnelOut = -1.f;
 	Camera->PostProcessSettings.AutoExposureBias = 0.f;
 	if (Tunnel) { Tunnel->DestroyComponent(); Tunnel = nullptr; }
+	if (Grass) { Grass->DestroyComponent(); Grass = nullptr; }
+	if (BirdLoop) { BirdLoop->Stop(); BirdLoop->DestroyComponent(); BirdLoop = nullptr; }
 	if (Van) { Van->DestroyComponent(); Van = nullptr; }
 	for (TObjectPtr<UStaticMeshComponent>& C : Hall) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (TunnelHum) { TunnelHum->Stop(); TunnelHum->DestroyComponent(); TunnelHum = nullptr; }
@@ -101,6 +105,8 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	if (LiftSide >= -1) { return; }
 	if (TunnelHum) { TunnelHum->SetVolumeMultiplier(FMath::Max(0.30f * InTunnel(), 0.001f)); }
 	const double Along = ToTunnel(WalkAt).X;
+	// Kuşlar yalnız gündüz öter; kapalı kapının ardında duyulmaz, tünelde uzaktan gelir.
+	if (BirdLoop) { const float Out01 = static_cast<float>(FMath::GetMappedRangeValueClamped(FVector2D(-34.0, 1.0), FVector2D(0.04, 1.0), Along)); BirdLoop->SetVolumeMultiplier(FMath::Max(0.34f * (1.f - Dawn) * Out01 * (Along < HallEnd ? HallDoor : 1.f), 0.001f)); }
 	// Kapı itince açılır, arkadan kendi kapanır. Oyuncu ancak kanat yeterince açıkken geçer.
 	const float Was = HallDoor;
 	HallDoor = FMath::Clamp(HallDoor + (Along > -35.9 && Along < -32.6 ? 1.15f : -0.55f) * Dt, 0.f, 1.f);

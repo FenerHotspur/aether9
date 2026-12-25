@@ -29,7 +29,7 @@ duvar(-L,0,N,lambda x,t:(x,*ark(t)),lambda x,t:((x+L)/7.8,t*4.6),'TN_Tavan',18)
 # sağda yükseltilmiş yaya yolu ve korkuluk
 KZ=.75;duvar(-L,-1.2,N,lambda x,t:(x,YR+(YS-YR)*t,KZ),lambda x,t:((x+L)/4.2,.55+.35*t),'TN_Sag',1);duvar(-L,-1.2,N,lambda x,t:(x,YS,KZ*(1-t)),lambda x,t:((x+L)/4.2,.70+.16*t),'TN_Sag',2);q([(-1.2,YR,0),(-1.2,YS,0),(-1.2,YS,KZ),(-1.2,YR,KZ)],[(0,.9),(.5,.9),(.5,.7),(0,.7)],'TN_Sag',I)
 def boru(a,b,r,m,k=8,c=I,uv=(0,0)):
-    a,b=Vector(a),Vector(b);t=(b-a).normalized();w=t.cross(Vector((0,0,1)) if abs(t.z)<.9 else Vector((1,0,0))).normalized();v=t.cross(w);n=1
+    a,b=Vector(a),Vector(b);t=(b-a).normalized();w=t.cross(Vector((0,0,1)) if abs(t.z)<.9 else Vector((1,0,0))).normalized();v=t.cross(w);n=5 if (b-a).length>20 else 1
     for i in range(n):
         for j in range(k):
             f0,f1=2*math.pi*j/k,2*math.pi*(j+1)/k;p=lambda i_,f:tuple(a+(b-a)*i_/n+r*(math.cos(f)*w+math.sin(f)*v));q([p(i,f1),p(i+1,f1),p(i+1,f0),p(i,f0)],[(uv[0]+j/k*.1,uv[1]+i*.3),(uv[0]+(j+1)/k*.1,uv[1]+i*.3)]*2,m,c)
@@ -48,7 +48,7 @@ for i,lx in enumerate(LX):
         for sy in(-1,1): boru((lx-.6,y+sy*.07,4.565),(lx+.6,y+sy*.07,4.565),.019,'TN_Koyu' if son else 'TN_Tup',8,1.);kutu((lx,y+sy*.155,4.60),(1.28,.012,.10),'TN_Boya')
 for y,z in((YL-.06,3.72),(YL-.06,3.60),(YR+.06,3.5),(YR+.06,3.72),(YR+.06,3.1)): boru((-L,y,z),(0,y,z),.032,'TN_Koyu',7)
 # kablo merdiveni sağ üstte
-for y in(-2.75,-3.25): kutu((-L/2,y,5.02),(L,.035,.10),'TN_Koyu')
+for y in(-2.75,-3.25): [kutu((-L+L/5*(i+.5),y,5.02),(L/5,.035,.10),'TN_Koyu') for i in range(5)]
 for i in range(113): kutu((-L+.15+i*.3,-3.0,5.0),(.035,.5,.025),'TN_Koyu')
 for i in range(9): boru((-L+2+i*3.8,-3.0,5.0),(-L+2+i*3.8,-3.0,5.75),.012,'TN_Koyu',5)
 # göz kaburgaları
