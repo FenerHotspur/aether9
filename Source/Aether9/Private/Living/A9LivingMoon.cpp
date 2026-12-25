@@ -83,7 +83,7 @@ void A9MoonMaps::Hold(bool bFull, bool bWait)
 		UTexture2D* T = FindObject<UTexture2D>(nullptr, Path);
 		if (!T || T->NeverStream) { continue; }
 		T->bForceMiplevelsToBeResident = bFull;
-		if (bFull && bWait) { T->SetForceMipLevelsToBeResident(30.f, 0, true); T->WaitForStreaming(); }
+		if (bFull && bWait) { T->SetForceMipLevelsToBeResident(30.f); T->WaitForStreaming(); }
 		++Done;
 	}
 	UE_LOG(LogA9Moon, Display, TEXT("[A9] Ay dokuları %s: %d"), bFull ? TEXT("tam tutuluyor") : TEXT("bırakıldı"), Done);

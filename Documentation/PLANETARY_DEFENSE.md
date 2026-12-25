@@ -1,6 +1,6 @@
 # Planetary defense (owner's campaign, 25 December 2026)
 
-Source: `gorev_gezegen_savunma_2026-12-25.txt`. Set in 2029, fictional. Physics is real, or says so when it is not. State (25 December, 04:45): rules compiled and self-tested. Mission 4 has a first version inside the launch walk: light, 99 s of waiting, shock; crouching or shelter decides whether you fall. Siren, shutters, towers and sea lane are not built. Missions 1 to 3 are not built. The first version happens in the launch year of the career, without a warning, as at Chelyabinsk in 2013.
+Source: `gorev_gezegen_savunma_2026-12-25.txt`. Set in 2029, fictional. Physics is real, or says so when it is not. State (25 December, 04:45): rules compiled and self-tested. Mission 4 has a first version inside the launch walk: light, 99 s of waiting, shock; crouching or shelter decides whether you fall. Siren, shutters, towers and sea lane are not built. Missions 1, 2 and 3 are played from the probe desk in ITV-01 (below). The first version happens in the launch year of the career, without a warning, as at Chelyabinsk in 2013.
 
 ## Checked numbers, and what changes
 | Mission | In the brief | Calculated | Decision |
@@ -17,6 +17,17 @@ Impactor (570 kg, 6.6 km/s), scout orbiter (1,100 kg) and comet lander (100 kg).
 - **The laser beam is not visible from the side in vacuum.** Only the spot on the ground is drawn, and the beam itself only where jet dust crosses it. That makes the beam a sign: when it becomes visible, dust is near.
 - Dust on the lander's cells takes real power away.
 - The solar wing mesh in the pack is a single flat box and the dish is plain: used for size only, detailed models are to be built.
+
+## A9-NEO-442: what is in the game (missions 1 and 2)
+One file at the probe desk in ITV-01, 426 days long. The player looks, sends a scout, weighs the rock, launches up to three craft and decides, blow by blow, which of them may strike.
+- **Looking raises the chance before it lowers it.** With a poor orbit the chance is under 1 %. With a good one it is about two in three. That is how real cases behave.
+- **From the ground the rock cannot be seen** until it stands 25 degrees from the Sun (about day 118). The heat camera sees it from another side.
+- **A fast fly-by cannot weigh a rock this small** (its pull changes the path by less than a millionth of a metre per second). So the scout stops beside it. At 1 km the rock pulls harder than sunlight pushes; at 10 km it does not. This corrects "mass only from a close pass" in the table above.
+- **Too much push is also a mistake.** A second gap lies 470 km further on. With an ordinary loose rock one blow clears the first gap, two blows land in the second, three clear both.
+- **The middle of the light is not the middle of the rock.** Without the scout's map the craft aims at the bright side and 12 % of the push goes into spin.
+- If it goes through a gap the Earth is not hit. The file opens again seven years later, and what was learned stays.
+
+**Chosen, not measured:** three rocks (180 m loose, 170 m hard, 200 m light), their recoil factors (3.6, 1.7, 4.6; DART measured about 3.6), place and width of the gaps, 12 % for the wrong aim, travel times. **Simplified:** the desk has its own calendar, one order moves it on by days; drift is three times push times time; one orbit direction only.
 
 ## Comet lander: what is in the game (mission 3)
 Playable in the editor game (25 December, 07:05): fall, bounce, rest, instruments and sending were run by script. Not yet played by a person.
