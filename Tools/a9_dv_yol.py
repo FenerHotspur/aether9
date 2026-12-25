@@ -64,7 +64,7 @@ duz(56,90,-32,-8,'cakil',.02);duz(66,72,-8,-3.8,'cakil',.018);[bo((x,y,0),(x,y,.
 for i,(x,y,a) in enumerate(((70.6,-13.2,.2),(70.2,-11.8,-.3),(71.2,-25.8,.1),(69.6,-27.2,.5))):  # katlanır sandalyeler
     D=np.array([[math.cos(a),-math.sin(a),0],[math.sin(a),math.cos(a),0],[0,0,1]]);J=lambda p:np.array((x,y,.02))+D@np.array(p);ku(J((0,0,.44)),(.42,.44,.03),'ahsap',D=D);ku(J((-.22,0,.72)),(.03,.44,.24),'ahsap',D=D);[(bo(J((-.2,s*.2,.84)),J((.2,s*.2,0)),.012,'celik',4),bo(J((.18,s*.2,.44)),J((-.22,s*.2,0)),.012,'celik',4)) for s in(-1,1)]
 # --- izleme istasyonu ve trafo yolu, hava alanı yolu, yakıt sahası
-duz(50.5,96,-52,-46.5,'asf',.02);duz(121,127,3.9,55.2,'asf',.02);duz(146,152,-20,-2.6,'asf',.02);duz(136,164,-46,-20,'beton',.03,5.);[ku((x,-33,.12),(.3,26,.24),'beton') for x in(136,164)];ku((150,-46,.12),(28,.3,.24),'beton')
+duz(50.5,96,-52,-46.5,'asf',.02);duz(121,127,3.9,55.2,'asf',.02);duz(127,135.4,24,42,'beton',.022,4.5);duz(146,152,-20,-2.6,'asf',.02);duz(136,164,-46,-20,'beton',.03,5.);[ku((x,-33,.12),(.3,26,.24),'beton') for x in(136,164)];ku((150,-46,.12),(28,.3,.24),'beton')
 # --- yön levhaları, hız sınırı, cadde adı, barikat
 levha('yon',40.6,-5.4,0,2.1,1.5,2.0);levha('hiz',33.,5.7,0,.6,.8,1.9,dirk=1);levha('cadde',43.2,6.0,90,1.2,.36,2.6,True,1)
 for y in(2.9,): ku((137,y,.95),(.06,2.2,.28),'barikat',yz={2:'ahsap',3:'ahsap',4:'ahsap',5:'ahsap'});ku((137,y,.55),(.06,2.2,.2),'barikat',yz={2:'ahsap',3:'ahsap',4:'ahsap',5:'ahsap'});[bo((137+a*.32,y+s*.95,0),(137,y+s*.95,1.1),.028,'ahsap',4) for a in(-1,1) for s in(-1,1)]
