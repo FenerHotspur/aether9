@@ -23,7 +23,7 @@ Shaking, blurred sight and, if the load is too high for too long, a blackout.
 Sound in a room depends on its volume, its surfaces and what they swallow. The formula is more than a hundred years old and carries the name of Wallace Sabine. Each room now gets its echo from it.
 
 ## Measured
-Packaged Demo_v34, Radeon RX 560X, 1920x1080, 30 seconds each, game window not in front, average frames per second: orbit 72.6, descent 56.3, surface 62.7, base 69.6, Mars 73.7, inside the station 86.6.
+Packaged Demo_v34, Radeon RX 560X, 1920x1080, 30 seconds each, game window not in front, average frames per second: orbit 72.6, descent 56.3, surface 62.7, base 69.6, Mars 73.7, inside the ship for Mars 86.6.
 
 ## Known issues
 

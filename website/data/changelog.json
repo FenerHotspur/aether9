@@ -22,11 +22,11 @@
         "Room dust looked like stars in front of the night side of Earth"
       ],
       "performance": [
-        "Radeon RX 560X, 1080p, 30 or 12 seconds each, window without focus: orbit 71.0, descent 54.1, view of the surface 52.8, base 68.9, Mars 67.0, inside the station 81.4 frames per second on average"
+        "Radeon RX 560X, 1080p, 30 or 12 seconds each, window without focus: orbit 71.0, descent 54.1, view of the surface 52.8, base 68.9, Mars 67.0, inside the ship for Mars 81.4 frames per second on average"
       ],
       "known": [
         "The view of the surface was faster in v34 (62.7). Cause not found yet",
-        "Station: 549 MB of graphics memory from outside, 457 MB inside. Limit 450 MB",
+        "Station from outside: 549 MB of graphics memory. Ship for Mars, inside: 457 MB. Limit 450 MB",
         "One of 200 software checks fails in the package and passes in the editor",
         "No person and no real controller has tested this build"
       ]
@@ -54,7 +54,7 @@
         "Crew bodies and cockpit light were missing in two packages"
       ],
       "performance": [
-        "Radeon RX 560X, 1080p, 30 seconds each, window without focus: orbit 72.6, descent 56.3, surface 62.7, base 69.6, Mars 73.7, inside the station 86.6 frames per second on average"
+        "Radeon RX 560X, 1080p, 30 seconds each, window without focus: orbit 72.6, descent 56.3, surface 62.7, base 69.6, Mars 73.7, inside the ship for Mars 86.6 frames per second on average"
       ],
       "known": [
         "The station uses 546 MB of graphics memory, over the limit of 450 MB",

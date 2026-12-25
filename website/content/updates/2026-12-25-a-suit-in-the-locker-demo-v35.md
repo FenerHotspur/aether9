@@ -22,12 +22,14 @@ The crew of the ship to Mars now speaks with four voices, 456 recorded lines eac
 On the sixth launch morning an asteroid of about 35 metres breaks apart high above the sea. First there is only light. The sound needs 99 seconds. The player has that long to find out what the silence means.
 
 ## Measured
-Radeon RX 560X, 1080p, packaged build, window without focus. Average frames per second: menu 60.0, orbit 71.0, descent 54.1, view of the surface 52.8, base 68.9, cruise 70.8, station from outside 79.4, inside 81.4, Mars 67.0, archive 56.8.
+Radeon RX 560X, 1080p, packaged build, window without focus. Average frames per second: menu 60.0, orbit 71.0, descent 54.1, view of the surface 52.8, base 68.9, cruise 70.8, station from outside 79.4, inside the ship for Mars 81.4, Mars 67.0, archive 56.8.
 
 ## Known issues
 
 - The view of the surface gave 62.7 frames per second in v34 and 52.8 now. The cause is not found yet
-- The station uses 549 MB of graphics memory from outside and 457 MB inside. The limit is 450 MB
+- The station uses 549 MB of graphics memory from outside, the inside of the ship for Mars 457 MB. The limit is 450 MB
 - One of 200 software checks fails in the packaged build and passes in the editor. The check itself was too strict at its edge
-- Lowest single moment inside the station: 18.5 frames per second
+- Lowest single moment inside the ship for Mars: 18.5 frames per second
 - No person and no real controller has tested this build
+
+**Correction, 08:25:** the values first listed as "inside the station" were measured inside the ship for Mars. The numbers are the same, the name of the place was wrong.
