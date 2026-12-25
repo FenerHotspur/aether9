@@ -1094,6 +1094,69 @@ Air for the way back only. Climb now	Kun luft til tilbagevejen. Klatr op nu
 Battery # of # Wh	Batteri # af # Wh
 Charging # W	Lader # W
 #. It is always # here	#. Der er altid # her
+Orders received. It will do what you wrote, and nothing else. We will hear from it in forty hours.	Ordrer modtaget. Den gør, hvad du har skrevet, og intet andet. Vi hører fra den om fyrre timer.
+E: Solar probe HELIOS-9      Q: Leave the ship	E: Solsonden HELIOS-9      Q: Forlad skibet
+SOLAR PROBE      PASS #      # GIGABITS HOME	SOLSONDE      PASSAGE #      # GIGABIT HJEMME
+BEHIND THE SUN      NO SIGNAL	BAG SOLEN      INTET SIGNAL
+IT CAME OUT	DEN KOM UD
+NO SIGNAL SINCE THE PASS	INTET SIGNAL SIDEN PASSAGEN
+IT IS ALONE NOW	DEN ER ALENE NU
+We hear from it again in	Vi hører fra den igen om
+# hours	# timer
+Silence	Stilhed
+Nobody can reach it. It has only the orders you wrote.	Ingen kan nå den. Den har kun de ordrer, du skrev.
+Work, or sleep. It will call when it comes out.	Arbejd, eller sov. Den kalder, når den kommer ud.
+WHAT IT DID, HOUR BY HOUR	HVAD DEN GJORDE, TIME FOR TIME
+Write new orders	Skriv nye ordrer
+The sister probe arrives in	Søstersonden ankommer om
+What we learned	Hvad vi lærte
+The field flips back on itself for minutes at a time, like a bent stream.	Feltet slår tilbage på sig selv i minutter ad gangen, som en bøjet strøm.
+The wind from the Sun gets its last push here, not at the surface.	Vinden fra Solen får sit sidste skub her, ikke ved overfladen.
+Streamers pass on both sides of the probe. It is flying through them.	Strålestrømme passerer på begge sider af sonden. Den flyver igennem dem.
+ORDERS FOR THE TIME WE CANNOT HEAR IT	ORDRER TIL TIDEN, HVOR VI IKKE KAN HØRE DEN
+How near	Hvor tæt på
+# Sun radii	# solradier
+Empty the wheels	Tøm hjulene
+Before the silence only	Kun før stilheden
+Whenever they are nearly full	Når de er næsten fulde
+Wait for our word	Vent på vores ord
+One sensor sees light	Én sensor ser lys
+Two sensors see light	To sensorer ser lys
+Note it, carry on	Notér det, fortsæt
+Turn away from the light	Drej væk fra lyset
+Stop everything, only survive	Stop alt, overlev kun
+Solar panels	Solpaneler
+Pulled in	Trukket ind
+Halfway	Halvvejs
+Fully out	Helt ude
+Memory is kept for	Hukommelsen bruges til
+Magnetic field	Magnetfelt
+Particles	Partikler
+Pictures	Billeder
+SEND	SEND
+Send the orders and let it go	Send ordrerne, og lad den flyve
+# hours of silence	# timers stilhed
+The place	Stedet
+Sunlight # times ours. Shield # C.	Sollys # gange vores. Skjold # C.
+The shade forgives # degrees.	Skyggen tilgiver # grader.
+The wheels	Hjulene
+Sunlight pushes on the shield. Spinning wheels hold it straight, and fill up in about four hours close in. Full wheels cannot hold anything.	Sollyset skubber på skjoldet. Roterende hjul holder det lige og fyldes på omkring fire timer tæt på. Fulde hjul kan ikke holde noget.
+Sensors	Sensorer
+Seven, just inside the shade. Dust is fast there.	Syv, lige inden for skyggen. Støv er hurtigt dér.
+# h   Wheels are full	# t   Hjulene er fulde
+# h   Sensor # sees light. The other six see nothing	# t   Sensor # ser lys. De andre seks ser intet
+# h   By your order it turned away. There was no light. Now there is	# t   På din ordre drejede den væk. Der var intet lys. Nu er der
+# h   By your order everything stopped, for one grain of dust	# t   På din ordre stoppede alt, for ét støvkorn
+# h   First true light. It stopped everything and straightened up	# t   Første rigtige lys. Den stoppede alt og rettede sig op
+# h   First true light. It turned back into the shade	# t   Første rigtige lys. Den drejede tilbage i skyggen
+# h   Two sensors see light. The shade has slipped	# t   To sensorer ser lys. Skyggen er gledet
+# h   By your order it turned back into the shade	# t   På din ordre drejede den tilbage i skyggen
+# h   It turned back and switched the instruments off	# t   Den drejede tilbage og slukkede instrumenterne
+# h   Last words: the box behind the shield is at # C	# t   Sidste ord: kassen bag skjoldet er på # C
+# h   The panels are too hot. Half the cells are gone	# t   Panelerne er for varme. Halvdelen af cellerne er væk
+The shade slipped # times. Each time cost two hours	Skyggen gled # gange. Hver gang kostede to timer
+Wheels emptied # times, # min without measuring	Hjul tømt # gange, # min uden måling
+# gigabits, # hours to send home	# gigabit, # timer at sende hjem
 CLIMB TO MERIDIAN STATION	STIG TIL MERIDIAN-STATIONEN
 SHIP ENGINE USED # KG   TANK #%	SKIBETS MOTOR BRUGTE # KG   TANK #%
 # KM TO # KM	# KM TIL # KM
@@ -4866,7 +4929,6 @@ REQUIREMENTS	Krav
 EQUIPMENT TESTS	Prøver af udstyr
 Test the relay satellite	Prøv relæsatellitten
 Test the science set	Prøv måleudstyret
-# hours	# timer
 A crewed landing on the far side of the Moon, out of sight of Earth.	En bemandet landing på Månens bagside, uden for Jordens syn.
 Locked until all ten requirements are ready.	Låst, til alle ti krav er klar.
 Done	Klaret

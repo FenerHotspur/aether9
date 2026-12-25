@@ -201,6 +201,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> MoonMID;
 	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> Params;
 	UPROPERTY(Transient) TObjectPtr<ACameraActor> Eye;
+	/** Gözlem odasındaki sonda masası. */
+	UPROPERTY() TObjectPtr<class UA9HeliosDesk> Helios;
 	UPROPERTY(Transient) TObjectPtr<UA9BaseBoardWidget> Note;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Rooms;
 	/** Hava kilidi kapısının çarkı; gemiye girince bir süre döner. */

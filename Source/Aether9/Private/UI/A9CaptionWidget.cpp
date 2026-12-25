@@ -71,6 +71,7 @@ namespace
 		{ TEXT("CS_Hit"), TEXT("You are losing propellant. Close the tank valves at the panel. Go."), false },
 		{ TEXT("CS_Wrong"), TEXT("Meridian, your orbit moved the wrong way. Look at the horizon and try again."), false },
 		{ TEXT("CS_Back"), TEXT("Second pass is behind you. Get some sleep, Meridian."), false },
+		{ TEXT("HE_Sent"), TEXT("Orders received. It will do what you wrote, and nothing else. We will hear from it in forty hours."), false },
 		{ TEXT("SL_Start"), TEXT("The probe slid down that slope and went silent. The Sun has never reached the place it lies in. We can hear you only while you can see a mast that sees us. Go carefully."), false },
 		{ TEXT("SL_Link"), TEXT("Good, there you are. Faint, but clear."), false },
 		{ TEXT("SL_Key"), TEXT("The key is on its way. The clamps should open now."), false },

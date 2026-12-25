@@ -11,6 +11,7 @@
 #include "Components/DirectionalLightComponent.h"
 #include "Crew/A9CrewBody.h"
 #include "Crew/A9CrewGrowth.h"
+#include "Defense/A9HeliosDesk.h"
 #include "Operations/A9Calendar.h"
 #include "Operations/A9Operations.h"
 #include "Sound/SoundWave.h"
@@ -59,6 +60,7 @@ AA9ItvOrbit::AA9ItvOrbit()
 	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	SetRootComponent(Root);
 	Root->SetMobility(EComponentMobility::Movable);
+	Helios = CreateDefaultSubobject<UA9HeliosDesk>(TEXT("Helios"));
 }
 
 UStaticMeshComponent* AA9ItvOrbit::Put(const TCHAR* Name, USceneComponent* To, const FTransform& T)
@@ -248,6 +250,7 @@ bool AA9ItvOrbit::Begin(AA9BaseSite* InSite, bool bJoin)
 void AA9ItvOrbit::Leave()
 {
 	if (!bOpen) { return; }
+	Helios->Close();
 	bOpen = false;
 	for (const TWeakObjectPtr<AActor>& W : Hidden) { if (AActor* A = W.Get()) { A->SetActorHiddenInGame(false); } }
 	Hidden.Reset();
@@ -297,6 +300,7 @@ void AA9ItvOrbit::Keys(float Dt)
 	auto Hit = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
 	auto Held = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->IsInputKeyDown(K)) { return 1.0; } } return 0.0; };
 	auto Axis = [PC](const FKey& K) { const double V = PC->GetInputAnalogKeyState(K); return FMath::Abs(V) > 0.02 ? V : 0.0; };
+	if (Helios->IsOpen()) { Helios->Work(); return; }
 	if (bInside) { Cabin(Dt); return; }
 	if (!bJoining && CanBoard() && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Bottom })) { Board(true); return; }
 	if (Clock > 0.4f && Hit({ EKeys::Q, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { Leave(); return; }
@@ -556,7 +560,7 @@ void AA9ItvOrbit::Cabin(float Dt)
 		if (FMath::Abs(HeadP.Y) < SideY - 150.0) { Through(FVector(HubX, W == 3 ? -85.0 : 85.0, 10), W == 3 ? 90.f : -90.f); }
 		else if (W == 4) { Say(TEXT("Fresh food, and a little oxygen"), TEXT("The machines still make most of the air"), 7.f); }
 		else if (AtBay()) { FloatDrop(); }
-		else if (AtDesk()) { ShipStatus(); }
+		else if (AtDesk()) { Helios->Open(); }
 	}
 	else if (HeadP.X > 230.0) { ShipStatus(); }
 	else if (HeadP.X < GymDoor && HeadP.X > QuartersX + 230.0) { Through(FVector(QuartersX + 170.0, 0, 10), 180.f); }
@@ -761,6 +765,7 @@ FString AA9ItvOrbit::Debug(const TArray<FString>& Args)
 {
 	const FString A = Args.Num() ? Args[0] : TEXT("durum");
 	auto F = [&Args](int32 i) { return Args.IsValidIndex(i) ? FCString::Atod(*Args[i]) : 0.0; };
+	if (A == TEXT("helios")) { TArray<FString> Rest = Args; Rest.RemoveAt(0); return Helios->Debug(Rest); }
 	if (A == TEXT("bak") && Args.Num() > 6)
 	{
 		const FVector P(F(1), F(2), F(3));

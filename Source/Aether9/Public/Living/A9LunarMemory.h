@@ -4,6 +4,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Defense/A9HeliosDesk.h"
 #include "Health/A9Health.h"
 #include "GameFramework/SaveGame.h"
 #include "Horizon/A9HorizonSim.h"
@@ -101,6 +102,7 @@ struct AETHER9_API FA9LunarMemoryRecord
 	UPROPERTY() FA9BaseRecord Base;
 	/** Meridian yörünge istasyonu. */
 	UPROPERTY() FA9StationRecord Station;
+	UPROPERTY() FA9HeliosRecord Helios;
 	/** Dark Horizon ve Ares Gate programları. */
 	UPROPERTY() FA9HorizonRecord Horizon;
 	/** Houston'ın aklında kalan olaylar: dilden bağımsız, en çok 24. */

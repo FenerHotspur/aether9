@@ -103,6 +103,7 @@ L = {
  'CS_Hit': "You are losing propellant. Close the tank valves at the panel. Go.",
  'CS_Wrong': "Meridian, your orbit moved the wrong way. Look at the horizon and try again.",
  'CS_Back': "Second pass is behind you. Get some sleep, Meridian.",
+ 'HE_Sent': "Orders received. It will do what you wrote, and nothing else. We will hear from it in forty hours.",
  'SL_Start': "The probe slid down that slope and went silent. The Sun has never reached the place it lies in. We can hear you only while you can see a mast that sees us. Go carefully.",
  'SL_Link': "Good, there you are. Faint, but clear.",
  'SL_Key': "The key is on its way. The clamps should open now.",

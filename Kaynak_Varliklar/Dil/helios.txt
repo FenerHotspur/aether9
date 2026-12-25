@@ -1,0 +1,64 @@
+; HELIOS-9 (25.12.2026)
+Orders received. It will do what you wrote, and nothing else. We will hear from it in forty hours.|Ordrer modtaget. Den gør, hvad du har skrevet, og intet andet. Vi hører fra den om fyrre timer.|Emirler alındı. Yazdığını yapacak, başka hiçbir şey yapmayacak. Kırk saat sonra ondan haber alacağız.
+E: Solar probe HELIOS-9      Q: Leave the ship|E: Solsonden HELIOS-9      Q: Forlad skibet|E: Güneş sondası HELIOS-9      Q: Gemiden çık
+SOLAR PROBE      PASS #      # GIGABITS HOME|SOLSONDE      PASSAGE #      # GIGABIT HJEMME|GÜNEŞ SONDASI      GEÇİŞ #      EVE ULAŞAN # GİGABİT
+BEHIND THE SUN      NO SIGNAL|BAG SOLEN      INTET SIGNAL|GÜNEŞ'İN ARKASINDA      SİNYAL YOK
+IT CAME OUT|DEN KOM UD|ÇIKTI
+NO SIGNAL SINCE THE PASS|INTET SIGNAL SIDEN PASSAGEN|GEÇİŞTEN BERİ SİNYAL YOK
+IT IS ALONE NOW|DEN ER ALENE NU|ŞİMDİ YALNIZ
+We hear from it again in|Vi hører fra den igen om|Yeniden haber alacağımız süre
+# hours|# timer|# saat
+Silence|Stilhed|Sessizlik
+Nobody can reach it. It has only the orders you wrote.|Ingen kan nå den. Den har kun de ordrer, du skrev.|Ona kimse ulaşamaz. Elinde yalnız senin yazdığın emirler var.
+Work, or sleep. It will call when it comes out.|Arbejd, eller sov. Den kalder, når den kommer ud.|Çalış ya da uyu. Çıkınca kendisi arayacak.
+WHAT IT DID, HOUR BY HOUR|HVAD DEN GJORDE, TIME FOR TIME|SAAT SAAT NE YAPTI
+Write new orders|Skriv nye ordrer|Yeni emir yaz
+The sister probe arrives in|Søstersonden ankommer om|Kardeş sondanın varışı
+What we learned|Hvad vi lærte|Ne öğrendik
+The field flips back on itself for minutes at a time, like a bent stream.|Feltet slår tilbage på sig selv i minutter ad gangen, som en bøjet strøm.|Alan dakikalarca kendi üstüne geri kıvrılıyor, bükülmüş bir dere gibi.
+The wind from the Sun gets its last push here, not at the surface.|Vinden fra Solen får sit sidste skub her, ikke ved overfladen.|Güneş'ten gelen rüzgâr son itişini yüzeyde değil, burada alıyor.
+Streamers pass on both sides of the probe. It is flying through them.|Strålestrømme passerer på begge sider af sonden. Den flyver igennem dem.|Işıklı akıntılar sondanın iki yanından geçiyor. İçlerinden uçuyor.
+ORDERS FOR THE TIME WE CANNOT HEAR IT|ORDRER TIL TIDEN, HVOR VI IKKE KAN HØRE DEN|ONU DUYAMAYACAĞIMIZ SÜRE İÇİN EMİRLER
+How near|Hvor tæt på|Ne kadar yakın
+# Sun radii|# solradier|# Güneş yarıçapı
+Empty the wheels|Tøm hjulene|Tekerlekleri boşalt
+Before the silence only|Kun før stilheden|Yalnız sessizlikten önce
+Whenever they are nearly full|Når de er næsten fulde|Dolmaya yaklaştıkça
+Wait for our word|Vent på vores ord|Bizden haber bekle
+One sensor sees light|Én sensor ser lys|Bir algılayıcı ışık görürse
+Two sensors see light|To sensorer ser lys|İki algılayıcı ışık görürse
+Note it, carry on|Notér det, fortsæt|Not al, sürdür
+Turn away from the light|Drej væk fra lyset|Işıktan uzağa dön
+Stop everything, only survive|Stop alt, overlev kun|Her şeyi durdur, yalnız hayatta kal
+Solar panels|Solpaneler|Güneş panelleri
+Pulled in|Trukket ind|İçeride
+Halfway|Halvvejs|Yarı yolda
+Fully out|Helt ude|Tam açık
+Memory is kept for|Hukommelsen bruges til|Bellek neye ayrılsın
+Magnetic field|Magnetfelt|Manyetik alan
+Particles|Partikler|Parçacıklar
+Pictures|Billeder|Resimler
+SEND|SEND|GÖNDER
+Send the orders and let it go|Send ordrerne, og lad den flyve|Emirleri gönder ve bırak gitsin
+# hours of silence|# timers stilhed|# saat sessizlik
+The place|Stedet|Yer
+Sunlight # times ours. Shield # C.|Sollys # gange vores. Skjold # C.|Güneş ışığı bizdekinin # katı. Kalkan # C.
+The shade forgives # degrees.|Skyggen tilgiver # grader.|Gölge # dereceyi bağışlar.
+The wheels|Hjulene|Tekerlekler
+Sunlight pushes on the shield. Spinning wheels hold it straight, and fill up in about four hours close in. Full wheels cannot hold anything.|Sollyset skubber på skjoldet. Roterende hjul holder det lige og fyldes på omkring fire timer tæt på. Fulde hjul kan ikke holde noget.|Güneş ışığı kalkanı iter. Dönen tekerlekler onu düz tutar ve yakında yaklaşık dört saatte dolar. Dolu tekerlek hiçbir şeyi tutamaz.
+Sensors|Sensorer|Algılayıcılar
+Seven, just inside the shade. Dust is fast there.|Syv, lige inden for skyggen. Støv er hurtigt dér.|Yedi tane, gölgenin hemen içinde. Orada toz hızlıdır.
+# h   Wheels are full|# t   Hjulene er fulde|# sa   Tekerlekler doldu
+# h   Sensor # sees light. The other six see nothing|# t   Sensor # ser lys. De andre seks ser intet|# sa   # numaralı algılayıcı ışık görüyor. Öbür altısı görmüyor
+# h   By your order it turned away. There was no light. Now there is|# t   På din ordre drejede den væk. Der var intet lys. Nu er der|# sa   Emrinle döndü. Işık yoktu. Şimdi var
+# h   By your order everything stopped, for one grain of dust|# t   På din ordre stoppede alt, for ét støvkorn|# sa   Emrinle her şey durdu, bir toz tanesi için
+# h   First true light. It stopped everything and straightened up|# t   Første rigtige lys. Den stoppede alt og rettede sig op|# sa   İlk gerçek ışık. Her şeyi durdurdu ve doğruldu
+# h   First true light. It turned back into the shade|# t   Første rigtige lys. Den drejede tilbage i skyggen|# sa   İlk gerçek ışık. Gölgeye geri döndü
+# h   Two sensors see light. The shade has slipped|# t   To sensorer ser lys. Skyggen er gledet|# sa   İki algılayıcı ışık görüyor. Gölge kaydı
+# h   By your order it turned back into the shade|# t   På din ordre drejede den tilbage i skyggen|# sa   Emrinle gölgeye geri döndü
+# h   It turned back and switched the instruments off|# t   Den drejede tilbage og slukkede instrumenterne|# sa   Geri döndü ve aletleri kapattı
+# h   Last words: the box behind the shield is at # C|# t   Sidste ord: kassen bag skjoldet er på # C|# sa   Son sözleri: kalkanın arkasındaki kutu # C
+# h   The panels are too hot. Half the cells are gone|# t   Panelerne er for varme. Halvdelen af cellerne er væk|# sa   Paneller çok sıcak. Hücrelerin yarısı gitti
+The shade slipped # times. Each time cost two hours|Skyggen gled # gange. Hver gang kostede to timer|Gölge # kez kaydı. Her biri iki saate mal oldu
+Wheels emptied # times, # min without measuring|Hjul tømt # gange, # min uden måling|Tekerlekler # kez boşaltıldı, # dk ölçüm yok
+# gigabits, # hours to send home|# gigabit, # timer at sende hjem|# gigabit, eve göndermesi # saat

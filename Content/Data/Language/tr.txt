@@ -1094,6 +1094,69 @@ Air for the way back only. Climb now	Havan ancak dönüşe yeter. Şimdi tırman
 Battery # of # Wh	Akü # / # Wh
 Charging # W	Doluyor # W
 #. It is always # here	#. Burada hep # olur
+Orders received. It will do what you wrote, and nothing else. We will hear from it in forty hours.	Emirler alındı. Yazdığını yapacak, başka hiçbir şey yapmayacak. Kırk saat sonra ondan haber alacağız.
+E: Solar probe HELIOS-9      Q: Leave the ship	E: Güneş sondası HELIOS-9      Q: Gemiden çık
+SOLAR PROBE      PASS #      # GIGABITS HOME	GÜNEŞ SONDASI      GEÇİŞ #      EVE ULAŞAN # GİGABİT
+BEHIND THE SUN      NO SIGNAL	GÜNEŞ'İN ARKASINDA      SİNYAL YOK
+IT CAME OUT	ÇIKTI
+NO SIGNAL SINCE THE PASS	GEÇİŞTEN BERİ SİNYAL YOK
+IT IS ALONE NOW	ŞİMDİ YALNIZ
+We hear from it again in	Yeniden haber alacağımız süre
+# hours	# saat
+Silence	Sessizlik
+Nobody can reach it. It has only the orders you wrote.	Ona kimse ulaşamaz. Elinde yalnız senin yazdığın emirler var.
+Work, or sleep. It will call when it comes out.	Çalış ya da uyu. Çıkınca kendisi arayacak.
+WHAT IT DID, HOUR BY HOUR	SAAT SAAT NE YAPTI
+Write new orders	Yeni emir yaz
+The sister probe arrives in	Kardeş sondanın varışı
+What we learned	Ne öğrendik
+The field flips back on itself for minutes at a time, like a bent stream.	Alan dakikalarca kendi üstüne geri kıvrılıyor, bükülmüş bir dere gibi.
+The wind from the Sun gets its last push here, not at the surface.	Güneş'ten gelen rüzgâr son itişini yüzeyde değil, burada alıyor.
+Streamers pass on both sides of the probe. It is flying through them.	Işıklı akıntılar sondanın iki yanından geçiyor. İçlerinden uçuyor.
+ORDERS FOR THE TIME WE CANNOT HEAR IT	ONU DUYAMAYACAĞIMIZ SÜRE İÇİN EMİRLER
+How near	Ne kadar yakın
+# Sun radii	# Güneş yarıçapı
+Empty the wheels	Tekerlekleri boşalt
+Before the silence only	Yalnız sessizlikten önce
+Whenever they are nearly full	Dolmaya yaklaştıkça
+Wait for our word	Bizden haber bekle
+One sensor sees light	Bir algılayıcı ışık görürse
+Two sensors see light	İki algılayıcı ışık görürse
+Note it, carry on	Not al, sürdür
+Turn away from the light	Işıktan uzağa dön
+Stop everything, only survive	Her şeyi durdur, yalnız hayatta kal
+Solar panels	Güneş panelleri
+Pulled in	İçeride
+Halfway	Yarı yolda
+Fully out	Tam açık
+Memory is kept for	Bellek neye ayrılsın
+Magnetic field	Manyetik alan
+Particles	Parçacıklar
+Pictures	Resimler
+SEND	GÖNDER
+Send the orders and let it go	Emirleri gönder ve bırak gitsin
+# hours of silence	# saat sessizlik
+The place	Yer
+Sunlight # times ours. Shield # C.	Güneş ışığı bizdekinin # katı. Kalkan # C.
+The shade forgives # degrees.	Gölge # dereceyi bağışlar.
+The wheels	Tekerlekler
+Sunlight pushes on the shield. Spinning wheels hold it straight, and fill up in about four hours close in. Full wheels cannot hold anything.	Güneş ışığı kalkanı iter. Dönen tekerlekler onu düz tutar ve yakında yaklaşık dört saatte dolar. Dolu tekerlek hiçbir şeyi tutamaz.
+Sensors	Algılayıcılar
+Seven, just inside the shade. Dust is fast there.	Yedi tane, gölgenin hemen içinde. Orada toz hızlıdır.
+# h   Wheels are full	# sa   Tekerlekler doldu
+# h   Sensor # sees light. The other six see nothing	# sa   # numaralı algılayıcı ışık görüyor. Öbür altısı görmüyor
+# h   By your order it turned away. There was no light. Now there is	# sa   Emrinle döndü. Işık yoktu. Şimdi var
+# h   By your order everything stopped, for one grain of dust	# sa   Emrinle her şey durdu, bir toz tanesi için
+# h   First true light. It stopped everything and straightened up	# sa   İlk gerçek ışık. Her şeyi durdurdu ve doğruldu
+# h   First true light. It turned back into the shade	# sa   İlk gerçek ışık. Gölgeye geri döndü
+# h   Two sensors see light. The shade has slipped	# sa   İki algılayıcı ışık görüyor. Gölge kaydı
+# h   By your order it turned back into the shade	# sa   Emrinle gölgeye geri döndü
+# h   It turned back and switched the instruments off	# sa   Geri döndü ve aletleri kapattı
+# h   Last words: the box behind the shield is at # C	# sa   Son sözleri: kalkanın arkasındaki kutu # C
+# h   The panels are too hot. Half the cells are gone	# sa   Paneller çok sıcak. Hücrelerin yarısı gitti
+The shade slipped # times. Each time cost two hours	Gölge # kez kaydı. Her biri iki saate mal oldu
+Wheels emptied # times, # min without measuring	Tekerlekler # kez boşaltıldı, # dk ölçüm yok
+# gigabits, # hours to send home	# gigabit, eve göndermesi # saat
 CLIMB TO MERIDIAN STATION	MERIDIAN İSTASYONUNA TIRMANIŞ
 SHIP ENGINE USED # KG   TANK #%	GEMİ MOTORU # KG HARCADI   DEPO %#
 # KM TO # KM	# KM'DEN # KM'YE
@@ -4866,7 +4929,6 @@ REQUIREMENTS	Gerekenler
 EQUIPMENT TESTS	Donanım denemeleri
 Test the relay satellite	Aktarma uydusunu dene
 Test the science set	Bilim setini dene
-# hours	# saat
 A crewed landing on the far side of the Moon, out of sight of Earth.	Ay'ın arka yüzüne, Dünya'nın göremediği yere insanlı iniş.
 Locked until all ten requirements are ready.	On şartın hepsi hazır olana kadar kilitli.
 Done	Tamam
