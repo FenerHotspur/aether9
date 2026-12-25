@@ -56,9 +56,9 @@ def rakam():
     for i,x0 in enumerate(KS):
         g=lambda a,y:(x0+(260-y)/193*15+a,y);w=96.;y0,y1,y2=67.,163.,260.;t=uz;o=2.5
         S=[[g(o,y0),g(w-o,y0),g(w-t-o,y0+t),g(t+o,y0+t)],[g(w,y0+o),g(w,y1-o),g(w-t,y1-t/2-o),g(w-t,y0+t+o)],[g(w,y1+o),g(w,y2-o),g(w-t,y2-t-o),g(w-t,y1+t/2+o)],[g(t+o,y2-t),g(w-t-o,y2-t),g(w-o,y2),g(o,y2)],[g(0,y1+o),g(t,y1+t/2+o),g(t,y2-t-o),g(0,y2-o)],[g(0,y0+o),g(t,y0+t+o),g(t,y1-t/2-o),g(0,y1-o)],[g(o+3,y1),g(t,y1-t/2),g(w-t,y1-t/2),g(w-o-3,y1),g(w-t,y1+t/2),g(t,y1+t/2)]]
-        [b_(((i+.5)/16,1-(j+.5)/8),p) for j,p in enumerate(S)]
+        [b_(((i+.5)/16,(j+.5)/8),p) for j,p in enumerate(S)]
     kare=lambda x0,y0,x1,y1:[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
-    b_((6.5/16,1-.5/8),kare(56,153,126,171));[b_((7.5/16,1-.5/8),kare(x,y,x+17,y+19)) for x,y in((469,108),(467,199),(811,109),(810,198))]
+    b_((6.5/16,.5/8),kare(56,153,126,171));[b_((7.5/16,.5/8),kare(x,y,x+17,y+19)) for x,y in((469,108),(467,199),(811,109),(810,198))]
 saat();yer(0,*SAAT);n0=len(V)
 # --- tribün: basın roketi (+x) seyreder, saat karşılarındadır
 b=len(V);L_=4.0
@@ -97,5 +97,5 @@ for x,y,yw in((30.5,11.2,90),(33.2,11.2,90),(35.9,11.2,90)):
     golge(.5,2.1);yer(b,x,y,yw)
 def levha(ad,x,y,yw):
     b=len(V);ku((0,0,.62),(.05,.05,1.30),'dirg');ku((0,0,.012),(.18,.18,.02),'pas');w,h,c=.38,.255,.045;p=[(-w+c,-h),(w-c,-h),(w,-h+c),(w,h-c),(w-c,h),(-w+c,h),(-w,h-c),(-w,-h+c)];q([(-.032,-a,1.42+z) for a,z in p][::1],[bol(ad,(a/w+1)/2,(1-z/h)/2) for a,z in p]);q([(-.029,-a,1.42+z) for a,z in p][::-1],[bol('sac',(a/w+1)/2,(1-z/h)/2) for a,z in p]);bo((0,0,1.27),(0,0,1.71),.024,'dirg',4);yer(b,x,y,yw)
-levha('baret',25.4,-5.3,8);levha('lox',26.2,5.5,-12);fbx('SM_DV_Basin')
+levha('baret',24.2,-3.4,8);levha('lox',27.6,5.6,-14);fbx('SM_DV_Basin')
 V.clear();F.clear();U.clear();M.clear();rakam();yer(0,*SAAT);fbx('SM_DV_Saat')
