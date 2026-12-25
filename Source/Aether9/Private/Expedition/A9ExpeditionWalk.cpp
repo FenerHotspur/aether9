@@ -83,8 +83,11 @@ void AA9ExpeditionController::EnterTunnel()
 		// Rampaya götüren minibüs ağzın önünde bekler: ona varınca ekran kararır, güvertede açılır.
 		Yard = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Saha"), Tunnel);   // Kapı 3 kulübesi, tel örgü, projektör kulesi, oksijen küresi
 		Street = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Sokak"), Tunnel);  // kaldırım, telefon kulübesi, bank, varil, sandık, lambalar
+		Press = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Basin"), Tunnel);   // geri sayım saati, tribün, film kameraları, içecek otomatı, bisiklet parkı
+		CountClock = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Saat"), Tunnel, FTransform::Identity, false);
+		CountShown = MAX_int32;
 		Motes = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Toz"), Tunnel, FTransform::Identity, false);
-		Bike = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Bisiklet"), Tunnel, FTransform(FRotator(0.0, 0.0, -7.0), Out(FVector(20.7, 5.92, 0.17)) * 100.0), false);   // nöbetçi kulübesine yaslı
+		Bike = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Bisiklet"), Tunnel, FTransform(FRotator(0.0, 90.0, 0.0), Out(FVector(16.42, 8.25, 0.0)) * 100.0), false);   // bisiklet parkında
 		Van = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Van"), Tunnel, FTransform(FRotator(0.0, -VanYaw, 0.0), Out(VanAt) * 100.0));
 		Grass = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Cim"), Tunnel, FTransform::Identity, false);
 		// Yangın dolabı: sağ duvarda, E ile açılıp kapanır.
@@ -121,6 +124,8 @@ void AA9ExpeditionController::LeaveTunnel()
 	if (BirdLoop) { BirdLoop->Stop(); BirdLoop->DestroyComponent(); BirdLoop = nullptr; }
 	if (Yard) { Yard->DestroyComponent(); Yard = nullptr; }
 	if (Street) { Street->DestroyComponent(); Street = nullptr; }
+	if (Press) { Press->DestroyComponent(); Press = nullptr; }
+	if (CountClock) { CountClock->DestroyComponent(); CountClock = nullptr; }
 	if (Motes) { Motes->DestroyComponent(); Motes = nullptr; }
 	if (Bike) { Bike->DestroyComponent(); Bike = nullptr; }
 	if (Van) { Van->DestroyComponent(); Van = nullptr; }

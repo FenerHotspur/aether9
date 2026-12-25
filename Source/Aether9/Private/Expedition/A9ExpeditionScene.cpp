@@ -431,8 +431,8 @@ void AA9ExpeditionController::BuildSite()
 	// Tünel ağzının çevresinde elle dikilenler (tünel ekseni, metre): x çıkış yönü, y sol.
 	struct FSpot { const TCHAR* Name; double X, Y; float Size; };
 	static const FSpot Spots[] = {
-		{ TEXT("Palm1"), 27.5, 14.5, 0.95f }, { TEXT("Palm2"), 31.0, 18.5, 1.0f }, { TEXT("Palm3"), 22.0, 13.5, 0.9f }, { TEXT("Cam2"), 47.0, -31.0, 1.0f }, { TEXT("Cam1"), 56.0, -38.0, 1.0f }, { TEXT("Cam4"), 29.5, -14.0, 1.0f }, { TEXT("Palm4"), 8.0, -8.5, 0.9f },
-		{ TEXT("Cicek2"), 8.2, 5.6, 0.9f }, { TEXT("Cicek1"), 11.6, 7.0, 0.9f }, { TEXT("Cicek2"), 9.6, -6.6, 0.8f }, { TEXT("Cicek1"), 24.0, -7.4, 1.0f }, { TEXT("Cicek1"), 14.0, 8.4, 1.0f }, { TEXT("Cali1"), 26.5, 13.0, 1.0f }, { TEXT("Cali3"), 28.5, -10.5, 1.0f }, { TEXT("Cali2"), 4.2, 9.2, 0.9f }, { TEXT("Cali4"), 31.0, -17.0, 1.0f }, { TEXT("Cali5"), 15.5, 11.6, 0.9f }, { TEXT("Cali2"), 17.0, -8.6, 0.9f }, { TEXT("Cali4"), 35.0, 14.0, 1.0f }, { TEXT("Ot1"), 12.4, 5.9, 0.9f }, { TEXT("Ot2"), 18.0, -7.0, 0.9f }, { TEXT("Ot2"), 6.6, 6.0, 0.9f }, { TEXT("Ot1"), 28.0, 5.6, 1.0f }, { TEXT("Ot2"), 30.0, -5.8, 1.0f },
+		{ TEXT("Palm1"), 27.5, 14.5, 0.95f }, { TEXT("Palm2"), 31.0, 18.5, 1.0f }, { TEXT("Palm3"), 22.0, 13.5, 0.9f }, { TEXT("Cam2"), 47.0, -31.0, 1.0f }, { TEXT("Cam1"), 56.0, -38.0, 1.0f }, { TEXT("Cam4"), 29.0, -18.5, 1.0f }, { TEXT("Palm4"), 8.0, -8.5, 0.9f },
+		{ TEXT("Cicek2"), 8.2, 5.6, 0.9f }, { TEXT("Cicek1"), 11.6, 7.0, 0.9f }, { TEXT("Cicek2"), 9.6, -6.6, 0.8f }, { TEXT("Cicek1"), 24.0, -7.4, 1.0f }, { TEXT("Cicek1"), 13.6, 9.4, 1.0f }, { TEXT("Cali1"), 26.5, 13.0, 1.0f }, { TEXT("Cali3"), 27.6, -13.0, 1.0f }, { TEXT("Cali2"), 4.2, 9.2, 0.9f }, { TEXT("Cali4"), 31.0, -17.0, 1.0f }, { TEXT("Cali5"), 15.5, 11.6, 0.9f }, { TEXT("Cali2"), 17.0, -8.6, 0.9f }, { TEXT("Cali4"), 38.5, 14.0, 1.0f }, { TEXT("Ot1"), 12.4, 5.9, 0.9f }, { TEXT("Ot2"), 18.0, -7.0, 0.9f }, { TEXT("Ot2"), 6.6, 6.0, 0.9f }, { TEXT("Ot1"), 28.0, 5.6, 1.0f }, { TEXT("Ot2"), 30.0, -5.8, 1.0f },
 		{ TEXT("Sabal1"), 10.5, 9.5, 0.9f }, { TEXT("Sabal2"), 6.5, 7.6, 0.9f }, { TEXT("Sabal3"), 13.5, -7.2, 1.0f }, { TEXT("Sabal2"), 23.6, -9.0, 1.0f }, { TEXT("Sabal1"), 27.0, 10.8, 1.0f }, { TEXT("Yulaf1"), 5.0, -6.4, 0.9f }, { TEXT("Yulaf2"), 17.5, -6.0, 0.9f }, { TEXT("Yulaf1"), 23.8, 5.9, 0.8f }, { TEXT("Yulaf3"), 11.0, -5.4, 0.9f }, { TEXT("Yulaf3"), 9.0, 6.2, 0.9f }, { TEXT("Yulaf4"), 20.5, -5.2, 1.0f }, { TEXT("Yulaf4"), 7.0, -5.0, 1.0f }, { TEXT("Yulaf2"), 26.8, -6.6, 1.0f } };
 	const FVector2D MouthAt(57.0, 325.0);
 	{
@@ -1178,9 +1178,28 @@ namespace
 	TAutoConsoleVariable<float> CVarDawn(TEXT("a9.Safak"), -1.f, TEXT("Kalkış sabahı: -1 kendiliğinden, 0 gündüz, 1 güneş doğmadan önce."));
 }
 
+double AA9ExpeditionController::CountdownClock() const
+{
+	if (Phase == EA9ExPhase::Ascent) { return Sim.Time; }
+	if (Phase == EA9ExPhase::Countdown) { return PhaseTime - 20.0; }
+	return bWalk ? WalkTime - (LiftSide < -1 ? 10800.0 : 9300.0) : -20.0;
+}
+
 void AA9ExpeditionController::TickGrounds(float Dt)
 {
 	if (Phase > EA9ExPhase::Ascent) { return; }
+	if (CountClock)
+	{
+		const double T = CountdownClock();
+		const int32 Whole = FMath::FloorToInt32(T);
+		if (Whole != CountShown)
+		{
+			CountShown = Whole;
+			const int32 S = FMath::Min(T < 0.0 ? -Whole : Whole, 359999), Digits[6] = { S / 36000, S / 3600 % 10, S / 600 % 6, S / 60 % 10, S / 10 % 6, S % 10 };
+			for (int32 i = 0; i < 6; ++i) { CountClock->SetCustomPrimitiveDataFloat(i, Digits[i]); }
+			CountClock->SetCustomPrimitiveDataFloat(6, T < 0.0 ? 1.f : 0.f);
+		}
+	}
 	// İzleme çanağı roketin ortasına döner; gerçek anten gibi yavaş ve sınırlıdır: yatayda ve dikeyde en çok saniyede 4 derece.
 	if (DishNeck && DishFace)
 	{
