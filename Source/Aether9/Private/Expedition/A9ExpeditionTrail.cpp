@@ -369,6 +369,7 @@ FString AA9ExpeditionController::TrailText() const
 void AA9ExpeditionController::PutOnTrail(double S, double W)
 {
 	BuildTrail();
+	SquirrelAt = S + 32.0; SquirrelDo = 0; SquirrelFor = 0.f;
 	FVector2D P; double H;
 	TrailPoint(S, P, H);
 	const FVector At(P.X - W * FMath::Sin(H), P.Y + W * FMath::Cos(H), 0.0);

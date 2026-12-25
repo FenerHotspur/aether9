@@ -38,7 +38,7 @@ kaydet('Zemin',z,hz*(1-su),np.clip(.62+.06*tane-.12*np.clip(yag,0,1),0,1)*(1-su)
 # ------------------------------------------------ demir ve eşya atlası
 def celik(c,h,w,pk=.35): t=rnk(c,h,w,.05,1);p=np.clip((cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype('f'),(0,0),3)*7+gur(h,w,14,9)[...,0]-1.6+pk),0,1)[...,None];return t*(1-p*.8)+rnk((92,54,34),h,w,.12,2)*p*.8
 koy('gri',celik((92,98,100),300,600),0,0,120);koy('gri2',celik((70,75,78),300,600,.1),604,0,120);koy('mavi',celik((86,100,108),300,600,.6),1208,0,130);koy('siyah',rnk((30,30,31),120,200),1812,0,120)
-koy('sari',celik((186,140,36),120,300,.8),0,304,130);koy('pas',rnk((96,56,36),120,300,.12,2),304,304,215);koy('kirmizi',celik((150,34,26),120,300,.5),608,304,110);koy('krom',rnk((176,178,178),120,200,.03),912,304,30);koy('halat',rnk((40,40,40),120,200),1116,304,170);koy('muslin',rnk((112,112,88),300,400,.05,2)*(1+gur(300,400,24,3)),1320,304,235)
+koy('sari',celik((186,140,36),120,300,.8),0,304,130);koy('pas',rnk((96,56,36),120,300,.12,2),304,304,215);koy('kirmizi',celik((150,34,26),120,300,.5),608,304,110);koy('krom',rnk((176,178,178),120,200,.03),912,304,30);koy('halat',rnk((40,40,40),120,200),1116,304,170);koy('muslin',rnk((112,105,92),300,400,.05,2)*(1+gur(300,400,24,3)),1320,304,235)
 iz=np.full((300,300,3),26,'f');[iz.__setitem__((slice(None),slice(i*15+3,i*15+12)),14) for i in range(20)];[iz.__setitem__((slice(i*30,i*30+7),slice(None)),np.float32((92,90,84))) for i in range(10)];[iz.__setitem__((slice(None),slice(i*15,i*15+3)),np.float32((112,110,104))) for i in range(20)];koy('izgara',iz*(1+gur(300,300,2,.5)),1724,304,120)
 # tabelalar: betona doğrudan boyanmış, soyulmuş
 def tab(ad,L,x,y,w,h,zem_=(196,150,44)):
@@ -251,8 +251,10 @@ iskele(cx-3.6,1.1,TZ,1.5);iskele(cx+3.4,6.9,TZ,2.1);iskele(cx+1.6,-1.1,TZ,1.3)
 # ------------------------------------------------ tozlu örtüler: aracın üst yüzeyine düşen bez (Tools/a9_sl_ortu.py'nin yükseklik haritası)
 import json
 if os.path.exists(K+'ortu.json'):
-    for ad,(P,Fo) in json.load(open(K+'ortu.json')).items():
-        for f in Fo: v=[P[i] for i in f];q([p[:3] for p in v],[bol('muslin',(p[3]*.37)%1*.98,(p[4]*.37)%1*.98) if False else bol('muslin',abs((p[3]*.25)%2-1),abs((p[4]*.25)%2-1)) for p in v])
+    for ad,(P,Fo) in json.load(open(K+'ortu.json')).items():               # bez bir kez bölünüp yumuşatılır
+        bpy.ops.wm.read_factory_settings(use_empty=True);om=bpy.data.meshes.new('o');om.from_pydata([p[:3] for p in P],[],[tuple(f) for f in Fo]);ul=om.uv_layers.new(name='k');ul.data.foreach_set('uv',np.float32([c for f in Fo for i in f for c in P[i][3:5]]));oo=bpy.data.objects.new('o',om);bpy.context.scene.collection.objects.link(oo)
+        sm=oo.modifiers.new('y','SMOOTH');sm.factor=.35;sm.iterations=2;sb=oo.modifiers.new('s','SUBSURF');sb.levels=1;ev=oo.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh();ek=ev.uv_layers[0].data
+        for f in ev.polygons: q([tuple(ev.vertices[i].co) for i in f.vertices],[bol('muslin',abs((ek[l].uv[0]*.25)%2-1),abs((ek[l].uv[1]*.25)%2-1)) for l in f.loop_indices])
 _=0
 print('LAMBA',LA,LF,'TABLA',TX0,TX1,TY,TZ);bit('SM_SL_Demir')
 

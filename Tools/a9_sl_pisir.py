@@ -47,6 +47,18 @@ if NE in('demir','son'):
     g=bpy.data.meshes.new('g');g.from_pydata([tuple(w) for w in W],[],FY);[g.materials.append(m) for m in me.materials];g.polygons.foreach_set('material_index',[p.material_index for p in me.polygons]);g.uv_layers.new(name='UV0').data.foreach_set('uv',[c for u in UV for c in u]);G_=bpy.data.objects.new('g',g);sc.collection.objects.link(G_);G_.location=o.location;G_.visible_diffuse=False;G_.visible_shadow=False
     bpy.ops.object.select_all(action='DESELECT');G_.select_set(True);bpy.context.view_layer.objects.active=G_;c=g.color_attributes.new('Col','FLOAT_COLOR','CORNER');g.color_attributes.active_color=c;sc.render.bake.target='VERTEX_COLORS';bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'});a=np.empty(len(c.data)*4,'f');c.data.foreach_get('color',a);a=a.reshape(-1,4)
     for f in FY: k=list(f);x=a[k,:3];a[k,:3]=x*.75+x.mean(0)*.25                    # gürültü yüz içinde yatışır
+    # bez ve boru: komşu yüzler aynı köşede ortalanır (yüz yüz kesilmesin); içeride kalmış kara köşe komşusunun ışığını alır
+    LP=np.array([me.vertices[l.vertex_index].co for l in me.loops]);LN=np.repeat(np.array([p.normal[:] for p in me.polygons]),[len(p.vertices) for p in me.polygons],0);_,ky=np.unique(np.round(LP/.004).astype(np.int64),axis=0,return_inverse=True);ky=ky.ravel();sr=np.argsort(ky);sn=np.flatnonzero(np.diff(ky[sr]))+1;c0=a[:,:3].copy()
+    for q_ in np.split(sr,sn):
+        if len(q_)<2: continue
+        w=(LN[q_]@LN[q_].T>.62).astype('f');a[q_,:3]=w@c0[q_]/w.sum(1)[:,None]
+    ya=np.array([(1318/2048<u<1722/2048) and (302/2048<1-v<606/2048) for u,v in UV]) if NE=='demir' else np.zeros(len(a),bool);print('branda köşesi',ya.sum())
+    if ya.any():
+        kv=ky.copy();n=kv.max()+1
+        for _ in range(5):                                                 # brandanın üstünde ışık yumuşar
+            t=np.zeros((n,3));k=np.zeros(n);yb=np.flatnonzero(ya);np.add.at(t,kv[yb],a[yb,:3]);np.add.at(k,kv[yb],1);v_=t/np.maximum(k,1)[:,None];a[yb,:3]=v_[kv[yb]]
+            for f in FY:
+                if ya[f[0]]: g_=list(f);x=a[g_,:3];o_=x.mean(0);a[g_,:3]=np.maximum(x*.45+o_*.55,o_*.6)
     print('yüzdelik',np.percentile(a[:,:3].mean(1),[2,20,50,80,98]));a[:,:3]=np.sqrt(np.clip(a[:,:3]/4,0,1));a[:,3]=1
     d=me.color_attributes.new('Isik','BYTE_COLOR','CORNER');d.data.foreach_set('color_srgb',a.ravel());bpy.data.objects.remove(G_)
 else:
