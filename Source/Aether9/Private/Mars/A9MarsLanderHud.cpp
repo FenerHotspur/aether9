@@ -3,6 +3,7 @@
 
 #include "Mars/A9MarsLander.h"
 
+#include "Gamepad/A9PadGuide.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Language/A9Language.h"
 #include "Living/A9LunarMemory.h"
@@ -21,7 +22,7 @@ int32 UA9MarsLanderHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, 
 	const FSlateFontInfo Small = A9Type::Font(A9Type::EFace::Mono, 13.0 * K), Mid = A9Type::Font(A9Type::EFace::Mono, 15.0 * K), Big = A9Type::Font(A9Type::EFace::Mono, 25.0 * K);
 	auto T = [](const TCHAR* Raw) { return A9Language::T(Raw); };
 	auto Line = [&](double XA, double YA, double XB, double YB, const FLinearColor& C, double Th = 1.4) { P.Line({ FVector2D(XA, YA), FVector2D(XB, YB) }, C, Th * K); };
-	const FString Key = !L->Note().IsEmpty() ? A9Language::T(A9Gamepad::Prompt(L->Note())) : FString();
+	const FString Key = !L->Note().IsEmpty() ? A9Language::T(A9Gamepad::Prompt(UA9PadGuide::Gate(this, L->Note()))) : FString();
 	const double Agl = L->Height(), Down = -S.V.Z, Gs = S.V.Size2D();
 
 	if (L->End() != EEnd::None)

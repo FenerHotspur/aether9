@@ -2,6 +2,7 @@
 
 #include "UI/A9BaseBoardWidget.h"
 
+#include "Gamepad/A9PadGuide.h"
 #include "Language/A9Language.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Engine/Texture2D.h"
@@ -106,7 +107,7 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 		{
 			// Yazısız kip: yalnız ilk tuş. Oyuncudan 1 ya da 2 istenen yerde seçenekler okunmalıdır, onlar kalır.
 			if (Strip.Num() > 1 && Strip[0].StartsWith(TEXT("1   "))) { FA9Pen Q(Out, G, Layer); double Yq = S.Y * (0.80 - Lift); for (const FString& Row : Strip) { Q.Prompt(Row.Left(1) + TEXT(": ") + A9Language::T(Row.Mid(4)), S.X * 0.5, Yq, 16.0, FA9Pen::Ivory, FA9Pen::Amber); Yq += 36.0 * Q.K; } return Layer + 9; }
-			for (const FString& Row : Strip) { if (const FString Key = FA9Pen::KeyOnly(A9Gamepad::Prompt(Row)); !Key.IsEmpty()) { FA9Pen Q(Out, G, Layer); Q.Prompt(Key, S.X * 0.5, S.Y * 0.80, 16.0, FA9Pen::Ivory, FA9Pen::Amber); break; } }
+			for (const FString& Row : Strip) { if (const FString Key = FA9Pen::KeyOnly(A9Gamepad::Prompt(UA9PadGuide::Gate(this, Row))); !Key.IsEmpty()) { FA9Pen Q(Out, G, Layer); Q.Prompt(Key, S.X * 0.5, S.Y * 0.80, 16.0, FA9Pen::Ivory, FA9Pen::Amber); break; } }
 			return Layer + 9;
 		}
 		// İlk satır ad ya da sayı (ince, harf arası açık), sonrakiler düğmeler. Açık duvarlı odada arkada yumuşak bir gölge.
@@ -117,7 +118,7 @@ int32 UA9BaseBoardWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G
 		if (bPlate && Deep > 0.0) { const double From = Strip[0].IsEmpty() ? 36.0 * P.K : -4.0 * P.K; for (int32 q = 0; q < 4; ++q) { const double In = q * 36.0 * P.K; P.Box(S.X * 0.5 - 430.0 * P.K + In, Y + From, 860.0 * P.K - In * 2.0, Deep - From + 4.0 * P.K, FLinearColor(0.f, 0.f, 0.f, 0.17f)); } }
 		for (int32 i = 0; i < Strip.Num(); ++i)
 		{
-			const FString T = A9Language::T(A9Gamepad::Prompt(Strip[i]));
+			const FString T = A9Language::T(A9Gamepad::Prompt(i == 0 ? Strip[i] : UA9PadGuide::Gate(this, Strip[i])));
 			if (i == 0) { P.Text(T, F, S.X * 0.5, Y, FA9Pen::Ivory, 0.5); Y += 40.0 * P.K; }
 			else { P.Prompt(T, S.X * 0.5, Y, 16.0, FA9Pen::Ivory, FA9Pen::Amber); Y += 36.0 * P.K; }
 		}

@@ -2,6 +2,7 @@
 
 #include "UI/A9BookWidget.h"
 
+#include "Gamepad/A9PadGuide.h"
 #include "Fonts/CompositeFont.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
@@ -142,6 +143,6 @@ int32 UA9BookWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, con
 	Text(FString::Printf(TEXT("%.1f %%"), Way * 100.f), Small, Mid + PageW * 0.5f, Y + PageH - 56.f, 0.5f, 0.55f * Ease);
 	Text(B.Edition, Small, Mid - PageW * 0.5f, Y + PageH - 56.f, 0.5f, 0.55f * Ease);
 	FA9Pen P(Out, G, Layer + 8);
-	P.Prompt(A9Language::T(A9Gamepad::Prompt(TEXT("Left / Right: Turn the page      Q: Close the book"))), Size.X * 0.5, Size.Y * 0.965, 15.0, FA9Pen::Ivory, FA9Pen::Amber);
+	P.Prompt(A9Language::T(A9Gamepad::Prompt(UA9PadGuide::Gate(this, TEXT("Left / Right: Turn the page      Q: Close the book")))), Size.X * 0.5, Size.Y * 0.965, 15.0, FA9Pen::Ivory, FA9Pen::Amber);
 	return Layer + 12;
 }

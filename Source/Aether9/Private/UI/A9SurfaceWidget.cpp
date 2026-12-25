@@ -2,6 +2,7 @@
 
 #include "UI/A9SurfaceWidget.h"
 
+#include "Gamepad/A9PadGuide.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Language/A9Language.h"
 #include "Semiotic/A9Semiotic.h"
@@ -45,8 +46,9 @@ void UA9SurfaceWidget::Set(const FString& S, const FString& Gl, const FString& A
 	bWarning = bWarn;
 	UA9TabletSubsystem::Status(this, S);
 
-	bPromptNow = !P.IsEmpty();
-	if (bPromptNow) { Prompt = A9Language::T(A9Gamepad::Prompt(P)); if (!A9Type::Words()) { Prompt = FA9Pen::KeyOnly(Prompt); } }
+	const FString Shown = UA9PadGuide::Gate(this, P);      // tuş yalnız gerekince
+	bPromptNow = !Shown.IsEmpty();
+	if (bPromptNow) { Prompt = A9Language::T(A9Gamepad::Prompt(Shown)); if (!A9Type::Words()) { Prompt = FA9Pen::KeyOnly(Prompt); } }
 	UA9TabletSubsystem::Here(this, P);
 	bNoteNow = !N.IsEmpty();
 	if (bNoteNow && NoteKey != N) { UA9TabletSubsystem::Heard(this, TEXT("NOTE"), N); Note = A9Language::T(N); }

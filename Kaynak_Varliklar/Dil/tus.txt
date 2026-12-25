@@ -114,3 +114,5 @@ Lean|Læn dig|Eğil
 Leave the window|Forlad vinduet|Pencereden ayrıl
 Van|Minibus|Minibüs
 Lift|Elevator|Asansör
+Show Controls|Vis knapperne|Tuşları Göster
+Return and See the Buttons for What You Are Doing|Vend tilbage og se knapperne til det, du er i gang med|Oyuna dön ve yaptığın işin tuşlarını gör

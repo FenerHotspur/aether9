@@ -2,6 +2,7 @@
 
 #include "UI/A9LetterWidget.h"
 
+#include "Gamepad/A9PadGuide.h"
 #include "Language/A9Language.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Fonts/FontMeasure.h"
@@ -86,7 +87,7 @@ int32 UA9LetterWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 	At += LetterLine * 0.25f;
 	Text(Left + Room * 0.52f, At, A9Language::T(L.Close), Ink);
 	Text(Left + Room * 0.52f, At + LetterLine * 1.15f, A9Language::T(L.Sign), Ink);
-	const FString Hint = A9Language::T(A9Gamepad::Prompt(TEXT("Esc: Put the letter away")));
+	const FString Hint = A9Language::T(A9Gamepad::Prompt(UA9PadGuide::Gate(this, TEXT("Esc: Put the letter away"))));
 	const FSlateFontInfo Small = FCoreStyle::GetDefaultFontStyle("Regular", 13);
 	FSlateDrawElement::MakeText(Out, Layer + 5, Geo(960.f - static_cast<float>(Measure->Measure(Hint, Small, 1.f).X) * 0.5f, 1042.f, 400.f, 24.f), Hint, Small, ESlateDrawEffect::None, FLinearColor(0.8f, 0.77f, 0.7f, 0.8f * Ease));
 	return Layer + 5;

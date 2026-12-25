@@ -2,6 +2,7 @@
 
 #include "UI/A9MainMenuWidget.h"
 
+#include "Gamepad/A9PadGuide.h"
 #include "Language/A9Language.h"
 #include "Audio/A9SoundscapeSubsystem.h"
 #include "Talk/A9TalkSubsystem.h"
@@ -632,6 +633,7 @@ void UA9MainMenuWidget::BuildRows()
 		}
 		if (bInFlight || bContinue) AddRow(I::Continue, K::Action, bInFlight ? TEXT("Resume Flight") : TEXT("Continue"),
 			bInFlight ? TEXT("Return to the Flight in Progress") : (bContinue ? TEXT("Begin at Powered Descent, 900 m") : TEXT("Available After Your First Landing")), bContinue);
+		if (bInFlight) { AddRow(I::ShowHints, K::Action, TEXT("Show Controls"), TEXT("Return and See the Buttons for What You Are Doing")); }
 		if (bInFlight) { AddRow(I::Photo, K::Action, TEXT("Photo Mode"), TEXT("Stop the Flight and Move the Camera Freely. Also F9")); }
 		{
 			FA9ExpeditionRecord Saved;
@@ -1369,6 +1371,11 @@ void UA9MainMenuWidget::ActivateSelected()
 		O->PlayUISound(EA9UISound::Confirm);
 		if (O->IsSessionActive()) { O->ActionContinue(); }
 		else { RunAfterFade([W]() { if (W.IsValid()) { W->ActionContinue(); } }); }
+		break;
+	case I::ShowHints:
+		O->PlayUISound(EA9UISound::Confirm);
+		UA9PadGuide::AskHelp(O->GetWorld());
+		O->ActionContinue();
 		break;
 	case I::ContinueExpedition:
 		O->PlayUISound(EA9UISound::Confirm);

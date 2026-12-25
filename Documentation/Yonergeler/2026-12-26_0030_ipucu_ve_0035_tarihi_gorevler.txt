@@ -1,0 +1,7 @@
+[00:30] Permanent button prompts are not wanted. Context hints: first time, fade after success, back when struggling or asked. Easy generous, never permanent. Normal minimal. Hard none by default, optional through the pause menu. Detect keyboard or gamepad. No clutter in cockpit, HUD, cinematics, exploration. Test in all difficulty modes.
+
+[00:35] Playable Historical Spaceflight Missions: Apollo 1 (1967), Soyuz 1 (1967), Soyuz 11 (1971), Challenger STS-51L (1986), Columbia STS-107 (2003).
+A. Historical Reconstruction Mode: documented circumstances, real duties, authentic interiors and procedures, documented outcome preserved, crews and families treated with dignity, nothing sensational or graphic.
+B. Alternative Survival Mode: other engineering, operational and safety decisions, prevention based on documented investigation findings, always labelled alternate history.
+First person, working controls, keyboard and gamepad, contextual help only, Mission Control radio, oxygen, pressure, power, temperature, telemetry where relevant, briefing, debriefing, archive.
+Main setting stays 1957-1969; later missions are archive expansions. Modular. RX 560X. No paid assets. Small verified batches, backups, honest status. Begin by evaluating which scenario fits the existing systems best.

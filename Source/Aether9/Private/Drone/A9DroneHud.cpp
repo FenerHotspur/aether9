@@ -3,6 +3,7 @@
 
 #include "Drone/A9DroneFlight.h"
 
+#include "Gamepad/A9PadGuide.h"
 #include "Gamepad/A9Gamepad.h"
 #include "Language/A9Language.h"
 #include "UI/A9Type.h"
@@ -24,7 +25,7 @@ int32 UA9DroneHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 	{
 		for (int32 q = 0; q < 4; ++q) { const double Sx = q & 1 ? 1.0 : -1.0, Sy = q & 2 ? 1.0 : -1.0; P.Line({ FVector2D(CX + Sx * R, CY + Sy * (R - L)), FVector2D(CX + Sx * R, CY + Sy * R), FVector2D(CX + Sx * (R - L), CY + Sy * R) }, C, 1.5 * K); }
 	};
-	const FString Key = !D->Note().IsEmpty() ? A9Language::T(A9Gamepad::Prompt(D->Note())) : FString();
+	const FString Key = !D->Note().IsEmpty() ? A9Language::T(A9Gamepad::Prompt(UA9PadGuide::Gate(this, D->Note()))) : FString();
 
 	if (D->Outside())
 	{

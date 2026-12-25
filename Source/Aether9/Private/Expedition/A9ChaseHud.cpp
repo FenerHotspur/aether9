@@ -2,6 +2,7 @@
 
 #include "Expedition/A9ChaseHud.h"
 
+#include "Gamepad/A9PadGuide.h"
 #include "Blueprint/WidgetLayoutLibrary.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
@@ -132,7 +133,7 @@ int32 UA9ChaseHud::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 	Scale(-1.0, Info.Speed / FMath::Max(Info.SpeedFull, 1e-6), Info.Want < 0.0 ? -1.0 : Info.Want / FMath::Max(Info.SpeedFull, 1e-6), Info.SpeedText, TEXT("SPEED"));
 	if (Info.bTarget) { Scale(1.0, Info.Range / FMath::Max(Info.RangeFull, 1e-6), -1.0, Info.RangeText, TEXT("DISTANCE")); }
 	if (!Info.Hint.IsEmpty() && A9Type::Words()) { A9Subs::Occupy(0.905); }
-	Text(A9Gamepad::Prompt(Info.Hint), FVector2D(C.X, S.Y * 0.925), 14, Ivory, 1.f, 0.5, "Regular");
+	Text(A9Gamepad::Prompt(UA9PadGuide::Gate(this, Info.Hint)), FVector2D(C.X, S.Y * 0.925), 14, Ivory, 1.f, 0.5, "Regular");
 	if (!Info.Title.IsEmpty()) { Text(Info.Title, FVector2D(C.X, S.Y * 0.060), 13, Pale, 0.95f, 0.5, "Regular"); }
 	if (!Info.Note.IsEmpty()) { Text(A9Gamepad::Prompt(Info.Note), FVector2D(C.X, S.Y * 0.060 + 26.0 * K), 15, Ivory, 0.9f, 0.5); }
 	return Layer + 5;

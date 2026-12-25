@@ -100,7 +100,7 @@ void AA9ExpeditionController::ClearRoute() { WalkField.Reset(); }
 
 void AA9ExpeditionController::TickRoute(float Dt)
 {
-	if (UA9PadGuide::Level() < 2 || !Camera || bSeated || bCrane || WalkEnd >= 0.f || LiftSide == 0) { return; }
+	if (UA9PadGuide::Level() < 1 || !Camera || bSeated || bCrane || WalkEnd >= 0.f || LiftSide == 0) { return; }
 	FVector2D To = FVector2D::ZeroVector;
 	double Left = 0.0;
 	const TCHAR* What = TEXT("");

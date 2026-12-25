@@ -1,6 +1,7 @@
 // A9Coach.cpp
 
 #include "Mission/A9Coach.h"
+#include "Gamepad/A9PadGuide.h"
 #include "UI/A9Tablet.h"
 
 #include "Cockpit/BaseCockpitSwitch.h"
@@ -449,7 +450,7 @@ void UA9CoachSubsystem::Tick(float DeltaTime)
 				}
 			}
 		}
-		else { Flight(Dt, Craft, Pilot); ShowLeft -= Dt; bShow = ShowLeft > 0.f; }
+		else { Flight(Dt, Craft, Pilot); ShowLeft -= Dt; bShow = ShowLeft > 0.f && (Card->Glyph != EA9Glyph::A || !UA9PadGuide::Gate(this, TEXT("E: ") + Card->Head).IsEmpty()); }
 	}
 	Card->Alpha = FMath::FInterpTo(Card->Alpha, bShow ? 1.f : 0.f, Dt, bShow ? 8.f : 14.f);
 	if (!bWant) { Card->Alpha = 0.f; }

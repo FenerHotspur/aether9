@@ -4756,6 +4756,8 @@ Lean	Eğil
 Leave the window	Pencereden ayrıl
 Van	Minibüs
 Lift	Asansör
+Show Controls	Tuşları Göster
+Return and See the Buttons for What You Are Doing	Oyuna dön ve yaptığın işin tuşlarını gör
 COLD COCKPIT	soğuk kokpit
 COLD COCKPIT # / # *	soğuk kokpit # / # *
 D-PAD RIGHT: PRO	yön tuşu sağ: PRO

@@ -437,6 +437,7 @@ void AA9ExpeditionController::Fail(const TCHAR* Reason, const TCHAR* Advice)
 	FailReason = Reason;
 	FailAdvice = Advice;
 	UE_LOG(LogA9Expedition, Warning, TEXT("[A9] Sefer BASARISIZ: %s | %s | aşama %s"), Reason, Advice, FA9ExpeditionRecord::PhaseTitle(Phase));
+	UA9PadGuide::Trouble(TEXT("Flight"));
 	SetPhase(EA9ExPhase::Failed);
 }
 

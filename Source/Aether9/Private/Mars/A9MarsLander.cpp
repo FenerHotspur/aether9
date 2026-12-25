@@ -383,6 +383,7 @@ void AA9MarsLander::Touch()
 	const double Lean = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(S.Up.Z, -1.0, 1.0)));
 	Slope = SlopeAt(S.P, &RestUp, &RestZ);
 	Over = A9MarsLanding::Judge(HitDown, HitSlide, Lean, Slope);
+	if (Over == A9MarsLanding::EEnd::Lost) { UA9PadGuide::Trouble(TEXT("MarsLanding")); }
 	S.V = FVector::ZeroVector;
 	After = 0.f;
 	Motor->FadeOut(0.5f, 0.f);

@@ -79,7 +79,7 @@ enum class EA9MenuItem : uint8
 	// Ana
 	Play, Options, Missions, Records, WatchIntro, Films, Film, Archive, Photo, Exit, Letters, Letter, Personnel, Codex, Library, Crew, NextStep, School,
 	// Play Game
-	Continue, NewMission, Expedition, ContinueExpedition,
+	Continue, ShowHints, NewMission, Expedition, ContinueExpedition,
 	// Mission Select
 	Mission, Challenges, Begin, Qualifications, Career, CareerStep, Statistics, LunarLog, Signals, Site, Moonbase,
 	// Options

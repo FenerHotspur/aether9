@@ -4756,6 +4756,8 @@ Lean	Læn dig
 Leave the window	Forlad vinduet
 Van	Minibus
 Lift	Elevator
+Show Controls	Vis knapperne
+Return and See the Buttons for What You Are Doing	Vend tilbage og se knapperne til det, du er i gang med
 COLD COCKPIT	koldt cockpit
 COLD COCKPIT # / # *	koldt cockpit # / # *
 D-PAD RIGHT: PRO	D-pad højre: PRO
