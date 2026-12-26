@@ -676,6 +676,12 @@ void AA9ExpeditionController::BuildSite()
 		Place(TEXT("Paletli"), 275.0, 54.0, 0.0, 17.0);                      // rampa düzlüğü: çakıl yolu düz zemin ister
 		UStaticMeshComponent* Pad = Place(TEXT("Pist"), 112.0, 145.0, 0.10, 0.0);   // 6. hava alanı
 		WindSock = AddMesh(FString(EdMesh) + TEXT("SM_DV_Tulum"), Pad, FTransform(FVector(-1300.0, -1100.0, 630.0)), false);
+		if (Pad)      // sahibin 26 Aralık kiti (Tools/a9_mk_kit.py): projektör direkleri ortaya bakar, yer ekipmanı kenarda bekler
+		{
+			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkProjektor"), Pad, FTransform(FRotator(0.0, -43.0, 0.0), FVector(-17.0, -18.0, 0.05) * 100.0));
+			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkProjektor"), Pad, FTransform(FRotator(0.0, -249.0, 0.0), FVector(24.0, 9.0, 0.05) * 100.0));
+			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkPist"), Pad, FTransform(FRotator(0.0, 0.0, 0.0), FVector(-7.0, -14.5, 0.06) * 100.0));
+		}
 		MessHouse = Place(TEXT("Postane"), 36.0, 62.0, 0.12, -90.0);                     // 7. kasaba
 		Place(TEXT("Bayrak"), 38.4, 51.3, 9.0, -20.0);
 		// Dört ev, dört boya ve kapı (Tools/a9_dv_mahalle.py, sahibin mimari paketi). Model yoksa eski ev durur.

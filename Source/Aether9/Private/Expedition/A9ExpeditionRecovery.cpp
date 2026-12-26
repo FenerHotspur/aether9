@@ -16,7 +16,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Recovery, Log, All);
 namespace
 {
 	constexpr double SeaZ = -1.5, DeckUp = 13.3, CapsuleDraft = 0.78, HookOut = 1.20;
-	const FVector HingeAt(1.98, -1.30, 2.90), HoistEye(1.02, -1.06, 2.42);
+	const FVector HingeAt(1.98, -1.30, 2.90), HoistEye(1.10, -1.20, 2.40);
 	constexpr float NetTall = 2.85f;                       // halkadan tabana
 	FVector Ur(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
 	/** Dalganın yüksekliği (m) ve eğimi; dünya, cm. */
@@ -97,8 +97,7 @@ void AA9ExpeditionController::StartRescue()
 {
 	if (Rescue.Step != RsIdle || !Tunnel) { return; }
 	ClearRescue();
-	const FVector S = Tunnel->GetComponentTransform().InverseTransformVectorNoScale(FVector(0.10, -0.995, 0.0));
-	const FVector2D Out = FVector2D(S.X, -S.Y).GetSafeNormal(), Across(-Out.Y, Out.X);
+	const FVector2D Out = FVector2D(0.10, -0.995).GetSafeNormal(), Across(-Out.Y, Out.X);
 	const FVector2D Mid = FVector2D(90.0, 40.0) + Out * 4550.0 + Across * FMath::FRandRange(-420.0, 420.0);
 	Rescue.At = FVector(Mid, SeaZ); Rescue.Yaw = FMath::FRandRange(0.0, 360.0);
 	const FVector2D Ship = Mid + Out * 520.0 + Across * (FMath::RandBool() ? 640.0 : -640.0);
@@ -150,6 +149,7 @@ void AA9ExpeditionController::TickNet(float Dt)
 	const FVector HookW = Tunnel->GetComponentTransform().InverseTransformPosition(T.TransformPosition(Ur(HookLocal) * 100.0)) / 100.0, Hook(HookW.X, -HookW.Y, HookW.Z);
 	if (Rescue.Net && !Rescue.Net->IsVisible()) { Rescue.NetAt = Hook - FVector(0.0, 0.0, Rescue.Cable); Rescue.NetV = FVector::ZeroVector; Rescue.Net->SetVisibility(true); }
 	const int32 N = 6; const double H = Dt / N;
+	const bool bHands = FVector2D::Distance(FVector2D(Rescue.NetAt), FVector2D(Rescue.RaftAt)) < 2.6 && Rescue.NetAt.Z - NetTall < Rescue.RaftAt.Z + 1.0;
 	const double Mass = 48.0 + (Rescue.bLoaded ? 92.0 : 0.0), Sea = SeaUp(Rescue.NetAt.X, Rescue.NetAt.Y);
 	for (int32 i = 0; i < N; ++i)
 	{
@@ -158,6 +158,7 @@ void AA9ExpeditionController::TickNet(float Dt)
 		FVector A = FVector(0.0, 0.0, -9.81) + Rel * Rel.Size() * (0.55 / Mass);
 		const double Soaked = FMath::Clamp((Sea + 0.25 - (Rescue.NetAt.Z - NetTall)) / 0.6, 0.0, 1.0);      // suya değince yüzer ve yavaşlar
 		A += FVector(0.0, 0.0, 14.0 * Soaked) - Rescue.NetV * (4.0 * Soaked + 0.05);
+		if (!Rescue.bLoaded && bHands) { A += FVector((Rescue.RaftAt - Rescue.NetAt).GetClampedToMaxSize2D(1.2) * FVector(1.0, 1.0, 0.0)) * 1.6 - FVector(Rescue.NetV.X, Rescue.NetV.Y, 0.0) * 1.5; }      // saldakiler ağı tutup kendilerine çeker
 		Rescue.NetV += A * H; Rescue.NetAt += Rescue.NetV * H;
 		FVector D = Rescue.NetAt - Hook; const double L = D.Size();
 		if (L > Rescue.Cable && L > 0.01) { D /= L; Rescue.NetAt = Hook + D * Rescue.Cable; const double Vr = FVector::DotProduct(Rescue.NetV - FVector(HeliNow.U, HeliNow.V, HeliNow.W), D); if (Vr > 0.0) { Rescue.NetV -= D * Vr; } }
@@ -191,7 +192,7 @@ void AA9ExpeditionController::TickRescue(float Dt, float Haul, const FVector2D& 
 		Rescue.Vz += ((Up - Draft - Rescue.At.Z) * Kz - Rescue.Vz * Cz) * Dt; Rescue.At.Z += Rescue.Vz * Dt;
 		const FVector2D Want = G * (bCollar ? 0.8 : 1.5);      // yakalık takılınca daha az yatar
 		Rescue.TiltV += ((Want - Rescue.Tilt) * (bCollar ? 9.0 : 5.0) - Rescue.TiltV * (bCollar ? 3.6 : 0.9)) * Dt; Rescue.Tilt += Rescue.TiltV * Dt;
-		Rescue.Yaw += Dt * 1.1;
+		Rescue.Yaw += Dt * (bCollar ? 0.25 : 1.1);      // deniz çapası kapsülü rüzgâra karşı tutar
 		auto Lean = [](const FVector2D& S, double Yaw) { return FRotationMatrix::MakeFromZX(Ur(FVector(-S.X, -S.Y, 1.0)), Ur(FVector(FMath::Cos(FMath::DegreesToRadians(Yaw)), FMath::Sin(FMath::DegreesToRadians(Yaw)), 0.0))).ToQuat(); };
 		if (Rescue.Capsule) { Rescue.Capsule->SetRelativeLocationAndRotation(Ur(Rescue.At) * 100.0, Lean(Rescue.Tilt, Rescue.Yaw)); }
 		const FVector Side(FMath::Cos(FMath::DegreesToRadians(Rescue.Yaw)), FMath::Sin(FMath::DegreesToRadians(Rescue.Yaw)), 0.0);
@@ -269,7 +270,7 @@ void AA9ExpeditionController::TickRescue(float Dt, float Haul, const FVector2D& 
 			if (Rescue.Winch) { Rescue.Winch->SetRelativeRotation(FRotator(0.0, 180.0, 0.0)); }
 			Rescue.Net = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_HV_RcAg"), Tunnel); Rescue.Rope = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_HV_RcHalat"), Tunnel, FTransform::Identity, false);
 			if (Rescue.Net) { Rescue.Net->SetVisibility(false); }
-			Rescue.Cable = 0.55; bHoist = true; WalkYaw = 82.f; WalkPitch = -48.f; HeliNow.bHoldXY = true; HeliNow.HoldX = HeliNow.X; HeliNow.HoldY = HeliNow.Y;
+			Rescue.Cable = 0.55; bHoist = true; WalkYaw = 80.f; WalkPitch = -64.f; HeliNow.bHoldXY = true; HeliNow.HoldX = HeliNow.X; HeliNow.HoldY = HeliNow.Y;
 		}
 		break;
 	}

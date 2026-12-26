@@ -11,3 +11,11 @@ Sıra: RECOVERY ONE bittikten sonra. Pafta ölçü çizgileri ve yazılar dokuya
 - 07 kafes kule modülü (400x400x400 cm, H kolon, çapraz bağ, ızgara, sarı korkuluk): rampa kulesi.
 - 08 dikey sürgülü hangar kapısı (600x45x400 cm, arka yüzü ve makarası var): hangar ve montaj binası.
 - 09 projektör direği (800 cm, dört lamba): rampa, helikopter pisti; cıva/halojenür lamba yavaş ısınır.
+## 19:25, Phase4 Batch17
+- 10 manyetik bant dolabı (76x72x178 cm): kontrol binası, bilgisayar odası; makaralar döner.
+- 11 yeşil evrak dolabı (38x64x132 cm): çekmeceler açılır, dosyalar okunur (USSUN_HIKAYESI).
+- 12 duvar saati (35 cm, oyunun saati) ve kollu masa lambası (yanar söner).
+## 19:28, Phase3-4 Batch18 (elektrik atölyesi)
+- 13 şalter kutusu (32x22x68 cm): kol odanın elektriğini gerçekten keser; kapağı açılır.
+- 14 sinyal üreteci (42x26x24 cm): kadran osiloskoptaki dalganın frekansını değiştirir.
+- 15 havya takımı ve büyüteçli lamba.

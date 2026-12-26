@@ -3,3 +3,7 @@ Dünya bitmeden başlanmaz (sahibin 06:10 kuralı).
 - 01 Ay arabası (LRV, 1971): tekerlek resimde kauçuk gibi; gerçeği çinko kaplı çelik tel örgü ve titanyum V çıtalar. 1969'da yok: 1971 ve sonrası.
 - 02 ALSEP merkez istasyonu: 1969 (Apollo 12). Altın folyo doğru; anten sarmal.
 - 03 hava kilidi kapağı (1973 kurgusal Ay yapısı): önü, arkası ve kilit kolları tam.
+## 26 Aralık 19:22, Batch16 (Dünya bittikten sonra)
+- A7L giysi (182 cm). Düzeltilecek: vizör yuvarlak köşeli dikdörtgen (sahibin kuralı), toz kahverengi değil koyu gri.
+- İniş ayağı ve tabağı (94 cm). Onaylı iniş aracı modeline dokunulmaz; yalnız ayrıntı kaynağı.
+- Numune kutusu, uzun maşa, kürek, karot borusu: elle tutulur aletler.

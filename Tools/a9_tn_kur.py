@@ -93,6 +93,7 @@ return e;}};LL ll;'''
 def ad_(n,k):
     k=__import__('re').sub(r'_\d{3}$','',k)
     if k[:2]=='M_': k=k[2:]                                                 # yuva adı M_ ile gelirse de aynı malzeme (odalar bir kez malzemesiz kaldı)
+    if k[:3]=='HV_' and n[:5]=='SM_DV': k='DV_'+k[3:]                       # a9_hv_ucak.py'nin Is sınıfı yuvayı HV_ ile adlandırır
     if k=='DV_Orgu': return 'TN_Tel'
     if n[:5]=='SM_SL': return k+dict(Kabuk='',Demir='',Tunel='_T',Son='_S',Giris='_G').get(n[6:],'')
     if n[:5]=='SM_BR': return 'BR_Kanat' if k=='KR_Kapi' else k+'_B' if k[:2]=='TN' else k
