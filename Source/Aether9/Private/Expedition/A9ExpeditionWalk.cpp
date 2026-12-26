@@ -382,7 +382,7 @@ double A9Base::PotholeDepth(double X, double Y)
  * birer döngü vardır; hepsi 48 motor çevrimi sürer ve birlikte başlar, bu yüzden aynı çevrim hızında çalınıp devre ve gaza göre birbirine karışır.
  * 0 minibüs (sıra altı), 1 tanker (V8), 2 vinç (altı silindirli dizel).
  */
-namespace { constexpr float MotorRpm[5][4] = { { 700.f, 1300.f, 2200.f, 3400.f }, { 600.f, 1150.f, 2000.f, 3000.f }, { 600.f, 1000.f, 1500.f, 2100.f }, { 620.f, 1250.f, 2100.f, 3200.f }, { 650.f, 1100.f, 1650.f, 2200.f } }; }   // 3: kamyonetin V8 motoru (Tools/a9_v8_ses.py)
+namespace { constexpr float MotorRpm[6][4] = { { 700.f, 1300.f, 2200.f, 3400.f }, { 600.f, 1150.f, 2000.f, 3000.f }, { 600.f, 1000.f, 1500.f, 2100.f }, { 620.f, 1250.f, 2100.f, 3200.f }, { 650.f, 1100.f, 1650.f, 2200.f }, { 850.f, 1700.f, 2900.f, 4500.f } }; }   // 3: kamyonetin V8 motoru (Tools/a9_v8_ses.py)
 
 /** Öz test: park yerindeki her araç hiçbir şeye değmez ve üç metre ileri gidebilir. (Kamyonet bir kez duvara değerek park edilmişti ve kıpırdamıyordu.) */
 int32 A9Base::RideBy(double X, double Y, double Reach, FVector& Cap)
@@ -760,6 +760,8 @@ void AA9ExpeditionController::TickPassing(bool bBlocked, float Dt)
 	if ((PassSay -= Dt) <= 0.f && Far < 60.0) { PassSay = 1.f; UE_LOG(LogA9Walk, Verbose, TEXT("[A9] GECEN ARABA %.1f m, yaklaşma %.1f m/s, oran %.4f, devir %.0f, ses %.3f"), Far, Closing, Shift, PassRpm, Near); }
 }
 
+float AA9ExpeditionController::BeamCandela() { return CVarBeam.GetValueOnGameThread(); }
+
 USpotLightComponent* AA9ExpeditionController::AddBeam(USceneComponent* On, const FVector& At)
 {
 	USpotLightComponent* L = NewObject<USpotLightComponent>(this);
@@ -936,6 +938,7 @@ void AA9ExpeditionController::EnterTunnel()
 		CraneSlew = 200.0; CraneLuff = 52.0; CraneRope = 9.0; CraneHeld = -1; CraneDone = 0; bCrane = false; CraneRate = CraneHookV = FVector::ZeroVector; CraneHook = CraneTip();
 		BuildCrane(Tunnel);
 		BuildBike(Tunnel);
+		BuildMoto(Tunnel);
 		BuildLake();
 		Grass = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Cim"), Tunnel, FTransform::Identity, false);
 		// Yangın dolabı: sağ duvarda, E ile açılıp kapanır.
@@ -970,6 +973,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	ClearRoute();
 	Camera->PostProcessSettings.AutoExposureBias = 0.f;
 	ClearCrane();
+	ClearMoto();
 	ClearBike();
 	ClearLake();
 	ClearHoist();
@@ -1199,6 +1203,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("radyo") && CarSet) { if (A == 2.f) { CarSet->NextPreset(); } else { CarSet->SetOn(A > 0.f); } return CarSet->State(); }
 	else if (Command == TEXT("van")) { VanAt.X = A; VanAt.Y = B; VanYaw = C; RideAt[RideNow] = VanAt; RideYaw[RideNow] = C; DriveV = 0.0; if (Van) { Van->SetRelativeLocationAndRotation(Out(VanAt) * 100.0, FRotator(0.0, -VanYaw, 0.0)); } }
 	else if (Command == TEXT("sur")) { DriveTestGas = A; DriveTestTurn = B; DriveTest = C; }
+	else if (Command == TEXT("moto")) { return MotoTest(FMath::RoundToInt32(A), B, C); }
 	else if (Command == TEXT("bisiklet"))
 	{
 		// 1 bin, 2 in, 3 pedal dönüş (8 sn), 4 x y yön(yalnız iki sayı: 4 x y), 5 yön hız, 6 fren (4 sn)
@@ -1335,6 +1340,28 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		TickTunnel(Dt);
 		return;
 	}
+	if (bMoto)
+	{
+		// Motosiklet: W ya da sağ tetik gaz, S ya da sol tetik fren (dururken geri iter), boşluk ya da B arka fren, Z X ya da omuz tuşları vites (kendi haline bırakılırsa ayak kendisi değiştirir), L far, H korna, E iner.
+		WalkYaw = FMath::Clamp(WalkYaw, -125.f, 125.f);
+		const float Gas = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis), 0.f, 1.f), Stop = FMath::Clamp((Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftTriggerAxis), 0.f, 1.f);
+		if (Hit({ EKeys::L, EKeys::Gamepad_DPad_Up })) { bHeadlights = !bHeadlights; bHeadlightsAsked = true; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.8f, 0.7f); }
+		if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_0"), 0.7f, 1.22f); }
+		TickMoto(Dt, Gas, Stop, Held({ EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Right }) ? 1.f : 0.f, Side, Hit({ EKeys::X, EKeys::Gamepad_RightShoulder }) ? 1 : Hit({ EKeys::Z, EKeys::Gamepad_LeftShoulder }) ? -1 : 0);
+		if (bMoto && MotoFall <= 0.f && FMath::Abs(MotoNow.U) < 1.0 && BikeSince > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { LeaveMoto(); }
+		if (UA9PadGuide::Wants(this))
+		{
+			UA9PadGuide::Offer(this, TEXT("Motorcycle"), {
+				{ { EKeys::Gamepad_RightTriggerAxis }, TEXT("W"), TEXT("Throttle"), MotoNow.U < 0.6 },
+				{ { EKeys::Gamepad_LeftTriggerAxis }, TEXT("S"), TEXT("Brake") },
+				{ { EKeys::Gamepad_LeftX }, TEXT("A / D"), TEXT("Steer") },
+				{ { EKeys::Gamepad_FaceButton_Right }, TEXT("SPACE"), TEXT("Rear brake") },
+				{ { EKeys::Gamepad_LeftShoulder, EKeys::Gamepad_RightShoulder }, TEXT("Z / X"), TEXT("Gear down / up") },
+				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), FMath::Abs(MotoNow.U) < 1.0 ? TEXT("Get off") : TEXT("") } }, 2);
+		}
+		TickTunnel(Dt);
+		return;
+	}
 	if (bBike)
 	{
 		// Bisiklet: W ya da sağ tetik pedal, S ya da sol tetik fren (dururken geri iter), Shift ya da A asılma, H zil, E iner.
@@ -1465,6 +1492,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			const FVector Box = FromTunnel(CabinetAt) - WalkAt;
 			if (NearPump()) { Use = TEXT("Hold: fill the tank"); }
 			else if (RideDoor(At) >= 0) { WarmCab(RideDoor(At)); Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : RideDoor(At) == 3 ? TEXT("Drive the pickup") : TEXT("Drive the tractor"); }
+			else if (AtMoto(At)) { Use = MotoFall > 0.f ? TEXT("Lift the motorcycle") : TEXT("Ride the motorcycle"); }
 			else if (AtBike(At)) { Use = TEXT("Ride the bicycle"); }
 			else if (NearSiloSwitch()) { Use = TEXT("Main lights"); }
 			else if (NearSiloHatch()) { Use = SiloPower < 5.f ? TEXT("Roof hatch (no power)") : TEXT("Roof hatch"); }
@@ -1490,6 +1518,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			{ { EKeys::Gamepad_Special_Right }, TEXT("Enter"), TEXT("Skip to the cockpit") } }, 2);
 	}
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !NearPump() && RideDoor(ToTunnel(WalkAt)) >= 0) { EnterVan(RideDoor(ToTunnel(WalkAt))); return; }
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtMoto(ToTunnel(WalkAt))) { EnterMoto(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtBike(ToTunnel(WalkAt))) { EnterBike(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSiloSwitch()) { PullSiloSwitch(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && NearSiloHatch()) { TurnSiloHatch(); }

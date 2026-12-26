@@ -24,6 +24,10 @@ def koy2(ad,t,X,Yy,w,h,a=120):
     t=cv2.resize(t,(w,h),interpolation=cv2.INTER_CUBIC if w>t.shape[1] else cv2.INTER_AREA);t=t+(t-cv2.GaussianBlur(t,(0,0),1.3))*.5;pas=np.clip((t[...,2]-t[...,1])/40,0,1)*(1 if ad in('y2','mot','pano') else 0);A[Yy:Yy+h,X:X+w,:3]=np.clip(t,0,255);A[Yy:Yy+h,X:X+w,3]=np.clip(a+90*pas,0,255);Y[ad]=(X,Yy,w,h)
 koy2('y2',T6[4:372,4:666],2048,0,1004,560,112);bg=(T4.min(2)>190)&(T4.max(2)-T4.min(2)<26);m4=T4.copy();m4[cv2.dilate(bg.astype('uint8'),np.ones((5,5),'uint8'))>0]=(16,18,18);koy2('mot',m4[40:745,0:1262],3056,0,1036,698,150)
 koy2('egz',T4[58:204,536:582],3500,1084,110,330,225);koy2('lug',T6[384:752,4:666],2048,704,670,375,228);koy2('demir',T6[4:372,680:1340],2722,704,670,375,190);koy2('sari2',T6[400:560,930:1130],3396,704,400,320,125)
+T5=oku('05_teker_aski')
+def yuz(ad,cx,cy,rx,ry,don,X_,Y_,w):      # yarım dönük jantı karşıdan görünüşe çevirir (elips -> daire)
+    t=math.radians(don);u=np.array((rx*math.cos(t),rx*math.sin(t)));v=np.array((-ry*math.sin(t),ry*math.cos(t)));M=np.float32([[2*u[0]/w,2*v[0]/w,cx-u[0]-v[0]],[2*u[1]/w,2*v[1]/w,cy-u[1]-v[1]]]);t=cv2.warpAffine(T5,M,(w,w),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP);t=t+(t-cv2.GaussianBlur(t,(0,0),1.5))*.5;A[Y_:Y_+w,X_:X_+w,:3]=np.clip(t,0,255);A[Y_:Y_+w,X_:X_+w,3]=125
+yuz('jarka',912,380,96,150,-4,404,892,440);yuz('jon',577,568,59,91,-3,404,1336,260)
 koy2('vinil',T3[232:284,205:350],3056,1084,300,150,120);koy2('pedal',T3[506:552,870:942],3056,1240,150,110,120);koy2('sac',T3[95:210,175:225],3360,1084,120,200,110)
 # gösterge yüzü: sahibin 02 resmindeki yerleşim (sol üst 345,185; 655 x 505 piksel, piksel 0,87 mm). Direksiyonun örttüğü yerler aynı boyayla kapanır; kadran çerçevesi, anahtar, dişli gaz kolu yuvası resimden kesilir. İbre oyunda döner.
 QX,QY,QS=345,185,2;pn=cv2.resize(T6[4:372,4:666],(1310,1010),interpolation=cv2.INTER_CUBIC);pn=pn*(T2[225:262,430:500].mean((0,1))/pn.mean((0,1)))*.98
@@ -166,7 +170,7 @@ don((-.13,0,1.03),'y',[(.045,-.26),(.045,.26)],'y2',14);yol([(-.32,0,.98),(-.44,
 def teker(x,y,s_,r,w,rj,jad,dis):
     z=r;h=w/2;don((x,y,z),'y',[(rj,-h*.86),(r*.83,-h),(r*.93,-h*.94),(r*.955,-h*.6),(r*.96,0),(r*.955,h*.6),(r*.93,h*.94),(r*.83,h),(rj,h*.86)],'lastik',48,True);b=y+s_*h*.42
     n=40;V=[(x,b+s_*.03,z)]+[(x+rj*1.01*math.cos(2*math.pi*i/n),b+s_*(0 if 1 else 0),z+rj*1.01*math.sin(2*math.pi*i/n)) for i in range(n)]+[(x+rj*.80*math.cos(2*math.pi*i/n),b-s_*.03,z+rj*.80*math.sin(2*math.pi*i/n)) for i in range(n)];nes('j',V,[(1+i,1+(i+1)%n,1+n+(i+1)%n,1+n+i) for i in range(n)]+[(0,1+n+i,1+n+(i+1)%n) for i in range(n)],jad+('|%.4f|%.4f|%.4f'%(x,z,rj)))
-    don((x,b,z),'y',[(rj*1.02,-.02*s_),(rj*1.03,.05*s_),(rj*.97,.055*s_),(rj*.95,0)],'sari',40);don((x,b,z),'y',[(rj*.24,.0),(rj*.24,.05*s_),(rj*.16,.075*s_),(rj*.02,.08*s_)],'sari',18)
+    don((x,b,z),'y',[(rj*1.02,-.02*s_),(rj*1.03,.05*s_),(rj*.97,.055*s_),(rj*.95,0)],'sari',40,True);don((x,b,z),'y',[(rj*.13,-.02*s_),(rj*.13,.055*s_),(rj*.09,.065*s_)],'demir',16)
     if dis:
         for i in range(dis):
             for q_ in(1,-1):

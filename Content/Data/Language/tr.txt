@@ -6103,3 +6103,9 @@ Ask for the usual	Her zamankini iste
 Roof hatch	Tepe kapağı
 Roof hatch (no power)	Tepe kapağı (elektrik yok)
 Drive the tractor	Traktörü sür
+Ride the motorcycle	Motosiklete bin
+Lift the motorcycle	Motosikleti kaldır
+Motorcycle	Motosiklet
+Throttle	Gaz
+Rear brake	Arka fren
+Gear down / up	Vites küçült / büyüt

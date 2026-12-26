@@ -15,6 +15,7 @@
 #include "GameFramework/Actor.h"
 #include "Spacecraft/A9CraftWear.h"
 #include "Expedition/A9BikeSim.h"
+#include "Expedition/A9MotoSim.h"
 #include "Audio/A9AcousticsSubsystem.h"
 #include "A9ExpeditionController.generated.h"
 
@@ -68,6 +69,8 @@ namespace A9Base
 	FVector VanSpot();                         // sürülen aracın tünel eksenindeki yeri, m
 	/** Yük asansörünün kabini mi? Katın kapı düzleminde sıfır, +X dışarı (m). */
 	FVector HoistLocal(int32 End, const FVector& P);
+	/** Tekerleğin altındaki yolun yüksekliği (arazi, döşeme, bordür, çukur, taş, pürüz) ve cinsi (A9ExpeditionBike.cpp). */
+	double BikeRoad(double X, double Y, int32& Kind);
 	bool InSilo(double X, double Y);
 	double SiloUp(double X, double Y);
 	bool SiloFree(double X, double Y, double Grow);
@@ -143,6 +146,23 @@ struct FA9BikeParts
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Pedal[2];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Needle;
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Stones;
+};
+
+/** Motosikletin hareketli parçaları (Tools/a9_motosiklet.py). */
+USTRUCT()
+struct FA9MotoParts
+{
+	GENERATED_BODY()
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Frame;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Fork;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Slider;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Swing;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Wheel[2];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Kick;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Stand;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Needle;
+	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> Beam;
+	float Lit = 0.f;
 };
 
 /** Vincin hareketli parçaları. */
@@ -698,6 +718,24 @@ private:
 	FTransform BikeBones[2][16];
 	A9Bike::FState BikeNow;
 	bool bBike = false;
+	// ---- motosiklet (A9ExpeditionMoto.cpp); binilince bBike de doğrudur
+	void BuildMoto(USceneComponent* Parent);
+	void ClearMoto();
+	void EnterMoto();
+	void LeaveMoto();
+	void TickMoto(float Dt, float Gas, float Brake, float Rear, float Turn, int32 Shift);
+	void PoseMoto(float Brake);
+	bool AtMoto(const FVector& L) const;
+	FString MotoText() const;
+	/** Sınama: 1 bin, 2 in, 3 gaz dönüş (8 sn), 4 fren dönüş, 5 ıslaklık, 6 yer x y, 7 yön hız. */
+	FString MotoTest(int32 A, float B, float C);
+	UPROPERTY(Transient) FA9MotoParts Moto;
+	A9Moto::FState MotoNow;
+	A9Bike::FState CycleKept;
+	bool bMoto = false;
+	float MotoGas = 0.f, MotoStop = 0.f, MotoManual = 0.f, MotoFall = 0.f, MotoHead = 0.f, RoadWet = 0.f;
+	double MotoSlide = 0.0;
+	int32 MotoSteps = 0;
 	FVector BikeTestIn = FVector::ZeroVector;
 	float BikeMix[BikeSounds] = {}, BikeSince = 0.f, BikeTurn = 0.f, BikeKick = 0.f, BikeQuiet = 0.f, BikeTest = 0.f, BikeFov = 88.f, BikeNeedle = -135.f, BikeWorst = 0.f;
 	int32 BikeHits = 0;
@@ -758,6 +796,7 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<class USpotLightComponent>> StreetBeam;
 	TArray<int32> StreetIs;
 	class USpotLightComponent* AddBeam(USceneComponent* On, const FVector& At);
+	static float BeamCandela();
 	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> DriveBeam;
 	UPROPERTY(Transient) TObjectPtr<class UPointLightComponent> DashGlow;     // gösterge aydınlatması
 	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> PassBeam;

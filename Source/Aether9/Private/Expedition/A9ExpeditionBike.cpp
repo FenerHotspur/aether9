@@ -84,6 +84,8 @@ namespace
 	}
 }
 
+double A9Base::BikeRoad(double X, double Y, int32& Kind) { return RoadAt(X, Y, Kind); }
+
 double A9Base::FloorUp(double X, double Y) { double Up = 0.0; KindAt(X, Y, Up); return GroundUp(X, Y) + Up; }
 
 void AA9ExpeditionController::BuildBike(USceneComponent* Parent)
@@ -125,7 +127,7 @@ void AA9ExpeditionController::BuildBike(USceneComponent* Parent)
 
 void AA9ExpeditionController::ClearBike()
 {
-	if (bBike) { LeaveBike(); }
+	if (bBike && !bMoto) { LeaveBike(); }
 	auto Drop = [](auto& C) { if (C) { C->DestroyComponent(); C = nullptr; } };
 	Drop(Cycle.Stones); Drop(Cycle.Needle); Drop(Cycle.Pedal[0]); Drop(Cycle.Pedal[1]); Drop(Cycle.Crank); Drop(Cycle.Wheel[0]); Drop(Cycle.Wheel[1]); Drop(Cycle.Fork); Drop(Cycle.Frame);
 }
@@ -263,6 +265,7 @@ void AA9ExpeditionController::TickBike(float Dt, float Pedal, float Brake, float
 
 void AA9ExpeditionController::PoseBike(float Brake)
 {
+	if (bMoto) { MotoNow.X = BikeNow.X; MotoNow.Y = BikeNow.Y; MotoNow.Yaw = BikeNow.Yaw; PoseMoto(Brake); return; }
 	if (!Cycle.Frame) { return; }
 	int Kind = 0;
 	const double C = FMath::Cos(BikeNow.Yaw), N = FMath::Sin(BikeNow.Yaw);

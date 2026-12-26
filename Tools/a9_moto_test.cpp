@@ -1,0 +1,23 @@
+// Motosiklet hareketinin sınaması: g++ -O2 -std=c++17 -ISource/Aether9/Public Tools/a9_moto_test.cpp -o /tmp/moto && /tmp/moto
+#include "Expedition/A9MotoSim.h"
+#include <cstdio>
+#include <functional>
+using namespace A9Moto;
+static int Kind0 = 0; static std::function<double(double,double)> Extra = [](double, double) { return 0.0; };
+static double Road(double X, double Y, int& K) { K = Kind0; return A9Bike::Texture(Kind0, X, Y) + Extra(X, Y); }
+struct Run { FState S; FInput In; double T = 0, MaxLean = 0, MaxHit = 0, MinLoadF = 1e9, MaxSlipB = 0, MinSlipF = 0, MinSlipB = 0, MaxBeta = 0; int n = 0;
+	Run(double V, int K, double Wet = 0, double Help = .6) { Kind0 = K; In.Wet = Wet; In.Help = Help; S.U = V; S.bRun = true; S.Rpm = 900; S.Gear = V > 22 ? 4 : V > 15 ? 3 : V > 8 ? 2 : 1; if (V > 3) S.Rpm = V / WheelR * Ratio[S.Gear] * 30 / Pi; }
+	void go(double Sec) { const double Dt = 1.0 / 960; for (int i = 0; i < Sec * 960; ++i) { Step(S, In, Dt, (n++ & 3) == 0, Road); T += Dt; auto m = [](double& A, double B) { if (B > A) A = B; }; m(MaxLean, std::fabs(S.Lean)); m(MaxHit, S.Hit); m(MaxSlipB, S.B.Slip); if (S.U > 3) { if (S.F.Slip < MinSlipF) MinSlipF = S.F.Slip; if (S.B.Slip < MinSlipB) MinSlipB = S.B.Slip; m(MaxBeta, std::fabs(S.W / S.U)); } if (S.F.Load < MinLoadF) MinLoadF = S.F.Load; if (S.bDown) return; } } };
+int main()
+{
+	const char* K[] = { "asfalt", "beton", "cakil", "kum", "cim" }; const double Deg = 180 / Pi;
+	{ Run r(0, 0); r.In.Gas = 1; double t60 = 0, t100 = 0; for (int i = 0; i < 4000 && r.T < 40; ++i) { r.go(.01); if (!t60 && r.S.U > 60 / 3.6) t60 = r.T; if (!t100 && r.S.U > 100 / 3.6) t100 = r.T; } printf("hizlanma 0-60 %.1f  0-100 %.1f s  son hiz %.0f km/h vites %d devir %.0f  en az on yuk %.0f N yatma %.2f\n", t60, t100, r.S.U * 3.6, r.S.Gear, r.S.Rpm, r.MinLoadF, r.MaxLean * Deg); }
+	for (int k = 0; k < 5; ++k) for (double w : { 0., 1. }) { Run r(22.22, k, w); r.go(1); r.In.BrakeF = 1; r.In.BrakeR = .8; double x0 = r.S.X; while (r.S.U > .3 && r.T < 25) r.go(.01); double d = r.S.X - x0; Run q(22.22, k, w, 0); q.go(1); q.In.BrakeF = 1; q.In.BrakeR = 1; x0 = q.S.X; double t0 = q.T; while (q.S.U > .3 && q.T < 25 && !q.S.bDown) q.go(.01); printf("fren 80->0 %-6s %s  %.1f m (kayma on %.2f arka %.2f, dalis %.3f)   yardimsiz %.1f m %s\n", K[k], w ? "islak" : "kuru ", d, r.MinSlipF, r.MinSlipB, r.S.DiveF, q.S.X - x0, q.S.bDown ? "DUSTU" : ""); }
+	for (int k = 0; k < 5; ++k) for (double w : { 0., 1. }) for (double v : { 6., 14., 25. }) { if (k == 3 && v > 20) continue; Run r(v, k, w); r.In.Gas = .25 + .12 * (k == 3) * 2; r.go(1); r.In.Turn = 1; r.go(4); double l1 = r.S.Lean * Deg, rr = r.S.U / std::fabs(r.S.R), be = std::atan(r.S.W / r.S.U) * Deg; r.In.Turn = 0; r.go(3); printf("viraj %-6s %s %4.0f m/s: yatma %5.1f yaricap %6.1f m savrulma %5.1f  birakinca yatma %5.1f donus %.3f hiz %.1f %s\n", K[k], w ? "islak" : "kuru ", v, l1, rr, be, r.S.Lean * Deg, r.S.R, r.S.U, r.S.bDown ? "DUSTU" : ""); }
+	{ Run r(20, 0); r.In.Gas = .3; r.go(1); for (int i = 0; i < 6; ++i) { r.In.Turn = i & 1 ? -1 : 1; r.go(1.2); } printf("slalom 20 m/s: en cok yatma %.1f savrulma %.1f %s\n", r.MaxLean * Deg, std::atan(r.MaxBeta) * Deg, r.S.bDown ? "DUSTU" : "ayakta"); }
+	for (int k : { 0, 2, 3 }) { Run r(0, k, 0, 0); r.In.Gas = 1; r.go(3); printf("yardimsiz tam gaz %-6s: patinaj %.2f hiz %.1f yatma %.1f %s\n", K[k], r.MaxSlipB, r.S.U, r.MaxLean * Deg, r.S.bDown ? "DUSTU" : ""); }
+	for (double v : { 6., 12., 20., 28. }) for (double d : { .04, .09 }) { Run r(v, 0); r.In.Gas = .2; r.go(1); double x = r.S.X + 5; Extra = [=](double X, double) { double q = std::fabs(X - x) / .35; return q < 1 ? -d * (1 - q * q * q * q) : 0.; }; r.S.Hit = 0; double dm = 0, um = 0; r.MaxLean = 0; for (int i = 0; i < 300; ++i) { r.go(.01); if (r.S.DiveF > dm) dm = r.S.DiveF; if (r.S.DiveF < um) um = r.S.DiveF; } Extra = [](double, double) { return 0.; }; printf("cukur %.0f cm %4.0f m/s: darbe %.0f m/s2 catal %+.3f %+.3f yatma %.1f %s\n", d * 100, v, r.MaxHit, dm, um, r.MaxLean * Deg, r.S.bDown ? "DUSTU" : ""); }
+	{ Run r(16, 0, 1, 0); r.In.Gas = .3; r.go(1); r.In.Turn = 1; r.go(2.5); printf("islak, yardimsiz, 16 m/s tam yatis: yatma %.1f %s\n", r.S.Lean * Deg, r.S.bDown ? "DUSTU" : "ayakta"); }
+	{ Run r(14, 0); r.In.Gas = .3; r.go(1); r.In.Turn = .7; r.go(2); r.In.BrakeR = 1; r.In.Help = 0; r.go(1.); printf("virajda arka fren kilidi: savrulma %.1f yatma %.1f %s\n", std::atan2(r.S.W, r.S.U) * Deg, r.S.Lean * Deg, r.S.bDown ? "DUSTU" : "ayakta"); }
+	{ Run r(0, 0); r.In.Gas = .25; for (int i = 0; i < 60; ++i) { r.go(.1); if (i % 10 == 0) printf("kalkis t %.1f hiz %.2f devir %.0f vites %d debriyaj %.2f yatma %.2f\n", r.T, r.S.U, r.S.Rpm, r.S.Gear, r.S.Clutch, r.S.Lean * Deg); } }
+}

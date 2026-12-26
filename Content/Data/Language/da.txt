@@ -6103,3 +6103,9 @@ Ask for the usual	Bed om det sædvanlige
 Roof hatch	Taglugen
 Roof hatch (no power)	Taglugen (ingen strøm)
 Drive the tractor	Kør traktoren
+Ride the motorcycle	Kør motorcyklen
+Lift the motorcycle	Rejs motorcyklen
+Motorcycle	Motorcykel
+Throttle	Gas
+Rear brake	Bagbremse
+Gear down / up	Gear ned / op
