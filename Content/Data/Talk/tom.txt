@@ -132,3 +132,5 @@ T|I always take the second chair. [.8] The first one looks eager. [.7] The third
 T|It's raining. [.9] I own an umbrella. [.7] It's at home, where it's dry.|Det regner. [.9] Jeg ejer en paraply. [.7] Den er derhjemme, hvor der er tørt.|Yağmur yağıyor. [.9] Benim şemsiyem var. [.7] Evde, kuru bir yerde.
 @night
 T|I don't mind the dark. [.8] I mind falling over in it, in front of somebody with a flashlight.|Mørket gør mig ikke noget. [.8] Det gør at falde i det, foran nogen med en lommelygte.|Karanlıktan korkmam. [.8] Karanlıkta, elinde fener olan birinin önünde düşmekten korkarım.
+@watched
+T|I have walked since I was one year old. [1.0] And now somebody is watching. [.8] Left. [.6] Then the other one.|Jeg har gået, siden jeg var et år gammel. [1.0] Og nu er der nogen, der kigger. [.8] Venstre. [.6] Så den anden.|Bir yaşımdan beri yürüyorum. [1.0] Şimdi de biri bakıyor. [.8] Sol. [.6] Sonra öbürü.

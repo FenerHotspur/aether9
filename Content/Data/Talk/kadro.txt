@@ -26,6 +26,13 @@ E|What did he say?|Hvad sagde han?|Ne dedi?
 R|Tuesday.|Tirsdag.|Salı.
 E|[.7] It's Thursday.|[.7] Det er torsdag.|[.7] Bugün perşembe.
 R|I know. [.5] He looked very sure.|Det ved jeg. [.5] Han så meget sikker ud.|Biliyorum. [.5] Çok emin görünüyordu.
+@walking
+R|The new man at the gate walks strangely.|Den nye mand ved porten går mærkeligt.|Kapıdaki yeni adam tuhaf yürüyor.
+E|How?|Hvordan?|Nasıl tuhaf?
+R|I can't explain it. [.5] It's just wrong.|Jeg kan ikke forklare det. [.5] Det er bare forkert.|Anlatamam. [.5] Yanlış işte.
+E|I can say anything about a rocket and people believe me. [.6] But everybody is an expert in walking.|Jeg kan sige hvad som helst om en raket, og folk tror på mig. [.6] Men alle er eksperter i at gå.|Roket hakkında ne desem herkes inanıyor. [.6] Ama yürüme deyince herkes uzman.
+R|He saw me looking at him.|Han så, at jeg kiggede.|Baktığımı fark etti.
+E|[.6] Now he's thinking about his feet. [.7] He won't get home before dark.|[.6] Nu tænker han på sine fødder. [.7] Han når ikke hjem, før det er mørkt.|[.6] Artık ayaklarını düşünüyor. [.7] Hava kararmadan eve varamaz.
 @night
 R|Do you watch, when it goes up?|Ser du på, når den letter?|Kalkarken izliyor musun?
 E|No. I look at the ground. [.6] All the people are looking up, and I look at them.|Nej. Jeg ser ned på jorden. [.6] Alle kigger op, og jeg kigger på dem.|Hayır. Ben yere bakarım. [.6] Herkes yukarı bakar, ben onlara bakarım.

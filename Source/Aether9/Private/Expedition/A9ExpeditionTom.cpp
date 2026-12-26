@@ -40,6 +40,10 @@ void AA9ExpeditionController::TickTom(float Dt)
 		if (bBike && FMath::Abs(BikeNow.V) > 3.0) { Say(TEXT("bike")); }
 		// Selamlayan kadro: görevli önce davrandıysa.
 		for (const FA9StaffOne& S : Staff) { if (S.Body && S.Hello > 0.f && S.Hello < 0.6f && !bBike) { Say(TEXT("greeted")); break; } }
+		// Birinin önünden yürüyerek geçmek: herkes yürüme uzmanıdır.
+		const bool bSeen = !bBike && !bDriving && !bSeated && FVector::DistSquared(Me, TomWas) > 0.03 && Staff.ContainsByPredicate([&Me](const FA9StaffOne& S) { return S.Body && S.Hello <= 0.f && FVector2D::Distance(FVector2D(S.P.X * 0.01, -S.P.Y * 0.01), FVector2D(Me.X, Me.Y)) < 9.0; });
+		TomSeen = bSeen ? TomSeen + 0.25f : 0.f;
+		if (TomSeen > 4.f) { Say(TEXT("watched")); }
 		// Bir yerde oyalanmak: yanında kimse yokken.
 		const bool bStill = !bBike && !bDriving && !bSeated && FVector::DistSquared(Me, TomWas) < 0.04;
 		TomStill = bStill ? TomStill + 0.25f : 0.f;
