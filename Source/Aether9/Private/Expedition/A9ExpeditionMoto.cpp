@@ -85,7 +85,7 @@ void AA9ExpeditionController::EnterMoto()
 	const double X = MotoNow.X, Y = MotoNow.Y, Yaw = MotoNow.Yaw;
 	MotoNow = A9Moto::FState(); MotoNow.X = X; MotoNow.Y = Y; MotoNow.Yaw = Yaw; MotoNow.Lean = 0.12;
 	BikeNow = A9Bike::FState(); BikeNow.X = X; BikeNow.Y = Y; BikeNow.Yaw = Yaw; BikeNow.bReady = true;
-	WalkSpeed = FVector::ZeroVector; WalkYaw = 0.f; WalkPitch = -12.f; BikeSince = 0.f; BikeTurn = 0.f; BikeKick = 0.f; BikeFov = 88.f; MotoManual = 0.f; MotoSteps = 0;
+	WalkSpeed = FVector::ZeroVector; WalkYaw = 0.f; WalkPitch = -15.f; BikeSince = 0.f; BikeTurn = 0.f; BikeKick = 0.f; BikeFov = 88.f; MotoManual = 0.f; MotoSteps = 0;
 	for (int32 i = 0; i < BikeSounds; ++i)
 	{
 		static const TCHAR* const N[BikeSounds] = { TEXT("BK_Asfalt"), TEXT("BK_Cakil"), TEXT("BK_Cimen"), TEXT("BK_Ruzgar"), TEXT("DV_Lastik"), TEXT("DV_Islak"), TEXT("MT_Surt") };
@@ -101,7 +101,7 @@ void AA9ExpeditionController::EnterMoto()
 		UPoseableMeshComponent* C = NewObject<UPoseableMeshComponent>(this);
 		C->SetupAttachment(Moto.Fork);
 		C->SetSkinnedAssetAndUpdate(M);
-		if (UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Hands/Materials/M_HD_Surucu.M_HD_Surucu"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { for (int32 i = 0; i < C->GetNumMaterials(); ++i) { C->SetMaterial(i, Mat); } }
+		if (UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_HD_Surucu.M_HD_Surucu"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { for (int32 i = 0; i < C->GetNumMaterials(); ++i) { C->SetMaterial(i, Mat); } }
 		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		C->SetCastShadow(false);
 		C->SetBoundsScale(2.f);

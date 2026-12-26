@@ -125,7 +125,8 @@ namespace A9Moto
 		const double Uf = S.U * Cd + Wf * Sd, Nf = Wf * Cd - S.U * Sd;                                       // ön tekerleğin kendi yönündeki hızları
 		// Sürücünün parmağı: kilitlenen tekerleğin frenini gevşetir.
 		auto Ease = [&](double Slip) { return 1.0 - 0.85 * In.Help * Smooth(0.10, 0.32, -Slip); };
-		const double StopF = BrakeF * Clamp(In.BrakeF, 0.0, 1.0) * Ease(S.F.Slip), StopB = BrakeR * Clamp(In.BrakeR, 0.0, 1.0) * Ease(S.B.Slip);
+		const double Upright = 1.0 - 0.80 * In.Help * Smooth(0.10, 0.42, std::fabs(S.Lean));      // yatıkken ön freni yumuşatır: usta sürücü önce doğrulur
+		const double StopF = BrakeF * Clamp(In.BrakeF, 0.0, 1.0) * Ease(S.F.Slip) * Upright, StopB = BrakeR * Clamp(In.BrakeR, 0.0, 1.0) * Ease(S.B.Slip);
 		auto Roll = [&](FWheel& Q, const FTyre& T, double Along, double Cross, double Drv, double Stop, double I, double Camber)
 		{
 			const double Ref = std::fabs(Along) > 1.6 ? std::fabs(Along) : 1.6;

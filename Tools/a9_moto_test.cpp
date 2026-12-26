@@ -20,4 +20,5 @@ int main()
 	{ Run r(16, 0, 1, 0); r.In.Gas = .3; r.go(1); r.In.Turn = 1; r.go(2.5); printf("islak, yardimsiz, 16 m/s tam yatis: yatma %.1f %s\n", r.S.Lean * Deg, r.S.bDown ? "DUSTU" : "ayakta"); }
 	{ Run r(14, 0); r.In.Gas = .3; r.go(1); r.In.Turn = .7; r.go(2); r.In.BrakeR = 1; r.In.Help = 0; r.go(1.); printf("virajda arka fren kilidi: savrulma %.1f yatma %.1f %s\n", std::atan2(r.S.W, r.S.U) * Deg, r.S.Lean * Deg, r.S.bDown ? "DUSTU" : "ayakta"); }
 	{ Run r(0, 0); r.In.Gas = .25; for (int i = 0; i < 60; ++i) { r.go(.1); if (i % 10 == 0) printf("kalkis t %.1f hiz %.2f devir %.0f vites %d debriyaj %.2f yatma %.2f\n", r.T, r.S.U, r.S.Rpm, r.S.Gear, r.S.Clutch, r.S.Lean * Deg); } }
+	for (double h : { .85, .45, 0. }) for (double w : { 0., 1. }) for (double f : { .5, 1. }) { Run r(18, 0, w, h); r.In.Gas = .3; r.go(1); r.In.Turn = 1; r.go(2); double l = r.S.Lean * Deg, x0 = r.T; r.In.Gas = 0; r.In.BrakeF = f; r.In.BrakeR = f * .6; while (r.S.U > .5 && !r.S.bDown && r.T < x0 + 15) r.go(.02); printf("yatikken fren: yardim %.2f islak %.0f fren %.1f: yatma %.1f sonuc %s hiz %.1f sure %.1f\n", h, w, f, l, r.S.bDown ? "DUSTU" : "ayakta", r.S.U, r.T - x0); }
 }
