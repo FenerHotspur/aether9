@@ -12,7 +12,7 @@
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Gamepad/A9Gamepad.h"
-#include "Hands/A9HandRig.h"
+#include "Player/A9HandSubsystem.h"
 #include "Materials/MaterialInterface.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Rod, Log, All);
