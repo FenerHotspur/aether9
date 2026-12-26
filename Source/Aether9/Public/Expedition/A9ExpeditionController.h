@@ -685,7 +685,7 @@ private:
 	/** Trenin yolcusu: duran yolcu vagonunun yanında E ile binilir, istasyonda E ile inilir. */
 	bool NearCoach() const;
 	void BoardTrain(bool bOn);
-	void TickRide(float Dt);
+	void TickCoachRide(float Dt);
 	bool bAboard = false;
 	void PutOnRail(double S, double W, bool bBack);
 	FString RailText(float K);

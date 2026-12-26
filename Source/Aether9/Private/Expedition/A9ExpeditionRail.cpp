@@ -345,7 +345,7 @@ void AA9ExpeditionController::TickRail(float Dt)
 	const float Gust = 0.55f + 0.45f * FMath::PerlinNoise1D(Clock * 0.13f);
 	if (RailLoop.IsValidIndex(4)) { if (RailLoop[3]) { RailLoop[3]->SetVolumeMultiplier(0.13f); } if (RailLoop[4]) { RailLoop[4]->SetVolumeMultiplier(FMath::Max(0.001f, 0.22f * Gust)); } }
 	PoseTrain();
-	TickRide(Dt);
+	TickCoachRide(Dt);
 }
 
 /** Sınama ve geçiş: hattın S. metresine koyar; bBack kasabaya doğru baktırır. */
@@ -413,7 +413,7 @@ void AA9ExpeditionController::BoardTrain(bool bOn)
 	UE_LOG(LogA9Rail, Display, TEXT("[A9] TREN %s, vagon %.1f m"), bOn ? TEXT("binildi") : TEXT("inildi"), CoachS());
 }
 
-void AA9ExpeditionController::TickRide(float Dt)
+void AA9ExpeditionController::TickCoachRide(float Dt)
 {
 	if (!bAboard) { return; }
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
