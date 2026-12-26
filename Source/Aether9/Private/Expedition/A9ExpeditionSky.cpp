@@ -17,11 +17,11 @@ namespace
 {
 	constexpr double SoundSpeed = 343.0;
 	constexpr int32 SmokeMost = 72;
-	enum ESky { SkyBirds, SkyJets, SkyLiner, SkyHeli, SkyLaunch, SkySplash, SkyKinds };
-	const TCHAR* const SkyName[SkyKinds] = { TEXT("pelikan"), TEXT("jet"), TEXT("yolcu ucagi"), TEXT("helikopter"), TEXT("roket"), TEXT("kapsul") };
+	enum ESky { SkyBirds, SkyJets, SkyLiner, SkyHeli, SkyLaunch, SkySplash, SkyField, SkyBlack, SkyWhite, SkyKinds };
+	const TCHAR* const SkyName[SkyKinds] = { TEXT("pelikan"), TEXT("jet"), TEXT("yolcu ucagi"), TEXT("helikopter"), TEXT("roket"), TEXT("kapsul"), TEXT("inen ya da kalkan yolcu ucagi"), TEXT("siyah jet"), TEXT("beyaz delta") };
 	// ilk bekleme (en az, en çok) ve sonraki bekleme, saniye
-	const float SkyFirst[SkyKinds][2] = { { 12.f, 45.f }, { 60.f, 190.f }, { 25.f, 150.f }, { 90.f, 260.f }, { 260.f, 620.f }, { 420.f, 1000.f } };
-	const float SkyNext[SkyKinds][2] = { { 45.f, 140.f }, { 210.f, 560.f }, { 260.f, 640.f }, { 240.f, 620.f }, { 1300.f, 2700.f }, { 1700.f, 3400.f } };
+	const float SkyFirst[SkyKinds][2] = { { 12.f, 45.f }, { 60.f, 190.f }, { 25.f, 150.f }, { 90.f, 260.f }, { 260.f, 620.f }, { 420.f, 1000.f }, { 40.f, 130.f }, { 200.f, 520.f }, { 330.f, 800.f } };
+	const float SkyNext[SkyKinds][2] = { { 45.f, 140.f }, { 210.f, 560.f }, { 260.f, 640.f }, { 240.f, 620.f }, { 1300.f, 2700.f }, { 1700.f, 3400.f }, { 170.f, 420.f }, { 700.f, 1500.f }, { 900.f, 2000.f } };
 	const FVector2D ToSea(0.10, -0.995), ToPads(0.86, -0.51);      // deniz ve kuzeydeki rampalar: tünel ağzından kendi rampamıza ve onun ötesine
 
 	/** Uzak roketin yolu: itkiyle dikey kalkar, on beşinci saniyeden sonra denize doğru yatar. Saniyede bir nokta (aşağı yol, yükseklik, açı). */
@@ -74,7 +74,7 @@ namespace
 			R = FRotator(3.2 * FMath::Sin(T * 0.62), S.Seed * 360.0 + T * 1.5, 2.6 * FMath::Sin(T * 0.51 + 1.0));
 			return S.A + S.V * T + FVector(0.0, 0.0, FMath::Max(SplashFrom - SplashRate * T, 1.0));
 		default:
-			R = FRotator(1.0, Yaw, 0.0);
+			R = FRotator(S.Kind == SkyField ? (S.V.Z > 0.0 ? 11.0 : 3.0) : 1.0, Yaw, S.Kind == SkyLiner ? 0.0 : 0.8 * FMath::Sin(T * 0.37 + S.Seed * 6.0));
 			return S.A + S.V * T;
 		}
 	}
@@ -82,7 +82,7 @@ namespace
 
 UStaticMeshComponent* AA9ExpeditionController::SkyMesh(const TCHAR* Name)
 {
-	UStaticMeshComponent* C = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/SM_GK_")) + Name, Root, FTransform::Identity, false);
+	UStaticMeshComponent* C = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/SM_")) + (FCString::Strncmp(Name, TEXT("HV_"), 3) == 0 ? TEXT("") : TEXT("GK_")) + Name, Root, FTransform::Identity, false);
 	if (!C) { UE_LOG(LogA9Sky, Error, TEXT("[A9] EKSIK MODEL: SM_GK_%s"), Name); return nullptr; }
 	C->SetUsingAbsoluteLocation(true); C->SetUsingAbsoluteRotation(true); C->SetUsingAbsoluteScale(true);
 	return C;
@@ -126,12 +126,12 @@ void AA9ExpeditionController::StartSky(int32 Kind, const FVector& Toward)
 		break;
 	case SkyJets:
 		Cross(FMath::FRandRange(155.0, 205.0), 9500.0, FMath::FRandRange(350.0, 2200.0), FMath::FRandRange(420.0, 1100.0), Way);
-		for (int32 i = 0, N = FMath::RandBool() ? 2 : 1; i < N; ++i) { S.Part.Add(SkyMesh(TEXT("Jet"))); }
+		for (int32 i = 0, N = FMath::RandBool() ? 2 : 1; i < N; ++i) { S.Part.Add(SkyMesh(TEXT("HV_Avci"))); }
 		Loop = TEXT("SW_GK_Jet"); S.Power = 620.f;
 		break;
 	case SkyLiner:
 		Cross(235.0, 24000.0, FMath::FRandRange(1500.0, 7500.0), 8800.0, Way);
-		S.Part.Add(SkyMesh(TEXT("Yolcu")));
+		S.Part.Add(SkyMesh(TEXT("HV_Yolcu")));
 		Loop = TEXT("SW_GK_Jet"); S.Power = 900.f;
 		break;
 	case SkyHeli:
@@ -159,6 +159,29 @@ void AA9ExpeditionController::StartSky(int32 Kind, const FVector& Toward)
 		S.Part.Add(SkyMesh(TEXT("Kapsul")));
 		break;
 	}
+	case SkyField:
+	{
+		// Kıyının kuzeyindeki hava alanı: uçak üç derecelik yolla iner ya da sekiz dereceyle tırmanır; oyuncunun birkaç yüz metre yanından geçer.
+		const double Coast = FMath::Atan2(ToSea.Y, ToSea.X) + UE_HALF_PI;
+		FVector Go(FMath::Cos(Coast), FMath::Sin(Coast), 0.0);
+		if (FVector2D::DotProduct(FVector2D(Go), ToPads) < 0.0) { Go = -Go; }
+		const FVector Field = Go * 7200.0 + FVector(-Go.Y, Go.X, 0.0) * FMath::FRandRange(260.0, 900.0) * Side;
+		if (FMath::RandBool()) { S.V = Go * 71.0 - FVector(0.0, 0.0, 3.72); S.Life = 215.0; S.A = Field - S.V * S.Life; }
+		else { S.V = -Go * 86.0 + FVector(0.0, 0.0, 11.5); S.Life = 190.0; S.A = Field; }
+		S.Part.Add(SkyMesh(TEXT("HV_Yolcu"))); S.Part.Add(SkyMesh(TEXT("HV_YolcuTakim")));
+		Loop = TEXT("SW_GK_Jet"); S.Power = 330.f;
+		break;
+	}
+	case SkyBlack:
+		Cross(FMath::FRandRange(225.0, 265.0), 15000.0, FMath::FRandRange(500.0, 1900.0), FMath::FRandRange(700.0, 1700.0), Way);
+		S.Part.Add(SkyMesh(TEXT("HV_Siyah")));
+		Loop = TEXT("SW_GK_Jet"); S.Power = 1100.f;
+		break;
+	case SkyWhite:
+		Cross(FMath::FRandRange(165.0, 195.0), 13000.0, FMath::FRandRange(600.0, 1800.0), FMath::FRandRange(600.0, 1400.0), Way);
+		S.Part.Add(SkyMesh(TEXT("HV_Delta")));
+		Loop = TEXT("SW_GK_Jet"); S.Power = 1300.f;
+		break;
 	default: break;
 	}
 	S.Part.RemoveAll([](const TObjectPtr<UStaticMeshComponent>& C) { return C == nullptr; });
@@ -190,12 +213,12 @@ void AA9ExpeditionController::TickSkyShow(float Dt)
 	SkyWas = Cam;
 	const bool bStorm = StormNow > 0.f && AtHome() + AtTown() > 0;
 	int32 Big = 0;
-	for (const FA9SkyShow& S : SkyShows) { Big += S.Kind != SkyBirds && S.Kind != SkyLiner ? 1 : 0; }
+	for (const FA9SkyShow& S : SkyShows) { Big += S.Kind != SkyBirds && S.Kind != SkyLiner && S.Kind != SkyField ? 1 : 0; }
 	for (int32 k = 0; k < SkyWait.Num(); ++k)
 	{
 		SkyWait[k] -= Dt;
 		if (SkyWait[k] > 0.f) { continue; }
-		const bool bBusy = (k != SkyBirds && k != SkyLiner && Big >= 2) || (bStorm && k != SkyHeli) || (k == SkyBirds && Dawn > 0.75f) || SkyShows.ContainsByPredicate([k](const FA9SkyShow& S) { return S.Kind == k; });
+		const bool bBusy = (k != SkyBirds && k != SkyLiner && k != SkyField && Big >= 2) || (bStorm && k != SkyHeli) || (k == SkyBirds && Dawn > 0.75f) || SkyShows.ContainsByPredicate([k](const FA9SkyShow& S) { return S.Kind == k; });
 		if (bBusy) { SkyWait[k] = FMath::FRandRange(15.f, 50.f); continue; }
 		SkyWait[k] = FMath::FRandRange(SkyNext[k][0], SkyNext[k][1]);
 		StartSky(k, FVector::ZeroVector);
@@ -264,6 +287,7 @@ void AA9ExpeditionController::TickSkyShow(float Dt)
 					C->SetCustomPrimitiveDataFloat(6, static_cast<float>((1.0 - 0.75 * Thin) * 2.2));
 				}
 			}
+			if (S.Kind == SkyField && i == 1) { bShow = S.V.Z < 0.0 ? S.T > 60.0 : S.T < 9.0; }      // iniş takımı inişe yakın açılır, kalkıştan sonra kapanır
 			C->SetWorldTransform(At);
 			C->SetVisibility(bShow);
 			const double Far = FVector::Dist(P, Cam);

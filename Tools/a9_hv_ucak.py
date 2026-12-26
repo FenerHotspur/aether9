@@ -142,4 +142,60 @@ def yolcu():                                                                 # �
     s.boru([(X(130),0,.42),(X(130),0,1.8)],[.07,.10],'celik',10);s.boru([(X(130),-.25,.42),(X(130),.25,.42)],.05,'celik',8)
     for e in(1,-1): P=[(X(112),e*.40,.95),(X(146),e*.40,.95),(X(146),e*.36,1.55),(X(112),e*.36,1.55)];s.d(P,'beyaz');s.d(P[::-1],'beyaz')
     s.yaz('SM_HV_YolcuTakim',False)
+def halka(s,KS,uv,n=30,ust=2.4,alt=1.1,uc=(0,0)):                               # kenarı (chine) yanlara yayılan gövde: KS (x, üst, orta, alt, yarı en)
+    H=[]
+    for x,zt,zo,zb,hw in KS:
+        hw=max(hw,.004);T=[math.cos(math.pi*k/(n//2)) for k in range(n//2+1)];H.append([(x,t*hw,zo+(zt-zo)*(1-t*t)*math.exp(-ust*t*t)) for t in T]+[(x,t*hw,zo-(zo-zb)*(1-abs(t)**1.5)*math.exp(-alt*t*t)) for t in T[-2:0:-1]])
+    m=len(H[0])
+    for i in range(len(H)-1):
+        for j in range(m):
+            e=(j+1)%m;P=[H[i][j],H[i+1][j],H[i+1][e],H[i][e]];N=np.cross(np.subtract(P[2],P[0]),np.subtract(P[3],P[1]));N=N/(np.linalg.norm(N)+1e-12);s.q(P,uv(P,N))
+def iki_yuz(s,f,yan,plan,M,cx,zemin_,cy,olc):                                  # yandan ve üstten paftayı atlasa koy; uv işlevlerini döndür
+    I=cv2.imread(P_+f);k1,k2=olc;(a0,b0,a1,b1),(c0,d0,c1,d1)=yan,plan
+    s.koy('yan',cv2.resize(I[b0:b1,a0:a1],None,fx=k1,fy=k1,interpolation=cv2.INTER_CUBIC),0,0,120);s.koy('plan',cv2.resize(I[d0:d1,c0:c1],None,fx=k2,fy=k2,interpolation=cv2.INTER_CUBIC),0,int((b1-b0)*k1)+8,120)
+    yu=lambda p:s.u('yan',(cx-p[0]*M-a0)/(a1-a0),(zemin_-p[2]*M-b0)/(b1-b0));pu=lambda p:s.u('plan',(cx-p[0]*M-c0)/(c1-c0),(cy-p[1]*M-d0)/(d1-d0));return I,yu,pu
+def siyah():                                                                  # titanyum araştırma jeti: yandan ve üstten pafta aynı ölçekte, 43 piksel = 1 m
+    s=Is('Siyah',4096,2560);ortak(s);M=43.;I,yu,pu=iki_yuz(s,'duz_siyah_jet.jpg',(86,238,1498,490),(86,642,1498,1386),M,800,573,1014,(2.6,2.45));X=lambda a:(800-a)/M;Z=lambda b:(573-b)/M
+    uv=lambda P,N:[pu(p) for p in P] if abs(N[2])>.40 or P[0][0]<X(700) else [yu(p) for p in P];ka=lambda P,N:[pu(p) for p in P];fi=lambda P,N:[yu(p) for p in P]
+    G=[(146,445,446,447,1),(170,436,445,454,14),(200,424,444,460,27),(250,410,443,467,43),(292,400,443,470,53),(310,388,443,472,57),(325,377,443,472,60),(345,371,443,473,64),(400,369,443,474,70),(460,370,443,475,75),(520,372,443,475,78),(640,373,443,476,79),(760,373,443,476,79),(850,373,443,476,72),(1000,374,443,474,62),(1150,376,443,472,56),(1280,386,443,468,48),(1380,403,443,463,38),(1440,419,440,455,22),(1480,430,436,445,8),(1493,435,436,438,1)]
+    halka(s,[(X(a),Z(b),Z(o),Z(c),d/M) for a,b,o,c,d in G],uv,n=36,ust=1.9)
+    for g in(1,-1):
+        c=g*178/M;B=[(856,402,482,40),(880,397,484,42),(950,389,486,43),(1050,382,485,43),(1150,377,483,43),(1240,375,480,43),(1332,378,474,41),(1336,383,470,39),(1388,388,465,36)]
+        nu=lambda P,N:[pu((p[0],p[1],0)) for p in P] if abs(N[2])>.75 else [yu(p) for p in P]
+        s.govde([(X(a),Z(b),Z(d_),e/M) for a,b,d_,e in B],nu,cy=c,uc=(0,0),n=28,us=2.);s.govde([(X(856),Z(402),Z(482),40/M),(X(862),Z(407),Z(477),35/M),(X(930),Z(412),Z(472),30/M)],lambda P,N:[s.u('koyu',.5,.5)]*4,cy=c,uc=(0,1),n=28,us=2.)
+        s.govde([(X(764),Z(442),Z(444),.5/M),(X(800),Z(431),Z(454),11/M),(X(857),Z(414),Z(470),27/M),(X(900),Z(422),Z(462),20/M)],fi,cy=c,uc=(0,0),n=22,us=2.);s.govde([(X(1388),Z(391),Z(462),33/M),(X(1330),Z(398),Z(456),28/M)],lambda P,N:[s.u('koyu',.5,.5)]*4,cy=c,uc=(0,1),n=24,us=2.)
+        W=[(50,770,1440,.42),(78,772,1428,.40),(138,878,1370,.34),(178,900,1360,.5),(218,866,1378,.42),(232,900,1387,.36),(246,955,1388,.30),(256,1050,1386,.26),(260,1118,1385,.24),(300,1196,1374,.17),(345,1275,1362,.10),(364,1312,1348,.05)]
+        s.kanat([((X(a),g*y/M,Z(443)),(X(b),g*y/M,Z(443)),t) for y,a,b,t in W],ka)
+        yk=lambda z:g*(178/M-(z-Z(378))*.20);F=[(1140,1386,386,.20),(1152,1388,374,.18),(1172,1395,358,.15),(1258,1370,243,.05)];s.kanat([((X(a),yk(Z(z)),Z(z)),(X(b),yk(Z(z)),Z(z)),t) for a,b,z,t in F],fi,eks='y')
+    s.boru([(X(88),0,Z(447)),(X(150),0,Z(446))],[.015,.05],'celik',7);s.yaz('SM_HV_Siyah')
+    for g in(1,-1):
+        for o in(-.40,0,.40): s.teker((X(1040),g*2.85+o,.42),.42,.26)
+        s.boru([(X(1040),g*2.85,.42),(X(1040),g*2.80,2.5)],[.10,.14],'celik',10);s.boru([(X(1040),g*3.35,.42),(X(1040),g*2.35,.42)],.06,'celik',8);s.boru([(X(1040),g*2.8,1.4),(X(1040),g*1.6,2.4)],.05,'celik',7);s.teker((X(541),g*.27,.36),.36,.22)
+        P=[(X(1002),g*3.18,.9),(X(1057),g*3.18,.9),(X(1057),g*3.05,2.4),(X(1002),g*3.05,2.4)];s.d(P,'celik');s.d(P[::-1],'celik')
+    s.boru([(X(541),0,.36),(X(541),0,2.3)],[.08,.11],'celik',10);s.boru([(X(541),-.3,.36),(X(541),.3,.36)],.05,'celik',8);s.boru([(X(545),0,1.6),(X(603),0,2.3)],.05,'celik',7);s.yaz('SM_HV_SiyahTakim',False)
+def delta():                                                                  # altı motorlu beyaz delta araştırma uçağı; iki görünüş aynı ölçekte, 26 piksel = 1 m
+    s=Is('Delta',4096,3072);ortak(s);s.renk('beyazb',(214,212,206),120);M=26.;I,yu,pu=iki_yuz(s,'duz_beyaz_delta.jpg',(64,1004,1492,1230),(64,120,1496,930),M,800,1308,524,(2.8,2.75));X=lambda a:(800-a)/M;Z=lambda b:(1308-b)/M
+    uv=lambda P,N:[pu(p) for p in P] if N[2]>.60 else [yu((p[0],0,max(p[2],Z(1150)))) for p in P];ka=lambda P,N:[pu(p) for p in P];fi=lambda P,N:[yu(p) for p in P];bz=lambda P,N:[s.u('beyazb',.5,.5)]*len(P);ky=lambda P,N:[s.u('koyu',.5,.5)]*len(P)
+    G=[(120,1137,1140,1),(150,1128,1149,13),(200,1117,1153,25),(250,1107,1154,32),(270,1099,1154,34),(295,1086,1153,37),(320,1079,1152,38),(400,1071,1152,40),(500,1072,1152,41),(600,1072,1153,41),(700,1077,1156,40),(850,1090,1159,36),(1000,1106,1160,29),(1150,1121,1160,21),(1250,1132,1158,15),(1360,1147,1158,5)]
+    s.govde([(X(a),Z(b),Z(c),d/M) for a,b,c,d in G],uv,uc=(0,0),n=30,us=2.1);s.boru([(X(66),0,Z(1140)),(X(124),0,Z(1138))],[.02,.06],'celik',7)
+    s.govde([(X(800),Z(1157),Z(1222),108/M),(X(900),Z(1157),Z(1224),124/M),(X(1200),Z(1157),Z(1223),126/M),(X(1310),Z(1157),Z(1219),126/M),(X(1396),Z(1158),Z(1208),124/M)],lambda P,N:[yu(p) for p in P] if abs(N[2])<.6 else bz(P,N),uc=(1,1),n=32,us=9.)
+    for y0,y1,b0 in((-4,4,1212),(70,76,1212),(-76,-70,1212)):                 # ortadaki kama ve hava alığının yan duvarları
+        P=[[(X(a),y/M*(k if a>700 else 1.),Z(z)) for z in(1158,b)] for a,b,k in((668,b0,1),(802,1222,1.38 if y0 not in(-4,) else 2.6)) for y in(y0,y1)];A_,B_,C_,D_=P[0],P[1],P[2],P[3]
+        s.q([A_[0],C_[0],C_[1],A_[1]][::-1],[yu(p) for p in(A_[0],C_[0],C_[1],A_[1])][::-1]);s.q([B_[0],D_[0],D_[1],B_[1]],[yu(p) for p in(B_[0],D_[0],D_[1],B_[1])]);s.d([A_[0],B_[0],B_[1],A_[1]],'beyazb');s.d([A_[0],B_[0],B_[1],A_[1]][::-1],'beyazb')
+    q_=[(X(668),-76/M,Z(1212)),(X(802),-108/M,Z(1222)),(X(802),108/M,Z(1222)),(X(668),76/M,Z(1212))]
+    for e in(1,-1): s.d([(x,y,z+e*.03) for x,y,z in q_][::-e],'beyazb')
+    for g in(1,-1):
+        LE=lambda y:float(np.interp(y,(0,40,75,254,398),(600,690,800,1121,1421)));W=[(8,1446,.95),(40,1446,.9),(75,1446,.8),(121,1446,.65),(123,1472,.64),(180,1472,.5),(254,1472,.32),(330,1472,.20),(398,1472,.07)]
+        s.kanat([((X(LE(y)),g*y/M,Z(1155)),(X(b),g*y/M,Z(1155)),t) for y,b,t in W],ka);s.kanat([((X(a),g*y/M,Z(1095)),(X(b),g*y/M,Z(1095)),t) for y,a,b,t in((30,352,498,.26),(41,360,497,.24),(124,422,478,.08))],ka)
+        s.kanat([((X(a),g*112/M,Z(z)),(X(b),g*112/M,Z(z)),t) for a,b,z,t in((1255,1461,1153,.40),(1263,1462,1146,.38),(1420,1485,1008,.12))],fi,eks='y')
+        for y in(.79,2.37,3.95): s.govde([(X(1392),Z(1168),Z(1209),.72),(X(1412),Z(1168),Z(1208),.70),(X(1440),Z(1171),Z(1206),.62)],lambda P,N:[s.u('is',.5,.5)]*4,cy=g*y,uc=(0,0),n=16,us=2.);s.govde([(X(1440),Z(1172),Z(1205),.58),(X(1400),Z(1175),Z(1202),.5)],ky,cy=g*y,uc=(0,1),n=16,us=2.)
+    s.yaz('SM_HV_Delta')
+    for g in(1,-1):
+        for a in(1057,1105):
+            for o in(-.42,.42): s.teker((X(a),g*4.1+o,.76),.76,.42)
+            s.boru([(X(a),g*3.6,.76),(X(a),g*4.6,.76)],.09,'celik',8)
+            
+        s.boru([(X(1057),g*4.1,.76),(X(1105),g*4.1,.76)],.12,'celik',9);s.boru([(X(1078),g*4.1,.76),(X(1078),g*4.1,3.4)],[.16,.22],'celik',12);s.boru([(X(1078),g*4.1,2.0),(X(1105),g*4.1,3.3)],.07,'celik',7);s.teker((X(745),g*.42,.62),.62,.34)
+        P=[(X(1034),g*4.5,1.9),(X(1052),g*4.5,1.9),(X(1052),g*4.4,3.4),(X(1034),g*4.4,3.4)];s.d(P,'beyazb');s.d(P[::-1],'beyazb')
+    s.boru([(X(745),0,.62),(X(742),0,3.2)],[.11,.15],'celik',10);s.boru([(X(745),-.45,.62),(X(745),.45,.62)],.08,'celik',8);s.boru([(X(742),0,2.0),(X(772),0,3.2)],.06,'celik',7);s.yaz('SM_HV_DeltaTakim',False)
 {k:v for k,v in globals().items() if callable(v)}[sys.argv[1]]()

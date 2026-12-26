@@ -14,3 +14,6 @@ Visual benchmark: Half-Life: Alyx + For All Mankind.
 The airport must feel like a real NASA facility where thousands of people work and aviation operations continue independently of the player.
 Create original, detailed 4K UHD asset references with Gemini Nano Banana, ready for Unreal Engine 5 production.
 (Not: işaretler Cape Halcyon'undur; NASA amblemi ve adı kullanılmaz. Resimleri sahibi kendi aracında üretir.)
+
+SAHİBİN KARARI (16:12): "Uçaklar şimdilik operational olmasın, zaman kaybı, [d]aha sonra yaparız, otonom kendi kendilerine uçsunlar evreni canlı tutmak için." -> Oyuncu uçak kullanmaz, binmez; uçaklar kendi yollarında uçar. Ayrıntılı havaalanı sonraya.
+SAHİBİN KARARI (16:14): "Hava limanı en son iş öncelikleri biliyorsun zaten." -> havaalanı en sona; önce göl, gök, kasaba, SILO-4, görsel onarım.
