@@ -11,7 +11,7 @@ for i,(p,k_) in enumerate((([(3,72),(302,92),(302,172),(3,172)],1.5),([(3,196),(
 # --- yüzeyler
 N=508
 yuzey('parke',2,446,1016,N,Y2('parke',1016,N,.86),92);yuzey('siva',1026,446,N,N,Y2('siva',N,N,1.0)*np.float32((.90,.98,1.05)),205);yuzey('karo',1538,446,N,N,Y2('karo0',N,N,1.),110)
-yuzey('lambri',2050,446,900,300,Y2('lambri',900,500,.92)[60:360],130);yuzey('pano',2050,750,900,204,Y2('lambri',900,500,.62)[150:354],140)
+yuzey('lambri',2050,446,900,300,Y2('lambri',900,500,.92)[60:360],130);yuzey('pano',2050,750,900,204,Y2('lambri',900,500,.90)[150:354],140)
 mv=np.float32((60,84,150));kr=np.float32((104,136,160));ye=np.float32((78,104,104));t=np.zeros((N,N,3),'f');x_=np.arange(N)/N*4%1       # kırmızı kahve, zeytin, krem ekose
 def ser(m): a=np.zeros((N,3),'f');a[:]=mv;a[m<.34]=ye;a[(m>.42)&(m<.47)]=kr;a[(m>.86)&(m<.90)]=kr;a[(m>.62)&(m<.645)]=(40,48,60);return a
 wa,we=ser(x_),ser(np.arange(N)/N*4%1);do_=((np.add.outer(np.arange(N),np.arange(N))//2)%2)[...,None];t=np.where(do_,wa[None],we[:,None])*(1+.07*ncd(N,N,1.1)+.05*ncd(N,N,30))[...,None];yuzey('ekose',2954,446,N,N,cv2.GaussianBlur(t,(0,0),.7),240)
@@ -121,7 +121,7 @@ def donkol():                                                                   
     for i in range(n): a0,a1=(-.95+1.9*i/n),(-.95+1.9*(i+1)/n);f=lambda a,z,r:(-r*math.cos(a)+.03,r*math.sin(a)*.98,z);[q(P,[bol('deri',*t) for t in((i/n,1),((i+1)/n,1),((i+1)/n,0),(i/n,0))][::s]) for P,s in(([f(a0,.62,.27),f(a1,.62,.27),f(a1,1.02,.31),f(a0,1.02,.31)],1),([f(a0,.62,.30),f(a1,.62,.30),f(a1,1.02,.34),f(a0,1.02,.34)][::-1],-1))]
     for s in(1,-1): boru([(-.20,s*.27,.50),(-.20,s*.30,.70),(.20,s*.30,.72),(.22,s*.27,.50)],.020,'ceviz',6)
     tor((0,0,.10),(0,0,1),[(0,.035),(.32,.03)],'koyu',10);[boru([(0,0,.13),(.30*math.cos(a),.30*math.sin(a),.05)],.024,'ceviz',6) for a in(.4,1.97,3.54,5.11)]
-yer(donkol,DX+.05,DY-.80,0,math.pi/2+.35);dose_('kilim',(1.1,2.6,.012),(1,0,0),(0,1,0),2.2,1.5,2.2,1.5)
+yer(donkol,DX+.05,DY-.80,0,math.pi/2+.35);[q([(2.2,3.3,.011),(2.2+1.15*math.cos(t0),3.3+.75*math.sin(t0),.011),(2.2+1.15*math.cos(t1),3.3+.75*math.sin(t1),.011)],[bol('kilim',.5,.5)]+[bol('kilim',.5+.49*math.cos(t),.5+.49*math.sin(t)) for t in(t0,t1)]) for t0,t1 in((2*math.pi*i/36,2*math.pi*(i+1)/36) for i in range(36))]
 def cerc(ad,c,u,w,h,cer='koyuahsap',o=.03):                                     # duvarda çerçeve: c merkez (duvar yüzünde), u sağa
     c,u=np.array(c,float),np.array(u,float);v=np.array((0,0,1.));n=np.cross(u,v);ku(c+n*o/2,np.abs(u)*(w+.09)+np.abs(n)*o+v*(h+.09),cer);p=c+n*(o+.002);res(ad,[p-u*w/2-v*h/2,p+u*w/2-v*h/2,p+u*w/2+v*h/2,p-u*w/2+v*h/2])
 cerc('cizim0',(X0,1.95,1.62),(0,1,0),.66,.48);cerc('cizim1',(.52,YL,1.62),(1,0,0),.60,.44)
