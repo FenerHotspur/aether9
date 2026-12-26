@@ -38,7 +38,8 @@ namespace
 	const FVector ParkRound[] = { { 127.0, 24.5, 0.75 }, { 111.8, 20.5, 0.85 }, { 136.2, 17.2, 0.85 }, { 121.6, 34.6, 0.85 }, { 143.6, 20.8, 0.85 }, { 134.2, 37.2, 0.75 }, { 113.2, 37.0, 0.75 }, { 143.8, 43.6, 0.45 }, { 153.6, 36.0, 0.45 },
 		{ 129.16, 29.34, 0.62 }, { 123.28, 28.27, 0.62 }, { 128.5, 19.42, 0.62 }, { 131.56, 21.81, 0.62 }, { 136.4, 28.9, 0.62 }, { 141.3, 25.4, 0.62 }, { 120.7, 16.0, 0.62 }, { 123.6, 30.4, 0.26 }, { 139.2, 29.6, 0.26 }, { 119.2, 14.6, 0.26 },
 		{ 123.2, 27.0, 0.42 }, { 130.9, 22.6, 0.42 }, { 120.4, 25.6, 0.10 }, { 125.6, 31.8, 0.10 }, { 133.8, 24.4, 0.10 }, { 129.0, 17.4, 0.10 } };      // gövde, bank, sepet, masa, direk: yer ve yarıçap
-	struct FParkGreen { const TCHAR* Mesh; bool bShadow; float Cull; TArray<FVector4> At; };      // x, y, yaw, boy
+	struct FParkSpot { double X, Y, Yaw, Size; };
+	struct FParkGreen { const TCHAR* Mesh; bool bShadow; float Cull; FParkSpot At[8]; };      // boyu 0 olan yer boştur
 	bool InPark(double X, double Y, double Grow) { return X > 106.5 + Grow && X < 158.0 - Grow && Y > 0.0 && Y < 51.0 - Grow; }
 	bool OnParkWay(double X, double Y)
 	{
@@ -148,7 +149,7 @@ void AA9ExpeditionController::BuildTown()
 		C->SetCastShadow(G.bShadow);
 		C->SetCullDistances(static_cast<int32>(G.Cull * 0.9f), static_cast<int32>(G.Cull));
 		C->RegisterComponent();
-		for (const FVector4& At : G.At) { FTransform T = TownPlace(At.X, At.Y, At.Z, -0.03); T.SetScale3D(FVector(At.W)); C->AddInstance(T); }
+		for (const FParkSpot& At : G.At) { if (At.Size > 0.0) { FTransform T = TownPlace(At.X, At.Y, At.Yaw, -0.03); T.SetScale3D(FVector(At.Size)); C->AddInstance(T); } }
 		ParkGreen.Add(C);
 	}
 	for (const FVector2D& P : ParkLamps)
