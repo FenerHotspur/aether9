@@ -24,7 +24,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Mocr, Log, All);
 namespace
 {
 	const FVector2D ChairHome(-1.67, 0.79);                                       // Tools/a9_gm_merkez.py YER
-	constexpr double ChairHomeYaw = -98.6, ChairR = 0.30;                         // model yüzü -Y; konsola (+X) bakar
+	constexpr double ChairHomeYaw = 81.4, ChairR = 0.30;                         // model yüzü -Y; konsola (+X) bakar
 	constexpr int32 MapW = 1536, MapH = 664;
 	constexpr double LatSpan = 77.8, OrbitUp = 300.0, OrbitTilt = 28.5, EarthR = 6371.0, EarthMu = 398600.4;
 	struct FStation { const TCHAR* Name; double Lat, Lon; };
