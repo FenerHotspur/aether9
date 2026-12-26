@@ -97,6 +97,15 @@ def pencere(P,eks):                                                            #
     for d in L: V+=[(q_[0],d,q_[1]) if eks=='y' else (-1.2+d,q_[0],q_[1]) for q_ in Q]
     return nes('p',V,[tuple(range(m)),tuple(range(m,2*m))]+[(i,(i+1)%m,m+(i+1)%m,m+i) for i in range(m)],'siyah')
 oy(kb,pencere([(-.79,1.115),(-.985,1.625),(-1.54,1.625),(-1.625,1.115)],'y'));oy(kb,pencere([(-.76,1.12),(.76,1.12),(.69,1.635),(-.69,1.635)],'x'));oy(kb,pencere([(-.66,1.17),(.66,1.17),(.62,1.60),(-.62,1.60)],'a'));pah(kb,.007,2,.6)
+# içerisi camdan görünür: tek sıra kanepe, direksiyon, dikiz aynası (yakıttan sonra araca bakınca kara kutu durmasın)
+pah(kutu((-1.55,0,1.21),(.16,1.36,.36),'kasa',0),.05,3,.7);kutu((-.80,0,1.125),(.16,1.40,.05),'siyah',.01);kutu((-1.06,0,1.60),(.02,.22,.055),'krom',.006)
+_V=[];_F=[];_e=math.radians(58)
+for i in range(28):
+    for j in range(6): a_=2*math.pi*i/28;b_=2*math.pi*j/6;_r=.195+.013*math.cos(b_);_h=.013*math.sin(b_);_x,_y=_r*math.cos(a_),_r*math.sin(a_);_V.append((-1.06+_x*math.cos(_e)-_h*math.sin(_e),.42+_y,1.16+_x*math.sin(_e)+_h*math.cos(_e)))
+for i in range(28):
+    for j in range(6): _F.append((i*6+j,((i+1)%28)*6+j,((i+1)%28)*6+(j+1)%6,i*6+(j+1)%6))
+nes('dir',_V,_F,'siyah')
+_b=bmesh.new();_b.from_mesh(ic.data);bmesh.ops.delete(_b,geom=[f for f in _b.faces if abs(f.normal.z)>.8],context='FACES');_b.to_mesh(ic.data);_b.free()
 # ızgara, farlar, tampon: yatay tek çubuk ve ortada yalıçapkını kanadı gibi kırık; gerçek bir modele ait değil
 kutu((.735,0,.76),(.02,1.60,.26),'siyah',0);[kutu((.755,0,z),(.022,1.10,.016),'izgara',.004) for z in(.675,.718,.804,.847)];kutu((.768,0,.761),(.03,1.60,.034),'krom',.008)
 for s in(-1,1):
@@ -124,6 +133,7 @@ don((-.60,-.86,1.05),'z',[(.012,0),(.010,.03),(.0032,.04),(.0022,.82)],'krom',8)
 kutu((-2.15,-.50,.72),(.40,.36,.20),'kasa',.014);don((-3.55,.52,.62),'z',[(.15,0),(.155,.02),(.155,.40),(.14,.43),(.05,.445),(.05,.475)],'sari',24);kutu((-3.5,-.60,.66),(.26,.12,.09),'kasa',.01)
 # ------------------------------------------------ birleştir, UV
 bpy.ops.object.select_all(action='DESELECT');D=[]
+MT=bpy.data.materials.new('DV_Kamyonet');CM=bpy.data.materials.new('DV_Cam')
 for o in PAR:
     me=o.data;l=me.uv_layers.new(name='UV0');r_=o['renk'];bb=[min(v.co[i] for v in me.vertices) for i in range(3)],[max(v.co[i] for v in me.vertices) for i in range(3)]
     for f in me.polygons:
@@ -138,15 +148,15 @@ for o in PAR:
             elif r_=='plaka': w=bol('plaka',.5-c.y/.32 if n.x<0 else 0,.5-(c.z-.51)/.115)
             else: d=[max(bb[1][k]-bb[0][k],1e-4) for k in range(3)];a_=[(c[k]-bb[0][k])/d[k] for k in range(3)];w=bol(r_,a_[0] if abs(n.x)<.7 else a_[1],a_[2] if abs(n.z)<.7 else a_[1])
             l.data[i].uv=w
-    me.materials.clear();o.select_set(True)
-MT=bpy.data.materials.new('DV_Kamyonet');bpy.context.view_layer.objects.active=PAR[0];bpy.ops.object.join();o=bpy.context.object;o.name=o.data.name='SM_DV_Kamyonet';o.data.materials.append(MT)
+    me.materials.clear();me.materials.append(CM if o is ic else MT);o.select_set(True)
+bpy.context.view_layer.objects.active=PAR[0];bpy.ops.object.join();o=bpy.context.object;o.name=o.data.name='SM_DV_Kamyonet'
 for f in o.data.polygons: f.use_smooth=True
 b=bmesh.new();b.from_mesh(o.data);[e.__setattr__('smooth',e.calc_face_angle(0)<.62) for e in b.edges];b.to_mesh(o.data);b.free()
 gp=bpy.data.meshes.new('gp');gp.from_pydata([(-4.45,-1.35,.012),(1.15,-1.35,.012),(1.15,1.35,.012),(-4.45,1.35,.012)],[],[(0,1,2,3)]);l=gp.uv_layers.new(name='UV0');[setattr(l.data[i],'uv',t) for i,t in enumerate(((0,0),(1,0),(1,1),(0,1)))];gp.materials.append(bpy.data.materials.new('TN_Golge'));go_=bpy.data.objects.new('gp',gp);sc.collection.objects.link(go_)      # yerdeki temas gölgesi
 bpy.ops.object.select_all(action='DESELECT');go_.select_set(True);o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.object.join();o=bpy.context.object
 cv2.imwrite(K+'T_DV_Kamyonet.png',A);print('üçgen',sum(len(p.vertices)-2 for p in o.data.polygons),[tuple(round(c,2) for c in o.bound_box[i]) for i in(0,6)])
 if 'bak' in sys.argv:
-    im=bpy.data.images.load(K+'T_DV_Kamyonet.png');im.alpha_mode='CHANNEL_PACKED';MT.use_nodes=True;t=MT.node_tree;p=t.nodes['Principled BSDF'];x=t.nodes.new('ShaderNodeTexImage');x.image=im;t.links.new(x.outputs[0],p.inputs[0]);t.links.new(x.outputs[1],p.inputs['Roughness']);p.inputs['Metallic'].default_value=.15
+    im=bpy.data.images.load(K+'T_DV_Kamyonet.png');im.alpha_mode='CHANNEL_PACKED';MT.use_nodes=True;t=MT.node_tree;p=t.nodes['Principled BSDF'];x=t.nodes.new('ShaderNodeTexImage');x.image=im;t.links.new(x.outputs[0],p.inputs[0]);t.links.new(x.outputs[1],p.inputs['Roughness']);p.inputs['Metallic'].default_value=.15;CM.use_nodes=True;_p=CM.node_tree.nodes['Principled BSDF'];_p.inputs['Alpha'].default_value=.22;_p.inputs['Roughness'].default_value=.05;_p.inputs[0].default_value=(.3,.4,.45,1)
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];sk=w.node_tree.nodes.new('ShaderNodeTexSky');w.node_tree.links.new(sk.outputs[0],bg.inputs[0]);sk.sun_elevation=.6;sk.sun_rotation=2.4;bg.inputs[1].default_value=.12
     bpy.ops.mesh.primitive_plane_add(size=60);z=bpy.context.object;zm=bpy.data.materials.new('z');zm.use_nodes=True;zm.node_tree.nodes['Principled BSDF'].inputs[0].default_value=(.16,.16,.155,1);z.data.materials.append(zm)
     c=bpy.data.cameras.new('c');q=bpy.data.objects.new('c',c);sc.collection.objects.link(q);sc.camera=q;c.lens=50;from mathutils import Vector
@@ -157,7 +167,7 @@ o.data.transform(__import__('mathutils').Matrix.Scale(100,4));bpy.ops.object.sel
 bpy.ops.export_scene.fbx(filepath=K+'SM_DV_Kamyonet.fbx',use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP')
 
 # ------------------------------------------------ sürücü yeri (SM_DV_Kabin4): minibüsün göğsü, direksiyon yeri ve koltukları -0,82 m geri, -0,25 m aşağı; önde bu aracın kaputu, arkada camdan kasası görünür
-OTE=(-.82,0,-.25);me=o.data;b=bmesh.new();b.from_mesh(me);bmesh.ops.delete(b,geom=[f for f in b.faces if f.material_index==1 or -185<f.calc_center_median().x<-59 or (f.calc_center_median().x>-59 and f.calc_center_median().z<70)],context='FACES');b.to_mesh(me);b.free();o.name=me.name='SM_DV_Kabin4'
+OTE=(-.82,0,-.25);me=o.data;b=bmesh.new();b.from_mesh(me);bmesh.ops.delete(b,geom=[f for f in b.faces if me.materials[f.material_index].name.startswith(('TN_Golge','DV_Cam')) or -185<f.calc_center_median().x<-59 or (f.calc_center_median().x>-59 and f.calc_center_median().z<70)],context='FACES');b.to_mesh(me);b.free();o.name=me.name='SM_DV_Kabin4'
 bpy.ops.import_scene.fbx(filepath=K+'SM_DV_Kabin.fbx');v=[x for x in bpy.context.selected_objects if x.type=='MESH'][0];bpy.context.view_layer.objects.active=v;bpy.ops.object.transform_apply(location=False,rotation=True,scale=True);k_=max(abs(c.co.x) for c in v.data.vertices);Q=100. if k_<20 else 1.;v.data.transform(__import__('mathutils').Matrix.Scale(Q,4))
 b=bmesh.new();b.from_mesh(v.data);b.verts.ensure_lookup_table();bmesh.ops.delete(b,geom=[f for f in b.faces if f.calc_center_median().x<-96 or abs(f.calc_center_median().y)>93],context='FACES')
 for q in b.verts: q.co.x+=OTE[0]*100;q.co.z+=OTE[2]*100
