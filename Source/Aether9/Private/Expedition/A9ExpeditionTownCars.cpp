@@ -160,7 +160,9 @@ void AA9ExpeditionController::BumpTraffic(int32 Which, double Speed)
 {
 	if (!TownMove.IsValidIndex(Which)) { return; }
 	FA9TownCar& C = TownMove[Which];
-	C.V = 0.f; C.Dive = -FMath::Clamp(static_cast<float>(Speed) * 0.25f, 0.f, 1.6f); C.Held = FMath::Max(C.Held, 3.2f);
+	C.V = 0.f;
+	if (Speed < 0.5) { return; }      // dayanıp gaza basmak yeni bir çarpma değildir
+	C.Dive = -FMath::Clamp(static_cast<float>(Speed) * 0.25f, 0.f, 1.6f); C.Held = FMath::Max(C.Held, 3.2f);
 	UE_LOG(LogA9TownCar, Display, TEXT("[A9] CARPISMA sedan %d, %.1f m/s"), Which, Speed);
 }
 
