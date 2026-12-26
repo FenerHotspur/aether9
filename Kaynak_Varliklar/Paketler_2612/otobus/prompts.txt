@@ -1,0 +1,18 @@
+AETHER9 - 1969-1979 NASA Shuttle Bus Interior Pack
+
+=======================================================
+
+FILE: 01_shuttle_bus_driver_cockpit_pov.jpg
+CATEGORY: NASA Shuttle Bus Driver Cockpit POV
+PROMPT: Ultra-photorealistic first-person driver POV photograph seated behind the wheel of a 1969-1979 NASA Kennedy Space Center vintage transit shuttle bus parked on a sunny Florida base road. Oversized glossy black bakelite steering wheel with metal spokes, curved battleship-gray stamped-steel dashboard packed with round analog speedometer, air-pressure gauges, metal toggle switches for headlights and pneumatic door handle lever, long floor-mounted manual gearshift stick with round black knob, mechanical fare/badge drop box beside the folding glass entry door, bright windshield overlooking Florida palm trees and distant VAB building. Scuffed dark rubber floor, dust motes in afternoon sun, strictly 1969-1979 realism, 35mm Kodak film grain.
+
+FILE: 02_shuttle_bus_passenger_aisle.jpg
+CATEGORY: NASA Shuttle Bus Passenger Cabin Aisle
+PROMPT: Ultra-photorealistic wide interior photograph looking straight down the center aisle of an operational 1969-1979 NASA employee and crew shuttle bus. Rows of period teal-green and faded blue vinyl bench seats with tubular chrome grab handles, ribbed dark gray rubber aisle flooring with subtle grit and scuff marks, brushed aluminum overhead handrails with leather hanging straps, sliding tinted passenger windows streaming warm Florida afternoon sunlight and palm tree shadows, small vintage backlit overhead route plaques, slightly scuffed white painted ceiling panels, rear engine bulkhead with small window. Strictly 1960s-1980s realism, 35mm film aesthetic.
+
+FILE: 03_shuttle_bus_driver_seat_controls.jpg
+CATEGORY: NASA Shuttle Bus Driver Seat, Gearshift & Controls
+PROMPT: Ultra-photorealistic close-to-midground three-quarter interior photograph of the driver's cockpit bay inside a 1969-1979 NASA vintage transit shuttle bus. Heavily worn spring-suspension black vinyl driver's seat with steel pedestal mount, floor-mounted long chrome gearshift lever and pneumatic parking-brake plunger, stamped-aluminum switch console panel with labeled rotary knobs and brass toggle switches, folding glass entry door lever arm, painted gray steel fare/badge drop box, coiled black CB radio microphone hanging beside the dashboard, sun-worn metal foot pedals on dusty ribbed rubber matting. Crisp Florida daylight from the angled windshield, strictly 1969-1979 historical realism, 35mm Kodak film grain.
+
+--- Build notes (2026-12-26) ---
+Drivable bus: body, driver's cab, passenger room, stop shelter. Exterior and full interior (owner's rule for vehicles). Cape Halcyon markings, no NASA emblem; route sign PAD 9.
