@@ -1,0 +1,102 @@
+AETHER9 — COMPLETE MATRIX CITY SAMPLE ASSET EXTRACTION & INTEGRATION
+
+Conduct a comprehensive audit of Epic Games' Unreal Engine 5 The Matrix Awakens – City Sample and extract every asset, system, tool, and reusable component that can benefit Aether9.
+
+Do not limit yourself to buildings. Extract EVERYTHING reusable.
+
+1. COMPLETE ASSET EXTRACTION
+
+Inspect and catalogue:
+
+- All modular buildings, historical architecture, facades, walls, roofs, entrances and structural components.
+- Roads, sidewalks, intersections, bridges, tunnels, parking areas and street infrastructure.
+- Waterfront assets, piers, docks, warehouses and industrial structures.
+- All vehicles, cars, trucks, buses, taxis and vehicle Blueprints.
+- Streetlights, traffic lights, signs, benches, trash cans, barriers and street furniture.
+- Interior assets, furniture, props, decorations and environmental objects.
+- Trees, vegetation, landscaping, terrain materials and environmental assets.
+- Characters, MetaHumans, animations, crowds and pedestrian systems.
+- Materials, textures, decals, audio, VFX and lighting assets.
+- PCG systems, procedural building generation, road generation, World Partition and streaming systems.
+- Blueprints, C++ systems, AI, traffic, interaction and simulation components.
+
+2. HISTORICAL FLORIDA CONVERSION
+
+Adapt reusable assets to Aether9's historically authentic 1960s–1970s Florida setting.
+
+Preserve original geometry whenever possible. Replace modern materials, facades, signs, advertisements and decorative details where necessary.
+
+Prioritize historical architecture, small-town commercial buildings, hotels, post offices, banks, schools, hospitals, warehouses, railway infrastructure and waterfront environments.
+
+Do not unnecessarily modernize historically appropriate assets.
+
+3. PRESERVE AND INTEGRATE
+
+- Preserve Aether9's existing gameplay, maps, mechanics and project architecture.
+- Never overwrite or break existing working systems.
+- Reuse original assets and Blueprints where technically compatible.
+- Resolve dependencies and material references.
+- Convert incompatible assets safely.
+- Integrate assets into the existing content structure.
+- Avoid duplicate assets and unnecessary imports.
+
+4. FREE AND LEGAL ASSET POLICY
+
+Use free assets only, with verified commercial-use rights.
+
+Check Fab/Epic licensing and individual asset restrictions. Never assume that free download automatically means unrestricted commercial use.
+
+Do not extract copyrighted content from unauthorized sources or redistribute standalone marketplace assets.
+
+5. RX 560X OPTIMIZATION — MANDATORY
+
+Target AMD Radeon RX 560X 4GB VRAM:
+
+- 47–60 FPS target.
+- No Lumen or Nanite dependency.
+- LODs, HLODs and instancing.
+- Optimized materials and texture streaming.
+- Controlled NPC and traffic density.
+- World Partition and regional loading.
+- Avoid unnecessary draw calls and shader compilation stalls.
+- Preserve visual quality wherever possible.
+
+6. AUTONOMOUS EXECUTION
+
+Work systematically and autonomously:
+
+1. Inspect the existing Aether9 Unreal Engine project.
+2. Identify its exact UE version and current architecture.
+3. Locate and inspect all available City Sample packages.
+4. Build a complete asset inventory.
+5. Identify every reusable component.
+6. Import and integrate compatible assets.
+7. Adapt historical assets to 1960s Florida.
+8. Resolve dependencies and references.
+9. Test in the actual game.
+10. Run performance and regression tests.
+
+Do not stop after producing a report. Implement everything that is safe, compatible, licensed and beneficial.
+
+7. SAFETY AND REPORTING
+
+Never delete, overwrite or modify existing working systems without authorization. Create backups before substantial changes.
+
+Use a self-healing diagnostic approach: detect problems, explain them and request approval before destructive repairs.
+
+Maintain a clear record of:
+
+- Imported assets.
+- Original source and license.
+- Modified assets.
+- Unavailable assets.
+- Performance impact.
+- Remaining work.
+
+FINAL OBJECTIVE:
+
+Transform Aether9's Florida world into an extraordinarily detailed, historically authentic, living environment using every legally reusable asset and technology available from Epic's Matrix Awakens / City Sample ecosystem.
+
+Maximum reuse. Minimum unnecessary recreation. No broken existing gameplay. AAA visual ambition within RX 560X hardware limits.
+
+Start with the actual project and execute in carefully tested stages.

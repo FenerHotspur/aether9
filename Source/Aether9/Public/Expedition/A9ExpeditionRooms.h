@@ -8,6 +8,7 @@ namespace A9Rooms
 	bool InShop();
 	bool InComputer();
 	bool InLab();
+	bool InStation();
 	bool InQuarters();
 	bool InMission();
 	/** Oda ekseninden (m) parçaların bağlı olduğu tünel bileşeninin eksenine (cm). */

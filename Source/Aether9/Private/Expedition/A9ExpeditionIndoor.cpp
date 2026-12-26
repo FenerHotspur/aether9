@@ -52,7 +52,11 @@ namespace
 		{ TEXT("SM_EL_Oda"), TEXT("SW_EL_Oda"), 0.36f, FVector(110.4, 45.1, 0.14), 0.0, FBox2D(FVector2D(105.0, 46.45), FVector2D(105.95, 47.55)), FVector(104.1, 47.0, 0.0), 180.0, FVector2D(-3.35, 1.9), -28.0, FBox2D(FVector2D(-5.2, 1.40), FVector2D(-3.98, 2.40)), A9Acoustics::ERoom::Briefing },
 		{ TEXT("SM_BI_Oda"), TEXT("SW_BI_Oda"), 0.40f, FVector(88.6, 105.45, 0.14), 180.0, FBox2D(FVector2D(93.0, 103.4), FVector2D(94.1, 104.6)), FVector(95.0, 104.0, 0.0), 0.0, FVector2D(-3.2, 1.45), -20.0, FBox2D(FVector2D(-5.0, 0.95), FVector2D(-3.78, 1.95)), A9Acoustics::ERoom::Briefing },
 		{ TEXT("SM_LA_Oda"), TEXT("SW_LA_Oda"), 0.38f, FVector(78.55, 112.1, 0.14), -90.0, FBox2D(FVector2D(79.4, 116.0), FVector2D(80.6, 117.1)), FVector(80.0, 118.0, 0.0), 90.0, FVector2D(-3.2, 1.45), -20.0, FBox2D(FVector2D(-5.0, 0.95), FVector2D(-3.78, 1.95)), A9Acoustics::ERoom::Briefing },
-		{ TEXT("SM_GM_Oda"), TEXT("SW_GM_Oda"), 0.40f, FVector(68.0, 110.4, 0.14), -90.0, FBox2D(FVector2D(67.4, 116.0), FVector2D(68.6, 117.1)), FVector(68.0, 118.0, 0.0), 90.0, FVector2D(-4.9, 0.0), 0.0, FBox2D(FVector2D(-6.8, -0.52), FVector2D(-5.48, 0.52)), A9Acoustics::ERoom::Firing } };
+		{ TEXT("SM_GM_Oda"), TEXT("SW_GM_Oda"), 0.40f, FVector(68.0, 110.4, 0.14), -90.0, FBox2D(FVector2D(67.4, 116.0), FVector2D(68.6, 117.1)), FVector(68.0, 118.0, 0.0), 90.0, FVector2D(-4.9, 0.0), 0.0, FBox2D(FVector2D(-6.8, -0.52), FVector2D(-5.48, 0.52)), A9Acoustics::ERoom::Firing },
+		// 13: Port Halcyon istasyonunun bekleme salonu (Tools/a9_is_bekleme.py). Yer: hattın S 107, W -12,4 noktası (A9ExpeditionRail.cpp). Buradaki kapı peronunkidir; sokak kapısı aşağıda.
+		{ TEXT("SM_IS_Oda"), TEXT("SW_LB_Oda"), 0.26f, FVector(187.6, -3107.0, 1.555), 90.0, FBox2D(FVector2D(191.2, -3106.4), FVector2D(192.3, -3104.8)), FVector(193.0, -3105.6, 0.0), 0.0, FVector2D(1.4, -2.6), 90.0, FBox2D(FVector2D(0.75, -5.0), FVector2D(2.05, -3.62)), A9Acoustics::ERoom::Hall } };
+	const FBox2D StreetIn(FVector2D(182.2, -3108.0), FVector2D(183.6, -3106.0)), StreetOut(FVector2D(-0.65, 3.62), FVector2D(0.65, 5.0));      // istasyonun sokak kapısı: dışarıdan, içeriden
+	bool bByStreet = false;
 	int32 Inside = -1;                                                         // oyuncunun içinde olduğu oda: yer ve yürüme kuralı onunkidir
 	constexpr double Tier = 0.54, TierX = -3.6;
 
@@ -113,7 +117,7 @@ namespace
 	uint32 HostSaid = 0;
 	/** Asansör: giriş holünün arka duvarı ile ateşleme odasının arka kapısı arasında. */
 	const FBox2D LiftBox(FVector2D(-8.4, -1.80), FVector2D(-7.42, 1.80));
-	constexpr int32 Lobby = 4, Firing = 0, Bar = 5, House = 6, Upstairs = 7, Diner = 8, Shop = 9, Computer = 10, Lab = 11, Mission = 12;
+	constexpr int32 Lobby = 4, Firing = 0, Bar = 5, House = 6, Upstairs = 7, Diner = 8, Shop = 9, Computer = 10, Lab = 11, Mission = 12, Station = 13;
 	const FBox2D StairBox(FVector2D(3.0, 0.22), FVector2D(3.46, 1.08));       // evin merdiveninin dibi
 	const FVector2D FountainAt(-6.55, -5.36);
 	bool MoonDay() { const int32 D = A9Media::Today(); return D == 19690720 || D == 19690721; }
@@ -234,6 +238,12 @@ namespace A9Base
 			for (const double Y : { -3.3, -2.65, -2.0, 2.0, 2.65, 3.3 }) { if (In(-5.02, -4.45, Y - 0.29, Y + 0.29)) { return false; } }
 			for (const double X0 : { 1.55, -1.25 }) { for (int32 k = 0; k < 4; ++k) { const double Y = -2.55 + 1.70 * k; if (In(X0, X0 + 0.95, Y - 0.55, Y + 0.55)) { return false; } if (!(X0 < 0.0 && k == 2) && In(X0 - 0.68, X0 - 0.18, Y - 0.27, Y + 0.27)) { return false; } } }
 			return true;
+		}
+		if (Inside == Station)
+		{
+			const bool bDoor = (P.Y < 0.0 && FMath::Abs(P.X - 1.4) < 0.70 - Grow) || (P.Y > 0.0 && FMath::Abs(P.X) < 0.70 - Grow);
+			if (A > 3.7 - Grow && !(bDoor && A < 4.4)) { return false; }
+			return !(P.X > 6.0 - Grow || P.X < -6.0 + Grow || In(-6.1, -5.36, -1.45, 1.45) || In(-3.39, -2.01, -1.21, 1.21) || In(2.61, 3.99, -1.21, 1.21) || In(5.55, 6.1, -2.75, -2.15));      // gişe, iki sıra, su çeşmesi
 		}
 		if (Inside == Lab)
 		{
@@ -372,14 +382,15 @@ void AA9ExpeditionController::PassIndoor(int32 Which)
 	if (Inside >= 0)
 	{
 		if (Inside == Diner) { if (!AtTown()) { BuildTown(); } if (DinerShell) { DinerShell->SetVisibility(false); } }
-		else if (UStaticMeshComponent* H = Inside == 0 || Inside == 3 || Inside == Lobby || Inside == Computer || Inside == Lab || Inside == Mission ? ControlHouse.Get() : Inside == 1 ? MessHouse.Get() : Inside == Shop ? nullptr : DormHouse.Get()) { H->SetVisibility(false); }
+		else if (UStaticMeshComponent* H = Inside == 0 || Inside == 3 || Inside == Lobby || Inside == Computer || Inside == Lab || Inside == Mission ? ControlHouse.Get() : Inside == 1 ? MessHouse.Get() : Inside == Shop || Inside == Station ? nullptr : DormHouse.Get()) { H->SetVisibility(false); }
 		if (ArchiveFront && Inside == 3) { ArchiveFront->SetVisibility(false); }
 		if (Inside == House || Inside == Upstairs) { if (!AtHome()) { BuildHome(); } if (HomePart.IsValidIndex(5) && HomePart[5]) { HomePart[5]->SetVisibility(false); } }      // pencereden evin kendi tarlası görünür
 		const bool bLift = Was == Firing && Inside == Lobby, bDown = Was == Upstairs && Inside == House;
-		PutWalker(FromIndoor(bLift ? FVector2D(-6.7, 1.15) : bDown ? FVector2D(2.6, 0.62) : Indoor[Inside].InAt));
-		WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - Indoor[Inside].Yaw - (bLift ? 0.0 : bDown ? 200.0 : Indoor[Inside].InYaw)));
+		PutWalker(FromIndoor(bLift ? FVector2D(-6.7, 1.15) : bDown ? FVector2D(2.6, 0.62) : Inside == Station && bByStreet ? FVector2D(0.0, 2.6) : Indoor[Inside].InAt));
+		WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - Indoor[Inside].Yaw - (bLift ? 0.0 : bDown ? 200.0 : Inside == Station && bByStreet ? -90.0 : Indoor[Inside].InYaw)));
 		if (bLift || (Was == Lobby && Inside == Firing)) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_BH_Zil"), 0.5f); }
 	}
+	else if (Was == Station && bByStreet) { PutWalker(FVector(180.3, -3107.0, 0.0)); WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - 180.0)); }
 	else if (Was >= 0) { PutWalker(Indoor[Was].OutAt); WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - Indoor[Was].OutYaw)); }
 	WalkPitch = 0.f;
 	WalkSpeed = FVector::ZeroVector;
@@ -768,6 +779,7 @@ namespace A9Rooms
 	bool InShop() { return Inside == Shop; }
 	bool InComputer() { return Inside == Computer; }
 	bool InLab() { return Inside == Lab; }
+	bool InStation() { return Inside == Station; }
 	bool InQuarters() { return Inside == 2; }
 	bool InMission() { return Inside == Mission; }
 	FVector RoomUe(const FVector& Local) { const FIndoor& R = Indoor[FMath::Max(Inside, 0)]; return (FTransform(IndoorUe(Local)) * FTransform(FRotator(0.0, -R.Yaw, 0.0), IndoorUe(R.At))).GetLocation(); }
@@ -963,8 +975,8 @@ void AA9ExpeditionController::TickIndoor(float Dt)
 	}
 	if (bDriving || bCrane || bBike || bSeated || !bWalk || LiftSide >= -1) { return; }
 	int32 To = Inside;
-	if (Inside >= 0) { const FVector2D P = ToIndoor(Me.X, Me.Y); if (Within(Indoor[Inside].Leave, P)) { To = Inside == Firing ? Lobby : Inside == Upstairs ? House : -1; } else if (Inside == House && Within(StairBox, P)) { To = Upstairs; } else if (Inside == Lobby && Within(LiftBox, P)) { To = Firing; } }
-	else if (!Silo.Num()) { for (int32 i = 0; i < UE_ARRAY_COUNT(Indoor); ++i) { if (Within(Indoor[i].DoorBox, FVector2D(Me))) { To = i; } } }
+	if (Inside >= 0) { const FVector2D P = ToIndoor(Me.X, Me.Y); if (Inside == Station && Within(StreetOut, P)) { To = -1; bByStreet = true; } else if (Within(Indoor[Inside].Leave, P)) { bByStreet = false; To = Inside == Firing ? Lobby : Inside == Upstairs ? House : -1; } else if (Inside == House && Within(StairBox, P)) { To = Upstairs; } else if (Inside == Lobby && Within(LiftBox, P)) { To = Firing; } }
+	else if (!Silo.Num()) { for (int32 i = 0; i < UE_ARRAY_COUNT(Indoor); ++i) { if (Within(Indoor[i].DoorBox, FVector2D(Me))) { To = i; bByStreet = false; } } if (Within(StreetIn, FVector2D(Me))) { To = Station; bByStreet = true; } }
 	if (To != Inside) { IndoorWant = To; IndoorMove = 0.55f; Fade(0.f, 1.f, 0.45f); }
 }
 

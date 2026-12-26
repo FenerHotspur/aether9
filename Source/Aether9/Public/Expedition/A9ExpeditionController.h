@@ -687,6 +687,7 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> RailSet;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> RailCars;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> RailHouse;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> RailFan;      // bekleme salonunun iki vantilatörü
 	UPROPERTY(Transient) TArray<TObjectPtr<UAudioComponent>> RailLoop;
 	float RailNotch = 0.3f;
 	void BuildTrail();

@@ -9,6 +9,7 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Expedition/A9BikeSim.h"
+#include "Expedition/A9ExpeditionRooms.h"
 #include "Gamepad/A9Gamepad.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Rail, Log, All);
@@ -272,7 +273,15 @@ void AA9ExpeditionController::TickRail(float Dt)
 		}
 		return;
 	}
-	if (bDriving || bCrane || bHeli || IsIndoors()) { return; }
+	// Bekleme salonu: pencereden peron ve geçen tren görünür; dış cephe modeli o sırada gizlidir, vantilatörler döner.
+	const bool bHall = A9Rooms::InStation();
+	if (!bHall && RailFan.Num()) { RailFan.Reset(); }                                       // parçayı oda kendisi kaldırır
+	if (bHall && !RailFan.Num())
+	{
+		for (const double X : { -2.05, 2.05 }) { RailFan.Add(AddRoomPart(TEXT("SM_IS_Kanat"), FVector(X, 0.0, 3.30), 0.0)); }
+	}
+	for (int32 i = 0; i < RailFan.Num(); ++i) { if (RailFan[i]) { RailFan[i]->SetRelativeRotation(FRotator(0.0, FMath::Fmod(Clock * (i ? 214.0 : 226.0), 360.0), 0.0)); } }
+	if (bDriving || bCrane || bHeli || (IsIndoors() && !bHall)) { return; }
 	auto Leave = [this](int32 Go) { RailGo = Go; RailMove = 0.75f; Fade(0.f, 1.f, 0.6f); };
 	if (!A9Base::InRail(Me.X, Me.Y))
 	{
@@ -283,6 +292,7 @@ void AA9ExpeditionController::TickRail(float Dt)
 		return;
 	}
 	if (!RailSet.Num()) { BuildRail(); }
+	if (RailHouse.Num() && RailHouse[0] && RailHouse[0]->IsVisible() == bHall) { RailHouse[0]->SetVisibility(!bHall); }
 	double S, W;
 	RailFind(Me.X, Me.Y, S, W);
 	LayRail(S);

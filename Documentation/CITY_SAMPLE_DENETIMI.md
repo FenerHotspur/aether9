@@ -1,0 +1,16 @@
+# City Sample denetimi (sahibin isteği, 27 Aralık 2026 00:04; tam metin gorev_citysample_2026-12-27.txt)
+Durum: paketler laptopta görülmedi; hiçbir parça alınmadı. Aşağıdaki "beklenen" sütunu paket açılmadan yazıldı, ölçüm değildir.
+
+Lisans: "UE-Only Content". Unreal Engine ürününde ticari kullanım serbest; parçaları tek başına satmak, depoda (GitHub açık!) dağıtmak ya da motor dışında kullanmak yasak. Kaynak: fab.com sayfaları, forums.unrealengine.com/t/city-sample/2710810 (Epic'in cevabı).
+Sonuç: City Sample dosyaları ve onlardan türeyen model ve dokular .gitignore'da kalır.
+
+Epic'in önerdiği sistem: 12 çekirdek, 64 GB RAM, 8 GB VRAM, RTX 2080. Bizde 4 çekirdek, 16 GB, 4 GB: büyük şehir haritası açılmayacak; paketler tek tek, boş bir projede denetlenecek.
+
+| Paket | İçinde | 1969 Florida'ya beklenen uygunluk | Karar |
+|---|---|---|---|
+| Buildings | 24 yapı takımı, 44 örnek bina, 2.000'den çok parça, 2K-8K doku | Büyük şehir binası; alt katlar, tuğla cepheler, kapı ve pencere çerçeveleri, çatı donanımı aday | önce bu |
+| Vehicles | 13 araç | Günümüz araçları; dışı 1969'a uymaz | dış görünüş alınmaz; fizik düzeni incelenir |
+| Crowds | 6 gövde, 12 baş, 10 saç, giysiler | Baş ve gövde aday; giysi günümüz | baş, gövde, saç denenir |
+| Tam City Sample | yol, kaldırım, sokak eşyası, kalabalık ve trafik sistemi | Yol ve eşya yalnız burada; Mass, Lumen, Nanite ister | en son, yalnız yer varsa |
+
+Yöntem: Aether9'a doğrudan eklenmez. Ayrı boş proje -> liste (üçgen, doku, sınıf) -> Nanite'siz model ve LOD ölçüsü -> 1969 süzgeci -> seçilen parça A9 adıyla aktarılır -> oyunda kare ve FPS -> karar.
