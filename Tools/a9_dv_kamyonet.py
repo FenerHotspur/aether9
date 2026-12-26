@@ -142,6 +142,8 @@ for o in PAR:
 MT=bpy.data.materials.new('DV_Kamyonet');bpy.context.view_layer.objects.active=PAR[0];bpy.ops.object.join();o=bpy.context.object;o.name=o.data.name='SM_DV_Kamyonet';o.data.materials.append(MT)
 for f in o.data.polygons: f.use_smooth=True
 b=bmesh.new();b.from_mesh(o.data);[e.__setattr__('smooth',e.calc_face_angle(0)<.62) for e in b.edges];b.to_mesh(o.data);b.free()
+gp=bpy.data.meshes.new('gp');gp.from_pydata([(-4.45,-1.35,.012),(1.15,-1.35,.012),(1.15,1.35,.012),(-4.45,1.35,.012)],[],[(0,1,2,3)]);l=gp.uv_layers.new(name='UV0');[setattr(l.data[i],'uv',t) for i,t in enumerate(((0,0),(1,0),(1,1),(0,1)))];gp.materials.append(bpy.data.materials.new('TN_Golge'));go_=bpy.data.objects.new('gp',gp);sc.collection.objects.link(go_)      # yerdeki temas gölgesi
+bpy.ops.object.select_all(action='DESELECT');go_.select_set(True);o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.object.join();o=bpy.context.object
 cv2.imwrite(K+'T_DV_Kamyonet.png',A);print('üçgen',sum(len(p.vertices)-2 for p in o.data.polygons),[tuple(round(c,2) for c in o.bound_box[i]) for i in(0,6)])
 if 'bak' in sys.argv:
     im=bpy.data.images.load(K+'T_DV_Kamyonet.png');im.alpha_mode='CHANNEL_PACKED';MT.use_nodes=True;t=MT.node_tree;p=t.nodes['Principled BSDF'];x=t.nodes.new('ShaderNodeTexImage');x.image=im;t.links.new(x.outputs[0],p.inputs[0]);t.links.new(x.outputs[1],p.inputs['Roughness']);p.inputs['Metallic'].default_value=.15
@@ -155,7 +157,7 @@ o.data.transform(__import__('mathutils').Matrix.Scale(100,4));bpy.ops.object.sel
 bpy.ops.export_scene.fbx(filepath=K+'SM_DV_Kamyonet.fbx',use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP')
 
 # ------------------------------------------------ sürücü yeri (SM_DV_Kabin4): minibüsün göğsü, direksiyon yeri ve koltukları -0,82 m geri, -0,25 m aşağı; önde bu aracın kaputu, arkada camdan kasası görünür
-OTE=(-.82,0,-.25);me=o.data;b=bmesh.new();b.from_mesh(me);bmesh.ops.delete(b,geom=[f for f in b.faces if -185<f.calc_center_median().x<-59 or (f.calc_center_median().x>-59 and f.calc_center_median().z<70)],context='FACES');b.to_mesh(me);b.free();o.name=me.name='SM_DV_Kabin4'
+OTE=(-.82,0,-.25);me=o.data;b=bmesh.new();b.from_mesh(me);bmesh.ops.delete(b,geom=[f for f in b.faces if f.material_index==1 or -185<f.calc_center_median().x<-59 or (f.calc_center_median().x>-59 and f.calc_center_median().z<70)],context='FACES');b.to_mesh(me);b.free();o.name=me.name='SM_DV_Kabin4'
 bpy.ops.import_scene.fbx(filepath=K+'SM_DV_Kabin.fbx');v=[x for x in bpy.context.selected_objects if x.type=='MESH'][0];bpy.context.view_layer.objects.active=v;bpy.ops.object.transform_apply(location=False,rotation=True,scale=True);k_=max(abs(c.co.x) for c in v.data.vertices);Q=100. if k_<20 else 1.;v.data.transform(__import__('mathutils').Matrix.Scale(Q,4))
 b=bmesh.new();b.from_mesh(v.data);b.verts.ensure_lookup_table();bmesh.ops.delete(b,geom=[f for f in b.faces if f.calc_center_median().x<-96 or abs(f.calc_center_median().y)>93],context='FACES')
 for q in b.verts: q.co.x+=OTE[0]*100;q.co.z+=OTE[2]*100

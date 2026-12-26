@@ -813,6 +813,7 @@ namespace
 						{ FString WatchText; const bool bWatch = UA9Watch::SelfTest(WatchText); X.Check(TEXT("nobetci: ayni hata bir kez, oyun olayi hata degil"), bWatch, WatchText); }
 						{ FString VoiceText; const bool bVoice = A9CrewVoice::SelfTest(VoiceText); X.Check(TEXT("murettebat sesi: kayitli cumleler acilir"), bVoice, VoiceText); }
 						{ const FString Gap = A9Base::WalkGaps(); X.Check(TEXT("yuruyus: butun alanlar birbirine bagli"), Gap.IsEmpty(), Gap.Left(900)); }
+						{ const FString Gap = A9Base::StuckRides(); X.Check(TEXT("arac: hepsi park yerinden kalkabilir"), Gap.IsEmpty(), Gap); }
 						{ const FString Gap = A9Base::RouteGap(); X.Check(TEXT("yuruyus: yon oku minibuse goturur"), Gap.IsEmpty(), Gap); }
 						{ const FString Gap = A9Base::ArmPathGap(); X.Check(TEXT("rampa: asansorden kapsulun kapagina yol acik"), Gap.IsEmpty(), Gap); }
 						{ FString Hist; const bool bHist = A9Historic::SelfTest(Hist); X.Check(TEXT("tarihi ucuslar: 21 kisi, hepsi her yolda kurtulur; kaza hesabi belgeyle ayni"), bHist, Hist); }

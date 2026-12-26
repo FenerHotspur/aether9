@@ -52,6 +52,8 @@ namespace A9Base
 	bool OnDock(double X, double Y);
 	bool ByLake(double X, double Y);
 	constexpr double SiloFloor = -30.0;       // SILO-4'ün zemini, m
+	/** Park yerinden kalkamayan araçlar; boşsa hepsi serbest. */
+	FString StuckRides();
 	FVector VanSpot();                         // sürülen aracın tünel eksenindeki yeri, m
 	/** Yük asansörünün kabini mi? Katın kapı düzleminde sıfır, +X dışarı (m). */
 	FVector HoistLocal(int32 End, const FVector& P);

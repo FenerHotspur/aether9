@@ -147,7 +147,7 @@ namespace
 	/** Aracın motoru (0 sıra altı, 1 V8, 2 dizel), kapı ve korna sesi, havalı freni. */
 	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 1 }, RideVoice[RideN] = { 0, 1, 2, 0 };
 	constexpr bool RideAir[RideN] = { false, true, true, false };
-	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(62.0, 131.2, 0.02) };   // kamyonet yatakhanenin önünde; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
+	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(62.0, 129.9, 0.02) };   // kamyonet yatakhanenin önünde; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
 	const double RideParkYaw[RideN] = { VanParkYaw, 180.0, -90.0, 180.0 };      // otobüs caddedeki durakta, burnu rampa yoluna bakar
 	FVector RideAt[RideN] = { RidePark[0], RidePark[1], RidePark[2], RidePark[3] };
 	double RideYaw[RideN] = { RideParkYaw[0], RideParkYaw[1], RideParkYaw[2], RideParkYaw[3] };
@@ -357,6 +357,27 @@ double A9Base::PotholeDepth(double X, double Y)
  * 0 minibüs (sıra altı), 1 tanker (V8), 2 vinç (altı silindirli dizel).
  */
 namespace { constexpr float MotorRpm[3][4] = { { 700.f, 1300.f, 2200.f, 3400.f }, { 600.f, 1150.f, 2000.f, 3000.f }, { 600.f, 1000.f, 1500.f, 2100.f } }; }
+
+/** Öz test: park yerindeki her araç hiçbir şeye değmez ve üç metre ileri gidebilir. (Kamyonet bir kez duvara değerek park edilmişti ve kıpırdamıyordu.) */
+FString A9Base::StuckRides()
+{
+	FString Bad;
+	for (int32 i = 0; i < RideN; ++i)
+	{
+		const FRideSpec& R = Rides[i];
+		bool bHit = false;
+		for (double Go = 0.0; Go <= 3.0; Go += 0.5)
+		{
+			for (const FVector2D& K : { FVector2D(R.Nose, R.Half), FVector2D(R.Nose, -R.Half), FVector2D(R.Nose, 0.0), FVector2D((R.Nose - R.Tail) * 0.5, R.Half), FVector2D((R.Nose - R.Tail) * 0.5, -R.Half), FVector2D(-R.Tail, R.Half), FVector2D(-R.Tail, -R.Half), FVector2D(-R.Tail, 0.0) })
+			{
+				const FVector P = RidePark[i] + FRotator(0.0, RideParkYaw[i], 0.0).RotateVector(FVector(K.X + Go, K.Y, 0.0));
+				bHit |= !InYard(P) || Hits(P, 0.0) || HitsCar(P, 0.0);
+			}
+		}
+		if (bHit) { Bad += FString::Printf(TEXT("%s "), R.Mesh); }
+	}
+	return Bad;
+}
 
 FVector A9Base::VanSpot() { return VanAt; }
 
