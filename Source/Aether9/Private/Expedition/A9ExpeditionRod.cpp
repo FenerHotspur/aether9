@@ -265,8 +265,8 @@ void AA9ExpeditionController::TickRod(float Dt, bool bReel, bool bReelHit, bool 
 	case Home:
 	{
 		const FVector Rest = Tip - FVector(0.0, 0.0, 0.42), Way = Rest - Rod.Float;
-		const double Step = FMath::Min(Way.Size(), (1.6 + 5.0 * FMath::Min(Rod.For, 1.f)) * Dt);
-		Rod.Float += Way.GetSafeNormal() * Step; Rod.FloatV = FVector::ZeroVector; Turned = 1.4; Rod.Pull = 1.0;
+		const double Gain = FMath::Min(Way.Size(), (1.6 + 5.0 * FMath::Min(Rod.For, 1.f)) * Dt);
+		Rod.Float += Way.GetSafeNormal() * Gain; Rod.FloatV = FVector::ZeroVector; Turned = 1.4; Rod.Pull = 1.0;
 		if (Way.Size() < 0.06) { Next(Ready); }
 		break;
 	}

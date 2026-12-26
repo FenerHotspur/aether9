@@ -17,7 +17,7 @@ namespace
 {
 	constexpr double SoundSpeed = 343.0;
 	constexpr int32 SmokeMost = 72;
-	enum ESky { Birds, Jets, Liner, Heli, Launch, Splash, SkyKinds };
+	enum ESky { SkyBirds, SkyJets, SkyLiner, SkyHeli, SkyLaunch, SkySplash, SkyKinds };
 	const TCHAR* const SkyName[SkyKinds] = { TEXT("pelikan"), TEXT("jet"), TEXT("yolcu ucagi"), TEXT("helikopter"), TEXT("roket"), TEXT("kapsul") };
 	// ilk bekleme (en az, en çok) ve sonraki bekleme, saniye
 	const float SkyFirst[SkyKinds][2] = { { 12.f, 45.f }, { 60.f, 190.f }, { 25.f, 150.f }, { 90.f, 260.f }, { 260.f, 620.f }, { 420.f, 1000.f } };
@@ -50,19 +50,19 @@ namespace
 		const FVector Left(Go.Y, -Go.X, 0.0);
 		switch (S.Kind)
 		{
-		case Birds:
+		case SkyBirds:
 		{
 			const double Lag = T - K * 0.42;
 			R = FRotator(2.5 * FMath::Cos(Lag * 0.7 + S.Seed * 6.0), Yaw + 3.0 * FMath::Sin(Lag * 0.23 + S.Seed * 9.0), 4.0 * FMath::Sin(Lag * 0.31 + S.Seed));
 			return S.A + S.V * T - Go * (K * 2.7) + Left * (K * 1.15) + FVector(0.0, 0.0, 2.2 * FMath::Sin(Lag * 0.7 + S.Seed * 6.0)) + Left * (7.0 * FMath::Sin(Lag * 0.23 + S.Seed * 9.0));
 		}
-		case Jets:
+		case SkyJets:
 			R = FRotator(1.5, Yaw, 1.2 * FMath::Sin(T * 0.9 + K * 2.0));
 			return S.A + S.V * T - Go * (K * 24.0) + Left * (K * 17.0 + 0.8 * FMath::Sin(T * 0.7 + K)) + FVector(0.0, 0.0, -2.0 * K + 0.6 * FMath::Sin(T * 0.9 + K * 2.0));
-		case Heli:
+		case SkyHeli:
 			R = FRotator(-4.5 + 0.8 * FMath::Sin(T * 0.8), Yaw + 1.2 * FMath::Sin(T * 0.4), 1.5 * FMath::Sin(T * 0.55));
 			return S.A + S.V * T + FVector(0.0, 0.0, 3.0 * FMath::Sin(T * 0.21 + S.Seed));
-		case Launch:
+		case SkyLaunch:
 		{
 			const TArray<FVector>& P = Ascent();
 			const double U = FMath::Clamp(T, 0.0, static_cast<double>(P.Num() - 2)); const int32 i = static_cast<int32>(U);
@@ -70,7 +70,7 @@ namespace
 			R = FRotator(Q.Z, Yaw, 0.0);
 			return S.A + Go * Q.X + FVector(0.0, 0.0, Q.Y);
 		}
-		case Splash:
+		case SkySplash:
 			R = FRotator(3.2 * FMath::Sin(T * 0.62), S.Seed * 360.0 + T * 1.5, 2.6 * FMath::Sin(T * 0.51 + 1.0));
 			return S.A + S.V * T + FVector(0.0, 0.0, FMath::Max(SplashFrom - SplashRate * T, 1.0));
 		default:
@@ -120,21 +120,21 @@ void AA9ExpeditionController::StartSky(int32 Kind, const FVector& Toward)
 	const TCHAR* Loop = nullptr;
 	switch (Kind)
 	{
-	case Birds:
+	case SkyBirds:
 		Cross(FMath::FRandRange(10.5, 12.5), 420.0, FMath::FRandRange(18.0, 95.0), FMath::FRandRange(15.0, 32.0), FMath::Atan2(ToSea.Y, ToSea.X) + UE_HALF_PI + FMath::FRandRange(-0.5, 0.5) + (FMath::RandBool() ? UE_PI : 0.0));      // kıyı boyunca
 		for (int32 i = 0, N = FMath::RandRange(4, 8); i < N; ++i) { S.Part.Add(SkyMesh(TEXT("Pelikan"))); }
 		break;
-	case Jets:
+	case SkyJets:
 		Cross(FMath::FRandRange(155.0, 205.0), 9500.0, FMath::FRandRange(350.0, 2200.0), FMath::FRandRange(420.0, 1100.0), Way);
 		for (int32 i = 0, N = FMath::RandBool() ? 2 : 1; i < N; ++i) { S.Part.Add(SkyMesh(TEXT("Jet"))); }
 		Loop = TEXT("SW_GK_Jet"); S.Power = 620.f;
 		break;
-	case Liner:
+	case SkyLiner:
 		Cross(235.0, 24000.0, FMath::FRandRange(1500.0, 7500.0), 8800.0, Way);
 		S.Part.Add(SkyMesh(TEXT("Yolcu")));
 		Loop = TEXT("SW_GK_Jet"); S.Power = 900.f;
 		break;
-	case Heli:
+	case SkyHeli:
 		if (Toward.IsNearlyZero()) { Cross(FMath::FRandRange(46.0, 56.0), 5200.0, FMath::FRandRange(90.0, 700.0), FMath::FRandRange(80.0, 190.0), Way); }
 		else
 		{
@@ -144,7 +144,7 @@ void AA9ExpeditionController::StartSky(int32 Kind, const FVector& Toward)
 		S.Part.Add(SkyMesh(TEXT("Heli"))); S.Part.Add(SkyMesh(TEXT("Rotor"))); S.Part.Add(SkyMesh(TEXT("Kuyruk")));
 		Loop = TEXT("SW_GK_Heli"); S.Power = 150.f;
 		break;
-	case Launch:
+	case SkyLaunch:
 	{
 		const double Far = FMath::FRandRange(8200.0, 11500.0); const FVector2D D = ToPads.GetRotated(FMath::FRandRange(-9.0, 9.0));
 		S.A = FVector(D * Far, 0.0); S.V = FVector(ToSea.GetRotated(FMath::FRandRange(8.0, 28.0)), 0.0); S.Life = LaunchEnds + 70.0;      // duman roketten sonra da kalır
@@ -152,7 +152,7 @@ void AA9ExpeditionController::StartSky(int32 Kind, const FVector& Toward)
 		Loop = TEXT("SW_GK_Roket"); S.Power = 5200.f;
 		break;
 	}
-	case Splash:
+	case SkySplash:
 	{
 		const FVector2D D = ToSea.GetRotated(FMath::FRandRange(-22.0, 22.0)) * FMath::FRandRange(3600.0, 5200.0);
 		S.V = FVector(2.6, 1.1, 0.0); S.Life = SplashFrom / SplashRate; S.A = FVector(D, 0.0) - S.V * S.Life;
@@ -181,7 +181,7 @@ void AA9ExpeditionController::StartSky(int32 Kind, const FVector& Toward)
 	UE_LOG(LogA9Sky, Display, TEXT("[A9] GOK basladi: %s, sure %.0f sn, basladigi yer %.0f %.0f %.0f"), SkyName[Kind], S.Life, S.A.X, S.A.Y, S.A.Z);
 }
 
-void AA9ExpeditionController::TickSky(float Dt)
+void AA9ExpeditionController::TickSkyShow(float Dt)
 {
 	if (!Camera || !Tunnel || Dt <= 0.f) { return; }
 	const FVector Cam = Camera->GetComponentLocation() / 100.0;
@@ -190,12 +190,12 @@ void AA9ExpeditionController::TickSky(float Dt)
 	SkyWas = Cam;
 	const bool bStorm = StormNow > 0.f && AtHome() + AtTown() > 0;
 	int32 Big = 0;
-	for (const FA9SkyShow& S : SkyShows) { Big += S.Kind != Birds && S.Kind != Liner ? 1 : 0; }
+	for (const FA9SkyShow& S : SkyShows) { Big += S.Kind != SkyBirds && S.Kind != SkyLiner ? 1 : 0; }
 	for (int32 k = 0; k < SkyWait.Num(); ++k)
 	{
 		SkyWait[k] -= Dt;
 		if (SkyWait[k] > 0.f) { continue; }
-		const bool bBusy = (k != Birds && k != Liner && Big >= 2) || (bStorm && k != Heli) || (k == Birds && Dawn > 0.75f) || SkyShows.ContainsByPredicate([k](const FA9SkyShow& S) { return S.Kind == k; });
+		const bool bBusy = (k != SkyBirds && k != SkyLiner && Big >= 2) || (bStorm && k != SkyHeli) || (k == SkyBirds && Dawn > 0.75f) || SkyShows.ContainsByPredicate([k](const FA9SkyShow& S) { return S.Kind == k; });
 		if (bBusy) { SkyWait[k] = FMath::FRandRange(15.f, 50.f); continue; }
 		SkyWait[k] = FMath::FRandRange(SkyNext[k][0], SkyNext[k][1]);
 		StartSky(k, FVector::ZeroVector);
@@ -207,7 +207,7 @@ void AA9ExpeditionController::TickSky(float Dt)
 	const bool bRoof = UnderRoof();
 	int32 Puff = 0;
 	bool bSmoke = false;
-	for (const FA9SkyShow& S : SkyShows) { bSmoke |= S.Kind == Launch || S.Kind == Liner; }
+	for (const FA9SkyShow& S : SkyShows) { bSmoke |= S.Kind == SkyLaunch || S.Kind == SkyLiner; }
 	if (bSmoke && !SkySmoke)
 	{
 		if (UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Aether9/EarthSide/Meshes/SM_GK_Levha.SM_GK_Levha"), nullptr, LOAD_NoWarn | LOAD_Quiet))
@@ -244,16 +244,16 @@ void AA9ExpeditionController::TickSky(float Dt)
 		for (int32 i = 0; i < S.Part.Num(); ++i)
 		{
 			UStaticMeshComponent* C = S.Part[i];
-			const bool bOne = S.Kind == Birds || S.Kind == Jets;
+			const bool bOne = S.Kind == SkyBirds || S.Kind == SkyJets;
 			const FVector P = S.Origin + SkyPlace(S, S.T, bOne ? i : 0, R);
 			FTransform At(R, P * 100.0);
 			bool bShow = true;
-			if (S.Kind == Heli && i > 0)      // ana rotor 203, kuyruk 1243 devir/dakika
+			if (S.Kind == SkyHeli && i > 0)      // ana rotor 203, kuyruk 1243 devir/dakika
 			{
 				const FTransform Spin = i == 1 ? FTransform(FRotator(0.0, FMath::Fmod(S.T * 1218.0, 360.0), 0.0), FVector(0.0, 0.0, 215.0)) : FTransform(FRotator(FMath::Fmod(S.T * 7458.0, 360.0), 0.0, 0.0), FVector(-930.0, -30.0, 285.0));
 				At = Spin * At;
 			}
-			if (S.Kind == Launch)
+			if (S.Kind == SkyLaunch)
 			{
 				bShow = S.T < LaunchEnds;
 				if (i == 1)
@@ -269,7 +269,7 @@ void AA9ExpeditionController::TickSky(float Dt)
 			const double Far = FVector::Dist(P, Cam);
 			C->SetCustomPrimitiveDataFloat(0, static_cast<float>(1.0 - FMath::Exp(-Far / (P.Z - Cam.Z > 3000.0 ? 30000.0 : 13000.0))));
 			C->SetCustomPrimitiveDataFloat(1, Haze.R); C->SetCustomPrimitiveDataFloat(2, Haze.G); C->SetCustomPrimitiveDataFloat(3, Haze.B);
-			if (S.Kind == Birds)      // öndeki çırpar, arkadakiler sırayla ona uyar; arada uzun uzun süzülürler
+			if (S.Kind == SkyBirds)      // öndeki çırpar, arkadakiler sırayla ona uyar; arada uzun uzun süzülürler
 			{
 				const double Beat = FMath::Fmod(S.T - i * 0.42 + S.Seed * 7.0 + 90.0, 7.6);
 				C->SetCustomPrimitiveDataFloat(4, static_cast<float>(FMath::SmoothStep(0.0, 0.5, Beat) * (1.0 - FMath::SmoothStep(2.3, 3.0, Beat))));
@@ -277,7 +277,7 @@ void AA9ExpeditionController::TickSky(float Dt)
 			}
 		}
 		// ---- Duman ve iz
-		if (S.Kind == Launch)
+		if (S.Kind == SkyLaunch)
 		{
 			constexpr int32 Bands = 34;
 			const double Last = FMath::Min(S.T, 118.0);
@@ -295,7 +295,7 @@ void AA9ExpeditionController::TickSky(float Dt)
 				Quad(P, P, 46.0 + 24.0 * FMath::Sqrt(Age), static_cast<float>(0.85 * FMath::SmoothStep(0.0, 2.5, Age) * (1.0 - FMath::SmoothStep(70.0, 200.0, Age))), S.T < 9.0 ? 0.35f : 0.f, S.Seed + i * 0.13f, false);
 			}
 		}
-		if (S.Kind == Liner)
+		if (S.Kind == SkyLiner)
 		{
 			const FVector Go = S.V.GetSafeNormal(); FRotator Q; const FVector P = S.Origin + SkyPlace(S, S.T, 0, Q);
 			double From = 55.0;
@@ -310,19 +310,19 @@ void AA9ExpeditionController::TickSky(float Dt)
 			const double Then = S.T - Ago, Far = Ago * SoundSpeed;
 			const double Rate = S.Ago > 0.0 ? FMath::Clamp((Ago - S.Ago) / Dt, -0.75, 0.75) : 0.0; S.Ago = Ago;      // gecikmenin değişimi: Doppler
 			float Loud = Then > 0.0 ? static_cast<float>(FMath::Min(1.0, S.Power / FMath::Max(Far, 1.0))) : 0.f;
-			if (S.Kind == Launch) { Loud *= static_cast<float>(FMath::SmoothStep(0.0, 6.0, Then) * (1.0 - FMath::SmoothStep(112.0, 131.0, Then))) * 0.95f; }
-			else if (S.Kind == Liner) { Loud *= 0.45f; }
+			if (S.Kind == SkyLaunch) { Loud *= static_cast<float>(FMath::SmoothStep(0.0, 6.0, Then) * (1.0 - FMath::SmoothStep(112.0, 131.0, Then))) * 0.95f; }
+			else if (S.Kind == SkyLiner) { Loud *= 0.45f; }
 			else { Loud *= static_cast<float>(FMath::Clamp(Then / 4.0, 0.0, 1.0)); }
 			S.Quiet = FMath::FInterpTo(S.Quiet, bRoof ? 0.16f : bDriving ? 0.45f : 1.f, Dt, 3.f);
 			const FVector Dir = (From - Cam).GetSafeNormal();
 			S.Sound->SetWorldLocation((Cam + Dir * FMath::Min(Far, 80.0)) * 100.0);
 			S.Sound->SetVolumeMultiplier(FMath::Max(Loud * S.Quiet, 0.001f));
-			S.Sound->SetPitchMultiplier(FMath::Clamp(static_cast<float>(1.0 - Rate) * (S.Kind == Liner ? 0.62f : 1.f), 0.35f, 2.f));
+			S.Sound->SetPitchMultiplier(FMath::Clamp(static_cast<float>(1.0 - Rate) * (S.Kind == SkyLiner ? 0.62f : 1.f), 0.35f, 2.f));
 			S.Sound->SetLowPassFilterEnabled(true);
 			S.Sound->SetLowPassFilterFrequency(FMath::Clamp(static_cast<float>(16000.0 * FMath::Exp(-Far / 1900.0)) + 260.f, 120.f, bRoof ? 420.f : 16000.f));
 			if ((S.Say -= Dt) <= 0.f) { S.Say = 10.f; UE_LOG(LogA9Sky, Display, TEXT("[A9] GOK %s %.0f sn, uzaklik %.0f m, ses gecikmesi %.1f sn, siddet %.3f, doppler %.3f"), SkyName[S.Kind], S.T, FVector::Dist(S.Origin + SkyPlace(S, S.T, 0, R), Cam), Ago, Loud, 1.0 - Rate); }
 		}
-		if (S.Kind == Splash && !S.bCalled && S.T > S.Life - 75.0) { S.bCalled = true; Calls.Add(S.A + S.V * S.Life); }
+		if (S.Kind == SkySplash && !S.bCalled && S.T > S.Life - 75.0) { S.bCalled = true; Calls.Add(S.A + S.V * S.Life); }
 	}
 	if (SkySmoke)
 	{
@@ -331,7 +331,7 @@ void AA9ExpeditionController::TickSky(float Dt)
 		SkySmoke->MarkRenderStateDirty();
 	}
 	for (int32 i = SkyShows.Num() - 1; i >= 0; --i) { if (SkyShows[i].T > SkyShows[i].Life + (SkyShows[i].Sound ? FMath::Min(SkyShows[i].Ago, 30.0) : 0.0)) { EndSky(SkyShows[i]); SkyShows.RemoveAt(i); } }
-	for (const FVector& C : Calls) { StartSky(Heli, C); }
+	for (const FVector& C : Calls) { StartSky(SkyHeli, C); }
 }
 
 FString AA9ExpeditionController::SkyTest(int32 Kind)

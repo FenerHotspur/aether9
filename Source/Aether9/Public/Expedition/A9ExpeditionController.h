@@ -522,7 +522,7 @@ private:
 	void PutInTown(double X, double Y);
 	bool AtTown() const;
 	// ---- Yaşayan gök (A9ExpeditionSky.cpp)
-	void TickSky(float Dt);
+	void TickSkyShow(float Dt);
 	void StartSky(int32 Kind, const FVector& Toward);
 	void EndSky(FA9SkyShow& S);
 	void ClearSky();
