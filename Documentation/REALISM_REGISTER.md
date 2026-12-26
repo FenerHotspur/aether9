@@ -275,3 +275,21 @@ Every row marked wrong or decorative is work, not a feature.
 - Simplifications: the numbers are chosen inside usual values for light freshwater tackle; the line has no drag from the water; four kinds of fish with invented size ranges; bites are random in time but the kind of fish does not decide a result by itself.
 - Difficulty: the forces are the same in all levels.
 - Tests: a test bot fished in the game (editor, 26 December): three bites, two fish landed (2.15 kg in 42 s, 1.94 kg in 39 s, line pull 6 to 20 N). Not yet played by a person.
+
+## Forklift and stacked crates (2026-12-26)
+- Reference: ordinary counterbalance trucks of the period: front axle fixed, rear axle steers, the engine casting balances the load. Mast lift speeds of a fraction of a metre per second.
+- Model: the truck turns around its front axle. The load is not picked by a key: the forks must stand under the deck (offset below 17 cm, angle below 13 degrees) and lift it. The crate rests on the ground or on the lid of another crate. With a load the pump lifts slower and the truck is limited to 2.2 m/s.
+- Simplifications: numbers are chosen inside usual ranges, not taken from one machine. No tipping, no slipping load, no mast tilt.
+- Tests: in the game (editor, 26 December, scripted): crate taken, carried 3.9 m, set on a second crate at 1.15 m. Not yet driven by a person.
+
+## Diesel generator and hand pump (2026-12-26)
+- Reference: four pole 60 Hz sets run at 1800 rpm.
+- Model: starter 1.6 s, speed, voltage follows speed, fuel burned in proportion to speed (5 L/h chosen for a part-loaded 30 kW set), last drops make it hunt before it stops. A rotary hand pump gives 0.25 L per turn (chosen value).
+- Failure: cause empty tank, sign falling fuel needle and hunting speed, solution crank the pump.
+- Tests: in the game (editor, 26 December, scripted): started on 22 mL, stopped after 18 s, would not start dry, ran again after 1.25 L.
+
+## Mission control projection (2026-12-26)
+- Reference: two-body circular orbit, spherical Earth (R 6371 km, mu 398600.4 km3/s2), node drift about 7.4 degrees a day at 300 km and 28.5 degrees; approximate solar declination and equation of time. Tracking station places are the real towns of the 1960s network; Cape Halcyon is fictional.
+- Model: ground track, day and night line, five degree station horizon, next contact. Station calls are played when the computed satellite crosses the horizon.
+- Simplifications: no drag, no J2 change of the argument, no refraction; error of the Sun line up to about half a degree. The satellite is a fictional training target.
+- Tests: not yet judged in the game.

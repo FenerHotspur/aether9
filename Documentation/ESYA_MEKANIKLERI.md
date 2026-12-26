@@ -15,11 +15,11 @@ Kural: tek eşya, tek tuş (E / X), görülen, duyulan ve elde hissedilen tek so
 | Çeker ocak | Cam iner, vantilatör açılır | - | bekliyor |
 | Zincirli vinç | Zincir çekildikçe kanca kalkar; ray boyunca elle itilir | çekme oranı 1:30, yük sallanır | bekliyor |
 | Kaynak arabası | Araba itilir; tüp vanası açılınca ibre kalkar; alev önce sarı, oksijenle mavi olur | asetilen önce, oksijen sonra | bekliyor |
-| Sandık | İki mandal açılır, kapak kalkar, içinde bir şey vardır | kütle, kapak yayı | bekliyor |
-| Palet | Forkliftle kaldırılır, istenen yere konur | yük ağırlığı, devrilme | bekliyor |
-| Forklift | Sürülür (arka tekerden döner); çatallar kalkar; paletli sandığı taşır | arka dingil direksiyonu, yük ağırlaştıkça yavaşlar | bekliyor |
-| Jeneratör römorku | Marş, ısınma, sonra şalter: projektörler ve silonun yedek gücü yanar; çekiciye takılır | devir 1800, gerilim ibresi, yük binince ses kalınlaşır | bekliyor |
-| Variller | Yuvarlanır; mavi varilin kolu çevrildikçe yakıt akar | yarım dolu varil çalkalanır | bekliyor |
+| Sandık | İki mandal açılır, kapak kalkar, içinde bir şey vardır | kütle, kapak yayı | oyunda (yuk koşusu, 26 Aralık 21:37); rengi koyu |
+| Palet | Forkliftle kaldırılır, istenen yere konur | yük ağırlığı, devrilme | oyunda (iki sandık üst üste kondu); devrilme yok |
+| Forklift | Sürülür (arka tekerden döner); çatallar kalkar; paletli sandığı taşır | arka dingil direksiyonu, yük ağırlaştıkça yavaşlar | oyunda (aldı, taşıdı, bıraktı); fren ve devrilme sınanmadı |
+| Jeneratör römorku | Marş, ısınma, sonra şalter: projektörler ve silonun yedek gücü yanar; çekiciye takılır | devir 1800, gerilim ibresi, yük binince ses kalınlaşır | oyunda (marş, tekleme, susma, pompayla yeniden çalışma); silonun yedek gücü ve çekiciye takma bekliyor |
+| Variller | Yuvarlanır; mavi varilin kolu çevrildikçe yakıt akar | yarım dolu varil çalkalanır | kodda; pompa oyunda, yuvarlanma sınanmadı |
 | Takım dolabı | Çekmeceler kayar, alet alınır | - | bekliyor |
 | Kırmızı vana, boru | Döner, ibre değişir | basınç | bekliyor |
 | Bant dolabı kapağı, evrak dolabı | Çekmece açılır, dosya okunur | - | bekliyor |
@@ -37,7 +37,7 @@ Kural: tek eşya, tek tuş (E / X), görülen, duyulan ve elde hissedilen tek so
 | Beton zemin | Lastik öter, damla iz bırakır | sürtünme | bekliyor |
 | Asma tavan: menfez, armatür | Düğmeyle yanar, titreyip oturur; hava üfler | floresan yakma | bekliyor |
 | Yükseltilmiş zemin karosu, vantuz | Karo kalkar, kablolar görünür | - | bekliyor |
-| Operatör koltuğu | Oturulur, döner, kayar, yaslanır | yay, teker sürtünmesi | bekliyor |
-| Projeksiyon ekranı | Görevin gerçek konumunu ve saatini gösterir | görev verisi | bekliyor |
+| Operatör koltuğu | Oturulur, döner, kayar, yaslanır | yay, teker sürtünmesi | kodda |
+| Projeksiyon ekranı | Görevin gerçek konumunu ve saatini gösterir | görev verisi | kodda (eğitim uydusunun hesaplanan izi) |
 | Kulaklık ve bas-konuş | Takılır, telsiz tek kulaktan gelir, düğmeyle konuşulur | - | bekliyor |
-| Teleprinter | İletiyi harf harf basar, kâğıt koparılıp okunur | baskı hızı | bekliyor |
+| Teleprinter | İletiyi harf harf basar, kâğıt koparılıp okunur | baskı hızı | kodda: daktilo olarak, Thomas'ın odasında; ileti alma bekliyor |
