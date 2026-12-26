@@ -23,6 +23,7 @@ for b in KON:
     J[b]=goz[b[-1]].copy() if b[:3]=='Goz' or 'Kapak' in b else np.asarray(J[b])+kay(np.asarray(J[b]))
 PP,TTT,UU,MM,WW,YU,NR,VC=[],[],[],[],[],[],[],[]
 def ekle(P,T,UV,W,yuva,N=None,R=None):
+    ok=(T[:,0]!=T[:,1])&(T[:,1]!=T[:,2])&(T[:,0]!=T[:,2]);T,UV=T[ok],UV[ok]
     v,i=np.unique(T,return_inverse=True);i=i.reshape(T.shape);b=sum(len(q) for q in PP);PP.append(P[v]);TTT.append(i+b);UU.append(UV);WW.extend([W[k] for k in v]);NR.append(N[v] if N is not None else np.zeros((len(v),3)));VC.append(R[v] if R is not None else np.ones((len(v),3)))
     if yuva not in YU: YU.append(yuva)
     MM.extend([YU.index(yuva)]*len(T))
