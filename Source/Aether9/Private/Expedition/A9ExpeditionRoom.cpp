@@ -68,12 +68,12 @@ void AA9ExpeditionController::LayHangar()
 void AA9ExpeditionController::TickRoom(float Dt)
 {
 	// İki yer aynı elle çalışır: beyaz oda (1) ve Hangar B'nin tezgâhı (2). Aynı anda biri kuruludur.
-	const int32 Place = !bWalk || !Camera ? 0 : LiftSide >= -1 && WalkAt.Z > 60.0 && WalkParts[2] ? 1 : LiftSide < -1 && Tunnel && WalkRoom() == A9Acoustics::ERoom::Hangar ? 2 : LiftSide < -1 && Tunnel && WalkRoom() == A9Acoustics::ERoom::Firing ? 3 : 0;
+	const int32 Place = !bWalk || !Camera ? 0 : LiftSide >= -1 && WalkAt.Z > 60.0 && WalkParts[2] ? 1 : LiftSide < -1 && Tunnel && WalkRoom() == A9Acoustics::ERoom::Hangar ? 2 : LiftSide < -1 && Tunnel && A9Base::Indoors() ? 3 : 0;
 	if (RoomTouch && Place != RoomPlace) { ClearRoom(); }
 	RoomPlace = Place;
 	if (Place == 0) { return; }
 	if (!RoomTouch && Place == 2) { LayHangar(); }
-	if (!RoomTouch && Place == 3) { LayFiring(); }
+	if (!RoomTouch && Place == 3) { LayIndoor(); }
 	if (!RoomTouch)
 	{
 		RoomTouch = NewObject<UA9Touch>(this);

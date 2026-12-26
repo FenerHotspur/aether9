@@ -205,4 +205,4 @@ print('köşe',len(V),'üçgen',sum(len(f)-2 for f in F))
 me=bpy.data.meshes.new('AO');bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new('SM_AO_Oda');me.from_pydata(V,[],F);l=me.uv_layers.new(name='UV0');l.data.foreach_set('uv',np.float32([(u,1-v) for t in U for u,v in t]).ravel());me.materials.append(bpy.data.materials.new('M_AO_Esya'));o=bpy.data.objects.new('SM_AO_Oda',me);bpy.context.scene.collection.objects.link(o)
 bm=bmesh.new();bm.from_mesh(me);bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-5);bm.to_mesh(me);bm.free();[setattr(p,'use_smooth',False) for p in me.polygons]
 bpy.ops.wm.save_as_mainfile(filepath='/tmp/t/ao.blend')
-json.dump(dict(V=[list(v) for v in V][:1]),open('/tmp/t/ao.json','w'))
+json.dump([(float(x),float(y)) for y in np.arange(-11,11.1,2.75) for x in(-7.6,-3.0,1.6,6.2)],open('/tmp/t/ao_isik.json','w'))

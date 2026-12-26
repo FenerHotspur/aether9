@@ -11,6 +11,12 @@ for k in sorted(r.uniform(.3,L-.5,26)): x+=tik(k,r.uniform(900,2300),r.uniform(.
 for b in(6.2,15.7):                                                        # teleks: saniyede on vuruş, bir satır ve zil
     for i in range(int(r.integers(22,34))): x+=tik(b+i*.1+r.normal(0,.004),r.uniform(420,560),.012,.045)
 m=int(2*SR);w=np.linspace(0,1,m)**.5;y=x[:n-m].copy();y[:m]=y[:m]*w+x[n-m:]*w[::-1];yaz('SW_AO_Oda',y,-14)
+# yemekhane: soğutucu, ızgara cızırtısı, uzak tabak ve çatal; 24 sn döngü
+x=f_(r.standard_normal(n),'band',[50,240])*.30+.035*np.sin(2*np.pi*60*t)+.02*np.sin(2*np.pi*120*t+.6);ciz_=f_(r.standard_normal(n),'band',[2200,9000])*np.clip(f_(r.standard_normal(n),'low',2.)*60+.5,0,1.6)*.05;x+=ciz_
+def tabak(t0,g): u=np.maximum(t-t0,0);k=r.uniform(.85,1.2);return g*(t>=t0)*sum(a*np.sin(2*np.pi*f*k*u+f)*np.exp(-u/d) for f,d,a in((2650,.09,1.),(4120,.06,.7),(6230,.035,.5),(1480,.05,.4)))
+for k in sorted(r.uniform(.3,L-.6,17)): x+=tabak(k,r.uniform(.02,.10));x+=tabak(k+r.uniform(.05,.12),r.uniform(.01,.05))
+y=x[:n-m].copy();y[:m]=y[:m]*w+x[n-m:]*w[::-1];yaz('SW_YM_Oda',y,-16)
+t=z(1.6);n=len(t);x=sum(tabak(k,g) for k,g in((.10,.5),(.42,.8),(.47,.4),(.95,.55)))+f_(r.standard_normal(n),'band',[200,1800])*np.exp(-((t-.75)/.12)**2)*.25;yaz('SW_YM_Tepsi',x,-6)
 if a0==['oda']: sys.exit()
 from kokoro_onnx import Kokoro
 K=Kokoro('/home/claude/tts/kokoro-v1.0.int8.onnx','/home/claude/tts/voices-v1.0.bin');g=K.get_voice_style;mix=lambda *a:sum(g(v)*w for v,w in a)
@@ -29,3 +35,5 @@ def soyle(txt,st,sp,l):
     s=np.concatenate(o);from math import gcd;d=gcd(SR,q);return resample_poly(s,SR//d,q//d)
 for i,(tx,(st,sp,l)) in enumerate(zip(S,SES)): x=hop(soyle(tx,st,sp,l));yaz('SW_AO_Go_%d'%i,x,-4);print(i,round(len(x)/SR,2),'sn')
 st,sp,l=SES[8];yaz('SW_AO_Go_Yagmur',hop(soyle('Weather.|It is wet, and it is inside the limits.|Go.',st,sp,l)),-4)
+st,sp,l=SES[7];yaz('SW_AO_Go_Yedi',hop(soyle('Surgeon, go.|He ate his breakfast.|I checked.',st,sp,l)),-4)
+x=soyle("Eggs, toast, and coffee.|Sit anywhere, Commander.",mix(('af_bella',.4),('bf_emma',.35),('af_nicole',.25)),.97,'en-us');yaz('SW_YM_Asci',np.concatenate([np.zeros(int(.05*SR)),x/np.abs(x).max(),np.zeros(int(.2*SR))]),-5)

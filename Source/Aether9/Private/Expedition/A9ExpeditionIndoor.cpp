@@ -1,0 +1,448 @@
+// A9ExpeditionIndoor.cpp : üssün içine girilen binaları. Kapıdan yürüyerek girilir; aynı anda bir oda kuruludur (4 GB kart).
+// Oda gerçek yerinde durur: camlardan gerçek üs ve rampadaki gerçek roket görünür. Oyuncu içerideyken binanın dış modeli gizlenir. Işık: Tools/a9_oda_pisir.py.
+// 0: ATEŞLEME ODASI 1 (Tools/a9_ao_oda.py), görev kontrolün üst katı. 1: YEMEKHANE (Tools/a9_ym_yemek.py), postane binası.
+// 2: YATAKHANE 14-B, 6. ODA (Tools/a9_yk_oda.py): Thomas'ın kalkıştan önceki odası; telefondan evi aranır (Documentation/USSUN_HIKAYESI.md).
+// Eksen: odanın kendisi, metre, sağ elli; +X pencere, sıfır odanın ortası. Ateşleme odasının baş masasında yoklama başlatılır: dokuz istasyon sırayla cevap verir, lambaları yanar.
+
+#include "Expedition/A9ExpeditionController.h"
+
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "Components/AudioComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Crew/A9CrewBody.h"
+#include "Engine/World.h"
+#include "Environment/A9Touch.h"
+#include "Kismet/GameplayStatics.h"
+#include "Language/A9Language.h"
+#include "Misc/Paths.h"
+#include "Sound/SoundBase.h"
+#include "UI/A9Subtitle.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogA9Indoor, Log, All);
+
+namespace
+{
+	/** Oda: modeli, yeri ve dönüklüğü (tünel ekseni), dışarıdaki kapı, dışarı çıkınca bakış, içerideki ilk yer ve bakış, çıkış bölgesi (oda ekseni). */
+	struct FIndoor { const TCHAR* Mesh; const TCHAR* Hum; float HumLevel; FVector At; double Yaw; FBox2D DoorBox; FVector OutAt; double OutYaw; FVector2D InAt; double InYaw; FBox2D Leave; A9Acoustics::ERoom Room; };
+	const FIndoor Indoor[] = {
+		{ TEXT("SM_AO_Oda"), TEXT("SW_AO_Oda"), 0.42f, FVector(75.0, 104.0, 8.0), -22.2, FBox2D(FVector2D(79.5, 85.4), FVector2D(82.5, 86.6)), FVector(81.0, 84.1, 0.0), -90.0, FVector2D(-8.9, 0.0), 0.0, FBox2D(FVector2D(-10.5, -0.65), FVector2D(-9.45, 0.65)), A9Acoustics::ERoom::Firing },
+		{ TEXT("SM_YM_Oda"), TEXT("SW_YM_Oda"), 0.40f, FVector(29.5, 62.0, 0.14), 0.0, FBox2D(FVector2D(35.6, 65.9), FVector2D(36.95, 68.3)), FVector(38.3, 67.1, 0.0), 0.0, FVector2D(4.6, 5.1), 200.0, FBox2D(FVector2D(5.75, 3.9), FVector2D(7.5, 6.3)), A9Acoustics::ERoom::Mess },
+		{ TEXT("SM_YK_Oda"), TEXT("SW_YK_Oda"), 0.34f, FVector(64.5, 140.45, 0.14), 0.0, FBox2D(FVector2D(55.8, 141.85), FVector2D(56.8, 142.80)), FVector(54.6, 142.33, 0.0), 180.0, FVector2D(-1.55, 1.75), -35.0, FBox2D(FVector2D(-2.6, 1.45), FVector2D(-2.02, 2.32)), A9Acoustics::ERoom::Briefing } };
+	int32 Inside = -1;                                                         // oyuncunun içinde olduğu oda: yer ve yürüme kuralı onunkidir
+	constexpr double Tier = 0.54, TierX = -3.6;
+
+	FVector2D ToIndoor(double X, double Y) { const FIndoor& R = Indoor[FMath::Max(Inside, 0)]; return (FVector2D(X, Y) - FVector2D(R.At)).GetRotated(-R.Yaw); }
+	FVector FromIndoor(const FVector2D& L) { const FIndoor& R = Indoor[FMath::Max(Inside, 0)]; const FVector2D P = L.GetRotated(R.Yaw) + FVector2D(R.At); return FVector(P.X, P.Y, 0.0); }
+	FVector IndoorUe(const FVector& P) { return FVector(P.X, -P.Y, P.Z) * 100.0; }
+	bool Within(const FBox2D& B, const FVector2D& P) { return P.X > B.Min.X && P.X < B.Max.X && P.Y > B.Min.Y && P.Y < B.Max.Y; }
+
+	/** Yemekhane masaları: Tools/a9_ym_yemek.py MASA ile aynı. */
+	const FVector2D Board[] = { { -0.9, -6.6 }, { -0.9, -3.6 }, { -0.9, -0.6 }, { 1.9, -6.6 }, { 1.9, -3.6 }, { 1.9, -0.6 }, { 4.6, -6.6 }, { 4.6, -3.6 }, { 4.6, -0.6 }, { -0.9, 6.6 }, { 2.0, 6.9 } };
+	/** Konsollar: Tools/a9_ao_oda.py KON ile aynı sıra ve yer. */
+	const FVector Desk[] = { { 5.2, -6.4, 0 }, { 5.2, 0, 0 }, { 5.2, 6.4, 0 }, { 0.8, -6.4, 0 }, { 0.8, 0, 0 }, { 0.8, 6.4, 0 }, { -6.3, -6.4, Tier }, { -6.3, 0, Tier }, { -6.3, 6.4, Tier } };
+	struct FCall { int32 Station; const TCHAR* Who; const TCHAR* Line; };       // Station < 0: yönetici
+	/** Yoklama: ses dosyaları SW_AO_Go_<sıra>. Hava satırının ikinci hali yağmurdadır (SW_AO_Go_Yagmur). */
+	const FCall Calls[] = {
+		{ 7, TEXT("LAUNCH DIRECTOR"), TEXT("All stations on the loop. Go or no go for crew access.") },
+		{ 0, TEXT("PROPELLANT"), TEXT("Propellant, go. The tanks are full and very cold.") },
+		{ 1, TEXT("GUIDANCE"), TEXT("Guidance, go. It knows where it is. It is quite proud of that.") },
+		{ 2, TEXT("PAD SYSTEMS"), TEXT("Pad systems, go. The arm is out and the light is on.") },
+		{ 3, TEXT("LIFE SUPPORT"), TEXT("Life support, go.") },
+		{ 4, TEXT("TRACKING"), TEXT("Tracking, go. All the way around.") },
+		{ 5, TEXT("TEST CONDUCTOR"), TEXT("Test conductor, go. No open items.") },
+		{ 6, TEXT("FLIGHT SURGEON"), TEXT("Surgeon, go. If he ate his breakfast.") },
+		{ 8, TEXT("WEATHER"), TEXT("Weather, go. Look out of the window.") },
+		{ -1, TEXT("LAUNCH DIRECTOR"), TEXT("Thank you. Crew?") },
+		{ -1, TEXT("LAUNCH DIRECTOR"), TEXT("Crew is standing in my firing room. Will somebody please give that man a ride to the pad.") } };
+	/** Odadaki görevliler (Tools/a9_ao_kadro.py): oturanın sandalyesi modelde yerindedir. Station: yoklamada konuştuğu yer. */
+	struct FIndoorSeat { int32 Room, Person, Station; FVector At; bool bSit; double Yaw = 0.0; };
+	const FIndoorSeat IndoorSeat[] = { { 0, 43, 7, FVector(-6.95, 2.62, Tier), false }, { 0, 44, 1, FVector(4.19, -1.35, 0.0), true }, { 0, 45, 3, FVector(-0.21, -6.45, 0.0), true },
+		{ 1, 46, -1, FVector(-4.55, -1.2, 0.0), false, 0.0 }, { 1, 37, -1, FVector(-1.52, -3.98, 0.0), true, 0.0 }, { 1, 35, -1, FVector(2.52, -3.98, 0.0), true, 180.0 } };
+	const TCHAR* const WetLine = TEXT("Weather. It is wet, and it is inside the limits. Go.");
+	const TCHAR* const FedLine = TEXT("Surgeon, go. He ate his breakfast. I checked.");
+	const TCHAR* const CookLine = TEXT("Eggs, toast and coffee. Sit anywhere, Commander.");
+	constexpr int32 SurgeonCall = 7, WeatherCall = 8;
+	/** Evi arama: ses dosyaları SW_YK_Ara_<sıra>. Gap: satırdan sonraki sessizlik, saniye. Nora 18 yaşında; "park" ailenin şakasıdır (mektuplar). */
+	struct FHome { const TCHAR* Who; const TCHAR* Line; float Gap; };
+	const FHome Home[] = {
+		{ TEXT("NORA"), TEXT("Hello?"), 0.7f },
+		{ TEXT("THOMAS"), TEXT("It's me."), 0.5f },
+		{ TEXT("NORA"), TEXT("I know. Nobody else breathes first."), 0.9f },
+		{ TEXT("THOMAS"), TEXT("Is your mother there?"), 0.6f },
+		{ TEXT("NORA"), TEXT("She's in the chair by the radio. She has her coat on."), 1.5f },
+		{ TEXT("THOMAS"), TEXT("Is it cold?"), 0.6f },
+		{ TEXT("NORA"), TEXT("No."), 1.6f },
+		{ TEXT("THOMAS"), TEXT("Tell her it went well."), 0.7f },
+		{ TEXT("NORA"), TEXT("You haven't left yet."), 1.2f },
+		{ TEXT("THOMAS"), TEXT("I'm practising."), 1.8f },
+		{ TEXT("NORA"), TEXT("Dad. Park it nicely."), 1.1f } };
+	constexpr double RingFor = 5.2;                                            // iki çalış
+}
+
+namespace A9Base
+{
+	bool Indoors() { return Inside >= 0; }
+	bool IndoorNear(double X, double Y) { return Inside >= 0 && FVector2D::Distance(FVector2D(X, Y), FVector2D(Indoor[Inside].At)) < 18.0; }
+	A9Acoustics::ERoom IndoorRoom() { return Inside >= 0 ? Indoor[Inside].Room : A9Acoustics::ERoom::None; }
+	double IndoorUp(double X, double Y)
+	{
+		const double Floor = Indoor[FMath::Max(Inside, 0)].At.Z;
+		return Inside == 0 ? Floor + Tier * FMath::Clamp((-2.95 - ToIndoor(X, Y).X) / 0.68, 0.0, 1.0) : Floor;
+	}
+	bool IndoorFree(double X, double Y, double Grow)
+	{
+		const FVector2D P = ToIndoor(X, Y);
+		const double A = FMath::Abs(P.Y);
+		auto In = [&](double X0, double X1, double Y0, double Y1) { return P.X > X0 - Grow && P.X < X1 + Grow && P.Y > Y0 - Grow && P.Y < Y1 + Grow; };
+		for (const FIndoorSeat& Q : IndoorSeat) { if (Q.Room == Inside && !Q.bSit && FVector2D::Distance(P, FVector2D(Q.At)) < 0.26 + Grow) { return false; } }
+		if (Inside == 1)
+		{
+			if (P.X < -6.25 + Grow || P.X > (FMath::Abs(P.Y - 5.1) < 1.0 ? 6.9 : 6.05 - Grow) || A > 8.75 - Grow) { return false; }
+			for (const FVector2D& B : Board) { if (In(B.X - 0.80, B.X + 0.80, B.Y - 0.76, B.Y + 0.76)) { return false; } }
+			return !(In(-3.95, -2.88, -7.65, 2.55) || In(-6.3, -5.45, 0.75, 3.05) || In(-6.3, -5.45, -7.4, -1.15) || In(-2.85, -2.35, 8.2, 8.8) || In(-5.2, -4.0, 8.2, 8.8) || In(3.8, 5.8, 8.55, 8.8));      // tezgâh, arka hat, çöp kovası, masa, askılık
+		}
+		if (Inside == 2)
+		{
+			if (P.X < -2.36 + Grow && !(FMath::Abs(P.Y - 1.885) < 0.42 && P.X > -2.6)) { return false; }
+			return !(P.X > 2.36 - Grow || A > 2.66 - Grow || In(-2.4, -0.28, -2.7, -1.70) || In(-0.32, 0.36, -2.7, -1.82) || In(1.60, 2.4, -0.98, 0.70) || In(1.05, 1.55, -0.36, 0.12) || In(1.70, 2.4, -1.60, -1.22) || In(1.80, 2.4, 1.45, 2.12) || In(-1.60, -1.10, 0.22, 0.70));      // ranza, dolap, masa, koltuk, çöp, televizyon, ikinci sandalye
+		}
+		if (P.X < -9.95 + Grow || P.X > 9.75 - Grow || A > 12.95 - Grow) { return false; }
+		for (const FVector& D : Desk) { if (In(D.X - 0.60, D.X + 0.70, D.Y - 2.16, D.Y + 2.16)) { return false; } }
+		if (P.X > TierX - 0.13 - Grow && P.X < TierX + 0.05 + Grow && (A < 2.12 + Grow || A > 4.28 - Grow)) { return false; }        // korkuluk; iki geçitten inilir
+		if (P.X > TierX && P.X < -2.95 + Grow && (A < 2.12 + Grow || A > 4.28 - Grow)) { return false; }                             // basamağın yanı
+		return !(In(-10.0, -9.35, -7.90, -5.85) || In(-10.0, -9.15, 5.55, 7.85) || In(-2.1, 4.5, -13.0, -12.60) || In(-2.65, 2.65, 12.20, 13.0) || In(9.0, 10.0, -11.0, -10.2));      // dolaplar, kahve masası, kitaplık, sıra, dürbün ayağı
+	}
+}
+
+void AA9ExpeditionController::BuildIndoor()
+{
+	if (IndoorParts.Num() || !Tunnel || Inside < 0) { return; }
+	const FIndoor& R = Indoor[Inside];
+	const FTransform Frame(FRotator(0.0, -R.Yaw, 0.0), IndoorUe(R.At));
+	auto Add = [&](const TCHAR* Name, const FVector& At, double Yaw)
+	{
+		UStaticMeshComponent* C = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/")) + Name, Tunnel, FTransform(FRotator(0.0, -Yaw, 0.0), IndoorUe(At)) * Frame, false);
+		if (C) { C->SetLightingChannels(false, true, false); C->SetCastShadow(false); }
+		IndoorParts.Add(C);
+		return C;
+	};
+	if (!Add(R.Mesh, FVector::ZeroVector, 0.0)) { UE_LOG(LogA9Indoor, Error, TEXT("[A9] EKSIK MODEL: %s"), R.Mesh); }
+	if (Inside == 0)
+	{
+		// Gerçek geri sayım saati (basın yerindekiyle aynı sayaç), pencerelerin üstünde. Modeli basın yerinin eksenindedir: ortası (85,99, -19,93, 2,98), yüzü -X'e bakar.
+		FiringClock = Add(TEXT("SM_DV_Saat"), FVector(10.28, 0.0, 4.20) - FVector(85.988, -19.9345, 2.975), 0.0);
+		for (const FVector& D : Desk) { FiringLamp.Add(Add(TEXT("SM_SL_Pilot"), D + FVector(0.215, 0.56, 1.345), -90.0)); }
+	}
+	for (const FIndoorSeat& Q : IndoorSeat)
+	{
+		if (Q.Room != Inside) { IndoorCrew.Add(nullptr); continue; }
+		AA9CrewBody* B = AA9CrewBody::Has(Q.Person) ? GetWorld()->SpawnActor<AA9CrewBody>() : nullptr;
+		if (B && !B->Init(Q.Person)) { B->Destroy(); B = nullptr; }
+		if (!B) { UE_LOG(LogA9Indoor, Error, TEXT("[A9] EKSIK MODEL: gorevli %d"), Q.Person); }
+		IndoorCrew.Add(B);
+	}
+	CountShown = MAX_int32;
+	if (!IndoorHum) { IndoorHum = AddLoop(*(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + R.Hum)); if (IndoorHum) { IndoorHum->SetVolumeMultiplier(R.HumLevel); } }
+	ShowPoll();
+	UE_LOG(LogA9Indoor, Display, TEXT("[A9] ODA %s kuruldu, %d parca"), R.Mesh, IndoorParts.Num());
+}
+
+void AA9ExpeditionController::ClearIndoor()
+{
+	if (FiringVoice) { FiringVoice->Stop(); FiringVoice->DestroyComponent(); FiringVoice = nullptr; }
+	if (IndoorHum) { IndoorHum->Stop(); IndoorHum->DestroyComponent(); IndoorHum = nullptr; }
+	for (UStaticMeshComponent* C : IndoorParts) { if (C) { C->DestroyComponent(); } }
+	IndoorParts.Reset();
+	for (AA9CrewBody* B : IndoorCrew) { if (B) { B->Destroy(); } }
+	IndoorCrew.Reset();
+	FiringLamp.Reset();
+	FiringClock = nullptr;
+	HomeAt = -1; HomeLeft = 0.f;
+	PollAt = -1; PollLeft = 0.f; IndoorMove = 0.f; CountShown = MAX_int32;
+	Inside = -1;
+	IndoorTurn = 0.f; IndoorWant = -1;
+	for (UStaticMeshComponent* H : { ControlHouse.Get(), MessHouse.Get(), DormHouse.Get() }) { if (H) { H->SetVisibility(true); } }
+}
+
+/** Which: girilen oda; -1 dışarı. */
+void AA9ExpeditionController::PassIndoor(int32 Which)
+{
+	const int32 Was = Inside;
+	ClearIndoor();
+	if (Which >= 0 && Which < UE_ARRAY_COUNT(Indoor)) { Inside = Which; BuildIndoor(); }
+	if (Inside >= 0)
+	{
+		if (UStaticMeshComponent* H = Inside == 0 ? ControlHouse.Get() : Inside == 1 ? MessHouse.Get() : DormHouse.Get()) { H->SetVisibility(false); }
+		PutWalker(FromIndoor(Indoor[Inside].InAt));
+		WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - Indoor[Inside].Yaw - Indoor[Inside].InYaw));
+	}
+	else if (Was >= 0) { PutWalker(Indoor[Was].OutAt); WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - Indoor[Was].OutYaw)); }
+	WalkPitch = 0.f;
+	WalkSpeed = FVector::ZeroVector;
+	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.40f, 1.1f);
+	UE_LOG(LogA9Indoor, Display, TEXT("[A9] ODA %d -> %d, yer uygun %d"), Was, Inside, WalkerFits() ? 1 : 0);
+}
+
+bool AA9ExpeditionController::IsIndoors() const { return Inside >= 0; }
+
+/** Servis hattının önünde: kahvaltı istenir. */
+bool AA9ExpeditionController::NearFood() const
+{
+	if (Inside != 1 || bFed) { return false; }
+	const FVector L = InTunnelFrame(WalkAt);
+	const FVector2D P = ToIndoor(L.X, L.Y);
+	return P.X > -2.9 && P.X < -1.7 && P.Y > -7.6 && P.Y < 0.9;
+}
+
+/** Aşçı konuşur, tepsi hazırlanır. Yenen kahvaltı kayıp bir ayrıntı değildir: yoklamada doktor bunu bilir. */
+void AA9ExpeditionController::AskFood()
+{
+	if (!NearFood()) { return; }
+	bFed = true;
+	IndoorSay(TEXT("SW_YM_Asci"), TEXT("COOK"), CookLine, false);
+	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_YM_Tepsi"), 0.7f);
+	UE_LOG(LogA9Indoor, Display, TEXT("[A9] KAHVALTI alindi"));
+}
+
+/** Masadaki telefon. */
+bool AA9ExpeditionController::NearPhone() const
+{
+	if (Inside != 2 || HomeAt >= 0 || bCalled) { return false; }
+	const FVector L = InTunnelFrame(WalkAt);
+	return FVector2D::Distance(ToIndoor(L.X, L.Y), FVector2D(1.45, 0.55)) < 1.05;
+}
+
+void AA9ExpeditionController::CallHome()
+{
+	if (!NearPhone()) { return; }
+	HomeAt = 0; HomeLeft = RingFor;
+	bCalled = true;
+	USoundBase* S = LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Expedition/Audio/SW_YK_Cal.SW_YK_Cal"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (S) { FiringVoice = UGameplayStatics::SpawnSound2D(this, S, 0.8f, 1.f, 0.f, nullptr, false, true); }
+	else { UE_LOG(LogA9Indoor, Error, TEXT("[A9] EKSIK SES: SW_YK_Cal")); }
+	UE_LOG(LogA9Indoor, Display, TEXT("[A9] TELEFON eve"));
+}
+
+float AA9ExpeditionController::IndoorSay(const FString& Name, const FString& Who, const FString& Line, bool bRadio)
+{
+	const FString Path = TEXT("/Game/Aether9/Expedition/Audio/") + Name + TEXT(".") + Name;
+	USoundBase* S = LoadObject<USoundBase>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (S) { FiringVoice = UGameplayStatics::SpawnSound2D(this, S, 0.95f, 1.f, 0.f, nullptr, false, true); }
+	else { UE_LOG(LogA9Indoor, Error, TEXT("[A9] EKSIK SES: %s"), *Path); }
+	const float Long = S ? S->GetDuration() : 1.2f + 0.06f * Line.Len();
+	const int32 T = A9Language::Subtitles();
+	UA9SubtitleSubsystem::Say(this, TEXT("yoklama"), bRadio ? A9Subs::EVoice::Radio : A9Subs::EVoice::Person, A9Language::In(Who, T), A9Language::In(Line, T), Long);
+	return Long;
+}
+
+/** Baş masanın önünde, camlara dönük. */
+bool AA9ExpeditionController::NearPoll() const
+{
+	if (Inside != 0 || PollAt >= 0) { return false; }
+	const FVector L = InTunnelFrame(WalkAt);
+	const FVector2D P = ToIndoor(L.X, L.Y);
+	return P.X > -8.6 && P.X < -6.8 && FMath::Abs(P.Y) < 2.1;
+}
+
+void AA9ExpeditionController::CallPoll()
+{
+	if (!NearPoll()) { return; }
+	PollAt = 0; PollLeft = 0.f; PollDone = 0;
+	PlayOne(TEXT("/Game/_Project/Audio/A9/SW_A9_SalterKlik"), 0.5f);
+	UE_LOG(LogA9Indoor, Display, TEXT("[A9] YOKLAMA basladi"));
+}
+
+/** Lambalar: bekleyen istasyon kehribar, cevap veren yeşil. */
+void AA9ExpeditionController::ShowPoll()
+{
+	for (int32 i = 0; i < FiringLamp.Num(); ++i)
+	{
+		if (!FiringLamp[i]) { continue; }
+		const bool bGo = (PollDone & (1 << i)) != 0;
+		const float V[] = { 1.f, bGo ? 0.12f : 2.2f, bGo ? 2.0f : 0.95f, bGo ? 0.30f : 0.08f };
+		for (int32 k = 0; k < 4; ++k) { FiringLamp[i]->SetCustomPrimitiveDataFloat(k, V[k]); }
+	}
+}
+
+/** Görevliler: oturan masasında çalışır, ayaktaki yönetmen camlara bakar; yaklaşana döner, yoklamada sırası gelince konuşur. */
+void AA9ExpeditionController::TickIndoorCrew(float Dt)
+{
+	if (!Tunnel || Inside < 0 || IndoorCrew.Num() != UE_ARRAY_COUNT(IndoorSeat)) { return; }
+	const FTransform Frame = FTransform(FRotator(0.0, -Indoor[Inside].Yaw, 0.0), IndoorUe(Indoor[Inside].At)) * Tunnel->GetComponentTransform();
+	const FVector W = InTunnelFrame(WalkAt);
+	const FVector2D You = ToIndoor(W.X, W.Y);
+	const FVector Eye(You.X * 100.0, -You.Y * 100.0, (A9Base::IndoorUp(W.X, W.Y) - Indoor[Inside].At.Z) * 100.0 + 160.0);
+	const int32 Now = PollAt > 0 && FiringVoice && FiringVoice->IsPlaying() ? (Calls[PollAt - 1].Station < 0 ? 7 : Calls[PollAt - 1].Station) : -9;
+	const bool bCook = Inside == 1 && FiringVoice && FiringVoice->IsPlaying();
+	for (int32 i = 0; i < IndoorCrew.Num(); ++i)
+	{
+		AA9CrewBody* B = IndoorCrew[i];
+		if (!B) { continue; }
+		const FIndoorSeat& Q = IndoorSeat[i];
+		const double T = GetWorld()->GetTimeSeconds() + i * 7.3, Far = FVector2D::Distance(You, FVector2D(Q.At));
+		const FVector At = IndoorUe(Q.At);
+		FA9BodyAct Act;
+		Act.Still = 1.f;
+		const bool bTalk = Now == Q.Station || (bCook && !Q.bSit);
+		double Turn = 0.0;
+		FVector Hips = At, Look = At + FVector(900.0, 200.0 * FMath::Sin(T * 0.13), Q.bSit ? 105.0 : 175.0);
+		if (Q.bSit)
+		{
+			Turn = -Q.Yaw;
+			const FVector F = FRotator(0.0, Turn, 0.0).Vector(), Rt(-F.Y, F.X, 0.0);
+			auto On = [&](double X, double Y, double Z) { return At + F * X + Rt * Y + FVector(0.0, 0.0, Z); };
+			Hips.Z += 58.0;
+			Act.Sit = 1.f; Act.Bend = 6.f;
+			Look = On(900.0, 200.0 * FMath::Sin(T * 0.13), 105.0);
+			if (Q.Room == 1)
+			{
+				// Yemek: çatal tabaktan ağza gider, arada kahveye uzanır, karşısındakine bakar.
+				const double Bite = FMath::Frac(T / 6.2), Up = FMath::SmoothStep(0.30, 0.44, Bite) * (1.0 - FMath::SmoothStep(0.52, 0.66, Bite));
+				Act.Bend = 9.f + 5.f * static_cast<float>(Up);
+				Act.Hand[1] = FMath::Lerp(On(44.0, 6.0 + 3.0 * FMath::Sin(T * 5.0), 80.0), On(24.0, 3.0, 116.0), Up); Act.Use[1] = 1.f; Act.Curl[1] = 0.8f;
+				Act.Hand[0] = On(42.0, -21.0, 77.0); Act.Use[0] = 1.f; Act.Curl[0] = 0.4f;
+				Look = FMath::Fmod(T, 13.0) < 6.0 ? On(60.0, 0.0, 80.0) : On(150.0, 10.0 * FMath::Sin(T * 0.5), 112.0);
+			}
+			else
+			{
+				// Sol el kâğıtta, sağ el düğmeler arasında gezer; ara sıra camdan rampaya bakar.
+				const double Hop = FMath::Floor(T / 3.1), Pick = FMath::Frac(FMath::Sin(Hop * 12.9898) * 43758.5453), Go = FMath::SmoothStep(0.0, 0.35, FMath::Frac(T / 3.1));
+				const double PickWas = FMath::Frac(FMath::Sin((Hop - 1.0) * 12.9898) * 43758.5453), Y = FMath::Lerp(PickWas, Pick, Go) * 24.0;
+				Act.Hand[0] = On(56.0, -17.0, 77.5); Act.Use[0] = 1.f; Act.Curl[0] = 0.35f;
+				Act.Hand[1] = On(61.0, 9.0 + Y, 78.5 + 1.6 * FMath::Max(0.0, FMath::Sin(T * 8.0)) * (Pick > 0.4 ? 1.0 : 0.0)); Act.Use[1] = 1.f; Act.Curl[1] = 0.45f;
+				if (FMath::Fmod(T, 17.0) < 11.0) { Look = On(92.0, 20.0 * FMath::Sin(T * 0.4), 101.0); }
+			}
+		}
+		else
+		{
+			Hips.Z += B->HipUp() - 1.0;
+			Act.Stand = 1.f;
+			if (Far < 3.2) { Turn = FMath::RadiansToDegrees(FMath::Atan2(Eye.Y - At.Y, Eye.X - At.X)); }
+			IndoorTurn += static_cast<float>(FMath::Clamp(FMath::FindDeltaAngleDegrees(static_cast<double>(IndoorTurn), Turn) * 2.6, -80.0, 80.0) * Dt);
+			Turn = IndoorTurn;
+			const FVector R = FRotator(0.0, Turn + 90.0, 0.0).Vector();
+			for (int32 s = 0; s < 2; ++s) { Act.Foot[s] = At + R * (s ? 10.5 : -10.5); }
+			Hips += R * (1.6 * FMath::Sin(T * 0.31));
+			if (Q.Room == 1)
+			{
+				// Aşçı: iki eli kapların üstünde, biri karıştırır.
+				const FVector F = FRotator(0.0, Turn, 0.0).Vector();
+				Act.Hand[1] = At + F * (46.0 + 5.0 * FMath::Cos(T * 2.1)) + R * (14.0 + 5.0 * FMath::Sin(T * 2.1)) + FVector(0.0, 0.0, 108.0); Act.Use[1] = Far < 1.6 ? 0.f : 1.f; Act.Curl[1] = 0.8f;
+				Act.Hand[0] = At + F * 40.0 - R * 18.0 + FVector(0.0, 0.0, 102.0); Act.Use[0] = Act.Use[1]; Act.Curl[0] = 0.5f; Act.Bend = 7.f;
+				if (Far > 3.4) { Look = At + F * 60.0 + FVector(0.0, 0.0, 95.0); }
+			}
+		}
+		if ((Far < 3.4 && !(Q.Room == 1 && Q.bSit && FMath::Fmod(T, 11.0) > 4.0)) || (bTalk && Q.Station != 1 && Q.Station != 3)) { Look = Eye; Act.Brow = 0.25f; Act.Smile = Far < 2.2 ? 0.35f : 0.f; }
+		B->SetPower(FMath::Lerp(1.05f, 0.80f, Dawn));
+		B->Place(Frame, Hips, static_cast<float>(Turn));
+		const FVector2D Mouth = bTalk ? FVector2D(FMath::Clamp(0.12 + 0.55 * FMath::Abs(FMath::Sin(T * 10.3)) * (0.55 + 0.45 * FMath::Sin(T * 3.7)), 0.0, 0.7), 0.5 + 0.3 * FMath::Sin(T * 5.9)) : FVector2D::ZeroVector;
+		B->Step(Dt, Frame.TransformPosition(Look), bTalk, Mouth, Act);
+	}
+}
+
+void AA9ExpeditionController::TickIndoor(float Dt)
+{
+	const FVector Me = InTunnelFrame(WalkAt);
+	if (Inside >= 0) { TickIndoorCrew(Dt); }
+	if (IndoorMove > 0.f)
+	{
+		IndoorMove -= Dt;
+		if (IndoorMove <= 0.f) { IndoorMove = 0.f; PassIndoor(IndoorWant); Fade(1.f, 0.f, 1.1f); }
+		return;
+	}
+	if (Inside == 0 && PollAt >= 0)
+	{
+		PollLeft -= Dt;
+		if (PollLeft <= 0.f)
+		{
+			if (PollAt > 0 && Calls[PollAt - 1].Station >= 0) { PollDone |= 1 << Calls[PollAt - 1].Station; ShowPoll(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Lamba_1"), 0.16f, 1.8f); }
+			if (PollAt >= UE_ARRAY_COUNT(Calls)) { PollAt = -1; UE_LOG(LogA9Indoor, Display, TEXT("[A9] YOKLAMA bitti, lambalar %x"), PollDone); }
+			else
+			{
+				const FCall& C = Calls[PollAt];
+				const bool bWet = PollAt == WeatherCall && RainLoop && RainLoop->VolumeMultiplier > 0.03f;
+				const bool bAte = PollAt == SurgeonCall && bFed;
+				const float Long = IndoorSay(bWet ? FString(TEXT("SW_AO_Go_Yagmur")) : bAte ? FString(TEXT("SW_AO_Go_Yedi")) : FString::Printf(TEXT("SW_AO_Go_%d"), PollAt), C.Who, bWet ? WetLine : bAte ? FedLine : C.Line, true);
+				PollLeft = Long + (PollAt == 9 ? 1.7f : 0.45f);                          // "Mürettebat?" sorusundan sonra oda bir an susar
+				++PollAt;
+			}
+		}
+	}
+	if (Inside == 2 && HomeAt >= 0)
+	{
+		HomeLeft -= Dt;
+		if (HomeLeft <= 0.f)
+		{
+			if (HomeAt >= UE_ARRAY_COUNT(Home)) { HomeAt = -1; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_YK_Kapa"), 0.6f); UE_LOG(LogA9Indoor, Display, TEXT("[A9] TELEFON bitti")); }
+			else { const FHome& H = Home[HomeAt]; HomeLeft = IndoorSay(FString::Printf(TEXT("SW_YK_Ara_%d"), HomeAt), H.Who, H.Line, false) + H.Gap; ++HomeAt; }
+		}
+	}
+	if (bDriving || bCrane || bBike || bSeated || !bWalk || LiftSide >= -1) { return; }
+	int32 To = Inside;
+	if (Inside >= 0) { if (Within(Indoor[Inside].Leave, ToIndoor(Me.X, Me.Y))) { To = -1; } }
+	else if (!Silo.Num()) { for (int32 i = 0; i < UE_ARRAY_COUNT(Indoor); ++i) { if (Within(Indoor[i].DoorBox, FVector2D(Me))) { To = i; } } }
+	if (To != Inside) { IndoorWant = To; IndoorMove = 0.55f; Fade(0.f, 1.f, 0.45f); }
+}
+
+/** Dokunulan eşya: baş masanın kupası, vardiya kupası, baret, unutulmuş fener. Yerler Tools/a9_ao_oda.py ile aynıdır. */
+void AA9ExpeditionController::LayIndoor()
+{
+	RoomTouch = NewObject<UA9Touch>(this);
+	RoomTouch->Gravity = 981.f;
+	RoomTouch->Range = 3200.0;
+	RoomTouch->Throw = 520.0;
+	RoomTouch->SetupAttachment(Tunnel);
+	RoomTouch->SetRelativeLocationAndRotation(IndoorUe(Indoor[Inside].At), FRotator(0.0, -Indoor[Inside].Yaw, 0.0));
+	RoomTouch->RegisterComponent();
+	auto Box = [this](double X0, double X1, double Y0, double Y1, double Z0, double Z1) { RoomTouch->Solid(FBox(FVector(X0, -Y1, Z0) * 100.0, FVector(X1, -Y0, Z1) * 100.0)); };
+	struct FLay { const TCHAR* Name; FVector At; double Yaw; };
+	TArray<FLay> Lay;
+	if (Inside == 0)
+	{
+		Box(TierX, 10.3, -13.0, 13.0, -0.4, 0.0); Box(-10.0, TierX, -13.0, 13.0, 0.1, Tier);
+		Box(-10.3, -10.0, -13.0, 13.0, 0.0, 5.2); Box(10.0, 10.6, -13.0, 13.0, 0.0, 5.2); Box(-10.0, 10.5, 13.0, 13.3, 0.0, 5.2); Box(-10.0, 10.5, -13.3, -13.0, 0.0, 5.2);
+		for (const FVector& D : Desk) { Box(D.X - 0.58, D.X + 0.0, D.Y - 2.12, D.Y + 2.12, D.Z + 0.69, D.Z + 0.7385); Box(D.X + 0.08, D.X + 0.66, D.Y - 2.12, D.Y + 2.12, D.Z, D.Z + 1.27); }
+		Box(-9.93, -9.17, 5.6, 7.8, Tier + 0.70, Tier + 0.76); Box(-10.0, -9.35, -7.9, -5.85, Tier, Tier + 1.34); Box(-2.05, 4.45, -13.0, -12.6, 0.0, 0.935); Box(-2.6, 2.6, 12.24, 12.66, 0.38, 0.47);
+		Lay = { { TEXT("SM_SL_Kupa"), FVector(-6.52, 0.62, Tier + 0.785), 40.0 }, { TEXT("SM_SL_Kupa"), FVector(-9.42, 7.0, Tier + 0.805), 200.0 }, { TEXT("SM_SL_Kupa"), FVector(4.98, -0.62, 0.785), 110.0 }, { TEXT("SM_SL_Baret"), FVector(0.6, -12.8, 1.01), 15.0 },
+			{ TEXT("SM_SL_Fener"), FVector(-1.1, 12.42, 0.57), 70.0 }, { TEXT("SM_SL_Tornavida"), FVector(0.58, 5.1, 0.76), 30.0 } };
+	}
+	else if (Inside == 1)
+	{
+		Box(-6.3, 6.3, -8.8, 8.8, -0.4, 0.0); Box(-6.6, -6.3, -8.8, 8.8, 0.0, 3.3); Box(6.3, 6.6, -8.8, 8.8, 0.0, 3.3); Box(-6.3, 6.3, 8.8, 9.1, 0.0, 3.3); Box(-6.3, 6.3, -9.1, -8.8, 0.0, 3.3);
+		for (const FVector2D& B : Board) { Box(B.X - 0.39, B.X + 0.39, B.Y - 0.75, B.Y + 0.75, 0.70, 0.7465); }
+		Box(-3.93, -3.17, -7.6, 2.5, 0.0, 0.90); Box(-6.3, -5.5, 0.8, 3.0, 0.0, 0.90); Box(-6.3, -5.5, -5.6, -1.2, 0.0, 0.924); Box(-5.15, -4.05, 8.25, 8.71, 0.76, 0.82);
+		Lay = { { TEXT("SM_SL_Kupa"), FVector(-0.72, 6.30, 0.79), 60.0 }, { TEXT("SM_SL_Kupa"), FVector(1.72, -0.95, 0.79), 200.0 }, { TEXT("SM_SL_Kupa"), FVector(-5.62, 2.72, 0.945), 20.0 }, { TEXT("SM_SL_Kupa"), FVector(-5.62, 2.84, 0.945), 80.0 }, { TEXT("SM_SL_Baret"), FVector(2.18, -3.30, 0.82), 25.0 }, { TEXT("SM_SL_Fener"), FVector(-4.85, 8.45, 0.92), 100.0 } };
+	}
+	else
+	{
+		Box(-2.4, 2.4, -2.7, 2.7, -0.4, 0.0); Box(-2.7, -2.4, -2.7, 2.7, 0.0, 2.7); Box(2.4, 2.7, -2.7, 2.7, 0.0, 2.7); Box(-2.4, 2.4, 2.7, 3.0, 0.0, 2.7); Box(-2.4, 2.4, -3.0, -2.7, 0.0, 2.7);
+		Box(1.63, 2.37, -0.96, 0.66, 0.70, 0.7625); Box(1.0, 1.5, -0.36, 0.12, 0.38, 0.50); Box(-2.34, -0.32, -2.65, -1.75, 0.0, 0.59); Box(1.87, 2.29, 1.48, 2.08, 0.0, 1.04); Box(-1.55, -1.15, 0.25, 0.65, 0.0, 0.51);
+		Lay = { { TEXT("SM_SL_Kupa"), FVector(1.80, -0.42, 0.806), 70.0 }, { TEXT("SM_SL_Fener"), FVector(2.08, 1.62, 1.10), 10.0 } };
+	}
+	for (const FLay& L : Lay)
+	{
+		const int32 I = RoomTouch->Put(*FString::Printf(TEXT("/Game/Aether9/EarthSide/Meshes/%s.%s"), L.Name, L.Name), IndoorUe(L.At), FRotator(0.0, -L.Yaw, 0.0));
+		if (I == INDEX_NONE) { UE_LOG(LogA9Indoor, Error, TEXT("[A9] EKSIK MODEL: %s"), L.Name); continue; }
+		RoomTouch->Body(I)->SetCustomPrimitiveDataFloat(0, 0.9f);
+		RoomTouch->Body(I)->SetCustomPrimitiveDataFloat(1, 0.f);
+	}
+	RoomEye = GetWorld()->SpawnActor<ACameraActor>();
+}
+
+FString AA9ExpeditionController::IndoorText() const
+{
+	const FVector L = InTunnelFrame(WalkAt);
+	const FVector2D P = ToIndoor(L.X, L.Y);
+	return FString::Printf(TEXT("ODA %d yer %.2f %.2f yukseklik %.2f uygun %d parca %d yoklama %d lamba %x yakin %d"), Inside, P.X, P.Y, WalkAt.Z, WalkerFits() ? 1 : 0, IndoorParts.Num(), PollAt, PollDone, NearPoll() ? 1 : 0);
+}
+
+/** Sınama: 10 + oda içeri, 2 dışarı, 3 yoklama, kahvaltı ya da telefon, 4 x y oda ekseninde yer. */
+FString AA9ExpeditionController::IndoorTest(int32 What, double X, double Y)
+{
+	if (What >= 10) { PassIndoor(What - 10); }
+	else if (What == 2) { PassIndoor(-1); }
+	else if (What == 3) { CallPoll(); AskFood(); CallHome(); }
+	else if (What == 4 && Inside >= 0) { PutWalker(FromIndoor(FVector2D(X, Y))); }
+	return IndoorText();
+}

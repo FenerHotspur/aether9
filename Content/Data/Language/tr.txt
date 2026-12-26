@@ -5939,3 +5939,22 @@ Weather, go. Look out of the window.	Hava hazır. Pencereden bakın.
 Weather. It is wet, and it is inside the limits. Go.	Hava. Yağmurlu, ama sınırların içinde. Hazır.
 Thank you. Crew?	Teşekkürler. Mürettebat?
 Crew is standing in my firing room. Will somebody please give that man a ride to the pad.	Mürettebat benim ateşleme odamda dikiliyor. Biri şu adamı rampaya götürsün lütfen.
+Ask for breakfast	Kahvaltı iste
+E: ASK FOR BREAKFAST	E: kahvaltı iste
+COOK	AŞÇI
+Eggs, toast and coffee. Sit anywhere, Commander.	Yumurta, tost ve kahve. İstediğiniz yere oturun komutan.
+Surgeon, go. He ate his breakfast. I checked.	Doktor hazır. Kahvaltısını etti. Kontrol ettim.
+Call home	Evi ara
+NORA	NORA
+THOMAS	THOMAS
+Hello?	Alo?
+It's me.	Benim.
+I know. Nobody else breathes first.	Biliyorum. Senden başka kimse önce nefes almıyor.
+Is your mother there?	Annen orada mı?
+She's in the chair by the radio. She has her coat on.	Radyonun yanındaki koltukta. Paltosu üstünde.
+Is it cold?	Hava soğuk mu?
+No.	Hayır.
+Tell her it went well.	Ona iyi geçti de.
+You haven't left yet.	Daha gitmedin ki.
+I'm practising.	Prova yapıyorum.
+Dad. Park it nicely.	Baba. Güzel park et.

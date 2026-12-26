@@ -14,7 +14,7 @@ struct FSoundAttenuationSettings;
 
 namespace A9Acoustics
 {
-	enum class ERoom : uint8 { None, Cabin, Lounge, Works, Itv, Station, Ares, Briefing, Hall, Tunnel, Hangar, Silo, WhiteRoom, Firing, Count };
+	enum class ERoom : uint8 { None, Cabin, Lounge, Works, Itv, Station, Ares, Briefing, Hall, Tunnel, Hangar, Silo, WhiteRoom, Firing, Mess, Count };
 	struct FRoom { const TCHAR* Name; float Volume, Surface, Absorb, Bright; };      // m3, m2, ortalama yutma 0..1, tizlerin sönme oranı
 	AETHER9_API const FRoom& Room(ERoom R);
 	/** Yankılanma süresi, sn. */

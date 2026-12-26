@@ -4,6 +4,8 @@ Durum: **sürüyor**, **yazıldı** (oyunda görülmedi), **yarım**, **kodda yo
 
 **Sahibin kuralı, 26 Aralık 06:10:** Dünya üssü ve oynanış mekanikleri bitip doğrulanana kadar başka hiçbir işe başlanmaz (yeni görev, menü, müze, uzay). Üssün her mekânı beş dokunma kuralından geçer. İstisna yalnız mekaniklerdir.
 
+**Sahibin kuralı, 26 Aralık 06:18 (yaşayan Florida):** 1960'ların uzay merkezi şehri; semtler birbirine bağlı, her semtin amacı, görünüşü ve gündelik hayatı var. Ölçüt: oyuncu görev başlatmadan **20 dakika** dolaşır ve durmadan yeni yer, ayrıntı, iş ve hikâye bulur. Gece ve gündüz, hava, trafik, çalışanlar yaşar. Harita büyütülmez; her metrekarenin nedeni olur. Tekrarlanan eşya yok. RX 560X sınırı geçerli.
+
 ## 1. Dünya üssü ve silo (önce bunlar)
 | # | İş | Durum |
 |---|---|---|

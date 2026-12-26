@@ -5939,3 +5939,22 @@ Weather, go. Look out of the window.	Vejr, go. Kig ud ad vinduet.
 Weather. It is wet, and it is inside the limits. Go.	Vejr. Det er vådt, og det er inden for grænserne. Go.
 Thank you. Crew?	Tak. Besætning?
 Crew is standing in my firing room. Will somebody please give that man a ride to the pad.	Besætningen står i mit kontrolrum. Vil nogen være så venlig at køre manden ud til rampen.
+Ask for breakfast	Bed om morgenmad
+E: ASK FOR BREAKFAST	E: bed om morgenmad
+COOK	KOKKEN
+Eggs, toast and coffee. Sit anywhere, Commander.	Æg, ristet brød og kaffe. Sæt Dem, hvor De vil, kommandør.
+Surgeon, go. He ate his breakfast. I checked.	Læge, go. Han har spist sin morgenmad. Jeg har tjekket.
+Call home	Ring hjem
+NORA	NORA
+THOMAS	THOMAS
+Hello?	Hallo?
+It's me.	Det er mig.
+I know. Nobody else breathes first.	Det ved jeg. Ingen andre trækker vejret først.
+Is your mother there?	Er din mor der?
+She's in the chair by the radio. She has her coat on.	Hun sidder i stolen ved radioen. Hun har frakken på.
+Is it cold?	Er det koldt?
+No.	Nej.
+Tell her it went well.	Sig til hende, at det gik godt.
+You haven't left yet.	Du er ikke taget afsted endnu.
+I'm practising.	Jeg øver mig.
+Dad. Park it nicely.	Far. Parkér den pænt.

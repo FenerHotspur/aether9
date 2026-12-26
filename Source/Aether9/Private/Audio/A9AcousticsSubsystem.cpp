@@ -54,7 +54,8 @@ const A9Acoustics::FRoom& A9Acoustics::Room(ERoom R)
 		{ TEXT("Hangar B"), 15700.f, 4140.f, 0.09f, 0.48f },
 		{ TEXT("Silo-4"), 19400.f, 4160.f, 0.11f, 0.45f },
 		{ TEXT("beyaz oda"), 61.f, 106.f, 0.18f, 0.62f },
-		{ TEXT("ateşleme odası"), 2700.f, 1520.f, 0.28f, 0.42f } };      // halı ve delikli tavan sesi yutar: 1,0 sn
+		{ TEXT("ateşleme odası"), 2700.f, 1520.f, 0.28f, 0.42f },
+		{ TEXT("yemekhane"), 730.f, 640.f, 0.17f, 0.55f } };      // halı ve delikli tavan sesi yutar: 1,0 sn
 	return Table[FMath::Clamp(static_cast<int32>(R), 0, static_cast<int32>(ERoom::Count) - 1)];
 }
 

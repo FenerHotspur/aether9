@@ -56,10 +56,12 @@ namespace A9Base
 	bool InSilo(double X, double Y);
 	double SiloUp(double X, double Y);
 	bool SiloFree(double X, double Y, double Grow);
-	/** Ateşleme odası (kontrol binasının üst katı): oyuncu içerideyken yer ve yürüme kuralı odanınkidir. */
-	bool Upstairs();
-	double FiringUp(double X, double Y);
-	bool FiringFree(double X, double Y, double Grow);
+	/** Üssün içine girilen binaları (A9ExpeditionIndoor.cpp): oyuncu içerideyken yer ve yürüme kuralı odanınkidir. */
+	bool Indoors();
+	bool IndoorNear(double X, double Y);
+	A9Acoustics::ERoom IndoorRoom();
+	double IndoorUp(double X, double Y);
+	bool IndoorFree(double X, double Y, double Grow);
 	bool InTrail(double X, double Y);         // orman yolu (A9ExpeditionTrail.cpp)
 	double TrailUp(double X, double Y);
 	int TrailKind(double X, double Y);
@@ -464,26 +466,37 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class ACameraActor> RoomEye;
 
 	// ---- SILO-4 (A9ExpeditionSilo.cpp)
-	void BuildFiring();
-	void ClearFiring();
-	void PassFiring(bool bUp);
-	void TickFiring(float Dt);
-	void TickFiringCrew(float Dt);
-	void LayFiring();
+	void BuildIndoor();
+	void ClearIndoor();
+	void PassIndoor(int32 Which);
+	void TickIndoor(float Dt);
+	void TickIndoorCrew(float Dt);
+	void LayIndoor();
+	float IndoorSay(const FString& Name, const FString& Who, const FString& Line, bool bRadio);
+	bool NearFood() const;
+	void AskFood();
+	bool NearPhone() const;
+	void CallHome();
 	void ShowPoll();
 	void CallPoll();
 	bool NearPoll() const;
-	bool IsUpstairs() const;
-	FString FiringText() const;
-	FString FiringTest(int32 What, double X, double Y);
-	float FiringMove = 0.f, PollLeft = 0.f, FiringTurn = 0.f;
-	UPROPERTY(Transient) TArray<TObjectPtr<class AA9CrewBody>> FiringCrew;
-	int32 PollAt = -1, PollDone = 0;
-	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Firing;
+	bool IsIndoors() const;
+	FString IndoorText() const;
+	FString IndoorTest(int32 What, double X, double Y);
+	float IndoorMove = 0.f, PollLeft = 0.f, IndoorTurn = 0.f;
+	int32 IndoorWant = -1, PollAt = -1, PollDone = 0;
+	float HomeLeft = 0.f;
+	int32 HomeAt = -1;
+	bool bCalled = false;                     // bu sabah ev arandı
+	bool bFed = false;                        // bu sabah kahvaltı edildi
+	UPROPERTY(Transient) TArray<TObjectPtr<class AA9CrewBody>> IndoorCrew;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> IndoorParts;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> FiringLamp;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> FiringClock;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> ControlHouse;      // kontrol binasının dışı
-	UPROPERTY(Transient) TObjectPtr<UAudioComponent> FiringHum;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> DormHouse;         // yatakhane 14-B'nin dışı
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> MessHouse;         // postane ve kantin binasının dışı
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> IndoorHum;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> FiringVoice;
 	void BuildSilo();
 	void ClearSilo();

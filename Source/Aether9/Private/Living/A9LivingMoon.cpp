@@ -92,7 +92,7 @@ void A9MoonMaps::Hold(bool bFull, bool bWait)
 		// Havuzda yer varken motor eski dokuları önbellekte bırakır; varışta beş saniye boyunca bırakması istenir, sonra eski düzenine döner.
 		if (IConsoleVariable* Drop = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Streaming.DropMips")))
 		{
-			Drop->Set(1, ECVF_SetByCode);
+			Drop->Set(2, ECVF_SetByCode);                                                          // 2: önbellektekiler ve görünmeyenler (yörünge Dünyası, iniş aracı)
 			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([](float) { if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Streaming.DropMips"))) { V->Set(0, ECVF_SetByCode); } return false; }), 5.f);
 		}
 	}

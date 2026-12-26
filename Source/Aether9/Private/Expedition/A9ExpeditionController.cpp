@@ -237,6 +237,7 @@ void AA9ExpeditionController::SetPhase(EA9ExPhase New)
 	const EA9ExPhase Old = Phase;
 	if (const UA9MissionProgram* Career = GetWorld()->GetSubsystem<UA9MissionProgram>(); Career && Career->IsSegment() && Old == Career->GetActive()->SegTo && New != EA9ExPhase::Failed && New != Old) { FinishSegment(); return; }
 	Phase = New;
+	if (New >= EA9ExPhase::TransLunarBurn && New <= EA9ExPhase::Inbound && Old < EA9ExPhase::TransLunarBurn) { A9MoonMaps::Hold(true); }      // yolculuk başlarken Ay'ın dokuları arka planda gelir
 	// Ulaşım ağı: oyuncunun kendi uçtuğu parça kalıcı izin kazanır (yalnız sırayla geçilen aşamalar, testle atlananlar değil).
 	{
 		int32 From = -1, To = -1;
@@ -641,7 +642,7 @@ void AA9ExpeditionController::TickPreflight(float Dt, FLines& Out)
 		TickWalk(Dt);
 		TickRoute(Dt);
 		Out.L1 = TEXT("LAUNCH PAD");
-		Out.L2 = LiftSide < -1 ? (InTunnel() > 0.02f && !bBike && !Silo.Num() ? TEXT("WALK OUT TO THE PAD") : bDriving ? (RideNow != 1 ? TEXT("DRIVE TO THE PAD") : TEXT("FUEL TRUCK: STAY ON THE BASE")) : bBike ? TEXT("SHIFT: PEDAL HARD     H: BELL     E: GET OFF") : bSeated ? (IsLakeReading() ? TEXT("UP / DOWN: OTHER BOOK") : TEXT("R: RADIO     LEFT / RIGHT: STATION     B: READ     E: STAND UP")) : NearBike() ? TEXT("E: RIDE THE BICYCLE") : NearSiloSwitch() ? TEXT("E: MAIN LIGHTS") : NearPoll() ? TEXT("E: CALL THE POLL") : HoistHint() ? HoistHint() : !SiloToolsHint().IsEmpty() ? *SiloToolsHint() : NearSeat() ? TEXT("E: SIT DOWN") : AtVan() ? TEXT("E: DRIVE THE VAN") : AtTruck() ? TEXT("E: DRIVE THE FUEL TRUCK") : AtBus() ? TEXT("E: DRIVE THE BUS") : bCrane ? (CraneHeld >= 0 ? TEXT("E: UNHOOK ON THE GROUND     F: CLIMB DOWN") : TEXT("E: HOOK ON     F: CLIMB DOWN")) : NearCrane() ? TEXT("E: CLIMB INTO THE CRANE") : TEXT("GET INTO THE VAN")) : LiftSide < 0 ? TEXT("WALK TO THE LIFT") : (LiftSide == 0 ? TEXT("GOING UP") : TEXT("WALK TO THE HATCH"));
+		Out.L2 = LiftSide < -1 ? (InTunnel() > 0.02f && !bBike && !Silo.Num() ? TEXT("WALK OUT TO THE PAD") : bDriving ? (RideNow != 1 ? TEXT("DRIVE TO THE PAD") : TEXT("FUEL TRUCK: STAY ON THE BASE")) : bBike ? TEXT("SHIFT: PEDAL HARD     H: BELL     E: GET OFF") : bSeated ? (IsLakeReading() ? TEXT("UP / DOWN: OTHER BOOK") : TEXT("R: RADIO     LEFT / RIGHT: STATION     B: READ     E: STAND UP")) : NearBike() ? TEXT("E: RIDE THE BICYCLE") : NearSiloSwitch() ? TEXT("E: MAIN LIGHTS") : NearPoll() ? TEXT("E: CALL THE POLL") : NearFood() ? TEXT("E: ASK FOR BREAKFAST") : HoistHint() ? HoistHint() : !SiloToolsHint().IsEmpty() ? *SiloToolsHint() : NearSeat() ? TEXT("E: SIT DOWN") : AtVan() ? TEXT("E: DRIVE THE VAN") : AtTruck() ? TEXT("E: DRIVE THE FUEL TRUCK") : AtBus() ? TEXT("E: DRIVE THE BUS") : bCrane ? (CraneHeld >= 0 ? TEXT("E: UNHOOK ON THE GROUND     F: CLIMB DOWN") : TEXT("E: HOOK ON     F: CLIMB DOWN")) : NearCrane() ? TEXT("E: CLIMB INTO THE CRANE") : TEXT("GET INTO THE VAN")) : LiftSide < 0 ? TEXT("WALK TO THE LIFT") : (LiftSide == 0 ? TEXT("GOING UP") : TEXT("WALK TO THE HATCH"));
 		Out.L3 = TEXT("ENTER: SKIP TO THE COCKPIT");
 		return;
 	}
