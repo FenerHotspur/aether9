@@ -26,13 +26,14 @@ def demet(ad,x,y,S,toh,cins):
                 for z in range(3): e=w+L/9*np.array((math.cos(t2),math.sin(t2)));cizgi(w,e,1.2,(38,50,58));UC.append((e,t2,.8));w=e
     YP=[]
     for q,t,d_ in UC:
-        for _ in range(int(r.integers(5,9)) if cins=='m' else int(r.integers(1,3))): YP.append((q+r.normal(0,S*.012,2),t+r.choice((-1,1))*r.uniform(.25,1.5),r.random()*.75+.25*d_))
+        for _ in range(int(r.integers(7,12)) if cins=='m' else int(r.integers(1,3))): YP.append((q+r.normal(0,S*.012,2),t+r.choice((-1,1))*r.uniform(.25,1.5),r.random()*.75+.25*d_))
     YP.sort(key=lambda z:z[2])
     for q,t,h in YP:                                                             # h: yükseklik, üstteki aydınlık
-        L=(r.uniform(.045,.078) if cins=='m' else r.uniform(.10,.16))*m;en=L*(r.uniform(.30,.42) if cins=='m' else r.uniform(.42,.5))*abs(math.cos(r.uniform(0,1.1)));u=np.array((math.cos(t),math.sin(t)));v=np.array((-u[1],u[0]))
+        L=(r.uniform(.036,.060) if cins=='m' else r.uniform(.10,.16))*m;en=L*(r.uniform(.30,.42) if cins=='m' else r.uniform(.42,.5))*abs(math.cos(r.uniform(0,1.1)));u=np.array((math.cos(t),math.sin(t)));v=np.array((-u[1],u[0]))
         w=np.linspace(0,1,15);pr=np.sin(math.pi*w**.82)**.8 if cins=='m' else np.sin(math.pi*w**.7)**.9*(1+.30*np.sin(w*math.pi*5));ort=[q+u*L*a+v*L*.10*math.sin(a*2.6) for a in w]
-        kol=np.float32((34,64,56) if cins=='m' else (40,82,72))*(.42+.80*h)*r.uniform(.85,1.18)*np.float32((r.uniform(.8,1.1),1,r.uniform(.88,1.18)))
-        if r.random()<.035: kol=np.float32((44,92,122))*(.5+.6*h)                 # tek tük sararmış yaprak
+        kol=np.float32((58,104,92) if cins=='m' else (46,92,82))*(.40+.92*h)*r.uniform(.85,1.18)*np.float32((r.uniform(.8,1.1),1,r.uniform(.88,1.18)))
+        if r.random()<.16: kol=kol*.75+np.float32((120,146,138))*.36*h             # deri gibi yaprağın göğü yansıtan yüzü
+        if r.random()<.006: kol=np.float32((52,104,124))*(.5+.6*h)                # tek tük sararmış yaprak
         for sg in(-1,1):
             is_=1+.26*sg*float(v@np.array((.55,-.83)));P=[a+v*sg*en*b for a,b in zip(ort,pr)]+ort[::-1];P=np.int32(np.array(P)*Q*16);cv2.fillPoly(T,[P],tuple(float(c) for c in kol*is_),cv2.LINE_AA,4);cv2.fillPoly(B,[P],1.,cv2.LINE_AA,4)
         cv2.polylines(T,[np.int32(np.array(ort)*Q*16)],False,tuple(float(c) for c in kol*1.45),1,cv2.LINE_AA,4)
@@ -52,11 +53,11 @@ kabuk('kabuk',0,1532,512,512,(98,112,122),46,2.2);kabuk('kabukc',516,1532,128,51
 # İspanyol yosunu: gri yeşil, saç gibi sarkan teller (çizim)
 for i in range(3):
     im=np.zeros((500,150),'uint8')
-    for _ in range(64):
-        x=75+rg.normal(0,17);P=[];L=rg.uniform(.35,1.)*(1-min(abs(x-75)/70,.75))
+    for _ in range(46):
+        x=75+rg.normal(0,21);P=[];L=rg.uniform(.35,1.)*(1-min(abs(x-75)/70,.75))
         for k in range(14): x+=rg.normal(0,4.2);P.append((x*8,k/13*L*490*8))
         cv2.polylines(im,[np.int32(P)],False,int(rg.uniform(120,255)),1,cv2.LINE_AA,3)
-    x0=776+i*154;l=cv2.GaussianBlur(im.astype('f'),(0,0),.8);A[1532:2032,x0:x0+150,:3]=np.float32((112,128,122))*(.62+.5*np.clip(l/200,0,1))[...,None];A[1532:2032,x0:x0+150,3]=np.clip(l*2.1,0,255);Y['y%d'%i]=(x0,1532,150,500)
+    x0=776+i*154;l=cv2.GaussianBlur(im.astype('f'),(0,0),.8);A[1532:2032,x0:x0+150,:3]=np.float32((120,136,132))*(.55+.6*np.clip(l/200,0,1))[...,None];A[1532:2032,x0:x0+150,3]=np.clip(l*1.7,0,255)*np.clip(1.25-np.abs(np.arange(150)-75)/62,0,1)[None]*np.linspace(1.,.62,500)[:,None];Y['y%d'%i]=(x0,1532,150,500)
 t=I[1755:1841,1454:1540].copy();yy,xx=np.mgrid[0:86,0:86].astype('f');m=np.clip((.88+.10*np.sin(np.arctan2(yy-43,xx-43)*9)-np.hypot(xx-43,yy-43)/43)*9,0,1);A[1532:1732,1420:1620,:3]=cv2.resize(t,(200,200),interpolation=cv2.INTER_CUBIC);A[1532:1732,1420:1620,3]=cv2.resize(m,(200,200))*255;Y['cicek']=(1420,1532,200,200)
 A[1532:1692,1250:1410]=(60,84,70,255);Y['duz']=(1250,1532,160,160)
 cv2.imwrite(K+'T_KB_Bitki.png',A.clip(0,255).astype('uint8'))

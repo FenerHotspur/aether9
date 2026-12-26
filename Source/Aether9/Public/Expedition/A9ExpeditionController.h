@@ -512,6 +512,7 @@ private:
 	void PutAtHome(double X, double Y);
 	bool AtHome() const;
 	float HomeHour() const;
+	bool TownNoon() const;
 	FString HomeText() const;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> HomeRow;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HomePart;

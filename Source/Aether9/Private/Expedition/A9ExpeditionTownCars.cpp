@@ -106,7 +106,8 @@ FString AA9ExpeditionController::MeetPatrol(float Ahead, float Aside)
 {
 	// Sınama: devriye arabasının önüne (Ahead m) ve şeridin dışına (Aside m) geçer, ona bakar.
 	if (!TownMove.IsValidIndex(CopCar) || TownMove[CopCar].Id == INDEX_NONE) { return TEXT("polis: araba yok"); }
-	const FA9TownCar& C = TownMove[CopCar];
+	FA9TownCar& C = TownMove[CopCar];
+	if (C.Rest > 0.f) { C.Rest = 0.f; C.X = 60.0; C.V = static_cast<float>(Limit); }
 	const double Way = C.bHome ? 1.0 : -1.0, Lane = C.bHome ? -LaneY : LaneY;
 	if (C.Rest <= 0.f)
 	{

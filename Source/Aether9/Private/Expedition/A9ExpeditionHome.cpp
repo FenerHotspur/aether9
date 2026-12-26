@@ -41,6 +41,8 @@ namespace
 		return 0.0;
 	}
 	TAutoConsoleVariable<int32> CVarHomeStorm(TEXT("a9.EvHava"), -1, TEXT("Kasabada ve evde hava: -1 sırayla (her üçüncü yolculuk fırtınalı), 0 açık, 1 fırtına."));
+	TAutoConsoleVariable<int32> CVarTownNoon(TEXT("a9.KasabaSaat"), -1, TEXT("Kasabada gün: -1 kendiliğinden (eve gitmeden önce öğle, dönüşte akşam), 0 öğle, 1 akşam."));
+	TAutoConsoleVariable<int32> CVarTownBlue(TEXT("a9.KasabaGok"), -1, TEXT("Kasabada öğle göğü: -1 yolculuktan yolculuğa değişir, 0 puslu, 1 masmavi."));
 	TAutoConsoleVariable<float> CVarHomeHour(TEXT("a9.EvSaat"), -1.f, TEXT("Evde akşamın yeri: -1 kendiliğinden akar, 0 altın saat, 1 yıldızlı gece."));
 }
 
@@ -198,6 +200,13 @@ float AA9ExpeditionController::HomeHour() const
 	return Set >= 0.f ? FMath::Min(Set, 1.f) : FMath::Clamp((HomeFor - 120.f) / 600.f, 0.f, 1.f);
 }
 
+/** Kasaba öğle saatindedir: Thomas daha eve gitmediyse. Akşam evde başlar; dönüşte kasaba da akşamdır. */
+bool AA9ExpeditionController::TownNoon() const
+{
+	const int32 Set = CVarTownNoon.GetValueOnGameThread();
+	return AtTown() && StormNow <= 0.f && (Set == 0 || (Set < 0 && HomeFor <= 0.f && CVarHomeHour.GetValueOnGameThread() < 0.f));
+}
+
 /** Kasabanın ve evin göğü: dört hava kuşağı (Tools/a9_ev_gok.py), fırtınada yağmur, şimşek ve uzaklığı kadar geç gelen gök gürültüsü. TickDawn'dan çağrılır. */
 void AA9ExpeditionController::TickEveningSky(float Dt)
 {
@@ -230,7 +239,11 @@ void AA9ExpeditionController::TickEveningSky(float Dt)
 	EveningSky->SetVisibility(true);
 	EveningSky->SetWorldLocation(Camera->GetComponentLocation());
 	const float Weight[] = { Calm * (1.f - Late), StormNow * (1.f - Late), Calm * Late * (1.f - Night), StormNow * Late };      // altın saat, fırtına, alacakaranlık, yağmurlu gece; açık gecede yıldızlar kalır
-	for (int32 i = 0; i < 4; ++i) { EveningSky->SetCustomPrimitiveDataFloat(i, Weight[i]); }
+	const float Noon = TownNoon() ? 1.f : 0.f;
+	for (int32 i = 0; i < 4; ++i) { EveningSky->SetCustomPrimitiveDataFloat(i, Weight[i] * (1.f - Noon)); }
+	const float Blue = (CVarTownBlue.GetValueOnGameThread() < 0 ? EveningTrips % 3 == 2 : CVarTownBlue.GetValueOnGameThread() > 0) ? Noon : 0.f;
+	EveningSky->SetCustomPrimitiveDataFloat(8, Noon - Blue);
+	EveningSky->SetCustomPrimitiveDataFloat(9, Blue);
 	EveningSky->SetCustomPrimitiveDataFloat(4, static_cast<float>(FMath::Atan2(SunL.Y, SunL.X)));
 	float Flash = 0.f;
 	if (StormNow > 0.f)

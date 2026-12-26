@@ -12,7 +12,7 @@ try: IZ=json.load(open(IZF,encoding='utf-8'))
 except Exception: IZ={'dosya':{},'malzeme2':{}}
 IZ.setdefault('malzeme2',{});IZ.pop('malzeme',None)
 TOHUM=__import__('time').time()<1798318000                              # 26 Aralık 23:46'ya kadar: izi olmayan ama projede duran varlık son koşudakiyle aynı sayılır (son koşudan beri değişenler ZORLA'da)
-ZORLA={'M_OT_Cim','M_EV_Yol'}
+ZORLA={'M_OT_Cim','M_EV_Yol','M_EV_Gok'}
 AYNI=set();SAYI={'mal_ayni':0,'mal_yeni':0,'dosya_ayni':0,'dosya_yeni':0}
 def izyaz():
     json.dump(IZ,open(IZF+'.yeni','w',encoding='utf-8'));os.replace(IZF+'.yeni',IZF);R['iz']=dict(SAYI)
