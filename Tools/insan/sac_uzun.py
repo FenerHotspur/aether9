@@ -38,7 +38,7 @@ def kart(Q,gen,sut,seg,kat):
 
 gz=N[TH].mean(1);al=(gz[:,2]<zt-4.5)&((gz[:,1]>-3.)|(np.abs(gz[:,0])>5.6));TH=TH[al];a=a[al]
 par=[];say=0
-for n,k0,k1,g0,g1,sut,seg in((150,.02,.22,2.6,3.6,(0,1),18),(210,.25,.6,1.8,2.7,(1,2,3),20),(210,.55,.85,1.4,2.2,(3,4,5),22),(70,.7,.95,1.0,1.6,(6,7),22)):
+for n,k0,k1,g0,g1,sut,seg in((230,.02,.22,3.0,4.0,(0,1),18),(300,.25,.6,2.1,3.0,(1,2,3),20),(260,.55,.85,1.6,2.4,(3,4,5),22),(70,.7,.95,1.0,1.6,(6,7),22)):
     P0=kok(n);kat=rg.uniform(k0,k1,n);boy=np.clip(rg.normal(37,1.8,n)-np.clip(zt-P0[:,2]-6,0,14)*.75,20,42);Q=tel(P0,kat,boy);yz=((np.abs(Q[...,0])<6.7)&(Q[...,1]<-5)&(Q[...,2]>150)).any(1)|((np.abs(Q[...,0])<5)&(Q[...,1]<-4)&(Q[...,2]>134)&(Q[...,2]<153)).any(1);Q,kat=Q[~yz],kat[~yz];n=len(Q);say+=n;par.append(kart(Q,rg.uniform(g0,g1,n),rg.choice(sut,n).astype(float),seg,kat))
 V,TT,UU,NN,TG,KT,SS_=[],[],[],[],[],[],[];o=0
 for v,t,u,nn,tg,k,s in par: V.append(v);TT.append(t+o);UU.append(u);NN.append(nn);TG.append(tg);KT.append(k);SS_.append(s);o+=len(v)
