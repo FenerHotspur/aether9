@@ -666,6 +666,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	if (!bHit && !bHand && V > 0.02) { DriveV -= 9.81 * Climb * Dt; }
 	const FRotator Lean(FMath::RadiansToDegrees(FMath::Atan(Climb)) - 0.45 * DriveAcc - DriveJolt + 0.5 * Rough * FMath::PerlinNoise1D(Clock * 5.3f), -VanYaw, 0.55 * Side + 0.6 * Rough * FMath::PerlinNoise1D(Clock * 4.1f + 7.f));
 	if (Van) { Van->SetRelativeLocationAndRotation(Out(VanAt + FVector(0.0, 0.0, HereUp + 0.012 * Rough * FMath::PerlinNoise1D(Clock * 7.f + 3.f))) * 100.0, Lean); }
+	if (RideNow == 4) { TractorRoll = FMath::Fmod(TractorRoll + DriveV * Dt / 0.356, UE_DOUBLE_TWO_PI); PoseTractor(DriveSteer); }
 	if (Cab[1]) { Cab[1]->SetRelativeRotation((FRotator(-RideRake[RideNow], 0.0, 0.0).Quaternion() * FRotator(0.0, 0.0, -FMath::RadiansToDegrees(DriveSteer) * 14.0).Quaternion()).Rotator()); }
 	if (Cab[2])
 	{
@@ -879,6 +880,17 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 
 bool AA9ExpeditionController::UnderRoof() const { return bWalk && ((LiftSide > 0 && ToArm(WalkAt).X > 9.45) || IsIndoors() || (LiftSide < -1 && A9Base::InGarage(ToTunnel(WalkAt).X, ToTunnel(WalkAt).Y))); }
 
+/** Ön tekerler: yolla döner, direksiyonla kırılır (Steer: radyan, sola artı). */
+void AA9ExpeditionController::PoseTractor(double Steer)
+{
+	for (int32 i = 0; i < 2; ++i)
+	{
+		if (!TractorWheel[i]) { continue; }
+		const FQuat Turn(FVector::UpVector, -Steer), Roll = FRotator(-FMath::RadiansToDegrees(TractorRoll), 0.0, 0.0).Quaternion(), Flip(FVector::UpVector, i ? UE_DOUBLE_PI : 0.0);
+		TractorWheel[i]->SetRelativeLocationAndRotation(FVector(0.0, i ? 76.0 : -76.0, 35.6), Turn * Roll * Flip);
+	}
+}
+
 bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 0; }
 bool AA9ExpeditionController::NearBike() const { return bWalk && LiftSide < -1 && !bDriving && !bCrane && AtBike(ToTunnel(WalkAt)); }
 bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::InHome(L.X, L.Y)) { return A9Base::HomeFree(L.X, L.Y, 0.25); } if (A9Base::InTrail(L.X, L.Y)) { return A9Base::TrailFree(L.X, L.Y, 0.25); } if (A9Base::InSilo(L.X, L.Y)) { return A9Base::SiloFree(L.X, L.Y, 0.25) && A9Base::SiloUp(L.X, L.Y) < A9Base::SiloFloor + 0.12; } return L.X > 1.2 && (InYard(L) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
@@ -938,6 +950,8 @@ void AA9ExpeditionController::EnterTunnel()
 		Motes = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Toz"), Tunnel, FTransform::Identity, false);
 		Bike = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Bisiklet"), Tunnel, FTransform(FRotator(0.0, 90.0, 0.0), Out(FVector(16.42, 8.25, 0.0)) * 100.0), false);   // bisiklet parkında
 		for (int32 i = 0; i < RideCount; ++i) { RideMesh[i] = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/")) + Rides[i].Mesh, Tunnel, FTransform(FRotator(0.0, -RideYaw[i], 0.0), Out(RideAt[i] + FVector(0.0, 0.0, A9Base::GroundUp(RideAt[i].X, RideAt[i].Y))) * 100.0)); }
+		for (int32 i = 0; i < 2 && RideMesh[4]; ++i) { TractorWheel[i] = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_OnTeker5"), RideMesh[4], FTransform::Identity, false); }
+		PoseTractor(0.0);
 		Van = RideMesh[0];
 		CraneSlew = 200.0; CraneLuff = 52.0; CraneRope = 9.0; CraneHeld = -1; CraneDone = 0; bCrane = false; CraneRate = CraneHookV = FVector::ZeroVector; CraneHook = CraneTip();
 		BuildCrane(Tunnel);
@@ -1001,6 +1015,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	bDriving = false;
 	for (TObjectPtr<UStaticMeshComponent>& C : Cab) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	StopMotor(false);
+	for (TObjectPtr<UStaticMeshComponent>& Wheel : TractorWheel) { if (Wheel) { Wheel->DestroyComponent(); Wheel = nullptr; } }
 	for (TObjectPtr<UStaticMeshComponent>& Ride : RideMesh) { if (Ride) { Ride->DestroyComponent(); Ride = nullptr; } }
 	Van = nullptr;
 	for (TObjectPtr<UStaticMeshComponent>& C : Hall) { if (C) { C->DestroyComponent(); C = nullptr; } }

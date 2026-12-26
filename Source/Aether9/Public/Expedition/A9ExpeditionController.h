@@ -444,6 +444,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Hall[5];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Van;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RideMesh[RideCount];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> TractorWheel[2];      // traktörün ön tekerleri: 0 sol, 1 sağ
+	double TractorRoll = 0.0;
+	void PoseTractor(double Steer);
 	int32 RideNow = 0;
 	float DriveAir = 95.f;
 	// ---- üssün kadrosu (A9ExpeditionStaff.cpp)

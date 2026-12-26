@@ -180,7 +180,7 @@ def teker(x,y,s_,r,w,rj,jad,dis):
                     for dr,dt in((-.055,-.046),(0,-.028),(0,.028),(-.055,.046)): V.append(tuple(np.array((x,y+yy,z))+c_*(rr+dr)+tn*dt))
                 nes('d',V,[(i_*4+j,i_*4+j+1,(i_+1)*4+j+1,(i_+1)*4+j) for i_ in(0,1) for j in range(3)]+[(0,1,2,3),(8,9,10,11)],'dis|%d'%(i*2+(q_<0)))
     else: [don((x,y+d_,z),'y',[(r*.95,-.012),(r,-.009),(r,.009),(r*.95,.012)],'lastik',40,True) for d_ in(-h*.55,0,h*.55)]
-for s_ in(1,-1): teker(0,s_*.84,s_,.71,.36,.475,'jarka',20);teker(X(685),s_*.76,s_,.356,.15,.215,'jon',0);[don((.385*math.cos(k),s_*(.84+.07),.71+.385*math.sin(k)),'y',[(.020,-.03),(.020,.022),(.014,.026)],'demir',6) for k in np.linspace(0,2*math.pi,9)[:-1]];kutu((X(685),s_*.52,.40),(.01,.01,.01),'demir',0) if 0 else None
+for s_ in(1,-1): teker(0,s_*.84,s_,.71,.36,.475,'jarka',20);nt_=len(PAR);teker(X(685),s_*.76,s_,.356,.15,.215,'jon',0);[o.__setitem__('tek',4 if s_>0 else 5) for o in PAR[nt_:]];[don((.385*math.cos(k),s_*(.84+.07),.71+.385*math.sin(k)),'y',[(.020,-.03),(.020,.022),(.014,.026)],'demir',6) for k in np.linspace(0,2*math.pi,9)[:-1]];kutu((X(685),s_*.52,.40),(.01,.01,.01),'demir',0) if 0 else None
 # ---- UV
 MT=bpy.data.materials.new('DV_Traktor')
 def pw(c):
@@ -207,21 +207,21 @@ for o in PAR:
             l.data[i].uv=w
     me.materials.clear();me.materials.append(MT)
 from mathutils import Matrix as MX,Vector
-def birlestir(L,ad,kay,golge=False):
+def birlestir(L,ad,kay,golge=False,yz=(0,0)):
     C=[]
     for o in L: k=o.copy();k.data=o.data.copy();sc.collection.objects.link(k);C.append(k)
     if golge:
         gp=bpy.data.meshes.new('gp');gp.from_pydata([(-1.0,-1.2,.012),(2.8,-1.2,.012),(2.8,1.2,.012),(-1.0,1.2,.012)],[],[(0,1,2,3)]);l=gp.uv_layers.new(name='UV0');[setattr(l.data[i],'uv',t) for i,t in enumerate(((0,0),(1,0),(1,1),(0,1)))];gp.materials.append(bpy.data.materials.get('TN_Golge') or bpy.data.materials.new('TN_Golge'));go_=bpy.data.objects.new('gp',gp);sc.collection.objects.link(go_);C.append(go_)
     bpy.ops.object.select_all(action='DESELECT');[k.select_set(True) for k in C];bpy.context.view_layer.objects.active=C[0];bpy.ops.object.join();o=bpy.context.object;o.name=o.data.name=ad
     for f in o.data.polygons: f.use_smooth=True
-    b=bmesh.new();b.from_mesh(o.data);[e.__setattr__('smooth',e.calc_face_angle(0)<.62) for e in b.edges];b.to_mesh(o.data);b.free();o.data.transform(MX.Scale(100,4)@MX.Translation((kay,0,0)));bpy.ops.object.select_all(action='DESELECT');o.select_set(True)
+    b=bmesh.new();b.from_mesh(o.data);[e.__setattr__('smooth',e.calc_face_angle(0)<.62) for e in b.edges];b.to_mesh(o.data);b.free();o.data.transform(MX.Scale(100,4)@MX.Translation((kay,*yz)));bpy.ops.object.select_all(action='DESELECT');o.select_set(True)
     bpy.ops.export_scene.fbx(filepath=KD+ad+'.fbx',use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP');print(ad,'üçgen',sum(len(p.vertices)-2 for p in o.data.polygons),flush=True);return o
 OD=-X(685);tk=lambda *k:[o for o in PAR if o.get('tek',0) in k]
-D_=birlestir(tk(0,1),'SM_DV_Traktor',OD,True);K_=birlestir(tk(0),'SM_DV_Kabin5',OD);W_=birlestir(tk(2),'SM_DV_Direksiyon5',0);L_=birlestir(tk(3),'SM_DV_Vites5',0)
+D_=birlestir(tk(0,1),'SM_DV_Traktor',OD,True);K_=birlestir(tk(0),'SM_DV_Kabin5',OD);W_=birlestir(tk(2),'SM_DV_Direksiyon5',0);L_=birlestir(tk(3),'SM_DV_Vites5',0);T_=birlestir(tk(4),'SM_DV_OnTeker5',OD,False,(-.76,-.356))      # ön teker: döner ve direksiyonla kırılır; sağdaki aynısının 180 derece dönmüşü
 if 'bak' in sys.argv:
     for o in PAR: o.hide_render=True
     im=bpy.data.images.load(KD+'T_DV_Traktor.png');im.alpha_mode='CHANNEL_PACKED';MT.use_nodes=True;t=MT.node_tree;p=t.nodes['Principled BSDF'];x=t.nodes.new('ShaderNodeTexImage');x.image=im;t.links.new(x.outputs[0],p.inputs[0]);t.links.new(x.outputs[1],p.inputs['Roughness'])
-    D_.hide_render=True;[setattr(o,'scale',(.01,.01,.01)) for o in(K_,W_,L_)];W_.rotation_euler=(0,math.radians(33.5),0);W_.location=(-1.72,0,1.792);L_.location=(-1.91,-.16,1.17)
+    D_.hide_render=True;T_.hide_render=True;[setattr(o,'scale',(.01,.01,.01)) for o in(K_,W_,L_)];W_.rotation_euler=(0,math.radians(33.5),0);W_.location=(-1.72,0,1.792);L_.location=(-1.91,-.16,1.17)
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.75,.82,.95,1);w.node_tree.nodes['Background'].inputs[1].default_value=.7;l=bpy.data.objects.new('l',bpy.data.lights.new('l','SUN'));l.data.energy=3.2;l.rotation_euler=(.8,.35,.6);sc.collection.objects.link(l)
     c=bpy.data.cameras.new('c');q=bpy.data.objects.new('c',c);sc.collection.objects.link(q);sc.camera=q;sc.render.engine='CYCLES';sc.cycles.samples=12;sc.render.resolution_x=900;sc.render.resolution_y=560;sc.render.image_settings.file_format='JPEG'
     sc.cycles.samples=24;c.clip_start=.03;gz=bpy.data.meshes.new('z');gz.from_pydata([(-9,-9,0),(9,-9,0),(9,9,0),(-9,9,0)],[],[(0,1,2,3)]);gm=bpy.data.materials.new('z');gm.use_nodes=True;gm.node_tree.nodes['Principled BSDF'].inputs[0].default_value=(.20,.15,.10,1);gz.materials.append(gm);sc.collection.objects.link(bpy.data.objects.new('z',gz))
