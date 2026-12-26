@@ -1604,6 +1604,11 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		TickTunnel(Dt);
 		return;
 	}
+	if (IsReplyOpen())
+	{
+		if (Hit({ EKeys::E, EKeys::Q, EKeys::Escape, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Right, EKeys::Gamepad_FaceButton_Bottom })) { ReadReply(false); }
+		TickTunnel(Dt); return;
+	}
 	if (bChair) { TickTunnel(Dt); return; }
 	if (bTyping) { TickTunnel(Dt); TickTypewriter(Dt); return; }
 	if (IsPaperOpen())
@@ -1667,6 +1672,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			else if (NearYard() >= 0) { Use = YardHint(); }
 			else if (NearCrate() >= 0) { Use = A9Cargo::IsOpen(NearCrate()) ? TEXT("Close the crate") : TEXT("Open the crate"); }
 			else if (NearChair()) { Use = TEXT("Sit at the console"); }
+			else if (NearReply()) { Use = TEXT("Read the letter"); }
 			else if (NearTypewriter()) { Use = TEXT("Write a letter"); }
 			else if (NearPhone()) { Use = TEXT("Call home"); }
 			else if (NearFountain()) { Use = TEXT("Hold: drink"); }
@@ -1698,7 +1704,8 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearScope()) { MoveProbe(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearCallbox()) { PushToTalk(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearLab()) { UseLab(); }
-	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearTypewriter()) { SitToType(); return; }
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearReply()) { ReadReply(true); return; }
+	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearTypewriter()) { SitToType(); return; }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearChair()) { SitInChair(true); return; }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPhone()) { CallHome(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearYard() >= 0) { UseYard(); }

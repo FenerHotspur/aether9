@@ -574,6 +574,12 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class UA9TypeKeys> TypeInput;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> TypeHum;
 	bool bTyping = false;
+	/** Nora'nın cevabı: kapının altından atılan zarf; okununca yatağın köşesinde durur. */
+	bool NearReply() const;
+	void ReadReply(bool bOpen);
+	bool IsReplyOpen() const;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> ReplyPart;
+	UPROPERTY(Transient) TObjectPtr<class UA9LetterWidget> ReplySheet;
 	/** Görev kontrol merkezi: projeksiyon, istasyon sesleri, koltuk (A9ExpeditionMocr.cpp). */
 	bool NearChair() const;
 	void SitInChair(bool bSit);

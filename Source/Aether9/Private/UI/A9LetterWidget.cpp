@@ -26,24 +26,33 @@ void UA9LetterWidget::Open(int32 InLetter)
 	SetVisibility(ESlateVisibility::HitTestInvisible);
 }
 
+void UA9LetterWidget::OpenReply(const FString& Date, const FString& Greet, const FString& Body, const FString& CloseLine, const FString& Sign)
+{
+	Letter = -1; bReply = true; Shown = 0.f;
+	ReplyText[0] = Date; ReplyText[1] = Greet; ReplyText[2] = Body; ReplyText[3] = CloseLine; ReplyText[4] = Sign;
+	SetVisibility(ESlateVisibility::HitTestInvisible);
+}
+
 void UA9LetterWidget::Close()
 {
 	Letter = -1;
+	bReply = false;
 	SetVisibility(ESlateVisibility::Collapsed);
 }
 
 void UA9LetterWidget::NativeTick(const FGeometry& MyGeometry, float Dt)
 {
 	Super::NativeTick(MyGeometry, Dt);
-	if (Letter >= 0 && Shown < 1.f) { Shown = FMath::Min(1.f, Shown + FMath::Min(Dt, 0.05f) * 2.6f); }
-	if (Letter >= 0) { InvalidateLayoutAndVolatility(); }
+	if (IsOpen() && Shown < 1.f) { Shown = FMath::Min(1.f, Shown + FMath::Min(Dt, 0.05f) * 2.6f); }
+	if (IsOpen()) { InvalidateLayoutAndVolatility(); }
 }
 
 int32 UA9LetterWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Cull, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const
 {
 	Layer = Super::NativePaint(Args, G, Cull, Out, Layer, Style, bEnabled);
-	if (!A9Letters::All().IsValidIndex(Letter)) { return Layer; }
-	const FA9Letter& L = A9Letters::All()[Letter];
+	if (!bReply && !A9Letters::All().IsValidIndex(Letter)) { return Layer; }
+	FA9Letter L = A9Letters::All()[bReply ? 0 : Letter];
+	if (bReply) { L.Date = *ReplyText[0]; L.Open = *ReplyText[1]; L.Body = *ReplyText[2]; L.Close = *ReplyText[3]; L.Sign = *ReplyText[4]; }
 	const FVector2D Size = G.GetLocalSize();
 	const float S = static_cast<float>(FMath::Min(Size.X / 1920.0, Size.Y / 1080.0)), Ease = 1.f - FMath::Pow(1.f - Shown, 3.f);
 	const FVector2f O(static_cast<float>((Size.X - 1920.0 * S) * 0.5), static_cast<float>((Size.Y - 1080.0 * S) * 0.5));

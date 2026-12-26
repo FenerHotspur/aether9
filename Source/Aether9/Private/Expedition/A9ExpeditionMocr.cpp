@@ -94,7 +94,7 @@ void AA9ExpeditionController::DrawMission()
 	const double Decl = -23.44 * FMath::Cos(2.0 * UE_DOUBLE_PI / 365.0 * (N + 10.0)), Eot = 9.87 * FMath::Sin(2.0 * B) - 7.53 * FMath::Cos(B) - 1.5 * FMath::Sin(B);
 	const double SunLon = FRotator::NormalizeAxis(-15.0 * (Utc.GetTimeOfDay().GetTotalHours() - 12.0 + Eot / 60.0));
 
-	FA9VectorPen P;
+	FA9VectorPen P(1.f, 1.6f, 0.18f);
 	const FLinearColor Line(0.62f, 0.74f, 0.50f), Dim(0.20f, 0.27f, 0.17f), Hot(1.00f, 0.72f, 0.26f), White(0.86f, 0.88f, 0.80f), Night(0.f, 0.f, 0.f, 0.52f);
 	for (int32 i = 0; i < 96; ++i)                                               // gece: her boylam diliminde sınırdan kutba
 	{

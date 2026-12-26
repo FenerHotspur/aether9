@@ -18,8 +18,9 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/KismetRenderingLibrary.h"
 #include "Materials/MaterialInstanceDynamic.h"
-#include "Misc/FileHelper.h"
-#include "Misc/Paths.h"
+#include "Language/A9Language.h"
+#include "Letters/A9Post.h"
+#include "UI/A9LetterWidget.h"
 #include "UI/A9TypeKeys.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Type, Log, All);
@@ -78,7 +79,11 @@ namespace
 		else { C = FChar::ToUpper(C); }
 		return Tw.Keys.IndexOfByPredicate([C](const FTypeKey& K) { return K.C == C; });
 	}
-	FString LetterDir() { return FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("A9Letters")); }
+	const FVector ReplyFloor(-1.90, 1.80, 0.012), ReplyBed(-0.72, -1.88, 0.0);      // kapının dibi; yatağın köşesi (yüksekliği ReplyBedUp)
+	constexpr double ReplyBedUp = 0.575;
+	float ReplyWait = 10.f;                                                       // dakika; deneme kısaltır
+	FA9Reply ReplyNow;
+	bool bReplyHere = false;
 	FVector TypeUe(const FVector& P) { return FVector(P.X, -P.Y, P.Z) * 100.0; }
 }
 
@@ -200,10 +205,8 @@ void AA9ExpeditionController::TearLetter()
 	FString Text;
 	for (const FString& L : Tw.Page) { Text += L.TrimEnd() + LINE_TERMINATOR; }
 	if (Text.TrimStartAndEnd().IsEmpty() || Tw.Tear >= 0.f) { return; }
-	const FString File = FPaths::Combine(LetterDir(), FString::Printf(TEXT("%s.txt"), *FDateTime::Now().ToString(TEXT("%Y-%m-%d_%H%M%S"))));
-	const bool bOk = FFileHelper::SaveStringToFile(Text, *File, FFileHelper::EEncodingOptions::ForceUTF8);
-	UE_LOG(LogA9Type, Display, TEXT("[A9] MEKTUP %s: %d harf, %d satir -> %s"), bOk ? TEXT("kaydedildi") : TEXT("KAYDEDILEMEDI"), Tw.Letters, Tw.Page.Num(), *File);
-	if (!bOk) { return; }                                                         // yazılamadıysa sayfa makinede kalır, kaybolmaz
+	UE_LOG(LogA9Type, Display, TEXT("[A9] MEKTUP kopariliyor: %d harf, %d satir"), Tw.Letters, Tw.Page.Num());
+	if (!A9Post::Send(Text)) { return; }                                          // yazılamadıysa sayfa makinede kalır, kaybolmaz
 	Tw.Tear = 0.f;
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_TE_Yirt"), 0.8f);
 	A9Gamepad::Kick(this, 0.5f, 0.25f);
@@ -229,6 +232,14 @@ void AA9ExpeditionController::TickTypewriter(float Dt)
 			if (!C) { UE_LOG(LogA9Type, Error, TEXT("[A9] EKSIK MODEL: %s"), Name); }
 			else { C->SetCustomPrimitiveDataFloat(0, 1.f); }
 			TypePart.Add(C);
+		}
+		bReplyHere = A9Post::Latest(ReplyNow, ReplyWait);
+		ReplyPart = nullptr;
+		if (bReplyHere)
+		{
+			ReplyPart = AddRoomPart(TEXT("SM_TE_Zarf"), ReplyNow.bRead ? ReplyBed + FVector(0.0, 0.0, ReplyBedUp) : ReplyFloor, ReplyNow.bRead ? 24.0 : -68.0);
+			if (ReplyPart) { ReplyPart->SetCustomPrimitiveDataFloat(0, 1.f); } else { UE_LOG(LogA9Type, Error, TEXT("[A9] EKSIK MODEL: SM_TE_Zarf")); }
+			UE_LOG(LogA9Type, Display, TEXT("[A9] ZARF %s: %s"), ReplyNow.bRead ? TEXT("yatakta") : TEXT("kapinin altinda"), *ReplyNow.Date);
 		}
 		InkPaper();
 		if (UStaticMeshComponent* C = TypePart[TpPaper]) { if (UMaterialInstanceDynamic* M = C->CreateDynamicMaterialInstance(0)) { M->SetTextureParameterValue(TEXT("Murekkep"), TypeInk); } }
@@ -376,6 +387,37 @@ void AA9ExpeditionController::TickTypewriter(float Dt)
 	}
 }
 
+bool AA9ExpeditionController::IsReplyOpen() const { return ReplySheet && ReplySheet->IsOpen(); }
+
+bool AA9ExpeditionController::NearReply() const
+{
+	if (!A9Rooms::InQuarters() || !bReplyHere || !ReplyPart || bTyping || IsReplyOpen()) { return false; }
+	const FVector L = InTunnelFrame(WalkAt);
+	return FVector2D::Distance(A9Rooms::ToRoom(L.X, L.Y), FVector2D(ReplyNow.bRead ? ReplyBed : ReplyFloor)) < (ReplyNow.bRead ? 0.62 : 0.80);
+}
+
+void AA9ExpeditionController::ReadReply(bool bOpen)
+{
+	if (bOpen)
+	{
+		if (!NearReply()) { return; }
+		if (!ReplySheet) { ReplySheet = CreateWidget<UA9LetterWidget>(GetWorld()->GetFirstPlayerController(), UA9LetterWidget::StaticClass()); if (ReplySheet) { ReplySheet->AddToViewport(4); } }
+		if (!ReplySheet) { return; }
+		TArray<FString> Day;
+		ReplyNow.Date.ParseIntoArray(Day, TEXT(" "));
+		if (Day.Num() == 3) { Day[1] = A9Language::T(Day[1]); }
+		ReplySheet->OpenReply(FString::Join(Day, TEXT(" ")), ReplyNow.Open, ReplyNow.Body, ReplyNow.Close, ReplyNow.Sign);
+		PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_TE_Yirt"), 0.22f, 1.35f);
+		return;
+	}
+	if (!IsReplyOpen()) { return; }
+	ReplySheet->Close();
+	A9Post::MarkRead(ReplyNow);
+	ReplyNow.bRead = true;
+	if (ReplyPart) { ReplyPart->SetRelativeLocation(A9Rooms::RoomUe(ReplyBed + FVector(0.0, 0.0, ReplyBedUp))); }
+	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_TE_Yirt"), 0.10f, 1.8f);
+}
+
 /** Deneme: a9.Sefer yaz K (0 otur, 1 örnek metin, 2 kopar, 3 kalk, 4 kumanda duruşu). */
 FString AA9ExpeditionController::TypeTest(int32 K)
 {
@@ -384,5 +426,6 @@ FString AA9ExpeditionController::TypeTest(int32 K)
 	if (K == 2) { TearLetter(); }
 	if (K == 3) { StandFromType(); }
 	if (K == 4) { Tw.bPad = true; }
-	return FString::Printf(TEXT("DAKTILO acik %d, satir %d sutun %d, harf %d, kuyruk %d, kagit %.3f, odak %d, parca %d"), bTyping ? 1 : 0, Tw.Row, Tw.Col, Tw.Letters, Tw.Queue.Num(), Tw.Feed, TypeInput && TypeInput->HasUserFocus(GetWorld()->GetFirstPlayerController()) ? 1 : 0, TypePart.Num());
+	if (K == 5) { ReplyWait = 0.f; }
+	return FString::Printf(TEXT("DAKTILO acik %d, satir %d sutun %d, harf %d, kuyruk %d, kagit %.3f, odak %d, parca %d, zarf %d okundu %d"), bTyping ? 1 : 0, Tw.Row, Tw.Col, Tw.Letters, Tw.Queue.Num(), Tw.Feed, TypeInput && TypeInput->HasUserFocus(GetWorld()->GetFirstPlayerController()) ? 1 : 0, TypePart.Num(), bReplyHere ? 1 : 0, ReplyNow.bRead ? 1 : 0);
 }

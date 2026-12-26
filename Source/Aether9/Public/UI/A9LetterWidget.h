@@ -13,8 +13,10 @@ class AETHER9_API UA9LetterWidget : public UUserWidget
 
 public:
 	void Open(int32 InLetter);
+	/** Listede olmayan mektup: Nora'nın daktiloda yazılan mektuba cevabı. */
+	void OpenReply(const FString& Date, const FString& Greet, const FString& Body, const FString& Close, const FString& Sign);
 	void Close();
-	bool IsOpen() const { return Letter >= 0; }
+	bool IsOpen() const { return Letter >= 0 || bReply; }
 
 protected:
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
@@ -22,5 +24,7 @@ protected:
 
 private:
 	int32 Letter = -1;
+	bool bReply = false;
+	FString ReplyText[5];
 	float Shown = 0.f;
 };

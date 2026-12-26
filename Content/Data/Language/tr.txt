@@ -6213,3 +6213,31 @@ Tear off the letter and keep it	Mektubu kopar ve sakla
 Sit at the console	Konsola otur
 Turn the chair	Koltuğu döndür
 Push with your feet	Ayağınla it
+You write about it as if it were a street you are moving to. Is there parking?	Oradan, taşınacağın bir sokakmış gibi söz ediyorsun. Park yeri var mı?
+The tractor has not moved. I check. It looks at me.	Traktör yerinden kıpırdamadı. Kontrol ediyorum. O da bana bakıyor.
+You do not have to be sorry. You have to ring on Sunday.	Özür dilemene gerek yok. Pazar günü aramana gerek var.
+I miss you as well. I put it in the middle so it would not take up the whole letter.	Ben de seni özledim. Bütün mektubu kaplamasın diye ortaya yazdım.
+I read that line twice. Then I gave it to Mum, and she read it once and folded it.	O satırı iki kere okudum. Sonra anneme verdim, bir kere okudu ve katladı.
+You can be afraid. Mr. Osei says it is only the body doing the sums early.	Korkabilirsin. Bay Osei, bedenin hesabı erkenden yapması diyor, o kadar.
+What did you catch? Do not say a cold.	Ne yakaladın? Sakın nezle deme.
+Mum wants to know how many cups. I told her two. You owe me for that.	Annem kaç fincan olduğunu soruyor. İki dedim. Bunun için bana borçlusun.
+You type like somebody chasing a fly. I liked the mistakes. They are the parts that sound like you.	Sinek kovalar gibi yazıyorsun. Hatalarını sevdim. En çok sana benzeyen yerler onlar.
+I gave Mum her part. She said to tell you the gate still sticks. That is a love letter, in case you were wondering.	Anneme kendi payını verdim. Bahçe kapısı hâlâ takılıyor dememi istedi. Merak ediyorsan, bu bir aşk mektubu.
+How loud is it from the inside? Everybody only ever tells me about the outside.	İçeriden ne kadar gürültülü? Herkes bana hep dışarısını anlatıyor.
+September is far away and very close. I have bought one notebook. It is a start.	Eylül hem uzak hem çok yakın. Bir defter aldım. Başlangıç sayılır.
+You may keep the marble a little longer. It is green, so it worries.	Bilye biraz daha sende kalabilir. Yeşil olduğu için kaygılanıyor.
+Please sleep. You are no use to anybody as a ghost with a slide rule.	Lütfen uyu. Elinde sürgülü cetvelle dolaşan bir hayaletin kimseye faydası yok.
+Uncle Pete says a helicopter does not want to fly. It has to be talked into it.	Pete amca helikopterin uçmak istemediğini söylüyor. İkna edilmesi gerekiyormuş.
+It rained here too. We may have had the same cloud.	Burada da yağdı. Belki aynı buluttu.
+Eat something that was once a plant.	Bir zamanlar bitki olmuş bir şey ye.
+Mum heard about the car. I said you were leaving room for the future.	Annem arabayı duymuş. Geleceğe yer bırakıyordu dedim.
+That was a short one. I have had longer letters from the dentist.	Bu kısa oldu. Dişçiden daha uzun mektup almışlığım var.
+Mum read it aloud. It took two cups of tea and one biscuit.	Annem sesli okudu. İki fincan çay ve bir bisküvi sürdü.
+I read it at the table, and then again on the stairs.	Masada okudum, sonra merdivende bir daha.
+Nothing has happened here, and it took all week.	Burada hiçbir şey olmadı, üstelik bütün hafta sürdü.
+Tommy Reed has a motorcycle now. Mostly he pushes it.	Tommy Reed'in artık motosikleti var. Çoğunlukla itiyor.
+I added up the telephone bill. You owe us eleven minutes.	Telefon faturasını topladım. Bize on bir dakika borçlusun.
+The dog next door has learned to open the gate. It still sticks for the rest of us.	Komşunun köpeği bahçe kapısını açmayı öğrenmiş. Bize hâlâ takılıyor.
+I painted the chair by the radio. Mum sat in it before it was dry. We do not mention the coat.	Radyonun yanındaki koltuğu boyadım. Annem kurumadan oturdu. Paltodan söz etmiyoruz.
+Miss Harlow asked what you do now. I said it is still falling, but with better equipment.	Bayan Harlow şimdi ne yaptığını sordu. Hâlâ düşüyor ama daha iyi donanımla dedim.
+Read the letter	Mektubu oku

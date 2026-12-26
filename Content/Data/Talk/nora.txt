@@ -1,0 +1,29 @@
+# Nora'nın cevapları (1969, on sekiz yaşında; Letters/A9Letters.cpp'deki aynı kişi). Thomas'ın daktiloda yazdığı mektupta geçen sözcüğe göre seçilir.
+# @konu | aranan parçalar (küçük harf, üç dilde, virgülle) | cevap     Aynı mektupta en çok iki konu. Çeviriler Language/*.txt içinde.
+@moon|moon,ay'a,ay’a,aya ,ayda,aydan,måne|You write about it as if it were a street you are moving to. Is there parking?
+@tractor|tractor,traktör,traktor|The tractor has not moved. I check. It looks at me.
+@sorry|sorry,özür,affet,undskyld|You do not have to be sorry. You have to ring on Sunday.
+@miss|miss you,özle,savner|I miss you as well. I put it in the middle so it would not take up the whole letter.
+@love|love,seviyor,sevgi,elsker|I read that line twice. Then I gave it to Mum, and she read it once and folded it.
+@fear|afraid,scared,fear,kork,bange,angst|You can be afraid. Mr. Osei says it is only the body doing the sums early.
+@fish|fish,lake,balık,balik,göl,fisk,søen|What did you catch? Do not say a cold.
+@coffee|coffee,kahve,kaffe|Mum wants to know how many cups. I told her two. You owe me for that.
+@machine|machine,typewriter,typing,daktilo,makine,skrivemaskine|You type like somebody chasing a fly. I liked the mistakes. They are the parts that sound like you.
+@mum|mum,mom,mother,annen,anneni,mor |I gave Mum her part. She said to tell you the gate still sticks. That is a love letter, in case you were wondering.
+@rocket|rocket,launch,roket,fırlat,firlat,raket,opsendelse|How loud is it from the inside? Everybody only ever tells me about the outside.
+@school|school,university,okul,üniversite,skole,universitet|September is far away and very close. I have bought one notebook. It is a start.
+@marble|marble,bilye,misket,glaskugle|You may keep the marble a little longer. It is green, so it worries.
+@sleep|sleep,tired,uyku,uyu,yorgun,søvn,træt|Please sleep. You are no use to anybody as a ghost with a slide rule.
+@helicopter|helicopter,helikopter|Uncle Pete says a helicopter does not want to fly. It has to be talked into it.
+@rain|rain,weather,yağmur,yagmur,hava ,regn,vejret|It rained here too. We may have had the same cloud.
+@food|eat,food,dinner,yemek,sandwich,sandviç,mad ,spis|Eat something that was once a plant.
+@car|car ,parked,parking,araba,park et,bilen,parkeret|Mum heard about the car. I said you were leaving room for the future.
+@short||That was a short one. I have had longer letters from the dentist.
+@long||Mum read it aloud. It took two cups of tea and one biscuit.
+@none||I read it at the table, and then again on the stairs.
+@news||Nothing has happened here, and it took all week.
+@news||Tommy Reed has a motorcycle now. Mostly he pushes it.
+@news||I added up the telephone bill. You owe us eleven minutes.
+@news||The dog next door has learned to open the gate. It still sticks for the rest of us.
+@news||I painted the chair by the radio. Mum sat in it before it was dry. We do not mention the coat.
+@news||Miss Harlow asked what you do now. I said it is still falling, but with better equipment.

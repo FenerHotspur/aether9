@@ -6213,3 +6213,31 @@ Tear off the letter and keep it	Riv brevet af og gem det
 Sit at the console	Sæt dig ved konsollen
 Turn the chair	Drej stolen
 Push with your feet	Skub fra med fødderne
+You write about it as if it were a street you are moving to. Is there parking?	Du skriver om den, som om det var en gade, du flytter til. Er der parkering?
+The tractor has not moved. I check. It looks at me.	Traktoren har ikke flyttet sig. Jeg holder øje. Den kigger på mig.
+You do not have to be sorry. You have to ring on Sunday.	Du behøver ikke være ked af det. Du skal ringe på søndag.
+I miss you as well. I put it in the middle so it would not take up the whole letter.	Jeg savner også dig. Jeg skrev det i midten, så det ikke fyldte hele brevet.
+I read that line twice. Then I gave it to Mum, and she read it once and folded it.	Den linje læste jeg to gange. Så gav jeg den til mor. Hun læste den én gang og foldede den.
+You can be afraid. Mr. Osei says it is only the body doing the sums early.	Du må gerne være bange. Mr. Osei siger, det bare er kroppen, der regner lidt for tidligt.
+What did you catch? Do not say a cold.	Hvad fangede du? Sig ikke en forkølelse.
+Mum wants to know how many cups. I told her two. You owe me for that.	Mor vil vide, hvor mange kopper. Jeg sagde to. Den skylder du mig for.
+You type like somebody chasing a fly. I liked the mistakes. They are the parts that sound like you.	Du skriver som en, der jager en flue. Jeg kunne lide fejlene. Det er der, det lyder som dig.
+I gave Mum her part. She said to tell you the gate still sticks. That is a love letter, in case you were wondering.	Mor fik sin del. Jeg skulle hilse og sige, at lågen stadig binder. Det er et kærlighedsbrev, hvis du var i tvivl.
+How loud is it from the inside? Everybody only ever tells me about the outside.	Hvor højt er det indefra? Alle fortæller mig kun om udefra.
+September is far away and very close. I have bought one notebook. It is a start.	September er langt væk og meget tæt på. Jeg har købt en notesbog. Det er en begyndelse.
+You may keep the marble a little longer. It is green, so it worries.	Du må beholde glaskuglen lidt endnu. Den er grøn, så den bekymrer sig.
+Please sleep. You are no use to anybody as a ghost with a slide rule.	Sov nu. Du er ikke til nytte for nogen som et spøgelse med regnestok.
+Uncle Pete says a helicopter does not want to fly. It has to be talked into it.	Onkel Pete siger, at en helikopter ikke har lyst til at flyve. Den skal overtales.
+It rained here too. We may have had the same cloud.	Det regnede også her. Måske var det den samme sky.
+Eat something that was once a plant.	Spis noget, der engang var en plante.
+Mum heard about the car. I said you were leaving room for the future.	Mor har hørt om bilen. Jeg sagde, at du gav plads til fremtiden.
+That was a short one. I have had longer letters from the dentist.	Det var et kort et. Jeg har fået længere breve fra tandlægen.
+Mum read it aloud. It took two cups of tea and one biscuit.	Mor læste det højt. Det tog to kopper te og en kiks.
+I read it at the table, and then again on the stairs.	Jeg læste det ved bordet, og så en gang til på trappen.
+Nothing has happened here, and it took all week.	Der er ikke sket noget her, og det tog hele ugen.
+Tommy Reed has a motorcycle now. Mostly he pushes it.	Tommy Reed har fået motorcykel. Han skubber den mest.
+I added up the telephone bill. You owe us eleven minutes.	Jeg har lagt telefonregningen sammen. Du skylder os elleve minutter.
+The dog next door has learned to open the gate. It still sticks for the rest of us.	Naboens hund har lært at åbne lågen. Den binder stadig for os andre.
+I painted the chair by the radio. Mum sat in it before it was dry. We do not mention the coat.	Jeg malede stolen ved radioen. Mor satte sig, før den var tør. Vi taler ikke om frakken.
+Miss Harlow asked what you do now. I said it is still falling, but with better equipment.	Miss Harlow spurgte, hvad du laver nu. Jeg sagde, at du stadig falder, men med bedre udstyr.
+Read the letter	Læs brevet

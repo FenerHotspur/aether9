@@ -43,7 +43,7 @@ def _():
     par=lambda m,ad,i,v=0.:m.n('ScalarParameter',parameter_name=ad,default_value=v,use_custom_primitive_data=True,primitive_data_index=i)
     if not os.path.exists(KT+'T_TE_IsikG.png'): R['hata'].append('daktilo isigi yok');return
     TC=unreal.TextureCompressionSettings;D={}
-    for n,c,sr in(('T_TE_Alb',TC.TC_BC7,True),('T_TE_IsikG',TC.TC_BC7,False),('T_TE_IsikT',TC.TC_BC7,False),('T_TE_Harf',TC.TC_GRAYSCALE,False)):
+    for n,c,sr in(('T_TE_Alb',TC.TC_BC7,True),('T_TE_IsikG',TC.TC_BC7,False),('T_TE_IsikT',TC.TC_BC7,False),('T_TE_Harf',TC.TC_GRAYSCALE,False),('T_TE_Zarf',TC.TC_BC7,True)):
         t=iceri(KT+n+'.png','Textures',n)
         for k,v in dict(srgb=sr,compression_settings=c,max_texture_size=4096 if n=='T_TE_Alb' else 2048,never_stream=n=='T_TE_Harf').items(): t.set_editor_property(k,v)
         eal.save_loaded_asset(t);D[n]=t
@@ -65,8 +65,9 @@ def _():
     m=Mat('M_TE_Cam','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);uv=m.n('TextureCoordinate');a=dict(uv=uv,nw=m.n('PixelNormalWS'),wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),Guc=par(m,'Guc',0,1.))
     CK='float3 V=normalize(cam-wp),n=normalize(nw);if(dot(n,V)<0.)n=-n;float fz=pow(1.-saturate(dot(n,V)),4.);float e=min(min(uv.x,1.-uv.x)*3.,1.);float kr=smoothstep(.22,0.,e);float pr=pow(saturate(dot(n,normalize(V+normalize(float3(.3,.2,.9))))),90.);'
     m.cik(m.h(CK+'return (lerp(float3(.78,.74,.62),float3(.62,.48,.24),kr*.7)*.55+pr*.9)*Guc*Nit.x;',mp=('Nit',),**a),'MP_EMISSIVE_COLOR');m.cik(m.h(CK+'return saturate(.055+.30*fz+.34*kr+pr*.5);',unreal.CustomMaterialOutputType.CMOT_FLOAT1,**a),'MP_OPACITY');m.bit()
+    m=Mat('M_TE_Zarf','Materials',shading_model=UL,two_sided=True);m.cik(m.h('float3 n=normalize(nw);return s.rgb*(.42+.34*saturate(n.z)+.10*saturate(n.x))*Guc*Nit.x;',s=(m.n('TextureSample',texture=D['T_TE_Zarf']),'RGB'),nw=m.n('PixelNormalWS'),Guc=par(m,'Guc',0,1.),mp=('Nit',)),'MP_EMISSIVE_COLOR');m.bit()
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
-    for n,mm in(('SM_TE_Govde','Govde'),('SM_TE_Tus','Tus'),('SM_TE_Kafa','Kafa'),('SM_TE_Vurucu','Kafa'),('SM_TE_Kagit','Kagit'),('SM_TE_Cam','Cam')):
+    for n,mm in((('SM_TE_Zarf','Zarf'),'SM_TE_Govde','Govde'),('SM_TE_Tus','Tus'),('SM_TE_Kafa','Kafa'),('SM_TE_Vurucu','Kafa'),('SM_TE_Kagit','Kagit'),('SM_TE_Cam','Cam')):
         x=iceri(KT+n+'.fbx','Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);ma=eal.load_asset(G+'Materials/M_TE_'+mm)
         for i in range(len(x.static_materials)): x.set_material(i,ma)
         sms.remove_collisions(x);eal.save_loaded_asset(x);b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),x.get_num_uv_channels(0) if hasattr(x,'get_num_uv_channels') else sms.get_num_uv_channels(x,0),str(b.min),str(b.max)])
