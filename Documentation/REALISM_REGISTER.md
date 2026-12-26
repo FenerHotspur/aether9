@@ -293,3 +293,15 @@ Every row marked wrong or decorative is work, not a feature.
 - Model: ground track, day and night line, five degree station horizon, next contact. Station calls are played when the computed satellite crosses the horizon.
 - Simplifications: no drag, no J2 change of the argument, no refraction; error of the Sun line up to about half a degree. The satellite is a fictional training target.
 - Tests: not yet judged in the game.
+
+## Railway, Port Halcyon to the base (2026-12-26)
+- Reference: NASA SP-4206 ch. 10 (rail branch to the space center, tank cars for propellant). Port Halcyon, the line name and its station are fictional.
+- Model: a 5 km line; the train keeps 17.9 m/s, pulls away at 0.32 m/s2, brakes at 0.62 m/s2 and at 1.25 m/s2 for a person on the track. The station clock shows the base clock.
+- Simplifications: one speed limit, no slack between cars, no grade resistance.
+- Tests: in the game (editor, 26 December, scripted): the train braked for a person on the track and stopped. Station, clock and boarding: not yet judged.
+
+## Morse from the switchboard to the Moon (2026-12-26)
+- Reference: ITU-R M.1677-1 (dash 3, letter gap 3, word gap 7 units); PARIS timing; 88 is a telegraphers' number for love and kisses. Light time 1.28 s for 384,400 km.
+- Model: the player's key presses are measured and decoded; dot and dash are separated by the player's own speed. The answer follows 2.56 s of travel plus 1.1 s of thinking (chosen).
+- Simplifications: constant Earth-Moon distance. A telephone operator tapping on a mission line is fiction; no such record is claimed.
+- Tests: decoder outside the game, 24,000 messages: all read up to 20 percent timing error, about two in three at 30 percent. In the game: not yet tested.

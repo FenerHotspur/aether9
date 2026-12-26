@@ -40,4 +40,6 @@ Kural: tek eşya, tek tuş (E / X), görülen, duyulan ve elde hissedilen tek so
 | Operatör koltuğu | Oturulur, döner, kayar, yaslanır | yay, teker sürtünmesi | kodda |
 | Projeksiyon ekranı | Görevin gerçek konumunu ve saatini gösterir | görev verisi | kodda (eğitim uydusunun hesaplanan izi) |
 | Kulaklık ve bas-konuş | Takılır, telsiz tek kulaktan gelir, düğmeyle konuşulur | - | bekliyor |
+| Kask mikrofonu, Mors (F / X) | Vurulan harfler okunur, Connie ona göre cevap verir | ışık gecikmesi, vuruş süresi | kodda, denenmedi |
+| İstasyon saati | Oyunun saatini gösterir | - | kodda, denenmedi |
 | Teleprinter | İletiyi harf harf basar, kâğıt koparılıp okunur | baskı hızı | kodda: daktilo olarak, Thomas'ın odasında; ileti alma bekliyor |
