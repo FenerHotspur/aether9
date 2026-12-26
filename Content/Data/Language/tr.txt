@@ -6024,3 +6024,26 @@ Put the paper down	Gazeteyi bırak
 Read the newspaper	Gazeteyi oku
 E: DRIVE THE PICKUP	E: kamyoneti sür
 Drive the pickup	Kamyoneti sür
+TAPE	BANT
+SPUTNIK 1, OCTOBER 1957	SPUTNİK 1, EKİM 1957
+SPUTNIK 1	SPUTNİK 1
+RECORDS, 16 JULY 1969	KAYITLAR, 16 TEMMUZ 1969
+NINE	DOKUZ
+(The tape is empty. It is ready.)	(Bant boş. Hazır.)
+PRESIDENT KENNEDY	BAŞKAN KENNEDY
+APOLLO 8	APOLLO 8
+JOAN HALE	JOAN HALE
+Within the past week, unmistakable evidence has established the fact that a series of offensive missile sites is now in preparation on that imprisoned island.	Geçen hafta içinde elde edilen şüpheye yer bırakmayan kanıtlar, o tutsak adada bir dizi saldırı füzesi üssünün hazırlandığını ortaya koydu.
+The purpose of these bases can be none other than to provide a nuclear strike capability against the Western Hemisphere.	Bu üslerin amacı, Batı Yarımküre'ye karşı nükleer saldırı gücü sağlamaktan başka bir şey olamaz.
+Testing. This is Joan Hale, Records.	Deneme. Ben Joan Hale, Kayıtlar.
+It is the sixteenth of July, twenty past six in the morning.	On altı temmuz, sabah altıyı yirmi geçiyor.
+If you are listening to this, then either it went well, or you are looking for the stapler.	Bunu dinliyorsanız ya her şey yolunda gitmiştir ya da zımbayı arıyorsunuzdur.
+It is in the second drawer.	İkinci çekmecede.
+I have an empty box on the shelf. It says nine.	Rafta boş bir kutum var. Üstünde dokuz yazıyor.
+I would like to put something in it, please.	İçine bir şey koymak istiyorum, lütfen.
+Tape recorder	Makaralı teyp
+Rewind or wind on	Geri ya da ileri sar
+Next tape	Sıradaki bant
+Stop the tape	Bandı durdur
+Play the tape	Bandı çal
+Use the tape recorder	Teybi kullan

@@ -6024,3 +6024,26 @@ Put the paper down	Læg avisen fra dig
 Read the newspaper	Læs avisen
 E: DRIVE THE PICKUP	E: kør pickuppen
 Drive the pickup	Kør pickuppen
+TAPE	BÅND
+SPUTNIK 1, OCTOBER 1957	SPUTNIK 1, OKTOBER 1957
+SPUTNIK 1	SPUTNIK 1
+RECORDS, 16 JULY 1969	ARKIVET, 16. JULI 1969
+NINE	NI
+(The tape is empty. It is ready.)	(Båndet er tomt. Det er klar.)
+PRESIDENT KENNEDY	PRÆSIDENT KENNEDY
+APOLLO 8	APOLLO 8
+JOAN HALE	JOAN HALE
+Within the past week, unmistakable evidence has established the fact that a series of offensive missile sites is now in preparation on that imprisoned island.	I løbet af den seneste uge har umiskendelige beviser slået fast, at en række offensive missilbaser nu er under forberedelse på den fangne ø.
+The purpose of these bases can be none other than to provide a nuclear strike capability against the Western Hemisphere.	Formålet med disse baser kan kun være at skabe mulighed for et atomangreb mod den vestlige halvkugle.
+Testing. This is Joan Hale, Records.	Prøve. Det er Joan Hale, arkivet.
+It is the sixteenth of July, twenty past six in the morning.	Det er den sekstende juli, tyve minutter over seks om morgenen.
+If you are listening to this, then either it went well, or you are looking for the stapler.	Hvis du lytter til det her, så gik det enten godt, eller også leder du efter hæftemaskinen.
+It is in the second drawer.	Den ligger i anden skuffe.
+I have an empty box on the shelf. It says nine.	Jeg har en tom kasse på hylden. Der står ni.
+I would like to put something in it, please.	Jeg vil gerne lægge noget i den, tak.
+Tape recorder	Spolebåndoptager
+Rewind or wind on	Spol tilbage eller frem
+Next tape	Næste bånd
+Stop the tape	Stop båndet
+Play the tape	Afspil båndet
+Use the tape recorder	Brug båndoptageren

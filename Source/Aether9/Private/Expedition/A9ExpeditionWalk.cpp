@@ -182,7 +182,7 @@ namespace
 		{ 19.6, 7.4, 2.2, 1.95 }, { 23.2, 7.6, 1.3, 0.6 }, { 16.6, 8.6, 1.0, 1.1 }, { 19.9, -5.45, 0.6, 0.6 }, { 16.6, -5.35, 0.9, 0.35 }, { 14.7, -5.35, 0.35, 0.35 }, { 12.0, -5.0, 0.6, 0.5 }, { 22.0, -5.9, 0.15, 0.15 }, { 6.3, 6.2, 0.15, 0.15 },   // Kapı 3
 		{ 25.0, 24.3, 0.12, 20.0 }, { 25.0, -24.3, 0.12, 20.0 }, { 27.1, 4.75, 2.1, 0.15 }, { 27.1, -4.6, 2.1, 0.15 }, { 24.2, -3.4, 0.06, 0.4 }, { 38.0, -21.0, 2.6, 2.6 },
 		{ 29.0, -7.4, 0.2, 0.2 }, { 60.0, -7.4, 0.2, 0.2 }, { 91.0, -7.4, 0.2, 0.2 }, { 122.0, -7.4, 0.2, 0.2 }, { 40.6, -5.4, 0.1, 0.8 }, { 33.0, 5.7, 0.08, 0.3 }, { 43.2, 6.0, 0.1, 0.1 }, { 53.2, 51.6, 0.1, 0.8 },
-		{ 75.0, 104.0, 18.1, 12.1 }, { 81.0, 89.2, 5.8, 2.9 }, { 72.7, 86.5, 1.8, 1.4 }, { 89.3, 86.5, 1.8, 1.4 }, { 58.0, 87.4, 1.2, 1.2 }, { 64.0, 87.4, 1.2, 1.2 }, { 70.0, 87.4, 1.2, 1.2 },                                              // görev kontrol
+		{ 75.0, 104.0, 18.1, 12.1 }, { 56.5, 104.0, 0.68, 3.65 }, { 55.35, 103.1, 0.28, 0.86 }, { 55.4, 105.77, 0.18, 0.18 }, { 55.4, 100.85, 0.20, 0.20 }, { 81.0, 89.2, 5.8, 2.9 }, { 72.7, 86.5, 1.8, 1.4 }, { 89.3, 86.5, 1.8, 1.4 }, { 58.0, 87.4, 1.2, 1.2 }, { 64.0, 87.4, 1.2, 1.2 }, { 70.0, 87.4, 1.2, 1.2 },                                              // görev kontrol
 		{ 65.5, -20.0, 1.3, 2.2 }, { 86.2, -20.0, 1.0, 1.5 }, { 73.0, -15.0, 0.6, 0.6 }, { 73.4, -23.6, 0.6, 0.6 }, { 59.5, -28.0, 0.5, 0.4 }, { 65.2, -6.2, 0.1, 0.6 },                                                                   // basın yeri
 		{ 69.0, 24.0, 7.6, 11.5 }, { 59.5, 28.0, 1.0, 0.95 },                                                                                                                                                                            // gölet, mola masası
 		{ 84.0, -32.95, 9.75, 0.15 }, { 74.3, -38.75, 0.15, 5.9 }, { 93.7, -38.75, 0.15, 5.9 }, { 74.85, -44.75, 0.50, 0.45 }, { 80.8, -44.75, 0.95, 0.45 }, { 87.2, -44.75, 0.95, 0.45 }, { 93.15, -44.75, 0.50, 0.45 }, { 80.8, -44.2, 0.20, 0.30 }, { 87.2, -44.2, 0.20, 0.30 },      // motor havuzu garajı: duvarlar, kepenk araları, direkler
@@ -218,7 +218,7 @@ namespace
 	bool LakeWalk(const FVector& L) { return A9Base::ByLake(L.X, L.Y) && (A9Base::OnDock(L.X, L.Y) || A9Base::Shore(L.X, L.Y) > -0.7) && !InBlock(L, 66.55, -105.05, 0.05, 0.05, 0.42) && !InBlock(L, 66.35, -104.43, 0.18, 0.27, 0.12) && !InBlock(L, 54.9, -97.8, 0.10, 0.62, 0.25); }
 	bool OnRoad(const FVector& L) { return A9Base::InGarage(L.X, L.Y) || (L.X > 74.0 && L.X < 94.0 && L.Y > -46.8 && L.Y < -44.0) || (L.Y > -2.9 && L.Y < 4.2) || (L.X > 43.6 && L.X < 50.9) || (L.X > 51.0 && L.X < 96.0 && L.Y > 46.0 && L.Y < 83.0) || (L.X > 50.0 && L.X < 122.5 && L.Y > 121.0 && L.Y < 134.0) || (L.X > 95.5 && L.X < 102.5 && L.Y > -52.5 && L.Y < 0.0) || FVector::Dist2D(L, FVector(128.3, 124.5, 0.0)) < 8.7 || (L.X > 50.0 && L.X < 96.0 && L.Y > -52.0 && L.Y < -46.5) || FVector::Dist2D(L, FVector(47.25, 184.0, 0.0)) < 10.6 || (L.X > 103.0 && L.X < 172.0 && L.Y > 55.0 && L.Y < 90.0); }
 	const FVector AlarmPost(5.0, -20.62, 28.56);       // güverte korkuluğunun önünde
-	TAutoConsoleVariable<float> CVarBeam(TEXT("a9.Far"), 3.0e7f, TEXT("Araç farının ışık şiddeti. Üssün pozlaması gündüze göre sabittir; gerçek 12.000 kandela bu pozlamada görünmez, değer göze göre ayarlıdır."));
+	TAutoConsoleVariable<float> CVarBeam(TEXT("a9.Far"), 1.8e7f, TEXT("Araç farının ışık şiddeti. Üssün pozlaması gündüze göre sabittir; gerçek 12.000 kandela bu pozlamada görünmez, değer göze göre ayarlıdır."));
 	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
 	FVector Out(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
 	FVector2D ToArm(const FVector& P) { const FVector2D D = FVector2D(P.X, P.Y) - ArmP; return FVector2D(FVector2D::DotProduct(D, ArmU), FVector2D::DotProduct(D, ArmN)); }
@@ -991,7 +991,7 @@ bool AA9ExpeditionController::HandSets(float Dt)
 	const bool bFree = !IsMenuUp();
 	auto Hit = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
 	auto Held = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->IsInputKeyDown(K)) { return true; } } return false; };
-	const TCHAR* const Tick = TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik");
+	const TCHAR* const Tick = S->IsTape() ? TEXT("/Game/Aether9/Expedition/Audio/SW_BT_Tus") : TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik");
 	if (S->IsTv())
 	{
 		const int32 Hop = (Hit({ EKeys::D, EKeys::Right, EKeys::Gamepad_DPad_Right }) ? 1 : 0) - (Hit({ EKeys::A, EKeys::Left, EKeys::Gamepad_DPad_Left }) ? 1 : 0);
@@ -1010,11 +1010,11 @@ bool AA9ExpeditionController::HandSets(float Dt)
 	if (Hit({ EKeys::B, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { Tuning = -1; return false; }
 	if (UA9PadGuide::Wants(this))
 	{
-		UA9PadGuide::Offer(this, S->IsTv() ? TEXT("Television") : TEXT("Radio set"), {
-			{ { EKeys::Gamepad_LeftX, EKeys::Gamepad_DPad_Right }, TEXT("A / D"), S->IsTv() ? TEXT("Change the channel") : TEXT("Turn the dial"), true },
-			{ { EKeys::Gamepad_FaceButton_Top }, TEXT("Q"), S->IsTv() ? TEXT("") : TEXT("AM or shortwave") },
+		UA9PadGuide::Offer(this, S->IsTape() ? TEXT("Tape recorder") : S->IsTv() ? TEXT("Television") : TEXT("Radio set"), {
+			{ { EKeys::Gamepad_LeftX, EKeys::Gamepad_DPad_Right }, TEXT("A / D"), S->IsTape() ? TEXT("Rewind or wind on") : S->IsTv() ? TEXT("Change the channel") : TEXT("Turn the dial"), true },
+			{ { EKeys::Gamepad_FaceButton_Top }, TEXT("Q"), S->IsTape() ? TEXT("Next tape") : S->IsTv() ? TEXT("") : TEXT("AM or shortwave") },
 			{ { EKeys::Gamepad_DPad_Up }, TEXT("W / S"), TEXT("Volume") },
-			{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), S->IsOn() ? TEXT("Switch off") : TEXT("Switch on") },
+			{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), S->IsTape() ? (S->IsOn() ? TEXT("Stop the tape") : TEXT("Play the tape")) : S->IsOn() ? TEXT("Switch off") : TEXT("Switch on") },
 			{ { EKeys::Gamepad_FaceButton_Right }, TEXT("B"), TEXT("Step back") } }, 2);
 	}
 	return true;
@@ -1371,7 +1371,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSet() >= 0)
 	{
 		Tuning = NearSet();
-		if (!Sets[Tuning]->IsOn()) { Sets[Tuning]->SetOn(true); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.9f); }
+		if (!Sets[Tuning]->IsOn() && !Sets[Tuning]->IsTape()) { Sets[Tuning]->SetOn(true); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.9f); }
 		return;
 	}
 	if (UA9PadGuide::Wants(this))
@@ -1386,7 +1386,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			else if (AtBike(At)) { Use = TEXT("Ride the bicycle"); }
 			else if (NearSiloSwitch()) { Use = TEXT("Main lights"); }
 			else if (NearPaper() >= 0) { Use = TEXT("Read the newspaper"); }
-			else if (NearSet() >= 0) { Use = Sets[NearSet()]->IsTv() ? TEXT("Use the television") : TEXT("Use the radio"); }
+			else if (NearSet() >= 0) { Use = Sets[NearSet()]->IsTv() ? TEXT("Use the television") : Sets[NearSet()]->IsTape() ? TEXT("Use the tape recorder") : TEXT("Use the radio"); }
 			else if (NearPoll()) { Use = TEXT("Call the poll"); }
 			else if (NearFood()) { Use = TEXT("Ask for breakfast"); }
 			else if (NearPhone()) { Use = TEXT("Call home"); }

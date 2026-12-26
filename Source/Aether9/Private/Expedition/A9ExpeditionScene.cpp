@@ -581,6 +581,12 @@ void AA9ExpeditionController::BuildSite()
 		Place(TEXT("Borular"), 109.0, 90.0, 0.12, 0.0);
 		Place(TEXT("Durak"), 38.9, 50.0, 0.12, -90.0);                       // servis otobüsünün durağı (Tools/a9_dv_otobus.py)
 		Place(TEXT("Hurda"), 60.5, 170.5, 0.10, 0.0);                       // şantiyenin söküntüsü, lojmanın arkasında
+		{
+			// Arşiv ofisinin cephesi (Tools/a9_of_dis.py): batı yüzünde, caddeye bakar; oda A9ExpeditionIndoor.cpp 3
+			const FTransform T(FRotator(0.0, 260.0 - 180.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(58.9, -104.0).GetRotated(260.0)), 0.13) * 100.0);
+			ArchiveFront = AddMesh(FString(EdMesh) + TEXT("SM_OF_Dis"), Site, T, false);
+			if (ArchiveFront) { ArchiveFront->SetCastShadow(true); } else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK MODEL: SM_OF_Dis")); }
+		}
 		ControlHouse = Place(TEXT("Kontrol"), 75.0, 104.0, 0.12, 0.0);                      // 2. görev kontrol: otoparkın karşısında
 		Place(TEXT("Bayrak"), 88.5, 87.0, 12.0, -20.0);
 		Place(TEXT("Iskele"), 72.0, 24.0, 0.10, 90.0);

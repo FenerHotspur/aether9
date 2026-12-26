@@ -525,6 +525,7 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> FiringLamp;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> FiringClock;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> ControlHouse;      // kontrol binasının dışı
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> ArchiveFront;      // arşiv ofisinin cadde cephesi
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> DormHouse;         // yatakhane 14-B'nin dışı
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> MessHouse;         // postane ve kantin binasının dışı
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> IndoorHum;

@@ -39,26 +39,28 @@ public:
 	virtual void OnComponentDestroyed(bool bHierarchy) override;
 
 	/** bBody: gövdesi de konur; değilse yalnız ekran (odanın modelindeki televizyona). */
-	void Build(bool bInTv, bool bBody, double InAt, int32 InBand, float InPower);
-	void Toggle();
-	void SetOn(bool bNow);
+	virtual void Build(bool bInTv, bool bBody, double InAt, int32 InBand, float InPower);
+	virtual void Toggle();
+	virtual void SetOn(bool bNow);
 	bool IsOn() const { return bOn; }
 	bool IsTv() const { return bTv; }
+	/** Makaralı teyp mi (UA9TapeDeck). */
+	virtual bool IsTape() const { return false; }
 	/** Kadranı çevirir: -1..1, saniyede. Televizyonda her çağrı bir kanaldır. */
-	void Turn(float Way, float Dt);
-	void NextBand();
+	virtual void Turn(float Way, float Dt);
+	virtual void NextBand();
 	/** Araç radyosunun hazır düğmesi: aynı bantta sıradaki istasyona atlar. */
 	void NextPreset();
 	/** Sınama: kadranı doğrudan koyar. */
-	void TuneTo(double InAt) { At = InAt; Place(); }
-	void Louder(int32 Way);
+	virtual void TuneTo(double InAt) { At = InAt; Place(); }
+	virtual void Louder(int32 Way);
 	/** Odanın ışığı (0-1.2). */
 	void SetPower(float P);
-	FString State() const;
+	virtual FString State() const;
 	/** En iyi duyulan istasyon, yoksa -1. */
 	int32 Heard() const { return Best; }
 
-private:
+protected:
 	void Show(float Dt);
 	void Place();
 	UAudioComponent* Voice(USoundBase* S, float Level);
