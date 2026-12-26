@@ -687,9 +687,8 @@ private:
 	void BoardTrain(bool bOn);
 	void TickCoachRide(float Dt);
 	bool bAboard = false;
-	/** Serbest dolaşma: görev, oyuncu isteyince başlar (sahibin isteği, 27 Aralık). bOnDuty yön okunu açar; SkipHeld kokpite doğrudan geçişin basılı tutma süresi; bMorning: evde sabah, oyuncu evden ayrılınca biter. */
+	/** Serbest dolaşma: görev, oyuncu isteyince başlar (sahibin isteği, 27 Aralık). bOnDuty yön okunu açar; bMorning: evde sabah, oyuncu evden ayrılınca biter. */
 	bool bOnDuty = false, bMorning = false;
-	float SkipHeld = 0.f;
 	void StartAtHome();
 	void BackToBase();
 	/** Beyaz maket harita (A9ExpeditionMap.cpp): yeri ve görevi oyuncu seçer. */

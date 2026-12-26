@@ -6,7 +6,7 @@ Varsayılan "Basit" düzeyde (a9.Kolay 2) E tuşu "devam" sayılıyordu: hangard
 - Yeni oyun çiftlik evinde, sabah başlar; beyaz harita açılır. Motosiklet yanındadır.
 - Görev kendiliğinden başlamaz. Haritadan (M, yön tuşu aşağı) ya da rampa kapısında E ile seçilir.
 - Yön oku yalnız oyuncu isteyince görünür (G, yön tuşu yukarı).
-- Güvertede E üsse geri döndürür. Kokpite doğrudan geçiş basılı tutma ister.
+- Güvertede E üsse geri döndürür. Yeryüzünden kokpite sıçrama yoktur (sahibin kararı, 01:45): kapsüle yürüyerek girilir.
 ## Harita
 Resim sahibin maketi (Gemini, istem sohbette), Content/Data/Media/harita.img; yuvalar ve üç dilde yazılar harita.txt. Bayrak görev, yuvarlak raptiye yer.
 ## Durum

@@ -1244,7 +1244,7 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 		WalkAt = FromTunnel(HangarStart);
 		WalkYaw = 170.f; WalkPitch = 3.f;
 	}
-	bOnDuty = bForce; bMorning = false; SkipHeld = 0.f;
+	bOnDuty = bForce; bMorning = false;
 	MapGo = -1; MapFirst = -1.f;
 	if (!bForce && !bTookOver) { StartAtHome(); MapFirst = 3.f; }
 	const int32 Force = CVarLastLine.GetValueOnGameThread();
@@ -1471,11 +1471,8 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	auto Held = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->IsInputKeyDown(K)) { return true; } } return false; };
 	auto Axis = [&](const FKey& K) { const float V = bFree ? PC->GetInputAnalogKeyState(K) : 0.f; return FMath::Abs(V) > 0.12f ? V : 0.f; };
 	auto Leave = [&]() { WalkEnd = 0.f; Fade(0.f, 1.f, 0.7f); };
-	// Yürüyüşü yalnız basılı tutulan Enter (kolda Menü) bitirir. Basit düzeyde E de "devam" sayılıyordu: hangarda bir şeye dokunan oyuncu kokpite atılıyordu (27 Aralık).
+	// Yeryüzünden kokpite sıçrama yoktur (sahibin kararı, 27 Aralık 01:45): kapsüle yürüyerek girilir. Eskiden Enter ve Basit düzeyde E de yürüyüşü bitiriyordu.
 	bProceed = false;
-	SkipHeld = Held({ EKeys::Enter, EKeys::Gamepad_Special_Right }) ? SkipHeld + Dt : 0.f;
-	const bool bSkip = SkipHeld > 1.2f;
-	if (WalkTime > 0.8f && bSkip) { Leave(); return; }
 
 	float MX = 0.f, MY = 0.f;
 	if (bFree) { PC->GetInputMouseDelta(MX, MY); }
@@ -1750,8 +1747,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			{ { EKeys::Gamepad_LeftThumbstick }, TEXT("SHIFT"), LiftSide < -1 ? TEXT("Run") : TEXT("") },
 			{ { EKeys::Gamepad_FaceButton_Right }, TEXT("C"), TEXT("Crouch") },
 			{ { EKeys::Gamepad_DPad_Down }, TEXT("M"), TEXT("Map") },
-			{ { EKeys::Gamepad_DPad_Up }, TEXT("G"), LiftSide < -1 && !AtHome() && !AtTown() ? (bOnDuty ? TEXT("Hide the way to the launch pad") : TEXT("Show the way to the launch pad")) : TEXT("") },
-			{ { EKeys::Gamepad_Special_Right }, TEXT("Enter"), TEXT("Hold: go straight to the cockpit") } }, 2);
+			{ { EKeys::Gamepad_DPad_Up }, TEXT("G"), LiftSide < -1 && !AtHome() && !AtTown() ? (bOnDuty ? TEXT("Hide the way to the launch pad") : TEXT("Show the way to the launch pad")) : TEXT("") } }, 2);
 		if (Hit({ EKeys::G, EKeys::Gamepad_DPad_Up }) && LiftSide < -1) { bOnDuty = !bOnDuty; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.6f); }
 	}
 	if (LiftSide == -1 && WalkFall == 0.f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && FVector::Dist2D(WalkAt, AlarmPost) >= 1.7 && FVector::Dist2D(WalkAt, FVector(-9.2, -19.6, Deck)) < 1.6) { BackToBase(); return; }
