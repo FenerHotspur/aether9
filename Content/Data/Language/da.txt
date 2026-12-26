@@ -6210,3 +6210,6 @@ Space	Mellemrum
 New line	Ny linje
 Step back and type over	Gå tilbage og skriv oveni
 Tear off the letter and keep it	Riv brevet af og gem det
+Sit at the console	Sæt dig ved konsollen
+Turn the chair	Drej stolen
+Push with your feet	Skub fra med fødderne

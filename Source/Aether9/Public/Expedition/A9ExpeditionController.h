@@ -574,6 +574,19 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class UA9TypeKeys> TypeInput;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> TypeHum;
 	bool bTyping = false;
+	/** Görev kontrol merkezi: projeksiyon, istasyon sesleri, koltuk (A9ExpeditionMocr.cpp). */
+	bool NearChair() const;
+	void SitInChair(bool bSit);
+	void StandFromChair();
+	void TickMission(float Dt);
+	void DrawMission();
+	FString MissionTest(int32 K);
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> MocrPart;
+	UPROPERTY(Transient) TObjectPtr<class UTextureRenderTarget2D> MocrBoard;
+	UPROPERTY(Transient) TObjectPtr<class UTexture2D> MocrMap;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> MocrVoice;
+	double MocrYaw = 0.0;
+	bool bChair = false;
 	void TickYard(float Dt, bool bCrank);
 	int32 NearYard() const;
 	void UseYard();

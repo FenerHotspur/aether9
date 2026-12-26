@@ -1301,6 +1301,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("van")) { VanAt.X = A; VanAt.Y = B; VanYaw = C; RideAt[RideNow] = VanAt; RideYaw[RideNow] = C; DriveV = 0.0; if (Van) { Van->SetRelativeLocationAndRotation(Out(VanAt) * 100.0, FRotator(0.0, -VanYaw, 0.0)); } }
 	else if (Command == TEXT("catal")) { ForkTest = A; ForkTestFor = B; }
 	else if (Command == TEXT("saha")) { if (A > 0.f) { YardTest = A; } else if (A < 0.f) { UseYard(); } return YardText(); }
+	else if (Command == TEXT("merkez")) { return MissionTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("yaz")) { return TypeTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("sandik")) { return CargoText(); }
 	else if (Command == TEXT("sur")) { DriveTestGas = A; DriveTestTurn = B; DriveTest = C; }
@@ -1603,6 +1604,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		TickTunnel(Dt);
 		return;
 	}
+	if (bChair) { TickTunnel(Dt); return; }
 	if (bTyping) { TickTunnel(Dt); TickTypewriter(Dt); return; }
 	if (IsPaperOpen())
 	{
@@ -1664,6 +1666,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			else if (const int32 L = NearLab()) { Use = L == 2 ? (bLabTap ? TEXT("Turn off the tap") : TEXT("Turn on the tap")) : LabWeights >= 5 ? TEXT("Take the weights off") : TEXT("Put on a weight"); }
 			else if (NearYard() >= 0) { Use = YardHint(); }
 			else if (NearCrate() >= 0) { Use = A9Cargo::IsOpen(NearCrate()) ? TEXT("Close the crate") : TEXT("Open the crate"); }
+			else if (NearChair()) { Use = TEXT("Sit at the console"); }
 			else if (NearTypewriter()) { Use = TEXT("Write a letter"); }
 			else if (NearPhone()) { Use = TEXT("Call home"); }
 			else if (NearFountain()) { Use = TEXT("Hold: drink"); }
@@ -1696,6 +1699,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearCallbox()) { PushToTalk(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearLab()) { UseLab(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearTypewriter()) { SitToType(); return; }
+	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearChair()) { SitInChair(true); return; }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPhone()) { CallHome(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearYard() >= 0) { UseYard(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearCrate() >= 0) { UseCrate(); }

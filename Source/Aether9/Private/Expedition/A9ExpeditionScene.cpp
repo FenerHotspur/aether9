@@ -720,6 +720,10 @@ void AA9ExpeditionController::BuildSite()
 			const FTransform N(FRotator(0.0, -10.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(80.0, -116.20).GetRotated(260.0)), 0.12) * 100.0);
 			if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_LA_Kapi"), Site, N, true)) { C->SetCullDistance(16000.f); }
 			else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK MODEL: SM_LA_Kapi")); }
+			// Görev kontrol merkezinin kapısı (Tools/a9_gm_parca.py): kuzey yüzün batı ucu; oda A9ExpeditionIndoor.cpp 12
+			const FTransform G(FRotator(0.0, -10.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(68.0, -116.20).GetRotated(260.0)), 0.12) * 100.0);
+			if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_GM_Kapi"), Site, G, true)) { C->SetCullDistance(16000.f); }
+			else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK MODEL: SM_GM_Kapi")); }
 		}
 		StopPassing();
 		for (TObjectPtr<UStaticMeshComponent>& C : PassLamp) { if (C) { C->DestroyComponent(); C = nullptr; } }

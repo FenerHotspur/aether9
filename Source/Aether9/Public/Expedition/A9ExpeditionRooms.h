@@ -9,5 +9,10 @@ namespace A9Rooms
 	bool InComputer();
 	bool InLab();
 	bool InQuarters();
+	bool InMission();
+	/** Oda ekseninden (m) parçaların bağlı olduğu tünel bileşeninin eksenine (cm). */
+	FVector RoomUe(const FVector& Local);
+	/** Oda ekseninden tünel eksenine, metre (PutWalker için). */
+	FVector ToTunnelOf(const FVector2D& Local);
 	FVector2D ToRoom(double X, double Y);
 }

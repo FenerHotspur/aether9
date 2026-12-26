@@ -6210,3 +6210,6 @@ Space	Boşluk
 New line	Yeni satır
 Step back and type over	Geri git, üstüne yaz
 Tear off the letter and keep it	Mektubu kopar ve sakla
+Sit at the console	Konsola otur
+Turn the chair	Koltuğu döndür
+Push with your feet	Ayağınla it
