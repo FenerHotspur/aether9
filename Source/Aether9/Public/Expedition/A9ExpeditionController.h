@@ -520,6 +520,7 @@ private:
 	void ClearTown();
 	void TickTown(float Dt);
 	void PutInTown(double X, double Y);
+	FString MeetPatrol(float Ahead, float Aside);
 	bool AtTown() const;
 	// ---- Yaşayan gök (A9ExpeditionSky.cpp)
 	void TickSkyShow(float Dt);

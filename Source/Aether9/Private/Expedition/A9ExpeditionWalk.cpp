@@ -1237,6 +1237,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("kadro")) { if (A > 0.f) { StaffBell = A; } return StaffText(); }
 	else if (Command == TEXT("ev")) { if (A != 0.f || B != 0.f) { PutAtHome(A, B); } return HomeText(); }
 	else if (Command == TEXT("gok")) { return SkyTest(FMath::RoundToInt32(A)); }
+	else if (Command == TEXT("polis")) { return MeetPatrol(A == 0.f ? 14.f : A, B); }
 	else if (Command == TEXT("kasaba")) { if (A != 0.f || B != 0.f) { PutInTown(A, B); } return TownText(); }
 	else if (Command == TEXT("orman")) { if (A > 0.f) { PutOnTrail(A, B); } return TrailText(); }
 	else if (Command == TEXT("asansor")) { if (A > 0.f) { PressHoist(); } return HoistText(); }

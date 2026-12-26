@@ -102,6 +102,20 @@ void AA9ExpeditionController::ClearTownCars()
 	if (SedanWheel) { SedanWheel->DestroyComponent(); SedanWheel = nullptr; }
 }
 
+FString AA9ExpeditionController::MeetPatrol(float Ahead, float Aside)
+{
+	// Sınama: devriye arabasının önüne (Ahead m) ve şeridin dışına (Aside m) geçer, ona bakar.
+	if (!TownMove.IsValidIndex(CopCar) || TownMove[CopCar].Id == INDEX_NONE) { return TEXT("polis: araba yok"); }
+	const FA9TownCar& C = TownMove[CopCar];
+	const double Way = C.bHome ? 1.0 : -1.0, Lane = C.bHome ? -LaneY : LaneY;
+	if (C.Rest <= 0.f)
+	{
+		PutInTown(static_cast<float>(C.X + Way * Ahead), static_cast<float>(Lane + (Lane > 0.0 ? 1.0 : -1.0) * Aside));
+		WalkYaw = static_cast<float>(170.0 - FMath::RadiansToDegrees(FMath::Atan2(-(Lane > 0.0 ? 1.0 : -1.0) * Aside, -Way * Ahead)));
+	}
+	return FString::Printf(TEXT("polis x %.1f y %.1f hiz %.1f yon %d bekleme %.0f"), C.X, Lane, C.V, C.bHome ? 1 : -1, C.Rest);
+}
+
 void AA9ExpeditionController::TickTownCars(float Dt)
 {
 	if (!SedanBody || !SedanWheel || !Camera || Dt <= 0.f) { return; }
