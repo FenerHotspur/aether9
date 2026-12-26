@@ -436,7 +436,7 @@ int32 AA9ExpeditionController::NearSet() const
 int32 AA9ExpeditionController::NearPaper() const
 {
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
-	if (Inside < 0 || !PC || !PC->PlayerCameraManager) { return -1; }
+	if ((Inside < 0 && !SiloBook) || !PC || !PC->PlayerCameraManager) { return -1; }
 	const FVector Eye = PC->PlayerCameraManager->GetCameraLocation(), Look = PC->PlayerCameraManager->GetCameraRotation().Vector();
 	int32 Best = -1; double Dot = 0.95;
 	for (int32 i = 0; i < Papers.Num(); ++i)

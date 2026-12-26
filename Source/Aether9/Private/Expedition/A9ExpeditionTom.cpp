@@ -25,7 +25,7 @@ void AA9ExpeditionController::TickTom(float Dt)
 			if (Along > 3925.0) { Say(TEXT("lagoon")); }
 			if (!bBike && SquirrelNow.SizeSquared() > 1.0 && FVector::Dist2D(SquirrelNow, Me) < 6.0) { Say(TEXT("squirrel")); }
 		}
-		else if (bSilo) { if (SiloAll > 0.98f) { Say(TEXT("silolamps")); } else if (SiloPower < 0.f) { Say(TEXT("silodark")); } }
+		else if (bSilo) { if (SiloAll > 0.98f) { Say(TEXT("silolamps")); if (A9Base::SiloHigh() < 2.0 && FVector2D::Distance(FVector2D(Me.X, Me.Y), FVector2D(-190.0, 150.0)) < 3.2) { Say(TEXT("siloecho")); } } else if (SiloPower < 0.f) { Say(TEXT("silodark")); } }
 		else if (bSeated) { if (SeatFor > 7.f) { Say(TEXT("lake")); } }
 		else if (WalkRoom() == A9Acoustics::ERoom::Hangar) { if (FVector2D::Distance(FVector2D(Me.X, Me.Y), FVector2D(118.7, 32.8)) < 3.4 && WalkTime > 8.f) { Say(TEXT("engine")); } }
 		else if (Me.X < -52.4) { if (WalkTime > 25.0) { Say(TEXT("chairs")); } }

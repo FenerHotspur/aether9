@@ -104,6 +104,10 @@ T|I told him about Nora. [1.4] He left. [1.0] But he left at the right moment.|J
 T|Hello? [2.2] Good. [.9] I don't know what I'd have done if something had answered.|Hallo? [2.2] Godt. [.9] Jeg ved ikke, hvad jeg havde gjort, hvis nogen havde svaret.|Merhaba? [2.2] İyi. [.9] Biri cevap verseydi ne yapardım bilmiyorum.
 @silolamps
 T|[3.6] I'd like to say I knew it would do that.|[3.6] Jeg ville gerne sige, at jeg vidste, den ville gøre dét.|[3.6] Böyle olacağını biliyordum demek isterdim.
+@siloecho
+T|Hello. [3.4] It says hello like it means it. [1.2] I should learn that.|Hallo. [3.4] Den siger hallo, som om den mener det. [1.2] Det burde jeg lære.|Merhaba. [3.4] İçinden gelerek söylüyor. [1.2] Ben de öğrenmeliyim bunu.
+@siloecho
+T|Leave the light on. [3.8] Yes, sir.|Lad lyset være tændt. [3.8] Javel.|Işığı açık bırakın. [3.8] Emredersiniz.
 @freightlift
 T|"Freight only." [1.4] I'm freight today.|"Kun gods." [1.4] I dag er jeg gods.|"Yalnız yük taşır." [1.4] Bugün yüküm ben.
 @lake

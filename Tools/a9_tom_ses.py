@@ -59,6 +59,15 @@ def satir(t,kim,ref):
         if p[0]=='[': o.append(np.zeros(int(float(p[1:-1])*SR),'float32'));continue
         z=cumle(p,'P' if kim=='P' else ref);o.append(z[1]*(.085/max(1e-4,np.sqrt(np.mean(z[1][np.abs(z[1])>.01]**2)))));rap.append((p,round(z[2],2),z[3]));o.append(np.zeros(int(.03*SR),'float32'))
     x=np.concatenate(o);x=telsiz(x) if kim=='P' else x;m=np.abs(x).max();return x*min(1.,.89/m),rap
+def kubbe(x):
+    # SILO-4'ün kubbesi: 17 m yarıçaplı beton çanak sesi ortada duran adama geri toplar. İlk dönüş ~2 x 15 m / 343 = 88 ms, sonra kubbe-zemin arası gidiş gelişler; beton tizi her dönüşte biraz yer. Kuyruk 5 sn civarı.
+    from scipy.signal import butter,sosfilt,fftconvolve
+    r=np.random.default_rng(4);n=int(5.5*SR);ir=np.zeros(n);ir[0]=1.;t=np.arange(n)/SR;w=r.standard_normal(n)*10**(-3*t/4.6)*np.clip((t-.04)/.10,0,1);w=sosfilt(butter(2,[160,2600],'bandpass',fs=SR,output='sos'),w);ir+=.020*w/np.abs(w).max()*3
+    for i in range(1,15):
+        k=int((.0875*i+.0011*i*i)*SR);g=.50*.76**(i-1);b=np.exp(-np.arange(int(.004*SR*(1+i*.6)))/(.0009*SR*(1+i*.5)));ir[k:k+len(b)]+=g*b/b.sum()
+    sig=[(a,b) for a,b in ((0,len(x)),)];i0=np.where(np.abs(x)>.02)[0][0];s=np.abs(x)>.012;j=i0;bos=0
+    while j<len(x) and bos<int(.9*SR): bos=0 if s[j] else bos+1;j+=1
+    ilk=np.zeros_like(x);ilk[:j]=x[:j];y=fftconvolve(ilk,ir)[:len(x)]*1.;son=x-ilk;y+=son+.35*fftconvolve(son,ir)[:len(x)];y=np.concatenate([y,.35*fftconvolve(son,ir)[len(x):len(x)+int(1.5*SR)]]);return (y*min(1.,.89/np.abs(y).max())).astype('float32')
 if __name__=='__main__':
     import soundfile as sf
     if sys.argv[1]=='uret':
@@ -67,7 +76,7 @@ if __name__=='__main__':
             if sec and k not in sec: continue
             y=AR+ref+'/%016x.wav'%anahtar(t)
             if os.path.exists(y): continue
-            x,r=satir(t,w,ref);sf.write(y,x,SR);kotu=[z for z in r if z[1]<.8];print(k,w,round(len(x)/SR,1),'KONTROL '+str(kotu) if kotu else 'tamam',flush=True)
+            x,r=satir(t,w,ref);x=kubbe(x) if k=='siloecho' else x;sf.write(y,x,SR);kotu=[z for z in r if z[1]<.8];print(k,w,round(len(x)/SR,1),'KONTROL '+str(kotu) if kotu else 'tamam',flush=True)
     else:
         exec(open(P+'Tools/a9_sohbet_ses.py',encoding='utf-8').read().split("def paket")[0].split("def sesler")[0]) if 0 else None
         import librosa;ref=sys.argv[2] if len(sys.argv)>2 else 'b';S=[7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767];U=[-1,-1,-1,-1,2,4,6,8]

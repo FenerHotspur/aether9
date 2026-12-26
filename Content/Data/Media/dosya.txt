@@ -56,3 +56,15 @@ P|Mum took the small radio. She put her coat on in July. I did not say anything.
 P|There is soup in the icebox. You will not eat it. Eat it.|Buzdolabında çorba var. İçmeyeceksin. İç.|Der er suppe i køleskabet. Du spiser den ikke. Spis den.
 P|I left the porch light on. It stays on until you are back. I have told the electric company.|Veranda ışığını açık bıraktım. Sen dönene kadar yanacak. Elektrik şirketine de söyledim.|Jeg har ladet lyset på verandaen være tændt. Det er tændt, til du er tilbage. Jeg har sagt det til elselskabet.
 K|Park it nicely. N.|Güzel park et. N.|Parkér den pænt. N.
+@F_Keeper|2 June 1969|SILO-4, NIGHT BOOK|Stays on the bench. Do not take it upstairs.|0
+P|Count the tools before the hatch closes. Five on the board, five in the book. A wrench does not go home by itself.|Kapak kapanmadan takımları say. Panoda beş, defterde beş. İngiliz anahtarı eve kendi başına gitmez.|Tæl værktøjet, før lugen lukkes. Fem på tavlen, fem i bogen. En skruenøgle går ikke hjem af sig selv.
+B|The dome|Kubbe|Kuplen
+P|Stand in the middle and talk. It gives you your own words back, a little older.|Ortada dur ve konuş. Kendi sözünü sana geri verir, biraz yaşlanmış olarak.|Stil dig i midten og tal. Den giver dig dine egne ord tilbage, lidt ældre.
+P|The new man asked who else was down here. I told him to say something polite and wait.|Yeni gelen, aşağıda başka kim var diye sordu. Kibar bir şey söyle ve bekle dedim.|Den nye spurgte, hvem der ellers var hernede. Jeg sagde, at han skulle sige noget pænt og vente.
+B|The hatch|Kapak|Lugen
+P|At noon the sun comes down the hole and walks across the floor. It reaches the lander about ten past. I open it for the lander. I write "ventilation".|Öğlen güneş delikten iner, zeminde yürür. Ay aracına onu on geçe varır. Kapağı araç için açıyorum. Deftere "havalandırma" yazıyorum.|Ved middagstid kommer solen ned gennem hullet og går hen over gulvet. Den når landeren cirka ti minutter over. Jeg åbner for landerens skyld. Jeg skriver "udluftning".
+P|It rained in on Tuesday. The floor has a memory. You can see where every puddle likes to sit.|Salı günü içeri yağdı. Zeminin hafızası var. Her su birikintisinin nerede oturmayı sevdiği belli.|Det regnede ind i tirsdags. Gulvet husker. Man kan se, hvor hver vandpyt helst vil ligge.
+B|Lights|Işıklar|Lys
+P|Marlow comes down some nights and sits on the crate. He does not touch anything. He says he is checking the lamps. There are five lamps. They are fine.|Marlow bazı geceler iner, sandığın üstüne oturur. Hiçbir şeye dokunmaz. Lambalara bakıyorum der. Beş lamba var. İyiler.|Marlow kommer herned nogle nætter og sætter sig på kassen. Han rører ikke noget. Han siger, at han ser til lamperne. Der er fem lamper. De har det fint.
+P|So I leave one on.|Ben de birini açık bırakıyorum.|Så jeg lader én være tændt.
+K|I know which one. Thank you. T.|Hangisi olduğunu biliyorum. Sağ ol. T.|Jeg ved godt hvilken. Tak. T.

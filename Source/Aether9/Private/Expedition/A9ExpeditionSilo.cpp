@@ -14,6 +14,7 @@
 #include "Environment/A9Touch.h"
 #include "GameFramework/PlayerController.h"
 #include "InputCoreTypes.h"
+#include "Media/A9Papers.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Silo, Log, All);
 
@@ -319,7 +320,8 @@ void AA9ExpeditionController::ClearSilo()
 	if (SiloTouch) { SiloTouch->Remember(); for (int32 i = 0; i < SiloTouch->Num(); ++i) { if (UStaticMeshComponent* C = SiloTouch->Body(i)) { C->DestroyComponent(); } } SiloTouch->ClearSolids(); SiloTouch->DestroyComponent(); SiloTouch = nullptr; }
 	if (Torch) { Torch->DestroyComponent(); Torch = nullptr; }
 	if (SiloEye) { SiloEye->Destroy(); SiloEye = nullptr; }
-	SiloBench = SiloCrate = SiloCount = nullptr;
+	if (const int32 K = SiloBook ? Papers.IndexOfByKey(SiloBook) : INDEX_NONE; K != INDEX_NONE) { if (IsPaperOpen()) { ReadPaper(-1); } Papers.RemoveAt(K); PaperIs.RemoveAt(K); }
+	SiloBench = SiloCrate = SiloCount = SiloBook = nullptr;
 	for (UStaticMeshComponent* C : Silo) { if (C) { C->DestroyComponent(); } }
 	Silo.Reset();
 	HoistLeaf[2] = HoistLeaf[3] = nullptr;
@@ -422,6 +424,13 @@ void AA9ExpeditionController::BuildSiloTools()
 		UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/Crew/Materials/M_MH_Golge.M_MH_Golge"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 		if (C && Y) { C->SetMaterial(0, Y); C->SetCastShadow(false); } else if (C) { C->SetVisibility(false); }
 		Silo.Add(C);
+	}
+	// Gece bekçisinin defteri: tezgâhın üstünde, okunur (Content/Data/Media/dosya.txt, F_Keeper).
+	if (const int32 N = A9Papers::Find(TEXT("F_Keeper")); N >= 0)
+	{
+		SiloBook = Set(*FPaths::GetBaseFilename(A9Papers::MeshPath(A9Papers::All()[N])), OnBench(0.12, -0.62, 0.917), SiloBenchYaw + 8.0);
+		if (SiloBook) { SiloBook->SetLightingChannels(false, true, false); SiloBook->SetCustomPrimitiveDataFloat(0, 0.9f); Papers.Add(SiloBook); PaperIs.Add(N); }
+		else { UE_LOG(LogA9Silo, Error, TEXT("[A9] EKSIK MODEL: bekçinin defteri")); }
 	}
 	SiloCount = Set(TEXT("SM_SL_Pilot"), OnBench(SiloBoardX + 0.05, 0.0, 1.99), SiloBenchYaw);
 	if (SiloCount) { SiloCount->SetLightingChannels(false, true, false); }

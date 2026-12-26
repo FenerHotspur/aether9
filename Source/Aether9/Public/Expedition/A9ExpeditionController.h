@@ -647,6 +647,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloBench;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloCrate;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloCount;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloBook;
 	float SiloPower = -1.f;                   // < 0: ana şalter açık devre; sonra çekilişten bu yana saniye
 	float RainNow = 0.f;                      // o anki yağış, 0-1
 	float SiloCreak = 22.f, SiloOpen = 0.f;   // tepe kapağının açıklığı, 0-1
