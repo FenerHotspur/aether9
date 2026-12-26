@@ -14,13 +14,14 @@ MT=['KB_Sokak'];kod=s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].re
 def bol(ad,a,b,k=1.5): x,y,w,h=Y[ad];return((x+k+min(max(a,0),1)*(w-2*k))/1024,(y+k+min(max(b,0),1)*(h-2*k))/1024)
 D4=((0,1),(1,1),(1,0),(0,0))
 # ================ yol
-YB=0.;X0,X1=-156.,264.;st=6.
+CR=(-6.,126.);YB=0.;X0,X1=-156.,264.;st=6.
 def serit(ya,yb,za,zb,mt,uvf):
     MT[0]=mt
-    for i in range(int((X1-X0)/st)): a,b=X0+st*i,X0+st*(i+1);P=[(a,ya,za),(b,ya,za),(b,yb,zb),(a,yb,zb)];q(P,[uvf(p[0],p[1]) for p in P])
+    for i in range(int((X1-X0)/st)): a,b=X0+st*i,X0+st*(i+1);P=[(a,ya,za),(b,ya,za),(b,yb,zb),(a,yb,zb)];f_=yu if uvf is not yu and not CR[0]-.1<(a+b)/2<CR[1]+.1 else uvf;q(P,[f_(p[0],p[1]) for p in P])
 yu=lambda x,y:(.5-y/9.,-x/8.);du=lambda x,y:(x/3.,y/3.)
-for a,b,za,zb in((-4.5,-3.2,.02,.05),(-3.2,0,.05,.10),(0,3.2,.10,.05),(3.2,4.5,.05,.02)): serit(a,b,za,zb,'EV_Yol',yu)
-CR=(-6.,126.)                                                              # çarşı: park şeridi, bordür, kaldırım
+kenar=lambda x,y:(.16+(4.5-abs(y))/9.,-x/8.) if -6.01<x<126.01 else yu(x,y)      # çarşıda yolun otlu kenarı yoktur: asfalt park şeridine kesintisiz geçer
+for a,b,za,zb in((-4.5,-3.2,.02,.05),(-3.2,0,.05,.10),(0,3.2,.10,.05),(3.2,4.5,.05,.02)): serit(a,b,za,zb,'EV_Yol',yu if abs(a+b)<6 else kenar)
+# çarşı: park şeridi, bordür, kaldırım
 MT[0]='EV_Yol'
 for s in(1,-1):
     for i in range(int((CR[1]-CR[0])/6)):
@@ -72,4 +73,8 @@ ku((0,0,5.0),(.30,.30,1.02),'sari')
 for a in range(4): n=len(V);yuz('isik',-.17,.17,-.165,4.49,5.51);c,s=math.cos(a*math.pi/2),math.sin(a*math.pi/2);V[n:]=[(p[0]*c-p[1]*s,p[0]*s+p[1]*c,p[2]) for p in V[n:]]
 bo((0,0,5.5),(0,0,5.63),.02,'koyu',5)
 print('eşya',sum(len(f)-2 for f in F));yaz_('SM_KB_Esya')
+MT[0]='KB_ParkCim'                                                          # Halcyon Park'ın çimi: 1 m'lik kareler; ağaç gölgesi Tools/a9_ev_isik.py ParkCim kb ile pişer
+for i in range(52):
+    for j in range(41): x,y=106.5+i*.99,10.32+j*.99;P=[(x,y,-.006),(x+.99,y,-.006),(x+.99,y+.99,-.006),(x,y+.99,-.006)];q(P,[(p[0]/2.6,p[1]/2.6) for p in P])
+yaz_('SM_KB_ParkCim')
 # ağaçlar: Tools/a9_ev_tarla.py -> SM_EV_Kasaba

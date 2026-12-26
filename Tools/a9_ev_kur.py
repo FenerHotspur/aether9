@@ -12,14 +12,14 @@ def _():
         t=iceri(KV+'T_EV_%s.png'%ad,'Textures','T_EV_'+ad);kn=unreal.TextureAddress.TA_WRAP if wr else unreal.TextureAddress.TA_CLAMP
         for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_DEFAULT,compression_no_alpha=al,max_texture_size=b,address_x=kn,address_y=kn).items(): t.set_editor_property(k,v)
         eal.save_loaded_asset(t);D[ad]=t
-    KK=P+'Kaynak_Varliklar/Paket/Kasaba/';KBN=('Motel','Lokanta','Tamir','Benzin','Bakkal','DukA','DukB')      # Port Halcyon (Tools/a9_kb_bina.py, a9_kb_sokak.py)
+    KK=P+'Kaynak_Varliklar/Paket/Kasaba/';KBN=('Motel','Lokanta','Tamir','Benzin','Bakkal','DukA','DukB','Kafe','Tugla','Sinema','Park','ParkCim');KBD={'KB_Kafe':'KB_Kose','KB_Tugla':'KB_Kose','KB_Sinema':'KB_Kose','KB_Park':'KB_Park','KB_ParkCim':'Cim'}      # Port Halcyon (Tools/a9_kb_bina.py, a9_kb_sokak.py)
     for ad,b in(('Bina',2048),('Sokak',1024),('Park',2048),('Bitki',2048),('Kose',4096)):
         t=iceri(KK+'T_KB_%s.png'%ad,'Textures','T_KB_'+ad)
         for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,compression_no_alpha=False,max_texture_size=b,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): t.set_editor_property(k,v)
         eal.save_loaded_asset(t);D['KB_'+ad]=t
     for ad in KBN:
         t=iceri(KK+'T_KB_%s_Isik.png'%ad,'Textures','T_KB_%s_Isik'%ad)
-        for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_BC7,compression_no_alpha=True,max_texture_size=1024).items(): t.set_editor_property(k,v)
+        for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_BC7,compression_no_alpha=True,max_texture_size=2048 if ad=='Park' else 1024).items(): t.set_editor_property(k,v)
         eal.save_loaded_asset(t);D['KB_'+ad+'_Isik']=t
     for ad in('Ev','Ahir'):      # dış ışığın önceden hesaplanan payı (Tools/a9_ev_isik.py): R gök, G yer; karekök saklanır
         t=iceri(KV+'T_EV_%s_Isik.png'%ad,'Textures','T_EV_%s_Isik'%ad)
@@ -31,9 +31,9 @@ def _():
     BEN='float2 sl=float2(sin(tt*.55+wp.y*.0011),cos(tt*.43+wp.x*.0013))*14.;float3 bp=float3(wp.xy+sl,0.);float bk=smoothstep(.30,.45,q.b(bp*.0024)*.62+q.b(bp*.0098)*.38);'
     KIR='float g1=q.b(wp*.012),g2=q.n(wp*.05);if(s.a>.24){c0*=lerp(float3(.58,.52,.43),float3(1.,1.,1.),smoothstep(-10.,75.,lp.z+(g1-.5)*70.+(g2-.5)*20.));c0*=.86+.24*g1;}'      # duvar dibine sıçrayan çamur
     YAN='float ca_=1.-smoothstep(.18,.26,s.a);yan_=c*float3(3.6,2.15,.92)*ca_*smoothstep(.20,.62,Safak.x);'      # cam (alfa 44) ve ampul (30) akşam içeriden yanar
-    for ad,kat in(('Yol',1.),('Cim',1.),('Saman',1.),('Cakil',1.),('Tarla',1.),('Esya',1.),('Ev',1.),('Ahir',1.),('Kule',1.),('KB_Bina',1.),('KB_Sokak',1.),('KB_Park',1.),('KB_Kose',1.))+tuple(('KB_'+k,1.) for k in KBN):
-        kb=ad[:3]=='KB_';T_=D['Ev' if ad in('Ahir','Kule') else 'KB_Bina' if kb and ad not in('KB_Sokak','KB_Park','KB_Kose') else ad];pis=ad in('Ev','Ahir') or ad[3:] in KBN;es=kb or ad in('Esya','Ev','Ahir','Kule');m=Mat(('M_' if kb else 'M_EV_')+ad,'Materials',used_with_instanced_static_meshes=True,two_sided=es);s=m.n('TextureSample',texture=T_);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');tm=m.n('Time');nw=m.n('PixelNormalWS')
-        c=m.h(GUR+'float yk=q.b(wp*.00031);float3 c0=s.rgb*%s*(.86+.28*yk);'%kat+(ESKI if ad in('Ev','Ahir','Kule') else KIR if kb and ad not in('KB_Park','KB_Kose') else '')+'return c0;',s=(s,'RGBA'),wp=wp,**(dict(uv=m.n('TextureCoordinate')) if ad in('Ev','Ahir','Kule') else dict(lp=m.n('LocalPosition')) if kb else {}));bk=m.h(GUR+BU+'return bk;',M1,wp=wp,tt=tm)
+    for ad,kat in(('Yol',1.),('Cim',1.),('Saman',1.),('Cakil',1.),('Tarla',1.),('Esya',1.),('Ev',1.),('Ahir',1.),('Kule',1.),('KB_Bina',1.),('KB_Sokak',1.),('KB_Kose',1.))+tuple(('KB_'+k,1.) for k in KBN):
+        kb=ad[:3]=='KB_';T_=D[KBD[ad] if ad in KBD else 'Ev' if ad in('Ahir','Kule') else 'KB_Bina' if kb and ad not in('KB_Sokak','KB_Park','KB_Kose') else ad];pis=ad in('Ev','Ahir') or ad[3:] in KBN;es=kb or ad in('Esya','Ev','Ahir','Kule');m=Mat(('M_' if kb else 'M_EV_')+ad,'Materials',used_with_instanced_static_meshes=True,two_sided=es);s=m.n('TextureSample',texture=T_);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');tm=m.n('Time');nw=m.n('PixelNormalWS')
+        c=m.h(GUR+'float yk=q.b(wp*.00031);float3 c0=s.rgb*%s*(.86+.28*yk);'%kat+(ESKI if ad in('Ev','Ahir','Kule') else 'c0*=float3(1.55,1.62,1.20)*(.70+.55*q.b(wp*.0042));' if ad=='KB_ParkCim' else KIR if kb and ad not in KBD and ad!='KB_Kose' else '')+'return c0;',s=(s,'RGBA'),wp=wp,**(dict(uv=m.n('TextureCoordinate')) if ad in('Ev','Ahir','Kule') else dict(lp=m.n('LocalPosition')) if kb else {}));bk=m.h(GUR+BU+'return bk;',M1,wp=wp,tt=tm)
         m.cik(m.h('return c*lerp(float3(.62,.66,.70),float3(1.10,1.06,.96),bk);',c=c,bk=bk),'MP_BASE_COLOR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.88),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.12),'MP_SPECULAR')
         if pis:
             l2=m.n('TextureSample',texture=D[ad+'_Isik'],sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR);mel.connect_material_expressions(m.n('TextureCoordinate',coordinate_index=1),'',l2,'UVs')

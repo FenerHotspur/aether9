@@ -30,7 +30,7 @@ namespace
 		{ TEXT("SM_KB_DukB"), 72.0, -10.45, 0.01, 180.0, true, 0.f }, { TEXT("SM_KB_DukA"), 83.5, -10.45, 0.01, 180.0, true, 0.f },
 		{ TEXT("SM_DV_TbGeneral"), 20.0, 12.98, 4.72, 0.0, false, 16000.f }, { TEXT("SM_DV_TbHardware"), 36.0, 10.42, 3.68, 0.0, false, 16000.f }, { TEXT("SM_DV_TbBait"), 48.0, 10.42, 3.92, 0.0, false, 16000.f },
 		{ TEXT("SM_DV_TbDiner"), 67.0, 14.35, 4.36, 0.0, false, 16000.f }, { TEXT("SM_DV_TbMotel"), 79.6, 13.2, 0.0, 0.0, true, 26000.f }, { TEXT("SM_DV_TbAuto"), 28.0, -13.96, 5.62, 180.0, false, 16000.f },
-		{ TEXT("SM_TN_Van"), 24.5, -17.6, 0.02, 90.0, true, 12000.f }, { TEXT("SM_KB_Park"), 0.0, 0.0, 0.0, 0.0, true, 16000.f },
+		{ TEXT("SM_TN_Van"), 24.5, -17.6, 0.02, 90.0, true, 12000.f }, { TEXT("SM_KB_Park"), 0.0, 0.0, 0.0, 0.0, true, 16000.f }, { TEXT("SM_KB_ParkCim"), 0.0, 0.0, 0.0, 0.0, false, 0.f },
 		{ TEXT("SM_KB_Kafe"), 117.2, -10.45, 0.01, 180.0, true, 0.f }, { TEXT("SM_KB_Tugla"), 106.6, -10.45, 0.01, 180.0, true, 0.f }, { TEXT("SM_KB_Sinema"), 96.3, -10.45, 0.01, 180.0, true, 0.f }, { TEXT("SM_KB_Kose"), 0.0, 0.0, 0.0, 0.0, true, 18000.f } };      // parkın karşısındaki köşe (Tools/a9_kb_kose.py)
 	// Halcyon Park (Tools/a9_pk_park.py, a9_pk_agac.py ile aynı yerler): kıvrılan yol, meydan, lambalar, banklar, ağaçlar
 	const FVector2D ParkWay[] = { { 117.0, 7.6 }, { 117.3, 14.0 }, { 119.5, 18.2 }, { 122.6, 21.4 }, { 127.0, 24.5 }, { 132.5, 26.2 }, { 138.5, 27.0 }, { 144.0, 29.6 }, { 147.6, 34.6 }, { 149.0, 41.0 }, { 149.0, 49.0 } };

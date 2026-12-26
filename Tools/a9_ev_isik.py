@@ -1,7 +1,7 @@
 # EVİN DIŞ IŞIĞI: gökten gelen ve yerden seken ışığın payı, Cycles ile (güneş hariç; onu oyun verir) -> Paket/Ev/SM_EV_{Ev,Ahir}.fbx (ikinci UV) + T_EV_{Ev,Ahir}_Isik.png.   python3 Tools/a9_ev_isik.py Ev|Ahir ya da <kasaba binası> kb
 # a9_ev_ev.py'den sonra çalışır. R gök payı, G yerden seken pay.
 import bpy,sys,numpy as np,cv2,time
-AD=sys.argv[1];KB=len(sys.argv)>2;ON='KB' if KB else 'EV';K='/home/claude/aether9/Kaynak_Varliklar/Paket/%s/'%('Kasaba' if KB else 'Ev');N=1536 if AD=='Ev' else 1024;t0=time.time()
+AD=sys.argv[1];KB=len(sys.argv)>2;ON='KB' if KB else 'EV';K='/home/claude/aether9/Kaynak_Varliklar/Paket/%s/'%('Kasaba' if KB else 'Ev');N=1536 if AD=='Ev' else 2048 if AD=='Park' else 1024;t0=time.time()
 bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene
 def al(n):
     b=set(bpy.data.objects);bpy.ops.import_scene.fbx(filepath=K+n+'.fbx');return [o for o in bpy.data.objects if o not in b and o.type=='MESH'][0]
@@ -17,7 +17,16 @@ def malz(ad,c,hedef=False):
     return m
 yed=[s.material for s in o.material_slots];m=malz('b',(.55,.55,.55),True)
 for s in o.material_slots: s.material=m
-print('yon',o.matrix_world.to_scale()[0]);S=1;bpy.ops.mesh.primitive_plane_add(size=400,location=(0,0,0));y=bpy.context.object;y.data.materials.append(malz('y',(.30,.30,.30)))
+print('yon',o.matrix_world.to_scale()[0]);S=1;bpy.ops.mesh.primitive_plane_add(size=400,location=(0,0,-.04 if AD[:4]=='Park' else 0));y=bpy.context.object;y.data.materials.append(malz('y',(.30,.30,.30)))
+if AD[:4]=='Park':                                                          # ağaçlar da sahnededir: taç gölgesi yola, banka ve çime iner
+    import re,math;tx=open('/home/claude/aether9/Source/Aether9/Private/Expedition/A9ExpeditionTown.cpp',encoding='utf-8').read();tx=tx[tx.index('const FParkGreen Green[]'):];tx=tx[:tx.index('};')];ti=bpy.data.images.load(K+'T_KB_Bitki.png');mb=bpy.data.materials.new('yap');mb.use_nodes=True;t=mb.node_tree;t.nodes.clear()
+    f1=t.nodes.new('ShaderNodeBsdfDiffuse');f1.inputs[0].default_value=(.10,.16,.05,1);f2=t.nodes.new('ShaderNodeBsdfTransparent');mx=t.nodes.new('ShaderNodeMixShader');ix=t.nodes.new('ShaderNodeTexImage');ix.image=ti;ux=t.nodes.new('ShaderNodeUVMap');ux.uv_map='UV0';t.links.new(ux.outputs[0],ix.inputs[0]);gt=t.nodes.new('ShaderNodeMath');gt.operation='GREATER_THAN';gt.inputs[1].default_value=.27;t.links.new(ix.outputs[1],gt.inputs[0]);t.links.new(gt.outputs[0],mx.inputs[0]);t.links.new(f2.outputs[0],mx.inputs[1]);t.links.new(f1.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],t.nodes.new('ShaderNodeOutputMaterial').inputs[0]);sc.cycles.transparent_max_bounces=12
+    for ad_,yer_ in re.findall(r'TEXT\("(SM_KB_\w+)"\)[^{]*\{((?:[^{}]|\{[^{}]*\})*)\}',tx):
+        for x_,y_,a_,b_ in re.findall(r'\{\s*([-\d.]+),\s*([-\d.]+),\s*([-\d.]+),\s*([-\d.]+)\s*\}',yer_):
+            g_=al(ad_);g_.location=(float(x_),float(y_),0);g_.rotation_euler[2]+=math.radians(float(a_));g_.scale=[v*float(b_) for v in g_.scale]
+            for q_ in g_.material_slots: q_.material=mb
+            print(ad_,x_,y_)
+    if AD=='ParkCim': g_=al('SM_KB_Park')
 w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];sc.render.engine='CYCLES';sc.cycles.max_bounces=2;sc.cycles.use_denoising=False;sc.render.bake.margin=6
 def pis(ns): 
     sc.cycles.samples=ns;[x.select_set(x is o) for x in bpy.data.objects];bpy.context.view_layer.objects.active=o;bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},use_clear=True);a=np.empty(N*N*4,'f');im.pixels.foreach_get(a);return a.reshape(N,N,4)[::-1,:,0].copy()

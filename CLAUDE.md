@@ -71,3 +71,4 @@ Benchmark: Half-Life: Alyx, as a level of craft. Status per place in `Documentat
 4. Visual consistency: one art direction (`Documentation/PORCHLIGHT.md`) in every place and asset.
 5. Interaction realism: weight, movement, collision, sound and purpose. Nothing is disposable decoration.
 No placeholder look, no asset-store look, quality over quantity.
+6. Baked lighting everywhere (owner, 2026-12-26 15:30: "olmazsa olmaz", "mükemmel olmalı her yerde"): bounce light and contact shadow are computed beforehand and baked into every place, inside and outside. A place without a bake is not finished. Inventory: `Documentation/GORSEL_DENETIM.md`.
