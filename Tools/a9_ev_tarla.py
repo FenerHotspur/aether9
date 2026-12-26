@@ -103,6 +103,13 @@ def yuz(x0,x1,y0,y1,z=2.12):
     for a,b in zip(X,X[1:]):
         for c,d in zip(Y_,Y_[1:]): q([(a,c,z),(b,c,z),(b,d,z),(a,d,z)],[(p[0]/12.16,p[1]/12.16) for p in((a,c),(b,c),(b,d),(a,d))])
 yuz(-1690,AC[0]-1.6,11.6,900);yuz(-1690,AC[0]-1.6,-900,-11.6);yuz(AC[0]-1.6,AC[1]+1.6,AC[3]+1.6,900);yuz(AC[0]-1.6,AC[1]+1.6,-900,AC[2]-1.6);yuz(AC[1]+1.6,1100,-900,900);
+MT[0]='EV_Saman'                                                                  # mısırın altındaki toprak ve kuru yaprak: tarlada yürünür (27 Aralık 2026)
+for s in(1,-1):
+    for a in np.arange(-1690,1100,155.):
+        b=min(a+155.,1100.)
+        for c,d in((12.3,120.),(120.,320.),(320.,600.),(600.,900.)):
+            for a1,b1,c1 in(((a,b,c),) if b<=AC[0]-1 or a>=AC[1]+1 else ((a,b,max(c,45.4)),)):
+                if c1<d: P=[(a1,s*c1,-.07),(b1,s*c1,-.07),(b1,s*d,-.07),(a1,s*d,-.07)];P=P if s>0 else P[::-1];q(P,[(p[0]/3.,p[1]/3.) for p in P])
 for i in range(23):                                                              # yolun uzaktan görünen hâli: parçaların 4 cm altında, bütün boyunca
     x0,x1=-1702+72*i,-1702+72*(i+1);MT[0]='EV_Yol';q([(x0,4.5,-.03),(x0,-4.5,-.03),(x1,-4.5,-.03),(x1,4.5,-.03)],[(0,-x0/8),(1,-x0/8),(1,-x1/8),(0,-x1/8)]);MT[0]='EV_Cim'
     for s in(1,-1): P=[(x0,s*4.4,-.04),(x1,s*4.4,-.04),(x1,s*12.4,-.06),(x0,s*12.4,-.06)];P=P if s>0 else P[::-1];q(P,[(p[0]/3.,p[1]/3.) for p in P])

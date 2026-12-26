@@ -17,7 +17,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Home, Log, All);
 namespace
 {
 	const FVector2D HomeC(47.25, 2318.5);                             // ön duvarın ortası
-	constexpr double HomeRaise = 0.15, HomeTileLen = 24.0, HomeRoad = -1702.0, HomeYard = -46.0, HomeCorn = 8.5;      // m: zemin, parça, yolun başı, avlunun başı
+	constexpr double HomeRaise = 0.15, HomeTileLen = 24.0, HomeRoad = -1702.0, HomeYard = -46.0, HomeCorn = 4.2;      // m: zemin, parça, yolun başı, avlunun başı
 	constexpr int32 HomeBehind = 3, HomeAhead = 15;
 	const FVector2D HomeGate(47.25, 189.6);                           // üssün kuzey ucu: dönel kavşağın arkası
 	const TCHAR* const HomeMesh = TEXT("/Game/Aether9/EarthSide/Meshes/SM_EV_");
@@ -170,11 +170,11 @@ void AA9ExpeditionController::LayHome(double X)
 	{
 		for (int32 i = -3; i <= 3; ++i)
 		{
-			for (int32 j = -6; j <= 6; ++j)
+			for (int32 j = -7; j <= 7; ++j)
 			{
 				const double A = HomeRoad + (Now + i) * HomeTileLen, B = (Line + j) * HomeCorn;
-				if (A < HomeRoad || A > 1000.0 || (B < 13.0 && B + HomeCorn > -13.0) || (A + HomeTileLen > -47.0 && A < 47.0 && B + HomeCorn > -45.0 && B < 45.0)) { continue; }
-				At[1 + GetTypeHash((Now + i) * 7919 + (Line + j) * 104729) % 4].Add(HomePlace(A, B - 4.6));
+				if (A < HomeRoad || A > 1000.0 || (B < 12.4 && B + HomeCorn > -12.4) || (A + HomeTileLen > -47.0 && A < 47.0 && B + HomeCorn > -45.0 && B < 45.0)) { continue; }
+				At[1 + GetTypeHash((Now + i) * 7919 + (Line + j) * 104729) % 4].Add(HomePlace(A, B - 8.0));
 			}
 		}
 	}
