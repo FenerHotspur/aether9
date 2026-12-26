@@ -114,11 +114,8 @@ yaz_('SM_EV_Duvar',U1);U1.clear()
 def disk(mt,f,z,n=40,uv=3.):
     MT[0]=mt;P=[(f(2*math.pi*i/n)) for i in range(n)]
     for i in range(n): a,b=P[i],P[(i+1)%n];q([(f.o[0],f.o[1],z),(a[0],a[1],z),(b[0],b[1],z)],[(p[0]/uv,p[1]/uv) for p in(f.o,a,b)])
-MT[0]='EV_Cim';[q([(a,c,0),(a+11.5,c,0),(a+11.5,c+11,0),(a,c+11,0)],[(p[0]/3.,p[1]/3.) for p in((a,c),(a+11.5,c),(a+11.5,c+11),(a,c+11))]) for a in np.arange(-46,46,11.5) for c in np.arange(-44,44,11)]
-def ck_(t): w=1+.05*math.sin(3*t+1)+.04*math.sin(7*t);return(-24+15.5*math.cos(t)*w,13.*math.sin(t)*w)
-ck_.o=(-24.,0.);disk('EV_Cakil',ck_,.018);MT[0]='EV_Cakil';P=[(-24,-9),(-10,-15),(4,-21),(17,-27)]
-for (xa,ya),(xb,yb) in zip(P,P[1:]):
-    n=np.array((-(yb-ya),xb-xa));n=n/np.linalg.norm(n)*2.1;pq=[(xa-n[0],ya-n[1],.022),(xb-n[0],yb-n[1],.022),(xb+n[0],yb+n[1],.022),(xa+n[0],ya+n[1],.022)];q(pq,[(p[0]/3.,p[1]/3.) for p in pq])
+# çakıl ayrı yüzey değildir: M_EV_Avlu çimle çakılı metre olarak UV'den, düzensiz kenarla karıştırır (Tools/a9_ev_kur.py)
+MT[0]='EV_Avlu';[q([(a,c,0),(a+11.5,c,0),(a+11.5,c+11,0),(a,c+11,0)],[(p[0]/3.,p[1]/3.) for p in((a,c),(a+11.5,c),(a+11.5,c+11),(a,c+11))]) for a in np.arange(-46,46,11.5) for c in np.arange(-44,44,11)]
 yaz_('SM_EV_Avlu')
 # ufuk: ağaç çizgisi, 880 m yarıçapta kırık halka
 r=np.random.default_rng(8)
@@ -133,6 +130,14 @@ def dik2(ad,x,y,b,yaw,n=2):
     t=YB;YB=YO;k0_=len(M);dik(ad,x,y,0,b,yaw,n);M[k0_:]=['OY_Bitki']*(len(M)-k0_);YB=t
 for ad,x,y,b in(('Mese',-9,19,1.55),('Mese',-6,22,1.3),('Mese',31,17,1.35),('Cam1',38,30,1.1),('Cam2',41,-6,1.15),('Cam1',40,-39,1.2),('Palm2',-3,-9.2,.95),('Palm3',12.5,9.5,.9),('Palm2',-38,34,1.),('Mese',36,-12,1.1)): dik2(ad,x,y,b,rg.random()*3,3 if ad=='Mese' else 2)
 for ad,x,y,b in(('Cali1',-.6,7.2,.8),('Cali2',-.9,-6.9,.7),('Pal1',4,6.6,.8),('Cali4',7,6.8,.8),('Pal2',9,8,.9),('Sabal1',-33,-37,1.),('Pal1',-36,30,1.),('Cali1',36,24,1.2),('Cali2',20,34,1.2),('Pal2',34,-34,1.1)): dik2(ad,x,y,b,rg.random()*3)
+# avlunun otları: çakılın kenarında, direk diplerinde ve kenarda sık; ortada seyrek ve alçak
+r_=np.random.default_rng(44);say=0
+while say<190:
+    x,y=r_.uniform(-44,44),r_.uniform(-42,42);d=(math.hypot((x+24)/15.5,y/13.)-1)*13.;ev_=-4.2<x<11 and abs(y)<6.4 or 21<x<34 and -36<y<-21.6;iz=any(np.linalg.norm(np.array((x,y))-np.array(a)-(np.array(b)-np.array(a))*np.clip(np.dot(np.array((x,y))-np.array(a),np.array(b)-np.array(a))/np.dot(np.array(b)-np.array(a),np.array(b)-np.array(a)),0,1))<2.2 for a,b in zip(((-24,-9),(-10,-15),(4,-21)),((-10,-15),(4,-21),(17,-27))))
+    if d<.4 or ev_ or iz or (x<-40 and abs(y)<5): continue
+    kn=d<3 or max(abs(x)/44,abs(y)/42)>.86
+    if not kn and r_.random()>.30: continue
+    dik('Ot',x,y,-.03,r_.uniform(.30,.62) if kn else r_.uniform(.16,.30),r_.random()*3);say+=1
 yaz_('SM_EV_Agac',U1);U1.clear()
 # direk ve teller (48 m), kırık tahta çit 12 m, çiftlik kapısı, posta kutusu, boş levha, kovalar, kasalar
 MT[0]='EV_Esya';bo((0,0,-.3),(0,0,9.6),.155,'direk',12,.12)

@@ -594,6 +594,8 @@ void AA9ExpeditionController::BuildSite()
 				else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK MODEL: SM_DV_%s"), B.Name); }
 			}
 		}
+		if (UStaticMeshComponent* C = Place(TEXT("Cesme"), 101.0, 100.0, 0.10, 0.0)) { C->SetCullDistance(26000.f); }          // meydan fıskiyesi, görev kontrolün doğusunda (Tools/a9_dv_cesme.py)
+		if (UStaticMeshComponent* C = Place(TEXT("CesmeSu"), 101.0, 100.0, 0.10, 0.0)) { C->SetCastShadow(false); C->SetCullDistance(16000.f); }
 		Place(TEXT("Bahce"), 107.0, 74.0, 0.12, 0.0);                         // mola bahçesi: hangar kapısından ilk görülen renk (Tools/a9_dv_renk.py)
 		Place(TEXT("Borular"), 109.0, 90.0, 0.12, 0.0);
 		Place(TEXT("Durak"), 38.9, 50.0, 0.12, -90.0);                       // servis otobüsünün durağı (Tools/a9_dv_otobus.py)
@@ -1478,7 +1480,7 @@ void AA9ExpeditionController::TickDawn()
 	if (Morning < 0) { static int32 Seen = 0; Morning = (Seen++ + 1) % 2; UE_LOG(LogA9Expedition, Display, TEXT("[A9] Kalkış sabahı: %s"), Morning ? TEXT("gündüz") : TEXT("şafak")); }
 	const bool bDayTime = Morning == 1 && !bClearDawn && CVarDawn.GetValueOnGameThread() < 0.f && CVarSky.GetValueOnGameThread() == 0;
 	if (bDayTime && Phase <= EA9ExPhase::Ascent) { Want = 0.f; }
-	if (AtHome() && CVarDawn.GetValueOnGameThread() < 0.f) { Want = FMath::Max(Want * 0.f, FMath::SmoothStep(0.45f, 1.f, HomeHour())); }
+	if (AtHome() && CVarDawn.GetValueOnGameThread() < 0.f) { Want = FMath::Lerp(0.20f, 1.f, FMath::SmoothStep(0.25f, 1.f, HomeHour())); }
 	Dawn = Want;
 	bFairDay = bDayTime && Phase <= EA9ExPhase::Ascent;
 	SetParam(TEXT("Safak"), Dawn);
