@@ -43,7 +43,7 @@ def vagon(ad,y0,yazilar,kuyruk=False):                                          
             s.boru([(X(tx),-.72,.46),(X(tx),.72,.46)],.08,'altk',8)
     if kuyruk:                                                                 # kuyruk feneri ve yuvarlak arma
         torna((X(1560),0,Z(12)),(1,0,0),[(0,.10),(.55,.13),(.60,.13),(.60,.105),(.56,.01)],lambda a,i:('galv' if i<3 else 'beyaz',.5+.3*math.cos(a),.5),14)
-        ar_=np.full((200,200,3),(52,96,206),'uint8');cv2.circle(ar_,(100,100),78,(196,226,238),-1,cv2.LINE_AA);yaz_(ar_,'HEC',45,74,155,126,(44,54,150));s.koy('arma',ar_,3890,0,60);torna((X(1597)-.02,0,1.72),(1,0,0),[(0,.30),(.07,.30),(.071,.001)],lambda a,i:('arma',.5+(.49,.49,0)[i]*math.cos(a+math.pi/2)*-1,.5-(.49,.49,0)[i]*math.sin(a+math.pi/2)*1) if i else ('koyu',.5,.5),24)
+        ar_=np.full((200,200,3),(52,96,206),'uint8');cv2.circle(ar_,(100,100),78,(196,226,238),-1,cv2.LINE_AA);yaz_(ar_,'HEC',45,74,155,126,(44,54,150));s.koy('arma',ar_,3890,0,60);torna((X(1597)-.02,0,1.72),(1,0,0),[(0,.30),(.07,.30),(.071,.001)],lambda a,i:('arma',.5+(.49,.49,0)[i]*math.cos(a),.5-(.49,.49,0)[i]*math.sin(a)) if i else ('koyu',.5,.5),24)
     s.yaz('SM_HV_MkDm'+ad)
 KY=(38,40,42)
 for ad,y0,yz,ky in(('Yolcu',123,[('HALCYON EAST COAST',650,47,1090,63,KY)],False),('Yemek',461,[('HALCYON EAST COAST',650,48,1090,64,KY)],False),('Yatak',799,[('NIGHT HERON',716,46,1022,64,(44,48,150))],False),('Gozlem',1136,[('HALCYON EAST COAST',650,47,1090,64,KY)],True)):
