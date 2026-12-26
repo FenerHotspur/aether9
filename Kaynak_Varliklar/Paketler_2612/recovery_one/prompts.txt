@@ -1,0 +1,39 @@
+AETHER9 - RECOVERY ONE (helicopter mission, 1969) - MISSING ASSETS
+Copy one block at a time. Order = importance.
+Same format as the Huey sheets: neutral light grey studio background, orthographic views side by side, real dimensions.
+
+=== 1. [A9_REC_001] Splashed-Down Command Module (391 cm diameter x 323 cm high) ===
+Technical game asset production turnaround reference sheet of a 1969 three-man conical command module after splashdown (391 cm base diameter, 323 cm high), photorealistic PBR 3D modeling reference. Neutral light grey studio background. Four clean orthographic views side by side at the same scale: front view with closed side hatch and hatch window, side view, rear view, top-down view with empty parachute compartment, three inflated spherical uprighting bags and recovery antenna; plus three-quarter hero perspective. Scorched brown and silver heat-streaked ablative skin, peeled silver tape strips, charred curved heat shield, salt water stains, small round rendezvous windows, flashing beacon. Close-up insets: hatch handle and window, burnt heat shield edge, uprighting bag fabric seam. Authentic 1969 hardware. No agency logos, no flags, no text on the vehicle, no sci-fi shapes, no watermarks.
+
+=== 2. [A9_REC_002] Flotation Collar, Recovery Raft & Sea Anchor ===
+Technical game asset production turnaround reference sheet of 1969 sea recovery equipment, photorealistic PBR reference. Neutral light grey studio background. Module A: inflatable orange rubberized canvas flotation collar ring that wraps around a 391 cm capsule base, top view, side view, and deflated folded pack with straps. Module B: seven-man orange recovery raft shaped to attach to the collar (250 x 150 x 45 cm), top, side and three-quarter views, rope grab lines, CO2 inflation bottle. Module C: canvas cone sea anchor with rope. Close-up insets: inflation valve, buckle and lashing strap, wet scuffed rubber canvas. Authentic 1969 Navy style equipment, no logos, no readable text, no watermarks.
+
+=== 3. [A9_REC_003] Rescue Hoist Net Basket (100 x 100 x 190 cm) ===
+Technical game asset production turnaround reference sheet of a 1969 helicopter rescue net, a birdcage-like one-person rescue basket (100 x 100 x 190 cm), photorealistic PBR reference. Neutral light grey studio background. Front, side, top and three-quarter views side by side, plus collapsed flat view. Yellow painted tubular aluminum ring floor, knotted nylon net walls with one open side, orange foam floats, steel lifting ring and shackle, sea water drips. Close-up insets: knot and ring, chipped yellow paint, steel shackle. Authentic 1969 equipment, no logos, no text, no watermarks.
+
+=== 4. [A9_CHR_REC_01] Navy-Style Recovery Swimmer (1969, 180 cm) ===
+Technical character turnaround reference sheet of an adult male 1969 recovery swimmer, fictional person, 180 cm tall, photorealistic. Neutral light grey studio background, A-pose with arms slightly away from the body. Front, side, back and three-quarter views at the same scale, full body, feet visible. Black neoprene 1960s wetsuit with yellow seams, black swim fins, oval glass diving mask pushed up, snorkel, orange inflatable life vest, knife on calf, gloves. Separate insets: face close-up, fins, mask, life vest. No logos, no name tags, no text, no modern gear, no watermarks.
+
+=== 5. [A9_CHR_REC_02] Capsule Crewman After Splashdown (1969, 178 cm) ===
+Technical character turnaround reference sheet of an adult male 1969 space capsule crewman after splashdown, fictional person, 178 cm tall, photorealistic. Neutral light grey studio background, A-pose. Front, side, back and three-quarter views at the same scale, full body. Light blue cotton flight coverall, orange inflated life vest, canvas soft shoes, communications cap, tired unshaven face, wet cuffs. Separate insets: face close-up, life vest buckle, comm cap. No logos, no flags, no name tags, no text, no watermarks.
+
+=== 6. [A9_CHR_REC_03] Helicopter Crew: Hoist Operator and Co-Pilot (1969) ===
+Technical character turnaround reference sheet of two adult 1969 rescue helicopter crewmen, fictional persons, photorealistic. Neutral light grey studio background, A-pose. Character A: hoist operator in olive flight suit, yellow flight helmet with dark visor up, leather gloves, safety harness with strap. Character B: co-pilot in olive flight suit, white helmet, knee board. Each with front, side, back and three-quarter views at the same scale, full body. Insets: harness buckle, gloves, helmet. No logos, no flags, no name tags, no text, no watermarks.
+
+=== 7. [A9_REC_004] Three Main Parachutes (25 m canopy each) ===
+Technical game asset production turnaround reference sheet of a 1969 capsule main parachute (25.5 m diameter ringsail canopy, orange and white gores), photorealistic. Neutral light grey studio background. Side view fully inflated, bottom view looking up into the canopy, cluster of three with risers and a small cone capsule for scale, and a collapsed wet canopy floating on water seen from above. Close-up insets: ring slots and seam, suspension lines, riser cutter fitting. No logos, no text, no watermarks.
+
+=== 8. [A9_REC_005] Capsule Interior After Splashdown, First-Person View ===
+Photorealistic first-person interior view inside a 1969 three-man space capsule floating at sea, player lying in the left couch looking up at the grey instrument panel, five windows with sea water washing over the glass and a bright blue sky beyond, moving water light on the panel, loose checklist floating on its string, two crewmates' arms in light blue coveralls at the edges, toggle switches with guards, parachute release switches lower left. Dense realistic wear, salt water drops, condensation. Authentic 1969 hardware, no screens, no logos, no readable text, no watermarks.
+
+=== 9. [A9_REC_006] Parachute Release and Uprighting Panel ===
+Technical game asset production sheet of a 1969 space capsule post-landing control panel (40 x 25 cm), photorealistic, front orthographic view and three-quarter view on neutral light grey background. Grey enamel panel, two guarded parachute release circuit breakers, three uprighting bag toggle switches with small round lights, vent fan switch, beacon switch. All label areas left BLANK (no text at all). Close-up insets: circuit breaker pulled and pushed, toggle guard, screw. No logos, no watermarks.
+
+=== 10. [A9_REC_007] Sea Marker Props ===
+Technical game asset production sheet of 1969 sea rescue props, photorealistic, neutral light grey background, each with front, side and three-quarter view: orange hand smoke flare (20 cm), smoke float canister (40 cm), green dye marker packet, small strobe beacon, signal mirror, whistle on lanyard, first aid pouch open with contents. Worn, wet, salt stained. No logos, no readable text, no watermarks.
+
+=== 11. [A9_REC_008] Recovery Ship (1969, 180 m) ===
+Technical game asset production turnaround reference sheet of a fictional 1969 recovery ship with a flat helicopter landing deck (180 m long, 24 m wide), photorealistic. Neutral light grey background. Side view, front view, rear view and top-down plan view at the same scale, plus three-quarter hero perspective. Haze grey hull with rust streaks, small island superstructure on the right side, radar mast, crane for lifting the capsule, painted landing circle on deck, safety nets at the edge, life rafts. No flag, no hull number, no name, no logos, no text, no watermarks.
+
+=== 12. [A9_REC_009] Helipad Ground Equipment (1969) ===
+Technical game asset production sheet of 1969 helicopter pad equipment, photorealistic, neutral light grey background, each with front, side and three-quarter views: orange and white windsock on a 6 m mast, wheeled fire extinguisher cart, yellow external power cart with cable, wooden wheel chocks with rope, marshaller paddles, fuel hose reel cabinet. Florida sun fading, rust, chipped paint. No logos, no text, no watermarks.
