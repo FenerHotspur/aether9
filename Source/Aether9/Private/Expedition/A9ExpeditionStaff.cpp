@@ -210,8 +210,8 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 	}
 	if (Mate >= 0 && S.Hello <= 0.f) { WantYaw = (Staff[Mate].P - S.P).Rotation().Yaw; }
 	UA9StaffTalk* Chat = J.Person == StaffEngineer || J.Person == StaffGuide ? GetWorld()->GetSubsystem<UA9StaffTalk>() : nullptr;
-	const int32 Role = J.Person == StaffEngineer ? 0 : 1;
-	if (Chat && Role == 0 && Mate >= 0 && StaffJobs()[Mate].Person == StaffGuide)
+	const int32 Part = J.Person == StaffEngineer ? 0 : 1;
+	if (Chat && Part == 0 && Mate >= 0 && StaffJobs()[Mate].Person == StaffGuide)
 	{
 		const FVector Lips(0.0, 0.0, 158.0);
 		Chat->Feed(RoomNow.TransformPosition(S.P + Lips), RoomNow.TransformPosition(Staff[Mate].P + Lips), FMath::Min(Far, FVector2D::Distance(FVector2D(Staff[Mate].P.X * 0.01, -Staff[Mate].P.Y * 0.01), You)), true);
@@ -384,7 +384,7 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 	}
 	S.Body->SetPower((J.bSilo ? 1.35f * FMath::Clamp(SiloPower < 0.f ? 0.12f : SiloPower / 5.f, 0.12f, 1.f) : FMath::Lerp(1.42f, 0.09f, Dawn)));
 	S.Body->Place(RoomNow, Hips, S.Yaw);
-	const bool bSpeak = bChat && Chat->Speaker() == Role;
+	const bool bSpeak = bChat && Chat->Speaker() == Part;
 	if (Mate >= 0 && Far > (Chat ? 2.6 : 5.0)) { LookTo = Staff[Mate].P + FVector(0.0, 0.0, Staff[Mate].Up + 158.0); }
 	S.Body->Step(Dt, RoomNow.TransformPosition(LookTo), bSpeak, bSpeak ? Chat->Mouth() : FVector2D::ZeroVector, Act);
 

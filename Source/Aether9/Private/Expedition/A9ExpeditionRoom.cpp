@@ -49,13 +49,15 @@ void AA9ExpeditionController::LayHangar()
 	Box(107.6, 35.58, 0.08, 0.10, 0.925, 1.12);                                    // mengene
 	Box(118.7, 32.8, 0.95, 0.95, 0.55, 2.2); Box(118.7, 32.8, 0.45, 0.45, 2.2, 3.4);     // roket motoru
 	Box(108.4, 37.0, 0.40, 0.30, 0.0, 1.4); Box(111.8, 29.4, 0.60, 0.60, 0.0, 0.9); Box(125.5, 36.35, 1.0, 2.7, 0.3, 1.5);
-	struct FLay { const TCHAR* Name; double X, Y; FRotator Turn; };
+	Box(133.45, 27.5, 0.31, 0.75, 0.70, 0.7575); Box(132.67, 37.6, 0.15, 0.85, 0.395, 0.445); Box(133.62, 37.6, 0.24, 1.16, 0.0, 1.85);      // kahve masası, sıra, soyunma dolapları
+	struct FLay { const TCHAR* Name; double X, Y; FRotator Turn; double Z = 0.965; };
 	const FLay Lay[] = {
 		{ TEXT("SM_SL_Fener"), 107.78, 34.42, FRotator(0, 25, 0) }, { TEXT("SM_SL_Yagdanlik"), 107.42, 34.46, FRotator(0, 200, 0) }, { TEXT("SM_SL_Anahtar"), 107.62, 34.68, FRotator(0, 75, 0) },
-		{ TEXT("SM_SL_Tornavida"), 107.80, 34.84, FRotator(0, 110, 0) }, { TEXT("SM_SL_Kupa"), 107.44, 34.98, FRotator(0, 300, 0) }, { TEXT("SM_SL_Cekic"), 107.72, 35.12, FRotator(0, 60, 0) }, { TEXT("SM_SL_Baret"), 107.50, 35.30, FRotator(0, 15, 0) } };
+		{ TEXT("SM_SL_Tornavida"), 107.80, 34.84, FRotator(0, 110, 0) }, { TEXT("SM_SL_Kupa"), 107.44, 34.98, FRotator(0, 300, 0) }, { TEXT("SM_SL_Cekic"), 107.72, 35.12, FRotator(0, 60, 0) }, { TEXT("SM_SL_Baret"), 107.50, 35.30, FRotator(0, 15, 0) },
+		{ TEXT("SM_SL_Kupa"), 133.22, 27.12, FRotator(0, 40, 0), 0.80 }, { TEXT("SM_SL_Anahtar"), 132.68, 37.85, FRotator(0, 12, 0), 0.49 } };      // kahve masasında bir kupa; panodaki notun aradığı anahtar soyunma dolaplarının sırasında
 	for (const FLay& L : Lay)
 	{
-		const int32 I = RoomTouch->Put(*FString::Printf(TEXT("/Game/Aether9/EarthSide/Meshes/%s.%s"), L.Name, L.Name), At(L.X, L.Y, 0.965), L.Turn);
+		const int32 I = RoomTouch->Put(*FString::Printf(TEXT("/Game/Aether9/EarthSide/Meshes/%s.%s"), L.Name, L.Name), At(L.X, L.Y, L.Z), L.Turn);
 		if (I == INDEX_NONE) { continue; }
 		RoomTouch->Body(I)->SetCustomPrimitiveDataFloat(0, 0.8f);
 		RoomTouch->Body(I)->SetCustomPrimitiveDataFloat(1, 0.f);
