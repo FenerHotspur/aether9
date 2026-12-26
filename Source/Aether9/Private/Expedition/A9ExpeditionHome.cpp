@@ -47,6 +47,7 @@ namespace A9Base
 	bool InHome(double X, double Y) { return Y > 3000.0; }
 	double HomeUp(double X, double Y)
 	{
+		if (InTown(X, Y)) { return TownUp(X, Y); }
 		const FVector2D H = HomeIn(X, Y);
 		if (H.X < HomeYard) { return HomeRaise + HomeProfile(FMath::Abs(H.Y)); }
 		if (H.X > -2.75 && H.X < 0.2 && FMath::Abs(H.Y) < 5.55) { return HomeRaise + 0.75; }
@@ -55,6 +56,7 @@ namespace A9Base
 	}
 	bool HomeFree(double X, double Y, double Grow)
 	{
+		if (InTown(X, Y)) { return TownFree(X, Y, Grow); }
 		const FVector2D H = HomeIn(X, Y);
 		if (H.X < HomeRoad - 14.0 || H.X > 45.4 - Grow || FMath::Abs(H.Y) > (H.X < HomeYard ? 7.6 : 43.4) - Grow) { return false; }
 		for (const FHomeBlock& B : HomeSolid) { if (H.X > B.X0 - Grow && H.X < B.X1 + Grow && H.Y > B.Y0 - Grow && H.Y < B.Y1 + Grow) { return false; } }
@@ -63,11 +65,12 @@ namespace A9Base
 	}
 	int HomeKind(double X, double Y)
 	{
+		if (InTown(X, Y)) { return TownKind(X, Y); }
 		const FVector2D H = HomeIn(X, Y);
 		if (H.X < HomeYard) { const double A = FMath::Abs(H.Y); return A < 3.35 ? A9Bike::Asphalt : A < 4.4 ? A9Bike::Gravel : A9Bike::Grass; }
 		return FMath::Square((H.X + 24.0) / 15.5) + FMath::Square(H.Y / 13.0) < 1.0 ? A9Bike::Gravel : A9Bike::Grass;
 	}
-	bool HomeRoadAt(double X, double Y) { const FVector2D H = HomeIn(X, Y); return H.X < HomeYard + 2.0 && FMath::Abs(H.Y) < 3.4; }
+	bool HomeRoadAt(double X, double Y) { if (InTown(X, Y)) { return TownRoadAt(X, Y); } const FVector2D H = HomeIn(X, Y); return H.X < HomeYard + 2.0 && FMath::Abs(H.Y) < 3.4; }
 }
 
 void AA9ExpeditionController::BuildHome()
@@ -92,12 +95,6 @@ void AA9ExpeditionController::BuildHome()
 	for (const TCHAR* N : { TEXT("Tarla"), TEXT("Duvar"), TEXT("Ufuk"), TEXT("Avlu"), TEXT("Agac") }) { One(N, HomePlace(0.0, 0.0), false); }
 	One(TEXT("Ev"), HomePlace(0.0, 0.0), true);
 	One(TEXT("Ahir"), HomePlace(22.0, -27.0), true);
-	{
-		// Dedenin kapanan dükkânının tabelası, ahırın kapısının üstünde (Tools/a9_dv_tabela2.py); ev kalkınca o da kalkar
-		UStaticMeshComponent* C = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_TbGeneral"), Tunnel, HomePlace(21.85, -27.0, -90.0, 4.0), false);
-		if (C) { C->SetCullDistance(16000.f); } else { UE_LOG(LogA9Home, Error, TEXT("[A9] EKSIK MODEL: SM_DV_TbGeneral")); }
-		HomeSign = C;
-	}
 	// Veranda lambası ve alt kat pencerelerinden dışarı düşen ışık: gölgesiz üç küçük ışık, akşamla yanar (TickHome)
 	for (const FVector& At : { FVector(-1.1, 0.0, 2.75), FVector(-3.6, 3.3, 1.6), FVector(-3.6, -3.3, 1.6) })
 	{
@@ -141,7 +138,6 @@ void AA9ExpeditionController::ClearHome()
 	HomeRow.Reset();
 	for (UStaticMeshComponent* C : HomePart) { if (C) { C->DestroyComponent(); } }
 	HomePart.Reset();
-	if (HomeSign) { HomeSign->DestroyComponent(); HomeSign = nullptr; }
 	for (UPointLightComponent* L : HomeLamp) { if (L) { L->DestroyComponent(); } }
 	HomeLamp.Reset();
 	for (UAudioComponent* L : HomeLoop) { if (L) { L->Stop(); L->DestroyComponent(); } }
@@ -174,17 +170,19 @@ void AA9ExpeditionController::LayHome(double X)
 	for (int32 i = 0; i < 7; ++i) { if (HomeRow[i]) { HomeRow[i]->ClearInstances(); if (At[i].Num()) { HomeRow[i]->AddInstances(At[i], false); } } }
 }
 
-/** Üsten eve, evden üsse: aradaki kararmada kurulur ve silinir. Araçla, bisikletle ya da yürüyerek. */
-void AA9ExpeditionController::PassHome(bool bOut)
+/** Üs (0), kasaba (1), ev (2) arasında geçiş: varılan yer aradaki kararmada kurulur, bırakılan yer silinir. Araçla, bisikletle ya da yürüyerek. */
+void AA9ExpeditionController::PassHome(int32 To)
 {
-	if (bOut) { BuildHome(); }
-	const FVector At = bOut ? HomeOut(HomeRoad + 8.0, -1.65) : FVector(HomeGate.X - 1.7, HomeGate.Y - 21.0, 0.0);
-	const double Way = bOut ? 90.0 : 270.0;
+	const bool bFromHome = AtHome();
+	if (To == 2) { BuildHome(); } else if (To == 1) { BuildTown(); }
+	const FVector At = To == 2 ? HomeOut(HomeRoad + 8.0, -1.65) : To == 1 ? A9Base::TownOut(bFromHome ? 246.0 : -138.0, bFromHome ? 1.65 : -1.65) : FVector(HomeGate.X - 1.7, HomeGate.Y - 21.0, 0.0);
+	const double Way = To == 2 || (To == 1 && !bFromHome) ? 90.0 : 270.0;
 	if (bDriving) { A9Base::CarAt() = FVector(At.X, At.Y, 0.0); A9Base::CarYaw() = Way; DriveV = FMath::Min(FMath::Abs(DriveV), 7.0); WalkAt = A9Base::FromBase(A9Base::CarAt()); }
 	else if (bBike) { BikeNow.X = At.X; BikeNow.Y = At.Y; BikeNow.Yaw = FMath::DegreesToRadians(Way); BikeNow.Lean = BikeNow.Steer = BikeNow.LeanRate = BikeNow.SteerRate = 0.0; BikeNow.bReady = false; PoseBike(0.f); }
 	else { PutWalker(FVector(At.X, At.Y, 0.0)); WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - Way)); WalkPitch = 0.f; WalkSpeed = FVector::ZeroVector; }
-	if (bOut) { LayHome(HomeRoad + 8.0); } else { ClearHome(); }
-	UE_LOG(LogA9Home, Display, TEXT("[A9] EV %s, arac %d bisiklet %d"), bOut ? TEXT("yoluna giris") : TEXT("yolundan cikis"), bDriving ? 1 : 0, bBike ? 1 : 0);
+	if (To == 2) { LayHome(HomeRoad + 8.0); } else { ClearHome(); }
+	if (To != 1) { ClearTown(); }
+	UE_LOG(LogA9Home, Display, TEXT("[A9] YOL %s, arac %d bisiklet %d"), To == 2 ? TEXT("ev") : (To == 1 ? TEXT("kasaba") : TEXT("us")), bDriving ? 1 : 0, bBike ? 1 : 0);
 }
 
 bool AA9ExpeditionController::AtHome() const { return HomeRow.Num() > 0; }
@@ -202,22 +200,34 @@ void AA9ExpeditionController::TickHome(float Dt)
 	if (HomeMove > 0.f)
 	{
 		HomeMove -= Dt;
-		if (HomeMove <= 0.f) { HomeMove = 0.f; PassHome(bHomeOut); Fade(1.f, 0.f, 1.8f); }
+		if (HomeMove <= 0.f) { HomeMove = 0.f; PassHome(HomeTo); Fade(1.f, 0.f, 1.8f); }
 		return;
 	}
 	if (bCrane) { return; }
+	auto Go = [this](int32 To) { HomeTo = To; HomeMove = 0.75f; Fade(0.f, 1.f, 0.6f); };
 	if (!A9Base::InHome(Me.X, Me.Y))
 	{
 		if (HomeRow.Num()) { ClearHome(); }
+		if (AtTown()) { ClearTown(); }
 		const double Reach = bDriving ? 3.6 : 0.0;
 		const bool bNorth = bDriving ? FMath::Sin(FMath::DegreesToRadians(A9Base::CarYaw())) > 0.6 && DriveV > 0.3 : true;
-		if (bNorth && FMath::Abs(Me.X - HomeGate.X) < 5.0 && Me.Y + Reach > HomeGate.Y + 1.5) { bHomeOut = true; HomeMove = 0.75f; Fade(0.f, 1.f, 0.6f); }
+		if (bNorth && FMath::Abs(Me.X - HomeGate.X) < 5.0 && Me.Y + Reach > HomeGate.Y + 1.5) { Go(1); }
 		return;
 	}
+	if (A9Base::InTown(Me.X, Me.Y))
+	{
+		if (HomeRow.Num()) { ClearHome(); }
+		if (!AtTown()) { BuildTown(); }
+		TickTown(Dt);
+		const double T = A9Base::TownIn(Me.X, Me.Y).X;
+		if (T < -148.0) { Go(0); } else if (T > 256.0) { Go(2); }
+		return;
+	}
+	if (AtTown()) { ClearTown(); }
 	if (!HomeRow.Num()) { BuildHome(); }
 	const FVector2D H = HomeIn(Me.X, Me.Y);
 	LayHome(H.X);
-	if (H.X < HomeRoad + 2.0) { bHomeOut = false; HomeMove = 0.75f; Fade(0.f, 1.f, 0.6f); return; }
+	if (H.X < HomeRoad + 2.0) { Go(1); return; }
 	if (H.X > -330.0) { HomeFor += Dt; }                                       // akşam eve yaklaşınca başlar
 	const float Hour = HomeHour(), Gust = 0.55f + 0.45f * FMath::PerlinNoise1D(Clock * 0.11f) + 0.20f * FMath::PerlinNoise1D(Clock * 0.37f + 3.f), In = bDriving ? 0.35f : 1.f;
 	const float Glow = FMath::SmoothStep(0.30f, 0.75f, Hour);

@@ -88,6 +88,13 @@ namespace A9Base
 	bool HomeFree(double X, double Y, double Grow);
 	int HomeKind(double X, double Y);
 	bool HomeRoadAt(double X, double Y);
+	bool InTown(double X, double Y);          // Port Halcyon (A9ExpeditionTown.cpp); InHome bölgesinin içindedir
+	double TownUp(double X, double Y);
+	bool TownFree(double X, double Y, double Grow);
+	int TownKind(double X, double Y);
+	bool TownRoadAt(double X, double Y);
+	FVector TownOut(double X, double Y, double Up = 0.0);
+	FVector2D TownIn(double X, double Y);
 	double TrailAlong(double X, double Y);
 	/** Yürünen yüzey: arazi, döşeme ya da kaldırım (m). */
 	double FloorUp(double X, double Y);
@@ -443,7 +450,7 @@ private:
 	void BuildHome();
 	void ClearHome();
 	void LayHome(double X);
-	void PassHome(bool bOut);
+	void PassHome(int32 To);
 	void TickHome(float Dt);
 	void PutAtHome(double X, double Y);
 	bool AtHome() const;
@@ -451,10 +458,19 @@ private:
 	FString HomeText() const;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> HomeRow;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HomePart;
-	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> HomeSign;
+	// ---- Port Halcyon (A9ExpeditionTown.cpp)
+	void BuildTown();
+	void ClearTown();
+	void TickTown(float Dt);
+	void PutInTown(double X, double Y);
+	bool AtTown() const;
+	FString TownText() const;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> TownPart;
+	UPROPERTY(Transient) TArray<TObjectPtr<class UPointLightComponent>> TownLamp;
+	UPROPERTY(Transient) TObjectPtr<class UInstancedStaticMeshComponent> TownCars;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UPointLightComponent>> HomeLamp;
 	UPROPERTY(Transient) TArray<TObjectPtr<UAudioComponent>> HomeLoop;
-	bool bHomeOut = false;
+	int32 HomeTo = 0;                 // 0 üs, 1 kasaba, 2 ev
 	float HomeMove = 0.f, HomeFor = 0.f;
 	int32 HomeTile = -1000;
 	void PassTrail(bool bOut);

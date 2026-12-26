@@ -139,6 +139,15 @@ while say<190:
     if not kn and r_.random()>.30: continue
     dik('Ot',x,y,-.03,r_.uniform(.30,.62) if kn else r_.uniform(.16,.30),r_.random()*3);say+=1
 yaz_('SM_EV_Agac',U1);U1.clear()
+# Port Halcyon'un ağaçları (kasabanın ekseninde, Tools/a9_kb_sokak.py): kaldırım palmiyeleri, arka bahçeler, kasabayı saran çam ve meşe
+r_=np.random.default_rng(1966)
+for x,y in((8,8.95),(30.5,8.95),(53,8.95),(77.5,8.95),(108,8.95),(10,-8.95),(37.5,-8.95),(63.8,-8.95),(90.5,-8.95),(120,-8.95)): dik2('Palm2' if r_.random()<.6 else 'Palm3',x,y,r_.uniform(.85,1.1),r_.random()*3)
+for i in range(150):
+    s=1 if i%2 else -1;x=r_.uniform(-190,300);ic_=-12<x<132;y=s*r_.uniform(38 if ic_ else 15,95);t=r_.choice(['Cam1','Cam2','Mese','Palm2','Palm3'],p=[.34,.26,.20,.12,.08]);dik2(str(t),x,y,r_.uniform(.9,1.5),r_.random()*3,3 if t=='Mese' else 2)
+for i in range(120): s=1 if i%2 else -1;x=r_.uniform(-190,300);y=s*r_.uniform(33 if -12<x<132 else 11.5,60);dik2(str(r_.choice(['Pal1','Pal2','Cali1','Cali2','Cali4','Sabal1'])),x,y,r_.uniform(.7,1.3),r_.random()*3)
+for i in range(130): s=1 if i%2 else -1;x=r_.uniform(-150,260);y=s*(r_.uniform(5.2,9.5) if not -7<x<127 else r_.uniform(31,36));dik('Ot',x,y,-.04,r_.uniform(.3,.8),r_.random()*3)
+for i in range(52): a=2*math.pi*i/52;dik('Ufuk',54+470*math.cos(a),330*math.sin(a),-1.,r_.uniform(15,22),a+math.pi/2,1)
+yaz_('SM_EV_Kasaba',U1);U1.clear()
 # direk ve teller (48 m), kırık tahta çit 12 m, çiftlik kapısı, posta kutusu, boş levha, kovalar, kasalar
 MT[0]='EV_Esya';bo((0,0,-.3),(0,0,9.6),.155,'direk',12,.12)
 for s in(-.10,.10): ku((s,0,8.95),(.09,2.5,.12),'kol')
