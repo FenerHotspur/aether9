@@ -15,3 +15,9 @@ Dünya bitmeden başlanmaz (sahibin 06:10 kuralı).
 ## 26 Aralık 19:46, Batch22 (yaşam modülünün içi; Dünya bittikten sonra)
 - Kavisli dolap (180x50x200), su ve yemek istasyonu (95x55x145), uyku dolabı (205x85x110).
 - Düzeltilecek: tepsideki plastik klips metal toka olur; göstergelerin okunmayan yazıları yeniden çizilir.
+## 26 Aralık 20:43, Batch 28 (Ay'ın bilim aletleri; Dünya bittikten sonra)
+- SNAP-27 güç kaynağı (46 cm): sekiz kanat; yakıtı astronot takar, sonra gerçekten ısınır ve merkez istasyonuna güç verir. Kablosu takılmadan hiçbir alet çalışmaz.
+- Sismometre (PSE, 42 cm): kabarcık ortalanana kadar üç vida; sonra oyuncunun kendi ayak sesini ve düşen meteoru kaydeder.
+- Lazer yansıtıcı (10 x 10 prizma): gölge çubuğu ve kabarcıkla Dünya'ya çevrilir; Dünya'dan atılan ışık yaklaşık 2,5 saniyede döner.
+- Yıl: yansıtıcı ve ilk sismometre 1969 Temmuz, SNAP-27 1969 Kasım.
+- Doğrulanacak: sismometrenin kapağındaki güneş hücreleri (resimdeki gibi olup olmadığı kaynaktan bakılmadı). Toz, resimdeki kahverengi yerine koyu gri.
