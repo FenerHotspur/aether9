@@ -25,9 +25,9 @@ namespace
 
 	const TArray<FTrailNode>& TrailCurve()
 	{
-		static TArray<FTrailNode> C;
-		if (!C.Num())
+		static const TArray<FTrailNode> Kept = []()
 		{
+			TArray<FTrailNode> C;
 			C.Reserve(TrailNodes + 1);
 			FTrailNode N{ 2000.0, 0.0, 0.0 };
 			for (int32 i = 0; i <= TrailNodes; ++i)
@@ -37,8 +37,9 @@ namespace
 				C.Add(N);
 				N.X += TrailGrid * FMath::Cos(N.H); N.Y += TrailGrid * FMath::Sin(N.H);
 			}
-		}
-		return C;
+			return C;
+		}();
+		return Kept;
 	}
 	void TrailPoint(double S, FVector2D& P, double& H)
 	{
@@ -53,7 +54,7 @@ namespace
 	/** Noktanın yol boyundaki yeri ve ortasından uzaklığı (+ sol). Son bulunan yerden başlar; uzaksa baştan arar. */
 	void TrailFind(double X, double Y, double& S, double& W)
 	{
-		static double Last = 0.0;
+		static thread_local double Last = 0.0;
 		FVector2D P; double H;
 		const FVector2D Q(X, Y);
 		TrailPoint(Last, P, H);

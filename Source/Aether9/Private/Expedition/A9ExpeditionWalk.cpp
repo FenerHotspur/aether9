@@ -63,9 +63,10 @@ namespace A9Base
 	const FCar& MarlowCar() { const TArray<FCar>& L = Cars(); return L[MarlowAt]; }
 	const TArray<FCar>& Cars()
 	{
-		static TArray<FCar> List;
-		if (List.Num() == 0)
+		// Liste tek seferde ve kilitli kurulur: yürüme taraması dört iş parçacığından aynı anda sorar (26 Aralık 2026, öz test çökmüştü).
+		static const TArray<FCar> Kept = []()
 		{
+			TArray<FCar> List;
 			// Gündüz vardiyası işte: sıralar girişe yakın yerde dolu, uçta seyrek. Boşluklar sabittir, her açılışta aynı araba aynı yerdedir.
 			const double Rows[4] = { 50.4, 61.9, 67.7, 79.2 };
 			FRandomStream R(1969);
@@ -83,8 +84,9 @@ namespace A9Base
 			List.Add({ 87.75, 80.6, 101.0, 3 });                          // Komutan Marlow'un arabası: iki yere birden; camındaki not sahnede (MarlowCar)
 			MarlowAt = List.Num() - 1;
 			List.Add({ 32.7, 92.7, 180.0, 1 }); List.Add({ 37.4, 112.8, 180.0, 4 }); List.Add({ 32.9, 152.6, 180.0, 2 });   // evlerin sundurmaları
-		}
-		return List;
+			return List;
+		}();
+		return Kept;
 	}
 	bool HitsCar(const FVector& L, double Grow)
 	{
