@@ -2,19 +2,22 @@
 Tarama: 26 Aralık 2026, 04:45. Kaynak: `ACIK_ISLER.md`, belgelerdeki açık satırlar, kod taraması (aranan sınıf ya da ad yoksa "kodda yok" yazar), v41'in paketli testi, resimleri ve ölçümü. Bu liste eski listelerin üstündedir.
 Durum: **sürüyor**, **yazıldı** (oyunda görülmedi), **yarım**, **kodda yok**, **sahipte**.
 
+**Sahibin kuralı, 26 Aralık 06:10:** Dünya üssü ve oynanış mekanikleri bitip doğrulanana kadar başka hiçbir işe başlanmaz (yeni görev, menü, müze, uzay). Üssün her mekânı beş dokunma kuralından geçer. İstisna yalnız mekaniklerdir.
+
 ## 1. Dünya üssü ve silo (önce bunlar)
 | # | İş | Durum |
 |---|---|---|
 | 1 | Hangar B'nin yaşayan duvarları, roket motoru, dokunulan aletler, renkli borular | yazıldı |
-| 2 | Yeraltı koridoru: krem ve turkuaz briket, yön yazıları, telefon, krem tavan | sürüyor |
+| 2 | Yeraltı koridoru: krem ve turkuaz briket, yön yazıları, telefon, krem tavan | oyunda görüldü (26 Aralık) |
 | 3 | Silo-4: sandık yere değmiyor, ayrıntı ve hikâye az | yarım |
-| 4 | Yönetim binasının siyah girişi, gölgede kalan karanlık duvarlar | yazıldı |
+| 4 | Yönetim binasının siyah girişi, gölgede kalan karanlık duvarlar | giriş oyunda görüldü; karanlık duvarlar duruyor |
 | 5 | Çalışanların konuşması; Thomas'ın yeni sözleri | yazıldı |
 | 6 | Çalışan yüzleri yakından bulanık | yarım |
-| 7 | Bahçe ve renkli borular; evlere begonvil, renkli bisikletler | yazıldı, kalanı yok |
-| 8 | Ateşleme odası, elektronik laboratuvarı, ofis ve arşiv, yemekhane, revir, bilgisayar odası | kodda yok |
+| 7 | Bahçe ve renkli borular; evlere begonvil, renkli bisikletler | yazıldı |
+| 8a | Ateşleme odası: konsollar, yoklama, üç görevli, gerçek roket camda | yazıldı |
+| 8 | Elektronik laboratuvarı, ofis ve arşiv, yemekhane, revir, bilgisayar odası | kodda yok |
 | 9 | Yatakhane, banyo, müze, yakıt istasyonu, güvenlik kulübesi, radar tarlası | kodda yok (radar çanağı var) |
-| 10 | Otobüs: sürülebilir, içi dışı, durak | kodda yok |
+| 10 | Otobüs: sürülebilir, içi dışı, durak | oyunda görüldü; dış boya yakından bulanık |
 | 11 | Montaj binası, ambulans, kamyonet | kodda yok |
 | 12 | Yaşayan hava: kar ve yağmur kalkışta var; gün içinde değişen hava | yarım |
 
