@@ -26,7 +26,7 @@ namespace A9Cargo
 	void LetGo(int32 Which);
 }
 
-namespace A9Hoist
+namespace A9Chain
 {
 	bool Hits(double X, double Y, double Grow);
 }

@@ -241,7 +241,7 @@ namespace
 	bool InBlock(const FVector& L, double X, double Y, double HX, double HY, double Grow) { return FMath::Abs(L.X - X) < HX + Grow && FMath::Abs(L.Y - Y) < HY + Grow; }
 	bool Hits(const FVector& L, double Grow)
 	{
-		if (A9Base::AtLamp(L.X, L.Y, Grow) || A9Cargo::Hits(L.X, L.Y, Grow) || A9Yard::Hits(L.X, L.Y, Grow) || A9Hoist::Hits(L.X, L.Y, Grow)) { return true; }
+		if (A9Base::AtLamp(L.X, L.Y, Grow) || A9Cargo::Hits(L.X, L.Y, Grow) || A9Yard::Hits(L.X, L.Y, Grow) || A9Chain::Hits(L.X, L.Y, Grow)) { return true; }
 		for (const FBlock& B : Solid) { if (InBlock(L, B.X, B.Y, B.HX, B.HY, Grow)) { return true; } }
 		for (double Y : Homes) { if (InBlock(L, 32.2, Y, 4.1, 6.1, Grow) || InBlock(L, 30.0, Y + 8.6, 1.3, 2.7, Grow) || InBlock(L, 42.2, Y + 5.2, 0.12, 0.28, Grow)) { return true; } }
 		for (double Y : Homes)                                                     // ev önleri: tarh, bisikletler, masa ya da çamaşır direkleri
@@ -1023,7 +1023,7 @@ void AA9ExpeditionController::EnterTunnel()
 		TugCart = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_HV_MkAzot"), Tunnel, FTransform(FRotator(0.0, -CartYaw, 0.0), Out(CartAt) * 100.0));
 		BuildCargo(Tunnel, RideMesh[Fork]);
 		BuildYard(Tunnel);
-		BuildHoist(Tunnel);
+		BuildChain(Tunnel);
 		Van = RideMesh[0];
 		CraneSlew = 200.0; CraneLuff = 52.0; CraneRope = 9.0; CraneHeld = -1; CraneDone = 0; bCrane = false; CraneRate = CraneHookV = FVector::ZeroVector; CraneHook = CraneTip();
 		BuildCrane(Tunnel);
@@ -1304,7 +1304,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("saha")) { if (A > 0.f) { YardTest = A; } else if (A < 0.f) { UseYard(); } return YardText(); }
 	else if (Command == TEXT("merkez")) { return MissionTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("yaz")) { return TypeTest(FMath::RoundToInt32(A)); }
-	else if (Command == TEXT("zincir")) { if (A > 0.f) { HoistTest = A; } return HoistText(); }
+	else if (Command == TEXT("zincir")) { if (A > 0.f) { ChainTest = A; } return ChainText(); }
 	else if (Command == TEXT("sandik")) { return CargoText(); }
 	else if (Command == TEXT("sur")) { DriveTestGas = A; DriveTestTurn = B; DriveTest = C; }
 	else if (Command == TEXT("huey")) { return HeliTest_(FMath::RoundToInt32(A), B, C); }
@@ -1405,7 +1405,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (!PC) { return; }
 	WalkTime += Dt;
 	TickCargo(Dt);
-	TickHoist(Dt, LiftSide < -1 && !IsMenuUp() && NearHoist() && NearYard() < 0 && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
+	TickChain(Dt, LiftSide < -1 && !IsMenuUp() && NearChain() && NearYard() < 0 && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
 	TickYard(Dt, LiftSide < -1 && !IsMenuUp() && NearYard() == 1 && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
 	if (bRelief) { TickRelief(Dt); if (IsActorBeingDestroyed()) { return; } }
 	if (WalkEnd >= 0.f) { WalkEnd += Dt; if (WalkEnd > 0.75f) { EndWalk(); } return; }
@@ -1673,7 +1673,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			else if (NearCallbox()) { Use = TEXT("Push to talk"); }
 			else if (const int32 L = NearLab()) { Use = L == 2 ? (bLabTap ? TEXT("Turn off the tap") : TEXT("Turn on the tap")) : LabWeights >= 5 ? TEXT("Take the weights off") : TEXT("Put on a weight"); }
 			else if (NearYard() >= 0) { Use = YardHint(); }
-			else if (NearHoist()) { Use = HoistHint(); }
+			else if (NearChain()) { Use = ChainHint(); }
 			else if (NearCrate() >= 0) { Use = A9Cargo::IsOpen(NearCrate()) ? TEXT("Close the crate") : TEXT("Open the crate"); }
 			else if (NearChair()) { Use = TEXT("Sit at the console"); }
 			else if (NearReply()) { Use = TEXT("Read the letter"); }
@@ -1713,7 +1713,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearChair()) { SitInChair(true); return; }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPhone()) { CallHome(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearYard() >= 0) { UseYard(); }
-	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !NearHoist() && NearCrate() >= 0) { UseCrate(); }
+	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !NearChain() && NearCrate() >= 0) { UseCrate(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && PressHoist()) { return; }
 	if (LiftSide < -1 && Silo.Num()) { HandSiloTools(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSeat()) { SitDown(); return; }

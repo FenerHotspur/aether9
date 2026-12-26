@@ -1,144 +1,170 @@
-// A9ExpeditionHoist.cpp : sandık sahasının üstündeki portal ve zincirli vinç (sahibin 26 Aralık paftası 22; Tools/a9_mk_kit.py Vin).
-// El zinciri çekildikçe kanca yavaşça kalkar (zincir oranı 1:30); bırakınca fren tutar. Kanca sandığın kapağındaki halkaya değince takılır, yük yere oturup zincir boşalınca çıkar.
-// Yük omuzla itilir: araba rayda yürür, yük sarkaç gibi sallanır.
+// A9ExpeditionHoist.cpp : yük asansörü. Hangar B'nin arka duvarından SILO-4'ün yan odasına 30 metre iner; ekran hiç kararmaz.
+// Kabin iki uçta birebir aynıdır: kapı kapalıyken, yolun ortasında oyuncu ve kabin öbür uca geçer, silo o sırada kurulur ya da silinir (4 GB kart).
+// Model: Tools/a9_bh_asansor.py, ses: Tools/a9_bh_ses.py. Eksen: kat kapısının düzleminde yerin ortası sıfır, +X dışarı, metre, sağ elli.
 
-#include "Expedition/A9ExpeditionCargo.h"
+#include "Expedition/A9ExpeditionController.h"
 
 #include "Components/StaticMeshComponent.h"
-#include "Expedition/A9ExpeditionController.h"
-#include "Gamepad/A9Gamepad.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Hoist, Log, All);
 
 namespace
 {
-	const FVector GateAt(119.9, 134.9, 0.16);                                   // portalın ortası; ray X boyunca
-	constexpr double RailUp = 2.95, RailHalf = 1.50, BodyLow = 0.51, HookDrop = 0.274, HookMin = 0.60, HookMax = 2.80;      // m; HookDrop: bağdan kancanın ağzına
-	constexpr double PullSpeed = 0.055;                                         // kancanın hızı, m/s: el zinciri saniyede yaklaşık 1,6 m akar
-	constexpr int32 LinkN = 11;
-	struct FHoist { double X = -0.97, V = 0.0, Drop = 1.0, Swing = 0.0, SwingV = 0.0, Chain = 0.0; int32 Load = -1; bool bUp = false; float Held = 0.f; } Ho;
+	const FVector HoistDoorAt[2] = { FVector(111.6, 14.0, 0.55), FVector(-190.0 + 21.95 * -0.4694716, 150.0 + 21.95 * 0.8829476, A9Base::SiloFloor) };
+	const double HoistDoorYaw[2] = { 90.0, 298.0 };
+	constexpr float HoistDoorTime = 2.0f, HoistRide = 13.0f;
+	constexpr double HoistRise = 30.55;
 	FVector HoistUe(const FVector& P) { return FVector(P.X, -P.Y, P.Z) * 100.0; }
-	/** Kancanın ağzı, dünya (tünel) ekseninde. */
-	FVector HookAt() { const double L = Ho.Drop + HookDrop; return GateAt + FVector(Ho.X + 0.074 + L * FMath::Sin(Ho.Swing), 0.0, RailUp - L * FMath::Cos(Ho.Swing)); }
+	FTransform HoistFrame(int32 End) { return FTransform(FRotator(0.0, -HoistDoorYaw[End], 0.0), HoistUe(HoistDoorAt[End])); }
+	/** Yolun payı: yumuşak kalkış ve duruş. */
+	float HoistShare(float T) { const float X = FMath::Clamp(T / HoistRide, 0.f, 1.f); return X * X * (3.f - 2.f * X); }
+	const TCHAR* const HoistDir = TEXT("/Game/Aether9/EarthSide/Meshes/SM_BH_");
+	const TCHAR* const HoistSnd = TEXT("/Game/Aether9/Expedition/Audio/SW_BH_");
+	bool HoistInside(const FVector& L) { return L.X < -0.35 && L.X > -3.2 && FMath::Abs(L.Y) < 1.7; }
 }
 
-bool A9Hoist::Hits(double X, double Y, double Grow)
+FVector A9Base::HoistLocal(int32 End, const FVector& P) { return FRotator(0.0, -HoistDoorYaw[End], 0.0).RotateVector(P - HoistDoorAt[End]); }
+
+void AA9ExpeditionController::BuildHoistEnd(int32 End)
 {
-	for (const double G : { -1.98, 1.98 }) { for (const double H : { -0.80, 0.80 }) { if (FMath::Abs(X - GateAt.X - G) < 0.09 + Grow && FMath::Abs(Y - GateAt.Y - H * 0.93) < 0.14 + Grow) { return true; } } }
+	if (!Tunnel) { return; }
+	auto Add = [&](const TCHAR* Name, USceneComponent* Parent, const FTransform& T)
+	{
+		UStaticMeshComponent* C = AddMesh(FString(HoistDir) + Name, Parent, T, false);
+		if (C) { C->SetLightingChannels(false, true, false); C->SetCastShadow(false); (End == 1 ? Silo : HoistParts).Add(C); }
+		return C;
+	};
+	const FTransform F = HoistFrame(End);
+	Add(TEXT("Sove"), Tunnel, F);
+	HoistLeaf[End * 2] = Add(TEXT("KapiUst"), Tunnel, F);
+	HoistLeaf[End * 2 + 1] = Add(TEXT("KapiAlt"), Tunnel, F);
+	if (End == 0 && !HoistCar)
+	{
+		HoistCar = Add(TEXT("Kabin"), Tunnel, F);
+		HoistShaft = Add(TEXT("Kuyu"), Tunnel, F);
+		if (HoistCar)
+		{
+			const FTransform Dial(FRotator(0.0, 90.0, 0.0), HoistUe(FVector(-1.35, 1.50, 1.95)));      // yan duvarda, düğmelerin yanında
+			Add(TEXT("Kadran"), HoistCar, Dial);
+			HoistNeedle = Add(TEXT("Ibre"), HoistCar, Dial);
+		}
+	}
+}
+
+void AA9ExpeditionController::ClearHoist()
+{
+	for (UStaticMeshComponent* C : HoistParts) { if (C) { C->DestroyComponent(); } }
+	HoistParts.Reset();
+	for (TObjectPtr<UStaticMeshComponent>& C : HoistLeaf) { C = nullptr; }
+	HoistCar = HoistShaft = HoistNeedle = nullptr;
+	HoistGo = HoistEnd = 0; bHoistRider = false;
+}
+
+void AA9ExpeditionController::TickHoist(float Dt)
+{
+	if (!HoistCar) { if (!Tunnel) { return; } HoistEnd = 0; HoistGo = 0; HoistOpen = 1.f; BuildHoistEnd(0); if (!HoistCar) { return; } }
+	const float Was = HoistFor;
+	HoistFor += Dt;
+	auto Next = [this](int32 To) { HoistGo = To; HoistFor = 0.f; };
+	switch (HoistGo)
+	{
+	case 1:
+		HoistOpen = FMath::Clamp(1.f - HoistFor / HoistDoorTime, 0.f, 1.f);
+		if (HoistOpen <= 0.f) { Next(2); PlayOne(*(FString(HoistSnd) + TEXT("Asansor")), 0.8f); }
+		break;
+	case 2:
+		if (Was < HoistRide * 0.5f && HoistFor >= HoistRide * 0.5f)
+		{
+			const int32 To = 1 - HoistEnd;
+			if (bHoistRider)
+			{
+				// Kabin iki uçta aynıdır: yolcu kabindeki yeriyle ve bakışıyla birlikte geçer.
+				const FVector In = A9Base::HoistLocal(HoistEnd, InTunnelFrame(WalkAt));
+				if (To == 1) { BuildSilo(); }
+				const FVector At = HoistDoorAt[To] + FRotator(0.0, HoistDoorYaw[To], 0.0).RotateVector(FVector(In.X, In.Y, 0.0));
+				PutWalker(At);
+				WalkYaw = static_cast<float>(FRotator::NormalizeAxis(WalkYaw - (HoistDoorYaw[To] - HoistDoorYaw[HoistEnd])));
+				WalkSpeed = FVector::ZeroVector;
+				if (To == 0) { ClearSilo(); }
+			}
+			HoistEnd = To;
+			const FTransform F = HoistFrame(To);
+			HoistCar->SetRelativeTransform(F);
+			if (HoistShaft) { HoistShaft->SetRelativeTransform(F); }
+			UE_LOG(LogA9Hoist, Display, TEXT("[A9] ASANSOR gecis, uc %d, yolcu %d"), To, bHoistRider ? 1 : 0);
+		}
+		if (HoistFor >= HoistRide) { Next(3); PlayOne(*(FString(HoistSnd) + TEXT("Zil")), 0.5f); PlayOne(*(FString(HoistSnd) + TEXT("Kapi")), 0.7f, 0.96f); }
+		break;
+	case 3:
+		HoistOpen = FMath::Clamp(HoistFor / HoistDoorTime, 0.f, 1.f);
+		if (HoistOpen >= 1.f) { Next(0); bHoistRider = false; }
+		break;
+	default: break;
+	}
+	// Yükseklik: 0 silonun zemini, HoistRise hangar. Yolun ilk yarısında kabin hâlâ kalktığı uçtadır.
+	double Up = HoistEnd == 0 ? HoistRise : 0.0;
+	if (HoistGo == 2) { const float X = HoistShare(HoistFor); const bool bDown = HoistFor < HoistRide * 0.5f ? HoistEnd == 0 : HoistEnd == 1; Up = HoistRise * (bDown ? 1.f - X : X); }
+	if (HoistShaft) { HoistShaft->SetCustomPrimitiveDataFloat(0, static_cast<float>(Up)); }
+	if (HoistNeedle) { HoistNeedle->SetRelativeRotation(FQuat(FRotator(0.0, 90.0, 0.0)) * FQuat(FVector::ForwardVector, FMath::DegreesToRadians(-62.0 + 124.0 * Up / HoistRise))); }
+	const float Slide = FMath::SmoothStep(0.f, 1.f, HoistOpen);
+	for (int32 End = 0; End < 2; ++End)
+	{
+		const double Way = HoistEnd == End ? Slide : 0.0;
+		const FVector Base = HoistUe(HoistDoorAt[End]);
+		if (HoistLeaf[End * 2]) { HoistLeaf[End * 2]->SetRelativeLocation(Base + FVector(0.0, 0.0, 153.0 * Way)); }
+		if (HoistLeaf[End * 2 + 1]) { HoistLeaf[End * 2 + 1]->SetRelativeLocation(Base - FVector(0.0, 0.0, 156.0 * Way)); }
+	}
+}
+
+bool AA9ExpeditionController::HoistBlocks(const FVector& To) const
+{
+	for (int32 End = 0; End < 2; ++End)
+	{
+		const FVector L = A9Base::HoistLocal(End, To);
+		if (FMath::Abs(L.Y) > 1.9 || L.X > 0.35 || L.X < -3.4 || FMath::Abs(To.X - HoistDoorAt[End].X) > 8.0) { continue; }
+		const bool bHere = HoistEnd == End && HoistCar;
+		if (L.X > -0.55 && !(bHere && HoistOpen > 0.9f)) { return true; }                     // kapalı kapı
+		if (L.X > -0.75 && FMath::Abs(L.Y) > 1.32) { return true; }                          // söve
+		if (FMath::Abs(L.Y) > 1.36 || L.X < -2.78) { return true; }                          // kabinin duvarları
+	}
 	return false;
 }
 
-void AA9ExpeditionController::BuildHoist(USceneComponent* Base)
+bool AA9ExpeditionController::PressHoist()
 {
-	HoistPart.Reset(); Ho = FHoist();
-	auto Set = [this, Base](const TCHAR* Name, const FVector& At, bool bShadow)
-	{
-		UStaticMeshComponent* C = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/SM_HV_Mk")) + Name, Base, FTransform(FRotator::ZeroRotator, HoistUe(At)), bShadow);
-		if (!C) { UE_LOG(LogA9Hoist, Error, TEXT("[A9] EKSIK MODEL: SM_HV_Mk%s"), Name); }
-		else { C->SetCullDistance(9000.f); C->SetCustomPrimitiveDataFloat(0, 0.8f); }
-		HoistPart.Add(C);
-	};
-	Set(TEXT("Portal"), GateAt, true);
-	Set(TEXT("Vinc"), GateAt, true);
-	Set(TEXT("ElZincir"), GateAt, false);
-	Set(TEXT("Kanca"), GateAt, false);
-	for (int32 i = 0; i < LinkN; ++i) { Set(TEXT("Zincir"), GateAt, false); }
-}
-
-bool AA9ExpeditionController::NearHoist() const
-{
-	if (!bWalk || bDriving || !HoistPart.Num()) { return false; }
-	const FVector At = InTunnelFrame(WalkAt);
-	return FMath::Abs(At.X - GateAt.X - Ho.X) < 0.75 && At.Y - GateAt.Y > 0.25 && At.Y - GateAt.Y < 1.35;      // el zinciri portalın kuzey yanında
-}
-
-const TCHAR* AA9ExpeditionController::HoistHint() const { return Ho.bUp ? TEXT("Hold: pull the chain, hook up") : TEXT("Hold: pull the chain, hook down"); }
-
-void AA9ExpeditionController::TickHoist(float Dt, bool bPull)
-{
-	if (!HoistPart.Num() || Dt <= 0.f) { return; }
+	if (!HoistCar || HoistGo != 0 || bBike || bDriving) { return false; }
 	const FVector Me = InTunnelFrame(WalkAt);
-	if (FVector::Dist2D(Me, GateAt) > 95.0) { return; }
-	if (HoistTest > 0.f) { HoistTest -= Dt; bPull = true; }
+	const FVector In = A9Base::HoistLocal(HoistEnd, Me);
+	const FString Snd = HoistSnd;
+	if (HoistInside(In))
+	{
+		if (In.X > -0.8) { PutWalker(HoistDoorAt[HoistEnd] + FRotator(0.0, HoistDoorYaw[HoistEnd], 0.0).RotateVector(FVector(-0.85, In.Y, 0.0))); }     // kapıdan uzaklaşır
+		bHoistRider = true;
+	}
+	else
+	{
+		const FVector Out = A9Base::HoistLocal(1 - HoistEnd, Me);
+		if (Out.X < 0.0 || Out.X > 2.4 || FMath::Abs(Out.Y) > 2.8) { return false; }
+		bHoistRider = false;
+	}
+	PlayOne(*(Snd + TEXT("Dugme")), 0.6f);
+	PlayOne(*(Snd + TEXT("Kapi")), bHoistRider ? 0.7f : 0.2f);
+	HoistGo = 1; HoistFor = 0.f;
+	UE_LOG(LogA9Hoist, Display, TEXT("[A9] ASANSOR %s, uc %d"), bHoistRider ? TEXT("yolcu bindi") : TEXT("cagrildi"), HoistEnd);
+	return true;
+}
 
-	// Basılı tut: çeker. Kısa dokunuş: öbür zincire geçer (yön değişir).
-	if (bPull) { Ho.Held += Dt; }
-	else { if (Ho.Held > 0.f && Ho.Held < 0.22f) { Ho.bUp = !Ho.bUp; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Metal_1"), 0.16f, 1.8f); } Ho.Held = 0.f; }
-	const double Was = Ho.Drop;
-	if (bPull && Ho.Held > 0.22f)
-	{
-		const double Rate = PullSpeed * (Ho.Load >= 0 && Ho.bUp ? 0.72 : 1.0) * (0.72 + 0.28 * FMath::Sin(Clock * 6.6));      // iki elle, bir o bir bu
-		Ho.Drop = FMath::Clamp(Ho.Drop + (Ho.bUp ? -Rate : Rate) * Dt, HookMin, HookMax);
-		const double Tooth = 0.0085;
-		if (FMath::FloorToInt(Was / Tooth) != FMath::FloorToInt(Ho.Drop / Tooth)) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Metal_%d"), FMath::RandRange(1, 3)), 0.09f, FMath::FRandRange(1.9f, 2.3f)); A9Gamepad::Kick(this, Ho.Load >= 0 ? 0.16f : 0.09f, 0.03f, false); }
-		if (Ho.Drop <= HookMin && Ho.bUp) { Ho.bUp = false; }
-		if (Ho.Drop >= HookMax && !Ho.bUp) { Ho.bUp = true; }
-	}
-	Ho.Chain = FMath::Fmod(Ho.Chain + (Ho.Drop - Was) * 30.0, 0.06);
-
-	// Omuzla itme: yük ya da kanca bel hizasındaysa yürüyen onu iter.
-	const double L = Ho.Drop + HookDrop + (Ho.Load >= 0 ? 0.5 : 0.0);
-	double Shove = 0.0;
-	if (bWalk && !bDriving)
-	{
-		const FVector P = HookAt(), D = P - Me;
-		const double Reach = Ho.Load >= 0 ? 0.98 : 0.42, High = P.Z - GateAt.Z - (Ho.Load >= 0 ? 0.9 : 0.0);
-		if (High < 1.7 && FMath::Abs(D.Y) < (Ho.Load >= 0 ? 0.80 : 0.35) && FMath::Abs(D.X) < Reach) { Shove = FMath::Sign(D.X) * (Reach - FMath::Abs(D.X)) * (Ho.Load >= 0 ? 9.0 : 16.0); }
-	}
-	// Sarkaç ve sürtünmeli araba: yük rayı ancak yeterince eğilince sürükler.
-	const bool bDown = Ho.Load >= 0 && bHoistDown;
-	Ho.SwingV += (-9.81 / L * FMath::Sin(Ho.Swing) - 0.22 * Ho.SwingV + (bDown ? 0.0 : Shove / L)) * Dt;
-	if (bDown) { Ho.SwingV = 0.0; Ho.Swing = FMath::FInterpTo(Ho.Swing, 0.0, Dt, 6.0); }
-	Ho.Swing = FMath::Clamp(Ho.Swing + Ho.SwingV * Dt, -0.5, 0.5);
-	const double Drive = FMath::Max(FMath::Abs(FMath::Sin(Ho.Swing)) - 0.035, 0.0) * FMath::Sign(Ho.Swing) * 7.0;
-	Ho.V = (Ho.V + Drive * Dt) * FMath::Exp(-1.5 * Dt);
-	const double To = Ho.X + Ho.V * Dt;
-	if (FMath::Abs(To) > RailHalf) { if (FMath::Abs(Ho.V) > 0.15) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Metal_2"), 0.45f, 0.8f); } Ho.V *= -0.3; } else { Ho.X = To; }
-
-	// Takma ve bırakma: tuşsuz.
-	if (Ho.Load < 0 && !Ho.bUp && Ho.Drop != Was)
-	{
-		const FVector H = HookAt();
-		if (const int32 N = A9Cargo::Under(H.X, H.Y, H.Z); N >= 0)
-		{
-			Ho.Load = N; Ho.bUp = true; bHoistDown = true; Ho.Held = 0.f;
-			PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Metal_3"), 0.5f, 0.9f); A9Gamepad::Kick(this, 0.4f, 0.08f);
-			UE_LOG(LogA9Hoist, Display, TEXT("[A9] VINC takildi: sandik %d"), N);
-		}
-	}
-	if (Ho.Load >= 0)
-	{
-		bool bGround = false;
-		const bool bWas = bHoistDown;
-		A9Cargo::Hang(Ho.Load, HookAt(), bGround);
-		bHoistDown = bGround;
-		if (bGround && !bWas) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Carpma"), 0.22f, 0.7f); A9Gamepad::Kick(this, 0.4f, 0.1f); }
-		if (bGround && !Ho.bUp && HookAt().Z < A9Cargo::LidOf(Ho.Load) - 0.06)
-		{
-			UE_LOG(LogA9Hoist, Display, TEXT("[A9] VINC birakti: sandik %d, x %.2f"), Ho.Load, HookAt().X);
-			A9Cargo::LetGo(Ho.Load); Ho.Load = -1; Ho.bUp = true; Ho.Held = 0.f;
-			PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Metal_1"), 0.4f, 1.1f);
-		}
-	}
-
-	// Görünen parçalar. Kendi eksenleri: X ray, Z yukarı; salınım Y ekseninde.
-	auto Put = [&](int32 i, const FVector& P, const FQuat& Q) { if (HoistPart.IsValidIndex(i) && HoistPart[i]) { HoistPart[i]->SetRelativeLocationAndRotation(HoistUe(P), Q); } };
-	const FVector Car = GateAt + FVector(Ho.X, 0.0, RailUp);
-	Put(1, Car, FQuat::Identity);
-	Put(2, Car + FVector(0.0, 0.085, -0.36 - (bPull ? 0.012 * FMath::Sin(Clock * 6.6) : 0.0)), FQuat(FVector::ForwardVector, 0.02 * FMath::Sin(Clock * 1.7) * (bPull ? 2.5 : 0.4)));
-	const FVector Pin = Car + FVector(0.074, 0.0, 0.0), Dir(FMath::Sin(Ho.Swing), 0.0, -FMath::Cos(Ho.Swing));
-	const FQuat Q(FVector::RightVector, -Ho.Swing);                             // +Z'nin aşağısı +X'e gider
-	Put(3, Pin + Dir * Ho.Drop, Q);
-	for (int32 i = 0; i < LinkN; ++i)
-	{
-		const double From = Ho.Drop - 0.24 * (i + 1);                             // parça kancadan yukarı dizilir
-		Put(4 + i, Pin + Dir * From, Q);
-		if (HoistPart[4 + i]) { HoistPart[4 + i]->SetVisibility(From > BodyLow - 0.23); }
-	}
+const TCHAR* AA9ExpeditionController::HoistHint() const
+{
+	if (!HoistCar || HoistGo != 0 || bBike || bDriving || !bWalk) { return nullptr; }
+	const FVector Me = InTunnelFrame(WalkAt);
+	if (HoistInside(A9Base::HoistLocal(HoistEnd, Me))) { return HoistEnd == 0 ? TEXT("E: DOWN TO SILO-4") : TEXT("E: UP TO HANGAR B"); }
+	const FVector Out = A9Base::HoistLocal(1 - HoistEnd, Me);
+	return Out.X > 0.0 && Out.X < 2.4 && FMath::Abs(Out.Y) < 2.8 ? TEXT("E: CALL THE LIFT") : nullptr;
 }
 
 FString AA9ExpeditionController::HoistText() const
 {
-	const FVector H = HookAt();
-	return FString::Printf(TEXT("VINC araba %.2f, kanca %.2f %.2f %.2f, boy %.2f, yuk %d, yon %s, salinim %.3f, yakin %d"), Ho.X, H.X, H.Y, H.Z, Ho.Drop, Ho.Load, Ho.bUp ? TEXT("yukari") : TEXT("asagi"), Ho.Swing, NearHoist() ? 1 : 0);
+	const FVector Me = InTunnelFrame(WalkAt), In = A9Base::HoistLocal(HoistEnd, Me);
+	return FString::Printf(TEXT("ASANSOR uc %d durum %d sure %.1f kapi %.2f yolcu %d, sen %.2f %.2f (kabinde %.2f %.2f)"), HoistEnd, HoistGo, HoistFor, HoistOpen, bHoistRider ? 1 : 0, Me.X, Me.Y, In.X, In.Y);
 }
