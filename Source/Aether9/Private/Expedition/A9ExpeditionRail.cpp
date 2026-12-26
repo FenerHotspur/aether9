@@ -18,8 +18,27 @@ namespace
 	constexpr double RailLen = 5000.0, RailTileLen = 9.6, RailGrid = 5.0, RailRaise = 1.20, RailTop = 0.205, WoodLen = 24.0;      // m: hat, parça, eğri adımı, balastın üstü, ray üstü (balasttan), orman kümesi
 	constexpr int32 RailNodes = 1160;                                            // 5800 m; ilk 400 m eksi tarafta
 	constexpr double RailBack = 400.0;
-	constexpr double StopTown = 120.0, StopBase = 4850.0;                        // m: lokomotifin durduğu yer
+	constexpr double StopTown = 158.0, StopBase = 4850.0;                        // m: lokomotifin durduğu yer
 	const FVector2D RailBaseGate(121.0, -70.6);                                 // üssün güneydoğu köşesi: yükleme sahasına çıkan kapı
+	// Port Halcyon istasyonu: peron S 60..165,6; hattın sağında (W < 0). Bina ortası S 112, iç duvarı W -8,6 (Tools/a9_dm_gar.py, a9_dm_peron.py)
+	constexpr double StaA = 60.0, StaLen = 105.6, StaMid = 112.0, StaWall = 8.6, StaUp = 0.355;
+	/** Peronda mı? Up: balastın üstünden yükseklik. */
+	bool OnStation(double S, double W, double& Up)
+	{
+		if (W > -1.75 || W < -42.0 || S < StaA - 7.0 || S > StaA + StaLen + 7.0) { return false; }
+		const double End = FMath::Min(FMath::Min((S - (StaA - 7.0)) / 7.0, (StaA + StaLen + 7.0 - S) / 7.0), (42.0 + W) / 6.0);
+		Up = StaUp - 0.955 * (1.0 - FMath::Clamp(End, 0.0, 1.0));
+		return true;
+	}
+	/** Binanın dolu yerleri: gövde, sokak girişi, sundurma ayakları. */
+	bool HitsStation(double S, double W, double Grow)
+	{
+		const double X = S - StaMid, Y = -W - StaWall;                             // Y: iç duvardan sokağa
+		if (FMath::Abs(X) < 10.40 + Grow && Y > -Grow && Y < 8.05 + Grow) { return true; }
+		if (FMath::Abs(X) < 2.68 + Grow && Y > 0.0 && Y < 9.7 + Grow && !(FMath::Abs(X) < 1.40 - Grow && Y > 8.4 + Grow)) { return true; }
+		if (Y > -2.77 - Grow && Y < -2.33 + Grow) { for (const double P : { -10.23, -7.43, -4.49, -1.54, 1.44, 4.40, 7.37, 10.16 }) { if (FMath::Abs(X + P) < 0.31 + Grow) { return true; } } }
+		return false;
+	}
 	struct FRailNode { double X, Y, H; };
 	const TArray<FRailNode>& RailCurve()
 	{
@@ -98,17 +117,22 @@ namespace A9Base
 	{
 		double S, W;
 		RailFind(X, Y, S, W);
+		double Sta;
+		if (OnStation(S, W, Sta)) { return RailRaise + Sta; }
 		const double A = FMath::Abs(W);
 		double Up = RailCut[4][1];
 		for (int32 i = 1; i < 5; ++i) { if (A < RailCut[i][0]) { Up = FMath::Lerp(RailCut[i - 1][1], RailCut[i][1], (A - RailCut[i - 1][0]) / (RailCut[i][0] - RailCut[i - 1][0])); break; } }
 		return RailRaise + Up + (A < 1.3 ? 0.045 : 0.0);
 	}
-	int RailKind(double X, double Y) { double S, W; RailFind(X, Y, S, W); return FMath::Abs(W) < 2.7 ? A9Bike::Gravel : FMath::Abs(W) < 5.2 ? A9Bike::Sand : A9Bike::Grass; }
+	int RailKind(double X, double Y) { double S, W; RailFind(X, Y, S, W); double Up; if (OnStation(S, W, Up)) { return W < -18.0 ? A9Bike::Asphalt : A9Bike::Concrete; } return FMath::Abs(W) < 2.7 ? A9Bike::Gravel : FMath::Abs(W) < 5.2 ? A9Bike::Sand : A9Bike::Grass; }
 	bool RailFree(double X, double Y, double Grow)
 	{
 		double S, W;
 		RailFind(X, Y, S, W);
-		if (S < 0.5 || S > RailLen - 0.5 || FMath::Abs(W) > 6.8 - Grow) { return false; }
+		double Up;
+		const bool bSta = OnStation(S, W, Up);
+		if (S < 0.5 || S > RailLen - 0.5 || (!bSta && FMath::Abs(W) > 6.8 - Grow) || W < -40.0) { return false; }
+		if (bSta && HitsStation(S, W, Grow)) { return false; }
 		// Trenin içinden geçilmez.
 		if (!Tr.bOut && FMath::Abs(W) < 1.62 + Grow) { const double Head = Tr.S + Tr.Way * (Consist[0].Half + 0.4), Tail = Tr.S + Tr.Way * (Consist[0].Half - TrainLen()); if (S > FMath::Min(Head, Tail) - Grow && S < FMath::Max(Head, Tail) + Grow) { return false; } }
 		return true;
@@ -143,6 +167,16 @@ void AA9ExpeditionController::BuildRail()
 		else { M->SetVisibility(false); M->SetCustomPrimitiveDataFloat(0, 0.f); }
 		RailCars.Add(M);
 	}
+	auto Put = [this](const TCHAR* Name, double S, double W, double Up, double Turn)
+	{
+		UStaticMeshComponent* M = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/SM_HV_MkDm")) + Name, Tunnel, RailPlace(S, W, Up, Turn), true);
+		if (!M) { UE_LOG(LogA9Rail, Error, TEXT("[A9] EKSIK MODEL: SM_HV_MkDm%s"), Name); return; }
+		M->SetCustomPrimitiveDataFloat(0, 0.f);
+		RailHouse.Add(M);
+	};
+	Put(TEXT("Gar"), StaMid, -StaWall, StaUp, 180.0);
+	Put(TEXT("Meydan"), StaA, 0.0, StaUp, 0.0);
+	for (int32 i = 0; i < 11; ++i) { Put(TEXT("Peron"), StaA + 9.6 * i, 0.0, StaUp, 0.0); }
 	const TCHAR* const Loops[] = { TEXT("SW_DM_Motor"), TEXT("SW_DM_Teker"), TEXT("SW_DM_Fren"), TEXT("SW_OY_Bocek"), TEXT("SW_OY_Palm") };
 	for (const TCHAR* N : Loops) { RailLoop.Add(AddLoop(*(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + N))); }
 	RailTile = -100000;
@@ -156,6 +190,8 @@ void AA9ExpeditionController::ClearRail()
 	RailSet.Reset();
 	for (UStaticMeshComponent* C : RailCars) { if (C) { C->DestroyComponent(); } }
 	RailCars.Reset();
+	for (UStaticMeshComponent* C : RailHouse) { if (C) { C->DestroyComponent(); } }
+	RailHouse.Reset();
 	for (UAudioComponent* L : RailLoop) { if (L) { L->Stop(); L->DestroyComponent(); } }
 	RailLoop.Reset();
 }
@@ -176,7 +212,7 @@ void AA9ExpeditionController::LayRail(double S)
 		const FVector L = Chord(K * WoodLen, (K + 1) * WoodLen, 0.0, -0.60, Way);
 		At[1 + Seed % 6].Add(FTransform(FRotator(0.0, -Way, 0.0), L));
 		double Back = 0.0;
-		const FVector R = Chord((K + 1) * WoodLen, K * WoodLen, 0.0, -0.60, Back);
+		const FVector R = Chord((K + 1) * WoodLen, K * WoodLen, (K + 1) * WoodLen > StaA - 8.0 && K * WoodLen < StaA + StaLen + 8.0 ? -35.5 : 0.0, -0.60, Back);
 		At[1 + (Seed / 6 + 1 + Seed % 6) % 6].Add(FTransform(FRotator(0.0, -Back, 0.0), R));
 		if ((K & 1) == 0) { const FVector T = Chord(K * WoodLen, (K + 2) * WoodLen, 6.9, -0.60, Way); At[7].Add(FTransform(FRotator(0.0, -Way, 0.0), T)); At[8].Add(FTransform(FRotator(0.0, -Way, 0.0), T)); }
 	}

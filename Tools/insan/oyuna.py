@@ -45,7 +45,7 @@ KN=np.load(C+'uy2.npz')['P'];S=yuz['mi']==1;ekle(KN,yuz['T'][S],yuz['UV'][S],yuz
 for m,y in((2,'GozL'),(3,'GozR')): S=mi==m;ekle(HN,T[S],U[S],[{'Goz_'+y[-1]:1.}]*len(HN),y,norm(HN,T[S]))
 # --- beden: LOD1; elbisenin altı atılır
 B=np.load(C+'bd_tam_LOD1.npz');s=(B['UV'][...,0].min(1)>=.999);BP=B['P'];BT=B['T'][s];BU=B['UV'][s]-[1,0]
-d,i=cKDTree(HP).query(BP);BN=BP+(HN-HP)[i]*(BP[:,2:]>130);c=BN[BT].mean(1);kol=(((np.abs(c[:,0])-15.5)*.584+(137-c[:,2])*.811)>9.5)&(np.abs(c[:,0])>17+0*c[:,0]);gor=((c[:,2]<73)&(np.abs(c[:,0])<26))|kol;gor&=~((c[:,2]<1.0)&False);Wb=bd(BP);ekle(BN,BT[gor],BU[gor],Wb,'El',norm(BN,BT,BP))
+d,i=cKDTree(HP).query(BP);BN=BP+(HN-HP)[i]*(BP[:,2:]>130);c=BN[BT].mean(1);kol=(((np.abs(c[:,0])-15.5)*.584+(137-c[:,2])*.811)>9.5)&(np.abs(c[:,0])>17+0*c[:,0]);gor=((c[:,2]<73)&(np.abs(c[:,0])<26))|kol|((c[:,2]>yaka(c)-5.5)&(np.abs(c[:,0])<13)&(c[:,2]>129));gor&=~((c[:,2]<1.0)&False);Wb=bd(BP);ekle(BN,BT[gor],BU[gor],Wb,'El',norm(BN,BT,BP))
 # --- elbise dokusu: 2048 atlas. Üst beden ön/arka, kollar kendi yerinde, etek silindir, kemer ve ayakkabı şerit
 R=2048;EV,ET=EL['V'],EL['TV'];n_=norm(EV,ET);c=EV[ET].mean(1);on=n_[ET].mean(1)[:,1]<0;olc=15.6      # px/cm
 ub=np.where(on[:,None],510+EV[ET][...,0]*olc,1530-EV[ET][...,0]*olc)/R;vb=1-(20+(151.5-EV[ET][...,2])*olc)/R;UB=np.stack([ub,vb],-1)
@@ -61,11 +61,11 @@ def ao(p,n,M=40):
     for _ in range(M): d=rg.standard_normal((len(p),3));d/=np.linalg.norm(d,axis=1,keepdims=True);d=d+n*1.02;d/=np.linalg.norm(d,axis=1,keepdims=True);h=sc.cast_rays(Tn(np.hstack([p+n*.25+d*.05,d]).astype('f')))['t_hit'].numpy();o+=np.clip(h/14.,0,1)**.6
     return o/M
 def boya(V,T,U,cins):
-    n=norm(V,T);n=n if ((n*(V-V.mean(0))*[1,1,0]).sum()>0) else -n;a=ao(V,n);S=np.zeros((len(T),3,3),np.float32);S[...,0]=U[...,0]*R;S[...,1]=(1-U[...,1])*R;i,_,b=ras(S,R,R);m=i>=0;t=T[i[m]];p=np.einsum('nk,nkc->nc',b[m],V[t]);g=np.einsum('nk,nk->n',b[m],a[t]);KB=109.;z=p[:,2]
+    n=norm(V,T);mer=V.mean(0) if cins!=3 else np.stack([np.sign(V[:,0])*np.abs(V[:,0]).mean(),V[:,1]*.7-2,np.full(len(V),1.5)],1);n=n if ((n*(V-mer)*[1,1,.5 if cins==3 else 0]).sum()>0) else -n;a=np.maximum(ao(V,n),.55 if cins==3 else 0);S=np.zeros((len(T),3,3),np.float32);S[...,0]=U[...,0]*R;S[...,1]=(1-U[...,1])*R;i,_,b=ras(S,R,R);m=i>=0;t=T[i[m]];p=np.einsum('nk,nkc->nc',b[m],V[t]);g=np.einsum('nk,nk->n',b[m],a[t]);KB=109.;z=p[:,2]
     if cins<2:
-        r=np.array([42,40,170.]);dk=np.abs(np.abs(p[:,0])-(7.6+np.where(z>KB,(z-KB)*.045,(KB-z)*.055)));dik=np.exp(-(dk/.07)**2);do=(1-.42*dik+.10*np.exp(-((dk-.20)/.10)**2))*(1-.30*np.exp(-((z-70.4)/.05)**2)*(z<75));do*=1-.35*np.exp(-np.maximum(np.abs(z-KB)-1.45,0)/.6);h=-dik
+        r=np.array([54,52,204.]);dk=np.abs(np.abs(p[:,0])-(7.6+np.where(z>KB,(z-KB)*.045,(KB-z)*.055)));dik=np.exp(-(dk/.07)**2);do=(1-.42*dik+.10*np.exp(-((dk-.20)/.10)**2))*(1-.30*np.exp(-((z-70.4)/.05)**2)*(z<75));do*=1-.35*np.exp(-np.maximum(np.abs(z-KB)-1.45,0)/.6);h=-dik
         if cins==0: ya=np.abs(z-np.minimum(yaka(p),150)+.9);do*=1-.28*np.exp(-(ya/.05)**2)*(np.abs(p[:,0])<9)
-    else: r=np.array([206,218,224.]) if cins==2 else np.array([168,196,212.]);do=np.ones(len(p));h=0*do
+    else: r=np.array([206,218,224.]) if cins==2 else np.array([176,204,220.]);do=np.ones(len(p));h=0*do
     BC[m]=r*(do*(.45+.55*g))[:,None];HG[m]=h;dolu[m]=True
 boya(EV,ET,UB,0);boya(SE,TE,UE,1);boya(KMv,TK,UK,2);boya(Av,TA,UA,3)
 y,x=np.mgrid[:R,:R].astype(np.float32);dok=(np.sin(x*2*np.pi/6.)*np.sin(y*2*np.pi/6.)+.7*cv2.GaussianBlur(rg.standard_normal((R,R)).astype('f'),(0,0),1.2)*2);kr=(y<1390)[...,None];gen=cv2.GaussianBlur(rg.standard_normal((R,R)).astype('f'),(0,0),22);gen/=gen.std()
