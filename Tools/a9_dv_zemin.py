@@ -8,6 +8,10 @@ def h(x,y): a=57+x*c+y*s;b=325+x*s-y*c;k=t.ray_cast(Vector((a,-b,500)),Vector((0
           # Unreal'in y'si ters
 X0,Y0,D,NX,NY=80,-120,10,19,35;G=[[h(X0+i*D,Y0+j*D) for i in range(NX)] for j in range(NY)];json.dump(dict(x0=X0,y0=Y0,d=D,nx=NX,ny=NY,g=G),open(R+'Tools/a9_dv_zemin.json','w'))
 open(R+'Source/Aether9/Private/Expedition/A9BaseGround.inl','w',encoding='utf-8').write('// Tools/a9_dv_zemin.py yazar: rampanın yükselen arazisi, tünel ekseninde (m). x %d + 10 i, y %d + 10 j.\nconstexpr double BaseGroundX = %d.0, BaseGroundY = %d.0, BaseGroundStep = %d.0;\nconstexpr int32 BaseGroundNX = %d, BaseGroundNY = %d;\nconst float BaseGround[BaseGroundNY][BaseGroundNX] = {\n%s\n};\n'%(X0,Y0,X0,Y0,D,NX,NY,'\n'.join('	{ '+', '.join('%.2ff'%q for q in r)+' },' for r in G)))
+# Rampanın çevresindeki bütün arazi (saha ekseni, 20 m): ağaç ve çalı buna oturur. Önceden dar ızgaranın kenarı dışarı taşıyordu, uzak ağaçlar 12 m havada duruyordu (sahibin gördüğü, 27 Aralık 2026).
+def g2(a,b): k=t.ray_cast(Vector((a,-b,500)),Vector((0,0,-1)))[0];return round(max(k.z,0.),2) if k else 0.
+n=25;Q=[[g2((i-n)*20,(j-n)*20) for i in range(2*n+1)] for j in range(2*n+1)]
+open(R+'Source/Aether9/Private/Expedition/A9PadGround.inl','w',encoding='utf-8').write('// Tools/a9_dv_zemin.py yazar: rampanın çevresindeki arazi, saha ekseninde (Unreal x, y; m). -%d + 20 i.\nconstexpr int32 PadGroundN = %d;\nconstexpr double PadGroundStep = 20.0;\nconst float PadGround[PadGroundN][PadGroundN] = {\n%s\n};\n'%(n*20,2*n+1,'\n'.join('	{ '+', '.join('%.2ff'%q for q in r)+' },' for r in Q)))
 print(max(map(max,G)),[G[12][i] for i in range(NX)])
 import sys
 if 'olc' in sys.argv:                                          # ölçü: ızgara ile gerçek arazi arasındaki en büyük fark, yollar ve sahalar boyunca

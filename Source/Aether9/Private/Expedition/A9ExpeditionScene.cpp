@@ -508,6 +508,19 @@ void AA9ExpeditionController::BuildHalcyon()
 	Many(TEXT("Direk"), T, 2500.f);
 }
 
+namespace
+{
+#include "A9PadGround.inl"
+	/** Rampanın çevresindeki arazinin yüksekliği, m (saha ekseni). Izgaranın dışı düzdür. */
+	double PadUp(double X, double Y)
+	{
+		const double U = X / PadGroundStep + PadGroundN / 2, W = Y / PadGroundStep + PadGroundN / 2;
+		if (U < 0.0 || W < 0.0 || U >= PadGroundN - 1.001 || W >= PadGroundN - 1.001) { return 0.0; }
+		const int32 i = static_cast<int32>(U), j = static_cast<int32>(W);
+		return FMath::BiLerp<double>(PadGround[j][i], PadGround[j][i + 1], PadGround[j + 1][i], PadGround[j + 1][i + 1], U - i, W - j);
+	}
+}
+
 void AA9ExpeditionController::BuildSite()
 {
 	auto Put = [this](const TCHAR* N, double X, double Y, double Z, double Yaw = 0.0, bool bShadow = true, double Scale = 1.0)
@@ -794,7 +807,7 @@ void AA9ExpeditionController::BuildSite()
 				auto Box = [&](double X0, double X1, double Y0, double Y1) { return X > X0 - M && X < X1 + M && Y > Y0 - M && Y < Y1 + M; };
 				if (Box(141.0, 162.0, 88.0, 104.0) || Box(100.0, 140.0, 10.0, 60.0) || Box(42.5, 52.0, -75.0, 196.0) || Box(36.0, 132.0, -142.0, -70.0) || Box(52.0, 97.0, 4.0, 120.0) || Box(52.0, 98.0, -70.0, -2.0) || Box(95.0, 146.0, 119.0, 172.0) || Box(50.0, 138.0, 119.0, 134.0) || Box(94.0, 104.0, -54.0, 6.0) || Box(20.0, 43.0, 50.0, 158.0) || Box(52.0, 70.0, 128.0, 162.0) || Box(130.0, 168.0, -50.0, 0.0) || Box(-64.0, 200.0, -6.0, 8.0)) { continue; }
 			}
-			T.Add(FTransform(FRotator(0, Yaw, 0), FVector(P.X, P.Y, Q.X < -90.0 ? 0.0 : A9Base::GroundUp(Q.X, -Q.Y)) * 100.0, FVector(Size)));   // x < -90: SILO-4 aşağıdadır, ağaç yüzeyde kalır
+			T.Add(FTransform(FRotator(0, Yaw, 0), FVector(P.X, P.Y, PadUp(P.X, P.Y)) * 100.0, FVector(Size)));   // x < -90: SILO-4 aşağıdadır, ağaç yüzeyde kalır
 		}
 		for (const FSpot& Spot : Spots)
 		{
