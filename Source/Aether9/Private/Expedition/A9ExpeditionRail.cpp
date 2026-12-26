@@ -460,7 +460,7 @@ void AA9ExpeditionController::TickRide(float Dt)
 
 FString AA9ExpeditionController::RailText(float K)
 {
-	if (K > 0.f) { Tr.bOut = false; Tr.Way = 1; Tr.Stops = 0; Tr.Wait = 0.0; Tr.V = RailCruise; Tr.S = K; }      // sınama: treni K. metreye koyar
+	if (K > 0.f) { Tr.bOut = false; Tr.Way = 1; Tr.Stops = 0; Tr.Wait = 0.0; Tr.V = RailCruise; Tr.S = K <= 1.f ? -250.0 : K; }      // sınama: treni K. metreye koyar; 1 = kasabadan girer, istasyonda durur
 	if (K < -1.f) { Tr.bOut = false; Tr.Way = -1; Tr.Stops = 1; Tr.Wait = 0.0; Tr.V = RailCruise; Tr.S = -K; }         // ters yönde: kasabaya girer
 	else if (K < 0.f) { Tr.Wait = FMath::Min(Tr.Wait, 0.5); }                          // beklemeyi bitirir
 	const FVector Me = InTunnelFrame(WalkAt);
