@@ -133,7 +133,7 @@ def govde(x,y,b,yaw):                                                          #
     for i in range(len(HK)-1):
         for k in range(ks):
             uv=[]
-            for a_,c_ in((k,i),(k+1,i),(k+1,i+1),(k,i+1)): t=abs((a_/ks*4)%2-1);w=max(HK[c_][0],.035);uv.append(((X_+W1*(.497+.052*t))/2048,(Y_+H1*(1-w))/2048))
+            for a_,c_ in((k,i),(k+1,i),(k+1,i+1),(k,i+1)): t=min(max(abs((a_/ks*2)%2-1)+.16*math.sin(c_*1.7+fa*9),0),1);w=max(HK[c_][0],.035);uv.append(((X_+W1*(.497+.052*t))/2048,(Y_+H1*(1-w))/2048))
             F.append(tuple(n0+j*(ks+1)+k_ for k_,j in((k,i),(k+1,i),(k+1,i+1),(k,i+1))));U.append(uv);M.append('OY_Bitki')
 def dik2(ad,x,y,b,yaw,n=2):
     global YB

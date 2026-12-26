@@ -32,13 +32,14 @@ namespace
 		{ -4.0, -2.6, 1.08, 1.20 }, { -4.0, -2.6, -1.20, -1.08 }, { -1.80, -0.95, 1.95, 3.65 }, { -1.70, -1.05, -4.1, -2.5 },
 		{ 22.0, 33.0, -31.6, -22.4 }, { 23.5, 31.0, -34.8, -31.6 }, { 21.8, 22.1, -31.6, -22.4 },
 		{ 15.1, 15.4, -12.4, -12.1 }, { 18.6, 18.9, -12.4, -12.1 }, { 15.1, 15.4, -15.9, -15.6 }, { 18.6, 18.9, -15.9, -15.6 },
-		{ -9.4, -8.6, 18.6, 19.4 }, { -6.3, -5.7, 21.7, 22.3 }, { -45.4, -44.8, -6.2, -5.4 }, { -0.7, 4.8, -14.6, -11.9 } };
+		{ -9.4, -8.6, 18.6, 19.4 }, { -6.3, -5.7, 21.7, 22.3 }, { -45.4, -44.8, -6.2, -5.4 }, { -0.7, 4.8, -14.6, -11.9 }, { 15.6, 19.8, -23.8, -21.0 } };
 	const double HomeTar[][2] = { { 0.0, 0.12 }, { 3.2, 0.07 }, { 4.5, 0.02 }, { 5.6, -0.05 }, { 6.9, -0.14 }, { 8.0, 0.0 } };
 	double HomeProfile(double W)
 	{
 		for (int32 i = 1; i < UE_ARRAY_COUNT(HomeTar); ++i) { if (W < HomeTar[i][0]) { return FMath::Lerp(HomeTar[i - 1][1], HomeTar[i][1], (W - HomeTar[i - 1][0]) / (HomeTar[i][0] - HomeTar[i - 1][0])); } }
 		return 0.0;
 	}
+	TAutoConsoleVariable<int32> CVarHomeStorm(TEXT("a9.EvHava"), -1, TEXT("Kasabada ve evde hava: -1 sırayla (her üçüncü yolculuk fırtınalı), 0 açık, 1 fırtına."));
 	TAutoConsoleVariable<float> CVarHomeHour(TEXT("a9.EvSaat"), -1.f, TEXT("Evde akşamın yeri: -1 kendiliğinden akar, 0 altın saat, 1 yıldızlı gece."));
 }
 
@@ -113,6 +114,7 @@ void AA9ExpeditionController::BuildHome()
 	}
 	One(TEXT("Kule"), HomePlace(17.0, -14.0), true);
 	One(TEXT("Kamyonet"), HomePlace(0.5, -13.2, 172.0), true);                      // Thomas'ın mavi-krem kamyoneti (Tools/a9_ev_kamyonet.py)
+	One(TEXT("Traktor"), HomePlace(18.6, -22.4, 160.0), true);                     // ahırın önünde (Tools/a9_ev_traktor.py)
 	One(TEXT("Posta"), HomePlace(-45.1, -6.1), false);
 	One(TEXT("Levha"), HomePlace(HomeRoad + 30.0, -5.2), false);
 	One(TEXT("Kova"), HomePlace(-1.2, -6.6, 90.0), false);
@@ -183,6 +185,7 @@ void AA9ExpeditionController::PassHome(int32 To)
 	else { PutWalker(FVector(At.X, At.Y, 0.0)); WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - Way)); WalkPitch = 0.f; WalkSpeed = FVector::ZeroVector; }
 	if (To == 2) { LayHome(HomeRoad + 8.0); } else { ClearHome(); }
 	if (To != 1) { ClearTown(); }
+	if (To == 0) { bEveningTrip = false; }
 	UE_LOG(LogA9Home, Display, TEXT("[A9] YOL %s, arac %d bisiklet %d"), To == 2 ? TEXT("ev") : (To == 1 ? TEXT("kasaba") : TEXT("us")), bDriving ? 1 : 0, bBike ? 1 : 0);
 }
 
@@ -193,6 +196,59 @@ float AA9ExpeditionController::HomeHour() const
 {
 	const float Set = CVarHomeHour.GetValueOnGameThread();
 	return Set >= 0.f ? FMath::Min(Set, 1.f) : FMath::Clamp((HomeFor - 120.f) / 600.f, 0.f, 1.f);
+}
+
+/** Kasabanın ve evin göğü: dört hava kuşağı (Tools/a9_ev_gok.py), fırtınada yağmur, şimşek ve uzaklığı kadar geç gelen gök gürültüsü. TickDawn'dan çağrılır. */
+void AA9ExpeditionController::TickEveningSky(float Dt)
+{
+	const bool bHere = (AtHome() || AtTown()) && Phase <= EA9ExPhase::Ascent;
+	if (!bHere)
+	{
+		if (EveningSky && EveningSky->IsVisible()) { EveningSky->SetVisibility(false); }
+		StormNow = 0.f; bEvening = false;
+		return;
+	}
+	if (!bEvening)
+	{
+		bEvening = true;
+		if (!bEveningTrip) { bEveningTrip = true; ++EveningTrips; }
+		BoltIn = 9.f; ThunderIn = -1.f; BoltFor = 9.f;
+	}
+	if (!EveningSky)
+	{
+		EveningSky = AddMesh(TEXT("/Engine/BasicShapes/Sphere"), Root, FTransform::Identity, false);
+		if (!EveningSky) { return; }
+		EveningSky->SetUsingAbsoluteLocation(true); EveningSky->SetUsingAbsoluteRotation(true); EveningSky->SetUsingAbsoluteScale(true);
+		EveningSky->SetWorldScale3D(FVector(56000.0));                                    // 28 km: her şeyin arkasında, uzay kubbesinin önünde
+		EveningSky->SetTranslucentSortPriority(-20);
+		if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_EV_Gok.M_EV_Gok"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { EveningSky->SetMaterial(0, M); }
+		else { UE_LOG(LogA9Home, Error, TEXT("[A9] EKSIK MALZEME: M_EV_Gok")); EveningSky->SetVisibility(false); }
+	}
+	const int32 Set = CVarHomeStorm.GetValueOnGameThread();
+	StormNow = (Set < 0 ? EveningTrips % 3 == 0 : Set > 0) ? 1.f : 0.f;
+	const float Hour = HomeHour(), Late = FMath::SmoothStep(0.35f, 0.62f, Hour), Night = FMath::SmoothStep(0.70f, 0.98f, Hour), Calm = 1.f - StormNow;
+	EveningSky->SetVisibility(true);
+	EveningSky->SetWorldLocation(Camera->GetComponentLocation());
+	const float Weight[] = { Calm * (1.f - Late), StormNow * (1.f - Late), Calm * Late * (1.f - Night), StormNow * Late };      // altın saat, fırtına, alacakaranlık, yağmurlu gece; açık gecede yıldızlar kalır
+	for (int32 i = 0; i < 4; ++i) { EveningSky->SetCustomPrimitiveDataFloat(i, Weight[i]); }
+	EveningSky->SetCustomPrimitiveDataFloat(4, static_cast<float>(FMath::Atan2(SunL.Y, SunL.X)));
+	float Flash = 0.f;
+	if (StormNow > 0.f)
+	{
+		BoltIn -= Dt; BoltFor += Dt;
+		if (BoltIn <= 0.f)
+		{
+			BoltIn = FMath::FRandRange(11.f, 27.f); BoltFor = 0.f;
+			BoltAt = FMath::FRandRange(-PI, PI);
+			BoltKm = FMath::FRandRange(1.1f, 5.0f);
+			ThunderIn = BoltKm / 0.343f;                                                   // ses kilometreyi üç saniyede alır
+		}
+		if (BoltFor < 0.7f) { Flash = FMath::Exp(-BoltFor * 9.f) + 0.7f * FMath::Exp(-FMath::Abs(BoltFor - 0.16f) * 30.f) + 0.5f * FMath::Exp(-FMath::Abs(BoltFor - 0.30f) * 26.f); }
+		if (ThunderIn > 0.f && (ThunderIn -= Dt) <= 0.f) { PlayOne(BoltKm < 1.9f ? TEXT("/Game/Aether9/Expedition/Audio/SW_EV_Gok0") : BoltKm < 3.4f ? TEXT("/Game/Aether9/Expedition/Audio/SW_EV_Gok1") : TEXT("/Game/Aether9/Expedition/Audio/SW_EV_Gok2"), FMath::Clamp(1.15f - 0.17f * BoltKm, 0.25f, 0.95f) * (UnderRoof() ? 0.6f : 1.f), FMath::FRandRange(0.93f, 1.06f)); }
+	}
+	EveningSky->SetCustomPrimitiveDataFloat(5, Flash);
+	EveningSky->SetCustomPrimitiveDataFloat(6, BoltAt);
+	EveningSky->SetCustomPrimitiveDataFloat(7, 1.f / FMath::Max(BoltKm, 1.f));
 }
 
 void AA9ExpeditionController::TickHome(float Dt)

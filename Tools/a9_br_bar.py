@@ -60,7 +60,7 @@ A[:,:,3]=np.where((A[:,:,3]>40)&(A[:,:,3]<62),62,A[:,:,3]);cv2.imwrite(K+'T_BA_E
 def bol(ad,a,b,k=2): x,y,w,h=Y[ad];return((x+k+min(max(a,0),1)*(w-2*k))/4096,(y+k+min(max(b,0),1)*(h-2*k))/2048)
 exec(h0[h0.index('exec(k0[k0.index("def don(a)")'):h0.index("dose_('terra'")])
 # ---- kabuk
-dose_('karo',(-HX,-HY,0),(1,0,0),(0,1,0),2*HX,2*HY,3.4,1.84)          # parke: sahibin son zemin listesi bara tahta yazar;izgara('tavan',(-HX,HY,ZT),(1,0,0),(0,-1,0),2*HX,2*HY,1.2)
+dose_('karo',(-HX,-HY,0),(1,0,0),(0,1,0),2*HX,2*HY,3.4,1.84);izgara('tavan',(-HX,HY,ZT),(1,0,0),(0,-1,0),2*HX,2*HY,1.2)          # parke: sahibin son zemin listesi bara tahta yazar
 dose_('lambri',(-HX,-HY,0),(1,0,0),(0,0,1),7.4,ZT,1.34,1.45)
 def briket(o,u,L):                                                          # iki tonlu briket (resim): altı zeytin, üstü krem; süpürgelik lastik
     o=np.array(o,float);dose_('briket_a',o,u,(0,0,1),L,.8,.8,.8);dose_('briket_b',o+(0,0,.8),u,(0,0,1),L,.4,.8,.8);dose_('briket',o+(0,0,1.2),u,(0,0,1),L,ZT-1.2,.8,.8)

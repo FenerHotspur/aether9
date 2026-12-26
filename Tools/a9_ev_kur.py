@@ -51,6 +51,29 @@ float n1=q.b(float3(m*.42,1.)),n2=q.n(float3(m*2.3,2.)),n3=q.b(float3(m*.09,3.))
     m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.9),'MP_ROUGHNESS');m.cik(m.n('Constant',r=0.),'MP_SPECULAR');m.cik(m.h('return s.rgb*0.;',s=(s,'RGBA')),'MP_BASE_COLOR');m.cik(m.h('return s.a*1.25;',M1,s=(s,'RGBA')),'MP_OPACITY_MASK')
     m.cik(m.h(GUR+'float3 nw=float3(0.,0.,1.);'+HAVA+'float l0=dot(s.rgb,float3(.3,.59,.11));float3 c=max(lerp(l0.xxx,s.rgb,1.22),0.);float ye=saturate((s.g-max(s.r*.94,s.b))*14.);c*=lerp(float3(1.12,1.12,1.10),float3(1.12,1.50,.86),ye);float ci=saturate((max(s.r,max(s.g,s.b))-.30)*4.)*(1.-ye);am=lerp(float3(.50,.56,.54),float3(.030,.040,.070),Safak.x);float kb=step(uv.x,-.5);float yk=lerp(saturate(uv.x*5./9.),1.,kb);float is_=lerp(.45,1.,yk);float3 S=normalize(SunDir.xyz);float3 V=normalize(wp-cam);float g=.50+.80*pow(saturate(dot(V,S)*.5+.5),3.);float3 e=c*am*(.55+.45*yk)+c*float3(1.36,1.12,.66)*g*is_*(1.-Safak.x);e=lerp(e,c*(am*1.1+float3(1.9,1.7,1.3)*(1.-Safak.x)),saturate(max(ci*.75,kb)));return (e*T+pus*(1.-T)*.92)*Nit.x;',s=(s,'RGBA'),wp=wp,cam=cam,uv=u1,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR')
     m.cik(m.h('if(uv.x<-.5){float w=-uv.x-1.;float f=uv.y*6.28;float ac=sin(t*(19.+6.*uv.y)+f*9.)*saturate(.55+.9*sin(t*1.7+f));return float3(sin(t*.8+f)*90.+sin(t*2.1+f*3.)*26.,cos(t*.63+f*2.)*70.,sin(t*1.3+f*4.)*34.)+float3(0.,0.,ac*w*4.6);}float h=max(uv.x,0.);float e=.55+.45*sin(t*.23+p.x*.0004+p.y*.0003);float a=sin(t*.9+uv.y*6.28+p.x*.002)*.6+sin(t*2.3+uv.y*17.+p.y*.004)*.25;float ti=sin(t*7.3+p.x*.05+p.z*.07)*.10;return float3(a+ti,a*.6-ti,-abs(a)*.08)*min(h*h*9.,h*16.)*e;',t=tm,p=wp,uv=u1),'MP_WORLD_POSITION_OFFSET');m.bit()
+@adim('Akşam göğü')
+def _():
+    # sahibin dört göğü çepeçevre (Tools/a9_ev_gok.py); yalnız kasaba ve evde yüklenir
+    G_=[]
+    for ad in('GokAltin','GokFirtina','GokAlaca','GokGece','Simsek'):
+        t=iceri(P+'Kaynak_Varliklar/Paket/Gok/T_EV_%s.png'%ad,'Textures','T_EV_'+ad)
+        for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,compression_no_alpha=True,max_texture_size=4096 if ad!='Simsek' else 1024,address_x=unreal.TextureAddress.TA_WRAP if ad!='Simsek' else unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): t.set_editor_property(k,v)
+        eal.save_loaded_asset(t);G_.append(t)
+    m=Mat('M_EV_Gok','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
+    par=lambda ad,i:m.n('ScalarParameter',parameter_name=ad,default_value=1. if i==0 else 0.,use_custom_primitive_data=True,primitive_data_index=i)
+    w=[par('A%d'%i,i) for i in range(4)];gy=par('Gunes',4);fl=par('Cak',5);sa=par('SimYon',6);yk=par('SimYakin',7)
+    KU='float3 d=normalize(wp-cam);float az=atan2(d.y,d.x);float el=asin(clamp(d.z,-1.,1.));'
+    O_=[m.n('TextureObject',texture=t) for t in G_]
+    m.cik(m.h(KU+'''SamplerState B=View.MaterialTextureBilinearWrapedSampler;float2 u=float2((az-gy)/6.2831853,1.-saturate(el/1.0471976)*.998-.001);
+float3 s=0.;[branch]if(w0>.001)s+=t0.SampleLevel(B,u,0.).rgb*w0;[branch]if(w1>.001)s+=t1.SampleLevel(B,u,0.).rgb*w1;[branch]if(w2>.001)s+=t2.SampleLevel(B,u,0.).rgb*w2*.62;[branch]if(w3>.001)s+=t3.SampleLevel(B,u,0.).rgb*w3*.55;s/=max(w0+w1+w2+w3,.001);
+float l=max(s.r,max(s.g,s.b));s*=1.+3.5*pow(saturate(l),9.);
+[branch]if(fl>.002){float a=az-sa;a-=6.2831853*floor(a/6.2831853+.5);s+=s*float3(3.2,3.5,4.6)*fl*exp(-a*a*1.6)*exp(-max(el,0.)*1.4);float k=max(yk,.25);float2 su=float2(.5+a/(.62*k),1.-el/(.70*k));if(all(su>0.)&&all(su<1.)){float3 b=t4.SampleLevel(B,su,0.).rgb;s+=b*b*float3(7.,7.4,9.5)*saturate(fl*1.6);}}
+return s*1.12*Nit.x;''',t0=O_[0],t1=O_[1],t2=O_[2],t3=O_[3],t4=O_[4],w0=w[0],w1=w[1],w2=w[2],w3=w[3],gy=gy,fl=fl,sa=sa,yk=yk,wp=wp,cam=cam,mp=('Nit',)),'MP_EMISSIVE_COLOR')
+    m.cik(m.h('float el=normalize(wp-cam).z;return saturate(w0+w1+w2+w3)*smoothstep(-.03,-.005,el);',M1,w0=w[0],w1=w[1],w2=w[2],w3=w[3],wp=wp,cam=cam),'MP_OPACITY');m.bit()
+    for i in range(3):
+        t=unreal.AssetImportTask()
+        for k,v in dict(filename=P+'Kaynak_Varliklar/08_Ses/Expedition/SW_EV_Gok%d.wav'%i,destination_path=EX+'Audio',automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
+        unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t]);eal.does_asset_exist(EX+'Audio/SW_EV_Gok%d'%i) or R['hata'].append('ses SW_EV_Gok%d'%i)
 @adim('Kir ve izler')
 def _():
     # yağ, lastik, pas: çarpan malzeme, gölgede de doğru durur; yaprak: kesmeli, ışık alır (Tools/a9_dv_kir.py)

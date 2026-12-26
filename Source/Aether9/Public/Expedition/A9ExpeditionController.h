@@ -452,6 +452,11 @@ private:
 	void LayHome(double X);
 	void PassHome(int32 To);
 	void TickHome(float Dt);
+	void TickEveningSky(float Dt);
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> EveningSky;
+	int32 EveningTrips = 0;
+	bool bEvening = false, bEveningTrip = false;
+	float StormNow = 0.f, BoltIn = 9.f, BoltFor = 9.f, BoltAt = 0.f, BoltKm = 2.f, ThunderIn = -1.f;
 	void PutAtHome(double X, double Y);
 	bool AtHome() const;
 	float HomeHour() const;

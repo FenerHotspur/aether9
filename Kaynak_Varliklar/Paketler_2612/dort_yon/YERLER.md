@@ -7,3 +7,5 @@
 - 07: ozalit ve kart destesi atölyeye; gerçek görev armaları ve NASA yazıları kullanılmaz.
 - 08: menü lokantaya, harita ve broşür arabaya/bakkala, makbuz motele, kartpostal bakkala; müze bileti müzeye.
 - 09 gökler: evin altın saati, fırtınası, şafağı, yağmurlu gecesi. 10: şimşek, sis, bulut.
+- 11 montaj binası: üssün ufkundaki büyük bina bununla ölçülür. 12 ekose gömlekli adam: Thomas (evde aynada/fotoğrafta; oyuncu gövdesi yok) ve kasaba halkı. 13 mühendis: görev kontrol personelinin giysisi.
+- 14: VU metre teyp ve telsizlere (ibreler gerçek sese bağlı), polaroid eve, pirinç plaka kapılara. 15: delikli tavan ve ızgaralar üs odalarına, radyatör ve priz evlere.

@@ -1444,7 +1444,7 @@ void AA9ExpeditionController::TickGrounds(float Dt)
 	const double Alt = Sim.EarthAltitude();
 	if (Cumulus)
 	{
-		const float Seen = bFairDay ? 1.f - static_cast<float>(FMath::SmoothStep(250.0, 900.0, Alt)) : 0.f;       // roket yükselirken resim olduğu anlaşılmadan söner
+		const float Seen = bFairDay && !bEvening ? 1.f - static_cast<float>(FMath::SmoothStep(250.0, 900.0, Alt)) : 0.f;       // roket yükselirken resim olduğu anlaşılmadan söner
 		Cumulus->SetVisibility(Seen > 0.01f);
 		Cumulus->SetCustomPrimitiveDataFloat(0, Seen);
 	}
@@ -1468,6 +1468,7 @@ void AA9ExpeditionController::TickGrounds(float Dt)
 
 void AA9ExpeditionController::TickDawn()
 {
+	TickEveningSky(GetWorld()->GetDeltaSeconds());
 	const double Alt = Sim.EarthAltitude();
 	// Rampada güneş ufkun altındadır. Roket yükseldikçe Dünya'nın gölgesinden çıkar: 9 km'de gün ışığı.
 	float Want = 0.f;
@@ -1479,14 +1480,14 @@ void AA9ExpeditionController::TickDawn()
 	if (Morning < 0) { static int32 Seen = 0; Morning = (Seen++ + 1) % 2; UE_LOG(LogA9Expedition, Display, TEXT("[A9] Kalkış sabahı: %s"), Morning ? TEXT("gündüz") : TEXT("şafak")); }
 	const bool bDayTime = Morning == 1 && !bClearDawn && CVarDawn.GetValueOnGameThread() < 0.f && CVarSky.GetValueOnGameThread() == 0;
 	if (bDayTime && Phase <= EA9ExPhase::Ascent) { Want = 0.f; }
-	if ((AtHome() || AtTown()) && CVarDawn.GetValueOnGameThread() < 0.f) { Want = FMath::Lerp(0.20f, 1.f, FMath::SmoothStep(0.25f, 1.f, HomeHour())); }
+	if ((AtHome() || AtTown()) && CVarDawn.GetValueOnGameThread() < 0.f) { Want = FMath::Lerp(0.20f, 1.f, FMath::SmoothStep(0.25f, 1.f, HomeHour())); Want = FMath::Max(Want, 0.62f * StormNow); }
 	Dawn = Want;
 	bFairDay = bDayTime && Phase <= EA9ExPhase::Ascent;
 	SetParam(TEXT("Safak"), Dawn);
 	const bool bPad = Phase <= EA9ExPhase::Ascent;
 	const int32 Sky = bDayTime || bClearDawn ? 3 : CVarSky.GetValueOnGameThread();
-	const bool bFlakes = Sky == 2 || (Sky == 0 && bSnow);
-	const float Falling = !bPad || Sky == 3 ? 0.f : Wet * (1.f - static_cast<float>(FMath::SmoothStep(1700.0, 2300.0, Alt)));      // bulut tabanı 2,2 km
+	const bool bFlakes = !bEvening && (Sky == 2 || (Sky == 0 && bSnow));
+	const float Falling = bEvening ? 0.85f * StormNow : !bPad || Sky == 3 ? 0.f : Wet * (1.f - static_cast<float>(FMath::SmoothStep(1700.0, 2300.0, Alt)));      // bulut tabanı 2,2 km
 	SetParam(TEXT("Yagis"), Falling);
 	SetParam(TEXT("Karli"), bFlakes ? 1.f : 0.f);
 	if (Rain && RainMID)

@@ -59,3 +59,6 @@ After committing game work: run `python3 website/tools/audit_commits.py --write`
 records in `website/data/commit_ledger.json` (summary, area, verification, limits — never claim a
 test that did not happen; physical hardware only with written evidence), write one dev log update
 per group, then push. CI rebuilds, deploys and verifies https://fenerhotspur.github.io/aether9/.
+
+## SILO-4 (owner's decision, 2026-12-26)
+"Bu Silo 4 bizim meydan okuma alanımız, orası mükemmel olmalı her anlamda, oyuncu oradan ayrılmak istememeli." SILO-4 is the showpiece of the Earth base: light, surfaces, sound, things to touch and a story worth staying for. Compare every change with the pictures taken in game before it.
