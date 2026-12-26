@@ -79,7 +79,7 @@ namespace
 	struct FCar { const TCHAR* Name; double Half, Bogie; };
 	const FCar Consist[] = { { TEXT("E8"), 8.75, 5.4 }, { TEXT("Yolcu"), 13.0, 9.0 }, { TEXT("Yemek"), 13.0, 9.0 }, { TEXT("Yatak"), 13.0, 9.0 }, { TEXT("Gozlem"), 12.9, 9.0 } };
 	constexpr int32 CarN = UE_ARRAY_COUNT(Consist);
-	constexpr double Cruise = 17.9, Pull = 0.32, Brake = 0.62, Panic = 1.25;       // m/s (40 mil/saat), m/s²: yolcu treninin olağan ve imdat freni
+	constexpr double RailCruise = 17.9, RailPull = 0.32, RailBrake = 0.62, RailPanic = 1.25;       // m/s (40 mil/saat), m/s²: yolcu treninin olağan ve imdat freni
 	struct FTrain
 	{
 		double S = -340.0, V = 0.0, Wait = 20.0, Joint = 0.0, Horn = 0.0;
@@ -201,7 +201,7 @@ void AA9ExpeditionController::PoseTrain()
 		double Yaw = FMath::RadiansToDegrees(FMath::Atan2(F.Y - B.Y, F.X - B.X));
 		if (i == CarN - 1) { Yaw += 180.0; }                                       // gözlem vagonunun yuvarlak ucu arkadadır
 		const FVector2D Mid = (F + B) * 0.5;
-		const double Rock = FMath::Min(Tr.V / Cruise, 1.0) * 0.22 * FMath::Sin(Clock * 2.3 + i * 1.9);      // derece
+		const double Rock = FMath::Min(Tr.V / RailCruise, 1.0) * 0.22 * FMath::Sin(Clock * 2.3 + i * 1.9);      // derece
 		M->SetRelativeLocationAndRotation(RailUe(FVector(Mid.X, Mid.Y, RailRaise + RailTop)), FRotator(0.0, -Yaw, Rock));
 	}
 }
@@ -244,7 +244,7 @@ void AA9ExpeditionController::TickRail(float Dt)
 	if (Tr.bOut)
 	{
 		Tr.Wait -= Dt;
-		if (Tr.Wait <= 0.0) { Tr.bOut = false; Tr.S = Tr.Way > 0 ? -RailBack + 14.0 : RailLen + 368.0; Tr.V = Cruise; Tr.Stops = 0; UE_LOG(LogA9Rail, Display, TEXT("[A9] TREN geliyor, yon %d"), Tr.Way); }
+		if (Tr.Wait <= 0.0) { Tr.bOut = false; Tr.S = Tr.Way > 0 ? -RailBack + 14.0 : RailLen + 368.0; Tr.V = RailCruise; Tr.Stops = 0; UE_LOG(LogA9Rail, Display, TEXT("[A9] TREN geliyor, yon %d"), Tr.Way); }
 	}
 	else
 	{
@@ -257,10 +257,10 @@ void AA9ExpeditionController::TickRail(float Dt)
 		if (Tr.Horn > 0.0) { Tr.Horn -= Dt; }
 		if (bMan && Tr.V > 0.3 && Tr.Horn <= 0.0) { Tr.Horn = 4.5; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DM_Korna"), static_cast<float>(FMath::Clamp(60.0 / FMath::Max(Ahead, 30.0), 0.12, 1.0))); }
 		if (bMan) { Gap = FMath::Min(Gap, Ahead - 9.0); }
-		double Want = FMath::Min(Cruise, FMath::Sqrt(FMath::Max(0.0, 2.0 * (bMan ? Panic * 0.85 : Brake * 0.9) * Gap)));
+		double Want = FMath::Min(RailCruise, FMath::Sqrt(FMath::Max(0.0, 2.0 * (bMan ? RailPanic * 0.85 : RailBrake * 0.9) * Gap)));
 		if (Tr.Wait > 0.0) { Tr.Wait -= Dt; Want = 0.0; if (Tr.Wait <= 0.0) { ++Tr.Stops; } }
 		const double Was = Tr.V;
-		Tr.V = Want > Tr.V ? FMath::Min(Want, Tr.V + Pull * (1.0 - 0.6 * Tr.V / Cruise) * Dt) : FMath::Max(Want, Tr.V - (bMan ? Panic : Brake) * Dt);
+		Tr.V = Want > Tr.V ? FMath::Min(Want, Tr.V + RailPull * (1.0 - 0.6 * Tr.V / RailCruise) * Dt) : FMath::Max(Want, Tr.V - (bMan ? RailPanic : RailBrake) * Dt);
 		if (Tr.Wait <= 0.0 && Tr.Stops < 2 && !bMan && Tr.V < 0.06 && (Stop - Tr.S) * Tr.Way < 0.8) { Tr.V = 0.0; Tr.Wait = 45.0; UE_LOG(LogA9Rail, Display, TEXT("[A9] TREN durdu, yer %.1f, durak %d"), Tr.S, Tr.Stops); }
 		Tr.bHalt = bMan && Tr.V < 0.05;
 		Tr.S += Tr.Way * Tr.V * Dt;
@@ -269,14 +269,14 @@ void AA9ExpeditionController::TickRail(float Dt)
 		const double Far = FMath::Sqrt(FMath::Square(S - Near) + W * W);
 		Tr.Joint += Tr.V * Dt;
 		if (Tr.Joint > 11.9) { Tr.Joint -= 11.9; if (Far < 90.0) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DM_Ek_%d"), FMath::RandRange(0, 2)), static_cast<float>(0.8 / FMath::Max(1.0, Far / 5.0)), FMath::FRandRange(0.94f, 1.06f)); if (Far < 12.0) { A9Gamepad::Kick(this, 0.12f, 0.05f); } } }
-		const double Load = FMath::Clamp((Tr.V - Was) / FMath::Max(Dt, 0.001f) / Pull, 0.0, 1.0), Loco = FMath::Abs(S - Tr.S);
+		const double Load = FMath::Clamp((Tr.V - Was) / FMath::Max(Dt, 0.001f) / RailPull, 0.0, 1.0), Loco = FMath::Abs(S - Tr.S);
 		auto Vol = [this](int32 i, double V, float Pitch) { if (RailLoop.IsValidIndex(i) && RailLoop[i]) { RailLoop[i]->SetVolumeMultiplier(FMath::Max(0.001f, FMath::FInterpTo(RailLoop[i]->VolumeMultiplier, static_cast<float>(V), GetWorld()->GetDeltaSeconds(), 3.f))); RailLoop[i]->SetPitchMultiplier(Pitch); } };
 		Tr.Horn = FMath::Max(Tr.Horn, 0.0);
-		RailNotch = FMath::FInterpTo(RailNotch, static_cast<float>(0.30 + 0.70 * FMath::Max(Load, Tr.V / Cruise * 0.45)), Dt, 0.6f);      // devir ağır değişir
+		RailNotch = FMath::FInterpTo(RailNotch, static_cast<float>(0.30 + 0.70 * FMath::Max(Load, Tr.V / RailCruise * 0.45)), Dt, 0.6f);      // devir ağır değişir
 		Vol(0, 0.95 / FMath::Max(1.0, FMath::Sqrt(Loco * Loco + W * W) / 9.0), 0.72f + 0.95f * RailNotch);
-		Vol(1, 0.7 * FMath::Min(Tr.V / 9.0, 1.0) / FMath::Max(1.0, Far / 6.0), static_cast<float>(0.7 + 0.35 * Tr.V / Cruise));
+		Vol(1, 0.7 * FMath::Min(Tr.V / 9.0, 1.0) / FMath::Max(1.0, Far / 6.0), static_cast<float>(0.7 + 0.35 * Tr.V / RailCruise));
 		Vol(2, (Was - Tr.V > 0.2 * Dt && Tr.V > 0.4 && Tr.V < 7.0 ? 0.45 : 0.0) / FMath::Max(1.0, Far / 6.0), static_cast<float>(0.9 + 0.02 * Tr.V));
-		if (Far < 14.0 && Tr.V > 2.0) { A9Gamepad::SetHum(this, static_cast<float>(0.10 * FMath::Min(Tr.V / Cruise, 1.0) * (1.0 - Far / 14.0))); }
+		if (Far < 14.0 && Tr.V > 2.0) { A9Gamepad::SetHum(this, static_cast<float>(0.10 * FMath::Min(Tr.V / RailCruise, 1.0) * (1.0 - Far / 14.0))); }
 		const double Gone = Tr.Way > 0 ? Tr.S - TrainLen() - (RailLen + 360.0) : (-RailBack + 10.0) - (Tr.S + TrainLen());
 		if (Gone > 0.0) { Tr.bOut = true; Tr.Way = -Tr.Way; Tr.Wait = 70.0; Tr.V = 0.0; }
 	}
@@ -301,7 +301,7 @@ void AA9ExpeditionController::PutOnRail(double S, double W, bool bBack)
 
 FString AA9ExpeditionController::RailText(float K)
 {
-	if (K > 0.f) { Tr.bOut = false; Tr.Way = 1; Tr.Stops = 0; Tr.Wait = 0.0; Tr.V = Cruise; Tr.S = K; }      // sınama: treni K. metreye koyar
+	if (K > 0.f) { Tr.bOut = false; Tr.Way = 1; Tr.Stops = 0; Tr.Wait = 0.0; Tr.V = RailCruise; Tr.S = K; }      // sınama: treni K. metreye koyar
 	if (K < 0.f) { Tr.Wait = FMath::Min(Tr.Wait, 0.5); }                          // beklemeyi bitirir
 	const FVector Me = InTunnelFrame(WalkAt);
 	double S, W;

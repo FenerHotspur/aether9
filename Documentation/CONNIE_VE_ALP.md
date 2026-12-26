@@ -14,6 +14,10 @@
 | 6 | İstasyon | Tren kalkar | Korkuluğa STAY |
 Öpüşmeyle biter, kapı kapanır. Puan, kalp simgesi, diyalog ağacı yok. İlgisiz oyuncu hiçbir şey kaçırmaz.
 
+## Nasıl başlar (sahibin sorusu 23:04)
+Mart 1969, salı, 23.40, fırtına; santral susar, yalnız masa lambası yanar. Thomas iki yıldır her hafta BOŞ zarf getirir, Connie bilir ve söylemez. Connie alışkanlıkla vurur: WRITE SOMETHING. ANYTHING. Thomas'ın parmağı kendiliğinden cevap verir: DEAR. "Ne zamandan beri?" "Salıdan beri." "Hangi salı?" "...Altmış yedi." Connie kâğıt iter, lambayı yaklaştırır; Thomas ilk gerçek mektubunu Nora'ya yazar.
+Oynanış: tek tuş, kısa/uzun basış gerçek Mors. Mors bilmek gerekmez (beklenen harfin işareti basış ritminden tamamlanır); vurmazsa sahne kapanır, ertesi salı yine gelir. Kaçırılmaz, kilitlemez.
+
 ---
 # Connie ve Alp: üssün aşk hikâyesi (sahibin isteği, 26 Aralık 2026 22:25: "hikaye kur, ilişkimiz olsun, flört")
 Oyuncu, Huey pilotu **Alp Bayram**'dır (kurgusal, 31). Neden Thomas değil: Thomas evli, kızı Nora 18 yaşında; "ışığı açık bırak" hikâyesi onun evine dönüşüdür. Thomas burada beceriksiz arabulucudur.
