@@ -659,7 +659,7 @@ void AA9ExpeditionController::TickPassing(bool bBlocked, float Dt)
 		if (Far > 95.0) { return; }                 // uzaktayken ses kanalı tutulmaz
 		for (int32 i = 0; i < 4; ++i)
 		{
-			USoundWave* W = LoadObject<USoundWave>(nullptr, *Asset(FString(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_")) + Names[i]), nullptr, LOAD_NoWarn | LOAD_Quiet);
+			USoundWave* W = LoadObject<USoundWave>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_%s.SW_DV_%s"), Names[i], Names[i]), nullptr, LOAD_NoWarn | LOAD_Quiet);
 			if (!W) { UE_LOG(LogA9Walk, Error, TEXT("[A9] EKSIK SES: SW_DV_%s"), Names[i]); }
 			UAudioComponent* C = Pass[i] = NewObject<UAudioComponent>(this);
 			if (W) { if (i < 3) { W->bLooping = true; } C->SetSound(W); }

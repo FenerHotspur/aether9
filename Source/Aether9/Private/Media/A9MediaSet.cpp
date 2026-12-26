@@ -303,7 +303,9 @@ void UA9MediaSet::Show(float Dt)
 		double In = FMath::Fmod(T + Best * 37.0, All);
 		int32 k = 0;
 		for (; k < Air.Num() - 1; ++k) { const double D = (Wave[k] ? Wave[k]->GetDuration() : 1.0) + Gap; if (In < D) { break; } In -= D; }
-		Picture = S.Shows[Air[k]].Picture;
+		// Sözsüz kanal görüntü ister: müzik çalarken deneme resmi ile film şeritleri onar saniye döner (şeritler oyun saatiyle aynı anda başlar).
+		const int32 Reel = static_cast<int32>(FMath::Fmod(T / 10.0, 5.0));
+		Picture = bTv && S.Shows[Air[k]].Kind == TEXT('M') ? (Reel ? 9 + Reel : 0) : S.Shows[Air[k]].Picture;
 		if (Now != Air[k] || NowStation != Best)
 		{
 			Now = Air[k]; NowStation = Best;

@@ -37,8 +37,14 @@ A|19571004|19691231|0|(A thin, steady beep.)|THE SOUND OF SPUTNIK 1
 A|19621022|19691231|1|Good evening, my fellow citizens. This government, as promised, has maintained the closest surveillance of the Soviet military buildup on the island of Cuba.|PRESIDENT KENNEDY, 22 OCTOBER 1962
 A|19681224|19691231|1|And from the crew of Apollo 8, we close with good night, good luck, a merry Christmas, and God bless all of you, all of you on the good Earth.|APOLLO 8, 24 DECEMBER 1968
 @TV4|T|2|4|CHANNEL 4
-S|19690701|19691231|1|You are looking at a live picture from Cape Halcyon. Nothing is moving. That is good. When it moves, you will know.|
-S|19690701|19691231|2|This is where they are going. It is two hundred and thirty-nine thousand miles away. We are told that the last mile is the interesting one.|
-S|19690701|19691231|1|If you have just joined us, nothing has happened yet. If you have been here all night, we thank you, and so does the kettle.|
+S|19690701|19690716|1|You are looking at a live picture from Cape Halcyon. Nothing is moving. That is good. When it moves, you will know.|
+S|19690701|19690719|2|This is where they are going. It is two hundred and thirty-nine thousand miles away. We are told that the last mile is the interesting one.|
+S|19690701|19690716|1|If you have just joined us, nothing has happened yet. If you have been here all night, we thank you, and so does the kettle.|
+S|19690701|19690716|10|These pictures were taken before dawn. The rocket does not mind being looked at. It has had a great deal of practice.|
+S|19690701|19691231|11|This is launch control. Every person here has the same job. It is to notice.|
+S|19690716|19690716|12|This is the crew, on film. The real one is having breakfast. We are told it was eggs.|
+S|19690701|19691231|13|It began in the snow, in 1957, with a rocket the size of a bus. The rockets have grown since. So has the question.|
+S|19690720|19690721|14|The picture is poor. It has come a long way.|
+S|19690720|19690721|14|We have been asked to describe what we are seeing. It is a man, standing on the Moon. We do not have a second sentence.|
 @TV9|T|2|9|CHANNEL 9
 M|KLS_Bach_Prelude
