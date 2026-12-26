@@ -11,7 +11,7 @@ IZF=P+'Saved/A9_Kur_Izler.json'
 try: IZ=json.load(open(IZF,encoding='utf-8'))
 except Exception: IZ={'dosya':{},'malzeme':{}}
 TOHUM=__import__('time').time()<1798300000                              # 26 Aralık 18:46'ya kadar: izi olmayan ama projede duran varlık son koşudakiyle aynı sayılır (son koşudan beri değişenler ZORLA'da)
-ZORLA={'M_DV_Sedan'}
+ZORLA={'M_DV_Sedan','M_EV_Cim','M_KB_ParkCim'}
 AYNI=set();SAYI={'mal_ayni':0,'mal_yeni':0,'dosya_ayni':0,'dosya_yeni':0}
 def izyaz():
     json.dump(IZ,open(IZF+'.yeni','w',encoding='utf-8'));os.replace(IZF+'.yeni',IZF);R['iz']=dict(SAYI)
