@@ -6191,3 +6191,9 @@ Turn off the tap	Luk for hanen
 Put on a weight	Læg et lod på
 Take the weights off	Tag lodderne af
 Eighteen point four grams. That's a very small beach.	Atten komma fire gram. Det er en meget lille strand.
+Drive the forklift	Kør gaffeltrucken
+Forks up	Gafler op
+Forks down	Gafler ned
+Open the crate	Åbn kassen
+Close the crate	Luk kassen
+All that wood. One cup.	Alt det træ. Én kop.

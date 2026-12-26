@@ -6191,3 +6191,9 @@ Turn off the tap	Musluğu kapat
 Put on a weight	Ağırlık koy
 Take the weights off	Ağırlıkları al
 Eighteen point four grams. That's a very small beach.	On sekiz virgül dört gram. Çok küçük bir plaj.
+Drive the forklift	Forklifti sür
+Forks up	Çatal yukarı
+Forks down	Çatal aşağı
+Open the crate	Sandığı aç
+Close the crate	Sandığı kapat
+All that wood. One cup.	Bu kadar tahta. Bir fincan.

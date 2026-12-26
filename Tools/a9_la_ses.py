@@ -7,5 +7,5 @@ u=1.3
 while u<L:                                                                   # damla: kısa, tiz, sonra küçük bir çan
     i=int(u*SR);m=min(int(.16*SR),n-i);w=np.arange(m)/SR;f0=r.uniform(900,1300);x[i:i+m]+=.16*np.sin(2*np.pi*(f0*w+2600*w*w))*np.exp(-w/.020)+.05*np.sin(2*np.pi*f0*2.3*w)*np.exp(-w/.045);u+=r.uniform(2.6,3.4)
 m=int(2*SR);w=np.linspace(0,1,m)**.5;y=x[:n-m].copy();y[:m]=y[:m]*w+x[n-m:]*w[::-1];yaz('SW_LA_Oda',y,-18)
-S=("Eighteen point four grams.|That's a very small beach.",)
+S=("Eighteen point four grams.|That's a very small beach.","All that wood.|One cup.")
 _e=_s[_s.index("exec(open(os.path.join(B,'a9_tom_ses.py')"):_s.index('# ---- interkom')];exec(_e.replace("SW_EL_Tom_%d","SW_LA_Tom_%d"))

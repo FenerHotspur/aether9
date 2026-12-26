@@ -32,3 +32,6 @@ Kural: tek eşya, tek tuş (E / X), görülen, duyulan ve elde hissedilen tek so
 | Bakım merdiveni | İtilir ve çıkılır | - | bekliyor |
 | Kapsül: koltuk, kemer, panel, kumandalar, tutamak, hortum | Kemer çözülür, sigorta basılır, çubukla oynar, elle çekilir, mavi maviye takılır | - | bekliyor |
 | Ay: SNAP-27, sismometre, lazer yansıtıcı | Yakıt takılır, kabarcık ortalanır, ışık 2,5 saniyede döner | ısı, eğim, ışık hızı | Dünya'dan sonra |
+| Hava kanalı ve menfez | Kanat çevrilir, üfleme kısılır | debi, ses | bekliyor |
+| Camlı bölme | Arkası görünür, ses boğuk geçer | ses geçirme | bekliyor |
+| Beton zemin | Lastik öter, damla iz bırakır | sürtünme | bekliyor |

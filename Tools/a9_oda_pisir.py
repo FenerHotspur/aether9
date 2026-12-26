@@ -26,7 +26,9 @@ sc.cycles.samples=int(sys.argv[3]) if len(sys.argv)>3 else 48;sc.render.bake.use
 l=me.uv_layers.new(name='UV1');me.uv_layers.active=l;bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.remove_doubles(threshold=.0005);bpy.ops.uv.smart_project(angle_limit=math.radians(50),island_margin=.0008,area_weight=.3,scale_to_bounds=False);bpy.ops.object.mode_set(mode='OBJECT');print('uv %.0f sn'%(time.time()-t0),flush=True)
 li=bpy.data.images.new('LM',B_,B_,float_buffer=True);li.colorspace_settings.name='Non-Color';i=t.nodes.new('ShaderNodeTexImage');i.image=li;u=t.nodes.new('ShaderNodeUVMap');u.uv_map='UV1';L(u.outputs[0],i.inputs[0]);t.nodes.active=i;S=[]
 for gu,la in((1,0),(0,1)):
-    kur(gu,la);bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},margin=4,margin_type='EXTEND');a=np.empty(B_*B_*4,np.float32);li.pixels.foreach_get(a);a=a.reshape(B_,B_,4)[::-1,:,:3].copy();d=a.sum(2)>1e-6;print('yüzdelik',np.round(np.percentile(a[d].mean(1),[2,20,50,80,98]),3),'dolu %.2f'%d.mean(),'%.0f sn'%(time.time()-t0),flush=True)
+    kur(gu,la);bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},margin=4,margin_type='EXTEND');a=np.empty(B_*B_*4,np.float32);li.pixels.foreach_get(a);a=a.reshape(B_,B_,4)[::-1,:,:3].copy();d=a.sum(2)>1e-6
+    if not d.any(): S.append(kk(a));print('gün girmeyen oda',flush=True);continue
+    print('yüzdelik',np.round(np.percentile(a[d].mean(1),[2,20,50,80,98]),3),'dolu %.2f'%d.mean(),'%.0f sn'%(time.time()-t0),flush=True)
     a=oidn(np.minimum(a,12.));h=(~d).astype('uint8');a8=np.dstack([cv2.inpaint((kk(a[...,k])*255).astype('uint8'),cv2.dilate(h,None)*0+h,3,cv2.INPAINT_TELEA) for k in range(3)]) if 0 else kk(a);S.append(a8)
 cv2.imwrite(K+'T_%s_Isik.png'%AD,(np.dstack([S[0][:,:,::-1],(S[1]**2).dot([.33,.34,.33])**.5])*255+.5).astype('uint8'))
 me.transform(Matrix.Scale(100,4));bpy.ops.export_scene.fbx(filepath=K+'SM_%s_Oda.fbx'%AD,use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP');print('bitti %.0f sn'%(time.time()-t0))

@@ -270,6 +270,8 @@ struct FA9CraneParts
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Needle[4];
 };
 
+namespace A9Cargo { struct FForkIn; }
+
 UCLASS()
 class AETHER9_API AA9ExpeditionController : public AActor
 {
@@ -277,7 +279,7 @@ class AETHER9_API AA9ExpeditionController : public AActor
 
 public:
 	/** Oyuncunun üste sürebildiği araçlar: 0 minibüs, 1 yakıt tankeri. */
-	static constexpr int32 RideCount = 7;
+	static constexpr int32 RideCount = 8;
 
 	AA9ExpeditionController();
 	virtual void BeginPlay() override;
@@ -543,6 +545,19 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> TugCart;             // çekicinin azot arabası
 	bool HitchAsked = false;
 	void PoseCart();
+	/** Sandıklar ve forklift (A9ExpeditionCargo.cpp). */
+	void BuildCargo(USceneComponent* Base, UStaticMeshComponent* Lifter);
+	void TickCargo(float Dt);
+	void TickFork(float Dt, float Lift);
+	void WorkFork(const A9Cargo::FForkIn& In, float Dt);
+	int32 NearCrate() const;
+	void UseCrate();
+	FString CargoText() const;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> CargoPart;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> ForkPart;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> ForkHum;
+	float ForkTest = 0.f, ForkTestFor = 0.f;
+	bool bCrateSaid = false;
 	bool CanHitch() const;
 	void Hitch();
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> TractorWheel[2];      // traktörün ön tekerleri: 0 sol, 1 sağ

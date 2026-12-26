@@ -29,3 +29,8 @@ Sıra: RECOVERY ONE bittikten sonra. Pafta ölçü çizgileri ve yazılar dokuya
 - 21 tel çit (3,0 x 2,4 m göz, 45 derece dikenli tel), köşe, çift kanat kapı ve zincir.
 - 22 zincirli vinç, 23 oksijen asetilen arabası, 24 sandık ve palet (26 Aralık 20:47, Batch29): Hangar A ve B, motor havuzu. Mekanikleri `Documentation/ESYA_MEKANIKLERI.md`.
 - 25 forklift, 26 dizel jeneratör römorku, 27 variller (26 Aralık 20:52, Batch30): Hangar A ve B, helikopter pisti, motor havuzu. Forklift 1980 sonrası çizgili: yuvarlak hatlı kabin direği ve üst üste arka lambalar 1960 biçimine çevrilir.
+
+## Batch31 (26 Aralık 20:57)
+- 28 Galvaniz hava kanalı 60x40x200: düz parça + askı, dirsek, Y ayrımı, menfez. Yer: SILO-4 koridorları, hangar tavanı. Mekanik: menfez kanadı elle kısılır, üfleme sesi ve titreyen bant değişir. Kanal içinden uzak ses gelir (gerçek davranış).
+- 29 Çelik-cam bölme 300x12x300: kontrol binası, bilgisayar odası, atölye. Mekanik: cam arkası görünür, geçen ses alçak geçiren süzgeçle boğulur. Cam alpha >= 70 (parlamasın).
+- 30 Lekeli beton zemin 200x200: hangar ve forklift sahası. Düz kare dik görünüşten kesilir (x 102-1274, y 139-1310 / 2576); sarı şerit ve derz tekrar ederse göze batar: derz ayrı, leke ayrı katman.
