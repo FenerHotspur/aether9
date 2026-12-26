@@ -17,7 +17,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Home, Log, All);
 namespace
 {
 	const FVector2D HomeC(47.25, 2318.5);                             // ön duvarın ortası
-	constexpr double HomeRaise = 0.15, HomeTileLen = 24.0, HomeRoad = -1702.0, HomeYard = -46.0;      // m: zemin, parça, yolun başı, avlunun başı
+	constexpr double HomeRaise = 0.15, HomeTileLen = 24.0, HomeRoad = -1702.0, HomeYard = -46.0, HomeCorn = 8.5;      // m: zemin, parça, yolun başı, avlunun başı
 	constexpr int32 HomeBehind = 3, HomeAhead = 15;
 	const FVector2D HomeGate(47.25, 189.6);                           // üssün kuzey ucu: dönel kavşağın arkası
 	const TCHAR* const HomeMesh = TEXT("/Game/Aether9/EarthSide/Meshes/SM_EV_");
@@ -62,7 +62,8 @@ namespace A9Base
 	{
 		if (InTown(X, Y)) { return TownFree(X, Y, Grow); }
 		const FVector2D H = HomeIn(X, Y);
-		if (H.X < HomeRoad - 14.0 || H.X > 45.4 - Grow || FMath::Abs(H.Y) > (H.X < HomeYard ? 7.6 : 43.4) - Grow) { return false; }
+		// Açık arazi (sahibin isteği, 27 Aralık): tarla modeli 1,8 x 3 km; içinde yürünür, mısırın arasından geçilir. Sınır, modelin bittiği yerin gerisidir.
+		if (H.X > 1000.0 || FMath::Abs(H.Y) > 850.0) { return false; }
 		for (const FHomeBlock& B : HomeSolid) { if (H.X > B.X0 - Grow && H.X < B.X1 + Grow && H.Y > B.Y0 - Grow && H.Y < B.Y1 + Grow) { return false; } }
 		// Veranda yerden 75 cm yüksektir: yanından girilmez, yalnız basamaktan.
 		return !(H.X > -2.75 - Grow && H.X < -2.45 && FMath::Abs(H.Y) > 1.12 - Grow && FMath::Abs(H.Y) < 5.5 + Grow);
@@ -151,8 +152,9 @@ void AA9ExpeditionController::ClearHome()
 void AA9ExpeditionController::LayHome(double X)
 {
 	const int32 Now = FMath::FloorToInt32((X - HomeRoad) / HomeTileLen);
-	if (Now == HomeTile || HomeRow.Num() < 7) { return; }
-	HomeTile = Now;
+	const int32 Line = FMath::Abs(HomeSide) > 9.0 ? FMath::RoundToInt32(HomeSide / HomeCorn) : 0;
+	if ((Now == HomeTile && Line == HomeLine) || HomeRow.Num() < 7) { return; }
+	HomeTile = Now; HomeLine = Line;
 	TArray<FTransform> At[7];
 	const int32 Ends = FMath::RoundToInt32((HomeYard - HomeRoad) / HomeTileLen);
 	for (int32 K = FMath::Max(Now - HomeBehind, 0); K < FMath::Min(Now + HomeAhead, Ends); ++K)
@@ -162,6 +164,19 @@ void AA9ExpeditionController::LayHome(double X)
 		At[0].Add(HomePlace(A, 0.0));
 		At[1 + Seed % 4].Add(HomePlace(A, 0.0));
 		At[1 + (Seed / 4 + 1 + Seed % 4) % 4].Add(HomePlace(A + HomeTileLen, 0.0, 180.0));
+	}
+	// Tarlanın içi: yoldan çıkanın çevresinde mısır sıraları durur, uzağı tek yüzeydir (SM_EV_Tarla).
+	if (Line != 0)
+	{
+		for (int32 i = -3; i <= 3; ++i)
+		{
+			for (int32 j = -6; j <= 6; ++j)
+			{
+				const double A = HomeRoad + (Now + i) * HomeTileLen, B = (Line + j) * HomeCorn;
+				if (A < HomeRoad || A > 1000.0 || (B < 13.0 && B + HomeCorn > -13.0) || (A + HomeTileLen > -47.0 && A < 47.0 && B + HomeCorn > -45.0 && B < 45.0)) { continue; }
+				At[1 + GetTypeHash((Now + i) * 7919 + (Line + j) * 104729) % 4].Add(HomePlace(A, B - 4.6));
+			}
+		}
 	}
 	// Direkler ince ve uzaktan okunur: bütün yol boyunca dururlar.
 	for (int32 K = 0; K * 48.0 < HomeYard - HomeRoad - 8.0; ++K)
@@ -293,6 +308,7 @@ void AA9ExpeditionController::TickHome(float Dt)
 	}
 	if (!HomeRow.Num()) { BuildHome(); }
 	const FVector2D H = HomeIn(Me.X, Me.Y);
+	HomeSide = H.Y;
 	LayHome(H.X);
 	if (H.X < HomeRoad + 200.0) { if (!AtTown()) { BuildTown(); } TickTown(Dt); }
 	else if (H.X > HomeRoad + 260.0 && AtTown()) { ClearTown(); }

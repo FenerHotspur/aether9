@@ -50,7 +50,7 @@ namespace A9Base
 	bool ByLake(double X, double Y) { return X > 42.0 && X < 126.0 && Y > -136.0 && Y < -72.5; }
 	double GroundUp(double X, double Y)
 	{
-		if (X < -90.0) { return InSilo(X, Y) ? SiloUp(X, Y) : 0.0; }
+		if (X < -90.0 && !InHome(X, Y)) { return InSilo(X, Y) ? SiloUp(X, Y) : 0.0; }
 		if (Indoors() && IndoorNear(X, Y)) { return IndoorUp(X, Y); }
 		if (InTrail(X, Y)) { return TrailUp(X, Y); }
 		if (InRail(X, Y)) { return RailUp(X, Y); }

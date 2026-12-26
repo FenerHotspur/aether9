@@ -102,7 +102,7 @@ def yuz(x0,x1,y0,y1,z=2.12):
     nx,ny=max(1,int((x1-x0)/60)),max(1,int(abs(y1-y0)/60));X=np.linspace(x0,x1,nx+1);Y_=np.linspace(y0,y1,ny+1)
     for a,b in zip(X,X[1:]):
         for c,d in zip(Y_,Y_[1:]): q([(a,c,z),(b,c,z),(b,d,z),(a,d,z)],[(p[0]/12.16,p[1]/12.16) for p in((a,c),(b,c),(b,d),(a,d))])
-yuz(-1900,AC[0]-1.6,11.6,900);yuz(-1900,AC[0]-1.6,-900,-11.6);yuz(AC[0]-1.6,AC[1]+1.6,AC[3]+1.6,900);yuz(AC[0]-1.6,AC[1]+1.6,-900,AC[2]-1.6);yuz(AC[1]+1.6,1100,-900,900);
+yuz(-1690,AC[0]-1.6,11.6,900);yuz(-1690,AC[0]-1.6,-900,-11.6);yuz(AC[0]-1.6,AC[1]+1.6,AC[3]+1.6,900);yuz(AC[0]-1.6,AC[1]+1.6,-900,AC[2]-1.6);yuz(AC[1]+1.6,1100,-900,900);
 for i in range(23):                                                              # yolun uzaktan görünen hâli: parçaların 4 cm altında, bütün boyunca
     x0,x1=-1702+72*i,-1702+72*(i+1);MT[0]='EV_Yol';q([(x0,4.5,-.03),(x0,-4.5,-.03),(x1,-4.5,-.03),(x1,4.5,-.03)],[(0,-x0/8),(1,-x0/8),(1,-x1/8),(0,-x1/8)]);MT[0]='EV_Cim'
     for s in(1,-1): P=[(x0,s*4.4,-.04),(x1,s*4.4,-.04),(x1,s*12.4,-.06),(x0,s*12.4,-.06)];P=P if s>0 else P[::-1];q(P,[(p[0]/3.,p[1]/3.) for p in P])
@@ -120,7 +120,8 @@ yaz_('SM_EV_Avlu')
 # ufuk: ağaç çizgisi, 880 m yarıçapta kırık halka
 r=np.random.default_rng(8)
 for i in range(44):
-    a=2*math.pi*i/44;x,y=-400+1430*math.cos(a),880*math.sin(a);dik('Ufuk',x,y,.0,r.uniform(13,20),a+math.pi/2,1)
+    a=2*math.pi*i/44;x,y=-400+1430*math.cos(a),880*math.sin(a);b_=r.uniform(13,20)
+    if not(x<-1450 and abs(y)<700): dik('Ufuk',x,y,.0,b_,a+math.pi/2,1)      # yolun başında artık kasaba var
 yaz_('SM_EV_Ufuk',U1);U1.clear()
 # avlunun meşesi, palmetto ve çalılar: orman atlasından (OY_Bitki)
 import re as _re
@@ -160,7 +161,9 @@ for i in range(150):
     s=1 if i%2 else -1;x=r_.uniform(-190,300);ic_=-12<x<132;y=s*r_.uniform(38 if ic_ else 15,95);t=r_.choice(['Cam1','Cam2','Mese','Palm2','Palm3'],p=[.34,.26,.20,.12,.08]);YOK_(x,y) or tek(x,y,str(t),r_.uniform(.9,1.5),r_.random()*3,3 if t=='Mese' else 2)
 for i in range(120): s=1 if i%2 else -1;x=r_.uniform(-190,300);y=s*r_.uniform(33 if -12<x<132 else 11.5,60);(lambda c_,a_,b_:YOK_(x,y) or tek(x,y,c_,a_,b_))(str(r_.choice(['Pal1','Pal2','Cali1','Cali2','Cali4','Sabal1'])),r_.uniform(.7,1.3),r_.random()*3)
 for i in range(130): s=1 if i%2 else -1;x=r_.uniform(-150,260);y=s*(r_.uniform(5.2,9.5) if not -7<x<127 else r_.uniform(31,36));dik('Ot',x,y,-.04,r_.uniform(.3,.8),r_.random()*3)
-for i in range(52): a=2*math.pi*i/52;dik('Ufuk',54+470*math.cos(a),330*math.sin(a),-1.,r_.uniform(15,22),a+math.pi/2,1)
+for i in range(52):                                                        # tek parça Dünya: ufuk ağaçları yalnız yanlarda; iki uç artık üssün ve ev yolunun içidir (27 Aralık 2026)
+    a=2*math.pi*i/52;b_=r_.uniform(15,22)
+    if abs(470*math.cos(a))<190: dik('Ufuk',54+470*math.cos(a),330*math.sin(a),-1.,b_,a+math.pi/2,1)
 yaz_('SM_EV_Kasaba',U1);U1.clear()
 # direk ve teller (48 m), kırık tahta çit 12 m, çiftlik kapısı, posta kutusu, boş levha, kovalar, kasalar
 MT[0]='EV_Esya';bo((0,0,-.3),(0,0,9.6),.155,'direk',12,.12)

@@ -788,6 +788,7 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UAudioComponent>> HomeLoop;
 	int32 HomeTo = 0;                 // 0 üs, 1 kasaba, 2 ev
 	float HomeMove = 0.f, HomeFor = 0.f;
+	double HomeSide = 0.0; int32 HomeLine = 0;
 	int32 HomeTile = -1000;
 	void PassTrail(bool bOut);
 	void TickTrail(float Dt);

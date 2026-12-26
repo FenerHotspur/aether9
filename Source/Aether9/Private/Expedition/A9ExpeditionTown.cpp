@@ -96,7 +96,7 @@ namespace A9Base
 	bool TownFree(double X, double Y, double Grow)
 	{
 		const FVector2D T = TownIn(X, Y);
-		if (T.X < -162.0 || T.X > 262.1 || FMath::Abs(T.Y) > (T.X > -108.0 && T.X < 252.0 ? 34.0 : 9.0) - Grow) { if (!InPark(T.X, T.Y, Grow)) { return false; } }
+		if (T.X < -162.0 || T.X > 262.1 || FMath::Abs(T.Y) > 295.0) { return false; }      // kasabanın arkası da açık: çayır ve ağaçlık (SM_EV_Kasaba)
 		if (T.Y > 9.0 && T.X > 106.0)
 		{
 			for (const FVector& R : ParkRound) { if (FVector2D::Distance(T, FVector2D(R)) < R.Z + Grow) { return false; } }

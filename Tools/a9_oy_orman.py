@@ -143,7 +143,7 @@ U1=[]
 GOV=[];GTUM=[];KUM=False;GKAL={'Cam1':.20,'Cam2':.20,'Cam':.20,'Mese':.42,'Palm1':.17,'Palm2':.17,'Palm3':.17}
 def dik(ad,x,y,z,b,yaw,n=2,eg=0.):
     if ad in('Cam1','Cam2','Cam') and 8<y<15 and n==2: GOV[-1:]and GOV[-1].append((float(x),float(y)))
-    if KUM and ad in GKAL and 5<y<30.5: GTUM[-1].append((float(x),float(y),GKAL[ad]*b)); n=max(n,2)      # ormanın içinde yürünür: arka ağaçlar da çapraz iki yüzlü, gövdesi çarpar (27 Aralık 2026)
+    if globals().get('KUM') and ad in GKAL and 5<y<30.5: GTUM[-1].append((float(x),float(y),GKAL[ad]*b)); n=max(n,2)      # ormanın içinde yürünür: arka ağaçlar da çapraz iki yüzlü, gövdesi çarpar (27 Aralık 2026)
     X_,Y_,W1,H1,m=YB[ad];g=m*b*W1/H1;fa=r.random()
     for k in range(n):
         f=yaw+math.pi*k/n;d=(math.cos(f),math.sin(f));b0=len(V);uv=[]
