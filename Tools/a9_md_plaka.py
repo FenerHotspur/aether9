@@ -4,26 +4,22 @@ import bpy,cv2,math,os,sys,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 K=os.path.dirname(os.path.abspath(__file__))+'/../Kaynak_Varliklar/Paket/Medya/';W,H=640,420;r=np.random.default_rng(1957)
 F=lambda z,b=1:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif%s.ttf'%('-Bold' if b else ''),z)
-P=[('4 OCTOBER 1957','SPUTNIK 1',('THE FIRST ARTIFICIAL SATELLITE','83.6 KILOGRAMS. ONE ORBIT IN 96 MINUTES.')),
-('12 APRIL 1961','VOSTOK 1',('YURI GAGARIN','THE FIRST HUMAN IN SPACE. 108 MINUTES.')),
-('16 JUNE 1963','VOSTOK 6',('VALENTINA TERESHKOVA','THE FIRST WOMAN IN SPACE. 48 ORBITS.')),
-('18 MARCH 1965','VOSKHOD 2',('ALEXEI LEONOV','THE FIRST WALK IN SPACE. 12 MINUTES.')),
-('24 DECEMBER 1968','APOLLO 8',('BORMAN, LOVELL, ANDERS','THE FIRST PEOPLE TO ORBIT THE MOON.')),None]
+P=[('4 OCTOBER 1957','SPUTNIK 1','83.6 KILOGRAMS','THE FIRST SATELLITE'),('12 APRIL 1961','VOSTOK 1','YURI GAGARIN','THE FIRST HUMAN IN SPACE'),('16 JUNE 1963','VOSTOK 6','VALENTINA TERESHKOVA','THE FIRST WOMAN IN SPACE'),
+('18 MARCH 1965','VOSKHOD 2','ALEXEI LEONOV','THE FIRST WALK IN SPACE'),('24 DECEMBER 1968','APOLLO 8','BORMAN, LOVELL, ANDERS','FIRST AROUND THE MOON'),None]
 X=(-42.55,-41.87,-41.19,-40.51,-39.83,-37.35);A=np.zeros((1024,2048,4),'uint8');A[:]=(90,90,90,200)
 gur=lambda s,sx=None:(lambda a:(a-a.mean())/a.std())(cv2.GaussianBlur(r.normal(0,1,(H,W)).astype('f'),(0,0),sigmaX=sx or s,sigmaY=s))
 for i,p in enumerate(P):
     I=Image.new('L',(W*2,H*2),0);d=ImageDraw.Draw(I);d.rectangle([36,36,W*2-37,H*2-37],outline=255,width=4)
     if p:
-        d.text((W,130),p[0],font=F(56,0),fill=255,anchor='mm');d.text((W,290),p[1],font=F(132),fill=255,anchor='mm');d.line([W-190,394,W+190,394],fill=255,width=4);b_=58
-        while d.textlength(p[2][0],font=F(b_))>W*2-170: b_-=1
-        d.text((W,500),p[2][0],font=F(b_),fill=255,anchor='mm');z=46
-        while d.textlength(p[2][1],font=F(z,0))>W*2-130: z-=1
-        d.text((W,610),p[2][1],font=F(z,0),fill=255,anchor='mm');d.text((W,730),'CAPE HALCYON SPACE CENTER',font=F(30,0),fill=255,anchor='mm')
-    m=np.asarray(I.resize((W,H),Image.LANCZOS)).astype('f')/255;t=np.float32((92,154,184))[None,None]*(1+.050*gur(.7,60)+.05*gur(50)+.02*gur(1.))[...,None];q=88+10*gur(20)        # fırçalı pirinç
+        for y_,t_,b_,kl in((128,p[0],78,1),(300,p[1],150,1),(520,p[2],86,1),(668,p[3],80,1)):
+            while d.textlength(t_,font=F(b_,kl))>W*2-150: b_-=1
+            d.text((W,y_),t_,font=F(b_,kl),fill=255,anchor='mm')
+        d.line([W-230,412,W+230,412],fill=255,width=6)
+    m=np.asarray(I.resize((W,H),Image.LANCZOS)).astype('f')/255;t=np.float32((58,108,134))[None,None]*(1+.050*gur(.7,60)+.05*gur(50)+.02*gur(1.))[...,None];q=158+12*gur(20)        # fırçalı pirinç
     yy,xx=np.mgrid[:H,:W];kd=np.minimum(np.minimum(xx,W-1-xx),np.minimum(yy,H-1-yy));kar=np.clip(np.exp(-kd/26.)*.62+.20*np.clip(gur(14),0,2)*np.exp(-(kd/62.)**2),0,.7)                                  # kenarda kararma
     if p:                                                                    # parmakların değdiği yer parlak kalır
-        el=np.exp(-(((xx-W*.5)/150.)**2+((yy-H*.35)/60.)**2));t*=(1+.12*el)[...,None];q-=26*el
-    t*=(1-kar)[...,None];q+=70*kar;isik=np.roll(m,1,0)-m;t=t*(1-.86*m[...,None])+np.float32((20,24,28))*.86*m[...,None];t*=(1+.55*np.clip(isik,-1,1))[...,None];q+=60*m
+        el=np.exp(-(((xx-W*.5)/150.)**2+((yy-H*.35)/60.)**2));t*=(1+.12*el)[...,None];q-=20*el
+    t*=(1-kar)[...,None];q+=70*kar;isik=np.roll(m,1,0)-m;t=t*(1-.95*m[...,None])+np.float32((10,13,16))*.95*m[...,None];t*=(1+.55*np.clip(isik,-1,1))[...,None];q+=60*m
     for sx in(20,W-20):
         for sy in(20,H-20): cv2.circle(t,(sx,sy),9,(70,118,142),-1,cv2.LINE_AA);cv2.circle(t,(sx,sy),9,(28,44,54),1,cv2.LINE_AA);a=r.uniform(0,3.14);cv2.line(t,(int(sx-7*math.cos(a)),int(sy-7*math.sin(a))),(int(sx+7*math.cos(a)),int(sy+7*math.sin(a))),(22,30,36),2,cv2.LINE_AA)
     if not p:                                                                # boş plaka: üstünde yalnız kurşun kalemle bir soru
