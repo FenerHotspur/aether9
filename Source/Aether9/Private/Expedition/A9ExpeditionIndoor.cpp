@@ -61,9 +61,11 @@ namespace
 		{ -1, TEXT("LAUNCH DIRECTOR"), TEXT("Thank you. Crew?") },
 		{ -1, TEXT("LAUNCH DIRECTOR"), TEXT("Crew is standing in my firing room. Will somebody please give that man a ride to the pad.") } };
 	/** Odadaki görevliler (Tools/a9_ao_kadro.py): oturanın sandalyesi modelde yerindedir. Station: yoklamada konuştuğu yer. */
-	struct FIndoorSeat { int32 Room, Person, Station; FVector At; bool bSit; double Yaw = 0.0; };
+	struct FIndoorSeat { int32 Room, Person, Station; FVector At; bool bSit; double Yaw = 0.0; bool bMoon = false; };       // bMoon: yalnız 20-21 Temmuz 1969'da, televizyonun başında
 	const FIndoorSeat IndoorSeat[] = { { 0, 43, 7, FVector(-6.95, 2.62, Tier), false }, { 0, 44, 1, FVector(4.19, -1.35, 0.0), true }, { 0, 45, 3, FVector(-0.21, -6.45, 0.0), true },
-		{ 1, 46, -1, FVector(-4.55, -1.2, 0.0), false, 0.0 }, { 1, 37, -1, FVector(1.27, -3.19, 0.0), true, 0.0 }, { 1, 35, -1, FVector(2.52, -3.98, 0.0), true, 180.0 } };
+		{ 1, 46, -1, FVector(-4.55, -1.2, 0.0), false, 0.0 }, { 1, 37, -1, FVector(1.27, -3.19, 0.0), true, 0.0 }, { 1, 35, -1, FVector(2.52, -3.98, 0.0), true, 180.0 },
+		{ 1, 42, -1, FVector(0.42, 5.55, 0.0), false, 88.0, true }, { 1, 34, -1, FVector(0.95, 4.72, 0.0), false, 96.0, true }, { 1, 33, -1, FVector(-0.05, 4.35, 0.0), false, 78.0, true } };
+	bool MoonDay() { const int32 D = A9Media::Today(); return D == 19690720 || D == 19690721; }
 	const TCHAR* const WetLine = TEXT("Weather. It is wet, and it is inside the limits. Go.");
 	const TCHAR* const FedLine = TEXT("Surgeon, go. He ate his breakfast. I checked.");
 	const TCHAR* const CookLine = TEXT("Eggs, toast and coffee. Sit anywhere, Commander.");
@@ -132,7 +134,7 @@ namespace A9Base
 		const FVector2D P = ToIndoor(X, Y);
 		const double A = FMath::Abs(P.Y);
 		auto In = [&](double X0, double X1, double Y0, double Y1) { return P.X > X0 - Grow && P.X < X1 + Grow && P.Y > Y0 - Grow && P.Y < Y1 + Grow; };
-		for (const FIndoorSeat& Q : IndoorSeat) { if (Q.Room == Inside && !Q.bSit && FVector2D::Distance(P, FVector2D(Q.At)) < 0.26 + Grow) { return false; } }
+		for (const FIndoorSeat& Q : IndoorSeat) { if (Q.Room == Inside && !Q.bSit && (!Q.bMoon || MoonDay()) && FVector2D::Distance(P, FVector2D(Q.At)) < 0.26 + Grow) { return false; } }
 		if (Inside == 1)
 		{
 			if (P.X < -6.25 + Grow || P.X > (FMath::Abs(P.Y - 5.1) < 1.0 ? 6.9 : 6.05 - Grow) || A > 8.75 - Grow) { return false; }
@@ -179,7 +181,7 @@ void AA9ExpeditionController::BuildIndoor()
 	}
 	for (const FIndoorSeat& Q : IndoorSeat)
 	{
-		if (Q.Room != Inside) { IndoorCrew.Add(nullptr); continue; }
+		if (Q.Room != Inside || (Q.bMoon && !MoonDay())) { IndoorCrew.Add(nullptr); continue; }
 		AA9CrewBody* B = AA9CrewBody::Has(Q.Person) ? GetWorld()->SpawnActor<AA9CrewBody>() : nullptr;
 		if (B && !B->Init(Q.Person)) { B->Destroy(); B = nullptr; }
 		if (!B) { UE_LOG(LogA9Indoor, Error, TEXT("[A9] EKSIK MODEL: gorevli %d"), Q.Person); }
@@ -232,7 +234,7 @@ void AA9ExpeditionController::ClearIndoor()
 	if (TableVoice) { TableVoice->Stop(); TableVoice->DestroyComponent(); TableVoice = nullptr; }
 	TableNow = -1; TableRest = 4.f;
 	Inside = -1;
-	IndoorTurn = 0.f; IndoorWant = -1;
+	IndoorTurn.Reset(); IndoorWant = -1;
 	for (UStaticMeshComponent* H : { ControlHouse.Get(), ArchiveFront.Get(), MessHouse.Get(), DormHouse.Get() }) { if (H) { H->SetVisibility(true); } }
 }
 
@@ -460,6 +462,9 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 	const FVector Eye(You.X * 100.0, -You.Y * 100.0, (A9Base::IndoorUp(W.X, W.Y) - Indoor[Inside].At.Z) * 100.0 + 160.0);
 	const int32 Now = PollAt > 0 && FiringVoice && FiringVoice->IsPlaying() ? (Calls[PollAt - 1].Station < 0 ? 7 : Calls[PollAt - 1].Station) : -9;
 	const bool bCook = Inside == 1 && FiringVoice && FiringVoice->IsPlaying();
+	const bool bMoonNow = Inside == 1 && MoonDay() && SetTalking();            // herkes işini bırakır, ekrana bakar
+	const FVector Screen = IndoorUe(FVector(0.72, 8.3, 2.2));
+	if (IndoorTurn.Num() != IndoorCrew.Num()) { IndoorTurn.Reset(); for (const FIndoorSeat& Q : IndoorSeat) { IndoorTurn.Add(static_cast<float>(-Q.Yaw)); } }
 	for (int32 i = 0; i < IndoorCrew.Num(); ++i)
 	{
 		AA9CrewBody* B = IndoorCrew[i];
@@ -470,7 +475,7 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 		FA9BodyAct Act;
 		Act.Still = 1.f;
 		const bool bMine = TableNow >= 0 && TableSeat == i && TableVoice && TableVoice->IsPlaying();
-		const bool bTalk = Now == Q.Station || (bCook && !Q.bSit) || bMine;
+		const bool bTalk = Now == Q.Station || (bCook && i == 3) || bMine;
 		double Turn = 0.0;
 		FVector Hips = At, Look = At + FVector(900.0, 200.0 * FMath::Sin(T * 0.13), Q.bSit ? 105.0 : 175.0);
 		if (Q.bSit)
@@ -515,13 +520,15 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 		{
 			Hips.Z += B->HipUp() - 1.0;
 			Act.Stand = 1.f;
-			if (Far < 3.2) { Turn = FMath::RadiansToDegrees(FMath::Atan2(Eye.Y - At.Y, Eye.X - At.X)); }
-			IndoorTurn += static_cast<float>(FMath::Clamp(FMath::FindDeltaAngleDegrees(static_cast<double>(IndoorTurn), Turn) * 2.6, -80.0, 80.0) * Dt);
-			Turn = IndoorTurn;
+			Turn = -Q.Yaw;
+			if (bMoonNow) { Turn = FMath::RadiansToDegrees(FMath::Atan2(Screen.Y - At.Y, Screen.X - At.X)); }
+			else if (Far < 3.2) { Turn = FMath::RadiansToDegrees(FMath::Atan2(Eye.Y - At.Y, Eye.X - At.X)); }
+			IndoorTurn[i] += static_cast<float>(FMath::Clamp(FMath::FindDeltaAngleDegrees(static_cast<double>(IndoorTurn[i]), Turn) * 2.6, -80.0, 80.0) * Dt);
+			Turn = IndoorTurn[i];
 			const FVector R = FRotator(0.0, Turn + 90.0, 0.0).Vector();
 			for (int32 s = 0; s < 2; ++s) { Act.Foot[s] = At + R * (s ? 10.5 : -10.5); }
 			Hips += R * (1.6 * FMath::Sin(T * 0.31));
-			if (Q.Room == 1)
+			if (i == 3 && !bMoonNow)
 			{
 				// Aşçı: iki eli kapların üstünde, biri karıştırır.
 				const FVector F = FRotator(0.0, Turn, 0.0).Vector();
@@ -531,6 +538,13 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 			}
 		}
 		if ((Far < 3.4 && !(Q.Room == 1 && Q.bSit && FMath::Fmod(T, 11.0) > 4.0)) || (bTalk && Q.Station != 1 && Q.Station != 3)) { Look = Eye; Act.Brow = 0.25f; Act.Smile = Far < 2.2 ? 0.35f : 0.f; }
+		if (bMoonNow)
+		{
+			// Kimse konuşmaz. Kaşlar kalkık, ağızlar kapalı; yemek yiyenin çatalı tabakta kalır.
+			Look = Screen + FVector(6.0 * FMath::Sin(T * 0.21), 0.0, 4.0 * FMath::Sin(T * 0.17));
+			Act.Brow = 0.45f; Act.Smile = 0.12f + 0.10f * static_cast<float>(FMath::Sin(T * 0.09));
+			if (Q.bSit) { Act.Use[1] = 0.f; Act.Bend = 4.f; }
+		}
 		B->SetPower(FMath::Lerp(1.05f, 0.80f, Dawn));
 		B->Place(Frame, Hips, static_cast<float>(Turn));
 		const FVector2D Mouth = bTalk ? FVector2D(FMath::Clamp(0.12 + 0.55 * FMath::Abs(FMath::Sin(T * 10.3)) * (0.55 + 0.45 * FMath::Sin(T * 3.7)), 0.0, 0.7), 0.5 + 0.3 * FMath::Sin(T * 5.9)) : FVector2D::ZeroVector;
@@ -577,7 +591,7 @@ void AA9ExpeditionController::TickTable(float Dt)
 		return;
 	}
 	TableRest -= Dt;
-	if (TableRest > 0.f || Far > 4.6 || IsPaperOpen() || Tuning >= 0 || (FiringVoice && FiringVoice->IsPlaying())) { return; }
+	if (TableRest > 0.f || Far > 4.6 || IsPaperOpen() || Tuning >= 0 || (FiringVoice && FiringVoice->IsPlaying()) || (MoonDay() && SetTalking())) { return; }
 	const bool bWet = RainLoop && RainLoop->VolumeMultiplier > 0.03f, bTvOn = SetTalking();
 	const int32 Day = A9Media::Today();
 	for (int32 i = 0; i < Tables().Num(); ++i)

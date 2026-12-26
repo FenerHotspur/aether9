@@ -515,7 +515,8 @@ private:
 	bool IsIndoors() const;
 	FString IndoorText() const;
 	FString IndoorTest(int32 What, double X, double Y);
-	float IndoorMove = 0.f, PollLeft = 0.f, IndoorTurn = 0.f;
+	float IndoorMove = 0.f, PollLeft = 0.f;
+	TArray<float> IndoorTurn;
 	int32 IndoorWant = -1, PollAt = -1, PollDone = 0;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UA9MediaSet>> Sets;      // odanın radyoları ve televizyonu
 	UPROPERTY(Transient) TObjectPtr<class UA9MediaSet> CarSet;           // aracın göğsündeki radyo (yalnız AM)
