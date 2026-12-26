@@ -6202,3 +6202,11 @@ Stop the generator	Stop generatoren
 Hold: crank the fuel pump	Hold: drej brændstofpumpen
 Roll the barrel	Rul tønden
 Knock on the barrel	Bank på tønden
+Write a letter	Skriv et brev
+Choose a key	Vælg en tast
+Type	Skriv
+Capital letter	Stort bogstav
+Space	Mellemrum
+New line	Ny linje
+Step back and type over	Gå tilbage og skriv oveni
+Tear off the letter and keep it	Riv brevet af og gem det

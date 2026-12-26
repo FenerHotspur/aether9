@@ -8,5 +8,6 @@ namespace A9Rooms
 	bool InShop();
 	bool InComputer();
 	bool InLab();
+	bool InQuarters();
 	FVector2D ToRoom(double X, double Y);
 }

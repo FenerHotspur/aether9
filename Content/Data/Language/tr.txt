@@ -6202,3 +6202,11 @@ Stop the generator	Jeneratörü durdur
 Hold: crank the fuel pump	Basılı tut: yakıt pompasını çevir
 Roll the barrel	Varili yuvarla
 Knock on the barrel	Varile vur
+Write a letter	Mektup yaz
+Choose a key	Tuş seç
+Type	Yaz
+Capital letter	Büyük harf
+Space	Boşluk
+New line	Yeni satır
+Step back and type over	Geri git, üstüne yaz
+Tear off the letter and keep it	Mektubu kopar ve sakla

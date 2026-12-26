@@ -198,7 +198,7 @@ namespace A9Base
 		if (Inside == 2)
 		{
 			if (P.X < -2.36 + Grow && !(FMath::Abs(P.Y - 1.885) < 0.42 && P.X > -2.6)) { return false; }
-			return !(P.X > 2.36 - Grow || A > 2.66 - Grow || In(-2.4, -0.28, -2.7, -1.70) || In(-0.32, 0.36, -2.7, -1.82) || In(1.60, 2.4, -0.98, 0.70) || In(1.05, 1.55, -0.36, 0.12) || In(1.70, 2.4, -1.60, -1.22) || In(1.80, 2.4, 1.45, 2.12) || In(-1.60, -1.10, 0.22, 0.70));      // ranza, dolap, masa, koltuk, çöp, televizyon, ikinci sandalye
+			return !(P.X > 2.36 - Grow || A > 2.66 - Grow || In(-2.4, -0.28, -2.7, -1.70) || In(-0.32, 0.36, -2.7, -1.82) || In(1.60, 2.4, -0.98, 0.70) || In(1.05, 1.55, -0.36, 0.12) || In(1.70, 2.4, -1.60, -1.22) || In(1.80, 2.4, 1.45, 2.12) || In(-1.60, -1.10, 0.22, 0.70) || In(-2.4, -1.66, -0.95, -0.29));      // daktilo; ranza, dolap, masa, koltuk, çöp, televizyon, ikinci sandalye
 		}
 		if (Inside == Upstairs)
 		{
@@ -757,6 +757,7 @@ namespace A9Rooms
 	bool InShop() { return Inside == Shop; }
 	bool InComputer() { return Inside == Computer; }
 	bool InLab() { return Inside == Lab; }
+	bool InQuarters() { return Inside == 2; }
 	FVector2D ToRoom(double X, double Y) { return ToIndoor(X, Y); }
 }
 
@@ -909,6 +910,7 @@ void AA9ExpeditionController::TickIndoor(float Dt)
 	TickJuke(Dt);
 	TickShop(Dt);
 	TickComputer(Dt);
+	if (!bTyping) { TickTypewriter(Dt); }
 	TickLab(Dt);
 	if (IndoorMove > 0.f)
 	{

@@ -559,6 +559,21 @@ private:
 	float ForkTest = 0.f, ForkTestFor = 0.f;
 	/** Pist kenarındaki jeneratör, el pompası ve variller (A9ExpeditionYard.cpp). 0 pano, 1 pompa, 2 kırmızı varil, 3-4 yeşil variller. */
 	void BuildYard(USceneComponent* Base);
+	/** Thomas'ın odasındaki daktilo (A9ExpeditionTypewriter.cpp). */
+	bool NearTypewriter() const;
+	void SitToType();
+	void StandFromType();
+	void TickTypewriter(float Dt);
+	void StrikeKey(TCHAR C);
+	void InkPaper();
+	void TearLetter();
+	FString TypeTest(int32 K);
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> TypePart;
+	UPROPERTY(Transient) TObjectPtr<class UTextureRenderTarget2D> TypeInk;
+	UPROPERTY(Transient) TObjectPtr<class UTexture2D> TypeGlyph;
+	UPROPERTY(Transient) TObjectPtr<class UA9TypeKeys> TypeInput;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> TypeHum;
+	bool bTyping = false;
 	void TickYard(float Dt, bool bCrank);
 	int32 NearYard() const;
 	void UseYard();

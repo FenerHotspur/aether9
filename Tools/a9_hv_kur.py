@@ -36,4 +36,38 @@ def _():
         z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);ma=eal.load_asset(G+'Materials/M_'+('RC_Deniz' if n=='SM_HV_RcDeniz' else 'HV_RcGemi' if n=='SM_HV_RcGemi' else 'HV_Rc' if n[3:8]=='HV_Rc' else 'HV_MkDis' if n in('SM_HV_MkProjektor','SM_HV_MkPist') else 'HV_MkYer' if n in('SM_HV_MkCekici','SM_HV_MkAzot','SM_HV_MkMerdiven','SM_DV_Kabin7','SM_DV_Direksiyon7','SM_DV_Vites7') else 'HV_MkJen' if n in('SM_HV_MkJen','SM_HV_MkIbre','SM_HV_MkHortum','SM_HV_MkSalter') else 'HV_MkVar' if n in('SM_HV_MkVarilMavi','SM_HV_MkVarilYesil','SM_HV_MkVarilKirmizi','SM_HV_MkPompa','SM_HV_MkPompaKol') else 'HV_MkFork' if n in('SM_HV_MkFork','SM_HV_MkCatal','SM_DV_Kabin8','SM_DV_Direksiyon8','SM_DV_Vites8') else 'HV_MkSan' if n in('SM_HV_MkSandik','SM_HV_MkKapak','SM_HV_MkMandal','SM_HV_MkPalet') else 'HV_MkCev' if n in('SM_HV_MkSiren','SM_HV_MkDuba','SM_HV_MkBeton','SM_HV_MkBariyer') else n[3:]).replace('Takim','').replace('Rotor','').replace('Kuyruk',''));ma or R['hata'].append('malzeme yok '+n)
         for i in range(len(x.static_materials)): x.set_material(i,ma)
         sms.remove_collisions(x);eal.save_loaded_asset(x);b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),str(b.min),str(b.max)])
+# daktilo (Tools/a9_te_daktilo.py): gövde ve tuşların ışığı pişmiş; basılan iki tuşu materyal indirir; kâğıtta mürekkep, oyunun çizdiği halka dokudan okunur
+KT=P+'Kaynak_Varliklar/Paket/Daktilo/'
+@adim('Daktilo')
+def _():
+    par=lambda m,ad,i,v=0.:m.n('ScalarParameter',parameter_name=ad,default_value=v,use_custom_primitive_data=True,primitive_data_index=i)
+    if not os.path.exists(KT+'T_TE_IsikG.png'): R['hata'].append('daktilo isigi yok');return
+    TC=unreal.TextureCompressionSettings;D={}
+    for n,c,sr in(('T_TE_Alb',TC.TC_BC7,True),('T_TE_IsikG',TC.TC_BC7,False),('T_TE_IsikT',TC.TC_BC7,False),('T_TE_Harf',TC.TC_GRAYSCALE,False)):
+        t=iceri(KT+n+'.png','Textures',n)
+        for k,v in dict(srgb=sr,compression_settings=c,max_texture_size=4096 if n=='T_TE_Alb' else 2048,never_stream=n=='T_TE_Harf').items(): t.set_editor_property(k,v)
+        eal.save_loaded_asset(t);D[n]=t
+    LIN=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR
+    for ad,isik in(('Govde','T_TE_IsikG'),('Tus','T_TE_IsikT'),('Kafa',None)):
+        m=Mat('M_TE_'+ad,'Materials',shading_model=UL,two_sided=True);a=dict(s=(m.n('TextureSample',texture=D['T_TE_Alb']),'RGBA'),nw=m.n('PixelNormalWS'),wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),Guc=par(m,'Guc',0,1.))
+        if isik: a['l']=(m.n('TextureSample',texture=D[isik],coordinates=None) if 0 else m.n('TextureSample',texture=D[isik],sampler_type=LIN),'RGB');u1=m.n('TextureCoordinate',coordinate_index=1);unreal.MaterialEditingLibrary.connect_material_expressions(u1,'',a['l'][0],'UVs')
+        m.cik(m.h(('float3 L=l*l*4.;' if isik else 'float3 L=.62;')+'float3 V=normalize(cam-wp),n=normalize(nw);if(dot(n,V)<0.)n=-n;float3 H=normalize(V+normalize(float3(.35,.25,.9)));float g=1.-s.a;float pr=pow(saturate(dot(n,H)),lerp(8.,160.,g*g));float fz=pow(1.-saturate(dot(n,V)),5.);float k=dot(L,.333);return (s.rgb*L+(pr*lerp(.02,.55,g*g)+fz*.22*g)*k*float3(1.,.95,.86))*Guc*Nit.x'+('*((int)floor(u.x*64.)==(int)round(Sec)?float3(2.1,1.9,1.45):1.)' if ad=='Tus' else '')+';',mp=('Nit',),**(a|(dict(u=m.n('TextureCoordinate',coordinate_index=2),Sec=par(m,'Sec',5,-1.)) if ad=='Tus' else {}))),'MP_EMISSIVE_COLOR')
+        if ad=='Tus':
+            o=m.h('int k=(int)floor(u.x*64.);float d=(k==(int)round(T1)?D1:0.)+(k==(int)round(T2)?D2:0.);return float3(0.,-.51898,-.85479)*d;',u=m.n('TextureCoordinate',coordinate_index=2),T1=par(m,'T1',1,-1.),D1=par(m,'D1',2),T2=par(m,'T2',3,-1.),D2=par(m,'D2',4))
+            tr=m.n('Transform',transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL,transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD);unreal.MaterialEditingLibrary.connect_material_expressions(o,'',tr,'');m.cik(tr,'MP_WORLD_POSITION_OFFSET')
+        m.bit()
+    # kâğıt: 1 Kay = kâğıdın baskı satırının üstündeki boyu (m); mürekkep halkası 0,3175 m; delikler 12,7 mm'de bir
+    m=Mat('M_TE_Kagit','Materials',shading_model=UL,two_sided=True,blend_mode=unreal.BlendMode.BLEND_MASKED);uv=m.n('TextureCoordinate');K_=par(m,'Kay',1,.025);G_=par(m,'Guc',0,1.);ij=m.n('TextureObjectParameter',parameter_name='Murekkep',texture=D['T_TE_Harf'],sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE)
+    m.cik(m.h('struct Z_{float h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}float n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3.-2.*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+float2(1,1)),f.x),f.y);}};Z_ z;float h=uv.y*.254;float2 p=float2(uv.x*.254,Kay-h);float3 V=normalize(cam-wp);float3 n=normalize(nw);bool ark=dot(n,V)<0.;if(ark)n=-n;'
+     'float m=0.;if(!ark&&h<.285&&h>-.028)m=Tex.SampleGrad(TexSampler,float2(uv.x,frac(p.y/.3175)),ddx(uv),ddy(uv)*.8).r;float lf=z.n(p*2600.)*.5+z.n(p*900.)*.5;float3 c=float3(.80,.735,.58)*(.955+.06*lf+.03*z.n(p*60.));float kn=min(uv.x,1.-uv.x)*.254;c*=1.-.10*smoothstep(.010,.0095,abs(kn-.0118)*20.);float ps=abs(frac(p.y/.2794+.5)-.5)*.2794;c*=1.-.16*step(ps,.00022)*step(.35,frac(p.x*420.));'
+     'float mu=saturate(m*(.86+.22*z.n(p*4200.)+.10*(lf-.5)));c=lerp(c,float3(.030,.030,.040),mu*.94);float isi=.60+.34*saturate(dot(n,normalize(float3(.2,.1,1.)))*.5+.5)+.10*saturate(h*4.);isi*=lerp(.42,1.,smoothstep(.004,.040,h));if(ark)isi*=.72;return c*isi*Guc*Nit.x;',uv=uv,wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),nw=m.n('PixelNormalWS'),Kay=K_,Guc=G_,Tex=ij,mp=('Nit',)),'MP_EMISSIVE_COLOR')
+    m.cik(m.h('float h=uv.y*.254;float x=uv.x*.254;float y=Kay-h;float kn=min(x,.254-x);float2 d=float2(kn-.0062,(frac(y/.0127)-.5)*.0127);return step(h,Kay)*step(.0021,length(d));',unreal.CustomMaterialOutputType.CMOT_FLOAT1,uv=uv,Kay=K_),'MP_OPACITY_MASK');m.bit()
+    m=Mat('M_TE_Cam','Materials',shading_model=UL,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);uv=m.n('TextureCoordinate');a=dict(uv=uv,nw=m.n('PixelNormalWS'),wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),Guc=par(m,'Guc',0,1.))
+    CK='float3 V=normalize(cam-wp),n=normalize(nw);if(dot(n,V)<0.)n=-n;float fz=pow(1.-saturate(dot(n,V)),4.);float e=min(min(uv.x,1.-uv.x)*3.,1.);float kr=smoothstep(.22,0.,e);float pr=pow(saturate(dot(n,normalize(V+normalize(float3(.3,.2,.9))))),90.);'
+    m.cik(m.h(CK+'return (lerp(float3(.78,.74,.62),float3(.62,.48,.24),kr*.7)*.55+pr*.9)*Guc*Nit.x;',mp=('Nit',),**a),'MP_EMISSIVE_COLOR');m.cik(m.h(CK+'return saturate(.055+.30*fz+.34*kr+pr*.5);',unreal.CustomMaterialOutputType.CMOT_FLOAT1,**a),'MP_OPACITY');m.bit()
+    sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    for n,mm in(('SM_TE_Govde','Govde'),('SM_TE_Tus','Tus'),('SM_TE_Kafa','Kafa'),('SM_TE_Vurucu','Kafa'),('SM_TE_Kagit','Kagit'),('SM_TE_Cam','Cam')):
+        x=iceri(KT+n+'.fbx','Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);ma=eal.load_asset(G+'Materials/M_TE_'+mm)
+        for i in range(len(x.static_materials)): x.set_material(i,ma)
+        sms.remove_collisions(x);eal.save_loaded_asset(x);b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),x.get_num_uv_channels(0) if hasattr(x,'get_num_uv_channels') else sms.get_num_uv_channels(x,0),str(b.min),str(b.max)])
 R['bitti']=True;kaydet()
