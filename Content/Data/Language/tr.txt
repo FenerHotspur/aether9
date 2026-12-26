@@ -6241,3 +6241,5 @@ The dog next door has learned to open the gate. It still sticks for the rest of 
 I painted the chair by the radio. Mum sat in it before it was dry. We do not mention the coat.	Radyonun yanındaki koltuğu boyadım. Annem kurumadan oturdu. Paltodan söz etmiyoruz.
 Miss Harlow asked what you do now. I said it is still falling, but with better equipment.	Bayan Harlow şimdi ne yaptığını sordu. Hâlâ düşüyor ama daha iyi donanımla dedim.
 Read the letter	Mektubu oku
+Hold: pull the chain, hook up	Basılı tut: zinciri çek, kanca yukarı
+Hold: pull the chain, hook down	Basılı tut: zinciri çek, kanca aşağı

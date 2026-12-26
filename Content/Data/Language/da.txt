@@ -6241,3 +6241,5 @@ The dog next door has learned to open the gate. It still sticks for the rest of 
 I painted the chair by the radio. Mum sat in it before it was dry. We do not mention the coat.	Jeg malede stolen ved radioen. Mor satte sig, før den var tør. Vi taler ikke om frakken.
 Miss Harlow asked what you do now. I said it is still falling, but with better equipment.	Miss Harlow spurgte, hvad du laver nu. Jeg sagde, at du stadig falder, men med bedre udstyr.
 Read the letter	Læs brevet
+Hold: pull the chain, hook up	Hold: træk i kæden, krogen op
+Hold: pull the chain, hook down	Hold: træk i kæden, krogen ned

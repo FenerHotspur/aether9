@@ -25,7 +25,8 @@ namespace
 	FVector CarryOff = FVector::ZeroVector;
 	double CarryYaw = 0.0;
 	float ForkUp = 0.f;                                                        // çatalın yerden yüksekliği, m
-	bool bForkReady = false;
+	bool bForkReady = false, bSlung = false;
+	int32 Slung = -1;                                                          // vincin tuttuğu sandık
 	constexpr float ForkTop = 1.62f, ForkLift = 0.045f;                        // direğin boyu; çatalın kalınlığı
 	FVector CargoUe(const FVector& P) { return FVector(P.X, -P.Y, P.Z) * 100.0; }
 	FVector Spun(const FVector& V, double Yaw) { return FRotator(0.0, Yaw, 0.0).RotateVector(V); }
@@ -72,13 +73,29 @@ namespace A9Cargo
 	int32 Held() { return Carried; }
 	FVector Offset() { return CarryOff; }
 	bool Ready() { return bForkReady; }
+	int32 Under(double X, double Y, double HookZ)
+	{
+		for (int32 i = 0; i < Crates; ++i) { if (i != Carried && !Crate[i].bOpen && !Topped(i) && FVector2D::Distance(FVector2D(X, Y), FVector2D(Crate[i].At)) < 0.22 && FMath::Abs(HookZ - Crate[i].At.Z - CrateHigh) < 0.05) { return i; } }
+		return -1;
+	}
+	void Hang(int32 Which, const FVector& Lid, bool& bGrounded)
+	{
+		FCrate& C = Crate[Which];
+		bSlung = true; Slung = Which;
+		C.At.X = Lid.X; C.At.Y = Lid.Y;
+		const double Low = ::Under(Which, FVector(Lid.X, Lid.Y, Lid.Z - CrateHigh + 0.02), 0.16);
+		bGrounded = Lid.Z - CrateHigh <= Low + 0.002;
+		C.At.Z = FMath::Max(Lid.Z - CrateHigh, Low);
+	}
+	double LidOf(int32 Which) { return Crate[Which].At.Z + CrateHigh; }
+	void LetGo(int32 Which) { if (Slung == Which) { Slung = -1; bSlung = false; } }
 	bool IsOpen(int32 Which) { return Which >= 0 && Which < Crates && Crate[Which].bOpen; }
 }
 
 void AA9ExpeditionController::BuildCargo(USceneComponent* Base, UStaticMeshComponent* Lifter)
 {
 	const FString Dir(TEXT("/Game/Aether9/EarthSide/Meshes/"));
-	CargoPart.Reset(); Carried = -1; ForkUp = 0.f; bForkReady = false;
+	CargoPart.Reset(); Carried = -1; Slung = -1; bSlung = false; ForkUp = 0.f; bForkReady = false;
 	for (int32 i = 0; i < Crates; ++i)
 	{
 		Crate[i] = CrateHome[i];
@@ -110,7 +127,7 @@ void AA9ExpeditionController::TickCargo(float Dt)
 		if (WasO > 0.f && C.Lid == 0.f) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_KapakSon"), 0.4f, 1.5f); }
 		if (WasO < 0.02f && C.Lid >= 0.02f && C.bOpen) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Gicirti"), 0.35f, 1.3f); }
 		if (i == 0 && C.Lid > 0.85f && !bCrateSaid && NearCrate() == 0) { bCrateSaid = true; IndoorSay(TEXT("SW_LA_Tom_1"), TEXT("THOMAS"), TEXT("All that wood. One cup."), false); }
-		if (FMath::IsNearlyEqual(WasL, C.Latch) && FMath::IsNearlyEqual(WasO, C.Lid) && i != Carried && CargoPart[i * PartsEach] && !CargoPart[i * PartsEach]->GetRelativeLocation().IsNearlyZero()) { continue; }
+		if (FMath::IsNearlyEqual(WasL, C.Latch) && FMath::IsNearlyEqual(WasO, C.Lid) && i != Carried && i != Slung && CargoPart[i * PartsEach] && !CargoPart[i * PartsEach]->GetRelativeLocation().IsNearlyZero()) { continue; }
 		auto Set = [&](int32 P, const FVector& Local, const FQuat& Turn)
 		{
 			if (UStaticMeshComponent* M = CargoPart[i * PartsEach + P]) { M->SetRelativeLocationAndRotation(CargoUe(C.At + Spun(Local, C.Yaw)), FQuat(FVector::UpVector, FMath::DegreesToRadians(-C.Yaw)) * Turn); }
@@ -164,6 +181,7 @@ void AA9ExpeditionController::WorkFork(const A9Cargo::FForkIn& In, float Dt)
 	{
 		for (int32 i = 0; i < Crates; ++i)
 		{
+			if (i == Slung) { continue; }
 			const FCrate& C = Crate[i];
 			const FVector L = FRotator(0.0, In.Yaw, 0.0).UnrotateVector(C.At - In.At);
 			const double Skew = FMath::Abs(FMath::Abs(FMath::FindDeltaAngleDegrees(In.Yaw, C.Yaw)) - 90.0);      // çatal paletin uzun kenarından girer
@@ -195,7 +213,7 @@ int32 AA9ExpeditionController::NearCrate() const
 	double Gap = 1.45;
 	for (int32 i = 0; i < Crates; ++i)
 	{
-		if (i == Carried || Topped(i) || Crate[i].At.Z > 0.6) { continue; }
+		if (i == Carried || i == Slung || Topped(i) || Crate[i].At.Z > 0.6) { continue; }
 		if (const double D = FVector::Dist2D(At, Crate[i].At); D < Gap) { Gap = D; Best = i; }
 	}
 	return Best;

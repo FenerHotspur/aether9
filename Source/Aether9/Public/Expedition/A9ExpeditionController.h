@@ -559,6 +559,15 @@ private:
 	float ForkTest = 0.f, ForkTestFor = 0.f;
 	/** Pist kenarındaki jeneratör, el pompası ve variller (A9ExpeditionYard.cpp). 0 pano, 1 pompa, 2 kırmızı varil, 3-4 yeşil variller. */
 	void BuildYard(USceneComponent* Base);
+	/** Sandık sahasındaki zincirli vinç (A9ExpeditionHoist.cpp). */
+	void BuildHoist(USceneComponent* Base);
+	void TickHoist(float Dt, bool bPull);
+	bool NearHoist() const;
+	const TCHAR* HoistHint() const;
+	FString HoistText() const;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HoistPart;
+	float HoistTest = 0.f;
+	bool bHoistDown = false;
 	/** Thomas'ın odasındaki daktilo (A9ExpeditionTypewriter.cpp). */
 	bool NearTypewriter() const;
 	void SitToType();

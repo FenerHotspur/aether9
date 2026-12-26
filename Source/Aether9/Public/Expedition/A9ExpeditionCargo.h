@@ -18,6 +18,17 @@ namespace A9Cargo
 	/** Çatal bir paletin altına tam girmiş. */
 	bool Ready();
 	bool IsOpen(int32 Which);
+	/** Vinç: kancanın tam altındaki sandık (kapağı kapalı, üstü boş); yoksa -1. */
+	int32 Under(double X, double Y, double HookZ);
+	/** Vincin tuttuğu sandığı yerleştirir; bGrounded: altına değdi mi. */
+	void Hang(int32 Which, const FVector& Lid, bool& bGrounded);
+	double LidOf(int32 Which);
+	void LetGo(int32 Which);
+}
+
+namespace A9Hoist
+{
+	bool Hits(double X, double Y, double Grow);
 }
 
 namespace A9Yard
