@@ -46,6 +46,7 @@ namespace A9Base
 	double GroundUp(double X, double Y)
 	{
 		if (X < -90.0) { return InSilo(X, Y) ? SiloUp(X, Y) : 0.0; }
+		if (Upstairs() && FMath::Square(X - 75.0) + FMath::Square(Y - 104.0) < 300.0) { return FiringUp(X, Y); }
 		if (InTrail(X, Y)) { return TrailUp(X, Y); }
 		const double G = PlainUp(X, Y);
 		if (!ByLake(X, Y)) { return G; }
@@ -203,6 +204,7 @@ namespace
 	/** Lift: -2 tünelde, -1 aşağıda, 0 yolda, 1 yukarıda. */
 	bool Allowed(const FVector& P, int32 Lift)
 	{
+		if (Lift < -1 && A9Base::Upstairs()) { const FVector L = ToTunnel(P); return A9Base::FiringFree(L.X, L.Y, 0.28); }
 		if (Lift < -1) { const FVector L = ToTunnel(P); return
 			// Brifing odası: masa, koltuk ve dosya dolabı yolu keser; kapıdan geçilir.
 			In(L, -58.1, -52.6, -0.85, 1.42) || In(L, -58.1, -53.5, -1.4, -0.8) || In(L, -58.1, -56.55, 1.4, 3.4) || In(L, -53.95, -52.6, 1.4, 3.4) || In(L, -56.6, -55.85, 1.4, 1.95) || In(L, -54.95, -53.9, 1.4, 1.95) || In(L, -53.0, -51.2, 0.86, 1.36) ||
@@ -570,7 +572,7 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 	Patrol->SetRelativeLocationAndRotation(FVector(P.X, P.Y, 0.145 + A9Base::GroundUp(Front.X, Front.Y)) * 100.0, FRotator(0.0, 260.0 - FMath::RadiansToDegrees(FMath::Atan2(Way.Y, Way.X)), 0.0));
 }
 
-bool AA9ExpeditionController::UnderRoof() const { return bWalk && LiftSide > 0 && ToArm(WalkAt).X > 9.45; }
+bool AA9ExpeditionController::UnderRoof() const { return bWalk && ((LiftSide > 0 && ToArm(WalkAt).X > 9.45) || IsUpstairs()); }
 
 bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 0; }
 bool AA9ExpeditionController::NearBike() const { return bWalk && LiftSide < -1 && !bDriving && !bCrane && AtBike(ToTunnel(WalkAt)); }
@@ -593,6 +595,7 @@ A9Acoustics::ERoom AA9ExpeditionController::WalkRoom() const
 	if (LiftSide > 0) { return ToArm(WalkAt).X > 9.7 ? ERoom::WhiteRoom : ERoom::None; }
 	if (LiftSide > -2) { return ERoom::None; }
 	const FVector L = ToTunnel(WalkAt);
+	if (A9Base::Upstairs()) { return ERoom::Firing; }
 	if (A9Base::InSilo(L.X, L.Y)) { return ERoom::Silo; }
 	if (L.X < -52.4) { return ERoom::Briefing; }
 	if (L.X < -34.3) { return ERoom::Hall; }
@@ -666,6 +669,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	ClearLake();
 	ClearHoist();
 	ClearSilo();
+	ClearFiring();
 	ClearTrail();
 	ClearStaff();
 	if (Tunnel) { Tunnel->DestroyComponent(); Tunnel = nullptr; }
@@ -706,12 +710,13 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	TickLake(Dt);
 	TickLakeFriend(Dt);
 	TickSilo(Dt);
+	TickFiring(Dt);
 	TickHoist(Dt);
 	TickTrail(Dt);
 	TickStaff(Dt);
 	TickMusic();
 	// Kuşlar yalnız gündüz öter; kapalı kapının ardında duyulmaz, tünelde uzaktan gelir.
-	if (BirdLoop) { const float Out01 = static_cast<float>(FMath::GetMappedRangeValueClamped(FVector2D(-34.0, 1.0), FVector2D(0.04, 1.0), Along)); BirdLoop->SetVolumeMultiplier(FMath::Max(0.34f * (1.f - Dawn) * Out01 * (Along < HallEnd ? HallDoor : 1.f), 0.001f)); }
+	if (BirdLoop) { const float Out01 = static_cast<float>(FMath::GetMappedRangeValueClamped(FVector2D(-34.0, 1.0), FVector2D(0.04, 1.0), Along)); BirdLoop->SetVolumeMultiplier(FMath::Max((IsUpstairs() ? 0.03f : 0.34f) * (1.f - Dawn) * Out01 * (Along < HallEnd ? HallDoor : 1.f), 0.001f)); }
 	// Kapı itince açılır, arkadan kendi kapanır. Oyuncu ancak kanat yeterince açıkken geçer.
 	const float Was = HallDoor;
 	HallDoor = FMath::Clamp(HallDoor + (Along > -35.9 && Along < -32.6 ? 1.15f : -0.55f) * Dt, 0.f, 1.f);
@@ -856,6 +861,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("kadro")) { if (A > 0.f) { StaffBell = A; } return StaffText(); }
 	else if (Command == TEXT("orman")) { if (A > 0.f) { PutOnTrail(A, B); } return TrailText(); }
 	else if (Command == TEXT("asansor")) { if (A > 0.f) { PressHoist(); } return HoistText(); }
+	else if (Command == TEXT("oda")) { return FiringTest(FMath::RoundToInt32(A), B, C); }
 	else if (Command == TEXT("alet")) { return SiloToolsTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("salter")) { const bool bNear = NearSiloSwitch(); PullSiloSwitch(); return FString::Printf(TEXT("SALTER yakin %d guc %.2f"), bNear ? 1 : 0, SiloPower); }
 	else if (Command == TEXT("gol"))
@@ -1067,6 +1073,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			if (RideDoor(At) >= 0) { Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : TEXT("Drive the bus"); }
 			else if (AtBike(At)) { Use = TEXT("Ride the bicycle"); }
 			else if (NearSiloSwitch()) { Use = TEXT("Main lights"); }
+			else if (NearPoll()) { Use = TEXT("Call the poll"); }
 			else if (const TCHAR* Lift = HoistHint()) { Use = FString(Lift).StartsWith(TEXT("E: ")) ? FString(Lift).Mid(3) : FString(); }
 			else if (NearSeat()) { Use = TEXT("Sit down"); }
 			else if (AtCrane(At)) { Use = TEXT("Climb into the crane"); }
@@ -1084,6 +1091,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && RideDoor(ToTunnel(WalkAt)) >= 0) { EnterVan(RideDoor(ToTunnel(WalkAt))); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtBike(ToTunnel(WalkAt))) { EnterBike(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSiloSwitch()) { PullSiloSwitch(); }
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPoll()) { CallPoll(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && PressHoist()) { return; }
 	if (LiftSide < -1 && Silo.Num()) { HandSiloTools(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSeat()) { SitDown(); return; }

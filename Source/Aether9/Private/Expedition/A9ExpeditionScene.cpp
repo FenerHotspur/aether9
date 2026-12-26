@@ -572,7 +572,7 @@ void AA9ExpeditionController::BuildSite()
 		Place(TEXT("Borular"), 109.0, 90.0, 0.12, 0.0);
 		Place(TEXT("Durak"), 38.9, 50.0, 0.12, -90.0);                       // servis otobüsünün durağı (Tools/a9_dv_otobus.py)
 		Place(TEXT("Hurda"), 60.5, 170.5, 0.10, 0.0);                       // şantiyenin söküntüsü, lojmanın arkasında
-		Place(TEXT("Kontrol"), 75.0, 104.0, 0.12, 0.0);                      // 2. görev kontrol: otoparkın karşısında
+		ControlHouse = Place(TEXT("Kontrol"), 75.0, 104.0, 0.12, 0.0);                      // 2. görev kontrol: otoparkın karşısında
 		Place(TEXT("Bayrak"), 88.5, 87.0, 12.0, -20.0);
 		Place(TEXT("Iskele"), 72.0, 24.0, 0.10, 90.0);
 		Place(TEXT("Trafo"), 68.0, -62.0, 0.08, 0.0);                        // 4. izleme istasyonu
@@ -1363,7 +1363,7 @@ void AA9ExpeditionController::TickGrounds(float Dt)
 {
 	if (Phase > EA9ExPhase::Ascent) { return; }
 	if (Phase < EA9ExPhase::Ascent) { TickTraffic(Dt); }
-	if (CountClock)
+	if (UStaticMeshComponent* const Dial = FiringClock ? FiringClock.Get() : CountClock.Get())
 	{
 		const double T = CountdownClock();
 		const int32 Whole = FMath::FloorToInt32(T);
@@ -1377,8 +1377,8 @@ void AA9ExpeditionController::TickGrounds(float Dt)
 			}
 			CountShown = Whole;
 			const int32 S = FMath::Min(T < 0.0 ? -Whole : Whole, 359999), Digits[6] = { S / 36000, S / 3600 % 10, S / 600 % 6, S / 60 % 10, S / 10 % 6, S % 10 };
-			for (int32 i = 0; i < 6; ++i) { CountClock->SetCustomPrimitiveDataFloat(i, Digits[i]); }
-			CountClock->SetCustomPrimitiveDataFloat(6, T < 0.0 ? 1.f : 0.f);
+			for (int32 i = 0; i < 6; ++i) { Dial->SetCustomPrimitiveDataFloat(i, Digits[i]); }
+			Dial->SetCustomPrimitiveDataFloat(6, T < 0.0 ? 1.f : 0.f);
 		}
 	}
 	// İzleme çanağı ve kamera roketin ortasına döner; gerçekleri gibi hızları sınırlıdır: çanak saniyede 4, kamera 30 derece.

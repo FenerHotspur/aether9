@@ -56,6 +56,10 @@ namespace A9Base
 	bool InSilo(double X, double Y);
 	double SiloUp(double X, double Y);
 	bool SiloFree(double X, double Y, double Grow);
+	/** Ateşleme odası (kontrol binasının üst katı): oyuncu içerideyken yer ve yürüme kuralı odanınkidir. */
+	bool Upstairs();
+	double FiringUp(double X, double Y);
+	bool FiringFree(double X, double Y, double Grow);
 	bool InTrail(double X, double Y);         // orman yolu (A9ExpeditionTrail.cpp)
 	double TrailUp(double X, double Y);
 	int TrailKind(double X, double Y);
@@ -460,6 +464,25 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class ACameraActor> RoomEye;
 
 	// ---- SILO-4 (A9ExpeditionSilo.cpp)
+	void BuildFiring();
+	void ClearFiring();
+	void PassFiring(bool bUp);
+	void TickFiring(float Dt);
+	void LayFiring();
+	void ShowPoll();
+	void CallPoll();
+	bool NearPoll() const;
+	bool IsUpstairs() const;
+	FString FiringText() const;
+	FString FiringTest(int32 What, double X, double Y);
+	float FiringMove = 0.f, PollLeft = 0.f;
+	int32 PollAt = -1, PollDone = 0;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Firing;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> FiringLamp;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> FiringClock;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> ControlHouse;      // kontrol binasının dışı
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> FiringHum;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> FiringVoice;
 	void BuildSilo();
 	void ClearSilo();
 	void PassSilo(bool bDown);

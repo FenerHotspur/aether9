@@ -5917,3 +5917,25 @@ Bring back samples from the Moon	Bring prøver hjem fra Månen
 Mars expedition qualified	Godkendt til Mars
 Three safe flights, life support at working level, full medical clearance	Tre sikre flyvninger, livsstøtte på brugsniveau, fuld lægegodkendelse
 W / S: choose      E: test the fuse      F: replace it      Q: step back	W / S: vælg      E: mål sikringen      F: skift den      Q: træd tilbage
+Call the poll	Start runden
+E: CALL THE POLL	E: start runden
+GUIDANCE	STYRING
+PAD SYSTEMS	RAMPESYSTEMER
+LIFE SUPPORT	LIVSOPHOLDELSE
+TRACKING	SPORING
+TEST CONDUCTOR	TESTLEDER
+FLIGHT SURGEON	FLYVELÆGE
+LAUNCH DIRECTOR	OPSENDELSESLEDER
+WEATHER	VEJR
+All stations on the loop. Go or no go for crew access.	Alle stationer på linjen. Go eller no go for besætningens adgang.
+Propellant, go. The tanks are full and very cold.	Brændstof, go. Tankene er fulde og meget kolde.
+Guidance, go. It knows where it is. It is quite proud of that.	Styring, go. Den ved, hvor den er. Det er den ret stolt af.
+Pad systems, go. The arm is out and the light is on.	Rampesystemer, go. Armen er ude, og lyset er tændt.
+Life support, go.	Livsopholdelse, go.
+Tracking, go. All the way around.	Sporing, go. Hele vejen rundt.
+Test conductor, go. No open items.	Testleder, go. Ingen åbne punkter.
+Surgeon, go. If he ate his breakfast.	Læge, go. Hvis han har spist sin morgenmad.
+Weather, go. Look out of the window.	Vejr, go. Kig ud ad vinduet.
+Weather. It is wet, and it is inside the limits. Go.	Vejr. Det er vådt, og det er inden for grænserne. Go.
+Thank you. Crew?	Tak. Besætning?
+Crew is standing in my firing room. Will somebody please give that man a ride to the pad.	Besætningen står i mit kontrolrum. Vil nogen være så venlig at køre manden ud til rampen.

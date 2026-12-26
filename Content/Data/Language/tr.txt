@@ -5917,3 +5917,25 @@ Bring back samples from the Moon	Ay'dan örnek getir
 Mars expedition qualified	Mars seferine uygun
 Three safe flights, life support at working level, full medical clearance	Üç güvenli uçuş, yeterli yaşam desteği, tam sağlık onayı
 W / S: choose      E: test the fuse      F: replace it      Q: step back	W / S: seç      E: sigortayı ölç      F: değiştir      Q: geri çekil
+Call the poll	Yoklamayı başlat
+E: CALL THE POLL	E: yoklamayı başlat
+GUIDANCE	GÜDÜM
+PAD SYSTEMS	RAMPA SİSTEMLERİ
+LIFE SUPPORT	YAŞAM DESTEĞİ
+TRACKING	İZLEME
+TEST CONDUCTOR	TEST AMİRİ
+FLIGHT SURGEON	UÇUŞ DOKTORU
+LAUNCH DIRECTOR	FIRLATMA YÖNETMENİ
+WEATHER	HAVA
+All stations on the loop. Go or no go for crew access.	Tüm istasyonlar hatta. Mürettebat girişi için hazır mıyız, değil miyiz?
+Propellant, go. The tanks are full and very cold.	Yakıt hazır. Tanklar dolu ve buz gibi.
+Guidance, go. It knows where it is. It is quite proud of that.	Güdüm hazır. Nerede olduğunu biliyor. Bununla da epey övünüyor.
+Pad systems, go. The arm is out and the light is on.	Rampa sistemleri hazır. Kol açık, ışığı yanıyor.
+Life support, go.	Yaşam desteği hazır.
+Tracking, go. All the way around.	İzleme hazır. Dünyanın çevresi boyunca.
+Test conductor, go. No open items.	Test amiri hazır. Açık madde yok.
+Surgeon, go. If he ate his breakfast.	Doktor hazır. Kahvaltısını ettiyse.
+Weather, go. Look out of the window.	Hava hazır. Pencereden bakın.
+Weather. It is wet, and it is inside the limits. Go.	Hava. Yağmurlu, ama sınırların içinde. Hazır.
+Thank you. Crew?	Teşekkürler. Mürettebat?
+Crew is standing in my firing room. Will somebody please give that man a ride to the pad.	Mürettebat benim ateşleme odamda dikiliyor. Biri şu adamı rampaya götürsün lütfen.
