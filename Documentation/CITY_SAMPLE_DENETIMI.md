@@ -27,3 +27,7 @@ Buildings kütüphanede; editörün Fab penceresi donduğu için indirme başlam
 | Edith Finch: House Common Areas, Barbara, Molly, Classrooms | dönem eşyası, mutfak, oda | biçimi hafif masalsı |
 | Megaplants | ücretsiz bitki | deneysel, Nanite bitki akışı: 4 GB karta uygun değil |
 | Kuş paketleri | ücretsiz ve gerçekçi olanı bulunamadı | kendi kuşlarımız kalır, tarama sürer |
+
+## Deney Evi (sahibin kararı, 27 Aralık 01:39 ve 01:41)
+"UE ASSETLERİni de modifiye et, bizim Half-Life Alyx art anlayışımıza göre." / "Şehrin dışında bir evde deney kur oda oda, kaldırım etc. Orada geliştir assetleri."
+Kasabanın dışında, yol kenarında ayrı bir ev. Sıra: kaldırım ve bahçe, mutfak, oturma odası, yatak odası, garaj. Her parça: 1969'a uyum, ortak malzeme tablosu, sebebi olan yıpranma, pişmiş ışık, dokununca kendi sesi. Beş dokunma kuralından geçmeyen ve sahibin onaylamadığı oda kasabaya yayılmaz.
