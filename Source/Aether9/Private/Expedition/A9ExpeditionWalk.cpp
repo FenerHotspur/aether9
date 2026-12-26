@@ -233,7 +233,7 @@ namespace
 	}
 	bool InYard(const FVector& L) { return L.X >= 4.0 && L.X < (L.Y > 50.0 ? 172.0 : 135.6) && L.Y > -73.0 && L.Y < 193.0; }
 	/** Göl kıyısı ve iskele: suya ancak ayak bileğine kadar girilir. */
-	bool LakeWalk(const FVector& L) { return A9Base::ByLake(L.X, L.Y) && (A9Base::OnDock(L.X, L.Y) || A9Base::Shore(L.X, L.Y) > -0.7) && !InBlock(L, 66.55, -105.05, 0.05, 0.05, 0.42) && !InBlock(L, 66.35, -104.43, 0.18, 0.27, 0.12) && !InBlock(L, 54.9, -97.8, 0.10, 0.62, 0.25); }
+	bool LakeWalk(const FVector& L) { return A9Base::ByLake(L.X, L.Y) && (A9Base::OnDock(L.X, L.Y) || A9Base::Shore(L.X, L.Y) > -0.7) && !InBlock(L, 66.55, -105.05, 0.05, 0.05, 0.42) && !InBlock(L, 66.35, -104.43, 0.18, 0.27, 0.12) && !InBlock(L, 54.9, -97.8, 0.10, 0.62, 0.25) && !InBlock(L, 64.55, -104.34, 1.50, 0.20, 0.12) && !InBlock(L, 66.40, -105.72, 0.22, 0.14, 0.10); }
 	bool OnRoad(const FVector& L) { return (A9Base::InHome(L.X, L.Y) && A9Base::HomeRoadAt(L.X, L.Y)) || A9Base::InGarage(L.X, L.Y) || (L.X > 74.0 && L.X < 94.0 && L.Y > -46.8 && L.Y < -44.0) || (L.Y > -2.9 && L.Y < 4.2) || (L.X > 43.6 && L.X < 50.9) || (L.X > 51.0 && L.X < 96.0 && L.Y > 46.0 && L.Y < 83.0) || (L.X > 50.0 && L.X < 122.5 && L.Y > 121.0 && L.Y < 134.0) || (L.X > 95.5 && L.X < 102.5 && L.Y > -52.5 && L.Y < 0.0) || FVector::Dist2D(L, FVector(128.3, 124.5, 0.0)) < 8.7 || (L.X > 50.0 && L.X < 96.0 && L.Y > -52.0 && L.Y < -46.5) || FVector::Dist2D(L, FVector(47.25, 184.0, 0.0)) < 10.6 || (L.X > 103.0 && L.X < 172.0 && L.Y > 55.0 && L.Y < 90.0); }
 	const FVector AlarmPost(5.0, -20.62, 28.56);       // güverte korkuluğunun önünde
 	TAutoConsoleVariable<float> CVarDash(TEXT("a9.Gosterge"), 420.f, TEXT("Araçta gösterge lambasının ışık şiddeti; pozlamaya göre ayarlıdır."));
@@ -1252,6 +1252,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 		else if (A == 6.f) { LakeRead(0); } else if (A == 7.f) { LakeRead(B < 0.f ? -1 : 1); } else if (A == 8.f) { WalkYaw = B; WalkPitch = C; } else if (A == 9.f) { FriendStill = 60.f; }
 		return LakeText();
 	}
+	else if (Command == TEXT("olta")) { return RodTest(FMath::RoundToInt32(A), B); }
 	else if (Command == TEXT("vinc"))
 	{
 		// vinc bin | in | kol <dönüş> <bom> <halat> 6 sn | tak: 1 bin, 2 in, 3 tak ya da bırak, 4 kolları bırak; 10: konum (dönüş, bom)
@@ -1426,14 +1427,25 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		}
 		else
 		{
+			if (Hit({ EKeys::F, EKeys::Gamepad_FaceButton_Bottom })) { TakeRod(!HoldsRod()); }
+			if (HoldsRod()) { TickRod(Dt, Held({ EKeys::LeftMouseButton, EKeys::SpaceBar, EKeys::Gamepad_RightTrigger }), Hit({ EKeys::LeftMouseButton, EKeys::SpaceBar, EKeys::Gamepad_RightTrigger }), Held({ EKeys::RightMouseButton, EKeys::Gamepad_LeftTrigger })); }
 			if (Hit({ EKeys::R, EKeys::Gamepad_FaceButton_Top })) { LakeRadio(0); }
 			if (Hit({ EKeys::Right, EKeys::Gamepad_DPad_Right })) { LakeRadio(1); }
 			if (Hit({ EKeys::Left, EKeys::Gamepad_DPad_Left })) { LakeRadio(-1); }
-			if (Hit({ EKeys::B, EKeys::Gamepad_RightShoulder })) { LakeRead(0); }
+			if (Hit({ EKeys::B, EKeys::Gamepad_RightShoulder })) { TakeRod(false); LakeRead(0); }
 			if (SeatFor > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { StandUp(); TickTunnel(Dt); return; }
-			if (UA9PadGuide::Wants(this))
+			if (UA9PadGuide::Wants(this) && HoldsRod())
+			{
+				const int32 D = Rod.Do;
+				UA9PadGuide::Offer(this, D == 6 ? TEXT("RodFish") : D == 7 ? TEXT("RodShow") : D == 4 ? TEXT("RodWait") : TEXT("Rod"), {
+					{ { EKeys::Gamepad_RightTrigger }, TEXT("Left mouse"), D == 6 ? TEXT("Reel in, let go when it runs") : D == 7 ? TEXT("Let it go") : D == 4 ? TEXT("Strike when the float goes under") : TEXT("Hold and release to cast") },
+					{ { EKeys::Gamepad_LeftTrigger }, TEXT("Right mouse"), D == 6 ? TEXT("Lift the rod") : TEXT("") },
+					{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("F"), D == 6 ? TEXT("") : TEXT("Put the rod down") } }, 2);
+			}
+			else if (UA9PadGuide::Wants(this))
 			{
 				UA9PadGuide::Offer(this, TEXT("Lake"), {
+					{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("F"), TEXT("Fishing rod") },
 					{ { EKeys::Gamepad_FaceButton_Top }, TEXT("R"), TEXT("Radio") },
 					{ { EKeys::Gamepad_DPad_Right }, TEXT("Right"), TEXT("Next station") },
 					{ { EKeys::Gamepad_RightShoulder }, TEXT("B"), TEXT("Read a book") },

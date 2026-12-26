@@ -1,0 +1,34 @@
+Use this Style Lock at the end of every prompt to keep consistent materials, lighting, and proportions across all sheets:
+Clean 3D game-ready production asset sheet on a neutral light gray studio background, consistent three-quarter perspective, evenly spaced isolated assets, zero collage borders, zero watermarks. Half-Life: Alyx material discipline, For All Mankind production design, weathered Florida coastal salt-air oxidation, concrete spalling, crisp Unreal Engine 5 PBR textures, physically accurate lighting, historically accurate 1960s-1970s aerospace design, no sci-fi elements.
+
+1. Runway, Taxiway & Apron Surface Kit
+Four modular flat-angled aerospace ground slabs arranged evenly: (1) weathered poured concrete runway slab with rubber tire skid marks, faded white dashed centerline, and expansion tar seams; (2) coastal Florida coral-aggregate tarmac section with oil stains, damp rain sheen, and yellow taxiway guideline stripe; (3) apron aircraft parking tie-down pad with recessed steel anchor rings, painted red safety box, and subtle concrete cracks; (4) drainage grate edge trench with weathered asphalt shoulder and sparse coastal scrub grass tufts. [Paste Style Lock]
+
+2. Military Transport & Reconnaissance Aircraft
+Three separate full-body 1960s-1970s USAF/NASA aerospace support aircraft arranged in a clean row: (left) a weathered olive-gray four-engine turboprop military cargo transport inspired by the C-130 Hercules with rear ramp lowered; (center) a sleek high-altitude long-wing reconnaissance jet inspired by the U-2/ER-2 in matte black and white NASA livery; (right) a swept-wing four-engine classic transport/airliner inspired by the Boeing 707/EC-135 tracking aircraft with nose radome and belly antennas. Deployed landing gear, subtle panel rivets, exhaust soot. [Paste Style Lock]
+
+3. Ground Crew & Maintenance Character Lineup
+Four separate full-body standing 1960s-1970s US airbase personnel figures arranged side by side in neutral A-pose/relaxed stance: (1) an aircraft marshaller wearing a faded yellow high-vis vest, white helmet, oversized green ear defenders, denim work trousers, and holding dual orange marshalling wands; (2) a jet engine mechanic in grease-stained olive-drab coveralls with rolled sleeves, canvas tool belt, and clipboard; (3) a JP-4 refueling technician in silver heat-reflective apron, rubber gloves, and visor goggles; (4) a NASA flight-line engineer in short-sleeve white button-down shirt, thin black tie, khaki chinos, horn-rimmed glasses, and ID badge. Realistic fabric folds, weathered gear, grounded proportions. [Paste Style Lock]
+
+4. Operational Florida Airbase Master Keyframe
+Wide-angle cinematic establishing shot of an operational 1960s-1970s coastal Florida aerospace airbase during humid golden-hour late afternoon, looking across a weathered concrete runway and apron toward flat pine scrub, distant Atlantic Ocean horizon, and low scattered cumulus clouds. In the foreground, ground crew and a yellow tow tug refuel a black titanium supersonic research jet beside a corrugated-steel arch hangar and concrete control tower; on the mid-ground taxiway, a retro white-and-blue Boeing 747 research transport queues behind a climbing olive-gray turboprop cargo plane; far down the runway, a supersonic fighter lifts off with subtle afterburner glow and heat shimmer. Authentic film grain, atmospheric coastal haze, Half-Life: Alyx realism + For All Mankind cinematography.
+
+5. Isolated VFX Sprite / Compositing Sheet (Black Background)
+Clean VFX element reference sheet on a pure solid black background arranged in four separated quadrants: (top-left) crisp horizontal supersonic afterburner flame plume with repeating blue-violet and incandescent orange Mach shock diamonds; (top-right) razor-sharp white conical Prandtl-Glauert vapor condensation ring viewed from three-quarter angle; (bottom-left) swirling helical white wingtip vortex ribbon; (bottom-right) turbulent orange-red hypersonic plasma spark and heat-haze streak trail. High contrast, zero text, zero borders, suitable for additive screen compositing in Unreal Engine 5.
+
+Quick Swap Variables
+To generate additional aircraft or interior bays consistently, swap the subject block inside the brackets:
+ * Era/Location: 1960s-1970s coastal Florida aerospace airbase (salt-air corrosion, coral-aggregate concrete, high humidity)
+ * Interior Modules: [cockpit overhead breaker panel / radar operator console / pressurized cabin bulkhead / main landing gear wheel well]
+ * Lighting Override: Swap neutral light gray studio background for pure solid black background (for VFX) or overcast flat daylight (for clean albedo/texture extraction).
+If you want me to run any of these four sheets right now—starting with the Runway Surface Kit, Ground Crew Lineup, or the Operational Airbase Master Keyframe—just say which one.
+
+--- Sahibin mesajındaki ek dört yönerge (26 Aralık 16:00): resimleri henüz gelmedi ---
+1. Military Transport & Reconnaissance Aircraft Sheet (C-130, U-2/ER-2, 707/EC-135 esinli; rampa açık, iniş takımları inik)
+2. Night-Time Runway & Approach Lighting Keyframe (ıslak pist, kehribar ve beyaz kenar ışıkları, kırmızı eşik, sıralı yaklaşma ışıkları, halojen apron)
+3. Interior Hangar Maintenance Bay (çelik kemer hangar içi, sarı iskeleler, köprülü vinç, sabah ışığı)
+4. Interior Air Traffic Control Tower Cab (yeşil camlı kule içi, yuvarlak radar ekranı, çevirmeli telefon, uçuş şeridi, altın saat)
+
+--- 26 Aralık 16:02: dört yön kilidi (her uçak ve araç yönergesinin sonuna) ---
+Professional AAA 3D modeling turnaround reference sheet on a clean neutral light gray studio background, zero collage borders, consistent scale and proportions. Crisp Unreal Engine 5 PBR textures, Half-Life: Alyx material discipline, For All Mankind production design, historically accurate 1960s-1970s aerospace weathering, salt-air oxidation, rivets, oil streaking, no sci-fi elements, no modern anachronisms.
+Bekleyen yönergeler: F-4 iki kişilik kokpit; C-130 açık yük bölmesi; yer araçları dört yön (JP-4 tankeri, sarı çekici); hızlı dört yön kalıbı [AIRCRAFT MODEL & ROLE] / [LIVERY & TAIL MARKINGS].

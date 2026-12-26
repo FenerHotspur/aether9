@@ -751,6 +751,35 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Fry;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> LakeLoop[2];             // 0 su, 1 sazlık
 	UPROPERTY(Transient) TObjectPtr<class UA9BookWidget> LakeReader;
+	// ---- balık tutma (A9ExpeditionRod.cpp)
+	struct FA9Rod
+	{
+		int32 Do = 0;                         // 0 yerinde, 1 elde, 2 geriliyor, 3 savruldu, 4 bekliyor, 5 toplanıyor, 6 balık takılı, 7 balık elde, 8 bırakıldı
+		float For = 0.f, Power = 0.f, Bite = 0.f, TapFor = 0.f, Taken = 0.f, SurgeFor = 0.f, Slack = 0.f, Strain = 0.f, Leap = -1.f, Drip = 0.f, Best = 0.f;
+		int32 Taps = 0, Kind = 0, Caught = 0;
+		bool bFree = false, Bot = false, bBotHeld = false;
+		double Yaw = 0.0, Pitch = 60.0, Pull = 0.0, Line = 0.0, Out = 0.0, Stamina = 1.0, Surge = 0.0, Side = 1.0, Size = 1.0, Crank = 0.0;      // Pull N, Line m
+		FVector Float = FVector::ZeroVector, FloatV = FVector::ZeroVector, Prey = FVector::ZeroVector, From = FVector::ZeroVector;
+		FVector2D Bend = FVector2D::ZeroVector, BendV = FVector2D::ZeroVector;
+	};
+	FA9Rod Rod;
+	void BuildRod();
+	void ClearRod();
+	void ShowRod(bool bShow);
+	void TakeRod(bool bTake);
+	bool HoldsRod() const;
+	void NextBite(float Least);
+	void TickRod(float Dt, bool bReel, bool bReelHit, bool bUp);
+	FString RodTest(int32 What, float B);
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RodKit;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RodBoat;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RodMesh;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RodCrank;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RodFloat;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RodFish[4];
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> RodLine;
+	UPROPERTY(Transient) TObjectPtr<UPoseableMeshComponent> RodHand[2];       // 0 sağ, 1 sol
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> RodLoop[2];              // 0 mandal, 1 kayan fren
 	// ---- bisiklet (A9ExpeditionBike.cpp)
 	void BuildBike(USceneComponent* Parent);
 	void ClearBike();

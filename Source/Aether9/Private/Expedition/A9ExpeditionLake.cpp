@@ -68,11 +68,13 @@ void AA9ExpeditionController::BuildLake()
 	LakeLoop[0] = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_GL_Su"));
 	LakeLoop[1] = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_GL_Sazlik"));
 	bSeated = false; FishAge = -1.f; FishIn = 6.f; FishCount = 0;
+	BuildRod();
 }
 
 void AA9ExpeditionController::ClearLake()
 {
 	if (bSeated) { StandUp(); }
+	ClearRod();
 	if (LakeReader) { LakeReader->RemoveFromParent(); LakeReader = nullptr; }
 	if (Fish) { Fish->DestroyComponent(); Fish = nullptr; }
 	for (TObjectPtr<UStaticMeshComponent>& R : RingMesh) { if (R) { R->DestroyComponent(); R = nullptr; } }
@@ -101,6 +103,7 @@ void AA9ExpeditionController::StandUp()
 {
 	if (!bSeated) { return; }
 	if (IsLakeReading()) { LakeRead(0); }
+	TakeRod(false);
 	bSeated = false;
 	PutWalker(StandAt);
 	UE_LOG(LogA9Lake, Display, TEXT("[A9] GOL kalktı, %.0f sn oturdu"), SeatFor);
@@ -189,6 +192,7 @@ void AA9ExpeditionController::TickLake(float Dt)
 		RingMesh[i]->SetCustomPrimitiveDataFloat(0, Age);
 	}
 	if (Near01 <= 0.f) { return; }
+	if (!HoldsRod()) { TickRod(Dt, false, false, false); }      // bağlı tekne
 
 	// Kefal: sudan kendi hızıyla çıkar, havada yalnız yerçekimi vardır, burnu gittiği yöne bakar. Çoğu kez peş peşe iki üç kez sıçrar.
 	if (FishAge < 0.f)
