@@ -6186,3 +6186,8 @@ Halcyon Nine, this is Recovery One. I can see you. You look very small. Stay whe
 Drive the tow tug	Çekiciyi sür
 Unhook the cart	Arabayı ayır
 Hook up the cart	Arabayı tak
+Turn on the tap	Musluğu aç
+Turn off the tap	Musluğu kapat
+Put on a weight	Ağırlık koy
+Take the weights off	Ağırlıkları al
+Eighteen point four grams. That's a very small beach.	On sekiz virgül dört gram. Çok küçük bir plaj.

@@ -155,3 +155,96 @@ void AA9ExpeditionController::TickComputer(float Dt)
 	Spin(Reels[8], ReelYaw + 90.0, 30.0 * ((Now.GetHour() % 12) + Min / 60.0));
 	Spin(Reels[9], ReelYaw + 90.0, 6.0 * Min);
 }
+
+namespace
+{
+	// Hassas terazi. Sol kefede gölden alınan bir damla değil, süzgeçte kalan kum: 18,4 g. Ağırlıklar sırayla konur; toplamı 18,4 olunca kol durur.
+	constexpr float LabSample = 18.4f, LabWeight[] = { 10.f, 5.f, 2.f, 1.f, 0.4f };
+	const FVector ScaleSpot(-0.30, -2.18, 0.92);                                 // Tools/a9_la_lab.py YER
+	constexpr double ScalePivot = 0.310, ScaleArm = 0.068;                       // bıçak ağzının yüksekliği, kolun yarı boyu, m
+	const FVector TapSpot(0.60, 1.805 + 0.43, 1.14);                             // musluğun ağzı
+}
+
+int32 AA9ExpeditionController::NearLab() const
+{
+	if (!A9Rooms::InLab()) { return 0; }
+	const FVector L = InTunnelFrame(WalkAt);
+	const FVector2D P = A9Rooms::ToRoom(L.X, L.Y);
+	if (P.X > -1.0 && P.X < 0.45 && P.Y < -0.9) { return 1; }
+	return P.X > 0.0 && P.X < 1.25 && P.Y > 0.85 ? 2 : 0;
+}
+
+void AA9ExpeditionController::UseLab()
+{
+	const int32 At = NearLab();
+	if (At == 2)
+	{
+		bLabTap = !bLabTap;
+		PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EL_Prob"), 0.5f, 0.6f);
+		UE_LOG(LogA9Shop, Display, TEXT("[A9] MUSLUK %d"), bLabTap ? 1 : 0);
+	}
+	else if (At == 1)
+	{
+		LabWeights = LabWeights >= UE_ARRAY_COUNT(LabWeight) ? 0 : LabWeights + 1;
+		LabStill = 0.f;
+		LabGo += LabWeights ? -0.25f : 0.f;                                      // ağırlığın bırakılışı kolu dürter
+		PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EL_Prob"), 0.45f, LabWeights ? 1.f + 0.12f * LabWeights : 0.8f);
+		UE_LOG(LogA9Shop, Display, TEXT("[A9] TERAZI agirlik %d"), LabWeights);
+	}
+}
+
+/** Terazi gerçek eşit kollu terazidir: denge açısı yük farkıyla artar, kol sönümlü sarkaç gibi salınır (3,4 sn), 5 derecede dayanağa vurur. Kefeler hep düşey asılı kalır. */
+void AA9ExpeditionController::TickLab(float Dt)
+{
+	if (!A9Rooms::InLab())
+	{
+		LabPart.Reset(); bLabTap = false;
+		if (LabRun) { LabRun->Stop(); LabRun = nullptr; }
+		return;
+	}
+	if (!LabPart.Num())
+	{
+		auto Add = [&](const TCHAR* Name, const FVector& Spot) { LabPart.Add(AddRoomPart(Name, Spot, 180.0)); };
+		const FVector Pivot = ScaleSpot + FVector(0.0, 0.0, ScalePivot);
+		Add(TEXT("SM_LA_Kol"), Pivot);
+		Add(TEXT("SM_LA_Kefe"), Pivot); Add(TEXT("SM_LA_Kefe"), Pivot);
+		for (int32 i = 0; i < UE_ARRAY_COUNT(LabWeight); ++i) { Add(TEXT("SM_LA_Agirlik"), Pivot); }
+		Add(TEXT("SM_LA_Su"), TapSpot);
+		for (UStaticMeshComponent* C : LabPart) { if (!C) { UE_LOG(LogA9Shop, Error, TEXT("[A9] EKSIK MODEL: terazi ya da musluk suyu")); LabPart.Reset(); return; } }
+		ReelYaw = LabPart[0]->GetRelativeRotation().Yaw;
+		LabHome = LabPart[0]->GetRelativeLocation();
+		LabTilt = 5.f; LabGo = 0.f; LabWeights = 0; bLabSaid = false; LabStill = 0.f;
+	}
+	float Load = 0.f;
+	for (int32 i = 0; i < LabWeights; ++i) { Load += LabWeight[i]; }
+	const float Goal = FMath::Clamp((LabSample - Load) * 9.f, -40.f, 40.f), H = FMath::Min(Dt, 0.033f);      // derece; dayanağın ötesi yalnız kuvvettir
+	LabGo += ((Goal - LabTilt) * 3.41f - LabGo * 0.62f) * H;
+	LabTilt += LabGo * H;
+	if (FMath::Abs(LabTilt) > 5.f) { LabTilt = FMath::Clamp(LabTilt, -5.f, 5.f); LabGo *= -0.18f; }
+	const FQuat Base(FVector::UpVector, FMath::DegreesToRadians(ReelYaw)), Tip(FVector::RightVector, FMath::DegreesToRadians(LabTilt));
+	const FQuat Beam = Base * Tip;
+	LabPart[0]->SetRelativeRotation(Beam);
+	FVector Hook[2];
+	for (int32 i = 0; i < 2; ++i)
+	{
+		Hook[i] = LabHome + Beam.RotateVector(FVector((i ? 1.0 : -1.0) * ScaleArm * 100.0, 0.0, -0.4));
+		LabPart[1 + i]->SetRelativeLocation(Hook[i]);
+	}
+	for (int32 i = 0; i < UE_ARRAY_COUNT(LabWeight); ++i)
+	{
+		const double A = i * 1.26, S = 0.55 + 0.09 * LabWeight[i] / 2.0;
+		LabPart[3 + i]->SetVisibility(i < LabWeights);
+		LabPart[3 + i]->SetRelativeLocation(Hook[1] + FVector(FMath::Cos(A) * 1.7, FMath::Sin(A) * 1.7, -16.95));
+		LabPart[3 + i]->SetRelativeScale3D(FVector(FMath::Min(S, 1.15)));
+	}
+	LabPart[8]->SetVisibility(bLabTap);
+	if (bLabTap && !LabRun) { LabRun = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_UySu")); }
+	if (LabRun) { LabRun->SetVolumeMultiplier(FMath::Max(0.001f, FMath::FInterpTo(LabRun->VolumeMultiplier, bLabTap ? 0.16f : 0.f, Dt, 8.f))); LabRun->SetPitchMultiplier(1.5f); }
+	LabStill = LabWeights == UE_ARRAY_COUNT(LabWeight) && FMath::Abs(LabTilt) < 0.25f && FMath::Abs(LabGo) < 0.35f ? LabStill + Dt : 0.f;
+	if (LabStill > 0.6f && !bLabSaid)
+	{
+		bLabSaid = true;
+		IndoorSay(TEXT("SW_LA_Tom_0"), TEXT("THOMAS"), TEXT("Eighteen point four grams. That's a very small beach."), false);
+		UE_LOG(LogA9Shop, Display, TEXT("[A9] TERAZI dengede: %.1f g"), Load);
+	}
+}

@@ -720,6 +720,15 @@ private:
 	int32 CallAt = -1, CallTurn = 0;
 	float CallWait = 0.f;
 	void TickShop(float Dt);
+	int32 NearLab() const;                    // 1 terazi, 2 musluk
+	void UseLab();
+	void TickLab(float Dt);
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> LabPart;      // kol, iki kefe, ağırlıklar, su
+	float LabTilt = 0.f, LabGo = 0.f, LabPut = 0.f, LabStill = 0.f;
+	int32 LabWeights = 0;
+	FVector LabHome = FVector::ZeroVector;
+	bool bLabTap = false, bLabSaid = false;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> LabRun;
 	void TickComputer(float Dt);               // dönen bant makaraları ve duvar saati
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Reels;      // sekiz makara, akrep, yelkovan
 	double ReelTurn[4] = {}, ReelGo[4] = {}, ReelYaw = 0.0;

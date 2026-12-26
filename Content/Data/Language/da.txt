@@ -6186,3 +6186,8 @@ Halcyon Nine, this is Recovery One. I can see you. You look very small. Stay whe
 Drive the tow tug	Kør slæbetraktoren
 Unhook the cart	Kobl vognen fra
 Hook up the cart	Kobl vognen til
+Turn on the tap	Åbn for hanen
+Turn off the tap	Luk for hanen
+Put on a weight	Læg et lod på
+Take the weights off	Tag lodderne af
+Eighteen point four grams. That's a very small beach.	Atten komma fire gram. Det er en meget lille strand.

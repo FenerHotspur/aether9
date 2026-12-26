@@ -78,3 +78,6 @@ No placeholder look, no asset-store look, quality over quantity.
 
 ## Usability (owner's decision, 2026-12-26 19:52)
 "Easy to learn, effortless to use, incredibly deep to master." "Never sacrifice realism for simplicity; simplify the experience, not the simulation." Full text: `Documentation/gorev_kullanim_2026-12-26.txt`; audit and status: `Documentation/KULLANIM_DENETIMI.md`. The same action uses the same key in every place, on keyboard and gamepad. Approved menus keep their look.
+
+## Every object has a mechanic (owner's decision, 2026-12-26 20:47)
+"Sana verdiğim neredeyse her eşyanın bir mekaniği olsun, Apple kolaylığı seviyesinde." Nearly every object he supplies must do its real job: one object, one key (E / X), one clear result that can be seen, heard and felt; the depth comes from the simulation underneath, never from extra buttons. An object without a mechanic is not finished. List and status: `Documentation/ESYA_MEKANIKLERI.md`.

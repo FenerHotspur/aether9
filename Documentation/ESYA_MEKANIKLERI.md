@@ -1,0 +1,31 @@
+# Her eşyanın bir işi var (sahibin kararı, 26 Aralık 2026 20:47)
+Kural: tek eşya, tek tuş (E / X), görülen, duyulan ve elde hissedilen tek sonuç. Derinlik altındaki hesaptadır, fazladan tuşta değil. Durum: oyunda / kodda / bekliyor.
+
+| Eşya | Ne yapar | Altındaki gerçek | Durum |
+|---|---|---|---|
+| Osiloskop, ölçü aleti | Prob öbür uca geçer, dalga ve ibre değişir | gerçek gerilimler, oyuncunun nabzı | oyunda (kare 26 Aralık) |
+| İnterkom | Bas-konuş | sıra ile konuşma | kodda |
+| Silo hava vanası, şalter kutusu, mikrofon | Silo uyanır | hava 60 psi olmadan kol tutmaz | oyunda (uyan koşusu, 26 Aralık 20:32) |
+| Acil duş | Üçgen çekilir, su akar, Thomas ıslanır | - | kodda |
+| Sarı çekici, azot arabası | Sürülür; R takar ve ayırır | tek dingilli römork, makaslama | kodda |
+| Bant dolapları, duvar saati | Kendi kendine çalışır; saat gerçek saat | - | kodda |
+| Hassas terazi | Ağırlık koyulur, kol dengeye gelir (18,4 g) | eşit kollu terazi, sönümlü salınım | kodda |
+| Laboratuvar musluğu | Açılır, kapanır | - | kodda |
+| Santrifüj | Kapak kapanmadan dönmez; hızlanır, durunca kapak açılır | dönen kütlenin hızlanması | bekliyor |
+| Çeker ocak | Cam iner, vantilatör açılır | - | bekliyor |
+| Zincirli vinç | Zincir çekildikçe kanca kalkar; ray boyunca elle itilir | çekme oranı 1:30, yük sallanır | bekliyor |
+| Kaynak arabası | Araba itilir; tüp vanası açılınca ibre kalkar; alev önce sarı, oksijenle mavi olur | asetilen önce, oksijen sonra | bekliyor |
+| Sandık | İki mandal açılır, kapak kalkar, içinde bir şey vardır | kütle, kapak yayı | bekliyor |
+| Palet | Çekici ya da vinçle taşınır | - | bekliyor |
+| Takım dolabı | Çekmeceler kayar, alet alınır | - | bekliyor |
+| Kırmızı vana, boru | Döner, ibre değişir | basınç | bekliyor |
+| Bant dolabı kapağı, evrak dolabı | Çekmece açılır, dosya okunur | - | bekliyor |
+| Sinyal üreteci | Düğme çevrilince osiloskoptaki dalga değişir | frekans | bekliyor |
+| Havya ve büyüteç | Kopuk tel lehimlenir, bir lamba yanar | - | bekliyor |
+| Masa lambası, kronometre | Yanar söner; başlar durur | - | bekliyor |
+| Dubalar, A bariyer | Çarpınca devrilir | kütle | bekliyor |
+| Anons ve siren direği | Anons uzaktan gecikmeyle gelir | ses hızı | bekliyor |
+| Tel çit kapısı | Açılır | - | bekliyor |
+| Bakım merdiveni | İtilir ve çıkılır | - | bekliyor |
+| Kapsül: koltuk, kemer, panel, kumandalar, tutamak, hortum | Kemer çözülür, sigorta basılır, çubukla oynar, elle çekilir, mavi maviye takılır | - | bekliyor |
+| Ay: SNAP-27, sismometre, lazer yansıtıcı | Yakıt takılır, kabarcık ortalanır, ışık 2,5 saniyede döner | ısı, eğim, ışık hızı | Dünya'dan sonra |

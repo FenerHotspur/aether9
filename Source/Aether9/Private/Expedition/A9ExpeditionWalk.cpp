@@ -1631,6 +1631,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			else if (NearJuke()) { Use = JukeVoice ? TEXT("Stop the record") : TEXT("Play a record"); }
 			else if (NearScope()) { Use = TEXT("Move the probe"); }
 			else if (NearCallbox()) { Use = TEXT("Push to talk"); }
+			else if (const int32 L = NearLab()) { Use = L == 2 ? (bLabTap ? TEXT("Turn off the tap") : TEXT("Turn on the tap")) : LabWeights >= 5 ? TEXT("Take the weights off") : TEXT("Put on a weight"); }
 			else if (NearPhone()) { Use = TEXT("Call home"); }
 			else if (NearFountain()) { Use = TEXT("Hold: drink"); }
 			else if (const TCHAR* Lift = HoistHint()) { Use = FString(Lift).StartsWith(TEXT("E: ")) ? FString(Lift).Mid(3) : FString(); }
@@ -1660,6 +1661,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearJuke()) { AskJuke(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearScope()) { MoveProbe(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearCallbox()) { PushToTalk(); }
+	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearLab()) { UseLab(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPhone()) { CallHome(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && PressHoist()) { return; }
 	if (LiftSide < -1 && Silo.Num()) { HandSiloTools(); }

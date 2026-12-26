@@ -27,3 +27,4 @@ Sıra: RECOVERY ONE bittikten sonra. Pafta ölçü çizgileri ve yazılar dokuya
 - 19 hoparlör ve siren direği (4,5 m): anons, geri sayım, siren; ses hızıyla gecikir.
 - 20 sarı duba (105 cm), beton tekerlek durdurucu (180x25x20), ahşap bariyer (120x60x95).
 - 21 tel çit (3,0 x 2,4 m göz, 45 derece dikenli tel), köşe, çift kanat kapı ve zincir.
+- 22 zincirli vinç, 23 oksijen asetilen arabası, 24 sandık ve palet (26 Aralık 20:47, Batch29): Hangar A ve B, motor havuzu. Mekanikleri `Documentation/ESYA_MEKANIKLERI.md`.
