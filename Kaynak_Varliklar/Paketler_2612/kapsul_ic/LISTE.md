@@ -7,3 +7,8 @@ Düzeltilecek:
 - Panelin önü ile çapraz görünüşü aynı değil (dördüncü sırada kırmızı lamba bir görünüşte var, ötekinde yok). Ön görünüş esas alınır.
 - Etiketler bilerek boş. Yazılar recovery_one/svg etiketlerinden ve gerçek işlevden gelir: işi olmayan şalter konmaz.
 - Koltuk ayağı resimde hidrolik gibi. Darbe emicinin çalışma biçimi modellenmeden önce kaynaktan doğrulanacak (doğrulanmadı).
+## 26 Aralık 20:38, Batch 27
+- El kumandaları (22 ve 18 cm): dönme için tabanca kabzası, öteleme için T kol; körüklü lastik, cıvatalı taban. Oyuncunun çubuğuyla birlikte hareket eder. Onaylı Aether-9 kokpitindekiler değişmez.
+- Tutamaklar (mavi 60 cm, sarı 32 cm) ve kayış (110 cm): kapsülün içi ve Meridian istasyonu. Mavi tutamak sıra sıra: elle çekerek ilerleme.
+- Hortumlar: bezli hava hortumu (120 cm; mavi giriş, kırmızı çıkış), örgülü oksijen hortumu (85 cm), menfez. Mavi ve kırmızı uçlar birbirine takılmaz.
+- Düzeltilecek: ikinci hortum çiftinde uçların rengi iki uçta aynı değil; her hortum baştan sona tek renk olur.

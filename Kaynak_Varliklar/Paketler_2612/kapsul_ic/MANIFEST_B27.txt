@@ -1,0 +1,15 @@
+AETHER9 — PHASE 6 BATCH 27 MANIFEST
+Archive: Aether9_Phase6_Batch27_Spacecraft_Controls_ECS_Kit.zip
+Date: 2026-12-26
+Status: REFERENCE_CONCEPT_ONLY
+
+Contents:
+1. A9_SPACE_039_RHC_and_THC_Hand_Controllers_Kit.jpg (1344x756)
+2. A9_SPACE_043_Cabin_Handrails_and_Tether_Strap_Kit.jpg (1344x756)
+3. A9_SPACE_046_ECS_Air_Oxygen_Hoses_Bayonet_Kit.jpg (1344x756)
+4. PROMPTS.txt
+5. MANIFEST.txt
+
+QC Notes:
+- All 3 sheets are completely text-free, logo-free, and clean.
+- Target Hardware: AMD Radeon RX 560X (4 GB VRAM, UE5 without Nanite/Lumen).
