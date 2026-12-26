@@ -502,8 +502,23 @@ void AA9ExpeditionController::TickMotor(float Since, float Rpm, float Load, floa
  * Aracı oyuncu sürer; sayılar Rides tablosundadır (aşağıdakiler minibüsün). Bisiklet modeli: ön teker açısı ve dingil arası (2,67 m) dönüşü verir; yanal ivme lastiğin tuttuğu 4,5 m/s2 ile sınırlıdır.
  * 1900 kg, 75 kW, üç ileri bir geri vites; debriyajı oyun basar. Hava direnci 0,87 v2, yuvarlanma asfaltta 0,015, çimende 0,07.
  */
+/** Kapıya yaklaşınca kabinin modeli ve dokuları okunur: binildiğinde takılma ve bulanık göğüs olmaz. */
+void AA9ExpeditionController::WarmCab(int32 Which)
+{
+	if (Which < 0 || Which >= RideCount || CabWarm == Which) { return; }
+	CabWarm = Which; CabKept.Reset();
+	for (const TCHAR* Part : { Rides[Which].Cab, Rides[Which].Wheel, Rides[Which].Lever })
+	{
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_%s.SM_DV_%s"), Part, Part), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!M) { continue; }
+		CabKept.Add(M);
+		for (const FStaticMaterial& S : M->GetStaticMaterials()) { if (S.MaterialInterface) { S.MaterialInterface->SetForceMipLevelsToBeResident(false, false, 40.f, 0, true); } }
+	}
+}
+
 void AA9ExpeditionController::EnterVan(int32 Which)
 {
+	CabWarm = -1; WarmCab(Which);
 	if (bDriving || Which < 0 || Which >= RideCount || !RideMesh[Which]) { return; }
 	RideNow = Which; Van = RideMesh[Which]; VanAt = RideAt[Which]; VanYaw = RideYaw[Which];
 	bDriving = true; DriveV = DriveSteer = DriveGas = 0.0; DriveGear = 1; DriveShift = 0.f; DriveStart = -1.25f; DriveAcc = 0.0; bWasHand = bWasBrake = false;      // önce kapı kapanır, sonra marş
@@ -1432,13 +1447,14 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			const FVector At = ToTunnel(WalkAt);
 			const FVector Box = FromTunnel(CabinetAt) - WalkAt;
 			if (NearPump()) { Use = TEXT("Hold: fill the tank"); }
-			else if (RideDoor(At) >= 0) { Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : TEXT("Drive the pickup"); }
+			else if (RideDoor(At) >= 0) { WarmCab(RideDoor(At)); Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : TEXT("Drive the pickup"); }
 			else if (AtBike(At)) { Use = TEXT("Ride the bicycle"); }
 			else if (NearSiloSwitch()) { Use = TEXT("Main lights"); }
 			else if (NearPaper() >= 0) { Use = A9Papers::All()[PaperIs[NearPaper()]].bFile ? TEXT("Read the file") : TEXT("Read the newspaper"); }
 			else if (NearSet() >= 0) { Use = Sets[NearSet()]->IsTv() ? TEXT("Use the television") : Sets[NearSet()]->IsTape() ? TEXT("Use the tape recorder") : TEXT("Use the radio"); }
 			else if (NearPoll()) { Use = TEXT("Call the poll"); }
 			else if (NearFood()) { Use = TEXT("Ask for breakfast"); }
+			else if (NearBar()) { Use = TEXT("Ask for the usual"); }
 			else if (NearPhone()) { Use = TEXT("Call home"); }
 			else if (NearFountain()) { Use = TEXT("Hold: drink"); }
 			else if (const TCHAR* Lift = HoistHint()) { Use = FString(Lift).StartsWith(TEXT("E: ")) ? FString(Lift).Mid(3) : FString(); }
@@ -1460,6 +1476,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSiloSwitch()) { PullSiloSwitch(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPoll()) { CallPoll(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearFood()) { AskFood(); }
+	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearBar()) { AskMilk(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPhone()) { CallHome(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && PressHoist()) { return; }
 	if (LiftSide < -1 && Silo.Num()) { HandSiloTools(); }

@@ -6093,3 +6093,10 @@ There is egg on your collar. I won't tell.	Yakanızda yumurta var. Kimseye söyl
 Your daughter is on page one. She has better handwriting than you.	Kızınız ilk sayfada. Yazısı sizinkinden güzel.
 RUTH, FRONT DESK	RUTH, DANIŞMA
 Hold: drink	Basılı tut: su iç
+We're closed until four. Sit down.	Dörde kadar kapalıyız. Oturun.
+Milk. On the house. You always pay for two, so we're ahead.	Süt. Bu benden. Hep iki tane ödüyorsunuz, yani biz kârdayız.
+That one stays open. Don't ask me why. You know why.	O hesap açık kalır. Nedenini sormayın. Biliyorsunuz.
+Not too loud. The ice sulks.	Çok açmayın. Buzlar küsüyor.
+Nobody has moved the first stool. I dust it.	İlk tabureyi kimse oynatmadı. Tozunu alıyorum.
+WALT, THE LONG HOLD	WALT, BARMEN
+Ask for the usual	Her zamankini iste

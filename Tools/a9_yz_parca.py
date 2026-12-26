@@ -41,6 +41,10 @@ f=o('09_kalip_beton');f[528:596,655:1275]=f[528:596,10:630];f=duz(f,260,.75);f[0
 g=duz(o('10_dis_celik'),260,.75);yaz('dis_celik',g[165:1272,1860-1430:1860],1016,786);yaz('dis_etek',dikis(g[1276:1449,300:2100]),1016,98)
 h=o('11_ofis_cephe');yaz('dis_briket',duz(h,240)[118:990,0:636][:, :],432,592);yaz('ofis_pencere',h[222:992,738:1840],1016,710)
 m=o('12_kulube_beton');yaz('panjur',m[410:1050,570:1242],508,484);yaz('kablo_flans',m[532:984,1748:2208],508,499);yaz('kulube',duz(m,260,.75)[0:1449,1240:1760],368,1024)
+# 13-16 zeminler: parke (resim yanlara dikişsiz; tahta 7 cm), yükseltilmiş zemin karosu 60 cm, asfalt, çakıl
+yaz('parke',o('13_parke')[0:1397,0:2576],1016,551);v=duz(o('14_yukseltilmis_zemin'),260,.7)
+for n,(x,y) in enumerate(((742,363),(1470,363),(374,725),(1834,0))): yaz('ykaro%d'%n,v[y:y+362,x:x+366],254,254)
+as_=duz(o('15_asfalt'),260,.7);yaz('asfalt',as_[380:1140,930:1690],1016,1016);yaz('cakil',dikis(duz(o('16_cakil_toprak'),260,.6)[20:1449,0:1500],90),1016,1016)
 if __name__=='__main__':
     C=np.zeros((16000,2060,3),'uint8');y=x=0;hh=0
     for n,p in P.items():

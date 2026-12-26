@@ -43,3 +43,10 @@ P|11 July. Nobody. To see: the kitchen door. Was it closed? It was.|11 Temmuz. H
 P|14 July. Records, one stapler. Returned with an apology. The apology was longer than the stapler.|14 Temmuz. Kayıtlar, bir zımba. Özürle geri verildi. Özür zımbadan uzundu.|14. juli. Arkivet, en hæftemaskine. Afleveret med en undskyldning. Undskyldningen var længere end hæftemaskinen.
 P|16 July. T. Marlow. To see: everybody. Purpose of visit:|16 Temmuz. T. Marlow. Kimi görecek: herkesi. Ziyaretin sebebi:|16. juli. T. Marlow. For at se: alle. Formål med besøget:
 K|He never signs. Today he did. R.|Hiç imzalamaz. Bugün imzaladı. R.|Han skriver sig aldrig ind. I dag gjorde han det. R.
+@F_Tab|15 July 1969|THE TAB|The Long Hold. Pay when you land.|0
+P|Bill, coffee, eleven. Says the countdown stopped, so the clock on the bill should stop.|Bill, kahve, on bir tane. Geri sayım durduğuna göre hesabın da durması gerektiğini söylüyor.|Bill, kaffe, elleve. Siger, at nedtællingen stod stille, så regningen bør også stå stille.
+P|Pete, cherry pie, one. He asked for a receipt that says soup.|Pete, vişneli pasta, bir dilim. Üstünde çorba yazan bir fiş istedi.|Pete, kirsebærtærte, et stykke. Han ville have en kvittering, hvor der står suppe.
+P|Joan, tonic water, one. Returned the glass with a label on it.|Joan, tonik, bir bardak. Bardağı üstünde etiketle geri verdi.|Joan, tonicvand, et glas. Afleverede glasset med en etiket på.
+P|T. Marlow, milk, two. Drank one. Every night the same: two.|T. Marlow, süt, iki bardak. Birini içti. Her gece aynı: iki.|T. Marlow, mælk, to glas. Drak det ene. Hver aften det samme: to.
+P|I stopped charging for the second one in March. He has not noticed. Or he has.|İkincisinin parasını marttan beri almıyorum. Fark etmedi. Ya da etti.|Jeg holdt op med at tage penge for det andet i marts. Han har ikke opdaget det. Eller også har han.
+K|Then I owe you for four months. T.|O zaman sana dört aylık borcum var. T.|Så skylder jeg dig for fire måneder. T.

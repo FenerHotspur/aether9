@@ -1,4 +1,4 @@
-# MÜRETTEBAT BARI "THE LONG HOLD": lojmanın sokak yanında, 1. kapı (sahibin medya paketi, resim 38'den esin) -> Paket/Bar/T_BR_Esya.png + /tmp/t/br.blend
+# MÜRETTEBAT BARI "THE LONG HOLD": lojmanın sokak yanında, 1. kapı (sahibin medya paketi, resim 38'den esin) -> Paket/Bar/T_BA_Esya.png + /tmp/t/br.blend
 #   python3 Tools/a9_br_bar.py;  python3 Tools/a9_oda_pisir.py br pisir     Oda 9,4 x 6,2 x 2,9 m; dünyada (62; 154,3), yaw 0. Kapı -X duvarında, y=+2,19.  Tezgâh -Y yanında.
 # Resimden bilerek farklı: gerçek içki markası, dijital kahve makinesi, kurumsal rozet ve "arşiv fotoğrafı" yoktur; duvardakiler bizim çizimlerimizdir. Radyo ve televizyon ayrı modeldir, çalışır (A9ExpeditionIndoor.cpp SetSpec).
 h0=open('/home/claude/aether9/Tools/a9_lb_lobi.py',encoding='utf-8').read();exec(h0[:h0.index("cizim('saat'")].replace("Paket/Lobi/","Paket/Bar/").replace("HX,HY,ZT=8.,5.6,3.9","HX,HY,ZT=4.7,3.1,2.9"))
@@ -45,7 +45,7 @@ yuzey('tezgah',1026,446,N,N,tz,72)
 kr=np.zeros((N,N,3),'f')
 for j in range(4):
     for i in range(4): c_=np.float32((132,150,164) if (i+j)%2 else (62,70,82))*(1+.06*rg.normal());t_=c_[None,None]*(1+.07*ncd(127,127,14)+.05*ncd(127,127,1.6))[...,None];t_[:2]*=.7;t_[:,:2]*=.7;kr[j*127:j*127+127,i*127:i*127+127]=t_
-yuzey('karo',1538,446,N,N,Y2('karo0',N,N,.92),110)
+yuzey('karo',1538,446,N,N,Y2('parke',1016,551,.80)[:,:],104) if 0 else yuzey('karo',2560,1536,1016,508,Y2('parke',1016,508,.80),100)
 tv=np.float32((176,186,190))[None,None]*(1+.03*ncd(N,N,60))[...,None]*np.ones((N,N,1),'f')
 for _ in range(1500): cv2.circle(tv,(int(rg.integers(N)),int(rg.integers(N))),int(rg.integers(1,3)),(134,144,150),-1,cv2.LINE_AA)
 for k_ in(0,254): tv[k_:k_+5]*=.62;tv[:,k_:k_+5]*=.62
@@ -56,11 +56,11 @@ RN=(('celik',(176,178,174),66,0,kaz),('gri',(112,120,114),130,.15,None),('koyu',
 for i,(ad,c,p,as_,uz) in enumerate(RN): koy(ad,c,2 if 0 else (i%5)*254,960+212*(i//5),250,208,p,as_,.05,uz)
 cizim('isik',3500,620,300,100,(255,214,140),lambda d,e,k:e.rectangle([0,0,300,100],fill=255),30);cizim('amber',3500,730,300,100,(236,150,54),lambda d,e,k:e.rectangle([0,0,300,100],fill=120),62)
 cizim('cikis',3500,840,300,110,(24,60,40),lambda d,e,k:(d.text((150,55),'EXIT',font=Fk(80),fill=(170,255,190),anchor='mm'),e.text((150,55),'EXIT',font=Fk(80),fill=250,anchor='mm')),120)
-A[:,:,3]=np.where((A[:,:,3]>40)&(A[:,:,3]<62),62,A[:,:,3]);cv2.imwrite(K+'T_BR_Esya.png',A[:2048])
+A[:,:,3]=np.where((A[:,:,3]>40)&(A[:,:,3]<62),62,A[:,:,3]);cv2.imwrite(K+'T_BA_Esya.png',A[:2048])
 def bol(ad,a,b,k=2): x,y,w,h=Y[ad];return((x+k+min(max(a,0),1)*(w-2*k))/4096,(y+k+min(max(b,0),1)*(h-2*k))/2048)
 exec(h0[h0.index('exec(k0[k0.index("def don(a)")'):h0.index("dose_('terra'")])
 # ---- kabuk
-izgara('karo',(-HX,-HY,0),(1,0,0),(0,1,0),2*HX,2*HY,1.2,False);izgara('tavan',(-HX,HY,ZT),(1,0,0),(0,-1,0),2*HX,2*HY,1.2)
+dose_('karo',(-HX,-HY,0),(1,0,0),(0,1,0),2*HX,2*HY,3.4,1.84)          # parke: sahibin son zemin listesi bara tahta yazar;izgara('tavan',(-HX,HY,ZT),(1,0,0),(0,-1,0),2*HX,2*HY,1.2)
 dose_('lambri',(-HX,-HY,0),(1,0,0),(0,0,1),7.4,ZT,1.34,1.45)
 def briket(o,u,L):                                                          # iki tonlu briket (resim): altı zeytin, üstü krem; süpürgelik lastik
     o=np.array(o,float);dose_('briket_a',o,u,(0,0,1),L,.8,.8,.8);dose_('briket_b',o+(0,0,.8),u,(0,0,1),L,.4,.8,.8);dose_('briket',o+(0,0,1.2),u,(0,0,1),L,ZT-1.2,.8,.8)
@@ -128,8 +128,13 @@ ISK=[];LX=((-3.1,-1.35),(-1.3,-1.35),(.5,-1.35),(-.45,1.62),(2.0,1.6))
 for x,y in LX:
     boru([(x,y,ZT),(x,y,2.13)],.006,'siyah',5);tor((x,y,2.14),(0,0,-1),[(0,.03,'pirinc'),(.04,.045,'pirinc'),(.05,.06,'amber'),(.09,.15,'amber'),(.15,.18,'amber'),(.20,.165,'amber'),(.20,.155,'isik'),(.12,.10,'isik'),(.10,.002,'isik')],'amber',20);ISK.append((x,y,1.90,1.))
 ku((3.3,-1.1,ZT-.012),(1.2,.30,.02),'beyaz')
-print('köşe',len(V),'üçgen',sum(len(f)-2 for f in F));k1=k0[k0.index("me=bpy.data.meshes.new('AO')"):];exec(k1[:k1.index("json.dump")].replace("SM_AO_Oda","SM_BR_Oda").replace("M_AO_Esya","M_BR_Esya").replace("/tmp/t/ao.blend","/tmp/t/br.blend"))
+print('köşe',len(V),'üçgen',sum(len(f)-2 for f in F));k1=k0[k0.index("me=bpy.data.meshes.new('AO')"):];exec(k1[:k1.index("json.dump")].replace("SM_AO_Oda","SM_BA_Oda").replace("M_AO_Esya","M_BA_Esya").replace("/tmp/t/ao.blend","/tmp/t/br.blend"))
 json.dump(ISK+[(-2.6,BY+.32,2.20,.45),(-.1,BY+.32,2.20,.45),(3.3,-1.1,2.80,.55)],open('/tmp/t/br_isik.json','w'))
-# dışarıdaki tabela: kapının yanında duvara vidalı boyalı tahta, üstünde küçük lamba (SM_BR_Tabela; yer: kapı ortası, yüz -X)
-V.clear();F.clear();U.clear();ku((-.03,0,2.62),(.05,1.66,.52),'ceviz');res('tabela',[(-.057,.80,2.38),(-.057,-.80,2.38),(-.057,-.80,2.86),(-.057,.80,2.86)]);boru([(0,0,2.98),(-.22,0,3.02),(-.26,0,2.97)],.010,'siyah',6);tor((-.26,0,3.0),(0,0,-1),[(0,.03),(.03,.05),(.08,.10),(.078,.09,'isik'),(.05,.002,'isik')],'siyah',14)
-exec(k1[:k1.index("json.dump")].replace("SM_AO_Oda","SM_BR_Tabela").replace("M_AO_Esya","M_BR_Esya").replace("/tmp/t/ao.blend","/tmp/t/brt.blend"))
+# dışarıdaki tabela: kapının yanında duvara vidalı boyalı tahta, üstünde küçük lamba (Paket/Dis/SM_BA_Tabela + T_DV_Bar; yer: kapı ortası, yüz -X)
+x,y,w,h=Y['tabela'];tb_=A[y:y+h,x:x+w].copy();V.clear();F.clear();U.clear();A=np.zeros((512,1024,4),'uint8');A[:]=(120,128,122,170);A[2:2+h,2:2+w]=tb_;A[2:2+h,2:2+w,3]=150;S_=1024;Y['tabela']=(2,2,w,h)
+for i,(n_,c_,a_) in enumerate((('ceviz',(52,34,24),150),('siyah',(30,30,32),130),('isik',(226,214,180),120))): A[260:500,2+254*i:250+254*i,:3]=np.clip(np.float32(c_[::-1])*(1+.05*gur(240,248,6,1.)[...,:1]),0,255);A[260:500,2+254*i:250+254*i,3]=a_;Y[n_]=(2+254*i,260,248,240)
+def bol(ad,a,b,k=2): x,y,w,h=Y[ad];return((x+k+min(max(a,0),1)*(w-2*k))/1024,(y+k+min(max(b,0),1)*(h-2*k))/512)
+cv2.imwrite('/home/claude/aether9/Kaynak_Varliklar/Paket/Dis/T_DV_Bar.png',A)
+ku((-.03,0,2.62),(.05,1.66,.52),'ceviz');q([(-.057,.80,2.38),(-.057,-.80,2.38),(-.057,-.80,2.86),(-.057,.80,2.86)],[bol('tabela',*t) for t in((0,1),(1,1),(1,0),(0,0))]);boru([(0,0,2.98),(-.22,0,3.02),(-.26,0,2.97)],.010,'siyah',6);tor((-.26,0,3.0),(0,0,-1),[(0,.03),(.03,.05),(.08,.10),(.078,.09,'isik'),(.05,.002,'isik')],'siyah',14)
+bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new('SM_BA_Tabela');me.from_pydata([tuple(100*c for c in p) for p in V],[],F);l=me.uv_layers.new(name='UV0');l.data.foreach_set('uv',np.float32([(u,1-v) for t in U for u,v in t]).ravel());me.materials.append(bpy.data.materials.new('DV_Bar'));o=bpy.data.objects.new('SM_BA_Tabela',me);bpy.context.scene.collection.objects.link(o);o.select_set(True);bpy.context.view_layer.objects.active=o
+bpy.ops.export_scene.fbx(filepath=K+'SM_BA_Tabela.fbx',use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP');print('tabela',sum(len(f)-2 for f in F))

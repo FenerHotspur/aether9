@@ -498,6 +498,9 @@ private:
 	float HostFor = 0.f, HostRest = 0.f;
 	bool NearFountain() const;
 	void TickFountain(float Dt);
+	bool NearBar() const;
+	void AskMilk();
+	bool bMilk = false;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Fountain;          // sebilin suyu
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> FountainSound;
 	float Drink = 0.f; bool DrinkTest = false, bPolled = false;
@@ -710,6 +713,9 @@ private:
 	FVector2D LeverAt = FVector2D::ZeroVector;
 	/** Kabin, direksiyon, vites kolu, beş ibre. */
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cab[8];
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMesh>> CabKept;                // kapısına yaklaşılan aracın kabini
+	int32 CabWarm = -1;
+	void WarmCab(int32 Which);
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Patrol;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Pass[4];      // motor (gaz kesik, yük), lastik, korna
 	double PassFar = -1.0; float PassRpm = 800.f, PassLoad = 0.f, PassHeld = 0.f, PassWas = 0.f, PassSay = 0.f; int32 PassGear = 1, PassHorns = 0;

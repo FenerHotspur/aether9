@@ -6093,3 +6093,10 @@ There is egg on your collar. I won't tell.	Der er æg på din krave. Jeg siger d
 Your daughter is on page one. She has better handwriting than you.	Din datter er på side et. Hun har en pænere håndskrift end dig.
 RUTH, FRONT DESK	RUTH, RECEPTIONEN
 Hold: drink	Hold nede: drik
+We're closed until four. Sit down.	Vi har lukket til klokken fire. Sæt dig ned.
+Milk. On the house. You always pay for two, so we're ahead.	Mælk. Det er på husets regning. Du betaler altid for to, så vi er foran.
+That one stays open. Don't ask me why. You know why.	Den regning bliver stående. Spørg ikke hvorfor. Det ved du godt.
+Not too loud. The ice sulks.	Ikke for højt. Isen bliver fornærmet.
+Nobody has moved the first stool. I dust it.	Ingen har flyttet den første barstol. Jeg tørrer støv af den.
+WALT, THE LONG HOLD	WALT, BARTENDER
+Ask for the usual	Bed om det sædvanlige
