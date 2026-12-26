@@ -15,6 +15,14 @@ def kir(a,b,w,h,ad='celik'):                                                 # i
     a,b=np.array(a,float),np.array(b,float);d=b-a;d/=np.linalg.norm(d);u=np.array((1.,0,0)) if abs(d[0])<.7 else np.array((0,1.,0));u=u-d*u.dot(d);u/=np.linalg.norm(u);v=np.cross(d,u);k=[(u*i*w/2+v*j*h/2) for i,j in((-1,-1),(1,-1),(1,1),(-1,1))]
     for i in range(4): q([tuple(a+k[i]),tuple(a+k[(i+1)%4]),tuple(b+k[(i+1)%4]),tuple(b+k[i])],[bol(ad,*t) for t in((0,1),(1,1),(1,0),(0,0))])
     q([tuple(a+k[i]) for i in(3,2,1,0)],[bol(ad,.5,.5)]*4);q([tuple(b+k[i]) for i in range(4)],[bol(ad,.5,.5)]*4)
+def tor(a,yon,P,ad,k=24,uc=True):                                          # dönel gövde: P=(uzaklık, yarıçap[, renk])
+    a=np.array(a,float);t=np.array(yon,float);t/=np.linalg.norm(t);w=np.cross(t,(0,0,1) if abs(t[2])<.9 else (1,0,0));w/=np.linalg.norm(w);v=np.cross(t,w);c=lambda d,r,j:a+t*d+r*(math.cos(2*math.pi*j/k)*w+math.sin(2*math.pi*j/k)*v);L=P[-1][0]-P[0][0] or 1
+    for p0,p1 in zip(P,P[1:]):
+        n=p1[2] if len(p1)>2 else ad
+        for j in range(k): q([c(p0[0],p0[1],j),c(p0[0],p0[1],j+1),c(p1[0],p1[1],j+1),c(p1[0],p1[1],j)],[bol(n,j/k,(p0[0]-P[0][0])/L),bol(n,(j+1)/k,(p0[0]-P[0][0])/L),bol(n,(j+1)/k,(p1[0]-P[0][0])/L),bol(n,j/k,(p1[0]-P[0][0])/L)])
+    if uc:
+        for p,s in((P[-1],1),(P[0],-1)):
+            if p[1]>1e-4: n=p[2] if len(p)>2 else ad;R=[c(p[0],p[1],j) for j in range(k)];q(R if s>0 else R[::-1],[bol(n,.5+.4*math.cos(2*math.pi*j/k),.5+.4*math.sin(2*math.pi*j/k)) for j in range(k)])
 # ---- MOTEL: 5,60 x 1,82 m; harf ve çerçeve ayrı ayrı kesilmiş parça
 W,H=5.6,1.82;Z0=.85;nx=lambda a:(a/960-.5)*W;nz=lambda b:Z0+(1-b/312)*H
 def parca(ds,yo,ya,ren,ad='Motel'):                                          # ds: dış ve delik halkaları (resim noktası); ön yüz yo'da, arka ya'da

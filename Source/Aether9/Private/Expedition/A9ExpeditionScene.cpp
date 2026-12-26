@@ -578,11 +578,13 @@ void AA9ExpeditionController::BuildSite()
 			else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK MODEL: SM_MH_Dis")); }
 		}
 		{
-			// Sahibin tabela paketi (Tools/a9_dv_tabela.py): her levha gösterdiği yerde durur. Yaw 0: yüzü -Y'ye bakar; asılı olanların kolu +X'e uzar.
+			// Sahibin tabela paketi (Tools/a9_dv_tabela.py, a9_dv_tabela2.py): her levha gösterdiği yerde durur. Yaw 0: yüzü -Y'ye bakar; asılı olanların kolu +X'e uzar.
 			struct FBoard { const TCHAR* Name; double X, Y, Z, Yaw; };
 			const FBoard Boards[] = {
 				{ TEXT("TbGarage"), 74.36, -38.75, 3.30, 90.0 }, { TEXT("TbNoSmoke"), 74.37, -42.60, 1.75, 90.0 }, { TEXT("TbFuel"), 74.37, -43.90, 3.15, 180.0 },   // garajın pompaya bakan yüzü
-				{ TEXT("TbService"), 93.64, -38.75, 2.90, -90.0 },
+				{ TEXT("TbAuto"), 93.64, -38.75, 3.40, -90.0 }, { TEXT("TbService"), 93.64, -38.75, 2.35, -90.0 },
+				{ TEXT("TbMotel"), 58.0, 148.0, 6.91, 90.0 },                  // lojmanın çatısı: bina motele benzer, biri eski bir tabelayı şaka diye oraya çıkarmış
+				{ TEXT("TbHardware"), 105.80, 37.5, 2.90, 90.0 },
 				{ TEXT("TbStorage"), 110.0, 54.20, 3.20, 180.0 }, { TEXT("TbLoading"), 130.0, 54.20, 2.20, 180.0 }, { TEXT("TbDepot"), 105.80, 44.0, 2.90, 90.0 },   // Hangar B
 				{ TEXT("TbDiner"), 37.73, 66.0, 3.59, -90.0 }, { TEXT("TbOpen"), 36.03, 69.10, 2.75, 0.0 }, { TEXT("TbCoffee"), 36.03, 58.0, 2.80, 0.0 },               // yemekhane
 				{ TEXT("TbLake"), 52.2, -76.0, 0.10, 0.0 } };                                                                                                             // göl yolu
