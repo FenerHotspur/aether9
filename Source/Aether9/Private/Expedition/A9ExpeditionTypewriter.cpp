@@ -147,7 +147,7 @@ void AA9ExpeditionController::InkPaper()
 			const double Scale = InkW * ColW / PaperW / 37.2, X = (0.5 + (LeftX + (K.Col + 0.5) * ColW) / PaperW) * InkW - 32.0 * Scale + FMath::FRandRange(-0.45, 0.45);
 			double Y = FMath::Fmod((0.025 + K.Row * RowH) / RingH * InkH, static_cast<double>(InkH)) - 66.0 * Scale + FMath::FRandRange(-0.7, 0.7);
 			const FVector2D U0((G % 32) / 32.0, (G / 32) / 10.0), U1 = U0 + FVector2D(1.0 / 32.0, 0.1);
-			for (int32 Pass = 0; Pass < 2; ++Pass, Y += Y < 0.0 ? InkH : -static_cast<double>(InkH))
+			for (int32 Go = 0; Go < 2; ++Go, Y += Y < 0.0 ? InkH : -static_cast<double>(InkH))
 			{
 				FCanvasTileItem T(FVector2D(X, Y), TypeGlyph->GetResource(), FVector2D(64.0, 96.0) * Scale, U0, U1, FLinearColor(K.Force, K.Force, K.Force, 1.f));
 				T.BlendMode = SE_BLEND_Additive;
@@ -258,10 +258,10 @@ void AA9ExpeditionController::TickTypewriter(float Dt)
 			}
 		}
 		auto Pad = [&](const FKey& K) { return PC->WasInputKeyJustPressed(K); };
-		FVector2D Step(PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftX), PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftY));
-		if (PC->IsInputKeyDown(EKeys::Gamepad_DPad_Left)) { Step.X = -1.0; } if (PC->IsInputKeyDown(EKeys::Gamepad_DPad_Right)) { Step.X = 1.0; }
-		if (PC->IsInputKeyDown(EKeys::Gamepad_DPad_Up)) { Step.Y = 1.0; } if (PC->IsInputKeyDown(EKeys::Gamepad_DPad_Down)) { Step.Y = -1.0; }
-		if (Step.GetAbsMax() < 0.45) { Tw.StickHold = 0.f; }
+		FVector2D Push(PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftX), PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftY));
+		if (PC->IsInputKeyDown(EKeys::Gamepad_DPad_Left)) { Push.X = -1.0; } if (PC->IsInputKeyDown(EKeys::Gamepad_DPad_Right)) { Push.X = 1.0; }
+		if (PC->IsInputKeyDown(EKeys::Gamepad_DPad_Up)) { Push.Y = 1.0; } if (PC->IsInputKeyDown(EKeys::Gamepad_DPad_Down)) { Push.Y = -1.0; }
+		if (Push.GetAbsMax() < 0.45) { Tw.StickHold = 0.f; }
 		else
 		{
 			Tw.bPad = true; Tw.StickHold -= Dt;
@@ -269,13 +269,13 @@ void AA9ExpeditionController::TickTypewriter(float Dt)
 			{
 				Tw.StickHold = Tw.StickHold < -0.5f * Dt - 1.0e-4f ? 0.11f : 0.24f;
 				const FTypeKey Now = Tw.Keys[Tw.Sel];
-				const bool bAcross = FMath::Abs(Step.X) >= FMath::Abs(Step.Y);
+				const bool bAcross = FMath::Abs(Push.X) >= FMath::Abs(Push.Y);
 				double Best = 1.0e9; int32 To = Tw.Sel;
 				for (int32 i = 0; i < Tw.Keys.Num(); ++i)
 				{
 					const FTypeKey& K = Tw.Keys[i];
 					const double Dx = K.X - Now.X; const int32 Dr = K.Row - Now.Row;
-					if (i == Tw.Sel || (bAcross ? Dr != 0 || Dx * Step.X <= 0.0 : Dr != (Step.Y > 0.0 ? -1 : 1))) { continue; }
+					if (i == Tw.Sel || (bAcross ? Dr != 0 || Dx * Push.X <= 0.0 : Dr != (Push.Y > 0.0 ? -1 : 1))) { continue; }
 					if (FMath::Abs(Dx) < Best) { Best = FMath::Abs(Dx); To = i; }
 				}
 				if (To != Tw.Sel) { Tw.Sel = To; A9Gamepad::Kick(this, 0.07f, 0.02f, false); }
@@ -301,7 +301,7 @@ void AA9ExpeditionController::TickTypewriter(float Dt)
 				{ { EKeys::Gamepad_LeftShoulder }, TEXT("SHIFT"), TEXT("Capital letter") },
 				{ { EKeys::Gamepad_RightShoulder }, TEXT("SPACE"), TEXT("Space") },
 				{ { EKeys::Gamepad_RightTriggerAxis }, TEXT("ENTER"), TEXT("New line") },
-				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("BACKSPACE"), TEXT("Step back and type over") },
+				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("BACKSPACE"), TEXT("Push back and type over") },
 				{ { EKeys::Gamepad_FaceButton_Top }, TEXT("TAB"), Tw.Letters > 0 ? TEXT("Tear off the letter and keep it") : TEXT("") },
 				{ { EKeys::Gamepad_FaceButton_Right }, TEXT("ESC"), TEXT("Stand up") } }, 2);
 		}
