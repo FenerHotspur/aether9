@@ -1198,6 +1198,42 @@
       "build": "Development build",
       "caption": "Before dawn, in the pickup, looking for the road.",
       "alt": "View through a pickup windscreen at night, headlights on a concrete antenna base and grass"
+    },
+    {
+      "id": "silo-hatch",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-26",
+      "build": "Development build",
+      "caption": "Noon arrives in Silo-4. It is on time. Nothing else is.",
+      "alt": "Looking up inside a ribbed concrete dome at an open round hatch with bright sky, a beam of sunlight and two hanging lamps"
+    },
+    {
+      "id": "moto-pad",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-26",
+      "build": "Development build",
+      "caption": "The road to the pad. He says it is for work.",
+      "alt": "View over chrome motorcycle handlebars down a road towards a white rocket and a red launch tower"
+    },
+    {
+      "id": "silo-lander",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-26",
+      "build": "Development build",
+      "caption": "Five lamps, one lander, one man checking the lamps.",
+      "alt": "A lunar lander and a capsule under covers on a platform in a wide concrete silo lit by five hanging lamps"
+    },
+    {
+      "id": "farm-tractor",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-26",
+      "build": "Development build",
+      "caption": "It waits in front of the barn. It never moves by itself.",
+      "alt": "A green tractor in front of a grey wooden barn, with corn fields under an evening sky"
     }
   ]
 }

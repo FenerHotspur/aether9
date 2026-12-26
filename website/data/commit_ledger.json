@@ -9004,6 +9004,515 @@
    "summary": "Pre-compile check for missing headers and file-local functions.",
    "update": "nine-not-yet",
    "reviewed": true
+  },
+  "32d17e8c": {
+   "date": "2026-12-26",
+   "kind": "docs",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Documentation.",
+   "summary": "Motorcycle entry in the realism register.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "25de6a37": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Not compiled again yet.",
+   "summary": "Compile error in the park fixed.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "150e9a61": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written or modelled. Not yet seen in the game.",
+   "summary": "Silo-4: echo under the dome, the keeper's night book, a softer sunbeam.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "42391466": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Checked with the computed test only.",
+   "summary": "Motorcycle: the rider eases the front brake while leaning.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "b3455e11": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "COCKPIT",
+   "areas": [
+    "COCKPIT"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written or modelled. Not yet seen in the game.",
+   "summary": "Town corner: café, drugstore, brick block, cinema and brick pavement.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "ad3ceee0": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "COCKPIT",
+   "areas": [
+    "COCKPIT"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written or modelled. Not yet seen in the game.",
+   "summary": "Halcyon Park: path, plaza, lamps, benches and oaks.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "878af7c2": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "The truck drives in the editor build. It has not been seen from outside. The trees are only modelled.",
+   "summary": "Ice cream truck with its own chime; park trees; stronger light on the lander in Silo-4.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "6f86a9af": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Compile error in the motorcycle fixed.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "bfe99836": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "AUDIO",
+   "areas": [
+    "AUDIO"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Wet road and potholes are computed, not tried in the game. Not packaged.",
+   "summary": "Motorcycle: motion model, model and engine sound; new concrete in Silo-4.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "d55eb575": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Silo-4 hatch, walkable balconies and daylight; a tractor that can be driven.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "b1bcb0b3": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Silo-4: model of the roof hatch, the balconies and the sunbeam.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "74883a88": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Four evening skies with lightning and thunder; bar ceiling; upstairs light.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "af24b200": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Blue pickup, layer of dirt and tracks, furnished rooms in the house.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "80a773bb": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Port Halcyon: main street with nine buildings on the road between the base and the house.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "e4055bb5": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "COCKPIT",
+   "areas": [
+    "COCKPIT",
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Farmhouse light computed beforehand; a new V8 sound for the pickup; town buildings.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "fd526ffa": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "COCKPIT",
+   "areas": [
+    "COCKPIT"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Farmhouse: weathered walls and roof, yard, lamps at dusk, golden hour; fountain and signs.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "3db21ac1": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "A plan and a model.",
+   "summary": "Master plan for the town of Port Halcyon; plaza fountain model.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "3a3f99c6": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Four signs from the owner's pictures.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "a9481a48": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "The films have not been seen in the game.",
+   "summary": "Driving home no longer throws the player onto the pad; three milestone films; sign boards.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "ac2b087d": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Every wall of a room is checked for facing the player before baking; stairs in the farmhouse.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "36d562b0": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [
+    "GAMEPLAY"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written or modelled. Not yet seen in the game.",
+   "summary": "Records office lit again with the owner's surfaces.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "18799cc0": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [
+    "GAMEPLAY"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "The visual language is named PORCHLIGHT; farmhouse upstairs.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "674e2d5c": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "AUDIO",
+   "areas": [
+    "AUDIO"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Farmhouse ground floor with a radio, a television and a note from Nora.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "2c18e9dc": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Baked light for the crew bar; accessors for the car position at home.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "e3298bec": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Thomas's farmhouse: road, corn fields, house, barn and water tower.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "df2b5cc8": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "AUDIO",
+   "areas": [
+    "AUDIO"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Crew bar The Long Hold with a barman, a tab book, a radio and a television.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "1b87bf21": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Board-formed concrete on the control building and the dormitory.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "5fa454eb": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Surface tiles cut from the owner's pictures; gauges in the pickup dash; audit list.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "11b296eb": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "AUDIO",
+   "areas": [
+    "AUDIO"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Pickup rebuilt after the owner's picture, with its own cab.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "4f225fd2": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Work in progress at that point.",
+   "summary": "Model script for the crew bar.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "a9279734": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Baked light for the entrance hall.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "c848d3ce": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Pickup with real glass; softer night light on palms and pines.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "3dd1b911": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written or modelled. Not yet seen in the game.",
+   "summary": "A cover for the visitors' book.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "681033ce": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Entrance hall of the control building with a desk, a water fountain and lifts.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "c80ba87f": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [
+    "GAMEPLAY"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Scripts only. No measurement has been run with them.",
+   "summary": "Measurement scripts for the next demo.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "f839d269": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [
+    "GAMEPLAY"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written or modelled. Not yet seen in the game.",
+   "summary": "Joan Hale at her desk in the records office, with five lines.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "782ba019": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written or modelled. Not yet seen in the game.",
+   "summary": "House windows lit before dawn; staff keep still arms on the evening of 20 July.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "91f1dc90": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [
+    "GAMEPLAY"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written or modelled. Not yet seen in the game.",
+   "summary": "Records office: four files that open and can be read.",
+   "update": "the-long-way-home",
+   "reviewed": true
+  },
+  "badb620f": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [
+    "GAMEPLAY"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Website only.",
+   "summary": "Website: records office, tape recorder, table talk and headlights.",
+   "update": "the-long-way-home",
+   "reviewed": true
   }
  }
 }
