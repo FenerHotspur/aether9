@@ -661,9 +661,11 @@ void AA9ExpeditionController::TickPreflight(float Dt, FLines& Out)
 	{
 		TickWalk(Dt);
 		TickRoute(Dt);
-		Out.L1 = TEXT("LAUNCH PAD");
-		Out.L2 = LiftSide < -1 ? (InTunnel() > 0.02f && !bBike && !Silo.Num() ? TEXT("WALK OUT TO THE PAD") : bDriving ? (RideNow != 1 ? TEXT("DRIVE TO THE PAD") : TEXT("FUEL TRUCK: STAY ON THE BASE")) : bBike ? TEXT("SHIFT: PEDAL HARD     H: BELL     E: GET OFF") : bSeated ? (IsLakeReading() ? TEXT("UP / DOWN: OTHER BOOK") : TEXT("R: RADIO     LEFT / RIGHT: STATION     B: READ     E: STAND UP")) : NearBike() ? TEXT("E: RIDE THE BICYCLE") : NearSiloSwitch() ? TEXT("E: MAIN LIGHTS") : NearPoll() ? TEXT("E: CALL THE POLL") : NearFood() ? TEXT("E: ASK FOR BREAKFAST") : HoistHint() ? HoistHint() : !SiloToolsHint().IsEmpty() ? *SiloToolsHint() : NearSeat() ? TEXT("E: SIT DOWN") : AtVan() ? TEXT("E: DRIVE THE VAN") : AtTruck() ? TEXT("E: DRIVE THE FUEL TRUCK") : AtBus() ? TEXT("E: DRIVE THE BUS") : AtPickup() ? TEXT("E: DRIVE THE PICKUP") : bCrane ? (CraneHeld >= 0 ? TEXT("E: UNHOOK ON THE GROUND     F: CLIMB DOWN") : TEXT("E: HOOK ON     F: CLIMB DOWN")) : NearCrane() ? TEXT("E: CLIMB INTO THE CRANE") : TEXT("GET INTO THE VAN")) : LiftSide < 0 ? TEXT("WALK TO THE LIFT") : (LiftSide == 0 ? TEXT("GOING UP") : TEXT("WALK TO THE HATCH"));
-		Out.L3 = TEXT("ENTER: SKIP TO THE COCKPIT");
+		// Serbest dolaşmada oyuncuya emir verilmez: "minibüse bin", "rampaya yürü" yalnız görevi kendi seçince (sahibin isteği, 27 Aralık 02:02).
+		const bool bDuty = bOnDuty || LiftSide >= -1;
+		Out.L1 = bDuty ? TEXT("LAUNCH PAD") : TEXT("");
+		Out.L2 = LiftSide < -1 ? (InTunnel() > 0.02f && !bBike && !Silo.Num() ? (bDuty ? TEXT("WALK OUT TO THE PAD") : TEXT("")) : bDriving ? (RideNow != 1 ? (bDuty ? TEXT("DRIVE TO THE PAD") : TEXT("")) : TEXT("FUEL TRUCK: STAY ON THE BASE")) : bBike ? TEXT("SHIFT: PEDAL HARD     H: BELL     E: GET OFF") : bSeated ? (IsLakeReading() ? TEXT("UP / DOWN: OTHER BOOK") : TEXT("R: RADIO     LEFT / RIGHT: STATION     B: READ     E: STAND UP")) : NearBike() ? TEXT("E: RIDE THE BICYCLE") : NearSiloSwitch() ? TEXT("E: MAIN LIGHTS") : NearPoll() ? TEXT("E: CALL THE POLL") : NearFood() ? TEXT("E: ASK FOR BREAKFAST") : HoistHint() ? HoistHint() : !SiloToolsHint().IsEmpty() ? *SiloToolsHint() : NearSeat() ? TEXT("E: SIT DOWN") : AtVan() ? TEXT("E: DRIVE THE VAN") : AtTruck() ? TEXT("E: DRIVE THE FUEL TRUCK") : AtBus() ? TEXT("E: DRIVE THE BUS") : AtPickup() ? TEXT("E: DRIVE THE PICKUP") : bCrane ? (CraneHeld >= 0 ? TEXT("E: UNHOOK ON THE GROUND     F: CLIMB DOWN") : TEXT("E: HOOK ON     F: CLIMB DOWN")) : NearCrane() ? TEXT("E: CLIMB INTO THE CRANE") : (bDuty ? TEXT("GET INTO THE VAN") : TEXT(""))) : LiftSide < 0 ? TEXT("WALK TO THE LIFT") : (LiftSide == 0 ? TEXT("GOING UP") : TEXT("WALK TO THE HATCH"));
+		Out.L3 = TEXT("");
 		return;
 	}
 	const TArray<UA9MissionProgram::FPowerStep>& Steps = UA9MissionProgram::PowerSteps();
