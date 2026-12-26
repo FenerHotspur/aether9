@@ -20,7 +20,7 @@ def dose(t,W,H):                                                                
             if y1>y0 and x1>x0: o[y0:y1,x0:x1]+=u[y0-y:y1-y,x0-x:x1-x]*ww[y0-y:y1-y,x0-x:x1-x];s[y0:y1,x0:x1]+=ww[y0-y:y1-y,x0-x:x1-x]
     return o/np.maximum(s,1e-3)
 MZ=cv2.imread(eld.AS+'06_malzemeler.jpg');mz=lambda i,j,w,h,p=26:rs(MZ[j*644+p:(j+1)*644-p-8,i*644+p:(i+1)*644-p-8],w,h)
-gb=cv2.imread(eld.AS+'05_dolap.jpg')[280:960,745:930];ek('kursuni',dose(gb,400,400),130);ek('su_yesil',mz(0,0,400,400,40));ek('alu',mz(1,0,400,240),80);ek('paspas',mz(1,1,400,240,30),225);ek('fildisi',mz(2,1,240,240),110);ek('pasli',mz(2,0,300,240,60),96);ek('meseu',mz(1,2,400,240,30),110);ek('beton2',np.float32(mz(0,1,400,240,60))*.95,215)
+gb=cv2.imread(eld.AS+'05_dolap.jpg')[640:975,748:928];ek('kursuni',dose(gb,400,400),130);ek('su_yesil',mz(0,0,400,400,40));ek('alu',mz(1,0,400,240),80);ek('paspas',mz(1,1,400,240,30),225);ek('fildisi',mz(2,1,240,240),110);ek('pasli',mz(2,0,300,240,60),96);ek('meseu',mz(1,2,400,240,30),110);ek('beton2',np.float32(mz(0,1,400,240,60))*.95,215)
 r=np.random.default_rng(12);t=np.zeros((508,1016,3),'f')                               # vinil karo: krem, tek tük kum rengi, damarlı (sahibin odası)
 for j in range(4):
     for i in range(8): c=np.float32((150,172,182) if r.random()>.16 else (104,128,142));n_=cv2.GaussianBlur(r.normal(0,1,(127,127)).astype('f'),(0,0),sigmaX=1.1,sigmaY=9);n_/=n_.std();t[j*127:j*127+127,i*127:i*127+127]=(c*(1+.05*r.normal()))[None,None]*(1-.16*np.clip(n_-.9,0,2)[...,None]);t[j*127:j*127+2]*=.55;t[:,i*127:i*127+2]*=.55
@@ -66,7 +66,7 @@ yazili('kadran',150,150,(236,236,226),kad_,70)
 ek('role',rs(eld.role(),560,1504),110);IK=eld.interkom();ek('interkom',rs(IK,500,790),130);ek('kol_',rs(IK[832:922,84:562],478,90),80);ek('kadran_t',eld.telkadran(400),70)
 TAH,ALR,ALC=eld.alet();ek('tahta',rs(TAH,960,591),200);ek('aletler',rs(ALR[80:812,24:1332],1120,627),96)
 ek('tup',rs(eld.kes('11_yangin_tupu',272,830,528,1190,300),256,360),88);ek('hortum',np.full((60,60,3),(34,34,36),'f')*(1+.10*np.sin(np.arange(60)*1.3))[:,None,None],190)
-yazili('tup_ad',300,210,(228,220,198),lambda I:(I.d.rectangle([6,6,293,203],outline=(60,56,50),width=2),I(150,34,'15 LB  CO2',34,eld.KR),I(150,66,'CAPE HALCYON',20),I(150,100,'PULL PIN.  AIM LOW.',21),I(150,128,'SQUEEZE.  SWEEP.',21),I(150,166,'ELECTRICAL FIRES',18,eld.KR),I(150,186,'DO NOT USE ON TOAST',17)),120)
+ek('amber_',np.full((60,60,3),(70,176,255),'f'),24);yazili('tup_ad',300,210,(228,220,198),lambda I:(I.d.rectangle([6,6,293,203],outline=(60,56,50),width=2),I(150,34,'15 LB  CO2',34,eld.KR),I(150,66,'CAPE HALCYON',20),I(150,100,'PULL PIN.  AIM LOW.',21),I(150,128,'SQUEEZE.  SWEEP.',21),I(150,166,'ELECTRICAL FIRES',18,eld.KR),I(150,186,'DO NOT USE ON TOAST',17)),120)
 # ---- dizme
 A=np.vstack([A[:2048],np.full((2048,4096,4),(120,124,120,150),A.dtype)]);PAR.sort(key=lambda e:-e[1].shape[0]);sx=0;sy=2050;RF=[]
 BOS=[[0,2050,4096,2046],[0,0,2412,444],[1028,446,1268,508],[2560,1536,1530,506],[2720,0,1370,342]]                                                               # boş dikdörtgenler; her parça en az artık bırakana girer
@@ -176,7 +176,7 @@ def role(sayi):
     for y0,y1 in((190,378),(455,598),(668,812),(880,996),(1058,1180),(1240,1366),(1425,1562)): [sap(fx(x),fz((y0+y1)/2),(y1-y0)*H/2148-.012) for x in(133,668)]
     r=np.random.default_rng(3+sayi)
     for y in(477,690):
-        for i in range(8): x=fx(184+62.2*i);on=r.random()<.45;tor((x,-.001,fz(y)),(0,-1,0),[(0,.0135,'celik'),(.004,.0135,'celik'),(.005,.0105),(.010,.0085),(.0135,.0004)],'isik' if on else 'pirinc',12);tor((x,-.001,fz(y+104)),(0,-1,0),[(0,.0135,'celik'),(.004,.0135,'celik'),(.005,.0105),(.010,.0085),(.0135,.0004)],'kirmizi',12);tor((x,-.001,fz(y+52)),(0,-1,0),[(0,.0085),(.003,.0085),(.004,.004),(.018,.0032),(.0185,.0004)],'celik',8)
+        for i in range(8): x=fx(184+62.2*i);on=r.random()<.45;tor((x,-.001,fz(y)),(0,-1,0),[(0,.0135,'celik'),(.004,.0135,'celik'),(.005,.0105),(.010,.0085),(.0135,.0004)],'amber_' if on else 'pirinc',12);tor((x,-.001,fz(y+104)),(0,-1,0),[(0,.0135,'celik'),(.004,.0135,'celik'),(.005,.0105),(.010,.0085),(.0135,.0004)],'kirmizi',12);tor((x,-.001,fz(y+52)),(0,-1,0),[(0,.0085),(.003,.0085),(.004,.004),(.018,.0032),(.0185,.0004)],'celik',8)
     for j in range(6):
         for i in range(12): tor((fx(174+39.5*i+(20 if i>5 else 0)),-.001,fz(186+37.8*j)),(0,-1,0),[(0,.0075),(.005,.0070),(.0055,.0035,'siyah'),(.001,.0004,'siyah')],'celik',8)
     for y,b in((945,(188,278,522)),(1131,(190,)),(1311,(190,))): [tor((fx(x),-.001,fz(y)),(0,-1,0),[(0,.010),(.004,.010),(.005,.0045),(.022,.0035),(.0225,.0004)],'celik',8) for x in b]
@@ -231,7 +231,7 @@ yer(dagitim,HX-.46,-.92,0,-math.pi/2);YER['dolap']=(HX-.46,-.92,0,-math.pi/2)
 # duvarlar: telefon, saat, şalter kutusu, çöp, borular
 def duvartel(): ku((0,.05,0),(.20,.10,.26),'siyah');tor((0,-.002,-.02),(0,-1,0),[(0,.056,'siyah'),(.012,.052,'siyah'),(.013,.026,'beyaz'),(.014,.001,'beyaz')],'siyah',20);boru([(-.09,-.04,.115),(0,-.055,.135),(.09,-.04,.115)],.017,'siyah',8);[tor((s*.09,-.02,.115),(0,-1,0),[(0,.030),(.03,.034),(.031,.001)],'siyah',12) for s in(-1,1)];boru([(.09,-.02,.10)]+[(.10+.015*math.sin(i*2.),-.02,.02-.05*i) for i in range(7)]+[(.03,.02,-.13)],.0045,'siyah',5)
 yer(duvartel,-HX+.10,.70,1.42,math.pi/2) if 0 else yer(duvartel,-HX+.10,.70,1.42,-math.pi/2+math.pi)
-tor((-HX+.0,.05,2.12),(1,0,0),[(0,.17,'siyah'),(.035,.17,'siyah'),(.04,.155,'siyah')],'siyah',26);res('saat',[(-HX+.044,.05-.15,1.97),(-HX+.044,.05+.15,1.97),(-HX+.044,.05+.15,2.27),(-HX+.044,.05-.15,2.27)])
+tor((-HX+.0,.05,2.12),(1,0,0),[(0,.17,'siyah'),(.035,.17,'siyah'),(.04,.155,'siyah')],'siyah',26);q([(-HX+.044,.05+.148*math.cos(a),2.12+.148*math.sin(a)) for a in np.linspace(0,2*math.pi,33)[:-1]],[bol('saat',.5+.485*math.cos(a),.5-.485*math.sin(a)) for a in np.linspace(0,2*math.pi,33)[:-1]])
 ku((-HX+.09,-.62,1.45),(.18,.34,.50),'kursuni');ku((-HX+.19,-.50,1.45),(.03,.03,.22),'kirmizi');boru([(-HX+.06,-.62,1.70),(-HX+.06,-.62,2.86)],.016,'alu',8)
 tor((-HX+.36,-1.25,0),(0,0,1),[(0,.20),(.02,.205),(.56,.235),(.57,.245),(.60,.245),(.62,.20),(.68,.08),(.685,.001)],'alu',24);boru([(-HX+.30,-1.25,.67),(-HX+.33,-1.25,.72),(-HX+.39,-1.25,.72),(-HX+.42,-1.25,.67)],.007,'alu',6)
 boru([(-HX+.04,-HY+.05,1.16),(HX-.04,-HY+.05,1.16)],.013,'alu',8);[ku((x,-HY+.05,1.16),(.12,.07,.09),'gri') for x in(-1.6,-.2,1.2,2.6)]
