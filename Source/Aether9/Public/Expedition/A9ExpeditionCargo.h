@@ -19,3 +19,9 @@ namespace A9Cargo
 	bool Ready();
 	bool IsOpen(int32 Which);
 }
+
+namespace A9Yard
+{
+	/** Jeneratör ve variller yürüyene ve araca engeldir. */
+	bool Hits(double X, double Y, double Grow);
+}

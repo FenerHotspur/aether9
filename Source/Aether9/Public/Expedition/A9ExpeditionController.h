@@ -557,6 +557,18 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> ForkPart;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> ForkHum;
 	float ForkTest = 0.f, ForkTestFor = 0.f;
+	/** Pist kenarındaki jeneratör, el pompası ve variller (A9ExpeditionYard.cpp). 0 pano, 1 pompa, 2 kırmızı varil, 3-4 yeşil variller. */
+	void BuildYard(USceneComponent* Base);
+	void TickYard(float Dt, bool bCrank);
+	int32 NearYard() const;
+	void UseYard();
+	const TCHAR* YardHint() const;
+	FString YardText() const;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> YardPart;
+	UPROPERTY(Transient) TArray<TObjectPtr<USpotLightComponent>> YardBeam;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> YardHum;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> YardFlow;
+	float YardTest = 0.f;
 	bool bCrateSaid = false;
 	bool CanHitch() const;
 	void Hitch();

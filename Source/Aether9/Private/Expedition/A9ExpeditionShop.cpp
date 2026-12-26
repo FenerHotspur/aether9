@@ -4,6 +4,7 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Components/AudioComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Expedition/A9ExpeditionRooms.h"
 

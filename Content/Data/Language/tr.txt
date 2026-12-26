@@ -6197,3 +6197,8 @@ Forks down	Çatal aşağı
 Open the crate	Sandığı aç
 Close the crate	Sandığı kapat
 All that wood. One cup.	Bu kadar tahta. Bir fincan.
+Start the generator	Jeneratörü çalıştır
+Stop the generator	Jeneratörü durdur
+Hold: crank the fuel pump	Basılı tut: yakıt pompasını çevir
+Roll the barrel	Varili yuvarla
+Knock on the barrel	Varile vur

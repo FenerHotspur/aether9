@@ -336,6 +336,7 @@ if 'Jen' in AR:                                                               # 
     s.yaz('SM_HV_MkJen');s.V,s.F,s.U=[],[],[]
     kutu(s,(-.002,-.0015,-.004),(0,.0015,.036),{},'ibre');s.yaz('SM_HV_MkIbre');s.V,s.F,s.U=[],[],[]
     s.boru([(0,0,0),(-.045,0,.0)],.007,'kol',8);s.boru([(-.040,0,0),(-.055,0,0)],.011,'kol',8);s.yaz('SM_HV_MkSalter');s.V,s.F,s.U=[],[],[]
+    s.boru([(.72,-1.015,1.215),(.72,-1.02,1.16),(.72,-.96,1.02),(.72,-.80,.95),(.72,-.66,1.02),(.72,-.60,1.10),(.72,-.55,1.12)],.013,'kara',7);torna((.72,-.55,1.12),(0,-1,0),[(0,.040),(.012,.040),(.014,.026),(.045,.024),(.047,.013)],lambda a,i:('direk',.5+.3*math.cos(a),.5),14);s.yaz('SM_HV_MkHortum');s.V,s.F,s.U=[],[],[]   # pompadan depoya, jeneratörün ekseninde
     py=lambda p:(964-p)/176*2*h;print('arka yuz x',b0,'gosterge y,z',[(round(py(a),3),round(Z(b),3)) for a,b in((919,262),(944,262),(966,261),(1013,280))],'egzoz',(X(536),.30,Z(172)),'kanca x',X(343))
 if 'Var' in AR:
     s=bas('MkVar',1024);I=cv2.imread(M_+'27_variller.jpg');e=1.61;R_=lambda x0,y0,x1,y1,w,h:kes(I,round(x0*e),round(y0*e),round(x1*e),round(y1*e),w,h)
