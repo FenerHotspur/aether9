@@ -204,6 +204,7 @@ namespace
 	bool InBlock(const FVector& L, double X, double Y, double HX, double HY, double Grow) { return FMath::Abs(L.X - X) < HX + Grow && FMath::Abs(L.Y - Y) < HY + Grow; }
 	bool Hits(const FVector& L, double Grow)
 	{
+		if (A9Base::AtLamp(L.X, L.Y, Grow)) { return true; }
 		for (const FBlock& B : Solid) { if (InBlock(L, B.X, B.Y, B.HX, B.HY, Grow)) { return true; } }
 		for (double Y : Homes) { if (InBlock(L, 32.2, Y, 4.1, 6.1, Grow) || InBlock(L, 30.0, Y + 8.6, 1.3, 2.7, Grow) || InBlock(L, 42.2, Y + 5.2, 0.12, 0.28, Grow)) { return true; } }
 		for (double Y : Homes)                                                     // ev önleri: tarh, bisikletler, masa ya da çamaşır direkleri
@@ -812,6 +813,7 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 	const FVector2D P = FVector2D(57.0, 325.0) + FVector2D(Front.X, -Front.Y).GetRotated(260.0);
 	Patrol->SetRelativeLocationAndRotation(FVector(P.X, P.Y, 0.145 + A9Base::GroundUp(Front.X, Front.Y)) * 100.0, FRotator(0.0, 260.0 - FMath::RadiansToDegrees(FMath::Atan2(Way.Y, Way.X)), 0.0));
 	TickLamps(Dt);
+	TickStreet();
 	TickPassing(Want < Free * 0.5, Dt);
 }
 
@@ -869,6 +871,7 @@ void AA9ExpeditionController::EnterTunnel()
 		// Rampaya götüren minibüs ağzın önünde bekler: ona varınca ekran kararır, güvertede açılır.
 		Yard = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Saha"), Tunnel);   // Kapı 3 kulübesi, tel örgü, projektör kulesi, oksijen küresi
 		Street = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Sokak"), Tunnel);  // kaldırım, telefon kulübesi, bank, varil, sandık, lambalar
+		BuildStreet(Tunnel);
 		Press = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Basin"), Tunnel);   // geri sayım saati, tribün, film kameraları, içecek otomatı, bisiklet parkı
 		CountClock = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Saat"), Tunnel, FTransform::Identity, false);
 		CountShown = MAX_int32;
@@ -927,6 +930,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	if (BirdLoop) { BirdLoop->Stop(); BirdLoop->DestroyComponent(); BirdLoop = nullptr; }
 	if (Yard) { Yard->DestroyComponent(); Yard = nullptr; }
 	if (Street) { Street->DestroyComponent(); Street = nullptr; }
+	ClearStreet();
 	if (Press) { Press->DestroyComponent(); Press = nullptr; }
 	if (CountClock) { CountClock->DestroyComponent(); CountClock = nullptr; }
 	if (Motes) { Motes->DestroyComponent(); Motes = nullptr; }

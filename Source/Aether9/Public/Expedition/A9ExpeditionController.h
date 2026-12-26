@@ -57,6 +57,8 @@ namespace A9Base
 	/** Motor havuzu garajı: zeminin ortası, tünel ekseninde (m). Tools/a9_mh_garaj.py ile aynı. */
 	constexpr double GarageX = 84.0, GarageY = -38.75;
 	bool InGarage(double X, double Y);
+	/** Sokak lambasının direğine değiyor mu. */
+	bool AtLamp(double X, double Y, double Grow);
 	/** Hareketli kaynağın duyulan frekans oranı; yaklaşma hızı m/s, uzaklaşırken eksi. */
 	double Doppler(double Closing);
 	FVector VanSpot();                         // sürülen aracın tünel eksenindeki yeri, m
@@ -662,6 +664,13 @@ private:
 	void StopPassing();
 	/** Araç lambaları: sürülen araçta tek hüzme (iki farın birleşik ışığı), yoldan geçen arabada hüzme, iki far, iki stop. Karanlıkta kendiliğinden yanar. */
 	void TickLamps(float Dt);
+	/** Sokak lambaları (A9ExpeditionStreet.cpp). */
+	void BuildStreet(class USceneComponent* Frame);
+	void ClearStreet();
+	void TickStreet();
+	UPROPERTY(Transient) TArray<TObjectPtr<class UHierarchicalInstancedStaticMeshComponent>> StreetPoles;
+	UPROPERTY(Transient) TArray<TObjectPtr<class USpotLightComponent>> StreetBeam;
+	TArray<int32> StreetIs;
 	class USpotLightComponent* AddBeam(USceneComponent* On, const FVector& At);
 	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> DriveBeam;
 	UPROPERTY(Transient) TObjectPtr<class UPointLightComponent> DashGlow;     // gösterge aydınlatması
