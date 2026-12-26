@@ -261,6 +261,30 @@ static FAutoConsoleCommandWithWorld CmdSunState(TEXT("a9.GunesDurum"), TEXT("Yö
 static FAutoConsoleCommandWithWorldAndArgs CmdSunTest(TEXT("a9.GolgeSina"), TEXT("Güneşin gölge ayarını sınar."), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	const int32 K = Args.Num() ? FCString::Atoi(*Args[0]) : 0;
+	const APlayerCameraManager* Eye = World->GetFirstPlayerController() ? World->GetFirstPlayerController()->PlayerCameraManager : nullptr;
+	if (K == 6)                                       // haritanın güneşi yerine aynı yönde, varsayılan ayarlı yepyeni bir güneş
+	{
+		FTransform T;
+		for (TObjectIterator<UDirectionalLightComponent> It; It; ++It) { if (It->GetWorld() == World && It->CastShadows) { T = It->GetComponentTransform(); It->SetVisibility(false); } }
+		if (ADirectionalLight* L = World->SpawnActor<ADirectionalLight>(T.GetLocation(), T.Rotator())) { L->SetMobility(EComponentMobility::Movable); L->GetLightComponent()->SetIntensity(75000.f); L->GetLightComponent()->SetLightingChannels(true, true, true); }
+		UE_LOG(LogA9Expedition, Display, TEXT("[A9] GOLGE SINAMA 6: yeni güneş"));
+		return;
+	}
+	if (K == 7 && Eye)                                // bakılan yerde motorun kendi küpü: gölge düşürüyor mu?
+	{
+		FVector F = Eye->GetCameraRotation().Vector(); F.Z = 0.0;
+		for (int32 i = 0; i < 2; ++i)
+		{
+			UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(const_cast<APlayerCameraManager*>(Eye));
+			C->SetMobility(EComponentMobility::Movable);
+			C->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, i ? TEXT("/Engine/BasicShapes/Plane") : TEXT("/Engine/BasicShapes/Cube")));
+			C->SetLightingChannels(true, true, true);
+			C->RegisterComponentWithWorld(World);
+			C->SetWorldTransform(FTransform(FQuat::Identity, Eye->GetCameraLocation() + F.GetSafeNormal() * 600.0 - FVector(0.0, 0.0, i ? 140.0 : 60.0), i ? FVector(8.0) : FVector(1.0)));
+		}
+		UE_LOG(LogA9Expedition, Display, TEXT("[A9] GOLGE SINAMA 7: küp ve düzlem"));
+		return;
+	}
 	for (TObjectIterator<UDirectionalLightComponent> It; It; ++It)
 	{
 		if (It->GetWorld() != World || !It->CastShadows) { continue; }

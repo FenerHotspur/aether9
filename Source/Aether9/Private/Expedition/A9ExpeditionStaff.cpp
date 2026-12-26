@@ -18,7 +18,7 @@ namespace
 	/** Durak: yer, baktığı yön (derece), orada geçen süre (sn), yaptığı iş. */
 	struct FStaffStop { double X, Y, Yaw; float Stay; EStaffDo Do; };
 	struct FStaffJob { int32 Person; const TCHAR* Name; const TCHAR* Prop; float Pace; bool bSilo; TArray<FStaffStop> Stops, Eve; bool bTown = false; };      // Eve: kasabalının akşamı; boşsa evindedir
-	constexpr int32 StaffMost = 4, StaffTown = 6;
+	constexpr int32 StaffMost = 4, StaffTown = 8;
 	constexpr double StaffBrisk = 1.25;                        // tempo: iş yerinde insan saniyede 1,1-1,4 m yürür
 	constexpr double StaffNear = 55.0, StaffFar = 68.0;        // m
 	const double SX = -190.0, SY = 150.0;                      // SILO-4'ün ortası
@@ -49,7 +49,11 @@ namespace
 			{ 53, TEXT("arkadas iki"), nullptr, 1.0f, false, { InTownAt(125.5, 22.3, 200.0, 900.f) }, { InTownAt(96.3, -9.3, 20.0, 900.f) }, true },
 			{ 54, TEXT("ciftci"), nullptr, 0.85f, false, { InTownAt(38.6, 9.2, -90.0, 46.f), InTownAt(30.0, 9.0, 60.0, 20.f), InTownAt(43.2, 9.2, -60.0, 30.f) }, {}, true },
 			{ 55, TEXT("tamirci"), nullptr, 1.05f, false, { InTownAt(31.1, -15.6, 90.0, 30.f), InTownAt(31.2, -13.0, 60.0, 10.f), InTownAt(36.4, -13.0, 0.0, 3.f), InTownAt(36.8, -20.6, -40.0, 34.f), InTownAt(36.4, -13.0, 170.0, 3.f), InTownAt(31.2, -13.0, 180.0, 2.f) }, {}, true },
-			{ 56, TEXT("garson"), TEXT("Supurge"), 0.9f, false, { InTownAt(66.0, 13.1, -90.0, 30.f), InTownAt(69.8, 13.1, -90.0, 18.f, D::Sweep), InTownAt(67.6, 12.6, -90.0, 16.f, D::Sweep) }, { InTownAt(66.0, 13.1, -90.0, 60.f), InTownAt(69.8, 13.1, -90.0, 18.f, D::Sweep) }, true } };
+			{ 56, TEXT("garson"), TEXT("Supurge"), 0.9f, false, { InTownAt(66.0, 13.1, -90.0, 30.f), InTownAt(69.8, 13.1, -90.0, 18.f, D::Sweep), InTownAt(67.6, 12.6, -90.0, 16.f, D::Sweep) }, { InTownAt(66.0, 13.1, -90.0, 60.f), InTownAt(69.8, 13.1, -90.0, 18.f, D::Sweep) }, true },
+			// Ana caddenin yayaları (Tools/a9_kb_halk2.py): mühendis öğle arasında vitrinlere bakar, polis memuru karşı kaldırımda devriyededir, teknisyen berberden çıkıp eczaneye uğrar.
+			{ 57, TEXT("muhendis iki"), nullptr, 1.1f, false, { InTownAt(1.6, 9.2, 90.0, 14.f), InTownAt(12.4, 9.1, 90.0, 20.f), InTownAt(24.6, 9.2, 90.0, 26.f), InTownAt(33.0, 9.0, 0.0, 8.f) }, {}, true },
+			{ 58, TEXT("polis"), nullptr, 0.85f, false, { InTownAt(-1.0, -9.1, 90.0, 22.f, D::Guard), InTownAt(15.8, -9.1, 60.0, 16.f, D::Guard), InTownAt(26.2, -9.0, 90.0, 26.f, D::Guard) }, { InTownAt(60.0, -9.1, 90.0, 40.f, D::Guard), InTownAt(84.0, -9.1, 90.0, 30.f, D::Guard) }, true },
+			{ 60, TEXT("teknisyen iki"), nullptr, 1.0f, false, { InTownAt(10.6, -9.2, -90.0, 18.f), InTownAt(3.4, -9.2, -90.0, 24.f), InTownAt(20.0, -9.0, 80.0, 12.f) }, {}, true } };
 		return J;
 	}
 	const TArray<FStaffStop>& StopsOf(const FStaffJob& J) { return J.bTown && bStaffEve ? J.Eve : J.Stops; }
