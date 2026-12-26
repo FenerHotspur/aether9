@@ -67,7 +67,7 @@ def _():
     m.cik(m.h(CK+'return (lerp(float3(.78,.74,.62),float3(.62,.48,.24),kr*.7)*.55+pr*.9)*Guc*Nit.x;',mp=('Nit',),**a),'MP_EMISSIVE_COLOR');m.cik(m.h(CK+'return saturate(.055+.30*fz+.34*kr+pr*.5);',unreal.CustomMaterialOutputType.CMOT_FLOAT1,**a),'MP_OPACITY');m.bit()
     m=Mat('M_TE_Zarf','Materials',shading_model=UL,two_sided=True);m.cik(m.h('float3 n=normalize(nw);return s.rgb*(.42+.34*saturate(n.z)+.10*saturate(n.x))*Guc*Nit.x;',s=(m.n('TextureSample',texture=D['T_TE_Zarf']),'RGB'),nw=m.n('PixelNormalWS'),Guc=par(m,'Guc',0,1.),mp=('Nit',)),'MP_EMISSIVE_COLOR');m.bit()
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
-    for n,mm in((('SM_TE_Zarf','Zarf'),'SM_TE_Govde','Govde'),('SM_TE_Tus','Tus'),('SM_TE_Kafa','Kafa'),('SM_TE_Vurucu','Kafa'),('SM_TE_Kagit','Kagit'),('SM_TE_Cam','Cam')):
+    for n,mm in(('SM_TE_Zarf','Zarf'),('SM_TE_Govde','Govde'),('SM_TE_Tus','Tus'),('SM_TE_Kafa','Kafa'),('SM_TE_Vurucu','Kafa'),('SM_TE_Kagit','Kagit'),('SM_TE_Cam','Cam')):
         x=iceri(KT+n+'.fbx','Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);ma=eal.load_asset(G+'Materials/M_TE_'+mm)
         for i in range(len(x.static_materials)): x.set_material(i,ma)
         sms.remove_collisions(x);eal.save_loaded_asset(x);b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),x.get_num_uv_channels(0) if hasattr(x,'get_num_uv_channels') else sms.get_num_uv_channels(x,0),str(b.min),str(b.max)])
