@@ -14,7 +14,7 @@ class USoundAttenuation;
 namespace A9StaffTalk
 {
 	struct FLine { int32 Who = 0; FString Voice, Text[3]; };      // Who: 0 mühendis, 1 rehber
-	struct FScript { TArray<TArray<FLine>> Talks, Hellos; };
+	struct FScript { TArray<TArray<FLine>> Talks, Hellos; int32 Marlow = -1; };      // Marlow: Thomas hakkındaki konuşma
 	AETHER9_API const FScript& Script();
 	AETHER9_API bool SelfTest(FString& Out);
 }

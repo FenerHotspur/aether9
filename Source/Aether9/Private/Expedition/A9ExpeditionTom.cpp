@@ -2,6 +2,7 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Components/AudioComponent.h"
 #include "Expedition/A9SurfaceAstronaut.h"
 #include "Mission/A9StoryLoopSubsystem.h"
 #include "Player/A9Fall.h"
@@ -26,8 +27,15 @@ void AA9ExpeditionController::TickTom(float Dt)
 		}
 		else if (bSilo) { if (SiloAll > 0.98f) { Say(TEXT("silolamps")); } else if (SiloPower < 0.f) { Say(TEXT("silodark")); } }
 		else if (bSeated) { if (SeatFor > 7.f) { Say(TEXT("lake")); } }
+		else if (Me.X < -52.4) { if (WalkTime > 25.0) { Say(TEXT("chairs")); } }
 		else if (Me.X < -36.0 && Me.X > -51.0) { Say(TEXT("corridor")); }
 		else if (Me.X < -8.0 && Me.X > -34.0) { Say(TEXT("tunnel")); }
+		// Hava ve karanlık: yalnız açıkta, yürürken.
+		if (!bSilo && Me.X > 1.0 && !bDriving && !bSeated)
+		{
+			if (RainLoop && RainLoop->VolumeMultiplier > 0.12f && !bSnow) { Say(TEXT("rain")); }
+			if (Dawn > 0.85f) { Say(TEXT("night")); }
+		}
 		if (bDriving && FMath::Abs(DriveV) > 3.0) { Say(TEXT("van")); }
 		if (bBike && FMath::Abs(BikeNow.V) > 3.0) { Say(TEXT("bike")); }
 		// Selamlayan kadro: görevli önce davrandıysa.

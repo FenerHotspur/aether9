@@ -122,3 +122,13 @@ T|It slipped.|Den smuttede.|Elimden kaydı.
 T|It slipped again. [.8] Further.|Den smuttede igen. [.8] Længere.|Yine kaydı. [.8] Daha uzağa.
 @threwat
 T|Sorry. [1.0] That was for science. [.8] He's a scientist. He'll understand.|Undskyld. [1.0] Det var for videnskaben. [.8] Han er videnskabsmand. Han forstår det.|Pardon. [1.0] Bilim içindi. [.8] Adam bilimci. Anlar.
+@overheard
+T|They were talking about me. [1.1] It is Thursday. [.8] I went and looked it up.|De talte om mig. [1.1] Det er torsdag. [.8] Jeg gik hen og slog det op.|Beni konuşuyorlardı. [1.1] Bugün perşembe. [.8] Gidip baktım.
+@chairs
+T|There are more chairs in here than people. [.9] Somebody was counting on a better turnout.|Der er flere stole herinde end mennesker. [.9] Nogen havde regnet med et større fremmøde.|Burada insandan çok sandalye var. [.9] Biri daha çok kişi geleceğini ummuş.
+@chairs
+T|I always take the second chair. [.8] The first one looks eager. [.7] The third one looks like I'm hiding.|Jeg tager altid den anden stol. [.8] Den første ser ivrig ud. [.7] Den tredje ligner, at jeg gemmer mig.|Hep ikinci sandalyeye otururum. [.8] Birincisi hevesli görünür. [.7] Üçüncüsü saklanıyormuşum gibi.
+@rain
+T|It's raining. [.9] I own an umbrella. [.7] It's at home, where it's dry.|Det regner. [.9] Jeg ejer en paraply. [.7] Den er derhjemme, hvor der er tørt.|Yağmur yağıyor. [.9] Benim şemsiyem var. [.7] Evde, kuru bir yerde.
+@night
+T|I don't mind the dark. [.8] I mind falling over in it, in front of somebody with a flashlight.|Mørket gør mig ikke noget. [.8] Det gør at falde i det, foran nogen med en lommelygte.|Karanlıktan korkmam. [.8] Karanlıkta, elinde fener olan birinin önünde düşmekten korkarım.

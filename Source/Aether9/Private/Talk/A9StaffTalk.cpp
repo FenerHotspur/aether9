@@ -63,7 +63,7 @@ const A9StaffTalk::FScript& A9StaffTalk::Script()
 		TArray<FLine>* B = nullptr;
 		for (const FString& L : Rows)
 		{
-			if (L.StartsWith(TEXT("@"))) { B = &(L.StartsWith(TEXT("@hello")) ? S.Hellos : S.Talks).AddDefaulted_GetRef(); continue; }
+			if (L.StartsWith(TEXT("@"))) { B = &(L.StartsWith(TEXT("@hello")) ? S.Hellos : S.Talks).AddDefaulted_GetRef(); if (L.StartsWith(TEXT("@marlow"))) { S.Marlow = S.Talks.Num() - 1; } continue; }
 			if (!B || !(L.StartsWith(TEXT("E|")) || L.StartsWith(TEXT("R|")))) { continue; }
 			TArray<FString> P;
 			L.ParseIntoArray(P, TEXT("|"), false);
@@ -117,6 +117,10 @@ void UA9StaffTalk::End(bool bFinished)
 	if (Sound) { if (bFinished) { Sound->Stop(); } else { Sound->FadeOut(0.18f, 0.f); } Sound = nullptr; }
 	if (Lines && bFinished)
 	{
+		const A9StaffTalk::FScript& S = A9StaffTalk::Script();
+		const bool bAboutTom = !bHelloNow && S.Talks.IsValidIndex(S.Marlow) && Lines == &S.Talks[S.Marlow];
+		Lines = nullptr;
+		if (bAboutTom) { UA9TomVoice::Say(this, FName(TEXT("overheard"))); }
 		// Yarıda kalan konuşma sonraki buluşmada baştan anlatılır.
 		uint8& N = A9LunarMemory::Get().Tom.FindOrAdd(bHelloNow ? StaffHelloKey : StaffTalkKey);
 		N = static_cast<uint8>((N + 1) % 250);
