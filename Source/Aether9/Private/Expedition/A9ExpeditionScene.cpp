@@ -592,6 +592,9 @@ void AA9ExpeditionController::BuildSite()
 		// Dört ev, dört boya ve kapı (Tools/a9_dv_mahalle.py, sahibin mimari paketi). Model yoksa eski ev durur.
 		const TCHAR* Homes[] = { TEXT("EvA"), TEXT("EvC"), TEXT("EvB"), TEXT("EvD") };
 		for (int32 i = 0; i < 4; ++i) { if (!Place(Homes[i], 36.2, 84.0 + 20.0 * i, 0.12, -90.0)) { Place(TEXT("Ev"), 36.2, 84.0 + 20.0 * i, 0.12, -90.0); } }
+		// Evlerin önü: begonvil, çiçek tarhı, şemsiye ya da çamaşır ipi, bisikletler (Tools/a9_dv_evbahce.py). Uzaktan görülmez, çizilmez.
+		for (int32 i = 0; i < 4; ++i) { if (UStaticMeshComponent* G = Place(i < 2 ? TEXT("EvBahceA") : TEXT("EvBahceB"), 36.2, 84.0 + 20.0 * i, 0.12, -90.0)) { G->SetCullDistance(13000.f); } }
+		for (const FVector2D& R : { FVector2D(55.0, 137.0), FVector2D(97.7, 68.5) }) { if (UStaticMeshComponent* G = Place(TEXT("BisikletRaf"), R.X, R.Y, 0.12, 90.0)) { G->SetCullDistance(9000.f); } }
 		if (!Place(TEXT("Blok"), 57.0, 145.0, 0.12, 90.0)) { Place(TEXT("Lojman"), 57.0, 145.0, 0.12, 90.0); }
 		Patrol = Place(TEXT("Vagon"), 45.6, 120.0, 0.145, 90.0);
 		if (UStaticMesh* CarMesh = LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + TEXT("SM_DV_Vagon")), nullptr, LOAD_NoWarn | LOAD_Quiet))

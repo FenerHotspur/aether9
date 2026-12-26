@@ -150,7 +150,7 @@ bool UA9MeteorSubsystem::StrikeNear(double DistanceM, bool bFlash)
 	const UA9LivingMoonSubsystem* Moon = GetWorld()->GetSubsystem<UA9LivingMoonSubsystem>();
 	if ((Kind != EKind::None && (bFlash || Kind != EKind::Moon)) || !Allowed() || InSpace(bMoon, F, Alt) || AA9ExpeditionController::IsExternalMission(GetWorld()) && AA9ExpeditionController::IsSpaceStage(GetWorld()) || !PC || !PC->PlayerCameraManager || !Moon) { return false; }
 	const FVector Eye = PC->PlayerCameraManager->GetCameraLocation();
-	FVector Spot, N = FVector::UpVector;
+	FVector Spot = FVector::ZeroVector, N = FVector::UpVector;
 	bool bClear = false;
 	for (int32 Try = 0; Try < 10 && !bClear; ++Try)
 	{

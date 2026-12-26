@@ -74,7 +74,7 @@ int32 UA9TabletWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, c
 	}
 
 	// Önce bütünüyle aşağıdan gelir, sonra yüze yaklaşır: cam ve sayfa tuşları okunacak boya gelir. Elde çok hafif oynar.
-	const double E = FMath::InterpEaseOut(0.0, 1.0, FMath::Clamp(Open / 0.6, 0.0, 1.0), 3.0), Z = FMath::InterpEaseInOut(0.0, 1.0, FMath::Clamp((Open - 0.35) / 0.65, 0.0, 1.0), 2.4);
+	const double E = FMath::InterpEaseOut(0.0, 1.0, FMath::Clamp(Open / 0.6, 0.0, 1.0), 3.f), Z = FMath::InterpEaseInOut(0.0, 1.0, FMath::Clamp((Open - 0.35) / 0.65, 0.0, 1.0), 2.4f);
 	P.Alpha = static_cast<float>(FMath::Min(1.0, E * 1.6));
 	P.Box(0, 0, P.S.X, P.S.Y, FLinearColor(0.f, 0.f, 0.f, 0.34f));
 	const double Zoom = FMath::Lerp(0.49, 0.90, Z) * P.S.Y / 1080.0, W = ArtW * Zoom, H = ArtH * Zoom;
