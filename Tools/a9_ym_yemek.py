@@ -34,10 +34,20 @@ def tb2(b_,z,r):
     return f
 for i,(ad,t,z,r) in enumerate((('t_tepsi','TRAYS HERE',(222,216,198),(150,40,28)),('t_mutfak','KITCHEN',(60,74,84),(230,226,210)),('t_cik','STREET',(30,88,60),(232,232,220)))): cizim(ad,3328,804+154*i,600,150,z,tb2(t,z,r),140)
 # yemekler: tepsilerin içi, üstten
-def yemek(d,e,k):
-    rk=np.random.default_rng(12);R_=[((206,150,60),(236,196,92)),((120,52,28),(168,84,44)),((226,206,150),(246,232,186)),((74,110,44),(112,150,62)),((176,96,40),(214,140,66)),((236,190,60),(250,222,120))]
-    for i,(a_,b_) in enumerate(R_):
-        x0=(i%3)*300;y0=(i//3)*300;d.rectangle([x0,y0,x0+296,y0+296],fill=a_);[(lambda x,y,q:d.ellipse([x-q,y-q*.7,x+q,y+q*.7],fill=tuple(int(np.clip(v*rk.uniform(.82,1.15),0,255)) for v in (b_ if rk.random()<.6 else a_))))(rk.uniform(x0+10,x0+286),rk.uniform(y0+10,y0+286),rk.uniform(6,20)) for _ in range(420)]
+def yemek(d,e,k):                                                              # çırpılmış yumurta, fasulye, patates püresi, taze fasulye, sosis, mısır: her tane gölgesi, gövdesi ve parlaklığıyla
+    rk=np.random.default_rng(12);T=lambda c,m:tuple(int(np.clip(v*m,0,255)) for v in c)
+    def kap(x,y,L,q,f,c,par=1.):                                               # yuvarlak uçlu tane
+        dx,dy=math.cos(f)*L/2,math.sin(f)*L/2
+        for ox,oy,w_,m in((2.5,3.5,1.10,.42),(0,0,1.,.80),(-.10*q,-.16*q,.78,1.),(-.18*q,-.30*q,.46,1.16)):
+            r_=q*w_;d.line([x-dx+ox,y-dy+oy,x+dx+ox,y+dy+oy],fill=T(c,m),width=max(int(2*r_),1));[d.ellipse([x+s_*dx+ox-r_,y+s_*dy+oy-r_,x+s_*dx+ox+r_,y+s_*dy+oy+r_],fill=T(c,m)) for s_ in(-1,1)]
+        r_=q*.16*par;x-=.30*q;y-=.48*q;d.ellipse([x-r_*2.2,y-r_,x+r_*2.2,y+r_],fill=T(c,1.9))
+    TA=(((222,176,72),130,(6,20),(13,24),((246,212,104),(250,224,130),(238,196,84))),((86,34,18),330,(8,13),(6.5,8.5),((150,70,36),(168,84,44),(136,58,30))),((236,224,190),70,(60,130),(16,26),((248,238,208),(244,232,198),(250,243,220))),((52,80,28),150,(70,120),(5.5,7.5),((92,132,50),(108,148,60),(80,116,42))),((92,44,22),26,(90,130),(17,21),((172,92,48),(158,78,40),(184,104,58))),((186,132,28),560,(2,6),(6.5,8.5),((248,204,64),(252,216,88),(240,190,50))))
+    for i,(ze,say,Lb,qb,R_) in enumerate(TA):
+        x0=(i%3)*300;y0=(i//3)*300;im=Image.new('RGB',(300,300),ze);es=d;d=ImageDraw.Draw(im);yon=rk.uniform(0,3.14)
+        for _ in range(say): kap(rk.uniform(-8,308),rk.uniform(-8,308),rk.uniform(*Lb),rk.uniform(*qb),(yon+rk.normal(0,.35)) if i in(3,4) else rk.uniform(0,3.14),R_[rk.integers(0,3)],.7 if i in(0,2) else 1.)
+        z=np.asarray(im).astype('f');z=cv2.GaussianBlur(z,(0,0),(3.2,1.3,1,1.2,2.6,1.2)[i])
+        if i==2: h_=sum(cv2.GaussianBlur(rk.normal(0,1,(300,300)).astype('f'),(0,0),q_)*q_*w_ for q_,w_ in((26,1.),(9,.55),(3,.22)));gy,gx=np.gradient(h_);z=np.float32(R_[1])*np.clip(.90-.55*gx-.75*gy,.55,1.12)[...,None]      # püre: kaşık izli yumuşak yüzey
+        z=z*(1+.035*rk.normal(0,1,(300,300,1)));im=Image.fromarray(z.clip(0,255).astype('uint8'));d=es;d._image.paste(im.crop((0,0,297,297)),(x0,y0))
 cizim('yemek',2424,812,900,600,(206,150,60),yemek,110)
 # ------------------------------------------------ zemin ve duvar
 N=1200;dm=np.zeros((N,N,3),'f');h_=N//4
