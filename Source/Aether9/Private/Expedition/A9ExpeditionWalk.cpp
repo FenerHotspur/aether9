@@ -199,7 +199,8 @@ namespace
 		for (int32 i = 0; i < RideN; ++i)
 		{
 			const FVector V = InRideFrame(i, L);
-			if (V.X > Rides[i].Eye.X - 0.9 && V.X < Rides[i].Eye.X + 1.1 && V.Y * Rides[i].Door > Rides[i].Half && V.Y * Rides[i].Door < Rides[i].Half + 1.4) { return i; }
+			const double Side = i == Tug || i == 4 ? FMath::Abs(V.Y) : V.Y * Rides[i].Door;          // kabini olmayan araca iki yandan binilir
+			if (V.X > Rides[i].Eye.X - 0.9 && V.X < Rides[i].Eye.X + 1.1 && Side > Rides[i].Half && Side < Rides[i].Half + 1.4) { return i; }
 		}
 		return -1;
 	}

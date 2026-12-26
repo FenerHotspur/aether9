@@ -132,7 +132,7 @@ void AA9ExpeditionController::TickComputer(float Dt)
 		}
 		Reels.Add(AddRoomPart(TEXT("SM_BI_Akrep"), FVector(3.946, 0.95, 2.34), -90.0));
 		Reels.Add(AddRoomPart(TEXT("SM_BI_Yelkovan"), FVector(3.943, 0.95, 2.34), -90.0));
-		for (UStaticMeshComponent* C : Reels) { if (!C) { UE_LOG(LogA9Shop, Error, TEXT("[A9] EKSIK MODEL: makara ya da saat kolu")); Reels.Reset(); return; } }
+		for (UStaticMeshComponent* C : Reels) { if (!C) { UE_LOG(LogA9Shop, Error, TEXT("[A9] EKSIK MODEL: makara ya da saat kolu")); Reels.Reset(); return; } C->SetCustomPrimitiveDataFloat(0, 0.62f); }      // odanın ışığı
 		ReelYaw = Reels[0]->GetRelativeRotation().Yaw;
 	}
 	auto Spin = [](UStaticMeshComponent* C, double Base, double Deg) { C->SetRelativeRotation(FQuat(FVector::UpVector, FMath::DegreesToRadians(Base)) * FQuat(FVector::RightVector, FMath::DegreesToRadians(Deg))); };
@@ -210,7 +210,7 @@ void AA9ExpeditionController::TickLab(float Dt)
 		Add(TEXT("SM_LA_Kefe"), Pivot); Add(TEXT("SM_LA_Kefe"), Pivot);
 		for (int32 i = 0; i < UE_ARRAY_COUNT(LabWeight); ++i) { Add(TEXT("SM_LA_Agirlik"), Pivot); }
 		Add(TEXT("SM_LA_Su"), TapSpot);
-		for (UStaticMeshComponent* C : LabPart) { if (!C) { UE_LOG(LogA9Shop, Error, TEXT("[A9] EKSIK MODEL: terazi ya da musluk suyu")); LabPart.Reset(); return; } }
+		for (UStaticMeshComponent* C : LabPart) { if (!C) { UE_LOG(LogA9Shop, Error, TEXT("[A9] EKSIK MODEL: terazi ya da musluk suyu")); LabPart.Reset(); return; } C->SetCustomPrimitiveDataFloat(0, 0.62f); }
 		ReelYaw = LabPart[0]->GetRelativeRotation().Yaw;
 		LabHome = LabPart[0]->GetRelativeLocation();
 		LabTilt = 5.f; LabGo = 0.f; LabWeights = 0; bLabSaid = false; LabStill = 0.f;

@@ -221,3 +221,30 @@ if 'Cev' in AR:                                                               # 
     s.boru([(-.54,0,.945),(.54,0,.945)],.010,'pas',6);kutu(s,(.30,-.035,.955),(.42,.035,1.06),{},'sari')
     for g in(-1,1): torna((.36,0,1.145),(0,g,0),[(0,.085),(.030,.083),(.042,.070),(.046,.001)],lambda a,i:('flas',.5+.47*math.cos(a)*(1,.97,.8,0)[i],.5+.47*math.sin(a)*(1,.97,.8,0)[i]),20)
     s.yaz('SM_HV_MkBariyer');s.V,s.F,s.U=[],[],[]
+if 'San' in AR:                                                               # sandık ve palet (pafta 24): gövde, arkadan menteşeli kapak, iki mandal, yonga dolgu
+    s=bas('MkSan',2048);I=cv2.imread(M_+'24_sandik_palet.jpg');W,D,H,L=1.20,.90,.79,.06
+    on=I[375:737,114:618].copy()
+    for a in(91,376): on[0:116,a-6:a+46]=on[0:116,a+50:a+102]                  # mandalın yeri: yanındaki tahta (mandal ayrı parçadır)
+    s.koy('on',cv2.resize(on,(1010,724),interpolation=cv2.INTER_CUBIC),0,0,215);s.koy('yan',kes(I,735,375,1163,737,860,728),0,730,215);s.koy('ust',cv2.resize(cv2.warpPerspective(I,cv2.getPerspectiveTransform(np.float32([(2130,285),(2490,352),(2214,432),(1880,352)]),np.float32([(0,0),(800,0),(800,600),(0,600)])),(800,600)),(800,600)),1014,0,215)
+    s.koy('mandal',kes(I,206,376,246,487,160,444),1820,0,110);s.koy('pOn',kes(I,92,738,638,820,1010,152),1014,604,225);s.koy('pYan',kes(I,705,738,1190,820,900,152),864,760,225);s.koy('lata',kes(I,166,690,568,734,900,98),864,916,225);s.koy('ic',kes(I,175,445,338,680,420,300),864,1020,225)
+    r_=np.random.default_rng(8);y_=np.full((420,560,3),(70,112,146),'uint8')     # ince talaş (excelsior)
+    for k in range(5200): p=r_.uniform(0,(560,420));t=r_.uniform(0,6.3);e=r_.uniform(14,46);b=r_.uniform(-.9,.9);Q=[p+e*u*np.array((math.cos(t+b*u),math.sin(t+b*u))) for u in np.linspace(0,1,6)];g=.45+.75*k/5200+r_.uniform(-.12,.12);cv2.polylines(y_,[np.int32(Q)],False,tuple(int(min(255,v*g)) for v in(118,176,214)),1,cv2.LINE_AA)
+    s.koy('talas',y_,1300,1020,235)
+    v=L/(H+L);u4=((0,1),(1,1),(1,0),(0,0));F4=lambda P,ad,T: s.q(P,[s.u(ad,*t) for t in T])
+    def dort(z0,z1,v0,v1):
+        a,b=W/2,D/2;T=((0,v1),(1,v1),(1,v0),(0,v0))
+        F4([(-a,-b,z0),(a,-b,z0),(a,-b,z1),(-a,-b,z1)],'on',T);F4([(a,b,z0),(-a,b,z0),(-a,b,z1),(a,b,z1)],'on',T);F4([(a,-b,z0),(a,b,z0),(a,b,z1),(a,-b,z1)],'yan',T);F4([(-a,b,z0),(-a,-b,z0),(-a,-b,z1),(-a,b,z1)],'yan',T)
+    dort(0,H,v,1);a,b,k=W/2-.035,D/2-.035,.30                                    # iç yüzler, kenar kalınlığı, dolgu
+    for P in([(a,-b),(-a,-b)],[(a,b),(a,-b)],[(-a,b),(a,b)],[(-a,-b),(-a,b)]): F4([(*P[0],k),(*P[1],k),(*P[1],H),(*P[0],H)],'ic',u4)
+    for P in([(-W/2,-D/2),(W/2,-D/2),(a,-b),(-a,-b)],[(W/2,-D/2),(W/2,D/2),(a,b),(a,-b)],[(W/2,D/2),(-W/2,D/2),(-a,b),(a,b)],[(-W/2,D/2),(-W/2,-D/2),(-a,-b),(-a,b)]): F4([(*p,H) for p in P],'lata',u4)
+    n=6;hz=lambda i,j:k+.055*math.sin(i*1.9+j*.7)*math.cos(j*1.4+i*.3)-.05*math.exp(-((i-3)**2+(j-3)**2)/1.2)
+    for i in range(n):
+        for j in range(n): f=lambda i,j:(-a+2*a*i/n,-b+2*b*j/n,hz(i,j));F4([f(i,j),f(i+1,j),f(i+1,j+1),f(i,j+1)],'talas',((i/n,1-j/n),((i+1)/n,1-j/n),((i+1)/n,1-(j+1)/n),(i/n,1-(j+1)/n)))
+    F4([(-W/2,D/2,0),(W/2,D/2,0),(W/2,-D/2,0),(-W/2,-D/2,0)],'ic',u4);s.yaz('SM_HV_MkSandik',False);s.V,s.F,s.U=[],[],[]
+    dort(0,L,0,v);F4([(-W/2,-D/2,L),(W/2,-D/2,L),(W/2,D/2,L),(-W/2,D/2,L)],'ust',u4);F4([(-W/2,D/2,.0),(W/2,D/2,.0),(W/2,-D/2,.0),(-W/2,-D/2,.0)],'ic',u4);s.V[:]=[(x,y-D/2,z) for x,y,z in s.V];s.yaz('SM_HV_MkKapak',False);s.V,s.F,s.U=[],[],[]      # sıfır: arka alt kenar, menteşe
+    kutu(s,(-.030,-.016,-.145),(.030,0,.0),{'y-':'mandal'},'galv');s.yaz('SM_HV_MkMandal',False);s.V,s.F,s.U=[],[],[]                                                        # sıfır: üst kenarı; öne döner
+    P,Q,z0=1.22,1.02,.142                                                        # palet 122 x 102 x 14
+    for i in range(7): y=-Q/2+.055+i*(Q-.11)/6;kutu(s,(-P/2,y-.055,.118),(P/2,y+.055,z0),{k:'lata' for k in('z+','z-','y-','y+')},'lata')
+    for x in(-P/2+.05,0,P/2-.05): kutu(s,(x-.05,-Q/2,.024),(x+.05,Q/2,.118),{'x-':'pYan','x+':'pYan','y-':('lata',0,0,.12,1),'y+':('lata',.5,0,.62,1)},'lata')
+    for y in(-Q/2+.06,0,Q/2-.06): kutu(s,(-P/2,y-.06,0),(P/2,y+.06,.024),{k:'lata' for k in('z+','z-','y-','y+')},'lata')
+    s.yaz('SM_HV_MkPalet');s.V,s.F,s.U=[],[],[]

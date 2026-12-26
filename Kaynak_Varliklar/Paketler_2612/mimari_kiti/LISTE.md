@@ -28,3 +28,4 @@ Sıra: RECOVERY ONE bittikten sonra. Pafta ölçü çizgileri ve yazılar dokuya
 - 20 sarı duba (105 cm), beton tekerlek durdurucu (180x25x20), ahşap bariyer (120x60x95).
 - 21 tel çit (3,0 x 2,4 m göz, 45 derece dikenli tel), köşe, çift kanat kapı ve zincir.
 - 22 zincirli vinç, 23 oksijen asetilen arabası, 24 sandık ve palet (26 Aralık 20:47, Batch29): Hangar A ve B, motor havuzu. Mekanikleri `Documentation/ESYA_MEKANIKLERI.md`.
+- 25 forklift, 26 dizel jeneratör römorku, 27 variller (26 Aralık 20:52, Batch30): Hangar A ve B, helikopter pisti, motor havuzu. Forklift 1980 sonrası çizgili: yuvarlak hatlı kabin direği ve üst üste arka lambalar 1960 biçimine çevrilir.

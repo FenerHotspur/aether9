@@ -16,7 +16,10 @@ Kural: tek eşya, tek tuş (E / X), görülen, duyulan ve elde hissedilen tek so
 | Zincirli vinç | Zincir çekildikçe kanca kalkar; ray boyunca elle itilir | çekme oranı 1:30, yük sallanır | bekliyor |
 | Kaynak arabası | Araba itilir; tüp vanası açılınca ibre kalkar; alev önce sarı, oksijenle mavi olur | asetilen önce, oksijen sonra | bekliyor |
 | Sandık | İki mandal açılır, kapak kalkar, içinde bir şey vardır | kütle, kapak yayı | bekliyor |
-| Palet | Çekici ya da vinçle taşınır | - | bekliyor |
+| Palet | Forkliftle kaldırılır, istenen yere konur | yük ağırlığı, devrilme | bekliyor |
+| Forklift | Sürülür (arka tekerden döner); çatallar kalkar; paletli sandığı taşır | arka dingil direksiyonu, yük ağırlaştıkça yavaşlar | bekliyor |
+| Jeneratör römorku | Marş, ısınma, sonra şalter: projektörler ve silonun yedek gücü yanar; çekiciye takılır | devir 1800, gerilim ibresi, yük binince ses kalınlaşır | bekliyor |
+| Variller | Yuvarlanır; mavi varilin kolu çevrildikçe yakıt akar | yarım dolu varil çalkalanır | bekliyor |
 | Takım dolabı | Çekmeceler kayar, alet alınır | - | bekliyor |
 | Kırmızı vana, boru | Döner, ibre değişir | basınç | bekliyor |
 | Bant dolabı kapağı, evrak dolabı | Çekmece açılır, dosya okunur | - | bekliyor |

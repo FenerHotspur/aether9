@@ -23,7 +23,7 @@ ek('co_arka',o4(186,457,383,541,600,256),130);ek('co_tel',o4(192,400,340,455,500
 yazili('levha',620,150,(34,36,36),lambda I:(I(310,46,'SAMPLE LABORATORY',56,(226,224,212)),I(310,108,'IF IT SMOKES, WRITE IT DOWN FIRST',27,(206,170,90))),120)
 yazili('kural',300,400,(232,228,210),lambda I:([I(150,40+38*i,t,z_k,(34,36,38)) for i,(t,z_k) in enumerate((('WATER SAMPLES',34),('LAKE        TUE',24),('TANK FARM   WED',24),('CAFETERIA   DAILY',22),('',20),('THE COFFEE IS',24),('NOT A SAMPLE',24),('',20),('STOP TESTING IT',24)))]),205)
 ek('sise_e',I_.al() if 0 else np.vstack([np.full((60,120,3),(206,222,228),'f'),np.full((40,120,3),(60,70,150),'f')]),200)
-for n_,c,p in(('kahve_c',(24,52,96),45),('su_cam',(196,206,196),38),('mor_c',(110,40,70),40),('sari_c',(50,150,190),40)): ek(n_,np.full((60,60,3),c,'f')*(1+.10*np.linspace(-1,1,60)[None,:,None]),p)
+for n_,c,p in(('kahve_c',(24,52,96),72),('su_cam',(168,180,170),72),('mor_c',(110,40,70),72),('sari_c',(50,150,190),72)): ek(n_,np.full((60,60,3),c,'f')*(1+.10*np.linspace(-1,1,60)[None,:,None]),p)
 exec(S1[LAB_['i']:LAB_['j']].replace("'gri'","'gri'"))
 exec(S1[S1.index("exec(S0[S0.index('def acikdefter()')"):S1.index("YB=HY-.70")])
 exec(S1[S1.index('def daire('):S1.index('def termos(')]);exec(S1[S1.index('def panoc('):S1.index('def krono(')])
