@@ -149,18 +149,23 @@ namespace
 		// Motor havuzunun kamyoneti: V8, kasası boş, 1,75 t. Araçların en çeviği. İçi sahibin resimlerinden: Tools/a9_dv_kamyonet_ic.py.
 		{ TEXT("SM_DV_Kamyonet"), TEXT("Kabin4"), TEXT("Direksiyon4"), TEXT("Vites4"), 2.92, 1750.0, 118000.0, { 6000.0, 7600.0, 4600.0, 2900.0 }, 0.95, 5.0, 34.0, 0.88, 4.17, 0.99,
 			FVector(-1.42, 0.42, 1.41), FVector(-1.035, 0.42, 0.955), FVector(-1.10, 0.0, 0.47), 1.f,
-			{ DialSpeed, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-0.895, 0.511, 0.9386), FVector(-0.895, 0.658, 0.9662), FVector(-0.895, 0.362, 0.9662), FVector(-0.895, 0.650, 0.885), FVector(-0.895, 0.365, 0.8692) }, { 1.26f, 0.62f, 0.62f, 0.72f, 0.62f }, 1.0, { 1.f, 0.77f, 0.77f, 2.25f, 0.77f }, 90.0 } };
+			{ DialSpeed, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-0.895, 0.511, 0.9386), FVector(-0.895, 0.658, 0.9662), FVector(-0.895, 0.362, 0.9662), FVector(-0.895, 0.650, 0.885), FVector(-0.895, 0.365, 0.8692) }, { 1.26f, 0.62f, 0.62f, 0.72f, 0.62f }, 1.0, { 1.f, 0.77f, 0.77f, 2.25f, 0.77f }, 90.0 },
+		// Thomas'ın çiftlik traktörü: dört silindirli dizel, 37 kW, 2,7 t, regülatörü 2200 devirde keser (20 km/s). Kabini ve radyosu yok. Ölçü ve model: Tools/a9_ev_traktor.py; ses: a9_traktor_ses.py.
+		{ TEXT("SM_DV_Traktor"), TEXT("Kabin5"), TEXT("Direksiyon5"), TEXT("Vites5"), 2.09, 2700.0, 37000.0, { 11000.0, 15000.0, 9500.0, 6500.0 }, 1.3, 2.6, 48.0, 0.42, 2.95, 1.03,
+			FVector(-2.20, 0.0, 2.30), FVector(-1.72, 0.0, 1.792), FVector(-1.788, 0.105, 1.06), 0.70f,
+			{ DialRpm, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-1.4356, 0.0, 1.6266), FVector(-1.4618, 0.1888, 1.5764), FVector(-1.4384, 0.1105, 1.6212), FVector(-1.4618, -0.1862, 1.5764), FVector(-1.4384, -0.1105, 1.6212) }, { 0.90f, 0.56f, 0.52f, 0.56f, 0.52f }, 1.0, { 1.f, 1.f, 1.f, 1.f, 1.f }, 12.5 } };
 	/** Aracın motoru (0 sıra altı, 1 V8, 2 dizel), kapı ve korna sesi, havalı freni. */
-	constexpr double RideRake[RideN] = { 0.0, 0.0, 0.0, 24.0 };             // direksiyonun yatıklığı, derece
-	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 3 }, RideVoice[RideN] = { 0, 1, 2, 0 };
-	constexpr bool RideAir[RideN] = { false, true, true, false };
-	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(A9Base::GarageX, A9Base::GarageY - 3.75, 0.05) };   // kamyonet motor havuzunun orta bölmesinde, burnu yola; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
-	const double RideParkYaw[RideN] = { VanParkYaw, 180.0, -90.0, -90.0 };      // otobüs caddedeki durakta, burnu rampa yoluna bakar
-	FVector RideAt[RideN] = { RidePark[0], RidePark[1], RidePark[2], RidePark[3] };
-	double RideYaw[RideN] = { RideParkYaw[0], RideParkYaw[1], RideParkYaw[2], RideParkYaw[3] };
+	constexpr double RideRake[RideN] = { 0.0, 0.0, 0.0, 24.0, 33.5 }, RideDash[RideN] = { 0.0, 0.0, 0.0, 0.0, 27.53 };      // direksiyonun ve gösterge yüzünün yatıklığı, derece
+	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 3, 4 }, RideVoice[RideN] = { 0, 1, 2, 0, 3 };      // ses 3: kapısız, kornasız, radyosuz (traktör)
+	constexpr double RideLow[RideN] = { 600.0, 600.0, 600.0, 600.0, 620.0 }, RideHigh[RideN] = { 3800.0, 3800.0, 2200.0, 3800.0, 2200.0 }, RideBlip[RideN] = { 900.0, 900.0, 500.0, 900.0, 900.0 }, RideGearing[RideN] = { 1.0, 1.0, 0.60, 1.0, 1.85 }, RideShift[RideN] = { 1.0, 1.0, 1.0, 1.0, 0.32 };      // devir aralığı, boşta yükseliş, dişli oranı, vites hızlarının çarpanı
+	constexpr bool RideAir[RideN] = { false, true, true, false, false };
+	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(A9Base::GarageX, A9Base::GarageY - 3.75, 0.05), FVector(221.69, 7616.64, 0.0) };   // kamyonet motor havuzunun orta bölmesinde, burnu yola; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
+	const double RideParkYaw[RideN] = { VanParkYaw, 180.0, -90.0, -90.0, 250.0 };      // otobüs caddedeki durakta, burnu rampa yoluna bakar
+	FVector RideAt[RideN] = { RidePark[0], RidePark[1], RidePark[2], RidePark[3], RidePark[4] };
+	double RideYaw[RideN] = { RideParkYaw[0], RideParkYaw[1], RideParkYaw[2], RideParkYaw[3], RideParkYaw[4] };
 	/** Benzin: deponun boyu ve içindeki, litre. Kamyonetinki az kalmıştır (motor havuzunun pompası: A9ExpeditionPump.cpp). */
-	constexpr double TankFull[RideN] = { 57.0, 190.0, 190.0, 68.0 };
-	double Tank[RideN] = { 41.0, 118.0, 96.0, 12.0 };
+	constexpr double TankFull[RideN] = { 57.0, 190.0, 190.0, 68.0, 76.0 };
+	double Tank[RideN] = { 41.0, 118.0, 96.0, 12.0, 52.0 };
 	FVector InRideFrame(int32 i, const FVector& L) { return FRotator(0.0, RideYaw[i], 0.0).UnrotateVector(L - RideAt[i]); }
 	bool InAnyRide(const FVector& L, double Grow, int32 Skip = -1)
 	{
@@ -377,7 +382,7 @@ double A9Base::PotholeDepth(double X, double Y)
  * birer döngü vardır; hepsi 48 motor çevrimi sürer ve birlikte başlar, bu yüzden aynı çevrim hızında çalınıp devre ve gaza göre birbirine karışır.
  * 0 minibüs (sıra altı), 1 tanker (V8), 2 vinç (altı silindirli dizel).
  */
-namespace { constexpr float MotorRpm[4][4] = { { 700.f, 1300.f, 2200.f, 3400.f }, { 600.f, 1150.f, 2000.f, 3000.f }, { 600.f, 1000.f, 1500.f, 2100.f }, { 620.f, 1250.f, 2100.f, 3200.f } }; }   // 3: kamyonetin V8 motoru (Tools/a9_v8_ses.py)
+namespace { constexpr float MotorRpm[5][4] = { { 700.f, 1300.f, 2200.f, 3400.f }, { 600.f, 1150.f, 2000.f, 3000.f }, { 600.f, 1000.f, 1500.f, 2100.f }, { 620.f, 1250.f, 2100.f, 3200.f }, { 650.f, 1100.f, 1650.f, 2200.f } }; }   // 3: kamyonetin V8 motoru (Tools/a9_v8_ses.py)
 
 /** Öz test: park yerindeki her araç hiçbir şeye değmez ve üç metre ileri gidebilir. (Kamyonet bir kez duvara değerek park edilmişti ve kıpırdamıyordu.) */
 int32 A9Base::RideBy(double X, double Y, double Reach, FVector& Cap)
@@ -439,6 +444,7 @@ void AA9ExpeditionController::StopMotor(bool bRunDown)
 void AA9ExpeditionController::DoorSound()
 {
 	const int32 Kind = RideVoice[RideNow];
+	if (Kind == 3) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Yay_2"), 0.35f, 0.8f); return; }      // yaylı oturak
 	PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_KapiAc_%d"), Kind), 0.7f);
 	FTimerHandle Shut;
 	GetWorldTimerManager().SetTimer(Shut, FTimerDelegate::CreateWeakLambda(this, [this, Kind]() { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_KapiKapa_%d"), Kind), 0.9f); }), 0.78f, false);
@@ -538,6 +544,7 @@ void AA9ExpeditionController::EnterVan(int32 Which)
 	for (int32 i = 0; i < 5; ++i) { Needle[i] = R.Dial[i] == DialSpeed || R.Dial[i] == DialRpm ? -135.f : -60.f; }
 	Van->SetVisibility(false, false);
 	DoorSound();
+	if (RideVoice[Which] == 3) { if (CarSet) { CarSet->SetOn(false); } UE_LOG(LogA9Walk, Display, TEXT("[A9] ARAC %d bindi"), Which); return; }
 	// Göğüsteki radyo: o yılların araç radyosu yalnız AM alır, iki hazır düğmesi vardır. Kontakla açılır, son istasyonda kalır.
 	if (!CarSet)
 	{
@@ -555,7 +562,7 @@ void AA9ExpeditionController::LeaveVan()
 {
 	if (!bDriving) { return; }
 	bDriving = false; DriveV = 0.0;
-	if (CarSet) { bCarSet = CarSet->IsOn(); CarSet->SetOn(false); }
+	if (CarSet && RideVoice[RideNow] != 3) { bCarSet = CarSet->IsOn(); CarSet->SetOn(false); }
 	RideAt[RideNow] = VanAt; RideYaw[RideNow] = VanYaw;
 	for (TObjectPtr<UStaticMeshComponent>& C : Cab) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (Van) { Van->SetVisibility(true, false); }
@@ -576,14 +583,15 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	const FRideSpec& R = Rides[RideNow];
 	const double Base = R.Base, Mass = R.Mass, Power = R.Power;
 	DriveStart += Dt;
-	if (DriveStart >= 0.f && !Motor[0]) { StartMotor(RideMotor[RideNow]); if (CarSet && bCarSet) { CarSet->SetOn(true); } }
+	if (DriveStart >= 0.f && !Motor[0]) { StartMotor(RideMotor[RideNow]); if (CarSet && bCarSet && RideVoice[RideNow] != 3) { CarSet->SetOn(true); } }
 	if (DriveTest > 0.f) { DriveTest -= Dt; Gas = DriveTestGas; Turn = DriveTestTurn; }
 	if (DriveStart < 1.1f) { Gas = 0.f; }                                      // marş
 	if (Tank[RideNow] <= 0.0) { Gas = FMath::Min(Gas, 0.f); if (DriveStart > 0.6f) { StopMotor(true); DriveStart = 0.6f; UE_LOG(LogA9Walk, Display, TEXT("[A9] BENZIN bitti, arac %d"), RideNow); } DriveStart = FMath::Min(DriveStart, 0.6f); }      // ibre dipte, motor susar
 	const double V = FMath::Abs(DriveV);
 	const bool bRoad = OnRoad(VanAt);
+	const double Sh = RideShift[RideNow];
 	// Geri vites ancak araç durunca girer; vites değişirken güç 0,35 sn kesilir.
-	const int32 Want = DriveV < -0.05 || (V < 0.25 && Gas < 0.f) ? -1 : (V > 10.0 || (DriveGear == 3 && V > 8.2) ? 3 : (V > 5.0 || (DriveGear == 2 && V > 3.8) ? 2 : 1));
+	const int32 Want = DriveV < -0.05 || (V < 0.25 && Gas < 0.f) ? -1 : (V > 10.0 * Sh || (DriveGear == 3 && V > 8.2 * Sh) ? 3 : (V > 5.0 * Sh || (DriveGear == 2 && V > 3.8 * Sh) ? 2 : 1));
 	if (Want != DriveGear) { DriveGear = Want; DriveShift = 0.35f; if (DriveStart > 1.1f) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Vites_%d"), FMath::RandRange(1, 3)), 0.55f, !RideAir[RideNow] ? 1.f : 0.82f); } }
 	DriveShift = FMath::Max(DriveShift - Dt, 0.f);
 	const bool bBrake = (Gas < 0.f && DriveV > 0.25) || (Gas > 0.f && DriveV < -0.25);
@@ -598,7 +606,8 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	if (RideAir[RideNow] && bWasBrake && !bBrake) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Hava"), 0.38f, 1.12f); }      // pedal kalkınca körüklerin havası boşalır
 	bWasHand = bHand; bWasBrake = bBrake;
 	const double Drive = bBrake || DriveShift > 0.f || bHand ? 0.0 : Gas * FMath::Min(Pull[FMath::Max(DriveGear, 0)], Power * 0.8 / FMath::Max(V, 1.0));
-	double Acc = Drive / Mass;
+	const double Governor = RideNow == 4 ? FMath::Clamp((5.7 - V) / 0.5, 0.0, 1.0) : 1.0;      // traktörün regülatörü
+	double Acc = Drive * Governor / Mass;
 	const double Resist = (R.Drag * V * V) / Mass + 9.81 * (bRoad ? 0.015 : 0.07) + (FMath::Abs(Gas) < 0.05 ? 0.35 : 0.0) + (bBrake ? 6.5 * FMath::Abs(Gas) : 0.0) + (bHand ? 5.0 : 0.0);
 	const double Before = DriveV;
 	DriveV += Acc * Dt;
@@ -638,7 +647,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	DriveJolt = FMath::FInterpTo(DriveJolt, 0.f, Dt, 5.f);
 	DriveAcc = FMath::FInterpTo(static_cast<float>(DriveAcc), static_cast<float>((DriveV - Before) / FMath::Max(Dt, 0.001f)), Dt, 4.f);
 	static const double Ratio[] = { 620.0, 600.0, 330.0, 205.0 };
-	const double Rpm = DriveStart < 1.05f ? 0.0 : FMath::Clamp(FMath::Max(V * Ratio[FMath::Max(DriveGear, 0)] * (RideNow == 2 ? 0.60 : 1.0), MotorIdle(DriveStart) + (RideNow == 2 ? 500.0 : 900.0) * FMath::Max(Gas, 0.f) * (V < 1.5 ? 1.0 : 0.0)), 600.0, RideNow == 2 ? 2200.0 : 3800.0);
+	const double Rpm = DriveStart < 1.05f ? 0.0 : FMath::Clamp(FMath::Max(V * Ratio[FMath::Max(DriveGear, 0)] * RideGearing[RideNow], MotorIdle(DriveStart) + RideBlip[RideNow] * FMath::Max(Gas, 0.f) * (V < 1.5 ? 1.0 : 0.0)), RideLow[RideNow], RideHigh[RideNow]);
 	// Yakıt: tekerdeki iş yüzde 22 verimle karşılanır (benzin 32 MJ/L); rölanti saatte 1,2-3 litre.
 	if (Rpm > 0.0) { Tank[RideNow] = FMath::Max(Tank[RideNow] - Dt * (FMath::Abs(Drive * V) / (0.22 * 32.0e6) + (RideAir[RideNow] ? 3.0 : RideMotor[RideNow] == 1 ? 2.2 : 1.2) / 3600.0), 0.0); }
 	DriveRpm = FMath::FInterpTo(static_cast<float>(DriveRpm), static_cast<float>(Rpm), Dt, 7.f);
@@ -668,7 +677,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 		switch (D)
 		{
 		case DialSpeed: return static_cast<float>(-135.0 + 270.0 * FMath::Min(V * 2.23694 / R.Top, 1.0));
-		case DialRpm: return static_cast<float>(-135.0 + 270.0 * FMath::Clamp(DriveRpm / 4000.0, 0.0, 1.0));
+		case DialRpm: return static_cast<float>(-135.0 + 270.0 * FMath::Clamp(DriveRpm / (RideNow == 4 ? 3000.0 : 4000.0), 0.0, 1.0));
 		case DialAir: return -60.f + 120.f * DriveAir / 150.f;
 		case DialFuel: return -60.f + 120.f * static_cast<float>(Tank[RideNow] / TankFull[RideNow]) * On;
 		case DialHeat: return -60.f + 120.f * EngineHeat;
@@ -676,7 +685,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 		default: return -60.f + 120.f * (0.5f * On + (DriveRpm > 400.0 ? 0.08f : -0.18f * On));
 		}
 	};
-	for (int32 i = 0; i < 5; ++i) { Needle[i] = FMath::FInterpTo(Needle[i], Shown(R.Dial[i]) * R.Sweep[i], Dt, 6.f); if (Cab[3 + i]) { Cab[3 + i]->SetRelativeRotation(FRotator(0.0, 0.0, Needle[i])); } }
+	for (int32 i = 0; i < 5; ++i) { Needle[i] = FMath::FInterpTo(Needle[i], Shown(R.Dial[i]) * R.Sweep[i], Dt, 6.f); if (Cab[3 + i]) { Cab[3 + i]->SetRelativeRotation((FRotator(-RideDash[RideNow], 0.0, 0.0).Quaternion() * FRotator(0.0, 0.0, Needle[i]).Quaternion()).Rotator()); } }
 
 	WalkAt = FromTunnel(VanAt); WalkAt.Z = Mouth.Z + GroundAt(WalkAt);
 	if (Van)
@@ -866,7 +875,7 @@ bool AA9ExpeditionController::UnderRoof() const { return bWalk && ((LiftSide > 0
 
 bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 0; }
 bool AA9ExpeditionController::NearBike() const { return bWalk && LiftSide < -1 && !bDriving && !bCrane && AtBike(ToTunnel(WalkAt)); }
-bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::InHome(L.X, L.Y)) { return A9Base::HomeFree(L.X, L.Y, 0.25); } if (A9Base::InTrail(L.X, L.Y)) { return A9Base::TrailFree(L.X, L.Y, 0.25); } if (A9Base::InSilo(L.X, L.Y)) { return A9Base::SiloFree(L.X, L.Y, 0.25) && A9Base::SiloUp(L.X, L.Y) < A9Base::SiloFloor + 0.5; } return L.X > 1.2 && (InYard(L) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
+bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::InHome(L.X, L.Y)) { return A9Base::HomeFree(L.X, L.Y, 0.25); } if (A9Base::InTrail(L.X, L.Y)) { return A9Base::TrailFree(L.X, L.Y, 0.25); } if (A9Base::InSilo(L.X, L.Y)) { return A9Base::SiloFree(L.X, L.Y, 0.25) && A9Base::SiloUp(L.X, L.Y) < A9Base::SiloFloor + 0.12; } return L.X > 1.2 && (InYard(L) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
 FVector AA9ExpeditionController::InTunnelFrame(const FVector& P) const { return ToTunnel(P); }
 FVector AA9ExpeditionController::FromTunnelFrame(const FVector& L) { return FromTunnel(L); }
 FVector AA9ExpeditionController::AtTunnel(const FVector& L) const { FVector P = FromTunnel(L); P.Z = Mouth.Z + GroundAt(P); return P; }
@@ -1207,6 +1216,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("ic")) { return IndoorTest(FMath::RoundToInt32(A), B, C); }
 	else if (Command == TEXT("alet")) { return SiloToolsTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("pompa")) { PumpTest = A > 0.f ? 1 : 0; return PumpText(); }
+	else if (Command == TEXT("silo")) { return SiloTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("salter")) { const bool bNear = NearSiloSwitch(); PullSiloSwitch(); return FString::Printf(TEXT("SALTER yakin %d guc %.2f"), bNear ? 1 : 0, SiloPower); }
 	else if (Command == TEXT("gol"))
 	{
@@ -1391,10 +1401,10 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		WalkYaw = FMath::Clamp(WalkYaw, -160.f, 160.f);
 		const float Pedal = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) - (Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis), -1.f, 1.f);
 		TickDrive(Dt, Pedal, Side, Held({ EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Right }));
-		if (CarSet && DriveStart > 0.f && Hit({ EKeys::R, EKeys::Gamepad_FaceButton_Top })) { CarSet->Toggle(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.7f); }
+		if (CarSet && RideVoice[RideNow] != 3 && DriveStart > 0.f && Hit({ EKeys::R, EKeys::Gamepad_FaceButton_Top })) { CarSet->Toggle(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.7f); }
 		if (CarSet && CarSet->IsOn() && Hit({ EKeys::T, EKeys::Gamepad_DPad_Right })) { CarSet->NextPreset(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.8f, 0.8f); }
 		if (Hit({ EKeys::L, EKeys::Gamepad_DPad_Up })) { bHeadlights = !bHeadlights; bHeadlightsAsked = true; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.8f, 0.7f); }
-		if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_%d"), RideVoice[RideNow]), 0.8f); }
+		if (RideVoice[RideNow] != 3 && Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_%d"), RideVoice[RideNow]), 0.8f); }
 		if (FMath::Abs(DriveV) < 0.4 && DriveStart > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { LeaveVan(); }
 		if (UA9PadGuide::Wants(this))
 		{
@@ -1454,9 +1464,10 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			const FVector At = ToTunnel(WalkAt);
 			const FVector Box = FromTunnel(CabinetAt) - WalkAt;
 			if (NearPump()) { Use = TEXT("Hold: fill the tank"); }
-			else if (RideDoor(At) >= 0) { WarmCab(RideDoor(At)); Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : TEXT("Drive the pickup"); }
+			else if (RideDoor(At) >= 0) { WarmCab(RideDoor(At)); Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : RideDoor(At) == 3 ? TEXT("Drive the pickup") : TEXT("Drive the tractor"); }
 			else if (AtBike(At)) { Use = TEXT("Ride the bicycle"); }
 			else if (NearSiloSwitch()) { Use = TEXT("Main lights"); }
+			else if (NearSiloHatch()) { Use = SiloPower < 5.f ? TEXT("Roof hatch (no power)") : TEXT("Roof hatch"); }
 			else if (NearPaper() >= 0) { Use = A9Papers::All()[PaperIs[NearPaper()]].bFile ? TEXT("Read the file") : TEXT("Read the newspaper"); }
 			else if (NearSet() >= 0) { Use = Sets[NearSet()]->IsTv() ? TEXT("Use the television") : Sets[NearSet()]->IsTape() ? TEXT("Use the tape recorder") : TEXT("Use the radio"); }
 			else if (NearPoll()) { Use = TEXT("Call the poll"); }
@@ -1481,6 +1492,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !NearPump() && RideDoor(ToTunnel(WalkAt)) >= 0) { EnterVan(RideDoor(ToTunnel(WalkAt))); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtBike(ToTunnel(WalkAt))) { EnterBike(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSiloSwitch()) { PullSiloSwitch(); }
+	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && NearSiloHatch()) { TurnSiloHatch(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPoll()) { CallPoll(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearFood()) { AskFood(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearBar()) { AskMilk(); }

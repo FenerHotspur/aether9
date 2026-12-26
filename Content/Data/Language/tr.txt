@@ -6100,3 +6100,6 @@ Not too loud. The ice sulks.	Çok açmayın. Buzlar küsüyor.
 Nobody has moved the first stool. I dust it.	İlk tabureyi kimse oynatmadı. Tozunu alıyorum.
 WALT, THE LONG HOLD	WALT, BARMEN
 Ask for the usual	Her zamankini iste
+Roof hatch	Tepe kapağı
+Roof hatch (no power)	Tepe kapağı (elektrik yok)
+Drive the tractor	Traktörü sür

@@ -78,7 +78,7 @@ def kub(t): a=t*math.pi/2;return RS*math.cos(a)**.92 if t<1 else 0.,ZD+.7+(ZT-ZD
 for f0,f1 in zip(ac_,ac_[1:]):                                            # kuşak kirişi ve kubbe
     if f1-f0<1e-6: continue
     for (r0,z0),(r1,z1) in(((RS,ZD),(RS-.55,ZD+.15)),((RS-.55,ZD+.15),(RS-.55,ZD+.8)),((RS-.55,ZD+.8),(RS,ZD+.8))): q([pol(r0,f1,z0),pol(r0,f0,z0),pol(r1,f0,z1),pol(r1,f1,z1)],T8((-f1*RS,-z0),(-f0*RS,-z0),(-f0*RS,-z1-abs(r1-r0)),(-f1*RS,-z1-abs(r1-r0))))
-RK=5.;tk=float(np.interp(-RK,[-kub(t)[0] for t in np.linspace(0,.999,2000)],np.linspace(0,.999,2000)));kp=[kub(t) for t in np.linspace(.03,tk,9)];ln=np.cumsum([0]+[math.hypot(a[0]-b[0],a[1]-b[1]) for a,b in zip(kp,kp[1:])])      # tepe açıklığı: yarıçap 5 m, üstünde iki sürgülü kapak
+RK=5.;tk=float(np.interp(-RK,[-kub(t)[0] for t in np.linspace(0,.999,2000)],np.linspace(0,.999,2000)));kp=[(RS,ZD+.8)]+[kub(t) for t in np.linspace(.03,tk,9)[1:]];ln=np.cumsum([0]+[math.hypot(a[0]-b[0],a[1]-b[1]) for a,b in zip(kp,kp[1:])])      # tepe açıklığı: yarıçap 5 m, üstünde iki sürgülü kapak
 for i in range(56):
     f0,f1=[2*math.pi*(i+e)/56 for e in(0,1)]
     for j in range(8): (r0,z0),(r1,z1)=kp[j],kp[j+1];q([pol(r0,f1,z0),pol(r0,f0,z0),pol(r1,f0,z1),pol(r1,f1,z1)],T8((-f1*r0,-ln[j]),(-f0*r0,-ln[j]),(-f0*r1,-ln[j+1]),(-f1*r1,-ln[j+1])))
@@ -339,7 +339,7 @@ for i in range(n):
     for j in range(8): t0,t1=j/8,(j+1)/8;q([R_(a,t0),R_(b,t0),R_(b,t1),R_(a,t1)],[(i/n,t0),((i+1)/n,t0),((i+1)/n,t1),(i/n,t1)])
 bitr('SM_SL_Gunes',.5)
 MT[0]='SL_Gok';q([(14*math.cos(2*math.pi*i/24),14*math.sin(2*math.pi*i/24),0) for i in range(24)][::-1],[(0,0)]*24);bitr('SM_SL_Gok',.5)
-MT[0]='SL_Huzme';n=40                                                      # birim huzme: tepe z=0'da, aşağı 10,6 m
+MT[0]='SL_Huzme';n=96                                                      # birim huzme: tepe z=0'da, aşağı 10,6 m
 for i in range(n):
     a,b=2*math.pi*i/n,2*math.pi*(i+1)/n
     for j in range(6): z0,z1=j/6,(j+1)/6;R_=lambda z:.42+4.3*z;q([(R_(z0)*math.cos(a),R_(z0)*math.sin(a),-10.6*z0),(R_(z0)*math.cos(b),R_(z0)*math.sin(b),-10.6*z0),(R_(z1)*math.cos(b),R_(z1)*math.sin(b),-10.6*z1),(R_(z1)*math.cos(a),R_(z1)*math.sin(a),-10.6*z1)],[(i/n,z0),((i+1)/n,z0),((i+1)/n,z1),(i/n,z1)])

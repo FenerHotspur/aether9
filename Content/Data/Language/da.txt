@@ -6100,3 +6100,6 @@ Not too loud. The ice sulks.	Ikke for højt. Isen bliver fornærmet.
 Nobody has moved the first stool. I dust it.	Ingen har flyttet den første barstol. Jeg tørrer støv af den.
 WALT, THE LONG HOLD	WALT, BARTENDER
 Ask for the usual	Bed om det sædvanlige
+Roof hatch	Taglugen
+Roof hatch (no power)	Taglugen (ingen strøm)
+Drive the tractor	Kør traktoren

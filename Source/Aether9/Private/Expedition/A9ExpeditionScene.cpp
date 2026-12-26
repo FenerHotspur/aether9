@@ -1488,7 +1488,7 @@ void AA9ExpeditionController::TickDawn()
 	const int32 Sky = bDayTime || bClearDawn ? 3 : CVarSky.GetValueOnGameThread();
 	const bool bFlakes = !bEvening && (Sky == 2 || (Sky == 0 && bSnow));
 	const float Falling = bEvening ? 0.85f * StormNow : !bPad || Sky == 3 ? 0.f : Wet * (1.f - static_cast<float>(FMath::SmoothStep(1700.0, 2300.0, Alt)));      // bulut tabanı 2,2 km
-	SetParam(TEXT("Yagis"), Falling);
+	SetParam(TEXT("Yagis"), Falling); RainNow = Falling;
 	SetParam(TEXT("Karli"), bFlakes ? 1.f : 0.f);
 	if (Rain && RainMID)
 	{

@@ -51,7 +51,7 @@ namespace A9Base
 	double Shore(double X, double Y);
 	bool OnDock(double X, double Y);
 	bool ByLake(double X, double Y);
-	constexpr double SiloFloor = -30.0;       // SILO-4'ün zemini, m
+	constexpr double SiloFloor = -23.5;       // SILO-4'ün zemini, m: tepe kapağı yer yüzüne açılır
 	/** Park yerinden kalkamayan araçlar; boşsa hepsi serbest. */
 	FString StuckRides();
 	/** Motor havuzu garajı: zeminin ortası, tünel ekseninde (m). Tools/a9_mh_garaj.py ile aynı. */
@@ -71,6 +71,8 @@ namespace A9Base
 	bool InSilo(double X, double Y);
 	double SiloUp(double X, double Y);
 	bool SiloFree(double X, double Y, double Grow);
+	/** Yürüyenin silo zemininden yüksekliği, m (0 zemin, 4,3 ve 9 balkonlar). Üst üste duran yüzeylerden hangisinde olduğunu söyler. */
+	double& SiloHigh();
 	/** Üssün içine girilen binaları (A9ExpeditionIndoor.cpp): oyuncu içerideyken yer ve yürüme kuralı odanınkidir. */
 	bool Indoors();
 	bool IndoorNear(double X, double Y);
@@ -167,7 +169,7 @@ class AETHER9_API AA9ExpeditionController : public AActor
 
 public:
 	/** Oyuncunun üste sürebildiği araçlar: 0 minibüs, 1 yakıt tankeri. */
-	static constexpr int32 RideCount = 4;
+	static constexpr int32 RideCount = 5;
 
 	AA9ExpeditionController();
 	virtual void BeginPlay() override;
@@ -603,6 +605,10 @@ private:
 	void LightSilo();
 	bool NearSiloSwitch() const;
 	void PullSiloSwitch();
+	bool NearSiloHatch() const;
+	void TurnSiloHatch();                     // tepe kapağını açar ya da kapatır
+	void TickSiloHatch(float Dt);
+	FString SiloTest(int32 K);                // sınama: 0 zemin, 1-2 balkon, 5 kapak, 6 kapak hemen açık
 	bool bSiloDown = false;
 	// Dokunulan aletler ve sayım panosu
 	void BuildSiloTools();
@@ -621,13 +627,23 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloCrate;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloCount;
 	float SiloPower = -1.f;                   // < 0: ana şalter açık devre; sonra çekilişten bu yana saniye
-	float SiloCreak = 22.f;
+	float RainNow = 0.f;                      // o anki yağış, 0-1
+	float SiloCreak = 22.f, SiloOpen = 0.f;   // tepe kapağının açıklığı, 0-1
+	int32 SiloTurn = 0;                       // kapak: 1 açılıyor, -1 kapanıyor
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloLeaf[2];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloLever;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloRay;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloSky;
+	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> SiloDay;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> SiloGrind;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> SiloBirds;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> SiloLit;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> SiloBeam;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> SiloArm;
 	float SiloMove = 0.f;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Silo;
 	UPROPERTY(Transient) TArray<TObjectPtr<class USpotLightComponent>> SiloLamp;
+	UPROPERTY(Transient) TArray<TObjectPtr<class UPointLightComponent>> SiloBounce;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> SiloLoop;
 	// ---- göl (A9ExpeditionLake.cpp)
 	void BuildLake();
