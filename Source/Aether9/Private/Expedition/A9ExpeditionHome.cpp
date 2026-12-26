@@ -4,6 +4,7 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
@@ -114,7 +115,7 @@ void AA9ExpeditionController::BuildHome()
 	}
 	One(TEXT("Kule"), HomePlace(17.0, -14.0), true);
 	One(TEXT("Kamyonet"), HomePlace(0.5, -13.2, 172.0), true);                      // Thomas'ın mavi-krem kamyoneti (Tools/a9_ev_kamyonet.py)
-	One(TEXT("Traktor"), HomePlace(18.6, -22.4, 160.0), true);                     // ahırın önünde (Tools/a9_ev_traktor.py)
+	One(TEXT("Traktor"), HomePlace(18.6, -22.4, 160.0), true);                     // ahırın önünde (Tools/a9_ev_traktor.py); sahibi sever, yerinde kalır
 	One(TEXT("Posta"), HomePlace(-45.1, -6.1), false);
 	One(TEXT("Levha"), HomePlace(HomeRoad + 30.0, -5.2), false);
 	One(TEXT("Kova"), HomePlace(-1.2, -6.6, 90.0), false);

@@ -51,6 +51,7 @@ t=np.zeros((120,600,3),'f');[cv2.fillPoly(t,[np.int32([(i*60-60,120),(i*60-30,12
 koy('dolap',ac(S,[(1088,523),(1164,528),(1164,586),(1088,580)],300,240),0,850,120);koy('dolap2',ac(S,[(88,606),(122,606),(124,662),(90,662)],180,300),304,850,120);koy('takim',ac(S,[(1530,684),(1572,690),(1572,752),(1530,742)],220,300),488,850,90);koy('kutu',ac(S,[(312,694),(376,686),(376,722),(314,746)],300,220),712,850,110)
 koy('isik',np.full((60,60,3),255,'f'),1900,612,20);koy('ahsap',rnk((118,92,60),200,300,.08,2),1016,900,210)
 tab('t_ana',(('MAIN LIGHTS',.30,60),('PULL',.72,72)),1240,1500,420,230,(178,176,166))
+tab('t_kapak',(('ROOF HATCH',.30,62),('STAND CLEAR BELOW',.72,40)),1240,1740,420,290,(178,176,166))
 cv2.imwrite(K+'T_SL_Esya.png',A)
 # ------------------------------------------------ model araçları
 MT=['SL_Esya'];kod=s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("m='DV_Esya'","m=None").replace("U.append(uv);M.append(m)","U.append(uv);M.append(m or MT[0])");exec(kod)
@@ -77,7 +78,7 @@ def kub(t): a=t*math.pi/2;return RS*math.cos(a)**.92 if t<1 else 0.,ZD+.7+(ZT-ZD
 for f0,f1 in zip(ac_,ac_[1:]):                                            # kuşak kirişi ve kubbe
     if f1-f0<1e-6: continue
     for (r0,z0),(r1,z1) in(((RS,ZD),(RS-.55,ZD+.15)),((RS-.55,ZD+.15),(RS-.55,ZD+.8)),((RS-.55,ZD+.8),(RS,ZD+.8))): q([pol(r0,f1,z0),pol(r0,f0,z0),pol(r1,f0,z1),pol(r1,f1,z1)],T8((-f1*RS,-z0),(-f0*RS,-z0),(-f0*RS,-z1-abs(r1-r0)),(-f1*RS,-z1-abs(r1-r0))))
-kp=[kub(t) for t in np.linspace(.03,.93,9)];ln=np.cumsum([0]+[math.hypot(a[0]-b[0],a[1]-b[1]) for a,b in zip(kp,kp[1:])])
+RK=5.;tk=float(np.interp(-RK,[-kub(t)[0] for t in np.linspace(0,.999,2000)],np.linspace(0,.999,2000)));kp=[kub(t) for t in np.linspace(.03,tk,9)];ln=np.cumsum([0]+[math.hypot(a[0]-b[0],a[1]-b[1]) for a,b in zip(kp,kp[1:])])      # tepe açıklığı: yarıçap 5 m, üstünde iki sürgülü kapak
 for i in range(56):
     f0,f1=[2*math.pi*(i+e)/56 for e in(0,1)]
     for j in range(8): (r0,z0),(r1,z1)=kp[j],kp[j+1];q([pol(r0,f1,z0),pol(r0,f0,z0),pol(r1,f0,z1),pol(r1,f1,z1)],T8((-f1*r0,-ln[j]),(-f0*r0,-ln[j]),(-f0*r1,-ln[j+1]),(-f1*r1,-ln[j+1])))
@@ -87,7 +88,9 @@ for i in range(28):                                                       # kabu
         (r0,z0),(r1,z1)=kp[j],kp[j+1];w0,w1=[.22*min(1,r/9+.35) for r in(r0,r1)];a,b=np.array(pol(r0,f,z0)),np.array(pol(r1,f,z1));n=np.cross(t,b-a);n/=np.linalg.norm(n);n*=-1 if n[2]>0 else 1;d=n*.42
         q([a+t*w0+d,a-t*w0+d,b-t*w1+d,b+t*w1+d],T8((0,ln[j]),(.44,ln[j]),(.44,ln[j+1]),(0,ln[j+1])))
         for s in(1,-1): P=[a+t*w0*s,a+t*w0*s+d,b+t*w1*s+d,b+t*w1*s];q(P if s>0 else P[::-1],T8(*((0,ln[j]),(.42,ln[j]),(.42,ln[j+1]),(0,ln[j+1])))[::1 if s>0 else -1])
-r0,z0=kp[-1];boz=[pol(r0,2*math.pi*i/28,z0+.02) for i in range(28)];q(boz[::-1],T8(*[(p[0],p[1]) for p in boz[::-1]]))
+r0,z0=kp[-1];ZK=z0+2.                                                      # kuyu: 2 m kalınlık; ağzında çelik halka
+for i in range(56):
+    f0,f1=[2*math.pi*(i+e)/56 for e in(0,1)];q([pol(r0,f1,z0),pol(r0,f0,z0),pol(r0,f0,ZK),pol(r0,f1,ZK)],T8((-f1*r0,-z0),(-f0*r0,-z0),(-f0*r0,-ZK),(-f1*r0,-ZK)))
 # zemin: asansör çukuru açık
 PX0,PX1,PY=-8.6,5.0,9.4;MT[0]='SL_Zemin';gx=sorted(set(list(np.arange(-22,22.1,2.2))+[PX0,PX1]));gy=sorted(set(list(np.arange(-22,22.1,2.2))+[-PY,PY]))
 for x0,x1 in zip(gx,gx[1:]):
@@ -120,7 +123,7 @@ def ice(p):                                                               # nokt
     if r>=RS: return False
     if z<ZD: return True
     if z<ZD+.8: return r<RS-.55*min(1,(z-ZD)/.15)
-    if r<kp[-1][0]: return z<kp[-1][1]
+    if r<kp[-1][0]: return z<ZK
     for (r0,z0),(r1,z1) in zip(kp,kp[1:]):
         if r1<=r<=r0: return z<z0+(z1-z0)*(r0-r)/(r0-r1)
     return z<kp[0][1]
@@ -172,7 +175,18 @@ def balkon(z,f0,f1,gen=1.7):
         q([pol(RS,a,z),pol(ri,a,z),pol(ri,b,z),pol(RS,b,z)] if b<a else [pol(ri,a,z),pol(RS,a,z),pol(RS,b,z),pol(ri,b,z)],[bol('izgara',*v) for v in((0,0),(1,0),(1,1),(0,1))]);v=[pol(ri,a,z-.04),pol(RS,a,z-.04),pol(RS,b,z-.04),pol(ri,b,z-.04)];q(v[::-1] if b>a else v,[bol('gri2',*u) for u in UV4])
         q([pol(ri,a,z-.24),pol(ri,b,z-.24),pol(ri,b,z+.02),pol(ri,a,z+.02)][::1 if b<a else -1],[bol('gri',*u) for u in UV4][::1 if b<a else -1])
         if i%2==0: tup([pol(ri+.12,a,z-.12),pol(RS-.03,a,z-1.35)],.05,'gri',6);bo(pol(ri+.05,a,z-.12),pol(RS,a,z-.12),.05,'gri2',4)
-    kork([pol(ri+.03,f,z+.02) for f in fs]);return ri
+    ag=[D2R(k) for k in((53,56.5) if z<5 else (70,73.5))];K1=[f for f in np.linspace(f0,f1,3*n+1)]
+    for bolum in([f for f in K1 if abs(f)<ag[0]]+[math.copysign(ag[0],f1)],[math.copysign(ag[1],f1)]+[f for f in K1 if abs(f)>ag[1]]):
+        if len(bolum)>1 and abs(bolum[0]-bolum[-1])>.02: kork([pol(ri+.03,f,z+.02) for f in bolum])
+    e_=math.copysign(1,f1);(kork([pol(ri+.03,f0,z+.02),pol(RS-.04,f0,z+.02)]) if z>5 else None);kork([pol(ri+.03,f1,z+.02),pol(RS-.04,f1,z+.02)])
+    return ri
+def sahan(z,a0,a1,r0_,r1_,acik):                                          # sahanlık: ızgara taban, payanda; acik: korkuluksuz kenarlar
+    n=4;fs=np.linspace(a0,a1,n+1)
+    for a,b in zip(fs,fs[1:]): v=[pol(r0_,a,z),pol(r1_,a,z),pol(r1_,b,z),pol(r0_,b,z)];v=v if b>a else v[::-1];q(v,[bol('izgara',*u) for u in UV4]);w=[(x_,y_,z_-.04) for x_,y_,z_ in v];q(w[::-1],[bol('gri2',*u) for u in UV4]);u_=[pol(r0_,a,z-.22),pol(r0_,b,z-.22),pol(r0_,b,z+.02),pol(r0_,a,z+.02)];q(u_ if b<a else u_[::-1],[bol('gri',*u) for u in UV4])
+    for f in(a0,a1): bo(pol(r0_,f,z-.12),pol(RS,f,z-.12),.05,'gri2',4);tup([pol(r0_+.1,f,z-.12),pol(RS-.03,f,z-1.75)],.05,'gri',6)
+    if 'ic' not in acik: kork([pol(r0_+.03,f,z+.02) for f in fs])
+    if 'a0' not in acik: kork([pol(r0_+.03,a0,z+.02),pol(r1_-.03,a0,z+.02)])
+    if 'a1' not in acik: kork([pol(r0_+.03,a1,z+.02),pol(r1_-.03,a1,z+.02)])
 Z1,Z2=4.3,9.0;f1_,f2_=D2R(34),D2R(46)
 for s in(1,-1): balkon(Z1,s*f1_,s*D2R(178.5));balkon(Z2,s*f2_,s*D2R(178.5))
 def merd(a,b,gen=.95):                                                    # a alt, b üst; açık basamak, iki limon kirişi, korkuluk
@@ -181,8 +195,9 @@ def merd(a,b,gen=.95):                                                    # a al
     for s in(-1,1): tup([a+w*s*gen/2,b+w*s*gen/2],.055,'gri',4);kork([a+w*s*gen/2,b+w*s*gen/2],ara=1.3,b=.98)
 for s in(1,-1):
     a=np.array(pol(RS-.95,s*f1_,Z1));k=pol(RS-2.9,s*(f1_-D2R(9)),0);merd(np.array(pol(RS-3.0,s*D2R(52),0))+(0,0,0),np.array(pol(RS-2.15,s*(f1_+.02),Z1)))
-    merd(np.array(pol(RS-2.2,s*D2R(37),Z1)),np.array(pol(RS-2.15,s*(D2R(51)),Z2)))
-    f=s*D2R(68)                                                           # gemi merdiveni, sırt kafesi
+    merd(np.array(pol(RS-2.15,s*D2R(56.4),Z1)),np.array(pol(RS-2.15,s*D2R(70.),Z2)))
+    sahan(Z1,s*D2R(29.5),s*D2R(34.1),RS-3.1,RS,('a1',));sahan(Z1,s*D2R(53),s*D2R(56.5),RS-3.1,RS-1.7,('a1',));sahan(Z2,s*D2R(70),s*D2R(73.5),RS-3.1,RS-1.7,('a0',))
+    f=s*D2R(100)                                                           # gemi merdiveni, sırt kafesi
     for z0,z1 in((Z1,Z2),): e=np.array((math.cos(f),math.sin(f),0));t=np.array((-e[1],e[0],0));c=e*(RS-.32);[bo(c+t*o+(0,0,z0),c+t*o+(0,0,z1+1.05),.022,'gri',6) for o in(-.22,.22)];[bo(c-t*.22+(0,0,z),c+t*.22+(0,0,z),.013,'gri2',5) for z in np.arange(z0+.3,z1+.9,.30)];[boru([c+t*(.36*math.cos(a))-e*(.70*math.sin(a))+(0,0,z) for a in np.linspace(0,math.pi,7)],.012,'gri2',4) for z in np.arange(z0+2.3,z1+.9,.9)]
 # dev kapı: üst kiriş, menteşe kuleleri, iki kanat içeri açık
 ku((XK-.35,0,KY+.45),(1.0,2*KG+3.2,.9),'gri2');[ku((XK-.35,y,KY/2),(.8,.55,KY),'gri2') for y in(-KG-.3,KG+.3)];ku((XK-1.0,0,KY+.30),(.35,2*KG+2.0,.28),'gri');q([(XK-.87,1.6,KY+.12),(XK-.87,-1.6,KY+.12),(XK-.87,-1.6,KY+.80),(XK-.87,1.6,KY+.80)],[bol('t_ust',*v) for v in UV4])
@@ -308,6 +323,22 @@ for x in(-.045,.045): ku((x,-.01,.15),(.016,.035,.34),'krom')
 ku((0,-.01,.31),(.12,.045,.05),'siyah');bo((-.10,-.02,.36),(.10,-.02,.36),.026,'kirmizi',12);ku((0,-.015,.335),(.03,.03,.06),'siyah')
 bitr('SM_SL_Kol',.42)
 bo((0,0,0),(0,-.05,0),.036,'gri2',12);tup([(0,-.05,0),(0,-.075,0),(0,-.09,0)],[.028,.026,.008],'isik',12);bitr('SM_SL_Pilot',.5)
+# KAPAK: tepe açıklığının yarısı; düz kenarı y=0'da, +Y'ye kayar. Alttan görünen yüz: çelik sac, kirişler, conta. Orta noktası (0,0), alt yüz z=0
+MT[0]='SL_Esya';RKP=RK+.35;yb=[(RKP*math.cos(a),RKP*math.sin(a)) for a in np.linspace(0,math.pi,25)]
+for (x0,y0),(x1,y1) in zip(yb,yb[1:]): q([(0,0,0),(x1,y1,0),(x0,y0,0)],[bol('gri2',.5+p[0]/11.,p[1]/6.) for p in((0,0),(x1,y1),(x0,y0))]);q([(x0,y0,0),(x1,y1,0),(x1,y1,.55),(x0,y0,.55)],[bol('gri',*v) for v in UV4])
+for y in(.12,1.4,2.7,4.0): L=math.sqrt(max(RKP**2-y*y,0))*2-.5;ku((0,y,-.14),(L,.10,.28),'gri');ku((0,y,-.29),(L,.30,.035),'gri2')
+for x in(-3.6,-1.8,0,1.8,3.6): L=math.sqrt(RKP**2-x*x)-.3;ku((x,.12+L/2,-.08),(.08,L,.16),'gri2')
+ku((0,.02,.05),(2*RKP-.1,.05,.62),'siyah');ku((0,.16,-.31),(2*RKP-1.2,.12,.02),'ikaz')
+bitr('SM_SL_Kapak',.30)
+# LEVHA: kapak kolunun üstündeki tabela
+MT[0]='SL_Esya';q([(-.30,-.03,.21),(.30,-.03,.21),(.30,-.03,-.21),(-.30,-.03,-.21)][::-1],[bol('t_kapak',*v) for v in((0,1),(1,1),(1,0),(0,0))]);ku((0,-.012,0),(.64,.02,.46),'gri2');bitr('SM_SL_Levha',.42)
+# GÜN HÜZMESİ: birim eğik silindir: tepe açıklığından +X yönüne 38 derece inen gün ışığı; u çevre, v boy (0 tepe, 1 dip)
+MT[0]='SL_Gunes';n=48;LH=30.
+for i in range(n):
+    a,b=2*math.pi*i/n,2*math.pi*(i+1)/n;ek_=math.cos(D2R(38)),-math.sin(D2R(38));R_=lambda a,t:(RK*.98*math.cos(a)+t*LH*ek_[0],RK*.98*math.sin(a),t*LH*ek_[1])
+    for j in range(8): t0,t1=j/8,(j+1)/8;q([R_(a,t0),R_(b,t0),R_(b,t1),R_(a,t1)],[(i/n,t0),((i+1)/n,t0),((i+1)/n,t1),(i/n,t1)])
+bitr('SM_SL_Gunes',.5)
+MT[0]='SL_Gok';q([(14*math.cos(2*math.pi*i/24),14*math.sin(2*math.pi*i/24),0) for i in range(24)][::-1],[(0,0)]*24);bitr('SM_SL_Gok',.5)
 MT[0]='SL_Huzme';n=40                                                      # birim huzme: tepe z=0'da, aşağı 10,6 m
 for i in range(n):
     a,b=2*math.pi*i/n,2*math.pi*(i+1)/n
