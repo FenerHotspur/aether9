@@ -1,0 +1,16 @@
+AETHER9 — LIVING NASA AEROSPACE AIRPORT (sahibin isteği, 26 Aralık 2026 16:04)
+Create a photorealistic, historically authentic 1960s–1970s NASA aerospace airport inspired by Kennedy Space Center and Cape Canaveral.
+Fully living, continuously operating environment:
+- Military jets, passenger airliners, cargo planes and helicopters taking off and landing.
+- Aircraft taxiing, refueling, parking, boarding and undergoing maintenance.
+- Active air traffic control tower with radar and realistic communications.
+- Ground crews, pilots, engineers, passengers, buses, fuel trucks and service vehicles.
+- Working hangars, terminals, runways, radar installations and maintenance facilities.
+- NASA transport aircraft, astronaut transportation and space-program logistics.
+- Dynamic flight schedules, believable AI traffic, weather, day/night cycles and ambient airport sounds.
+Every activity must feel interconnected and purposeful. Aircraft must follow realistic flight paths, use functional runways and interact with ground infrastructure.
+Use authentic period architecture, aircraft, uniforms, signage and equipment. No modern anachronisms or generic sci-fi designs.
+Visual benchmark: Half-Life: Alyx + For All Mankind.
+The airport must feel like a real NASA facility where thousands of people work and aviation operations continue independently of the player.
+Create original, detailed 4K UHD asset references with Gemini Nano Banana, ready for Unreal Engine 5 production.
+(Not: işaretler Cape Halcyon'undur; NASA amblemi ve adı kullanılmaz. Resimleri sahibi kendi aracında üretir.)

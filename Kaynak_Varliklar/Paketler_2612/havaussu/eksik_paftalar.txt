@@ -1,0 +1,25 @@
+AETHER9 - CAPE HALCYON AIRFIELD: MISSING REFERENCE SHEETS (for Gemini / Nano Banana, 16:9, 4K)
+Run each prompt as it is. Every sheet is a flat orthographic turnaround: that is what lets the model be built exactly like the picture.
+
+LOCK (already included at the end of every prompt)
+
+1. BLACK RESEARCH JET, FOUR VIEWS
+Single 1960s black titanium high-speed research jet with two large round engine nacelles, inlet spikes and twin inward-canted fins, shown separately from four flat orthographic views at the same scale: left side profile, front elevation, rear view, top-down plan view. Landing gear down in side, front and rear views. Heat-stained dark metal, panel seams. No lettering, no logos, no flags, no text labels. True orthographic projection, no perspective, views aligned on one common scale, neutral light gray studio background, soft even light, no cast shadows over the aircraft, photorealistic 1960s aerospace weathering, no modern parts, no sci-fi parts.
+
+2. WHITE DELTA RESEARCH BOMBER, FOUR VIEWS
+Single 1960s white six-engine delta-wing research aircraft with small canard foreplanes, long drooped nose, folding wingtips and twin fins, shown separately from four flat orthographic views at the same scale: left side profile, front elevation, rear view with six exhaust nozzles, top-down plan view. Landing gear down. No lettering, no logos, no flags, no text labels. True orthographic projection, no perspective, views aligned on one common scale, neutral light gray studio background, soft even light, no cast shadows over the aircraft, photorealistic 1960s aerospace weathering, no modern parts, no sci-fi parts.
+
+3. FUEL TANKER AND TOW TUG, FOUR VIEWS EACH
+Two 1960s airfield service vehicles in two rows. Top row: olive-drab aviation fuel tanker truck with cylindrical tank and side hose reel. Bottom row: squat yellow aircraft tow tractor with open seat and heavy steel bumpers. Each shown from four flat orthographic views at the same scale: left side, front, rear, top-down. No lettering, no logos, no text labels. True orthographic projection, no perspective, neutral light gray studio background, soft even light, chipped paint, oil grime, photorealistic, no modern parts.
+
+4. CONTROL TOWER AND ARCH HANGAR, FLAT ELEVATIONS
+Two 1960s airfield buildings as flat architectural elevations at the same scale: an octagonal concrete control tower with green-tinted angled cab glass and outside steel stair (front, side and top-down roof view), and a corrugated steel arch hangar with sliding doors half open (front, side, rear and top-down roof view). Rust streaks, concrete stains, salt-air wear. No lettering, no logos, no text labels. True orthographic projection, no perspective, neutral light gray background, soft even light, photorealistic.
+
+5. CONTROL TOWER CAB, FOUR WALLS
+Interior of a 1960s airfield control tower cab as four flat wall elevations plus one top-down floor plan at the same scale: round green radar scope console, communications desk with toggle switches and coiled handset cords, flight strip holders, rotary telephones, analog clock, binoculars, vinyl swivel chairs, angled green-tinted windows. No readable text, no logos. True orthographic projection, no perspective, soft even light, photorealistic, worn paint and coffee stains, no modern screens.
+
+6. SMALL PASSENGER TERMINAL
+1960s small Florida airfield passenger terminal, cast concrete canopy, terrazzo floor, split-flap departure board with blank flaps, rows of moulded fibreglass seats on steel beams, ticket counter, baggage scale, sand ashtrays, rotary telephones. Left half: exterior front, side and rear flat elevations at one scale. Right half: every interior object separately, front and side view. No readable text, no logos. True orthographic projection, no perspective, neutral light gray background, soft even light, photorealistic.
+
+7. FLIGHT CREW AND PASSENGERS, FRONT AND BACK
+Six separate full-body 1969 people, each shown front view and back view, arms slightly away from the body, relaxed neutral pose, same scale: airline captain in dark uniform, stewardess in a 1960s suit and hat, military transport pilot in olive flight suit, businessman in brown suit with hat and briefcase, woman traveller in summer dress with small suitcase, airfield firefighter in 1960s bunker coat. Feet fully visible, no logos, no text labels, neutral light gray background, soft even light, photorealistic fabric and skin, no reflective tape, no modern clothing.
