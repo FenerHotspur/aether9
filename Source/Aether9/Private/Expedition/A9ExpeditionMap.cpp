@@ -93,14 +93,15 @@ void AA9ExpeditionController::GoToPin(int32 Pin)
 		Fade(1.f, 0.f, 1.4f);
 		return;
 	}
+	if (Silo.Num() && Id != TEXT("silo")) { ClearSilo(); }
 	if (LiftSide >= -1) { EnterTunnel(); }
 	else if (IsIndoors()) { PassIndoor(-1); }
 	bOnDuty = false; bMorning = false;
 	if (Id == TEXT("ev")) { StartAtHome(); Fade(1.f, 0.f, 1.4f); return; }
 	if (Id == TEXT("kasaba")) { PutInTown(101.0, 2.5); }
-	else if (Id == TEXT("gol")) { PutWalker(FVector(65.0, -101.5, 0.0)); WalkYaw = 170.f; }
-	else if (Id == TEXT("us")) { PutWalker(FVector(121.0, 8.0, 0.0)); WalkYaw = 170.f; }
-	else if (Id == TEXT("silo")) { SiloTest(0); PutWalker(FVector(-176.0, 150.0, 0.0)); WalkYaw = 80.f; }
+	else if (Id == TEXT("gol")) { PutWalker(FVector(65.55, -105.45, 0.0)); WalkYaw = 80.f; }
+	else if (Id == TEXT("us")) { PutWalker(FVector(121.0, 8.0, 0.0)); WalkYaw = 80.f; }
+	else if (Id == TEXT("silo")) { PassSilo(true); }
 	else if (Id == TEXT("gar")) { PutOnRail(136.0, -3.1, false); }
 	WalkPitch = 0.f; WalkSpeed = FVector::ZeroVector;
 	if (Id != TEXT("silo") && Id != TEXT("gar"))
