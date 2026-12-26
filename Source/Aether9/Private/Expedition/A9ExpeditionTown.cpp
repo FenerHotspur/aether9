@@ -103,6 +103,9 @@ namespace A9Base
 		const double A = FMath::Abs(T.Y);
 		if (A < 4.5 || (T.X > -6.0 && T.X < 126.0 && A < 10.3)) { return A9Bike::Asphalt; }
 		if (T.Y > 0.0 && T.X > 106.5 && InPark(T.X, T.Y, 0.0)) { return OnParkWay(T.X, T.Y) ? A9Bike::Asphalt : A9Bike::Grass; }
+		// bahçelerdeki beton yollar (araba ve ev yolu): orta çizgi, yarı genişlik, bittiği yer (Tools/a9_kb_evler.py, YER)
+		static const double Paved[][3] = { { -30.60, 1.47, 18.0 }, { -24.28, 0.55, 13.8 }, { -41.00, 1.47, 20.4 }, { -45.55, 0.55, 13.8 }, { -64.40, 1.47, 18.0 }, { -70.72, 0.55, 13.8 }, { -101.00, 1.47, 20.4 }, { -96.45, 0.55, 13.8 }, { -15.00, 1.47, -20.4 }, { -19.55, 0.55, -13.8 }, { -51.60, 1.47, -18.0 }, { -45.28, 0.55, -13.8 }, { -74.00, 1.47, -20.4 }, { -69.45, 0.55, -13.8 }, { -85.40, 1.47, -18.0 }, { -91.72, 0.55, -13.8 } };
+		if (T.X < 0.0 && A > 5.9) { for (const double (&W)[3] : Paved) { if (FMath::Abs(T.X - W[0]) < W[1] && T.Y * W[2] > 0.0 && A < FMath::Abs(W[2])) { return A9Bike::Concrete; } } }
 		return T.X > 9.0 && T.X < 121.0 && A < 33.0 ? A9Bike::Gravel : A9Bike::Grass;
 	}
 	bool TownRoadAt(double X, double Y) { const FVector2D T = TownIn(X, Y); return FMath::Abs(T.Y) < (T.X > -6.0 && T.X < 126.0 ? 7.6 : 4.5); }

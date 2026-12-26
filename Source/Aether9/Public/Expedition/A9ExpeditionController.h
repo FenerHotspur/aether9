@@ -537,6 +537,13 @@ private:
 	void BuildTownCars();
 	void ClearTownCars();
 	void TickTownCars(float Dt);
+	// Oyuncunun çevresindeki canlı çimen (A9ExpeditionLawn.cpp)
+	void BuildLawn();
+	void ClearLawn();
+	void TickLawn();
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Lawn;
+	TArray<FIntPoint> LawnHas;
+	bool bLawnFailed = false;
 	void QuietTownCar(FA9TownCar& C);
 	int32 AddSedan(double X, double Y, double Turn, int32 Paint);
 	UPROPERTY(Transient) TArray<FA9TownCar> TownMove;
