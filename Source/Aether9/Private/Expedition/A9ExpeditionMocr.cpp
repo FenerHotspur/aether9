@@ -222,8 +222,8 @@ void AA9ExpeditionController::TickMission(float Dt)
 		const double Over = FMath::Max(FMath::Abs(Mocr.LookYaw) - 60.0, 0.0) * FMath::Sign(Mocr.LookYaw);
 		Mocr.Spin += (FMath::Clamp(Turn, -1.0, 1.0) * 260.0 + Over * 14.0) * Dt;
 		Mocr.Spin *= FMath::Exp(-2.6 * Dt);                                      // yatağın sürtünmesi: bırakınca bir an daha döner
-		const double Step = Mocr.Spin * Dt;
-		Mocr.Yaw -= Step; if (FMath::Abs(Over) > 0.0) { Mocr.LookYaw -= Step; }
+		const double Turned = Mocr.Spin * Dt;
+		Mocr.Yaw -= Turned; if (FMath::Abs(Over) > 0.0) { Mocr.LookYaw -= Turned; }
 		const double Facing = Mocr.Yaw + 90.0 - 180.0;                              // model yüzü -Y
 		Mocr.Speed += FRotator(0.0, Facing, 0.0).Vector().GetSafeNormal2D().X * Push * 2.4 * Dt * FVector2D(1.0, 0.0) + FRotator(0.0, Facing, 0.0).Vector().Y * Push * 2.4 * Dt * FVector2D(0.0, 1.0);
 		Mocr.Speed *= FMath::Exp(-1.9 * Dt);
