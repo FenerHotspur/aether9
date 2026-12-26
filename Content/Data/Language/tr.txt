@@ -4778,6 +4778,7 @@ Down	Aşağı
 Drive	Sür
 Drive / brake	Sür / fren
 Drive the truck	Kamyonu sür
+Drive the bus	Otobüsü sür
 Drive the van	Minibüsü sür
 Float	Süzül
 Fly home	Eve dön
@@ -5156,6 +5157,7 @@ GET INTO THE VAN	minibüse bin
 DRIVE TO THE PAD	rampaya sür
 E: DRIVE THE VAN	E: minibüsü sür
 E: DRIVE THE FUEL TRUCK	E: tankeri sür
+E: DRIVE THE BUS	E: otobüsü sür
 FUEL TRUCK: STAY ON THE BASE	tanker: üste kal
 E: CLIMB INTO THE CRANE	E: vince çık
 E: DOWN TO SILO-4	E: SILO-4'e in

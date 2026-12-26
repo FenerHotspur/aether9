@@ -209,7 +209,7 @@ void AA9ExpeditionController::Fade(float From, float To, float Seconds) const
 	{
 		CurtainOpen = FMath::Max(Seconds, 0.05f);
 		CurtainWait = 0.f;
-		CurtainSeen = IStreamingManager::Get().GetNumWantingResourcesID();
+		CurtainSeen = 0;
 		PC->PlayerCameraManager->StartCameraFade(1.f, 1.f, 0.05f, FLinearColor::Black, false, true);
 		return;
 	}
@@ -222,8 +222,8 @@ void AA9ExpeditionController::TickCurtain(float Dt)
 	CurtainWait += Dt;
 	IStreamingManager& Stream = IStreamingManager::Get();
 	const int32 Want = Stream.GetNumWantingResources();
-	const bool bFresh = Stream.GetNumWantingResourcesID() - CurtainSeen >= 2;      // sayı, sahne kurulduktan sonra yeniden sayılmış olsun
-	if (CurtainWait < 1.5f && (!bFresh || Want > 0)) { return; }
+	CurtainSeen = Want > 0 ? 0 : CurtainSeen + 1;      // art arda kaç karedir bekleyen doku yok (motorun sayaç kimliği bazı açılışlarda hiç artmıyor, perde boşuna sonuna dek kalıyordu)
+	if (CurtainWait < 1.5f && (CurtainWait < 0.45f || CurtainSeen < 12)) { return; }
 	UE_LOG(LogA9Expedition, Display, TEXT("[A9] Perde: %.2f sn beklendi, bekleyen doku %d"), CurtainWait, Want);
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, CurtainOpen, FLinearColor::Black, false, false); }
 	CurtainOpen = 0.f;
@@ -570,6 +570,7 @@ void AA9ExpeditionController::BuildSite()
 		}
 		Place(TEXT("Bahce"), 107.0, 74.0, 0.12, 0.0);                         // mola bahçesi: hangar kapısından ilk görülen renk (Tools/a9_dv_renk.py)
 		Place(TEXT("Borular"), 109.0, 90.0, 0.12, 0.0);
+		Place(TEXT("Durak"), 38.9, 50.0, 0.12, -90.0);                       // servis otobüsünün durağı (Tools/a9_dv_otobus.py)
 		Place(TEXT("Hurda"), 60.5, 170.5, 0.10, 0.0);                       // şantiyenin söküntüsü, lojmanın arkasında
 		Place(TEXT("Kontrol"), 75.0, 104.0, 0.12, 0.0);                      // 2. görev kontrol: otoparkın karşısında
 		Place(TEXT("Bayrak"), 88.5, 87.0, 12.0, -20.0);

@@ -6,8 +6,8 @@ import bpy,bmesh,sys,os,time,numpy as np
 from mathutils import Vector,Matrix
 K=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','Kaynak_Varliklar','Paket','Dis')+'/';C=K+'isikli/';os.makedirs(C,exist_ok=True)
 YAPI=dict(Kontrol=.9,Postane=.6,Ev=.5,Lojman=.7,Hangar=1.6,EvA=.6,EvB=.6,EvC=.6,EvD=.6,Blok=.8)                      # en uzun kenar, m
-AD=list(YAPI)+['Basin','Vagon','Tanker','Romork','VincAlt','VincUst','VincBom','VincKanca','Paletli','OptikTaban','OptikBoyun','OptikBas','Iskele','Hurda','SuKulesi','Trafo','CanakTaban','CanakBoyun','Canak','Pist','Tulum','Bahce','Borular']
-ISIK=('DV_Kontrol','DV_Kasaba','DV_Mahalle','DV_Hangar','DV_Basin','DV_Vagon','DV_Tanker','DV_Romork','DV_Vinc','DV_Agir','DV_Iskele','DV_Hurda','DV_Uzak','DV_Pist','DV_Renk')
+AD=list(YAPI)+['Basin','Vagon','Tanker','Romork','VincAlt','VincUst','VincBom','VincKanca','Paletli','OptikTaban','OptikBoyun','OptikBas','Iskele','Hurda','SuKulesi','Trafo','CanakTaban','CanakBoyun','Canak','Pist','Tulum','Bahce','Borular','Otobus','Durak']
+ISIK=('DV_Kontrol','DV_Kasaba','DV_Mahalle','DV_Hangar','DV_Basin','DV_Vagon','DV_Tanker','DV_Romork','DV_Vinc','DV_Agir','DV_Iskele','DV_Hurda','DV_Uzak','DV_Pist','DV_Renk','DV_Otobus')
 def dunya(sc,yon):
     w=bpy.data.worlds.new('w');w.use_nodes=True;sc.world=w;t=w.node_tree;b=t.nodes['Background'];x=t.nodes.new('ShaderNodeTexCoord');s=t.nodes.new('ShaderNodeSeparateXYZ');m=t.nodes.new('ShaderNodeMath');m.operation='GREATER_THAN' if yon>0 else 'LESS_THAN';m.inputs[1].default_value=0.;t.links.new(x.outputs['Generated'],s.inputs[0]);t.links.new(s.outputs[2],m.inputs[0]);t.links.new(m.outputs[0],b.inputs[1]);b.inputs[0].default_value=(1,1,1,1)
 for ad in(sys.argv[1:] or AD):

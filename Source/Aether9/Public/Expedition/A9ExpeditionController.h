@@ -132,7 +132,7 @@ class AETHER9_API AA9ExpeditionController : public AActor
 
 public:
 	/** Oyuncunun üste sürebildiği araçlar: 0 minibüs, 1 yakıt tankeri. */
-	static constexpr int32 RideCount = 2;
+	static constexpr int32 RideCount = 3;
 
 	AA9ExpeditionController();
 	virtual void BeginPlay() override;
@@ -587,6 +587,7 @@ private:
 	bool bDriving = false;
 	bool AtVan() const;
 	bool AtTruck() const;
+	bool AtBus() const;
 	double DriveV = 0.0, DriveSteer = 0.0, DriveGas = 0.0, DriveAcc = 0.0, DriveRpm = 0.0, PatrolAt = 40.0;
 	float DriveShift = 0.f, DriveStart = 0.f, DriveJolt = 0.f, DriveTest = 0.f, DriveTestGas = 0.f, DriveTestTurn = 0.f, EngineHeat = 0.12f, PatrolV = 0.f;
 	float Needle[5] = { -135.f, -60.f, -60.f, -60.f, -60.f };

@@ -24,7 +24,7 @@ Durum: **sürüyor**, **yazıldı** (oyunda görülmedi), **yarım**, **kodda yo
 | 13 | Apollo 1: yangın ve kapak hesabı var, kabin ve oynanış yok | yarım |
 | 14 | Challenger ve Columbia | kodda yalnız adlar |
 | 15 | 21 kişilik anıt: 17 portre var; Sovyet mürettebatın dördü için hak gerekiyor | yarım |
-| 16 | Tarihî görev ekranının altında sefer başlığı görünüyor | hata |
+| 16 | Soyuz 1 ekranının altında menü başlığı: yalnız deneme komutu menünün üstüne açınca görülüyor; gerçek yoldan denenecek | denenecek |
 | 17 | Uzay seyrüseferi (camda ışık çizgisi, isteğe bağlı burun hizalama), onaylı plan | kodda yok |
 | 18 | HELIOS Güneş görüntüsü, dışarıdan arkadaş getirme, kuyruklu yıldızın dönüşü | kodda yok |
 | 19 | Mars girişi, ısı kalkanı ve frenleme aşamaları; Mars Odyssey'nin 210 günü | yarım |

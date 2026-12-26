@@ -4778,6 +4778,7 @@ Down	Ned
 Drive	Kør
 Drive / brake	Kør / brems
 Drive the truck	Kør lastbilen
+Drive the bus	Kør bussen
 Drive the van	Kør varevognen
 Float	Svæv
 Fly home	Flyv hjem
@@ -5156,6 +5157,7 @@ GET INTO THE VAN	sæt dig ind i varevognen
 DRIVE TO THE PAD	kør til rampen
 E: DRIVE THE VAN	E: kør varevognen
 E: DRIVE THE FUEL TRUCK	E: kør tankbilen
+E: DRIVE THE BUS	E: kør bussen
 FUEL TRUCK: STAY ON THE BASE	tankbilen: bliv på basen
 E: CLIMB INTO THE CRANE	E: klatr op i kranen
 E: DOWN TO SILO-4	E: ned til SILO-4
