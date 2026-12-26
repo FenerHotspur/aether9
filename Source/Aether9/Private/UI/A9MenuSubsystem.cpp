@@ -1197,7 +1197,7 @@ void UA9MenuSubsystem::Tick(float DeltaTime)
 	if (bSessionActive)
 	{
 		APlayerController* PC = World->GetFirstPlayerController();
-		if (PC && (PC->WasInputKeyJustPressed(EKeys::Escape) || (PC->WasInputKeyJustPressed(EKeys::M) && !A9Ops::bKeyboardBusy)
+		if (PC && (PC->WasInputKeyJustPressed(EKeys::Escape) || (PC->WasInputKeyJustPressed(EKeys::M) && !A9Ops::bKeyboardBusy && !(AA9ExpeditionController::Find(World) && AA9ExpeditionController::Find(World)->IsWalking()))
 			|| PC->WasInputKeyJustPressed(EKeys::Gamepad_Special_Right)))
 		{
 			// Önce arayüzsüz bir kare: kariyer ekranındaki küçük resim. Menü iki kare sonra açılır.

@@ -692,6 +692,16 @@ private:
 	float SkipHeld = 0.f;
 	void StartAtHome();
 	void BackToBase();
+	/** Beyaz maket harita (A9ExpeditionMap.cpp): yeri ve görevi oyuncu seçer. */
+	bool IsMapOpen() const;
+	void OpenMap(bool bOpen);
+	bool TickMap(float Dt);
+	void GoToPin(int32 Pin);
+	FString MapTest(int32 K);
+	UPROPERTY(Transient) TObjectPtr<class UA9MapTable> MapTable;
+	int32 MapGo = -1;
+	float MapFor = 0.f, MapFirst = -1.f;
+	bool bMapPad = false;
 	void PutOnRail(double S, double W, bool bBack);
 	FString RailText(float K);
 	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> RailSet;

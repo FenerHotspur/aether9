@@ -1245,7 +1245,8 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 		WalkYaw = 170.f; WalkPitch = 3.f;
 	}
 	bOnDuty = bForce; bMorning = false; SkipHeld = 0.f;
-	if (!bForce && !bTookOver) { StartAtHome(); }
+	MapGo = -1; MapFirst = -1.f;
+	if (!bForce && !bTookOver) { StartAtHome(); MapFirst = 3.f; }
 	const int32 Force = CVarLastLine.GetValueOnGameThread();
 	bClearDawn = Force > 0 || (Force == 0 && !bForce && A9FlightLog::GetStat(TEXT("Launches")) >= 5.f && A9FlightLog::GetStat(TEXT("AirBurst")) < 1.f);
 	BurstIn = bClearDawn ? 9.f : -1.f;
@@ -1312,6 +1313,7 @@ void AA9ExpeditionController::BackToBase()
 void AA9ExpeditionController::EndWalk()
 {
 	if (!bWalk) { return; }
+	OpenMap(false);
 	LeaveTunnel();
 	bWalk = false;
 	ClearRoom();
@@ -1329,7 +1331,9 @@ void AA9ExpeditionController::EndWalk()
 
 FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, float B, float C)
 {
+	if (Command != TEXT("harita")) { MapFirst = -1.f; OpenMap(false); }      // sınama komutu haritayı kapatır
 	if (Command == TEXT("yuru")) { BeginWalk(true); }
+	else if (Command == TEXT("harita")) { return MapTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("dolap")) { UseCabinet(); }
 	else if (Command == TEXT("tunel")) { if (bWalk) { EnterTunnel(); WalkAt = FromTunnel(FVector(A, B, 0.0)); } }
 	else if (Command == TEXT("yer")) { LeaveTunnel(); WalkAt.X = A; WalkAt.Y = B; if (C > 0.f) { LiftAt = WalkAt.Z = C > 60.f ? Upper : Deck; LiftSide = C > 60.f ? 1 : -1; LiftV = 0.0; } }
@@ -1451,6 +1455,8 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	TickYard(Dt, LiftSide < -1 && !IsMenuUp() && NearYard() == 1 && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
 	if (bRelief) { TickRelief(Dt); if (IsActorBeingDestroyed()) { return; } }
 	if (WalkEnd >= 0.f) { WalkEnd += Dt; if (WalkEnd > 0.75f) { EndWalk(); } return; }
+	if (MapFirst > 0.f && !IsMenuUp()) { MapFirst -= Dt; if (MapFirst <= 0.f) { OpenMap(true); } }      // yeni oyun haritayla açılır: ilk karar oyuncunundur
+	if (TickMap(Dt)) { if (IsActorBeingDestroyed()) { return; } TickTunnel(Dt); return; }
 	const bool bFree = !IsMenuUp();
 	if (BurstIn > 0.f && bFree && LiftSide > -2)
 	{
@@ -1743,6 +1749,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
 			{ { EKeys::Gamepad_LeftThumbstick }, TEXT("SHIFT"), LiftSide < -1 ? TEXT("Run") : TEXT("") },
 			{ { EKeys::Gamepad_FaceButton_Right }, TEXT("C"), TEXT("Crouch") },
+			{ { EKeys::Gamepad_DPad_Down }, TEXT("M"), TEXT("Map") },
 			{ { EKeys::Gamepad_DPad_Up }, TEXT("G"), LiftSide < -1 && !AtHome() && !AtTown() ? (bOnDuty ? TEXT("Hide the way to the launch pad") : TEXT("Show the way to the launch pad")) : TEXT("") },
 			{ { EKeys::Gamepad_Special_Right }, TEXT("Enter"), TEXT("Hold: go straight to the cockpit") } }, 2);
 		if (Hit({ EKeys::G, EKeys::Gamepad_DPad_Up }) && LiftSide < -1) { bOnDuty = !bOnDuty; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.6f); }

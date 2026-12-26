@@ -6258,3 +6258,8 @@ Show the way to the launch pad	Fırlatma rampasının yolunu göster
 Hide the way to the launch pad	Yolu gösterme
 Report for the launch	Kalkış görevine katıl
 Drive back to the base	Üsse geri dön
+FREE ROAM	SERBEST
+Start the mission	Görevi başlat
+Go there	Oraya git
+Put the map away	Haritayı kaldır
+Map	Harita

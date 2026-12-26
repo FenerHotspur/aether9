@@ -6258,3 +6258,8 @@ Show the way to the launch pad	Vis vej til affyringsrampen
 Hide the way to the launch pad	Skjul vejen
 Report for the launch	Meld dig til opsendelsen
 Drive back to the base	Kør tilbage til basen
+FREE ROAM	FRI TUR
+Start the mission	Start missionen
+Go there	Tag dertil
+Put the map away	Læg kortet væk
+Map	Kort

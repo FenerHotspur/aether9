@@ -1,0 +1,41 @@
+// A9MapTable.h
+// Beyaz maket harita: oyuncu gideceği yeri ve görevi kendisi seçer (sahibin isteği, 27 Aralık 2026). Resim Content/Data/Media/harita.img, yuvalar ve yazılar harita.txt.
+// Girdiyi yürüyüş denetleyicisi verir (A9ExpeditionMap.cpp); bu sınıf yalnız çizer ve en yakın yuvayı bulur.
+#pragma once
+
+#include "Blueprint/UserWidget.h"
+#include "CoreMinimal.h"
+#include "A9MapTable.generated.h"
+
+class UTexture2D;
+
+UCLASS()
+class AETHER9_API UA9MapTable : public UUserWidget
+{
+	GENERATED_BODY()
+
+public:
+	struct FPin { FString Id, Name[3], Text[3]; FVector2f At = FVector2f::ZeroVector; bool bMission = false; };      // dil sırası A9Language: İngilizce, Danca, Türkçe
+	static const TArray<FPin>& Pins();
+	void Open(int32 InPin, bool bInPad);
+	void Close();
+	bool IsOpen() const { return bOpen; }
+	int32 GetPin() const { return Pin; }
+	/** Yön tuşu: o yöndeki en yakın yuva. true: seçim değişti. */
+	bool Step(float X, float Y);
+	/** Fare: kurşun kalemin ucu kayar, yakınındaki yuva seçilir. true: seçim değişti. */
+	bool Slide(float X, float Y);
+	void SetPad(bool bIn) { bPad = bIn; }
+
+protected:
+	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
+	virtual int32 NativePaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& MyCullingRect, FSlateWindowElementList& Out, int32 LayerId, const FWidgetStyle& InWidgetStyle, bool bParentEnabled) const override;
+
+private:
+	UPROPERTY(Transient) TObjectPtr<UTexture2D> Board;
+	FSlateBrush BoardBrush;
+	FVector2f Tip = FVector2f::ZeroVector;
+	int32 Pin = 0;
+	float Shown = 0.f, Since = 0.f, TipFor = 0.f;
+	bool bOpen = false, bPad = false;
+};

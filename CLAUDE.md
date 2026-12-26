@@ -81,3 +81,6 @@ No placeholder look, no asset-store look, quality over quantity.
 
 ## Every object has a mechanic (owner's decision, 2026-12-26 20:47)
 "Sana verdiğim neredeyse her eşyanın bir mekaniği olsun, Apple kolaylığı seviyesinde." Nearly every object he supplies must do its real job: one object, one key (E / X), one clear result that can be seen, heard and felt; the depth comes from the simulation underneath, never from extra buttons. An object without a mechanic is not finished. List and status: `Documentation/ESYA_MEKANIKLERI.md`.
+
+## Free roam (owner's decision, 2026-12-27 01:27)
+"Ben görevi kendim seçmek istiyorum ... Tamamen özgür dolaşmak istiyorum şehirde." No mission starts by itself; the player picks it on the white map (M / D-pad down). Rules: `Documentation/SERBEST_DOLASMA.md`. Gameplay tests run at the default level (`a9.Kolay 2`) with real key input (`a9.Pad`).

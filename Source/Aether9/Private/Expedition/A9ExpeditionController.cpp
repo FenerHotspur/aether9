@@ -18,6 +18,7 @@
 #include "EarthReturn/A9EarthReturnController.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Engine/World.h"
+#include "UI/A9MapTable.h"
 #include "EngineUtils.h"
 #include "Expedition/A9SurfaceAstronaut.h"
 #include "Horizon/A9HorizonSite.h"
@@ -73,7 +74,7 @@ namespace
 			else if (A == TEXT("sinema")) { C->SetCinematicView(true); }
 			else if (A == TEXT("ileri")) { C->Proceed(); }
 			else if (A == TEXT("hizli")) { C->SetHurry(!Args.IsValidIndex(1) || Args[1] != TEXT("0")); }
-			else if (A == TEXT("yuru") || A == TEXT("sandik") || A == TEXT("catal") || A == TEXT("saha") || A == TEXT("yaz") || A == TEXT("zincir") || A == TEXT("kaynak") || A == TEXT("tren") || A == TEXT("binis") || A == TEXT("hat") || A == TEXT("merkez") || A == TEXT("uyan") || A == TEXT("ic") || A == TEXT("radyo") || A == TEXT("pompa") || A == TEXT("salter") || A == TEXT("silo") || A == TEXT("moto") || A == TEXT("huey") || A == TEXT("alet") || A == TEXT("asansor") || A == TEXT("ev") || A == TEXT("kasaba") || A == TEXT("gok") || A == TEXT("polis") || A == TEXT("olta") || A == TEXT("orman") || A == TEXT("kadro") || A == TEXT("yan") || A == TEXT("tunel") || A == TEXT("dolap") || A == TEXT("yer") || A == TEXT("bak") || A == TEXT("comel") || A == TEXT("alarm") || A == TEXT("bin") || A == TEXT("in") || A == TEXT("van") || A == TEXT("sur") || A == TEXT("arac") || A == TEXT("vinc") || A == TEXT("bisiklet") || A == TEXT("gol")) { auto F = [&](int32 i) { return Args.IsValidIndex(i) ? FCString::Atof(*Args[i]) : 0.f; }; UE_LOG(LogA9Expedition, Display, TEXT("[A9] %s"), *C->WalkDebug(A, F(1), F(2), F(3))); }
+			else if (A == TEXT("yuru") || A == TEXT("harita") || A == TEXT("sandik") || A == TEXT("catal") || A == TEXT("saha") || A == TEXT("yaz") || A == TEXT("zincir") || A == TEXT("kaynak") || A == TEXT("tren") || A == TEXT("binis") || A == TEXT("hat") || A == TEXT("merkez") || A == TEXT("uyan") || A == TEXT("ic") || A == TEXT("radyo") || A == TEXT("pompa") || A == TEXT("salter") || A == TEXT("silo") || A == TEXT("moto") || A == TEXT("huey") || A == TEXT("alet") || A == TEXT("asansor") || A == TEXT("ev") || A == TEXT("kasaba") || A == TEXT("gok") || A == TEXT("polis") || A == TEXT("olta") || A == TEXT("orman") || A == TEXT("kadro") || A == TEXT("yan") || A == TEXT("tunel") || A == TEXT("dolap") || A == TEXT("yer") || A == TEXT("bak") || A == TEXT("comel") || A == TEXT("alarm") || A == TEXT("bin") || A == TEXT("in") || A == TEXT("van") || A == TEXT("sur") || A == TEXT("arac") || A == TEXT("vinc") || A == TEXT("bisiklet") || A == TEXT("gol")) { auto F = [&](int32 i) { return Args.IsValidIndex(i) ? FCString::Atof(*Args[i]) : 0.f; }; UE_LOG(LogA9Expedition, Display, TEXT("[A9] %s"), *C->WalkDebug(A, F(1), F(2), F(3))); }
 			else if (A == TEXT("oda")) { UE_LOG(LogA9Expedition, Display, TEXT("[A9] ODA: %s"), *C->RoomText()); }
 			else if (A == TEXT("ariza")) { C->InjectFault(Args.IsValidIndex(1) ? Args[1] : FString()); }
 			else { UE_LOG(LogA9Expedition, Display, TEXT("[A9] %s"), *C->DebugText()); }
@@ -213,6 +214,7 @@ void AA9ExpeditionController::EndPlay(const EEndPlayReason::Type Reason)
 		if (AA9HorizonSite* FarSite = AA9HorizonSite::Find(World)) { FarSite->Destroy(); }
 		EndStation();
 		if (Hud) { Hud->RemoveFromParent(); Hud = nullptr; }
+		if (MapTable) { MapTable->Close(); MapTable->RemoveFromParent(); MapTable = nullptr; }
 		HideWorld(false);
 		for (const TWeakObjectPtr<AActor>& W : HiddenHull) { if (W.IsValid()) { W->SetActorHiddenInGame(false); } }
 		APlayerController* PC = World->GetFirstPlayerController();
