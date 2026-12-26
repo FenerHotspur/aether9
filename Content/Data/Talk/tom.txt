@@ -148,3 +148,13 @@ T|Look at you. [.9] You've been busy too.|Se dig lige. [.9] Du har også haft tr
 T|That's not a fish. [.8] That's a fish's nephew.|Det er ikke en fisk. [.8] Det er en fisks nevø.|Bu balık değil. [.8] Bu, bir balığın yeğeni.
 @fishlost
 T|He had somewhere to be. [.9] I understand that.|Han skulle nå noget. [.9] Det forstår jeg godt.|Yetişmesi gereken bir yer vardı. [.9] Anlıyorum.
+@connielamp !
+T|Lamp. [.8] Is. [.8] On. [1.8] That's not mission control.|Lampen. [.8] Er. [.8] Tændt. [1.8] Det er ikke kontrolcentret.|Lamba. [.8] Yanıyor. [1.8] Bu görev kontrol değil.
+@conniemail !
+T|Letter. [.8] Is. [.8] Posted. [1.8] She runs the mail and the Moon.|Brevet. [.8] Er. [.8] Sendt. [1.8] Hun styrer posten og Månen.|Mektup. [.8] Postalandı. [1.8] Hem postaya bakıyor hem Ay'a.
+@connie88 !
+T|Eighty-eight. [2.0] In code, that's a kiss. [1.2] I'm not explaining that to Houston.|Otteogfirs. [2.0] På morse er det et kys. [1.2] Det forklarer jeg ikke for Houston.|Seksen sekiz. [2.0] Mors dilinde öpücük demek. [1.2] Bunu Houston'a açıklamam.
+@conniehand !
+T|Your. [.6] Hand. [.6] Is. [.6] Terrible. [1.6] It's the glove.|Din. [.6] Hånd. [.6] Er. [.6] Elendig. [1.6] Det er handsken.|Elin. [.6] Berbat. [1.6] Eldivenden.
+@conniework !
+T|I know. [1.0] Now. [.6] Work. [1.8] Yes, ma'am.|Det ved jeg. [1.0] Arbejd. [.6] Så. [1.8] Javel.|Biliyorum. [1.0] Hadi. [.6] Çalış. [1.8] Emredersin.

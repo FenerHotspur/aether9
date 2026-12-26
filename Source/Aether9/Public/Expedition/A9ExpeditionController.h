@@ -311,6 +311,8 @@ public:
 
 	EA9ExPhase GetPhase() const { return Phase; }
 	/** Geminin Dünya'yı radyoyla görmesi, 0..1. Yalnız Ay yörüngesinde 1'den az olabilir. */
+	/** a9.Connie: Ay'daki Mors'un hali ve sınaması. */
+	FString MorseText(const FString& Ask, const FString& Rest);
 	double GetEarthSignal() const;
 	bool IsCinematicView() const { return bCinematic; }
 	void SetCinematicView(bool bEnable);
@@ -643,6 +645,23 @@ private:
 	void TickMusic();                         // A9ExpeditionMusic.cpp
 	void TickTom(float Dt);                   // A9ExpeditionTom.cpp
 	void GuideTips(const FString& Ask);       // A9ExpeditionGuide.cpp
+	// ---- Ay'da Connie'nin Mors'u (A9ExpeditionConnie.cpp)
+	enum class EMorse : uint8 { Idle, Hers, Listen, Answer, Closing, Done };
+	struct FMorse
+	{
+		EMorse Step = EMorse::Idle;
+		float Out = 0.f, Wait = 0.f, Since = 0.f;
+		bool bDown = false, bNow = false;
+		int32 Answer = 0;
+		FName Key;
+		FString Heard;
+		TArray<float> Tapped;                 // artı basılı, eksi ara, sn
+		TWeakObjectPtr<UAudioComponent> Tone;
+	} Morse;
+	void TickConnie(float Dt);
+	void MorseSend(const TCHAR* Text, const TCHAR* Key);
+	void MorseTone(bool bOn);
+	void MorseRead();
 	float TomNext = 3.f, TomStill = 0.f, TomSeen = 0.f, TomMoon = 0.f, TomDrive = 0.f;
 	int32 TomFalls = 0;
 	FVector TomWas = FVector::ZeroVector;

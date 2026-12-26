@@ -10,6 +10,7 @@
 
 void AA9ExpeditionController::TickTom(float Dt)
 {
+	TickConnie(Dt);
 	TomNext -= Dt;
 	if (TomNext > 0.f) { return; }
 	TomNext = 0.25f;

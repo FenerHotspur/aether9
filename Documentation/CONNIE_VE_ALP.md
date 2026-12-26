@@ -31,7 +31,7 @@ Haziran 1969: Connie çiftlik evine taşınır (oda 6 ve 7). Ellen ile Nora kasa
 | Vardiya telsizi, Ay | kulaklıkta Mors; mikrofona vurarak cevap | ışık gecikmesi 1,3 sn tek yön; görev kontrol onayı olmadan, kısa | LAMP IS ON; evde yapılanlara göre değişir |
 | Dönüş | kapı | veranda lambası | kapıyı Connie açar |
 Kural: puan, ölçer, kalp yok; kaçıran ceza görmez. Öpüşme ve sarılma var, sahne orada kapanır. İki yetişkin.
-Durum: plan. Bugün oyunda olan: ev, daktilo, radyo, motosiklet.
+Durum: plan. Bugün oyunda olan: ev, daktilo, radyo, motosiklet. Ay Morsu yazıldı (A9ExpeditionConnie.cpp), oyunda denenmedi.
 
 ---
 # Connie ve Alp: üssün aşk hikâyesi (sahibin isteği, 26 Aralık 2026 22:25: "hikaye kur, ilişkimiz olsun, flört")
