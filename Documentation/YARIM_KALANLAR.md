@@ -6,6 +6,12 @@ Durum: **sürüyor**, **yazıldı** (oyunda görülmedi), **yarım**, **kodda yo
 
 **Sahibin kuralı, 26 Aralık 06:18 (yaşayan Florida):** 1960'ların uzay merkezi şehri; semtler birbirine bağlı, her semtin amacı, görünüşü ve gündelik hayatı var. Ölçüt: oyuncu görev başlatmadan **20 dakika** dolaşır ve durmadan yeni yer, ayrıntı, iş ve hikâye bulur. Gece ve gündüz, hava, trafik, çalışanlar yaşar. Harita büyütülmez; her metrekarenin nedeni olur. Tekrarlanan eşya yok. RX 560X sınırı geçerli.
 
+**Sahibin kuralı, 26 Aralık 06:30 (çevreyle anlatım):** hikâyeyi yer anlatır, uzun konuşma değil; her önemli yerin nedeni ve kahramanla bağı vardır. Plan: `USSUN_HIKAYESI.md`.
+
+**Sahibin kuralı, 26 Aralık 06:51 (yaşayan tarih ve medya):** ayrı büyük müze yok; tarih gündelik hayatın içindedir (kütüphane, koridor, yemekhane, atölye, yatakhane, görev kontrol). Radyo, televizyon, gazete ve dergi gerçekten çalışır, oyunun tarihine uyar. Canlandırma, gerçek arşiv gibi gösterilmez. 1969'dan sonraki olaylar yalnız tarihi yazılı gelecek arşivi olarak durur. İnternet akışı ve ücretli servis yok. Eşya listesi: `Kaynak_Varliklar/Paketler_2612/medya/LISTE.md`.
+
+**Sahibin isteği, 26 Aralık 07:26 (araçlar):** araçlara, en çok seslerine elden gelenin en iyisi.
+
 ## 1. Dünya üssü ve silo (önce bunlar)
 | # | İş | Durum |
 |---|---|---|
@@ -22,6 +28,12 @@ Durum: **sürüyor**, **yazıldı** (oyunda görülmedi), **yarım**, **kodda yo
 | 10 | Otobüs: sürülebilir, içi dışı, durak | oyunda görüldü; dış boya yakından bulanık |
 | 11 | Montaj binası, ambulans, kamyonet | kodda yok |
 | 12 | Yaşayan hava: kar ve yağmur kalkışta var; gün içinde değişen hava | yarım |
+| 12a | Radyo ve televizyon: kadran, AM ve kısa dalga, parazit, iki gerçek arşiv kaydı | yazıldı; ilk oyun resminde malzemesi siyahtı, düzeltildi, yeniden görülecek |
+| 12b | Gazete: beş sayı, üç dil, sayfa çevirme | yazıldı |
+| 12c | Araç sesleri: kapı, vites, fren, el freni, hava, korna, yay, zemin, lastik, dişli | yazıldı; sahibinin kulağı bekleniyor |
+| 12d | Sürülebilir kamyonet, garaj, araç radyosu | kodda yok |
+| 12e | Kütüphane, ofis, arşiv, haberleşme odası, lobi, bar; pirinç plakalar, armalar | kodda yok |
+| 12f | 20 Temmuz 1969 televizyon akşamı; gerçek Apollo 11 kaydı elde, yeri aranıyor | kodda yok |
 
 ## 2. Görevler
 | # | İş | Durum |
