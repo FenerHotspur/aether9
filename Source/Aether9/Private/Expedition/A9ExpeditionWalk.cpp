@@ -130,7 +130,8 @@ namespace
 		double Nose, Tail, Half;                                                 // ön dingilden öne, arkaya, yana
 		FVector Eye, WheelAt, LeverAt; float Voice;
 		EDial Dial[5]; FVector DialAt[5]; float DialSize[5];
-		double Door = 1.0;                                                       // binilen yan: 1 sol, -1 sağ (otobüsün yolcu kapısı)
+	double Door = 1.0;                                                       // binilen yan: 1 sol, -1 sağ (otobüsün yolcu kapısı)
+		float Sweep[5] = { 1.f, 1.f, 1.f, 1.f, 1.f }; double Top = 80.0;           // kadranın kendi taraması (yakıt yayı 92 derece, yağ 270), hızın son rakamı
 	};
 	const FRideSpec Rides[RideN] = {
 		{ TEXT("SM_TN_Van"), TEXT("Kabin"), TEXT("Direksiyon"), TEXT("Vites"), 2.67, 1900.0, 75000.0, { 5200.0, 5600.0, 3600.0, 2200.0 }, 0.87, 4.5, 32.0, 0.60, 3.45, 0.92,
@@ -147,7 +148,7 @@ namespace
 		// Motor havuzunun kamyoneti: V8, kasası boş, 1,75 t. Araçların en çeviği. İçi sahibin resimlerinden: Tools/a9_dv_kamyonet_ic.py.
 		{ TEXT("SM_DV_Kamyonet"), TEXT("Kabin4"), TEXT("Direksiyon4"), TEXT("Vites4"), 2.92, 1750.0, 118000.0, { 6000.0, 7600.0, 4600.0, 2900.0 }, 0.95, 5.0, 34.0, 0.88, 4.17, 0.99,
 			FVector(-1.42, 0.42, 1.41), FVector(-1.035, 0.42, 0.955), FVector(-1.10, 0.0, 0.47), 1.f,
-			{ DialSpeed, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-0.893, 0.40, 0.948), FVector(-0.893, 0.69, 1.003), FVector(-0.893, 0.20, 1.003), FVector(-0.893, 0.69, 0.893), FVector(-0.893, 0.20, 0.893) }, { 1.08f, 0.58f, 0.58f, 0.58f, 0.58f } } };
+			{ DialSpeed, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-0.895, 0.511, 0.9386), FVector(-0.895, 0.658, 0.9662), FVector(-0.895, 0.362, 0.9662), FVector(-0.895, 0.650, 0.885), FVector(-0.895, 0.365, 0.8692) }, { 1.26f, 0.62f, 0.62f, 0.72f, 0.62f }, 1.0, { 1.f, 0.77f, 0.77f, 2.25f, 0.77f }, 90.0 } };
 	/** Aracın motoru (0 sıra altı, 1 V8, 2 dizel), kapı ve korna sesi, havalı freni. */
 	constexpr double RideRake[RideN] = { 0.0, 0.0, 0.0, 24.0 };             // direksiyonun yatıklığı, derece
 	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 1 }, RideVoice[RideN] = { 0, 1, 2, 0 };
@@ -647,7 +648,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	{
 		switch (D)
 		{
-		case DialSpeed: return static_cast<float>(-135.0 + 270.0 * FMath::Min(V * 2.23694 / 80.0, 1.0));
+		case DialSpeed: return static_cast<float>(-135.0 + 270.0 * FMath::Min(V * 2.23694 / R.Top, 1.0));
 		case DialRpm: return static_cast<float>(-135.0 + 270.0 * FMath::Clamp(DriveRpm / 4000.0, 0.0, 1.0));
 		case DialAir: return -60.f + 120.f * DriveAir / 150.f;
 		case DialFuel: return -60.f + 120.f * static_cast<float>(Tank[RideNow] / TankFull[RideNow]) * On;
@@ -656,7 +657,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 		default: return -60.f + 120.f * (0.5f * On + (DriveRpm > 400.0 ? 0.08f : -0.18f * On));
 		}
 	};
-	for (int32 i = 0; i < 5; ++i) { Needle[i] = FMath::FInterpTo(Needle[i], Shown(R.Dial[i]), Dt, 6.f); if (Cab[3 + i]) { Cab[3 + i]->SetRelativeRotation(FRotator(0.0, 0.0, Needle[i])); } }
+	for (int32 i = 0; i < 5; ++i) { Needle[i] = FMath::FInterpTo(Needle[i], Shown(R.Dial[i]) * R.Sweep[i], Dt, 6.f); if (Cab[3 + i]) { Cab[3 + i]->SetRelativeRotation(FRotator(0.0, 0.0, Needle[i])); } }
 
 	WalkAt = FromTunnel(VanAt); WalkAt.Z = Mouth.Z + GroundAt(WalkAt);
 	if (Van)

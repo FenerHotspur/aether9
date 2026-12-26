@@ -20,12 +20,14 @@ N=508
 t=np.float32((176,188,194))[None,None]*(1+.02*ncd(N,N,30))[...,None]*np.ones((N,N,1),'f')                                 # terrazzo: açık zemin, taş kırıkları
 for r_,n_ in((3.6,900),(2.4,2200),(1.5,3600)):
     for _ in range(n_): c_=[(120,132,142),(206,212,214),(92,98,104),(128,146,176),(196,204,210)][int(rg.integers(5))];cv2.ellipse(t,(int(rg.integers(N)),int(rg.integers(N))),(max(1,int(r_*rg.uniform(.6,1.4))),max(1,int(r_*rg.uniform(.4,1.)))),float(rg.uniform(0,180)),0,360,tuple(float(v) for v in np.float32(c_)*(1+.08*rg.normal())),-1,cv2.LINE_AA)
-t=cv2.GaussianBlur(t,(0,0),.6);pr=np.float32((92,140,168));t[:3]=pr;t[:,:3]=pr;yuzey('terra',2,446,N,N,t,88);A[446:446+N,2:2+N,3]=np.clip(88+20*n1(N,N,26),68,170)
-sv=np.float32((186,196,200))[None,None]*(1+.03*ncd(N,N,60)+.018*ncd(N,N,1.2)+.02*ncd(N,N,6))[...,None];yuzey('siva',514,446,N,N,sv,205)
+t=cv2.GaussianBlur(t,(0,0),.6);pr=np.float32((92,140,168));t[:3]=pr;t[:,:3]=pr;
+Y2=lambda n,W,H,k=1.:cv2.resize(cv2.imread('/home/claude/aether9/Kaynak_Varliklar/Paket/Yuzey2/'+n+'.png'),(W,H),interpolation=cv2.INTER_AREA).astype('f')*k     # sahibin resminden (a9_yz_parca.py)
+yuzey('terra',2,446,1016,N,Y2('terrazzo',1016,N,1.10),88);A[446:446+N,2:1018,3]=np.clip(96-(Y2('terrazzo',1016,N).mean(2)-150)*.35,66,150)
+sv=np.float32((186,196,200))[None,None]*(1+.03*ncd(N,N,60)+.018*ncd(N,N,1.2)+.02*ncd(N,N,6))[...,None];yuzey('siva',2,1700-316,508,308,Y2('siva',508,308,1.12),205)
 bt=np.float32((146,154,158))[None,None]*(1+.05*ncd(N,N,44)+.025*ncd(N,N,1.1)+.03*ncd(N,N,7))[...,None];[cv2.circle(bt,(int(rg.integers(N)),int(rg.integers(N))),int(rg.integers(1,4)),(104,110,114),-1,cv2.LINE_AA) for _ in range(90)];yuzey('beton',1026,446,N,N,bt,200)
 xx=np.arange(N);dm=cv2.GaussianBlur(rg.normal(0,1,(N,N)).astype('f'),(0,0),sigmaX=1.4,sigmaY=70);dm/=dm.std();cv_=np.float32((58,88,134))[None,None]*(1+.15*dm+.05*ncd(N,N,30))[...,None]
 for k_ in range(4): x_=k_*127;cv_[:,x_:x_+126]*=1+.07*rg.normal();cv_[:,x_:x_+2]*=.45
-yuzey('ceviz',1538,446,N,N,cv_,108)
+yuzey('ceviz',1538,446,N,N,Y2('lambri',1016,575,1.05)[:,:900][:, :, :] if 0 else cv2.resize(Y2('lambri',1016,575,1.05)[:,:1016],(N,N),interpolation=cv2.INTER_AREA),108)
 def kapi(d,e,k): d.rectangle([0,0,300,508],fill=(150,152,150));d.line([150,0,150,508],fill=(60,62,62),width=4);[d.line([x,20,x,488],fill=(136,138,136),width=2) for x in(20,130,170,280)]
 cizim('asansor',2050,446,300,508,(150,152,150),kapi,74)
 def kat(d,e,k): d.pieslice([40,20,360,340],180,360,fill=(28,28,30),outline=(170,136,72),width=5);[d.text((200+118*math.cos(a),180-118*math.sin(a)),s,font=Fk(34),fill=(236,226,190),anchor='mm') for a,s in((2.75,'1'),(1.95,'2'),(1.2,'3'),(.42,'R'))];d.line([200,180,200-96*math.cos(.39),180-96*math.sin(.39)],fill=(230,190,96),width=5)
@@ -41,7 +43,15 @@ A[:,:,3]=np.where((A[:,:,3]>40)&(A[:,:,3]<62),62,A[:,:,3]);cv2.imwrite(K+'T_LB_E
 def bol(ad,a,b,k=2): x,y,w,h=Y[ad];return((x+k+min(max(a,0),1)*(w-2*k))/4096,(y+k+min(max(b,0),1)*(h-2*k))/2048)
 # ================================================ geometri
 exec(k0[k0.index("def don(a)"):k0.index("HX,HY,ZT,KT")]);exec(k0[k0.index("def telefon():"):k0.index("def kgt(")]);exec(k0[k0.index("def bardak("):k0.index("def cop(")])
-izgara('terra',(-HX,-HY,0),(1,0,0),(0,1,0),2*HX,2*HY,1.4,False);izgara('beton',(-HX,HY,ZT),(1,0,0),(0,-1,0),2*HX,2*HY,2.)
+def dose_(ad,o,u,v,L,H,du,dv,kay=0):                                           # dikdörtgen kareli yüzey; taşan kısım kesilir, doku ölçüsü bozulmaz
+    o,u,v=(np.array(t,float) for t in(o,u,v))
+    for j in range(int(math.ceil(H/dv-1e-6))):
+        x=-(j%2)*kay*du
+        while x<L-1e-6:
+            a0,a1,b0,b1=max(x,0),min(x+du,L),j*dv,min((j+1)*dv,H)
+            if a1-a0>1e-4: s0,s1,t1=(a0-x)/du,(a1-x)/du,(b1-b0)/dv;q([o+u*a0+v*b0,o+u*a1+v*b0,o+u*a1+v*b1,o+u*a0+v*b1],[bol(ad,*w) for w in((s0,1),(s1,1),(s1,1-t1),(s0,1-t1))])
+            x+=du
+dose_('terra',(-HX,-HY,0),(1,0,0),(0,1,0),2*HX,2*HY,2.4,1.2,.5);izgara('beton',(-HX,HY,ZT),(1,0,0),(0,-1,0),2*HX,2*HY,2.)
 BX,BY=(-5.4,-2.6,.2,3.,5.8),(-1.95,1.95)                                   # kaset kirişler
 for x in BX: ku((x,0,ZT-.21),(.26,2*HY,.42),'beton')
 for y in BY: [ku(((a+b)/2,y,ZT-.20),(b-a-.26,.26,.40),'beton') for a,b in zip((-HX-.13,)+BX,BX+(HX+.13,))]
@@ -53,9 +63,9 @@ for i,x in enumerate((-6.75,-4.,-1.2,1.6,4.4,6.95)):
         ISK.append((x,y))
 for x,y in((-2.6+1.4,-3.75+.95),(3.+1.4,3.75-.95)): ku((x,y,ZT-.012),(.50,.50,.025),'beyaz');[ku((x,y-.19+.076*i,ZT-.03),(.42,.018,.02),'koyu') for i in range(6)]
 # yan duvarlar, süpürgelik
-izgara('siva',(HX,HY,0),(-1,0,0),(0,0,1),2*HX,ZT,2.,False);izgara('siva',(-HX,-HY,0),(1,0,0),(0,0,1),2*HX,ZT,2.,False);[ku((0,s*(HY-.012),.06),(2*HX,.024,.12),'koyu') for s in(1,-1)]
+dose_('siva',(HX,HY,0),(-1,0,0),(0,0,1),2*HX,ZT,2.,1.3);dose_('siva',(-HX,-HY,0),(1,0,0),(0,0,1),2*HX,ZT,2.,1.3);[ku((0,s*(HY-.012),.06),(2*HX,.024,.12),'koyu') for s in(1,-1)]
 # arka duvar: ceviz kaplama, iki asansör, merdiven kapısı
-izgara('ceviz',(-HX,HY,0),(0,-1,0),(0,0,1),2*HY,ZT,2.,False);ku((-HX+.012,0,.06),(.024,2*HY,.12),'koyu')
+dose_('ceviz',(-HX,HY,0),(0,-1,0),(0,0,1),2*HY,ZT,1.35,1.3);[ku((-HX+.006,0,z),(.012,2*HY,.018),'pirinc') for z in(1.3,2.6)];ku((-HX+.012,0,.06),(.024,2*HY,.12),'koyu')
 def duv(ad,y,w,z,h,o=.03,c='koyu'): ku((-HX+o/2,y,z+h/2),(o,w+.05,h+.05),c);res(ad,[(-HX+o+.002,y-w/2,z),(-HX+o+.002,y+w/2,z),(-HX+o+.002,y+w/2,z+h),(-HX+o+.002,y-w/2,z+h)])
 for y in(1.15,-1.15): duv('asansor',y,1.15,.0,2.15,.04,'celik');duv('katlar',y,.70,2.30,.35,.02,'ahsap')
 ku((-HX+.02,0,1.15),(.03,.13,.24),'pirinc');[tor((-HX+.035,0,z),(1,0,0),[(0,.022),(.012,.022),(.016,.016)],'siyah',12) for z in(1.11,1.19)]

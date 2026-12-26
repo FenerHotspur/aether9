@@ -10,17 +10,15 @@ def damga(t,p,s,x,y,z,r,a=.8,f=Ftn):                                        # a�
 # ---- zemin: 3,2 x 3,83 m plaka; hepsi aynı döküm, üstündeki iz ayrı. Yağ parlak, su izi mat.
 W_,H_=512,614;taban=np.float32((118,126,128))[None,None]*(1+.045*ncd(H_,W_,40)+.035*ncd(H_,W_,9)+.035*ncd(H_,W_,1.1))[...,None];cat=np.clip(ncd(H_,W_,14)-1.5,0,1);taban*=(1-.16*cat)[...,None];pz=np.clip(150+16*ncd(H_,W_,12),110,200)
 dx=np.minimum(np.arange(W_),W_-1-np.arange(W_));dy=np.minimum(np.arange(H_),H_-1-np.arange(H_));d_=np.minimum(dx[None],dy[:,None]);taban*=(1-.42*np.exp(-(d_/1.6)**2))[...,None];yy,xx=np.mgrid[:H_,:W_].astype('f')
+Y2=lambda n,W,H,k=1.:cv2.resize(cv2.imread('/home/claude/aether9/Kaynak_Varliklar/Paket/Yuzey2/'+n+'.png'),(W,H),interpolation=cv2.INTER_AREA).astype('f')*k     # sahibin resminden (a9_yz_parca.py)
+BT=[Y2('beton%d'%i,W_,H_,1.02) for i in range(4)]
+def golge_(t): return cv2.GaussianBlur(t.mean(2),(0,0),3)
 def leke(t,p,x,y,r,g,yas):                                                  # yağ: ortası koyu ve parlak, kenarı emilmiş
     R=np.hypot((xx-x)/(1+.2*rg.normal()),yy-y)+r*.22*n1(H_,W_,r*.35);m=np.clip((r-R)/(r*.30),0,1)*g*np.clip(d_/22,0,1);h=np.clip((1.7*r-R)/(r*.9),0,1)*.30*g*np.clip(d_/22,0,1);t=t*(1-h[...,None])*(1-.72*m[...,None]);return t,p*(1-m)+(70 if not yas else 128)*m
 def iz(t,x,g): m=np.exp(-((xx-x-3*np.sin(yy/90))/20)**4)*(.55+.45*np.sign(np.sin(yy/5.2+.9*np.sign(xx-x))))*g*np.clip(n1(H_,W_,26)*.4+.8,0,1);return t*(1-m[...,None])
-def plaka(k):
-    t,p=taban.copy(),pz.copy()
-    if k in(1,4,5,6): t=iz(iz(t,150,.16),390,.14)
-    if k==2:
-        for _ in range(4): t,p=leke(t,p,rg.uniform(120,400),rg.uniform(140,480),rg.uniform(26,62),rg.uniform(.6,1.),False)
-    if k==3:
-        for _ in range(7): t,p=leke(t,p,rg.uniform(90,430),rg.uniform(90,530),rg.uniform(12,40),rg.uniform(.35,.8),True)
-    if k in(4,5,6): t,p=damga(t,p,'BAY %d'%(k-3),256,330,118,(206,214,214),.62)
+def plaka(k):                                                               # beton resmin kendisi; ıslak ve yağlı yer koyu olduğu için parlaktır. Derz çizilir
+    t=BT[(0,1,3,2,0,2,1)[k]].copy();t=t[::-1] if k in(3,5) else t[:,::-1] if k in(4,6) else t;p=np.clip(178+(golge_(t)-golge_(t).mean())*1.5,84,214);t=t*(1-.50*np.exp(-(d_/2.0)**2))[...,None]
+    if k in(4,5,6): t,p=damga(t,p,'BAY %d'%(k-3),256,330,128,(206,214,214),.55)
     return t,p
 for i in range(7): t,p=plaka(i);yuzey('z%d'%i,i*W_,0,W_,H_,t,120);A[0:H_,i*W_:(i+1)*W_,3]=np.clip(p,68,230)
 # ---- oluklu sac (2 m), etek sacı, kepenk, çatı altı
@@ -30,7 +28,7 @@ def sac_(c,kir):
     for i in range(10): [cv2.circle(s,(int((i+.5)*N/10),y),3,(70,78,80),-1,cv2.LINE_AA) for y in(12,N//2)]
     if kir: m=np.clip((yy2/N-.35)*1.5+.22*ncd(N,N,16),0,1)*kir;s=s*(1-.55*m[...,None])+np.float32((40,62,92))*.55*m[...,None]
     return s
-yuzey('sac',3586,2,N,N,sac_((132,144,142),0),150);yuzey('etek',3586,514,N,N,sac_((120,134,132),.8),165);yuzey('cati',2,620,N,N,sac_((108,118,118),0),175)
+yuzey('sac',3586,2,N,N,Y2('sac0',N,N,1.04),150);yuzey('etek',3586,514,N,N,Y2('etek',N,N,1.04),170);yuzey('cati',2,620,N,N,sac_((108,118,118),0),175)
 kp=(yy2/N*20)%1;kep=np.float32((126,136,136))[None,None]*(1+.16*np.cos(2*np.pi*kp)-.45*np.exp(-((kp-.5)/.05)**2)+.03*ncd(N,N,40)+.02*ncd(N,N,1.))[...,None];ak=np.clip(ncd(N,N,60,2)-1.2,0,2)*.3;kep=kep*(1-ak[...,None])+np.float32((56,76,104))*ak[...,None];yuzey('kepenk',514,620,N,N,kep,120)
 # ---- duvardaki yazılar
 def tb(L,z,r,w=300,h=200,cer=True):
@@ -77,6 +75,7 @@ sirt=lambda h,w:np.where((np.mgrid[:h,:w][1]//16+np.mgrid[:h,:w][0]//30)%2==0,.1
 R_=(('ahsap',(128,92,58),190,0,agac),('celik',(150,152,148),110,.1,kaz),('koyu',(58,64,66),150,.5,None),('siyah',(30,30,31),150,0,None),('lastik',(36,36,37),215,0,sirt),('lastiky',(40,40,41),200,0,None),('kirmizi',(158,34,24),92,.55,None),('sari',(212,158,30),120,.6,None),('haki',(84,92,62),140,.6,None),('beyaz',(222,218,204),110,.2,None),('krom',(184,186,186),62,0,kaz),('karton',(166,128,86),220,0,None),('bez',(150,112,92),240,0,lambda h,w:rg.normal(0,.06,(h,w)).astype('f')),('pas',(122,74,44),225,0,None),('yag',(22,21,20),70,0,None),('turuncu',(206,92,34),110,.35,None),
  ('mavi',(56,84,116),120,.45,None),('yesil',(40,104,72),120,.3,None),('dokum',(74,78,80),170,.2,None),('bakir',(168,104,62),90,0,kaz),('deri',(82,50,34),130,.1,None),('jant',(206,196,166),110,.35,None),('kiris',(96,104,102),160,.35,None),('serit',(212,158,30),130,0,lambda h,w:np.where((np.mgrid[:h,:w].sum(0)//42)%2==0,0,-.86).astype('f')))
 for i,(ad,c,p,as_,uz) in enumerate(R_): koy(ad,c,(i%16)*254,1420+(i//16)*254,250,250,p,as_,.06,uz)
+yuzey('cizgi',2340,1674,508,42,Y2('serit',508,42,1.08),170);yuzey('cizgi1',2340,1720,508,42,Y2('serit1',508,42,1.08),170);yuzey('pano_k',2852,1674,150,238,Y2('kutu',150,238,1.1),150);yuzey('kiris2',3006,1674,1016,74,Y2('kiris',1016,74,1.05),150)
 cizim('isik',2200,1674,120,60,(255,248,226),lambda d,e,k:e.rectangle([0,0,120,60],fill=255),30)
 A[:,:,3]=np.where((A[:,:,3]>40)&(A[:,:,3]<68),68,A[:,:,3]);cv2.imwrite(K+'T_MH_Esya.png',A[:2048])
 def bol(ad,a,b,k=2): x,y,w,h=Y[ad];return((x+k+min(max(a,0),1)*(w-2*k))/4096,(y+k+min(max(b,0),1)*(h-2*k))/2048)
@@ -89,18 +88,18 @@ for i in range(6):
     for j in range(3):
         k={(1,0):4,(3,0):5,(5,0):6,(0,0):1,(2,0):1,(4,0):1,(1,1):2,(2,1):3,(3,1):3,(4,1):2,(0,1):0,(5,1):3,(0,2):3,(3,2):2}.get((i,j),0);x0,y0=-HX+3.2*i,-HY+HY*2/3*j;res('z%d'%k,[(x0,y0,0),(x0+3.2,y0,0),(x0+3.2,y0+HY*2/3,0),(x0,y0+HY*2/3,0)])
 for i in range(3):                                                          # park çizgileri
-    for s in(1,-1): x=BAY[i]+s*2.05;res('sari',[(x-.05,-5.0,.004),(x+.05,-5.0,.004),(x+.05,.9,.004),(x-.05,.9,.004)])
-    res('sari',[(BAY[i]-2.05,.85,.004),(BAY[i]+2.05,.85,.004),(BAY[i]+2.05,.95,.004),(BAY[i]-2.05,.95,.004)])
+    for s in(1,-1): x=BAY[i]+s*2.05;[q([(x+.075,-5.0+1.95*k,.004),(x+.075,-5.0+1.95*(k+1),.004),(x-.075,-5.0+1.95*(k+1),.004),(x-.075,-5.0+1.95*k,.004)],[bol('cizgi' if (k+i)%2 else 'cizgi1',*t) for t in((0,1),(1,1),(1,0),(0,0))]) for k in range(3)]
+    [q([(BAY[i]-2.05+2.05*k,.77,.0045),(BAY[i]+2.05*k,.77,.0045),(BAY[i]+2.05*k,.92,.0045),(BAY[i]-2.05+2.05*k,.92,.0045)],[bol('cizgi1' if k else 'cizgi',*t) for t in((0,1),(1,1),(1,0),(0,0))]) for k in range(2)]
 def duvar(o,u,L,z0,z1,disa=False,f=lambda a:None,alt='sac'):                # dikey sac: 2 m doku, sıfırdan yukarı
     o,u=np.array(o,float),np.array(u,float);n=max(1,round(L/2))
     for i in range(n):
         a,b=L*i/n,L*(i+1)/n;q([tuple(o+u*a+(0,0,z0)),tuple(o+u*b+(0,0,z0)),tuple(o+u*b+(0,0,f(b) or z1)),tuple(o+u*a+(0,0,f(a) or z1))][::-1 if disa else 1],[bol(alt,*t) for t in((0,1),(1,1),(1,0),(0,0))][::-1 if disa else 1])
-PW,P0,P1=1.8,2.45,3.60                                                     # arka pencereler: yarı genişlik, alt, üst
+PW,P0,P1=0.,2.45,3.60                                                     # arka pencereler: yarı genişlik, alt, üst
 def govde(disa):
     s=.10 if disa else 0.;X,Y_=HX+s,HY+s
     # arka duvar (+Y), pencereli
     duvar((X,Y_,0),(-1,0,0),2*X,0,1.25,disa,alt='etek');duvar((X,Y_,0),(-1,0,0),2*X,1.25,P0,disa);duvar((X,Y_,0),(-1,0,0),2*X,P1,ZE,disa);xs=[X]+[v for b in BAY[::-1] for v in(b+PW,b-PW)]+[-X]
-    for a,b in zip(xs[::2],xs[1::2]): duvar((a,Y_,0),(-1,0,0),a-b,P0,P1,disa)
+    duvar((X,Y_,0),(-1,0,0),2*X,P0,P1,disa)                                  # resimde arka duvar penceresizdir
     # yan duvarlar: üçgen alın
     for sx in(1,-1):
         o,u=((X,-Y_,0),(0,1,0)) if sx>0 else ((-X,Y_,0),(0,-1,0));duvar(o,u,2*Y_,0,1.25,disa,alt='etek');duvar(o,u,2*Y_,1.25,2.9,disa);duvar(o,u,2*Y_,2.9,ZE,disa,lambda a:ZR-(ZR-ZE)*abs(a-Y_)/Y_)
@@ -118,7 +117,7 @@ for x in XK:
 for z in(1.27,2.38): kir((-HX+.05,HY-.05,z),(HX-.05,HY-.05,z),.07,.09);[kir((sx*(HX-.05),-HY,z),(sx*(HX-.05),HY,z),.09,.07) for sx in(1,-1)]
 [kir((sx*(HX-.07),-3.0,1.3),(sx*(HX-.07),3.0,4.3),.02,.07,'koyu') for sx in(1,)]
 for b in BAY:                                                              # pencere çerçevesi, kepenk makarası ve rayları
-    ku((b,HY+.04,P0-.02),(2*PW+.1,.18,.05),'kiris');ku((b,HY+.04,P1+.02),(2*PW+.1,.14,.05),'kiris');[ku((b+PW*(-1+i/2),HY+.05,(P0+P1)/2),(.045,.06,P1-P0),'kiris') for i in range(5)];ku((b,HY+.05,(P0+P1)/2),(2*PW,.05,.04),'kiris')
+    pass
     tor((b-KG-.08,-HY+.36,KZ+.36),(1,0,0),[(0,.31),(.02,.31),(.02,.27,'kepenk'),(2*KG+.14,.27,'kepenk'),(2*KG+.14,.31),(2*KG+.16,.31)],'koyu',18);[ku((b+s*(KG+.03),-HY+.07,KZ/2+.1),(.08,.14,KZ+.2),'koyu') for s in(1,-1)];[ku((b+s*(KG+.10),-HY+.36,KZ+.36),(.05,.55,.66),'koyu') for s in(1,-1)]
     [ku((b+s*(KG+.16),-HY+.42,.45),(.15,.15,.9),'serit') for s in(1,-1)]
 def kepenk(b,z,y=-HY+.07):
@@ -213,6 +212,14 @@ def sehpa(): [boru([(sx*.13,sy*.13,0),(sx*.03,sy*.03,.30)],.012,'sari',5) for sx
 def yatar(): ku((0,0,.09),(1.0,.46,.03),'ahsap');ku((-.40,0,.12),(.20,.36,.05),'deri');[tor((sx*.42,sy*.17,.03),(1,0,0),[(0,.03),(.02,.03)],'siyah',10) for sx in(1,-1) for sy in(1,-1)]
 yer(yatar,4.55,3.4,0,.35)
 [boru([(x,HY-.09,1.3),(x,HY-.09,ZE-.1)],.013,'celik',6) for x in(-4.55,2.6)];ku((2.6,HY-.12,1.45),(.22,.14,.30),'celik');ku((2.6,HY-.20,1.48),(.05,.03,.10),'kirmizi');boru([(HX-.09,-4.9,1.3),(HX-.09,-4.9,ZE-.1)],.013,'celik',6)
+# resimdeki havalandırma kanalı, elektrik panosu, kiriş üstü şişeler
+for k in range(8):
+    x=-8.4+2.4*k;ku((x,HY-1.05,4.18),(2.36,.52,.40),'celik');ku((x+1.2,HY-1.05,4.18),(.05,.56,.44),'koyu');[kir((x,HY-1.05+s*.22,4.38),(x,HY-1.05+s*.22,cz(HY-1.05)-.1),.02,.02,'koyu') for s in(1,-1)]
+    if k%2: ku((x,HY-1.32,4.18),(.70,.02,.24),'koyu');[ku((x-.30+.06*j,HY-1.335,4.18),(.035,.012,.20),'celik') for j in range(11)]
+for k in range(9): x0=-HX+.1+2.13*k;res('kiris2',[(x0,HY-.105,1.225),(x0+2.13,HY-.105,1.225),(x0+2.13,HY-.105,1.315),(x0,HY-.105,1.315)]);res('kiris2',[(x0,HY-.105,2.335),(x0+2.13,HY-.105,2.335),(x0+2.13,HY-.105,2.425),(x0,HY-.105,2.425)])
+for x in(3.6,): ku((x,HY-.14,1.78),(.40,.14,.63),'koyu');res('pano_k',[(x-.205,HY-.212,1.46),(x+.205,HY-.212,1.46),(x+.205,HY-.212,2.10),(x-.205,HY-.212,2.10)]);boru([(x,HY-.10,2.10),(x,HY-.10,ZE-.1)],.018,'celik',8);boru([(x-.12,HY-.10,1.46),(x-.12,HY-.10,.05)],.018,'celik',8)
+for k,(x,c,h) in enumerate(((-3.0,'kirmizi',.17),(-2.86,'mavi',.15),(-2.72,'sari',.19),(-2.56,'turuncu',.16),(-2.44,'haki',.13),(.35,'teneke1',.18),(.52,'teneke3',.12),(.66,'kirmizi',.17),(5.0,'haki',.20),(5.17,'teneke4',.15),(5.33,'mavi',.18),(5.9,'sari',.16))): tor((x,HY-.17,1.32),(0,0,1),[(0,.040),(h*.7,.040),(h*.82,.016),(h,.016,'siyah')],c,12)
+ku((-1.2,HY-.17,1.315),(4.6,.16,.012),'kiris');ku((5.4,HY-.17,1.315),(1.4,.16,.012),'kiris')
 print('köşe',len(V),'üçgen',sum(len(f)-2 for f in F))
 k1=k0[k0.index("me=bpy.data.meshes.new('AO')"):];exec(k1[:k1.index("json.dump")].replace("SM_AO_Oda","SM_MH_Oda").replace("M_AO_Esya","M_MH_Esya").replace("/tmp/t/ao.blend","/tmp/t/mh.blend"));json.dump(ISK+[(-7.0,HY-.34,2.30,.34)],open('/tmp/t/mh_isik.json','w'))
 # ================================================ dışarısı: üssün öbür yapıları gibi oyunun ışığında
@@ -237,7 +244,6 @@ for sy in(1,-1):                                                           # ça
     [kir((sx*(HX+.33),0,cd(0)-.05),(sx*(HX+.33),sy*(HY+E),cd(HY+E)-.05),.05,.20,'beyaz') for sx in(1,-1)]
 ku((0,0,ZR+.16),(2*HX+.7,.36,.06),'kiris');[(tor((x,0,ZR+.10),(0,0,1),[(0,.22),(.34,.22),(.36,.33),(.44,.33),(.60,.05)],'kiris',16)) for x in(-3.2,3.2)]
 for i,b in enumerate(BAY):
-    ku((b,HY+.13,P0-.03),(2*PW+.16,.10,.07),'kiris');ku((b,HY+.13,P1+.03),(2*PW+.16,.10,.07),'kiris');[ku((b+PW*(-1+j/2),HY+.10,(P0+P1)/2),(.05,.07,P1-P0),'kiris') for j in range(5)];ku((b,HY+.10,(P0+P1)/2),(2*PW,.06,.045),'kiris')
     [ku((b+s*(KG+.06),-HY-.12,KZ/2),(.12,.08,KZ),'kiris') for s in(1,-1)];ku((b,-HY-.12,KZ+.06),(2*KG+.24,.08,.14),'kiris')
     for s in(1,-1): x=b+s*(KG+.28);tor((x,-HY-.45,-.05),(0,0,1),[(0,.085),(1.05,.085),(1.10,.05)],'serit',14)
     x=b+KG+.42 if i<2 else b-KG-.42;res('no%d'%i,[(x-.24,-HY-.13,2.5),(x+.24,-HY-.13,2.5),(x+.24,-HY-.13,2.98),(x-.24,-HY-.13,2.98)]);ku((x,-HY-.115,2.74),(.52,.02,.52),'koyu')

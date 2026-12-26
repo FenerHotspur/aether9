@@ -34,21 +34,21 @@ bl=np.float32((124,142,138))[None,None]*(1+.06*ncd(N,N,60)+.03*ncd(N,N,1.2)+.03*
 for j in range(4):
     y=j*127;bl[y:y+4]*=.70;bl[y+4:y+6]*=1.10
     for i in range(3): x=(i*254+(127 if j%2 else 0))%508;bl[y:y+127,x:x+4]*=.72
-yuzey('briket',2,446,N,N,bl,196)
+yuzey('briket',2,446,N,N,Y2('briket_ust0',N,N,.94),196);yuzey('briket_a',2,1700-318,508,508,Y2('briket_alt0',508,508,1.02),170);yuzey('briket_b',514,1382,508,508,Y2('briket_alt2',508,508,1.02),170)
 xx=np.arange(N);dm=cv2.GaussianBlur(rg.normal(0,1,(N,N)).astype('f'),(0,0),sigmaX=1.6,sigmaY=80);dm/=dm.std();ah=np.float32((38,56,88))[None,None]*(1+.20*dm+.08*ncd(N,N,30))[...,None]
 for k_ in range(5): x_=int(k_*101.6);ah[:,x_:x_+101]*=1+.10*rg.normal();ah[:,x_:x_+4]*=.35
-yuzey('lambri',514,446,N,N,ah,104)
+yuzey('lambri',514,446,N,N,Y2('lambri',N,N,.86),104)
 dy_=cv2.GaussianBlur(rg.normal(0,1,(N,N)).astype('f'),(0,0),sigmaX=80,sigmaY=1.8);dy_/=dy_.std();tz=np.float32((40,72,128))[None,None]*(1+.14*dy_+.06*ncd(N,N,40))[...,None]
 for _ in range(16): cv2.ellipse(tz,(int(rg.integers(40,460)),int(rg.integers(40,460))),(24,24),0,0,360,tuple(float(v)*.72 for v in(40,72,128)),2,cv2.LINE_AA)
 yuzey('tezgah',1026,446,N,N,tz,72)
 kr=np.zeros((N,N,3),'f')
 for j in range(4):
     for i in range(4): c_=np.float32((132,150,164) if (i+j)%2 else (62,70,82))*(1+.06*rg.normal());t_=c_[None,None]*(1+.07*ncd(127,127,14)+.05*ncd(127,127,1.6))[...,None];t_[:2]*=.7;t_[:,:2]*=.7;kr[j*127:j*127+127,i*127:i*127+127]=t_
-yuzey('karo',1538,446,N,N,kr,120)
+yuzey('karo',1538,446,N,N,Y2('karo0',N,N,.92),110)
 tv=np.float32((176,186,190))[None,None]*(1+.03*ncd(N,N,60))[...,None]*np.ones((N,N,1),'f')
 for _ in range(1500): cv2.circle(tv,(int(rg.integers(N)),int(rg.integers(N))),int(rg.integers(1,3)),(134,144,150),-1,cv2.LINE_AA)
 for k_ in(0,254): tv[k_:k_+5]*=.62;tv[:,k_:k_+5]*=.62
-yuzey('tavan',2050,446,N,N,tv,220)
+yuzey('tavan',2050,446,N,N,np.vstack([np.hstack([Y2('tavan%d'%(2*j+i),254,254) for i in range(2)]) for j in range(2)]),220);yuzey('menfez',1026,1382,254,254,Y2('menfez',254,254),170);yuzey('anahtar',1284,1382,152,146,Y2('anahtar',152,146,1.15),90);yuzey('ust_cita',1440,1382,1016,45,Y2('cita',1016,45,.95),96);yuzey('supurgelik',1440,1432,1016,82,Y2('supurge',1016,82,1.1),120)
 kaz=lambda h,w:cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype('f'),(0,0),sigmaX=26,sigmaY=.7)*.4
 ES={}
 RN=(('celik',(176,178,174),66,0,kaz),('gri',(112,120,114),130,.15,None),('koyu',(40,38,36),150,.1,None),('siyah',(22,22,23),90,0,None),('deri',(122,38,24),84,.22,None),('beyaz',(222,220,208),110,0,None),('pirinc',(172,138,74),76,.05,kaz),('ceviz',(92,56,34),112,.08,None),('ahsap',(116,74,44),110,.05,None),('kirmizi',(166,36,28),100,.1,None),('sise0',(74,40,14),62,0,None),('sise1',(24,54,30),62,0,None),('sise2',(168,112,44),62,0,None),('sise3',(150,164,160),62,0,None),('cam',(150,166,166),62,0,None),('kahve',(44,26,16),70,0,None),('havlu',(214,212,200),220,.05,None),('kagit',(226,222,206),205,.05,None),('formika',(208,204,186),96,.12,None),('kapi',(86,104,100),130,.15,None),('mantar',(156,120,78),220,0,None))
@@ -57,12 +57,15 @@ cizim('isik',3500,620,300,100,(255,214,140),lambda d,e,k:e.rectangle([0,0,300,10
 cizim('cikis',3500,840,300,110,(24,60,40),lambda d,e,k:(d.text((150,55),'EXIT',font=Fk(80),fill=(170,255,190),anchor='mm'),e.text((150,55),'EXIT',font=Fk(80),fill=250,anchor='mm')),120)
 A[:,:,3]=np.where((A[:,:,3]>40)&(A[:,:,3]<62),62,A[:,:,3]);cv2.imwrite(K+'T_BR_Esya.png',A[:2048])
 def bol(ad,a,b,k=2): x,y,w,h=Y[ad];return((x+k+min(max(a,0),1)*(w-2*k))/4096,(y+k+min(max(b,0),1)*(h-2*k))/2048)
-exec(h0[h0.index('exec(k0[k0.index("def don(a)")'):h0.index("izgara('terra'")])
+exec(h0[h0.index('exec(k0[k0.index("def don(a)")'):h0.index("dose_('terra'")])
 # ---- kabuk
 izgara('karo',(-HX,-HY,0),(1,0,0),(0,1,0),2*HX,2*HY,1.2,False);izgara('tavan',(-HX,HY,ZT),(1,0,0),(0,-1,0),2*HX,2*HY,1.2)
-izgara('lambri',(-HX,-HY,0),(1,0,0),(0,0,1),7.4,ZT,.8,False);izgara('briket',(-HX+7.4,-HY,0),(1,0,0),(0,0,1),2*HX-7.4,ZT,.8,False)
-izgara('briket',(HX,HY,0),(-1,0,0),(0,0,1),2*HX,ZT,.8,False);izgara('briket',(HX,-HY,0),(0,1,0),(0,0,1),2*HY,ZT,.8,False);izgara('briket',(-HX,HY,0),(0,-1,0),(0,0,1),2*HY,ZT,.8,False)
-[ku(c,s,'koyu') for c,s in(((0,HY-.01,.05),(2*HX,.02,.10)),((HX-.01,0,.05),(.02,2*HY,.10)),((-HX+.01,-.7,.05),(.02,4.8,.10)))]
+dose_('lambri',(-HX,-HY,0),(1,0,0),(0,0,1),7.4,ZT,1.34,1.45)
+def briket(o,u,L):                                                          # iki tonlu briket (resim): altı zeytin, üstü krem; süpürgelik lastik
+    o=np.array(o,float);dose_('briket_a',o,u,(0,0,1),L,.8,.8,.8);dose_('briket_b',o+(0,0,.8),u,(0,0,1),L,.4,.8,.8);dose_('briket',o+(0,0,1.2),u,(0,0,1),L,ZT-1.2,.8,.8)
+briket((-HX+7.4,-HY,0),(1,0,0),2*HX-7.4);briket((HX,HY,0),(-1,0,0),2*HX);briket((HX,-HY,0),(0,1,0),2*HY);briket((-HX,HY,0),(0,-1,0),2*HY)
+for o,u,L in(((HX,HY-.012,0),(-1,0,0),2*HX),((HX-.012,-HY,0),(0,1,0),2*HY),((-HX+.012,1.6,0),(0,-1,0),4.7)): dose_('supurgelik',o,u,(0,0,1),L,.12,1.5,.12)
+q([(3.1,.2,ZT-.004),(3.7,.2,ZT-.004),(3.7,-.4+.0,ZT-.004),(3.1,-.4,ZT-.004)],[bol('menfez',*t) for t in((0,0),(1,0),(1,1),(0,1))]);res('anahtar',[(-HX+.012,1.50,1.18),(-HX+.012,1.36,1.18),(-HX+.012,1.36,1.315),(-HX+.012,1.50,1.315)])
 ku((HX-.14,-HY+.14,ZT/2),(.28,.28,ZT),'gri');ku((-HX+7.4,-HY+.03,ZT/2),(.08,.07,ZT),'ceviz')
 # kapı (-X, y 2,19) ve çıkış tabelası
 ku((-HX+.03,2.19,1.05),(.06,1.06,2.14),'koyu');ku((-HX+.05,2.19,1.04),(.05,.94,2.06),'kapi');ku((-HX+.09,1.80,1.02),(.05,.05,.14),'celik');ku((-HX+.078,2.19,.26),(.01,.80,.40),'celik')
@@ -123,9 +126,9 @@ tor((-3.0,HY-.05,1.73),(0,-1,0),[(0,.25,'siyah'),(.03,.25,'siyah'),(.031,.225,'m
 ISK=[];LX=((-3.1,-1.35),(-1.3,-1.35),(.5,-1.35),(-.45,1.62),(2.0,1.6))
 for x,y in LX:
     boru([(x,y,ZT),(x,y,2.13)],.006,'siyah',5);tor((x,y,2.14),(0,0,-1),[(0,.03,'pirinc'),(.04,.045,'pirinc'),(.05,.06,'amber'),(.09,.15,'amber'),(.15,.18,'amber'),(.20,.165,'amber'),(.20,.155,'isik'),(.12,.10,'isik'),(.10,.002,'isik')],'amber',20);ISK.append((x,y,1.90,1.))
-ku((3.3,-.4,ZT-.012),(1.2,.30,.02),'beyaz')
+ku((3.3,-1.1,ZT-.012),(1.2,.30,.02),'beyaz')
 print('köşe',len(V),'üçgen',sum(len(f)-2 for f in F));k1=k0[k0.index("me=bpy.data.meshes.new('AO')"):];exec(k1[:k1.index("json.dump")].replace("SM_AO_Oda","SM_BR_Oda").replace("M_AO_Esya","M_BR_Esya").replace("/tmp/t/ao.blend","/tmp/t/br.blend"))
-json.dump(ISK+[(-2.6,BY+.32,2.20,.45),(-.1,BY+.32,2.20,.45),(3.3,-.4,2.80,.55)],open('/tmp/t/br_isik.json','w'))
+json.dump(ISK+[(-2.6,BY+.32,2.20,.45),(-.1,BY+.32,2.20,.45),(3.3,-1.1,2.80,.55)],open('/tmp/t/br_isik.json','w'))
 # dışarıdaki tabela: kapının yanında duvara vidalı boyalı tahta, üstünde küçük lamba (SM_BR_Tabela; yer: kapı ortası, yüz -X)
 V.clear();F.clear();U.clear();ku((-.03,0,2.62),(.05,1.66,.52),'ceviz');res('tabela',[(-.057,.80,2.38),(-.057,-.80,2.38),(-.057,-.80,2.86),(-.057,.80,2.86)]);boru([(0,0,2.98),(-.22,0,3.02),(-.26,0,2.97)],.010,'siyah',6);tor((-.26,0,3.0),(0,0,-1),[(0,.03),(.03,.05),(.08,.10),(.078,.09,'isik'),(.05,.002,'isik')],'siyah',14)
 exec(k1[:k1.index("json.dump")].replace("SM_AO_Oda","SM_BR_Tabela").replace("M_AO_Esya","M_BR_Esya").replace("/tmp/t/ao.blend","/tmp/t/brt.blend"))

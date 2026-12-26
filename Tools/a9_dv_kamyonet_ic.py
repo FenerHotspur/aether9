@@ -11,7 +11,7 @@ def dose(p,W,H,y=.35):                                                          
     for _ in range(int(9*W*H/(w*h))+6):
         x,yq=int(rg.integers(-w//2,W-w//2)),int(rg.integers(-h//2,H-h//2));q=p[::int(rg.choice([1,-1])),::int(rg.choice([1,-1]))];x0,y0=max(x,0),max(yq,0);x1,y1=min(x+w,W),min(yq+h,H);c=(slice(y0-yq,y1-yq),slice(x0-x,x1-x));T[y0:y1,x0:x1]+=q[c]*m[c]**2;S[y0:y1,x0:x1]+=m[c]**2
     return T/S
-ze=oku_('zemin')[20:235,30:225];renk=np.float32((74,90,84));bz=dose(ze,1024,512);bz=bz/bz.mean((0,1))*renk;bz=bz+(bz-cv2.GaussianBlur(bz,(0,0),30))*.7;by=dose(oku_('boya')[0:110,20:260],700,300);by=by/by.mean((0,1))*renk;by=by+(by-cv2.GaussianBlur(by,(0,0),24))*.9
+ze=oku_('zemin')[20:235,30:225];renk=np.float32((78,92,90));bz=dose(ze,1024,512);bz=bz/bz.mean((0,1))*renk;bz=bz+(bz-cv2.GaussianBlur(bz,(0,0),30))*.15;by=dose(oku_('boya')[0:110,20:260],700,300);by=by/by.mean((0,1))*renk;by=by*.55+cv2.GaussianBlur(by,(0,0),24)*.45
 ikoy('i_boya',by,1004,334,pg(by,128));hs=oku_('hasir')[60:230,20:360];hs=np.concatenate([hs,hs[:,::-1]],1);ikoy('i_hasir',hs*1.25,1004,638,215)
 # zemin: preslenmiş oluklar, ayak yerinde kir ve sürtünme
 zt=bz.copy();H_,W_=zt.shape[:2];yy,xx=np.mgrid[:H_,:W_].astype('f')
@@ -20,36 +20,15 @@ for c in range(10):
     if 400<x<620: continue
     d=np.hypot(np.maximum(np.abs(yy-H_*.5)-150,0),xx-x);zt*=(1-.34*np.exp(-((d-20)/6)**2)*np.where(xx<x,1,-.6))[...,None];zt*=(1-.10*(d<18))[...,None]
 kir=np.clip(g(H_,W_,26)*.5+.35-np.abs(yy/H_-.5)*.3,0,1)[...,None]*.55;zt=zt*(1-kir)+np.float32((46,58,72))*kir;ikoy('i_zemin',zt,0,874,pg(zt,150))
-# göğüs: 1,77 m x 0,232 m
-GW,GH=1600,210;gg=cv2.resize(np.concatenate([by,by[:,::-1]],1),(GW,GH)).copy();ga=np.full((GH,GW),120.,'f');GX=lambda y:(.885-y)/1.77*GW;GZ=lambda z:(1.062-z)/.232*GH
-DIAL=(('MPH',.40,.948,.066),('FUEL',.690,1.003,.036),('TEMP',.200,1.003,.036),('OIL',.690,.893,.036),('AMPS',.200,.893,.036))
-im=Image.fromarray(np.uint8(np.clip(gg,0,255)));Q=3;im=im.resize((GW*Q,GH*Q),Image.LANCZOS);d=ImageDraw.Draw(im);KY=(34,42,40);AC=(116,134,128)
-def cer(y0,y1,z0,z1,r=9):
-    b=[GX(y0)*Q,GZ(z1)*Q,GX(y1)*Q,GZ(z0)*Q];d.rounded_rectangle([b[0]+4,b[1]+4,b[2]+4,b[3]+4],r*Q,outline=AC,width=4);d.rounded_rectangle(b,r*Q,outline=KY,width=6)
-def vida(y,z): x,q=GX(y)*Q,GZ(z)*Q;d.ellipse([x-15,q-15,x+15,q+15],fill=(120,128,126),outline=(30,34,34),width=3);d.line([x-9,q-6,x+9,q+6],fill=(24,26,26),width=4)
-def etk_(s,y,z,w=.074): x,q=GX(y)*Q,GZ(z)*Q;e=w/1.77*GW*Q/2;d.rectangle([x-e,q-19,x+e,q+19],fill=(26,28,28),outline=(90,98,94),width=2);d.text((x,q),s,font=F_(34),fill=(206,214,208),anchor='mm')
-cer(.815,.075,.848,1.048);[vida(y,z) for y in(.795,.095) for z in(.862,1.034)];cer(-.33,-.82,.856,1.046,14);[vida(y,z) for y in(-.02,-.29) for z in(.862,1.034)]
-for s,y,z in(('CHOKE',.782,1.012),('LIGHTS',.782,.948),('WIPERS',.782,.884) ,('HEATER',-.06,1.022),('FAN',-.16,1.022),('BEACON',-.26,1.022)): etk_(s,y,z)
-x,q=GX(-.155)*Q,GZ(.905)*Q;d.rectangle([x-270,q-44,x+270,q+44],fill=(26,28,28),outline=(110,118,112),width=3);d.text((x,q-16),'SPACEFLIGHT OPERATIONS',font=F_(38),fill=(206,214,208),anchor='mm');d.text((x,q+22),'VEHICLE 08.  RETURN KEYS TO ROSA.',font=F_(28),fill=(206,214,208),anchor='mm')
-def kad(ad,y,z,r):
-    cx,cy,R_=GX(y)*Q,GZ(z)*Q,r/1.77*GW*Q;ky=(GH/.232)/(GW/1.77);buy=ad=='MPH';N_=9 if buy else 5;A0,A1=(-135,135) if buy else (-60,60);T0=[str(10*i) for i in range(9)] if buy else {'FUEL':['E','','½','','F'],'TEMP':['C','','','','H'],'OIL':['0','','30','','60'],'AMPS':['-','','0','','+']}[ad]
-    P=lambda a,k:(cx+R_*k*math.sin(math.radians(a)),cy-R_*k*ky*math.cos(math.radians(a)));d.ellipse([cx-R_,cy-R_*ky,cx+R_,cy+R_*ky],fill=(20,22,22))
-    for i in range((N_-1)*(5 if buy else 2)+1): a=A0+(A1-A0)*i/((N_-1)*(5 if buy else 2));b=i%(5 if buy else 2)==0;d.line([P(a,.95),P(a,.80 if b else .88)],fill=(206,222,226),width=6 if b else 3)
-    for i,t in enumerate(T0): d.text(P(A0+(A1-A0)*i/(N_-1),.62 if buy else .60),t,font=F_(46 if buy else 34),fill=(206,222,226),anchor='mm')
-    d.text((cx,cy+R_*ky*(.40 if buy else .42)),ad,font=F_(34 if buy else 28),fill=(180,196,200),anchor='mm')
-    if buy: d.rectangle([cx-62,cy+R_*ky*.56,cx+62,cy+R_*ky*.56+38],fill=(10,10,10),outline=(120,124,120),width=2);d.text((cx,cy+R_*ky*.56+19),'48 217',font=F_(34),fill=(214,220,216),anchor='mm')
-[kad(*t) for t in DIAL]
-gg=np.asarray(im.resize((GW,GH),Image.LANCZOS)).astype('f');gg=gg*(1+.05*g(GH,GW,1.1))[...,None]
-for _ in range(26):                                                            # kenarda dökülmüş boya
-    x,y=int(rg.integers(0,GW)),int(rg.choice([rg.integers(0,16),rg.integers(GH-16,GH)]));cv2.ellipse(gg,(x,y),(int(rg.integers(3,14)),int(rg.integers(2,6))),float(rg.uniform(-20,20)),0,360,(44,62,92),-1,cv2.LINE_AA)
-ikoy('i_gogus',gg,0,1390,ga)
+# göğüs: resmin kendisi (1,77 x 0,27 m), üstünde krem kadranlar. DIAL: ad, y, z, yarıçap; ibrelerin oyundaki yeri aynı sayılardandır (A9ExpeditionWalk.cpp Rides[3])
+GZ0,GZ1=.796,1.066;gg=oku_('gogus');ikoy('i_gogus',gg*1.12,0,1390,pg(gg,120))
+DIAL=(('hiz',.511,.9386,.074),('yakit',.658,.983,.044),('isi',.362,.983,.044),('yag',.650,.885,.044),('amper',.365,.886,.044))
+kd=np.concatenate([cv2.resize(oku_('k_'+ad)[22:422,22:422],(330,330),interpolation=cv2.INTER_AREA) for ad,*_ in DIAL[:1]],1);ikoy('i_k_hiz',kd,1540,0,84)
+for n_,(ad,*_) in enumerate(DIAL[1:]): ikoy('i_k_'+ad,cv2.resize(oku_('k_'+ad)[22:422,22:422],(210,210),interpolation=cv2.INTER_AREA),1620+212*(n_%2),1390+212*(n_//2),84)
 # telsiz yüzü, göbek, düz renkler
-im=Image.new('RGB',(960,300),(96,104,104));d=ImageDraw.Draw(im);d.rectangle([4,4,955,295],outline=(40,44,44),width=6);d.rounded_rectangle([250,40,710,170],10,fill=(60,140,236),outline=(30,34,34),width=6);[d.line([270+42*i,120 if i%5 else 96,270+42*i,150],fill=(20,34,70),width=4) for i in range(11)]
-for i,s in enumerate(('55','70','90','120','160')): d.text((290+96*i,74),s,font=F_(40),fill=(16,30,64),anchor='mm')
-d.line([520,46,520,164],fill=(20,20,150),width=6);d.text((480,206),'CAPE HALCYON  BASE RADIO',font=F_(36),fill=(24,28,28),anchor='mm');ikoy('i_radyo',np.asarray(im.resize((480,150),Image.LANCZOS)).astype('f'),0,1604,90)
-gb=oku_('gobek');ikoy('i_gobek',gb*1.05,484,1604,80)
+rd_=oku_('telsiz');ikoy('i_radyo',rd_*1.1,0,1646,pg(rd_,110));gb=oku_('gobek');ikoy('i_gobek',gb*1.05,484,1646,80)
 for i,(ad,c,al) in enumerate((('i_siyah',(24,25,26),78),('i_lastik',(30,32,34),205),('i_krom',(140,146,146),62),('i_celik',(96,102,104),96),('i_pedal',(80,86,88),88),('i_mat',(24,30,34),225),('i_kemik',(176,190,196),110),('i_yesil',(70,86,80),120),('i_kablo',(18,18,20),150))):
-    t=np.float32(c)[None,None]*(1+.06*g(120,140,9)+.04*g(120,140,1.2))[...,None];k_=np.clip(g(120,140,3)-1.9,0,1)[...,None];t=t*(1-k_)+np.float32((40,58,84))*k_ if ad in('i_celik','i_krom','i_pedal','i_yesil') else t+18*k_;ikoy(ad,t,(i%8)*146+744 if i<8 else 744,1604 if i<8 else 1728,al)
+    t=np.float32(c)[None,None]*(1+.06*g(120,140,9)+.04*g(120,140,1.2))[...,None];k_=np.clip(g(120,140,3)-1.9,0,1)[...,None];t=t*(1-k_)+np.float32((40,58,84))*k_ if ad in('i_celik','i_krom','i_pedal','i_yesil') else t+18*k_;ikoy(ad,t,(i%5)*146+744,1646+124*(i//5),al)
 assert (max(v[0]+v[2] for v in IY.values())<=2048 and max(v[1]+v[3] for v in IY.values())<=2048),IY
 cv2.imwrite(K+'T_DV_KamyonetIc.png',IA);ibol=lambda ad,a_,b_:(lambda x,y,w,h:((x+2+min(max(a_,0),1)*(w-4))/2048,1-(y+2+min(max(b_,0),1)*(h-4))/2048))(*IY[ad]);IC=bpy.data.materials.new('DV_KamyonetIc');HR={}
 def ip(o,h=None,etk=''):
@@ -66,15 +45,26 @@ def taban():
     ip(pah(kutu((-1.00,0,.545),(.72,.44,.15),'i_zemin',0),.055,4,.7),lambda c,n:('i_boya',.5-c.y/.9,(-.6-c.x)/.9));[ip(kutu((-1.03,s*.52,.494),(.46,.56,.010),'i_hasir',.003),lambda c,n:('i_hasir',.5+(c.x+1.03)/.46,.5-(abs(c.y)-.52)/.56)) for s in(1,-1)]
     ip(nes('arka',[(-1.735,.88,.48),(-1.735,-.88,.48),(-1.735,-.88,1.12),(-1.735,.88,1.12)],[(0,1,2,3)],'i_boya'));[ip(kutu((-1.19,s*.885,.80),(1.05,.012,.62),'i_boya',0),lambda c,n:('i_boya',(-.66-c.x)/1.06,(1.11-c.z)/.62)) for s in(1,-1)]
 def gogus():
-    P=[(-.655,1.092),(-.800,1.094),(-.862,1.084),(-.889,1.056),(-.886,.850),(-.868,.830),(-.800,.826),(-.655,.850)];m=len(P);V=[(x,y,z) for y in(.885,-.885) for x,z in P];o=nes('gogus',V,[(i,(i+1)%m,m+(i+1)%m,m+i) for i in range(m)]+[tuple(range(m)),tuple(range(m,2*m))],'i_gogus');pah(o,.010,3,.3)
-    ip(o,lambda c,n:('i_gogus',.5-c.y/1.77,(1.062-c.z)/.232) if n.x<-.75 else ('i_boya',.5-c.y/1.8,(-.65-c.x)*2.5))
-    for ad,y,z,r in DIAL: ip(don((-.888,y,z),'x',[(r*1.00,.002),(r*1.10,.002),(r*1.12,-.007),(r*1.06,-.012),(r*.99,-.008)],'i_krom',32,True))
-    for y,z in((.782,.985),(.782,.921),(.782,.858+.006),(-.06,.994),(-.16,.994)): ip(don((-.888,y,z-.004),'x',[(.013,.0),(.013,-.006),(.009,-.010),(.011,-.026),(.008,-.030)],'i_siyah',14))
-    ip(don((-.888,-.26,.990),'x',[(.012,0),(.012,-.006),(.004,-.008),(.0035,-.030),(.006,-.034),(.004,-.038)],'i_krom',12));ip(don((-.889,-.575,1.028),'x',[(.013,0),(.013,-.006),(.009,-.010)],'i_krom',14));[ip(don((-.888,y,1.036),'x',[(.007,0),(.007,-.004),(.003,-.007)],'i_krom',10)) for y in(.545,.255)]
-    ip(kutu((-.845,-.02,.783),(.17,.250,.078),'i_celik',.006),lambda c,n:('i_radyo',.5-(c.y+.02)/.250,.5-(c.z-.783)/.078) if n.x<-.8 else ('i_celik',.5,.5));[ip(don((-.930,y,.768),'x',[(.013,0),(.013,-.010),(.010,-.016)],'i_krom',14)) for y in(.080,-.120)]
-    ip(kutu((-.905,-.300,.930),(.032,.062,.100),'i_siyah',.010));[ip(kutu((-.922,-.300,.945+.009*i),(.003,.042,.0035),'i_celik',0)) for i in range(4)];ip(kutu((-.888,-.300,.975),(.012,.05,.04),'i_celik',.003))
-    ip(yol([(-.905+.013*math.cos(t),-.300+.10*max((t-60)/28,0)**1.5+.013*math.sin(t),.880-.17*math.sin(min(t/88,1)*math.pi*.72)-.0) for t in np.arange(0,88,.7)],.0040,'i_kablo',False,5))
-    ip(yol([(-.99,.42,.935),(-.80,.42,.835),(-.66,.42,.762)],.032,'i_yesil',False,16));ip(yol([(-.945,.455,.920),(-.955,.56,.955)],.0050,'i_krom',False));ip(don((-.955,.560,.955),'y',[(.006,-.004),(.010,.012),(.010,.036),(.007,.042)],'i_siyah',12));ip(kutu((-.84,.66,.808),(.10,.05,.018),'i_siyah',.006))
+    P=[(-.655,1.098),(-.800,1.102),(-.858,1.094),(-.884,1.070),(-.890,1.046),(-.886,.812),(-.868,.792),(-.800,.788),(-.655,.830)];m=len(P);V=[(x,y,z) for y in(.885,-.885) for x,z in P];o=nes('gogus',V,[(i,(i+1)%m,m+(i+1)%m,m+i) for i in range(m)]+[tuple(range(m)),tuple(range(m,2*m))],'i_gogus');pah(o,.008,3,.3)
+    ip(o,lambda c,n:('i_gogus',.5-c.y/1.77,(GZ1-c.z)/(GZ1-GZ0)) if n.x<-.70 else ('i_boya',.5-c.y/1.8,(-.65-c.x)*2.5))
+    for ad,y,z,r in DIAL:
+        ip(don((-.888,y,z),'x',[(r*1.0,.004),(r*1.0,-.0022)],'i_k_'+ad,36),lambda c,n,y=y,z=z,r=r,ad=ad:('i_k_'+ad,.5-(c.y-y)/r*.485,.5-(c.z-z)/r*.485))
+        ip(don((-.888,y,z),'x',[(r*1.00,.002),(r*1.03,.002),(r*1.04,-.007),(r*1.0,-.0125),(r*.93,-.0095),(r*.92,-.002)],'i_krom',36,True))
+    # boru biçimli düğmeler resimde yassı kalmasın: aynı yerlerinden öne çıkarlar
+    PX=lambda u,v:(.885-u/1600*1.77,GZ1-v/250*(GZ1-GZ0))
+    for u,v in((573,79),(724,74),(728,170),(908,171)): y,z=PX(u,v);ip(don((-.888,y,z),'x',[(.012,.0),(.010,-.012),(.0165,-.014),(.0175,-.024),(.013,-.028),(.002,-.0265)],'i_siyah',18))
+    for u,v,dy_,dz in((112,80,.0,-.030),(800,72,-.024,-.004),(886,73,-.020,-.014),(802,166,-.012,0)): y,z=PX(u,v);ip(don((-.888,y,z),'x',[(.011,0),(.011,-.005),(.006,-.008)],'i_krom',14));ip(yol([(-.892,y,z),(-.905,y+dy_*.5,z+dz*.5),(-.920,y+dy_,z+dz)],.0045,'i_krom',False))
+    y,z=PX(113,168);ip(don((-.888,y,z),'x',[(.018,0),(.018,-.008),(.013,-.014),(.013,-.024),(.002,-.026)],'i_krom',18));y,z=PX(1343,62);ip(don((-.888,y,z),'x',[(.015,0),(.014,-.007),(.008,-.010)],'i_krom',16))
+    ip(kutu((-.845,-.03,.742),(.18,.262,.086),'i_celik',.006),lambda c,n:('i_radyo',.5-(c.y+.03)/.262,.5-(c.z-.742)/.086) if n.x<-.8 else ('i_celik',.5,.5));[ip(kutu((-.86,-.03+s*.138,.785),(.05,.006,.10),'i_celik',.002)) for s in(1,-1)]
+    ip(don((-.935,-.142,.763),'x',[(.018,0),(.018,-.014),(.015,-.020)],'i_krom',18));[ip(don((-.935,y,.716),'x',[(.010,0),(.010,-.010),(.008,-.015)],'i_krom',14)) for y in(.034,-.024,-.082)]
+    # mikrofon: askıda; kıvrımlı kablo telsize iner
+    ip(kutu((-.892,-.295,.975),(.010,.060,.060),'i_celik',.004));ip(pah(kutu((-.912,-.300,.915),(.036,.066,.112),'i_siyah',0),.012,3,.7));[ip(kutu((-.9315,-.300,.930+.008*i),(.003,.044,.0034),'i_celik',0)) for i in range(5)];ip(kutu((-.9315,-.300,.876),(.003,.026,.008),'i_kemik',0))
+    CB=[];N_=30*8
+    for i in range(N_+1):
+        t=i/N_;y=-.300+.375*t-.05*math.sin(math.pi*t);z=.858-.150*t-.235*math.sin(math.pi*min(t*1.02,1))**1.0;x=-.915-.018*math.sin(math.pi*t);q=2*math.pi*i/8;r=.0115*min(1,8*t,8*(1-t));CB.append((x+r*math.cos(q),y,z+r*math.sin(q)))
+    ip(yol(CB,.0034,'i_kablo',False,5))
+    ip(yol([(-.99,.42,.935),(-.80,.42,.820),(-.66,.42,.735)],.034,'i_boya',False,18));ip(pah(kutu((-.880,.42,.868),(.10,.085,.075),'i_boya',0,CO(.52)),.012,3,.7))
+    ip(yol([(-.905,.385,.880),(-.930,.31,.905),(-.945,.245,.925)],.0055,'i_krom',False));ip(yol([(-.944,.250,.924),(-.955,.205,.938)],.0105,'i_siyah',False,10));ip(kutu((-.84,.66,.772),(.10,.05,.018),'i_siyah',.006))
 def pedal():
     for y,w,h in((.66,.075,.062),(.47,.075,.062)): ip(yol([(-.665,y,.80),(-.72,y,.74),(-.755,y,.66),(-.800,y,.615)],.008,'i_celik',False));ip(kutu((-.806,y,.612),(.016,w,h),'i_pedal',.007,CO(.55)));[ip(kutu((-.806-.0085*math.cos(.55),y+w*(i-2)/6,.612+.0085*math.sin(.55)),(.003,.005,h*.7),'i_lastik',0,CO(.55))) for i in range(5)]
     ip(kutu((-.775,.295,.585),(.012,.052,.150),'i_lastik',.005,CO(.62)))
