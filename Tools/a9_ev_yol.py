@@ -4,10 +4,10 @@ import cv2,numpy as np,sys
 K='/home/claude/aether9/Kaynak_Varliklar/Paket/Ev/T_EV_Yol.png';e=cv2.imread(sys.argv[1],-1).astype('f');N=1024;r=np.random.default_rng(70);yy,xx=np.mgrid[0:N,0:N].astype('f')
 def g(sx,sy=None):
     sy=sy or sx;f=np.fft.rfft2(r.normal(0,1,(N,N)));a=np.fft.irfft2(f*np.exp(-2*np.pi**2*((np.fft.rfftfreq(N)[None]*sx)**2+(np.fft.fftfreq(N)[:,None]*sy)**2)),s=(N,N)).astype('f');return a/a.std()
-c=np.float32((143,150,157))*np.ones((N,N,1),'f');c*=(1+.045*g(60)+.035*g(18)+.028*g(5))[...,None]
-tas=g(1.15);c*=(1+.10*np.clip(tas,-2,2.4))[...,None];ko=np.clip(g(1.5)-1.55,0,1)[...,None];c=c*(1-.42*ko);be=np.clip(g(1.3)-1.75,0,1)[...,None];c=c*(1-.5*be)+np.float32((196,204,210))*.5*be                       # açık ve koyu taneler
+c=np.float32((134,146,154))*np.ones((N,N,1),'f');c*=(1+.045*g(60)+.035*g(18)+.028*g(5))[...,None]
+tas=g(.75);c*=(1+.050*np.clip(tas,-2,2.4))[...,None];ko=np.clip(g(1.0)-2.0,0,1)[...,None];c=c*(1-.24*ko);be=np.clip(g(.9)-2.1,0,1)[...,None];c=c*(1-.35*be)+np.float32((196,204,210))*.35*be                       # açık ve koyu taneler
 m=N/9.;X=(xx-N/2)/m
-iz=sum(np.exp(-((np.abs(X)-a)/.26)**2) for a in(.95,2.45));ya=np.exp(-((np.abs(X)-1.7)/.24)**2);c*=(1-.055*iz*(1+.3*g(3,70))-.10*ya*np.clip(1+.5*g(8,60),0,2))[...,None]      # tekerlek izi, ortada yağ koyuluğu
+iz=sum(np.exp(-((np.abs(X)-a)/.26)**2) for a in(.95,2.45));ya=np.exp(-((np.abs(X)-1.7)/.24)**2);c*=(1-.055*iz*(1+.3*g(3,70))-.13*ya*np.clip(1+.5*g(8,60),0,2))[...,None]      # tekerlek izi, ortada yağ koyuluğu
 for _ in range(46):
     x,y=N/2+r.choice((-1,1))*(1.7+r.normal(0,.30))*m,r.uniform(0,N);R_=r.uniform(1.5,6);d=np.hypot(xx-x,(np.abs(yy-y)+0));c*=(1-r.uniform(.12,.34)*np.exp(-(d/R_)**2.4))[...,None]
 cat=np.zeros((N,N),'f')
@@ -17,7 +17,7 @@ def catlak(x,y,t,n,k,dal=1):
         for o in(-N,0,N): cv2.line(cat,(int(x*8),int((y+o)*8)),(int(x2*8),int((y2+o)*8)),float(k*r.uniform(.45,1)),1,cv2.LINE_AA,3)
         x,y=x2,y2
         if dal and r.random()<.05: catlak(x,y,t+r.choice((-1,1))*r.uniform(.6,1.3),int(n*.4),k*.7,0)
-for _ in range(9): catlak(r.uniform(N*.18,N*.82),r.uniform(0,N),r.choice((0,np.pi/2))+r.normal(0,.35),int(r.integers(18,60)),r.uniform(.5,1.))
+for _ in range(13): catlak(r.uniform(N*.18,N*.82),r.uniform(0,N),r.choice((0,np.pi/2))+r.normal(0,.35),int(r.integers(18,60)),r.uniform(.5,1.))
 ge=cv2.GaussianBlur(cat,(0,0),1.6);c*=(1-.62*np.clip(cat,0,1)-.16*np.clip(ge*2,0,1))[...,None]
 as_=np.clip(1.35*g(1.0)*.18+.80+.16*g(9),0,1)                                          # boyanın aşınması
 def cizgi(x0,w,ren,k=.9):
