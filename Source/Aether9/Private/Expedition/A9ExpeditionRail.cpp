@@ -20,8 +20,8 @@ namespace
 	constexpr double RailBack = 400.0;
 	constexpr double StopTown = 158.0, StopBase = 4850.0;                        // m: lokomotifin durduğu yer
 	const FVector2D RailBaseGate(121.0, -70.6);                                 // üssün güneydoğu köşesi: yükleme sahasına çıkan kapı
-	// Port Halcyon istasyonu: peron S 60..165,6; hattın sağında (W < 0). Bina ortası S 112, iç duvarı W -8,6 (Tools/a9_dm_gar.py, a9_dm_peron.py)
-	constexpr double StaA = 60.0, StaLen = 105.6, StaMid = 112.0, StaWall = 8.6, StaUp = 0.355;
+	// Port Halcyon istasyonu: peron S 55..160,6; hattın sağında (W < 0). Bina ortası S 107, iç duvarı W -8,6 (Tools/a9_dm_gar.py, a9_dm_peron.py)
+	constexpr double StaA = 55.0, StaLen = 105.6, StaMid = 107.0, StaWall = 8.6, StaUp = 0.355;
 	/** Peronda mı? Up: balastın üstünden yükseklik. */
 	bool OnStation(double S, double W, double& Up)
 	{
@@ -222,7 +222,7 @@ void AA9ExpeditionController::LayRail(double S)
 		const FVector L = Chord(K * WoodLen, (K + 1) * WoodLen, 0.0, -0.60, Way);
 		At[1 + Seed % 6].Add(FTransform(FRotator(0.0, -Way, 0.0), L));
 		double Back = 0.0;
-		const FVector R = Chord((K + 1) * WoodLen, K * WoodLen, (K + 1) * WoodLen > StaA - 8.0 && K * WoodLen < StaA + StaLen + 8.0 ? -35.5 : 0.0, -0.60, Back);
+		const FVector R = Chord((K + 1) * WoodLen, K * WoodLen, (K + 1) * WoodLen > StaA - 6.0 && K * WoodLen < StaA + StaLen + 6.0 ? -35.5 : 0.0, -0.60, Back);
 		At[1 + (Seed / 6 + 1 + Seed % 6) % 6].Add(FTransform(FRotator(0.0, -Back, 0.0), R));
 		if ((K & 1) == 0) { const FVector T = Chord(K * WoodLen, (K + 2) * WoodLen, 6.9, -0.60, Way); At[7].Add(FTransform(FRotator(0.0, -Way, 0.0), T)); At[8].Add(FTransform(FRotator(0.0, -Way, 0.0), T)); }
 	}
@@ -351,7 +351,8 @@ void AA9ExpeditionController::PutOnRail(double S, double W, bool bBack)
 FString AA9ExpeditionController::RailText(float K)
 {
 	if (K > 0.f) { Tr.bOut = false; Tr.Way = 1; Tr.Stops = 0; Tr.Wait = 0.0; Tr.V = RailCruise; Tr.S = K; }      // sınama: treni K. metreye koyar
-	if (K < 0.f) { Tr.Wait = FMath::Min(Tr.Wait, 0.5); }                          // beklemeyi bitirir
+	if (K < -1.f) { Tr.bOut = false; Tr.Way = -1; Tr.Stops = 1; Tr.Wait = 0.0; Tr.V = RailCruise; Tr.S = -K; }         // ters yönde: kasabaya girer
+	else if (K < 0.f) { Tr.Wait = FMath::Min(Tr.Wait, 0.5); }                          // beklemeyi bitirir
 	const FVector Me = InTunnelFrame(WalkAt);
 	double S, W;
 	RailFind(Me.X, Me.Y, S, W);
