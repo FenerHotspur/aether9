@@ -103,7 +103,6 @@ void AA9ExpeditionController::SitToType()
 	if (!TypeInput) { TypeInput = CreateWidget<UA9TypeKeys>(GetWorld()->GetFirstPlayerController(), UA9TypeKeys::StaticClass()); }
 	if (TypeInput) { TypeInput->Typed.Reset(); TypeInput->Pressed.Reset(); TypeInput->SetVisibility(ESlateVisibility::HitTestInvisible); if (!TypeInput->IsInViewport()) { TypeInput->AddToViewport(1); } }
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.8f, 0.6f);
-	if (!TypeHum) { TypeHum = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_TE_Motor")); }
 	UE_LOG(LogA9Type, Display, TEXT("[A9] DAKTILO basina gecildi: satir %d, sutun %d"), Tw.Row, Tw.Col);
 }
 
@@ -192,7 +191,7 @@ void AA9ExpeditionController::StrikeKey(TCHAR C)
 		L[Tw.Col] = C; ++Tw.Letters;
 		Tw.Hit = 0.f;
 		Tw.Fresh.Add({ C, Tw.Col, Tw.Row, FMath::FRandRange(0.74f, 1.f) });
-		PlayOne(*FString::Printf(TEXT("%sSW_TE_Vur_%d"), Dir, FMath::RandRange(0, 4)), FMath::FRandRange(0.62f, 0.80f), FMath::FRandRange(0.96f, 1.05f));
+		PlayOne(*FString::Printf(TEXT("%sSW_TE_Vur_%d"), Dir, FMath::RandRange(0, 4)), FMath::FRandRange(0.70f, 1.0f), FMath::FRandRange(0.97f, 1.03f));
 		A9Gamepad::Kick(this, 0.16f, 0.03f, false);
 	}
 	else { PlayOne(*(FString(Dir) + TEXT("SW_TE_Bosluk")), 0.75f, FMath::FRandRange(0.97f, 1.04f)); }
@@ -230,7 +229,7 @@ void AA9ExpeditionController::TickTypewriter(float Dt)
 		{
 			UStaticMeshComponent* C = AddRoomPart(Name, Here, TypeYaw);
 			if (!C) { UE_LOG(LogA9Type, Error, TEXT("[A9] EKSIK MODEL: %s"), Name); }
-			else { C->SetCustomPrimitiveDataFloat(0, 1.f); }
+			else { C->SetCustomPrimitiveDataFloat(0, TypePart.Num() < 2 ? 0.74f : 1.f); }
 			TypePart.Add(C);
 		}
 		bReplyHere = A9Post::Latest(ReplyNow, ReplyWait);
@@ -427,5 +426,5 @@ FString AA9ExpeditionController::TypeTest(int32 K)
 	if (K == 3) { StandFromType(); }
 	if (K == 4) { Tw.bPad = true; }
 	if (K == 5) { ReplyWait = 0.f; }
-	return FString::Printf(TEXT("DAKTILO acik %d, satir %d sutun %d, harf %d, kuyruk %d, kagit %.3f, odak %d, parca %d, zarf %d okundu %d"), bTyping ? 1 : 0, Tw.Row, Tw.Col, Tw.Letters, Tw.Queue.Num(), Tw.Feed, TypeInput && TypeInput->HasUserFocus(GetWorld()->GetFirstPlayerController()) ? 1 : 0, TypePart.Num(), bReplyHere ? 1 : 0, ReplyNow.bRead ? 1 : 0);
+	return FString::Printf(TEXT("DAKTILO acik %d, satir %d sutun %d, harf %d, kuyruk %d, kagit %.3f, odak %d, parca %d, zarf %d okundu %d yakin %d"), bTyping ? 1 : 0, Tw.Row, Tw.Col, Tw.Letters, Tw.Queue.Num(), Tw.Feed, TypeInput && TypeInput->HasUserFocus(GetWorld()->GetFirstPlayerController()) ? 1 : 0, TypePart.Num(), bReplyHere ? 1 : 0, ReplyNow.bRead ? 1 : 0, NearReply() ? 1 : 0);
 }

@@ -1,0 +1,34 @@
+Create an exceptionally photorealistic 1960–1969 American railway environment and 3D asset reference collection set along the Florida and U.S. East Coast networks, captured on 1960s Kodak color film in crisp 4K/8K UHD resolution for Unreal Engine 5 production.
+
+LOCOMOTIVES (Multi-angle turnaround: side, front, rear, 3/4):
+- EMD E8/E9 diesel-electric passenger locomotive in Florida East Coast Railway (FEC) livery: bright yellow body, red nose stripes, fluted stainless steel skirting, bulldog nose, twin sealed-beam headlights, number boards, porthole windows, 6-axle passenger bogies, Janney knuckle couplers, MU hoses, and diesel exhaust soot on roof vents.
+- EMD GP30/GP35 road-switcher freight locomotive in Seaboard Coast Line (SCL) livery: weathered matte black with bold yellow safety stripes and handrails, stepped cab roof, dynamic brake blister, radiator grilles, Blomberg B-B trucks, pilot plows, chipped paint, and grease on undercarriage.
+- EMD F7A cab-unit freight locomotive in Atlantic Coast Line / early SCL-inspired livery: dark charcoal with faded gold trim, stainless steel intake grilles, side porthole windows, roof cooling fans, and weathered oxidation.
+
+PASSENGER CARS (Budd-style fluted stainless steel):
+- Streamlined passenger coach, dining car with kitchen exhaust vents, Pullman sleeping car with small compartment windows and faded red/yellow band, and rounded boat-tail observation lounge car with wraparound panoramic windows and incandescent tail marker lamp. Detailed pleated rubber diaphragms, vestibules, fold-down steps, 4-wheel passenger bogies, disc/tread brakes, and steam heat lines.
+
+FREIGHT ROLLING STOCK:
+- 40-ft oxide-red SCL steel boxcar with sliding door, roofwalk, grab irons, and Bettendorf trucks.
+- Ribbed industrial-gray 1960s steel covered hopper with roof hatches, discharge chutes, and chalked yard markings.
+- Riveted/welded black steel tank car (UTLX) with expansion dome, safety platform, pressure valves, and heavy grease drips.
+- Steel-frame wooden-deck flatcar loaded with weathered timber crates and strapped industrial machinery with chains and stake pockets.
+- Classic oxide-red FEC steel cupola caboose with yellow handrails, chimney stack, corner marker lamps, and end ladders.
+
+TRACKS, TURNOUTS & TRACKSIDE HARDWARE:
+- Standard-gauge (4 ft 8.5 in) weathered jointed steel 132 RE T-rails with bolted fishplates/angle bars, creosote-soaked hardwood crossties with grain checking, rusted cast-iron tie plates, cut spikes, spring rail anchors, and crushed Florida limestone/granite ballast bed with centerline oil staining.
+- Right-hand wooden-tie turnout with tapered switch points, slide plates, cast manganese steel frog, guardrails, connecting rods, and weathered red-and-yellow manual ground-throw target switch stand with incandescent lamp.
+- Heavy-timber plank grade crossing module with flangeways, vintage black-and-white crossbuck sign with rusted dual incandescent red flashing lights and cast-iron bell, concrete whistle post ("W"), and cast-iron milepost ("FEC MP 320").
+
+STATION EXTERIOR, PLATFORM & PROPS:
+- 1960s Florida Mediterranean Revival passenger depot (St. Augustine style): sun-faded cream stucco with humidity staining, terracotta barrel-tile hipped roof, arched covered colonnade, dark green wooden sash windows and paneled double doors, hanging station signboard, and rusted gooseneck incandescent lamps.
+- Modular poured concrete passenger platform slab with expansion joints, chipped curbs, and faded yellow safety edge striping; cantilevered riveted green-painted steel canopy shelter with corrugated roof and hanging globe lamps; raised timber-and-concrete freight loading dock with wooden ramp and sliding cargo doors.
+- Platform props: dark-green wooden-slat and cast-iron scroll-leg bench, four-wheel wood-deck baggage express cart loaded with scuffed 1960s leather suitcases, analog chalkboard/slot-letter departure board, double-sided hanging Seaboard clock, red-and-aluminum glass-door telephone booth with rotary payphone, olive-green riveted trash bin, and vintage red glass-bottle Coca-Cola vending machine.
+
+WAITING ROOM INTERIOR ASSETS:
+- Dark walnut and frosted-glass ticket booth window with tarnished brass security grille and "TICKETS" transom sign, cream-and-terracotta speckled terrazzo floor slab with brass divider strips, double-sided solid dark oak pew bench with cast-iron brackets, slow-turn brass ceiling fan and milk-glass globe pendant light, framed faded 1960s Florida East Coast / Atlantic Coast Line route map, wall-mounted tarnished brass coat/luggage rack, and porcelain water fountain.
+
+VISUAL QUALITY & STRICT CONSTRAINTS:
+- Physically accurate PBR-ready materials: brushed stainless steel anisotropy, oxidized rust streaks, sun-faded flaking paint, dark axle grease, diesel soot, cracked stucco, aged splintered timber, worn glossy railheads, and realistic glass reflections.
+- Natural overcast daylight (asset reference sheets) or crisp humid Florida sunlight (master station yard scene with palm trees and utility poles).
+- Strict 1960–1969 historical accuracy: NO modern locomotives, NO contemporary passenger trains, NO concrete ties, NO Pandrol clips, NO futuristic designs, NO modern LED displays, NO split AC units, NO modern vehicles.
