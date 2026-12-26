@@ -60,7 +60,7 @@ cizim('t_ars',1068,1182,420,120,(222,218,200),etk(('RECORDS','PLEASE WIPE YOUR F
 for i,s in enumerate(('A - F','G - L','M - R','S - Z')): cizim('ck%d'%i,1492+i*124,1182,120,60,(228,222,202),lambda d,e,k,s=s:d.text((60,30),s,font=Fk(26),fill=(40,40,46),anchor='mm'),180)
 cizim('saat',1992,1182,300,300,KREM,saat('CAPE',7,20),70)
 # ---- yüzeyler
-blk=np.float32((132,150,146))[None,None]*(1+.03*ncd(508,508,1.3)+.022*ncd(508,508,40))[...,None]*np.ones((508,508,1),'f')
+blk=np.float32((146,164,160))[None,None]*(1+.03*ncd(508,508,1.3)+.022*ncd(508,508,40))[...,None]*np.ones((508,508,1),'f')
 for j in range(8):
     y=round(j*63.5);blk[y:y+2]*=.70;blk[y+2:y+4]*=1.12
     for i in range(4): x=int(i*127+(j%2)*63.5)%508;blk[y:y+63,x:x+2]*=.74
