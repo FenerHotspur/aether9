@@ -651,6 +651,12 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cab[8];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Patrol;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Motor[9];      // dört devir x (gaz kesik, yük), yol sesi
+	static constexpr int32 RoadLoops = 7;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> RoadLoop[RoadLoops];      // asfalt, toprak, ıslak, fren, lastik, dişli, gevşek parçalar
+	float RoadLevel[RoadLoops] = {};
+	bool bWasHand = false, bWasBrake = false;
+	void DoorSound();
+	void TickRoadSound(float V, float Brake, float Slip, bool bHand, bool bRoad, float Rough, float Load, float Dt);
 	int32 MotorKind = 0, DriveHoles = 0;
 	float MotorLoad = 0.f, CraneStart = 0.f;
 	void StartMotor(int32 Which);

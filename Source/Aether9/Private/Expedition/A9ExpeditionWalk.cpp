@@ -366,6 +366,48 @@ void AA9ExpeditionController::StopMotor(bool bRunDown)
 {
 	if (bRunDown && Motor[0]) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_M%d_Dur"), MotorKind), 1.f); }
 	for (TObjectPtr<UAudioComponent>& C : Motor) { if (C) { C->Stop(); C->DestroyComponent(); C = nullptr; } }
+	for (TObjectPtr<UAudioComponent>& C : RoadLoop) { if (C) { C->Stop(); C->DestroyComponent(); C = nullptr; } }
+}
+
+/** Aracın kapısı: kol, sac, sonra kapanış. Tools/a9_arac_ses.py; 0 minibüs, 1 tanker, 2 otobüs. */
+void AA9ExpeditionController::DoorSound()
+{
+	const int32 Kind = FMath::Clamp(RideNow, 0, 2);
+	PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_KapiAc_%d"), Kind), 0.7f);
+	FTimerHandle Shut;
+	GetWorldTimerManager().SetTimer(Shut, FTimerDelegate::CreateWeakLambda(this, [this, Kind]() { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_KapiKapa_%d"), Kind), 0.9f); }), 0.78f, false);
+}
+
+/**
+ * Motor dışındaki araç sesleri, hepsi sürüşün o anki değerlerinden: zemin (asfalt, toprak, ıslak), fren, tutunmanın sınırındaki lastik, düz dişli birinci ve geri vitesin uğultusu, gevşek parçalar.
+ * Slip: yanal ivme / lastiğin tuttuğu ivme.
+ */
+void AA9ExpeditionController::TickRoadSound(float V, float Brake, float Slip, bool bHand, bool bRoad, float Rough, float Load, float Dt)
+{
+	if (!Motor[0]) { return; }
+	static const TCHAR* const Names[] = { TEXT("Asfalt"), TEXT("Toprak"), TEXT("Islak"), TEXT("Fren"), TEXT("Lastik"), TEXT("Disli"), TEXT("Tikirti") };
+	static_assert(UE_ARRAY_COUNT(Names) == RoadLoops, "ses sayısı");
+	if (!RoadLoop[0]) { for (int32 i = 0; i < RoadLoops; ++i) { RoadLoop[i] = AddLoop(*(FString(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_")) + Names[i])); RoadLevel[i] = 0.f; } }
+	const float Roll = FMath::Clamp(V / 13.f, 0.f, 1.2f);
+	const bool bWet = RainLoop && RainLoop->VolumeMultiplier > 0.03f;
+	const float Slide = bRoad ? FMath::Max(FMath::Clamp((Slip - 0.80f) / 0.20f, 0.f, 1.f) * FMath::Clamp((V - 3.5f) / 3.f, 0.f, 1.f), bHand ? FMath::Clamp((V - 2.f) / 3.f, 0.f, 1.f) : 0.f) : 0.f;
+	const float Whine = DriveGear < 0 ? 0.34f : (DriveGear == 1 ? 0.16f : (DriveGear == 2 ? 0.07f : 0.03f));
+	const float Want[RoadLoops] = {
+		bRoad ? FMath::Pow(Roll, 1.2f) * (bWet ? 0.30f : 0.55f) : 0.f,
+		bRoad ? 0.f : FMath::Pow(Roll, 0.8f) * 0.95f,
+		bRoad && bWet ? FMath::Pow(Roll, 0.9f) * 0.75f : 0.f,
+		Brake * FMath::SmoothStep(0.3f, 2.2f, V) * (1.f - 0.55f * FMath::Min(Roll, 1.f)) * (bWet ? 0.22f : 0.36f),
+		Slide * (bWet ? 0.25f : 0.60f),
+		Whine * FMath::Clamp(V / 2.f, 0.f, 1.f) * (0.45f + 0.55f * Load),
+		FMath::Clamp(Rough * 0.55f + 0.02f, 0.f, 0.6f) * FMath::Clamp(V, 0.f, 1.f) };
+	const float Pitch[RoadLoops] = { 0.80f + 0.35f * Roll, 0.75f + 0.45f * Roll, 0.85f + 0.25f * Roll, 0.86f + 0.10f * FMath::Min(V / 5.f, 1.f), 0.90f + 0.14f * Slide, FMath::Clamp(V * (DriveGear < 0 ? 0.42f : (DriveGear == 1 ? 0.30f : 0.17f)), 0.2f, 2.5f), 0.92f + 0.12f * Roll };
+	for (int32 i = 0; i < RoadLoops; ++i)
+	{
+		if (!RoadLoop[i]) { continue; }
+		RoadLevel[i] = FMath::FInterpTo(RoadLevel[i], Want[i], Dt, Want[i] > RoadLevel[i] ? 9.f : 6.f);
+		RoadLoop[i]->SetVolumeMultiplier(FMath::Max(RoadLevel[i], 0.001f));
+		RoadLoop[i]->SetPitchMultiplier(Pitch[i]);
+	}
 }
 
 /** Marştan sonra motor bir an yükselir, sonra rölantiye oturur; marş kaydındaki eğrinin aynısı. */
@@ -402,7 +444,7 @@ void AA9ExpeditionController::EnterVan(int32 Which)
 {
 	if (bDriving || Which < 0 || Which >= RideCount || !RideMesh[Which]) { return; }
 	RideNow = Which; Van = RideMesh[Which]; VanAt = RideAt[Which]; VanYaw = RideYaw[Which];
-	bDriving = true; DriveV = DriveSteer = DriveGas = 0.0; DriveGear = 1; DriveShift = 0.f; DriveStart = 0.f; DriveAcc = 0.0;
+	bDriving = true; DriveV = DriveSteer = DriveGas = 0.0; DriveGear = 1; DriveShift = 0.f; DriveStart = -1.25f; DriveAcc = 0.0; bWasHand = bWasBrake = false;      // önce kapı kapanır, sonra marş
 	WalkSpeed = FVector::ZeroVector; WalkYaw = 0.f; WalkPitch = -7.f;
 	const FRideSpec& R = Rides[Which];
 	for (int32 i = 0; i < 8; ++i)
@@ -414,8 +456,7 @@ void AA9ExpeditionController::EnterVan(int32 Which)
 	}
 	for (int32 i = 0; i < 5; ++i) { Needle[i] = R.Dial[i] == DialSpeed || R.Dial[i] == DialRpm ? -135.f : -60.f; }
 	Van->SetVisibility(false, false);
-	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.40f, 0.85f);
-	StartMotor(Which);
+	DoorSound();
 	UE_LOG(LogA9Walk, Display, TEXT("[A9] ARAC %d bindi"), Which);
 }
 
@@ -427,7 +468,7 @@ void AA9ExpeditionController::LeaveVan()
 	for (TObjectPtr<UStaticMeshComponent>& C : Cab) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (Van) { Van->SetVisibility(true, false); }
 	StopMotor(true);
-	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.40f, 0.80f);
+	DoorSound();
 	const FRideSpec& R = Rides[RideNow];
 	for (const FVector& Side : { FVector(R.Eye.X, R.Door * (R.Half + 0.78), 0.0), FVector(R.Eye.X, -R.Door * (R.Half + 0.78), 0.0), FVector(R.Nose + 0.9, 0.0, 0.0), FVector(-R.Tail - 0.95, 0.0, 0.0) })
 	{
@@ -443,13 +484,14 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	const FRideSpec& R = Rides[RideNow];
 	const double Base = R.Base, Mass = R.Mass, Power = R.Power;
 	DriveStart += Dt;
+	if (DriveStart >= 0.f && !Motor[0]) { StartMotor(RideNow); }
 	if (DriveTest > 0.f) { DriveTest -= Dt; Gas = DriveTestGas; Turn = DriveTestTurn; }
 	if (DriveStart < 1.1f) { Gas = 0.f; }                                      // marş
 	const double V = FMath::Abs(DriveV);
 	const bool bRoad = OnRoad(VanAt);
 	// Geri vites ancak araç durunca girer; vites değişirken güç 0,35 sn kesilir.
 	const int32 Want = DriveV < -0.05 || (V < 0.25 && Gas < 0.f) ? -1 : (V > 10.0 || (DriveGear == 3 && V > 8.2) ? 3 : (V > 5.0 || (DriveGear == 2 && V > 3.8) ? 2 : 1));
-	if (Want != DriveGear) { DriveGear = Want; DriveShift = 0.35f; if (DriveStart > 1.1f) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.16f, 0.62f); } }
+	if (Want != DriveGear) { DriveGear = Want; DriveShift = 0.35f; if (DriveStart > 1.1f) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Vites_%d"), FMath::RandRange(1, 3)), 0.55f, RideNow == 0 ? 1.f : 0.82f); } }
 	DriveShift = FMath::Max(DriveShift - Dt, 0.f);
 	const bool bBrake = (Gas < 0.f && DriveV > 0.25) || (Gas > 0.f && DriveV < -0.25);
 	const double (&Pull)[4] = R.Pull;
@@ -459,6 +501,9 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 		DriveAir = FMath::Clamp(DriveAir + Dt * (DriveRpm > 400.0 ? 1.2f + 2.4f * static_cast<float>(DriveRpm / 3000.0) : 0.f) - Dt * (bBrake ? 7.f * FMath::Abs(Gas) : 0.f), 0.f, 120.f);
 		if (DriveAir < 60.f) { bHand = true; }
 	}
+	if (bHand != bWasHand) { PlayOne(RideNow != 0 ? TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Hava") : (bHand ? TEXT("/Game/Aether9/Expedition/Audio/SW_DV_ElFren_Cek") : TEXT("/Game/Aether9/Expedition/Audio/SW_DV_ElFren_Birak")), 0.55f); }
+	if (RideNow != 0 && bWasBrake && !bBrake) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Hava"), 0.38f, 1.12f); }      // pedal kalkınca körüklerin havası boşalır
+	bWasHand = bHand; bWasBrake = bBrake;
 	const double Drive = bBrake || DriveShift > 0.f || bHand ? 0.0 : Gas * FMath::Min(Pull[FMath::Max(DriveGear, 0)], Power * 0.8 / FMath::Max(V, 1.0));
 	double Acc = Drive / Mass;
 	const double Resist = (R.Drag * V * V) / Mass + 9.81 * (bRoad ? 0.015 : 0.07) + (FMath::Abs(Gas) < 0.05 ? 0.35 : 0.0) + (bBrake ? 6.5 * FMath::Abs(Gas) : 0.0) + (bHand ? 5.0 : 0.0);
@@ -483,7 +528,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	}
 	if (bHit)
 	{
-		if (V > 1.2) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Metal_2"), FMath::Clamp(static_cast<float>(V) / 8.f, 0.25f, 0.9f), 0.7f); DriveJolt = FMath::Min(static_cast<float>(V) * 0.5f, 3.f); }
+		if (V > 1.2) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Carpma"), FMath::Clamp(static_cast<float>(V) / 8.f, 0.25f, 1.f), RideNow == 0 ? 1.f : 0.85f); DriveJolt = FMath::Min(static_cast<float>(V) * 0.5f, 3.f); }
 		DriveV = 0.0;
 	}
 	else { VanAt = NewAt; VanYaw = NewYaw; }
@@ -493,7 +538,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	{
 		const float Hard = FMath::Clamp(static_cast<float>(V) / 9.f, 0.15f, 1.f);
 		DriveJolt = 2.4f * Hard; DriveV *= 1.0 - 0.06 * Hard;
-		PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Metal_2"), 0.18f + 0.45f * Hard, 0.42f);
+		PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Yay_%d"), FMath::RandRange(1, 3)), 0.30f + 0.65f * Hard, RideNow == 0 ? 1.f : 0.80f);
 		UE_LOG(LogA9Walk, Display, TEXT("[A9] CUKUR tekerlek %d, %.1f m/s"), Down, V);
 	}
 	DriveHoles = Down;
@@ -506,6 +551,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 
 	const double Side = DriveV * DriveV * FMath::Tan(DriveSteer) / Base;      // yanal ivme, sola artı
 	const float Rough = static_cast<float>(FMath::Min(V / 8.0, 1.0)) * (bRoad ? 0.22f : 1.f);
+	TickRoadSound(static_cast<float>(V), bBrake ? static_cast<float>(FMath::Abs(Gas)) : 0.f, static_cast<float>(FMath::Abs(Side) / FMath::Max(R.Grip, 0.1)), bHand, bRoad, Rough, Drive != 0.0 ? FMath::Abs(Gas) : 0.f, Dt);
 	// Araç araziye oturur: ön ve arka dingilin altındaki zemin yüksekliği ve eğimi verir; yokuş aşağı çeker.
 	const FVector Back = VanAt - FRotator(0.0, VanYaw, 0.0).Vector() * Base;
 	const double HereUp = A9Base::GroundUp(VanAt.X, VanAt.Y), Climb = (HereUp - A9Base::GroundUp(Back.X, Back.Y)) / Base;
@@ -1094,7 +1140,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		WalkYaw = FMath::Clamp(WalkYaw, -160.f, 160.f);
 		const float Pedal = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) - (Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis), -1.f, 1.f);
 		TickDrive(Dt, Pedal, Side, Held({ EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Right }));
-		if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna"), 0.8f); }
+		if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_%d"), FMath::Clamp(RideNow, 0, 2)), 0.8f); }
 		if (FMath::Abs(DriveV) < 0.4 && DriveStart > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { LeaveVan(); }
 		if (UA9PadGuide::Wants(this))
 		{
