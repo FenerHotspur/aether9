@@ -100,7 +100,17 @@ public:
 	/** Dünya noktasını etkin kameraya göre çözer. Region: yerel pikselde dışbükey poligon. */
 	static FA9MarkerSolution Solve(const FVector& World, const FVector& CameraLocation, const FQuat& CameraRotation, float HorizontalFovDeg, const FVector2D& Size, const TArray<FVector2D>& Region);
 	/** Hedefe varmak için gereken yatma düzeltmesi (derece; X sağ, Y ileri). */
+	static FVector2D WantedAccel(const FVector2D& OffsetM, const FVector2D& VelocityMps, float AltitudeM, float SinkMps);
 	static FVector2D ComputeDirector(const FVector& OffsetM, const FVector& VelocityMps, const FQuat& CraftRotation, float AltitudeM, float SinkMps);
+	/**
+	 * İniş koridoru: flight director'a uyulursa aracın izleyeceği yol, yarım saniyelik adımlarla (m, araca göre). Yeni fizik değildir;
+	 * aynı yatma sınırı (en çok 12 derece) ve aynı alçalma profili ileri yürütülür. Dönüş: yere varan hız (m/s).
+	 */
+	static FVector PredictPath(const FVector& OffsetM, const FVector& VelocityMps, TArray<FVector>& Out);
+	/** Koridorun kapıları: dünya konumu (cm) ve yarı genişlik (cm). Yalnız yardımlı düzeyde dolar. */
+	struct FGate { FVector At = FVector::ZeroVector; double Half = 0.0; };
+	const TArray<FGate>& Gates() const { return Corridor; }
+	const TArray<FVector>& Path() const { return Way; }
 	static float NormalizeHeading(float Deg);
 
 	FString DebugState() const;
@@ -117,4 +127,7 @@ private:
 	bool bSite = false;
 	bool bSiteIsPad = false;
 	uint8 LastPhase = 0;
+	TArray<FGate> Corridor;
+	TArray<FVector> Way;
+	float CorridorTimer = 0.f;
 };

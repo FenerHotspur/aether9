@@ -92,6 +92,30 @@ namespace
 		return R > L;
 	}
 
+	/** Doğru parçasını dışbükey bölgeye kırpar: koridor camın dışına, panele taşmaz. */
+	bool ClipSeg(const TArray<FVector2D>& Poly, FVector2D& A, FVector2D& B)
+	{
+		FVector2D C = FVector2D::ZeroVector;
+		for (const FVector2D& V : Poly) { C += V; }
+		C /= FMath::Max(Poly.Num(), 1);
+		double T0 = 0.0, T1 = 1.0;
+		const FVector2D D = B - A;
+		for (int32 i = 0; i < Poly.Num(); ++i)
+		{
+			const FVector2D E = Poly[(i + 1) % Poly.Num()] - Poly[i];
+			FVector2D In(-E.Y, E.X);
+			if (FVector2D::DotProduct(In, C - Poly[i]) < 0.0) { In = -In; }
+			const double S0 = FVector2D::DotProduct(In, A - Poly[i]), Sd = FVector2D::DotProduct(In, D);
+			if (FMath::Abs(Sd) < 1.e-9) { if (S0 < 0.0) { return false; } continue; }
+			const double T = -S0 / Sd;
+			if (Sd > 0.0) { T0 = FMath::Max(T0, T); } else { T1 = FMath::Min(T1, T); }
+		}
+		if (T0 >= T1) { return false; }
+		const FVector2D A0 = A;
+		A = A0 + D * T0; B = A0 + D * T1;
+		return true;
+	}
+
 	FString Metres(float M) { return M >= 1000.f ? FString::Printf(TEXT("%.2f KM"), M * 0.001f) : FString::Printf(TEXT("%d M"), FMath::RoundToInt(M)); }
 }
 
@@ -289,6 +313,44 @@ int32 UA9NavigationWidget::NativePaint(const FPaintArgs& Args, const FGeometry& 
 			P.Text(Rows[i].Value, FVector2D(X + 56.0 * U, Y + i * Step), Ivory, 14.f);
 		}
 		if (!S.Status.IsEmpty()) { P.Text(S.Status, FVector2D(X, Y + (Rows.Num() + 0.4) * Step), S.bStatusGood ? Green : Red, 14.f); }
+	}
+
+	// ---- İniş koridoru: yere inen kapılar. 1960'ların optik nişangâhı gibi soluk ışık; yalnız yardımlı düzeyde ----
+	if (Level >= 3 && N->Gates().Num() > 0)
+	{
+		auto Draw3 = [&](const FVector& A3, const FVector& B3, const FLinearColor& C, float W, float A)
+		{
+			FVector Va = Rot.UnrotateVector(A3 - View.Location), Vb = Rot.UnrotateVector(B3 - View.Location);
+			if (Va.X < 20.0 && Vb.X < 20.0) { return; }
+			if (Va.X < 20.0) { Va = FMath::Lerp(Va, Vb, (20.0 - Va.X) / (Vb.X - Va.X)); }
+			if (Vb.X < 20.0) { Vb = FMath::Lerp(Vb, Va, (20.0 - Vb.X) / (Va.X - Vb.X)); }
+			FVector2D A2(Size.X * 0.5 + Va.Y / Va.X * Focal, Size.Y * 0.5 - Va.Z / Va.X * Focal), B2(Size.X * 0.5 + Vb.Y / Vb.X * Focal, Size.Y * 0.5 - Vb.Z / Vb.X * Focal);
+			if (ClipSeg(Region, A2, B2)) { P.Seg(A2, B2, C, W, A); }
+		};
+		const FLinearColor Tone = S.bStatusGood ? Ivory : FLinearColor(0.95f, 0.62f, 0.22f);      // yoldan sapınca kehribar; biçim de değişir: köşeler uzar
+		const double Arm = S.bStatusGood ? 0.45 : 0.80;
+		const TArray<UA9NavigationSubsystem::FGate>& Gates = N->Gates();
+		const FVector Fwd = FRotator(0.0, Craft->GetActorRotation().Yaw, 0.0).Vector(), Side(-Fwd.Y, Fwd.X, 0.0);
+		for (int32 g = 0; g < Gates.Num(); ++g)
+		{
+			const UA9NavigationSubsystem::FGate& G = Gates[g];
+			const float A = FMath::Max(0.85f - 0.13f * g, 0.30f);
+			for (int32 k = 0; k < 4; ++k)
+			{
+				const double Sx = k % 2 ? 1.0 : -1.0, Sy = k < 2 ? 1.0 : -1.0;
+				const FVector K0 = G.At + (Side * Sx + Fwd * Sy) * G.Half;
+				Draw3(K0, K0 - Side * Sx * G.Half * Arm, Tone, 1.5f, A);
+				Draw3(K0, K0 - Fwd * Sy * G.Half * Arm, Tone, 1.5f, A);
+			}
+		}
+		const TArray<FVector>& W = N->Path();
+		for (int32 i = 3; i + 1 < W.Num(); i += 2) { Draw3(W[i], W[i + 1], Tone, 1.1f, 0.38f); }      // kesik çizgi: yolun kendisi
+		constexpr double Foot = 450.0;                                                           // iniş ayaklarının açıklığı
+		for (int32 i = 0; i < 20; ++i)
+		{
+			const double A0 = i / 20.0 * UE_TWO_PI, A1 = (i + 1) / 20.0 * UE_TWO_PI;
+			Draw3(S.World + FVector(FMath::Cos(A0), FMath::Sin(A0), 0.0) * Foot + FVector(0, 0, 20), S.World + FVector(FMath::Cos(A1), FMath::Sin(A1), 0.0) * Foot + FVector(0, 0, 20), Green, 1.4f, 0.8f);
+		}
 	}
 
 	// ---- Hedef işareti ----

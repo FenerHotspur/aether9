@@ -954,6 +954,19 @@ namespace
 				X.Check(TEXT("direktor: arac hedefe donukse -> ileri yat"), Db.Y > 2.0 && FMath::Abs(Db.X) < 0.1, Db.ToString());
 				const FVector2D Dc = UA9NavigationSubsystem::ComputeDirector(FVector::ZeroVector, FVector(3, 0, 0), FQuat::Identity, 5.f, 1.f);
 				X.Check(TEXT("direktor: ileri suruklenme -> geri yat"), Dc.Y < -2.0, Dc.ToString());
+				{
+					// İniş koridoru: director'a uyan araç işarete varır, yavaş iner, hiç yükselmez ve aracın yapamayacağı ivme istemez.
+					const FVector From[] = { FVector(70, 0, -900), FVector(70, 30, -300), FVector(120, -60, -250), FVector(0, 0, -60) }, Going[] = { FVector(0, 0, -5), FVector(6, -3, -9), FVector(0, 0, -4), FVector(3, 0, -3) };
+					double Miss = 0.0, Fast = 0.0, Push = 0.0; bool bDown = true;
+					for (int32 i = 0; i < 4; ++i)
+					{
+						TArray<FVector> Way;
+						const FVector End = UA9NavigationSubsystem::PredictPath(From[i], Going[i], Way);
+						Miss = FMath::Max(Miss, FVector::Dist2D(Way.Last(), From[i])); Fast = FMath::Max(Fast, FMath::Max(-End.Z, FVector2D(End.X, End.Y).Size()));
+						for (int32 j = 2; j < Way.Num(); ++j) { bDown &= Way[j].Z < Way[j - 1].Z; const FVector D = (Way[j] - Way[j - 1] * 2.0 + Way[j - 2]) * 4.0; Push = FMath::Max(Push, FVector2D(D.X, D.Y).Size()); }
+					}
+					X.Check(TEXT("koridor: isarete varir, yavas iner, 12 dereceden cok yatma istemez"), bDown && Miss < 6.0 && Fast < 2.6 && Push < 0.36, FString::Printf(TEXT("sapma %.1f m, hız %.2f m/s, ivme %.2f m/s2"), Miss, Fast, Push));
+				}
 				// ---- Açılış filmi ve filmler
 				{
 					const TArray<FA9PrologueLine>& Script = UA9PrologueDirector::Lines();

@@ -27,6 +27,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Nav, Log, All);
 
 namespace
 {
+	TAutoConsoleVariable<int32> CVarCorridor(TEXT("a9.Koridor"), 1, TEXT("Kolay düzeyde inişte camdaki koridor: 0 kapalı, 1 açık."));
 	TAutoConsoleVariable<int32> CVarSight(TEXT("a9.Nisangah"), 1, TEXT("Cam nişangâhı: 0 = kapalı, 1 = uçuş modeline göre, 2 = tam."));
 
 	FAutoConsoleCommandWithWorldAndArgs CmdTarget(TEXT("a9.Hedef"), TEXT("İniş hedefi: <dx> <dy> (m, dünya) kaydır | durum | olc"),
@@ -172,16 +173,38 @@ FA9MarkerSolution UA9NavigationSubsystem::Solve(const FVector& World, const FVec
 	return Out;
 }
 
-FVector2D UA9NavigationSubsystem::ComputeDirector(const FVector& OffsetM, const FVector& VelocityMps, const FQuat& CraftRotation, float AltitudeM, float SinkMps)
+FVector2D UA9NavigationSubsystem::WantedAccel(const FVector2D& D, const FVector2D& V, float AltitudeM, float SinkMps)
 {
-	constexpr double LunarG = 1.62;
-	const FVector2D D(OffsetM.X, OffsetM.Y);
-	const FVector2D V(VelocityMps.X, VelocityMps.Y);
 	// Kalan süreye göre yatay hız isteği; temasa yakın yalnız sürüklenme sıfırlanır.
 	const double Time = FMath::Clamp(AltitudeM / FMath::Max(SinkMps, 1.0f) * 0.5, 6.0, 25.0);
 	const double MaxSpeed = AltitudeM < 8.f ? 0.0 : FMath::Clamp(AltitudeM * 0.08, 0.6, 8.0);
 	const FVector2D Wanted = (D / Time).GetClampedToMaxSize(MaxSpeed);
-	const FVector2D Accel = ((Wanted - V) / 4.0).GetClampedToMaxSize(LunarG * 0.21);   // en çok ~12 derece
+	return ((Wanted - V) / 4.0).GetClampedToMaxSize(1.62 * 0.21);      // en çok ~12 derece
+}
+
+FVector UA9NavigationSubsystem::PredictPath(const FVector& OffsetM, const FVector& VelocityMps, TArray<FVector>& Out)
+{
+	constexpr double Step = 0.5;
+	FVector P = FVector::ZeroVector, V = VelocityMps;
+	Out.Reset(); Out.Add(P);
+	for (int32 i = 0; i < 600; ++i)
+	{
+		const FVector D = OffsetM - P;
+		const float Height = static_cast<float>(-D.Z);
+		if (Height <= 0.05f) { break; }
+		const FVector2D A = WantedAccel(FVector2D(D.X, D.Y), FVector2D(V.X, V.Y), Height, static_cast<float>(FMath::Max(-V.Z, 0.0)));
+		V.X += A.X * Step; V.Y += A.Y * Step;
+		V.Z = FMath::FInterpConstantTo(static_cast<float>(V.Z), UA9LandingGuideSubsystem::GetProfileSinkRate(Height), static_cast<float>(Step), 1.4f);      // motorun rahat verdiği düşey değişim
+		P += V * Step;
+		Out.Add(P);
+	}
+	return V;
+}
+
+FVector2D UA9NavigationSubsystem::ComputeDirector(const FVector& OffsetM, const FVector& VelocityMps, const FQuat& CraftRotation, float AltitudeM, float SinkMps)
+{
+	constexpr double LunarG = 1.62;
+	const FVector2D Accel = WantedAccel(FVector2D(OffsetM.X, OffsetM.Y), FVector2D(VelocityMps.X, VelocityMps.Y), AltitudeM, SinkMps);
 	const FVector Thrust = FVector(Accel.X, Accel.Y, LunarG).GetSafeNormal();
 	const FVector Body = CraftRotation.UnrotateVector(Thrust);
 	const double Z = FMath::Max(Body.Z, 0.05);
@@ -307,6 +330,34 @@ void UA9NavigationSubsystem::Tick(float DeltaTime)
 		}
 	}
 	State = S;
+
+	// Koridor saniyede dört kez, gerçek konum ve hızdan yeniden hesaplanır; oyuncu saparsa yeni yol gösterilir.
+	CorridorTimer -= DeltaTime;
+	if (!S.bDirector || CVarCorridor.GetValueOnGameThread() == 0 || GetLevel() < 3) { Corridor.Reset(); Way.Reset(); CorridorTimer = 0.f; }
+	else if (CorridorTimer <= 0.f)
+	{
+		CorridorTimer = 0.25f;
+		TArray<FVector> Local;
+		const FVector To = (S.World - L) * 0.01;
+		PredictPath(To, C->GetVelocity() * 0.01, Local);
+		Way.Reset(Local.Num()); Corridor.Reset();
+		for (int32 i = 0; i < Local.Num(); i += 2) { Way.Add(L + Local[i] * 100.0); }
+		static const double Heights[] = { 260.0, 190.0, 140.0, 100.0, 70.0, 46.0, 28.0, 14.0 };
+		for (const double Up : Heights)
+		{
+			for (int32 i = 1; i < Local.Num(); ++i)
+			{
+				const double A0 = Local[i - 1].Z - To.Z, A1 = Local[i].Z - To.Z;
+				if (A0 >= Up && A1 < Up && A0 < -To.Z - 6.0)      // aracın hemen altındaki kapı camda görünmez, çizilmez
+				{
+					FGate& G = Corridor.AddDefaulted_GetRef();
+					G.At = L + FMath::Lerp(Local[i - 1], Local[i], (A0 - Up) / FMath::Max(A0 - A1, 1.e-6)) * 100.0;
+					G.Half = FMath::Clamp(3.0 + Up * 0.055, 3.4, 15.0) * 100.0;
+					break;
+				}
+			}
+		}
+	}
 
 	if (!Widget)
 	{
