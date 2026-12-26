@@ -1740,6 +1740,7 @@ Read the recorder	Kayıt cihazını oku
 Recover the flight recorder	Uçuş kayıt cihazını al
 Rendezvous and Docking	Buluşma ve Kenetlenme
 SAVE FAILED.  YOUR LAST GOOD SAVE IS SAFE	KAYIT YAPILAMADI.  SON SAĞLAM KAYDIN GÜVENDE
+SOMETHING WENT WRONG HERE.  YOUR PROGRESS IS SAFE	BURADA BİR ŞEY TERS GİTTİ.  İLERLEMEN GÜVENDE
 SINK RATE HIGH	ALÇALMA ÇOK HIZLI
 Set down by the Krasnograd agency and never announced. It still answers to the tone of 1957.	Krasnograd Ajansı bırakmış, hiç duyurmamış. 1957'nin sinyaline hâlâ yanıt veriyor.
 Sites near the base	Üsse yakın yerler
@@ -3259,7 +3260,7 @@ Next Flight	Sıradaki uçuş
 # of # Found	# / # bulundu
 No landing sites yet	Henüz iniş yeri yok
 Finish a landing in the Expedition or Moon and Home	Seferde ya da Ay ve ev görevinde bir iniş tamamla
-Go Back. * # Samples * # m Walked * # m Driven	Geri dön
+Go Back. * # Samples * # m Walked * # m Driven	Geri dön.   *   # örnek   # m yürüyüş   # m sürüş
 Signal #	Sinyal #
 Not found. Use the receiver on the surface	Bulunamadı. Yüzeyde alıcıyı kullan
 In real history	Gerçek tarihte

@@ -23,4 +23,8 @@ for f in sorted(glob.glob(os.path.join(K, "Logs", "*.log"))):
 o = os.path.join(K, "A9_OzTest.txt")
 if os.path.exists(o):
     m = re.search(r"GECTI (\d+) \| KALDI (\d+)", open(o, encoding="utf-8", errors="replace").read()); ekle(bool(m) and m.group(2) == "0", "öz test", m.group(0) if m else "sonuç yok")
+o = os.path.join(K, "A9_Nobet.txt")          # oyun içindeki nöbetçi (UA9Watch)
+if os.path.exists(o):
+    t = open(o, encoding="utf-8-sig", errors="replace").read().splitlines(); h = [q for q in t if q.startswith("HATA")]; u = [q for q in t if q.startswith("UYARI")]
+    ekle(not h, "nöbetçi", " // ".join(q.split(" | ", 3)[-1][:110] for q in h[:4]) if h else (t[0][7:] if t else "boş") + (" | %d uyarı" % len(u) if u else ""))
 print("\n".join("KIRMIZI  " + q for q in kirmizi)); print("\n".join("yeşil    " + q for q in yesil)); print("KAPI", "KAPALI (%d)" % len(kirmizi) if kirmizi else "AÇIK"); sys.exit(1 if kirmizi else 0)

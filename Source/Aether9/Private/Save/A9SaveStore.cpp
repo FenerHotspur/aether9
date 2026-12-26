@@ -299,6 +299,7 @@ namespace A9Save { namespace Impl {
 		FTSTicker::FDelegateHandle Tick;
 		FDelegateHandle Exit, Back;
 		double DueAt = 0.0;
+		int32 Retries = 0;       // yazılamayan kayıt kendiliğinden yeniden denenir
 		bool bLastOk = true;
 		A9Save::FOnWritten Written;
 	};
@@ -330,11 +331,21 @@ namespace A9Save { namespace Impl {
 		while (G().Done.Dequeue(R))
 		{
 			const int32 C = static_cast<int32>(R.Cat);
-			if (R.bOk) { UE_LOG(LogA9Save, Display, TEXT("[A9] Kayıt: kariyer %d %s, %d bayt, %.1f ms (arka plan), geri okundu"), R.Campaign, CatName[C], R.Bytes, R.Ms); }
+			if (R.bOk) { G().Retries = 0; UE_LOG(LogA9Save, Display, TEXT("[A9] Kayıt: kariyer %d %s, %d bayt, %.1f ms (arka plan), geri okundu"), R.Campaign, CatName[C], R.Bytes, R.Ms); }
 			else
 			{
 				UE_LOG(LogA9Save, Error, TEXT("[A9] KAYIT YAZILAMADI: kariyer %d %s. Önceki sağlam kopya duruyor."), R.Campaign, CatName[C]);
-				if (R.Campaign == G().Campaign) { G().Live[C].Written = 0; }   // sonraki değişiklikte yeniden denenir
+				if (R.Campaign == G().Campaign)
+				{
+					G().Live[C].Written = 0;
+					if (G().Live[C].Obj && G().Retries < 5)
+					{
+						++G().Retries;
+						G().Live[C].bDirty = true;
+						G().DueAt = FPlatformTime::Seconds() + 2.0 * G().Retries;                    // 2, 4, 6, 8, 10 sn sonra
+						UE_LOG(LogA9Save, Display, TEXT("[A9] Kayıt yeniden denenecek (%d/5)"), G().Retries);
+					}
+				}
 			}
 			G().bLastOk &= R.bOk;
 			G().Written.Broadcast(R);

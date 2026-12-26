@@ -176,6 +176,8 @@ bool UA9HandSubsystem::Build(APawn* Body, UCameraComponent* View, bool bOuter)
 		double Off = 0.0;
 		for (int32 i = 0; i < FA9HandRig::Bones; ++i)
 		{
+			// Kök kemik bu modellerde yok (aktarım onu bileşene katlar); aranırsa her açılışta uyarı yazılır.
+			if (C->GetBoneIndex(FA9HandRig::BoneName(i)) == INDEX_NONE) { RefPose[s][i] = FTransform::Identity; if (i) { UE_LOG(LogA9Hand, Error, TEXT("[A9] EKSIK KEMIK: %s %s"), *N, FA9HandRig::BoneName(i)); } continue; }
 			RefPose[s][i] = C->GetBoneTransformByName(FA9HandRig::BoneName(i), EBoneSpaces::ComponentSpace);
 			Off = FMath::Max(Off, FVector::Dist(RefPose[s][i].GetLocation(), FA9HandRig::Joint(i, s == 1)));
 		}

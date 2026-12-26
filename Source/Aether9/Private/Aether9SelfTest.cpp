@@ -117,6 +117,7 @@
 #include "Station/A9StationSim.h"
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
+#include "Core/A9Watch.h"
 #include "Spacecraft/SpacecraftWarnings.h"
 #include "Materials/Material.h"
 
@@ -807,6 +808,7 @@ namespace
 						{ FString SunText; const bool bSun = A9Helios::SelfTest(SunText); X.Check(TEXT("HELIOS-9: isinim, kalkan acisi ve tekerlekler"), bSun, SunText); }
 						{ FString DefText; const bool bDef = A9Defense::SelfTest(DefText); X.Check(TEXT("gezegen savunmasi: DART ve Celyabinsk ile olculur"), bDef, DefText); }
 						FString ShipText; const bool bShipOk = A9ShipTalk::SelfTest(ShipText);
+						{ FString WatchText; const bool bWatch = UA9Watch::SelfTest(WatchText); X.Check(TEXT("nobetci: ayni hata bir kez, oyun olayi hata degil"), bWatch, WatchText); }
 						{ FString VoiceText; const bool bVoice = A9CrewVoice::SelfTest(VoiceText); X.Check(TEXT("murettebat sesi: kayitli cumleler acilir"), bVoice, VoiceText); }
 						{ const FString Gap = A9Base::WalkGaps(); X.Check(TEXT("yuruyus: butun alanlar birbirine bagli"), Gap.IsEmpty(), Gap.Left(900)); }
 						{ const FString Gap = A9Base::RouteGap(); X.Check(TEXT("yuruyus: yon oku minibuse goturur"), Gap.IsEmpty(), Gap); }

@@ -1,0 +1,10 @@
+﻿A9 BENCH | GPU: Radeon RX 560X Series | RHI: D3D12 | çözünürlük 1920x1080
+iç çözünürlük yüzdesi (r.ScreenPercentage): 80
+ölçekleyici: seçilen TAA, çalışan TAA, iç çözünürlük %80 | yöntem 2 | FSR eklentisi var, ayarı 0 | kare üretimi 0 | kart Radeon RX 560X Series (1002:67EF), sürücü AMD Software: Adrenalin Edition 26.5.2 | uyarlanır 0 (motor destekliyor 1)
+kare: 713 | ölçüm 12 sn
+FPS ortalama 59.4 | %1 düşük 47.8 | en düşük 39.6 | en yüksek 80.2
+kare süresi ort 16.85 ms | GPU ort 14.40 ms
+kare düzeni: %95 17.6 ms | %99 20.9 ms | en uzun 25.2 ms | 50 ms üstü 0 kare | komşu fark 0.84 ms
+oyun iş parçacığı 4.66 ms | çizim iş parçacığı 16.83 ms | RHI 3.03 ms
+VRAM (adanmış) 4075 MB | doku+RT akışsız 189 MB | akış havuzu 229 MB | toplam grafik 3117 MB
+RAM işlem 1210 MB (tepe 1304 MB)

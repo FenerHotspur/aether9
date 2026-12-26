@@ -25,7 +25,7 @@ namespace
 	constexpr double SkyFar = 6.0e6;               // cm; arazinin ötesinde, derinlikle örtülür
 	constexpr double CometEvery = 460.0, CometFirst = 9.0;
 
-	FAutoConsoleCommandWithWorldAndArgs CmdSky(TEXT("a9.Gok"), TEXT("Gök izleri: durum | kuyruklu <günberiden gün> | yildiz <n: sınama yıldızı>"),
+	FAutoConsoleCommandWithWorldAndArgs CmdSky(TEXT("a9.GokIz"), TEXT("Gök izleri: durum | kuyruklu <günberiden gün> | yildiz <n: sınama yıldızı>"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			UA9SkyMarks* S = World ? World->GetSubsystem<UA9SkyMarks>() : nullptr;

@@ -1740,6 +1740,7 @@ Read the recorder	Aflæs optageren
 Recover the flight recorder	Hent flyveskriveren
 Rendezvous and Docking	Møde og sammenkobling
 SAVE FAILED.  YOUR LAST GOOD SAVE IS SAFE	KUNNE IKKE GEMME.  DIT SIDSTE GODE SPIL ER I SIKKERHED
+SOMETHING WENT WRONG HERE.  YOUR PROGRESS IS SAFE	NOGET GIK GALT HER.  DINE FREMSKRIDT ER I SIKKERHED
 SINK RATE HIGH	FOR HURTIGT NED
 Set down by the Krasnograd agency and never announced. It still answers to the tone of 1957.	Sat ned af Krasnograd-agenturet og aldrig omtalt. Den svarer stadig på tonen fra 1957.
 Sites near the base	Steder nær basen
@@ -3259,7 +3260,7 @@ Next Flight	Næste flyvning
 # of # Found	# af # fundet
 No landing sites yet	Ingen landingssteder endnu
 Finish a landing in the Expedition or Moon and Home	Gennemfør en landing i Ekspeditionen eller Månen og hjem
-Go Back. * # Samples * # m Walked * # m Driven	Tag tilbage
+Go Back. * # Samples * # m Walked * # m Driven	Tag tilbage.   *   # prøver   # m til fods   # m kørt
 Signal #	Signal #
 Not found. Use the receiver on the surface	Ikke fundet. Brug modtageren på overfladen
 In real history	I virkeligheden
