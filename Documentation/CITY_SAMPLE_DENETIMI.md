@@ -14,3 +14,16 @@ Epic'in önerdiği sistem: 12 çekirdek, 64 GB RAM, 8 GB VRAM, RTX 2080. Bizde 4
 | Tam City Sample | yol, kaldırım, sokak eşyası, kalabalık ve trafik sistemi | Yol ve eşya yalnız burada; Mass, Lumen, Nanite ister | en son, yalnız yer varsa |
 
 Yöntem: Aether9'a doğrudan eklenmez. Ayrı boş proje -> liste (üçgen, doku, sınıf) -> Nanite'siz model ve LOD ölçüsü -> 1969 süzgeci -> seçilen parça A9 adıyla aktarılır -> oyunda kare ve FPS -> karar.
+
+## Sonuç (27 Aralık 01:14)
+Crowds indi: D:\Oyunlarim\CitySampleDepo, 5,7 GB, 1.601 dosya. UE 5.8'de açılıyor (paket 5.3 için). 135 iskelet model (12 yüz, 6 beden kitlesi, gömlek-kravat, yelek, balıkçı yaka, etek, makosen), 151 hareket, 21 saç, 520 doku. Oyuna alınan: yok.
+Buildings kütüphanede; editörün Fab penceresi donduğu için indirme başlamadı.
+
+## Ücretsiz mağaza taraması (27 Aralık 01:14; sayfa özetlerinden, dosyalar açılmadı)
+| Kaynak | Neden | Dikkat |
+|---|---|---|
+| Quixel Megascans, tümü (Fab) | 23.000'den çok gerçek tarama; Kasım 2026'da yeniden ücretsiz; Standard lisans | doku boyutu küçültülür |
+| Edith Finch: House Grounds (sahibin hesabında) | 316 model, LOD'lu, UE4 dönemi: Nanite istemez | UE-Only; Pasifik kıyısı evi, Florida'ya uyarlanır |
+| Edith Finch: House Common Areas, Barbara, Molly, Classrooms | dönem eşyası, mutfak, oda | biçimi hafif masalsı |
+| Megaplants | ücretsiz bitki | deneysel, Nanite bitki akışı: 4 GB karta uygun değil |
+| Kuş paketleri | ücretsiz ve gerçekçi olanı bulunamadı | kendi kuşlarımız kalır, tarama sürer |
