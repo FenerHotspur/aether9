@@ -488,6 +488,9 @@ void AA9ExpeditionController::BuildHalcyon()
 		{
 			const FVector P = R.RotateVector(FVector(A, Fence, 0.0));
 			if (P.X < -Fence + 1.0 && (FMath::Abs(P.Y) < 28.0 || FMath::Abs(P.Y - GateY) < 12.5)) { continue; }
+			// Kasaba ve ev yolu rampa çitinin eski yerinden geçer (tek parça Dünya): üssün kuzey kapısından ötede çit yoktur.
+			const FVector2D InBase = (FVector2D(P.X, P.Y) - FVector2D(57.0, 325.0)).GetRotated(-260.0);
+			if (-InBase.Y > 186.0) { continue; }
 			T.Add(FTransform(R, P * 100.0));
 		}
 	}

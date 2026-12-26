@@ -1,0 +1,101 @@
+// A9RoadSweep.cpp : a9.YolTara. Çizilen bütün katı yüzleri yol koridoruyla ve yürüme kuralıyla karşılaştırır (27 Aralık 2026).
+// Sahibi yolun ortasında tel örgü ve içinden geçilen araba buldu; ışınlanıp fotoğraf çeken sınama bunları görmüyordu.
+//   YOL KESIK : yolun ortasında (şerit genişliği) yerden 0,35-2,4 m yükseklikte duran yüz
+//   HAYALET   : yürünebilir sayılan yerde duran katı yüz; oyuncu içinden geçer
+//   DUVAR     : yolun ortasında yürüme kuralının kapattığı yer (görünmez duvar)
+
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "EngineUtils.h"
+#include "Expedition/A9ExpeditionController.h"
+#include "HAL/IConsoleManager.h"
+#include "StaticMeshResources.h"
+#include "UObject/UObjectIterator.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogA9Sweep, Log, All);
+
+#if !UE_BUILD_SHIPPING
+namespace
+{
+	/** Ana cadde, kasaba yolu, ev yolu: üssün güney kapısından çiftliğe tek düz çizgidir. */
+	constexpr double SweepRoad = 47.25, SweepHalf = 3.3, SweepFrom = -70.0, SweepTo = 2268.0, SweepNear = 60.0;
+
+	/** Yaprak, ot, ışık huzmesi ve düz örtüler katı sayılmaz. */
+	bool SweepSoft(const FString& N)
+	{
+		static const TCHAR* const Soft[] = { TEXT("Ot"), TEXT("Cali"), TEXT("Yulaf"), TEXT("Cicek"), TEXT("Sabal"), TEXT("Palm"), TEXT("Cam1"), TEXT("Cam2"), TEXT("Cam3"), TEXT("Cam4"), TEXT("Misir"), TEXT("Kume"), TEXT("Bitki"), TEXT("Tarla"), TEXT("Kir"), TEXT("Huzme"),
+			TEXT("Hale"), TEXT("Toz"), TEXT("Duman"), TEXT("Alev"), TEXT("Su"), TEXT("Gok"), TEXT("Bulut"), TEXT("Egrelti"), TEXT("Ortanca"), TEXT("Kutucali"), TEXT("Agac"), TEXT("Mese"), TEXT("Cinar"), TEXT("Tel"), TEXT("Duvar") };
+		int32 At = INDEX_NONE;
+		const FString Tail = N.FindLastChar(TEXT('_'), At) ? N.Mid(At + 1) : N;
+		for (const TCHAR* S : Soft) { if (Tail == S || (FCString::Strlen(S) > 3 && Tail.StartsWith(S))) { return true; } }
+		return false;
+	}
+
+	void SweepRoads(UWorld* World)
+	{
+		struct FHit { int32 N = 0; FVector At = FVector::ZeroVector; };
+		TMap<FString, FHit> Cut, Ghost;
+		int32 Meshes = 0, Blind = 0;
+		const double Start = FPlatformTime::Seconds();
+		for (TObjectIterator<UStaticMeshComponent> It; It; ++It)
+		{
+			UStaticMeshComponent* C = *It;
+			if (C->GetWorld() != World || !C->IsRegistered() || !C->IsVisible() || !C->GetStaticMesh()) { continue; }
+			const FString Name = C->GetStaticMesh()->GetName();
+			if (SweepSoft(Name)) { continue; }
+			const FStaticMeshRenderData* Data = C->GetStaticMesh()->GetRenderData();
+			if (!Data || !Data->LODResources.Num()) { continue; }
+			const FStaticMeshLODResources& L = Data->LODResources[0];
+			const FPositionVertexBuffer& Pos = L.VertexBuffers.PositionVertexBuffer;
+			const FIndexArrayView Index = L.IndexBuffer.GetArrayView();
+			if (!Pos.GetVertexData() || Index.Num() < 3) { ++Blind; continue; }
+			const UInstancedStaticMeshComponent* Many = Cast<UInstancedStaticMeshComponent>(C);
+			const FBox Local = C->GetStaticMesh()->GetBoundingBox();
+			for (int32 i = 0, Num = Many ? Many->GetInstanceCount() : 1; i < Num; ++i)
+			{
+				FTransform T = C->GetComponentTransform();
+				if (Many && !Many->GetInstanceTransform(i, T, true)) { continue; }
+				FBox Box(ForceInit);
+				for (int32 k = 0; k < 8; ++k) { Box += A9Base::ToBase(T.TransformPosition(FVector(k & 1 ? Local.Max.X : Local.Min.X, k & 2 ? Local.Max.Y : Local.Min.Y, k & 4 ? Local.Max.Z : Local.Min.Z))); }
+				if (Box.Max.X < SweepRoad - SweepNear || Box.Min.X > SweepRoad + SweepNear || Box.Max.Y < SweepFrom || Box.Min.Y > SweepTo) { continue; }
+				++Meshes;
+				TArray<FVector> P; P.SetNumUninitialized(Pos.GetNumVertices());
+				for (uint32 v = 0; v < Pos.GetNumVertices(); ++v) { P[v] = A9Base::ToBase(T.TransformPosition(FVector(Pos.VertexPosition(v)))); }
+				for (int32 f = 0; f + 2 < Index.Num(); f += 3)
+				{
+					const FVector &A = P[Index[f]], &B = P[Index[f + 1]], &D = P[Index[f + 2]];
+					if (FMath::Max3(A.X, B.X, D.X) < SweepRoad - SweepNear || FMath::Min3(A.X, B.X, D.X) > SweepRoad + SweepNear) { continue; }
+					const FVector G = FVector::CrossProduct(B - A, D - A);
+					if (G.SizeSquared() < 1.0e-6) { continue; }
+					const int32 Steps = FMath::Clamp(FMath::CeilToInt32(FMath::Max3((B - A).Size(), (D - A).Size(), (D - B).Size()) / 0.35), 1, 40);
+					for (int32 a = 0; a <= Steps; ++a)
+					{
+						for (int32 b = 0; b <= Steps - a; ++b)
+						{
+							const FVector Q = A + (B - A) * (static_cast<double>(a) / Steps) + (D - A) * (static_cast<double>(b) / Steps);
+							if (Q.Y < SweepFrom || Q.Y > SweepTo || FMath::Abs(Q.X - SweepRoad) > SweepNear) { continue; }
+							const double Up = Q.Z - A9Base::GroundUp(Q.X, Q.Y);
+							if (Up < 0.35 || Up > 2.4) { continue; }
+							if (FMath::Abs(Q.X - SweepRoad) < SweepHalf) { FHit& H = Cut.FindOrAdd(FString::Printf(TEXT("%s y %d"), *Name, FMath::RoundToInt32(Q.Y / 6.0) * 6)); if (!H.N++) { H.At = Q; } }
+							else if (Up < 1.6 && A9Base::WalkOpen(Q.X, Q.Y)) { FHit& H = Ghost.FindOrAdd(Name); if (!H.N++) { H.At = Q; } }
+						}
+					}
+				}
+			}
+		}
+		Cut.ValueSort([](const FHit& A, const FHit& B) { return A.N > B.N; });
+		Ghost.ValueSort([](const FHit& A, const FHit& B) { return A.N > B.N; });
+		for (const TPair<FString, FHit>& K : Cut) { UE_LOG(LogA9Sweep, Display, TEXT("[A9] YOL KESIK %s: %d nokta, ilk %.1f %.1f %.2f"), *K.Key, K.Value.N, K.Value.At.X, K.Value.At.Y, K.Value.At.Z); }
+		for (const TPair<FString, FHit>& K : Ghost) { UE_LOG(LogA9Sweep, Display, TEXT("[A9] HAYALET %s: %d nokta, ilk %.1f %.1f %.2f"), *K.Key, K.Value.N, K.Value.At.X, K.Value.At.Y, K.Value.At.Z); }
+		int32 Walls = 0;
+		for (double Y = SweepFrom + 2.0; Y < SweepTo; Y += 0.5)
+		{
+			for (const double Side : { -1.95, 0.0, 1.95 }) { if (!A9Base::WalkOpen(SweepRoad + Side, Y)) { if (Walls++ < 24) { UE_LOG(LogA9Sweep, Display, TEXT("[A9] DUVAR yolda %.1f %.1f"), SweepRoad + Side, Y); } } }
+		}
+		UE_LOG(LogA9Sweep, Display, TEXT("[A9] YOL TARAMASI: kesik %d, hayalet %d, duvar %d | %d model, okunamayan %d, %.1f sn"), Cut.Num(), Ghost.Num(), Walls, Meshes, Blind, FPlatformTime::Seconds() - Start);
+	}
+
+	FAutoConsoleCommandWithWorld GSweepCmd(TEXT("a9.YolTara"), TEXT("Yolu kesen, içinden geçilen ve görünmez duvar olan yerleri listeler."), FConsoleCommandWithWorldDelegate::CreateStatic(&SweepRoads));
+}
+#endif
