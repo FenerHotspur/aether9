@@ -33,8 +33,8 @@ def _():
 @adim('Gok sesleri')
 def _():
     at=unreal.AssetToolsHelpers.get_asset_tools()
-    for f in('Jet','Heli','Roket'):
+    for f in('GK_Jet','GK_Heli','GK_Huey','GK_Roket','HY_Kule_0'):
         t=unreal.AssetImportTask()
-        for k,v in dict(filename=P+'Kaynak_Varliklar/08_Ses/Expedition/SW_GK_%s.wav'%f,destination_path='/Game/Aether9/Expedition/Audio',automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
-        at.import_asset_tasks([t]);eal.does_asset_exist('/Game/Aether9/Expedition/Audio/SW_GK_'+f) or R['hata'].append('ses '+f)
+        for k,v in dict(filename=P+'Kaynak_Varliklar/08_Ses/Expedition/SW_%s.wav'%f,destination_path='/Game/Aether9/Expedition/Audio',automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
+        at.import_asset_tasks([t]);eal.does_asset_exist('/Game/Aether9/Expedition/Audio/SW_'+f) or R['hata'].append('ses '+f)
 R['bitti']=True;kaydet()

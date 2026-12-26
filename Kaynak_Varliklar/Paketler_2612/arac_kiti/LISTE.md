@@ -4,3 +4,4 @@ Oyuncu uçaklara binmez (sahibin 16:12 kuralı); dünyayı canlı tutar.
 - 02 UH-1H Huey: suya inen kapsülü alan helikopter. Sıra: ilk.
 - 03 ekip minibüsü: gövde 1970'lerin ortasından (1969'da yok; tarih doğrulanacak). Yalnız 1970'ler/80'ler hâlinde.
 - 04-06 Huey'nin içi (koltuk, asker sırası, gösterge tahtası, orta konsol, üst konsol, kumandalar, kokpit görünüşü). **Sahip 26 Aralık 18:42: "Ben bu helikopteri kullanmak istiyorum"** -> 16:12 kuralının tek istisnası: Huey'yi oyuncu uçurur.
+- 07-09 Huey'nin arka kabini, sürgülü kapısı ve kurtarma vinci (Elden Ele: vinççi sahnesi). Yazılar Cape Halcyon olur.

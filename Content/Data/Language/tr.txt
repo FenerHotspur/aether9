@@ -6128,3 +6128,12 @@ The scope.	Osiloskoba.
 Then it works. Go to the Moon.	Demek çalışıyor. Hadi Ay'a git.
 Thomas. You have to let go of the button.	Thomas. Düğmeyi bırakman lazım.
 I'm working.	Çalışıyorum.
+Fly the helicopter	Helikopteri uçur
+Wait: the rotor is coming up to speed	Bekle: rotor hızlanıyor
+Climb	Yüksel
+Descend	Alçal
+Lean: fly that way	Eğ: o yana uçar
+Turn the tail	Kuyruğu çevir
+Helicopter	Helikopter
+CAPE TOWER	CAPE KULESİ
+Two-oh-four, tower. The range is closed out there. Bring her home.	204, burası kule. Oradan ötesi kapalı saha. Eve getir.

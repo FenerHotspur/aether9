@@ -957,6 +957,7 @@ void AA9ExpeditionController::EnterTunnel()
 		BuildCrane(Tunnel);
 		BuildBike(Tunnel);
 		BuildMoto(Tunnel);
+		BuildHeli(Tunnel);
 		BuildLake();
 		Grass = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Cim"), Tunnel, FTransform::Identity, false);
 		// Yangın dolabı: sağ duvarda, E ile açılıp kapanır.
@@ -992,6 +993,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	Camera->PostProcessSettings.AutoExposureBias = 0.f;
 	ClearCrane();
 	ClearMoto();
+	ClearHeli();
 	ClearBike();
 	ClearLake();
 	ClearHoist();
@@ -1038,6 +1040,7 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 {
 	if (LiftSide >= -1) { return; }
 	if (TunnelHum) { TunnelHum->SetVolumeMultiplier(FMath::Max((Silo.Num() ? 0.12f : 0.30f) * InTunnel(), 0.001f)); }
+	if (bHeli) { TickStaff(Dt); TickSkyShow(Dt); TickLawn(); TickMusic(); if (BirdLoop) { BirdLoop->SetVolumeMultiplier(0.001f); } Camera->PostProcessSettings.AutoExposureBias = 0.9f * Dawn; return; }      // havada yalnız dünya sürer
 	const double Along = ToTunnel(WalkAt).X;
 	TickLake(Dt);
 	TickLakeFriend(Dt);
@@ -1226,6 +1229,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("radyo") && CarSet) { if (A == 2.f) { CarSet->NextPreset(); } else { CarSet->SetOn(A > 0.f); } return CarSet->State(); }
 	else if (Command == TEXT("van")) { VanAt.X = A; VanAt.Y = B; VanYaw = C; RideAt[RideNow] = VanAt; RideYaw[RideNow] = C; DriveV = 0.0; if (Van) { Van->SetRelativeLocationAndRotation(Out(VanAt) * 100.0, FRotator(0.0, -VanYaw, 0.0)); } }
 	else if (Command == TEXT("sur")) { DriveTestGas = A; DriveTestTurn = B; DriveTest = C; }
+	else if (Command == TEXT("huey")) { return HeliTest_(FMath::RoundToInt32(A), B, C); }
 	else if (Command == TEXT("moto")) { return MotoTest(FMath::RoundToInt32(A), B, C); }
 	else if (Command == TEXT("bisiklet"))
 	{
@@ -1362,6 +1366,27 @@ void AA9ExpeditionController::TickWalk(float Dt)
 				{ { EKeys::Gamepad_RightTriggerAxis, EKeys::Gamepad_LeftTriggerAxis }, TEXT("Q / Z"), TEXT("Cable up / down") },
 				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), CraneHeld >= 0 ? TEXT("Unhook the load") : TEXT("Hook on the load"), CraneHeld < 0 },
 				{ { EKeys::Gamepad_FaceButton_Right }, TEXT("F"), TEXT("Climb down") } }, 2);
+		}
+		TickTunnel(Dt);
+		return;
+	}
+	if (bHeli)
+	{
+		// Huey: W A S D ya da sol çubuk eğim, boşluk ve C ya da tetikler yükselme ve alçalma, Q ve E ya da X ve B kuyruk, F ya da Y iner (yerdeyken). Uzay aracıyla aynı mantık.
+		WalkYaw = FMath::Clamp(WalkYaw, -135.f, 135.f);
+		const float Rise = FMath::Clamp((Held({ EKeys::SpaceBar }) ? 1.f : 0.f) - (Held({ EKeys::C, EKeys::LeftControl }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis), -1.f, 1.f);
+		const float Tail = (Held({ EKeys::Q, EKeys::Gamepad_FaceButton_Left }) ? 1.f : 0.f) - (Held({ EKeys::E, EKeys::Gamepad_FaceButton_Right }) ? 1.f : 0.f);
+		TickHeli(Dt, Rise, Ahead, -Side, HeliSince > 0.6f ? Tail : 0.f);
+		const bool bDown = HeliNow.Skids > 2 && A9Heli::Air(HeliNow) < 0.4;
+		if (bHeli && bDown && HeliSince > 0.8f && Hit({ EKeys::F, EKeys::Gamepad_FaceButton_Top })) { LeaveHeli(); }
+		if (UA9PadGuide::Wants(this))
+		{
+			UA9PadGuide::Offer(this, TEXT("Helicopter"), {
+				{ { EKeys::Gamepad_RightTriggerAxis }, TEXT("SPACE"), HeliNow.Rotor < 0.9 ? TEXT("Wait: the rotor is coming up to speed") : TEXT("Climb"), bDown },
+				{ { EKeys::Gamepad_LeftTriggerAxis }, TEXT("C"), TEXT("Descend") },
+				{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Lean: fly that way") },
+				{ { EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Right }, TEXT("Q / E"), TEXT("Turn the tail") },
+				{ { EKeys::Gamepad_FaceButton_Top }, TEXT("F"), bDown ? TEXT("Get out") : TEXT("") } }, 2);
 		}
 		TickTunnel(Dt);
 		return;
@@ -1531,6 +1556,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			if (NearPump()) { Use = TEXT("Hold: fill the tank"); }
 			else if (RideDoor(At) >= 0) { WarmCab(RideDoor(At)); Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : RideDoor(At) == 3 ? TEXT("Drive the pickup") : RideDoor(At) == 4 ? TEXT("Drive the tractor") : TEXT("Drive İsmænd"); }
 			else if (AtMoto(At)) { Use = MotoFall > 0.f ? TEXT("Lift the motorcycle") : TEXT("Ride the motorcycle"); }
+			else if (AtHeli(At)) { Use = TEXT("Fly the helicopter"); }
 			else if (AtBike(At)) { Use = TEXT("Ride the bicycle"); }
 			else if (NearSiloSwitch()) { Use = TEXT("Main lights"); }
 			else if (NearSiloHatch()) { Use = SiloPower < 5.f ? TEXT("Roof hatch (no power)") : TEXT("Roof hatch"); }
@@ -1561,6 +1587,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !NearPump() && RideDoor(ToTunnel(WalkAt)) >= 0) { EnterVan(RideDoor(ToTunnel(WalkAt))); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtMoto(ToTunnel(WalkAt))) { EnterMoto(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtBike(ToTunnel(WalkAt))) { EnterBike(); return; }
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtHeli(ToTunnel(WalkAt))) { EnterHeli(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSiloSwitch()) { PullSiloSwitch(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && NearSiloHatch()) { TurnSiloHatch(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPoll()) { CallPoll(); }

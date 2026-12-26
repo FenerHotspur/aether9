@@ -6128,3 +6128,12 @@ The scope.	Oscilloskopet.
 Then it works. Go to the Moon.	Så virker det. Tag til Månen.
 Thomas. You have to let go of the button.	Thomas. Du skal slippe knappen.
 I'm working.	Jeg arbejder.
+Fly the helicopter	Flyv helikopteren
+Wait: the rotor is coming up to speed	Vent: rotoren får fart på
+Climb	Stig
+Descend	Gå ned
+Lean: fly that way	Læn: flyv den vej
+Turn the tail	Drej halen
+Helicopter	Helikopter
+CAPE TOWER	CAPE TÅRN
+Two-oh-four, tower. The range is closed out there. Bring her home.	To-nul-fire, tårnet her. Området derude er lukket. Flyv hende hjem.

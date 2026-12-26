@@ -72,3 +72,6 @@ Benchmark: Half-Life: Alyx, as a level of craft. Status per place in `Documentat
 5. Interaction realism: weight, movement, collision, sound and purpose. Nothing is disposable decoration.
 No placeholder look, no asset-store look, quality over quantity.
 6. Baked lighting everywhere (owner, 2026-12-26 15:30: "olmazsa olmaz", "mükemmel olmalı her yerde"): bounce light and contact shadow are computed beforehand and baked into every place, inside and outside. A place without a bake is not finished. Inventory: `Documentation/GORSEL_DENETIM.md`.
+
+## ELDEN ELE (owner's decision, 2026-12-26 18:46)
+"Tamam bu mekanikleri ve gameplay istiyorum, oyunun temeli bu mekanik üzerine kur." In a mission the player also plays the other people of that mission; the point of view changes when responsibility passes over the radio, and what one person did sets up the next one's work. Rules: `Documentation/ELDEN_ELE.md`. First slice: sea recovery (capsule, Huey pilot, swimmer, hoist operator). Existing missions keep working; they are extended, not replaced. The Huey (`A9HeliSim.h`) is the only aircraft the player flies.

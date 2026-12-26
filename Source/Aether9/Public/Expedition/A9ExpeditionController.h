@@ -16,6 +16,7 @@
 #include "Spacecraft/A9CraftWear.h"
 #include "Expedition/A9BikeSim.h"
 #include "Expedition/A9MotoSim.h"
+#include "Expedition/A9HeliSim.h"
 #include "Audio/A9AcousticsSubsystem.h"
 #include "A9ExpeditionController.generated.h"
 
@@ -173,6 +174,19 @@ struct FA9BikeParts
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Pedal[2];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Needle;
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Stones;
+};
+
+/** Huey'nin parçaları (Tools/a9_hv_huey.py). */
+USTRUCT()
+struct FA9HeliParts
+{
+	GENERATED_BODY()
+	UPROPERTY(Transient) TObjectPtr<USceneComponent> Frame;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Skin;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cabin;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Rotor;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Tail;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Loop[2];
 };
 
 /** Motosikletin hareketli parçaları (Tools/a9_motosiklet.py). */
@@ -841,6 +855,23 @@ private:
 	FTransform BikeBones[2][16];
 	A9Bike::FState BikeNow;
 	bool bBike = false;
+	// ---- Huey (A9ExpeditionHeli.cpp)
+	void BuildHeli(USceneComponent* Parent);
+	void ClearHeli();
+	void EnterHeli();
+	void LeaveHeli(bool bForce = false);
+	void TickHeli(float Dt, float Lift, float Fore, float Side, float Turn);
+	void PoseHeli();
+	bool AtHeli(const FVector& L) const;
+	FString HeliText() const;
+	FString HeliTest_(int32 A, float B, float C);
+	void WriteTops();
+	UPROPERTY(Transient) FA9HeliParts Heli;
+	A9Heli::FState HeliNow;
+	FVector4 HeliTestIn = FVector4(0.0, 0.0, 0.0, 0.0);
+	bool bHeli = false, HeliHome = false;
+	float HeliSince = 0.f, HeliTest = 0.f, HeliDark = 0.f;
+	double HeliFloor = 0.0;
 	// ---- motosiklet (A9ExpeditionMoto.cpp); binilince bBike de doğrudur
 	void BuildMoto(USceneComponent* Parent);
 	void ClearMoto();
