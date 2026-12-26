@@ -75,3 +75,4 @@ Gerçek kumandayla deneme; bir insanın baştan sona oynaması; Steam hesabı ve
 ## En son: müze
 
 Müze yapılacak, ama en son (sahibin kararı, 2026-12-26 13:00). Hazır malzeme: `Paketler_2612/yuzey2/asil/03_terrazo.jpg` (zemin), müze zip paketi, `yuzey2/asil/02_ay_modulu.jpg`. O zamana kadar tarih günlük hayatın içinde durur (kütüphane, koridorlar, yemekhane).
+- 27 Aralık 01:43 salon (oyunda): zemin düzeldi, %1 düşük 100,8. Açık: lamba camlarında kara delik (açıya bağlı), sokak tarafında asfaltın deseni su gibi.

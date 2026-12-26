@@ -31,3 +31,7 @@ Buildings kütüphanede; editörün Fab penceresi donduğu için indirme başlam
 ## Deney Evi (sahibin kararı, 27 Aralık 01:39 ve 01:41)
 "UE ASSETLERİni de modifiye et, bizim Half-Life Alyx art anlayışımıza göre." / "Şehrin dışında bir evde deney kur oda oda, kaldırım etc. Orada geliştir assetleri."
 Kasabanın dışında, yol kenarında ayrı bir ev. Sıra: kaldırım ve bahçe, mutfak, oturma odası, yatak odası, garaj. Her parça: 1969'a uyum, ortak malzeme tablosu, sebebi olan yıpranma, pişmiş ışık, dokununca kendi sesi. Beş dokunma kuralından geçmeyen ve sahibin onaylamadığı oda kasabaya yayılmaz.
+
+## FUTURE CITY (sahibin kararı, 27 Aralık 01:43)
+"Şehrin dışında Future City adında bir banliyö olsun, orada bütün ASSETLERİ test et, UE de ki."
+Oyunda gerçek bir yer: 1960'ların yarım kalmış örnek mahallesi, boş arsalar, örnek evler, iyimser tabela. Her arsa bir paketin deneme yeri; Deney Evi ilk evidir. Kabul edilmeyen parça sökülür. Beyaz haritada yuvası olacak.
