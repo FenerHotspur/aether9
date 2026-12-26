@@ -31,10 +31,12 @@ Durum: **sürüyor**, **yazıldı** (oyunda görülmedi), **yarım**, **kodda yo
 | 12a | Radyo ve televizyon: kadran, AM ve kısa dalga, parazit, iki gerçek arşiv kaydı | oyunda görüldü; televizyonda beş film şeridi oynuyor (parlaklık düzeltildi, yeniden görülecek) |
 | 12b | Gazete: beş sayı, üç dil, sayfa çevirme | oyunda görüldü (İngilizce, Türkçe) |
 | 12c | Araç sesleri: kapı, vites, fren, el freni, hava, korna, yay, zemin, lastik, dişli | yazıldı; sahibinin kulağı bekleniyor |
-| 12d | Sürülebilir kamyonet, garaj, araç radyosu, geçen arabanın sesi ve kornası | oyunda görüldü; garaj tezgâhının ışığı yeniden pişti, görülecek; gece farı yok |
-| 12e | Koridorda altı pirinç plaka | yazıldı |
-| 12g | Kütüphane, ofis, arşiv, haberleşme odası, lobi, bar; armalar, çerçeveli resimler | kodda yok |
-| 12f | 20 Temmuz 1969 televizyon akşamı; gerçek Apollo 11 kaydı elde, yeri aranıyor | kodda yok |
+| 12d | Sürülebilir kamyonet, garaj, araç radyosu, geçen arabanın sesi ve kornası | oyunda görüldü; garaj tezgâhı aydınlık. Farlar ve gösterge ışığı görüldü (kamyonet, otobüs). Benzin pompası, gerçek depo ve sokak lambaları yazıldı, denenmedi |
+| 12e | Koridorda altı pirinç plaka | oyunda görüldü, yazısı okunuyor |
+| 12h | Arşiv ofisi ve makaralı teyp (beş bant) | oyunda görüldü; çalma, sarma yerine koyma, bant değiştirme ve sonunda durma kayıttan doğrulandı; ses kulakla dinlenmedi, tuşla sarma denenmedi |
+| 12i | Yemekhanede masa konuşması | oyunda görüldü; iki konuşma sırayla geçti |
+| 12g | Kütüphane, haberleşme odası, lobi, bar; armalar, çerçeveli resimler | kodda yok |
+| 12f | 20 Temmuz 1969 televizyon akşamı: yemekhane susar, ekrana bakar | yazıldı, denenmedi; oyuncu o güne henüz ulaşamıyor (yalnız a9.MedyaGun); gerçek Apollo 11 ilk adım kaydı elde yok |
 
 ## 2. Görevler
 | # | İş | Durum |

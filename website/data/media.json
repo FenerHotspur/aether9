@@ -1162,6 +1162,42 @@
       "build": "Development build",
       "caption": "Bay 1 has an engine on a stand. Bay 2 has the pickup. Bay 3 has whatever you leave there.",
       "alt": "Inside a garage: a pickup, a red tool cart, yellow bay lines, a work order board and sun on the wall"
+    },
+    {
+      "id": "records-shelf",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-26",
+      "build": "Development build",
+      "caption": "The records office. The labels are ours. So is the wait.",
+      "alt": "Steel shelf with brown boxes labelled Apollo 8, Nine not yet and Duplicates of copies, and binders above them"
+    },
+    {
+      "id": "records-front",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-26",
+      "build": "Development build",
+      "caption": "The office from the street. Tapes can be returned day or night, rewound.",
+      "alt": "A pale green block building with a bench, a potted plant and blinds beside a large concrete building"
+    },
+    {
+      "id": "table-talk",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-26",
+      "build": "Development build",
+      "caption": "He paints the lines on the road. The other one sells tickets. They have opinions.",
+      "alt": "A road worker in a yellow helmet reads a newspaper at a canteen table, facing a man having breakfast"
+    },
+    {
+      "id": "headlights",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-26",
+      "build": "Development build",
+      "caption": "Before dawn, in the pickup, looking for the road.",
+      "alt": "View through a pickup windscreen at night, headlights on a concrete antenna base and grass"
     }
   ]
 }

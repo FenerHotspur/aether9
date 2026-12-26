@@ -1,7 +1,7 @@
 # Medya ve oda eşyaları: ad, yer, işlev
 
 Resimler sahibinden 26 Aralık 2026'da geldi (asıl dosyalar `asil/`, git dışında). Dosya adlarını biz verdik.
-**Durum:** 15–32 arası henüz MODEL DEĞİL, yalnız örnek resimdir. "İşlev" sütunu hedeftir; oyunda sınanmadan bitti sayılmaz.
+**Durum:** 17 (makaralı teyp), 19 (arşiv rafı, etiketleri okunur), 20 (ofis odası), 34 (garaj ve kamyonet) oyundadır. 15, 18, 27 ve 32 arşiv ofisinde duran eşyadır, çalışmaz. Kalanı henüz MODEL DEĞİL, yalnız örnek resimdir. "İşlev" sütunu hedeftir; oyunda sınanmadan bitti sayılmaz.
 Genel kural: resimdeki bozuk yazılar kopyalanmaz, doğru yazıyla yeniden çizilir. Gerçek marka ve NASA amblemi konmaz.
 
 | No | Ad | Yer | Oyundaki işlev | Resimden farkı |

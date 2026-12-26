@@ -272,6 +272,8 @@ DUNYA USSU (kalkistan once; ekranda yazi yalniz Kolay'da cikar)
   Araclar: minibus, yakit tankeri, servis otobusu, kamyonet (motor havuzu garajinda), bisiklet, vinc
     W / RT  gaz    S / LT  fren, durunca geri    A D / sol cubuk  direksiyon    Bosluk / B  el freni    H / L3  korna
     R / Y   araba radyosu    T / D-pad sag  sonraki istasyon    L / D-pad yukari  far    E / X  dur ve in
+  Benzin pompasi (motor havuzunun yani): araci yanina cek, in, pompaya bak, E / X basili tut
+  Makarali teyp (arsiv ofisi, kontrol binasinin cadde yuzu): E cal ya da durdur   A D sar   Q / Y siradaki bant   W S ses
   Radyo ve televizyon (yemekhane, yatakhane, atesleme odasi, garaj): bak, E
     A D  kadran ya da kanal    Q / Y  orta dalga, kisa dalga    W S  ses    E / X  ac kapat    B  birak
   Gazete: bak, E           A D / LB RB  sayfa    Q ya da B  birak

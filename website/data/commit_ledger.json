@@ -8885,6 +8885,125 @@
    "summary": "Website: Demo v41, historical missions, the living base, a night of repairs, Hangar B; ledger reviewed.",
    "update": "fix-before-adding",
    "reviewed": true
+  },
+  "34ccb63e": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "COCKPIT",
+   "areas": [
+    "COCKPIT"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Not run yet.",
+   "summary": "Dash lamp moved closer to the dials and dimmed.",
+   "update": "nine-not-yet",
+   "reviewed": true
+  },
+  "100d7ce6": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written, not run yet.",
+   "summary": "Motor pool petrol pump with real tanks, fuel use and a fuel gauge that reads the tank.",
+   "update": "nine-not-yet",
+   "reviewed": true
+  },
+  "d5842730": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written, not run yet. The player cannot reach that date in the game.",
+   "summary": "On 20 and 21 July 1969 the canteen stops and watches the television.",
+   "update": "nine-not-yet",
+   "reviewed": true
+  },
+  "9a7dac2f": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "COCKPIT",
+   "areas": [
+    "COCKPIT",
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written, not run yet.",
+   "summary": "Street lamps along the avenue and the pad road, at most five real lights.",
+   "update": "nine-not-yet",
+   "reviewed": true
+  },
+  "e70a2ee0": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "COCKPIT",
+   "areas": [
+    "COCKPIT"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Canteen conversation chosen from the state of the room; dash lamp; tape deck compile error fixed.",
+   "update": "nine-not-yet",
+   "reviewed": true
+  },
+  "2b4d0416": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [
+    "GAMEPLAY"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "This commit did not compile; fixed in the next one. Seen in the editor build after that. Not packaged and not measured.",
+   "summary": "Records office with baked light, a street front and a working reel tape recorder with five tapes.",
+   "update": "nine-not-yet",
+   "reviewed": true
+  },
+  "05bce6f4": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [
+    "GAMEPLAY"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Seen in the editor build only. Not packaged and not measured.",
+   "summary": "Tape recorder model and tapes; headlights scaled to the fixed exposure; night street brighter.",
+   "update": "nine-not-yet",
+   "reviewed": true
+  },
+  "ed05a041": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Plaques seen in the editor build. The headlight strength in this commit was still far too weak.",
+   "summary": "Plaques redrawn with larger lettering; headlight strength changed; records office model started.",
+   "update": "nine-not-yet",
+   "reviewed": true
+  },
+  "100bab42": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Developer tool.",
+   "summary": "Pre-compile check for missing headers and file-local functions.",
+   "update": "nine-not-yet",
+   "reviewed": true
   }
  }
 }
