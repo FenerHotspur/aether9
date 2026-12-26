@@ -1,3 +1,20 @@
+# Connie ve Thomas: üssün aşk hikâyesi
+**Sahibin kararı, 26 Aralık 2026 23:02: "Boşansın ve Connie ile ilişkisi olsun."** Bu bölüm geçerlidir; altındaki Alp'li plan yalnız geçmiş kaydıdır.
+- Thomas ile Ellen 1967'de sessizce boşandı. Aldatma yok, ilişki boşanmadan sonra, 1969'da başlar. Sebep "iyi geçti". Ellen: "Bir adamla evlendim, bana hava raporu geliyor." Nora'nın 1957-1969 mektupları DEĞİŞMEZ; 1966'dan sonrakiler aynı evi söylemez, ikisiyle de çelişmez.
+- Thomas Mors bilir (savaşta kargo pilotu) ve Connie'nin masaya vurduklarını ilk günden anlar; söyleyemez.
+- Connie onun emrinde değildir. İki yetişkin; adımı ikisi de atar.
+- Alp Bayram: Huey pilotu, beceriksiz arabulucu.
+| # | Sahne | Oyuncu (Thomas) ne yapar | Connie |
+|---|---|---|---|
+| 1 | Lobi, boş zarf | Zarfı masaya bırakır | Pulunu yapıştırır; LATE AGAIN |
+| 2 | Daktilo | Trenden gelen kurdeleyi getirir | Vardiyada radyoyu açar |
+| 3 | Lobi, gece, lamba | Masaya Mors ile SORRY vurur (tek tuş, kısa ve uzun basış; kod gerçek) | İki yılı düşünür |
+| 4 | Lokanta | Müzik kutusunda plağı seçer; ikinci süte dokunmaz, Connie sormaz | Dans |
+| 5 | Dönüş | "Nasıldı?" sorusuna cevap verir | Dinler |
+| 6 | İstasyon | Tren kalkar | Korkuluğa STAY |
+Öpüşmeyle biter, kapı kapanır. Puan, kalp simgesi, diyalog ağacı yok. İlgisiz oyuncu hiçbir şey kaçırmaz.
+
+---
 # Connie ve Alp: üssün aşk hikâyesi (sahibin isteği, 26 Aralık 2026 22:25: "hikaye kur, ilişkimiz olsun, flört")
 Oyuncu, Huey pilotu **Alp Bayram**'dır (kurgusal, 31). Neden Thomas değil: Thomas evli, kızı Nora 18 yaşında; "ışığı açık bırak" hikâyesi onun evine dönüşüdür. Thomas burada beceriksiz arabulucudur.
 İki yetişkinin karşılıklı ilgisi. Yavaş, sıcak, komik; sahne öpüşmeyle biter, kapı kapanır.

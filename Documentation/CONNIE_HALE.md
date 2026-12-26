@@ -31,4 +31,4 @@ Kısa konuşur; şakayı yüzü değişmeden yapar. Canı sıkılınca parmağı
 Asla: kurtarılmayı beklemez, uçuş tehlikesini romantik bulmaz.
 
 ## Oyundaki işi (plan, yapılmadı)
-Masadaki Mors gerçek kodla çalar. Alp dikkat ederse çözer; oyun hiçbir yerde açıklamaz. İlk mesaj "LATE AGAIN", fırtına gecesi telsizde "COME HOME", son sahnede tren kalkarken peronun korkuluğunda: "STAY".
+Masadaki Mors gerçek kodla çalar. Oyuncu dikkat ederse çözer; Thomas zaten anlıyordur; oyun hiçbir yerde açıklamaz. İlk mesaj "LATE AGAIN", fırtına gecesi telsizde "COME HOME", son sahnede tren kalkarken peronun korkuluğunda: "STAY".

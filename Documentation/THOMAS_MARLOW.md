@@ -43,6 +43,7 @@ Kaynak: Nora'nın mektupları, dosyalar ve bar hesabı. [oyunda] zaten yazılmı
 - **Mart 1958** [yeni, SIR]: sıra Jack'indi. Yönetmen "HOLD" kelimesini bir kez geç söyledi [oyunda: tahtadaki tek kelime, M.]. Kimse Thomas'a kızmadı; en zoru da buydu.
 - **O günden beri**: ikinci sandalyeye oturur, birincisi boş durur [oyunda]. Her gece iki süt ister, birini içer [oyunda]. "İyi geçti" der, çünkü o sabah Jack'in karısına söylemek zorunda kalmadığı tek cümle buydu.
 - **1962, 1966** [oyunda]: iki kötü gün. Ellen paltosuyla radyonun yanında; kırk dakika sessizlik ve bir tabak borcu.
+- **1967** [yeni, sahibin kararı 23:02]: Ellen ile sessizce boşandı. O günden beri 14-B'de kalır. Ellen 1969'da yine paltosuyla radyonun başındadır.
 - **1968** [oyunda]: Ay'ın arkasında 47 dakika. Söyleyecek hiçbir şeyi çıkmadı.
 - **Temmuz 1969** [oyunda]: 44 yaşında indi. İlk sözü "Merhaba" oldu. İniş takımına çekiçle Nora'nın adını ve bir cümle kazıdı, eve dönünce hiç söylemedi. Aynı akşam Tommy Reed Marlow'ların salonunda ağladı; sebebini yalnız Thomas ile Ellen bilir.
 - **Sonrası** [oyunda]: yaşlandı, bulaşık yıkadı, yarım saat geç cevap verdi: "Yeşildi."
@@ -50,4 +51,4 @@ Kaynak: Nora'nın mektupları, dosyalar ve bar hesabı. [oyunda] zaten yazılmı
 ## Kural
 Jack Reed oyunda HİÇ anlatılmaz. Boş sandalye, ikinci süt, HOLD ve ağlayan Tommy durur; birleştiren oyuncu bulur, birleştirmeyen hiçbir şey kaçırmaz.
 ## Connie ile bağı (yeni)
-Mektuplarını Connie'nin masasına bırakır, zarfı boştur. Connie bilir, yine de pulunu yapıştırır.
+Mektuplarını Connie'nin masasına bırakır, zarfı boştur. Connie bilir, yine de pulunu yapıştırır. Devamı: `CONNIE_VE_ALP.md` (Connie ve Thomas).
