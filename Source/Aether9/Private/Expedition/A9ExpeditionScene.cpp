@@ -635,7 +635,7 @@ void AA9ExpeditionController::BuildSite()
 		Place(TEXT("Yollar"), 0.0, 0.0, 0.12, 0.0);
 		Place(TEXT("Kir"), 0.0, 0.0, 0.12, 0.0);                                          // yağ, lastik izi, yaprak (Tools/a9_dv_kir.py)
 		for (const TCHAR* N : { TEXT("GolZemin"), TEXT("GolIz"), TEXT("GolSu"), TEXT("GolEsya"), TEXT("GolBitki") }) { Place(N, 0.0, 0.0, 0.12, 0.0); }   // göl: caddenin güney ucu
-		AddMesh(FString(EdMesh) + TEXT("SM_SL_Giris"), Site, FTransform(FRotator(0.0, 260.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(150.0, -96.0).GetRotated(260.0)), 0.12 + A9Base::GroundUp(150.0, 96.0)) * 100.0), false);   // SILO-4'ün kapısı, yamaçta
+		AddMesh(FString(EdMesh) + TEXT("SM_KB_SiloKapi"), Site, FTransform(FRotator(0.0, 350.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(150.0, -96.0).GetRotated(260.0)), 0.12 + A9Base::GroundUp(150.0, 96.0)) * 100.0), false);   // SILO-4'ün kapısı, yamaçta
 		{
 			// HANGAR B, araçların bakım hangarı: içi önceden hesaplı ışıkla görünür (kanal 1, güneş girmez), dışı üssün ışığındadır. +X ekseni tünelin +Y'sine bakar.
 			const FTransform T(FRotator(0.0, 170.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(120.0, -34.0).GetRotated(260.0)), 0.12 + A9Base::GroundUp(120.0, 34.0)) * 100.0);
