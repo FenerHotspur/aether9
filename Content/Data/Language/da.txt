@@ -6004,3 +6004,5 @@ Left / Right: Turn the page      Q: Put the paper down	Venstre / Højre: Vend si
 Newspaper	Avis
 Put the paper down	Læg avisen fra dig
 Read the newspaper	Læs avisen
+E: DRIVE THE PICKUP	E: kør pickuppen
+Drive the pickup	Kør pickuppen

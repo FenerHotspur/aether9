@@ -6004,3 +6004,5 @@ Left / Right: Turn the page      Q: Put the paper down	Sol / Sağ: Sayfayı çev
 Newspaper	Gazete
 Put the paper down	Gazeteyi bırak
 Read the newspaper	Gazeteyi oku
+E: DRIVE THE PICKUP	E: kamyoneti sür
+Drive the pickup	Kamyoneti sür
