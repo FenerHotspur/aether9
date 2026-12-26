@@ -911,7 +911,14 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 	TickPassing(Want < Free * 0.5, Dt);
 }
 
-bool AA9ExpeditionController::UnderRoof() const { return bWalk && (bAboard || (LiftSide > 0 && ToArm(WalkAt).X > 9.45) || IsIndoors() || (LiftSide < -1 && A9Base::InGarage(ToTunnel(WalkAt).X, ToTunnel(WalkAt).Y))); }
+bool AA9ExpeditionController::UnderRoof() const
+{
+	if (!bWalk) { return false; }
+	if (bAboard || IsIndoors() || (LiftSide > 0 && ToArm(WalkAt).X > 9.45)) { return true; }
+	if (LiftSide >= -1) { return false; }
+	const FVector L = ToTunnel(bDriving ? FromTunnel(VanAt) : WalkAt);
+	return A9Base::InGarage(L.X, L.Y) || A9Base::InSilo(L.X, L.Y) || (L.X > -62.0 && L.X < 0.5 && FMath::Abs(L.Y) < 6.0) || In(L, 101.0, 139.0, 11.5, 57.0);      // garaj, SILO-4 (yerin altı), çıkış tüneli ve brifing odası, Hangar B
+}
 
 /** Ön tekerler: yolla döner, direksiyonla kırılır (Steer: radyan, sola artı). */
 /** Çatal: tut kalkar, tut iner; bırakınca durduğu yerde kalır. Yük sahibinin düğmesiyle değil, çatal altına girip kalkınca biner, bir şeye değince iner. */
