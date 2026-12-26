@@ -91,6 +91,7 @@
 #include "Library/A9Books.h"
 #include "Talk/A9TalkMind.h"
 #include "Talk/A9CrewVoice.h"
+#include "Talk/A9StaffTalk.h"
 #include "Talk/A9TomVoice.h"
 #include "Talk/A9ShipTalk.h"
 #include "Health/A9GymRoom.h"
@@ -815,6 +816,7 @@ namespace
 						{ FString Fr; const bool bFr = A9Historic::SelfTestFire(Fr); X.Check(TEXT("Apollo 1: yangin egrisi belgedeki dort ana uyar; ucan her planda uc kisi cikar"), bFr, Fr); }
 						{ FString GuideText; const bool bGuide = UA9PadGuide::SelfTest(GuideText); X.Check(TEXT("tus rehberi: her tusun Xbox ve PlayStation adi ve resmi var"), bGuide, GuideText); }
 						{ FString TomText; const bool bTom = A9Tom::SelfTest(TomText); X.Check(TEXT("Thomas: her sozun sesi ve uc dilde altyazisi var"), bTom, TomText); }
+						{ FString PairText; const bool bPairOk = A9StaffTalk::SelfTest(PairText); X.Check(TEXT("Kadro sohbeti: her sozun sesi ve uc dilde altyazisi var"), bPairOk, PairText); }
 						X.Check(TEXT("gemi sohbeti: uc dil, kadro, hafiza, barisma, yineleme yok"), bShipOk, ShipText);
 						FString DroneText; const bool bDroneOk = A9Drone::Test(DroneText);
 						X.Check(TEXT("drone: Ay iticisi, Mars pervanesi, donus, telsiz, rota"), bDroneOk, DroneText);

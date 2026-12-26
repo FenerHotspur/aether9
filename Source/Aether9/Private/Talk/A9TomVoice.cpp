@@ -18,6 +18,7 @@
 #include "Sound/SoundWaveProcedural.h"
 #include "Talk/A9CrewVoice.h"
 #include "Talk/A9ShipTalk.h"
+#include "Talk/A9StaffTalk.h"
 #include "Talk/A9TalkSubsystem.h"
 #include "UI/A9MenuSubsystem.h"
 #include "UI/A9Subtitle.h"
@@ -119,6 +120,8 @@ bool UA9TomVoice::Quiet(bool bTense) const
 	const UA9ShipTalkSubsystem* Ship = W->GetSubsystem<UA9ShipTalkSubsystem>();
 	const UA9TalkSubsystem* Talk = W->GetSubsystem<UA9TalkSubsystem>();
 	if ((Menu && Menu->IsMenuOpen()) || (Film && Film->IsPlaying()) || (Cine && Cine->IsBusy()) || (Radio && Radio->IsRadioTalking()) || (Ship && Ship->IsTalking()) || (Talk && Talk->IsSpeaking())) { return false; }
+	const UA9StaffTalk* Staff = W->GetSubsystem<UA9StaffTalk>();
+	if (!bTense && Staff && Staff->IsTalking()) { return false; }      // başkaları konuşurken dinler
 	return bTense || Rest <= 0.f;
 }
 

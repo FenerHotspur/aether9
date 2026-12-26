@@ -1,0 +1,41 @@
+# Cape Halcyon, 1969: two people who meet on the pavement. Tool: Tools/a9_kadro_ses.py. Code: A9ExpeditionStaff.
+# Every talk is heard once per career in this order, then they start again. When the player comes within five metres they stop and one of them says hello.
+# Speaker|English|Dansk|Türkçe     E = the engineer, R = the guide.   [.5] = silence in seconds.
+@wagon
+R|Is that your blue station wagon? In the second row?|Er det din blå stationcar? I anden række?|Şu mavi steyşın senin mi? İkinci sıradaki?
+E|It might be. [.5] Why?|Måske. [.5] Hvorfor?|Olabilir. [.5] Neden?
+R|They said on the speaker that the lights are on.|De sagde i højttaleren, at lyset er tændt.|Hoparlörden ışıkları açık kalmış dediler.
+E|I heard that. [.6] I am putting a man on the Moon this week. I can't go back for a lamp.|Det hørte jeg. [.6] Jeg sender en mand til Månen i denne uge. Jeg kan ikke gå tilbage efter en lygte.|Duydum. [.6] Bu hafta Ay'a adam gönderiyorum. Bir lamba için geri dönemem.
+R|It's forty steps.|Det er fyrre skridt.|Kırk adım.
+E|Forty two. [.5] I counted, this morning.|Toogfyrre. [.5] Jeg talte dem i morges.|Kırk iki. [.5] Bu sabah saydım.
+@visitors
+R|I have thirty visitors at ten. What should I tell them about the rocket?|Jeg har tredive gæster klokken ti. Hvad skal jeg sige om raketten?|Saat onda otuz ziyaretçim var. Roket hakkında ne söyleyeyim?
+E|That it's cold. It is breathing out oxygen, so it smokes a little.|At den er kold. Den ånder ilt ud, så den ryger lidt.|Soğuk olduğunu söyle. Oksijen soluyor, o yüzden biraz tütüyor.
+R|And if they ask whether it's safe?|Og hvis de spørger, om den er sikker?|Güvenli mi diye sorarlarsa?
+E|Tell them we ask that every morning. [.5] Out loud. And nobody goes home before there is an answer.|Sig, at vi spørger om det hver morgen. [.5] Højt. Og ingen går hjem, før der er et svar.|Bunu her sabah sorduğumuzu söyle. [.5] Yüksek sesle. Cevabı bulmadan kimse eve gitmez.
+R|I'll use that.|Den bruger jeg.|Bunu kullanacağım.
+@valve
+E|I found the noise in the tunnel. It was a valve, a quarter turn open.|Jeg fandt lyden i tunnelen. Det var en ventil, åben en kvart omgang.|Tüneldeki sesi buldum. Bir vanaymış, çeyrek tur açık kalmış.
+R|Is that bad?|Er det slemt?|Kötü bir şey mi?
+E|Not today. [.6] But the drawing says closed. When the drawing and the valve disagree, I don't sleep.|Ikke i dag. [.6] Men tegningen siger lukket. Når tegningen og ventilen er uenige, sover jeg ikke.|Bugün değil. [.6] Ama çizimde kapalı yazıyor. Çizimle vana anlaşamayınca ben uyuyamıyorum.
+R|So you closed it.|Så du lukkede den.|Sen de kapattın.
+E|I closed it, I wrote it down, and then I went back and looked again.|Jeg lukkede den, skrev det ned, og så gik jeg tilbage og kiggede igen.|Kapattım, yazdım, sonra geri dönüp bir daha baktım.
+@marlow
+R|I met Commander Marlow in the corridor. I asked him how he was.|Jeg mødte kaptajn Marlow på gangen. Jeg spurgte, hvordan han havde det.|Koridorda Komutan Marlow'a rastladım. Nasılsınız diye sordum.
+E|What did he say?|Hvad sagde han?|Ne dedi?
+R|Tuesday.|Tirsdag.|Salı.
+E|[.7] It's Thursday.|[.7] Det er torsdag.|[.7] Bugün perşembe.
+R|I know. [.5] He looked very sure.|Det ved jeg. [.5] Han så meget sikker ud.|Biliyorum. [.5] Çok emin görünüyordu.
+@night
+R|Do you watch, when it goes up?|Ser du på, når den letter?|Kalkarken izliyor musun?
+E|No. I look at the ground. [.6] All the people are looking up, and I look at them.|Nej. Jeg ser ned på jorden. [.6] Alle kigger op, og jeg kigger på dem.|Hayır. Ben yere bakarım. [.6] Herkes yukarı bakar, ben onlara bakarım.
+R|Why is that?|Hvorfor det?|Neden?
+E|You can see it in their faces, before the sound comes.|Man kan se det i deres ansigter, før lyden kommer.|Ses gelmeden önce yüzlerinden anlarsın.
+@hello
+R|Good morning, Commander.|Godmorgen, kaptajn.|Günaydın Komutan.
+@hello
+E|Morning, Commander. She's ready when you are.|Godmorgen, kaptajn. Den er klar, når du er.|Günaydın Komutan. Siz hazırsanız o da hazır.
+@hello
+R|Your van is by the gate, Commander.|Din varevogn holder ved porten, kaptajn.|Aracınız kapının orada Komutan.
+@hello
+E|Don't mind us, Commander. We talk when we're nervous.|Tag dig ikke af os, kaptajn. Vi snakker, når vi er nervøse.|Bize aldırmayın Komutan. Biz gerginken konuşuruz.

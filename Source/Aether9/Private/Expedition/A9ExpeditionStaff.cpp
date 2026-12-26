@@ -8,6 +8,7 @@
 #include "Crew/A9CrewBody.h"
 #include "Engine/World.h"
 #include "Materials/MaterialInterface.h"
+#include "Talk/A9StaffTalk.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Staff, Log, All);
 
@@ -58,6 +59,7 @@ namespace
 		}
 		P = FVector2D(J.Stops[0].X, J.Stops[0].Y); Stop = 0; In = 0.0; bWalk = false;
 	}
+	constexpr int32 StaffEngineer = 33, StaffGuide = 41;
 	double StaffEase(double X) { X = FMath::Clamp(X, 0.0, 1.0); return X * X * (3.0 - 2.0 * X); }
 }
 
@@ -194,7 +196,7 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 	const FVector Dir = To.GetSafeNormal();
 	double WantYaw = bThere ? -At.Yaw : Dir.Rotation().Yaw, WantV = 0.0;
 	if (bThere && J.Stops[Stop].Do != EStaffDo::Dig && S.Hello > 0.f) { WantYaw = FMath::RadiansToDegrees(FMath::Atan2(-(You.Y - Here.Y), You.X - Here.X)); }
-	// Yan yana duran iki kişi birbirine döner ve sırayla konuşur (gerçek sohbet kayıtları). Sesleri kaydedilmedi: oyuncu beş metreye gelince susup ona bakarlar, sessiz konuşan ağız görülmez.
+	// Yan yana duran iki kişi birbirine döner ve sırayla konuşur (gerçek sohbet kayıtları). Mühendisle rehberin sözleri kayıtlıdır (UA9StaffTalk); başka ikililer sessiz bakışır.
 	int32 Mate = -1;
 	if (bThere && At.Do == EStaffDo::Wait)
 	{
@@ -207,6 +209,14 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 		}
 	}
 	if (Mate >= 0 && S.Hello <= 0.f) { WantYaw = (Staff[Mate].P - S.P).Rotation().Yaw; }
+	UA9StaffTalk* Chat = J.Person == StaffEngineer || J.Person == StaffGuide ? GetWorld()->GetSubsystem<UA9StaffTalk>() : nullptr;
+	const int32 Role = J.Person == StaffEngineer ? 0 : 1;
+	if (Chat && Role == 0 && Mate >= 0 && StaffJobs()[Mate].Person == StaffGuide)
+	{
+		const FVector Lips(0.0, 0.0, 158.0);
+		Chat->Feed(RoomNow.TransformPosition(S.P + Lips), RoomNow.TransformPosition(Staff[Mate].P + Lips), FMath::Min(Far, FVector2D::Distance(FVector2D(Staff[Mate].P.X * 0.01, -Staff[Mate].P.Y * 0.01), You)), true);
+	}
+	const bool bChat = Chat && Mate >= 0 && Chat->IsTalking();
 	if (!bThere)
 	{
 		const double Err = FMath::Abs(FMath::FindDeltaAngleDegrees(S.Yaw, WantYaw)), Top = J.Pace * StaffBrisk * 100.0 * (S.Hold > 0.f ? 1.7 : 1.12);
@@ -358,7 +368,7 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 		LookTo = Near(2000.0, 700.0 * FMath::Sin(T * 0.12), 90.0);
 	}
 	// Tanıma: ilk gelişte baş selamı, bisiklet zilinde dönüp el sallar; görevi başındaki bekçi asker gibi selamlar.
-	if (S.Met <= 0.f && Far < 6.5) { S.Met = 75.f; S.Hello = 2.8f; ++S.Times; }
+	if (S.Met <= 0.f && Far < (Chat && Mate >= 0 ? 2.6 : 6.5)) { S.Met = 75.f; S.Hello = 2.8f; ++S.Times; }
 	if (StaffBell > 0.f && Far < 16.0 && S.Hello <= 0.f && S.Met < 70.f) { S.Hello = 2.4f; S.Met = 75.f; }
 	const bool bHands = !(Do == EStaffDo::Dig || Do == EStaffDo::Sweep);
 	if (Far < 9.0 && (S.Hello > 0.f || (bHands && FMath::Fmod(T, 9.0) < 5.0)) && !(Do == EStaffDo::Watch && S.Hello <= 0.f)) { LookTo = YouAt; }
@@ -374,9 +384,9 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 	}
 	S.Body->SetPower((J.bSilo ? 1.35f * FMath::Clamp(SiloPower < 0.f ? 0.12f : SiloPower / 5.f, 0.12f, 1.f) : FMath::Lerp(1.42f, 0.09f, Dawn)));
 	S.Body->Place(RoomNow, Hips, S.Yaw);
-	const bool bTurn = Mate >= 0 && ((FMath::FloorToInt(Clock / 9.0) + (I < Mate ? 0 : 1)) & 1) == 0;
-	if (Mate >= 0 && Far > 5.0) { LookTo = Staff[Mate].P + FVector(0.0, 0.0, Staff[Mate].Up + 158.0); }
-	S.Body->Step(Dt, RoomNow.TransformPosition(LookTo), bTurn && Far > 5.0, FVector2D::ZeroVector, Act);
+	const bool bSpeak = bChat && Chat->Speaker() == Role;
+	if (Mate >= 0 && Far > (Chat ? 2.6 : 5.0)) { LookTo = Staff[Mate].P + FVector(0.0, 0.0, Staff[Mate].Up + 158.0); }
+	S.Body->Step(Dt, RoomNow.TransformPosition(LookTo), bSpeak, bSpeak ? Chat->Mouth() : FVector2D::ZeroVector, Act);
 
 	// ---- Elindeki ve ayağının dibindeki gölge
 	if (S.Prop)

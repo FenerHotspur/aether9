@@ -16,14 +16,14 @@ namespace
 
 	struct FPlace { uint32 At = 0, Samples = 0; };
 	struct FBook { bool bRead = false; int64 Base = 0; TMap<uint64, FPlace> Lines; };
-	FBook GBooks[A9CrewVoice::Voices + 1];
+	FBook GBooks[A9CrewVoice::Voices + 2];
 	FCriticalSection GBookLock;
 
-	FString PathOf(int32 Voice) { if (Voice == A9CrewVoice::Tom) { return FPaths::ProjectContentDir() / TEXT("Data/Voice/tom.bin"); } return FPaths::ProjectContentDir() / FString::Printf(TEXT("Data/Voice/crew_%d.bin"), Voice); }
+	FString PathOf(int32 Voice) { if (Voice == A9CrewVoice::Staff) { return FPaths::ProjectContentDir() / TEXT("Data/Voice/kadro.bin"); } if (Voice == A9CrewVoice::Tom) { return FPaths::ProjectContentDir() / TEXT("Data/Voice/tom.bin"); } return FPaths::ProjectContentDir() / FString::Printf(TEXT("Data/Voice/crew_%d.bin"), Voice); }
 
 	FBook& Book(int32 Voice)
 	{
-		FBook& B = GBooks[FMath::Clamp(Voice, 0, A9CrewVoice::Voices)];
+		FBook& B = GBooks[FMath::Clamp(Voice, 0, A9CrewVoice::Voices + 1)];
 		FScopeLock Guard(&GBookLock);
 		if (B.bRead) { return B; }
 		B.bRead = true;
