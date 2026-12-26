@@ -166,8 +166,8 @@ void AA9ExpeditionController::TickMoto(float Dt, float Gas, float Brake, float R
 	In.bManual = MotoManual > 0.f; In.Shift = Shift;
 
 	const int32 Gear = MotoNow.Gear;
-	const double Step = 1.0 / 960.0;
-	const int32 N = FMath::Clamp(FMath::RoundToInt32(Dt / Step), 1, 96);
+	const double SubStep = 1.0 / 960.0;
+	const int32 N = FMath::Clamp(FMath::RoundToInt32(Dt / SubStep), 1, 96);
 	const double H = Dt / N;
 	MotoNow.Hit = 0.0;
 	bool bHit = false;
