@@ -6077,3 +6077,4 @@ What did you say?	Ne dedin?
 I said nobody gets to the Moon without crossing my road.	Benim yolumdan geçmeden kimse Ay'a gidemez dedim.
 That's true, you know.	Doğru aslında.
 I know it's true. I was there.	Doğru olduğunu biliyorum. Oradaydım.
+Hold: fill the tank	Basılı tut: depoyu doldur

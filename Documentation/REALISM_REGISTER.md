@@ -248,3 +248,10 @@ Every row marked wrong or decorative is work, not a feature.
 - Plaques: Sputnik 1 (83.6 kg, 96 min), Vostok 1 (108 min), Vostok 6 (48 orbits), Voskhod 2 (walk about 12 min), Apollo 8 (first crew in lunar orbit, 24 December 1968). Common published figures; the sixth plaque is fictional.
 - Tests: self-test "geçen araba: Doppler" and "arac: hepsi park yerinden kalkabilir" passed on 26 December (editor). Car heard only through its log values, not by ear.
 
+
+## Records office, tape recorder and street lamps (2026-12-26)
+- Tape recorder: 7 1/2 inches per second (0.1905 m/s). Each reel turns at tape speed divided by the radius of its own tape pack, and the pack radius follows the length of tape on it (thickness 38 micrometres). The level needles read the real envelope of the sound that plays (300 ms rise, as a VU meter); 71 of 100 is 0 VU.
+- Simplifications: both channels carry the same mono recording; winding speed is fixed at 14 times; changing a tape is one short pause, there is no threading by hand.
+- Tapes: Kennedy (22 October 1962) and Apollo 8 (24 December 1968) are archive recordings, only cut. Sputnik is labelled reconstruction. Joan Hale is an invented person with a synthetic voice. The tape "Nine" is empty on purpose.
+- Street lamps: mercury vapour colour (bluish white). Light strengths of lamps and headlights are set for the fixed daylight exposure of the base, so their numbers in candela are not real lamp values. Real headlights of the period gave roughly 10 to 40 thousand candela.
+- Tests: see QA log of the day; not measured in a packaged build yet.

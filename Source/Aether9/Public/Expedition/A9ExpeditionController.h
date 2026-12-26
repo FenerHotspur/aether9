@@ -59,6 +59,10 @@ namespace A9Base
 	bool InGarage(double X, double Y);
 	/** Sokak lambasının direğine değiyor mu. */
 	bool AtLamp(double X, double Y, double Grow);
+	/** Bu yere Reach metreden yakın depo ağzı olan araç (yoksa -1) ve ağzın yeri. */
+	int32 RideBy(double X, double Y, double Reach, FVector& Cap);
+	/** Deposuna Add litre koyar; içindekini döndürür. */
+	double RideTank(int32 i, double Add, double* Full = nullptr);
 	/** Hareketli kaynağın duyulan frekans oranı; yaklaşma hızı m/s, uzaklaşırken eksi. */
 	double Doppler(double Closing);
 	FVector VanSpot();                         // sürülen aracın tünel eksenindeki yeri, m
@@ -669,6 +673,15 @@ private:
 	void BuildStreet(class USceneComponent* Frame);
 	void ClearStreet();
 	void TickStreet();
+	/** Benzin pompası (A9ExpeditionPump.cpp). */
+	void TickPump(float Dt);
+	void ClearPump();
+	bool NearPump() const;
+	FString PumpText() const;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> PumpParts;      // gövde, tabanca, ibre
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> PumpHose;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> PumpSound;
+	double PumpGallons = 0.0; int32 PumpTest = 0; bool bPumping = false;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UHierarchicalInstancedStaticMeshComponent>> StreetPoles;
 	UPROPERTY(Transient) TArray<TObjectPtr<class USpotLightComponent>> StreetBeam;
 	TArray<int32> StreetIs;
