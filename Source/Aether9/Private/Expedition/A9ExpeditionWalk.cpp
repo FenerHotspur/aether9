@@ -223,7 +223,7 @@ namespace
 	bool LakeWalk(const FVector& L) { return A9Base::ByLake(L.X, L.Y) && (A9Base::OnDock(L.X, L.Y) || A9Base::Shore(L.X, L.Y) > -0.7) && !InBlock(L, 66.55, -105.05, 0.05, 0.05, 0.42) && !InBlock(L, 66.35, -104.43, 0.18, 0.27, 0.12) && !InBlock(L, 54.9, -97.8, 0.10, 0.62, 0.25); }
 	bool OnRoad(const FVector& L) { return A9Base::InGarage(L.X, L.Y) || (L.X > 74.0 && L.X < 94.0 && L.Y > -46.8 && L.Y < -44.0) || (L.Y > -2.9 && L.Y < 4.2) || (L.X > 43.6 && L.X < 50.9) || (L.X > 51.0 && L.X < 96.0 && L.Y > 46.0 && L.Y < 83.0) || (L.X > 50.0 && L.X < 122.5 && L.Y > 121.0 && L.Y < 134.0) || (L.X > 95.5 && L.X < 102.5 && L.Y > -52.5 && L.Y < 0.0) || FVector::Dist2D(L, FVector(128.3, 124.5, 0.0)) < 8.7 || (L.X > 50.0 && L.X < 96.0 && L.Y > -52.0 && L.Y < -46.5) || FVector::Dist2D(L, FVector(47.25, 184.0, 0.0)) < 10.6 || (L.X > 103.0 && L.X < 172.0 && L.Y > 55.0 && L.Y < 90.0); }
 	const FVector AlarmPost(5.0, -20.62, 28.56);       // güverte korkuluğunun önünde
-	TAutoConsoleVariable<float> CVarDash(TEXT("a9.Gosterge"), 600.f, TEXT("Araçta gösterge lambasının ışık şiddeti; pozlamaya göre ayarlıdır."));
+	TAutoConsoleVariable<float> CVarDash(TEXT("a9.Gosterge"), 420.f, TEXT("Araçta gösterge lambasının ışık şiddeti; pozlamaya göre ayarlıdır."));
 	TAutoConsoleVariable<float> CVarBeam(TEXT("a9.Far"), 1.8e7f, TEXT("Araç farının ışık şiddeti. Üssün pozlaması gündüze göre sabittir; gerçek 12.000 kandela bu pozlamada görünmez, değer göze göre ayarlıdır."));
 	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
 	FVector Out(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
@@ -777,7 +777,7 @@ void AA9ExpeditionController::TickLamps(float Dt)
 			DashGlow->SetLightingChannels(true, true, false);
 			DashGlow->RegisterComponent();
 		}
-		DashGlow->SetRelativeLocation(Out(Rides[RideNow].DialAt[0] + FVector(-0.24, 0.0, 0.11)) * 100.0);
+		DashGlow->SetRelativeLocation(Out(Rides[RideNow].DialAt[0] + FVector(-0.15, 0.0, 0.13)) * 100.0);
 		DashGlow->SetIntensity(CVarDash.GetValueOnGameThread() * LampHot * LampHot * FMath::Clamp((Dawn - 0.2f) * 2.f, 0.f, 1.f));
 		DriveBeam->SetIntensity(Full * LampHot * LampHot);
 	}
