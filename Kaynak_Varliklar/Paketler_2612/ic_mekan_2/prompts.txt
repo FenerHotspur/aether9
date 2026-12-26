@@ -1,0 +1,31 @@
+AETHER9 - Massive Indoor & Earth Asset Expansion (Batch 2: 1960s-1980s)
+
+===========================================================================
+
+FILE: 01_astronaut_crew_quarters_bedroom.jpg
+CATEGORY: Astronaut Crew Quarters & Dormitory Bedroom (1969-1978)
+PROMPT: Ultra-photorealistic wide cinematic interior photograph of a modest operational 1969-1978 NASA astronaut crew quarters bedroom and dormitory. Built-in wood-paneled twin bunk bed and single desk with vintage olive-green plaid bedspread, small wooden CRT television on a metal stand, rotary telephone, glowing amber bedside lamp, metal wall locker with taped Apollo mission posters and Polaroid photos, framed flight patch, alarm clock, folded towels, paperback novels, and worn low-pile beige carpet. Venetian blinds filtering warm Florida afternoon sunlight, authentic lived-in storytelling, strictly 1960s-1980s historical realism, 35mm Kodak film grain.
+
+FILE: 02_institutional_bathroom_washroom.jpg
+CATEGORY: Institutional Tile Bathroom & Crew Washroom (1969-1978)
+PROMPT: Ultra-photorealistic wide interior photograph of an authentically aged 1969-1978 NASA facility restroom and crew washroom. Pale mint-green and cream square ceramic wall tiles with subtle grout darkening, row of wall-mounted porcelain sinks with chrome push-faucets, tarnished framed mirrors, metal paper-towel dispensers, vintage bar soap trays, institutional gray painted steel toilet stall partitions with latch wear, scuffed mosaic tile floor, recessed overhead fluorescent strip lights, painted warning decal near the exit door. Strictly 1960s-1980s realism, zero modern touchless fixtures, 35mm film grain.
+
+FILE: 03_space_museum_exhibition_hall.jpg
+CATEGORY: Space Program Museum & Exhibition Hall (1972-1982)
+PROMPT: Ultra-photorealistic wide cinematic interior photograph of a 1972-1982 NASA Visitor Center museum and aerospace exhibition hall. Polished terrazzo floor reflecting warm overhead track spotlights, centerpiece restored silver Apollo Command Module capsule and white A7L spacesuit displayed inside glass-and-aluminum museum cases with brass velvet stanchions, large backlit transparency murals of lunar landings, framed historical black-and-white rocket launch photos, wooden information lecterns, model Saturn V cutaway, vintage informational wall typography. Authentic 1970s institutional museum architecture, 35mm Kodak film grain.
+
+FILE: 04_nasa_motor_pool_fuel_station.jpg
+CATEGORY: Motor Pool Fuel Station & Service Pump Island (1969-1978)
+PROMPT: Ultra-photorealistic wide sunlit exterior photograph of a weathered 1969-1978 NASA base motor-pool fuel station and vehicle service island in coastal Florida. Corrugated flat white-and-blue metal canopy supported by steel I-beam pillars, four vintage mechanical analog dial gas and diesel pumps with coiled black rubber hoses, painted yellow safety bollards, small stucco service kiosk with glass windows and oil-can display rack, vintage white NASA utility pickup truck parked at the pump, concrete apron darkened with old oil stains and tire scuffs. Sunny Florida pines and blue sky with fluffy cumulus clouds, strictly 1960s-1980s realism, 35mm film grain.
+
+FILE: 05_security_gatehouse_checkpoint.jpg
+CATEGORY: Restricted-Zone Security Gatehouse & Checkpoint (1969-1978)
+PROMPT: Ultra-photorealistic wide sunlit exterior photograph of a 1969-1978 NASA Kennedy Space Center restricted-zone security gatehouse and checkpoint booth on a two-lane asphalt road with faded yellow markings. Small painted concrete-block guard shack with angled wrap-around glass windows, overhanging flat roof, analog rotary desk phone and logbook visible inside, striped red-and-white mechanical wooden barrier arm lowered across the lane, yellow-and-black painted curb, chain-link barbed-wire perimeter fence, bold blue-and-white restricted area badge warning signs, vintage white security patrol sedan stopped beside the booth. Bright Florida afternoon sunlight, distant launch tower on the horizon, strictly 1960s-1980s realism.
+
+FILE: 06_radar_dish_comm_tower_field.jpg
+CATEGORY: Deep-Space Tracking Radar & Communication Tower Field (1969-1979)
+PROMPT: Ultra-photorealistic wide cinematic exterior photograph of an operational 1969-1979 NASA deep-space tracking and communication antenna field in flat coastal Florida scrubland. Towering white-and-orange painted lattice radio transmission towers, massive weathered white parabolic radar tracking dish aimed toward the sky, small concrete telemetry equipment bunker with galvanized air ducts and exterior cable trays, rusted chain-link perimeter fence, gravel access road, red aviation obstruction lights on mast tips. Sunny summer sky with crisp white clouds, bright green slash pines, strictly 1960s-1980s aerospace realism, 35mm Kodak film grain.
+
+FILE: 07_nasa_shuttle_bus_lc39_stop.jpg
+CATEGORY: NASA Employee & Crew Shuttle Bus at LC-39 Stop (1969-1979)
+PROMPT: Ultra-photorealistic wide sunlit three-quarter exterior photograph of a classic 1969-1979 NASA Kennedy Space Center employee and astronaut crew shuttle bus parked beside a weathered concrete curb and vintage metal bus stop shelter in coastal Florida. Rounded aluminum-and-white painted boxy vintage coach body with bold NASA blue-and-red racing stripes, blue NASA meatball emblem on the side, dark tinted sliding passenger windows, chrome bumpers, classic hubcaps, folding pneumatic entry doors slightly ajar showing vinyl bench seats inside, route sign reading LAUNCH COMPLEX 39. Palm trees, sunlit asphalt road with faded yellow lines, blue sky, 35mm Kodak film grain.
