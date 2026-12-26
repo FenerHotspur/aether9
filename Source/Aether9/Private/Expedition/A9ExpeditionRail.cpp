@@ -118,7 +118,7 @@ namespace A9Base
 
 void AA9ExpeditionController::BuildRail()
 {
-	if (Rail.Num() || !Tunnel) { return; }
+	if (RailSet.Num() || !Tunnel) { return; }
 	auto Many = [this](const FString& Path)
 	{
 		UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this);
@@ -131,7 +131,7 @@ void AA9ExpeditionController::BuildRail()
 		C->SetCastShadow(false);
 		C->bReceivesDecals = false;
 		C->RegisterComponent();
-		Rail.Add(C);
+		RailSet.Add(C);
 	};
 	// Sıra LayRail ile aynıdır: 0 hat, 1-6 orman kümeleri, 7 direk, 8 tel
 	Many(TEXT("/Game/Aether9/EarthSide/Meshes/SM_HV_MkDmHat.SM_HV_MkDmHat"));
@@ -152,8 +152,8 @@ void AA9ExpeditionController::BuildRail()
 
 void AA9ExpeditionController::ClearRail()
 {
-	for (UInstancedStaticMeshComponent* C : Rail) { if (C) { C->DestroyComponent(); } }
-	Rail.Reset();
+	for (UInstancedStaticMeshComponent* C : RailSet) { if (C) { C->DestroyComponent(); } }
+	RailSet.Reset();
 	for (UStaticMeshComponent* C : RailCars) { if (C) { C->DestroyComponent(); } }
 	RailCars.Reset();
 	for (UAudioComponent* L : RailLoop) { if (L) { L->Stop(); L->DestroyComponent(); } }
@@ -163,7 +163,7 @@ void AA9ExpeditionController::ClearRail()
 void AA9ExpeditionController::LayRail(double S)
 {
 	const int32 Now = FMath::FloorToInt32(S / RailTileLen);
-	if (FMath::Abs(Now - RailTile) < 3 || Rail.Num() < 9) { return; }              // hızlı giderken her parçada yeniden dizmez
+	if (FMath::Abs(Now - RailTile) < 3 || RailSet.Num() < 9) { return; }              // hızlı giderken her parçada yeniden dizmez
 	RailTile = Now;
 	TArray<FTransform> At[9];
 	auto Chord = [](double A, double B, double W, double Up, double& Way) { FVector2D P0, P1; double H0, H1; RailPoint(A, P0, H0); RailPoint(B, P1, H1); P0 += FVector2D(-FMath::Sin(H0), FMath::Cos(H0)) * W; P1 += FVector2D(-FMath::Sin(H1), FMath::Cos(H1)) * W; Way = FMath::RadiansToDegrees(FMath::Atan2(P1.Y - P0.Y, P1.X - P0.X)); return RailUe(FVector(P0.X, P0.Y, RailRaise + Up)); };
@@ -180,7 +180,7 @@ void AA9ExpeditionController::LayRail(double S)
 		At[1 + (Seed / 6 + 1 + Seed % 6) % 6].Add(FTransform(FRotator(0.0, -Back, 0.0), R));
 		if ((K & 1) == 0) { const FVector T = Chord(K * WoodLen, (K + 2) * WoodLen, 6.9, -0.60, Way); At[7].Add(FTransform(FRotator(0.0, -Way, 0.0), T)); At[8].Add(FTransform(FRotator(0.0, -Way, 0.0), T)); }
 	}
-	for (int32 i = 0; i < 9; ++i) { if (Rail[i]) { Rail[i]->ClearInstances(); if (At[i].Num()) { Rail[i]->AddInstances(At[i], false); } } }
+	for (int32 i = 0; i < 9; ++i) { if (RailSet[i]) { RailSet[i]->ClearInstances(); if (At[i].Num()) { RailSet[i]->AddInstances(At[i], false); } } }
 }
 
 /** Bir vagon, iki bojisinin üstünde: kurpta hattın kirişi olur. Ön, trenin gittiği yöne bakar. */
@@ -227,13 +227,13 @@ void AA9ExpeditionController::TickRail(float Dt)
 	auto Leave = [this](int32 Go) { RailGo = Go; RailMove = 0.75f; Fade(0.f, 1.f, 0.6f); };
 	if (!A9Base::InRail(Me.X, Me.Y))
 	{
-		if (Rail.Num()) { ClearRail(); }
+		if (RailSet.Num()) { ClearRail(); }
 		if (bBike) { return; }
 		if (FMath::Abs(Me.X - RailBaseGate.X) < 3.0 && Me.Y < RailBaseGate.Y + 1.2 && Me.Y > RailBaseGate.Y - 4.0) { Leave(1); }
 		else if (A9Base::InTown(Me.X, Me.Y)) { const FVector2D T = A9Base::TownIn(Me.X, Me.Y); if (T.X < -159.0 && FMath::Abs(T.Y - 6.5) < 2.2) { Leave(3); } }
 		return;
 	}
-	if (!Rail.Num()) { BuildRail(); }
+	if (!RailSet.Num()) { BuildRail(); }
 	double S, W;
 	RailFind(Me.X, Me.Y, S, W);
 	LayRail(S);
@@ -251,13 +251,13 @@ void AA9ExpeditionController::TickRail(float Dt)
 		const double Nose = Tr.S + Tr.Way * (Consist[0].Half + 0.6);
 		// Durulacak yerler sırayla; hattaki insan her şeyden önce gelir.
 		const double Stop = Tr.Way > 0 ? (Tr.Stops == 0 ? StopTown : StopBase) : (Tr.Stops == 0 ? StopBase - TrainLen() + 20.0 : StopTown - TrainLen() + 40.0);
-		double Room = Tr.Stops < 2 ? (Stop - Tr.S) * Tr.Way : 1.0e9;
+		double Gap = Tr.Stops < 2 ? (Stop - Tr.S) * Tr.Way : 1.0e9;
 		const double Ahead = (S - Nose) * Tr.Way;
 		const bool bMan = FMath::Abs(W) < 2.3 && Ahead > -1.0 && Ahead < 420.0;
 		if (Tr.Horn > 0.0) { Tr.Horn -= Dt; }
 		if (bMan && Tr.V > 0.3 && Tr.Horn <= 0.0) { Tr.Horn = 4.5; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DM_Korna"), static_cast<float>(FMath::Clamp(60.0 / FMath::Max(Ahead, 30.0), 0.12, 1.0))); }
-		if (bMan) { Room = FMath::Min(Room, Ahead - 9.0); }
-		double Want = FMath::Min(Cruise, FMath::Sqrt(FMath::Max(0.0, 2.0 * (bMan ? Panic * 0.85 : Brake * 0.9) * Room)));
+		if (bMan) { Gap = FMath::Min(Gap, Ahead - 9.0); }
+		double Want = FMath::Min(Cruise, FMath::Sqrt(FMath::Max(0.0, 2.0 * (bMan ? Panic * 0.85 : Brake * 0.9) * Gap)));
 		if (Tr.Wait > 0.0) { Tr.Wait -= Dt; Want = 0.0; if (Tr.Wait <= 0.0) { ++Tr.Stops; } }
 		const double Was = Tr.V;
 		Tr.V = Want > Tr.V ? FMath::Min(Want, Tr.V + Pull * (1.0 - 0.6 * Tr.V / Cruise) * Dt) : FMath::Max(Want, Tr.V - (bMan ? Panic : Brake) * Dt);
@@ -306,5 +306,5 @@ FString AA9ExpeditionController::RailText(float K)
 	const FVector Me = InTunnelFrame(WalkAt);
 	double S, W;
 	RailFind(Me.X, Me.Y, S, W);
-	return FString::Printf(TEXT("HAT oyuncu %.1f / %.1f m, tren %s yer %.1f hiz %.2f yon %d durak %d bekleme %.0f, insan icin durdu %d, parca %d"), S, W, Tr.bOut ? TEXT("yok") : TEXT("var"), Tr.S, Tr.V, Tr.Way, Tr.Stops, Tr.Wait, Tr.bHalt ? 1 : 0, Rail.Num());
+	return FString::Printf(TEXT("HAT oyuncu %.1f / %.1f m, tren %s yer %.1f hiz %.2f yon %d durak %d bekleme %.0f, insan icin durdu %d, parca %d"), S, W, Tr.bOut ? TEXT("yok") : TEXT("var"), Tr.S, Tr.V, Tr.Way, Tr.Stops, Tr.Wait, Tr.bHalt ? 1 : 0, RailSet.Num());
 }

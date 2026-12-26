@@ -665,7 +665,7 @@ private:
 	void TickRail(float Dt);
 	void PutOnRail(double S, double W, bool bBack);
 	FString RailText(float K);
-	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> Rail;
+	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> RailSet;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> RailCars;
 	UPROPERTY(Transient) TArray<TObjectPtr<UAudioComponent>> RailLoop;
 	float RailNotch = 0.3f;
