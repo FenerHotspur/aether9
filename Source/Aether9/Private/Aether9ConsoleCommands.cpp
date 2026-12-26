@@ -378,7 +378,7 @@ namespace
 #if WITH_EDITOR
 		// Editör çalıştırıcısı gölgelendiricileri ilk görüldüğünde derler; o sırada yüzey düz beyaz-gri çizilir. Resim, derleme bitince çekilir.
 		if (S.Next < S.Steps.Num() && S.T + FApp::GetDeltaTime() >= S.Steps[S.Next].Key && (S.Steps[S.Next].Value.StartsWith(TEXT("HighResShot")) || S.Steps[S.Next].Value.StartsWith(TEXT("Shot")))
-			&& GShaderCompilingManager && GShaderCompilingManager->GetNumRemainingJobs() > 0 && S.Held < 150.f)
+			&& GShaderCompilingManager && GShaderCompilingManager->GetNumRemainingJobs() > 0 && S.Held < 1200.f)
 		{
 			S.Held += FApp::GetDeltaTime();
 			return true;

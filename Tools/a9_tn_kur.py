@@ -97,9 +97,13 @@ def ad_(n,k):
     if n[:5]=='SM_SL': return k+dict(Kabuk='',Demir='',Tunel='_T',Son='_S',Giris='_G').get(n[6:],'')
     if n[:5]=='SM_BR': return 'BR_Kanat' if k=='KR_Kapi' else k+'_B' if k[:2]=='TN' else k
     return dict(KR_Koyu='KR_DolapKoyu',KR_Celik='KR_DolapCelik').get(k,k) if 'Dolap' in n else 'KR_Kanat' if n=='SM_KR_Kanat' and k=='KR_Kapi' else 'KR_Ibre' if n in('SM_KR_Akrep','SM_KR_Yelkovan') else 'KR_IbreK' if n=='SM_KR_Saniye' else k+'_K' if n=='SM_KR_Koridor' and k in('TN_Tup','TN_Boya','TN_Tavan') else k
+def durur(x,n):                                                             # dosyası değişmemiş ve malzemeleri yerinde olan model olduğu gibi kalır
+    return G+'Meshes/'+n in AYNI and not x.get_editor_property('nanite_settings').get_editor_property('enabled') and all(q.material_interface and q.material_interface.get_path_name().split('.')[0]==G+'Materials/M_'+ad_(n,str(q.material_slot_name).split('.')[0]) for q in x.static_materials)
 def model(sms,n):
     kl=KLA[n[3:5]];kl=kl+'/isikli' if kl=='Dis' and os.path.exists(P+'Kaynak_Varliklar/Paket/Dis/isikli/'+n+'.fbx') else kl      # ışığı pişmiş olan varsa o
-    x=iceri(P+'Kaynak_Varliklar/Paket/%s/'%kl+n+'.fbx','Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z)
+    x=iceri(P+'Kaynak_Varliklar/Paket/%s/'%kl+n+'.fbx','Meshes',n)
+    if durur(x,n): b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),sms.has_vertex_colors(x),str(b.min),str(b.max)]);return
+    z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z)
     [x.set_material(i,eal.load_asset(G+'Materials/M_'+ad_(n,str(q.material_slot_name).split('.')[0]))) for i,q in enumerate(x.static_materials)]
     sms.remove_collisions(x)
     if n[6:] in('Fener','Anahtar','Tornavida','Cekic','Yagdanlik','Baret','Kupa'): sms.add_simple_collisions(x,unreal.ScriptCollisionShapeType.BOX)   # elde tutulur, düşer

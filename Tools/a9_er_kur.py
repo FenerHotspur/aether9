@@ -5,12 +5,29 @@ P=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());K=P+'Ka
 eal=unreal.EditorAssetLibrary;mel=unreal.MaterialEditingLibrary;at=unreal.AssetToolsHelpers.get_asset_tools();T=unreal.A9EditorPropertyTools
 R={'adim':[],'hata':[],'doku':[],'mesh':[]}
 def kaydet(): json.dump(R,open(P+'Saved/A9_ER_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
+# ---- değişmeyeni yeniden kurma: her dosyanın ve her malzemenin izi Saved/A9_Kur_Izler.json içinde durur. Aynı iz -> içe aktarma, derleme ve kayıt yapılmaz; ekran kartı programları yeniden derlenmez.
+import hashlib
+IZF=P+'Saved/A9_Kur_Izler.json'
+try: IZ=json.load(open(IZF,encoding='utf-8'))
+except Exception: IZ={'dosya':{},'malzeme':{}}
+TOHUM=__import__('time').time()<1798300000                              # 26 Aralık 18:46'ya kadar: izi olmayan ama projede duran varlık son koşudakiyle aynı sayılır (son koşudan beri değişenler ZORLA'da)
+ZORLA={'M_DV_Sedan'}
+AYNI=set();SAYI={'mal_ayni':0,'mal_yeni':0,'dosya_ayni':0,'dosya_yeni':0}
+def izyaz():
+    json.dump(IZ,open(IZF+'.yeni','w',encoding='utf-8'));os.replace(IZF+'.yeni',IZF);R['iz']=dict(SAYI)
 def adim(ad):
     def d(f):
-        try: r=f();R['adim'].append(ad+': OK');kaydet();return r
+        try: r=f();R['adim'].append(ad+': OK');izyaz();kaydet();return r
         except Exception: R['hata'].append(ad+'\n'+traceback.format_exc());kaydet()
     return d
 def iceri(dosya,hedef,ad):
+    y=G+hedef+'/'+ad
+    try: iz=hashlib.md5(open(dosya,'rb').read()).hexdigest()
+    except OSError: iz=None
+    if iz and (IZ['dosya'].get(y)==iz or (TOHUM and y not in IZ['dosya'])) and eal.does_asset_exist(y):
+        x=eal.load_asset(y)
+        if x: IZ['dosya'][y]=iz;AYNI.add(y);SAYI['dosya_ayni']+=1;return x
+    AYNI.discard(y);SAYI['dosya_yeni']+=1;IZ['dosya'][y]=iz
     t=unreal.AssetImportTask()
     for k,v in dict(filename=dosya,destination_path=G+hedef,destination_name=ad,automated=True,replace_existing=True,replace_existing_settings=False,save=False).items(): t.set_editor_property(k,v)
     at.import_asset_tasks([t]);return eal.load_asset(G+hedef+'/'+ad)
@@ -67,15 +84,18 @@ def _():
 MPC=eal.load_asset(G+'Data/MPC_EarthReturn')
 # ------------------------------------------------ malzeme yardimcilari
 E=unreal;M3=unreal.CustomMaterialOutputType.CMOT_FLOAT3;M1=unreal.CustomMaterialOutputType.CMOT_FLOAT1
+MSIRA={};MDEGISTI=set()
 class Mat:
+    def de(s,v): return __import__('re').sub(r"0x[0-9A-Fa-f]+|id='\d+'",'',v.get_path_name() if isinstance(v,unreal.Object) else str(v))      # bellek adresi ize girmez
+    def ku(s,e): return s.no.setdefault(e.get_path_name(),len(s.no))
     def __init__(s,ad,kl,**pr):
-        y=G+kl+'/'+ad;s.m=eal.load_asset(y) if eal.does_asset_exist(y) else at.create_asset(ad,G+kl,unreal.Material,unreal.MaterialFactoryNew())
-        mel.delete_all_material_expressions(s.m);s.y=0;s.c={}
+        y=G+kl+'/'+ad;s.vardi=eal.does_asset_exist(y);s.m=eal.load_asset(y) if s.vardi else at.create_asset(ad,G+kl,unreal.Material,unreal.MaterialFactoryNew())
+        mel.delete_all_material_expressions(s.m);s.y=0;s.c={};s.ad=y;s.iz=['%s'%sorted((k,s.de(v)) for k,v in pr.items())];s.no={}
         for k,v in pr.items(): s.m.set_editor_property(k,v)
     def n(s,cls,**pr):
         s.y+=140;e=mel.create_material_expression(s.m,getattr(unreal,'MaterialExpression'+cls),-900,s.y)
         for k,v in pr.items(): e.set_editor_property(k,v)
-        return e
+        s.iz.append('n%d %s %s'%(s.ku(e),cls,sorted((k,s.de(v)) for k,v in pr.items())));return e
     def mpc(s,k):
         if k not in s.c: e=s.n('CollectionParameter',collection=MPC);e.set_editor_property('parameter_name',k);s.c[k]=e
         return s.c[k]
@@ -91,10 +111,17 @@ class Mat:
         for k,v in inp.items():
             e,o=v if isinstance(v,tuple) else (v,'')
             if not mel.connect_material_expressions(e,o,c,k): R['hata'].append('baglanti %s.%s'%(oz_.m.get_name(),k))
-        return c
+        oz_.iz.append('h%d %s %s %s'%(oz_.ku(c),oz_.de(out),[(k,oz_.ku(v[0]),v[1]) if isinstance(v,tuple) else (k,oz_.ku(v)) for k,v in inp.items()],code));return c
     def cik(s,e,p,o=''):
+        s.iz.append('c%d %s %s'%(s.ku(e),p,o))
         if not mel.connect_material_property(e,o,getattr(unreal.MaterialProperty,p)): R['hata'].append('cikis %s %s'%(s.m.get_name(),p))
     def bit(s):
+        # çağıran işlevin kendisi de ize girer: doğrudan yapılan bağlantılar kaçmasın. Aynı malzeme bir koşuda iki kez kurulursa sırası korunur.
+        k=__import__('sys')._getframe(1).f_code;iz=hashlib.md5(('\n'.join(s.iz)+k.co_code.hex()+str(k.co_names)+str([c for c in k.co_consts if not hasattr(c,'co_code')])).encode('utf-8')).hexdigest()
+        n=MSIRA.get(s.ad,0);MSIRA[s.ad]=n+1;L=IZ['malzeme'].setdefault(s.ad,[])
+        if TOHUM and s.vardi and n>=len(L) and s.ad.split('/')[-1] not in ZORLA: L.append(iz)
+        if n<len(L) and L[n]==iz and s.ad not in MDEGISTI: SAYI['mal_ayni']+=1;return s.m
+        MDEGISTI.add(s.ad);SAYI['mal_yeni']+=1;L[n:n+1]=[iz]
         mel.recompile_material(s.m);eal.save_loaded_asset(s.m);return s.m
 def mi(ad,kl,ebeveyn,sc={},ve={},te={}):
     y=G+kl+'/'+ad;m=eal.load_asset(y) if eal.does_asset_exist(y) else at.create_asset(ad,G+kl,unreal.MaterialInstanceConstant,unreal.MaterialInstanceConstantFactoryNew())

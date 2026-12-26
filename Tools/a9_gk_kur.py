@@ -25,7 +25,9 @@ def _():
 def _():
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['mesh']=[];KD=P+'Kaynak_Varliklar/Paket/Gok2/'
     for f in sorted(os.listdir(KD)):
-        n=f[:-4];x=iceri(KD+f,'Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);ma=eal.load_asset(G+'Materials/'+{'SM_GK_Pelikan':'M_GK_Pelikan','SM_GK_Levha':'M_GK_Duman'}.get(n,'M_GK_Cisim'))
+        n=f[:-4];x=iceri(KD+f,'Meshes',n)
+        if G+'Meshes/'+n in AYNI and all(q.material_interface for q in x.static_materials): R['mesh'].append([n,'ayni']);continue
+        z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);ma=eal.load_asset(G+'Materials/'+{'SM_GK_Pelikan':'M_GK_Pelikan','SM_GK_Levha':'M_GK_Duman'}.get(n,'M_GK_Cisim'))
         for i in range(len(x.static_materials)): x.set_material(i,ma)
         sms.remove_collisions(x);eal.save_loaded_asset(x);b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),str(b.min),str(b.max)])
 @adim('Gok sesleri')

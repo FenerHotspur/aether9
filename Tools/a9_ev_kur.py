@@ -91,7 +91,9 @@ def _():
     KK=P+'Kaynak_Varliklar/Paket/Kasaba/'
     for KD_,f in [(KV,f) for f in sorted(os.listdir(KV))]+[(KK,f) for f in sorted(os.listdir(KK))]+[(P+'Kaynak_Varliklar/Paket/Kir/',f) for f in('SM_KB_Kir.fbx','SM_DV_Kir.fbx')]:
         if f[:6] not in('SM_EV_','SM_KB_','SM_DV_') or f[-4:]!='.fbx': continue
-        n=f[:-4];x=iceri(KD_+f,'Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z)
+        n=f[:-4];x=iceri(KD_+f,'Meshes',n)
+        if G+'Meshes/'+n in AYNI and all(q.material_interface for q in x.static_materials): b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),str(b.min),str(b.max)]);continue
+        z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z)
         for i,q in enumerate(x.static_materials):
             k=__import__('re').sub(r'_\d{3}$','',str(q.material_slot_name).split('.')[0]);k=k[2:] if k[:2]=='M_' else k;k='EV_Kule' if n=='SM_EV_Kule' and k=='EV_Ev' else k;m=eal.load_asset(G+'Materials/M_'+k)
             if m: x.set_material(i,m)
