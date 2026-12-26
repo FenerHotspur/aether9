@@ -1835,13 +1835,31 @@ void AA9ExpeditionController::TickWalk(float Dt)
 
 	const double Moved = FVector::Dist2D(WalkAt, Was);
 	WalkStep += static_cast<float>(Moved);
-	if (WalkStep > 0.74f) { WalkStep = 0.f; const int32 K = FMath::RandRange(1, 4); PlayOne(LiftSide < -1 ? *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Adim_%d"), K) : *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Izgara_%d"), K), 0.42f, FMath::FRandRange(0.86f, 1.06f)); }
+	// Adım boyu hızla uzar: yürürken 0,95 m, koşarken 1,4 m (saniyede 1,8 ve 2,6 basış). Ses gerçek kayıttır ve basılan yüzeyindir (Tools/a9_adim_ses.py).
+	const float Pace = static_cast<float>(WalkSpeed.Size2D()), Stride = 0.62f + 0.21f * FMath::Min(Pace, 4.5f);
+	if (WalkStep > Stride)
+	{
+		WalkStep = 0.f;
+		static int32 LastStep = 0;
+		LastStep = (LastStep + FMath::RandRange(1, 4)) % 5;
+		const FVector At = ToTunnel(WalkAt);
+		const bool bRunning = Pace > 2.6f, bEcho = LiftSide < -1 && !A9Base::Indoors() && In(At, -60.0, 12.0, -4.0, 4.0);
+		if (LiftSide >= -1) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Izgara_%d"), 1 + LastStep % 4), 0.42f, FMath::FRandRange(0.90f, 1.05f)); }      // rampanın ızgarası
+		else
+		{
+			int32 Kind = 0;
+			if (!A9Base::Indoors() && At.X > -90.0) { A9Base::BikeRoad(At.X, At.Y, Kind); }
+			const TCHAR* Floor = A9Base::Indoors() || A9Base::OnDock(At.X, At.Y) ? TEXT("Tahta") : Kind == A9Bike::Grass ? TEXT("Cim") : Kind == A9Bike::Gravel || Kind == A9Bike::Sand ? TEXT("Cakil") : TEXT("Asfalt");
+			PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_AD_%s_%s_%d"), Floor, bRunning ? TEXT("k") : TEXT("y"), 1 + LastStep), (bRunning ? 0.50f : 0.34f) * FMath::FRandRange(0.85f, 1.f) * (1.f - 0.5f * WalkDuck), FMath::FRandRange(0.95f, 1.05f));
+			if (bEcho) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Adim_%d"), 1 + LastStep % 4), 0.10f, FMath::FRandRange(0.92f, 1.04f)); }      // tünelin yankısı
+		}
+	}
 
 	const FVector2D Spot = ToArm(WalkAt);
 	if (LiftSide > 0 && FMath::Abs(Spot.X - HatchS) < 0.62 && Spot.Y * HatchSide > 0.92) { Leave(); return; }
 
 	// Göz: adımla iner kalkar, asansörde halat titrer.
-	const float Bob = FMath::Sin(WalkStep / 0.74f * UE_PI) * 0.022f * FMath::Min(static_cast<float>(WalkSpeed.Size2D()) / 1.5f, 1.f), Hum = static_cast<float>(LiftV / LiftSpeed);
+	const float Bob = FMath::Sin(WalkStep / Stride * UE_PI) * 0.022f * FMath::Min(static_cast<float>(WalkSpeed.Size2D()) / 1.5f, 1.f), Hum = static_cast<float>(LiftV / LiftSpeed);
 	const FVector Eye = WalkAt + FVector(0.006 * Hum * FMath::PerlinNoise1D(Clock * 5.f), 0.006 * Hum * FMath::PerlinNoise1D(Clock * 6.f + 9.f), EyeUp - (WalkFall > 0.f ? 1.25 : 0.78) * WalkDuck + Bob + 0.007 * Hum * FMath::PerlinNoise1D(Clock * 9.f + 4.f));
 	Camera->SetWorldLocationAndRotation(Site->GetComponentLocation() + Out(Eye) * 100.0, FRotator(WalkPitch, WalkYaw, 0.25f * Hum * FMath::PerlinNoise1D(Clock * 3.f)));
 	Camera->SetFieldOfView(78.f);

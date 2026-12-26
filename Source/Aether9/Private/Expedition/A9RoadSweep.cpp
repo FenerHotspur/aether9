@@ -37,11 +37,17 @@ namespace
 		struct FHit { int32 N = 0; FVector At = FVector::ZeroVector; };
 		TMap<FString, FHit> Cut, Ghost;
 		int32 Meshes = 0, Blind = 0;
+		// Dünya santiminden tünel eksenine: tünel parçasının kendi yeri.
+		const UStaticMeshComponent* Axis = nullptr;
+		for (TObjectIterator<UStaticMeshComponent> It; It && !Axis; ++It) { if (It->GetWorld() == World && It->IsRegistered() && It->GetStaticMesh() && It->GetStaticMesh()->GetName() == TEXT("SM_TN_Tunel")) { Axis = *It; } }
+		if (!Axis) { UE_LOG(LogA9Sweep, Error, TEXT("[A9] YOL TARAMASI: tünel yok, tarama yapılmadı")); return; }
+		const FTransform AxisAt = Axis->GetComponentTransform();
+		auto ToBase = [&AxisAt](const FVector& W) { const FVector L = AxisAt.InverseTransformPosition(W) * 0.01; return FVector(L.X, -L.Y, L.Z); };
 		const double Start = FPlatformTime::Seconds();
 		for (TObjectIterator<UStaticMeshComponent> It; It; ++It)
 		{
 			UStaticMeshComponent* C = *It;
-			if (C->GetWorld() != World || !C->IsRegistered() || !C->IsVisible() || !C->GetStaticMesh()) { continue; }
+			if (C->GetWorld() != World || !C->IsRegistered() || !C->IsVisible() || (C->GetOwner() && C->GetOwner()->IsHidden()) || !C->GetStaticMesh()) { continue; }
 			const FString Name = C->GetStaticMesh()->GetName();
 			if (SweepSoft(Name)) { continue; }
 			const FStaticMeshRenderData* Data = C->GetStaticMesh()->GetRenderData();
@@ -57,11 +63,11 @@ namespace
 				FTransform T = C->GetComponentTransform();
 				if (Many && !Many->GetInstanceTransform(i, T, true)) { continue; }
 				FBox Box(ForceInit);
-				for (int32 k = 0; k < 8; ++k) { Box += A9Base::ToBase(T.TransformPosition(FVector(k & 1 ? Local.Max.X : Local.Min.X, k & 2 ? Local.Max.Y : Local.Min.Y, k & 4 ? Local.Max.Z : Local.Min.Z))); }
+				for (int32 k = 0; k < 8; ++k) { Box += ToBase(T.TransformPosition(FVector(k & 1 ? Local.Max.X : Local.Min.X, k & 2 ? Local.Max.Y : Local.Min.Y, k & 4 ? Local.Max.Z : Local.Min.Z))); }
 				if (Box.Max.X < SweepRoad - SweepNear || Box.Min.X > SweepRoad + SweepNear || Box.Max.Y < SweepFrom || Box.Min.Y > SweepTo) { continue; }
 				++Meshes;
 				TArray<FVector> P; P.SetNumUninitialized(Pos.GetNumVertices());
-				for (uint32 v = 0; v < Pos.GetNumVertices(); ++v) { P[v] = A9Base::ToBase(T.TransformPosition(FVector(Pos.VertexPosition(v)))); }
+				for (uint32 v = 0; v < Pos.GetNumVertices(); ++v) { P[v] = ToBase(T.TransformPosition(FVector(Pos.VertexPosition(v)))); }
 				for (int32 f = 0; f + 2 < Index.Num(); f += 3)
 				{
 					const FVector &A = P[Index[f]], &B = P[Index[f + 1]], &D = P[Index[f + 2]];
