@@ -5958,3 +5958,36 @@ Tell her it went well.	Sig til hende, at det gik godt.
 You haven't left yet.	Du er ikke taget afsted endnu.
 I'm practising.	Jeg øver mig.
 Dad. Park it nicely.	Far. Parkér den pænt.
+Use the television	Brug fjernsynet
+Use the radio	Brug radioen
+Television	Fjernsyn
+Radio set	Radio
+Change the channel	Skift kanal
+Turn the dial	Drej på skalaen
+AM or shortwave	AM eller kortbølge
+Switch off	Sluk
+Switch on	Tænd
+Step back	Træd tilbage
+RECONSTRUCTION	REKONSTRUKTION
+Good morning, Cape Halcyon. It's eighty-one degrees on the beach road, and the beach road is full. If you're watching the launch, bring water. If you're in it, good luck.	Godmorgen, Cape Halcyon. Der er 27 grader på strandvejen, og strandvejen er fuld. Skal du se opsendelsen, så tag vand med. Er du med i den, så held og lykke.
+A reminder from the base. The pad road is closed. Yes, to you as well. Yes, even with a sandwich.	En påmindelse fra basen. Vejen til rampen er lukket. Ja, også for dig. Ja, selv med en sandwich.
+Lost and found has one umbrella, one left shoe, and a very good hat. If the hat is yours, we'd like a word about where you bought it.	Hittegods har én paraply, én venstresko og en virkelig god hat. Er hatten din, vil vi gerne høre, hvor du har købt den.
+Here is the news. The fighting between El Salvador and Honduras goes on. The Organization of American States is pressing both sides for a cease-fire.	Her er nyhederne. Kampene mellem El Salvador og Honduras fortsætter. Organisationen af Amerikanske Stater presser begge parter for en våbenhvile.
+The Soviet probe Luna fifteen is on its way to the Moon. Moscow says it will study space near the Moon, and has said very little else.	Den sovjetiske sonde Luna 15 er på vej mod Månen. Moskva siger, at den skal undersøge rummet nær Månen, og har ikke sagt ret meget andet.
+In Florida, a crew is getting ready at Cape Halcyon. The roads along the coast have been full since last night. Most people brought chairs.	I Florida gør en besætning sig klar på Cape Halcyon. Vejene langs kysten har været fulde siden i aftes. De fleste har taget stole med.
+This is Rome. All of Italy is looking at the Moon. My mother says it is the same as always. But she is looking too.	Her er Rom. Hele Italien kigger på Månen. Min mor siger, at den er den samme som altid. Men hun kigger også.
+March the eighteenth, nineteen sixty-five. Alexei Leonov opens a hatch and steps outside. He stays for twelve minutes, on a line five metres long. He is a painter. He took his coloured pencils with him.	Den 18. marts 1965. Aleksej Leonov åbner en luge og træder ud. Han bliver der i tolv minutter, i en fem meter lang line. Han er maler. Han tog sine farveblyanter med.
+The automatic station Luna fifteen continues its flight. All systems are working normally.	Den automatiske station Luna 15 fortsætter sin flyvning. Alle systemer virker normalt.
+This is London. In the Tour de France, Eddy Merckx of Belgium is still in the lead, by a distance that the others consider rude.	Her er London. I Tour de France fører Eddy Merckx fra Belgien stadig, med en afstand, som de andre finder uhøflig.
+And from our correspondent in Florida. He reports that it is hot, that everyone is very polite, and that nobody will tell him anything.	Og fra vores korrespondent i Florida. Han melder, at det er varmt, at alle er meget høflige, og at ingen vil fortælle ham noget.
+This is Paris. Mister Pompidou has been president for less than a month. In the Tour de France, Eddy Merckx wears the yellow jersey. And tonight, we will be looking at the sky.	Her er Paris. Hr. Pompidou har været præsident i under en måned. I Tour de France bærer Eddy Merckx den gule trøje. Og i aften kigger vi op på himlen.
+This is Copenhagen. Here is some music for those who work at sea, and for anybody else who is a long way from home.	Her er København. Her er lidt musik til dem, der arbejder på havet, og til alle andre, der er langt hjemmefra.
+October the fourth, nineteen fifty-seven. A metal ball, fifty-eight centimetres across, goes around the world and says beep. People go out into their gardens to listen.	Den 4. oktober 1957. En metalkugle, 58 centimeter bred, går rundt om jorden og siger bip. Folk går ud i haven for at lytte.
+April the twelfth, nineteen sixty-one. Yuri Gagarin goes once around the Earth, in one hundred and eight minutes. He is twenty-seven years old.	Den 12. april 1961. Jurij Gagarin flyver én gang rundt om Jorden på 108 minutter. Han er 27 år gammel.
+October, nineteen sixty-two. For thirteen days, the rockets that everyone talks about are not the ones that go to space.	Oktober 1962. I tretten dage er de raketter, som alle taler om, ikke dem, der flyver ud i rummet.
+November the twenty-second, nineteen sixty-three. The president who asked for the Moon is killed in Dallas. The work goes on.	Den 22. november 1963. Præsidenten, der bad om Månen, bliver dræbt i Dallas. Arbejdet fortsætter.
+December the twenty-fourth, nineteen sixty-eight. Three men read to the Earth, from an orbit around the Moon. Then they wish everyone a good night.	Den 24. december 1968. Tre mænd læser op for Jorden fra en bane om Månen. Så ønsker de alle en god nat.
+You are looking at a live picture from Cape Halcyon. Nothing is moving. That is good. When it moves, you will know.	De ser et direkte billede fra Cape Halcyon. Intet bevæger sig. Det er godt. Når det bevæger sig, vil De vide det.
+This is where they are going. It is two hundred and thirty-nine thousand miles away. We are told that the last mile is the interesting one.	Det er her, de skal hen. Der er 385.000 kilometer. Vi får at vide, at det er den sidste kilometer, der er interessant.
+If you have just joined us, nothing has happened yet. If you have been here all night, we thank you, and so does the kettle.	Er De lige kommet til, er der ikke sket noget endnu. Har De været her hele natten, siger vi tak, og det gør kedlen også.
+Volume	Lydstyrke

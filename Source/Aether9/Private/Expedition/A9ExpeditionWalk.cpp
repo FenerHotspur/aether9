@@ -17,6 +17,7 @@
 #include "InputCoreTypes.h"
 #include "Mission/A9FlightLog.h"
 #include "Player/AstronautPawn.h"
+#include "Media/A9MediaSet.h"
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
 #include "Algo/BinarySearch.h"
@@ -755,6 +756,44 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	if (TunnelOut > 1.1f) { LeaveTunnel(); Fade(1.f, 0.f, 1.2f); UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA tünelden güverteye, %.0f sn"), WalkTime); }
 }
 
+/** Alıcının başında: sol sağ kadran (televizyonda kanal), yukarı aşağı ses, Q bant, E aç kapa; B elini çeker. Bakış serbesttir. false: eller boşaldı. */
+bool AA9ExpeditionController::HandSets(float Dt)
+{
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	UA9MediaSet* S = Sets.IsValidIndex(Tuning) ? Sets[Tuning].Get() : nullptr;
+	if (!S || !PC || LiftSide >= -1) { Tuning = -1; return false; }
+	const bool bFree = !IsMenuUp();
+	auto Hit = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
+	auto Held = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->IsInputKeyDown(K)) { return true; } } return false; };
+	const TCHAR* const Tick = TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik");
+	if (S->IsTv())
+	{
+		const int32 Hop = (Hit({ EKeys::D, EKeys::Right, EKeys::Gamepad_DPad_Right }) ? 1 : 0) - (Hit({ EKeys::A, EKeys::Left, EKeys::Gamepad_DPad_Left }) ? 1 : 0);
+		if (Hop) { S->Turn(static_cast<float>(Hop), Dt); PlayOne(Tick, 0.8f, 0.7f); }
+	}
+	else
+	{
+		const float Stick = bFree ? PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftX) : 0.f;
+		const float Way = FMath::Clamp((Held({ EKeys::D, EKeys::Right, EKeys::Gamepad_DPad_Right }) ? 1.f : 0.f) - (Held({ EKeys::A, EKeys::Left, EKeys::Gamepad_DPad_Left }) ? 1.f : 0.f) + (FMath::Abs(Stick) > 0.12f ? Stick : 0.f), -1.f, 1.f);
+		if (Way != 0.f) { S->Turn(Way, Dt); }
+		if (Hit({ EKeys::Q, EKeys::Gamepad_FaceButton_Top })) { S->NextBand(); PlayOne(Tick, 0.8f); }
+	}
+	const int32 Loud = (Hit({ EKeys::W, EKeys::Up, EKeys::Gamepad_DPad_Up }) ? 1 : 0) - (Hit({ EKeys::S, EKeys::Down, EKeys::Gamepad_DPad_Down }) ? 1 : 0);
+	if (Loud) { S->Louder(Loud); PlayOne(Tick, 0.25f, 1.5f); }
+	if (Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { S->Toggle(); PlayOne(Tick, 0.9f, 0.85f); }
+	if (Hit({ EKeys::B, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { Tuning = -1; return false; }
+	if (UA9PadGuide::Wants(this))
+	{
+		UA9PadGuide::Offer(this, S->IsTv() ? TEXT("Television") : TEXT("Radio set"), {
+			{ { EKeys::Gamepad_LeftX, EKeys::Gamepad_DPad_Right }, TEXT("A / D"), S->IsTv() ? TEXT("Change the channel") : TEXT("Turn the dial"), true },
+			{ { EKeys::Gamepad_FaceButton_Top }, TEXT("Q"), S->IsTv() ? TEXT("") : TEXT("AM or shortwave") },
+			{ { EKeys::Gamepad_DPad_Up }, TEXT("W / S"), TEXT("Volume") },
+			{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), S->IsOn() ? TEXT("Switch off") : TEXT("Switch on") },
+			{ { EKeys::Gamepad_FaceButton_Right }, TEXT("B"), TEXT("Step back") } }, 2);
+	}
+	return true;
+}
+
 void AA9ExpeditionController::BeginWalk(bool bForce)
 {
 	bFed = bCalled = false;
@@ -1069,6 +1108,20 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		TickTunnel(Dt);
 		return;
 	}
+	if (Tuning >= 0 && HandSets(Dt))
+	{
+		Camera->SetWorldRotation(FRotator(WalkPitch, WalkYaw, 0.f));
+		WalkSpeed = FVector::ZeroVector;
+		TickTunnel(Dt);
+		TickRoom(Dt);
+		return;
+	}
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSet() >= 0)
+	{
+		Tuning = NearSet();
+		if (!Sets[Tuning]->IsOn()) { Sets[Tuning]->SetOn(true); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.9f); }
+		return;
+	}
 	if (UA9PadGuide::Wants(this))
 	{
 		// Yanında durulan şey: kullanma kodunun kendi sorularıyla.
@@ -1080,6 +1133,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			if (RideDoor(At) >= 0) { Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : TEXT("Drive the bus"); }
 			else if (AtBike(At)) { Use = TEXT("Ride the bicycle"); }
 			else if (NearSiloSwitch()) { Use = TEXT("Main lights"); }
+			else if (NearSet() >= 0) { Use = Sets[NearSet()]->IsTv() ? TEXT("Use the television") : TEXT("Use the radio"); }
 			else if (NearPoll()) { Use = TEXT("Call the poll"); }
 			else if (NearFood()) { Use = TEXT("Ask for breakfast"); }
 			else if (NearPhone()) { Use = TEXT("Call home"); }

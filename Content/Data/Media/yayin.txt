@@ -1,0 +1,40 @@
+# Üssün radyoları ve televizyonları. Hepsi CANLANDIRMADIR (reconstruction): o günün bilinen olaylarından yazılmış, yapay sesle okunmuştur; gerçek kayıt yoktur. Frekanslar temsilîdir.
+# @kimlik|R ya da T|bant (0 AM kHz, 1 kısa dalga MHz, 2 TV kanalı)|yer|kadrandaki ad
+# S|ilk gün|son gün|resim|söylenen|altyazının İngilizcesi (boşsa söylenen)     M|parça|     P (saat sinyali)
+@Halcyon|R|0|1240|CAPE HALCYON
+S|19690701|19691231|0|Good morning, Cape Halcyon. It's eighty-one degrees on the beach road, and the beach road is full. If you're watching the launch, bring water. If you're in it, good luck.|
+M|KLS_Debussy_Arabesque
+S|19690701|19691231|0|A reminder from the base. The pad road is closed. Yes, to you as well. Yes, even with a sandwich.|
+M|KLS_Bach_Prelude
+S|19690701|19691231|0|Lost and found has one umbrella, one left shoe, and a very good hat. If the hat is yours, we'd like a word about where you bought it.|
+@NewYork|R|0|880|NEW YORK
+S|19690714|19690718|0|Here is the news. The fighting between El Salvador and Honduras goes on. The Organization of American States is pressing both sides for a cease-fire.|
+S|19690713|19690721|0|The Soviet probe Luna fifteen is on its way to the Moon. Moscow says it will study space near the Moon, and has said very little else.|
+S|19690701|19690731|0|In Florida, a crew is getting ready at Cape Halcyon. The roads along the coast have been full since last night. Most people brought chairs.|
+@Rome|R|1|5.99|ROME
+S|19690701|19690731|0|Qui Roma. Tutta l'Italia guarda la Luna. Mia madre dice che è sempre la stessa. Ma la guarda anche lei.|This is Rome. All of Italy is looking at the Moon. My mother says it is the same as always. But she is looking too.
+@Moscow|R|1|7.15|MOSCOW
+S|19650318|19691231|0|March the eighteenth, nineteen sixty-five. Alexei Leonov opens a hatch and steps outside. He stays for twelve minutes, on a line five metres long. He is a painter. He took his coloured pencils with him.|
+S|19690713|19690721|0|The automatic station Luna fifteen continues its flight. All systems are working normally.|
+@London|R|1|9.58|LONDON
+P
+S|19690705|19690719|0|This is London. In the Tour de France, Eddy Merckx of Belgium is still in the lead, by a distance that the others consider rude.|
+S|19690701|19690731|0|And from our correspondent in Florida. He reports that it is hot, that everyone is very polite, and that nobody will tell him anything.|
+@Paris|R|1|11.85|PARIS
+S|19690621|19690731|0|Ici Paris. Monsieur Pompidou est président depuis moins d'un mois. Au Tour de France, Eddy Merckx porte le maillot jaune. Et ce soir, on regardera le ciel.|This is Paris. Mister Pompidou has been president for less than a month. In the Tour de France, Eddy Merckx wears the yellow jersey. And tonight, we will be looking at the sky.
+@Copenhagen|R|1|15.17|COPENHAGEN
+S|19570101|19691231|0|This is Copenhagen. Here is some music for those who work at sea, and for anybody else who is a long way from home.|
+M|KLS_Bach_Air
+M|KLS_Debussy_Clair
+@Washington|R|1|17.83|WASHINGTON
+S|19571004|19691231|0|October the fourth, nineteen fifty-seven. A metal ball, fifty-eight centimetres across, goes around the world and says beep. People go out into their gardens to listen.|
+S|19610412|19691231|0|April the twelfth, nineteen sixty-one. Yuri Gagarin goes once around the Earth, in one hundred and eight minutes. He is twenty-seven years old.|
+S|19621028|19691231|0|October, nineteen sixty-two. For thirteen days, the rockets that everyone talks about are not the ones that go to space.|
+S|19631122|19691231|0|November the twenty-second, nineteen sixty-three. The president who asked for the Moon is killed in Dallas. The work goes on.|
+S|19681224|19691231|0|December the twenty-fourth, nineteen sixty-eight. Three men read to the Earth, from an orbit around the Moon. Then they wish everyone a good night.|
+@TV4|T|2|4|CHANNEL 4
+S|19690701|19691231|1|You are looking at a live picture from Cape Halcyon. Nothing is moving. That is good. When it moves, you will know.|
+S|19690701|19691231|2|This is where they are going. It is two hundred and thirty-nine thousand miles away. We are told that the last mile is the interesting one.|
+S|19690701|19691231|1|If you have just joined us, nothing has happened yet. If you have been here all night, we thank you, and so does the kettle.|
+@TV9|T|2|9|CHANNEL 9
+M|KLS_Bach_Prelude

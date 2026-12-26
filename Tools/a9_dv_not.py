@@ -10,6 +10,6 @@ n=np.array((.71,0,.704));u=np.array((-.704,0,.71));y=np.array((0,1,0));c=np.arra
 V=[];Q=[];T=[]
 for i in range(6):
     for j in range(2): s0,s1=-1+i/3,-1+(i+1)/3;t0,t1=-1+j,j;k=lambda s,t:.010*max(0,-t)*s*s;b=len(V);V+=[f(s0,t0,k(s0,t0)),f(s1,t0,k(s1,t0)),f(s1,t1,k(s1,t1)),f(s0,t1,k(s0,t1))];Q.append((b,b+1,b+2,b+3));T+=[((s+1)/2,(t+1)/2) for s,t in((s0,t0),(s1,t0),(s1,t1),(s0,t1))]
-bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new('N');me.from_pydata(V,[],Q);l=me.uv_layers.new(name='UV0');[setattr(l.data[i],'uv',t) for i,t in enumerate(T)];me.materials.append(bpy.data.materials.new('M_DV_Not'));o=bpy.data.objects.new('SM_DV_Not',me);bpy.context.collection.objects.link(o);o.select_set(True)
+bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new('N');me.from_pydata(V,[],Q);l=me.uv_layers.new(name='UV0');[setattr(l.data[i],'uv',t) for i,t in enumerate(T)];me.materials.append(bpy.data.materials.new('DV_Not'));o=bpy.data.objects.new('SM_DV_Not',me);bpy.context.collection.objects.link(o);o.select_set(True)
 bpy.ops.export_scene.fbx(filepath=P+'SM_DV_Not.fbx',use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP')
 print('normal',np.cross(np.subtract(V[1],V[0]),np.subtract(V[2],V[0])).round(1))

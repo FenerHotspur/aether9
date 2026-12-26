@@ -479,6 +479,11 @@ private:
 	void AskFood();
 	bool NearPhone() const;
 	void CallHome();
+	/** Bakılan, eriştiği radyo ya da televizyon; yoksa -1. */
+	int32 NearSet() const;
+	bool HandSets(float Dt);
+	/** Yoksa ayakta duran istasyonun haberine kulak veren görevli için: odada açık ve anlaşılır bir yayın var mı. */
+	bool SetTalking() const;
 	void ShowPoll();
 	void CallPoll();
 	bool NearPoll() const;
@@ -487,6 +492,8 @@ private:
 	FString IndoorTest(int32 What, double X, double Y);
 	float IndoorMove = 0.f, PollLeft = 0.f, IndoorTurn = 0.f;
 	int32 IndoorWant = -1, PollAt = -1, PollDone = 0;
+	UPROPERTY(Transient) TArray<TObjectPtr<class UA9MediaSet>> Sets;      // odanın radyoları ve televizyonu
+	int32 Tuning = -1;                        // elleri bu alıcının düğmelerinde
 	float HomeLeft = 0.f;
 	int32 HomeAt = -1;
 	bool bCalled = false;                     // bu sabah ev arandı

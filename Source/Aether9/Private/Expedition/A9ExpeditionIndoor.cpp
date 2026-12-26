@@ -15,6 +15,7 @@
 #include "Environment/A9Touch.h"
 #include "Kismet/GameplayStatics.h"
 #include "Language/A9Language.h"
+#include "Media/A9MediaSet.h"
 #include "Misc/Paths.h"
 #include "Sound/SoundBase.h"
 #include "UI/A9Subtitle.h"
@@ -77,6 +78,14 @@ namespace
 		{ TEXT("NORA"), TEXT("You haven't left yet."), 1.2f },
 		{ TEXT("THOMAS"), TEXT("I'm practising."), 1.8f },
 		{ TEXT("NORA"), TEXT("Dad. Park it nicely."), 1.1f } };
+	/** Çalışan alıcılar (A9MediaSet): oda ekseninde yer, önünün baktığı yön, ölçek, açılışta durduğu yer. bBody 0: odanın modelindeki televizyona yalnız ekran konur. */
+	struct FSet { int32 Room; bool bTv, bBody; FVector At; double Yaw; FVector Size; double Dial; int32 Band; bool bOn; int32 Quiet; };
+	const FSet SetAt[] = {
+		{ 2, false, true, FVector(2.20, 0.215, 0.7625), 180.0, FVector(1.0), 15.17, 1, true, 3 },             // yatakhane: Thomas müziği açık bırakmış
+		{ 2, true, false, FVector(1.879, 1.816, 0.84), 186.9, FVector(1.0, 0.96, 0.88), 4.0, 2, false, 0 },
+		{ 1, true, true, FVector(0.72, 8.46, 2.02), 270.0, FVector(1.0), 4.0, 2, true, 1 },                   // yemekhane: herkesin gözü kanal 4'te
+		{ 1, false, true, FVector(-4.34, 8.50, 0.82), 262.0, FVector(1.0), 880.0, 0, false, 0 },
+		{ 0, false, true, FVector(-9.62, 5.95, Tier + 0.76), 8.0, FVector(1.0), 9.58, 1, false, 0 } };        // ateşleme odası: kahve masasında
 	constexpr double RingFor = 5.2;                                            // iki çalış
 }
 
@@ -142,6 +151,18 @@ void AA9ExpeditionController::BuildIndoor()
 		if (!B) { UE_LOG(LogA9Indoor, Error, TEXT("[A9] EKSIK MODEL: gorevli %d"), Q.Person); }
 		IndoorCrew.Add(B);
 	}
+	for (const FSet& Q : SetAt)
+	{
+		if (Q.Room != Inside) { continue; }
+		UA9MediaSet* S = NewObject<UA9MediaSet>(this);
+		S->SetupAttachment(Tunnel);
+		S->SetRelativeTransform(FTransform(FRotator(0.0, -Q.Yaw, 0.0), IndoorUe(Q.At), Q.Size) * Frame);
+		S->RegisterComponent();
+		S->Build(Q.bTv, Q.bBody, Q.Dial, Q.Band, FMath::Lerp(1.f, 0.72f, Dawn));
+		S->Louder(-Q.Quiet);
+		S->SetOn(Q.bOn);
+		Sets.Add(S);
+	}
 	CountShown = MAX_int32;
 	if (!IndoorHum) { IndoorHum = AddLoop(*(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + R.Hum)); if (IndoorHum) { IndoorHum->SetVolumeMultiplier(R.HumLevel); } }
 	ShowPoll();
@@ -159,6 +180,9 @@ void AA9ExpeditionController::ClearIndoor()
 	FiringLamp.Reset();
 	FiringClock = nullptr;
 	HomeAt = -1; HomeLeft = 0.f;
+	for (UA9MediaSet* S : Sets) { if (S) { S->DestroyComponent(); } }
+	Sets.Reset();
+	Tuning = -1;
 	PollAt = -1; PollLeft = 0.f; IndoorMove = 0.f; CountShown = MAX_int32;
 	Inside = -1;
 	IndoorTurn = 0.f; IndoorWant = -1;
@@ -204,6 +228,24 @@ void AA9ExpeditionController::AskFood()
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_YM_Tepsi"), 0.7f);
 	UE_LOG(LogA9Indoor, Display, TEXT("[A9] KAHVALTI alindi"));
 }
+
+int32 AA9ExpeditionController::NearSet() const
+{
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (Inside < 0 || !PC || !PC->PlayerCameraManager) { return -1; }
+	const FVector Eye = PC->PlayerCameraManager->GetCameraLocation(), Look = PC->PlayerCameraManager->GetCameraRotation().Vector();
+	int32 Best = -1; double Dot = 0.90;
+	for (int32 i = 0; i < Sets.Num(); ++i)
+	{
+		if (!Sets[i]) { continue; }
+		const FVector To = Sets[i]->GetComponentLocation() + FVector(0.0, 0.0, 10.0) - Eye;
+		const double D = FVector::DotProduct(To.GetSafeNormal(), Look);
+		if (To.Size2D() < 165.0 && D > Dot) { Dot = D; Best = i; }
+	}
+	return Best;
+}
+
+bool AA9ExpeditionController::SetTalking() const { return Sets.ContainsByPredicate([](const UA9MediaSet* S) { return S && S->IsOn() && S->IsTv() && S->Heard() >= 0; }); }
 
 /** Masadaki telefon. */
 bool AA9ExpeditionController::NearPhone() const
@@ -303,6 +345,7 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 				Act.Hand[1] = FMath::Lerp(On(44.0, 6.0 + 3.0 * FMath::Sin(T * 5.0), 80.0), On(24.0, 3.0, 116.0), Up); Act.Use[1] = 1.f; Act.Curl[1] = 0.8f;
 				Act.Hand[0] = On(42.0, -21.0, 77.0); Act.Use[0] = 1.f; Act.Curl[0] = 0.4f;
 				Look = FMath::Fmod(T, 13.0) < 6.0 ? On(60.0, 0.0, 80.0) : On(150.0, 10.0 * FMath::Sin(T * 0.5), 112.0);
+				if (SetTalking() && FMath::Fmod(T, 19.0) > 9.0) { Look = IndoorUe(FVector(0.72, 8.3, 2.2)); }      // çatal havada, gözü televizyonda
 			}
 			else
 			{
@@ -443,6 +486,13 @@ FString AA9ExpeditionController::IndoorTest(int32 What, double X, double Y)
 	if (What >= 10) { PassIndoor(What - 10); }
 	else if (What == 2) { PassIndoor(-1); }
 	else if (What == 3) { CallPoll(); AskFood(); CallHome(); }
+	else if (What == 5 && Sets.IsValidIndex(FMath::RoundToInt32(X)))                            // 5 <alıcı> <0 aç kapa | 1 bant | kadran yeri>
+	{
+		UA9MediaSet* S = Sets[FMath::RoundToInt32(X)];
+		if (Y == 0.0) { S->Toggle(); } else if (Y == 1.0) { S->NextBand(); } else { S->TuneTo(Y); }
+		return S->State();
+	}
+	else if (What == 6) { FString L; for (const UA9MediaSet* S : Sets) { L += S->State() + TEXT(" ; "); } return L; }
 	else if (What == 4 && Inside >= 0) { PutWalker(FromIndoor(FVector2D(X, Y))); }
 	return IndoorText();
 }

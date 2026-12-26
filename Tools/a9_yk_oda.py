@@ -117,8 +117,8 @@ ku((LX+.15,-HY+.30,1.62),(.24,.30,.06),'carsaf')
 MX,MYk=HX-.40,-.15;ku((MX,MYk,.745),(.74,1.62,.035),'ahsap');ku((MX,MYk-.60,.38),(.66,.40,.70),'dolapr');ku((MX,MYk+.78,.38),(.66,.03,.70),'dolapr');ku((MX+.33,MYk,.42),(.02,1.55,.62),'dolapr');[(ku((MX-.335,MYk-.60,z),(.012,.36,h-.02),'dolapr'),ku((MX-.350,MYk-.60,z+.03),(.018,.12,.014),'celik')) for z,h in((.60,.22),(.33,.30))];ZM=.7635
 def yat(ad,x,y,a,w,h,z=0.): yer(lambda:(res(ad,[(-h/2,w/2,.0022),(-h/2,-w/2,.0022),(h/2,-w/2,.0022),(h/2,w/2,.0022)]),ku((0,0,.001),(h,w,.0016),'beyaz')),x,y,ZM+z,a)
 yat('taslak3',MX-.10,MYk+.02,.10,.17,.226,.0045);yat('taslak2',MX+.03,MYk+.20,-.24,.17,.226,.002);yat('taslak1',MX+.10,MYk-.10,.38,.17,.226,.0);yat('kart',MX-.20,MYk+.46,-.12,.12,.164,.0)
-ku((MX-.12,MYk-.17,ZM+.006),(.150,.010,.010),'kirmizi',don(.5));ku((MX+.18,MYk-.36,ZM+.028),(.115,.085,.054),'karton');res('bilye',[(MX+.121,MYk-.325,ZM+.002),(MX+.121,MYk-.395,ZM+.002),(MX+.121,MYk-.395,ZM+.052),(MX+.121,MYk-.325,ZM+.052)]);ku((MX+.13,MYk-.255,ZM+.006),(.118,.088,.010),'karton',don(.35))
-ku((MX+.26,MYk+.10,ZM+.13),(.16,.50,.26),'siyah');res('kitap',[(MX+.178,MYk+.35,ZM+.001),(MX+.178,MYk-.15,ZM+.001),(MX+.178,MYk-.15,ZM+.262),(MX+.178,MYk+.35,ZM+.262)])
+ku((MX-.12,MYk-.17,ZM+.006),(.150,.010,.010),'kirmizi',don(.5));ku((MX+.18,MYk-.44,ZM+.028),(.115,.085,.054),'karton');res('bilye',[(MX+.121,MYk-.405,ZM+.002),(MX+.121,MYk-.475,ZM+.002),(MX+.121,MYk-.475,ZM+.052),(MX+.121,MYk-.405,ZM+.052)]);ku((MX+.09,MYk-.33,ZM+.006),(.118,.088,.010),'karton',don(.35))
+ku((MX+.26,MYk-.07,ZM+.13),(.16,.50,.26),'siyah');res('kitap',[(MX+.178,MYk+.18,ZM+.001),(MX+.178,MYk-.32,ZM+.001),(MX+.178,MYk-.32,ZM+.262),(MX+.178,MYk+.18,ZM+.262)])
 def telefonb():
     k_=k0[k0.index("def telefon():")+14:k0.index("def sandalye(")];exec("def tf():"+k_.replace("'siyah'","'bakalit'"),globals());tf();tor((-.030,0,.092),(-.30,0,1),[(0,.058),(.010,.056),(.012,.026,'beyaz')],'koyu',20);[tor((-.030+.040*math.cos(t),.040*math.sin(t),.1045+.012*math.cos(t)),(-.30,0,1),[(0,.0085),(.001,.008)],'beyaz',8) for t in np.arange(.9,6.0,.5)]
 yer(telefonb,MX-.02,MYk+.66,ZM-.001,math.pi*.9)

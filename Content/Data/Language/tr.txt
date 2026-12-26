@@ -5958,3 +5958,36 @@ Tell her it went well.	Ona iyi geçti de.
 You haven't left yet.	Daha gitmedin ki.
 I'm practising.	Prova yapıyorum.
 Dad. Park it nicely.	Baba. Güzel park et.
+Use the television	Televizyona geç
+Use the radio	Radyoya geç
+Television	Televizyon
+Radio set	Radyo
+Change the channel	Kanalı değiştir
+Turn the dial	Kadranı çevir
+AM or shortwave	AM ya da kısa dalga
+Switch off	Kapat
+Switch on	Aç
+Step back	Geri çekil
+RECONSTRUCTION	CANLANDIRMA
+Good morning, Cape Halcyon. It's eighty-one degrees on the beach road, and the beach road is full. If you're watching the launch, bring water. If you're in it, good luck.	Günaydın Cape Halcyon. Sahil yolunda hava 27 derece ve sahil yolu dolu. Kalkışı izleyecekseniz su getirin. Kalkışın içindeyseniz bol şans.
+A reminder from the base. The pad road is closed. Yes, to you as well. Yes, even with a sandwich.	Üsten bir hatırlatma. Rampa yolu kapalı. Evet, size de. Evet, sandviçle bile.
+Lost and found has one umbrella, one left shoe, and a very good hat. If the hat is yours, we'd like a word about where you bought it.	Kayıp eşyada bir şemsiye, bir sol ayakkabı ve çok güzel bir şapka var. Şapka sizinse nereden aldığınızı konuşmak isteriz.
+Here is the news. The fighting between El Salvador and Honduras goes on. The Organization of American States is pressing both sides for a cease-fire.	Haberler. El Salvador ile Honduras arasındaki çatışma sürüyor. Amerikan Devletleri Örgütü iki tarafı da ateşkese zorluyor.
+The Soviet probe Luna fifteen is on its way to the Moon. Moscow says it will study space near the Moon, and has said very little else.	Sovyet sondası Luna 15 Ay yolunda. Moskova, Ay yakınındaki uzayı inceleyeceğini söylüyor; başka pek bir şey söylemedi.
+In Florida, a crew is getting ready at Cape Halcyon. The roads along the coast have been full since last night. Most people brought chairs.	Florida'da bir mürettebat Cape Halcyon'da hazırlanıyor. Kıyı yolları dün geceden beri dolu. Çoğu kişi sandalye getirmiş.
+This is Rome. All of Italy is looking at the Moon. My mother says it is the same as always. But she is looking too.	Burası Roma. Bütün İtalya Ay'a bakıyor. Annem hep aynı Ay diyor. Ama o da bakıyor.
+March the eighteenth, nineteen sixty-five. Alexei Leonov opens a hatch and steps outside. He stays for twelve minutes, on a line five metres long. He is a painter. He took his coloured pencils with him.	18 Mart 1965. Aleksey Leonov bir kapağı açıp dışarı çıkıyor. Beş metrelik bir halatın ucunda on iki dakika kalıyor. Kendisi ressam. Boya kalemlerini de yanına almış.
+The automatic station Luna fifteen continues its flight. All systems are working normally.	Otomatik istasyon Luna 15 uçuşunu sürdürüyor. Bütün sistemler normal çalışıyor.
+This is London. In the Tour de France, Eddy Merckx of Belgium is still in the lead, by a distance that the others consider rude.	Burası Londra. Fransa Bisiklet Turu'nda Belçikalı Eddy Merckx hâlâ önde; öbürlerinin ayıp saydığı bir farkla.
+And from our correspondent in Florida. He reports that it is hot, that everyone is very polite, and that nobody will tell him anything.	Florida muhabirimizden. Havanın sıcak olduğunu, herkesin çok kibar davrandığını ve kimsenin ona bir şey söylemediğini bildiriyor.
+This is Paris. Mister Pompidou has been president for less than a month. In the Tour de France, Eddy Merckx wears the yellow jersey. And tonight, we will be looking at the sky.	Burası Paris. Bay Pompidou bir aydan az süredir cumhurbaşkanı. Fransa Bisiklet Turu'nda sarı mayo Eddy Merckx'in üstünde. Bu akşam da gökyüzüne bakacağız.
+This is Copenhagen. Here is some music for those who work at sea, and for anybody else who is a long way from home.	Burası Kopenhag. Denizde çalışanlara ve evinden uzak olan herkese biraz müzik.
+October the fourth, nineteen fifty-seven. A metal ball, fifty-eight centimetres across, goes around the world and says beep. People go out into their gardens to listen.	4 Ekim 1957. 58 santimetrelik metal bir top dünyanın çevresinde dönüyor ve bip diyor. İnsanlar dinlemek için bahçelerine çıkıyor.
+April the twelfth, nineteen sixty-one. Yuri Gagarin goes once around the Earth, in one hundred and eight minutes. He is twenty-seven years old.	12 Nisan 1961. Yuri Gagarin yüz sekiz dakikada Dünya'nın çevresini bir kez dolaşıyor. Yirmi yedi yaşında.
+October, nineteen sixty-two. For thirteen days, the rockets that everyone talks about are not the ones that go to space.	Ekim 1962. On üç gün boyunca herkesin konuştuğu roketler uzaya gidenler değil.
+November the twenty-second, nineteen sixty-three. The president who asked for the Moon is killed in Dallas. The work goes on.	22 Kasım 1963. Ay'ı isteyen başkan Dallas'ta öldürülüyor. İş sürüyor.
+December the twenty-fourth, nineteen sixty-eight. Three men read to the Earth, from an orbit around the Moon. Then they wish everyone a good night.	24 Aralık 1968. Üç adam Ay yörüngesinden Dünya'ya bir metin okuyor. Sonra herkese iyi geceler diliyorlar.
+You are looking at a live picture from Cape Halcyon. Nothing is moving. That is good. When it moves, you will know.	Cape Halcyon'dan canlı görüntü izliyorsunuz. Hiçbir şey kıpırdamıyor. Bu iyi. Kıpırdadığında anlayacaksınız.
+This is where they are going. It is two hundred and thirty-nine thousand miles away. We are told that the last mile is the interesting one.	Gidecekleri yer burası. 385 bin kilometre uzakta. Bize asıl ilginç olanın son kilometre olduğu söylendi.
+If you have just joined us, nothing has happened yet. If you have been here all night, we thank you, and so does the kettle.	Aramıza yeni katıldıysanız henüz bir şey olmadı. Bütün gece buradaysanız size teşekkür ederiz, çaydanlık da teşekkür eder.
+Volume	Ses
