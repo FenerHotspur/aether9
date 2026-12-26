@@ -262,3 +262,16 @@ Every row marked wrong or decorative is work, not a feature.
 - Simplifications: the balance is a rider model (steering and body), not a full Whipple solution; one tyre curve per ground; no tyre temperature; friction values are estimates from the usual published ranges, not measurements of these surfaces.
 - Difficulty: the forces are the same. Help is the skill of the rider: easier levels ease the throttle in wheelspin, ease a locked brake and ease the front brake while leaning.
 - Tests: `Tools/a9_moto_test.cpp` (computed: 0-100 km/h 9.1 s, top 144 km/h, 80-0 km/h 36 m on dry asphalt, 38 m wet). In game (editor, 26 December): riding, leaning 22 degrees, hard braking, fall and lift. Not yet in game: wet road, potholes, packaged build.
+
+## Living sky (2026-12-26)
+- Reference: classical retarded sound (a listener hears where the source was, not where it is), c = 343 m/s; typical published flight speeds for jets, airliners and ship helicopters of the 1960s.
+- Model: every aircraft and rocket has a position by time. Its sound is played from the place it had when the sound left it, so a distant launch is seen about half a minute before it is heard. Pitch follows the change of the delay (Doppler). The rocket climbs on a precomputed path and its trail widens with age; the flame grows as the air thins.
+- Simplifications: no wind or temperature layers in the sound, no reflection from the ground, Doppler shift limited to plus or minus 75 percent, aircraft fly fixed paths without flight dynamics. Nobody can board them.
+- History: a 1969 world has no shuttle. The return from space is a capsule under three parachutes with a recovery helicopter.
+- Tests: launch and trail seen in the game (editor, 26 December). Capsule, birds and aircraft: not yet judged on a frame.
+
+## Fishing at the lake (2026-12-26)
+- Model: line as a spring (45 N/m), reel brake slips at 17 N, the knot breaks at 30 N. The fish pulls and tires; slack line can let it go. Line tension bends the rod.
+- Simplifications: the numbers are chosen inside usual values for light freshwater tackle; the line has no drag from the water; four kinds of fish with invented size ranges; bites are random in time but the kind of fish does not decide a result by itself.
+- Difficulty: the forces are the same in all levels.
+- Tests: bot run in the game started on 26 December; result not judged yet.

@@ -3,7 +3,7 @@ import sys;sys.argv=['x','hic']
 s=open('/home/claude/aether9/Tools/a9_hv_ucak.py',encoding='utf-8').read();exec(s[:s.index("def avci()")]);K=R_+'Paket/Balik/'
 from PIL import Image,ImageDraw,ImageFont
 import glob
-FN=[f for f in glob.glob('/usr/share/fonts/**/*.ttf',recursive=True) if 'Bold' in f and ('Sans' in f or 'sans' in f)][0];F_=lambda b:ImageFont.truetype(FN,b)
+FN='/root/.fonts/barlow-condensed-latin-600-normal.ttf';F_=lambda b:ImageFont.truetype(FN,b)
 s=Is('Polis',1024,512);ortak(s);s.renk('mercek',(150,10,8),14)
 im=Image.new('RGB',(620,300),(222,220,212));d=ImageDraw.Draw(im);d.text((310,60),'POLICE',font=F_(96),fill=(18,19,22),anchor='mm');d.text((310,270),'PORT HALCYON',font=F_(38),fill=(18,19,22),anchor='mm')
 c=(310,180);kal=[(c[0]+x,c[1]+y) for x,y in((0,-64),(20,-52),(48,-56),(50,-10),(34,30),(0,58),(-34,30),(-50,-10),(-48,-56),(-20,-52))];d.polygon(kal,fill=(178,142,62),outline=(60,46,20));d.ellipse((c[0]-24,c[1]-32,c[0]+24,c[1]+16),fill=(30,56,92));d.line((c[0]-14,c[1]+4,c[0],c[1]-24,c[0]+14,c[1]+4),fill=(226,222,208),width=5)      # kalkan: rampadaki roketin sade işareti

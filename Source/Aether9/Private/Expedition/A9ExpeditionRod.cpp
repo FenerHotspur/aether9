@@ -93,6 +93,7 @@ void AA9ExpeditionController::ShowRod(bool bShow)
 		UPoseableMeshComponent* C = NewObject<UPoseableMeshComponent>(this);
 		C->SetupAttachment(Tunnel);
 		C->SetSkinnedAssetAndUpdate(M);
+		if (UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_HD_Surucu.M_HD_Surucu"), nullptr, LOAD_NoWarn | LOAD_Quiet)) { for (int32 i = 0; i < C->GetNumMaterials(); ++i) { C->SetMaterial(i, Mat); } }
 		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		C->SetCastShadow(false);
 		C->SetBoundsScale(2.f);
