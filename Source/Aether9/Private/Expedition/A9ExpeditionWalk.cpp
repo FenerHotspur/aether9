@@ -253,6 +253,8 @@ namespace
 	}
 }
 
+FVector& A9Base::CarAt() { return VanAt; }
+double& A9Base::CarYaw() { return VanYaw; }
 bool A9Base::InGarage(double X, double Y) { return FMath::Abs(X - GarageX) < 9.6 && FMath::Abs(Y - GarageY) < 5.75; }
 bool A9Base::WalkOpen(double X, double Y) { return Allowed(FromTunnel(FVector(X, Y, 0.0)), -2); }
 FVector A9Base::ToBase(const FVector& P) { return ToTunnel(P); }

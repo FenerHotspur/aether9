@@ -154,7 +154,7 @@ void AA9ExpeditionController::PassHome(bool bOut)
 	if (bOut) { BuildHome(); }
 	const FVector At = bOut ? HomeOut(HomeRoad + 8.0, -1.65) : FVector(HomeGate.X - 1.7, HomeGate.Y - 21.0, 0.0);
 	const double Way = bOut ? 90.0 : 270.0;
-	if (bDriving) { VanAt = FVector(At.X, At.Y, 0.0); VanYaw = Way; DriveV = FMath::Min(FMath::Abs(DriveV), 7.0); WalkAt = A9Base::FromBase(VanAt); }
+	if (bDriving) { A9Base::CarAt() = FVector(At.X, At.Y, 0.0); A9Base::CarYaw() = Way; DriveV = FMath::Min(FMath::Abs(DriveV), 7.0); WalkAt = A9Base::FromBase(A9Base::CarAt()); }
 	else if (bBike) { BikeNow.X = At.X; BikeNow.Y = At.Y; BikeNow.Yaw = FMath::DegreesToRadians(Way); BikeNow.Lean = BikeNow.Steer = BikeNow.LeanRate = BikeNow.SteerRate = 0.0; BikeNow.bReady = false; PoseBike(0.f); }
 	else { PutWalker(FVector(At.X, At.Y, 0.0)); WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - Way)); WalkPitch = 0.f; WalkSpeed = FVector::ZeroVector; }
 	if (bOut) { LayHome(HomeRoad + 8.0); } else { ClearHome(); }
@@ -172,7 +172,7 @@ float AA9ExpeditionController::HomeHour() const
 
 void AA9ExpeditionController::TickHome(float Dt)
 {
-	const FVector Me = bDriving ? VanAt : bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : InTunnelFrame(WalkAt);
+	const FVector Me = bDriving ? A9Base::CarAt() : bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : InTunnelFrame(WalkAt);
 	if (HomeMove > 0.f)
 	{
 		HomeMove -= Dt;
@@ -184,7 +184,7 @@ void AA9ExpeditionController::TickHome(float Dt)
 	{
 		if (HomeRow.Num()) { ClearHome(); }
 		const double Reach = bDriving ? 3.6 : 0.0;
-		const bool bNorth = bDriving ? FMath::Sin(FMath::DegreesToRadians(VanYaw)) > 0.6 && DriveV > 0.3 : true;
+		const bool bNorth = bDriving ? FMath::Sin(FMath::DegreesToRadians(A9Base::CarYaw())) > 0.6 && DriveV > 0.3 : true;
 		if (bNorth && FMath::Abs(Me.X - HomeGate.X) < 5.0 && Me.Y + Reach > HomeGate.Y + 1.5) { bHomeOut = true; HomeMove = 0.75f; Fade(0.f, 1.f, 0.6f); }
 		return;
 	}
@@ -200,7 +200,7 @@ void AA9ExpeditionController::TickHome(float Dt)
 
 FString AA9ExpeditionController::HomeText() const
 {
-	const FVector Me = bDriving ? VanAt : bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : InTunnelFrame(WalkAt);
+	const FVector Me = bDriving ? A9Base::CarAt() : bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : InTunnelFrame(WalkAt);
 	const FVector2D H = HomeIn(Me.X, Me.Y);
 	return FString::Printf(TEXT("EV %d yer %.2f %.2f zemin %.2f serbest %d saat %.2f arac %d hiz %.1f"), AtHome() ? 1 : 0, H.X, H.Y, A9Base::GroundUp(Me.X, Me.Y), A9Base::HomeFree(Me.X, Me.Y, 0.28) ? 1 : 0, HomeHour(), bDriving ? 1 : 0, DriveV);
 }
@@ -210,7 +210,7 @@ void AA9ExpeditionController::PutAtHome(double X, double Y)
 {
 	BuildHome();
 	const FVector At = HomeOut(X, Y);
-	if (bDriving) { VanAt = FVector(At.X, At.Y, 0.0); VanYaw = 90.0; DriveV = 0.0; WalkAt = A9Base::FromBase(VanAt); }
+	if (bDriving) { A9Base::CarAt() = FVector(At.X, At.Y, 0.0); A9Base::CarYaw() = 90.0; DriveV = 0.0; WalkAt = A9Base::FromBase(A9Base::CarAt()); }
 	else { PutWalker(FVector(At.X, At.Y, 0.0)); WalkYaw = 170.f; WalkPitch = 0.f; }
 	LayHome(X);
 }

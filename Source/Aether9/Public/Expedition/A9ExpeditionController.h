@@ -81,6 +81,8 @@ namespace A9Base
 	double TrailUp(double X, double Y);
 	int TrailKind(double X, double Y);
 	bool TrailFree(double X, double Y, double Grow);
+	FVector& CarAt();                         // binilen aracın yeri ve yönü (A9ExpeditionWalk.cpp)
+	double& CarYaw();
 	bool InHome(double X, double Y);          // eve giden yol ve ev (A9ExpeditionHome.cpp)
 	double HomeUp(double X, double Y);
 	bool HomeFree(double X, double Y, double Grow);
