@@ -57,6 +57,8 @@ namespace A9Base
 		if (S > 0.0) { const double K = S / 5.0; return FMath::Lerp(LakeZ, G, K * K * (3.0 - 2.0 * K)); }
 		return LakeZ - FMath::Min(1.7, -0.16 * S);
 	}
+	int32 MarlowAt = -1;
+	const FCar& MarlowCar() { const TArray<FCar>& L = Cars(); return L[MarlowAt]; }
 	const TArray<FCar>& Cars()
 	{
 		static TArray<FCar> List;
@@ -71,11 +73,13 @@ namespace A9Base
 				{
 					const double X = 56.1 + 3.0 * k, Near = FMath::Abs(X - 81.0) / 26.0 + (3 - Row) * 0.14;
 					const double Roll = R.FRand(), Shift = R.FRandRange(-0.16f, 0.16f), Tilt = R.FRandRange(-1.6f, 1.6f); const int32 Paint = R.RandRange(0, 5);
-					if (Roll < Near * 0.62) { continue; }
+					if (Roll < Near * 0.62 || (Row == 3 && (k == 10 || k == 11))) { continue; }
 					const bool bUp = Row == 2 || Row == 3 ? Row == 3 : Row == 1;        // karşılıklı sıralar burun buruna
 					List.Add({ X + Shift, Rows[Row] + (bUp ? 1.7 : -1.7), (bUp ? 90.0 : -90.0) + Tilt, Paint });
 				}
 			}
+			List.Add({ 87.75, 80.6, 101.0, 3 });                          // Komutan Marlow'un arabası: iki yere birden; camındaki not sahnede (MarlowCar)
+			MarlowAt = List.Num() - 1;
 			List.Add({ 32.7, 92.7, 180.0, 1 }); List.Add({ 37.4, 112.8, 180.0, 4 }); List.Add({ 32.9, 152.6, 180.0, 2 });   // evlerin sundurmaları
 		}
 		return List;

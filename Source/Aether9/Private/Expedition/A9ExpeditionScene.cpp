@@ -614,6 +614,9 @@ void AA9ExpeditionController::BuildSite()
 				const int32 At = Lot->AddInstance(FTransform(FRotator(0.0, 260.0 - Car.Yaw, 0.0), FVector(P.X, P.Y, 0.15) * 100.0));
 				Lot->SetCustomDataValue(At, 0, static_cast<float>(Car.Paint), true);
 			}
+			const A9Base::FCar& Mine = A9Base::MarlowCar();
+			const FVector2D MineAt = MouthAt + FVector2D(Mine.X, -Mine.Y).GetRotated(260.0);
+			if (UStaticMeshComponent* Slip = AddMesh(FString(EdMesh) + TEXT("SM_DV_Not"), Site, FTransform(FRotator(0.0, 260.0 - Mine.Yaw, 0.0), FVector(MineAt, 0.15) * 100.0), false)) { Slip->SetCullDistance(2500.f); }
 		}
 		Cumulus = AddMesh(FString(EdMesh) + TEXT("SM_DV_Bulut"), Site, FTransform::Identity, false);
 		if (Cumulus) { Cumulus->SetVisibility(false); }

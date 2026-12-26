@@ -18,7 +18,7 @@ for i,d in enumerate((4,7,2)):
     x+=tik(a+.26+d*.062+.02,600,.012,.25)
 hat=((t>2.75)&(t<3.75)|(t>4.45)&(t<4.98))*1.;hat=np.convolve(hat,np.ones(200)/200,'same');x+=h((np.sin(2*np.pi*440*t)+np.sin(2*np.pi*480*t))*hat,'bandpass',[320,3100])*.13+h(r.standard_normal(n),'bandpass',[320,3100])*.006*(t>2.6)+tik(5.02,900,.006,.12);yaz('SW_YK_Cal',x,-8)
 t=z(.8);n=len(t);yaz('SW_YK_Kapa',tik(.05,520,.03,.8)+tik(.10,900,.012,.5)+tik(.12,2100,.10,.10),-8)
-S=[('N',"Hello?"),('T',"It's me."),('N',"I know.|Nobody else breathes first."),('T',"Is your mother there?"),('N',"She's in the chair, by the radio.|She has her coat on."),('T',"Is it cold?"),('N',"No."),('T',"Tell her it went well."),('N',"You haven't left yet."),('T',"I'm practising."),('N',"Dad.|Park it nicely.")]
+S=[('N',"Hello?"),('T',"It's me."),('N',"I know.|Nobody else breathes first."),('T',"Is your mother there?"),('N',"She's in the chair, by the radio.|She has her coat on."),('T',"Is it cold?"),('N',"No..."),('T',"Tell her it went well."),('N',"You haven't left yet."),('T',"I'm practising."),('N',"Dad?|Park it nicely.")]
 exec(open(os.path.join(B,'a9_tom_ses.py'),encoding='utf-8').read().split("if __name__")[0].replace("SR=24000","SRT=24000").replace("SR","SRT").replace("SRTT","SRT").replace("ASRT","ASR").replace("__file__","'%s/x'"%B));kur()
 from kokoro_onnx import Kokoro
 K=Kokoro('/home/claude/tts/kokoro-v1.0.int8.onnx','/home/claude/tts/voices-v1.0.bin');g=K.get_voice_style;NV=g('bf_lily')*.5+g('bf_emma')*.3+g('af_heart')*.2
