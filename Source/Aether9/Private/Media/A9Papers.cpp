@@ -211,7 +211,7 @@ int32 UA9PaperWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 				if (R.Kind != TEXT('P') && R.Kind != TEXT('B')) { continue; }
 				const bool bHead = R.Kind == TEXT('B');
 				if (bHead && L.Num()) { L.Add({ FString(), false }); }
-				for (const FString& T : Wrap((bHead ? TEXT("") : TEXT("   ")) + R.Said[Tongue], Serif(bHead ? Px + 5.f : Px), Col)) { L.Add({ T, bHead }); }
+				for (const FString& T : Wrap((bHead ? TEXT("") : TEXT("   ")) + R.Said[Tongue], Serif(bHead ? Px + 5.f : Px), Col - 8.f)) { L.Add({ T, bHead }); }
 			}
 			Row = Px * 1.27f;
 			Max = FMath::Max(1, FMath::FloorToInt32((End - Y - 6.f) / Row));
