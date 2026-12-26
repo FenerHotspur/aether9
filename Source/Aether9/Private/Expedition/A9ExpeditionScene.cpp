@@ -656,7 +656,7 @@ void AA9ExpeditionController::BuildSite()
 		for (TObjectPtr<UStaticMeshComponent>& C : PassLamp) { if (C) { C->DestroyComponent(); C = nullptr; } }
 		if (PassBeam) { PassBeam->DestroyComponent(); PassBeam = nullptr; }
 		Patrol = Place(TEXT("Vagon"), 45.6, 120.0, 0.145, 90.0);
-		if (UStaticMesh* CarMesh = LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + TEXT("SM_DV_Vagon")), nullptr, LOAD_NoWarn | LOAD_Quiet))
+		if (UStaticMesh* CarMesh = LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + TEXT("SM_DV_Ahsap")), nullptr, LOAD_NoWarn | LOAD_Quiet))
 		{
 			UHierarchicalInstancedStaticMeshComponent* Lot = NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
 			Lot->SetMobility(EComponentMobility::Movable);

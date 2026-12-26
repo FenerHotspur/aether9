@@ -142,7 +142,7 @@ void AA9ExpeditionController::BuildTown()
 		TownPart.Add(C);
 		if (FCString::Strcmp(P.Mesh, TEXT("SM_KB_Lokanta")) == 0) { DinerShell = C; }
 	}
-	if (UStaticMesh* CarMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Vagon.SM_DV_Vagon"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+	if (UStaticMesh* CarMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Ahsap.SM_DV_Ahsap"), nullptr, LOAD_NoWarn | LOAD_Quiet))
 	{
 		TownCars = NewObject<UInstancedStaticMeshComponent>(this);
 		TownCars->SetMobility(EComponentMobility::Movable);
