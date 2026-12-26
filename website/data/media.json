@@ -1117,6 +1117,51 @@
       "build": "Demo_v41",
       "caption": "The road to the pad, with the crew van waiting.",
       "alt": "White van on a straight road that leads to a rocket at its launch tower"
+    },
+    {
+      "id": "firing-room",
+      "category": "Mission control",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-26",
+      "build": "Development build",
+      "caption": "Firing Room 1. The rocket in the window is the real one, at its real distance.",
+      "alt": "Rows of green consoles under strip lights, a countdown clock, and a rocket on its pad through the windows"
+    },
+    {
+      "id": "cafeteria-tv",
+      "category": "Story",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-26",
+      "build": "Development build",
+      "caption": "The base cafeteria. The menu says what is in the soup if you ask.",
+      "alt": "Chequered floor, orange chairs, a man eating eggs at a table and a car park outside the windows"
+    },
+    {
+      "id": "crew-room",
+      "category": "Story",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-26",
+      "build": "Development build",
+      "caption": "Thomas Marlow's room on the morning of the launch. The basket is full of first lines.",
+      "alt": "Small crew room with a bunk bed, a desk with a radio and a telephone, sun through a blind, and crumpled paper around a bin"
+    },
+    {
+      "id": "motor-pool",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-26",
+      "build": "Development build",
+      "caption": "The motor pool. You drive in and out; there is no loading screen.",
+      "alt": "Corrugated steel garage with three open bays and a sign that says Motor Pool, a pale green pickup inside"
+    },
+    {
+      "id": "motor-pool-inside",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-26",
+      "build": "Development build",
+      "caption": "Bay 1 has an engine on a stand. Bay 2 has the pickup. Bay 3 has whatever you leave there.",
+      "alt": "Inside a garage: a pickup, a red tool cart, yellow bay lines, a work order board and sun on the wall"
     }
   ]
 }

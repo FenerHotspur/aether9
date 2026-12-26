@@ -7522,10 +7522,10 @@
    ],
    "verification": [],
    "evidence": "",
-   "limits": "No test is stated in the commit.",
-   "summary": "",
-   "update": null,
-   "reviewed": false
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Documents: v40 is the newest measurement; results of tonight's tests.",
+   "update": "fix-before-adding",
+   "reviewed": true
   },
   "f1f49d63": {
    "date": "2026-12-26",
@@ -8264,10 +8264,10 @@
    ],
    "verification": [],
    "evidence": "",
-   "limits": "No test is stated in the commit.",
-   "summary": "",
-   "update": null,
-   "reviewed": false
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Record the two new packs.",
+   "update": "fix-before-adding",
+   "reviewed": true
   },
   "cffccb26": {
    "date": "2026-12-25",
@@ -8449,6 +8449,441 @@
    "limits": "Not tested one by one. No person has tested it by hand unless the dev log says so.",
    "summary": "World music: three original themes, stems and an adaptive system; staff no longer glow; hangar walls face inside.",
    "update": "a-base-that-lives",
+   "reviewed": true
+  },
+  "a04bbf71": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "COCKPIT",
+   "areas": [
+    "COCKPIT",
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written, not yet seen in the game.",
+   "summary": "Garage lamps brighter; bench lamp gives light.",
+   "update": "we-keep-it-rolling",
+   "reviewed": true
+  },
+  "45c1dff9": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "COCKPIT",
+   "areas": [
+    "COCKPIT",
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written, not yet seen in the game.",
+   "summary": "Headlights, brake lights and one light beam per moving car.",
+   "update": "we-keep-it-rolling",
+   "reviewed": true
+  },
+  "8b37bb73": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Documentation only.",
+   "summary": "Controls, touch table, realism register and open list updated.",
+   "update": "we-keep-it-rolling",
+   "reviewed": true
+  },
+  "a9ccc401": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Written, not yet seen in the game.",
+   "summary": "Six brass plaques for the corridor; readable door signs on the tracking station.",
+   "update": "the-news-from-1969",
+   "reviewed": true
+  },
+  "dca0e094": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December. Too bright; corrected later.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Black-and-white film strips on television, labelled reconstruction.",
+   "update": "the-news-from-1969",
+   "reviewed": true
+  },
+  "1a20e95b": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "AUDIO",
+   "areas": [
+    "AUDIO"
+   ],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December; 231 of 231 software checks in the editor.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Motor pool garage in the world with collisions and a radio.",
+   "update": "we-keep-it-rolling",
+   "reviewed": true
+  },
+  "47df1ffc": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Motor pool garage: model and textures.",
+   "update": "we-keep-it-rolling",
+   "reviewed": true
+  },
+  "2108e9f3": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "Logged values in the editor build: Doppler ratio 1.0202 closing, 0.9802 leaving; horn after 3.5 s.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Passing car with its own engine, tyre and horn sound.",
+   "update": "we-keep-it-rolling",
+   "reviewed": true
+  },
+  "632e985e": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December; 231 of 231 software checks in the editor.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Thread race in the list of parked cars and the forest road fixed; seamless cafeteria wall paint.",
+   "update": "we-keep-it-rolling",
+   "reviewed": true
+  },
+  "f37d5b4b": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Crew room light calculated again after wall faces were corrected.",
+   "update": "three-rooms-before-breakfast",
+   "reviewed": true
+  },
+  "1153bab7": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Newspaper columns keep clear of the rule.",
+   "update": "the-news-from-1969",
+   "reviewed": true
+  },
+  "25f9f4d2": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS",
+    "PHYSICS"
+   ],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December; 231 of 231 software checks in the editor.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Pickup moved off the wall; check that every vehicle can leave its place; firing room light.",
+   "update": "we-keep-it-rolling",
+   "reviewed": true
+  },
+  "78105f39": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Cafeteria food redrawn.",
+   "update": "three-rooms-before-breakfast",
+   "reviewed": true
+  },
+  "c8b154b8": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "Seen in the editor build; it could not move at first and was corrected.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Drivable pickup, own design.",
+   "update": "we-keep-it-rolling",
+   "reviewed": true
+  },
+  "395354bc": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Cafeteria light calculated again after wall faces were corrected.",
+   "update": "three-rooms-before-breakfast",
+   "reviewed": true
+  },
+  "35fee87a": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "AUDIO",
+   "areas": [
+    "AUDIO"
+   ],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "New driver's seat for the van and a working AM car radio.",
+   "update": "we-keep-it-rolling",
+   "reviewed": true
+  },
+  "0aaae356": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Larger newspaper type without overlap.",
+   "update": "the-news-from-1969",
+   "reviewed": true
+  },
+  "84108198": {
+   "date": "2026-12-26",
+   "kind": "docs",
+   "area": "GAMEPLAY",
+   "areas": [
+    "GAMEPLAY"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Documentation only.",
+   "summary": "Open work list updated.",
+   "update": "we-keep-it-rolling",
+   "reviewed": true
+  },
+  "dc6550cf": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "AUDIO",
+   "areas": [
+    "AUDIO"
+   ],
+   "verification": [],
+   "evidence": "Runs in the editor build. Not judged by ear in the game.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Vehicle sounds calculated from scratch.",
+   "update": "we-keep-it-rolling",
+   "reviewed": true
+  },
+  "f553005b": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "AUDIO",
+   "areas": [
+    "AUDIO",
+    "GRAPHICS",
+    "GAMEPLAY"
+   ],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December. Newspapers seen in English and Turkish.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Newspapers in three languages; two real archive recordings, labelled.",
+   "update": "the-news-from-1969",
+   "reviewed": true
+  },
+  "ccda727b": {
+   "date": "2026-12-26",
+   "kind": "docs",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "",
+   "limits": "Documentation only.",
+   "summary": "Named list of reference pictures for props.",
+   "update": "the-news-from-1969",
+   "reviewed": true
+  },
+  "487a4f2e": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "AUDIO",
+   "areas": [
+    "AUDIO",
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Radios and televisions with a dial, two bands and dated programmes.",
+   "update": "the-news-from-1969",
+   "reviewed": true
+  },
+  "aae2e7ce": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Commander's car across two parking spaces with a note; cafeteria light calculated.",
+   "update": "three-rooms-before-breakfast",
+   "reviewed": true
+  },
+  "117cc191": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [
+    "GAMEPLAY"
+   ],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Cafeteria, crew room and a call home on a general interior system.",
+   "update": "three-rooms-before-breakfast",
+   "reviewed": true
+  },
+  "de347eba": {
+   "date": "2026-12-26",
+   "kind": "docs",
+   "area": "GAMEPLAY",
+   "areas": [
+    "GAMEPLAY"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Documentation only.",
+   "summary": "Project rule recorded: Earth base and gameplay first.",
+   "update": "three-rooms-before-breakfast",
+   "reviewed": true
+  },
+  "5b8c6643": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "CONTROLS",
+   "areas": [
+    "CONTROLS"
+   ],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Three seated controllers in the firing room; packaging and measuring scripts for v42.",
+   "update": "three-rooms-before-breakfast",
+   "reviewed": true
+  },
+  "2d535c59": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "Seen in the editor build on 26 December.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Firing Room 1: walk-in control room with the real rocket in its windows and a spoken go/no-go poll.",
+   "update": "three-rooms-before-breakfast",
+   "reviewed": true
+  },
+  "bbcd69c8": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [],
+   "verification": [],
+   "evidence": "Seen in the editor build.",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "House fronts with flowers, a parasol table, a laundry line and bicycles.",
+   "update": "three-rooms-before-breakfast",
+   "reviewed": true
+  },
+  "c035a3e2": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "In-game watchman for silent errors, automatic save retry and one audit command.",
+   "update": "we-keep-it-rolling",
+   "reviewed": true
+  },
+  "d0de2e69": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GRAPHICS",
+   "areas": [
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Sharper staff faces from the body's own skin texture.",
+   "update": "three-rooms-before-breakfast",
+   "reviewed": true
+  },
+  "8c661a17": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [
+    "GAMEPLAY",
+    "GRAPHICS"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Landing corridor on the window glass in easy mode, with its own software test.",
+   "update": "fix-before-adding",
+   "reviewed": true
+  },
+  "251bb9f6": {
+   "date": "2026-12-26",
+   "kind": "game",
+   "area": "GAMEPLAY",
+   "areas": [
+    "GAMEPLAY"
+   ],
+   "verification": [],
+   "evidence": "",
+   "limits": "Not packaged and not measured. No person has tested it by hand.",
+   "summary": "Website: Demo v41, historical missions, the living base, a night of repairs, Hangar B; ledger reviewed.",
+   "update": "fix-before-adding",
    "reviewed": true
   }
  }
