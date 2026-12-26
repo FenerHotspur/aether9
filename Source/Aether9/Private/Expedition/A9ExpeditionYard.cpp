@@ -20,7 +20,7 @@ namespace
 	const FVector DrumGreen[2] = { FVector(110.5, 135.0, 0.16), FVector(111.2, 135.2, 0.16) };
 	constexpr double DrumR = 0.293, DrumH = 0.88;
 	struct FGen { double Fuel = 0.022, Rpm = 0.0, Turns = 0.0; float Crank = 0.f, Cough = 0.f, Load = 0.f; bool bOn = false; bool bCranking = false; } Gen;
-	struct FRoll { FVector At; double Yaw, Spin, V; } Red = { FVector(108.9, 132.4, 0.16), 20.0, 0.0, 0.0 };
+	struct FRoll { FVector At; double Yaw, Spin, V; } Red = { FVector(116.6, 133.4, 0.16), 20.0, 0.0, 0.0 };
 	FVector YardUe(const FVector& P) { return FVector(P.X, -P.Y, P.Z) * 100.0; }
 	enum EPart { Body, Volt, Amp, Fuel, Lever, Hose, Blue, Pump, Crank, Green0, Green1, RedDrum, PartN };
 	const FVector DialAt[3] = { FVector(-0.777, 0.281, 1.377), FVector(-0.777, 0.125, 1.377), FVector(-0.777, -0.013, 1.380) };
@@ -42,7 +42,7 @@ bool A9Yard::Hits(double X, double Y, double Grow)
 void AA9ExpeditionController::BuildYard(USceneComponent* Base)
 {
 	YardPart.Reset(); YardBeam.Reset();
-	Gen = FGen(); Red = { FVector(108.9, 132.4, 0.16), 20.0, 0.0, 0.0 };
+	Gen = FGen(); Red = { FVector(116.6, 133.4, 0.16), 20.0, 0.0, 0.0 };
 	auto Set = [this, Base](const TCHAR* Name, const FVector& At, double Yaw, bool bShadow)
 	{
 		UStaticMeshComponent* C = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/SM_HV_Mk")) + Name, Base, FTransform(FRotator(0.0, -Yaw, 0.0), YardUe(At)), bShadow);
@@ -150,7 +150,7 @@ void AA9ExpeditionController::TickYard(float Dt, bool bCrank)
 		const FVector To = Red.At + Way * Red.V * Dt;
 		const FVector Was = Red.At;
 		Red.At = FVector(1.0e6, 1.0e6, Was.Z);                                    // kendi kendine çarpmasın
-		bool bStop = To.X < 104.0 || To.X > 117.0 || To.Y < 129.2 || To.Y > 136.5;
+		bool bStop = To.X < 104.0 || To.X > 118.2 || To.Y < 129.2 || To.Y > 136.5;
 		for (const double S : { -0.42, 0.0, 0.42 }) { const FVector P = To + FRotator(0.0, Red.Yaw, 0.0).Vector() * S; bStop |= A9Yard::Hits(P.X, P.Y, DrumR) || A9Cargo::Hits(P.X, P.Y, DrumR); }
 		Red.At = bStop ? Was : To;
 		if (bStop) { if (FMath::Abs(Red.V) > 0.25) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Metal_2"), 0.5f, 0.6f); } Red.V *= -0.22; }
