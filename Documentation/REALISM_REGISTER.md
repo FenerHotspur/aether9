@@ -255,3 +255,10 @@ Every row marked wrong or decorative is work, not a feature.
 - Tapes: Kennedy (22 October 1962) and Apollo 8 (24 December 1968) are archive recordings, only cut. Sputnik is labelled reconstruction. Joan Hale is an invented person with a synthetic voice. The tape "Nine" is empty on purpose.
 - Street lamps: mercury vapour colour (bluish white). Light strengths of lamps and headlights are set for the fixed daylight exposure of the base, so their numbers in candela are not real lamp values. Real headlights of the period gave roughly 10 to 40 thousand candela.
 - Tests: see QA log of the day; not measured in a packaged build yet.
+
+## Motorcycle (2026-12-26)
+- Reference: standard single-track vehicle dynamics (normal load transfer, friction circle, chain and gear ratios). Model: `Source/Aether9/Public/Expedition/A9MotoSim.h`, 960 steps per second. The machine is invented and unbranded; its numbers are typical of a heavy 1950s-60s V-twin, not of a real model.
+- Model: 412 kg with rider, wheelbase 1.63 m, telescopic fork 150 mm, twin rear shocks 105 mm, drum brakes front and rear, four gears, clutch, kick start, engine braking, separate tyre grip for asphalt, concrete, gravel, sand and grass, dry and wet, potholes as real height of the ground.
+- Simplifications: the balance is a rider model (steering and body), not a full Whipple solution; one tyre curve per ground; no tyre temperature; friction values are estimates from the usual published ranges, not measurements of these surfaces.
+- Difficulty: the forces are the same. Help is the skill of the rider: easier levels ease the throttle in wheelspin, ease a locked brake and ease the front brake while leaning.
+- Tests: `Tools/a9_moto_test.cpp` (computed: 0-100 km/h 9.1 s, top 144 km/h, 80-0 km/h 36 m on dry asphalt, 38 m wet). In game (editor, 26 December): riding, leaning 22 degrees, hard braking, fall and lift. Not yet in game: wet road, potholes, packaged build.
