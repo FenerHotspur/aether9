@@ -7,6 +7,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
+#include "Gamepad/A9Gamepad.h"
 #include "HAL/IConsoleManager.h"
 #include "Health/A9Health.h"
 #include "Kismet/GameplayStatics.h"
@@ -205,7 +206,7 @@ void UA9CascadeWatch::Strike()
 		ShardAt.Add(FVector(Rng.FRandRange(-250.f, 250.f), -700.0, -420.0));
 		ShardGo.Add(FVector(Rng.FRandRange(-60.f, 60.f), Rng.FRandRange(-60.f, 90.f), Rng.FRandRange(-170.f, -60.f)));
 	}
-	if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) { PC->PlayDynamicForceFeedback(1.f, 0.5f, true, true, true, true); }
+	A9Gamepad::Kick(this, 0.9f, 0.45f);          // titreşim ayarına uyar
 	UE_LOG(LogA9Cascade, Display, TEXT("[A9] KASKAD isabet: olasılık %%%.0f"), W.Chance() * 100.0);
 }
 

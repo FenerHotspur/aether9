@@ -123,6 +123,7 @@ private:
 	FVector Sun = FVector(0.8, 0.56, 0.2);
 	FVector At = FVector(610, 0, 0), Vel = FVector::ZeroVector;
 	float ViewYaw = 180.f, ViewPitch = 0.f, Clock = 0.f;
+	float CreakAt = 0.f;                      // duvara yaslanınca gıcırtı peş peşe çalmaz
 	float OpenIn = 0.f, OpenOut = 0.f;
 	bool bOpenIn = false, bOpenOut = false;
 	bool bInside = false, bWantsShip = false, bFree = false, bPumping = false, bServiced = false, bSawEarth = false;

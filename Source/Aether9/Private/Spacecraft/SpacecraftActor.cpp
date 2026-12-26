@@ -385,8 +385,8 @@ void ASpacecraftActor::UpdatePilotInput(float DeltaSeconds)
 		ThrottleLever = 0.f;
 		FlightComponent->SetMainThrottle(0.f);
 		FlightComponent->SetTranslationInput(FVector::ZeroVector);
-		const FVector2D S = SeatedPilot->GetAttitudeInput();
-		FlightComponent->SetRotationInput(FVector(S.X, S.Y, SeatedPilot->GetYawInput()));
+		// Çubuk burada sefer gemisini çevirir; duran iniş aracının iticileri buna karışmaz. Yoksa her kıpırdanışta gövdeye vuruş sesi ve kumandaya titreşim gidiyordu (sahibin 26 Aralık 20:11 bildirimi).
+		FlightComponent->SetRotationInput(FVector::ZeroVector);
 		return;
 	}
 

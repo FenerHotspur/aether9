@@ -435,7 +435,7 @@ void AA9OrbitalStation::Move(float Dt, const FVector& Wish)
 		N[a] += Step[a];
 		if (a == 0 && FMath::Abs(N.Y) < 60.0 && FMath::Abs(N.Z) < 70.0 && (Shut(170.0, OpenIn, At.X, N.X) || Shut(545.0, OpenOut, At.X, N.X))) { Vel.X = 0.0; continue; }
 		if (InVolume(N)) { At = N; }
-		else { if (FMath::Abs(Vel[a]) > 55.0) { Sound(TEXT("/Game/Aether9/Immersion/Audio/SW_IM_Citirti_1"), 0.12f, 1.3f); } Vel[a] *= -0.12; }
+		else { if (FMath::Abs(Vel[a]) > 55.0 && Clock > CreakAt) { CreakAt = Clock + 1.6f; Sound(TEXT("/Game/Aether9/Immersion/Audio/SW_IM_Citirti_1"), 0.12f, 1.3f); } Vel[a] *= -0.12; }
 	}
 }
 

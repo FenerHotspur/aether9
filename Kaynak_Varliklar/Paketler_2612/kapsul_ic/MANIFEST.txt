@@ -1,0 +1,16 @@
+AETHER9 — PHASE 6 BATCH 26 MANIFEST
+Archive: Aether9_Phase6_Batch26_Spacecraft_Cabin_Interior_Kit.zip
+Date: 2026-12-26
+Status: REFERENCE_CONCEPT_ONLY
+
+Contents:
+1. A9_SPACE_031_Apollo_Triple_Crew_Couch_Turnaround.jpg (1344x756)
+2. A9_SPACE_035_MultiPane_Viewport_Window_Turnaround.jpg (1344x756)
+3. A9_CTRL_046_Overhead_Breaker_Switch_Panel_Turnaround.jpg (1344x756)
+4. PROMPTS.txt
+5. MANIFEST.txt
+
+QC Notes:
+- All 3 sheets are completely text-free, logo-free, and clean.
+- All switch/breaker label strips on A9_CTRL_046 are left completely blank for clean vector SVG decals in Blender/UE5.
+- Target Hardware: AMD Radeon RX 560X (4 GB VRAM, UE5 without Nanite/Lumen).

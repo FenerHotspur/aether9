@@ -27,6 +27,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Gamepad, Log, All);
 namespace
 {
 	TAutoConsoleVariable<int32> CVarNames(TEXT("a9.PadAdlari"), 0, TEXT("Düğme adları: 0 kendisi bulur, 1 Xbox, 2 PlayStation."));
+	TAutoConsoleVariable<int32> CVarTrace(TEXT("a9.PadIz"), 0, TEXT("Test: her titreşim vuruşunu günlüğe yazar."));
 	TAutoConsoleVariable<int32> CVarRumble(TEXT("a9.PadTitresim"), 100, TEXT("Titreşim (%), 0 = kapalı."));
 	TAutoConsoleVariable<int32> CVarSwap(TEXT("a9.PadTers"), 0, TEXT("1 = sol ve sağ çubuk yer değiştirir."));
 	TAutoConsoleVariable<int32> CVarInner(TEXT("a9.PadOluBolge"), 12, TEXT("İç ölü bölge (%)."));
@@ -192,6 +193,7 @@ namespace A9Gamepad
 		APlayerController* PC = W ? W->GetFirstPlayerController() : nullptr;
 		if (!PC || S < 0.01f || !GPad) { return; }
 		PC->PlayDynamicForceFeedback(S, Seconds, bHeavy, true, bHeavy, true);
+		if (CVarTrace.GetValueOnGameThread()) { UE_LOG(LogA9Gamepad, Display, TEXT("[A9] TITRESIM %.2f %.2f sn %s"), S, Seconds, *GetNameSafe(Context)); }
 		if (UA9GamepadSubsystem* G = W->GetGameInstance() ? W->GetGameInstance()->GetSubsystem<UA9GamepadSubsystem>() : nullptr) { ++G->NumKicks; G->LastKick = S; G->SonyKick(S, Seconds, bHeavy); }
 	}
 

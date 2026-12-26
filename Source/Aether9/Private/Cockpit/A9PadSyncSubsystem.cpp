@@ -18,6 +18,7 @@
 #include "Sound/SoundBase.h"
 #include "Spacecraft/CautionWarningComponent.h"
 #include "Spacecraft/SpacecraftActor.h"
+#include "Spacecraft/SpacecraftFlightComponent.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9PadSync, Log, All);
 
@@ -248,6 +249,12 @@ void UA9PadSyncSubsystem::ReleaseAll(AAstronautPawn* Pawn)
 
 void UA9PadSyncSubsystem::UpdateFlightButtons(float Dt, APlayerController* PC, AAstronautPawn* Pawn)
 {
+	// Kenetlenme, istasyon ve yolculukta A ile yön tuşu seferindir: iniş aracının alarm düğmesi ve DSKY tuşları aynı basışa karşılık vermez.
+	if (const USpacecraftFlightComponent* Flight = Craft.IsValid() ? Craft->GetFlightComponent() : nullptr; Flight && Flight->IsHeldFull())
+	{
+		const UCautionWarningComponent* Warn = Craft->GetCautionWarningComponent();
+		if (!Warn || !Warn->IsMasterAlarmActive()) { bFlightArmed = false; bAlarmHeld = false; if (HeldKeys.Num() > 0 || MacroQueue.Num() > 0) { ReleaseAll(Pawn); } return; }
+	}
 	const bool bA = PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom);
 	const bool bLeft = PC->IsInputKeyDown(EKeys::Gamepad_DPad_Left);
 	const bool bRight = PC->IsInputKeyDown(EKeys::Gamepad_DPad_Right);
