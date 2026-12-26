@@ -6251,3 +6251,5 @@ Let go of the cart	Slip vognen
 Unhook the generator	Kobl generatoren fra
 Hook up the generator	Kobl generatoren til
 The drawbar is cracked	Trækstangen er revnet
+Board the train	Stig på toget
+Other window	Det andet vindue

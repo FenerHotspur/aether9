@@ -6251,3 +6251,5 @@ Let go of the cart	Arabayı bırak
 Unhook the generator	Jeneratörü ayır
 Hook up the generator	Jeneratörü tak
 The drawbar is cracked	Çeki oku çatlak
+Board the train	Trene bin
+Other window	Öbür pencere

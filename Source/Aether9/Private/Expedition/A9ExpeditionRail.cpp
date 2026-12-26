@@ -11,6 +11,8 @@
 #include "Expedition/A9BikeSim.h"
 #include "Expedition/A9ExpeditionRooms.h"
 #include "Gamepad/A9Gamepad.h"
+#include "Gamepad/A9PadGuide.h"
+#include "InputCoreTypes.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Rail, Log, All);
 
@@ -282,7 +284,7 @@ void AA9ExpeditionController::TickRail(float Dt)
 	}
 	for (int32 i = 0; i < RailFan.Num(); ++i) { if (RailFan[i]) { RailFan[i]->SetRelativeRotation(FRotator(0.0, FMath::Fmod(Clock * (i ? 214.0 : 226.0), 360.0), 0.0)); } }
 	if (bDriving || bCrane || bHeli || (IsIndoors() && !bHall)) { return; }
-	auto Leave = [this](int32 Go) { RailGo = Go; RailMove = 0.75f; Fade(0.f, 1.f, 0.6f); };
+	auto Leave = [this](int32 Go) { if (bAboard) { BoardTrain(false); } RailGo = Go; RailMove = 0.75f; Fade(0.f, 1.f, 0.6f); };
 	if (!A9Base::InRail(Me.X, Me.Y))
 	{
 		if (RailSet.Num()) { ClearRail(); }
@@ -327,9 +329,9 @@ void AA9ExpeditionController::TickRail(float Dt)
 		const double Near = FMath::Clamp(S, FMath::Min(Tr.S, Tr.S - Tr.Way * TrainLen()), FMath::Max(Tr.S, Tr.S - Tr.Way * TrainLen()));
 		const double Far = FMath::Sqrt(FMath::Square(S - Near) + W * W);
 		Tr.Joint += Tr.V * Dt;
-		if (Tr.Joint > 11.9) { Tr.Joint -= 11.9; if (Far < 90.0) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DM_Ek_%d"), FMath::RandRange(0, 2)), static_cast<float>(0.8 / FMath::Max(1.0, Far / 5.0)), FMath::FRandRange(0.94f, 1.06f)); if (Far < 12.0) { A9Gamepad::Kick(this, 0.12f, 0.05f); } } }
+		if (Tr.Joint > 11.9) { Tr.Joint -= 11.9; if (Far < 90.0) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DM_Ek_%d"), FMath::RandRange(0, 2)), static_cast<float>((bAboard ? 0.34 : 0.8) / FMath::Max(1.0, Far / 5.0)), FMath::FRandRange(0.94f, 1.06f)); if (Far < 12.0) { A9Gamepad::Kick(this, 0.12f, 0.05f); } } }
 		const double Load = FMath::Clamp((Tr.V - Was) / FMath::Max(Dt, 0.001f) / RailPull, 0.0, 1.0), Loco = FMath::Abs(S - Tr.S);
-		auto Vol = [this](int32 i, double V, float Pitch) { if (RailLoop.IsValidIndex(i) && RailLoop[i]) { RailLoop[i]->SetVolumeMultiplier(FMath::Max(0.001f, FMath::FInterpTo(RailLoop[i]->VolumeMultiplier, static_cast<float>(V), GetWorld()->GetDeltaSeconds(), 3.f))); RailLoop[i]->SetPitchMultiplier(Pitch); } };
+		auto Vol = [this](int32 i, double V, float Pitch) { if (bAboard) { V *= i == 0 ? 0.18 : 0.42; } if (RailLoop.IsValidIndex(i) && RailLoop[i]) { RailLoop[i]->SetVolumeMultiplier(FMath::Max(0.001f, FMath::FInterpTo(RailLoop[i]->VolumeMultiplier, static_cast<float>(V), GetWorld()->GetDeltaSeconds(), 3.f))); RailLoop[i]->SetPitchMultiplier(Pitch); } };
 		Tr.Horn = FMath::Max(Tr.Horn, 0.0);
 		RailNotch = FMath::FInterpTo(RailNotch, static_cast<float>(0.30 + 0.70 * FMath::Max(Load, Tr.V / RailCruise * 0.45)), Dt, 0.6f);      // devir ağır değişir
 		Vol(0, 0.95 / FMath::Max(1.0, FMath::Sqrt(Loco * Loco + W * W) / 9.0), 0.72f + 0.95f * RailNotch);
@@ -343,6 +345,7 @@ void AA9ExpeditionController::TickRail(float Dt)
 	const float Gust = 0.55f + 0.45f * FMath::PerlinNoise1D(Clock * 0.13f);
 	if (RailLoop.IsValidIndex(4)) { if (RailLoop[3]) { RailLoop[3]->SetVolumeMultiplier(0.13f); } if (RailLoop[4]) { RailLoop[4]->SetVolumeMultiplier(FMath::Max(0.001f, 0.22f * Gust)); } }
 	PoseTrain();
+	TickRide(Dt);
 }
 
 /** Sınama ve geçiş: hattın S. metresine koyar; bBack kasabaya doğru baktırır. */
@@ -356,6 +359,103 @@ void AA9ExpeditionController::PutOnRail(double S, double W, bool bBack)
 	WalkPitch = 0.f; WalkSpeed = FVector::ZeroVector;
 	RailTile = -100000;
 	LayRail(S);
+}
+
+// ---------------------------------------------------------------------------
+// Yolcu: pencere kenarı (iç model Tools/a9_dm_vagon_ic.py; koltuklar vagonun ekseninde, yüzü gidiş yönüne)
+// ---------------------------------------------------------------------------
+namespace
+{
+	const FVector RideEye(-1.40, 1.09, 2.44);                                     // m: koltuk -1,46; oturanın gözü
+	double RideLookYaw = 0.0, RideLookPitch = -3.0, RideSide = 1.0, RideLean = 0.0, RideLeanV = 0.0, RideWas = 0.0;
+	float RideIn = 0.f;
+	double CoachS() { return Tr.S - Tr.Way * (Consist[0].Half + Consist[1].Half); }
+	bool Standing() { return !Tr.bOut && Tr.V < 0.05 && Tr.Wait > 0.6; }
+}
+
+bool AA9ExpeditionController::NearCoach() const
+{
+	if (bAboard || !bWalk || LiftSide >= -1 || IsIndoors() || !RailSet.Num() || !Standing()) { return false; }
+	const FVector Me = InTunnelFrame(WalkAt);
+	if (!A9Base::InRail(Me.X, Me.Y)) { return false; }
+	double S, W;
+	RailFind(Me.X, Me.Y, S, W);
+	return FMath::Abs(S - CoachS()) < Consist[1].Half && FMath::Abs(W) < 3.7;
+}
+
+void AA9ExpeditionController::BoardTrain(bool bOn)
+{
+	if (bOn == bAboard || (bOn && (!RailCars.IsValidIndex(1) || !RailCars[1] || !Standing()))) { return; }
+	bAboard = bOn;
+	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kafes"), 0.45f, 0.8f);
+	A9Gamepad::Kick(this, 0.2f, 0.08f, false);
+	if (bOn)
+	{
+		RideShell = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_YV_Oda"), Tunnel, RailCars[1]->GetRelativeTransform(), true);
+		if (!RideShell || !RideShell->GetStaticMesh()) { UE_LOG(LogA9Rail, Error, TEXT("[A9] EKSIK MODEL: SM_YV_Oda")); }
+		else { RideShell->SetLightingChannels(false, true, false); RideShell->SetCastShadow(false); }
+		RideLookYaw = 35.0 * -RideSide; RideLookPitch = -3.0; RideLean = RideLeanV = 0.0; RideWas = Tr.V; RideIn = 0.f;
+	}
+	else
+	{
+		if (RideShell) { RideShell->DestroyComponent(); RideShell = nullptr; }
+		if (RailCars.IsValidIndex(1) && RailCars[1]) { RailCars[1]->SetVisibility(!Tr.bOut); }
+		const double S = CoachS();
+		double Up;
+		const bool bSta = OnStation(S, -3.1, Up);
+		FVector2D P; double H;
+		RailPoint(FMath::Clamp(S, 6.0, RailLen - 6.0), P, H);
+		const double W = bSta ? -3.1 : 3.6;
+		PutWalker(FVector(P.X - W * FMath::Sin(H), P.Y + W * FMath::Cos(H), 0.0));
+		WalkSpeed = FVector::ZeroVector;
+		WalkPitch = 0.f;
+	}
+	UE_LOG(LogA9Rail, Display, TEXT("[A9] TREN %s, vagon %.1f m"), bOn ? TEXT("binildi") : TEXT("inildi"), CoachS());
+}
+
+void AA9ExpeditionController::TickRide(float Dt)
+{
+	if (!bAboard) { return; }
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (!RailCars.IsValidIndex(1) || !RailCars[1] || !PC || !Camera) { return; }
+	RailCars[1]->SetVisibility(false);
+	const FTransform Car = RailCars[1]->GetRelativeTransform();
+	if (RideShell) { RideShell->SetRelativeTransform(Car); }
+	// Yolcu hattın üstündedir: çevresindeki orman ve ray onunla gelir.
+	PutWalker(FVector(Car.GetLocation().X, -Car.GetLocation().Y, 0.0) * FVector(0.01, 0.01, 1.0));
+	WalkSpeed = FVector::ZeroVector;
+
+	const bool bFree = !IsMenuUp();
+	auto Ax = [&](const FKey& K) { const float V = bFree ? PC->GetInputAnalogKeyState(K) : 0.f; return FMath::Abs(V) > 0.14f ? V : 0.f; };
+	auto Hit = [&](const FKey& K) { return bFree && PC->WasInputKeyJustPressed(K); };
+	float Mx = 0.f, My = 0.f;
+	if (bFree) { PC->GetInputMouseDelta(Mx, My); }
+	RideLookYaw = FMath::Clamp(RideLookYaw + Mx * 1.4 + 95.0 * Dt * Ax(EKeys::Gamepad_RightX), -165.0, 165.0);
+	RideLookPitch = FMath::Clamp(RideLookPitch + My * 1.4 + 70.0 * Dt * Ax(EKeys::Gamepad_RightY), -60.0, 45.0);
+	const double Want = Hit(EKeys::A) || Hit(EKeys::Left) || Hit(EKeys::Gamepad_LeftShoulder) ? 1.0 : Hit(EKeys::D) || Hit(EKeys::Right) || Hit(EKeys::Gamepad_RightShoulder) ? -1.0 : RideSide;
+	if (Want != RideSide) { RideSide = Want; RideLookYaw = -35.0 * Want; RideIn = 0.f; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Gicirti"), 0.16f, 1.4f); }      // karşı pencereye geçer
+
+	// Gövde trenin hızlanmasını duyar: kalkışta geriye, frende öne yaslanır.
+	const double Acc = Dt > 0.f ? (Tr.V - RideWas) / Dt : 0.0;
+	RideWas = Tr.V;
+	RideLeanV += (-30.0 * RideLean - 7.0 * RideLeanV - Acc * 1.4) * Dt;
+	RideLean = FMath::Clamp(RideLean + RideLeanV * Dt, -0.12, 0.12);
+	RideIn = FMath::Min(1.f, RideIn + Dt * 1.6f);
+	const FTransform Base = RailCars[1]->GetComponentTransform();
+	const double Shake = FMath::Min(Tr.V / RailCruise, 1.0) * 0.004;
+	const FVector Eye = Base.TransformPosition(FVector(RideEye.X + RideLean, -RideEye.Y * RideSide + Shake * FMath::Sin(Clock * 7.1), RideEye.Z + Shake * FMath::PerlinNoise1D(Clock * 5.0)) * 100.0);
+	const FRotator Look = (Base.GetRotation() * FRotator(RideLookPitch + RideLean * 40.0, RideLookYaw, 0.0).Quaternion()).Rotator();
+	const float K = FMath::SmoothStep(0.f, 1.f, RideIn);
+	Camera->SetWorldLocationAndRotation(FMath::Lerp(Camera->GetComponentLocation(), Eye, FMath::Max(K, 0.08f)), FQuat::Slerp(Camera->GetComponentQuat(), Look.Quaternion(), FMath::Max(K, 0.08f)));
+	WalkYaw = Look.Yaw; WalkPitch = Look.Pitch;
+	const bool bStop = Standing();
+	if (UA9PadGuide::Wants(this))
+	{
+		UA9PadGuide::Offer(this, TEXT("Train"), {
+			{ { EKeys::Gamepad_LeftShoulder, EKeys::Gamepad_RightShoulder }, TEXT("A / D"), TEXT("Other window") },
+			{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), bStop ? TEXT("Get off") : TEXT(""), bStop } }, 2);
+	}
+	if (bStop && RideIn > 0.9f && (Hit(EKeys::E) || Hit(EKeys::Gamepad_FaceButton_Left) || Hit(EKeys::Gamepad_FaceButton_Bottom))) { BoardTrain(false); }
 }
 
 FString AA9ExpeditionController::RailText(float K)

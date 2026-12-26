@@ -682,12 +682,19 @@ private:
 	void LayRail(double S);
 	void PoseTrain();
 	void TickRail(float Dt);
+	/** Trenin yolcusu: duran yolcu vagonunun yanında E ile binilir, istasyonda E ile inilir. */
+	bool NearCoach() const;
+	void BoardTrain(bool bOn);
+	void TickRide(float Dt);
+	bool bAboard = false;
 	void PutOnRail(double S, double W, bool bBack);
 	FString RailText(float K);
 	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> RailSet;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> RailCars;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> RailHouse;
-	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> RailFan;      // bekleme salonunun iki vantilatörü
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> RailFan;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RideShell;           // yolcu vagonunun içi
+	// bekleme salonunun iki vantilatörü
 	UPROPERTY(Transient) TArray<TObjectPtr<UAudioComponent>> RailLoop;
 	float RailNotch = 0.3f;
 	void BuildTrail();

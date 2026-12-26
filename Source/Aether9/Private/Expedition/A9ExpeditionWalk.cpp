@@ -905,7 +905,7 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 	TickPassing(Want < Free * 0.5, Dt);
 }
 
-bool AA9ExpeditionController::UnderRoof() const { return bWalk && ((LiftSide > 0 && ToArm(WalkAt).X > 9.45) || IsIndoors() || (LiftSide < -1 && A9Base::InGarage(ToTunnel(WalkAt).X, ToTunnel(WalkAt).Y))); }
+bool AA9ExpeditionController::UnderRoof() const { return bWalk && (bAboard || (LiftSide > 0 && ToArm(WalkAt).X > 9.45) || IsIndoors() || (LiftSide < -1 && A9Base::InGarage(ToTunnel(WalkAt).X, ToTunnel(WalkAt).Y))); }
 
 /** Ön tekerler: yolla döner, direksiyonla kırılır (Steer: radyan, sola artı). */
 /** Çatal: tut kalkar, tut iner; bırakınca durduğu yerde kalır. Yük sahibinin düğmesiyle değil, çatal altına girip kalkınca biner, bir şeye değince iner. */
@@ -1327,6 +1327,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("saha")) { if (A > 0.f) { YardTest = A; } else if (A < 0.f) { UseYard(); } return YardText(); }
 	else if (Command == TEXT("merkez")) { return MissionTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("yaz")) { return TypeTest(FMath::RoundToInt32(A)); }
+	else if (Command == TEXT("binis")) { BoardTrain(A > 0.f); if (B != 0.0) { WalkYaw = static_cast<float>(B); } return RailText(0.f); }
 	else if (Command == TEXT("tren")) { return RailText(A); }
 	else if (Command == TEXT("hat")) { PutOnRail(A, B, false); return RailText(0.f); }
 	else if (Command == TEXT("kaynak")) { if (A > 0.f) { UseWeld(); } return WeldText(); }
@@ -1639,7 +1640,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		if (Hit({ EKeys::E, EKeys::Q, EKeys::Escape, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Right, EKeys::Gamepad_FaceButton_Bottom })) { ReadReply(false); }
 		TickTunnel(Dt); return;
 	}
-	if (bChair) { TickTunnel(Dt); return; }
+	if (bChair || bAboard) { TickTunnel(Dt); return; }
 	if (bTyping) { TickTunnel(Dt); TickTypewriter(Dt); return; }
 	if (IsPaperOpen())
 	{
@@ -1704,6 +1705,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			else if (NearChain()) { Use = ChainHint(); }
 			else if (NearCrate() >= 0) { Use = A9Cargo::IsOpen(NearCrate()) ? TEXT("Close the crate") : TEXT("Open the crate"); }
 			else if (NearChair()) { Use = TEXT("Sit at the console"); }
+			else if (NearCoach()) { Use = TEXT("Board the train"); }
 			else if (NearReply()) { Use = TEXT("Read the letter"); }
 			else if (NearTypewriter()) { Use = TEXT("Write a letter"); }
 			else if (NearPhone()) { Use = TEXT("Call home"); }
@@ -1740,6 +1742,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearReply()) { ReadReply(true); return; }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearTypewriter()) { SitToType(); return; }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearChair()) { SitInChair(true); return; }
+	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearCoach()) { BoardTrain(true); return; }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPhone()) { CallHome(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearYard() >= 0) { UseYard(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !NearChain() && NearCrate() >= 0) { UseCrate(); }
