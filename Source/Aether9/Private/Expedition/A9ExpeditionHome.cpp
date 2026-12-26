@@ -1,4 +1,4 @@
-// A9ExpeditionHome.cpp : Thomas'ın evi. Üssün kuzey çıkışından dümdüz 1,65 km asfalt, iki yanı mısır, ucunda tek bir ev (sahibin isteği, 26 Aralık 2026).
+﻿// A9ExpeditionHome.cpp : Thomas'ın evi. Üssün kuzey çıkışından dümdüz 1,65 km asfalt, iki yanı mısır, ucunda tek bir ev (sahibin isteği, 26 Aralık 2026).
 // Yol, mısır ve direkler 24 m'lik parçalarla yalnız yolcunun çevresinde dizilir; uzak tarla, ufuk ve ev yerinde durur. Modeller: Tools/a9_ev_tarla.py, a9_ev_ev.py.
 // Eksen: tünel ekseni, metre, sağ elli. Ev üssün öbür yerleriyle karışmasın diye Y > 3000'de durur. Evin kendi ekseni: +X yoldan eve, +Y sol, sıfır verandanın dibi.
 
@@ -204,7 +204,7 @@ float AA9ExpeditionController::HomeHour() const
 bool AA9ExpeditionController::TownNoon() const
 {
 	const int32 Set = CVarTownNoon.GetValueOnGameThread();
-	return AtTown() && StormNow <= 0.f && (Set == 0 || (Set < 0 && HomeFor <= 0.f && CVarHomeHour.GetValueOnGameThread() < 0.f));
+	return (AtTown() || bMorning) && StormNow <= 0.f && (Set == 0 || (Set < 0 && HomeFor <= 0.f && CVarHomeHour.GetValueOnGameThread() < 0.f));
 }
 
 /** Kasabanın ve evin göğü: dört hava kuşağı (Tools/a9_ev_gok.py), fırtınada yağmur, şimşek ve uzaklığı kadar geç gelen gök gürültüsü. TickDawn'dan çağrılır. */
@@ -298,7 +298,8 @@ void AA9ExpeditionController::TickHome(float Dt)
 	const FVector2D H = HomeIn(Me.X, Me.Y);
 	LayHome(H.X);
 	if (H.X < HomeRoad + 2.0) { Go(1); return; }
-	if (H.X > -330.0) { HomeFor += Dt; }                                       // akşam eve yaklaşınca başlar
+	if (bMorning && H.X < -340.0) { bMorning = false; UE_LOG(LogTemp, Display, TEXT("[A9] SERBEST: evden ayrıldı")); }
+	if (!bMorning && H.X > -330.0) { HomeFor += Dt; }                                       // akşam eve yaklaşınca başlar
 	const float Hour = HomeHour(), Gust = 0.55f + 0.45f * FMath::PerlinNoise1D(Clock * 0.11f) + 0.20f * FMath::PerlinNoise1D(Clock * 0.37f + 3.f), In = bDriving ? 0.35f : 1.f;
 	const float Glow = FMath::SmoothStep(0.30f, 0.75f, Hour);
 	for (int32 i = 0; i < HomeLamp.Num(); ++i) { if (HomeLamp[i]) { HomeLamp[i]->SetIntensity(Glow * (i ? 26000.f : 60000.f)); } }
@@ -321,4 +322,24 @@ void AA9ExpeditionController::PutAtHome(double X, double Y)
 	if (bDriving) { A9Base::CarAt() = FVector(At.X, At.Y, 0.0); A9Base::CarYaw() = 90.0; DriveV = 0.0; WalkAt = A9Base::FromBase(A9Base::CarAt()); }
 	else { PutWalker(FVector(At.X, At.Y, 0.0)); WalkYaw = 170.f; WalkPitch = 0.f; }
 	LayHome(X);
+}
+
+/** Oyun evin avlusunda, sabah başlar: motosiklet yola dönük durur, nereye gidileceğine oyuncu karar verir. */
+void AA9ExpeditionController::StartAtHome()
+{
+	if (LiftSide > -2) { return; }
+	const FVector2D Stand[] = { FVector2D(-12.0, -3.0), FVector2D(-13.5, -9.5), FVector2D(-30.0, 9.0) };
+	for (const FVector2D& P : Stand)
+	{
+		const FVector At = HomeOut(P.X, P.Y), Stood = HomeOut(P.X - 3.2, P.Y - 1.8);
+		if (!A9Base::HomeFree(At.X, At.Y, 0.35) || !A9Base::HomeFree(Stood.X, Stood.Y, 1.1)) { continue; }
+		PutAtHome(P.X, P.Y);
+		WalkYaw = -10.f; WalkPitch = 2.f;
+		MotoNow.X = Stood.X; MotoNow.Y = Stood.Y; MotoNow.Yaw = FMath::DegreesToRadians(-90.0); MotoNow.bReady = false;
+		PoseMoto(0.f);
+		bMorning = true; HomeFor = 0.f;
+		UE_LOG(LogTemp, Display, TEXT("[A9] SERBEST: oyun evde başladı, yer %.1f %.1f"), P.X, P.Y);
+		return;
+	}
+	UE_LOG(LogTemp, Error, TEXT("[A9] SERBEST: evde boş yer bulunamadı, hangarda başlanıyor"));
 }

@@ -102,6 +102,7 @@ void AA9ExpeditionController::ClearRoute() { WalkField.Reset(); }
 
 void AA9ExpeditionController::TickRoute(float Dt)
 {
+	if (LiftSide < -1 && !bOnDuty) { return; }                       // serbest dolaşan oyuncuya yön dayatılmaz; G ya da yukarı ok açar
 	if (UA9PadGuide::Level() < 1 || !Camera || bSeated || bCrane || WalkEnd >= 0.f || LiftSide == 0) { return; }
 	FVector2D To = FVector2D::ZeroVector;
 	double Left = 0.0;

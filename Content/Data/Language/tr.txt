@@ -6253,3 +6253,8 @@ Hook up the generator	Jeneratörü tak
 The drawbar is cracked	Çeki oku çatlak
 Board the train	Trene bin
 Other window	Öbür pencere
+Hold: go straight to the cockpit	Basılı tut: doğrudan kokpite geç
+Show the way to the launch pad	Fırlatma rampasının yolunu göster
+Hide the way to the launch pad	Yolu gösterme
+Report for the launch	Kalkış görevine katıl
+Drive back to the base	Üsse geri dön

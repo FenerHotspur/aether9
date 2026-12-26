@@ -6253,3 +6253,8 @@ Hook up the generator	Kobl generatoren til
 The drawbar is cracked	Trækstangen er revnet
 Board the train	Stig på toget
 Other window	Det andet vindue
+Hold: go straight to the cockpit	Hold inde: gå direkte til cockpittet
+Show the way to the launch pad	Vis vej til affyringsrampen
+Hide the way to the launch pad	Skjul vejen
+Report for the launch	Meld dig til opsendelsen
+Drive back to the base	Kør tilbage til basen

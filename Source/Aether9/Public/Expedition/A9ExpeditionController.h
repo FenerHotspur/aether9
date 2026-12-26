@@ -687,6 +687,11 @@ private:
 	void BoardTrain(bool bOn);
 	void TickCoachRide(float Dt);
 	bool bAboard = false;
+	/** Serbest dolaşma: görev, oyuncu isteyince başlar (sahibin isteği, 27 Aralık). bOnDuty yön okunu açar; SkipHeld kokpite doğrudan geçişin basılı tutma süresi; bMorning: evde sabah, oyuncu evden ayrılınca biter. */
+	bool bOnDuty = false, bMorning = false;
+	float SkipHeld = 0.f;
+	void StartAtHome();
+	void BackToBase();
 	void PutOnRail(double S, double W, bool bBack);
 	FString RailText(float K);
 	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> RailSet;

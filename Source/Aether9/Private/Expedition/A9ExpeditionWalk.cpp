@@ -1179,7 +1179,7 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	const double Turn[3] = { Clock12 / 43200.0, FMath::Fmod(Clock12, 3600.0) / 3600.0, FMath::FloorToDouble(FMath::Fmod(Clock12, 60.0)) / 60.0 };
 	for (int32 i = 0; i < 3; ++i) { if (Hall[2 + i]) { Hall[2 + i]->SetRelativeRotation(FQuat(FVector::ForwardVector, -Turn[i] * UE_DOUBLE_TWO_PI)); } }
 	// Minibüsü rampaya oyuncu sürer; yolun sonunda ekran kararır, güvertede açılır.
-	if (TunnelOut < 0.f) { if (bDriving && VanAt.X > 172.0 && !A9Base::InHome(VanAt.X, VanAt.Y) && !A9Base::InTrail(VanAt.X, VanAt.Y)) { TunnelOut = 0.f; Fade(0.f, 1.f, 0.9f); } return; }
+	if (TunnelOut < 0.f) { if (bDriving && VanAt.X > (bOnDuty ? 169.0 : 172.0) && !A9Base::InHome(VanAt.X, VanAt.Y) && !A9Base::InTrail(VanAt.X, VanAt.Y)) { TunnelOut = 0.f; Fade(0.f, 1.f, 0.9f); } return; }
 	TunnelOut += Dt;
 	if (TunnelOut > 1.1f) { LeaveTunnel(); Fade(1.f, 0.f, 1.2f); UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA tünelden güverteye, %.0f sn"), WalkTime); }
 }
@@ -1244,6 +1244,8 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 		WalkAt = FromTunnel(HangarStart);
 		WalkYaw = 170.f; WalkPitch = 3.f;
 	}
+	bOnDuty = bForce; bMorning = false; SkipHeld = 0.f;
+	if (!bForce && !bTookOver) { StartAtHome(); }
 	const int32 Force = CVarLastLine.GetValueOnGameThread();
 	bClearDawn = Force > 0 || (Force == 0 && !bForce && A9FlightLog::GetStat(TEXT("Launches")) >= 5.f && A9FlightLog::GetStat(TEXT("AirBurst")) < 1.f);
 	BurstIn = bClearDawn ? 9.f : -1.f;
@@ -1293,6 +1295,18 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 		WalkLights.Add(L);
 	}
 	UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA yürüyüşü başladı, hava %s %.2f"), bSnow ? TEXT("kar") : TEXT("yağmur"), Wet);
+}
+
+/** Güverteden üsse dönüş: görev bırakılır, kaybolmaz; kapıda yeniden yazılınca sürer. */
+void AA9ExpeditionController::BackToBase()
+{
+	bOnDuty = false;
+	EnterTunnel();
+	RideAt[0] = VanAt = FVector(150.0, 2.4, 0.02); RideYaw[0] = VanYaw = 180.0;
+	if (RideMesh[0]) { RideMesh[0]->SetRelativeLocationAndRotation(Out(VanAt) * 100.0, FRotator(0.0, -VanYaw, 0.0)); }
+	EnterVan(0);
+	Fade(1.f, 0.f, 1.2f);
+	UE_LOG(LogA9Walk, Display, TEXT("[A9] SERBEST: güverteden üsse dönüldü"));
 }
 
 void AA9ExpeditionController::EndWalk()
@@ -1451,7 +1465,10 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	auto Held = [&](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (bFree && PC->IsInputKeyDown(K)) { return true; } } return false; };
 	auto Axis = [&](const FKey& K) { const float V = bFree ? PC->GetInputAnalogKeyState(K) : 0.f; return FMath::Abs(V) > 0.12f ? V : 0.f; };
 	auto Leave = [&]() { WalkEnd = 0.f; Fade(0.f, 1.f, 0.7f); };
-	const bool bSkip = bDriving || bCrane || bBike || bSeated ? Hit({ EKeys::Enter, EKeys::Gamepad_Special_Right }) : ((ProceedPressed() && !Hit({ EKeys::Gamepad_FaceButton_Bottom })) || Hit({ EKeys::Enter, EKeys::Gamepad_Special_Right }));      // A kullanır, atlamaz: ekranda A yazarken A yürüyüşü bitiriyordu (25 Aralık)
+	// Yürüyüşü yalnız basılı tutulan Enter (kolda Menü) bitirir. Basit düzeyde E de "devam" sayılıyordu: hangarda bir şeye dokunan oyuncu kokpite atılıyordu (27 Aralık).
+	bProceed = false;
+	SkipHeld = Held({ EKeys::Enter, EKeys::Gamepad_Special_Right }) ? SkipHeld + Dt : 0.f;
+	const bool bSkip = SkipHeld > 1.2f;
 	if (WalkTime > 0.8f && bSkip) { Leave(); return; }
 
 	float MX = 0.f, MY = 0.f;
@@ -1616,7 +1633,10 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		if (RideNow == Fork) { TickFork(Dt, (Held({ EKeys::R, EKeys::PageUp, EKeys::Gamepad_RightShoulder }) ? 1.f : 0.f) - (Held({ EKeys::F, EKeys::PageDown, EKeys::Gamepad_LeftShoulder }) ? 1.f : 0.f)); }
 		if (RideVoice[RideNow] == 4) { if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick }) && Clock > ChimeUntil) { ChimeUntil = Clock + 9.2f; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_4"), 0.75f); } }
 		else if (RideVoice[RideNow] != 3 && Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_%d"), RideVoice[RideNow]), 0.8f); }
-		if (FMath::Abs(DriveV) < 0.4 && DriveStart > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { LeaveVan(); }
+		// Rampa kapısı: görev burada, oyuncu isteyince başlar. Yoldan geçen araç kapıda durur, E sefere yazılır.
+		const bool bGate = !bOnDuty && VanAt.X > 158.0 && !A9Base::InHome(VanAt.X, VanAt.Y) && !A9Base::InTrail(VanAt.X, VanAt.Y);
+		if (bGate && VanAt.X > 170.5) { VanAt.X = 170.5; RideAt[RideNow] = VanAt; DriveV = FMath::Min(DriveV, 0.0); }
+		if (FMath::Abs(DriveV) < 0.4 && DriveStart > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { if (bGate) { bOnDuty = true; UE_LOG(LogA9Walk, Display, TEXT("[A9] SERBEST: oyuncu rampa kapısında sefere yazıldı")); } else { LeaveVan(); } }
 		if (UA9PadGuide::Wants(this))
 		{
 			UA9PadGuide::Offer(this, TEXT("Van"), {
@@ -1630,7 +1650,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 				{ { EKeys::Gamepad_DPad_Up }, TEXT("L"), TEXT("Lights") },
 				{ { EKeys::Gamepad_FaceButton_Top }, TEXT("R"), RideNow == Tug ? (FMath::Abs(DriveV) < 0.3 && CanHitch() ? HitchHint() : TEXT("")) : RideVoice[RideNow] == 3 ? TEXT("") : TEXT("Radio") },
 				{ { EKeys::Gamepad_DPad_Right }, TEXT("T"), CarSet && CarSet->IsOn() ? TEXT("Next station") : TEXT("") },
-				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), FMath::Abs(DriveV) < 0.4 ? TEXT("Get out") : TEXT("") } }, 2);
+				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), bGate ? TEXT("Report for the launch") : FMath::Abs(DriveV) < 0.4 ? TEXT("Get out") : TEXT(""), bGate } }, 2);
 		}
 		TickTunnel(Dt);
 		return;
@@ -1716,14 +1736,18 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			else if (Box.Size2D() < 1.6) { Use = TEXT("Open the cabinet"); }
 		}
 		else if (LiftSide == -1 && FVector::Dist2D(WalkAt, AlarmPost) < 1.7) { Use = TEXT("Pull the alarm"); }
+		else if (LiftSide == -1 && FVector::Dist2D(WalkAt, FVector(-9.2, -19.6, Deck)) < 1.6) { Use = TEXT("Drive back to the base"); }
 		UA9PadGuide::Offer(this, TEXT("Walk"), {
 			{ { EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_FaceButton_Left }, TEXT("E"), Use, true },
 			{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Walk"), Use.IsEmpty() && WalkStill > 6.f },
 			{ { EKeys::Gamepad_RightX }, TEXT("MOUSE"), TEXT("Look around") },
 			{ { EKeys::Gamepad_LeftThumbstick }, TEXT("SHIFT"), LiftSide < -1 ? TEXT("Run") : TEXT("") },
 			{ { EKeys::Gamepad_FaceButton_Right }, TEXT("C"), TEXT("Crouch") },
-			{ { EKeys::Gamepad_Special_Right }, TEXT("Enter"), TEXT("Skip to the cockpit") } }, 2);
+			{ { EKeys::Gamepad_DPad_Up }, TEXT("G"), LiftSide < -1 && !AtHome() && !AtTown() ? (bOnDuty ? TEXT("Hide the way to the launch pad") : TEXT("Show the way to the launch pad")) : TEXT("") },
+			{ { EKeys::Gamepad_Special_Right }, TEXT("Enter"), TEXT("Hold: go straight to the cockpit") } }, 2);
+		if (Hit({ EKeys::G, EKeys::Gamepad_DPad_Up }) && LiftSide < -1) { bOnDuty = !bOnDuty; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.6f); }
 	}
+	if (LiftSide == -1 && WalkFall == 0.f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && FVector::Dist2D(WalkAt, AlarmPost) >= 1.7 && FVector::Dist2D(WalkAt, FVector(-9.2, -19.6, Deck)) < 1.6) { BackToBase(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearWeld() >= 0) { UseWeld(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !NearPump() && RideDoor(ToTunnel(WalkAt)) >= 0) { EnterVan(RideDoor(ToTunnel(WalkAt))); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtMoto(ToTunnel(WalkAt))) { EnterMoto(); return; }
