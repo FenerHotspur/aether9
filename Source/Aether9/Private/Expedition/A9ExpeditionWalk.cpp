@@ -1401,7 +1401,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (!PC) { return; }
 	WalkTime += Dt;
 	TickCargo(Dt);
-	TickYard(Dt, LiftSide < -1 && !bDriving && NearYard() == 1 && Held({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }));
+	TickYard(Dt, LiftSide < -1 && !IsMenuUp() && NearYard() == 1 && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
 	if (bRelief) { TickRelief(Dt); if (IsActorBeingDestroyed()) { return; } }
 	if (WalkEnd >= 0.f) { WalkEnd += Dt; if (WalkEnd > 0.75f) { EndWalk(); } return; }
 	const bool bFree = !IsMenuUp();

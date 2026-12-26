@@ -24,7 +24,7 @@ namespace
 	FVector YardUe(const FVector& P) { return FVector(P.X, -P.Y, P.Z) * 100.0; }
 	enum EPart { Body, Volt, Amp, Fuel, Lever, Hose, Blue, Pump, Crank, Green0, Green1, RedDrum, PartN };
 	const FVector DialAt[3] = { FVector(-0.777, 0.281, 1.377), FVector(-0.777, 0.125, 1.377), FVector(-0.777, -0.013, 1.380) };
-	const FVector LeverAt(-0.776, -0.306, 1.271);
+	const FVector GenLever(-0.776, -0.306, 1.271);
 	// Sahanın iki projektör direğinin başları (A9ExpeditionScene.cpp, pist ekseninden tünel eksenine) ve ortaya bakışları.
 	const FVector FloodAt[2] = { FVector(95.0, 163.0, 7.6), FVector(136.0, 136.0, 7.6) };
 	const FVector FloodTo(113.0, 143.0, 0.2);
@@ -52,7 +52,7 @@ void AA9ExpeditionController::BuildYard(USceneComponent* Base)
 	};
 	Set(TEXT("Jen"), GenAt, 0.0, true);
 	for (const FVector& D : DialAt) { Set(TEXT("Ibre"), GenAt + D, 0.0, false); }
-	Set(TEXT("Salter"), GenAt + LeverAt, 0.0, false);
+	Set(TEXT("Salter"), GenAt + GenLever, 0.0, false);
 	Set(TEXT("Hortum"), GenAt, 0.0, false);
 	Set(TEXT("VarilMavi"), DrumBlue, -90.0, true);
 	Set(TEXT("Pompa"), PumpAt, -90.0, true);
