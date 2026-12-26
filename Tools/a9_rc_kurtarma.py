@@ -58,7 +58,7 @@ for j in range(nN):
         P=[]
         for e,f in((0,0),(1,0),(1,1),(0,1)): t=2*math.pi*(j+e)/nN;b_=2*math.pi*(k+f)/12;x,y=oval(t,1.25-rm+rm*math.cos(b_),.75-rm+rm*math.cos(b_));P.append((x,y,.0+rm*1.05*math.sin(b_)))
         s.q(P,[uvs(p) for p in P])
-s.q([(*oval(2*math.pi*j/nN,.92,.42),-.10) for j in range(nN)],[uvs(oval(2*math.pi*j/nN,.92,.42)) for j in range(nN)]);s.boru([(*oval(t,1.262,.762),.05+.035*math.cos(t*14)) for t in np.linspace(0,2*math.pi,57)],.011,'ip',5);s.boru([(-.35,-.74,.13),(.15,-.74,.13)],.055,'zeytin',10);s.yaz('SM_HV_RcSal',False)
+s.q([(*oval(2*math.pi*j/nN,.92,.42),.07) for j in range(nN)],[uvs(oval(2*math.pi*j/nN,.92,.42)) for j in range(nN)]);s.boru([(*oval(t,1.262,.762),.05+.035*math.cos(t*14)) for t in np.linspace(0,2*math.pi,57)],.011,'ip',5);s.boru([(-.35,-.74,.13),(.15,-.74,.13)],.055,'zeytin',10);s.yaz('SM_HV_RcSal',False)
 # ağ: 1,0 m çap, 1,9 m; ayakta bir kişi, +X yanı açık. Sıfır askı halkasında, taban z=-2,85
 Z0,Z1=-2.85,-1.05;R1=.50;hl=lambda r,z,ad,q_,n=30,a0=0,a1=2*math.pi:s.boru([(r*math.cos(t),r*math.sin(t),z) for t in np.linspace(a0,a1,n)],q_,ad,8)
 hl(R1,Z0,'sari',.026);hl(R1,Z1,'sari',.020)

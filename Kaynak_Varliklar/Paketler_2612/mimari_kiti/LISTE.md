@@ -23,3 +23,7 @@ Sıra: RECOVERY ONE bittikten sonra. Pafta ölçü çizgileri ve yazılar dokuya
 - 16 sarı çekici (290x150x142 cm): sürülür, tepe lambası döner, arkasında kanca.
 - 17 azot tüpü arabası (180x95x120 cm): çekiciye takılır.
 - 18 bakım merdiveni (260x110x240 cm): itilir, üstüne çıkılır.
+## 26 Aralık 19:57, 033 / 038 / 042 (Batch24, istemler PROMPTS_B24.txt)
+- 19 hoparlör ve siren direği (4,5 m): anons, geri sayım, siren; ses hızıyla gecikir.
+- 20 sarı duba (105 cm), beton tekerlek durdurucu (180x25x20), ahşap bariyer (120x60x95).
+- 21 tel çit (3,0 x 2,4 m göz, 45 derece dikenli tel), köşe, çift kanat kapı ve zincir.

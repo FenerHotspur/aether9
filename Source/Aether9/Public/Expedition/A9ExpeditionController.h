@@ -921,7 +921,8 @@ private:
 	A9Heli::FState HeliNow;
 	FVector4 HeliTestIn = FVector4(0.0, 0.0, 0.0, 0.0);
 	bool bHeli = false, HeliHome = false;
-	float HeliSince = 0.f, HeliTest = 0.f, HeliDark = 0.f;
+	float HeliSince = 0.f, HeliTest = 0.f, HeliDark = 0.f, HeliRest = 0.f;
+	bool bRunOn = false;
 	double HeliFloor = 0.0;
 	// ---- motosiklet (A9ExpeditionMoto.cpp); binilince bBike de doğrudur
 	void BuildMoto(USceneComponent* Parent);

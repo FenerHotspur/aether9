@@ -91,7 +91,7 @@ bool AA9ExpeditionController::AtHeli(const FVector& L) const
 void AA9ExpeditionController::EnterHeli()
 {
 	if (bHeli || bBike || bDriving || bCrane || !Heli.Frame) { return; }
-	bHeli = true; HeliSince = 0.f; HeliDark = 0.f; HeliHome = false; HeliNow.Worst = 0.0; HeliNow.bBroken = false; HeliNow.bRun = false;
+	bHeli = true; HeliSince = 0.f; HeliDark = 0.f; HeliRest = 0.f; HeliHome = false; HeliNow.Worst = 0.0; HeliNow.bBroken = false; HeliNow.bRun = false;
 	WalkSpeed = FVector::ZeroVector; WalkYaw = 0.f; WalkPitch = -8.f;
 	BuildCabin();
 	if (Heli.Cabin) { Heli.Skin->SetVisibility(false); }

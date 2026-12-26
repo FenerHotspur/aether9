@@ -12,3 +12,6 @@ Dünya bitmeden başlanmaz (sahibin 06:10 kuralı).
 ## 26 Aralık 19:42, Batch21 (Ay üssü; Dünya bittikten sonra)
 - Yaşam modülü (420x840 cm), güneş paneli (320x210 cm), şemsiye anten (300 cm; kolla ayarlanır).
 - Düzeltilecek: panel hücreleri köşesi kesik kare (sonraki yılların işi); 1970'te küçük dikdörtgen hücre olur.
+## 26 Aralık 19:46, Batch22 (yaşam modülünün içi; Dünya bittikten sonra)
+- Kavisli dolap (180x50x200), su ve yemek istasyonu (95x55x145), uyku dolabı (205x85x110).
+- Düzeltilecek: tepsideki plastik klips metal toka olur; göstergelerin okunmayan yazıları yeniden çizilir.

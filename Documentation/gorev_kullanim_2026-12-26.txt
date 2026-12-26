@@ -1,0 +1,17 @@
+Owner, 2026-12-26 19:52 (verbatim)
+Transform Aether9's entire gameplay experience to Apple-level usability, combining Apple's intuitive simplicity, Half-Life: Alyx's natural interactions, and NASA-level simulation depth.
+
+* Make every control, interaction, menu and system intuitive and effortless.
+* Eliminate unnecessary complexity, confusing UI and frustrating workflows.
+* Deliver consistent, responsive keyboard, mouse and gamepad controls.
+* Introduce intelligent contextual guidance without overwhelming the player.
+* Make cockpit systems, engineering, navigation, missions and survival easy to understand and operate.
+* Preserve deep realism, meaningful consequences and sophisticated simulation underneath.
+* Ensure every interaction feels polished, predictable and satisfying.
+* Prioritize accessibility, performance and seamless transitions.
+
+Core philosophy: Easy to learn, effortless to use, incredibly deep to master.
+
+Audit the entire Unreal Engine 5 project, identify usability problems, implement improvements, and test every change. Preserve existing working systems and visual identity. Never sacrifice realism for simplicity; simplify the experience, not the simulation.
+
+Target: Apple-quality UX + Half-Life: Alyx interaction quality + NASA simulation authenticity.

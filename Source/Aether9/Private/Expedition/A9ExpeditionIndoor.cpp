@@ -814,7 +814,7 @@ bool AA9ExpeditionController::NearFountain() const
 void AA9ExpeditionController::TickFountain(float Dt)
 {
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
-	const bool bRun = NearFountain() && (DrinkTest || (PC && !IsMenuUp() && !IsPaperOpen() && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left))));
+	const bool bRun = NearFountain() && (DrinkTest || (PC && !IsMenuUp() && !IsPaperOpen() && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom))));
 	Drink = bRun ? Drink + Dt : 0.f;
 	if (Inside != Lobby) { Fountain = nullptr; if (FountainSound) { FountainSound->Stop(); FountainSound->DestroyComponent(); FountainSound = nullptr; } return; }
 	if (Fountain)

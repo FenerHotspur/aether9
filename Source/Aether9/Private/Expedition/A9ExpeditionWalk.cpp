@@ -1109,20 +1109,20 @@ bool AA9ExpeditionController::HandSets(float Dt)
 		const float Stick = bFree ? PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftX) : 0.f;
 		const float Way = FMath::Clamp((Held({ EKeys::D, EKeys::Right, EKeys::Gamepad_DPad_Right }) ? 1.f : 0.f) - (Held({ EKeys::A, EKeys::Left, EKeys::Gamepad_DPad_Left }) ? 1.f : 0.f) + (FMath::Abs(Stick) > 0.12f ? Stick : 0.f), -1.f, 1.f);
 		if (Way != 0.f) { S->Turn(Way, Dt); }
-		if (Hit({ EKeys::Q, EKeys::Gamepad_FaceButton_Top })) { S->NextBand(); PlayOne(Tick, 0.8f); }
+		if (Hit({ EKeys::R, EKeys::Gamepad_FaceButton_Top })) { S->NextBand(); PlayOne(Tick, 0.8f); }
 	}
 	const int32 Loud = (Hit({ EKeys::W, EKeys::Up, EKeys::Gamepad_DPad_Up }) ? 1 : 0) - (Hit({ EKeys::S, EKeys::Down, EKeys::Gamepad_DPad_Down }) ? 1 : 0);
 	if (Loud) { S->Louder(Loud); PlayOne(Tick, 0.25f, 1.5f); }
 	if (Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { S->Toggle(); PlayOne(Tick, 0.9f, 0.85f); }
-	if (Hit({ EKeys::B, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { Tuning = -1; return false; }
+	if (Hit({ EKeys::Q, EKeys::B, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { Tuning = -1; return false; }
 	if (UA9PadGuide::Wants(this))
 	{
 		UA9PadGuide::Offer(this, S->IsTape() ? TEXT("Tape recorder") : S->IsTv() ? TEXT("Television") : TEXT("Radio set"), {
 			{ { EKeys::Gamepad_LeftX, EKeys::Gamepad_DPad_Right }, TEXT("A / D"), S->IsTape() ? TEXT("Rewind or wind on") : S->IsTv() ? TEXT("Change the channel") : TEXT("Turn the dial"), true },
-			{ { EKeys::Gamepad_FaceButton_Top }, TEXT("Q"), S->IsTape() ? TEXT("Next tape") : S->IsTv() ? TEXT("") : TEXT("AM or shortwave") },
+			{ { EKeys::Gamepad_FaceButton_Top }, TEXT("R"), S->IsTape() ? TEXT("Next tape") : S->IsTv() ? TEXT("") : TEXT("AM or shortwave") },
 			{ { EKeys::Gamepad_DPad_Up }, TEXT("W / S"), TEXT("Volume") },
 			{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), S->IsTape() ? (S->IsOn() ? TEXT("Stop the tape") : TEXT("Play the tape")) : S->IsOn() ? TEXT("Switch off") : TEXT("Switch on") },
-			{ { EKeys::Gamepad_FaceButton_Right }, TEXT("B"), TEXT("Step back") } }, 2);
+			{ { EKeys::Gamepad_FaceButton_Right }, TEXT("Q"), TEXT("Step back") } }, 2);
 	}
 	return true;
 }
@@ -1352,35 +1352,37 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	TickCrane(Dt);
 	if (bCrane)
 	{
-		// Vinç: A D kule, W S bom, Q Z ya da tetikler halat; E takar ve bırakır, F kabinden iner.
+		// Vinç: A D kule, W S bom, Q Z ya da tetikler halat; boşluk ya da A takar ve bırakır, E ya da X kabinden iner.
 		WalkYaw = FMath::Clamp(WalkYaw, -110.f, 110.f);
 		const float Haul = FMath::Clamp((Held({ EKeys::Q, EKeys::PageUp }) ? 1.f : 0.f) - (Held({ EKeys::Z, EKeys::PageDown }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis), -1.f, 1.f);
 		if (CraneTest > 0.f) { CraneTest -= Dt; if (CraneTest <= 0.f) { CraneInput = FVector::ZeroVector; } }
 		else { CraneInput = FVector(-Side, Ahead, Haul); }
-		if (Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { RigCrane(); }
-		if (Hit({ EKeys::F, EKeys::Gamepad_FaceButton_Right })) { LeaveCrane(); }
+		if (Hit({ EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Bottom })) { RigCrane(); }
+		if (Hit({ EKeys::E, EKeys::F, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Right })) { LeaveCrane(); }
 		if (UA9PadGuide::Wants(this))
 		{
 			UA9PadGuide::Offer(this, TEXT("Crane"), {
 				{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Turn the crane and raise the boom") },
 				{ { EKeys::Gamepad_RightTriggerAxis, EKeys::Gamepad_LeftTriggerAxis }, TEXT("Q / Z"), TEXT("Cable up / down") },
-				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), CraneHeld >= 0 ? TEXT("Unhook the load") : TEXT("Hook on the load"), CraneHeld < 0 },
-				{ { EKeys::Gamepad_FaceButton_Right }, TEXT("F"), TEXT("Climb down") } }, 2);
+				{ { EKeys::Gamepad_FaceButton_Bottom }, TEXT("SPACE"), CraneHeld >= 0 ? TEXT("Unhook the load") : TEXT("Hook on the load"), CraneHeld < 0 },
+				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), TEXT("Climb down") } }, 2);
 		}
 		TickTunnel(Dt);
 		return;
 	}
 	if (bHeli)
 	{
-		// Huey: W A S D ya da sol çubuk eğim, boşluk ve C ya da tetikler yükselme ve alçalma, Q ve E ya da X ve B kuyruk, F ya da Y iner (yerdeyken). Uzay aracıyla aynı mantık.
+		// Huey: W A S D ya da sol çubuk eğim, boşluk ve C ya da tetikler yükselme ve alçalma, Q ve E ya da X ve B kuyruk, yerde duruyorken E ya da X iner (her araçta aynı tuş; eski F ve Y de iner). Uzay aracıyla aynı mantık.
 		WalkYaw = FMath::Clamp(WalkYaw, -135.f, 135.f);
 		const float Rise = FMath::Clamp((Held({ EKeys::SpaceBar }) ? 1.f : 0.f) - (Held({ EKeys::C, EKeys::LeftControl }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis), -1.f, 1.f);
 		const float Tail = (Held({ EKeys::Q, EKeys::Gamepad_FaceButton_Left }) ? 1.f : 0.f) - (Held({ EKeys::E, EKeys::Gamepad_FaceButton_Right }) ? 1.f : 0.f);
 		if (RescueHaulFor > 0.f) { RescueHaulFor -= Dt; }
 		TickRescue(Dt, RescueHaulFor > 0.f ? RescueHaul : bHoist ? Rise : 0.f, bHoist ? FVector2D(-Side, -Ahead) : FVector2D::ZeroVector);
-		TickHeli(Dt, Rise, Ahead, -Side, HeliSince > 0.6f ? Tail : 0.f);
+		TickHeli(Dt, Rise, Ahead, -Side, HeliSince > 0.6f && HeliRest <= 0.8f ? Tail : 0.f);
 		const bool bDown = HeliNow.Skids > 2 && A9Heli::Air(HeliNow) < 0.4;
-		if (bHeli && bDown && HeliSince > 0.8f && Hit({ EKeys::F, EKeys::Gamepad_FaceButton_Top })) { LeaveHeli(); }
+		HeliRest = bDown && Rise <= 0.05f ? HeliRest + Dt : 0.f;                 // yeni indiyse kuyruk tuşu kapıyı açmasın
+		const bool bStep = HeliRest > 0.8f;
+		if (bHeli && bDown && HeliSince > 0.8f && (Hit({ EKeys::F, EKeys::Gamepad_FaceButton_Top }) || (bStep && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })))) { LeaveHeli(); }
 		if (UA9PadGuide::Wants(this))
 		{
 			if (bHoist) { UA9PadGuide::Offer(this, TEXT("Rescue hoist"), {
@@ -1391,8 +1393,8 @@ void AA9ExpeditionController::TickWalk(float Dt)
 				{ { EKeys::Gamepad_RightTriggerAxis }, TEXT("SPACE"), HeliNow.Rotor < 0.9 ? TEXT("Wait: the rotor is coming up to speed") : TEXT("Climb"), bDown },
 				{ { EKeys::Gamepad_LeftTriggerAxis }, TEXT("C"), TEXT("Descend") },
 				{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Lean: fly that way") },
-				{ { EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Right }, TEXT("Q / E"), TEXT("Turn the tail") },
-				{ { EKeys::Gamepad_FaceButton_Top }, TEXT("F"), bDown ? TEXT("Get out") : TEXT("") } }, 2); }
+				{ { EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Right }, TEXT("Q / E"), bStep ? TEXT("") : TEXT("Turn the tail") },
+				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), bStep ? TEXT("Get out") : TEXT("") } }, 2); }
 		}
 		TickTunnel(Dt);
 		return;
@@ -1595,7 +1597,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtBike(ToTunnel(WalkAt))) { EnterBike(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtHeli(ToTunnel(WalkAt))) { EnterHeli(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSiloSwitch()) { PullSiloSwitch(); }
-	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left }) && NearSiloHatch()) { TurnSiloHatch(); }
+	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSiloHatch()) { TurnSiloHatch(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPoll()) { CallPoll(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearFood()) { AskFood(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearBar()) { AskMilk(); }
@@ -1609,10 +1611,12 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtCrane(ToTunnel(WalkAt))) { EnterCrane(); return; }
 	// Çömelme: C ya da B basılı tutulur. Düşen birkaç saniyede kalkar. (WalkFall < 0: sınamada çömelik tutar.)
 	WalkFall = WalkFall > 0.f ? FMath::Max(WalkFall - Dt, 0.f) : FMath::Min(WalkFall + Dt, 0.f);
+	if (Hit({ EKeys::Gamepad_LeftThumbstick })) { bRunOn = !bRunOn; }
+	if (FMath::Abs(Axis(EKeys::Gamepad_LeftX)) + FMath::Abs(Axis(EKeys::Gamepad_LeftY)) < 0.25f) { bRunOn = false; }      // kolda: bir basış koşturur, çubuk bırakılınca biter
 	const bool bDown = WalkFall != 0.f || Held({ EKeys::C, EKeys::LeftControl, EKeys::Gamepad_FaceButton_Right });
 	WalkDuck = FMath::FInterpTo(WalkDuck, bDown ? 1.f : 0.f, Dt, WalkFall > 0.f ? 9.f : 4.5f);
 	// Giysiyle yürüyüş: ağır kalkar, ağır durur. 1 g.
-	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * (WalkFall > 0.f ? 0.0 : (LiftSide < -1 && (ToTunnel(WalkAt).X > 0.0 || ToTunnel(WalkAt).X < -90.0) && Held({ EKeys::LeftShift, EKeys::Gamepad_LeftThumbstick }) ? 3.6 : 1.75) * (1.0 - 0.65 * WalkDuck));   // açıkta Shift: koşar adım
+	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * (WalkFall > 0.f ? 0.0 : (LiftSide < -1 && (ToTunnel(WalkAt).X > 0.0 || ToTunnel(WalkAt).X < -90.0) && (bRunOn || Held({ EKeys::LeftShift })) ? 3.6 : 1.75) * (1.0 - 0.65 * WalkDuck));   // açıkta Shift: koşar adım
 	WalkSpeed = FMath::Lerp(WalkSpeed, Out(Want), 1.0 - FMath::Exp(-Dt * 5.0));
 	const FVector Was = WalkAt;
 	const bool bMoving = LiftSide == 0;

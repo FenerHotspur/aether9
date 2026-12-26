@@ -11,7 +11,7 @@ ek('osilo',rs(eld.osilo(),900,770),105);OL=rs(eld.olcu(),640,964);[cv2.fillPoly(
 k_=eld.kes('03_osiloskop',664,472,1232,848,640);cv2.rectangle(k_,(54,176),(161,243),(196,204,206),-1);I=eld.Yz(k_);[I(59,186+15*i,t,13,(40,42,44),'lm') for i,t in enumerate(('CAPE HALCYON','ELECTRICAL SHOP','SCOPE 1 OF 2','RETURN IT WARM'))];ek('osilo_yan',I.al())
 k_=eld.kes('03_osiloskop',1369,472,1813,848,500);cv2.rectangle(k_,(326,232),(452,292),(40,38,36),-1);I=eld.Yz(k_);[I(389,244+16*i,t,13,(214,212,200)) for i,t in enumerate(('CAPE HALCYON','117 V  60 Hz  95 W','No. 68-0411'))];ek('osilo_arka',I.al())
 o_=eld.kes('02_multimetre',1205,403,1708,1161,420);o_=eld.sil(o_,[(96,346,326,440)],7);cv2.rectangle(o_,(134,474),(282,552),(186,196,198),-1);I=eld.Yz(o_);I(208,492,'CALIBRATED',24,(30,32,34));I(208,518,'CAPE HALCYON',20,(30,32,34));I(208,540,'1969',20,(30,32,34));ek('olcu_arka',I.al(),92)
-ek('dolap_yan',eld.kes('05_dolap',736,254,936,1232,200));ek('mese',rs(eld.kes('01_tezgah',1318,1046,1678,1294,1100),900,500),92)
+ek('dolap_yan',eld.kes('05_dolap',736,254,936,1232,200));ek('mese',cv2.warpPerspective(rs(eld.kes('01_tezgah',1318,1046,1678,1294,1100),900,500),cv2.getPerspectiveTransform(np.float32([(0,228),(900,30),(900,288),(0,496)]),np.float32([(0,0),(900,0),(900,500),(0,500)])),(900,500),flags=cv2.INTER_CUBIC),92)
 def dose(t,W,H):                                                                       # küçük parçadan yamasız geniş yüzey: kaydırılıp yumuşak karıştırılır
     h,w=t.shape[:2];o=np.zeros((H,W,3),'f');s=np.zeros((H,W,1),'f');r=np.random.default_rng(4);kn=lambda n:np.minimum(np.arange(n),np.arange(n)[::-1])/(n*.35);ww=np.minimum(kn(w)[None,:],kn(h)[:,None]).clip(.001,1)[...,None]
     for y in range(-h//2,H,h//2):

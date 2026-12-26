@@ -64,7 +64,7 @@ void AA9ExpeditionController::TickPump(float Dt)
 	const int32 Ride = NearPump() ? A9Base::RideBy(PumpX, PumpY, HoseReach, Cap) : -1;
 	double Full = 1.0;
 	const double Has = A9Base::RideTank(Ride, 0.0, &Full);
-	const bool bHold = PumpTest > 0 || (PC && !IsMenuUp() && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left)));
+	const bool bHold = PumpTest > 0 || (PC && !IsMenuUp() && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
 	const bool bWant = Ride >= 0 && bHold && Has < Full - 0.02;
 	if (bWant != bPumping)
 	{

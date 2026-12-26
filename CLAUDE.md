@@ -75,3 +75,6 @@ No placeholder look, no asset-store look, quality over quantity.
 
 ## ELDEN ELE (owner's decision, 2026-12-26 18:46)
 "Tamam bu mekanikleri ve gameplay istiyorum, oyunun temeli bu mekanik üzerine kur." In a mission the player also plays the other people of that mission; the point of view changes when responsibility passes over the radio, and what one person did sets up the next one's work. Rules: `Documentation/ELDEN_ELE.md`. First slice: sea recovery (capsule, Huey pilot, swimmer, hoist operator). Existing missions keep working; they are extended, not replaced. The Huey (`A9HeliSim.h`) is the only aircraft the player flies.
+
+## Usability (owner's decision, 2026-12-26 19:52)
+"Easy to learn, effortless to use, incredibly deep to master." "Never sacrifice realism for simplicity; simplify the experience, not the simulation." Full text: `Documentation/gorev_kullanim_2026-12-26.txt`; audit and status: `Documentation/KULLANIM_DENETIMI.md`. The same action uses the same key in every place, on keyboard and gamepad. Approved menus keep their look.
