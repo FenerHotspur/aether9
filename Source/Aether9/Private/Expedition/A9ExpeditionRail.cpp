@@ -37,6 +37,10 @@ namespace
 		if (FMath::Abs(X) < 10.40 + Grow && Y > -Grow && Y < 8.05 + Grow) { return true; }
 		if (FMath::Abs(X) < 2.68 + Grow && Y > 0.0 && Y < 9.7 + Grow && !(FMath::Abs(X) < 1.40 - Grow && Y > 8.4 + Grow)) { return true; }
 		if (Y > -2.77 - Grow && Y < -2.33 + Grow) { for (const double P : { -10.23, -7.43, -4.49, -1.54, 1.44, 4.40, 7.37, 10.16 }) { if (FMath::Abs(X + P) < 0.31 + Grow) { return true; } } }
+		// Eşya (Tools/a9_dm_esya.py): merkez x, y (bina ekseni), yarı en ve boy
+		static const double Box[][4] = { { -7.9, -0.55, 0.92, 0.33 }, { -1.4, -0.55, 0.92, 0.33 }, { 4.4, -0.55, 0.92, 0.33 }, { -22.0, -4.0, 0.92, 0.33 }, { -29.0, -4.0, 0.92, 0.33 }, { 22.0, -4.0, 0.92, 0.33 }, { 29.0, -4.0, 0.92, 0.33 }, { 9.1, -1.5, 1.1, 0.6 }, { 16.5, -4.6, 1.1, 0.8 }, { -13.0, -3.4, 1.05, 0.34 }, { 12.3, -0.9, 0.5, 0.5 }, { -10.9, -3.2, 0.25, 0.25 }, { 11.0, -3.25, 0.25, 0.25 }, { -9.55, -0.42, 0.4, 0.34 },
+			{ -31.2, -4.55, 0.16, 0.16 }, { -25.6, -4.55, 0.16, 0.16 }, { -20.0, -4.55, 0.16, 0.16 }, { 20.0, -4.55, 0.16, 0.16 }, { 25.6, -4.55, 0.16, 0.16 }, { 31.2, -4.55, 0.16, 0.16 } };
+		for (const double* B : Box) { if (FMath::Abs(-X - B[0]) < B[2] + Grow && FMath::Abs(Y - B[1]) < B[3] + Grow) { return true; } }
 		return false;
 	}
 	struct FRailNode { double X, Y, H; };
@@ -108,6 +112,7 @@ namespace
 	float RailMove = 0.f;
 	int32 RailGo = 0;                                                            // 1 üsten hatta, 2 hattan üsse, 3 kasabadan hatta, 4 hattan kasabaya
 	int32 RailTile = -100000;
+	int32 ClockHand[2] = { -1, -1 };
 }
 
 namespace A9Base
@@ -175,6 +180,10 @@ void AA9ExpeditionController::BuildRail()
 		RailHouse.Add(M);
 	};
 	Put(TEXT("Gar"), StaMid, -StaWall, StaUp, 180.0);
+	Put(TEXT("Esya"), StaMid, -StaWall, StaUp, 180.0);
+	// Saatin ibreleri: üssün saatiyle aynı (PoseTrain döndürür). Yeri: bina ekseninde (2,95, -3,62, 2,62)
+	ClockHand[0] = RailHouse.Num(); Put(TEXT("Akrep"), StaMid - 2.95, -StaWall + 3.62, StaUp + 2.62, 180.0);
+	ClockHand[1] = RailHouse.Num(); Put(TEXT("Yelk"), StaMid - 2.95, -StaWall + 3.62, StaUp + 2.62, 180.0);
 	Put(TEXT("Meydan"), StaA, 0.0, StaUp, 0.0);
 	for (int32 i = 0; i < 11; ++i) { Put(TEXT("Peron"), StaA + 9.6 * i, 0.0, StaUp, 0.0); }
 	const TCHAR* const Loops[] = { TEXT("SW_DM_Motor"), TEXT("SW_DM_Teker"), TEXT("SW_DM_Fren"), TEXT("SW_OY_Bocek"), TEXT("SW_OY_Palm") };
@@ -192,6 +201,7 @@ void AA9ExpeditionController::ClearRail()
 	RailCars.Reset();
 	for (UStaticMeshComponent* C : RailHouse) { if (C) { C->DestroyComponent(); } }
 	RailHouse.Reset();
+	ClockHand[0] = ClockHand[1] = -1;
 	for (UAudioComponent* L : RailLoop) { if (L) { L->Stop(); L->DestroyComponent(); } }
 	RailLoop.Reset();
 }
@@ -222,6 +232,9 @@ void AA9ExpeditionController::LayRail(double S)
 /** Bir vagon, iki bojisinin üstünde: kurpta hattın kirişi olur. Ön, trenin gittiği yöne bakar. */
 void AA9ExpeditionController::PoseTrain()
 {
+	// İstasyon saati: ortası sabit, ibreler bina ekseninin x'i çevresinde
+	const double Day = (Dawn < 0.5f ? 33600.0 : 20400.0) + WalkTime;
+	for (int32 i = 0; i < 2; ++i) { if (RailHouse.IsValidIndex(ClockHand[i]) && RailHouse[ClockHand[i]]) { const FTransform T = RailPlace(StaMid - 2.95, -StaWall + 3.62, StaUp + 2.62, 180.0); RailHouse[ClockHand[i]]->SetRelativeTransform(FTransform(FQuat(FVector::ForwardVector, (i ? FMath::Frac(Day / 3600.0) : FMath::Frac(Day / 43200.0)) * -UE_DOUBLE_TWO_PI)) * T); } }
 	double At = Tr.S;
 	for (int32 i = 0; i < CarN && i < RailCars.Num(); ++i)
 	{
