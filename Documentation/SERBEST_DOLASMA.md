@@ -16,4 +16,6 @@ Bugünkü sınırlar (koddan): kasaba 430 x 68 m; ev avlusu |y| 43 m, yolu 7,6 m
 ## Tek parça Dünya (sahibin kararı, 27 Aralık 01:52: "Full Open World yap oyunu Ay ve Mars gibi")
 Hedef: bütün bölgeler (üs, orman, ev, kasaba, demiryolu, FUTURE CITY) aynı arazide; kararma ve görünmez duvar yok. Adımlar: 1) orman 28 m açık, gövdeler çarpar (yazıldı, oyunda denenmedi); 2) tarla ve kasaba arkası; 3) bölgeler arasında yürünür kır, oyuncunun çevresinde dizilen zemin ve ağaç; 4) araçla kararmasız geçiş.
 Eski kayıt: SILO-4'te E de kokpite atıyordu (sahip 01:52); sebep aynı, her yürüyüş yerinde kalktı, gerçek tuşla sınanacak.
-Adım 2 (27 Aralık 02:00, yazıldı, oyunda denenmedi): kasaba üssün kuzey kapısına, ev yolu kasabanın ucuna bitişti (TownC 47,25/354,5; HomeC 47,25/2318,5). Aralarında kararma yok; kasaba kapıya 75 m kala kurulur. Güneş yeni yerine bir dakikada kayar.
+Adım 2 (27 Aralık, oyunda 02:13'te denendi: minibüsle üsten kasabaya kararmadan girildi, kasabadan ev yoluna yürünerek geçildi): kasaba üssün kuzey kapısına, ev yolu kasabanın ucuna bitişti (TownC 47,25/354,5; HomeC 47,25/2318,5). Aralarında kararma yok; kasaba kapıya 75 m kala kurulur. Güneş yeni yerine bir dakikada kayar.
+Oyunda denendi (02:03): harita açılır, yön tuşuyla gezilir, seçim gider; SILO-4'te gerçek E tuşu yürüyüşü bitirmez; lagün ve silo varış yeri doğru; ormanın 24 m içinde yürünür (%1 düşük 86,6, 1280x720 editör).
+Açık: tarlaların ve kasaba arkasının görünmez duvarları, orman ve demiryoluna kararmasız geçiş, FUTURE CITY.
