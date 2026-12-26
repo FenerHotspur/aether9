@@ -10,7 +10,7 @@ timeout /t 5 /nobreak >NUL
 call :olc Menu ""
 call :olc Menusuz "-A9Menu=0"
 call :olc Menusuz_Alcalma "-A9Menu=0 -A9Yorunge=0"
-for %%e in (olYuzey olUs olSeyir olIstasyon olIc olMars olDunya olOda olTunel olRampa olKalkis) do call :oler %%e
+for %%e in (olYuzey olUs olSeyir olIstasyon olIc olMars olDunya olOda olCadde olGece olFar olYemek olKayit olTunel olRampa olKalkis) do call :oler %%e
 call :olmenu olArsiv
 echo BITTI> "%P%OlcumBitti_v42.txt"
 goto :eof
