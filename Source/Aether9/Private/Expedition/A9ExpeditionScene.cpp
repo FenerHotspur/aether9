@@ -1322,7 +1322,7 @@ void AA9ExpeditionController::TickSound(float Dt)
 	const float First = Phase <= EA9ExPhase::Ascent && Sim.Stage == 0 ? 1.f : 0.f;
 	Set(RocketLoop, bCinematic ? P * First * FMath::Sqrt(Air) * (Shot == 4 ? 0.85f : 1.f) : 0.f, 1.f);
 	Set(CabinRocketLoop, bCinematic ? 0.f : P * (First > 0.f ? 0.95f : (bRocket ? 0.42f : 0.f)), First > 0.f ? 1.f : 0.86f);
-	Set(EngineLoop, !bRocket || First == 0.f ? P * (bCinematic ? 0.20f : 0.55f) : 0.f, Phase == EA9ExPhase::LunarAscent ? 1.08f : 0.92f);
+	Set(EngineLoop, !bRocket || First == 0.f ? P * (bCinematic ? 0.20f * FMath::Sqrt(Air) : 0.55f) : 0.f, Phase == EA9ExPhase::LunarAscent ? 1.08f : 0.92f);
 	Set(ShoreLoop, Phase <= EA9ExPhase::Countdown ? (bCinematic ? 0.8f : 0.05f) : 0.f, 1.f);
 
 	ThrustShake = FMath::Max(0.f, ThrustShake - Dt * 1.6f);
