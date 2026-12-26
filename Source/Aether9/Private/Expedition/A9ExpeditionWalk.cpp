@@ -1433,7 +1433,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			else if (RideDoor(At) >= 0) { Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : TEXT("Drive the pickup"); }
 			else if (AtBike(At)) { Use = TEXT("Ride the bicycle"); }
 			else if (NearSiloSwitch()) { Use = TEXT("Main lights"); }
-			else if (NearPaper() >= 0) { Use = TEXT("Read the newspaper"); }
+			else if (NearPaper() >= 0) { Use = A9Papers::All()[PaperIs[NearPaper()]].bFile ? TEXT("Read the file") : TEXT("Read the newspaper"); }
 			else if (NearSet() >= 0) { Use = Sets[NearSet()]->IsTv() ? TEXT("Use the television") : Sets[NearSet()]->IsTape() ? TEXT("Use the tape recorder") : TEXT("Use the radio"); }
 			else if (NearPoll()) { Use = TEXT("Call the poll"); }
 			else if (NearFood()) { Use = TEXT("Ask for breakfast"); }

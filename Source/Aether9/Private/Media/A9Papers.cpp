@@ -60,6 +60,31 @@ const TArray<A9Papers::FPaper>& A9Papers::All()
 			else { UE_LOG(LogA9Papers, Error, TEXT("[A9] gazete.txt satiri eksik: %s"), *Row); }
 		}
 		if (!L.Num()) { UE_LOG(LogA9Papers, Error, TEXT("[A9] EKSIK DOSYA: Data/Media/gazete.txt")); }
+		for (int32 i = 0; i < L.Num(); ++i) { L[i].Mesh = i; }
+		// Arşiv dosyaları aynı okuyucuyla açılır.
+		Rows.Reset();
+		FFileHelper::LoadFileToStringArray(Rows, *(FPaths::ProjectContentDir() / TEXT("Data/Media/dosya.txt")));
+		int32 Files = 0;
+		for (const FString& Row : Rows)
+		{
+			if (Row.IsEmpty() || Row[0] == TEXT('#')) { continue; }
+			TArray<FString> P;
+			Row.ParseIntoArray(P, TEXT("|"), false);
+			if (Row[0] == TEXT('@') && P.Num() == 5)
+			{
+				FPaper& N = L.AddDefaulted_GetRef();
+				N.Id = P[0].Mid(1); N.Day = P[1]; N.Name = P[2]; N.Place = P[3]; N.bFacts = P[4] == TEXT("1"); N.bFile = true; N.Date = DateOf(P[1]); N.Mesh = Files++;
+				N.Pages.AddDefaulted();
+			}
+			else if (Row[0] != TEXT('@') && P.Num() == 4 && Files > 0)
+			{
+				FRow R;
+				R.Kind = Row[0]; R.Said[0] = P[1]; R.Said[1] = P[3]; R.Said[2] = P[2];
+				L.Last().Pages.Last().Add(MoveTemp(R));
+			}
+			else { UE_LOG(LogA9Papers, Error, TEXT("[A9] dosya.txt satiri eksik: %s"), *Row); }
+		}
+		if (!Files) { UE_LOG(LogA9Papers, Error, TEXT("[A9] EKSIK DOSYA: Data/Media/dosya.txt")); }
 		return L;
 	}();
 	return List;
@@ -68,18 +93,20 @@ const TArray<A9Papers::FPaper>& A9Papers::All()
 namespace { bool bReading = false; }
 bool A9Papers::Reading() { return bReading; }
 
+FString A9Papers::MeshPath(const FPaper& P) { const FString N = FString::Printf(TEXT("SM_MD_%s_%d"), P.bFile ? TEXT("Dosya") : TEXT("Gazete"), P.Mesh); return TEXT("/Game/Aether9/EarthSide/Meshes/") + N + TEXT(".") + N; }
+
 int32 A9Papers::Find(const FString& Id) { return All().IndexOfByPredicate([&](const FPaper& P) { return P.Id == Id; }); }
 
 TArray<FString> A9Papers::Check()
 {
 	TArray<FString> Bad;
-	if (All().Num() < 5) { Bad.Add(TEXT("gazete az")); }
+	if (All().Num() < 9) { Bad.Add(TEXT("gazete az")); }
 	for (int32 i = 0; i < All().Num(); ++i)
 	{
 		const FPaper& P = All()[i];
 		if (P.Date <= 0 || P.Date > 19690716) { Bad.Add(P.Id + TEXT(" tarihi oyunun gününden sonra ya da okunmuyor")); }
-		if (!FPaths::FileExists(PhotoPath(P.Photo))) { Bad.Add(P.Id + TEXT(" resmi yok")); }
-		if (!LoadObject<UObject>(nullptr, *FString::Printf(TEXT("/Game/Aether9/EarthSide/Meshes/SM_MD_Gazete_%d.SM_MD_Gazete_%d"), i, i), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Bad.Add(P.Id + TEXT(" modeli yok")); }
+		if (!P.bFile && !FPaths::FileExists(PhotoPath(P.Photo))) { Bad.Add(P.Id + TEXT(" resmi yok")); }
+		if (!LoadObject<UObject>(nullptr, *MeshPath(P), nullptr, LOAD_NoWarn | LOAD_Quiet)) { Bad.Add(P.Id + TEXT(" modeli yok")); }
 		for (const TArray<FRow>& G : P.Pages)
 		{
 			if (!G.Num()) { Bad.Add(P.Id + TEXT(" boş sayfa")); }
@@ -94,8 +121,9 @@ void UA9PaperWidget::Open(int32 InPaper)
 	if (!A9Papers::All().IsValidIndex(InPaper)) { return; }
 	bReading = true;
 	Paper = InPaper; Page = 0; Shown = 0.f; Turned = 1.f;
-	Photo = FImageUtils::ImportFileAsTexture2D(PhotoPath(A9Papers::All()[Paper].Photo));
-	if (!Photo) { UE_LOG(LogA9Papers, Error, TEXT("[A9] EKSIK RESIM: %s"), *A9Papers::All()[Paper].Photo); }
+	const bool bFile = A9Papers::All()[Paper].bFile;
+	Photo = bFile ? nullptr : FImageUtils::ImportFileAsTexture2D(PhotoPath(A9Papers::All()[Paper].Photo));
+	if (!Photo && !bFile) { UE_LOG(LogA9Papers, Error, TEXT("[A9] EKSIK RESIM: %s"), *A9Papers::All()[Paper].Photo); }
 	PhotoBrush = FSlateBrush();
 	PhotoBrush.SetResourceObject(Photo);
 	PhotoBrush.DrawAs = ESlateBrushDrawType::Image;
@@ -169,7 +197,49 @@ int32 UA9PaperWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 		if (!Line.IsEmpty()) { L.Add(Line); }
 		return L;
 	};
-	if (A > 0.f)
+	if (A > 0.f && P.bFile)
+	{
+		// Arşiv dosyası: karton kapak, tek sayfa, daktilo; kurşun kalemle eklenen not eğik durmaz ama solgundur.
+		auto Typed = [](float Px) { return A9Type::Font(A9Type::EFace::Typed, Px * 0.75); };
+		Rect(2, X0 - 22.f, Y0 - 6.f, Pw + 50.f, Ph + 14.f, Ink(0xC2, 0x9A, 0x5E, Ease));
+		Rect(2, X0 + Pw * 0.62f, Y0 - 30.f, 210.f, 30.f, Ink(0xC2, 0x9A, 0x5E, Ease));
+		Rect(4, X0, Y0, Pw, Ph, Ink(0xEC, 0xE6, 0xD4, Ease));
+		for (int32 i = 0; i < 2; ++i) { Rect(5, X0 + Pw * 0.5f - 72.f + i * 134.f, Y0 + 14.f, 12.f, 12.f, Ink(0x6A, 0x54, 0x34, 0.8f * Ease)); }      // telin delikleri
+		const float Left = X0 + 62.f, In = Pw - 124.f, End = Y0 + Ph - 46.f;
+		float Y = Y0 + 48.f, N = 34.f;
+		while (N > 20.f && Wide(P.Name, Typed(N)) > In) { N -= 1.f; }
+		Text(P.Name, Typed(N), Left, Y, 0.f, A); Y += N * 1.35f;
+		Text(P.Day, Typed(19.f), Left, Y, 0.f, A * 0.8f); Y += 26.f;
+		for (const FString& T : Wrap(P.Place, Typed(17.f), In)) { Text(T, Typed(17.f), Left, Y, 0.f, A * 0.7f); Y += 23.f; }
+		Rect(6, Left, Y + 8.f, In, 1.5f, Ink(0x24, 0x21, 0x1E, A * 0.8f)); Y += 24.f;
+		struct FTyped { FString T; TCHAR Kind; };
+		TArray<FTyped> L;
+		float Px = 26.f;
+		for (; Px >= 19.f; Px -= 1.f)
+		{
+			L.Reset();
+			for (const A9Papers::FRow& R : P.Pages[Page])
+			{
+				if (L.Num()) { L.Add({ FString(), TEXT(' ') }); }
+				for (const FString& T : Wrap(R.Said[Tongue], R.Kind == TEXT('K') ? Serif(Px + 6.f) : Typed(Px), In - (R.Kind == TEXT('K') ? 90.f : 0.f))) { L.Add({ R.Kind == TEXT('B') ? T.ToUpper() : T, R.Kind }); }
+			}
+			float H = 0.f;
+			for (const FTyped& T : L) { H += T.T.IsEmpty() ? Px * 0.62f : Px * 1.28f; }
+			if (Y + H < End) { break; }
+		}
+		Px = FMath::Max(Px, 19.f);
+		for (const FTyped& T : L)
+		{
+			if (T.T.IsEmpty()) { Y += Px * 0.62f; continue; }
+			if (Y + Px > End) { static int32 Told = -1; if (Told != Paper * 10 + Tongue) { Told = Paper * 10 + Tongue; UE_LOG(LogA9Papers, Error, TEXT("[A9] DOSYA TASTI %s dil %d"), *P.Id, Tongue); } break; }
+			if (T.Kind == TEXT('K')) { Text(T.T, Serif(Px + 6.f), Left + 80.f, Y, 0.f, A * 0.62f); } else { Text(T.T, Typed(Px), Left, Y, 0.f, A); }
+			if (T.Kind == TEXT('B')) { Rect(6, Left, Y + Px * 1.12f, FMath::Min(Wide(T.T, Typed(Px)), In), 1.2f, Ink(0x24, 0x21, 0x1E, A * 0.7f)); }
+			Y += Px * 1.28f;
+		}
+		const FString Note = A9Language::T(P.bFacts ? TEXT("RECONSTRUCTION. The file is invented; what it says about real flights is true.") : TEXT("ALTERNATE HISTORY. This file and its people are invented."));
+		Text(Note, Serif(Fit(Note, 16.f, In)), Left, Y0 + Ph - 32.f, 0.f, A * 0.75f);
+	}
+	else if (A > 0.f)
 	{
 		const float Mid = X0 + Pw * 0.5f, In = Pw - Side * 2.f;
 		float Y = Y0 + 20.f;

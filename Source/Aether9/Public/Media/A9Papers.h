@@ -12,7 +12,9 @@ class UTexture2D;
 namespace A9Papers
 {
 	struct FRow { TCHAR Kind = TEXT('P'); FString Said[3]; };                  // dil sırası A9Language ile aynı: İngilizce, Danca, Türkçe
-	struct FPaper { FString Id, Day, Name, Place, Photo; TArray<TArray<FRow>> Pages; int32 Date = 0; };
+	struct FPaper { FString Id, Day, Name, Place, Photo; TArray<TArray<FRow>> Pages; int32 Date = 0, Mesh = 0; bool bFile = false, bFacts = false; };      // bFile: arşiv dosyası (dosya.txt), daktilo yazısı; bFacts: gerçek uçuş bilgisi içerir
+	/** Masada duran modelinin yolu. */
+	AETHER9_API FString MeshPath(const FPaper& P);
 	AETHER9_API const TArray<FPaper>& All();
 	/** Elde açık gazete var: o sırada yayının altyazısı sayfanın üstüne yazılmaz (ses sürer). */
 	AETHER9_API bool Reading();

@@ -115,6 +115,7 @@ namespace
 		{ 1, TEXT("Courier69"), FVector(1.98, 6.62, 0.748), 90.0 }, { 1, TEXT("Courier69"), FVector(4.60, -0.62, 0.748), 170.0 },
 		{ 2, TEXT("Leonov65"), FVector(-0.62, -2.12, 0.662), 250.0 },
 		{ 3, TEXT("Apollo68"), FVector(-1.04, -3.20, 0.763), 262.0 },
+		{ 3, TEXT("F_Hatch"), FVector(0.31, 0.96, 0.780), 176.0 }, { 3, TEXT("F_Marlow"), FVector(0.57, 1.27, 0.942), 188.0 }, { 3, TEXT("F_Walk"), FVector(-0.06, -3.22, 0.763), 276.0 }, { 3, TEXT("F_Pie"), FVector(-1.61, 3.24, 1.425), 82.0 },
 		{ 0, TEXT("Courier69"), FVector(-9.52, 6.55, Tier + 0.762), 184.0 }, { 0, TEXT("Sputnik57"), FVector(-1.30, -12.80, 0.937), 268.0 }, { 0, TEXT("Gagarin61"), FVector(1.55, -12.80, 0.937), 273.0 }, { 0, TEXT("Apollo68"), FVector(3.10, -12.80, 0.937), 266.0 } };
 	constexpr double RingFor = 5.2;                                            // iki çalış
 }
@@ -203,7 +204,7 @@ void AA9ExpeditionController::BuildIndoor()
 	{
 		const int32 N = A9Papers::Find(Q.Id);
 		if (Q.Room != Inside || N < 0) { continue; }
-		UStaticMeshComponent* C = Add(*FString::Printf(TEXT("SM_MD_Gazete_%d"), N), Q.At, Q.Yaw);
+		UStaticMeshComponent* C = Add(*FPaths::GetBaseFilename(A9Papers::MeshPath(A9Papers::All()[N])), Q.At, Q.Yaw);
 		if (!C) { UE_LOG(LogA9Indoor, Error, TEXT("[A9] EKSIK MODEL: gazete %s"), Q.Id); continue; }
 		C->SetCustomPrimitiveDataFloat(0, FMath::Lerp(1.05f, 0.75f, Dawn));
 		Papers.Add(C); PaperIs.Add(N);
@@ -684,8 +685,8 @@ void AA9ExpeditionController::LayIndoor()
 	else if (Inside == 3)
 	{
 		Box(-2.9, 2.9, -3.6, 3.6, -0.4, 0.0); Box(-3.2, -2.9, -3.6, 3.6, 0.0, 2.9); Box(2.9, 3.2, -3.6, 3.6, 0.0, 2.9); Box(-2.9, 2.9, 3.6, 3.9, 0.0, 2.9); Box(-2.9, 2.9, -3.9, -3.6, 0.0, 2.9);
-		Box(0.09, 1.01, -0.375, 1.475, 0.70, 0.7785); Box(-1.30, 0.20, -3.55, -2.93, 0.70, 0.76); Box(-2.8, -0.82, 3.03, 3.6, 0.0, 1.33); Box(-2.86, -2.44, -2.2, 1.8, 0.0, 2.24); Box(-0.66, -0.44, -3.40, -3.16, 0.76, 1.24);
-		Lay = { { TEXT("SM_SL_Kupa"), FVector(0.42, 1.02, 0.825), 130.0 }, { TEXT("SM_SL_Fener"), FVector(0.05, -3.10, 0.84), 200.0 }, { TEXT("SM_SL_Tornavida"), FVector(-0.18, -3.02, 0.78), 60.0 } };
+		Box(0.09, 1.01, -0.375, 1.475, 0.70, 0.7785); Box(-1.30, 0.20, -3.55, -2.93, 0.70, 0.76); Box(-2.8, -0.82, 3.03, 3.6, 0.0, 1.33); Box(-2.86, -2.44, -2.2, 1.8, 0.0, 2.24); Box(-0.77, -0.33, -3.40, -3.14, 0.76, 1.24); Box(1.72, 2.18, -1.28, -0.82, 0.0, 0.50);
+		Lay = { { TEXT("SM_SL_Kupa"), FVector(0.42, 1.02, 0.825), 130.0 }, { TEXT("SM_SL_Fener"), FVector(1.95, -1.05, 0.58), 200.0 } };
 	}
 	else
 	{

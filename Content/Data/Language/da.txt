@@ -6078,3 +6078,6 @@ I said nobody gets to the Moon without crossing my road.	Jeg sagde, at ingen nå
 That's true, you know.	Det passer jo faktisk.
 I know it's true. I was there.	Jeg ved, det passer. Jeg var der.
 Hold: fill the tank	Hold nede: fyld tanken
+Read the file	Læs mappen
+RECONSTRUCTION. The file is invented; what it says about real flights is true.	REKONSTRUKTION. Mappen er opdigtet; det, den siger om virkelige flyvninger, er sandt.
+ALTERNATE HISTORY. This file and its people are invented.	ALTERNATIV HISTORIE. Denne mappe og dens personer er opdigtede.

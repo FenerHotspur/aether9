@@ -14,12 +14,12 @@
 
 namespace
 {
-	const TCHAR* const TypeFiles[5] = { TEXT("BarlowCondensed-Light.ttf"), TEXT("BarlowCondensed-Regular.ttf"), TEXT("BarlowCondensed-Medium.ttf"), TEXT("VT323-Regular.ttf"), TEXT("EBGaramond-Regular.ttf") };
+	const TCHAR* const TypeFiles[6] = { TEXT("BarlowCondensed-Light.ttf"), TEXT("BarlowCondensed-Regular.ttf"), TEXT("BarlowCondensed-Medium.ttf"), TEXT("VT323-Regular.ttf"), TEXT("EBGaramond-Regular.ttf"), TEXT("CourierPrime-Regular.ttf") };
 	FString TypeFile(int32 I) { return FPaths::ProjectContentDir() / TEXT("Slate/Fonts") / TypeFiles[I]; }
 
 	TSharedPtr<FStandaloneCompositeFont> TypeFace(int32 I)
 	{
-		static TSharedPtr<FStandaloneCompositeFont> Faces[5];
+		static TSharedPtr<FStandaloneCompositeFont> Faces[6];
 		if (!Faces[I].IsValid() && IFileManager::Get().FileExists(*TypeFile(I)))
 		{
 			Faces[I] = MakeShared<FStandaloneCompositeFont>();

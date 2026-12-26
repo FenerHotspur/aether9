@@ -6078,3 +6078,6 @@ I said nobody gets to the Moon without crossing my road.	Benim yolumdan geçmede
 That's true, you know.	Doğru aslında.
 I know it's true. I was there.	Doğru olduğunu biliyorum. Oradaydım.
 Hold: fill the tank	Basılı tut: depoyu doldur
+Read the file	Dosyayı oku
+RECONSTRUCTION. The file is invented; what it says about real flights is true.	CANLANDIRMA. Dosya kurgudur; gerçek uçuşlar hakkında yazdıkları doğrudur.
+ALTERNATE HISTORY. This file and its people are invented.	ALTERNATİF TARİH. Bu dosya ve içindeki kişiler kurgudur.

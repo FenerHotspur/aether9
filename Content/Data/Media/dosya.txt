@@ -1,0 +1,38 @@
+# Arşiv ofisinin okunabilen dosyaları. Dosyalar UYDURMADIR (sayfa altında yazar); gerçek uçuşlar hakkındaki sayılar gerçektir.
+# @kimlik|gün|başlık (İngilizce kalır)|künye|1 gerçek uçuş bilgisi içerir, 0 tümü kurgu      satırlar İngilizce|Türkçe|Danca:  P paragraf, B ara başlık, K kurşun kalemle not
+@F_Hatch|9 May 1969|LESSONS, VOLUME 3|Records. Do not remove. Return by Friday.|1
+B|The hatch|Kapak|Lugen
+P|The hatch opens outward. One person can open it from the inside, in seconds. It did not always.|Kapak dışarı açılır. Tek kişi içeriden, birkaç saniyede açabilir. Eskiden böyle değildi.|Lugen åbner udad. Én person kan åbne den indefra på få sekunder. Sådan var det ikke altid.
+P|On the pad the cabin holds a mixture: sixty parts oxygen, forty parts nitrogen. It becomes pure oxygen only in flight, at one third of the pressure.|Rampada kabinde bir karışım vardır: altmış pay oksijen, kırk pay azot. Saf oksijene ancak uçuşta, basıncın üçte birinde geçilir.|På rampen er der en blanding i kabinen: tres dele ilt, fyrre dele kvælstof. Den bliver først ren ilt under flyvningen, ved en tredjedel af trykket.
+B|What we keep out|İçeri almadıklarımız|Det vi holder ude
+P|Nothing goes into a cabin because it is convenient. Netting, tape, paper: each piece is weighed, listed and burned in a test. If it burns well, it stays here.|Hiçbir şey kullanışlı diye kabine girmez. File, bant, kâğıt: her parça tartılır, yazılır ve denemede yakılır. İyi yanıyorsa burada kalır.|Intet kommer ind i en kabine, fordi det er praktisk. Net, tape, papir: hver del bliver vejet, skrevet op og brændt i en prøve. Brænder den godt, bliver den her.
+B|Why this file is thin|Bu dosya neden ince|Hvorfor denne mappe er tynd
+P|Volume 1 had four hundred pages. Nobody read them. This one has one page. Read it.|Birinci cilt dört yüz sayfaydı. Kimse okumadı. Bu tek sayfa. Okuyun.|Bind 1 havde fire hundrede sider. Ingen læste dem. Denne har én side. Læs den.
+K|I read it twice. T. M.|İki kez okudum. T. M.|Jeg har læst den to gange. T. M.
+@F_Walk|2 April 1965|VOSKHOD 2: WHAT WE KNOW|Sources: Soviet newspapers, two photographs, patience.|1
+B|Known|Bilinen|Kendt
+P|One man was outside for twelve minutes, on a line a little over five metres long.|Bir adam on iki dakika dışarıda kaldı, beş metreden biraz uzun bir ipin ucunda.|Én mand var udenfor i tolv minutter, i en line på lidt over fem meter.
+P|He left through a soft airlock, blown up like a tyre. They threw it away before they came home.|Lastik gibi şişirilen yumuşak bir hava kilidinden çıktı. Eve dönmeden önce onu attılar.|Han gik ud gennem en blød luftsluse, pustet op som et dæk. De smed den væk, før de fløj hjem.
+P|The crew brought the ship down by hand, a long way from where anyone was waiting. There was a forest, and snow.|Mürettebat gemiyi elle indirdi, bekleyenlerden çok uzağa. Orada bir orman ve kar vardı.|Besætningen landede skibet i hånden, langt fra dem, der ventede. Der var en skov og sne.
+B|Guessed|Tahmin edilen|Gættet
+P|A suit with air in it is a balloon. We think he had trouble bending it. They have not said so. We would not have said so either.|İçinde hava olan elbise bir balondur. Bükmekte zorlandığını düşünüyoruz. Bunu söylemediler. Biz de söylemezdik.|En dragt med luft i er en ballon. Vi tror, han havde svært ved at bøje den. Det har de ikke sagt. Det havde vi heller ikke gjort.
+K|Ask him, one day. Bring a drawing.|Bir gün ona sorun. Yanınızda bir çizim olsun.|Spørg ham en dag. Tag en tegning med.
+@F_Pie|11 July 1969|PIE VOTES, 1969|Cafeteria committee. Open until further notice.|0
+B|The question|Soru|Spørgsmålet
+P|Should the cherry pie be moved to a higher shelf?|Vişneli pasta daha yüksek bir rafa kaldırılsın mı?|Skal kirsebærtærten flyttes op på en højere hylde?
+P|For: 41. Against: 1. The vote against was not signed. It had a cherry stain.|Evet: 41. Hayır: 1. Hayır oyu imzasızdı. Üstünde vişne lekesi vardı.|For: 41. Imod: 1. Stemmen imod var ikke underskrevet. Den havde en kirsebærplet.
+B|Evidence|Deliller|Beviser
+P|The scale under the shelf reports a loss of 1.2 kilograms on Monday at 23.10. The security log for the same hour reports a light in the firing room, and a smell of cherries.|Rafın altındaki tartı pazartesi 23.10'da 1,2 kilogram kayıp bildiriyor. Aynı saatin güvenlik defteri ateşleme odasında bir ışık ve vişne kokusu yazıyor.|Vægten under hylden melder et tab på 1,2 kilo mandag klokken 23.10. Vagtbogen for samme time melder om lys i affyringsrummet og en duft af kirsebær.
+B|Decision|Karar|Afgørelse
+P|The shelf stays. The scale stays. The committee would like it known that it is not angry.|Raf kalıyor. Tartı kalıyor. Komite kızgın olmadığının bilinmesini ister.|Hylden bliver. Vægten bliver. Udvalget vil gerne have det kendt, at det ikke er vredt.
+K|It was an emergency. P.|Acil bir durumdu. P.|Det var en nødsituation. P.
+@F_Marlow|1 July 1969|MARLOW, T.|Medical office, form 12. Not for the shelf.|0
+B|Examination|Muayene|Undersøgelse
+P|Heart: good. Lungs: good. Eyes: better than the chart.|Kalp: iyi. Akciğer: iyi. Gözler: tablodan iyi.|Hjerte: godt. Lunger: gode. Øjne: bedre end tavlen.
+B|Questions|Sorular|Spørgsmål
+P|Do you sleep? Yes. Do you eat? Yes. Is there anything you would like to tell us? No.|Uyuyor musunuz? Evet. Yemek yiyor musunuz? Evet. Bize söylemek istediğiniz bir şey var mı? Hayır.|Sover du? Ja. Spiser du? Ja. Er der noget, du gerne vil fortælle os? Nej.
+P|Are you all right? Yes.|İyi misiniz? Evet.|Er du okay? Ja.
+P|I asked again. He asked me if I was.|Bir daha sordum. O da bana iyi olup olmadığımı sordu.|Jeg spurgte igen. Han spurgte mig, om jeg var.
+B|Recommendation|Öneri|Anbefaling
+P|Fit to fly. He always takes the second chair. I have stopped moving the first.|Uçabilir. Hep ikinci sandalyeye oturuyor. Birincisini artık yerinden oynatmıyorum.|Klar til at flyve. Han tager altid den anden stol. Jeg er holdt op med at flytte den første.
+K|This belongs in a drawer. J. H.|Bunun yeri çekmece. J. H.|Den her hører til i en skuffe. J. H.

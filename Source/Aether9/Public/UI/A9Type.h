@@ -11,7 +11,7 @@ class FSlateWindowElementList;
 
 namespace A9Type
 {
-	enum class EFace : uint8 { Light, Regular, Medium, Mono, Serif };      // Serif: arşiv belgesinin başlıkları
+	enum class EFace : uint8 { Light, Regular, Medium, Mono, Serif, Typed };      // Serif: arşiv belgesinin başlıkları; Typed: daktilo (Courier Prime, OFL)
 	/** Size: 1080 satırlık ekranda punto (çağıran ölçekler). Spacing: harf arası, binde em. */
 	AETHER9_API FSlateFontInfo Font(EFace Face, double Size, int32 Spacing = 0);
 	/** FCoreStyle::GetDefaultFontStyle yerine: aynı adlar ve aynı görünen boy, dar yazıyla. */
