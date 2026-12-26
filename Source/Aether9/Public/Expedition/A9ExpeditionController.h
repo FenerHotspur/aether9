@@ -87,6 +87,11 @@ namespace A9Base
 	double TrailUp(double X, double Y);
 	int TrailKind(double X, double Y);
 	bool TrailFree(double X, double Y, double Grow);
+	bool InRail(double X, double Y);          // Halcyon East Coast hattı (A9ExpeditionRail.cpp)
+	double RailUp(double X, double Y);
+	int RailKind(double X, double Y);
+	bool RailFree(double X, double Y, double Grow);
+	double RailAlong(double X, double Y);
 	FVector& CarAt();                         // binilen aracın yeri ve yönü (A9ExpeditionWalk.cpp)
 	double& CarYaw();
 	bool InHome(double X, double Y);          // eve giden yol ve ev (A9ExpeditionHome.cpp)
@@ -652,6 +657,18 @@ private:
 	FVector2D StaffYou = FVector2D::ZeroVector, StaffGo = FVector2D::ZeroVector;
 	float StaffPick = 0.f, StaffBell = 0.f;
 	// ---- orman yolu ve Ulumay Lagünü (A9ExpeditionTrail.cpp)
+	/** Demiryolu ve tren (A9ExpeditionRail.cpp). */
+	void BuildRail();
+	void ClearRail();
+	void LayRail(double S);
+	void PoseTrain();
+	void TickRail(float Dt);
+	void PutOnRail(double S, double W, bool bBack);
+	FString RailText(float K);
+	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> Rail;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> RailCars;
+	UPROPERTY(Transient) TArray<TObjectPtr<UAudioComponent>> RailLoop;
+	float RailNotch = 0.3f;
 	void BuildTrail();
 	void ClearTrail();
 	void LayTrail(double S);

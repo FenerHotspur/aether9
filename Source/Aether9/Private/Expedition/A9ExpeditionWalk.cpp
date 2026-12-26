@@ -53,6 +53,7 @@ namespace A9Base
 		if (X < -90.0) { return InSilo(X, Y) ? SiloUp(X, Y) : 0.0; }
 		if (Indoors() && IndoorNear(X, Y)) { return IndoorUp(X, Y); }
 		if (InTrail(X, Y)) { return TrailUp(X, Y); }
+		if (InRail(X, Y)) { return RailUp(X, Y); }
 		if (InHome(X, Y)) { return HomeUp(X, Y); }
 		if (InGarage(X, Y)) { return 0.03; }
 		const double G = PlainUp(X, Y);
@@ -269,7 +270,7 @@ namespace
 		if (Lift < -1) { const FVector L = ToTunnel(P); return
 			// Brifing odası: masa, koltuk ve dosya dolabı yolu keser; kapıdan geçilir.
 			In(L, -58.1, -52.6, -0.85, 1.42) || In(L, -58.1, -53.5, -1.4, -0.8) || In(L, -58.1, -56.55, 1.4, 3.4) || In(L, -53.95, -52.6, 1.4, 3.4) || In(L, -56.6, -55.85, 1.4, 1.95) || In(L, -54.95, -53.9, 1.4, 1.95) || In(L, -53.0, -51.2, 0.86, 1.36) ||
-			(In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25) || ((In(L, 1.0, 4.5, -2.2, 3.9) || ((InYard(L) || LakeWalk(L) || (A9Base::InSilo(L.X, L.Y) && A9Base::SiloFree(L.X, L.Y, 0.30)) || (A9Base::InTrail(L.X, L.Y) && A9Base::TrailFree(L.X, L.Y, 0.30)) || (A9Base::InHome(L.X, L.Y) && A9Base::HomeFree(L.X, L.Y, 0.30))) && !Hits(L, 0.28) && !A9Base::HitsCar(L, 0.28))) && !InAnyRide(L, 0.42)); }
+			(In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25) || ((In(L, 1.0, 4.5, -2.2, 3.9) || ((InYard(L) || LakeWalk(L) || (A9Base::InSilo(L.X, L.Y) && A9Base::SiloFree(L.X, L.Y, 0.30)) || (A9Base::InTrail(L.X, L.Y) && A9Base::TrailFree(L.X, L.Y, 0.30)) || (A9Base::InRail(L.X, L.Y) && A9Base::RailFree(L.X, L.Y, 0.30)) || (A9Base::InHome(L.X, L.Y) && A9Base::HomeFree(L.X, L.Y, 0.30))) && !Hits(L, 0.28) && !A9Base::HitsCar(L, 0.28))) && !InAnyRide(L, 0.42)); }
 		if (InCage(P)) { return true; }
 		if (Lift < 0) { return In(P, -9.9, 10.8, -20.5, -18.7) || In(P, -2.9, 3.1, -18.8, -17.5) || In(P, 9.0, 10.8, -20.5, -11.4) || In(P, 10.5, CageX, CageY - 0.8, CageY + 0.8); }
 		if (Lift > 0)
@@ -979,7 +980,7 @@ void AA9ExpeditionController::PoseTractor(double Steer)
 
 bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 0; }
 bool AA9ExpeditionController::NearBike() const { return bWalk && LiftSide < -1 && !bDriving && !bCrane && AtBike(ToTunnel(WalkAt)); }
-bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::InHome(L.X, L.Y)) { return A9Base::HomeFree(L.X, L.Y, 0.25); } if (A9Base::InTrail(L.X, L.Y)) { return A9Base::TrailFree(L.X, L.Y, 0.25); } if (A9Base::InSilo(L.X, L.Y)) { return A9Base::SiloFree(L.X, L.Y, 0.25) && A9Base::SiloUp(L.X, L.Y) < A9Base::SiloFloor + 0.12; } return L.X > 1.2 && (InYard(L) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
+bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::InHome(L.X, L.Y)) { return A9Base::HomeFree(L.X, L.Y, 0.25); } if (A9Base::InTrail(L.X, L.Y)) { return A9Base::TrailFree(L.X, L.Y, 0.25); } if (A9Base::InRail(L.X, L.Y)) { return A9Base::RailFree(L.X, L.Y, 0.25); } if (A9Base::InSilo(L.X, L.Y)) { return A9Base::SiloFree(L.X, L.Y, 0.25) && A9Base::SiloUp(L.X, L.Y) < A9Base::SiloFloor + 0.12; } return L.X > 1.2 && (InYard(L) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
 FVector AA9ExpeditionController::InTunnelFrame(const FVector& P) const { return ToTunnel(P); }
 FVector AA9ExpeditionController::FromTunnelFrame(const FVector& L) { return FromTunnel(L); }
 FVector AA9ExpeditionController::AtTunnel(const FVector& L) const { FVector P = FromTunnel(L); P.Z = Mouth.Z + GroundAt(P); return P; }
@@ -1092,6 +1093,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	ClearSilo();
 	ClearIndoor();
 	ClearTrail();
+	ClearRail();
 	ClearStaff();
 	ClearSky();
 	if (Tunnel) { Tunnel->DestroyComponent(); Tunnel = nullptr; }
@@ -1140,6 +1142,7 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	TickIndoor(Dt);
 	TickHoist(Dt);
 	TickTrail(Dt);
+	TickRail(Dt);
 	TickHome(Dt);
 	TickStaff(Dt);
 	TickSkyShow(Dt);
@@ -1324,6 +1327,8 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("saha")) { if (A > 0.f) { YardTest = A; } else if (A < 0.f) { UseYard(); } return YardText(); }
 	else if (Command == TEXT("merkez")) { return MissionTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("yaz")) { return TypeTest(FMath::RoundToInt32(A)); }
+	else if (Command == TEXT("tren")) { return RailText(A); }
+	else if (Command == TEXT("hat")) { PutOnRail(A, B, false); return RailText(0.f); }
 	else if (Command == TEXT("kaynak")) { if (A > 0.f) { UseWeld(); } return WeldText(); }
 	else if (Command == TEXT("zincir")) { if (A > 0.f) { ChainTest = A; } return ChainText(); }
 	else if (Command == TEXT("sandik")) { return CargoText(); }
