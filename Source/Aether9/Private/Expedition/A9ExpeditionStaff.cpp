@@ -76,6 +76,7 @@ void AA9ExpeditionController::ClearStaff()
 
 void AA9ExpeditionController::TickStaff(float Dt)
 {
+	if (Tunnel && A9Base::Upstairs()) { ClearStaff(); return; }                 // ateşleme odasının kendi görevlileri vardır
 	if (!Tunnel) { return; }
 	const TArray<FStaffJob>& Jobs = StaffJobs();
 	if (Staff.Num() != Jobs.Num()) { ClearStaff(); Staff.SetNum(Jobs.Num()); }

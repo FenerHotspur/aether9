@@ -8,6 +8,7 @@
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Crew/A9CrewBody.h"
 #include "Engine/World.h"
 #include "Environment/A9Touch.h"
 #include "Kismet/GameplayStatics.h"
@@ -46,6 +47,9 @@ namespace
 		{ 8, TEXT("WEATHER"), TEXT("Weather, go. Look out of the window.") },
 		{ -1, TEXT("LAUNCH DIRECTOR"), TEXT("Thank you. Crew?") },
 		{ -1, TEXT("LAUNCH DIRECTOR"), TEXT("Crew is standing in my firing room. Will somebody please give that man a ride to the pad.") } };
+	/** Odadaki görevliler (Tools/a9_ao_kadro.py): oturanın sandalyesi modelde yerindedir. Station: yoklamada konuştuğu yer. */
+	struct FFiringSeat { int32 Person, Station; FVector At; bool bSit; };
+	const FFiringSeat FiringSeat[] = { { 43, 7, FVector(-6.95, 2.62, Tier), false }, { 44, 1, FVector(4.19, -1.35, 0.0), true }, { 45, 3, FVector(-0.21, -6.45, 0.0), true } };
 	const TCHAR* const WetLine = TEXT("Weather. It is wet, and it is inside the limits. Go.");
 	constexpr int32 WeatherCall = 8;
 }
@@ -69,6 +73,7 @@ namespace A9Base
 		if (P.X < -9.35 + Grow && P.Y > -7.90 - Grow && P.Y < -5.85 + Grow) { return false; }                                        // dosya dolapları
 		if (P.X < -9.15 + Grow && P.Y > 5.55 - Grow && P.Y < 7.85 + Grow) { return false; }                                          // kahve masası
 		if (P.Y < -12.60 + Grow && P.X > -2.1 - Grow && P.X < 4.5 + Grow) { return false; }                                          // kitaplık
+		if (FVector2D::Distance(P, FVector2D(-6.95, 2.62)) < 0.26 + Grow) { return false; }                                          // yönetmen
 		if (P.Y > 12.20 - Grow && FMath::Abs(P.X) < 2.65 + Grow) { return false; }                                                   // ziyaretçi sırası
 		return !(P.X > 9.0 - Grow && FMath::Abs(P.Y + 10.6) < 0.4 + Grow);
 	}
@@ -89,6 +94,13 @@ void AA9ExpeditionController::BuildFiring()
 	// Gerçek geri sayım saati (basın yerindekiyle aynı sayaç), pencerelerin üstünde. Modeli basın yerinin eksenindedir: ortası (85,99, -19,93, 2,98), yüzü -X'e bakar.
 	FiringClock = Add(TEXT("SM_DV_Saat"), FVector(10.28, 0.0, 4.20) - FVector(85.988, -19.9345, 2.975), 0.0);
 	for (const FVector& D : Desk) { FiringLamp.Add(Add(TEXT("SM_SL_Pilot"), D + FVector(0.215, 0.56, 1.345), -90.0)); }
+	for (const FFiringSeat& Q : FiringSeat)
+	{
+		AA9CrewBody* B = AA9CrewBody::Has(Q.Person) ? GetWorld()->SpawnActor<AA9CrewBody>() : nullptr;
+		if (B && !B->Init(Q.Person)) { B->Destroy(); B = nullptr; }
+		if (!B) { UE_LOG(LogA9Firing, Error, TEXT("[A9] EKSIK MODEL: gorevli %d"), Q.Person); }
+		FiringCrew.Add(B);
+	}
 	CountShown = MAX_int32;
 	if (!FiringHum) { FiringHum = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_AO_Oda")); if (FiringHum) { FiringHum->SetVolumeMultiplier(0.42f); } }
 	ShowPoll();
@@ -101,6 +113,8 @@ void AA9ExpeditionController::ClearFiring()
 	if (FiringHum) { FiringHum->Stop(); FiringHum->DestroyComponent(); FiringHum = nullptr; }
 	for (UStaticMeshComponent* C : Firing) { if (C) { C->DestroyComponent(); } }
 	Firing.Reset();
+	for (AA9CrewBody* B : FiringCrew) { if (B) { B->Destroy(); } }
+	FiringCrew.Reset();
 	FiringLamp.Reset();
 	FiringClock = nullptr;
 	PollAt = -1; PollLeft = 0.f; FiringMove = 0.f; CountShown = MAX_int32;
@@ -152,9 +166,61 @@ void AA9ExpeditionController::ShowPoll()
 	}
 }
 
+/** Görevliler: oturan masasında çalışır, ayaktaki yönetmen camlara bakar; yaklaşana döner, yoklamada sırası gelince konuşur. */
+void AA9ExpeditionController::TickFiringCrew(float Dt)
+{
+	if (!Tunnel || FiringCrew.Num() != UE_ARRAY_COUNT(FiringSeat)) { return; }
+	const FTransform Frame = FTransform(FRotator(0.0, -FiringYaw, 0.0), FiringUe(FiringAt)) * Tunnel->GetComponentTransform();
+	const FVector W = InTunnelFrame(WalkAt);
+	const FVector2D You = ToFiring(W.X, W.Y);
+	const FVector Eye(You.X * 100.0, -You.Y * 100.0, (A9Base::FiringUp(W.X, W.Y) - FiringAt.Z) * 100.0 + 160.0);
+	const int32 Now = PollAt > 0 && FiringVoice && FiringVoice->IsPlaying() ? (Calls[PollAt - 1].Station < 0 ? 7 : Calls[PollAt - 1].Station) : -1;
+	for (int32 i = 0; i < FiringCrew.Num(); ++i)
+	{
+		AA9CrewBody* B = FiringCrew[i];
+		if (!B) { continue; }
+		const FFiringSeat& Q = FiringSeat[i];
+		const double T = GetWorld()->GetTimeSeconds() + i * 7.3, Far = FVector2D::Distance(You, FVector2D(Q.At));
+		const FVector At = FiringUe(Q.At);
+		FA9BodyAct Act;
+		Act.Still = 1.f;
+		const bool bTalk = Now == Q.Station;
+		double Turn = 0.0;
+		FVector Hips = At, Look = At + FVector(900.0, 200.0 * FMath::Sin(T * 0.13), Q.bSit ? 105.0 : 175.0);
+		if (Q.bSit)
+		{
+			Hips.Z += 58.0;
+			Act.Sit = 1.f; Act.Bend = 6.f;
+			// Sol el kâğıtta, sağ el düğmeler arasında gezer; ara sıra camdan rampaya bakar.
+			const double Hop = FMath::Floor(T / 3.1), Pick = FMath::Frac(FMath::Sin(Hop * 12.9898) * 43758.5453), Go = FMath::SmoothStep(0.0, 0.35, FMath::Frac(T / 3.1));
+			const double PickWas = FMath::Frac(FMath::Sin((Hop - 1.0) * 12.9898) * 43758.5453), Y = FMath::Lerp(PickWas, Pick, Go) * 24.0;
+			Act.Hand[0] = At + FVector(56.0, -17.0, 77.5); Act.Use[0] = 1.f; Act.Curl[0] = 0.35f;
+			Act.Hand[1] = At + FVector(61.0, 9.0 + Y, 78.5 + 1.6 * FMath::Max(0.0, FMath::Sin(T * 8.0)) * (Pick > 0.4 ? 1.0 : 0.0)); Act.Use[1] = 1.f; Act.Curl[1] = 0.45f;
+			if (FMath::Fmod(T, 17.0) < 11.0) { Look = At + FVector(92.0, 20.0 * FMath::Sin(T * 0.4), 101.0); }
+		}
+		else
+		{
+			Hips.Z += B->HipUp() - 1.0;
+			Act.Stand = 1.f;
+			if (Far < 3.2) { Turn = FMath::RadiansToDegrees(FMath::Atan2(Eye.Y - At.Y, Eye.X - At.X)); }
+			FiringTurn += static_cast<float>(FMath::Clamp(FMath::FindDeltaAngleDegrees(static_cast<double>(FiringTurn), Turn) * 2.6, -80.0, 80.0) * Dt);
+			Turn = FiringTurn;
+			const FVector R = FRotator(0.0, Turn + 90.0, 0.0).Vector();
+			for (int32 s = 0; s < 2; ++s) { Act.Foot[s] = At + R * (s ? 10.5 : -10.5); }
+			Hips += R * (1.6 * FMath::Sin(T * 0.31));
+		}
+		if (Far < 3.4 || (bTalk && Q.Station == 7)) { Look = Eye; Act.Brow = 0.25f; Act.Smile = Far < 2.2 ? 0.35f : 0.f; }
+		B->SetPower(FMath::Lerp(1.05f, 0.80f, Dawn));
+		B->Place(Frame, Hips, static_cast<float>(Turn));
+		const FVector2D Mouth = bTalk ? FVector2D(FMath::Clamp(0.12 + 0.55 * FMath::Abs(FMath::Sin(T * 10.3)) * (0.55 + 0.45 * FMath::Sin(T * 3.7)), 0.0, 0.7), 0.5 + 0.3 * FMath::Sin(T * 5.9)) : FVector2D::ZeroVector;
+		B->Step(Dt, Frame.TransformPosition(Look), bTalk, Mouth, Act);
+	}
+}
+
 void AA9ExpeditionController::TickFiring(float Dt)
 {
 	const FVector Me = InTunnelFrame(WalkAt);
+	if (bUpstairs) { TickFiringCrew(Dt); }
 	if (FiringMove > 0.f)
 	{
 		FiringMove -= Dt;

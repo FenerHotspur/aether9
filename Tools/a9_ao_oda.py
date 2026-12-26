@@ -180,7 +180,7 @@ for x,y,z,i in KON:
     yer(telefon,x-.24,y-1.78,MZ-.001,math.pi*.96)
     for k,o in enumerate((-1.35,-.05,1.3)):
         if (i,k) in((1,1),(7,1),(3,2)): yer(lambda:sandalye('kumas'),x-1.55,y+o+.35,z,rr.uniform(-1.2,-.5))
-        else: yer(lambda:sandalye(('kumas','kumasm')[(i+k)%2]),x-.98+rr.normal(0,.05),y+o+rr.normal(0,.06),z,rr.normal(0,.22))
+        else: dx_,dy_,da_=rr.normal(0,.05),rr.normal(0,.06),rr.normal(0,.22);s_=0. if (i,k) in((1,0),(3,1)) else 1.;yer(lambda:sandalye(('kumas','kumasm')[(i+k)%2]),x-.98+dx_*s_,y+o+dy_*s_,z,da_*s_)      # iki sandalyede görevli oturur (A9ExpeditionFiring.cpp FiringSeat)
         w=(i*3+k)%5
         if w in(0,3): klasor(x-.34,y+o+.05,MZ,rr.normal(0,.10))
         elif w in(1,4): [kgt(int(rr.integers(4)),x-.36+rr.normal(0,.03),y+o+d_,MZ+.0015*(j+1),rr.normal(0,.16)) for j,d_ in enumerate((-.13,.12))]

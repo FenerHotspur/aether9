@@ -468,6 +468,7 @@ private:
 	void ClearFiring();
 	void PassFiring(bool bUp);
 	void TickFiring(float Dt);
+	void TickFiringCrew(float Dt);
 	void LayFiring();
 	void ShowPoll();
 	void CallPoll();
@@ -475,7 +476,8 @@ private:
 	bool IsUpstairs() const;
 	FString FiringText() const;
 	FString FiringTest(int32 What, double X, double Y);
-	float FiringMove = 0.f, PollLeft = 0.f;
+	float FiringMove = 0.f, PollLeft = 0.f, FiringTurn = 0.f;
+	UPROPERTY(Transient) TArray<TObjectPtr<class AA9CrewBody>> FiringCrew;
 	int32 PollAt = -1, PollDone = 0;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Firing;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> FiringLamp;
