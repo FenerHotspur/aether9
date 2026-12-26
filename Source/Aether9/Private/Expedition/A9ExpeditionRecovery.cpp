@@ -17,7 +17,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Recovery, Log, All);
 namespace
 {
 	constexpr double SeaZ = -1.5, DeckUp = 13.3, CapsuleDraft = 0.78, HookOut = 1.20;
-	const FVector HingeAt(1.98, -1.30, 2.90), HoistEye(1.10, -1.20, 2.40);
+	const FVector HingeAt(1.98, -1.30, 2.90), HoistEye(1.12, -1.46, 2.30);
 	constexpr float NetTall = 2.85f;                       // halkadan tabana
 	FVector Ur(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
 	/** Dalganın yüksekliği (m) ve eğimi; dünya, cm. */
@@ -329,7 +329,7 @@ void AA9ExpeditionController::TickRescue(float Dt, float Haul, const FVector2D& 
 			if (Rescue.Winch) { Rescue.Winch->SetRelativeRotation(FRotator(0.0, 180.0, 0.0)); }
 			Rescue.Net = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_HV_RcAg"), Tunnel); Rescue.Rope = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_HV_RcHalat"), Tunnel, FTransform::Identity, false);
 			if (Rescue.Net) { Rescue.Net->SetVisibility(false); }
-			Rescue.Cable = 0.55; bHoist = true; WalkYaw = 80.f; WalkPitch = -64.f; HeliNow.bHoldXY = true; HeliNow.HoldX = HeliNow.X; HeliNow.HoldY = HeliNow.Y;
+			Rescue.Cable = 0.55; bHoist = true; WalkYaw = 62.f; WalkPitch = -72.f; HeliNow.bHoldXY = true; HeliNow.HoldX = HeliNow.X; HeliNow.HoldY = HeliNow.Y;
 		}
 		break;
 	}

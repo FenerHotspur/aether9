@@ -9,3 +9,6 @@ Dünya bitmeden başlanmaz (sahibin 06:10 kuralı).
 - Numune kutusu, uzun maşa, kürek, karot borusu: elle tutulur aletler.
 ## 26 Aralık 19:37, Batch20 (uzay aracı donanımı; Dünya bittikten sonra)
 - Ana motor çanı (SPS, 250 cm), dört çanaklı anten (180 cm kol), kenetlenme sondası ve huni (82 cm). Kenetlenme mekaniğinin görünüşü için; onaylı araçlara dokunulmaz.
+## 26 Aralık 19:42, Batch21 (Ay üssü; Dünya bittikten sonra)
+- Yaşam modülü (420x840 cm), güneş paneli (320x210 cm), şemsiye anten (300 cm; kolla ayarlanır).
+- Düzeltilecek: panel hücreleri köşesi kesik kare (sonraki yılların işi); 1970'te küçük dikdörtgen hücre olur.
