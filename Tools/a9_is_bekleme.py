@@ -103,7 +103,7 @@ ISK=[]
 for x in(-4.1,0,4.1):
     for y in(-1.9,1.9):
         dondur_((x,y),0,[(.005,HZ-.075),(.075,HZ-.055),(.085,HZ-.01),(.085,HZ)],'pirinc',14);tel_([(x,y,HZ-.05),(x,y,3.13)],.007,'pirinc',5);[kutu(s,(x-.012,y-.012,z),(x+.012,y+.012,z+.03),{},'pirinc') for z in np.arange(3.16,HZ-.1,.06)]
-        dondur_((x,y),0,[(.10,3.02),(.09,3.06),(.035,3.10),(.03,3.15),(.004,3.16)],'pirinc',16);dondur_((x,y),0,[(.002,2.74),(.06,2.75),(.14,2.80),(.175,2.88),(.165,2.96),(.105,3.02)],'isik',20);ISK.append([x,y,2.70,1.0])
+        dondur_((x,y),0,[(.10,3.02),(.09,3.06),(.035,3.10),(.03,3.15),(.004,3.16)],'pirinc',16);dondur_((x,y),0,[(.002,2.74),(.06,2.75),(.14,2.80),(.175,2.88),(.165,2.96),(.105,3.015),(.002,3.016)],'isik',20);ISK.append([x,y,2.70,1.0])
 YER=dict(kanat=[(-2.05,0.,3.30),(2.05,0.,3.30)])
 for x,y,z in YER['kanat']: dondur_((x,y),0,[(.005,HZ-.075),(.075,HZ-.055),(.085,HZ-.01),(.085,HZ)],'pirinc',14);tel_([(x,y,HZ-.05),(x,y,z+.16)],.014,'pirinc',8);dondur_((x,y),0,[(.03,z-.13),(.075,z-.10),(.08,z-.05),(.15,z-.02),(.155,z+.05),(.12,z+.12),(.02,z+.17)],'pirinc',20)
 # harita, askı, çeşme: +x duvarı, yüzü -x
@@ -117,7 +117,7 @@ CY=-2.45;kutu(s,(X-.05,CY-.24,.84),(X,CY+.24,1.36),{},'porselen');n=14
 prof=[(.30,.90),(.31,.86),(.29,.78),(.20,.69),(.08,.65),(.01,.645)];ic=[(.30,.90),(.27,.885),(.24,.80),(.14,.735),(.02,.73)]
 for pr,t in((prof,1),(ic,-1)):
     for (r0,a),(r1,b) in zip(pr,pr[1:]):
-        for i in range(n): p=lambda r,z,i:(X-.03-r*1.15*math.sin(math.pi*i/n),CY+r*math.cos(math.pi*i/n)*.95,z);Q=[p(r0,a,i),p(r0,a,i+1),p(r1,b,i+1),p(r1,b,i)];s.q(Q[::t],[s.u('porselen',.5,.5)]*4);s.q(Q[::-t],[s.u('porselen',.5,.5)]*4)
+        for i in range(n): p=lambda r,z,i:(X-.03-r*1.15*math.sin(math.pi*i/n),CY+r*math.cos(math.pi*i/n)*.95,z);Q=[p(r0,a,i),p(r0,a,i+1),p(r1,b,i+1),p(r1,b,i)];s.q(Q[::t],[s.u('porselen',.5,.5)]*4)
 tel_([(X-.03,CY,1.16),(X-.11,CY,1.165),(X-.13,CY,1.145),(X-.13,CY,1.115)],.012,'pirinc',8);tel_([(X-.08,CY-.035,1.205),(X-.08,CY+.035,1.205)],.007,'pirinc');tel_([(X-.08,CY,1.165),(X-.08,CY,1.21)],.007,'pirinc')
 tel_([(X-.16,CY,.65),(X-.16,CY,.50),(X-.12,CY,.45),(X-.07,CY,.48),(X-.06,CY,.56),(X-.0,CY,.58)],.020,'pirinc',8);YER['cesme']=(X-.13,CY,1.115)
 A=s.A.copy();cv2.imwrite(KI+'T_IS_Esya.png',A)
@@ -131,6 +131,7 @@ s.V,s.F,s.U=[],[],[]
 for i in range(4):
     a=math.pi/2*i;c,d=math.cos(a),math.sin(a);R=lambda x,y,z:(x*c-y*d,x*d+y*c,z)
     P=[R(.24,-.055,-.012),R(.66,-.075,-.016),R(.66,.075,.016),R(.24,.055,.012)]
-    for t in(1,-1): s.q(P[::t],[s.u('tahta',*z) for z in((0,1),(1,1),(1,0),(0,0))][::t])
+    A=[(x,y,z+.005) for x,y,z in P];B=[(x,y,z-.005) for x,y,z in P];T_=[s.u('tahta',*z) for z in((0,1),(1,1),(1,0),(0,0))];s.q(A,T_);s.q(B[::-1],T_[::-1])
+    for j in range(4): k=(j+1)%4;s.q([B[j],B[k],A[k],A[j]],[s.u('koyu',.5,.5)]*4)
     s.boru([R(.12,0,0),R(.27,0,0)],.016,'pirinc',6)
 o,me=blend(s.V,s.F,s.U,'SM_IS_Kanat','');from mathutils import Matrix;me.transform(Matrix.Scale(100,4));o.select_set(True);bpy.ops.export_scene.fbx(filepath=KI+'SM_IS_Kanat.fbx',use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',add_leaf_bones=False)

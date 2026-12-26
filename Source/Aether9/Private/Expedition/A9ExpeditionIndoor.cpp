@@ -54,7 +54,7 @@ namespace
 		{ TEXT("SM_LA_Oda"), TEXT("SW_LA_Oda"), 0.38f, FVector(78.55, 112.1, 0.14), -90.0, FBox2D(FVector2D(79.4, 116.0), FVector2D(80.6, 117.1)), FVector(80.0, 118.0, 0.0), 90.0, FVector2D(-3.2, 1.45), -20.0, FBox2D(FVector2D(-5.0, 0.95), FVector2D(-3.78, 1.95)), A9Acoustics::ERoom::Briefing },
 		{ TEXT("SM_GM_Oda"), TEXT("SW_GM_Oda"), 0.40f, FVector(68.0, 110.4, 0.14), -90.0, FBox2D(FVector2D(67.4, 116.0), FVector2D(68.6, 117.1)), FVector(68.0, 118.0, 0.0), 90.0, FVector2D(-4.9, 0.0), 0.0, FBox2D(FVector2D(-6.8, -0.52), FVector2D(-5.48, 0.52)), A9Acoustics::ERoom::Firing },
 		// 13: Port Halcyon istasyonunun bekleme salonu (Tools/a9_is_bekleme.py). Yer: hattın S 107, W -12,4 noktası (A9ExpeditionRail.cpp). Buradaki kapı peronunkidir; sokak kapısı aşağıda.
-		{ TEXT("SM_IS_Oda"), TEXT("SW_LB_Oda"), 0.26f, FVector(187.6, -3107.0, 1.555), 90.0, FBox2D(FVector2D(191.2, -3106.4), FVector2D(192.3, -3104.8)), FVector(193.0, -3105.6, 0.0), 0.0, FVector2D(1.4, -2.6), 90.0, FBox2D(FVector2D(0.75, -5.0), FVector2D(2.05, -3.62)), A9Acoustics::ERoom::Hall } };
+		{ TEXT("SM_IS_Oda"), TEXT("SW_LB_Oda"), 0.26f, FVector(187.6, -3107.0, 1.575), 90.0, FBox2D(FVector2D(191.2, -3106.4), FVector2D(192.3, -3104.8)), FVector(193.0, -3105.6, 0.0), 0.0, FVector2D(1.4, -2.6), 90.0, FBox2D(FVector2D(0.75, -5.0), FVector2D(2.05, -3.62)), A9Acoustics::ERoom::Hall } };
 	const FBox2D StreetIn(FVector2D(182.2, -3108.0), FVector2D(183.6, -3106.0)), StreetOut(FVector2D(-0.65, 3.62), FVector2D(0.65, 5.0));      // istasyonun sokak kapısı: dışarıdan, içeriden
 	bool bByStreet = false;
 	int32 Inside = -1;                                                         // oyuncunun içinde olduğu oda: yer ve yürüme kuralı onunkidir
