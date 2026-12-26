@@ -568,6 +568,18 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> ChainPart;
 	float ChainTest = 0.f;
 	bool bChainDown = false;
+	/** Oksi-asetilen kaynak arabası (A9ExpeditionWeld.cpp). NearWeld: 0 vana yanı ya da eldeyken, 1 sap, -1 uzak. */
+	void BuildWeld(USceneComponent* Base);
+	void TickWeld(float Dt);
+	void CloseGas(bool bPop);
+	int32 NearWeld() const;
+	void UseWeld();
+	const TCHAR* WeldHint() const;
+	FString WeldText() const;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> WeldPart;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> WeldSoft;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> WeldHard;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> WeldSpit;
 	/** Thomas'ın odasındaki daktilo (A9ExpeditionTypewriter.cpp). */
 	bool NearTypewriter() const;
 	void SitToType();
@@ -615,6 +627,7 @@ private:
 	bool bCrateSaid = false;
 	bool CanHitch() const;
 	void Hitch();
+	const TCHAR* HitchHint() const;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> TractorWheel[2];      // traktörün ön tekerleri: 0 sol, 1 sağ
 	double TractorRoll = 0.0;
 	void PoseTractor(double Steer);

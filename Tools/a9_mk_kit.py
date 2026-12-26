@@ -355,6 +355,11 @@ if 'Var' in AR:
     for t in range(6): a=t*math.pi/3;s.boru([(.080*math.cos(a),-.05,.225+.080*math.sin(a)),(.080*math.cos(a),.05,.225+.080*math.sin(a))],.010,'dokum',6)
     s.boru([(0,0,.295),(0,0,.36)]+[(-.055+.055*math.cos(t),0,.36+.062*math.sin(t)) for t in np.linspace(.2,math.pi*.86,9)]+[(-.125,0,.345)],.016,'boru',10);s.yaz('SM_HV_MkPompa');s.V,s.F,s.U=[],[],[]
     s.boru([(0,0,0),(0,-.035,0)],.012,'dokum',8);s.boru([(0,-.030,0),(.135,-.038,0)],.010,'dokum',7);s.boru([(.135,-.030,0),(.135,-.125,0)],.013,'jant',8);s.yaz('SM_HV_MkPompaKol');s.V,s.F,s.U=[],[],[]
+def halka(c,d,yan,L,B,r,ad='zin'):                                       # tek bakla: iki yarım daire, iki kol
+    c=np.array(c,float);d=np.array(d,float);d/=np.linalg.norm(d);u=np.array(yan,float);u=u-d*(u@d);u/=np.linalg.norm(u);P=[]
+    for sg,a0 in((1,0),(-1,math.pi)):
+        for a in np.linspace(0,math.pi,4): P.append(tuple(c+sg*d*(L/2-B/2)+B/2*(math.cos(a+a0)*u+math.sin(a+a0)*d)))
+    P.append(P[0]);s.boru(P,r,ad,4)
 if 'Vin' in AR:                                                               # zincirli vinç ve ray arabası (pafta 22), taşınır portal; +X ray boyu, sıfır: rayın alt yüzü (vinç), yer (portal), bağ (kanca)
     s=bas('MkVin',1024);I=cv2.imread(M_+'22_zincirli_vinc.jpg');e=1.61;k_=.00213;R_=lambda x0,y0,x1,y1,w,h:kes(I,round(x0*e),round(y0*e),round(x1*e),round(y1*e),w,h);X=lambda p:(p-243)*k_;Z=lambda p:(136-p)*k_
     s.koy('araba',dolgun(R_(184,90,304,184,380,300)),0,0,130);s.koy('govde',dolgun(R_(170,202,318,378,380,452)),0,305,130);s.koy('govark',dolgun(R_(894,202,1042,378,380,452)),385,305,130);s.koy('ray',R_(96,50,176,132,300,300),385,0,170);s.koy('blok',dolgun(R_(247,484,293,520,150,120)),770,305,130);s.koy('celik_',R_(500,790,590,850,200,130),770,430,70);s.koy('teker',R_(570,80,606,134,110,150),690,0,110);s.koy('san',R_(1370,345,1420,400,200,220),770,565,140);s.renk('zin',(92,88,84),90);s.renk('boya',(178,132,40),150)
@@ -372,11 +377,6 @@ if 'Vin' in AR:                                                               # 
         for px,py in((187,254),(300,254),(302,331),(186,331),(243,367)): torna((X(px),g*.058,Z(py)),(0,g,0),[(0,.016),(.012,.016),(.013,.001)],lambda a,i:('zin',.5+.3*math.cos(a),.5),6)
     s.boru([(X(243),-.095,Z(162)),(X(243),.095,Z(162))],.013,'zin',8);kutu(s,(X(190),-.045,Z(345)),(X(296),.045,Z(238)),{},'zin')
     s.boru([(X(243),-.022,Z(162)),(X(243),-.024,Z(196)),(X(243),-.012,Z(218)),(X(243),.012,Z(218)),(X(243),.024,Z(196)),(X(243),.022,Z(162))],.011,'zin',7)
-    def halka(c,d,yan,L,B,r,ad='zin'):                                       # tek bakla: iki yarım daire, iki kol
-        c=np.array(c,float);d=np.array(d,float);d/=np.linalg.norm(d);u=np.array(yan,float);u=u-d*(u@d);u/=np.linalg.norm(u);P=[]
-        for sg,a0 in((1,0),(-1,math.pi)):
-            for a in np.linspace(0,math.pi,4): P.append(tuple(c+sg*d*(L/2-B/2)+B/2*(math.cos(a+a0)*u+math.sin(a+a0)*d)))
-        P.append(P[0]);s.boru(P,r,ad,4)
     for j in range(6): halka((X(210),0,Z(362)-.030*j-.01),(0,0,1),((1,0,0),(0,1,0))[j%2],.044,.030,.0052)
     s.yaz('SM_HV_MkVinc');s.V,s.F,s.U=[],[],[]
     for j in range(8): halka((0,0,-.015-.030*j),(0,0,1),((1,0,0),(0,1,0))[j%2],.044,.030,.0052)
@@ -396,3 +396,62 @@ if 'Vin' in AR:                                                               # 
         for h in(-1,1): s.boru([(x,h*.06,zr+.02),(x,h*.80,.13)],.038,'boya',10);torna((x-.025,h*.80,.065),(1,0,0),[(0,.001),(0,.065),(.05,.065),(.05,.001)],lambda a,i:('lastik',.5+.4*math.cos(a),.5),18);kutu(s,(x-.045,h*.80-.04,.10),(x+.045,h*.80+.04,.17),{},'galv')
         s.boru([(x,-.60,.88),(x,.60,.88)],.026,'boya',8);kutu(s,(x-.06,-.09,zr-.05),(x+.06,.09,zr),{},'boya');[s.boru([(x,h*.42,1.62),(x-g*.62,0,zr)],.020,'boya',8) for h in(-1,1)]
     s.yaz('SM_HV_MkPortal');s.V,s.F,s.U=[],[],[]
+if 'Kay' in AR:                                                               # oksi-asetilen kaynak arabası (pafta 23); sıfır: dingilin altı yerde, ön yüz -Y; şaloma +X'e uzanır, sıfır: kabza
+    s=bas('MkKay',2048);I=cv2.imread(M_+'23_kaynak_arabasi.jpg');e=1.61;k_=.00306;R_=lambda x0,y0,x1,y1,w,h:kes(I,round(x0*e),round(y0*e),round(x1*e),round(y1*e),w,h);X=lambda p:(p-233)*k_;Z=lambda p:(577-p)*k_;Y=lambda p:-(p-568)*k_
+    for x0,x1,a,b in((140,340,286,344),): d_=round((b-a)*e);I[round(a*e):round(a*e)+d_,round(x0*e):round(x1*e)]=I[round((b+4)*e):round((b+4)*e)+d_,round(x0*e):round(x1*e)]      # boyalı zincirin yeri: altındaki tüp yüzü
+    s.koy('oks',dolgun(R_(144,134,224,561,400,1500)),0,0,105);s.koy('ase',dolgun(R_(238,246,324,561,460,1100)),404,0,110);s.koy('tekY',dolgun(R_(480,404,656,582,560,560)),870,0,150);s.koy('tekS',R_(90,420,117,560,120,620),1434,0,215);s.koy('sac',R_(124,565,342,581,700,66),870,564,190);s.koy('boru',R_(334,150,342,380,40,500),1560,0,120);s.koy('pirinc',R_(1390,750,1470,800,300,190),1610,0,70);s.koy('uc',R_(1120,745,1170,825,130,200),1610,200,130);s.koy('krom',R_(345,704,410,722,260,72),1610,410,80);s.koy('regl',R_(200,745,300,835,300,270),1610,490,70)
+    s.renk('hy',(44,104,62),175);s.renk('hk',(150,44,52),175);s.renk('zin',(104,92,80),120)
+    kd=np.full((300,300,3),(206,226,232),'uint8');c_=(150,150);r_=np.random.default_rng(4)     # kadran: ibresi ayrı parça
+    for i in range(41):
+        a=math.radians(-135+270*i/40);u,v=math.sin(a),-math.cos(a);b=118 if i%5 else 104;cv2.line(kd,(int(150+u*b),int(150+v*b)),(int(150+u*130),int(150+v*130)),(30,30,34),2 if i%5 else 4,cv2.LINE_AA)
+        if i%10==0: t='%d'%(i//10);w_=cv2.getTextSize(t,0,.8,2)[0];cv2.putText(kd,t,(int(150+u*84-w_[0]/2),int(150+v*84+w_[1]/2)),0,.8,(30,30,34),2,cv2.LINE_AA)
+    cv2.circle(kd,c_,140,(60,120,150),14,cv2.LINE_AA);kd=np.clip(kd*(.90+.10*cv2.resize(r_.random((9,9)).astype('f'),(300,300),interpolation=cv2.INTER_CUBIC))[...,None],0,255).astype('uint8');s.koy('kad',kd,870,634,60)
+    m=lambda ad,o=.3:(lambda a,i:(ad,.5+o*math.cos(a),.5+o*math.sin(a)))
+    ON=lambda ad,Z0,Z1,pr:(lambda t,i:(ad,.5+.47*math.cos(t),1-min(max((pr[i][0]-Z0)/(Z1-Z0),0),1)*.98-.01))
+    # tabla, sap borusu, kuşaklar
+    kutu(s,(X(121),Y(700),Z(583)),(X(346),.02,Z(577)),{},'sac');kutu(s,(X(121),Y(700),Z(583)),(X(346),Y(700)+.008,Z(556)),{},'sac');kutu(s,(X(121),.012,Z(583)),(X(346),.02,Z(556)),{},'sac')
+    for px in(121,343): x=X(px);s.q([(x,Y(700),Z(580)),(x,Y(700),Z(556)),(x,0,Z(486)),(x,0,Z(580))],[s.u('sac',*t) for t in((0,1),(0,0),(1,0),(1,1))]);s.q([(x,0,Z(580)),(x,0,Z(486)),(x,Y(700),Z(556)),(x,Y(700),Z(580))],[s.u('sac',*t) for t in((1,1),(1,0),(0,0),(0,1))])
+    s.boru([(X(131),0,Z(580)),(X(131),0,Z(196)),(X(131),.018,Z(172)),(X(131),.19,Z(96)),(X(136),.225,Z(80)),(X(150),.238,Z(74)),(X(317),.238,Z(74)),(X(332),.225,Z(80)),(X(338),.19,Z(96)),(X(338),.018,Z(172)),(X(338),0,Z(196)),(X(338),0,Z(580))],.0165,'boru',10)
+    for pz in(239,395): kutu(s,(X(131),-.012,Z(pz+7)),(X(338),.004,Z(pz-7)),{},'sac')
+    for px,g in((126,-1),(343,1)): s.boru([(X(px),.0,Z(236)),(X(px)+g*.055,.0,Z(236)),(X(px)+g*.072,.0,Z(228)),(X(px)+g*.075,.0,Z(196))],.007,'boru',6)
+    # tüpler
+    P=[(Z(561),.118),(Z(558),.125),(Z(192),.125),(Z(176),.121),(Z(160),.105),(Z(149),.080),(Z(141),.054),(Z(134),.048)];torna((X(184),-.165,0),(0,0,1),P,ON('oks',Z(561),Z(134),P),26);torna((X(184),-.165,0),(0,0,1),[(Z(134),.048),(Z(127),.046),(Z(126),.001)],m('zin'),14)
+    P=[(Z(561),.126),(Z(556),.132),(Z(300),.132),(Z(284),.130),(Z(270),.114),(Z(259),.080),(Z(253),.050),(Z(246),.044)];torna((X(281),-.165,0),(0,0,1),P,ON('ase',Z(561),Z(246),P),26);torna((X(281),-.165,0),(0,0,1),[(Z(246),.044),(Z(242),.001)],m('zin'),14)
+    # vana gövdeleri, regülatör, iki manometre
+    for px,z0,z1 in((187,127,100),(283,242,214)): torna((X(px),-.165,0),(0,0,1),[(Z(z0),.018),(Z(z0-8),.018),(Z(z0-9),.012),(Z(z1+8),.012),(Z(z1+7),.016),(Z(z1),.014),(Z(z1),.001)],m('pirinc'),8);torna((X(px)-.030,-.165,Z((z0+z1)/2)),(1,0,0),[(0,.010),(.060,.010)],m('pirinc'),8)
+    torna((X(184),-.165,Z(114)),(-1,0,0),[(0,.013),(.03,.013),(.031,.020),(.055,.020),(.056,.012),(.10,.012)],m('pirinc'),6);c=(X(132),-.145,Z(115));torna(c,(0,-1,0),[(0,.040),(.018,.052),(.034,.052),(.044,.040),(.058,.026),(.060,.018),(.085,.015),(.105,.013),(.106,.001)],lambda a,i:('regl',.5+(.42,.46,.46,.36,.25,.18,.13,.1,0)[i]*math.cos(a),.5-(.42,.46,.46,.36,.25,.18,.13,.1,0)[i]*math.sin(a)),20);s.boru([(X(132)-.030,-.245,Z(115)-.022),(X(132)+.030,-.245,Z(115)+.022)],.005,'krom',6);torna((X(132)+.01,-.145,Z(115)),(0,1,0),[(0,.040),(.012,.001)],m('pirinc'),12)
+    for px,pz in((114,82),(151,82)):
+        c=(X(px),-.172,Z(pz));s.boru([(X(px),-.158,Z(pz)),((X(px)+X(132))/2,-.158,Z(100)),(X(132),-.158,Z(112))],.008,'pirinc',6);torna((c[0],-.150,c[2]),(0,-1,0),[(0,.001),(0,.041),(.024,.043),(.030,.043),(.030,.039),(.026,.038)],m('pirinc'),20)
+        n=20;s_=[(c[0]+.038*math.sin(2*math.pi*j/n),-.176,c[2]+.038*math.cos(2*math.pi*j/n)) for j in range(n)]
+        for j in range(n): p,q_=s_[j],s_[(j+1)%n];uv=lambda p:s.u('kad',.5+.46*(p[0]-c[0])/.038,.5-.46*(p[2]-c[2])/.038);s.q([(c[0],-.176,c[2]),q_,p],[s.u('kad',.5,.5),uv(q_),uv(p)])
+    # zincir, hortum kangalı, regülatörden inen hortum
+    zy=[(X(130),0,Z(289)),(X(140),-.21,Z(312)),(X(165),-.298,Z(325)),(X(200),-.302,Z(333)),(X(233),-.262,Z(336)),(X(262),-.305,Z(333)),(X(300),-.300,Z(323)),(X(326),-.21,Z(306)),(X(338),0,Z(289))];zy=[np.array(p) for p in zy];uz=np.cumsum([0]+[np.linalg.norm(b-a) for a,b in zip(zy,zy[1:])]);n_=int(uz[-1]/.027)
+    for j in range(n_):
+        t=(j+.5)*uz[-1]/n_;i=min(int(np.searchsorted(uz,t))-1,len(zy)-2);d=zy[i+1]-zy[i];halka(zy[i]+d*(t-uz[i])/max(uz[i+1]-uz[i],1e-6),d,(0,0,1) if j%2 else np.cross(d,(0,0,1)),.040,.026,.0042)
+    for i,(r,o,ad) in enumerate(((.385,.030,'hy'),(.372,.052,'hk'),(.392,.074,'hy'),(.376,.096,'hk'),(.388,.118,'hy'))): s.boru([(X(238)+r*(1+.02*math.sin(3*a+i))*math.cos(a),o+.012*math.sin(2*a+i),Z(278)+r*.68*math.sin(a)-.012*i) for a in np.linspace(0,2*math.pi,37)],.0075,ad,7)
+    s.boru([(X(119),-.150,Z(122)),(X(108),-.140,Z(140)),(X(98),-.10,Z(175)),(X(97),-.04,Z(215)),(X(108),.02,Z(250)),(X(122),.05,Z(270))],.0075,'hk',7);s.boru([(X(275),-.165,Z(228)),(X(262),-.10,Z(222)),(X(250),.02,Z(225)),(X(240),.06,Z(200)+.0)],.0075,'hy',7)
+    s.yaz('SM_HV_MkKaynak');s.V,s.F,s.U=[],[],[]
+    s.boru([(-.42,0,.272),(.42,0,.272)],.012,'boru',8)
+    for g in(-1,1):
+        x=g*.345;torna((x,0,.272),(g,0,0),[(0,.205),(.004,.250),(.018,.268),(.045,.272),(.072,.268),(.086,.250),(.090,.205)],lambda a,i:('tekS',(i+.5)/7,(a/math.pi)%1.),30)
+        for o,h in((.070,g),(.020,-g)): torna((x+g*o,0,.272),(h,0,0),[(0,.206),(.004,.001)],lambda a,i:('tekY',.5+(.372 if i==0 else 0)*math.cos(a),.5-(.372 if i==0 else 0)*math.sin(a)),30)
+        torna((x+g*.05,0,.272),(g,0,0),[(0,.034),(.045,.030),(.052,.016),(.066,.014),(.067,.001)],m('zin'),12)
+    s.yaz('SM_HV_MkKayTeker');s.V,s.F,s.U=[],[],[]
+    torna((0,0,0),(0,0,1),[(0,.006),(.018,.008)],m('pirinc'),6)                  # vana başı: sekiz boğumlu
+    n=32;F_=lambda z,q:[(z0*math.cos(a),z0*math.sin(a),z) for a in [2*math.pi*j/n for j in range(n)] for z0 in [q*(.034+.0045*math.cos(8*a))]];a_,b_=F_(.018,1),F_(.032,1)
+    for j in range(n): i=(j+1)%n;s.q([a_[j],a_[i],b_[i],b_[j]],[s.u('krom',*t) for t in((.2,.9),(.3,.9),(.3,.1),(.2,.1))]);s.q([(0,0,.034),b_[j],b_[i]],[s.u('krom',.5,.5),s.u('krom',.5+.4*b_[j][0]/.04,.5+.4*b_[j][1]/.04),s.u('krom',.5+.4*b_[i][0]/.04,.5+.4*b_[i][1]/.04)]);s.q([(0,0,.018),a_[i],a_[j]],[s.u('krom',.5,.5)]*3)
+    s.yaz('SM_HV_MkVanaBas');s.V,s.F,s.U=[],[],[]
+    s.q([(-.0022,0,-.008),(.0022,0,-.008),(.0005,0,.029),(-.0005,0,.029)],[s.u('zin',*t) for t in((.1,.9),(.3,.9),(.3,.1),(.1,.1))]);torna((0,.001,0),(0,-1,0),[(0,.004),(.002,.001)],m('zin'),8);s.yaz('SM_HV_MkKayIbre');s.V,s.F,s.U=[],[],[]
+    # şaloma: kabza, iki ince boru, dirsek, uç; ucu (.395,0,-.085), aşağı ve öne bakar
+    torna((-.10,0,0),(1,0,0),[(0,.001),(0,.012),(.02,.013),(.022,.016),(.17,.017),(.175,.013),(.20,.013),(.201,.001)],lambda a,i:('pirinc',.5+.45*math.cos(a),(i%2)*.5+.2),14)
+    for g in(-1,1): s.boru([(-.10,g*.009,-.004),(-.15,g*.018,-.010),(-.24,g*.020,-.045),(-.34,g*.016,-.16)],.0075,'hy' if g<0 else 'hk',7);torna((-.085,g*.014,0),(0,g,0),[(0,.005),(.012,.005),(.013,.010),(.024,.010),(.025,.001)],m('pirinc'),8)
+    s.boru([(.10,0,.008),(.33,0,.008)],.0048,'krom',7);s.boru([(.10,0,-.009),(.33,0,-.009)],.0055,'krom',7);s.boru([(-.06,0,.018),(.0,0,.030),(.10,0,.026),(.115,0,.014)],.0035,'krom',6)
+    kutu(s,(.32,-.013,-.018),(.372,.013,.018),{},'pirinc');s.boru([(.362,0,.004),(.372,0,-.012),(.380,0,-.034)],.013,'pirinc',10);torna((.379,0,-.032),(.19,0,-.98),[(0,.016),(.014,.016),(.015,.010),(.045,.008),(.056,.0055),(.056,.001)],lambda a,i:('uc',.5+.35*math.cos(a),(0,.1,.2,.7,.98,1)[i]*.98),12);s.yaz('SM_HV_MkSaloma');s.V,s.F,s.U=[],[],[]
+    # alev: sıfır uçta, +X boyunca 1 birim; U boyu, V çevresi. Dikiş: +X boyunca 1 birim, yarım boru
+    s.v_=None
+    def yz(ad,f,nu,nv):
+        for i in range(nu):
+            for j in range(nv): Q=[(i,j),(i+1,j),(i+1,j+1),(i,j+1)];s.q([f(a/nu,b/nv) for a,b in Q],[(a/nu,b/nv) for a,b in Q])
+        s.yaz(ad,False);s.V,s.F,s.U=[],[],[]
+    al=lambda u,v:(u,(.018+.16*math.sin(math.pi*min(u*1.05+.02,1))**.8*(1-.55*u))*math.cos(2*math.pi*v)*(1-u**6),(.018+.16*math.sin(math.pi*min(u*1.05+.02,1))**.8*(1-.55*u))*math.sin(2*math.pi*v)*(1-u**6));yz('SM_HV_MkAlev',al,24,14)
+    yz('SM_HV_MkDikis',lambda u,v:(.034*math.sin((v-.5)*math.pi*1.25),.0,.0) if 0 else (math.sin((u-.5)*math.pi)*.0+u,(.5-v)*1.,.22*math.cos((v-.5)*math.pi)),40,8)

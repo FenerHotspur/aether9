@@ -6243,3 +6243,11 @@ Miss Harlow asked what you do now. I said it is still falling, but with better e
 Read the letter	Læs brevet
 Hold: pull the chain, hook up	Hold: træk i kæden, krogen op
 Hold: pull the chain, hook down	Hold: træk i kæden, krogen ned
+Light the torch	Tænd brænderen
+Open the oxygen	Åbn for ilten
+Shut the torch off	Luk brænderen
+Push the cart	Skub vognen
+Let go of the cart	Slip vognen
+Unhook the generator	Kobl generatoren fra
+Hook up the generator	Kobl generatoren til
+The drawbar is cracked	Trækstangen er revnet

@@ -13,9 +13,13 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Yard, Log, All);
 
 namespace
 {
-	const FVector GenAt(113.6, 131.0, 0.16);                                    // dingil; çeki oku +X'e bakar, pano -X'te
+	const FVector GenHome(113.6, 131.0, 0.16);                                  // dingil; çeki oku +X'e bakar, pano -X'te
 	constexpr double TankMax = 90.0, Burn = 5.0 / 3600.0, PerTurn = 0.25;       // L; 30 kW'lık takımın kısmi yükte saatte yaklaşık 5 L'si; döner el pompasının turu
-	const FVector DrumBlue = GenAt + FVector(0.72, -0.95, 0.0);
+	FVector GenAt = GenHome;
+	double GenYaw = 0.0;
+	bool bGenTow = false;
+	FVector GenOut(const FVector& L) { return GenAt + FRotator(0.0, GenYaw, 0.0).RotateVector(L); }
+	const FVector DrumBlue = GenHome + FVector(0.72, -0.95, 0.0);
 	const FVector PumpAt = DrumBlue + FVector(0.0, -0.19, 0.862);
 	const FVector DrumGreen[2] = { FVector(110.5, 135.0, 0.16), FVector(111.2, 135.2, 0.16) };
 	constexpr double DrumR = 0.293, DrumH = 0.88;
@@ -32,15 +36,36 @@ namespace
 
 bool A9Yard::Hits(double X, double Y, double Grow)
 {
-	if (FMath::Abs(X - GenAt.X - 0.13) < 0.95 + Grow && FMath::Abs(Y - GenAt.Y) < 0.80 + Grow) { return true; }
-	if (X > GenAt.X && X < GenAt.X + 1.9 + Grow && FMath::Abs(Y - GenAt.Y) < 0.20 + Grow) { return true; }
+	if (!bGenTow)                                                               // çekilirken çekiciye engel olmaz
+	{
+		const FVector G = FRotator(0.0, GenYaw, 0.0).UnrotateVector(FVector(X - GenAt.X, Y - GenAt.Y, 0.0));
+		if (FMath::Abs(G.X - 0.13) < 0.95 + Grow && FMath::Abs(G.Y) < 0.80 + Grow) { return true; }
+		if (G.X > 0.0 && G.X < 1.9 + Grow && FMath::Abs(G.Y) < 0.20 + Grow) { return true; }
+	}
 	for (const FVector& D : { DrumBlue, DrumGreen[0], DrumGreen[1] }) { if (FMath::Square(X - D.X) + FMath::Square(Y - D.Y) < FMath::Square(DrumR + Grow)) { return true; } }
 	const FVector V = FRotator(0.0, Red.Yaw, 0.0).UnrotateVector(FVector(X - Red.At.X, Y - Red.At.Y, 0.0));
 	return FMath::Abs(V.X) < DrumH * 0.5 + Grow && FMath::Abs(V.Y) < DrumR + Grow;
 }
 
+FVector A9Yard::OnGen(const FVector& Local) { return GenOut(Local); }
+double A9Yard::GenHeading() { return GenYaw; }
+bool A9Yard::Towed() { return bGenTow; }
+void A9Yard::Tow(bool bOn) { bGenTow = bOn; }
+void A9Yard::Follow(const FVector& Hook, double PullYaw, double Up, float Dt)
+{
+	constexpr double Arm = 1.86;                                                // dingilden halkaya
+	FVector2D To = FVector2D(Hook.X - GenAt.X, Hook.Y - GenAt.Y).GetSafeNormal();
+	if (To.IsNearlyZero()) { To = FVector2D(1.0, 0.0); }
+	const double Bend = FMath::FindDeltaAngleDegrees(PullYaw, FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)));
+	if (FMath::Abs(Bend) > 74.0) { const double A = FMath::DegreesToRadians(PullYaw + FMath::Sign(Bend) * 74.0); To = FVector2D(FMath::Cos(A), FMath::Sin(A)); }
+	GenAt.X = Hook.X - To.X * Arm; GenAt.Y = Hook.Y - To.Y * Arm;
+	GenAt.Z = FMath::FInterpTo(static_cast<float>(GenAt.Z), static_cast<float>(Up), Dt, 6.f);
+	GenYaw = FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X));
+}
+
 void AA9ExpeditionController::BuildYard(USceneComponent* Base)
 {
+	GenAt = GenHome; GenYaw = 0.0; bGenTow = false;
 	YardPart.Reset(); YardBeam.Reset();
 	Gen = FGen(); Red = { FVector(116.6, 133.4, 0.16), 20.0, 0.0, 0.0 };
 	auto Set = [this, Base](const TCHAR* Name, const FVector& At, double Yaw, bool bShadow)
@@ -125,7 +150,9 @@ void AA9ExpeditionController::TickYard(float Dt, bool bCrank)
 
 	// ---- görünen parçalar: ibreler gerçek değeri gösterir, sıfır solda
 	const double Shake = Gen.Rpm > 100.0 ? 0.0016 * FMath::Sin(Clock * 61.0) * (1.0 + 2.0 * FMath::Clamp(1.0 - Gen.Rpm / 1200.0, 0.0, 1.0)) : 0.0;
-	if (UStaticMeshComponent* C = YardPart[Body]) { C->SetRelativeLocation(YardUe(GenAt + FVector(0.0, Shake, Shake * 0.5))); }
+	const FQuat Stand = FRotator(0.0, -GenYaw, 0.0).Quaternion();
+	if (UStaticMeshComponent* C = YardPart[Hose]) { C->SetVisibility(FVector::Dist2D(GenAt, GenHome) < 0.05); }      // hortum pompanın yanında kalır
+	if (UStaticMeshComponent* C = YardPart[Body]) { C->SetRelativeLocationAndRotation(YardUe(GenOut(FVector(0.0, Shake, Shake * 0.5))), Stand); }
 	const double Dial[3] = { Volts * 0.72, Gen.Load * 0.46, Gen.Fuel / 12.0 };       // yakıt göstergesinin dar aralığı: dipteki 12 L
 	for (int32 i = 0; i < 3; ++i)
 	{
@@ -133,10 +160,10 @@ void AA9ExpeditionController::TickYard(float Dt, bool bCrank)
 		{
 			// Panoya bakan kişinin sağı -Y'dir (tünel ekseni). Yukarı bakan ibre X ekseninde döner: solda -50, sağda +50 derece.
 			const double Deg = -50.0 + 100.0 * FMath::Clamp(Dial[i], 0.0, 1.0);
-			C->SetRelativeRotation(FQuat(FVector::ForwardVector, FMath::DegreesToRadians(-Deg)));
+			C->SetRelativeLocationAndRotation(YardUe(GenOut(DialAt[i])), Stand * FQuat(FVector::ForwardVector, FMath::DegreesToRadians(-Deg)));
 		}
 	}
-	if (UStaticMeshComponent* C = YardPart[Lever]) { C->SetRelativeRotation(FQuat(FVector::RightVector, FMath::DegreesToRadians(Gen.bOn || Gen.bCranking ? 24.0 : -24.0))); }
+	if (UStaticMeshComponent* C = YardPart[Lever]) { C->SetRelativeLocationAndRotation(YardUe(GenOut(GenLever)), Stand * FQuat(FVector::RightVector, FMath::DegreesToRadians(Gen.bOn || Gen.bCranking ? 24.0 : -24.0))); }
 	if (UStaticMeshComponent* C = YardPart[Crank])
 	{
 		// Kol, pompanın ekseninde (jeneratörün -X'i) döner; göbeği gövdenin yüzünde, boruya göre 22,5 cm yukarıda.
@@ -178,8 +205,9 @@ int32 AA9ExpeditionController::NearYard() const
 {
 	if (!bWalk || bDriving || YardPart.Num() != PartN) { return -1; }
 	const FVector At = InTunnelFrame(WalkAt);
-	if (At.X < GenAt.X - 0.7 && At.X > GenAt.X - 2.2 && FMath::Abs(At.Y - GenAt.Y) < 0.8) { return 0; }
-	if (FVector::Dist2D(At, PumpAt) < 1.25) { return 1; }
+	const FVector G = FRotator(0.0, GenYaw, 0.0).UnrotateVector(At - GenAt);
+	if (!bGenTow && G.X < -0.7 && G.X > -2.2 && FMath::Abs(G.Y) < 0.8) { return 0; }
+	if (FVector::Dist2D(At, PumpAt) < 1.25 && FVector::Dist2D(GenAt, GenHome) < 0.05) { return 1; }
 	if (FVector::Dist2D(At, Red.At) < 1.25 && FMath::Abs(Red.V) < 0.1) { return 2; }
 	for (int32 i = 0; i < 2; ++i) { if (FVector::Dist2D(At, DrumGreen[i]) < 0.95) { return 3 + (FVector::Dist2D(At, DrumGreen[0]) < FVector::Dist2D(At, DrumGreen[1]) ? 0 : 1); } }
 	return -1;

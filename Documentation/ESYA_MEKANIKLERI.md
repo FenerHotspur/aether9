@@ -13,7 +13,7 @@ Kural: tek eşya, tek tuş (E / X), görülen, duyulan ve elde hissedilen tek so
 | Laboratuvar musluğu | Açılır, kapanır | - | kodda |
 | Santrifüj | Kapak kapanmadan dönmez; hızlanır, durunca kapak açılır | dönen kütlenin hızlanması | bekliyor |
 | Çeker ocak | Cam iner, vantilatör açılır | - | bekliyor |
-| Zincirli vinç | Zincir çekildikçe kanca kalkar; ray boyunca elle itilir | çekme oranı 1:30, yük sallanır | bekliyor |
+| Zincirli vinç | Zincir çekildikçe kanca kalkar; ray boyunca elle itilir | çekme oranı 1:30, yük sallanır | kodda |
 | Kaynak arabası | Araba itilir; tüp vanası açılınca ibre kalkar; alev önce sarı, oksijenle mavi olur | asetilen önce, oksijen sonra | bekliyor |
 | Sandık | İki mandal açılır, kapak kalkar, içinde bir şey vardır | kütle, kapak yayı | oyunda (yuk koşusu, 26 Aralık 21:37); rengi koyu |
 | Palet | Forkliftle kaldırılır, istenen yere konur | yük ağırlığı, devrilme | oyunda (iki sandık üst üste kondu); devrilme yok |

@@ -6243,3 +6243,11 @@ Miss Harlow asked what you do now. I said it is still falling, but with better e
 Read the letter	Mektubu oku
 Hold: pull the chain, hook up	Basılı tut: zinciri çek, kanca yukarı
 Hold: pull the chain, hook down	Basılı tut: zinciri çek, kanca aşağı
+Light the torch	Şalomayı yak
+Open the oxygen	Oksijeni aç
+Shut the torch off	Şalomayı kapat
+Push the cart	Arabayı it
+Let go of the cart	Arabayı bırak
+Unhook the generator	Jeneratörü ayır
+Hook up the generator	Jeneratörü tak
+The drawbar is cracked	Çeki oku çatlak

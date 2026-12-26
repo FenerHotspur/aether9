@@ -26,6 +26,12 @@ namespace A9Cargo
 	void LetGo(int32 Which);
 }
 
+namespace A9Weld
+{
+	bool Hits(double X, double Y, double Grow);
+	bool Mended();                                                            // jeneratörün çeki oku kaynadı mı
+}
+
 namespace A9Chain
 {
 	bool Hits(double X, double Y, double Grow);
@@ -33,6 +39,13 @@ namespace A9Chain
 
 namespace A9Yard
 {
+	/** Jeneratör römorkunun kendi ekseninden (dingil sıfır, +X çeki oku) tünel eksenine. */
+	FVector OnGen(const FVector& Local);
+	double GenHeading();
+	bool Towed();
+	void Tow(bool bOn);
+	/** Çekicinin kancasını izler. */
+	void Follow(const FVector& Hook, double PullYaw, double Up, float Dt);
 	/** Jeneratör ve variller yürüyene ve araca engeldir. */
 	bool Hits(double X, double Y, double Grow);
 }
