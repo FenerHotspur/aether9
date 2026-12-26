@@ -92,7 +92,7 @@ namespace
 	struct FRound { double X, Y, R; };
 	/** Yolu kesen yuvarlaklar: araç gövdesi ve ayakları, kapsül, arabalar, variller. */
 	const FRound Rounds[] = { { -1.8, 4.0, 2.5 }, { -6.6, 2.3, 0.6 }, { 0.0, -0.8, 0.6 }, { 3.0, 5.7, 0.6 }, { -3.5, 8.8, 0.6 }, { -1.8, -5.2, 2.1 }, { -5.4, 1.1, 0.8 }, { 1.6, 6.9, 0.8 }, { -0.2, -1.1, 0.8 },
-		{ -13.0, -9.2, 0.6 }, { -9.5, 14.2, 0.6 }, { -3.0, -15.8, 0.6 }, { 9.5, -14.6, 0.6 }, { -16.6, 8.6, 0.6 }, { -13.6, 7.6, 0.85 }, { -18.3, 8.6, 0.8 }, { -18.9, -6.4, 0.4 }, { 12.9, 14.3, 0.8 }, { 13.0, -12.8, 1.2 }, { 16.4, 11.0, 0.95 } };
+		{ -13.0, -9.2, 0.6 }, { -9.5, 14.2, 0.6 }, { -3.0, -15.8, 0.6 }, { 9.5, -14.6, 0.6 }, { -16.6, 8.6, 0.6 }, { -13.6, 7.6, 0.85 }, { -18.3, 8.6, 0.8 }, { -18.9, -6.4, 0.4 }, { 12.9, 14.3, 0.8 }, { 13.0, -12.8, 1.2 }, { 16.4, 11.0, 0.95 }, { 10.4, 6.4, 0.55 }, { 9.2, 4.0, 0.30 } };
 }
 
 namespace A9Base
@@ -227,6 +227,7 @@ void AA9ExpeditionController::BuildSilo()
 	}
 	BuildSiloTools();
 	BuildHoistEnd(1);
+	BuildWake();
 	LightSilo();
 	SiloTurn = 0;
 	TickSiloHatch(0.f);
@@ -240,7 +241,7 @@ void AA9ExpeditionController::LightSilo()
 	float All = 0.f;
 	for (int32 i = 0; i < UE_ARRAY_COUNT(SiloLampAt); ++i)
 	{
-		const float On = SiloPower < 0.f ? 0.f : SiloLampLevel(SiloPower - SiloLampOn[i]);
+		const float On = SiloPower < 0.f ? 0.f : i < 2 ? SiloLampLevel(SiloPower - SiloLampOn[i]) : SiloLampLevel(WakeLamps() - 0.9f * (i - 2));      // uzaktaki üç lamba yükseltecin panosundan beslenir
 		All += On / UE_ARRAY_COUNT(SiloLampAt);
 		if (SiloLamp.IsValidIndex(i) && SiloLamp[i]) { SiloLamp[i]->SetIntensity(SiloCandela * FMath::Max(On, 0.012f)); }
 		if (SiloBeam.IsValidIndex(i) && SiloBeam[i]) { SiloBeam[i]->SetCustomPrimitiveDataFloat(0, On); }
@@ -322,6 +323,7 @@ void AA9ExpeditionController::ClearSilo()
 	if (SiloEye) { SiloEye->Destroy(); SiloEye = nullptr; }
 	if (const int32 K = SiloBook ? Papers.IndexOfByKey(SiloBook) : INDEX_NONE; K != INDEX_NONE) { if (IsPaperOpen()) { ReadPaper(-1); } Papers.RemoveAt(K); PaperIs.RemoveAt(K); }
 	SiloBench = SiloCrate = SiloCount = SiloBook = nullptr;
+	ClearWake();
 	for (UStaticMeshComponent* C : Silo) { if (C) { C->DestroyComponent(); } }
 	Silo.Reset();
 	HoistLeaf[2] = HoistLeaf[3] = nullptr;
@@ -375,11 +377,12 @@ void AA9ExpeditionController::TickSilo(float Dt)
 		{
 			const float Was = SiloPower;
 			SiloPower += Dt;
-			for (int32 i = 0; i < UE_ARRAY_COUNT(SiloLampOn); ++i) { if (Was < SiloLampOn[i] && SiloPower >= SiloLampOn[i]) { PlayOne(i % 2 ? TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Lamba_2") : TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Lamba_1"), 0.95f - 0.10f * i, 1.04f - 0.035f * i); } }
+			for (int32 i = 0; i < 2; ++i) { if (Was < SiloLampOn[i] && SiloPower >= SiloLampOn[i]) { PlayOne(i % 2 ? TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Lamba_2") : TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Lamba_1"), 0.95f - 0.10f * i, 1.04f - 0.035f * i); } }
 			LightSilo();
 		}
 		TickSiloTools(Dt);
 		TickSiloHatch(Dt);
+		TickWake(Dt);
 		if (const FVector At = InTunnelFrame(WalkAt); !bBike && A9Base::InSilo(At.X, At.Y)) { double Up = 0.0; A9Base::SiloHigh() = DeckUnder(At.X - SiloAt.X, At.Y - SiloAt.Y, 0.0, Up) ? Up : (A9Base::SiloHigh() < 1.6 ? 0.0 : A9Base::SiloHigh()); }
 		else { A9Base::SiloHigh() = 0.0; }
 		// Isınıp soğuyan çelik: ara sıra, uzakta

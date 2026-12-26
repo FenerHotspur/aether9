@@ -32,6 +32,7 @@ struct AETHER9_API FA9ExpeditionRecord
 	/** Komuta gemisinin deposu, kg: istasyona tırmanış harcar, istasyon doldurur. 0 = dolu. */
 	UPROPERTY() float ShipTank = 0.f;
 	UPROPERTY() bool bStation = false;          // istasyona uğrandı
+	UPROPERTY() bool bSiloAwake = false;        // SILO-4 uyandı: hava, anons ve bütün lambalar
 	UPROPERTY() float Battery = 1.f;
 	UPROPERTY() float Oxygen = 1.f;
 	UPROPERTY() double MoonAngle = 0.0;

@@ -6162,3 +6162,19 @@ HALCYON NINE	HALCYON NI
 HOIST OPERATOR	SPILOPERATØR
 SWIM LEADER	SVØMMELEDER
 RECOVERY SHIP	REDNINGSSKIB
+Hello? This is Thomas Marlow. I'm in the basement.	Hallo? Det er Thomas Marlow. Jeg er i kælderen.
+This is a recording. If you can hear it, somebody turned my valve. Thank you. It sticks.	Det her er en optagelse. Hvis du kan høre den, har nogen drejet på min ventil. Tak. Den binder.
+I'm the night man down here. I count five lamps, five tools, and one Marlow.	Jeg er natmanden hernede. Jeg tæller fem lamper, fem stykker værktøj og én Marlow.
+He sits on the crate. He thinks nobody knows. So... Thomas. Look up.	Han sidder på kassen. Han tror, ingen ved det. Så... Thomas. Kig op.
+I write it in the book as ventilation.	Jeg skriver det i bogen som ventilation.
+Ventilation. Sure.	Ventilation. Klart.
+The tubes are cold. Give them a minute. They're older than the program.	Rørene er kolde. Giv dem et minut. De er ældre end programmet.
+Testing. I am talking to a stick.	Prøve. Jeg taler til en pind.
+There. She's breathing.	Sådan. Hun trækker vejret.
+Two lamps. The silo is still asleep.	To lamper. Siloen sover stadig.
+THE NIGHT MAN, RECORDED	NATMANDEN, PÅ BÅND
+Hold: open the air valve	Hold: åbn luftventilen
+Public address (no power)	Højttaleranlæg (ingen strøm)
+Public address (no air)	Højttaleranlæg (ingen luft)
+Switch on the public address	Tænd højttaleranlægget
+Press to talk	Tryk for at tale

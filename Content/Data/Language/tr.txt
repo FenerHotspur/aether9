@@ -6162,3 +6162,19 @@ HALCYON NINE	HALCYON DOKUZ
 HOIST OPERATOR	VİNÇÇİ
 SWIM LEADER	DALGIÇ BAŞI
 RECOVERY SHIP	KURTARMA GEMİSİ
+Hello? This is Thomas Marlow. I'm in the basement.	Merhaba? Ben Thomas Marlow. Bodrumdayım.
+This is a recording. If you can hear it, somebody turned my valve. Thank you. It sticks.	Bu bir kayıt. Duyuyorsan biri vanamı çevirmiş demektir. Sağ ol. O takılır.
+I'm the night man down here. I count five lamps, five tools, and one Marlow.	Buranın gece bekçisiyim. Beş lamba, beş alet, bir de Marlow sayarım.
+He sits on the crate. He thinks nobody knows. So... Thomas. Look up.	Sandığın üstüne oturur. Kimse bilmiyor sanır. O yüzden... Thomas. Yukarı bak.
+I write it in the book as ventilation.	Ben bunu deftere havalandırma diye yazıyorum.
+Ventilation. Sure.	Havalandırma. Tabii.
+The tubes are cold. Give them a minute. They're older than the program.	Lambalar soğuk. Bir dakika ver. Onlar programdan yaşlı.
+Testing. I am talking to a stick.	Deneme. Bir sopayla konuşuyorum.
+There. She's breathing.	İşte. Nefes alıyor.
+Two lamps. The silo is still asleep.	İki lamba. Silo hâlâ uyuyor.
+THE NIGHT MAN, RECORDED	GECE BEKÇİSİ, BANTTAN
+Hold: open the air valve	Basılı tut: hava vanasını aç
+Public address (no power)	Anons sistemi (elektrik yok)
+Public address (no air)	Anons sistemi (hava yok)
+Switch on the public address	Anons sistemini aç
+Press to talk	Konuşmak için bas

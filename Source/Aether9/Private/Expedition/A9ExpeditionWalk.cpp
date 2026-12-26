@@ -212,6 +212,7 @@ namespace
 		{ 133.2, 37.6, 0.72, 1.2 }, { 133.4, 27.5, 0.42, 0.8 }, { 132.83, 27.15, 0.2, 0.2 }, { 133.5, 29.7, 0.3, 0.5 }, { 106.3, 46.0, 0.25, 0.45 },      // dolaplar, kahve köşesi, süpürge, hortum
 		{ 131.9, 20.6, 0.7, 1.1 }, { 130.6, 25.0, 1.0, 1.5 }, { 126.1, 23.1, 0.6, 0.65 }, { 126.9, 21.7, 0.65, 0.65 }, { 133.1, 17.0, 0.35, 1.5 }, { 133.1, 32.0, 0.35, 1.5 }, { 133.1, 43.0, 0.35, 1.5 }, { 108.4, 37.0, 0.4, 0.3 }, { 107.6, 34.6, 0.45, 1.25 }, { 108.8, 38.6, 0.35, 0.35 }, { 108.1, 31.7, 0.55, 0.7 }, { 111.8, 29.4, 0.65, 0.7 }, { 109.0, 26.6, 0.95, 1.05 }, { 107.9, 22.7, 0.55, 1.6 }, { 107.8, 42.3, 0.5, 0.9 }, { 106.9, 48.0, 0.35, 1.5 }, { 131.8, 51.3, 0.6, 0.6 }, { 129.2, 50.0, 0.65, 0.7 },
 		{ 103.8, 72.3, 0.95, 0.95 }, { 107.2, 72.1, 0.95, 0.95 }, { 110.4, 72.5, 0.95, 0.95 }, { 105.4, 75.5, 0.95, 0.95 }, { 108.9, 75.7, 0.95, 0.95 }, { 107.0, 78.5, 5.6, 0.6 }, { 112.9, 74.0, 0.6, 4.0 }, { 102.0, 74.4, 0.35, 0.9 }, { 102.1, 76.5, 0.35, 0.9 }, { 102.1, 70.45, 0.7, 0.3 }, { 111.85, 70.45, 0.7, 0.3 }, { 108.35, 90.0, 6.0, 0.75 }, { 110.2, 87.5, 0.95, 0.12 }, { 106.0, 87.4, 0.35, 0.35 }, { 115.3, 91.6, 0.15, 0.15 },      // mola bahçesi, renkli borular
+		{ 95.0, 163.0, 0.55, 0.55 }, { 136.0, 136.0, 0.55, 0.55 }, { 105.2, 159.2, 2.45, 0.75 }, { 129.0, 136.4, 1.5, 0.95 }, { 126.35, 137.0, 1.15, 0.70 }, { 97.5, 140.0, 1.25, 1.05 }, { 94.5, 133.5, 0.42, 0.42 }, { 132.6, 141.6, 0.36, 0.62 }, { 132.9, 143.8, 0.36, 0.62 }, { 131.2, 137.4, 0.18, 0.92 }, { 131.3, 134.8, 0.18, 0.92 }, { 131.4, 132.2, 0.18, 0.92 }, { 112.4, 55.2, 0.16, 0.16 }, { 127.6, 55.2, 0.16, 0.16 },      // saha kiti: direkler, çekici, arabalar, bariyerler, dubalar
 		{ 126.5, 159.5, 2.8, 2.8 }, { 123.1, 158.5, 0.9, 3.2 }, { 139.0, 158.0, 4.6, 3.2 }, { 99.0, 156.0, 0.6, 0.6 },                                                                                                                         // hava alanı
 		{ 29.5, 62.0, 6.7, 9.2 }, { 62.0, 145.0, 5.3, 13.0 }, { 55.5, 158.3, 2.5, 0.9 }, { 137.0, 2.9, 0.35, 1.2 }, { 119.0, -4.4, 14.1, 0.14 }, { 62.2, 170.5, 1.9, 5.5 }, { 151.3, 100.8, 1.3, 3.05 }, { 151.3, 91.2, 1.3, 3.05 }, { 155.8, 96.0, 3.3, 7.6 }, { 147.9, 104.4, 2.1, 0.9 }, { 147.9, 87.6, 2.1, 0.9 }, { 59.0, 170.5, 0.9, 2.4 } };                                                                                                                      // postane, lojman, barikat
 	const double Homes[] = { 84.0, 104.0, 124.0, 144.0 };
@@ -1250,6 +1251,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("ic")) { return IndoorTest(FMath::RoundToInt32(A), B, C); }
 	else if (Command == TEXT("alet")) { return SiloToolsTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("pompa")) { PumpTest = A > 0.f ? 1 : 0; return PumpText(); }
+	else if (Command == TEXT("uyan")) { return WakeTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("silo")) { return SiloTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("salter")) { const bool bNear = NearSiloSwitch(); PullSiloSwitch(); return FString::Printf(TEXT("SALTER yakin %d guc %.2f"), bNear ? 1 : 0, SiloPower); }
 	else if (Command == TEXT("gol"))
@@ -1567,6 +1569,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			else if (AtHeli(At)) { Use = TEXT("Fly the helicopter"); }
 			else if (AtBike(At)) { Use = TEXT("Ride the bicycle"); }
 			else if (NearSiloSwitch()) { Use = TEXT("Main lights"); }
+			else if (const TCHAR* Woke = WakeHint()) { Use = Woke; }
 			else if (NearSiloHatch()) { Use = SiloPower < 5.f ? TEXT("Roof hatch (no power)") : TEXT("Roof hatch"); }
 			else if (NearPaper() >= 0) { Use = A9Papers::All()[PaperIs[NearPaper()]].bFile ? TEXT("Read the file") : TEXT("Read the newspaper"); }
 			else if (NearSet() >= 0) { Use = Sets[NearSet()]->IsTv() ? TEXT("Use the television") : Sets[NearSet()]->IsTape() ? TEXT("Use the tape recorder") : TEXT("Use the radio"); }
@@ -1598,6 +1601,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtHeli(ToTunnel(WalkAt))) { EnterHeli(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSiloSwitch()) { PullSiloSwitch(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSiloHatch()) { TurnSiloHatch(); }
+	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && UseWake()) { }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPoll()) { CallPoll(); }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearFood()) { AskFood(); }
 	else if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearBar()) { AskMilk(); }

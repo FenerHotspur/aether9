@@ -194,6 +194,20 @@ struct FA9HeliParts
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Loop[2];
 };
 
+/** SILO-4'ün uyanışı (A9ExpeditionWake.cpp): vana, hava, yükselteç, anons. */
+USTRUCT()
+struct FA9SiloWake
+{
+	GENERATED_BODY()
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Part[7];           // vana, çark, ibre, kutu, kol, direk, mikrofon
+	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> Beacon;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Hiss;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Hum;
+	float Turn = 0.f, Air = 0.f, Box = -1.f, Throw = 0.f, Wait = 0.f, Next = 0.f, Test = 0.f;
+	int32 Line = -1;
+	uint32 Said = 0;
+};
+
 /** Denizden kurtarma (A9ExpeditionRecovery.cpp). Yerler tünel ekseninde, metre. */
 USTRUCT()
 struct FA9Rescue
@@ -766,6 +780,17 @@ private:
 	bool NearSiloHatch() const;
 	void TurnSiloHatch();                     // tepe kapağını açar ya da kapatır
 	void TickSiloHatch(float Dt);
+	// ---- SILO-4 uyanıyor (A9ExpeditionWake.cpp)
+	void BuildWake();
+	void ClearWake();
+	void TickWake(float Dt);
+	void PoseWake();
+	bool UseWake();
+	int32 NearWake() const;                  // 1 vana, 2 şalter kutusu, 3 mikrofon
+	const TCHAR* WakeHint() const;
+	float WakeLamps() const;
+	FString WakeTest(int32 K);
+	UPROPERTY(Transient) FA9SiloWake Wake;
 	FString SiloTest(int32 K);                // sınama: 0 zemin, 1-2 balkon, 5 kapak, 6 kapak hemen açık
 	bool bSiloDown = false;
 	// Dokunulan aletler ve sayım panosu

@@ -685,6 +685,15 @@ void AA9ExpeditionController::BuildSite()
 			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkCekici"), Pad, FTransform(FRotator(0.0, 12.0, 0.0), FVector(17.0, 8.6, 0.06) * 100.0));
 			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkAzot"), Pad, FTransform(FRotator(0.0, 12.0, 0.0), FVector(14.35, 8.04, 0.06) * 100.0));
 			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkMerdiven"), Pad, FTransform(FRotator(0.0, -65.0, 0.0), FVector(-14.5, 5.0, 0.06) * 100.0));
+			// saha kiti (a9_mk_kit.py Cev): hoparlör direği, yolu kesen iki bariyer, park yeri taşları
+			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkSiren"), Pad, FTransform(FRotator(0.0, 25.0, 0.0), FVector(-17.5, 11.5, 0.02) * 100.0));
+			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkBariyer"), Pad, FTransform(FRotator(0.0, 80.0, 0.0), FVector(20.6, 3.4, 0.06) * 100.0));
+			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkBariyer"), Pad, FTransform(FRotator(0.0, 97.0, 0.0), FVector(20.9, 1.2, 0.06) * 100.0));
+			for (int32 i = 0; i < 3; ++i) { AddMesh(FString(EdMesh) + TEXT("SM_HV_MkBeton"), Pad, FTransform(FRotator(0.0, 102.0, 0.0), FVector(19.2 + 0.1 * i, 7.6 + 2.6 * i, 0.06) * 100.0)); }
+		}
+		for (const double X : { 112.4, 127.6 })      // Hangar B'nin araç kapısı: iki sarı duba
+		{
+			if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_HV_MkDuba"), Site, FTransform(FRotator(0.0, 260.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(X, -55.2).GetRotated(260.0)), 0.12) * 100.0))) { C->SetCullDistance(16000.f); }
 		}
 		MessHouse = Place(TEXT("Postane"), 36.0, 62.0, 0.12, -90.0);                     // 7. kasaba
 		Place(TEXT("Bayrak"), 38.4, 51.3, 9.0, -20.0);
