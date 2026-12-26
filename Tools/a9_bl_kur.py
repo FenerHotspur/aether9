@@ -1,9 +1,9 @@
 # BALIK TUTMA (Tools/a9_bl_takim.py, a9_bl_ses.py): malzemeler, modeller, sesler.  Rapor: Saved/A9_BL_Kur.json
 import unreal
 _p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_t=open(_p+'Tools/a9_tn_kur.py',encoding='utf-8').read()
-exec(_t[:_t.index("@adim('Malzemeler')")]);R['hata']=[]
+_TN=_t;exec(_t[:_t.index("@adim('Malzemeler')")]);R['hata']=[]
 def kaydet(): json.dump(R,open(P+'Saved/A9_BL_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
-UL=unreal.MaterialShadingModel.MSM_UNLIT;KD=P+'Kaynak_Varliklar/Paket/Balik/';_l=next(s for s in _t.split('\n') if s.startswith("    CEV='"));exec(_l.strip())
+UL=unreal.MaterialShadingModel.MSM_UNLIT;KD=P+'Kaynak_Varliklar/Paket/Balik/';_l=next(s for s in _TN.split('\n') if s.startswith("    CEV='"));exec(_l.strip())
 @adim('Balik malzemeleri')
 def _():
     T={}
