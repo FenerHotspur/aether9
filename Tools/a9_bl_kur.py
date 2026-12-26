@@ -7,18 +7,18 @@ UL=unreal.MaterialShadingModel.MSM_UNLIT;KD=P+'Kaynak_Varliklar/Paket/Balik/';_l
 @adim('Balik malzemeleri')
 def _():
     T={}
-    for n,b in(('Takim',4096),('Balik',2048)):
+    for n,b in(('Takim',4096),('Balik',2048),('Polis',1024)):
         t=iceri(KD+'T_BL_%s.png'%n,'Textures','T_BL_'+n)
         for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,compression_no_alpha=False,max_texture_size=b).items(): t.set_editor_property(k,v)
         eal.save_loaded_asset(t);T[n]=t
     par=lambda m,ad,i,v=0.:m.n('ScalarParameter',parameter_name=ad,default_value=v,use_custom_primitive_data=True,primitive_data_index=i)
     def yerel(m,o): tr=m.n('Transform',transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL,transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD);unreal.MaterialEditingLibrary.connect_material_expressions(o,'',tr,'');m.cik(tr,'MP_WORLD_POSITION_OFFSET')
-    for ad in('Takim','Olta','Kucuk','Balik'):
+    for ad in('Takim','Olta','Kucuk','Polis','Balik'):
         ek=dict(blend_mode=unreal.BlendMode.BLEND_MASKED) if ad=='Balik' else {}
-        m=Mat('M_BL_'+ad,'Materials',two_sided=True,**ek);s=m.n('TextureSample',texture=T['Balik' if ad=='Balik' else 'Takim']);nw=m.n('PixelNormalWS')
+        m=Mat('M_BL_'+ad,'Materials',two_sided=True,**ek);s=m.n('TextureSample',texture=T[ad if ad in T else 'Takim']);nw=m.n('PixelNormalWS')
         m.cik(m.h('return s.rgb*.95;',s=(s,'RGBA')),'MP_BASE_COLOR');m.cik(m.n('Constant',r=0.),'MP_METALLIC')
         r=m.h('return .20;' if ad=='Balik' else 'return lerp(.08,.95,s.a);',M1,s=(s,'RGBA'));m.cik(r,'MP_ROUGHNESS')
-        if ad=='Takim':      # köşe rengi pişmiş ışıktır: R gök payı, G yerden seken güneş, B yakın köşe
+        if ad in('Takim','Polis'):      # köşe rengi pişmiş ışıktır: R gök payı, G yerden seken güneş, B yakın köşe
             ORT='float3 is2=vc.rgb*vc.rgb;float3 am=(lerp(float3(.29,.40,.60),float3(.026,.036,.068),Safak.x)*(.10+.87*is2.r)+float3(.40,.345,.215)*is2.g*(1.-Safak.x))*lerp(.42,1.,is2.b);';g=dict(vc=m.n('VertexColor'));YA='cv*=lerp(.25,1.,is2.r);'
         else: ORT='float3 am=lerp(float3(.30,.40,.56),float3(.026,.036,.068),Safak.x)*(.42+.30*nw.z)*1.22+float3(.20,.18,.12)*(1.-nw.z)*.5*(1.-Safak.x);';g={};YA=''
         PAR='.05+.95*fz' if ad=='Balik' else 'lerp(.05+.95*fz,.008+.08*fz,s.a)'
@@ -32,7 +32,7 @@ def _():
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['mesh']=[]
     for f in sorted(os.listdir(KD)):
         if f[-4:]!='.fbx': continue
-        n=f[:-4];x=iceri(KD+f,'Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);ma=eal.load_asset(G+'Materials/M_BL_'+('Balik' if 'Balik' in n else 'Takim' if n in('SM_BL_Takim','SM_BL_Tekne') else 'Olta' if n=='SM_BL_Olta' else 'Kucuk'))
+        n=f[:-4];x=iceri(KD+f,'Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);ma=eal.load_asset(G+'Materials/M_BL_'+('Balik' if 'Balik' in n else 'Takim' if n in('SM_BL_Takim','SM_BL_Tekne') else 'Olta' if n=='SM_BL_Olta' else 'Polis' if n=='SM_BL_Polis' else 'Kucuk'))
         for i in range(len(x.static_materials)): x.set_material(i,ma)
         if not ma: R['hata'].append('malzeme yok '+n)
         sms.remove_collisions(x);eal.save_loaded_asset(x);b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),sms.has_vertex_colors(x),str(b.min),str(b.max)])

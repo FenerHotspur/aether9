@@ -17,7 +17,7 @@ namespace
 {
 	constexpr double WheelBase = -2.95, WheelRadius = 0.34, WheelSide = 0.80;
 	constexpr double RoadA = -158.0, RoadB = 264.0, LaneY = 1.95, Limit = 11.1;      // 25 mil/saat
-	constexpr int32 MoverMost = 3;
+	constexpr int32 MoverMost = 4, CopCar = 3;
 	FTransform CarFrame(const FVector2D& P, double Turn, double Up)
 	{
 		const FVector W = A9Base::TownOut(P.X, P.Y, Up);
@@ -67,14 +67,16 @@ void AA9ExpeditionController::BuildTownCars()
 {
 	SedanBody = Pool(this, Tunnel, TEXT("SM_DV_Sedan"));
 	SedanWheel = Pool(this, Tunnel, TEXT("SM_DV_SedanTeker"));
+	CopTop = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_BL_Polis"), Tunnel, FTransform::Identity, false);
+	if (!CopTop) { UE_LOG(LogA9TownCar, Error, TEXT("[A9] EKSIK MODEL: SM_BL_Polis")); }
 	TownMove.Reset();
 	if (!SedanBody || !SedanWheel) { return; }
-	const int32 Paint[MoverMost] = { 1, 0, 2 };
-	const double Start[MoverMost] = { -60.0, 150.0, 210.0 };
+	const int32 Paint[MoverMost] = { 1, 0, 2, 7 };      // 7: devriye arabası
+	const double Start[MoverMost] = { -60.0, 150.0, 210.0, 40.0 };
 	for (int32 i = 0; i < MoverMost; ++i)
 	{
 		FA9TownCar& C = TownMove.AddDefaulted_GetRef();
-		C.bHome = i != 1; C.X = Start[i]; C.V = Limit * 0.8f;
+		C.bHome = i == 0 || i == 2; C.X = Start[i]; C.V = Limit * 0.8f;
 		C.Id = AddSedan(C.X, C.bHome ? -LaneY : LaneY, C.bHome ? 0.0 : 180.0, Paint[i]);
 	}
 }
@@ -93,6 +95,7 @@ void AA9ExpeditionController::ClearTownCars()
 		for (TObjectPtr<UStaticMeshComponent>& L : C.Lamp) { if (L) { L->DestroyComponent(); L = nullptr; } }
 	}
 	TownMove.Reset();
+	if (CopTop) { CopTop->DestroyComponent(); CopTop = nullptr; }
 	if (TownBeam) { TownBeam->DestroyComponent(); TownBeam = nullptr; }
 	if (TownNose) { TownNose->DestroyComponent(); TownNose = nullptr; }
 	if (SedanBody) { SedanBody->DestroyComponent(); SedanBody = nullptr; }
@@ -143,6 +146,7 @@ void AA9ExpeditionController::TickTownCars(float Dt)
 		Body.SetRotation(Flat.GetRotation() * FRotator(C.Dive, 0.0, 0.0).Quaternion());
 		FTransform W[4]; WheelsOf(Flat, C.Roll, W);
 		if (bEnd) { C.Rest = 5.f + 4.f * i; const FTransform None(FQuat::Identity, Flat.GetLocation(), FVector::ZeroVector); Body = None; for (FTransform& X : W) { X = None; } QuietTownCar(C); }
+		if (i == CopCar && CopTop) { CopTop->SetRelativeTransform(Body); CopTop->SetVisibility(!bEnd); }
 		SedanBody->UpdateInstanceTransform(C.Id, Body, false, i == TownMove.Num() - 1, true);
 		for (int32 k = 0; k < 4; ++k) { SedanWheel->UpdateInstanceTransform(C.Id * 4 + k, W[k], false, i == TownMove.Num() - 1 && k == 3, true); }
 		const double Far = FVector2D::Distance(P, Me);

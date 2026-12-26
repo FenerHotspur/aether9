@@ -140,3 +140,11 @@ T|I don't mind the dark. [.8] I mind falling over in it, in front of somebody wi
 T|I have walked since I was one year old. [1.0] And now somebody is watching. [.8] Left. [.6] Then the other one.|Jeg har gået, siden jeg var et år gammel. [1.0] Og nu er der nogen, der kigger. [.8] Venstre. [.6] Så den anden.|Bir yaşımdan beri yürüyorum. [1.0] Şimdi de biri bakıyor. [.8] Sol. [.6] Sonra öbürü.
 @engine
 T|This one pushes a hundred tons. [.9] And somebody put it on little wheels. [.8] We have the same ones under the television.|Den her skubber hundrede tons. [.9] Og nogen har sat den på små hjul. [.8] Vi har de samme under fjernsynet.|Bu motor yüz tonu iter. [.9] Biri de altına minik tekerlekler takmış. [.8] Aynısı bizim televizyonun altında var.
+@fishwait
+T|I like fishing. [.9] It's the only job where nothing happening means you're doing it right.|Jeg kan godt lide at fiske. [.9] Det er det eneste arbejde, hvor det betyder, at man gør det rigtigt, når der ikke sker noget.|Balık tutmayı severim. [.9] Hiçbir şey olmamasının işi doğru yaptığın anlamına geldiği tek iş bu.
+@fishbig
+T|Look at you. [.9] You've been busy too.|Se dig lige. [.9] Du har også haft travlt.|Şuna bak hele. [.9] Sen de epey meşgulmüşsün.
+@fishsmall
+T|That's not a fish. [.8] That's a fish's nephew.|Det er ikke en fisk. [.8] Det er en fisks nevø.|Bu balık değil. [.8] Bu, bir balığın yeğeni.
+@fishlost
+T|He had somewhere to be. [.9] I understand that.|Han skulle nå noget. [.9] Det forstår jeg godt.|Yetişmesi gereken bir yer vardı. [.9] Anlıyorum.

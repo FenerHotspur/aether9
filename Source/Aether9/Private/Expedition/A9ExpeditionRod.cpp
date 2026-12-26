@@ -12,8 +12,9 @@
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Gamepad/A9Gamepad.h"
-#include "Player/A9HandSubsystem.h"
 #include "Materials/MaterialInterface.h"
+#include "Player/A9HandSubsystem.h"
+#include "Talk/A9TomVoice.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Rod, Log, All);
 
@@ -245,6 +246,7 @@ void AA9ExpeditionController::TickRod(float Dt, bool bReel, bool bReelHit, bool 
 		else
 		{
 			Rod.Bite -= Dt;
+			if (Rod.For > 9.f && !Rod.bMused) { Rod.bMused = true; UA9TomVoice::Say(this, FName(TEXT("fishwait"))); }
 			if (Rod.TapFor > 0.f) { Rod.TapFor -= Dt; Sink = 0.028 * FMath::Sin(UE_DOUBLE_PI * FMath::Clamp(Rod.TapFor / 0.22, 0.0, 1.0)); }
 			if (Rod.Bite <= 0.f)
 			{
@@ -319,9 +321,9 @@ void AA9ExpeditionController::TickRod(float Dt, bool bReel, bool bReelHit, bool 
 		if (Rod.Strain > 0.10f)
 		{
 			PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_BL_Kopma"), 0.55f); UE_LOG(LogA9Rod, Display, TEXT("[A9] OLTA misina koptu: %.0f N (dugum %.0f), %.1f sn"), Peak, KnotAt, Rod.For);
-			Rod.Float = Tip - FVector(0.0, 0.0, 0.42); Rod.FloatV = Along * 2.0; Next(Ready); break;
+			Rod.Float = Tip - FVector(0.0, 0.0, 0.42); Rod.FloatV = Along * 2.0; UA9TomVoice::Say(this, FName(TEXT("fishlost"))); Next(Ready); break;
 		}
-		if (Rod.Slack > 2.4f && Rod.For > 1.5f) { UE_LOG(LogA9Rod, Display, TEXT("[A9] OLTA igne dustu: misina gevsek kaldi, %.1f sn"), Rod.For); Next(Home); break; }
+		if (Rod.Slack > 2.4f && Rod.For > 1.5f) { UE_LOG(LogA9Rod, Display, TEXT("[A9] OLTA igne dustu: misina gevsek kaldi, %.1f sn"), Rod.For); UA9TomVoice::Say(this, FName(TEXT("fishlost"))); Next(Home); break; }
 		if (Near < 2.1 && Rod.Stamina <= 0.42)
 		{
 			++Rod.Caught; Rod.Best = FMath::Max(Rod.Best, static_cast<float>(M));
@@ -338,9 +340,10 @@ void AA9ExpeditionController::TickRod(float Dt, bool bReel, bool bReelHit, bool 
 		const FVector Rest = RodEye + Fwd * (0.62 + 0.55 * L) - Right * 0.16 + FVector(0.0, 0.0, 0.5 * L - 0.12);
 		Rod.Prey = FMath::Lerp(Rod.From, Rest, In) + FVector(0.0, 0.0, 0.35 * FMath::Sin(UE_DOUBLE_PI * In)) + Right * 0.02 * FMath::Sin(Rod.For * 2.3f);
 		Rod.Pull = 0.6 * Kinds[Rod.Kind].Mass * RodG * In; Rod.Float = Rod.Prey + (Tip - Rod.Prey).GetSafeNormal() * 0.16;
+		if (Rod.For > 2.2f && !Rod.bSaid) { Rod.bSaid = true; UA9TomVoice::Say(this, Kinds[Rod.Kind].Mass * Rod.Size > 1.0 ? FName(TEXT("fishbig")) : FName(TEXT("fishsmall"))); }
 		Rod.Drip -= Dt;
 		if (Rod.Drip <= 0.f && Rod.For > 1.f && Rod.For < 9.f) { Rod.Drip = FMath::FRandRange(0.25f, 0.9f); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_BL_Plop"), 0.025f, FMath::FRandRange(1.6f, 2.2f)); }
-		if (bReelHit && Rod.For > 1.2f) { Rod.FloatV = Fwd * 2.6 + FVector(0.0, 0.0, 1.0); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_BL_Tik"), 0.2f, 1.2f); Next(LetGo); }
+		if (bReelHit && Rod.For > 1.2f) { Rod.FloatV = Fwd * 2.6 + FVector(0.0, 0.0, 1.0); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_BL_Tik"), 0.2f, 1.2f); Rod.bSaid = false; Next(LetGo); }
 		break;
 	}
 	case LetGo:
