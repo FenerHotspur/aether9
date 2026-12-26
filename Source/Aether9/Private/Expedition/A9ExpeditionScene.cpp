@@ -247,7 +247,7 @@ void AA9ExpeditionController::AimSun()
 {
 	UDirectionalLightComponent* Sun = Cast<UDirectionalLightComponent>(SunLight.Get());
 	if (!Sun) { return; }
-	const float High = CVarBaseSun.GetValueOnGameThread();
+	const float High = AtHome() && CVarBaseSun.GetValueOnGameThread() > 0.f ? FMath::Lerp(11.f, 1.5f, HomeHour()) : CVarBaseSun.GetValueOnGameThread();      // evde akşamdır: güneş alçakta
 	const double Low = Phase <= EA9ExPhase::Ascent && High > 0.f ? 1.0 - FMath::SmoothStep(3000.0, 90000.0, Sim.EarthAltitude()) : 0.0;
 	const FVector Pad = FRotator(High, SunHome.Rotation().Yaw, 0.0).Vector();
 	const FVector New = FMath::Lerp(SunHome, Pad, Low).GetSafeNormal();
@@ -1461,6 +1461,7 @@ void AA9ExpeditionController::TickDawn()
 	if (Morning < 0) { static int32 Seen = 0; Morning = (Seen++ + 1) % 2; UE_LOG(LogA9Expedition, Display, TEXT("[A9] Kalkış sabahı: %s"), Morning ? TEXT("gündüz") : TEXT("şafak")); }
 	const bool bDayTime = Morning == 1 && !bClearDawn && CVarDawn.GetValueOnGameThread() < 0.f && CVarSky.GetValueOnGameThread() == 0;
 	if (bDayTime && Phase <= EA9ExPhase::Ascent) { Want = 0.f; }
+	if (AtHome() && CVarDawn.GetValueOnGameThread() < 0.f) { Want = FMath::Max(Want * 0.f, FMath::SmoothStep(0.45f, 1.f, HomeHour())); }
 	Dawn = Want;
 	bFairDay = bDayTime && Phase <= EA9ExPhase::Ascent;
 	SetParam(TEXT("Safak"), Dawn);
@@ -1507,13 +1508,13 @@ void AA9ExpeditionController::TickDawn()
 		SetParam(TEXT("Saha"), FLinearColor(O.X, O.Y, O.Z));
 		SetParam(TEXT("Alev"), FLinearColor(F.X, F.Y, F.Z));
 	}
-	if (ULightComponent* L = SunLight.Get(); L && !FMath::IsNearlyEqual(DawnSet, Dawn, 0.002f))
+	if (ULightComponent* L = SunLight.Get(); L && !FMath::IsNearlyEqual(DawnSet, Dawn + (AtHome() ? 2.f + HomeHour() : 0.f), 0.002f))
 	{
-		DawnSet = Dawn;
+		DawnSet = Dawn + (AtHome() ? 2.f + HomeHour() : 0.f);
 		const float K = FMath::Pow(1.f - Dawn, 1.5f);
 		L->SetIntensity(SunFull * K);
 		// Sabah güneşi hava içinden geçer: Dünya'da ışık Ay'dakinden sıcaktır, gölge gökten mavi kalır.
-		L->SetLightColor(FMath::Lerp(SunTint * FLinearColor(1.f, 0.94f, 0.83f), FLinearColor(1.f, 0.52f, 0.22f), FMath::Min(Dawn * 1.3f, 1.f)));
+		L->SetLightColor(FMath::Lerp(SunTint * FLinearColor(1.f, 0.94f, 0.83f), FLinearColor(1.f, 0.52f, 0.22f), FMath::Min(FMath::Max(Dawn * 1.3f, AtHome() ? 0.42f + 0.4f * HomeHour() : 0.f), 1.f)));
 		if (UA9CabinSubsystem* Cabin = GetWorld()->GetSubsystem<UA9CabinSubsystem>()) { Cabin->SetSunScale(K); }
 	}
 }

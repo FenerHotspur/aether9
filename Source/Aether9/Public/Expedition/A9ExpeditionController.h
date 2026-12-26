@@ -81,6 +81,11 @@ namespace A9Base
 	double TrailUp(double X, double Y);
 	int TrailKind(double X, double Y);
 	bool TrailFree(double X, double Y, double Grow);
+	bool InHome(double X, double Y);          // eve giden yol ve ev (A9ExpeditionHome.cpp)
+	double HomeUp(double X, double Y);
+	bool HomeFree(double X, double Y, double Grow);
+	int HomeKind(double X, double Y);
+	bool HomeRoadAt(double X, double Y);
 	double TrailAlong(double X, double Y);
 	/** Yürünen yüzey: arazi, döşeme ya da kaldırım (m). */
 	double FloorUp(double X, double Y);
@@ -432,6 +437,22 @@ private:
 	void BuildTrail();
 	void ClearTrail();
 	void LayTrail(double S);
+	// ---- Thomas'ın evi (A9ExpeditionHome.cpp)
+	void BuildHome();
+	void ClearHome();
+	void LayHome(double X);
+	void PassHome(bool bOut);
+	void TickHome(float Dt);
+	void PutAtHome(double X, double Y);
+	bool AtHome() const;
+	float HomeHour() const;
+	FString HomeText() const;
+	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> HomeRow;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HomePart;
+	UPROPERTY(Transient) TArray<TObjectPtr<UAudioComponent>> HomeLoop;
+	bool bHomeOut = false;
+	float HomeMove = 0.f, HomeFor = 0.f;
+	int32 HomeTile = -1000;
 	void PassTrail(bool bOut);
 	void TickTrail(float Dt);
 	void PutOnTrail(double S, double W);
