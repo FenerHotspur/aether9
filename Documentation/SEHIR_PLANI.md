@@ -31,5 +31,14 @@ RX 560X 4 GB, 47-60 FPS, Lumen ve Nanite yok. Ana cadde: en çok 60 bin üçgen,
 ## Dönem notu
 Resimdeki polis arabası 1972, servis aracı 1970'ler tarifli. Oyun 1969'da: biçimleri 1966-69'a çekilir, marka yoktur.
 
-## Durum
-Plan yazıldı. Hiçbir parça henüz oyunda değil.
+## Durum (26 Aralık 2026, 16:46)
+| Parça | Durum |
+|---|---|
+| Ana cadde, dükkânlar, sokak eşyası, tabelalar | oyunda görüldü |
+| Trafik, park etmiş arabalar, insanlar | oyunda görüldü |
+| Gardenia Lane (8 ev) | oyunda görüldü, gündüz ve akşam; çimeni düzeltiliyor |
+| Halcyon Park ve kafe köşesi (Kafe, Tuğla, Sinema) | kuruldu, geçerli kare henüz yok |
+| Devriye arabası | derlendi, görülmedi |
+| Oyuncunun çevresinde canlı çimen | derlendi, görülmedi |
+| Kilise (çanı üç kişi için üç kez çalar), ilkokul ve bahçesi, sağlık ocağı, itfaiye | model ve kod yazıldı, derlenmedi |
+| Girilebilir lokanta ve bakkal, telefon, sokak müzisyenleri, kıyı ve iskele, mühendislik ve depo semti, yıllara göre değişim | YAPILMADI |

@@ -4,6 +4,9 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Sound/SoundBase.h"
+#include "Sound/SoundAttenuation.h"
+#include "Kismet/GameplayStatics.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -32,6 +35,8 @@ namespace
 		{ TEXT("SM_DV_TbDiner"), 67.0, 14.35, 4.36, 0.0, false, 16000.f }, { TEXT("SM_DV_TbMotel"), 79.6, 13.2, 0.0, 0.0, true, 26000.f }, { TEXT("SM_DV_TbAuto"), 28.0, -13.96, 5.62, 180.0, false, 16000.f },
 		{ TEXT("SM_TN_Van"), 24.5, -17.6, 0.02, 90.0, true, 12000.f }, { TEXT("SM_KB_Park"), 0.0, 0.0, 0.0, 0.0, true, 16000.f }, { TEXT("SM_KB_ParkCim"), 0.0, 0.0, 0.0, 0.0, false, 0.f },
 		{ TEXT("SM_KB_Kafe"), 117.2, -10.45, 0.01, 180.0, true, 0.f }, { TEXT("SM_KB_Tugla"), 106.6, -10.45, 0.01, 180.0, true, 0.f }, { TEXT("SM_KB_Sinema"), 96.3, -10.45, 0.01, 180.0, true, 0.f }, { TEXT("SM_KB_Kose"), 0.0, 0.0, 0.0, 0.0, true, 18000.f },
+		// kilise, ilkokul, sağlık ocağı, itfaiye ve okul bahçesi (Tools/a9_kb_kamu.py)
+		{ TEXT("SM_KB_Kilise"), 172.0, 17.5, 0.0, 0.0, true, 0.f }, { TEXT("SM_KB_Okul"), 208.0, 19.0, 0.0, 0.0, true, 0.f }, { TEXT("SM_KB_Klinik"), 146.0, -16.0, 0.0, 180.0, true, 0.f }, { TEXT("SM_KB_Itfaiye"), 174.0, -14.0, 0.0, 180.0, true, 0.f }, { TEXT("SM_KB_KamuYer"), 0.0, 0.0, 0.0, 0.0, true, 0.f },
 		// Gardenia Lane: ana cadde kasabaya girmeden evlerin arasından geçer (Tools/a9_kb_evler.py)
 		{ TEXT("SM_KB_EvA"), -24.0, 15.0, 0.0, 0.0, true, 0.f }, { TEXT("SM_KB_EvC"), -47.0, 15.0, 0.0, 0.0, true, 0.f }, { TEXT("SM_KB_EvB"), -71.0, 15.0, 0.0, 0.0, true, 0.f }, { TEXT("SM_KB_EvD"), -95.0, 15.0, 0.0, 0.0, true, 0.f }, { TEXT("SM_KB_EvD"), -21.0, -15.0, 0.0, 180.0, true, 0.f }, { TEXT("SM_KB_EvB"), -45.0, -15.0, 0.0, 180.0, true, 0.f }, { TEXT("SM_KB_EvC"), -68.0, -15.0, 0.0, 180.0, true, 0.f }, { TEXT("SM_KB_EvA"), -92.0, -15.0, 0.0, 180.0, true, 0.f }, { TEXT("SM_KB_Bahce"), 0.0, 0.0, 0.0, 0.0, true, 20000.f } };      // parkın karşısındaki köşe (Tools/a9_kb_kose.py)
 	// Halcyon Park (Tools/a9_pk_park.py, a9_pk_agac.py ile aynı yerler): kıvrılan yol, meydan, lambalar, banklar, ağaçlar
@@ -56,6 +61,10 @@ namespace
 		{ 21.5, 34.5, -24.1, -18.9 }, { 26.8, 29.2, -19.0, -13.9 }, { 21.4, 23.1, -19.0, -13.9 }, { 33.0, 34.6, -19.0, -13.9 }, { 44.3, 51.7, -26.6, -20.95 }, { 68.0, 76.0, -19.5, -10.45 }, { 78.7, 88.3, -19.5, -10.45 },
 		{ 53.9, 54.9, 9.4, 10.4 }, { 46.2, 47.0, -15.8, -15.0 }, { 49.0, 49.8, -15.8, -15.0 }, { 44.3, 44.5, -15.5, -15.3 }, { 51.5, 51.7, -15.5, -15.3 }, { 76.8, 82.4, 13.0, 14.4 }, { 41.3, 41.9, 8.0, 8.6 }, { 22.6, 26.4, -20.6, -15.0 },
 		{ 112.35, 122.15, -22.5, -10.35 }, { 101.0, 112.2, -22.5, -10.3 }, { 91.6, 101.0, -26.5, -10.4 }, { 123.7, 126.4, -19.6, -13.2 }, { 124.3, 124.9, -9.6, -9.0 }, { 125.5, 127.0, -10.0, -9.0 }, { 127.9, 128.1, -12.3, -12.1 }, { 127.9, 128.1, -20.9, -20.7 }, { 95.3, 95.7, -8.35, -7.95 }, { 123.2, 123.6, -8.35, -7.95 },
+		{ 167.6, 176.4, 17.35, 33.65 }, { 170.3, 173.7, 13.9, 17.5 }, { 166.4, 168.8, 7.3, 7.5 }, { 190.0, 226.0, 18.9, 28.6 }, { 193.8, 197.7, 14.7, 15.2 }, { 186.5, 186.7, 8.5, 8.7 },      // kilise, levhası, okul, bisiklet demiri, bayrak
+		{ 138.8, 153.2, -25.2, -15.9 }, { 134.2, 134.4, -16.5, -16.3 }, { 134.2, 134.4, -22.1, -21.9 }, { 148.3, 153.1, -15.7, -14.8 }, { 166.4, 181.6, -27.1, -13.9 }, { 183.0, 185.4, -7.3, -7.1 },      // sağlık ocağı, itfaiye
+		{ 229.4, 236.4, 7.95, 8.05 }, { 239.6, 247.0, 7.95, 8.05 }, { 246.95, 247.05, 8.0, 30.0 }, { 229.5, 247.0, 29.95, 30.05 }, { 229.45, 229.55, 8.0, 30.0 }, { 236.8, 239.2, 13.0, 15.4 }, { 231.4, 231.8, 22.0, 24.0 }, { 236.2, 236.6, 22.0, 24.0 },
+		{ 242.3, 242.9, 19.5, 24.1 }, { 231.35, 233.05, 9.0, 9.4 }, { 243.75, 245.45, 9.0, 9.4 },      // okul bahçesi: çit, roket demiri, salıncak, kaydırak, banklar
 		{ -28.60, -19.40, 15.00, 23.30 }, { -25.10, -23.00, 13.90, 15.00 }, { -52.70, -42.90, 14.20, 22.70 }, { -39.35, -39.15, 15.00, 15.20 }, { -39.35, -39.15, 17.60, 17.80 }, { -43.00, -39.10, 20.50, 22.70 }, { -75.60, -66.40, 15.00, 23.30 }, { -72.00, -69.90, 13.90, 15.00 }, { -99.10, -89.30, 14.20, 22.70 }, { -102.85, -102.65, 15.00, 15.20 }, { -102.85, -102.65, 17.60, 17.80 }, { -102.90, -99.00, 20.50, 22.70 }, { -26.70, -16.90, -22.70, -14.20 }, { -13.35, -13.15, -15.20, -15.00 }, { -13.35, -13.15, -17.80, -17.60 }, { -17.00, -13.10, -22.70, -20.50 }, { -49.60, -40.40, -23.30, -15.00 }, { -46.10, -44.00, -15.00, -13.90 }, { -72.10, -62.30, -22.70, -14.20 }, { -75.85, -75.65, -15.20, -15.00 }, { -75.85, -75.65, -17.80, -17.60 }, { -75.90, -72.00, -22.70, -20.50 }, { -96.60, -87.40, -23.30, -15.00 }, { -93.00, -90.90, -15.00, -13.90 } };      // son satırlar: Gardenia Lane evleri, basamakları ve sundurma direkleri
 	// Park etmiş arabalar: yer, yön (0 = eve doğru), boya
 	struct FTownCar { double X, Y, Yaw; int32 Paint; bool bSedan = false; };
@@ -82,7 +91,7 @@ namespace A9Base
 	bool TownFree(double X, double Y, double Grow)
 	{
 		const FVector2D T = TownIn(X, Y);
-		if (T.X < -162.0 || T.X > 268.0 || FMath::Abs(T.Y) > (T.X > -108.0 && T.X < 130.0 ? 34.0 : 9.0) - Grow) { if (!InPark(T.X, T.Y, Grow)) { return false; } }
+		if (T.X < -162.0 || T.X > 268.0 || FMath::Abs(T.Y) > (T.X > -108.0 && T.X < 252.0 ? 34.0 : 9.0) - Grow) { if (!InPark(T.X, T.Y, Grow)) { return false; } }
 		if (T.Y > 9.0 && T.X > 106.0)
 		{
 			for (const FVector& R : ParkRound) { if (FVector2D::Distance(T, FVector2D(R)) < R.Z + Grow) { return false; } }
@@ -106,6 +115,11 @@ namespace A9Base
 		// bahçelerdeki beton yollar (araba ve ev yolu): orta çizgi, yarı genişlik, bittiği yer (Tools/a9_kb_evler.py, YER)
 		static const double Paved[][3] = { { -30.60, 1.47, 18.0 }, { -24.28, 0.55, 13.8 }, { -41.00, 1.47, 20.4 }, { -45.55, 0.55, 13.8 }, { -64.40, 1.47, 18.0 }, { -70.72, 0.55, 13.8 }, { -101.00, 1.47, 20.4 }, { -96.45, 0.55, 13.8 }, { -15.00, 1.47, -20.4 }, { -19.55, 0.55, -13.8 }, { -51.60, 1.47, -18.0 }, { -45.28, 0.55, -13.8 }, { -74.00, 1.47, -20.4 }, { -69.45, 0.55, -13.8 }, { -85.40, 1.47, -18.0 }, { -91.72, 0.55, -13.8 } };
 		if (T.X < 0.0 && A > 5.9) { for (const double (&W)[3] : Paved) { if (FMath::Abs(T.X - W[0]) < W[1] && T.Y * W[2] > 0.0 && A < FMath::Abs(W[2])) { return A9Bike::Concrete; } } }
+		// ortak yapıların yolları, otoparkları ve kum bahçesi (Tools/a9_kb_kamu.py, yer)
+		struct FTownGround { double X0, X1, Y0, Y1; int Kind; };
+		static const FTownGround Ground[] = { { 171.0, 173.0, 4.6, 13.9, A9Bike::Concrete }, { 176.8, 184.6, 4.6, 27.0, A9Bike::Gravel }, { 206.8, 209.2, 4.6, 14.4, A9Bike::Concrete }, { 191.0, 204.0, 4.6, 12.0, A9Bike::Asphalt }, { 189.2, 226.8, 14.4, 29.8, A9Bike::Concrete },
+			{ 145.0, 147.0, -14.6, -4.6, A9Bike::Concrete }, { 132.4, 139.0, -23.0, -4.6, A9Bike::Asphalt }, { 149.0, 157.0, -13.0, -4.6, A9Bike::Asphalt }, { 138.4, 153.6, -25.6, -14.5, A9Bike::Concrete }, { 164.6, 181.4, -14.0, -4.6, A9Bike::Concrete }, { 230.5, 246.0, 9.0, 28.0, A9Bike::Sand } };
+		if (T.X > 130.0 && T.X < 250.0) { for (const FTownGround& G : Ground) { if (T.X > G.X0 && T.X < G.X1 && T.Y > G.Y0 && T.Y < G.Y1) { return G.Kind; } } }
 		return T.X > 9.0 && T.X < 121.0 && A < 33.0 ? A9Bike::Gravel : A9Bike::Grass;
 	}
 	bool TownRoadAt(double X, double Y) { const FVector2D T = TownIn(X, Y); return FMath::Abs(T.Y) < (T.X > -6.0 && T.X < 126.0 ? 7.6 : 4.5); }
@@ -207,9 +221,39 @@ void AA9ExpeditionController::ClearTown()
 	ParkGreen.Reset();
 }
 
+void AA9ExpeditionController::TickBell(float Dt)
+{
+	// Kilisenin çanı: yoldaki üç kişi için üç vuruş. Düzenli değil; papaz aklına geldikçe çalar. Ses, kuleden buraya gelene kadar geçen süre kadar geç duyulur.
+	BellIn -= Dt;
+	if (BellIn > 0.f || !Tunnel) { return; }
+	const FVector Tower = Tunnel->GetComponentTransform().TransformPosition(TownPlace(172.0, 16.3, 0.0, 9.1).GetLocation());
+	const float Late = Camera ? static_cast<float>(FVector::Dist(Tower, Camera->GetComponentLocation()) / 34300.0) : 0.f;
+	if (BellLeft <= 0) { BellLeft = 3; BellIn = 0.4f + Late; return; }
+	if (!BellFar)
+	{
+		BellFar = NewObject<USoundAttenuation>(this);
+		BellFar->Attenuation.bAttenuate = true;
+		BellFar->Attenuation.bSpatialize = true;
+		BellFar->Attenuation.AttenuationShapeExtents = FVector(1800.0, 0.0, 0.0);
+		BellFar->Attenuation.FalloffDistance = 42000.f;
+		BellFar->Attenuation.bAttenuateWithLPF = true;
+		BellFar->Attenuation.LPFRadiusMin = 6000.f;
+		BellFar->Attenuation.LPFRadiusMax = 40000.f;
+		BellFar->Attenuation.LPFFrequencyAtMax = 1800.f;
+	}
+	if (USoundBase* B = LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Expedition/Audio/SW_KB_Can.SW_KB_Can"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+	{
+		UGameplayStatics::PlaySoundAtLocation(this, B, Tower, FMath::FRandRange(0.52f, 0.62f), 1.f, 0.f, BellFar);
+		UE_LOG(LogA9Town, Display, TEXT("[A9] CAN vurus, kalan %d, gecikme %.2f sn"), BellLeft - 1, Late);
+	}
+	else { UE_LOG(LogA9Town, Error, TEXT("[A9] EKSIK SES: SW_KB_Can")); BellLeft = 0; BellIn = 900.f; return; }
+	BellIn = --BellLeft > 0 ? FMath::FRandRange(3.7f, 4.3f) : FMath::FRandRange(320.f, 700.f);
+}
+
 void AA9ExpeditionController::TickTown(float Dt)
 {
 	TickTownCars(Dt);
+	TickBell(Dt);
 	const float Glow = FMath::SmoothStep(0.30f, 0.60f, Dawn);
 	for (int32 i = 0; i < TownLamp.Num(); ++i) { if (TownLamp[i]) { TownLamp[i]->SetIntensity(Glow * (i < UE_ARRAY_COUNT(ParkLamps) ? 22000.f : 70000.f)); } }      // ilk altısı parkın
 }

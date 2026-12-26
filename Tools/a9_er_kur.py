@@ -9,9 +9,10 @@ def kaydet(): json.dump(R,open(P+'Saved/A9_ER_Kur.json','w',encoding='utf-8'),en
 import hashlib
 IZF=P+'Saved/A9_Kur_Izler.json'
 try: IZ=json.load(open(IZF,encoding='utf-8'))
-except Exception: IZ={'dosya':{},'malzeme':{}}
-TOHUM=__import__('time').time()<1798300000                              # 26 Aralık 18:46'ya kadar: izi olmayan ama projede duran varlık son koşudakiyle aynı sayılır (son koşudan beri değişenler ZORLA'da)
-ZORLA={'M_DV_Sedan','M_EV_Cim','M_KB_ParkCim'}
+except Exception: IZ={'dosya':{},'malzeme2':{}}
+IZ.setdefault('malzeme2',{});IZ.pop('malzeme',None)
+TOHUM=__import__('time').time()<1798318000                              # 26 Aralık 23:46'ya kadar: izi olmayan ama projede duran varlık son koşudakiyle aynı sayılır (son koşudan beri değişenler ZORLA'da)
+ZORLA=set()
 AYNI=set();SAYI={'mal_ayni':0,'mal_yeni':0,'dosya_ayni':0,'dosya_yeni':0}
 def izyaz():
     json.dump(IZ,open(IZF+'.yeni','w',encoding='utf-8'));os.replace(IZF+'.yeni',IZF);R['iz']=dict(SAYI)
@@ -117,8 +118,8 @@ class Mat:
         if not mel.connect_material_property(e,o,getattr(unreal.MaterialProperty,p)): R['hata'].append('cikis %s %s'%(s.m.get_name(),p))
     def bit(s):
         # çağıran işlevin kendisi de ize girer: doğrudan yapılan bağlantılar kaçmasın. Aynı malzeme bir koşuda iki kez kurulursa sırası korunur.
-        k=__import__('sys')._getframe(1).f_code;iz=hashlib.md5(('\n'.join(s.iz)+k.co_code.hex()+str(k.co_names)+str([c for c in k.co_consts if not hasattr(c,'co_code')])).encode('utf-8')).hexdigest()
-        n=MSIRA.get(s.ad,0);MSIRA[s.ad]=n+1;L=IZ['malzeme'].setdefault(s.ad,[])
+        k=__import__('sys')._getframe(1).f_code;iz=hashlib.md5(('\n'.join(s.iz)+str(k.co_names)).encode('utf-8')).hexdigest()
+        n=MSIRA.get(s.ad,0);MSIRA[s.ad]=n+1;L=IZ['malzeme2'].setdefault(s.ad,[])
         if TOHUM and s.vardi and n>=len(L) and s.ad.split('/')[-1] not in ZORLA: L.append(iz)
         if n<len(L) and L[n]==iz and s.ad not in MDEGISTI: SAYI['mal_ayni']+=1;return s.m
         MDEGISTI.add(s.ad);SAYI['mal_yeni']+=1;L[n:n+1]=[iz]

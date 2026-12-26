@@ -519,6 +519,10 @@ private:
 	void BuildTown();
 	void ClearTown();
 	void TickTown(float Dt);
+	void TickBell(float Dt);
+	UPROPERTY(Transient) TObjectPtr<class USoundAttenuation> BellFar;
+	float BellIn = 45.f;
+	int32 BellLeft = 0;
 	void PutInTown(double X, double Y);
 	FString MeetPatrol(float Ahead, float Aside);
 	bool AtTown() const;
