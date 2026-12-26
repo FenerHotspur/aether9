@@ -238,3 +238,13 @@ Every row marked wrong or decorative is work, not a feature.
 - Simplifications: turning the ship is one axis only; the capsule has no wind and does not swing.
 - Alternate history: Vladimir Komarov lives in every difficulty. If the player is late, the reserve is freed automatically.
 - Tests: numbers checked outside the game; self-test written, not run yet.
+
+## Base vehicles, passing car and media (2026-12-26)
+- Vehicle sound: computed, no recordings. Engine loops follow the crank speed; tyre, brake, gear and body sounds follow speed, load and surface.
+- Passing car: classical Doppler shift for a moving source, f'/f = c / (c - v), c = 343 m/s. At 6.7 m/s this is 1.0199 closing and 0.9808 leaving. Level falls with 1/distance from 3.5 m; walls and the cab are a simple low-pass filter, not a room model.
+- Limits: no wind effect on sound, no ground reflection. The car keeps to one loop of roads and gives way.
+- Radio: two archive recordings with a known source (Kennedy, 22 October 1962; Apollo 8, 24 December 1968). The Sputnik sound is labelled reconstruction because its origin could not be verified. All other programmes are written and synthetic, and are labelled reconstruction. Sources: Kaynak_Varliklar/Paketler_2612/medya/ARSIV_KAYNAKLAR.txt.
+- Television: five film strips made from this project's own films (AI-generated pictures). Each carries the words "FILM - RECONSTRUCTION". None is historical footage.
+- Plaques: Sputnik 1 (83.6 kg, 96 min), Vostok 1 (108 min), Vostok 6 (48 orbits), Voskhod 2 (walk about 12 min), Apollo 8 (first crew in lunar orbit, 24 December 1968). Common published figures; the sixth plaque is fictional.
+- Tests: self-test "geçen araba: Doppler" and "arac: hepsi park yerinden kalkabilir" passed on 26 December (editor). Car heard only through its log values, not by ear.
+

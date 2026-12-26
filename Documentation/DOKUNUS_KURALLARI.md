@@ -9,6 +9,10 @@ Bir oda beşini de geçmeden bitmiş sayılmaz. **Görüldü** = çalışan oyun
 | ITV-01 köprü | Yazıldı (defter, fotoğraf, tornavida) | Yazıldı | Görüldü | Görüldü | Yazıldı |
 | ITV-01 yemek odası | Görüldü (poşet tutulup taşındı) | Yazıldı (folyo, kâğıt, sac) | Görüldü | Görüldü | Yazıldı |
 | ARES (MDV-04) | Yok (defter, kalem) | Yok | Görüldü | Görüldü | Yazıldı |
+| Üs: ateşleme odası | Kısmen Görüldü (yoklama, telefon değil) | Yok | Görüldü (26 Aralık) | Görüldü | Yazıldı |
+| Üs: yemekhane | Kısmen Görüldü (radyo, televizyon, gazete, kahvaltı) | Yok | Görüldü (26 Aralık) | Görüldü | Yazıldı |
+| Üs: yatakhane | Kısmen Görüldü (telefon, radyo, televizyon, gazete) | Yok | Görüldü (26 Aralık) | Görüldü | Yazıldı |
+| Üs: motor havuzu garajı | Kısmen Görüldü (araç, radyo); eşyalar tutulmuyor | Kısmen (araç) | Görüldü (26 Aralık) | Görüldü | Yazıldı |
 | Ay modülü kokpiti | Kısmen Görüldü | Yok | Görüldü | Görüldü | Yazıldı |
 | Meridian istasyonu | Yok | Yok | Görüldü | Görüldü | Yazıldı |
 

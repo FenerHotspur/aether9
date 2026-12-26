@@ -267,6 +267,17 @@ GOREVLER, KASK, REHBER, SINEMATIK (Demo_v16)
   Cold Cockpit gorevi                  Tab (kumanda: Y) panel modu; salterlere bakip tikla, sonra PRO
 
 ------------------------------------------------------------------------------
+DUNYA USSU (kalkistan once; ekranda yazi yalniz Kolay'da cikar)
+  W A S D / sol cubuk      Yuru            Fare / sag cubuk   Bak            E (A ya da X)   Kullan, bin, ac, otur
+  Araclar: minibus, yakit tankeri, servis otobusu, kamyonet (motor havuzu garajinda), bisiklet, vinc
+    W / RT  gaz    S / LT  fren, durunca geri    A D / sol cubuk  direksiyon    Bosluk / B  el freni    H / L3  korna
+    R / Y   araba radyosu    T / D-pad sag  sonraki istasyon    E / X  dur ve in
+  Radyo ve televizyon (yemekhane, yatakhane, atesleme odasi, garaj): bak, E
+    A D  kadran ya da kanal    Q / Y  orta dalga, kisa dalga    W S  ses    E / X  ac kapat    B  birak
+  Gazete: bak, E           A D / LB RB  sayfa    Q ya da B  birak
+  Telefon (yatakhane): bak, E: ev aranir          Yoklama (atesleme odasi, direktor masasi): E
+  Kahvalti: yemekhanenin servis hattinda E         Pirinc plakalar (koridor): onunde dur, bak
+
 SEFER, YUZEY YURUYUSU, KARIYER, TARIH ARSIVI (Demo_v18)
 ------------------------------------------------------------------------------
   MENU > Play Game > New Expedition      Rampadan Ay'a, yuzeyde yuruyus ve eve donus. Her asamada kaydedilir

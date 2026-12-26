@@ -26,13 +26,14 @@ Durum: **sürüyor**, **yazıldı** (oyunda görülmedi), **yarım**, **kodda yo
 | 8 | Elektronik laboratuvarı, ofis ve arşiv, yemekhane, revir, bilgisayar odası | kodda yok |
 | 9 | Yatakhane, banyo, müze, yakıt istasyonu, güvenlik kulübesi, radar tarlası | kodda yok (radar çanağı var) |
 | 10 | Otobüs: sürülebilir, içi dışı, durak | oyunda görüldü; dış boya yakından bulanık |
-| 11 | Montaj binası, ambulans, kamyonet | kodda yok |
+| 11 | Montaj binası, ambulans | kodda yok |
 | 12 | Yaşayan hava: kar ve yağmur kalkışta var; gün içinde değişen hava | yarım |
-| 12a | Radyo ve televizyon: kadran, AM ve kısa dalga, parazit, iki gerçek arşiv kaydı | yazıldı; ilk oyun resminde malzemesi siyahtı, düzeltildi, yeniden görülecek |
-| 12b | Gazete: beş sayı, üç dil, sayfa çevirme | yazıldı |
+| 12a | Radyo ve televizyon: kadran, AM ve kısa dalga, parazit, iki gerçek arşiv kaydı | oyunda görüldü; televizyonda beş film şeridi oynuyor (parlaklık düzeltildi, yeniden görülecek) |
+| 12b | Gazete: beş sayı, üç dil, sayfa çevirme | oyunda görüldü (İngilizce, Türkçe) |
 | 12c | Araç sesleri: kapı, vites, fren, el freni, hava, korna, yay, zemin, lastik, dişli | yazıldı; sahibinin kulağı bekleniyor |
-| 12d | Sürülebilir kamyonet, garaj, araç radyosu | kodda yok |
-| 12e | Kütüphane, ofis, arşiv, haberleşme odası, lobi, bar; pirinç plakalar, armalar | kodda yok |
+| 12d | Sürülebilir kamyonet, garaj, araç radyosu, geçen arabanın sesi ve kornası | oyunda görüldü; garaj tezgâhının ışığı yeniden pişti, görülecek; gece farı yok |
+| 12e | Koridorda altı pirinç plaka | yazıldı |
+| 12g | Kütüphane, ofis, arşiv, haberleşme odası, lobi, bar; armalar, çerçeveli resimler | kodda yok |
 | 12f | 20 Temmuz 1969 televizyon akşamı; gerçek Apollo 11 kaydı elde, yeri aranıyor | kodda yok |
 
 ## 2. Görevler
