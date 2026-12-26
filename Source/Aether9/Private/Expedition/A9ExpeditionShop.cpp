@@ -12,9 +12,9 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Shop, Log, All);
 namespace
 {
 	constexpr int32 Leads = 4;
-	struct FLead { const TCHAR* Name; float Volts, FullScale; const TCHAR* Sound; const TCHAR* Line; };
+	struct FShopLead { const TCHAR* Name; float Volts, FullScale; const TCHAR* Sound; const TCHAR* Line; };
 	/** Volts: ölçü aletinin gördüğü; FullScale: aletin o uçta seçili kademesi. */
-	const FLead Lead[Leads] = {
+	const FShopLead ShopLeads[Leads] = {
 		{ TEXT("28 V bus"), 28.1f, 50.f, TEXT("SW_EL_Tom_0"), TEXT("Twenty-eight volts. Flat as Florida.") },
 		{ TEXT("400 Hz inverter"), 115.2f, 250.f, TEXT("SW_EL_Tom_1"), TEXT("Four hundred cycles. A mosquito with a pension.") },
 		{ TEXT("Telemetry"), 2.5f, 10.f, TEXT("SW_EL_Tom_2"), TEXT("That's the ship talking. It never asks how you are.") },
@@ -38,7 +38,7 @@ void AA9ExpeditionController::MoveProbe()
 	ShopLead = (ShopLead + 1) % Leads;
 	ShopSwap = 0.55f;                                                          // prob çıkar, öbür uca girer: bu sürede ekran boştur
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EL_Prob"), 0.7f);
-	UE_LOG(LogA9Shop, Display, TEXT("[A9] PROB %d %s, %.1f V, nabiz %.0f"), ShopLead, Lead[ShopLead].Name, Lead[ShopLead].Volts, ShopPulse);
+	UE_LOG(LogA9Shop, Display, TEXT("[A9] PROB %d %s, %.1f V, nabiz %.0f"), ShopLead, ShopLeads[ShopLead].Name, ShopLeads[ShopLead].Volts, ShopPulse);
 }
 
 void AA9ExpeditionController::TickShop(float Dt)
@@ -70,10 +70,10 @@ void AA9ExpeditionController::TickShop(float Dt)
 	if (bSwap && (ShopSwap -= Dt) <= 0.f && !(ShopSaid & (1u << ShopLead)))
 	{
 		ShopSaid |= 1u << ShopLead;
-		IndoorSay(Lead[ShopLead].Sound, TEXT("THOMAS"), Lead[ShopLead].Line, false);
+		IndoorSay(ShopLeads[ShopLead].Sound, TEXT("THOMAS"), ShopLeads[ShopLead].Line, false);
 	}
 	// İbre: yaylı ve hafif sönümlü döner bobin; hedefi geçer, geri gelir.
-	const float Goal = bSwap ? 0.f : Lead[ShopLead].Volts / Lead[ShopLead].FullScale + (ShopLead == 3 ? 0.f : 0.0015f * FMath::Sin(Clock * 2.1f));
+	const float Goal = bSwap ? 0.f : ShopLeads[ShopLead].Volts / ShopLeads[ShopLead].FullScale + (ShopLead == 3 ? 0.f : 0.0015f * FMath::Sin(Clock * 2.1f));
 	const float H = FMath::Min(Dt, 0.033f);
 	ShopNeedleGo += ((Goal - ShopNeedleAt) * 170.f - ShopNeedleGo * 14.f) * H;
 	ShopNeedleAt = FMath::Clamp(ShopNeedleAt + ShopNeedleGo * H, -0.02f, 1.04f);
