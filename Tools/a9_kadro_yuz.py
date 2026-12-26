@@ -1,9 +1,9 @@
 # Üs çalışanlarının yüz dokusu: küçük pafta resminden yansıtılan bulanık göz, gözlük ve gölge yerine bedenin kendi keskin yüz dokusu; kişinin ten rengi korunur, kaş, sakal gölgesi, çil ve yaş çizgisi kişiye göre çizilir.
 # python3 Tools/a9_kadro_yuz.py [no ...]      Eski hâli Beden/Dokular/yuz_ilk/ altında durur (Beden klasörü depoya konmaz).
 import cv2,numpy as np,os,re,sys,shutil
-D='/home/claude/aether9/Kaynak_Varliklar/Ekip/Beden/Dokular/';os.makedirs(D+'yuz_ilk',exist_ok=True);s=open('/home/claude/aether9/Tools/a9_kadro.py',encoding='utf-8').read()
+D='/home/claude/aether9/Kaynak_Varliklar/Ekip/Beden/Dokular/';os.makedirs(D+'yuz_ilk',exist_ok=True);s=''.join(open('/home/claude/aether9/Tools/'+a,encoding='utf-8').read() for a in('a9_kadro.py','a9_kb_halk.py'))
 #            kaş kalınlığı, sakal, çil, yaş, kızarıklık
-KI={'31':(1.15,.35,0,.35,.6),'32':(1.0,.55,0,.8,.8),'33':(.95,.10,0,.15,.4),'34':(1.1,.2,0,.3,.5),'35':(.85,.05,.8,.1,.7),'36':(1.0,.25,0,1.,.5),'37':(1.25,.8,0,.5,.7),'38':(1.05,.45,0,.4,.6),'39':(1.1,.6,.3,.5,.6),'40':(.9,.3,0,.7,.6),'41':(.75,0,.35,0,.5),'42':(.75,0,.3,.45,.6)}
+KI={'31':(1.15,.35,0,.35,.6),'32':(1.0,.55,0,.8,.8),'33':(.95,.10,0,.15,.4),'34':(1.1,.2,0,.3,.5),'35':(.85,.05,.8,.1,.7),'36':(1.0,.25,0,1.,.5),'37':(1.25,.8,0,.5,.7),'38':(1.05,.45,0,.4,.6),'39':(1.1,.6,.3,.5,.6),'40':(.9,.3,0,.7,.6),'41':(.75,0,.35,0,.5),'42':(.75,0,.3,.45,.6),'51':(.8,0,.1,.1,.4),'52':(.9,0,.15,0,.45),'53':(.8,0,.3,.1,.5),'54':(1.25,.9,0,1.,.9),'55':(1.05,.15,.1,0,.5),'56':(.75,0,.3,.5,.6)}
 for no in(sys.argv[1:] or KI):
     m_=re.search(r"'%s':dict\(ad='\w+',taban='(\d+)'"%no,s);tb=m_[1];blk=s[m_.start():m_.start()+2600];sac=[float(v) for v in re.search(r"sac=\[([^\]]+)\]",blk)[1].split(',')]
     f=D+'T_A9_%s_Yuz_BC.png'%no;y=D+'yuz_ilk/T_A9_%s_Yuz_BC.png'%no

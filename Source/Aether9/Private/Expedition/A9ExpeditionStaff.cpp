@@ -17,11 +17,14 @@ namespace
 	enum class EStaffDo : uint8 { Wait, Sweep, Dig, Write, Watch, Guard };
 	/** Durak: yer, baktığı yön (derece), orada geçen süre (sn), yaptığı iş. */
 	struct FStaffStop { double X, Y, Yaw; float Stay; EStaffDo Do; };
-	struct FStaffJob { int32 Person; const TCHAR* Name; const TCHAR* Prop; float Pace; bool bSilo; TArray<FStaffStop> Stops; };
-	constexpr int32 StaffMost = 4;
+	struct FStaffJob { int32 Person; const TCHAR* Name; const TCHAR* Prop; float Pace; bool bSilo; TArray<FStaffStop> Stops, Eve; bool bTown = false; };      // Eve: kasabalının akşamı; boşsa evindedir
+	constexpr int32 StaffMost = 4, StaffTown = 6;
 	constexpr double StaffBrisk = 1.25;                        // tempo: iş yerinde insan saniyede 1,1-1,4 m yürür
 	constexpr double StaffNear = 55.0, StaffFar = 68.0;        // m
 	const double SX = -190.0, SY = 150.0;                      // SILO-4'ün ortası
+	/** Kasaba durağı: x eve doğru, y sola (m); Yaw o eksende. */
+	FStaffStop InTownAt(double X, double Y, double Yaw, float Stay, EStaffDo Do = EStaffDo::Wait) { const FVector P = A9Base::TownOut(X, Y); return { P.X, P.Y, Yaw + 90.0, Stay, Do }; }
+	bool bStaffEve = false;
 	const TArray<FStaffJob>& StaffJobs()
 	{
 		using D = EStaffDo;
@@ -38,26 +41,36 @@ namespace
 			{ 39, TEXT("korucu"), TEXT("Durbun"), 0.95f, false, { { 53.2, -99.0, -20.0, 45.f, D::Watch }, { 50.6, -91.0, -60.0, 18.f, D::Wait }, { 54.0, -101.8, 10.0, 38.f, D::Watch } } },
 			{ 40, TEXT("supurgeci"), TEXT("Supurge"), 0.7f, false, { { 42.25, 12.0, 90.0, 16.f, D::Sweep }, { 42.25, 18.5, 90.0, 14.f, D::Sweep }, { 42.25, 26.0, 90.0, 18.f, D::Sweep }, { 42.25, 34.0, 0.0, 16.f, D::Wait } } },
 			{ 41, TEXT("rehber"), nullptr, 1.0f, false, { { 63.5, 84.4, -90.0, 8.00f, D::Wait }, { 82.0, 84.0, -80.0, 41.88f, D::Wait }, { 73.9, 83.8, -100.0, 46.00f, D::Wait } } },
-			{ 42, TEXT("temizlikci"), TEXT("Supurge"), 0.75f, false, { { 53.6, 134.0, 20.0, 18.f, D::Sweep }, { 53.8, 140.5, 0.0, 16.f, D::Sweep }, { 53.6, 147.0, -20.0, 20.f, D::Sweep }, { 53.2, 151.5, 180.0, 14.f, D::Wait } } } };
+			{ 42, TEXT("temizlikci"), TEXT("Supurge"), 0.75f, false, { { 53.6, 134.0, 20.0, 18.f, D::Sweep }, { 53.8, 140.5, 0.0, 16.f, D::Sweep }, { 53.6, 147.0, -20.0, 20.f, D::Sweep }, { 53.2, 151.5, 180.0, 14.f, D::Wait } } },
+			// PORT HALCYON (Tools/a9_kb_halk.py). Kütüphaneci vitrinlere bakar, akşam parkta yürür; iki arkadaş gündüz meydanda, akşam sinemanın önündedir.
+			{ 51, TEXT("kutuphaneci"), nullptr, 1.0f, false, { InTownAt(35.0, 9.1, 90.0, 24.f), InTownAt(48.2, 9.1, 90.0, 30.f), InTownAt(56.6, 9.0, 10.0, 12.f), InTownAt(27.4, 9.0, 120.0, 16.f) },
+				{ InTownAt(117.3, 13.0, 90.0, 6.f), InTownAt(119.3, 18.0, 60.0, 5.f), InTownAt(123.4, 22.0, 35.0, 26.f), InTownAt(119.3, 18.0, 200.0, 4.f) }, true },
+			{ 52, TEXT("arkadas"), nullptr, 1.0f, false, { InTownAt(124.4, 21.9, 20.0, 900.f) }, { InTownAt(97.4, -8.9, 200.0, 900.f) }, true },
+			{ 53, TEXT("arkadas iki"), nullptr, 1.0f, false, { InTownAt(125.5, 22.3, 200.0, 900.f) }, { InTownAt(96.3, -9.3, 20.0, 900.f) }, true },
+			{ 54, TEXT("ciftci"), nullptr, 0.85f, false, { InTownAt(38.6, 9.2, -90.0, 46.f), InTownAt(30.0, 9.0, 60.0, 20.f), InTownAt(43.2, 9.2, -60.0, 30.f) }, {}, true },
+			{ 55, TEXT("tamirci"), nullptr, 1.05f, false, { InTownAt(31.1, -15.6, 90.0, 30.f), InTownAt(31.2, -13.0, 60.0, 10.f), InTownAt(36.4, -13.0, 0.0, 3.f), InTownAt(36.8, -20.6, -40.0, 34.f), InTownAt(36.4, -13.0, 170.0, 3.f), InTownAt(31.2, -13.0, 180.0, 2.f) }, {}, true },
+			{ 56, TEXT("garson"), TEXT("Supurge"), 0.9f, false, { InTownAt(66.0, 13.1, -90.0, 30.f), InTownAt(69.8, 13.1, -90.0, 18.f, D::Sweep), InTownAt(67.6, 12.6, -90.0, 16.f, D::Sweep) }, { InTownAt(66.0, 13.1, -90.0, 60.f), InTownAt(69.8, 13.1, -90.0, 18.f, D::Sweep) }, true } };
 		return J;
 	}
+	const TArray<FStaffStop>& StopsOf(const FStaffJob& J) { return J.bTown && bStaffEve ? J.Eve : J.Stops; }
 	/** Saatten yer: tur boyunca nerede, hangi durakta ne zamandır. bWalk: durağa giderken. */
 	void StaffAt(const FStaffJob& J, double Clock, FVector2D& P, int32& Stop, double& In, bool& bWalk)
 	{
+		const TArray<FStaffStop>& Stops = StopsOf(J);
 		double Round = 0.0;
-		const int32 N = J.Stops.Num();
-		for (int32 i = 0; i < N; ++i) { const FStaffStop &A = J.Stops[i], &B = J.Stops[(i + 1) % N]; Round += A.Stay + FVector2D(B.X - A.X, B.Y - A.Y).Size() / (J.Pace * StaffBrisk) + 1.5; }
+		const int32 N = Stops.Num();
+		for (int32 i = 0; i < N; ++i) { const FStaffStop &A = Stops[i], &B = Stops[(i + 1) % N]; Round += A.Stay + FVector2D(B.X - A.X, B.Y - A.Y).Size() / (J.Pace * StaffBrisk) + 1.5; }
 		double T = FMath::Fmod(Clock + J.Person * 37.0, Round);
 		for (int32 i = 0; i < N; ++i)
 		{
-			const FStaffStop &A = J.Stops[i], &B = J.Stops[(i + 1) % N];
+			const FStaffStop &A = Stops[i], &B = Stops[(i + 1) % N];
 			if (T < A.Stay) { P = FVector2D(A.X, A.Y); Stop = i; In = T; bWalk = false; return; }
 			T -= A.Stay;
 			const double Go = FVector2D(B.X - A.X, B.Y - A.Y).Size() / (J.Pace * StaffBrisk) + 1.5;
 			if (T < Go) { P = FMath::Lerp(FVector2D(A.X, A.Y), FVector2D(B.X, B.Y), FMath::Clamp(T / Go, 0.0, 1.0)); Stop = (i + 1) % N; In = T; bWalk = true; return; }
 			T -= Go;
 		}
-		P = FVector2D(J.Stops[0].X, J.Stops[0].Y); Stop = 0; In = 0.0; bWalk = false;
+		P = FVector2D(Stops[0].X, Stops[0].Y); Stop = 0; In = 0.0; bWalk = false;
 	}
 	constexpr int32 StaffEngineer = 33, StaffGuide = 41;
 	double StaffEase(double X) { X = FMath::Clamp(X, 0.0, 1.0); return X * X * (3.0 - 2.0 * X); }
@@ -79,6 +92,7 @@ void AA9ExpeditionController::TickStaff(float Dt)
 	if (Tunnel && A9Base::Indoors()) { ClearStaff(); return; }                 // ateşleme odasının kendi görevlileri vardır
 	if (!Tunnel) { return; }
 	const TArray<FStaffJob>& Jobs = StaffJobs();
+	if (bStaffEve != (Dawn > 0.42f)) { bStaffEve = Dawn > 0.42f; if (AtTown()) { ClearStaff(); } }      // gün ile akşam: kasabalı başka yerdedir
 	if (Staff.Num() != Jobs.Num()) { ClearStaff(); Staff.SetNum(Jobs.Num()); }
 	const FVector Me = bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : bDriving ? A9Base::VanSpot() : InTunnelFrame(WalkAt);
 	const FVector2D You(Me.X, Me.Y);
@@ -95,6 +109,7 @@ void AA9ExpeditionController::TickStaff(float Dt)
 		TArray<TPair<double, int32>> Order;
 		for (int32 i = 0; i < Jobs.Num(); ++i)
 		{
+			if (StopsOf(Jobs[i]).Num() == 0) { continue; }
 			FVector2D P; int32 St; double In; bool bGo;
 			StaffAt(Jobs[i], Clock, P, St, In, bGo);
 			if (Staff[i].Body) { P = FVector2D(Staff[i].P.X, -Staff[i].P.Y) * 0.01; }
@@ -102,7 +117,8 @@ void AA9ExpeditionController::TickStaff(float Dt)
 			if (D < (Staff[i].Body ? StaffFar : StaffNear) && (!Jobs[i].bSilo || Silo.Num())) { Order.Emplace(D, i); }
 		}
 		Order.Sort([](const TPair<double, int32>& A, const TPair<double, int32>& B) { return A.Key < B.Key; });
-		if (Order.Num() > StaffMost) { Order.SetNum(StaffMost); }
+		const int32 Most = AtTown() ? StaffTown : StaffMost;
+		if (Order.Num() > Most) { Order.SetNum(Most); }
 		bool bMade = false;
 		for (int32 i = 0; i < Jobs.Num(); ++i)
 		{
@@ -124,7 +140,7 @@ void AA9ExpeditionController::TickStaff(float Dt)
 				S.Body = B; S.bFirst = true; S.Hip = B->HipUp();
 				FVector2D P; double In; bool bGo;
 				StaffAt(Jobs[i], Clock, P, S.Stop, In, bGo);
-				S.P = FVector(P.X, -P.Y, 0.0) * 100.0; S.Yaw = -Jobs[i].Stops[S.Stop].Yaw; S.Speed = 0.0; S.Aside = FVector2D::ZeroVector; S.Beat = static_cast<float>(In);
+				S.P = FVector(P.X, -P.Y, 0.0) * 100.0; S.Yaw = -StopsOf(Jobs[i])[S.Stop].Yaw; S.Speed = 0.0; S.Aside = FVector2D::ZeroVector; S.Beat = static_cast<float>(In);
 				if (Jobs[i].Prop) { S.Prop = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/SM_OY_")) + Jobs[i].Prop, Tunnel, FTransform::Identity, false); }
 				for (TObjectPtr<UStaticMeshComponent>& X : S.Shade)
 				{
@@ -169,7 +185,7 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 	FA9StaffOne& S = Staff[I];
 	FVector2D Plan; int32 Stop; double In; bool bGo;
 	StaffAt(J, Clock, Plan, Stop, In, bGo);
-	const FStaffStop& At = J.Stops[Stop];
+	const FStaffStop& At = StopsOf(J)[Stop];
 	S.Beat += Dt; S.Met = FMath::Max(0.f, S.Met - Dt); S.Hello = FMath::Max(0.f, S.Hello - Dt);
 	const FVector2D Here(S.P.X * 0.01, -S.P.Y * 0.01);
 	const double Far = FVector2D::Distance(Here, You), Fast = StaffGo.Size();
@@ -196,7 +212,7 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 	S.bThere = bThere;
 	const FVector Dir = To.GetSafeNormal();
 	double WantYaw = bThere ? -At.Yaw : Dir.Rotation().Yaw, WantV = 0.0;
-	if (bThere && J.Stops[Stop].Do != EStaffDo::Dig && S.Hello > 0.f) { WantYaw = FMath::RadiansToDegrees(FMath::Atan2(-(You.Y - Here.Y), You.X - Here.X)); }
+	if (bThere && StopsOf(J)[Stop].Do != EStaffDo::Dig && S.Hello > 0.f) { WantYaw = FMath::RadiansToDegrees(FMath::Atan2(-(You.Y - Here.Y), You.X - Here.X)); }
 	// Yan yana duran iki kişi birbirine döner ve sırayla konuşur (gerçek sohbet kayıtları). Mühendisle rehberin sözleri kayıtlıdır (UA9StaffTalk); başka ikililer sessiz bakışır.
 	int32 Mate = -1;
 	if (bThere && At.Do == EStaffDo::Wait)
@@ -206,7 +222,7 @@ void AA9ExpeditionController::StaffBody(int32 I, float Dt, const FTransform& Roo
 			if (k == I || !Staff[k].Body || !Staff[k].bThere || FVector::Dist2D(Staff[k].P, S.P) > 260.0) { continue; }
 			FVector2D P2; int32 St2; double In2; bool bGo2;
 			StaffAt(StaffJobs()[k], Clock, P2, St2, In2, bGo2);
-			if (StaffJobs()[k].Stops[St2].Do == EStaffDo::Wait) { Mate = k; break; }
+			if (StopsOf(StaffJobs()[k])[St2].Do == EStaffDo::Wait) { Mate = k; break; }
 		}
 	}
 	if (Mate >= 0 && S.Hello <= 0.f) { WantYaw = (Staff[Mate].P - S.P).Rotation().Yaw; }
