@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="500" viewBox="0 0 700 500">
+  <rect width="700" height="500" rx="16" fill="#e8e5dc" stroke="#1e2022" stroke-width="14"/>
+  <rect x="28" y="28" width="644" height="444" rx="8" fill="none" stroke="#1e2022" stroke-width="6"/>
+  <ellipse cx="350" cy="145" rx="220" ry="82" fill="#b3261e" stroke="#1e2022" stroke-width="6"/>
+  <text x="350" y="170" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-size="78" fill="#f5f3ec" text-anchor="middle" letter-spacing="4">DANGER</text>
+  <text x="350" y="315" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-size="68" fill="#1a1c1e" text-anchor="middle" letter-spacing="2">HIGH VOLTAGE</text>
+  <text x="350" y="405" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="52" fill="#1a1c1e" text-anchor="middle" letter-spacing="3">480 VOLTS</text>
+</svg>

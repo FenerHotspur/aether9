@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <circle cx="256" cy="256" r="244" fill="#ece9df" stroke="#1f2224" stroke-width="14"/>
+  <path d="M 96 310 A 170 170 0 0 1 416 310" fill="none" stroke="#1f2224" stroke-width="5"/>
+  <path d="M 358 175 A 170 170 0 0 1 416 310" fill="none" stroke="#b3261e" stroke-width="10"/>
+  <g stroke="#1f2224" stroke-width="5" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="28" fill="#1f2224" text-anchor="middle">
+    <line x1="96" y1="310" x2="122" y2="300"/><text x="138" y="286" stroke="none">0</text>
+    <line x1="126" y1="205" x2="148" y2="218"/><text x="168" y="218" stroke="none">100</text>
+    <line x1="256" y1="140" x2="256" y2="168"/><text x="256" y="198" stroke="none">150</text>
+    <line x1="386" y1="205" x2="364" y2="218"/><text x="344" y="218" stroke="none">200</text>
+    <line x1="416" y1="310" x2="390" y2="300"/><text x="366" y="286" stroke="none" fill="#b3261e">300</text>
+  </g>
+  <text x="256" y="340" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-size="40" fill="#1f2224" text-anchor="middle">AC VOLTS</text>
+  <circle cx="256" cy="390" r="14" fill="#2c3135"/>
+</svg>

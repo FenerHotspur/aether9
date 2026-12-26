@@ -156,8 +156,8 @@ void AA9ExpeditionController::TickNet(float Dt)
 		const double Down = 9.0 * FMath::Exp(-FMath::Max(Hook.Z - Rescue.NetAt.Z, 0.0) / 22.0);      // rotorun aşağı üfürdüğü hava
 		const FVector Wind(0.6 * FMath::PerlinNoise1D(Clock * 0.9f) - 1.0, 0.6 * FMath::PerlinNoise1D(Clock * 0.7f + 40.f) + 1.6, -Down), Rel = Wind - Rescue.NetV;
 		FVector A = FVector(0.0, 0.0, -9.81) + Rel * Rel.Size() * (0.55 / Mass);
-		const double Wet = FMath::Clamp((Sea + 0.25 - (Rescue.NetAt.Z - NetTall)) / 0.6, 0.0, 1.0);      // suya değince yüzer ve yavaşlar
-		A += FVector(0.0, 0.0, 14.0 * Wet) - Rescue.NetV * (4.0 * Wet + 0.05);
+		const double Soaked = FMath::Clamp((Sea + 0.25 - (Rescue.NetAt.Z - NetTall)) / 0.6, 0.0, 1.0);      // suya değince yüzer ve yavaşlar
+		A += FVector(0.0, 0.0, 14.0 * Soaked) - Rescue.NetV * (4.0 * Soaked + 0.05);
 		Rescue.NetV += A * H; Rescue.NetAt += Rescue.NetV * H;
 		FVector D = Rescue.NetAt - Hook; const double L = D.Size();
 		if (L > Rescue.Cable && L > 0.01) { D /= L; Rescue.NetAt = Hook + D * Rescue.Cable; const double Vr = FVector::DotProduct(Rescue.NetV - FVector(HeliNow.U, HeliNow.V, HeliNow.W), D); if (Vr > 0.0) { Rescue.NetV -= D * Vr; } }

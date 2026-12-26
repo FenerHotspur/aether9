@@ -1,0 +1,7 @@
+AETHER9 PHASE 3 - BATCH 13 (ARCHITECTURAL SHELL & LIGHTING KIT)
+Status: REFERENCE_CONCEPT_ONLY (Needs Blender modeling, dual UVs, trim-sheet setup, UE5 import)
+Included Files:
+- A9_ARCH_001_CMU_Block_Wall_Modular_Kit.jpg
+- A9_ARCH_007_Steel_Fire_Door_WiredGlass_Turnaround.jpg
+- A9_ARCH_022_Caged_Fluorescent_Light_ON_OFF_Turnaround.jpg
+- PROMPTS.txt

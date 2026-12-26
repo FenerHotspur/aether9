@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#8f989c"/>
+  <rect x="24" y="24" width="1152" height="702" rx="14" fill="none" stroke="#2f3538" stroke-width="6"/>
+  <g font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle" fill="#181c1e">
+    <rect x="85" y="105" width="320" height="58" rx="4" fill="#d9dcd9" stroke="#2b3033" stroke-width="3"/>
+    <text x="245" y="142" font-size="22" letter-spacing="1">MAIN CHUTE RELEASE</text>
+    <rect x="85" y="425" width="320" height="74" rx="4" fill="#b3261e" stroke="#2b3033" stroke-width="3"/>
+    <text x="245" y="456" font-size="18" fill="#ffffff" letter-spacing="1">CAUTION</text>
+    <text x="245" y="482" font-size="15" fill="#ffffff">LIFT GUARD BEFORE RELEASE</text>
+    <rect x="520" y="105" width="560" height="58" rx="4" fill="#d9dcd9" stroke="#2b3033" stroke-width="3"/>
+    <text x="800" y="142" font-size="22" letter-spacing="1.5">UPRIGHTING BAGS (1 - 2 - 3)</text>
+    <rect x="520" y="340" width="240" height="52" rx="4" fill="#d9dcd9" stroke="#2b3033" stroke-width="3"/>
+    <text x="640" y="373" font-size="19">POST-LAND VENT</text>
+    <rect x="840" y="340" width="240" height="52" rx="4" fill="#d9dcd9" stroke="#2b3033" stroke-width="3"/>
+    <text x="960" y="373" font-size="19">RECOVERY BEACON</text>
+    <rect x="520" y="560" width="560" height="58" rx="4" fill="#1e2224" stroke="#d9dcd9" stroke-width="2"/>
+    <text x="800" y="596" font-size="20" fill="#e6e8e6" letter-spacing="2">POST-LANDING CONTROL PANEL — A9-REC-006</text>
+  </g>
+</svg>

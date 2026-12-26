@@ -1,0 +1,13 @@
+# Mimari kiti (26 Aralık 2026, 19:15, Phase3 Batch13)
+- 01 CMU duvar (400x20x320 cm; düz, köşe, kapı boşluğu): SILO-4 koridorları, laboratuvar, bilgisayar odası, revir.
+- 02 yangın kapısı (96x8x212 cm; telli cam): panik çubuğu iter, hidrolik kol yavaşça kapatır.
+- 03 kafesli çift floresan (130x22x16 cm; açık ve sönük hali).
+Sıra: RECOVERY ONE bittikten sonra. Pafta ölçü çizgileri ve yazılar dokuya girmez.
+## 19:16, Phase3 Batch14
+- 04 kırmızı takım dolabı (68x46x96 cm): çekmeceler tek tek açılır, anahtarlar alınır, tekerlekle itilir.
+- 05 flanşlı boru (10 cm çap, 200 cm parça), dirsek, T, sürgülü vana: çark döner ve hattın basıncını keser (Hangar B kompresörü).
+- 06 VCT zemin (30,5 cm karo, 200x200 cm): elektrik atölyesi, laboratuvar. Lekeler ve kırık karo ayrı serpilir, yinelenmez.
+## 19:19, Phase5 Batch15
+- 07 kafes kule modülü (400x400x400 cm, H kolon, çapraz bağ, ızgara, sarı korkuluk): rampa kulesi.
+- 08 dikey sürgülü hangar kapısı (600x45x400 cm, arka yüzü ve makarası var): hangar ve montaj binası.
+- 09 projektör direği (800 cm, dört lamba): rampa, helikopter pisti; cıva/halojenür lamba yavaş ısınır.
