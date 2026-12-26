@@ -3,6 +3,7 @@
 # Resimden bilerek farklı: gerçek içki markası, dijital kahve makinesi, kurumsal rozet ve "arşiv fotoğrafı" yoktur; duvardakiler bizim çizimlerimizdir. Radyo ve televizyon ayrı modeldir, çalışır (A9ExpeditionIndoor.cpp SetSpec).
 h0=open('/home/claude/aether9/Tools/a9_lb_lobi.py',encoding='utf-8').read();exec(h0[:h0.index("cizim('saat'")].replace("Paket/Lobi/","Paket/Bar/").replace("HX,HY,ZT=8.,5.6,3.9","HX,HY,ZT=4.7,3.1,2.9"))
 cizim('saat',2420,0,300,300,KREM,saat('CAPE',10,4),70)
+Y2=lambda n,W,H,k=1.:cv2.resize(cv2.imread('/home/claude/aether9/Kaynak_Varliklar/Paket/Yuzey2/'+n+'.png'),(W,H),interpolation=cv2.INTER_AREA).astype('f')*k     # sahibin resminden (a9_yz_parca.py)
 def harita(d,e,k):
     d.rectangle([8,8,611,331],outline=(120,104,70),width=3)
     for x in range(8,612,50): d.line([x,8,x,331],fill=(170,190,188),width=1)

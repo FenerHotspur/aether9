@@ -60,15 +60,16 @@ cizim('t_ars',1068,1182,420,120,(222,218,200),etk(('RECORDS','PLEASE WIPE YOUR F
 for i,s in enumerate(('A - F','G - L','M - R','S - Z')): cizim('ck%d'%i,1492+i*124,1182,120,60,(228,222,202),lambda d,e,k,s=s:d.text((60,30),s,font=Fk(26),fill=(40,40,46),anchor='mm'),180)
 cizim('saat',1992,1182,300,300,KREM,saat('CAPE',7,20),70)
 # ---- yüzeyler
+Y2=lambda n,W,H,k=1.:cv2.resize(cv2.imread('/home/claude/aether9/Kaynak_Varliklar/Paket/Yuzey2/'+n+'.png'),(W,H),interpolation=cv2.INTER_AREA).astype('f')*k     # sahibin resminden (a9_yz_parca.py)
 blk=np.float32((146,164,160))[None,None]*(1+.03*ncd(508,508,1.3)+.022*ncd(508,508,40))[...,None]*np.ones((508,508,1),'f')
 for j in range(8):
     y=round(j*63.5);blk[y:y+2]*=.70;blk[y+2:y+4]*=1.12
     for i in range(4): x=int(i*127+(j%2)*63.5)%508;blk[y:y+63,x:x+2]*=.74
-yuzey('briket',3320,738,508,508,blk,170);kar=np.zeros((508,508,3),'f')
+yuzey('briket',3320,738,508,508,Y2('briket_ust0',508,508),180);yuzey('briket_a',1068,1408,432,216,Y2('briket_alt0',432,432)[:216],160);yuzey('briket_b',1504,1408,432,216,Y2('briket_alt2',432,432)[216:],160);kar=np.zeros((508,508,3),'f')
 for i in range(4):
     for j in range(4): c=np.float32((112,122,124))*(1+.05*rr.normal());t=c*(1+.05*n1(127,127,18)+.05*n1(127,127,1.2))[...,None];m_=n1(127,127,2.2)>1.5;t[m_]*=.78;t[:1]*=.6;t[:,:1]*=.6;kar[i*127:(i+1)*127,j*127:(j+1)*127]=t
-yuzey('karo',3320,1250,508,508,kar,118);A[1250:1758,3320:3828,3]=np.clip(112+26*n1(508,508,16),68,190)
-exec(k0[k0.index("tk=np.float32"):k0.index("dv=np.float32")].replace("604,1580","2296,1302").replace("600,600","600,600"))
+yuzey('karo',3320,1250,508,508,Y2('karo1',508,508,.96),118);A[1250:1758,3320:3828,3]=np.clip(112+26*n1(508,508,16),68,190)
+yuzey('tavan',2296,1302,600,600,np.vstack([np.hstack([Y2('tavan%d'%(2*j+i),300,300) for i in range(2)]) for j in range(2)]),220)
 agac=lambda h,w:cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype('f'),(0,0),sigmaX=60,sigmaY=1.6)*1.3;kaz=lambda h,w:cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype('f'),(0,0),sigmaX=26,sigmaY=.7)*.4
 RN=(('ahsap',(112,70,42),104,.1,agac),('koyu',(50,54,54),150,.3,None),('siyah',(24,24,25),84,0,None),('celik',(156,158,154),70,0,kaz),('dolapy',(74,96,80),135,.45,None),('dolapg',(118,126,122),140,.45,None),('beyaz',(224,220,206),130,0,None),('deri',(104,58,36),95,.0,None),('kahve',(52,32,20),70,0,None),('kirmizi',(158,36,28),110,.2,None),('raf',(62,70,74),130,.4,None),('pirinc',(168,136,72),80,.1,kaz),('gri',(120,124,122),120,.3,None),('kumas',(104,110,104),225,0,None),('karton',(178,136,88),225,0,None),('palto',(170,150,112),240,0,None),('cam',(150,196,150),62,0,None),('bej',(178,170,148),160,.1,None))
 for i,(ad,c,p,as_,uz) in enumerate(RN): koy(ad,c,(i%9)*254,1626+0*(i//9) if i<9 else 1626+212,250,208,p,as_,.05,uz)
@@ -77,9 +78,18 @@ A[:,:,3]=np.where((A[:,:,3]>40)&(A[:,:,3]<62),62,A[:,:,3]);cv2.imwrite(K+'T_OF_E
 def bol(ad,a,b,k=2): x,y,w,h=Y[ad];return((x+k+min(max(a,0),1)*(w-2*k))/4096,(y+k+min(max(b,0),1)*(h-2*k))/2048)
 # ================================================ geometri
 exec(k0[k0.index("def don(a)"):k0.index("HX,HY,ZT,KT")])
-izgara('karo',(-HX,-HY,0),(1,0,0),(0,1,0),2*HX,2*HY,1.2,False);izgara('tavan',(-HX,HY,ZT),(1,0,0),(0,-1,0),2*HX,2*HY,.6)
+izgara('karo',(-HX,-HY,0),(1,0,0),(0,1,0),2*HX,2*HY,1.2,False);izgara('tavan',(-HX,HY,ZT),(1,0,0),(0,-1,0),2*HX,2*HY,1.2)
 W0,W1,Z0,Z1=-1.55,2.75,.98,2.45;KY,KW=-2.7,.95                              # pencere şeridi, sokak kapısı
-def br(o,u,L,H): izgara('briket',o,u,(0,0,1),L,H,1.6 if min(L,H)>1.2 else .8,False)
+def dos(ad,o,u,L,b0,b1,du,dv):                                                # doku ölçüsü bozulmadan döşer; taşanı keser
+    o,u=np.array(o,float),np.array(u,float);z=b0
+    while z<b1-1e-5:
+        h=min(dv,b1-z);x=0.
+        while x<L-1e-5: w=min(du,L-x);q([o+u*x+(0,0,z),o+u*(x+w)+(0,0,z),o+u*(x+w)+(0,0,z+h),o+u*x+(0,0,z+h)],[bol(ad,*t) for t in((0,1),(w/du,1),(w/du,1-h/dv),(0,1-h/dv))]);x+=w
+        z+=h
+def br(o,u,L,H):                                                             # resimdeki iki tonlu briket: 1,2 m'ye kadar zeytin, üstü krem
+    z0=o[2];z1=z0+H;o=(o[0],o[1],0)
+    for ad,a,b in(('briket_a',0,.4),('briket_b',.4,.8),('briket_a',.8,1.2),('briket',1.2,9.)):
+        if min(b,z1)-max(a,z0)>1e-4: dos(ad,o,u,L,max(a,z0),min(b,z1),.8,.8 if ad=='briket' else .4)
 br((HX,HY,0),(-1,0,0),2*HX,ZT);br((-HX,-HY,0),(1,0,0),2*HX,ZT);br((-HX,HY,0),(0,-1,0),2*HY,ZT)
 br((HX,-HY,0),(0,1,0),HY+KY-KW/2,ZT);br((HX,KY-KW/2,2.12),(0,1,0),KW,ZT-2.12);br((HX,KY+KW/2,0),(0,1,0),HY-KY-KW/2,Z0);br((HX,KY+KW/2,Z1),(0,1,0),HY-KY-KW/2,ZT-Z1);br((HX,KY+KW/2,Z0),(0,1,0),W0-KY-KW/2,Z1-Z0);br((HX,W1,Z0),(0,1,0),HY-W1,Z1-Z0)
 [ku(c,s,'koyu') for c,s in(((0,HY-.01,.05),(2*HX,.02,.10)),((0,-HY+.01,.05),(2*HX,.02,.10)),((-HX+.01,0,.05),(.02,2*HY,.10)),((HX-.01,.70,.05),(.02,5.8,.10)))]

@@ -36,8 +36,13 @@ print('karo açık',len(acik),'koyu',len(koyu))
 for n in range(3): yaz('karo%d'%n,np.vstack([np.hstack([(acik if (i+j)%2 else koyu)[int(rg.integers(len(acik) if (i+j)%2 else len(koyu)))] for i in range(4)]) for j in range(4)]),508,508)
 # 8 taş zemin, pirinç çizgili: 2,4 x 1,2 m
 e=duz(o('08_terrazzo'),260);yaz('terrazzo',e[294:1155,428:2148],1016,508);yaz('terrazzo1',e[294:1155,428:2148][::-1,::-1],1016,508)
+# 9-12 dış duvarlar. Kalıp izli beton: bağ delikleri 60 cm arayla, resim 7,2 x 3,7 m; "SECTOR 02" yazısı ve bozuk arma yan levhanın aynı satırlarıyla kapatılır (yazı ayrı konur)
+f=o('09_kalip_beton');f[528:596,655:1275]=f[528:596,10:630];f=duz(f,260,.75);f[0:26,615:670]=f[26:52,615:670][::-1];f[0:26,1905:1960]=f[26:52,1905:1960][::-1];yaz('kalip',dikis(f[0:1326,0:2576],24),1792,1004)
+g=duz(o('10_dis_celik'),260,.75);yaz('dis_celik',g[165:1272,1860-1430:1860],1016,786);yaz('dis_etek',dikis(g[1276:1449,300:2100]),1016,98)
+h=o('11_ofis_cephe');yaz('dis_briket',duz(h,240)[118:990,0:636][:, :],432,592);yaz('ofis_pencere',h[222:992,738:1840],1016,710)
+m=o('12_kulube_beton');yaz('panjur',m[410:1050,570:1242],508,484);yaz('kablo_flans',m[532:984,1748:2208],508,499);yaz('kulube',duz(m,260,.75)[0:1449,1240:1760],368,1024)
 if __name__=='__main__':
-    C=np.zeros((9000,2060,3),'uint8');y=x=0;hh=0
+    C=np.zeros((16000,2060,3),'uint8');y=x=0;hh=0
     for n,p in P.items():
         if x+p.shape[1]>2060: x=0;y+=hh+6;hh=0
         C[y:y+p.shape[0],x:x+p.shape[1]]=p;cv2.putText(C,n,(x+6,y+30),0,1.,(0,0,255),2);x+=p.shape[1]+6;hh=max(hh,p.shape[0])

@@ -27,7 +27,7 @@ def yerlestir():                                                    # yüksekten
 D,W_,K_,C_,B_,S_=[OKU(f) for f in('duvar','pencere','kapi','cati','beton','kaldirim')]
 nane=esit(D[815:1226,41:869],50);nane=cv2.resize(nane,(512,256),interpolation=cv2.INTER_AREA);L=nane.mean(2,keepdims=True)/nane.mean()
 b=esit(B_,120,.35)
-koy('kalip',cv2.resize(b[:1441,:],(896,502),interpolation=cv2.INTER_AREA))
+koy('kalip',cv2.resize(cv2.imread('/home/claude/aether9/Kaynak_Varliklar/Paket/Yuzey2/kalip.png'),(896,502),interpolation=cv2.INTER_AREA).astype('f')*1.12)      # sahibin 26 Aralık karşıdan resmi
 ks=ac(S_,[(985,452),(1590,158),(2368,583),(1722,985)],512,512);ks=esit(ks,26,.88);ks*=np.float32((146,158,164))/ks.mean((0,1));k_=np.minimum.reduce(np.broadcast_arrays(np.arange(512)[:,None],511-np.arange(512)[:,None],np.arange(512)[None],511-np.arange(512)[None])).astype('f')[...,None];ks*=.52+.48*np.clip(k_/7,0,1);koy('kaldirim',ks)
 koy('denizlik',kes(W_,(90,1058,655,1120),440,56))
 siva=np.vstack([dikis(esit(W_[1196:1446,x:x+1150],60)) for x in(20,700,1300)]);n=siva.shape[0]//3
@@ -59,7 +59,7 @@ for ad in('cam1','cam2','cam3'):                                     # cam pür�
     x,y,w,h=Y[ad];g=A[y:y+h,x:x+w,:3].astype('f').mean(2);A[y:y+h,x:x+w,3]=np.clip((g-70)*3.2+(60 if ad!='cam3' else 20),20,235)
 # ------------------------------------------------ yapı taşları
 exec(s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("'DV_Esya'","'DV_Mahalle'"))
-OL=dict(nane=(1.62,.81),krem=(1.62,.81),siva=(1.8,1.35),kapl=(2.4,.80),kiremit=(2.44,1.524),kalip=(4.8,2.69),temel=(3.5,.30),kaldirim=(1.52,1.52),oluk=(2.2,.16),alin=(2.4,.2))
+OL=dict(nane=(1.62,.81),krem=(1.62,.81),siva=(1.8,1.35),kapl=(2.4,.80),kiremit=(2.44,1.524),kalip=(5.6,2.9),temel=(3.5,.30),kaldirim=(1.52,1.52),oluk=(2.2,.16),alin=(2.4,.2))
 AY=dict(siva=(1,1),kapl=(1,0),kalip=(1,1),temel=(1,0),oluk=(1,0),alin=(1,0))      # aynalanarak döşenenler
 json.dump(dict(Y=Y,OL=OL,AY=AY),open(K+'T_DV_Mahalle.json','w'));cv2.imwrite(K+'T_DV_Mahalle.png',A)
 DOSE='''
