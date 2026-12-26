@@ -999,6 +999,7 @@ void AA9ExpeditionController::LeaveTunnel()
 	ClearIndoor();
 	ClearTrail();
 	ClearStaff();
+	ClearSky();
 	if (Tunnel) { Tunnel->DestroyComponent(); Tunnel = nullptr; }
 	for (TObjectPtr<UStaticMeshComponent>& C : Cabinet) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	for (TObjectPtr<UStaticMeshComponent>& C : Room) { if (C) { C->DestroyComponent(); C = nullptr; } }
@@ -1045,6 +1046,7 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	TickTrail(Dt);
 	TickHome(Dt);
 	TickStaff(Dt);
+	TickSky(Dt);
 	TickMusic();
 	// Kuşlar yalnız gündüz öter; kapalı kapının ardında duyulmaz, tünelde uzaktan gelir.
 	if (BirdLoop) { const float Out01 = static_cast<float>(FMath::GetMappedRangeValueClamped(FVector2D(-34.0, 1.0), FVector2D(0.04, 1.0), Along)); BirdLoop->SetVolumeMultiplier(FMath::Max((IsIndoors() ? 0.03f : 0.34f) * (1.f - Dawn) * Out01 * (Along < HallEnd ? HallDoor : 1.f), 0.001f)); }
@@ -1234,6 +1236,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("yan")) { return StaffBeside(FMath::RoundToInt(A), B); }
 	else if (Command == TEXT("kadro")) { if (A > 0.f) { StaffBell = A; } return StaffText(); }
 	else if (Command == TEXT("ev")) { if (A != 0.f || B != 0.f) { PutAtHome(A, B); } return HomeText(); }
+	else if (Command == TEXT("gok")) { return SkyTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("kasaba")) { if (A != 0.f || B != 0.f) { PutInTown(A, B); } return TownText(); }
 	else if (Command == TEXT("orman")) { if (A > 0.f) { PutOnTrail(A, B); } return TrailText(); }
 	else if (Command == TEXT("asansor")) { if (A > 0.f) { PressHoist(); } return HoistText(); }

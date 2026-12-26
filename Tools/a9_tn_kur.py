@@ -181,7 +181,7 @@ def _():
     for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_DEFAULT,compression_no_alpha=False).items(): t.set_editor_property(k,v)
     eal.save_loaded_asset(t);m=Mat('M_TN_Tel','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);s=m.n('TextureSample',texture=t)
     m.cik(m.h('return float3(.27,.28,.27)*lerp(float3(1.25,1.18,1.02),float3(.050,.060,.095),Safak.x)*Nit.x;',s=(s,'RGBA'),mp=('Nit','Safak')),'MP_EMISSIVE_COLOR');m.cik(m.h('return s.a;',M1,s=(s,'RGBA')),'MP_OPACITY');m.bit()
-    m=Mat('M_TN_Golge','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_MODULATE,used_with_instanced_static_meshes=True);uv=m.n('TextureCoordinate');m.cik(m.h('float2 d=abs(uv-.5)*2.;float a=(1.-smoothstep(.45,1.,d.x))*(1.-smoothstep(.30,1.,d.y));return lerp(1.,.42,a).xxx;',uv=uv),'MP_EMISSIVE_COLOR');m.bit()
+    m=Mat('M_TN_Golge','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_MODULATE,used_with_instanced_static_meshes=True);uv=m.n('TextureCoordinate');m.cik(m.h('float2 d=abs(uv-.5)*2.;float a=(1.-smoothstep(.40,.98,d.x))*(1.-smoothstep(.22,.96,d.y));return lerp(1.,.14,a*a*(3.-2.*a)).xxx;',uv=uv),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Saha')
 def _():
     # tünel ağzındaki çimenlik (yalnız bu sahnede): kıyısı titrek örtüyle zemine karışır; saha zemininin camsı parlaması kapanır

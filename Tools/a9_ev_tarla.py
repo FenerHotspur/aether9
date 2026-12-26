@@ -151,11 +151,12 @@ while say<190:
     dik('Ot',x,y,-.03,r_.uniform(.30,.62) if kn else r_.uniform(.16,.30),r_.random()*3);say+=1
 yaz_('SM_EV_Agac',U1);U1.clear()
 # Port Halcyon'un ağaçları (kasabanın ekseninde, Tools/a9_kb_sokak.py): kaldırım palmiyeleri, arka bahçeler, kasabayı saran çam ve meşe
-r_=np.random.default_rng(1966)
+r_=np.random.default_rng(1966);YOK_=lambda x,y:-108<x<-8 and abs(y)<34 or 104<x<160 and -2<y<53      # evlerin bahçesi ve park: ağaçlar elle yerleştirilir
+for ad,x,y,b in(('Mese',-35.5,25,1.15),('Palm2',-14.6,12,.95),('Cam1',-59,29,1.3),('Mese',-83,27,1.2),('Palm3',-60.5,11.5,.9),('Palm2',-106,13,1.),('Mese',-33,-27,1.2),('Palm3',-56.6,-11.6,.95),('Cam2',-57,-30,1.25),('Mese',-80,-27,1.1),('Palm2',-81,-11,.9),('Cam1',-104,-24,1.3),('Cali1',-29.5,14.2,.8),('Cali2',-18.4,14.2,.8),('Pal2',-40,24,.9),('Cali1',-76.4,14.3,.8),('Cali4',-65.6,14.2,.8),('Pal1',-88,13.8,.8),('Cali1',-39.8,-14.2,.8),('Cali2',-50.2,-14.2,.8),('Cali4',-87,-14.2,.8),('Pal1',-97,-14.3,.8),('Pal2',-75,-13.6,.8)): dik2(ad,x,y,b,rg.random()*3)
 for x,y in((8,8.95),(30.5,8.95),(53,8.95),(77.5,8.95),(108,8.95),(10,-8.95),(37.5,-8.95),(63.8,-8.95),(90.5,-8.95),(120,-8.95)): dik2('Palm2' if r_.random()<.6 else 'Palm3',x,y,r_.uniform(.85,1.1),r_.random()*3)
 for i in range(150):
-    s=1 if i%2 else -1;x=r_.uniform(-190,300);ic_=-12<x<132;y=s*r_.uniform(38 if ic_ else 15,95);t=r_.choice(['Cam1','Cam2','Mese','Palm2','Palm3'],p=[.34,.26,.20,.12,.08]);dik2(str(t),x,y,r_.uniform(.9,1.5),r_.random()*3,3 if t=='Mese' else 2)
-for i in range(120): s=1 if i%2 else -1;x=r_.uniform(-190,300);y=s*r_.uniform(33 if -12<x<132 else 11.5,60);dik2(str(r_.choice(['Pal1','Pal2','Cali1','Cali2','Cali4','Sabal1'])),x,y,r_.uniform(.7,1.3),r_.random()*3)
+    s=1 if i%2 else -1;x=r_.uniform(-190,300);ic_=-12<x<132;y=s*r_.uniform(38 if ic_ else 15,95);t=r_.choice(['Cam1','Cam2','Mese','Palm2','Palm3'],p=[.34,.26,.20,.12,.08]);YOK_(x,y) or dik2(str(t),x,y,r_.uniform(.9,1.5),r_.random()*3,3 if t=='Mese' else 2)
+for i in range(120): s=1 if i%2 else -1;x=r_.uniform(-190,300);y=s*r_.uniform(33 if -12<x<132 else 11.5,60);(lambda c_,a_,b_:YOK_(x,y) or dik2(c_,x,y,a_,b_))(str(r_.choice(['Pal1','Pal2','Cali1','Cali2','Cali4','Sabal1'])),r_.uniform(.7,1.3),r_.random()*3)
 for i in range(130): s=1 if i%2 else -1;x=r_.uniform(-150,260);y=s*(r_.uniform(5.2,9.5) if not -7<x<127 else r_.uniform(31,36));dik('Ot',x,y,-.04,r_.uniform(.3,.8),r_.random()*3)
 for i in range(52): a=2*math.pi*i/52;dik('Ufuk',54+470*math.cos(a),330*math.sin(a),-1.,r_.uniform(15,22),a+math.pi/2,1)
 yaz_('SM_EV_Kasaba',U1);U1.clear()

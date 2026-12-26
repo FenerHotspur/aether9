@@ -134,6 +134,20 @@ struct FA9StaffOne
 	bool bFirst = true, bThere = false, bMissing = false;
 };
 
+/** Göğün bir olayı: kuş sürüsü, uçak, helikopter, uzak kalkış, denize iniş (A9ExpeditionSky.cpp). Metre, dünya ekseni; sıfırı Origin'dir. */
+USTRUCT()
+struct FA9SkyShow
+{
+	GENERATED_BODY()
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Part;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Sound;
+	FVector Origin = FVector::ZeroVector, A = FVector::ZeroVector, V = FVector::ZeroVector;
+	double T = 0.0, Life = 0.0, Ago = 0.0;
+	float Seed = 0.f, Power = 100.f, Quiet = 1.f, Say = 0.f;
+	int32 Kind = 0;
+	bool bCalled = false;
+};
+
 /** Port Halcyon caddesinde giden bir sedan (A9ExpeditionTownCars.cpp). */
 USTRUCT()
 struct FA9TownCar
@@ -507,6 +521,18 @@ private:
 	void TickTown(float Dt);
 	void PutInTown(double X, double Y);
 	bool AtTown() const;
+	// ---- Yaşayan gök (A9ExpeditionSky.cpp)
+	void TickSky(float Dt);
+	void StartSky(int32 Kind, const FVector& Toward);
+	void EndSky(FA9SkyShow& S);
+	void ClearSky();
+	FString SkyTest(int32 Kind);
+	UStaticMeshComponent* SkyMesh(const TCHAR* Name);
+	UPROPERTY(Transient) TArray<FA9SkyShow> SkyShows;
+	UPROPERTY(Transient) TObjectPtr<class UInstancedStaticMeshComponent> SkySmoke;
+	TArray<float> SkyWait;
+	FVector SkyWas = FVector(1.0e9);
+	int32 SmokeWas = 0;
 	void BuildTownCars();
 	void ClearTownCars();
 	void TickTownCars(float Dt);

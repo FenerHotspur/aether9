@@ -52,6 +52,19 @@ koy('dolap',ac(S,[(1088,523),(1164,528),(1164,586),(1088,580)],300,240),0,850,12
 koy('isik',np.full((60,60,3),255,'f'),1900,612,20);koy('ahsap',rnk((118,92,60),200,300,.08,2),1016,900,210)
 tab('t_ana',(('MAIN LIGHTS',.30,60),('PULL',.72,72)),1240,1500,420,230,(178,176,166))
 tab('t_kapak',(('ROOF HATCH',.30,62),('STAND CLEAR BELOW',.72,40)),1240,1740,420,290,(178,176,166))
+# tablanın güvertesi: baklava dişli sac, 4 ayrı levha; geçilen yeri parlamış, kenarı paslı, yağ damlamış, köşesi cıvatalı (2,2 m = 500 piksel)
+def baklava(toh):
+    r=np.random.default_rng(toh);n=500;yy,xx=np.mgrid[0:n,0:n].astype('f');z=np.zeros((n,n),'f');ad_=25.
+    for k,sg in((0,1),(1,-1)):
+        u=(xx+k*ad_/2)%ad_-ad_/2;v=(yy+k*ad_/2)%ad_-ad_/2;a_=(u*.707+sg*v*.707);b_=(-sg*u*.707+v*.707);z=np.maximum(z,np.clip(1.25-((a_/8.6)**2+(b_/2.5)**2),0,1))
+    g=lambda s:(lambda q:q/q.std())(cv2.GaussianBlur(r.normal(0,1,(n,n)).astype('f'),(0,0),s));is_=cv2.Sobel(z,cv2.CV_32F,1,0)*.16+cv2.Sobel(z,cv2.CV_32F,0,1)*.20
+    as_=np.clip(.45+.35*g(60)+.12*g(9),0,1);c=np.float32((74,72,67))*(1+.10*g(40)+.05*g(3)+.03*g(.8))[...,None];c=c*(1+is_[...,None]*.9)+np.float32((62,62,60))*(z*as_)[...,None]
+    ke=np.minimum(np.minimum(xx,n-1-xx),np.minimum(yy,n-1-yy));pas=np.clip((26-ke)/26+.42*g(7),0,1)*np.clip(.75-z,0,1);c=c*(1-.55*pas[...,None])+np.float32((34,58,92))*.55*pas[...,None];yag=np.clip(g(30)*.9-1.35,0,1);c*=(1-.55*yag)[...,None]
+    for _ in range(26): p=r.uniform(0,n,2);t=r.uniform(0,3.1);L=r.uniform(20,110);cv2.line(c,tuple(int(v) for v in p),tuple(int(v) for v in p+L*np.array((math.cos(t),math.sin(t)))),(112,112,110),1,cv2.LINE_AA)
+    for x in(18,n-18):
+        for y in(18,n//2,n-18): cv2.circle(c,(x,y),9,(40,42,44),-1,cv2.LINE_AA);cv2.circle(c,(x-1,y-1),7,(104,104,100),-1,cv2.LINE_AA);cv2.circle(c,(x,y),3,(60,60,60),-1,cv2.LINE_AA)
+    c[ke<3]*=.35;return c
+for i in range(4): koy('guv%d'%i,cv2.resize(baklava(70+i),(436,436),interpolation=cv2.INTER_AREA),(i%2)*444,1156+(i//2)*444,95)
 cv2.imwrite(K+'T_SL_Esya.png',A)
 # ------------------------------------------------ model araçları
 MT=['SL_Esya'];kod=s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("m='DV_Esya'","m=None").replace("U.append(uv);M.append(m)","U.append(uv);M.append(m or MT[0])");exec(kod)
@@ -210,7 +223,7 @@ for s in(1,-1):
 # asansör tablası: 13 x 18, üstü 1,15 m; iki hidrolik silindir
 TX0,TX1,TY,TZ=PX0+.45,PX1-.45,PY-.45,1.15;cx=(TX0+TX1)/2
 for i in range(6):
-    for j in range(8): x0,x1=[TX0+(TX1-TX0)*(i+e)/6 for e in(0,1)];y0,y1=[-TY+2*TY*(j+e)/8 for e in(0,1)];ku(((x0+x1)/2,(y0+y1)/2,TZ-.03),(x1-x0-.012,y1-y0-.012,.06),'gri2')
+    for j in range(8): x0,x1=[TX0+(TX1-TX0)*(i+e)/6 for e in(0,1)];y0,y1=[-TY+2*TY*(j+e)/8 for e in(0,1)];ku(((x0+x1)/2,(y0+y1)/2,TZ-.035),(x1-x0-.012,y1-y0-.012,.06),'gri2');gv='guv%d'%((i*7+j*3+i*j)%4);[q([(x0+(x1-x0)*a_/5+(.006 if a_==0 else 0),y0+(y1-y0)*b_/5+(.006 if b_==0 else 0),TZ),(x0+(x1-x0)*(a_+1)/5-(.006 if a_==4 else 0),y0+(y1-y0)*b_/5+(.006 if b_==0 else 0),TZ),(x0+(x1-x0)*(a_+1)/5-(.006 if a_==4 else 0),y0+(y1-y0)*(b_+1)/5-(.006 if b_==4 else 0),TZ),(x0+(x1-x0)*a_/5+(.006 if a_==0 else 0),y0+(y1-y0)*(b_+1)/5-(.006 if b_==4 else 0),TZ)],[bol(gv,u_/5,1-v_/5) for u_,v_ in((a_,b_),(a_+1,b_),(a_+1,b_+1),(a_,b_+1))]) for a_ in range(5) for b_ in range(5)]
 for y in(-TY+.12,TY-.12): ku((cx,y,TZ-.42),(TX1-TX0,.10,.70),'gri');[ku((cx,y+o,TZ-z),(TX1-TX0,.34,.05),'gri2') for o in(0,) for z in(.09,.77)]
 for x in(TX0+.12,TX1-.12): ku((x,0,TZ-.42),(.10,2*TY,.70),'gri');[ku((x,0,TZ-z),(.34,2*TY,.05),'gri2') for z in(.09,.77)];[ku((x,y,TZ-.42),(.24,.05,.62),'gri') for y in np.linspace(-TY+1.2,TY-1.2,9)]
 kork([(TX0+.1,-TY+.1,TZ),(TX0+.1,TY-.1,TZ),(TX1-.1,TY-.1,TZ),(TX1-.1,1.2,TZ)]);kork([(TX1-.1,-1.2,TZ),(TX1-.1,-TY+.1,TZ),(TX0+.1,-TY+.1,TZ)])
