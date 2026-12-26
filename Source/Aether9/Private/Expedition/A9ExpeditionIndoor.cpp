@@ -87,7 +87,8 @@ namespace
 		{ 3, 47, -1, FVector(-0.27, 0.51, 0.0), true, 6.0 },                        // arşivci Joan Hale (Tools/a9_of_kadro.py)
 		{ 4, 48, -1, FVector(0.25, 4.48, 0.0), true, -90.0 },
 		{ 5, 49, -1, FVector(-0.75, -2.22, 0.0), false, 90.0 },
-		{ 8, 59, -1, FVector(-0.62, 1.80, 0.0), false, -90.0 } };       // lokantanın garsonu, tezgâhın arkasında (Tools/a9_kb_halk2.py)
+		{ 8, 59, -1, FVector(-0.62, 1.80, 0.0), false, -90.0 },                    // lokantanın garsonu, tezgâhın arkasında (Tools/a9_kb_halk2.py)
+		{ 4, 63, -1, FVector(-2.10, 2.70, 0.0), false, -70.0 } };       // Connie Hale: evrak, santral ve tren saatleri (Documentation/CONNIE_HALE.md)
 
 	/** Odanın sahibinin sözleri: her biri bir kez, yalnız sebebi olunca (TickHost). Sesler SW_OF_Joan_<sıra>, SW_LB_Ruth_<sıra> (Tools/a9_of_joan.py). */
 	constexpr int32 JoanSeat = 9, RuthSeat = 10, WaltSeat = 11;

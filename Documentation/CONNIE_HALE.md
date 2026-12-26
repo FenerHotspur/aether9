@@ -12,6 +12,9 @@ Kurgusal kişi; yüzü sahibin yapay zekâ ile ürettiği resimdir. Bir yüz kim
 | Şakak saçı dipte açık kahve, uçta sarı | gözle | Sarısı güneşten ve tuzdan, dipleri kahve |
 | Çene köşesinde küçük ben | iki profilde | Kimsenin fark etmediğini sanır |
 
+## Kardeşi zaten oyundaydı
+Arşivdeki Joan Hale ablasıdır (oyunda önceden vardı, soyadı tutuyor). Lobideki danışma görevlisi Ruth yerinde kalır; Connie onun yanındadır.
+
 ## Özgeçmiş
 Constance May Hale. Doğum 3 Mart 1941, Port Halcyon. 1969'da 28 yaşında.
 - 1959 Port Halcyon Lisesi; daktilo birincisi, dakikada 92 kelime
