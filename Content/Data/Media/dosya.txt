@@ -50,3 +50,9 @@ P|Joan, tonic water, one. Returned the glass with a label on it.|Joan, tonik, bi
 P|T. Marlow, milk, two. Drank one. Every night the same: two.|T. Marlow, süt, iki bardak. Birini içti. Her gece aynı: iki.|T. Marlow, mælk, to glas. Drak det ene. Hver aften det samme: to.
 P|I stopped charging for the second one in March. He has not noticed. Or he has.|İkincisinin parasını marttan beri almıyorum. Fark etmedi. Ya da etti.|Jeg holdt op med at tage penge for det andet i marts. Han har ikke opdaget det. Eller også har han.
 K|Then I owe you for four months. T.|O zaman sana dört aylık borcum var. T.|Så skylder jeg dig for fire måneder. T.
+@F_Home|15 July 1969|DAD|On the kitchen table. Nora writes the way she talks.|0
+P|We are on the beach already. Everybody is. They have brought chairs.|Biz çoktan kumsaldayız. Herkes burada. Sandalye getirmişler.|Vi er allerede på stranden. Det er alle. De har taget stole med.
+P|Mum took the small radio. She put her coat on in July. I did not say anything.|Annem küçük radyoyu aldı. Temmuzda paltosunu giydi. Bir şey demedim.|Mor tog den lille radio. Hun tog frakke på i juli. Jeg sagde ikke noget.
+P|There is soup in the icebox. You will not eat it. Eat it.|Buzdolabında çorba var. İçmeyeceksin. İç.|Der er suppe i køleskabet. Du spiser den ikke. Spis den.
+P|I left the porch light on. It stays on until you are back. I have told the electric company.|Veranda ışığını açık bıraktım. Sen dönene kadar yanacak. Elektrik şirketine de söyledim.|Jeg har ladet lyset på verandaen være tændt. Det er tændt, til du er tilbage. Jeg har sagt det til elselskabet.
+K|Park it nicely. N.|Güzel park et. N.|Parkér den pænt. N.
