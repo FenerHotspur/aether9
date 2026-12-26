@@ -9,6 +9,9 @@ exec('ISIK='+_mh.split('\nISIK=',1)[1].split('\n',1)[0])
 @adim('Rengi esitlenen kiyafet')       # Tools/a9_kadro_renk.py
 def _():
     for n in('T_A9_41_Tulum_BC','T_A9_41_Yama'): x=iceri(KI+'Dokular/'+n+'.png','Textures',n);x.set_editor_property('srgb',True);x.set_editor_property('compression_settings',T.TC_DEFAULT);eal.save_loaded_asset(x)
+@adim('Calisanlarin yuzu')              # Tools/a9_kadro_yuz.py: keskin yüz dokuları
+def _():
+    for i in range(31,43): n='T_A9_%d_Yuz_BC'%i;x=iceri(KI+'Dokular/'+n+'.png','Textures',n);x.set_editor_property('srgb',True);x.set_editor_property('compression_settings',T.TC_BC7);x.set_editor_property('max_texture_size',1024);eal.save_loaded_asset(x)
 @adim('Kumas')
 def _():
     t=iceri(P+'Kaynak_Varliklar/Ekip/T_KM_Kumas.png','Textures','T_KM_Kumas')
