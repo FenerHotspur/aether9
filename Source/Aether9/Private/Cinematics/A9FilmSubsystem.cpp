@@ -197,7 +197,10 @@ const TArray<FA9Film>& UA9FilmSubsystem::All()
 		{ 15, TEXT("Home"), TEXT("Three Circles, and the Sea") },
 		{ 16, TEXT("One Step"), TEXT("The Ground Keeps the Shape of a Boot") },
 		{ 17, TEXT("Red Ground"), TEXT("Where the Sunset Is Blue") },
-		{ 18, TEXT("First Fire"), TEXT("Wet Snow and a Few Warm Lamps") } };
+		{ 18, TEXT("First Fire"), TEXT("Wet Snow and a Few Warm Lamps") },
+		{ 19, TEXT("First Water"), TEXT("Moon Ice, One Cup") },
+		{ 20, TEXT("A Point of Light"), TEXT("Home, Seen From Far Away") },
+		{ 21, TEXT("Mars Orbit"), TEXT("After Two Hundred Days") } };
 	return F;
 }
 

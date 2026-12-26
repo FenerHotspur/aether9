@@ -91,6 +91,12 @@ void AA9ExpeditionController::BuildHome()
 	for (const TCHAR* N : { TEXT("Tarla"), TEXT("Duvar"), TEXT("Ufuk"), TEXT("Avlu"), TEXT("Agac") }) { One(N, HomePlace(0.0, 0.0), false); }
 	One(TEXT("Ev"), HomePlace(0.0, 0.0), true);
 	One(TEXT("Ahir"), HomePlace(22.0, -27.0), true);
+	{
+		// Dedenin kapanan dükkânının tabelası, ahırın kapısının üstünde (Tools/a9_dv_tabela2.py); ev kalkınca o da kalkar
+		UStaticMeshComponent* C = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_TbGeneral"), Tunnel, HomePlace(21.85, -27.0, -90.0, 4.0), false);
+		if (C) { C->SetCullDistance(16000.f); } else { UE_LOG(LogA9Home, Error, TEXT("[A9] EKSIK MODEL: SM_DV_TbGeneral")); }
+		HomeSign = C;
+	}
 	One(TEXT("Kule"), HomePlace(17.0, -14.0), true);
 	One(TEXT("Posta"), HomePlace(-45.1, -6.1), false);
 	One(TEXT("Levha"), HomePlace(HomeRoad + 30.0, -5.2), false);
@@ -118,6 +124,7 @@ void AA9ExpeditionController::ClearHome()
 	HomeRow.Reset();
 	for (UStaticMeshComponent* C : HomePart) { if (C) { C->DestroyComponent(); } }
 	HomePart.Reset();
+	if (HomeSign) { HomeSign->DestroyComponent(); HomeSign = nullptr; }
 	for (UAudioComponent* L : HomeLoop) { if (L) { L->Stop(); L->DestroyComponent(); } }
 	HomeLoop.Reset();
 }

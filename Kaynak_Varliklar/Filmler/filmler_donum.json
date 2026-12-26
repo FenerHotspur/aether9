@@ -198,5 +198,30 @@
   ],
   "telsiz": [],
   "ses_uste_dB": 11.5
+ },
+ {
+  "no": 21,
+  "ad": "MARS ORBIT",
+  "asil": "gemini_generated_video_a5ea2612.mp4",
+  "film": "A9_Film_21.mp4",
+  "satir": [
+   {
+    "bas": 0.7,
+    "son": 3.67,
+    "metin": "Two hundred days, and then it fills the window."
+   },
+   {
+    "bas": 5.2,
+    "son": 7.34,
+    "metin": "Nobody says anything."
+   },
+   {
+    "bas": 7.6,
+    "son": 9.45,
+    "metin": "Nobody has to."
+   }
+  ],
+  "telsiz": [],
+  "ses_uste_dB": 14.4
  }
 ]

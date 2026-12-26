@@ -15,7 +15,7 @@ F = [
  ("b778d802", "FIRST FIRE", -10, [(.4, "Wet snow, and a few warm lamps.", .88), (5.0, "Nobody here has done this before.", .84), (8.2, "It climbs.", .78)], [], "ates"),
  ("c1ea2612", "FIRST WATER", -9, [(.7, "This ice is older than anyone who ever felt thirsty.", .84), (5.2, "One drop.", .78), (7.6, "Then another.", .78)], [], "su"),
  ("b7ea2612", "A POINT OF LIGHT", -9, [(.7, "Everyone he knows is behind his thumb.", .82), (4.9, "The house. The road. The porch light.", .80), (8.3, "Still on.", .76)], [], "nokta"),
- ("a5ea2612", "MARS ORBIT", -9, [(.7, "Two hundred days, and then it fills the window.", .84), (5.4, "Nobody says anything.", .80), (7.5, "Nobody has to.", .80)], [], "yorunge")]''' + _s[_j:]
+ ("a5ea2612", "MARS ORBIT", -9, [(.7, "Two hundred days, and then it fills the window.", .84), (5.2, "Nobody says anything.", .80), (7.6, "Nobody has to.", .80)], [], "yorunge")]''' + _s[_j:]
 _s = _s.replace('    G[tur]();', '''    G["kademe"] = lambda: (alt(38.89, .055), yay((77.8, 116.5), -.5, 4.6, 380, .050, 1.5, 1.2), yay((103.8, 155.6, 233.1), 4.6, 10.6, 760, .070, 2.0), can(622.3, 3.6, .016))
     G["isik"] = lambda: (alt(32.7, .035), yay((130.8, 196), 1.9, 10.6, 420, .036, 3), yay((164.8, 246.9, 329.6), 6.4, 10.6, 900, .060, 2.4), can(659.3, 2.1, .022), can(987.8, 6.6, .020))
     G["yola"] = lambda: (alt(41.2, .06), yay((82.4, 123.5, 185), -.5, 5.2, 440, .055, 3), yay((98, 146.8, 220, 370), 4.8, 10.6, 1000, .090, 3.4, 1.8), can(740, .9, .014), can(554.4, 8.1, .018))

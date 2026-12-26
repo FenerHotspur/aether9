@@ -1044,7 +1044,7 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	const double Turn[3] = { Clock12 / 43200.0, FMath::Fmod(Clock12, 3600.0) / 3600.0, FMath::FloorToDouble(FMath::Fmod(Clock12, 60.0)) / 60.0 };
 	for (int32 i = 0; i < 3; ++i) { if (Hall[2 + i]) { Hall[2 + i]->SetRelativeRotation(FQuat(FVector::ForwardVector, -Turn[i] * UE_DOUBLE_TWO_PI)); } }
 	// Minibüsü rampaya oyuncu sürer; yolun sonunda ekran kararır, güvertede açılır.
-	if (TunnelOut < 0.f) { if (bDriving && VanAt.X > 172.0) { TunnelOut = 0.f; Fade(0.f, 1.f, 0.9f); } return; }
+	if (TunnelOut < 0.f) { if (bDriving && VanAt.X > 172.0 && !A9Base::InHome(VanAt.X, VanAt.Y) && !A9Base::InTrail(VanAt.X, VanAt.Y)) { TunnelOut = 0.f; Fade(0.f, 1.f, 0.9f); } return; }
 	TunnelOut += Dt;
 	if (TunnelOut > 1.1f) { LeaveTunnel(); Fade(1.f, 0.f, 1.2f); UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA tünelden güverteye, %.0f sn"), WalkTime); }
 }

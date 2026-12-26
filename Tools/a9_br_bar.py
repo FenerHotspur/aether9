@@ -18,7 +18,7 @@ def pano(d,e,k):
         x,y=24+150*(i%3),20+140*(i//3);w=int(r.integers(118,136));d.rectangle([x,y,x+w,y+120],fill=((236,230,212),(244,232,170),(222,232,236))[i%3]);d.text((x+w/2,y+20),s,font=Fk(19),fill=(40,40,44),anchor='mm')
         L=a.split();l1=' '.join(L[:len(L)//2+1]);l2=' '.join(L[len(L)//2+1:]);[d.text((x+w/2,y+52+20*j),t,font=GA(16),fill=(60,60,70),anchor='mm') for j,t in enumerate((l1,l2))];d.ellipse([x+w/2-4,y+2,x+w/2+4,y+10],fill=(190,40,30))
 cizim('pano',3348,0,470,300,(150,108,66),pano,210)
-def tab_(d,e,k): d.rectangle([12,12,787,227],outline=(200,160,84),width=5);d.text((400,92),'THE LONG HOLD',font=GA(104),fill=(236,206,132),anchor='mm');d.text((400,186),'CREW, FAMILIES, AND ANYONE WHO SWEPT TODAY',font=Fk(27),fill=(214,196,150),anchor='mm')
+def tab_(d,e,k): d.rectangle([12,12,787,227],outline=(200,160,84),width=5);d.text((400,92),'THE LONG HOLD',font=GA(82),fill=(236,206,132),anchor='mm');d.text((400,186),'CREW, FAMILIES, AND ANYONE WHO SWEPT TODAY',font=Fk(24),fill=(214,196,150),anchor='mm')
 cizim('tabela',1300,960,800,240,(58,28,20),tab_,110)
 def fiyat(d,e,k):
     d.text((130,34),'TONIGHT',font=Fk(38),fill=(236,232,216),anchor='mm')

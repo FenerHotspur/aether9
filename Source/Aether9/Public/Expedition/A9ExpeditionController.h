@@ -451,6 +451,7 @@ private:
 	FString HomeText() const;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> HomeRow;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HomePart;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> HomeSign;
 	UPROPERTY(Transient) TArray<TObjectPtr<UAudioComponent>> HomeLoop;
 	bool bHomeOut = false;
 	float HomeMove = 0.f, HomeFor = 0.f;

@@ -577,6 +577,21 @@ void AA9ExpeditionController::BuildSite()
 			if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_MH_Dis"), Site, T, false)) { C->SetCastShadow(true); }
 			else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK MODEL: SM_MH_Dis")); }
 		}
+		{
+			// Sahibin tabela paketi (Tools/a9_dv_tabela.py): her levha gösterdiği yerde durur. Yaw 0: yüzü -Y'ye bakar; asılı olanların kolu +X'e uzar.
+			struct FBoard { const TCHAR* Name; double X, Y, Z, Yaw; };
+			const FBoard Boards[] = {
+				{ TEXT("TbGarage"), 74.36, -38.75, 3.30, 90.0 }, { TEXT("TbNoSmoke"), 74.37, -42.60, 1.75, 90.0 }, { TEXT("TbFuel"), 74.37, -43.90, 3.15, 180.0 },   // garajın pompaya bakan yüzü
+				{ TEXT("TbService"), 93.64, -38.75, 2.90, -90.0 },
+				{ TEXT("TbStorage"), 110.0, 54.20, 3.20, 180.0 }, { TEXT("TbLoading"), 130.0, 54.20, 2.20, 180.0 }, { TEXT("TbDepot"), 105.80, 44.0, 2.90, 90.0 },   // Hangar B
+				{ TEXT("TbDiner"), 37.73, 66.0, 3.59, -90.0 }, { TEXT("TbOpen"), 36.03, 69.10, 2.75, 0.0 }, { TEXT("TbCoffee"), 36.03, 58.0, 2.80, 0.0 },               // yemekhane
+				{ TEXT("TbLake"), 52.2, -76.0, 0.10, 0.0 } };                                                                                                             // göl yolu
+			for (const FBoard& B : Boards)
+			{
+				if (UStaticMeshComponent* C = Place(B.Name, B.X, B.Y, B.Z, B.Yaw)) { C->SetCullDistance(11000.f); C->SetCastShadow(false); }
+				else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK MODEL: SM_DV_%s"), B.Name); }
+			}
+		}
 		Place(TEXT("Bahce"), 107.0, 74.0, 0.12, 0.0);                         // mola bahçesi: hangar kapısından ilk görülen renk (Tools/a9_dv_renk.py)
 		Place(TEXT("Borular"), 109.0, 90.0, 0.12, 0.0);
 		Place(TEXT("Durak"), 38.9, 50.0, 0.12, -90.0);                       // servis otobüsünün durağı (Tools/a9_dv_otobus.py)
