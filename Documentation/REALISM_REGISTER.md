@@ -274,4 +274,4 @@ Every row marked wrong or decorative is work, not a feature.
 - Model: line as a spring (45 N/m), reel brake slips at 17 N, the knot breaks at 30 N. The fish pulls and tires; slack line can let it go. Line tension bends the rod.
 - Simplifications: the numbers are chosen inside usual values for light freshwater tackle; the line has no drag from the water; four kinds of fish with invented size ranges; bites are random in time but the kind of fish does not decide a result by itself.
 - Difficulty: the forces are the same in all levels.
-- Tests: bot run in the game started on 26 December; result not judged yet.
+- Tests: a test bot fished in the game (editor, 26 December): three bites, two fish landed (2.15 kg in 42 s, 1.94 kg in 39 s, line pull 6 to 20 N). Not yet played by a person.
