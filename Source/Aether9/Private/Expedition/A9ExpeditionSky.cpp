@@ -112,10 +112,10 @@ void AA9ExpeditionController::StartSky(int32 Kind, const FVector& Toward)
 	const FVector Cam = Camera->GetComponentLocation() / 100.0;
 	S.Origin = FVector(Cam.X, Cam.Y, Tunnel->GetComponentLocation().Z / 100.0);
 	const double Side = FMath::RandBool() ? 1.0 : -1.0, Way = FMath::FRandRange(0.0, UE_TWO_PI);
-	auto Cross = [&](double Speed, double Half, double Pass, double Height, double Angle)      // oyuncunun yanından Pass metre uzakta geçen doğru yol
+	auto Cross = [&](double Speed, double Half, double Beside, double Height, double Angle)      // oyuncunun yanından Pass metre uzakta geçen doğru yol
 	{
 		const FVector Go(FMath::Cos(Angle), FMath::Sin(Angle), 0.0), Aside(-Go.Y, Go.X, 0.0);
-		S.V = Go * Speed; S.A = Aside * Pass * Side - Go * Half + FVector(0.0, 0.0, Height); S.Life = 2.0 * Half / Speed;
+		S.V = Go * Speed; S.A = Aside * Beside * Side - Go * Half + FVector(0.0, 0.0, Height); S.Life = 2.0 * Half / Speed;
 	};
 	const TCHAR* Loop = nullptr;
 	switch (Kind)
