@@ -1438,6 +1438,22 @@ void AA9ExpeditionController::TickCamera(float Dt)
 	}
 	default: Around(C + Stack->GetUpVector() * 250.0, 132.0 + ShotTime * 0.9, -12.0, 27.0); Fov = 50.f; break;
 	}
+	// Kamera yerin altına inmez: roket dikken takip kamerası zeminin altında kalıyor, ağaçlar havada asılı görünüyordu (sahip, 27 Aralık 01:54).
+	if (Phase <= EA9ExPhase::Ascent && Site->IsVisible())
+	{
+		const double Low = Site->GetComponentLocation().Z + 260.0;
+		if (Pos.Z < Low)
+		{
+			const FVector From = Stack->GetComponentLocation();
+			const double Far = FVector::Dist(Pos, From), Up = From.Z - Low;
+			FVector Flat = (Pos - From) * FVector(1.0, 1.0, 0.0);
+			Flat = Flat.IsNearlyZero(100.0) ? FVector(-1.0, 0.0, 0.0) : Flat.GetSafeNormal();
+			const FVector Side = From + Flat * FMath::Max(FMath::Sqrt(FMath::Max(Far * Far - Up * Up, 0.0)), 7000.0);
+			Pos = FVector(Side.X, Side.Y, Low);
+			Look.Z = FMath::Max(Look.Z, From.Z);
+			if (FVector::Dist2D(Look, Pos) < 1000.0 || Look.Z - Pos.Z > FVector::Dist2D(Look, Pos) * 3.0) { Look = From; }
+		}
+	}
 	FRotator R = (Look - Pos).Rotation();
 	const float F = 2.f + 9.f * Shake;
 	R += FRotator(FMath::PerlinNoise1D(Clock * F) * Shake, FMath::PerlinNoise1D(Clock * F + 50.f) * Shake, FMath::PerlinNoise1D(Clock * F + 95.f) * Shake * 0.5f);
