@@ -18,6 +18,21 @@
 Mart 1969, salı, 23.40, fırtına; santral susar, yalnız masa lambası yanar. Thomas iki yıldır her hafta BOŞ zarf getirir, Connie bilir ve söylemez. Connie alışkanlıkla vurur: WRITE SOMETHING. ANYTHING. Thomas'ın parmağı kendiliğinden cevap verir: DEAR. "Ne zamandan beri?" "Salıdan beri." "Hangi salı?" "...Altmış yedi." Connie kâğıt iter, lambayı yaklaştırır; Thomas ilk gerçek mektubunu Nora'ya yazar.
 Oynanış: tek tuş, kısa/uzun basış gerçek Mors. Mors bilmek gerekmez (beklenen harfin işareti basış ritminden tamamlanır); vurmazsa sahne kapanır, ertesi salı yine gelir. Kaçırılmaz, kilitlemez.
 
+## Aynı ev (sahibin kararı 23:13: "aynı evde yaşasın, sevgili gibi, romantizm mekanikleri olsun, Ay'da iken onu bekleyen biri olduğunu bilsin")
+Haziran 1969: Connie çiftlik evine taşınır (oda 6 ve 7). Ellen ile Nora kasabadaki evdedir; Nora'nın mektupları değişmez.
+| Mekanik | Tek tuşluk iş | Altındaki gerçek | Sonuç |
+|---|---|---|---|
+| Kahve | iki fincan koy | biri sütlü, biri sütsüz; soğuma | sabah sözü |
+| Dans | elini uzat, çubukla adım | radyoda çalan parçanın gerçek temposu; sapma ms | ayağa basma, gülme |
+| Bulaşık | kurula | sıra: yıkar, uzatır | konuşma |
+| Not | daktilo (oyunda) | yazılan metin kayıtta | cevabı kâğıdın altında |
+| Veranda | otur, el tut | sessizlik | ışık |
+| İşten alma | motosikletin arkası | iki kişilik ağırlık ve denge | virajda sarılma |
+| Vardiya telsizi, Ay | kulaklıkta Mors; mikrofona vurarak cevap | ışık gecikmesi 1,3 sn tek yön; görev kontrol onayı olmadan, kısa | LAMP IS ON; evde yapılanlara göre değişir |
+| Dönüş | kapı | veranda lambası | kapıyı Connie açar |
+Kural: puan, ölçer, kalp yok; kaçıran ceza görmez. Öpüşme ve sarılma var, sahne orada kapanır. İki yetişkin.
+Durum: plan. Bugün oyunda olan: ev, daktilo, radyo, motosiklet.
+
 ---
 # Connie ve Alp: üssün aşk hikâyesi (sahibin isteği, 26 Aralık 2026 22:25: "hikaye kur, ilişkimiz olsun, flört")
 Oyuncu, Huey pilotu **Alp Bayram**'dır (kurgusal, 31). Neden Thomas değil: Thomas evli, kızı Nora 18 yaşında; "ışığı açık bırak" hikâyesi onun evine dönüşüdür. Thomas burada beceriksiz arabulucudur.
