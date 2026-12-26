@@ -141,8 +141,8 @@ void AA9ExpeditionController::StartSky(int32 Kind, const FVector& Toward)
 			const FVector Go = FVector(Toward.X, Toward.Y, 0.0).GetSafeNormal(), Aside(-Go.Y, Go.X, 0.0);
 			S.V = Go * 57.0; S.A = Aside * 220.0 * Side - Go * 3200.0 + FVector(0.0, 0.0, 130.0); S.Life = (3200.0 + FVector2D(Toward.X, Toward.Y).Size()) / 57.0;
 		}
-		S.Part.Add(SkyMesh(TEXT("Heli"))); S.Part.Add(SkyMesh(TEXT("Rotor"))); S.Part.Add(SkyMesh(TEXT("Kuyruk")));
-		Loop = TEXT("SW_GK_Heli"); S.Power = 150.f;
+		S.Part.Add(SkyMesh(TEXT("HV_Huey"))); S.Part.Add(SkyMesh(TEXT("HV_HueyRotor"))); S.Part.Add(SkyMesh(TEXT("HV_HueyKuyruk")));
+		Loop = TEXT("SW_GK_Huey"); S.Power = 190.f;
 		break;
 	case SkyLaunch:
 	{
@@ -271,9 +271,9 @@ void AA9ExpeditionController::TickSkyShow(float Dt)
 			const FVector P = S.Origin + SkyPlace(S, S.T, bOne ? i : 0, R);
 			FTransform At(R, P * 100.0);
 			bool bShow = true;
-			if (S.Kind == SkyHeli && i > 0)      // ana rotor 203, kuyruk 1243 devir/dakika
+			if (S.Kind == SkyHeli && i > 0)      // Huey: ana rotor 324, kuyruk 1654 devir/dakika
 			{
-				const FTransform Spin = i == 1 ? FTransform(FRotator(0.0, FMath::Fmod(S.T * 1218.0, 360.0), 0.0), FVector(0.0, 0.0, 215.0)) : FTransform(FRotator(FMath::Fmod(S.T * 7458.0, 360.0), 0.0, 0.0), FVector(-930.0, -30.0, 285.0));
+				const FTransform Spin = i == 1 ? FTransform(FRotator(0.0, FMath::Fmod(S.T * 1944.0, 360.0), 0.0), FVector(0.0, 0.0, 412.0)) : FTransform(FRotator(FMath::Fmod(S.T * 9924.0, 360.0), 0.0, 0.0), FVector(-812.0, -36.0, 400.0));
 				At = Spin * At;
 			}
 			if (S.Kind == SkyLaunch)

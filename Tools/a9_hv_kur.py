@@ -21,7 +21,7 @@ def _():
         if f[-4:]!='.fbx': continue
         n=f[:-4];x=iceri(KD+f,'Meshes',n)
         if G+'Meshes/'+n in AYNI and all(q.material_interface for q in x.static_materials): R['mesh'].append([n,'ayni']);continue
-        z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);ma=eal.load_asset(G+'Materials/M_'+n[3:].replace('Takim',''));ma or R['hata'].append('malzeme yok '+n)
+        z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);ma=eal.load_asset(G+'Materials/M_'+n[3:].replace('Takim','').replace('Rotor','').replace('Kuyruk',''));ma or R['hata'].append('malzeme yok '+n)
         for i in range(len(x.static_materials)): x.set_material(i,ma)
         sms.remove_collisions(x);eal.save_loaded_asset(x);b=x.get_bounding_box();R['mesh'].append([n,x.get_num_triangles(0),str(b.min),str(b.max)])
 R['bitti']=True;kaydet()
