@@ -14,3 +14,4 @@
 | kapi_terminal | uçuş panosu ve bekleme yeri | gerçek hava yolu kodları (EA, NA, PA) |
 | tank_boru_parcalari | hangar tezgâhı | plaka yazıları |
 | dort_yon_* (16:02) | avcı (üç yön + plan: birebir model), helikopter, pervaneli, üç motorlu yolcu, nakliye, yüksek irtifa: gökyüzündeki yer tutucu modellerin yerini alır | US ARMY, USAF, NASA, yıldızlar, kuyruk kodları |
+| duz_* (16:10) | istenen 7 düz pafta geldi: siyah jet, beyaz delta, tanker ve çekici, kule ve hangar cepheleri, kule içi, terminal, insanlar (ön ve arka) | itfaiyecinin yansıtıcı şeridi 1969 için yeni: mat bant; terminaldeki duvar kliması |
