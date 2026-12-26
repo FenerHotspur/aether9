@@ -623,8 +623,8 @@ void AA9ExpeditionController::BuildSite()
 			if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_BH_Dis"), Site, T, false)) { C->SetCastShadow(true); }
 			AddMesh(FString(EdMesh) + TEXT("SM_BH_Arazi"), Site, FTransform(FRotator(0.0, 260.0, 0.0), FVector(MouthAt, 0.12) * 100.0), false);
 			Place(TEXT("Vagon"), 125.5, 38.0, 0.13, -90.0);                     // bakımdaki iki araç; burnu kapıda ve burnu içeride
-			const FVector2D VanSpot = MouthAt + FVector2D(115.5, -44.0).GetRotated(260.0);
-			AddMesh(FString(EdMesh) + TEXT("SM_TN_Van"), Site, FTransform(FRotator(0.0, 350.0, 0.0), FVector(VanSpot, 0.13 + A9Base::GroundUp(115.5, 44.0)) * 100.0), true);
+			const FVector2D VanSpot = MouthAt + FVector2D(116.6, -44.0).GetRotated(260.0);
+			AddMesh(FString(EdMesh) + TEXT("SM_TN_Van"), Site, FTransform(FRotator(0.0, 350.0, 0.0), FVector(VanSpot, 0.13 + A9Base::GroundUp(116.6, 44.0)) * 100.0), true);
 		}
 		{
 			// MOTOR HAVUZU GARAJI (Tools/a9_mh_garaj.py): güney bağlantı yolunun kenarı. İçi önceden hesaplı ışıkla görünür (kanal 1), kabuğu üssün ışığındadır ve gölgeyi o düşürür. Kapısı yoktur: araçla girilir.
@@ -714,6 +714,10 @@ void AA9ExpeditionController::BuildSite()
 			const FTransform E(FRotator(0.0, 260.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(105.98, -47.0).GetRotated(260.0)), 0.12) * 100.0);
 			if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_EL_Kapi"), Site, E, true)) { C->SetCullDistance(16000.f); }
 			else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK MODEL: SM_EL_Kapi")); }
+			// Bilgisayar odasının yangın kapısı (Tools/a9_bi_parca.py): kontrol binasının doğu yüzü; oda A9ExpeditionIndoor.cpp 10
+			const FTransform B(FRotator(0.0, 80.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(93.20, -104.0).GetRotated(260.0)), 0.12) * 100.0);
+			if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_BI_Kapi"), Site, B, true)) { C->SetCullDistance(16000.f); }
+			else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK MODEL: SM_BI_Kapi")); }
 		}
 		StopPassing();
 		for (TObjectPtr<UStaticMeshComponent>& C : PassLamp) { if (C) { C->DestroyComponent(); C = nullptr; } }

@@ -116,3 +116,42 @@ void AA9ExpeditionController::TickShop(float Dt)
 	ShopTrace->SetCustomPrimitiveDataFloat(6, static_cast<float>(FMath::Fmod(ShopBeat, 64.0)));
 	ShopTrace->SetCustomPrimitiveDataFloat(7, static_cast<float>(FMath::Fmod(Clock, 600.f)));
 }
+
+/** Bilgisayar odası: bant dolapları işi parça parça okur (hızlanır, durur, geri sarar), saat bilgisayarın saatini gösterir. Yerler Tools/a9_bi_bilgi.py ile aynı. */
+void AA9ExpeditionController::TickComputer(float Dt)
+{
+	if (!A9Rooms::InComputer()) { Reels.Reset(); return; }
+	if (!Reels.Num())
+	{
+		for (int32 i = 0; i < 4; ++i)
+		{
+			const double X = -1.62 + 0.80 * i;
+			Reels.Add(AddRoomPart(TEXT("SM_BI_MakaraA"), FVector(X - 0.1625, 1.897, 1.3996), 0.0));
+			Reels.Add(AddRoomPart(TEXT("SM_BI_MakaraB"), FVector(X + 0.1560, 1.897, 1.3986), 0.0));
+			ReelGo[i] = 0.0; ReelRest[i] = 0.6f * i;
+		}
+		Reels.Add(AddRoomPart(TEXT("SM_BI_Akrep"), FVector(3.946, 0.95, 2.34), -90.0));
+		Reels.Add(AddRoomPart(TEXT("SM_BI_Yelkovan"), FVector(3.943, 0.95, 2.34), -90.0));
+		for (UStaticMeshComponent* C : Reels) { if (!C) { UE_LOG(LogA9Shop, Error, TEXT("[A9] EKSIK MODEL: makara ya da saat kolu")); Reels.Reset(); return; } }
+		ReelYaw = Reels[0]->GetRelativeRotation().Yaw;
+	}
+	auto Spin = [](UStaticMeshComponent* C, double Base, double Deg) { C->SetRelativeRotation(FQuat(FVector::UpVector, FMath::DegreesToRadians(Base)) * FQuat(FVector::RightVector, FMath::DegreesToRadians(Deg))); };
+	for (int32 i = 0; i < 4; ++i)
+	{
+		// Bir kayıt okunur: 0,1-0,9 sn sürer, sonra kısa bekleyiş; ara sıra uzun geri sarma. Motor saniyenin onda birinde tam hıza çıkar.
+		if ((ReelRest[i] -= Dt) <= 0.f)
+		{
+			const bool bRun = FMath::Abs(ReelGo[i]) < 1.0;
+			const bool bBack = bRun && FMath::FRand() < 0.07f;
+			ReelGo[i] = bRun ? (bBack ? -620.0 : 260.0) : 0.0;
+			ReelRest[i] = bRun ? (bBack ? FMath::FRandRange(2.5f, 5.f) : FMath::FRandRange(0.12f, 0.9f)) : FMath::FRandRange(0.10f, 1.6f);
+		}
+		ReelTurn[i] = FMath::Fmod(ReelTurn[i] + ReelGo[i] * Dt, 360.0);
+		Spin(Reels[2 * i], ReelYaw, ReelTurn[i]);
+		Spin(Reels[2 * i + 1], ReelYaw, ReelTurn[i] * 1.0);
+	}
+	const FDateTime Now = FDateTime::Now();
+	const double Min = Now.GetMinute() + Now.GetSecond() / 60.0;
+	Spin(Reels[8], ReelYaw + 90.0, 30.0 * ((Now.GetHour() % 12) + Min / 60.0));
+	Spin(Reels[9], ReelYaw + 90.0, 6.0 * Min);
+}

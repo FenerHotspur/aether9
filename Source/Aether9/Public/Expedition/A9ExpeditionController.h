@@ -705,6 +705,10 @@ private:
 	int32 CallAt = -1, CallTurn = 0;
 	float CallWait = 0.f;
 	void TickShop(float Dt);
+	void TickComputer(float Dt);               // dönen bant makaraları ve duvar saati
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Reels;      // sekiz makara, akrep, yelkovan
+	double ReelTurn[4] = {}, ReelGo[4] = {}, ReelYaw = 0.0;
+	float ReelRest[4] = {};
 	UStaticMeshComponent* AddRoomPart(const TCHAR* Name, const FVector& At, double Yaw);
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> ShopTrace;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> ShopNeedle;
