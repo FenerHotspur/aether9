@@ -2,6 +2,7 @@
 // Oda gerçek yerinde durur: camlardan gerçek üs ve rampadaki gerçek roket görünür. Oyuncu içerideyken binanın dış modeli gizlenir. Işık: Tools/a9_oda_pisir.py.
 // 0: ATEŞLEME ODASI 1 (Tools/a9_ao_oda.py), görev kontrolün üst katı. 1: YEMEKHANE (Tools/a9_ym_yemek.py), postane binası.
 // 2: YATAKHANE 14-B, 6. ODA (Tools/a9_yk_oda.py): Thomas'ın kalkıştan önceki odası; telefondan evi aranır (Documentation/USSUN_HIKAYESI.md).
+// 4: GİRİŞ HOLÜ (Tools/a9_lb_lobi.py): görev kontrolün cam kapısı buraya açılır; arka duvardaki asansör ateşleme odasına (0) çıkar.
 // 3: ARŞİV OFİSİ (Tools/a9_of_arsiv.py), görev kontrol binasının batı kanadı, zemin kat: raflar, dosyalar ve çalışan makaralı teyp (A9TapeDeck).
 // Eksen: odanın kendisi, metre, sağ elli; +X pencere, sıfır odanın ortası. Ateşleme odasının baş masasında yoklama başlatılır: dokuz istasyon sırayla cevap verir, lambaları yanar.
 
@@ -30,10 +31,11 @@ namespace
 	/** Oda: modeli, yeri ve dönüklüğü (tünel ekseni), dışarıdaki kapı, dışarı çıkınca bakış, içerideki ilk yer ve bakış, çıkış bölgesi (oda ekseni). */
 	struct FIndoor { const TCHAR* Mesh; const TCHAR* Hum; float HumLevel; FVector At; double Yaw; FBox2D DoorBox; FVector OutAt; double OutYaw; FVector2D InAt; double InYaw; FBox2D Leave; A9Acoustics::ERoom Room; };
 	const FIndoor Indoor[] = {
-		{ TEXT("SM_AO_Oda"), TEXT("SW_AO_Oda"), 0.42f, FVector(75.0, 104.0, 8.0), -22.2, FBox2D(FVector2D(79.5, 85.4), FVector2D(82.5, 86.6)), FVector(81.0, 84.1, 0.0), -90.0, FVector2D(-8.9, 0.0), 0.0, FBox2D(FVector2D(-10.5, -0.65), FVector2D(-9.45, 0.65)), A9Acoustics::ERoom::Firing },
+		{ TEXT("SM_AO_Oda"), TEXT("SW_AO_Oda"), 0.42f, FVector(75.0, 104.0, 8.0), -22.2, FBox2D(FVector2D(-999.0, -999.0), FVector2D(-998.0, -998.0)), FVector(81.0, 84.1, 0.0), -90.0, FVector2D(-8.9, 0.0), 0.0, FBox2D(FVector2D(-10.5, -0.65), FVector2D(-9.45, 0.65)), A9Acoustics::ERoom::Firing },
 		{ TEXT("SM_YM_Oda"), TEXT("SW_YM_Oda"), 0.40f, FVector(29.5, 62.0, 0.14), 0.0, FBox2D(FVector2D(35.6, 65.9), FVector2D(36.95, 68.3)), FVector(38.3, 67.1, 0.0), 0.0, FVector2D(4.6, 5.1), 200.0, FBox2D(FVector2D(5.75, 3.9), FVector2D(7.5, 6.3)), A9Acoustics::ERoom::Mess },
 		{ TEXT("SM_YK_Oda"), TEXT("SW_YK_Oda"), 0.34f, FVector(64.5, 140.45, 0.14), 0.0, FBox2D(FVector2D(55.8, 141.85), FVector2D(56.8, 142.80)), FVector(54.6, 142.33, 0.0), 180.0, FVector2D(-1.55, 1.75), -35.0, FBox2D(FVector2D(-2.6, 1.45), FVector2D(-2.02, 2.32)), A9Acoustics::ERoom::Briefing },
-		{ TEXT("SM_OF_Oda"), TEXT("SW_OF_Oda"), 0.34f, FVector(58.9, 104.0, 0.14), 180.0, FBox2D(FVector2D(54.9, 106.2), FVector2D(56.0, 107.2)), FVector(54.0, 106.7, 0.0), 180.0, FVector2D(1.75, -2.65), 165.0, FBox2D(FVector2D(2.52, -3.15), FVector2D(3.4, -2.25)), A9Acoustics::ERoom::Briefing } };
+		{ TEXT("SM_OF_Oda"), TEXT("SW_OF_Oda"), 0.34f, FVector(58.9, 104.0, 0.14), 180.0, FBox2D(FVector2D(54.9, 106.2), FVector2D(56.0, 107.2)), FVector(54.0, 106.7, 0.0), 180.0, FVector2D(1.75, -2.65), 165.0, FBox2D(FVector2D(2.52, -3.15), FVector2D(3.4, -2.25)), A9Acoustics::ERoom::Briefing },
+		{ TEXT("SM_LB_Oda"), TEXT("SW_LB_Oda"), 0.36f, FVector(81.0, 95.0, 0.14), -90.0, FBox2D(FVector2D(79.5, 85.4), FVector2D(82.5, 86.6)), FVector(81.0, 84.1, 0.0), -90.0, FVector2D(6.5, 0.0), 180.0, FBox2D(FVector2D(7.55, -1.95), FVector2D(9.0, 1.95)), A9Acoustics::ERoom::Hall } };
 	int32 Inside = -1;                                                         // oyuncunun içinde olduğu oda: yer ve yürüme kuralı onunkidir
 	constexpr double Tier = 0.54, TierX = -3.6;
 
@@ -65,17 +67,28 @@ namespace
 	const FIndoorSeat IndoorSeat[] = { { 0, 43, 7, FVector(-6.95, 2.62, Tier), false }, { 0, 44, 1, FVector(4.19, -1.35, 0.0), true }, { 0, 45, 3, FVector(-0.21, -6.45, 0.0), true },
 		{ 1, 46, -1, FVector(-4.55, -1.2, 0.0), false, 0.0 }, { 1, 37, -1, FVector(1.27, -3.19, 0.0), true, 0.0 }, { 1, 35, -1, FVector(2.52, -3.98, 0.0), true, 180.0 },
 		{ 1, 42, -1, FVector(0.42, 5.55, 0.0), false, 88.0, true }, { 1, 34, -1, FVector(0.95, 4.72, 0.0), false, 96.0, true }, { 1, 33, -1, FVector(-0.05, 4.35, 0.0), false, 78.0, true },
-		{ 3, 47, -1, FVector(-0.27, 0.51, 0.0), true, 6.0 } };                      // arşivci Joan Hale (Tools/a9_of_kadro.py)
-	constexpr int32 JoanSeat = 9;
-	/** Joan'ın sözleri: her biri bir kez, yalnız sebebi olunca. Sesler SW_OF_Joan_<sıra> (Tools/a9_of_joan.py). */
-	enum EJoan : int32 { JoanFeet, JoanOwnTape, JoanNine, JoanMarlow, JoanStapler, JoanCount };
-	const TCHAR* const JoanLine[JoanCount] = {
-		TEXT("Please wipe your feet. The paper can tell."),
-		TEXT("Oh, no. Not that one. I sound like my mother."),
-		TEXT("It isn't broken. It's waiting."),
-		TEXT("That was meant to be in the drawer. I'm sorry. It is a good file."),
-		TEXT("The stapler has been found, if anyone asks.") };
-	uint32 JoanSaid = 0;
+		{ 3, 47, -1, FVector(-0.27, 0.51, 0.0), true, 6.0 },                        // arşivci Joan Hale (Tools/a9_of_kadro.py)
+		{ 4, 48, -1, FVector(0.25, 4.48, 0.0), true, -90.0 } };                      // danışmadaki Ruth
+	/** Odanın sahibinin sözleri: her biri bir kez, yalnız sebebi olunca (TickHost). Sesler SW_OF_Joan_<sıra>, SW_LB_Ruth_<sıra> (Tools/a9_of_joan.py). */
+	constexpr int32 JoanSeat = 9, RuthSeat = 10;
+	enum EHost : int32 { JoanFeet, JoanOwnTape, JoanNine, JoanMarlow, JoanStapler, RuthMorning, RuthWater, RuthBack, RuthEgg, RuthBook, HostCount };
+	struct FHostLine { const TCHAR* Sound; const TCHAR* Line; };
+	const FHostLine HostLine[HostCount] = {
+		{ TEXT("SW_OF_Joan_0"), TEXT("Please wipe your feet. The paper can tell.") },
+		{ TEXT("SW_OF_Joan_1"), TEXT("Oh, no. Not that one. I sound like my mother.") },
+		{ TEXT("SW_OF_Joan_2"), TEXT("It isn't broken. It's waiting.") },
+		{ TEXT("SW_OF_Joan_3"), TEXT("That was meant to be in the drawer. I'm sorry. It is a good file.") },
+		{ TEXT("SW_OF_Joan_4"), TEXT("The stapler has been found, if anyone asks.") },
+		{ TEXT("SW_LB_Ruth_0"), TEXT("Good morning, Commander. Third floor. They are all pretending not to wait.") },
+		{ TEXT("SW_LB_Ruth_1"), TEXT("It squirts to the left. It has always squirted to the left.") },
+		{ TEXT("SW_LB_Ruth_2"), TEXT("I heard them say go. It comes down through the ceiling.") },
+		{ TEXT("SW_LB_Ruth_3"), TEXT("There is egg on your collar. I won't tell.") },
+		{ TEXT("SW_LB_Ruth_4"), TEXT("Your daughter is on page one. She has better handwriting than you.") } };
+	uint32 HostSaid = 0;
+	/** Asansör: giriş holünün arka duvarı ile ateşleme odasının arka kapısı arasında. */
+	const FBox2D LiftBox(FVector2D(-8.4, -1.80), FVector2D(-7.42, 1.80));
+	constexpr int32 Lobby = 4, Firing = 0;
+	const FVector2D FountainAt(-6.55, -5.36);
 	bool MoonDay() { const int32 D = A9Media::Today(); return D == 19690720 || D == 19690721; }
 	const TCHAR* const WetLine = TEXT("Weather. It is wet, and it is inside the limits. Go.");
 	const TCHAR* const FedLine = TEXT("Surgeon, go. He ate his breakfast. I checked.");
@@ -125,6 +138,7 @@ namespace
 	const FPaperAt PaperAt[] = {
 		{ 1, TEXT("Courier69"), FVector(1.98, 6.62, 0.748), 90.0 }, { 1, TEXT("Courier69"), FVector(4.60, -0.62, 0.748), 170.0 },
 		{ 2, TEXT("Leonov65"), FVector(-0.62, -2.12, 0.662), 250.0 },
+		{ 4, TEXT("Courier69"), FVector(1.18, -3.80, 0.420), 20.0 }, { 4, TEXT("F_Visitors"), FVector(0.95, 3.42, 1.082), 268.0 },
 		{ 3, TEXT("Apollo68"), FVector(-1.04, -3.20, 0.763), 262.0 },
 		{ 3, TEXT("F_Hatch"), FVector(0.31, 0.96, 0.780), 176.0 }, { 3, TEXT("F_Marlow"), FVector(0.57, 1.27, 0.942), 188.0 }, { 3, TEXT("F_Walk"), FVector(-0.06, -3.22, 0.763), 276.0 }, { 3, TEXT("F_Pie"), FVector(-1.61, 3.24, 1.425), 82.0 },
 		{ 0, TEXT("Courier69"), FVector(-9.52, 6.55, Tier + 0.762), 184.0 }, { 0, TEXT("Sputnik57"), FVector(-1.30, -12.80, 0.937), 268.0 }, { 0, TEXT("Gagarin61"), FVector(1.55, -12.80, 0.937), 273.0 }, { 0, TEXT("Apollo68"), FVector(3.10, -12.80, 0.937), 266.0 } };
@@ -157,6 +171,14 @@ namespace A9Base
 		{
 			if (P.X < -2.36 + Grow && !(FMath::Abs(P.Y - 1.885) < 0.42 && P.X > -2.6)) { return false; }
 			return !(P.X > 2.36 - Grow || A > 2.66 - Grow || In(-2.4, -0.28, -2.7, -1.70) || In(-0.32, 0.36, -2.7, -1.82) || In(1.60, 2.4, -0.98, 0.70) || In(1.05, 1.55, -0.36, 0.12) || In(1.70, 2.4, -1.60, -1.22) || In(1.80, 2.4, 1.45, 2.12) || In(-1.60, -1.10, 0.22, 0.70));      // ranza, dolap, masa, koltuk, çöp, televizyon, ikinci sandalye
+		}
+		if (Inside == Lobby)
+		{
+			if (P.X < -7.86 + Grow && !(A < 1.7 && P.X > -8.5)) { return false; }
+			if (P.X > 7.82 - Grow && !(A < 1.85 && P.X < 8.6)) { return false; }
+			for (const FVector2D& C : { FVector2D(-3.6, 3.3), FVector2D(-3.6, -3.3), FVector2D(3.4, -3.3) }) { if (FVector2D::Distance(P, C) < 0.33 + Grow) { return false; } }
+			if (FVector2D::Distance(P, FVector2D(0.35, 6.15)) < 2.98 + Grow) { return false; }                 // danışma masası ve arkası
+			return !(A > 5.52 - Grow || In(0.30, 2.42, -5.6, -4.58) || In(-0.98, -0.12, -4.35, -3.38) || In(2.62, 3.46, -4.12, -3.20) || In(0.66, 1.84, -4.18, -3.52) || In(2.58, 2.92, -5.38, -5.0) || In(-6.78, -6.32, -5.6, -5.14) || In(7.0, 7.52, 4.5, 5.0) || In(7.0, 7.52, -5.0, -4.5) || In(-7.72, -7.18, 4.62, 5.18) || In(7.30, 7.62, 2.38, 2.72) || In(-3.16, -2.94, -5.6, -5.34) || In(4.18, 4.52, 5.1, 5.6));      // koltuklar, sehpa, lamba, sebil, saksılar, şemsiyelik, söndürücü, çöp
 		}
 		if (Inside == 3)
 		{
@@ -220,6 +242,7 @@ void AA9ExpeditionController::BuildIndoor()
 		C->SetCustomPrimitiveDataFloat(0, FMath::Lerp(1.05f, 0.75f, Dawn));
 		Papers.Add(C); PaperIs.Add(N);
 	}
+	if (Inside == Lobby) { Fountain = Add(TEXT("SM_LB_Su"), FVector(-6.435, -5.445, 1.045), 0.0); if (Fountain) { Fountain->SetVisibility(false); } }
 	CountShown = MAX_int32;
 	if (!IndoorHum) { IndoorHum = AddLoop(*(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + R.Hum)); if (IndoorHum) { IndoorHum->SetVolumeMultiplier(R.HumLevel); } }
 	ShowPoll();
@@ -258,10 +281,12 @@ void AA9ExpeditionController::PassIndoor(int32 Which)
 	if (Which >= 0 && Which < UE_ARRAY_COUNT(Indoor)) { Inside = Which; BuildIndoor(); }
 	if (Inside >= 0)
 	{
-		if (UStaticMeshComponent* H = Inside == 0 || Inside == 3 ? ControlHouse.Get() : Inside == 1 ? MessHouse.Get() : DormHouse.Get()) { H->SetVisibility(false); }
+		if (UStaticMeshComponent* H = Inside == 0 || Inside == 3 || Inside == Lobby ? ControlHouse.Get() : Inside == 1 ? MessHouse.Get() : DormHouse.Get()) { H->SetVisibility(false); }
 		if (ArchiveFront && Inside == 3) { ArchiveFront->SetVisibility(false); }
-		PutWalker(FromIndoor(Indoor[Inside].InAt));
-		WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - Indoor[Inside].Yaw - Indoor[Inside].InYaw));
+		const bool bLift = Was == Firing && Inside == Lobby;
+		PutWalker(FromIndoor(bLift ? FVector2D(-6.7, 1.15) : Indoor[Inside].InAt));
+		WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - Indoor[Inside].Yaw - (bLift ? 0.0 : Indoor[Inside].InYaw)));
+		if (bLift || (Was == Lobby && Inside == Firing)) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_BH_Zil"), 0.5f); }
 	}
 	else if (Was >= 0) { PutWalker(Indoor[Was].OutAt); WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - Indoor[Was].OutYaw)); }
 	WalkPitch = 0.f;
@@ -487,7 +512,7 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 		FA9BodyAct Act;
 		Act.Still = 1.f;
 		const bool bMine = TableNow >= 0 && TableSeat == i && TableVoice && TableVoice->IsPlaying();
-		const bool bTalk = Now == Q.Station || (bCook && i == 3) || bMine || (i == JoanSeat && Inside == 3 && FiringVoice && FiringVoice->IsPlaying());
+		const bool bTalk = Now == Q.Station || (bCook && i == 3) || bMine || ((i == JoanSeat || i == RuthSeat) && Q.Room == Inside && FiringVoice && FiringVoice->IsPlaying());
 		double Turn = 0.0;
 		FVector Hips = At, Look = At + FVector(900.0, 200.0 * FMath::Sin(T * 0.13), Q.bSit ? 105.0 : 175.0);
 		if (Q.bSit)
@@ -518,7 +543,7 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 				if (SetTalking() && FMath::Fmod(T, 19.0) > 9.0) { Look = IndoorUe(FVector(0.72, 8.3, 2.2)); }      // çatal havada, gözü televizyonda
 			}
 			if (Q.Room == 1 && TableNow >= 0 && (bMine || i == 4 || FMath::Fmod(T, 5.0) > 2.0)) { Look = On(118.0, 0.0, 112.0); }      // konuşurken karşısındakine bakar
-			if (Q.Room == 3)
+			if (Q.Room == 3 || Q.Room == 4)
 			{
 				// Yazı: sağ eli satır boyunca gider, başa döner; sol eli kâğıdı tutar. Ara sıra camdan caddeye bakar.
 				const double Row = FMath::Frac(T / 4.2), Pen = Row < 0.86 ? Row / 0.86 : 1.0 - (Row - 0.86) / 0.14;
@@ -579,26 +604,64 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 	}
 }
 
-/** Joan: girince ayaklarını hatırlatır; kendi bandı, boş bant ve yanlış yerde duran dosya için söyleyecek bir sözü vardır. */
-void AA9ExpeditionController::TickJoan(float Dt)
+/** Odanın sahibi: Joan (arşiv) ve Ruth (danışma). Sözün her biri oyuncunun yaptığı bir şeye bağlıdır; hiçbiri tekrar etmez. */
+void AA9ExpeditionController::TickHost(float Dt)
 {
-	if (Inside != 3 || !IndoorCrew.IsValidIndex(JoanSeat) || !IndoorCrew[JoanSeat]) { JoanFor = 0.f; return; }
-	JoanFor += Dt;
-	JoanRest = FMath::Max(JoanRest - Dt, 0.f);
-	if (JoanRest > 0.f || (FiringVoice && FiringVoice->IsPlaying())) { return; }
-	const UA9TapeDeck* Deck = nullptr;
-	for (const UA9MediaSet* S : Sets) { if (S && S->IsTape()) { Deck = Cast<UA9TapeDeck>(S); } }
-	const FString Tape = Deck && Deck->IsOn() ? Deck->Playing() : FString();
+	const int32 Seat = Inside == 3 ? JoanSeat : Inside == Lobby ? RuthSeat : -1;
+	if (Seat < 0 || !IndoorCrew.IsValidIndex(Seat) || !IndoorCrew[Seat]) { HostFor = 0.f; return; }
+	HostFor += Dt;
+	HostRest = FMath::Max(HostRest - Dt, 0.f);
+	if (HostRest > 0.f || (FiringVoice && FiringVoice->IsPlaying())) { return; }
+	auto New = [](int32 L) { return !(HostSaid & (1u << L)); };
+	const FString Book = IsPaperOpen() && PaperReader ? A9Papers::All()[PaperReader->GetPaper()].Id : FString();
 	int32 Say = -1;
-	if (JoanFor > 1.6f && !(JoanSaid & (1u << JoanFeet))) { Say = JoanFeet; }
-	else if (Tape == TEXT("Joan") && Deck->Where() > 3.0) { Say = JoanOwnTape; }
-	else if (Tape == TEXT("Nine") && Deck->Where() > 5.0) { Say = JoanNine; }
-	else if (IsPaperOpen() && PaperReader && A9Papers::All()[PaperReader->GetPaper()].Id == TEXT("F_Marlow")) { Say = JoanMarlow; }
-	else if (JoanFor > 75.f && Tape.IsEmpty() && !IsPaperOpen()) { Say = JoanStapler; }
-	if (Say < 0 || (JoanSaid & (1u << Say))) { return; }
-	JoanSaid |= 1u << Say;
-	JoanRest = 6.f + IndoorSay(FString::Printf(TEXT("SW_OF_Joan_%d"), Say), TEXT("JOAN HALE"), JoanLine[Say], false);
-	UE_LOG(LogA9Indoor, Display, TEXT("[A9] JOAN %d"), Say);
+	if (Seat == JoanSeat)
+	{
+		const UA9TapeDeck* Deck = nullptr;
+		for (const UA9MediaSet* S : Sets) { if (S && S->IsTape()) { Deck = Cast<UA9TapeDeck>(S); } }
+		const FString Tape = Deck && Deck->IsOn() ? Deck->Playing() : FString();
+		if (HostFor > 1.6f && New(JoanFeet)) { Say = JoanFeet; }
+		else if (Tape == TEXT("Joan") && Deck->Where() > 3.0 && New(JoanOwnTape)) { Say = JoanOwnTape; }
+		else if (Tape == TEXT("Nine") && Deck->Where() > 5.0 && New(JoanNine)) { Say = JoanNine; }
+		else if (Book == TEXT("F_Marlow") && New(JoanMarlow)) { Say = JoanMarlow; }
+		else if (HostFor > 75.f && Tape.IsEmpty() && Book.IsEmpty() && New(JoanStapler)) { Say = JoanStapler; }
+	}
+	else
+	{
+		if (HostFor > 2.0f && New(RuthMorning)) { Say = RuthMorning; }
+		else if (Drink > 1.2f && New(RuthWater)) { Say = RuthWater; }
+		else if (Book == TEXT("F_Visitors") && New(RuthBook)) { Say = RuthBook; }
+		else if (HostFor > 2.0f && bPolled && New(RuthBack)) { Say = RuthBack; }
+		else if (HostFor > 14.f && bFed && New(RuthEgg)) { Say = RuthEgg; }
+	}
+	if (Say < 0) { return; }
+	HostSaid |= 1u << Say;
+	HostRest = 6.f + IndoorSay(HostLine[Say].Sound, Seat == JoanSeat ? TEXT("JOAN HALE") : TEXT("RUTH, FRONT DESK"), HostLine[Say].Line, false);
+	UE_LOG(LogA9Indoor, Display, TEXT("[A9] SOZ %d"), Say);
+}
+
+/** Su sebili: basılı tutunca su sola fışkırır; içilir. */
+bool AA9ExpeditionController::NearFountain() const
+{
+	if (Inside != Lobby) { return false; }
+	const FVector L = InTunnelFrame(WalkAt);
+	return FVector2D::Distance(ToIndoor(L.X, L.Y), FountainAt) < 1.0;
+}
+
+void AA9ExpeditionController::TickFountain(float Dt)
+{
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	const bool bRun = NearFountain() && (DrinkTest || (PC && !IsMenuUp() && !IsPaperOpen() && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left))));
+	Drink = bRun ? Drink + Dt : 0.f;
+	if (Inside != Lobby) { Fountain = nullptr; if (FountainSound) { FountainSound->Stop(); FountainSound->DestroyComponent(); FountainSound = nullptr; } return; }
+	if (Fountain)
+	{
+		Fountain->SetVisibility(bRun);
+		const float Up = FMath::Min(Drink * 5.f, 1.f) * (1.f + 0.03f * FMath::Sin(Drink * 31.f));      // su basınçla yükselir, hafifçe titrer
+		Fountain->SetRelativeScale3D(FVector(1.0, 1.0, FMath::Max(Up, 0.05f)));
+	}
+	if (bRun && !FountainSound) { FountainSound = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_LB_Su")); if (FountainSound) { FountainSound->SetVolumeMultiplier(0.55f); } }
+	else if (!bRun && FountainSound) { FountainSound->Stop(); FountainSound->DestroyComponent(); FountainSound = nullptr; }
 }
 
 /** Masadaki konuşma: oyuncu yakındaysa ve odada başka söz yoksa başlar; uzaklaşınca yarıda kalır, sonra baştan sayılmaz. */
@@ -661,7 +724,8 @@ void AA9ExpeditionController::TickIndoor(float Dt)
 	TickGarage(); TickPlaques(Dt);
 	if (Inside >= 0) { TickIndoorCrew(Dt); }
 	TickTable(Dt);
-	TickJoan(Dt);
+	TickHost(Dt);
+	TickFountain(Dt);
 	if (IndoorMove > 0.f)
 	{
 		IndoorMove -= Dt;
@@ -674,6 +738,7 @@ void AA9ExpeditionController::TickIndoor(float Dt)
 		if (PollLeft <= 0.f)
 		{
 			if (PollAt > 0 && Calls[PollAt - 1].Station >= 0) { PollDone |= 1 << Calls[PollAt - 1].Station; ShowPoll(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_Lamba_1"), 0.16f, 1.8f); }
+			if (PollAt >= UE_ARRAY_COUNT(Calls)) { bPolled = true; }
 			if (PollAt >= UE_ARRAY_COUNT(Calls)) { PollAt = -1; UE_LOG(LogA9Indoor, Display, TEXT("[A9] YOKLAMA bitti, lambalar %x"), PollDone); }
 			else
 			{
@@ -697,7 +762,7 @@ void AA9ExpeditionController::TickIndoor(float Dt)
 	}
 	if (bDriving || bCrane || bBike || bSeated || !bWalk || LiftSide >= -1) { return; }
 	int32 To = Inside;
-	if (Inside >= 0) { if (Within(Indoor[Inside].Leave, ToIndoor(Me.X, Me.Y))) { To = -1; } }
+	if (Inside >= 0) { const FVector2D P = ToIndoor(Me.X, Me.Y); if (Within(Indoor[Inside].Leave, P)) { To = Inside == Firing ? Lobby : -1; } else if (Inside == Lobby && Within(LiftBox, P)) { To = Firing; } }
 	else if (!Silo.Num()) { for (int32 i = 0; i < UE_ARRAY_COUNT(Indoor); ++i) { if (Within(Indoor[i].DoorBox, FVector2D(Me))) { To = i; } } }
 	if (To != Inside) { IndoorWant = To; IndoorMove = 0.55f; Fade(0.f, 1.f, 0.45f); }
 }
@@ -731,6 +796,12 @@ void AA9ExpeditionController::LayIndoor()
 		Box(-3.93, -3.17, -7.6, 2.5, 0.0, 0.90); Box(-6.3, -5.5, 0.8, 3.0, 0.0, 0.90); Box(-6.3, -5.5, -5.6, -1.2, 0.0, 0.924); Box(-5.15, -4.05, 8.25, 8.71, 0.76, 0.82);
 		Lay = { { TEXT("SM_SL_Kupa"), FVector(-0.72, 6.30, 0.79), 60.0 }, { TEXT("SM_SL_Kupa"), FVector(1.72, -0.95, 0.79), 200.0 }, { TEXT("SM_SL_Kupa"), FVector(-5.62, 2.72, 0.945), 20.0 }, { TEXT("SM_SL_Kupa"), FVector(-5.62, 2.84, 0.945), 80.0 }, { TEXT("SM_SL_Baret"), FVector(2.18, -3.30, 0.82), 25.0 }, { TEXT("SM_SL_Fener"), FVector(-4.85, 8.45, 0.92), 100.0 } };
 	}
+	else if (Inside == Lobby)
+	{
+		Box(-8.0, 8.0, -5.6, 5.6, -0.4, 0.0); Box(-8.3, -8.0, -5.6, 5.6, 0.0, 3.9); Box(8.0, 8.3, -5.6, 5.6, 0.0, 3.9); Box(-8.0, 8.0, 5.6, 5.9, 0.0, 3.9); Box(-8.0, 8.0, -5.9, -5.6, 0.0, 3.9);
+		Box(0.68, 1.82, -4.16, -3.54, 0.36, 0.4175); Box(-0.9, 1.6, 3.18, 3.60, 0.0, 1.08); Box(0.40, 2.32, -5.55, -4.70, 0.0, 0.49); Box(-0.92, -0.18, -4.25, -3.45, 0.0, 0.49);
+		Lay = { { TEXT("SM_SL_Kupa"), FVector(0.98, -3.72, 0.462), 20.0 }, { TEXT("SM_SL_Baret"), FVector(-0.52, -3.86, 0.57), 60.0 } };
+	}
 	else if (Inside == 3)
 	{
 		Box(-2.9, 2.9, -3.6, 3.6, -0.4, 0.0); Box(-3.2, -2.9, -3.6, 3.6, 0.0, 2.9); Box(2.9, 3.2, -3.6, 3.6, 0.0, 2.9); Box(-2.9, 2.9, 3.6, 3.9, 0.0, 2.9); Box(-2.9, 2.9, -3.9, -3.6, 0.0, 2.9);
@@ -760,7 +831,7 @@ FString AA9ExpeditionController::IndoorText() const
 	return FString::Printf(TEXT("ODA %d yer %.2f %.2f yukseklik %.2f uygun %d parca %d yoklama %d lamba %x yakin %d"), Inside, P.X, P.Y, WalkAt.Z, WalkerFits() ? 1 : 0, IndoorParts.Num(), PollAt, PollDone, NearPoll() ? 1 : 0);
 }
 
-/** Sınama: 10 + oda içeri (13: arşiv; 5 0 <sn> teybi sarar), 2 dışarı, 3 yoklama, kahvaltı ya da telefon, 4 x y oda ekseninde yer. */
+/** Sınama: 10 + oda içeri (13: arşiv, 14: hol; 5 0 <sn> teybi sarar; 8 1 sebil), 2 dışarı, 3 yoklama, kahvaltı ya da telefon, 4 x y oda ekseninde yer. */
 FString AA9ExpeditionController::IndoorTest(int32 What, double X, double Y)
 {
 	if (What >= 10) { PassIndoor(What - 10); }
@@ -773,6 +844,7 @@ FString AA9ExpeditionController::IndoorTest(int32 What, double X, double Y)
 		return S->State();
 	}
 	else if (What == 7) { if (X < 0.0) { ReadPaper(-1); } else if (IsPaperOpen() && Y != 0.0) { PaperReader->Turn(Y > 0.0 ? 1 : -1); } else { ReadPaper(FMath::RoundToInt32(X)); } return FString::Printf(TEXT("GAZETE acik %d no %d sayfa %d masada %d"), IsPaperOpen() ? 1 : 0, PaperReader ? PaperReader->GetPaper() : -1, PaperReader ? PaperReader->GetPage() : -1, Papers.Num()); }      // 7 <gazete | -1 bırak> [sayfa yönü]
+	else if (What == 8) { DrinkTest = X > 0.0; }
 	else if (What == 6) { FString L; for (const UA9MediaSet* S : Sets) { L += S->State() + TEXT(" ; "); } return L; }
 	else if (What == 4 && Inside >= 0) { PutWalker(FromIndoor(FVector2D(X, Y))); }
 	return IndoorText();

@@ -1438,6 +1438,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			else if (NearPoll()) { Use = TEXT("Call the poll"); }
 			else if (NearFood()) { Use = TEXT("Ask for breakfast"); }
 			else if (NearPhone()) { Use = TEXT("Call home"); }
+			else if (NearFountain()) { Use = TEXT("Hold: drink"); }
 			else if (const TCHAR* Lift = HoistHint()) { Use = FString(Lift).StartsWith(TEXT("E: ")) ? FString(Lift).Mid(3) : FString(); }
 			else if (NearSeat()) { Use = TEXT("Sit down"); }
 			else if (AtCrane(At)) { Use = TEXT("Climb into the crane"); }

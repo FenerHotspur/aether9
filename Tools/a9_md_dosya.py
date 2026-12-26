@@ -2,7 +2,7 @@
 # Karton kapak 32 x 24 cm, kenarında etiket, içinden taşan kâğıtlar. Eksen: +X üst kenar, z=0 masa.
 k0=open('/home/claude/aether9/Tools/a9_ao_oda.py',encoding='utf-8').read();exec(k0[:k0.index("# ------------------------------------------------ konsol yüzleri")].replace("S_=4096","S_=1024").replace("Paket/Atesleme/","Paket/Medya/"))
 S_=1024;Y.clear();A=np.zeros((S_,S_,4),'uint8');A[:]=(150,190,206,190);ELI=lambda z:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf' if os.path.exists('/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf') else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',z);TY=lambda z:ImageFont.truetype('/home/claude/aether9/Content/Slate/Fonts/CourierPrime-Regular.ttf',z)
-D=[l.rstrip('\n').split('|') for l in open('/home/claude/aether9/Content/Data/Media/dosya.txt',encoding='utf-8') if l[0]=='@'];RN=((206,166,108),(196,176,130),(210,150,110),(178,182,160))
+D=[l.rstrip('\n').split('|') for l in open('/home/claude/aether9/Content/Data/Media/dosya.txt',encoding='utf-8') if l[0]=='@'];RN=((206,166,108),(196,176,130),(210,150,110),(178,182,160),(150,176,190))
 for n,p in enumerate(D):
     def on(d,e,k,p=p,n=n):
         d.rectangle([330,70,690,190],fill=(232,226,206),outline=(120,100,70),width=2);z=34
@@ -13,7 +13,7 @@ for n,p in enumerate(D):
         if n==3: d.text((180,130),'DRAWER',font=TY(30),fill=(150,40,30),anchor='mm')
     cizim('on%d'%n,(n%1)*0,n*204,760,200,RN[n],on,200) if 0 else None
     I=Image.new('RGB',(760,400),RN[n]);on(ImageDraw.Draw(I),None,1);a=np.asarray(I)[...,::-1].astype('f');a=cv2.resize(a,(510,254),interpolation=cv2.INTER_AREA)*(1+.025*gur(254,510,40.,1.)[...,:1]+.03*gur(254,510,1.,1.)[...,:1]);x,y=(n%2)*512,(n//2)*256;A[y:y+254,x:x+510,:3]=np.clip(a,0,255);A[y:y+254,x:x+510,3]=195;Y['on%d'%n]=(x,y,510,254)
-for i,(ad,c) in enumerate((('kagit',(228,222,204)),('kenar',(176,142,92)))): koy(ad,c,i*254,520,250,250,200,.05,.05,None)
+for i,(ad,c) in enumerate((('kagit',(228,222,204)),('kenar',(176,142,92)))): koy(ad,c,i*254,770,250,250,200,.05,.05,None)
 cv2.imwrite(K+'T_MD_Dosya.png',A)
 def bol(ad,a,b,k=2): x,y,w,h=Y[ad];return((x+k+min(max(a,0),1)*(w-2*k))/S_,(y+k+min(max(b,0),1)*(h-2*k))/S_)
 def yaz(ad):

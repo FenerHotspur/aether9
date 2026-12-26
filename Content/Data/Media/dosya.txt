@@ -36,3 +36,10 @@ P|I asked again. He asked me if I was.|Bir daha sordum. O da bana iyi olup olmad
 B|Recommendation|Öneri|Anbefaling
 P|Fit to fly. He always takes the second chair. I have stopped moving the first.|Uçabilir. Hep ikinci sandalyeye oturuyor. Birincisini artık yerinden oynatmıyorum.|Klar til at flyve. Han tager altid den anden stol. Jeg er holdt op med at flytte den første.
 K|This belongs in a drawer. J. H.|Bunun yeri çekmece. J. H.|Den her hører til i en skuffe. J. H.
+@F_Visitors|16 July 1969|VISITORS|Front desk. Please write clearly. This means you, Bill.|0
+P|7 July. N. Marlow, eighteen. To see: my father. Told: he is in a meeting. Waited two hours. Left: one green marble. To be lent, not given.|7 Temmuz. N. Marlow, on sekiz. Kimi görecek: babamı. Cevap: toplantıda. İki saat bekledi. Bıraktığı: bir yeşil bilye. Ödünç, hediye değil.|7. juli. N. Marlow, atten. For at se: min far. Svar: han er i møde. Ventede to timer. Efterlod: en grøn glaskugle. Til låns, ikke som gave.
+P|9 July. A family, Ohio. To see: where it happens. Told: outside. They have brought a table.|9 Temmuz. Bir aile, Ohio. Neyi görecek: nerede olduğunu. Cevap: dışarıda. Bir masa getirmişler.|9. juli. En familie, Ohio. For at se: hvor det sker. Svar: udenfor. De har taget et bord med.
+P|11 July. Nobody. To see: the kitchen door. Was it closed? It was.|11 Temmuz. Hiç kimse. Neyi görecek: mutfağın kapısını. Kapalı mıydı? Kapalıydı.|11. juli. Ingen. For at se: køkkendøren. Var den lukket? Det var den.
+P|14 July. Records, one stapler. Returned with an apology. The apology was longer than the stapler.|14 Temmuz. Kayıtlar, bir zımba. Özürle geri verildi. Özür zımbadan uzundu.|14. juli. Arkivet, en hæftemaskine. Afleveret med en undskyldning. Undskyldningen var længere end hæftemaskinen.
+P|16 July. T. Marlow. To see: everybody. Purpose of visit:|16 Temmuz. T. Marlow. Kimi görecek: herkesi. Ziyaretin sebebi:|16. juli. T. Marlow. For at se: alle. Formål med besøget:
+K|He never signs. Today he did. R.|Hiç imzalamaz. Bugün imzaladı. R.|Han skriver sig aldrig ind. I dag gjorde han det. R.
