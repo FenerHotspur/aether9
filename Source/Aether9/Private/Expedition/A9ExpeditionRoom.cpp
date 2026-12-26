@@ -30,10 +30,47 @@ void AA9ExpeditionController::ClearRoom()
 	if (RoomEye) { RoomEye->Destroy(); RoomEye = nullptr; }
 }
 
+/** Hangar B'nin tezgâhı ve çevresi. Yerler Tools/a9_bh_hangar.py (ES) ile aynıdır: tünel X = 120 - y, tünel Y = 34 + x. */
+void AA9ExpeditionController::LayHangar()
+{
+	auto At = [](double X, double Y, double Z) { return FVector(X, -Y, Z) * 100.0; };
+	const double Floor = A9Base::FloorUp(107.6, 34.6);
+	RoomTouch = NewObject<UA9Touch>(this);
+	RoomTouch->Gravity = 981.f;
+	RoomTouch->Range = 9000.0;
+	RoomTouch->Throw = 560.0;
+	RoomTouch->SetupAttachment(Tunnel);
+	RoomTouch->SetRelativeLocation(At(0.0, 0.0, Floor));
+	RoomTouch->RegisterComponent();
+	auto Box = [this, &At](double X, double Y, double Hx, double Hy, double Z0, double Z1) { const FVector C = At(X, Y, (Z0 + Z1) * 0.5), H(Hx * 100.0, Hy * 100.0, (Z1 - Z0) * 50.0); RoomTouch->Solid(FBox(C - H, C + H)); };
+	Box(120.0, 34.0, 15.0, 21.0, -0.4, 0.0);                                       // zemin
+	Box(105.8, 34.0, 0.2, 20.0, 0.0, 9.0); Box(134.2, 34.0, 0.2, 20.0, 0.0, 9.0); Box(120.0, 13.8, 14.0, 0.2, 0.0, 9.0);
+	Box(107.6, 34.6, 0.40, 1.20, 0.875, 0.925); Box(107.6, 34.6, 0.36, 1.15, 0.265, 0.295);      // tezgâhın üstü ve alt rafı
+	Box(107.6, 35.58, 0.08, 0.10, 0.925, 1.12);                                    // mengene
+	Box(118.7, 32.8, 0.95, 0.95, 0.55, 2.2); Box(118.7, 32.8, 0.45, 0.45, 2.2, 3.4);     // roket motoru
+	Box(108.4, 37.0, 0.40, 0.30, 0.0, 1.4); Box(111.8, 29.4, 0.60, 0.60, 0.0, 0.9); Box(125.5, 36.35, 1.0, 2.7, 0.3, 1.5);
+	struct FLay { const TCHAR* Name; double X, Y; FRotator Turn; };
+	const FLay Lay[] = {
+		{ TEXT("SM_SL_Fener"), 107.78, 34.42, FRotator(0, 25, 0) }, { TEXT("SM_SL_Yagdanlik"), 107.42, 34.46, FRotator(0, 200, 0) }, { TEXT("SM_SL_Anahtar"), 107.62, 34.68, FRotator(0, 75, 0) },
+		{ TEXT("SM_SL_Tornavida"), 107.80, 34.84, FRotator(0, 110, 0) }, { TEXT("SM_SL_Kupa"), 107.44, 34.98, FRotator(0, 300, 0) }, { TEXT("SM_SL_Cekic"), 107.72, 35.12, FRotator(0, 60, 0) }, { TEXT("SM_SL_Baret"), 107.50, 35.30, FRotator(0, 15, 0) } };
+	for (const FLay& L : Lay)
+	{
+		const int32 I = RoomTouch->Put(*FString::Printf(TEXT("/Game/Aether9/EarthSide/Meshes/%s.%s"), L.Name, L.Name), At(L.X, L.Y, 0.965), L.Turn);
+		if (I == INDEX_NONE) { continue; }
+		RoomTouch->Body(I)->SetCustomPrimitiveDataFloat(0, 0.8f);
+		RoomTouch->Body(I)->SetCustomPrimitiveDataFloat(1, 0.f);
+	}
+	RoomEye = GetWorld()->SpawnActor<ACameraActor>();
+}
+
 void AA9ExpeditionController::TickRoom(float Dt)
 {
-	const bool bNear = bWalk && LiftSide >= -1 && WalkAt.Z > 60.0 && WalkParts[2] && Camera;
-	if (!bNear) { if (RoomTouch) { ClearRoom(); } return; }
+	// İki yer aynı elle çalışır: beyaz oda (1) ve Hangar B'nin tezgâhı (2). Aynı anda biri kuruludur.
+	const int32 Place = !bWalk || !Camera ? 0 : LiftSide >= -1 && WalkAt.Z > 60.0 && WalkParts[2] ? 1 : LiftSide < -1 && Tunnel && WalkRoom() == A9Acoustics::ERoom::Hangar ? 2 : 0;
+	if (RoomTouch && Place != RoomPlace) { ClearRoom(); }
+	RoomPlace = Place;
+	if (Place == 0) { return; }
+	if (!RoomTouch && Place == 2) { LayHangar(); }
 	if (!RoomTouch)
 	{
 		RoomTouch = NewObject<UA9Touch>(this);

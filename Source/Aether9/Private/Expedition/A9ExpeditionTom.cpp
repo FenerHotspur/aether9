@@ -27,11 +27,12 @@ void AA9ExpeditionController::TickTom(float Dt)
 		}
 		else if (bSilo) { if (SiloAll > 0.98f) { Say(TEXT("silolamps")); } else if (SiloPower < 0.f) { Say(TEXT("silodark")); } }
 		else if (bSeated) { if (SeatFor > 7.f) { Say(TEXT("lake")); } }
+		else if (WalkRoom() == A9Acoustics::ERoom::Hangar) { if (FVector2D::Distance(FVector2D(Me.X, Me.Y), FVector2D(118.7, 32.8)) < 3.4 && WalkTime > 8.f) { Say(TEXT("engine")); } }
 		else if (Me.X < -52.4) { if (WalkTime > 25.0) { Say(TEXT("chairs")); } }
 		else if (Me.X < -36.0 && Me.X > -51.0) { Say(TEXT("corridor")); }
 		else if (Me.X < -8.0 && Me.X > -34.0) { Say(TEXT("tunnel")); }
 		// Hava ve karanlık: yalnız açıkta, yürürken.
-		if (!bSilo && Me.X > 1.0 && !bDriving && !bSeated)
+		if (!bSilo && Me.X > 1.0 && !bDriving && !bSeated && WalkRoom() == A9Acoustics::ERoom::None)
 		{
 			if (RainLoop && RainLoop->VolumeMultiplier > 0.12f && !bSnow) { Say(TEXT("rain")); }
 			if (Dawn > 0.85f) { Say(TEXT("night")); }

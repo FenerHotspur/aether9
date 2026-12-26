@@ -454,6 +454,8 @@ private:
 	// ---- Beyaz oda (A9ExpeditionRoom.cpp): dokunulan eşya
 	void TickRoom(float Dt);
 	void ClearRoom();
+	void LayHangar();
+	int32 RoomPlace = 0;
 	UPROPERTY(Transient) TObjectPtr<class UA9Touch> RoomTouch;
 	UPROPERTY(Transient) TObjectPtr<class ACameraActor> RoomEye;
 

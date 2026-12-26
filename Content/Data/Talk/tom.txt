@@ -134,3 +134,5 @@ T|It's raining. [.9] I own an umbrella. [.7] It's at home, where it's dry.|Det r
 T|I don't mind the dark. [.8] I mind falling over in it, in front of somebody with a flashlight.|Mørket gør mig ikke noget. [.8] Det gør at falde i det, foran nogen med en lommelygte.|Karanlıktan korkmam. [.8] Karanlıkta, elinde fener olan birinin önünde düşmekten korkarım.
 @watched
 T|I have walked since I was one year old. [1.0] And now somebody is watching. [.8] Left. [.6] Then the other one.|Jeg har gået, siden jeg var et år gammel. [1.0] Og nu er der nogen, der kigger. [.8] Venstre. [.6] Så den anden.|Bir yaşımdan beri yürüyorum. [1.0] Şimdi de biri bakıyor. [.8] Sol. [.6] Sonra öbürü.
+@engine
+T|This one pushes a hundred tons. [.9] And somebody put it on little wheels. [.8] We have the same ones under the television.|Den her skubber hundrede tons. [.9] Og nogen har sat den på små hjul. [.8] Vi har de samme under fjernsynet.|Bu motor yüz tonu iter. [.9] Biri de altına minik tekerlekler takmış. [.8] Aynısı bizim televizyonun altında var.

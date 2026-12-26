@@ -134,7 +134,7 @@ def p_dolap():                                                            # kır
     for i in range(7): ku((rg.uniform(-.12,.14),rg.uniform(-.26,.26),1.345),(rg.uniform(.06,.2),.03,.03),['krom','koyu','siyah'][i%3],donus(rg.uniform(0,3)))
 def p_tezgah():
     ku((0,0,.90),(.80,2.4,.05),'koyu');[ku((a_,b_,.44),(.06,.06,.88),'koyu') for a_ in(-.34,.34) for b_ in(-1.12,1.12)];ku((0,0,.28),(.72,2.3,.03),'koyu')
-    for i in range(16): h_=rg.uniform(.04,.20);ku((rg.uniform(-.28,.28),rg.uniform(-1.05,1.05),.925+h_/2),(rg.uniform(.06,.24),rg.uniform(.06,.26),h_),['karton','kirmizi','krom','siyah','pas','koyu','ahsap'][rg.integers(7)],donus(rg.uniform(0,3)))
+    for i in range(11): h_=rg.uniform(.04,.20);b_=rg.uniform(.42,1.05);ku((rg.uniform(-.28,.28),b_,.925+h_/2),(rg.uniform(.06,.24),rg.uniform(.06,.26),h_),['karton','kirmizi','krom','siyah','pas','koyu','ahsap'][rg.integers(7)],donus(rg.uniform(0,3)))
     for i in range(6): h_=rg.uniform(.16,.36);ku((rg.uniform(-.18,.18),-1.0+.4*i,.295+h_/2),(rg.uniform(.3,.5),rg.uniform(.24,.36),h_),['karton','siyah','ahsap','koyu'][i%4])
     tor((.1,.7,.925),(0,0,1),[(0,.04),(.14,.04),(.17,.015),(.20,.015)],'kirmizi',12);ku((.0,-.98,1.02),(.16,.20,.20),'yesil');boru([(.0,-.98,1.12),(.0,-.98,1.2),(.2,-.98,1.2)],.02,'krom',8)   # mengene
 def p_tup():                                                              # kaynak tüpleri arabada
@@ -149,6 +149,26 @@ def p_ortu():                                                             # bran
     g=[[(1.0*(-1+2*i/n_)*(1+.05*math.sin(j*1.9)),.86*(-1+2*j/n_)*(1+.05*math.sin(i*2.3)),hs(-1+2*i/n_,-1+2*j/n_)+.02*math.sin(i*3.1+j*2.3)) for j in range(n_+1)] for i in range(n_+1)]
     for i in range(n_):
         for j in range(n_): q([g[i][j],g[i+1][j],g[i+1][j+1],g[i][j+1]],[bol('hali',(i+a_)/n_,(j+b_)/n_) for a_,b_ in((0,0),(1,0),(1,1),(0,1))])
+def p_roket():                                                            # üst kademe motoru, sarı taşıma ehpasında: lüle yarıçapı 1,02 m, boyu 3,3 m (J-2 sınıfı oranlar, kurgusal parça adları)
+    LU=[(0,1.02),(.10,1.005),(.35,.945),(.65,.845),(.95,.720),(1.20,.590),(1.42,.450),(1.58,.335),(1.70,.255),(1.78,.225),(1.88,.245),(2.00,.285),(2.36,.285)];Z0=.62;R_=lambda z:float(np.interp(z,[c[0] for c in LU],[c[1] for c in LU]))
+    tor((0,0,Z0),(0,0,1),LU,'krom',48,False);tor((0,0,Z0+.02),(0,0,1),[(0,.985),(.33,.915),(.93,.690),(1.40,.430),(1.75,.205)],'koyu',40,False);tor((0,0,Z0-.01),(0,0,1),[(0,.975),(0,1.045),(.05,1.045),(.05,1.01)],'celik',48,False)
+    for k in range(56):                                                   # lüle, yan yana lehimlenmiş soğutma borularından yapılır
+        an=2*math.pi*k/56;c,s_=math.cos(an),math.sin(an);zz=(.06,.45,.85,1.20,1.50,1.72);boru([(c*(R_(z)+.004),s_*(R_(z)+.004),Z0+z) for z in zz],.012,('krom','celik')[k%2],3)
+    def halka(z,r,t,ad,n=30): boru([(r*math.cos(2*math.pi*j/n),r*math.sin(2*math.pi*j/n),Z0+z) for j in range(n+1)],t,ad,8)
+    halka(.42,.985,.032,'koyu');halka(.86,.815,.030,'koyu');halka(1.30,.60,.072,'pas');halka(1.98,.335,.050,'celik',22);halka(2.34,.325,.038,'koyu',22)
+    tor((0,0,Z0+2.36),(0,0,1),[(0,.33),(.10,.33),(.17,.22),(.22,.14)],'celik',28);ku((0,0,Z0+2.66),(.30,.12,.16),'koyu');ku((0,0,Z0+2.74),(.12,.30,.12),'koyu');tor((0,0,Z0+2.80),(0,0,1),[(0,.20),(.05,.20)],'celik',24)
+    for sx,ad,l_,r_ in((1,'celik',.82,.155),(-1,'krom',.56,.185)):        # iki turbopompa: yakıt ve oksitleyici
+        x=sx*.56;tor((x,.06,Z0+1.52),(0,0,1),[(0,.05),(.05,r_*.8),(.16,r_),(l_*.55,r_),(l_*.62,r_*.72),(l_*.90,r_*.72),(l_,.06)],ad,24);tor((x,.06,Z0+1.74),(0,0,1),[(0,r_+.03),(.035,r_+.03)],'koyu',24);[tor((x+(r_+.012)*math.cos(q_),.06+(r_+.012)*math.sin(q_),Z0+1.72),(0,0,1),[(0,.012),(.075,.012)],'krom',6) for q_ in np.arange(0,6.28,.52)]
+        boru([(x,.06,Z0+1.52+l_),(x*.92,.02,Z0+2.44),(x*.60,0,Z0+2.58),(sx*.30,0,Z0+2.46)],.062,ad,12);boru([(x,.06+r_,Z0+1.70),(x*.95,.46,Z0+1.62),(x*.55,.62,Z0+1.42),(x*.30,.60,Z0+1.31)],.046,'pas',10);boru([(x,.06-r_,Z0+1.82),(x*.90,-.34,Z0+1.96),(x*.55,-.36,Z0+1.99)],.030,'krom',8)
+    tor((.30,-.40,Z0+1.72),(0,0,1),[(0,.05),(.05,.15),(.12,.185),(.24,.185),(.31,.15),(.36,.05)],'beyaz',22);boru([(.30,-.40,Z0+2.08),(.26,-.36,Z0+2.24),(.10,-.30,Z0+2.36)],.018,'krom',6);ku((-.30,-.42,Z0+1.80),(.30,.17,.36),'koyu');ku((-.30,-.515,Z0+1.84),(.22,.02,.16),'beyaz')
+    for k in range(9): t=rg.uniform(0,6.28);r0=.34;boru([(r0*math.cos(t),r0*math.sin(t),Z0+2.30),((r0+.10)*math.cos(t+.2),(r0+.10)*math.sin(t+.2),Z0+2.05),((r0+.12)*math.cos(t+.5),(r0+.12)*math.sin(t+.5),Z0+1.70),(.62*math.cos(t+.6),.62*math.sin(t+.6),Z0+1.30)],.009,('siyah','krom','kirmizi')[k%3],5)
+    for t in(.5,2.6,4.4): boru([(R_(.3)*math.cos(t)*1.03,R_(.3)*math.sin(t)*1.03,Z0+.42),(R_(.3)*math.cos(t)*1.05,R_(.3)*math.sin(t)*1.05,Z0+.14)],.006,'siyah',4);ku((1.0*math.cos(t),1.0*math.sin(t),Z0+.02),(.09,.006,.30),'kirmizi',donus(t+math.pi/2))      # kırmızı şeritler: uçuştan önce çıkar
+    for s_ in(1,-1):                                                      # ehpa: iki ray, dört ayak, tekerler
+        ku((0,s_*1.18,.30),(2.9,.14,.16),'sari');[ku((x,s_*1.18,.95),(.11,.11,1.20),'sari') for x in(-1.18,1.18)];[kir((x,s_*1.18,.42),(x*.35,s_*1.18,1.48),.07,.07,'sari') for x in(-1.18,1.18)];ku((0,s_*1.18,1.56),(2.5,.12,.12),'sari')
+        for x in(-1.25,1.25): tor((x,s_*1.18-.05,.13),(0,1,0),[(0,.05),(.005,.125),(.095,.125),(.10,.05)],'lastik',18)
+    for x in(-1.18,1.18): ku((x,0,.30),(.14,2.4,.14),'sari');kir((x,-1.14,1.56),(x,1.14,1.56),.10,.10,'sari')
+    for t in(math.pi/4,3*math.pi/4,5*math.pi/4,7*math.pi/4): c,s_=math.cos(t),math.sin(t);kir((c*1.55,s_*1.55,1.56),(c*.70,s_*.70,Z0+1.02),.07,.07,'celik')
+    ku((1.255,0,.95),(.02,.70,.34),'beyaz')
 def p_raf():                                                              # duvar rafı: kutular, yağ tenekeleri
     [ku((x,y,1.1),(.05,.05,2.2),'kirmizi') for x in(-.22,.22) for y in(-1.4,0,1.4)];[ku((0,0,z),(.50,2.86,.035),'koyu') for z in(.18,.80,1.42,2.04)]
     for z in(.20,.82,1.44,2.06):
@@ -157,7 +177,7 @@ def p_raf():                                                              # duva
 def p_sandik(): ku((0,0,.42),(1.3,.9,.84),'ahsap');[ku((x,0,.42),(.08,.94,.86),'ahsap') for x in(-.45,.45)];ku((.05,.03,1.10),(.9,.7,.50),'ahsap',donus(.14))
 def p_kompresor(): tor((-.65,0,.52),(1,0,0),[(0,.10),(.05,.24),(.12,.28),(1.18,.28),(1.25,.24),(1.30,.10)],'mavi',22);ku((-.2,0,.93),(.42,.34,.26),'koyu');tor((.22,.12,.95),(0,1,0),[(0,.20),(.05,.20)],'siyah',20);ku((.25,-.08,.90),(.3,.24,.24),'koyu');[tor((x,s*.26-.03,.14),(0,1,0),[(0,.14),(.06,.14)],'siyah',14) for x in(-.4,.45) for s in(-1,1)];boru([(.6,0,.6),(.9,.2,.3),(1.2,.0,.03),(1.6,.5,.03),(1.1,.9,.03),(.6,.7,.03)],.016,'kirmizi',6)
 ES=[(p_lastik,-13.4,-11.9,math.pi/2),(p_merdiven,-9.0,-10.6,2.2),(p_makara,-10.9,-6.1,.3),(p_varil('beyaz'),-12.6,-6.8,0),(p_varil('celik'),-12.0,-7.3,0),(p_raf,-17.0,-13.1,math.pi/2),(p_raf,-2.0,-13.1,math.pi/2),(p_raf,9.0,-13.1,math.pi/2),
- (p_dolap,3.0,11.6,-math.pi/2),(p_tezgah,.6,12.4,math.pi/2),(p_tup,4.6,11.2,-.6),(p_varil('kirmizi'),-2.0,11.7,0),(p_varil('siyah'),-2.7,12.2,0),(p_motor,-4.6,8.2,.35),(p_ortu,-7.4,11.0,.1),(p_sandik,-10.4,12.2,.05),(p_sandik,-12.2,12.0,-.12),(p_kompresor,8.3,12.2,.2),(p_raf,14.0,13.1,-math.pi/2),(p_varil('mavi'),17.0,-11.6,0),(p_varil('kirmizi'),17.6,-12.1,0),(p_motor,16.0,-9.2,-.4)]
+ (p_roket,-1.2,1.3,.35),(p_dolap,3.0,11.6,-math.pi/2),(p_tezgah,.6,12.4,math.pi/2),(p_tup,4.6,11.2,-.6),(p_varil('kirmizi'),-2.0,11.7,0),(p_varil('siyah'),-2.7,12.2,0),(p_motor,-4.6,8.2,.35),(p_ortu,-7.4,11.0,.1),(p_sandik,-10.4,12.2,.05),(p_sandik,-12.2,12.0,-.12),(p_kompresor,8.3,12.2,.2),(p_raf,14.0,13.1,-math.pi/2),(p_varil('mavi'),17.0,-11.6,0),(p_varil('kirmizi'),17.6,-12.1,0),(p_motor,16.0,-9.2,-.4)]
 for f_,x,y,a_ in ES: yerel(f_,x,y,a_)
 yaz('SM_BH_Demir')
 # ================ DIŞ KABUK: sac duvar ve çatı, levha, söve; önünde beton sahanlık
