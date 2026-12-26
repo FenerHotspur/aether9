@@ -18,6 +18,9 @@ namespace
 	constexpr double WakeWall = 21.72, ValveA = 82.5, BoxA = 97.5, ValveZ = 4.3, BoxZ = 9.0;      // duvar gözlerinin ortası, derece; birinci ve ikinci balkon
 	const FVector MastAt(10.4, 6.4, 0.0), MikeAt(9.2, 4.0, 0.0);
 	constexpr double MikeYaw = 90.0, WakeReach = 1.5;
+	/** Acil duş (laboratuvar_kiti 01): duvarın önünde, başı kubbenin ortasına. Gerçeği gibi: bir çekişte açılır, ikincisinde kapanır; suyu buz gibidir. */
+	constexpr double RainA = -22.0, RainR = 20.35;
+	const FVector ChainOff(0.045, -0.24, 2.45), RainOff(0.0, -0.55, 0.0);
 	const FVector WheelOff(0.0, -0.20, 1.12), NeedleOff(0.0, 0.008, 1.70), LeverOff(0.19, 0.165, 1.33);
 	constexpr float AirFull = 92.f, AirNeed = 60.f, TubeWarm = 16.f, WheelTurns = 3.f, WheelTime = 4.2f;
 	FVector WakeUe(const FVector& P) { return FVector(P.X, -P.Y, P.Z) * 100.0; }
@@ -52,6 +55,12 @@ void AA9ExpeditionController::BuildWake()
 	Wake.Part[4] = Set(TEXT("UyKol"), OnWall(BoxA, BoxZ) + Turned2(LeverOff, Yb), Yb);
 	Wake.Part[5] = Set(TEXT("UyDirek"), MastAt, 20.0);
 	Wake.Part[6] = Set(TEXT("UyMik"), MikeAt, MikeYaw);
+	const FVector RainAt(RainR * FMath::Cos(FMath::DegreesToRadians(RainA)), RainR * FMath::Sin(FMath::DegreesToRadians(RainA)), 0.0);
+	const double Yr = RainA - 90.0;
+	Wake.Part[7] = Set(TEXT("UyDus"), RainAt, Yr);
+	Wake.Part[8] = Set(TEXT("UyUcgen"), RainAt + Turned2(ChainOff, Yr), Yr);
+	Wake.Part[9] = Set(TEXT("UySu"), RainAt + Turned2(RainOff, Yr), Yr);
+	if (Wake.Part[9]) { Wake.Part[9]->SetCastShadow(false); Wake.Part[9]->SetVisibility(Wake.bRain); }
 	Wake.Beacon = NewObject<USpotLightComponent>(this);
 	Wake.Beacon->SetMobility(EComponentMobility::Movable);
 	Wake.Beacon->SetupAttachment(Tunnel);
@@ -67,7 +76,7 @@ void AA9ExpeditionController::BuildWake()
 	Wake.Beacon->LightingChannels.bChannel1 = true;
 	Wake.Beacon->LightingChannels.bChannel2 = true;
 	Wake.Beacon->RegisterComponent();
-	if (Rec().bSiloAwake && Wake.Box < 0.f) { SiloPower = 7.f; Wake.Turn = 1.f; Wake.Air = AirFull; Wake.Box = 60.f; Wake.Said = 0xFF; LightSilo(); }
+	if (Rec().bSiloAwake && Wake.Box < 0.f) { SiloPower = 7.f; Wake.Turn = 1.f; Wake.Air = AirFull; Wake.Box = 60.f; Wake.Said = 1; LightSilo(); }
 	PoseWake();
 }
 
@@ -75,8 +84,8 @@ void AA9ExpeditionController::ClearWake()
 {
 	for (TObjectPtr<UStaticMeshComponent>& C : Wake.Part) { C = nullptr; }     // gövdeleri Silo listesi siler
 	if (Wake.Beacon) { Wake.Beacon->DestroyComponent(); Wake.Beacon = nullptr; }
-	for (TObjectPtr<UAudioComponent>* C : { &Wake.Hiss, &Wake.Hum }) { if (*C) { (*C)->Stop(); (*C)->DestroyComponent(); *C = nullptr; } }
-	Wake.Line = -1;
+	for (TObjectPtr<UAudioComponent>* C : { &Wake.Hiss, &Wake.Hum, &Wake.Drops }) { if (*C) { (*C)->Stop(); (*C)->DestroyComponent(); *C = nullptr; } }
+	Wake.Line = -1; Wake.bRain = false;
 }
 
 /** İkinci lamba grubunun yanışından bu yana, saniye: < 0 sönük. */
@@ -90,7 +99,9 @@ int32 AA9ExpeditionController::NearWake() const
 	auto Close = [&](const FVector& P, double Z) { return FMath::Abs(High - Z) < 1.0 && FVector::Dist2D(At, P) < WakeReach; };
 	if (Close(OnWall(ValveA, 0.0), ValveZ)) { return 1; }
 	if (Close(OnWall(BoxA, 0.0), BoxZ)) { return 2; }
-	return Close(MikeAt, 0.0) ? 3 : 0;
+	if (Close(MikeAt, 0.0)) { return 3; }
+	const double Rr = FMath::DegreesToRadians(RainA);
+	return Close(FVector((RainR - 0.55) * FMath::Cos(Rr), (RainR - 0.55) * FMath::Sin(Rr), 0.0), 0.0) ? 4 : 0;
 }
 
 const TCHAR* AA9ExpeditionController::WakeHint() const
@@ -100,6 +111,7 @@ const TCHAR* AA9ExpeditionController::WakeHint() const
 	case 1: return Wake.Turn < 1.f ? TEXT("Hold: open the air valve") : TEXT("");
 	case 2: return Wake.Box >= 0.f ? TEXT("") : SiloPower < 0.f ? TEXT("Public address (no power)") : Wake.Air < AirNeed ? TEXT("Public address (no air)") : TEXT("Switch on the public address");
 	case 3: return Wake.Line >= 0 ? TEXT("") : TEXT("Press to talk");
+	case 4: return Wake.bRain ? TEXT("Let go of the handle") : TEXT("Pull the shower handle");
 	default: return nullptr;
 	}
 }
@@ -125,6 +137,14 @@ bool AA9ExpeditionController::UseWake()
 		UE_LOG(LogA9Wake, Display, TEXT("[A9] UYANIS mikrofon: lamba %.0f sn"), Wake.Box);
 		return true;
 	}
+	if (N == 4)
+	{
+		Wake.bRain = !Wake.bRain; Wake.Pull = 1.f;
+		PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_UyZincir"), 0.8f);
+		Wake.Cold = Wake.bRain ? 0.9f : 1.2f;
+		UE_LOG(LogA9Wake, Display, TEXT("[A9] DUS %s"), Wake.bRain ? TEXT("acildi") : TEXT("kapandi"));
+		return true;
+	}
 	return N == 1;
 }
 
@@ -139,6 +159,8 @@ void AA9ExpeditionController::PoseWake()
 	if (Wake.Part[4]) { Wake.Part[4]->SetRelativeRotation(FRotator(0.0, -Yb, 0.0).Quaternion() * FQuat(FVector::ForwardVector, FMath::DegreesToRadians(-140.0 * (1.0 - FMath::SmoothStep(0.f, 1.f, Up))))); }
 	const float Warm = Wake.Box < 0.f ? 0.f : FMath::Square(FMath::Clamp(Wake.Box / TubeWarm, 0.f, 1.f));
 	if (Wake.Part[3]) { Wake.Part[3]->SetCustomPrimitiveDataFloat(1, 0.55f * Warm); }
+	if (Wake.Part[8]) { const FVector Up8 = WakeSiloAt + FVector(RainR * FMath::Cos(FMath::DegreesToRadians(RainA)), RainR * FMath::Sin(FMath::DegreesToRadians(RainA)), 0.0) + Turned2(ChainOff, RainA - 90.0); Wake.Part[8]->SetRelativeLocation(WakeUe(Up8 - FVector(0.0, 0.0, 0.07 * (Wake.bRain ? 1.0 : 0.0) + 0.09 * FMath::Sin(UE_PI * Wake.Pull)))); }
+	if (Wake.Part[9]) { Wake.Part[9]->SetVisibility(Wake.bRain); }
 	const bool bTurn = Wake.Line >= 0 && Wake.Line <= 4;
 	if (Wake.Part[5]) { Wake.Part[5]->SetCustomPrimitiveDataFloat(1, bTurn ? 0.7f + 0.3f * FMath::Sin(Clock * 6.28f) : 0.f); }
 	if (Wake.Beacon) { Wake.Beacon->SetIntensity(bTurn ? 52000.f : 0.f); if (bTurn) { Wake.Beacon->SetRelativeRotation(FRotator(-4.0, FMath::Fmod(Clock * 210.0, 360.0), 0.0)); } }
@@ -177,6 +199,25 @@ void AA9ExpeditionController::TickWake(float Dt)
 		if (Wake.Hum) { Wake.Hum->SetVolumeMultiplier(FMath::Max((Wake.Line >= 0 ? 0.55f : 0.16f) * Warm * Warm, 0.001f)); }
 		if (BoxWas < TubeWarm && Wake.Box >= TubeWarm) { UE_LOG(LogA9Wake, Display, TEXT("[A9] UYANIS lambalar sicak")); }
 	}
+	// Duş: su sesi ve Thomas'ın yorumu; yorum yalnız suyun altındaysa ve bir kez.
+	Wake.Pull = FMath::Max(0.f, Wake.Pull - Dt * 1.8f);
+	if (Wake.bRain && !Wake.Drops) { Wake.Drops = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_UySu")); }
+	if (Wake.Drops)
+	{
+		const double Rr = FMath::DegreesToRadians(RainA);
+		const double Far = FVector::Dist2D(InTunnelFrame(WalkAt) - WakeSiloAt, FVector((RainR - 0.55) * FMath::Cos(Rr), (RainR - 0.55) * FMath::Sin(Rr), 0.0));
+		Wake.Drops->SetVolumeMultiplier(Wake.bRain ? static_cast<float>(FMath::Clamp(1.1 / (1.0 + 0.35 * Far), 0.05, 1.0)) : 0.001f);
+	}
+	if (Wake.Cold > 0.f && (Wake.Cold -= Dt) <= 0.f)
+	{
+		const uint32 Bit = Wake.bRain ? 2u : 4u;
+		if (!(Wake.Said & Bit) && Wake.Line < 0 && (Wake.bRain || (Wake.Said & 2u)))
+		{
+			Wake.Said |= Bit;
+			if (Wake.bRain) { IndoorSay(TEXT("SW_SL_UyD_0"), TEXT("THOMAS"), TEXT("Cold! Cold. Cold. Good pressure, though."), false); }
+			else { IndoorSay(TEXT("SW_SL_UyD_1"), TEXT("THOMAS"), TEXT("Nora will ask. I'll say it rained."), false); }
+		}
+	}
 	if (Wake.Wait > 0.f) { Wake.Wait -= Dt; }
 	if (Wake.Line >= 0 && Wake.Wait <= 0.f)
 	{
@@ -206,6 +247,7 @@ FString AA9ExpeditionController::WakeTest(int32 K)
 	if (K == 1) { const FVector P = OnWall(ValveA, 0.0); Stand(P * (20.85 / WakeWall), ValveZ); }
 	else if (K == 2) { const FVector P = OnWall(BoxA, 0.0); Stand(P * (20.85 / WakeWall), BoxZ); }
 	else if (K == 3) { Stand(MikeAt + FVector(1.0, 0.0, 0.0), 0.0); }
+	else if (K == 7) { const double Rr = FMath::DegreesToRadians(RainA); Stand(FVector((RainR - 1.0) * FMath::Cos(Rr), (RainR - 1.0) * FMath::Sin(Rr), 0.0), 0.0); }
 	else if (K == 4) { Wake.Test = 6.f; }
 	else if (K == 5) { UseWake(); }
 	else if (K == 6) { Wake.Box = FMath::Max(Wake.Box, TubeWarm); }

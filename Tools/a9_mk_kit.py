@@ -95,12 +95,18 @@ if 'Yer' in AR:                                                               # 
     for g in(1,-1): tek(X(1131),zz(709),.366,'tekerY',g);tek(X(716),zz(725),.30,'tekerO',g)
     s.boru([(X(716),-.6,zz(725)),(X(716),.6,zz(725))],.04,'is',6);s.boru([(X(1131),-.6,zz(709)),(X(1131),.6,zz(709))],.05,'is',6)
     i0=len(s.V);kutu(s,(X(1112),.06,zz(578)),(X(1010),.50,zz(544)),{'z+':'koltuk'},'sirt');s.q([(X(1108),.10,zz(560)),(X(1108),.46,zz(560)),(X(1146),.46,zz(454)),(X(1146),.10,zz(454))][::-1],[s.u('koltuk',*z) for z in((0,1),(1,1),(1,0),(0,0))][::-1]);kutu(s,(X(1158),.10,zz(560)),(X(1134),.46,zz(456)),{},'sirt')
-    s.boru([(X(905),.28,zz(560)),(X(950),.28,zz(480))],.018,'koyu',6);d=np.array((X(1002)-X(918),0,zz(498)-zz(438)));c0=np.array((X(960),.28,zz(468)));d/=np.linalg.norm(d);s.boru([tuple(c0+.17*(math.cos(t)*d+math.sin(t)*np.array((0,1.,0)))) for t in np.linspace(0,2*math.pi,21)],.013,'koyu',6);[s.boru([tuple(c0),tuple(c0+.17*(math.cos(t)*d+math.sin(t)*np.array((0,1.,0))))],.008,'koyu',4) for t in(0,2.1,4.2)]
+    s.boru([(X(905),.28,zz(560)),(X(950),.28,zz(480))],.018,'koyu',6);DT_=(X(960),.28,zz(468));d=np.array((X(1002)-X(918),0,zz(498)-zz(438)));d/=np.linalg.norm(d)
+    def direksiyon(c0): c0=np.array(c0,float);s.boru([tuple(c0+.17*(math.cos(t)*d+math.sin(t)*np.array((0,1.,0)))) for t in np.linspace(0,2*math.pi,21)],.013,'koyu',6);[s.boru([tuple(c0),tuple(c0+.17*(math.cos(t)*d+math.sin(t)*np.array((0,1.,0))))],.008,'koyu',4) for t in(0,2.1,4.2)]
     for a,b in((952,535),(968,560)): s.boru([(X(938),.02,zz(640)),(X(a),.02,zz(b))],.008,'koyu',5)
     s.boru([(X(1194),.62,zz(575)),(X(1194),.62,zz(388))],.018,'boya',6);s.boru([(X(1194),.62,zz(388)),(X(1194),.62,zz(372))],.07,'koyu',10);s.boru([(X(1194),.62,zz(372)),(X(1194),.62,zz(340))],[.058,.05],'lamba',10);kutu(s,(X(1212),-.60,zz(566)),(X(1150),-.24,zz(530)),{},'koyu')
     for g in(1,-1): s.boru([(X(1058),g*.55,zz(575)),(X(1058),g*.55,zz(526)),(X(1130),g*.55,zz(526)),(X(1130),g*.55,zz(570))],.012,'boya',5)
     for z in(655,712): kutu(s,(X(1312),-.06,zz(z+6)),(X(1262),.06,zz(z-6)),{},'pas')
-    s.boru([(X(1300),0,zz(722)),(X(1300),0,zz(642))],.018,'pas',7);kutu(s,(X(1268),-.15,zz(740)),(X(1262),.15,zz(652)),{'x-':('arka',.40,.62,.60,.98)},'pas');s.yaz('SM_HV_MkCekici');s.V,s.F,s.U=[],[],[]
+    s.boru([(X(1300),0,zz(722)),(X(1300),0,zz(642))],.018,'pas',7);kutu(s,(X(1268),-.15,zz(740)),(X(1262),.15,zz(652)),{'x-':('arka',.40,.62,.60,.98)},'pas');ON_=X(716);G0=(list(s.V),list(s.F),list(s.U))      # ön dingil x = 0: sürüş kodu böyle ister
+    def kaydir(dx,dy=0.,dz=0.): s.V[:]=[(x-dx,y-dy,z-dz) for x,y,z in s.V]
+    direksiyon(DT_);kaydir(ON_);s.yaz('SM_HV_MkCekici',False)
+    s.V,s.F,s.U=[list(v) for v in G0];kaydir(ON_);s.yaz('SM_DV_Kabin7',False);s.V,s.F,s.U=[],[],[]
+    aci=math.degrees(math.atan2(d[2],d[0]));print('direksiyon yatikligi %.1f'%aci,'yer',(DT_[0]-ON_,DT_[1],DT_[2]),'dingil arasi',X(716)-X(1131));d0=d.copy();d=np.array((0,0,1.));direksiyon((0,0,0));s.yaz('SM_DV_Direksiyon7',False);d=d0;s.V,s.F,s.U=[],[],[]
+    s.boru([(0,0,0),(.02,0,.16)],.007,'koyu',5);s.boru([(.02,0,.155),(.024,0,.19)],.017,'koyu',8);s.yaz('SM_DV_Vites7');s.V,s.F,s.U=[],[],[]
     # azot arabası: x=0 ortası, +X çeki okunun yönü
     p2=330.;X2=lambda a:(989-a)/p2;Z2=lambda b:(848-b)/p2
     s.koy('tup',kes(N,742,412,1192,524,1300,324),0,1490,150);s.koy('tupuc',kes(N,156,410,270,524,320,320),1310,1490,150);s.koy('teker3',kes(N,1120,711,1256,848,440,440),1640,1490,215);s.koy('sarib',kes(N,960,1035,960+1,1036,1,1) if 0 else kes(N,740,672,1240,692,1300,52),0,1820,150);s.renk('bakir',(170,96,66),90);s.renk('pirinc',(150,122,66),90);s.renk('kadran',(226,224,214),90)

@@ -6178,3 +6178,11 @@ Public address (no power)	Højttaleranlæg (ingen strøm)
 Public address (no air)	Højttaleranlæg (ingen luft)
 Switch on the public address	Tænd højttaleranlægget
 Press to talk	Tryk for at tale
+Pull the shower handle	Træk i brusehåndtaget
+Let go of the handle	Slip håndtaget
+Cold! Cold. Cold. Good pressure, though.	Koldt! Koldt. Koldt. Godt tryk, dog.
+Nora will ask. I'll say it rained.	Nora vil spørge. Jeg siger, det regnede.
+Halcyon Nine, this is Recovery One. I can see you. You look very small. Stay where you are.	Halcyon Ni, det er Redning Et. Jeg kan se jer. I ser meget små ud. Bliv, hvor I er.
+Drive the tow tug	Kør slæbetraktoren
+Unhook the cart	Kobl vognen fra
+Hook up the cart	Kobl vognen til

@@ -6178,3 +6178,11 @@ Public address (no power)	Anons sistemi (elektrik yok)
 Public address (no air)	Anons sistemi (hava yok)
 Switch on the public address	Anons sistemini aç
 Press to talk	Konuşmak için bas
+Pull the shower handle	Duş kolunu çek
+Let go of the handle	Kolu bırak
+Cold! Cold. Cold. Good pressure, though.	Soğuk! Soğuk. Soğuk. Basıncı iyi ama.
+Nora will ask. I'll say it rained.	Nora soracak. Yağmur yağdı derim.
+Halcyon Nine, this is Recovery One. I can see you. You look very small. Stay where you are.	Halcyon Dokuz, burası Kurtarma Bir. Sizi görüyorum. Çok küçük görünüyorsunuz. Olduğunuz yerde kalın.
+Drive the tow tug	Çekiciyi sür
+Unhook the cart	Arabayı ayır
+Hook up the cart	Arabayı tak

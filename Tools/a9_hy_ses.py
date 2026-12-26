@@ -5,7 +5,9 @@ from scipy.signal import butter,sosfilt,resample_poly
 from kokoro_onnx import Kokoro
 SR=48000;r=np.random.default_rng(204);KO=Kokoro('/home/claude/tts/kokoro-v1.0.int8.onnx','/home/claude/tts/voices-v1.0.bin');g=KO.get_voice_style;KU=g('am_michael')*.55+g('am_eric')*.45
 KP=g('am_puck')*.7+g('am_eric')*.3;VN=g('am_fenrir')*.6+g('am_onyx')*.4;DL=g('am_liam')*.8+g('am_adam')*.2;GM=g('am_onyx')*.6+g('am_michael')*.4
-S={'Kule_0':(KU,"Two oh four, tower.|The range is closed out there.|Bring her home."),
+PL=g('am_echo')*.55+g('am_michael')*.45
+S={'Devir':(PL,"Halcyon Nine, this is Recovery One.|I can see you.|You look very small.|Stay where you are."),
+'Kule_0':(KU,"Two oh four, tower.|The range is closed out there.|Bring her home."),
 'Kap_0':(KP,"Recovery, Halcyon Nine.|We're down.|We're upright.|Nobody has been sick yet."),
 'Kule_1':(KU,"Recovery One, tower.|You are cleared to go.|Follow the needle, she'll take you right to them."),
 'Vinc_0':(VN,'Smoke!|Orange smoke, on the water.'),

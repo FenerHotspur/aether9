@@ -1,7 +1,7 @@
 # SILO-4 UYANIYOR: hava vanası, şalter kutusu ve yükselteç, hoparlör direği, mikrofon kürsüsü -> Paket/Silo/isikli/SM_SL_Uy*.fbx + Paket/Silo/T_SL_Uyan.png   python3 Tools/a9_sl_uyan.py
 # Parçalar sahibin 26 Aralık paftalarından (mimari_kiti 05, 13, 19). Her parçanın yüzü -Y'ye, duvarı +Y'dedir; z=0 bastığı yer. Oynayanlar (çark, ibre, kol) kendi milinin ortasındadır.
-import sys,os;sys.argv=['x','Hic']
-_k=open('/home/claude/aether9/Tools/a9_mk_kit.py',encoding='utf-8').read();_k=_k.replace("exec(s_[:","s_=s_.replace(\"new('HV_'+s.ad)\",\"new('SL_Uyan')\");exec(s_[:",1);exec(_k[:_k.index("if 'Dis' in AR:")])
+import sys,os;SLOT='SL_Uyan';sys.argv=['x','Hic']
+_k=open('/home/claude/aether9/Tools/a9_mk_kit.py',encoding='utf-8').read();_k=_k.replace("exec(s_[:","s_=s_.replace(\"new('HV_'+s.ad)\",\"new(SLOT)\");exec(s_[:",1);exec(_k[:_k.index("if 'Dis' in AR:")])
 _c=_k[_k.index("    def torna(c,ax"):_k.index("    zs=lambda b:(1408-b)/302.")];exec('\n'.join(l[4:] for l in _c.split('\n')))
 _d=_k[_k.index("    zs=lambda b:(1408-b)/302."):_k.index("    s.yaz('SM_HV_MkSiren',False)")]
 s=bas('SlUyan',2048);D_=cv2.imread(M_+'19_siren_diregi.jpg');V_=cv2.imread(M_+'05_boru_vana.jpg');K_=cv2.imread(M_+'13_salter.jpg')
@@ -14,6 +14,7 @@ def kadran(I):
         t=math.radians(-135+270*i/32);r0=132 if i%4==0 else 150;d.line([(200+r0*math.sin(t),200-r0*math.cos(t)),(200+168*math.sin(t),200-168*math.cos(t))],fill=(30,30,30) if i<24 else (170,30,24),width=6 if i%4==0 else 3)
     for i in range(9): t=math.radians(-135+270*i/8);I(200+106*math.sin(t),200-106*math.cos(t),str(20*i),30,(30,30,30))
     I(200,262,'PSI',34,(30,30,30));I(200,150,'SHOP AIR',22,(30,30,30))
+U_=cv2.imread(R_+'Paketler_2612/laboratuvar_kiti/asil/01_acil_dus.jpg');s.koy('dusb',kes(U_,306,530,336,745,110,480),800,1010,120);s.koy('kase',kes(U_,235,778,405,812,300,60),930,1010,90);s.koy('dbas',kes(U_,256,196,384,236,300,94),930,1090,90);s.koy('pal',kes(U_,446,766,496,816,120,120),930,1200,120);s.koy('dfl',kes(U_,262,1364,380,1378,300,40),930,1340,160);s.renk('krom',(176,180,182),60)
 sys.path.insert(0,R_[:R_.index('Kaynak')]+'Tools');import a9_el_doku as eld
 def yz(ad,w,h,z,f,x,y,p): I=eld.Yz(np.full((h,w,3),z[::-1],'uint8'));f(I);s.koy(ad,I.al(),x,y,p)
 yz('kadran_',400,400,(60,62,62),kadran,160,1010,70)
@@ -61,5 +62,25 @@ s.q([P(-.13,-.155,.002),P(.13,-.155,.002),P(.13,-.09,.002),P(-.13,-.09,.002)],[s
 don(P(.09,-.02),nm,[(0,.032),(.012,.032),(.014,.026)],'galv',16);don(P(.09,-.02,.010),nm,[(0,.024),(.016,.023),(.020,.018),(.021,.001)],'kirmizi',16)
 g_=[P(-.05,.08),P(-.05,.08,.03),(-.05,.09,1.20),(-.05,.07,1.30),(-.05,.01,1.37),(-.05,-.05,1.385)];don(g_[0],nm,[(0,.036),(.018,.030),(.020,.012)],'galv',16);s.boru(g_,.009,'galv',8)
 don((-.05,-.03,1.385),(0,-1,-.12),[(0,.012),(.015,.026),(.06,.028),(.075,.030)],'siyah' if 0 else 'koyu',16);torna((-.05,-.105,1.376),(0,-1,-.12),[(0,.030),(.022,.030),(.036,.022),(.041,.001)],lambda a,i:('mesh',.5+.45*math.cos(a)*(1,1,.7,0)[i],.5+.45*math.sin(a)*(1,1,.7,0)[i]),18)
-s.yaz('SM_SL_UyMik')
+cik('UyMik')
+# ---- acil duş (laboratuvar_kiti 01): direk, kollu baş, göz yıkama taşı; üçgen kol ayrı parça, su ayrı parça. Direk sıfırda, baş -Y'de
+BO=lambda z0,z1:(lambda a,i:('dusb',.5+.45*math.cos(a),(.98,.02)[i%2]))
+def bo(P,r=.030,n=10):
+    for a,b in zip(P,P[1:]): a,b=np.array(a,float),np.array(b,float);L=np.linalg.norm(b-a);torna(a,b-a,[(0,r),(L,r)],BO(0,1),n)
+don((0,0,0),(0,0,1),[(0,.15),(.018,.15),(.020,.05),(.07,.048),(.07,.03)],'dfl',20);[s.boru([(.11*math.cos(t),.11*math.sin(t),.015),(.11*math.cos(t),.11*math.sin(t),.055)],.013,'pas',6) for t in(.8,2.35,3.9,5.5)]
+for z0,z1 in((.07,.80),(.80,1.55),(1.55,2.27)): bo([(0,0,z0),(0,0,z1)])
+for z in(.24,.90,1.03,1.67,2.24): s.boru([(0,0,z-.045),(0,0,z+.045)],.040,'sari',12)
+bo([(0,0,2.27),(0,-.012,2.300),(0,-.045,2.318)]);bo([(0,-.045,2.318),(0,-.47,2.318)]);bo([(0,-.47,2.318),(0,-.53,2.305),(0,-.55,2.25)]);s.boru([(0,-.10,2.318),(0,-.20,2.318)],.040,'galv',12);s.boru([(0,-.55,2.27),(0,-.55,2.22)],.026,'pas',10)
+torna((0,-.55,2.235),(0,0,-1),[(0,.030),(.03,.040),(.055,.085),(.085,.135),(.105,.148),(.112,.146)],lambda a,i:('dbas',.5+.48*math.cos(a),(.02,.2,.45,.75,.92,.99)[i]),22);torna((0,-.55,2.128),(0,0,-1),[(0,.146),(.001,.001)],lambda a,i:('mesh',.5+.45*math.cos(a)*(1,0)[i],.5+.45*math.sin(a)*(1,0)[i]),22)
+s.boru([(.04,-.17,2.33),(.045,-.24,2.45)],.010,'galv',6)
+torna((0,-.29,1.045),(0,0,1),[(0,.03),(.01,.07),(.05,.15),(.10,.19),(.125,.202),(.128,.198)],lambda a,i:('kase',.5+.48*math.cos(a),(.95,.8,.55,.3,.1,.02)[i]),24);torna((0,-.29,1.075),(0,0,1),[(0,.001),(.002,.06),(.03,.13),(.072,.18),(.098,.198)],lambda a,i:('kase',.5+.48*math.cos(a),(.5,.55,.5,.4,.2)[i]),24,True)
+bo([(0,-.29,1.04),(0,-.29,.93),(0,-.25,.885),(0,0,.885)],.026);bo([(0,-.27,1.02),(0,0,1.02)],.018)
+for x in(-.055,.055): s.boru([(0,-.29,1.09),(x*.8,-.29,1.10),(x*1.5,-.29,1.14),(x*1.6,-.29,1.20)],.011,'krom',7);s.boru([(x*1.6,-.29,1.20),(x*1.75,-.29,1.245)],.022,'krom',12)
+s.boru([(.03,-.27,1.02),(.20,-.27,1.02)],.014,'galv',7);kutu(s,(.215,-.33,1.05),(.222,-.21,1.18),{'x+':'pal','x-':'pal'},'sari');s.boru([(.20,-.27,1.02),(.218,-.27,1.06)],.010,'sari',5);cik('UyDus')
+s.boru([(0,0,0),(0,0,-.58)],.006,'galv',6);G_3=[(0,0,-.58),(.088,0,-.745),(.080,0,-.765),(-.080,0,-.765),(-.088,0,-.745),(0,0,-.58)];s.boru(G_3,.0095,'sari',7);s.boru([(-.080,0,-.765),(.080,0,-.765)],.0102,'galv',7);cik('UyUcgen')
+SLOT='SL_Su'
+n=20
+for r0,r1 in((.05,.09),(.125,.21)):
+    for j in range(n): f=lambda r,z,j:(r*math.cos(2*math.pi*j/n),r*math.sin(2*math.pi*j/n),z);s.q([f(r1,.02,j),f(r1,.02,j+1),f(r0,2.11,j+1),f(r0,2.11,j)],[(j/n*3,0),((j+1)/n*3,0),((j+1)/n*3,1),(j/n*3,1)])
+s.yaz('SM_SL_UySu')
 os.replace(K+'T_HV_SlUyan.png',KSL+'T_SL_Uyan.png');print('kamera camı uv',s.Y['cam'])

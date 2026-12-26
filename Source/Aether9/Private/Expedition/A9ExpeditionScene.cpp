@@ -681,9 +681,7 @@ void AA9ExpeditionController::BuildSite()
 			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkProjektor"), Pad, FTransform(FRotator(0.0, -43.0, 0.0), FVector(-17.0, -18.0, 0.05) * 100.0));
 			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkProjektor"), Pad, FTransform(FRotator(0.0, -249.0, 0.0), FVector(24.0, 9.0, 0.05) * 100.0));
 			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkPist"), Pad, FTransform(FRotator(0.0, 0.0, 0.0), FVector(-7.0, -14.5, 0.06) * 100.0));
-			// çekici arkasında azot arabasıyla, bakım merdiveni sundurmaya yakın (hepsi yaya yolunun dışında)
-			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkCekici"), Pad, FTransform(FRotator(0.0, 12.0, 0.0), FVector(17.0, 8.6, 0.06) * 100.0));
-			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkAzot"), Pad, FTransform(FRotator(0.0, 12.0, 0.0), FVector(14.35, 8.04, 0.06) * 100.0));
+			// bakım merdiveni; çekici ile azot arabası sürülür (A9ExpeditionWalk.cpp Rides 6)
 			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkMerdiven"), Pad, FTransform(FRotator(0.0, -65.0, 0.0), FVector(-14.5, 5.0, 0.06) * 100.0));
 			// saha kiti (a9_mk_kit.py Cev): hoparlör direği, yolu kesen iki bariyer, park yeri taşları
 			AddMesh(FString(EdMesh) + TEXT("SM_HV_MkSiren"), Pad, FTransform(FRotator(0.0, 25.0, 0.0), FVector(-17.5, 11.5, 0.02) * 100.0));

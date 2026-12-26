@@ -113,6 +113,22 @@ AA9ExpeditionController* AA9ExpeditionController::Launch(UWorld* World, EA9ExPha
 	return C;
 }
 
+bool AA9ExpeditionController::bTookOver = false;
+FA9ExpeditionRecord AA9ExpeditionController::KeptRecord;
+
+/** ELDEN ELE: az önce suya inen uçuşun kurtarması. Oyuncunun seferi el değmeden saklanır; bu bölüm kayda hiçbir şey yazmaz. */
+void AA9ExpeditionController::TakeOver(UWorld* World)
+{
+	UA9MissionProgram* P = World ? World->GetSubsystem<UA9MissionProgram>() : nullptr;
+	if (!P) { return; }
+	KeptRecord = P->Expedition();
+	bTookOver = true;
+	if (AA9ExpeditionController* C = Launch(World, EA9ExPhase::Preflight)) { C->bRelief = true; }
+	else { bTookOver = false; }
+}
+
+bool AA9ExpeditionController::IsTestPilot() { static const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("a9.TestPilot")); return V && V->GetInt() != 0; }
+
 FA9ExpeditionRecord& AA9ExpeditionController::Rec() const
 {
 	static FA9ExpeditionRecord Empty;
@@ -172,8 +188,8 @@ void AA9ExpeditionController::BeginPlay()
 	Phase = EA9ExPhase::Complete;   // SetPhase geçişi kaydetsin
 	SetPhase(First);
 	SetCinematicView(false);
-	BeginWalk();
-	Fade(1.f, 0.f, 2.f);
+	if (bTookOver) { BeginWalk(true); Fade(1.f, 1.f, 0.1f); }
+	else { BeginWalk(); Fade(1.f, 0.f, 2.f); }
 	UE_LOG(LogA9Expedition, Display, TEXT("[A9] Sefer başladı: %s, görev süresi %s, %s"), FA9ExpeditionRecord::PhaseTitle(First), *Rec().TimeText(), Auto() ? TEXT("Guided") : TEXT("elle"));
 }
 
@@ -182,6 +198,7 @@ void AA9ExpeditionController::EndPlay(const EEndPlayReason::Type Reason)
 	if (Reason == EEndPlayReason::Destroyed)
 	{
 		UWorld* World = GetWorld();
+		if (bRelief) { bTookOver = false; if (UA9MissionProgram* P = World->GetSubsystem<UA9MissionProgram>()) { P->Expedition() = KeptRecord; } }
 		if (SunLight.IsValid() && DawnSet >= 0.f) { SunLight->SetIntensity(SunFull); SunLight->SetLightColor(SunTint); }
 		if (UDirectionalLightComponent* Sun = Cast<UDirectionalLightComponent>(SunLight.Get()))
 		{
@@ -223,6 +240,7 @@ void AA9ExpeditionController::EndPlay(const EEndPlayReason::Type Reason)
 
 void AA9ExpeditionController::Checkpoint(EA9ExPhase At)
 {
+	if (bTookOver) { return; }                    // elden ele kurtarma oyuncunun seferini ezmez
 	FA9ExpeditionRecord& R = Rec();
 	R.Phase = At;
 	const UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();

@@ -33,7 +33,7 @@ def _():
 @adim('Gok sesleri')
 def _():
     at=unreal.AssetToolsHelpers.get_asset_tools()
-    for f in('GK_Jet','GK_Heli','GK_Huey','GK_Roket','HY_Kule_0','HY_Kap_0','HY_Kule_1','HY_Vinc_0','HY_Vinc_1','HY_Vinc_2','HY_Dalgic_0','HY_Vinc_3','HY_Vinc_4','HY_Vinc_5','HY_Kap_1','HY_Vinc_6','HY_Kap_2','HY_Vinc_7','HY_Kap_3','HY_Vinc_8','HY_Gemi_0','HY_Kap_4'):
+    for f in('GK_Jet','GK_Heli','GK_Huey','GK_Roket','HY_Devir','HY_Kule_0','HY_Kap_0','HY_Kule_1','HY_Vinc_0','HY_Vinc_1','HY_Vinc_2','HY_Dalgic_0','HY_Vinc_3','HY_Vinc_4','HY_Vinc_5','HY_Kap_1','HY_Vinc_6','HY_Kap_2','HY_Vinc_7','HY_Kap_3','HY_Vinc_8','HY_Gemi_0','HY_Kap_4'):
         t=unreal.AssetImportTask()
         for k,v in dict(filename=P+'Kaynak_Varliklar/08_Ses/Expedition/SW_%s.wav'%f,destination_path='/Game/Aether9/Expedition/Audio',automated=True,replace_existing=True,save=True).items(): t.set_editor_property(k,v)
         at.import_asset_tasks([t]);eal.does_asset_exist('/Game/Aether9/Expedition/Audio/SW_'+f) or R['hata'].append('ses '+f)

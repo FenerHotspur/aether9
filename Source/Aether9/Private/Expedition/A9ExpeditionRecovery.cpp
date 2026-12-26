@@ -5,6 +5,7 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "UI/A9MenuSubsystem.h"
 #include "Camera/CameraComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -401,4 +402,31 @@ FString AA9ExpeditionController::RescueTest(int32 A, float B, float C)
 	else if (A == 4) { RescueHaul = B; RescueHaulFor = C > 0.f ? C : 12.f; }
 	const FVector Foot = Rescue.NetAt - FVector(0.0, 0.0, NetTall);
 	return FString::Printf(TEXT("KURTARMA %s %.0f sn, kapsul %.0f %.0f %.2f, uzak %.0f m, kisi %d%s, halat %.1f, ag salin %.1f m yaninda %.1f m ustunde, hiz %.2f"), StepName[Rescue.Step], Rescue.For, Rescue.At.X, Rescue.At.Y, Rescue.At.Z, FVector2D::Distance(FVector2D(HeliNow.X, HeliNow.Y), FVector2D(Rescue.At)), Rescue.Aboard, Rescue.bLoaded ? TEXT("+1") : TEXT(""), Rescue.Cable, FVector2D::Distance(FVector2D(Foot), FVector2D(Rescue.RaftAt)), Foot.Z - Rescue.RaftAt.Z, Rescue.NetV.Size());
+}
+
+/** Elden ele: helikopter kurulur kurulmaz oyuncu içindedir, 1400 m açıkta ve 120 m yukarıda, burnu dumana dönük. İş bitince görüş menüye, uçuşun sonuç sayfasına döner. */
+void AA9ExpeditionController::TickRelief(float Dt)
+{
+	if (!bHeli && Rescue.Step == RsIdle)
+	{
+		if (!Heli.Frame) { if ((ReliefFor += Dt) > 12.f) { UE_LOG(LogA9Recovery, Error, TEXT("[A9] ELDEN ELE: helikopter kurulmadi")); ReliefFor = -1.f; bRelief = false; Fade(1.f, 0.f, 1.f); } return; }
+		EnterHeli();
+		if (!bHeli) { return; }
+		HeliNow.Rotor = 1.0; HeliNow.bRun = true; HeliSince = 9.f;
+		RescueTest(1, 1400.f, 120.f);
+		HeliNow.U = 32.0;                                                      // yolda: 115 km/sa
+		ReliefFor = 0.f;
+		Fade(1.f, 0.f, 1.6f);
+		UE_LOG(LogA9Recovery, Display, TEXT("[A9] ELDEN ELE: oyuncu helikopterde, %.1f sn yurumeden sonra"), WalkTime);
+		return;
+	}
+	if (Rescue.Step != RsDone) { return; }
+	const float Was = ReliefFor;
+	ReliefFor += Dt;
+	if (Was < 9.f && ReliefFor >= 9.f) { Fade(0.f, 1.f, 1.4f); }
+	if (ReliefFor < 10.6f) { return; }
+	UA9MenuSubsystem* M = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
+	UE_LOG(LogA9Recovery, Display, TEXT("[A9] ELDEN ELE: tamam"));
+	Destroy();
+	if (M) { M->ReturnFromEarthReturn(); }
 }

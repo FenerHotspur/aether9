@@ -38,11 +38,16 @@
 #include "Spacecraft/SpacecraftFlightComponent.h"
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 #include "UI/A9MenuSubsystem.h"
+#include "UI/A9Subtitle.h"
+#include "Expedition/A9ExpeditionController.h"
+#include "Language/A9Language.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Return, Log, All);
 
 namespace
 {
+	/** ELDEN ELE (Documentation/ELDEN_ELE.md): suya inen kapsülden kurtarma helikopterine geçiş. 0: eski, izlenen kurtarma. */
+	TAutoConsoleVariable<int32> CVarRelay(TEXT("a9.EldenEle"), 1, TEXT("Kapsül suya inince oyuncu kurtarma helikopterini uçurur: 0 kapalı, 1 açık."));
 	const TCHAR* PackRoot = TEXT("/Game/Aether9/EarthReturn/");
 	constexpr double StageHeightCm = 5.0e6;
 	constexpr double OceanVisibleM = 2600.0;
@@ -558,6 +563,25 @@ void AA9EarthReturnController::TickStates(float Dt)
 	case S::Splashdown:
 		if (Splashdown->TimeSinceImpact() > 1.2f) { Parachutes->ReleaseMains(); }
 		if (Splashdown->TimeSinceImpact() > 5.f) { Recovery->BeginBalls(); }
+		if (RelayAt < 0.f && StateTime > 9.f && CVarRelay.GetValueOnGameThread() != 0 && !AA9ExpeditionController::IsTestPilot())
+		{
+			// Dalgada sallanırken telsizden helikopterin sesi gelir; cümle bitmeden görüş kararır, açıldığında o sesin sahibisin.
+			RelayAt = 0.f;
+			SetCinematicView(false);
+			USoundBase* Voice = LoadObject<USoundBase>(nullptr, TEXT("/Game/Aether9/Expedition/Audio/SW_HY_Devir.SW_HY_Devir"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+			if (Voice) { UGameplayStatics::PlaySound2D(this, Voice, 0.95f); } else { UE_LOG(LogA9Return, Error, TEXT("[A9] EKSIK SES: SW_HY_Devir")); }
+			RelayLong = Voice ? Voice->GetDuration() : 6.f;
+			const int32 T = A9Language::Subtitles();
+			UA9SubtitleSubsystem::Say(this, TEXT("devir"), A9Subs::EVoice::Radio, A9Language::In(TEXT("RECOVERY ONE"), T), A9Language::In(TEXT("Halcyon Nine, this is Recovery One. I can see you. You look very small. Stay where you are."), T), RelayLong);
+		}
+		if (RelayAt >= 0.f)
+		{
+			const float Before = RelayAt;
+			RelayAt += Dt;
+			if (Before < RelayLong - 1.3f && RelayAt >= RelayLong - 1.3f) { Fade(0.f, 1.f, 1.1f); }
+			if (RelayAt >= RelayLong) { HandOver(); return; }
+			break;
+		}
 		if (StateTime > 12.f) { SetState(S::FlotationCollar); }
 		break;
 	case S::FlotationCollar:
@@ -641,6 +665,17 @@ void AA9EarthReturnController::Proceed()
 	}
 }
 
+/** Uçuşun sonucu önce yazılır, sonra görüş helikoptere geçer: oyuncu kurtarmanın ortasında çıkarsa inişi kaybolmaz. */
+void AA9EarthReturnController::HandOver()
+{
+	UWorld* World = GetWorld();
+	bRelay = true;
+	Finish(true);
+	UE_LOG(LogA9Return, Display, TEXT("[A9] ELDEN ELE: kapsul -> helikopter"));
+	Destroy();
+	AA9ExpeditionController::TakeOver(World);
+}
+
 void AA9EarthReturnController::Finish(bool bSuccess)
 {
 	FA9FlightLogEntry E;
@@ -652,9 +687,10 @@ void AA9EarthReturnController::Finish(bool bSuccess)
 	E.Verdict = !bSuccess ? 3 : (Sim.SplashSpeed <= SafeSplash ? 1 : 2);
 	E.Reason = static_cast<uint8>(Sim.Fate);
 	A9FlightLog::Add(E);
-	if (UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>()) { Program->OnReturnResult(E, bSuccess); }
+	if (UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>()) { Program->OnReturnResult(E, bSuccess, !bRelay); }
 	UE_LOG(LogA9Return, Display, TEXT("[A9] EarthReturn SONUC: %s | karar %d, kader %d (%s) | suya %.1f m/s, tepe %.1f g, tepe isi %.0f W/cm2"),
 		bSuccess ? TEXT("TAMAMLANDI") : TEXT("BASARISIZ"), E.Verdict, E.Reason, *FailureText(), Sim.SplashSpeed, Sim.PeakG, Sim.PeakHeat);
+	if (bRelay) { return; }
 	if (bSuccess) { Say(TEXT("ER_Home")); return; }
 	FailTime = 0.f;
 	if (Pilot.IsValid()) { Pilot->PlayImpactShake(2.f); }

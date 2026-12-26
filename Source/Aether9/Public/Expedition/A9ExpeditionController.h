@@ -199,11 +199,13 @@ USTRUCT()
 struct FA9SiloWake
 {
 	GENERATED_BODY()
-	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Part[7];           // vana, çark, ibre, kutu, kol, direk, mikrofon
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Part[10];          // vana, çark, ibre, kutu, kol, direk, mikrofon, duş, üçgen kol, su
 	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> Beacon;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Hiss;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Hum;
-	float Turn = 0.f, Air = 0.f, Box = -1.f, Throw = 0.f, Wait = 0.f, Next = 0.f, Test = 0.f;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Drops;
+	float Turn = 0.f, Air = 0.f, Box = -1.f, Throw = 0.f, Wait = 0.f, Next = 0.f, Test = 0.f, Pull = 0.f, Cold = 0.f;
+	bool bRain = false;
 	int32 Line = -1;
 	uint32 Said = 0;
 };
@@ -275,7 +277,7 @@ class AETHER9_API AA9ExpeditionController : public AActor
 
 public:
 	/** Oyuncunun üste sürebildiği araçlar: 0 minibüs, 1 yakıt tankeri. */
-	static constexpr int32 RideCount = 6;
+	static constexpr int32 RideCount = 7;
 
 	AA9ExpeditionController();
 	virtual void BeginPlay() override;
@@ -284,6 +286,14 @@ public:
 
 	/** Aşamayı programdaki kayıttan başlatır. */
 	static AA9ExpeditionController* Launch(UWorld* World, EA9ExPhase Phase);
+	/** Elden ele: suya inen kapsülün kurtarması, helikopterde ve havada başlar (A9ExpeditionRecovery.cpp TickRelief). */
+	static void TakeOver(UWorld* World);
+	static bool IsTestPilot();
+	static bool bTookOver;
+	static FA9ExpeditionRecord KeptRecord;
+	bool bRelief = false;
+	float ReliefFor = 0.f;
+	void TickRelief(float Dt);
 	static AA9ExpeditionController* Find(const UWorld* World);
 	/** Sefer ya da Dünya'ya dönüş kendi kamerasını / göğünü kullanıyor mu? */
 	static bool IsExternalMission(const UWorld* World);
@@ -530,6 +540,11 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Hall[5];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Van;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RideMesh[RideCount];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> TugCart;             // çekicinin azot arabası
+	bool HitchAsked = false;
+	void PoseCart();
+	bool CanHitch() const;
+	void Hitch();
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> TractorWheel[2];      // traktörün ön tekerleri: 0 sol, 1 sağ
 	double TractorRoll = 0.0;
 	void PoseTractor(double Steer);

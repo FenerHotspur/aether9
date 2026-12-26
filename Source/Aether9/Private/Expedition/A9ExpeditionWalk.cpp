@@ -157,19 +157,31 @@ namespace
 		// İsmænd: 1964 dondurma arabası, altı silindir, 2,9 t. Satış penceresi sağda. Model: Tools/a9_ismaend.py; çanı: a9_ismaend_ses.py.
 		{ TEXT("SM_DV_Ismaend"), TEXT("Kabin6"), TEXT("Direksiyon6"), TEXT("Vites6"), 2.60, 2900.0, 72000.0, { 7200.0, 8400.0, 5400.0, 3400.0 }, 1.75, 3.4, 36.0, 0.83, 3.72, 1.00,
 			FVector(-0.80, 0.42, 1.80), FVector(-0.408, 0.42, 1.305), FVector(-0.512, 0.03, 0.91), 1.f,
-			{ DialSpeed, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-0.1867, 0.42, 1.2757), FVector(-0.1937, 0.5697, 1.2513), FVector(-0.1722, 0.5302, 1.3263), FVector(-0.1722, 0.3098, 1.3263), FVector(-0.1937, 0.2674, 1.2513) }, { 1.22f, 0.66f, 0.66f, 0.66f, 0.66f }, 1.0, { 1.f, 1.f, 1.f, 1.f, 1.f }, 90.0 } };
+			{ DialSpeed, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-0.1867, 0.42, 1.2757), FVector(-0.1937, 0.5697, 1.2513), FVector(-0.1722, 0.5302, 1.3263), FVector(-0.1722, 0.3098, 1.3263), FVector(-0.1937, 0.2674, 1.2513) }, { 1.22f, 0.66f, 0.66f, 0.66f, 0.66f }, 1.0, { 1.f, 1.f, 1.f, 1.f, 1.f }, 90.0 },
+		// Pistin sarı çekicisi (sahibin 26 Aralık kiti): altı silindir, 3,1 t demir; hızlı değil, güçlü. Kabini yok, göstergesi yok. Model: Tools/a9_mk_kit.py Yer.
+		{ TEXT("SM_HV_MkCekici"), TEXT("Kabin7"), TEXT("Direksiyon7"), TEXT("Vites7"), 1.61, 3100.0, 48000.0, { 12000.0, 14500.0, 9000.0, 6000.0 }, 1.1, 3.2, 44.0, 0.60, 2.29, 0.80,
+			FVector(-1.36, 0.28, 1.80), FVector(-0.9457, 0.28, 1.2984), FVector(-0.99, 0.02, 0.80), 0.82f,
+			{ DialSpeed, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(0.0, 0.0, 0.5), FVector(0.0, 0.0, 0.5), FVector(0.0, 0.0, 0.5), FVector(0.0, 0.0, 0.5), FVector(0.0, 0.0, 0.5) }, { 0.01f, 0.01f, 0.01f, 0.01f, 0.01f } } };
+	constexpr int32 Tug = 6;
 	/** Aracın motoru (0 sıra altı, 1 V8, 2 dizel), kapı ve korna sesi, havalı freni. */
-	constexpr double RideRake[RideN] = { 0.0, 0.0, 0.0, 24.0, 33.5, 38.0 }, RideDash[RideN] = { 0.0, 0.0, 0.0, 0.0, 27.53, 16.0 };      // direksiyonun ve gösterge yüzünün yatıklığı, derece
-	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 3, 4, 0 }, RideVoice[RideN] = { 0, 1, 2, 0, 3, 4 };      // ses 3: kapısız, kornasız, radyosuz (traktör); 4: korna yerine dondurmacı çanı
-	constexpr double RideLow[RideN] = { 600.0, 600.0, 600.0, 600.0, 620.0, 600.0 }, RideHigh[RideN] = { 3800.0, 3800.0, 2200.0, 3800.0, 2200.0, 3800.0 }, RideBlip[RideN] = { 900.0, 900.0, 500.0, 900.0, 900.0, 900.0 }, RideGearing[RideN] = { 1.0, 1.0, 0.60, 1.0, 1.85, 1.0 }, RideShift[RideN] = { 1.0, 1.0, 1.0, 1.0, 0.32, 1.0 };      // devir aralığı, boşta yükseliş, dişli oranı, vites hızlarının çarpanı
-	constexpr bool RideAir[RideN] = { false, true, true, false, false, false };
-	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(A9Base::GarageX, A9Base::GarageY - 3.75, 0.05), FVector(221.69, 7616.64, 0.0), FVector(193.9, 12114.0, 0.0) };   // kamyonet motor havuzunun orta bölmesinde, burnu yola; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
-	const double RideParkYaw[RideN] = { VanParkYaw, 180.0, -90.0, -90.0, 250.0, 270.0 };      // otobüs caddedeki durakta, burnu rampa yoluna bakar
-	FVector RideAt[RideN] = { RidePark[0], RidePark[1], RidePark[2], RidePark[3], RidePark[4], RidePark[5] };
-	double RideYaw[RideN] = { RideParkYaw[0], RideParkYaw[1], RideParkYaw[2], RideParkYaw[3], RideParkYaw[4], RideParkYaw[5] };
+	constexpr double RideRake[RideN] = { 0.0, 0.0, 0.0, 24.0, 33.5, 38.0, 54.7 }, RideDash[RideN] = { 0.0, 0.0, 0.0, 0.0, 27.53, 16.0, 0.0 };      // direksiyonun ve gösterge yüzünün yatıklığı, derece
+	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 3, 4, 0, 0 }, RideVoice[RideN] = { 0, 1, 2, 0, 3, 4, 3 };      // ses 3: kapısız, kornasız, radyosuz (traktör); 4: korna yerine dondurmacı çanı
+	constexpr double RideLow[RideN] = { 600.0, 600.0, 600.0, 600.0, 620.0, 600.0, 600.0 }, RideHigh[RideN] = { 3800.0, 3800.0, 2200.0, 3800.0, 2200.0, 3800.0, 2800.0 }, RideBlip[RideN] = { 900.0, 900.0, 500.0, 900.0, 900.0, 900.0, 700.0 }, RideGearing[RideN] = { 1.0, 1.0, 0.60, 1.0, 1.85, 1.0, 1.6 }, RideShift[RideN] = { 1.0, 1.0, 1.0, 1.0, 0.32, 1.0, 0.5 };      // devir aralığı, boşta yükseliş, dişli oranı, vites hızlarının çarpanı
+	constexpr bool RideAir[RideN] = { false, true, true, false, false, false, false };
+	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(A9Base::GarageX, A9Base::GarageY - 3.75, 0.05), FVector(221.69, 7616.64, 0.0), FVector(193.9, 12114.0, 0.0), FVector(129.74, 136.24, 0.16) };   // kamyonet motor havuzunun orta bölmesinde, burnu yola; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
+	const double RideParkYaw[RideN] = { VanParkYaw, 180.0, -90.0, -90.0, 250.0, 270.0, -12.0 };      // otobüs caddedeki durakta, burnu rampa yoluna bakar
+	FVector RideAt[RideN] = { RidePark[0], RidePark[1], RidePark[2], RidePark[3], RidePark[4], RidePark[5], RidePark[6] };
+	double RideYaw[RideN] = { RideParkYaw[0], RideParkYaw[1], RideParkYaw[2], RideParkYaw[3], RideParkYaw[4], RideParkYaw[5], RideParkYaw[6] };
 	/** Benzin: deponun boyu ve içindeki, litre. Kamyonetinki az kalmıştır (motor havuzunun pompası: A9ExpeditionPump.cpp). */
-	constexpr double TankFull[RideN] = { 57.0, 190.0, 190.0, 68.0, 76.0, 90.0 };
-	double Tank[RideN] = { 41.0, 118.0, 96.0, 12.0, 52.0, 63.0 };
+	constexpr double TankFull[RideN] = { 57.0, 190.0, 190.0, 68.0, 76.0, 90.0, 64.0 };
+	double Tank[RideN] = { 41.0, 118.0, 96.0, 12.0, 52.0, 63.0, 37.0 };
+	/** Azot arabası: çekicinin arkasında tek dingilli römork gibi izler. Yer: arabanın ortası; ok gözü 1,40 m önde. */
+	const FVector CartPark(126.27, 136.98, 0.16);
+	constexpr double CartParkYaw = -12.0, CartReach = 1.40, TugHook = 2.05;
+	FVector CartAt = CartPark;
+	double CartYaw = CartParkYaw;
+	bool bCartOn = true;
+	double ApronUp(const FVector& P) { return FMath::Abs(P.X - 112.0) < 27.0 && FMath::Abs(P.Y - 146.0) < 23.0 ? 0.16 : 0.03; }
 	FVector InRideFrame(int32 i, const FVector& L) { return FRotator(0.0, RideYaw[i], 0.0).UnrotateVector(L - RideAt[i]); }
 	bool InAnyRide(const FVector& L, double Grow, int32 Skip = -1)
 	{
@@ -178,6 +190,7 @@ namespace
 			const FVector V = InRideFrame(i, L);
 			if (i != Skip && V.X < Rides[i].Nose + Grow && V.X > -Rides[i].Tail - Grow && FMath::Abs(V.Y) < Rides[i].Half + Grow) { return true; }
 		}
+		if (Skip != Tug) { const FVector C = FRotator(0.0, CartYaw, 0.0).UnrotateVector(L - CartAt); if (FMath::Abs(C.X) < 1.15 + Grow && FMath::Abs(C.Y) < 0.55 + Grow) { return true; } }
 		return false;
 	}
 	/** Şoför kapısının önünde durulan araç; yoksa -1. */
@@ -212,7 +225,7 @@ namespace
 		{ 133.2, 37.6, 0.72, 1.2 }, { 133.4, 27.5, 0.42, 0.8 }, { 132.83, 27.15, 0.2, 0.2 }, { 133.5, 29.7, 0.3, 0.5 }, { 106.3, 46.0, 0.25, 0.45 },      // dolaplar, kahve köşesi, süpürge, hortum
 		{ 131.9, 20.6, 0.7, 1.1 }, { 130.6, 25.0, 1.0, 1.5 }, { 126.1, 23.1, 0.6, 0.65 }, { 126.9, 21.7, 0.65, 0.65 }, { 133.1, 17.0, 0.35, 1.5 }, { 133.1, 32.0, 0.35, 1.5 }, { 133.1, 43.0, 0.35, 1.5 }, { 108.4, 37.0, 0.4, 0.3 }, { 107.6, 34.6, 0.45, 1.25 }, { 108.8, 38.6, 0.35, 0.35 }, { 108.1, 31.7, 0.55, 0.7 }, { 111.8, 29.4, 0.65, 0.7 }, { 109.0, 26.6, 0.95, 1.05 }, { 107.9, 22.7, 0.55, 1.6 }, { 107.8, 42.3, 0.5, 0.9 }, { 106.9, 48.0, 0.35, 1.5 }, { 131.8, 51.3, 0.6, 0.6 }, { 129.2, 50.0, 0.65, 0.7 },
 		{ 103.8, 72.3, 0.95, 0.95 }, { 107.2, 72.1, 0.95, 0.95 }, { 110.4, 72.5, 0.95, 0.95 }, { 105.4, 75.5, 0.95, 0.95 }, { 108.9, 75.7, 0.95, 0.95 }, { 107.0, 78.5, 5.6, 0.6 }, { 112.9, 74.0, 0.6, 4.0 }, { 102.0, 74.4, 0.35, 0.9 }, { 102.1, 76.5, 0.35, 0.9 }, { 102.1, 70.45, 0.7, 0.3 }, { 111.85, 70.45, 0.7, 0.3 }, { 108.35, 90.0, 6.0, 0.75 }, { 110.2, 87.5, 0.95, 0.12 }, { 106.0, 87.4, 0.35, 0.35 }, { 115.3, 91.6, 0.15, 0.15 },      // mola bahçesi, renkli borular
-		{ 95.0, 163.0, 0.55, 0.55 }, { 136.0, 136.0, 0.55, 0.55 }, { 105.2, 159.2, 2.45, 0.75 }, { 129.0, 136.4, 1.5, 0.95 }, { 126.35, 137.0, 1.15, 0.70 }, { 97.5, 140.0, 1.25, 1.05 }, { 94.5, 133.5, 0.42, 0.42 }, { 132.6, 141.6, 0.36, 0.62 }, { 132.9, 143.8, 0.36, 0.62 }, { 131.2, 137.4, 0.18, 0.92 }, { 131.3, 134.8, 0.18, 0.92 }, { 131.4, 132.2, 0.18, 0.92 }, { 112.4, 55.2, 0.16, 0.16 }, { 127.6, 55.2, 0.16, 0.16 },      // saha kiti: direkler, çekici, arabalar, bariyerler, dubalar
+		{ 95.0, 163.0, 0.55, 0.55 }, { 136.0, 136.0, 0.55, 0.55 }, { 105.2, 159.2, 2.45, 0.75 }, { 97.5, 140.0, 1.25, 1.05 }, { 94.5, 133.5, 0.42, 0.42 }, { 132.6, 141.6, 0.36, 0.62 }, { 132.9, 143.8, 0.36, 0.62 }, { 131.2, 137.4, 0.18, 0.92 }, { 131.3, 134.8, 0.18, 0.92 }, { 131.4, 132.2, 0.18, 0.92 }, { 112.4, 55.2, 0.16, 0.16 }, { 127.6, 55.2, 0.16, 0.16 },      // saha kiti: direkler, çekici, arabalar, bariyerler, dubalar
 		{ 126.5, 159.5, 2.8, 2.8 }, { 123.1, 158.5, 0.9, 3.2 }, { 139.0, 158.0, 4.6, 3.2 }, { 99.0, 156.0, 0.6, 0.6 },                                                                                                                         // hava alanı
 		{ 29.5, 62.0, 6.7, 9.2 }, { 62.0, 145.0, 5.3, 13.0 }, { 55.5, 158.3, 2.5, 0.9 }, { 137.0, 2.9, 0.35, 1.2 }, { 119.0, -4.4, 14.1, 0.14 }, { 62.2, 170.5, 1.9, 5.5 }, { 151.3, 100.8, 1.3, 3.05 }, { 151.3, 91.2, 1.3, 3.05 }, { 155.8, 96.0, 3.3, 7.6 }, { 147.9, 104.4, 2.1, 0.9 }, { 147.9, 87.6, 2.1, 0.9 }, { 59.0, 170.5, 0.9, 2.4 } };                                                                                                                      // postane, lojman, barikat
 	const double Homes[] = { 84.0, 104.0, 124.0, 144.0 };
@@ -611,7 +624,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	if (RideAir[RideNow] && bWasBrake && !bBrake) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Hava"), 0.38f, 1.12f); }      // pedal kalkınca körüklerin havası boşalır
 	bWasHand = bHand; bWasBrake = bBrake;
 	const double Drive = bBrake || DriveShift > 0.f || bHand ? 0.0 : Gas * FMath::Min(Pull[FMath::Max(DriveGear, 0)], Power * 0.8 / FMath::Max(V, 1.0));
-	const double Governor = RideNow == 4 ? FMath::Clamp((5.7 - V) / 0.5, 0.0, 1.0) : 1.0;      // traktörün regülatörü
+	const double Governor = RideNow == 4 ? FMath::Clamp((5.7 - V) / 0.5, 0.0, 1.0) : RideNow == Tug ? FMath::Clamp(((bCartOn ? 4.6 : 7.0) - V) / 0.5, 0.0, 1.0) : 1.0;      // traktörün regülatörü
 	double Acc = Drive * Governor / Mass;
 	const double Resist = (R.Drag * V * V) / Mass + 9.81 * (bRoad ? 0.015 : 0.07) + (FMath::Abs(Gas) < 0.05 ? 0.35 : 0.0) + (bBrake ? 6.5 * FMath::Abs(Gas) : 0.0) + (bHand ? 5.0 : 0.0);
 	const double Before = DriveV;
@@ -639,6 +652,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 		DriveV = 0.0;
 	}
 	else { VanAt = NewAt; VanYaw = NewYaw; }
+	if (RideNow == Tug) { VanAt.Z = FMath::FInterpTo(static_cast<float>(VanAt.Z), static_cast<float>(ApronUp(VanAt)), Dt, 6.f); PoseCart(); }
 	int32 Down = 0;
 	for (int32 i = 0; i < 4; ++i) { if (InPothole(VanAt + FRotator(0.0, VanYaw, 0.0).RotateVector(FVector(i < 2 ? 0.0 : -Base, (i % 2 ? 0.80 : -0.80) * H, 0.0)))) { Down |= 1 << i; } }
 	if ((Down & ~DriveHoles) && V > 0.8)
@@ -667,6 +681,8 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	if (!bHit && !bHand && V > 0.02) { DriveV -= 9.81 * Climb * Dt; }
 	const FRotator Lean(FMath::RadiansToDegrees(FMath::Atan(Climb)) - 0.45 * DriveAcc - DriveJolt + 0.5 * Rough * FMath::PerlinNoise1D(Clock * 5.3f), -VanYaw, 0.55 * Side + 0.6 * Rough * FMath::PerlinNoise1D(Clock * 4.1f + 7.f));
 	if (Van) { Van->SetRelativeLocationAndRotation(Out(VanAt + FVector(0.0, 0.0, HereUp + 0.012 * Rough * FMath::PerlinNoise1D(Clock * 7.f + 3.f))) * 100.0, Lean); }
+	if (RideNow == Tug && V < 0.3 && HitchAsked) { HitchAsked = false; Hitch(); }
+	HitchAsked = false;
 	if (RideNow == 4) { TractorRoll = FMath::Fmod(TractorRoll + DriveV * Dt / 0.356, UE_DOUBLE_TWO_PI); PoseTractor(DriveSteer); }
 	if (Cab[1]) { Cab[1]->SetRelativeRotation((FRotator(-RideRake[RideNow], 0.0, 0.0).Quaternion() * FRotator(0.0, 0.0, -FMath::RadiansToDegrees(DriveSteer) * 14.0).Quaternion()).Rotator()); }
 	if (Cab[2])
@@ -882,6 +898,38 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 bool AA9ExpeditionController::UnderRoof() const { return bWalk && ((LiftSide > 0 && ToArm(WalkAt).X > 9.45) || IsIndoors() || (LiftSide < -1 && A9Base::InGarage(ToTunnel(WalkAt).X, ToTunnel(WalkAt).Y))); }
 
 /** Ön tekerler: yolla döner, direksiyonla kırılır (Steer: radyan, sola artı). */
+/** Araba okunun gözü çekicinin kancasını izler: tek noktadan çekilen römork gibi, geri giderken makaslar. */
+void AA9ExpeditionController::PoseCart()
+{
+	if (bCartOn)
+	{
+		const FVector Hook = VanAt - FRotator(0.0, VanYaw, 0.0).Vector() * TugHook;
+		FVector2D To(Hook.X - CartAt.X, Hook.Y - CartAt.Y);
+		To = To.GetSafeNormal();
+		if (To.IsNearlyZero()) { To = FVector2D(1.0, 0.0); }
+		const double Bend = FMath::FindDeltaAngleDegrees(VanYaw, FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)));
+		if (FMath::Abs(Bend) > 78.0) { const double A = FMath::DegreesToRadians(VanYaw + FMath::Sign(Bend) * 78.0); To = FVector2D(FMath::Cos(A), FMath::Sin(A)); }      // ok tampona dayanır
+		CartAt = FVector(Hook.X - To.X * CartReach, Hook.Y - To.Y * CartReach, CartAt.Z);
+		CartAt.Z = FMath::FInterpTo(static_cast<float>(CartAt.Z), static_cast<float>(ApronUp(CartAt)), GetWorld()->GetDeltaSeconds(), 6.f);
+		CartYaw = FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X));
+	}
+	if (TugCart) { TugCart->SetRelativeLocationAndRotation(Out(CartAt + FVector(0.0, 0.0, A9Base::GroundUp(CartAt.X, CartAt.Y))) * 100.0, FRotator(0.0, -CartYaw, 0.0)); }
+}
+
+bool AA9ExpeditionController::CanHitch() const
+{
+	const FVector Hook = VanAt - FRotator(0.0, VanYaw, 0.0).Vector() * TugHook, Eye = CartAt + FRotator(0.0, CartYaw, 0.0).Vector() * CartReach;
+	return RideNow == Tug && (bCartOn || FVector::Dist2D(Hook, Eye) < 0.55);
+}
+
+void AA9ExpeditionController::Hitch()
+{
+	if (!CanHitch()) { return; }
+	bCartOn = !bCartOn;
+	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_SL_UyZincir"), 0.8f, bCartOn ? 0.85f : 1.1f);
+	UE_LOG(LogA9Walk, Display, TEXT("[A9] CEKICI araba %s"), bCartOn ? TEXT("takildi") : TEXT("ayrildi"));
+}
+
 void AA9ExpeditionController::PoseTractor(double Steer)
 {
 	for (int32 i = 0; i < 2; ++i)
@@ -953,6 +1001,8 @@ void AA9ExpeditionController::EnterTunnel()
 		for (int32 i = 0; i < RideCount; ++i) { RideMesh[i] = AddMesh(FString(TEXT("/Game/Aether9/EarthSide/Meshes/")) + Rides[i].Mesh, Tunnel, FTransform(FRotator(0.0, -RideYaw[i], 0.0), Out(RideAt[i] + FVector(0.0, 0.0, A9Base::GroundUp(RideAt[i].X, RideAt[i].Y))) * 100.0)); }
 		for (int32 i = 0; i < 2 && RideMesh[4]; ++i) { TractorWheel[i] = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_OnTeker5"), RideMesh[4], FTransform::Identity, false); }
 		PoseTractor(0.0);
+		CartAt = CartPark; CartYaw = CartParkYaw; bCartOn = true;
+		TugCart = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_HV_MkAzot"), Tunnel, FTransform(FRotator(0.0, -CartYaw, 0.0), Out(CartAt) * 100.0));
 		Van = RideMesh[0];
 		CraneSlew = 200.0; CraneLuff = 52.0; CraneRope = 9.0; CraneHeld = -1; CraneDone = 0; bCrane = false; CraneRate = CraneHookV = FVector::ZeroVector; CraneHook = CraneTip();
 		BuildCrane(Tunnel);
@@ -1327,6 +1377,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	if (!PC) { return; }
 	WalkTime += Dt;
+	if (bRelief) { TickRelief(Dt); if (IsActorBeingDestroyed()) { return; } }
 	if (WalkEnd >= 0.f) { WalkEnd += Dt; if (WalkEnd > 0.75f) { EndWalk(); } return; }
 	const bool bFree = !IsMenuUp();
 	if (BurstIn > 0.f && bFree && LiftSide > -2)
@@ -1503,6 +1554,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		if (CarSet && RideVoice[RideNow] != 3 && DriveStart > 0.f && Hit({ EKeys::R, EKeys::Gamepad_FaceButton_Top })) { CarSet->Toggle(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.7f); }
 		if (CarSet && CarSet->IsOn() && Hit({ EKeys::T, EKeys::Gamepad_DPad_Right })) { CarSet->NextPreset(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.8f, 0.8f); }
 		if (Hit({ EKeys::L, EKeys::Gamepad_DPad_Up })) { bHeadlights = !bHeadlights; bHeadlightsAsked = true; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.8f, 0.7f); }
+		if (RideNow == Tug && Hit({ EKeys::R, EKeys::Gamepad_FaceButton_Top })) { HitchAsked = true; }
 		if (RideVoice[RideNow] == 4) { if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick }) && Clock > ChimeUntil) { ChimeUntil = Clock + 9.2f; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_4"), 0.75f); } }
 		else if (RideVoice[RideNow] != 3 && Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_%d"), RideVoice[RideNow]), 0.8f); }
 		if (FMath::Abs(DriveV) < 0.4 && DriveStart > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { LeaveVan(); }
@@ -1515,7 +1567,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 				{ { EKeys::Gamepad_FaceButton_Right }, TEXT("SPACE"), TEXT("Handbrake") },
 				{ { EKeys::Gamepad_LeftThumbstick }, TEXT("H"), TEXT("Horn") },
 				{ { EKeys::Gamepad_DPad_Up }, TEXT("L"), TEXT("Lights") },
-				{ { EKeys::Gamepad_FaceButton_Top }, TEXT("R"), TEXT("Radio") },
+				{ { EKeys::Gamepad_FaceButton_Top }, TEXT("R"), RideNow == Tug ? (FMath::Abs(DriveV) < 0.3 && CanHitch() ? (bCartOn ? TEXT("Unhook the cart") : TEXT("Hook up the cart")) : TEXT("")) : TEXT("Radio") },
 				{ { EKeys::Gamepad_DPad_Right }, TEXT("T"), CarSet && CarSet->IsOn() ? TEXT("Next station") : TEXT("") },
 				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), FMath::Abs(DriveV) < 0.4 ? TEXT("Get out") : TEXT("") } }, 2);
 		}
@@ -1564,7 +1616,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			const FVector At = ToTunnel(WalkAt);
 			const FVector Box = FromTunnel(CabinetAt) - WalkAt;
 			if (NearPump()) { Use = TEXT("Hold: fill the tank"); }
-			else if (RideDoor(At) >= 0) { WarmCab(RideDoor(At)); Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : RideDoor(At) == 3 ? TEXT("Drive the pickup") : RideDoor(At) == 4 ? TEXT("Drive the tractor") : TEXT("Drive İsmænd"); }
+			else if (RideDoor(At) >= 0) { WarmCab(RideDoor(At)); Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : RideDoor(At) == 3 ? TEXT("Drive the pickup") : RideDoor(At) == 4 ? TEXT("Drive the tractor") : RideDoor(At) == Tug ? TEXT("Drive the tow tug") : TEXT("Drive İsmænd"); }
 			else if (AtMoto(At)) { Use = MotoFall > 0.f ? TEXT("Lift the motorcycle") : TEXT("Ride the motorcycle"); }
 			else if (AtHeli(At)) { Use = TEXT("Fly the helicopter"); }
 			else if (AtBike(At)) { Use = TEXT("Ride the bicycle"); }

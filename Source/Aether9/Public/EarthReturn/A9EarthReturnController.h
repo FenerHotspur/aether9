@@ -130,6 +130,9 @@ private:
 	void Separate();
 	void FireRCS(float Seconds);
 	void Finish(bool bSuccess);
+	void HandOver();                         // elden ele: görüş kurtarma helikopterine geçer
+	float RelayAt = -1.f, RelayLong = 6.f;
+	bool bRelay = false;
 	double Warp() const;
 	void Fade(float From, float To, float Seconds) const;
 	void Say(const TCHAR* Line, bool bUrgent = false) const;

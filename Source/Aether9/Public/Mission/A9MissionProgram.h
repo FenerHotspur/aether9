@@ -107,7 +107,7 @@ public:
 	/** Sonuçtan çıkılırken: zincir Dünya'ya dönüşle sürüyorsa başlatır ve true döner. */
 	bool TryContinueHome();
 	bool WillContinueHome() const;
-	void OnReturnResult(const FA9FlightLogEntry& Entry, bool bRecovered);
+	void OnReturnResult(const FA9FlightLogEntry& Entry, bool bRecovered, bool bFilm = true);
 	/** Dünya'ya dönüş giriş açısı (görev ya da Advanced dağılımı). */
 	float GetEntryAngle(float Nominal) const;
 
