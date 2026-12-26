@@ -69,7 +69,7 @@ def kutular(d,e,k):                                                        # raf
 cizim('kutu',3144,1108,900,150,(26,28,28),kutular,190)
 def etk(s,z,r): return lambda d,e,k:([d.text((60,34+30*i),t,font=Fk(24 if len(t)<8 else 17),fill=r,anchor='mm') for i,t in enumerate(s)])
 for i,(n_,s,z,r) in enumerate((('teneke1',('MOTOR','OIL','30'),(196,150,40),(34,34,36)),('teneke2',('HAND','SOAP'),(60,96,120),(230,226,210)),('teneke3',('GREASE','No. 2'),(150,40,30),(236,228,206)),('teneke4',('COFFEE','NOT OIL'),(206,196,166),(120,40,28)))): cizim(n_,1028+124*i,1192,120,120,z,etk(s,z,r),120)
-for i in range(4): x=1028+124*i;A[1192:1312,x:x+120]=A[1192:1312,x:x+120][::-1,::-1].copy()                # silindire sarılınca düz okunsun
+for i in range(4): x=1028+124*i;A[1192:1312,x:x+120]=A[1192:1312,x:x+120][::-1].copy()                # silindire sarılınca düz okunsun
 cizim('pano1',1528,1192,300,200,(222,216,196),tb((('PICKUP',.16,22),('oil   ok     tires  ok',.36,17),('brakes  ok   horn  loud',.54,17),('passenger door: lift, then pull',.72,14),('signed  Rosa',.88,15)),0,(44,52,96),cer=False),220)
 # ---- renkler
 kaz=lambda h,w:cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype('f'),(0,0),sigmaX=26,sigmaY=.7)*.5;agac=lambda h,w:cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype('f'),(0,0),sigmaX=60,sigmaY=1.6)*1.4
@@ -148,7 +148,7 @@ for i in range(6):                                                         # pan
     if i!=3: x=-8.2+2.4*(60+58*i)/900;z=2.32-.96*70/360;L=.96*(230-24*i)/360;boru([(x,HY-.115,z-.02),(x,HY-.115,z-L+.02)],.013-.001*i,'krom',6);[tor((x,HY-.125,z_),(0,1,0),[(0,.032-.002*i),(.016,.032-.002*i)],'krom',12) for z_ in(z-.02,z-L+.02)]
 for i in range(4): x=-8.2+2.4*(443+52*i)/900;tor((x,HY-.118,2.20),(0,0,-1),[(0,.014),(.03,.021),(.27,.021),(.30,.012)],('kirmizi','sari','kirmizi','yesil')[i],10);boru([(x,HY-.118,1.90),(x,HY-.118,1.55)],.006,'krom',6)
 x=-8.2+2.4*770/900;boru([(x,HY-.118,1.52),(x,HY-.118,2.14)],.014,'ahsap',8);ku((x,HY-.125,2.10),(.36,.06,.09),'dokum')
-ku((-7.0,HY-.30,2.36),(2.2,.12,.05),'beyaz')                                # tezgâhın üstünde kendi lambası
+ku((-7.0,HY-.34,2.40),(2.3,.24,.05),'beyaz');ku((-7.0,HY-.12,2.40),(.06,.24,.04),'koyu');ku((-7.0,HY-.45,2.36),(2.3,.012,.08),'beyaz');[tor((-8.1,HY-.34+s*.05,2.35),(1,0,0),[(0,.018,'beyaz'),(.03,.018,'isik'),(2.17,.018,'isik'),(2.2,.018,'beyaz')],'isik',6) for s in(1,-1)]                                # tezgâhın üstünde kendi lambası
 # ---- takım dolabı ve takım arabası
 def cekmece():
     ku((0,0,.46),(.70,.48,.80),'kirmizi');[(ku((0,-.246,.16+.125*i),(.64,.012,.105),'kirmizi'),ku((0,-.262,.195+.125*i),(.50,.022,.014),'krom')) for i in range(6)];ku((0,.02,1.02),(.66,.40,.28),'kirmizi');[(ku((0,-.186,.93+.09*i),(.60,.012,.074),'kirmizi'),ku((0,-.20,.955+.09*i),(.44,.02,.012),'krom')) for i in range(3)]
@@ -214,7 +214,7 @@ def yatar(): ku((0,0,.09),(1.0,.46,.03),'ahsap');ku((-.40,0,.12),(.20,.36,.05),'
 yer(yatar,4.55,3.4,0,.35)
 [boru([(x,HY-.09,1.3),(x,HY-.09,ZE-.1)],.013,'celik',6) for x in(-4.55,2.6)];ku((2.6,HY-.12,1.45),(.22,.14,.30),'celik');ku((2.6,HY-.20,1.48),(.05,.03,.10),'kirmizi');boru([(HX-.09,-4.9,1.3),(HX-.09,-4.9,ZE-.1)],.013,'celik',6)
 print('köşe',len(V),'üçgen',sum(len(f)-2 for f in F))
-k1=k0[k0.index("me=bpy.data.meshes.new('AO')"):];exec(k1[:k1.index("json.dump")].replace("SM_AO_Oda","SM_MH_Oda").replace("M_AO_Esya","M_MH_Esya").replace("/tmp/t/ao.blend","/tmp/t/mh.blend"));json.dump(ISK,open('/tmp/t/mh_isik.json','w'))
+k1=k0[k0.index("me=bpy.data.meshes.new('AO')"):];exec(k1[:k1.index("json.dump")].replace("SM_AO_Oda","SM_MH_Oda").replace("M_AO_Esya","M_MH_Esya").replace("/tmp/t/ao.blend","/tmp/t/mh.blend"));json.dump(ISK+[(-7.0,HY-.34,2.30,.34)],open('/tmp/t/mh_isik.json','w'))
 # ================================================ dışarısı: üssün öbür yapıları gibi oyunun ışığında
 V.clear();F.clear();U.clear();A2=A;S_=2048;A=np.zeros((S_,S_,4),'uint8');A[:]=(120,128,122,170);Yi=dict(Y);Y.clear()
 for i,ad in enumerate(('sac','etek','cati','kepenk')): x,y,w,h=Yi[ad];A[2:2+h,2+i*512:2+i*512+w]=A2[y:y+h,x:x+w];Y[ad]=(2+i*512,2,w,h)

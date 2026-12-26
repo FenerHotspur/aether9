@@ -785,6 +785,9 @@ void AA9ExpeditionController::EnterTunnel()
 			Hall[i] = AddMesh(FString::Printf(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KR_%s"), Names[i]), Tunnel, FTransform::Identity, i < 2);
 			if (Hall[i] && i) { Hall[i]->SetRelativeLocation(Out(i == 1 ? FVector(-34.22, 0.566, 0.0) : FVector(-44.6, -0.08, 2.16)) * 100.0); }
 		}
+		PlaqueWall = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_MD_Plaka"), Tunnel, FTransform::Identity, false);      // beş uçuş ve boş bir plaka (Tools/a9_md_plaka.py)
+		if (PlaqueWall) { PlaqueWall->SetCustomPrimitiveDataFloat(0, 0.62f); }
+		else { UE_LOG(LogA9Walk, Error, TEXT("[A9] EKSIK MODEL: SM_MD_Plaka")); }
 		// Rampaya götüren minibüs ağzın önünde bekler: ona varınca ekran kararır, güvertede açılır.
 		Yard = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_TN_Saha"), Tunnel);   // Kapı 3 kulübesi, tel örgü, projektör kulesi, oksijen küresi
 		Street = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Sokak"), Tunnel);  // kaldırım, telefon kulübesi, bank, varil, sandık, lambalar

@@ -247,6 +247,41 @@ void AA9ExpeditionController::AskFood()
 	UE_LOG(LogA9Indoor, Display, TEXT("[A9] KAHVALTI alindi"));
 }
 
+/** Koridorun pirinç plakaları: önünde durup bakınca yazısı altyazı olarak da okunur (oyuncunun dilinde). Altıncısı boştur; açıklaması yoktur. */
+void AA9ExpeditionController::TickPlaques(float Dt)
+{
+	struct FPlaque { double X; const TCHAR* Date; const TCHAR* Text; };
+	static const FPlaque Plaques[] = {
+		{ -42.55, TEXT("4 OCTOBER 1957"), TEXT("Sputnik 1. The first artificial satellite. 83.6 kilograms, one orbit in 96 minutes.") },
+		{ -41.87, TEXT("12 APRIL 1961"), TEXT("Vostok 1. Yuri Gagarin, the first human in space. 108 minutes.") },
+		{ -41.19, TEXT("16 JUNE 1963"), TEXT("Vostok 6. Valentina Tereshkova, the first woman in space. 48 orbits.") },
+		{ -40.51, TEXT("18 MARCH 1965"), TEXT("Voskhod 2. Alexei Leonov, the first walk in space. 12 minutes.") },
+		{ -39.83, TEXT("24 DECEMBER 1968"), TEXT("Apollo 8. Borman, Lovell and Anders, the first people to orbit the Moon.") },
+		{ -37.35, TEXT("NO DATE"), TEXT("A blank plaque. Somebody has written on it in pencil: 16 July 1969?") } };
+	const FVector L = InTunnelFrame(WalkAt);
+	int32 At = -1;
+	if (Inside < 0 && Camera && L.X > -44.0 && L.X < -36.0 && L.Y < 1.35)
+	{
+		double Dot = 0.93;
+		const FVector Eye = Camera->GetComponentLocation(), Look = Camera->GetForwardVector();
+		for (int32 i = 0; i < UE_ARRAY_COUNT(Plaques); ++i)
+		{
+			const FVector To = Tunnel->GetComponentTransform().TransformPosition(IndoorUe(FVector(Plaques[i].X, -0.49, 1.52))) - Eye;
+			const double D = FVector::DotProduct(To.GetSafeNormal(), Look);
+			if (To.Size() < 190.0 && D > Dot) { Dot = D; At = i; }
+		}
+	}
+	if (At != PlaqueAt) { PlaqueAt = At; PlaqueFor = 0.f; return; }
+	if (At < 0) { return; }
+	const float Was = PlaqueFor; PlaqueFor += Dt;
+	if (Was < 0.6f && PlaqueFor >= 0.6f)
+	{
+		const int32 G = A9Language::Subtitles();
+		UA9SubtitleSubsystem::Say(this, TEXT("plaka"), A9Subs::EVoice::Tape, A9Language::In(Plaques[At].Date, G), A9Language::In(Plaques[At].Text, G), 5.f);
+		UE_LOG(LogA9Indoor, Display, TEXT("[A9] PLAKA %d okundu"), At);
+	}
+}
+
 void AA9ExpeditionController::TickGarage()
 {
 	const FVector L = InTunnelFrame(WalkAt);
@@ -465,7 +500,7 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 void AA9ExpeditionController::TickIndoor(float Dt)
 {
 	const FVector Me = InTunnelFrame(WalkAt);
-	TickGarage();
+	TickGarage(); TickPlaques(Dt);
 	if (Inside >= 0) { TickIndoorCrew(Dt); }
 	if (IndoorMove > 0.f)
 	{

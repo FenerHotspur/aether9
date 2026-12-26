@@ -490,6 +490,9 @@ private:
 	int32 NearSet() const;
 	/** Garajın tezgâhındaki radyo: yaklaşınca kurulur, uzaklaşınca kalkar. */
 	void TickGarage();
+	void TickPlaques(float Dt);
+	int32 PlaqueAt = -1; float PlaqueFor = 0.f;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> PlaqueWall;
 	UPROPERTY(Transient) TObjectPtr<class UA9MediaSet> GarageSet;
 	bool HandSets(float Dt);
 	/** Bakılan, eriştiği gazete; yoksa -1. */
