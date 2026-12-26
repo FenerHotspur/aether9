@@ -495,6 +495,7 @@ private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> TownPart;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UPointLightComponent>> TownLamp;
 	UPROPERTY(Transient) TObjectPtr<class UInstancedStaticMeshComponent> TownCars;
+	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> ParkGreen;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UPointLightComponent>> HomeLamp;
 	UPROPERTY(Transient) TArray<TObjectPtr<UAudioComponent>> HomeLoop;
 	int32 HomeTo = 0;                 // 0 üs, 1 kasaba, 2 ev

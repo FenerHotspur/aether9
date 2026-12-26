@@ -1,4 +1,4 @@
-# HALCYON PARK ağaçları: canlı meşe (dalları gerçek, yaprak demetleri ve kabuğu sahibin resminden, üstünde İspanyol yosunu), çınar, ortanca, eğrelti. -> Paket/Kasaba/SM_PK_{Mese0,Mese1,Cinar,Ortanca,Egrelti}.fbx + T_PK_Bitki.png.  python3 Tools/a9_pk_agac.py [bak]
+# HALCYON PARK ağaçları: canlı meşe (dalları gerçek, yaprak demetleri ve kabuğu sahibin resminden, üstünde İspanyol yosunu), çınar, ortanca, eğrelti. -> Paket/Kasaba/SM_KB_{Mese0,Mese1,Cinar,Ortanca,Egrelti}.fbx + T_KB_Bitki.png.  python3 Tools/a9_pk_agac.py [bak]
 # Resim: Paketler_2612/park/asil/4k/03. UV1.x = rüzgârda sallanma (0 gövde, 1 uç), UV1.y = evre.
 import bpy,math,sys,numpy as np,cv2
 from mathutils import Vector
@@ -28,7 +28,7 @@ for i in range(3):
         cv2.polylines(im,[np.int32(P)],False,int(rg.uniform(120,255)),1,cv2.LINE_AA,3)
     x0=776+i*154;l=cv2.GaussianBlur(im.astype('f'),(0,0),.8);A[1532:2032,x0:x0+150,:3]=np.float32((112,128,122))*(.62+.5*np.clip(l/200,0,1))[...,None];A[1532:2032,x0:x0+150,3]=np.clip(l*2.6,0,255);Y['y%d'%i]=(x0,1532,150,500)
 A[1532:1692,1250:1410]=(60,84,70,255);Y['duz']=(1250,1532,160,160)
-cv2.imwrite(K+'T_PK_Bitki.png',A.clip(0,255).astype('uint8'))
+cv2.imwrite(K+'T_KB_Bitki.png',A.clip(0,255).astype('uint8'))
 def bol(ad,a,b): x,y,w,h=Y[ad];return((x+2+a*(w-4))/N,1-(y+2+b*(h-4))/N)
 V=[];F=[];U0=[];U1=[];NR=[]
 def yuz(P,uv,sal,ev,nr): b=len(V);V.extend([tuple(p) for p in P]);F.append(tuple(range(b,b+len(P))));U0.append(uv);U1.append([(s,ev) for s in sal]);NR.extend([tuple(q) for q in nr])
@@ -76,13 +76,13 @@ def yaz(ad):
     for p,a,b in zip(me.polygons,U0,U1):
         for i,q,z in zip(p.loop_indices,a,b): l0.data[i].uv=q;l1.data[i].uv=z
         p.use_smooth=True
-    me.materials.append(bpy.data.materials.new('PK_Bitki'));me.normals_split_custom_set_from_vertices([Vector(n).normalized() for n in NR]);o=bpy.data.objects.new(ad,me);bpy.context.scene.collection.objects.link(o);bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
+    me.materials.append(bpy.data.materials.new('KB_Bitki'));me.normals_split_custom_set_from_vertices([Vector(n).normalized() for n in NR]);o=bpy.data.objects.new(ad,me);bpy.context.scene.collection.objects.link(o);bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
     bpy.ops.export_scene.fbx(filepath=K+ad+'.fbx',use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP');print(ad,'üçgen',sum(len(f)-2 for f in F),flush=True);[q.clear() for q in(V,F,U0,U1,NR)];return o
 bpy.ops.wm.read_factory_settings(use_empty=True);O=[]
-print(mese(7,11.5,17));O.append(yaz('SM_PK_Mese0'));print(mese(23,9.5,14));O.append(yaz('SM_PK_Mese1'));cinar(3,13.);O.append(yaz('SM_PK_Cinar'))
-for ad,n,b in(('ortanca','Ortanca',1.15),('egrelti','Egrelti',.62),('kutucali','Kutucali',1.0),('ot','Ot',.55)): cali(ad,b,3,.03);O.append(yaz('SM_PK_'+n))
+print(mese(7,11.5,17));O.append(yaz('SM_KB_Mese0'));print(mese(23,9.5,14));O.append(yaz('SM_KB_Mese1'));cinar(3,13.);O.append(yaz('SM_KB_Cinar'))
+for ad,n,b in(('ortanca','Ortanca',1.15),('egrelti','Egrelti',.62),('kutucali','Kutucali',1.0),('ot','Ot',.55)): cali(ad,b,3,.03);O.append(yaz('SM_KB_'+n))
 if 'bak' in sys.argv:
-    sc=bpy.context.scene;im=bpy.data.images.load(K+'T_PK_Bitki.png');m=bpy.data.materials.new('b');m.use_nodes=True;t=m.node_tree;p=t.nodes['Principled BSDF'];x=t.nodes.new('ShaderNodeTexImage');x.image=im;t.links.new(x.outputs[0],p.inputs[0]);g=t.nodes.new('ShaderNodeMath');g.operation='GREATER_THAN';g.inputs[1].default_value=.35;t.links.new(x.outputs[1],g.inputs[0]);t.links.new(g.outputs[0],p.inputs['Alpha']);p.inputs['Roughness'].default_value=.9;p.inputs['Specular IOR Level'].default_value=.1
+    sc=bpy.context.scene;im=bpy.data.images.load(K+'T_KB_Bitki.png');m=bpy.data.materials.new('b');m.use_nodes=True;t=m.node_tree;p=t.nodes['Principled BSDF'];x=t.nodes.new('ShaderNodeTexImage');x.image=im;t.links.new(x.outputs[0],p.inputs[0]);g=t.nodes.new('ShaderNodeMath');g.operation='GREATER_THAN';g.inputs[1].default_value=.35;t.links.new(x.outputs[1],g.inputs[0]);t.links.new(g.outputs[0],p.inputs['Alpha']);p.inputs['Roughness'].default_value=.9;p.inputs['Specular IOR Level'].default_value=.1
     for o,q in zip(O,((0,0),(20,6),(-13,8),(4,-9),(6,-9),(8,-9),(10,-9))): o.scale=(.01,)*3;o.location=(*q,0);o.data.materials.clear();o.data.materials.append(m)
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.62,.76,1,1);w.node_tree.nodes['Background'].inputs[1].default_value=.9;l=bpy.data.objects.new('l',bpy.data.lights.new('l','SUN'));l.data.energy=4.;l.rotation_euler=(.7,.3,-.4);sc.collection.objects.link(l);gz=bpy.data.meshes.new('z');gz.from_pydata([(-60,-60,0),(60,-60,0),(60,60,0),(-60,60,0)],[],[(0,1,2,3)]);gm=bpy.data.materials.new('z');gm.use_nodes=True;gm.node_tree.nodes['Principled BSDF'].inputs[0].default_value=(.07,.13,.03,1);gz.materials.append(gm);sc.collection.objects.link(bpy.data.objects.new('z',gz))
     c=bpy.data.cameras.new('c');q=bpy.data.objects.new('c',c);sc.collection.objects.link(q);sc.camera=q;sc.render.engine='CYCLES';sc.cycles.samples=16;sc.cycles.use_denoising=False;sc.cycles.transparent_max_bounces=24;sc.render.resolution_x=1100;sc.render.resolution_y=620;sc.render.image_settings.file_format='JPEG'
