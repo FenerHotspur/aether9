@@ -770,6 +770,9 @@ private:
 	void QuietTownCar(FA9TownCar& C);
 	int32 AddSedan(double X, double Y, double Turn, int32 Paint);
 	UPROPERTY(Transient) TArray<FA9TownCar> TownMove;
+	int32 TrafficAt(const FVector& L, double Grow) const;
+	int32 TrafficHit(const FVector& At, double Yaw, double Nose, double Tail, double Half) const;
+	void BumpTraffic(int32 Which, double Speed);
 	UPROPERTY(Transient) TObjectPtr<class UInstancedStaticMeshComponent> SedanBody;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> CopTop;      // devriye arabasının tepe lambası ve kapı yazıları
 	UPROPERTY(Transient) TObjectPtr<class UInstancedStaticMeshComponent> SedanWheel;

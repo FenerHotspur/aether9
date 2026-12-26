@@ -117,6 +117,53 @@ FString AA9ExpeditionController::MeetPatrol(float Ahead, float Aside)
 	return FString::Printf(TEXT("polis x %.1f y %.1f hiz %.1f yon %d bekleme %.0f"), C.X, Lane, C.V, C.bHome ? 1 : -1, C.Rest);
 }
 
+/** Yoldaki sedanın gövdesi (ön dingilden 1,05 m ileri, 4,3 m geri). Trafik hayalet değildir: içinden geçilmez (sahip, 27 Aralık 02:14). */
+int32 AA9ExpeditionController::TrafficAt(const FVector& L, double Grow) const
+{
+	if (!TownMove.Num() || !A9Base::InHome(L.X, L.Y)) { return INDEX_NONE; }
+	const FVector2D T = A9Base::TownIn(L.X, L.Y);
+	for (int32 i = 0; i < TownMove.Num(); ++i)
+	{
+		const FA9TownCar& C = TownMove[i];
+		if (C.Id == INDEX_NONE || C.Rest > 0.f) { continue; }
+		const double F = (T.X - C.X) * (C.bHome ? 1.0 : -1.0), S = FMath::Abs(T.Y - (C.bHome ? -LaneY : LaneY));
+		if (F > -4.3 - Grow && F < 1.05 + Grow && S < 0.94 + Grow) { return i; }
+	}
+	return INDEX_NONE;
+}
+
+/** Oyuncunun aracı bir sedana girer mi: iki gövdenin de kenarları öbüründe aranır. */
+int32 AA9ExpeditionController::TrafficHit(const FVector& At, double Yaw, double Nose, double Tail, double Half) const
+{
+	if (!TownMove.Num() || !A9Base::InHome(At.X, At.Y)) { return INDEX_NONE; }
+	const FRotator R(0.0, Yaw, 0.0);
+	for (int32 k = 0; k <= 4; ++k) { for (const double S : { -Half, 0.0, Half }) { const int32 i = TrafficAt(At + R.RotateVector(FVector(FMath::Lerp(-Tail, Nose, k / 4.0), S, 0.0)), 0.0); if (i != INDEX_NONE) { return i; } } }
+	for (int32 i = 0; i < TownMove.Num(); ++i)
+	{
+		const FA9TownCar& C = TownMove[i];
+		if (C.Id == INDEX_NONE || C.Rest > 0.f) { continue; }
+		const double Way = C.bHome ? 1.0 : -1.0, Lane = C.bHome ? -LaneY : LaneY;
+		for (int32 k = 0; k <= 4; ++k)
+		{
+			for (const double S : { -0.94, 0.94 })
+			{
+				const FVector L = R.UnrotateVector(A9Base::TownOut(C.X + Way * FMath::Lerp(-4.3, 1.05, k / 4.0), Lane + S) - FVector(At.X, At.Y, 0.0));
+				if (L.X > -Tail && L.X < Nose && FMath::Abs(L.Y) < Half) { return i; }
+			}
+		}
+	}
+	return INDEX_NONE;
+}
+
+/** Çarpılan sedan durur; sürücüsü az sonra kornaya basar. */
+void AA9ExpeditionController::BumpTraffic(int32 Which, double Speed)
+{
+	if (!TownMove.IsValidIndex(Which)) { return; }
+	FA9TownCar& C = TownMove[Which];
+	C.V = 0.f; C.Dive = -FMath::Clamp(static_cast<float>(Speed) * 0.25f, 0.f, 1.6f); C.Held = FMath::Max(C.Held, 3.2f);
+	UE_LOG(LogA9TownCar, Display, TEXT("[A9] CARPISMA sedan %d, %.1f m/s"), Which, Speed);
+}
+
 void AA9ExpeditionController::TickTownCars(float Dt)
 {
 	if (!SedanBody || !SedanWheel || !Camera || Dt <= 0.f) { return; }
@@ -147,6 +194,7 @@ void AA9ExpeditionController::TickTownCars(float Dt)
 		};
 		if (bDriving) { Yield(Me, 1.9, 4.5); } else { Yield(Me, 1.55, 2.2); }
 		for (const FA9TownCar& O : TownMove) { if (&O != &C && O.Rest <= 0.f && O.bHome == C.bHome) { const double F = (O.X - C.X) * Way; if (F > 0.0) { Yield(FVector2D(O.X, Lane), 1.0, 7.0); } } }
+		if (bDriving && Me.X > -170.0) { const FVector2D N = Me; const double F = (N.X - C.X) * Way; if (F > -4.0 && F < 9.0 && FMath::Abs(N.Y - Lane) < 3.4) { Yield(FVector2D(N.X, Lane), 2.0, 3.0); } }      // şeridine taşan aracı bekler
 		const float Before = C.V;
 		C.V = FMath::FInterpConstantTo(C.V, static_cast<float>(Want), Dt, Want < C.V ? (C.V * C.V > 2.0 * 3.2 * 34.0 ? 5.5f : 4.2f) : 1.5f);
 		const double Go = C.V * Dt;
