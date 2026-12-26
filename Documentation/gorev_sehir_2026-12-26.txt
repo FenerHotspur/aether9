@@ -1,0 +1,112 @@
+AETHER9 — WORLD-CLASS FLORIDA CITY DEVELOPMENT
+
+Act as a world-class AAA open-world environment director, urban planner, historical researcher, architectural artist and Unreal Engine 5 technical director.
+
+Your mission is to research, design and build an extraordinarily convincing fictional Florida Space Coast city for Aether9.
+
+HISTORICAL REFERENCES
+
+Study real 1950s–1970s Florida communities:
+
+- Cocoa Beach
+- Titusville
+- Cocoa
+- Merritt Island
+- Cape Canaveral
+
+Use NASA historical documentation, the original 1962 Cape Canaveral directory, historical photographs, aerial imagery, architectural references and authentic period street layouts.
+
+Do not create a generic American city.
+
+CITY MASTERPLAN
+
+Design a coherent geographical layout containing:
+
+1. Historic downtown and main street.
+2. Residential neighborhoods.
+3. Space industry and engineering district.
+4. Commercial roadside strip.
+5. Beach and waterfront district.
+6. Industrial and logistics district.
+7. Schools, hospitals and public institutions.
+8. Parks, recreation and entertainment.
+9. Rural countryside and isolated farmhouses.
+10. NASA installation, access roads and security perimeter.
+
+The city must have recognizable landmarks, believable distances, organic street layouts and meaningful connections between districts.
+
+ARCHITECTURE AND ASSETS
+
+Create an extensive collection of historically authentic:
+
+- Buildings and storefronts.
+- Houses and apartment buildings.
+- Motels, diners and restaurants.
+- Gas stations and garages.
+- Cinemas, banks and supermarkets.
+- Schools, hospitals and churches.
+- Street furniture, signs and advertisements.
+- American vehicles from the appropriate decades.
+- Trees, vegetation, wetlands and landscaping.
+- Interior environments and everyday household objects.
+
+Use architectural variety, realistic materials, weathering and detailed environmental storytelling.
+
+LIVING CITY SIMULATION
+
+Implement believable daily routines:
+
+- Pedestrians and families.
+- Workers commuting to NASA.
+- Shopkeepers and customers.
+- Traffic and parking.
+- Emergency services.
+- Public transportation.
+- Tourists and launch spectators.
+- Independent NPC schedules and interactions.
+
+Buildings must have meaningful purposes. Shops should function wherever practical. NPCs should not simply stand around.
+
+HISTORICAL WORLD EVOLUTION
+
+The city must evolve according to Aether9's timeline.
+
+Change architecture, advertisements, vehicles, newspapers, technology, businesses, population and environmental details as the decades progress.
+
+Preserve recognizable locations while allowing their appearance and function to change.
+
+ENVIRONMENTAL STORYTELLING
+
+Create authentic local radio, television, newspapers, public events, community stories and historical references.
+
+Make rocket launches visible from appropriate locations. Let the city react to major missions and historical events.
+
+TECHNICAL REQUIREMENTS
+
+- Unreal Engine 5, not Unity.
+- RX 560X 4GB VRAM compatibility.
+- Target 47–60 FPS where achievable.
+- No reliance on Nanite or Lumen.
+- Use optimized LODs, HLODs, instancing, streaming and shared materials.
+- Avoid unnecessary high-resolution texture duplication.
+- Preserve existing gameplay, UI and mechanics.
+
+EXECUTION
+
+First inspect the existing project and create a complete city masterplan.
+
+Then audit existing assets, identify missing assets and prioritize the most important improvements.
+
+Build the city in coherent production batches. Integrate assets into the actual playable environment, not just concept-art presentations.
+
+Test every district in-game, inspect collisions, lighting, navigation, NPC behavior, streaming and performance.
+
+Do not replace functioning systems unnecessarily. Back up before significant changes. Never silently delete or overwrite existing work.
+
+Perform recurring quality checks and report completed work, remaining problems and measured performance.
+
+FINAL STANDARD:
+
+The player must believe this is a real American community living through the Space Race.
+
+The city must have a distinct identity, memorable locations, believable everyday life, historical authenticity and the environmental storytelling quality of the world's best open-world games.
