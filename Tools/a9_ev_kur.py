@@ -37,8 +37,8 @@ def _():
         m.cik(m.h('return c*lerp(float3(.62,.66,.70),float3(1.10,1.06,.96),bk);',c=c,bk=bk),'MP_BASE_COLOR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.88),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.12),'MP_SPECULAR')
         if pis:
             l2=m.n('TextureSample',texture=D[ad+'_Isik'],sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR);mel.connect_material_expressions(m.n('TextureCoordinate',coordinate_index=1),'',l2,'UVs')
-            m.cik(m.h(HAVA+'float2 pi=l2.rg*l2.rg;am=lerp(float3(.60,.67,.76),float3(.030,.040,.070),Safak.x)*pi.r+float3(.46,.37,.22)*pi.g*(1.-Safak.x);float3 yan_=0.;'+YAN+'return (c*am*T+yan_*T+pus*(1.-T)*.92)*Nit.x;',c=c,wp=wp,cam=cam,l2=(l2,'RGB'),s=(s,'RGBA'),mp=('Nit','Safak')),'MP_EMISSIVE_COLOR');m.bit();continue
-        m.cik(m.h(HAVA+'am=lerp(float3(.44,.46,.45)*%s,float3(.030,.040,.070),Safak.x);float3 yan_=0.;%sreturn (c*(am+float3(.15,.14,.06)*(1.-Safak.x))*T+yan_*T+pus*(1.-T)*.92)*Nit.x;'%('(.55+.45*nw.z)' if es else '.86',YAN if ad=='Ev' or kb else ''),c=c,wp=wp,cam=cam,nw=nw,mp=('Nit','Safak'),**(dict(s=(s,'RGBA')) if ad in('Ev','Ahir','Kule') else {})),'MP_EMISSIVE_COLOR');m.bit()
+            m.cik(m.h(HAVA+'float2 pi=l2.rg*l2.rg;am=lerp(float3(.60,.67,.76),float3(.030,.040,.070),Safak.x)*pi.r+float3(.46,.37,.22)*pi.g*(1.-Safak.x);float3 yan_=0.;'+YAN+'return (c*am*T+yan_*T+pus*(1.-T)*.92)*Nit.x;',c=c,wp=wp,cam=cam,nw=nw,l2=(l2,'RGB'),s=(s,'RGBA'),mp=('Nit','Safak')),'MP_EMISSIVE_COLOR');m.bit();continue
+        m.cik(m.h(HAVA+'am=lerp(float3(.44,.46,.45)*%s,float3(.030,.040,.070),Safak.x);float3 yan_=0.;%sreturn (c*(am+float3(.15,.14,.06)*(1.-Safak.x))*T+yan_*T+pus*(1.-T)*.92)*Nit.x;'%('(.55+.45*nw.z)' if es else '.86',YAN if ad=='Ev' or kb else ''),c=c,wp=wp,cam=cam,nw=nw,mp=('Nit','Safak'),**(dict(s=(s,'RGBA')) if ad in('Ev','Ahir','Kule') or kb else {})),'MP_EMISSIVE_COLOR');m.bit()
     # avlu: çim ile çakıl tek yüzeyde; halka ve ahıra giden iz metre olarak UV'den bulunur, kenarı gürültüyle kırılır, üstünde tekerlek izi ve ezik ot
     AV="""float2 m=uv*3.;float2 e=(m-float2(-24.,0.))/float2(15.5,13.);float d=(length(e)-1.)*13.;float2 P[4]={float2(-24.,-9.),float2(-10.,-15.),float2(4.,-21.),float2(17.,-27.)};float dy=99.;for(int i=0;i<3;i++){float2 a=P[i],b=P[i+1];float t=saturate(dot(m-a,b-a)/dot(b-a,b-a));dy=min(dy,length(m-a-(b-a)*t));}
 float n1=q.b(float3(m*.42,1.)),n2=q.n(float3(m*2.3,2.)),n3=q.b(float3(m*.09,3.));float g=max(-d,1.75-dy)+(n1-.5)*3.2+(n2-.5)*.9;float ck=smoothstep(-.25,.55,g+(dot(t2.rgb,.333)-.4)*1.6);float iz=smoothstep(.42,.12,abs(dy-.85))*step(m.x,18.);"""
@@ -51,12 +51,22 @@ float n1=q.b(float3(m*.42,1.)),n2=q.n(float3(m*2.3,2.)),n3=q.b(float3(m*.09,3.))
     m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.9),'MP_ROUGHNESS');m.cik(m.n('Constant',r=0.),'MP_SPECULAR');m.cik(m.h('return s.rgb*0.;',s=(s,'RGBA')),'MP_BASE_COLOR');m.cik(m.h('return s.a*1.25;',M1,s=(s,'RGBA')),'MP_OPACITY_MASK')
     m.cik(m.h(GUR+'float3 nw=float3(0.,0.,1.);'+HAVA+'float l0=dot(s.rgb,float3(.3,.59,.11));float3 c=max(lerp(l0.xxx,s.rgb,1.22),0.);float ye=saturate((s.g-max(s.r*.94,s.b))*14.);c*=lerp(float3(1.12,1.12,1.10),float3(1.12,1.50,.86),ye);float ci=saturate((max(s.r,max(s.g,s.b))-.30)*4.)*(1.-ye);am=lerp(float3(.50,.56,.54),float3(.030,.040,.070),Safak.x);float kb=step(uv.x,-.5);float yk=lerp(saturate(uv.x*5./9.),1.,kb);float is_=lerp(.45,1.,yk);float3 S=normalize(SunDir.xyz);float3 V=normalize(wp-cam);float g=.50+.80*pow(saturate(dot(V,S)*.5+.5),3.);float3 e=c*am*(.55+.45*yk)+c*float3(1.36,1.12,.66)*g*is_*(1.-Safak.x);e=lerp(e,c*(am*1.1+float3(1.9,1.7,1.3)*(1.-Safak.x)),saturate(max(ci*.75,kb)));return (e*T+pus*(1.-T)*.92)*Nit.x;',s=(s,'RGBA'),wp=wp,cam=cam,uv=u1,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR')
     m.cik(m.h('if(uv.x<-.5){float w=-uv.x-1.;float f=uv.y*6.28;float ac=sin(t*(19.+6.*uv.y)+f*9.)*saturate(.55+.9*sin(t*1.7+f));return float3(sin(t*.8+f)*90.+sin(t*2.1+f*3.)*26.,cos(t*.63+f*2.)*70.,sin(t*1.3+f*4.)*34.)+float3(0.,0.,ac*w*4.6);}float h=max(uv.x,0.);float e=.55+.45*sin(t*.23+p.x*.0004+p.y*.0003);float a=sin(t*.9+uv.y*6.28+p.x*.002)*.6+sin(t*2.3+uv.y*17.+p.y*.004)*.25;float ti=sin(t*7.3+p.x*.05+p.z*.07)*.10;return float3(a+ti,a*.6-ti,-abs(a)*.08)*min(h*h*9.,h*16.)*e;',t=tm,p=wp,uv=u1),'MP_WORLD_POSITION_OFFSET');m.bit()
+@adim('Kir ve izler')
+def _():
+    # yağ, lastik, pas: çarpan malzeme, gölgede de doğru durur; yaprak: kesmeli, ışık alır (Tools/a9_dv_kir.py)
+    t=iceri(P+'Kaynak_Varliklar/Paket/Kir/T_DV_Kir.png','Textures','T_DV_Kir')
+    for k,v in dict(srgb=True,compression_settings=unreal.TextureCompressionSettings.TC_BC7,compression_no_alpha=False,max_texture_size=2048,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t);m=Mat('M_DV_Iz','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_MODULATE,two_sided=True);s=m.n('TextureSample',texture=t);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
+    m.cik(m.h('float T=exp(-length(wp-cam)/9.e4);float3 k=clamp(s.rgb/.27,.05,1.15);return lerp(float3(1.,1.,1.),k,s.a*T);',s=(s,'RGBA'),wp=wp,cam=cam),'MP_EMISSIVE_COLOR');m.bit()
+    m=Mat('M_DV_Yaprak','Materials',blend_mode=unreal.BlendMode.BLEND_MASKED,two_sided=True);s=m.n('TextureSample',texture=t);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS')
+    m.cik(m.h('return s.rgb*.82;',s=(s,'RGBA')),'MP_BASE_COLOR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.92),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.08),'MP_SPECULAR');m.cik(m.h('return s.a*1.2;',M1,s=(s,'RGBA')),'MP_OPACITY_MASK')
+    m.cik(m.h(HAVA+'am=lerp(float3(.46,.47,.45),float3(.030,.040,.070),Safak.x);float3 c=s.rgb*.82;return (c*(am+float3(.15,.13,.06)*(1.-Safak.x))*T+pus*(1.-T)*.92)*Nit.x;',s=(s,'RGBA'),wp=wp,cam=cam,nw=nw,mp=('Nit','Safak')),'MP_EMISSIVE_COLOR');m.bit()
 @adim('Ev modelleri')
 def _():
     sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);R['mesh']=[]
     KK=P+'Kaynak_Varliklar/Paket/Kasaba/'
-    for KD_,f in [(KV,f) for f in sorted(os.listdir(KV))]+[(KK,f) for f in sorted(os.listdir(KK))]:
-        if f[:6] not in('SM_EV_','SM_KB_') or f[-4:]!='.fbx': continue
+    for KD_,f in [(KV,f) for f in sorted(os.listdir(KV))]+[(KK,f) for f in sorted(os.listdir(KK))]+[(P+'Kaynak_Varliklar/Paket/Kir/',f) for f in('SM_KB_Kir.fbx','SM_DV_Kir.fbx')]:
+        if f[:6] not in('SM_EV_','SM_KB_','SM_DV_') or f[-4:]!='.fbx': continue
         n=f[:-4];x=iceri(KD_+f,'Meshes',n);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z)
         for i,q in enumerate(x.static_materials):
             k=__import__('re').sub(r'_\d{3}$','',str(q.material_slot_name).split('.')[0]);k=k[2:] if k[:2]=='M_' else k;k='EV_Kule' if n=='SM_EV_Kule' and k=='EV_Ev' else k;m=eal.load_asset(G+'Materials/M_'+k)

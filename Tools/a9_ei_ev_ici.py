@@ -10,18 +10,16 @@ def pers(I,P,w,h): return cv2.warpPerspective(I,cv2.getPerspectiveTransform(np.f
 for i,(p,k_) in enumerate((([(3,72),(302,92),(302,172),(3,172)],1.5),([(3,196),(302,200),(302,280),(3,284)],1.35),([(3,312),(302,312),(302,388),(3,402)],1.15),([(3,424),(302,414),(302,500),(3,520)],1.10))): yuzey('raf%d'%i,2424+(i%2)*624,(i//2)*174,620,170,pers(P11,p,620,170)*k_,190)
 # --- yüzeyler
 N=508
-yuzey('parke',2,446,1016,N,Y2('parke',1016,N,.86),92);yuzey('siva',1026,446,N,N,Y2('siva',N,N,1.0)*np.float32((.90,.98,1.05)),205);yuzey('karo',1538,446,N,N,Y2('karo0',N,N,1.),110)
+YM_=np.rot90(cv2.imread('/home/claude/aether9/Kaynak_Varliklar/Paket/Yuzey2/mese2.png'));yuzey('parke',2,446,1016,N,cv2.resize(np.hstack([YM_,YM_]),(1016,N),interpolation=cv2.INTER_AREA).astype('f')*.80,96);yuzey('siva',1026,446,N,N,Y2('siva2',N,N,.93)*np.float32((.95,1.,1.02)),205);yuzey('karo',1538,446,N,N,Y2('lino2',N,N,.94),110)
 yuzey('lambri',2050,446,900,300,Y2('lambri',900,500,.92)[60:360],130);yuzey('pano',2050,750,900,204,Y2('lambri',900,500,.90)[150:354],140)
-mv=np.float32((60,84,150));kr=np.float32((104,136,160));ye=np.float32((78,104,104));t=np.zeros((N,N,3),'f');x_=np.arange(N)/N*4%1       # kırmızı kahve, zeytin, krem ekose
-def ser(m): a=np.zeros((N,3),'f');a[:]=mv;a[m<.34]=ye;a[(m>.42)&(m<.47)]=kr;a[(m>.86)&(m<.90)]=kr;a[(m>.62)&(m<.645)]=(40,48,60);return a
-wa,we=ser(x_),ser(np.arange(N)/N*4%1);do_=((np.add.outer(np.arange(N),np.arange(N))//2)%2)[...,None];t=np.where(do_,wa[None],we[:,None])*(1+.07*ncd(N,N,1.1)+.05*ncd(N,N,30))[...,None];yuzey('ekose',2954,446,N,N,cv2.GaussianBlur(t,(0,0),.7),240)
+# kanepe kumaşı: sahibin oturma odası resmindeki orta sırt minderi; düzeltilir, gölgesi alınır, üstüne dokuma ipliği
+P03=cv2.imread('/home/claude/aether9/Kaynak_Varliklar/Paketler_2612/ev/asil/03_oturma_mutfak.jpg');t=pers(P03,[(387,437),(474,427),(489,498),(403,513)],508,508);g_=cv2.GaussianBlur(t,(0,0),130);t*=g_.mean((0,1))/g_;t+=(t-cv2.GaussianBlur(t,(0,0),5))*.9
+do_=((np.add.outer(np.arange(N),np.arange(N))//2)%2)[...,None];t=t*(1.42+.10*(do_-.5))*(1+.09*ncd(N,N,1.1)+.05*ncd(N,N,30))[...,None];yuzey('ekose',2954,446,N,N,t,240)
 ha=np.zeros((N,N,3),'f');yy,xx=np.mgrid[:N,:N];r_=np.hypot(xx-N/2,yy-N/2)/N*2;RH_=[(96,112,132),(70,84,140),(92,104,88),(120,150,168),(70,70,84),(110,120,100)]
 for i in range(26): m=(r_>=i/26)&(r_<(i+1)/26);ha[m]=RH_[(i*5)%6]
 an=np.arctan2(yy-N/2,xx-N/2);ha*=(1+.16*np.sin(an*70+np.floor(r_*26)*2.2)+.05*ncd(N,N,1.2))[...,None];yuzey('kilim',3466,446,N,N,ha*1.02,245)
 def tul(d,e,k): d.rectangle([0,0,300,500],fill=(226,216,192))
-cizim('tul',3976,446,116,500,(226,216,192),tul,235);tl=A[446:946,3976:4092,:3].astype('f');tl*=(1+.16*np.sin(np.arange(116)/116*2*math.pi*6)[None,:]+.03*ncd(500,116,1.1))[...,None]
-for _ in range(60): cv2.circle(tl,(int(rg.integers(116)),int(rg.integers(500))),int(rg.integers(2,4)),tuple(float(v) for v in ((176,186,214),(180,198,192),(200,208,216))[int(rg.integers(3))]),-1,cv2.LINE_AA)
-A[446:946,3976:4092,:3]=np.clip(tl,0,255)
+cizim('tul',3976,446,116,500,(226,216,192),tul,235);A[446:946,3976:4092,:3]=np.clip(pers(P03,[(173,82),(261,97),(258,424),(176,430)],116,500)*1.10,0,255)      # perde: aynı resimden, ışığı arkadan almış dantel
 # --- çizimler: kendi roket çizimimiz, manzara, gazete, takvim, defter, harita
 for i in range(2): cizim('cizim%d'%i,i*604,0,600,440,MV,cizit(i),110)
 def man(n):
@@ -56,7 +54,7 @@ A[:,:,3]=np.where((A[:,:,3]>40)&(A[:,:,3]<62),62,A[:,:,3]);cv2.imwrite(K+'T_EI_E
 exec(h0[h0.index("def bol(ad,a,b,k=2):"):h0.index("dose_('terra'")]);ISK=[]
 # ================================================ geometri.  X0..X1 ana gövde, mutfak çıkması arkada
 X0,X1,YS,YL,ZT=.10,7.50,-5.30,5.30,2.95;KX1,KY0,KY1,KZ=10.50,-5.30,-1.50,2.55;BY=1.15       # BY: oturma ile çalışma odası arası duvar
-dose_('parke',(X0,YS,0),(0,1,0),(1,0,0),YL-YS,X1-X0,3.4,1.7);dose_('karo',(X1,KY0,.0),(1,0,0),(0,1,0),KX1-X1,KY1-KY0,1.2,1.2)
+dose_('parke',(X0,YS,0),(0,1,0),(1,0,0),YL-YS,X1-X0,3.4,1.7);dose_('karo',(X1,KY0,.0),(1,0,0),(0,1,0),KX1-X1,KY1-KY0,1.84,1.84)
 izgara('siva',(X0,YL,ZT),(1,0,0),(0,-1,0),X1-X0,YL-YS,2.6);izgara('siva',(X1,KY1,KZ),(1,0,0),(0,-1,0),KX1-X1,KY1-KY0,1.5)
 def duvar(o,u,L,H,delik=(),alt='lambri',lh=.92,ust='siva'):                     # o sol alt köşe (bakana göre), u sağa; delik: (a0,a1,z0,z1). altta ahşap kaplama, üstte sıva
     o,u=np.array(o,float),np.array(u,float);A_=sorted({0.,L,*[a for d in delik for a in d[:2]]});v=np.array((0,0,1.))
@@ -81,10 +79,10 @@ def pencere(c,u,n,w,h,perde=True,cer='ceviz'):                                  
     for a,b,l_,z in((-w/2+.03,-.045,.045,h/2),(w/2-.03,-.045,.045,h/2),(0,-.05,.022,h/2)): kt(a,b,z,l_,.035,h,cer)
     for z,k_ in((.025,.05),(h/2,.055),(h-.025,.05),(h/4,.02),(3*h/4,.02)): kt(0,-.045,z,w,.035,k_,cer)
     if perde:
-        boru([c+u*(-w/2-.24)+n*.075+v*(h+.10),c+u*(w/2+.24)+n*.075+v*(h+.10)],.011,'pirinc',6);nk=14
+        boru([c+u*(-w/2-.24)+n*.075+v*(h+.10),c+u*(w/2+.24)+n*.075+v*(h+.10)],.011,'pirinc',6);nk=30
         for s in(-1,1):
             for i in range(nk):
-                f=lambda j:(s*(w/2+.20-(w*.36+.10)*j/nk),.075+.022*math.sin(j*1.9));(a0,b0),(a1,b1)=f(i),f(i+1);k0_=.86;P=[c+u*a0*k0_+n*b0+u*s*.03+v*(-.10),c+u*a1*k0_+n*b1+u*s*.03+v*(-.10),c+u*a1+n*b1+v*(h+.10),c+u*a0+n*b0+v*(h+.10)];uv=[(i/nk,1),((i+1)/nk,1),((i+1)/nk,0),(i/nk,0)]
+                f=lambda j,g:(s*(w/2+.21-g*j/nk),.075+.020*math.sin(j*1.257)+.006*math.sin(j*.71+s));ge=.30+.09*w;(a0,b0),(a1,b1)=f(i,ge),f(i+1,ge);(c0_,d0_),(c1_,d1_)=f(i,ge*1.07),f(i+1,ge*1.07);P=[c+u*c0_+n*d0_*1.1+v*(-.14),c+u*c1_+n*d1_*1.1+v*(-.14),c+u*a1+n*b1+v*(h+.12),c+u*a0+n*b0+v*(h+.12)];uv=[(i/nk,1),((i+1)/nk,1),((i+1)/nk,0),(i/nk,0)]
                 q(P,[bol('tul',*t) for t in uv]);q(P[::-1],[bol('tul',*t) for t in uv[::-1]])
 # ön duvar (x=X0, odadan bakınca sağ el -Y... u=(0,1,0) normal +X)
 FW=((-3.75,-2.75,.70,2.50),(-.50,.50,0,2.12));duvar((X0,YS,0),(0,1,0),BY-YS,ZT,[(a-YS,b-YS,c,d) for a,b,c,d in FW]);duvar((X0,BY+.1,0),(0,1,0),YL-BY-.1,ZT,[(2.75-BY-.1,3.75-BY-.1,.70,2.50)],'pano',ZT,'pano')

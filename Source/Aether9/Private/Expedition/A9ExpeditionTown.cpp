@@ -23,7 +23,7 @@ namespace
 	struct FTownPiece { const TCHAR* Mesh; double X, Y, Z, Turn; bool bShadow; float Cull; };
 	// Binanın ön yüzü y = 0'da ve -Y'ye bakar: soldakiler olduğu gibi, sağdakiler 180 derece dönük
 	const FTownPiece TownPieces[] = {
-		{ TEXT("SM_KB_Yol"), 0.0, 0.0, 0.0, 0.0, false, 0.f }, { TEXT("SM_KB_Esya"), 0.0, 0.0, 0.0, 0.0, true, 0.f }, { TEXT("SM_EV_Kasaba"), 0.0, 0.0, 0.0, 0.0, false, 0.f },
+		{ TEXT("SM_KB_Yol"), 0.0, 0.0, 0.0, 0.0, false, 0.f }, { TEXT("SM_KB_Esya"), 0.0, 0.0, 0.0, 0.0, true, 0.f }, { TEXT("SM_EV_Kasaba"), 0.0, 0.0, 0.0, 0.0, false, 0.f }, { TEXT("SM_KB_Kir"), 0.0, 0.0, 0.0, 0.0, false, 0.f },
 		{ TEXT("SM_KB_Bakkal"), 20.0, 13.0, 0.0, 0.0, true, 0.f }, { TEXT("SM_KB_DukA"), 36.0, 10.45, 0.01, 0.0, true, 0.f }, { TEXT("SM_KB_DukB"), 48.0, 10.45, 0.01, 0.0, true, 0.f },
 		{ TEXT("SM_KB_Lokanta"), 67.0, 14.0, 0.0, 0.0, true, 0.f }, { TEXT("SM_KB_Motel"), 93.0, 19.0, 0.0, 0.0, true, 0.f },
 		{ TEXT("SM_KB_Tamir"), 28.0, -14.0, 0.0, 180.0, true, 0.f }, { TEXT("SM_KB_Benzin"), 48.0, -21.0, 0.0, 180.0, true, 0.f },
@@ -39,7 +39,7 @@ namespace
 	// Park etmiş arabalar: yer, yön (0 = eve doğru), boya
 	struct FTownCar { double X, Y, Yaw; int32 Paint; };
 	const FTownCar TownParked[] = { { 13.0, 6.1, 180.0, 2 }, { 39.0, 6.1, 180.0, 5 }, { 57.5, 6.1, 180.0, 0 }, { 74.0, -6.1, 0.0, 3 }, { 92.0, -6.1, 0.0, 1 }, { 62.6, 11.4, 90.0, 4 }, { 73.6, 12.6, 95.0, 6 }, { 85.0, 14.6, 90.0, 1 }, { 97.0, 14.4, 88.0, 2 }, { 101.2, 14.7, 91.0, 5 }, { 40.6, -24.0, 70.0, 7 } };
-	const double TownPole[][3] = { { 2.0, 5.7, 0.0 }, { 34.6, 5.7, 0.0 }, { 64.0, 5.7, 0.0 }, { 96.0, 5.7, 0.0 }, { 16.0, -5.7, 0.0 }, { 49.0, -5.7, 0.0 }, { 80.0, -5.7, 0.0 }, { 110.0, -5.7, 0.0 } };
+	const double TownPole[][3] = { { 2.0, 5.7, 0.0 }, { 42.4, 5.7, 0.0 }, { 64.0, 5.7, 0.0 }, { 96.0, 5.7, 0.0 }, { 16.0, -5.7, 0.0 }, { 49.0, -5.7, 0.0 }, { 80.0, -5.7, 0.0 }, { 110.0, -5.7, 0.0 } };
 }
 
 namespace A9Base

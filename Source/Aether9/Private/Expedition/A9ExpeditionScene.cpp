@@ -551,12 +551,13 @@ void AA9ExpeditionController::BuildSite()
 		{
 			const FVector2D P = MouthAt + FVector2D(X, -Y).GetRotated(260.0);
 			const FString Flat(Name);
-			const bool bFlat = Flat == TEXT("Cayir") || Flat == TEXT("Yollar") || Flat.StartsWith(TEXT("Gol"));      // zemin gölge düşürmez, gölge alır
+			const bool bFlat = Flat == TEXT("Cayir") || Flat == TEXT("Yollar") || Flat == TEXT("Kir") || Flat.StartsWith(TEXT("Gol"));      // zemin gölge düşürmez, gölge alır
 			return AddMesh(FString(EdMesh) + TEXT("SM_DV_") + Name, Site, FTransform(FRotator(0.0, 260.0 + Yaw, 0.0), FVector(P.X, P.Y, Z + A9Base::GroundUp(X, Y)) * 100.0), !bFlat);
 		};
 		// Üs mahalle mahalle kurulur; her yapı bir yola bağlıdır (Tools/a9_dv_yol.py). Z = 0,12: tünel yolunun zemini.
 		Place(TEXT("Cayir"), 0.0, 0.0, 0.12, 0.0);
 		Place(TEXT("Yollar"), 0.0, 0.0, 0.12, 0.0);
+		Place(TEXT("Kir"), 0.0, 0.0, 0.12, 0.0);                                          // yağ, lastik izi, yaprak (Tools/a9_dv_kir.py)
 		for (const TCHAR* N : { TEXT("GolZemin"), TEXT("GolIz"), TEXT("GolSu"), TEXT("GolEsya"), TEXT("GolBitki") }) { Place(N, 0.0, 0.0, 0.12, 0.0); }   // göl: caddenin güney ucu
 		AddMesh(FString(EdMesh) + TEXT("SM_SL_Giris"), Site, FTransform(FRotator(0.0, 260.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(150.0, -96.0).GetRotated(260.0)), 0.12 + A9Base::GroundUp(150.0, 96.0)) * 100.0), false);   // SILO-4'ün kapısı, yamaçta
 		{
