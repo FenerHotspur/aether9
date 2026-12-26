@@ -366,6 +366,7 @@ void AA9ExpeditionController::StopMotor(bool bRunDown)
 {
 	if (bRunDown && Motor[0]) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_M%d_Dur"), MotorKind), 1.f); }
 	for (TObjectPtr<UAudioComponent>& C : Motor) { if (C) { C->Stop(); C->DestroyComponent(); C = nullptr; } }
+	if (CarSet) { CarSet->SetOn(false); }
 	for (TObjectPtr<UAudioComponent>& C : RoadLoop) { if (C) { C->Stop(); C->DestroyComponent(); C = nullptr; } }
 }
 
@@ -457,6 +458,16 @@ void AA9ExpeditionController::EnterVan(int32 Which)
 	for (int32 i = 0; i < 5; ++i) { Needle[i] = R.Dial[i] == DialSpeed || R.Dial[i] == DialRpm ? -135.f : -60.f; }
 	Van->SetVisibility(false, false);
 	DoorSound();
+	// Göğüsteki radyo: o yılların araç radyosu yalnız AM alır, iki hazır düğmesi vardır. Kontakla açılır, son istasyonda kalır.
+	if (!CarSet)
+	{
+		CarSet = NewObject<UA9MediaSet>(this);
+		CarSet->SetupAttachment(Van);
+		CarSet->RegisterComponent();
+		CarSet->Build(false, false, 1240.0, 0, 1.f);
+	}
+	CarSet->AttachToComponent(Van, FAttachmentTransformRules::KeepRelativeTransform);
+	CarSet->SetRelativeLocation(Out(FVector(R.WheelAt.X, 0.0, R.WheelAt.Z)) * 100.0);
 	UE_LOG(LogA9Walk, Display, TEXT("[A9] ARAC %d bindi"), Which);
 }
 
@@ -464,6 +475,7 @@ void AA9ExpeditionController::LeaveVan()
 {
 	if (!bDriving) { return; }
 	bDriving = false; DriveV = 0.0;
+	if (CarSet) { bCarSet = CarSet->IsOn(); CarSet->SetOn(false); }
 	RideAt[RideNow] = VanAt; RideYaw[RideNow] = VanYaw;
 	for (TObjectPtr<UStaticMeshComponent>& C : Cab) { if (C) { C->DestroyComponent(); C = nullptr; } }
 	if (Van) { Van->SetVisibility(true, false); }
@@ -484,7 +496,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	const FRideSpec& R = Rides[RideNow];
 	const double Base = R.Base, Mass = R.Mass, Power = R.Power;
 	DriveStart += Dt;
-	if (DriveStart >= 0.f && !Motor[0]) { StartMotor(RideNow); }
+	if (DriveStart >= 0.f && !Motor[0]) { StartMotor(RideNow); if (CarSet && bCarSet) { CarSet->SetOn(true); } }
 	if (DriveTest > 0.f) { DriveTest -= Dt; Gas = DriveTestGas; Turn = DriveTestTurn; }
 	if (DriveStart < 1.1f) { Gas = 0.f; }                                      // marş
 	const double V = FMath::Abs(DriveV);
@@ -940,6 +952,7 @@ FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, floa
 	else if (Command == TEXT("yer")) { LeaveTunnel(); WalkAt.X = A; WalkAt.Y = B; if (C > 0.f) { LiftAt = WalkAt.Z = C > 60.f ? Upper : Deck; LiftSide = C > 60.f ? 1 : -1; LiftV = 0.0; } }
 	else if (Command == TEXT("bin")) { EnterVan(FMath::RoundToInt(A)); }
 	else if (Command == TEXT("in")) { LeaveVan(); }
+	else if (Command == TEXT("radyo") && CarSet) { if (A == 2.f) { CarSet->NextPreset(); } else { CarSet->SetOn(A > 0.f); } return CarSet->State(); }
 	else if (Command == TEXT("van")) { VanAt.X = A; VanAt.Y = B; VanYaw = C; RideAt[RideNow] = VanAt; RideYaw[RideNow] = C; DriveV = 0.0; if (Van) { Van->SetRelativeLocationAndRotation(Out(VanAt) * 100.0, FRotator(0.0, -VanYaw, 0.0)); } }
 	else if (Command == TEXT("sur")) { DriveTestGas = A; DriveTestTurn = B; DriveTest = C; }
 	else if (Command == TEXT("bisiklet"))
@@ -1140,6 +1153,8 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		WalkYaw = FMath::Clamp(WalkYaw, -160.f, 160.f);
 		const float Pedal = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) - (Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis), -1.f, 1.f);
 		TickDrive(Dt, Pedal, Side, Held({ EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Right }));
+		if (CarSet && DriveStart > 0.f && Hit({ EKeys::R, EKeys::Gamepad_FaceButton_Top })) { CarSet->Toggle(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.7f); }
+		if (CarSet && CarSet->IsOn() && Hit({ EKeys::T, EKeys::Gamepad_DPad_Right })) { CarSet->NextPreset(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.8f, 0.8f); }
 		if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_%d"), FMath::Clamp(RideNow, 0, 2)), 0.8f); }
 		if (FMath::Abs(DriveV) < 0.4 && DriveStart > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { LeaveVan(); }
 		if (UA9PadGuide::Wants(this))
@@ -1150,6 +1165,8 @@ void AA9ExpeditionController::TickWalk(float Dt)
 				{ { EKeys::Gamepad_LeftX }, TEXT("A / D"), TEXT("Steer") },
 				{ { EKeys::Gamepad_FaceButton_Right }, TEXT("SPACE"), TEXT("Handbrake") },
 				{ { EKeys::Gamepad_LeftThumbstick }, TEXT("H"), TEXT("Horn") },
+				{ { EKeys::Gamepad_FaceButton_Top }, TEXT("R"), TEXT("Radio") },
+				{ { EKeys::Gamepad_DPad_Right }, TEXT("T"), CarSet && CarSet->IsOn() ? TEXT("Next station") : TEXT("") },
 				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), FMath::Abs(DriveV) < 0.4 ? TEXT("Get out") : TEXT("") } }, 2);
 		}
 		TickTunnel(Dt);

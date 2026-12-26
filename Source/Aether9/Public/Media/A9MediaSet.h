@@ -47,6 +47,8 @@ public:
 	/** Kadranı çevirir: -1..1, saniyede. Televizyonda her çağrı bir kanaldır. */
 	void Turn(float Way, float Dt);
 	void NextBand();
+	/** Araç radyosunun hazır düğmesi: aynı bantta sıradaki istasyona atlar. */
+	void NextPreset();
 	/** Sınama: kadranı doğrudan koyar. */
 	void TuneTo(double InAt) { At = InAt; Place(); }
 	void Louder(int32 Way);

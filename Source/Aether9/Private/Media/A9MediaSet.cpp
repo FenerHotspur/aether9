@@ -239,6 +239,19 @@ void UA9MediaSet::NextBand()
 	Place();
 }
 
+void UA9MediaSet::NextPreset()
+{
+	double Next = 1.0e9, First = 1.0e9;
+	for (const A9Media::FStation& S : A9Media::Stations())
+	{
+		if (S.bTv != bTv || S.Band != Band) { continue; }
+		First = FMath::Min(First, S.At);
+		if (S.At > At + 0.05) { Next = FMath::Min(Next, S.At); }
+	}
+	if (First < 1.0e8) { At = Next < 1.0e8 ? Next : First; }
+	Place();
+}
+
 void UA9MediaSet::Louder(int32 Way) { Vol = FMath::Clamp(Vol + Way, 0, 10); Place(); }
 
 void UA9MediaSet::TickComponent(float Dt, ELevelTick Type, FActorComponentTickFunction* Tick)

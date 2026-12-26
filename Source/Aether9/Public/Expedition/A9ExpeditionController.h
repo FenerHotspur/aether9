@@ -500,6 +500,8 @@ private:
 	float IndoorMove = 0.f, PollLeft = 0.f, IndoorTurn = 0.f;
 	int32 IndoorWant = -1, PollAt = -1, PollDone = 0;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UA9MediaSet>> Sets;      // odanın radyoları ve televizyonu
+	UPROPERTY(Transient) TObjectPtr<class UA9MediaSet> CarSet;           // aracın göğsündeki radyo (yalnız AM)
+	bool bCarSet = false;                     // inerken açıktı: kontakla yine açılır
 	int32 Tuning = -1;                        // elleri bu alıcının düğmelerinde
 	float HomeLeft = 0.f;
 	int32 HomeAt = -1;
