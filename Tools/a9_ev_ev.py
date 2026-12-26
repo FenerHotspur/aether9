@@ -45,10 +45,18 @@ kd=soy(bo_((120,98,72),300,640,.08),2.2,(180,172,150));tl=np.float32((58,64,66))
 for a,b,c,d in((40,318,34,266),(352,598,34,266)): kd[a:b,c:d]=(tl*orgu)[a:b,c:d];kd[a:a+5,c:d]*=.5
 kp('kapi',kd,886,1350);kp('kasa',R(ta,300,300)[20:100],1190,1350)
 g=pers(E12,[(674,264),(804,247),(806,556),(674,560)],260,600);kp('ahirkapi',duz(g,70,.6)*1.05,1190,1440)
+# sahibin kapı ve panjur resmi (iç eşya paketi 08): telli kapı, yeşil panjur, ahır kapısı
+I8=cv2.imread(R_+'Kaynak_Varliklar/Paketler_2612/ic_esya/asil/08.jpg');p8=lambda P,w,h:(lambda t:t+(t-cv2.GaussianBlur(t,(0,0),1.6))*.9)(pers(I8,[(a/1.4,b/1.4+60) for a,b in P],w,h))
+kd=p8([(750,46),(956,47),(954,536),(750,546)],300,640);al=np.full((640,300),215,'f')
+for x0,y0,x1,y1 in((36,34,262,332),(36,356,262,400),(36,426,142,592),(160,426,262,592)): kd[y0:y1,x0:x1]=kd[y0:y1,x0:x1]*.42;al[y0+4:y1-4,x0+4:x1-4]=44
+kp('kapi',kd,886,1350);A[1350:1990,886:1186,3]=al;pj=p8([(1117,38),(1232,40),(1229,436),(1113,441)],150,440);kp('panjur',pj,0,1350);kp('ahirkapi',p8([(224,36),(488,40),(497,530),(240,548)],260,600),1190,1440)
+# ahırın çatısı: sahibin ahır resmindeki (şehir paketi 06) pas ve galvaniz levhalar; dokunun boyu mahya yönünde
+I6=cv2.imread(R_+'Kaynak_Varliklar/Paketler_2612/sehir/asil/06_ahir_misir.jpg');k_=1344/3840;g6=pers(I6,[((150+a)*k_,(150+b)*k_) for a,b in((660,40),(1235,68),(905,335),(400,262))],590,480);g6=g6+(g6-cv2.GaussianBlur(g6,(0,0),2.2))*.9;kp('sacp',g6*(1+.05*don(480,590,1.)),1456,1500,130)
+if Y['sacp'][0]<1190+260: raise SystemExit('atlas cakisti')
 cv2.imwrite(K+'T_EV_Ev.png',A)
 MT=['EV_Ev'];kod=s_[s_.index("V=[];F=[];U=[];M=[]"):s_.index("rz=lambda")].replace("m='DV_Esya'","m=None").replace("U.append(uv);M.append(m)","U.append(uv);M.append(m or MT[0])");exec(kod);rz=lambda a:np.array([[math.cos(a),-math.sin(a),0],[math.sin(a),math.cos(a),0],[0,0,1.]])
 exec(s0[s0.index("def yaz_(ad,u1=None):"):s0.index("L=24.\n")])
-exec(open('/home/claude/aether9/Tools/a9_dv_kapla.py',encoding='utf-8').read().replace("m='DV_Mahalle'","m=None"));MY=Y;MOL=dict(tahta=(1.56,1.56),sac=(2.0,2.0),dikey=(2.2,2.0),doseme=(2.2,1.5),beton=(1.6,1.6),tugla=(.9,.85));MAY=dict(dikey=(1,1),beton=(1,1),tugla=(1,1),tahta=(1,0),sac=(0,1),doseme=(1,1))
+exec(open('/home/claude/aether9/Tools/a9_dv_kapla.py',encoding='utf-8').read().replace("m='DV_Mahalle'","m=None"));MY=Y;MOL=dict(sacp=(5.6,4.5),tahta=(1.56,1.56),sac=(2.0,2.0),dikey=(2.2,2.0),doseme=(2.2,1.5),beton=(1.6,1.6),tugla=(.9,.85));MAY=dict(dikey=(1,1),beton=(1,1),tugla=(1,1),tahta=(1,0),sac=(0,1),sacp=(1,1),doseme=(1,1))
 W=5.4;D_=7.6;H0,H1,H2=.75,3.85,6.75;RH=2.5                                       # yarı en, derinlik, döşeme, kat arası, saçak, mahya payı
 def duvar(P,ad='tahta'): kapla(P,ad)
 # --- gövde: dört duvar, üçgen alınlık, köşe ve kuşak tahtaları
@@ -123,7 +131,7 @@ def dk(P): kapla(P,'dikey')
 kw=1.75;kh=3.1
 dk([(0,B,0),(0,kw,0),(0,kw,H),(0,B,H)]);dk([(0,-kw,0),(0,-B,0),(0,-B,H),(0,-kw,H)]);dk([(0,kw,kh),(0,-kw,kh),(0,-kw,H),(0,kw,H)]);dk([(0,B,H),(0,-B,H),(0,0,H+2.9)]);dk([(DB,-B,0),(DB,B,0),(DB,B,H),(DB,0,H+2.9),(DB,-B,H)])
 dk([(DB,B,0),(0,B,0),(0,B,H),(DB,B,H)]);dk([(0,-B,0),(DB,-B,0),(DB,-B,H),(0,-B,H)])
-for s in(1,-1): P=[(-.5,s*(B+.45),H-.28+.06),(DB+.5,s*(B+.45),H-.22),(DB+.5,0,H+2.96),(-.5,0,H+2.96)];P[0]=(-.5,s*(B+.45),H-.22);P=P if s<0 else P[::-1];kapla(P,'sac',eu=(1,0,0));kapla([(p[0],p[1],p[2]-.07) for p in P][::-1],'doseme')
+for s in(1,-1): P=[(-.5,s*(B+.45),H-.28+.06),(DB+.5,s*(B+.45),H-.22),(DB+.5,0,H+2.96),(-.5,0,H+2.96)];P[0]=(-.5,s*(B+.45),H-.22);P=P if s<0 else P[::-1];kapla(P,'sacp',eu=(1,0,0));kapla([(p[0],p[1],p[2]-.07) for p in P][::-1],'doseme')
 q([(.9,kw,0),(.9,-kw,0),(.9,-kw,kh),(.9,kw,kh)],[bol('ic',*t) for t in((0,1),(1,1),(1,0),(0,0))]);[q([(0,s*kw,0),(.9,s*kw,0),(.9,s*kw,kh),(0,s*kw,kh)][::(1 if s>0 else -1)],[bol('ic',.5,.5)]*4) for s in(1,-1)]
 for s in(1,-1): c=np.array((-.07,s*(kw+1.05),kh/2));q([c+(-.03,1.05,-kh/2+.05),c+(-.03,-1.05,-kh/2+.05),c+(-.03,-1.05,kh/2),c+(-.03,1.05,kh/2)],[bol('ahirkapi',*(t if s>0 else (1-t[0],t[1]))) for t in((0,1),(1,1),(1,0),(0,0))]);ku(c+(.0,0,0),(.05,2.1,kh-.05),'direk',{1:None})
 ku((-.12,0,kh+.12),(.06,8.2,.08),'siyah');ku((0,0,H+1.5),(.06,1.1,1.1),'direk')

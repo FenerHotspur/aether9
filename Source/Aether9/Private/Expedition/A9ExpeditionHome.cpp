@@ -6,6 +6,7 @@
 
 #include "Components/AudioComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Expedition/A9BikeSim.h"
 #include "Misc/Paths.h"
@@ -97,6 +98,22 @@ void AA9ExpeditionController::BuildHome()
 		if (C) { C->SetCullDistance(16000.f); } else { UE_LOG(LogA9Home, Error, TEXT("[A9] EKSIK MODEL: SM_DV_TbGeneral")); }
 		HomeSign = C;
 	}
+	// Veranda lambası ve alt kat pencerelerinden dışarı düşen ışık: gölgesiz üç küçük ışık, akşamla yanar (TickHome)
+	for (const FVector& At : { FVector(-1.1, 0.0, 2.75), FVector(-3.6, 3.3, 1.6), FVector(-3.6, -3.3, 1.6) })
+	{
+		UPointLightComponent* L = NewObject<UPointLightComponent>(this);
+		L->SetMobility(EComponentMobility::Movable);
+		L->SetupAttachment(Tunnel);
+		L->SetRelativeLocation(HomePlace(At.X, At.Y, 0.0, At.Z).GetLocation());
+		L->SetIntensityUnits(ELightUnits::Candelas);
+		L->SetIntensity(0.f);
+		L->SetLightColor(FLinearColor(1.f, 0.66f, 0.34f));
+		L->SetAttenuationRadius(HomeLamp.Num() ? 700.f : 1100.f);
+		L->SetSourceRadius(HomeLamp.Num() ? 40.f : 5.f);
+		L->SetCastShadows(false);
+		L->RegisterComponent();
+		HomeLamp.Add(L);
+	}
 	One(TEXT("Kule"), HomePlace(17.0, -14.0), true);
 	One(TEXT("Posta"), HomePlace(-45.1, -6.1), false);
 	One(TEXT("Levha"), HomePlace(HomeRoad + 30.0, -5.2), false);
@@ -125,6 +142,8 @@ void AA9ExpeditionController::ClearHome()
 	for (UStaticMeshComponent* C : HomePart) { if (C) { C->DestroyComponent(); } }
 	HomePart.Reset();
 	if (HomeSign) { HomeSign->DestroyComponent(); HomeSign = nullptr; }
+	for (UPointLightComponent* L : HomeLamp) { if (L) { L->DestroyComponent(); } }
+	HomeLamp.Reset();
 	for (UAudioComponent* L : HomeLoop) { if (L) { L->Stop(); L->DestroyComponent(); } }
 	HomeLoop.Reset();
 }
@@ -201,6 +220,8 @@ void AA9ExpeditionController::TickHome(float Dt)
 	if (H.X < HomeRoad + 2.0) { bHomeOut = false; HomeMove = 0.75f; Fade(0.f, 1.f, 0.6f); return; }
 	if (H.X > -330.0) { HomeFor += Dt; }                                       // akşam eve yaklaşınca başlar
 	const float Hour = HomeHour(), Gust = 0.55f + 0.45f * FMath::PerlinNoise1D(Clock * 0.11f) + 0.20f * FMath::PerlinNoise1D(Clock * 0.37f + 3.f), In = bDriving ? 0.35f : 1.f;
+	const float Glow = FMath::SmoothStep(0.30f, 0.75f, Hour);
+	for (int32 i = 0; i < HomeLamp.Num(); ++i) { if (HomeLamp[i]) { HomeLamp[i]->SetIntensity(Glow * (i ? 26000.f : 60000.f)); } }
 	const float Vol[] = { 0.40f * Gust * Gust * In, (0.05f + 0.22f * Hour) * In, 0.10f * Gust * In };       // mısır hışırtısı, cırcır böcekleri, rüzgâr
 	for (int32 i = 0; i < HomeLoop.Num() && i < 3; ++i) { if (HomeLoop[i]) { HomeLoop[i]->SetVolumeMultiplier(FMath::Max(Vol[i], 0.001f)); } }
 }

@@ -152,7 +152,7 @@ namespace
 			{ DialSpeed, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-0.895, 0.511, 0.9386), FVector(-0.895, 0.658, 0.9662), FVector(-0.895, 0.362, 0.9662), FVector(-0.895, 0.650, 0.885), FVector(-0.895, 0.365, 0.8692) }, { 1.26f, 0.62f, 0.62f, 0.72f, 0.62f }, 1.0, { 1.f, 0.77f, 0.77f, 2.25f, 0.77f }, 90.0 } };
 	/** Aracın motoru (0 sıra altı, 1 V8, 2 dizel), kapı ve korna sesi, havalı freni. */
 	constexpr double RideRake[RideN] = { 0.0, 0.0, 0.0, 24.0 };             // direksiyonun yatıklığı, derece
-	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 1 }, RideVoice[RideN] = { 0, 1, 2, 0 };
+	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 3 }, RideVoice[RideN] = { 0, 1, 2, 0 };
 	constexpr bool RideAir[RideN] = { false, true, true, false };
 	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(A9Base::GarageX, A9Base::GarageY - 3.75, 0.05) };   // kamyonet motor havuzunun orta bölmesinde, burnu yola; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
 	const double RideParkYaw[RideN] = { VanParkYaw, 180.0, -90.0, -90.0 };      // otobüs caddedeki durakta, burnu rampa yoluna bakar
@@ -377,7 +377,7 @@ double A9Base::PotholeDepth(double X, double Y)
  * birer döngü vardır; hepsi 48 motor çevrimi sürer ve birlikte başlar, bu yüzden aynı çevrim hızında çalınıp devre ve gaza göre birbirine karışır.
  * 0 minibüs (sıra altı), 1 tanker (V8), 2 vinç (altı silindirli dizel).
  */
-namespace { constexpr float MotorRpm[3][4] = { { 700.f, 1300.f, 2200.f, 3400.f }, { 600.f, 1150.f, 2000.f, 3000.f }, { 600.f, 1000.f, 1500.f, 2100.f } }; }
+namespace { constexpr float MotorRpm[4][4] = { { 700.f, 1300.f, 2200.f, 3400.f }, { 600.f, 1150.f, 2000.f, 3000.f }, { 600.f, 1000.f, 1500.f, 2100.f }, { 620.f, 1250.f, 2100.f, 3200.f } };   // 3: kamyonetin V8'i (Tools/a9_v8_ses.py) }
 
 /** Öz test: park yerindeki her araç hiçbir şeye değmez ve üç metre ileri gidebilir. (Kamyonet bir kez duvara değerek park edilmişti ve kıpırdamıyordu.) */
 int32 A9Base::RideBy(double X, double Y, double Reach, FVector& Cap)

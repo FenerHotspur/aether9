@@ -128,8 +128,8 @@ _o=s0[s0.index("SB=cv2.imread(KD+'T_DV_Bitki.png'"):s0.index("# yaban çiçekler
 def dik2(ad,x,y,b,yaw,n=2):
     global YB
     t=YB;YB=YO;k0_=len(M);dik(ad,x,y,0,b,yaw,n);M[k0_:]=['OY_Bitki']*(len(M)-k0_);YB=t
-for ad,x,y,b in(('Mese',-9,19,1.55),('Mese',-6,22,1.3),('Mese',31,17,1.35),('Cam1',38,30,1.1),('Cam2',41,-6,1.15),('Cam1',40,-39,1.2),('Palm2',-3,-9.2,.95),('Palm3',12.5,9.5,.9),('Palm2',-38,34,1.),('Mese',36,-12,1.1)): dik2(ad,x,y,b,rg.random()*3,3 if ad=='Mese' else 2)
-for ad,x,y,b in(('Cali1',-.6,7.2,.8),('Cali2',-.9,-6.9,.7),('Pal1',4,6.6,.8),('Cali4',7,6.8,.8),('Pal2',9,8,.9),('Sabal1',-33,-37,1.),('Pal1',-36,30,1.),('Cali1',36,24,1.2),('Cali2',20,34,1.2),('Pal2',34,-34,1.1)): dik2(ad,x,y,b,rg.random()*3)
+for ad,x,y,b in(('Mese',-9,19,1.55),('Mese',-6,22,1.3),('Mese',31,17,1.35),('Cam1',38,30,1.1),('Cam2',41,-6,1.15),('Cam1',40,-39,1.2),('Palm2',-3,-9.2,.95),('Palm3',12.5,9.5,.9),('Palm2',-38,34,1.),('Mese',36,-12,1.1),('Cam1',15.5,4,1.25),('Cam2',19,9.5,1.35),('Cam1',14.5,13,1.15),('Cam2',24,3.5,1.3),('Cam1',27,11,1.4),('Mese',13,19,1.45),('Palm3',12.8,-.5,.85),('Palm2',17,16,1.05),('Cam2',30,-4,1.35),('Cam1',35,-19,1.25),('Mese',12,-19.5,1.2),('Palm2',9.5,-10.5,.8)): dik2(ad,x,y,b,rg.random()*3,3 if ad=='Mese' else 2)
+for ad,x,y,b in(('Cali1',-.6,7.2,.8),('Cali2',-.9,-6.9,.7),('Pal1',4,6.6,.8),('Cali4',7,6.8,.8),('Pal2',9,8,.9),('Sabal1',-33,-37,1.),('Pal1',-36,30,1.),('Cali1',36,24,1.2),('Cali2',20,34,1.2),('Pal2',34,-34,1.1),('Pal1',-.8,3.4,.55),('Cali4',-1.2,-3.1,.55),('Pal2',11.5,7.2,1.1),('Pal1',12.6,3,1.2),('Sabal1',14,9,1.1),('Cali1',16,1.5,1.2),('Cali2',18,12,1.3),('Pal2',22,7,1.2),('Pal1',-8,16.6,.8),('Pal2',-11,20.5,.9),('Cali4',-4,20,1.),('Pal1',14.5,-17.5,.9),('Cali1',36,-23,1.3)): dik2(ad,x,y,b,rg.random()*3)
 # avlunun otları: çakılın kenarında, direk diplerinde ve kenarda sık; ortada seyrek ve alçak
 r_=np.random.default_rng(44);say=0
 while say<190:

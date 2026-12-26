@@ -19,8 +19,8 @@ def cok(ad,L,x0,z0,w,h):                                                        
     for s in(-1,1):
         R=L if s<0 else L[::-1];c=(.5,.5);n=len(R)
         for i in range(n):
-            T=[c,R[i],R[(i+1)%n]];q([(x0+w*(u if s<0 else 1-u) if ad!='Lake' else x0+w*u,s*.012,z0+h*(1-v)) for u,v in(T if s<0 else [(1-a if ad!='Lake' else a,b) for a,b in T])],[bol(ad,u if (s<0 or ad=='Lake') else u,v) for u,v in T]) if s<0 or ad=='Lake' else q([(x0+w*(1-u),.012,z0+h*(1-v)) for u,v in(c,L[(i+1)%n],L[i])][::-1][::-1],[bol(ad,u,v) for u,v in(c,L[(i+1)%n],L[i])][::-1][::-1])
+            T=[c,R[i],R[(i+1)%n]];q([(x0+w*(u if s<0 else 1-u) if ad!='Lake' else x0+w*u,s*(.012 if ad!='Lake' else .046),z0+h*(1-v)) for u,v in(T if s<0 else [(1-a if ad!='Lake' else a,b) for a,b in T])],[bol(ad,u if (s<0 or ad=='Lake') else u,v) for u,v in T]) if s<0 or ad=='Lake' else q([(x0+w*(1-u),.012,z0+h*(1-v)) for u,v in(c,L[(i+1)%n],L[i])][::-1][::-1],[bol(ad,u,v) for u,v in(c,L[(i+1)%n],L[i])][::-1][::-1])
 def kol(w,ren='pas'): bo((0,0,.12),(w+.12,0,.12),.018,ren,6);ku((.01,0,.10),(.02,.06,.40),ren);bo((.01,0,.30),(w*.75,0,.13),.010,ren,5);[bo((x_,0,.12),(x_,0,.0),.006,'pas',4) for x_ in(.16+w*.14,.10+w*.86)]
 el=[(.5+.5*math.cos(-t),.5+.5*math.sin(-t)) for t in np.linspace(0,2*math.pi,29)[:-1]];kr=[(0,.14),(0,.86),(.10,.90),(.12,1),(.88,1),(.90,.90),(1,.86),(1,.14),(.90,.10),(.88,0),(.12,0),(.10,.10)]
 cok('Fuel',[(0,0),(0,1),(1,1),(1,0)],.12,-.72,.94,.72);kol(.94);yaz_('SM_DV_TbFuel');cok('Open',el,.12,-.50,.66,.50);kol(.66);yaz_('SM_DV_TbOpen');cok('Coffee',kr,.12,-.62,.82,.62);kol(.82);yaz_('SM_DV_TbCoffee')
-cok('Lake',[(.0,.16),(.02,.95),(.80,.80),(.99,.44),(.80,.02)],-.45,1.30,.95,.47);ku((0,.03,.95),(.11,.05,2.1),'ahsap');yaz_('SM_DV_TbLake');print(Y)
+cok('Lake',[(.0,.16),(.02,.95),(.80,.80),(.99,.44),(.80,.02)],-.45,1.30,.95,.47);ku((0,0,.95),(.10,.085,2.1),'ahsap');yaz_('SM_DV_TbLake');print(Y)
