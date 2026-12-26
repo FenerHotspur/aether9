@@ -149,3 +149,69 @@ if 'Yer' in AR:                                                               # 
     for y0,y1,a0,a1 in((-HW-.02,-HW,1268,1030),(HW,HW+.02,1268,1030),(-HW,HW,1268,1262)): kutu(s,(X3(a0),y0,Z3(425)),(X3(a1),y1,Z3(405)),{},'etek')
     for i in range(8): t=(i+.25)/8.2;a=625+(1035-625)*t;b=905-(905-440)*t;kutu(s,(X3(a+30),-IW,Z3(b)-.03),(X3(a-26),IW,Z3(b)),{'z+':'baklava'},'galv')
     s.yaz('SM_HV_MkMerdiven');s.V,s.F,s.U=[],[],[]
+if 'Cev' in AR:                                                               # hoparlör ve siren direği, sarı duba, beton tekerlek durdurucu, ahşap bariyer (paftalar 19, 20)
+    s=bas('MkCev',2048);D_=cv2.imread(M_+'19_siren_diregi.jpg');B_=cv2.imread(M_+'20_duba_bariyer.jpg')
+    s.koy('boru',kes(D_,272,860,306,1240,150,1500),0,0,120);s.koy('kaide',kes(D_,160,1346,394,1400,600,140),160,0,235);s.koy('kutuF',kes(D_,1162,856,1262,984,300,384),160,150,130);s.koy('kutuY',kes(D_,660,856,712,984,156,384),470,150,130);s.koy('govde',kes(D_,244,140,334,200,330,220),640,150,120);s.koy('dis',kes(D_,572,232,690,350,360,360),980,0,150)
+    s.koy('ic',kes(D_,1444,1112,1670,1346,400,414),1350,0,190);s.koy('cam',kes(D_,260,70,318,128,200,200),1760,0,60);s.koy('duba',kes(B_,152,268,264,826,260,1290),160,550,130);s.koy('kub',kes(B_,170,234,246,258,200,64),430,550,220);s.koy('flans',kes(B_,118,848,296,866,400,42),430,620,170)
+    s.koy('betY',kes(B_,972,264,1606,370,1300,217),430,680,235);s.koy('betU',kes(B_,972,450,1606,520,1300,144),430,905,235);s.koy('betE',kes(B_,985,760,1056,880,150,254),1740,680,235);s.koy('tahta',kes(B_,1762,502,1984,566,900,260),430,1060,200);s.koy('tahta2',kes(B_,1762,722,1984,776,900,220),430,1330,200);s.koy('ayak',kes(B_,1758,580,1768,840,40,800),1400,1060,150);s.koy('flas',kes(B_,1908,398,1968,456,200,200),1460,1060,70);s.koy('arka',kes(B_,1768,694,1940,712,580,64),1460,1280,210)
+    def torna(c,ax,prof,uv,n=16,ters=False,kap=()):                           # c'den ax boyunca (uzaklık, yarıçap); uv(açı, i) -> (ad,u,v)
+        a=np.array(ax,float);a/=np.linalg.norm(a);e1=np.cross((0,0,1.) if abs(a[2])<.9 else (0,1.,0),a);e1/=np.linalg.norm(e1);e2=np.cross(a,e1);c=np.array(c,float)
+        f=lambda i,j:tuple(c+a*prof[i][0]+prof[i][1]*(e1*math.cos(2*math.pi*j/n)+e2*math.sin(2*math.pi*j/n)))
+        for i in range(len(prof)-1):
+            for j in range(n):
+                Q=[(i,j),(i,j+1),(i+1,j+1),(i+1,j)];P=[f(*k) for k in Q];T_=[s.u(*uv(2*math.pi*k[1]/n,k[0])) for k in Q];s.q(P[::-1] if ters else P,T_[::-1] if ters else T_)
+    ON=lambda ad,Z0,Z1,pr:(lambda t,i:(ad,.5+.48*math.cos(t),1-min(max((pr[i][0]-Z0)/(Z1-Z0),0),1)*.98-.01))     # öne bakan resim iki yana da sarılır
+    zs=lambda b:(1408-b)/302.
+    # ---- direk
+    kutu(s,(-.40,-.40,0),(.40,.40,.29),{k:'kaide' for k in('x-','x+','y-','y+')}|{'z+':'beton'});kutu(s,(-.28,-.28,.29),(.28,.28,.315),{},'pas')
+    for a in(-.22,.22):
+        for b in(-.22,.22): s.boru([(a,b,.30),(a,b,.42)],.018,'pas',6);s.boru([(a,b,.32),(a,b,.36)],.036,'pas',6)
+    P1=[(.31,.076),(zs(652),.076)];torna((0,0,0),(0,0,1),P1,ON('boru',.31,3.4,P1),12);P2=[(zs(620),.062),(zs(228),.062)];torna((0,0,0),(0,0,1),P2,ON('boru',1.6,4.0,P2),12)
+    for b in(626,644): s.boru([(0,0,zs(b)-.02),(0,0,zs(b)+.02)],.125,'galv',14)
+    for k in range(8): t=k*math.pi/4;s.boru([(.10*math.cos(t),.10*math.sin(t),zs(654)),(.10*math.cos(t),.10*math.sin(t),zs(616))],.010,'pas',5)
+    for b in(408,565,762,1130): s.boru([(0,0,zs(b)-.02),(0,0,zs(b)+.02)],.090,'galv',10)
+    for t in range(4):
+        i0=len(s.V);s.q([(.07,-.008,.315),(.19,-.008,.315),(.10,-.008,.52),(.07,-.008,.52)],[s.u('galv',.5,.5)]*4);s.q([(.07,.008,.315),(.07,.008,.52),(.10,.008,.52),(.19,.008,.315)],[s.u('galv',.5,.5)]*4);dondur(s,i0,(0,0,0),'z',t*math.pi/2)
+    # kutu arkada (+Y), kablo solda
+    kutu(s,(-.165,.11,zs(984)),(.165,.33,zs(856)),{'y+':'kutuF','x-':'kutuY','x+':'kutuY'},'galv')
+    for b in(866,974): kutu(s,(-.20,.07,zs(b)-.025),(.20,.11,zs(b)+.025),{},'pas')
+    s.boru([(0,.22,zs(856)),(0,.20,zs(800)),(0,.11,zs(740)),(0,.13,zs(640)),(0,.095,zs(560)),(0,.090,zs(360)),(0,.14,zs(335))],.020,'galv',7);s.boru([(0,.22,zs(984)),(0,.20,zs(1050)),(0,.10,zs(1110)),(0,.10,zs(1230)),(0,.20,.32)],.018,'galv',7)
+    kutu(s,(-.095,-.095,zs(328)),(.095,.095,zs(258)),{},'galv')
+    # dört hoparlör
+    H_=[(.0,.068),(.10,.068),(.16,.078),(.25,.102),(.33,.140),(.40,.195),(.43,.232)]
+    for k in range(4):
+        t=math.pi/4+k*math.pi/2;d=np.array((math.cos(t),math.sin(t),0));c=d*.30+np.array((0,0,zs(288)))
+        torna(c,d,H_,lambda a,i:('dis',1-(H_[i][0]/.43)*.96-.02,.5+.46*math.cos(a)*(H_[i][1]/.232)),18);I_=[(.42,.226),(.38,.175),(.31,.120),(.20,.080),(.12,.06)];R_i=lambda a,i:('ic',.5+.48*math.cos(a)*I_[i][1]/.226,.5+.48*math.sin(a)*I_[i][1]/.226);torna(c,d,I_,R_i,18)
+        torna(c,d,[(.43,.232),(.42,.226)],lambda a,i:('galv',.5,.5),18);torna(c,d,[(.12,.045),(.34,.040),(.352,.028),(.352,.001)],lambda a,i:('kaide',.3+.2*math.cos(a),.4),10);torna(c,d,[(0,.001),(0,.068)],lambda a,i:('galv',.5+.3*math.cos(a),.5),12)
+        for g in(-1,1): n_=np.array((-d[1],d[0],0))*g*.085;s.boru([tuple(d*.08+n_*.6+np.array((0,0,zs(288)))),tuple(d*.38+n_+np.array((0,0,zs(288))))],.014,'galv',5)
+        s.boru([tuple(d*.34+np.array((0,0,zs(312)))),tuple(d*.24+np.array((0,0,zs(338)))),tuple(d*.08+np.array((0,0,zs(345))))],.008,'koyu',5)
+    # siren gövdesi ve kafesli lamba
+    G=[(zs(228),.085),(zs(206),.085)];torna((0,0,0),(0,0,1),G,lambda a,i:('galv',.5+.4*math.cos(a),.5),14);G2=[(zs(206),.085),(zs(206),.162),(zs(199),.162),(zs(199),.150),(zs(142),.150),(zs(142),.162),(zs(134),.162),(zs(134),.02)];torna((0,0,0),(0,0,1),G2,ON('govde',zs(206),zs(134),G2),20)
+    L_=[(zs(134),.100),(zs(100),.100),(zs(80),.090),(zs(68),.060),(zs(63),.002)];torna((0,0,0),(0,0,1),L_,ON('cam',zs(134),zs(63),L_),16)
+    for k in range(8): t=k*math.pi/4;s.boru([(r*math.cos(t),r*math.sin(t),z) for r,z in((.115,zs(134)),(.115,zs(92)),(.10,zs(70)),(.055,zs(56)),(0,zs(53)))],.006,'galv',4)
+    for b,r in((108,.115),(82,.110)): s.boru([(r*math.cos(t),r*math.sin(t),zs(b)) for t in np.linspace(0,2*math.pi,17)],.006,'galv',4)
+    s.yaz('SM_HV_MkSiren',False);s.V,s.F,s.U=[],[],[]
+    # ---- duba: 105 cm, 18 cm; flanş ve altı cıvata
+    K_1=[(.03,.09),(.985,.09)];torna((0,0,0),(0,0,1),K_1,ON('duba',.03,.985,K_1),20);K_2=[(.985,.09),(1.01,.082),(1.035,.060),(1.05,.001)];torna((0,0,0),(0,0,1),K_2,lambda a,i:('kub',.5+.45*math.cos(a)*K_2[i][1]/.09,.5+.45*math.sin(a)*K_2[i][1]/.09),20);K_3=[(0,.15),(.025,.15),(.03,.142),(.03,.088)];torna((0,0,0),(0,0,1),K_3,lambda a,i:('flans',.5+.48*math.cos(a),(.9,.4,.2,.05)[i]),20)
+    for k in range(6): t=k*math.pi/3;p=(.122*math.cos(t),.122*math.sin(t));s.boru([(*p,.03),(*p,.052)],.016,'pas',6);s.boru([(*p,.03),(*p,.066)],.008,'pas',5)
+    s.yaz('SM_HV_MkDuba',False);s.V,s.F,s.U=[],[],[]
+    # ---- beton durdurucu: 180 x 25 x 20, kesiti eğik omuzlu; iki demir halka
+    kes_=[(-.125,0),(.125,0),(.125,.05),(.075,.20),(-.075,.20),(-.125,.05)];n=6;X0,X1=-.90,.90
+    for i in range(1,n):
+        (y0,z0),(y1,z1)=kes_[i],kes_[(i+1)%n];ad,v0,v1=('betU',.95,.05) if i==3 else ('betY',1-z0/.2,1-z1/.2);W_=[(X0,y0,z0),(X1,y0,z0),(X1,y1,z1),(X0,y1,z1)];T_=[(0,v0),(1,v0),(1,v1),(0,v1)];s.q(W_[::-1],[s.u(ad,*t) for t in T_][::-1])
+    for x,g in((X0,1),(X1,-1)): W_=[(x,y,z) for y,z in kes_];T_=[(.5+y/.26*g*-1,1-z/.2*.96-.02) for y,z in kes_];s.q(W_ if g<0 else W_[::-1],[s.u('betE',*t) for t in (T_ if g<0 else T_[::-1])])
+    for x in(-.50,.50): s.boru([(x+.07*math.cos(t),0,.19+.085*math.sin(t)) for t in np.linspace(0,math.pi,9)],.009,'pas',6)
+    s.yaz('SM_HV_MkBeton',False);s.V,s.F,s.U=[],[],[]
+    # ---- bariyer: 120 x 60 x 95; açılır A ayak, dört tahta, çakar
+    for g in(-1,1):
+        y=lambda z:g*(.30-.27*z/.93)
+        for x in(-.52,.52):
+            i0=len(s.V);kutu(s,(x-.022,-.006,0),(x+.022,.006,.97),{'y-':'ayak','y+':'ayak'},'galv');kutu(s,(x-.022*(1 if x>0 else -1)-.005,-.022,0),(x-.022*(1 if x>0 else -1)+.005,.022,.97),{},'galv');dondur(s,i0,(0,0,0),'x',g*math.atan2(.27,.93));s.V[i0:]=[(p[0],p[1]+g*.30,p[2]) for p in s.V[i0:]]
+        for z,h,ad in((.72,.19,'tahta'),(.26,.16,'tahta2')):
+            i0=len(s.V);oy='y-' if g<0 else 'y+'
+            for x0,x1 in((-.60,0),(0,.60)): kutu(s,(x0,-.012 if g>0 else -.030,z),(x1,.030 if g>0 else .012,z+h),{oy:ad,'y+' if g<0 else 'y-':'arka'},'arka')
+            for x in(-.52,.52): [s.boru([(x,g*.030,z+h*v),(x,g*.038,z+h*v)],.012,'pas',6) for v in(.22,.78)]
+            dondur(s,i0,(0,0,0),'x',g*math.atan2(.27,.93)*1.);s.V[i0:]=[(p[0],p[1]+g*.30,p[2]) for p in s.V[i0:]]
+    s.boru([(-.54,0,.945),(.54,0,.945)],.010,'pas',6);kutu(s,(.30,-.035,.955),(.42,.035,1.06),{},'sari')
+    for g in(-1,1): torna((.36,0,1.145),(0,g,0),[(0,.085),(.030,.083),(.042,.070),(.046,.001)],lambda a,i:('flas',.5+.47*math.cos(a)*(1,.97,.8,0)[i],.5+.47*math.sin(a)*(1,.97,.8,0)[i]),20)
+    s.yaz('SM_HV_MkBariyer');s.V,s.F,s.U=[],[],[]
