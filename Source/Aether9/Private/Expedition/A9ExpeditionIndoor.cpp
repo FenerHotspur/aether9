@@ -2,6 +2,7 @@
 // Oda gerçek yerinde durur: camlardan gerçek üs ve rampadaki gerçek roket görünür. Oyuncu içerideyken binanın dış modeli gizlenir. Işık: Tools/a9_oda_pisir.py.
 // 0: ATEŞLEME ODASI 1 (Tools/a9_ao_oda.py), görev kontrolün üst katı. 1: YEMEKHANE (Tools/a9_ym_yemek.py), postane binası.
 // 2: YATAKHANE 14-B, 6. ODA (Tools/a9_yk_oda.py): Thomas'ın kalkıştan önceki odası; telefondan evi aranır (Documentation/USSUN_HIKAYESI.md).
+// 8: LOKANTA (Tools/a9_ln_oda.py), Port Halcyon'un ana caddesi; dışı SM_KB_Lokanta (A9ExpeditionTown.cpp).
 // 7: evin üst katı (Tools/a9_eu_ev_ust.py); yalnız merdivenden.
 // 6: THOMAS'IN EVİ, alt kat (Tools/a9_ei_ev_ici.py); dışı A9ExpeditionHome.cpp.
 // 5: MÜRETTEBAT BARI (Tools/a9_br_bar.py): lojmanın sokak yanındaki kapısı.
@@ -41,7 +42,8 @@ namespace
 		{ TEXT("SM_LB_Oda"), TEXT("SW_LB_Oda"), 0.36f, FVector(81.0, 95.0, 0.14), -90.0, FBox2D(FVector2D(79.5, 85.4), FVector2D(82.5, 86.6)), FVector(81.0, 84.1, 0.0), -90.0, FVector2D(6.5, 0.0), 180.0, FBox2D(FVector2D(7.55, -1.95), FVector2D(9.0, 1.95)), A9Acoustics::ERoom::Hall },
 		{ TEXT("SM_BA_Oda"), TEXT("SW_BA_Oda"), 0.40f, FVector(62.0, 154.3, 0.14), 0.0, FBox2D(FVector2D(55.8, 156.02), FVector2D(56.8, 156.96)), FVector(54.6, 156.49, 0.0), 180.0, FVector2D(-3.85, 2.10), -28.0, FBox2D(FVector2D(-5.4, 1.72), FVector2D(-4.42, 2.66)), A9Acoustics::ERoom::Briefing },
 		{ TEXT("SM_EI_Oda"), TEXT("SW_EI_Oda"), 0.36f, FVector(200.0, 7600.0, 1.35), 90.0, FBox2D(FVector2D(199.45, 7599.0), FVector2D(200.55, 7599.75)), FVector(200.0, 7598.2, 0.0), 270.0, FVector2D(1.0, 0.0), -25.0, FBox2D(FVector2D(-1.0, -0.46), FVector2D(0.42, 0.46)), A9Acoustics::ERoom::Briefing },
-		{ TEXT("SM_EU_Oda"), TEXT("SW_EI_Oda"), 0.22f, FVector(200.0, 7600.0, 4.45), 90.0, FBox2D(FVector2D(-999.0, -999.0), FVector2D(-998.0, -998.0)), FVector(200.0, 7598.2, 0.0), 270.0, FVector2D(7.25, -0.25), 180.0, FBox2D(FVector2D(6.55, 0.30), FVector2D(7.5, 1.18)), A9Acoustics::ERoom::Briefing } };
+		{ TEXT("SM_EU_Oda"), TEXT("SW_EI_Oda"), 0.22f, FVector(200.0, 7600.0, 4.45), 90.0, FBox2D(FVector2D(-999.0, -999.0), FVector2D(-998.0, -998.0)), FVector(200.0, 7598.2, 0.0), 270.0, FVector2D(7.25, -0.25), 180.0, FBox2D(FVector2D(6.55, 0.30), FVector2D(7.5, 1.18)), A9Acoustics::ERoom::Briefing },
+		{ TEXT("SM_LN_Oda"), TEXT("SW_YM_Oda"), 0.34f, FVector(182.7, 12067.0, 0.14), 90.0, FBox2D(FVector2D(186.05, 12067.6), FVector2D(186.95, 12068.7)), FVector(187.6, 12068.15, 0.0), 0.0, FVector2D(1.15, -2.15), 90.0, FBox2D(FVector2D(0.70, -4.0), FVector2D(1.60, -2.72)), A9Acoustics::ERoom::Mess } };
 	int32 Inside = -1;                                                         // oyuncunun içinde olduğu oda: yer ve yürüme kuralı onunkidir
 	constexpr double Tier = 0.54, TierX = -3.6;
 
@@ -99,7 +101,7 @@ namespace
 	uint32 HostSaid = 0;
 	/** Asansör: giriş holünün arka duvarı ile ateşleme odasının arka kapısı arasında. */
 	const FBox2D LiftBox(FVector2D(-8.4, -1.80), FVector2D(-7.42, 1.80));
-	constexpr int32 Lobby = 4, Firing = 0, Bar = 5, House = 6, Upstairs = 7;
+	constexpr int32 Lobby = 4, Firing = 0, Bar = 5, House = 6, Upstairs = 7, Diner = 8;
 	const FBox2D StairBox(FVector2D(3.0, 0.22), FVector2D(3.46, 1.08));       // evin merdiveninin dibi
 	const FVector2D FountainAt(-6.55, -5.36);
 	bool MoonDay() { const int32 D = A9Media::Today(); return D == 19690720 || D == 19690721; }
@@ -207,6 +209,13 @@ namespace A9Base
 				|| In(1.2, 3.0, 4.36, 5.3) || In(1.85, 2.45, 3.70, 4.30) || In(4.05, 4.35, 2.6, 5.3) || In(2.13, 4.35, 1.25, 1.52)                                                                                             // çalışma odası
 				|| In(7.7, 9.48, -5.3, -4.68) || In(9.84, 10.5, -4.46, -2.55) || In(7.68, 8.42, -2.22, -1.5) || In(8.60, 9.60, -2.92, -2.18) || In(8.90, 9.28, -3.38, -2.92) || In(9.62, 10.05, -2.72, -2.30));      // mutfak
 		}
+		if (Inside == Diner)
+		{
+			if (P.Y < -2.92 + Grow && !(FMath::Abs(P.X - 1.15) < 0.40 && P.Y > -3.3)) { return false; }
+			for (int32 i = 0; i < 7; ++i) { if (FVector2D::Distance(P, FVector2D(-4.0 + 1.02 * i, 0.20)) < 0.19 + Grow * 0.7) { return false; } }
+			for (const double B : { -4.05, -1.62, 3.75 }) { if (In(B - 1.12, B + 1.12, -3.0, -1.86)) { return false; } }        // kırmızı bölmeler
+			return !(FMath::Abs(P.X) > 5.36 - Grow || P.Y > 2.96 - Grow || In(-4.66, 3.46, 0.60, 1.24) || In(-4.76, 3.76, 2.36, 3.0) || In(3.86, 4.66, 2.24, 3.0) || In(4.74, 5.4, -1.02, -0.08) || In(1.84, 2.20, -2.90, -2.54));      // tezgâh, arka hat, buzdolabı, müzik kutusu, askılık
+		}
 		if (Inside == Bar)
 		{
 			if (P.X < -4.62 + Grow && !(FMath::Abs(P.Y - 2.19) < 0.44 && P.X > -5.2)) { return false; }
@@ -313,6 +322,7 @@ void AA9ExpeditionController::ClearIndoor()
 	TableNow = -1; TableRest = 4.f;
 	Inside = -1;
 	IndoorTurn.Reset(); IndoorWant = -1;
+	if (DinerShell) { DinerShell->SetVisibility(true); }
 	for (UStaticMeshComponent* H : { ControlHouse.Get(), ArchiveFront.Get(), MessHouse.Get(), DormHouse.Get() }) { if (H) { H->SetVisibility(true); } }
 }
 
@@ -324,7 +334,8 @@ void AA9ExpeditionController::PassIndoor(int32 Which)
 	if (Which >= 0 && Which < UE_ARRAY_COUNT(Indoor)) { Inside = Which; BuildIndoor(); }
 	if (Inside >= 0)
 	{
-		if (UStaticMeshComponent* H = Inside == 0 || Inside == 3 || Inside == Lobby ? ControlHouse.Get() : Inside == 1 ? MessHouse.Get() : DormHouse.Get()) { H->SetVisibility(false); }
+		if (Inside == Diner) { if (!AtTown()) { BuildTown(); } if (DinerShell) { DinerShell->SetVisibility(false); } }
+		else if (UStaticMeshComponent* H = Inside == 0 || Inside == 3 || Inside == Lobby ? ControlHouse.Get() : Inside == 1 ? MessHouse.Get() : DormHouse.Get()) { H->SetVisibility(false); }
 		if (ArchiveFront && Inside == 3) { ArchiveFront->SetVisibility(false); }
 		if (Inside == House || Inside == Upstairs) { if (!AtHome()) { BuildHome(); } if (HomePart.IsValidIndex(5) && HomePart[5]) { HomePart[5]->SetVisibility(false); } }      // pencereden evin kendi tarlası görünür
 		const bool bLift = Was == Firing && Inside == Lobby, bDown = Was == Upstairs && Inside == House;
@@ -881,6 +892,13 @@ void AA9ExpeditionController::LayIndoor()
 		Box(0.0, 7.6, -5.4, 5.4, -0.4, 0.0); Box(7.6, 10.6, -5.4, -1.4, -0.4, 0.0); Box(-0.2, 0.1, -5.4, 5.4, 0.0, 2.9); Box(0.0, 10.6, -5.6, -5.3, 0.0, 2.9); Box(1.90, 7.5, 1.15, 1.25, 0.0, 2.9);
 		Box(1.57, 2.83, -3.67, -3.03, 0.40, 0.465); Box(1.22, 2.98, 4.37, 5.19, 0.70, 0.778); Box(8.60, 9.60, -2.92, -2.18, 0.70, 0.753); Box(7.7, 9.48, -5.3, -4.68, 0.80, 0.905);
 		Lay = { { TEXT("SM_SL_Kupa"), FVector(9.28, -2.36, 0.80), 40.0 }, { TEXT("SM_SL_Kupa"), FVector(1.72, -3.20, 0.515), 120.0 } };
+	}
+	else if (Inside == Diner)
+	{
+		Box(-5.4, 5.4, -3.0, 3.0, -0.4, 0.0); Box(-5.7, -5.4, -3.0, 3.0, 0.0, 2.7); Box(5.4, 5.7, -3.0, 3.0, 0.0, 2.7); Box(-5.4, 5.4, 3.0, 3.3, 0.0, 2.7); Box(-5.4, 5.4, -3.3, -3.0, 0.0, 2.7);
+		Box(-4.62, 3.42, 0.62, 1.22, 0.0, 1.03); Box(-4.7, 3.7, 2.38, 3.0, 0.0, 0.935);
+		for (const double B : { -4.05, -1.62, 3.75 }) { Box(B - 0.37, B + 0.37, -2.95, -1.86, 0.70, 0.7515); }
+		Lay = { { TEXT("SM_SL_Kupa"), FVector(-2.35, 0.84, 1.076), 70.0 }, { TEXT("SM_SL_Kupa"), FVector(-0.42, 0.80, 1.076), 200.0 }, { TEXT("SM_SL_Kupa"), FVector(3.62, -2.18, 0.798), 30.0 }, { TEXT("SM_SL_Kupa"), FVector(-1.75, -2.10, 0.798), 140.0 } };
 	}
 	else if (Inside == Bar)
 	{

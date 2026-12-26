@@ -72,6 +72,13 @@ boru([(0.,-9.2,6.1),(0.,-4,5.75),(0.,0,5.62),(0.,4,5.75),(0.,9.2,6.1)],.013,'koy
 ku((0,0,5.0),(.30,.30,1.02),'sari')
 for a in range(4): n=len(V);yuz('isik',-.17,.17,-.165,4.49,5.51);c,s=math.cos(a*math.pi/2),math.sin(a*math.pi/2);V[n:]=[(p[0]*c-p[1]*s,p[0]*s+p[1]*c,p[2]) for p in V[n:]]
 bo((0,0,5.5),(0,0,5.63),.02,'koyu',5)
+# park yerleri: ağarmış beyaz çizgiler ve sayaçlar (sahibin cadde resmi)
+def sayac_(): tor((0,0,0),(0,0,1),[(0,.12),(.03,.12),(.05,.035),(1.02,.030),(1.03,.055),(1.10,.075),(1.22,.080),(1.26,.066),(1.32,.088),(1.42,.090),(1.50,.066),(1.54,0)],'gri',12);ku((0,.082,1.41),(.10,.02,.07),'koyu');ku((0,.080,1.18),(.05,.02,.05),'koyu')
+for s in(1,-1):
+    for i in range(16):
+        x=-3.4+6.2*i
+        if any(a-.4<x<b+.4 for a,b in(((58,63),(70,75),(79,84),(101,106)) if s>0 else ((20,36),(41,46),(55,60),(89,130)))): continue
+        P=[(x-.05,s*4.75,.030),(x+.05,s*4.75,.030),(x+.05,s*7.45,.014),(x-.05,s*7.45,.014)];q(P if s>0 else P[::-1],[bol('beyaz',*t) for t in(((0,0),(1,0),(1,1),(0,1)) if s>0 else ((0,1),(1,1),(1,0),(0,0)))]);yer(sayac_,x+.9,s*7.98,0 if s<0 else math.pi)
 print('eşya',sum(len(f)-2 for f in F));yaz_('SM_KB_Esya')
 MT[0]='KB_ParkCim'                                                          # Halcyon Park'ın çimi: 1 m'lik kareler; ağaç gölgesi Tools/a9_ev_isik.py ParkCim kb ile pişer
 for i in range(52):

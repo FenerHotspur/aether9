@@ -560,6 +560,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> TownBeam;
 	FString TownText() const;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> TownPart;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> DinerShell;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UPointLightComponent>> TownLamp;
 	UPROPERTY(Transient) TObjectPtr<class UInstancedStaticMeshComponent> TownCars;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> ParkGreen;

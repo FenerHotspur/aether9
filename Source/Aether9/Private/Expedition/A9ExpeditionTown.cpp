@@ -7,6 +7,7 @@
 #include "Sound/SoundBase.h"
 #include "Sound/SoundAttenuation.h"
 #include "Kismet/GameplayStatics.h"
+#include "Camera/CameraComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -27,6 +28,8 @@ namespace
 	// Binanın ön yüzü y = 0'da ve -Y'ye bakar: soldakiler olduğu gibi, sağdakiler 180 derece dönük
 	const FTownPiece TownPieces[] = {
 		{ TEXT("SM_KB_Yol"), 0.0, 0.0, 0.0, 0.0, false, 0.f }, { TEXT("SM_KB_Esya"), 0.0, 0.0, 0.0, 0.0, true, 0.f }, { TEXT("SM_EV_Kasaba"), 0.0, 0.0, 0.0, 0.0, false, 0.f }, { TEXT("SM_KB_Kir"), 0.0, 0.0, 0.0, 0.0, false, 0.f },
+		// caddenin başındaki bitişik dükkânlar (Tools/a9_kb_carsi.py)
+		{ TEXT("SM_KB_CarsiA"), 4.6, 10.45, 0.01, 0.0, true, 0.f }, { TEXT("SM_KB_CarsiB"), 5.5, -10.45, 0.01, 180.0, true, 0.f }, { TEXT("SM_KB_CarsiC"), 27.7, 10.45, 0.01, 0.0, true, 0.f },
 		{ TEXT("SM_KB_Bakkal"), 20.0, 13.0, 0.0, 0.0, true, 0.f }, { TEXT("SM_KB_DukA"), 36.0, 10.45, 0.01, 0.0, true, 0.f }, { TEXT("SM_KB_DukB"), 48.0, 10.45, 0.01, 0.0, true, 0.f },
 		{ TEXT("SM_KB_Lokanta"), 67.0, 14.0, 0.0, 0.0, true, 0.f }, { TEXT("SM_KB_Motel"), 93.0, 19.0, 0.0, 0.0, true, 0.f },
 		{ TEXT("SM_KB_Tamir"), 28.0, -14.0, 0.0, 180.0, true, 0.f }, { TEXT("SM_KB_Benzin"), 48.0, -21.0, 0.0, 180.0, true, 0.f },
@@ -57,6 +60,7 @@ namespace
 	}
 	struct FTownBlock { double X0, X1, Y0, Y1; };
 	const FTownBlock TownSolid[] = {
+		{ -4.95, 14.15, 10.4, 22.0 }, { -4.05, 15.05, -22.0, -10.4 }, { 24.3, 31.15, 10.4, 19.6 },      // bitişik dükkânlar
 		{ 15.9, 24.1, 10.4, 23.2 }, { 31.2, 40.8, 10.45, 19.5 }, { 44.0, 52.0, 10.45, 19.5 }, { 61.3, 72.7, 13.95, 20.6 }, { 80.9, 105.2, 18.95, 24.3 },
 		{ 21.5, 34.5, -24.1, -18.9 }, { 26.8, 29.2, -19.0, -13.9 }, { 21.4, 23.1, -19.0, -13.9 }, { 33.0, 34.6, -19.0, -13.9 }, { 44.3, 51.7, -26.6, -20.95 }, { 68.0, 76.0, -19.5, -10.45 }, { 78.7, 88.3, -19.5, -10.45 },
 		{ 53.9, 54.9, 9.4, 10.4 }, { 46.2, 47.0, -15.8, -15.0 }, { 49.0, 49.8, -15.8, -15.0 }, { 44.3, 44.5, -15.5, -15.3 }, { 51.5, 51.7, -15.5, -15.3 }, { 76.8, 82.4, 13.0, 14.4 }, { 41.3, 41.9, 8.0, 8.6 }, { 22.6, 26.4, -20.6, -15.0 },
@@ -68,7 +72,7 @@ namespace
 		{ -28.60, -19.40, 15.00, 23.30 }, { -25.10, -23.00, 13.90, 15.00 }, { -52.70, -42.90, 14.20, 22.70 }, { -39.35, -39.15, 15.00, 15.20 }, { -39.35, -39.15, 17.60, 17.80 }, { -43.00, -39.10, 20.50, 22.70 }, { -75.60, -66.40, 15.00, 23.30 }, { -72.00, -69.90, 13.90, 15.00 }, { -99.10, -89.30, 14.20, 22.70 }, { -102.85, -102.65, 15.00, 15.20 }, { -102.85, -102.65, 17.60, 17.80 }, { -102.90, -99.00, 20.50, 22.70 }, { -26.70, -16.90, -22.70, -14.20 }, { -13.35, -13.15, -15.20, -15.00 }, { -13.35, -13.15, -17.80, -17.60 }, { -17.00, -13.10, -22.70, -20.50 }, { -49.60, -40.40, -23.30, -15.00 }, { -46.10, -44.00, -15.00, -13.90 }, { -72.10, -62.30, -22.70, -14.20 }, { -75.85, -75.65, -15.20, -15.00 }, { -75.85, -75.65, -17.80, -17.60 }, { -75.90, -72.00, -22.70, -20.50 }, { -96.60, -87.40, -23.30, -15.00 }, { -93.00, -90.90, -15.00, -13.90 } };      // son satırlar: Gardenia Lane evleri, basamakları ve sundurma direkleri
 	// Park etmiş arabalar: yer, yön (0 = eve doğru), boya
 	struct FTownCar { double X, Y, Yaw; int32 Paint; bool bSedan = false; };
-	const FTownCar TownParked[] = { { 13.0, 6.1, 180.0, 2 }, { 39.0, 6.1, 180.0, 5, true }, { 57.5, 6.1, 180.0, 0, true }, { 74.0, -6.1, 0.0, 3 }, { 92.0, -6.1, 0.0, 1, true }, { 62.6, 11.4, 90.0, 4 }, { 73.6, 12.6, 95.0, 4, true }, { 85.0, 14.6, 90.0, 1 }, { 97.0, 14.4, 88.0, 2, true }, { 101.2, 14.7, 91.0, 5 }, { 40.6, -24.0, 70.0, 7 },
+	const FTownCar TownParked[] = { { 13.0, 6.1, 180.0, 2 }, { 0.6, 6.1, 180.0, 1, true }, { 25.4, 6.1, 180.0, 4 }, { 7.0, -6.1, 0.0, 0 }, { 13.2, -6.1, 0.0, 3, true }, { 50.5, -6.1, 0.0, 2, true }, { 39.0, 6.1, 180.0, 5, true }, { 57.5, 6.1, 180.0, 0, true }, { 74.0, -6.1, 0.0, 3 }, { 92.0, -6.1, 0.0, 1, true }, { 62.6, 11.4, 90.0, 4 }, { 73.6, 12.6, 95.0, 4, true }, { 85.0, 14.6, 90.0, 1 }, { 97.0, 14.4, 88.0, 2, true }, { 101.2, 14.7, 91.0, 5 }, { 40.6, -24.0, 70.0, 7 },
 		{ -41.0, 16.6, 90.0, 3 }, { -101.0, 16.4, 90.0, 1, true }, { -27.0, -16.4, -90.0, 0, true }, { -51.6, -13.0, -90.0, 2 } };
 	const double TownPole[][3] = { { 2.0, 5.7, 0.0 }, { 42.4, 5.7, 0.0 }, { 64.0, 5.7, 0.0 }, { 96.0, 5.7, 0.0 }, { 16.0, -5.7, 0.0 }, { 49.0, -5.7, 0.0 }, { 80.0, -5.7, 0.0 }, { 110.0, -5.7, 0.0 }, { 95.5, -5.6, 1.0 }, { 123.4, -5.6, 1.0 } };      // üçüncü sayı 1: kobra lamba, sodyum
 }
@@ -136,6 +140,7 @@ void AA9ExpeditionController::BuildTown()
 		if (!C) { UE_LOG(LogA9Town, Error, TEXT("[A9] EKSIK MODEL: %s"), P.Mesh); continue; }
 		if (P.Cull > 0.f) { C->SetCullDistance(P.Cull); }
 		TownPart.Add(C);
+		if (FCString::Strcmp(P.Mesh, TEXT("SM_KB_Lokanta")) == 0) { DinerShell = C; }
 	}
 	if (UStaticMesh* CarMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_Vagon.SM_DV_Vagon"), nullptr, LOAD_NoWarn | LOAD_Quiet))
 	{
@@ -212,7 +217,7 @@ void AA9ExpeditionController::BuildTown()
 void AA9ExpeditionController::ClearTown()
 {
 	for (UStaticMeshComponent* C : TownPart) { if (C) { C->DestroyComponent(); } }
-	TownPart.Reset();
+	TownPart.Reset(); DinerShell = nullptr;
 	for (UPointLightComponent* L : TownLamp) { if (L) { L->DestroyComponent(); } }
 	TownLamp.Reset();
 	ClearTownCars();
