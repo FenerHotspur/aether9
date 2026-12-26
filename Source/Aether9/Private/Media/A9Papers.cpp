@@ -5,8 +5,6 @@
 #include "Engine/Texture2D.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
-#include "Gamepad/A9Gamepad.h"
-#include "Gamepad/A9PadGuide.h"
 #include "ImageUtils.h"
 #include "Language/A9Language.h"
 #include "Misc/FileHelper.h"
@@ -19,7 +17,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Papers, Log, All);
 
 namespace
 {
-	constexpr float Pw = 760.f, Ph = 1000.f, Side = 34.f, PhotoH = 356.f;                       // sayfa, 1920x1080 referans
+	constexpr float Pw = 760.f, Ph = 948.f, Side = 34.f, PhotoH = 356.f;                       // sayfa, 1920x1080 referans
 	FString PhotoPath(const FString& Name) { return FPaths::ProjectContentDir() / TEXT("Data/Media") / (Name + TEXT(".img")); }
 	FLinearColor Ink(uint8 R, uint8 G, uint8 B, float A) { FLinearColor C = FLinearColor::FromSRGBColor(FColor(R, G, B)); C.A = A; return C; }
 	/** "16 July 1969" -> 19690716 */
@@ -67,6 +65,9 @@ const TArray<A9Papers::FPaper>& A9Papers::All()
 	return List;
 }
 
+namespace { bool bReading = false; }
+bool A9Papers::Reading() { return bReading; }
+
 int32 A9Papers::Find(const FString& Id) { return All().IndexOfByPredicate([&](const FPaper& P) { return P.Id == Id; }); }
 
 TArray<FString> A9Papers::Check()
@@ -91,6 +92,7 @@ TArray<FString> A9Papers::Check()
 void UA9PaperWidget::Open(int32 InPaper)
 {
 	if (!A9Papers::All().IsValidIndex(InPaper)) { return; }
+	bReading = true;
 	Paper = InPaper; Page = 0; Shown = 0.f; Turned = 1.f;
 	Photo = FImageUtils::ImportFileAsTexture2D(PhotoPath(A9Papers::All()[Paper].Photo));
 	if (!Photo) { UE_LOG(LogA9Papers, Error, TEXT("[A9] EKSIK RESIM: %s"), *A9Papers::All()[Paper].Photo); }
@@ -110,6 +112,7 @@ void UA9PaperWidget::Open(int32 InPaper)
 void UA9PaperWidget::Close()
 {
 	Paper = -1;
+	bReading = false;
 	PhotoBrush.SetResourceObject(nullptr);
 	Photo = nullptr;
 	SetVisibility(ESlateVisibility::Collapsed);
@@ -148,7 +151,7 @@ int32 UA9PaperWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 	auto Serif = [](float Px) { return A9Type::Font(A9Type::EFace::Serif, Px * 0.75); };
 	auto Wide = [&](const FString& T, const FSlateFontInfo& F) { return static_cast<float>(M->Measure(T, F, 1.f).X); };
 	const float Half = FMath::Abs(1.f - 2.f * Turned), Fold = FMath::Max(Turned < 1.f ? Half : 1.f, 0.02f), Fresh = Turned < 0.5f ? 0.f : 1.f;       // sayfa çevrilirken daralır, açılırken yenisi görünür
-	const float W = Pw * Fold, X0 = 960.f - Pw * 0.5f, Y0 = (1080.f - Ph) * 0.5f - 14.f + (1.f - Ease) * 60.f;
+	const float W = Pw * Fold, X0 = 960.f - Pw * 0.5f, Y0 = 14.f + (1.f - Ease) * 60.f;
 	FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(), White, ESlateDrawEffect::None, FLinearColor(0.f, 0.f, 0.f, 0.72f * Ease));
 	for (int32 i = 6; i > 0; --i) { Rect(2, X0 - i * 3.f, Y0 - i * 2.f + 12.f, W + i * 6.f, Ph + i * 5.f, FLinearColor(0.f, 0.f, 0.f, 0.08f * Ease)); }
 	Rect(3, X0 + 5.f, Y0 + 5.f, Pw, Ph, Ink(0xB9, 0xAC, 0x8E, Ease));             // alttaki sayfalar
@@ -198,7 +201,7 @@ int32 UA9PaperWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 		}
 		const float Gap = 26.f, Col = (In - Gap) * 0.5f, End = Y0 + Ph - 40.f;
 		TArray<FLine> L;
-		float Px = 23.f, Row = 0.f;
+		float Px = 29.f, Row = 0.f;
 		int32 Max = 1;
 		for (; Px >= 19.f; Px -= 1.f)
 		{
@@ -212,10 +215,11 @@ int32 UA9PaperWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 			}
 			Row = Px * 1.27f;
 			Max = FMath::Max(1, FMath::FloorToInt32((End - Y - 6.f) / Row));
-			if (L.Num() <= Max * 2) { break; }
+			if (L.Num() <= Max * 2 - 1) { break; }
 		}
 		Px = FMath::Max(Px, 19.f);
-		const int32 Each = FMath::Clamp((L.Num() + 1) / 2, 1, Max);
+		int32 Each = FMath::Clamp((L.Num() + 1) / 2, 1, Max);
+		while (Each > 1 && Each < Max && L.IsValidIndex(Each - 1) && (L[Each - 1].bHead || L[Each - 1].T.IsEmpty())) { ++Each; }      // başlık sütunun dibinde yalnız kalmaz
 		Rect(6, X0 + Side + Col + Gap * 0.5f, Y + 6.f, 1.f, Each * Row, Ink(0x24, 0x21, 0x1E, A * 0.45f));
 		for (int32 i = 0; i < FMath::Min(L.Num(), Each * 2); ++i) { Text(L[i].T, Serif(L[i].bHead ? Px + 5.f : Px), X0 + Side + (i / Each) * (Col + Gap), Y + 4.f + (i % Each) * Row, 0.f, A); }
 		if (L.Num() > Each * 2) { static int32 Told = -1; if (Told != Paper * 100 + Page * 10 + Tongue) { Told = Paper * 100 + Page * 10 + Tongue; UE_LOG(LogA9Papers, Error, TEXT("[A9] GAZETE TASTI %s sayfa %d dil %d: %d satır"), *P.Id, Page, Tongue, L.Num() - Each * 2); } }
@@ -224,7 +228,5 @@ int32 UA9PaperWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 		Text(Note, Serif(Fit(Note, 16.f, In - 60.f)), X0 + Side, Y0 + Ph - 32.f, 0.f, A * 0.75f);
 		Text(FString::Printf(TEXT("%d / %d"), Page + 1, P.Pages.Num()), Serif(17.f), X0 + Pw - Side, Y0 + Ph - 33.f, 1.f, A * 0.75f);
 	}
-	FA9Pen Pen(Out, G, Layer + 8);
-	Pen.Prompt(A9Language::T(A9Gamepad::Prompt(UA9PadGuide::Gate(this, TEXT("Left / Right: Turn the page      Q: Put the paper down")))), Size.X * 0.5, Size.Y * 0.965, 15.0, FA9Pen::Ivory, FA9Pen::Amber);
 	return Layer + 12;
 }

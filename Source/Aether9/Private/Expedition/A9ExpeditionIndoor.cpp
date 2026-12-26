@@ -297,6 +297,7 @@ void AA9ExpeditionController::ReadPaper(int32 Which)
 		PaperReader->AddToViewport(12);
 	}
 	PaperReader->Open(PaperIs[Which]);
+	UA9SubtitleSubsystem::Clear(this, TEXT("yayin"));
 	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kayit"), 0.2f);
 }
 

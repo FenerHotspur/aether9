@@ -14,6 +14,8 @@ namespace A9Papers
 	struct FRow { TCHAR Kind = TEXT('P'); FString Said[3]; };                  // dil sırası A9Language ile aynı: İngilizce, Danca, Türkçe
 	struct FPaper { FString Id, Day, Name, Place, Photo; TArray<TArray<FRow>> Pages; int32 Date = 0; };
 	AETHER9_API const TArray<FPaper>& All();
+	/** Elde açık gazete var: o sırada yayının altyazısı sayfanın üstüne yazılmaz (ses sürer). */
+	AETHER9_API bool Reading();
 	AETHER9_API int32 Find(const FString& Id);
 	/** Sınama: hata listesi, boşsa her şey yerinde. */
 	AETHER9_API TArray<FString> Check();

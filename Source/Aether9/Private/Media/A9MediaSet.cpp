@@ -1,6 +1,7 @@
 // A9MediaSet.cpp
 
 #include "Media/A9MediaSet.h"
+#include "Media/A9Papers.h"
 
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
@@ -300,7 +301,7 @@ void UA9MediaSet::Show(float Dt)
 				Talk->Play(static_cast<float>(In));
 				const APlayerController* PC = GetWorld()->GetFirstPlayerController();
 				const bool bNear = PC && PC->PlayerCameraManager && FVector::Dist(PC->PlayerCameraManager->GetCameraLocation(), GetComponentLocation()) < 450.0;
-				if ((S.Shows[Now].Kind == TEXT('S') || S.Shows[Now].Kind == TEXT('A')) && Str > 0.5f && bNear)
+				if ((S.Shows[Now].Kind == TEXT('S') || S.Shows[Now].Kind == TEXT('A')) && Str > 0.5f && bNear && !A9Papers::Reading())
 				{
 					const int32 G = A9Language::Subtitles();
 					UA9SubtitleSubsystem::Say(this, TEXT("yayin"), A9Subs::EVoice::Radio, (S.Shows[Now].Kind == TEXT('A') ? A9Language::In(S.Shows[Now].Said, G) : S.Name) + TEXT(" / ") + A9Language::In(S.Shows[Now].bReal ? TEXT("ARCHIVE RECORDING") : TEXT("RECONSTRUCTION"), G), A9Language::In(S.Shows[Now].English, G), static_cast<float>(Wave[k]->GetDuration() - In));
