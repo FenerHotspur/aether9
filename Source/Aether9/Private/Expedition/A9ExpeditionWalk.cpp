@@ -5,6 +5,7 @@
 
 #include "Living/A9LivingMoon.h"
 #include "Async/ParallelFor.h"
+#include "Components/SpotLightComponent.h"
 #include "Gamepad/A9PadGuide.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -217,6 +218,7 @@ namespace
 	bool LakeWalk(const FVector& L) { return A9Base::ByLake(L.X, L.Y) && (A9Base::OnDock(L.X, L.Y) || A9Base::Shore(L.X, L.Y) > -0.7) && !InBlock(L, 66.55, -105.05, 0.05, 0.05, 0.42) && !InBlock(L, 66.35, -104.43, 0.18, 0.27, 0.12) && !InBlock(L, 54.9, -97.8, 0.10, 0.62, 0.25); }
 	bool OnRoad(const FVector& L) { return A9Base::InGarage(L.X, L.Y) || (L.X > 74.0 && L.X < 94.0 && L.Y > -46.8 && L.Y < -44.0) || (L.Y > -2.9 && L.Y < 4.2) || (L.X > 43.6 && L.X < 50.9) || (L.X > 51.0 && L.X < 96.0 && L.Y > 46.0 && L.Y < 83.0) || (L.X > 50.0 && L.X < 122.5 && L.Y > 121.0 && L.Y < 134.0) || (L.X > 95.5 && L.X < 102.5 && L.Y > -52.5 && L.Y < 0.0) || FVector::Dist2D(L, FVector(128.3, 124.5, 0.0)) < 8.7 || (L.X > 50.0 && L.X < 96.0 && L.Y > -52.0 && L.Y < -46.5) || FVector::Dist2D(L, FVector(47.25, 184.0, 0.0)) < 10.6 || (L.X > 103.0 && L.X < 172.0 && L.Y > 55.0 && L.Y < 90.0); }
 	const FVector AlarmPost(5.0, -20.62, 28.56);       // güverte korkuluğunun önünde
+	TAutoConsoleVariable<float> CVarBeam(TEXT("a9.Far"), 12000.f, TEXT("Araç farının ışık şiddeti, kandela."));
 	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
 	FVector Out(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
 	FVector2D ToArm(const FVector& P) { const FVector2D D = FVector2D(P.X, P.Y) - ArmP; return FVector2D(FVector2D::DotProduct(D, ArmU), FVector2D::DotProduct(D, ArmN)); }
@@ -703,6 +705,64 @@ void AA9ExpeditionController::TickPassing(bool bBlocked, float Dt)
 	if ((PassSay -= Dt) <= 0.f && Far < 60.0) { PassSay = 1.f; UE_LOG(LogA9Walk, Verbose, TEXT("[A9] GECEN ARABA %.1f m, yaklaşma %.1f m/s, oran %.4f, devir %.0f, ses %.3f"), Far, Closing, Shift, PassRpm, Near); }
 }
 
+USpotLightComponent* AA9ExpeditionController::AddBeam(USceneComponent* On, const FVector& At)
+{
+	USpotLightComponent* L = NewObject<USpotLightComponent>(this);
+	L->SetMobility(EComponentMobility::Movable);
+	L->SetupAttachment(On);
+	L->SetRelativeLocationAndRotation(Out(At) * 100.0, FRotator(-4.0, 0.0, 0.0));
+	L->SetIntensityUnits(ELightUnits::Candelas);
+	L->SetIntensity(0.f);
+	L->SetLightColor(FLinearColor(1.f, 0.84f, 0.60f));       // 1960'ların akkor sızdırmaz farı, yaklaşık 3000 K
+	L->SetAttenuationRadius(5200.f);
+	L->SetOuterConeAngle(34.f);
+	L->SetInnerConeAngle(9.f);
+	L->SetSourceRadius(12.f);
+	L->SetCastShadows(false);                                   // dört GB'lik kart: gölgesiz
+	L->RegisterComponent();
+	return L;
+}
+
+void AA9ExpeditionController::TickLamps(float Dt)
+{
+	const float Full = CVarBeam.GetValueOnGameThread();
+	const bool bDark = Dawn > 0.35f;
+	if (!bHeadlightsAsked) { bHeadlights = bDark; }
+	// Sürülen araç: kontakla yanar, L ile söner; telin ısınması 0,15 sn sürer.
+	LampHot = FMath::FInterpTo(LampHot, bDriving && bHeadlights && DriveStart > 0.3f ? 1.f : 0.f, Dt, 9.f);
+	if (LampHot > 0.004f && Van)
+	{
+		if (!DriveBeam || BeamOn != RideNow)
+		{
+			if (DriveBeam) { DriveBeam->DestroyComponent(); }
+			BeamOn = RideNow;
+			DriveBeam = AddBeam(Van, FVector(Rides[RideNow].Nose + 0.12, 0.0, RideNow == 1 || RideNow == 2 ? 1.0 : 0.78));
+		}
+		DriveBeam->SetIntensity(Full * LampHot * LampHot);
+	}
+	else if (DriveBeam) { DriveBeam->DestroyComponent(); DriveBeam = nullptr; BeamOn = -1; }
+	// Yoldan geçen araba
+	if (!Patrol) { return; }
+	const bool bNear = Camera && FVector::Dist(Camera->GetComponentLocation(), Patrol->GetComponentLocation()) < 12000.0;
+	if (bDark && bNear && !PassLamp[0])
+	{
+		for (int32 i = 0; i < 4; ++i)
+		{
+			const bool bRear = i > 1; const double Y = i % 2 ? 0.70 : -0.70;
+			PassLamp[i] = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_SL_Pilot"), Patrol, FTransform(FRotator(0.0, bRear ? 90.0 : -90.0, 0.0), Out(FVector(bRear ? -4.10 : 0.72, Y, bRear ? 0.72 : 0.70)) * 100.0, FVector(bRear ? 1.6 : 2.6)), false);
+			if (!PassLamp[i]) { continue; }
+			PassLamp[i]->SetCustomPrimitiveDataFloat(0, 1.f);
+			const FLinearColor C = bRear ? FLinearColor(1.1f, 0.04f, 0.02f) : FLinearColor(9.f, 7.2f, 4.6f);
+			PassLamp[i]->SetCustomPrimitiveDataFloat(1, C.R); PassLamp[i]->SetCustomPrimitiveDataFloat(2, C.G); PassLamp[i]->SetCustomPrimitiveDataFloat(3, C.B);
+		}
+	}
+	else if (!bDark && PassLamp[0]) { for (TObjectPtr<UStaticMeshComponent>& C : PassLamp) { if (C) { C->DestroyComponent(); C = nullptr; } } }
+	if (bDark && bNear) { if (!PassBeam) { PassBeam = AddBeam(Patrol, FVector(0.95, 0.0, 0.70)); PassBeam->SetIntensity(Full); } }
+	else if (PassBeam) { PassBeam->DestroyComponent(); PassBeam = nullptr; }
+	const bool bStop = PatrolV < PassWas - 0.2f * Dt || PatrolV < 0.3f;
+	for (int32 i = 2; i < 4; ++i) { if (PassLamp[i]) { PassLamp[i]->SetCustomPrimitiveDataFloat(1, bStop ? 5.5f : 1.1f); PassLamp[i]->SetCustomPrimitiveDataFloat(2, bStop ? 0.20f : 0.04f); } }
+}
+
 /** Üs çalışıyor: bir araba izleme istasyonu, ana yol, cadde ve hava alanı arasında döner. Hız sınırına uyar, dönüşte yavaşlar, önüne çıkana yol verir. */
 void AA9ExpeditionController::TickTraffic(float Dt)
 {
@@ -734,6 +794,7 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 	PatrolAt = FMath::Fmod(PatrolAt + PatrolV * Dt, Lap);
 	const FVector2D P = FVector2D(57.0, 325.0) + FVector2D(Front.X, -Front.Y).GetRotated(260.0);
 	Patrol->SetRelativeLocationAndRotation(FVector(P.X, P.Y, 0.145 + A9Base::GroundUp(Front.X, Front.Y)) * 100.0, FRotator(0.0, 260.0 - FMath::RadiansToDegrees(FMath::Atan2(Way.Y, Way.X)), 0.0));
+	TickLamps(Dt);
 	TickPassing(Want < Free * 0.5, Dt);
 }
 
@@ -1260,6 +1321,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		TickDrive(Dt, Pedal, Side, Held({ EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Right }));
 		if (CarSet && DriveStart > 0.f && Hit({ EKeys::R, EKeys::Gamepad_FaceButton_Top })) { CarSet->Toggle(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.7f); }
 		if (CarSet && CarSet->IsOn() && Hit({ EKeys::T, EKeys::Gamepad_DPad_Right })) { CarSet->NextPreset(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.8f, 0.8f); }
+		if (Hit({ EKeys::L, EKeys::Gamepad_DPad_Up })) { bHeadlights = !bHeadlights; bHeadlightsAsked = true; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.8f, 0.7f); }
 		if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_%d"), RideVoice[RideNow]), 0.8f); }
 		if (FMath::Abs(DriveV) < 0.4 && DriveStart > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { LeaveVan(); }
 		if (UA9PadGuide::Wants(this))
@@ -1270,6 +1332,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 				{ { EKeys::Gamepad_LeftX }, TEXT("A / D"), TEXT("Steer") },
 				{ { EKeys::Gamepad_FaceButton_Right }, TEXT("SPACE"), TEXT("Handbrake") },
 				{ { EKeys::Gamepad_LeftThumbstick }, TEXT("H"), TEXT("Horn") },
+				{ { EKeys::Gamepad_DPad_Up }, TEXT("L"), TEXT("Lights") },
 				{ { EKeys::Gamepad_FaceButton_Top }, TEXT("R"), TEXT("Radio") },
 				{ { EKeys::Gamepad_DPad_Right }, TEXT("T"), CarSet && CarSet->IsOn() ? TEXT("Next station") : TEXT("") },
 				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), FMath::Abs(DriveV) < 0.4 ? TEXT("Get out") : TEXT("") } }, 2);

@@ -606,6 +606,8 @@ void AA9ExpeditionController::BuildSite()
 		DormHouse = Place(TEXT("Blok"), 57.0, 145.0, 0.12, 90.0);
 		if (!DormHouse) { DormHouse = Place(TEXT("Lojman"), 57.0, 145.0, 0.12, 90.0); }
 		StopPassing();
+		for (TObjectPtr<UStaticMeshComponent>& C : PassLamp) { if (C) { C->DestroyComponent(); C = nullptr; } }
+		if (PassBeam) { PassBeam->DestroyComponent(); PassBeam = nullptr; }
 		Patrol = Place(TEXT("Vagon"), 45.6, 120.0, 0.145, 90.0);
 		if (UStaticMesh* CarMesh = LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + TEXT("SM_DV_Vagon")), nullptr, LOAD_NoWarn | LOAD_Quiet))
 		{

@@ -656,6 +656,13 @@ private:
 	/** Yoldan geçen araba: motoru, lastiği ve kornası arabadan gelir; uzaklık, Doppler ve duvar sesi değiştirir. */
 	void TickPassing(bool bBlocked, float Dt);
 	void StopPassing();
+	/** Araç lambaları: sürülen araçta tek hüzme (iki farın birleşik ışığı), yoldan geçen arabada hüzme, iki far, iki stop. Karanlıkta kendiliğinden yanar. */
+	void TickLamps(float Dt);
+	class USpotLightComponent* AddBeam(USceneComponent* On, const FVector& At);
+	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> DriveBeam;
+	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> PassBeam;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> PassLamp[4];
+	bool bHeadlights = false, bHeadlightsAsked = false; float LampHot = 0.f; int32 BeamOn = -1;
 	bool bDriving = false;
 	bool AtVan() const;
 	bool AtTruck() const;
