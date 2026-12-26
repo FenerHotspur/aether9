@@ -1,6 +1,7 @@
-# Üssün radyoları ve televizyonları. Hepsi CANLANDIRMADIR (reconstruction): o günün bilinen olaylarından yazılmış, yapay sesle okunmuştur; gerçek kayıt yoktur. Frekanslar temsilîdir.
+# Üssün radyoları ve televizyonları. S satırları CANLANDIRMADIR (reconstruction): o günün bilinen olaylarından yazılmış, yapay sesle okunmuştur. A satırları gerçek arşiv kaydıdır (Tools/a9_md_arsiv.py, kaynaklar ARSIV_KAYNAKLAR.txt). Frekanslar temsilîdir.
 # @kimlik|R ya da T|bant (0 AM kHz, 1 kısa dalga MHz, 2 TV kanalı)|yer|kadrandaki ad
 # S|ilk gün|son gün|resim|söylenen|altyazının İngilizcesi (boşsa söylenen)     M|parça|     P (saat sinyali)
+# A|ilk gün|son gün|1: kaynağı belli gerçek kayıt, 0: gerçekliği doğrulanmadı (canlandırma diye yazılır)|altyazı|kaydın adı     Yeni satır istasyonun SONUNA eklenir: ses dosyaları sırayla adlanır.
 @Halcyon|R|0|1240|CAPE HALCYON
 S|19690701|19691231|0|Good morning, Cape Halcyon. It's eighty-one degrees on the beach road, and the beach road is full. If you're watching the launch, bring water. If you're in it, good luck.|
 M|KLS_Debussy_Arabesque
@@ -32,6 +33,9 @@ S|19610412|19691231|0|April the twelfth, nineteen sixty-one. Yuri Gagarin goes o
 S|19621028|19691231|0|October, nineteen sixty-two. For thirteen days, the rockets that everyone talks about are not the ones that go to space.|
 S|19631122|19691231|0|November the twenty-second, nineteen sixty-three. The president who asked for the Moon is killed in Dallas. The work goes on.|
 S|19681224|19691231|0|December the twenty-fourth, nineteen sixty-eight. Three men read to the Earth, from an orbit around the Moon. Then they wish everyone a good night.|
+A|19571004|19691231|0|(A thin, steady beep.)|THE SOUND OF SPUTNIK 1
+A|19621022|19691231|1|Good evening, my fellow citizens. This government, as promised, has maintained the closest surveillance of the Soviet military buildup on the island of Cuba.|PRESIDENT KENNEDY, 22 OCTOBER 1962
+A|19681224|19691231|1|And from the crew of Apollo 8, we close with good night, good luck, a merry Christmas, and God bless all of you, all of you on the good Earth.|APOLLO 8, 24 DECEMBER 1968
 @TV4|T|2|4|CHANNEL 4
 S|19690701|19691231|1|You are looking at a live picture from Cape Halcyon. Nothing is moving. That is good. When it moves, you will know.|
 S|19690701|19691231|2|This is where they are going. It is two hundred and thirty-nine thousand miles away. We are told that the last mile is the interesting one.|

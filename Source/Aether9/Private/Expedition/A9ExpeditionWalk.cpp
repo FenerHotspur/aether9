@@ -18,6 +18,7 @@
 #include "Mission/A9FlightLog.h"
 #include "Player/AstronautPawn.h"
 #include "Media/A9MediaSet.h"
+#include "Media/A9Papers.h"
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
 #include "Algo/BinarySearch.h"
@@ -1108,6 +1109,24 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		TickTunnel(Dt);
 		return;
 	}
+	if (IsPaperOpen())
+	{
+		// Gazete elde: sol sağ sayfa, Q ya da B bırakır.
+		const int32 Leaf = (Hit({ EKeys::Right, EKeys::D, EKeys::Gamepad_DPad_Right, EKeys::Gamepad_RightShoulder }) ? 1 : 0) - (Hit({ EKeys::Left, EKeys::A, EKeys::Gamepad_DPad_Left, EKeys::Gamepad_LeftShoulder }) ? 1 : 0);
+		if (Leaf && PaperReader->Turn(Leaf)) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kayit"), 0.12f); }
+		if (Hit({ EKeys::Q, EKeys::B, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { ReadPaper(-1); }
+		if (UA9PadGuide::Wants(this))
+		{
+			UA9PadGuide::Offer(this, TEXT("Newspaper"), {
+				{ { EKeys::Gamepad_LeftShoulder, EKeys::Gamepad_RightShoulder }, TEXT("A / D"), TEXT("Turn the page") },
+				{ { EKeys::Gamepad_FaceButton_Right }, TEXT("Q"), TEXT("Put the paper down") } }, 2);
+		}
+		Camera->SetWorldRotation(FRotator(WalkPitch, WalkYaw, 0.f));
+		WalkSpeed = FVector::ZeroVector;
+		TickTunnel(Dt);
+		TickRoom(Dt);
+		return;
+	}
 	if (Tuning >= 0 && HandSets(Dt))
 	{
 		Camera->SetWorldRotation(FRotator(WalkPitch, WalkYaw, 0.f));
@@ -1116,6 +1135,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		TickRoom(Dt);
 		return;
 	}
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearPaper() >= 0) { ReadPaper(NearPaper()); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearSet() >= 0)
 	{
 		Tuning = NearSet();
@@ -1133,6 +1153,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			if (RideDoor(At) >= 0) { Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : TEXT("Drive the bus"); }
 			else if (AtBike(At)) { Use = TEXT("Ride the bicycle"); }
 			else if (NearSiloSwitch()) { Use = TEXT("Main lights"); }
+			else if (NearPaper() >= 0) { Use = TEXT("Read the newspaper"); }
 			else if (NearSet() >= 0) { Use = Sets[NearSet()]->IsTv() ? TEXT("Use the television") : TEXT("Use the radio"); }
 			else if (NearPoll()) { Use = TEXT("Call the poll"); }
 			else if (NearFood()) { Use = TEXT("Ask for breakfast"); }

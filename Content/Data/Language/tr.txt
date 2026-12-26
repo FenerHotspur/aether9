@@ -5991,3 +5991,16 @@ You are looking at a live picture from Cape Halcyon. Nothing is moving. That is 
 This is where they are going. It is two hundred and thirty-nine thousand miles away. We are told that the last mile is the interesting one.	Gidecekleri yer burası. 385 bin kilometre uzakta. Bize asıl ilginç olanın son kilometre olduğu söylendi.
 If you have just joined us, nothing has happened yet. If you have been here all night, we thank you, and so does the kettle.	Aramıza yeni katıldıysanız henüz bir şey olmadı. Bütün gece buradaysanız size teşekkür ederiz, çaydanlık da teşekkür eder.
 Volume	Ses
+ARCHIVE RECORDING	ARŞİV KAYDI
+THE SOUND OF SPUTNIK 1	SPUTNİK 1'İN SESİ
+(A thin, steady beep.)	(İnce, düzenli bir bip sesi.)
+PRESIDENT KENNEDY, 22 OCTOBER 1962	BAŞKAN KENNEDY, 22 EKİM 1962
+Good evening, my fellow citizens. This government, as promised, has maintained the closest surveillance of the Soviet military buildup on the island of Cuba.	İyi akşamlar, sevgili yurttaşlarım. Bu hükûmet, söz verdiği gibi, Küba adasındaki Sovyet askerî yığınağını çok yakından izledi.
+APOLLO 8, 24 DECEMBER 1968	APOLLO 8, 24 ARALIK 1968
+And from the crew of Apollo 8, we close with good night, good luck, a merry Christmas, and God bless all of you, all of you on the good Earth.	Apollo 8 mürettebatı olarak sözümüzü iyi geceler, iyi şanslar ve mutlu Noeller diyerek bitiriyoruz. Tanrı hepinizi, güzel Dünya'daki herkesi korusun.
+ALTERNATE HISTORY. This paper, its people and this flight are invented.	ALTERNATİF TARİH. Bu gazete, içindeki kişiler ve bu uçuş kurgudur.
+RECONSTRUCTION. The paper is invented; the events and the numbers are real.	CANLANDIRMA. Gazete kurgudur; olaylar ve sayılar gerçektir.
+Left / Right: Turn the page      Q: Put the paper down	Sol / Sağ: Sayfayı çevir      Q: Gazeteyi bırak
+Newspaper	Gazete
+Put the paper down	Gazeteyi bırak
+Read the newspaper	Gazeteyi oku

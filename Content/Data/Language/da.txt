@@ -5991,3 +5991,16 @@ You are looking at a live picture from Cape Halcyon. Nothing is moving. That is 
 This is where they are going. It is two hundred and thirty-nine thousand miles away. We are told that the last mile is the interesting one.	Det er her, de skal hen. Der er 385.000 kilometer. Vi får at vide, at det er den sidste kilometer, der er interessant.
 If you have just joined us, nothing has happened yet. If you have been here all night, we thank you, and so does the kettle.	Er De lige kommet til, er der ikke sket noget endnu. Har De været her hele natten, siger vi tak, og det gør kedlen også.
 Volume	Lydstyrke
+ARCHIVE RECORDING	ARKIVOPTAGELSE
+THE SOUND OF SPUTNIK 1	LYDEN AF SPUTNIK 1
+(A thin, steady beep.)	(Et tyndt, jævnt bip.)
+PRESIDENT KENNEDY, 22 OCTOBER 1962	PRÆSIDENT KENNEDY, 22. OKTOBER 1962
+Good evening, my fellow citizens. This government, as promised, has maintained the closest surveillance of the Soviet military buildup on the island of Cuba.	God aften, mine medborgere. Som lovet har denne regering nøje overvåget den sovjetiske militære opbygning på øen Cuba.
+APOLLO 8, 24 DECEMBER 1968	APOLLO 8, 24. DECEMBER 1968
+And from the crew of Apollo 8, we close with good night, good luck, a merry Christmas, and God bless all of you, all of you on the good Earth.	Og fra besætningen på Apollo 8: Vi slutter med godnat, held og lykke, glædelig jul, og Gud velsigne jer alle, alle jer på den gode Jord.
+ALTERNATE HISTORY. This paper, its people and this flight are invented.	ALTERNATIV HISTORIE. Avisen, dens personer og denne flyvning er opdigtet.
+RECONSTRUCTION. The paper is invented; the events and the numbers are real.	REKONSTRUKTION. Avisen er opdigtet; begivenhederne og tallene er ægte.
+Left / Right: Turn the page      Q: Put the paper down	Venstre / Højre: Vend siden      Q: Læg avisen fra dig
+Newspaper	Avis
+Put the paper down	Læg avisen fra dig
+Read the newspaper	Læs avisen

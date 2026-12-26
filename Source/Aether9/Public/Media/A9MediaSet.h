@@ -13,7 +13,7 @@ class UStaticMeshComponent;
 
 namespace A9Media
 {
-	struct FShow { TCHAR Kind = TEXT('S'); int32 From = 0, To = 0, Picture = 0; FString Said, English, Asset; };
+	struct FShow { TCHAR Kind = TEXT('S'); int32 From = 0, To = 0, Picture = 0; FString Said, English, Asset; bool bReal = false; };   // Kind A: arşiv kaydı (Said adı, English söylenen); bReal: kaynağı belli
 	struct FStation { FString Id, Name; bool bTv = false; int32 Band = 0; double At = 0.0; TArray<FShow> Shows; };
 	AETHER9_API const TArray<FStation>& Stations();
 	/** Oyunun günü, YYYYMMDD. Üsteki sabah 16 Temmuz 1969'dur; sınama: a9.MedyaGun. */

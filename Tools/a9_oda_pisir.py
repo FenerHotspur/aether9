@@ -5,7 +5,7 @@ import bpy,math,sys,time,os,json,numpy as np
 from mathutils import Vector,Matrix
 ODA=dict(ym=dict(ad='YM',klasor='Yemekhane',yaw=0.,guc=26.,boy=(1.2,.56),renk=(1,.95,.84),z=3.24),yk=dict(ad='YK',klasor='Yatakhane',yaw=0.,guc=17.,boy=(.24,1.12),renk=(1,.90,.70),z=2.62),ao=dict(ad='AO',klasor='Atesleme',yaw=-22.2,guc=21.,boy=(.26,3.2),renk=(1,.96,.86),z=5.14))
 o_=ODA[sys.argv[1]];NE=sys.argv[2];R='/home/claude/aether9/';K=R+'Kaynak_Varliklar/Paket/%s/'%o_['klasor'];AD=o_['ad'];t0=time.time()
-bpy.ops.wm.open_mainfile(filepath='/tmp/t/%s.blend'%sys.argv[1]);sc=bpy.context.scene;ob=bpy.data.objects['SM_%s_Oda'%AD];m=ob.data.materials[0];m.use_nodes=True;t=m.node_tree;t.nodes.clear();L=t.links.new
+bpy.ops.wm.open_mainfile(filepath='/tmp/t/%s.blend'%sys.argv[1]);sc=bpy.context.scene;ob=bpy.data.objects['SM_%s_Oda'%AD];sys.path.insert(0,R+'Tools');import a9_yuz_yonu;print('yuz yonu',a9_yuz_yonu.duzelt(ob),flush=True);m=ob.data.materials[0];m.use_nodes=True;t=m.node_tree;t.nodes.clear();L=t.links.new
 o=t.nodes.new('ShaderNodeOutputMaterial');x=t.nodes.new('ShaderNodeTexImage');x.image=bpy.data.images.load(K+'T_%s_Esya.png'%AD);x.image.alpha_mode='CHANNEL_PACKED';u=t.nodes.new('ShaderNodeUVMap');u.uv_map='UV0';L(u.outputs[0],x.inputs[0])
 b=t.nodes.new('ShaderNodeBsdfPrincipled' if NE=='bak' else 'ShaderNodeBsdfDiffuse');L(x.outputs[0],b.inputs[0]);e=t.nodes.new('ShaderNodeEmission');L(x.outputs[0],e.inputs[0])
 if NE=='bak': L(x.outputs[1],b.inputs['Roughness'])

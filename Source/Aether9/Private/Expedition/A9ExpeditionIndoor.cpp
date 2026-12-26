@@ -16,6 +16,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Language/A9Language.h"
 #include "Media/A9MediaSet.h"
+#include "Media/A9Papers.h"
 #include "Misc/Paths.h"
 #include "Sound/SoundBase.h"
 #include "UI/A9Subtitle.h"
@@ -86,6 +87,12 @@ namespace
 		{ 1, true, true, FVector(0.72, 8.46, 2.02), 270.0, FVector(1.0), 4.0, 2, true, 1 },                   // yemekhane: herkesin gözü kanal 4'te
 		{ 1, false, true, FVector(-4.34, 8.50, 0.82), 262.0, FVector(1.0), 880.0, 0, false, 0 },
 		{ 0, false, true, FVector(-9.62, 5.95, Tier + 0.76), 8.0, FVector(1.0), 9.58, 1, false, 0 } };        // ateşleme odası: kahve masasında
+	/** Gazeteler: oda, kimlik, yer, üst kenarının baktığı yön. Kitaplıktaki üçü sakladıkları günlerdir; Thomas'ınki Leonov'un sayısıdır (hikâye: kurşun kalemle not). */
+	struct FPaperAt { int32 Room; const TCHAR* Id; FVector At; double Yaw; };
+	const FPaperAt PaperAt[] = {
+		{ 1, TEXT("Courier69"), FVector(1.98, 6.62, 0.748), 90.0 }, { 1, TEXT("Courier69"), FVector(4.60, -0.62, 0.748), 170.0 },
+		{ 2, TEXT("Leonov65"), FVector(-0.62, -2.12, 0.662), 250.0 },
+		{ 0, TEXT("Courier69"), FVector(-9.52, 6.55, Tier + 0.762), 184.0 }, { 0, TEXT("Sputnik57"), FVector(-1.30, -12.80, 0.937), 268.0 }, { 0, TEXT("Gagarin61"), FVector(1.55, -12.80, 0.937), 273.0 }, { 0, TEXT("Apollo68"), FVector(3.10, -12.80, 0.937), 266.0 } };
 	constexpr double RingFor = 5.2;                                            // iki çalış
 }
 
@@ -163,6 +170,15 @@ void AA9ExpeditionController::BuildIndoor()
 		S->SetOn(Q.bOn);
 		Sets.Add(S);
 	}
+	for (const FPaperAt& Q : PaperAt)
+	{
+		const int32 N = A9Papers::Find(Q.Id);
+		if (Q.Room != Inside || N < 0) { continue; }
+		UStaticMeshComponent* C = Add(*FString::Printf(TEXT("SM_MD_Gazete_%d"), N), Q.At, Q.Yaw);
+		if (!C) { UE_LOG(LogA9Indoor, Error, TEXT("[A9] EKSIK MODEL: gazete %s"), Q.Id); continue; }
+		C->SetCustomPrimitiveDataFloat(0, FMath::Lerp(1.05f, 0.75f, Dawn));
+		Papers.Add(C); PaperIs.Add(N);
+	}
 	CountShown = MAX_int32;
 	if (!IndoorHum) { IndoorHum = AddLoop(*(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + R.Hum)); if (IndoorHum) { IndoorHum->SetVolumeMultiplier(R.HumLevel); } }
 	ShowPoll();
@@ -183,6 +199,8 @@ void AA9ExpeditionController::ClearIndoor()
 	for (UA9MediaSet* S : Sets) { if (S) { S->DestroyComponent(); } }
 	Sets.Reset();
 	Tuning = -1;
+	if (PaperReader) { PaperReader->Close(); }
+	Papers.Reset(); PaperIs.Reset();
 	PollAt = -1; PollLeft = 0.f; IndoorMove = 0.f; CountShown = MAX_int32;
 	Inside = -1;
 	IndoorTurn = 0.f; IndoorWant = -1;
@@ -243,6 +261,43 @@ int32 AA9ExpeditionController::NearSet() const
 		if (To.Size2D() < 165.0 && D > Dot) { Dot = D; Best = i; }
 	}
 	return Best;
+}
+
+int32 AA9ExpeditionController::NearPaper() const
+{
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (Inside < 0 || !PC || !PC->PlayerCameraManager) { return -1; }
+	const FVector Eye = PC->PlayerCameraManager->GetCameraLocation(), Look = PC->PlayerCameraManager->GetCameraRotation().Vector();
+	int32 Best = -1; double Dot = 0.95;
+	for (int32 i = 0; i < Papers.Num(); ++i)
+	{
+		if (!Papers[i]) { continue; }
+		const FVector To = Papers[i]->GetComponentLocation() - Eye;
+		const double D = FVector::DotProduct(To.GetSafeNormal(), Look);
+		if (To.Size2D() < 150.0 && D > Dot) { Dot = D; Best = i; }
+	}
+	return Best;
+}
+
+bool AA9ExpeditionController::IsPaperOpen() const { return PaperReader && PaperReader->IsOpen(); }
+
+/** Which: masadaki gazete; -1 elindekini bırakır. */
+void AA9ExpeditionController::ReadPaper(int32 Which)
+{
+	if (Which < 0)
+	{
+		if (IsPaperOpen()) { PaperReader->Close(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kayit"), 0.12f, 0.8f); }
+		return;
+	}
+	if (!PaperIs.IsValidIndex(Which)) { return; }
+	if (!PaperReader)
+	{
+		if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) { PaperReader = CreateWidget<UA9PaperWidget>(PC, UA9PaperWidget::StaticClass()); }
+		if (!PaperReader) { UE_LOG(LogA9Indoor, Error, TEXT("[A9] GAZETE ekranı kurulamadı")); return; }
+		PaperReader->AddToViewport(12);
+	}
+	PaperReader->Open(PaperIs[Which]);
+	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kayit"), 0.2f);
 }
 
 bool AA9ExpeditionController::SetTalking() const { return Sets.ContainsByPredicate([](const UA9MediaSet* S) { return S && S->IsOn() && S->IsTv() && S->Heard() >= 0; }); }
@@ -492,6 +547,7 @@ FString AA9ExpeditionController::IndoorTest(int32 What, double X, double Y)
 		if (Y == 0.0) { S->Toggle(); } else if (Y == 1.0) { S->NextBand(); } else { S->TuneTo(Y); }
 		return S->State();
 	}
+	else if (What == 7) { if (X < 0.0) { ReadPaper(-1); } else if (IsPaperOpen() && Y != 0.0) { PaperReader->Turn(Y > 0.0 ? 1 : -1); } else { ReadPaper(FMath::RoundToInt32(X)); } return FString::Printf(TEXT("GAZETE acik %d no %d sayfa %d masada %d"), IsPaperOpen() ? 1 : 0, PaperReader ? PaperReader->GetPaper() : -1, PaperReader ? PaperReader->GetPage() : -1, Papers.Num()); }      // 7 <gazete | -1 bırak> [sayfa yönü]
 	else if (What == 6) { FString L; for (const UA9MediaSet* S : Sets) { L += S->State() + TEXT(" ; "); } return L; }
 	else if (What == 4 && Inside >= 0) { PutWalker(FromIndoor(FVector2D(X, Y))); }
 	return IndoorText();

@@ -119,6 +119,7 @@
 #include "Spacecraft/SpacecraftTelemetryComponent.h"
 #include "Core/A9Watch.h"
 #include "Media/A9MediaSet.h"
+#include "Media/A9Papers.h"
 #include "Spacecraft/SpacecraftWarnings.h"
 #include "Materials/Material.h"
 
@@ -989,6 +990,7 @@ namespace
 					X.Check(TEXT("prolog: muzik ve 13 ses paketli"), bVoices, TEXT(""));
 					X.Check(TEXT("prolog: altyazi suresi sesle esit"), Late.IsEmpty(), Late);
 					{ const TArray<FString> Air = A9Media::Check(); X.Check(TEXT("yayin: istasyonlar kadranda, o gun dolu, sesleri yerinde"), !Air.Num(), FString::Join(Air, TEXT(", "))); }
+					{ const TArray<FString> News = A9Papers::Check(); X.Check(TEXT("gazete: bes sayi, uc dil, resim, model, tarih"), !News.Num(), FString::Join(News, TEXT(", "))); }
 					{ const FString Echo = A9Acoustics::SelfTest(); X.Check(TEXT("ses: oda yankisi Sabine ile, boslukta yok"), Echo.IsEmpty(), Echo); }
 					bool bClips = true, bFilms = true, bInRange = true;
 					for (const FA9PrologueClip& Shot : UA9PrologueDirector::Clips()) { bInRange &= Shot.Offset + Shot.End - Shot.Start <= 10.6f && Shot.No >= 1 && Shot.No <= 9; }

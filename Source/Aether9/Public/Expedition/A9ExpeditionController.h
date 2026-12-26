@@ -482,6 +482,13 @@ private:
 	/** Bakılan, eriştiği radyo ya da televizyon; yoksa -1. */
 	int32 NearSet() const;
 	bool HandSets(float Dt);
+	/** Bakılan, eriştiği gazete; yoksa -1. */
+	int32 NearPaper() const;
+	bool IsPaperOpen() const;
+	void ReadPaper(int32 Which);
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Papers;
+	TArray<int32> PaperIs;                    // masadaki her kâğıdın gazetesi (A9Papers sırası)
+	UPROPERTY(Transient) TObjectPtr<class UA9PaperWidget> PaperReader;
 	/** Yoksa ayakta duran istasyonun haberine kulak veren görevli için: odada açık ve anlaşılır bir yayın var mı. */
 	bool SetTalking() const;
 	void ShowPoll();

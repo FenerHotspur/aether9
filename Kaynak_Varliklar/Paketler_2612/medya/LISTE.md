@@ -24,3 +24,13 @@ Genel kural: resimdeki bozuk yazılar kopyalanmaz, doğru yazıyla yeniden çizi
 | 30 | Su sebili | Koridorlar | Basınca su akar, içilir | Marka plakası bizim olur |
 | 31 | Kahve kazanı, tepsiler, kupalar | Yemekhane | Musluktan kahve dolar, seviye camı düşer | - |
 | 32 | Mantar pano | Koridor, ofis | Notlar okunur | Yazılar baştan yazılır, hikâyeye bağlanır |
+| 33 | Telsiz kulesi ayağı, kablolar, beton kulübe | Anten sahası | Kulübeye girilir (hedef) | Bozkır yerine Florida |
+| 34 | Garaj ve gri-yeşil kamyonet | Motor havuzu | Kamyonet sürülür, garaj radyosu çalışır (hedef) | Gerçek marka biçimi değil, kendi tasarımımız |
+| 35, 36 | Üs gece ve gündüz | Dış alan | Işık ve ıslak asfalt örneği; kule uçlarında kırmızı lamba | Bozkır yerine Florida |
+| 37 | Ana lobi | Yönetim binası | Oda örneği | Plaka yazısı baştan yazılır; LED yok |
+| 38 | Mürettebat barı | Yatakhane yakını | Oda örneği; radyo ve televizyon çalışır (hedef) | Gerçek içki markası ve dijital kahve makinesi yok |
+
+## Sahibin prompt seti (26 Aralık 2026, 07:26), ortak stil eki
+Photorealistic Unreal Engine 5 render, authentic 1957-1969 international spaceflight facility aesthetic, muted olive-gray painted concrete and brushed steel, worn walnut wood, subtle scuffs, dust and patina, realistic PBR textures, grounded everyday atmosphere, no museum display cases, no futuristic neon, sharp focus
+
+Kod isteğinin karşılığı: tarih = `A9Media::Today`, radyo ve televizyon = `UA9MediaSet`, gazete = `UA9PaperWidget`. İkinci bir sistem kurulmaz.

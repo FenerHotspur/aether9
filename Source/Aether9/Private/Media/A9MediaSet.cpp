@@ -28,12 +28,13 @@ namespace
 	{
 		const A9Media::FShow& W = S.Shows[i];
 		const FString N = W.Kind == TEXT('M') ? W.Asset : W.Kind == TEXT('P') ? FString(TEXT("SW_MD_Saat")) : FString::Printf(TEXT("SW_MD_%s_%d"), *S.Id, i);
-		return (W.Kind == TEXT('M') ? FString(TEXT("/Game/_Project/Audio/Radio/")) : FString(TEXT("/Game/Aether9/Expedition/Audio/"))) + N + TEXT(".") + N;
+		return (W.Kind == TEXT('M') ? FString(TEXT("/Game/Aether9/Radio/")) : FString(TEXT("/Game/Aether9/Expedition/Audio/"))) + N + TEXT(".") + N;
 	}
 	USoundBase* Load(const FString& Path)
 	{
 		USoundBase* S = LoadObject<USoundBase>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
-		if (!S) { UE_LOG(LogA9Media, Error, TEXT("[A9] EKSIK SES: %s"), *Path); }
+		static TSet<FString> Told;
+		if (!S && !Told.Contains(Path)) { Told.Add(Path); UE_LOG(LogA9Media, Error, TEXT("[A9] EKSIK SES: %s"), *Path); }
 		return S;
 	}
 }
@@ -61,6 +62,7 @@ const TArray<A9Media::FStation>& A9Media::Stations()
 				FShow W;
 				W.Kind = Row[0];
 				if (W.Kind == TEXT('S') && P.Num() >= 5) { W.From = FCString::Atoi(*P[1]); W.To = FCString::Atoi(*P[2]); W.Picture = FCString::Atoi(*P[3]); W.Said = P[4]; W.English = P.Num() > 5 && !P[5].IsEmpty() ? P[5] : P[4]; }
+				else if (W.Kind == TEXT('A') && P.Num() >= 6) { W.From = FCString::Atoi(*P[1]); W.To = FCString::Atoi(*P[2]); W.bReal = P[3] == TEXT("1"); W.English = P[4]; W.Said = P[5]; }
 				else if (W.Kind == TEXT('M') && P.Num() >= 2) { W.Asset = P[1]; W.To = MAX_int32; }
 				else if (W.Kind == TEXT('P')) { W.To = MAX_int32; }
 				else { UE_LOG(LogA9Media, Error, TEXT("[A9] yayin.txt satiri eksik: %s"), *Row); continue; }
@@ -298,10 +300,10 @@ void UA9MediaSet::Show(float Dt)
 				Talk->Play(static_cast<float>(In));
 				const APlayerController* PC = GetWorld()->GetFirstPlayerController();
 				const bool bNear = PC && PC->PlayerCameraManager && FVector::Dist(PC->PlayerCameraManager->GetCameraLocation(), GetComponentLocation()) < 450.0;
-				if (S.Shows[Now].Kind == TEXT('S') && Str > 0.5f && bNear)
+				if ((S.Shows[Now].Kind == TEXT('S') || S.Shows[Now].Kind == TEXT('A')) && Str > 0.5f && bNear)
 				{
 					const int32 G = A9Language::Subtitles();
-					UA9SubtitleSubsystem::Say(this, TEXT("yayin"), A9Subs::EVoice::Radio, S.Name + TEXT(" / ") + A9Language::In(TEXT("RECONSTRUCTION"), G), A9Language::In(S.Shows[Now].English, G), static_cast<float>(Wave[k]->GetDuration() - In));
+					UA9SubtitleSubsystem::Say(this, TEXT("yayin"), A9Subs::EVoice::Radio, (S.Shows[Now].Kind == TEXT('A') ? A9Language::In(S.Shows[Now].Said, G) : S.Name) + TEXT(" / ") + A9Language::In(S.Shows[Now].bReal ? TEXT("ARCHIVE RECORDING") : TEXT("RECONSTRUCTION"), G), A9Language::In(S.Shows[Now].English, G), static_cast<float>(Wave[k]->GetDuration() - In));
 				}
 			}
 		}

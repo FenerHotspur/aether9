@@ -1,0 +1,28 @@
+Arsiv Dosyalari ve Lisans/Kaynak Ozeti
+======================================
+
+1. 01_Apollo_11_Aya_Ilk_Adim_DVIDS_32154.mp3
+   Kaynak sayfa: https://www.dvidshub.net/audio/32154/apollo-11
+   Lisans durumu: Sayfada "PUBLIC DOMAIN" (Kamu Mali) olarak isaretli.
+
+2. 02_Apollo_8_TV_Broadcast_4_Noel_Gecesi.wmv
+   Kaynak sayfa: https://apollojournals.org/afj/ap08fj/a08-videoindex.html
+   (NASA'nin eski https://www.nasa.gov/history/afj/ap08fj/a08-videoindex.html baglantisi genel Apollo Journals sayfasina yonlendiriliyor; dosya Apollo Flight Journal'in guncel adresinden indirildi.)
+   Lisans durumu: NASA kaynakli yayin / kamu mali; ancak videodaki ek etiket/aciklamalar (annotations) icin kaynak sayfayi kontrol edin.
+
+3. 03_Kuba_Krizi_JFK_Konusmasi_JFKWHA-142-001.mp3
+   Kaynak sayfa: https://www.jfklibrary.org/asset-viewer/archives/jfkwha-142-001
+   Lisans durumu: JFK Kutuphanesi kaydi kamu mali olarak listeliyor (satis oncesi kisilik haklari kontrolu onerilir).
+
+4. 04_Kennedy_Suikasti_Universal_Newsreel_v36_r96.mp4
+   Kaynak sayfa: https://www.archives.gov/research/motion-pictures/highlights/universal-newsreel-volume-36-release-96-november-24-1963
+   Katalog kaydi: https://catalog.archives.gov/id/234274769 (UN-UN-36-96)
+   Lisans durumu: MCA/Universal koleksiyonu ABD Hukumetine devredilmis olsa da NARA katalog kaydinda "Restricted - Possibly (Some or all of this material may be restricted by copyright or other intellectual property rights restrictions.)" notu yer aliyor.
+
+5. 05_Sputnik_1_Bip_Sesi_BigSoundBank_2568.mp3
+   Kaynak sayfa: https://bigsoundbank.com/spoutnik-1-s2568.html
+   Lisans durumu: CC0 (Kamu Mali esdegeri) - Ticari kullanimda ucretsiz.
+
+Indirilmeyenler (izni belirsiz):
+- Amerika'nin Sesi, 20 Temmuz 1969 (shortwavearchive.com)
+- BBC, CBS, NBC, Radyo Moskova
