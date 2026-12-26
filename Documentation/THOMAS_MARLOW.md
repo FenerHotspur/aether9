@@ -32,3 +32,22 @@ Script `Content/Data/Talk/tom.txt` (English, Danish, Turkish). Voices `Tools/a9_
 
 ## Written but not yet connected to the game
 bell, bikefall, card, crater, dropped, freightlift, hold, oldthing, oprerr, packer, suit, threwat, wetfloor, wiped.
+
+# Hayat hikâyesi (sahibin isteği, 26 Aralık 2026 22:59: "ana karakterimizin hikâyesini de yaz")
+Kaynak: Nora'nın mektupları, dosyalar ve bar hesabı. [oyunda] zaten yazılmış olandır, [yeni] bu gece kurulmuştur ve onlarla çelişmez.
+- **Doğum** [yeni]: 4 Kasım 1924, Port Halcyon dışında Marlow çiftliği [oyunda: zarfta "MARLOW FARM"]. Tek çocuk. Tarlada konuşacak kimse yoktu, kendi kendine konuşmayı orada öğrendi. Hayvanlar iyi dinleyiciydi; alışkanlık kaldı.
+- **1943-45** [yeni]: kargo uçağı pilotu. Asker değil, konserve ve posta taşıdı. Bir kasa yumurtayı kırmadan indirdiği gün adı çıktı. İşi hep bu oldu: bir şeyi yavaşça yere koymak. Arabada neden yapamadığını kendisi de bilmez.
+- **1948** [yeni]: karısı **Ellen** ile bir otoparkta tanıştı. Arabasını onunkinin önüne park etmişti; Ellen üç saat bekledi, o özür dilemeyi ancak dördüncü cümlede başardı. **Nora** 1951 ilkbaharında doğdu [yaşı mektuplardan].
+- **1955** [yeni]: üsse iki komşu birlikte girdi: Thomas ve **Jack Reed**. Jack hep birinci sandalyeye, Thomas ikinciye oturdu. Barda iki bardak süt isterlerdi; bira içtiklerini sansınlar diye karton bardakta.
+- **Ekim 1957** [oyunda]: Thomas uçtu. Jack'in oğlu Tommy, Nora'ya "baban dükkânda çalışıyor" dedi ve bahsi kaybedip yeşil bilyesini verdi.
+- **Mart 1958** [yeni, SIR]: sıra Jack'indi. Yönetmen "HOLD" kelimesini bir kez geç söyledi [oyunda: tahtadaki tek kelime, M.]. Kimse Thomas'a kızmadı; en zoru da buydu.
+- **O günden beri**: ikinci sandalyeye oturur, birincisi boş durur [oyunda]. Her gece iki süt ister, birini içer [oyunda]. "İyi geçti" der, çünkü o sabah Jack'in karısına söylemek zorunda kalmadığı tek cümle buydu.
+- **1962, 1966** [oyunda]: iki kötü gün. Ellen paltosuyla radyonun yanında; kırk dakika sessizlik ve bir tabak borcu.
+- **1968** [oyunda]: Ay'ın arkasında 47 dakika. Söyleyecek hiçbir şeyi çıkmadı.
+- **Temmuz 1969** [oyunda]: 44 yaşında indi. İlk sözü "Merhaba" oldu. İniş takımına çekiçle Nora'nın adını ve bir cümle kazıdı, eve dönünce hiç söylemedi. Aynı akşam Tommy Reed Marlow'ların salonunda ağladı; sebebini yalnız Thomas ile Ellen bilir.
+- **Sonrası** [oyunda]: yaşlandı, bulaşık yıkadı, yarım saat geç cevap verdi: "Yeşildi."
+
+## Kural
+Jack Reed oyunda HİÇ anlatılmaz. Boş sandalye, ikinci süt, HOLD ve ağlayan Tommy durur; birleştiren oyuncu bulur, birleştirmeyen hiçbir şey kaçırmaz.
+## Connie ile bağı (yeni)
+Mektuplarını Connie'nin masasına bırakır, zarfı boştur. Connie bilir, yine de pulunu yapıştırır.
