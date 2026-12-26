@@ -31,8 +31,8 @@ def demet(ad,x,y,S,toh,cins):
     for q,t,h in YP:                                                             # h: yükseklik, üstteki aydınlık
         L=(r.uniform(.036,.060) if cins=='m' else r.uniform(.10,.16))*m;en=L*(r.uniform(.30,.42) if cins=='m' else r.uniform(.42,.5))*abs(math.cos(r.uniform(0,1.1)));u=np.array((math.cos(t),math.sin(t)));v=np.array((-u[1],u[0]))
         w=np.linspace(0,1,15);pr=np.sin(math.pi*w**.82)**.8 if cins=='m' else np.sin(math.pi*w**.7)**.9*(1+.30*np.sin(w*math.pi*5));ort=[q+u*L*a+v*L*.10*math.sin(a*2.6) for a in w]
-        kol=np.float32((58,104,92) if cins=='m' else (46,92,82))*(.40+.92*h)*r.uniform(.85,1.18)*np.float32((r.uniform(.8,1.1),1,r.uniform(.88,1.18)))
-        if r.random()<.16: kol=kol*.75+np.float32((120,146,138))*.36*h             # deri gibi yaprağın göğü yansıtan yüzü
+        kol=np.float32((50,80,76) if cins=='m' else (46,92,82))*(.40+.92*h)*r.uniform(.85,1.18)*np.float32((r.uniform(.8,1.1),1,r.uniform(.88,1.18)))
+        if r.random()<.16: kol=kol*.75+np.float32((116,132,128))*.36*h             # deri gibi yaprağın göğü yansıtan yüzü
         if r.random()<.006: kol=np.float32((52,104,124))*(.5+.6*h)                # tek tük sararmış yaprak
         for sg in(-1,1):
             is_=1+.26*sg*float(v@np.array((.55,-.83)));P=[a+v*sg*en*b for a,b in zip(ort,pr)]+ort[::-1];P=np.int32(np.array(P)*Q*16);cv2.fillPoly(T,[P],tuple(float(c) for c in kol*is_),cv2.LINE_AA,4);cv2.fillPoly(B,[P],1.,cv2.LINE_AA,4)

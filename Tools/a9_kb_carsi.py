@@ -71,6 +71,16 @@ tab('a1',150,200,2574,1416,(224,206,160),(('SUMMER',.5,.22,40,KZ),('SALE',.5,.48
 def duz(ad,c,i,a=190,s=.05): x,y=2900+(i%10)*112,1340+(i//10)*112;t=np.float32(c[::-1])*(1+s*g(108,108,2)+s*g(108,108,16))[...,None];A[y:y+108,x:x+108,:3]=t.clip(0,255);A[y:y+108,x:x+108,3]=a;Y[ad]=(x,y,108,108)
 for i,z in enumerate((('celik',(168,172,172),120),('koyu',(44,46,48),160),('beton',(168,162,150),220),('zift',(96,94,90),230),('kremd',(218,206,178),205),('akd',(214,216,210),205),('tend',(176,144,120),210),('mavid',(154,178,182),205),('lamba',(255,214,150),30),('karo',(74,90,92),120),('bordo',(116,44,40),170))): duz(*z[:2],i,z[2])
 yv=np.linspace(0,1,120);sac=np.float32((176,180,182))[None,None]*(.72+.36*np.abs(np.sin(yv*np.pi*4)))[:,None,None]*(1+.03*g(120,500,30,2))[...,None];kp('sacak',sac,2010,1520,110);kp('sacalt',np.float32((158,164,166))*(.80+.2*np.abs(np.sin(np.linspace(0,1,500)*np.pi*20)))[None,:,None]*np.ones((200,1,1),'f'),2010,1650,120)
+# ---- yan duvarlara boyanmış, güneşte solmuş duvar yazıları (tuğlanın üstünde, boyayla birlikte dökülür)
+def duvaryazi(ad,zem,x,y,L,cer):
+    a,b,w,h=Y[zem];t=np.hstack([A[b:b+h,a:a+w,:3]]*1).astype('f');w2,h2=1200,400;t=cv2.resize(np.vstack([np.hstack([t,t])]*2)[:int(h*2),:int(w*2)],(w2*2,h2*2),interpolation=cv2.INTER_AREA)[:h2,:w2]      # 9 x 3 m; tuğla ölçüsü yakın kalır
+    I=Image.new('RGB',(w2*2,h2*2),(0,0,0));M=Image.new('L',(w2*2,h2*2),0);d=ImageDraw.Draw(I);m=ImageDraw.Draw(M)
+    d.rectangle([20,20,w2*2-20,h2*2-20],fill=cer[0]);m.rectangle([20,20,w2*2-20,h2*2-20],fill=215);d.rectangle([44,44,w2*2-44,h2*2-44],outline=cer[1],width=10)
+    for s,cx,cy,bo,re,f in L: d.text((cx*w2*2,cy*h2*2),s,font=ImageFont.truetype(f,bo*2),fill=re,anchor='mm')
+    i=np.asarray(I.resize((w2,h2),Image.LANCZOS))[:,:,::-1].astype('f');k=np.asarray(M.resize((w2,h2),Image.LANCZOS)).astype('f')/255;l=t.mean(2);dk=np.clip((l/np.maximum(cv2.GaussianBlur(l,(0,0),9),1)),.45,1.3)[...,None];as_=np.clip(1.02+.20*g(h2,w2,26,60)+.17*g(h2,w2,3),.10,1);kir=((t[...,2]-t[...,0])>70)[...,None]*1.
+    k=(k*as_)[...,None]*(1-.9*kir);kp(ad,t*(1-k)+(i*.86+22)*dk*k,x,y,215)
+duvaryazi('duv0','krem',0,1644,(('PORT HALCYON',.5,.30,128,(236,226,200),FB),('FLORIDA',.5,.56,64,(230,190,96),FB),('YOU CAN SEE IT FROM HERE',.5,.80,50,(236,226,200),FT)),((40,74,92),(230,190,96)))
+duvaryazi('duv1','ten',1204,1644,(('GULFSTREAM DRY GOODS',.5,.27,88,(46,58,84),FB),('WORK CLOTHES   HATS   PATIENCE',.5,.55,56,(150,44,34),FB),('SINCE 1926',.5,.79,48,(46,58,84),FT)),((226,212,178),(150,44,34)))
 cv2.imwrite(K+'T_KB_Carsi.png',A)
 if 'doku' in sys.argv: cv2.imwrite('/tmp/x/carsi_doku.jpg',cv2.resize(A[:1800,:,:3],(2048,900),interpolation=cv2.INTER_AREA));sys.exit()
 # ================ MODEL
@@ -129,6 +139,7 @@ say=lambda:sum(len(f)-2 for f in F);D_=11.5
 x0,xm,x1=-9.5,.1,9.5;UZ=3.0
 d1=(x0+.55,xm-.45,.0,UZ);duvar('ten',x0,xm,0,6.0,(d1,));dukkan(d1[0],d1[1],'v_kumas','tend',-4.75);panel(x0+1.0,xm-.9,4.35,5.10,'tend');silme(x0,xm,5.52,'tend',.62);tente(x0+.35,xm-.25,3.62,1.75,.86,'t_bej');duztab('s_kumas',-4.75,4.42,2.35,.62)
 d2=(xm+.45,x1-.55,.0,UZ);duvar('ak',xm,x1,0,5.45,(d2,));dukkan(d2[0],d2[1],'v_ayak','akd',4.8);panel(xm+.9,x1-1.0,4.05,4.60,'akd');silme(xm,x1,4.98,'akd',.55,False);tente(xm+.25,x1-.35,3.56,1.65,.80,'t_kahve');asili('s_ayak',7.7,3.95,1.55,1.10,.45)
+P=[(x0-.006,10.2,2.0),(x0-.006,1.2,2.0),(x0-.006,1.2,5.0),(x0-.006,10.2,5.0)];q(P,[bol('duv1',*t) for t in((0,1),(1,1),(1,0),(0,0))])
 duztab('a1',-8.1,1.35,.42,.56,.09);kabuk(x0,xm,D_,6.0,'ten','tend');kabuk(xm,x1,D_-1,5.45,'ak','akd',False);print('carsiA',say());yaz_('SM_KB_CarsiA')
 # ---- B (sağa, 19 m): krem eczane 6,4 m + iki katlı krem tuğla: berber ve üst kat ofisleri 12,6 m
 xm=-3.1;d1=(x0+.45,xm-.40,.0,UZ);duvar('krem',x0,xm,0,5.3,(d1,));dukkan(d1[0],d1[1],'v_ilac','kremd',-6.3);silme(x0,xm,4.86,'kremd',.5,False);tente(x0+.25,xm-.2,3.52,1.6,.80,'t_yesil');duztab('s_ilac',-7.3,3.72,1.25,.96)
@@ -143,6 +154,7 @@ for i in range(5): x=xm+.6+i*(x1-xm-1.2)/4;boru([(x,0,4.75),(x,-1.85,z+.26)],.01
 for x in(xm+2.,xm+6.2,xm+10.4): tor((x,-1.05,z-.004),(0,0,-1),[(0,.14),(.02,.13),(.03,0)],'lamba',12)
 asili('s_ber',xm+1.0,3.80,1.32,.96,.75);duztab('s_ofis',xm+8.4,3.86,2.1,.55);duztab('a2',xm+7.1,1.3,.42,.56,.09)
 tor((xm+.28,-.14,1.45),(0,0,1),[(0,.05),(.02,.09),(.09,.09),(.10,.065),(.66,.065),(.67,.09),(.74,.09),(.80,.05),(.82,0)],'celik',12);[boru([(xm+.28+.070*math.cos(a+t*3.9),-.14+.070*math.sin(a+t*3.9),1.56+.54*t) for t in np.linspace(0,1,9)],.013,c,4) for a,c in((0,'bordo'),(2.1,'mavid'),(4.2,'bordo'))]      # berber direği
+q([(x1+.006,1.1,4.4),(x1+.006,10.4,4.4),(x1+.006,10.4,7.5),(x1+.006,1.1,7.5)],[bol('duv0',*t) for t in((0,1),(1,1),(1,0),(0,0))])
 kabuk(x0,xm,D_-1.5,5.3,'krem','kremd',True,False);kabuk(xm,x1,D_,8.9,'krem','kremd');print('carsiB',say());yaz_('SM_KB_CarsiB')
 # ---- C (6,8 m): açık mavi tuğla, radyo ve televizyon tamircisi (bakkal ile hırdavatçının arası)
 x0,x1=-3.4,3.4;d1=(x0+.45,x1-.45,.0,UZ);duvar('mavi',x0,x1,0,5.6,(d1,));dukkan(d1[0],d1[1],'v_tv','mavid',.9);panel(x0+.8,x1-.8,4.50,5.02,'mavid');silme(x0,x1,5.18,'mavid',.45,False);tente(x0+.25,x1-.25,3.56,1.6,.80,'t_kahve');duztab('s_tv',0,3.70,3.3,.70)

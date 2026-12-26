@@ -26,6 +26,7 @@
 #include "Engine/Texture2D.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "UObject/UObjectIterator.h"
 #include "Expedition/A9SurfaceAstronaut.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
@@ -240,6 +241,21 @@ void AA9ExpeditionController::AutoShot(float Seconds)
 // ---------------------------------------------------------------------------
 // Kurulum
 // ---------------------------------------------------------------------------
+
+/** Sınama: sahnedeki bütün yönlü ışıkların ve en büyük gölge düşürenlerin hâli (a9.GunesDurum). */
+static FAutoConsoleCommandWithWorld CmdSunState(TEXT("a9.GunesDurum"), TEXT("Yönlü ışıkları ve gölge düşüren dev parçaları yazar."), FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
+{
+	for (TObjectIterator<UDirectionalLightComponent> It; It; ++It)
+	{
+		if (It->GetWorld() != World) { continue; }
+		UE_LOG(LogA9Expedition, Display, TEXT("[A9] GUNES %s gorunur %d siddet %.0f golge %d dinamik %d hareketli %d kademe %d uzaklik %.0f yon %s kanal %d%d temas %.3f egim %.2f"), *It->GetPathName(), It->IsVisible() ? 1 : 0, It->Intensity, It->CastShadows ? 1 : 0, It->CastDynamicShadows ? 1 : 0, It->Mobility == EComponentMobility::Movable ? 1 : 0, static_cast<int32>(It->DynamicShadowCascades), It->DynamicShadowDistanceMovableLight, *It->GetForwardVector().ToString(), It->LightingChannels.bChannel0 ? 1 : 0, It->LightingChannels.bChannel1 ? 1 : 0, It->ContactShadowLength, It->ShadowBias);
+	}
+	for (TObjectIterator<UPrimitiveComponent> It; It; ++It)
+	{
+		if (It->GetWorld() != World || !It->IsRegistered() || !It->IsVisible() || !It->CastShadow || It->Bounds.SphereRadius < 40000.0) { continue; }
+		UE_LOG(LogA9Expedition, Display, TEXT("[A9] DEV GOLGE %s yaricap %.0f m yer %s"), *It->GetPathName(), It->Bounds.SphereRadius * 0.01, *It->Bounds.Origin.ToString());
+	}
+}));
 
 // Haritanın güneşi Ay için 12 derecede durur. Üste bu açı zemini neredeyse hiç aydınlatmaz, bu yüzden hiçbir şeyin yerde gölgesi görünmezdi.
 // Rampada güneş gerçek bir sabah yüksekliğindedir; tırmanış sırasında yavaşça uzaydaki yerine döner (gökteki güneş, ışık ve gölge hep aynı yöndedir).
