@@ -32,9 +32,9 @@ for _ in range(13):
     for _ in range(90): a+=rg.normal(0,.22);p=p+np.array((math.cos(a),math.sin(a)))*14;P.append(p.copy())
     for ox in(-N,0,N):
         for oy_ in(-N,0,N): cv2.polylines(cat,[np.int32(np.array(P)+(ox,oy_))],False,1.,2 if _%3 else 3,cv2.LINE_AA)
-cat=cv2.GaussianBlur(cat,(0,0),.8);yag=np.clip(don(30)-1.75,0,1.0);dam=np.clip(don(7)-2.5,0,1);is_=don(90);su=np.clip((don(75)+.25*don(12)-1.55)*2.6,0,1);hz=.35*tane+.5*don(9)-7*cat
-z=np.float32((112,119,123))[None,None]*(1+.06*tane+.06*don(16)+.05*is_-.55*cat)[...,None];z*=(1-.55*np.clip(yag,0,1)-.4*dam)[...,None];z*=(1-.42*su)[...,None]
-kaydet('Zemin',z,hz*(1-su),np.clip(.62+.06*tane-.12*np.clip(yag,0,1),0,1)*(1-su)+.06*su)
+cat=cv2.GaussianBlur(cat,(0,0),.8);yag=np.clip(don(30)-1.75,0,1.0);dam=np.clip(don(7)-2.5,0,1);is_=don(90);su=np.clip((don(75)+.25*don(12)-1.45)*1.25,0,1);hz=.35*tane+.5*don(9)-7*cat
+z=np.float32((112,119,123))[None,None]*(1+.06*tane+.06*don(16)+.05*is_-.55*cat)[...,None];z*=(1-.55*np.clip(yag,0,1)-.4*dam)[...,None];z*=(1-.30*su)[...,None]
+kaydet('Zemin',z,hz*(1-su),np.clip(.62+.06*tane-.12*np.clip(yag,0,1),0,1)*(1-su)+.11*su)
 # ------------------------------------------------ demir ve eşya atlası
 def celik(c,h,w,pk=.35): t=rnk(c,h,w,.05,1);p=np.clip((cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype('f'),(0,0),3)*7+gur(h,w,14,9)[...,0]-1.6+pk),0,1)[...,None];return t*(1-p*.8)+rnk((92,54,34),h,w,.12,2)*p*.8
 koy('gri',celik((92,98,100),300,600),0,0,120);koy('gri2',celik((70,75,78),300,600,.1),604,0,120);koy('mavi',celik((86,100,108),300,600,.6),1208,0,130);koy('siyah',rnk((30,30,31),120,200),1812,0,120)
@@ -224,8 +224,15 @@ for s in(1,-1):
 TX0,TX1,TY,TZ=PX0+.45,PX1-.45,PY-.45,1.15;cx=(TX0+TX1)/2
 for i in range(6):
     for j in range(8): x0,x1=[TX0+(TX1-TX0)*(i+e)/6 for e in(0,1)];y0,y1=[-TY+2*TY*(j+e)/8 for e in(0,1)];ku(((x0+x1)/2,(y0+y1)/2,TZ-.035),(x1-x0-.012,y1-y0-.012,.06),'gri2');gv='guv%d'%((i*7+j*3+i*j)%4);[q([(x0+(x1-x0)*a_/5+(.006 if a_==0 else 0),y0+(y1-y0)*b_/5+(.006 if b_==0 else 0),TZ),(x0+(x1-x0)*(a_+1)/5-(.006 if a_==4 else 0),y0+(y1-y0)*b_/5+(.006 if b_==0 else 0),TZ),(x0+(x1-x0)*(a_+1)/5-(.006 if a_==4 else 0),y0+(y1-y0)*(b_+1)/5-(.006 if b_==4 else 0),TZ),(x0+(x1-x0)*a_/5+(.006 if a_==0 else 0),y0+(y1-y0)*(b_+1)/5-(.006 if b_==4 else 0),TZ)],[bol(gv,u_/5,1-v_/5) for u_,v_ in((a_,b_),(a_+1,b_),(a_+1,b_+1),(a_,b_+1))]) for a_ in range(5) for b_ in range(5)]
-for y in(-TY+.12,TY-.12): ku((cx,y,TZ-.42),(TX1-TX0,.10,.70),'gri');[ku((cx,y+o,TZ-z),(TX1-TX0,.34,.05),'gri2') for o in(0,) for z in(.09,.77)]
-for x in(TX0+.12,TX1-.12): ku((x,0,TZ-.42),(.10,2*TY,.70),'gri');[ku((x,0,TZ-z),(.34,2*TY,.05),'gri2') for z in(.09,.77)];[ku((x,y,TZ-.42),(.24,.05,.62),'gri') for y in np.linspace(-TY+1.2,TY-1.2,9)]
+# kenar kirişleri: ışık köşe noktalarında pişer; uzun tek parça simsiyah çıkıyordu. 1,2 m'lik saclar, takviye dikmeleri, perçin sırası ve ikaz bandı (26 Aralık 20:45)
+def kiris(a,b,n,dis):                                                     # a, b: kirişin iki ucu (x,y); dis: dışa bakan yön
+    a,b,dis=np.array(a,float),np.array(b,float),np.array(dis,float);t=(b-a)/np.linalg.norm(b-a);L=np.linalg.norm(b-a);D=np.array(((*t,0),(*dis,0),(0,0,1.))).T;g_=L/n
+    for i in range(n):
+        c=a+t*g_*(i+.5);ku((*c,TZ-.44),(g_-.008,.10,.66),'gri',D=D);[ku((*c,TZ-z),(g_-.008,.34,.05),'gri2',D=D) for z in(.09,.77)]
+        ku((*(c+dis*.056),TZ-.185),(g_-.008,.014,.13),'ikaz',D=D);e=a+t*g_*i;ku((*(e+dis*.10),TZ-.47),(.05,.10,.52),'gri2',D=D)
+        for k in range(5): f=a+t*g_*(i+.1+.2*k)+dis*.05;[bo((*f,TZ-z),(*(f+dis*.014),TZ-z),.014,'gri2',5) for z in(.30,.70)]
+for y in(-1,1): kiris((TX0,y*(TY-.12)),(TX1,y*(TY-.12)),10,(0,y))
+for s,x in((-1,TX0+.12),(1,TX1-.12)): kiris((x,-TY),(x,TY),15,(s,0))
 kork([(TX0+.1,-TY+.1,TZ),(TX0+.1,TY-.1,TZ),(TX1-.1,TY-.1,TZ),(TX1-.1,1.2,TZ)]);kork([(TX1-.1,-1.2,TZ),(TX1-.1,-TY+.1,TZ),(TX0+.1,-TY+.1,TZ)])
 merd((TX1+1.75,0,0),(TX1+.05,0,TZ),1.5)
 for s in(1,-1): tup([(cx-1.5,s*1.4,CZ+.3),(cx-1.5,s*4.2,-1.9)],.26,'gri2',14);tup([(cx-1.5,s*4.2,-1.9),(cx-1.5,s*7.1,TZ-.85)],.15,'krom',12);tup([(cx+1.5,s*1.4,CZ+.3),(cx+1.5,s*4.2,-1.9)],.26,'gri2',14);tup([(cx+1.5,s*4.2,-1.9),(cx+1.5,s*7.1,TZ-.85)],.15,'krom',12)

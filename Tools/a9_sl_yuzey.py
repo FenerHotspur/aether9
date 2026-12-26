@@ -31,7 +31,7 @@ for e in(0,1):
         x=(np.arange(N));k=c+3*np.interp(x,np.linspace(0,N,60),np.r_[r.normal(0,1,59),0]);gen=5+2.5*np.clip(np.interp(x,np.linspace(0,N,200),np.r_[r.normal(0,1,199),0]),-.6,2.6)
         d=np.abs(np.arange(N)[None,:]-k[:,None])-gen[:,None];m=np.clip(.5-d/2.5,0,1);dz=np.maximum(dz,m if e==0 else m.T)
 kir=np.clip(cv2.GaussianBlur(dz,(0,0),16)*2.4,0,1);Z*=(1-.16*kir)[...,None];Z=Z*(1-dz[...,None])+np.float32((34,38,40))*dz[...,None]
-s=g(170)+.35*g(45)+.06*g(9);su=np.clip((s-1.75)/.10,0,1);nem=np.clip((s-1.30)/.55,0,1);Z*=(1-.30*nem)[...,None];Z*=(1-.18*su)[...,None];print('su payı %.3f'%su.mean())
+s=g(170)+.35*g(45)+.03*g(9);su=np.clip((s-1.66)/.30,0,1);su=su*su*(3-2*su);nem=np.clip((s-1.30)/.55,0,1);Z*=(1-.30*nem)[...,None];Z*=(1-.18*su)[...,None];print('su payı %.3f'%su.mean())
 L=Z.mean(2);Z=Z*(88/L.mean());L=Z.mean(2);h=(L-cv2.GaussianBlur(L,(0,0),14))*(1-su)-26*dz
 yaz('Zemin',Z,(.74+.05*g(30)-.10*nem)*(1-su)+.10*su,cv2.GaussianBlur(h,(0,0),.9),.030)
 cv2.imwrite('/tmp/x/sly.jpg',cv2.resize(np.hstack([cv2.imread(O+'T_SL_Beton.png')]*1+[np.tile(cv2.resize(cv2.imread(O+'T_SL_Zemin.png'),(1024,1024)),(2,2,1))]),(1600,800),interpolation=cv2.INTER_AREA))
