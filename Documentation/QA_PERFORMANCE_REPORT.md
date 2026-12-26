@@ -1,0 +1,1 @@
+- 27 Aralık 02:00 sahip, Asus TUF F15 (i7-11800H, RTX 3050 Ti 4 GB): "Ben denedim çok iyi görünüyor." Sürüm ve FPS bilinmiyor, ölçüm yok.
