@@ -6112,3 +6112,12 @@ Gear down / up	Gear ned / op
 Drive İsmænd	Kør İsmænd
 Play a record	Spil en plade
 Stop the record	Stop pladen
+Move the probe	Flyt proben
+28 V bus	28 V-skinne
+400 Hz inverter	400 Hz-omformer
+Telemetry	Telemetri
+Suit lead	Dragtelektrode
+Twenty-eight volts. Flat as Florida.	Otteogtyve volt. Flad som Florida.
+Four hundred cycles. A mosquito with a pension.	Fire hundrede svingninger. En myg på pension.
+That's the ship talking. It never asks how you are.	Det er skibet, der snakker. Det spørger aldrig, hvordan man har det.
+That's me. It looks busy.	Det er mig. Der ser ud til at være travlt.

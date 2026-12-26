@@ -1,0 +1,85 @@
+// A9ExpeditionShop.cpp : ELEKTRİK ATÖLYESİ (Tools/a9_el_atolye.py), Hangar B'nin batı kapısı. Osiloskop ve ölçü aleti çalışır: prob dört uca sırayla takılır, ekran ve ibre o ucun gerçek değerini gösterir.
+// 0: 28 V doğru akım barası (üç fazlı doğrultucunun 360 Hz dalgası), 1: 400 Hz evirici 115 V etkin, 2: 5 V telemetri darbeleri, 3: giysi elektrodu: oyuncunun kendi kalbi.
+// Nabız uydurma değildir: son dakikalarda ne kadar koştuysa odur (durunca yavaşça iner). Gerçekçilik kaydı: Documentation/REALISM_REGISTER.md.
+
+#include "Expedition/A9ExpeditionController.h"
+
+#include "Components/StaticMeshComponent.h"
+#include "Expedition/A9ExpeditionRooms.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogA9Shop, Log, All);
+
+namespace
+{
+	constexpr int32 Leads = 4;
+	struct FLead { const TCHAR* Name; float Volts, FullScale; const TCHAR* Sound; const TCHAR* Line; };
+	/** Volts: ölçü aletinin gördüğü; FullScale: aletin o uçta seçili kademesi. */
+	const FLead Lead[Leads] = {
+		{ TEXT("28 V bus"), 28.1f, 50.f, TEXT("SW_EL_Tom_0"), TEXT("Twenty-eight volts. Flat as Florida.") },
+		{ TEXT("400 Hz inverter"), 115.2f, 250.f, TEXT("SW_EL_Tom_1"), TEXT("Four hundred cycles. A mosquito with a pension.") },
+		{ TEXT("Telemetry"), 2.5f, 10.f, TEXT("SW_EL_Tom_2"), TEXT("That's the ship talking. It never asks how you are.") },
+		{ TEXT("Suit lead"), 0.0f, 2.5f, TEXT("SW_EL_Tom_3"), TEXT("That's me. It looks busy.") } };
+	const FVector2D ScopeAt(0.10, -2.05);
+	const FVector ScopeSpot(0.10, -2.05, 0.92), MeterSpot(0.62, -2.13, 0.92);          // Tools/a9_el_atolye.py YER ile aynı
+	constexpr double ScopeTurn = 0.10, MeterTurn = -0.16;                                // radyan
+}
+
+bool AA9ExpeditionController::NearScope() const
+{
+	if (!A9Rooms::InShop()) { return false; }
+	const FVector L = InTunnelFrame(WalkAt);
+	const FVector2D P = A9Rooms::ToRoom(L.X, L.Y);
+	return P.X > -0.55 && P.X < 1.05 && P.Y < -1.05;
+}
+
+void AA9ExpeditionController::MoveProbe()
+{
+	if (!NearScope() || ShopSwap > 0.f) { return; }
+	ShopLead = (ShopLead + 1) % Leads;
+	ShopSwap = 0.55f;                                                          // prob çıkar, öbür uca girer: bu sürede ekran boştur
+	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EL_Prob"), 0.7f);
+	UE_LOG(LogA9Shop, Display, TEXT("[A9] PROB %d %s, %.1f V, nabiz %.0f"), ShopLead, Lead[ShopLead].Name, Lead[ShopLead].Volts, ShopPulse);
+}
+
+void AA9ExpeditionController::TickShop(float Dt)
+{
+	// Nabız: yürüyüşün hızından, birinci derece gecikmeyle. Çıkış hızlı (18 sn), iniş yavaş (45 sn).
+	const FVector Now = InTunnelFrame(WalkAt);
+	const double Speed = FVector::Dist2D(Now, ShopWas) / FMath::Max(Dt, 0.001f);
+	ShopWas = Now;
+	const float Want = bDriving || Speed > 9.0 ? 72.f : 64.f + 62.f * static_cast<float>(FMath::Clamp((Speed - 0.6) / 3.6, 0.0, 1.0));
+	ShopPulse += (Want - ShopPulse) * (1.f - FMath::Exp(-Dt / (Want > ShopPulse ? 18.f : 45.f)));
+	if (!A9Rooms::InShop()) { ShopTrace = nullptr; ShopNeedle = nullptr; ShopLead = 0; return; }
+	if (!ShopTrace)
+	{
+		auto Part = [&](const TCHAR* Name, const FVector& Spot, double Turn, const FVector& Off)
+		{
+			// Parçanın kendi ekseni: yüzü -Y. Tezgâhta yarım tur ve küçük bir dönüş alır.
+			const double A = PI + Turn;
+			const FVector At(Spot.X + Off.X * FMath::Cos(A) - Off.Y * FMath::Sin(A), Spot.Y + Off.X * FMath::Sin(A) + Off.Y * FMath::Cos(A), Spot.Z + Off.Z);
+			return AddRoomPart(Name, At, FMath::RadiansToDegrees(A));
+		};
+		ShopTrace = Part(TEXT("SM_EL_Iz"), ScopeSpot, ScopeTurn, FVector(-0.0543, -0.0025, 0.1908));
+		ShopNeedle = Part(TEXT("SM_EL_Ibre"), MeterSpot, MeterTurn, FVector(-0.0005, -0.0022, 0.1186));
+		ShopBase = ShopNeedle ? ShopNeedle->GetRelativeRotation().Quaternion() : FQuat::Identity;
+		ShopNeedleAt = 0.f; ShopSwap = 0.f;
+		if (!ShopTrace || !ShopNeedle) { UE_LOG(LogA9Shop, Error, TEXT("[A9] EKSIK MODEL: osiloskop izi ya da ibre")); return; }
+	}
+	ShopBeat = FMath::Fmod(ShopBeat + Dt * ShopPulse / 60.0, 4096.0);
+	const bool bSwap = ShopSwap > 0.f;
+	if (bSwap && (ShopSwap -= Dt) <= 0.f && !(ShopSaid & (1u << ShopLead)))
+	{
+		ShopSaid |= 1u << ShopLead;
+		IndoorSay(Lead[ShopLead].Sound, TEXT("THOMAS"), Lead[ShopLead].Line, false);
+	}
+	// İbre: yaylı ve hafif sönümlü döner bobin; hedefi geçer, geri gelir.
+	const float Goal = bSwap ? 0.f : Lead[ShopLead].Volts / Lead[ShopLead].FullScale + (ShopLead == 3 ? 0.f : 0.0015f * FMath::Sin(Clock * 2.1f));
+	const float H = FMath::Min(Dt, 0.033f);
+	ShopNeedleGo += ((Goal - ShopNeedleAt) * 170.f - ShopNeedleGo * 14.f) * H;
+	ShopNeedleAt = FMath::Clamp(ShopNeedleAt + ShopNeedleGo * H, -0.02f, 1.04f);
+	ShopNeedle->SetRelativeRotation(ShopBase * FRotator(46.0 - 92.0 * ShopNeedleAt, 0.0, 0.0).Quaternion());
+	ShopTrace->SetCustomPrimitiveDataFloat(4, bSwap ? 9.f : static_cast<float>(ShopLead));
+	ShopTrace->SetCustomPrimitiveDataFloat(5, ShopPulse);
+	ShopTrace->SetCustomPrimitiveDataFloat(6, static_cast<float>(FMath::Fmod(ShopBeat, 64.0)));
+	ShopTrace->SetCustomPrimitiveDataFloat(7, static_cast<float>(FMath::Fmod(Clock, 600.f)));
+}

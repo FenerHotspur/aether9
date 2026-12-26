@@ -638,6 +638,19 @@ private:
 	bool NearBar() const;
 	void AskMilk();
 	/** Lokantanın müzik kutusu: her basışta sıradaki plak; çalarken basınca kol kalkar. */
+	// Elektrik atölyesi (A9ExpeditionShop.cpp): osiloskop, ölçü aleti, dört uç
+	bool NearScope() const;
+	void MoveProbe();
+	void TickShop(float Dt);
+	UStaticMeshComponent* AddRoomPart(const TCHAR* Name, const FVector& At, double Yaw);
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> ShopTrace;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> ShopNeedle;
+	FQuat ShopBase = FQuat::Identity;
+	FVector ShopWas = FVector::ZeroVector;
+	double ShopBeat = 0.0;
+	int32 ShopLead = 0;
+	uint32 ShopSaid = 0;
+	float ShopSwap = 0.f, ShopPulse = 64.f, ShopNeedleAt = 0.f, ShopNeedleGo = 0.f;
 	bool NearJuke() const;
 	void AskJuke();
 	void TickJuke(float Dt);
