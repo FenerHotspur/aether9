@@ -144,11 +144,12 @@ namespace
 		{ TEXT("SM_DV_Otobus"), TEXT("Kabin3"), TEXT("Direksiyon3"), TEXT("Vites3"), 5.20, 7400.0, 140000.0, { 17000.0, 19000.0, 11500.0, 6500.0 }, 3.1, 2.6, 38.0, 2.10, 7.50, 1.24,
 			FVector(1.02, 0.62, 2.10), FVector(1.43, 0.62, 1.56), FVector(1.12, 0.18, 0.86), 0.64f,
 			{ DialSpeed, DialRpm, DialAir, DialFuel, DialHeat }, { FVector(1.627, 0.6529, 1.60), FVector(1.627, 0.4656, 1.60), FVector(1.642, 0.3359, 1.6524), FVector(1.642, 0.7868, 1.6524), FVector(1.612, 0.7868, 1.5476) }, { 1.23f, 1.23f, 0.62f, 0.62f, 0.62f }, -1.0 },
-		// Motor havuzunun kamyoneti: V8, kasası boş, 1,75 t. Araçların en çeviği. Göğsü ve direksiyonu minibüsünküdür (-0,82 m, -0,25 m): Tools/a9_dv_kamyonet.py.
-		{ TEXT("SM_DV_Kamyonet"), TEXT("Kabin4"), TEXT("Direksiyon"), TEXT("Vites"), 2.92, 1750.0, 118000.0, { 6000.0, 7600.0, 4600.0, 2900.0 }, 0.95, 5.0, 34.0, 0.88, 4.17, 0.99,
-			FVector(-1.42, 0.42, 1.41), FVector(-1.035, 0.42, 0.99), FVector(-1.10, 0.0, 0.47), 1.f,
-			{ DialSpeed, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-0.882, 0.40, 0.948), FVector(-0.882, 0.704, 0.96), FVector(-0.882, 0.5904, 0.96), FVector(-0.882, 0.2096, 0.96), FVector(-0.882, 0.096, 0.96) }, { 1.f, 0.6f, 0.6f, 0.6f, 0.6f } } };
+		// Motor havuzunun kamyoneti: V8, kasası boş, 1,75 t. Araçların en çeviği. İçi sahibin resimlerinden: Tools/a9_dv_kamyonet_ic.py.
+		{ TEXT("SM_DV_Kamyonet"), TEXT("Kabin4"), TEXT("Direksiyon4"), TEXT("Vites4"), 2.92, 1750.0, 118000.0, { 6000.0, 7600.0, 4600.0, 2900.0 }, 0.95, 5.0, 34.0, 0.88, 4.17, 0.99,
+			FVector(-1.42, 0.42, 1.41), FVector(-1.035, 0.42, 0.955), FVector(-1.10, 0.0, 0.47), 1.f,
+			{ DialSpeed, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-0.893, 0.40, 0.948), FVector(-0.893, 0.69, 1.003), FVector(-0.893, 0.20, 1.003), FVector(-0.893, 0.69, 0.893), FVector(-0.893, 0.20, 0.893) }, { 1.08f, 0.58f, 0.58f, 0.58f, 0.58f } } };
 	/** Aracın motoru (0 sıra altı, 1 V8, 2 dizel), kapı ve korna sesi, havalı freni. */
+	constexpr double RideRake[RideN] = { 0.0, 0.0, 0.0, 24.0 };             // direksiyonun yatıklığı, derece
 	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 1 }, RideVoice[RideN] = { 0, 1, 2, 0 };
 	constexpr bool RideAir[RideN] = { false, true, true, false };
 	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(A9Base::GarageX, A9Base::GarageY - 3.75, 0.05) };   // kamyonet motor havuzunun orta bölmesinde, burnu yola; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
@@ -632,7 +633,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	if (!bHit && !bHand && V > 0.02) { DriveV -= 9.81 * Climb * Dt; }
 	const FRotator Lean(FMath::RadiansToDegrees(FMath::Atan(Climb)) - 0.45 * DriveAcc - DriveJolt + 0.5 * Rough * FMath::PerlinNoise1D(Clock * 5.3f), -VanYaw, 0.55 * Side + 0.6 * Rough * FMath::PerlinNoise1D(Clock * 4.1f + 7.f));
 	if (Van) { Van->SetRelativeLocationAndRotation(Out(VanAt + FVector(0.0, 0.0, HereUp + 0.012 * Rough * FMath::PerlinNoise1D(Clock * 7.f + 3.f))) * 100.0, Lean); }
-	if (Cab[1]) { Cab[1]->SetRelativeRotation(FRotator(0.0, 0.0, -FMath::RadiansToDegrees(DriveSteer) * 14.0)); }
+	if (Cab[1]) { Cab[1]->SetRelativeRotation((FRotator(-RideRake[RideNow], 0.0, 0.0).Quaternion() * FRotator(0.0, 0.0, -FMath::RadiansToDegrees(DriveSteer) * 14.0).Quaternion()).Rotator()); }
 	if (Cab[2])
 	{
 		static const FVector2D Slot[] = { FVector2D(-7, -9), FVector2D(8, -4), FVector2D(-8, -4), FVector2D(8, 5) };

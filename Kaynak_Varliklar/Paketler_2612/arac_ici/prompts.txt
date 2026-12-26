@@ -1,0 +1,26 @@
+AETHER9 EARTH BASE — 1960s VEHICLE INTERIOR UHD PROMPTS PACK
+==============================================================
+
+[01] YESIL KAMYONET — DIREKSIYON
+Ultra-detailed UHD photorealistic 3D game asset studio render of a vintage 1960s olive-green utility pickup truck steering wheel and steering column assembly on a clean neutral matte dark-gray studio background, heavy black bakelite rim with micro-scratches and worn glossy palm spots, brushed metal three-spoke center with tarnished horn button, olive-green painted steel column with chrome turn signal stalk and ignition collar, physically based lighting for Unreal Engine 5 modeling reference, sharp three-quarter view
+
+[01] YESIL KAMYONET — KOLTUK
+Ultra-detailed UHD photorealistic 3D game asset studio render of a vintage 1960s utility pickup truck full bench seat mounted on a bare olive-green painted steel rail frame on a clean neutral matte dark-gray studio background, worn dark-brown and faded olive-gray pleated vinyl upholstery with realistic creases, subtle seam stitching wear, small cracked corner tape repair, dusty lower metal skirt, physically based lighting for Unreal Engine 5 modeling reference, sharp three-quarter view
+
+[01] YESIL KAMYONET — VITES VE PEDALLAR
+Ultra-detailed UHD photorealistic 3D game asset studio render of a vintage 1960s olive-green utility pickup truck floor gearshift lever, transfer case lever, and clutch-brake-accelerator pedal assembly mounted on a scuffed olive-green painted steel floor transmission hump cutout against a clean neutral matte dark-gray studio background, cracked ribbed black rubber shift boots, worn glossy black bakelite shift knob with faint stamped H-pattern numbers, dusty worn rubber pedal pads, oil grime and chipped paint wear, physically based lighting for Unreal Engine 5 modeling reference, sharp three-quarter view
+
+[01] YESIL KAMYONET — KOMPLE KABIN
+Ultra-detailed UHD photorealistic Unreal Engine 5 interior environment render of the complete cabin of a vintage 1960s olive-green space base utility pickup truck, viewed from the open driver door looking across the cab: black bakelite steering wheel, olive-green painted steel dashboard with analog gauges and compact bolted AM shortwave radio with amber glowing dial and coiled mic, floor-mounted manual gearshift lever with rubber boot, worn dark vinyl bench seat, metal crank window handles, scuffed rubber floor mat with dust, soft overcast daylight entering the dusty windshield and open door, authentic PBR textures, no people
+
+[02] EKIP SERVIS MINIBUSU — KOMPLE KABIN
+Ultra-detailed UHD photorealistic Unreal Engine 5 interior environment render of a vintage 1960s international space base crew transport van cabin, viewed from the open driver door looking across: large thin black bakelite steering wheel angled low, cream-and-gray painted steel rounded dashboard with analog gauges and compact bolted AM shortwave radio with glowing amber dial, long floor-mounted manual gearshift lever with rubber boot, worn blue-gray vinyl front seats and row of utilitarian passenger bench seats visible behind, metal crank windows, scuffed rubber floor mat with dust, overcast daylight through curved split windshield, authentic PBR textures, no people
+
+[03] AGIR HIZMET KAMYONU — KOMPLE KABIN
+Ultra-detailed UHD photorealistic Unreal Engine 5 interior environment render of a vintage 1960s heavy aerospace fuel and flatbed service truck cabin, viewed from the open driver door: oversized black bakelite steering wheel, weathered dark-gray steel flat dashboard packed with heavy analog air-pressure gauges, warning lamps, toggle switches, and bolted metal two-way shortwave radio transceiver with coiled mic, tall dual-stick manual gearshift and auxiliary lever rising from rubber boots, cracked dark-brown vinyl bench seat, worn steel pedals, chipped paint floor, overcast daylight entering windshield, authentic PBR textures, no people
+
+[04] 4x4 KOMUTA CIPI — KOMPLE KABIN
+Ultra-detailed UHD photorealistic Unreal Engine 5 interior environment render of a vintage 1960s 4x4 space base field command jeep cabin, rugged olive-drab painted steel dash with round analog gauges and heavy brass switches, bolted military-style shortwave radio transceiver with glowing amber dial and handset microphone on passenger side, three-spoke steel and bakelite steering wheel, triple floor levers for transmission and 4WD transfer case with cracked rubber boots, worn canvas-and-vinyl low-back bucket seats, dusty ribbed steel floor, tubular roll-bar and open canvas roof edge letting in overcast daylight, authentic PBR textures, no people
+
+[05] ORTAK MODULER KIT — DIREKSIYON, VITES, 4x4, TELSIZ
+Ultra-detailed UHD photorealistic 3D game asset studio render of a modular 1960s utility vehicle interior hero prop kit neatly arranged on a clean neutral matte dark-gray studio background: an oversized heavy truck steering wheel, a long floor gearshift lever with cracked rubber boot and stamped black bakelite knob, a classic dual-lever 4WD transfer shifter, and a bolted metal shortwave vehicle radio transceiver with coiled black microphone and amber dial, physically based lighting for Unreal Engine 5 modeling reference, sharp three-quarter view

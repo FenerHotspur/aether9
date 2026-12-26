@@ -17,6 +17,21 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Papers, Log, All);
 
 namespace
 {
+	/** Büyük harf: FString::ToUpper yalnız İngiliz harflerini çevirir; Türkçede i, İ olur. */
+	FString Capital(const FString& In, int32 Tongue)
+	{
+		FString R = In;
+		for (TCHAR& C : R)
+		{
+			if (C == TEXT('i') && Tongue == 1) { C = TEXT('\u0130'); }
+			else if (C == TEXT('\u0131')) { C = TEXT('I'); }
+			else if (C == TEXT('\u011f') || C == TEXT('\u015f')) { C = static_cast<TCHAR>(C - 1); }
+			else if (C >= TEXT('\u00e0') && C <= TEXT('\u00fe') && C != TEXT('\u00f7')) { C = static_cast<TCHAR>(C - 0x20); }
+			else { C = FChar::ToUpper(C); }
+		}
+		return R;
+	}
+
 	constexpr float Pw = 760.f, Ph = 948.f, Side = 34.f, PhotoH = 356.f;                       // sayfa, 1920x1080 referans
 	FString PhotoPath(const FString& Name) { return FPaths::ProjectContentDir() / TEXT("Data/Media") / (Name + TEXT(".img")); }
 	FLinearColor Ink(uint8 R, uint8 G, uint8 B, float A) { FLinearColor C = FLinearColor::FromSRGBColor(FColor(R, G, B)); C.A = A; return C; }
@@ -221,7 +236,7 @@ int32 UA9PaperWidget::NativePaint(const FPaintArgs& Args, const FGeometry& G, co
 			for (const A9Papers::FRow& R : P.Pages[Page])
 			{
 				if (L.Num()) { L.Add({ FString(), TEXT(' ') }); }
-				for (const FString& T : Wrap(R.Said[Tongue], R.Kind == TEXT('K') ? Serif(Px + 6.f) : Typed(Px), In - (R.Kind == TEXT('K') ? 90.f : 0.f))) { L.Add({ R.Kind == TEXT('B') ? T.ToUpper() : T, R.Kind }); }
+				for (const FString& T : Wrap(R.Said[Tongue], R.Kind == TEXT('K') ? Serif(Px + 6.f) : Typed(Px), In - (R.Kind == TEXT('K') ? 90.f : 0.f))) { L.Add({ R.Kind == TEXT('B') ? Capital(T, Tongue) : T, R.Kind }); }
 			}
 			float H = 0.f;
 			for (const FTyped& T : L) { H += T.T.IsEmpty() ? Px * 0.62f : Px * 1.28f; }
