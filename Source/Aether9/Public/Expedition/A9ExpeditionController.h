@@ -494,6 +494,8 @@ private:
 	void CallHome();
 	/** Bakılan, eriştiği radyo ya da televizyon; yoksa -1. */
 	void TickTable(float Dt);
+	void TickJoan(float Dt);
+	float JoanFor = 0.f, JoanRest = 0.f;
 	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> TableVoice;      // kantin masasındaki konuşma
 	int32 TableNow = -1, TableRow = 0, TableSeat = -1; float TableLeft = 0.f, TableRest = 4.f;
 	int32 NearSet() const;

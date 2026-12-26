@@ -6,7 +6,7 @@ def kaydet(): json.dump(R,open(P+'Saved/A9_TEN_Kur.json','w',encoding='utf-8'),e
 @adim('Ten')
 def _():
     R['alinan']=[]
-    for n in range(31,47):
+    for n in range(31,48):
         for ad in('Tulum_BC','Yama'):
             f=KI+'Dokular/T_A9_%d_%s.png'%(n,ad);v=G+'Textures/T_A9_%d_%s'%(n,ad)
             if not os.path.exists(f) or not eal.does_asset_exist(v): continue

@@ -6081,3 +6081,8 @@ Hold: fill the tank	Hold nede: fyld tanken
 Read the file	Læs mappen
 RECONSTRUCTION. The file is invented; what it says about real flights is true.	REKONSTRUKTION. Mappen er opdigtet; det, den siger om virkelige flyvninger, er sandt.
 ALTERNATE HISTORY. This file and its people are invented.	ALTERNATIV HISTORIE. Denne mappe og dens personer er opdigtede.
+Please wipe your feet. The paper can tell.	Tør venligst fødderne. Papiret kan mærke det.
+Oh, no. Not that one. I sound like my mother.	Åh nej. Ikke det bånd. Jeg lyder som min mor.
+It isn't broken. It's waiting.	Det er ikke i stykker. Det venter.
+That was meant to be in the drawer. I'm sorry. It is a good file.	Den skulle have ligget i skuffen. Undskyld. Det er en god mappe.
+The stapler has been found, if anyone asks.	Hæftemaskinen er fundet, hvis nogen spørger.

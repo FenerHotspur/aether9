@@ -33,6 +33,9 @@ public:
 	virtual void Louder(int32 Way) override;
 	virtual FString State() const override;
 	virtual bool IsTape() const override { return true; }
+	/** Takılı bandın kimliği ve yeri (sn). */
+	FString Playing() const { return A9Media::Tapes().IsValidIndex(Tape) ? A9Media::Tapes()[Tape].Id : FString(); }
+	double Where() const { return Pos; }
 
 private:
 	double Length() const;

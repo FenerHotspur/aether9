@@ -6081,3 +6081,8 @@ Hold: fill the tank	Basılı tut: depoyu doldur
 Read the file	Dosyayı oku
 RECONSTRUCTION. The file is invented; what it says about real flights is true.	CANLANDIRMA. Dosya kurgudur; gerçek uçuşlar hakkında yazdıkları doğrudur.
 ALTERNATE HISTORY. This file and its people are invented.	ALTERNATİF TARİH. Bu dosya ve içindeki kişiler kurgudur.
+Please wipe your feet. The paper can tell.	Lütfen ayağınızı silin. Kâğıt anlar.
+Oh, no. Not that one. I sound like my mother.	Yok, hayır. O değil. Annem gibi konuşuyorum.
+It isn't broken. It's waiting.	Bozuk değil. Bekliyor.
+That was meant to be in the drawer. I'm sorry. It is a good file.	Onun çekmecede olması gerekiyordu. Özür dilerim. İyi bir dosyadır.
+The stapler has been found, if anyone asks.	Zımba bulundu, soran olursa.

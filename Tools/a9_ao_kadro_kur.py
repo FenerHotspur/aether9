@@ -3,7 +3,7 @@ import unreal
 _p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_mh=open(_p+'Tools/a9_mh_kur.py',encoding='utf-8').read()
 exec(_mh.split("@adim('Dokular')")[0])
 def kaydet(): json.dump(R,open(P+'Saved/A9_AOK_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
-YENI={'A9_43':('A9_33',[.24,.23,.215]),'A9_44':('A9_33',[.016,.011,.009]),'A9_45':('A9_41',[.035,.018,.010]),'A9_46':('A9_42',[.10,.085,.07])}
+YENI={'A9_43':('A9_33',[.24,.23,.215]),'A9_44':('A9_33',[.016,.011,.009]),'A9_45':('A9_41',[.035,.018,.010]),'A9_46':('A9_42',[.10,.085,.07]),'A9_47':('A9_41',[.120,.050,.028])}      # 47: arşivci (a9_of_kadro.py)
 @adim('Gorevliler')
 def _():
     for n,(o,sac) in YENI.items():

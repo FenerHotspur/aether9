@@ -64,7 +64,18 @@ namespace
 	struct FIndoorSeat { int32 Room, Person, Station; FVector At; bool bSit; double Yaw = 0.0; bool bMoon = false; };       // bMoon: yalnız 20-21 Temmuz 1969'da, televizyonun başında
 	const FIndoorSeat IndoorSeat[] = { { 0, 43, 7, FVector(-6.95, 2.62, Tier), false }, { 0, 44, 1, FVector(4.19, -1.35, 0.0), true }, { 0, 45, 3, FVector(-0.21, -6.45, 0.0), true },
 		{ 1, 46, -1, FVector(-4.55, -1.2, 0.0), false, 0.0 }, { 1, 37, -1, FVector(1.27, -3.19, 0.0), true, 0.0 }, { 1, 35, -1, FVector(2.52, -3.98, 0.0), true, 180.0 },
-		{ 1, 42, -1, FVector(0.42, 5.55, 0.0), false, 88.0, true }, { 1, 34, -1, FVector(0.95, 4.72, 0.0), false, 96.0, true }, { 1, 33, -1, FVector(-0.05, 4.35, 0.0), false, 78.0, true } };
+		{ 1, 42, -1, FVector(0.42, 5.55, 0.0), false, 88.0, true }, { 1, 34, -1, FVector(0.95, 4.72, 0.0), false, 96.0, true }, { 1, 33, -1, FVector(-0.05, 4.35, 0.0), false, 78.0, true },
+		{ 3, 47, -1, FVector(-0.27, 0.51, 0.0), true, 6.0 } };                      // arşivci Joan Hale (Tools/a9_of_kadro.py)
+	constexpr int32 JoanSeat = 9;
+	/** Joan'ın sözleri: her biri bir kez, yalnız sebebi olunca. Sesler SW_OF_Joan_<sıra> (Tools/a9_of_joan.py). */
+	enum EJoan : int32 { JoanFeet, JoanOwnTape, JoanNine, JoanMarlow, JoanStapler, JoanCount };
+	const TCHAR* const JoanLine[JoanCount] = {
+		TEXT("Please wipe your feet. The paper can tell."),
+		TEXT("Oh, no. Not that one. I sound like my mother."),
+		TEXT("It isn't broken. It's waiting."),
+		TEXT("That was meant to be in the drawer. I'm sorry. It is a good file."),
+		TEXT("The stapler has been found, if anyone asks.") };
+	uint32 JoanSaid = 0;
 	bool MoonDay() { const int32 D = A9Media::Today(); return D == 19690720 || D == 19690721; }
 	const TCHAR* const WetLine = TEXT("Weather. It is wet, and it is inside the limits. Go.");
 	const TCHAR* const FedLine = TEXT("Surgeon, go. He ate his breakfast. I checked.");
@@ -476,7 +487,7 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 		FA9BodyAct Act;
 		Act.Still = 1.f;
 		const bool bMine = TableNow >= 0 && TableSeat == i && TableVoice && TableVoice->IsPlaying();
-		const bool bTalk = Now == Q.Station || (bCook && i == 3) || bMine;
+		const bool bTalk = Now == Q.Station || (bCook && i == 3) || bMine || (i == JoanSeat && Inside == 3 && FiringVoice && FiringVoice->IsPlaying());
 		double Turn = 0.0;
 		FVector Hips = At, Look = At + FVector(900.0, 200.0 * FMath::Sin(T * 0.13), Q.bSit ? 105.0 : 175.0);
 		if (Q.bSit)
@@ -507,7 +518,16 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 				if (SetTalking() && FMath::Fmod(T, 19.0) > 9.0) { Look = IndoorUe(FVector(0.72, 8.3, 2.2)); }      // çatal havada, gözü televizyonda
 			}
 			if (Q.Room == 1 && TableNow >= 0 && (bMine || i == 4 || FMath::Fmod(T, 5.0) > 2.0)) { Look = On(118.0, 0.0, 112.0); }      // konuşurken karşısındakine bakar
-			if (Q.Room != 1)
+			if (Q.Room == 3)
+			{
+				// Yazı: sağ eli satır boyunca gider, başa döner; sol eli kâğıdı tutar. Ara sıra camdan caddeye bakar.
+				const double Row = FMath::Frac(T / 4.2), Pen = Row < 0.86 ? Row / 0.86 : 1.0 - (Row - 0.86) / 0.14;
+				Act.Bend = 12.f;
+				Act.Hand[0] = On(47.0, -15.0, 80.0); Act.Use[0] = 1.f; Act.Curl[0] = 0.3f;
+				Act.Hand[1] = On(49.0 + 0.5 * FMath::Sin(T * 19.0), -4.0 + 17.0 * Pen, 81.5 + 0.4 * FMath::Sin(T * 23.0)); Act.Use[1] = 1.f; Act.Curl[1] = 0.85f;
+				Look = FMath::Fmod(T, 21.0) < 16.0 ? On(52.0, 4.0, 79.0) : On(400.0, 90.0, 150.0);
+			}
+			else if (Q.Room != 1)
 			{
 				// Sol el kâğıtta, sağ el düğmeler arasında gezer; ara sıra camdan rampaya bakar.
 				const double Hop = FMath::Floor(T / 3.1), Pick = FMath::Frac(FMath::Sin(Hop * 12.9898) * 43758.5453), Go = FMath::SmoothStep(0.0, 0.35, FMath::Frac(T / 3.1));
@@ -557,6 +577,28 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 		const FVector2D Mouth = bTalk ? FVector2D(FMath::Clamp(0.12 + 0.55 * FMath::Abs(FMath::Sin(T * 10.3)) * (0.55 + 0.45 * FMath::Sin(T * 3.7)), 0.0, 0.7), 0.5 + 0.3 * FMath::Sin(T * 5.9)) : FVector2D::ZeroVector;
 		B->Step(Dt, Frame.TransformPosition(Look), bTalk, Mouth, Act);
 	}
+}
+
+/** Joan: girince ayaklarını hatırlatır; kendi bandı, boş bant ve yanlış yerde duran dosya için söyleyecek bir sözü vardır. */
+void AA9ExpeditionController::TickJoan(float Dt)
+{
+	if (Inside != 3 || !IndoorCrew.IsValidIndex(JoanSeat) || !IndoorCrew[JoanSeat]) { JoanFor = 0.f; return; }
+	JoanFor += Dt;
+	JoanRest = FMath::Max(JoanRest - Dt, 0.f);
+	if (JoanRest > 0.f || (FiringVoice && FiringVoice->IsPlaying())) { return; }
+	const UA9TapeDeck* Deck = nullptr;
+	for (const UA9MediaSet* S : Sets) { if (S && S->IsTape()) { Deck = Cast<UA9TapeDeck>(S); } }
+	const FString Tape = Deck && Deck->IsOn() ? Deck->Playing() : FString();
+	int32 Say = -1;
+	if (JoanFor > 1.6f && !(JoanSaid & (1u << JoanFeet))) { Say = JoanFeet; }
+	else if (Tape == TEXT("Joan") && Deck->Where() > 3.0) { Say = JoanOwnTape; }
+	else if (Tape == TEXT("Nine") && Deck->Where() > 5.0) { Say = JoanNine; }
+	else if (IsPaperOpen() && PaperReader && A9Papers::All()[PaperReader->GetPaper()].Id == TEXT("F_Marlow")) { Say = JoanMarlow; }
+	else if (JoanFor > 75.f && Tape.IsEmpty() && !IsPaperOpen()) { Say = JoanStapler; }
+	if (Say < 0 || (JoanSaid & (1u << Say))) { return; }
+	JoanSaid |= 1u << Say;
+	JoanRest = 6.f + IndoorSay(FString::Printf(TEXT("SW_OF_Joan_%d"), Say), TEXT("JOAN HALE"), JoanLine[Say], false);
+	UE_LOG(LogA9Indoor, Display, TEXT("[A9] JOAN %d"), Say);
 }
 
 /** Masadaki konuşma: oyuncu yakındaysa ve odada başka söz yoksa başlar; uzaklaşınca yarıda kalır, sonra baştan sayılmaz. */
@@ -619,6 +661,7 @@ void AA9ExpeditionController::TickIndoor(float Dt)
 	TickGarage(); TickPlaques(Dt);
 	if (Inside >= 0) { TickIndoorCrew(Dt); }
 	TickTable(Dt);
+	TickJoan(Dt);
 	if (IndoorMove > 0.f)
 	{
 		IndoorMove -= Dt;
