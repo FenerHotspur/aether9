@@ -63,11 +63,27 @@ namespace
 	/** Odadaki görevliler (Tools/a9_ao_kadro.py): oturanın sandalyesi modelde yerindedir. Station: yoklamada konuştuğu yer. */
 	struct FIndoorSeat { int32 Room, Person, Station; FVector At; bool bSit; double Yaw = 0.0; };
 	const FIndoorSeat IndoorSeat[] = { { 0, 43, 7, FVector(-6.95, 2.62, Tier), false }, { 0, 44, 1, FVector(4.19, -1.35, 0.0), true }, { 0, 45, 3, FVector(-0.21, -6.45, 0.0), true },
-		{ 1, 46, -1, FVector(-4.55, -1.2, 0.0), false, 0.0 }, { 1, 37, -1, FVector(-1.52, -3.98, 0.0), true, 0.0 }, { 1, 35, -1, FVector(2.52, -3.98, 0.0), true, 180.0 } };
+		{ 1, 46, -1, FVector(-4.55, -1.2, 0.0), false, 0.0 }, { 1, 37, -1, FVector(1.27, -3.19, 0.0), true, 0.0 }, { 1, 35, -1, FVector(2.52, -3.98, 0.0), true, 180.0 } };
 	const TCHAR* const WetLine = TEXT("Weather. It is wet, and it is inside the limits. Go.");
 	const TCHAR* const FedLine = TEXT("Surgeon, go. He ate his breakfast. I checked.");
 	const TCHAR* const CookLine = TEXT("Eggs, toast and coffee. Sit anywhere, Commander.");
 	constexpr int32 SurgeonCall = 7, WeatherCall = 8;
+	/** Kantinde aynı masada oturan iki kişi (IndoorSeat 4 yol işçisi, 5 biletçi). Konuşma odanın o anki hâlinden seçilir, her biri bir kez geçer; bitince susarlar. Sesler SW_YM_Soh_<konuşma>_<satır> (Tools/a9_ym_ses.py). */
+	enum class ETableWhen : uint8 { Any, Tv, Day, Rain, Fed };
+	struct FTableLine { int32 Seat; const TCHAR* Line; };
+	struct FTable { ETableWhen When; TArray<FTableLine> Lines; };
+	const TArray<FTable>& Tables()
+	{
+		static const TArray<FTable> T = {
+			{ ETableWhen::Tv, { { 5, TEXT("Is that the whole programme?") }, { 4, TEXT("It's a test card.") }, { 5, TEXT("It was a test card yesterday.") }, { 4, TEXT("That was a different one.") } } },
+			{ ETableWhen::Day, { { 4, TEXT("The Russians have one going to the Moon as well. Fifteen, they call it.") }, { 5, TEXT("What is it for?") }, { 4, TEXT("Nobody knows. The man on the radio didn't know for four minutes.") }, { 5, TEXT("Then somebody up there will have to give way.") }, { 4, TEXT("I paint the lines. Ask me.") } } },
+			{ ETableWhen::Rain, { { 4, TEXT("It's raining on my road.") }, { 5, TEXT("Is that bad?") }, { 4, TEXT("It's wet paint.") }, { 5, TEXT("Since when?") }, { 4, TEXT("Since ten minutes before the rain.") } } },
+			{ ETableWhen::Fed, { { 5, TEXT("He ate all of it. That's a good sign.") }, { 4, TEXT("That's eggs. Eggs aren't a sign.") }, { 5, TEXT("No sandwich in the pocket this time.") }, { 4, TEXT("Look again.") } } },
+			{ ETableWhen::Any, { { 5, TEXT("Where were you when that Russian stepped outside? Sixty-five.") }, { 4, TEXT("In a ditch. Working.") }, { 5, TEXT("Twelve minutes, he was out there. On a line.") }, { 4, TEXT("I've had lunches longer than that.") }, { 5, TEXT("Not with that view.") } } },
+			{ ETableWhen::Any, { { 4, TEXT("My girl asked me what I do at the space centre.") }, { 5, TEXT("What did you say?") }, { 4, TEXT("I said nobody gets to the Moon without crossing my road.") }, { 5, TEXT("That's true, you know.") }, { 4, TEXT("I know it's true. I was there.") } } } };
+		return T;
+	}
+	uint32 TableSaid = 0;                                                       // bu oturumda geçen konuşmalar
 	/** Evi arama: ses dosyaları SW_YK_Ara_<sıra>. Gap: satırdan sonraki sessizlik, saniye. Nora 18 yaşında; "park" ailenin şakasıdır (mektuplar). */
 	struct FHome { const TCHAR* Who; const TCHAR* Line; float Gap; };
 	const FHome Home[] = {
@@ -213,6 +229,8 @@ void AA9ExpeditionController::ClearIndoor()
 	if (PaperReader) { PaperReader->Close(); }
 	Papers.Reset(); PaperIs.Reset();
 	PollAt = -1; PollLeft = 0.f; IndoorMove = 0.f; CountShown = MAX_int32;
+	if (TableVoice) { TableVoice->Stop(); TableVoice->DestroyComponent(); TableVoice = nullptr; }
+	TableNow = -1; TableRest = 4.f;
 	Inside = -1;
 	IndoorTurn = 0.f; IndoorWant = -1;
 	for (UStaticMeshComponent* H : { ControlHouse.Get(), ArchiveFront.Get(), MessHouse.Get(), DormHouse.Get() }) { if (H) { H->SetVisibility(true); } }
@@ -451,7 +469,8 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 		const FVector At = IndoorUe(Q.At);
 		FA9BodyAct Act;
 		Act.Still = 1.f;
-		const bool bTalk = Now == Q.Station || (bCook && !Q.bSit);
+		const bool bMine = TableNow >= 0 && TableSeat == i && TableVoice && TableVoice->IsPlaying();
+		const bool bTalk = Now == Q.Station || (bCook && !Q.bSit) || bMine;
 		double Turn = 0.0;
 		FVector Hips = At, Look = At + FVector(900.0, 200.0 * FMath::Sin(T * 0.13), Q.bSit ? 105.0 : 175.0);
 		if (Q.bSit)
@@ -462,7 +481,16 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 			Hips.Z += 58.0;
 			Act.Sit = 1.f; Act.Bend = 6.f;
 			Look = On(900.0, 200.0 * FMath::Sin(T * 0.13), 105.0);
-			if (Q.Room == 1)
+			if (Q.Room == 1 && i == 4)
+			{
+				// Gazete önünde, iki eli kâğıdın yanında; ara sıra yaprağın köşesini tutar, karşısındaki konuşunca başını kaldırır.
+				const double Leaf = FMath::Frac(T / 14.0), Up = FMath::SmoothStep(0.80, 0.86, Leaf) * (1.0 - FMath::SmoothStep(0.94, 0.99, Leaf));
+				Act.Bend = 13.f;
+				Act.Hand[0] = On(40.0, -20.0, 77.0); Act.Use[0] = 1.f; Act.Curl[0] = 0.35f;
+				Act.Hand[1] = FMath::Lerp(On(42.0, 17.0, 77.0), On(46.0, 6.0, 84.0), Up); Act.Use[1] = 1.f; Act.Curl[1] = 0.45f;
+				Look = On(46.0, 3.0 + 5.0 * FMath::Sin(T * 0.7), 74.0);
+			}
+			else if (Q.Room == 1)
 			{
 				// Yemek: çatal tabaktan ağza gider, arada kahveye uzanır, karşısındakine bakar.
 				const double Bite = FMath::Frac(T / 6.2), Up = FMath::SmoothStep(0.30, 0.44, Bite) * (1.0 - FMath::SmoothStep(0.52, 0.66, Bite));
@@ -472,7 +500,8 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 				Look = FMath::Fmod(T, 13.0) < 6.0 ? On(60.0, 0.0, 80.0) : On(150.0, 10.0 * FMath::Sin(T * 0.5), 112.0);
 				if (SetTalking() && FMath::Fmod(T, 19.0) > 9.0) { Look = IndoorUe(FVector(0.72, 8.3, 2.2)); }      // çatal havada, gözü televizyonda
 			}
-			else
+			if (Q.Room == 1 && TableNow >= 0 && (bMine || i == 4 || FMath::Fmod(T, 5.0) > 2.0)) { Look = On(118.0, 0.0, 112.0); }      // konuşurken karşısındakine bakar
+			if (Q.Room != 1)
 			{
 				// Sol el kâğıtta, sağ el düğmeler arasında gezer; ara sıra camdan rampaya bakar.
 				const double Hop = FMath::Floor(T / 3.1), Pick = FMath::Frac(FMath::Sin(Hop * 12.9898) * 43758.5453), Go = FMath::SmoothStep(0.0, 0.35, FMath::Frac(T / 3.1));
@@ -509,11 +538,66 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 	}
 }
 
+/** Masadaki konuşma: oyuncu yakındaysa ve odada başka söz yoksa başlar; uzaklaşınca yarıda kalır, sonra baştan sayılmaz. */
+void AA9ExpeditionController::TickTable(float Dt)
+{
+	if (Inside != 1 || IndoorCrew.Num() != UE_ARRAY_COUNT(IndoorSeat) || !IndoorCrew[4] || !IndoorCrew[5]) { return; }
+	const FVector W = InTunnelFrame(WalkAt);
+	const double Far = FVector2D::Distance(ToIndoor(W.X, W.Y), FVector2D(1.9, -3.6));
+	if (TableNow >= 0)
+	{
+		TableLeft -= Dt;
+		if (Far > 9.0 || (FiringVoice && FiringVoice->IsPlaying())) { TableLeft = 0.f; TableRow = MAX_int32; if (TableVoice) { TableVoice->FadeOut(0.3f, 0.f); TableVoice = nullptr; } }
+		if (TableLeft > 0.f) { return; }
+		const TArray<FTableLine>& L = Tables()[TableNow].Lines;
+		if (!L.IsValidIndex(TableRow)) { TableNow = -1; TableRest = 22.f; return; }
+		TableSeat = L[TableRow].Seat;
+		const FString Name = FString::Printf(TEXT("SW_YM_Soh_%d_%d"), TableNow, TableRow), Path = TEXT("/Game/Aether9/Expedition/Audio/") + Name + TEXT(".") + Name;
+		USoundBase* S = LoadObject<USoundBase>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!S) { UE_LOG(LogA9Indoor, Error, TEXT("[A9] EKSIK SES: %s"), *Path); }
+		if (TableVoice) { TableVoice->Stop(); TableVoice->DestroyComponent(); TableVoice = nullptr; }
+		if (S)
+		{
+			TableVoice = NewObject<UAudioComponent>(this);
+			TableVoice->bAutoDestroy = false; TableVoice->bAllowSpatialization = true; TableVoice->bOverrideAttenuation = true;
+			FSoundAttenuationSettings& A = TableVoice->AttenuationOverrides;
+			A.bAttenuate = true; A.bSpatialize = true; A.AttenuationShapeExtents = FVector(130.f); A.FalloffDistance = 1000.f;
+			A.DistanceAlgorithm = EAttenuationDistanceModel::NaturalSound; A.dBAttenuationAtMax = -32.f;
+			TableVoice->SetupAttachment(Tunnel);
+			const FIndoorSeat& Q = IndoorSeat[TableSeat];
+			TableVoice->SetRelativeLocation((FTransform(FRotator(0.0, -Indoor[1].Yaw, 0.0), IndoorUe(Indoor[1].At))).TransformPosition(IndoorUe(Q.At + FVector(0.0, 0.0, 1.18))));
+			TableVoice->SetSound(S);
+			TableVoice->RegisterComponent();
+			TableVoice->Play();
+		}
+		const float Long = S ? S->GetDuration() : 1.5f;
+		if (Far < 5.0) { const int32 G = A9Language::Subtitles(); UA9SubtitleSubsystem::Say(this, TEXT("masa"), A9Subs::EVoice::Person, A9Language::In(TableSeat == 4 ? TEXT("ROAD CREW") : TEXT("TICKET CLERK"), G), A9Language::In(L[TableRow].Line, G), Long); }
+		TableLeft = Long + (TableRow % 2 ? 0.55f : 0.30f) + 0.25f;
+		++TableRow;
+		return;
+	}
+	TableRest -= Dt;
+	if (TableRest > 0.f || Far > 4.6 || IsPaperOpen() || Tuning >= 0 || (FiringVoice && FiringVoice->IsPlaying())) { return; }
+	const bool bWet = RainLoop && RainLoop->VolumeMultiplier > 0.03f, bTvOn = SetTalking();
+	const int32 Day = A9Media::Today();
+	for (int32 i = 0; i < Tables().Num(); ++i)
+	{
+		const ETableWhen H = Tables()[i].When;
+		if ((TableSaid & (1u << i)) || (H == ETableWhen::Tv && !bTvOn) || (H == ETableWhen::Rain && !bWet) || (H == ETableWhen::Fed && !bFed) || (H == ETableWhen::Day && (Day < 19690713 || Day > 19690721))) { continue; }
+		TableSaid |= 1u << i;
+		TableNow = i; TableRow = 0; TableLeft = 0.f;
+		UE_LOG(LogA9Indoor, Display, TEXT("[A9] MASA konusma %d"), i);
+		return;
+	}
+	TableRest = 5.f;
+}
+
 void AA9ExpeditionController::TickIndoor(float Dt)
 {
 	const FVector Me = InTunnelFrame(WalkAt);
 	TickGarage(); TickPlaques(Dt);
 	if (Inside >= 0) { TickIndoorCrew(Dt); }
+	TickTable(Dt);
 	if (IndoorMove > 0.f)
 	{
 		IndoorMove -= Dt;

@@ -6047,3 +6047,33 @@ Next tape	Næste bånd
 Stop the tape	Stop båndet
 Play the tape	Afspil båndet
 Use the tape recorder	Brug båndoptageren
+ROAD CREW	VEJHOLDET
+TICKET CLERK	BILLETSÆLGER
+Is that the whole programme?	Er det hele programmet?
+It's a test card.	Det er et prøvebillede.
+It was a test card yesterday.	Det var også et prøvebillede i går.
+That was a different one.	Det var et andet.
+The Russians have one going to the Moon as well. Fifteen, they call it.	Russerne har også en på vej til Månen. De kalder den femten.
+What is it for?	Hvad skal den?
+Nobody knows. The man on the radio didn't know for four minutes.	Det ved ingen. Manden i radioen vidste det ikke i fire minutter.
+Then somebody up there will have to give way.	Så må nogen deroppe holde tilbage.
+I paint the lines. Ask me.	Det er mig, der maler striberne. Spørg mig.
+It's raining on my road.	Det regner på min vej.
+Is that bad?	Er det slemt?
+It's wet paint.	Malingen er våd.
+Since when?	Siden hvornår?
+Since ten minutes before the rain.	Siden ti minutter før regnen.
+He ate all of it. That's a good sign.	Han spiste det hele. Det er et godt tegn.
+That's eggs. Eggs aren't a sign.	Det er æg. Æg er ikke et tegn.
+No sandwich in the pocket this time.	Ingen sandwich i lommen denne gang.
+Look again.	Kig igen.
+Where were you when that Russian stepped outside? Sixty-five.	Hvor var du, da ham russeren gik udenfor? I femogtres.
+In a ditch. Working.	I en grøft. På arbejde.
+Twelve minutes, he was out there. On a line.	Tolv minutter var han derude. I en line.
+I've had lunches longer than that.	Jeg har haft længere frokoster.
+Not with that view.	Ikke med den udsigt.
+My girl asked me what I do at the space centre.	Min pige spurgte, hvad jeg laver på rumcentret.
+What did you say?	Hvad sagde du?
+I said nobody gets to the Moon without crossing my road.	Jeg sagde, at ingen når Månen uden at køre på min vej.
+That's true, you know.	Det passer jo faktisk.
+I know it's true. I was there.	Jeg ved, det passer. Jeg var der.

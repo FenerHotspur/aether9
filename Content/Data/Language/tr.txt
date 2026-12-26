@@ -6047,3 +6047,33 @@ Next tape	Sıradaki bant
 Stop the tape	Bandı durdur
 Play the tape	Bandı çal
 Use the tape recorder	Teybi kullan
+ROAD CREW	YOL EKİBİ
+TICKET CLERK	BİLETÇİ
+Is that the whole programme?	Programın hepsi bu mu?
+It's a test card.	O deneme resmi.
+It was a test card yesterday.	Dün de deneme resmiydi.
+That was a different one.	O başkaydı.
+The Russians have one going to the Moon as well. Fifteen, they call it.	Rusların da Ay'a giden bir aracı var. Adı on beşmiş.
+What is it for?	Ne işe yarıyor?
+Nobody knows. The man on the radio didn't know for four minutes.	Kimse bilmiyor. Radyodaki adam dört dakika boyunca bilmedi.
+Then somebody up there will have to give way.	O zaman yukarıda birinin yol vermesi gerekecek.
+I paint the lines. Ask me.	Çizgileri ben çekiyorum. Bana sorsunlar.
+It's raining on my road.	Yoluma yağmur yağıyor.
+Is that bad?	Kötü mü?
+It's wet paint.	Boya yaş.
+Since when?	Ne zamandan beri?
+Since ten minutes before the rain.	Yağmurdan on dakika öncesinden beri.
+He ate all of it. That's a good sign.	Hepsini yedi. İyiye işaret.
+That's eggs. Eggs aren't a sign.	O yumurta. Yumurta işaret değildir.
+No sandwich in the pocket this time.	Bu sefer cebinde sandviç yok.
+Look again.	Bir daha bak.
+Where were you when that Russian stepped outside? Sixty-five.	O Rus dışarı çıktığında neredeydin? Altmış beşte.
+In a ditch. Working.	Bir hendekte. Çalışıyordum.
+Twelve minutes, he was out there. On a line.	On iki dakika dışarıda kaldı. Bir ipin ucunda.
+I've had lunches longer than that.	Benim öğle yemeğim daha uzun sürdü.
+Not with that view.	O manzarayla değil.
+My girl asked me what I do at the space centre.	Kızım uzay merkezinde ne yaptığımı sordu.
+What did you say?	Ne dedin?
+I said nobody gets to the Moon without crossing my road.	Benim yolumdan geçmeden kimse Ay'a gidemez dedim.
+That's true, you know.	Doğru aslında.
+I know it's true. I was there.	Doğru olduğunu biliyorum. Oradaydım.

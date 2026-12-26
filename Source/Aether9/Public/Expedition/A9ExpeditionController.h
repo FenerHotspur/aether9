@@ -487,6 +487,9 @@ private:
 	bool NearPhone() const;
 	void CallHome();
 	/** Bakılan, eriştiği radyo ya da televizyon; yoksa -1. */
+	void TickTable(float Dt);
+	UPROPERTY(Transient) TObjectPtr<class UAudioComponent> TableVoice;      // kantin masasındaki konuşma
+	int32 TableNow = -1, TableRow = 0, TableSeat = -1; float TableLeft = 0.f, TableRest = 4.f;
 	int32 NearSet() const;
 	/** Garajın tezgâhındaki radyo: yaklaşınca kurulur, uzaklaşınca kalkar. */
 	void TickGarage();
@@ -661,6 +664,7 @@ private:
 	void TickLamps(float Dt);
 	class USpotLightComponent* AddBeam(USceneComponent* On, const FVector& At);
 	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> DriveBeam;
+	UPROPERTY(Transient) TObjectPtr<class UPointLightComponent> DashGlow;     // gösterge aydınlatması
 	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> PassBeam;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> PassLamp[4];
 	bool bHeadlights = false, bHeadlightsAsked = false; float LampHot = 0.f; int32 BeamOn = -1;

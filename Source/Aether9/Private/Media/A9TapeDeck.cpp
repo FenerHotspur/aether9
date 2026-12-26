@@ -113,9 +113,9 @@ void UA9TapeDeck::Pose()
 	const double Run = Pos * TapeSpeed, R[2] = { PackRadius(PackFull, -Run), PackRadius(PackEmpty, Run) };
 	for (int32 i = 0; i < 2; ++i)
 	{
-		const FVector At(11.5, i ? -10.8 : 10.8, 35.2);
-		if (UStaticMeshComponent* C = Parts[ReelL + i]) { C->SetRelativeLocationAndRotation(At, FRotator(0.0, 0.0, FMath::RadiansToDegrees(Spin[i]))); C->SetVisibility(Change <= 0.f || i == 1); }
-		if (UStaticMeshComponent* C = Parts[PackL + i]) { C->SetRelativeLocationAndRotation(At, FRotator(0.0, 0.0, FMath::RadiansToDegrees(Spin[i]))); C->SetRelativeScale3D(FVector(1.0, R[i] / 0.078, R[i] / 0.078)); C->SetVisibility(Change <= 0.f || i == 1); }
+		const FVector Hub(11.5, i ? -10.8 : 10.8, 35.2);
+		if (UStaticMeshComponent* C = Parts[ReelL + i]) { C->SetRelativeLocationAndRotation(Hub, FRotator(0.0, 0.0, FMath::RadiansToDegrees(Spin[i]))); C->SetVisibility(Change <= 0.f || i == 1); }
+		if (UStaticMeshComponent* C = Parts[PackL + i]) { C->SetRelativeLocationAndRotation(Hub, FRotator(0.0, 0.0, FMath::RadiansToDegrees(Spin[i]))); C->SetRelativeScale3D(FVector(1.0, R[i] / 0.078, R[i] / 0.078)); C->SetVisibility(Change <= 0.f || i == 1); }
 		// İki kanal da aynı tek sesli kaydı taşır; sağ gösterge biraz az okur, eski makinelerde olduğu gibi.
 		if (UStaticMeshComponent* C = Parts[NeedleL + i]) { C->SetRelativeLocationAndRotation(FVector(10.35, i ? -0.6 : 6.2, 11.0), FRotator(0.0, 0.0, 42.0 - 84.0 * FMath::Clamp(Needle * (i ? 0.93f : 1.f), 0.f, 1.02f))); }
 	}
@@ -193,21 +193,21 @@ void UA9TapeDeck::TickComponent(float Dt, ELevelTick Type, FActorComponentTickFu
 	if (bWind && !Hiss) { if (USoundWave* S = Cast<USoundWave>(TapeSound(TEXT("SW_BT_Sar")))) { S->bLooping = true; Hiss = Voice(S, 0.001f); Hiss->Play(); } }
 	if (Hiss) { Hiss->SetVolumeMultiplier(FMath::Max(0.30f * FMath::Abs(Wind) * (bMove ? 1.f : 0.4f), 0.0001f)); Hiss->SetPitchMultiplier(0.45f + 0.75f * FMath::Abs(Wind)); if (!bWind) { Hiss->Stop(); Hiss->DestroyComponent(); Hiss = nullptr; } }
 	const TArray<uint8>& Z = L[Tape].Level;
-	const int32 At = FMath::FloorToInt32(Pos * 20.0);
-	Needle = FMath::FInterpTo(Needle, bPlay && Z.IsValidIndex(At) ? Z[At] / 100.f : 0.f, Dt, 24.f);
+	const int32 Cell = FMath::FloorToInt32(Pos * 20.0);
+	Needle = FMath::FInterpTo(Needle, bPlay && Z.IsValidIndex(Cell) ? Z[Cell] / 100.f : 0.f, Dt, 24.f);
 	Warm = FMath::FInterpConstantTo(Warm, bOn ? 1.f : 0.f, Dt, 3.f);
 	if (bPlay)
 	{
-		int32 Now = -1;
-		for (int32 i = 0; i < L[Tape].Lines.Num(); ++i) { if (Pos >= L[Tape].Lines[i].At) { Now = i; } }
-		if (Now != Line)
+		int32 Said = -1;
+		for (int32 i = 0; i < L[Tape].Lines.Num(); ++i) { if (Pos >= L[Tape].Lines[i].At) { Said = i; } }
+		if (Said != Line)
 		{
-			Line = Now;
+			Line = Said;
 			const APlayerController* PC = GetWorld()->GetFirstPlayerController();
-			if (Now >= 0 && Vol > 0 && !A9Papers::Reading() && PC && PC->PlayerCameraManager && FVector::Dist(PC->PlayerCameraManager->GetCameraLocation(), GetComponentLocation()) < 600.0)
+			if (Said >= 0 && Vol > 0 && !A9Papers::Reading() && PC && PC->PlayerCameraManager && FVector::Dist(PC->PlayerCameraManager->GetCameraLocation(), GetComponentLocation()) < 600.0)
 			{
-				const A9Media::FTapeLine& T = L[Tape].Lines[Now];
-				const double To = L[Tape].Lines.IsValidIndex(Now + 1) ? L[Tape].Lines[Now + 1].At : End;
+				const A9Media::FTapeLine& T = L[Tape].Lines[Said];
+				const double To = L[Tape].Lines.IsValidIndex(Said + 1) ? L[Tape].Lines[Said + 1].At : End;
 				const int32 G = A9Language::Subtitles();
 				UA9SubtitleSubsystem::Say(this, TEXT("yayin"), A9Subs::EVoice::Tape, A9Language::In(T.Who, G) + (L[Tape].Kind == 2 ? FString() : TEXT(" / ") + A9Language::In(L[Tape].Kind == 1 ? TEXT("ARCHIVE RECORDING") : TEXT("RECONSTRUCTION"), G)), A9Language::In(T.Said, G), static_cast<float>(To - Pos));
 			}
