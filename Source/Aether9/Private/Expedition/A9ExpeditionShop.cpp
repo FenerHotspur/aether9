@@ -21,6 +21,14 @@ namespace
 		{ TEXT("Suit lead"), 0.0f, 2.5f, TEXT("SW_EL_Tom_3"), TEXT("That's me. It looks busy.") } };
 	const FVector2D ScopeAt(0.10, -2.05);
 	const FVector ScopeSpot(0.10, -2.05, 0.92), MeterSpot(0.62, -2.13, 0.92);          // Tools/a9_el_atolye.py YER ile aynı
+	/** İnterkom: her basışta bir çift söz. Sesler SW_EL_Dol_<sıra>; Dolores hoparlörden, Thomas odadan. Son çift tekrar edilmez: sonra yalnız cızırtı ve "I'm working." */
+	struct FCallLine { bool bShe; const TCHAR* Line; float Gap; };
+	const FCallLine CallLines[] = {
+		{ false, TEXT("Electrical. Anybody there?"), 0.9f }, { true, TEXT("This is Dolores. No. What did you touch?"), 0.0f },
+		{ false, TEXT("The scope."), 0.7f }, { true, TEXT("Then it works. Go to the Moon."), 0.0f },
+		{ true, TEXT("Thomas. You have to let go of the button."), 0.0f },
+		{ true, TEXT("I'm working."), 0.0f } };
+	constexpr int32 CallFirst[] = { 0, 2, 4, 5 };
 	constexpr double ScopeTurn = 0.10, MeterTurn = -0.16;                                // radyan
 }
 
@@ -30,6 +38,25 @@ bool AA9ExpeditionController::NearScope() const
 	const FVector L = InTunnelFrame(WalkAt);
 	const FVector2D P = A9Rooms::ToRoom(L.X, L.Y);
 	return P.X > -0.55 && P.X < 1.05 && P.Y < -1.05;
+}
+
+bool AA9ExpeditionController::NearCallbox() const
+{
+	if (!A9Rooms::InShop()) { return false; }
+	const FVector L = InTunnelFrame(WalkAt);
+	const FVector2D P = A9Rooms::ToRoom(L.X, L.Y);
+	return P.X < -3.05 && FMath::Abs(P.Y - 0.24) < 0.55;
+}
+
+/** Bas-konuş: hoparlör tıklar, söz sırayla gider gelir. Konuşma sürerken basmak bir şey yapmaz. */
+void AA9ExpeditionController::PushToTalk()
+{
+	if (!NearCallbox() || CallAt >= 0) { return; }
+	CallAt = CallFirst[FMath::Min(CallTurn, 3)];
+	++CallTurn;
+	CallWait = 0.45f;
+	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EL_Bas"), 0.8f);
+	UE_LOG(LogA9Shop, Display, TEXT("[A9] INTERKOM basildi, soz %d"), CallAt);
 }
 
 void AA9ExpeditionController::MoveProbe()
@@ -49,7 +76,7 @@ void AA9ExpeditionController::TickShop(float Dt)
 	ShopWas = Now;
 	const float Want = bDriving || Speed > 9.0 ? 72.f : 64.f + 62.f * static_cast<float>(FMath::Clamp((Speed - 0.6) / 3.6, 0.0, 1.0));
 	ShopPulse += (Want - ShopPulse) * (1.f - FMath::Exp(-Dt / (Want > ShopPulse ? 18.f : 45.f)));
-	if (!A9Rooms::InShop()) { ShopTrace = nullptr; ShopNeedle = nullptr; ShopLead = 0; return; }
+	if (!A9Rooms::InShop()) { ShopTrace = nullptr; ShopNeedle = nullptr; ShopLead = 0; CallAt = -1; return; }
 	if (!ShopTrace)
 	{
 		auto Part = [&](const TCHAR* Name, const FVector& Spot, double Turn, const FVector& Off)
@@ -64,6 +91,12 @@ void AA9ExpeditionController::TickShop(float Dt)
 		ShopBase = ShopNeedle ? ShopNeedle->GetRelativeRotation().Quaternion() : FQuat::Identity;
 		ShopNeedleAt = 0.f; ShopSwap = 0.f;
 		if (!ShopTrace || !ShopNeedle) { UE_LOG(LogA9Shop, Error, TEXT("[A9] EKSIK MODEL: osiloskop izi ya da ibre")); return; }
+	}
+	if (CallAt >= 0 && (CallWait -= Dt) <= 0.f)
+	{
+		const FCallLine& C = CallLines[CallAt];
+		CallWait = IndoorSay(FString::Printf(TEXT("SW_EL_Dol_%d"), CallAt), C.bShe ? TEXT("DOLORES, ELECTRICAL SHOP") : TEXT("THOMAS"), C.Line, C.bShe) + C.Gap;
+		CallAt = C.Gap > 0.f ? CallAt + 1 : -1;
 	}
 	ShopBeat = FMath::Fmod(ShopBeat + Dt * ShopPulse / 60.0, 4096.0);
 	const bool bSwap = ShopSwap > 0.f;

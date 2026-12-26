@@ -6121,3 +6121,10 @@ Twenty-eight volts. Flat as Florida.	Yirmi sekiz volt. Florida gibi dümdüz.
 Four hundred cycles. A mosquito with a pension.	Dört yüz devir. Emekli olmuş bir sivrisinek.
 That's the ship talking. It never asks how you are.	Konuşan gemi. Bir kere de nasılsın demez.
 That's me. It looks busy.	Bu benim. Meşgul görünüyor.
+Push to talk	Bas konuş
+Electrical. Anybody there?	Elektrik. Kimse var mı?
+This is Dolores. No. What did you touch?	Ben Dolores. Yok. Neye dokundun?
+The scope.	Osiloskoba.
+Then it works. Go to the Moon.	Demek çalışıyor. Hadi Ay'a git.
+Thomas. You have to let go of the button.	Thomas. Düğmeyi bırakman lazım.
+I'm working.	Çalışıyorum.

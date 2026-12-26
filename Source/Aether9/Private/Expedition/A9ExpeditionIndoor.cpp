@@ -1034,7 +1034,7 @@ FString AA9ExpeditionController::IndoorTest(int32 What, double X, double Y)
 		return S->State();
 	}
 	else if (What == 7) { if (X < 0.0) { ReadPaper(-1); } else if (IsPaperOpen() && Y != 0.0) { PaperReader->Turn(Y > 0.0 ? 1 : -1); } else { ReadPaper(FMath::RoundToInt32(X)); } return FString::Printf(TEXT("GAZETE acik %d no %d sayfa %d masada %d"), IsPaperOpen() ? 1 : 0, PaperReader ? PaperReader->GetPaper() : -1, PaperReader ? PaperReader->GetPage() : -1, Papers.Num()); }      // 7 <gazete | -1 bırak> [sayfa yönü]
-	else if (What == 9) { AskMilk(); AskJuke(); MoveProbe(); }
+	else if (What == 9) { AskMilk(); AskJuke(); MoveProbe(); PushToTalk(); }
 	else if (What == 8) { DrinkTest = X > 0.0; }
 	else if (What == 6) { FString L; for (const UA9MediaSet* S : Sets) { L += S->State() + TEXT(" ; "); } return L; }
 	else if (What == 4 && Inside >= 0) { PutWalker(FromIndoor(FVector2D(X, Y))); }

@@ -641,6 +641,10 @@ private:
 	// Elektrik atölyesi (A9ExpeditionShop.cpp): osiloskop, ölçü aleti, dört uç
 	bool NearScope() const;
 	void MoveProbe();
+	bool NearCallbox() const;
+	void PushToTalk();
+	int32 CallAt = -1, CallTurn = 0;
+	float CallWait = 0.f;
 	void TickShop(float Dt);
 	UStaticMeshComponent* AddRoomPart(const TCHAR* Name, const FVector& At, double Yaw);
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> ShopTrace;

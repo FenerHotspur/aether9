@@ -9,3 +9,6 @@ Asıl resimler `asil/` altında, depoya konmaz. Hepsi yapay resim, 1965-68'e uyg
 | 13 makaralı ses kaydedici | ateşleme odası (makaralar döner, ibreler odadaki sesi gösterir) | sırada |
 | 14 çeker ocak | laboratuvar (oda henüz yok) | sırada |
 | 15 tek bölmeli uçuş konsolu | görev kontrol, izleme odası | sırada |
+| 16 sırt çantası (PLSS) | giyinme odası; plastik toka yerine metal, bayrak ve amblem yok | sırada |
+| 17 küre gösterge (FDAI) | atölye tezgâhında sınama parçası; dereceler doğru çizilir. Kokpitteki değişmez | sırada |
+| 18 DSKY | atölye tezgâhında sınama parçası; ikinci "-" tuşu 0, VEBN yerine NOUN. Kokpitteki değişmez | sırada |

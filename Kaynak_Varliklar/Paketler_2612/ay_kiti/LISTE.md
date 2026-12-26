@@ -1,0 +1,5 @@
+# Ay paketi (26 Aralık 2026, Phase 7 Batch 07)
+Dünya bitmeden başlanmaz (sahibin 06:10 kuralı).
+- 01 Ay arabası (LRV, 1971): tekerlek resimde kauçuk gibi; gerçeği çinko kaplı çelik tel örgü ve titanyum V çıtalar. 1969'da yok: 1971 ve sonrası.
+- 02 ALSEP merkez istasyonu: 1969 (Apollo 12). Altın folyo doğru; anten sarmal.
+- 03 hava kilidi kapağı (1973 kurgusal Ay yapısı): önü, arkası ve kilit kolları tam.

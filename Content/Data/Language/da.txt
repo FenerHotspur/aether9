@@ -6121,3 +6121,10 @@ Twenty-eight volts. Flat as Florida.	Otteogtyve volt. Flad som Florida.
 Four hundred cycles. A mosquito with a pension.	Fire hundrede svingninger. En myg på pension.
 That's the ship talking. It never asks how you are.	Det er skibet, der snakker. Det spørger aldrig, hvordan man har det.
 That's me. It looks busy.	Det er mig. Der ser ud til at være travlt.
+Push to talk	Tryk og tal
+Electrical. Anybody there?	El-værkstedet. Er der nogen?
+This is Dolores. No. What did you touch?	Det er Dolores. Nej. Hvad har du rørt ved?
+The scope.	Oscilloskopet.
+Then it works. Go to the Moon.	Så virker det. Tag til Månen.
+Thomas. You have to let go of the button.	Thomas. Du skal slippe knappen.
+I'm working.	Jeg arbejder.

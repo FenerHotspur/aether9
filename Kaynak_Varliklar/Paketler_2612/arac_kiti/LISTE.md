@@ -1,0 +1,5 @@
+# Hava ve kara araçları (26 Aralık 2026, Phase 5 Batch 08)
+Oyuncu uçaklara binmez (sahibin 16:12 kuralı); dünyayı canlı tutar.
+- 01 T-38: gökte uçar; amblem ve NASA yazısı yok. Sıra: Huey'den sonra.
+- 02 UH-1H Huey: suya inen kapsülü alan helikopter. Sıra: ilk.
+- 03 ekip minibüsü: gövde 1970'lerin ortasından (1969'da yok; tarih doğrulanacak). Yalnız 1970'ler/80'ler hâlinde.

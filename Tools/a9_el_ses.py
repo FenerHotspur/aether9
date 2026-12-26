@@ -13,3 +13,16 @@ S=("Twenty-eight volts.|Flat as Florida.","Four hundred cycles.|A mosquito with 
 exec(open(os.path.join(B,'a9_tom_ses.py'),encoding='utf-8').read().split("if __name__")[0].replace("SR=24000","SRT=24000").replace("SR","SRT").replace("SRTT","SRT").replace("ASRT","ASR").replace("__file__","'%s/x'"%B));kur()
 from math import gcd
 for i,s in enumerate(S): q=cumle(s,'a');v=np.asarray(q[1],float);d=gcd(SR,24000);v=resample_poly(v,SR//d,24000//d);print(i,s,q[2:],flush=True);yaz('SW_EL_Tom_%d'%i,np.concatenate([np.zeros(int(.04*SR)),v/np.abs(v).max(),np.zeros(int(.15*SR))]),-5)
+# ---- interkom: düğme, Dolores (Kokoro karışımı, hoparlörden) ve Thomas; A9ExpeditionShop.cpp CallLines ile aynı satırlar
+from kokoro_onnx import Kokoro
+KO=Kokoro('/home/claude/tts/kokoro-v1.0.int8.onnx','/home/claude/tts/voices-v1.0.bin');g=KO.get_voice_style;DV=g('af_sarah')*.45+g('af_kore')*.35+g('af_nova')*.20
+h=lambda s,o,f:sosfilt(butter(4,f,o,fs=SR,output='sos'),s)
+def hop(x): x=h(x/np.abs(x).max(),'bandpass',[420,3600]);x=np.tanh(x*2.4/np.abs(x).max());x=np.concatenate([np.zeros(int(.09*SR)),x,np.zeros(int(.16*SR))]);k=len(x);cz=h(r.standard_normal(k),'bandpass',[500,4200])*.016+.010*np.sin(2*np.pi*120*np.arange(k)/SR);c=np.zeros(k);c[:200]=r.standard_normal(200)*np.exp(-np.arange(200)/40)*.5;c[-900:-700]=r.standard_normal(200)*np.exp(-np.arange(200)/40)*.6;return x+cz+c
+for i,(she,s) in enumerate(((0,"Electrical.|Anybody there?"),(1,"This is Dolores.|No.|What did you touch?"),(0,"The scope."),(1,"Then it works.|Go to the Moon."),(1,"Thomas...|You have to let go of the button."),(1,"I'm working."))):
+    if not she: q=cumle(s,'a');v=np.asarray(q[1],float);sr=24000;print(i,s,q[2:],flush=True)
+    else:
+        o=[]
+        for j,p in enumerate(s.split('|')): a_,sr=KO.create(p,voice=DV,speed=.96,lang='en-us');e=np.where(np.abs(a_)>.008)[0];o+=[np.zeros(int(sr*.30))] if j else [];o.append(a_[max(e[0]-200,0):e[-1]+900])
+        v=np.concatenate(o).astype(float)
+    d=gcd(SR,sr);v=resample_poly(v,SR//d,sr//d);yaz('SW_EL_Dol_%d'%i,hop(v) if she else np.concatenate([np.zeros(int(.04*SR)),v/np.abs(v).max(),np.zeros(int(.15*SR))]),-6 if she else -5)
+t=z(.42);n=len(t);yaz('SW_EL_Bas',tik(.03,420,.02,.8)+tik(.045,1700,.006,.5)+tik(.30,360,.018,.5)+h(r.standard_normal(n),'bandpass',[600,4000])*.05*((t>.06)&(t<.3)),-9)

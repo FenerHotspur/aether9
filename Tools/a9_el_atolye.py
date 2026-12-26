@@ -7,11 +7,11 @@ import importlib.util as iu_;sp_=iu_.spec_from_file_location('eld','/home/claude
 rs=lambda t,w,h:cv2.resize(t,(w,h),interpolation=cv2.INTER_AREA if t.shape[1]>w else cv2.INTER_CUBIC)
 PAR=[]                                                                                 # (ad, resim, pürüz): atlasın alt yarısına sırayla dizilir
 def ek(ad,t,p=120): PAR.append((ad,np.clip(t,0,255).astype('uint8'),p))
-ek('osilo',rs(eld.osilo(),1000,855),105);OL=rs(eld.olcu(),640,964);[cv2.fillPoly(OL,[np.int32([(cx,cy),(cx+sx_*46,cy),(cx+sx_*20,cy+sy_*18),(cx,cy+sy_*46)])],(30,30,30)) for cx,sx_ in((0,1),(639,-1)) for cy,sy_ in((0,1),(963,-1))];op=np.full((964,640),92,'uint8');op[74:374,75:563]=66;ek('olcu',OL,op);ek('dolap',rs(eld.dolap(),640,1434),120)
+ek('osilo',rs(eld.osilo(),900,770),105);OL=rs(eld.olcu(),640,964);[cv2.fillPoly(OL,[np.int32([(cx,cy),(cx+sx_*46,cy),(cx+sx_*20,cy+sy_*18),(cx,cy+sy_*46)])],(30,30,30)) for cx,sx_ in((0,1),(639,-1)) for cy,sy_ in((0,1),(963,-1))];op=np.full((964,640),92,'uint8');op[74:374,75:563]=66;ek('olcu',OL,op);ek('dolap',rs(eld.dolap(),560,1254),120)
 k_=eld.kes('03_osiloskop',664,472,1232,848,640);cv2.rectangle(k_,(54,176),(161,243),(196,204,206),-1);I=eld.Yz(k_);[I(59,186+15*i,t,13,(40,42,44),'lm') for i,t in enumerate(('CAPE HALCYON','ELECTRICAL SHOP','SCOPE 1 OF 2','RETURN IT WARM'))];ek('osilo_yan',I.al())
 k_=eld.kes('03_osiloskop',1369,472,1813,848,500);cv2.rectangle(k_,(326,232),(452,292),(40,38,36),-1);I=eld.Yz(k_);[I(389,244+16*i,t,13,(214,212,200)) for i,t in enumerate(('CAPE HALCYON','117 V  60 Hz  95 W','No. 68-0411'))];ek('osilo_arka',I.al())
 o_=eld.kes('02_multimetre',1205,403,1708,1161,420);o_=eld.sil(o_,[(96,346,326,440)],7);cv2.rectangle(o_,(134,474),(282,552),(186,196,198),-1);I=eld.Yz(o_);I(208,492,'CALIBRATED',24,(30,32,34));I(208,518,'CAPE HALCYON',20,(30,32,34));I(208,540,'1969',20,(30,32,34));ek('olcu_arka',I.al(),92)
-ek('dolap_yan',eld.kes('05_dolap',736,254,936,1232,200));ek('mese',rs(eld.kes('01_tezgah',1318,1046,1678,1294,1100),900,620),92)
+ek('dolap_yan',eld.kes('05_dolap',736,254,936,1232,200));ek('mese',rs(eld.kes('01_tezgah',1318,1046,1678,1294,1100),900,500),92)
 def dose(t,W,H):                                                                       # küçük parçadan yamasız geniş yüzey: kaydırılıp yumuşak karıştırılır
     h,w=t.shape[:2];o=np.zeros((H,W,3),'f');s=np.zeros((H,W,1),'f');r=np.random.default_rng(4);kn=lambda n:np.minimum(np.arange(n),np.arange(n)[::-1])/(n*.35);ww=np.minimum(kn(w)[None,:],kn(h)[:,None]).clip(.001,1)[...,None]
     for y in range(-h//2,H,h//2):
@@ -24,7 +24,7 @@ gb=cv2.imread(eld.AS+'05_dolap.jpg')[280:960,745:930];ek('kursuni',dose(gb,400,4
 r=np.random.default_rng(12);t=np.zeros((508,1016,3),'f')                               # vinil karo: krem, tek tük kum rengi, damarlı (sahibin odası)
 for j in range(4):
     for i in range(8): c=np.float32((150,172,182) if r.random()>.16 else (104,128,142));n_=cv2.GaussianBlur(r.normal(0,1,(127,127)).astype('f'),(0,0),sigmaX=1.1,sigmaY=9);n_/=n_.std();t[j*127:j*127+127,i*127:i*127+127]=(c*(1+.05*r.normal()))[None,None]*(1-.16*np.clip(n_-.9,0,2)[...,None]);t[j*127:j*127+2]*=.55;t[:,i*127:i*127+2]*=.55
-ek('vinil',t*(1-(np.clip(ncd(508,1016,46)-.4,0,2)*.10+np.clip(ncd(508,1016,9)-1.1,0,2)*.13))[...,None],112)
+ek('vinil',(t*(1-(np.clip(ncd(508,1016,46)-.4,0,2)*.10+np.clip(ncd(508,1016,9)-1.1,0,2)*.13))[...,None])[:502],112)
 bl=np.float32((176,186,186))[None,None]*(1+.05*ncd(508,508,60)+.035*ncd(508,508,1.3)+.03*ncd(508,508,8))[...,None]      # boyalı briket: 40 x 20 cm
 for j in range(4):
     y=j*127;bl[y:y+5]*=.72;bl[y+5:y+7]*=1.08
@@ -62,9 +62,14 @@ yazili('etiket',300,110,(214,208,188),lambda I:(I.d.rectangle([4,4,295,105],outl
 def kad_(I):
     [I.d.line([(75+a*math.sin(t),100-a*math.cos(t)),(75+b*math.sin(t),100-b*math.cos(t))],fill=(30,32,34),width=2 if i%5==0 else 1) for i in range(21) for t in(-.87+.087*i,) for a,b in((62,72 if i%5==0 else 67),)];I.d.arc([13,38,137,162],-140,-40,fill=(30,32,34),width=2);[I(75+50*math.sin(t),100-50*math.cos(t),str(v),14) for v,t in((0,-.80),(5,0),(10,.80))]
 yazili('kadran',150,150,(236,236,226),kad_,70)
+# ---- ikinci paket: röle dolabı, interkom, telefon, alet panosu, yangın tüpü
+ek('role',rs(eld.role(),560,1504),110);IK=eld.interkom();ek('interkom',rs(IK,500,790),130);ek('kol_',rs(IK[832:922,84:562],478,90),80);ek('kadran_t',eld.telkadran(400),70)
+TAH,ALR,ALC=eld.alet();ek('tahta',rs(TAH,960,591),200);ek('aletler',rs(ALR[80:812,24:1332],1120,627),96)
+ek('tup',rs(eld.kes('11_yangin_tupu',272,830,528,1190,300),256,360),88);ek('hortum',np.full((60,60,3),(34,34,36),'f')*(1+.10*np.sin(np.arange(60)*1.3))[:,None,None],190)
+yazili('tup_ad',300,210,(228,220,198),lambda I:(I.d.rectangle([6,6,293,203],outline=(60,56,50),width=2),I(150,34,'15 LB  CO2',34,eld.KR),I(150,66,'CAPE HALCYON',20),I(150,100,'PULL PIN.  AIM LOW.',21),I(150,128,'SQUEEZE.  SWEEP.',21),I(150,166,'ELECTRICAL FIRES',18,eld.KR),I(150,186,'DO NOT USE ON TOAST',17)),120)
 # ---- dizme
 A=np.vstack([A[:2048],np.full((2048,4096,4),(120,124,120,150),A.dtype)]);PAR.sort(key=lambda e:-e[1].shape[0]);sx=0;sy=2050;RF=[]
-BOS=[[0,2050,4096,2046]]                                                               # boş dikdörtgenler; her parça en az artık bırakana girer
+BOS=[[0,2050,4096,2046],[0,0,2412,444],[1028,446,1268,508],[2560,1536,1530,506],[2720,0,1370,342]]                                                               # boş dikdörtgenler; her parça en az artık bırakana girer
 for ad,t,p in PAR:
     h,w=t.shape[:2];c=[(min(b[2]-w-4,b[3]-h-4),i) for i,b in enumerate(BOS) if b[2]>=w+4 and b[3]>=h+4]
     if not c: raise SystemExit('atlas doldu: %s %dx%d'%(ad,w,h))
@@ -146,12 +151,57 @@ def anahtar_(x,z,L,y=0.): ku((x,y-.006,z-L/2),(.014,.007,L*.8),'alu');tor((x,y-.
 def tornavida(x,z,c,y=0.): tor((x,y-.02,z),(0,0,-1),[(0,.004,c),(.004,.013,c),(.075,.014,c),(.09,.007,c),(.092,.0035,'alu'),(.20,.0035,'alu'),(.202,.0005,'alu')],c,8)
 def pense(x,z,c,y=0.): [boru([(x+s*.002,y-.012,z-.055),(x+s*.022,y-.012,z-.10),(x+s*.018,y-.012,z-.17)],.0065,c,6) for s in(-1,1)];ku((x,y-.012,z-.03),(.022,.010,.06),'alu')
 def halka(x,z,R_,c,y=0.,n=4,r_=.005): [boru([(x+(R_+.006*k)*math.cos(a),y-.012-.006*(k%2),z-R_+(R_+.006*k)*math.sin(a)) for a in np.linspace(0,2*math.pi,19)],r_,c,5) for k in range(n)]
-def pano_():
-    W,H=2.4,.79;ku((0,.012,H/2),(W+.02,.02,H+.02),'meseu');yuz('delikli',W,H,0,0)
-    halka(-1.06,.74,.09,'siyah');pense(-.82,.72,'kirmizi');tor((-.66,-.016,.40),(0,0,1),[(0,.013,'sari_'),(.14,.012,'sari_'),(.15,.008),(.27,.008)],'meseu',8);ku((-.66,-.016,.69),(.11,.026,.028),'alu')
-    [anahtar_(-.48+.105*i,.72-.01*i,.17+.028*i) for i in range(5)];[tornavida(-1.02+.075*i,.34,('kirmizi','siyah','sari_','kirmizi','siyah')[i]) for i in range(5)];ku((-.87,-.02,.265),(.46,.03,.012),'kursuni')
-    [pense(-.30+.12*i,.34,('sari_','kirmizi','siyah')[i]) for i in range(3)];halka(.98,.75,.115,'siyah',n=6,r_=.006);halka(.68,.72,.07,'kirmizi');res('etiket',[(.10,-.004,.14),(.40,-.004,.14),(.40,-.004,.25),(.10,-.004,.25)]);res('sema',[(.52,-.004,.06),(.86,-.004,.06),(.86,-.004,.29),(.52,-.004,.29)])
-    [ (ku((1.02+.10*(i-.5),-.045,.10),(.095,.09,.012),'kursuni'),ku((1.02+.10*(i-.5),-.088,.125),(.095,.006,.05),'kursuni')) for i in range(2)]
+from mathutils.geometry import tessellate_polygon
+PM=1.694/1370                                                                          # panonun bir pikseli, m
+def pano_():                                                                           # sahibin panosu: çelik çerçeve, delikli tahta; her alet resmin çevre çizgisinden kendi kalınlığıyla kesilir
+    W,H=1.694,1.044;yuz('tahta',W,H,0,0);ku((0,.030,H/2),(W+.04,.022,H+.04),'meseu')
+    for a,b_ in(((0,.012,-.022),(W+.106,.046,.050)),((0,.012,H+.022),(W+.106,.046,.050)),((-W/2-.028,.012,H/2),(.050,.046,H)),((W/2+.028,.012,H/2),(.050,.046,H))): ku(a,b_,'kursuni')
+    [ku((sx_*.62,.028,H/2+sz*(H/2+.075)),(.07,.008,.07),'kursuni') for sx_ in(-1,1) for sz in(-1,1)];[tor((sx_*(W/2+.028),-.011,z),(0,-1,0),[(0,.009),(.004,.007),(.005,.0004)],'celik',8) for sx_ in(-1,1) for z in(.10,H-.10)]
+    KA=dict(k0=.030,k1=.020,k2=.016,k3=.022);x0,y0=24,80;w,h=1308,732;uv=lambda p:bol('aletler',(p[0]-x0)/w,(p[1]-y0)/h);yr=lambda p,t:((p[0]-685)*PM,-t,(844-p[1])*PM)
+    for L in ALC:
+        c=L[0].mean(0);t=.030 if 380<c[0]<556 else .022 if c[0]>560 and c[1]<440 and c[0]<700 else .024 if 730<c[0]<990 and c[1]<330 else .016
+        L=[np.float64(q_) for q_ in L];pts=np.concatenate(L);n=len(V)
+        for a,b_,e in tessellate_polygon([[(p[0],p[1],0) for p in q_] for q_ in L]):
+            T=[pts[a],pts[b_],pts[e]];ar=(T[1][0]-T[0][0])*(T[2][1]-T[0][1])-(T[1][1]-T[0][1])*(T[2][0]-T[0][0]);T=T if ar<0 else T[::-1];q([yr(p,t) for p in T],[uv(p) for p in T])
+        for m_,q_ in enumerate(L):
+            ar=sum(q_[i][0]*q_[(i+1)%len(q_)][1]-q_[(i+1)%len(q_)][0]*q_[i][1] for i in range(len(q_)));o=q_ if (ar<0)==(m_==0) else q_[::-1];ce=pts.mean(0)
+            for i in range(len(o)): a,b_=o[i],o[(i+1)%len(o)];ia,ib=(uv(a+(ce-a)*.03),uv(b_+(ce-b_)*.03));q([yr(a,.002),yr(b_,.002),yr(b_,t),yr(a,t)],[ia,ib,ib,ia])
+    for a,b_ in(((172,88),(120,768)),((268,88),(322,768))): boru([yr(a,.001),yr(a,.006),yr(b_,.006),yr(b_,.001)],.0022,'celik',5)
+    boru([yr((748,250),.002),yr((748,278),.026),yr((973,278),.026),yr((973,250),.002)],.0022,'celik',5);[boru([yr((x,440),.001),yr((x,446),.030),yr((x,505),.030),yr((x,498),.034)],.0024,'celik',5) for x in(812,874)];boru([yr((1060,200),.001),yr((1060,206),.024),yr((1060,262),.024)],.0024,'celik',5)
+def role(sayi):
+    W,D,H,f=.62,.65,1.905,.150;ku((0,D/2+.006,f+H/2),(W,D-.012,H),'su_yesil');fx=lambda x:(x-400)*W/800;fz=lambda y:f+H-y*H/2148;K_=W/800
+    yuz('role',W,H,-.001,f);[ku((s*(W/2-.022),-.008,f+H/2),(.044,.018,H),'su_yesil') for s in(-1,1)];[ku((0,-.008,z),(W-.088,.018,.046),'su_yesil') for z in(f+.023,f+H-.023)]
+    [tor((s*.24,y,.0),(0,0,1),[(0,.0)],'siyah',4) for s in() for y in()];[(tor((s*.24-.017,y,.055),(1,0,0),[(0,.012),(0,.052),(.034,.052),(.034,.012)],'siyah',14),ku((s*.24,y,.128),(.06,.07,.045),'celik')) for s in(-1,1) for y in(.10,D-.10)]
+    [tor((s*.26,y,f+H+.028),(1,0,0) if s>0 else (1,0,0),[(-.004,.020),(-.004,.030),(.004,.030),(.004,.020),(-.004,.020)],'celik',12) for s in(-1,1) for y in(.06,D-.06)]
+    for y0,y1 in((190,378),(455,598),(668,812),(880,996),(1058,1180),(1240,1366),(1425,1562)): [sap(fx(x),fz((y0+y1)/2),(y1-y0)*H/2148-.012) for x in(133,668)]
+    r=np.random.default_rng(3+sayi)
+    for y in(477,690):
+        for i in range(8): x=fx(184+62.2*i);on=r.random()<.45;tor((x,-.001,fz(y)),(0,-1,0),[(0,.0135,'celik'),(.004,.0135,'celik'),(.005,.0105),(.010,.0085),(.0135,.0004)],'isik' if on else 'pirinc',12);tor((x,-.001,fz(y+104)),(0,-1,0),[(0,.0135,'celik'),(.004,.0135,'celik'),(.005,.0105),(.010,.0085),(.0135,.0004)],'kirmizi',12);tor((x,-.001,fz(y+52)),(0,-1,0),[(0,.0085),(.003,.0085),(.004,.004),(.018,.0032),(.0185,.0004)],'celik',8)
+    for j in range(6):
+        for i in range(12): tor((fx(174+39.5*i+(20 if i>5 else 0)),-.001,fz(186+37.8*j)),(0,-1,0),[(0,.0075),(.005,.0070),(.0055,.0035,'siyah'),(.001,.0004,'siyah')],'celik',8)
+    for y,b in((945,(188,278,522)),(1131,(190,)),(1311,(190,))): [tor((fx(x),-.001,fz(y)),(0,-1,0),[(0,.010),(.004,.010),(.005,.0045),(.022,.0035),(.0225,.0004)],'celik',8) for x in b]
+    for y in(1131,1311): [dugme(fx(x),fz(y),.0175,-.001,.022) for x in(278,518,611)]
+    dugme(fx(612),fz(945),.013,-.001,.02);dugme(fx(608),fz(1531),.013,-.001,.02);tor((fx(188),-.001,fz(1531)),(0,-1,0),[(0,.017,'celik'),(.004,.017,'celik'),(.005,.0135),(.014,.012),(.015,.0004)],'kirmizi',14)
+    for y,u in((940,54),(1120,59),(1304,59),(1474,59)): w_=2*u*K_;[ku((fx(400),-.007,fz(y+s*(u-5))),(w_,.012,.010 if s<0 else .010),'siyah') for s in(-1,1)];[ku((fx(400)+s*(w_/2-.004),-.007,fz(y)),(.008,.012,2*u*H/2148),'siyah') for s in(-1,1)]
+def interkom():
+    W,H,D=.18,.284,.10;ku((0,D/2+.004,0),(W-.006,D-.006,H-.006),'kursuni');yuz('interkom',W,H,0,-H/2);ku((0,D+.004,0),(.174,.008,.36),'kursuni');tor((0,D/2,-H/2-.034),(0,0,1),[(0,.019),(.034,.019)],'gri',12);boru([(0,D/2,-H/2-.03),(0,D/2,-1.0),(0,D/2+.03,-1.05)],.011,'alu',8)
+    fx=lambda x:(x-400)*W/800;fz=lambda y:H/2-y*H/1264;a,b_=fx(86),fx(560);z0,z1=fz(920),fz(834);ku(((a+b_)/2,-.016,(z0+z1)/2),(b_-a,.010,z1-z0),'alu');q([(a,-.0215,z0),(b_,-.0215,z0),(b_,-.0215,z1),(a,-.0215,z1)],[bol('kol_',*t) for t in((0,1),(1,1),(1,0),(0,0))]);ku((fx(196),-.006,(z0+z1)/2),(.018,.014,.016),'alu')
+    dugme(fx(632),fz(1066),.0155,0,.018);tor((fx(642),0,fz(806)),(0,-1,0),[(0,.0135,'pirinc'),(.006,.0135,'pirinc'),(.007,.0105),(.012,.0075),(.014,.0004)],'kirmizi',14);[ku((0,-.0035,fz(213+53.6*i)),(.112,.008,.0062),'kursuni') for i in range(8)]
+def masatel():                                                                         # 1965 masa telefonu: gövde yandan çizgisiyle, kadran eğik yüzde, ahize beşikte
+    P=[(0,0),(0,.034),(.012,.050),(.112,.112),(.130,.118),(.158,.118),(.168,.082),(.196,.074),(.208,.062),(.210,0)];hw=lambda z:.084-.022*min(z/.118,1)
+    for i in range(len(P)): a,b_=P[i],P[(i+1)%len(P)];q([(-hw(a[1]),a[0],a[1]+.008),(-hw(b_[1]),b_[0],b_[1]+.008),(hw(b_[1]),b_[0],b_[1]+.008),(hw(a[1]),a[0],a[1]+.008)][::-1],[bol('siyah',*t) for t in((0,1),(1,1),(1,0),(0,0))])
+    for s in(-1,1): o=[(s*hw(a[1]),a[0],a[1]+.008) for a in P];q(o if s<0 else o[::-1],[bol('siyah',a[0]/.21,1-a[1]/.12) for a in (P if s<0 else P[::-1])])
+    u_=np.array((0,.100,.062));u_/=np.linalg.norm(u_);nn=np.array((0,-u_[2],u_[1]));c=np.array((0,.062,.0815+.008))+nn*.001;R_=.053
+    tor(tuple(c-nn*.002),tuple(nn),[(0,R_*1.03),(.006,R_*1.01),(.007,R_*.97)],'siyah',24);o=c+nn*.0062;q([tuple(o-np.array((R_,0,0))-u_*R_),tuple(o+np.array((R_,0,0))-u_*R_),tuple(o+np.array((R_,0,0))+u_*R_),tuple(o-np.array((R_,0,0))+u_*R_)],[bol('kadran_t',*t) for t in((0,1),(1,1),(1,0),(0,0))])
+    for s in(-1,1): ku((s*.040,.122,.134),(.012,.010,.030),'siyah');ku((s*.040,.166,.134),(.012,.010,.030),'siyah')
+    boru([(-.095,.144,.142),(-.060,.144,.156),(0,.144,.161),(.060,.144,.156),(.095,.144,.142)],.0125,'siyah',9);[tor((s*.098,.144,.100),(0,0,1),[(0,.024),(.010,.029),(.026,.027),(.044,.016),(.048,.002)],'siyah',16) for s in(-1,1)]
+    T=np.linspace(0,1,150);K_=[(-.098-.05*math.sin(math.pi*t)-.0*t,.13-.10*t,.100-.092*min(1,t*2.2)) for t in T];boru([(x+.0052*math.cos(i*1.05),y+.0052*math.sin(i*1.05)*.6,max(z,.007)+.0052*math.sin(i*1.05)) for i,(x,y,z) in enumerate(K_)],.0019,'siyah',4);boru([(0,.208,.02),(.02,.25,.004),(.10,.30,.004)],.0026,'siyah',5)
+def yangin():
+    r_=.0876;tor((0,0,0),(0,0,1),[(0,r_*.94),(.006,r_),(.045,r_),(.047,r_*1.02),(.050,r_)],'tup',24);[tor((0,0,.05+.142*i),(0,0,1),[(0,r_),(.142,r_)],'tup',24) for i in range(3)];tor((0,0,.476),(0,0,1),[(0,r_),(.002,r_*1.02),(.005,r_),(.030,r_*.93),(.052,r_*.74),(.068,r_*.45),(.074,.0245),(.092,.0245)],'tup',24);tor((0,0,.300),(0,0,1),[(0,r_*1.015),(.018,r_*1.015)],'celik',24)
+    N_=6;[q([(-math.sin(a0)*-1*(r_+.0008),-math.cos(a0)*(r_+.0008),.348),(math.sin(a1)*(r_+.0008),-math.cos(a1)*(r_+.0008),.348),(math.sin(a1)*(r_+.0008),-math.cos(a1)*(r_+.0008),.436),(math.sin(a0)*(r_+.0008),-math.cos(a0)*(r_+.0008),.436)],[bol('tup_ad',i/N_,1),bol('tup_ad',(i+1)/N_,1),bol('tup_ad',(i+1)/N_,0),bol('tup_ad',i/N_,0)]) for i in range(N_) for a0,a1 in((-.82+1.64*i/N_,-.82+1.64*(i+1)/N_),)]
+    tor((0,0,.566),(0,0,1),[(0,.017),(.020,.017),(.022,.013),(.050,.013),(.052,.002)],'pirinc',10);boru([(-.010,0,.622),(.020,0,.640),(.075,0,.668),(.100,0,.672)],.0085,'pirinc',7);boru([(.0,0,.606),(.045,0,.606),(.085,0,.590),(.108,0,.578)],.0075,'pirinc',7);boru([(-.012,0,.592),(-.040,0,.592)],.011,'pirinc',8)
+    boru([(-.036,0,.592),(-.072,0,.586),(-.100,0,.555),(-.108,-.01,.48),(-.104,-.02,.40),(-.100,-.02,.30),(-.102,-.02,.20)],.0095,'hortum',8);tor((.112,-.02,.42),(0,0,-1),[(0,.008,'pirinc'),(.03,.010,'pirinc'),(.031,.013),(.10,.016),(.12,.022),(.245,.036),(.246,.032),(.13,.018)],'siyah',14);boru([(.020,-.012,.585),(.050,-.02,.560),(.095,-.02,.50),(.112,-.02,.425)],.008,'hortum',7)
+    tor((.030,-.014,.618),(0,1,0),[(-.0012,.010),(-.0012,.013),(.0012,.013),(.0012,.010),(-.0012,.010)],'celik',12);ku((0,r_+.01,.50),(.05,.02,.10),'celik')
 def kutucuk(x,y,z,ic,r):
     ku((x,y,z+.004),(.135,.20,.008),'kursuni');[ku((x+s*.066,y,z+.045),(.005,.20,.082),'kursuni') for s in(-1,1)];ku((x,y+.098,z+.05),(.135,.005,.095),'kursuni');ku((x,y-.098,z+.03),(.135,.005,.055),'kursuni')
     for _ in range(9): a=r.uniform(0,6.28);tor((x+r.uniform(-.045,.045),y+r.uniform(-.07,.07),z+.016+r.uniform(0,.012)),(math.cos(a),math.sin(a),.2),[(0,.010),(.008,.010),(.009,.006),(.028,.006),(.029,.001)],ic,6)
@@ -159,7 +209,7 @@ def tabure(): tor((0,0,.60),(0,0,1),[(0,.17,'siyah'),(.035,.175,'siyah'),(.045,.
 # ================================================ yerleşim
 TB=-HY+.035;PX=math.pi                                                                 # tezgâhların arkası; yüzleri +Y'ye bakar
 for i,x in enumerate((-.75,1.655)): yer(lambda:tezgah(1),x,TB+.85,0,PX)
-yer(pano_,.45,-HY+.03,1.34,PX);ZM=.92
+yer(pano_,.36,-HY+.06,1.30,PX);ZM=.92
 def koyk(fn,x,y,a,ad=None,z=ZM): yer(fn,x,y,z,PX+a);ad and YER.__setitem__(ad,(x,y,z,a))
 koyk(osiloskop,.10,-2.05,.10,'osilo');koyk(olcualet,.62,-2.13,-.16,'olcu');koyk(osiloskop,2.25,-2.10,-.22,'osilo2');koyk(olcualet,-.36,-2.22,.30)
 kablo([(.60,-2.02,.955),(.56,-1.92,.926),(.42,-1.90,.924),(.30,-1.98,.924),(.20,-2.0,.95),(.177,-2.03,.965)],'kirmizi');kablo([(.64,-2.02,.955),(.70,-1.93,.925),(.95,-1.94,.924),(1.18,-1.99,.924)],'siyah')
@@ -167,7 +217,7 @@ def acikdefter(): ku((0,.13,.006),(.44,.28,.012),'yesil' if 'yesil' in Y else 'k
 yer(acikdefter,-.86,-1.98,ZM,PX+.08);yer(lambda:q([(-.15,0,.001),(.15,0,.001),(.15,.2,.001),(-.15,.2,.001)],[bol('sema',*t) for t in((0,1),(1,1),(1,0),(0,0))]),1.38,-2.02,ZM,PX-.22);bardak(-1.20,-2.10,ZM)
 r=np.random.default_rng(6);[kutucuk(2.62+.02+.0*i,-2.44+0*i,ZM+.1*i,'pirinc',r) if 0 else None for i in range(2)];[yer(lambda i=i:kutucuk(0,0,0,('pirinc','alu','pirinc')[i],r),1.02+.145*i,-2.50,ZM,PX) for i in range(3)]
 tor((1.72,-2.16,ZM),(0,0,1),[(0,.032,'yesil_' if 'yesil_' in Y else 'gri'),(.004,.032),(.005,.022,'alu'),(.044,.022,'alu'),(.045,.032),(.049,.032),(.050,.006)],'gri',18);yer(lambda:pense(0,.17,'sari_'),1.66,-1.98,ZM+.012,0) if 0 else None
-[boru([(-1.55+.075*math.cos(a)+.004*k,-2.08+.075*math.sin(a),ZM+.006+.007*k) for a in np.linspace(0,6.28,19)],.0045,'siyah',5) for k in range(4)]
+[boru([(1.96+.075*math.cos(a)+.004*k,-1.98+.075*math.sin(a),ZM+.006+.007*k) for a in np.linspace(0,6.28,19)],.0045,'siyah',5) for k in range(4)]
 yer(tabure,.28,-1.42,0,.4);yer(tabure,2.0,-1.35,0,1.1);ku((.45,-1.48,.008),(3.2,.02,.0),'siyah') if 0 else None
 q([(-1.35,-1.86,.012),(1.65,-1.86,.012),(1.65,-1.02,.012),(-1.35,-1.02,.012)],[bol('paspas',*t) for t in((0,1),(1,1),(1,0),(0,0))]);ku((.15,-1.44,.006),(3.0,.84,.0105),'siyah')
 for x,w,h in((-1.35,.42,.30),(-.80,.36,.24),(1.35,.44,.34),(1.86,.34,.22)): ku((x,-2.35,.315+h/2),(w,.36,h),'mantar' if 'mantar' in Y else 'kagit')
@@ -175,8 +225,9 @@ for x,w,h in((-1.35,.42,.30),(-.80,.36,.24),(1.35,.44,.34),(1.86,.34,.22)): ku((
 RAF=(('m_guc','m_yama','m_dugme','m_kayit','m_sigorta','m_dugme','m_yama','m_guc','m_bos','m_bos'),('m_dugme','m_kayit','m_yama','m_guc','m_yama','m_bos','m_sigorta','m_dugme','m_kayit','m_bos'),('m_kayit','m_dugme','m_guc','m_sigorta','m_yama','m_dugme','m_guc','m_bos'),('m_yama','m_guc','m_dugme','m_dugme','m_kayit','m_yama','m_guc','m_sigorta','m_bos','m_bos'))
 for i in range(4): yer(lambda i=i:raf(RAF[i]),.20+.575*i,HY-.66,0,0)
 YER['raf']=(.20,HY-.66,0,0)
-for i in range(3): yer(lambda i=i:raf(RAF[(i+1)%4]),HX-.66,1.62-.575*i-.0,0,-math.pi/2)
-yer(dagitim,HX-.46,-.85,0,-math.pi/2);YER['dolap']=(HX-.46,-.85,0,-math.pi/2)
+for i in range(3): yer(lambda i=i:role(i),HX-.67,1.62-.635*i,0,-math.pi/2)
+yer(interkom,-HX+.108,.24,1.46,math.pi/2);YER['interkom']=(-HX+.108,.24,1.46,math.pi/2);yer(yangin,-HX+.115,1.13,.42,math.pi/2);yer(masatel,-1.70,-2.10,ZM,PX-.25)
+yer(dagitim,HX-.46,-.92,0,-math.pi/2);YER['dolap']=(HX-.46,-.92,0,-math.pi/2)
 # duvarlar: telefon, saat, şalter kutusu, çöp, borular
 def duvartel(): ku((0,.05,0),(.20,.10,.26),'siyah');tor((0,-.002,-.02),(0,-1,0),[(0,.056,'siyah'),(.012,.052,'siyah'),(.013,.026,'beyaz'),(.014,.001,'beyaz')],'siyah',20);boru([(-.09,-.04,.115),(0,-.055,.135),(.09,-.04,.115)],.017,'siyah',8);[tor((s*.09,-.02,.115),(0,-1,0),[(0,.030),(.03,.034),(.031,.001)],'siyah',12) for s in(-1,1)];boru([(.09,-.02,.10)]+[(.10+.015*math.sin(i*2.),-.02,.02-.05*i) for i in range(7)]+[(.03,.02,-.13)],.0045,'siyah',5)
 yer(duvartel,-HX+.10,.70,1.42,math.pi/2) if 0 else yer(duvartel,-HX+.10,.70,1.42,-math.pi/2+math.pi)
