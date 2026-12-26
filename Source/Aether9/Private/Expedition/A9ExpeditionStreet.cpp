@@ -14,7 +14,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Street, Log, All);
 
 namespace
 {
-	TAutoConsoleVariable<float> CVarStreet(TEXT("a9.SokakLamba"), 1.5e6f, TEXT("Sokak lambasının ışık şiddeti; üssün gündüze göre sabit pozlamasına ayarlıdır. 0: kapalı."));
+	TAutoConsoleVariable<float> CVarStreet(TEXT("a9.SokakLamba"), 2.2e6f, TEXT("Sokak lambasının ışık şiddeti; üssün gündüze göre sabit pozlamasına ayarlıdır. 0: kapalı."));
 	/** Yer (tünel ekseni, m), kolun baktığı yön (derece), kol tipi: 0 direk, 1 elektrik direğine takılı kol. */
 	struct FStreetLamp { double X, Y, Face; int32 Arm; };
 	const FStreetLamp Lamps[] = {

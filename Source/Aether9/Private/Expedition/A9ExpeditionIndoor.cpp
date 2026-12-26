@@ -545,6 +545,12 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 			Look = Screen + FVector(6.0 * FMath::Sin(T * 0.21), 0.0, 4.0 * FMath::Sin(T * 0.17));
 			Act.Brow = 0.45f; Act.Smile = 0.12f + 0.10f * static_cast<float>(FMath::Sin(T * 0.09));
 			if (Q.bSit) { Act.Use[1] = 0.f; Act.Bend = 4.f; }
+			else
+			{
+				// Kollar yanda ve kıpırtısız; mutfaktaki elini tezgâhtan çekmez.
+				const FVector F = FRotator(0.0, Turn, 0.0).Vector(), Rt(-F.Y, F.X, 0.0);
+				for (int32 s = 0; s < 2; ++s) { Act.Hand[s] = At + F * 6.0 + Rt * (s ? 27.0 : -27.0) + FVector(0.0, 0.0, 82.0); Act.Use[s] = 1.f; Act.Curl[s] = 0.45f; }
+			}
 		}
 		B->SetPower(FMath::Lerp(1.05f, 0.80f, Dawn));
 		B->Place(Frame, Hips, static_cast<float>(Turn));

@@ -142,9 +142,12 @@ def _():
         r=m.h('return %s;'%puruz,M1,**(g or dict(c=c)));m.cik(r,'MP_ROUGHNESS');nw=m.n('PixelNormalWS')
         isk=ad in PISEN;ORT='float3 is2=vc.rgb*vc.rgb;float3 am=(lerp(float3(.29,.40,.60),float3(.026,.036,.068),Safak.x)*(.17+.80*is2.r)+float3(.40,.345,.215)*is2.g*saturate(.25+is2.r*2.2)*(1.-Safak.x))*lerp(.42,1.,is2.b)+float3(.36,.335,.28)*(1.-is2.r)*(.45+.55*is2.b)*(1.-Safak.x);' if isk else 'float3 am=lerp(float3(.30,.40,.56),float3(.026,.036,.068),Safak.x)*(.42+.30*nw.z)%s;'%('' if ad=='M_TN_Van' else '*1.22+float3(.20,.18,.12)*(1.-nw.z)*.5*(1.-Safak.x)')
         if isk: g=dict(g,vc=m.n('VertexColor'))
+        if ad=='M_DV_Mahalle':      # gece bazı evlerin bazı pencereleri yanar: aynı evin aynı tip pencereleri birlikte
+            isi='('+isi+'+pn)';g=dict(g,uv=uv,op=m.n('ObjectPositionWS'));PEN='float3 pn=0.;{float2 px=uv*2048.;float4 K[3]={float4(808,4,390,520),float4(780,1102,560,448),float4(1556,592,400,424)};float ly=dot(c,.3333);for(int i=0;i<3;i++){float2 q=(px-K[i].xy)/K[i].zw;if(q.x>.03&&q.x<.97&&q.y>.03&&q.y<.97){float h=frac(sin(dot(floor(op.xy*.01),float2(12.9898,78.233))+i*4.7)*43758.5453);pn=float3(1.9,1.18,.52)*step(.42,h)*smoothstep(.30,.17,ly)*(.35+4.*ly)*(.75+.35*q.y)*Safak.x;}}}'
+        else: PEN=''
         if ad=='M_DV_Lamba': isi='('+isi+'+((uv.y>.80)?float3(4.6,5.9,6.2)*Safak.x:0.))';g=dict(g,uv=uv)      # sokak lambasının merceği gün ağarmadan yanar
         if ad=='M_DV_Kontrol': isi='('+isi+'+((uv.x<.488&&uv.y>.489&&uv.y<.659)?c*float3(.62,.58,.50):0.))';g=dict(g,uv=uv)      # giriş holünün kendi ışığı yanar
-        m.cik(m.h(ORT+CEV+('cv*=lerp(.35,1.,is2.r);' if isk else '')+'return (c*am+%s)*Nit.x;'%isi,c=c,r=r,nw=nw,wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),mp=('Nit','Safak'),**g),'MP_EMISSIVE_COLOR');m.bit()
+        m.cik(m.h(ORT+CEV+PEN+('cv*=lerp(.35,1.,is2.r);' if isk else '')+'return (c*am+%s)*Nit.x;'%isi,c=c,r=r,nw=nw,wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),mp=('Nit','Safak'),**g),'MP_EMISSIVE_COLOR');m.bit()
     m_('M_TN_Van','s.rgb*.95',0.,'lerp(.06,.40,s.a)','cv*lerp(.05+.95*fz,.035+.40*fz,s.a)',True);m_('M_TN_Krom','.55,.56,.57',1.,'.2','cv*c*1.05');m_('M_TN_Lastik','.020,.020,.019',0.,'.85','0.');m_('M_TN_Merdiven','.45,.45,.43',.6,'.4','cv*c*.5')
     # saha eşyası aynı kalıpla; örgü tel yarı saydam çizilir: uzakta pırıldamaz, incelir
     t=iceri(KT+'T_TN_Saha.png','Textures','T_TN_Saha')
