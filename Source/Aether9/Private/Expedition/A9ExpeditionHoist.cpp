@@ -16,7 +16,7 @@ namespace
 	constexpr double RailUp = 2.95, RailHalf = 1.50, BodyLow = 0.51, HookDrop = 0.274, HookMin = 0.60, HookMax = 2.80;      // m; HookDrop: bağdan kancanın ağzına
 	constexpr double PullSpeed = 0.055;                                         // kancanın hızı, m/s: el zinciri saniyede yaklaşık 1,6 m akar
 	constexpr int32 LinkN = 11;
-	struct FHoist { double X = 0.9, V = 0.0, Drop = 1.0, Swing = 0.0, SwingV = 0.0, Chain = 0.0; int32 Load = -1; bool bUp = false; float Held = 0.f; } Ho;
+	struct FHoist { double X = -0.97, V = 0.0, Drop = 1.0, Swing = 0.0, SwingV = 0.0, Chain = 0.0; int32 Load = -1; bool bUp = false; float Held = 0.f; } Ho;
 	FVector HoistUe(const FVector& P) { return FVector(P.X, -P.Y, P.Z) * 100.0; }
 	/** Kancanın ağzı, dünya (tünel) ekseninde. */
 	FVector HookAt() { const double L = Ho.Drop + HookDrop; return GateAt + FVector(Ho.X + 0.074 + L * FMath::Sin(Ho.Swing), 0.0, RailUp - L * FMath::Cos(Ho.Swing)); }
