@@ -27,7 +27,7 @@ yuzey('tezgah',1026,446,N,N,tz,80)
 def tahta_(d,e,k):                                                                    # siyah oluklu tahta, takılan beyaz plastik harfler; birkaç harfi eksik
     [d.line([0,y,800,y],fill=(34,35,36),width=2) for y in range(4,240,7)];d.line([400,0,400,240],fill=(120,124,122),width=3)
     for i,L in enumerate(((('HAMBURGER','45'),('HOT DOG','30'),('COFFEE','10'),('SLICE OF PIE','25'),('T-MINUS BREAKFAST','85')),(('DAILY SPECIAL:',''),('MEATLOAF','95'),('SPLASHDOWN CHOWDER','40'),('GROUPER SAND ICH','75'),('MOON PIE, IN SEASON','20')))):
-        for j,(a,p) in enumerate(L): d.text((18+402*i,28+45*j),a,font=Fk(34),fill=(238,238,230),anchor='lm');d.text((386+402*i,28+45*j),p,font=Fk(34),fill=(238,238,230),anchor='rm')
+        for j,(a,p) in enumerate(L): d.text((18+402*i,28+45*j),a,font=Fk(27),fill=(238,238,230),anchor='lm');d.text((386+402*i,28+45*j),p,font=Fk(27),fill=(238,238,230),anchor='rm')
 cizim('tabela',1300,960,800,240,(20,21,22),tahta_,150)
 def takvim(d,e,k):
     d.rectangle([0,176,260,340],fill=(238,234,220));d.text((130,190),'JULY 1969',font=Fk(25),fill=(40,60,96),anchor='mm');[d.text((22+36*i,210),g,font=Fk(13),fill=(150,40,34) if i in(0,6) else (60,60,64),anchor='mm') for i,g in enumerate('SMTWTFS')]
@@ -132,7 +132,7 @@ tor((2.62,.80,1.03),(0,0,1),[(0,.05,'pirinc'),(.05,.055,'pirinc'),(.051,.055,'ca
 def koltuk_(x,yon):                                                                   # yon +1: +X'e bakar
     y0,y1=-HY+.03,-1.80;ym=(y0+y1)/2;L=y1-y0
     ku((x,ym,.20),(.46,L-.04,.40),'siyah');ku((x+yon*.02,ym,.44),(.52,L,.12),'deri');ku((x-yon*.22,ym,.78),(.12,L,.62),'deri')
-    for k_ in(1,-1): X_=x-yon*.22+k_*.0615;P=[(X_,ym-.34,1.075),(X_,ym+.34,1.075),(X_,ym+.17,.66),(X_,ym-.17,.66)];u=[bol('yesil_',.5,.5)]*4;q(P if k_>0 else P[::-1],u)      # sırtta turkuaz kama
+    for k_ in(1,-1): X_=x-yon*.22+k_*.0615;P=[(X_,ym-.34,1.075),(X_,ym+.34,1.075),(X_,ym+.17,.66),(X_,ym-.17,.66)];u=[bol('yesil_',.5,.5)]*4;q(P if k_<0 else P[::-1],u)      # sırtta turkuaz kama
     ku((x-yon*.22,ym,1.10),(.13,L,.03),'deri');ku((x-yon*.22,y1+.008,.62),(.13,.016,.94),'celik')
 def bolme(x):
     koltuk_(x-.80,1);koltuk_(x+.80,-1);y0,y1=-HY+.05,-1.86

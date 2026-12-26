@@ -257,6 +257,22 @@ static FAutoConsoleCommandWithWorld CmdSunState(TEXT("a9.GunesDurum"), TEXT("Yö
 	}
 }));
 
+/** Sınama: güneşin gölge ayarını tek tek değiştirir (a9.GolgeSina 0 geri, 1 uzak 400 m, 2 tek kademe, 3 düz dağılım, 4 bütün kanallar, 5 yakın 40 m). */
+static FAutoConsoleCommandWithWorldAndArgs CmdSunTest(TEXT("a9.GolgeSina"), TEXT("Güneşin gölge ayarını sınar."), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+{
+	const int32 K = Args.Num() ? FCString::Atoi(*Args[0]) : 0;
+	for (TObjectIterator<UDirectionalLightComponent> It; It; ++It)
+	{
+		if (It->GetWorld() != World || !It->CastShadows) { continue; }
+		It->DynamicShadowDistanceMovableLight = K == 1 ? 40000.f : K == 5 ? 4000.f : 11000.f;
+		It->DynamicShadowCascades = K == 2 ? 1 : 3;
+		It->CascadeDistributionExponent = K == 3 ? 1.f : 3.f;
+		It->SetLightingChannels(true, K == 4, K == 4);
+		It->MarkRenderStateDirty();
+	}
+	UE_LOG(LogA9Expedition, Display, TEXT("[A9] GOLGE SINAMA %d"), K);
+}));
+
 // Haritanın güneşi Ay için 12 derecede durur. Üste bu açı zemini neredeyse hiç aydınlatmaz, bu yüzden hiçbir şeyin yerde gölgesi görünmezdi.
 // Rampada güneş gerçek bir sabah yüksekliğindedir; tırmanış sırasında yavaşça uzaydaki yerine döner (gökteki güneş, ışık ve gölge hep aynı yöndedir).
 void AA9ExpeditionController::AimSun()
