@@ -35,3 +35,9 @@ Kural: tek eşya, tek tuş (E / X), görülen, duyulan ve elde hissedilen tek so
 | Hava kanalı ve menfez | Kanat çevrilir, üfleme kısılır | debi, ses | bekliyor |
 | Camlı bölme | Arkası görünür, ses boğuk geçer | ses geçirme | bekliyor |
 | Beton zemin | Lastik öter, damla iz bırakır | sürtünme | bekliyor |
+| Asma tavan: menfez, armatür | Düğmeyle yanar, titreyip oturur; hava üfler | floresan yakma | bekliyor |
+| Yükseltilmiş zemin karosu, vantuz | Karo kalkar, kablolar görünür | - | bekliyor |
+| Operatör koltuğu | Oturulur, döner, kayar, yaslanır | yay, teker sürtünmesi | bekliyor |
+| Projeksiyon ekranı | Görevin gerçek konumunu ve saatini gösterir | görev verisi | bekliyor |
+| Kulaklık ve bas-konuş | Takılır, telsiz tek kulaktan gelir, düğmeyle konuşulur | - | bekliyor |
+| Teleprinter | İletiyi harf harf basar, kâğıt koparılıp okunur | baskı hızı | bekliyor |

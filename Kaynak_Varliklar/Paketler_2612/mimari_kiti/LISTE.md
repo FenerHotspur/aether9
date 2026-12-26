@@ -34,3 +34,14 @@ Sıra: RECOVERY ONE bittikten sonra. Pafta ölçü çizgileri ve yazılar dokuya
 - 28 Galvaniz hava kanalı 60x40x200: düz parça + askı, dirsek, Y ayrımı, menfez. Yer: SILO-4 koridorları, hangar tavanı. Mekanik: menfez kanadı elle kısılır, üfleme sesi ve titreyen bant değişir. Kanal içinden uzak ses gelir (gerçek davranış).
 - 29 Çelik-cam bölme 300x12x300: kontrol binası, bilgisayar odası, atölye. Mekanik: cam arkası görünür, geçen ses alçak geçiren süzgeçle boğulur. Cam alpha >= 70 (parlamasın).
 - 30 Lekeli beton zemin 200x200: hangar ve forklift sahası. Düz kare dik görünüşten kesilir (x 102-1274, y 139-1310 / 2576); sarı şerit ve derz tekrar ederse göze batar: derz ayrı, leke ayrı katman.
+
+## Batch32 (26 Aralık 21:02)
+- 31 Asma tavan 60x60: karo, menfez, prizmatik armatür. Yer: kontrol binası, bilgisayar odası, laboratuvar. Armatür odanın düğmesine bağlı; su lekesi tek karoda.
+- 32 Yükseltilmiş bilgisayar odası zemini 60x60, 25 cm: karo vantuzla kalkar, altında kablo demetleri ve ses. Yer: bilgisayar odası.
+- 33 MOCR operatör koltuğu 60x58x84: oturulur, döner, tekerlekle kayar, yaylı yaslanma. Resimde dört ayak var (dönemine uygun; beş ayak sonraki dönem).
+
+## Batch33 (26 Aralık 21:05)
+- 34 Arkadan projeksiyon ekranı 480x240x45: kontrol merkezi duvarı. Görev haritası, gerçek zaman ve gerçek konum yansır (A9 görev verisi); arkasına geçilince kafes ve projektör ışığı görünür.
+- 35 Kontrolör kulaklığı ve bas-konuş kutusu: takılınca telsiz iki kulağa değil TEK kulağa gelir (tek kulaklık), oda sesi öbür kulakta kalır; kırmızı düğme basılıyken konuşulur.
+- 36 Ayaklı teleprinter 62x58x118: görevden gelen gerçek iletileri harf harf basar; kâğıt yürür, koparılıp okunur. Hız dönemin 100 kelime/dk'sı (~10 harf/sn, kaynak doğrulanacak). Tuş kapaklarındaki uydurma işaretler düzeltilecek.
+- Birlikte: 31+32+33+34+35+36 + konsol (Batch05) = GÖREV KONTROL MERKEZİ odası.
