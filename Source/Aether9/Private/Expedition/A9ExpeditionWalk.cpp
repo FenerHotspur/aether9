@@ -1376,17 +1376,23 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		WalkYaw = FMath::Clamp(WalkYaw, -135.f, 135.f);
 		const float Rise = FMath::Clamp((Held({ EKeys::SpaceBar }) ? 1.f : 0.f) - (Held({ EKeys::C, EKeys::LeftControl }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis), -1.f, 1.f);
 		const float Tail = (Held({ EKeys::Q, EKeys::Gamepad_FaceButton_Left }) ? 1.f : 0.f) - (Held({ EKeys::E, EKeys::Gamepad_FaceButton_Right }) ? 1.f : 0.f);
+		if (RescueHaulFor > 0.f) { RescueHaulFor -= Dt; }
+		TickRescue(Dt, RescueHaulFor > 0.f ? RescueHaul : bHoist ? Rise : 0.f, bHoist ? FVector2D(-Side, -Ahead) : FVector2D::ZeroVector);
 		TickHeli(Dt, Rise, Ahead, -Side, HeliSince > 0.6f ? Tail : 0.f);
 		const bool bDown = HeliNow.Skids > 2 && A9Heli::Air(HeliNow) < 0.4;
 		if (bHeli && bDown && HeliSince > 0.8f && Hit({ EKeys::F, EKeys::Gamepad_FaceButton_Top })) { LeaveHeli(); }
 		if (UA9PadGuide::Wants(this))
 		{
-			UA9PadGuide::Offer(this, TEXT("Helicopter"), {
+			if (bHoist) { UA9PadGuide::Offer(this, TEXT("Rescue hoist"), {
+				{ { EKeys::Gamepad_LeftTriggerAxis }, TEXT("C"), Rescue.bLoaded ? TEXT("") : TEXT("Net down"), !Rescue.bLoaded },
+				{ { EKeys::Gamepad_RightTriggerAxis }, TEXT("SPACE"), TEXT("Net up"), Rescue.bLoaded },
+				{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Tell the pilot where to move") } }, 2); }
+			else { UA9PadGuide::Offer(this, TEXT("Helicopter"), {
 				{ { EKeys::Gamepad_RightTriggerAxis }, TEXT("SPACE"), HeliNow.Rotor < 0.9 ? TEXT("Wait: the rotor is coming up to speed") : TEXT("Climb"), bDown },
 				{ { EKeys::Gamepad_LeftTriggerAxis }, TEXT("C"), TEXT("Descend") },
 				{ { EKeys::Gamepad_LeftX }, TEXT("W A S D"), TEXT("Lean: fly that way") },
 				{ { EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Right }, TEXT("Q / E"), TEXT("Turn the tail") },
-				{ { EKeys::Gamepad_FaceButton_Top }, TEXT("F"), bDown ? TEXT("Get out") : TEXT("") } }, 2);
+				{ { EKeys::Gamepad_FaceButton_Top }, TEXT("F"), bDown ? TEXT("Get out") : TEXT("") } }, 2); }
 		}
 		TickTunnel(Dt);
 		return;

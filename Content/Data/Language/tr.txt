@@ -6137,3 +6137,28 @@ Turn the tail	Kuyruğu çevir
 Helicopter	Helikopter
 CAPE TOWER	CAPE KULESİ
 Two-oh-four, tower. The range is closed out there. Bring her home.	204, burası kule. Oradan ötesi kapalı saha. Eve getir.
+Recovery, Halcyon Nine. We're down. We're upright. Nobody has been sick yet.	Kurtarma, burası Halcyon Dokuz. İndik. Dik duruyoruz. Şimdiye kadar kimsenin midesi bulanmadı.
+Recovery One, tower. You are cleared to go. Follow the needle, she'll take you right to them.	Kurtarma Bir, kule. Kalkış serbest. İbreyi izle, seni doğruca onlara götürür.
+Smoke! Orange smoke, on the water.	Duman! Turuncu duman, suyun üstünde.
+Bring her down low and hold her still. The boys will do the jumping.	Alçal ve sabit tut. Atlamayı çocuklar halleder.
+Swimmers away! Climb, climb. Don't blow their hats off.	Dalgıçlar gitti! Tırman, tırman. Şapkalarını uçurma.
+Collar's on. Raft's on. I knocked three times. They knocked back.	Yakalık takıldı. Sal takıldı. Üç kez vurdum. Onlar da vurdu.
+Now put me over that raft. Slow is smooth.	Şimdi beni o salın üstüne getir. Yavaş olan düzgün olur.
+Hold it there. My turn. I have the net.	Orada tut. Sıra bende. Ağ bende.
+First man's in the net.	İlk adam ağda.
+Permission to drip on your floor?	Yerinize su damlatmamıza izin var mı?
+Second man's in.	İkinci adam da ağda.
+Is there coffee on this thing?	Bu şeyde kahve var mı?
+Third man. That's the commander. He would not leave until the others did.	Üçüncü adam. Bu komutan. Ötekiler çıkmadan yerinden kıpırdamadı.
+That's everybody. The seat is still warm, if anyone wants it.	Herkes tamam. Koltuk hâlâ sıcak, isteyen varsa.
+Net's stowed. She's all yours. Find me a ship to stand on.	Ağ toplandı. Helikopter senin. Bana üstünde duracak bir gemi bul.
+Recovery One, the deck is clear. Aft circle. Wind down the deck, and there's a band. I'm sorry about the band.	Kurtarma Bir, güverte boş. Arka daire. Rüzgâr güverte boyunca, bir de bando var. Bando için özür dilerim.
+That was softer than our last one.	Bu, bir önceki inişimizden yumuşaktı.
+Rescue hoist	Kurtarma vinci
+Net down	Ağı indir
+Net up	Ağı çek
+Tell the pilot where to move	Pilota nereye kayacağını söyle
+HALCYON NINE	HALCYON DOKUZ
+HOIST OPERATOR	VİNÇÇİ
+SWIM LEADER	DALGIÇ BAŞI
+RECOVERY SHIP	KURTARMA GEMİSİ

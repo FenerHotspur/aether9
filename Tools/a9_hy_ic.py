@@ -129,9 +129,8 @@ duvar(lambda x,y:(x,min(max(y,-yan(x)),yan(x)),F0),kes(-.55,3.55,.275),kes(-1.25
 duvar(lambda x,y:(x,min(max(y,-yan(x)),yan(x)),tz(y)),kes(-.55,2.42,.25),kes(-1.25,1.25,.25),'tavan',(),(1.25,1.25),True)
 KP=((2.24,3.05,1.88,2.72),(1.40,1.78,1.86,2.56),(.24,1.02,1.86,2.56))              # ön kapı, küçük, büyük cam
 yn=lambda x,z,g:g*(yan(x)-.13*max(0,(z-2.55)/.5)**2-.06*max(0,(1.55-z)/.4)**2)
-for g in(1,-1):
-    duvar(lambda x,z:(x,yn(x,z,g),z),kes(-.55,3.55,.25,[k for q_ in KP for k in q_[:2]]),kes(F0,2.96,.2,[k for q_ in KP for k in q_[2:]]),'sac',KP+((3.05,3.6,1.88,3.0),),(1.6,1.0),g<0)
-    for (a,b,c,d_),r_ in zip(KP,(.03,.022,.022)):                              # cam çerçeveleri ve lastiği
+def cerceve(g,KAPI=False):
+    for (a,b,c,d_),r_ in zip(KP[:1] if g<0 and not KAPI else KP[1:] if KAPI else KP,(.03,.022,.022) if not KAPI else (.022,.022)):                              # cam çerçeveleri ve lastiği
         P=[(a,c),(b,c),(b,d_),(a,d_)] if a>2 else [(a,c),(b,c),(b,d_),(a,d_)];P=[(a,c),(b if a<2 else b,c),(b if a<2 else 2.62,d_),(a,d_)] if a>2 else P
         Pk=[];n=4
         for i,(px,pz) in enumerate(P):
@@ -140,6 +139,9 @@ for g in(1,-1):
             for v,w in zip(K_,K_[1:]): s.q([o3(p),o3(v),o3(w)],[c_('sac',.3,.5),c_('sac',.32,.5),c_('sac',.32,.52)])      # köşe dolgusu
             for t in np.linspace(0,1,n): Pk.append((1-t)**2*(p+e0)+2*t*(1-t)*p+t*t*(p+e1))
         Pk.append(Pk[0]);s.boru([(p[0],yn(p[0],p[1],g)-g*.012,p[1]) for p in Pk],r_,'gri',7);s.boru([(p[0],yn(p[0],p[1],g)-g*.036,p[1]) for p in Pk],.009,'lastik',5)
+for g in(1,-1):
+    duvar(lambda x,z:(x,yn(x,z,g),z),kes(-.55,3.55,.25,[k for q_ in KP for k in q_[:2]]+[.02,2.02]),kes(F0,2.96,.2,[k for q_ in KP for k in q_[2:]]),'sac',KP+((3.05,3.6,1.88,3.0),)+(((.02,2.02,F0,2.97),) if g<0 else ()),(1.6,1.0),g<0)
+    cerceve(g)
     # ön kapının eğik ön üst köşesi sacla kapanır
     s.q([(3.05,yn(3.05,1.88,g),1.88),(3.05,yn(3.05,2.72,g),2.72),(2.62,yn(2.62,2.72,g),2.72)][::g],[c_('sac',.2,.8),c_('sac',.2,.2),c_('sac',.5,.2)][::g])
     s.boru([(2.42,yn(2.42,1.88,g)-g*.02,1.88),(2.42,yn(2.42,2.72,g)-g*.02,2.72)],.016,'gri',6)
@@ -244,6 +246,10 @@ for y in(.60,-.60):
 s.im=s.im;import builtins
 _w=cv2.imwrite;cv2.imwrite=lambda p,a:_w(p.replace('T_HV_','T_DV_'),a)
 s.yaz('SM_DV_HueyIc')
+# sağ sürgülü kapı ayrı: vinç işinde geriye kayar
+duvar(lambda x,z:(x,yn(x,z,-1),z),kes(.02,2.02,.25,[k for q_ in KP[1:] for k in q_[:2]]),kes(F0,2.97,.2,[k for q_ in KP[1:] for k in q_[2:]]),'sac',KP[1:],(1.6,1.0),True);cerceve(-1,True)
+for z in(F0+.03,2.93): s.boru([(.04,yn(1,z,-1)+.02,z),(2.0,yn(1,z,-1)+.02,z)],.018,'alum',6)
+s.boru([(1.90,-1.20,2.02),(1.90,-1.13,2.02),(1.90,-1.13,2.16),(1.90,-1.20,2.16)],.011,'alum',6);s.yaz('SM_DV_HueyKapi',False)
 # ---- oynar parçalar: ibre (boyu 1 m, yarıçapla ölçeklenir), pusula kartı, ufuk topu, çubuk, kolektif
 P=[(-.018,.10,-.22),(-.018,.10,.05),(-.018,.035,.80),(-.018,0,.88),(-.018,-.035,.80),(-.018,-.10,.05),(-.018,-.10,-.22)];s.q(P[::-1],[c_('kemik')]*7);s.q(P,[c_('kemik')]*7);s.boru([(-.012,0,0),(-.05,0,0)],.11,'koyu',14);s.yaz('SM_DV_HueyIbre',False)
 A=np.linspace(0,2*math.pi,41)[:-1];s.q([(-.02,-math.sin(a),math.cos(a)) for a in A][::1],[c_('kart',.5+.49*math.sin(a),.5-.49*math.cos(a)) for a in A]);s.yaz('SM_DV_HueyKart',False)

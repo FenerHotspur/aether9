@@ -184,9 +184,39 @@ struct FA9HeliParts
 	UPROPERTY(Transient) TObjectPtr<USceneComponent> Frame;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Skin;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cabin;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Door;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Stick[2];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Lever[2];
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Dial;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Homing;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Rotor;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Tail;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Loop[2];
+};
+
+/** Denizden kurtarma (A9ExpeditionRecovery.cpp). Yerler tünel ekseninde, metre. */
+USTRUCT()
+struct FA9Rescue
+{
+	GENERATED_BODY()
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Sea;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Capsule;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Bag[3];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Collar;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Raft;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Ship;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Net;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Rope;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Winch;
+	UPROPERTY(Transient) TObjectPtr<class UInstancedStaticMeshComponent> Smoke;
+	int32 Step = 0, Aboard = 0;
+	bool bLoaded = false;
+	float For = 0.f, Total = 0.f, Held = 0.f, Talk = 0.f;
+	FVector At = FVector::ZeroVector, RaftAt = FVector::ZeroVector, ShipAt = FVector::ZeroVector, NetAt = FVector::ZeroVector, NetV = FVector::ZeroVector;
+	FVector2D Tilt = FVector2D::ZeroVector, TiltV = FVector2D::ZeroVector, ShipTilt = FVector2D::ZeroVector;
+	double Yaw = 0.0, ShipYaw = 0.0, Vz = 0.0, Cable = 0.55, CableV = 0.0;
+	TArray<int32> Said;
+	TArray<FVector2D> Queue;
 };
 
 /** Motosikletin hareketli parçaları (Tools/a9_motosiklet.py). */
@@ -866,6 +896,25 @@ private:
 	FString HeliText() const;
 	FString HeliTest_(int32 A, float B, float C);
 	void WriteTops();
+	void BuildCabin();
+	void PoseDials();
+	// ---- denizden kurtarma (A9ExpeditionRecovery.cpp)
+	void StartRescue();
+	void ClearRescue();
+	void StepRescue(int32 To);
+	void TickRescue(float Dt, float Haul, const FVector2D& Nudge);
+	void TickNet(float Dt);
+	void SayCall(int32 i, float Wait = 0.f);
+	bool RescueBearing(double& Out) const;
+	FVector HeliWorld(const FVector& L) const;
+	FVector HoistEyeAt() const;
+	double SeaUp(double X, double Y, FVector2D* Slope = nullptr) const;
+	double SeaFloor(double X, double Y) const;
+	FString RescueTest(int32 A, float B, float C);
+	UPROPERTY(Transient) FA9Rescue Rescue;
+	bool bHoist = false;
+	double SeaClock = 0.0;
+	float RescueHaul = 0.f, RescueHaulFor = 0.f;
 	UPROPERTY(Transient) FA9HeliParts Heli;
 	A9Heli::FState HeliNow;
 	FVector4 HeliTestIn = FVector4(0.0, 0.0, 0.0, 0.0);

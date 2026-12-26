@@ -6137,3 +6137,28 @@ Turn the tail	Drej halen
 Helicopter	Helikopter
 CAPE TOWER	CAPE TÅRN
 Two-oh-four, tower. The range is closed out there. Bring her home.	To-nul-fire, tårnet her. Området derude er lukket. Flyv hende hjem.
+Recovery, Halcyon Nine. We're down. We're upright. Nobody has been sick yet.	Redning, Halcyon Ni. Vi er nede. Vi ligger på ret køl. Ingen er blevet søsyge endnu.
+Recovery One, tower. You are cleared to go. Follow the needle, she'll take you right to them.	Redning Et, tårnet. I har fri bane. Følg nålen, den fører jer lige hen til dem.
+Smoke! Orange smoke, on the water.	Røg! Orange røg, på vandet.
+Bring her down low and hold her still. The boys will do the jumping.	Gå lavt og hold den stille. Drengene klarer springet.
+Swimmers away! Climb, climb. Don't blow their hats off.	Svømmerne er ude! Stig, stig. Blæs ikke huerne af dem.
+Collar's on. Raft's on. I knocked three times. They knocked back.	Kraven er på. Flåden er på. Jeg bankede tre gange. De bankede tilbage.
+Now put me over that raft. Slow is smooth.	Sæt mig nu over den flåde. Langsomt er roligt.
+Hold it there. My turn. I have the net.	Hold den der. Nu er det min tur. Jeg har nettet.
+First man's in the net.	Første mand er i nettet.
+Permission to drip on your floor?	Må vi dryppe på jeres gulv?
+Second man's in.	Anden mand er i.
+Is there coffee on this thing?	Er der kaffe på den her tingest?
+Third man. That's the commander. He would not leave until the others did.	Tredje mand. Det er kaptajnen. Han ville ikke gå, før de andre var ude.
+That's everybody. The seat is still warm, if anyone wants it.	Det var alle. Sædet er stadig varmt, hvis nogen vil have det.
+Net's stowed. She's all yours. Find me a ship to stand on.	Nettet er stuvet. Hun er din. Find mig et skib at stå på.
+Recovery One, the deck is clear. Aft circle. Wind down the deck, and there's a band. I'm sorry about the band.	Redning Et, dækket er frit. Agterste cirkel. Vinden går langs dækket, og der er et orkester. Undskyld med orkesteret.
+That was softer than our last one.	Den var blødere end vores sidste.
+Rescue hoist	Redningsspil
+Net down	Net ned
+Net up	Net op
+Tell the pilot where to move	Sig til piloten, hvor han skal hen
+HALCYON NINE	HALCYON NI
+HOIST OPERATOR	SPILOPERATØR
+SWIM LEADER	SVØMMELEDER
+RECOVERY SHIP	REDNINGSSKIB
