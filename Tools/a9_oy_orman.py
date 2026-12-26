@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw,ImageFont
 s_=open('/home/claude/aether9/Tools/a9_dv_esya.py',encoding='utf-8').read();exec(s_[s_.index("R='/home"):s_.index("O=2576/1600")]);O=1.
 exec(s_[s_.index("def ac("):s_.index("A=np.zeros")]);A=np.zeros((2048,2048,4),'uint8');A[:]=(96,98,98,200);Y={}
 exec(s_[s_.index("def koy("):s_.index("koy('tel_on'")]);gur=lambda h,w,s,g:cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype('f'),(0,0),s)[...,None]*g
-KD='/home/claude/aether9/Kaynak_Varliklar/Paket/Dis/';K='/home/claude/aether9/Kaynak_Varliklar/Paket/Orman/';os.makedirs(K,exist_ok=True);G_L='/home/claude/aether9/Kaynak_Varliklar/Paketler_2412/orman_yolu/asil/'
+KD='/home/claude/aether9/Kaynak_Varliklar/Paket/Dis/';K=os.environ.get('A9_OY','/home/claude/aether9/Kaynak_Varliklar/Paket/Orman/');os.makedirs(K,exist_ok=True);G_L='/home/claude/aether9/Kaynak_Varliklar/Paketler_2412/orman_yolu/asil/'
 im=lambda n:cv2.imread(glob.glob(G_L+n+'_*')[0]);S1,S2,S3=im('01'),im('02'),im('03')
 g_=open('/home/claude/aether9/Tools/a9_dv_gol.py',encoding='utf-8').read();exec(g_[g_.index("def dose("):g_.index("cv2.imwrite(K+'T_DV_GolKum")])
 def boyuna(t,w=60):                                                       # yalnız gidiş yönünde dikişsiz (dikey eksen)
@@ -140,9 +140,10 @@ def zemin(ad,mat,gen,boy,prof,dis):                                       # yol 
 zemin('SM_OY_Asfalt','OY_Asfalt',9.,6.,[(-4.5,.02),(-3.2,.07),(0,.12),(3.2,.07),(4.5,.02)],0)
 zemin('SM_OY_Toprak','OY_Toprak',6.,4.,[(-3.,.055),(-1.45,.050),(-1.10,.030),(-.80,.022),(-.50,.032),(-.20,.055),(.20,.055),(.50,.032),(.80,.022),(1.10,.030),(1.45,.050),(3.,.055)],0)
 U1=[]
-GOV=[]
+GOV=[];GTUM=[];KUM=False;GKAL={'Cam1':.20,'Cam2':.20,'Cam':.20,'Mese':.42,'Palm1':.17,'Palm2':.17,'Palm3':.17}
 def dik(ad,x,y,z,b,yaw,n=2,eg=0.):
     if ad in('Cam1','Cam2','Cam') and 8<y<15 and n==2: GOV[-1:]and GOV[-1].append((float(x),float(y)))
+    if KUM and ad in GKAL and 5<y<30.5: GTUM[-1].append((float(x),float(y),GKAL[ad]*b)); n=max(n,2)      # ormanın içinde yürünür: arka ağaçlar da çapraz iki yüzlü, gövdesi çarpar (27 Aralık 2026)
     X_,Y_,W1,H1,m=YB[ad];g=m*b*W1/H1;fa=r.random()
     for k in range(n):
         f=yaw+math.pi*k/n;d=(math.cos(f),math.sin(f));b0=len(V);uv=[]
@@ -157,7 +158,7 @@ def kelebek(x,y,z,tur,yon):                                                # iki
 # altı küme, her biri 24 m; +Y yanı içindir, sağ yanda döndürülerek kullanılır. y yolun ortasından ölçülür.
 for v_ in range(6):
     r=np.random.default_rng(100+v_)
-    GOV.append([])
+    GOV.append([]);GTUM.append([]);KUM=True
     for x in np.arange(.6,24,1.25): dik(r.choice(['Ot1','Ot2','Yulaf2','Yulaf1'],p=[.72,.1,.1,.08]),x+r.uniform(-.4,.4),r.uniform(5.0,7.2),0,r.uniform(.45,.9),r.random()*3)
     for x in np.arange(.8,24,2.1): dik(r.choice(['Pal1','Pal2','Sabal1','Sabal2']),x+r.uniform(-.7,.7),r.uniform(7.4,10.5),0,r.uniform(.8,1.25),r.random()*3)
     for x in np.arange(.5,24,2.4): dik(r.choice(['Uzum','Cali1','Cali2','Cali4']),x+r.uniform(-.8,.8),r.uniform(9.5,14),0,r.uniform(1.1,1.7),r.random()*3)
@@ -172,7 +173,7 @@ for v_ in range(6):
     for _ in range(5): kelebek(r.uniform(1,23),r.uniform(3.2,7.),r.uniform(.8,1.9),int(r.integers(3)),r.random()*6.28)
     for k,x in enumerate(np.arange(1.2,24,2.4)): dik(['Uzum','Cali1','Cali2','Cali4'][k%4],x+r.uniform(-.3,.3),r.uniform(31,34),0,r.uniform(3.0,3.8),r.uniform(-.15,.15),1)   # arka çalı duvarı: gövdelerin altından ufuk görünmesin
     yaz_('SM_OY_Kume%d'%v_,U1);U1.clear()
-open('/home/claude/aether9/Source/Aether9/Private/Expedition/A9TrailTrees.inl','w',encoding='utf-8').write('// Tools/a9_oy_orman.py yazar: her orman kümesinde yola yakın çam gövdeleri (parça ekseni, m).\nconst TArray<FVector2D> TrailTrees[6] = {\n'+''.join('\t{ '+', '.join('{ %.2f, %.2f }'%t for t in g)+' },\n' for g in GOV)+'};\n');GOV.append([])
+open('/home/claude/aether9/Source/Aether9/Private/Expedition/A9TrailTrees.inl','w',encoding='utf-8').write('// Tools/a9_oy_orman.py yazar: her orman kümesinde yola yakın çam gövdeleri (parça ekseni, m).\nconst TArray<FVector2D> TrailTrees[6] = {\n'+''.join('\t{ '+', '.join('{ %.2f, %.2f }'%t for t in g)+' },\n' for g in GOV)+'};\n// Bütün gövdeler (x, y, yarıçap): ormana girince çarpılır.\nconst TArray<FVector> TrailTrunks[6] = {\n'+''.join('\t{ '+', '.join('{ %.2f, %.2f, %.2f }'%t for t in g)+' },\n' for g in GTUM)+'};\n');GOV.append([]);KUM=False
 # --- direk (10,5 m), teller 48 m aralıkla sarkar; kazıklı dikenli tel çit 24 m
 MT[0]='OY_Esya';bo((0,0,-.3),(0,0,10.2),.15,'direk',12,.115);ku((0,0,9.35),(.10,2.6,.13),'kol')
 for y in(-1.15,-.55,.55,1.15): bo((0,y,9.42),(0,y,9.50),.018,'pas',6);bo((0,y,9.50),(0,y,9.62),.055,'seramik',10,.035)

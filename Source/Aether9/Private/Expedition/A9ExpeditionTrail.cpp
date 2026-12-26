@@ -20,6 +20,7 @@ namespace
 	constexpr int32 TrailNodes = 1080;                              // 4320 m
 	constexpr double TrailRaise = 0.60;                             // ormanın zemini, m
 	constexpr int32 TrailBehind = 3, TrailAhead = 13;                    // parça
+	constexpr double TrailDeep = 28.0;                              // m: yolun ortasından ormanın içine
 	const FVector2D TrailGate(47.25, -71.4);                    // üssün güney kapısı
 	struct FTrailNode { double X, Y, H; };
 
@@ -125,7 +126,21 @@ namespace A9Base
 		TrailFind(X, Y, S, W);
 		if (S < 0.6) { return false; }
 		if (S > TrailOpen) { return S < TrailShore + TrailWade && FMath::Abs(W) < 60.0 - Grow; }
-		return FMath::Abs(W) < 6.6 - Grow;                                                             // ötesi sık orman
+		if (FMath::Abs(W) > TrailDeep - Grow) { return false; }                                         // ötesi çalı duvarı
+		if (FMath::Abs(W) < 6.6 - Grow) { return true; }
+		// Ormanın içi: gövdeler çarpar (sahibin isteği, 27 Aralık: görünmez duvar yok). Aynı kümeler, LayTrail ile aynı diziliş.
+		if (S < 24.0) { return false; }                                                                 // üssün kapısı: tel örgü
+		const int32 K0 = FMath::FloorToInt32(S / TrailTileLen);
+		const FVector2D Me(X, Y);
+		for (int32 K = FMath::Max(K0 - 1, 0); K <= K0 + 1; ++K)
+		{
+			FVector2D P0, P1; double H0, H1;
+			TrailPoint(K * TrailTileLen, P0, H0); TrailPoint((K + 1) * TrailTileLen, P1, H1);
+			const FVector2D T = (P1 - P0).GetSafeNormal(), N(-T.Y, T.X);
+			const bool bLeft = W > 0.0;
+			for (const FVector& G : TrailTrunks[TrailKit(K, bLeft)]) { const FVector2D At = bLeft ? P0 + T * G.X + N * G.Y : P1 - T * G.X - N * G.Y; if (FVector2D::DistSquared(At, Me) < FMath::Square(G.Z + Grow)) { return false; } }
+		}
+		return true;
 	}
 	double TrailAlong(double X, double Y) { double S, W; TrailFind(X, Y, S, W); return S; }
 }
