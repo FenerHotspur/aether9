@@ -25,6 +25,7 @@
 #include "Media/A9Papers.h"
 #include "Media/A9TapeDeck.h"
 #include "Misc/Paths.h"
+#include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
 #include "UI/A9Subtitle.h"
 
@@ -726,6 +727,57 @@ void AA9ExpeditionController::AskMilk()
 	UE_LOG(LogA9Indoor, Display, TEXT("[A9] SUT kondu"));
 }
 
+bool AA9ExpeditionController::NearJuke() const
+{
+	if (Inside != Diner) { return false; }
+	const FVector L = InTunnelFrame(WalkAt);
+	const FVector2D P = ToIndoor(L.X, L.Y);
+	return P.X > 3.55 && FMath::Abs(P.Y + 0.55) < 0.75;
+}
+
+void AA9ExpeditionController::AskJuke()
+{
+	if (!NearJuke() || JukeIn > 0.f) { return; }
+	PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_LN_Kol"), 0.55f);
+	if (JukeVoice) { JukeVoice->FadeOut(0.25f, 0.f); JukeVoice = nullptr; JukeLeft = 0.f; return; }
+	JukeDisc = (JukeDisc + 1) % 3;
+	JukeIn = 3.05f;                                                            // kol plağı bulur, yatırır, iğne iner
+	UE_LOG(LogA9Indoor, Display, TEXT("[A9] PLAK %d secildi"), JukeDisc);
+}
+
+void AA9ExpeditionController::TickJuke(float Dt)
+{
+	if (Inside != Diner)
+	{
+		if (JukeVoice) { JukeVoice->FadeOut(0.5f, 0.f); JukeVoice = nullptr; }
+		JukeIn = JukeLeft = 0.f;
+		return;
+	}
+	if (JukeLeft > 0.f && (JukeLeft -= Dt) <= 0.f) { JukeLeft = 0.f; JukeVoice = nullptr; }
+	if (JukeIn <= 0.f || (JukeIn -= Dt) > 0.f) { return; }
+	JukeIn = 0.f;
+	const FString Path = FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_LN_Plak%d.SW_LN_Plak%d"), JukeDisc, JukeDisc);
+	USoundBase* S = LoadObject<USoundBase>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!S) { UE_LOG(LogA9Indoor, Error, TEXT("[A9] EKSIK SES: %s"), *Path); return; }
+	UAudioComponent* V = NewObject<UAudioComponent>(this);
+	V->SetupAttachment(Tunnel);
+	V->SetRelativeLocation(IndoorUe(Indoor[Diner].At + FVector(0.55, 5.0, 0.55)));      // hoparlör ızgarası (oda ekseni 5,0, -0,55; dönüklük 90)
+	V->bAllowSpatialization = true;
+	V->bOverrideAttenuation = true;
+	V->AttenuationOverrides.bAttenuate = true;
+	V->AttenuationOverrides.bSpatialize = true;
+	V->AttenuationOverrides.AttenuationShapeExtents = FVector(160.0);
+	V->AttenuationOverrides.FalloffDistance = 2600.f;
+	V->bAutoDestroy = true;
+	V->SetSound(S);
+	V->RegisterComponent();
+	V->SetVolumeMultiplier(0.62f);
+	V->Play();
+	JukeVoice = V;
+	JukeLeft = S->GetDuration();
+	UE_LOG(LogA9Indoor, Display, TEXT("[A9] PLAK %d caliyor, %.0f sn"), JukeDisc, JukeLeft);
+}
+
 /** Su sebili: basılı tutunca su sola fışkırır; içilir. */
 bool AA9ExpeditionController::NearFountain() const
 {
@@ -812,6 +864,7 @@ void AA9ExpeditionController::TickIndoor(float Dt)
 	TickTable(Dt);
 	TickHost(Dt);
 	TickFountain(Dt);
+	TickJuke(Dt);
 	if (IndoorMove > 0.f)
 	{
 		IndoorMove -= Dt;
@@ -955,7 +1008,7 @@ FString AA9ExpeditionController::IndoorTest(int32 What, double X, double Y)
 		return S->State();
 	}
 	else if (What == 7) { if (X < 0.0) { ReadPaper(-1); } else if (IsPaperOpen() && Y != 0.0) { PaperReader->Turn(Y > 0.0 ? 1 : -1); } else { ReadPaper(FMath::RoundToInt32(X)); } return FString::Printf(TEXT("GAZETE acik %d no %d sayfa %d masada %d"), IsPaperOpen() ? 1 : 0, PaperReader ? PaperReader->GetPaper() : -1, PaperReader ? PaperReader->GetPage() : -1, Papers.Num()); }      // 7 <gazete | -1 bırak> [sayfa yönü]
-	else if (What == 9) { AskMilk(); }
+	else if (What == 9) { AskMilk(); AskJuke(); }
 	else if (What == 8) { DrinkTest = X > 0.0; }
 	else if (What == 6) { FString L; for (const UA9MediaSet* S : Sets) { L += S->State() + TEXT(" ; "); } return L; }
 	else if (What == 4 && Inside >= 0) { PutWalker(FromIndoor(FVector2D(X, Y))); }

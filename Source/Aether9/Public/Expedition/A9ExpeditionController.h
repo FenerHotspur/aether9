@@ -637,6 +637,13 @@ private:
 	void TickFountain(float Dt);
 	bool NearBar() const;
 	void AskMilk();
+	/** Lokantanın müzik kutusu: her basışta sıradaki plak; çalarken basınca kol kalkar. */
+	bool NearJuke() const;
+	void AskJuke();
+	void TickJuke(float Dt);
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> JukeVoice;
+	int32 JukeDisc = -1;
+	float JukeIn = 0.f, JukeLeft = 0.f;
 	bool bMilk = false;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Fountain;          // sebilin suyu
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> FountainSound;
