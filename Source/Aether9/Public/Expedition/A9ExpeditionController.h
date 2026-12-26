@@ -54,6 +54,8 @@ namespace A9Base
 	constexpr double SiloFloor = -30.0;       // SILO-4'ün zemini, m
 	/** Park yerinden kalkamayan araçlar; boşsa hepsi serbest. */
 	FString StuckRides();
+	/** Hareketli kaynağın duyulan frekans oranı; yaklaşma hızı m/s, uzaklaşırken eksi. */
+	double Doppler(double Closing);
 	FVector VanSpot();                         // sürülen aracın tünel eksenindeki yeri, m
 	/** Yük asansörünün kabini mi? Katın kapı düzleminde sıfır, +X dışarı (m). */
 	FVector HoistLocal(int32 End, const FVector& P);
@@ -642,6 +644,9 @@ private:
 	void LeaveVan();
 	void TickDrive(float Dt, float Gas, float Turn, bool bHand);
 	void TickTraffic(float Dt);
+	/** Yoldan geçen araba: motoru, lastiği ve kornası arabadan gelir; uzaklık, Doppler ve duvar sesi değiştirir. */
+	void TickPassing(bool bBlocked, float Dt);
+	void StopPassing();
 	bool bDriving = false;
 	bool AtVan() const;
 	bool AtTruck() const;
@@ -655,6 +660,8 @@ private:
 	/** Kabin, direksiyon, vites kolu, beş ibre. */
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cab[8];
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Patrol;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Pass[4];      // motor (gaz kesik, yük), lastik, korna
+	double PassFar = -1.0; float PassRpm = 800.f, PassLoad = 0.f, PassHeld = 0.f, PassWas = 0.f, PassSay = 0.f; int32 PassGear = 1, PassHorns = 0;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Motor[9];      // dört devir x (gaz kesik, yük), yol sesi
 	static constexpr int32 RoadLoops = 7;
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> RoadLoop[RoadLoops];      // asfalt, toprak, ıslak, fren, lastik, dişli, gevşek parçalar

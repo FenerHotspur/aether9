@@ -635,6 +635,69 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	Camera->SetFieldOfView(82.f);
 }
 
+double A9Base::Doppler(double Closing) { return 343.0 / (343.0 - FMath::Clamp(Closing, -60.0, 60.0)); }
+
+void AA9ExpeditionController::StopPassing()
+{
+	for (TObjectPtr<UAudioComponent>& C : Pass) { if (C) { C->Stop(); C->DestroyComponent(); C = nullptr; } }
+	PassHeld = 0.f; PassHorns = 0;
+}
+
+void AA9ExpeditionController::TickPassing(bool bBlocked, float Dt)
+{
+	if (!Camera || !Patrol || Dt <= 0.f) { return; }
+	static const TCHAR* const Names[4] = { TEXT("M0_1_B"), TEXT("M0_1_Y"), TEXT("Asfalt"), TEXT("Korna_0") };
+	const FVector Ear = Camera->GetComponentLocation(), Car = Patrol->GetComponentLocation() + FVector(0.0, 0.0, 60.0);
+	const double Far = FVector::Dist(Ear, Car) / 100.0;
+	if (!Pass[0])
+	{
+		if (Far > 95.0) { return; }                 // uzaktayken ses kanalı tutulmaz
+		for (int32 i = 0; i < 4; ++i)
+		{
+			USoundWave* W = LoadObject<USoundWave>(nullptr, *Asset(FString(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_")) + Names[i]), nullptr, LOAD_NoWarn | LOAD_Quiet);
+			if (!W) { UE_LOG(LogA9Walk, Error, TEXT("[A9] EKSIK SES: SW_DV_%s"), Names[i]); }
+			UAudioComponent* C = Pass[i] = NewObject<UAudioComponent>(this);
+			if (W) { if (i < 3) { W->bLooping = true; } C->SetSound(W); }
+			C->SetupAttachment(Patrol);
+			C->SetRelativeLocation(FVector(i == 2 ? -150.0 : 20.0, 0.0, 50.0));
+			C->bAllowSpatialization = true; C->bOverrideAttenuation = true; C->bAutoDestroy = false; C->bAutoActivate = false;
+			C->AttenuationOverrides.bAttenuate = false; C->AttenuationOverrides.bSpatialize = true;
+			C->RegisterComponent();
+			C->SetVolumeMultiplier(0.001f);
+			if (i < 3) { C->Play(); }
+		}
+		PassFar = -1.0;
+	}
+	if (Far > 110.0) { StopPassing(); return; }
+	// Motor: iki vites; kalkarken ve yokuşta yük, yavaşlarken kesik gaz.
+	const float Acc = (PatrolV - PassWas) / Dt; PassWas = PatrolV;
+	if (PassGear == 1 && PatrolV > 3.9f) { PassGear = 2; } else if (PassGear == 2 && PatrolV < 2.7f) { PassGear = 1; }
+	PassRpm = FMath::FInterpTo(PassRpm, FMath::Max(720.f, PatrolV * (PassGear == 1 ? 470.f : 270.f)), Dt, 5.f);
+	PassLoad = FMath::FInterpTo(PassLoad, FMath::Clamp(0.25f + Acc * 0.6f, 0.f, 1.f), Dt, 5.f);
+	// Yaklaşma hızı kulağa olan uzaklığın değişiminden gelir; ışınlanma (yeni oda, araca binme) sayılmaz.
+	double Closing = PassFar < 0.0 ? 0.0 : (PassFar - Far) / Dt; PassFar = Far;
+	if (FMath::Abs(Closing) > 45.0) { Closing = 0.0; }
+	const float Shift = static_cast<float>(A9Base::Doppler(Closing));
+	const bool bWall = IsIndoors() || A9Base::Indoors();
+	const float Near = static_cast<float>(FMath::Min(1.0, 3.5 / FMath::Max(Far, 0.1)) * (1.0 - FMath::SmoothStep(70.0, 95.0, Far))) * (bWall ? 0.22f : (bDriving ? 0.45f : 1.f));
+	const float Dull = bWall ? 420.f : (bDriving ? 1500.f : FMath::GetMappedRangeValueClamped(FVector2f(6.f, 90.f), FVector2f(16000.f, 3200.f), static_cast<float>(Far)));
+	const float Roll = FMath::Clamp(PatrolV / 13.f, 0.f, 1.2f);
+	const float Loud[4] = { 0.62f * (1.f - PassLoad), 0.62f * PassLoad, FMath::Pow(Roll, 1.2f) * 0.85f, 0.75f };
+	const float Tone[4] = { PassRpm / MotorRpm[0][1], PassRpm / MotorRpm[0][1], 0.80f + 0.35f * Roll, 0.94f };
+	for (int32 i = 0; i < 4; ++i)
+	{
+		if (!Pass[i]) { continue; }
+		Pass[i]->SetVolumeMultiplier(FMath::Max(Loud[i] * Near, 0.001f));
+		Pass[i]->SetPitchMultiplier(FMath::Clamp(Tone[i] * Shift, 0.2f, 3.f));
+		Pass[i]->SetLowPassFilterEnabled(true); Pass[i]->SetLowPassFilterFrequency(Dull);
+	}
+	// Yolunu kesene önce sabreder, sonra kısa bir korna çalar; ısrar edilirse daha seyrek.
+	PassHeld = bBlocked && PatrolV < 0.4f ? PassHeld + Dt : 0.f;
+	if (PassHeld <= 0.f) { PassHorns = 0; }
+	else if (PassHeld > 3.5f + 8.f * PassHorns && Pass[3]) { ++PassHorns; Pass[3]->Play(); UE_LOG(LogA9Walk, Display, TEXT("[A9] GECEN ARABA korna %d, uzaklık %.1f m"), PassHorns, Far); }
+	if ((PassSay -= Dt) <= 0.f && Far < 60.0) { PassSay = 1.f; UE_LOG(LogA9Walk, Verbose, TEXT("[A9] GECEN ARABA %.1f m, yaklaşma %.1f m/s, oran %.4f, devir %.0f, ses %.3f"), Far, Closing, Shift, PassRpm, Near); }
+}
+
 /** Üs çalışıyor: bir araba izleme istasyonu, ana yol, cadde ve hava alanı arasında döner. Hız sınırına uyar, dönüşte yavaşlar, önüne çıkana yol verir. */
 void AA9ExpeditionController::TickTraffic(float Dt)
 {
@@ -659,12 +722,14 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 	const FVector2D Way = (Front - Rear).GetSafeNormal();
 	const double Bend = FMath::Acos(FMath::Clamp(FVector2D::DotProduct(Way, (Ahead - Front).GetSafeNormal()), -1.0, 1.0));
 	double Want = FMath::Lerp(6.7, 2.6, FMath::Clamp(Bend / 0.7, 0.0, 1.0));
+	const double Free = Want;
 	auto Yield = [&](const FVector& L, double Wide) { const FVector2D D = FVector2D(L.X, L.Y) - Front; const double F = FVector2D::DotProduct(D, Way), S = FMath::Abs(FVector2D::CrossProduct(Way, D)); if (F > -0.5 && F < 15.0 && S < Wide) { Want = FMath::Min(Want, FMath::Sqrt(FMath::Max(2.0 * 2.6 * (F - 4.0), 0.0))); } };
 	if (bWalk && LiftSide < -1) { Yield(ToTunnel(WalkAt), 1.9); Yield(VanAt, 2.3); for (int32 i = 0; i < RideCount; ++i) { if (!bDriving || i != RideNow) { Yield(RideAt[i], 2.3); } } }
 	PatrolV = FMath::FInterpConstantTo(PatrolV, static_cast<float>(Want), Dt, Want < PatrolV ? 4.5f : 1.3f);
 	PatrolAt = FMath::Fmod(PatrolAt + PatrolV * Dt, Lap);
 	const FVector2D P = FVector2D(57.0, 325.0) + FVector2D(Front.X, -Front.Y).GetRotated(260.0);
 	Patrol->SetRelativeLocationAndRotation(FVector(P.X, P.Y, 0.145 + A9Base::GroundUp(Front.X, Front.Y)) * 100.0, FRotator(0.0, 260.0 - FMath::RadiansToDegrees(FMath::Atan2(Way.Y, Way.X)), 0.0));
+	TickPassing(Want < Free * 0.5, Dt);
 }
 
 bool AA9ExpeditionController::UnderRoof() const { return bWalk && ((LiftSide > 0 && ToArm(WalkAt).X > 9.45) || IsIndoors()); }

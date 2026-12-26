@@ -597,6 +597,7 @@ void AA9ExpeditionController::BuildSite()
 		for (const FVector2D& R : { FVector2D(55.0, 137.0), FVector2D(97.7, 68.5) }) { if (UStaticMeshComponent* G = Place(TEXT("BisikletRaf"), R.X, R.Y, 0.12, 90.0)) { G->SetCullDistance(9000.f); } }
 		DormHouse = Place(TEXT("Blok"), 57.0, 145.0, 0.12, 90.0);
 		if (!DormHouse) { DormHouse = Place(TEXT("Lojman"), 57.0, 145.0, 0.12, 90.0); }
+		StopPassing();
 		Patrol = Place(TEXT("Vagon"), 45.6, 120.0, 0.145, 90.0);
 		if (UStaticMesh* CarMesh = LoadObject<UStaticMesh>(nullptr, *Asset(FString(EdMesh) + TEXT("SM_DV_Vagon")), nullptr, LOAD_NoWarn | LOAD_Quiet))
 		{
@@ -1366,7 +1367,7 @@ double AA9ExpeditionController::CountdownClock() const
 void AA9ExpeditionController::TickGrounds(float Dt)
 {
 	if (Phase > EA9ExPhase::Ascent) { return; }
-	if (Phase < EA9ExPhase::Ascent) { TickTraffic(Dt); }
+	if (Phase < EA9ExPhase::Ascent) { TickTraffic(Dt); } else if (Pass[0]) { StopPassing(); }
 	if (UStaticMeshComponent* const Dial = FiringClock ? FiringClock.Get() : CountClock.Get())
 	{
 		const double T = CountdownClock();
