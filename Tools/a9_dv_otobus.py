@@ -124,7 +124,7 @@ for s in(1,-1):
         for k in range(8): x0,x1=1.62-8.72*k/8,1.62-8.72*(k+1)/8;(y0,z0),(y1,z1)=ar(a0),ar(a1);P=[(x0,y0,z0),(x1,y0,z0),(x1,y1,z1),(x0,y1,z1)];T=[bol('tav',u,v) for u,v in((0,a0),(1,a0),(1,a1),(0,a1))];q(P[::-sg],T[::-sg])
     bo((.3,s*.46,2.50),(-6.7,s*.46,2.50),.016,'krom',8);[bo((x,s*.46,2.50),(x,s*.46,2.80),.010,'krom',5) for x in np.arange(0,-6.9,-1.1)]
     for x in np.arange(-.35,-6.6,-.62): boru([(x,s*.46+.045*math.sin(2*math.pi*j/10)*(1 if j<11 else 0),2.36-.115*math.cos(2*math.pi*j/10)) for j in range(11)],.009,'kayis',5);ku((x,s*.46,2.485),(.035,.045,.04),'alu')
-    for k,x in enumerate((-.9,-3.1,-5.4)): P=[(x+.42,s*.985,2.46),(x-.42,s*.985,2.46),(x-.42,s*.86,2.63),(x+.42,s*.86,2.63)];ad='kart1' if (k+(s>0))%2 else 'kart2';T=[bol(ad,(u if s>0 else 1-u),v) for u,v in((0,1),(1,1),(1,0),(0,0))];T=T if s<0 else [bol(ad,u,v) for u,v in((0,1),(1,1),(1,0),(0,0))];q(P[::sg],(T if s>0 else [bol(ad,1-u,v) for u,v in((0,1),(1,1),(1,0),(0,0))])[::sg])
+    for k,x in enumerate((-.9,-3.1,-5.4)): P=[(x+.42,s*.985,2.46),(x-.42,s*.985,2.46),(x-.42,s*.86,2.63),(x+.42,s*.86,2.63)];ad='kart1' if (k+(s>0))%2 else 'kart2';T=[bol(ad,u,v) for u,v in(((1,1),(0,1),(0,0),(1,0)) if s>0 else ((0,1),(1,1),(1,0),(0,0)))];q(P[::-sg],T[::-sg])
     for x in np.arange(-.7,-6.8,-1.5): bo((x,s*.80,2.70),(x,s*.79,2.67),.075,'krom',14);bo((x,s*.79,2.67),(x,s*.785,2.655),.058,'isik',14,.03)
     # koltuklar
     for i,x in enumerate(np.arange(-.40,-6.4,-.80)):

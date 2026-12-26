@@ -3,6 +3,37 @@
   "source": "AETHER9_CHANGELOG.md, CHANGELOG.md, DURUM.md and the Git history of FenerHotspur/aether9",
   "entries": [
     {
+      "build": "Demo_v41",
+      "date": "2026-12-26",
+      "commit": "4ed0278",
+      "added": [
+        "Cape Halcyon with a town, Hangar B, a freight lift and Silo-4",
+        "Twelve staff with jobs, and the commander Thomas Marlow",
+        "Soyuz 1 and Soyuz 11 as alternate history, with a memorial",
+        "Loose things to hold and throw in the white room and on the station",
+        "Three music themes of our own",
+        "A bicycle, a fuel truck and a lake with a pier"
+      ],
+      "changed": [
+        "A new career starts in Hangar B",
+        "Button hints appear when needed and leave again"
+      ],
+      "fixed": [
+        "The view no longer drifts after the right stick is released",
+        "Invisible edges on the launch tower that stopped the player at high frame rates",
+        "The engine is silent outside the ship"
+      ],
+      "performance": [
+        "Radeon RX 560X, 1080p: menu 59.7, orbit 70.3, descent 55.2, Moon surface 61.3, Moon base 67.1, station 77.9, Mars 66.7, launch 62.2, Earth base 71.2, tunnel 66.8, inside the ship 79.4 frames per second on average"
+      ],
+      "known": [
+        "Earth base 611 MB and tunnel 630 MB of graphics memory. Limit 450 MB",
+        "One frame longer than 0.05 seconds each in menu, Earth base and launch",
+        "The entrance of the administration building is almost black",
+        "No person and no real controller has tested this build"
+      ]
+    },
+    {
       "build": "Demo_v40",
       "date": "2026-12-25",
       "commit": "ae71487",
