@@ -19,3 +19,7 @@ Sıra: RECOVERY ONE bittikten sonra. Pafta ölçü çizgileri ve yazılar dokuya
 - 13 şalter kutusu (32x22x68 cm): kol odanın elektriğini gerçekten keser; kapağı açılır.
 - 14 sinyal üreteci (42x26x24 cm): kadran osiloskoptaki dalganın frekansını değiştirir.
 - 15 havya takımı ve büyüteçli lamba.
+## 19:32, Phase5 Batch19 (pist ve hangar)
+- 16 sarı çekici (290x150x142 cm): sürülür, tepe lambası döner, arkasında kanca.
+- 17 azot tüpü arabası (180x95x120 cm): çekiciye takılır.
+- 18 bakım merdiveni (260x110x240 cm): itilir, üstüne çıkılır.

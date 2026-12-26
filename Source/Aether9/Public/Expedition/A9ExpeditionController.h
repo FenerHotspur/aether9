@@ -209,6 +209,7 @@ struct FA9Rescue
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Rope;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Winch;
 	UPROPERTY(Transient) TObjectPtr<class UInstancedStaticMeshComponent> Smoke;
+	UPROPERTY(Transient) TArray<TObjectPtr<class AA9CrewBody>> People;      // 0-1 dalgıçlar, 2-4 kapsül mürettebatı
 	int32 Step = 0, Aboard = 0;
 	bool bLoaded = false;
 	float For = 0.f, Total = 0.f, Held = 0.f, Talk = 0.f;
@@ -904,6 +905,7 @@ private:
 	void StepRescue(int32 To);
 	void TickRescue(float Dt, float Haul, const FVector2D& Nudge);
 	void TickNet(float Dt);
+	void PosePeople(float Dt);
 	void SayCall(int32 i, float Wait = 0.f);
 	bool RescueBearing(double& Out) const;
 	FVector HeliWorld(const FVector& L) const;

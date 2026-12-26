@@ -7,3 +7,5 @@ Dünya bitmeden başlanmaz (sahibin 06:10 kuralı).
 - A7L giysi (182 cm). Düzeltilecek: vizör yuvarlak köşeli dikdörtgen (sahibin kuralı), toz kahverengi değil koyu gri.
 - İniş ayağı ve tabağı (94 cm). Onaylı iniş aracı modeline dokunulmaz; yalnız ayrıntı kaynağı.
 - Numune kutusu, uzun maşa, kürek, karot borusu: elle tutulur aletler.
+## 26 Aralık 19:37, Batch20 (uzay aracı donanımı; Dünya bittikten sonra)
+- Ana motor çanı (SPS, 250 cm), dört çanaklı anten (180 cm kol), kenetlenme sondası ve huni (82 cm). Kenetlenme mekaniğinin görünüşü için; onaylı araçlara dokunulmaz.

@@ -9,6 +9,7 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Crew/A9CrewBody.h"
 #include "Gamepad/A9Gamepad.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Recovery, Log, All);
@@ -131,6 +132,7 @@ void AA9ExpeditionController::ClearRescue()
 	auto Drop = [](auto& C) { if (C) { C->DestroyComponent(); C = nullptr; } };
 	for (TObjectPtr<UStaticMeshComponent>& B : Rescue.Bag) { Drop(B); }
 	Drop(Rescue.Raft); Drop(Rescue.Collar); Drop(Rescue.Capsule); Drop(Rescue.Ship); Drop(Rescue.Sea); Drop(Rescue.Net); Drop(Rescue.Rope); Drop(Rescue.Winch); Drop(Rescue.Smoke);
+	for (AA9CrewBody* B : Rescue.People) { if (B) { B->Destroy(); } }
 	Rescue = FA9Rescue();
 }
 
@@ -166,6 +168,62 @@ void AA9ExpeditionController::TickNet(float Dt)
 	const FVector Along = (Rescue.NetAt - Hook).GetSafeNormal();
 	if (Rescue.Net) { Rescue.Net->SetRelativeLocationAndRotation(Ur(Rescue.NetAt) * 100.0, FRotationMatrix::MakeFromZX(-Ur(Along), FVector(FMath::Cos(-HeliNow.Yaw - 1.57), FMath::Sin(-HeliNow.Yaw - 1.57), 0.0)).ToQuat()); }
 	if (Rescue.Rope) { const double L = (Rescue.NetAt - Hook).Size(); Rescue.Rope->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromZX(-Ur(Along), FVector::ForwardVector).ToQuat(), Ur(Hook) * 100.0, FVector(1.6, 1.6, FMath::Max(L, 0.05)))); }
+}
+
+/** Dalgıçlar ve kurtarılanlar: salda, ağda ya da kabinde. Model yoksa görev onlarsız da yürür. */
+void AA9ExpeditionController::PosePeople(float Dt)
+{
+	if (Rescue.Step < RsCollar || (Rescue.Step == RsCollar && Rescue.For < 17.f)) { return; }
+	if (!Rescue.People.Num())
+	{
+		for (int32 i = 0; i < 5; ++i)
+		{
+			const int32 Who = i < 2 ? 62 : 61;
+			AA9CrewBody* B = AA9CrewBody::Has(Who) ? GetWorld()->SpawnActor<AA9CrewBody>() : nullptr;
+			if (B && !B->Init(Who)) { B->Destroy(); B = nullptr; }
+			if (!B) { UE_LOG(LogA9Recovery, Error, TEXT("[A9] EKSIK MODEL: kurtarma %d"), Who); }
+			Rescue.People.Add(B);
+		}
+	}
+	const FVector Cam = Camera->GetComponentLocation();
+	const bool bNear = Rescue.Raft && FVector::Dist(Cam, Rescue.Raft->GetComponentLocation()) < 40000.0;
+	// saldaki yerler (UE yönleri, cm; sıfır salın ortası) ve bakış yönü
+	static const FVector Spot[5] = { FVector(92.0, 0.0, 16.0), FVector(-92.0, 0.0, 16.0), FVector(38.0, 44.0, 14.0), FVector(-2.0, -46.0, 14.0), FVector(-42.0, 44.0, 14.0) };
+	static const double Face[5] = { 180.0, 0.0, -90.0, 90.0, -90.0 };
+	for (int32 i = 0; i < Rescue.People.Num(); ++i)
+	{
+		AA9CrewBody* B = Rescue.People[i];
+		if (!B) { continue; }
+		const int32 Turn = i - 2;
+		FTransform Seat; FVector Hips; double Yaw = 0.0; bool bShow = true;
+		FA9BodyAct Act; Act.Still = 1.f;
+		if (Turn >= 0 && Turn < Rescue.Aboard)
+		{
+			Seat = Heli.Frame->GetComponentTransform(); Hips = FVector(-22.0, (Turn - 1) * 70.0, 171.0); Act.Sit = 1.f; Act.Bend = 8.f;      // kabinin arka sırası
+		}
+		else if (Turn == Rescue.Aboard && Rescue.bLoaded && Rescue.Net)
+		{
+			Seat = Rescue.Net->GetComponentTransform(); Hips = FVector(0.0, 0.0, -NetTall * 100.0 + 50.0); Act.Sit = 1.f; Act.Bend = 14.f;
+			for (int32 h = 0; h < 2; ++h) { Act.Hand[h] = Hips + FVector(22.0, h ? 34.0 : -34.0, 62.0); Act.Use[h] = 1.f; Act.Curl[h] = 0.9f; }      // iki eli ağın ipinde
+		}
+		else
+		{
+			bShow = bNear && Rescue.Raft && Rescue.Raft->IsVisible();
+			if (!bShow) { B->SetActorHiddenInGame(true); continue; }
+			Seat = FTransform(Rescue.Raft->GetComponentQuat(), Rescue.Raft->GetComponentLocation()); Hips = Spot[i]; Yaw = Face[i];
+			Act.Sit = 1.f; Act.Long = i < 2 ? 0.f : 0.8f; Act.Bend = i < 2 ? 16.f : 4.f;
+			if (i < 2 && Rescue.Net && Rescue.Net->IsVisible() && !Rescue.bLoaded)      // ağ gelirken elleri ona uzanır
+			{
+				const FVector Net = Seat.InverseTransformPosition(Rescue.Net->GetComponentLocation() - FVector(0.0, 0.0, NetTall * 70.0));
+				if ((Net - Hips).Size() < 190.0) { for (int32 h = 0; h < 2; ++h) { Act.Hand[h] = Net + FVector(0.0, h ? 18.0 : -18.0, 0.0); Act.Use[h] = 1.f; Act.Curl[h] = 0.7f; } }
+			}
+		}
+		B->SetActorHiddenInGame(false);
+		B->SetPower(1.42f);
+		B->Place(Seat, Hips, static_cast<float>(Yaw));
+		B->Step(Dt, Turn >= 0 && Turn < Rescue.Aboard ? Seat.TransformPosition(Hips + FVector(400.0, 0.0, 60.0)) : Cam, false      // yukarıdaki helikoptere bakar
+			, FVector2D::ZeroVector, Act);
+	}
 }
 
 /** Her karede, Huey'den önce: deniz, yüzenler, sözler, sıra. Haul: halat (artı yukarı). Nudge: pilota söylenen küçük kaydırma (ileri, sol). */
@@ -209,6 +267,7 @@ void AA9ExpeditionController::TickRescue(float Dt, float Haul, const FVector2D& 
 			Rescue.Ship->SetRelativeLocationAndRotation(Ur(Rescue.ShipAt) * 100.0, FRotationMatrix::MakeFromZX(Ur(Up3), Ur(F)).ToQuat());
 		}
 	}
+	PosePeople(Dt);
 	const FVector Cam = Camera->GetComponentLocation();
 	for (UStaticMeshComponent* M : { Rescue.Ship.Get(), Rescue.Capsule.Get(), Rescue.Collar.Get(), Rescue.Raft.Get(), Rescue.Bag[0].Get(), Rescue.Bag[1].Get(), Rescue.Bag[2].Get() })      // uzaklık pusu
 	{
