@@ -17,7 +17,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Town, Log, All);
 
 namespace
 {
-	const FVector2D TownC(200.0, 12000.0);
+	const FVector2D TownC(47.25, 354.5);                              // tek parça Dünya (27 Aralık 2026): caddenin başı (-162) üssün kuzey kapısında, Y 192,5
 	const TCHAR* const TownDir = TEXT("/Game/Aether9/EarthSide/Meshes/");
 	FTransform TownPlace(double X, double Y, double Turn = 0.0, double Up = 0.0)
 	{
@@ -80,7 +80,7 @@ namespace
 
 namespace A9Base
 {
-	bool InTown(double X, double Y) { return Y > 10000.0; }
+	bool InTown(double X, double Y) { return Y > 192.5 && Y <= 616.5 && X < 1000.0; }
 	FVector TownOut(double X, double Y, double Up) { return FVector(TownC.X - Y, TownC.Y + X, Up); }
 	FVector2D TownIn(double X, double Y) { return FVector2D(Y - TownC.Y, TownC.X - X); }
 	double TownUp(double X, double Y)
@@ -96,7 +96,7 @@ namespace A9Base
 	bool TownFree(double X, double Y, double Grow)
 	{
 		const FVector2D T = TownIn(X, Y);
-		if (T.X < -162.0 || T.X > 268.0 || FMath::Abs(T.Y) > (T.X > -108.0 && T.X < 252.0 ? 34.0 : 9.0) - Grow) { if (!InPark(T.X, T.Y, Grow)) { return false; } }
+		if (T.X < -162.0 || T.X > 262.1 || FMath::Abs(T.Y) > (T.X > -108.0 && T.X < 252.0 ? 34.0 : 9.0) - Grow) { if (!InPark(T.X, T.Y, Grow)) { return false; } }
 		if (T.Y > 9.0 && T.X > 106.0)
 		{
 			for (const FVector& R : ParkRound) { if (FVector2D::Distance(T, FVector2D(R)) < R.Z + Grow) { return false; } }

@@ -16,8 +16,8 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Home, Log, All);
 
 namespace
 {
-	const FVector2D HomeC(200.0, 7600.0);                             // ön duvarın ortası
-	constexpr double HomeRaise = 0.60, HomeTileLen = 24.0, HomeRoad = -1702.0, HomeYard = -46.0;      // m: zemin, parça, yolun başı, avlunun başı
+	const FVector2D HomeC(47.25, 2318.5);                             // ön duvarın ortası
+	constexpr double HomeRaise = 0.15, HomeTileLen = 24.0, HomeRoad = -1702.0, HomeYard = -46.0;      // m: zemin, parça, yolun başı, avlunun başı
 	constexpr int32 HomeBehind = 3, HomeAhead = 15;
 	const FVector2D HomeGate(47.25, 189.6);                           // üssün kuzey ucu: dönel kavşağın arkası
 	const TCHAR* const HomeMesh = TEXT("/Game/Aether9/EarthSide/Meshes/SM_EV_");
@@ -48,7 +48,7 @@ namespace
 
 namespace A9Base
 {
-	bool InHome(double X, double Y) { return Y > 3000.0; }
+	bool InHome(double X, double Y) { return Y > 192.5 && X < 1000.0; }      // kasaba da bu bölgededir
 	double HomeUp(double X, double Y)
 	{
 		if (InTown(X, Y)) { return TownUp(X, Y); }
@@ -133,7 +133,6 @@ void AA9ExpeditionController::BuildHome()
 	HomeRow[8]->AddInstances(Rail, false);
 	for (const TCHAR* N : { TEXT("Palm"), TEXT("Bocek"), TEXT("Cam") }) { HomeLoop.Add(AddLoop(*(FString(TEXT("/Game/Aether9/Expedition/Audio/SW_OY_")) + N))); }
 	HomeTile = -1000;
-	HomeFor = 0.f;
 	UE_LOG(LogA9Home, Display, TEXT("[A9] EV kuruldu, %d kalem"), HomeRow.Num() + HomePart.Num());
 }
 
@@ -274,30 +273,29 @@ void AA9ExpeditionController::TickHome(float Dt)
 		return;
 	}
 	if (bCrane) { return; }
-	auto Go = [this](int32 To) { HomeTo = To; HomeMove = 0.75f; Fade(0.f, 1.f, 0.6f); };
 	if (!A9Base::InHome(Me.X, Me.Y))
 	{
 		if (HomeRow.Num()) { ClearHome(); }
-		if (AtTown()) { ClearTown(); }
-		const double Reach = bDriving ? 3.6 : 0.0;
-		const bool bNorth = bDriving ? FMath::Sin(FMath::DegreesToRadians(A9Base::CarYaw())) > 0.6 && DriveV > 0.3 : true;
-		if (bNorth && FMath::Abs(Me.X - HomeGate.X) < 5.0 && Me.Y + Reach > HomeGate.Y + 1.5) { Go(1); }
+		// Kasaba kapıya yaklaşınca kurulur, uzaklaşınca kalkar: kararma yok.
+		const bool bClose = FMath::Abs(Me.X - HomeGate.X) < 90.0 && Me.X > -80.0;
+		if (!AtTown() && bClose && Me.Y > 118.0) { BuildTown(); }
+		else if (AtTown() && (Me.Y < 70.0 || !bClose)) { ClearTown(); HomeFor = 0.f; bEveningTrip = false; }
 		return;
 	}
 	if (A9Base::InTown(Me.X, Me.Y))
 	{
-		if (HomeRow.Num()) { ClearHome(); }
 		if (!AtTown()) { BuildTown(); }
 		TickTown(Dt);
 		const double T = A9Base::TownIn(Me.X, Me.Y).X;
-		if (T < -148.0) { Go(0); } else if (T > 256.0) { Go(2); }
+		if (T > 150.0) { if (!HomeRow.Num()) { BuildHome(); } LayHome(FMath::Max(HomeIn(Me.X, Me.Y).X, HomeRoad)); }
+		else if (T < 110.0 && HomeRow.Num()) { ClearHome(); }
 		return;
 	}
-	if (AtTown()) { ClearTown(); }
 	if (!HomeRow.Num()) { BuildHome(); }
 	const FVector2D H = HomeIn(Me.X, Me.Y);
 	LayHome(H.X);
-	if (H.X < HomeRoad + 2.0) { Go(1); return; }
+	if (H.X < HomeRoad + 200.0) { if (!AtTown()) { BuildTown(); } TickTown(Dt); }
+	else if (H.X > HomeRoad + 260.0 && AtTown()) { ClearTown(); }
 	if (bMorning && H.X < -340.0) { bMorning = false; UE_LOG(LogTemp, Display, TEXT("[A9] SERBEST: evden ayrıldı")); }
 	if (!bMorning && H.X > -330.0) { HomeFor += Dt; }                                       // akşam eve yaklaşınca başlar
 	const float Hour = HomeHour(), Gust = 0.55f + 0.45f * FMath::PerlinNoise1D(Clock * 0.11f) + 0.20f * FMath::PerlinNoise1D(Clock * 0.37f + 3.f), In = bDriving ? 0.35f : 1.f;

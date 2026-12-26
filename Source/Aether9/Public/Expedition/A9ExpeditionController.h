@@ -689,6 +689,7 @@ private:
 	bool bAboard = false;
 	/** Serbest dolaşma: görev, oyuncu isteyince başlar (sahibin isteği, 27 Aralık). bOnDuty yön okunu açar; bMorning: evde sabah, oyuncu evden ayrılınca biter. */
 	bool bOnDuty = false, bMorning = false;
+	float SunHigh = -1.f; int32 SunHighSet = 0;
 	void StartAtHome();
 	void BackToBase();
 	/** Beyaz maket harita (A9ExpeditionMap.cpp): yeri ve görevi oyuncu seçer. */

@@ -303,7 +303,11 @@ void AA9ExpeditionController::AimSun()
 {
 	UDirectionalLightComponent* Sun = Cast<UDirectionalLightComponent>(SunLight.Get());
 	if (!Sun) { return; }
-	const float High = (AtHome() || AtTown()) && CVarBaseSun.GetValueOnGameThread() > 0.f ? TownNoon() ? 56.f : FMath::Lerp(11.f, 1.5f, HomeHour()) : CVarBaseSun.GetValueOnGameThread();      // evde akşamdır: güneş alçakta
+	const float Aim = (AtHome() || AtTown()) && CVarBaseSun.GetValueOnGameThread() > 0.f ? TownNoon() ? 56.f : FMath::Lerp(11.f, 1.5f, HomeHour()) : CVarBaseSun.GetValueOnGameThread();      // evde akşamdır: güneş alçakta
+	// Bölgeler bitişik olduğu için güneş zıplamaz: yeni yerine bir dakikada kayar.
+	SunHigh = SunHigh < 0.f || Phase > EA9ExPhase::Preflight || SunHighSet <= 0 ? Aim : FMath::FInterpConstantTo(SunHigh, Aim, GetWorld()->GetDeltaSeconds(), 0.8f);
+	SunHighSet = bWalk ? 1 : 0;
+	const float High = SunHigh;
 	const double Low = Phase <= EA9ExPhase::Ascent && High > 0.f ? 1.0 - FMath::SmoothStep(3000.0, 90000.0, Sim.EarthAltitude()) : 0.0;
 	const FVector Pad = FRotator(High, SunHome.Rotation().Yaw, 0.0).Vector();
 	const FVector New = FMath::Lerp(SunHome, Pad, Low).GetSafeNormal();
@@ -783,6 +787,7 @@ void AA9ExpeditionController::BuildSite()
 {
 				// Üssün içi bakımlıdır: ağaç ve yaban otu yolların, yapıların, otoparkın dışında kalır.
 				const double X = Q.X, Y = -Q.Y, M = Plant.bTree ? 5.0 : 1.5;
+				if (Y > 186.0 && X > -170.0 && X < 265.0) { continue; }                 // kasaba, ev yolu ve tarlalar burada
 				auto Box = [&](double X0, double X1, double Y0, double Y1) { return X > X0 - M && X < X1 + M && Y > Y0 - M && Y < Y1 + M; };
 				if (Box(141.0, 162.0, 88.0, 104.0) || Box(100.0, 140.0, 10.0, 60.0) || Box(42.5, 52.0, -75.0, 196.0) || Box(36.0, 132.0, -142.0, -70.0) || Box(52.0, 97.0, 4.0, 120.0) || Box(52.0, 98.0, -70.0, -2.0) || Box(95.0, 146.0, 119.0, 172.0) || Box(50.0, 138.0, 119.0, 134.0) || Box(94.0, 104.0, -54.0, 6.0) || Box(20.0, 43.0, 50.0, 158.0) || Box(52.0, 70.0, 128.0, 162.0) || Box(130.0, 168.0, -50.0, 0.0) || Box(-64.0, 200.0, -6.0, 8.0)) { continue; }
 			}
