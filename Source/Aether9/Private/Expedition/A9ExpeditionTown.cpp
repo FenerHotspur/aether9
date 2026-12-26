@@ -55,8 +55,8 @@ namespace
 		{ 53.9, 54.9, 9.4, 10.4 }, { 46.2, 47.0, -15.8, -15.0 }, { 49.0, 49.8, -15.8, -15.0 }, { 44.3, 44.5, -15.5, -15.3 }, { 51.5, 51.7, -15.5, -15.3 }, { 76.8, 82.4, 13.0, 14.4 }, { 41.3, 41.9, 8.0, 8.6 }, { 22.6, 26.4, -20.6, -15.0 },
 		{ 112.35, 122.15, -22.5, -10.35 }, { 101.0, 112.2, -22.5, -10.3 }, { 91.6, 101.0, -26.5, -10.4 }, { 123.7, 126.4, -19.6, -13.2 }, { 124.3, 124.9, -9.6, -9.0 }, { 125.5, 127.0, -10.0, -9.0 }, { 127.9, 128.1, -12.3, -12.1 }, { 127.9, 128.1, -20.9, -20.7 }, { 95.3, 95.7, -8.35, -7.95 }, { 123.2, 123.6, -8.35, -7.95 } };
 	// Park etmiş arabalar: yer, yön (0 = eve doğru), boya
-	struct FTownCar { double X, Y, Yaw; int32 Paint; };
-	const FTownCar TownParked[] = { { 13.0, 6.1, 180.0, 2 }, { 39.0, 6.1, 180.0, 5 }, { 57.5, 6.1, 180.0, 0 }, { 74.0, -6.1, 0.0, 3 }, { 92.0, -6.1, 0.0, 1 }, { 62.6, 11.4, 90.0, 4 }, { 73.6, 12.6, 95.0, 6 }, { 85.0, 14.6, 90.0, 1 }, { 97.0, 14.4, 88.0, 2 }, { 101.2, 14.7, 91.0, 5 }, { 40.6, -24.0, 70.0, 7 } };
+	struct FTownCar { double X, Y, Yaw; int32 Paint; bool bSedan = false; };
+	const FTownCar TownParked[] = { { 13.0, 6.1, 180.0, 2 }, { 39.0, 6.1, 180.0, 5, true }, { 57.5, 6.1, 180.0, 0, true }, { 74.0, -6.1, 0.0, 3 }, { 92.0, -6.1, 0.0, 1, true }, { 62.6, 11.4, 90.0, 4 }, { 73.6, 12.6, 95.0, 4, true }, { 85.0, 14.6, 90.0, 1 }, { 97.0, 14.4, 88.0, 2, true }, { 101.2, 14.7, 91.0, 5 }, { 40.6, -24.0, 70.0, 7 } };
 	const double TownPole[][3] = { { 2.0, 5.7, 0.0 }, { 42.4, 5.7, 0.0 }, { 64.0, 5.7, 0.0 }, { 96.0, 5.7, 0.0 }, { 16.0, -5.7, 0.0 }, { 49.0, -5.7, 0.0 }, { 80.0, -5.7, 0.0 }, { 110.0, -5.7, 0.0 }, { 95.5, -5.6, 1.0 }, { 123.4, -5.6, 1.0 } };      // üçüncü sayı 1: kobra lamba, sodyum
 }
 
@@ -126,8 +126,10 @@ void AA9ExpeditionController::BuildTown()
 		TownCars->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		TownCars->SetCastShadow(true);
 		TownCars->RegisterComponent();
-		for (const FTownCar& C : TownParked) { TownCars->SetCustomDataValue(TownCars->AddInstance(TownPlace(C.X, C.Y, C.Yaw, 0.03)), 0, static_cast<float>(C.Paint), true); }
+		for (const FTownCar& C : TownParked) { if (C.bSedan) { continue; } TownCars->SetCustomDataValue(TownCars->AddInstance(TownPlace(C.X, C.Y, C.Yaw, 0.03)), 0, static_cast<float>(C.Paint), true); }
 	}
+	BuildTownCars();
+	for (const FTownCar& C : TownParked) { if (C.bSedan) { AddSedan(C.X, C.Y, C.Yaw, C.Paint); } }
 	// Parkın ağaçları ve çalıları
 	const FParkGreen Green[] = {
 		{ TEXT("SM_KB_Mese0"), true, 26000.f, { { 111.8, 20.5, 0.0, 1.0 }, { 136.2, 17.2, 109.0, 0.94 }, { 121.6, 34.6, 218.0, 1.05 }, { 143.6, 20.8, 327.0, 0.98 } } },
@@ -192,6 +194,7 @@ void AA9ExpeditionController::ClearTown()
 	TownPart.Reset();
 	for (UPointLightComponent* L : TownLamp) { if (L) { L->DestroyComponent(); } }
 	TownLamp.Reset();
+	ClearTownCars();
 	if (TownCars) { TownCars->DestroyComponent(); TownCars = nullptr; }
 	for (UInstancedStaticMeshComponent* C : ParkGreen) { if (C) { C->DestroyComponent(); } }
 	ParkGreen.Reset();
@@ -199,6 +202,7 @@ void AA9ExpeditionController::ClearTown()
 
 void AA9ExpeditionController::TickTown(float Dt)
 {
+	TickTownCars(Dt);
 	const float Glow = FMath::SmoothStep(0.30f, 0.60f, Dawn);
 	for (int32 i = 0; i < TownLamp.Num(); ++i) { if (TownLamp[i]) { TownLamp[i]->SetIntensity(Glow * (i < UE_ARRAY_COUNT(ParkLamps) ? 22000.f : 70000.f)); } }      // ilk altısı parkın
 }

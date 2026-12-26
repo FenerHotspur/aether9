@@ -62,3 +62,12 @@ per group, then push. CI rebuilds, deploys and verifies https://fenerhotspur.git
 
 ## SILO-4 (owner's decision, 2026-12-26)
 "Bu Silo 4 bizim meydan okuma alanımız, orası mükemmel olmalı her anlamda, oyuncu oradan ayrılmak istememeli." SILO-4 is the showpiece of the Earth base: light, surfaces, sound, things to touch and a story worth staying for. Compare every change with the pictures taken in game before it.
+
+## Visual and interaction standard (owner's decision, 2026-12-26 15:27, mandatory for the whole game)
+Benchmark: Half-Life: Alyx, as a level of craft. Status per place in `Documentation/GORSEL_DENETIM.md` (geçti / kaldı / denenmedi, judged only on a frame taken in the game).
+1. Material identity: metal, glass, plastic, concrete, fabric and wood look and behave distinctly.
+2. Environmental storytelling: architecture, objects, wear, damage and clutter tell who lives there.
+3. Lighting discipline: deliberate light, realistic shadow and reflection, depth, meaning.
+4. Visual consistency: one art direction (`Documentation/PORCHLIGHT.md`) in every place and asset.
+5. Interaction realism: weight, movement, collision, sound and purpose. Nothing is disposable decoration.
+No placeholder look, no asset-store look, quality over quantity.

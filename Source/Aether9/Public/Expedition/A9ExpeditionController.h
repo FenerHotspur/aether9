@@ -134,6 +134,19 @@ struct FA9StaffOne
 	bool bFirst = true, bThere = false, bMissing = false;
 };
 
+/** Port Halcyon caddesinde giden bir sedan (A9ExpeditionTownCars.cpp). */
+USTRUCT()
+struct FA9TownCar
+{
+	GENERATED_BODY()
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Sound[4];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Lamp[4];
+	double X = 0.0, Roll = 0.0, Was = -1.0;
+	float V = 0.f, Rest = 0.f, Dive = 0.f, Rpm = 700.f, Load = 0.3f, Held = 0.f, Say = 0.f;
+	int32 Id = INDEX_NONE, Gear = 2, Horns = 0;
+	bool bHome = true;
+};
+
 /** Bisikletin hareketli parçaları. */
 USTRUCT()
 struct FA9BikeParts
@@ -494,6 +507,16 @@ private:
 	void TickTown(float Dt);
 	void PutInTown(double X, double Y);
 	bool AtTown() const;
+	void BuildTownCars();
+	void ClearTownCars();
+	void TickTownCars(float Dt);
+	void QuietTownCar(FA9TownCar& C);
+	int32 AddSedan(double X, double Y, double Turn, int32 Paint);
+	UPROPERTY(Transient) TArray<FA9TownCar> TownMove;
+	UPROPERTY(Transient) TObjectPtr<class UInstancedStaticMeshComponent> SedanBody;
+	UPROPERTY(Transient) TObjectPtr<class UInstancedStaticMeshComponent> SedanWheel;
+	UPROPERTY(Transient) TObjectPtr<USceneComponent> TownNose;
+	UPROPERTY(Transient) TObjectPtr<class USpotLightComponent> TownBeam;
 	FString TownText() const;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> TownPart;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UPointLightComponent>> TownLamp;

@@ -1,0 +1,14 @@
+AETHER9 — WORLD-CLASS ASSET & MATERIAL OVERHAUL (sahibin isteği, 26 Aralık 2026 15:23)
+
+Conduct a deep, project-wide visual audit. Find and replace or professionally rebuild every broken, generic, outdated, low-quality, placeholder, drag-and-drop-looking, repetitive or unsuitable asset, texture, material and environment element.
+- Audit every environment: Earth base, city, interiors, roads, buildings, vehicles, spacecraft, launch facilities, Moon and surrounding landscapes.
+- Identify missing textures, low-resolution surfaces, incorrect materials, poor UVs, lighting inconsistencies, repetitive assets and visual imperfections.
+- Source superior, photorealistic 4K UHD assets wherever possible. Prioritize free Fab, Quixel and Epic Games resources.
+- Create original, purpose-built assets and materials whenever existing resources are inadequate. Do not simply swap one generic asset for another.
+- Enforce consistent 1960s–1970s NASA-inspired historical authenticity, realistic scale, believable wear, physical materials and architectural coherence.
+- Improve environmental storytelling, environmental detail, surface variation and visual identity.
+- Optimize every asset for Unreal Engine 5 and RX 560X / Xbox Series S constraints. No unnecessary Nanite or Lumen dependencies.
+- Test assets in their actual in-game locations, not just in previews.
+My additional direction: I want Aether9 to look handcrafted, cinematic, believable and unmistakably premium — not like an asset-store demo or a collection of downloaded packs.
+Work autonomously. Inspect, research, source, create, integrate and validate. Prioritize the worst visual deficiencies first. Never delete working content without a verified replacement. Preserve backups and report any changes that require my approval.
+Final quality benchmark: Half-Life: Alyx, For All Mankind and top-tier AAA environmental art. No shortcuts.
