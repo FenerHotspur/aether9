@@ -6109,3 +6109,4 @@ Motorcycle	Motosiklet
 Throttle	Gaz
 Rear brake	Arka fren
 Gear down / up	Vites küçült / büyüt
+Drive İsmænd	İsmænd'i sür

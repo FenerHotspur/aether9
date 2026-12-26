@@ -189,7 +189,7 @@ class AETHER9_API AA9ExpeditionController : public AActor
 
 public:
 	/** Oyuncunun üste sürebildiği araçlar: 0 minibüs, 1 yakıt tankeri. */
-	static constexpr int32 RideCount = 5;
+	static constexpr int32 RideCount = 6;
 
 	AA9ExpeditionController();
 	virtual void BeginPlay() override;
@@ -869,7 +869,7 @@ private:
 	EA9ExPhase FailedPhase = EA9ExPhase::Preflight;
 	FString FailReason, FailAdvice;
 	float PhaseTime = 0.f;
-	float Clock = 0.f;
+	float Clock = 0.f, ChimeUntil = 0.f;
 	double Warp = 1.0;
 	bool bSpace = false;
 	bool bOnPad = false;

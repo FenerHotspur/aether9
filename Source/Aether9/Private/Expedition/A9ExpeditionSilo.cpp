@@ -298,7 +298,7 @@ void AA9ExpeditionController::TickSiloHatch(float Dt)
 	if (SiloSky) { SiloSky->SetVisibility(Slide > 0.f); SiloSky->SetCustomPrimitiveDataFloat(4, 0.45f + 0.55f * Sun); SiloSky->SetCustomPrimitiveDataFloat(5, Sun); }
 	if (SiloRay) { SiloRay->SetVisibility(Slide > 0.02f && Sun > 0.05f); SiloRay->SetCustomPrimitiveDataFloat(4, Slide); SiloRay->SetCustomPrimitiveDataFloat(5, Sun); }
 	if (SiloDay) { SiloDay->SetIntensity(90000.f * Sky); }
-	for (UPointLightComponent* L : SiloBounce) { if (L) { L->SetIntensity(7000.f * (0.02f + SiloAll) + 9000.f * Sky); } }
+	for (UPointLightComponent* L : SiloBounce) { if (L) { L->SetIntensity(85000.f * (0.02f + SiloAll) + 70000.f * Sky); } }
 	if (SiloLever) { SiloLever->SetRelativeRotation(FRotator(0.0, -(HatchArmA - 90.0), 0.0).Quaternion() * FQuat(FVector::ForwardVector, FMath::DegreesToRadians(-24.0 - 128.0 * (SiloTurn > 0 || (SiloTurn == 0 && SiloOpen > 0.5f) ? 1.0 : 0.0)))); }
 	if (Slide > 0.f && !SiloBirds) { SiloBirds = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_TN_Kus")); }
 	if (SiloBirds) { SiloBirds->SetVolumeMultiplier(FMath::Max(0.20f * Slide * Sun, 0.001f)); SiloBirds->SetPitchMultiplier(0.97f); }

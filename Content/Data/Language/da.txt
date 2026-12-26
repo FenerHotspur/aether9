@@ -6109,3 +6109,4 @@ Motorcycle	Motorcykel
 Throttle	Gas
 Rear brake	Bagbremse
 Gear down / up	Gear ned / op
+Drive İsmænd	Kør İsmænd

@@ -41,7 +41,7 @@ cizim('yildiz',3672,0,420,300,(228,218,190),lambda d,e,k:None,200);I_=Image.new(
 kaz=lambda h,w:cv2.GaussianBlur(rg.normal(0,1,(h,w)).astype('f'),(0,0),sigmaX=26,sigmaY=.7)*.4
 RN=(('ceviz',(98,58,32),100,.1,None),('koyuahsap',(66,40,26),96,.1,None),('mese',(150,104,60),110,.1,None),('beyaz',(226,222,206),110,0,None),('emaye',(222,206,140),84,.15,None),('su_yesili',(122,176,166),70,.15,None),('pirinc',(172,138,74),76,.05,kaz),('krom',(176,180,178),64,0,kaz),('celik',(172,174,170),66,0,kaz),('kahve',(46,28,18),70,0,None),
  ('siyah',(24,24,25),84,0,None),('koyu',(44,44,44),170,0,None),('bej',(206,190,152),90,.1,None),('abajur',(232,214,176),200,0,None),('yesilcam',(34,110,66),66,0,None),('deri',(120,66,34),110,.3,None),('formika',(196,190,166),84,.1,None),('kirmizi',(160,44,34),100,.1,None),('orgu',(150,120,104),245,0,None),('perde',(214,204,180),235,0,None),('camkase',(180,196,190),66,0,None),('kot',(66,86,116),240,.1,None),('hasir',(176,146,92),220,.1,None),('tavan',(228,222,206),215,.0,None))
-for i,(ad,c,p,as_,uz) in enumerate(RN): koy(ad,c,(i%9)*254,960+212*(i//9),250,208,p,as_,.05,uz)
+for i,(ad,c,p,as_,uz) in enumerate(RN): koy(ad,c,(i%9)*254,960+212*(i//9),250,208,p,as_,.018 if ad in('beyaz','tavan') else .05,uz)
 # kitap sırtları gerçek kutu için
 def krk(d,e,k):
     r=np.random.default_rng(4);x=0
@@ -79,11 +79,11 @@ def pencere(c,u,n,w,h,perde=True,cer='ceviz'):                                  
     for a,b,l_,z in((-w/2+.03,-.045,.045,h/2),(w/2-.03,-.045,.045,h/2),(0,-.05,.022,h/2)): kt(a,b,z,l_,.035,h,cer)
     for z,k_ in((.025,.05),(h/2,.055),(h-.025,.05),(h/4,.02),(3*h/4,.02)): kt(0,-.045,z,w,.035,k_,cer)
     if perde:
-        boru([c+u*(-w/2-.24)+n*.075+v*(h+.10),c+u*(w/2+.24)+n*.075+v*(h+.10)],.011,'pirinc',6);nk=30
+        boru([c+u*(-w/2-.24)+n*.075+v*(h+.10),c+u*(w/2+.24)+n*.075+v*(h+.10)],.011,'pirinc',6);nk=44
         for s in(-1,1):
             for i in range(nk):
-                f=lambda j,g:(s*(w/2+.21-g*j/nk),.075+.020*math.sin(j*1.257)+.006*math.sin(j*.71+s));ge=.30+.09*w;(a0,b0),(a1,b1)=f(i,ge),f(i+1,ge);(c0_,d0_),(c1_,d1_)=f(i,ge*1.07),f(i+1,ge*1.07);P=[c+u*c0_+n*d0_*1.1+v*(-.14),c+u*c1_+n*d1_*1.1+v*(-.14),c+u*a1+n*b1+v*(h+.12),c+u*a0+n*b0+v*(h+.12)];uv=[(i/nk,1),((i+1)/nk,1),((i+1)/nk,0),(i/nk,0)]
-                q(P,[bol('tul',*t) for t in uv]);q(P[::-1],[bol('tul',*t) for t in uv[::-1]])
+                f=lambda j,g:(s*(w/2+.21-g*j/nk),.075+.0085*math.sin(j*.785)+.004*math.sin(j*.37+s));ge=.30+.09*w;(a0,b0),(a1,b1)=f(i,ge),f(i+1,ge);(c0_,d0_),(c1_,d1_)=f(i,ge*1.07),f(i+1,ge*1.07);P=[c+u*c0_+n*d0_*1.1+v*(-.14),c+u*c1_+n*d1_*1.1+v*(-.14),c+u*a1+n*b1+v*(h+.12),c+u*a0+n*b0+v*(h+.12)];uv=[(i/nk,1),((i+1)/nk,1),((i+1)/nk,0),(i/nk,0)]
+                q(P,[bol('tul',*t) for t in uv]);q([p_-n*.004 for p_ in P[::-1]],[bol('tul',*t) for t in uv[::-1]])
 # ön duvar (x=X0, odadan bakınca sağ el -Y... u=(0,1,0) normal +X)
 FW=((-3.75,-2.75,.70,2.50),(-.50,.50,0,2.12));duvar((X0,YS,0),(0,1,0),BY-YS,ZT,[(a-YS,b-YS,c,d) for a,b,c,d in FW]);duvar((X0,BY+.1,0),(0,1,0),YL-BY-.1,ZT,[(2.75-BY-.1,3.75-BY-.1,.70,2.50)],'pano',ZT,'pano')
 pencere((X0,-3.25,.70),(0,1,0),(1,0,0),1.0,1.8);pencere((X0,3.25,.70),(0,1,0),(1,0,0),1.0,1.8,False)
@@ -153,7 +153,16 @@ for n,(x,z) in enumerate(((2.35,1.55),(2.95,1.70),(3.55,1.52))):
 # iç kapı: açık duran ön kapı kanadı ve tel kapı (dışarısı görünür), askılık, paspas
 yer(lambda:(ku((0,.46,1.03),(.045,.92,2.06),'mese'),ku((.024,.46,1.50),(.006,.56,.80),'camkase'),tor((.022,.84,1.0),(1,0,0),[(0,.014),(.03,.014),(.034,.03),(.06,.024)],'pirinc',12)),X0+.03,.52,0,-math.radians(78))
 for y in(-.53,.53): ku((X0,y,1.07),(.14,.09,2.14),'ceviz')
-ku((X0,0,2.17),(.14,1.2,.11),'ceviz');ku((.62,0,.008),(.52,.85,.016),'hasir');ku((X0+.02,-1.35,1.62),(.03,.80,.09),'ceviz');[boru([(X0+.03,-1.65+.2*i,1.62),(X0+.10,-1.65+.2*i,1.61),(X0+.11,-1.65+.2*i,1.66)],.007,'pirinc',5) for i in range(4)];ku((X0+.10,-1.05,1.26),(.10,.36,.74),'kot')
+ku((X0,0,2.17),(.14,1.2,.11),'ceviz');ku((.62,0,.008),(.52,.85,.016),'hasir');ku((X0+.02,-1.35,1.62),(.03,.80,.09),'ceviz');[boru([(X0+.03,-1.65+.2*i,1.62),(X0+.10,-1.65+.2*i,1.61),(X0+.11,-1.65+.2*i,1.66)],.007,'pirinc',5) for i in range(4)];None
+# mavi iş ceketi: askıda, omuzdan aşağı kırışır, iki kolu yanda
+def ceket(x,y,z,ad):
+    KS=((.0,.03,.03),(-.035,.10,.045),(-.075,.185,.055),(-.14,.205,.062),(-.30,.190,.066),(-.50,.196,.070),(-.66,.214,.078),(-.76,.222,.080),(-.765,.205,.066));n=26;PP=[]
+    for dz,w_,d_ in KS: PP.append([(x+max(-.085,d_*(1+.16*math.sin(6*2*math.pi*j/n+dz*5)*min(1,-dz*2.2))*math.sin(2*math.pi*j/n)*(1.0 if math.sin(2*math.pi*j/n)>0 else .9)),y+w_*(1+.02*math.sin(5*2*math.pi*j/n+dz*3))*math.cos(2*math.pi*j/n),z+dz) for j in range(n)])
+    for i in range(len(PP)-1):
+        for j in range(n): k=(j+1)%n;q([PP[i+1][j],PP[i+1][k],PP[i][k],PP[i][j]],[bol(ad,(j)/n,(i+1)/9),bol(ad,(j+1)/n,(i+1)/9),bol(ad,(j+1)/n,i/9),bol(ad,j/n,i/9)])
+    for s in(-1,1): boru([(x+.01,y+s*.165,z-.085),(x+.02,y+s*.235,z-.20),(x+.035,y+s*.245,z-.42),(x+.05,y+s*.235,z-.66)],.050,ad,10);boru([(x+.05,y+s*.235,z-.655),(x+.052,y+s*.234,z-.69)],.054,ad,10)
+    boru([(x+.045,y-.055,z-.02),(x+.062,y-.02,z-.07),(x+.064,y,z-.12),(x+.070,y,z-.74)],.006,ad,5)
+ceket(X0+.105,-1.05,1.645,'kot')
 # merdiven: x 3,3 -> 7,1, ara duvara yaslı; altı kapalı
 nb=15
 for i in range(nb): x=3.35+.25*i;z=.197*(i+1);ku((x+.125,BY-.47,z-.018),(.285,.92,.036),'mese');ku((x+.012,BY-.47,z-.115),(.024,.92,.165),'beyaz');ku((x+.125,BY-.92,(z-.03)/2),(.25,.03,z-.03),'siva')

@@ -153,19 +153,23 @@ namespace
 		// Thomas'ın çiftlik traktörü: dört silindirli dizel, 37 kW, 2,7 t, regülatörü 2200 devirde keser (20 km/s). Kabini ve radyosu yok. Ölçü ve model: Tools/a9_ev_traktor.py; ses: a9_traktor_ses.py.
 		{ TEXT("SM_DV_Traktor"), TEXT("Kabin5"), TEXT("Direksiyon5"), TEXT("Vites5"), 2.09, 2700.0, 37000.0, { 11000.0, 15000.0, 9500.0, 6500.0 }, 1.3, 2.6, 48.0, 0.42, 2.95, 1.03,
 			FVector(-2.20, 0.0, 2.30), FVector(-1.72, 0.0, 1.792), FVector(-1.788, 0.105, 1.06), 0.70f,
-			{ DialRpm, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-1.4356, 0.0, 1.6266), FVector(-1.4618, 0.1888, 1.5764), FVector(-1.4384, 0.1105, 1.6212), FVector(-1.4618, -0.1862, 1.5764), FVector(-1.4384, -0.1105, 1.6212) }, { 0.90f, 0.56f, 0.52f, 0.56f, 0.52f }, 1.0, { 1.f, 1.f, 1.f, 1.f, 1.f }, 12.5 } };
+			{ DialRpm, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-1.4356, 0.0, 1.6266), FVector(-1.4618, 0.1888, 1.5764), FVector(-1.4384, 0.1105, 1.6212), FVector(-1.4618, -0.1862, 1.5764), FVector(-1.4384, -0.1105, 1.6212) }, { 0.90f, 0.56f, 0.52f, 0.56f, 0.52f }, 1.0, { 1.f, 1.f, 1.f, 1.f, 1.f }, 12.5 },
+		// İsmænd: 1964 dondurma arabası, altı silindir, 2,9 t. Satış penceresi sağda. Model: Tools/a9_ismaend.py; çanı: a9_ismaend_ses.py.
+		{ TEXT("SM_DV_Ismaend"), TEXT("Kabin6"), TEXT("Direksiyon6"), TEXT("Vites6"), 2.60, 2900.0, 72000.0, { 7200.0, 8400.0, 5400.0, 3400.0 }, 1.75, 3.4, 36.0, 0.83, 3.72, 1.00,
+			FVector(-0.80, 0.42, 1.80), FVector(-0.408, 0.42, 1.305), FVector(-0.512, 0.03, 0.91), 1.f,
+			{ DialSpeed, DialFuel, DialHeat, DialOil, DialAmps }, { FVector(-0.1867, 0.42, 1.2757), FVector(-0.1937, 0.5697, 1.2513), FVector(-0.1722, 0.5302, 1.3263), FVector(-0.1722, 0.3098, 1.3263), FVector(-0.1937, 0.2674, 1.2513) }, { 1.22f, 0.66f, 0.66f, 0.66f, 0.66f }, 1.0, { 1.f, 1.f, 1.f, 1.f, 1.f }, 90.0 } };
 	/** Aracın motoru (0 sıra altı, 1 V8, 2 dizel), kapı ve korna sesi, havalı freni. */
-	constexpr double RideRake[RideN] = { 0.0, 0.0, 0.0, 24.0, 33.5 }, RideDash[RideN] = { 0.0, 0.0, 0.0, 0.0, 27.53 };      // direksiyonun ve gösterge yüzünün yatıklığı, derece
-	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 3, 4 }, RideVoice[RideN] = { 0, 1, 2, 0, 3 };      // ses 3: kapısız, kornasız, radyosuz (traktör)
-	constexpr double RideLow[RideN] = { 600.0, 600.0, 600.0, 600.0, 620.0 }, RideHigh[RideN] = { 3800.0, 3800.0, 2200.0, 3800.0, 2200.0 }, RideBlip[RideN] = { 900.0, 900.0, 500.0, 900.0, 900.0 }, RideGearing[RideN] = { 1.0, 1.0, 0.60, 1.0, 1.85 }, RideShift[RideN] = { 1.0, 1.0, 1.0, 1.0, 0.32 };      // devir aralığı, boşta yükseliş, dişli oranı, vites hızlarının çarpanı
-	constexpr bool RideAir[RideN] = { false, true, true, false, false };
-	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(A9Base::GarageX, A9Base::GarageY - 3.75, 0.05), FVector(221.69, 7616.64, 0.0) };   // kamyonet motor havuzunun orta bölmesinde, burnu yola; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
-	const double RideParkYaw[RideN] = { VanParkYaw, 180.0, -90.0, -90.0, 250.0 };      // otobüs caddedeki durakta, burnu rampa yoluna bakar
-	FVector RideAt[RideN] = { RidePark[0], RidePark[1], RidePark[2], RidePark[3], RidePark[4] };
-	double RideYaw[RideN] = { RideParkYaw[0], RideParkYaw[1], RideParkYaw[2], RideParkYaw[3], RideParkYaw[4] };
+	constexpr double RideRake[RideN] = { 0.0, 0.0, 0.0, 24.0, 33.5, 38.0 }, RideDash[RideN] = { 0.0, 0.0, 0.0, 0.0, 27.53, 16.0 };      // direksiyonun ve gösterge yüzünün yatıklığı, derece
+	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 3, 4, 0 }, RideVoice[RideN] = { 0, 1, 2, 0, 3, 4 };      // ses 3: kapısız, kornasız, radyosuz (traktör); 4: korna yerine dondurmacı çanı
+	constexpr double RideLow[RideN] = { 600.0, 600.0, 600.0, 600.0, 620.0, 600.0 }, RideHigh[RideN] = { 3800.0, 3800.0, 2200.0, 3800.0, 2200.0, 3800.0 }, RideBlip[RideN] = { 900.0, 900.0, 500.0, 900.0, 900.0, 900.0 }, RideGearing[RideN] = { 1.0, 1.0, 0.60, 1.0, 1.85, 1.0 }, RideShift[RideN] = { 1.0, 1.0, 1.0, 1.0, 0.32, 1.0 };      // devir aralığı, boşta yükseliş, dişli oranı, vites hızlarının çarpanı
+	constexpr bool RideAir[RideN] = { false, true, true, false, false, false };
+	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(A9Base::GarageX, A9Base::GarageY - 3.75, 0.05), FVector(221.69, 7616.64, 0.0), FVector(193.9, 12114.0, 0.0) };   // kamyonet motor havuzunun orta bölmesinde, burnu yola; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
+	const double RideParkYaw[RideN] = { VanParkYaw, 180.0, -90.0, -90.0, 250.0, 270.0 };      // otobüs caddedeki durakta, burnu rampa yoluna bakar
+	FVector RideAt[RideN] = { RidePark[0], RidePark[1], RidePark[2], RidePark[3], RidePark[4], RidePark[5] };
+	double RideYaw[RideN] = { RideParkYaw[0], RideParkYaw[1], RideParkYaw[2], RideParkYaw[3], RideParkYaw[4], RideParkYaw[5] };
 	/** Benzin: deponun boyu ve içindeki, litre. Kamyonetinki az kalmıştır (motor havuzunun pompası: A9ExpeditionPump.cpp). */
-	constexpr double TankFull[RideN] = { 57.0, 190.0, 190.0, 68.0, 76.0 };
-	double Tank[RideN] = { 41.0, 118.0, 96.0, 12.0, 52.0 };
+	constexpr double TankFull[RideN] = { 57.0, 190.0, 190.0, 68.0, 76.0, 90.0 };
+	double Tank[RideN] = { 41.0, 118.0, 96.0, 12.0, 52.0, 63.0 };
 	FVector InRideFrame(int32 i, const FVector& L) { return FRotator(0.0, RideYaw[i], 0.0).UnrotateVector(L - RideAt[i]); }
 	bool InAnyRide(const FVector& L, double Grow, int32 Skip = -1)
 	{
@@ -445,9 +449,9 @@ void AA9ExpeditionController::DoorSound()
 {
 	const int32 Kind = RideVoice[RideNow];
 	if (Kind == 3) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Yay_2"), 0.35f, 0.8f); return; }      // yaylı oturak
-	PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_KapiAc_%d"), Kind), 0.7f);
+	PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_KapiAc_%d"), Kind == 4 ? 0 : Kind), 0.7f);
 	FTimerHandle Shut;
-	GetWorldTimerManager().SetTimer(Shut, FTimerDelegate::CreateWeakLambda(this, [this, Kind]() { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_KapiKapa_%d"), Kind), 0.9f); }), 0.78f, false);
+	GetWorldTimerManager().SetTimer(Shut, FTimerDelegate::CreateWeakLambda(this, [this, Kind]() { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_KapiKapa_%d"), Kind == 4 ? 0 : Kind), 0.9f); }), 0.78f, false);
 }
 
 /**
@@ -1431,7 +1435,8 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		if (CarSet && RideVoice[RideNow] != 3 && DriveStart > 0.f && Hit({ EKeys::R, EKeys::Gamepad_FaceButton_Top })) { CarSet->Toggle(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.7f); }
 		if (CarSet && CarSet->IsOn() && Hit({ EKeys::T, EKeys::Gamepad_DPad_Right })) { CarSet->NextPreset(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.8f, 0.8f); }
 		if (Hit({ EKeys::L, EKeys::Gamepad_DPad_Up })) { bHeadlights = !bHeadlights; bHeadlightsAsked = true; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.8f, 0.7f); }
-		if (RideVoice[RideNow] != 3 && Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_%d"), RideVoice[RideNow]), 0.8f); }
+		if (RideVoice[RideNow] == 4) { if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick }) && Clock > ChimeUntil) { ChimeUntil = Clock + 9.2f; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_4"), 0.75f); } }
+		else if (RideVoice[RideNow] != 3 && Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_%d"), RideVoice[RideNow]), 0.8f); }
 		if (FMath::Abs(DriveV) < 0.4 && DriveStart > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { LeaveVan(); }
 		if (UA9PadGuide::Wants(this))
 		{
@@ -1491,7 +1496,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			const FVector At = ToTunnel(WalkAt);
 			const FVector Box = FromTunnel(CabinetAt) - WalkAt;
 			if (NearPump()) { Use = TEXT("Hold: fill the tank"); }
-			else if (RideDoor(At) >= 0) { WarmCab(RideDoor(At)); Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : RideDoor(At) == 3 ? TEXT("Drive the pickup") : TEXT("Drive the tractor"); }
+			else if (RideDoor(At) >= 0) { WarmCab(RideDoor(At)); Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : RideDoor(At) == 3 ? TEXT("Drive the pickup") : RideDoor(At) == 4 ? TEXT("Drive the tractor") : TEXT("Drive İsmænd"); }
 			else if (AtMoto(At)) { Use = MotoFall > 0.f ? TEXT("Lift the motorcycle") : TEXT("Ride the motorcycle"); }
 			else if (AtBike(At)) { Use = TEXT("Ride the bicycle"); }
 			else if (NearSiloSwitch()) { Use = TEXT("Main lights"); }
