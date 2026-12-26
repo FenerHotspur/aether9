@@ -57,7 +57,7 @@ for i,(ad,c,p,as_,uz) in enumerate(RN): koy(ad,c,2 if 0 else (i%5)*254,960+212*(
 cizim('isik',3500,620,300,100,(255,214,140),lambda d,e,k:e.rectangle([0,0,300,100],fill=255),30);cizim('amber',3500,730,300,100,(236,150,54),lambda d,e,k:e.rectangle([0,0,300,100],fill=120),62)
 cizim('cikis',3500,840,300,110,(24,60,40),lambda d,e,k:(d.text((150,55),'EXIT',font=Fk(80),fill=(170,255,190),anchor='mm'),e.text((150,55),'EXIT',font=Fk(80),fill=250,anchor='mm')),120)
 A[:,:,3]=np.where((A[:,:,3]>40)&(A[:,:,3]<62),62,A[:,:,3]);cv2.imwrite(K+'T_BA_Esya.png',A[:2048])
-def bol(ad,a,b,k=2): x,y,w,h=Y[ad];return((x+k+min(max(a,0),1)*(w-2*k))/4096,(y+k+min(max(b,0),1)*(h-2*k))/2048)
+def bol(ad,a,b,k=2): x,y,w,h=Y.get(ad) or Y[dict(kehribar='pirinc').get(ad,'koyu')];return((x+k+min(max(a,0),1)*(w-2*k))/4096,(y+k+min(max(b,0),1)*(h-2*k))/2048)
 exec(h0[h0.index('exec(k0[k0.index("def don(a)")'):h0.index("dose_('terra'")])
 # ---- kabuk
 dose_('karo',(-HX,-HY,0),(1,0,0),(0,1,0),2*HX,2*HY,3.4,1.84);izgara('tavan',(-HX,HY,ZT),(1,0,0),(0,-1,0),2*HX,2*HY,1.2)          # parke: sahibin son zemin listesi bara tahta yazar

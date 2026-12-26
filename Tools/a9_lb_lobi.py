@@ -40,7 +40,7 @@ RN=(('celik',(172,174,170),66,0,kaz),('gri',(118,124,122),120,.15,None),('koyu',
 for i,(ad,c,p,as_,uz) in enumerate(RN): koy(ad,c,(i%9)*254,960+212*(i//9),250,208,p,as_,.05,uz)
 cizim('isik',2296,1400,300,100,(255,248,232),lambda d,e,k:e.rectangle([0,0,300,100],fill=255),30)
 A[:,:,3]=np.where((A[:,:,3]>40)&(A[:,:,3]<62),62,A[:,:,3]);cv2.imwrite(K+'T_LB_Esya.png',A[:2048])
-def bol(ad,a,b,k=2): x,y,w,h=Y[ad];return((x+k+min(max(a,0),1)*(w-2*k))/4096,(y+k+min(max(b,0),1)*(h-2*k))/2048)
+def bol(ad,a,b,k=2): x,y,w,h=Y.get(ad) or Y[dict(kehribar='pirinc').get(ad,'koyu')];return((x+k+min(max(a,0),1)*(w-2*k))/4096,(y+k+min(max(b,0),1)*(h-2*k))/2048)
 # ================================================ geometri
 exec(k0[k0.index("def don(a)"):k0.index("HX,HY,ZT,KT")]);exec(k0[k0.index("def telefon():"):k0.index("def kgt(")]);exec(k0[k0.index("def bardak("):k0.index("def cop(")])
 def dose_(ad,o,u,v,L,H,du,dv,kay=0):                                           # dikdörtgen kareli yüzey; taşan kısım kesilir, doku ölçüsü bozulmaz
