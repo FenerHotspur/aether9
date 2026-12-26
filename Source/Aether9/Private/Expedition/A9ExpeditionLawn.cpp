@@ -89,6 +89,7 @@ void AA9ExpeditionController::TickLawn()
 			bool bGrass = Grows(X, Y, Up);
 			for (int32 k = 0; k < 4 && bGrass; ++k) { bGrass = Grows(X + (k & 1 ? 0.36 : -0.36), Y + (k & 2 ? 0.36 : -0.36), Corner) && FMath::Abs(Corner - Up) < 0.09; }
 			const uint32 H = Mix(At.X, At.Y);
+			LawnFull += bGrass ? 1 : 0;
 			const double High = bGrass ? Tall(X, Y) * (0.88 + 0.24 * ((H >> 8) & 255) / 255.0) : 0.0;
 			const FTransform T(FRotator(0.0, 90.0 * (H & 3), 0.0), FVector(X, -Y, Up - 0.004) * 100.0, bGrass ? FVector(1.04, 1.04, High) : FVector::ZeroVector);
 			Lawn->UpdateInstanceTransform(Id, T, false, false, true);
@@ -96,5 +97,8 @@ void AA9ExpeditionController::TickLawn()
 			Lawn->SetCustomDataValue(Id, 1, static_cast<float>(((H >> 16) & 255) / 255.0), false);
 		}
 	}
-	if (bMoved) { Lawn->MarkRenderStateDirty(); }
+	if (!bMoved) { return; }
+	Lawn->UpdateBounds();      // öbekler sıfır boyla kurulur: sınır burada yenilenmezse ekran kartı bütün çimeni eler
+	Lawn->MarkRenderStateDirty();
+	if (Left > 0 && !bLawnSaid) { bLawnSaid = true; UE_LOG(LogA9Lawn, Display, TEXT("[A9] CIMEN yer %.1f %.1f, dolu obek %d / %d"), Me.X, Me.Y, LawnFull, LawnAll); }
 }

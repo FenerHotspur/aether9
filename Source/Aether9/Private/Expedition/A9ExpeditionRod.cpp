@@ -101,7 +101,9 @@ void AA9ExpeditionController::ShowRod(bool bShow)
 		RodHand[s] = C;
 		FTransform D[FA9HandRig::Bones];
 		FA9HandRig::Solve(RodGrip(s == 1), s == 1, D);
-		for (int32 i = 1; i < FA9HandRig::Bones; ++i) { const FTransform B = C->GetBoneTransformByName(FA9HandRig::BoneName(i), EBoneSpaces::ComponentSpace); C->SetBoneTransformByName(FA9HandRig::BoneName(i), B * D[i], EBoneSpaces::ComponentSpace); }
+		FTransform Rest[FA9HandRig::Bones];      // önce hepsi okunur: üst boğum dönünce alttakinin yeri de değişir, sırayla okunursa parmak iki kez bükülür
+		for (int32 i = 0; i < FA9HandRig::Bones; ++i) { Rest[i] = C->GetBoneTransformByName(FA9HandRig::BoneName(i), EBoneSpaces::ComponentSpace); }
+		for (int32 i = 1; i < FA9HandRig::Bones; ++i) { C->SetBoneTransformByName(FA9HandRig::BoneName(i), Rest[i] * D[i], EBoneSpaces::ComponentSpace); }
 	}
 }
 

@@ -1,8 +1,9 @@
 # Florida 1964-1979 paketi (sahibin, 26 Aralık 2026, 16:54): "adapt these assets to the game. AAA Half-Life Alyx seviyesinde"
-Asıl resimler `asil/` (yalnız bu bilgisayarda). Yazıları `prompts.txt`. 3 numaralı yazının (ateşleme odası) resmi gelmedi.
+Asıl resimler `asil/` (yalnız bu bilgisayarda). Yazıları `prompts.txt`. 3 numaranın (ateşleme odası) iki resmi 16:57'de geldi.
 | No | Resim | Oyunda nerede | Çağ | Durum |
 |---|---|---|---|---|
 | 05 | lokanta_ic | ana caddedeki lokantanın içi | 1969 | yapılıyor |
+| 20, 21 | atesleme_genel, atesleme_konsol | ateşleme odası (Tools/a9_ao_oda.py): konsol yüzü, kulaklık, insan sayısı | 1969 | lokantadan sonra |
 | 19 | insanlar | garson, mühendis, bekçi; hippi teknisyen ve plaj genci 1970'ler | karışık | bekliyor |
 | 15, 09 | motel_neon, motel_gunduz | motel, tabelalar, ıslak cadde | 1964-69 | bekliyor |
 | 04 | carsi | çarşı: berber, eczane, nalbur | 1974 (arabaları hariç uyar) | bekliyor |
