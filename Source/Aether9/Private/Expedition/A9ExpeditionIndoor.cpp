@@ -197,7 +197,7 @@ void AA9ExpeditionController::ClearIndoor()
 	FiringClock = nullptr;
 	HomeAt = -1; HomeLeft = 0.f;
 	for (UA9MediaSet* S : Sets) { if (S) { S->DestroyComponent(); } }
-	Sets.Reset();
+	Sets.Reset(); GarageSet = nullptr;
 	Tuning = -1;
 	if (PaperReader) { PaperReader->Close(); }
 	Papers.Reset(); PaperIs.Reset();
@@ -247,10 +247,32 @@ void AA9ExpeditionController::AskFood()
 	UE_LOG(LogA9Indoor, Display, TEXT("[A9] KAHVALTI alindi"));
 }
 
+void AA9ExpeditionController::TickGarage()
+{
+	const FVector L = InTunnelFrame(WalkAt);
+	const double Far = FVector2D::Distance(FVector2D(L.X, L.Y), FVector2D(A9Base::GarageX, A9Base::GarageY));
+	const bool bWant = Tunnel && Inside < 0 && bWalk && LiftSide < -1 && Far < (GarageSet ? 45.0 : 38.0);
+	if (bWant == (GarageSet != nullptr)) { return; }
+	if (!bWant)
+	{
+		if (Tuning >= 0) { Tuning = -1; }
+		Sets.Remove(GarageSet); GarageSet->DestroyComponent(); GarageSet = nullptr;
+		return;
+	}
+	GarageSet = NewObject<UA9MediaSet>(this);
+	GarageSet->SetupAttachment(Tunnel);
+	GarageSet->SetRelativeTransform(FTransform(FRotator(0.0, -264.0, 0.0), IndoorUe(FVector(A9Base::GarageX - 5.55, A9Base::GarageY + 5.33, 0.95))));
+	GarageSet->RegisterComponent();
+	GarageSet->Build(false, true, 880.0, 0, FMath::Lerp(1.f, 0.72f, Dawn));     // orta dalga, New York
+	GarageSet->SetOn(true);
+	Sets.Add(GarageSet);
+	UE_LOG(LogA9Indoor, Display, TEXT("[A9] GARAJ radyosu kuruldu, %.0f m"), Far);
+}
+
 int32 AA9ExpeditionController::NearSet() const
 {
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
-	if (Inside < 0 || !PC || !PC->PlayerCameraManager) { return -1; }
+	if ((Inside < 0 && !GarageSet) || bDriving || !PC || !PC->PlayerCameraManager) { return -1; }
 	const FVector Eye = PC->PlayerCameraManager->GetCameraLocation(), Look = PC->PlayerCameraManager->GetCameraRotation().Vector();
 	int32 Best = -1; double Dot = 0.90;
 	for (int32 i = 0; i < Sets.Num(); ++i)
@@ -443,6 +465,7 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 void AA9ExpeditionController::TickIndoor(float Dt)
 {
 	const FVector Me = InTunnelFrame(WalkAt);
+	TickGarage();
 	if (Inside >= 0) { TickIndoorCrew(Dt); }
 	if (IndoorMove > 0.f)
 	{

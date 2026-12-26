@@ -568,6 +568,14 @@ void AA9ExpeditionController::BuildSite()
 			const FVector2D VanSpot = MouthAt + FVector2D(115.5, -44.0).GetRotated(260.0);
 			AddMesh(FString(EdMesh) + TEXT("SM_TN_Van"), Site, FTransform(FRotator(0.0, 350.0, 0.0), FVector(VanSpot, 0.13 + A9Base::GroundUp(115.5, 44.0)) * 100.0), true);
 		}
+		{
+			// MOTOR HAVUZU GARAJI (Tools/a9_mh_garaj.py): güney bağlantı yolunun kenarı. İçi önceden hesaplı ışıkla görünür (kanal 1), kabuğu üssün ışığındadır ve gölgeyi o düşürür. Kapısı yoktur: araçla girilir.
+			const FTransform T(FRotator(0.0, 260.0, 0.0), FVector(FVector2D(MouthAt + FVector2D(A9Base::GarageX, -A9Base::GarageY).GetRotated(260.0)), 0.15) * 100.0);
+			if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_MH_Oda"), Site, T, false)) { C->SetLightingChannels(false, true, false); C->SetCastShadow(false); C->SetCullDistance(14000.f); }
+			else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK MODEL: SM_MH_Oda")); }
+			if (UStaticMeshComponent* C = AddMesh(FString(EdMesh) + TEXT("SM_MH_Dis"), Site, T, false)) { C->SetCastShadow(true); }
+			else { UE_LOG(LogA9Expedition, Error, TEXT("[A9] EKSIK MODEL: SM_MH_Dis")); }
+		}
 		Place(TEXT("Bahce"), 107.0, 74.0, 0.12, 0.0);                         // mola bahçesi: hangar kapısından ilk görülen renk (Tools/a9_dv_renk.py)
 		Place(TEXT("Borular"), 109.0, 90.0, 0.12, 0.0);
 		Place(TEXT("Durak"), 38.9, 50.0, 0.12, -90.0);                       // servis otobüsünün durağı (Tools/a9_dv_otobus.py)

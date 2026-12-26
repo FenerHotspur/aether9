@@ -51,6 +51,7 @@ namespace A9Base
 		if (X < -90.0) { return InSilo(X, Y) ? SiloUp(X, Y) : 0.0; }
 		if (Indoors() && IndoorNear(X, Y)) { return IndoorUp(X, Y); }
 		if (InTrail(X, Y)) { return TrailUp(X, Y); }
+		if (InGarage(X, Y)) { return 0.03; }
 		const double G = PlainUp(X, Y);
 		if (!ByLake(X, Y)) { return G; }
 		if (OnDock(X, Y)) { return FMath::Lerp(G, 0.18, FMath::Clamp((X - 55.7) / 0.5, 0.0, 1.0)); }
@@ -149,8 +150,8 @@ namespace
 	/** Aracın motoru (0 sıra altı, 1 V8, 2 dizel), kapı ve korna sesi, havalı freni. */
 	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 1 }, RideVoice[RideN] = { 0, 1, 2, 0 };
 	constexpr bool RideAir[RideN] = { false, true, true, false };
-	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(62.0, 129.9, 0.02) };   // kamyonet yatakhanenin önünde; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
-	const double RideParkYaw[RideN] = { VanParkYaw, 180.0, -90.0, 180.0 };      // otobüs caddedeki durakta, burnu rampa yoluna bakar
+	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(A9Base::GarageX, A9Base::GarageY - 3.75, 0.05) };   // kamyonet motor havuzunun orta bölmesinde, burnu yola; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
+	const double RideParkYaw[RideN] = { VanParkYaw, 180.0, -90.0, -90.0 };      // otobüs caddedeki durakta, burnu rampa yoluna bakar
 	FVector RideAt[RideN] = { RidePark[0], RidePark[1], RidePark[2], RidePark[3] };
 	double RideYaw[RideN] = { RideParkYaw[0], RideParkYaw[1], RideParkYaw[2], RideParkYaw[3] };
 	FVector InRideFrame(int32 i, const FVector& L) { return FRotator(0.0, RideYaw[i], 0.0).UnrotateVector(L - RideAt[i]); }
@@ -183,6 +184,9 @@ namespace
 		{ 75.0, 104.0, 18.1, 12.1 }, { 81.0, 89.2, 5.8, 2.9 }, { 72.7, 86.5, 1.8, 1.4 }, { 89.3, 86.5, 1.8, 1.4 }, { 58.0, 87.4, 1.2, 1.2 }, { 64.0, 87.4, 1.2, 1.2 }, { 70.0, 87.4, 1.2, 1.2 },                                              // görev kontrol
 		{ 65.5, -20.0, 1.3, 2.2 }, { 86.2, -20.0, 1.0, 1.5 }, { 73.0, -15.0, 0.6, 0.6 }, { 73.4, -23.6, 0.6, 0.6 }, { 59.5, -28.0, 0.5, 0.4 }, { 65.2, -6.2, 0.1, 0.6 },                                                                   // basın yeri
 		{ 69.0, 24.0, 7.6, 11.5 }, { 59.5, 28.0, 1.0, 0.95 },                                                                                                                                                                            // gölet, mola masası
+		{ 84.0, -32.95, 9.75, 0.15 }, { 74.3, -38.75, 0.15, 5.9 }, { 93.7, -38.75, 0.15, 5.9 }, { 74.85, -44.75, 0.50, 0.45 }, { 80.8, -44.75, 0.95, 0.45 }, { 87.2, -44.75, 0.95, 0.45 }, { 93.15, -44.75, 0.50, 0.45 }, { 80.8, -44.2, 0.20, 0.30 }, { 87.2, -44.2, 0.20, 0.30 },      // motor havuzu garajı: duvarlar, kepenk araları, direkler
+		{ 77.1, -33.62, 2.15, 0.55 }, { 79.75, -33.42, 0.38, 0.32 }, { 82.05, -33.46, 1.14, 0.30 }, { 84.75, -33.5, 0.85, 0.42 }, { 85.95, -33.45, 0.40, 0.42 }, { 92.5, -33.65, 0.85, 0.60 }, { 92.98, -34.22, 0.32, 0.32 }, { 91.72, -33.4, 0.22, 0.24 }, { 74.85, -37.55, 0.38, 0.72 }, { 92.98, -38.4, 0.40, 0.72 }, { 93.2, -39.55, 0.26, 0.28 },
+		{ 77.5, -40.45, 0.62, 0.42 }, { 80.45, -39.15, 0.32, 0.48 }, { 86.75, -36.95, 0.62, 0.40 }, { 87.65, -36.1, 0.34, 0.24 }, { 88.55, -35.35, 0.55, 0.34 },      // motor ayağı, takım arabası, kriko, sehpalar, yatar tahta
 		{ 62.0, -42.0, 1.6, 1.6 }, { 92.0, -62.0, 4.0, 4.0 }, { 68.0, -62.0, 8.4, 5.9 },                                                                                                                                                   // izleme istasyonu
 		{ 106.0, 34.0, 0.35, 20.0 }, { 134.0, 34.0, 0.35, 20.0 }, { 109.4, 53.6, 3.65, 0.65 }, { 130.6, 53.6, 3.65, 0.65 }, { 107.8, 13.9, 1.95, 0.35 }, { 123.8, 13.9, 10.4, 0.35 }, { 111.6, 10.7, 2.0, 0.2 }, { 109.6, 12.3, 0.15, 1.8 }, { 113.6, 12.3, 0.15, 1.8 },      // Hangar B
 		{ 118.7, 32.8, 1.55, 1.55 }, { 125.5, 36.35, 1.25, 2.95 }, { 115.5, 45.45, 1.35, 2.5 },                                                                                                                                                                          // bakımdaki araçlar
@@ -211,7 +215,7 @@ namespace
 	bool InYard(const FVector& L) { return L.X >= 4.0 && L.X < (L.Y > 50.0 ? 172.0 : 135.6) && L.Y > -73.0 && L.Y < 193.0; }
 	/** Göl kıyısı ve iskele: suya ancak ayak bileğine kadar girilir. */
 	bool LakeWalk(const FVector& L) { return A9Base::ByLake(L.X, L.Y) && (A9Base::OnDock(L.X, L.Y) || A9Base::Shore(L.X, L.Y) > -0.7) && !InBlock(L, 66.55, -105.05, 0.05, 0.05, 0.42) && !InBlock(L, 66.35, -104.43, 0.18, 0.27, 0.12) && !InBlock(L, 54.9, -97.8, 0.10, 0.62, 0.25); }
-	bool OnRoad(const FVector& L) { return (L.Y > -2.9 && L.Y < 4.2) || (L.X > 43.6 && L.X < 50.9) || (L.X > 51.0 && L.X < 96.0 && L.Y > 46.0 && L.Y < 83.0) || (L.X > 50.0 && L.X < 122.5 && L.Y > 121.0 && L.Y < 134.0) || (L.X > 95.5 && L.X < 102.5 && L.Y > -52.5 && L.Y < 0.0) || FVector::Dist2D(L, FVector(128.3, 124.5, 0.0)) < 8.7 || (L.X > 50.0 && L.X < 96.0 && L.Y > -52.0 && L.Y < -46.5) || FVector::Dist2D(L, FVector(47.25, 184.0, 0.0)) < 10.6 || (L.X > 103.0 && L.X < 172.0 && L.Y > 55.0 && L.Y < 90.0); }
+	bool OnRoad(const FVector& L) { return A9Base::InGarage(L.X, L.Y) || (L.X > 74.0 && L.X < 94.0 && L.Y > -46.8 && L.Y < -44.0) || (L.Y > -2.9 && L.Y < 4.2) || (L.X > 43.6 && L.X < 50.9) || (L.X > 51.0 && L.X < 96.0 && L.Y > 46.0 && L.Y < 83.0) || (L.X > 50.0 && L.X < 122.5 && L.Y > 121.0 && L.Y < 134.0) || (L.X > 95.5 && L.X < 102.5 && L.Y > -52.5 && L.Y < 0.0) || FVector::Dist2D(L, FVector(128.3, 124.5, 0.0)) < 8.7 || (L.X > 50.0 && L.X < 96.0 && L.Y > -52.0 && L.Y < -46.5) || FVector::Dist2D(L, FVector(47.25, 184.0, 0.0)) < 10.6 || (L.X > 103.0 && L.X < 172.0 && L.Y > 55.0 && L.Y < 90.0); }
 	const FVector AlarmPost(5.0, -20.62, 28.56);       // güverte korkuluğunun önünde
 	TAutoConsoleVariable<int32> CVarWalk(TEXT("a9.RampaYuruyus"), 1, TEXT("Seferden önce rampada yürüyüş: 0 kapalı, 1 açık."));
 	FVector Out(const FVector& P) { return FVector(P.X, -P.Y, P.Z); }
@@ -238,6 +242,7 @@ namespace
 	}
 }
 
+bool A9Base::InGarage(double X, double Y) { return FMath::Abs(X - GarageX) < 9.6 && FMath::Abs(Y - GarageY) < 5.75; }
 bool A9Base::WalkOpen(double X, double Y) { return Allowed(FromTunnel(FVector(X, Y, 0.0)), -2); }
 FVector A9Base::ToBase(const FVector& P) { return ToTunnel(P); }
 FVector A9Base::FromBase(const FVector& L) { return FromTunnel(L); }
@@ -340,7 +345,7 @@ FString A9Base::WalkGaps()
 	{
 		FWalkFlood F(-2, true, 1.0, 172.0, -73.0, 193.0, 0.15); F.Fill(HangarStart.X, HangarStart.Y);
 		struct FSpot { const TCHAR* N; double X, Y; };
-		const FSpot Spots[] = { { TEXT("tünel ağzı"), 3.0, 1.0 }, { TEXT("minibüs"), VanPark.X, VanPark.Y }, { TEXT("tanker"), RidePark[1].X, RidePark[1].Y }, { TEXT("kamyonet"), RidePark[3].X, RidePark[3].Y }, { TEXT("hangar kapısı"), 121.0, 56.0 }, { TEXT("görev kontrol"), 57.0, 104.0 }, { TEXT("hava alanı"), 130.0, 150.0 }, { TEXT("basın yeri"), 70.0, -12.0 }, { TEXT("ev 1"), 38.0, 84.0 }, { TEXT("ev 4"), 38.0, 144.0 } };
+		const FSpot Spots[] = { { TEXT("tünel ağzı"), 3.0, 1.0 }, { TEXT("minibüs"), VanPark.X, VanPark.Y }, { TEXT("tanker"), RidePark[1].X, RidePark[1].Y }, { TEXT("kamyonet"), RidePark[3].X, RidePark[3].Y }, { TEXT("hangar kapısı"), 121.0, 56.0 }, { TEXT("görev kontrol"), 57.0, 104.0 }, { TEXT("hava alanı"), 130.0, 150.0 }, { TEXT("basın yeri"), 70.0, -12.0 }, { TEXT("garaj"), 82.0, -35.6 }, { TEXT("garajın koltuğu"), 91.6, -38.4 }, { TEXT("ev 1"), 38.0, 84.0 }, { TEXT("ev 4"), 38.0, 144.0 } };
 		for (const FSpot& S : Spots) { if (!F.Reached(S.X, S.Y, 3.2)) { Note(S.N, TEXT("ULAŞILAMIYOR")); } }
 		Note(TEXT("açık alan"), F.Islands(1.5));
 	}
@@ -732,7 +737,7 @@ void AA9ExpeditionController::TickTraffic(float Dt)
 	TickPassing(Want < Free * 0.5, Dt);
 }
 
-bool AA9ExpeditionController::UnderRoof() const { return bWalk && ((LiftSide > 0 && ToArm(WalkAt).X > 9.45) || IsIndoors()); }
+bool AA9ExpeditionController::UnderRoof() const { return bWalk && ((LiftSide > 0 && ToArm(WalkAt).X > 9.45) || IsIndoors() || (LiftSide < -1 && A9Base::InGarage(ToTunnel(WalkAt).X, ToTunnel(WalkAt).Y))); }
 
 bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 0; }
 bool AA9ExpeditionController::NearBike() const { return bWalk && LiftSide < -1 && !bDriving && !bCrane && AtBike(ToTunnel(WalkAt)); }
@@ -761,6 +766,7 @@ A9Acoustics::ERoom AA9ExpeditionController::WalkRoom() const
 	if (L.X < -52.4) { return ERoom::Briefing; }
 	if (L.X < -34.3) { return ERoom::Hall; }
 	if (L.X < -1.0) { return ERoom::Tunnel; }
+	if (A9Base::InGarage(L.X, L.Y)) { return ERoom::Tunnel; }                   // garaj: sac duvar, sert zemin; tünele yakın çınlar
 	return In(L, 105.5, 134.5, 13.5, 53.6) ? ERoom::Hangar : ERoom::None;
 }
 

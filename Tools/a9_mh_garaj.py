@@ -1,4 +1,4 @@
-# MOTOR HAVUZU GARAJI: basın alanının arkasında, güney bağlantı yolunun kenarında (sahibin medya paketi, resim 34'ten esin; çizim bizimdir) -> Paket/Garaj/{SM_MH_Dis.fbx,T_MH_Esya.png,T_DV_Garaj.png} + /tmp/t/mh.blend
+# MOTOR HAVUZU GARAJI: basın alanının arkasında, güney bağlantı yolunun kenarında (sahibin medya paketi, resim 34'ten esin; çizim bizimdir) -> Paket/Garaj/{SM_MH_Dis.fbx,T_MH_Esya.png}, Paket/Dis/T_DV_Garaj.png + /tmp/t/mh.blend
 #   python3 Tools/a9_mh_garaj.py;  python3 Tools/a9_oda_pisir.py mh pisir      Kendi ekseni = tünel ekseni, metre: +X roket, +Y kuzey; sıfır zeminin ortası (84, -38,75). Kepenkler -Y'de, yola bakar. 19,2 x 11,5 m.
 k0=open('/home/claude/aether9/Tools/a9_ao_oda.py',encoding='utf-8').read();exec(k0[:k0.index("# ------------------------------------------------ konsol yüzleri")].replace("Paket/Atesleme/","Paket/Garaj/"))
 exec(k0[k0.index("def saat(ad,sa,dk):"):k0.index("for i,(n_,sa,dk)")]);exec(k0[k0.index("def yuzey(ad"):k0.index("n1=lambda")]);ELI=lambda z:ImageFont.truetype(next(f for f in('/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf') if os.path.exists(f)),z)
@@ -228,7 +228,7 @@ cizim('yavas',0,720,300,200,(222,222,206),tb((('5 MPH',.38,62),('SOUND HORN',.76
 bt=np.float32((140,150,152))[None,None]*(1+.05*ncd(500,500,40)+.04*ncd(500,500,1.2)+.03*ncd(500,500,8))[...,None];bt[:3]*=.6;bt[:,:3]*=.6;[cv2.ellipse(bt,(int(rg.uniform(60,440)),int(rg.uniform(60,440))),(int(rg.uniform(8,34)),int(rg.uniform(8,24))),0,0,360,(96,102,104),-1,cv2.LINE_AA) for _ in range(5)];yuzey('beton',304,720,500,500,cv2.GaussianBlur(bt,(0,0),.9),200)
 cizim('cam',808,720,360,120,(44,56,64),lambda d,e,k:[d.polygon([(x,120),(x+50,0),(x+80,0),(x+30,120)],fill=(74,90,98)) for x in(20,150,280)],60)
 for i,(ad,c,p,as_) in enumerate((('kiris',(92,102,100),160,.35),('sari',(212,158,30),130,.6),('koyu',(56,62,64),150,.4),('beyaz',(222,218,204),130,.3),('siyah',(30,30,31),160,0),('serit',(212,158,30),130,0),('kirmizi',(158,34,24),120,.5),('celik',(150,152,148),110,.1))): koy(ad,c,(i%8)*254,1230,250,250,p,as_,.06,(lambda h,w:np.where((np.mgrid[:h,:w].sum(0)//42)%2==0,0,-.86).astype('f')) if ad=='serit' else None)
-cv2.imwrite(K+'T_DV_Garaj.png',A)
+cv2.imwrite('/home/claude/aether9/Kaynak_Varliklar/Paket/Dis/T_DV_Garaj.png',A)
 def bol(ad,a,b,k=2): x,y,w,h=Y[ad];return((x+k+min(max(a,0),1)*(w-2*k))/2048,(y+k+min(max(b,0),1)*(h-2*k))/2048)
 govde(True);E=.42;cd=lambda y:cz(y)+.10
 for sy in(1,-1):                                                           # çatı, saçak, oluk

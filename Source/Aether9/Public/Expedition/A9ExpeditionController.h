@@ -54,6 +54,9 @@ namespace A9Base
 	constexpr double SiloFloor = -30.0;       // SILO-4'ün zemini, m
 	/** Park yerinden kalkamayan araçlar; boşsa hepsi serbest. */
 	FString StuckRides();
+	/** Motor havuzu garajı: zeminin ortası, tünel ekseninde (m). Tools/a9_mh_garaj.py ile aynı. */
+	constexpr double GarageX = 84.0, GarageY = -38.75;
+	bool InGarage(double X, double Y);
 	/** Hareketli kaynağın duyulan frekans oranı; yaklaşma hızı m/s, uzaklaşırken eksi. */
 	double Doppler(double Closing);
 	FVector VanSpot();                         // sürülen aracın tünel eksenindeki yeri, m
@@ -485,6 +488,9 @@ private:
 	void CallHome();
 	/** Bakılan, eriştiği radyo ya da televizyon; yoksa -1. */
 	int32 NearSet() const;
+	/** Garajın tezgâhındaki radyo: yaklaşınca kurulur, uzaklaşınca kalkar. */
+	void TickGarage();
+	UPROPERTY(Transient) TObjectPtr<class UA9MediaSet> GarageSet;
 	bool HandSets(float Dt);
 	/** Bakılan, eriştiği gazete; yoksa -1. */
 	int32 NearPaper() const;
