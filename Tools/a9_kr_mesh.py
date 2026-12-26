@@ -13,8 +13,10 @@ exec(s_[s_.index('def duvar('):s_.index('\nN=5')]);exec(s_[s_.index('def boru(')
 A=lambda x,y,w,h,k=2:[((x+k)/2048,(y+h-k)/2048),((x+w-k)/2048,(y+h-k)/2048),((x+w-k)/2048,(y+k)/2048),((x+k)/2048,(y+k)/2048)]   # atlas yeri: sol alt, sağ alt, sağ üst, sol üst
 Lx=X1-X0;N=5
 duvar(X0,X1,N,lambda x,t:(x,YL,H*(1-t)),lambda x,t:((x-X0)/3.04,t),'KR_Duvar',1);duvar(X0,X1,N,lambda x,t:(x,YR,H*t),lambda x,t:(-(x-X0+.8)/3.04,1-t),'KR_Duvar',1)
-duvar(X0,X1,N,lambda x,t:(x,YR+(YL-YR)*t,0),lambda x,t:((x-X0)/5.72,1-t),'KR_Yol',1);duvar(X0,X1,N,lambda x,t:(x,YL-(YL-YR)*t,H),lambda x,t:((x-X0)/3.9,t*.8),'TN_Tavan',1)
-for i in range(11): kutu((X0+.8+i*1.62,YC,H-.09),(.16,YL-YR,.18),'TN_Tavan',I,[(0,.3),(.8,.3),(.8,.22),(0,.22)])
+duvar(X0,X1,N,lambda x,t:(x,YR+(YL-YR)*t,0),lambda x,t:((x-X0)/5.72,1-t),'KR_Yol',1);duvar(X0,X1,N,lambda x,t:(x,YL-(YL-YR)*t,H),lambda x,t:((x-X0)/3.9,t*.8),'KR_Esya',1);TV_=len(U)
+for k_ in range(TV_-N,TV_):
+    P_=V[4*k_:4*k_+4] if 0 else [V[j] for j in F[k_]];x_=min(p[0] for p in P_);U[k_]=[((1722+312*(YL-p[1])/(YL-YR))/2048,(8 if p[0]<=x_+1e-6 else 888)/2048) for p in P_]
+for i in range(11): kutu((X0+.8+i*1.62,YC,H-.09),(.16,YL-YR,.18),'KR_Esya',I,[(1730/2048,20/2048),(1730/2048,880/2048),(1790/2048,880/2048),(1790/2048,20/2048)])
 # uçlar: arkada kapalı duvar ve kapı; önde kapı boşluğu y .56..1.64, z 0..2.16 (tünelin arka duvarı da burada)
 KY0,KY1,KH=.56,1.64,2.16
 def delik(x,n,m,y0,y1,h,uvk=3.04,c=I):
@@ -31,8 +33,8 @@ q([(X0,YL,0),(X0,YR,0),(X0,YR,H),(X0,YL,H)][::-1],[(1.05,0),(0,0),(0,1),(1.05,1)
 DU=lambda i:[((i+u)/3,v) for u,v in((.004,.998),(.996,.998),(.996,.002),(.004,.002))]
 def yankapi(x,y,n,i):                                                    # n: +1 sağ duvar (yüzü +y), -1 sol duvar
     w,h,d=1.12,2.24,.05;a=[(x+n*w/2,y+n*d,0),(x-n*w/2,y+n*d,0),(x-n*w/2,y+n*d,h),(x+n*w/2,y+n*d,h)];q(a,DU(i),'KR_Kapi',I)
-    for k in(-1,1): xx=x+k*w/2;q([(xx,y,0),(xx,y+n*d,0),(xx,y+n*d,h),(xx,y,h)],[(0,1),(.02,1),(.02,0),(0,0)],'KR_Celik',I)
-    q([(x-w/2,y,h),(x+w/2,y,h),(x+w/2,y+n*d,h),(x-w/2,y+n*d,h)],[(0,1),(.02,1),(.02,0),(0,0)],'KR_Celik',I)
+    for k in(-1,1): xx=x+k*w/2;P=[(xx,y,0),(xx,y+n*d,0),(xx,y+n*d,h),(xx,y,h)];q(P if k*n>0 else P[::-1],[(0,1),(.02,1),(.02,0),(0,0)],'KR_Celik',I)
+    q([(x-w/2,y,h),(x+w/2,y,h),(x+w/2,y+n*d,h),(x-w/2,y+n*d,h)][::1 if n>0 else -1],[(0,1),(.02,1),(.02,0),(0,0)],'KR_Celik',I)
 yankapi(-43.6,YL,-1,1);yankapi(-46.2,YR,1,2);yankapi(-38.6,YR,1,1)
 b_=len(V);q([(X0+.05,YC-.56,0),(X0+.05,YC+.56,0),(X0+.05,YC+.56,2.24),(X0+.05,YC-.56,2.24)],[(u,v) for u,v in[((1+.996)/3,.998),((1+.004)/3,.998),((1+.004)/3,.002),((1+.996)/3,.002)]][::-1] if 0 else [((2-.004)/3-.0,.998) if 0 else (1.004/3,.998),(1.996/3,.998),(1.996/3,.002),(1.004/3,.002)],'KR_Kapi',I)
 # levhalar: sol duvar, oyuncu +x'e yürürken okur
@@ -40,6 +42,11 @@ def levha(c,w,h,uv,n,d=.018,m='KR_Esya'):
     x,y,z=c;p=lambda k,l,o:(x+n*k*w/2,y+n*o,z+l*h/2);q([p(1,-1,d),p(-1,-1,d),p(-1,1,d),p(1,1,d)],uv,m,I)
     q([p(1,1,d),p(-1,1,d),p(-1,1,0),p(1,1,0)],[(.6,.2)]*4,'KR_Celik',I);q([p(-1,-1,d),p(-1,-1,0),p(-1,1,0),p(-1,1,d)],[(.6,.2)]*4,'KR_Celik',I);q([p(1,-1,0),p(1,-1,d),p(1,1,d),p(1,1,0)],[(.6,.2)]*4,'KR_Celik',I);q([p(1,-1,0),p(-1,-1,0),p(-1,-1,d),p(1,-1,d)],[(.6,.2)]*4,'KR_Celik',I)
 for i in range(3): levha((-47.6,YL,1.86-i*.275),.98,.255,A(0,i*270,1000,265),-1)
+# sarı şablon yön yazısı: duvarın kendi parçasıdır, derzleri oturur; kırmızı telefon
+y_=YL-.003;x_=X0+3*3.04;q([(x_,y_,1.42),(x_+1.2,y_,1.42),(x_+1.2,y_,2.10),(x_,y_,2.10)],A(884,1364,440,263,1),'KR_Esya',I)
+levha((-45.3,YL,1.80),.34,.20,A(884,1630,200,120),-1);kutu((-45.3,YL-.045,1.42),(.19,.09,.27),'KR_Kirmizi');kutu((-45.3,YL-.10,1.36),(.10,.02,.10),'KR_Koyu');boru((-45.37,YL-.125,1.50),(-45.23,YL-.125,1.50),.020,'KR_Kirmizi',10);[(boru((-45.3+o,YL-.125,1.50),(-45.3+o,YL-.085,1.50),.028,'KR_Kirmizi',12)) for o in(-.075,.075)]
+for i in range(14): t0,t1=i/14,(i+1)/14;g_=lambda t:(-45.375+.03*math.sin(t*44),YL-.10+.0*t+.02*math.cos(t*44),1.48-.42*math.sin(t*math.pi*.86));boru(g_(t0),g_(t1),.006,'KR_Koyu',5)
+kutu((-45.3,YL-.012,2.28),(.03,.024,.9),'KR_Celik')
 # yangın dolabı (sağ), elektrik panosu (sol), yan yüzleriyle
 def dolap(c,w,h,d,on,yan,n):
     x,y,z=c;p=lambda k,l,o:(x+n*k*w/2,y+n*o*d,z+l*h);q([p(1,0,1),p(-1,0,1),p(-1,1,1),p(1,1,1)],on,'KR_Esya',I)
@@ -67,7 +74,7 @@ for y,z in((2.62,2.30),(1.66,2.66),(1.60,2.60),(-.44,2.70),(-.44,2.64)): boru((X
 KN=A(1340,1624,700,420)
 for i in range(10):
     x0,x1=X0+i*Lx/10,X0+(i+1)*Lx/10;y0,y1,z0,z1=-.34,.26,2.42,2.82
-    q([(x1,y1,z0),(x0,y1,z0),(x0,y1,z1),(x1,y1,z1)],KN,'KR_Esya',I);yu=[(1350/2048,1690/2048),(1350/2048,1650/2048),(1500/2048,1650/2048),(1500/2048,1690/2048)]
+    q([(x1,y1,z0),(x0,y1,z0),(x0,y1,z1),(x1,y1,z1)],KN,'KR_Esya',I);yu=[(1348/2048,1680/2048),(1470/2048,1680/2048),(1470/2048,2036/2048),(1348/2048,2036/2048)]
     q([(x0,y0,z0),(x0,y1,z0),(x1,y1,z0),(x1,y0,z0)],yu,'KR_Esya',I);kutu((x1-.02,(y0+y1)/2,(z0+z1)/2),(.045,y1-y0+.05,z1-z0+.05),'KR_Celik')
 # floresan: sac gövde, iki tüp, zincir, tel kafes
 for lx in LX:

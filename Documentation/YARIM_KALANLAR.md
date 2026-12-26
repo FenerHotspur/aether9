@@ -1,0 +1,53 @@
+# Yarım kalan işler: tek liste
+Tarama: 26 Aralık 2026, 04:45. Kaynak: `ACIK_ISLER.md`, belgelerdeki açık satırlar, kod taraması (aranan sınıf ya da ad yoksa "kodda yok" yazar), v41'in paketli testi, resimleri ve ölçümü. Bu liste eski listelerin üstündedir.
+Durum: **sürüyor**, **yazıldı** (oyunda görülmedi), **yarım**, **kodda yok**, **sahipte**.
+
+## 1. Dünya üssü ve silo (önce bunlar)
+| # | İş | Durum |
+|---|---|---|
+| 1 | Hangar B'nin yaşayan duvarları, roket motoru, dokunulan aletler, renkli borular | yazıldı |
+| 2 | Yeraltı koridoru: krem ve turkuaz briket, yön yazıları, telefon, krem tavan | sürüyor |
+| 3 | Silo-4: sandık yere değmiyor, ayrıntı ve hikâye az | yarım |
+| 4 | Yönetim binasının siyah girişi, gölgede kalan karanlık duvarlar | yazıldı |
+| 5 | Çalışanların konuşması; Thomas'ın yeni sözleri | yazıldı |
+| 6 | Çalışan yüzleri yakından bulanık | yarım |
+| 7 | Bahçe ve renkli borular; evlere begonvil, renkli bisikletler | yazıldı, kalanı yok |
+| 8 | Ateşleme odası, elektronik laboratuvarı, ofis ve arşiv, yemekhane, revir, bilgisayar odası | kodda yok |
+| 9 | Yatakhane, banyo, müze, yakıt istasyonu, güvenlik kulübesi, radar tarlası | kodda yok (radar çanağı var) |
+| 10 | Otobüs: sürülebilir, içi dışı, durak | kodda yok |
+| 11 | Montaj binası, ambulans, kamyonet | kodda yok |
+| 12 | Yaşayan hava: kar ve yağmur kalkışta var; gün içinde değişen hava | yarım |
+
+## 2. Görevler
+| # | İş | Durum |
+|---|---|---|
+| 13 | Apollo 1: yangın ve kapak hesabı var, kabin ve oynanış yok | yarım |
+| 14 | Challenger ve Columbia | kodda yalnız adlar |
+| 15 | 21 kişilik anıt: 17 portre var; Sovyet mürettebatın dördü için hak gerekiyor | yarım |
+| 16 | Tarihî görev ekranının altında sefer başlığı görünüyor | hata |
+| 17 | Uzay seyrüseferi (camda ışık çizgisi, isteğe bağlı burun hizalama), onaylı plan | kodda yok |
+| 18 | HELIOS Güneş görüntüsü, dışarıdan arkadaş getirme, kuyruklu yıldızın dönüşü | kodda yok |
+| 19 | Mars girişi, ısı kalkanı ve frenleme aşamaları; Mars Odyssey'nin 210 günü | yarım |
+| 20 | 1957 Zarya-1 bölümünün tamamı, ikinci iniş bölgesi, güneş tutulması | yarım |
+| 21 | Baygınlıktan uyanış sesi, sınır alarmı, dönüşte kullanım | yarım |
+
+## 3. Altyapı
+| # | İş | Durum |
+|---|---|---|
+| 22 | Bellek: üs 611, tünel 630, istasyon 504, rampa 489, kalkış 485, gemi içi 454 MB (hedef 450) | hata |
+| 23 | 50 ms üstü takılma: menü, üs, kalkış birer kez | hata |
+| 24 | Her açılışta 67-75 gölgelendirici önceden hazırlanmamış | hata |
+| 25 | Tuş atama, yazı boyu, renk körlüğü seçenekleri | kodda yok |
+| 26 | Shipping derlemesi, deneme komutlarının çıkarılması | kodda yok |
+| 27 | Steam modülü | kodda yok; uygulama numarası sahipte |
+| 28 | Dil: eski bölümlerin çevirisi, anadili olan birinin okuması | yarım |
+| 29 | Mobil depo anahtarı herkese açık ayarda; oyun kullanmıyor | hata |
+| 30 | Yükleme perdesi, bekleyen doku yokken de sonuna kadar bekliyor | hata |
+| 31 | Görev tabletinde altı düğme yalnız resim | yarım |
+| 32 | Site ve geliştirme defteri 25 Aralık akşamından beri işlenmedi | yarım |
+
+## 4. Yalnız sahibinin yapabileceği
+Gerçek kumandayla deneme; bir insanın baştan sona oynaması; Steam hesabı ve ücreti; ID@Xbox için kayıtlı işletme; dört portrenin ve radyo istasyonlarının izni; Danca ve Türkçeyi okuyacak kişi; ithaf adları; "mekik sesi uğultu mu, çınlama mı, çıtırtı mı" sorusu; serbest konuşma kararı.
+
+## Sıra
+1-5, 16, 29-30; v42 paketi. Sonra 22-24 ve 32. Sonra 8 (ateşleme odası), 10, 13, 17, 25.
