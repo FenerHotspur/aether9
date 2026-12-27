@@ -52,7 +52,7 @@ float3 r=a*w.x+b*w.y+c*w.z+d*w.w;return max(r*(.80+.28*g1+.16*g2),0.);""",wp=wp,
     dal='float2 p=wp.xy*.01;float ya=saturate(1.-length(wp-cam)/60000.);float2 e=0.;float2 y[5]={float2(.9,.43),float2(-.5,.86),float2(.2,-.98),float2(-.97,-.2),float2(.7,-.71)};float l[5]={7.3,4.1,2.3,1.1,.53};float a[5]={.030,.028,.024,.018,.012};for(int i=0;i<5;i++){float k=6.283/l[i];float f=dot(p,y[i])*k-t*sqrt(9.81*k);e+=y[i]*k*l[i]*a[i]*.16*cos(f);}float3 n=normalize(float3(-e*ya,1.));'
     m.cik(m.h(dal+'return n;',wp=wp,cam=cam,t=tm),'MP_NORMAL') if False else None
     m.cik(m.h('return float3(.020,.060,.068);',wp=wp),'MP_BASE_COLOR')
-    m.cik(m.h(HAVA.replace('nw.z','1.')+dal+'float3 v=normalize(cam-wp);float fr=.02+.98*pow(1.-saturate(dot(n,v)),5.);float3 r=reflect(-v,n);float3 gk=lerp(float3(.62,.72,.82),float3(.16,.33,.66),saturate(r.z*1.6));float3 su=lerp(float3(.055,.165,.170),float3(.030,.095,.130),smoothstep(0.,40000.,wp.x-100000.));float pa=pow(saturate(dot(r,normalize(SunDir.xyz))),420.)*9.;return ((su*(1.-fr)+gk*fr+pa*float3(1.,.94,.82))*T+pus*(1.-T)*.92)*lerp(1.,.06,Safak.x)*Nit.x;',wp=wp,cam=cam,t=tm,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR');m.bit();MS=m.m
+    m.cik(m.h(HAVA.replace('nw.z','1.')+dal+'float3 v=normalize(cam-wp);float fr=.02+.62*pow(1.-saturate(dot(n,v)),4.);float3 r=reflect(-v,n);float3 gk=lerp(float3(.46,.60,.74),float3(.14,.30,.60),saturate(r.z*2.2));float3 su=lerp(float3(.055,.165,.170),float3(.030,.095,.130),smoothstep(0.,40000.,wp.x-100000.));float pa=pow(saturate(dot(r,normalize(SunDir.xyz))),420.)*9.;return ((su*(1.-fr)+gk*fr+pa*float3(1.,.94,.82))*T+pus*(1.-T)*.92)*lerp(1.,.06,Safak.x)*Nit.x;',wp=wp,cam=cam,t=tm,mp=('Nit','Safak','SunDir')),'MP_EMISSIVE_COLOR');m.bit();MS=m.m
 @adim('Yol malzemeleri')
 def _():
     global MY
@@ -141,7 +141,7 @@ def koy(yol,x,y,z=0.,yaw=0.,ad=None,s=1.,mal=None,carp=True):
     a.set_actor_label(ad or yol.split('/')[-1]);c=a.static_mesh_component;c.set_mobility(unreal.ComponentMobility.STATIC)
     if s!=1.: a.set_actor_scale3d(unreal.Vector(s,s,1.))
     if mal: c.set_material(0,mal)
-    if not carp: c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    if not carp: c.set_collision_profile_name('NoCollision');c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION);a.set_actor_enable_collision(False)      # yalnız ilki kaydedilmiyordu: oyuncu denizin üstünde yürüyordu (27 Aralık, fl2b)
     return a
 def kati(yol):      # gerçek üçgenleri çarpışma olan kopya: asıl varlığa dokunulmaz; yalnız geometri çoğalır, dokular ve malzemeler ortaktır
     ad=yol.split('/')[-1];y='/Game/Florida/Modeller/'+ad
