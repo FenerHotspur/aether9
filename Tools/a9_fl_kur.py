@@ -11,25 +11,37 @@ MPC=unreal.load_asset('/Game/Aether9/EarthReturn/Data/MPC_EarthReturn')         
 HAR='/Game/Florida/Maps/L_A9_Florida';KF=P+'Kaynak_Varliklar/Florida/';ESK='/Game/Aether9/EarthSide/';ea=unreal.get_editor_subsystem(unreal.EditorActorSubsystem);le=unreal.get_editor_subsystem(unreal.LevelEditorSubsystem);ue=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 cmd=lambda c: unreal.SystemLibrary.execute_console_command(ue.get_editor_world(),c)
 GUNES=75000.                                                                       # eski dünyanın güneşi (A9_Demo_Kokpit.umap dosyasından okundu)
+DEPO=dict(Kum=('Downtown_West/Textures/Ground_Landscape/T_sand_albedo','Downtown_West/Textures/Ground_Landscape/T_sand_normal'),Yaprak=('RuralAustralia/Landscape/Textures/T_Ground_Leaves_01_CA','RuralAustralia/Landscape/Textures/T_Ground_Leaves_01_NA'),KuruOt=('RuralAustralia/Landscape/Textures/T_Ground_Grass_01_CA','RuralAustralia/Landscape/Textures/T_Ground_Grass_01_NA'),Cim=('Downtown_West/Textures/Ground_Landscape/T_ground_tile_grass_alive_a_albedo','Downtown_West/Textures/Ground_Landscape/T_ground_tile_grass_alive_a_normal'))
+def zemin_dokusu(ad,i):      # deponun dokusu değişmez: 2048'lik kopyası /Game/Florida/Zemin içinde durur (GitHub'a gitmez)
+    y='/Game/Florida/Zemin/T_FL_%s_%s'%(ad,'CN'[i])
+    if not eal.does_asset_exist(y):
+        if not eal.duplicate_asset('/Game/'+DEPO[ad][i],y): raise RuntimeError('depo dokusu yok '+DEPO[ad][i])
+        o=eal.load_asset(y);o.set_editor_property('max_texture_size',2048);o.set_editor_property('virtual_texture_streaming',False);eal.save_loaded_asset(o,False)
+    o=eal.load_asset(y);R.setdefault('zemin_doku',{})[ad+'CN'[i]]='%s srgb %s'%(o.get_editor_property('compression_settings'),o.get_editor_property('srgb'));return o
 @adim('Zemin malzemesi')
 def _():
     global MZ,MS
-    t=iceri(KF+'T_FL_Maske.png','Textures','T_FL_Maske')
-    for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_BC7,compression_no_alpha=True,max_texture_size=2048,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): t.set_editor_property(k,v)
-    eal.save_loaded_asset(t);T_={n:eal.load_asset(ESK+'Textures/T_EV_'+n) for n in('Cim','Saman','Cakil')}
-    for n,v in T_.items():
-        if not v: raise RuntimeError('doku yok '+n)
-    m=Mat('M_FL_Zemin','Materials');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS')
-    def uvd(tex,bol): 
-        s=m.n('TextureSample',texture=tex);u=m.h('return wp.xy/%.1f;'%bol,unreal.CustomMaterialOutputType.CMOT_FLOAT2,wp=wp);mel.connect_material_expressions(u,'',s,'UVs');return s
+    t=iceri(KF+'T_FL_Zemin.png','Textures','T_FL_Zemin')
+    for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_BC7,max_texture_size=2048,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t)
+    m=Mat('M_FL_Zemin','Materials');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');W=unreal.SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS
+    def orn(tex,bol,don,nor):
+        ty=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR if tex.get_editor_property('srgb') else (unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL if tex.get_editor_property('compression_settings')==unreal.TextureCompressionSettings.TC_NORMALMAP else unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+        s=m.n('TextureSample',texture=tex,sampler_source=W,sampler_type=ty);c_,s_=__import__('math').cos(don),__import__('math').sin(don)
+        u=m.h('return float2(wp.x*%.4f-wp.y*%.4f,wp.x*%.4f+wp.y*%.4f)/%.1f;'%(c_,s_,s_,c_,bol),unreal.CustomMaterialOutputType.CMOT_FLOAT2,wp=wp);mel.connect_material_expressions(u,'',s,'UVs');return (s,'RGBA')
     mk=m.n('TextureSample',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR);u=m.h('return (wp.xy*.01-float2(-700.,-1500.))/2017.;',unreal.CustomMaterialOutputType.CMOT_FLOAT2,wp=wp);mel.connect_material_expressions(u,'',mk,'UVs')
-    s1,s2,s3,s4,s5=uvd(T_['Cim'],310.),uvd(T_['Cim'],1370.),uvd(T_['Saman'],420.),uvd(T_['Cakil'],340.),uvd(T_['Cakil'],1810.)
-    c=m.h(GUR+"""float g1=q.b(float3(wp.xy*.00042,1.)),g2=q.b(float3(wp.xy*.0031,4.)),g3=q.n(float3(wp.xy*.021,9.));float uz=saturate(length(wp-cam)/9000.);
-float3 ci=lerp(a.rgb,b.rgb*1.05,.25+.55*uz)*float3(1.70,1.78,1.22)*(.72+.56*g2);ci=lerp(ci,dot(ci,float3(.4,.4,.4))*float3(1.35,1.12,.62),smoothstep(.52,.74,g1*.7+g3*.3)*(1.-.65*k.g)*.75);ci*=lerp(1.,float3(.86,1.04,.80),k.g*.6);
-float3 ku=s.rgb*float3(1.10,1.02,.70)*(.70+.5*g2);ci=lerp(ci,ku,saturate(k.b*smoothstep(.38,.62,g2*.6+g3*.4))*.8);
-float3 to=lerp(d.rgb,e.rgb,uz*.6)*float3(1.02,.94,.78)*(.80+.3*g2);ci=lerp(ci,to,smoothstep(.30,.62,k.r+(g3-.5)*.45));
-float z=wp.z*.01;float kum=max(smoothstep(-.35,-.75,z+(g2-.5)*.5),smoothstep(90000.,93500.,wp.x+(g2-.5)*2600.));float3 su=lerp(d.rgb,e.rgb,.5);su=dot(su,.3333)*float3(1.62,1.50,1.26)*(.86+.22*g2);su*=lerp(1.,.62,smoothstep(-.75,-1.15,z));ci=lerp(ci,su,saturate(kum));return max(ci,0.);""",wp=wp,cam=cam,a=(s1,'RGBA'),b=(s2,'RGBA'),s=(s3,'RGBA'),d=(s4,'RGBA'),e=(s5,'RGBA'),k=(mk,'RGB'))
-    m.cik(c,'MP_BASE_COLOR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.92),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.06),'MP_SPECULAR')
+    # w: yaprak, kuru ot, çim, kum ağırlığı (maske 1976 ortofotosundan; karenin dışında yükseklikten)
+    w=m.h(GUR+"""float2 p=wp.xy*.01;float z=wp.z*.01;float g1=q.b(float3(p*.021,1.)),g2=q.b(float3(p*.13,4.)),g3=q.b(float3(p*1.1,9.));float2 d=max(float2(-700.,-1500.)-p,p-float2(1316.,516.));float dis=smoothstep(-6.,30.,max(d.x,d.y));
+float4 m=lerp(k,float4(0.,smoothstep(.40,.60,g1),0.,smoothstep(.60,.40,g1)),dis);float n=(g2*.6+g3*.4-.5);float kum=max(smoothstep(.25,.75,m.b+n*.9),smoothstep(-.15,-.55,z+n*.7));
+float of=smoothstep(.30,.70,m.g+n*.8);float isl=smoothstep(.2,.8,m.r+n*.5);float ac=smoothstep(.62,.80,g2*.55+g3*.45+g1*.12)*(1.-isl);kum=max(kum,ac*lerp(.75,.45,of));
+float cim=saturate(smoothstep(.42,.66,g1+n*.4)*.85+isl);float4 w=float4(of,(1.-of)*(1.-cim),(1.-of)*cim,0.)*(1.-kum);w.w=kum;return w/max(dot(w,1.),.001);""",unreal.CustomMaterialOutputType.CMOT_FLOAT4,wp=wp,k=(mk,'RGBA'))
+    T_={k:(zemin_dokusu(k,0),zemin_dokusu(k,1)) for k in DEPO};OL=dict(Yaprak=(300.,.3),KuruOt=(340.,1.1),Cim=(230.,.7),Kum=(260.,.2));SR=('Yaprak','KuruOt','Cim','Kum');A={k:orn(T_[k][0],OL[k][0],OL[k][1],0) for k in SR};B={k:orn(T_[k][0],OL[k][0]*5.3,OL[k][1]+1.9,0) for k in SR};NO={k:orn(T_[k][1],OL[k][0],0.,1) for k in SR}
+    c=m.h(GUR+"""float2 p=wp.xy*.01;float z=wp.z*.01;float uz=smoothstep(6.,60.,length(wp-cam)*.01);float g1=q.b(float3(p*.012,21.)),g2=q.b(float3(p*.09,24.));float3 a=lerp(a1.rgb,a2.rgb,.2+.6*uz),b=lerp(b1.rgb,b2.rgb,.2+.6*uz),c=lerp(c1.rgb,c2.rgb,.2+.6*uz),d=lerp(d1.rgb,d2.rgb,.15+.5*uz);
+#define L(x) dot(x,float3(.3,.59,.11))
+a=lerp(L(a).xxx,a,.55)*float3(1.02,.98,.88);b=lerp(L(b).xxx,b,.6)*float3(1.10,1.10,.80);c=lerp(L(c).xxx,c,.8)*float3(1.18,1.05,.78);d=lerp(L(d).xxx*1.06,d,.45)*float3(1.05,1.,.90);d*=lerp(1.,.60,smoothstep(-.55,-1.05,z));
+float3 r=a*w.x+b*w.y+c*w.z+d*w.w;return max(r*(.80+.28*g1+.16*g2),0.);""",wp=wp,cam=cam,w=w,a1=A['Yaprak'],a2=B['Yaprak'],b1=A['KuruOt'],b2=B['KuruOt'],c1=A['Cim'],c2=B['Cim'],d1=A['Kum'],d2=B['Kum'])
+    no=m.h("""float uz=saturate(1.-length(wp-cam)/6000.);float2 n=a.xy*w.x+b.xy*w.y+c.xy*w.z+d.xy*w.w*.8;return normalize(float3(n*uz*.9,1.));""",wp=wp,cam=cam,w=w,**{h_:(m.h('return %s;'%('k.xyz*2.-1.' if T_[k][1].get_editor_property('compression_settings')!=unreal.TextureCompressionSettings.TC_NORMALMAP else 'k.xyz'),k=NO[k])) for h_,k in zip('abcd',SR)})
+    m.cik(no,'MP_NORMAL');m.cik(c,'MP_BASE_COLOR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return lerp(.93,.42,w.w*smoothstep(-.70,-1.10,wp.z*.01));',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,w=w),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.10),'MP_SPECULAR')
     m.cik(m.h(HAVA+'am=lerp(float3(.44,.47,.44)*(.55+.45*nw.z),float3(.030,.040,.070),Safak.x);return (c*(am+float3(.15,.14,.06)*(1.-Safak.x))*T+pus*(1.-T)*.92)*Nit.x;',c=c,wp=wp,cam=cam,nw=nw,mp=('Nit','Safak')),'MP_EMISSIVE_COLOR');m.bit();MZ=m.m
     m=Mat('M_FL_Su','Materials',two_sided=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');tm=m.n('Time')
     m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.12),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.35),'MP_SPECULAR')
@@ -41,7 +53,8 @@ D=dict(faz=0,bek=0.)
 def kur1():
     if eal.does_asset_exist(HAR): R['not']='harita vardi, yeniden kuruluyor';unreal.EditorLoadingAndSavingUtils.new_blank_map(False);eal.delete_directory('/Game/Florida/Maps')
     ok=le.new_level(HAR,True);R['harita']=bool(ok);w=ue.get_editor_world();R['dunya']=w.get_path_name()
-    cmd('a9.FlArazi %sarazi.r16 2017 -70000 -150000 15 %s'%(KF,MZ.get_path_name()))
+    cmd('a9.FlArazi %sarazi.r16 2017 -70000 -150000 15 %s Arazi 100'%(KF,MZ.get_path_name()))
+    cmd('a9.FlArazi %scevre.r16 1009 %d %d 15 %s Cevre 1008'%(KF,-70000-404*1008,-150000-404*1008,MZ.get_path_name()))      # ölçülmüş çevre: 10 km, 10 m aralık; kare kenarında dikişsiz
 def koy(yol,x,y,z=0.,yaw=0.,ad=None,s=1.,mal=None,carp=True):
     o=eal.load_asset(yol);a=ea.spawn_actor_from_object(o,unreal.Vector(x*100.,y*100.,z*100.),unreal.Rotator(0.,0.,yaw))
     if not a: R['hata'].append('konamadi '+yol);return None
@@ -61,18 +74,14 @@ def kati(yol):      # gerçek üçgenleri çarpışma olan kopya: asıl varlığ
 def kur2():
     s=ea.spawn_actor_from_class(unreal.DirectionalLight,unreal.Vector(0,0,20000),unreal.Rotator(0.,-56.,35.));c=s.light_component;c.set_mobility(unreal.ComponentMobility.MOVABLE);c.set_intensity(GUNES);c.set_light_color(unreal.LinearColor(1.,.94,.83,1.));s.set_actor_label('Gunes')
     for k,v in dict(dynamic_shadow_distance_movable_light=11000.,dynamic_shadow_cascades=3,cascade_distribution_exponent=3.,contact_shadow_length=.035).items(): c.set_editor_property(k,v)
-    PL='/Engine/BasicShapes/Plane';koy(PL,308.,-492.,-1.2,ad='Deniz',s=90.,mal=MS,carp=False)
+    PL='/Engine/BasicShapes/Plane';koy(PL,308.,-492.,-1.2,ad='Deniz',s=400.,mal=MS,carp=False)
     M=ESK+'Meshes/'
-    YO=kati(M+'SM_EV_Yol');n=0;y=66.
-    while y>-1236.: koy(YO,47.25,y,.0,ad='Yol_%03d'%n);y-=24.;n+=1
-    R['yol']=n
-    ps=ea.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(4300.,-20000.,150.),unreal.Rotator(0.,0.,-90.));ps.set_actor_label('Baslangic')
-    for r,x,y,yaw in((3,50.5,-206.,-90.),(0,43.6,-176.,-90.),(8,43.6,-160.,-90.)):
-        a=ea.spawn_actor_from_class(unreal.A9Car,unreal.Vector(x*100.,y*100.,150.),unreal.Rotator(0.,0.,yaw));a.set_editor_property('ride',r);a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_%d'%r)
-    if os.path.exists(P+'Saved/a9_fl_sinama.txt'):      # 1. aşama sınaması: ışığı önceden pişmiş üç yapı World Partition haritasında; 2. aşamada kaldırılır
-        import struct;_h=open(KF+'arazi.r16','rb').read();yz=lambda x,y:(struct.unpack_from('<H',_h,2*(int(y+1500)*2017+int(x+700)))[0]-32768)/128.*.15
-        for n,x,y,yaw in(('SM_DV_EvA',84.,-214.,0.),('SM_MH_Oda',84.,-248.,0.),('SM_BA_Oda',84.,-276.,0.)): koy(M+n,x,y,yz(x,y)+.12,yaw,'Sinama_'+n)
-        R['sinama']=[round(yz(84.,y),2) for y in(-214.,-248.,-276.)]
+    import struct;_h=open(KF+'arazi.r16','rb').read();yz=lambda x,y:(struct.unpack_from('<H',_h,2*(int(round(y+1500))*2017+int(round(x+700))))[0]-32768)/128.*.15
+    for a in ea.get_all_level_actors():      # arazi hep yüklü kalır: uzakta delik açılmaz, basılan yer hep katıdır
+        if isinstance(a,unreal.LandscapeStreamingProxy): a.set_editor_property('is_spatially_loaded',False)
+    BX,BY=62.,70.;ps=ea.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(BX*100.,BY*100.,(yz(BX,BY)+1.2)*100.),unreal.Rotator(0.,0.,0.));ps.set_actor_label('Baslangic');R['baslangic']=[BX,BY,round(yz(BX,BY),2)]
+    for r,x,y,yaw in((3,70.,76.,0.),(0,70.,84.,0.),(8,70.,96.,0.)):
+        a=ea.spawn_actor_from_class(unreal.A9Car,unreal.Vector(x*100.,y*100.,(yz(x,y)+1.)*100.),unreal.Rotator(0.,0.,yaw));a.set_editor_property('ride',r);a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_%d'%r)
     ws=ue.get_editor_world().get_world_settings();ws.set_editor_property('default_game_mode',unreal.A9FloridaMode);ws.set_editor_property('force_no_precomputed_lighting',True);ws.set_editor_property('kill_z',-100000.)
 def arazi_var(): return any(isinstance(a,unreal.LandscapeStreamingProxy) for a in ea.get_all_level_actors())
 def tik(dt):
@@ -84,7 +93,7 @@ def adimla(dt):
     try:
         D['bek']-=min(dt,.1)      # uzun bir karede adımlar üst üste binmesin
         if D['bek']>0: return
-        if D['faz']==1 and not arazi_var():
+        if D['faz']==1 and sum(isinstance(a,unreal.LandscapeStreamingProxy) for a in ea.get_all_level_actors())<D.get('en',65):
             D['say']=D.get('say',0)+1;D['bek']=1.
             if D['say']>240: raise RuntimeError('arazi kurulmadi')
             return

@@ -1,4 +1,4 @@
-// A9Land.cpp : yeni haritanın arazisini kurar (yalnız editörde). a9.FlArazi <yükseklik.r16> <kenar> <x cm> <y cm> <z ölçeği> <malzeme yolu>
+// A9Land.cpp : yeni haritanın arazisini kurar (yalnız editörde). a9.FlArazi <yükseklik.r16> <kenar> <x cm> <y cm> <z ölçeği> <malzeme yolu> [ad] [nokta aralığı cm]
 // Yükseklik dosyası 16 bit, satır satır (y, x); 32768 sıfır metredir. Bileşen 2 × 63 dörtgen. Arazi World Partition ızgarasına bölünür.
 
 #if WITH_EDITOR
@@ -22,19 +22,20 @@ namespace
 		UWorld* World = GEditor ? GEditor->GetEditorWorldContext().World() : nullptr;
 		if (!World || A.Num() < 6) { UE_LOG(LogA9Land, Error, TEXT("[A9] ARAZI: dünya ya da sayı eksik (%d)"), A.Num()); return; }
 		const int32 N = FCString::Atoi(*A[1]);
+		const double Gap = A.Num() > 7 ? FCString::Atod(*A[7]) : 100.0;
 		TArray<uint8> Raw;
 		if (!FFileHelper::LoadFileToArray(Raw, *A[0]) || Raw.Num() != N * N * 2 || (N - 1) % 126 != 0) { UE_LOG(LogA9Land, Error, TEXT("[A9] ARAZI: dosya bozuk %s, %d bayt"), *A[0], Raw.Num()); return; }
 		TArray<uint16> High; High.SetNumUninitialized(N * N); FMemory::Memcpy(High.GetData(), Raw.GetData(), Raw.Num());
 		ALandscape* Land = World->SpawnActor<ALandscape>(FVector(FCString::Atod(*A[2]), FCString::Atod(*A[3]), 0.0), FRotator::ZeroRotator);
 		if (!Land) { UE_LOG(LogA9Land, Error, TEXT("[A9] ARAZI: kurulamadı")); return; }
 		Land->LandscapeMaterial = LoadObject<UMaterialInterface>(nullptr, *A[5]);
-		Land->SetActorRelativeScale3D(FVector(100.0, 100.0, FCString::Atod(*A[4])));
+		Land->SetActorRelativeScale3D(FVector(Gap, Gap, FCString::Atod(*A[4])));
 		TMap<FGuid, TArray<uint16>> Heights; Heights.Add(FGuid(), MoveTemp(High));
 		TMap<FGuid, TArray<FLandscapeImportLayerInfo>> Layers; Layers.Add(FGuid(), TArray<FLandscapeImportLayerInfo>());
 		Land->Import(FGuid::NewGuid(), 0, 0, N - 1, N - 1, 2, 63, Heights, TEXT(""), Layers, ELandscapeImportAlphamapType::Additive, TArrayView<const FLandscapeLayer>());
 		ULandscapeInfo* Info = Land->GetLandscapeInfo();
 		if (!Info) { UE_LOG(LogA9Land, Error, TEXT("[A9] ARAZI: bilgi yok")); return; }
-		Land->SetActorLabel(TEXT("Arazi"));
+		Land->SetActorLabel(A.Num() > 6 ? A[6] : FString(TEXT("Arazi")));
 		Info->UpdateLayerInfoMap(Land);
 		if (ULandscapeSubsystem* S = World->GetSubsystem<ULandscapeSubsystem>(); S && S->IsGridBased()) { S->ChangeGridSize(Info, 2); }
 		Land->ForceUpdateLayersContent();

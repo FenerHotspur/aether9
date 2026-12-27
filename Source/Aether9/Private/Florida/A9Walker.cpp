@@ -371,6 +371,22 @@ namespace
 		}
 		else if (A[0] == TEXT("bak")) { PC->SetControlRotation(FRotator(F(2), F(1), 0.0)); }
 		else if (A[0] == TEXT("kullan")) { if (AA9Walker* X = Cast<AA9Walker>(P)) { X->Use(); } else if (AA9Car* C = Cast<AA9Car>(P)) { C->Leave(); } }
+		else if (A[0] == TEXT("tara"))      // bütün harita ve 500 m çevresi: 5 m aralıkla zemin var mı, yürünemeyecek kadar dik yer nerede
+		{
+			int32 Points = 0, Holes = 0, Steep = 0, Wet = 0; FString Where; FCollisionQueryParams Q(NAME_None, true, P);
+			for (double Y = -2000.0; Y <= 1016.0; Y += 5.0)
+			{
+				for (double X = -1200.0; X <= 1816.0; X += 5.0)
+				{
+					FHitResult H; ++Points;
+					const bool bHit = W->LineTraceSingleByChannel(H, FVector(X * 100.0, Y * 100.0, 9000.0), FVector(X * 100.0, Y * 100.0, -9000.0), ECC_Pawn, Q);
+					if (!bHit || H.ImpactPoint.Z < -2000.0) { if (++Holes <= 6) { Where += FString::Printf(TEXT(" delik(%.0f,%.0f)"), X, Y); } }
+					else if (H.ImpactPoint.Z < -120.0) { ++Wet; }
+					else if (H.ImpactNormal.Z < 0.71) { if (++Steep <= 12) { Where += FString::Printf(TEXT(" dik(%.0f,%.0f)"), X, Y); } }
+				}
+			}
+			UE_LOG(LogA9Florida, Display, TEXT("[A9] FL TARAMA: %d nokta, %d delik, %d dik, %d su altinda;%s"), Points, Holes, Steep, Wet, *Where);
+		}
 		FString Said;
 		if (const AA9Walker* X = Cast<AA9Walker>(PC->GetPawn())) { Said = X->Report(); } else if (const AA9Car* C = Cast<AA9Car>(PC->GetPawn())) { Said = C->Report(); }
 		UE_LOG(LogA9Florida, Display, TEXT("[A9] FL %s: %s"), *A[0], *Said);
