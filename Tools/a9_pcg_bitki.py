@@ -1,0 +1,69 @@
+# PCG DENEMESİNİN modelleri ve malzemeleri: a9_fl_kur.py (-A9FLDeneme) çağırır. Asıl modeller değişmez: kopyaları /Game/Florida/Deneme/Bitki altındadır; hepsi Florida'nın tek göğünden ışık alır (isikla).
+import json as j_
+F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;SST=unreal.MaterialSamplerType;DB='/Game/Florida/Deneme/Bitki/';KLB='Deneme/Bitki';CP='/Game/CityPark/';sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+def orn(o):
+    q=str(o.get_editor_property('compression_settings'));return SST.SAMPLERTYPE_COLOR if o.get_editor_property('srgb') else SST.SAMPLERTYPE_MASKS if 'MASKS' in q else SST.SAMPLERTYPE_GRAYSCALE if 'GRAYSCALE' in q else SST.SAMPLERTYPE_NORMAL if 'NORMALMAP' in q else SST.SAMPLERTYPE_LINEAR_COLOR
+def yk_(y):
+    o=eal.load_asset(y)
+    if not o: raise RuntimeError('varlik yok '+y)
+    return o
+MB_={}
+def yaprak(ad,renk,ton=(1.,1.,1.),kes='s.a*1.2',op=None,ic='saturate(.25+.75*lp.z/60.)',boy=200.,salla=5.,sari=0.,gec=.7,ek='1.'):      # iki yüzü ışık alan, kesik kenarlı yaprak; ic: gövdeye yakın yaprak gölgede
+    if ad in MB_: return MB_[ad]
+    m=MatF('M_FLD_'+ad,KLB,blend_mode=unreal.BlendMode.BLEND_MASKED,two_sided=True,shading_model=unreal.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE,used_with_instanced_static_meshes=True,tangent_space_normal=False)
+    t=yk_(renk);s=m.n('TextureSample',texture=t,sampler_type=orn(t));wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');lp=m.n('LocalPosition');tm=m.n('Time');ra=m.n('PerInstanceRandom');g=dict(s=(s,'RGBA'))
+    if op: o=yk_(op);q=m.n('TextureSample',texture=o,sampler_type=orn(o));g['o']=(q,'RGB')
+    c=m.h('float3 c=s.rgb*float3(%g,%g,%g);float l=dot(c,float3(.33,.45,.22));c=lerp(c,l*float3(1.10,1.02,.62),%g*(.5+ra));return c*(.84+.32*ra);'%(*ton,sari),s=(s,'RGBA'),ra=ra)
+    m.cik(m.h('return float3(0.,0.,1.);'),'MP_NORMAL');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.7),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.16),'MP_SPECULAR');m.cik(m.h('return %s;'%kes,F1,**g),'MP_OPACITY_MASK')
+    m.cik(m.h('return c*float3(1.05,1.08,.45)*%g*exp(-length(wp-cam)/bl2.z);'%gec,c=c,wp=wp,cam=cam),'MP_SUBSURFACE_COLOR')
+    isikla(m,c,wp,cam,m.h('return float3(0.,0.,.8);'),yan='am*=lerp(.34,1.,%s);'%ic,lp=lp)
+    m.cik(m.h('float h=saturate(lp.z/%g);float e=(.35+.45*sin(t*.23+p.x*.0004+p.y*.0003)+.30)*gr.w*1.5;float a=sin(t*.9+p.x*.002+p.y*.0016)*.6+sin(t*2.3+p.y*.006)*.25;float ti=sin(t*7.3+p.x*.05+p.z*.07)*.14;return float3(a+ti,a*.6-ti,-abs(a)*.08)*h*h*%g*e;'%(boy,salla),t=tm,p=wp,lp=lp),'MP_WORLD_POSITION_OFFSET');m.bit();eal.save_loaded_asset(m.m,False);MB_[ad]=m.m;return m.m
+def sert(ad,renk=None,ton=(1.,1.,1.),puruz=.85,dip=0.,boy=0.,salla=0.,kod=None,yan=''):      # gövde, taş, direk: opak
+    if ad in MB_: return MB_[ad]
+    m=MatF('M_FLD_'+ad,KLB,used_with_instanced_static_meshes=True,two_sided=bool(boy));wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS');lp=m.n('LocalPosition');ra=m.n('PerInstanceRandom');g=dict(ra=ra)
+    if renk: t=yk_(renk);s=m.n('TextureSample',texture=t,sampler_type=orn(t));g['s']=(s,'RGBA')
+    else: g['s']=(m.n('VertexColor'),'')
+    c=m.h((kod or 'return s.rgb*float3(%g,%g,%g)*(.80+.40*ra);'%ton),**g)
+    m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=puruz),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.2),'MP_SPECULAR');isikla(m,c,wp,cam,nw,yan=('am*=lerp(.45,1.,smoothstep(0.,%g,lp.z));'%dip if dip else '')+yan,lp=lp)
+    if boy: tm=m.n('Time');m.cik(m.h('float h=saturate(lp.z/%g);float e=(.35+.45*sin(t*.23+p.x*.0004+p.y*.0003)+.30)*gr.w*1.5;float a=sin(t*.9+p.x*.002+p.y*.0016)*.6+sin(t*2.3+p.y*.006)*.25;return float3(a,a*.6,-abs(a)*.08)*h*h*%g*e;'%(boy,salla),t=tm,p=wp,lp=lp),'MP_WORLD_POSITION_OFFSET')
+    m.bit();eal.save_loaded_asset(m.m,False);MB_[ad]=m.m;return m.m
+def model_d(ad,kaynak,mal,lod=None,fbx=False,carp=False):      # mal: malzeme ya da yuva adından malzemeye giden işlev; lod: ((oran, ekran), ...)
+    y=DB+ad
+    if fbx: o=iceri(kaynak,KLB,ad)
+    else: o=eal.load_asset(y) if eal.does_asset_exist(y) else eal.duplicate_asset(kaynak,y)
+    if not o: R['hata'].append('PCG model yok '+kaynak);return None
+    z=o.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);o.set_editor_property('nanite_settings',z)
+    for i,s_ in enumerate(o.get_editor_property('static_materials')):
+        n=str(s_.get_editor_property('material_slot_name'));a=s_.get_editor_property('material_interface');n=(a.get_name() if a else n).replace('M_DP_','').replace('M_FLD_','')+'|'+n;x=mal(n) if callable(mal) else mal;o.set_material(i,x)
+    if lod and sms.get_lod_count(o)<=len(lod): 
+        try: sms.set_lods(o,unreal.EditorScriptingMeshReductionOptions(False,[unreal.EditorScriptingMeshReductionSettings(*q) for q in lod]))
+        except Exception as e: R['hata'].append('LOD %s %s'%(ad,str(e)[:90]))
+    if not carp: sms.remove_collisions(o)
+    eal.save_loaded_asset(o,False);b=o.get_bounding_box();R.setdefault('pcg_model',[]).append([ad,[sms.get_number_verts(o,i) for i in range(sms.get_lod_count(o))],round(b.max.x-b.min.x),round(b.max.z-b.min.z)]);return o
+PB={}
+TB=j_.load(open(P+'Tools/a9_dp_tablo.json'))['SM_DP_Degirmen'][1]
+def palm_mal(n):
+    k=n.split('|')[0]
+    if k not in TB: k=next((q for q in TB if q in n),k)
+    if k not in TB: k='MI_Windmill_Palm_Trunk'
+    r=TB[k][0];y='Leaves' in k;ad='Palm_'+k.replace('MI_Windmill_Palm_','')
+    return yaprak(ad,r,ton=(1.15,1.2,1.05),ic='saturate(length(lp.xy)/260.)',boy=2000.,salla=34.) if y else sert(ad,r,ton=(1.,.97,.92),dip=0.,boy=2000.,salla=34.)
+def modeller_kur():
+    mb=yk_('/Game/Florida/Bitki/M_FL_Bitki');EM='/Game/Aether9/EarthSide/Meshes/';ET='/Game/Aether9/EarthSide/Textures/'
+    AG=((1.,1.),(.45,.42),(.18,.20),(.06,.09))
+    for i in(0,1): PB['Mese%d'%i]=model_d('SM_FLD_Mese%d'%i,EM+'SM_KB_Mese%d'%i,mb,AG,carp=True)
+    PB['Palm']=model_d('SM_FLD_Palm',EM+'SM_DP_Degirmen',palm_mal,((1.,1.),(.40,.30),(.14,.12)))
+    pm=yaprak('Palmetto',ET+'T_FB_Yelpaze',ton=(9.5,10.5,8.5),kes='s.a*1.15',ic='saturate(.15+length(lp.xy)/90.)',boy=150.,salla=3.5,sari=.12)
+    for i in(1,2): PB['Palmetto%d'%i]=model_d('SM_FLD_Palmetto%d'%i,EM+'SM_FB_Yelpaze%d'%i,pm,((1.,1.),(.45,.30),(.18,.12)))
+    cl=yaprak('Cali',CP+'Textures/Flora/Bushs/T_Bush05_D',ton=(1.15,1.12,.95),ic='saturate(.1+length(lp.xy)/80.)',boy=150.,salla=3.);PB['Cali']=model_d('SM_FLD_Cali',CP+'Meshes/Flora/Bushs/SM_Bush5_01',cl)
+    c2=yaprak('Cali2',CP+'Textures/Flora/Bushs/T_Bush01_D',ton=(1.1,1.1,.95),ic='saturate(.1+length(lp.xy)/80.)',boy=150.,salla=3.);PB['Cali2']=model_d('SM_FLD_Cali2',CP+'Meshes/Flora/Bushs/SM_Bush1_03',c2)
+    for i in(2,3,4,5):      # kumul otu (deniz yulafının yerine: pakette tam türü yok)
+        g=yaprak('KumOt%d'%i,CP+'Textures/Flora/Grass/T_Grass0%d_D'%i,ton=(1.25,1.18,.90),ic='saturate(.2+lp.z/70.)',boy=140.,salla=7.,sari=.75);PB['KumOt%d'%i]=model_d('SM_FLD_KumOt%d'%i,CP+'Meshes/Flora/Grass/SM_grass0%d'%i,g)
+    for k in('Ot','Egrelti'): PB[k]=model_d('SM_FLD_'+k,EM+'SM_KB_'+k,mb)
+    tas=sert('Cakil',CP+'Textures/Ground/T_Rock01_D2',puruz=.88,kod='float l=dot(s.rgb,float3(.3,.59,.11));float3 a=lerp(float3(1.02,.96,.86),float3(.80,.80,.82),step(.6,frac(ra*7.3)));return lerp(l.xxx,s.rgb,.35)*a*(.95+.75*ra)*1.35;')
+    for i in(1,3): PB['Tas%d'%i]=model_d('SM_FLD_Tas%d'%i,CP+'Meshes/Ground/SM_Rock0%d'%i,tas)
+    dl=yaprak('Dal',CP+'Textures/Ground/T_DryLeaves_D',ton=(1.1,1.02,.92),ic='1.',boy=100000.,salla=0.,gec=0.)
+    for i in(2,3,4): PB['Dal%d'%i]=model_d('SM_FLD_Dal%d'%i,CP+'Meshes/Ground/SM_StickDebris0%d'%i,dl)
+    kb=sert('Kabuk',puruz=.42,kod='return s.rgb*(.9+.2*ra);')
+    for i in(0,1): PB['Kabuk%d'%i]=model_d('SM_FLD_Kabuk%d'%i,KF+'Pcg/SM_FL_Kabuk%d.fbx'%i,kb,((1.,1.),(.35,.10)),fbx=True)
+    lm=sert('Lamba',CP+'Textures/Props/T_LampPost02_D',puruz=.55,dip=30.,yan='yan_=float3(1.,.80,.52)*6.*step(960.,lp.z)*saturate(-nw.z*3.-1.5)*ev.z;');PB['Lamba']=model_d('SM_FLD_Lamba',CP+'Meshes/Props/SM_LampPost02_1',lm,carp=True)

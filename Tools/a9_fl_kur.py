@@ -8,7 +8,7 @@ exec(_e[_e.index("E=unreal;M3="):_e.index("def mi(ad,kl,ebeveyn")]);TOHUM=False;
 _m=open(_p+'Tools/a9_mars_kur.py',encoding='utf-8').read();exec([l for l in _m.split('\n') if l.startswith('GUR=')][0])      # gürültü işlevi: yalnız metin
 _x=open(_p+'Tools/a9_ex_kur.py',encoding='utf-8').read();exec([l for l in _x.split('\n') if l.startswith('HAVA=')][0])
 MPC=unreal.load_asset('/Game/Aether9/EarthReturn/Data/MPC_EarthReturn')                                                   # yalnız okunur
-HAR='/Game/Florida/Maps/L_A9_Florida';KF=P+'Kaynak_Varliklar/Florida/';ESK='/Game/Aether9/EarthSide/';ea=unreal.get_editor_subsystem(unreal.EditorActorSubsystem);le=unreal.get_editor_subsystem(unreal.LevelEditorSubsystem);ue=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
+DENEME='-A9FLDeneme' in unreal.SystemLibrary.get_command_line();HAR='/Game/Florida/Deneme/Harita/L_A9_FL_Pcg' if DENEME else '/Game/Florida/Maps/L_A9_Florida';KF=P+'Kaynak_Varliklar/Florida/';ESK='/Game/Aether9/EarthSide/';ea=unreal.get_editor_subsystem(unreal.EditorActorSubsystem);le=unreal.get_editor_subsystem(unreal.LevelEditorSubsystem);ue=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 cmd=lambda c: unreal.SystemLibrary.execute_console_command(ue.get_editor_world(),c)
 GUNES=75000.                                                                       # eski dünyanın güneşi (A9_Demo_Kokpit.umap dosyasından okundu)
 ASAMA=int(open(KF+'asama.txt').read()) if os.path.exists(KF+'asama.txt') else 2      # hangi üretim aşamasına kadar kurulacak (Documentation/ASAMALAR.md)
@@ -216,7 +216,7 @@ def ev_koy():
     L.append(q);a.set_editor_property('shell',KAB);KAB.set_editor_property('is_spatially_loaded',False);a.set_editor_property('parts',L);a.set_actor_label('OyuncuEvi');a.set_editor_property('is_spatially_loaded',False);R['ev']=dict(yer=E,parca=len(L),modelsiz=[str(q.get_editor_property('name')) for q in L if not q.get_editor_property('mesh')]);return E
 D=dict(faz=0,bek=0.)
 def kur1():
-    if eal.does_asset_exist(HAR): R['not']='harita vardi, yeniden kuruluyor';unreal.EditorLoadingAndSavingUtils.new_blank_map(False);eal.delete_directory('/Game/Florida/Maps')
+    if eal.does_asset_exist(HAR): R['not']='harita vardi, yeniden kuruluyor';unreal.EditorLoadingAndSavingUtils.new_blank_map(False);eal.delete_directory(HAR.rsplit('/',1)[0])
     ok=le.new_level(HAR,True);R['harita']=bool(ok);w=ue.get_editor_world();R['dunya']=w.get_path_name()
     cmd('a9.FlArazi %s%s 2017 -70000 -150000 15 %s Arazi 100'%(KF,AH,MZ.get_path_name()))
     cmd('a9.FlArazi %scevre.r16 1009 %d %d 15 %s Cevre 1008'%(KF,-70000-404*1008,-150000-404*1008,MZ.get_path_name()))      # ölçülmüş çevre: 10 km, 10 m aralık; kare kenarında dikişsiz
