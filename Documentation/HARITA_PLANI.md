@@ -18,3 +18,7 @@ Koordinat: Unreal metre (X doğu, Y güney). Dizi koordinatı = X+700, Y+1500.
 | Pist | 8. aşamada | 2 km'lik haritaya tam boy pist sığmaz; helikopter alanı kesin, kısa şerit araştırılacak | - | 8 |
 
 **Doğa:** haritadaki koyu yeşil alanlar kıyı ormanı ve sık çalılıktır (sırtlarda meşe ve sabal palmiyesi, çukurlarda ıslak ot), açık alanlar kuru ot ve kum, sahilde kumul. Hiçbir ağaç rastgele konmaz: 1976 fotoğrafındaki örtüye göre konur.
+
+## 4. aşama: oyuncunun evi (karar, 27 Aralık 2026 16:16)
+Bizim 1961 Florida bahçe evimiz: `SM_FC_Ev` (dış), `SM_FI_Oda` (salon, mutfak, yatak odası; pişmiş ışık), `SM_FC_Kapi`. İkisinin ekseni aynı, pencereler ve sürgülü kapı gerçekten açık. EF_Grounds'un evi kullanılmaz: Kuzeybatı Pasifik tarzıdır.
+Eksik: banyo (yatak odasının arkasındaki boşluk), banyo ve arka kapı, çalışan ışık düğmeleri, sulu lavabo ve ocak, dolaplar, garaj altında araba, bahçe, çit, posta kutusu, gece ışığı, dış duvar ve çatı çarpışması.
