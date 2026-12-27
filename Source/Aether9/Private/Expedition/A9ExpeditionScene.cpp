@@ -303,7 +303,7 @@ void AA9ExpeditionController::AimSun()
 {
 	UDirectionalLightComponent* Sun = Cast<UDirectionalLightComponent>(SunLight.Get());
 	if (!Sun) { return; }
-	const float Aim = (AtHome() || AtTown()) && CVarBaseSun.GetValueOnGameThread() > 0.f ? TownNoon() ? 56.f : FMath::Lerp(11.f, 1.5f, HomeHour()) : CVarBaseSun.GetValueOnGameThread();      // evde akşamdır: güneş alçakta
+	const float Aim = WorldSky() && CVarBaseSun.GetValueOnGameThread() > 0.f ? FMath::Lerp(FMath::Lerp(11.f, 1.5f, HomeHour()), 56.f, NoonNow()) : CVarBaseSun.GetValueOnGameThread();      // evde akşamdır: güneş alçakta
 	// Bölgeler bitişik olduğu için güneş zıplamaz: yeni yerine bir dakikada kayar.
 	SunHigh = SunHigh < 0.f || Phase > EA9ExPhase::Preflight || SunHighSet <= 0 ? Aim : FMath::FInterpConstantTo(SunHigh, Aim, GetWorld()->GetDeltaSeconds(), 0.8f);
 	SunHighSet = bWalk ? 1 : 0;
@@ -1614,9 +1614,9 @@ void AA9ExpeditionController::TickDawn()
 	if (Morning < 0) { static int32 Seen = 0; Morning = (Seen++ + 1) % 2; UE_LOG(LogA9Expedition, Display, TEXT("[A9] Kalkış sabahı: %s"), Morning ? TEXT("gündüz") : TEXT("şafak")); }
 	const bool bDayTime = Morning == 1 && !bClearDawn && CVarDawn.GetValueOnGameThread() < 0.f && CVarSky.GetValueOnGameThread() == 0;
 	if (bDayTime && Phase <= EA9ExPhase::Ascent) { Want = 0.f; }
-	if ((AtHome() || AtTown()) && CVarDawn.GetValueOnGameThread() < 0.f) { Want = FMath::Lerp(0.20f, 1.f, FMath::SmoothStep(0.25f, 1.f, HomeHour())); Want = FMath::Max(Want, 0.62f * StormNow); }
-	const bool bNoon = TownNoon() && CVarDawn.GetValueOnGameThread() < 0.f;
-	if (bNoon) { Want = 0.f; }
+	const bool bWorld = WorldSky() && CVarDawn.GetValueOnGameThread() < 0.f;
+	const float Noon = bWorld ? NoonNow() : 0.f, Key = bWorld ? 2.f + HomeHour() + 4.f * Noon : 0.f;
+	if (bWorld) { Want = FMath::Max(FMath::Lerp(0.20f, 1.f, FMath::SmoothStep(0.25f, 1.f, HomeHour())) * (1.f - Noon), 0.62f * StormNow); }
 	Dawn = Want;
 	bFairDay = bDayTime && Phase <= EA9ExPhase::Ascent;
 	SetParam(TEXT("Safak"), Dawn);
@@ -1663,13 +1663,13 @@ void AA9ExpeditionController::TickDawn()
 		SetParam(TEXT("Saha"), FLinearColor(O.X, O.Y, O.Z));
 		SetParam(TEXT("Alev"), FLinearColor(F.X, F.Y, F.Z));
 	}
-	if (ULightComponent* L = SunLight.Get(); L && !FMath::IsNearlyEqual(DawnSet, Dawn + (bNoon ? 5.f : (AtHome() || AtTown()) ? 2.f + HomeHour() : 0.f), 0.002f))
+	if (ULightComponent* L = SunLight.Get(); L && !FMath::IsNearlyEqual(DawnSet, Dawn + Key, 0.002f))
 	{
-		DawnSet = Dawn + (bNoon ? 5.f : (AtHome() || AtTown()) ? 2.f + HomeHour() : 0.f);
+		DawnSet = Dawn + Key;
 		const float K = FMath::Pow(1.f - Dawn, 1.5f);
 		L->SetIntensity(SunFull * K);
 		// Sabah güneşi hava içinden geçer: Dünya'da ışık Ay'dakinden sıcaktır, gölge gökten mavi kalır.
-		L->SetLightColor(FMath::Lerp(SunTint * FLinearColor(1.f, 0.94f, 0.83f), FLinearColor(1.f, 0.52f, 0.22f), FMath::Min(FMath::Max(Dawn * 1.3f, bNoon ? 0.f : (AtHome() || AtTown()) ? 0.42f + 0.4f * HomeHour() : 0.f), 1.f)));
+		L->SetLightColor(FMath::Lerp(SunTint * FLinearColor(1.f, 0.94f, 0.83f), FLinearColor(1.f, 0.52f, 0.22f), FMath::Min(FMath::Max(Dawn * 1.3f, bWorld ? (0.42f + 0.4f * HomeHour()) * (1.f - Noon) : 0.f), 1.f)));
 		if (UA9CabinSubsystem* Cabin = GetWorld()->GetSubsystem<UA9CabinSubsystem>()) { Cabin->SetSunScale(K); }
 	}
 }

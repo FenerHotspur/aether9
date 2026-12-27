@@ -211,7 +211,7 @@ void AA9ExpeditionController::TickSkyShow(float Dt)
 	// Bölge değişince (üs, kasaba, ev) eski olaylar geride kalır.
 	if (FVector::Dist2D(Cam, SkyWas) > 1500.0) { ClearSky(); if (SkyWait.Num() != SkyKinds) { SkyWait.SetNum(SkyKinds); for (int32 k = 0; k < SkyKinds; ++k) { SkyWait[k] = FMath::FRandRange(SkyFirst[k][0], SkyFirst[k][1]); } } }
 	SkyWas = Cam;
-	const bool bStorm = StormNow > 0.f && AtHome() + AtTown() > 0;
+	const bool bStorm = StormNow > 0.2f;
 	int32 Big = 0;
 	for (const FA9SkyShow& S : SkyShows) { Big += S.Kind != SkyBirds && S.Kind != SkyLiner && S.Kind != SkyField ? 1 : 0; }
 	for (int32 k = 0; k < SkyWait.Num(); ++k)
@@ -225,8 +225,7 @@ void AA9ExpeditionController::TickSkyShow(float Dt)
 	}
 	if (SkyShows.Num() == 0) { if (SkySmoke) { SkySmoke->DestroyComponent(); SkySmoke = nullptr; } return; }
 
-	const bool bEveningPlace = AtHome() || AtTown();
-	const FLinearColor Haze = FMath::Lerp(bEveningPlace ? FLinearColor(0.74f, 0.62f, 0.50f) : FLinearColor(0.52f, 0.63f, 0.76f), FLinearColor(0.030f, 0.040f, 0.070f), FMath::Clamp(Dawn, 0.f, 1.f));
+	const FLinearColor Haze = FMath::Lerp(FMath::Lerp(FLinearColor(0.74f, 0.62f, 0.50f), FLinearColor(0.52f, 0.63f, 0.76f), WorldSky() ? NoonNow() : 1.f), FLinearColor(0.030f, 0.040f, 0.070f), FMath::Clamp(Dawn, 0.f, 1.f));
 	const bool bRoof = UnderRoof();
 	int32 Puff = 0;
 	bool bSmoke = false;

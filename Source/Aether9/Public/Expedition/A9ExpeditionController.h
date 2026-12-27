@@ -816,7 +816,13 @@ private:
 	void PutAtHome(double X, double Y);
 	bool AtHome() const;
 	float HomeHour() const;
-	bool TownNoon() const;
+	/** Dünyanın tek saati ve havası: üs, kasaba, ev aynı göğün altındadır (sahibin bulduğu hata, 27 Aralık 2026 13:47). Bir oyun günü bir saattir. */
+	float NoonNow() const;
+	double DayTime() const;                  // yerel saat, 0-24
+	bool WorldSky() const;                   // oyuncu yerde: gök dünyanın saatinden gelir; kulede ve uçuşta kalkış sabahından
+	void TickDay(float Dt);
+	double DaySec = 900.0;                   // günün saniyesi: 0 şafak, 900 öğle, 2100 ikindi, 3120 gece, 3600 yeni gün
+	int32 DayN = 0;
 	FString HomeText() const;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UInstancedStaticMeshComponent>> HomeRow;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> HomePart;

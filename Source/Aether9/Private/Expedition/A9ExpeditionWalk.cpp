@@ -120,6 +120,9 @@ namespace
 	/** Tünelin içindeki yol: ağızdan içeri eksi. Tünelin ve SILO-4'ün dışında her yer açık havadır (+10).
 	    Eskiden yalnız X'e bakılıyordu: Future City'nin ve batı tarlalarının yarısı tünel sayılıyor, göz karanlığa alışıyor (bir çeyrek durak fazla ışık), koşu ve kuş sesi kesiliyordu (sahibin bulduğu parlama, 27 Aralık 2026). */
 	double UnderWay(const FVector& L) { return !A9Base::Indoors() && ((FMath::Abs(L.Y) < 6.0 && L.X > -64.0 && L.X < 14.0) || A9Base::InSilo(L.X, L.Y)) ? L.X : 10.0; }
+	/** Arazinin yüksekliği: üs, kasaba ve ev kendi haritasından, rampa seti A9_Rampa.bin'den. */
+	double LandUp(double X, double Y) { return A9Base::InField(X, Y) ? A9Base::FieldUp(X, Y) : A9Base::GroundUp(X, Y); }
+	double PadFar(const FVector& L) { return A9Base::InField(L.X, L.Y) ? FVector2D::Distance(FVector2D(L), FVector2D(330.0, 0.0)) : 1.0e9; }
 	double GroundAt(const FVector& P) { const FVector L = ToTunnel(P); return !A9Base::Indoors() && A9Base::InField(L.X, L.Y) ? A9Base::FieldUp(L.X, L.Y) : A9Base::GroundUp(L.X, L.Y); }
 	bool In(const FVector& P, double X0, double X1, double Y0, double Y1) { return P.X >= X0 && P.X <= X1 && P.Y >= Y0 && P.Y <= Y1; }
 	// Minibüs ağzın önünde bekler, ön yüzü ve şoför kapısı tünelden çıkana bakar. Kendi ekseni: +X ön, +Y sol, ön teker x = 0.
@@ -447,7 +450,7 @@ int32 A9Base::RideBy(double X, double Y, double Reach, FVector& Cap)
 		// Deponun ağzı: pompaya bakan yanda, arka dingilin biraz önünde.
 		const FVector C(FMath::Clamp(V.X, -Rides[i].Base * 0.95, -Rides[i].Base * 0.55), (V.Y > 0.0 ? 1.0 : -1.0) * (Rides[i].Half + 0.02), i == 0 || i == 3 ? 0.86 : 1.02);
 		const double D = FVector2D::Distance(FVector2D(V), FVector2D(C));
-		if (D < Reach) { Reach = D; Best = i; const FVector P = RideAt[i] + FRotator(0.0, RideYaw[i], 0.0).RotateVector(C); Cap = FVector(P.X, P.Y, C.Z + GroundUp(P.X, P.Y)); }
+		if (D < Reach) { Reach = D; Best = i; const FVector P = RideAt[i] + FRotator(0.0, RideYaw[i], 0.0).RotateVector(C); Cap = FVector(P.X, P.Y, C.Z + LandUp(P.X, P.Y)); }
 	}
 	return Best;
 }
@@ -768,8 +771,8 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	for (const FVector2D& K : { FVector2D(R.Nose, H), FVector2D(R.Nose, -H), FVector2D(R.Nose, 0.0), FVector2D(Mid, H), FVector2D(Mid, -H), FVector2D(-R.Tail, H), FVector2D(-R.Tail, -H), FVector2D(-R.Tail, 0.0) })
 	{
 		const FVector P = NewAt + FRotator(0.0, NewYaw, 0.0).RotateVector(FVector(K.X, K.Y, 0.0));
-		const bool bLane = RideNow != 1 && P.X >= 135.0 && P.X < 190.0 && P.Y > -3.6 && P.Y < 4.9;       // rampaya giden yol yalnız araca açık
-		if (!(InYard(P) || bLane || (A9Base::InHome(P.X, P.Y) && A9Base::HomeFree(P.X, P.Y, 0.0))) || Hits(P, 0.0) || A9Base::HitsCar(P, 0.0) || InAnyRide(P, 0.0, RideNow) || HitsCrane(P, 0.0)) { bHit = true; break; }
+		const bool bLane = P.X >= 135.0 && P.X < 190.0 && P.Y > -3.6 && P.Y < 4.9;
+		if (!(InYard(P) || bLane || (A9Base::InField(P.X, P.Y) && A9Base::FieldFree(P.X, P.Y, 0.0)) || (A9Base::InHome(P.X, P.Y) && A9Base::HomeFree(P.X, P.Y, 0.0))) || Hits(P, 0.0) || A9Base::HitsCar(P, 0.0) || InAnyRide(P, 0.0, RideNow) || HitsCrane(P, 0.0)) { bHit = true; break; }
 	}
 	// Trafik: çarpan durur, zaten iç içeyse (sedan üstüne geldiyse) çıkışa izin vardır.
 	if (!bHit && TownMove.Num())
@@ -810,7 +813,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	TickRoadSound(static_cast<float>(V), bBrake ? static_cast<float>(FMath::Abs(Gas)) : 0.f, static_cast<float>(FMath::Abs(Side) / FMath::Max(R.Grip, 0.1)), bHand, bRoad, Rough, Drive != 0.0 ? FMath::Abs(Gas) : 0.f, Dt);
 	// Araç araziye oturur: ön ve arka dingilin altındaki zemin yüksekliği ve eğimi verir; yokuş aşağı çeker.
 	const FVector Back = VanAt - FRotator(0.0, VanYaw, 0.0).Vector() * Base;
-	const double HereUp = A9Base::GroundUp(VanAt.X, VanAt.Y), Climb = (HereUp - A9Base::GroundUp(Back.X, Back.Y)) / Base;
+	const double HereUp = LandUp(VanAt.X, VanAt.Y), Climb = (HereUp - LandUp(Back.X, Back.Y)) / Base;
 	if (!bHit && !bHand && V > 0.02) { DriveV -= 9.81 * Climb * Dt; }
 	const FRotator Lean(FMath::RadiansToDegrees(FMath::Atan(Climb)) - 0.45 * DriveAcc - DriveJolt + 0.5 * Rough * FMath::PerlinNoise1D(Clock * 5.3f), -VanYaw, 0.55 * Side + 0.6 * Rough * FMath::PerlinNoise1D(Clock * 4.1f + 7.f));
 	if (Van) { Van->SetRelativeLocationAndRotation(Out(VanAt + FVector(0.0, 0.0, HereUp + 0.012 * Rough * FMath::PerlinNoise1D(Clock * 7.f + 3.f))) * 100.0, Lean); }
@@ -1065,7 +1068,7 @@ void AA9ExpeditionController::PoseCart()
 		CartYaw = FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X));
 	}
 	if (A9Yard::Towed()) { const FVector G = A9Yard::OnGen(FVector::ZeroVector); A9Yard::Follow(VanAt - FRotator(0.0, VanYaw, 0.0).Vector() * TugHook, VanYaw, ApronUp(G), GetWorld()->GetDeltaSeconds()); }
-	if (TugCart) { TugCart->SetRelativeLocationAndRotation(Out(CartAt + FVector(0.0, 0.0, A9Base::GroundUp(CartAt.X, CartAt.Y))) * 100.0, FRotator(0.0, -CartYaw, 0.0)); }
+	if (TugCart) { TugCart->SetRelativeLocationAndRotation(Out(CartAt + FVector(0.0, 0.0, LandUp(CartAt.X, CartAt.Y))) * 100.0, FRotator(0.0, -CartYaw, 0.0)); }
 }
 
 bool AA9ExpeditionController::CanHitch() const
@@ -1322,11 +1325,11 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	CabinetTurn = FMath::FInterpTo(CabinetTurn, bCabinet ? 1.f : 0.f, Dt, bCabinet ? 4.2f : 6.f);
 	if (Cabinet[1]) { Cabinet[1]->SetRelativeRotation(FRotator(0.0, -118.0 * CabinetTurn, 0.0)); }
 	// Duvar saati sabahın saatini gösterir: şafak kalkışı 05:40, gündüz kalkışı 09:20; yürüyüş boyunca ilerler.
-	const double Clock12 = (Dawn < 0.5f ? 33600.0 : 20400.0) + WalkTime;
+	const double Clock12 = WorldSky() && !InOpening() ? DayTime() * 3600.0 : (Dawn < 0.5f ? 33600.0 : 20400.0) + WalkTime;
 	const double Turn[3] = { Clock12 / 43200.0, FMath::Fmod(Clock12, 3600.0) / 3600.0, FMath::FloorToDouble(FMath::Fmod(Clock12, 60.0)) / 60.0 };
 	for (int32 i = 0; i < 3; ++i) { if (Hall[2 + i]) { Hall[2 + i]->SetRelativeRotation(FQuat(FVector::ForwardVector, -Turn[i] * UE_DOUBLE_TWO_PI)); } }
 	// Minibüsü rampaya oyuncu sürer; yolun sonunda ekran kararır, güvertede açılır.
-	if (TunnelOut < 0.f) { if (bDriving && VanAt.X > (bOnDuty ? 169.0 : 172.0) && !A9Base::InHome(VanAt.X, VanAt.Y) && !A9Base::InTrail(VanAt.X, VanAt.Y)) { TunnelOut = 0.f; Fade(0.f, 1.f, 0.9f); } return; }
+	if (TunnelOut < 0.f) { if (bDriving && bOnDuty && PadFar(VanAt) < 62.0) { TunnelOut = 0.f; Fade(0.f, 1.f, 0.9f); } return; }
 	TunnelOut += Dt;
 	if (TunnelOut > 1.1f) { LeaveTunnel(); Fade(1.f, 0.f, 1.2f); UE_LOG(LogA9Walk, Display, TEXT("[A9] RAMPA tünelden güverteye, %.0f sn"), WalkTime); }
 }
@@ -1807,12 +1810,10 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		if (RideVoice[RideNow] == 4) { if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick }) && Clock > ChimeUntil) { ChimeUntil = Clock + 9.2f; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_4"), 0.75f); } }
 		else if (RideVoice[RideNow] == 5) { if (Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MY_Korna"), 0.9f); DriveAir = FMath::Max(DriveAir - 2.5f, 0.f); } }
 		else if (RideVoice[RideNow] != 3 && Hit({ EKeys::H, EKeys::Gamepad_LeftThumbstick })) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Korna_%d"), RideVoice[RideNow]), 0.8f); }
-		// Rampa kapısı: görev burada, oyuncu isteyince başlar. Yoldan geçen araç kapıda durur, E sefere yazılır.
-		const bool bGate = !bOnDuty && VanAt.X > 158.0 && !A9Base::InHome(VanAt.X, VanAt.Y) && !A9Base::InTrail(VanAt.X, VanAt.Y);
-		if (bGate && VanAt.X > 170.5) { VanAt.X = 170.5; RideAt[RideNow] = VanAt; DriveV = FMath::Min(DriveV, 0.0); }
+		// Rampaya araçla da yürüyerek de serbestçe çıkılır; sefer kulenin dibinde, oyuncu araçtan inip E ile yazılınca başlar.
 		const bool bOutKey = DriveStart > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left });
 		if (bOutKey && FMath::Abs(DriveV) >= 0.4) { bGetOut = true; }
-		if (FMath::Abs(DriveV) < 0.4 && (bOutKey || bGetOut)) { bGetOut = false; if (bGate) { bOnDuty = true; UE_LOG(LogA9Walk, Display, TEXT("[A9] SERBEST: oyuncu rampa kapısında sefere yazıldı")); } else { LeaveVan(); } }
+		if (FMath::Abs(DriveV) < 0.4 && (bOutKey || bGetOut)) { bGetOut = false; LeaveVan(); }
 		if (UA9PadGuide::Wants(this))
 		{
 			UA9PadGuide::Offer(this, TEXT("Van"), {
@@ -1826,7 +1827,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 				{ { EKeys::Gamepad_DPad_Up }, TEXT("L"), TEXT("Lights") },
 				{ { EKeys::Gamepad_FaceButton_Top }, TEXT("R"), RideNow == Tug ? (FMath::Abs(DriveV) < 0.3 && CanHitch() ? HitchHint() : TEXT("")) : RideVoice[RideNow] == 3 ? TEXT("") : TEXT("Radio") },
 				{ { EKeys::Gamepad_DPad_Right }, TEXT("T"), CarSet && CarSet->IsOn() ? TEXT("Next station") : TEXT("") },
-				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), bGate ? TEXT("Report for the launch") : FMath::Abs(DriveV) < 0.4 ? TEXT("Get out") : TEXT(""), bGate } }, 2);
+				{ { EKeys::Gamepad_FaceButton_Left }, TEXT("E"), FMath::Abs(DriveV) < 0.4 ? TEXT("Get out") : TEXT(""), bGate } }, 2);
 		}
 		TickTunnel(Dt);
 		return;

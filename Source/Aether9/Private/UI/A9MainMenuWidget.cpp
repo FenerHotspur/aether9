@@ -618,6 +618,8 @@ void UA9MainMenuWidget::BuildRows()
 		break;
 
 	case EA9MenuPanel::Play:
+		// Oyun evde başlar: ilk satır odur. Önceden ilk satır uzaydaki kokpitti ve oyun boşlukta açılıyordu (sahibin bulduğu hata, 27 Aralık 2026 13:32).
+		if (!bInFlight) { AddRow(I::Expedition, K::Action, TEXT("New Expedition"), TEXT("Leave Earth, Land on the Moon, Walk on It, and Come Home")); }
 		if (!bInFlight && A9FlightLog::GetStat(TEXT("School")) < 1.f)
 		{
 			// Hiç uçmamış oyuncu: önce okul. Bitince satır Single Mission sayfasında kalır.
@@ -639,7 +641,7 @@ void UA9MainMenuWidget::BuildRows()
 			FA9ExpeditionRecord Saved;
 			if (A9ExpeditionSave::Read(Saved)) { AddRow(I::ContinueExpedition, K::Action, TEXT("Continue Expedition"), FString::Printf(TEXT("From %s, %s Into the Mission"), FA9ExpeditionRecord::PhaseTitle(Saved.Phase), *Saved.TimeText())); }
 		}
-		AddRow(I::Expedition, K::Action, TEXT("New Expedition"), bInFlight ? TEXT("Abandon This Flight and Start From the Launch Pad") : TEXT("Leave Earth, Land on the Moon, Walk on It, and Come Home"));
+		if (bInFlight) { AddRow(I::Expedition, K::Action, TEXT("New Expedition"), TEXT("Abandon This Flight and Start From the Launch Pad")); }
 		AddRow(I::NewMission, K::Action, TEXT("Moon and Home"), bInFlight ? TEXT("Abandon This Flight and Start in Lunar Orbit") : TEXT("The Short Mission: Land on the Moon, Then Bring Your Crew Home"));
 		{
 			const FA9BaseRecord& Base = A9LunarMemory::Get().Base;

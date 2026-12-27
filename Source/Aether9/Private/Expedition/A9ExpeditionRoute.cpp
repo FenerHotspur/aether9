@@ -112,7 +112,7 @@ void AA9ExpeditionController::TickRoute(float Dt)
 	{
 		const FVector Me = A9Base::ToBase(WalkAt), Bus = A9Base::VanSpot();
 		if (Me.X < FWalkField::X0 || (bDriving && RideNow == 1)) { return; }
-		if (bDriving && Me.X > 128.0) { To = FVector2D(176.0, 0.65); Left = 172.0 - Me.X; }      // rampa yolu: yalnız araca açık
+		if (bDriving && Me.X > 128.0) { To = FVector2D(Me.X + 45.0, 0.65); Left = 270.0 - Me.X; }      // rampa yolu: yalnız araca açık
 		else
 		{
 			if (!WalkField) { WalkField = MakeUnique<FWalkField>(); }

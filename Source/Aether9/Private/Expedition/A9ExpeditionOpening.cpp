@@ -51,7 +51,7 @@ void AA9ExpeditionController::OpenStep(EOpen Next)
 		Fade(1.f, 1.f, 0.1f);
 		MapFirst = -1.f;
 		if (IsMapOpen()) { OpenMap(false); }
-		bMorning = false; HomeFor = 0.f;
+		bMorning = false;
 		Op.Hour = 0.60f;
 		Op.MoonAz = 283.7; Op.MoonAlt = 40.6; Op.MoonRoll = 75.0;
 		ParkRide(3, FromHome(-13.5, 4.5, 0.05), -90.0);        // kamyonet avluda, burnu yola
