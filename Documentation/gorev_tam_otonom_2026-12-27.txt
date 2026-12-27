@@ -102,3 +102,5 @@ A photorealistic, historically convincing, fully explorable and functional Flori
 Do not stop after creating a beautiful screenshot. Deliver a working Unreal Engine game world.
 
 Your mission: BUILD IT, TEST IT, FIX IT, AND FINISH IT.
+(sahibin mesajı, 27 Aralık 2026 18:41)
+You have full autonomy and decision-making authority over Aether9 development. Do not ask me questions or wait for approvals. Make all reasonable technical and creative decisions independently. Work continuously without unnecessary pauses, complete and test each stage before moving to the next, document decisions and results, and resolve problems autonomously. Only stop for genuine technical blockers. Your priority is a world-class, historically authentic and fully playable Aether9.
