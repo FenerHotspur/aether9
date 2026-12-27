@@ -29,11 +29,13 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9Mp08, Log, All);
 
-namespace
+AA9MotorPool08::AA9MotorPool08() { Ride = 3; }
+
+/** Kamyonetin takımı. */
+void AA9MotorPool08::Fit()
 {
-	/** Elin uzandığı yerler: parça, aracın ekseninde nokta (cm), içeriden mi. */
-	struct FGrip { const TCHAR* Name; FVector At; bool bIn; float Size; };
-	const FGrip Grips[] = {
+	R.Base = 2.92; R.Mass = 1720.0; R.Nose = 0.77; R.Tail = 3.98; R.Half = 0.97; R.Eye = FVector(-1.42, 0.42, 1.41); R.Top = 100.0; R.Lock = 34.0; R.Drag = 1.05; R.Grip = 4.6; R.Door = 1.0;
+	Kit.Grips = {
 		{ TEXT("Dugme_Far"), FVector(-88, -61, 98.5), true, 3.4f }, { TEXT("Dugme_Silecek"), FVector(-88, -55.5, 98.5), true, 2.8f }, { TEXT("Dugme_Jikle"), FVector(-88, -27.5, 98.5), true, 2.6f }, { TEXT("Dugme_Isik"), FVector(-88, -23.2, 98.5), true, 2.4f },
 		{ TEXT("Anahtar"), FVector(-92, -16, 98), true, 4.f }, { TEXT("Radyo_Ses"), FVector(-89, 10.8, 101.6), true, 3.4f }, { TEXT("Radyo_Ayar"), FVector(-89, -9.8, 101.6), true, 3.f },
 		{ TEXT("Torpido"), FVector(-87, 48, 106), true, 12.f }, { TEXT("Guneslik_L"), FVector(-93, -38, 158), true, 12.f }, { TEXT("Guneslik_R"), FVector(-93, 38, 158), true, 12.f },
@@ -41,31 +43,31 @@ namespace
 		{ TEXT("Cam_Kolu_L"), FVector(-97, -80, 88), true, 8.f }, { TEXT("Cam_Kolu_R"), FVector(-97, 80, 88), true, 8.f }, { TEXT("Kelebek_L"), FVector(-97, -77, 138), true, 8.f }, { TEXT("Kelebek_R"), FVector(-97, 77, 138), true, 8.f },
 		{ TEXT("Kaput"), FVector(66, 0, 97), false, 42.f }, { TEXT("Arka_Kapak"), FVector(-389, 0, 108), false, 40.f }, { TEXT("Kapi_R"), FVector(-154, 98, 109), false, 22.f }, { TEXT("Torpido"), FVector(-87, 48, 106), false, 14.f },
 	};
-	const TCHAR* const Root = TEXT("/Game/Florida/Kamyonet/");
-	const FVector Column(-0.788, 0.0, 0.616);      // direksiyon mili, sürücüye doğru: 38 derece
-	const FName LoopName[4] = { TEXT("SW_MP_Motor_0"), TEXT("SW_MP_Motor_1"), TEXT("SW_MP_Motor_2"), TEXT("SW_MP_Motor_3") };
-	const float LoopAt[4] = { 580.f, 1200.f, 2100.f, 3300.f };
+	for (int32 i = 0; i < 4; ++i) { Kit.Tyres.Add({ TEXT("Teker"), i < 2 ? 0.0 : -R.Base * 100.0, i % 2 ? 80.0 : -80.0, i, i < 2, i % 2 == 1 }); }
 }
 
-AA9MotorPool08::AA9MotorPool08() { Ride = 3; }
+FVector2D AA9MotorPool08::SlotOf(int32 G) const
+{
+	static const FVector2D Slot[5] = { FVector2D(9, -11), FVector2D(8, -5), FVector2D(-9, -5), FVector2D(8, 4), FVector2D(-9, 4) };      // geri sol yukarıda, 1-2 solda, 3-4 sağda
+	return Slot[FMath::Clamp(G, 0, 4)];
+}
 
 /** Ölçüler kendi modelinden: dingil arası 2,92 m, lastik yarıçapı 34,6 cm. Kütle fabrika boş ağırlığına yakın yuvarlak sayıdır (kabul). */
 void AA9MotorPool08::Build()
 {
 	Super::Build();
 	if (!bReady) { return; }
-	R.Base = 2.92; R.Mass = 1720.0; R.Nose = 0.77; R.Tail = 3.98; R.Half = 0.97; R.Eye = FVector(-1.42, 0.42, 1.41); R.Top = 100.0; R.Lock = 34.0; R.Drag = 1.05; R.Grip = 4.6; R.Door = 1.0;
-	Box.bBox = true;
-	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *(FString(Root) + TEXT("SM_MP_Govde")), nullptr, LOAD_NoWarn | LOAD_Quiet);
-	if (!M) { bReady = false; UE_LOG(LogA9Mp08, Error, TEXT("[A9] EKSIK MODEL: SM_MP_Govde")); return; }
+	Kit = FA9Kit(); Box = FDrive(); Fit(); Box.bBox = true;
+	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *(Kit.Root + TEXT("SM_") + Kit.Tag + TEXT("_Govde")), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!M) { bReady = false; UE_LOG(LogA9Mp08, Error, TEXT("[A9] EKSIK MODEL: SM_%s_Govde"), *Kit.Tag); return; }
 	Skin->SetStaticMesh(M);
-	const double Tall = 1.70, Low = 0.36;
+	const double Tall = Kit.Tall, Low = Kit.Low;
 	const FVector Half((R.Nose + R.Tail) * 0.5, R.Half, (Tall - Low) * 0.5), Mid((R.Nose - R.Tail) * 0.5, 0.0, (Tall + Low) * 0.5);
 	Body->SetBoxExtent(Half * 100.0, false);
 	Skin->SetRelativeLocation(-Mid * 100.0);
 	Eye->SetRelativeLocation((FVector(R.Eye.X, -R.Eye.Y, R.Eye.Z) - Mid) * 100.0);
 	Body->SetMassOverrideInKg(NAME_None, static_cast<float>(R.Mass), true);
-	Body->SetCenterOfMass(FVector((-R.Base * 0.43 - Mid.X) * 100.0, 0.0, (0.60 - Mid.Z) * 100.0));      // yüksüz kamyonette ağırlığın yarısından fazlası öndedir
+	Body->SetCenterOfMass(FVector((-R.Base * Kit.ComBack - Mid.X) * 100.0, 0.0, (Kit.ComUp - Mid.Z) * 100.0));      // yüksüz kamyonette ağırlığın yarısından fazlası öndedir
 }
 
 UStaticMeshComponent* AA9MotorPool08::P(const TCHAR* Name) const { const TObjectPtr<UStaticMeshComponent>* C = Part.Find(Name); return C ? C->Get() : nullptr; }
@@ -73,10 +75,10 @@ UStaticMeshComponent* AA9MotorPool08::P(const TCHAR* Name) const { const TObject
 void AA9MotorPool08::Parts()
 {
 	FString Text; TSharedPtr<FJsonObject> J;
-	if (!FFileHelper::LoadFileToString(Text, *(FPaths::ProjectContentDir() / TEXT("Data/A9_MP08.json"))) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), J) || !J) { UE_LOG(LogA9Mp08, Error, TEXT("[A9] EKSIK: Data/A9_MP08.json")); return; }
+	if (!FFileHelper::LoadFileToString(Text, *(FPaths::ProjectContentDir() / TEXT("Data") / Kit.Json)) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), J) || !J) { UE_LOG(LogA9Mp08, Error, TEXT("[A9] EKSIK: Data/A9_MP08.json")); return; }
 	auto Make = [this](const FString& N, USceneComponent* On, const FVector& At)
 	{
-		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *(FString(Root) + TEXT("SM_MP_") + N), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *(Kit.Root + TEXT("SM_") + Kit.Tag + TEXT("_") + N), nullptr, LOAD_NoWarn | LOAD_Quiet);
 		if (!M) { UE_LOG(LogA9Mp08, Error, TEXT("[A9] EKSIK MODEL: SM_MP_%s"), *N); }
 		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
 		C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(M); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetupAttachment(On); C->SetRelativeLocation(At); C->RegisterComponent();
@@ -99,25 +101,25 @@ void AA9MotorPool08::Parts()
 		}
 	}
 	for (const TCHAR* N : { TEXT("Motor"), TEXT("Alt"), TEXT("Kabin"), TEXT("Pervane"), TEXT("Krank") }) { if (UStaticMeshComponent* C = P(N)) { C->SetCullDistance(N[0] == 'A' ? 2500.f : 3500.f); C->SetCastShadow(N[0] == 'A' || N[0] == 'K'); } }
-	for (int32 i = 0; i < 4; ++i)
+	for (int32 i = 0; i < Kit.Tyres.Num(); ++i)
 	{
-		const FVector At(i < 2 ? 0.0 : -R.Base * 100.0, i % 2 ? 80.0 : -80.0, 34.6);
-		UStaticMeshComponent* W = Make(TEXT("Teker"), Skin, At); W->SetCustomPrimitiveDataFloat(0, 34.6f); Tyre.Add(W);
-		if (i < 2) { UStaticMeshComponent* D = Make(TEXT("Kampana"), Skin, At + FVector(0, i % 2 ? -9.0 : 9.0, 0)); if (!(i % 2)) { D->SetRelativeRotation(FRotator(0, 0, 0)); } Part.Add(i ? TEXT("Kampana_R") : TEXT("Kampana_L"), D); }
+		const FVector At(Kit.Tyres[i].X, Kit.Tyres[i].Y, Kit.TyreR);
+		UStaticMeshComponent* W = Make(Kit.Tyres[i].Mesh, Skin, At); W->SetCustomPrimitiveDataFloat(0, static_cast<float>(Kit.TyreR)); Tyre.Add(W);
+		if (i < 2 && Kit.Tag == TEXT("MP")) { UStaticMeshComponent* D = Make(TEXT("Kampana"), Skin, At + FVector(0, i % 2 ? -9.0 : 9.0, 0)); if (!(i % 2)) { D->SetRelativeRotation(FRotator(0, 0, 0)); } Part.Add(i ? TEXT("Kampana_R") : TEXT("Kampana_L"), D); }
 	}
 	for (int32 i = 0; i < 2; ++i)
 	{
 		USpotLightComponent* L = NewObject<USpotLightComponent>(this);
-		L->SetMobility(EComponentMobility::Movable); L->SetupAttachment(Skin); L->SetRelativeLocationAndRotation(FVector(70, i ? 73 : -73, 69), FRotator(-3.2, i ? 1.5 : -1.5, 0));
+		L->SetMobility(EComponentMobility::Movable); L->SetupAttachment(Skin); L->SetRelativeLocationAndRotation(FVector(Kit.Beam.X, i ? Kit.Beam.Y : -Kit.Beam.Y, Kit.Beam.Z), FRotator(-3.2, i ? 1.5 : -1.5, 0));
 		L->SetIntensityUnits(ELightUnits::Candelas); L->SetIntensity(0.f); L->SetAttenuationRadius(7500.f); L->SetInnerConeAngle(9.f); L->SetOuterConeAngle(31.f); L->SetLightColor(FLinearColor(1.f, .84f, .60f)); L->SetCastShadows(false); L->RegisterComponent(); L->SetVisibility(false); Beam.Add(L);
 	}
 	auto Bulb = [this](const FVector& At, float Far, const FLinearColor& C) { UPointLightComponent* L = NewObject<UPointLightComponent>(this); L->SetMobility(EComponentMobility::Movable); L->SetupAttachment(Skin); L->SetRelativeLocation(At); L->SetIntensityUnits(ELightUnits::Candelas); L->SetIntensity(0.f); L->SetAttenuationRadius(Far); L->SetLightColor(C); L->SetCastShadows(false); L->RegisterComponent(); L->SetVisibility(false); return L; };
-	Dome = Bulb(FVector(-125, 0, 156), 230.f, FLinearColor(1.f, .80f, .52f)); Glow = Bulb(FVector(-98, -42, 105), 70.f, FLinearColor(1.f, .86f, .55f));
+	Dome = Bulb(Kit.Dome, 230.f, FLinearColor(1.f, .80f, .52f)); Glow = Bulb(Kit.Glow, 70.f, FLinearColor(1.f, .86f, .55f));
 	auto Set = [this](const TCHAR* N, float Rate) { Move.Add(N).Rate = Rate; };
 	Set(TEXT("Kapi_L"), 1.7f); Set(TEXT("Kapi_R"), 1.7f); Set(TEXT("Kaput"), 0.8f); Set(TEXT("Arka_Kapak"), 1.5f); Set(TEXT("Torpido"), 2.6f); Set(TEXT("Guneslik_L"), 2.4f); Set(TEXT("Guneslik_R"), 2.4f); Set(TEXT("YanCam_L"), 0.33f); Set(TEXT("YanCam_R"), 0.33f); Set(TEXT("Kelebek_L"), 1.6f); Set(TEXT("Kelebek_R"), 1.6f);
 	Set(TEXT("Dugme_Far"), 9.f); Set(TEXT("Dugme_Silecek"), 9.f); Set(TEXT("Dugme_Jikle"), 9.f); Set(TEXT("Dugme_Isik"), 9.f); Set(TEXT("Radyo_Ses"), 9.f); Set(TEXT("Anahtar"), 7.f); Set(TEXT("ElFreni"), 5.f); Set(TEXT("Kapi_Ac_L"), 8.f);
 	Move[TEXT("ElFreni")].At = Move[TEXT("ElFreni")].To = 1.f; Move[TEXT("Anahtar")].At = Move[TEXT("Anahtar")].To = 0.f;
-	UE_LOG(LogA9Mp08, Display, TEXT("[A9] MP08 kuruldu: %d parca, 4 teker"), Part.Num());
+	UE_LOG(LogA9Mp08, Display, TEXT("[A9] %s kuruldu: %d parca, %d teker"), *Kit.Tag, Part.Num(), Tyre.Num());
 }
 
 void AA9MotorPool08::BeginPlay()
@@ -128,7 +130,8 @@ void AA9MotorPool08::BeginPlay()
 
 void AA9MotorPool08::Say(const TCHAR* Name, float Volume, float Pitch, const FVector& At) const
 {
-	USoundBase* S = LoadObject<USoundBase>(nullptr, *(FString(Root) + TEXT("Ses/SW_MP_") + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	USoundBase* S = LoadObject<USoundBase>(nullptr, *(Kit.Root + TEXT("Ses/SW_") + Kit.Tag + TEXT("_") + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!S && Kit.Tag != TEXT("MP")) { S = LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_")) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet); }      // kapı, düğme, kol: ortak ses
 	if (!S) { UE_LOG(LogA9Mp08, Warning, TEXT("[A9] EKSIK SES SW_MP_%s"), Name); return; }
 	static USoundAttenuation* Near = nullptr;
 	if (!Near) { Near = NewObject<USoundAttenuation>(GetTransientPackage()); Near->AddToRoot(); Near->Attenuation.AttenuationShapeExtents = FVector(160.0); Near->Attenuation.FalloffDistance = 4200.f; Near->Attenuation.bAttenuateWithLPF = true; }
@@ -138,7 +141,8 @@ void AA9MotorPool08::Say(const TCHAR* Name, float Volume, float Pitch, const FVe
 UAudioComponent* AA9MotorPool08::Keep(const TCHAR* Name, const FVector& At)
 {
 	if (TObjectPtr<UAudioComponent>* C = Loops.Find(Name)) { return *C; }
-	USoundBase* S = LoadObject<USoundBase>(nullptr, *(FString(Root) + TEXT("Ses/") + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	USoundBase* S = LoadObject<USoundBase>(nullptr, *(Kit.Root + TEXT("Ses/SW_") + Kit.Tag + TEXT("_") + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!S && Kit.Tag != TEXT("MP")) { S = LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_")) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet); }
 	if (!S) { UE_LOG(LogA9Mp08, Warning, TEXT("[A9] EKSIK SES %s"), Name); Loops.Add(Name, nullptr); return nullptr; }
 	UAudioComponent* C = NewObject<UAudioComponent>(this); C->SetSound(S); C->SetupAttachment(Skin); C->SetRelativeLocation(At);
 	C->bAllowSpatialization = true; C->bOverrideAttenuation = true; C->AttenuationOverrides.AttenuationShapeExtents = FVector(220.0); C->AttenuationOverrides.FalloffDistance = 9000.f; C->AttenuationOverrides.bAttenuateWithLPF = true;
@@ -174,22 +178,22 @@ void AA9MotorPool08::Pose(float Dt)
 	auto Yaw = [](double D) { return FQuat(FVector::ZAxisVector, FMath::DegreesToRadians(D)); };
 	auto Pitch = [](double D) { return FRotator(D, 0.0, 0.0).Quaternion(); };
 	auto Roll_ = [](double D) { return FQuat(FVector::XAxisVector, FMath::DegreesToRadians(D)); };
-	Turn_(TEXT("Kapi_L"), Yaw(64.0 * At(TEXT("Kapi_L")))); Turn_(TEXT("Kapi_R"), Yaw(-64.0 * At(TEXT("Kapi_R"))));
+	Turn_(TEXT("Kapi_L"), Yaw(Kit.DoorOpen * At(TEXT("Kapi_L")))); Turn_(TEXT("Kapi_R"), Yaw(-Kit.DoorOpen * At(TEXT("Kapi_R"))));
 	Turn_(TEXT("Kaput"), Pitch(47.0 * At(TEXT("Kaput")))); Turn_(TEXT("Arka_Kapak"), Pitch(87.0 * At(TEXT("Arka_Kapak"))));
 	Turn_(TEXT("Torpido"), Pitch(68.0 * At(TEXT("Torpido")))); Turn_(TEXT("Guneslik_L"), Pitch(72.0 * At(TEXT("Guneslik_L")))); Turn_(TEXT("Guneslik_R"), Pitch(72.0 * At(TEXT("Guneslik_R"))));
 	for (int32 i = 0; i < 2; ++i)
 	{
 		const TCHAR* G = i ? TEXT("YanCam_R") : TEXT("YanCam_L"); const FMove* M = Move.Find(G); const float A = M ? M->At : 0.f; const double S = i ? 1.0 : -1.0;
-		Turn_(G, FQuat::Identity, FVector(0.0, S * 6.5 * A, -36.5 * A)); Turn_(i ? TEXT("Cam_Kolu_R") : TEXT("Cam_Kolu_L"), FQuat(FVector::YAxisVector, UE_TWO_PI * 3.5 * A * S));
+		Turn_(G, FQuat::Identity, FVector(0.0, S * Kit.Drop.Y * A, Kit.Drop.Z * A)); Turn_(i ? TEXT("Cam_Kolu_R") : TEXT("Cam_Kolu_L"), FQuat(FVector::YAxisVector, UE_TWO_PI * 3.5 * A * S));
 		Turn_(i ? TEXT("Kelebek_R") : TEXT("Kelebek_L"), Yaw(S * -62.0 * At(i ? TEXT("Kelebek_R") : TEXT("Kelebek_L"))));
 	}
 	Turn_(TEXT("Kapi_Ac_L"), FQuat(FVector::YAxisVector, -0.55 * At(TEXT("Kapi_Ac_L"))));
 	for (const TCHAR* N : { TEXT("Dugme_Far"), TEXT("Dugme_Silecek"), TEXT("Dugme_Jikle"), TEXT("Dugme_Isik") }) { Turn_(N, FQuat::Identity, FVector(-1.5 * At(N), 0, 0)); }
 	Turn_(TEXT("Radyo_Ses"), Roll_(-120.0 * At(TEXT("Radyo_Ses")))); Turn_(TEXT("Anahtar"), Roll_(-52.0 * At(TEXT("Anahtar")))); Turn_(TEXT("ElFreni"), Pitch(-26.0 + 26.0 * At(TEXT("ElFreni"))));
 	// Silecekler: camın normali çevresinde, eklemli kol gibi ikisi aynı anda.
-	const FVector Glass = FVector(1.0, 0.0, 0.565).GetSafeNormal(); const double W = 0.5 - 0.5 * FMath::Cos(Wipe * UE_TWO_PI);
+	const FVector Glass = Kit.Glass.GetSafeNormal(); const double W = 0.5 - 0.5 * FMath::Cos(Wipe * UE_TWO_PI);
 	Turn_(TEXT("Silecek_L"), FQuat(Glass, FMath::DegreesToRadians(84.0 * W))); Turn_(TEXT("Silecek_R"), FQuat(Glass, FMath::DegreesToRadians(84.0 * W)));
-	Turn_(TEXT("Direksiyon"), FQuat(Column, SeenSteer.load() * 13.0)); Turn_(TEXT("Sinyal_Kolu"), FQuat(Column, FMath::DegreesToRadians(9.0 * Signal)));
+	Turn_(TEXT("Direksiyon"), FQuat(Kit.Column, SeenSteer.load() * Kit.Wheel)); Turn_(TEXT("Sinyal_Kolu"), FQuat(Kit.Column, FMath::DegreesToRadians(9.0 * Signal)));
 	Turn_(TEXT("Pedal_Debriyaj"), Pitch(15.0 * Pedal[0])); Turn_(TEXT("Pedal_Fren"), Pitch(11.0 * Pedal[1])); Turn_(TEXT("Pedal_Gaz"), Pitch(-13.0 * Pedal[2]));
 	Turn_(TEXT("Vites_Kolu"), FRotator(-Stick_.X, 0.0, Stick_.Y).Quaternion());
 	static const TCHAR* const Dial[5] = { TEXT("Ibre_Hiz"), TEXT("Ibre_Yakit"), TEXT("Ibre_Isi"), TEXT("Ibre_Yag"), TEXT("Ibre_Amper") };
@@ -197,13 +201,16 @@ void AA9MotorPool08::Pose(float Dt)
 	Turn_(TEXT("Pervane"), FQuat(FVector::XAxisVector, Fan)); Turn_(TEXT("Krank"), FQuat(FVector::XAxisVector, Fan * 0.8));
 	// Tekerler: zemini gören yay ne kadar ezildiyse o kadar yukarıda.
 	const double V = SeenV.load();
-	for (int32 i = 0; i < 4 && i < Tyre.Num(); ++i)
+	for (int32 i = 0; i < 4; ++i)
 	{
 		const float To = FMath::Clamp(SeenPress[i].load() - 0.09f, -0.12f, 0.11f) * 100.f;
-		Ride_[i] = FMath::FInterpTo(Ride_[i], To, Dt, 26.f); Roll[i] = FMath::Fmod(Roll[i] + static_cast<float>(V * Dt / 0.346), UE_TWO_PI);
-		const FVector C(i < 2 ? 0.0 : -R.Base * 100.0, i % 2 ? 80.0 : -80.0, 34.6 + Ride_[i]);
-		const FQuat S = Yaw(i < 2 ? FMath::RadiansToDegrees(SeenSteer.load()) : 0.0);
-		Tyre[i]->SetRelativeLocationAndRotation(C, S * FQuat(FVector::YAxisVector, Roll[i]) * Yaw(i % 2 ? 180.0 : 0.0));
+		Ride_[i] = FMath::FInterpTo(Ride_[i], To, Dt, 26.f); Roll[i] = FMath::Fmod(Roll[i] + static_cast<float>(V * Dt / (Kit.TyreR * 0.01)), UE_TWO_PI);
+	}
+	for (int32 i = 0; i < Tyre.Num() && i < Kit.Tyres.Num(); ++i)
+	{
+		const FA9Tyre& K = Kit.Tyres[i]; const FVector C(K.X, K.Y, Kit.TyreR + Ride_[K.Foot]);
+		const FQuat S = Yaw(K.bSteer ? FMath::RadiansToDegrees(SeenSteer.load()) : 0.0);
+		Tyre[i]->SetRelativeLocationAndRotation(C, S * FQuat(FVector::YAxisVector, Roll[K.Foot]) * Yaw(K.bFlip ? 180.0 : 0.0));
 		if (i < 2)
 		{
 			if (UStaticMeshComponent* D = P(i ? TEXT("Kampana_R") : TEXT("Kampana_L"))) { D->SetRelativeLocationAndRotation(C + S.RotateVector(FVector(0, i ? -9.0 : 9.0, 0)), S * Yaw(i ? 180.0 : 0.0)); }
@@ -217,7 +224,7 @@ void AA9MotorPool08::Lamps(float Dt)
 	const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float Night = Sky ? FMath::Clamp(static_cast<float>(1.0 - (Sky->SunHeight() + 2.0) / 10.0), 0.f, 1.f) : 0.f;
 	const bool bOn = Head > 0; const float F = bOn ? 1.f : 0.f;
 	Lit(TEXT("Far_Cam_L"), F); Lit(TEXT("Far_Cam_R"), F);
-	for (USpotLightComponent* L : Beam) { if (L->IsVisible() != bOn) { L->SetVisibility(bOn); } if (bOn) { L->SetIntensity(180000.f); } }
+	for (USpotLightComponent* L : Beam) { if (L->IsVisible() != bOn) { L->SetVisibility(bOn); } if (bOn) { L->SetIntensity(Kit.Power); } }
 	const bool bBrake = Pedal[1] > 0.1f;
 	if (Signal) { Blink += Dt / 0.70f; if (Blink >= 1.f) { Blink -= 1.f; } } else { Blink = 0.f; }
 	const bool bFlash = Signal && Blink < 0.5f;
@@ -245,7 +252,7 @@ void AA9MotorPool08::Tick(float Dt)
 	if (ComeIn >= 0.f && (ComeIn -= Dt) < 0.f)
 	{
 		ComeIn = -1.f;
-		if (AA9Walker* W = Coming.Get(); W && FVector::Dist2D(W->GetActorLocation(), Skin->GetComponentTransform().TransformPosition(FVector(-140, -90, 0))) < 260.0) { Super::Enter(W); if (Driver) { bKey = true; Move[TEXT("Anahtar")].To = 1.f; bHandPull = false; Move[TEXT("ElFreni")].To = 0.f; bManual = false; WantGear = 2; Say(TEXT("Koltuk"), 0.5f); } }
+		if (AA9Walker* W = Coming.Get(); W && FVector::Dist2D(W->GetActorLocation(), Skin->GetComponentTransform().TransformPosition(FVector(Kit.Door.X, Kit.Door.Y, 0))) < 260.0) { Super::Enter(W); if (Driver) { bKey = true; Move[TEXT("Anahtar")].To = 1.f; bHandPull = false; Move[TEXT("ElFreni")].To = 0.f; bManual = false; WantGear = Box.Start; Say(TEXT("Koltuk"), 0.5f); } }
 		Coming.Reset(); Move[TEXT("Kapi_L")].To = 0.f;
 	}
 	const bool bIn = Driver != nullptr;
@@ -265,14 +272,13 @@ void AA9MotorPool08::Tick(float Dt)
 void AA9MotorPool08::Cabin(float Dt)
 {
 	const double V = FMath::Abs(SeenV.load()), Rpm = SeenRpm.load(); const int32 G = SeenGear.load(); const bool bOn = Rpm > 250.0;
-	static const FVector2D Slot[5] = { FVector2D(9, -11), FVector2D(8, -5), FVector2D(-9, -5), FVector2D(8, 4), FVector2D(-9, 4) };      // geri sol yukarıda, 1-2 solda, 3-4 sağda
 	const bool bMid = SeenClutch.load() > 0.85 && V < 0.2 && FMath::Abs(Gas) < 0.05f && !bManual;
-	Stick_ = FMath::Vector2DInterpTo(Stick_, bMid ? FVector2D(0, 0) : Slot[FMath::Clamp(G, 0, 4)], Dt, 13.f);
+	Stick_ = FMath::Vector2DInterpTo(Stick_, bMid ? FVector2D(0, 0) : SlotOf(G), Dt, 13.f);
 	if (G != WasGear) { WasGear = G; Say(TEXT("Vites"), 0.55f, FMath::FRandRange(0.95f, 1.05f), FVector(-104, 0, 80)); }
 	if (const int32 N = SeenGrind.load(); N != Ground) { Ground = N; Say(TEXT("Catirti"), 0.6f, 1.f, FVector(-90, 0, 55)); }
-	if (const int32 N = SeenStall.load(); N != Stalled) { Stalled = N; Say(TEXT("Bogul"), 0.8f, 1.f, FVector(-10, 0, 70)); bKey = false; Move[TEXT("Anahtar")].To = 0.f; UE_LOG(LogA9Mp08, Display, TEXT("[A9] MP08 motor boguldu")); }
+	if (const int32 N = SeenStall.load(); N != Stalled) { Stalled = N; Say(TEXT("Bogul"), 0.8f, 1.f, Kit.Engine); bKey = false; Move[TEXT("Anahtar")].To = 0.f; UE_LOG(LogA9Mp08, Display, TEXT("[A9] MP08 motor boguldu")); }
 	if (bKey && bOn) { Warm = FMath::Min(Warm + Dt / 260.f, 0.5f); }
-	const float To[5] = { static_cast<float>(-135.0 + 270.0 * FMath::Min(V * 2.23694 / 100.0, 1.0)), bKey ? 8.f : -60.f, -60.f + 120.f * Warm, bKey ? -60.f + static_cast<float>(FMath::Clamp(Rpm / 2200.0, 0.0, 1.0) * 74.0) + (bOn ? 22.f : 0.f) : -60.f, !bKey ? -60.f : bOn ? 14.f - (Head ? 8.f : 0.f) : -14.f };
+	const float To[5] = { static_cast<float>(-135.0 + 270.0 * FMath::Min(V * 2.23694 / Kit.DialTop, 1.0)), bKey ? 8.f : -60.f, -60.f + 120.f * Warm, bKey ? -60.f + static_cast<float>(FMath::Clamp(Rpm / 2200.0, 0.0, 1.0) * 74.0) + (bOn ? 22.f : 0.f) : -60.f, !bKey ? -60.f : bOn ? 14.f - (Head ? 8.f : 0.f) : -14.f };
 	const float Rate[5] = { 7.f, 1.6f, 1.2f, 3.5f, 5.f };
 	for (int32 i = 0; i < 5; ++i) { NeedleNow[i] = FMath::FInterpTo(NeedleNow[i], To[i], Dt, Rate[i]); }
 	if (bOn && V > 2.0) { NeedleNow[0] += FMath::Sin(GetWorld()->GetTimeSeconds() * 31.f) * 0.10f; }      // kablolu hız göstergesi hafif titrer
@@ -284,25 +290,25 @@ void AA9MotorPool08::Sound(float Dt)
 	for (UAudioComponent* C : Motor) { if (C) { C->SetVolumeMultiplier(0.001f); } }      // eski aracın motoru susar
 	const float Rpm = static_cast<float>(SeenRpm.load()); Load = FMath::FInterpTo(Load, FMath::Abs(Gas), Dt, 9.f);
 	const float Open = FMath::Max3(Move[TEXT("YanCam_L")].At, Move[TEXT("YanCam_R")].At, FMath::Max(Move[TEXT("Kapi_L")].At, Move[TEXT("Kaput")].At));
-	int32 K = 0; while (K < 2 && Rpm > LoopAt[K + 1]) { ++K; }
-	const float Mix = FMath::Clamp((Rpm - LoopAt[K]) / (LoopAt[K + 1] - LoopAt[K]), 0.f, 1.f), On = FMath::Clamp((Rpm - 180.f) / 300.f, 0.f, 1.f);
+	int32 K = 0; while (K < 2 && Rpm > Kit.LoopAt[K + 1]) { ++K; }
+	const float Mix = FMath::Clamp((Rpm - Kit.LoopAt[K]) / (Kit.LoopAt[K + 1] - Kit.LoopAt[K]), 0.f, 1.f), On = FMath::Clamp((Rpm - 180.f) / 300.f, 0.f, 1.f);
 	for (int32 i = 0; i < 4; ++i)
 	{
-		UAudioComponent* C = Keep(*LoopName[i].ToString(), FVector(-10, 0, 70)); if (!C) { continue; }
+		UAudioComponent* C = Keep(*FString::Printf(TEXT("Motor_%d"), i), Kit.Engine); if (!C) { continue; }
 		const float S = i == K ? 1.f - Mix : i == K + 1 ? Mix : 0.f;
-		C->SetPitchMultiplier(FMath::Clamp(Rpm / LoopAt[i], 0.2f, 3.f)); C->SetVolumeMultiplier(FMath::Max(On * FMath::Sqrt(S) * (0.40f + 0.45f * Load), 0.001f)); C->SetLowPassFilterEnabled(true); C->SetLowPassFilterFrequency(FMath::Lerp(950.f + 1300.f * Load, 9000.f, Open));
+		C->SetPitchMultiplier(FMath::Clamp(Rpm / Kit.LoopAt[i], 0.2f, 3.f)); C->SetVolumeMultiplier(FMath::Max(On * FMath::Sqrt(S) * (0.40f + 0.45f * Load), 0.001f)); C->SetLowPassFilterEnabled(true); C->SetLowPassFilterFrequency(FMath::Lerp(950.f + 1300.f * Load, 9000.f, Open));
 	}
 	const float V = static_cast<float>(FMath::Abs(SeenV.load())), Fast = FMath::Clamp(V / 24.f, 0.f, 1.f);
-	if (UAudioComponent* C = Keep(TEXT("SW_MP_Yol"), FVector(-150, 0, 20))) { C->SetVolumeMultiplier(FMath::Max(FMath::Pow(Fast, 1.2f) * 0.7f, 0.001f)); C->SetPitchMultiplier(0.7f + 0.5f * Fast); }
-	if (UAudioComponent* C = Keep(TEXT("SW_MP_Ruzgar"), FVector(-110, -80, 140))) { C->SetVolumeMultiplier(FMath::Max(FMath::Square(Fast) * (0.12f + 0.8f * Open), 0.001f)); }
-	if (UAudioComponent* C = Keep(TEXT("SW_MP_Disli"), FVector(-90, 0, 45))) { const int32 G = SeenGear.load(); C->SetVolumeMultiplier(FMath::Max((G == 4 ? 0.03f : 0.16f) * On * FMath::Clamp(V / 6.f, 0.f, 1.f), 0.001f)); C->SetPitchMultiplier(FMath::Clamp(Rpm / 1800.f, 0.3f, 2.4f)); }
-	if (UAudioComponent* C = Keep(TEXT("SW_MP_CamKolu"), FVector(-97, -80, 90))) { const FMove &A = Move[TEXT("YanCam_L")], &B = Move[TEXT("YanCam_R")]; C->SetVolumeMultiplier(A.At != A.To || B.At != B.To ? 0.5f : 0.001f); }
+	if (UAudioComponent* C = Keep(TEXT("Yol"), FVector(-150, 0, 20))) { C->SetVolumeMultiplier(FMath::Max(FMath::Pow(Fast, 1.2f) * 0.7f, 0.001f)); C->SetPitchMultiplier(0.7f + 0.5f * Fast); }
+	if (UAudioComponent* C = Keep(TEXT("Ruzgar"), FVector(-110, -80, 140))) { C->SetVolumeMultiplier(FMath::Max(FMath::Square(Fast) * (0.12f + 0.8f * Open), 0.001f)); }
+	if (UAudioComponent* C = Keep(TEXT("Disli"), FVector(-90, 0, 45))) { const int32 G = SeenGear.load(); C->SetVolumeMultiplier(FMath::Max((G == Box.Top ? 0.03f : 0.16f) * On * FMath::Clamp(V / 6.f, 0.f, 1.f), 0.001f)); C->SetPitchMultiplier(FMath::Clamp(Rpm / 1800.f, 0.3f, 2.4f)); }
+	if (UAudioComponent* C = Keep(TEXT("CamKolu"), FVector(-97, -80, 90))) { const FMove &A = Move[TEXT("YanCam_L")], &B = Move[TEXT("YanCam_R")]; C->SetVolumeMultiplier(A.At != A.To || B.At != B.To ? 0.5f : 0.001f); }
 }
 
 void AA9MotorPool08::OnHorn() { Say(TEXT("Korna"), 1.f, 1.f, FVector(55, 0, 60)); }
 
-void AA9MotorPool08::OnGearUp() { if (!bManual) { bManual = true; WantGear = FMath::Clamp(SeenGear.load(), 0, 4); } WantGear = FMath::Min(WantGear + 1, 4); }
-void AA9MotorPool08::OnGearDown() { if (!bManual) { bManual = true; WantGear = FMath::Clamp(SeenGear.load(), 0, 4); } WantGear = FMath::Max(WantGear - 1, 0); }
+void AA9MotorPool08::OnGearUp() { if (!bManual) { bManual = true; WantGear = FMath::Clamp(SeenGear.load(), 0, Box.Top); } WantGear = FMath::Min(WantGear + 1, Box.Top); }
+void AA9MotorPool08::OnGearDown() { if (!bManual) { bManual = true; WantGear = FMath::Clamp(SeenGear.load(), 0, Box.Top); } WantGear = FMath::Max(WantGear - 1, 0); }
 void AA9MotorPool08::OnClutch(const FInputActionValue& V) { bFoot = V.Get<bool>(); }
 
 /** Bakılan yere en yakın tutamak. */
@@ -310,7 +316,7 @@ FString AA9MotorPool08::Nearest(const FVector& From, const FVector& Dir, bool bI
 {
 	const FTransform T = Skin->GetComponentTransform(); const FVector A = T.InverseTransformPosition(From), D = T.InverseTransformVectorNoScale(Dir).GetSafeNormal();
 	FString Best; double Good = 1.0;
-	for (const FGrip& G : Grips)
+	for (const FA9Grip& G : Kit.Grips)
 	{
 		if (G.bIn != bInside) { continue; }
 		const FVector To = G.At - A; const double Far = FVector::DotProduct(To, D); if (Far < 5.0 || Far > Reach) { continue; }
@@ -322,12 +328,12 @@ FString AA9MotorPool08::Nearest(const FVector& From, const FVector& Dir, bool bI
 bool AA9MotorPool08::Work(const FString& N)
 {
 	auto Flip = [this](const TCHAR* K) { FMove& M = Move[K]; M.To = M.To > 0.5f ? 0.f : 1.f; return M.To > 0.5f; };
-	const FVector Seat(-110, -30, 100);
+	const FVector Seat = Kit.Seat;
 	if (N == TEXT("Dugme_Far")) { Head = Head ? 0 : 1; Flip(TEXT("Dugme_Far")); Say(TEXT("Dugme"), 0.6f, 1.f, Seat); }
 	else if (N == TEXT("Dugme_Silecek")) { WipeSpeed = (WipeSpeed + 1) % 3; Move[TEXT("Dugme_Silecek")].To = WipeSpeed * 0.5f; Say(TEXT("Dugme"), 0.5f, 1.1f, Seat); }
 	else if (N == TEXT("Dugme_Jikle")) { Flip(TEXT("Dugme_Jikle")); Say(TEXT("Dugme"), 0.5f, 0.85f, Seat); }
 	else if (N == TEXT("Dugme_Isik") || N == TEXT("Tavan_Lamba")) { bDome = !bDome; Move[TEXT("Dugme_Isik")].To = bDome; Say(TEXT("Tik"), 0.5f, 1.f, Seat); }
-	else if (N == TEXT("Anahtar")) { bKey = !bKey; Move[TEXT("Anahtar")].To = bKey; Say(bKey ? TEXT("Mars") : TEXT("Dur"), 0.9f, 1.f, FVector(-10, 0, 70)); }
+	else if (N == TEXT("Anahtar")) { bKey = !bKey; Move[TEXT("Anahtar")].To = bKey; Say(bKey ? TEXT("Mars") : TEXT("Dur"), 0.9f, 1.f, Kit.Engine); }
 	else if (N == TEXT("Radyo_Ses")) { bRadio = Flip(TEXT("Radyo_Ses")); Say(TEXT("Tik"), 0.5f, 1.1f, Seat); }
 	else if (N == TEXT("Radyo_Ayar")) { Say(TEXT("Tik"), 0.3f, 1.3f, Seat); }
 	else if (N == TEXT("Torpido")) { const bool b = Flip(TEXT("Torpido")); Say(b ? TEXT("TorpidoAc") : TEXT("TorpidoKapa"), 0.6f, 1.f, FVector(-87, 48, 105)); }
@@ -339,13 +345,13 @@ bool AA9MotorPool08::Work(const FString& N)
 	else if (N == TEXT("Arka_Kapak")) { Flip(TEXT("Arka_Kapak")); Say(TEXT("Zincir"), 0.6f, 1.f, FVector(-385, 0, 90)); }
 	else if (N == TEXT("Kapi_R") || N == TEXT("Kapi_L")) { if (Flip(*N)) { Say(TEXT("KapiAc"), 0.8f, 1.f, Pivot.FindRef(*N)); } }
 	else { return false; }
-	UE_LOG(LogA9Mp08, Display, TEXT("[A9] MP08 el: %s"), *N);
+	UE_LOG(LogA9Mp08, Display, TEXT("[A9] %s el: %s"), *Kit.Tag, *N);
 	return true;
 }
 
 bool AA9MotorPool08::Grab()
 {
-	const FString N = Nearest(Eye->GetComponentLocation(), Eye->GetForwardVector(), true, 130.f);
+	const FString N = Nearest(Eye->GetComponentLocation(), Eye->GetForwardVector(), true, Kit.Reach);
 	return !N.IsEmpty() && Work(N);
 }
 
@@ -359,7 +365,7 @@ bool AA9MotorPool08::Touch(AA9Walker* Who, const FVector& From, const FVector& D
 void AA9MotorPool08::Enter(AA9Walker* Who)
 {
 	if (!Who || !bReady || Driver || ComeIn >= 0.f) { return; }
-	Coming = Who; ComeIn = 0.70f; Move[TEXT("Kapi_L")].To = 1.f; Say(TEXT("KapiAc"), 0.85f, 1.f, FVector(-150, -98, 109));
+	Coming = Who; ComeIn = 0.70f; Move[TEXT("Kapi_L")].To = 1.f; Say(TEXT("KapiAc"), 0.85f, 1.f, Kit.Door);
 }
 
 bool AA9MotorPool08::Leave()
@@ -367,22 +373,23 @@ bool AA9MotorPool08::Leave()
 	if (Driver && FMath::Abs(SeenV.load()) > 1.0) { return false; }
 	Move[TEXT("Kapi_L")].To = 1.f; Move[TEXT("Kapi_L")].At = FMath::Max(Move[TEXT("Kapi_L")].At, 0.6f); Move[TEXT("Kapi_Ac_L")].At = 1.f; Move[TEXT("Kapi_Ac_L")].To = 0.f;
 	if (!Super::Leave()) { Move[TEXT("Kapi_L")].To = 0.f; return false; }
-	Say(TEXT("KapiAc"), 0.8f, 1.f, FVector(-150, -98, 109)); Say(TEXT("Dur"), 0.8f, 1.f, FVector(-10, 0, 70)); bHandPull = true; Move[TEXT("ElFreni")].To = 1.f; Move[TEXT("Anahtar")].To = 0.f; bKey = true; bFoot = false; Signal = 0; WipeSpeed = 0; ComeIn = 0.9f; Coming.Reset();      // inince kapı kendi kapanır
+	Say(TEXT("KapiAc"), 0.8f, 1.f, Kit.Door); Say(TEXT("Dur"), 0.8f, 1.f, Kit.Engine); bHandPull = true; Move[TEXT("ElFreni")].To = 1.f; Move[TEXT("Anahtar")].To = 0.f; bKey = true; bFoot = false; Signal = 0; WipeSpeed = 0; ComeIn = 0.9f; Coming.Reset();      // inince kapı kendi kapanır
 	return true;
 }
 
 FString AA9MotorPool08::Report() const
 {
-	FString S = Super::Report() + FString::Printf(TEXT(" | MP08 parca %d kavrama %.2f elle %d istek %d far %d silecek %d sinyal %d elfren %d anahtar %d"), Part.Num(), SeenClutch.load(), bManual ? 1 : 0, WantGear, Head, WipeSpeed, Signal, bHandPull ? 1 : 0, bKey ? 1 : 0);
+	FString S = Super::Report() + FString::Printf(TEXT(" | parca %d kavrama %.2f elle %d istek %d far %d silecek %d sinyal %d elfren %d anahtar %d"), Part.Num(), SeenClutch.load(), bManual ? 1 : 0, WantGear, Head, WipeSpeed, Signal, bHandPull ? 1 : 0, bKey ? 1 : 0);
 	for (const auto& It : Move) { if (It.Value.At > 0.01f) { S += FString::Printf(TEXT(" %s=%.2f"), *It.Key.ToString(), It.Value.At); } }
 	return S;
 }
 
-static FAutoConsoleCommandWithWorldAndArgs GMp08(TEXT("a9.Mp08"), TEXT("Motor Pool 08 denemesi: a9.Mp08 <parca> | durum | bak <x y z hx hy hz>"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
+static void TryOut(const TArray<FString>& A, UWorld* W, const TCHAR* Tag)
 {
 	if (!W || !A.Num()) { return; }
 	for (TActorIterator<AA9MotorPool08> It(W); It; ++It)
 	{
+		if (It->KitTag() != Tag) { continue; }
 		if (A[0] == TEXT("durum")) { UE_LOG(LogA9Mp08, Display, TEXT("[A9] %s"), *It->Report()); }
 		else if (A[0] == TEXT("bak") && A.Num() > 6)      // oyuncuyu aracın yanına, gözü verilen yere koyar (araç ekseni, cm)
 		{
@@ -401,5 +408,7 @@ static FAutoConsoleCommandWithWorldAndArgs GMp08(TEXT("a9.Mp08"), TEXT("Motor Po
 		else if (!It->Work(A[0])) { UE_LOG(LogA9Mp08, Warning, TEXT("[A9] MP08 boyle parca yok: %s"), *A[0]); }
 		return;
 	}
-	UE_LOG(LogA9Mp08, Warning, TEXT("[A9] MP08 haritada yok"));
-}));
+	UE_LOG(LogA9Mp08, Warning, TEXT("[A9] %s haritada yok"), Tag);
+}
+static FAutoConsoleCommandWithWorldAndArgs GMp08(TEXT("a9.Mp08"), TEXT("Motor Pool 08 denemesi: a9.Mp08 <parca> | durum | koy x y yon | bak x y z hx hy hz [aci]"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W) { TryOut(A, W, TEXT("MP")); }));
+static FAutoConsoleCommandWithWorldAndArgs GTractor(TEXT("a9.Cekici"), TEXT("Agir cekici denemesi: a9.Mp08 ile ayni soz dizimi"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W) { TryOut(A, W, TEXT("CK")); }));

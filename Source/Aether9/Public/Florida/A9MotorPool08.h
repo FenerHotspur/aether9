@@ -8,6 +8,22 @@
 class USpotLightComponent;
 class UPointLightComponent;
 
+/** Elin uzandığı yer: parça, aracın ekseninde nokta (cm), içeriden mi, yarıçap. */
+struct FA9Grip { FString Name; FVector At = FVector::ZeroVector; bool bIn = true; float Size = 4.f; };
+/** Bir teker: model, yer (cm), hangi dayanma noktasıyla iner kalkar (0-3), döner mi, ters mi. */
+struct FA9Tyre { FString Mesh; double X = 0.0, Y = 0.0; int32 Foot = 0; bool bSteer = false, bFlip = false; };
+/** Bir aracın takımı: aynı kod başka araca giydirilir (sahibin izni, 28 Aralık 2026 01:11). Varsayılan: Motor Pool 08. */
+struct FA9Kit
+{
+	FString Root = TEXT("/Game/Florida/Kamyonet/"), Tag = TEXT("MP"), Json = TEXT("A9_MP08.json");
+	TArray<FA9Grip> Grips;
+	TArray<FA9Tyre> Tyres;
+	double TyreR = 34.6, Wheel = 13.0, DialTop = 100.0, DoorOpen = 64.0, Tall = 1.70, Low = 0.36, ComBack = 0.43, ComUp = 0.60;
+	FVector Column = FVector(-0.788, 0.0, 0.616), Glass = FVector(1.0, 0.0, 0.565), Drop = FVector(0.0, 6.5, -36.5), Seat = FVector(-110, -30, 100), Engine = FVector(-10, 0, 70), Door = FVector(-150, -98, 109);
+	FVector Beam = FVector(70, 73, 69), Dome = FVector(-125, 0, 156), Glow = FVector(-98, -42, 105);
+	float LoopAt[4] = { 580.f, 1200.f, 2100.f, 3300.f }, Reach = 130.f, Power = 180000.f;
+};
+
 UCLASS()
 class AETHER9_API AA9MotorPool08 : public AA9Car
 {
@@ -21,7 +37,8 @@ public:
 	virtual bool Touch(AA9Walker* Who, const FVector& From, const FVector& Dir) override;
 	virtual FString Report() const override;
 	/** Deneme: parçayı adıyla kullanır (a9.Mp08). Dönen: böyle bir parça var mı. */
-	bool Work(const FString& Name);
+	virtual bool Work(const FString& Name);
+	const FString& KitTag() const { return Kit.Tag; }
 
 protected:
 	virtual void Build() override;
@@ -34,7 +51,11 @@ protected:
 	virtual void OnGearDown() override;
 	virtual void OnClutch(const FInputActionValue& V) override;
 
-private:
+protected:
+	FA9Kit Kit;
+	virtual void Fit();
+	/** Vites kolunun o vitesteki duruşu, derece. */
+	virtual FVector2D SlotOf(int32 G) const;
 	/** Açılıp kapanan parça: At 0..1 arası gider. */
 	struct FMove { float At = 0.f, To = 0.f, Rate = 2.f; bool bSpring = false; };
 	void Parts();
@@ -43,7 +64,7 @@ private:
 	void Lit(const TCHAR* Name, float Power);
 	void Say(const TCHAR* Name, float Volume, float Pitch = 1.f, const FVector& At = FVector(-100, 0, 100)) const;
 	FString Nearest(const FVector& From, const FVector& Dir, bool bInside, float Reach) const;
-	void Pose(float Dt);
+	virtual void Pose(float Dt);
 	void Lamps(float Dt);
 	UAudioComponent* Keep(const TCHAR* Name, const FVector& At);
 

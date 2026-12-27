@@ -101,7 +101,13 @@ protected:
 	struct FGround { FVector P = FVector::ZeroVector, N = FVector::UpVector; bool bHit = false; };
 	struct FOrder { FGround G[4]; float Gas = 0.f, Turn = 0.f; bool bHand = true, bOn = false; int32 Shift = 0; bool bManual = false, bFoot = false, bKey = true; float Clutch = 0.f; };
 	/** Gerçek aktarma: motorun ataleti, kavrama, düz vites. Yalnız bBox olan araçta (Motor Pool 08). */
-	struct FDrive { bool bBox = false; double Ratio[5] = { -7.05, 7.05, 3.58, 1.71, 1.0 }, Final = 3.73, Tyre = 0.346, J = 0.28, Clutch = 430.0; } Box;
+	struct FDrive
+	{
+		bool bBox = false; double Ratio[11] = { -7.05, 7.05, 3.58, 1.71, 1.0 }, Final = 3.73, Tyre = 0.346, J = 0.28, Clutch = 430.0;
+		int32 Top = 4, Start = 2;      // en üst vites, düzde kalkış vitesi
+		double CurveX[10] = { 0, 400, 600, 1000, 1600, 2200, 3000, 3800, 4400, 5000 }, CurveY[10] = { 0, 120, 190, 238, 261, 254, 232, 196, 140, 0 };      // takılı motorun torku, Nm
+		double Idle = 60.0, Bite = 700.0, UpAt = 1900.0, UpGas = 1300.0, DownAt = 1050.0, DownGas = 500.0, Rub = 14.0, RubV = 0.115, Swap = 0.80;      // rölanti rad/s; devir/dk; sürtünme Nm; vites süresi sn
+	} Box;
 	double Spin = 0.0, Hold = 1.0, ShiftT = -1.0; int32 NextGear = 2; bool bStall = false;      // yalnız fizik iş parçacığı
 	double Drive(double Dt, const FOrder& O, double Speed);
 	std::atomic<double> SeenClutch{ 0.0 }; std::atomic<int32> SeenGrind{ 0 }, SeenStall{ 0 }; std::atomic<float> SeenPress[4];
