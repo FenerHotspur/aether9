@@ -3,7 +3,7 @@ Hava, zil ve korna süzülmüş gürültü ile kiplerden üretilir. Gerçek bir 
 import os
 _y=os.path.dirname(os.path.abspath(__file__))+'/a9_mp08_ses.py';_k=open(_y,encoding='utf-8').read().replace('SW_MP_','SW_CK_').replace('Florida/Kamyonet/ses/','Florida/AgirKurtarma/ses/').replace('BOY=(.0026,.0029)','BOY=(.0088,.0094)');_s=_k.split('\n')
 os.makedirs(os.path.dirname(_y)+'/../Kaynak_Varliklar/Florida/AgirKurtarma/ses',exist_ok=True);__file__=_y
-exec('\n'.join(_s[:next(i for i,q in enumerate(_s) if q.startswith('for i,(rp'))]));exec('\n'.join(_s[next(i for i,q in enumerate(_s) if q.startswith('def oku')):next(i for i,q in enumerate(_s) if q.startswith('A=lambda'))]));exec(next(q for q in _s if q.startswith('def dongu')));exec(next(q for q in _s if q.startswith('def dz')))
+exec('\n'.join(_s[:next(i for i,q in enumerate(_s) if q.startswith('for i,(rp'))]));exec('\n'.join(_s[next(i for i,q in enumerate(_s) if q.startswith('def oku')):next(i for i,q in enumerate(_s) if q.startswith('# Her elle'))]));exec(next(q for q in _s if q.startswith('def dongu')));exec(next(q for q in _s if q.startswith('def dz')))
 A=lambda n:oku('impactMetal_%s.ogg'%n);W=lambda n:oku('impactWood_%s.ogg'%n)
 def vuruntu(dev,yuk,halka=True):      # her ateşlemede 1-4 kHz'lik kısa blok çınlaması
     n=len(dev);f=np.cumsum(dev/60./SR*3)+.5;i=np.nonzero(np.diff(np.floor(f))>0)[0];p=np.zeros(n);p[i]=r.uniform(.75,1.15,len(i))*np.array([1.,.86,1.07,.93,1.1,.9])[np.arange(len(i))%6]
@@ -25,7 +25,7 @@ yz('Yardimci',oda(kat_(.4,(0,.7,lp_(A('light_001'),2600)),(.02,.8,hava(.2,.05,15
 yz('TelsizAc',oda(kat_(.5,(0,.7,lp_(W('light_000')[:6000],2600)),(.10,.45,hava(.3,.10,500,2700)*.4),(.09,.6,kip(.04,[1500,2600],.005)))),.5);yz('TelsizKapa',oda(kat_(.35,(0,.6,kip(.04,[1300,2300],.005)),(.02,.4,hava(.12,.03,500,2700)*.4),(.14,.9,lp_(W('light_002')[:6000],1800)))),.55)
 n=int(1.5*SR);t=np.arange(n)/SR;ac=np.where(t<.95,1-np.exp(-t/.05),np.exp(-(t-.95)/.05));x=0      # iki boru: hava dolarken perde hafif çıkar
 for f,g in((233.1,1.),(311.1,.9)): ph=2*np.pi*np.cumsum(f*(1-.035*np.exp(-t/.07)-.02*(1-ac)))/SR;x=x+g*sum(np.sin(h*ph+.6*h)/h**.72*np.exp(-((h*f-1500)/2600)**2) for h in range(1,18))
-x=bp(x/x.std(),190,6000,1)*ac+.10*bp(r.standard_normal(n),1200,7000,1)*ac;yz('HavaliKorna',oda(x,.4,.35),.9)
+x=bp(x/x.std(),190,6000,1)*ac+.10*bp(r.standard_normal(n),1200,7000,1)*ac;yz("HavaliKorna",oda(x,.4,.35),.84)
 L=1.;t=np.arange(SR)/SR;x=np.sign(np.sin(2*np.pi*410*t))*.5+np.sin(2*np.pi*820*t+.4)+.6*np.sin(2*np.pi*2050*t);x=bp(np.tile(x,3),350,5200,1)[SR:2*SR]*(1+.25*np.sin(2*np.pi*41*t));dz('Zil',x/x.std(),.16)
 L=3.;t=np.arange(int(L*SR))/SR;x=dongu(L,lambda q:(q/(q+110))/(1+(q/950)**2)**.7+.5*np.exp(-((q-240)/12)**2));dz('Isitici',x*(1+.05*np.sin(2*np.pi*4*t)),.14)
 x=dongu(L,lambda q:(q/(q+90))/(1+(q/600)**2)**.7+1.6*np.exp(-((q-150)/5)**2)+.8*np.exp(-((q-300)/8)**2));dz('FanHava',x*(1+.18*np.sin(2*np.pi*25*t)),.15)

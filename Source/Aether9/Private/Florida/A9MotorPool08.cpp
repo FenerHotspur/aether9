@@ -130,8 +130,16 @@ void AA9MotorPool08::BeginPlay()
 
 void AA9MotorPool08::Say(const TCHAR* Name, float Volume, float Pitch, const FVector& At) const
 {
-	USoundBase* S = LoadObject<USoundBase>(nullptr, *(Kit.Root + TEXT("Ses/SW_") + Kit.Tag + TEXT("_") + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
-	if (!S && Kit.Tag != TEXT("MP")) { S = LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_")) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet); }      // kapı, düğme, kol: ortak ses
+	// Aynı ses iki kez üst üste gelmesin: üç çekim (ad, ad_2, ad_3) ve küçük perde oynaması (sahibin ses dersi, 28 Aralık 02:30).
+	auto Take = [&](const FString& Root) -> USoundBase*
+	{
+		TArray<USoundBase*, TInlineAllocator<3>> All;
+		for (int32 i = 0; i < 3; ++i) { USoundBase* X = LoadObject<USoundBase>(nullptr, *(Root + Name + (i ? FString::Printf(TEXT("_%d"), i + 1) : FString())), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!X) { break; } All.Add(X); }
+		return All.Num() ? All[FMath::RandHelper(All.Num())] : nullptr;
+	};
+	USoundBase* S = Take(Kit.Root + TEXT("Ses/SW_") + Kit.Tag + TEXT("_"));
+	if (!S && Kit.Tag != TEXT("MP")) { S = Take(TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_")); }      // kapı, düğme, kol: ortak ses
+	Pitch *= FMath::FRandRange(0.965f, 1.035f);
 	if (!S) { UE_LOG(LogA9Mp08, Warning, TEXT("[A9] EKSIK SES SW_MP_%s"), Name); return; }
 	static USoundAttenuation* Near = nullptr;
 	if (!Near) { Near = NewObject<USoundAttenuation>(GetTransientPackage()); Near->AddToRoot(); Near->Attenuation.AttenuationShapeExtents = FVector(160.0); Near->Attenuation.FalloffDistance = 4200.f; Near->Attenuation.bAttenuateWithLPF = true; }
