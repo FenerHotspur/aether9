@@ -43,8 +43,11 @@ Serbest dolaşma her bölümden sonra açıktır; görev haritadan seçilir.
 27 Aralık, geliştirme oyununda (paket değil) görülenler. Sahneler tek tek açılarak denendi; baştan sona, yeni oyundan, gerçek tuşla **henüz oynanmadı**.
 | Sahne | Durum |
 |---|---|
-| Mutfak | kahve gerçek E ile içildi; radyoya vurma kodda düzeldi, yeniden denenecek |
-| Telefon | gerçek E ile açıldı |
-| Arşiv | Holm ve Ruth görüldü; Holm'un kendi yüzü (beden 78) eklendi, denenmedi |
-| İzleme istasyonu | E basılı tutularak çanak döndü, sinyal 1,00, ses çaldı |
-| Lobi, yol, verandada bekleyiş | denenmedi |
+| Yatak odası, merdiven | gerçek yürüyüşle geçildi (27 Aralık, ge_bastan) |
+| Mutfak | radyo ve kahve gerçek tuşla; 8 Kasım 1968 gazetesi masada görüldü |
+| Telefon | gerçek tuşla açıldı |
+| Yol | kamyonete binildi, yola çıkıldı; üs kapısına kadar tek seferde sürülmedi |
+| Lobi, arşiv | Holm kendi yüzüyle ve Ruth görüldü; lobi ayrı denendi |
+| İzleme istasyonu | tuş basılı tutularak çanak döndü, sinyal 1,00, ses çaldı |
+| Verandada bekleyiş, Ay'ın doğuşu | ge_son: başından bitişe geçti, açılış kapandı |
+| Baştan sona, bir insan eliyle | denenmedi |

@@ -9,7 +9,12 @@ Durumlar: DÜZELDİ (oyunda görüldü) / KODLANDI (denenmedi) / AÇIK.
 | 04:45 | SILO-4 içine yağmur ve kar yağıyordu | DÜZELDİ | ge_siloyagmur: dışarıda kar, içeride kuru (yağmur ve kar modunda tünel ve kuyu) |
 | 04:44 | Future City bahçesi: tropik bitki, hindistan cevizi, ahşap direk, yangın musluğu, basamak taşı | DÜZELDİ | ge_bahce, ort. 74,2 / %1 düşük 61,3 FPS |
 | 05:08 | Yakıt kiti (küre tank, buzlu boru ve vana, tanker): `Paketler_2612/yakit_kiti`; rampa yakıt sahası ve helikopter pisti | AÇIK | sırada: açılıştan sonra |
-| 05:52 | Future City: 1969 giyimli sekiz kişi | KODLANDI | iş 17 |
+| 05:52 | Future City: 1969 giyimli sekiz kişi | DÜZELDİ | ge_halk, ort. 79,6 / %1 düşük 64,7 FPS |
 | 07:21 | MAY'ın garajı: iç ışık, kapı arkaları | DÜZELDİ | ge_garaj |
-| 07:24 | Garajda döşemeden çimen; boya panjuru atlıyor; tabanca mavi | KODLANDI | iş 17 |
-| 07:35 | MAY helikoptere yakıt verir | KODLANDI | iş 18 |
+| 07:24 | Garajda döşemeden çimen; boya panjuru atlıyor; tabanca mavi | DÜZELDİ | ge_boya, iş 26 |
+| 07:35 | MAY helikoptere yakıt verir | DÜZELDİ | ge_yakitver, gerçek tuş, 560 -> 640 kg |
+| 08:43 | Açılış sabahı baştan yola kadar tek seferde yüründü (gerçek tuşlar) | DÜZELDİ | ge_bastan, iş 24 |
+| 09:00 | Mutfak: gazete masada, elmalar yuvarlak, kupa tabağın içinden çıktı, ışık yeniden pişti | DÜZELDİ | ge_bastan BS_03b |
+| 09:35 | MAY garajında 17 cm havada duruyordu; oyuncu da döşemenin 12 cm üstünde yürüyordu | DÜZELDİ | ge_garaj, iş 33 |
+| 09:57 | Garajda kamyonun, odalarda ayakta duranların temas gölgesi yoktu ya da görünmeyecek kadar soluktu | DÜZELDİ | ge_golge2, iş 33 |
+| 10:10 | v42 paketi | AÇIK | zincir çalışıyor |
