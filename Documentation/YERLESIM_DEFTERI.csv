@@ -26,3 +26,5 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 4,Üç kutu çalı,693.6..695.5,103.2,,yatak odası penceresinin altı: temel çalısı,1960'lar bahçe evi düzeni,TASARIM
 4,Dört alçak çalı,700..702.6,103,,tuğla çiçeklik; resim penceresinin altı,evin kendi çiçekliği,TASARIM
 4,Dört ot kümesi,ev köşeleri,,,makinenin ulaşamadığı dipler,tasarım,TASARIM
+4,Beton temel kenarı,evin çevresi,,,"ev yerden 16,5 cm yukarıda beton plak üstündedir; kenarı görünür",Florida'da 1950-60 blok evlerinin plak temeli,TASARIM
+4,Pencere tipi klimanın dış yarısı,694.9,102.9,güney,içerideki klimanın (yatak odası) dışarıda kalan yarısı,klima içeride aynı yerde,TASARIM

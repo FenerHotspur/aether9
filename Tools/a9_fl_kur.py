@@ -164,6 +164,7 @@ e*=1.+.20*b0;e+=kr*kr*float3(1.,.17,.03)*1.2*saturate(1.-dot(s.rgb,1.)*2.2);retu
         c=m.h(GUR+'float yk=q.b(wp*.00031);float3 c0=s.rgb*(.90+.20*yk);float sv=step(uv.x,1000./4096.)*step(uv.y,1000./4096.);c0*=lerp(float3(1.,1.,1.),float3(b0,b1,b2),sv);return c0*lerp(float3(1.,1.,1.),%s,l3.b*%s);'%(('float3(.50,.42,.31)','.62') if ad!='FcYol' else ('float3(.42,.44,.30)','.90')),s=(s,'RGBA'),wp=wp,l3=(l2,'RGB'),uv=m.n('TextureCoordinate'),b0=bo[0],b1=bo[1],b2=bo[2])
         m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return s.a>.40&&s.a<.52?.42:.82;',F1,s=(s,'RGBA')),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.22),'MP_SPECULAR')
         isikla(m,c,wp,cam,nw,yan='float2 pi_=l2.rg*l2.rg;am=float3(ga.x,ga.y,ga.z)*pi_.r*1.05+float3(za.x,za.y,za.z)*pi_.g*1.25;float am_=(1.-smoothstep(.10,.15,s.a));yan_=c*float3(3.0,2.2,1.25)*am_*ve;',s=(s,'RGBA'),l2=(l2,'RGB'),ve=ve);m.bit();eal.save_loaded_asset(m.m,False);MEVD[ad]=m.m
+    x=iceri(KF+'Bahce/SM_FL_EvEk.fbx','Ev','SM_FL_EvEk');z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);x.set_material(0,MEVD['FcEv']);eal.save_loaded_asset(x,False)
     for f in g_.glob(P+'Kaynak_Varliklar/08_Ses/Ev/SW_YE_*.wav'): w=iceri(f,'Ses',os.path.basename(f)[:-4]);eal.save_loaded_asset(w,False)
 def ev_koy():
     import json as j_
@@ -171,6 +172,7 @@ def ev_koy():
     KAB=None
     for ad,kt in(('SM_KB_FcEv',True),('SM_KB_FcYol',True)):
         a=koy(kati(M+ad),E['x'],E['y'],E['z'],E['yaw'],ad='Ev_'+ad[6:]);[a.static_mesh_component.set_default_custom_primitive_data_float(i,v) for i,v in enumerate(BOYA)] if a else None
+    a=koy(G+'Ev/SM_FL_EvEk',E['x'],E['y'],E['z'],E['yaw'],ad='Ev_Ek',carp=False);a.set_editor_property('is_spatially_loaded',False)      # beton temel kenarı, klimanın dış yarısı
     KAB=[x for x in ea.get_all_level_actors() if x.get_actor_label()=='Ev_FcEv'][0]
     a=ea.spawn_actor_from_class(unreal.A9House,unreal.Vector(E['x']*100.,E['y']*100.,E['z']*100.),unreal.Rotator(0.,0.,E['yaw']));b=a.get_editor_property('body');b.set_static_mesh(eal.load_asset(G+'Ev/SM_YE_Oda'));b.set_editor_property('cast_shadow',False);L=[]
     for p in PJ:
