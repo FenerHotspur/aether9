@@ -1,0 +1,10 @@
+AETHER9 — MANIFEST
+Package: Aether9_Phase6_Batch47_Apollo_LM_Exterior_Hardware_Kit.zip
+Generated: 2026-12-27T14:32:58.467683+00:00
+Status: REFERENCE_CONCEPT_ONLY
+
+FILES:
+- A9_SPACE_051_LM_MESA_Equipment_Bay_Door.jpg | Asset ID: A9_SPACE_051 | Size: 778202 bytes | SHA256(16): 5589b87a6763032c
+- A9_SPACE_054_LM_Astronaut_Boarding_Ladder.jpg | Asset ID: A9_SPACE_054 | Size: 514529 bytes | SHA256(16): a8b56ca7a114bc72
+- A9_SPACE_057_LM_RCS_Thruster_Quad_Cluster.jpg | Asset ID: A9_SPACE_057 | Size: 595485 bytes | SHA256(16): cc5e3a2545d47e5a
+- PROMPTS.txt | Size: 3953 bytes
