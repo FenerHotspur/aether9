@@ -45,15 +45,15 @@ def dik(c,son,mod,uz,golge,y):
 # tür: harita ve kanal, metrekareye aday sayısı, noktanın yarı boyu (cm), modeller, boy, gömülme (cm), görüş (m), gölge, birbirine girmesin mi, yoğunluk çarpanı
 KIYI=(86000.,132000.,-150000.,51600.);KASABA=(-25000.,35000.,-32000.,32000.);HEP=(-70000.,131600.,-150000.,51600.)
 TUR=dict(
- Mese=dict(m=('T_FL_Habitat','B'),kutu=HEP,ppm=.012,ex=330.,mod=(('Mese0',1),('Mese1',1)),boy=(.50,.95),z=-12.,uz=380.,golge=True,ayikla=True,egik=2.),
- Palmiye=dict(m=('T_FL_Habitat','A'),kutu=HEP,ppm=.014,ex=170.,mod=(('Palm',1),),boy=(.26,.52),z=-15.,uz=380.,golge=True,ayikla=True,egik=4.),
+ Mese=dict(m=('T_FL_Habitat','B'),kutu=HEP,ppm=.012,ex=330.,mod=(('Mese0',1),('Mese1',1)),boy=(.50,.95),z=-12.,uz=1250.,golge=True,ayikla=True,egik=2.),
+ Palmiye=dict(m=('T_FL_Habitat','A'),kutu=HEP,ppm=.014,ex=170.,mod=(('Palm',1),),boy=(.26,.52),z=-15.,uz=1250.,golge=True,ayikla=True,egik=4.),
  Palmetto=dict(m=('T_FL_Habitat','G'),kutu=HEP,ppm=.10,ex=110.,mod=(('Palmetto1',3),('Palmetto2',3),('Cali',1),('Cali2',1)),boy=(.65,1.25),z=-8.,uz=140.,golge=True,ayikla=True,egik=6.),
  Egrelti=dict(m=('T_FL_Habitat','B'),kutu=HEP,ppm=.06,ex=60.,mod=(('Egrelti',1),),boy=(.7,1.3),z=-3.,uz=45.,golge=False,egik=8.),
  Ot=dict(m=('T_FL_Habitat','G'),kutu=HEP,ppm=.20,ex=60.,mod=(('Ot',1),),boy=(.6,1.2),z=-3.,uz=45.,golge=False,egik=8.),
  KumulOtu=dict(m=('T_FL_Habitat','R'),kutu=KIYI,ppm=.9,ex=45.,mod=(('KumOt2',2),('KumOt3',2),('KumOt4',2),('KumOt5',1)),boy=(.55,1.05),z=-5.,uz=75.,golge=False,egik=7.),
- Kabuk=dict(m=('T_FL_Habitat2','G'),kutu=KIYI,ppm=.45,ex=45.,mod=(('Kabuk0',1),('Kabuk1',2)),boy=(.8,1.3),z=.4,uz=32.,golge=False,egik=2.),
+ Kabuk=dict(m=('T_FL_Habitat2','G'),kutu=KIYI,ppm=1.3,ex=30.,mod=(('Kabuk0',1),('Kabuk1',2)),boy=(.8,1.3),z=.4,uz=32.,golge=False,egik=2.),
  KuruDal=dict(m=('T_FL_Habitat2','B'),kutu=HEP,ppm=.05,ex=60.,mod=(('Dal2',2),('Dal3',2),('Dal4',1)),boy=(.55,1.1),z=1.2,uz=40.,golge=False,egik=2.),
- Cakil=dict(m=('T_FL_Habitat2','R'),kutu=KASABA,ppm=5.,ex=14.,mod=(('Tas1',1),('Tas3',1)),boy=(.035,.12),z=-.6,uz=26.,golge=False,egik=180.))
+ Cakil=dict(m=('T_FL_Habitat2','R'),kutu=KASABA,ppm=12.,ex=9.,mod=(('Tas1',1),('Tas3',1)),boy=(.04,.15),z=-.6,uz=26.,golge=False,egik=180.))
 def secici(etiket):
     s=unreal.PCGActorSelectorSettings()
     for k,v in dict(actor_filter=en(unreal.PCGActorFilter,'ALL_WORLD_ACTORS'),actor_selection=en(unreal.PCGActorSelection,'BY_TAG'),actor_selection_tag=etiket,select_multiple=True).items(): s.set_editor_property(k,v)

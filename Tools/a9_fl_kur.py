@@ -107,7 +107,7 @@ def _():
     yk='float kb=step(uv.x,-.5);float yk=lerp(saturate(uv.x*5./9.),1.,kb);'
     m.cik(m.h('return float3(0.,0.,1.);'),'MP_NORMAL');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.72),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.18),'MP_SPECULAR');m.cik(m.h('return s.a*1.25;',F1,s=(s,'RGBA')),'MP_OPACITY_MASK')
     m.cik(m.h('float ye=saturate((s.g-max(s.r*.94,s.b))*14.);return c*float3(1.0,1.05,.42)*.75*ye*exp(-length(wp-cam)/bl2.z);',c=c,s=(s,'RGBA'),wp=wp,cam=cam),'MP_SUBSURFACE_COLOR')
-    isikla(m,c,wp,cam,m.h('return float3(0.,0.,.75);'),yan=yk+'am*=lerp(.30,1.,yk);',uv=u1)
+    isikla(m,c,wp,cam,m.h('return float3(0.,0.,.75);'),yan=yk+'am*=lerp(.46,1.,yk);',uv=u1)
     m.cik(m.h('if(uv.x<-.5){float w=-uv.x-1.;float f=uv.y*6.28;float ac=sin(t*(19.+6.*uv.y)+f*9.)*saturate(.55+.9*sin(t*1.7+f));return float3(sin(t*.8+f)*90.+sin(t*2.1+f*3.)*26.,cos(t*.63+f*2.)*70.,sin(t*1.3+f*4.)*34.)+float3(0.,0.,ac*w*4.6);}float h=max(uv.x,0.);float e=(.35+.45*sin(t*.23+p.x*.0004+p.y*.0003)+.30)*gr.w*1.5;float a=sin(t*.9+uv.y*6.28+p.x*.002)*.6+sin(t*2.3+uv.y*17.+p.y*.004)*.25;float ti=sin(t*7.3+p.x*.05+p.z*.07)*.10;return float3(a+ti,a*.6-ti,-abs(a)*.08)*min(h*h*9.,h*16.)*e;',t=tm,p=wp,uv=u1),'MP_WORLD_POSITION_OFFSET');m.bit();eal.save_loaded_asset(m.m,False);MBI=m.m
     # çim: her yaprak gerçek geometri; dibi koyu, ucu açık, biçilmiş uçta kuru iz
     m=MatF('M_FL_CimYap','Bitki',**LIF);uv=m.n('TextureCoordinate');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');tm=m.n('Time')

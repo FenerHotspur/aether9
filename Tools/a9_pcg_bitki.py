@@ -50,13 +50,13 @@ def palm_mal(n):
     return yaprak(ad,r,ton=(1.15,1.2,1.05),ic='saturate(length(lp.xy)/260.)',boy=2000.,salla=34.) if y else sert(ad,r,ton=(1.,.97,.92),dip=0.,boy=2000.,salla=34.)
 def modeller_kur():
     mb=yk_('/Game/Florida/Bitki/M_FL_Bitki');EM='/Game/Aether9/EarthSide/Meshes/';ET='/Game/Aether9/EarthSide/Textures/'
-    AG=((1.,1.),(.45,.42),(.18,.20),(.06,.09))
+    AG=((1.,1.),(.45,.42),(.18,.20),(.06,.09),(.015,.028))
     for i in(0,1): PB['Mese%d'%i]=model_d('SM_FLD_Mese%d'%i,EM+'SM_KB_Mese%d'%i,mb,AG,carp=True)
-    PB['Palm']=model_d('SM_FLD_Palmiye',EM+'SM_DP_Degirmen',palm_mal,((1.,1.),(.40,.30),(.14,.12),(.05,.05)))
+    PB['Palm']=model_d('SM_FLD_Palmiye',EM+'SM_DP_Degirmen',palm_mal,((1.,1.),(.40,.30),(.14,.12),(.05,.05),(.015,.018)))
     pm=yaprak('Palmetto',ET+'T_FB_Yelpaze',ton=(9.5,10.5,8.5),kes='s.a*1.15',ic='saturate(.15+length(lp.xy)/90.)',boy=150.,salla=3.5,sari=.12)
     for i in(1,2): PB['Palmetto%d'%i]=model_d('SM_FLD_Palmetto%d'%i,EM+'SM_FB_Yelpaze%d'%i,pm,((1.,1.),(.45,.30),(.18,.12)))
-    cl=yaprak('Cali',CP+'Textures/Flora/Bushs/T_Bush05_D',ton=(.72,.80,.55),ic='saturate(.1+length(lp.xy)/80.)',boy=150.,salla=3.);PB['Cali']=model_d('SM_FLD_Cali',CP+'Meshes/Flora/Bushs/SM_Bush5_01',cl)
-    c2=yaprak('Cali2',CP+'Textures/Flora/Bushs/T_Bush01_D',ton=(.70,.80,.55),ic='saturate(.1+length(lp.xy)/80.)',boy=150.,salla=3.);PB['Cali2']=model_d('SM_FLD_Cali2',CP+'Meshes/Flora/Bushs/SM_Bush1_03',c2)
+    cl=yaprak('Cali',CP+'Textures/Flora/Bushs/T_Bush05_D',ton=(.62,.74,.52),ic='saturate(.1+length(lp.xy)/80.)',boy=150.,salla=3.,gec=.30);PB['Cali']=model_d('SM_FLD_Cali',CP+'Meshes/Flora/Bushs/SM_Bush5_01',cl)
+    c2=yaprak('Cali2',CP+'Textures/Flora/Bushs/T_Bush01_D',ton=(.60,.74,.52),ic='saturate(.1+length(lp.xy)/80.)',boy=150.,salla=3.,gec=.30);PB['Cali2']=model_d('SM_FLD_Cali2',CP+'Meshes/Flora/Bushs/SM_Bush1_03',c2)
     for i in(2,3,4,5):      # kumul otu (deniz yulafının yerine: pakette tam türü yok)
         g=yaprak('KumOt%d'%i,CP+'Textures/Flora/Grass/T_Grass0%d_D'%i,ton=(1.25,1.18,.90),ic='saturate(.2+lp.z/70.)',boy=140.,salla=7.,sari=.75);PB['KumOt%d'%i]=model_d('SM_FLD_KumOt%d'%i,CP+'Meshes/Flora/Grass/SM_grass0%d'%i,g)
     for k in('Ot','Egrelti'): PB[k]=model_d('SM_FLD_'+k,EM+'SM_KB_'+k,mb)
