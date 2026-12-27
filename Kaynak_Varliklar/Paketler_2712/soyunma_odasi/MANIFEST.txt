@@ -1,0 +1,10 @@
+AETHER9 — MANIFEST
+Package: Aether9_Phase4_Batch43_LockerRoom_SuitPrep_Kit.zip
+Generated: 2026-12-27T14:19:54.520984+00:00
+Status: REFERENCE_CONCEPT_ONLY
+
+FILES:
+- A9_ROOM_041_Ventilated_Steel_Crew_Lockers.jpg | Asset ID: A9_ROOM_041 | Size: 490570 bytes | SHA256(16): e184fb588534c397
+- A9_PROP_058_Wood_CastIron_Changing_Bench.jpg | Asset ID: A9_PROP_058 | Size: 566490 bytes | SHA256(16): 56c8f3cbe3661158
+- A9_PROP_061_Chilled_Enamel_Drinking_Fountain.jpg | Asset ID: A9_PROP_061 | Size: 507310 bytes | SHA256(16): db3c284af772afc0
+- PROMPTS.txt | Size: 3610 bytes
