@@ -53,3 +53,11 @@ def denetle(ob,noktalar,n=4000):
         t+=1
         if h[1].dot(Vector(d))>0: k+=1;c=tuple(round(v,1) for v in h[0])+('n',)+tuple(round(v,1) for v in h[1]);K[c]=K.get(c,0)+1
     bm.free();return k/max(t,1),sorted(K.items(),key=lambda a:-a[1])[:6]
+
+def ince(ob,noktalar,n=90000):
+    """odadan bakınca yalnız arkası görünen açık yüzler çevrilir (yatak örtüsü, askıdaki giysi); kapalı parçalara dokunmaz"""
+    bm=bmesh.new();bm.from_mesh(ob.data);bm.faces.ensure_lookup_table();T=BVHTree.FromBMesh(bm);r=np.random.default_rng(5);D=r.normal(size=(n,3));D/=np.linalg.norm(D,axis=1)[:,None];K={}
+    for i,d in enumerate(D):
+        d=Vector(d);h=T.ray_cast(Vector(noktalar[i%len(noktalar)]),d,80.)
+        if h[0] is not None: a=K.setdefault(h[2],[0,0]);a[1 if bm.faces[h[2]].normal.dot(d)>0 else 0]+=1
+    c=[bm.faces[i] for i,(o,a) in K.items() if a>o and not all(len(e.link_faces)==2 for e in bm.faces[i].edges)];[f.normal_flip() for f in c];bm.to_mesh(ob.data);ob.data.update();bm.free();return len(c)
