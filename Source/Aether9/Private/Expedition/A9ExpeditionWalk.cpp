@@ -117,6 +117,9 @@ namespace
 	constexpr double MouthYaw = -260.0, HallStart = -57.7, HallEnd = -34.0;
 	FVector FromTunnel(const FVector& L) { return Mouth + FRotator(0.0, MouthYaw, 0.0).RotateVector(L); }
 	FVector ToTunnel(const FVector& P) { return FRotator(0.0, MouthYaw, 0.0).UnrotateVector(P - Mouth); }
+	/** Tünelin içindeki yol: ağızdan içeri eksi. Tünelin ve SILO-4'ün dışında her yer açık havadır (+10).
+	    Eskiden yalnız X'e bakılıyordu: Future City'nin ve batı tarlalarının yarısı tünel sayılıyor, göz karanlığa alışıyor (bir çeyrek durak fazla ışık), koşu ve kuş sesi kesiliyordu (sahibin bulduğu parlama, 27 Aralık 2026). */
+	double UnderWay(const FVector& L) { return !A9Base::Indoors() && ((FMath::Abs(L.Y) < 6.0 && L.X > -64.0 && L.X < 14.0) || A9Base::InSilo(L.X, L.Y)) ? L.X : 10.0; }
 	double GroundAt(const FVector& P) { const FVector L = ToTunnel(P); return !A9Base::Indoors() && A9Base::InField(L.X, L.Y) ? A9Base::FieldUp(L.X, L.Y) : A9Base::GroundUp(L.X, L.Y); }
 	bool In(const FVector& P, double X0, double X1, double Y0, double Y1) { return P.X >= X0 && P.X <= X1 && P.Y >= Y0 && P.Y <= Y1; }
 	// Minibüs ağzın önünde bekler, ön yüzü ve şoför kapısı tünelden çıkana bakar. Kendi ekseni: +X ön, +Y sol, ön teker x = 0.
@@ -1130,7 +1133,7 @@ bool AA9ExpeditionController::AtTruck() const { return bWalk && LiftSide < -1 &&
 bool AA9ExpeditionController::AtPickup() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 3; }
 bool AA9ExpeditionController::AtBus() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 2; }
 
-float AA9ExpeditionController::InTunnel() const { return bWalk && LiftSide < -1 ? static_cast<float>(ToTunnel(WalkAt).X < HallEnd ? 1.4 : FMath::Clamp(-ToTunnel(WalkAt).X / 12.0, 0.0, 1.0)) : 0.f; }
+float AA9ExpeditionController::InTunnel() const { return bWalk && LiftSide < -1 ? static_cast<float>(UnderWay(ToTunnel(WalkAt)) < HallEnd ? 1.4 : FMath::Clamp(-UnderWay(ToTunnel(WalkAt)) / 12.0, 0.0, 1.0)) : 0.f; }
 
 A9Acoustics::ERoom AA9ExpeditionController::WalkRoom() const
 {
@@ -1141,6 +1144,7 @@ A9Acoustics::ERoom AA9ExpeditionController::WalkRoom() const
 	const FVector L = ToTunnel(WalkAt);
 	if (A9Base::Indoors()) { return A9Base::IndoorRoom(); }
 	if (A9Base::InSilo(L.X, L.Y)) { return ERoom::Silo; }
+	if (UnderWay(L) > 5.0) { return A9Base::InGarage(L.X, L.Y) ? ERoom::Tunnel : In(L, 105.5, 134.5, 13.5, 53.6) ? ERoom::Hangar : ERoom::None; }
 	if (L.X < -52.4) { return ERoom::Briefing; }
 	if (L.X < -34.3) { return ERoom::Hall; }
 	if (L.X < -1.0) { return ERoom::Tunnel; }
@@ -1278,7 +1282,7 @@ void AA9ExpeditionController::TickTunnel(float Dt)
 	if (LiftSide >= -1) { return; }
 	if (TunnelHum) { TunnelHum->SetVolumeMultiplier(FMath::Max((Silo.Num() ? 0.12f : 0.30f) * InTunnel(), 0.001f)); }
 	if (bHeli) { TickStaff(Dt); TickSkyShow(Dt); TickLawn(); TickMusic(); if (BirdLoop) { BirdLoop->SetVolumeMultiplier(0.001f); } Camera->PostProcessSettings.AutoExposureBias = 0.9f * Dawn; return; }      // havada yalnız dünya sürer
-	const double Along = ToTunnel(WalkAt).X;
+	const double Along = UnderWay(ToTunnel(WalkAt));
 	TickLake(Dt);
 	TickLakeFriend(Dt);
 	TickSilo(Dt);
@@ -1968,7 +1972,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	const bool bDown = WalkFall != 0.f || Held({ EKeys::C, EKeys::LeftControl, EKeys::Gamepad_FaceButton_Right });
 	WalkDuck = FMath::FInterpTo(WalkDuck, bDown ? 1.f : 0.f, Dt, WalkFall > 0.f ? 9.f : 4.5f);
 	// Giysiyle yürüyüş: ağır kalkar, ağır durur. 1 g.
-	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * (WalkFall > 0.f ? 0.0 : (LiftSide < -1 && !(FMath::Abs(ToTunnel(WalkAt).Y) < 6.0 && ToTunnel(WalkAt).X < 0.0 && ToTunnel(WalkAt).X > -90.0) && (bRunOn || Held({ EKeys::LeftShift })) ? 3.6 : 1.75) * (1.0 - 0.65 * WalkDuck));   // açıkta Shift: koşar adım
+	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * (WalkFall > 0.f ? 0.0 : (LiftSide < -1 && (UnderWay(ToTunnel(WalkAt)) > 0.0 || A9Base::InSilo(ToTunnel(WalkAt).X, ToTunnel(WalkAt).Y)) && (bRunOn || Held({ EKeys::LeftShift })) ? 3.6 : 1.75) * (1.0 - 0.65 * WalkDuck));   // açıkta Shift: koşar adım
 	WalkSpeed = FMath::Lerp(WalkSpeed, Out(Want), 1.0 - FMath::Exp(-Dt * 5.0));
 	const FVector Was = WalkAt;
 	const bool bMoving = LiftSide == 0;
