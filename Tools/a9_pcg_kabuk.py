@@ -25,6 +25,6 @@ for n in range(2):
         b=random.uniform(.011,.034);ters=random.random()<.3;x,y=random.gauss(0,.20),random.gauss(0,.20)
         M=Matrix.Translation((x,y,(.013*b/.03 if ters else -.002)))@Euler((math.radians(180 if ters else random.uniform(-14,14)),math.radians(random.uniform(-14,14)),random.uniform(0,6.28))).to_matrix().to_4x4();kabuk(bm,cl,M,b,random.choice(REN))
     bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
-    me=bpy.data.meshes.new('k');bm.to_mesh(me);o=bpy.data.objects.new('SM_FL_Kabuk%d'%n,me);bpy.context.collection.objects.link(o);me.materials.append(bpy.data.materials.new('Kabuk'))
+    me=bpy.data.meshes.new('k');bm.to_mesh(me);me.transform(Matrix.Scale(100,4));o=bpy.data.objects.new('SM_FL_Kabuk%d'%n,me);bpy.context.collection.objects.link(o);me.materials.append(bpy.data.materials.new('Kabuk'))
     bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;print(o.name,sum(len(p.vertices)-2 for p in me.polygons))
     bpy.ops.export_scene.fbx(filepath=K+o.name+'.fbx',use_selection=True,object_types={'MESH'},axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',colors_type='LINEAR',bake_anim=False,path_mode='STRIP')

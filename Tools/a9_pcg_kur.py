@@ -79,7 +79,7 @@ def lamba():
     a.set_editor_property('sampler_params',q);c.bag(gs,sp);tr=c.n(unreal.PCGTransformPointsSettings,rotation_min=unreal.Rotator(0.,0.,-90.-k),rotation_max=unreal.Rotator(0.,0.,-90.-k),scale_min=V(1.,1.,1.),scale_max=V(1.,1.,1.),absolute_scale=True);c.bag(sp,tr);dik(c,tr,(('Lamba',1),),600.,True,0);eal.save_loaded_asset(c.g,False);return c.g
 HAC=[]
 def hacim(ad,g,k):
-    a=ea.spawn_actor_from_class(unreal.PCGVolume,V((k[0]+k[1])*.5,(k[2]+k[3])*.5,1000.));_o,b=a.get_actor_bounds(False);a.set_actor_scale3d(V((k[1]-k[0])*.5/max(b.x,1.),(k[3]-k[2])*.5/max(b.y,1.),6000./max(b.z,1.)));a.set_actor_label('PCG_'+ad);a.set_editor_property('is_spatially_loaded',False)
+    a=ea.spawn_actor_from_class(unreal.PCGVolume,V((k[0]+k[1])*.5,(k[2]+k[3])*.5,1000.));h=V((k[1]-k[0])*.5,(k[3]-k[2])*.5,6000.);a.set_actor_scale3d(h*.01);_o,b=a.get_actor_bounds(False);u=a.get_actor_scale3d();a.set_actor_scale3d(V(u.x*h.x/max(b.x,1.),u.y*h.y/max(b.y,1.),u.z*h.z/max(b.z,1.)));a.set_actor_label('PCG_'+ad);a.set_editor_property('is_spatially_loaded',False)
     c=a.get_component_by_class(unreal.PCGComponent);c.set_editor_property('generation_trigger',en(unreal.PCGComponentGenerationTrigger,'GENERATE_ON_DEMAND'));c.set_editor_property('is_component_partitioned',False);c.set_graph(g);HAC.append([ad,a,c,0,None]);_o,b=a.get_actor_bounds(False);R.setdefault('hacim',{})[ad]=[round(v) for v in(_o.x,_o.y,b.x,b.y,b.z)]
 D=dict(faz=0,bek=6.,t=0.,i=-1)
 def sayim(a):
