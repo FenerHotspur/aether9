@@ -111,7 +111,7 @@ void AA9ExpeditionController::TickBowser(float Dt)
 		auto At = [&](double T)
 		{
 			FVector P = FMath::Lerp(A, Mouth, T) + Side * 0.55 * FMath::Sin(UE_DOUBLE_PI * T);
-			const double Ground = A9Base::GroundUp(P.X, P.Y) + 0.035;
+			const double Bare = A9Base::GroundUp(P.X, P.Y), Ground = (FMath::Abs(HeliNow.Z - Bare) < 0.6 ? FMath::Max(Bare, HeliNow.Z) : Bare) + 0.045;      // pistin betonu çimden yüksektir
 			// Uçlarda dik iner, arada yerde yatar.
 			const double Down = FMath::SmoothStep(0.0, 0.16, T) * (1.0 - FMath::SmoothStep(0.78, 1.0, T));
 			P.Z = FMath::Max(FMath::Lerp(P.Z, Ground, Down), Ground);
@@ -123,7 +123,7 @@ void AA9ExpeditionController::TickBowser(float Dt)
 			const double T0 = static_cast<double>(i) / Links, T1 = FMath::Min((i + 1.0) / Links, Bw.Out);
 			if (T0 >= Bw.Out) { break; }
 			const FVector P = At(T0), Q = At(T1);
-			All.Emplace((Q - P).Rotation(), P, FVector((Q - P).Size() / 100.0 + 0.004, 1.25, 1.25));
+			All.Emplace((Q - P).Rotation(), P, FVector((Q - P).Size() / 100.0 + 0.004, 1.7, 1.7));
 		}
 		BowserHose->ClearInstances();
 		if (All.Num()) { BowserHose->AddInstances(All, false); }
