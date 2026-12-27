@@ -6,7 +6,9 @@
 
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
+#include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Misc/Paths.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Expedition/A9BikeSim.h"
@@ -39,9 +41,18 @@ namespace
 	// Açıklık Tools/a9_ev_tarla.py'deki MH ile aynıdır. Ev ve sokak parçası: Tools/a9_fc_ev.py; ön yüz sokağa bakar, sokağın ortası parçada y = -13,4.
 	constexpr double FutX0 = -934.0, FutX1 = -838.0, FutY1 = 152.0, FutMid = -886.0, FutStep = 24.0, FutFront = 13.4, FutFirst = 26.0;
 	struct FFutLot { double Side; int32 Row; bool bHouse; float Paint[3]; };      // Side +1: çiftlik yanı, -1: şehir yanı
-	const FFutLot FutLots[] = {
-		{ 1.0, 0, true, { 1.f, 1.f, 1.f } }, { 1.0, 1, true, { 1.50f, 1.08f, 0.86f } }, { 1.0, 2, false, { 1.f, 1.f, 1.f } }, { 1.0, 3, true, { 1.45f, 1.16f, 1.12f } }, { 1.0, 4, false, { 1.f, 1.f, 1.f } },
-		{ -1.0, 0, true, { 1.42f, 1.14f, 0.70f } }, { -1.0, 1, false, { 1.f, 1.f, 1.f } }, { -1.0, 2, true, { 1.48f, 1.20f, 1.18f } }, { -1.0, 3, true, { 1.10f, 0.98f, 1.10f } }, { -1.0, 4, false, { 1.f, 1.f, 1.f } } };
+	const FFutLot FutLots[] = {      // boya: sıvanın doğrusal rengine çarpan (tereyağı, pembe, beyaz, gök, şeftali); 1 = evin kendi deniz yeşili
+		{ 1.0, 0, true, { 1.f, 1.f, 1.f } }, { 1.0, 1, true, { 4.2f, 1.28f, 0.74f } }, { 1.0, 2, false, { 1.f, 1.f, 1.f } }, { 1.0, 3, true, { 4.1f, 0.80f, 0.86f } }, { 1.0, 4, false, { 1.f, 1.f, 1.f } },
+		{ -1.0, 0, true, { 4.3f, 1.42f, 1.50f } }, { -1.0, 1, false, { 1.f, 1.f, 1.f } }, { -1.0, 2, true, { 1.65f, 0.92f, 1.62f } }, { -1.0, 3, true, { 4.3f, 1.00f, 0.66f } }, { -1.0, 4, false, { 1.f, 1.f, 1.f } } };
+	/** City Park bitkileri ve eşyası (Tools/a9_cp_kur.py), parselin ekseninde. Lot -1: her parsel; 100 yalnız boş parseller; 200 yalnız evler. Trunk: gövdenin yarıçapı, 0 = içinden geçilir. */
+	struct FFutPlant { const TCHAR* Mesh; int32 Lot; double X, Y, Yaw, Size, Trunk; };
+	const FFutPlant FutPlants[] = {
+		{ TEXT("Flora/Trees/SM_Elm10"), 200, -4.6, -8.78, 20.0, 0.82, 0.26 }, { TEXT("Flora/Trees/SM_Maple10"), 100, -4.6, -8.78, 140.0, 0.66, 0.24 }, { TEXT("Flora/Trees/SM_Elm12"), 200, -3.0, 16.5, 80.0, 0.80, 0.34 },
+		{ TEXT("Flora/Trees/SM_WeepingWillow01"), 100, 2.0, 7.0, 40.0, 0.72, 0.36 }, { TEXT("Flora/Trees/SM_Elm09"), 100, -8.0, 14.0, 10.0, 0.95, 0.26 }, { TEXT("Flora/Trees/SM_Maple11"), 200, 10.2, 13.5, 200.0, 0.72, 0.28 },
+		{ TEXT("Flora/Bushs/SM_Bush2_02"), 200, -6.3, -0.95, 0.0, 0.62, 0.45 }, { TEXT("Flora/Bushs/SM_Bush2_02"), 200, -5.0, -0.95, 130.0, 0.56, 0.45 }, { TEXT("Flora/Bushs/SM_Bush1_03"), 200, 3.9, -1.7, 60.0, 0.42, 0.35 }, { TEXT("Flora/Bushs/SM_Bush4_03"), 200, -7.7, 1.6, 30.0, 0.80, 0.50 },
+		{ TEXT("Flora/Bushs/SM_Bush5_01"), 100, -6.0, 2.0, 15.0, 0.80, 0.70 }, { TEXT("Flora/Bushs/SM_Bush4_03"), 100, 6.6, 1.2, 75.0, 0.95, 0.60 }, { TEXT("Flora/Bushs/SM_Bush1_03"), 100, 8.0, 3.0, 5.0, 0.70, 0.60 },
+		{ TEXT("Props/SM_Bench01_1"), 100, -1.2, -5.6, 0.0, 1.0, 0.75 }, { TEXT("Props/SM_LampPost01"), -1, 10.4, -8.95, 0.0, 1.0, 0.14 } };
+	bool FutHas(const FFutPlant& P, const FFutLot& L) { return P.Lot == -1 || (P.Lot == 100 && !L.bHouse) || (P.Lot == 200 && L.bHouse); }
 	bool InFuture(const FVector2D& H) { return H.X > FutX0 && H.X < FutX1 && H.Y > 8.0 && H.Y < FutY1; }
 	/** Evin ekseninden parselin eksenine: x sokak boyunca, y ön duvardan geriye. */
 	FVector2D FutIn(const FFutLot& L, const FVector2D& H) { return FVector2D((FutFirst + L.Row * FutStep - H.Y) * L.Side, (H.X - FutMid) * L.Side - FutFront); }
@@ -90,6 +101,7 @@ namespace A9Base
 				if (FMath::Abs(P.X) > 12.5) { continue; }
 				if (FMath::Abs(P.X - 3.35) < 0.10 + Grow && FMath::Abs(P.Y + 8.78) < 0.24 + Grow) { return false; }      // posta kutusu
 				if (L.Side < 0.0 && L.Row == 0 && P.X > -10.65 - Grow && P.X < -8.55 + Grow && FMath::Abs(P.Y + 5.22) < 0.06 + Grow) { return false; }      // tanıtım levhası
+				for (const FFutPlant& T : FutPlants) { if (T.Trunk > 0.0 && FutHas(T, L) && FMath::Square(P.X - T.X) + FMath::Square(P.Y - T.Y) < FMath::Square(T.Trunk + Grow)) { return false; } }
 				if (!L.bHouse) { continue; }
 				for (const FHomeBlock& B : FutSolid) { if (P.X > B.X0 - Grow && P.X < B.X1 + Grow && P.Y > B.Y0 - Grow && P.Y < B.Y1 + Grow) { return false; } }
 			}
@@ -174,6 +186,34 @@ void AA9ExpeditionController::BuildHome()
 		if (!L.bHouse) { continue; }
 		UStaticMeshComponent* C = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KB_FcEv"), Tunnel, T, true);
 		if (C) { for (int32 k = 0; k < 3; ++k) { C->SetCustomPrimitiveDataFloat(k, L.Paint[k]); } C->SetCullDistance(60000.f); HomePart.Add(C); }
+	}
+	for (const FFutPlant& P : FutPlants)
+	{
+		UHierarchicalInstancedStaticMeshComponent* C = NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/CityPark/Meshes/%s.%s"), P.Mesh, *FPaths::GetCleanFilename(P.Mesh)), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!M) { UE_LOG(LogA9Home, Error, TEXT("[A9] EKSIK VARLIK: CityPark/%s"), P.Mesh); C->MarkAsGarbage(); continue; }
+		C->SetMobility(EComponentMobility::Movable);
+		C->SetStaticMesh(M);
+		C->SetupAttachment(Tunnel);
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->SetCastShadow(true);
+		C->bReceivesDecals = false;
+		C->SetLightingChannels(true, true, false);
+		C->SetCullDistances(0, FCString::Strstr(P.Mesh, TEXT("Trees")) ? 60000 : 12000);
+		C->RegisterComponent();
+		TArray<FTransform> At;
+		for (int32 i = 0; i < UE_ARRAY_COUNT(FutLots); ++i)
+		{
+			const FFutLot& L = FutLots[i];
+			if (!FutHas(P, L)) { continue; }
+			// Parselden parsele boyu ve dönüşü değişir: aynı ağaç sıraya dizilmiş görünmez.
+			const double Mix = FMath::Frac(FMath::Sin(i * 12.9898 + P.X * 4.1) * 43758.5453);
+			FTransform T = HomePlace(FutMid + L.Side * (FutFront + P.Y), FutFirst + L.Row * FutStep - L.Side * P.X, -90.0 * L.Side + P.Yaw + (P.Trunk > 0.2 && P.Trunk < 0.7 ? 360.0 * Mix : 0.0), P.Y < -8.2 ? 0.09 : 0.08);
+			T.SetScale3D(FVector(P.Size * (P.Trunk > 0.2 && P.Trunk < 0.7 ? 0.88 + 0.26 * Mix : 1.0)));
+			At.Add(T);
+		}
+		C->AddInstances(At, false);
+		HomePart.Add(C);
 	}
 	HomeRow[7]->AddInstances(Rim, false);
 	for (int32 i = 0; i < 3; ++i) { Rail.Add(HomePlace(-45.3, 7.2 + 12.0 * i, 90.0)); Rail.Add(HomePlace(-45.3, -19.2 - 12.0 * i, 90.0)); }
