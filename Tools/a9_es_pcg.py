@@ -28,7 +28,7 @@ deg("eal.save_loaded_asset(MZ,False);eal.save_loaded_asset(MS,False);","");deg("
 deg("modeller_kur();R['govde']","modeller_kur();es_ot();R['govde']")
 _m+="""
 def es_ot():      # biçilmiş çimin ve uzun otun kendi tutamları (Tools/blender/a9_es_ot.py): bıçak bıçak, köşe renginden
-    t=sert('EsOt',None,ton=(1.,1.,1.),puruz=.78,boy=60.,salla=6.,kod='float3 c=s.rgb;float l=dot(c,float3(.3,.59,.11));float r=frac(ra*5.13);return lerp(c,l*float3(1.35,1.10,.50),r*r*.55)*(.82+.36*ra);',yan='am*=lerp(.42,1.,smoothstep(0.,7.,lp.z));')
+    t=sert('EsOt',None,ton=(1.,1.,1.),puruz=.78,boy=60.,salla=6.,kod='float3 c=s.rgb;float l=dot(c,float3(.3,.59,.11));float r=frac(ra*5.13);c*=1.45;l*=1.45;return lerp(c,l*float3(1.35,1.10,.50),r*r*.55)*(.82+.36*ra);',yan='am*=lerp(.55,1.,smoothstep(0.,4.,lp.z));am+=ga.xyz*.35;')
     for k,f in(('EsCim','SM_ES_Cimen'),('EsUzun','SM_ES_UzunOt')): PB[k]=model_d(f,KF+'EskiSehir/'+f+'.fbx',t,((1.,1.),(.45,.10)),fbx=True)
 """
 exec(compile(_m,'a9_es_pcg_ic','exec'),globals())

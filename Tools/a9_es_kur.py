@@ -90,6 +90,13 @@ def kur2():
     for g in L:
         if g['n'] not in ARAC: continue
         t=donus(g['q']);a=ea.spawn_actor_from_class(unreal.A9MotorPool08 if ARAC[g['n']]==3 else unreal.A9Car,t.translation+V(0.,0.,190. if ARAC[g['n']] in(1,2,8) else 120.),t.rotation.rotator());a.set_editor_property('ride',ARAC[g['n']]);a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_%s_%d'%(g['n'],say));say+=1;R['arac']=R.get('arac',0)+1
+    # Motor Pool 08: dökümde yoktu; garajın kapısının önündeki betonda, burnu dışarıda bekler (Documentation/YERLESIM_DEFTERI.csv)
+    a=ea.spawn_actor_from_class(unreal.A9MotorPool08,V(7900.,4960.,125.),unreal.Rotator(0.,0.,90.));a.set_editor_property('ride',3);a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_MotorPool08')
+    # sokak lambaları: direğin camı neredeyse ışık oradadır (a9_kb_sokak.py lamba, a9_kb_kose.py kobra, SM_DV_Lamba)
+    BAS=[(47.25-5.7,-354.5-x,7.2) for x in(2,42.4,64,96,124)]+[(47.25+5.7,-354.5-x,7.2) for x in(16,49,80,110)]+[(47.25+5.53,-354.5-x,7.6) for x in(95.5,123.4)]
+    for g in L:
+        if g['n']=='SM_DV_Lamba': q_=donus(g['q']).transform_location(V(240.,0.,745.));BAS.append((q_.x/100.,q_.y/100.,q_.z/100.))
+    a=ea.spawn_actor_from_class(unreal.A9TownLamps,V(0.,0.,0.));a.set_editor_property('heads',[V(x*100.,y_*100.,z*100.) for x,y_,z in BAS]);a.set_actor_label('ES_Lambalar');a.set_editor_property('is_spatially_loaded',False);R['lamba']=len(BAS)
     # kasabanın kaldırımı: asfaltı ve çimi atılmış hâli (Tools/blender/a9_es_yol.py), sokak artık toprak
     o=iceri(KE+'SM_ES_Kaldirim.fbx','EskiSehir/Modeller','SM_ES_Kaldirim');y0=eal.load_asset(ESK+'Meshes/SM_KB_Yol')
     if o:

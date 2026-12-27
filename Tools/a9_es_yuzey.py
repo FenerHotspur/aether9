@@ -24,13 +24,13 @@ def yuzey(ad,us=False):
         if pis: l2=m.n('TextureSample',texture=eal.load_asset(isik),sampler_type=LINC);mel.connect_material_expressions(u1,'',l2,'UVs');L2=(l2,'RGBA')
         else: L2=m.h('return float4(.78,.60,0.,1.);',f4)
     D_=[]
-    for b in(1.9,.47):
+    for b in(1.9,.47,9.7):
         u=m.h('float3 n=abs(vn);return (n.z>.7?wp.xy:n.x>n.y?float2(wp.y,-wp.z):float2(wp.x,-wp.z))/%.1f;'%(b*100.),YF2,wp=wp,vn=vn);x=m.n('TextureSample',texture=INCE,sampler_type=LINC,sampler_source=unreal.SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS);mel.connect_material_expressions(u,'',x,'UVs');D_.append((x,'RGBA'))
-    G_=dict(s=S_,kp=(kp,'RGBA'),kr=KR,d1=D_[0],d2=D_[1])
+    G_=dict(s=S_,kp=(kp,'RGBA'),kr=KR,d1=D_[0],d2=D_[1],d0=D_[2])
     # maskeler: x çıplak sac/tuğla  y pas  z kir  w ıslak akıntı
     mk=m.h('''float cm=step(s.a,.20);float me=step(.20,s.a)*step(s.a,.77);float dik=1.-smoothstep(.45,.75,abs(vn.z));
-float ks=kr.r*1.25+(d2.b-.5)*.9+(d1.b-.5)*.5;float so=smoothstep(.42,.60,ks)*step(.03,kr.r);so=max(so,me*smoothstep(.90,.96,d1.b*.75+d2.b*.25)*.9);
-float ps=me*saturate(max(smoothstep(.22,.42,ks)*step(.03,kr.r)-so*.75,smoothstep(.82,.92,d1.b*.75+d2.b*.25)-so*.8));
+float ks=kr.r*1.25+(d2.b-.5)*.9+(d1.b-.5)*.5;float bol=smoothstep(.52,.80,d0.b);float so=smoothstep(.46,.62,ks)*smoothstep(.10,.30,kr.r)*lerp(.35,1.,bol);so=max(so,me*smoothstep(.93,.98,d1.b*.75+d2.b*.25)*.9*bol);
+float ps=me*saturate(max(smoothstep(.22,.42,ks)*step(.03,kr.r)-so*.75,smoothstep(.86,.96,d1.b*.75+d2.b*.25)*bol-so*.8));
 float ya=saturate((60.-lp.z)/60.);float ki=saturate((1.-kr.g)*1.5*(.45+.75*d1.b))+dik*ya*ya*(.35+.9*d1.b)+saturate((22.-lp.z)/22.)*dik*.5;
 float ak=dik*kr.b*smoothstep(.58,.92,d1.a)*(.35+.65*smoothstep(.35,.75,d2.a));
 return float4(so,ps,saturate(ki),saturate(ak))*(1.-cm);''',unreal.CustomMaterialOutputType.CMOT_FLOAT4,vn=vn,lp=lp,**G_)

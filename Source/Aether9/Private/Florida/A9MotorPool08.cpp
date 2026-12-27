@@ -390,6 +390,11 @@ static FAutoConsoleCommandWithWorldAndArgs GMp08(TEXT("a9.Mp08"), TEXT("Motor Po
 			P->SetActorEnableCollision(false); if (AA9Walker* X = Cast<AA9Walker>(P)) { X->GetCharacterMovement()->StopMovementImmediately(); X->GetCharacterMovement()->SetMovementMode(MOVE_Flying); }
 			P->SetActorLocation(E - FVector(0, 0, 76)); PC->SetControlRotation((H - E).Rotation());
 		}
+		else if (A[0] == TEXT("koy") && A.Num() > 3)      // deneme yeri: x y yön (m, derece); yer ışınla bulunur
+		{
+			const FVector At(FCString::Atod(*A[1]) * 100., FCString::Atod(*A[2]) * 100., 0.); FHitResult Hit; FCollisionQueryParams Q(NAME_None, false, *It);
+			if (W->LineTraceSingleByChannel(Hit, At + FVector(0, 0, 1500), At - FVector(0, 0, 1500), ECC_Visibility, Q)) { It->SetActorLocationAndRotation(Hit.ImpactPoint + FVector(0, 0, 120), FRotator(0., FCString::Atod(*A[3]), 0.), false, nullptr, ETeleportType::ResetPhysics); }
+		}
 		else if (!It->Work(A[0])) { UE_LOG(LogA9Mp08, Warning, TEXT("[A9] MP08 boyle parca yok: %s"), *A[0]); }
 		return;
 	}
