@@ -61,5 +61,5 @@ Fab ve Marketplace araştırması: her aday için ad, yapımcı, bağlantı, ön
 Sahibin verdiği "Florida Topographic & Historical World-Building Blueprint (1960–1978)", 12 sayfa. "Do not invent terrain, roads, rivers, coastlines or geographical features. Preserve real-world geographical proportions and elevation wherever possible." "Do not start building immediately. First present the geographical structure, world dimensions, landscape strategy, data requirements and production stages."
 Yol haritası: https://claude.ai/artifact/MvAHzdpTUzxcHe9PhKv89C
 - `arazi.r16` ÜRETİLMİŞ bir deneme arazisidir, gerçek yer değildir: yalnız yürüyüş, araç, ışık ve World Partition denemesinde kullanılır; 2. aşamada ölçülmüş veriyle değişir.
-- Bekleyen kararlar: yer (A gerçek Cape arazisi + kurgusal yerleşim, önerilen; B gerçek 39A çevresi; C gerçek kıyı kasabası) ve USGS/NOAA verisinin indirilmesi. İkisi gelmeden 2. aşama başlamaz.
+- **Kararlar (27 Aralık 2026 14:48, sahibin sözü: "sen karar ver"):** yer A = gerçek Cape arazisi, üstünde açıkça kurgusal Earth Base, kasaba ve rampa. USGS ve NOAA kamu verisi indirilir (ücretsiz, küçük kareler).
 - Raporda düzeltilenler: mekik pisti 1974 yapım, 1976 açılış; VAB son kiriş 1965, iç yapı 1966; iki rampa da Temmuz 1975'ten sonra mekiğe uyarlandı. 39A üstü deniz seviyesinden 48 ft.
