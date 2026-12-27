@@ -40,10 +40,10 @@ o=lerp(o,kur*.94,smoothstep(.10,.42,m1.r+(g3-.5)*.2)*.8);
 float ya=smoothstep(.42,.70,m2.g+(L(e)-.09)*3.*k);o=lerp(o,e.rgb*float3(1.10,1.,.86),ya);
 float t=smoothstep(.38,.62,m1.r+(L(d)-.16)*2.2*k+(g3-.5)*.25*k);o=lerp(o,lerp(L(d).xxx,d.rgb,.9)*float3(1.16,.97,.78)*(.80+.36*g2),t);
 float ku=smoothstep(.45,.75,m1.b+(g3-.5)*.35);o=lerp(o,f.rgb*float3(1.10,1.02,.88)*(.9+.2*g2),ku*.8);
-float ck=smoothstep(.38,.62,m2.b+(L(h)-.16)*2.*k);float3 bl=float3(.150,.143,.135)*(.8+.4*g2);
+float ck=smoothstep(.38,.62,m2.b+(L(h)-.16)*2.*k);float3 cak_=float3(.150,.143,.135)*(.8+.4*g2);
 if(ck>.01&&uz<.98){float2 u=p*21.;float2 ci=floor(u),cf=frac(u);float f1=9.,f2=9.,ha=0.;[loop]for(int y=-1;y<=1;y++)[loop]for(int x=-1;x<=1;x++){float2 cc=float2(x,y);float2 hh=frac(sin(float2(dot(ci+cc,float2(127.1,311.7)),dot(ci+cc,float2(269.5,183.3))))*43758.545);float dd=length(cc+hh-cf);if(dd<f1){f2=f1;f1=dd;ha=hh.x;}else if(dd<f2)f2=dd;}
-float3 ts=lerp(float3(.21,.20,.19),float3(.11,.10,.095),ha)*(.75+.5*frac(ha*7.7))*lerp(.18,1.15,smoothstep(.02,.30,f2-f1))*(1.12-.35*f1);bl=lerp(ts,bl,uz);}
-o=lerp(o,bl,ck);
+float3 ts=lerp(float3(.21,.20,.19),float3(.11,.10,.095),ha)*(.75+.5*frac(ha*7.7))*lerp(.18,1.15,smoothstep(.02,.30,f2-f1))*(1.12-.35*f1);cak_=lerp(ts,cak_,uz);}
+o=lerp(o,cak_,ck);
 float ne=smoothstep(.18,.80,m1.g+(g3-.5)*.12)*(1.-ck);o*=lerp(1.,float3(.50,.47,.44),ne);o=lerp(o,float3(.030,.026,.024),smoothstep(.12,.85,m2.a+(g3-.5)*.5)*.42);return max(o,0.);""",wp=wp,cam=cam,a=r_['Cim'],b=r_['Kuru'],d=r_['Toprak'],e=r_['Yaprak'],f=r_['Kum'],h=r_['Cakil'],**g)
     # teker izi ve patika gerçekten çukur görünür: maskenin eğimi ışığı kırar
     ek=[]
@@ -55,6 +55,16 @@ float ne=smoothstep(.18,.80,m1.g+(g3-.5)*.12)*(1.-ck);o*=lerp(1.,float3(.50,.47,
 exec(compile(open(P+'Tools/a9_es_yuzey.py',encoding='utf-8').read(),'a9_es_yuzey','exec'),globals())
 # oyuncunun bineceği araçlar: eski oyundaki sırası (A9ExpeditionWalk.cpp, Rides)
 ARAC=j_.load(open(KE+'arac_sira.json')) if os.path.exists(KE+'arac_sira.json') else {}
+KOP={}
+def kopya(y):      # eski malzemenin kendi klasörümüzdeki eşi: tek fark, "dizi" kullanımına açık olması. Kapalı olan asıl malzemenin yerine oyun motorun boş malzemesini koyuyordu (28 Aralık, es1 ve es2: binalar simsiyah)
+    if y in KOP: return KOP[y]
+    h=G+'EskiSehir/Malzeme/'+y.split('/')[-1];m=eal.load_asset(h) if eal.does_asset_exist(h) else eal.duplicate_asset(y,h);KOP[y]=m
+    if not m: R['hata'].append('malzeme kopya yok '+y);return None
+    if isinstance(m,unreal.MaterialInstanceConstant):
+        a=m.get_editor_property('parent')
+        if a and '/Florida/' not in a.get_path_name(): mel.set_material_instance_parent(m,kopya(a.get_path_name().split('.')[0]));mel.update_material_instance(m);eal.save_loaded_asset(m,False)
+    elif not m.get_editor_property('used_with_instanced_static_meshes'): m.set_editor_property('used_with_instanced_static_meshes',True);mel.recompile_material(m);eal.save_loaded_asset(m,False)
+    R['kopya']=R.get('kopya',0)+1;return m
 D=dict(faz=0,bek=0.);SIZ=re.compile(r'(Cit|Tel|Kablo|Yazi|Levha|Cizgi|Yol|Boya|Leke|Cam$|Perde|Bayrak)')
 def kur1():
     if eal.does_asset_exist(HAR): unreal.EditorLoadingAndSavingUtils.new_blank_map(False);eal.delete_directory(HAR.rsplit('/',1)[0])
@@ -74,7 +84,7 @@ def kur2():
     for (m,mt,go),G_ in B.items():
         y=kati(m.split('.')[0]);o=eal.load_asset(y)
         if not o: R['modelsiz'].append(m);continue
-        k=G_[0]['kutu'];boy=max(k[3]-k[0],k[4]-k[1],k[5]-k[2]);mats=[ESM.get(x.split('.')[-1]) or eal.load_asset(x.split('.')[0]) if x else None for x in mt]
+        mt=mt or [q_.get_editor_property('material_interface').get_path_name() for q_ in o.get_editor_property('static_materials') if q_.get_editor_property('material_interface')];k=G_[0]['kutu'];boy=max(k[3]-k[0],k[4]-k[1],k[5]-k[2]);mats=[ESM.get(x.split('.')[-1]) or kopya(x.split('.')[0]) if x else None for x in mt]
         n=kat.lay(o,mats,[donus(g['q']) for g in G_],True,bool(go) and boy>25.,0 if boy>600. else int(max(9000.,boy*90.)));say+=n;R['konan'][G_[0]['n']]=R['konan'].get(G_[0]['n'],0)+n
     R['parca']=say
     for g in L:
@@ -83,7 +93,7 @@ def kur2():
     # kasabanın kaldırımı: asfaltı ve çimi atılmış hâli (Tools/blender/a9_es_yol.py), sokak artık toprak
     o=iceri(KE+'SM_ES_Kaldirim.fbx','EskiSehir/Modeller','SM_ES_Kaldirim');y0=eal.load_asset(ESK+'Meshes/SM_KB_Yol')
     if o:
-        for i in range(len(o.get_editor_property('static_materials'))): o.set_material(i,next((x.get_editor_property('material_interface') for x in y0.get_editor_property('static_materials') if 'Bina' in str(x.get_editor_property('material_slot_name'))),None))
+        for i in range(len(o.get_editor_property('static_materials'))): o.set_material(i,next((kopya(x.get_editor_property('material_interface').get_path_name().split('.')[0]) for x in y0.get_editor_property('static_materials') if 'Bina' in str(x.get_editor_property('material_slot_name'))),None))
         z_=o.get_editor_property('nanite_settings');z_.set_editor_property('enabled',False);o.set_editor_property('nanite_settings',z_);o.get_editor_property('body_setup').set_editor_property('collision_trace_flag',unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE);eal.save_loaded_asset(o,False)
         a=koy(G+'EskiSehir/Modeller/SM_ES_Kaldirim',47.25,-354.5,0.,-90.,ad='ES_Kaldirim');a.set_editor_property('is_spatially_loaded',False);bb=a.get_actor_bounds(False);R['kaldirim']=[round(v) for v in(bb[0].x,bb[0].y,bb[1].x,bb[1].y)]
     b=j_.load(open(KE+'baslangic.json'));ps=ea.spawn_actor_from_class(unreal.PlayerStart,V(b[0]*100.,b[1]*100.,b[2]*100.+130.),unreal.Rotator(0.,0.,b[3]));ps.set_actor_label('Baslangic')

@@ -164,8 +164,8 @@ void AA9Car::Enter(AA9Walker* Who)
 		if (EnterIn < 0.f) { Waiting = Who; EnterIn = 0.62f; ShutIn = -1.f; DoorWant = 1.f; DoorSpeed = 0.f; Play(TEXT("SW_MY_KapiAc"), 0.8f); }
 		return;
 	}
-	if (!Leaf.Num()) { Play(*FString::Printf(TEXT("SW_DV_KapiAc_%d"), R.Motor == 1 ? 1 : 0), 0.7f); }
-	for (int32 i = 0; i < 8; ++i)
+	if (!Leaf.Num() && !OwnCabin()) { Play(*FString::Printf(TEXT("SW_DV_KapiAc_%d"), R.Motor == 1 ? 1 : 0), 0.7f); }
+	for (int32 i = 0; i < 8 && !OwnCabin(); ++i)
 	{
 		const FString N = i < 3 ? R.Cab[i] : FString(TEXT("Ibre"));
 		UStaticMesh* M = N.IsEmpty() ? nullptr : LoadObject<UStaticMesh>(nullptr, *(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_") + N), nullptr, LOAD_NoWarn | LOAD_Quiet);
@@ -176,7 +176,7 @@ void AA9Car::Enter(AA9Walker* Who)
 		C->SetRelativeLocation(FVector(At.X, -At.Y, At.Z) * 100.0); if (i > 2) { C->SetRelativeScale3D(FVector(R.DialSize[i - 3])); }
 		C->RegisterComponent(); Cab.Add(C);
 	}
-	if (Cab[0] && Cab[0]->GetStaticMesh()) { Skin->SetVisibility(false, false); for (UStaticMeshComponent* L : Leaf) { L->SetVisibility(false); } }
+	if (!OwnCabin() && Cab[0] && Cab[0]->GetStaticMesh()) { Skin->SetVisibility(false, false); for (UStaticMeshComponent* L : Leaf) { L->SetVisibility(false); } }
 	Driver = Who;
 	Who->SetActorHiddenInGame(true); Who->SetActorEnableCollision(false);
 	LookYaw = 0.f; LookPitch = -4.f; Since = 0.f;
@@ -246,6 +246,9 @@ void AA9Car::SetupPlayerInputComponent(UInputComponent* Input)
 		UInputAction* St = Make(TEXT("BakCubuk"), EInputActionValueType::Axis2D); { UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(this); Z->LowerThreshold = 0.14f; Keys->MapKey(St, EKeys::Gamepad_Right2D).Modifiers.Add(Z); }
 		UInputAction* Out = Make(TEXT("In"), EInputActionValueType::Boolean); Keys->MapKey(Out, EKeys::E); Keys->MapKey(Out, EKeys::Gamepad_FaceButton_Left);
 		UInputAction* Horn = Make(TEXT("Korna"), EInputActionValueType::Boolean); Keys->MapKey(Horn, EKeys::H); Keys->MapKey(Horn, EKeys::Gamepad_LeftThumbstick);
+		UInputAction* Up = Make(TEXT("VitesArtir"), EInputActionValueType::Boolean); Keys->MapKey(Up, EKeys::R); Keys->MapKey(Up, EKeys::Gamepad_RightShoulder);
+		UInputAction* Dn = Make(TEXT("VitesDusur"), EInputActionValueType::Boolean); Keys->MapKey(Dn, EKeys::F); Keys->MapKey(Dn, EKeys::Gamepad_LeftShoulder);
+		UInputAction* Cl = Make(TEXT("Debriyaj"), EInputActionValueType::Boolean); Keys->MapKey(Cl, EKeys::LeftShift); Keys->MapKey(Cl, EKeys::Gamepad_FaceButton_Bottom);
 	}
 	E->BindAction(Acts[0], ETriggerEvent::Triggered, this, &AA9Car::OnDrive); E->BindAction(Acts[0], ETriggerEvent::Completed, this, &AA9Car::OnDriveEnd);
 	E->BindAction(Acts[1], ETriggerEvent::Triggered, this, &AA9Car::OnTurn); E->BindAction(Acts[1], ETriggerEvent::Completed, this, &AA9Car::OnTurnEnd);
@@ -254,6 +257,8 @@ void AA9Car::SetupPlayerInputComponent(UInputComponent* Input)
 	E->BindAction(Acts[4], ETriggerEvent::Triggered, this, &AA9Car::OnStick);
 	E->BindAction(Acts[5], ETriggerEvent::Started, this, &AA9Car::OnLeave);
 	E->BindAction(Acts[6], ETriggerEvent::Started, this, &AA9Car::OnHorn);
+	E->BindAction(Acts[7], ETriggerEvent::Started, this, &AA9Car::OnGearUp); E->BindAction(Acts[8], ETriggerEvent::Started, this, &AA9Car::OnGearDown);
+	E->BindAction(Acts[9], ETriggerEvent::Started, this, &AA9Car::OnClutch); E->BindAction(Acts[9], ETriggerEvent::Completed, this, &AA9Car::OnClutch);
 }
 
 void AA9Car::PawnClientRestart()
@@ -270,7 +275,7 @@ void AA9Car::OnTurnEnd(const FInputActionValue&) { Turn = 0.f; }
 void AA9Car::OnHand(const FInputActionValue& V) { FScopeLock L(&Gate); Order.bHand = V.Get<bool>(); }
 void AA9Car::OnLook(const FInputActionValue& V) { const FVector2D D = V.Get<FVector2D>(); LookYaw = FMath::Clamp(LookYaw + static_cast<float>(D.X) * 1.4f, -150.f, 150.f); LookPitch = FMath::Clamp(LookPitch + static_cast<float>(D.Y) * 1.4f, -60.f, 60.f); }
 void AA9Car::OnStick(const FInputActionValue& V) { Stick = V.Get<FVector2D>(); }
-void AA9Car::OnLeave() { if (Since > 0.5f) { Leave(); } }
+void AA9Car::OnLeave() { if (Since > 0.5f && !Grab()) { Leave(); } }
 
 void AA9Car::Tick(float Dt)
 {
@@ -326,6 +331,50 @@ void AA9Car::Sound(float Dt)
 	if (Motor[8]) { Motor[8]->SetPitchMultiplier(0.75f + 0.45f * Roll); Motor[8]->SetVolumeMultiplier(FMath::Max(FMath::Pow(Roll, 1.3f), 0.001f)); }
 }
 
+/** Motor, kavrama ve düz vites. Tork eğrisi: 1960'ların 4,1 litrelik sıralı altısı (yayımlanmış brüt değer yaklaşık 235 lb-ft @ 1600; burada takılı motor için yüzde 82'si). Dönen: tekerdeki çekiş, N. */
+double AA9Car::Drive(double Dt, const FOrder& O, double Speed)
+{
+	auto Curve = [](double Rpm) { static const double X[] = { 0, 400, 600, 1000, 1600, 2200, 3000, 3800, 4400, 5000 }, Y[] = { 0, 120, 190, 238, 261, 254, 232, 196, 140, 0 }; for (int32 i = 1; i < 10; ++i) { if (Rpm < X[i]) { return Y[i - 1] + (Y[i] - Y[i - 1]) * (Rpm - X[i - 1]) / (X[i] - X[i - 1]); } } return 0.0; };
+	const double Rpm = Spin * 9.5493, Gas = FMath::Abs(O.Gas);
+	if (!O.bOn || !O.bKey) { bStall = false; Hold = FMath::Max(Hold - Dt * 6.0, 0.0); Spin = FMath::Max(Spin - (Spin * 0.9 + 6.0) * Dt * 3.0, 0.0); if (!O.bManual) { Gear = NextGear = 2; } SeenClutch.store(1.0); return 0.0; }
+	if (Spin < 10.0 && !bStall) { Spin = 62.0; }      // marş bitti, motor tuttu
+
+	// Vites isteği: elle (O.Shift: 0 geri .. 4) ya da kendi kendine. Birinci çok kısadır (7,05): düzde ikinciden kalkılır, gerçekte de öyle kullanılır.
+	double Foot = O.bFoot ? 1.0 : 0.0;
+	if (O.bManual) { if (O.Shift != NextGear && ShiftT < 0.0) { NextGear = O.Shift; ShiftT = 0.0; if (O.Clutch > 0.5f && !O.bFoot && FMath::Abs(Speed) > 0.5) { SeenGrind.fetch_add(1); } } }
+	else if (ShiftT < 0.0)
+	{
+		int32 To = Gear;
+		if (Speed < 0.4 && O.Gas < -0.05f) { To = 0; } else if (Gear == 0 && O.Gas > 0.05f && Speed > -0.4) { To = 2; }
+		else if (Gear >= 2) { const double Up = 1900.0 + 1300.0 * Gas, Dn = 1050.0 + 500.0 * Gas; if (Rpm > Up && Gear < 4 && Hold > 0.95) { To = Gear + 1; } else if (Rpm < Dn && Gear > 2 && Speed < 14.0) { To = Gear - 1; } }
+		if (To != Gear) { NextGear = To; ShiftT = 0.0; }
+	}
+	double Press = 0.0;      // pedal: 1 basılı
+	if (ShiftT >= 0.0)
+	{
+		ShiftT += Dt; Press = ShiftT < 0.14 ? ShiftT / 0.14 : ShiftT < 0.42 ? 1.0 : FMath::Max(1.0 - (ShiftT - 0.42) / 0.38, 0.0);
+		if (ShiftT > 0.28) { Gear = NextGear; }
+		if (ShiftT > 0.80) { ShiftT = -1.0; }
+	}
+	const double K = Box.Ratio[Gear] * Box.Final, In = Speed / Box.Tyre * K;      // vites kutusunun giriş mili, rad/s
+	if (O.Clutch < 0.5f)      // debriyajı ayak kendi ayarlar: kalkışta yarım kavrama, dururken basılı
+	{
+		const double Bite = FMath::Clamp((Rpm - 620.0) / 700.0, 0.0, 1.0), Low = FMath::Clamp((FMath::Abs(In) * 9.5493 - 520.0) / 260.0, 0.0, 1.0);
+		Press = FMath::Max(Press, 1.0 - FMath::Max(Gas > 0.03 ? Bite * 0.75 : 0.0, Low));
+	}
+	Press = FMath::Max(Press, Foot);
+	Hold = FMath::FInterpConstantTo(Hold, 1.0 - Press, Dt, 7.0);
+	const double Slack = O.bManual || Gear == 0 ? Gas : FMath::Max(static_cast<double>(O.Gas), 0.0), Cut2 = ShiftT >= 0.0 && O.Clutch < 0.5f ? 0.12 : 1.0;
+	const double Idle = bStall ? 0.0 : FMath::Clamp((60.0 - Spin) * 9.0, 0.0, 150.0), Burn = bStall ? 0.0 : (O.bManual && O.Gas < 0.f && Gear != 0 ? 0.0 : Slack) * Cut2 * Curve(Rpm) * 1.0;
+	const double Rub = 14.0 + Spin * 0.115 + (Slack < 0.05 ? Spin * 0.09 : 0.0);
+	const double Max = Box.Clutch * FMath::Square(Hold), Tc = FMath::Clamp((Spin - In) * Box.J / Dt * 0.30, -Max, Max);
+	Spin = FMath::Max(Spin + (Burn + Idle - (Spin > 0.5 ? Rub : 0.0) - Tc) / Box.J * Dt, 0.0);
+	if (!bStall && Spin < 26.0 && Hold > 0.4) { bStall = true; SeenStall.fetch_add(1); }      // boğuldu
+	if (bStall && O.bFoot && Hold < 0.1) { bStall = false; Spin = 0.0; }
+	SeenClutch.store(1.0 - Hold);
+	return Tc * K * 0.86 / Box.Tyre;
+}
+
 /** Fizik adımı (120 Hz). Birimler burada N, kg, m; motor cm ister, sonda çevrilir. */
 void AA9Car::AsyncPhysicsTickActor(float Dt, float Sim)
 {
@@ -347,11 +396,11 @@ void AA9Car::AsyncPhysicsTickActor(float Dt, float Sim)
 	Steer = FMath::FInterpConstantTo(Steer, O.Turn * Lock, static_cast<double>(Dt), FMath::Abs(O.Turn) > 0.05 ? 1.3 : 1.9);
 
 	// Vites ve çekiş: eski aracın sayıları.
-	const int32 Want = Speed < -0.05 || (Fast < 0.3 && O.Gas < 0.f) ? 0 : (Speed > 10.0 * R.Shift || (Gear == 3 && Speed > 8.2 * R.Shift) ? 3 : (Speed > 5.0 * R.Shift || (Gear == 2 && Speed > 3.8 * R.Shift) ? 2 : 1));
+	const int32 Want = Box.bBox ? Gear : Speed < -0.05 || (Fast < 0.3 && O.Gas < 0.f) ? 0 : (Speed > 10.0 * R.Shift || (Gear == 3 && Speed > 8.2 * R.Shift) ? 3 : (Speed > 5.0 * R.Shift || (Gear == 2 && Speed > 3.8 * R.Shift) ? 2 : 1));
 	if (Want != Gear) { Gear = Want; Cut = 0.20; }
 	Cut = FMath::Max(Cut - Dt, 0.0);
-	const bool bBrake = (O.Gas < 0.f && Speed > 0.3) || (O.Gas > 0.f && Speed < -0.3);
-	const double Pull = !O.bOn || bBrake || Cut > 0.0 || O.bHand ? 0.0 : O.Gas * FMath::Min(R.Pull[FMath::Clamp(Gear, 0, 3)], R.Power * 0.8 / FMath::Max(Fast, 1.0));
+	const bool bBrake = (O.Gas < 0.f && (Speed > 0.3 || (Box.bBox && O.bManual && Gear != 0))) || (O.Gas > 0.f && Speed < -0.3 && !(Box.bBox && O.bManual));
+	const double Pull = Box.bBox ? Drive(Dt, O, Speed) : !O.bOn || bBrake || Cut > 0.0 || O.bHand ? 0.0 : O.Gas * FMath::Min(R.Pull[FMath::Clamp(Gear, 0, 3)], R.Power * 0.8 / FMath::Max(Fast, 1.0));
 	const double Stop = bBrake ? 6.8 * FMath::Abs(O.Gas) * R.Mass : 0.0;
 
 	FVector Force = FVector::ZeroVector, Torque = FVector::ZeroVector;
@@ -364,13 +413,14 @@ void AA9Car::AsyncPhysicsTickActor(float Dt, float Sim)
 	const double Share = R.Mass * 0.25, Spring = Share * 9.81 / Sag, Damp = 2.0 * 0.42 * FMath::Sqrt(Spring * Share);
 	for (int32 i = 0; i < 4; ++i)
 	{
+		SeenPress[i].store(-static_cast<float>(Droop));
 		if (!O.G[i].bHit) { continue; }
 		const FVector A = Origin + Rot.RotateVector(FVector(i < 2 ? 0.0 : -R.Base, (i % 2 ? 0.84 : -0.84) * R.Half, Reach) * 100.0);
 		const double Dn = FVector::DotProduct(-Up, O.G[i].N);
 		if (Dn > -0.2) { continue; }                                    // teker yere bakmıyor (araç yatmış)
 		const double Far = FVector::DotProduct(O.G[i].P - A, O.G[i].N) / Dn * 0.01, Press = Reach + Sag - Far;
 		if (Press <= 0.0) { continue; }
-		++Down;
+		++Down; SeenPress[i].store(static_cast<float>(Press));
 		const FVector C = A - Up * Far * 100.0, Vc = (V + FVector::CrossProduct(W, C - Com)) * 0.01;
 		double Fz = Spring * Press - Damp * FVector::DotProduct(Vc, Up);
 		if (Press > Sag * 2.4) { Fz += Spring * 6.0 * (Press - Sag * 2.4); }      // yay dibe vurur
@@ -393,8 +443,8 @@ void AA9Car::AsyncPhysicsTickActor(float Dt, float Sim)
 	H->AddForce(Force * 100.0);
 	H->AddTorque(Torque * 10000.0);
 
-	const double Rpm = !O.bOn ? 0.0 : FMath::Clamp(FMath::Max(Fast * (Gear == 0 ? 620.0 : Gear == 1 ? 600.0 : Gear == 2 ? 330.0 : 205.0) * R.Gearing, MotorAt[FMath::Clamp(R.Motor, 0, 6)][0] + 700.0 * FMath::Abs(O.Gas) * (Fast < 1.5 ? 1.0 : 0.0)), R.Low, R.High);
-	SeenRpm.store(FMath::Lerp(SeenRpm.load(), Rpm, FMath::Min(Dt * 7.0, 1.0))); SeenV.store(Speed); SeenSteer.store(Steer); SeenGear.store(Gear); SeenDown.store(Down);
+	const double Rpm = Box.bBox ? Spin * 9.5493 : !O.bOn ? 0.0 : FMath::Clamp(FMath::Max(Fast * (Gear == 0 ? 620.0 : Gear == 1 ? 600.0 : Gear == 2 ? 330.0 : 205.0) * R.Gearing, MotorAt[FMath::Clamp(R.Motor, 0, 6)][0] + 700.0 * FMath::Abs(O.Gas) * (Fast < 1.5 ? 1.0 : 0.0)), R.Low, R.High);
+	SeenRpm.store(FMath::Lerp(SeenRpm.load(), Rpm, FMath::Min(Dt * (Box.bBox ? 30.0 : 7.0), 1.0))); SeenV.store(Speed); SeenSteer.store(Steer); SeenGear.store(Gear); SeenDown.store(Down);
 }
 
 FString AA9Car::Report() const

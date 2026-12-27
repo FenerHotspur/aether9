@@ -28,6 +28,11 @@ for d in ast.parse(kay).body:
     if isinstance(d,ast.Assign) and t.startswith('ES='): exec(t,b)
     if isinstance(d,ast.FunctionDef) and d.name=='es_doku': exec(t,b)
     if isinstance(d,ast.FunctionDef) and any(ad in (ast.get_source_segment(kay,q) or '') for q in d.decorator_list): exec(t+'\n_()',b)
+YASAKLI='gy ay iy ir gr ga za kat bl bl2 yz ev'.split()      # MatF bu adları gökten bağlar: yerel değişken olamaz (28 Aralık: 'bl' zemini derletmedi)
+for k_,(kod_,_,g_) in enumerate(KOD):
+    for q_ in re.findall(r'\bfloat[234]?\s+([^;(]*?)[;=]',kod_):
+        for w_ in re.findall(r'[a-z0-9_]+',q_):
+            if w_ in YASAKLI and re.search(r'\b%s\b'%w_ if w_=='bl' else r'\b%s\.[xyzw]'%w_,kod_): print(k_,'YASAK AD',w_)
 import slangpy as sp
 f=lambda n:'float' if n==1 else 'float%d'%n;D=sp.Device(type=sp.DeviceType.cpu) if hasattr(sp.DeviceType,'cpu') else sp.Device();kot=0
 for k,(kod,tur,g) in enumerate(KOD):

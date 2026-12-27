@@ -165,7 +165,7 @@ void AA9Walker::Use()
 	if (Seat != 0) { if (Seat < 3 && SeatAt > 0.6f) { Rise(); } return; }
 	if (Home.IsValid() && HomePart >= 0) { Home->Use(HomePart, this); }
 	else if (AA9Door* D = Cast<AA9Door>(Look.Get())) { D->Use(this); }
-	else if (AA9Car* C = Cast<AA9Car>(Look.Get())) { C->Enter(this); }
+	else if (AA9Car* C = Cast<AA9Car>(Look.Get())) { if (!C->Touch(this, Eye->GetComponentLocation(), Eye->GetForwardVector())) { C->Enter(this); } }
 	else if (AA9TwoWheel* T = Cast<AA9TwoWheel>(Look.Get())) { T->Enter(this); }
 }
 

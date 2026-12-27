@@ -43,9 +43,11 @@ public:
 	virtual void AsyncPhysicsTickActor(float Dt, float Sim) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
 	virtual void PawnClientRestart() override;
-	void Enter(AA9Walker* Who);
-	bool Leave();
-	FString Report() const;
+	virtual void Enter(AA9Walker* Who);
+	/** Dışarıdan bir parçaya dokunma (kaput, kapak, yolcu kapısı). Göz ve bakış yönü dünya ölçüsünde. true: iş görüldü, binilmez. */
+	virtual bool Touch(AA9Walker* Who, const FVector& From, const FVector& Dir) { return false; }
+	virtual bool Leave();
+	virtual FString Report() const;
 	/** Haritadaki ilk yeri: kaydın anahtarı. */
 	FVector Born = FVector::ZeroVector;
 
@@ -55,8 +57,15 @@ public:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Skin;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UCameraComponent> Eye;
 
-private:
-	void Build();
+protected:
+	virtual void Build();
+	/** İçerideyken E: baktığı kolu, düğmeyi kullanır; true dönerse inilmez. */
+	virtual bool Grab() { return false; }
+	/** Kendi kabini olan araç: eski kabin parçaları kurulmaz, dış kabuk gizlenmez. */
+	virtual bool OwnCabin() const { return false; }
+	virtual void OnGearUp() {}
+	virtual void OnGearDown() {}
+	virtual void OnClutch(const FInputActionValue& V) {}
 	void OnDrive(const FInputActionValue& V);
 	void OnDriveEnd(const FInputActionValue& V);
 	void OnTurn(const FInputActionValue& V);
@@ -65,10 +74,10 @@ private:
 	void OnLook(const FInputActionValue& V);
 	void OnStick(const FInputActionValue& V);
 	void OnLeave();
-	void Sound(float Dt);
-	void Cabin(float Dt);
+	virtual void Sound(float Dt);
+	virtual void Cabin(float Dt);
 	void Leaves(float Dt);
-	void OnHorn();
+	virtual void OnHorn();
 	void Play(const TCHAR* Name, float Volume, float Pitch = 1.f) const;
 	UAudioComponent* Loop(const FString& Name);
 
@@ -90,7 +99,12 @@ private:
 
 	// Oyun iş parçacığı zemini arar, fizik iş parçacığı kuvveti hesaplar.
 	struct FGround { FVector P = FVector::ZeroVector, N = FVector::UpVector; bool bHit = false; };
-	struct FOrder { FGround G[4]; float Gas = 0.f, Turn = 0.f; bool bHand = true, bOn = false; };
+	struct FOrder { FGround G[4]; float Gas = 0.f, Turn = 0.f; bool bHand = true, bOn = false; int32 Shift = 0; bool bManual = false, bFoot = false, bKey = true; float Clutch = 0.f; };
+	/** Gerçek aktarma: motorun ataleti, kavrama, düz vites. Yalnız bBox olan araçta (Motor Pool 08). */
+	struct FDrive { bool bBox = false; double Ratio[5] = { -7.05, 7.05, 3.58, 1.71, 1.0 }, Final = 3.73, Tyre = 0.346, J = 0.28, Clutch = 430.0; } Box;
+	double Spin = 0.0, Hold = 1.0, ShiftT = -1.0; int32 NextGear = 2; bool bStall = false;      // yalnız fizik iş parçacığı
+	double Drive(double Dt, const FOrder& O, double Speed);
+	std::atomic<double> SeenClutch{ 0.0 }; std::atomic<int32> SeenGrind{ 0 }, SeenStall{ 0 }; std::atomic<float> SeenPress[4];
 	FCriticalSection Gate;
 	FOrder Order;
 	double Steer = 0.0;

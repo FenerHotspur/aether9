@@ -4,7 +4,6 @@
 #include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
-#include "Materials/Material.h"
 #include "Materials/MaterialInterface.h"
 #include "PhysicsEngine/BodySetup.h"
 #include "StaticMeshResources.h"
@@ -62,37 +61,6 @@ int32 AA9PlantField::Lay(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& M
 {
 	if (!Mesh || At.Num() == 0) { return 0; }
 	Modify();
-	// Eski dünyanın malzemelerinin çoğu "dizi" kullanımına açık değildir: oyunda yerlerine motorun boş malzemesi gelir, bina simsiyah görünür (28 Aralık, es1).
-	// Asıl malzeme değiştirilmez; böyle modeller tek tek konur.
-	bool bArray = true;
-	for (int32 i = 0; i < Mesh->GetStaticMaterials().Num(); ++i)
-	{
-		UMaterialInterface* I = Mats.IsValidIndex(i) && Mats[i] ? Mats[i] : Mesh->GetMaterial(i);
-		const UMaterial* Base = I ? I->GetMaterial() : nullptr;
-		if (Base && !Base->GetUsageByFlag(MATUSAGE_InstancedStaticMeshes)) { bArray = false; break; }
-	}
-	if (!bArray)
-	{
-		for (const FTransform& T : At)
-		{
-			UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this, MakeUniqueObjectName(this, UStaticMeshComponent::StaticClass(), Mesh->GetFName()), RF_Transactional);
-			C->CreationMethod = EComponentCreationMethod::Instance;
-			C->SetMobility(EComponentMobility::Static);
-			C->SetStaticMesh(Mesh);
-			for (int32 i = 0; i < Mats.Num(); ++i) { if (Mats[i]) { C->SetMaterial(i, Mats[i]); } }
-			if (Cull > 0) { C->LDMaxDrawDistance = Cull; C->SetCachedMaxDrawDistance(Cull); }
-			C->SetCastShadow(bShadow);
-			C->bReceivesDecals = false;
-			C->SetCanEverAffectNavigation(false);
-			C->SetCollisionProfileName(bSolid ? TEXT("BlockAll") : TEXT("NoCollision"));
-			C->SetupAttachment(RootComponent);
-			C->SetRelativeTransform(T);
-			AddInstanceComponent(C);
-			C->RegisterComponent();
-		}
-		MarkPackageDirty();
-		return At.Num();
-	}
 	UHierarchicalInstancedStaticMeshComponent* C = NewObject<UHierarchicalInstancedStaticMeshComponent>(this, MakeUniqueObjectName(this, UHierarchicalInstancedStaticMeshComponent::StaticClass(), Mesh->GetFName()), RF_Transactional);
 	C->CreationMethod = EComponentCreationMethod::Instance;
 	C->SetMobility(EComponentMobility::Static);
