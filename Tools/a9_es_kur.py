@@ -52,6 +52,7 @@ float ne=smoothstep(.18,.80,m1.g+(g3-.5)*.12)*(1.-ck);o*=lerp(1.,float3(.50,.47,
     n_={k:orn_(es_doku(k,1),ES[k][1],.3+list(ES).index(k)*.7) for k in('Cim','Toprak','Cakil')};co=lambda k:m.h('return %s;'%('k.xyz*2.-1.' if es_doku(k,1).get_editor_property('compression_settings')!=unreal.TextureCompressionSettings.TC_NORMALMAP else 'k.xyz'),k=n_[k])
     no=m.h("""float uz=saturate(1.-length(wp-cam)/5500.);float2 n=lerp(lerp(a.xy,d.xy,saturate(m1.r*1.4)),h.xy*1.2,m2.b)*uz;float2 e=float2(x.r+x.g*.5-m1.r-m1.g*.5,y.r+y.g*.5-m1.r-m1.g*.5);return normalize(float3(n*.95+clamp(e*1.4,-.35,.35),1.));""",wp=wp,cam=cam,a=co('Cim'),d=co('Toprak'),h=co('Cakil'),x=ek[0],y=ek[1],**g)
     m.cik(no,'MP_NORMAL');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return lerp(.93,.40,saturate(m1.g*1.3-.45));',unreal.CustomMaterialOutputType.CMOT_FLOAT1,**g),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.25),'MP_SPECULAR');isikla(m,c,wp,cam,nw);m.bit();eal.save_loaded_asset(m.m,False);ME=m.m
+exec(compile(open(P+'Tools/a9_es_yuzey.py',encoding='utf-8').read(),'a9_es_yuzey','exec'),globals())
 # oyuncunun bineceği araçlar: eski oyundaki sırası (A9ExpeditionWalk.cpp, Rides)
 ARAC=j_.load(open(KE+'arac_sira.json')) if os.path.exists(KE+'arac_sira.json') else {}
 D=dict(faz=0,bek=0.);SIZ=re.compile(r'(Cit|Tel|Kablo|Yazi|Levha|Cizgi|Yol|Boya|Leke|Cam$|Perde|Bayrak)')
@@ -73,7 +74,7 @@ def kur2():
     for (m,mt,go),G_ in B.items():
         y=kati(m.split('.')[0]);o=eal.load_asset(y)
         if not o: R['modelsiz'].append(m);continue
-        k=G_[0]['kutu'];boy=max(k[3]-k[0],k[4]-k[1],k[5]-k[2]);mats=[eal.load_asset(x.split('.')[0]) if x else None for x in mt]
+        k=G_[0]['kutu'];boy=max(k[3]-k[0],k[4]-k[1],k[5]-k[2]);mats=[ESM.get(x.split('.')[-1]) or eal.load_asset(x.split('.')[0]) if x else None for x in mt]
         n=kat.lay(o,mats,[donus(g['q']) for g in G_],True,bool(go) and boy>25.,0 if boy>600. else int(max(9000.,boy*90.)));say+=n;R['konan'][G_[0]['n']]=R['konan'].get(G_[0]['n'],0)+n
     R['parca']=say
     for g in L:
