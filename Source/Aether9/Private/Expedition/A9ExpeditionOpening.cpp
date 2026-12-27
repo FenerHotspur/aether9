@@ -37,14 +37,14 @@ namespace
 	const FVector RadioOut(8.6, -12.4, 0.0);                      // akşam: kamyonetin kasasının ucunda
 }
 
-void AA9ExpeditionController::OpenStep(EOpen Step)
+void AA9ExpeditionController::OpenStep(EOpen Next)
 {
 	const EOpen Was = Op.Step;
-	Op.Step = Step; Op.For = 0.f; Op.Beat = 0; Op.Wait = 0.f; Op.Near = 0.f; Op.bHold = false;
-	UE_LOG(LogA9Open, Display, TEXT("[A9] ACILIS %d -> %d"), static_cast<int32>(Was), static_cast<int32>(Step));
+	Op.Step = Next; Op.For = 0.f; Op.Beat = 0; Op.Wait = 0.f; Op.Near = 0.f; Op.bHold = false;
+	UE_LOG(LogA9Open, Display, TEXT("[A9] ACILIS %d -> %d"), static_cast<int32>(Was), static_cast<int32>(Next));
 	if (!OpenHum) { OpenHum = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_OP_Ugultu")); }
 	if (!OpenNoise) { OpenNoise = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Parazit")); }
-	switch (Step)
+	switch (Next)
 	{
 	case EOpen::Wake:
 		// Karanlık, saat 06.20. Önce ses: aşağıdaki radyodan gelen uğultu.
@@ -114,11 +114,11 @@ void AA9ExpeditionController::PlaceHolm(float Dt, const FVector& At, double Yaw)
 		if (!Holm) { UE_LOG(LogA9Open, Error, TEXT("[A9] EKSIK MODEL: Holm")); return; }
 	}
 	const FTransform Frame(FRotator(0.0, -Yaw, 0.0), FVector(At.X, -At.Y, At.Z) * 100.0);
-	const FTransform Room = Frame * Tunnel->GetComponentTransform();
+	const FTransform Spot = Frame * Tunnel->GetComponentTransform();
 	const double T = GetWorld()->GetTimeSeconds();
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
-	const FVector Eye = PC && PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraLocation() : Room.TransformPosition(FVector(300.0, 0.0, 165.0));
-	const FVector You = Room.InverseTransformPosition(Eye);
+	const FVector Eye = PC && PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraLocation() : Spot.TransformPosition(FVector(300.0, 0.0, 165.0));
+	const FVector You = Spot.InverseTransformPosition(Eye);
 	const double Want = FMath::Clamp(FMath::RadiansToDegrees(FMath::Atan2(You.Y, You.X)), -110.0, 110.0);
 	Op.Turn += static_cast<float>(FMath::Clamp(FMath::FindDeltaAngleDegrees(static_cast<double>(Op.Turn), Want) * 1.6, -50.0, 50.0) * Dt);
 	FA9BodyAct Act;
@@ -128,7 +128,7 @@ void AA9ExpeditionController::PlaceHolm(float Dt, const FVector& At, double Yaw)
 	const bool bTalk = UA9TomVoice::Talking(this);
 	if (bTalk) { Act.Hand[1] = F * (30.0 + 3.0 * FMath::Sin(T * 1.1)) + R * 16.0 + FVector(0.0, 0.0, 104.0 + 5.0 * FMath::Sin(T * 0.8)); Act.Use[1] = 0.8f; Act.Curl[1] = 0.35f; }
 	Holm->SetPower(IsIndoors() ? 1.f : 1.05f);
-	Holm->Place(Room, FVector(0.0, 0.0, Holm->HipUp() - 1.5) + R * (1.8 * FMath::Sin(T * 0.27)), Op.Turn);
+	Holm->Place(Spot, FVector(0.0, 0.0, Holm->HipUp() - 1.5) + R * (1.8 * FMath::Sin(T * 0.27)), Op.Turn);
 	Holm->Step(Dt, Eye, bTalk, bTalk ? FVector2D(FMath::Clamp(0.10 + 0.45 * FMath::Abs(FMath::Sin(T * 8.1)) * (0.5 + 0.5 * FMath::Sin(T * 2.9)), 0.0, 0.6), 0.4) : FVector2D::ZeroVector, Act);
 }
 
@@ -193,7 +193,7 @@ void AA9ExpeditionController::TickOpening(float Dt)
 	const bool bTalk = UA9TomVoice::Talking(this);
 	const FVector Me = bDriving ? A9Base::CarAt() : InTunnelFrame(WalkAt);
 	const FVector2D H = IntoHome(Me), You(Me.X, Me.Y);
-	const int32 Room = WhichRoom();
+	const int32 Spot = WhichRoom();
 	Op.Hush = FMath::Max(Op.Hush - Dt, 0.f);
 	// Avludaki duran kamyonet, sürülebilen kamyonetin kendisidir: ikisi birden görünmez.
 	for (UStaticMeshComponent* C : HomePart) { if (C && C->IsVisible() && C->GetStaticMesh() && C->GetStaticMesh()->GetName() == TEXT("SM_EV_Kamyonet")) { C->SetVisibility(false); } }
@@ -202,17 +202,17 @@ void AA9ExpeditionController::TickOpening(float Dt)
 	switch (Op.Step)
 	{
 	case EOpen::Wake:
-		Hum = Room == 7 ? 0.10f : 0.f; Noise = 0.02f;
+		Hum = Spot == 7 ? 0.10f : 0.f; Noise = 0.02f;
 		if (Op.Beat == 0 && Op.For > 9.f) { Op.Beat = 1; Fade(1.f, 0.f, 7.f); }
 		if (Op.Beat == 1 && Op.For > 19.f) { Op.Beat = 2; UA9TomVoice::Play(this, TEXT("op_wake")); }
-		if (Room == 6) { OpenStep(EOpen::Kitchen); }
-		else if (Room != 7) { OpenStep(EOpen::Kitchen); }
+		if (Spot == 6) { OpenStep(EOpen::Kitchen); }
+		else if (Spot != 7) { OpenStep(EOpen::Kitchen); }
 		break;
 	case EOpen::Kitchen:
 	case EOpen::Phone:
 	{
 		// Uğultu babanın radyosundan gelir: yaklaşınca büyür, tepesine vurunca bir süre susar.
-		const double Far = Room == 6 ? FVector2D::Distance(H, FVector2D(4.35, -4.97)) : 12.0;
+		const double Far = Spot == 6 ? FVector2D::Distance(H, FVector2D(4.35, -4.97)) : 12.0;
 		Hum = Op.Hush > 0.f ? 0.f : static_cast<float>(0.42 / (1.0 + Far * Far / 7.0));
 		Noise = Hum * 0.16f;
 		if (Op.Wait > 0.f && (Op.Wait -= Dt) <= 0.f) { UA9TomVoice::Play(this, Op.bCoffee && Op.Beat == 0 && Op.Hush <= 9.f && !Op.bTruck ? TEXT("op_coffee") : TEXT("op_fence")); if (Op.Hush <= 9.f) { Op.bTruck = true; } }
@@ -221,12 +221,12 @@ void AA9ExpeditionController::TickOpening(float Dt)
 			const bool bBoth = Op.bFence && Op.bCoffee && Op.Wait <= 0.f && !bTalk;
 			Op.Near = bBoth ? Op.Near + Dt : 0.f;
 			if (Op.Near > 5.f || Op.For > 170.f) { Op.bTruck = false; OpenStep(EOpen::Phone); }
-			if (Room < 0 && Op.For > 12.f && H.X < -20.0) { Op.bTruck = false; OpenStep(EOpen::Road); }
+			if (Spot < 0 && Op.For > 12.f && H.X < -20.0) { Op.bTruck = false; OpenStep(EOpen::Road); }
 		}
 		else if (Op.Beat == 0)
 		{
 			// Telefon iki saniye çalar, dört saniye susar; açılmazsa dokuzuncu çalışta vazgeçer.
-			if (Op.Ring <= 0.f && Op.For < 54.f) { Op.Ring = 6.f; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_OP_Zil"), Room == 6 ? static_cast<float>(0.85 / (1.0 + FVector2D::Distance(H, Phone) / 4.0)) : 0.12f); }
+			if (Op.Ring <= 0.f && Op.For < 54.f) { Op.Ring = 6.f; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_OP_Zil"), Spot == 6 ? static_cast<float>(0.85 / (1.0 + FVector2D::Distance(H, Phone) / 4.0)) : 0.12f); }
 			Op.Ring -= Dt;
 			if (Op.For > 60.f || H.X < -20.0) { OpenStep(EOpen::Road); }
 		}
@@ -239,16 +239,16 @@ void AA9ExpeditionController::TickOpening(float Dt)
 		{ const double U = FMath::Clamp((-H.X - 20.0) / 2150.0, 0.0, 1.0); Op.MoonAz = FMath::Lerp(287.0, 297.1, U); Op.MoonAlt = FMath::Lerp(32.0, 8.7, U); Op.MoonRoll = FMath::Lerp(73.0, 63.0, U); }
 		if (bDriving && !Op.bTruck && DriveStart > 3.f) { Op.bTruck = true; UA9TomVoice::Play(this, TEXT("op_truck")); }
 		else if (Op.bTruck && !Op.bMoonSaid && !bTalk && H.X < -420.0) { Op.bMoonSaid = true; UA9TomVoice::Play(this, TEXT("op_moon")); }
-		if (Room == 4) { OpenStep(EOpen::Lobby); }
-		else if (Room == 3) { OpenStep(EOpen::Archive); }
+		if (Spot == 4) { OpenStep(EOpen::Lobby); }
+		else if (Spot == 3) { OpenStep(EOpen::Archive); }
 		break;
 	case EOpen::Lobby:
 		if (Op.Beat == 0 && Op.For > 2.2f) { Op.Beat = 1; UA9TomVoice::Play(this, TEXT("op_lobby")); }
-		if (Room == 3) { OpenStep(EOpen::Archive); }
+		if (Spot == 3) { OpenStep(EOpen::Archive); }
 		break;
 	case EOpen::Archive:
 	{
-		if (Room != 3) { if (Op.Beat >= 5 || Op.For > 150.f) { OpenStep(EOpen::Dish); } break; }
+		if (Spot != 3) { if (Op.Beat >= 5 || Op.For > 150.f) { OpenStep(EOpen::Dish); } break; }
 		PlaceHolm(Dt, FVector(58.9 - 0.95, 104.0 - 2.05, 0.14), 55.0);
 		if (bTalk) { Op.Wait = 0.f; break; }
 		Op.Wait += Dt;
