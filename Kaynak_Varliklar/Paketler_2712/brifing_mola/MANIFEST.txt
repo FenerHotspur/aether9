@@ -1,0 +1,10 @@
+AETHER9 — MANIFEST
+Package: Aether9_Phase4_Batch44_CrewBriefing_Breakroom_Kit.zip
+Generated: 2026-12-27T14:22:49.247106+00:00
+Status: REFERENCE_CONCEPT_ONLY
+
+FILES:
+- A9_ROOM_045_Formica_Conference_Table_Chairs.jpg | Asset ID: A9_ROOM_045 | Size: 519717 bytes | SHA256(16): 0c6f1632f6896e0d
+- A9_PROP_064_Reversible_Chalkboard_Corkboard_Stand.jpg | Asset ID: A9_PROP_064 | Size: 547357 bytes | SHA256(16): 786e070af673a637
+- A9_PROP_067_Breakroom_Coffee_Station_Cabinet.jpg | Asset ID: A9_PROP_067 | Size: 548064 bytes | SHA256(16): bce9f71b9d7734b0
+- PROMPTS.txt | Size: 3944 bytes

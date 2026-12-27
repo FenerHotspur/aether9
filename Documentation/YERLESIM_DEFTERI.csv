@@ -13,3 +13,6 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 6,Mürettebat dolabı (A9_ROOM_041; dörtlü; 125 x 48 x 195 cm),,,,6. aşama: hangarın soyunma odası; dört kapağı da açılır,sahibin resmi (Batch 43),yer odayla birlikte ölçülecek
 6,Soyunma bankı (A9_PROP_058; 180 x 40 x 46 cm),,,,6. aşama: dolapların önünde; oturulur,sahibin resmi (Batch 43),yer odayla birlikte ölçülecek
 6,Soğutuculu su çeşmesi (A9_PROP_061; 40 x 36 x 105 cm),,,,6. aşama: koridorda soyunma odasının kapısı yanında; su ve gider hattı duvarda; düğmesine basınca su fışkırır,sahibin resmi (Batch 43),yer odayla birlikte ölçülecek
+6,Brifing masası ve dört sandalye (A9_ROOM_045; 240 x 105 x 75 cm),,,,6. aşama: mürettebat brifing odası; sandalyeye oturulur,sahibin resmi (Batch 44),yer odayla birlikte ölçülecek
+6,Döner kara tahta ve mantar pano (A9_PROP_064; 155 x 62 x 195 cm),,,,6. aşama: brifing masasının başında; tahta çevrilir; görev bilgisi tebeşirle yazılı,sahibin resmi (Batch 44),yer odayla birlikte ölçülecek
+6,Kahve dolabı (A9_PROP_067; 150 x 58 x 128 cm),,,,6. aşama: mola odası; kahve doldurulur; kapak ve çekmece açılır,sahibin resmi (Batch 44),yer odayla birlikte ölçülecek
