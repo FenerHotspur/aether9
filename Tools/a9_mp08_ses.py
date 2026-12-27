@@ -29,7 +29,7 @@ def kat_(L,*P):
 def oda(x,L=.10,g=.22): h=r.standard_normal(int(L*SR))*np.exp(-np.arange(int(L*SR))/(SR*L*.22));h/=np.sqrt((h**2).sum());return np.r_[x,np.zeros(int(.12*SR))]+g*fftconvolve(np.r_[x,np.zeros(int(.12*SR))],lp_(h,3500))[:len(x)+int(.12*SR)]
 def mentese(L,g=1.):      # menteşe ve yay: 2-7 kHz'lik kuru sürtünme ile tek ince ötüş. Alçak vuruşlu gıcırtı insan gırtlağı gibi duyuluyordu (sahip, 28 Aralık 02:15): 40-300 Hz'de tekrar YOKTUR.
     n=int(L*SR);t=np.arange(n)/SR;e=np.sin(np.pi*np.clip(t/L,0,1))**.7*np.interp(t,np.linspace(0,L,9),r.uniform(.45,1,9));z=bp(r.standard_normal(n),2000,7200);z/=z.std()
-    f=np.interp(t,[0,L*.45,L],[2350,2780,2480])+np.interp(t,np.linspace(0,L,7),r.normal(0,45,7));o=np.sin(2*np.pi*np.cumsum(f)/SR)*np.interp(t,[0,L*.25,L*.5,L*.7,L],[0,.0,1.,.25,0])
+    f=np.interp(t,[0,L*.45,L],[3500,4050,3650])+np.interp(t,np.linspace(0,L,7),r.normal(0,45,7));o=np.sin(2*np.pi*np.cumsum(f)/SR)*np.interp(t,[0,L*.25,L*.5,L*.7,L],[0,.0,1.,.25,0])
     return g*(z*.075+o*.085)*e
 # Her elle tutulan ses üç ayrı çekim gibi üretilir (sahibin ses dersi, 28 Aralık 02:30: en az 3 çeşit): başka darbe kaydı, başka çınlama. Çarpmalarda dört katman: baş (mandal), gövde (sac), alt (45 Hz), kuyruk (oda).
 _yz=yz;_kip=kip
