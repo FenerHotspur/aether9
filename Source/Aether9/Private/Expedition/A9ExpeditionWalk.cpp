@@ -215,6 +215,7 @@ namespace
 		}
 		return -1;
 	}
+	FVector2D GoTo = FVector2D::ZeroVector; float GoFor = 0.f;
 	const FVector CabinetAt(-49.0, -0.5, 1.45);         // koridorun sağ duvarı, tünel ekseninde
 	// ---- Üssün açık alanı (tünel ekseni, metre; düzen: Tools/a9_dv_yol.py). Yürüyen de minibüs de bu kutulardan geçemez.
 	struct FBlock { double X, Y, HX, HY; };
@@ -1457,11 +1458,12 @@ void AA9ExpeditionController::EndWalk()
 
 FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, float B, float C)
 {
-	if (InOpening() && Command != TEXT("acilis") && Command != TEXT("bak")) { EndOpening(); if (IsIndoors()) { PassIndoor(-1); } Fade(1.f, 0.f, 0.1f); }      // sınama komutu açılışı keser
+	if (InOpening() && Command != TEXT("acilis") && Command != TEXT("bak") && Command != TEXT("git")) { EndOpening(); if (IsIndoors()) { PassIndoor(-1); } Fade(1.f, 0.f, 0.1f); }      // sınama komutu açılışı keser
 	if (Command == TEXT("metal")) { if (B > 0.f) { MetalHeat[FMath::Clamp(FMath::RoundToInt32(A), 0, RideN - 1)] = B; CoolTicks = 0; } return FString::Printf(TEXT("METAL arac %d: %.0f C ustu, tik %d, dalga %.2f"), FMath::RoundToInt32(A), MetalHeat[FMath::Clamp(FMath::RoundToInt32(A), 0, RideN - 1)], CoolTicks, MaySlosh); }
 	if (Command == TEXT("acilis")) { const int32 K = FMath::RoundToInt32(A); if (K == 0) { return OpenText(); } if (K == 20) { UseOpen(); } else if (K == 21) { WalkYaw = B; WalkPitch = C; } else if (K == 22) { Op.Beat = FMath::RoundToInt32(B); Op.For = C; } else if (K == 23) { PutWalker(FVector(47.25 - C, 2318.5 + B, 0.0)); } else { if (K > 1 && K < 8) { Fade(1.f, 0.f, 0.5f); } OpenStep(static_cast<EOpen>(FMath::Clamp(K, 1, 9))); } return OpenText(); }
 	if (Command != TEXT("harita")) { MapFirst = -1.f; OpenMap(false); }      // sınama komutu haritayı kapatır
 	if (Command == TEXT("yuru")) { BeginWalk(true); }
+	else if (Command == TEXT("git")) { GoTo = FVector2D(A, B); GoFor = 40.f; }
 	else if (Command == TEXT("harita")) { return MapTest(FMath::RoundToInt32(A)); }
 	else if (Command == TEXT("dolap")) { UseCabinet(); }
 	else if (Command == TEXT("tunel")) { if (bWalk) { EnterTunnel(); WalkAt = FromTunnel(FVector(A, B, 0.0)); } }
@@ -1613,8 +1615,16 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (bFree) { PC->GetInputMouseDelta(MX, MY); }
 	WalkYaw = FRotator::NormalizeAxis(WalkYaw + MX * 1.4f + Axis(EKeys::Gamepad_RightX) * 95.f * Dt);
 	WalkPitch = FMath::Clamp(WalkPitch + MY * 1.4f + Axis(EKeys::Gamepad_RightY) * 70.f * Dt, -75.f, 86.f);
-	const float Ahead = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) - (Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftY), -1.f, 1.f);
+	float Ahead = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) - (Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftY), -1.f, 1.f);
 	const float Side = FMath::Clamp((Held({ EKeys::D, EKeys::Right }) ? 1.f : 0.f) - (Held({ EKeys::A, EKeys::Left }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftX), -1.f, 1.f);
+	if (GoFor > 0.f)      // a9.Sefer git: sınamada oyuncu gibi yürür (bakışı hedefe çevirir, çubuğu iter); duvarlardan geçemez
+	{
+		GoFor -= Dt;
+		const FVector At = ToTunnel(WalkAt);
+		const FVector2D To = (A9Base::InHome(At.X, At.Y) ? FVector2D(47.25 - GoTo.Y, 2318.5 + GoTo.X) : GoTo) - FVector2D(At);
+		if (To.Size() < 0.16 || GoFor <= 0.f || bDriving) { UE_LOG(LogA9Walk, Display, TEXT("[A9] GIT %s, kalan %.2f m"), To.Size() < 0.16 ? TEXT("vardi") : TEXT("VARAMADI"), To.Size()); GoFor = 0.f; }
+		else { WalkYaw = static_cast<float>(FRotator::NormalizeAxis(260.0 - FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)))); WalkPitch = -4.f; Ahead = To.Size() < 0.5 ? 0.45f : 1.f; }
+	}
 	TickCrane(Dt);
 	if (bCrane)
 	{
