@@ -3,7 +3,7 @@
 #   UnrealEditor.exe Aether9.uproject -EnablePlugins=PCG -ExecCmds="py C:/.../Tools/a9_pcg_kur.py"
 import unreal,traceback,os,json
 _q=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_k=open(_q+'Tools/a9_fl_kur.py',encoding='utf-8').read()
-exec(_k[:_k.index("@adim('Zemin malzemesi')")].replace('A9_FL_Kur','A9_PCG_Kur'))
+exec(_k[:_k.index("@adim('Yol malzemeleri')")].replace('A9_FL_Kur','A9_PCG_Kur'))
 HAR='/Game/Florida/Deneme/Harita/L_A9_FL_Pcg';KP=KF+'Pcg/';DG='/Game/Florida/Deneme/Pcg'
 exec(compile(open(P+'Tools/a9_pcg_bitki.py',encoding='utf-8').read(),'a9_pcg_bitki','exec'),globals())
 def en(sinif,*adlar):      # sayılan türün adı sürümden sürüme değişir: bulunmazsa seçenekler rapora yazılır
@@ -54,9 +54,19 @@ TUR=dict(
  Kabuk=dict(m=('T_FL_Habitat2','G'),kutu=KIYI,ppm=.45,ex=45.,mod=(('Kabuk0',1),('Kabuk1',2)),boy=(.8,1.3),z=.4,uz=32.,golge=False,egik=2.),
  KuruDal=dict(m=('T_FL_Habitat2','B'),kutu=HEP,ppm=.05,ex=60.,mod=(('Dal2',2),('Dal3',2),('Dal4',1)),boy=(.55,1.1),z=1.2,uz=40.,golge=False,egik=2.),
  Cakil=dict(m=('T_FL_Habitat2','R'),kutu=KASABA,ppm=5.,ex=14.,mod=(('Tas1',1),('Tas3',1)),boy=(.035,.12),z=-.6,uz=26.,golge=False,egik=180.))
+def secici(etiket):
+    s=unreal.PCGActorSelectorSettings()
+    for k,v in dict(actor_filter=en(unreal.PCGActorFilter,'ALL_WORLD_ACTORS'),actor_selection=en(unreal.PCGActorSelection,'BY_TAG'),actor_selection_tag=etiket,select_multiple=True).items(): s.set_editor_property(k,v)
+    return s
+def zemin_etiketle():      # 2 km'lik ölçülmüş arazi seçilir; 10 km'lik çevre arazisinin ortası -38 m'de boştur, ilk denemede bitkilerin %89'u oraya gömülmüştü
+    n=[0,0]
+    for a in ea.get_all_level_actors():
+        if isinstance(a,unreal.LandscapeProxy):
+            asil=a.get_actor_scale3d().x<300.;n[0 if asil else 1]+=1;t=[x for x in a.get_editor_property('tags') if str(x)!='A9ZeminAsil'];a.set_editor_property('tags',t+['A9ZeminAsil'] if asil else t)
+    R['arazi_etiket']=n
 def cizge(ad,T):
     c=Cizge('PCG_FL_'+ad);seed=1969+list(TUR).index(ad)
-    ar=c.n(unreal.PCGGetLandscapeSettings);sn=c.n(unreal.PCGSurfaceSamplerSettings,points_per_squared_meter=T['ppm'],point_extents=V(T['ex'],T['ex'],50.),looseness=1.,unbounded=False,seed=seed);c.bag(ar,sn)      # 1) ölçülmüş arazinin üstüne aday noktalar
+    ar=c.n(unreal.PCGGetLandscapeSettings,actor_selector=secici('A9ZeminAsil'));sn=c.n(unreal.PCGSurfaceSamplerSettings,points_per_squared_meter=T['ppm'],point_extents=V(T['ex'],T['ex'],50.),looseness=1.,unbounded=False,seed=seed);c.bag(ar,sn)      # 1) ölçülmüş arazinin üstüne aday noktalar
     dk=c.n(unreal.PCGTextureSamplerSettings,400,texture=HD[T['m'][0]],color_channel=en(unreal.PCGTextureColorChannel,*KAN[T['m'][1]]),use_absolute_transform=True,transform=unreal.Transform(V(MER[0],MER[1],0.),unreal.Rotator(0.,0.,0.),V(YARI,YARI,1.)),synchronous_load=True,force_editor_only_cpu_sampling=True)
     or_=c.n(unreal.PCGSampleTextureSettings,density_merge_function=en(unreal.PCGDensityMergeOperation,'SET'));g=pin(or_,1);R['doku_giris']=g;tg=next(x for x in g if 'ext' in x);c.bag(sn,or_,next(x for x in g if x!=tg));c.bag(dk,or_,tg)      # 2) yaşam alanı haritası: burada bu tür ne kadar sık
     zr=c.n(unreal.PCGDensityNoiseSettings if hasattr(unreal,'PCGDensityNoiseSettings') and ZAR=='yogunluk' else unreal.PCGAttributeNoiseSettings,seed=seed+77);zar(zr.get_settings());c.bag(or_,zr)      # 3) zar: sıklık .3 ise her on adaydan üçü kalır
@@ -73,7 +83,7 @@ def lamba():
     for i,L in enumerate(json.load(open(KP+'lamba_yol.json'))):
         n=L['n'] if not L['ad'].startswith('A1A') else L['n'][::-1];a=ea.spawn_actor_from_class(unreal.A9Route,V(0.,0.,0.));a.set_line([V(x*100.,y*100.,yz(x,y)*100.-4.) for x,y,_ in n[::3]]);a.set_actor_label('LambaYolu_%d'%i);a.set_editor_property('tags',['A9Lamba']);a.set_editor_property('is_spatially_loaded',False)
     b=PB['Lamba'].get_bounding_box();R['lamba_kutu']=[round(v) for v in(b.min.x,b.min.y,b.max.x,b.max.y)];k=max((b.max.x,0.),(-b.min.x,180.),(b.max.y,90.),(-b.min.y,-90.))[1]      # kolun baktığı yan
-    c=Cizge('PCG_FL_Lamba');s=unreal.PCGActorSelectorSettings();s.set_editor_property('actor_filter',en(unreal.PCGActorFilter,'ALL_WORLD_ACTORS'));s.set_editor_property('actor_selection',en(unreal.PCGActorSelection,'BY_TAG'));s.set_editor_property('actor_selection_tag','A9Lamba');s.set_editor_property('select_multiple',True)
+    c=Cizge('PCG_FL_Lamba');s=secici('A9Lamba')
     gs=c.n(unreal.PCGGetSplineSettings,actor_selector=s);sp=c.n(unreal.PCGSplineSamplerSettings);a=sp.get_settings();q=a.get_editor_property('sampler_params')
     for k_,v in dict(dimension=en(unreal.PCGSplineSamplingDimension,'ON_SPLINE'),mode=en(unreal.PCGSplineSamplingMode,'DISTANCE'),distance_increment=4000.,unbounded=True).items(): q.set_editor_property(k_,v)
     a.set_editor_property('sampler_params',q);c.bag(gs,sp);tr=c.n(unreal.PCGTransformPointsSettings,rotation_min=unreal.Rotator(0.,0.,-90.-k),rotation_max=unreal.Rotator(0.,0.,-90.-k),scale_min=V(1.,1.,1.),scale_max=V(1.,1.,1.),absolute_scale=True);c.bag(sp,tr);dik(c,tr,(('Lamba',1),),600.,True,0);eal.save_loaded_asset(c.g,False);return c.g
@@ -83,9 +93,10 @@ def hacim(ad,g,k):
     c=a.get_component_by_class(unreal.PCGComponent);c.set_editor_property('generation_trigger',en(unreal.PCGComponentGenerationTrigger,'GENERATE_ON_DEMAND'));c.set_editor_property('is_component_partitioned',False);c.set_graph(g);HAC.append([ad,a,c,0,None]);_o,b=a.get_actor_bounds(False);R.setdefault('hacim',{})[ad]=[round(v) for v in(_o.x,_o.y,b.x,b.y,b.z)]
 D=dict(faz=0,bek=6.,t=0.,i=-1)
 def sayim(a):
-    t={}
-    for c in a.get_components_by_class(unreal.InstancedStaticMeshComponent): m=c.get_editor_property('static_mesh');t[m.get_name() if m else '?']=t.get(m.get_name() if m else '?',0)+c.get_instance_count()
-    return t
+    t={};k9=0
+    for c in a.get_components_by_class(unreal.InstancedStaticMeshComponent): m=c.get_editor_property('static_mesh');ad9=m.get_name() if m else '?';n9=c.get_instance_count();t[ad9]=t.get(ad9,0)+n9
+        for i in range(0,n9,max(1,n9//300)): z=c.get_instance_transform(i,True);z=z[1] if isinstance(z,tuple) else z;k9+=z.translation.z<-300.
+    t['gomulu_ornek']=k9;return t
 def adimla(dt):
     D['bek']-=min(dt,.1);D['t']+=dt
     if D['bek']>0: return
@@ -94,7 +105,7 @@ def adimla(dt):
     if f==1:
         for a in ea.get_all_level_actors():
             if isinstance(a,(unreal.PCGVolume,unreal.A9Route)) or a.get_class().get_name()=='PCGWorldActor': ea.destroy_actor(a)
-        R['harita']=ue.get_editor_world().get_path_name();modeller_kur();doku_yukle()
+        R['harita']=ue.get_editor_world().get_path_name();zemin_etiketle();modeller_kur();doku_yukle()
         for ad,T in TUR.items():
             try: hacim(ad,cizge(ad,T),T['kutu'])
             except Exception: R['hata'].append(ad+' '+traceback.format_exc()[-900:])
@@ -109,7 +120,7 @@ def adimla(dt):
         if (c.get_editor_property('generated') and not c.get_editor_property('generation_in_progress')) or sn>240: R.setdefault('dikilen',{})[ad]=dict(sayi=sayim(a),sn=round(sn,1),uretildi=bool(c.get_editor_property('generated')));kaydet();D['i']+=1;D['bek']=.5
         return
     if f==3:
-        ic=[x for x in list(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())+list(unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages())];de=[x for x in ic if '/Florida/Deneme/' in str(x.get_path_name())];R['dokunulmayan']=[str(x.get_path_name()) for x in ic if x not in de][:30]      # yalnız deneme klasörü kaydedilir
+        eal.save_loaded_asset(MZ,False);eal.save_loaded_asset(MS,False);ic=[x for x in list(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())+list(unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages())];de=[x for x in ic if '/Florida/Deneme/' in str(x.get_path_name())];R['dokunulmayan']=[str(x.get_path_name()) for x in ic if x not in de][:30]      # yalnız deneme klasörü kaydedilir
         R['kayit']=bool(unreal.EditorLoadingAndSavingUtils.save_packages(de,True));R['kaydedilen']=len(de);R['bitti']=True;kaydet();D['faz']=4;D['bek']=3.;return
     unreal.unregister_slate_post_tick_callback(HH);unreal.SystemLibrary.quit_editor()
 def tik(dt):
