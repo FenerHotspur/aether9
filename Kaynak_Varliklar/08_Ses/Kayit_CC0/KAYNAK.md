@@ -8,3 +8,6 @@ Kullanılmadı: tjandrasounds 201590 (tuş kaydı) çünkü CC BY-NC, ticari kul
 - `100-CC0-wood-metal-SFX.zip` (rubberduck, "100 CC0 metal and wood SFX", CC0): opengameart.org/content/100-cc0-metal-and-wood-sfx. Kullanılan .ogg dosyaları değişmeden.
 - `all-in-one.zip` ("some sounds", CC0): opengameart.org/content/some-sounds-0. gear*, handbrake arabanın içinde kaydedilmiş; .wav dosyaları tek kanala, 48 kHz'e çevrilip .flac saklandı.
 CC0 atıf istemez; adlar yine de yapım yazılarına konur.
+
+## Freesound/ (sahibin indirip verdiği dosya, 28 Aralık 2026 02:52)
+- `487161_eski_buyuk_kamyon.flac`: "R19-48-Old Large Truck Start Idle Out", craigsmith, freesound.org/people/craigsmith/sounds/487161 (CC0; USC Sinema Okulu'nun "Red Library" kopyası). Gerçek büyük eski kamyon: marş, uzun rölanti, dişli, kalkış, vites. 24 bit WAV'dan 16 bit FLAC'a çevrildi, başka değişiklik yok. MAY ve ağır çekicinin motoru bundan.

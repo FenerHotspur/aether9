@@ -152,7 +152,7 @@ void AA9Crane::Swing(double Dt)
 		const FVector A = FMath::Lerp(TipWas, T1, static_cast<double>(i) / N), Va = (T1 - TipWas) / FMath::Max(Dt, 1e-4);
 		V.Z -= 9.81 * H; V -= V * FMath::Min((L ? 0.035 : 0.10) * H, 0.2);
 		P += V * H;
-		if (P.Z - Below < Floor) { if (V.Z < -0.05 && L) { L->Knock = FMath::Max(L->Knock, -V.Z); if (V.Z < -0.12) { Say(TEXT("KapakVur"), FMath::Clamp(static_cast<float>(-V.Z) * 1.6f, 0.2f, 1.f), 0.55f, FVector(P.X, P.Y, Floor) * 100.0); } } P.Z = Floor + Below; V.Z = FMath::Max(V.Z, 0.0); const FVector2D Flat(V.X, V.Y); const double Speed = Flat.Size(), Cut = 0.5 * 9.81 * H; const double K = Speed > Cut ? 1.0 - Cut / Speed : 0.0; V.X *= K; V.Y *= K; bRested = true; }
+		if (P.Z - Below < Floor) { if (V.Z < -0.05 && L) { L->Knock = FMath::Max(L->Knock, -V.Z); if (V.Z < -0.12) { Say(TEXT("KapakVur"), FMath::Clamp(static_cast<float>(-V.Z) * 1.6f, 0.2f, 1.f), 0.55f, FVector(P.X, P.Y, Floor) * 100.0); } } P.Z = Floor + Below; V.Z = FMath::Max(V.Z, 0.0); const FVector2D Flat(V.X, V.Y); const double Speed = Flat.Size(), Drag = 0.5 * 9.81 * H; const double K = Speed > Drag ? 1.0 - Drag / Speed : 0.0; V.X *= K; V.Y *= K; bRested = true; }
 		const FVector D = P - A; const double Far = D.Size();
 		if (Far > Cable) { const FVector E = D / Far; P = A + E * Cable; const double Out = FVector::DotProduct(V - Va, E) + CableV; if (Out > 0.0) { V -= E * Out; Pulled += Out * Mass; } }
 	}
