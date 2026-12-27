@@ -1,0 +1,80 @@
+﻿Aşama,Paket,Klasör,Resim,3B dosya,Biçim,Yeri ve kullanımı
+2,yuzey,Paketler_2612,16,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Zemin ve duvar yüzeyi
+2,yuzey2,Paketler_2612,7,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Zemin ve duvar yüzeyi
+3,asinma,Paketler_2412,4,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Yol ve beton yıpranması
+3,tabela,Paketler_2612,7,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Tabelalar
+3,yollar,Paketler_2412,6,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Sarı çizgili yollar
+4,ev,Paketler_2612,28,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Oyuncunun evi
+4,ic_esya,Paketler_2612,9,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Ev içi eşya
+4,ic_mekan_1,Paketler_2612,8,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,İç mekân
+4,ic_mekan_2,Paketler_2612,7,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,İç mekân
+4,kumas,Paketler_2512,8,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Ev ve üs kumaşları
+5,cesme,Paketler_2612,3,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Çeşme
+5,ciftlik,Paketler_2612,20,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Thomas’ın çiftliği
+5,dort_yon,Paketler_2612,29,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,"Kasaba, dört yönden görünüş"
+5,florida70,Paketler_2612,21,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,1970’ler Florida kasabası
+5,kose72,Paketler_2612,6,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Kasaba köşesi
+5,mimari,Paketler_2512,12,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Mimari parçalar
+5,park,Paketler_2612,12,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Halcyon Park
+5,park60,Paketler_2612,12,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,1960’lar parkı
+5,renkli_dunya,Paketler_2612,6,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Kasabanın renkleri
+5,sehir,Paketler_2612,13,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Kasaba
+6,acil,Paketler_2612,3,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,"Ambulans, itfaiye"
+6,apollo_a7l,Paketler_2412,10,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Giyinme odası
+6,atolye_elektrik,Paketler_2612,18,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Atölye elektriği
+6,basin,Paketler_2612,3,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Basın yeri
+6,bekci,Paketler_2612,3,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Bekçi kulübesi
+6,dis_1969,Paketler_2412,53,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Üs dış mekânı
+6,esya_1969,Paketler_2412,28,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Üs eşyaları
+6,isik_rampa,Paketler_2612,8,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Rampa ışıkları
+6,laboratuvar_kiti,Paketler_2612,3,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Laboratuvar
+6,masa_kiti,Paketler_2612,2,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Çalışma masası
+6,mimari_kiti,Paketler_2612,36,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Üs mimarisi
+6,muze,Paketler_2412,4,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Müze
+6,odalar,Paketler_2412,4,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Üs odaları
+6,rampa_destek,Paketler_2612,3,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Rampa destek araçları
+6,saha_1969,Paketler_2412,6,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Üs sahası
+6,silo_hangar,Paketler_2412,4,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,"SILO-4, hangar, montaj binası"
+6,tesis_1969,Paketler_2412,10,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Fırlatma tesisi içi
+7,arac_ici,Paketler_2612,21,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Araç içleri
+7,arac_kiti,Paketler_2612,15,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Araç parçaları
+7,bisiklet,Paketler_2412,4,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Bisiklet
+7,dondurma,Paketler_2612,6,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Dondurma kamyoneti
+7,kamyonet,Paketler_2612,5,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Kamyonet
+7,may_garaj,Paketler_2612,1,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,MAY garajı
+7,may_garaj2,Paketler_2612,3,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,MAY garajı
+7,motosiklet,Paketler_2612,16,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Motosiklet
+7,otobus,Paketler_2612,3,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Otobüs
+7,recovery_one,Paketler_2612,12,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Deniz kurtarma
+7,traktor,Paketler_2612,6,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Traktör
+7,yakit_kiti,Paketler_2612,9,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Yakıt tesisi
+8,demiryolu,Paketler_2612,17,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Demiryolu
+8,hava_radar,Paketler_2612,3,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Hava radarı
+8,havaussu,Paketler_2612,29,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Havaalanı ve hava üssü
+9,balik,Paketler_2612,12,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,"Balıkçılık, iskele"
+9,gol,Paketler_2412,12,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Lagün kıyısı
+9,orman_yolu,Paketler_2412,5,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Orman yolu
+10,connie,Paketler_2612,2,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Connie
+10,kadro,Paketler_2412,3,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Üs insanları
+10,medya,Paketler_2612,44,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,"Televizyon, gazete, radyo"
+10,yasayan_dunya,Paketler_2412,6,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,"İnsanlar, hayvanlar, hava"
+11,cam,Paketler_2612,3,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Cam malzemesi
+11,hava,Paketler_2412,18,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Hava ve gökyüzü
+sonra,arsiv,Paketler_2412,23,31,hazır model var,Arşiv ve menü
+sonra,ay_kiti,Paketler_2612,19,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,"Ay, korumalı"
+sonra,bilim,Paketler_2412,8,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Ay ve Mars bilimi
+sonra,drone,Paketler_2412,18,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,"Keşif uçları, uzay"
+sonra,filmler,Paketler_2612,0,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Filmler
+sonra,habitat,Paketler_2412,20,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Ay ve Mars
+sonra,harita,Paketler_2612,1,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Beyaz harita
+sonra,kapsul_ic,Paketler_2612,6,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Kapsül içi
+sonra,kokpit_eva,Paketler_2512,9,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Uzay yürüyüşü
+sonra,mars,Paketler_2412,16,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,"Mars, korumalı"
+sonra,mars3,Paketler_2412,14,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,"Mars, korumalı"
+sonra,mars_genisleme2,Paketler_2412,101,12,hazır model var,"Mars, korumalı"
+sonra,mars_kutuphane,Paketler_2412,18,2,hazır model var,"Mars, korumalı"
+sonra,mhlv,Paketler_2412,18,29,hazır model var,Mars taşıyıcısı
+sonra,sanayi,Paketler_2412,41,7,hazır model var,Ay sanayisi
+sonra,tarihi_gorevler,Paketler_2512,18,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,"Tarihî görevler, beklemede"
+sonra,tuslar,Paketler_2412,3,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Kumanda resimleri
+sonra,uzay_araclari,Paketler_2412,8,0,resim ve doku: model gerekir ya da oyundaki modelin kaynağı,Uzay araçları

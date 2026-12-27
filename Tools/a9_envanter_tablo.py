@@ -81,9 +81,9 @@ for k in sorted(os.listdir(KOK+'/Source/Aether9/Private')):
     sis.append([k,len(F_),sum(sum(1 for _ in open(f,encoding='utf-8',errors='replace')) for f in F_),'Ay / Mars / uzay: korumalı' if k in UZ else 'Florida (yeni)' if k=='Florida' else 'Eski Earth Base (donduruldu)' if k=='Expedition' else 'Ortak','27.12.2026 yeni haritada oyunda denendi; sonuç Documentation/YENI_HARITA.md' if k=='Florida' else '27.12.2026 eski haritada oyunda denendi' if k=='Expedition' else 'derlendi (27.12.2026); bugün ayrıca denenmedi'])
 sayfa(W.create_sheet('C++ sistemleri'),['Sistem','Dosya','Satır','Dünya','Durum'],sis,[22,9,10,30,70])
 import csv
-for ad_,f,g in(('Taşıma listesi','TASIMA_LISTESI.csv',[9,44,40,18,34,48,38]),('Eksikler','EKSIK_LISTESI.csv',[10,44,12,36,44,48,20]),('Fab adayları','FAB_KATALOG.csv',[18,42,26,50,20,18,44,34,44,12,10,20,30])):
+for ad_,f,g in(('Taşıma listesi','TASIMA_LISTESI.csv',[9,44,40,18,34,48,38]),('Eksikler','EKSIK_LISTESI.csv',[10,44,12,36,44,48,20]),('Paketlerimiz','PAKET_LISTESI.csv',[9,24,20,9,10,40,44]),('Fab adayları','FAB_KATALOG.csv',[18,42,26,50,20,18,44,34,44,12,10,20,30])):
     k=list(csv.reader(open(KOK+'/Documentation/'+f,encoding='utf-8-sig')));ws=W.create_sheet(ad_);sayfa(ws,k[0],k[1:],g)
     for r in ws.iter_rows(min_row=2):
         for h in r: h.alignment=Alignment(wrap_text=True,vertical='top')
-W._sheets=[W[k] for k in('Özet','Taşıma listesi','Eksikler','Envanter','Eksik bağımlılıklar','C++ sistemleri','Fab adayları')];W.active=0
+W._sheets=[W[k] for k in('Özet','Taşıma listesi','Eksikler','Paketlerimiz','Envanter','Eksik bağımlılıklar','C++ sistemleri','Fab adayları')];W.active=0
 W.save(C);print(len(rows),'varlık;',len(eksik),'eksik;',collections.Counter(r[5] for r in rows),collections.Counter(r[7] for r in rows))
