@@ -72,6 +72,11 @@ def kur2():
     ws=ue.get_editor_world().get_world_settings();ws.set_editor_property('default_game_mode',unreal.A9FloridaMode);ws.set_editor_property('force_no_precomputed_lighting',True);ws.set_editor_property('kill_z',-100000.)
 def arazi_var(): return any(isinstance(a,unreal.LandscapeStreamingProxy) for a in ea.get_all_level_actors())
 def tik(dt):
+    if D.get('ic'): return      # kaydetme penceresi yeni kare çalıştırır: iç içe çağrı düzenleyiciyi kilitler
+    D['ic']=True
+    try: adimla(dt)
+    finally: D['ic']=False
+def adimla(dt):
     try:
         D['bek']-=min(dt,.1)      # uzun bir karede adımlar üst üste binmesin
         if D['bek']>0: return
@@ -80,8 +85,11 @@ def tik(dt):
             if D['say']>240: raise RuntimeError('arazi kurulmadi')
             return
         f=D['faz'];D['faz']+=1;R['faz']=f;kaydet()
-        if f==0: kur1();D['bek']=12.
-        elif f==1: kur2();D['bek']=8.
+        if f==0: kur1();D['bek']=12.      # (a9.FlArazi sonraki karede çalışır)
+        elif f==1:
+            kur2()
+            for m in(MZ,MS): eal.save_loaded_asset(m,False)
+            D['bek']=20.
         elif f==2: 
             K_=[x for x in list(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())+list(unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages())];ic=[x for x in K_ if '/Florida/' in str(x.get_path_name())];R['dokunulmayan']=[str(x.get_path_name()) for x in K_ if x not in ic][:40]      # Florida dışındaki kirli paket KAYDEDİLMEZ
             R['kayit']=bool(unreal.EditorLoadingAndSavingUtils.save_packages(ic,True));R['kaydedilen']=len(ic);D['bek']=6.
