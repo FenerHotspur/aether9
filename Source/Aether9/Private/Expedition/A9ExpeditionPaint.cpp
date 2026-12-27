@@ -186,7 +186,7 @@ void AA9ExpeditionController::TickPaint(float Dt)
 
 	// ---- pişmiş ışık kamyonu bilmez: garajda dururken altına yumuşak gölge serilir, yoksa havada duruyor gibi görünür
 	{
-		static TWeakObjectPtr<UStaticMeshComponent> Under;
+		static TWeakObjectPtr<UStaticMeshComponent> Under[7];      // gövde, ön iki teker, arka dört teker
 		const UStaticMeshComponent* Hull = nullptr; double Big = 0.0;
 		for (const TObjectPtr<UMaterialInstanceDynamic>& D : PaintSkin)
 		{
@@ -194,24 +194,24 @@ void AA9ExpeditionController::TickPaint(float Dt)
 			if (C && C->GetStaticMesh() && C->GetStaticMesh()->GetBounds().SphereRadius > Big) { Big = C->GetStaticMesh()->GetBounds().SphereRadius; Hull = C; }
 		}
 		const bool bIn = Hull && A9Base::InMayGarage(Truck.X, Truck.Y - 2.0);
-		if (bIn && !Under.IsValid())
+		static const FVector2D Tyre[6] = { { -0.03, 0.97 }, { -0.03, -0.97 }, { -3.85, 0.90 }, { -3.85, -0.90 }, { -4.92, 0.90 }, { -4.92, -0.90 } };      // SM_DV_May.fbx'ten ölçüldü
+		for (int32 i = 0; i < 7; ++i)
 		{
-			UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Golge.M_TN_Golge"), nullptr, LOAD_NoWarn | LOAD_Quiet);
-			UStaticMeshComponent* C = Y ? AddMesh(TEXT("/Engine/BasicShapes/Plane"), Tunnel, FTransform::Identity, false) : nullptr;
-			if (C) { C->SetMaterial(0, Y); C->SetCastShadow(false); Under = C; } else { UE_LOG(LogA9Paint, Error, TEXT("[A9] EKSIK MODEL: M_TN_Golge")); }
-		}
-		if (Under.IsValid())
-		{
-			Under->SetVisibility(bIn);
-			if (bIn)
+			if (bIn && !Under[i].IsValid())
 			{
-				const FBox Box = Hull->GetStaticMesh()->GetBoundingBox();
-				const FVector Mid = Hull->GetComponentTransform().TransformPosition(FVector(Box.GetCenter().X, Box.GetCenter().Y, 0.0));
-				const FVector L = Tunnel->GetComponentTransform().InverseTransformPosition(Mid);
-				Under->SetRelativeLocation(FVector(L.X, L.Y, (A9Base::GroundUp(Truck.X, Truck.Y) + 0.012) * 100.0));
-				Under->SetWorldRotation(Hull->GetComponentQuat());
-				Under->SetWorldScale3D(FVector(Box.GetSize().X * 0.0115, Box.GetSize().Y * 0.0125, 1.0));
+				UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, i == 0 ? TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Golge.M_TN_Golge") : TEXT("/Game/Aether9/Crew/Materials/M_MH_Golge.M_MH_Golge"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+				UStaticMeshComponent* C = Y ? AddMesh(TEXT("/Engine/BasicShapes/Plane"), Tunnel, FTransform::Identity, false) : nullptr;
+				if (C) { C->SetMaterial(0, Y); C->SetCastShadow(false); Under[i] = C; } else { UE_LOG(LogA9Paint, Error, TEXT("[A9] EKSIK MODEL: kamyon golgesi %d"), i); }
 			}
+			if (!Under[i].IsValid()) { continue; }
+			Under[i]->SetVisibility(bIn);
+			if (!bIn) { continue; }
+			const FBox Box = Hull->GetStaticMesh()->GetBoundingBox();
+			const FVector At = i == 0 ? FVector(Box.GetCenter().X, 0.0, 0.0) : FVector(Tyre[i - 1].X * 100.0, Tyre[i - 1].Y * 100.0, 0.0);
+			const FVector L = Tunnel->GetComponentTransform().InverseTransformPosition(Hull->GetComponentTransform().TransformPosition(At));
+			Under[i]->SetRelativeLocation(FVector(L.X, L.Y, (A9Base::GroundUp(Truck.X, Truck.Y) + (i == 0 ? 0.012 : 0.016)) * 100.0));
+			Under[i]->SetWorldRotation(Hull->GetComponentQuat());
+			Under[i]->SetWorldScale3D(i == 0 ? FVector(Box.GetSize().X * 0.0135, Box.GetSize().Y * 0.0165, 1.0) : FVector(1.15, 0.80, 1.0));
 		}
 	}
 
