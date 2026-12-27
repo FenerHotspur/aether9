@@ -1762,7 +1762,10 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (bDriving)
 	{
 		WalkYaw = FMath::Clamp(WalkYaw, -160.f, 160.f);
-		const float Pedal = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) - (Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis), -1.f, 1.f);
+		static bool bGetOut = false;      // giderken E: ayak frende durur, araç durunca inilir; gaza basınca vazgeçilir
+		float Pedal = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) - (Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_RightTriggerAxis) - Axis(EKeys::Gamepad_LeftTriggerAxis), -1.f, 1.f);
+		if (bGetOut && (FMath::Abs(Pedal) > 0.1f || DriveStart < 0.8f)) { bGetOut = false; }
+		if (bGetOut) { Pedal = DriveV > 0.0 ? -0.75f : 0.75f; }
 		TickDrive(Dt, Pedal, Side, Held({ EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Right }));
 		if (CarSet && RideVoice[RideNow] != 3 && DriveStart > 0.f && Hit({ EKeys::R, EKeys::Gamepad_FaceButton_Top })) { CarSet->Toggle(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.7f); }
 		if (CarSet && CarSet->IsOn() && Hit({ EKeys::T, EKeys::Gamepad_DPad_Right })) { CarSet->NextPreset(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MD_Tik"), 0.8f, 0.8f); }
@@ -1775,7 +1778,9 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		// Rampa kapısı: görev burada, oyuncu isteyince başlar. Yoldan geçen araç kapıda durur, E sefere yazılır.
 		const bool bGate = !bOnDuty && VanAt.X > 158.0 && !A9Base::InHome(VanAt.X, VanAt.Y) && !A9Base::InTrail(VanAt.X, VanAt.Y);
 		if (bGate && VanAt.X > 170.5) { VanAt.X = 170.5; RideAt[RideNow] = VanAt; DriveV = FMath::Min(DriveV, 0.0); }
-		if (FMath::Abs(DriveV) < 0.4 && DriveStart > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left })) { if (bGate) { bOnDuty = true; UE_LOG(LogA9Walk, Display, TEXT("[A9] SERBEST: oyuncu rampa kapısında sefere yazıldı")); } else { LeaveVan(); } }
+		const bool bOutKey = DriveStart > 0.8f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left });
+		if (bOutKey && FMath::Abs(DriveV) >= 0.4) { bGetOut = true; }
+		if (FMath::Abs(DriveV) < 0.4 && (bOutKey || bGetOut)) { bGetOut = false; if (bGate) { bOnDuty = true; UE_LOG(LogA9Walk, Display, TEXT("[A9] SERBEST: oyuncu rampa kapısında sefere yazıldı")); } else { LeaveVan(); } }
 		if (UA9PadGuide::Wants(this))
 		{
 			UA9PadGuide::Offer(this, TEXT("Van"), {

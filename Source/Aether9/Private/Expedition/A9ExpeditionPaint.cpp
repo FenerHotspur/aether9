@@ -178,7 +178,11 @@ void AA9ExpeditionController::TickPaint(float Dt)
 		PaintMap->SRGB = true; PaintMap->Filter = TF_Bilinear; PaintMap->AddressX = PaintMap->AddressY = TA_Clamp; PaintMap->NeverStream = true;
 		Pt.bDirty = true; PaintSkin.Reset();
 	}
-	if ((PaintLook -= Dt) <= 0.f) { PaintLook = 1.f; DressMay(); }
+	if ((PaintLook -= Dt) <= 0.f)
+	{
+		PaintLook = 1.f; DressMay();
+		if (ToMay < 45.0) { for (const TObjectPtr<UMaterialInstanceDynamic>& D : PaintSkin) { if (D) { D->SetForceMipLevelsToBeResident(false, false, 3.f, 0, true); } } }      // yanına varınca bulanık karşılamaz
+	}
 
 	// ---- eşya: üç yeni teneke, zımpara, tezgâhtaki ya da eldeki tabanca, kabındaki renk
 	if (PaintPart.Num() == 0)
