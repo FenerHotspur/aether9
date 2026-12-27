@@ -5,8 +5,8 @@
 3,"SM_Road_01, SM_Road_Spline_01, SM_Delineator_01, SM_Reflector_01",CitySample deposu: RuralAustralia,KEEP,Eğri yol adayı; LOD var,Depodan taşınır; yol çizgileri 1960lar ABD düzenine göre denetlenir,denenmedi
 3,Sidewalk ve curb parçaları,CityPark ve Downtown_West depoları,KEEP,Kaldırım,Depodan taşınır,denenmedi
 3,"Powerpole, PowerpoleWire_a–l","EF_Grounds (direk oyunda, teller depoda)",KEEP,Yol boyu elektrik hattı,Teller depodan tamamlanır,direk eski haritada yüklendi
-4,"HouseExterior*, HouseFacade*, Garage*, FrontDoor_a, Deck, HousePergola*",CitySample deposu: EF_Grounds,KEEP,Ev adayı: dış cephe ve garaj,Depodan taşınır; dönem uygunluğu bakılacak; iç odalar pakette yok,denenmedi
-4,SM_DV_EvA–D ve bahçeleri,/Game/Aether9/EarthSide/Meshes/,REPAIR,Ev adayı (bizim),"İç mekân, açılan kapı ve gerçek çarpışma gerekir",eski haritada yüklendi; içine girilmedi
+4,"HouseExterior*, HouseFacade*, Garage*, FrontDoor_a, Deck, HousePergola*",CitySample deposu: EF_Grounds,KEEP (kullanılmaz),Florida evi için uygun değil: Kuzeybatı Pasifik tarzı çok katlı ev,"Depoda kalır. Yalnız garaj, çit, telefon direği ve bahçe parçaları kullanılır",denenmedi
+4,SM_DV_EvA–D ve bahçeleri,/Game/Aether9/EarthSide/Meshes/,REPAIR,Oyuncunun evi ve kasaba evleri: 1960lar Florida bungalovu (bizim),"İç mekân, açılan kapı ve gerçek çarpışma gerekir",eski haritada yüklendi; içine girilmedi
 4,"FinchMailbox_a, LawnMower_a, KiddiePool_a, bench_a",EF_Grounds,KEEP,Bahçe eşyası,Yarım kopyalar depodan tamamlanır,kısmen denendi
 5,"Downtown_West bina parçaları (kafe, dükkân)",CitySample deposu,KEEP & OPTIMIZE,Kasaba merkezi,Tek tek denetim; modern parçalar ayıklanır,denenmedi
 6,"SM_ED_* (kule, montaj, paletli taşıyıcı, tanker)",/Game/Aether9/EarthSide/Meshes/,KEEP & OPTIMIZE,Earth Base ve rampa,Çarpışma ve LOD,eski haritada yüklendi

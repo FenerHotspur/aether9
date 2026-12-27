@@ -26,7 +26,7 @@ Nasıl uygulanıyor:
 - Bir binadan ötekine geçmek için onay beklenmez, ama bina bitmeden (iç mekân, kapı, ışık, çarpışma, paketli sınama) ötekine geçilmez.
 - 12 aşamanın sırası değişmez; mesajdaki 10 adım bu sıranın içine oturur.
 - Kaldırılmayanlar: 4 × 4 km için onun oynayıp onaylaması; satın alma ve indirme onayı; Ay ve Mars haritalarına dokunulmaması; MAY'in "bitti" sayılması için onun sözü.
-- "Batch 1–40": projede bu numaralarla adlandırılmış paket yok. Elimizdeki karşılığı `Paketler_2412/2512/2612` içindeki 80 pakettir ve hepsi denetlenir.
+- "Batch 1–40": projede bu numaralarla adlandırılmış paket yok. Elimizdeki karşılığı `Paketler_2412/2512/2612` içindeki 79 pakettir (`PAKET_LISTESI.csv`) ve hepsi denetlenir.
 
 ## 1. aşama denetim listesi
 - [ ] Eski harita derleniyor (14:09 evet), sınandı, etiketlendi, donduruldu
