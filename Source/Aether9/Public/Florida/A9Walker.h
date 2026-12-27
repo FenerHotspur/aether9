@@ -1,0 +1,89 @@
+// A9Walker.h : yeni açık dünyanın oyuncusu (2 × 2 km Earth Base, sahibin onayı 27 Aralık 2026). Gerçek kapsül, gerçek çarpışma: nereye yürünüp nereye yürünmeyeceğini yalnız dünyadaki katılar söyler, kodda kutu yoktur.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/GameModeBase.h"
+#include "A9Walker.generated.h"
+
+class AA9Car;
+class UCameraComponent;
+class UInputAction;
+class UInputMappingContext;
+struct FInputActionValue;
+
+UCLASS()
+class AETHER9_API AA9Walker : public ACharacter
+{
+	GENERATED_BODY()
+public:
+	AA9Walker();
+	virtual void Tick(float Dt) override;
+	virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
+	virtual void PawnClientRestart() override;
+	virtual void Landed(const FHitResult& Hit) override;
+	/** Bakılan nesne: kapı ya da araç; yoksa null. */
+	AActor* Looked() const { return Look.Get(); }
+	void Use();
+	FString Report() const;
+
+	UPROPERTY() TObjectPtr<UCameraComponent> Eye;
+
+private:
+	void OnMove(const FInputActionValue& V);
+	void OnLook(const FInputActionValue& V);
+	void OnStick(const FInputActionValue& V);
+	void OnJump();
+	void OnRun(const FInputActionValue& V);
+	void OnRunStop(const FInputActionValue& V);
+	void OnRunToggle();
+	void OnDuck();
+	void OnUse();
+	void Step(float Dt);
+	void Swim(float Dt);
+	UInputAction* Make(const TCHAR* Name, bool bAxis);
+
+	UPROPERTY() TObjectPtr<UInputMappingContext> Keys;
+	UPROPERTY() TArray<TObjectPtr<UInputAction>> Acts;
+	TWeakObjectPtr<AActor> Look;
+	FVector2D Stick = FVector2D::ZeroVector;
+	float Walked = 0.f, Dip = 0.f, DipV = 0.f, Bob = 0.f;
+	int32 LastFoot = 0;
+	bool bRun = false, bRunHeld = false;
+};
+
+/** Menteşeli gerçek kapı: gövdesi katıdır, E ile açılır ve kapanır, önüne bir şey gelirse durur. */
+UCLASS()
+class AETHER9_API AA9Door : public AActor
+{
+	GENERATED_BODY()
+public:
+	AA9Door();
+	virtual void Tick(float Dt) override;
+	void Use(const AActor* Who);
+	bool IsOpen() const { return FMath::Abs(Want) > 1.f; }
+	/** Açılma açısı, derece; işareti yönü verir. bPush: iki yana da açılabilen kapı, itene göre döner. */
+	UPROPERTY(EditAnywhere) float Swing = 95.f;
+	UPROPERTY(EditAnywhere) bool bPush = false;
+	UPROPERTY(EditAnywhere) FString OpenSound = TEXT("/Game/Aether9/Expedition/Audio/SW_DV_KapiAc_0");
+	UPROPERTY(EditAnywhere) FString ShutSound = TEXT("/Game/Aether9/Expedition/Audio/SW_DV_KapiKapa_0");
+	UPROPERTY(VisibleAnywhere) TObjectPtr<USceneComponent> Hinge;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Leaf;
+private:
+	float Want = 0.f, At = 0.f, Speed = 0.f;
+	bool bRest = true;
+};
+
+UCLASS()
+class AETHER9_API AA9FloridaMode : public AGameModeBase
+{
+	GENERATED_BODY()
+public:
+	AA9FloridaMode();
+	virtual void BeginPlay() override;
+	virtual void Tick(float Dt) override;
+	/** Yeni harita mı: eski dünyanın kendi kendine çalışan bölümleri orada susar. */
+	static bool Is(const UWorld* World);
+private:
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Sky;
+};

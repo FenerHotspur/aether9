@@ -32,3 +32,23 @@ Scan the whole project, plugins and downloaded store assets before migrating. Se
 | Yedek | bekliyor |
 | Işık uyumu denemesi | bekliyor |
 | Arazi, yürüme, araç | bekliyor |
+
+## 14:16, tek tek bina ve bilinçli yerleşim (sahibin kuralı, istisnasız)
+"ONE BUILDING AT A TIME — NO EXCEPTIONS. Do not start another building until the current building is completely finished, integrated and tested." Dış mimari, iç odalar, ölçü, çarpışma, çalışan kapılar, yola ve kaldırıma bağlantı, LOD ve performans, paketli oyunda sınama; "Only proceed after the building passes inspection and receives my approval."
+"NO RANDOM ASSET SCATTERING. Never scatter trees, rocks, bushes, streetlights, vehicles or decorative assets randomly across the map. Every placement must serve a deliberate environmental or urban-design purpose." 1960'lar-70'ler Florida bitkisi, gerçek yol çekmeleri, otopark, bina girişleri, doğal ağaç grupları, bölgeleme (konut, ticaret, sanayi, tarım, NASA), görüş ve yaya erişimi, her bölgede tutarlı mimari. "Create a world-design plan before placing environmental assets. Use deliberate composition, not procedural clutter."
+Kalite kapısı: "A building is complete only when it looks convincing, functions correctly, fits its surroundings, performs well and has passed an in-game test." "Never sacrifice quality for quantity."
+
+**Bina sırası:** 1 ev. Sonraki bina sahibin onayından sonra seçilir.
+
+## 14:18, gerçek serbest dolaşma (değişmez kural)
+"THE ENTIRE DESIGNED WORLD MUST BE PHYSICALLY EXPLORABLE." Yürüyerek, koşarak, araba, kamyon, motosiklet, bisiklet, tren (çalışan rayda), uygun yerde uçak. Never use: invisible walls, blocking boxes around the map, fake roads, decorative buildings that cannot be approached, teleports or black screens at entrances, disconnected terrain or roads, collision gaps. "Only genuine physical obstacles should restrict movement". Kilitli yerin gerçek girişi ve açılma koşulu olur. Arazi, eğim, kavşak, köprü, bordür, süspansiyon, kapı, merdiven gerçektir; bölümler arası geçiş duyulmaz. Her yer birbirine mantıklı bağlanır.
+Sınama: bütün 2 × 2 km yürünür, her yol sürülür, motosiklet ve bisiklet, bitmiş binalar, sınırlar, çarpışma, eğim; paketli oyunda tekrar. Otomatik sınama + gerçek oynama.
+"If I can see a reachable road, building, field or destination, I should be able to physically travel there unless a believable environmental obstacle prevents me." "Never declare an area complete merely because it looks finished."
+
+## 14:19: `gorev_gercek_florida_2026-12-27.txt` (gerçek Florida coğrafyası, dönem şehir planı, aşamalı yapım). Kaynaklı tarih araştırması: `SEHIR_PLANI.md`.
+
+## 14:20, varlık kuralı (bu aşama)
+"USE ONLY assets already downloaded and available in the Unreal Engine project, including UE Marketplace, Fab and previously imported asset packs." Yapay zekâyla yeni varlık yok, yeni paket yok, satın alma ve indirme yok. Uygun varlık varken yer tutucu konmaz. "Clearly report missing assets instead of silently substituting unsuitable ones." Arazinin biçimi (yükseklik haritası) ve kod bu kuralın dışındadır; yüzeyi eldeki dokulardır.
+
+## 14:21, mağaza araştırması (yapımı durdurmaz)
+Fab ve Marketplace araştırması: her aday için ad, yapımcı, bağlantı, önizleme, fiyat, lisans, UE5 uyumu, dönem uygunluğu, RX 560X etkisi, bizde var mı, öneri (USE / TEST / OPTIMIZE / SKIP). "Never purchase or download anything without my approval." "Do not interrupt building progress with endless research." Teslim: aranabilir katalog, karşılaştırma, kısa liste.

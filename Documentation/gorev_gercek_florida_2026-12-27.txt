@@ -1,0 +1,133 @@
+AETHER9 — AUTHENTIC FLORIDA OPEN WORLD
+
+Build a believable, explorable 1960s–1970s Florida
+
+Transform Aether9 into a historically authentic, geographically convincing and fully playable Florida open-world experience in Unreal Engine 5.
+
+This is NOT a generic tropical game map. It must feel like driving and exploring real Florida during the Apollo era.
+
+1. REAL FLORIDA GEOGRAPHY
+
+Research actual Florida geography and historical maps before building.
+
+Use:
+
+- 1960 and 1964 official Florida road maps.
+- 1970 official Florida road map.
+- 1960s and 1970s historical aerial photography.
+- Historical NASA Cape Canaveral and Kennedy Space Center maps.
+- Historical railway, highway, town and land-use records.
+
+Reconstruct believable geographical relationships between:
+
+- Atlantic coastline and Gulf coastline.
+- Cape Canaveral and the surrounding NASA facilities.
+- Lakes, rivers, canals and wetlands.
+- Agricultural land, forests and rural settlements.
+- Towns, suburbs, industrial areas and airports.
+
+Do not invent random geography or place locations arbitrarily.
+
+2. AUTHENTIC FLORIDA ENVIRONMENTS
+
+Create geographically appropriate environmental regions:
+
+- Coastal beaches, dunes and waterfront communities.
+- Cypress swamps, marshes and wetlands.
+- Pine flatwoods and natural forests.
+- Agricultural fields, ranches and rural roads.
+- Lakes, rivers, canals and bridges.
+- Small American towns and suburban neighbourhoods.
+- Industrial areas, ports and transport infrastructure.
+- NASA launch facilities and surrounding communities.
+
+Use appropriate Florida vegetation. Trees and plants must match their ecosystem, soil, moisture, terrain and location.
+
+Never randomly scatter trees, rocks, bushes or decorative objects.
+
+3. AUTHENTIC 1960s–1970s CITY PLANNING
+
+Build believable American urban layouts from the period.
+
+Include:
+
+- Residential neighbourhoods with driveways and gardens.
+- Downtown commercial streets.
+- Gas stations, garages and motels.
+- Schools, hospitals, post offices and supermarkets.
+- Railway stations, freight yards and industrial facilities.
+- Airports, hangars and maintenance areas.
+- Rural farms and roadside businesses.
+- Historically appropriate street signs, traffic lights, sidewalks and road markings.
+
+Every building must have a logical position, access, surrounding infrastructure and purpose.
+
+4. A TRULY EXPLORABLE OPEN WORLD
+
+Every designed and accessible area must be physically explorable.
+
+The player must be able to:
+
+- Walk and run across the environment.
+- Drive cars and trucks.
+- Ride motorcycles and bicycles.
+- Use connected roads, bridges and paths.
+- Explore forests, fields, towns and waterfronts.
+- Enter completed buildings through real doors.
+- Travel between settlements and important destinations.
+
+No arbitrary invisible walls, disconnected roads, fake terrain or decorative inaccessible locations.
+
+Only believable physical obstacles may restrict movement.
+
+5. BUILD IN CONTROLLED STAGES
+
+Start with a fully playable 2 × 2 km region.
+
+Finish every building completely before beginning another. Finish each street and neighbourhood as a coherent design.
+
+Do not expand to 4 × 4 km until I personally play and approve the first region.
+
+Then expand progressively to 8 × 8 km and beyond only when quality and performance justify it.
+
+Do not fill empty areas with unnecessary assets merely to make the map look busy.
+
+6. ASSET INVENTORY AND REUSE
+
+Inventory every existing project asset and downloaded UE Store/Fab asset.
+
+Preserve and reuse all suitable high-quality assets, including buildings, vehicles, aircraft, trains, characters, sounds, materials and gameplay systems.
+
+Classify each asset as KEEP, OPTIMIZE, REPAIR, REBUILD or REPLACE.
+
+Do not recreate or purchase assets unnecessarily. Preserve original files and dependencies.
+
+7. PERFORMANCE AND QUALITY
+
+Target the existing AMD Radeon RX 560X 4GB hardware.
+
+Aim for stable 47–60 FPS using appropriate LODs, HLODs, instancing, streaming and optimized lighting.
+
+Do not depend on Lumen or Nanite.
+
+Prioritize believable atmosphere, historical accuracy, natural composition and enjoyable exploration over unnecessary graphical complexity.
+
+8. FINAL ACCEPTANCE TEST
+
+The world is not finished because it looks beautiful in screenshots.
+
+It is finished only when:
+
+- The player can freely explore it.
+- Roads and transportation networks work.
+- Vehicles behave correctly on the terrain.
+- Buildings are accessible and functional.
+- The environment feels historically and geographically authentic.
+- Streaming and collision work reliably.
+- Packaged gameplay has been tested.
+- I have personally approved the experience.
+
+ULTIMATE VISION:
+When playing Aether9, I should feel as though I am living in 1960s–1970s Florida, exploring a real American landscape while humanity prepares to travel to the Moon.
+
+Build a living, connected, historically believable Florida — not a collection of unrelated game levels.

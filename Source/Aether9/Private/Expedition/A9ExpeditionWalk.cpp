@@ -2,6 +2,7 @@
 // Yer hesabı Tools/a9_ks_mesh.py çerçevesindedir (metre, sağ elli). Unreal'e geçerken Y işaret değiştirir: Out(). Bakış açıları Unreal'indir. Asansör hızı 3,05 m/s: hareketli rampanın asansörleri dakikada 600 ayaktı (NASA, Mobile Launcher).
 
 #include "Expedition/A9ExpeditionController.h"
+#include "Florida/A9Car.h"
 #include "Expedition/A9ExpeditionCargo.h"
 
 #include "Living/A9LivingMoon.h"
@@ -453,6 +454,17 @@ int32 A9Base::RideBy(double X, double Y, double Reach, FVector& Cap)
 		if (D < Reach) { Reach = D; Best = i; const FVector P = RideAt[i] + FRotator(0.0, RideYaw[i], 0.0).RotateVector(C); Cap = FVector(P.X, P.Y, C.Z + LandUp(P.X, P.Y)); }
 	}
 	return Best;
+}
+
+/** Araç tablosu yeni açık dünyaya da hizmet eder (Florida/A9Car.h). */
+bool A9Base::RideData(int32 i, FA9RideData& Out)
+{
+	if (i < 0 || i >= RideN) { return false; }
+	const FRideSpec& R = Rides[i];
+	Out.Mesh = FString(TEXT("/Game/Aether9/EarthSide/Meshes/")) + R.Mesh; Out.Base = R.Base; Out.Mass = R.Mass; Out.Power = R.Power; for (int32 k = 0; k < 4; ++k) { Out.Pull[k] = R.Pull[k]; }
+	Out.Drag = R.Drag; Out.Grip = R.Grip; Out.Lock = R.Lock; Out.Nose = R.Nose; Out.Tail = R.Tail; Out.Half = R.Half; Out.Eye = R.Eye; Out.Door = R.Door;
+	Out.Shift = RideShift[i]; Out.Gearing = RideGearing[i]; Out.Low = RideLow[i]; Out.High = RideHigh[i]; Out.Motor = RideMotor[i]; Out.bAir = RideAir[i];
+	return true;
 }
 
 double A9Base::RideTank(int32 i, double Add, double* Full) { if (i < 0 || i >= RideN) { return 0.0; } if (Full) { *Full = TankFull[i]; } return Tank[i] = FMath::Clamp(Tank[i] + Add, 0.0, TankFull[i]); }
