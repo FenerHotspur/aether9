@@ -357,7 +357,7 @@ namespace
 	void HushOn(const FWorldContext&, const FString& Map)
 	{
 		HushOff();
-		if (!Map.Contains(TEXT("L_A9_Florida"))) { return; }
+		if (!Map.Contains(TEXT("L_A9_FL"))) { return; }
 		TArray<UClass*> All; GetDerivedClasses(UWorldSubsystem::StaticClass(), All, true);
 		for (UClass* C : All)
 		{
@@ -375,7 +375,7 @@ AA9FloridaMode::AA9FloridaMode()
 	DefaultPawnClass = AA9Walker::StaticClass();
 }
 
-bool AA9FloridaMode::Is(const UWorld* World) { return World && World->GetOutermost()->GetName().Contains(TEXT("L_A9_Florida")); }
+bool AA9FloridaMode::Is(const UWorld* World) { return World && World->GetOutermost()->GetName().Contains(TEXT("L_A9_FL")); }
 
 void AA9FloridaMode::BeginPlay()
 {
