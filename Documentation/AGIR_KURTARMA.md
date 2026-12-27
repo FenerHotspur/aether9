@@ -22,7 +22,7 @@ Metin `gorev_agir_kurtarma_2026-12-28.txt`; yükler ve kaynaklar `Kaynak_Varlikl
 - Araçlar Motor Pool 08 emeğiyle: her parça ayrı ve çalışır. Ay ve Mars'a dokunulmaz.
 
 ## Montaj: mühendis ve bilim insanı (sahip, 28 Aralık 02:12: "Atölyede birleştirme görevi, laboratuvar")
-Yer: Montaj ve Kontrol Binası (Assembly & Checkout, kurgusal ad) ve yanında küçük test laboratuvarı. Getirilen parça burada elle birleştirilir ve rokete takılı kalır.
+Yer: Montaj ve Kontrol Binası (Assembly & Checkout, kurgusal ad) ve yanında küçük test laboratuvarı. Öneri (28 Aralık 02:16): eski şehirde garajla (84, 39) rampanın (330, 0) arasındaki ölçülmüş boş düzlük, x 170-230, y 0-80; büyük kapı rampaya (doğuya) bakar. Gerçekte böyle bir bina rampadan kilometrelerce uzakta olur; yakınlık kurgusal üssün kabulüdür. Resimler: `Kaynak_Varliklar/Florida/AgirKurtarma/montaj_sahip/`. Getirilen parça burada elle birleştirilir ve rokete takılı kalır.
 - Mühendis: köprü vinçle kaldırır ve hizalar; pimler; cıvatalar çapraz sırayla, tork anahtarıyla (tık); yakıt, oksijen boruları ve kablo fişleri (yanlış fiş girmez).
 - Bilim insanı: contayı büyüteçle inceler (çizik varsa ret); helyumla kaçak arar (ses kaçağa yaklaştıkça hızlanır); elektrik denetimi, sonuç kâğıt kaydedicide.
 - Kaçak rastgele değildir: gevşek bırakılan cıvatadan, çizik contadan ya da yolda sert sarsılan parçadan gelir. Oyuncu o yere geri döner.

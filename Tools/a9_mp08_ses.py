@@ -27,13 +27,15 @@ def kat_(L,*P):
     for t0,g,y in P: i=int(t0*SR);y=y[:len(x)-i];x[i:i+len(y)]+=g*y
     return x
 def oda(x,L=.10,g=.22): h=r.standard_normal(int(L*SR))*np.exp(-np.arange(int(L*SR))/(SR*L*.22));h/=np.sqrt((h**2).sum());return np.r_[x,np.zeros(int(.12*SR))]+g*fftconvolve(np.r_[x,np.zeros(int(.12*SR))],lp_(h,3500))[:len(x)+int(.12*SR)]
-def gicir(L,f0,f1,k=6,ses=1.):      # yapış-kay sürtünme: düzensiz aralıklı küçük darbeler
-    n=int(L*SR);t=np.arange(n)/SR;f=np.interp(t,[0,L*.4,L],[f0,f1,f0*.9])*(1+.05*np.interp(t,np.linspace(0,L,14),r.normal(0,1,14)));ph=np.cumsum(f)/SR;p=np.zeros(n);i=np.nonzero(np.diff(np.floor(ph))>0)[0];p[i]=r.uniform(.4,1,len(i));z=sum(fftconvolve(p,kip(.03,[q],.006))[:n]*g for q,g in((640,1),(1180,.7),(2350,.35)));return z*np.sin(np.pi*np.clip(t/L,0,1))**.7*np.interp(t,np.linspace(0,L,k+2),np.r_[0,r.uniform(.3,1,k),0])*ses
+def mentese(L,g=1.):      # menteşe ve yay: 2-7 kHz'lik kuru sürtünme ile tek ince ötüş. Alçak vuruşlu gıcırtı insan gırtlağı gibi duyuluyordu (sahip, 28 Aralık 02:15): 40-300 Hz'de tekrar YOKTUR.
+    n=int(L*SR);t=np.arange(n)/SR;e=np.sin(np.pi*np.clip(t/L,0,1))**.7*np.interp(t,np.linspace(0,L,9),r.uniform(.45,1,9));z=bp(r.standard_normal(n),2000,7200);z/=z.std()
+    f=np.interp(t,[0,L*.45,L],[2350,2780,2480])+np.interp(t,np.linspace(0,L,7),r.normal(0,45,7));o=np.sin(2*np.pi*np.cumsum(f)/SR)*np.interp(t,[0,L*.25,L*.5,L*.7,L],[0,.0,1.,.25,0])
+    return g*(z*.075+o*.085)*e
 A=lambda n:oku('impactMetal_%s.ogg'%n);W=lambda n:oku('impactWood_%s.ogg'%n)
 sac=lambda L=.5,s=1.:kip(L,[86*s,143*s,211*s,318*s,467*s,702*s],.085)
-yz('KapiAc',oda(kat_(.75,(0,.55,A('light_002')[:9000]),(.03,.5,kip(.12,[1850,2730,4100],.018)),(.09,.8,lp_(A('medium_001'),2600)),(.10,.30,sac(.4,1.2)),(.16,.30,gicir(.5,46,70)))),.7)
+yz('KapiAc',oda(kat_(.75,(0,.55,A('light_002')[:9000]),(.03,.5,kip(.12,[1850,2730,4100],.018)),(.09,.8,lp_(A('medium_001'),2600)),(.10,.14,sac(.18,1.9)),(.14,1.,mentese(.42,.7)))),.7)
 yz('KapiKapa',oda(kat_(.9,(0,1.,lp_(W('heavy_001'),900)),(.004,1.15,sac(.55,.86)),(.012,.55,lp_(A('heavy_002'),2300)),(.045,.45,A('light_004')[:7000]),(.06,.25,kip(.2,[980,1610,2540],.03)))),.95)
-yz('KaputAc',oda(kat_(1.3,(0,.6,A('medium_002')[:9000]),(.05,.5,kip(.25,[410,730,1240],.05)),(.18,.5,gicir(.95,30,52)),(1.1,.3,A('light_001')[:7000]))),.65)
+yz('KaputAc',oda(kat_(1.3,(0,.6,A('medium_002')[:9000]),(.05,.5,kip(.25,[410,730,1240],.05)),(.16,1.,mentese(.85,.8)),(.62,.35,kip(.18,[520,1180,2300],.03)),(1.1,.3,A('light_001')[:7000]))),.65)
 yz('KaputKapa',oda(kat_(1.1,(0,1.,sac(.8,.62)),(.0,.8,lp_(W('heavy_003'),700)),(.02,.6,lp_(A('heavy_001'),1900)),(.07,.35,A('medium_004')[:8000]))),.95)
 z=kat_(.8,*[(.02+.045*k+r.uniform(0,.02),r.uniform(.3,1),kip(.12,[2100*q,3350*q,5200*q],.02)) for k,q in enumerate(r.uniform(.85,1.2,12))]);yz('Zincir',oda(z),.5)
 yz('KapakVur',oda(kat_(1.0,(0,1.,sac(.8,.74)),(.0,.7,lp_(W('heavy_002'),800)),(.015,.6,A('heavy_003')),(.09,.4,z[:20000]),(.13,.4,lp_(A('heavy_000'),1500)))),.95)
@@ -43,8 +45,8 @@ yz('Sinyal',oda(kat_(.12,(0,1.,kip(.05,[1700,3100,5200],.004)),(0,.6,kip(.06,[42
 yz('Vites',oda(kat_(.45,(0,.35,W('light_002')[:5000]),(.05,1.,lp_(A('medium_001'),1900)),(.055,.8,kip(.2,[165,290,520],.035)),(.12,.4,lp_(A('light_001'),2600)))),.75)
 n=int(.55*SR);t=np.arange(n)/SR;p=np.zeros(n);f=np.interp(t,[0,.55],[210,120]);i=np.nonzero(np.diff(np.floor(np.cumsum(f)/SR))>0)[0];p[i]=r.uniform(.5,1,len(i));yz('Catirti',oda(sum(fftconvolve(p,kip(.04,[q],.007))[:n]*g for q,g in((520,1),(1240,.8),(2600,.5)))*np.sin(np.pi*t/.55)**.4),.8)
 q=[(.035*k,.6+.4*r.random(),kip(.05,[1500*w,2700*w,4300*w],.006)) for k,w in enumerate(r.uniform(.95,1.05,7))];yz('ElFrenCek',oda(kat_(.5,*q,(.27,.8,lp_(A('light_002'),2500)))),.6);yz('ElFrenBirak',oda(kat_(.4,(0,.8,kip(.06,[1700,3000],.007)),(.06,1.,lp_(A('medium_002'),2200)),(.065,.7,kip(.15,[210,380],.03)))),.65)
-yz('TorpidoAc',oda(kat_(.5,(0,.8,kip(.05,[1600,3100],.006)),(.05,.5,gicir(.25,60,80)),(.27,.9,sac(.25,2.1)))),.55);yz('TorpidoKapa',oda(kat_(.45,(0,1.,sac(.3,1.9)),(.01,.5,A('light_004')[:5000]),(.03,.5,kip(.05,[1900,3300],.006)))),.65)
-yz('Gicir',oda(gicir(.45,70,115)+.25*gicir(.45,140,190)),.45)
+yz('TorpidoAc',oda(kat_(.5,(0,.8,kip(.05,[1600,3100],.006)),(.05,1.,mentese(.22,.6)),(.27,.9,sac(.25,2.1)))),.55);yz('TorpidoKapa',oda(kat_(.45,(0,1.,sac(.3,1.9)),(.01,.5,A('light_004')[:5000]),(.03,.5,kip(.05,[1900,3300],.006)))),.65)
+yz('Gicir',oda(kat_(.42,(0,.5,kip(.05,[1700,3200],.006)),(.02,1.,mentese(.3,.8)),(.30,.6,kip(.05,[1300,2700],.007)))),.35)
 n=int(.55*SR);t=np.arange(n)/SR;z=bp(r.standard_normal(n),500,3800)*np.sin(np.pi*t/.55)**.6*(.7+.3*np.sin(2*np.pi*23*t));yz('Silecek',oda(kat_(.65,(0,.35,z),(0,.8,lp_(W('light_000'),900)),(.02,.25,lp_(bp(r.standard_normal(n),90,260),400)))),.5)
 z=kat_(.8,*[(.03+.05*k+r.uniform(0,.03),r.uniform(.2,.6),kip(.2,[f,f*1.7],.05)) for k,f in enumerate(r.uniform(180,420,8))]);n=len(z);yz('Koltuk',oda(z+.8*lp_(bp(r.standard_normal(n),120,900),700)*np.exp(-np.arange(n)/SR/.16)),.5)
 n=int(1.0*SR);t=np.arange(n)/SR;z=0
