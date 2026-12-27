@@ -1,7 +1,14 @@
 AETHER-9  |  ALTERNATIF UZAY TARIHI  -  TEST SURUMU (Windows 64-bit, Development)
 ==============================================================================
 
-YENI: DEMO v41 (26 ARALIK 2026)  -  YASAYAN UZAY USSU
+YENI: DEMO v42 (27 ARALIK 2026)  -  SON YAYIN
+  Acilis         Yeni oyun 8 Kasim 1968 sabahi baslar: ciftlik evi, kahve, radyo, telefon. Ekranda tus yazisi yoktur; dokunulacak seye bak, E (X).
+  Harita         M (yon tusu asagi): beyaz harita. Gitmek istedigin yeri sec. Hicbir gorev kendiliginden baslamaz.
+  MAY            Helikopter pistinin yanindaki garaj. Boya: tenekeye bak, E; sonra basili tut. Zimpara takozu boyayi soker.
+  Yakit          MAY helikopterin yaninda dursun: in, pompa dolabinin onunde E. Dolunca kendisi kesilir.
+  Arac           Giderken E: arac durur, inersin. Gaz: vazgecer.
+
+ONCEKI: DEMO v41 (26 ARALIK 2026)  -  YASAYAN UZAY USSU
   Dunya ussu     Kontrol merkezinden cik: tunel, meydan, hangar, yeralti silosu, gol ve orman yolu. Minibus ve bisiklet surulur.
   Yardim         Dugme adlari yalniz gerektiginde cikar. Kolay modda yerde yon oku hedefi gosterir. Acik havada kosmak: Shift / sol cubuga bas.
   Kumanda        Sag cubuk birakilinca bakis durur. Bakisi ters cevirme: Options menusunde Invert satirlari.
