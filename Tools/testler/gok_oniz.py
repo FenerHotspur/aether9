@@ -12,6 +12,7 @@ struct float2{float x=0,y=0;float2(){}float2(float a,float b):x(a),y(b){}};struc
 #define OP(o) inline float2 operator o(float2 a,float2 b){return{a.x o b.x,a.y o b.y};}inline float2 operator o(float2 a,float b){return{a.x o b,a.y o b};}inline float3 operator o(float3 a,float3 b){return{a.x o b.x,a.y o b.y,a.z o b.z};}inline float3 operator o(float3 a,float b){return{a.x o b,a.y o b,a.z o b};}
 OP(+)OP(-)OP(*)OP(/)
 inline float3&operator+=(float3&a,float3 b){a=a+b;return a;}
+#define abs(x) fabsf(x)
 #define F1(n,e) inline float n(float x){return e;}
 F1(saturate,x<0?0:x>1?1:x)F1(frac,x-floorf(x))F1(sign,x>0?1:x<0?-1:0)
 inline float max(float a,float b){return a>b?a:b;}inline float min(float a,float b){return a<b?a:b;}inline float3 max(float3 a,float3 b){return{max(a.x,b.x),max(a.y,b.y),max(a.z,b.z)};}inline float clamp(float x,float a,float b){return min(max(x,a),b);}

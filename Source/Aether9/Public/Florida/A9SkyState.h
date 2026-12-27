@@ -28,7 +28,7 @@ namespace A9Sun
 		const V3 S = A9Sun::Sun(T, Lat, Lon), A = A9Sun::Moon(T, Lat, Lon, Lit);
 		const double Alt = std::asin(std::fmin(1.0, std::fmax(-1.0, S.Z))) / Rad, MAlt = std::asin(std::fmin(1.0, std::fmax(-1.0, A.Z))) / Rad;
 		if (Cover < 0) { Cover = SummerCover(Hour); }
-		constexpr double E0 = 5.12, SkyGain = 0.90, FillGain = 2.3, MoonGain = 8.0;      // E0: havanın üstündeki güneş, ekran biriminde (75.000 lx yer ışığından geriye). Gök ve dolgu çarpanları görüntü kararıdır, ölçü değildir
+		constexpr double E0 = 5.12, SkyGain = 1.12, FillGain = 2.3, MoonGain = 8.0;      // E0: havanın üstündeki güneş, ekran biriminde (75.000 lx yer ışığından geriye). Gök ve dolgu çarpanları görüntü kararıdır, ölçü değildir
 		const double Full = 2.6e-6 * std::pow(Lit, 2.2);                 // dolunay güneşin yaklaşık 400 binde biridir; hilal çok daha azdır
 		const C3 Ts = Through(2.0, S.Z), Tm = Through(2.0, A.Z), Fs = SkyFill(S), Fm = SkyFill(A);
 		const double Up = std::fmax(S.Z, 0.0), MUp = std::fmax(A.Z, 0.0), Veil = 1.0 - 0.55 * Cover;
@@ -44,7 +44,7 @@ namespace A9Sun
 			O.Sun[I] = Set[I]; O.Moon[I] = MSet[I]; O.Light[I] = LSet[I];
 			O.LightRgb[I] = E0 / Pi * (bSun ? Ts[I] * Ks * Ws : Tm[I] * Km * Wm * MoonGain);
 			O.Disc[I] = E0 / Pi * Ts[I] * Ks * Smooth(-0.9, -0.3, Alt);
-			O.Fill[I] = E0 * FillGain * (Fs[I] * Ks + Fm[I] * Km * MoonGain * 0.5) + (I == 2 ? 0.020 : I == 1 ? 0.013 : 0.010) * O.Night;
+			O.Fill[I] = E0 * FillGain * (Fs[I] * Ks + Fm[I] * Km * MoonGain * 0.5) + (I == 2 ? 0.054 : I == 1 ? 0.036 : 0.029) * O.Night;
 			{ const double Grey = Lum(Fs) * E0 * FillGain * Ks, W = 0.30 + 0.35 * Cover; O.Fill[I] = O.Fill[I] * (1 - W) + Grey * W * (I == 0 ? 1.03 : I == 1 ? 1.0 : 0.95); }      // gölge bütün gökten, buluttan ve havadan dolar: katıksız mavi değildir
 			O.Ground[I] = Soil[I] * (O.LightRgb[I] * std::fmax(L.Z, 0.0) * Veil + O.Fill[I]);
 		}

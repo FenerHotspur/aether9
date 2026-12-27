@@ -102,7 +102,7 @@ namespace A9Sun
 			Dr += Xr * St * 0.5; Dm += Xm * St * 0.5; Do += Xo * St * 0.5;
 			const C3 Ts = Through(H, Sz, 8);
 			const double Ms = 0.046 * std::fmin(1.0, std::fmax(0.0, (Sz + 0.10) / 0.35)) + 0.022 * std::exp(56.0 * std::fmin(Sz, 0.0));      // çoklu saçılma: yön tanımayan, mavisi güçlü pay (yaklaşık)
-			static const double Tint[3] = { 0.62, 0.95, 1.65 };
+			static const double Tint[3] = { 0.70, 0.98, 1.48 };
 			for (int K = 0; K < 3; ++K)
 			{
 				const double Tv = std::exp(-(BetaR[K] * Dr + BetaMx * Dm + BetaO[K] * Do));

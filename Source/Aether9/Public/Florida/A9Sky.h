@@ -49,4 +49,9 @@ private:
 	float NightNow = 0.f, Heat = 25.f, Blow = 2.f;
 	double SunUp = 0.0, MapHour = -99.0, MapCover = -9.0;
 	double Shown[4] = { 0, 0, 0, 0 };
+	/** Süreklilik ölçüsü: iki kare arasında ışığın en büyük değişimi (derece, oran). Saat atlarsa burada görünür. */
+	double WasUp = -999.0, WasLevel = -1.0;
+public:
+	double StepUp = 0.0, StepLevel = 0.0;
+	void ForgetSteps() { StepUp = StepLevel = 0.0; WasUp = -999.0; WasLevel = -1.0; }
 };

@@ -19,7 +19,7 @@ class MatF(Mat):      # Florida'nın kendi parametreleri: h(..., mp=('ga','iy'))
         return s.c[k]
     def h(oz_,code,out=M3,mp=(),**inp):
         import re
-        W=dict(lt=RTG,nt=BT.get('Bulut'),n3=BT.get('Bulut3'),yt=BT.get('Yildiz'));mp=tuple(mp)+tuple(k for k in HKIS if re.search(r'\b%s\.[xyzw]'%k,code) and k not in mp and k not in inp)
+        W=dict(lt=RTG,nt=BT.get('Bulut'),n3=BT.get('Bulut3'),yt=BT.get('Yildiz'));mp=tuple(mp)+tuple(k for k in HKIS if re.search((r'\b%s\b' if k=='bl' else r'\b%s\.[xyzw]')%k,code) and k not in mp and k not in inp)
         for k,t in W.items():
             if re.search(r'\b%s\.SampleLevel'%k,code) and k not in inp:
                 if 'T_'+k not in oz_.c: oz_.c['T_'+k]=oz_.n('TextureObject',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR if k=='yt' else unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)

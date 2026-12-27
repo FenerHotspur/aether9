@@ -76,6 +76,11 @@ void AA9Sky::Apply(bool bAll)
 {
 	const A9Sun::FState S = A9Sun::Look(Year, Month, Day, Hour, Cover, -Drift.X, -Drift.Y);
 	NightNow = static_cast<float>(S.Night); SunUp = S.Sun[3]; Heat = static_cast<float>(S.Celsius); Blow = static_cast<float>(S.Wind);
+	{
+		const double Now = S.Fill[1] + S.LightRgb[1] * FMath::Max(S.Light[2], 0.0);      // yatay beyaz yüzeyin parlaklığı
+		if (WasUp > -900.0) { StepUp = FMath::Max(StepUp, FMath::Abs(SunUp - WasUp)); StepLevel = FMath::Max(StepLevel, FMath::Abs(Now - WasLevel)); }
+		WasUp = SunUp; WasLevel = Now;
+	}
 	const double To = FMath::DegreesToRadians(S.WindFrom + 180.0);
 	Air = FVector2D(FMath::Sin(To), -FMath::Cos(To)) * S.Wind;      // x doğu, y güney
 	auto Vec = [](const double* V) { return FLinearColor(static_cast<float>(V[0]), static_cast<float>(V[1]), static_cast<float>(V[2]), static_cast<float>(V[3])); };
@@ -115,7 +120,7 @@ void AA9Sky::Apply(bool bAll)
 
 FString AA9Sky::Report() const
 {
-	return FString::Printf(TEXT("HAVA %04d-%02d-%02d saat %02d:%02d gunes %.1f gece %.2f sicaklik %.1f ruzgar %.1f (%.1f %.1f)"), Year, Month, Day, FMath::FloorToInt32(Hour), FMath::FloorToInt32(FMath::Frac(Hour) * 60.0), SunUp, NightNow, Heat, Blow, Air.X, Air.Y);
+	return FString::Printf(TEXT("HAVA %04d-%02d-%02d saat %02d:%02d gunes %.1f gece %.2f sicaklik %.1f ruzgar %.1f (%.1f %.1f) | en buyuk adim %.3f derece, isik %.4f"), Year, Month, Day, FMath::FloorToInt32(Hour), FMath::FloorToInt32(FMath::Frac(Hour) * 60.0), SunUp, NightNow, Heat, Blow, Air.X, Air.Y, StepUp, StepLevel);
 }
 
 #if !UE_BUILD_SHIPPING
@@ -132,6 +137,7 @@ namespace
 			else if (A[0] == TEXT("gun") && A.Num() > 3) { S->Year = FCString::Atoi(*A[1]); S->Month = FMath::Clamp(FCString::Atoi(*A[2]), 1, 12); S->Day = FMath::Clamp(FCString::Atoi(*A[3]), 1, 31); }
 		}
 		UE_LOG(LogA9Hava, Display, TEXT("[A9] %s"), *S->Report());
+		if (A.Num() > 1 || (A.Num() == 1 && A[0] == TEXT("olc"))) { S->ForgetSteps(); }
 	}
 	FAutoConsoleCommandWithWorldAndArgs GHava(TEXT("a9.Hava"), TEXT("Florida'nın göğü: saat 6.5 | hiz 24 | bulut 0.4 (-1: günün kendisi) | gun 1969 7 16"), FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Hava));
 }
