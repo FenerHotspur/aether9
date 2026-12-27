@@ -28,3 +28,7 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 4,Dört ot kümesi,ev köşeleri,,,makinenin ulaşamadığı dipler,tasarım,TASARIM
 4,Beton temel kenarı,evin çevresi,,,"ev yerden 16,5 cm yukarıda beton plak üstündedir; kenarı görünür",Florida'da 1950-60 blok evlerinin plak temeli,TASARIM
 4,Pencere tipi klimanın dış yarısı,694.9,102.9,güney,içerideki klimanın (yatak odası) dışarıda kalan yarısı,klima içeride aynı yerde,TASARIM
+5,Countdown Diner,57.5,89,batı,A1A ile ana caddenin köşesi: yoldan geçen ve üsse giden vardiya için,USGS 1976 bina izi (20 x 18 m); tür ve ad kurgu,YER GERÇEK
+5,Lokantanın otoparkı,41..54,79..98,,araç gelir; girişi A1A'dan,yol kenarı lokantasının olağan düzeni,TASARIM
+5,Direkli tabela,45,81.5,kuzey ve güney,A1A'da iki yönden gelen okur,1960lar yol kenarı düzeni,TASARIM
+5,Çöp varilleri ve servis kapısı,61.5,88,doğu,arka yüz: mutfak tarafı,tasarım,TASARIM
