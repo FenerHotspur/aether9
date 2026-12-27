@@ -56,6 +56,7 @@ namespace A9Base
 		if (InRail(X, Y)) { return RailUp(X, Y); }
 		if (InHome(X, Y)) { return HomeUp(X, Y); }
 		if (InGarage(X, Y)) { return 0.03; }
+		if (FMath::Abs(X - MayX) < 3.25 && Y > MayY - 11.0 && Y < MayY + 1.0) { return FMath::Lerp(0.17, PlainUp(X, Y), FMath::Clamp(Y - MayY, 0.0, 1.0)); }      // MAY'ın garajının döşemesi; altındaki arazi kesiktir (Tools/a9_mg_arazi.py)
 		const double G = PlainUp(X, Y);
 		if (!ByLake(X, Y)) { return G; }
 		if (OnDock(X, Y)) { return FMath::Lerp(G, 0.18, FMath::Clamp((X - 55.7) / 0.5, 0.0, 1.0)); }

@@ -24,6 +24,9 @@ namespace
 	const double SX = -190.0, SY = 150.0;                      // SILO-4'ün ortası
 	/** Kasaba durağı: x eve doğru, y sola (m); Yaw o eksende. */
 	FStaffStop InTownAt(double X, double Y, double Yaw, float Stay, EStaffDo Do = EStaffDo::Wait) { const FVector P = A9Base::TownOut(X, Y); return { P.X, P.Y, Yaw + 90.0, Stay, Do }; }
+	/** Future City durağı: w sokağın ortasından uzaklık (artı: çiftlik yanı; kaldırım 5,3-6,8 m), a sokak boyunca (m). Yaw: 0 sokak başına, 180 sokak sonuna, 90 çiftliğe doğru. */
+	constexpr double FutY = 1432.5, FutHalf = 48.0;            // sokağın ortası, tünel ekseninde (A9ExpeditionHome.cpp: FutMid, FutX0, FutX1)
+	FStaffStop InFutureAt(double W, double A, double Yaw, float Stay, EStaffDo Do = EStaffDo::Wait) { return { 47.25 - A, FutY + W, Yaw, Stay, Do }; }
 	bool bStaffEve = false;
 	const TArray<FStaffJob>& StaffJobs()
 	{
@@ -53,7 +56,16 @@ namespace
 			// Ana caddenin yayaları (Tools/a9_kb_halk2.py): mühendis öğle arasında vitrinlere bakar, polis memuru karşı kaldırımda devriyededir, teknisyen berberden çıkıp eczaneye uğrar.
 			{ 57, TEXT("muhendis iki"), nullptr, 1.1f, false, { InTownAt(1.6, 9.2, 90.0, 14.f), InTownAt(12.4, 9.1, 90.0, 20.f), InTownAt(24.6, 9.2, 90.0, 26.f), InTownAt(33.0, 9.0, 0.0, 8.f) }, {}, true },
 			{ 58, TEXT("polis"), nullptr, 0.85f, false, { InTownAt(-1.0, -9.1, 90.0, 22.f, D::Guard), InTownAt(15.8, -9.1, 60.0, 16.f, D::Guard), InTownAt(26.2, -9.0, 90.0, 26.f, D::Guard) }, { InTownAt(60.0, -9.1, 90.0, 40.f, D::Guard), InTownAt(84.0, -9.1, 90.0, 30.f, D::Guard) }, true },
-			{ 60, TEXT("teknisyen iki"), nullptr, 1.0f, false, { InTownAt(10.6, -9.2, -90.0, 18.f), InTownAt(3.4, -9.2, -90.0, 24.f), InTownAt(20.0, -9.0, 80.0, 12.f) }, {}, true } };
+			{ 60, TEXT("teknisyen iki"), nullptr, 1.0f, false, { InTownAt(10.6, -9.2, -90.0, 18.f), InTownAt(3.4, -9.2, -90.0, 24.f), InTownAt(20.0, -9.0, 80.0, 12.f) }, {}, true },
+			// FUTURE CITY (Tools/a9_cs_kisi.py, 1969 giyimi). Satıcı kadın örnek evin salonunda bekler; bir çift kaldırımdan eve bakar; ötekiler sokağın gündelik hayatıdır.
+			{ 75, TEXT("ev saticisi"), nullptr, 0.8f, false, { InFutureAt(15.5, 25.95, 0.0, 50.f), InFutureAt(16.3, 27.6, -60.0, 20.f) }, {}, true },
+			{ 77, TEXT("ev bakan koca"), nullptr, 0.9f, false, { InFutureAt(6.1, 28.4, 90.0, 900.f) }, { InFutureAt(8.6, 50.6, 180.0, 900.f) }, true },
+			{ 73, TEXT("ev bakan es"), nullptr, 0.9f, false, { InFutureAt(6.2, 29.7, 90.0, 900.f) }, { InFutureAt(8.7, 51.9, 0.0, 900.f) }, true },
+			{ 70, TEXT("isten gelen"), nullptr, 1.1f, false, { InFutureAt(6.0, 17.0, 180.0, 6.f), InFutureAt(5.9, 70.6, 90.0, 9.f), InFutureAt(6.1, 124.0, 180.0, 12.f), InFutureAt(6.3, 95.0, 0.0, 5.f) }, { InFutureAt(6.0, 60.0, 180.0, 12.f), InFutureAt(6.1, 110.0, 0.0, 10.f) }, true },
+			{ 74, TEXT("komsu"), nullptr, 1.0f, false, { InFutureAt(-6.0, 20.0, 180.0, 5.f), InFutureAt(-6.1, 77.4, -90.0, 14.f), InFutureAt(-5.9, 118.0, 180.0, 8.f), InFutureAt(-6.2, 48.0, -60.0, 7.f) }, { InFutureAt(-6.0, 30.0, 180.0, 10.f), InFutureAt(-6.1, 90.0, 0.0, 14.f) }, true },
+			{ 72, TEXT("emekli"), TEXT("Supurge"), 0.6f, false, { InFutureAt(-6.0, 34.0, 180.0, 18.f, D::Sweep), InFutureAt(-6.0, 38.5, 180.0, 16.f, D::Sweep), InFutureAt(-7.4, 41.5, 90.0, 22.f) }, { InFutureAt(-7.4, 41.5, 90.0, 600.f) }, true },
+			{ 71, TEXT("ogretmen"), nullptr, 0.95f, false, { InFutureAt(6.1, 92.4, 180.0, 900.f) }, { InFutureAt(-6.1, 66.0, 180.0, 900.f) }, true },
+			{ 76, TEXT("ogrenci"), nullptr, 0.95f, false, { InFutureAt(6.2, 93.7, 0.0, 900.f) }, { InFutureAt(-6.2, 67.3, 0.0, 900.f) }, true } };
 		return J;
 	}
 	const TArray<FStaffStop>& StopsOf(const FStaffJob& J) { return J.bTown && bStaffEve ? J.Eve : J.Stops; }
@@ -96,7 +108,7 @@ void AA9ExpeditionController::TickStaff(float Dt)
 	if (Tunnel && A9Base::Indoors()) { ClearStaff(); return; }                 // ateşleme odasının kendi görevlileri vardır
 	if (!Tunnel) { return; }
 	const TArray<FStaffJob>& Jobs = StaffJobs();
-	if (bStaffEve != (Dawn > 0.42f)) { bStaffEve = Dawn > 0.42f; if (AtTown()) { ClearStaff(); } }      // gün ile akşam: kasabalı başka yerdedir
+	if (bStaffEve != (Dawn > 0.42f)) { bStaffEve = Dawn > 0.42f; if (AtTown() || AtHome()) { ClearStaff(); } }      // gün ile akşam: kasabalı başka yerdedir
 	if (Staff.Num() != Jobs.Num()) { ClearStaff(); Staff.SetNum(Jobs.Num()); }
 	const FVector Me = bBike ? FVector(BikeNow.X, BikeNow.Y, 0.0) : bDriving ? A9Base::VanSpot() : InTunnelFrame(WalkAt);
 	const FVector2D You(Me.X, Me.Y);
@@ -121,7 +133,7 @@ void AA9ExpeditionController::TickStaff(float Dt)
 			if (D < (Staff[i].Body ? StaffFar : StaffNear) && (!Jobs[i].bSilo || Silo.Num())) { Order.Emplace(D, i); }
 		}
 		Order.Sort([](const TPair<double, int32>& A, const TPair<double, int32>& B) { return A.Key < B.Key; });
-		const int32 Most = AtTown() ? StaffTown : StaffMost;
+		const int32 Most = AtTown() || (FMath::Abs(You.Y - FutY) < FutHalf + 20.0 && You.X < 60.0 && You.X > -125.0) ? StaffTown : StaffMost;
 		if (Order.Num() > Most) { Order.SetNum(Most); }
 		bool bMade = false;
 		for (int32 i = 0; i < Jobs.Num(); ++i)

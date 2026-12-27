@@ -176,6 +176,7 @@ def _():
         else: PEN=''
         if ad=='M_DV_Lamba': isi='('+isi+'+((uv.y>.80)?float3(4.6,5.9,6.2)*Safak.x:0.))';g=dict(g,uv=uv)      # sokak lambasının merceği gün ağarmadan yanar
         if ad in('M_DV_Bar','M_DV_Elk','M_DV_Bil','M_DV_Lab','M_DV_Mrk'): isi='('+isi+'+c*float3(2.2,1.6,.9)*Safak.x)'      # tabelanın kendi lambası
+        if ad=='M_DV_BoyaKit': isi='('+isi+'*float3(.85,.80,.72)+c*float3(.66,.62,.53)*(1.-.75*Safak.x))'      # hep MAY'ın garajındadır: lamba ve ak duvarın ışığı
         if ad=='M_DV_Kontrol': isi='('+isi+'+((uv.x<.488&&uv.y>.489&&uv.y<.659)?c*float3(.62,.58,.50):0.))';g=dict(g,uv=uv)      # giriş holünün kendi ışığı yanar
         m.cik(m.h(ORT+CEV+PEN+('cv*=lerp(.35,1.,is2.r);' if isk else '')+'return (c*am+%s)*Nit.x;'%isi,c=c,r=r,nw=nw,wp=m.n('WorldPosition'),cam=m.n('CameraPositionWS'),mp=('Nit','Safak'),**g),'MP_EMISSIVE_COLOR');m.bit()
     if os.path.exists(P+'Kaynak_Varliklar/Paket/Dis/T_MT_Moto.png'):      # motosiklet: köşe renginin R'si metal payı; krom çevreyi (gök, ufuk, yer) keskin yansıtır, boya cilalıdır

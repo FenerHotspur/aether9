@@ -7,6 +7,7 @@ from mathutils.bvhtree import BVHTree
 R='/home/claude/aether9/';K=R+'Kaynak_Varliklar/Paket/Dis/';W,H,A=256,384,.03;X0,Z1,Y0=-6.6,3.03,-1.44;SONUC='SM_DV_May.fbx'
 T=cv2.imread(K+'T_DV_May.png',-1);N=T.shape[0];h=cv2.cvtColor(T[:,:,:3],cv2.COLOR_BGR2HSV).astype('f');k=N/1400.
 m=((h[...,1]<62)&(h[...,2]>92)).astype(np.uint8)      # beyaz boya, çıplak alüminyum: soluk ve açık; pas, sarı şerit, lastik, cam koyu ya da renkli
+m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(27*k),int(27*k))))      # panjur, menteşe, dikiş ve pas lekesi de boyanır: gerçek tabanca onları atlamaz
 def dol(P,v=0): cv2.fillPoly(m,[np.int32(np.array(P)*k)],v)
 def kare(a,b,c,d,v=0): dol([(a,b),(c,b),(c,d),(a,d)],v)
 def yuv(x,y,r): cv2.circle(m,(int(x*k),int(y*k)),int(r*k),0,-1)
@@ -14,7 +15,7 @@ kare(966,1124,1390,1340);kare(0,1150,800,1350)      # renk kareleri, tekerler, s
 kare(1070,1282,1172,1334,0);kare(966,1282,1068,1334,1)
 dol([(226,192),(262,106),(284,106),(262,192)]);dol([(276,206),(306,116),(410,114),(411,200),(300,208)])      # yan camlar
 for x,y in((160,462),(848,464),(1062,464)): yuv(x,y,98)
-kare(484,305,726,468);yuv(1233,340,16);kare(376,232,416,246);kare(144,254,200,272)      # vana dolabı, kapı kolu, yan kapak yazısı
+kare(484,305,726,468);yuv(1233,340,16);kare(376,232,416,246)      # vana dolabı, kapı kolu
 dol([(118,634),(372,634),(380,722),(114,722)]);kare(174,768,318,930);yuv(82,878,40);yuv(112,878,40);yuv(388,878,40);yuv(420,878,40);kare(20,936,472,984);kare(12,648,48,738);kare(446,648,480,738);kare(48,806,74,834);kare(420,806,448,834);kare(30,980,470,1110)      # ön cam, ızgara, farlar, tampon, aynalar
 kare(526,898,594,934);kare(864,898,930,934);kare(505,998,952,1150);kare(508,700,542,770);kare(916,700,952,770)
 m[:,:]=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((5,5),np.uint8));m=cv2.GaussianBlur(m*255,(0,0),1.6);cv2.imwrite(K+'T_DV_MayBoya.png',cv2.resize(m,(2048,2048),interpolation=cv2.INTER_AREA))

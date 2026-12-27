@@ -103,7 +103,7 @@ int32 AA9ExpeditionController::PaintAim() const
 	if (FMath::Abs(Me.X - 130.4) > 2.2 || FMath::Abs(Me.Y - 112.7) > 2.4) { return -1; }
 	const FTransform& Frame = Tunnel->GetComponentTransform();
 	int32 Best = -1;
-	double Least = 9.0;
+	double Least = 15.0;
 	for (int32 i = 0; i < 8; ++i)
 	{
 		const FVector To = Frame.TransformPosition(PaintUe(ItemAt[i])) - Camera->GetComponentLocation();
@@ -320,7 +320,7 @@ void AA9ExpeditionController::TickPaint(float Dt)
 			if (bSand)
 			{
 				const double Stroke = FMath::Sin(Clock * 7.85) * 5.0 * Pt.Push, Out = Pt.Flow > 0.05f && Reach < 1.05 ? FMath::Clamp(Reach * 100.0 - 1.5, 30.0, 92.0) : 48.0;
-				C->SetWorldLocationAndRotation(EyeW + Fwd * Out + Right * (Pt.Push > 0.3f ? Stroke : 14.0) - Up * (Pt.Push > 0.3f ? 1.0 : 15.0), FRotationMatrix::MakeFromXZ(Right, -Fwd).ToQuat());
+				C->SetWorldLocationAndRotation(EyeW + Fwd * Out + Right * (Pt.Push > 0.3f ? Stroke : 14.0) - Up * (Pt.Push > 0.3f ? 1.0 : 15.0), FRotationMatrix::MakeFromXZ((Right + Up * 0.25).GetSafeNormal(), (-Fwd - Up * 0.30).GetSafeNormal()).ToQuat());
 			}
 			else { C->SetRelativeLocationAndRotation(PaintUe(FVector(ItemAt[Sander].X, ItemAt[Sander].Y, BenchTop)), FRotator(0.0, 20.0, 0.0)); }
 		}
