@@ -14,7 +14,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Bowser, Log, All);
 namespace
 {
 	constexpr double LoadFull = 5300.0, Litres = 3.785, Jp4 = 0.77, HoseMost = 11.0, FuelFull = 640.0, Unroll = 3.2, ClipFor = 0.7;
-	constexpr int32 Links = 22;
+	constexpr int32 Links = 36;
 	const FVector ReelAt(-2.80, 1.18, 0.93), FillAt(-1.15, -1.22, 1.72);      // MAY ekseninde makara (iki yanda); helikopter ekseninde sağ arka dolum ağzı
 	struct FBowser { double Load = LoadFull, Given = 0.0, Out = 0.0, Since = 0.0, Side = 1.0; bool bOn = false, bFlow = false; FVector May = FVector::ZeroVector, Heli = FVector::ZeroVector; } Bw;
 	FVector MayPoint(const FVector& L) { const FVector T = A9Base::MayAt(); return T + FRotator(0.0, A9Base::MayFacing(), 0.0).RotateVector(L); }
@@ -113,7 +113,7 @@ void AA9ExpeditionController::TickBowser(float Dt)
 			FVector P = FMath::Lerp(A, Mouth, T) + Side * 0.55 * FMath::Sin(UE_DOUBLE_PI * T);
 			const double Bare = A9Base::GroundUp(P.X, P.Y), Ground = (FMath::Abs(HeliNow.Z - Bare) < 0.6 ? FMath::Max(Bare, HeliNow.Z) : Bare) + 0.045;      // pistin betonu çimden yüksektir
 			// Uçlarda dik iner, arada yerde yatar.
-			const double Down = FMath::SmoothStep(0.0, 0.16, T) * (1.0 - FMath::SmoothStep(0.78, 1.0, T));
+			const double Down = FMath::SmoothStep(-0.04, 0.24, T) * (1.0 - FMath::SmoothStep(0.70, 1.05, T));
 			P.Z = FMath::Max(FMath::Lerp(P.Z, Ground, Down), Ground);
 			return FVector(P.X, -P.Y, P.Z) * 100.0;
 		};

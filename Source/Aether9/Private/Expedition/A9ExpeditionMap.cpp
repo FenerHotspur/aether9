@@ -98,7 +98,7 @@ void AA9ExpeditionController::GoToPin(int32 Pin)
 	else if (IsIndoors()) { PassIndoor(-1); }
 	bOnDuty = false; bMorning = false;
 	if (Id == TEXT("ev")) { StartAtHome(); Fade(1.f, 0.f, 1.4f); return; }
-	if (Id == TEXT("kasaba")) { PutInTown(56.6, 9.1)      /* kaldırım: araba yolunun ortasında başlanmaz */; }
+	if (Id == TEXT("kasaba")) { PutInTown(24.6, 9.2)      /* kaldırım: araba yolunun ortasında başlanmaz */; }
 	else if (Id == TEXT("future")) { PutAtHome(-892.0, 13.0); HomeFor = 0.f; WalkYaw = 80.f; }      // sokağın ağzı, evlere bakarak
 	else if (Id == TEXT("may")) { PutWalker(FVector(A9Base::MayX + 1.2, A9Base::MayY + 7.0, 0.0)); WalkYaw = 350.f; }      // garajın kapısına bakarak
 	else if (Id == TEXT("gol")) { PutWalker(FVector(65.55, -105.45, 0.0)); WalkYaw = 80.f; }
