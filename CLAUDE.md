@@ -109,3 +109,6 @@ The Sun has top priority: one global Sun, sky, weather and light system for the 
 
 ## Nothing at random (owner's directive, 2026-12-27 17:10)
 "Every asset must belong exactly where it is placed, with a clear environmental, historical or functional reason." "Build Florida as a believable real place, not a randomly assembled game map." Every placed thing gets a row in `Documentation/YERLESIM_DEFTERI.csv` (where, why, source, how certain); no row, no placement.
+
+## One game, old base stays as an old town (owner, 2026-12-27 22:56, 23:02, 23:13)
+"Birleştir oyunları." New expeditions start at home in the new Earth map; space missions open the main map (`UA9Crossing`, a9.YeniDunya). "Kademe kademe üssü ve SILO-4'ü yeni haritaya Next Gen şekilde taşırsın." "Dünya üssü silinmesin, eski bir şehir olarak kalsın, ama oradaki görünmez duvarlar kalksın": the old base is never deleted; its coded walls are replaced by real ground and real collision, never by emptiness.
