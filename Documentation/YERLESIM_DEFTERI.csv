@@ -47,3 +47,9 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 9,Kumul otu,kıyı şeridi,,,PCG kuralı: denizden 20-125 m; kumu tutan ön kuşak,aynı,YAKLAŞIK
 9,"Kır çiçeği, kuru dal, kabuk, çakıl",bütün harita,,,"PCG kuralı: çiçek açık otlukta, dal kumulun dibinde ve ağaç altında, kabuk gelgit çizgisinde, çakıl yol bankedinde",aynı,YAKLAŞIK
 5,Sokak lambaları,ana cadde ve A1A,,,yolun tek yanında 40 m aralıkla; kasabanın yolu,direk aralığı dönem uygulaması varsayımı,TASARIM
+5,Eski şehir: trafo uğultusu (2),"68; 579,6","62; -321",,trafoların kendisinden; 60 Hz şebekede çelik saclar 120 Hz titreşir,ABD şebekesi 60 Hz; ses hesapla kuruldu,ses YAKLAŞIK
+5,Eski şehir: neon cızırtısı (2),"35,9; 55,9","-446,7; -450,8",,motel tabelası ve sinema saçağı; yalnız karanlıkta yanar,tabelanın yeri eski oyundan,ses YAKLAŞIK
+5,Eski şehir: direğe vuran bayrak ipi (2),"88,5; 38,4","-87; -51,3",,kontrol binası ve postanenin bayrak direği; rüzgâr 1.2 m/s altında susar,bayrakların yeri eski oyundan,TASARIM
+5,"Eski şehir: klima, çatı fanı (3)","31,4; 58,5; 75","-443; -150; -104",,"motel, 14-B lojmanı, kontrol binasının çatısı",binaların yüz resimlerinde klima görünür,TASARIM
+5,Eski şehir: ısınan sacın gıcırtısı (3),"170; 68,2; 494","105; -402,5; -300",,"su kulesi, benzinci saçağı, A-9 hangarı; sabah ısınırken ve akşam soğurken",ısıl genleşme,TASARIM
+5,Eski şehir: kilise çanı,31,"-526,5",,"kulede; saat başı, 07-21 arası saat kadar vurur",kilisenin yeri eski oyundan,TASARIM

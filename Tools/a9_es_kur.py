@@ -96,6 +96,17 @@ def kur2():
         for i in range(len(o.get_editor_property('static_materials'))): o.set_material(i,next((kopya(x.get_editor_property('material_interface').get_path_name().split('.')[0]) for x in y0.get_editor_property('static_materials') if 'Bina' in str(x.get_editor_property('material_slot_name'))),None))
         z_=o.get_editor_property('nanite_settings');z_.set_editor_property('enabled',False);o.set_editor_property('nanite_settings',z_);o.get_editor_property('body_setup').set_editor_property('collision_trace_flag',unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE);eal.save_loaded_asset(o,False)
         a=koy(G+'EskiSehir/Modeller/SM_ES_Kaldirim',47.25,-354.5,0.,-90.,ad='ES_Kaldirim');a.set_editor_property('is_spatially_loaded',False);bb=a.get_actor_bounds(False);R['kaldirim']=[round(v) for v in(bb[0].x,bb[0].y,bb[1].x,bb[1].y)]
+    # kasabanın sesi: her ses onu çıkaran şeyin yerinde (Tools/a9_es_ses.py, A9TownVoice)
+    SW={}
+    for f in sorted(os.listdir(KE+'ses')):
+        w=iceri(KE+'ses/'+f,'EskiSehir/Ses',f[:-4]);SW[f[6:-4]]=w
+        if w: eal.save_loaded_asset(w,False)
+        else: R['hata'].append('ses yok '+f)
+    ip=('Ip_1','Ip_2','Ip_3');sac=('Sac_1','Sac_2','Sac_3');SES=[]
+    for tur,d_,x,y_,z,sv,uz in(('Surekli',('Trafo',),68,62,2.5,.55,30),('Surekli',('Trafo',),579.6,-321.2,3,.75,60),('Gece',('Neon',),35.9,-446.7,7.5,.45,22),('Gece',('Neon',),55.9,-450.8,5,.5,22),('Ruzgar',ip,88.5,-87,9,.6,55),('Ruzgar',ip,38.4,-51.3,6.5,.6,50),
+        ('Surekli',('Klima',),31.4,-443,1.2,.4,16),('Surekli',('Klima',),58.5,-150,3,.4,18),('Surekli',('Fan',),75,-104,17.5,.5,45),('Sicak',sac,170,105,14,.6,70),('Sicak',sac,68.2,-402.5,3.6,.45,25),('Sicak',sac,494,-300,12,.7,90),('Saat',('Can',),31,-526.5,13,1.,420)):
+        v=unreal.A9Voice();[v.set_editor_property(k,q) for k,q in dict(kind=tur,waves=[SW[k] for k in d_ if SW.get(k)],at=V(x*100.,y_*100.,z*100.),level=sv,range=uz*100.).items()];SES.append(v)
+    a=ea.spawn_actor_from_class(unreal.A9TownVoice,V(0.,0.,0.));a.set_editor_property('voices',SES);a.set_actor_label('ES_Sesler');a.set_editor_property('is_spatially_loaded',False);R['ses']=len(a.get_editor_property('voices'))
     b=j_.load(open(KE+'baslangic.json'));ps=ea.spawn_actor_from_class(unreal.PlayerStart,V(b[0]*100.,b[1]*100.,b[2]*100.+130.),unreal.Rotator(0.,0.,b[3]));ps.set_actor_label('Baslangic')
     ws=ue.get_editor_world().get_world_settings();ws.set_editor_property('default_game_mode',unreal.A9FloridaMode);ws.set_editor_property('force_no_precomputed_lighting',True);ws.set_editor_property('kill_z',-100000.)
 def adimla(dt):
