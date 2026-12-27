@@ -424,7 +424,7 @@ void AA9FloridaMode::Stand(const FString& Pin)
 	FVector To = W->GetActorLocation(); double Yaw = PC->GetControlRotation().Yaw;
 	if (Pin == TEXT("kasaba"))
 	{
-		for (TActorIterator<AA9House> It(GetWorld()); It; ++It) { if (It->Kind == FName(TEXT("Lokanta"))) { To = It->GetActorTransform().TransformPosition(FVector(-700.0, 1300.0, 0.0)); Yaw = (It->GetActorLocation() - To).Rotation().Yaw; } }      // otoparktan lokantaya bakarak
+		for (TActorIterator<AA9House> It(GetWorld()); It; ++It) { if (It->Place == FName(TEXT("Lokanta"))) { To = It->GetActorTransform().TransformPosition(FVector(-700.0, 1300.0, 0.0)); Yaw = (It->GetActorLocation() - To).Rotation().Yaw; } }      // otoparktan lokantaya bakarak
 	}
 	else { for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It) { To = It->GetActorLocation(); Yaw = It->GetActorRotation().Yaw; } }
 	FHitResult H; FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Varis), false, W);
