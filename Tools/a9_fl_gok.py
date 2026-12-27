@@ -13,6 +13,10 @@ def hava_mpc():
         m.set_editor_property('vector_parameters',L);eal.save_loaded_asset(m,False)
     return m
 class MatF(Mat):      # Florida'nın kendi parametreleri: h(..., mp=('ga','iy')) kısa adla bağlar
+    def bit(s):      # kurucu grafiği her koşuda söküp yeniden kurar; derlenmeden kaydedilirse hava koleksiyonunun bağı kopar, gölge simsiyah olur (28 Aralık, es5). Değişmemiş malzeme de derlenir.
+        k=SAYI['mal_ayni'];m=super().bit()
+        if SAYI['mal_ayni']>k: mel.recompile_material(m)
+        return m
     def mpc(s,k):
         if k not in HKIS: return super().mpc(k)
         if k not in s.c: e=s.n('CollectionParameter',collection=MPF);e.set_editor_property('parameter_name',HKIS[k]);s.c[k]=e
