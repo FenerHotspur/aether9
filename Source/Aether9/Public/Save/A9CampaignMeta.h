@@ -26,6 +26,8 @@ public:
 	UPROPERTY() FString Game;
 	/** Evden mektuplar: okunanlar, bit başına bir (A9Letters sırası). */
 	UPROPERTY() int32 LettersRead = 0;
+	/** MAY yakıt şirketinin defteri (A9ExpeditionCompany.cpp): ilk sayı biçim numarası. */
+	UPROPERTY() TArray<double> Company;
 	/** 320 px JPEG. */
 	UPROPERTY() TArray<uint8> Picture;
 

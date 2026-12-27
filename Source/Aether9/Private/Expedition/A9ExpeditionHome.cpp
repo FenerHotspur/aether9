@@ -112,6 +112,7 @@ namespace A9Base
 	}
 	bool HomeFree(double X, double Y, double Grow)
 	{
+		if (DepotHits(X, Y, Grow)) { return false; }
 		if (InTown(X, Y)) { return TownFree(X, Y, Grow); }
 		const FVector2D H = HomeIn(X, Y);
 		// Açık arazi (sahibin isteği, 27 Aralık): tarla modeli 1,8 x 3 km; içinde yürünür, mısırın arasından geçilir. Sınır, modelin bittiği yerin gerisidir.
@@ -141,13 +142,14 @@ namespace A9Base
 	}
 	int HomeKind(double X, double Y)
 	{
+		{ double Up; if (DepotUp(X, Y, Up)) { return A9Bike::Concrete; } }
 		if (InTown(X, Y)) { return TownKind(X, Y); }
 		const FVector2D H = HomeIn(X, Y);
 		if (InFuture(H)) { const double W = FMath::Abs(H.X - FutMid); return W < 3.7 || (W > 5.2 && W < 6.9) ? A9Bike::Asphalt : A9Bike::Grass; }
 		if (H.X < HomeYard) { const double A = FMath::Abs(H.Y); return A < 3.35 ? A9Bike::Asphalt : A < 4.4 ? A9Bike::Gravel : A9Bike::Grass; }
 		return FMath::Square((H.X + 24.0) / 15.5) + FMath::Square(H.Y / 13.0) < 1.0 ? A9Bike::Gravel : A9Bike::Grass;
 	}
-	bool HomeRoadAt(double X, double Y) { if (InTown(X, Y)) { return TownRoadAt(X, Y); } const FVector2D H = HomeIn(X, Y); return (H.X < HomeYard + 2.0 && FMath::Abs(H.Y) < 3.4) || (InFuture(H) && FMath::Abs(H.X - FutMid) < 3.4); }
+	bool HomeRoadAt(double X, double Y) { { double Up; if (DepotUp(X, Y, Up)) { return true; } } if (InTown(X, Y)) { return TownRoadAt(X, Y); } const FVector2D H = HomeIn(X, Y); return (H.X < HomeYard + 2.0 && FMath::Abs(H.Y) < 3.4) || (InFuture(H) && FMath::Abs(H.X - FutMid) < 3.4); }
 }
 
 void AA9ExpeditionController::BuildHome()
@@ -246,6 +248,7 @@ void AA9ExpeditionController::BuildHome()
 		C->AddInstances(At, false);
 		HomePart.Add(C);
 	}
+	A9Base::DepotRim([&Rim](double X, double Y, double Turn) { Rim.Add(HomePlace(X, Y, Turn)); });
 	HomeRow[7]->AddInstances(Rim, false);
 	for (int32 i = 0; i < 3; ++i) { Rail.Add(HomePlace(-45.3, 7.2 + 12.0 * i, 90.0)); Rail.Add(HomePlace(-45.3, -19.2 - 12.0 * i, 90.0)); }
 	HomeRow[8]->AddInstances(Rail, false);
@@ -277,7 +280,7 @@ void AA9ExpeditionController::LayHomeRoad()
 		const double A = HomeRoad + K * HomeTileLen;
 		const uint32 Seed = GetTypeHash(K * 7919 + 13);
 		At[0].Add(HomePlace(A, 0.0));
-		if (A + HomeTileLen < FutX0 + 1.0 || A > FutX1 - 1.0) { At[1 + Seed % 4].Add(HomePlace(A, 0.0)); }      // Future City'nin önü açıktır
+		if ((A + HomeTileLen < FutX0 + 1.0 || A > FutX1 - 1.0) && !A9Base::DepotField(A, A + HomeTileLen, 12.0, 14.0)) { At[1 + Seed % 4].Add(HomePlace(A, 0.0)); }      // Future City'nin önü açıktır
 		At[1 + (Seed / 4 + 1 + Seed % 4) % 4].Add(HomePlace(A + HomeTileLen, 0.0, 180.0));
 	}
 	for (int32 K = 0; K * 48.0 < HomeYard - HomeRoad - 8.0; ++K)
@@ -308,7 +311,7 @@ void AA9ExpeditionController::LayHome(double X)
 			for (int32 j = -7; j <= 7; ++j)
 			{
 				const double A = HomeRoad + (Now + i) * HomeTileLen, B = (Line + j) * HomeCorn;
-				if (A < HomeRoad || A > 1000.0 || (B < 12.4 && B + HomeCorn > -12.4) || (A + HomeTileLen > -47.0 && A < 47.0 && B + HomeCorn > -45.0 && B < 45.0) || (A + HomeTileLen > FutX0 + 1.0 && A < FutX1 - 1.0 && B + HomeCorn > 0.0 && B < FutY1)) { continue; }
+				if (A < HomeRoad || A > 1000.0 || (B < 12.4 && B + HomeCorn > -12.4) || (A + HomeTileLen > -47.0 && A < 47.0 && B + HomeCorn > -45.0 && B < 45.0) || (A + HomeTileLen > FutX0 + 1.0 && A < FutX1 - 1.0 && B + HomeCorn > 0.0 && B < FutY1) || A9Base::DepotField(A, A + HomeTileLen, B, B + HomeCorn)) { continue; }
 				At[1 + GetTypeHash((Now + i) * 7919 + (Line + j) * 104729) % 4].Add(HomePlace(A, B - 8.0));
 			}
 		}

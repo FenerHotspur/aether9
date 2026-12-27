@@ -6277,3 +6277,20 @@ Close the valve	Luk ventilen
 Open the hood	Åbn motorhjelmen
 Close the hood	Luk motorhjelmen
 Drive MAY	Kør MAY
+Drive the company tanker	Kør firmaets tankbil
+Read the company book	Læs firmaets bog
+The pump is dry. The tanker has not come yet.	Pumpen er tør. Tankbilen er ikke kommet endnu.
+Load gasoline	Last benzin
+Load diesel	Last diesel
+Load jet fuel	Last jetbrændstof
+Load rocket fuel	Last raketbrændstof
+This tank takes gasoline.	Denne tank skal have benzin.
+This tank takes diesel.	Denne tank skal have diesel.
+This tank takes jet fuel.	Denne tank skal have jetbrændstof.
+This tank takes rocket fuel.	Denne tank skal have raketbrændstof.
+The tanker is full.	Tankbilen er fuld.
+The depot tank is empty. Load at the railroad.	Depotets tank er tom. Last ved jernbanen.
+Pump it into the depot tank	Pump det over i depotets tank
+The tanker is empty. Load at the railroad.	Tankbilen er tom. Last ved jernbanen.
+This tank is full.	Denne tank er fuld.
+Connect the hose and fill the tank	Tilslut slangen og fyld tanken

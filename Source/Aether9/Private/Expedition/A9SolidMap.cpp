@@ -29,6 +29,7 @@ namespace
 
 bool A9Base::Walled(double X, double Y, double Grow)
 {
+	if (InDepot(X, Y)) { return false; }      // MAY garajının yeri: eski ağaçlar söküldü, kendi katısı DepotHits
 	if (CVarSolidMap.GetValueOnAnyThread() <= 0) { return false; }
 	if (!bSolidRead) { ReadSolid(); }
 	if (!SolidBits.Num()) { return false; }

@@ -47,9 +47,21 @@ namespace
 	}
 }
 
-const TArray<A9Papers::FPaper>& A9Papers::All()
+namespace { TArray<A9Papers::FPaper>& PaperStore(); }
+const TArray<A9Papers::FPaper>& A9Papers::All() { return PaperStore(); }
+int32 A9Papers::Rewrite(FPaper&& P)
 {
-	static const TArray<FPaper> List = []()
+	TArray<FPaper>& L = PaperStore();
+	const int32 i = Find(P.Id);
+	if (i >= 0) { L[i] = MoveTemp(P); return i; }
+	return L.Add(MoveTemp(P));
+}
+
+namespace {
+TArray<A9Papers::FPaper>& PaperStore()
+{
+	using namespace A9Papers;
+	static TArray<FPaper> List = []()
 	{
 		TArray<FPaper> L;
 		TArray<FString> Rows;
@@ -103,6 +115,7 @@ const TArray<A9Papers::FPaper>& A9Papers::All()
 		return L;
 	}();
 	return List;
+}
 }
 
 namespace { bool bReading = false; }

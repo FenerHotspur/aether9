@@ -23,4 +23,11 @@ def _():
     TC=unreal.TextureCompressionSettings;LIN=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR;i=_TN.index("    for kod,kls,yon,met in(('AO','Atesleme'");j=_TN.index('    # OS',i);b=_TN[i:j];h=b.index('\n');exec("if 1:\n    for kod,kls,yon,met in(('FI','FutureIc',-10.,0.),('MG','MayGaraj',170.,0.)):"+b[h:].replace('EU=2.0)','EU=2.0,FI=2.1,MG=1.3)'),dict(globals(),TC=TC,LIN=LIN))
     for kls,kod in(('FutureIc','FI'),('MayGaraj','MG')):
         x=iceri(P+'Kaynak_Varliklar/Paket/%s/SM_%s_Oda.fbx'%(kls,kod),'Meshes','SM_%s_Oda'%kod);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);x.set_material(0,eal.load_asset(G+'Materials/M_%s_Esya'%kod));sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);sms.remove_collisions(x);eal.save_loaded_asset(x);b=x.get_bounding_box();R[kod]=[x.get_num_triangles(0),str(b.min),str(b.max),x.get_num_uv_channels(0) if hasattr(x,'get_num_uv_channels') else '']
+@adim('MAY sirketinin garaji')
+def _():
+    # Tools/a9_my_depo.py + a9_oda_pisir.py (gunes bu yonde); doku MAY'in garajinin aynisidir, ikinci kez yuklenmez
+    if not os.path.exists(P+'Kaynak_Varliklar/Paket/MayDepo/T_MY_Isik.png'): raise Exception('MayDepo pismedi')
+    TC=unreal.TextureCompressionSettings;LIN=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR;i=_TN.index("    for kod,kls,yon,met in(('AO','Atesleme'");j=_TN.index('    # OS',i);b=_TN[i:j];h=b.index('\n');a="t=iceri(P+'Kaynak_Varliklar/Paket/%s/T_%s_%s.png'%(kls,kod,ad),'Textures','T_%s_%s'%(kod,ad))";assert b.count(a)==1
+    exec("if 1:\n    for kod,kls,yon,met in(('MY','MayDepo',80.,0.),):"+b[h:].replace('EU=2.0)','EU=2.0,MY=1.3)').replace(a,"t=eal.load_asset(G+'Textures/T_MG_Esya') if ad=='Esya' else "+a[2:]),dict(globals(),TC=TC,LIN=LIN))
+    x=iceri(P+'Kaynak_Varliklar/Paket/MayDepo/SM_MY_Oda.fbx','Meshes','SM_MY_Oda');z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);x.set_material(0,eal.load_asset(G+'Materials/M_MY_Esya'));sms=unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem);sms.remove_collisions(x);eal.save_loaded_asset(x);b=x.get_bounding_box();R['MY']=[x.get_num_triangles(0),str(b.min),str(b.max)]
 R['bitti']=True;kaydet()

@@ -19,6 +19,8 @@ namespace A9Papers
 	/** Elde açık gazete var: o sırada yayının altyazısı sayfanın üstüne yazılmaz (ses sürer). */
 	AETHER9_API bool Reading();
 	AETHER9_API int32 Find(const FString& Id);
+	/** Oyun sürerken yazılan defter: kimliği varsa yenilenir, yoksa sona eklenir. */
+	AETHER9_API int32 Rewrite(FPaper&& P);
 	/** Sınama: hata listesi, boşsa her şey yerinde. */
 	AETHER9_API TArray<FString> Check();
 }

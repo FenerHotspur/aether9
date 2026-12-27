@@ -65,7 +65,7 @@ void AA9ExpeditionController::TickPump(float Dt)
 	double Full = 1.0;
 	const double Has = A9Base::RideTank(Ride, 0.0, &Full);
 	const bool bHold = PumpTest > 0 || (PC && !IsMenuUp() && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
-	const bool bWant = Ride >= 0 && bHold && Has < Full - 0.02;
+	const bool bWant = Ride >= 0 && bHold && Has < Full - 0.02 && A9Base::ClientStock(5) > 0.05;      // pompanın altındaki depoyu MAY doldurur
 	if (bWant != bPumping)
 	{
 		bPumping = bWant;
@@ -129,7 +129,8 @@ void AA9ExpeditionController::TickPump(float Dt)
 	if (bPumping)
 	{
 		const double Was = PumpGallons;
-		PumpGallons += (A9Base::RideTank(Ride, Flow * Dt) - Has) / Gallon;
+		const double Went = A9Base::RideTank(Ride, Flow * Dt) - Has;
+		A9Base::ClientStock(5, -Went); PumpGallons += Went / Gallon;
 		if (FMath::FloorToInt(PumpGallons) > FMath::FloorToInt(Was)) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_PM_Zil"), 0.6f); }
 	}
 	if (PumpParts[1])

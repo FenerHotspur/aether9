@@ -195,6 +195,12 @@ void AA9ExpeditionController::TickTownCars(float Dt)
 			if (F > -4.0 && F < 34.0 && S < Wide) { Want = FMath::Min(Want, FMath::Sqrt(FMath::Max(0.0, 2.0 * 3.2 * (F - 0.95 - Gap)))); bHeld |= Want < 1.0; }
 		};
 		if (bDriving) { Yield(Me, 1.9, 4.5); } else { Yield(Me, 1.55, 2.2); }
+		for (int32 t = 0; t < 3; ++t)      // şirketin tankeri: şeridimizde duruyor, dönüyor ya da taşıyorsa beklenir (ön, orta, arka)
+		{
+			double Ty = 0.0; const FVector Tp = A9Base::RidePlace(9 + t, &Ty);
+			if (!A9Base::InTown(Tp.X, Tp.Y)) { continue; }
+			for (const double Along : { 0.6, -2.4, -5.8 }) { const FVector E = Tp + FRotator(0.0, Ty, 0.0).RotateVector(FVector(Along, 0.0, 0.0)); Yield(A9Base::TownIn(E.X, E.Y), 2.3, 3.0); }
+		}
 		for (const FA9TownCar& O : TownMove) { if (&O != &C && O.Rest <= 0.f && O.bHome == C.bHome) { const double F = (O.X - C.X) * Way; if (F > 0.0) { Yield(FVector2D(O.X, Lane), 1.0, 7.0); } } }
 		if (bDriving && Me.X > -170.0) { const FVector2D N = Me; const double F = (N.X - C.X) * Way; if (F > -4.0 && F < 9.0 && FMath::Abs(N.Y - Lane) < 3.4) { Yield(FVector2D(N.X, Lane), 2.0, 3.0); } }      // şeridine taşan aracı bekler
 		const float Before = C.V;

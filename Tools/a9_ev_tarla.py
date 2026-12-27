@@ -103,7 +103,13 @@ def yuz(x0,x1,y0,y1,z=2.12):
     for a,b in zip(X,X[1:]):
         for c,d in zip(Y_,Y_[1:]): q([(a,c,z),(b,c,z),(b,d,z),(a,d,z)],[(p[0]/12.16,p[1]/12.16) for p in((a,c),(b,c),(b,d),(a,d))])
 MH=(-934.,-838.,152.)      # FUTURE CITY (sahibin kararı, 27 Aralık 2026 03:14): kır yolunun solunda, şehirle ev arasında açıklık; aynı sayılar A9ExpeditionHome.cpp'de
-yuz(-1690,MH[0]-1.6,11.6,900);yuz(MH[0]-1.6,MH[1]+1.6,MH[2]+1.6,900);yuz(MH[1]+1.6,AC[0]-1.6,11.6,900);yuz(-1690,AC[0]-1.6,-900,-11.6);yuz(AC[0]-1.6,AC[1]+1.6,AC[3]+1.6,900);yuz(AC[0]-1.6,AC[1]+1.6,-900,AC[2]-1.6);yuz(AC[1]+1.6,1100,-900,900);
+MY=(-1282.,-562.);MYx=12.     # MAY yakıt şirketinin garajları: iki açıklık, 24 x 29 m (Tools/a9_my_depo.py, A9MaySim.h DepotY)
+def yan_(x0,x1):
+    a=x0
+    for m_ in MY:
+        if x0<m_<x1: yuz(a,m_-MYx-1.6,11.6,900);yuz(m_-MYx-1.6,m_+MYx+1.6,30.6,900);a=m_+MYx+1.6
+    yuz(a,x1,11.6,900)
+yan_(-1690,MH[0]-1.6);yuz(MH[0]-1.6,MH[1]+1.6,MH[2]+1.6,900);yan_(MH[1]+1.6,AC[0]-1.6);yuz(-1690,AC[0]-1.6,-900,-11.6);yuz(AC[0]-1.6,AC[1]+1.6,AC[3]+1.6,900);yuz(AC[0]-1.6,AC[1]+1.6,-900,AC[2]-1.6);yuz(AC[1]+1.6,1100,-900,900);
 MT[0]='EV_Saman'                                                                  # mısırın altındaki toprak ve kuru yaprak: tarlada yürünür (27 Aralık 2026)
 for s in(1,-1):
     for a in np.arange(-1690,1100,155.):
@@ -128,7 +134,7 @@ yer_('EV_Cakil',OR-3.78,OR+3.78,[(133.9,.02),(140.,.05),(153.68,.10)],2)
 yaz_('SM_EV_Mahalle')
 for s in(1,-1):
     for i in range(207):
-        if s==1 and MH[0]-9<-1698+8*i<MH[1]+9: continue
+        if s==1 and (MH[0]-9<-1698+8*i<MH[1]+9 or any(abs(-1698+8*i-m_)<17 for m_ in MY)): continue
         dik('Sira1' if (i*7+s)%3 else 'Sira2',-1698+8*i,s*9.75,0,.97,0,1);V[-4:]=[(-1698+8*i+(v[0]-(-1698+8*i))*2.0,v[1],v[2]) for v in V[-4:]]      # uzak duvar: 8 m'de bir kart
 yaz_('SM_EV_Duvar',U1);U1.clear()
 # avlu: çim, ortasında çakıl halka ve eve giden iz (a9_ev_ev.py ile aynı eksen)
@@ -157,8 +163,10 @@ def govde(x,y,b,yaw):                                                          #
             uv=[]
             for a_,c_ in((k,i),(k+1,i),(k+1,i+1),(k,i+1)): t=min(max(abs((a_/ks*2)%2-1)+.16*math.sin(c_*1.7+fa*9),0),1);w=max(HK[c_][0],.035);uv.append(((X_+W1*(.497+.052*t))/2048,(Y_+H1*(1-w))/2048))
             F.append(tuple(n0+j*(ks+1)+k_ for k_,j in((k,i),(k+1,i),(k+1,i+1),(k,i+1))));U.append(uv);M.append('OY_Bitki')
+KSB=False
 def dik2(ad,x,y,b,yaw,n=2):
     global YB
+    if KSB and -144.5<x<-119.5 and 3.<y<29.: return      # MAY'ın Halcyon garajı: ağaçlar söküldü
     if ad=='Mese' and abs(y)<48: govde(x,y,b,yaw)
     t=YB;YB=YO;k0_=len(M);dik(ad,x,y,0,b,yaw,n);M[k0_:]=['OY_Bitki']*(len(M)-k0_);YB=t
 for ad,x,y,b in(('Mese',-9,19,1.55),('Mese',-6,22,1.3),('Mese',31,17,1.35),('Cam1',38,30,1.1),('Cam2',41,-6,1.15),('Cam1',40,-39,1.2),('Palm2',-3,-9.2,.95),('Palm3',12.5,9.5,.9),('Palm2',-38,34,1.),('Mese',36,-12,1.1),('Cam1',15.5,4,1.25),('Cam2',19,9.5,1.35),('Cam1',14.5,13,1.15),('Cam2',24,3.5,1.3),('Cam1',27,11,1.4),('Mese',13,19,1.45),('Palm3',12.8,-.5,.85),('Palm2',17,16,1.05),('Cam2',30,-4,1.35),('Cam1',35,-19,1.25),('Mese',12,-19.5,1.2),('Palm2',9.5,-10.5,.8)): dik2(ad,x,y,b,rg.random()*3,3 if ad=='Mese' else 2)
@@ -173,6 +181,7 @@ while say<190:
     dik('Ot',x,y,-.03,r_.uniform(.30,.62) if kn else r_.uniform(.16,.30),r_.random()*3);say+=1
 yaz_('SM_EV_Agac',U1);U1.clear()
 # Port Halcyon'un ağaçları (kasabanın ekseninde, Tools/a9_kb_sokak.py): kaldırım palmiyeleri, arka bahçeler, kasabayı saran çam ve meşe
+KSB=True
 r_=np.random.default_rng(1966);YOK_=lambda x,y:-108<x<-8 and abs(y)<34 or 104<x<160 and -2<y<53      # evlerin bahçesi ve park: ağaçlar elle yerleştirilir
 KAMU_=lambda x,y:128<x<252 and abs(y)<35;tek=lambda x,y,*g:KAMU_(x,y) or dik2(g[0],x,y,*g[1:])      # kilise, okul, sağlık ocağı, itfaiye (Tools/a9_kb_kamu.py)
 for ad,x,y,b in(('Mese',-35.5,25,1.15),('Palm2',-14.6,12,.95),('Cam1',-59,29,1.3),('Mese',-83,27,1.2),('Palm3',-60.5,11.5,.9),('Palm2',-106,13,1.),('Mese',-33,-27,1.2),('Palm3',-56.6,-11.6,.95),('Cam2',-57,-30,1.25),('Mese',-80,-27,1.1),('Palm2',-81,-11,.9),('Cam1',-104,-24,1.3),('Cali1',-29.5,14.2,.8),('Cali2',-18.4,14.2,.8),('Pal2',-40,24,.9),('Cali1',-76.4,14.3,.8),('Cali4',-65.6,14.2,.8),('Pal1',-88,13.8,.8),('Cali1',-39.8,-14.2,.8),('Cali2',-50.2,-14.2,.8),('Cali4',-87,-14.2,.8),('Pal1',-97,-14.3,.8),('Pal2',-75,-13.6,.8)): dik2(ad,x,y,b,rg.random()*3)
@@ -181,7 +190,8 @@ for x,y in((8,8.1),(30.5,8.1),(53,8.95),(77.5,8.95),(108,8.95),(10,-8.1),(37.5,-
 for i in range(150):
     s=1 if i%2 else -1;x=r_.uniform(-190,300);ic_=-12<x<132;y=s*r_.uniform(38 if ic_ else 15,95);t=r_.choice(['Cam1','Cam2','Mese','Palm2','Palm3'],p=[.34,.26,.20,.12,.08]);YOK_(x,y) or tek(x,y,str(t),r_.uniform(.9,1.5),r_.random()*3,3 if t=='Mese' else 2)
 for i in range(120): s=1 if i%2 else -1;x=r_.uniform(-190,300);y=s*r_.uniform(33 if -12<x<132 else 11.5,60);(lambda c_,a_,b_:YOK_(x,y) or tek(x,y,c_,a_,b_))(str(r_.choice(['Pal1','Pal2','Cali1','Cali2','Cali4','Sabal1'])),r_.uniform(.7,1.3),r_.random()*3)
-for i in range(130): s=1 if i%2 else -1;x=r_.uniform(-150,260);y=s*(r_.uniform(5.2,9.5) if not -7<x<127 else r_.uniform(31,36));dik('Ot',x,y,-.04,r_.uniform(.3,.8),r_.random()*3)
+for i in range(130): s=1 if i%2 else -1;x=r_.uniform(-150,260);y=s*(r_.uniform(5.2,9.5) if not -7<x<127 else r_.uniform(31,36));(lambda b_,w_:None if -137<x<-127 and y>0 else dik('Ot',x,y,-.04,b_,w_))(r_.uniform(.3,.8),r_.random()*3)
+KSB=False
 for i in range(52):                                                        # tek parça Dünya: ufuk ağaçları yalnız yanlarda; iki uç artık üssün ve ev yolunun içidir (27 Aralık 2026)
     a=2*math.pi*i/52;b_=r_.uniform(15,22)
     if abs(470*math.cos(a))<190: dik('Ufuk',54+470*math.cos(a),330*math.sin(a),-1.,b_,a+math.pi/2,1)

@@ -34,3 +34,13 @@ Durum yalnız kanıta göre yazılır. OYUNDA: oyun içi resimde ya da kayıtta 
 | Dünya görevleri müziği (18:53, üç tema, 8 durum, uyarlanır) | YARIM | belge `WORLD_MUSIC.md`; üç tema bestelendi, bisiklet, lagün ve Silo-4 bağlandı; tarihî yer, gün batımı, hazırlık ve geçiş parçaları sırada; sahibin kulağıyla onayı bekliyor |
 | Kokpit, EVA vizörü, Mars yaşam kümesi, teker izi, gezegen sesi paketi (20:26) | YARIM | belge `COCKPIT_EVA_KIT.md`; vizör çiziği, buğu, zikzak iz, Mars kümesi ve ince hava sesi yazıldı, oyunda henüz görülmedi; cam ekranlı kokpit 2029 gemisine kalacak |
 | Mimari paket (20:50: "Dünya üssü için, tüm mahalleye kur bu Assetleri") | YARIM | `Tools/a9_dv_mahalle.py`: dört ev, lojman 14-B, kalıp izli beton (görev kontrol, postane), kaldırım plakaları; oyunda henüz görülmedi |
+
+## 27 Aralık 2026, 12:48-13:13 (sırada; asılları yalnız bu bilgisayarda, `Paketler_2612/<klasör>/asil`)
+| Klasör | İçinde | Yeri ve işi |
+|---|---|---|
+| may_garaj2 | fidanlar, sulama kabı, sandalye, masa, lamba, ceket; boya tabancası ve kutuları; cezve, kupa, defter, arabalı kriko | MAY'ın garajı: fidan sulanır, lamba yanar, kriko kaldırır |
+| acil | 1966 itfaiye aracı, tekerlekli söndürücü, ambulans | havaalanı ve üs: su topu çevrilir, siren, söndürücü çalışır |
+| rampa_destek | kafes bomlu vinç kamyonu, su topu, göbek kablosu römorku | rampa: vana döner, kablo sarılır |
+| hava_radar | rüzgâr direği, izleme radarı, telemetri dolabı | izleme istasyonu: kepçeler gerçek rüzgârla döner, yazıcı gerçek basıncı çizer |
+| bekci | bekçi kulübesi, kollu bariyer, direk telefonu | üssün kapısı: tankerler durur, kol kalkar |
+| basin | tribün, film kamerası, geri sayım panosu | basın yeri: oturulur, kameradan bakılır, pano gerçek geri sayımı gösterir |

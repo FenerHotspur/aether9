@@ -319,7 +319,7 @@ void AA9ExpeditionController::TickRail(float Dt)
 		if (bMan && Tr.V > 0.3 && Tr.Horn <= 0.0) { Tr.Horn = 4.5; PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DM_Korna"), static_cast<float>(FMath::Clamp(60.0 / FMath::Max(Ahead, 30.0), 0.12, 1.0))); }
 		if (bMan) { Gap = FMath::Min(Gap, Ahead - 9.0); }
 		double Want = FMath::Min(RailCruise, FMath::Sqrt(FMath::Max(0.0, 2.0 * (bMan ? RailPanic * 0.85 : RailBrake * 0.9) * Gap)));
-		if (Tr.Wait > 0.0) { Tr.Wait -= Dt; Want = 0.0; if (Tr.Wait <= 0.0) { ++Tr.Stops; } }
+		if (Tr.Wait > 0.0) { Tr.Wait -= Dt; Want = 0.0; if (Tr.Wait <= 0.0 && A9Base::ClientStock(6) <= 0.0) { Tr.Wait = 6.0; } if (Tr.Wait <= 0.0) { ++Tr.Stops; } }      // mazotu bitmiş lokomotif kalkmaz
 		const double Was = Tr.V;
 		Tr.V = Want > Tr.V ? FMath::Min(Want, Tr.V + RailPull * (1.0 - 0.6 * Tr.V / RailCruise) * Dt) : FMath::Max(Want, Tr.V - (bMan ? RailPanic : RailBrake) * Dt);
 		if (Tr.Wait <= 0.0 && Tr.Stops < 2 && !bMan && Tr.V < 0.06 && (Stop - Tr.S) * Tr.Way < 0.8) { Tr.V = 0.0; Tr.Wait = 45.0; UE_LOG(LogA9Rail, Display, TEXT("[A9] TREN durdu, yer %.1f, durak %d"), Tr.S, Tr.Stops); }

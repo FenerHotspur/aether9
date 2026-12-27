@@ -6277,3 +6277,20 @@ Close the valve	Vanayı kapat
 Open the hood	Kaputu aç
 Close the hood	Kaputu kapat
 Drive MAY	MAY'ı sür
+Drive the company tanker	Şirketin tankerini sür
+Read the company book	Şirketin defterini oku
+The pump is dry. The tanker has not come yet.	Pompa boş. Tanker daha gelmedi.
+Load gasoline	Benzin doldur
+Load diesel	Mazot doldur
+Load jet fuel	Jet yakıtı doldur
+Load rocket fuel	Roket yakıtı doldur
+This tank takes gasoline.	Bu depo benzin alıyor.
+This tank takes diesel.	Bu depo mazot alıyor.
+This tank takes jet fuel.	Bu depo jet yakıtı alıyor.
+This tank takes rocket fuel.	Bu depo roket yakıtı alıyor.
+The tanker is full.	Tanker dolu.
+The depot tank is empty. Load at the railroad.	Garajın tankı boş. Demiryolundan doldur.
+Pump it into the depot tank	Garajın tankına boşalt
+The tanker is empty. Load at the railroad.	Tanker boş. Demiryolundan doldur.
+This tank is full.	Bu depo dolu.
+Connect the hose and fill the tank	Hortumu bağla, depoyu doldur

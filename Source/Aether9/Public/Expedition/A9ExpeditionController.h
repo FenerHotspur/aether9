@@ -123,6 +123,19 @@ namespace A9Base
 	FVector MayAt();
 	double MayFacing();
 	bool MayHoodOpen();
+	FVector RidePlace(int32 i, double* Yaw = nullptr);
+	void MoveRide(int32 i, const FVector& At, double Yaw);
+	double RideSolid(const FVector& L, double Grow, int32 Skip);
+	const TArray<TPair<FVector2D, FVector2D>>& MayWalls();
+	// MAY yakıt şirketi (A9ExpeditionCompany.cpp)
+	bool DepotUp(double X, double Y, double& Up);
+	bool DepotRoof(double X, double Y);
+	bool DepotHits(double X, double Y, double Grow);
+	bool InDepot(double X, double Y);
+	bool DepotField(double A, double B, double C, double D);      // evin ekseninde bir tarla parçası garajın yerine değiyor mu
+	void DepotRim(TFunctionRef<void(double, double, double)> Add);
+	/** Müşterinin deposundaki litre; Add ile oyuncunun aldığı düşülür. */
+	double ClientStock(int32 Client, double Add = 0.0);
 	bool MayDoorOpen();
 	bool WalkOpen(double X, double Y);       // tünel ekseninde yürünebilir mi
 	FVector ToBase(const FVector& P);
@@ -297,7 +310,7 @@ class AETHER9_API AA9ExpeditionController : public AActor
 
 public:
 	/** Oyuncunun üste sürebildiği araçlar: 0 minibüs, 1 yakıt tankeri. */
-	static constexpr int32 RideCount = 9;
+	static constexpr int32 RideCount = 12;
 
 	AA9ExpeditionController();
 	virtual void BeginPlay() override;
@@ -1276,6 +1289,28 @@ private:
 	bool WalkFree(const FVector& P) const;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> MayPart;
 	bool UseBowser();
+	// ---- MAY yakıt şirketi
+	void BuildCompany();
+	void ClearCompany();
+	void TickCompany(float Dt);
+	void CompanyTruck(int32 i, float Dt, const FVector& Me);
+	void CompanyDriver(int32 i, float Dt, bool bNear);
+	void CompanySound(float Dt, const FVector& Me);
+	int32 NearBook() const;
+	void OpenBook();
+	void WriteBook();
+	void SaveCompany();
+	void LoadCompany();
+	FString CompanyText(int32 A, float B, float C);
+	/** Dolap başındaki tanker (8 MAY, 9-11 şirket) ve hortumun gideceği yer. */
+	int32 BowserAt(int32& Goal, FVector& Mouth) const;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> CompanyPart;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> CompanyDoor;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> CompanyBob[9];
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> CompanyBook[3];
+	UPROPERTY(Transient) TObjectPtr<class AA9CrewBody> CompanyMan[3];
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> CompanyVoice[3];
+	float CompanyLeft[3] = {}, CompanySave = 0.f, CompanyWrite = 0.f, CompanyRpm = 550.f, CompanyLoad = 0.f; double CompanyWas = -1.0; int32 CompanyHear = -1; bool bCompany = false;
 	FVector FuelMouth() const;
 	FString BowserUse() const;
 	FString BowserText(float Kg = 0.f);
