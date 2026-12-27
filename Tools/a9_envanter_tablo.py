@@ -27,7 +27,7 @@ for k,ad in PROJ:
         tri=say(t.get('Triangles') or t.get('NumTriangles'));lod=say(t.get('LODs'));c=d['c']
         dim=[int(q) for q in re.findall(r'\d+',t.get('Dimensions',''))[:2]];mb=round(d.get('b',0)/1048576,3)
         kor=k=='oyun' and bool(AY.search(pa));mg=bool(MAG.match(pa)) or k!='oyun';kay='UE Store / Fab' if mg else('Bizim / eklenen paketler' if k=='oyun' else ad)
-        su='oyunda yüklendi (eski harita dökümü)' if pa in goru else 'denenmedi'
+        su='oyunda yüklendi (eski harita dökümü)' if k=='oyun' and pa in goru else 'denenmedi'
         if d['x']: su='eksik kopyalanmış: aslı depoda' if mg and k=='oyun' else 'bozuk: eksik bağımlılık'
         ned=[]
         if kor: si='KEEP';ned.append('Ay/Mars/uzay: salt okunur')
