@@ -17,7 +17,7 @@ def yuzey(ad,us=False):
     if us:
         s0=m.n('TextureSample',texture=eal.load_asset(ESK+'Textures/T_DV_'+ad));kp=m.n('TextureSample',texture=ydoku('T_ES_DV%s_KP'%ad,2048,False),sampler_type=LINC);s=m.h('return float4(%s,k0.a);'%('saturate(lerp(dot(s0.rgb,float3(.3,.59,.11)).xxx,s0.rgb,1.55)*.66)' if ad=='Mahalle' else 's0.rgb*.95'),f4,s0=(s0,'RGBA'),k0=(kp,'RGBA'))
         if ad=='Garaj': kr=m.h('return float4(0.,1.,.8,1.);',f4);L2=m.h('return float4(.72+.20*vn.z,.62-.20*vn.z,0.,1.);',f4,vn=vn)
-        else: vc=m.n('VertexColor');kr=m.h('return float4(0.,v.b*v.b,smoothstep(.35,.70,v.r),1.);',f4,v=(vc,'RGB'));L2=m.h('return float4(v.rg,0.,1.);',f4,v=(vc,'RGB'))
+        else: vc=m.n('VertexColor');kr=m.h('return float4(0.,v.b*v.b,smoothstep(.35,.70,v.r),1.);',f4,v=(vc,''));L2=m.h('return float4(v.rg,0.,1.);',f4,v=(vc,''))
         S_=s;KR=kr
     else:
         u1=m.n('TextureCoordinate',coordinate_index=1);s=m.n('TextureSample',texture=eal.load_asset(ESK+'Textures/T_KB_'+ATL[ad]));kp=m.n('TextureSample',texture=KPT[ATL[ad]],sampler_type=LINC);kr=m.n('TextureSample',texture=ydoku('T_ES_%s_Kir'%ad,1024,False),sampler_type=LINC);mel.connect_material_expressions(u1,'',kr,'UVs');S_=(s,'RGBA');KR=(kr,'RGBA')
