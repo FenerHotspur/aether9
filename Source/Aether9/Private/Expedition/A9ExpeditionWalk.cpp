@@ -179,7 +179,7 @@ namespace
 	constexpr int32 RideMotor[RideN] = { 0, 1, 2, 3, 4, 0, 0, 0, 6 }, RideVoice[RideN] = { 0, 1, 2, 0, 3, 4, 3, 3, 5 };      // ses 3: kapısız, kornasız, radyosuz (traktör); 4: korna yerine dondurmacı çanı
 	constexpr double RideLow[RideN] = { 600.0, 600.0, 600.0, 600.0, 620.0, 600.0, 600.0, 600.0, 550.0 }, RideHigh[RideN] = { 3800.0, 3800.0, 2200.0, 3800.0, 2200.0, 3800.0, 2800.0, 2600.0, 2300.0 }, RideBlip[RideN] = { 900.0, 900.0, 500.0, 900.0, 900.0, 900.0, 700.0, 600.0, 450.0 }, RideGearing[RideN] = { 1.0, 1.0, 0.60, 1.0, 1.85, 1.0, 1.6, 2.0, 0.66 }, RideShift[RideN] = { 1.0, 1.0, 1.0, 1.0, 0.32, 1.0, 0.5, 0.4, 0.9 };      // devir aralığı, boşta yükseliş, dişli oranı, vites hızlarının çarpanı
 	constexpr bool RideAir[RideN] = { false, true, true, false, false, false, false, false, true };
-	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(A9Base::GarageX, A9Base::GarageY - 3.75, 0.05), FVector(68.94, 2335.14, 0.0), FVector(41.15, 468.50, 0.0), FVector(129.74, 136.24, 0.16), FVector(125.6, 131.5, 0.16), FVector(128.0, 113.2, 0.0) };   // kamyonet motor havuzunun orta bölmesinde, burnu yola; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
+	const FVector RidePark[RideN] = { VanPark, FVector(104.0, 130.6, 0.02), FVector(41.9, 47.6, 0.05), FVector(A9Base::GarageX, A9Base::GarageY - 3.75, 0.05), FVector(68.94, 2335.14, 0.0), FVector(41.15, 468.50, 0.0), FVector(127.20, 136.78, 0.16), FVector(125.6, 131.5, 0.16), FVector(128.0, 113.2, 0.0) };   // kamyonet motor havuzunun orta bölmesinde, burnu yola; tanker: helikopter pistinin yanındaki beton cepte, burnu caddeye bakar
 	const double RideParkYaw[RideN] = { VanParkYaw, 180.0, -90.0, -90.0, 250.0, 270.0, -12.0, 180.0, 90.0 };      // otobüs caddedeki durakta, burnu rampa yoluna bakar
 	FVector RideAt[RideN] = { RidePark[0], RidePark[1], RidePark[2], RidePark[3], RidePark[4], RidePark[5], RidePark[6], RidePark[7], RidePark[8] };
 	double RideYaw[RideN] = { RideParkYaw[0], RideParkYaw[1], RideParkYaw[2], RideParkYaw[3], RideParkYaw[4], RideParkYaw[5], RideParkYaw[6], RideParkYaw[7], RideParkYaw[8] };
@@ -187,7 +187,7 @@ namespace
 	constexpr double TankFull[RideN] = { 57.0, 190.0, 190.0, 68.0, 76.0, 90.0, 64.0, 30.0, 230.0 };
 	double Tank[RideN] = { 41.0, 118.0, 96.0, 12.0, 52.0, 63.0, 37.0, 21.0, 168.0 };
 	/** Azot arabası: çekicinin arkasında tek dingilli römork gibi izler. Yer: arabanın ortası; ok gözü 1,40 m önde. */
-	const FVector CartPark(126.27, 136.98, 0.16);
+	const FVector CartPark(123.73, 137.52, 0.16);
 	constexpr double CartParkYaw = -12.0, CartReach = 1.40, TugHook = 2.05;
 	FVector CartAt = CartPark;
 	double CartYaw = CartParkYaw;
@@ -494,9 +494,10 @@ void AA9ExpeditionController::DoorSound()
 	const int32 Kind = RideVoice[RideNow];
 	if (Kind == 5)
 	{
-		PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MY_KapiAc"), 0.8f);
+		const bool bWasOpen = A9Base::MayDoorOpen();
+		if (!bWasOpen) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MY_KapiAc"), 0.8f); }
 		FTimerHandle Close;
-		GetWorldTimerManager().SetTimer(Close, FTimerDelegate::CreateWeakLambda(this, [this]() { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MY_KapiKapa"), 0.95f); }), 0.95f, false);
+		GetWorldTimerManager().SetTimer(Close, FTimerDelegate::CreateWeakLambda(this, [this]() { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_MY_KapiKapa"), 0.95f); }), bWasOpen ? 0.45f : 0.95f, false);
 		return;
 	}
 	if (Kind == 3) { PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Yay_2"), 0.35f, 0.8f); return; }      // yaylı oturak
@@ -549,13 +550,13 @@ void AA9ExpeditionController::TickCooling(float Dt)
 	{
 		const bool bThis = bRun && i == RideNow;
 		const float Was = MetalHeat[i], Want = bThis ? 170.f + 390.f * MotorLoad : 0.f;
-		MetalHeat[i] += (Want - Was) * FMath::Min(Dt / (bThis ? 70.f : 165.f), 1.f);
+		MetalHeat[i] += (Want - Was) * FMath::Min(Dt / (bThis ? 70.f : i == May && A9Base::MayHoodOpen() ? 105.f : 165.f), 1.f);
 		if (bThis || MetalHeat[i] < 6.f || !bWalk || WhichRoom() >= 0) { continue; }
 		const double Far = FVector::Dist2D(Me, bDriving && i == RideNow ? VanAt : RideAt[i] + FRotator(0.0, RideYaw[i], 0.0).RotateVector(FVector(-0.4, 0.0, 0.0)));
 		if (Far > 16.0) { continue; }
 		const float Rate = (Was - MetalHeat[i]) / FMath::Max(Dt, 0.0001f) * (i == May ? 0.85f : 0.45f);
 		if (FMath::FRand() > Rate * Dt) { continue; }
-		const float Loud = static_cast<float>((i == May ? 0.62 : 0.40) / (1.0 + Far * Far / 14.0)) * FMath::FRandRange(0.45f, 1.f);
+		const float Loud = static_cast<float>((i == May ? (A9Base::MayHoodOpen() ? 0.85 : 0.62) : 0.40) / (1.0 + Far * Far / 14.0)) * FMath::FRandRange(0.45f, 1.f);
 		const FString Tick = FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_MY_Tik_%d"), FMath::RandRange(1, 8));
 		const float Tone = FMath::FRandRange(0.88f, 1.10f);
 		PlayOne(*Tick, Loud, Tone);
@@ -687,6 +688,7 @@ void AA9ExpeditionController::LeaveVan()
 	if (Van) { Van->SetVisibility(true, false); }
 	StopMotor(true);
 	DoorSound();
+	if (RideNow == May) { LeaveMayDoor(); }
 	const FRideSpec& R = Rides[RideNow];
 	for (const FVector& Side : { FVector(R.Eye.X, R.Door * (R.Half + 0.78), 0.0), FVector(R.Eye.X, -R.Door * (R.Half + 0.78), 0.0), FVector(R.Nose + 0.9, 0.0, 0.0), FVector(-R.Tail - 0.95, 0.0, 0.0) })
 	{
@@ -1098,6 +1100,7 @@ void AA9ExpeditionController::PoseTractor(double Steer)
 	}
 }
 
+bool AA9ExpeditionController::WalkFree(const FVector& P) const { return Allowed(P, LiftSide); }
 bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 0; }
 bool AA9ExpeditionController::NearBike() const { return bWalk && LiftSide < -1 && !bDriving && !bCrane && AtBike(ToTunnel(WalkAt)); }
 bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::Walled(L.X, L.Y, 0.20) && !A9Base::Walled(BikeNow.X, BikeNow.Y, 0.20) && !A9Base::Walled(MotoNow.X, MotoNow.Y, 0.20)) { return false; } if (A9Base::InHome(L.X, L.Y)) { return A9Base::HomeFree(L.X, L.Y, 0.25) && !InAnyRide(L, 0.22) && TrafficAt(L, 0.20) == INDEX_NONE; } if (A9Base::InTrail(L.X, L.Y)) { return A9Base::TrailFree(L.X, L.Y, 0.25); } if (A9Base::InRail(L.X, L.Y)) { return A9Base::RailFree(L.X, L.Y, 0.25); } if (A9Base::InSilo(L.X, L.Y)) { return A9Base::SiloFree(L.X, L.Y, 0.25) && A9Base::SiloUp(L.X, L.Y) < A9Base::SiloFloor + 0.12; } return L.X > 1.2 && (InYard(L) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
@@ -1589,6 +1592,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	TickCargo(Dt);
 	TickChain(Dt, LiftSide < -1 && !IsMenuUp() && NearChain() && NearYard() < 0 && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
 	TickWeld(Dt);
+	TickMayDoors(Dt);
 	TickPaint(Dt);
 	TickCooling(Dt);
 	TickMay(Dt);
@@ -1864,6 +1868,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			const FVector Box = FromTunnel(CabinetAt) - WalkAt;
 			if (const FString Own = OpenUse(); !Own.IsEmpty()) { Use = Own; }
 			else if (const FString Can = PaintUse(); !Can.IsEmpty()) { Use = Can; }
+			else if (const FString Hood = MayHoodUse(); !Hood.IsEmpty()) { Use = Hood; }
 			else if (const FString Fuel = BowserUse(); !Fuel.IsEmpty()) { Use = Fuel; }
 			else if (NearWeld() >= 0) { Use = WeldHint(); }
 			else if (NearPump()) { Use = TEXT("Hold: fill the tank"); }
@@ -1912,8 +1917,9 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	if (LiftSide == -1 && WalkFall == 0.f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && FVector::Dist2D(WalkAt, AlarmPost) >= 1.7 && FVector::Dist2D(WalkAt, FVector(-9.2, -19.6, Deck)) < 1.6) { BackToBase(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !PaintUse().IsEmpty() && UsePaint()) { bPaintHeld = PaintAim() >= 0; return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearWeld() >= 0) { UseWeld(); return; }
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && UseMayHood()) { return; }
 	if (LiftSide < -1 && NearBowser() && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && UseBowser()) { return; }
-	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !NearPump() && RideDoor(ToTunnel(WalkAt)) >= 0) { EnterVan(RideDoor(ToTunnel(WalkAt))); return; }
+	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !NearPump() && RideDoor(ToTunnel(WalkAt)) >= 0) { if (RideDoor(ToTunnel(WalkAt)) == May) { OpenMayDoor(); } else { EnterVan(RideDoor(ToTunnel(WalkAt))); } return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtMoto(ToTunnel(WalkAt))) { EnterMoto(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtBike(ToTunnel(WalkAt))) { EnterBike(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && AtHeli(ToTunnel(WalkAt))) { EnterHeli(); return; }

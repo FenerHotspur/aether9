@@ -122,6 +122,8 @@ namespace A9Base
 	/** MAY'ın şu anki yeri ve yönü (sürülürken de). */
 	FVector MayAt();
 	double MayFacing();
+	bool MayHoodOpen();
+	bool MayDoorOpen();
 	bool WalkOpen(double X, double Y);       // tünel ekseninde yürünebilir mi
 	FVector ToBase(const FVector& P);
 	FVector FromBase(const FVector& L);
@@ -1263,6 +1265,15 @@ private:
 	void ClearBowser();
 	void StopBowser(const TCHAR* Why);
 	bool NearBowser() const;
+	void TickMayDoors(float Dt);
+	int32 MayHoodAim() const;
+	bool MayHoodOpenOn(bool bLeft) const;
+	FString MayHoodUse() const;
+	bool UseMayHood();
+	void OpenMayDoor();
+	void LeaveMayDoor();
+	bool WalkFree(const FVector& P) const;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> MayPart;
 	bool UseBowser();
 	FVector FuelMouth() const;
 	FString BowserUse() const;

@@ -250,6 +250,7 @@ for s in(1,-1):
 
 exec(open(R+'Tools/a9_may_ic.py',encoding='utf-8').read())
 DIS_N=len(PAR);ic_kur();DR=direksiyon();VT=vites()
+exec(open(R+'Tools/a9_may_acilir.py',encoding='utf-8').read())
 # ================================================= UV
 def iz(ad,c):
     if ad=='yan': return bol2('yan',(565.5-c.x*PX-450)*4,(807.5-c.z*PX-400)*4)
@@ -265,7 +266,7 @@ for o in PAR:
             for i in f.loop_indices: c=me.vertices[me.loops[i].vertex_index].co;a_=[(c[q]-bb[0][q])/d_[q] for q in range(3)];l.data[i].uv=ibol(*h(c,f.normal)) if h else ibol(r_,a_[0] if abs(f.normal.x)<.7 else a_[1],a_[2] if abs(f.normal.z)<.7 else a_[1])
         me.materials.clear();me.materials.append(IC);continue
     for f in me.polygons:
-        n=f.normal;m=f.center;ic=o is KAB and (m.x+1.15)*n.x*.9+m.y*n.y+(m.z-1.85)*n.z<0 and m.z>1.0
+        n=f.normal;m=f.center;ic=o in KABS and (m.x+1.15)*n.x*.9+m.y*n.y+(m.z-1.85)*n.z<0 and m.z>1.0
         if r_=='boya': k='yan' if abs(n.y)>.52 else 'on' if n.x>.45 and m.x>-.9 else 'boya'
         if r_=='boya' and abs(m.y)>.5 and .30<m.x<.67 and n.x>.12 and 1.38<m.z<1.90 and o.name[:1]=='g': k='on' if n.x>.50 else 'boya'
         if r_=='boya': pass
@@ -308,8 +309,15 @@ def birlik(L,ad,suz=None,yaz=True):
 birlik(DR,'SM_DV_Direksiyon9');birlik(VT,'SM_DV_Vites9')
 for o in DR: o.data.transform(MX.Translation((-.90,.405,1.777))@MX.Rotation(math.radians(28),4,'Y'))
 for o in VT: o.data.transform(MX.Translation((-.90,0,1.21)))
-TEK=set(id(o) for o in DR+VT)
+TEK=set(id(o) for o in DR+VT+MOT)
 birlik([o for o in PAR if o not in CAMLAR and id(o) not in TEK and o['renk'] not in('lastik','LtekO','LtekA','jant')],'SM_DV_Kabin9',lambda c,o:c.x<-1.80 or (c.z<.95 and o['renk'][:2]!='i_'))
+if 'bak' not in sys.argv: acilir_yaz()
+if 'acik' in sys.argv:      # sınama resmi: kapılar ve kapaklar açık
+    from mathutils import Matrix as M_
+    for o in PAR:
+        g_=GRUP.get(o.name)
+        if g_: s=g_[1];c_=(-.575,s*.950,0) if g_[0]=='Kapi' else (0,s*.945,1.792);o.data.transform(M_.Translation(c_)@M_.Rotation(math.radians(-s*62 if g_[0]=='Kapi' else s*138),4,'Z' if g_[0]=='Kapi' else 'X')@M_.Translation([-q for q in c_]))
+AYRI=set() if 'bak' in sys.argv else set(GRUP);PAR=[o for o in PAR if o.name not in AYRI]
 bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in PAR];bpy.context.view_layer.objects.active=PAR[0];bpy.ops.object.join();o=bpy.context.object;o.name=o.data.name='SM_DV_May'
 for f in o.data.polygons: f.use_smooth=True
 b=bmesh.new();b.from_mesh(o.data);[e.__setattr__('smooth',e.calc_face_angle(0)<.62) for e in b.edges];b.to_mesh(o.data);b.free()
@@ -322,7 +330,8 @@ if 'bak' in sys.argv:
     bpy.ops.mesh.primitive_plane_add(size=80);z=bpy.context.object;zm=bpy.data.materials.new('z');zm.use_nodes=True;zm.node_tree.nodes['Principled BSDF'].inputs[0].default_value=(.62,.62,.61,1);z.data.materials.append(zm)
     c=bpy.data.cameras.new('c');q=bpy.data.objects.new('c',c);sc.collection.objects.link(q);sc.camera=q;c.clip_start=.05
     sc.render.engine='CYCLES';sc.cycles.samples=20 if 'ic' in sys.argv else 16;sc.cycles.use_denoising=True;sc.render.resolution_x=1200;sc.render.resolution_y=620;sc.view_settings.view_transform='Standard';S_=[]
-    for i,(e,h_,mm) in enumerate((((5.6,-6.2,2.0),(-2.6,0,1.35),42),((-2.75,12.5,1.45),(-2.75,0,1.45),52),((8.5,0,1.6),(0,0,1.45),60),((-1.4,4.0,1.6),(-2.2,1.0,1.15),40),((-10.5,4.2,2.6),(-3.6,0,1.4),42),((-1.26,.405,2.24),(-.55,.30,1.98),17),((-1.45,.62,2.30),(-.75,-.25,1.50),15))):
+    for i,(e,h_,mm) in enumerate((((5.6,-6.2,2.0),(-2.6,0,1.35),42),((-2.75,12.5,1.45),(-2.75,0,1.45),52),((8.5,0,1.6),(0,0,1.45),60),((-1.4,4.0,1.6),(-2.2,1.0,1.15),40),((-10.5,4.2,2.6),(-3.6,0,1.4),42),((-1.26,.405,2.24),(-.55,.30,1.98),17),((-1.45,.62,2.30),(-.75,-.25,1.50),15),((.9,2.6,2.15),(.05,.3,1.55),40),((.7,-2.6,2.15),(.05,-.3,1.55),40),((-2.9,2.9,1.70),(-1.0,1.1,1.55),34),((-1.45,3.2,1.75),(-.85,1.2,1.6),40))):
+        if 'acik' in sys.argv and i<7: continue
         if 'ic' in sys.argv and i<5: continue
         q.location=e;q.rotation_euler=(Vector(h_)-Vector(e)).to_track_quat('-Z','Y').to_euler();c.lens=mm;sc.render.filepath='/tmp/x/_m%d.png'%i;bpy.ops.render.render(write_still=True)
     print('resimler /tmp/x/_m*.png');sys.exit()

@@ -6274,3 +6274,6 @@ Hold: sand the paint off	Hold: slib malingen af
 Hold: spray	Hold: sprøjt
 Fuel the helicopter	Tank helikopteren op
 Close the valve	Luk ventilen
+Open the hood	Åbn motorhjelmen
+Close the hood	Luk motorhjelmen
+Drive MAY	Kør MAY
