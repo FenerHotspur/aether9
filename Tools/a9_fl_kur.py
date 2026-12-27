@@ -1,5 +1,5 @@
 # YENİ EARTH BASE haritasını kurar: /Game/Florida/Maps/L_A9_Florida (World Partition). Eski haritalara dokunmaz.
-#   UnrealEditor.exe Aether9.uproject -ExecutePythonScript="Tools/a9_fl_kur.py"      Rapor: Saved/A9_FL_Kur.json
+#   UnrealEditor.exe Aether9.uproject -ExecCmds="py C:/.../Tools/a9_fl_kur.py"      (-ExecutePythonScript KULLANMA: betik bitince düzenleyiciyi kapatır, adımlar yarıda kalır)      Rapor: Saved/A9_FL_Kur.json
 import unreal,traceback
 # KORUMA (sahibin kuralı, 27 Aralık 2026 14:25): Ay ve Mars salt okunur. Bu betik yalnız /Game/Florida altına yazar; eski kurucuları çalıştırmaz, eski haritayı açmaz.
 _p=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_e=open(_p+'Tools/a9_er_kur.py',encoding='utf-8').read()
@@ -70,16 +70,21 @@ def kur2():
     for r,x,y,yaw in((3,50.5,-206.,-90.),(0,50.5,-222.,-90.),(8,50.8,-240.,-90.)):
         a=ea.spawn_actor_from_class(unreal.A9Car,unreal.Vector(x*100.,y*100.,150.),unreal.Rotator(0.,0.,yaw));a.set_editor_property('ride',r);a.set_actor_label('Arac_%d'%r)
     ws=ue.get_editor_world().get_world_settings();ws.set_editor_property('default_game_mode',unreal.A9FloridaMode);ws.set_editor_property('force_no_precomputed_lighting',True);ws.set_editor_property('kill_z',-100000.)
+def arazi_var(): return any(isinstance(a,unreal.LandscapeStreamingProxy) for a in ea.get_all_level_actors())
 def tik(dt):
     try:
-        D['bek']-=dt
+        D['bek']-=min(dt,.1)      # uzun bir karede adımlar üst üste binmesin
         if D['bek']>0: return
+        if D['faz']==1 and not arazi_var():
+            D['say']=D.get('say',0)+1;D['bek']=1.
+            if D['say']>240: raise RuntimeError('arazi kurulmadi')
+            return
         f=D['faz'];D['faz']+=1;R['faz']=f;kaydet()
         if f==0: kur1();D['bek']=12.
         elif f==1: kur2();D['bek']=8.
         elif f==2: 
             K_=[x for x in list(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())+list(unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages())];ic=[x for x in K_ if '/Florida/' in str(x.get_path_name())];R['dokunulmayan']=[str(x.get_path_name()) for x in K_ if x not in ic][:40]      # Florida dışındaki kirli paket KAYDEDİLMEZ
             R['kayit']=bool(unreal.EditorLoadingAndSavingUtils.save_packages(ic,True));R['kaydedilen']=len(ic);D['bek']=6.
-        elif f==3: R['kirli']=[str(x.get_name()) for x in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()][:9];R['aktor']=len(ea.get_all_level_actors());R['bitti']=True;kaydet();unreal.unregister_slate_post_tick_callback(HH);unreal.SystemLibrary.quit_editor()
+        elif f==3: R['kirli']=[str(x.get_name()) for x in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()][:9];R['aktor']=len(ea.get_all_level_actors());R['arazi_parca']=sum(isinstance(a,unreal.LandscapeStreamingProxy) for a in ea.get_all_level_actors());R['bitti']=True;kaydet();unreal.unregister_slate_post_tick_callback(HH);unreal.SystemLibrary.quit_editor()
     except Exception: R['hata'].append(traceback.format_exc()[-1500:]);kaydet();unreal.unregister_slate_post_tick_callback(HH);unreal.SystemLibrary.quit_editor()
 HH=unreal.register_slate_post_tick_callback(tik)

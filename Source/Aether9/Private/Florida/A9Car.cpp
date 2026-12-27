@@ -205,6 +205,7 @@ void AA9Car::Tick(float Dt)
 	}
 	if (Driver)
 	{
+		if (!Body->IsAnyRigidBodyAwake()) { Body->WakeAllRigidBodies(); }      // duran araç fizikte uyur; uyuyan cisme çekiş kuvveti işlemez
 		if (!Stick.IsNearlyZero()) { LookYaw = FMath::Clamp(LookYaw + static_cast<float>(Stick.X) * 120.f * Dt, -150.f, 150.f); LookPitch = FMath::Clamp(LookPitch + static_cast<float>(Stick.Y) * 80.f * Dt, -60.f, 60.f); Stick = FVector2D::ZeroVector; }
 		else if (FMath::Abs(SeenV.load()) > 3.0) { LookYaw = FMath::FInterpTo(LookYaw, 0.f, Dt, 1.1f); LookPitch = FMath::FInterpTo(LookPitch, -4.f, Dt, 1.1f); }      // giderken bakış yola döner
 		Eye->SetRelativeRotation(FRotator(LookPitch, LookYaw, 0.f));

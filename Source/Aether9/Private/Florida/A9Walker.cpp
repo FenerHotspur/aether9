@@ -7,7 +7,10 @@
 #include "Components/StaticMeshComponent.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Engine/OverlapResult.h"
+#include "Engine/GameViewportClient.h"
 #include "Engine/StaticMesh.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "UObject/UObjectHash.h"
 #include "InputCoreTypes.h"
 #include "Materials/MaterialInterface.h"
 #include "Engine/World.h"
@@ -275,6 +278,27 @@ void AA9Door::Tick(float Dt)
 // Dünya
 // ---------------------------------------------------------------------------
 
+// Ay ve Mars'ın dünya sistemleri (Dünya küresi, uzay güneşi, gemi, iniş rehberi ...) Florida'da kurulmaz. O sistemlerin koduna dokunulmaz:
+// Florida haritası yüklenirken sınıfları "soyut" sayılır, yükleme bitince bayrak geri alınır. Öteki haritalarda hiçbir şey değişmez.
+namespace
+{
+	TArray<UClass*> Hushed;
+	void HushOff() { for (UClass* C : Hushed) { C->ClassFlags &= ~CLASS_Abstract; } Hushed.Reset(); }
+	void HushOn(const FWorldContext&, const FString& Map)
+	{
+		HushOff();
+		if (!Map.Contains(TEXT("L_A9_Florida"))) { return; }
+		TArray<UClass*> All; GetDerivedClasses(UWorldSubsystem::StaticClass(), All, true);
+		for (UClass* C : All)
+		{
+			if (C->HasAnyClassFlags(CLASS_Abstract) || !C->GetOutermost()->GetName().Equals(TEXT("/Script/Aether9"))) { continue; }
+			C->ClassFlags |= CLASS_Abstract; Hushed.Add(C);
+		}
+		UE_LOG(LogA9Florida, Display, TEXT("[A9] FLORIDA: %d uzay sistemi bu haritada kurulmuyor"), Hushed.Num());
+	}
+	struct FHush { FHush() { FCoreUObjectDelegates::PreLoadMapWithContext.AddStatic(&HushOn); FCoreUObjectDelegates::PostLoadMapWithWorld.AddLambda([](UWorld*) { HushOff(); }); } } HushNow;
+}
+
 AA9FloridaMode::AA9FloridaMode()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -287,6 +311,7 @@ void AA9FloridaMode::BeginPlay()
 {
 	Super::BeginPlay();
 	UE_LOG(LogA9Florida, Display, TEXT("[A9] FLORIDA: yeni dünya açıldı, %s"), *GetWorld()->GetOutermost()->GetName());
+	if (UGameViewportClient* V = GetWorld()->GetGameViewport()) { if (V->bDisableWorldRendering) { UE_LOG(LogA9Florida, Warning, TEXT("[A9] FLORIDA: görüntü kapalıydı, açıldı")); } V->bDisableWorldRendering = false; }
 	// Gök: eski dünyanın öğle kubbesi (M_EV_Gok), oyuncuyla gider.
 	Sky = NewObject<UStaticMeshComponent>(this, TEXT("Gok"));
 	Sky->SetMobility(EComponentMobility::Movable);
