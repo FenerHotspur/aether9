@@ -49,8 +49,10 @@ namespace
 	const FFutPlant FutPlants[] = {
 		{ TEXT("Flora/Trees/SM_Elm10"), 200, -4.6, -8.78, 20.0, 0.82, 0.26 }, { TEXT("Flora/Trees/SM_Maple10"), 100, -4.6, -8.78, 140.0, 0.66, 0.24 }, { TEXT("Flora/Trees/SM_Elm12"), 200, -3.0, 16.5, 80.0, 0.80, 0.34 },
 		{ TEXT("Flora/Trees/SM_WeepingWillow01"), 100, 2.0, 7.0, 40.0, 0.72, 0.36 }, { TEXT("Flora/Trees/SM_Elm09"), 100, -8.0, 14.0, 10.0, 0.95, 0.26 }, { TEXT("Flora/Trees/SM_Maple11"), 200, 10.2, 13.5, 200.0, 0.72, 0.28 },
-		{ TEXT("Flora/Bushs/SM_Bush2_02"), 200, -6.3, -0.95, 0.0, 0.62, 0.45 }, { TEXT("Flora/Bushs/SM_Bush2_02"), 200, -5.0, -0.95, 130.0, 0.56, 0.45 }, { TEXT("Flora/Bushs/SM_Bush1_03"), 200, 3.9, -1.7, 60.0, 0.42, 0.35 }, { TEXT("Flora/Bushs/SM_Bush4_03"), 200, -7.7, 1.6, 30.0, 0.80, 0.50 },
+		{ TEXT("Flora/Bushs/SM_Bush2_02"), 200, -6.3, -0.95, 0.0, 0.62, 0.45 }, { TEXT("Flora/Bushs/SM_Bush2_02"), 200, -5.0, -0.95, 130.0, 0.56, 0.45 }, { TEXT("Flora/Bushs/SM_Bush4_03"), 200, -7.7, 1.6, 30.0, 0.80, 0.50 },
 		{ TEXT("Flora/Bushs/SM_Bush5_01"), 100, -6.0, 2.0, 15.0, 0.80, 0.70 }, { TEXT("Flora/Bushs/SM_Bush4_03"), 100, 6.6, 1.2, 75.0, 0.95, 0.60 }, { TEXT("Flora/Bushs/SM_Bush1_03"), 100, 8.0, 3.0, 5.0, 0.70, 0.60 },
+		{ TEXT("SM_FB_Hurma1"), 200, 9.9, -3.0, 0.0, 1.30, 0.30 }, { TEXT("SM_FB_Hurma3"), 200, -9.6, 3.0, 90.0, 1.15, 0.28 }, { TEXT("SM_FB_Hurma2"), 100, 9.0, -3.4, 40.0, 1.40, 0.30 }, { TEXT("SM_FB_Hurma3"), 100, 10.6, -1.2, 160.0, 1.05, 0.28 },
+		{ TEXT("SM_FB_Yelpaze1"), 200, 3.95, -1.05, 0.0, 0.70, 0.30 }, { TEXT("SM_FB_Yelpaze2"), 200, -8.2, -0.6, 70.0, 0.80, 0.40 }, { TEXT("SM_FB_Yelpaze1"), 100, 8.0, -4.4, 20.0, 0.85, 0.40 }, { TEXT("SM_FB_Aleks1"), 200, -3.95, -1.05, 10.0, 0.95, 0.20 }, { TEXT("SM_FB_Aleks1"), 100, 9.8, -4.6, 200.0, 1.10, 0.25 },
 		{ TEXT("Props/SM_Bench01_1"), 100, -1.2, -5.6, 0.0, 1.0, 0.75 }, { TEXT("Props/SM_LampPost01"), -1, 10.4, -8.95, 0.0, 1.0, 0.14 } };
 	bool FutHas(const FFutPlant& P, const FFutLot& L) { return P.Lot == -1 || (P.Lot == 100 && !L.bHouse) || (P.Lot == 200 && L.bHouse); }
 	bool InFuture(const FVector2D& H) { return H.X > FutX0 && H.X < FutX1 && H.Y > 8.0 && H.Y < FutY1; }
@@ -79,7 +81,7 @@ namespace A9Base
 		if (InFuture(H))
 		{
 			const double W = FMath::Abs(H.X - FutMid);      // sokağın ortasından uzaklık: asfalt, bordür, çim şeridi, kaldırım, bahçe
-			const double Up = W < 3.3 ? 0.015 - 0.07 * FMath::Square(W / 3.3) : W < 3.75 ? -0.055 : W < 4.0 ? 0.11 : W < 5.3 ? 0.09 : W < 6.8 ? 0.11 : 0.09;
+			const double Up = W < 3.3 ? 0.055 - 0.07 * FMath::Square(W / 3.3) : W < 3.75 ? -0.015 : W < 4.0 ? 0.15 : W < 5.3 ? 0.13 : W < 6.8 ? 0.15 : 0.13;
 			return HomeRaise + FMath::Lerp(HomeProfile(H.Y), Up, FMath::Clamp((H.Y - 8.0) / 6.0, 0.0, 1.0));
 		}
 		if (H.X < HomeYard) { return HomeRaise + HomeProfile(FMath::Abs(H.Y)); }
@@ -180,8 +182,8 @@ void AA9ExpeditionController::BuildHome()
 	for (const FFutLot& L : FutLots)
 	{
 		// İki yanın sokak parçası ortada üst üste biner: şehir yanı 1,2 cm aşağıdadır, titreme olmaz.
-		const FTransform T = HomePlace(FutMid + L.Side * FutFront, FutFirst + L.Row * FutStep, -90.0 * L.Side, 0.22 - (L.Side < 0.0 ? 0.012 : 0.0));
-		HomePart.Add(AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KB_FcYol"), Tunnel, T, false));
+		const FTransform T = HomePlace(FutMid + L.Side * FutFront, FutFirst + L.Row * FutStep, -90.0 * L.Side, 0.26 - (L.Side < 0.0 ? 0.012 : 0.0));
+		if (UStaticMeshComponent* Y = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KB_FcYol"), Tunnel, T, false)) { for (int32 k = 0; k < 3; ++k) { Y->SetCustomPrimitiveDataFloat(k, L.Paint[k]); } HomePart.Add(Y); }      // posta kutusu evin boyasındadır
 		if (L.Side < 0.0 && L.Row == 0) { HomePart.Add(AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KB_FcLevha"), Tunnel, T, true)); }      // tanıtım levhası yalnız sokağın başında
 		if (!L.bHouse) { continue; }
 		UStaticMeshComponent* C = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KB_FcEv"), Tunnel, T, true);
@@ -190,7 +192,7 @@ void AA9ExpeditionController::BuildHome()
 	for (const FFutPlant& P : FutPlants)
 	{
 		UHierarchicalInstancedStaticMeshComponent* C = NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
-		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/CityPark/Meshes/%s.%s"), P.Mesh, *FPaths::GetCleanFilename(P.Mesh)), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("%s%s.%s"), FCString::Strchr(P.Mesh, TEXT('/')) ? TEXT("/Game/CityPark/Meshes/") : TEXT("/Game/Aether9/EarthSide/Meshes/"), P.Mesh, *FPaths::GetCleanFilename(P.Mesh)), nullptr, LOAD_NoWarn | LOAD_Quiet);
 		if (!M) { UE_LOG(LogA9Home, Error, TEXT("[A9] EKSIK VARLIK: CityPark/%s"), P.Mesh); C->MarkAsGarbage(); continue; }
 		C->SetMobility(EComponentMobility::Movable);
 		C->SetStaticMesh(M);
@@ -199,7 +201,7 @@ void AA9ExpeditionController::BuildHome()
 		C->SetCastShadow(true);
 		C->bReceivesDecals = false;
 		C->SetLightingChannels(true, true, false);
-		C->SetCullDistances(0, FCString::Strstr(P.Mesh, TEXT("Trees")) ? 60000 : 12000);
+		C->SetCullDistances(0, FCString::Strstr(P.Mesh, TEXT("Trees")) || FCString::Strstr(P.Mesh, TEXT("Hurma")) ? 60000 : 12000);
 		C->RegisterComponent();
 		TArray<FTransform> At;
 		for (int32 i = 0; i < UE_ARRAY_COUNT(FutLots); ++i)
@@ -208,7 +210,7 @@ void AA9ExpeditionController::BuildHome()
 			if (!FutHas(P, L)) { continue; }
 			// Parselden parsele boyu ve dönüşü değişir: aynı ağaç sıraya dizilmiş görünmez.
 			const double Mix = FMath::Frac(FMath::Sin(i * 12.9898 + P.X * 4.1) * 43758.5453);
-			FTransform T = HomePlace(FutMid + L.Side * (FutFront + P.Y), FutFirst + L.Row * FutStep - L.Side * P.X, -90.0 * L.Side + P.Yaw + (P.Trunk > 0.2 && P.Trunk < 0.7 ? 360.0 * Mix : 0.0), P.Y < -8.2 ? 0.09 : 0.08);
+			FTransform T = HomePlace(FutMid + L.Side * (FutFront + P.Y), FutFirst + L.Row * FutStep - L.Side * P.X, -90.0 * L.Side + P.Yaw + (P.Trunk > 0.2 && P.Trunk < 0.7 ? 360.0 * Mix : 0.0), P.Y < -8.2 ? 0.13 : 0.12);
 			T.SetScale3D(FVector(P.Size * (P.Trunk > 0.2 && P.Trunk < 0.7 ? 0.88 + 0.26 * Mix : 1.0)));
 			At.Add(T);
 		}
