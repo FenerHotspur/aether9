@@ -66,3 +66,7 @@ Aslı bilgisayarda: `Documentation/El_Kitaplari/Aether9_UE5_AAA_Masterclass.md`.
 | Sesin sertliği çarpma hızı ve kütleden; ayak sesi yüzeyden | Var (kendi kodumuz) | aynen |
 | Steam Audio (Apache 2.0), Game Animation Sample, Megascans (yeniden ücretsiz) | Hiçbiri indirilmedi | İndirmeden önce ad, kaynak ve boyut sahibe yazılır; Connie ve Bakkal için aday |
 | Kendi kendini denetleyen araç yalnız okur, önerir | Sahibin eski kuralıyla aynı | aynen |
+
+## Çakışan yüzeyler (27 Aralık 2026, sahibin gördüğü parlayan lokanta zemini)
+Belirti: zemin kendi kendine, aralıklarla parlar ve söner; pişmiş ışığı kapkaradır. Sebep: iki yüzey aynı düzlemde ve üst üste (lokantada iç zemin ile dış kabuğun taban levhası, 64,8 m2, z = 0).
+Kural: bir binanın içi ve kabuğu Unreal'a gitmeden önce birlikte `python3 Tools/a9_cakisma.py iç.fbx kabuk.fbx yer.fbx` ile denetlenir. Farklı iki dosya arasında çakışma kalırsa bina gönderilmez. Araç eski hatayı buldu (64,8 m2), düzeltilmiş kabukta iki dosya arası çakışma yok.
