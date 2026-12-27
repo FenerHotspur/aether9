@@ -5,7 +5,7 @@ Koordinat: Unreal metre (X doğu, Y güney). Dizi koordinatı = X+700, Y+1500.
 
 | Yer | Merkez (X, Y) | Neden orası | Dayanak | Aşama |
 |---|---|---|---|---|
-| Oyuncunun evi | 700, 74 | Kasabanın doğusunda, sahile 200 m; iki sokak arasında boş parseller | 1976'da boş, tek tük ağaçlı parsel | 4 |
+| Oyuncunun evi | 700, 102,6 | Kasabanın doğusunda, sahile 200 m; iki sokak arasında boş parseller | 1976'da boş, tek tük ağaçlı parsel | 4 |
 | Kasaba çarşısı | 45…540, 30…70 | A1A ile sahil arasındaki ana cadde | gerçek cadde | 5 |
 | Moteller, okul | 30…190, 190; 620, 435 | bina izleri haritada | 1976 bina izleri | 5 |
 | Karavan parkı | 160…930, -300 | sekiz biçimli iki ilmek | gerçek | 5 |
