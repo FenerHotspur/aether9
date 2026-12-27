@@ -138,7 +138,7 @@ def _():
         if ad=='Isik': t.set_editor_property('compression_settings',TC.TC_VECTOR_DISPLACEMENTMAP)      # dört ayrı ışık bir arada: BC7 karanlık odayı lekeliyordu; sıkıştırmasız 8 bit, 21 MB
         eal.save_loaded_asset(t,False);D2[ad]=t
     LIN=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1
-    global ic_mal
+    global ic_mal,ic_mal2
     def ic_mal(ad_,kl_,D2,la_,ek_):      # içi pişmiş oda malzemesi: ev ve kasabanın binaları ortak kullanır
         m=MatF(ad_,kl_);s=m.n('TextureSample',texture=D2['Esya']);u1=m.n('TextureCoordinate',coordinate_index=1);L=m.n('TextureSample',texture=D2['Isik'],sampler_type=LIN);mel.connect_material_expressions(u1,'',L,'UVs');vg=m.n('VertexNormalWS');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS')
         vp=lambda ad,v=(0.,0.,0.,0.):m.n('VectorParameter',parameter_name=ad,default_value=unreal.LinearColor(*v));ey,en,la,ic=vp('EvYer'),vp('EvYon',(1.,0.,0.,0.)),vp('Lamba'),vp('Ic');l5=m.n('ScalarParameter',parameter_name='Lamba5',default_value=0.)
