@@ -164,7 +164,7 @@ bool AA9ExpeditionController::UseOpen()
 	{
 		Op.bCoffee = true;
 		PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_OP_Kahve"), 0.6f);
-		const FVector A = FromHome(9.02, -2.62);
+		const FVector A = FromHome(8.90, -2.88);
 		OpenCup = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_SL_Kupa"), Tunnel, FTransform(FRotator(0.0, 60.0, 0.0), FVector(A.X, -A.Y, 1.70) * 100.0), false);
 		if (OpenCup) { OpenCup->SetLightingChannels(false, true, false); OpenCup->SetCustomPrimitiveDataFloat(0, 0.9f); OpenCup->SetCustomPrimitiveDataFloat(1, 0.f); }
 		Op.Wait = 4.4f;
