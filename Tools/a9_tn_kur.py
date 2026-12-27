@@ -203,7 +203,11 @@ def _():
     m.cik(m.h('return float3(.27,.28,.27)*lerp(float3(1.25,1.18,1.02),float3(.050,.060,.095),Safak.x)*Nit.x;',s=(s,'RGBA'),mp=('Nit','Safak')),'MP_EMISSIVE_COLOR');m.cik(m.h('return s.a;',M1,s=(s,'RGBA')),'MP_OPACITY');m.bit()
     # yumuşak gölgeler: saydam kara. Çarpan (MODULATE) karışımı bu projede ekrana hiç düşmüyordu (27 Aralık'ta oyunda görüldü).
     for ad,kod in(('M_TN_Golge','float2 d=abs(uv-.5)*2.;float a=(1.-smoothstep(.40,.98,d.x))*(1.-smoothstep(.22,.96,d.y));return .80*a*a*(3.-2.*a);'),('M_TN_Temas','float a=saturate(1.-length(uv-.5)*2.);return .62*a*a*(3.-2.*a);')):
-        m=Mat(ad,'Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);uv=m.n('TextureCoordinate');m.cik(m.h('return float3(.0,.0,.0)*uv.x;',uv=uv),'MP_EMISSIVE_COLOR');m.cik(m.h(kod,M1,uv=uv),'MP_OPACITY');m.bit()
+        m=Mat(ad,'Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True)
+        try: m.m.set_editor_property('translucency_pass',unreal.MaterialTranslucencyPass.MTP_BEFORE_DOF);m.iz.append('oncesi')
+        except Exception as h_: R['hata'].append('saydamlik gecisi: %s'%h_)
+        uv=m.n('TextureCoordinate');m.cik(m.h('return float3(.0,.0,.0)*uv.x;',uv=uv),'MP_EMISSIVE_COLOR');m.cik(m.h(kod,M1,uv=uv),'MP_OPACITY');m.bit()
+    m=Mat('M_TN_Deney','Materials',shading_model=unreal.MaterialShadingModel.MSM_UNLIT,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,two_sided=True);uv=m.n('TextureCoordinate');m.cik(m.h('return float3(.2,.0,.0)*Nit.x*step(uv.x,.5);',uv=uv,mp=('Nit',)),'MP_EMISSIVE_COLOR');m.cik(m.h('return .9*step(.1,uv.y);',M1,uv=uv),'MP_OPACITY');m.bit()
 @adim('Saha')
 def _():
     # tünel ağzındaki çimenlik (yalnız bu sahnede): kıyısı titrek örtüyle zemine karışır; saha zemininin camsı parlaması kapanır

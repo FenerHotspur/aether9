@@ -201,7 +201,7 @@ void AA9ExpeditionController::TickPaint(float Dt)
 			{
 				UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, i == 0 ? TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Golge.M_TN_Golge") : TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Temas.M_TN_Temas"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 				UStaticMeshComponent* C = Y ? AddMesh(TEXT("/Engine/BasicShapes/Plane"), Tunnel, FTransform::Identity, false) : nullptr;
-				if (C) { C->SetMaterial(0, i == 1 ? LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Tel.M_TN_Tel")) : Y); C->SetCastShadow(false); Under[i] = C; } else { UE_LOG(LogA9Paint, Error, TEXT("[A9] EKSIK MODEL: kamyon golgesi %d"), i); }
+				if (C) { C->SetMaterial(0, i == 1 ? LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Deney.M_TN_Deney")) : Y); C->SetCastShadow(false); Under[i] = C; } else { UE_LOG(LogA9Paint, Error, TEXT("[A9] EKSIK MODEL: kamyon golgesi %d"), i); }
 			}
 			if (!Under[i].IsValid()) { continue; }
 			Under[i]->SetVisibility(bIn);
