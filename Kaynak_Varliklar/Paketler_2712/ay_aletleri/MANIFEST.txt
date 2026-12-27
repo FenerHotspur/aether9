@@ -1,0 +1,10 @@
+AETHER9 — MANIFEST
+Package: Aether9_Phase7_Batch45_Lunar_Surface_Tools_CoreSample_Kit.zip
+Generated: 2026-12-27T14:25:27.762701+00:00
+Status: REFERENCE_CONCEPT_ONLY
+
+FILES:
+- A9_MOON_044_Lunar_Core_Tube_Sampler_Hammer_Kit.jpg | Asset ID: A9_MOON_044 | Size: 527846 bytes | SHA256(16): 9a3012a442ddea4c
+- A9_MOON_047_Lunar_MET_Equipment_Transporter_Cart.jpg | Asset ID: A9_MOON_047 | Size: 587446 bytes | SHA256(16): aff6d849b0d580cd
+- A9_MOON_051_Lunar_Sample_Tongs_Scoop_Gnomon_Kit.jpg | Asset ID: A9_MOON_051 | Size: 452384 bytes | SHA256(16): 947a295d115b9b16
+- PROMPTS.txt | Size: 4163 bytes
