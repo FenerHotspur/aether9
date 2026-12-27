@@ -1,0 +1,98 @@
+AETHER9 — MASTER CITY PLANNING & FLORIDA HISTORICAL RESEARCH
+
+Act as a world-class urban planner, landscape architect, civil engineer, historical researcher, environmental designer and AAA open-world game director.
+
+Conduct extremely deep research into real Florida, USA, between 1960 and 1979, and use the findings to design a historically authentic, believable and fully living open-world city for Aether9 (Unreal Engine 5).
+
+Do not randomly place buildings, trees, roads or decorative assets. Every element must have a logical purpose and geographical relationship.
+
+1. HISTORICAL FLORIDA RESEARCH
+
+Study real 1960s–1970s Florida:
+
+- City layouts, neighborhoods and suburban expansion.
+- Residential, commercial and industrial districts.
+- NASA, Cape Canaveral and surrounding communities.
+- Historical aerial photographs, maps and satellite archives.
+- Roads, highways, bridges, railway lines and stations.
+- Ports, marinas, airports, military and aviation facilities.
+- Historical architecture, materials, signs and street furniture.
+
+2. COMPLETE URBAN PLANNING
+
+Design a coherent city master plan explaining exactly:
+
+- Where residential buildings, apartments and houses belong.
+- Where shops, supermarkets, restaurants, hotels and offices belong.
+- Where garages, gas stations, car dealerships and repair workshops belong.
+- Where factories, warehouses, logistics centers and freight yards belong.
+- Where schools, hospitals, police stations and fire stations belong.
+- Where bus terminals, railway stations and parking facilities belong.
+- How roads, intersections, sidewalks, alleys and pedestrian routes connect.
+- How residential, commercial and industrial areas transition into one another.
+
+3. LANDSCAPE & VEGETATION
+
+Research authentic Florida vegetation and determine exactly where each species belongs:
+
+- Palm varieties, live oak, pine, cypress and native trees.
+- Tropical plants, bushes, hedges, grass and ground cover.
+- Wetlands, swamps, lakes, canals and coastal vegetation.
+- Roadside vegetation, residential gardens and public parks.
+- Trees along streets, parking lots and industrial areas.
+
+Consider climate, soil, drainage, sunlight, spacing, mature tree sizes and maintenance. Never distribute vegetation randomly.
+
+4. REALISTIC ENVIRONMENT & INFRASTRUCTURE
+
+Plan drainage systems, stormwater ponds, power lines, telephone poles, street lighting, water infrastructure, waste collection, traffic signs, road markings, fences, loading areas and service entrances.
+
+Account for Florida's humidity, heavy rain, hurricanes, coastal conditions and flooding.
+
+5. AAA GAME WORLD DESIGN
+
+Study how exceptional open-world games create believable cities, environmental storytelling, visual landmarks, navigation and functional districts.
+
+Use real-world urban planning principles combined with the environmental storytelling quality of top AAA games.
+
+Every building should have a believable function. Streets should feel naturally connected. The city must look convincing from street level and aerial views.
+
+6. UNREAL ENGINE 5 IMPLEMENTATION
+
+Create a practical implementation plan:
+
+- Reusable modular building kits.
+- Historically accurate free Fab, Quixel and Epic assets.
+- Procedural vegetation and road placement.
+- Landscape material blending.
+- World Partition and Data Layers.
+- HLOD, instancing and asset streaming.
+- Performance targets suitable for an RX 560X 4GB GPU.
+- No unnecessary Nanite or Lumen dependency.
+- Prioritize visual quality, loading speed and stable 47–60 FPS.
+
+7. FINAL DELIVERABLES
+
+Produce:
+
+1. A historically researched Florida city master plan.
+2. A district-by-district zoning and land-use map.
+3. A vegetation placement guide.
+4. A complete building and infrastructure inventory.
+5. A road, railway and transportation network plan.
+6. A historical asset sourcing catalogue with real links.
+7. A detailed Unreal Engine 5 implementation roadmap.
+8. A phased construction sequence, starting with the most important infrastructure.
+
+CRITICAL RULES:
+
+- Research before designing.
+- Use real historical photographs, maps and documented references.
+- Never invent historical facts or present assumptions as facts.
+- Explain why every major element belongs in its location.
+- Preserve historical consistency across 1960–1979.
+- Reuse existing Aether9 assets wherever appropriate.
+- Do not rebuild functioning systems unnecessarily.
+- Implement progressively, test performance and preserve existing gameplay.
+
+FINAL GOAL: Create a Florida city that feels like a real place people have lived in for decades — not a collection of game assets. Every street, tree, building, garage, parking lot and public space must belong exactly where it should.

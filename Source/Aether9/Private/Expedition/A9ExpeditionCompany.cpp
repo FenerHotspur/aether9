@@ -2,6 +2,7 @@
 // Tanker her zaman yoldadır: uzaktayken yalnız yeri hesaplanır, yaklaşınca aynı yerde görünür. Oyuncu boş duran bir tankere binebilir; inip uzaklaşınca şoför kaldığı yerden sürer.
 // Eksen: tünel ekseni, metre, sağ elli. Garajın ekseni: x = tünelin +Y'si, y = yoldan içeri (Tools/a9_my_depo.py).
 
+#include "Expedition/A9ExpeditionCompany.h"
 #include "Expedition/A9ExpeditionController.h"
 
 #include "Camera/CameraComponent.h"
@@ -10,7 +11,6 @@
 #include "Crew/A9CrewBody.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
-#include "Expedition/A9ExpeditionCompany.h"
 #include "GameFramework/PlayerController.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Media/A9Papers.h"

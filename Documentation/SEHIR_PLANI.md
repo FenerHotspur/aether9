@@ -42,3 +42,20 @@ Resimdeki polis arabası 1972, servis aracı 1970'ler tarifli. Oyun 1969'da: bi�
 | Oyuncunun çevresinde canlı çimen | derlendi, görülmedi |
 | Kilise (çanı üç kişi için üç kez çalar), ilkokul ve bahçesi, sağlık ocağı, itfaiye | model ve kod yazıldı, derlenmedi |
 | Girilebilir lokanta ve bakkal, telefon, sokak müzisyenleri, kıyı ve iskele, mühendislik ve depo semti, yıllara göre değişim | YAPILMADI |
+
+# Büyük plan (sahibin isteği, 27 Aralık 2026 13:17)
+Tam istek: `gorev_sehir_plani_2026-12-27.txt`. Kaynaklı belge: https://claude.ai/artifact/JwTKGAKNb7fPMUh9dPjxy3 . Harita: `Referans/port_halcyon_arazi.png` (`Tools/a9_sehir_harita.py`). Yer: tünel ekseninin Y'si, metre.
+| Y | Semt | Eklenecek |
+|---|---|---|
+| 130-190 | üssün kapısı | bekçi kulübesi, bariyer, ziyaretçi otoparkı |
+| 192-345 | Gardenia Lane | arka bahçe, çamaşır ipi, çim hendek |
+| 349-475 | çarşı | iki arka sokak (kasaba ekseni y = +-30, 3,6 m), çöp, mal kapısı, direkler |
+| 411 doğuya | kıyı | Pine Street (kasaba x 57), iskele, mangrov |
+| 461-602 | kamu | karakol (itfaiyenin yanı) |
+| 640-860 | yol kenarı şeridi | süpermarket, hamburgerci, çamaşırhane, galeri, motel |
+| 930-1160 | hafif sanayi | depolar, kereste, trafo, su kulesi |
+| 1190-1330 | karavan parkı | 24 yer |
+| 1375-1490 | FUTURE CITY | ikinci ev tipi; satılık levhaları (1969'da 2.500 satılık boş ev) |
+| 1560-2000 | narenciye | bahçe, paketleme evi |
+Sıra: 1 arka sokaklar ve ağaçlar (çınar -> meşe, sabal); 2 kapı ve karakol; 3 kıyı; 4 şerit; 5 sanayi, karavan; 6 narenciye, FC; 7 batı demiryolu. Mısır yolu sahibi sevdiği için kalır.
+World Partition ve Data Layers kullanılmaz: dünya kodla kurulur ve çalışır.
