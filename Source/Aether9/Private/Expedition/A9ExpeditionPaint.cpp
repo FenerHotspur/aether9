@@ -210,6 +210,8 @@ void AA9ExpeditionController::TickPaint(float Dt)
 			const FVector At = i == 0 ? FVector(Box.GetCenter().X, 0.0, 0.0) : FVector(Tyre[i - 1].X * 100.0, Tyre[i - 1].Y * 100.0, 0.0);
 			const FVector L = Tunnel->GetComponentTransform().InverseTransformPosition(Hull->GetComponentTransform().TransformPosition(At));
 			Under[i]->SetRelativeLocation(FVector(L.X, L.Y, (A9Base::GroundUp(Truck.X, Truck.Y) + (i == 0 ? 0.012 : 0.016)) * 100.0));
+			static int32 Told = 0;
+			if (Told < 7) { ++Told; UE_LOG(LogA9Paint, Display, TEXT("[A9] KAMYON GOLGE %d %s: %.1f %.1f %.1f, kamyon %.2f %.2f %.2f, malzeme %s"), i, *Hull->GetStaticMesh()->GetName(), L.X, L.Y, L.Z, Truck.X, Truck.Y, Truck.Z, *GetNameSafe(Under[i]->GetMaterial(0))); }
 			Under[i]->SetWorldRotation(Hull->GetComponentQuat());
 			Under[i]->SetWorldScale3D(i == 0 ? FVector(Box.GetSize().X * 0.0135, Box.GetSize().Y * 0.0165, 1.0) : FVector(1.15, 0.80, 1.0));
 		}
