@@ -52,3 +52,10 @@ Durum: yalnız plan. Karakter modeli, sesler ve sahneler yapılmadı.
 Yol: fotoğraflar → saçsız kafa modeli → UE 5.8 Mesh to MetaHuman (kafa ve gövde birlikte, her topoloji) → yüz iskeleti. Bulut otomatik iskelet adımı Epic hesabı ister: oturumu sahibi açar.
 Açık lisanslı parçalar (denenmedi, lisansları depo sayfasından okundu): c2h5oh0802/photo-to-playable-metahuman (MIT), directed-games/charbaby (MIT, taban modeller CC0), Google GNM Head (Apache 2.0), TRELLIS 2 (MIT; 4 GB karta sığmaz). FLAME ticari kullanıma kapalı: kullanılmaz.
 Hedef: konuşma mesafesinde inandırıcı; RX 560X'te bire bir fotoğraf sözü verilmedi.
+
+## Sahibin kararı, 27 Aralık 2026 17:46 ve 17:48: Connie en değerli karakter
+"Bu kadın en değerli NPC oyunda, yeniden yaparsın, bunu %99 aynısını istiyorum. UE Fab assetleri kullan. Bu kadını mükemmel ve çekici yap." "Bu kadını mükemmel yaptıktan sonra diğer NPC'lere uyarla."
+- Ölçü: iki resmi (beş yönden bone'li baş, dört yönden boy + iki yakın yüz): küllü sarı dışa kıvrık saç, mercan kısa kollu elbise, krem kemer ve ayakkabı, inci küpe, altın saat, mavi-yeşil göz.
+- Yol: MetaHuman (Epic). %99 bir hedeftir, söz değildir; her deneme bu resimlerle yan yana gösterilir, "oldu" sözü sahibindir.
+- Sıra: önce oyuncunun evi (17:49 ışık isteği) ve tek gök (17:52), sonra Connie, sonra öteki insanlar. Herkes kendi yüzünü korur.
+- MetaHuman bulut adımı Epic oturumu ister; oturumu yalnız sahibi açar.
