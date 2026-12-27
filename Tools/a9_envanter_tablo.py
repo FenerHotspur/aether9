@@ -72,8 +72,18 @@ for r in oz.iter_rows(min_row=2):
 oz.column_dimensions['A'].width=40
 for i in range(2,6): oz.column_dimensions[L(i)].width=20
 sayfa(W.create_sheet('Eksik bağımlılıklar'),['Proje','Varlık','Bulunamayan'],eksik,[20,70,70])
-kat=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'Documentation','FAB_KATALOG.csv')
-if os.path.exists(kat):
-    import csv
-    k=list(csv.reader(open(kat,encoding='utf-8-sig')));sayfa(W.create_sheet('Fab adayları'),k[0],k[1:],[18,42,26,50,20,18,44,34,44,12,10,20,30])
+KOK=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));UZ={'Cockpit','Defense','EarthReturn','Environment','Horizon','Itv','Mars','Mission','Moonbase','Navigation','Odyssey','Spacecraft','Station','Transit','Operations','Drone','Autonomy','Health','Career'}
+sis=[]
+for k in sorted(os.listdir(KOK+'/Source/Aether9/Private')):
+    y=KOK+'/Source/Aether9/Private/'+k
+    if not os.path.isdir(y): continue
+    F_=[f for r,_,q in os.walk(y) for f in[r+'/'+x for x in q if x.endswith('.cpp')]]
+    sis.append([k,len(F_),sum(sum(1 for _ in open(f,encoding='utf-8',errors='replace')) for f in F_),'Ay / Mars / uzay: korumalı' if k in UZ else 'Florida (yeni)' if k=='Florida' else 'Eski Earth Base (donduruldu)' if k=='Expedition' else 'Ortak','27.12.2026 yeni haritada oyunda denendi; sonuç Documentation/YENI_HARITA.md' if k=='Florida' else '27.12.2026 eski haritada oyunda denendi' if k=='Expedition' else 'derlendi (27.12.2026); bugün ayrıca denenmedi'])
+sayfa(W.create_sheet('C++ sistemleri'),['Sistem','Dosya','Satır','Dünya','Durum'],sis,[22,9,10,30,70])
+import csv
+for ad_,f,g in(('Taşıma listesi','TASIMA_LISTESI.csv',[9,44,40,18,34,48,38]),('Eksikler','EKSIK_LISTESI.csv',[10,44,12,36,44,48,20]),('Fab adayları','FAB_KATALOG.csv',[18,42,26,50,20,18,44,34,44,12,10,20,30])):
+    k=list(csv.reader(open(KOK+'/Documentation/'+f,encoding='utf-8-sig')));ws=W.create_sheet(ad_);sayfa(ws,k[0],k[1:],g)
+    for r in ws.iter_rows(min_row=2):
+        for h in r: h.alignment=Alignment(wrap_text=True,vertical='top')
+W.move_sheet('Taşıma listesi',-(len(W.sheetnames)-2));W.move_sheet('Eksikler',-(len(W.sheetnames)-3))
 W.save(C);print(len(rows),'varlık;',len(eksik),'eksik;',collections.Counter(r[5] for r in rows),collections.Counter(r[7] for r in rows))

@@ -1,0 +1,12 @@
+﻿Önem,Eksik,Gerektiği aşama,Neden,Elde olan en yakın,Önerilen çözüm,Onay gerekir mi
+Yüksek,Saw palmetto (yere yakın palmiye çalısı),9,Kıyı çalılığının ana bitkisi,Yok; elimizdeki palmiyeler süs türü,UCF Longleaf Pine paketi: listesinde var,Evet (paket)
+Yüksek,"Sabal palmiyesi, 3B",9,Florida kıyısının simge ağacı,SM_DV_Sabal1–3: 6 üçgenli düz resim,Aynı UCF paketi,Evet
+Yüksek,Kumul otu (sea oats),9,Kumul sırtını tutan ot,SM_DV_Yulaf1–4: 4 üçgenli düz resim,Resimli kart yakın planda denenir; yetmezse paket aranır,Paket seçilirse
+Yüksek,"Bodur meşe, sand live oak",9,Sırtlardaki orman,"sm_tree_oak_a (park ağacı), SM_Cork_Oak_1",UCF paketinde Sand Live Oak var,Evet
+Yüksek,"1960lar ev içi: mutfak, yatak, kanepe, banyo",4,Ev tam döşenmeden bitmiş sayılmaz,SM_A9_FD_Fridge_Freezer ve birkaç masa,"Fab adayları: 15 parçalık mid-century salon, 1950s kitchen",Evet
+Orta,Deniz dibinin 1956 ölçümü,2,Kıyı önünün gerçek derinliği,1951 paftasının 6 ve 12 ft eğrileri,NOAA kamu verisi aranır,Hayır (ücretsiz veri)
+Orta,"Sulak alan bitkisi: sawgrass, saz",9,Çukurlar ve hendekler,Horsetail_a (uygun değil),UCF ailesindeki öteki paketlere bakılır,Evet
+Orta,"Çalışan demiryolu: lokomotif, makas",8,Sürülebilir tren,"Ray parçaları, SM_DV_Vagon",Fab: Freight Train Railway System; dönem denetlenmeli,Evet
+Orta,Dönemin şerit çizgili eğri yolları ve kavşakları,3,Gerçek güzergâh eğri,SM_Road_Spline_01,Önce eldeki eğri yol denenir,Hayır
+Düşük,43 karakterin iskelet dosyası (SK_A9_xx_Skeleton),10,Kayıt eksik gösteriyor,Karakterlerin kendisi duruyor,Oyunda denenir; gerekirse kaynak FBX’ten geri kurulur,Hayır
+Düşük,"Depoda bulunmayan 8 bağımlılık (Park, ProceduralNtr_vol2)",9,Paketlerin kendi eksikleri,—,Kullanılmaz,Hayır

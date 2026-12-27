@@ -1,0 +1,22 @@
+﻿Aşama,Varlık,Kaynak,Sınıf,Kullanım,Yapılacak iş,Durum
+2,"T_EV_Cim, T_EV_Saman, T_EV_Cakil",/Game/Aether9/EarthSide/Textures,KEEP,Zemin yüzeyi,Yok; yerinden okunur,yeni haritada oyunda görüldü
+2,"M_EV_Gok, MPC_EarthReturn",/Game/Aether9,KEEP,Gökyüzü ve gün ışığı,Yok; yerinden okunur,"ışık çalıştı; gök siyahtı, düzeltme deneniyor"
+3,SM_EV_Yol,/Game/Aether9/EarthSide/Meshes/,KEEP & OPTIMIZE,Yol,Gerçek üçgen çarpışmalı kopyası /Game/Florida/Modeller içinde; LOD yok,üstünde yüründü ve sürüldü
+3,"SM_Road_01, SM_Road_Spline_01, SM_Delineator_01, SM_Reflector_01",CitySample deposu: RuralAustralia,KEEP,Eğri yol adayı; LOD var,Depodan taşınır; yol çizgileri 1960lar ABD düzenine göre denetlenir,denenmedi
+3,Sidewalk ve curb parçaları,CityPark ve Downtown_West depoları,KEEP,Kaldırım,Depodan taşınır,denenmedi
+3,"Powerpole, PowerpoleWire_a–l","EF_Grounds (direk oyunda, teller depoda)",KEEP,Yol boyu elektrik hattı,Teller depodan tamamlanır,direk eski haritada yüklendi
+4,"HouseExterior*, HouseFacade*, Garage*, FrontDoor_a, Deck, HousePergola*",CitySample deposu: EF_Grounds,KEEP,Ev adayı: dış cephe ve garaj,Depodan taşınır; dönem uygunluğu bakılacak; iç odalar pakette yok,denenmedi
+4,SM_DV_EvA–D ve bahçeleri,/Game/Aether9/EarthSide/Meshes/,REPAIR,Ev adayı (bizim),"İç mekân, açılan kapı ve gerçek çarpışma gerekir",eski haritada yüklendi; içine girilmedi
+4,"FinchMailbox_a, LawnMower_a, KiddiePool_a, bench_a",EF_Grounds,KEEP,Bahçe eşyası,Yarım kopyalar depodan tamamlanır,kısmen denendi
+5,"Downtown_West bina parçaları (kafe, dükkân)",CitySample deposu,KEEP & OPTIMIZE,Kasaba merkezi,Tek tek denetim; modern parçalar ayıklanır,denenmedi
+6,"SM_ED_* (kule, montaj, paletli taşıyıcı, tanker)",/Game/Aether9/EarthSide/Meshes/,KEEP & OPTIMIZE,Earth Base ve rampa,Çarpışma ve LOD,eski haritada yüklendi
+6,"SM_BA_Oda, SM_EL_Oda, SM_AO_Oda ve öteki pişmiş odalar",/Game/Aether9/EarthSide/Meshes/,KEEP,Üssün iç mekânları,Işınlanma yerine gerçek kapıyla bağlanır; ışık uyumu denenir,eski haritada yüklendi
+6,"Scene_Warehouse raf, varil, sandık, merdiven",CitySample deposu,KEEP & OPTIMIZE,Depo ve atölye,LOD yok; elle yerleşim,denenmedi
+7,"SM_DV_Kamyonet, SM_EV_Kamyonet",/Game/Aether9/EarthSide/Meshes/,KEEP & OPTIMIZE,Sürülen kamyonet,"50 binden çok üçgen, LOD gerekli",yeni haritada sürüldü
+7,SM_DV_May ve parçaları,/Game/Aether9/EarthSide/Meshes/,KEEP & OPTIMIZE,MAY tankeri,98 bin üçgen; LOD gerekli; görünüşü değişmez,"yeni haritada göründü, sürülmedi"
+7,"Minibüs, sedan, otobüs, traktör, bisiklet",/Game/Aether9/EarthSide/Meshes/,KEEP,Kara araçları,Yeni sürüş fiziğine bağlanır,minibüs göründü; ötekiler denenmedi
+8,"SM_DV_Vagon, SM_DV_Hangar, SM_DV_Pist, SM_HV_* uçaklar",/Game/Aether9/EarthSide/Meshes/,KEEP,Demiryolu ve havaalanı,Çalışan ray ve lokomotif yok,eski haritada yüklendi
+8,TrainTrack_a–g,CitySample deposu: EF_Grounds,KEEP & OPTIMIZE,Ray parçaları,"13–18 bin üçgen, LOD yok",denenmedi
+9,"SM_FB_Hurma1–3, SM_FB_Yelpaze1–2, SM_FB_Aleks1",/Game/Aether9/EarthSide/Meshes/,KEEP,Yalnız kasabada dikilmiş süs palmiyesi,LOD var; doğada kullanılmaz,eski haritada yüklendi
+9,SM_Pine_1,CitySample deposu: DZ_Assets,KEEP & OPTIMIZE,Çam adayı; Florida türü olduğu belli değil,"28 bin üçgen, LOD yapılır; tür denetlenir",denenmedi
+9,tropicalPlant_01–05,PN_tropicalGroundPlants,KEEP,Yalnız ev bahçesi,LOD var,eski haritada yüklendi
