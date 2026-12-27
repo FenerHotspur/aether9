@@ -85,6 +85,7 @@ void AA9House::BeginPlay()
 	}
 	Moves.SetNum(Parts.Num());
 	int32 Missing = 0;
+	const FString Ours = Diner() ? TEXT("SM_LL_") : TEXT("SM_YE_");
 	for (int32 i = 0; i < Parts.Num(); ++i)
 	{
 		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
@@ -100,8 +101,8 @@ void AA9House::BeginPlay()
 		if (Parts[i].Kind != TEXT("Kapi") && Parts[i].Kind != TEXT("Kayan")) { C->SetCollisionResponseToChannel(ECC_Pawn, ECR_Ignore); }      // dolap kapağı oyuncuyu sıkıştırmaz
 		if (bWater || Parts[i].Kind == TEXT("Radyo")) { C->SetVisibility(false); }
 		C->RegisterComponent();
-		if (Skin && !bWater && Parts[i].Mesh && Parts[i].Mesh->GetName().StartsWith(TEXT("SM_YE_"))) { C->SetMaterial(0, Skin); }
-		const bool bOurs = Parts[i].Mesh && Parts[i].Mesh->GetName().StartsWith(TEXT("SM_YE_"));      // giriş kapısı dış cephenin boyasını kullanır (0-2: boya)
+		if (Skin && !bWater && Parts[i].Mesh && Parts[i].Mesh->GetName().StartsWith(Ours)) { C->SetMaterial(0, Skin); }
+		const bool bOurs = Parts[i].Mesh && Parts[i].Mesh->GetName().StartsWith(Ours);      // giriş kapısı dış cephenin boyasını kullanır (0-2: boya)
 		for (int32 k = 0; k < 3; ++k) { C->SetCustomPrimitiveDataFloat(k, bOurs ? 0.f : 1.f); }
 		if (!Parts[i].Mesh) { ++Missing; }
 		if (Parts[i].Kind == TEXT("TV") || Parts[i].Kind == TEXT("Radyo"))
@@ -120,10 +121,16 @@ void AA9House::BeginPlay()
 	if (const int32 F = Find(TEXT("Buzdolabi")); F != INDEX_NONE) { Loop(F, TEXT("BuzUgultu"), 0.30f); }
 	// Veranda lambası, uydu biçimli avizenin yerinde (Tools/a9_fc_ev.py: -1,70 0,35 2,28).
 	Porch = NewObject<UPointLightComponent>(this);
-	Porch->SetMobility(EComponentMobility::Movable); Porch->SetupAttachment(Body); Porch->SetRelativeLocation(FVector(-170.0, -35.0, 214.0));
+	Porch->SetMobility(EComponentMobility::Movable); Porch->SetupAttachment(Body); Porch->SetRelativeLocation(Diner() ? FVector(0.0, 430.0, 330.0) : FVector(-170.0, -35.0, 214.0));
 	Porch->SetIntensityUnits(ELightUnits::Candelas); Porch->SetIntensity(0.f); Porch->SetLightColor(FLinearColor(1.f, 0.74f, 0.42f)); Porch->SetAttenuationRadius(1100.f); Porch->SetSourceRadius(9.f); Porch->SetCastShadows(true); Porch->SetVisibility(false);
 	Porch->RegisterComponent();
 	if (const int32 V = Find(TEXT("LmbVeranda")); V != INDEX_NONE) { Moves[V].bOn = true; Moves[V].At = Moves[V].Want = Parts[V].Amount; Pose(V); }
+	if (Diner())      // gece gündüz açık: floresanlar yanar, soğutucu ve floresan uğuldar
+	{
+		LampWant[0] = 1.f;
+		if (const int32 S = Find(TEXT("LmbSalon")); S != INDEX_NONE) { Moves[S].bOn = true; Moves[S].At = Moves[S].Want = Parts[S].Amount; Pose(S); }
+		if (const int32 S = Find(TEXT("Kasa")); S != INDEX_NONE) { Loop(S, TEXT("BuzUgultu"), 0.34f); }
+	}
 	bLampDirty = true; Lamps(0.f);
 	UE_LOG(LogA9House, Display, TEXT("[A9] EV: %d parca, %d modeli yok"), Parts.Num(), Missing);
 }
@@ -221,6 +228,7 @@ void AA9House::Use(int32 i, const APawn* Who)
 		Play(M.bOn ? TEXT("Tel_Kaldir") : TEXT("Tel_Koy"), At, 0.8f);
 		if (M.bOn) { Loop(i, TEXT("Tel_Ses"), 0.22f); } else { Hush(i, 0.02f); }
 	}
+	else if (K == TEXT("Plak")) { Disc(i); }
 	else if (K == TEXT("Koltuk") || K == TEXT("Yatak"))
 	{
 		// Yastık yeri gösterir; eksen yüzün döneceği yöndür. Oturanın gözü minderden 72 cm, uzananınki 16 cm yukarıdadır.
@@ -290,6 +298,20 @@ void AA9House::Tick(float Dt)
 	}
 	Lamps(Dt);
 	Air();
+	if (RecordLeft > 0.f && (RecordLeft -= Dt) <= 0.f) { RecordLeft = 0.f; if (const int32 J = Find(TEXT("Plak")); J != INDEX_NONE) { Moves[J].bOn = false; } }
+	if (DropIn > 0.f && (DropIn -= Dt) <= 0.f)
+	{
+		DropIn = 0.f;
+		const FString P = FString::Printf(TEXT("/Game/Florida/Ses/SW_LL_Plak%d.SW_LL_Plak%d"), Record, Record);
+		USoundBase* S = LoadObject<USoundBase>(nullptr, *P, nullptr, LOAD_NoWarn | LOAD_Quiet); const int32 J = Find(TEXT("Plak"));
+		if (!S) { UE_LOG(LogA9House, Error, TEXT("[A9] EKSIK SES: %s"), *P); }
+		else if (J != INDEX_NONE)
+		{
+			UAudioComponent* V = NewObject<UAudioComponent>(this);
+			V->SetupAttachment(Comps[J]); V->AttenuationSettings = Near; V->SetSound(S); V->SetVolumeMultiplier(0.8f); V->RegisterComponent(); V->Play();
+			Loops.Add(J, V); RecordLeft = S->GetDuration();
+		}
+	}
 	if (Porch)
 	{
 		// Işığın gücü ekranın birimindedir: 1,5 m öteki beyaz duvar gece 0,55. Gündüz güneşin yanında aynı ampul yirmide birdir (göz kısılır).
@@ -297,10 +319,21 @@ void AA9House::Tick(float Dt)
 		const AA9Sky* Sky = AA9Sky::Get(GetWorld()); const float K = PorchNow * FMath::Lerp(0.05f, 1.f, Sky ? Sky->Night() : 1.f);
 		if (FMath::Abs(K - PorchShown) > 0.004f)
 		{
-			PorchShown = K; Porch->SetIntensity(66000.f * K); Porch->SetVisibility(K > 0.08f);
+			PorchShown = K; Porch->SetIntensity((Diner() ? 15000.f : 66000.f) * K); Porch->SetVisibility(K > 0.08f);
 			if (Shell) { Shell->GetStaticMeshComponent()->SetCustomPrimitiveDataFloat(3, PorchNow * FMath::Max(0.35f, K)); }
 		}
 	}
+}
+
+/** Müzik kutusu: düğmeye basınca kol plağı bulur, yatırır, iğne iner; çalarken basınca susar. */
+void AA9House::Disc(int32 i)
+{
+	FMove& M = Moves[i];
+	if (DropIn > 0.f) { return; }
+	const FVector At = Comps[i]->Bounds.Origin;
+	Play(TEXT("Plak_Kol"), At, 0.8f);
+	if (M.bOn) { Hush(i, 0.25f); M.bOn = false; RecordLeft = 0.f; return; }
+	Record = (Record + 1) % 3; DropIn = 3.05f; M.bOn = true;
 }
 
 /** Odaların lambaları ve dolapların içi: tek malzeme okur. */
@@ -325,6 +358,7 @@ int32 AA9House::RoomAt(const FVector& World) const
 {
 	const FVector L = GetActorTransform().InverseTransformPosition(World) * 0.01;
 	const double X = L.X, Y = -L.Y;
+	if (Diner()) { return L.Z > -0.4 && L.Z < 2.7 && FMath::Abs(X) < 5.4 && FMath::Abs(Y) < 3.05 ? 0 : -1; }
 	if (L.Z < -0.6 || L.Z > 2.7 || X < -6.9 || X > 3.4 || Y < 0.1 || Y > 7.95) { return -1; }
 	if (X > -2.6) { if (Y < 1.24 && X < -0.8) { return -1; } return Y < 4.55 ? 0 : 1; }
 	return Y < 4.25 ? 2 : X > -5.15 ? 3 : 4;
@@ -333,6 +367,7 @@ int32 AA9House::RoomAt(const FVector& World) const
 const TCHAR* AA9House::FloorAt(const FVector& World) const
 {
 	const FVector L = GetActorTransform().InverseTransformPosition(World) * 0.01;
+	if (Diner()) { return TEXT("Asfalt"); }      // karo
 	switch (RoomAt(World)) { case 0: return L.X > -0.79 ? TEXT("Hali") : TEXT("Asfalt"); case 1: case 3: return TEXT("Asfalt"); default: return TEXT("Tahta"); }
 }
 
@@ -340,6 +375,7 @@ float AA9House::Openness(const FVector& World) const
 {
 	const int32 R = RoomAt(World);
 	if (R < 0) { return 1.f; }
+	if (Diner()) { const int32 D = Find(TEXT("KapiOn")); return 0.10f + (D != INDEX_NONE && Parts[D].Amount != 0.f ? 0.45f * FMath::Clamp(Moves[D].At / Parts[D].Amount, 0.f, 1.f) : 0.f); }
 	const int32 G = Find(TEXT("KapiBahce"));
 	const float Glass = G != INDEX_NONE && Parts[G].Amount != 0.f ? FMath::Clamp(Moves[G].At / Parts[G].Amount, 0.f, 1.f) : 0.f;
 	return (R == 1 ? 0.14f + 0.50f * Glass : R == 0 ? 0.12f + 0.22f * Glass : R == 4 ? 0.04f : 0.09f);

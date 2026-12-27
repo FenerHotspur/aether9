@@ -1,0 +1,42 @@
+# KASABANIN BİNALARI (5. aşama): a9_fl_kur.py çağırır (yalnız /Game/Florida altına yazar). Liste: Kaynak_Varliklar/Florida/bina_yer.json; neden ve kaynak: Documentation/KASABA_YERLESIM.md
+import json as j_
+BY_=j_.load(open(KF+'bina_yer.json'));TC=unreal.TextureCompressionSettings;TA=unreal.TextureAddress;LIN=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1
+def doku(yol,ad,kl,b,sr,tc):
+    t=iceri(yol,kl,ad)
+    for k,v in dict(srgb=sr,compression_settings=tc,compression_no_alpha=False,max_texture_size=b,address_x=TA.TA_CLAMP,address_y=TA.TA_CLAMP).items(): t.set_editor_property(k,v)
+    eal.save_loaded_asset(t,False);return t
+def model(yol,ad,kl,mal,kati_=True):
+    x=iceri(yol,kl,ad);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);x.set_material(0,mal)
+    if kati_: x.get_editor_property('body_setup').set_editor_property('collision_trace_flag',unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
+    eal.save_loaded_asset(x,False);return x
+def dis_mal(ad,kl,doku_,isik_,yol_):      # dış yüzey: R gök, G yer, B kir, A gece lambaları (dosyada BGRA: kir, yer, gök, lamba); alfa < .10 olan boya kendisi ışıklıdır (tabela, ampul)
+    m=MatF(ad,kl,two_sided=True);s=m.n('TextureSample',texture=doku_);l2=m.n('TextureSample',texture=isik_,sampler_type=LIN);mel.connect_material_expressions(m.n('TextureCoordinate',coordinate_index=1),'',l2,'UVs');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');nw=m.n('PixelNormalWS')
+    c=m.h(GUR+'float yk=q.b(wp*.00031);float3 c0=s.rgb*(.90+.20*yk);return c0*lerp(float3(1.,1.,1.),%s,l3.b*%s);'%(('float3(.42,.44,.30)','.80') if yol_ else ('float3(.50,.42,.31)','.62')),s=(s,'RGBA'),wp=wp,l3=(l2,'RGB'))
+    m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return s.a>.40&&s.a<.52?.42:.82;',F1,s=(s,'RGBA')),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.22),'MP_SPECULAR')
+    isikla(m,c,wp,cam,nw,yan='float2 pi_=l2.rg*l2.rg;am=float3(ga.x,ga.y,ga.z)*pi_.r*1.05+float3(za.x,za.y,za.z)*pi_.g*1.25;float ac_=lerp(.02,1.,ev.z);float am_=(1.-smoothstep(.10,.15,s.a));yan_=c*float3(1.,.82,.58)*la2*la2*4.*1.5*ac_+c*float3(1.5,1.32,1.06)*am_*ac_;',s=(s,'RGBA'),l2=(l2,'RGB'),la2=(l2,'A'));m.bit();eal.save_loaded_asset(m.m,False);return m.m
+BM={}
+for ad,B in BY_.items():
+    KB_=KF+B['klasor']+'/';KL_='Kasaba/'+ad
+    D9=doku(KB_+B['doku']+'.png',B['doku'],KL_,4096,True,TC.TC_BC7)
+    for d in B['dis']:
+        I9=doku(KB_+'T_FL_%s_Isik.png'%d,'T_FL_%s_Isik'%d,KL_,2048,False,TC.TC_BC7);BM[d]=model(KB_+'SM_FL_%s.fbx'%d,'SM_FL_'+d,KL_,dis_mal('M_FL_'+d,KL_,D9,I9,d.endswith('Yol')))
+    if B.get('ic'):
+        k=B['ic'];E9=dict(Esya=doku(KB_+'T_%s_Esya.png'%k,'T_%s_Esya'%k,KL_,4096,True,TC.TC_BC7),Isik=doku(KB_+'T_%s_Isik.png'%k,'T_%s_Isik'%k,KL_,2048,False,TC.TC_VECTOR_DISPLACEMENTMAP))
+        mi_=ic_mal('M_%s_Esya'%k,KL_,E9,'l0','float bz=0.;float fr=0.;');BM[k]=model(KB_+'SM_%s_Oda.fbx'%k,'SM_%s_Oda'%k,KL_,mi_);PJ_=j_.load(open(KB_+'parca.json'))
+        for p in PJ_: BM[k+p['ad']]=model(KB_+'SM_%s_%s.fbx'%(k,p['ad']),'SM_%s_%s'%(k,p['ad']),KL_,mi_)
+def kasaba_koy():
+    R['bina']={}
+    for ad,B in BY_.items():
+        x,y,z,yaw=B['x'],B['y'],B['z'],B['yaw'];KB_=KF+B['klasor']+'/';KL_='Kasaba/'+ad;kabuk=None
+        for d in B['dis']:
+            if d==B.get('kapi',{}).get('model'): continue
+            a=koy(G+KL_+'/SM_FL_'+d,x,y,z,yaw,ad='%s_%s'%(ad,d));a.set_editor_property('is_spatially_loaded',False);kabuk=kabuk or a
+        if not B.get('ic'): continue
+        k=B['ic'];a=ea.spawn_actor_from_class(unreal.A9House,unreal.Vector(x*100.,y*100.,z*100.),unreal.Rotator(0.,0.,yaw));b=a.get_editor_property('body');b.set_static_mesh(BM[k]);b.set_editor_property('cast_shadow',False);L=[]
+        for p in j_.load(open(KB_+'parca.json')):
+            q=unreal.A9Part();kay=p['tur'] in('Kayan','Cekmece')
+            for n_,v in dict(name=p['ad'],kind=p['tur'],mesh=BM[k+p['ad']],at=unreal.Vector(p['m'][0]*100.,-p['m'][1]*100.,p['m'][2]*100.),axis=unreal.Vector(p['e'][0],-p['e'][1],p['e'][2]),amount=p['mik']*100. if kay else -p['mik'],room=p.get('oda',-1),stream=p.get('su','None')).items(): q.set_editor_property(n_,v)
+            L.append(q)
+        K_=B['kapi'];q=unreal.A9Part()
+        for n_,v in dict(name='KapiOn',kind='Kapi',mesh=BM[K_['model']],at=unreal.Vector(K_['m'][0]*100.,-K_['m'][1]*100.,K_['m'][2]*100.),axis=unreal.Vector(0.,0.,1.),amount=K_['aci']).items(): q.set_editor_property(n_,v)
+        L.append(q);a.set_editor_property('shell',kabuk);a.set_editor_property('place',ad);a.set_editor_property('parts',L);a.set_actor_label(ad);a.set_editor_property('is_spatially_loaded',False);R['bina'][ad]=dict(parca=len(L),modelsiz=[str(q.get_editor_property('name')) for q in L if not q.get_editor_property('mesh')])

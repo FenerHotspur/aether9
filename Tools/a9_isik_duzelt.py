@@ -2,8 +2,8 @@
 #   python3 Tools/a9_isik_duzelt.py <FBX klasörü> <isik.npy> <cikti.png>      kanallar: R gök, G doğu, B batı, A lamba; dördüncü kök, bkz. M_YE_Esya
 import bpy,sys,glob,numpy as np,cv2
 R='/home/claude/aether9/';exec(open(R+'Tools/a9_oidn.py').read().split('if __name__')[0])
-K_,N_,C_=sys.argv[1:4];K=np.load(N_);B=K.shape[1];AD=np.zeros((B,B),np.int32);n=0
-for f in sorted(glob.glob(K_+'/SM_YE_*.fbx')):
+K_,N_,C_=sys.argv[1:4];ON_=sys.argv[4] if len(sys.argv)>4 else 'SM_YE_';K=np.load(N_);B=K.shape[1];AD=np.zeros((B,B),np.int32);n=0
+for f in sorted(glob.glob(K_+'/'+ON_+'*.fbx')):
     bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.fbx(filepath=f)
     for o in [x for x in bpy.data.objects if x.type=='MESH']:
         me=o.data

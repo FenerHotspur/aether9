@@ -58,6 +58,8 @@ public:
 
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Body;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") TArray<FA9Part> Parts;
+	/** Hangi yer: Ev (oyuncunun evi) ya da Lokanta (Countdown Diner). Odaların sınırı, sesi ve dış lambası buna göredir. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") FName Place = TEXT("Ev");
 	/** Evin dış kabuğu: veranda lambasının camı onun üstündedir. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") TObjectPtr<AStaticMeshActor> Shell;
 
@@ -70,6 +72,8 @@ private:
 	bool Blocked(int32 Part, float Next) const;
 	void Lamps(float Dt);
 	void Air();
+	void Disc(int32 Part);
+	bool Diner() const { return Place == TEXT("Lokanta"); }
 
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Comps;
 	UPROPERTY(Transient) TMap<int32, TObjectPtr<UAudioComponent>> Loops;
@@ -86,4 +90,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UPointLightComponent> Porch;
 	bool bPorch = true;
 	float PorchNow = 0.f, PorchShown = -1.f;
+	/** Müzik kutusu: seçilen plak, iğnenin inmesine ve plağın bitmesine kalan süre. */
+	int32 Record = -1;
+	float DropIn = 0.f, RecordLeft = 0.f;
 };
