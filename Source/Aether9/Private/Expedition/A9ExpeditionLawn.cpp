@@ -68,7 +68,7 @@ void AA9ExpeditionController::ClearLawn()
 
 void AA9ExpeditionController::TickLawn()
 {
-	const bool bWant = CVarLawn.GetValueOnGameThread() != 0 && !IsIndoors() && LiftSide < -1;
+	const bool bWant = CVarLawn.GetValueOnGameThread() != 0 && !IsIndoors() && LiftSide < -1 && !bDriving;      // direksiyonda hızla giderken 10 m önde bitmesi göze batıyordu; yol kenarının kendi otu vardır
 	if (!bWant) { if (Lawn && Lawn->IsVisible()) { Lawn->SetVisibility(false); } return; }
 	BuildLawn();
 	if (!Lawn) { return; }

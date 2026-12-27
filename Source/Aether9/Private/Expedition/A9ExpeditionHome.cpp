@@ -20,7 +20,7 @@ namespace
 {
 	const FVector2D HomeC(47.25, 2318.5);                             // ön duvarın ortası
 	constexpr double HomeRaise = 0.15, HomeTileLen = 24.0, HomeRoad = -1702.0, HomeYard = -46.0, HomeCorn = 4.2;      // m: zemin, parça, yolun başı, avlunun başı
-	constexpr int32 HomeBehind = 3, HomeAhead = 15;
+	constexpr int32 HomeField = 9;      // HomeRow'da tarlanın içindeki dört mısır kümesinin başı
 	const FVector2D HomeGate(47.25, 189.6);                           // üssün kuzey ucu: dönel kavşağın arkası
 	const TCHAR* const HomeMesh = TEXT("/Game/Aether9/EarthSide/Meshes/SM_EV_");
 	FVector HomeUe(const FVector& P) { return FVector(P.X, -P.Y, P.Z) * 100.0; }
@@ -154,7 +154,7 @@ void AA9ExpeditionController::BuildHome()
 {
 	if (HomeRow.Num() || !Tunnel) { return; }
 	// Sıra LayHome ile aynıdır: 0 yol, 1-4 mısır, 5 direk, 6 tel
-	for (const TCHAR* N : { TEXT("Yol"), TEXT("Misir0"), TEXT("Misir1"), TEXT("Misir2"), TEXT("Misir3"), TEXT("Direk"), TEXT("Tel"), TEXT("MisirKenar"), TEXT("Cit") })
+	for (const TCHAR* N : { TEXT("Yol"), TEXT("Misir0"), TEXT("Misir1"), TEXT("Misir2"), TEXT("Misir3"), TEXT("Direk"), TEXT("Tel"), TEXT("MisirKenar"), TEXT("Cit"), TEXT("Misir0"), TEXT("Misir1"), TEXT("Misir2"), TEXT("Misir3") })
 	{
 		UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this);
 		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("%s%s.SM_EV_%s"), HomeMesh, N, N), nullptr, LOAD_NoWarn | LOAD_Quiet);
@@ -267,15 +267,12 @@ void AA9ExpeditionController::ClearHome()
 	HomeLoop.Reset();
 }
 
-void AA9ExpeditionController::LayHome(double X)
+/** Yol, iki yanındaki mısır, direkler ve teller bir kez, baştan sona dizilir. Eskiden araçla birlikte 360 m ileriye kuruluyordu: ufukta bitkiler peş peşe beliriyordu (sahip, 27 Aralık 12:47). */
+void AA9ExpeditionController::LayHomeRoad()
 {
-	const int32 Now = FMath::FloorToInt32((X - HomeRoad) / HomeTileLen);
-	const int32 Line = FMath::Abs(HomeSide) > 9.0 ? FMath::RoundToInt32(HomeSide / HomeCorn) : 0;
-	if ((Now == HomeTile && Line == HomeLine) || HomeRow.Num() < 7) { return; }
-	HomeTile = Now; HomeLine = Line;
 	TArray<FTransform> At[7];
 	const int32 Ends = FMath::RoundToInt32((HomeYard - HomeRoad) / HomeTileLen);
-	for (int32 K = FMath::Max(Now - HomeBehind, 0); K < FMath::Min(Now + HomeAhead, Ends); ++K)
+	for (int32 K = 0; K < Ends; ++K)
 	{
 		const double A = HomeRoad + K * HomeTileLen;
 		const uint32 Seed = GetTypeHash(K * 7919 + 13);
@@ -283,6 +280,26 @@ void AA9ExpeditionController::LayHome(double X)
 		if (A + HomeTileLen < FutX0 + 1.0 || A > FutX1 - 1.0) { At[1 + Seed % 4].Add(HomePlace(A, 0.0)); }      // Future City'nin önü açıktır
 		At[1 + (Seed / 4 + 1 + Seed % 4) % 4].Add(HomePlace(A + HomeTileLen, 0.0, 180.0));
 	}
+	for (int32 K = 0; K * 48.0 < HomeYard - HomeRoad - 8.0; ++K)
+	{
+		const double A = HomeRoad + 10.0 + K * 48.0;
+		At[5].Add(HomePlace(A, 7.7));
+		if (A + 48.0 < HomeYard + 2.0) { At[6].Add(HomePlace(A, 7.7)); }
+	}
+	for (int32 i = 0; i < 7; ++i) { if (HomeRow[i]) { HomeRow[i]->ClearInstances(); if (At[i].Num()) { HomeRow[i]->AddInstances(At[i], false); } } }
+}
+
+void AA9ExpeditionController::LayHome(double X)
+{
+	if (HomeRow.Num() < HomeField + 4) { return; }
+	if (HomeTile == -1000) { LayHomeRoad(); }
+	const int32 Now = FMath::FloorToInt32((X - HomeRoad) / HomeTileLen);
+	const int32 Line = FMath::Abs(HomeSide) > 9.0 ? FMath::RoundToInt32(HomeSide / HomeCorn) : 0;
+	if (Now == HomeTile && Line == HomeLine) { return; }
+	const bool bHad = HomeLine != 0;
+	HomeTile = Now; HomeLine = Line;
+	if (Line == 0 && !bHad) { return; }      // yolda gidenin çevresinde hiçbir şey kurulup silinmez
+	TArray<FTransform> At[5];
 	// Tarlanın içi: yoldan çıkanın çevresinde mısır sıraları durur, uzağı tek yüzeydir (SM_EV_Tarla).
 	if (Line != 0)
 	{
@@ -296,15 +313,7 @@ void AA9ExpeditionController::LayHome(double X)
 			}
 		}
 	}
-	// Direkler ince ve uzaktan okunur: bütün yol boyunca dururlar.
-	for (int32 K = 0; K * 48.0 < HomeYard - HomeRoad - 8.0; ++K)
-	{
-		const double A = HomeRoad + 10.0 + K * 48.0;
-		if (FMath::Abs(A - X) > 760.0) { continue; }
-		At[5].Add(HomePlace(A, 7.7));
-		if (A + 48.0 < HomeYard + 2.0) { At[6].Add(HomePlace(A, 7.7)); }
-	}
-	for (int32 i = 0; i < 7; ++i) { if (HomeRow[i]) { HomeRow[i]->ClearInstances(); if (At[i].Num()) { HomeRow[i]->AddInstances(At[i], false); } } }
+	for (int32 i = 1; i < 5; ++i) { UInstancedStaticMeshComponent* C = HomeRow[HomeField + i - 1]; if (C) { C->ClearInstances(); if (At[i].Num()) { C->AddInstances(At[i], false); } } }
 }
 
 /** Üs (0), kasaba (1), ev (2) arasında geçiş: varılan yer aradaki kararmada kurulur, bırakılan yer silinir. Araçla, bisikletle ya da yürüyerek. */
@@ -418,8 +427,8 @@ void AA9ExpeditionController::TickHome(float Dt)
 		if (HomeRow.Num()) { ClearHome(); }
 		// Kasaba kapıya yaklaşınca kurulur, uzaklaşınca kalkar: kararma yok.
 		const bool bClose = FMath::Abs(Me.X - HomeGate.X) < 90.0 && Me.X > -80.0;
-		if (!AtTown() && bClose && Me.Y > 118.0) { BuildTown(); }
-		else if (AtTown() && (Me.Y < 70.0 || !bClose)) { ClearTown(); HomeFor = 0.f; bEveningTrip = false; }
+		if (!AtTown() && bClose && Me.Y > 64.0) { BuildTown(); }
+		else if (AtTown() && (Me.Y < 24.0 || !bClose)) { ClearTown(); HomeFor = 0.f; bEveningTrip = false; }
 		return;
 	}
 	if (A9Base::InTown(Me.X, Me.Y))
@@ -427,16 +436,16 @@ void AA9ExpeditionController::TickHome(float Dt)
 		if (!AtTown()) { BuildTown(); }
 		TickTown(Dt);
 		const double T = A9Base::TownIn(Me.X, Me.Y).X;
-		if (T > 150.0) { if (!HomeRow.Num()) { BuildHome(); } LayHome(FMath::Max(HomeIn(Me.X, Me.Y).X, HomeRoad)); }
-		else if (T < 110.0 && HomeRow.Num()) { ClearHome(); }
+		if (T > 70.0) { if (!HomeRow.Num()) { BuildHome(); } LayHome(FMath::Max(HomeIn(Me.X, Me.Y).X, HomeRoad)); }
+		else if (T < 30.0 && HomeRow.Num()) { ClearHome(); }
 		return;
 	}
 	if (!HomeRow.Num()) { BuildHome(); }
 	const FVector2D H = HomeIn(Me.X, Me.Y);
 	HomeSide = H.Y;
 	LayHome(H.X);
-	if (H.X < HomeRoad + 200.0) { if (!AtTown()) { BuildTown(); } TickTown(Dt); }
-	else if (H.X > HomeRoad + 260.0 && AtTown()) { ClearTown(); }
+	if (H.X < HomeRoad + 640.0) { if (!AtTown()) { BuildTown(); } TickTown(Dt); }
+	else if (H.X > HomeRoad + 700.0 && AtTown()) { ClearTown(); }
 	if (bMorning && H.X < -340.0) { bMorning = false; UE_LOG(LogTemp, Display, TEXT("[A9] SERBEST: evden ayrıldı")); }
 	if (!bMorning && H.X > -330.0) { HomeFor += Dt; }                                       // akşam eve yaklaşınca başlar
 	if (FutLeaf)

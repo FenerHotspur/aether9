@@ -788,6 +788,7 @@ private:
 	void BuildHome();
 	void ClearHome();
 	void LayHome(double X);
+	void LayHomeRoad();
 	void PassHome(int32 To);
 	void TickHome(float Dt);
 	void TickEveningSky(float Dt);
