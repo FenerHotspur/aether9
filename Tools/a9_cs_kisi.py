@@ -14,10 +14,12 @@ KISI={
 75:('f_005','Hair_M_BobCurly',(.022,.013,.009),'scoopneck_blazer','skirt','dressFlats','Natural',dict(scoopneck=((240,232,214),''),blazer=((206,112,92),'balik'),skirt=((206,112,92),'balik'),dressFlats=((232,220,200),'')),'A9_52'),
 76:('m_003','Hair_M_SideSweptFringe',(.16,.095,.045),'buttonDown','slacks_belt','loafers','Full',dict(buttonDown=((116,158,168),'kare'),slacks=((178,164,134),''),loafers=((74,42,28),''),leatherBelt=((70,42,28),''),socks=((160,146,120),'')),'A9_55'),
 77:('m_001','Hair_S_AfroFade',(.012,.010,.009),'buttonDown_tie_blazer','slacks','oxfords','Dense',dict(buttonDown=(W_,''),Suspenders=((150,110,44),'cizgi'),blazer=((52,64,84),'balik'),slacks=((52,64,84),'balik'),oxfords=((26,24,24),''),socks=((36,38,46),'')),'A9_34')}
+# 78 Aksel Holm: m_002'nin başı, m_006'nın kırışıkları ve dökülmüş saçı; kır saç ve kaş
+KISI[78]=('m_002','Hair_S_HairLoss',(.34,.32,.29),'buttonDown_tie_vest','slacks_belt','oxfords','Messy',dict(buttonDown=((232,230,220),''),Suspenders=((48,52,60),'cizgi'),vest=((92,74,58),'orgu'),slacks=((74,74,72),'balik'),oxfords=((40,30,24),''),leatherBelt=((44,32,24),''),socks=((50,50,50),'')),'A9_54');ESKI={78:'m_006'}
 if len(NO)>1:
     for n in NO: r=os.system('python3 %s %d > /tmp/cs/k%d.log 2>&1'%(__file__,n,n));print(n,'tamam' if r==0 else 'HATA',flush=True)
     sys.exit()
-IRIS={70:(.50,.55,.55),71:(.50,.50,.50),72:(.85,.70,.55),73:(.35,.50,.55),74:(.75,.62,.45),75:(.42,.42,.42),76:(.80,.68,.52),77:(.32,.32,.32)}[NO[0]]
+IRIS={70:(.50,.55,.55),71:(.50,.50,.50),72:(.85,.70,.55),73:(.35,.50,.55),74:(.75,.62,.45),75:(.42,.42,.42),76:(.80,.68,.52),77:(.32,.32,.32),78:(.80,.74,.62)}[NO[0]]
 n=NO[0];AD='A9_%d'%n;YZ,SA,SR,UST,ALT,AYAK,KAS,RENK,GOZ=KISI[n];CI=YZ[0];FB='/tmp/cs/Insan/';PN='/tmp/cs/png/'
 sys.argv=['x','/tmp/cs/'+AD,R0+'Kaynak_Varliklar/Ekip/Beden','X'];exec(KAY[:KAY.index('yuz = oku(')]);import cv2;AD='A9_%d'%n;rapor={'ad':AD};rg=np.random.default_rng(n)
 g3=lambda a:oku(FB+'%s_tal_nrw_%s.fbx'%(CI,a),'LOD1')
@@ -92,11 +94,13 @@ for a,q in((UST,ust),(ALT,alt),(AYAK,ayak)):
         if tas: print('  tasan yuz',tas)
         u=np.clip(u,0,1);x,y,b=YER[kk];U2=np.empty_like(u);U2[...,0]=(x+2+u[...,0]*(b-4))/R;U2[...,1]=1-(y+2+(1-u[...,1])*(b-4))/R;ekle(q['P'],q['T'][S],U2,q['W'],'Tulum');bez(kk)
 # ---- saç
-HL=[(l,FB+'%s_%s_CardsMesh_Group0_LOD%d.fbx'%(YZ,SA,l)) for l in range(4)];SC=None
+HL=[(l,FB+'%s_%s_CardsMesh_Group0_LOD%d.fbx'%(ESKI.get(n,YZ),SA,l)) for l in range(4)];SC=None
 for l,f in HL:
     if not os.path.exists(f): continue
     SC=oku(f);e_=set(bpy.data.objects);bpy.ops.import_scene.fbx(filepath=f,use_anim=False);y_=set(bpy.data.objects)-e_;m_=[o for o in y_ if o.type=='MESH'][0].data;m_.calc_loop_triangles();ul=m_.uv_layers[-1];SC['UV']=np.array([ul.data[k].uv[:] for t in m_.loop_triangles for k in t.loops]).reshape(-1,3,2);[bpy.data.objects.remove(x) for x in y_]      # ilk UV ışık haritasıdır
     if len(SC['T'])<=9000: break
+if n in ESKI:      # başkasının saçı: kafatası kutusundan kafatası kutusuna
+    e6=np.array(json.load(open(PN+ESKI[n]+'_nrw_FaceMesh_LOD2.json'))['P'])*[1,-1,1];ku=lambda P:(lambda Z:(P[Z].min(0),P[Z].max(0)))(P[:,2]>P[:,2].max()-13.);(a0,a1),(b0,b1)=ku(e6),ku(yuz['P']);SC['P']=(SC['P']-(a0+a1)/2)*((b1-b0)/(a1-a0)).clip(.9,1.12)*1.012+(b0+b1)/2;kz=SC['P'][SC['T']][:,:,2].max(1)<b1[2]+.35;print('tepe kesilen',int((~kz).sum()));SC['T']=SC['T'][kz];SC['UV']=SC['UV'][kz]
 print('sac LOD',l,len(SC['T']),SC['P'].min(0).round(1),SC['P'].max(0).round(1),SC['UV'].reshape(-1,2).min(0).round(2),SC['UV'].reshape(-1,2).max(0).round(2))
 SP=SC['P'];dn,di=cKDTree(ust['P']).query(SP);a_=np.clip((J['neck_01'][2]+4-SP[:,2])/8,0,1);WS=[{'head':1-float(t),'neck_01':float(t)} if t>0 else {'head':1.} for t in a_];ekle(SP,SC['T'],SC['UV'],WS,'Hair')
 def hd(e):
@@ -106,7 +110,7 @@ def hd(e):
 cv_=hd('Coverage');at=cv2.imread(PN+SA+'_CardsAtlas_Attribute.png',-1);print('sac doku',cv_.shape,at.shape,[int(at[...,k].mean()) for k in range(at.shape[2])],[int(cv_[...,k].mean()) for k in range(cv_.shape[2] if cv_.ndim==3 else 1)]);cv_=cv2.resize(cv_[...,0] if cv_.ndim==3 else cv_,(1024,1024),interpolation=cv2.INTER_AREA);at=cv2.resize(at[...,:3],(1024,1024),interpolation=cv2.INTER_AREA);H_=np.dstack([at[...,0],at[...,1],at[...,2],cv_]);cv2.imwrite(DD+'T_%s_Hair.png'%AD,H_)
 # ---- dokular
 i_=int(YZ[-1])-1+(8 if CI=='m' else 0);ks=[(0,0),(0,1),(0,2),(0,3),(1,0),(1,1)]
-tile=lambda ad:(lambda A,r,c:A[r*2048:(r+1)*2048,c*2048:(c+1)*2048,:3])(cv2.imread(PN+ad+'.png'),ks[int(YZ[-1])-1][0]+(2 if CI=='m' else 0),ks[int(YZ[-1])-1][1])
+tile=lambda ad,YZ=YZ:(lambda A,r,c:A[r*2048:(r+1)*2048,c*2048:(c+1)*2048,:3])(cv2.imread(PN+ad+'.png'),ks[int(YZ[-1])-1][0]+(2 if CI=='m' else 0),ks[int(YZ[-1])-1][1])
 Y=cv2.resize(tile('FaceColorAtlas'),(1024,1024),interpolation=cv2.INTER_AREA).astype(np.float32);ao=cv2.imread(PN+'MH_head_occlusion_map.png',-1);ao=cv2.resize(ao[...,2] if ao.ndim==3 else ao,(1024,1024)).astype('f')/255;Y*=np.dstack([ao**.8,ao**.65,ao**.5])
 # saçın dibi: kart yakınındaki deri saç rengine döner, arada ten parlamaz
 s8=lambda c:np.where(np.asarray(c)<=.0031308,np.asarray(c)*12.92,1.055*np.asarray(c)**(1/2.4)-.055)*255;SB=np.float32(s8(SR)[::-1])
@@ -119,7 +123,7 @@ M=np.zeros((512,512),np.float32);C=M.copy();r_=np.clip(((1-uv[:,1])*512).astype(
 M=np.clip(M*(1+.25*cv2.GaussianBlur(rg.standard_normal((1024,1024)).astype('f'),(0,0),1.2)*3),0,1)*(.86 if SA!='Hair_S_HairLoss' else .45);Y=Y*(1-M[...,None])+SB*.80*M[...,None]
 kf=cv2.resize(cv2.imread(PN+'Eyebrows_M_%s_baked.png'%KAS,-1)[...,3],(1024,1024),interpolation=cv2.INTER_AREA).astype('f')/255 if os.path.exists(PN+'Eyebrows_M_%s_baked.png'%KAS) else 0*M
 kf=np.clip(kf*1.5,0,.92);Y=Y*(1-kf[...,None])+SB*.55*kf[...,None];cv2.imwrite(DD+'T_%s_Yuz_BC.png'%AD,np.clip(Y,0,255).astype(np.uint8))
-cv2.imwrite(DD+'T_%s_Yuz_N.png'%AD,cv2.resize(tile('FaceNormalAtlas'),(1024,1024),interpolation=cv2.INTER_AREA));cv2.imwrite(DD+'T_%s_El_BC.png'%AD,cv2.resize(tile('BodyColorAtlas'),(1024,1024),interpolation=cv2.INTER_AREA));G_=DD+'T_%s_'%GOZ
+cv2.imwrite(DD+'T_%s_Yuz_N.png'%AD,cv2.resize(tile('FaceNormalAtlas',ESKI.get(n,YZ)),(1024,1024),interpolation=cv2.INTER_AREA));cv2.imwrite(DD+'T_%s_El_BC.png'%AD,cv2.resize(tile('BodyColorAtlas'),(1024,1024),interpolation=cv2.INTER_AREA));G_=DD+'T_%s_'%GOZ
 import shutil
 for g_ in('GozL','GozR'):      # iris: camın altında kalan göz koyudur
     e_=cv2.imread(G_+g_+'.png').astype('f');yy,xx=np.mgrid[:e_.shape[0],:e_.shape[1]];rr=np.hypot(xx/e_.shape[1]-.5,yy/e_.shape[0]-.5);k_=np.clip((.172-rr)/.012,0,1)[...,None];e_=e_*(1-k_)+e_*np.float32(IRIS)*k_;e_*=(.80+.20*np.clip((.33-rr)/.1,0,1))[...,None];cv2.imwrite(DD+'T_%s_%s.png'%(AD,g_),np.clip(e_,0,255).astype(np.uint8))

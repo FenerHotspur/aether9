@@ -103,14 +103,15 @@ void AA9ExpeditionController::PlaceMoon()
 	OpenMoon->SetCustomPrimitiveDataFloat(1, Low);
 }
 
-/** Aksel Holm: şimdilik yönetmenin bedeniyle (43). Kendi yüzü yapılana dek böyledir. */
+/** Aksel Holm: kendi bedeni 78 (Tools/a9_cs_kisi.py); yoksa yönetmeninki. */
 void AA9ExpeditionController::PlaceHolm(float Dt, const FVector& At, double Yaw)
 {
 	if (!Tunnel) { return; }
 	if (!Holm)
 	{
-		Holm = AA9CrewBody::Has(43) ? GetWorld()->SpawnActor<AA9CrewBody>() : nullptr;
-		if (Holm && !Holm->Init(43)) { Holm->Destroy(); Holm = nullptr; }
+		const int32 Who = AA9CrewBody::Has(78) ? 78 : 43;
+		Holm = AA9CrewBody::Has(Who) ? GetWorld()->SpawnActor<AA9CrewBody>() : nullptr;
+		if (Holm && !Holm->Init(Who)) { Holm->Destroy(); Holm = nullptr; }
 		if (!Holm) { UE_LOG(LogA9Open, Error, TEXT("[A9] EKSIK MODEL: Holm")); return; }
 	}
 	const FTransform Frame(FRotator(0.0, -Yaw, 0.0), FVector(At.X, -At.Y, At.Z) * 100.0);
