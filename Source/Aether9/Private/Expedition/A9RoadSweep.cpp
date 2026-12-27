@@ -12,6 +12,7 @@
 #include "HAL/IConsoleManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Materials/MaterialInterface.h"
 #include "StaticMeshResources.h"
 #include "UObject/UObjectIterator.h"
 
@@ -74,6 +75,14 @@ namespace
 			if (!Pos.GetVertexData() || Index.Num() < 3) { ++Blind; continue; }
 			const UInstancedStaticMeshComponent* Many = Cast<UInstancedStaticMeshComponent>(C);
 			const FBox Local = C->GetStaticMesh()->GetBoundingBox();
+			// Aynı modelin içindeki ağaç ve ot kartları katı sayılmaz: kart çaprazı görünmez duvar olurdu.
+			TArray<FIntPoint> LeafFrom;
+			for (const FStaticMeshSection& Part : L.Sections)
+			{
+				const UMaterialInterface* Skin = C->GetStaticMesh()->GetMaterial(Part.MaterialIndex);
+				if (Skin && Skin->GetBlendMode() != BLEND_Opaque) { LeafFrom.Add(FIntPoint(Part.FirstIndex, Part.FirstIndex + Part.NumTriangles * 3)); }
+			}
+			auto Leaf = [&LeafFrom](int32 At) { for (const FIntPoint& R : LeafFrom) { if (At >= R.X && At < R.Y) { return true; } } return false; };
 			for (int32 i = 0, Num = Many ? Many->GetInstanceCount() : 1; i < Num; ++i)
 			{
 				FTransform T = C->GetComponentTransform();
@@ -99,7 +108,7 @@ namespace
 							if (Q.Y < SweepFrom || Q.Y > SweepTo || FMath::Abs(Q.X - SweepRoad) > SweepNear) { continue; }
 							const double Up = Q.Z - A9Base::GroundUp(Q.X, Q.Y);
 							if (Up < 0.35 || Up > 2.4) { continue; }
-							if (bWrite && bFixed && Up < 1.6 && FMath::Abs(Q.X - SweepRoad) > SweepHalf + 0.3)
+							if (bWrite && bFixed && !(LeafFrom.Num() && Leaf(f)) && Up < 1.6 && FMath::Abs(Q.X - SweepRoad) > SweepHalf + 0.3)
 							{
 								const int32 I = FMath::FloorToInt32((Q.X - A9Base::SolidX) / A9Base::SolidStep), J = FMath::FloorToInt32((Q.Y - A9Base::SolidY) / A9Base::SolidStep);
 								if (I >= 0 && J >= 0 && I < A9Base::SolidW && J < A9Base::SolidH) { const int32 K = J * A9Base::SolidW + I; Bits[K >> 3] |= 1 << (K & 7); }
