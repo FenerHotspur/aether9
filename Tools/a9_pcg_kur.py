@@ -55,7 +55,7 @@ TUR=dict(
  Cicek=dict(m=('T_FL_Habitat2','A'),kutu=HEP,ppm=.40,ex=35.,mod=(('Cicek1',1),('Cicek2',1)),boy=(.7,1.25),z=-2.,uz=60.,golge=False,egik=6.),
  Kabuk=dict(m=('T_FL_Habitat2','G'),kutu=KIYI,ppm=1.3,ex=30.,mod=(('Kabuk0',1),('Kabuk1',2)),boy=(.8,1.3),z=.4,uz=32.,golge=False,egik=2.),
  KuruDal=dict(m=('T_FL_Habitat2','B'),kutu=HEP,ppm=.05,ex=60.,mod=(('Dal2',2),('Dal3',2),('Dal4',1)),boy=(.55,1.1),z=1.2,uz=40.,golge=False,egik=2.),
- Cakil=dict(m=('T_FL_Habitat2','R'),kutu=KASABA,ppm=12.,ex=9.,mod=(('Tas1',1),('Tas3',1)),boy=(.04,.15),z=-.6,uz=26.,golge=False,egik=180.))
+ Cakil=dict(m=('T_FL_Habitat2','R'),kutu=KASABA,ppm=4.,ex=20.,mod=(('Tas1',1),('Tas3',1)),boy=(.04,.15),z=-.6,uz=26.,golge=False,egik=180.))
 def secici(etiket):
     s=unreal.PCGActorSelectorSettings()
     for k,v in dict(actor_filter=en(unreal.PCGActorFilter,'ALL_WORLD_ACTORS'),actor_selection=en(unreal.PCGActorSelection,'BY_TAG'),actor_selection_tag=etiket,select_multiple=True).items(): s.set_editor_property(k,v)
