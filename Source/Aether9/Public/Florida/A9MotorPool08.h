@@ -38,6 +38,8 @@ public:
 	virtual FString Report() const override;
 	/** Deneme: parçayı adıyla kullanır (a9.Mp08). Dönen: böyle bir parça var mı. */
 	virtual bool Work(const FString& Name);
+	/** Deneme konsolu (a9.Mp08, a9.Cekici). */
+	static void TryOut(const TArray<FString>& A, UWorld* W, const TCHAR* Tag);
 	const FString& KitTag() const { return Kit.Tag; }
 
 protected:

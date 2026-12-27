@@ -384,12 +384,22 @@ FString AA9MotorPool08::Report() const
 	return S;
 }
 
-static void TryOut(const TArray<FString>& A, UWorld* W, const TCHAR* Tag)
+void AA9MotorPool08::TryOut(const TArray<FString>& A, UWorld* W, const TCHAR* Tag)
 {
 	if (!W || !A.Num()) { return; }
 	for (TActorIterator<AA9MotorPool08> It(W); It; ++It)
 	{
 		if (It->KitTag() != Tag) { continue; }
+		if (A[0] == TEXT("zemin"))      // her tekerin altında ne var: yüzeyin adı ve yüksekliği, tekerin altı
+		{
+			for (UStaticMeshComponent* C : It->Tyre)
+			{
+				const FVector At = C->GetComponentLocation(); FHitResult Hit; FCollisionQueryParams Q(NAME_None, true, *It);
+				W->LineTraceSingleByChannel(Hit, At + FVector(0, 0, 30), At - FVector(0, 0, 200), ECC_Visibility, Q);
+				UE_LOG(LogA9Mp08, Display, TEXT("[A9] ZEMIN %s teker alti %.1f yuzey %.1f cm: %s / %s"), Tag, At.Z - It->Kit.TyreR, Hit.ImpactPoint.Z, *GetNameSafe(Hit.GetComponent()), Hit.GetComponent() && Cast<UStaticMeshComponent>(Hit.GetComponent()) ? *GetNameSafe(Cast<UStaticMeshComponent>(Hit.GetComponent())->GetStaticMesh()) : TEXT("-"));
+			}
+			return;
+		}
 		if (A[0] == TEXT("durum")) { UE_LOG(LogA9Mp08, Display, TEXT("[A9] %s"), *It->Report()); }
 		else if (A[0] == TEXT("bak") && A.Num() > 6)      // oyuncuyu aracın yanına, gözü verilen yere koyar (araç ekseni, cm)
 		{
@@ -410,5 +420,5 @@ static void TryOut(const TArray<FString>& A, UWorld* W, const TCHAR* Tag)
 	}
 	UE_LOG(LogA9Mp08, Warning, TEXT("[A9] %s haritada yok"), Tag);
 }
-static FAutoConsoleCommandWithWorldAndArgs GMp08(TEXT("a9.Mp08"), TEXT("Motor Pool 08 denemesi: a9.Mp08 <parca> | durum | koy x y yon | bak x y z hx hy hz [aci]"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W) { TryOut(A, W, TEXT("MP")); }));
-static FAutoConsoleCommandWithWorldAndArgs GTractor(TEXT("a9.Cekici"), TEXT("Agir cekici denemesi: a9.Mp08 ile ayni soz dizimi"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W) { TryOut(A, W, TEXT("CK")); }));
+static FAutoConsoleCommandWithWorldAndArgs GMp08(TEXT("a9.Mp08"), TEXT("Motor Pool 08 denemesi: a9.Mp08 <parca> | durum | koy x y yon | bak x y z hx hy hz [aci]"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W) { AA9MotorPool08::TryOut(A, W, TEXT("MP")); }));
+static FAutoConsoleCommandWithWorldAndArgs GTractor(TEXT("a9.Cekici"), TEXT("Agir cekici denemesi: a9.Mp08 ile ayni soz dizimi"), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W) { AA9MotorPool08::TryOut(A, W, TEXT("CK")); }));
