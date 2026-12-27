@@ -69,6 +69,10 @@ def kur2():
     ps=ea.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(4300.,-20000.,150.),unreal.Rotator(0.,0.,-90.));ps.set_actor_label('Baslangic')
     for r,x,y,yaw in((3,50.5,-206.,-90.),(0,43.6,-176.,-90.),(8,43.6,-160.,-90.)):
         a=ea.spawn_actor_from_class(unreal.A9Car,unreal.Vector(x*100.,y*100.,150.),unreal.Rotator(0.,0.,yaw));a.set_editor_property('ride',r);a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_%d'%r)
+    if os.path.exists(P+'Saved/a9_fl_sinama.txt'):      # 1. aşama sınaması: ışığı önceden pişmiş üç yapı World Partition haritasında; 2. aşamada kaldırılır
+        import struct;_h=open(KF+'arazi.r16','rb').read();yz=lambda x,y:(struct.unpack_from('<H',_h,2*(int(y+1500)*2017+int(x+700)))[0]-32768)/128.*.15
+        for n,x,y,yaw in(('SM_DV_EvA',84.,-214.,0.),('SM_MH_Oda',84.,-248.,0.),('SM_BA_Oda',84.,-276.,0.)): koy(M+n,x,y,yz(x,y)+.12,yaw,'Sinama_'+n)
+        R['sinama']=[round(yz(84.,y),2) for y in(-214.,-248.,-276.)]
     ws=ue.get_editor_world().get_world_settings();ws.set_editor_property('default_game_mode',unreal.A9FloridaMode);ws.set_editor_property('force_no_precomputed_lighting',True);ws.set_editor_property('kill_z',-100000.)
 def arazi_var(): return any(isinstance(a,unreal.LandscapeStreamingProxy) for a in ea.get_all_level_actors())
 def tik(dt):
