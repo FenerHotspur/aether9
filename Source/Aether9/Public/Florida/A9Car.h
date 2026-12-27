@@ -64,7 +64,7 @@ protected:
 	/** Teker ışınlarının görmeyeceği öteki araç (bağlı dorse ya da çekici). */
 	UPROPERTY() TObjectPtr<AActor> Mate;
 	/** Arka yayın sertliği, boş ağırlığa göre kat: yük taşıyan araçta büyük. */
-	double RearK = 1.0;
+	double RearK = 1.0, FrontK = 1.0;
 	/** İçerideyken E: baktığı kolu, düğmeyi kullanır; true dönerse inilmez. */
 	virtual bool Grab() { return false; }
 	/** Kendi kabini olan araç: eski kabin parçaları kurulmaz, dış kabuk gizlenmez. */

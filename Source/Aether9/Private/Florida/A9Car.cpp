@@ -420,13 +420,13 @@ void AA9Car::AsyncPhysicsTickActor(float Dt, float Sim)
 		const FVector A = Origin + Rot.RotateVector(FootAt(i) * 100.0);
 		const double Dn = FVector::DotProduct(-Up, O.G[i].N);
 		if (Dn > -0.2) { continue; }                                    // teker yere bakmıyor (araç yatmış)
-		const double Far = FVector::DotProduct(O.G[i].P - A, O.G[i].N) / Dn * 0.01, Sg = i >= 2 ? Sag / RearK : Sag, Press = Reach + Sg - Far, Hard = i >= 2 ? Spring * RearK : Spring;
+		const double Far = FVector::DotProduct(O.G[i].P - A, O.G[i].N) / Dn * 0.01, Stf = i >= 2 ? RearK : FrontK, Sg = Sag / Stf, Press = Reach + Sg - Far, Hard = Spring * Stf;
 		if (Press <= 0.0) { continue; }
 		++Down; SeenPress[i].store(static_cast<float>(Press - Sg + Sag));
 		const FVector C = A - Up * Far * 100.0, Vc = (V + FVector::CrossProduct(W, C - Com)) * 0.01;
-		double Fz = Hard * Press - Damp * (i >= 2 ? FMath::Sqrt(RearK) : 1.0) * FVector::DotProduct(Vc, Up);
+		double Fz = Hard * Press - Damp * FMath::Sqrt(Stf) * FVector::DotProduct(Vc, Up);
 		if (Press > Sag * 2.4) { Fz += Hard * 6.0 * (Press - Sag * 2.4); }      // yay dibe vurur
-		Fz = FMath::Clamp(Fz, 0.0, Share * 9.81 * 7.0 * RearK);
+		Fz = FMath::Clamp(Fz, 0.0, Share * 9.81 * 7.0 * Stf);
 		Push(Up * Fz, A);
 		// Lastik: yanal kaymayı durdurmak ister, ancak yükü kadar tutar.
 		const FVector N = O.G[i].N, Nose = i < 2 ? (Fwd * FMath::Cos(Steer) + Right * FMath::Sin(Steer)) : Fwd;

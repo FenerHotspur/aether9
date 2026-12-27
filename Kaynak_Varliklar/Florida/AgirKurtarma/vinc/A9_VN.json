@@ -1,0 +1,492 @@
+{
+"Bom": {
+"pv": [
+-263.0,
+-0.0,
+192.0
+],
+"ust": "Ust",
+"ucgen": 4912,
+"mal": [
+"VN_Sari",
+"CK_Gres",
+"CK_Celik",
+"MP_Kara"
+]
+},
+"Tambur_K": {
+"pv": [
+-353.0,
+-0.0,
+208.0
+],
+"ust": "Ust",
+"ucgen": 6432,
+"mal": [
+"CK_Celik",
+"CK_Halat"
+]
+},
+"Tambur_B": {
+"pv": [
+-373.0,
+-0.0,
+258.0
+],
+"ust": "Ust",
+"ucgen": 6432,
+"mal": [
+"CK_Celik",
+"CK_Halat"
+]
+},
+"Kol_Donus": {
+"pv": [
+-277.0,
+-110.0,
+196.0
+],
+"ust": "Ust",
+"ucgen": 216,
+"mal": [
+"MP_Krom",
+"MP_Kara"
+]
+},
+"Kol_Bom": {
+"pv": [
+-277.0,
+-89.0,
+196.0
+],
+"ust": "Ust",
+"ucgen": 216,
+"mal": [
+"MP_Krom",
+"MP_Turuncu"
+]
+},
+"Kol_Kanca": {
+"pv": [
+-277.0,
+-68.0,
+196.0
+],
+"ust": "Ust",
+"ucgen": 216,
+"mal": [
+"MP_Krom",
+"MP_Kirmizi"
+]
+},
+"Ibre_Aci": {
+"pv": [
+-256.6,
+-105.0,
+230.0
+],
+"ust": "Ust",
+"ucgen": 76,
+"mal": [
+"MP_Ibre",
+"MP_Kara"
+]
+},
+"Ibre_Yuk": {
+"pv": [
+-256.6,
+-73.0,
+230.0
+],
+"ust": "Ust",
+"ucgen": 76,
+"mal": [
+"MP_Ibre",
+"MP_Kara"
+]
+},
+"Kiris_OL": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 264,
+"mal": [
+"VN_Sari",
+"MP_Kara"
+]
+},
+"Pabuc_OL": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 272,
+"mal": [
+"MP_Krom",
+"CK_Celik"
+]
+},
+"Kiris_OR": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 264,
+"mal": [
+"VN_Sari",
+"MP_Kara"
+]
+},
+"Pabuc_OR": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 272,
+"mal": [
+"MP_Krom",
+"CK_Celik"
+]
+},
+"Kiris_AL": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 264,
+"mal": [
+"VN_Sari",
+"MP_Kara"
+]
+},
+"Pabuc_AL": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 272,
+"mal": [
+"MP_Krom",
+"CK_Celik"
+]
+},
+"Kiris_AR": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 264,
+"mal": [
+"VN_Sari",
+"MP_Kara"
+]
+},
+"Pabuc_AR": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 272,
+"mal": [
+"MP_Krom",
+"CK_Celik"
+]
+},
+"Kanca_Blok": {
+"pv": [
+973.0,
+-0.0,
+240.0
+],
+"ust": "",
+"ucgen": 2540,
+"mal": [
+"VN_Sari",
+"CK_Celik",
+"CK_Gres",
+"MP_Kara",
+"MP_Pas"
+]
+},
+"Halat": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 32,
+"mal": [
+"CK_Halat"
+]
+},
+"Aski_Halkasi": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 480,
+"mal": [
+"CK_Celik"
+]
+},
+"Teker_On": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 14960,
+"mal": [
+"MP_Lastik",
+"CK_Jant",
+"MP_Pas",
+"MP_Kara"
+]
+},
+"Teker_Arka": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 15168,
+"mal": [
+"MP_Lastik",
+"CK_Jant",
+"MP_Pas",
+"MP_Kara"
+]
+},
+"Ust_Cam": {
+"pv": [
+-355.0,
+-0.0,
+0.0
+],
+"ust": "Ust",
+"ucgen": 26,
+"mal": [
+"MP_Cam"
+]
+},
+"Ust": {
+"pv": [
+-355.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 6964,
+"mal": [
+"VN_Gri",
+"VN_Sari",
+"MP_Kara",
+"MP_Krom",
+"MP_Egzoz",
+"CK_Gres",
+"CK_Celik",
+"MP_Kaucuk",
+"CK_Ic",
+"MP_Paspas",
+"CK_Vinil",
+"MP_Sase",
+"VN_Kadran"
+]
+},
+"Camlar": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 796,
+"mal": [
+"MP_Cam"
+]
+},
+"Kabin": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 73404,
+"mal": [
+"CK_Ic",
+"MP_Paspas",
+"MP_Vinil",
+"MP_Krom",
+"MP_Bakalit",
+"MP_Ibre",
+"MP_GostergeCam",
+"CK_Kadran",
+"MP_Kara",
+"MP_Kirmizi",
+"MP_Celik",
+"MP_Pirinc",
+"MP_RadyoCam",
+"MP_Demir",
+"MP_Kaucuk",
+"CK_Vinil",
+"MP_Pas",
+"MP_Dokuma",
+"MP_FarCam"
+]
+},
+"Govde": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 95094,
+"mal": [
+"VN_Gri",
+"MP_Krom",
+"VN_Sari",
+"MP_Pas",
+"MP_Kara",
+"CK_Izgara",
+"MP_Ayna",
+"MP_FarCam",
+"MP_Turuncu",
+"MP_Kaucuk",
+"CK_Celik",
+"MP_Sase",
+"MP_Dokum",
+"CK_Depo",
+"CK_Ic",
+"CK_Motor",
+"CK_Pasli",
+"MP_Celik",
+"MP_FiltreKara",
+"MP_RadPirinc",
+"CK_Gres",
+"MP_Kirmizi"
+]
+},
+"_": {
+"dingil": [
+0,
+-362.0,
+-491.0
+],
+"iz": [
+102.0,
+106,
+74.5
+],
+"yaricap": 54.25,
+"donme": [
+-355.0,
+0,
+146.0
+],
+"bom": [
+-263.0,
+0,
+192.0,
+1200.0
+],
+"uc": [
+1218.0,
+0,
+-6
+],
+"cati": [
+-469.99999999999994,
+0,
+408.0
+],
+"goz": [
+-343.0,
+-89.0,
+276.0
+],
+"ayak": {
+"OL": [
+-242.0,
+-141
+],
+"OR": [
+-242.0,
+141
+],
+"AL": [
+-642.0,
+-141
+],
+"AR": [
+-642.0,
+141
+]
+},
+"kanca": 68.0,
+"mal": [
+"CK_Celik",
+"CK_Depo",
+"CK_Gres",
+"CK_Halat",
+"CK_Ic",
+"CK_Izgara",
+"CK_Jant",
+"CK_Kadran",
+"CK_Motor",
+"CK_Pasli",
+"CK_Vinil",
+"MP_Ayna",
+"MP_Bakalit",
+"MP_Cam",
+"MP_Celik",
+"MP_Demir",
+"MP_Dokum",
+"MP_Dokuma",
+"MP_Egzoz",
+"MP_FarCam",
+"MP_FiltreKara",
+"MP_GostergeCam",
+"MP_Ibre",
+"MP_Kara",
+"MP_Kaucuk",
+"MP_Kirmizi",
+"MP_Krom",
+"MP_Lastik",
+"MP_Pas",
+"MP_Paspas",
+"MP_Pirinc",
+"MP_RadPirinc",
+"MP_RadyoCam",
+"MP_Sase",
+"MP_Turuncu",
+"MP_Vinil",
+"VN_Gri",
+"VN_Kadran",
+"VN_Sari"
+]
+}
+}
