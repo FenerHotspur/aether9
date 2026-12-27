@@ -52,7 +52,7 @@ def modeller_kur():
     mb=yk_('/Game/Florida/Bitki/M_FL_Bitki');EM='/Game/Aether9/EarthSide/Meshes/';ET='/Game/Aether9/EarthSide/Textures/'
     AG=((1.,1.),(.45,.42),(.18,.20),(.06,.09))
     for i in(0,1): PB['Mese%d'%i]=model_d('SM_FLD_Mese%d'%i,EM+'SM_KB_Mese%d'%i,mb,AG,carp=True)
-    PB['Palm']=model_d('SM_FLD_Palm',EM+'SM_DP_Degirmen',palm_mal,((1.,1.),(.40,.30),(.14,.12)))
+    PB['Palm']=model_d('SM_FLD_Palm',EM+'SM_DP_Degirmen',palm_mal,((1.,1.),(.40,.30),(.14,.12),(.05,.05)))
     pm=yaprak('Palmetto',ET+'T_FB_Yelpaze',ton=(9.5,10.5,8.5),kes='s.a*1.15',ic='saturate(.15+length(lp.xy)/90.)',boy=150.,salla=3.5,sari=.12)
     for i in(1,2): PB['Palmetto%d'%i]=model_d('SM_FLD_Palmetto%d'%i,EM+'SM_FB_Yelpaze%d'%i,pm,((1.,1.),(.45,.30),(.18,.12)))
     cl=yaprak('Cali',CP+'Textures/Flora/Bushs/T_Bush05_D',ton=(1.15,1.12,.95),ic='saturate(.1+length(lp.xy)/80.)',boy=150.,salla=3.);PB['Cali']=model_d('SM_FLD_Cali',CP+'Meshes/Flora/Bushs/SM_Bush5_01',cl)
