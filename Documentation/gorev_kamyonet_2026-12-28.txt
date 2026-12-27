@@ -1,0 +1,145 @@
+AETHER9 — COMPLETE AAA PICKUP TRUCK IMPLEMENTATION
+
+UNREAL ENGINE 5 | PHOTOREALISTIC 4K UHD | FULL AUTONOMOUS EXECUTION
+
+Your task is to transform the supplied 1960s NASA Space Flight Operations pickup truck references into a fully realized, historically authentic, photorealistic and functional in-game vehicle.
+
+You have full autonomy to execute this task. Do not ask me questions or wait for approval for routine development decisions. Research, build, integrate, test, optimize and fix everything continuously until completion.
+
+1. VEHICLE RECONSTRUCTION
+
+Recreate the reference vehicle as accurately as possible.
+
+- Preserve original 1960s proportions, dimensions, silhouette and design.
+- Reconstruct the entire exterior and interior.
+- Model every component individually where practical.
+- Reproduce authentic materials, surface imperfections, paint, rubber, glass, metal and upholstery.
+- Use the supplied Nano Banana reference images as the primary visual reference.
+- Do not substitute generic modern pickup assets.
+
+2. COMPLETE INTERACTIVE INTERIOR
+
+The player must be able to enter and operate the vehicle.
+
+Implement functional:
+
+- Driver and passenger doors.
+- Seats and realistic seating positions.
+- Steering wheel with proper rotation.
+- Accelerator, brake and clutch pedals.
+- Manual transmission and gear shifting.
+- Dashboard, gauges, switches and indicator lights.
+- Headlights, indicators, horn and wipers.
+- Windows, door handles and locks.
+- Engine ignition and shutdown.
+- Functional speedometer, fuel gauge and temperature gauge.
+
+Every interactive component must have a real gameplay function.
+
+3. REALISTIC VEHICLE PHYSICS
+
+Implement a convincing physical driving system:
+
+- Accurate vehicle mass and centre of gravity.
+- Realistic suspension and wheel travel.
+- Tire friction and road grip.
+- Engine torque and RPM.
+- Manual gearbox and clutch behaviour.
+- Acceleration, braking and steering response.
+- Realistic collisions and ground contact.
+- Functional headlights and vehicle lighting.
+
+The truck must behave like a real vintage pickup, not an arcade vehicle.
+
+4. AAA VISUAL QUALITY
+
+Target photorealistic 4K UHD presentation:
+
+- High-quality PBR materials.
+- Detailed 4K textures where performance permits.
+- Realistic reflections, shadows and lighting.
+- Detailed interior materials and upholstery.
+- Authentic glass transparency and reflections.
+- Realistic dirt, scratches, wear and aging.
+- High-quality exterior and interior lighting.
+- Proper LODs, texture streaming and optimized shaders.
+
+Use Unreal Engine 5's appropriate rendering technologies without introducing unnecessary performance overhead.
+
+5. HISTORICAL AUTHENTICITY
+
+The vehicle must belong naturally to Aether9's 1960–1978 Apollo-era world.
+
+Preserve:
+
+- Period-correct styling.
+- Historically appropriate instruments and equipment.
+- NASA Space Flight Operations markings.
+- Authentic period materials and colours.
+
+No futuristic elements, modern dashboards or visually inconsistent components.
+
+6. WORLD INTEGRATION
+
+Place the completed truck naturally inside the existing hangar/workshop shown in the reference.
+
+- Correct vehicle scale relative to doors, tools and buildings.
+- Proper tire-to-ground contact.
+- Realistic shadows and reflections.
+- Functional parking and driving space.
+- Working entry and exit interaction.
+- Seamless integration with existing world lighting and environmental audio.
+
+Do not scatter unnecessary assets or alter unrelated completed environments.
+
+7. SOUND DESIGN
+
+Create synchronized, realistic vehicle audio:
+
+- Engine startup and shutdown.
+- Engine idle and RPM variation.
+- Gear changes and clutch sounds.
+- Tire and suspension sounds.
+- Door opening and closing.
+- Horn, indicators and headlights.
+- Interior cabin acoustics.
+- Exterior engine sound with realistic spatial attenuation.
+
+Audio must respond directly to vehicle physics and player interactions.
+
+8. QUALITY ASSURANCE
+
+Work in measurable stages:
+
+1. Inspect existing project architecture and available assets.
+2. Inventory all relevant vehicle references and existing resources.
+3. Build the complete vehicle.
+4. Implement interactive systems and physics.
+5. Integrate into the existing hangar.
+6. Test every interaction.
+7. Test driving, collisions, suspension and ground contact.
+8. Verify visual quality, lighting, textures and sound synchronization.
+9. Optimize performance and fix all discovered issues.
+10. Produce a final implementation and testing report.
+
+Do not mark a component complete simply because it has been modeled. It must work, be tested and be visually verified.
+
+9. PERFORMANCE
+
+Respect Aether9's existing hardware constraints:
+
+- AMD Radeon RX 560X 4GB VRAM target.
+- Aim for stable 47–60 FPS.
+- Avoid unnecessary VRAM consumption.
+- Use sensible LODs, texture streaming and optimized materials.
+- No unnecessary Nanite or Lumen dependency.
+
+FINAL DIRECTIVE
+
+This is not a decorative vehicle prop. It is a complete, historically authentic, physically functional and fully interactive vehicle.
+
+Use the highest practical quality available. Complete the truck before moving to unrelated work. Do not damage existing Moon, Mars or other completed environments.
+
+Work autonomously, continuously test your implementation, repair your own mistakes and continue until the vehicle is genuinely ready for Aether9.
+
+FINAL STANDARD: A vehicle that looks, sounds, feels and operates like a real 1960s pickup truck inside a world-class Unreal Engine 5 simulation.
