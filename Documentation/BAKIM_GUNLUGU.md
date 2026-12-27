@@ -6,3 +6,5 @@ Durumlar: DÜZELDİ (oyunda görüldü) / KODLANDI (denenmedi) / AÇIK.
 |---|---|---|---|
 | 04:34 | Future City: palmiyeler; Date Palm paketi çizgi film gibi durdu, çıkarıldı | DÜZELDİ | ge_palmiye, ort. 103,8 FPS |
 | 04:44 | Helikopterin çatı haritası (A9_Engel.bin) yürüme haritasının altında ezilmişti (27 Aralık 03:14'ten beri); eski dosya geçmişten geri alındı, yürüme haritası A9_Kati.bin oldu | KODLANDI | log: "catilar bilinmiyor" |
+| 04:45 | SILO-4 içine yağmur ve kar yağıyordu | DÜZELDİ | ge_siloyagmur: dışarıda kar, içeride kuru (yağmur ve kar modunda tünel ve kuyu) |
+| 04:44 | Future City bahçesi: tropik bitki, hindistan cevizi, ahşap direk, yangın musluğu, basamak taşı | DÜZELDİ | ge_bahce, ort. 74,2 / %1 düşük 61,3 FPS |
