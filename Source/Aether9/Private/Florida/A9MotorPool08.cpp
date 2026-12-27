@@ -3,6 +3,7 @@
 #include "Florida/A9MotorPool08.h"
 
 #include "Core/Aether9CVars.h"
+#include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
 #include "Components/BoxComponent.h"
@@ -385,11 +386,13 @@ static FAutoConsoleCommandWithWorldAndArgs GMp08(TEXT("a9.Mp08"), TEXT("Motor Po
 		if (A[0] == TEXT("durum")) { UE_LOG(LogA9Mp08, Display, TEXT("[A9] %s"), *It->Report()); }
 		else if (A[0] == TEXT("bak") && A.Num() > 6)      // oyuncuyu aracın yanına, gözü verilen yere koyar (araç ekseni, cm)
 		{
-			APlayerController* PC = W->GetFirstPlayerController(); APawn* P = PC ? PC->GetPawn() : nullptr; if (!P) { return; }
+			// Deneme kamerası: oyuncu yerinden oynamaz, yalnız bakış aracın eksenindeki noktaya geçer; "bak son" oyuncuya döner.
+			APlayerController* PC = W->GetFirstPlayerController(); if (!PC) { return; }
+			static TWeakObjectPtr<ACameraActor> Eye; if (!Eye.IsValid()) { Eye = W->SpawnActor<ACameraActor>(); if (Eye.IsValid()) { Eye->GetCameraComponent()->SetConstraintAspectRatio(false); } } if (!Eye.IsValid()) { return; }
 			const FTransform T = It->Skin->GetComponentTransform(); const FVector E = T.TransformPosition(FVector(FCString::Atod(*A[1]), FCString::Atod(*A[2]), FCString::Atod(*A[3]))), H = T.TransformPosition(FVector(FCString::Atod(*A[4]), FCString::Atod(*A[5]), FCString::Atod(*A[6])));
-			P->SetActorEnableCollision(false); if (AA9Walker* X = Cast<AA9Walker>(P)) { X->GetCharacterMovement()->StopMovementImmediately(); X->GetCharacterMovement()->SetMovementMode(MOVE_Flying); }
-			P->SetActorLocation(E - FVector(0, 0, 76)); PC->SetControlRotation((H - E).Rotation());
+			Eye->SetActorLocationAndRotation(E, (H - E).Rotation()); Eye->GetCameraComponent()->SetFieldOfView(A.Num() > 7 ? FCString::Atof(*A[7]) : 70.f); PC->SetViewTargetWithBlend(Eye.Get(), 0.f);
 		}
+		else if (A[0] == TEXT("bak")) { if (APlayerController* PC = W->GetFirstPlayerController()) { PC->SetViewTargetWithBlend(PC->GetPawn(), 0.f); } }
 		else if (A[0] == TEXT("koy") && A.Num() > 3)      // deneme yeri: x y yön (m, derece); yer ışınla bulunur
 		{
 			const FVector At(FCString::Atod(*A[1]) * 100., FCString::Atod(*A[2]) * 100., 0.); FHitResult Hit; FCollisionQueryParams Q(NAME_None, false, *It);

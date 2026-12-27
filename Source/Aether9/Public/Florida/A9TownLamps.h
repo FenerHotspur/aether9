@@ -21,7 +21,7 @@ public:
 	/** Lamba camının yeri, cm. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") TArray<FVector> Heads;
 	/** Kandela; gece pozlamasına göre ayarlanır. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") float Power = 420000.f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") float Power = 3600000.f;
 
 private:
 	static constexpr int32 Pool = 8;
