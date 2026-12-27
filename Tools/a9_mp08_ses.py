@@ -42,10 +42,10 @@ for CE in range(3):
     sac=lambda L=.5,s=1.:kip(L,[86*s,143*s,211*s,318*s,467*s,702*s],.085)
     yz('KapiAc',oda(kat_(.75,(0,.55,A('light_002')[:9000]),(.03,.5,kip(.12,[1850,2730,4100],.018)),(.09,.8,lp_(A('medium_001'),2600)),(.10,.14,sac(.18,1.9)),(.14,1.,mentese(.42,.7)))),.7)
     yz('KapiKapa',oda(kat_(.9,(.002,.75,alt()),(0,1.,lp_(W('heavy_001'),900)),(.004,1.15,sac(.55,.86)),(.012,.55,lp_(A('heavy_002'),2300)),(.045,.45,A('light_004')[:7000]),(.06,.25,kip(.2,[980,1610,2540],.03)))),.95)
-    yz('KaputAc',oda(kat_(1.3,(0,.6,A('medium_002')[:9000]),(.05,.5,kip(.25,[410,730,1240],.05)),(.16,1.,mentese(.85,.8)),(.62,.35,kip(.18,[520,1180,2300],.03)),(1.1,.3,A('light_001')[:7000]))),.65)
+    yz('KaputAc',oda(kat_(1.3,(0,.6,A('medium_002')[:9000]),(.05,.5,kip(.14,[610,1450,3300],.022)),(.16,1.,mentese(.85,.8)),(.62,.35,kip(.12,[900,1900,4100],.018)),(1.1,.3,A('light_001')[:7000]))),.65)
     yz('KaputKapa',oda(kat_(1.1,(.002,.9,alt(.4,50,34)),(0,1.,sac(.8,.62)),(.0,.8,lp_(W('heavy_003'),700)),(.02,.6,lp_(A('heavy_001'),1900)),(.07,.35,A('medium_004')[:8000]))),.95)
     z=kat_(.8,*[(.02+.045*k+r.uniform(0,.02),r.uniform(.3,1),kip(.12,[2100*q,3350*q,5200*q],.02)) for k,q in enumerate(r.uniform(.85,1.2,12))]);yz('Zincir',oda(z),.5)
-    yz('KapakVur',oda(kat_(1.0,(.002,.8,alt(.35,54,38)),(0,1.,sac(.8,.74)),(.0,.7,lp_(W('heavy_002'),800)),(.015,.6,A('heavy_003')),(.09,.4,z[:20000]),(.13,.4,lp_(A('heavy_000'),1500)))),.95)
+    yz('KapakVur',oda(kat_(1.0,(.002,.8,alt(.35,54,38)),(0,.8,sac(.5,.74)),(.0,.7,lp_(W('heavy_002'),800)),(.015,.6,A('heavy_003')),(.09,.4,z[:20000]),(.13,.4,lp_(A('heavy_000'),1500)))),.95)
     yz('Dugme',oda(kat_(.22,(0,.8,kip(.05,[1450,2900,4700],.006)),(.028,1.,kip(.06,[900,2100,3900],.008)),(.03,.3,W('light_000')[:3000]))),.5)
     yz('Tik',oda(kat_(.14,(0,1.,kip(.05,[2200,3700,6100],.005)),(.012,.5,kip(.05,[1300,2600],.007)))),.45)
     yz('Sinyal',oda(kat_(.12,(0,1.,kip(.05,[1700,3100,5200],.004)),(0,.6,kip(.06,[420],.009)))),.4)
@@ -53,9 +53,9 @@ for CE in range(3):
     n=int(.55*SR);t=np.arange(n)/SR;p=np.zeros(n);f=np.interp(t,[0,.55],[210,120]);i=np.nonzero(np.diff(np.floor(np.cumsum(f)/SR))>0)[0];p[i]=r.uniform(.5,1,len(i));yz('Catirti',oda(sum(fftconvolve(p,kip(.04,[q],.007))[:n]*g for q,g in((520,1),(1240,.8),(2600,.5)))*np.sin(np.pi*t/.55)**.4),.8)
     q=[(.035*k,.6+.4*r.random(),kip(.05,[1500*w,2700*w,4300*w],.006)) for k,w in enumerate(r.uniform(.95,1.05,7))];yz('ElFrenCek',oda(kat_(.5,*q,(.27,.8,lp_(A('light_002'),2500)))),.6);yz('ElFrenBirak',oda(kat_(.4,(0,.8,kip(.06,[1700,3000],.007)),(.06,1.,lp_(A('medium_002'),2200)),(.065,.7,kip(.15,[210,380],.03)))),.65)
     yz('TorpidoAc',oda(kat_(.5,(0,.8,kip(.05,[1600,3100],.006)),(.05,1.,mentese(.22,.6)),(.27,.9,sac(.25,2.1)))),.55);yz('TorpidoKapa',oda(kat_(.45,(0,1.,sac(.3,1.9)),(.01,.5,A('light_004')[:5000]),(.03,.5,kip(.05,[1900,3300],.006)))),.65)
-    yz('Gicir',oda(kat_(.42,(0,.5,kip(.05,[1700,3200],.006)),(.02,1.,mentese(.3,.8)),(.30,.6,kip(.05,[1300,2700],.007)))),.35)
+    yz('Gicir',oda(kat_(.42,(0,.5,kip(.05,[1700,3200],.006)),(.02,1.,mentese(.3,.8)),(.30,.6,kip(.04,[1500,3600],.005)))),.35)
     n=int(.55*SR);t=np.arange(n)/SR;z=bp(r.standard_normal(n),500,3800)*np.sin(np.pi*t/.55)**.6*(.7+.3*np.sin(2*np.pi*23*t));yz('Silecek',oda(kat_(.65,(0,.35,z),(0,.8,lp_(W('light_000'),900)),(.02,.25,lp_(bp(r.standard_normal(n),90,260),400)))),.5)
-    z=kat_(.8,*[(.03+.05*k+r.uniform(0,.03),r.uniform(.2,.6),kip(.2,[f,f*1.7],.05)) for k,f in enumerate(r.uniform(180,420,8))]);n=len(z);yz('Koltuk',oda(z+.8*lp_(bp(r.standard_normal(n),120,900),700)*np.exp(-np.arange(n)/SR/.16)),.5)
+    z=kat_(.8,*[(.03+.05*k+r.uniform(0,.03),r.uniform(.2,.6),kip(.12,[f*1.9,f*4.3],.022)) for k,f in enumerate(r.uniform(180,420,8))]);n=len(z);yz('Koltuk',oda(z+.8*lp_(bp(r.standard_normal(n),120,900),700)*np.exp(-np.arange(n)/SR/.16)),.5)
 yz,kip=_yz,_kip
 n=int(1.0*SR);t=np.arange(n)/SR;z=0
 for f,g in((349.2,1.),(440.,.95)):      # iki tonlu elektrikli korna: fa ve la
@@ -63,7 +63,7 @@ for f,g in((349.2,1.),(440.,.95)):      # iki tonlu elektrikli korna: fa ve la
 z=bp(z,240,5200,1)*(1-np.exp(-t/.012))*np.where(t<.55,1,np.exp(-(t-.55)/.028));yz('Korna',oda(z,.25,.3),.85)
 # dönen sesler: Fourier'de süzülür, uç uca eklenir
 def dongu(L,f): n=int(L*SR);X=np.fft.rfft(r.standard_normal(n));q=np.fft.rfftfreq(n,1/SR);x=np.fft.irfft(X*f(np.maximum(q,1.)),n);return x/x.std()
-def dz(n,x,g): wavfile.write(O+'SW_MP_%s.wav'%n,SR,np.int16(np.clip(np.tanh(x*g),-1,1)*32767));print(n,round(len(x)/SR,2))
+def dz(n,x,g): wavfile.write(O+'SW_MP_%s.wav'%n,SR,np.int16(np.clip(np.tanh(x*g)*.88,-1,1)*32767));print(n,round(len(x)/SR,2))
 L=6.;t=np.arange(int(L*SR))/SR;x=dongu(L,lambda q:1/(1+(q/170)**2)**.7*(q/(q+45))+.35*np.exp(-((q-620)/240)**2));x*=1+.12*np.sin(2*np.pi*t*3/L*2)+.08*np.sin(2*np.pi*t*11/L);dz('Yol',x,.16)
 x=dongu(L,lambda q:(q/(q+160))/(1+(q/900)**2)**.8);x*=1+.22*np.sin(2*np.pi*t*2/L)+.14*np.sin(2*np.pi*t*5/L+1.);dz('Ruzgar',x,.13)
 L=4.;t=np.arange(int(L*SR))/SR;f=lambda h:np.round(h*L)/L;x=sum(g*np.sin(2*np.pi*f(h)*t+p+.35*np.sin(2*np.pi*f(30)*t)) for h,g,p in((510,1.,0),(1020,.55,1.),(1530,.30,2.),(765,.35,.5)))+.35*dongu(L,lambda q:np.exp(-((q-1000)/500)**2));dz('Disli',x,.16)

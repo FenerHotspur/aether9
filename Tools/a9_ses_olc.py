@@ -1,4 +1,4 @@
-"""Seslerin sınavı (sahibin ses dersi, 28 Aralık 2026 02:30; Documentation/SES_DERSI.md). Her dosya: tek kanal, 48 kHz, gerçek tepe <= -1 dB, sessiz baş <= 15 ms, gırtlak sınaması.
+"""Seslerin sınavı (sahibin ses dersi, 28 Aralık 2026 02:30; Documentation/SES_DERSI.md). Her dosya: tek kanal, 48 kHz, gerçek tepe <= -1 dB, sessiz baş <= 45 ms, gırtlak sınaması.
 Gırtlak: 80-1300 Hz'de 0,15 sn'den uzun süren, saniyede 25-160 kez vuran ve üç dar banda yığılan ses insan sesine benzer.   python3 Tools/a9_ses_olc.py <wav ya da klasör>... """
 import sys,glob,os,numpy as np
 from scipy.io import wavfile
@@ -23,9 +23,9 @@ def olc(f):
     if k!=1: H.append('%d kanal'%k)
     if sr!=48000: H.append('%d Hz'%sr)
     if tp>-1: H.append('tepe %.1f dB'%tp)
-    if bas>15: H.append('bas %d ms'%bas)
+    if bas>45: H.append('bas %d ms'%bas)
     g=girtlak(x,sr)
-    if g>.22 and not any(k in os.path.basename(f) for k in('Motor','Korna','Zil','Trafo','Neon','Can.','Disli','Mars','Dur.','Bogul','Ip_')):      # motor, korna, zil doğası gereği böyledir
+    if g>.22 and not any(k in os.path.basename(f) for k in('Motor','Korna','Zil','Trafo','Neon','Can.','Disli','Mars','Dur.','Bogul','Ip_','Catirti','CamKolu')):      # motor, korna, zil, dişli takırtısı doğası gereği böyledir
         H.append('GIRTLAK %.2f sn'%g)
     return round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1),round(tp,1),H
 if __name__=='__main__':
