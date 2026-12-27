@@ -42,11 +42,11 @@ float cim=saturate(smoothstep(.42,.66,g1+n*.4)*.85+isl);float4 w=float4(of,(1.-o
     T_={k:(zemin_dokusu(k,0),zemin_dokusu(k,1)) for k in ZEMIN};OL=dict(Yaprak=(300.,.3),KuruOt=(340.,1.1),Cim=(230.,.7),Kum=(260.,.2));SR=('Yaprak','KuruOt','Cim','Kum');A={k:orn(T_[k][0],OL[k][0],OL[k][1],0) for k in SR};B={k:orn(T_[k][0],OL[k][0]*5.3,OL[k][1]+1.9,0) for k in SR};NO={k:orn(T_[k][1],OL[k][0],0.,1) for k in SR}
     c=m.h(GUR+"""float2 p=wp.xy*.01;float z=wp.z*.01;float uz=smoothstep(6.,60.,length(wp-cam)*.01);float g1=q.b(float3(p*.012,21.)),g2=q.b(float3(p*.09,24.));float3 a=lerp(a1.rgb,a2.rgb,.2+.6*uz),b=lerp(b1.rgb,b2.rgb,.2+.6*uz),c=lerp(c1.rgb,c2.rgb,.2+.6*uz),d=lerp(d1.rgb,d2.rgb,.15+.5*uz);
 #define L(x) dot(x,float3(.3,.59,.11))
-a=lerp(L(a).xxx,a,.55)*float3(1.02,.98,.88);b=lerp(L(b).xxx,b,.6)*float3(1.10,1.10,.80);c=lerp(L(c).xxx,c,.8)*float3(1.18,1.05,.78);d=lerp(L(d).xxx*1.06,d,.45)*float3(1.05,1.,.90);d*=lerp(1.,.60,smoothstep(-.55,-1.05,z));
+a=lerp(L(a).xxx,a,.28)*float3(.80,.76,.66);b=lerp(L(b).xxx,b,.55)*float3(1.02,1.02,.80);c=lerp(L(c).xxx,c,.55)*float3(.98,1.0,.72);d=lerp(L(d).xxx*1.06,d,.45)*float3(1.05,1.,.90);d*=lerp(1.,.60,smoothstep(-.55,-1.05,z));
 float3 r=a*w.x+b*w.y+c*w.z+d*w.w;return max(r*(.80+.28*g1+.16*g2),0.);""",wp=wp,cam=cam,w=w,a1=A['Yaprak'],a2=B['Yaprak'],b1=A['KuruOt'],b2=B['KuruOt'],c1=A['Cim'],c2=B['Cim'],d1=A['Kum'],d2=B['Kum'])
     no=m.h("""float uz=saturate(1.-length(wp-cam)/6000.);float2 n=a.xy*w.x+b.xy*w.y+c.xy*w.z+d.xy*w.w*.8;return normalize(float3(n*uz*.9,1.));""",wp=wp,cam=cam,w=w,**{h_:(m.h('return %s;'%('k.xyz*2.-1.' if T_[k][1].get_editor_property('compression_settings')!=unreal.TextureCompressionSettings.TC_NORMALMAP else 'k.xyz'),k=NO[k])) for h_,k in zip('abcd',SR)})
     m.cik(no,'MP_NORMAL');m.cik(c,'MP_BASE_COLOR');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return lerp(.93,.42,w.w*smoothstep(-.70,-1.10,wp.z*.01));',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,w=w),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.10),'MP_SPECULAR')
-    m.cik(m.h(HAVA+'am=lerp(float3(.44,.47,.44)*(.55+.45*nw.z),float3(.030,.040,.070),Safak.x);return (c*(am+float3(.15,.14,.06)*(1.-Safak.x))*T+pus*(1.-T)*.92)*Nit.x;',c=c,wp=wp,cam=cam,nw=nw,mp=('Nit','Safak')),'MP_EMISSIVE_COLOR');m.bit();MZ=m.m
+    m.cik(m.h(HAVA+'am=lerp(float3(.44,.47,.44)*(.55+.45*nw.z),float3(.030,.040,.070),Safak.x);return (c*(am+float3(.12,.12,.08)*(1.-Safak.x))*T+pus*(1.-T)*.92)*Nit.x;',c=c,wp=wp,cam=cam,nw=nw,mp=('Nit','Safak')),'MP_EMISSIVE_COLOR');m.bit();MZ=m.m
     m=Mat('M_FL_Su','Materials',two_sided=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');tm=m.n('Time')
     m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.12),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.35),'MP_SPECULAR')
     dal='float2 p=wp.xy*.01;float ya=saturate(1.-length(wp-cam)/60000.);float2 e=0.;float2 y[5]={float2(.9,.43),float2(-.5,.86),float2(.2,-.98),float2(-.97,-.2),float2(.7,-.71)};float l[5]={7.3,4.1,2.3,1.1,.53};float a[5]={.030,.028,.024,.018,.012};for(int i=0;i<5;i++){float k=6.283/l[i];float f=dot(p,y[i])*k-t*sqrt(9.81*k);e+=y[i]*k*l[i]*a[i]*.16*cos(f);}float3 n=normalize(float3(-e*ya,1.));'
@@ -76,7 +76,7 @@ def _():
         else:
             c=m.h(ort+"""return lerp(float3(.62,.61,.56),a1.rgb*1.3+.05,smoothstep(.52,.78,g3*.6+g2*.4))*(.85+.2*g2);""",wp=wp,k0=t0,k1=t1,a1=a1);ma=m.h(ort+'return smoothstep(.80,.60,g3*.7+g1*.3)>.35?1.:0.;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,k0=t0,k1=t1);no=m.h('return float3(0.,0.,1.);');ro=m.n('Constant',r=.75)
         m.cik(no,'MP_NORMAL');m.cik(c,'MP_BASE_COLOR');m.cik(ma,'MP_OPACITY_MASK');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(ro,'MP_ROUGHNESS');m.cik(m.n('Constant',r=.18),'MP_SPECULAR')
-        m.cik(m.h(HAVA+'am=lerp(float3(.44,.47,.44)*(.55+.45*nw.z),float3(.030,.040,.070),Safak.x);return (c*(am+float3(.15,.14,.06)*(1.-Safak.x))*T+pus*(1.-T)*.92)*Nit.x;',c=c,wp=wp,cam=cam,nw=nw,mp=('Nit','Safak')),'MP_EMISSIVE_COLOR');m.bit();MY[ad]=m.m
+        m.cik(m.h(HAVA+'am=lerp(float3(.44,.47,.44)*(.55+.45*nw.z),float3(.030,.040,.070),Safak.x);return (c*(am+float3(.12,.12,.08)*(1.-Safak.x))*T+pus*(1.-T)*.92)*Nit.x;',c=c,wp=wp,cam=cam,nw=nw,mp=('Nit','Safak')),'MP_EMISSIVE_COLOR');m.bit();MY[ad]=m.m
 @adim('Yollar')
 def _():
     if not YOLLU: return
@@ -111,7 +111,7 @@ def kati(yol):      # gerçek üçgenleri çarpışma olan kopya: asıl varlığ
 def kur2():
     s=ea.spawn_actor_from_class(unreal.DirectionalLight,unreal.Vector(0,0,20000),unreal.Rotator(0.,-56.,35.));c=s.light_component;c.set_mobility(unreal.ComponentMobility.MOVABLE);c.set_intensity(GUNES);c.set_light_color(unreal.LinearColor(1.,.94,.83,1.));s.set_actor_label('Gunes')
     for k,v in dict(dynamic_shadow_distance_movable_light=11000.,dynamic_shadow_cascades=3,cascade_distribution_exponent=3.,contact_shadow_length=.035).items(): c.set_editor_property(k,v)
-    PL='/Engine/BasicShapes/Plane';dz_=koy(PL,308.,-492.,-1.2,ad='Deniz',s=400.,mal=MS,carp=False);dz_.set_editor_property('is_spatially_loaded',False)      # paketli oyunda deniz görünmüyordu (27 Aralık, v43): dünya bölmesi yüklemiyordu
+    PL='/Engine/BasicShapes/Plane';dz_=koy(PL,308.,-492.,-1.2,ad='Deniz',s=24000.,mal=MS,carp=False);dz_.set_editor_property('is_spatially_loaded',False)      # paketli oyunda deniz görünmüyordu (27 Aralık, v43): levha 400 m idi ve karanın altında kalıyordu; şimdi 24 km
     M=ESK+'Meshes/'
     import struct;_h=open(KF+AH,'rb').read();yz=lambda x,y:(struct.unpack_from('<H',_h,2*(int(round(y+1500))*2017+int(round(x+700))))[0]-32768)/128.*.15
     for a in ea.get_all_level_actors():      # arazi hep yüklü kalır: uzakta delik açılmaz, basılan yer hep katıdır

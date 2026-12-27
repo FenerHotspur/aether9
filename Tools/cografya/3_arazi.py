@@ -45,7 +45,8 @@ dn=cv2.distanceTransform(den.astype('u1'),cv2.DIST_L2,5)*S;B=np.where(den,np.int
 kx=(np.arange(201)*S);kk=cv2.remap(R,np.tile(kx.astype('f4'),(201,1)),np.tile(kx.astype('f4')[:,None],(1,201)),cv2.INTER_LINEAR)
 iX,iY=np.meshgrid(np.arange(M)-kol,np.arange(M)-ust);dis=np.maximum(np.maximum(-iX,iX-200),np.maximum(-iY,iY-200));kn_=kk[np.clip(iY,0,200),np.clip(iX,0,200)];q=ss(0,14,dis);B=np.where(dis<=0,kk[np.clip(iY,0,200),np.clip(iX,0,200)],kn_*(1-q)+B*q)      # kenardan 140 m içinde ölçülmüş iki kaynak birbirine geçer
 kf=cv2.remap(kk.astype('f4'),(X/S).astype('f4'),(Y/S).astype('f4'),cv2.INTER_LINEAR);dk=np.minimum(np.minimum(X,N-1-X),np.minimum(Y,N-1-Y));w=ss(12,1,dk);R=R*(1-w)+kf*w
-B=np.where(dis<0,-40.,B)                                                                 # karenin altı: gömülü, görünmez
+B=np.where(dis<0,B-np.interp(-dis,[0,1,2,3,4],[0.,.5,1.6,5.,40.]),B)      # iki kare içeride yavaşça iner: kenarda ışık kırılması yoktu
+#                                                                 # karenin altı: gömülü, görünmez
 yaz=lambda a,f:np.clip(np.round((a+Z0*(a>-39))*100/ZO*128+32768),0,65535).astype('<u2').tofile(C+f);yaz(R,'arazi.r16');yaz(B,'cevre.r16')
 # --- 5. zemin maskesi: R kum, G orman altı, B ıslak çukur, A biçilmiş/açık çim   (1976 ortofotosundan)
 r_,g_,b_=[bl(p[...,i],2.5) for i in range(3)];z=R+Z0

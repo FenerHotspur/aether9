@@ -27,10 +27,43 @@ import cv2;exec(open(R+'Tools/a9_oidn.py').read().split('if __name__')[0]);kk=la
 sc.cycles.samples=int(sys.argv[3]) if len(sys.argv)>3 else 48;sc.render.bake.use_pass_color=False;bpy.ops.object.select_all(action='DESELECT');ob.select_set(True);bpy.context.view_layer.objects.active=ob
 l=me.uv_layers.new(name='UV1');me.uv_layers.active=l;bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.remove_doubles(threshold=.0005);bpy.ops.uv.smart_project(angle_limit=math.radians(50),island_margin=.0008,area_weight=.3,scale_to_bounds=False);bpy.ops.object.mode_set(mode='OBJECT');print('uv %.0f sn'%(time.time()-t0),flush=True)
 li=bpy.data.images.new('LM',B_,B_,float_buffer=True);li.colorspace_settings.name='Non-Color';i=t.nodes.new('ShaderNodeTexImage');i.image=li;u=t.nodes.new('ShaderNodeUVMap');u.uv_map='UV1';L(u.outputs[0],i.inputs[0]);t.nodes.active=i;S=[]
+# Hareketli parçalar (parca.json): ışık açılımı ortaktır; oda parçalar yokken, parçalar hem kapalı hem açık durumda pişer ve aydınlık olan alınır (çekmecenin içi kara kalmasın)
+PJ=json.load(open(K+'parca.json')) if os.path.exists(K+'parca.json') else [];PO={}
+if PJ:
+    for n_,p_ in enumerate(PJ,1):
+        bpy.ops.object.select_all(action='DESELECT');ob.select_set(True);bpy.context.view_layer.objects.active=ob;at=me.attributes['parca'];v_=np.zeros(len(me.polygons),np.int32);at.data.foreach_get('value',v_)
+        me.polygons.foreach_set('select',v_==n_);me.vertices.foreach_set('select',np.zeros(len(me.vertices),bool));me.edges.foreach_set('select',np.zeros(len(me.edges),bool));me.polygons.foreach_set('select',v_==n_);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_mode(type='FACE');bpy.ops.mesh.separate(type='SELECTED');bpy.ops.object.mode_set(mode='OBJECT')
+        y_=[o9 for o9 in bpy.context.selected_objects if o9 is not ob];y_[0].name='P_'+p_['ad'];PO[p_['ad']]=y_[0]
+    print('parça',len(PO),'%.0f sn'%(time.time()-t0),flush=True)
+def poz(ac):
+    for p_ in PJ:
+        o9=PO[p_['ad']];m_=Vector(p_['m']);e_=Vector(p_['e']).normalized()
+        if not ac or p_['tur'] not in('Kapi','Kapak','Firin','Kayan','Cekmece'): o9.matrix_world=Matrix.Identity(4)
+        elif p_['tur'] in('Kayan','Cekmece'): o9.matrix_world=Matrix.Translation(e_*p_['mik'])
+        else: o9.matrix_world=Matrix.Translation(m_)@Matrix.Rotation(math.radians(p_['mik']),4,e_)@Matrix.Translation(-m_)
+    bpy.context.view_layer.update()
+def pisir1(L_):
+    bpy.ops.object.select_all(action='DESELECT');[o9.select_set(True) for o9 in L_];bpy.context.view_layer.objects.active=L_[0];sc.render.bake.use_clear=True;bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},margin=0);a=np.empty(B_*B_*4,np.float32);li.pixels.foreach_get(a);return a.reshape(B_,B_,4)[::-1,:,:3].copy()
+def yay(a,n=4):      # boş dokucukları komşularının ortalamasıyla doldurur
+    for _ in range(n):
+        d=(a.sum(2)>1e-6).astype(np.float32);t_=cv2.blur(a*d[...,None],(3,3));w=cv2.blur(d,(3,3));h=(d==0)&(w>0);a[h]=t_[h]/w[h][:,None]
+    return a
+def pisir():
+    if not PJ: bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},margin=4,margin_type='EXTEND');a=np.empty(B_*B_*4,np.float32);li.pixels.foreach_get(a);return a.reshape(B_,B_,4)[::-1,:,:3].copy()
+    su=[PO[p_['ad']] for p_ in PJ if p_['tur']=='Su'];Q=[o9 for o9 in PO.values()];KP=[o9 for o9 in Q if o9 not in su]
+    for o9 in Q: o9.hide_render=True
+    a=pisir1([ob]);print('oda %.0f sn'%(time.time()-t0),flush=True)
+    for o9 in KP: o9.hide_render=False
+    poz(False);b=pisir1(KP);poz(True);c=pisir1(KP);poz(False);b=np.maximum(b,c);print('parçalar %.0f sn'%(time.time()-t0),flush=True)
+    d=b.sum(2)>1e-6;a[d]=b[d];return yay(a)
 for gu,la in((1,0),(0,1)):
-    kur(gu,la);bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},margin=4,margin_type='EXTEND');a=np.empty(B_*B_*4,np.float32);li.pixels.foreach_get(a);a=a.reshape(B_,B_,4)[::-1,:,:3].copy();d=a.sum(2)>1e-6
+    kur(gu,la);a=pisir();d=a.sum(2)>1e-6
     if not d.any(): S.append(kk(a));print('gün girmeyen oda',flush=True);continue
     print('yüzdelik',np.round(np.percentile(a[d].mean(1),[2,20,50,80,98]),3),'dolu %.2f'%d.mean(),'%.0f sn'%(time.time()-t0),flush=True)
     a=oidn(np.minimum(a,12.));h=(~d).astype('uint8');a8=np.dstack([cv2.inpaint((kk(a[...,k])*255).astype('uint8'),cv2.dilate(h,None)*0+h,3,cv2.INPAINT_TELEA) for k in range(3)]) if 0 else kk(a);S.append(a8)
 cv2.imwrite(K+'T_%s_Isik.png'%AD,(np.dstack([S[0][:,:,::-1],(S[1]**2).dot([.33,.34,.33])**.5])*255+.5).astype('uint8'))
+for ad_,o9 in PO.items():
+    p_=next(p for p in PJ if p['ad']==ad_);o9.data.transform(Matrix.Scale(100,4)@Matrix.Translation(-Vector(p_['m'])));bpy.ops.object.select_all(action='DESELECT');o9.select_set(True);bpy.context.view_layer.objects.active=o9
+    bpy.ops.export_scene.fbx(filepath=K+'SM_%s_%s.fbx'%(AD,ad_),use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP')
+bpy.ops.object.select_all(action='DESELECT');ob.select_set(True);bpy.context.view_layer.objects.active=ob
 me.transform(Matrix.Scale(100,4));bpy.ops.export_scene.fbx(filepath=K+'SM_%s_Oda.fbx'%AD,use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP');print('bitti %.0f sn'%(time.time()-t0))

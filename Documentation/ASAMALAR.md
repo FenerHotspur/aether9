@@ -26,7 +26,7 @@ Nasıl uygulanıyor:
 - Bir binadan ötekine geçmek için onay beklenmez, ama bina bitmeden (iç mekân, kapı, ışık, çarpışma, paketli sınama) ötekine geçilmez.
 - 12 aşamanın sırası değişmez; mesajdaki 10 adım bu sıranın içine oturur.
 - Kaldırılmayanlar: 4 × 4 km için onun oynayıp onaylaması; satın alma ve indirme onayı; Ay ve Mars haritalarına dokunulmaması; MAY'in "bitti" sayılması için onun sözü.
-- "Batch 1–40": projede bu numaralarla adlandırılmış paket yok. Elimizdeki karşılığı `Paketler_2412/2512/2612` içindeki 79 pakettir (`PAKET_LISTESI.csv`) ve hepsi denetlenir.
+- "Batch 1–40": **bu numaralı paketler VARDIR** (sohbette gönderilen Batch 02–40; önceki "yok" notu yanlıştı, 27.12 16:57 düzeltildi). Tam liste `Documentation/SAHIBIN_PAKETLERI.csv`; projede `Paketler_2412/2512/2612` içinde konusuna göre adlandırılmış kopyaları durur.
 
 ## 1. aşama denetim listesi (kapandı, 27 Aralık 2026 16:51)
 - [x] Eski harita derleniyor, 27.12 oyunda denendi, donduruldu

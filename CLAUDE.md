@@ -95,3 +95,7 @@ One building at a time, no exceptions: the next building starts only after the c
 
 ## Full autonomy for the new Earth Base (owner's decision, 2026-12-27 15:43)
 Routine production decisions are mine: do, test, fix, report; do not ask what comes next. No waiting for approval between buildings, but one building is completely finished and tested before the next. Text: `Documentation/gorev_tam_otonom_2026-12-27.txt`; how it fits the 12 stages: `Documentation/ASAMALAR.md`. Not lifted: 4 × 4 km, purchases and downloads, Moon/Mars protection, "finished" for MAY.
+
+## Picture and sound together (owner's decision, 2026-12-27 17:03)
+"Every environment, building, interior, vehicle, character and interactive object must receive its finished visual and audio implementation together." "No silent environments. No unfinished visuals. No placeholder audio. No disconnected effects." MetaSounds and spatial audio; sound follows gameplay, physics, machinery, weather and people. Nothing is finished while it is silent.
+**His own picture packs come first (16:55, 16:56):** before a building or street is started, look through `Documentation/SAHIBIN_PAKETLERI.csv` and use his photoreal signs, walls, surfaces and objects; report which were used.
