@@ -257,7 +257,7 @@ def kur2():
     if KASABALI: kasaba_koy()
     if EVLI: bahce_koy();EV=ev_koy();BX,BY=EV['x']-1.6,EV['y']+4.5      # ön bahçe yolu, kapının önü
     ps=ea.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(BX*100.,BY*100.,(yz(BX,BY)+1.2)*100.),unreal.Rotator(0.,0.,-90. if EVLI else 0.));ps.set_actor_label('Baslangic');R['baslangic']=[BX,BY,round(yz(BX,BY),2)]
-    for r,x,y,yaw in(((3,EV['x']+5.45,EV['y']+4.2,90.),(8,EV['x']-9.5,EV['y']+8.6,180.)) if EVLI else ((3,70.,76.,0.),(0,70.,84.,0.),(8,70.,96.,0.))):      # kamyoneti araba yolunda; MAY evin önünde, yolun kenarında, burnu batıya (sahibin isteği, 27 Aralık 22:19)
+    for r,x,y,yaw in(((3,EV['x']+5.45,EV['y']+4.2,90.),) if EVLI else ((3,70.,76.,0.),(0,70.,84.,0.),(8,70.,96.,0.))):      # kamyoneti araba yolunda. MAY kendi garajında durur (sahibin isteği, 27 Aralık 23:59; 22:19'da evin önündeydi)
         a=ea.spawn_actor_from_class(unreal.A9Car,unreal.Vector(x*100.,y*100.,(yz(x,y)+(1.9 if r==8 else 1.2))*100.),unreal.Rotator(0.,0.,yaw));a.set_editor_property('ride',r);a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_%d'%r)
     for ad,mt,x,y,yaw in(('Motosiklet',True,EV['x']+.6,EV['y']+6.4,90.),('Bisiklet',False,EV['x']-7.55,EV['y']-2.3,90.)) if EVLI else ():      # sahibin isteği (22:19, 22:21): motosiklet bahçe yolunun yanında, bisiklet evin batı duvarının dibinde
         a=ea.spawn_actor_from_class(unreal.A9TwoWheel,unreal.Vector(x*100.,y*100.,(yz(x,y)+.05)*100.),unreal.Rotator(0.,0.,yaw));a.set_editor_property('motor',mt);a.set_editor_property('is_spatially_loaded',False);a.set_actor_label(ad)

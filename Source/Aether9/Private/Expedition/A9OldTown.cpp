@@ -139,5 +139,7 @@ void AA9ExpeditionController::BareTown(float Dt)
 		if (!C->GetStaticMesh() || !IsOldPlant(C->GetStaticMesh()->GetName())) { continue; }
 		C->SetStaticMesh(nullptr); ++Gone;
 	}
+	// İstasyonun ve hattın ağaçları da (sahibin isteği, 28 Aralık 00:01): sıra BuildRail ile aynıdır, 1-6 orman kümeleri. Ray, direk ve tel kalır.
+	for (int32 i = 1; i <= 6 && i < RailSet.Num(); ++i) { if (RailSet[i] && RailSet[i]->GetStaticMesh()) { RailSet[i]->SetStaticMesh(nullptr); ++Gone; } }
 	if (Gone) { UE_LOG(LogA9OldTown, Display, TEXT("[A9] ESKI SEHIR: %d bitki katmanı kaldırıldı"), Gone); }
 }

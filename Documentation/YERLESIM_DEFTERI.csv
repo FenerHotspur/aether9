@@ -39,7 +39,7 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 5,Yazar kasa,58.4,92,batı,tezgâhın kapı ucu: çıkarken ödenir,sahibin resmi 08,TASARIM
 5,Tezgâh ve masa takımları,57..58.6,84..93,,her dört tabureye ve her masaya bir takım: el uzanır,sahibin resmi 09,TASARIM
 5,"Yumurta ve kahve, turta, yarım hamburger",54..58.4,86..90,,sabah vardiyasından kalan üç kişilik yemek,sahibin resmi 10,TASARIM
-4,MAY,690.5,111.2,batı,evin önünde yolun kenarında durur; oyuncunun kendi aracı,sahibin isteği 27 Aralık 22:19,TASARIM
+4,MAY,,,,Florida haritasında durmaz; üssün garajındadır,sahibin isteği 27 Aralık 23:59,TASARIM
 4,Motosiklet (1968),700.6,109.0,güney,bahçe yolunun yanında; kapıdan çıkınca ilk görülen,sahibin isteği 27 Aralık 22:19,TASARIM
 4,Bisiklet,692.45,100.3,güney,evin batı duvarının dibinde; saçak altında,sahibin isteği 27 Aralık 22:21,TASARIM
 9,"Meşe, karaağaç, kızıl akçaağaç, sabal palmiyesi",bütün harita,,,"PCG kuralı: 1976 ortofotosunda ağaç görünen yer, denizden 90-260 m içeride; yoldan 3-7 m, parsellerden 3 m uzak",1976 ortofotosu; USGS yükseklik; Tools/a9_pcg_harita.py,yer kuralla; tür YAKLAŞIK (habitat haritası 9. aşamada)
