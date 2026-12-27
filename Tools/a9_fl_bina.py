@@ -1,5 +1,5 @@
 # KASABANIN BİNALARI (5. aşama): a9_fl_kur.py çağırır (yalnız /Game/Florida altına yazar). Liste: Kaynak_Varliklar/Florida/bina_yer.json; neden ve kaynak: Documentation/KASABA_YERLESIM.md
-import json as j_
+import json as j_,math,os
 BY_=j_.load(open(KF+'bina_yer.json'));TC=unreal.TextureCompressionSettings;TA=unreal.TextureAddress;LIN=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1
 def doku(yol,ad,kl,b,sr,tc):
     t=iceri(yol,kl,ad)
@@ -31,7 +31,11 @@ for ad,B in BY_.items():
         if B.get('yansi'):      # ikinci sürüm iç: kabartı ve odanın yansıması
             E9['Kabart']=doku(KB_+'T_%s_Kabart.png'%k,'T_%s_Kabart'%k,KL_,4096,False,TC.TC_BC7)
             for y9 in('Gun','Lamba'): t9=doku(KB_+'T_%s_Yansi%s.png'%(k,y9),'T_%s_Yansi%s'%(k,y9),KL_,512,False,TC.TC_VECTOR_DISPLACEMENTMAP);t9.set_editor_property('address_x',TA.TA_WRAP);t9.set_editor_property('never_stream',True);t9.set_editor_property('mip_gen_settings',unreal.TextureMipGenSettings.TMGS_SIMPLE_AVERAGE);eal.save_loaded_asset(t9,False);E9['Yansi'+y9]=t9
-            mi_=ic_mal2('M_%s_Esya'%k,KL_,E9,'l0','float bz=0.;float fr=0.;',B['yansi']['kutu'],B['yansi']['yer'])
+            mi_=ic_mal2('M_%s_Esya'%k,KL_,E9,'l0','float bz=0.;float fr=0.;',B['yansi']['kutu'],B['yansi']['yer'],B['yansi'].get('asin',''))
+            if os.path.exists(KB_+'SM_%s_Cam.fbx'%k):      # içerideki cam: odayı yansıtır, dik bakınca saydam
+                m=MatF('M_%s_Cam'%k,KL_,blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,shading_model=unreal.MaterialShadingModel.MSM_UNLIT,two_sided=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');vn=m.n('VertexNormalWS');yg,yl=[m.n('TextureObject',texture=E9['Yansi'+y9],sampler_type=LIN) for y9 in('Gun','Lamba')]
+                _K='float3 v=normalize(wp-cam);float3 N=normalize(vn);N*=dot(v,N)>0.?-1.:1.;float nv=saturate(-dot(v,N));float F=.05+.95*pow(1.-nv,4.);'
+                m.cik(m.h('// .SampleLevel(sm\n'+_K+'float3 r=reflect(v,N);float co=%.6f,si=%.6f;r=float3(r.x*co+r.y*si,r.x*si-r.y*co,r.z);float2 c=float2(.5-atan2(r.y,r.x)*.15915494,acos(clamp(r.z,-1.,1.))*.31830989);float3 a=yg.SampleLevel(sm,c,1.).rgb,b=yl.SampleLevel(sm,c,1.).rgb;float3 e=a*a*2.*ga.xyz*2.2+b*b*2.*1.3*lerp(.62,1.,ev.z);float o=saturate(F+.03);return (e*F*1.8+float3(.55,.68,.64)*.02)/o*17000.;'%(math.cos(math.radians(B['yaw'])),math.sin(math.radians(B['yaw']))),wp=wp,cam=cam,vn=vn,yg=yg,yl=yl),'MP_EMISSIVE_COLOR');m.cik(m.h(_K+'return saturate(F+.03);',F1,wp=wp,cam=cam,vn=vn),'MP_OPACITY');m.bit();eal.save_loaded_asset(m.m,False);BM[k+'_Cam']=model(KB_+'SM_%s_Cam.fbx'%k,'SM_%s_Cam'%k,KL_,m.m,False)
         mi_=mi_ or ic_mal('M_%s_Esya'%k,KL_,E9,'l0','float bz=0.;float fr=0.;');BM[k]=model(KB_+'SM_%s_Oda.fbx'%k,'SM_%s_Oda'%k,KL_,mi_);PJ_=j_.load(open(KB_+'parca.json'))
         for p in PJ_: BM[k+p['ad']]=model(KB_+'SM_%s_%s.fbx'%(k,p['ad']),'SM_%s_%s'%(k,p['ad']),KL_,mi_)
 def kasaba_koy():
@@ -43,6 +47,7 @@ def kasaba_koy():
             a=koy(G+KL_+'/SM_FL_'+d,x,y,z,yaw,ad='%s_%s'%(ad,d));a.set_editor_property('is_spatially_loaded',False);kabuk=kabuk or a
         if B.get('cam'): a=koy(G+KL_+'/SM_FL_'+B['cam'],x,y,z,yaw,ad=ad+'_Cam');a.static_mesh_component.set_cast_shadow(False);a.set_editor_property('is_spatially_loaded',False)
         if not B.get('ic'): continue
+        if B['ic']+'_Cam' in BM: a=koy(G+KL_+'/SM_%s_Cam'%B['ic'],x,y,z,yaw,ad=ad+'_IcCam',carp=False);a.static_mesh_component.set_cast_shadow(False);a.set_editor_property('is_spatially_loaded',False)
         k=B['ic'];a=ea.spawn_actor_from_class(unreal.A9House,unreal.Vector(x*100.,y*100.,z*100.),unreal.Rotator(0.,0.,yaw));b=a.get_editor_property('body');b.set_static_mesh(BM[k]);b.set_editor_property('cast_shadow',False);L=[]
         for p in j_.load(open(KB_+'parca.json')):
             q=unreal.A9Part();kay=p['tur'] in('Kayan','Cekmece')

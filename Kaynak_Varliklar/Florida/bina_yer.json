@@ -46,7 +46,8 @@
     0.0,
     -0.7,
     1.45
-   ]
+   ],
+   "asin": "if(z<.02){float n1=sin(p.x*5.1+sin(p.y*7.))*.5+.5;float2 kq=(p-float2(1.15,-2.5))/float2(.55,.9);float w=exp(-pow(abs(p.y+.42)/.28,2.))*step(-4.6,p.x)*step(p.x,3.4);w=saturate(max(w,exp(-dot(kq,kq)))*(.55+.6*n1));s.rgb=lerp(s.rgb,dot(s.rgb,.33)*float3(1.,.93,.82)*.75+.045,w*.45);s.a=lerp(s.a,.55,w*.7);}if(z>2.66){float2 kq=(p-float2(2.4,2.2))/float2(1.7,1.5);s.rgb*=float3(1.,.965,.88)*lerp(float3(1.,1.,1.),float3(.80,.66,.42),exp(-dot(kq,kq))*.8);}"
   }
  }
 }

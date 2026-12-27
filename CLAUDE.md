@@ -98,6 +98,7 @@ Routine production decisions are mine: do, test, fix, report; do not ask what co
 
 ## Picture and sound together (owner's decision, 2026-12-27 17:03)
 "Every environment, building, interior, vehicle, character and interactive object must receive its finished visual and audio implementation together." "No silent environments. No unfinished visuals. No placeholder audio. No disconnected effects." MetaSounds and spatial audio; sound follows gameplay, physics, machinery, weather and people. Nothing is finished while it is silent.
+**Ask him for pictures before each new building (27 Dec 20:11-20:36):** list what is needed with ready prompts (flat front view, even light, grey ground, no text or logos); his pictures are what lifted the diner. Never wait idle for them. **HLSL is compiled with slang before a job is sent.**
 **His own picture packs come first (16:55, 16:56):** before a building or street is started, look through `Documentation/SAHIBIN_PAKETLERI.csv` and use his photoreal signs, walls, surfaces and objects; report which were used.
 
 ## One sky (owner, 2026-12-27 17:52 and 18:09)

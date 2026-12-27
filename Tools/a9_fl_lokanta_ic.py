@@ -55,16 +55,30 @@ def sil_(a,b):
 sil_("def kutu_():","yer(kutu_,MX_,MY_");dg("yer(kutu_,MX_,MY_,0,math.pi/2)","yer(kutu3,MX_,MY_,0,math.pi/2);par('Plak','Plak',MX_,MY_,0,math.pi/2,(0,.22,.95),(0,1,0),0,kutu_sec)")
 i=S_.index("ku((3.02,.95,1.14)");j=S_.index("tor((2.62,.80,1.03)",i);S_=S_[:i]+"kasa_govde(3.02,.93,1.03);par('Kasa','Cekmece',3.02,.93,1.103,0.,(0,0,0),(0,-1,0),.24,kasa_goz)\n"+S_[j:]
 sil_("def kazan(x):","for x in(-3.15,-2.85)");dg("for x in(-3.15,-2.85)","for x in(-4.15,-3.72): donme('kazan_r',x,HY-.31,.935,.52,28,30,.135);[ku((x+s_*.158,HY-.31,.935+.375),(.05,.022,.02),'siyah') for s_ in(1,-1)]\nfor x in(-3.15,-2.85)")
-i=S_.index("for x in(-2.35,-2.12): ku(");j=S_.index("for i in range(9): tor((-1.1",i);S_=S_[:i]+"for x in(-2.40,-2.10): donme('mikser_r',x,HY-.31,.935,.46,20,30)\nonden('tost_r',-1.60,HY-.43,.935,.24,[(0,.045),(.10,.012),(.16,.0),(.96,.0),(1.,.01)],.24)\n"+S_[j:]
+i=S_.index("for x in(-2.35,-2.12): ku(");j=S_.index("for i in range(9): tor((-1.1",i);S_=S_[:i]+"for x in(-2.40,-2.10): mikser(x,HY-.31,.935)\nonden('tost_r',-1.60,HY-.43,.935,.24,[(0,.045),(.10,.012),(.16,.0),(.96,.0),(1.,.01)],.24)\n"+S_[j:]
 i=S_.index("def pecelik(x,y,z");j=S_.index("for x in(-3.5,-1.45,.6,2.45)",i);S_=S_[:i]+S_[j:]
 dg("tor((1.10,.84,1.03),(0,0,1),[(0,.05),(.010,.105),(.014,.105),(.007,.05)],'beyaz',20);ku((1.10,.84,1.05),(.09,.05,.02),'sari_')","tabak('turta_r',1.10,.86,1.03,.21,_turta,.4);tabak('yumurta_r',-3.0,.86,1.03,.26,_yum,0.);fincan(-2.72,.92,1.03,1.);dg_=0")
 dg("bardak(-2.98,.80,1.03);","")
 dg("tor((-1.75,-2.3,.752),(0,0,1),[(0,.05),(.010,.115),(.014,.115),(.007,.05)],'beyaz',20)","tabak('burger_r',-1.78,-2.25,.752,.26,_burger,1.4);fincan(-1.76,-2.55,.752,2.)")
+i=S_.index("for x in(-3.15,-2.85): tor(");j=S_.index("\n",i);S_=S_[:i]+"for x in(-3.20,-2.90): demlik(x,HY-.34,.935)"+S_[j:]
+i=S_.index("ku((4.25,HY-.36,.98)");j=S_.index("def dolapt(x,y,z)",i);S_=S_[:i]+"dolap3(4.25,HY-.36)\n"+S_[j:]
+dg("(.64,.014,.72),'gri')","(.64,.014,.72),'celik')");dg("d.text((18+402*i,28+45*j),a,font=Fk(27)","d.text((18+402*i,28+45*j),a,font=Fk(27 if len(a)<17 else 21)")
+# saydam cam ayrı modeldir (SM_LL_Cam): bardak, demlik, turta dolabı, dolap kapısı
+CAMAYIR="""
+def cam_ayir():
+    x,y,w,h=Y['cam'];x0,x1,y0,y1=x/4096,(x+w)/4096,y/4096,(y+h)/4096;d=np.array([all(x0<=a<=x1 and y0<=b<=y1 for a,b in u) for u in U]);k=np.concatenate([[0],np.cumsum(~d)])
+    for p in PR: p['yuz']=[int(k[p['yuz'][0]]),int(k[p['yuz'][1]])]
+    CF=[[V[i] for i in F[n]] for n in np.where(d)[0]];F[:]=[f for f,e in zip(F,d) if not e];U[:]=[u for u,e in zip(U,d) if not e];return CF
+CMF=cam_ayir();print('cam yüzü',len(CMF))
+"""
 # kumbaralı telefonun ahizesi
 dg("boru([(.115,.19,1.47),(.115,.205,1.38),(.115,.19,1.29)],.018,'siyah',8);[tor((.115,.175,z),(0,1,0),[(0,.030),(.035,.028),(.036,.001)],'siyah',12) for z in(1.475,1.285)]","0")
 dg("yer(ankes,HX,1.15,0,math.pi/2);","yer(ankes,HX,1.15,0,math.pi/2);par('Telefon','Telefon',HX,1.15,0,math.pi/2,(.115,.17,1.38),(1,0,0),-24,lambda:(boru([(.115,.19,1.47),(.115,.205,1.38),(.115,.19,1.29)],.018,'siyah',8),[tor((.115,.175,z),(0,1,0),[(0,.030),(.035,.028),(.036,.001)],'siyah',12) for z in(1.475,1.285)]));")
 # ışık düğmesi: kapının içeriden sağında
-i=S_.index("print('köşe'");S_=S_[:i]+"ku((1.90,-HY+.006,1.22),(.075,.012,.12),'beyaz');par('LmbSalon','Lamba',1.90,-HY+.012,1.22,0.,(0,0,0),(1,0,0),34,lambda:ku((0,.006,0),(.012,.016,.028),'beyaz'),oda=0)\nfor p_ in PR: p_['e']=[round(v,5) for v in p_['e']]\njson.dump(PR,open('%sparca.json','w'),indent=0)\n"%KL+S_[i:]
+i=S_.index("print('köşe'");S_=S_[:i]+"ku((1.90,-HY+.006,1.22),(.075,.012,.12),'beyaz');par('LmbSalon','Lamba',1.90,-HY+.012,1.22,0.,(0,0,0),(1,0,0),34,lambda:ku((0,.006,0),(.012,.016,.028),'beyaz'),oda=0)\nfor p_ in PR: p_['e']=[round(v,5) for v in p_['e']]\njson.dump(PR,open('%sparca.json','w'),indent=0)\n"%KL+CAMAYIR+S_[i:]
 if 'import json' not in S_: S_='import json\n'+S_
 S_=S_.replace("'celik',14);[boru([(2.02","'krom',14);[boru([(2.02")
 exec(compile(S_,'ll','exec'))
+me=bpy.data.meshes.new('SM_LL_Cam');me.from_pydata([v for f in CMF for v in f],[],[tuple(range(4*0+sum(0 for _ in())+a,a+len(f))) for f,a in zip(CMF,np.concatenate([[0],np.cumsum([len(f) for f in CMF])[:-1]]).astype(int).tolist())]);me.uv_layers.new(name='UV0');o=bpy.data.objects.new('SM_LL_Cam',me);bpy.context.scene.collection.objects.link(o);me.materials.append(bpy.data.materials.new('M_LL_Cam'))
+bm=bmesh.new();bm.from_mesh(me);bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-4);bm.to_mesh(me);bm.free();bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.object.shade_smooth_by_angle(angle=math.radians(50));me.transform(__import__('mathutils').Matrix.Scale(100,4))
+bpy.ops.export_scene.fbx(filepath=KL+'SM_LL_Cam.fbx',use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP')

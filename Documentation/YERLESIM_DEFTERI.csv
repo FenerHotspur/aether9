@@ -30,5 +30,12 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 4,Pencere tipi klimanın dış yarısı,694.9,102.9,güney,içerideki klimanın (yatak odası) dışarıda kalan yarısı,klima içeride aynı yerde,TASARIM
 5,Countdown Diner,57.5,89,batı,A1A ile ana caddenin köşesi: yoldan geçen ve üsse giden vardiya için,USGS 1976 bina izi (20 x 18 m); tür ve ad kurgu,YER GERÇEK
 5,Lokantanın otoparkı,41..54,79..98,,araç gelir; girişi A1A'dan,yol kenarı lokantasının olağan düzeni,TASARIM
-5,Direkli tabela,45,81.5,kuzey ve güney,A1A'da iki yönden gelen okur,1960lar yol kenarı düzeni,TASARIM
+5,Direkli tabela (tuğla çiçeklikte),42.8,79.7,kuzey ve güney,"A1A'da iki yönden gelen okur; çiçeklik arabayı direkten korur",1960lar yol kenarı düzeni,TASARIM
 5,Çöp varilleri ve servis kapısı,61.5,88,doğu,arka yüz: mutfak tarafı,tasarım,TASARIM
+5,Otoparkın beton bordürü ve iki girişi,37..41,81..98,batı,"arsa kenarı biter, araba A1A'dan bir yerden girer ötekinden çıkar",yol kenarı lokantasının olağan düzeni,TASARIM
+5,Servis kapısının lambası,60.9,85.6,doğu,gece çöp dökmeye çıkan garson için,tasarım,TASARIM
+5,Müzik kutusu,57,94,kuzey,"yan duvarda, kapıdan girince görünür; oyunun üç plağı",sahibin resmi 07 (27 Aralık),TASARIM
+5,"Kahve kazanları, demlikler, iki karıştırıcı, tost makinesi",60.2,84.8..87.4,batı,"arka tezgâh: garson tezgâhtan dönmeden uzanır; soldan sağa kahve, süt, tost, ızgara",sahibin resmi 05 ve 08,TASARIM
+5,Yazar kasa,58.4,92,batı,tezgâhın kapı ucu: çıkarken ödenir,sahibin resmi 08,TASARIM
+5,Tezgâh ve masa takımları,57..58.6,84..93,,her dört tabureye ve her masaya bir takım: el uzanır,sahibin resmi 09,TASARIM
+5,"Yumurta ve kahve, turta, yarım hamburger",54..58.4,86..90,,sabah vardiyasından kalan üç kişilik yemek,sahibin resmi 10,TASARIM

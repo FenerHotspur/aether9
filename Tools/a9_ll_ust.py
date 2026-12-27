@@ -37,7 +37,7 @@ cz=cizik(240,120);yeni('tezgah',2,0,fo*.86*(1+.02*nn(80)+.03*cz)[...,None],72,.0
 # 4. kapitone çelik: 12 cm'lik baklava, kabarık; dikişinde kir
 yy_,xx_=np.mgrid[0:WS,0:WS].astype('f');Q_=WS/6;u_=(xx_+yy_)%Q_;v_=(xx_-yy_)%Q_;d_=np.minimum(np.minimum(u_,Q_-u_),np.minimum(v_,Q_-v_))/(Q_/2);fr=cv2.GaussianBlur(rgy.normal(0,1,(WS,WS)).astype('f'),(0,0),sigmaX=60,sigmaY=.8);fr/=fr.std()
 c_=kck(SH('05_brushed_stainless_steel_diamond'),WS,WS);c_*=(c_.mean()/cv2.GaussianBlur(c_.mean(2),(0,0),70))[...,None];Q_=WS/8;u_=(xx_+yy_)%Q_;v_=(xx_-yy_)%Q_;d_=np.minimum(np.minimum(u_,Q_-u_),np.minimum(v_,Q_-v_))/(Q_/2);or_=c_.mean((0,1));dk=sm(.30,.16,d_)[...,None];c_=(or_+(c_-or_)*(1-.72*dk))*(.70+.30*sm(0,.07,d_))[...,None]
-yeni('lambri',3,0,c_*1.10,64,2.6*sm(0,.24,d_)+.5*d_+.08*nn(30)+.0016*fr,.86,1.05+.2*nn(60)+.5*(1-sm(0,.12,d_)))
+yeni('lambri',3,0,c_*1.10,64,1.5*sm(0,.24,d_)+.5*d_+.08*nn(30)+.0016*fr,.86,1.05+.2*nn(60)+.5*(1-sm(0,.12,d_)))
 # nane yeşili sırlı fayans (04): yarısı, 10 x 5 karo
 c_=SH('04_mint_green_glazed_wall_tiles');n_=c_.shape[0];c_=kck(c_[:n_//2],1016,508);yf,xf=np.mgrid[0:508,0:1016].astype('f');T9=101.6;xg,yg=xf%T9,yf%T9;ke=np.minimum(np.minimum(xg,T9-xg),np.minimum(yg,T9-yg));hf=np.zeros((508,1016),'f')
 for j in range(5):
