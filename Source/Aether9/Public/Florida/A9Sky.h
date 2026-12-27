@@ -29,6 +29,9 @@ public:
 	/** 0-1; eksi: günün kendi bulutu. */
 	double Cover = -1.0;
 
+	/** Adıyla yüklenen varlıklar (gök malzemeleri, sesler): harita tutar, paketleme atlamaz. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") TArray<TObjectPtr<UObject>> Keep;
+
 	float Night() const { return NightNow; }
 	float Celsius() const { return Heat; }
 	float WindSpeed() const { return Blow; }

@@ -379,7 +379,7 @@ void AA9FloridaMode::BeginPlay()
 	Super::BeginPlay();
 	UE_LOG(LogA9Florida, Display, TEXT("[A9] FLORIDA: yeni dünya açıldı, %s"), *GetWorld()->GetOutermost()->GetName());
 	if (UGameViewportClient* V = GetWorld()->GetGameViewport()) { if (V->bDisableWorldRendering) { UE_LOG(LogA9Florida, Warning, TEXT("[A9] FLORIDA: görüntü kapalıydı, açıldı")); } V->bDisableWorldRendering = false; }
-	Sky = GetWorld()->SpawnActor<AA9Sky>();      // tek gök, tek saat, tek hava
+	Sky = AA9Sky::Get(GetWorld()); if (!Sky) { Sky = GetWorld()->SpawnActor<AA9Sky>(); }      // tek gök, tek saat, tek hava
 }
 
 void AA9FloridaMode::Tick(float Dt)
