@@ -74,6 +74,7 @@ namespace A9Base
 	double BikeRoad(double X, double Y, int32& Kind);
 	bool InSilo(double X, double Y);
 	bool& OverSilo();
+	bool OldPlants();                        // eski şehrin bitkileri (A9OldTown.cpp)
 	double SiloUp(double X, double Y);
 	bool SiloFree(double X, double Y, double Grow);
 	/** Yürüyenin silo zemininden yüksekliği, m (0 zemin, 4,3 ve 9 balkonlar). Üst üste duran yüzeylerden hangisinde olduğunu söyler. */
@@ -1175,6 +1176,7 @@ private:
 	bool BikeFits(const FVector& L) const;
 	FVector AtTunnel(const FVector& L) const;
 	void PutWalker(const FVector& L);
+	void BareTown(float Dt); float BareIn = 0.f;      // A9OldTown.cpp
 	bool WalkerFits() const;
 	FString BikeText() const;
 	static constexpr int32 BikeSounds = 7;

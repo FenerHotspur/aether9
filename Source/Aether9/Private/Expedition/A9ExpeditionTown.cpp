@@ -99,7 +99,7 @@ namespace A9Base
 		if (T.X < -162.0 || T.X > 262.1 || FMath::Abs(T.Y) > 295.0) { return false; }      // kasabanın arkası da açık: çayır ve ağaçlık (SM_EV_Kasaba)
 		if (T.Y > 9.0 && T.X > 106.0)
 		{
-			for (const FVector& R : ParkRound) { if (FVector2D::Distance(T, FVector2D(R)) < R.Z + Grow) { return false; } }
+			for (const FVector& R : ParkRound) { if (R.Z > 0.44 && R.Z != 0.62 && !OldPlants()) { continue; } if (FVector2D::Distance(T, FVector2D(R)) < R.Z + Grow) { return false; } }
 			for (const FVector2D& L : ParkLamps) { if (FVector2D::Distance(T, L) < 0.20 + Grow) { return false; } }
 		}
 		for (const FTownBlock& B : TownSolid) { if (T.X > B.X0 - Grow && T.X < B.X1 + Grow && T.Y > B.Y0 - Grow && T.Y < B.Y1 + Grow) { return false; } }

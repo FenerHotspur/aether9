@@ -125,7 +125,7 @@ namespace A9Base
 				if (FMath::Abs(P.X) > 12.5) { continue; }
 				if (FMath::Abs(P.X - 3.35) < 0.10 + Grow && FMath::Abs(P.Y + 8.78) < 0.24 + Grow) { return false; }      // posta kutusu
 				if (L.Side < 0.0 && L.Row == 0 && P.X > -10.65 - Grow && P.X < -8.55 + Grow && FMath::Abs(P.Y + 5.22) < 0.06 + Grow) { return false; }      // tanıtım levhası
-				for (const FFutPlant& T : FutPlants) { if (T.Trunk > 0.0 && FutHas(T, L) && FMath::Square(P.X - T.X) + FMath::Square(P.Y - T.Y) < FMath::Square(T.Trunk + Grow)) { return false; } }
+				for (const FFutPlant& T : FutPlants) { if (OldPlants() && T.Trunk > 0.0 && FutHas(T, L) && FMath::Square(P.X - T.X) + FMath::Square(P.Y - T.Y) < FMath::Square(T.Trunk + Grow)) { return false; } }
 				if (!L.bHouse) { continue; }
 				if (&L == &FutLots[0])
 				{
@@ -479,7 +479,7 @@ void AA9ExpeditionController::TickHome(float Dt)
 	const float Hour = HomeHour(), Gust = 0.55f + 0.45f * FMath::PerlinNoise1D(Clock * 0.11f) + 0.20f * FMath::PerlinNoise1D(Clock * 0.37f + 3.f), In = bDriving ? 0.35f : 1.f;
 	const float Glow = FMath::SmoothStep(0.30f, 0.75f, Hour);
 	for (int32 i = 0; i < HomeLamp.Num(); ++i) { if (HomeLamp[i]) { HomeLamp[i]->SetIntensity(Glow * (i ? 26000.f : 60000.f)); } }
-	const float Vol[] = { 0.40f * Gust * Gust * In, (0.05f + 0.22f * Hour) * In, 0.10f * Gust * In };       // mısır hışırtısı, cırcır böcekleri, rüzgâr
+	const float Vol[] = { A9Base::OldPlants() ? 0.40f * Gust * Gust * In : 0.f, (0.05f + 0.22f * Hour) * In, 0.10f * Gust * In };       // mısır hışırtısı, cırcır böcekleri, rüzgâr
 	for (int32 i = 0; i < HomeLoop.Num() && i < 3; ++i) { if (HomeLoop[i]) { HomeLoop[i]->SetVolumeMultiplier(FMath::Max(Vol[i], 0.001f)); } }
 }
 

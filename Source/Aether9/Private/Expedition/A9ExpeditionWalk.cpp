@@ -1632,6 +1632,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 		if (LiftSide < -1 && !A9Base::InSilo(Now.X, Now.Y) && A9Base::InField(Now.X, Now.Y)) { A9Base::OverSilo() = Now.X < -72.0; }
 		Was = Now;
 	}
+	BareTown(Dt);
 	TickCargo(Dt);
 	TickChain(Dt, LiftSide < -1 && !IsMenuUp() && NearChain() && NearYard() < 0 && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
 	TickWeld(Dt);
