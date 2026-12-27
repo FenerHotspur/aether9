@@ -300,6 +300,27 @@ if __name__=='__main__':
     boru('Ic_Boru_Yag',[(-.45,.165,.95),(-.45,.20,1.02),(-.10,.262,1.06),(.18,.29,1.05),(.18,.26,1.06)],.0065,'MP_Pas',8);boru('Ic_Kablo',[(-.88,.30,1.62),(-.62,.30,1.60),(-.40,.22,1.50),(-.10,.12,1.50),(.20,-.10,1.40),(.30,-.26,1.27)],.0085,'MP_Kaucuk',8);boru('Ic_Kablo2',[(-.88,-.10,1.70),(-.55,-.05,1.66),(-.30,-.02,1.62),(.10,.05,1.63),(.30,.08,1.52)],.006,'MP_Kaucuk',8)
     birles('Sanziman',[don('sz0',[(-1.42,0),(-1.42,.15),(-1.36,.185),(-1.10,.19),(-1.06,.205),(-.75,.225),(-.69,.245)],'MP_Dokum',30,'x',(0,0,.90)),don('sz1',[(-2.02,0),(-2.02,.10),(-1.96,.14),(-1.70,.155),(-1.60,.13),(-1.42,.11)],'MP_Dokum',28,'x',(0,0,.86))])
     print('parça',len(PAR),'üçgen',sum(len(p.vertices)-2 for o in PAR.values() for p in o.data.polygons))
+    if 'cik' in sys.argv:
+        sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from a9_cikis import cikar
+        CK=os.path.dirname(os.path.abspath(__file__))+'/../../Kaynak_Varliklar/Florida/AgirKurtarma/cekici/';os.makedirs(CK,exist_ok=True);G={};kul=set()
+        def ekle(ad,L,pv,ust='Govde'): L=[k for k in L if k in PAR and k not in kul];assert L,ad;kul.update(L);G[ad]=(L,tuple(map(float,pv)),ust)
+        yer=lambda k:tuple(sum((V(q) for q in PAR[k].bound_box),V((0,0,0)))/8)
+        for S,s_ in(('L',1),('R',-1)):
+            ekle('Yan_Cam_'+S,['Yan_Cam_'+S],yer('Yan_Cam_'+S),'Kapi_'+S);ekle('Kelebek_'+S,['Kelebek_'+S],(-1.205,s_*.86,2.26),'Kapi_'+S);ekle('Cam_Kolu_'+S,['Cam_Kolu_'+S],(-1.10,s_*yp,1.79),'Kapi_'+S);ekle('Kapi_Ac_'+S,['Kapi_Ac_'+S],(-1.20,s_*yp,1.845),'Kapi_'+S)
+            ekle('Kapi_'+S,[k for k in PAR if k.endswith('_'+S) and k.startswith(('KapiA','KapiB','KapiC','Kapi_Ic','Kapi_Cerceve','Kapi_Vida','Kapi_Kolu','Cam_Fitil','Kelebek_Dikme','Kolcak','Ayna'))],(-.955,s_*.898,1.50))
+            ekle('Kaput_'+S,['Kaput_'+S],(0,0,2.010));ekle('Silecek_'+S,['Silecek_'+S],yer('Silecek_'+S)[:0] or tuple(np.array(oc([s_*.36],[2.030])[0])+np.array((.02,0,0))));ekle('Guneslik_'+S,['Guneslik_'+S],(-1.085,s_*.40,2.512))
+            for k in('Far_Cam','Sinyal','Stop'): ekle(k+'_'+S,[k+'_'+S],yer(k+'_'+S))
+        for k,z in(('Direksiyon',GOB),('Sinyal_Kolu',GOB),('Pedal_Debriyaj',(-.945,.575,1.60)),('Pedal_Fren',(-.945,.405,1.60)),('Pedal_Gaz',(-1.19,.275,ZT+.022)),('ElFreni',(-1.335,.205,1.22)),('Torpido',(-1.06,-.5875,1.694)),('Anahtar',(-1.055,.175,1.630)),('Pervane',(.555,0,1.36)),('Telsiz_El',yer('Telsiz_El'))): ekle(k,[k],z)
+        for ad,x0,y0 in(('Ana',-1.355,.045),('Yardimci',-1.375,-.085)): ekle('Vites_'+ad,['Vites_'+ad],(x0,y0,float(dose([x0],[y0])[0][2])+.09))
+        for ad,y0,z0,r in SA: ekle('Ibre_'+ad,['Ibre_'+ad],(yer('Ibre_'+ad)[0],y0,z0))
+        for k in [q for q in PAR if q.startswith(('Dugme_','Salter_','Radyo_'))]: ekle(k,[k],yer(k))
+        ekle('Uyari',['Uyari0','Uyari1'],yer('Uyari0'));ekle('Teker_On',['Teker_On'],(0,0,0),'');ekle('Teker_Arka',['Teker_Arka_Dis'],(0,0,0),'')
+        ekle('Alt',[k for k in PAR if k.startswith(('Sase','Travers','On_Dingil','On_Yay','Rot','Arka_Yay','Denge','Arka_Dingil','Fren_Kutusu','Saft','Hava_Tupleri','Paspas_Arka','Paspas_Kol','Cekme_Kancasi','On_Kampana','Arka_Kampana','Sanziman','Besinci_Ayak'))],(0,0,0))
+        ekle('Motor',[k for k in PAR if k.startswith(('Motor','Manifold','Emme','Yakit_Pompasi','Filtreler','Alternator','Kompresor','Kayis','Su_Pompasi','Radyator','Hortum_Ust','Hortum_Alt','Kelepce','Ic_','Ates_On')) and k!='Radyator_Kapak'],(0,0,0))
+        ekle('Kabin',[k for k in PAR if k.startswith(('Doseme','Paspas_S','Yan_Ic','Arka_Ic','Tavan_','Direk_Ic','Gogus','Gosterge','Etiket','Kontak','Radyo','Kolon','Vites_Koruk','ElFreni_Taban','Koltuk','Telsiz','Kapi_Pervaz','Sc_'))],(0,0,0))
+        ekle('Camlar',[k for k in PAR if [m.name for m in PAR[k].data.materials]==['MP_Cam']],(0,0,0));ekle('Govde',list(PAR),(0,0,0),'')
+        print('gövde',G['Govde'][0]);TEK=[('Teker_On',0,IZ,RT,0),('Teker_On',0,-IZ,RT,1)]+[('Teker_Arka_Dis',x,s_*y,RT,(s_>0)==(y<1)) for x in(A1,A2) for s_ in(1,-1) for y in(1.06,.745)]
+        cikar(PAR,G,TEK,'CK',CK,'A9_CK.json',dict(dingil=[0,A1*100,A2*100],iz=[IZ*100,106,74.5],yaricap=RT*100,egim=44.,goz=[-168.,-42.,221.],besinci=[X5*100,0,128.5]),('MP_Cam','MP_FarCam','MP_GostergeCam'))
     if 'ad' in sys.argv:
         for k,o in sorted(PAR.items()): b_=[V(c) for c in o.bound_box];print('AD',k,sum(len(p.vertices)-2 for p in o.data.polygons),'%.2f..%.2f %.2f..%.2f %.2f..%.2f'%(min(c.x for c in b_),max(c.x for c in b_),min(c.y for c in b_),max(c.y for c in b_),min(c.z for c in b_),max(c.z for c in b_)))
     if 'bak' in sys.argv:
