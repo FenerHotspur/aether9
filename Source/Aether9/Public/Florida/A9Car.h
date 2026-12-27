@@ -84,6 +84,7 @@ private:
 	FVector2D Lever = FVector2D::ZeroVector;
 	TWeakObjectPtr<AA9Walker> Waiting;
 	bool bBraked = false;
+	bool bWasIn = false, bAnchor = false; FVector Anchor = FVector::ZeroVector;      // el freni ve park yeri
 	float Gas = 0.f, Turn = 0.f, Since = -1.f, Load = 0.f, LookYaw = 0.f, LookPitch = -4.f;
 	FVector2D Stick = FVector2D::ZeroVector;
 

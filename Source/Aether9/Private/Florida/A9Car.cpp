@@ -295,7 +295,8 @@ void AA9Car::Tick(float Dt)
 		Order.bOn = Driver != nullptr && Since > 1.0f;      // marş bir saniye sürer
 		Order.Gas = Order.bOn ? Gas : 0.f; Order.Turn = Driver ? Turn : 0.f;
 		if (!Driver) { Order.bHand = true; }
-		else if (Since < 0.2f) { Order.bHand = false; }
+		else if (!bWasIn) { Order.bHand = false; }      // el freni, süreye değil binişe bağlı iner: kabin yüklenirken uzun süren bir kare onu çekili bırakıyordu ve MAY yürümüyordu (27 Aralık, ev2)
+		bWasIn = Driver != nullptr;
 	}
 	if (Driver)
 	{
@@ -356,6 +357,10 @@ void AA9Car::AsyncPhysicsTickActor(float Dt, float Sim)
 	FVector Force = FVector::ZeroVector, Torque = FVector::ZeroVector;
 	auto Push = [&](const FVector& F, const FVector& At) { Force += F; Torque += FVector::CrossProduct((At - Com) * 0.01, F); };
 	int32 Down = 0;
+	// Park: durduğu yeri tutar, yana yatık zeminde de kaymaz.
+	const bool bPark = O.bHand && V.Size() < 60.0;
+	if (!bPark) { bAnchor = false; } else if (!bAnchor && V.Size() < 4.0) { bAnchor = true; Anchor = Origin; }
+	const FVector Slip = bAnchor ? (Origin - Anchor) * 0.01 : FVector::ZeroVector;
 	const double Share = R.Mass * 0.25, Spring = Share * 9.81 / Sag, Damp = 2.0 * 0.42 * FMath::Sqrt(Spring * Share);
 	for (int32 i = 0; i < 4; ++i)
 	{
@@ -378,7 +383,8 @@ void AA9Car::AsyncPhysicsTickActor(float Dt, float Sim)
 		double Side = -FVector::DotProduct(Vc, S) * Share * 9.0, Along = i >= 2 ? Pull * 0.5 : 0.0;
 		const double Roll = FVector::DotProduct(Vc, F);
 		Along -= FMath::Clamp(Roll * Share * 12.0, -1.0, 1.0) * (Stop * 0.25 + (O.bHand && i >= 2 ? Share * 9.0 : 0.0) + Share * 9.81 * 0.015 + (O.Gas == 0.f ? Share * 0.35 : 0.0));
-		if (O.bHand && Fast < 0.6) { Along = -Roll * Share * 9.0; }      // park: yokuşta kaymaz
+		if (bAnchor) { Side -= FVector::DotProduct(Slip, S) * Share * 40.0; }
+		if (O.bHand && Fast < 0.6) { Along = -Roll * Share * 9.0 - (bAnchor ? FVector::DotProduct(Slip, F) * Share * 40.0 : 0.0); }      // park: yokuşta kaymaz
 		const double All = FMath::Sqrt(Side * Side + Along * Along);
 		if (All > Limit) { Side *= Limit / All; Along *= Limit / All; }
 		Push(S * Side + F * Along, C + Up * 18.0);      // kuvvet biraz yukarıdan: gövde fazla yatmasın
