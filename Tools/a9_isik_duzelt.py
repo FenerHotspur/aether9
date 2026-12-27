@@ -20,6 +20,13 @@ for f in sorted(glob.glob(K_+'/'+ON_+'*.fbx')):
         g={}
         for i,q in enumerate(T): k=g.setdefault(bul(i),n+len(g)+1);cv2.fillPoly(AD,[np.round((q-.5)*16).astype(np.int32)],k,shift=4)
         n+=len(g)
+BK={}
+for k in range(1,n+1): BK[k]=None
+def kutu():
+    ys,xs=np.nonzero(AD);k=AD[ys,xs];r=np.argsort(k,kind='stable');k,ys,xs=k[r],ys[r],xs[r];b=np.flatnonzero(np.r_[True,k[1:]!=k[:-1]])
+    y0,y1,x0,x1=np.minimum.reduceat(ys,b),np.maximum.reduceat(ys,b),np.minimum.reduceat(xs,b),np.maximum.reduceat(xs,b)
+    for j,kk in enumerate(k[b]): BK[int(kk)]=(slice(y0[j],y1[j]+1),slice(x0[j],x1[j]+1))
+kutu()
 print('ada',n,'dolu %.2f'%(AD>0).mean());C=[]
 D=AD.ravel()
 for i,ust in enumerate((.5,.06,.06,4.)):
@@ -33,7 +40,12 @@ for i,ust in enumerate((.5,.06,.06,4.)):
     for yk in range(-4,5):
         for xk in range(-4,5):
             g=np.float32(np.exp(-(xk*xk+yk*yk)/9.));M=np.float32([[1,0,xk],[0,1,yk]]);d2=np.roll(d,(yk,xk),(0,1));e=(np.roll(AD,(yk,xk),(0,1))==AD);m+=g*e*d2;t+=g*e
-    d=d*(1-gk)+m/np.maximum(t,1e-6)*gk;a=np.maximum(d,0)*O
+    d=d*(1-gk)+m/np.maximum(t,1e-6)*gk
+    # ışığı çok az olan geniş ada (kapısı aralık banyo, giysi odası): kalan leke alçak frekanslıdır, geniş süzgeç; ada dışından ışık karışmaz
+    for k in np.where((w>300)&(o<ust*(.012 if i<3 else .004)))[0]:
+        if k==0: continue
+        ys,xs=BK[k];M=(AD[ys,xs]==k).astype(np.float32);sg=min(18.,max(2.,.16*min(M.shape)));z=cv2.GaussianBlur(d[ys,xs].astype(np.float32)*M,(0,0),sg);q=cv2.GaussianBlur(M,(0,0),sg);d[ys,xs]=np.where(M>0,z/np.maximum(q,1e-4),d[ys,xs])
+    a=np.maximum(d,0)*O
     for _ in range(4):      # ada kenarının dışına taşır
         z=(AD==0) if _==0 else z;b=cv2.blur(np.where(z,0,a),(3,3));c=cv2.blur((~z).astype(np.float32),(3,3));h=z&(c>0);a=np.where(h,b/np.maximum(c,1e-6),a);z=z&~h
     print(i,'gürültülü ada %d'%(v>.06).sum(),flush=True);C.append(np.clip(a/ust,0,1)**.25)

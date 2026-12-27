@@ -1,6 +1,6 @@
 # EVİN DIŞ EKLERİ (4. aşama): görünen beton temel kenarı ve yatak odası klimasının dışarıda kalan yarısı -> Kaynak_Varliklar/Florida/Bahce/SM_FL_EvEk.fbx   (Kasaba'nın ev modeli korunur, ona dokunulmaz)
 import bpy,numpy as np
-R='/home/claude/aether9/';YER=-.165;V=[];F=[];U=[];N=4096.;BET=(830,1025,470,480);KRM=(2030,1995,370,140);PNJ=(10,2345,465,270)
+R='/home/claude/aether9/';YER=-.165;V=[];F=[];U=[];N=4096.;BET=(830,1025,470,480);KRM=(1630,1995,360,140);PNJ=(10,2345,465,270)
 def yuz(p,b,u0=0.,u1=1.,v0=0.,v1=1.):      # p: sol alt, sağ alt, sağ üst, sol üst (dışarıdan bakınca)
     i=len(V);V.extend(p);F.append((i,i+1,i+2,i+3));x,y,w,h=b;U.append([((x+w*u)/N,1-(y+h*(1-v))/N) for u,v in((u0,v0),(u1,v0),(u1,v1),(u0,v1))])
 def temel(a,b,n):      # a'dan b'ye, dışarı n; 1,2 cm dışarıda, üstü pahlı
