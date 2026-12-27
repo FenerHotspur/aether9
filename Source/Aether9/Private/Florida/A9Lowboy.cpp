@@ -54,7 +54,7 @@ void AA9Lowboy::BeginPlay()
 	Super::BeginPlay();
 	if (!bReady) { return; }
 	Neck = NewObject<UBoxComponent>(this); Neck->SetMobility(EComponentMobility::Movable); Neck->SetCollisionProfileName(TEXT("Vehicle")); Neck->SetCollisionResponseToAllChannels(ECR_Block);
-	Neck->SetBoxExtent(FVector(152, 62, 21), false); Neck->SetupAttachment(Body); Neck->SetRelativeLocation(Skin->GetRelativeLocation() + FVector(-83, 0, 155)); Neck->SetHiddenInGame(true); Neck->RegisterComponent(); Neck->WeldTo(Body);
+	Neck->SetBoxExtent(FVector(152, 62, 21), false); Neck->SetupAttachment(Body); Neck->SetRelativeLocation(Skin->GetRelativeLocation() + FVector(-83, 0, 155)); Neck->SetHiddenInGame(true); Neck->RegisterComponent(); Neck->SetMassOverrideInKg(NAME_None, 1.f, true); Neck->WeldTo(Body);
 
 	FString Text; TSharedPtr<FJsonObject> J;
 	if (!FFileHelper::LoadFileToString(Text, *(FPaths::ProjectContentDir() / TEXT("Data/A9_DS.json"))) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), J) || !J) { UE_LOG(LogA9Lowboy, Error, TEXT("[A9] EKSIK: Data/A9_DS.json")); return; }

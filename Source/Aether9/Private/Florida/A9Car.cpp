@@ -193,7 +193,7 @@ void AA9Car::Enter(AA9Walker* Who)
 	Who->AttachToComponent(Body, FAttachmentTransformRules::KeepWorldTransform);
 	for (int32 i = 0; i < 8; ++i) { Motor.Add(Loop(FString::Printf(TEXT("SW_DV_M%d_%d_%s"), R.Motor, i / 2, i % 2 ? TEXT("Y") : TEXT("B")))); }
 	Motor.Add(Loop(TEXT("SW_DV_Yol")));
-	if (USoundBase* S = LoadObject<USoundBase>(nullptr, R.Motor != 6 ? TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_Mars") : *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_M%d_Mars"), R.Motor), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S); }
+	if (USoundBase* S = OwnCabin() ? nullptr : LoadObject<USoundBase>(nullptr, R.Motor != 6 ? TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_Mars") : *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_M%d_Mars"), R.Motor), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S); }
 	UE_LOG(LogA9Car, Display, TEXT("[A9] ARAC %d bindi"), Ride);
 }
 
@@ -223,7 +223,7 @@ bool AA9Car::Leave()
 		W->SetActorHiddenInGame(false); W->SetActorEnableCollision(true);
 		for (UAudioComponent* C : Motor) { if (C) { C->Stop(); C->DestroyComponent(); } }
 		Motor.Reset(); Since = -1.f; Gas = Turn = 0.f;
-		if (USoundBase* S = LoadObject<USoundBase>(nullptr, R.Motor != 6 ? TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_Dur") : *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_M%d_Dur"), R.Motor), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S); }
+		if (USoundBase* S = OwnCabin() ? nullptr : LoadObject<USoundBase>(nullptr, R.Motor != 6 ? TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_Dur") : *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_M%d_Dur"), R.Motor), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S); }
 		PC->SetControlRotation(FRotator(0.0, Yaw.Yaw + LookYaw, 0.0));
 		PC->Possess(W);
 		{ FScopeLock L(&Gate); Order.Gas = Order.Turn = 0.f; Order.bHand = true; Order.bOn = false; }

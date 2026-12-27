@@ -52,7 +52,7 @@ void AA9HeavyTruck::BeginPlay()
 	CabBox = NewObject<UBoxComponent>(this); CabBox->SetMobility(EComponentMobility::Movable); CabBox->SetCollisionProfileName(TEXT("Vehicle")); CabBox->SetCollisionResponseToAllChannels(ECR_Block);
 	const FVector Half(136, 112, 74), Mid(-55, 0, 194);
 	CabBox->SetBoxExtent(Half, false); CabBox->SetupAttachment(Body); CabBox->SetRelativeLocation(Skin->GetRelativeLocation() + Mid); CabBox->SetHiddenInGame(true); CabBox->RegisterComponent();
-	CabBox->WeldTo(Body);
+	CabBox->SetMassOverrideInKg(NAME_None, 1.f, true); CabBox->WeldTo(Body);
 	const FVector Low = Body->GetUnscaledBoxExtent(); const double V1 = Low.X * Low.Y * Low.Z, V2 = Half.X * Half.Y * Half.Z;
 	const FVector Now = CabBox->GetRelativeLocation() * (V2 / (V1 + V2)), Want = Skin->GetRelativeLocation() + FVector(-R.Base * Kit.ComBack, 0.0, Kit.ComUp) * 100.0;
 	Body->SetMassOverrideInKg(NAME_None, static_cast<float>(R.Mass), true); Body->SetCenterOfMass(Want - Now);

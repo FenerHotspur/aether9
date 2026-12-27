@@ -260,7 +260,7 @@ void AA9MotorPool08::Tick(float Dt)
 	if (ComeIn >= 0.f && (ComeIn -= Dt) < 0.f)
 	{
 		ComeIn = -1.f;
-		if (AA9Walker* W = Coming.Get(); W && FVector::Dist2D(W->GetActorLocation(), Skin->GetComponentTransform().TransformPosition(FVector(Kit.Door.X, Kit.Door.Y, 0))) < 260.0) { Super::Enter(W); if (Driver) { bKey = true; Move[TEXT("Anahtar")].To = 1.f; bHandPull = false; Move[TEXT("ElFreni")].To = 0.f; bManual = false; WantGear = Box.Start; Say(TEXT("Koltuk"), 0.5f); } }
+		if (AA9Walker* W = Coming.Get(); W && FVector::Dist2D(W->GetActorLocation(), Skin->GetComponentTransform().TransformPosition(FVector(Kit.Door.X, Kit.Door.Y, 0))) < 260.0) { Super::Enter(W); if (Driver) { bKey = true; Move[TEXT("Anahtar")].To = 1.f; bHandPull = false; Move[TEXT("ElFreni")].To = 0.f; bManual = false; WantGear = Box.Start; Say(TEXT("Koltuk"), 0.5f); Say(TEXT("Mars"), 0.9f, 1.f, Kit.Engine); } }
 		Coming.Reset(); Move[TEXT("Kapi_L")].To = 0.f;
 	}
 	const bool bIn = Driver != nullptr;
