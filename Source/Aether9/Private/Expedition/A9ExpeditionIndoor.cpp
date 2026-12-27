@@ -947,7 +947,7 @@ void AA9ExpeditionController::TickIndoor(float Dt)
 	if (IndoorMove > 0.f)
 	{
 		IndoorMove -= Dt;
-		if (IndoorMove <= 0.f) { IndoorMove = 0.f; PassIndoor(IndoorWant); Fade(1.f, 0.f, 1.1f); }
+		if (IndoorMove <= 0.f) { IndoorMove = 0.f; PassIndoor(IndoorWant); Fade(1.f, 0.f, 0.35f); }
 		return;
 	}
 	if (Inside == 0 && PollAt >= 0)
@@ -982,7 +982,7 @@ void AA9ExpeditionController::TickIndoor(float Dt)
 	int32 To = Inside;
 	if (Inside >= 0) { const FVector2D P = ToIndoor(Me.X, Me.Y); if (Inside == Station && Within(StreetOut, P)) { To = -1; bByStreet = true; } else if (Within(Indoor[Inside].Leave, P)) { bByStreet = false; To = Inside == Firing ? Lobby : Inside == Upstairs ? House : -1; } else if (Inside == House && Within(StairBox, P)) { To = Upstairs; } else if (Inside == Lobby && Within(LiftBox, P)) { To = Firing; } }
 	else if (!Silo.Num()) { for (int32 i = 0; i < UE_ARRAY_COUNT(Indoor); ++i) { if (Within(Indoor[i].DoorBox, FVector2D(Me))) { To = i; bByStreet = false; } } if (Within(StreetIn, FVector2D(Me))) { To = Station; bByStreet = true; } }
-	if (To != Inside) { IndoorWant = To; IndoorMove = 0.55f; Fade(0.f, 1.f, 0.45f); }
+	if (To != Inside) { IndoorWant = To; IndoorMove = 0.20f; Fade(0.f, 1.f, 0.16f); }
 }
 
 /** Dokunulan eşya: baş masanın kupası, vardiya kupası, baret, unutulmuş fener. Yerler Tools/a9_ao_oda.py ile aynıdır. */

@@ -363,7 +363,7 @@ int32 AA9ExpeditionController::NearBook() const
 	{
 		if (!CompanyBook[i]) { continue; }
 		const FVector To = CompanyBook[i]->GetComponentLocation() - PC->PlayerCameraManager->GetCameraLocation();
-		if (To.Size2D() < 170.0 && FVector::DotProduct(To.GetSafeNormal(), PC->PlayerCameraManager->GetCameraRotation().Vector()) > 0.93) { return i; }
+		if (To.Size2D() < 170.0 && FVector::DotProduct(To.GetSafeNormal(), PC->PlayerCameraManager->GetCameraRotation().Vector()) > 0.82) { return i; }
 	}
 	return -1;
 }

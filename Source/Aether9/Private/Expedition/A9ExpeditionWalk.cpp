@@ -722,7 +722,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	const double Sh = RideShift[RideNow];
 	// Geri vites ancak araç durunca girer; vites değişirken güç 0,35 sn kesilir.
 	const int32 Want = DriveV < -0.05 || (V < 0.25 && Gas < 0.f) ? -1 : (V > 10.0 * Sh || (DriveGear == 3 && V > 8.2 * Sh) ? 3 : (V > 5.0 * Sh || (DriveGear == 2 && V > 3.8 * Sh) ? 2 : 1));
-	if (Want != DriveGear) { DriveGear = Want; DriveShift = 0.35f; if (DriveStart > 1.1f) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Vites_%d"), FMath::RandRange(1, 3)), 0.55f, !RideAir[RideNow] ? 1.f : 0.82f); } }
+	if (Want != DriveGear) { DriveGear = Want; DriveShift = 0.22f; if (DriveStart > 1.1f) { PlayOne(*FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_Vites_%d"), FMath::RandRange(1, 3)), 0.55f, !RideAir[RideNow] ? 1.f : 0.82f); } }
 	DriveShift = FMath::Max(DriveShift - Dt, 0.f);
 	const bool bBrake = (Gas < 0.f && DriveV > 0.25) || (Gas > 0.f && DriveV < -0.25);
 	const double (&Pull)[4] = R.Pull;
@@ -757,7 +757,7 @@ void AA9ExpeditionController::TickDrive(float Dt, float Gas, float Turn, bool bH
 	if (DriveGear < 0) { DriveV = FMath::Max(DriveV, -4.0); }
 	// Direksiyon: en çok 32 derece; hızlandıkça lastiğin tuttuğu kadar.
 	const double Lock = FMath::Min(FMath::DegreesToRadians(R.Lock), FMath::Atan(Base * R.Grip / FMath::Max(V * V, 0.5)));
-	DriveSteer = FMath::FInterpConstantTo(static_cast<float>(DriveSteer), static_cast<float>(-Turn * Lock), Dt, FMath::Abs(Turn) > 0.05f ? 0.62f : 0.85f);
+	DriveSteer = FMath::FInterpConstantTo(static_cast<float>(DriveSteer), static_cast<float>(-Turn * Lock), Dt, FMath::Abs(Turn) > 0.05f ? 1.15f : 1.7f);
 	// Arka dingil izlediği yolda gider; araç onun çevresinde döner.
 	const FVector Rear = VanAt - FRotator(0.0, VanYaw, 0.0).Vector() * Base;
 	const double NewYaw = VanYaw + FMath::RadiansToDegrees(DriveV * FMath::Tan(DriveSteer) / Base * Dt);
@@ -1635,7 +1635,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 
 	float MX = 0.f, MY = 0.f;
 	if (bFree) { PC->GetInputMouseDelta(MX, MY); }
-	WalkYaw = FRotator::NormalizeAxis(WalkYaw + MX * 1.4f + Axis(EKeys::Gamepad_RightX) * 95.f * Dt);
+	WalkYaw = FRotator::NormalizeAxis(WalkYaw + MX * 1.4f + Axis(EKeys::Gamepad_RightX) * (70.f + 90.f * FMath::Abs(Axis(EKeys::Gamepad_RightX))) * Dt);      // yarım çubuk ince ayar, tam çubuk hızlı dönüş
 	WalkPitch = FMath::Clamp(WalkPitch + MY * 1.4f + Axis(EKeys::Gamepad_RightY) * 70.f * Dt, -75.f, 86.f);
 	float Ahead = FMath::Clamp((Held({ EKeys::W, EKeys::Up }) ? 1.f : 0.f) - (Held({ EKeys::S, EKeys::Down }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftY), -1.f, 1.f);
 	const float Side = FMath::Clamp((Held({ EKeys::D, EKeys::Right }) ? 1.f : 0.f) - (Held({ EKeys::A, EKeys::Left }) ? 1.f : 0.f) + Axis(EKeys::Gamepad_LeftX), -1.f, 1.f);
@@ -1972,8 +1972,9 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	const bool bDown = WalkFall != 0.f || Held({ EKeys::C, EKeys::LeftControl, EKeys::Gamepad_FaceButton_Right });
 	WalkDuck = FMath::FInterpTo(WalkDuck, bDown ? 1.f : 0.f, Dt, WalkFall > 0.f ? 9.f : 4.5f);
 	// Giysiyle yürüyüş: ağır kalkar, ağır durur. 1 g.
-	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * (WalkFall > 0.f ? 0.0 : (LiftSide < -1 && (UnderWay(ToTunnel(WalkAt)) > 0.0 || A9Base::InSilo(ToTunnel(WalkAt).X, ToTunnel(WalkAt).Y)) && (bRunOn || Held({ EKeys::LeftShift })) ? 3.6 : 1.75) * (1.0 - 0.65 * WalkDuck));   // açıkta Shift: koşar adım
-	WalkSpeed = FMath::Lerp(WalkSpeed, Out(Want), 1.0 - FMath::Exp(-Dt * 5.0));
+	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * (WalkFall > 0.f ? 0.0 : (LiftSide < -1 && (UnderWay(ToTunnel(WalkAt)) > 0.0 || A9Base::InSilo(ToTunnel(WalkAt).X, ToTunnel(WalkAt).Y)) && (bRunOn || Held({ EKeys::LeftShift })) ? (A9Base::Indoors() ? 3.4 : 5.2) : LiftSide < -1 ? (A9Base::Indoors() ? 1.9 : 2.2) : 1.75) * (1.0 - 0.65 * WalkDuck));   // açıkta Shift: koşar adım
+	// Yerde oyuncu gömleklidir: hemen kalkar, hemen durur. Ağır giysinin ataleti yalnız rampadadır (sahibin bulduğu hantallık, 27 Aralık 2026).
+	WalkSpeed = FMath::Lerp(WalkSpeed, Out(Want), 1.0 - FMath::Exp(-Dt * (LiftSide < -1 ? (Want.IsNearlyZero() ? 18.0 : 13.0) : 5.0)));
 	const FVector Was = WalkAt;
 	const bool bMoving = LiftSide == 0;
 	const bool bInCar = LiftSide < -1 && TrafficAt(ToTunnel(WalkAt), 0.28) != INDEX_NONE;

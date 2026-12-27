@@ -146,8 +146,8 @@ namespace
 	/** Erişim: 3 numaralı kapının önünden yürüyerek gidilebilen her yer. Kare başına bir bayt: 0 kapalı, 1 açık ama ulaşılamayan, 2 ulaşılan. Saved/A9_Erisim.bin */
 	void SweepReach()
 	{
-		constexpr double Step = 0.25, X0 = -215.0, Y0 = -110.0;
-		constexpr int32 W = 1580, H = 10360;
+		constexpr double Step = 0.5, X0 = -300.0, Y0 = -320.0;
+		constexpr int32 W = 2120, H = 5640;
 		const double Start = FPlatformTime::Seconds();
 		TArray<uint8> Cell; Cell.SetNumZeroed(W * H);
 		int32 Free = 0;
