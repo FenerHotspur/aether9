@@ -97,7 +97,16 @@ public:
 	virtual void Tick(float Dt) override;
 	/** Yeni harita mı: eski dünyanın kendi kendine çalışan bölümleri orada susar. */
 	static bool Is(const UWorld* World);
+	virtual void EndPlay(const EEndPlayReason::Type Why) override;
+	bool Keep(bool bWait);
+	void Recall();
 private:
+	void Settle(float Dt);
+	UPROPERTY(Transient) TObjectPtr<class UA9FloridaSave> Book;
+	/** 0 oynanıyor, 1 dünya kuruluyor, 2 oyuncunun ayağının altı bekleniyor. */
+	int32 Phase = 0;
+	float PhaseFor = 0.f, KeepIn = 45.f;
+	bool bWasCar = false, bTest = false;
 	void Outside(float Dt);
 	UPROPERTY() TObjectPtr<class AA9Sky> Sky;
 	/** Açık havanın sesi: rüzgâr, böcekler, dalga. Yere göre değişir, evin içinde kısılır ve boğulur. */

@@ -40,6 +40,8 @@ public:
 	void Enter(AA9Walker* Who);
 	bool Leave();
 	FString Report() const;
+	/** Haritadaki ilk yeri: kaydın anahtarı. */
+	FVector Born = FVector::ZeroVector;
 
 	/** Eski araç tablosundaki sıra: 0 minibüs, 3 kamyonet, 8 MAY. */
 	UPROPERTY(EditAnywhere) int32 Ride = 3;

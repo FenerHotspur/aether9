@@ -137,6 +137,7 @@ void AA9House::BeginPlay()
 
 void AA9House::Play(const TCHAR* Name, const FVector& At, float Level, float Pitch) const
 {
+	if (bQuiet) { return; }
 	if (USoundBase* S = Wave(Name)) { UGameplayStatics::PlaySoundAtLocation(this, S, At, FRotator::ZeroRotator, Level, Pitch * FMath::FRandRange(0.97f, 1.03f), 0.f, Near); }
 }
 
@@ -245,6 +246,29 @@ void AA9House::Use(int32 i, const APawn* Who)
 		if (M.bOn) { Play(Open, At, 0.8f); } else if (Slides(K)) { Play(Shut, At, 0.8f); }
 	}
 	UE_LOG(LogA9House, Display, TEXT("[A9] EV %s %s"), *P.Name.ToString(), M.bOn ? TEXT("acik") : TEXT("kapali"));
+}
+
+namespace { bool Kept(FName K) { return K != TEXT("Su") && K != TEXT("Sifon") && K != TEXT("Telefon") && K != TEXT("Plak") && K != TEXT("Koltuk") && K != TEXT("Yatak"); } }
+
+void AA9House::Remember(TMap<FString, int32>& Out) const
+{
+	for (int32 i = 0; i < Moves.Num(); ++i)
+	{
+		if (Kept(Parts[i].Kind)) { Out.Add(Place.ToString() / Parts[i].Name.ToString(), Moves[i].bOn ? FMath::Max(1, Moves[i].Press) : 0); }
+	}
+}
+
+void AA9House::Restore(const TMap<FString, int32>& In)
+{
+	bQuiet = true;
+	for (int32 i = 0; i < Moves.Num(); ++i)
+	{
+		const int32* W = Kept(Parts[i].Kind) ? In.Find(Place.ToString() / Parts[i].Name.ToString()) : nullptr;
+		if (!W) { continue; }
+		for (int32 k = 0; k < 4 && (Moves[i].bOn ? FMath::Max(1, Moves[i].Press) : 0) != *W; ++k) { Use(i, nullptr); }
+		if (Turns(Parts[i].Kind) || Slides(Parts[i].Kind)) { Moves[i].At = Moves[i].Want; Moves[i].Speed = 0.f; Moves[i].bLive = false; Pose(i); }
+	}
+	bLampDirty = true; bQuiet = false;
 }
 
 void AA9House::Focus(int32 i)

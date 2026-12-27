@@ -75,6 +75,7 @@ void AA9Car::Build()
 void AA9Car::BeginPlay()
 {
 	Super::BeginPlay();
+	Born = GetActorLocation();
 	Build();
 	if (!bReady) { UE_LOG(LogA9Car, Error, TEXT("[A9] ARAC %d tablosu yok"), Ride); }
 }

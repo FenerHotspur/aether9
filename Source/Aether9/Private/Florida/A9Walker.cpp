@@ -19,6 +19,7 @@
 #include "EngineUtils.h"
 #include "Components/AudioComponent.h"
 #include "Florida/A9Car.h"
+#include "Florida/A9FloridaSave.h"
 #include "Florida/A9House.h"
 #include "Florida/A9Sky.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -28,6 +29,8 @@
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Materials/MaterialParameterCollectionInstance.h"
 #include "Components/DirectionalLightComponent.h"
@@ -380,12 +383,73 @@ void AA9FloridaMode::BeginPlay()
 	UE_LOG(LogA9Florida, Display, TEXT("[A9] FLORIDA: yeni dünya açıldı, %s"), *GetWorld()->GetOutermost()->GetName());
 	if (UGameViewportClient* V = GetWorld()->GetGameViewport()) { if (V->bDisableWorldRendering) { UE_LOG(LogA9Florida, Warning, TEXT("[A9] FLORIDA: görüntü kapalıydı, açıldı")); } V->bDisableWorldRendering = false; }
 	Sky = AA9Sky::Get(GetWorld()); if (!Sky) { Sky = GetWorld()->SpawnActor<AA9Sky>(); }      // tek gök, tek saat, tek hava
+	// Sınama koşusu her zaman haritanın ilk hâliyle başlar; kaydı yalnız a9.Fl kaydet / yukle dener.
+	bTest = FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"));
+	if (!bTest) { Book = UA9FloridaSave::Load(); if (Book) { Phase = 1; PhaseFor = 0.f; } }
+	if (!Book) { Book = NewObject<UA9FloridaSave>(this); }
+}
+
+void AA9FloridaMode::EndPlay(const EEndPlayReason::Type Why)
+{
+	if (!bTest && Phase == 0) { Keep(true); }
+	Super::EndPlay(Why);
+}
+
+bool AA9FloridaMode::Keep(bool bWait)
+{
+	if (!Book || Phase != 0 || !Book->Read(GetWorld())) { return false; }
+	Book->Store(bWait);
+	return true;
+}
+
+void AA9FloridaMode::Recall()
+{
+	if (UA9FloridaSave* S = UA9FloridaSave::Load()) { Book = S; Phase = 1; PhaseFor = 0.f; } else { UE_LOG(LogA9Florida, Warning, TEXT("[A9] FL KAYIT yok")); }
+}
+
+/** Önce dünya yerine konur, sonra oyuncu; ayağının altındaki zemin yüklenmeden yürümeye başlamaz. */
+void AA9FloridaMode::Settle(float Dt)
+{
+	PhaseFor += Dt;
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	AA9Walker* W = PC ? Cast<AA9Walker>(PC->GetPawn()) : nullptr;
+	if (Phase == 1)
+	{
+		if (!W || PhaseFor < 0.2f) { return; }
+		Book->Write(GetWorld());
+		W->GetCharacterMovement()->StopMovementImmediately(); W->GetCharacterMovement()->DisableMovement();
+		W->SetActorLocation(Book->At, false, nullptr, ETeleportType::TeleportPhysics); PC->SetControlRotation(FRotator(0.0, Book->Yaw, 0.0));
+		Phase = 2; PhaseFor = 0.f;
+		return;
+	}
+	if (!W) { Phase = 0; return; }
+	FHitResult H; FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Kayit), false, W);
+	const bool bGround = GetWorld()->LineTraceSingleByChannel(H, Book->At + FVector(0.0, 0.0, 40.0), Book->At - FVector(0.0, 0.0, 400.0), ECC_Pawn, Q);
+	if (!bGround && PhaseFor < 12.f) { return; }
+	if (!Book->Driving.IsEmpty())
+	{
+		for (TActorIterator<AA9Car> It(GetWorld()); It; ++It) { if (UA9FloridaSave::Key(It->Born) == Book->Driving) { W->GetCharacterMovement()->SetMovementMode(MOVE_Walking); It->Enter(W); break; } }
+	}
+	else
+	{
+		// Harita o günden beri değişmiş olabilir: yer doluysa en yakın boşluk aranır.
+		FVector To = Book->At; if (!GetWorld()->FindTeleportSpot(W, To, FRotator::ZeroRotator)) { To.Z = (bGround ? H.ImpactPoint.Z : To.Z) + 250.0; }
+		W->SetActorLocation(To, false, nullptr, ETeleportType::TeleportPhysics); W->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	}
+	Phase = 0; KeepIn = 45.f;
+	UE_LOG(LogA9Florida, Display, TEXT("[A9] FL KAYIT yuklendi: sayi %lld, yer %.2f %.2f %.2f, saat %.2f, zemin %.2f sn"), Book->Count, Book->At.X * 0.01, Book->At.Y * 0.01, Book->At.Z * 0.01, Book->Hour, PhaseFor);
 }
 
 void AA9FloridaMode::Tick(float Dt)
 {
 	Super::Tick(Dt);
+	if (Phase != 0) { Settle(Dt); return; }
 	Outside(Dt);
+	// Kayıt: 45 saniyede bir ve araçtan inince; oyuncu havadaysa iki saniye sonra yeniden denenir.
+	const bool bCar = Cast<AA9Car>(UGameplayStatics::GetPlayerPawn(this, 0)) != nullptr;
+	if (bWasCar && !bCar) { KeepIn = FMath::Min(KeepIn, 1.f); }
+	bWasCar = bCar; KeepIn -= Dt;
+	if (!bTest && KeepIn <= 0.f) { KeepIn = Keep(false) ? 45.f : 2.f; }
 	// Zeminden düşen olursa sessiz kalınmaz: kayda yazılır ve oyuncu düştüğü yerin üstüne konur.
 	if (APawn* P = UGameplayStatics::GetPlayerPawn(this, 0); P && P->GetActorLocation().Z < -5000.0)
 	{
@@ -489,6 +553,7 @@ namespace
 			P->SetActorLocation(To, false, nullptr, ETeleportType::TeleportPhysics);
 			PC->SetControlRotation(FRotator(0.0, F(3), 0.0));
 		}
+		else if (A[0] == TEXT("kaydet") || A[0] == TEXT("yukle")) { if (AA9FloridaMode* M = W->GetAuthGameMode<AA9FloridaMode>()) { if (A[0] == TEXT("yukle")) { M->Recall(); } else { UE_LOG(LogA9Florida, Display, TEXT("[A9] FL KAYDET %d"), M->Keep(false) ? 1 : 0); } } }
 		else if (A[0] == TEXT("bak")) { PC->SetControlRotation(FRotator(F(2), F(1), 0.0)); }
 		else if (A[0] == TEXT("kullan")) { if (AA9Walker* X = Cast<AA9Walker>(P)) { X->Use(); } else if (AA9Car* C = Cast<AA9Car>(P)) { C->Leave(); } }
 		else if (A[0] == TEXT("ev"))      // ev | ev parça: durum ya da parçayı kullan;  evbak parça: önüne geçip bak

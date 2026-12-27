@@ -55,6 +55,10 @@ public:
 	const TCHAR* FloorAt(const FVector& World) const;
 	FString Report() const;
 	int32 Find(FName Name) const;
+	/** Kayıt: açık duran her şey "Yer/Parça" adıyla. */
+	void Remember(TMap<FString, int32>& Out) const;
+	/** Kayıttan geri: sessizce, hareketsiz. */
+	void Restore(const TMap<FString, int32>& In);
 
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Body;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "A9") TArray<FA9Part> Parts;
@@ -85,7 +89,7 @@ private:
 	float Lamp[5] = { 0.f, 0.f, 0.f, 0.f, 0.f }, LampWant[5] = { 0.f, 0.f, 0.f, 0.f, 0.f };
 	float Inner[3] = { -1.f, -1.f, -1.f };
 	int32 Lit = -1, Heard = -2;
-	bool bLampDirty = true;
+	bool bLampDirty = true, bQuiet = false;
 	/** Veranda lambası: "ışığı açık bırak". Açık başlar; gündüz güneşin yanında sönük kalır. */
 	UPROPERTY(Transient) TObjectPtr<UPointLightComponent> Porch;
 	bool bPorch = true;

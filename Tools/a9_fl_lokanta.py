@@ -22,7 +22,7 @@ def del_(P0,u,L,z1,D_,ad=lambda z:'krem',e=.14,ic=None):      # her yöne bakan 
         for a,b in zip(XK,XK[1:]):
             m=((a+b)/2,(za+zb)/2)
             if any(d[0]<m[0]<d[1] and d[2]<m[1]<d[3] for d in D_): continue
-            t=ad(m[1]);k=int(a/2.6+1e-6);ua=a/2.6-k;ub=ua+(b-a)/2.6;ua,ub=(1-ua,1-ub) if k%2 else (ua,ub);v=lambda z:(1-z/z1) if t in('krem','siva') else ((.92-z)/.92 if z<=.92 else (z1-z)/(z1-.92))
+            t=ad(m[1]);k=int(a/2.6+1e-6);ua=a/2.6-k;ub=ua+(b-a)/2.6;ua,ub=(1-ua,1-ub) if k%2 else (ua,ub);v=lambda z:(1-z/3.8) if t in('krem','siva') else ((.92-z)/.92 if z<=.92 else (z1-z)/(z1-.92))
             q([tuple(P0+u*x+(0,0,z)) for x,z in((a,za),(b,za),(b,zb),(a,zb))],[bol(t,min(max(U_,0.),1.),v(z)) for U_,z in((ua,za),(ub,za),(ub,zb),(ua,zb))])
     for a,b,c,d in D_:
         pa,pb=P0+u*a,P0+u*b;i=n*e;z=lambda p,h:tuple(p+(0,0,h))
@@ -41,7 +41,7 @@ ku((0,0,-.10),(X1-X0+.10,Y1-Y0+.10,.20),'gri')
 # servis kapısı (kapalı, içi mutfak yoktur: düz çelik kanat), havalandırma, elektrik saati, gaz borusu
 ku((-3.4,Y1+.02,1.03),(.92,.05,2.06),'gri');cerc(-3.92,-2.88,0,2.12,Y1+.03,'alu',1,.06,.05);tor((-3.06,Y1+.045,1.02),(0,1,0),((0,.03),(.01,.03),(.02,.012),(.05,.02),(.06,0.)),'pirinc',12,False);res_=lambda ad,x,y,z,w,h_:q([(x+w/2,y,z),(x-w/2,y,z),(x-w/2,y,z+h_),(x+w/2,y,z+h_)],[bol(ad,*t) for t in((0,1),(1,1),(1,0),(0,0))])
 res_('servis',-3.4,Y1+.052,1.52,.52,.13);ku((1.9,Y1+.09,1.75),(.70,.18,.52),'alu');[ku((1.9,Y1+.185,1.56+.075*i),(.60,.012,.035),'koyu') for i in range(6)]
-ku((4.6,Y1+.07,1.45),(.30,.12,.44),'gri');tor((4.6,Y1+.13,1.52),(0,1,0),((0,.10),(.07,.095),(.08,.06),(.085,0.)),'alu',18,False);bo((4.6,Y1+.05,1.67),(4.6,Y1+.05,3.0),.022,'gri',8);bo((5.1,Y1+.06,-.15),(5.1,Y1+.06,.75),.025,'gri',8)
+ku((-3.4,Y1+.07,2.36),(.16,.12,.10),'alu');tor((-3.4,Y1+.16,2.36),(0,0,-1),((0,.10),(.03,.10),(.05,.06)),'alu',14,False);tor((-3.4,Y1+.16,2.30),(0,0,-1),((0,.055),(.05,.05),(.08,0.)),'ampul',12,False);ku((4.6,Y1+.07,1.45),(.30,.12,.44),'gri');tor((4.6,Y1+.13,1.52),(0,1,0),((0,.10),(.07,.095),(.08,.06),(.085,0.)),'alu',18,False);bo((4.6,Y1+.05,1.67),(4.6,Y1+.05,3.0),.022,'gri',8);bo((5.1,Y1+.06,-.15),(5.1,Y1+.06,.75),.025,'gri',8)
 # ---- çatı: öne doğru kalkan yatık saçak (1960'ların yol kenarı biçimi), mercan alın, altında beş gömme lamba
 ZA,ZO=3.05,3.78;YA,YO=Y1+.45,-5.35;xa,xb=X0-.75,X1+.75;zz=lambda y:ZA+(ZO-ZA)*(YA-y)/(YA-YO)
 n=6
@@ -52,8 +52,12 @@ for i in range(n):
 for x,s in((xa,-1),(xb,1)):
     P=[(x,YA,zz(YA)),(x,YO,zz(YO)),(x,YO,zz(YO)+.24),(x,YA,zz(YA)+.24)];q(P if s<0 else [P[1],P[0],P[3],P[2]],[bol('mercan',*t) for t in((0,1),(1,1),(1,0),(0,0))])
     k=X0 if s<0 else X1;P=[(k,Y1,zz(Y1)),(k,Y0,zz(Y0)),(x,Y0,zz(Y0)),(x,Y1,zz(Y1))];q(P if s<0 else P[::-1],[bol('sacak',*t) for t in((0,0),(1,0),(1,.4),(0,.4))])
-    P=[(k,Y1,H),(k,Y0,H),(k,Y0,zz(Y0)),(k,Y1,zz(Y1))];q(P if s<0 else [P[1],P[0],P[3],P[2]],[bol('krem',*t) for t in((0,.3),(1,.3),(1,.1),(0,.1))])
-q([(X0,Y0,H),(X1,Y0,H),(X1,Y0,zz(Y0)),(X0,Y0,zz(Y0))],[bol('krem',*t) for t in((0,.3),(1,.3),(1,.1),(0,.1))]);q([(X1,Y1,H),(X0,Y1,H),(X0,Y1,zz(Y1)),(X1,Y1,zz(Y1))],[bol('krem',*t) for t in((0,.3),(1,.3),(1,.1),(0,.1))])
+def ustd(P0,u,L,h0,h1):      # duvarın saçağa kadar kalan parçası, alttaki sıvayla aynı yerden sürer
+    XK=[*np.arange(0,L,2.6),L]
+    for a,b in zip(XK,XK[1:]):
+        k=int(round(a/2.6));ua,ub=0.,(b-a)/2.6;ua,ub=(1-ua,1-ub) if k%2 else (ua,ub);za,zb=h0+(h1-h0)*a/L,h0+(h1-h0)*b/L;p=lambda x,z:(P0[0]+u[0]*x,P0[1]+u[1]*x,z);w=lambda z:max(0.,1-z/3.8)
+        q([p(a,H),p(b,H),p(b,zb),p(a,za)],[bol('krem',ua,w(H)),bol('krem',ub,w(H)),bol('krem',ub,w(zb)),bol('krem',ua,w(za))])
+ustd((X0,Y0),(1,0),X1-X0,zz(Y0),zz(Y0));ustd((X1,Y1),(-1,0),X1-X0,zz(Y1),zz(Y1));ustd((X0,Y1),(0,-1),Y1-Y0,zz(Y1),zz(Y0));ustd((X1,Y0),(0,1),Y1-Y0,zz(Y0),zz(Y1))
 ku((0,YO-.02,zz(YO)+.12),(xb-xa+.04,.05,.30),'mercan');ku((0,YO-.05,zz(YO)+.25),(xb-xa+.08,.05,.05),'alu');ku((0,YO-.05,zz(YO)-.02),(xb-xa+.08,.05,.05),'alu');ku((0,YA+.02,zz(YA)+.11),(xb-xa+.04,.05,.28),'beyaz')
 for i in range(5):
     x=-4.6+2.3*i;y=-4.25;z=zz(y);tor((x,y,z+.004),(0,0,-1),((0,.15),(.02,.155),(.03,.12)),'alu',18,False);tor((x,y,z-.018),(0,0,-1),((0,.12),(.012,.10),(.018,0.)),'ampul',18,False)
@@ -63,7 +67,7 @@ ku((1.6,1.3,zz(1.3)+.62),(1.7,1.2,.85),'alu');[ku((1.6,1.3-.605,zz(1.3)+.34+.10*
 # camda OPEN yazısı: iki yüzlü küçük kutu, ön pencerenin sağ alt köşesinde
 ku((-.62,-3.09,1.98),(.56,.03,.26),'koyu');q([(-.88,-3.108,1.87),(-.36,-3.108,1.87),(-.36,-3.108,2.09),(-.88,-3.108,2.09)],[bol('acik',*t) for t in((0,1),(1,1),(1,0),(0,0))])
 # ---- yol kenarı tabelası: iki eğik ayak, ışıklı iki yüz (tabela yola dik durur, iki yönden okunur: yüzleri +X ve -X)
-TX,TY=-7.6,-12.6
+TX,TY=-9.3,-14.7
 for d in(-.95,.95): bo((TX,TY+d*.55,-.2),(TX,TY+d,6.35),.09,'turkuaz',12)
 def lev(z0,z1,w,ad):
     ku((TX,TY,(z0+z1)/2),(.34,w+.10,z1-z0+.10),'alu')
@@ -80,6 +84,22 @@ def kar(ad,x0,x1,y0,y1,z,b=4.):
 kar('kald0',X0-.75,X1+.75,-5.0,Y0+.02,-.02,1.65);ku(((X0+X1)/2,-5.02,-.10),(X1-X0+1.5,.10,.17),'beton')      # kapı önü: bir basamak
 [ku((s*(X1+.70),(-5.0+Y0)/2,-.10),(.10,5.0+Y0,.17),'beton') for s in(-1,1)]
 kar('asfalt',-10.5,9.5,-16.6,-5.06,-.135)
+YK=lambda x:-20.62-.13*x      # A1A'nın kenarı bu eksende (yol modelinden okundu: X 36,9; 100 m'de 13 m kayar), yüzeyi z -0,06
+for x0,x1 in((-7.6,-1.6),(2.9,8.9)):      # iki beton giriş, yola oturur
+    n=4
+    for i in range(n):
+        a,b=x0+(x1-x0)*i/n,x0+(x1-x0)*(i+1)/n
+        for j in range(3):
+            y=lambda x,t:(-16.6)*(1-t)+YK(x)*t;zt=lambda t:-.133+.079*t;P=[(a,y(a,(j+1)/3),zt((j+1)/3)),(b,y(b,(j+1)/3),zt((j+1)/3)),(b,y(b,j/3),zt(j/3)),(a,y(a,j/3),zt(j/3))];q(P,[bol('beton2',*t) for t in((.1+.2*(i%4),.9-.25*j),(.3+.2*(i%4),.9-.25*j),(.3+.2*(i%4),.65-.25*j),(.1+.2*(i%4),.65-.25*j))])
+def bord(x0,y0,x1,y1):      # beton bordür, 2,4 m'lik parçalar
+    L=math.hypot(x1-x0,y1-y0);n=max(1,round(L/2.4))
+    for i in range(n):
+        a,b=(i+.004)/n,(i+.996)/n;cx,cy=x0+(x1-x0)*(a+b)/2,y0+(y1-y0)*(a+b)/2;l=L*(b-a);ku((cx,cy,-.10),(l,.15,.26) if y0==y1 else (.15,l,.26),'beton')
+bord(-10.55,-16.6,-10.55,-5.0);bord(9.55,-16.6,9.55,-5.0);bord(-10.6,-16.65,-7.6,-16.65);bord(-1.6,-16.65,2.9,-16.65);bord(8.9,-16.65,9.6,-16.65);bord(-10.5,-5.0,X0-.85,-5.0);bord(X1+.85,-5.0,9.5,-5.0)
+# tabelanın dibi: tuğla çiçeklik, araba direğe çarpmasın
+for a,b,c,d in((-9.3,-16.35,1.7,.12),(-9.3,-13.05,1.7,.12)): ku((a,b,.06),(c,d,.40),'tugla')
+for a in(-10.15,-8.45): ku((a,-14.7,.06),(.12,3.42,.40),'tugla')
+ku((-9.3,-14.7,.05),(1.6,3.2,.30),'toprak')
 for i in range(7): x=-6.2+2.75*i-1.2;q([(x,-9.9,-.129),(x+.10,-9.9,-.129),(x+.10,-5.5,-.129),(x,-5.5,-.129)],[bol('beyaz',*t) for t in((0,1),(1,1),(1,0),(0,0))])
 for i in range(6): x=-6.2+2.75*i+.22;ku((x,-5.75,-.075),(1.75,.15,.12),'beton2')
 kar('beton2',X0-1.2,X1+1.2,Y1+.05,Y1+2.2,-.13,2.4)      # arkada servis betonu
@@ -92,3 +112,8 @@ for x in(.735,1.565): ku((x,-3.05,1.05),(.07,.045,2.06),'alu')
 for z,h_ in((.15,.26),(1.02,.07),(2.03,.10)): ku((1.15,-3.05,z),(.83,.045,h_),'alu')
 for y in(-3.10,-3.0): bo((.78,y,1.02),(1.52,y,1.02),.016,'pirinc',8)
 V[:]=[(x_-.70,y_+3.05,z_) for x_,y_,z_ in V];print('kapi',say());yaz_('SM_FL_LnKapi')
+# ================ camlar (ayrı malzeme: göğü yansıtır): ön iki göz, yan göz
+V.clear();F.clear();U.clear();M.clear();B4=[(0,1),(1,1),(1,0),(0,0)]
+for a,b in SP: q([(a,-3.045,W0),(b,-3.045,W0),(b,-3.045,W1),(a,-3.045,W1)],B4)
+q([(-5.445,-.9,W0),(-5.445,-2.75,W0),(-5.445,-2.75,W1),(-5.445,-.9,W1)],B4)
+print('cam',say());yaz_('SM_FL_LnCam')
