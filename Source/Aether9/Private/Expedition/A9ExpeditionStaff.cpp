@@ -4,6 +4,8 @@
 
 #include "Expedition/A9ExpeditionController.h"
 
+#include "Camera/PlayerCameraManager.h"
+#include "GameFramework/PlayerController.h"
 #include "Components/StaticMeshComponent.h"
 #include "Crew/A9CrewBody.h"
 #include "Engine/World.h"
@@ -18,9 +20,10 @@ namespace
 	/** Durak: yer, baktığı yön (derece), orada geçen süre (sn), yaptığı iş. */
 	struct FStaffStop { double X, Y, Yaw; float Stay; EStaffDo Do; };
 	struct FStaffJob { int32 Person; const TCHAR* Name; const TCHAR* Prop; float Pace; bool bSilo; TArray<FStaffStop> Stops, Eve; bool bTown = false; };      // Eve: kasabalının akşamı; boşsa evindedir
-	constexpr int32 StaffMost = 4, StaffTown = 8;
+	constexpr int32 StaffMost = 8, StaffTown = 12;
 	constexpr double StaffBrisk = 1.25;                        // tempo: iş yerinde insan saniyede 1,1-1,4 m yürür
-	constexpr double StaffNear = 55.0, StaffFar = 68.0;        // m
+	constexpr double StaffNear = 105.0, StaffFar = 135.0;        // m: insan oyuncunun gözü önünde belirmez ve kaybolmaz (sahibin bulduğu hata, 27 Aralık)
+	double StaffFresh = 0.0;                                   // yeni bir yere gelindiğinden beri geçen süre, s
 	const double SX = -190.0, SY = 150.0;                      // SILO-4'ün ortası
 	/** Kasaba durağı: x eve doğru, y sola (m); Yaw o eksende. */
 	FStaffStop InTownAt(double X, double Y, double Yaw, float Stay, EStaffDo Do = EStaffDo::Wait) { const FVector P = A9Base::TownOut(X, Y); return { P.X, P.Y, Yaw + 90.0, Stay, Do }; }
@@ -119,9 +122,17 @@ void AA9ExpeditionController::TickStaff(float Dt)
 	const FTransform RoomNow = Tunnel->GetComponentTransform();
 	// En yakın birkaç kişi: her saniye bir kez seçilir.
 	StaffPick -= Dt;
+	StaffFresh = Moved.Size() > 60.0 ? 0.0 : StaffFresh + Dt;      // ışınlanma ya da bölge değişimi: sahne yeniden kurulur
+	auto Seen = [&](const FVector2D& P)
+	{
+		const APlayerController* Pc = GetWorld()->GetFirstPlayerController();
+		if (!Pc || !Pc->PlayerCameraManager) { return false; }
+		const FVector To = Tunnel->GetComponentTransform().TransformPosition(FVector(P.X, -P.Y, 1.0) * 100.0) - Pc->PlayerCameraManager->GetCameraLocation();
+		return FVector::DotProduct(To.GetSafeNormal(), Pc->PlayerCameraManager->GetCameraRotation().Vector()) > 0.55;
+	};
 	if (StaffPick <= 0.f)
 	{
-		StaffPick = 0.7f;
+		StaffPick = StaffFresh < 6.0 ? 0.10f : 0.5f;
 		TArray<TPair<double, int32>> Order;
 		for (int32 i = 0; i < Jobs.Num(); ++i)
 		{
@@ -130,7 +141,7 @@ void AA9ExpeditionController::TickStaff(float Dt)
 			StaffAt(Jobs[i], Clock, P, St, In, bGo);
 			if (Staff[i].Body) { P = FVector2D(Staff[i].P.X, -Staff[i].P.Y) * 0.01; }
 			const double D = FVector2D::Distance(P, You);
-			if (D < (Staff[i].Body ? StaffFar : StaffNear) && (!Jobs[i].bSilo || Silo.Num())) { Order.Emplace(D, i); }
+			if (D < (Staff[i].Body ? StaffFar : StaffNear) && (!Jobs[i].bSilo || Silo.Num())) { Order.Emplace(Staff[i].Body ? D - 25.0 : D, i); }
 		}
 		Order.Sort([](const TPair<double, int32>& A, const TPair<double, int32>& B) { return A.Key < B.Key; });
 		const int32 Most = AtTown() || (FMath::Abs(You.Y - FutY) < FutHalf + 20.0 && You.X < 60.0 && You.X > -125.0) ? StaffTown : StaffMost;
@@ -140,7 +151,7 @@ void AA9ExpeditionController::TickStaff(float Dt)
 		{
 			const bool bWant = Order.ContainsByPredicate([i](const TPair<double, int32>& O) { return O.Value == i; });
 			FA9StaffOne& S = Staff[i];
-			if (!bWant && S.Body)
+			if (!bWant && S.Body && (FVector2D::Distance(FVector2D(S.P.X, -S.P.Y) * 0.01, You) > StaffFar || !Seen(FVector2D(S.P.X, -S.P.Y) * 0.01) || StaffFresh < 1.0))      // bakılan kişi yerinde kalır
 			{
 				S.Body->Destroy(); S.Body = nullptr;
 				if (S.Prop) { S.Prop->DestroyComponent(); S.Prop = nullptr; }
@@ -148,6 +159,7 @@ void AA9ExpeditionController::TickStaff(float Dt)
 			}
 			if (bWant && !S.Body && !S.bMissing && !bMade)       // karede en çok bir beden kurulur
 			{
+				{ FVector2D P0; int32 St0; double In0; bool bGo0; StaffAt(Jobs[i], Clock, P0, St0, In0, bGo0); if (StaffFresh > 6.0 && FVector2D::Distance(P0, You) < 80.0 && Seen(P0)) { continue; } }      // bakarken yakında kimse belirmez
 				if (!AA9CrewBody::Has(Jobs[i].Person)) { S.bMissing = true; UE_LOG(LogA9Staff, Error, TEXT("[A9] KADRO modeli yok: %d %s"), Jobs[i].Person, Jobs[i].Name); continue; }
 				AA9CrewBody* B = GetWorld()->SpawnActor<AA9CrewBody>();
 				if (!B || !B->Init(Jobs[i].Person)) { S.bMissing = true; if (B) { B->Destroy(); } continue; }

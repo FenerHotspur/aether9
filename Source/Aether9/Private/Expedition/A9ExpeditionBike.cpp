@@ -71,7 +71,7 @@ namespace
 		const int I = FMath::FloorToInt32(X / A9Bike::StoneCell), J = FMath::FloorToInt32(Y / A9Bike::StoneCell);
 		double Sx, Sy, Size;
 		if (A9Bike::Stone(I, J, Kind, Sx, Sy, Size)) { const double D = FMath::Square((X - Sx) / (Size * 2.2)) + FMath::Square((Y - Sy) / (Size * 2.2)); if (D < 1.0) { Up += Size * 1.3 * FMath::Sqrt(1.0 - D); } }
-		return A9Base::GroundUp(X, Y) + Up + A9Bike::Texture(Kind, X, Y);
+		return (A9Base::InField(X, Y) ? A9Base::FieldUp(X, Y) : A9Base::GroundUp(X, Y)) + Up + A9Bike::Texture(Kind, X, Y);
 	}
 	/** Tutamağı saran parmaklar. */
 	FA9HandPose BarGrip(float Brake)

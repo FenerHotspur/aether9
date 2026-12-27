@@ -138,6 +138,10 @@ namespace A9Base
 	double ClientStock(int32 Client, double Add = 0.0);
 	bool MayDoorOpen();
 	bool WalkOpen(double X, double Y);       // tünel ekseninde yürünebilir mi
+	// Üsle rampa arasındaki açık arazi (A9PadField.cpp)
+	bool InField(double X, double Y);
+	bool FieldFree(double X, double Y, double Grow);
+	double FieldUp(double X, double Y);
 	FVector ToBase(const FVector& P);
 	FVector FromBase(const FVector& L);
 	/** Güvertede ve kolda sıradaki duraklar (ilki en yakını). */

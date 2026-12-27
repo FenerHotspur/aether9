@@ -117,7 +117,7 @@ namespace
 	constexpr double MouthYaw = -260.0, HallStart = -57.7, HallEnd = -34.0;
 	FVector FromTunnel(const FVector& L) { return Mouth + FRotator(0.0, MouthYaw, 0.0).RotateVector(L); }
 	FVector ToTunnel(const FVector& P) { return FRotator(0.0, MouthYaw, 0.0).UnrotateVector(P - Mouth); }
-	double GroundAt(const FVector& P) { const FVector L = ToTunnel(P); return A9Base::GroundUp(L.X, L.Y); }
+	double GroundAt(const FVector& P) { const FVector L = ToTunnel(P); return !A9Base::Indoors() && A9Base::InField(L.X, L.Y) ? A9Base::FieldUp(L.X, L.Y) : A9Base::GroundUp(L.X, L.Y); }
 	bool In(const FVector& P, double X0, double X1, double Y0, double Y1) { return P.X >= X0 && P.X <= X1 && P.Y >= Y0 && P.Y <= Y1; }
 	// Minibüs ağzın önünde bekler, ön yüzü ve şoför kapısı tünelden çıkana bakar. Kendi ekseni: +X ön, +Y sol, ön teker x = 0.
 	const FVector HangarStart(121.0, 22.0, 0.0);      // tünel ekseninde, m
@@ -288,7 +288,7 @@ namespace
 		if (Lift < -1) { const FVector L = ToTunnel(P); return
 			// Brifing odası: masa, koltuk ve dosya dolabı yolu keser; kapıdan geçilir.
 			In(L, -58.1, -52.6, -0.85, 1.42) || In(L, -58.1, -53.5, -1.4, -0.8) || In(L, -58.1, -56.55, 1.4, 3.4) || In(L, -53.95, -52.6, 1.4, 3.4) || In(L, -56.6, -55.85, 1.4, 1.95) || In(L, -54.95, -53.9, 1.4, 1.95) || In(L, -53.0, -51.2, 0.86, 1.36) ||
-			(In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25) || ((In(L, 1.0, 4.5, -2.2, 3.9) || ((InYard(L) || LakeWalk(L) || (A9Base::InSilo(L.X, L.Y) && A9Base::SiloFree(L.X, L.Y, 0.30)) || (A9Base::InTrail(L.X, L.Y) && A9Base::TrailFree(L.X, L.Y, 0.30)) || (A9Base::InRail(L.X, L.Y) && A9Base::RailFree(L.X, L.Y, 0.30)) || (A9Base::InHome(L.X, L.Y) && A9Base::HomeFree(L.X, L.Y, 0.30))) && !Hits(L, 0.28) && !A9Base::HitsCar(L, 0.28))) && !InAnyRide(L, 0.42)); }
+			(In(L, -51.6, -34.7, -0.1, 2.3) && !In(L, -41.5, -39.7, 1.95, 2.4)) || In(L, -34.8, -33.0, 0.86, 1.36) || In(L, -33.2, -0.2, -1.22, 3.62) || In(L, -0.3, 13.0, -1.6, 3.25) || ((In(L, 1.0, 4.5, -2.2, 3.9) || ((InYard(L) || LakeWalk(L) || (A9Base::InField(L.X, L.Y) && A9Base::FieldFree(L.X, L.Y, 0.25)) || (A9Base::InSilo(L.X, L.Y) && A9Base::SiloFree(L.X, L.Y, 0.30)) || (A9Base::InTrail(L.X, L.Y) && A9Base::TrailFree(L.X, L.Y, 0.30)) || (A9Base::InRail(L.X, L.Y) && A9Base::RailFree(L.X, L.Y, 0.30)) || (A9Base::InHome(L.X, L.Y) && A9Base::HomeFree(L.X, L.Y, 0.30))) && !Hits(L, 0.28) && !A9Base::HitsCar(L, 0.28))) && !InAnyRide(L, 0.42)); }
 		if (InCage(P)) { return true; }
 		if (Lift < 0) { return In(P, -9.9, 10.8, -20.5, -18.7) || In(P, -2.9, 3.1, -18.8, -17.5) || In(P, 9.0, 10.8, -20.5, -11.4) || In(P, 10.5, CageX, CageY - 0.8, CageY + 0.8); }
 		if (Lift > 0)
@@ -1110,7 +1110,7 @@ void AA9ExpeditionController::PoseTractor(double Steer)
 bool AA9ExpeditionController::WalkFree(const FVector& P) const { return Allowed(P, LiftSide); }
 bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 0; }
 bool AA9ExpeditionController::NearBike() const { return bWalk && LiftSide < -1 && !bDriving && !bCrane && AtBike(ToTunnel(WalkAt)); }
-bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::Walled(L.X, L.Y, 0.20) && !A9Base::Walled(BikeNow.X, BikeNow.Y, 0.20) && !A9Base::Walled(MotoNow.X, MotoNow.Y, 0.20)) { return false; } if (A9Base::InHome(L.X, L.Y)) { return A9Base::HomeFree(L.X, L.Y, 0.25) && !InAnyRide(L, 0.22) && TrafficAt(L, 0.20) == INDEX_NONE; } if (A9Base::InTrail(L.X, L.Y)) { return A9Base::TrailFree(L.X, L.Y, 0.25); } if (A9Base::InRail(L.X, L.Y)) { return A9Base::RailFree(L.X, L.Y, 0.25); } if (A9Base::InSilo(L.X, L.Y)) { return A9Base::SiloFree(L.X, L.Y, 0.25) && A9Base::SiloUp(L.X, L.Y) < A9Base::SiloFloor + 0.12; } return L.X > 1.2 && (InYard(L) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
+bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::Walled(L.X, L.Y, 0.20) && !A9Base::Walled(BikeNow.X, BikeNow.Y, 0.20) && !A9Base::Walled(MotoNow.X, MotoNow.Y, 0.20)) { return false; } if (A9Base::InHome(L.X, L.Y)) { return A9Base::HomeFree(L.X, L.Y, 0.25) && !InAnyRide(L, 0.22) && TrafficAt(L, 0.20) == INDEX_NONE; } if (A9Base::InTrail(L.X, L.Y)) { return A9Base::TrailFree(L.X, L.Y, 0.25); } if (A9Base::InRail(L.X, L.Y)) { return A9Base::RailFree(L.X, L.Y, 0.25); } if (A9Base::InSilo(L.X, L.Y)) { return A9Base::SiloFree(L.X, L.Y, 0.25) && A9Base::SiloUp(L.X, L.Y) < A9Base::SiloFloor + 0.12; } return L.X > 1.2 && (InYard(L) || (A9Base::InField(L.X, L.Y) && A9Base::FieldFree(L.X, L.Y, 0.25)) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
 FVector AA9ExpeditionController::InTunnelFrame(const FVector& P) const { return ToTunnel(P); }
 FVector AA9ExpeditionController::FromTunnelFrame(const FVector& L) { return FromTunnel(L); }
 FVector AA9ExpeditionController::AtTunnel(const FVector& L) const { FVector P = FromTunnel(L); P.Z = Mouth.Z + GroundAt(P); return P; }
@@ -1881,6 +1881,7 @@ void AA9ExpeditionController::TickWalk(float Dt)
 			else if (const FString Hood = MayHoodUse(); !Hood.IsEmpty()) { Use = Hood; }
 			else if (const FString Fuel = BowserUse(); !Fuel.IsEmpty()) { Use = Fuel; }
 			else if (NearBook() >= 0) { Use = TEXT("Read the company book"); }
+			else if (TunnelOut < 0.f && !A9Base::Indoors() && A9Base::InField(At.X, At.Y) && FVector2D::Distance(FVector2D(At), FVector2D(330.0, 0.0)) < 78.0) { Use = TEXT("Report for the launch"); }
 			else if (NearWeld() >= 0) { Use = WeldHint(); }
 			else if (NearPump()) { Use = A9Base::ClientStock(5) > 1.0 ? TEXT("Hold: fill the tank") : TEXT("The pump is dry. The tanker has not come yet."); }
 			else if (RideDoor(At) >= 0) { WarmCab(RideDoor(At)); Use = RideDoor(At) == 0 ? TEXT("Drive the van") : RideDoor(At) == 1 ? TEXT("Drive the truck") : RideDoor(At) == 2 ? TEXT("Drive the bus") : RideDoor(At) == 3 ? TEXT("Drive the pickup") : RideDoor(At) == 4 ? TEXT("Drive the tractor") : RideDoor(At) == Tug ? TEXT("Drive the tow tug") : RideDoor(At) == Fork ? TEXT("Drive the forklift") : RideDoor(At) == May ? TEXT("Drive MAY") : RideDoor(At) > May ? TEXT("Drive the company tanker") : TEXT("Drive İsmænd"); }
@@ -1927,6 +1928,10 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	}
 	if (LiftSide == -1 && WalkFall == 0.f && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && FVector::Dist2D(WalkAt, AlarmPost) >= 1.7 && FVector::Dist2D(WalkAt, FVector(-9.2, -19.6, Deck)) < 1.6) { BackToBase(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && !PaintUse().IsEmpty() && UsePaint()) { bPaintHeld = PaintAim() >= 0; return; }
+	// Rampanın dibi: yürüyerek gelen de kapıdaki araç gibi sefere yazılır, asansör yukarı çıkarır.
+	const FVector AtFoot = ToTunnel(WalkAt);
+	const bool bAtTower = LiftSide < -1 && TunnelOut < 0.f && !A9Base::Indoors() && A9Base::InField(AtFoot.X, AtFoot.Y) && FVector2D::Distance(FVector2D(AtFoot), FVector2D(330.0, 0.0)) < 78.0;
+	if (bAtTower && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom })) { bOnDuty = true; TunnelOut = 0.f; Fade(0.f, 1.f, 0.9f); UE_LOG(LogA9Walk, Display, TEXT("[A9] SERBEST: oyuncu rampaya yürüyerek geldi")); return; }
 	if (LiftSide < -1 && NearBook() >= 0 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom })) { OpenBook(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && NearWeld() >= 0) { UseWeld(); return; }
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }) && UseMayHood()) { return; }
@@ -1963,15 +1968,32 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	const bool bDown = WalkFall != 0.f || Held({ EKeys::C, EKeys::LeftControl, EKeys::Gamepad_FaceButton_Right });
 	WalkDuck = FMath::FInterpTo(WalkDuck, bDown ? 1.f : 0.f, Dt, WalkFall > 0.f ? 9.f : 4.5f);
 	// Giysiyle yürüyüş: ağır kalkar, ağır durur. 1 g.
-	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * (WalkFall > 0.f ? 0.0 : (LiftSide < -1 && (ToTunnel(WalkAt).X > 0.0 || ToTunnel(WalkAt).X < -90.0) && (bRunOn || Held({ EKeys::LeftShift })) ? 3.6 : 1.75) * (1.0 - 0.65 * WalkDuck));   // açıkta Shift: koşar adım
+	const FVector Want = FRotator(0.f, WalkYaw, 0.f).RotateVector(FVector(Ahead, Side, 0.f)).GetClampedToMaxSize(1.0) * (WalkFall > 0.f ? 0.0 : (LiftSide < -1 && !(FMath::Abs(ToTunnel(WalkAt).Y) < 6.0 && ToTunnel(WalkAt).X < 0.0 && ToTunnel(WalkAt).X > -90.0) && (bRunOn || Held({ EKeys::LeftShift })) ? 3.6 : 1.75) * (1.0 - 0.65 * WalkDuck));   // açıkta Shift: koşar adım
 	WalkSpeed = FMath::Lerp(WalkSpeed, Out(Want), 1.0 - FMath::Exp(-Dt * 5.0));
 	const FVector Was = WalkAt;
 	const bool bMoving = LiftSide == 0;
 	const bool bInCar = LiftSide < -1 && TrafficAt(ToTunnel(WalkAt), 0.28) != INDEX_NONE;
 	const bool bStuck = LiftSide >= -1 || A9Base::Indoors() || A9Base::Walled(ToTunnel(WalkAt).X, ToTunnel(WalkAt).Y, 0.22);      // katı karenin içinde uyanan dışarı yürüyebilir
-	auto Try = [&](const FVector& N) { if (!bStuck && A9Base::Walled(ToTunnel(N).X, ToTunnel(N).Y, 0.22)) { return false; } if (LiftSide < -1 && !bInCar && TrafficAt(ToTunnel(N), 0.28) != INDEX_NONE) { return false; } const double Gate = LiftSide < -1 ? ToTunnel(N).X : 0.0; const bool bShut = (HallDoor < 0.6f && Gate > -34.85 && Gate < -33.35) || (RoomDoor < 0.6f && Gate > -52.75 && Gate < -51.25) || (LiftSide < -1 && HoistBlocks(ToTunnel(N))); if (bMoving ? InCage(N) : Allowed(N, LiftSide) && !(LiftSide < -1 && HitsCrane(ToTunnel(N), 0.3)) && !bShut) { WalkAt = N; return true; } return false; };
+	auto Fits = [&](const FVector& N) { if (!bStuck && A9Base::Walled(ToTunnel(N).X, ToTunnel(N).Y, 0.22)) { return false; } if (LiftSide < -1 && !bInCar && TrafficAt(ToTunnel(N), 0.28) != INDEX_NONE) { return false; } const double Gate = LiftSide < -1 ? ToTunnel(N).X : 0.0; const bool bShut = (HallDoor < 0.6f && Gate > -34.85 && Gate < -33.35) || (RoomDoor < 0.6f && Gate > -52.75 && Gate < -51.25) || (LiftSide < -1 && HoistBlocks(ToTunnel(N))); if (bMoving ? InCage(N) : Allowed(N, LiftSide) && !(LiftSide < -1 && HitsCrane(ToTunnel(N), 0.3)) && !bShut) { return true; } return false; };
+	auto Try = [&](const FVector& N) { if (!Fits(N)) { return false; } WalkAt = N; return true; };
 	const FVector Go = WalkSpeed * Dt;
-	if (!Try(WalkAt + Go) && !Try(WalkAt + FVector(Go.X, 0, 0)) && !Try(WalkAt + FVector(0, Go.Y, 0))) { WalkSpeed = FVector::ZeroVector; }
+	if (!Try(WalkAt + Go))
+	{
+		const FVector Old = WalkAt;
+		const bool bSlid = Try(WalkAt + FVector(Go.X, 0, 0)) || Try(WalkAt + FVector(0, Go.Y, 0));
+		// Kapının pervazına, bir köşeye omuz değince insan yana kayar. 45 cm içinde geçit varsa gövde ona doğru kayar; yoksa duvar duvardır.
+		bool bAside = false;
+		const double Pushed = Go.Size2D();
+		if (Pushed > 1.0e-4 && FVector::Dist2D(WalkAt, Old) < Pushed * 0.5)
+		{
+			const FVector Fwd = Go.GetSafeNormal2D(), Perp(-Fwd.Y, Fwd.X, 0.0);
+			for (double D = 0.05; D < 0.46 && !bAside; D += 0.05)
+			{
+				for (const double S : { 1.0, -1.0 }) { if (Fits(WalkAt + Perp * S * D) && Fits(WalkAt + Perp * S * D + Fwd * 0.18)) { bAside = Try(WalkAt + Perp * S * FMath::Min(D, Pushed * 0.8)); if (bAside) { break; } } }
+			}
+		}
+		if (!bSlid && !bAside) { WalkSpeed = FVector::ZeroVector; }
+	}
 
 	if (LiftSide < -1 && Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Bottom }))
 	{

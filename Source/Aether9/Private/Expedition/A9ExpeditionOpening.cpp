@@ -209,8 +209,8 @@ void AA9ExpeditionController::TickOpening(float Dt)
 	{
 	case EOpen::Wake:
 		Hum = Spot == 7 ? 0.10f : 0.f; Noise = 0.02f;
-		if (Op.Beat == 0 && Op.For > 9.f) { Op.Beat = 1; Fade(1.f, 0.f, 7.f); }
-		if (Op.Beat == 1 && Op.For > 19.f) { Op.Beat = 2; UA9TomVoice::Play(this, TEXT("op_wake")); }
+		if (Op.Beat == 0 && Op.For > 2.2f) { Op.Beat = 1; Fade(1.f, 0.f, 3.2f); }      // 16 saniye karanlık "devasa bir boşluk" gibi duruyordu (sahip, 27 Aralık)
+		if (Op.Beat == 1 && Op.For > 9.f) { Op.Beat = 2; UA9TomVoice::Play(this, TEXT("op_wake")); }
 		if (Spot == 6) { OpenStep(EOpen::Kitchen); }
 		else if (Spot != 7) { OpenStep(EOpen::Kitchen); }
 		break;

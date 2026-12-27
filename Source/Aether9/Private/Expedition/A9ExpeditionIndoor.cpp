@@ -210,10 +210,10 @@ namespace A9Base
 		if (Inside == Upstairs)
 		{
 			auto Zone = [&](double X0, double X1, double Y0, double Y1) { return P.X > X0 + Grow && P.X < X1 - Grow && P.Y > Y0 + Grow && P.Y < Y1 - Grow; };
-			const bool bDoors = P.X > 2.60 + Grow && P.X < 3.40 - Grow && FMath::Abs(P.Y - 0.075) < 1.75;
+			const bool bDoors = P.X > 2.60 + 0.14 && P.X < 3.40 - 0.14 && FMath::Abs(P.Y - 0.075) < 1.75;      // kapı 80 cm: 28 cm'lik gövde payıyla 24 cm kalıyordu, sandalye onu 16 cm'ye indiriyordu (sahibin bulduğu hata, 27 Aralık)
 			if (!(Zone(0.10, 7.45, -1.05, 1.20) || Zone(0.10, 4.45, -5.28, -1.15) || Zone(0.10, 4.45, 1.30, 5.28) || bDoors)) { return false; }
 			return !(In(3.42, 6.45, 0.22, 1.20)                                                                                       // merdiven boşluğu; dar ucundan inilir
-				|| In(2.22, 4.45, -4.28, -2.62) || In(3.92, 4.45, -2.66, -2.18) || In(3.32, 3.78, -1.86, -1.30) || In(0.10, 0.70, -2.56, -1.34)      // yatak odası
+				|| In(2.22, 4.45, -4.28, -2.62) || In(3.92, 4.45, -2.66, -2.18) || In(3.56, 3.78, -1.78, -1.38) || In(0.10, 0.70, -2.56, -1.34)      // yatak odası
 				|| In(2.32, 4.45, 4.08, 5.18) || In(0.46, 1.74, 4.60, 5.28) || In(0.82, 1.28, 4.12, 4.60) || In(0.40, 1.04, 2.43, 3.07) || In(4.10, 4.45, 1.53, 2.37));      // Nora'nın odası
 		}
 		if (Inside == House)
