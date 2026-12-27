@@ -3,8 +3,8 @@
 
 | # | Aşama (sahibin sözleriyle) | Durum |
 |---|---|---|
-| 1 | Project Audit, Backup & Asset Inventory — Audit the existing project, preserve working systems, back up the old map and catalogue every existing UE Store/Fab asset. | **SÜRÜYOR** |
-| 2 | Real Florida Terrain & Geography — Build the playable 2 × 2 km landscape with authentic Florida terrain, soil, elevation, water and collision. | hazırlık: arazi kurucu yazıldı, ilk kurulum derleniyor |
+| 1 | Project Audit, Backup & Asset Inventory — Audit the existing project, preserve working systems, back up the old map and catalogue every existing UE Store/Fab asset. | **BİTTİ** 27.12.2026 (aşağıda) |
+| 2 | Real Florida Terrain & Geography — Build the playable 2 × 2 km landscape with authentic Florida terrain, soil, elevation, water and collision. | **SÜRÜYOR**: gerçek arazi oyuna kuruluyor |
 | 3 | Roads & Transportation Infrastructure — Complete connected roads, intersections, sidewalks, bridges, paths and parking areas. | bekliyor |
 | 4 | First Building: Player's Home — Finish the entire house, interior, exterior, furniture, lighting, doors, collision and functionality. Obtain my approval. | bekliyor |
 | 5 | Town & Urban Planning — Build the town systematically, one completely finished building at a time. Include residential, commercial and public areas. | bekliyor |
@@ -28,15 +28,15 @@ Nasıl uygulanıyor:
 - Kaldırılmayanlar: 4 × 4 km için onun oynayıp onaylaması; satın alma ve indirme onayı; Ay ve Mars haritalarına dokunulmaması; MAY'in "bitti" sayılması için onun sözü.
 - "Batch 1–40": projede bu numaralarla adlandırılmış paket yok. Elimizdeki karşılığı `Paketler_2412/2512/2612` içindeki 79 pakettir (`PAKET_LISTESI.csv`) ve hepsi denetlenir.
 
-## 1. aşama denetim listesi
-- [ ] Eski harita derleniyor (14:09 evet), sınandı, etiketlendi, donduruldu
-- [ ] Yedek: Content, Config, Kaynak_Varliklar, Source; ayrı diskte; geri okunarak doğrulandı
-- [ ] Varlık envanteri (oyun + CityPark deposu + City Sample deposu + Fab_FBX), XLSX
-- [ ] Görsel galeri
-- [ ] Taşıma listesi (hangisi, nereye, neden)
-- [ ] Eksikler ve teknik sorunlar
-- [ ] Sistem denetimi (kod modülleri, bağımlılık, durum)
-- [ ] Pişmiş ışığın yeni haritayla uyumu
+## 1. aşama denetim listesi (kapandı, 27 Aralık 2026 16:51)
+- [x] Eski harita derleniyor, 27.12 oyunda denendi, donduruldu
+- [x] Yedek: `D:\Oyunlarim\Aether9_Yedek_2026-12-27`, 11.978 dosya, 10,87 GB, hepsi hash ile karşılaştırıldı, 0 sorun (.git kopyalandı, hash ile bakılmadı; iç disktedir, dış diskte ikinci kopya yok)
+- [x] Varlık envanteri: 13.099 varlık (XLSX)
+- [x] Görsel galeri: 6.657 resim (geri kalanın gömülü küçük resmi yok)
+- [x] Taşıma listesi: `TASIMA_LISTESI.csv`; paketlerimiz: `PAKET_LISTESI.csv` (79)
+- [x] Eksikler ve teknik sorunlar: `EKSIK_LISTESI.csv` (11 kalem; satın alma istenmedi)
+- [x] Sistem denetimi: 49 kod bölümü derleniyor. O gün oyunda denenen yalnız Expedition (eski üs) ve Florida; ötekiler bugün denenmedi, "çalışıyor" diye yazılmadı
+- [x] Pişmiş ışık yeni haritada çalışıyor (ev, garaj, bar denendi)
 
 ## Onay ve gece çalışması (sahibin mesajları, 27 Aralık 2026 15:51, 15:56, 15:59)
 - 15:51: "Tamam, çalışma düzenini onaylıyorum." Her bina tamamen biter, ışığı pişer, etkileşimi ve performansı sınanır; sınama bitmeden başka binaya geçilmez. Bütün paketler denetlenir. "Sonraki aşamaya ancak test edilmiş sonuçlarla geçelim."
