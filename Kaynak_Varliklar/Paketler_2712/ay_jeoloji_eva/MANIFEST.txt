@@ -1,0 +1,10 @@
+AETHER9 — MANIFEST
+Package: Aether9_Phase7_Batch46_Lunar_Geology_EVA_Equipment_Kit.zip
+Generated: 2026-12-27T14:29:40.994229+00:00
+Status: REFERENCE_CONCEPT_ONLY
+
+FILES:
+- A9_MOON_054_LRV_Dual_Seats_Control_Console.jpg | Asset ID: A9_MOON_054 | Size: 626167 bytes | SHA256(16): 693b2bb51555294e
+- A9_MOON_057_Deployable_Lunar_TV_Camera_Tripod.jpg | Asset ID: A9_MOON_057 | Size: 533080 bytes | SHA256(16): ff7091a08d32cba3
+- A9_MOON_060_EVA_Sample_Bag_Stowage_Rack.jpg | Asset ID: A9_MOON_060 | Size: 573459 bytes | SHA256(16): 41f88c203edf8d55
+- PROMPTS.txt | Size: 4034 bytes
