@@ -1,0 +1,4 @@
+Çarşı ve sinema (10-100, 484-500; 90 x 16 m tek sıra): sahibin altı resmi, 27 Aralık 2026 22:48 (yapay zekâ ile kendi istemlerinden).
+01 sinema: krem ve mercan sıva, saçak tabelası (harfleri değişir), dikey THEATER neonu, ortada gişe, terrazzo giriş. 02 dükkân sırası: hediyelik, fırın, eczane, hırdavat, plaj dükkânı; çizgili tenteler. 03 sekizgen gişe ve afiş dolapları. 04 fuaye ve büfe. 05 bank, telefon kulübesi, gazete kutusu, çöp kutusu. 06 kaldırım dokusu.
+Döneme uymayan, YAPILMAYACAK: 04'te ekranlı kasa, kâğıt havlu makinesi, tavana gömülü spotlar, güvenlik kamerası, yangın butonu; 01'de arkadaki yeni arabalar ve sarı kabartmalı yaya rampası; LED görünüşlü OPEN levhası neon olur. Afiş, şeker kutusu ve gazete kurgu içerikle, okunaklı yazılır (gazete: yeniden kurgu kuralı).
+Gişenin biçimi iki resimde farklı: 03 esas alınır.
