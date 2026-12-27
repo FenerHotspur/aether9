@@ -25,4 +25,4 @@
 - İş 66 laptopta sürüyor (`FSR_Is66.bat`): harita MAY, motosiklet, bisiklet ve PCG bitkileriyle kuruluyor. Yedek: `Yedek_Florida_2712`. Bitince: `A9_Gece.txt` BITTI, `A9_PCG_Kur.json` hata/katman/kalan_pcg, `ozet_once` = `ozet_sonra`, `ge_ev1.tar` kareleri (EV_00-20), FPS. OYUNDA HENÜZ SINANMADI.
 - Lokantanın zemin ışığı yeniden pişti (levha 3 cm indi); iş 66'da YOK. Sıradaki kurulumda gider, sonra `ln1` ile zemin bakılır.
 - Sonra: v45 paketi, ardından Bakkal (sahibin 10 resmi). Benzinci için yeni resim İSTEME: sahibin verdiklerine bak (florida70/asil, Alet/Kaynak/aether9_fuel_*, yağ varili, Paketler_2612/2712), gerekirse uyarla.
-- Benzinci resimleri GELDİ (22:41): Kaynak_Varliklar/Florida/Benzinci/sahip
+- Benzinci resimleri GELDİ (22:41): Kaynak_Varliklar/Florida/Benzinci/sahip | Tamirhane (22:43) ve Motel (22:46) resimleri de GELDİ, aynı düzende. Bakkal, Benzinci, Tamirhane, Motel için resim tamam.
