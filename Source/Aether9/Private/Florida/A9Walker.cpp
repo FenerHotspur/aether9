@@ -463,6 +463,17 @@ void AA9FloridaMode::Outside(float Dt)
 #if !UE_BUILD_SHIPPING
 namespace
 {
+	/** En yakın bina, ya da adı verilen (Ev, Lokanta). */
+	TArray<AA9House*> Closest(UWorld* W, const APawn* P, FName Place)
+	{
+		AA9House* Best = nullptr; double D = TNumericLimits<double>::Max();
+		for (TActorIterator<AA9House> It(W); It; ++It)
+		{
+			const double E = FVector::Dist(It->GetActorLocation(), P->GetActorLocation());
+			if (Place.IsNone() ? E < D : It->Place == Place) { D = E; Best = *It; }
+		}
+		return Best ? TArray<AA9House*>{ Best } : TArray<AA9House*>();
+	}
 	void Fl(const TArray<FString>& A, UWorld* W)
 	{
 		APlayerController* PC = W ? W->GetFirstPlayerController() : nullptr;
@@ -482,7 +493,7 @@ namespace
 		else if (A[0] == TEXT("kullan")) { if (AA9Walker* X = Cast<AA9Walker>(P)) { X->Use(); } else if (AA9Car* C = Cast<AA9Car>(P)) { C->Leave(); } }
 		else if (A[0] == TEXT("ev"))      // ev | ev parça: durum ya da parçayı kullan;  evbak parça: önüne geçip bak
 		{
-			for (TActorIterator<AA9House> It(W); It; ++It)
+			for (AA9House* It : Closest(W, P, A[0] == TEXT("evgit") && A.IsValidIndex(6) ? FName(*A[6]) : NAME_None))
 			{
 				if (const int32 k = A.IsValidIndex(1) ? It->Find(FName(*A[1])) : INDEX_NONE; k != INDEX_NONE) { It->Use(k, P); } else if (A.IsValidIndex(1)) { UE_LOG(LogA9Florida, Error, TEXT("[A9] EV PARCASI YOK %s"), *A[1]); }
 				UE_LOG(LogA9Florida, Display, TEXT("[A9] %s"), *It->Report());
@@ -490,7 +501,7 @@ namespace
 		}
 		else if (A[0] == TEXT("evgit"))      // evgit x y z yaw pitch: evin kendi ekseninde (Blender, metre)
 		{
-			for (TActorIterator<AA9House> It(W); It; ++It)
+			for (AA9House* It : Closest(W, P, A[0] == TEXT("evgit") && A.IsValidIndex(6) ? FName(*A[6]) : NAME_None))
 			{
 				P->SetActorLocation(It->GetActorTransform().TransformPosition(FVector(F(1) * 100.0, -F(2) * 100.0, F(3) * 100.0 + 90.0)), false, nullptr, ETeleportType::TeleportPhysics);
 				PC->SetControlRotation(FRotator(F(5), It->GetActorRotation().Yaw - F(4), 0.0));
