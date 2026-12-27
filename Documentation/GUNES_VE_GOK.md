@@ -19,3 +19,4 @@ Tek kaynak `A9SkyState.h`: gök, güneş ışığı, bulut gölgesi, toprak, yol
 Evlerin içi: ışık haritası R gök, G doğu güneşinin sekmesi, B batı güneşinin sekmesi, A lambalar; doğrudan güneşi oyundaki gerçek ışık camdan sokar.
 Testler: `Tools/testler/gunes_sina.cpp/.py`, `Tools/testler/gok_oniz.py` (önizleme, oyun resmi değildir).
 Henüz yok: yağmur ve fırtına, bitkilerin rüzgârı saatten alması (bitkiler 9. aşama), sokak lambaları (5. aşama), gökkuşağı.
+Araçlar (sahibin sorusu, 18:14: "araçlarda da olacak mı, MAY kokpitinde, truck'ta"): evet. Bugün: aynı güneş camdan girer, malzemeler gündüz-gece değerini aynı gökten alır. 7. aşamada araç araç: kabinin pişmiş ışığı (R gök, G/B aracın kendi ekseninde soldan ve sağdan güneş, A gösterge ve tavan lambası), aracın yönüne göre ağırlıklanır. MAY'ın görünüşü ve sesi değişmez; onayı sahibindedir.
