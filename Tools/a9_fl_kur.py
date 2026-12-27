@@ -164,7 +164,7 @@ float uz=length(wp-cam);k*=1.-.75*smoothstep(500.,1600.,uz);return normalize(N*s
         m.cik(N_,'MP_NORMAL');met='step(.225,s.a)*step(s.a,.268)'
         m.cik(m.h('return s.a<.18?0.:s.rgb*.9*(1.-.8*%s);'%met,s=(s,'RGBA')),'MP_BASE_COLOR');m.cik(m.h('return .9*%s;'%met,F1,s=(s,'RGBA')),'MP_METALLIC');m.cik(m.n('Constant',r=.4),'MP_SPECULAR');m.cik(m.h('return s.a<.18?.35:clamp(s.a*kb.b*2.,.2,1.);',F1,s=(s,'RGBA'),kb=(kb,'RGB')),'MP_ROUGHNESS');m.cik(m.n('Constant',r=0.),'MP_AMBIENT_OCCLUSION')
         m.cik(m.h("""// .SampleLevel(sm
-struct YA{SamplerState q;Texture2D g;Texture2D l;float2 uv(float3 d){d=normalize(d);return float2(.5-atan2(d.y,d.x)*.15915494,acos(clamp(d.z,-1.,1.))*.31830989);}
+struct YA{SamplerState q;Texture2D g;Texture2D l;float2 uv(float3 d){d=normalize(d);float ax=abs(d.x)+abs(d.y)<1e-4?1e-3:d.x;return float2(.5-atan2(d.y,ax)*.15915494,acos(clamp(d.z,-1.,1.))*.31830989);}
 float3 o(Texture2D t,float2 c,float m){float a=floor(m);float3 x=t.SampleLevel(q,c,a).rgb,y=t.SampleLevel(q,c,a+1.).rgb;x=lerp(x,y,m-a);return x*x*2.;}
 float3 e(float3 d,float m,float3 kg,float kl){float2 c=uv(d);return o(g,c,m)*kg+o(l,c,m)*kl;}};YA Y;Y.q=sm;Y.g=yg;Y.l=yl;
 float3 d=wp-ey;float2 p=float2(d.x*en.x+d.y*en.y,d.x*en.y-d.y*en.x)*.01;float z=d.z*.01;float4 s=sb;"""+asin+"""

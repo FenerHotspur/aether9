@@ -29,3 +29,25 @@
 - **"Karmaşık çarpışmayı basit yerine kullanma":** yalnız duran binalarda ve elle açılan kapı, çekmecede kullanılıyor; odalar gerçekten gezilebilsin diye. Araçlarda ve atılan eşyada kullanılmaz.
 - **`_ORM` dokusu, `BP_` klasör adları:** bizim odalar tek dokuda renk + pürüz taşıyor, daha az bellek yer. Adları şimdi değiştirmek çalışan bağları koparır.
 - **Forward Shading:** Ay ve Mars'ın malzemelerini yeniden derler; korumalı.
+
+## Cilt 3 (sahibin Türkçe rehberi, 4 sayfa, 27 Aralık 2026 21:24; baştan sona okundu)
+| Ders | Bizde ne çıktı | Karar |
+|---|---|---|
+| Her paketin `.pdb` sembolleri saklansın | **Eksikti:** bugüne kadarki paketlerin sembolü saklanmadı, eski bir çökmenin satırı bulunamaz | v45'ten başlayarak `Aether9_Semboller\vNN` klasörüne kopyalanır (GitHub'a gitmez) |
+| Sahip olunan her `UObject*` `UPROPERTY()` olsun | Bütün başlık dosyaları tarandı: Florida kodunda eksik yok; eski kodda 8 yardımcı işaretçi var (A9Touch, A9CabinToys, A9BaseSite, A9Lounge). Gösterdikleri parçalar aktörün kendi parçası olduğu için silinmez | Eski dünyalar korumalı: dokunulmadı, buraya yazıldı |
+| GAS mı hafif bileşen mi | Hafif bileşen + sayı tablosu kullanıyoruz | Aynen kalır, oyun tek oyunculu |
+| Çok oyunculu sonradan eklenmez | Oyun tek oyunculu; ELDEN ELE aynı oyuncunun kişi değiştirmesidir | Çok oyunculu istenirse ayrı ve büyük bir karardır, sahibine sorulur |
+| Niagara: sabit sınır, pişmiş duman | Kodda Niagara sistemi yok; kalkış dumanı gelince uygulanacak | 6. aşama (rampa) |
+| Alt + 7 ışık çakışması | Yeni haritada tek gerçek ışık Güneş; oda ve sokak lambaları pişmiş | Sokak lambaları da gölge düşüren ışık olmayacak |
+| Oyuncunun okuduğu her yazı `FText` | Yazılar kendi dil tablomuzdan (EN/DA/TR) geliyor | Yeni haritanın yazıları eklenirken aynı tablo |
+
+## Cilt 4 (sahibin araştırma özeti, 4 sayfa, 27 Aralık 2026 21:28; baştan sona okundu)
+| Bulgu | Bizde | Karar |
+|---|---|---|
+| Takılma üç ayrı derttir; **aynı yol iki kez arka arkaya geçilir**: ikincide kayboluyorsa gölgelendirici, aynı yerde sürüyorsa yükleme ya da işlemci | Bugüne kadar yalnız ortalama ve %1 düşük ölçüldü | v45 ölçümüne girer: soğuk bellekle aynı tur iki kez |
+| `r.PSOPrecache.*` adları sürümde doğrulanmalı | 5.8.4'te hangi adların gerçekten var olduğu oyunun konsolundan sorulacak; bulunmayan ad yazılmaz | sıradaki sınama |
+| `r.TSR.ThinGeometryDetection`: ince yaprak titremesini azaltır | Bitki gelince işe yarayabilir; bedeli ölçülmeden açılmaz | PCG denemesinden sonra |
+| PCG 5.6'da daha az bellek yer | 5.8.4 bunun üstünde | geçerli |
+| Lumen ve sanal gölge haritası 4 GB kartta ağır | İkisi de kapalı, ışık pişmiş | aynen kalır |
+
+Kaynakların sayfaları tek tek açılıp doğrulanmadı; tablo yalnız kitabın yazdığına ve kendi ölçümümüze dayanır.

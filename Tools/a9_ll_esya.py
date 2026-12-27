@@ -94,14 +94,14 @@ def kutu3():      # müzik kutusu: yerelde +Y öne bakar; ışık boruları yar�
     def nk(j,i): Y=gy[j];X=966+en(Y)*math.sin(math.pi/2*(i/nx*2-1))**1 if 0 else 966+en(Y)*(i/nx*2-1);return ((966-X)*sx,yo+yk(X,Y),(JY1-Y)*sz),bol('kutu_r',(X-JX0)/(JX1-JX0),(Y-JY0)/(JY1-JY0))
     ar=lambda p:(p[0],-.30,p[2]);cv=lambda p,b:bol('ceviz',.1+.8*((p[2]*.9+p[0]*.3)%1),b)
     for j in range(ny):
-        for i in range(nx): L_=[nk(j+1,i+1),nk(j+1,i),nk(j,i),nk(j,i+1)];q([l[0] for l in L_],[l[1] for l in L_])
-        for i,s_ in((0,1),(nx,-1)): p,r=nk(j,i)[0],nk(j+1,i)[0];P=[r,p,ar(p),ar(r)];U_=[cv(r,.1),cv(p,.1),cv(p,.9),cv(r,.9)];q(P if s_<0 else P[::-1],U_ if s_<0 else U_[::-1])
+        for i in range(nx): L_=[nk(j,i+1),nk(j,i),nk(j+1,i),nk(j+1,i+1)];q([l[0] for l in L_],[l[1] for l in L_])
+        for i,s_ in((0,1),(nx,-1)): p,r=nk(j,i)[0],nk(j+1,i)[0];P=[r,p,ar(p),ar(r)];U_=[cv(r,.1),cv(p,.1),cv(p,.9),cv(r,.9)];q(P[::-1] if s_<0 else P,U_[::-1] if s_<0 else U_)
     p,r=nk(0,0)[0],nk(0,nx)[0];q([p,r,ar(r),ar(p)],[cv(p,.1),cv(r,.1),cv(r,.9),cv(p,.9)])
 def kutu_sec():      # seçim tahtası ve para yeri: basılan parça
     G9,H9=.90,1.52;sx=G9/(JX1-JX0);sz=H9/(JY1-JY0);yo=.18
     for x0,y0,x1,y1,d0,d1_ in((692,668,1240,872,.030,.062),(708,872,1224,1022,.050,.046)):
-        P=[((966-X)*sx,yo+d,(JY1-Y)*sz) for X,Y,d in((x1,y1,d1_),(x0,y1,d1_),(x0,y0,d0),(x1,y0,d0))];uv=[bol('kutu_r',(X-JX0)/(JX1-JX0),(Y-JY0)/(JY1-JY0)) for X,Y in((x1,y1),(x0,y1),(x0,y0),(x1,y0))];q(P,uv)
-        for a,b in((0,1),(1,2),(2,3),(3,0)): p,r=P[a],P[b];q([r,p,(p[0],yo-.01,p[2]),(r[0],yo-.01,r[2])],[bol('krom',*w_) for w_ in((.2,.2),(.6,.2),(.6,.4),(.2,.4))])
+        P=[((966-X)*sx,yo+d,(JY1-Y)*sz) for X,Y,d in((x1,y1,d1_),(x0,y1,d1_),(x0,y0,d0),(x1,y0,d0))];uv=[bol('kutu_r',(X-JX0)/(JX1-JX0),(Y-JY0)/(JY1-JY0)) for X,Y in((x1,y1),(x0,y1),(x0,y0),(x1,y0))];q(P[::-1],uv[::-1])
+        for a,b in((0,1),(1,2),(2,3),(3,0)): p,r=P[a],P[b];q([p,r,(r[0],yo-.01,r[2]),(p[0],yo-.01,p[2])],[bol('krom',*w_) for w_ in((.2,.2),(.6,.2),(.6,.4),(.2,.4))])
 def kasa_govde(x,y,z):      # üst gövde; çekmece ayrı parçadır (resmin %73-96'sı)
     H=.46;onden('kasa_r',x,y-.20,z,H,[(0,.13),(.012,.115),(.185,.10),(.20,.085),(.26,.055),(.34,.035),(.43,.030),(.56,.020),(.655,.012),(.665,.0),(.728,-.0)],.40);onden('kasa_r',x,y-.20,z,H,[(.955,.0),(1.,.0)],.40)
     W=GR['kasa_r']['oran']*H
