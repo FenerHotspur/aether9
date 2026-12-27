@@ -41,4 +41,11 @@ def _():
                 except Exception as e: R['hata'].append('LOD %s %s'%(n_,str(e)[:90]))
             sm_.remove_collisions(o);eal.save_loaded_asset(o,False);R['model'][n_]=[uc,[sm_.get_number_verts(o,i) for i in range(sm_.get_lod_count(o))]]
         shutil.copyfile(KT+'%s/A9_%s.json'%(TAK[ek],ek),P+'Content/Data/A9_%s.json'%ek)
+@adim('Sesler')
+def _():
+    import glob as g2
+    for f in g2.glob(KT+'ses/SW_CK_*.wav'):
+        w=iceri(f,KU+'/Ses',os.path.basename(f)[:-4])
+        if os.path.basename(f)[6:-4] in('Motor_0','Motor_1','Motor_2','Motor_3','Zil','Isitici','FanHava'): w.set_editor_property('looping',True)
+        eal.save_loaded_asset(w,False);R['ses']=R.get('ses',0)+1
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

@@ -12,13 +12,16 @@ KPT={k:ydoku('T_ES_%s_KP'%k,4096) for k in sorted(set(ATL.values()))};INCE=ydoku
 DVA=('Hangar','Kontrol','Kasaba','Mahalle','Uzak','Agir','Garaj')
 def yuzey(ad,us=False):
     isik=ESK+'Textures/T_KB_%s_Isik'%ad;pis=not us and eal.does_asset_exist(isik)
-    if not us and not os.path.exists(KY+'T_ES_%s_Kir.png'%ad): R['hata'].append('kir pismedi '+ad);return None
+    sade=ad=='Kose'      # kaldırım taşı ve direkler: ikinci UV yok, sabit ışık
+    if not us and not sade and not os.path.exists(KY+'T_ES_%s_Kir.png'%ad): R['hata'].append('kir pismedi '+ad);return None
     m=MatF('M_ES_'+('DV_' if us else '')+ad,'EskiSehir/Yuzey',two_sided=True,used_with_instanced_static_meshes=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');vn=m.n('VertexNormalWS');nw=m.n('PixelNormalWS');lp=m.n('LocalPosition');f4=unreal.CustomMaterialOutputType.CMOT_FLOAT4
     if us:
         s0=m.n('TextureSample',texture=eal.load_asset(ESK+'Textures/T_DV_'+ad));kp=m.n('TextureSample',texture=ydoku('T_ES_DV%s_KP'%ad,2048,False),sampler_type=LINC);s=m.h('return float4(%s,k0.a);'%('saturate(lerp(dot(s0.rgb,float3(.3,.59,.11)).xxx,s0.rgb,1.55)*.66)' if ad=='Mahalle' else 's0.rgb*.95'),f4,s0=(s0,'RGBA'),k0=(kp,'RGBA'))
         if ad=='Garaj': kr=m.h('return float4(0.,1.,.8,1.);',f4);L2=m.h('return float4(.72+.20*vn.z,.62-.20*vn.z,0.,1.);',f4,vn=vn)
         else: vc=m.n('VertexColor');kr=m.h('return float4(0.,v.b*v.b,smoothstep(.35,.70,v.r),1.);',f4,v=(vc,''));L2=m.h('return float4(v.rg,0.,1.);',f4,v=(vc,''))
         S_=s;KR=kr
+    elif sade:
+        s=m.n('TextureSample',texture=eal.load_asset(ESK+'Textures/T_KB_'+ATL[ad]));kp=m.n('TextureSample',texture=KPT[ATL[ad]],sampler_type=LINC);S_=(s,'RGBA');KR=m.h('return float4(0.,1.,.8,1.);',f4);L2=m.h('return float4(.72+.20*vn.z,.62-.20*vn.z,0.,1.);',f4,vn=vn)
     else:
         u1=m.n('TextureCoordinate',coordinate_index=1);s=m.n('TextureSample',texture=eal.load_asset(ESK+'Textures/T_KB_'+ATL[ad]));kp=m.n('TextureSample',texture=KPT[ATL[ad]],sampler_type=LINC);kr=m.n('TextureSample',texture=ydoku('T_ES_%s_Kir'%ad,1024,False),sampler_type=LINC);mel.connect_material_expressions(u1,'',kr,'UVs');S_=(s,'RGBA');KR=(kr,'RGBA')
         if pis: l2=m.n('TextureSample',texture=eal.load_asset(isik),sampler_type=LINC);mel.connect_material_expressions(u1,'',l2,'UVs');L2=(l2,'RGBA')
