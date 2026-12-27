@@ -103,5 +103,8 @@ Routine production decisions are mine: do, test, fix, report; do not ask what co
 ## One sky (owner, 2026-12-27 17:52 and 18:09)
 The Sun has top priority: one global Sun, sky, weather and light system for the whole Florida map (`Documentation/GUNES_VE_GOK.md`). Every Florida surface, interior and sound reads `MPC_FL_Hava` / `AA9Sky`; no second sun, no private light constants. **The time of day never jumps**; it flows (one day = two hours). Moon and Mars lighting is not touched.
 
+## Honest terrain (owner's directive, 2026-12-27 18:36)
+"Never invent hills, terrain features or historical details to make the world look more impressive." Measured elevation data is preserved (`arazi.r16` and its sources are never overwritten; every change goes to a new file: `arazi_yollu.r16`, `arazi_ev.r16`). Every approximation and fictional change is written down in `Documentation/YENI_HARITA.md` / `YERLESIM_DEFTERI.csv`. Where today's survey differs from 1960-1978, the period landscape wins, from dated sources. "Quality and realism come before quantity."
+
 ## Nothing at random (owner's directive, 2026-12-27 17:10)
 "Every asset must belong exactly where it is placed, with a clear environmental, historical or functional reason." "Build Florida as a believable real place, not a randomly assembled game map." Every placed thing gets a row in `Documentation/YERLESIM_DEFTERI.csv` (where, why, source, how certain); no row, no placement.
