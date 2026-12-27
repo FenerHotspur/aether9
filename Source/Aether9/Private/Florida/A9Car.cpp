@@ -72,6 +72,8 @@ void AA9Car::Build()
 	Body->SetCenterOfMass(FVector(((-R.Base * 0.48) - Mid.X) * 100.0, 0.0, (0.52 - Mid.Z) * 100.0));      // motor önde, ağırlık alçakta
 }
 
+FVector AA9Car::FootAt(int32 i) const { return FVector(i < 2 ? 0.0 : -R.Base, (i % 2 ? 0.84 : -0.84) * R.Half, Reach); }
+
 void AA9Car::BeginPlay()
 {
 	Super::BeginPlay();
@@ -284,11 +286,11 @@ void AA9Car::Tick(float Dt)
 	if (Leaf.Num()) { Leaves(Dt); }
 	// Tekerlerin altındaki gerçek zemin: arazi, yol, köprü, bordür, ne varsa.
 	const FTransform T = Skin->GetComponentTransform();
-	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Teker), true, this); if (Driver) { Q.AddIgnoredActor(Driver); }
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Teker), true, this); if (Driver) { Q.AddIgnoredActor(Driver); } if (Mate) { Q.AddIgnoredActor(Mate); }
 	FGround G[4];
 	for (int32 i = 0; i < 4; ++i)
 	{
-		const FVector A = T.TransformPositionNoScale(FVector(i < 2 ? 0.0 : -R.Base, (i % 2 ? 0.84 : -0.84) * R.Half, Reach) * 100.0), D = -T.GetUnitAxis(EAxis::Z);
+		const FVector A = T.TransformPositionNoScale(FootAt(i) * 100.0), D = -T.GetUnitAxis(EAxis::Z);
 		FHitResult H;
 		G[i].bHit = GetWorld()->LineTraceSingleByChannel(H, A, A + D * (Reach + Droop + 1.2) * 100.0, ECC_Visibility, Q);
 		if (G[i].bHit) { G[i].P = H.ImpactPoint; G[i].N = H.ImpactNormal; }
@@ -415,16 +417,16 @@ void AA9Car::AsyncPhysicsTickActor(float Dt, float Sim)
 	{
 		SeenPress[i].store(-static_cast<float>(Droop));
 		if (!O.G[i].bHit) { continue; }
-		const FVector A = Origin + Rot.RotateVector(FVector(i < 2 ? 0.0 : -R.Base, (i % 2 ? 0.84 : -0.84) * R.Half, Reach) * 100.0);
+		const FVector A = Origin + Rot.RotateVector(FootAt(i) * 100.0);
 		const double Dn = FVector::DotProduct(-Up, O.G[i].N);
 		if (Dn > -0.2) { continue; }                                    // teker yere bakmıyor (araç yatmış)
-		const double Far = FVector::DotProduct(O.G[i].P - A, O.G[i].N) / Dn * 0.01, Press = Reach + Sag - Far;
+		const double Far = FVector::DotProduct(O.G[i].P - A, O.G[i].N) / Dn * 0.01, Sg = i >= 2 ? Sag / RearK : Sag, Press = Reach + Sg - Far, Hard = i >= 2 ? Spring * RearK : Spring;
 		if (Press <= 0.0) { continue; }
-		++Down; SeenPress[i].store(static_cast<float>(Press));
+		++Down; SeenPress[i].store(static_cast<float>(Press - Sg + Sag));
 		const FVector C = A - Up * Far * 100.0, Vc = (V + FVector::CrossProduct(W, C - Com)) * 0.01;
-		double Fz = Spring * Press - Damp * FVector::DotProduct(Vc, Up);
-		if (Press > Sag * 2.4) { Fz += Spring * 6.0 * (Press - Sag * 2.4); }      // yay dibe vurur
-		Fz = FMath::Clamp(Fz, 0.0, Share * 9.81 * 7.0);
+		double Fz = Hard * Press - Damp * (i >= 2 ? FMath::Sqrt(RearK) : 1.0) * FVector::DotProduct(Vc, Up);
+		if (Press > Sag * 2.4) { Fz += Hard * 6.0 * (Press - Sag * 2.4); }      // yay dibe vurur
+		Fz = FMath::Clamp(Fz, 0.0, Share * 9.81 * 7.0 * RearK);
 		Push(Up * Fz, A);
 		// Lastik: yanal kaymayı durdurmak ister, ancak yükü kadar tutar.
 		const FVector N = O.G[i].N, Nose = i < 2 ? (Fwd * FMath::Cos(Steer) + Right * FMath::Sin(Steer)) : Fwd;

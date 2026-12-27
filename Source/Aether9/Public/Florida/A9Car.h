@@ -59,6 +59,12 @@ public:
 
 protected:
 	virtual void Build();
+	/** Zemini arayan dört ışının başladığı yer, araç ekseninde metre: 0-1 ön, 2-3 arka; tek sayı sağ. */
+	virtual FVector FootAt(int32 i) const;
+	/** Teker ışınlarının görmeyeceği öteki araç (bağlı dorse ya da çekici). */
+	UPROPERTY() TObjectPtr<AActor> Mate;
+	/** Arka yayın sertliği, boş ağırlığa göre kat: yük taşıyan araçta büyük. */
+	double RearK = 1.0;
 	/** İçerideyken E: baktığı kolu, düğmeyi kullanır; true dönerse inilmez. */
 	virtual bool Grab() { return false; }
 	/** Kendi kabini olan araç: eski kabin parçaları kurulmaz, dış kabuk gizlenmez. */

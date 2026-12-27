@@ -3,6 +3,8 @@
 
 #include "CoreMinimal.h"
 #include "Florida/A9MotorPool08.h"
+#include "Components/BoxComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "A9HeavyTruck.generated.h"
 
 UCLASS()
@@ -19,6 +21,17 @@ public:
 	double Leak = 0.0;
 	double WaterC() const { return Water; }
 	double AirPsi() const { return Air; }
+	/** Beşinci tekerin tablası, dünya ölçüsünde cm; aracın gövdesi ve frene basılan miktar. */
+	FVector Plate() const { return Skin->GetComponentTransform().TransformPosition(FVector(-420.0, 0.0, 128.5)); }
+	UPrimitiveComponent* Frame() const { return Body; }
+	float Brake() const { return Pedal[1]; }
+	bool Parked() const { return bHandPull; }
+	double Pace() const { return SeenV.load(); }
+	FQuat Heading() const { return Skin->GetComponentQuat(); }
+	bool BeamsOn() const { return Head > 0; }
+	int32 Turning() const { return Signal != 0 && Blink < 0.5f ? Signal : 0; }
+	void Hitch(AActor* Trailer) { Mate = Trailer; }
+	void TakeAir(double Psi) { Air = FMath::Max(Air - Psi, 0.0); }
 
 protected:
 	virtual void Fit() override;

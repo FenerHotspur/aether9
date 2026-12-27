@@ -28,6 +28,7 @@ void AA9HeavyTruck::Fit()
 	for (int32 i = 0; i < 2; ++i) { Kit.Tyres.Add({ F, 0.0, i ? 102.0 : -102.0, i, true, i == 1 }); }
 	for (const double X : { -362.0, -491.0 }) { for (int32 i = 0; i < 2; ++i) { const double S = i ? 1.0 : -1.0; Kit.Tyres.Add({ B, X, S * 106.0, 2 + i, false, i == 1 }); Kit.Tyres.Add({ B, X, S * 74.5, 2 + i, false, i == 0 }); } }
 
+	RearK = 3.0;
 	Box.Top = 10; Box.Start = 3; Box.Final = 4.11; Box.Tyre = 0.5425; Box.J = 2.6; Box.Clutch = 1500.0;
 	Box.Ratio[0] = -9.6; for (int32 i = 1; i <= 10; ++i) { Box.Ratio[i] = FMath::Pow(1.30, 10 - i); }
 	const double X[10] = { 0, 400, 600, 900, 1200, 1500, 1800, 2100, 2250, 2400 }, Y[10] = { 0, 300, 560, 720, 800, 820, 795, 746, 420, 0 };      // regülatör 2.100'den sonra keser
@@ -98,7 +99,7 @@ void AA9HeavyTruck::Tick(float Dt)
 	if (bReady && Part.Num())
 	{
 		const double Rpm = SeenRpm.load(), V = FMath::Abs(SeenV.load()); const bool bOn = Rpm > 300.0;
-		Box.Idle = bFastIdle ? 98.0 : 58.0;
+		Box.Idle = bFastIdle ? 98.0 : 58.0; Box.Start = Mate ? 1 : 3;
 		// Hava: kompresör motorla döner, 120'de keser, 100'de yeniden basar; her fren bırakışı havayı dışarı verir.
 		if (bOn && bPump) { Air += 0.62 * Rpm / 2100.0 * Dt; if (Air >= 120.0) { Air = 120.0; bPump = false; Say(TEXT("HavaKes"), 0.55f, 1.f, FVector(-150, 60, 80)); } }
 		if (Air < 100.0) { bPump = true; }
