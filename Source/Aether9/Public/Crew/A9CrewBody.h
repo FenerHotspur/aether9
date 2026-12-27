@@ -8,6 +8,7 @@
 #include "A9CrewBody.generated.h"
 
 class UPoseableMeshComponent;
+class UStaticMeshComponent;
 class UMaterialInstanceDynamic;
 
 /** Bedenin o anki işi. El hedefleri odanın ekseninde (cm); 0 sol, 1 sağ. Bütün değerler yumuşatılarak uygulanır. */
@@ -55,6 +56,8 @@ public:
 	/** Yer: gövdenin kalçası, odanın ekseninde. Bakış: dünya noktası. Söz: ağız açıklığı ve yayılması, 0-1. */
 	void Place(const FTransform& Room, const FVector& Pelvis, float FacingYaw);
 	void Place(const FTransform& Room, const FVector& Pelvis, const FQuat& Turn);
+	/** Pişmiş ışıklı odada ayakta duranın altındaki yumuşak temas gölgesi. Yer: iki ayağın ortası, odanın ekseninde. */
+	void Ground(const FTransform& Room, const FVector& Feet, float FacingYaw);
 	void Step(float Dt, const FVector& LookAt, bool bTalking, const FVector2D& Mouth, const FA9BodyAct& Act = FA9BodyAct());
 	/** Avucun ortası, dünya. */
 	FVector Palm(int32 Side) const { return PalmAt[Side]; }
@@ -72,6 +75,7 @@ public:
 
 private:
 	struct FNode { int32 Parent = -1; FVector Joint = FVector::ZeroVector; FTransform Ref; };
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Under;
 	int32 Bone(const TCHAR* Name) const { const int32* I = Index.Find(Name); return I ? *I : -1; }
 
 	UPROPERTY() TObjectPtr<UPoseableMeshComponent> Body;

@@ -131,6 +131,7 @@ void AA9ExpeditionController::PlaceHolm(float Dt, const FVector& At, double Yaw)
 	if (bTalk) { Act.Hand[1] = F * (30.0 + 3.0 * FMath::Sin(T * 1.1)) + R * 16.0 + FVector(0.0, 0.0, 104.0 + 5.0 * FMath::Sin(T * 0.8)); Act.Use[1] = 0.8f; Act.Curl[1] = 0.35f; }
 	Holm->SetPower(IsIndoors() ? 1.f : 1.05f);
 	Holm->Place(Spot, FVector(0.0, 0.0, Holm->HipUp() - 1.5) + R * (1.8 * FMath::Sin(T * 0.27)), Op.Turn);
+	Holm->Ground(Spot, FVector::ZeroVector, Op.Turn);
 	Holm->Step(Dt, Eye, bTalk, bTalk ? FVector2D(FMath::Clamp(0.10 + 0.45 * FMath::Abs(FMath::Sin(T * 8.1)) * (0.5 + 0.5 * FMath::Sin(T * 2.9)), 0.0, 0.6), 0.4) : FVector2D::ZeroVector, Act);
 }
 

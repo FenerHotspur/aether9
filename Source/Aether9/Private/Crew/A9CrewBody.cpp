@@ -3,6 +3,8 @@
 #include "Crew/A9CrewBody.h"
 
 #include "Components/PoseableMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
 #include "Animation/Skeleton.h"
 #include "Engine/SkeletalMesh.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -529,6 +531,21 @@ void AA9CrewBody::Step(float Dt, const FVector& LookAt, bool bTalking, const FVe
 }
 
 void AA9CrewBody::SetPower(float Power) { for (UMaterialInstanceDynamic* D : Skins) { D->SetScalarParameterValue(TEXT("Guc"), Power); } }
+
+void AA9CrewBody::Ground(const FTransform& Room, const FVector& Feet, float FacingYaw)
+{
+	if (!Under)
+	{
+		UStaticMesh* Plane = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"));
+		UMaterialInterface* Soft = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Temas.M_TN_Temas"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!Plane || !Soft) { return; }
+		Under = NewObject<UStaticMeshComponent>(this);
+		Under->SetMobility(EComponentMobility::Movable); Under->SetStaticMesh(Plane); Under->SetMaterial(0, Soft);
+		Under->SetCollisionEnabled(ECollisionEnabled::NoCollision); Under->SetCastShadow(false); Under->SetUsingAbsoluteLocation(true); Under->SetUsingAbsoluteRotation(true); Under->SetUsingAbsoluteScale(true);
+		Under->SetupAttachment(GetRootComponent()); Under->RegisterComponent();
+	}
+	Under->SetWorldTransform(FTransform(FRotator(0.0, FacingYaw, 0.0), Feet + FRotator(0.0, FacingYaw, 0.0).RotateVector(FVector(6.0, 0.0, 0.9)), FVector(0.62, 0.84, 1.0)) * Room);
+}
 
 double AA9CrewBody::HipUp() const { const int32* I = Index.Find(TEXT("pelvis")); return (I ? Nodes[*I].Joint.Z : 92.0) + SoleCm; }
 

@@ -705,6 +705,7 @@ void AA9ExpeditionController::TickIndoorCrew(float Dt)
 		}
 		B->SetPower(FMath::Lerp(1.05f, 0.80f, Dawn));
 		B->Place(Frame, Hips, static_cast<float>(Turn));
+		if (!Q.bSit) { B->Ground(Frame, At, static_cast<float>(Turn)); }
 		const FVector2D Mouth = bTalk ? FVector2D(FMath::Clamp(0.12 + 0.55 * FMath::Abs(FMath::Sin(T * 10.3)) * (0.55 + 0.45 * FMath::Sin(T * 3.7)), 0.0, 0.7), 0.5 + 0.3 * FMath::Sin(T * 5.9)) : FVector2D::ZeroVector;
 		B->Step(Dt, Frame.TransformPosition(Look), bTalk, Mouth, Act);
 	}
