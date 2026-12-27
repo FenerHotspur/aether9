@@ -51,3 +51,18 @@
 | Lumen ve sanal gölge haritası 4 GB kartta ağır | İkisi de kapalı, ışık pişmiş | aynen kalır |
 
 Kaynakların sayfaları tek tek açılıp doğrulanmadı; tablo yalnız kitabın yazdığına ve kendi ölçümümüze dayanır.
+
+## AAA Masterclass (sahibin teknik kütüphanesi, 286 satır, 10 bölüm, 27 Aralık 2026 21:48; baştan sona okundu)
+Aslı bilgisayarda: `Documentation/El_Kitaplari/Aether9_UE5_AAA_Masterclass.md`. Dış bağlantıları tek tek açılmadı.
+
+| Konu | Bizde | Karar |
+|---|---|---|
+| **450 MB, oyunun bütün bellek sınırı olamaz** | Doğru. Bizim 450 MB'ımız yalnız akışsız doku + akış havuzudur; ölçüm dosyasındaki "toplam grafik" çok daha büyüktür (22 Aralık'tan beri iki sayı ayrı yazılıyor) | Raporda iki sayı da yazılır; toplam için tavan 3.200-3.500 MB |
+| -dx11 ve -dx12 karşılaştırması | Hiç ölçülmedi | v45'te aynı turla denenir; paket DX11 gölgelendiricisi taşımıyorsa bu açıkça yazılır |
+| CSM Shadow Depth Reuse, %37 küçük TSR tamponu | Yalnız 5.9'da; biz 5.8.4'teyiz ve FSR eklentisi 5.8'e kadar destekli | Şimdi geçilmez. v45'ten sonra KOPYA projede denenir (sahibin "sandbox" kuralı) |
+| GPU Lightmass kartımızda çalışmaz | Işığı Blender Cycles'ta, işlemcide pişiriyoruz; saate göre dört ayrı ışık | aynen kalır |
+| PCG düzenleyicide pişirilir, oyunda üretilmez; uzak WPO ve ot gölgesi kapalı | Deneme tam böyle kuruldu | uygulanıyor |
+| Dokunma: `PhysicsHandle` sertliği kütleye ters; kilitli kol 5 derece oynar ve tıkırdar | Kapı ve çekmecelerimiz açıyla sürülüyor, kilitli kapı tepkisi yok | 5. aşama: Bakkal'dan başlayarak kilitli kapı ve dolap |
+| Sesin sertliği çarpma hızı ve kütleden; ayak sesi yüzeyden | Var (kendi kodumuz) | aynen |
+| Steam Audio (Apache 2.0), Game Animation Sample, Megascans (yeniden ücretsiz) | Hiçbiri indirilmedi | İndirmeden önce ad, kaynak ve boyut sahibe yazılır; Connie ve Bakkal için aday |
+| Kendi kendini denetleyen araç yalnız okur, önerir | Sahibin eski kuralıyla aynı | aynen |
