@@ -1,0 +1,10 @@
+AETHER9 — MANIFEST
+Package: Aether9_Phase3_Batch42_Hangar_Mezzanine_Catwalk_Kit.zip
+Generated: 2026-12-27T14:17:18.284870+00:00
+Status: REFERENCE_CONCEPT_ONLY
+
+FILES:
+- A9_ARCH_064_Modular_Steel_Catwalk_Bridge.jpg | Asset ID: A9_ARCH_064 | Size: 666043 bytes | SHA256(16): f4bb3053dd76ca23
+- A9_ARCH_067_Industrial_Steel_Hangar_Stairs.jpg | Asset ID: A9_ARCH_067 | Size: 619644 bytes | SHA256(16): 16500cacb67ca0da
+- A9_IND_061_Wall_Mounted_Fire_Hose_Cabinet.jpg | Asset ID: A9_IND_061 | Size: 578042 bytes | SHA256(16): 1afb3d55ad83a4c8
+- PROMPTS.txt | Size: 3746 bytes

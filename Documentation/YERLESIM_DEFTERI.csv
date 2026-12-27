@@ -7,3 +7,6 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 4,Oyuncunun evi (1961 bahçe evi),700,102.6,ön yüz güneye,1976 haritasındaki Kasaba_guney sokağına cepheli boş parsel; sahile 200 m; bina çekme mesafesi 13.4 m (sokak ekseninden),USGS 1976; ev tipi: sahibin resimleri florida70/17 ve FUTURE CITY,sokak gerçek; ev kurgu
 4,Kaldırım; bordür; posta kutusu; 24 m sokak parçası,700,116,,Evin önü; araba yolu ve kaldırım aynı parselin parçası,aynı,kurgu
 4,Kamyonet,705.45,106.8,sokağa dik,Kendi araba yolunda durur,,kurgu
+6,Hangar asma kat köprüsü (A9_ARCH_064; 4.00 x 1.20 x 1.25 m modül),,,,6. aşama: hangarın servis katı; uçağın motor hizasına yürünerek ulaşılır,sahibin resmi (Batch 42),yer hangarla birlikte ölçülecek
+6,Asma kat merdiveni (A9_ARCH_067; 3.20 x 1.10 x 2.60 m; 12 basamak),,,,6. aşama: zeminden asma kata çıkış; tırmanılır,sahibin resmi (Batch 42),yer hangarla birlikte ölçülecek
+6,Yangın hortumu dolabı (A9_IND_061; 75 x 25 x 90 cm),,,,6. aşama: hangar kapısı ve merdiven başı; kapağı açılır; hortumu çekilir; vanası döner,sahibin resmi (Batch 42),yer hangarla birlikte ölçülecek
