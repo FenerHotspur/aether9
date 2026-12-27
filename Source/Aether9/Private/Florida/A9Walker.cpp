@@ -393,6 +393,7 @@ void AA9FloridaMode::BeginPlay()
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) { PC->SetInputMode(FInputModeGameOnly()); PC->SetShowMouseCursor(false); }      // ana menüden gelindiğinde tuşlar menüde kalıyordu
 	Sky = AA9Sky::Get(GetWorld()); if (!Sky) { Sky = GetWorld()->SpawnActor<AA9Sky>(); }      // tek gök, tek saat, tek hava
 	// Sınama koşusu her zaman haritanın ilk hâliyle başlar; kaydı yalnız a9.Fl kaydet / yukle dener.
+	UA9FloridaSave::bOldTown = GetWorld()->GetOutermost()->GetName().Contains(TEXT("EskiSehir"));
 	bTest = FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"));
 	if (!bTest) { Book = UA9FloridaSave::Load(); if (Book) { Phase = 1; PhaseFor = 0.f; } }
 	if (!Book) { Book = NewObject<UA9FloridaSave>(this); }

@@ -32,6 +32,8 @@ public:
 	/** Dünyayı okur; sınama kaydı (-A9TestKayit) ayrı dosyadadır. */
 	bool Read(UWorld* World);
 	void Write(UWorld* World);
+	/** Eski şehir ayrı haritadır: kaydı Florida'nınkinin üstüne yazılmaz. */
+	static bool bOldTown;
 	static UA9FloridaSave* Load();
 	/** Eski sürümün kaydını bugünküne çevirir; oyuncu güncellemeden sonra kaldığı yeri kaybetmez. */
 	void Migrate();

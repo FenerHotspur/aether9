@@ -17,12 +17,14 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogA9FlKayit, Log, All);
 
+bool UA9FloridaSave::bOldTown = false;
+
 namespace
 {
 	FString Slot(int64 Count)
 	{
 		static const bool bTest = FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"));
-		return FString::Printf(TEXT("Aether9_Florida%s_%d"), bTest ? TEXT("_Test") : TEXT(""), static_cast<int32>(Count % 2));
+		return FString::Printf(TEXT("Aether9_%s%s_%d"), UA9FloridaSave::bOldTown ? TEXT("EskiSehir") : TEXT("Florida"), bTest ? TEXT("_Test") : TEXT(""), static_cast<int32>(Count % 2));
 	}
 }
 
