@@ -7,7 +7,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;sc.render.
 def al(n): b=set(bpy.data.objects);bpy.ops.import_scene.fbx(filepath=K+'SM_FL_%s.fbx'%n);return [o for o in bpy.data.objects if o not in b and o.type=='MESH'][0]
 o=al(AD);me=o.data
 while len(me.uv_layers)>1: me.uv_layers.remove(me.uv_layers[-1])
-u=me.uv_layers.new(name='UV1');me.uv_layers.active=u;bpy.context.view_layer.objects.active=o;o.select_set(True)
+u=me.uv_layers.new(name='UV1');me.uv_layers.active=me.uv_layers['UV1'];bpy.context.view_layer.objects.active=o;o.select_set(True)
 bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.remove_doubles(threshold=.05);bpy.ops.uv.smart_project(angle_limit=1.15,island_margin=0.,area_weight=0.,correct_aspect=False,scale_to_bounds=False);bpy.ops.uv.select_all(action='SELECT');bpy.ops.uv.average_islands_scale();bpy.ops.uv.pack_islands(rotate=True,rotate_method='CARDINAL',scale=True,margin_method='FRACTION',margin=.0014,shape_method='AABB');bpy.ops.object.mode_set(mode='OBJECT')
 im=bpy.data.images.new('I',N,N,float_buffer=True);im.colorspace_settings.name='Non-Color'
 def malz(ad,c,hedef=False,yay=0.):
@@ -21,7 +21,7 @@ for n in KOM: q=al(n);[setattr(s,'material',g) for s in q.material_slots]
 bpy.ops.mesh.primitive_plane_add(size=300,location=(0,0,-.16 if not YOL else -.30));y=bpy.context.object;y.data.materials.append(malz('y',(.26,.25,.20)))
 w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];NB=[None]
 def bak(ns,tip='DIFFUSE',**k):
-    sc.cycles.samples=ns;[x.select_set(x is o) for x in bpy.data.objects];bpy.context.view_layer.objects.active=o;me.uv_layers.active=u;bpy.ops.object.bake(type=tip,use_clear=True,**k);a=np.empty(N*N*4,'f');im.pixels.foreach_get(a);return a.reshape(N,N,4)[::-1].copy()
+    sc.cycles.samples=ns;[x.select_set(x is o) for x in bpy.data.objects];bpy.context.view_layer.objects.active=o;me.uv_layers.active=me.uv_layers['UV1'];bpy.ops.object.bake(type=tip,use_clear=True,**k);a=np.empty(N*N*4,'f');im.pixels.foreach_get(a);return a.reshape(N,N,4)[::-1].copy()
 PF=dict(pass_filter={'DIRECT','INDIRECT'})
 bg.inputs[0].default_value=(1,1,1,1);gok=bak(48,**PF)[...,0]
 bg.inputs[0].default_value=(0,0,0,1);y.data.materials[0]=malz('y2',(1,1,1),yay=1.);yer=bak(32,**PF)[...,0];y.data.materials[0]=malz('y3',(.26,.25,.20))
@@ -43,7 +43,7 @@ def bul(i):
     return i
 T=[]
 for p in me.polygons:
-    q=np.array([u.data[l].uv[:] for l in p.loop_indices])*N;q[:,1]=N-q[:,1];T.append(q)
+    q=np.array([me.uv_layers['UV1'].data[l].uv[:] for l in p.loop_indices])*N;q[:,1]=N-q[:,1];T.append(q)
     for i in range(len(q)): k=tuple(sorted((tuple(np.round(q[i],1)),tuple(np.round(q[(i+1)%len(q)],1)))));j=E.setdefault(k,p.index);P[bul(p.index)]=bul(j)
 for i,q in enumerate(T): cv2.fillPoly(A,[np.round((q-.5)*16).astype(np.int32)],bul(i)+1,shift=4)
 def suz(a,s=2):

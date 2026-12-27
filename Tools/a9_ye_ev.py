@@ -243,7 +243,7 @@ dg("yer(telefon,-2.25,4.24,.597,math.pi*1.5)","0")
 dg("for x0,x1,y in((-2.0,-.68,7.88),): [ku((x,y,1.05),(.045,.03,2.02),'celik') for x in(x0+.05,x1-.02)];[ku(((x0+x1)/2,y,z),(x1-x0-.04,.03,.05),'celik') for z in(.05,2.03)]","0")
 i=S_.index("yer(lambda:(ku((0,.24,.42),(1.30,.46,.78),'ceviz')");j=S_.index(";cerc('manzara1'",i);S_=S_[:i]+"0"+S_[j:]
 dg("boru([(tx+.10,ty+.19,.735),(tx+.125,ty+.19,.735),(tx+.125,ty+.12,.725)],.007,'krom',6);","");dg("ku((lx+.0,BY1-.055,1.52),(.44,.11,.60),'seramik');","")
-PAR+="\n_y=Y['cicek'];json.dump([-7.0,-4.6,(_y[0]-2)/A.shape[1],(_y[0]+_y[2]+2)/A.shape[1],1-(_y[1]+_y[3]+2)/A.shape[0],1-(_y[1]-2)/A.shape[0]],open('/tmp/t/ye_ortu.json','w'))\n"
+PAR+="\n_y=Y['cicek'];json.dump([-7.0,-4.6,(_y[0]-2)/A.shape[1],(_y[0]+_y[2]+2)/A.shape[1],1-(_y[1]+_y[3]+2)/2048,1-(_y[1]-2)/2048],open('/tmp/t/ye_ortu.json','w'))\n"
 i=S_.index("print('köşe'");S_=S_[:i]+PAR+S_[i:]
 dg("exec(k1[:k1.index(\"json.dump\")]","exec(k1[:k1.index(\"json.dump\")].replace(\"l=me.uv_layers.new(name='UV0')\",\"at=me.attributes.new('parca','INT','FACE');pn=np.zeros(len(F),np.int32);[pn.__setitem__(slice(*p['yuz']),i+1) for i,p in enumerate(PR)];at.data.foreach_set('value',pn);l=me.uv_layers.new(name='UV0')\")")
 exec(compile(S_,'ye','exec'))
