@@ -20,6 +20,11 @@
 #include "Components/AudioComponent.h"
 #include "Florida/A9Car.h"
 #include "Florida/A9TwoWheel.h"
+#include "Core/A9Crossing.h"
+#include "Camera/PlayerCameraManager.h"
+#include "GameFramework/PlayerStart.h"
+#include "UI/A9MapTable.h"
+#include "UI/A9MenuSubsystem.h"
 #include "Florida/A9FloridaSave.h"
 #include "Florida/A9House.h"
 #include "Florida/A9Sky.h"
@@ -246,7 +251,7 @@ void AA9Walker::Tick(float Dt)
 		if (Home.IsValid()) { Home->Focus(HomePart); }
 	}
 	for (const FHitResult& H : Hits) { if (H.GetActor() && (H.GetActor()->IsA<AA9Door>() || H.GetActor()->IsA<AA9Car>() || H.GetActor()->IsA<AA9TwoWheel>())) { Look = H.GetActor(); break; } }
-	if (!Look.IsValid()) { TArray<FOverlapResult> O; if (GetWorld()->OverlapMultiByObjectType(O, A + (B - A) * 0.5, FQuat::Identity, FCollisionObjectQueryParams(FCollisionObjectQueryParams::AllObjects), FCollisionShape::MakeSphere(70.f), Q)) { for (const FOverlapResult& H : O) { if (AA9Door* D = Cast<AA9Door>(H.GetActor())) { Look = D; break; } } } }
+	if (!Look.IsValid()) { TArray<FOverlapResult> O; if (GetWorld()->OverlapMultiByObjectType(O, A + (B - A) * 0.5, FQuat::Identity, FCollisionObjectQueryParams(FCollisionObjectQueryParams::AllObjects), FCollisionShape::MakeSphere(70.f), Q)) { for (const FOverlapResult& H : O) { if (H.GetActor() && (H.GetActor()->IsA<AA9Door>() || H.GetActor()->IsA<AA9TwoWheel>() || H.GetActor()->IsA<AA9Car>())) { Look = H.GetActor(); break; } } } }
 }
 
 /** Su gerçek bir engeldir ama duvar değildir: göğse kadar yürünür, sonra yüzülür. Deniz ve lagün -1,20 m'dedir. */
@@ -389,6 +394,8 @@ void AA9FloridaMode::BeginPlay()
 	bTest = FParse::Param(FCommandLine::Get(), TEXT("A9TestKayit"));
 	if (!bTest) { Book = UA9FloridaSave::Load(); if (Book) { Phase = 1; PhaseFor = 0.f; } }
 	if (!Book) { Book = NewObject<UA9FloridaSave>(this); }
+	if (UA9Crossing* Crossing = UA9Crossing::Get(GetWorld())) { GoPin = Crossing->TakePin(); }
+	if (!GoPin.IsEmpty()) { Book->Driving.Reset(); }
 }
 
 void AA9FloridaMode::EndPlay(const EEndPlayReason::Type Why)
@@ -407,6 +414,76 @@ bool AA9FloridaMode::Keep(bool bWait)
 void AA9FloridaMode::Recall()
 {
 	if (UA9FloridaSave* S = UA9FloridaSave::Load()) { Book = S; Phase = 1; PhaseFor = 0.f; } else { UE_LOG(LogA9Florida, Warning, TEXT("[A9] FL KAYIT yok")); }
+}
+
+void AA9FloridaMode::Stand(const FString& Pin)
+{
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	AA9Walker* W = PC ? Cast<AA9Walker>(PC->GetPawn()) : nullptr;
+	if (!W) { return; }
+	FVector To = W->GetActorLocation(); double Yaw = PC->GetControlRotation().Yaw;
+	if (Pin == TEXT("kasaba"))
+	{
+		for (TActorIterator<AA9House> It(GetWorld()); It; ++It) { if (It->Kind == FName(TEXT("Lokanta"))) { To = It->GetActorTransform().TransformPosition(FVector(-700.0, 1300.0, 0.0)); Yaw = (It->GetActorLocation() - To).Rotation().Yaw; } }      // otoparktan lokantaya bakarak
+	}
+	else { for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It) { To = It->GetActorLocation(); Yaw = It->GetActorRotation().Yaw; } }
+	FHitResult H; FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Varis), false, W);
+	if (GetWorld()->LineTraceSingleByChannel(H, To + FVector(0.0, 0.0, 220.0), To - FVector(0.0, 0.0, 1500.0), ECC_Pawn, Q)) { To.Z = H.ImpactPoint.Z + W->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 4.0; }
+	GetWorld()->FindTeleportSpot(W, To, FRotator::ZeroRotator);
+	W->GetCharacterMovement()->StopMovementImmediately();
+	W->SetActorLocation(To, false, nullptr, ETeleportType::TeleportPhysics); PC->SetControlRotation(FRotator(0.0, Yaw, 0.0));
+	KeepIn = FMath::Min(KeepIn, 3.f);
+	UE_LOG(LogA9Florida, Display, TEXT("[A9] FL VARIS %s: %.1f %.1f"), *Pin, To.X * 0.01, To.Y * 0.01);
+}
+
+bool AA9FloridaMode::TickMap(float Dt)
+{
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	AA9Walker* W = PC ? Cast<AA9Walker>(PC->GetPawn()) : nullptr;
+	if (WakeIn >= 0.f && (WakeIn -= Dt) < 0.f && W) { W->EnableInput(PC); }      // seçim tuşu kapıyı ya da aracı da açmasın
+	if (LeaveIn >= 0.f)
+	{
+		if ((LeaveIn -= Dt) >= 0.f) { return true; }
+		const FString To = Leaving; Leaving.Reset();
+		if (To == TEXT("ev") || To == TEXT("kasaba")) { Stand(To); if (PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.2f, FLinearColor::Black, false); } WakeIn = 0.2f; return true; }
+		if (UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>()) { Menu->ActionPlace(To); }
+		return true;
+	}
+	const bool bOpen = Table && Table->IsOpen();
+	const UA9MenuSubsystem* Menu = GetWorld()->GetSubsystem<UA9MenuSubsystem>();
+	if (!PC || !W || (Menu && Menu->IsMenuOpen())) { return bOpen; }
+	auto Hit = [PC](std::initializer_list<FKey> L) { for (const FKey& K : L) { if (PC->WasInputKeyJustPressed(K)) { return true; } } return false; };
+	auto Click = [this](const TCHAR* Name, float Volume, float Pitch) { if (USoundBase* S = LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, Volume, Pitch); } };
+	if (!bOpen)
+	{
+		const bool bDown = Hit({ EKeys::Gamepad_DPad_Down });
+		if (W->Resting() || !(bDown || Hit({ EKeys::M }))) { return false; }
+		if (!Table) { Table = CreateWidget<UA9MapTable>(PC, UA9MapTable::StaticClass()); if (!Table) { return false; } Table->AddToViewport(12); }
+		bPad = bDown;
+		const TCHAR* Here = W->GetActorLocation().X > 38000.0 ? TEXT("ev") : TEXT("kasaba");
+		Table->Open(UA9MapTable::Pins().IndexOfByPredicate([Here](const UA9MapTable::FPin& P) { return P.Id == Here; }), bPad);
+		W->GetCharacterMovement()->StopMovementImmediately(); W->DisableInput(PC); WakeIn = -1.f;
+		Click(TEXT("SW_EX_Kayit"), 0.14f, 1.f);
+		return true;
+	}
+	const bool bLeft = Hit({ EKeys::Left, EKeys::A, EKeys::Gamepad_DPad_Left, EKeys::Gamepad_LeftStick_Left }), bRight = Hit({ EKeys::Right, EKeys::D, EKeys::Gamepad_DPad_Right, EKeys::Gamepad_LeftStick_Right });
+	const bool bUp = Hit({ EKeys::Up, EKeys::W, EKeys::Gamepad_DPad_Up, EKeys::Gamepad_LeftStick_Up }), bDown = Hit({ EKeys::Down, EKeys::S, EKeys::Gamepad_DPad_Down, EKeys::Gamepad_LeftStick_Down });
+	if (Hit({ EKeys::Gamepad_DPad_Left, EKeys::Gamepad_DPad_Right, EKeys::Gamepad_DPad_Up, EKeys::Gamepad_DPad_Down, EKeys::Gamepad_LeftStick_Left, EKeys::Gamepad_LeftStick_Right, EKeys::Gamepad_LeftStick_Up, EKeys::Gamepad_LeftStick_Down })) { bPad = true; }
+	else if (bLeft || bRight || bUp || bDown) { bPad = false; }
+	Table->SetPad(bPad);
+	bool bNew = false;
+	if (bLeft || bRight || bUp || bDown) { bNew = Table->Step(bLeft ? -1.f : bRight ? 1.f : 0.f, bLeft || bRight ? 0.f : bUp ? -1.f : 1.f); }
+	float MX = 0.f, MY = 0.f; PC->GetInputMouseDelta(MX, MY);
+	if (MX != 0.f || MY != 0.f) { bPad = false; bNew |= Table->Slide(MX * 14.f, -MY * 14.f); }
+	if (bNew) { Click(TEXT("SW_MD_Tik"), 0.45f, 1.3f); }
+	if (Hit({ EKeys::Q, EKeys::M, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Right })) { Table->Close(); WakeIn = 0.15f; Click(TEXT("SW_EX_Kayit"), 0.12f, 0.8f); return true; }
+	if (Hit({ EKeys::E, EKeys::Enter, EKeys::SpaceBar, EKeys::LeftMouseButton, EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_FaceButton_Left }) && UA9MapTable::Pins().IsValidIndex(Table->GetPin()))
+	{
+		Leaving = UA9MapTable::Pins()[Table->GetPin()].Id; LeaveIn = 0.6f; Table->Close();
+		if (PC->PlayerCameraManager) { PC->PlayerCameraManager->StartCameraFade(0.f, 1.f, 0.55f, FLinearColor::Black, true, true); }
+		UE_LOG(LogA9Florida, Display, TEXT("[A9] HARITA secildi: %s"), *Leaving);
+	}
+	return true;
 }
 
 /** Önce dünya yerine konur, sonra oyuncu; ayağının altındaki zemin yüklenmeden yürümeye başlamaz. */
@@ -446,7 +523,13 @@ void AA9FloridaMode::Settle(float Dt)
 void AA9FloridaMode::Tick(float Dt)
 {
 	Super::Tick(Dt);
+	if (!bShown)      // harita açılırken siyahtan gelinir
+	{
+		if (const APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager) { if (Phase != 0) { PC->PlayerCameraManager->SetManualCameraFade(1.f, FLinearColor::Black, false); } else { bShown = true; PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.6f, FLinearColor::Black, false); } }
+	}
 	if (Phase != 0) { Settle(Dt); return; }
+	if (!GoPin.IsEmpty()) { Stand(GoPin); GoPin.Reset(); }
+	TickMap(Dt);
 	Outside(Dt);
 	// Kayıt: 45 saniyede bir ve araçtan inince; oyuncu havadaysa iki saniye sonra yeniden denenir.
 	const APawn* Riding = UGameplayStatics::GetPlayerPawn(this, 0); const bool bCar = Cast<AA9Car>(Riding) || Cast<AA9TwoWheel>(Riding);
@@ -556,6 +639,7 @@ namespace
 			P->SetActorLocation(To, false, nullptr, ETeleportType::TeleportPhysics);
 			PC->SetControlRotation(FRotator(0.0, F(3), 0.0));
 		}
+		else if (A[0] == TEXT("arac")) { for (TActorIterator<AA9Car> It(W); It; ++It) { UE_LOG(LogA9Florida, Display, TEXT("[A9] %s"), *It->Report()); } for (TActorIterator<AA9TwoWheel> It(W); It; ++It) { UE_LOG(LogA9Florida, Display, TEXT("[A9] %s"), *It->Report()); } }
 		else if (A[0] == TEXT("kaydet") || A[0] == TEXT("yukle")) { if (AA9FloridaMode* M = W->GetAuthGameMode<AA9FloridaMode>()) { if (A[0] == TEXT("yukle")) { M->Recall(); } else { UE_LOG(LogA9Florida, Display, TEXT("[A9] FL KAYDET %d"), M->Keep(false) ? 1 : 0); } } }
 		else if (A[0] == TEXT("bak")) { PC->SetControlRotation(FRotator(F(2), F(1), 0.0)); }
 		else if (A[0] == TEXT("kullan")) { if (AA9Walker* X = Cast<AA9Walker>(P)) { X->Use(); } else if (AA9Car* C = Cast<AA9Car>(P)) { C->Leave(); } else if (AA9TwoWheel* T = Cast<AA9TwoWheel>(P)) { T->Leave(); } }

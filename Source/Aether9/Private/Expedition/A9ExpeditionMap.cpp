@@ -1,6 +1,7 @@
 // A9ExpeditionMap.cpp - Beyaz maket harita: M ya da yön tuşunun aşağısı açar; seçilen yere gidilir ya da görev başlar. Hiçbir görev kendiliğinden başlamaz.
 
 #include "Expedition/A9ExpeditionController.h"
+#include "Core/A9Crossing.h"
 
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
@@ -12,6 +13,8 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Roam, Log, All);
 bool AA9ExpeditionController::IsMapOpen() const { return MapTable && MapTable->IsOpen(); }
 
 /** Harita elde açılır: yürürken ya da araç dururken. */
+FString AA9ExpeditionController::ArriveAt;
+
 void AA9ExpeditionController::OpenMap(bool bOpen)
 {
 	if (!bOpen) { if (IsMapOpen()) { MapTable->Close(); PlayOne(TEXT("/Game/Aether9/Expedition/Audio/SW_EX_Kayit"), 0.12f, 0.8f); } return; }
@@ -84,6 +87,10 @@ void AA9ExpeditionController::GoToPin(int32 Pin)
 		// Bu denetleyici yok olacağı için kurtarma görevi bir sonraki karede kurulur.
 		GetWorld()->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateLambda([W = TWeakObjectPtr<UWorld>(GetWorld())]() { if (!W.IsValid()) { return; } if (AA9ExpeditionController* Old = Find(W.Get())) { Old->Destroy(); } TakeOver(W.Get()); }));
 		return;
+	}
+	if (Id == TEXT("ev") || Id == TEXT("kasaba"))      // ev ve kasaba artık yeni Dünya haritasındadır
+	{
+		if (UA9Crossing* Crossing = UA9Crossing::Get(GetWorld()); Crossing && UA9Crossing::Ready() && Crossing->ToEarth(Id)) { return; }
 	}
 	if (bDriving) { LeaveVan(); }
 	if (Id == TEXT("rampa"))

@@ -93,6 +93,8 @@ public:
 	/** Ay üssüne gider (ilk kez: düz bir ova seçilir). */
 	void ActionMoonbase();
 	void StartExpeditionAt(EA9ExPhase Phase);
+	/** Yeni Dünya haritasından eski üssün bir yerine (beyaz haritanın yuvası): rampa, hangar, SILO-4... */
+	void ActionPlace(const FString& Pin);
 	void StartSession(bool bFromOrbit);
 
 	/** Dünya'ya dönüş bitti: ana menüye dön. */
@@ -161,6 +163,8 @@ public:
 	void PlayUISound(EA9UISound Which);
 
 private:
+	/** Yeni Dünya haritasındayken uzay görevleri ana haritada açılır. true: geçiş başladı, çağıran döner. */
+	bool Cross(TFunction<void(UA9MenuSubsystem&)> Then);
 	bool ShouldShowForWorld(const UWorld& World) const;
 	void ApplyLook();
 	void SpawnScene();

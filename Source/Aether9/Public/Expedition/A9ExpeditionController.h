@@ -364,6 +364,8 @@ public:
 	/** Sınama: beyaz odadaki dokunulan eşya. */
 	FString RoomText() const;
 	const FA9TrajectorySimulation& GetSim() const { return Sim; }
+	/** Yeni Dünya haritasından gelen oyuncunun ineceği yuva (A9Crossing); yürüyüş başlayınca bir kez kullanılır. */
+	static FString ArriveAt;
 	/** Yerel çerçeve (dünya eksenleri) -> eylemsiz: X ilerleme, Z referans cisimden yukarı. */
 	FQuat LocalFrame(bool& bMoon) const;
 

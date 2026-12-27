@@ -8,7 +8,9 @@
 #include "AudioDevice.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
+#include "Core/A9Crossing.h"
 #include "Core/Aether9CVars.h"
+#include "Florida/A9Walker.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Cinematics/A9FilmSubsystem.h"
@@ -130,7 +132,9 @@ void UA9MenuSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	LoadGameplaySettings();
 	// Motorun geliştirme uyarıları (ör. "REFLECTION CAPTURES NEED TO BE REBUILT") oyuncunun ekranında görünmesin.
 	if (!GIsEditor) { GAreScreenMessagesEnabled = false; }
-	bPendingShow = ShouldShowForWorld(InWorld);
+	const UA9Crossing* Crossing = UA9Crossing::Get(&InWorld);
+	bPendingShow = ShouldShowForWorld(InWorld) || (Crossing && Crossing->HasThen());
+	if (AA9FloridaMode::Is(&InWorld)) { bPendingShow = false; bSessionActive = true; }      // yeni Dünya haritası oyunun kendisidir: Esc duraklatır
 	PendingTime = 0.f;
 }
 
@@ -303,8 +307,28 @@ void UA9MenuSubsystem::ActionPhoto()
 	if (UA9PhotoSubsystem* Photo = GetWorld()->GetSubsystem<UA9PhotoSubsystem>()) { Photo->Open(); }
 }
 
+bool UA9MenuSubsystem::Cross(TFunction<void(UA9MenuSubsystem&)> Then)
+{
+	UA9Crossing* Crossing = UA9Crossing::Get(GetWorld());
+	if (!Crossing || !AA9FloridaMode::Is(GetWorld())) { return false; }
+	HideMenu();
+	return Crossing->ToMain(MoveTemp(Then));
+}
+
+void UA9MenuSubsystem::ActionPlace(const FString& Pin)
+{
+	if (Cross([Pin](UA9MenuSubsystem& M) { M.ActionPlace(Pin); })) { return; }
+	UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
+	if (!Program) { return; }
+	Program->Select(UA9MissionProgram::Find(TEXT("Expedition")));
+	Program->Expedition() = FA9ExpeditionRecord();
+	AA9ExpeditionController::ArriveAt = Pin;
+	StartExpeditionAt(EA9ExPhase::Preflight);
+}
+
 void UA9MenuSubsystem::ActionContinueExpedition()
 {
+	if (Cross([](UA9MenuSubsystem& M) { M.ActionContinueExpedition(); })) { return; }
 	FA9ExpeditionRecord R;
 	UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
 	if (!Program || !A9ExpeditionSave::Read(R)) { return; }
@@ -365,6 +389,7 @@ void UA9MenuSubsystem::StartExpeditionAt(EA9ExPhase Phase)
 
 void UA9MenuSubsystem::ActionMoonbase()
 {
+	if (Cross([](UA9MenuSubsystem& M) { M.ActionMoonbase(); })) { return; }
 	UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
 	if (!Program) { return; }
 	Program->Select(UA9MissionProgram::Find(TEXT("Moonbase")));
@@ -381,6 +406,7 @@ void UA9MenuSubsystem::ActionMoonbase()
 
 void UA9MenuSubsystem::ActionVisitSite(int32 SiteId)
 {
+	if (Cross([SiteId](UA9MenuSubsystem& M) { M.ActionVisitSite(SiteId); })) { return; }
 	UWorld* World = GetWorld();
 	UA9MissionProgram* Program = World->GetSubsystem<UA9MissionProgram>();
 	const UA9LivingMoonSubsystem* Moon = World->GetSubsystem<UA9LivingMoonSubsystem>();
@@ -431,6 +457,12 @@ void UA9MenuSubsystem::StartSession(bool bFromOrbit)
 
 void UA9MenuSubsystem::ActionMission(int32 Index)
 {
+	if (!UA9MissionProgram::All().IsValidIndex(Index)) { return; }
+	// Sefer evde başlar: yeni Dünya haritası (sahibin isteği, 27 Aralık 22:56).
+	const bool bHome = UA9MissionProgram::LockReason(Index).IsEmpty() && UA9MissionProgram::All()[Index].Start == EA9MissionStart::Expedition && !UA9MissionProgram::All()[Index].bBase;
+	if (AA9FloridaMode::Is(GetWorld()) && bHome) { HideMenu(); return; }      // zaten evdeyiz: roket beyaz haritadan (M) seçilir
+	if (Cross([Index](UA9MenuSubsystem& M) { M.ActionMission(Index); })) { return; }
+	if (UA9Crossing* Crossing = UA9Crossing::Get(GetWorld()); Crossing && bHome && UA9Crossing::Ready() && CVarMenu.GetValueOnGameThread() == 1) { ++ActionCounts[1]; if (Crossing->ToEarth(FString())) { return; } }
 	UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
 	if (!Program || !UA9MissionProgram::All().IsValidIndex(Index)) { return; }
 	if (const FString Why = UA9MissionProgram::LockReason(Index); !Why.IsEmpty()) { UE_LOG(LogA9Menu, Display, TEXT("[A9] Görev kilitli: %s (%s)"), UA9MissionProgram::All()[Index].Id, *Why); return; }
@@ -452,6 +484,7 @@ void UA9MenuSubsystem::ActionEarthReturn() { ActionMission(UA9MissionProgram::Fi
 
 void UA9MenuSubsystem::ActionHistoric(const FString& Id)
 {
+	if (Cross([Id](UA9MenuSubsystem& M) { M.ActionHistoric(Id); })) { return; }
 	const A9Historic::FFlight* F = A9Historic::Find(Id);
 	if (!F || !F->bBuilt) { return; }
 	if (AA9ExpeditionController* Expedition = AA9ExpeditionController::Find(GetWorld())) { Expedition->Destroy(); }
@@ -464,6 +497,9 @@ void UA9MenuSubsystem::ActionHistoric(const FString& Id)
 void UA9MenuSubsystem::ReturnFromEarthReturn()
 {
 	bSessionActive = false;
+	// Sefer bitti: oyuncu evine döner.
+	const UA9MissionProgram* Program = GetWorld()->GetSubsystem<UA9MissionProgram>();
+	if (UA9Crossing* Crossing = UA9Crossing::Get(GetWorld()); Crossing && Program && Program->IsExpedition() && UA9Crossing::Ready() && CVarMenu.GetValueOnGameThread() == 1 && Crossing->ToEarth(TEXT("ev"))) { return; }
 	ShowMenu(false);
 }
 
@@ -1171,9 +1207,13 @@ void UA9MenuSubsystem::Tick(float DeltaTime)
 	{
 		PendingTime += DeltaTime;
 		APlayerController* PC = World->GetFirstPlayerController();
+		const UA9Crossing* Waits = UA9Crossing::Get(World);
+		const bool bCame = Waits && Waits->HasThen();
+		if (bCame && PC && PC->PlayerCameraManager) { PC->PlayerCameraManager->SetManualCameraFade(1.f, FLinearColor::Black, true); }      // geçişte kokpit bir an görünmesin
 		if (PendingTime > 0.5f && PC && PC->GetPawn())
 		{
 			bPendingShow = false;
+			if (UA9Crossing* Crossing = UA9Crossing::Get(World); Crossing && Crossing->HasThen()) { Crossing->RunThen(*this); PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.4f, FLinearColor::Black, true); return; }
 			UA9PrologueDirector* Prologue = World->GetSubsystem<UA9PrologueDirector>();
 			if (Prologue && UA9PrologueDirector::ShouldAutoPlay() && Prologue->Start(false)) { return; }   // bitince menüyü kendisi açar
 			ShowMenu(false);
@@ -1197,7 +1237,7 @@ void UA9MenuSubsystem::Tick(float DeltaTime)
 	if (bSessionActive)
 	{
 		APlayerController* PC = World->GetFirstPlayerController();
-		if (PC && (PC->WasInputKeyJustPressed(EKeys::Escape) || (PC->WasInputKeyJustPressed(EKeys::M) && !A9Ops::bKeyboardBusy && !(AA9ExpeditionController::Find(World) && AA9ExpeditionController::Find(World)->IsWalking()))
+		if (PC && (PC->WasInputKeyJustPressed(EKeys::Escape) || (PC->WasInputKeyJustPressed(EKeys::M) && !AA9FloridaMode::Is(World) && !A9Ops::bKeyboardBusy && !(AA9ExpeditionController::Find(World) && AA9ExpeditionController::Find(World)->IsWalking()))
 			|| PC->WasInputKeyJustPressed(EKeys::Gamepad_Special_Right)))
 		{
 			// Önce arayüzsüz bir kare: kariyer ekranındaki küçük resim. Menü iki kare sonra açılır.

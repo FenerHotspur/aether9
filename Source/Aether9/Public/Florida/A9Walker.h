@@ -102,6 +102,14 @@ public:
 	void Recall();
 private:
 	void Settle(float Dt);
+	/** Beyaz harita: M ya da yön tuşunun aşağısı. true: harita açık ya da yolculuk başladı. */
+	bool TickMap(float Dt);
+	/** Oyuncuyu bir yere koyar: ev (kapının önü) ya da kasaba (lokantanın önü). */
+	void Stand(const FString& Pin);
+	UPROPERTY(Transient) TObjectPtr<class UA9MapTable> Table;
+	FString GoPin, Leaving;
+	float LeaveIn = -1.f, WakeIn = -1.f;
+	bool bPad = false, bShown = false;
 	UPROPERTY(Transient) TObjectPtr<class UA9FloridaSave> Book;
 	/** 0 oynanıyor, 1 dünya kuruluyor, 2 oyuncunun ayağının altı bekleniyor. */
 	int32 Phase = 0;

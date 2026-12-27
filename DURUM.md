@@ -27,3 +27,4 @@
 - Sonra: v45 paketi, ardından Bakkal (sahibin 10 resmi). Benzinci için yeni resim İSTEME: sahibin verdiklerine bak (florida70/asil, Alet/Kaynak/aether9_fuel_*, yağ varili, Paketler_2612/2712), gerekirse uyarla.
 - Benzinci resimleri GELDİ (22:41): Kaynak_Varliklar/Florida/Benzinci/sahip | Tamirhane (22:43) ve Motel (22:46) resimleri de GELDİ, aynı düzende. Bakkal, Benzinci, Tamirhane, Motel için resim tamam. Çarşı ve sinema da GELDİ (22:48): Florida/Carsi/sahip.
 - Araç, bitki, direk ve kum resimleri de geldi (22:51): Florida/Cevre/sahip. Sıradaki ağaç turunda 04, 05, 06 kullanılacak.
+- 23:02 sahibin isteği: üs ve SILO-4 kademe kademe yeni haritaya, Next Gen kalitede taşınacak (6. aşama; SILO-4 vitrin).

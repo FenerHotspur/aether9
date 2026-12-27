@@ -1410,7 +1410,10 @@ void AA9ExpeditionController::BeginWalk(bool bForce)
 	}
 	bOnDuty = bForce; bMorning = false;
 	MapGo = -1; MapFirst = -1.f;
-	if (!bForce && !bTookOver) { StartAtHome(); MapFirst = 3.f; TryOpening(); }
+	const FString Arrive = ArriveAt; ArriveAt.Reset();
+	const int32 ArrivePin = Arrive.IsEmpty() ? -1 : UA9MapTable::Pins().IndexOfByPredicate([&Arrive](const UA9MapTable::FPin& P) { return P.Id == (Arrive == TEXT("rampa") ? FString(TEXT("us")) : Arrive); });
+	if (ArrivePin >= 0) { StartAtHome(); GoToPin(ArrivePin); if (Arrive == TEXT("rampa")) { bOnDuty = true; } }      // yeni Dünya haritasından gelindi: hangarın önü, oradan rokete yürünür
+	else if (!bForce && !bTookOver) { StartAtHome(); MapFirst = 3.f; TryOpening(); }
 	const int32 Force = CVarLastLine.GetValueOnGameThread();
 	bClearDawn = Force > 0 || (Force == 0 && !bForce && A9FlightLog::GetStat(TEXT("Launches")) >= 5.f && A9FlightLog::GetStat(TEXT("AirBurst")) < 1.f);
 	BurstIn = bClearDawn ? 9.f : -1.f;
