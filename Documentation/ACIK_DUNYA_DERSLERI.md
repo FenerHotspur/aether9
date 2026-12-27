@@ -15,7 +15,7 @@
 
 ## Bizde farklı kalan, nedeni
 - **Forward Shading**: bütün malzemeleri yeniden derler; Ay ve Mars korumalı. Yerine: Lumen/Nanite kapalı, pişmiş ışık.
-- **PCG ile serpme**: sahibin kuralı "No random"; her bitkinin defterde nedeni var.
+- **PCG ile serpme**: kuralsız serpme yok (sahibin "No random" kuralı). Kuralları gerçek veriden alan PCG (yükseklik, suya uzaklık, toprak) 9. aşamada denenecek; yerleşim önceden hesaplanır, oyun sırasında üretilmez (27 Aralık 20:52'de sahibe anlatıldı). Ev bahçesi ve kasaba tek tek yerleştirilir.
 - **Water ve Volumetric Cloud**: kendi denizimiz ve bulutumuz çalışıyor, v44'te ölçüldü.
 - **UE 5.4-5.7 öneriliyor**: proje 5.8.4'te ve paketleniyor; geri dönülmez.
 - **Işık haritası için GPU Lightmass**: kartımızda ışın izleme yok; bizimki Blender Cycles'ta pişiyor, saate göre dört ayrı ışıkla.
