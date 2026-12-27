@@ -89,3 +89,5 @@ No placeholder look, no asset-store look, quality over quantity.
 "APPROVED — BEGIN THE NEW EARTH BASE MAP." A 2 × 2 km World Partition prototype with real terrain and real collision: home, town, Earth Base, launch ramp. Rules: `Documentation/YENI_HARITA.md`.
 **Most important rule:** do not expand to 4 × 4 km until he has played the 2 × 2 km prototype himself and approved it.
 Real doors and walkable interiors, no teleports or black-screen room changes. The old map is preserved and frozen, never deleted. No large-scale asset migration before the asset inventory and the backup are complete.
+One building at a time, no exceptions: the next building starts only after the current one is finished, tested in the packaged game and approved by him (2026-12-27 14:16). No random scattering: every tree, lamp, car and prop comes from the written plan with a reason.
+**Official 12-stage order (2026-12-27 14:24): `Documentation/ASAMALAR.md`. Follow exactly; never invent, skip, reorder or combine stages.** Existing UE Store/Fab assets first; no AI-made replacement assets, no downloads or purchases without his approval.

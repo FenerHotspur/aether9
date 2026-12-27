@@ -1,0 +1,30 @@
+# Aether9 — resmî 12 aşamalı üretim sırası (sahibin mesajı, 27 Aralık 2026 14:24)
+"Follow this exact sequence. Do not invent, skip, reorder or combine stages."
+
+| # | Aşama (sahibin sözleriyle) | Durum |
+|---|---|---|
+| 1 | Project Audit, Backup & Asset Inventory — Audit the existing project, preserve working systems, back up the old map and catalogue every existing UE Store/Fab asset. | **SÜRÜYOR** |
+| 2 | Real Florida Terrain & Geography — Build the playable 2 × 2 km landscape with authentic Florida terrain, soil, elevation, water and collision. | hazırlık: arazi kurucu yazıldı, ilk kurulum derleniyor |
+| 3 | Roads & Transportation Infrastructure — Complete connected roads, intersections, sidewalks, bridges, paths and parking areas. | bekliyor |
+| 4 | First Building: Player's Home — Finish the entire house, interior, exterior, furniture, lighting, doors, collision and functionality. Obtain my approval. | bekliyor |
+| 5 | Town & Urban Planning — Build the town systematically, one completely finished building at a time. Include residential, commercial and public areas. | bekliyor |
+| 6 | NASA Earth Base — Build historically authentic NASA facilities, launch complex, control buildings, hangars, service roads and fuel infrastructure. | bekliyor |
+| 7 | Vehicles & Ground Transportation — Implement and test cars, trucks, MAY fuel tankers, motorcycles and bicycles. | bekliyor (araç kodu yazıldı, denenmedi) |
+| 8 | Railway & Airport — Complete functional railway tracks, stations, trains, airport infrastructure, aircraft and ground operations. | bekliyor |
+| 9 | Natural Environment & Landscaping — Add geographically appropriate Florida vegetation, forests, wetlands, fields, beaches and water. No random asset scattering. | bekliyor |
+| 10 | Living World & Economy — Implement pedestrians, NPCs, traffic, businesses, services, trains, aircraft operations and the MAY fuel economy. | bekliyor |
+| 11 | Visual Quality, Audio & Optimization — Complete historical atmosphere, lighting, weather, signage, sound, radio, LODs, HLODs and RX 560X optimization. | bekliyor |
+| 12 | Packaged Build, Gameplay Testing & My Approval — Test walking, swimming, driving, motorcycles, bicycles, buildings, collision, streaming and performance in the packaged game. | bekliyor |
+
+**STRICT EXECUTION RULES (aynen):** Continue the work already in progress. Do not discard or unnecessarily rewrite completed work. · Stage 1 must be completed as a formal audit and backup, even if some tasks have already started. · The 2 × 2 km prototype is the first playable milestone. · Finish one building completely before starting another. · Every designed area must be physically explorable using appropriate transportation. · Preserve all working assets and systems. · Use existing UE Store/Fab assets first. Research alternatives, but never download or purchase without approval. · No random trees, decorative clutter or artificial invisible walls. · Test every major milestone in a packaged build. · Never expand to 4 × 4 km until I personally play and approve the 2 × 2 km prototype. · Report actual results. Never describe untested code as working.
+"Quality and genuine playability always take priority over speed."
+
+## 1. aşama denetim listesi
+- [ ] Eski harita derleniyor (14:09 evet), sınandı, etiketlendi, donduruldu
+- [ ] Yedek: Content, Config, Kaynak_Varliklar, Source; ayrı diskte; geri okunarak doğrulandı
+- [ ] Varlık envanteri (oyun + CityPark deposu + City Sample deposu + Fab_FBX), XLSX
+- [ ] Görsel galeri
+- [ ] Taşıma listesi (hangisi, nereye, neden)
+- [ ] Eksikler ve teknik sorunlar
+- [ ] Sistem denetimi (kod modülleri, bağımlılık, durum)
+- [ ] Pişmiş ışığın yeni haritayla uyumu
