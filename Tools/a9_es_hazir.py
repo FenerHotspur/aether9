@@ -40,7 +40,7 @@ if __name__=='__main__':
     say={}
     for g in ic: say[g['n']]=say.get(g['n'],0)+1
     print('parça',len(L),'alanın içinde',len(ic),'model',len(say));json.dump(sorted(say.items(),key=lambda x:-x[1]),open('/tmp/es_model.json','w'))
-    json.dump(TASIT,open(C+'arac_sira.json','w'));json.dump([47.25,292.,.12,-90.],open(C+'baslangic.json','w'));json.dump([dict(m=g['m'],n=g['n'],mat=g['mat'],g=g['golge'],q=g['q'],kutu=g['kutu']) for g in ic],open(C+'yerlesim.json','w'),separators=(',',':'))
+    json.dump(TASIT,open(C+'arac_sira.json','w'));json.dump([47.25,-292.,.12,-90.],open(C+'baslangic.json','w'));json.dump([dict(m=g['m'],n=g['n'],mat=g['mat'],g=g['golge'],q=g['q'],kutu=g['kutu']) for g in ic],open(C+'yerlesim.json','w'),separators=(',',':'))
     P,H=[Z.oku(D+'A9_Plan_%s.raw'%a,D+'A9_Plan_%s.r16'%a) for a in('us','kasaba') if os.path.exists(D+'A9_Plan_%s.r16'%a)],None
     plan=P[0][0].copy()
     for p,_ in P[1:]: plan|=p
@@ -67,7 +67,7 @@ if __name__=='__main__':
     def kare(x):      # 0,5 m plan -> arazinin karesi, 4096
         y0,x0=int((AY0-Z.Y0)*2),int((AX0-Z.X0)*2);jy=np.clip(np.arange(4032)+y0,0,Z.H-1);jx=np.clip(np.arange(4032)+x0,0,Z.W-1);return cv2.resize(np.uint8(np.clip(x,0,1)*255)[np.ix_(jy,jx)][::-1],(4096,4096),interpolation=cv2.INTER_LINEAR)
     b=lambda *k:np.dstack([kare(K[i]) for i in k]);cv2.imwrite(C+'T_ES_Zemin1.png',b('kum','nem','top','bak'));cv2.imwrite(C+'T_ES_Zemin2.png',b('cak','yap','uzun','yag'))
-    bos=1-K['kapa'];dk=nd.distance_transform_edt((plan&1)==0)*.5;dd=nd.distance_transform_edt((plan&4)==0)*.5;dr=nd.distance_transform_edt((plan&8)==0)*.5 if (plan&8).any() else dk*0+99;ot=K['uzun']*bos*(1-K['top']);kisa=K['bak']*bos*(1-K['top'])
-    ag=((dk>4.5)&(dk<26)&(dd>3.2)&(dr>7)).astype(np.float32)*(1-K['top'])*.9+((dk>=26)&(dd>6)&(dr>9))*.35*(Z.pus(plan.shape,60.,21)>.55);cal=((dk>.9)&(dk<2.2)&(dd>1.6)&(dr>4))*(1-K['top'])*(Z.pus(plan.shape,5.,22)>.45)      # ağaç: arka bahçede ve boş arsada; çalı: duvar dibinde, kapının önünde değil
+    ds=nd.distance_transform_edt(~(sok|(K['yt']>.45)))*.5;bos=(1-K['kapa'])*(ds>.9)*(1-K['yag']);dk=nd.distance_transform_edt((plan&1)==0)*.5;dd=nd.distance_transform_edt((plan&4)==0)*.5;dr=nd.distance_transform_edt((plan&8)==0)*.5 if (plan&8).any() else dk*0+99;ot=K['uzun']*bos*(1-K['top']);kisa=K['bak']*bos*(1-K['top'])
+    ag=((dk>4.5)&(dk<26)&(dd>3.2)&(dr>7)&(ds>4.5)).astype(np.float32)*(1-K['top'])*.9+((dk>=26)&(dd>6)&(dr>9)&(ds>6))*.35*(Z.pus(plan.shape,60.,21)>.55);cal=((dk>.9)&(dk<2.2)&(dd>1.6)&(dr>4))*(1-K['top'])*(Z.pus(plan.shape,5.,22)>.45)      # ağaç: arka bahçede ve boş arsada; çalı: duvar dibinde, kapının önünde değil
     H_=np.dstack([kare(x) for x in(cal,kisa,ot,ag)]);cv2.imwrite(C+'T_ES_Bitki.png',H_)      # R uzun ot, G biçilmiş çim, B çalı, A ağaç
     o=Z.onizle(K,None);o[(plan&4)>0]=(98,96,94);o[(plan&1)>0]=(62,60,70);o[(plan&3)==3]=(96,104,150);o[(plan&8)>0]=(60,70,120);[cv2.circle(o,(x,y),2,(0,220,255),-1) for y,x,_ in U];cv2.imwrite('/tmp/es_plan.png',o[::-1])

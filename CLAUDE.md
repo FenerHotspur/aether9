@@ -115,3 +115,6 @@ The Sun has top priority: one global Sun, sky, weather and light system for the 
 
 ## Motor Pool 08 pickup (owner, 2026-12-28 00:14 and 00:15)
 "Bu aracın bende bir hikâyesi var ... çok değerli benim için." It cooks in the background while other jobs build. Text: `Documentation/gorev_kamyonet_2026-12-28.txt`; pictures and rulings: `Kaynak_Varliklar/Florida/Kamyonet/sahip/NOT.md`. Every part works, is tested and is seen in the game before it is called done. No real brand lettering or emblem. The ten-material sheet (01) is the shared material table for the CARS (00:16: "arabalarda demek istedim"): sedans, station wagons, police car, this pickup. MAY keeps its approved look.
+
+## Connie first, then the others from her (owner, 2026-12-28 00:36)
+"Connie kusursuz olmalı ... acelesi yok, bir kere yaptın mı NPC'lerde aynı modeli kopyala: farklı renk, elbise, göz, makyaj." Long-term work, no rush. Once she is finished the same body, materials and animation system carry every other person, with different hair, clothes, eyes, make-up and small differences in the face, so that nobody looks like her twin.

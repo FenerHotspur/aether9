@@ -84,7 +84,7 @@ def zemin(plan,yuk,sahne,sokak=None,yollar=()):
     uzun=np.clip((1-bak)*(1-top)*(.45+.7*g1)+yum(.6,.2,dk)*(1-pat)*.8,0,1)*(1-.5*yo);yap=np.clip(yum(9.,2.,db)*yum(.45,.8,g2)*.5,0,1)      # rüzgârın duvara sürdüğü yaprak
     cak=yum(2.9,1.6,dr+(g3-.5)*.5);pas=yum(1.3,.4,dr)
     kapa=dos|kat
-    return dict(top=top,nem=nem,kum=kum,bak=bak,uzun=uzun,yap=yap,yag=np.clip(yag,0,1),cak=cak,pas=pas,serit=serit,kapa=kapa.astype(np.float32),tra=tra),U,ar
+    return dict(yt=yt,top=top,nem=nem,kum=kum,bak=bak,uzun=uzun,yap=yap,yag=np.clip(cv2.GaussianBlur(np.float32(yag),(0,0),1.),0,1),cak=cak,pas=pas,serit=serit,kapa=kapa.astype(np.float32),tra=tra),U,ar
 def onizle(K,yer):      # kabaca renk: yalnız düzeni görmek için, oyunun içi değildir
     c=lambda *q:np.float32(q)[None,None,::-1];M=lambda a,b,t:a*(1-t[...,None])+b*t[...,None];g=np.float32(pus(K['top'].shape,3.,9))
     o=M(c(96,104,52)*(.8+.4*g[...,None]),c(148,136,84)*(.8+.4*g[...,None]),K['uzun']);o=M(o,c(150,118,82)*(.85+.3*g[...,None]),K['top']);o=M(o,c(190,172,136),K['kum']*.7);o=M(o,c(84,62,44),K['nem']*.8);o=M(o,c(120,80,44),K['yap']*.4);o=M(o,c(126,120,114)*(.7+.6*g[...,None]),K['cak']);o=M(o,c(110,66,46),K['pas']*.4);o=M(o,c(40,36,34),K['yag']*.6)

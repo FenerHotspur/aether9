@@ -40,8 +40,11 @@ o=lerp(o,kur*.94,smoothstep(.10,.42,m1.r+(g3-.5)*.2)*.8);
 float ya=smoothstep(.42,.70,m2.g+(L(e)-.09)*3.*k);o=lerp(o,e.rgb*float3(1.10,1.,.86),ya);
 float t=smoothstep(.38,.62,m1.r+(L(d)-.16)*2.2*k+(g3-.5)*.25*k);o=lerp(o,lerp(L(d).xxx,d.rgb,.9)*float3(1.16,.97,.78)*(.80+.36*g2),t);
 float ku=smoothstep(.45,.75,m1.b+(g3-.5)*.35);o=lerp(o,f.rgb*float3(1.10,1.02,.88)*(.9+.2*g2),ku*.8);
-float ck=smoothstep(.38,.62,m2.b+(L(h)-.16)*2.*k);o=lerp(o,L(h).xxx*float3(1.25,1.2,1.15),ck);
-float ne=smoothstep(.18,.80,m1.g+(g3-.5)*.12)*(1.-ck);o*=lerp(1.,float3(.50,.47,.44),ne);o=lerp(o,float3(.030,.026,.024),m2.a*.6*(.5+.7*g3));return max(o,0.);""",wp=wp,cam=cam,a=r_['Cim'],b=r_['Kuru'],d=r_['Toprak'],e=r_['Yaprak'],f=r_['Kum'],h=r_['Cakil'],**g)
+float ck=smoothstep(.38,.62,m2.b+(L(h)-.16)*2.*k);float3 bl=float3(.150,.143,.135)*(.8+.4*g2);
+if(ck>.01&&uz<.98){float2 u=p*21.;float2 ci=floor(u),cf=frac(u);float f1=9.,f2=9.,ha=0.;[loop]for(int y=-1;y<=1;y++)[loop]for(int x=-1;x<=1;x++){float2 cc=float2(x,y);float2 hh=frac(sin(float2(dot(ci+cc,float2(127.1,311.7)),dot(ci+cc,float2(269.5,183.3))))*43758.545);float dd=length(cc+hh-cf);if(dd<f1){f2=f1;f1=dd;ha=hh.x;}else if(dd<f2)f2=dd;}
+float3 ts=lerp(float3(.21,.20,.19),float3(.11,.10,.095),ha)*(.75+.5*frac(ha*7.7))*lerp(.18,1.15,smoothstep(.02,.30,f2-f1))*(1.12-.35*f1);bl=lerp(ts,bl,uz);}
+o=lerp(o,bl,ck);
+float ne=smoothstep(.18,.80,m1.g+(g3-.5)*.12)*(1.-ck);o*=lerp(1.,float3(.50,.47,.44),ne);o=lerp(o,float3(.030,.026,.024),smoothstep(.12,.85,m2.a+(g3-.5)*.5)*.42);return max(o,0.);""",wp=wp,cam=cam,a=r_['Cim'],b=r_['Kuru'],d=r_['Toprak'],e=r_['Yaprak'],f=r_['Kum'],h=r_['Cakil'],**g)
     # teker izi ve patika gerçekten çukur görünür: maskenin eğimi ışığı kırar
     ek=[]
     for dx,dy in((1,0),(0,1)):

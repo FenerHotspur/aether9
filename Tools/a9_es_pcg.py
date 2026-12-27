@@ -16,13 +16,19 @@ TUR=dict(
  Agac=dict(m=(T_,'A'),kutu=ES_,ppm=.012,ex=360.,mod=(('Mese0',3),('Mese1',3),('Elm10',1),('Maple10',1)),boy=(.50,.88),z=-12.,uz=700.,golge=True,ayikla=True,egik=2.),
  Palmiye=dict(m=(T_,'A'),kutu=ES_,ppm=.006,ex=200.,mod=(('Palm',1),),boy=(.28,.48),z=-15.,uz=700.,golge=True,ayikla=True,egik=3.),
  Cali=dict(m=(T_,'B'),kutu=ES_,ppm=.35,ex=70.,mod=(('Cali',3),('Cali2',3),('Palmetto1',1)),boy=(.45,.85),z=-6.,uz=140.,golge=True,ayikla=True,egik=4.),
- UzunOt=dict(m=(T_,'R'),kutu=ES_,ppm=1.1,ex=40.,mod=(('KumOt2',2),('KumOt3',2),('Ot',3)),boy=(.35,.75),z=-4.,uz=60.,golge=False,egik=8.),
- KirOtu=dict(m=(T_,'R'),kutu=GENIS,ppm=.10,ex=70.,mod=(('Ot',2),('KumOt4',1)),boy=(.6,1.1),z=-4.,uz=70.,golge=False,egik=8.),
- KisaOt=dict(m=(T_,'G'),kutu=ES_,ppm=1.4,ex=30.,mod=(('Ot',1),),boy=(.20,.38),z=-2.,uz=26.,golge=False,egik=6.),
+ UzunOt=dict(m=(T_,'R'),kutu=ES_,ppm=1.1,ex=40.,mod=(('KumOt2',1),('KumOt3',1),('EsUzun',5)),boy=(.70,1.25),z=-4.,uz=60.,golge=False,egik=8.),
+ KirOtu=dict(m=(T_,'R'),kutu=GENIS,ppm=.10,ex=70.,mod=(('EsUzun',3),('KumOt4',1)),boy=(.9,1.5),z=-4.,uz=70.,golge=False,egik=8.),
+ KisaOt=dict(m=(T_,'G'),kutu=ES_,ppm=1.4,ex=30.,mod=(('EsCim',1),),boy=(.80,1.25),z=-1.,uz=28.,golge=False,egik=6.),
  Cicek=dict(m=(T_,'R'),kutu=ES_,ppm=.16,ex=35.,mod=(('Cicek1',1),('Cicek2',1)),boy=(.6,1.1),z=-2.,uz=55.,golge=False,egik=6.))"""+_m[j:]
 deg("c=Cizge('PCG_FL_'+ad)","c=Cizge('PCG_ES_'+ad)");deg("dolu=ad in('Mese','Palmiye','Lamba')","dolu=ad in('Agac','Palmiye')");deg("w.set_actor_label('FL_Bitki_'+ad)","w.set_actor_label('ES_Bitki_'+ad)")
 deg("[] if ad=='Lamba' else [unreal.Vector4(*q) for q in YASAK]","[]");deg("'Saved/A9_FL_agac.json'","'Saved/A9_ES_agac.json'")
 deg("if isinstance(a,(unreal.PCGVolume,unreal.A9Route,unreal.A9PlantField)) or","if isinstance(a,(unreal.PCGVolume,unreal.A9Route)) or (isinstance(a,unreal.A9PlantField) and a.get_actor_label().startswith('ES_Bitki')) or")
 deg("        try: hacim('Lamba',lamba(),(-45000.,60000.,-45000.,35000.))\n        except Exception: R['hata'].append('Lamba '+traceback.format_exc()[-900:])\n","")
 deg("eal.save_loaded_asset(MZ,False);eal.save_loaded_asset(MS,False);","");deg("'/Florida/Maps/') if ASIL","'/Florida/EskiSehir/') if ASIL")
+deg("modeller_kur();R['govde']","modeller_kur();es_ot();R['govde']")
+_m+="""
+def es_ot():      # biçilmiş çimin ve uzun otun kendi tutamları (Tools/blender/a9_es_ot.py): bıçak bıçak, köşe renginden
+    t=sert('EsOt',None,ton=(1.,1.,1.),puruz=.78,boy=60.,salla=6.,kod='float3 c=s.rgb;float l=dot(c,float3(.3,.59,.11));float r=frac(ra*5.13);return lerp(c,l*float3(1.35,1.10,.50),r*r*.55)*(.82+.36*ra);',yan='am*=lerp(.42,1.,smoothstep(0.,7.,lp.z));')
+    for k,f in(('EsCim','SM_ES_Cimen'),('EsUzun','SM_ES_UzunOt')): PB[k]=model_d(f,KF+'EskiSehir/'+f+'.fbx',t,((1.,1.),(.45,.10)),fbx=True)
+"""
 exec(compile(_m,'a9_es_pcg_ic','exec'),globals())
