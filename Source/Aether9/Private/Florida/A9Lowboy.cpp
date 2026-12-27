@@ -159,7 +159,7 @@ bool AA9Lowboy::Work(const FString& N)
 			}
 		}
 		for (UStaticMeshComponent* C : Cargo) { C->SetVisibility(bLoaded); }
-		Carry(bLoaded ? 8400.0 + 1500.0 : 0.0, FVector(-422, 0, 300));      // motor yayımlanmış kuru ağırlık sınıfı (NOT.md), araba KABUL
+		Carry(bLoaded ? 8400.0 + 2500.0 : 0.0, FVector(-422, 0, 300));      // motor 18.500 lb, taşıma arabası 5.500 lb: yayımlanmış ölçü (NOT.md)
 	}
 	else { return false; }
 	UE_LOG(LogA9Lowboy, Display, TEXT("[A9] DORSE el: %s"), *N);
