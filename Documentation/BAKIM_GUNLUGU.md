@@ -17,4 +17,7 @@ Durumlar: DÜZELDİ (oyunda görüldü) / KODLANDI (denenmedi) / AÇIK.
 | 09:00 | Mutfak: gazete masada, elmalar yuvarlak, kupa tabağın içinden çıktı, ışık yeniden pişti | DÜZELDİ | ge_bastan BS_03b |
 | 09:35 | MAY garajında 17 cm havada duruyordu; oyuncu da döşemenin 12 cm üstünde yürüyordu | DÜZELDİ | ge_garaj, iş 33 |
 | 09:57 | Garajda kamyonun, odalarda ayakta duranların temas gölgesi yoktu ya da görünmeyecek kadar soluktu | DÜZELDİ | ge_golge2, iş 33 |
-| 10:10 | v42 paketi | AÇIK | zincir çalışıyor |
+| 10:33 | v42 paketi | DÜZELDİ | 20 ölçüm (RX 560X, 1920x1080): ort. 53,6-78,4 FPS, %1 düşük en az 43,9; doku+RT+havuz 276-675 MB (hedef 450 MB, kasaba ve odalarda aşılıyor) |
+| 11:19 | v42 paketli senaryolar: iniş, yakıt, Future City, açılış, garaj, Ay günü, Soyuz 1, Mars | DÜZELDİ | ge_p_*; eksik varlık yok |
+| 11:25 | v42 öz test: 231 geçti, 1 kaldı. Sessiz film klipleri 19-21 bilgisayarda eksikti, kondu | DÜZELDİ | A9_OzTest_v42_paket2.txt |
+| 11:25 | Araç testi traktör ve İsmænd'i yanlış alanla ölçüyordu (test düzeltildi, denenmedi); çekicinin önündeki engel | AÇIK | sırada |
