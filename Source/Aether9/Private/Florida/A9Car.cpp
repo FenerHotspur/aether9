@@ -94,7 +94,9 @@ void AA9Car::BeginPlay()
 
 UAudioComponent* AA9Car::Loop(const FString& Name)
 {
-	USoundBase* S = LoadObject<USoundBase>(nullptr, *(TEXT("/Game/Aether9/Expedition/Audio/") + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	// Motorlar gerçek kayıttan (sahip, 28 Aralık 02:46: hesaplanan motorlar geğirme ve 8 bit gibiydi). MAY (motor 6) sahibin sözü olmadan değişmez.
+	USoundBase* S = R.Motor != 6 && Name.StartsWith(TEXT("SW_DV_M")) ? LoadObject<USoundBase>(nullptr, *(TEXT("/Game/Florida/Araclar/Ses/") + Name.Replace(TEXT("SW_DV_"), TEXT("SW_FL_"))), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr;
+	if (!S) { S = LoadObject<USoundBase>(nullptr, *(TEXT("/Game/Aether9/Expedition/Audio/") + Name), nullptr, LOAD_NoWarn | LOAD_Quiet); }
 	if (!S) { UE_LOG(LogA9Car, Warning, TEXT("[A9] EKSIK SES %s"), *Name); return nullptr; }
 	UAudioComponent* C = NewObject<UAudioComponent>(this);
 	C->SetSound(S); C->bAllowSpatialization = false; C->SetupAttachment(Body); C->RegisterComponent(); C->SetVolumeMultiplier(0.001f); C->Play();
@@ -103,6 +105,11 @@ UAudioComponent* AA9Car::Loop(const FString& Name)
 
 void AA9Car::Play(const TCHAR* Name, float Volume, float Pitch) const
 {
+	if (R.Motor != 6 && FCString::Strstr(Name, TEXT("_Kapi")))      // kapı: gerçek kayıt, üç çekimden biri
+	{
+		const int32 Take = FMath::RandRange(1, 3); const FString N = FString(FCString::Strstr(Name, TEXT("KapiKapa")) ? TEXT("SW_MP_KapiKapa") : TEXT("SW_MP_KapiAc")) + (Take > 1 ? FString::Printf(TEXT("_%d"), Take) : FString());
+		if (USoundBase* X = LoadObject<USoundBase>(nullptr, *(TEXT("/Game/Florida/Kamyonet/Ses/") + N), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, X, Volume, Pitch * FMath::FRandRange(1.02f, 1.10f)); return; }
+	}
 	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, Volume, Pitch); }
 }
 
@@ -186,7 +193,7 @@ void AA9Car::Enter(AA9Walker* Who)
 	Who->AttachToComponent(Body, FAttachmentTransformRules::KeepWorldTransform);
 	for (int32 i = 0; i < 8; ++i) { Motor.Add(Loop(FString::Printf(TEXT("SW_DV_M%d_%d_%s"), R.Motor, i / 2, i % 2 ? TEXT("Y") : TEXT("B")))); }
 	Motor.Add(Loop(TEXT("SW_DV_Yol")));
-	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_M%d_Mars"), R.Motor), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S); }
+	if (USoundBase* S = LoadObject<USoundBase>(nullptr, R.Motor != 6 ? TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_Mars") : *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_M%d_Mars"), R.Motor), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S); }
 	UE_LOG(LogA9Car, Display, TEXT("[A9] ARAC %d bindi"), Ride);
 }
 
@@ -216,7 +223,7 @@ bool AA9Car::Leave()
 		W->SetActorHiddenInGame(false); W->SetActorEnableCollision(true);
 		for (UAudioComponent* C : Motor) { if (C) { C->Stop(); C->DestroyComponent(); } }
 		Motor.Reset(); Since = -1.f; Gas = Turn = 0.f;
-		if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_M%d_Dur"), R.Motor), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S); }
+		if (USoundBase* S = LoadObject<USoundBase>(nullptr, R.Motor != 6 ? TEXT("/Game/Florida/Kamyonet/Ses/SW_MP_Dur") : *FString::Printf(TEXT("/Game/Aether9/Expedition/Audio/SW_DV_M%d_Dur"), R.Motor), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S); }
 		PC->SetControlRotation(FRotator(0.0, Yaw.Yaw + LookYaw, 0.0));
 		PC->Possess(W);
 		{ FScopeLock L(&Gate); Order.Gas = Order.Turn = 0.f; Order.bHand = true; Order.bOn = false; }
