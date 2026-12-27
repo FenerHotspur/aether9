@@ -404,7 +404,8 @@ void AA9MotorPool08::TryOut(const TArray<FString>& A, UWorld* W, const TCHAR* Ta
 			{
 				const FVector At = C->GetComponentLocation(); FHitResult Hit; FCollisionQueryParams Q(NAME_None, true, *It);
 				W->LineTraceSingleByChannel(Hit, At + FVector(0, 0, 30), At - FVector(0, 0, 200), ECC_Visibility, Q);
-				UE_LOG(LogA9Mp08, Display, TEXT("[A9] ZEMIN %s teker alti %.1f yuzey %.1f cm: %s / %s"), Tag, At.Z - It->Kit.TyreR, Hit.ImpactPoint.Z, *GetNameSafe(Hit.GetComponent()), Hit.GetComponent() && Cast<UStaticMeshComponent>(Hit.GetComponent()) ? *GetNameSafe(Cast<UStaticMeshComponent>(Hit.GetComponent())->GetStaticMesh()) : TEXT("-"));
+				FString Under; { FCollisionQueryParams Q2 = Q; FHitResult H2 = Hit; for (int32 k = 0; k < 3 && H2.GetComponent(); ++k) { Q2.AddIgnoredComponent(H2.GetComponent()); H2 = FHitResult(); if (W->LineTraceSingleByChannel(H2, At + FVector(0, 0, 30), At - FVector(0, 0, 200), ECC_Visibility, Q2)) { Under += FString::Printf(TEXT(" altta %.1f %s gorunur %d"), H2.ImpactPoint.Z, *GetNameSafe(H2.GetComponent()), H2.GetComponent()->IsVisible() ? 1 : 0); } } }
+				UE_LOG(LogA9Mp08, Display, TEXT("[A9] ZEMIN%s gorunur %d | %s teker alti %.1f yuzey %.1f cm: %s / %s"), *Under, Hit.GetComponent() && Hit.GetComponent()->IsVisible() ? 1 : 0, Tag, At.Z - It->Kit.TyreR, Hit.ImpactPoint.Z, *GetNameSafe(Hit.GetComponent()), Hit.GetComponent() && Cast<UStaticMeshComponent>(Hit.GetComponent()) ? *GetNameSafe(Cast<UStaticMeshComponent>(Hit.GetComponent())->GetStaticMesh()) : TEXT("-"));
 			}
 			return;
 		}

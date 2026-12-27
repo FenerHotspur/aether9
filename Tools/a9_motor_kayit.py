@@ -52,3 +52,10 @@ for m in range(6):
     for i,d in enumerate(AT[m]):
         f=d/60.*SIL[m]/2
         for b,y in(('B',0.),('Y',.7)): yaz(FL+'SW_FL_M%d_%d_%s'%(m,i,b),motor(min(f,190.),TIR if m in(2,4) else GOV if not y else KAM,y,4.),(-27,-25.5,-24,-23)[i]+(3.2 if y else 0))
+# MAY (motor 6; sahip 28 Aralık 02:50: "MAY sesi de 8 bit"): aynı gerçek kayıttan, çekiciden daha yavaş ve tok. Eski ses dosyaları durur; bunlar ayrı addadır.
+MAYE=[(16,-8),(30,4),(60,5),(110,3),(240,-1),(600,-5),(1300,-7),(2600,-11),(5200,-20),(10000,-34),(20000,-48)]
+TIR_,TIR=TIR,MAYE
+for i,(d,y,g) in enumerate(((550,.2,-19.5),(1050,.45,-18),(1650,.7,-17),(2300,.9,-16.5))):
+    for b,k in(('B',.25),('Y',1.)): yaz(FL+'SW_FL_M6_%d_%s'%(i,b),dizel(d*.94,y*k),g-(3. if b=='B' else 0))
+mars(FL+'SW_FL_M6_Mars',MAYE,5.4,26,42,2.0,3.8)
+t=np.arange(int(2.6*SR))/SR;x=suru(np.maximum(26*(1-t/1.9),2.5),MAYE);x/=x[:SR//3].std();x*=np.clip(1.1-t/1.9,0,1)**.8;yaz(FL+'SW_FL_M6_Dur',x[:int(2.1*SR)],-23.5);TIR=TIR_
