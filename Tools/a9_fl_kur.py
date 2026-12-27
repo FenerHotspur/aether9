@@ -111,7 +111,7 @@ def kati(yol):      # gerçek üçgenleri çarpışma olan kopya: asıl varlığ
 def kur2():
     s=ea.spawn_actor_from_class(unreal.DirectionalLight,unreal.Vector(0,0,20000),unreal.Rotator(0.,-56.,35.));c=s.light_component;c.set_mobility(unreal.ComponentMobility.MOVABLE);c.set_intensity(GUNES);c.set_light_color(unreal.LinearColor(1.,.94,.83,1.));s.set_actor_label('Gunes')
     for k,v in dict(dynamic_shadow_distance_movable_light=11000.,dynamic_shadow_cascades=3,cascade_distribution_exponent=3.,contact_shadow_length=.035).items(): c.set_editor_property(k,v)
-    PL='/Engine/BasicShapes/Plane';koy(PL,308.,-492.,-1.2,ad='Deniz',s=400.,mal=MS,carp=False)
+    PL='/Engine/BasicShapes/Plane';dz_=koy(PL,308.,-492.,-1.2,ad='Deniz',s=400.,mal=MS,carp=False);dz_.set_editor_property('is_spatially_loaded',False)      # paketli oyunda deniz görünmüyordu (27 Aralık, v43): dünya bölmesi yüklemiyordu
     M=ESK+'Meshes/'
     import struct;_h=open(KF+AH,'rb').read();yz=lambda x,y:(struct.unpack_from('<H',_h,2*(int(round(y+1500))*2017+int(round(x+700))))[0]-32768)/128.*.15
     for a in ea.get_all_level_actors():      # arazi hep yüklü kalır: uzakta delik açılmaz, basılan yer hep katıdır
