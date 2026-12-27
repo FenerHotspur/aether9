@@ -1353,7 +1353,7 @@ void AA9ExpeditionController::EndWalk()
 
 FString AA9ExpeditionController::WalkDebug(const FString& Command, float A, float B, float C)
 {
-	if (InOpening() && Command != TEXT("acilis") && Command != TEXT("bak")) { EndOpening(); Fade(1.f, 0.f, 0.1f); }      // sınama komutu açılışı keser
+	if (InOpening() && Command != TEXT("acilis") && Command != TEXT("bak")) { EndOpening(); if (IsIndoors()) { PassIndoor(-1); } Fade(1.f, 0.f, 0.1f); }      // sınama komutu açılışı keser
 	if (Command == TEXT("acilis")) { const int32 K = FMath::RoundToInt32(A); if (K == 0) { return OpenText(); } if (K == 20) { UseOpen(); } else if (K == 21) { WalkYaw = B; WalkPitch = C; } else if (K == 22) { Op.Beat = FMath::RoundToInt32(B); Op.For = C; } else { if (K > 1 && K < 8) { Fade(1.f, 0.f, 0.5f); } OpenStep(static_cast<EOpen>(FMath::Clamp(K, 1, 9))); } return OpenText(); }
 	if (Command != TEXT("harita")) { MapFirst = -1.f; OpenMap(false); }      // sınama komutu haritayı kapatır
 	if (Command == TEXT("yuru")) { BeginWalk(true); }
