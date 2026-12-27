@@ -10,12 +10,15 @@ for k in AD.values():
         for l in open(p,encoding='utf-8'):
             d=json.loads(l)
             if d.get('r'): R[(k,d['p'])]=f"{E}/{k}_resim/{d['r']}"
+            elif k=='oyun': R[(k,d['p'])]=E+'/kucuk/'+re.sub(r'[^\w]','_',d['p'][6:])[-150:]+'.png'      # a9.Kucuk ile çizilenler
 W=load_workbook(X,read_only=True)['Envanter'];it=W.iter_rows(values_only=True);B=next(it);o=[]
 i={b:n for n,b in enumerate(B)}
 for r in it:
     p=f"{r[i['Klasör']]}/{r[i['Ad']]}";f=R.get((AD[r[i['Proje']]],p))
     if not f or not os.path.exists(f): continue
-    try: im=Image.open(f).convert('RGB');im.thumbnail((112,112))
+    try:
+        im=Image.open(f).convert('RGB');im.thumbnail((112,112))
+        if f.endswith('.png') and '/kucuk/' not in f: im=Image.merge('RGB',im.split()[::-1])      # Unreal dosya içindeki PNG'yi mavi-kırmızı ters saklar
     except Exception: continue
     b=io.BytesIO();im.save(b,'JPEG',quality=62);o.append([r[i['Ad']],r[i['Tür']],r[i['Klasör']],r[i['Proje']],r[i['Sınıf']],1 if r[i['Korumalı (Ay/Mars)']] else 0,r[i['Çalışma durumu']],r[i['Üçgen']] or 0,r[i['Ölçü (cm)']] or '',base64.b64encode(b.getvalue()).decode()])
 H='''<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aether9 varlık galerisi</title><meta name="claude:search" content="Aether9 oyununun ve iki deposunun resimli varlık listesi: modeller, dokular, malzemeler. Ada, projeye, türe ve sınıfa göre aranır. Resim ızgarası olarak görünür."><style>
