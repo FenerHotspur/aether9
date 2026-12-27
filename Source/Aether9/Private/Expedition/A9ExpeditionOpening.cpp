@@ -179,7 +179,7 @@ void AA9ExpeditionController::EndOpening()
 
 FString AA9ExpeditionController::OpenText() const
 {
-	return FString::Printf(TEXT("ACILIS sahne %d vurus %d sure %.0f sinyal %.2f ay %.1f %.1f canak %.1f %.1f cit %d kahve %d"), static_cast<int32>(Op.Step), Op.Beat, Op.For, Op.Signal, Op.MoonAz, Op.MoonAlt, TrackYaw[0], TrackPitch[0], Op.bFence ? 1 : 0, Op.bCoffee ? 1 : 0);
+	return FString::Printf(TEXT("ACILIS sahne %d vurus %d sure %.0f sinyal %.2f ay %.1f %.1f canak %.1f %.1f cit %d kahve %d, oda %d yer %.2f %.2f arac %d"), static_cast<int32>(Op.Step), Op.Beat, Op.For, Op.Signal, Op.MoonAz, Op.MoonAlt, TrackYaw[0], TrackPitch[0], Op.bFence ? 1 : 0, Op.bCoffee ? 1 : 0, WhichRoom(), InTunnelFrame(WalkAt).Y - 2318.5, 47.25 - InTunnelFrame(WalkAt).X, bDriving ? 1 : 0);
 }
 
 void AA9ExpeditionController::TickOpening(float Dt)
