@@ -16,7 +16,7 @@ S=lambda x,z:((x-450)*4,(z-400)*4);O=lambda x,z:((x-60)*4,(z-430)*4);AR=lambda x
 yan=kap(yan,[[S(652,540),S(700,540),S(700,560),S(672,560),S(652,602),S(638,602),S(638,572)],[S(668,476),S(690,476),S(690,552),S(668,552)]])
 ark=kap(ark,[[AR(1558,440),AR(1642,440),AR(1642,650),AR(1558,650)]],9)
 def parlak(t,taban,ek=0): l=cv2.cvtColor(np.clip(t,0,255).astype('uint8'),cv2.COLOR_BGR2HSV).astype('f');pas=np.clip((l[...,1]-60)/70,0,1)*(l[...,0]<24);return taban+ek*(1-l[...,2]/255)+90*pas
-a=parlak(yan,96,30);tx0,tx1=int((795-450)*4),int((1370-450)*4);a[int(56*4):int(196*4),tx0:tx1]-=36;koy('yan',yan,0,0,a);koy('on',on,0,1684,parlak(on,92,40));koy('ark',ark,1444,1684,parlak(ark,80,40))
+on=kap(on,[[O(124,578),O(142,578),O(142,599),O(124,599)],[O(336,578),O(356,578),O(356,600),O(336,600)]]);a=parlak(yan,96,30);tx0,tx1=int((795-450)*4),int((1370-450)*4);a[int(56*4):int(196*4),tx0:tx1]-=36;koy('yan',yan,0,0,a);koy('on',on,0,1684,parlak(on,92,40));koy('ark',ark,1444,1684,parlak(ark,80,40))
 # ---- arkada kalan boyanın sentezi: kapının düz boyası, sonra yumuşak kir
 def sen(kay,h,w,kir=.10):
     q=kay.reshape(-1,3).astype('f');o=np.median(q,0);t=o[None,None]*(1+.030*g(h,w,70)+.018*g(h,w,11)+.012*g(h,w,1.3))[...,None];k=np.clip(g(h,w,34)*.5+g(h,w,4)*.35-.75,0,1)[...,None]*kir*4;t=t*(1-k*.5)+np.float32((74,96,112))*k*.5;p=(g(h,w,1.2)+.7*g(h,w,6))>3.25;t[p]=np.float32((52,72,108));return t,np.where(p,215,104+8*g(h,w,20))
@@ -248,19 +248,26 @@ for s in(1,-1):
     im=Image.new('L',(W3*2,H3*2),0);d=ImageDraw.Draw(im);firca(d,W3,H3);m=np.asarray(im.resize((W3,H3),Image.LANCZOS)).astype('f')/255;m=(m*np.clip(1-.6*(g(H3,W3,1.6)>1.55),0,1)*.90)[...,None]
     koy('ad%d'%s,q*(1-m)+np.float32((92,52,34))*m,1132+(s<0)*604,3672,np.full((H3,W3),104));AD[s]=(cx,cz,gw,gh);nes('ad%d'%s,[(cx+gw/2*a_,s*.9604,cz+gh/2*b_) for a_,b_ in((-1,-1),(1,-1),(1,1),(-1,1))],[(0,1,2,3)],'ad%d'%s)
 
+exec(open(R+'Tools/a9_may_ic.py',encoding='utf-8').read())
+DIS_N=len(PAR);ic_kur();DR=direksiyon();VT=vites()
 # ================================================= UV
 def iz(ad,c):
     if ad=='yan': return bol2('yan',(565.5-c.x*PX-450)*4,(807.5-c.z*PX-400)*4)
     if ad=='on': return bol2('on',(240+c.y*PX-60)*4,(807.5-c.z*PX-430)*4)
     return bol2('ark',(1612.3-c.y*PX-1440)*4,(807.5-c.z*PX-400)*4)
 bol2=lambda ad,u,v:(lambda x,y,w,h:((x+min(max(u,2),w-2))/N,1-(y+min(max(v,2),h-2))/N))(*Y[ad])
-MT=bpy.data.materials.new('DV_May');CM=bpy.data.materials.new('DV_Cam');bpy.ops.object.select_all(action='DESELECT')
+MT=bpy.data.materials.new('DV_May');IC=bpy.data.materials.new('DV_MayIc');CM=bpy.data.materials.new('DV_Cam');bpy.ops.object.select_all(action='DESELECT')
 for o in PAR:
     me=o.data;l=me.uv_layers.new(name='UV0');r_=o['renk'];bb=[min(v.co[i] for v in me.vertices) for i in range(3)],[max(v.co[i] for v in me.vertices) for i in range(3)]
+    if r_[:2]=='i_':
+        h=HI.get(o.name);d_=[max(bb[1][q]-bb[0][q],1e-4) for q in range(3)]
+        for f in me.polygons:
+            for i in f.loop_indices: c=me.vertices[me.loops[i].vertex_index].co;a_=[(c[q]-bb[0][q])/d_[q] for q in range(3)];l.data[i].uv=ibol(*h(c,f.normal)) if h else ibol(r_,a_[0] if abs(f.normal.x)<.7 else a_[1],a_[2] if abs(f.normal.z)<.7 else a_[1])
+        me.materials.clear();me.materials.append(IC);continue
     for f in me.polygons:
-        n=f.normal;m=f.center;ic=o is KAB and (abs(m.y)<wo_(max(m.z,1.9))-.024 if m.z>1.75 else abs(m.y)<.93) and m.z<2.60 and -1.69<m.x<-.60 and (m.y*n.y<.0 or m.z<1.0)
+        n=f.normal;m=f.center;ic=o is KAB and (m.x+1.15)*n.x*.9+m.y*n.y+(m.z-1.85)*n.z<0 and m.z>1.0
         if r_=='boya': k='yan' if abs(n.y)>.52 else 'on' if n.x>.45 and m.x>-.9 else 'boya'
-        if r_=='boya' and abs(m.y)>.5 and .30<m.x<.67 and n.x>.12 and 1.38<m.z<1.90 and o.name[:1]=='g': k='on'
+        if r_=='boya' and abs(m.y)>.5 and .30<m.x<.67 and n.x>.12 and 1.38<m.z<1.90 and o.name[:1]=='g': k='on' if n.x>.50 else 'boya'
         if r_=='boya': pass
         elif r_=='depo': k='ark' if n.x<-.30 and m.x<-5 else 'alu' if abs(n.x)>.5 or abs(n.y)<.42 else 'yan'
         elif r_=='arkaz': k='ark' if n.x<-.5 else 'sac'
@@ -282,19 +289,41 @@ for o in PAR:
             l.data[i].uv=w
     me.materials.clear();me.materials.append(CM if o in CAMLAR else MT)
 cv2.imwrite(K+'T_DV_May.png',A)
+MX=__import__('mathutils').Matrix
+def keskin(o,a_=.62):
+    for f in o.data.polygons: f.use_smooth=True
+    b=bmesh.new();b.from_mesh(o.data);[e.__setattr__('smooth',e.calc_face_angle(0)<a_) for e in b.edges];b.to_mesh(o.data);b.free()
+def fbx(o,ad): bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.export_scene.fbx(filepath=K+ad+'.fbx',use_selection=True,axis_forward='-Y',axis_up='Z',global_scale=.01,apply_unit_scale=False,apply_scale_options='FBX_SCALE_NONE',mesh_smooth_type='FACE',bake_anim=False,path_mode='STRIP')
+def birlik(L,ad,suz=None,yaz=True):
+    C=[]
+    for o in L:
+        k=o.copy();k.data=o.data.copy();sc.collection.objects.link(k)
+        if suz: b=bmesh.new();b.from_mesh(k.data);bmesh.ops.delete(b,geom=[f for f in b.faces if suz(f.calc_center_median(),o)],context='FACES');b.to_mesh(k.data);b.free()
+        if len(k.data.polygons): C.append(k)
+        else: bpy.data.objects.remove(k)
+    bpy.ops.object.select_all(action='DESELECT');[k.select_set(True) for k in C];bpy.context.view_layer.objects.active=C[0];bpy.ops.object.join();k=bpy.context.object;k.name=k.data.name=ad;keskin(k);print(ad,'üçgen',sum(len(p.vertices)-2 for p in k.data.polygons),[m.name for m in k.data.materials])
+    k.data.transform(MX.Scale(100,4))
+    if yaz: fbx(k,ad)
+    bpy.data.objects.remove(k)
+birlik(DR,'SM_DV_Direksiyon9');birlik(VT,'SM_DV_Vites9')
+for o in DR: o.data.transform(MX.Translation((-.90,.405,1.777))@MX.Rotation(math.radians(28),4,'Y'))
+for o in VT: o.data.transform(MX.Translation((-.90,0,1.21)))
+TEK=set(id(o) for o in DR+VT)
+birlik([o for o in PAR if o not in CAMLAR and id(o) not in TEK and o['renk'] not in('lastik','LtekO','LtekA','jant')],'SM_DV_Kabin9',lambda c,o:c.x<-1.80 or (c.z<.95 and o['renk'][:2]!='i_'))
 bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in PAR];bpy.context.view_layer.objects.active=PAR[0];bpy.ops.object.join();o=bpy.context.object;o.name=o.data.name='SM_DV_May'
 for f in o.data.polygons: f.use_smooth=True
 b=bmesh.new();b.from_mesh(o.data);[e.__setattr__('smooth',e.calc_face_angle(0)<.62) for e in b.edges];b.to_mesh(o.data);b.free()
 print('üçgen',sum(len(p.vertices)-2 for p in o.data.polygons),[tuple(round(c,2) for c in o.bound_box[i]) for i in(0,6)])
 if 'bak' in sys.argv:
     from mathutils import Vector
-    im=bpy.data.images.load(K+'T_DV_May.png');im.alpha_mode='CHANNEL_PACKED';MT.use_nodes=True;t=MT.node_tree;p=t.nodes['Principled BSDF'];x=t.nodes.new('ShaderNodeTexImage');x.image=im;t.links.new(x.outputs[0],p.inputs[0]);t.links.new(x.outputs[1],p.inputs['Roughness']);CM.use_nodes=True;q_=CM.node_tree.nodes['Principled BSDF'];q_.inputs['Base Color'].default_value=(.03,.04,.045,1);q_.inputs['Alpha'].default_value=.55;q_.inputs['Roughness'].default_value=.05
+    im=bpy.data.images.load(K+'T_DV_May.png');im.alpha_mode='CHANNEL_PACKED';MT.use_nodes=True;t=MT.node_tree;p=t.nodes['Principled BSDF'];x=t.nodes.new('ShaderNodeTexImage');x.image=im;t.links.new(x.outputs[0],p.inputs[0]);t.links.new(x.outputs[1],p.inputs['Roughness']);im2=bpy.data.images.load(K+'T_DV_MayIc.png');im2.alpha_mode='CHANNEL_PACKED';IC.use_nodes=True;t=IC.node_tree;p2=t.nodes['Principled BSDF'];x=t.nodes.new('ShaderNodeTexImage');x.image=im2;t.links.new(x.outputs[0],p2.inputs[0]);t.links.new(x.outputs[1],p2.inputs['Roughness']);CM.use_nodes=True;q_=CM.node_tree.nodes['Principled BSDF'];q_.inputs['Base Color'].default_value=(.03,.04,.045,1);q_.inputs['Alpha'].default_value=.18;q_.inputs['Roughness'].default_value=.05
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.8,.82,.85,1);w.node_tree.nodes['Background'].inputs[1].default_value=.85
     L_=bpy.data.lights.new('s','SUN');L_.energy=2.2;L_.angle=.1;lo=bpy.data.objects.new('s',L_);sc.collection.objects.link(lo);lo.rotation_euler=(.65,.25,.6)
     bpy.ops.mesh.primitive_plane_add(size=80);z=bpy.context.object;zm=bpy.data.materials.new('z');zm.use_nodes=True;zm.node_tree.nodes['Principled BSDF'].inputs[0].default_value=(.62,.62,.61,1);z.data.materials.append(zm)
     c=bpy.data.cameras.new('c');q=bpy.data.objects.new('c',c);sc.collection.objects.link(q);sc.camera=q;c.clip_start=.05
-    sc.render.engine='CYCLES';sc.cycles.samples=16;sc.cycles.use_denoising=True;sc.render.resolution_x=1200;sc.render.resolution_y=620;sc.view_settings.view_transform='Standard';S_=[]
-    for i,(e,h_,mm) in enumerate((((5.6,-6.2,2.0),(-2.6,0,1.35),42),((-2.75,12.5,1.45),(-2.75,0,1.45),52),((8.5,0,1.6),(0,0,1.45),60),((-1.4,4.0,1.6),(-2.2,1.0,1.15),40),((-10.5,4.2,2.6),(-3.6,0,1.4),42))):
+    sc.render.engine='CYCLES';sc.cycles.samples=20 if 'ic' in sys.argv else 16;sc.cycles.use_denoising=True;sc.render.resolution_x=1200;sc.render.resolution_y=620;sc.view_settings.view_transform='Standard';S_=[]
+    for i,(e,h_,mm) in enumerate((((5.6,-6.2,2.0),(-2.6,0,1.35),42),((-2.75,12.5,1.45),(-2.75,0,1.45),52),((8.5,0,1.6),(0,0,1.45),60),((-1.4,4.0,1.6),(-2.2,1.0,1.15),40),((-10.5,4.2,2.6),(-3.6,0,1.4),42),((-1.26,.405,2.24),(-.55,.30,1.98),17),((-1.45,.62,2.30),(-.75,-.25,1.50),15))):
+        if 'ic' in sys.argv and i<5: continue
         q.location=e;q.rotation_euler=(Vector(h_)-Vector(e)).to_track_quat('-Z','Y').to_euler();c.lens=mm;sc.render.filepath='/tmp/x/_m%d.png'%i;bpy.ops.render.render(write_still=True)
     print('resimler /tmp/x/_m*.png');sys.exit()
 o.data.transform(__import__('mathutils').Matrix.Scale(100,4));bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o

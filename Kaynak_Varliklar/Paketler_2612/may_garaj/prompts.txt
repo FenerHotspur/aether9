@@ -1,0 +1,14 @@
+AETHER9 — 1960s FLORIDA TANKER TRUCK GARAGE MANIFEST
+Archive: Aether9_Florida_1960s_Tanker_Garage_Ref.zip
+Date: 2026-12-27
+Status: REFERENCE_CONCEPT_ONLY
+
+Contents:
+1. A9_ARCH_GARAGE_01_1960s_Florida_Tanker_Garage_Sheet.jpg (1344x756)
+2. PROMPTS.txt
+3. MANIFEST.txt
+
+QC Notes:
+- Completely text-free, logo-free, no vehicles, no people, no modern LEDs.
+- Blank wooden sign board and blank notebook pages ready for clean vector SVG decals if needed.
+- Target Hardware: AMD Radeon RX 560X (4 GB VRAM, UE5 without Nanite/Lumen).
