@@ -25,7 +25,7 @@ sys.argv=['x','/tmp/cs/'+AD,R0+'Kaynak_Varliklar/Ekip/Beden','X'];exec(KAY[:KAY.
 g3=lambda a:oku(FB+'%s_tal_nrw_%s.fbx'%(CI,a),'LOD1')
 def adlar(a):      # malzeme adları: oku() vermez, dosyadan yeniden okunur
     e=set(bpy.data.objects);bpy.ops.import_scene.fbx(filepath=FB+'%s_tal_nrw_%s.fbx'%(CI,a),use_anim=False);y=set(bpy.data.objects)-e;o=[o for o in y if o.type=='MESH' and 'LOD1' in o.name][0];L=[m.name.split('.')[0] for m in o.data.materials];[bpy.data.objects.remove(x) for x in y];return L
-d=json.load(open(PN+YZ+'_nrw_FaceMesh_LOD2.json'));B_=d['B'];P_=np.array(d['P'])*[1,-1,1];yuz=dict(P=P_,T=np.array(d['T'])[:,::-1],UV=np.array(d['UV'])[:,::-1]*[1,-1]+[0,1],N=None,mi=np.array(d['mi']),W=[{B_[i][0]:g for i,g in w if g>.001} for w in d['W']],B={b[0]:(np.array([b[2],-b[3],b[4]]),B_[b[1]][0] if b[1]>=0 else None) for b in B_})
+d=json.load(open(PN+YZ+'_nrw_FaceMesh_LOD2.json'));B_=d['B'];P_=np.array(d['P'])*[1,-1,1];yuz=dict(P=P_,T=np.array(d['T']),UV=np.array(d['UV'])*[1,-1]+[0,1],N=None,mi=np.array(d['mi']),W=[{B_[i][0]:g for i,g in w if g>.001} for w in d['W']],B={b[0]:(np.array([b[2],-b[3],b[4]]),B_[b[1]][0] if b[1]>=0 else None) for b in B_})
 bed=g3('body');ust,alt,ayak=[g3(a) for a in(UST,ALT,AYAK)];giy,tam=ust,None
 if np.abs(ayak['P']).max()>500: ayak['P']=ayak['P']/100.      # oku() 10 cm'den alçak modeli metre sanır
 i=KAY.index('KEM = dict(yuz');j=KAY.index('for a in [q for q in (yuz, bed, giy, tam)');PRE=KAY[i:j]

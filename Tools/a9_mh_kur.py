@@ -6,7 +6,7 @@ exec(_e.split("@adim('Dunya malzemeleri')")[0])
 def kaydet(): json.dump(R,open(P+'Saved/A9_MH_Kur.json','w',encoding='utf-8'),ensure_ascii=False,indent=1,default=str)
 G='/Game/Aether9/Crew/';KI=P+'Kaynak_Varliklar/Ekip/Beden/';T=unreal.TextureCompressionSettings;MEL=unreal.MaterialEditingLibrary;AT=unreal.AssetToolsHelpers.get_asset_tools()
 unreal.SystemLibrary.execute_console_command(None,'Interchange.FeatureFlags.Import.FBX 0')
-KISI=sorted(f[3:-4] for f in os.listdir(KI+'Modeller') if f.endswith('.fbx'));YENI=[k for k in KISI if not eal.does_asset_exist(G+'Meshes/SK_'+k)];HEP=os.path.exists(P+'Saved/A9_MH_Hepsi.txt') or not YENI
+KISI=sorted(f[3:-4] for f in os.listdir(KI+'Modeller') if f.endswith('.fbx'));BIR=P+'Saved/A9_MH_Yeni.txt';ISTE=open(BIR).read().split() if os.path.exists(BIR) else [];YENI=[k for k in KISI if k in ISTE or not eal.does_asset_exist(G+'Meshes/SK_'+k)];HEP=os.path.exists(P+'Saved/A9_MH_Hepsi.txt') or not YENI
 if not HEP: KISI=sorted(set(YENI)|{'A9_63'})                                                      # yeni gelen varsa yalnız o alınır, malzemelere dokunulmaz
 R['kisi']=KISI;YAKIN=[k for k in KISI if k in('A9_63',)]
 @adim('Dokular')
@@ -71,4 +71,5 @@ def _():
                 MEL.set_material_instance_texture_parameter_value(mi,'Maske',eal.load_asset(G+'Textures/T_%s_%s'%(ad,y)));MEL.set_material_instance_vector_parameter_value(mi,'Renk',unreal.LinearColor(*([.012,.008,.006] if y=='Kirpik' else RENK.get(ad,[.02,.012,.008])),1))
             MEL.update_material_instance(mi);eal.save_loaded_asset(mi);q=unreal.SkeletalMaterial();s.set_editor_property('material_interface',mi);Y.append(s);R.setdefault('yuva',{}).setdefault(ad,[]).append(y)
         x.set_editor_property('materials',Y);eal.save_loaded_asset(x);b=x.get_bounds();R.setdefault('kutu',{})[ad]=[round(v,1) for v in(b.origin.x,b.origin.y,b.origin.z,b.box_extent.x,b.box_extent.y,b.box_extent.z)]
+if ISTE: os.remove(BIR)      # yeniden alınması istenenler alındı
 R['bitti']=True;kaydet()
