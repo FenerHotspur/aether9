@@ -1,4 +1,4 @@
-# Gazeteler: Content/Data/Media/gazete.txt -> resimler (Content/Data/Media/gz_*.img), masada duran kâğıt SM_MD_Gazete_<0-4>.fbx ve T_MD_Gazete.png.  python3 Tools/a9_md_gazete.py
+# Gazeteler: Content/Data/Media/gazete.txt -> resimler (Content/Data/Media/gz_*.img), masada duran kâğıt SM_MD_Gazete_<0-5>.fbx ve T_MD_Gazete.png.  python3 Tools/a9_md_gazete.py
 # Resimler bizimdir ya da çizimdir; gerçek arşiv fotoğrafı değildir ve hiçbirinde gerçek bir kişinin yüzü yoktur.
 import bpy,cv2,math,os,numpy as np
 from PIL import Image,ImageDraw,ImageFont
