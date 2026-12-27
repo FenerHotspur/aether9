@@ -1131,7 +1131,7 @@ void AA9ExpeditionController::PoseTractor(double Steer)
 bool AA9ExpeditionController::WalkFree(const FVector& P) const { return Allowed(P, LiftSide); }
 bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 0; }
 bool AA9ExpeditionController::NearBike() const { return bWalk && LiftSide < -1 && !bDriving && !bCrane && AtBike(ToTunnel(WalkAt)); }
-bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::Walled(L.X, L.Y, 0.20) && !A9Base::Walled(BikeNow.X, BikeNow.Y, 0.20) && !A9Base::Walled(MotoNow.X, MotoNow.Y, 0.20)) { return false; } if (A9Base::InHome(L.X, L.Y)) { return A9Base::HomeFree(L.X, L.Y, 0.25) && !InAnyRide(L, 0.22) && TrafficAt(L, 0.20) == INDEX_NONE; } if (A9Base::InTrail(L.X, L.Y)) { return A9Base::TrailFree(L.X, L.Y, 0.25); } if (A9Base::InRail(L.X, L.Y)) { return A9Base::RailFree(L.X, L.Y, 0.25); } if (A9Base::InSilo(L.X, L.Y)) { return A9Base::SiloFree(L.X, L.Y, 0.25) && A9Base::SiloUp(L.X, L.Y) < A9Base::SiloFloor + 0.12; } return L.X > 1.2 && (InYard(L) || (A9Base::InField(L.X, L.Y) && A9Base::FieldFree(L.X, L.Y, 0.25)) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
+bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::Walled(L.X, L.Y, 0.20) && !A9Base::Walled(BikeNow.X, BikeNow.Y, 0.20) && !A9Base::Walled(MotoNow.X, MotoNow.Y, 0.20)) { return false; } if (A9Base::InHome(L.X, L.Y)) { return A9Base::HomeFree(L.X, L.Y, 0.25) && !InAnyRide(L, 0.22) && TrafficAt(L, 0.20) == INDEX_NONE; } if (A9Base::InTrail(L.X, L.Y)) { return A9Base::TrailFree(L.X, L.Y, 0.25); } if (A9Base::InRail(L.X, L.Y)) { return A9Base::RailFree(L.X, L.Y, 0.25); } if (A9Base::InSilo(L.X, L.Y)) { return A9Base::SiloFree(L.X, L.Y, 0.25) && A9Base::SiloUp(L.X, L.Y) < A9Base::SiloFloor + 0.12; } return (L.X > 1.2 || A9Base::InField(L.X, L.Y)) && (InYard(L) || (A9Base::InField(L.X, L.Y) && A9Base::FieldFree(L.X, L.Y, 0.25)) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
 FVector AA9ExpeditionController::InTunnelFrame(const FVector& P) const { return ToTunnel(P); }
 FVector AA9ExpeditionController::FromTunnelFrame(const FVector& L) { return FromTunnel(L); }
 FVector AA9ExpeditionController::AtTunnel(const FVector& L) const { FVector P = FromTunnel(L); P.Z = Mouth.Z + GroundAt(P); return P; }
@@ -1624,6 +1624,14 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	if (!PC) { return; }
 	WalkTime += Dt;
+	{
+		// Batı kırından SILO-4'ün üstüne yürüyen, silonun içinde sayılmaz; siloya ancak bir yerden varılarak girilir.
+		static FVector2D Was(0.0, 0.0);
+		const FVector2D Now(ToTunnel(WalkAt));
+		if (FVector2D::Distance(Was, Now) > 12.0) { A9Base::OverSilo() = false; }
+		if (LiftSide < -1 && !A9Base::InSilo(Now.X, Now.Y) && A9Base::InField(Now.X, Now.Y)) { A9Base::OverSilo() = Now.X < -72.0; }
+		Was = Now;
+	}
 	TickCargo(Dt);
 	TickChain(Dt, LiftSide < -1 && !IsMenuUp() && NearChain() && NearYard() < 0 && (PC->IsInputKeyDown(EKeys::E) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Left) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
 	TickWeld(Dt);

@@ -73,6 +73,7 @@ namespace A9Base
 	/** Tekerleğin altındaki yolun yüksekliği (arazi, döşeme, bordür, çukur, taş, pürüz) ve cinsi (A9ExpeditionBike.cpp). */
 	double BikeRoad(double X, double Y, int32& Kind);
 	bool InSilo(double X, double Y);
+	bool& OverSilo();
 	double SiloUp(double X, double Y);
 	bool SiloFree(double X, double Y, double Grow);
 	/** Yürüyenin silo zemininden yüksekliği, m (0 zemin, 4,3 ve 9 balkonlar). Üst üste duran yüzeylerden hangisinde olduğunu söyler. */

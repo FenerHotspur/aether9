@@ -18,9 +18,17 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Field, Log, All);
 
 namespace
 {
-	constexpr double FieldX = 4.0, FieldY = -300.0, FieldCell = 0.25;
-	constexpr int32 FieldNX = 697, FieldNY = 494, FieldFine = 4, FieldW = (FieldNX - 1) * FieldFine, FieldH = (FieldNY - 1) * FieldFine;      // x 4..700, y -300..193
-	constexpr int32 FieldHigh = FieldNX * FieldNY * 2, FieldNeed = FieldHigh + (FieldW * FieldH + 7) / 8;
+	constexpr double FieldCell = 0.25;
+	constexpr int32 FieldFine = 4;
+	// Eski üssün dört yanı açık kırdır (sahibin kararı, 27 Aralık 2026 23:13: "eski bir şehir olarak kalsın, ama oradaki görünmez duvarlar kalksın").
+	// Dosyanın boyu hangi ölçüyle tarandığını söyler: dar (x 4..700, y -300..193) ya da geniş (x -520..999, y -900..193).
+	double FieldX = 4.0, FieldY = -300.0;
+	int32 FieldNX = 697, FieldNY = 494, FieldW = 0, FieldH = 0, FieldHigh = 0, FieldNeed = 0;
+	void FieldSize(bool bWide)
+	{
+		FieldX = bWide ? -520.0 : 4.0; FieldY = bWide ? -900.0 : -300.0; FieldNX = bWide ? 1520 : 697; FieldNY = bWide ? 1094 : 494;
+		FieldW = (FieldNX - 1) * FieldFine; FieldH = (FieldNY - 1) * FieldFine; FieldHigh = FieldNX * FieldNY * 2; FieldNeed = FieldHigh + (FieldW * FieldH + 7) / 8;
+	}
 	TArray<uint8> FieldData;
 	bool bFieldRead = false;
 
@@ -30,11 +38,12 @@ namespace
 		{
 			bFieldRead = true;
 			const FString File = FPaths::ProjectContentDir() / TEXT("Data/A9_Rampa.bin");
-			if (!FFileHelper::LoadFileToArray(FieldData, *File, FILEREAD_Silent)) { UE_LOG(LogA9Field, Error, TEXT("[A9] EKSIK DOSYA: %s"), *File); }
-			else if (FieldData.Num() != FieldNeed) { UE_LOG(LogA9Field, Error, TEXT("[A9] rampa arazisi bozuk: %d bayt, beklenen %d"), FieldData.Num(), FieldNeed); FieldData.Reset(); }
-			else { UE_LOG(LogA9Field, Display, TEXT("[A9] rampa arazisi okundu, %d bayt"), FieldNeed); }
+			if (!FFileHelper::LoadFileToArray(FieldData, *File, FILEREAD_Silent)) { FieldData.Reset(); UE_LOG(LogA9Field, Error, TEXT("[A9] EKSIK DOSYA: %s"), *File); }
+			else if (FieldSize(true); FieldData.Num() != FieldNeed) { FieldSize(false); }
+			if (FieldData.Num() && FieldData.Num() != FieldNeed) { UE_LOG(LogA9Field, Error, TEXT("[A9] rampa arazisi bozuk: %d bayt, beklenen %d"), FieldData.Num(), FieldNeed); FieldData.Reset(); }
+			else if (FieldData.Num()) { UE_LOG(LogA9Field, Display, TEXT("[A9] rampa arazisi okundu, %d bayt"), FieldNeed); }
 		}
-		return FieldData.Num() == FieldNeed;
+		return FieldNeed > 0 && FieldData.Num() == FieldNeed;
 	}
 	double FieldNode(int32 i, int32 j) { const int32 K = (j * FieldNX + i) * 2; return static_cast<int16>(FieldData[K] | (FieldData[K + 1] << 8)) * 0.01; }
 	double FieldAt(double X, double Y)
@@ -48,9 +57,11 @@ namespace
 /** Üssün, gölün ve kasaba bölgesinin dışında kalan arazi. Harita yoksa boştur. */
 bool A9Base::InField(double X, double Y)
 {
-	if (X < FieldX || X >= FieldX + FieldNX - 1.0 || Y <= FieldY || Y >= 192.5) { return false; }
-	if ((X < (Y > 50.0 ? 172.0 : 135.6) && Y > -73.0) || ByLake(X, Y)) { return false; }
-	return FieldReady();
+	if (!FieldReady() || X < FieldX || X >= FieldX + FieldNX - 1.0 || Y <= FieldY || Y >= 192.5) { return false; }
+	if (X < 4.0 && X > -70.0 && FMath::Abs(Y) < 9.0) { return false; }      // çıkış tüneli ve brifing odası: tepenin altı
+	if (InSilo(X, Y)) { return false; }
+	if ((X >= 4.0 && X < (Y > 50.0 ? 172.0 : 135.6) && Y > -73.0) || ByLake(X, Y)) { return false; }
+	return true;
 }
 
 double A9Base::FieldUp(double X, double Y) { return FieldAt(X, Y); }
@@ -84,6 +95,7 @@ namespace
 		const UStaticMeshComponent* Axis = nullptr;
 		for (TObjectIterator<UStaticMeshComponent> It; It && !Axis; ++It) { if (It->GetWorld() == World && It->IsRegistered() && It->GetStaticMesh() && It->GetStaticMesh()->GetName() == TEXT("SM_TN_Tunel")) { Axis = *It; } }
 		if (!Axis) { UE_LOG(LogA9Field, Error, TEXT("[A9] RAMPA TARAMASI: tünel yok")); return; }
+		FieldData.Reset(); bFieldRead = true; FieldSize(true);      // tarama hep geniş ölçüyledir
 		const FTransform AxisAt = Axis->GetComponentTransform();
 		auto ToBase = [&AxisAt](const FVector& W) { const FVector L = AxisAt.InverseTransformPosition(W) * 0.01; return FVector(L.X, -L.Y, L.Z); };
 		const double X1 = FieldX + FieldNX - 1.0, Y1 = FieldY + FieldNY - 1.0;

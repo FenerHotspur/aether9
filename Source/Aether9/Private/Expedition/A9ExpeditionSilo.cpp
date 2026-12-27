@@ -98,7 +98,9 @@ namespace
 namespace A9Base
 {
 	double& SiloHigh() { return SiloHighNow; }
-	bool InSilo(double X, double Y) { const double L = X - SiloAt.X, W = Y - SiloAt.Y; return L > -23.0 && L < TubeX + TubeLong + 2.0 && FMath::Abs(W) < 23.0; }
+	/** Oyuncu SILO-4'ün üstündeki kırda mı: silo yerin 23,5 m altındadır, aynı X ve Y iki katta da vardır. */
+	bool& OverSilo() { static bool bOver = false; return bOver; }
+	bool InSilo(double X, double Y) { if (OverSilo()) { return false; } const double L = X - SiloAt.X, W = Y - SiloAt.Y; return L > -23.0 && L < TubeX + TubeLong + 2.0 && FMath::Abs(W) < 23.0; }
 	double SiloUp(double X, double Y)
 	{
 		const double L = X - SiloAt.X, W = FMath::Abs(Y - SiloAt.Y);
