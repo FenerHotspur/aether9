@@ -184,6 +184,37 @@ void AA9ExpeditionController::TickPaint(float Dt)
 		if (ToMay < 45.0) { for (const TObjectPtr<UMaterialInstanceDynamic>& D : PaintSkin) { if (D) { D->SetForceMipLevelsToBeResident(false, false, 3.f, 0, true); } } }      // yanına varınca bulanık karşılamaz
 	}
 
+	// ---- pişmiş ışık kamyonu bilmez: garajda dururken altına yumuşak gölge serilir, yoksa havada duruyor gibi görünür
+	{
+		static TWeakObjectPtr<UStaticMeshComponent> Under;
+		const UStaticMeshComponent* Hull = nullptr; double Big = 0.0;
+		for (const TObjectPtr<UMaterialInstanceDynamic>& D : PaintSkin)
+		{
+			const UStaticMeshComponent* C = D ? Cast<UStaticMeshComponent>(D->GetOuter()) : nullptr;
+			if (C && C->GetStaticMesh() && C->GetStaticMesh()->GetBounds().SphereRadius > Big) { Big = C->GetStaticMesh()->GetBounds().SphereRadius; Hull = C; }
+		}
+		const bool bIn = Hull && A9Base::InMayGarage(Truck.X, Truck.Y - 2.0);
+		if (bIn && !Under.IsValid())
+		{
+			UMaterialInterface* Y = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Aether9/EarthSide/Materials/M_TN_Golge.M_TN_Golge"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+			UStaticMeshComponent* C = Y ? AddMesh(TEXT("/Engine/BasicShapes/Plane"), Tunnel, FTransform::Identity, false) : nullptr;
+			if (C) { C->SetMaterial(0, Y); C->SetCastShadow(false); Under = C; } else { UE_LOG(LogA9Paint, Error, TEXT("[A9] EKSIK MODEL: M_TN_Golge")); }
+		}
+		if (Under.IsValid())
+		{
+			Under->SetVisibility(bIn);
+			if (bIn)
+			{
+				const FBox Box = Hull->GetStaticMesh()->GetBoundingBox();
+				const FVector Mid = Hull->GetComponentTransform().TransformPosition(FVector(Box.GetCenter().X, Box.GetCenter().Y, 0.0));
+				const FVector L = Tunnel->GetComponentTransform().InverseTransformPosition(Mid);
+				Under->SetRelativeLocation(FVector(L.X, L.Y, (A9Base::GroundUp(Truck.X, Truck.Y) + 0.012) * 100.0));
+				Under->SetWorldRotation(Hull->GetComponentQuat());
+				Under->SetWorldScale3D(FVector(Box.GetSize().X * 0.0115, Box.GetSize().Y * 0.0125, 1.0));
+			}
+		}
+	}
+
 	// ---- eşya: üç yeni teneke, zımpara, tezgâhtaki ya da eldeki tabanca, kabındaki renk
 	if (PaintPart.Num() == 0)
 	{
@@ -208,7 +239,7 @@ void AA9ExpeditionController::TickPaint(float Dt)
 	const FTransform& Frame = Tunnel->GetComponentTransform();
 	const FVector EyeW = Camera->GetComponentLocation(), Fwd = Camera->GetForwardVector(), Right = Camera->GetRightVector(), Up = Camera->GetUpVector();
 	const bool bSand = Pt.Tool == Sander;
-	const FVector MuzzleW = EyeW + Fwd * 46.0 + Right * 13.0 - Up * 13.0;
+	const FVector MuzzleW = EyeW + Fwd * 58.0 + Right * 13.0 - Up * 6.5;
 	double Reach = 9.0;
 	if (Pt.Flow > 0.05f)
 	{
@@ -312,7 +343,7 @@ void AA9ExpeditionController::TickPaint(float Dt)
 		const FVector RestAt = PaintUe(FVector(ItemAt[7].X, ItemAt[7].Y, BenchTop + 0.045));
 		const bool bGun = Pt.Tool >= 0 && Pt.Tool < Colours;
 		const FVector Sway = Right * FMath::Sin(Clock * 1.2) * 0.3 + Up * FMath::Sin(Clock * 1.7 + 0.6) * 0.25;
-		const FQuat Hold = FRotationMatrix::MakeFromXZ((Fwd * 100.0 - Right * 13.0 + Up * 13.0).GetSafeNormal(), Up).ToQuat();
+		const FQuat Hold = FRotationMatrix::MakeFromXZ((Fwd * 100.0 - Right * 34.0 + Up * 12.5).GetSafeNormal(), Up).ToQuat();
 		for (int32 i = 4; i < PaintPart.Num(); ++i)
 		{
 			UStaticMeshComponent* C = PaintPart[i];

@@ -6,11 +6,11 @@ R='/home/claude/aether9/';K=R+'Kaynak_Varliklar/Paket/Dis/';rg=np.random.default
 RENK=[(224,214,186),(232,208,128),(146,152,150),(116,164,146),(124,166,194),(152,72,54)]      # krem, soluk sarı, gri, deniz yeşili, gök mavisi, tuğla
 KARE={};A=np.zeros((512,512,4),np.uint8);A[:]=(120,124,122,150)
 def sw(ad,rgb,al,lek=.05,cz=0.):
-    i=len(KARE);x,y=(i%5)*100+4,(i//5)*100+4;n=cv2.GaussianBlur(rg.normal(0,1,(96,96)).astype('f'),(0,0),7);n/=n.std();f=rg.normal(0,1,(96,96));t=np.float32(rgb[::-1])*(1+lek*n+.018*f)[...,None]
+    i=len(KARE);x,y=(i%5)*100+4,(i//5)*100+4;n=cv2.GaussianBlur(rg.normal(0,1,(96,96)).astype('f'),(0,0),7);n/=n.std();f=rg.normal(0,1,(96,96));t=np.float32(rgb[::-1])*(1+lek*n+min(.018,lek)*.5*f)[...,None]
     if cz: s=cv2.GaussianBlur(rg.normal(0,1,(96,96)).astype('f'),(0,0),sigmaX=9,sigmaY=.7);t*=(1+cz*s/s.std())[...,None]
     A[y:y+96,x:x+96,:3]=np.clip(t,0,255);A[y:y+96,x:x+96,3]=al;KARE[ad]=(x+4,y+4,88,88)
 for i,c in enumerate(RENK): sw('r%d'%i,c,170,.02)
-sw('krom',(150,147,140),108,.05,.06);sw('teneke',(166,164,156),112,.08,.04);sw('koyu',(38,38,40),190);sw('mese',(148,104,66),190,.08,.10);sw('zimpara',(116,72,48),235,.10);sw('kirmizi',(150,44,36),130);sw('cam',(196,204,200),40,.02);sw('kagit',(222,214,190),200,.04);cv2.imwrite(K+'T_DV_BoyaKit.png',A)
+sw('krom',(168,166,160),104,.012);sw('teneke',(166,164,156),112,.08,.04);sw('koyu',(38,38,40),190);sw('mese',(148,104,66),190,.08,.10);sw('zimpara',(116,72,48),235,.10);sw('kirmizi',(150,44,36),130);sw('cam',(196,204,200),40,.02);sw('kagit',(222,214,190),200,.04);cv2.imwrite(K+'T_DV_BoyaKit.png',A)
 class Is:
     def __init__(s): s.V=[];s.F=[];s.U=[]
     def q(s,P,ad):
