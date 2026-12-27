@@ -54,6 +54,9 @@ def levha(ad,cev,yuz,mt,delik=(),e=.045,cizgi=(),kiv=.016,bosluk=.0,ayna=False,k
     co,_,fa,ov,_,_=delaunay_2d_cdt(P,K,[],0,1e-6);co=np.array([tuple(p) for p in co]);mer=np.array([co[list(f)].mean(0) for f in fa]);ic=Path(A).contains_points(mer)
     for d in dl: ic&=~Path(np.array(d)).contains_points(mer)
     F=[f for f,k in zip(fa,ic) if k];kul=sorted({i for f in F for i in f});yer={i:k for k,i in enumerate(kul)};co=co[kul];F=[tuple(yer[i] for i in f) for f in F];S=yuz(co[:,0],co[:,1]);h=1e-3;du=yuz(co[:,0]+h,co[:,1])-yuz(co[:,0]-h,co[:,1]);dv=yuz(co[:,0],co[:,1]+h)-yuz(co[:,0],co[:,1]-h);N=np.cross(du,dv);N/=np.linalg.norm(N,axis=1)[:,None]+1e-12
+    # dış yön: gövde parçası arabanın içinden uzağa, kabin ve kasa içi parçası odanın ortasına bakar (yanlışsa kıvrım dışarı taşar, UE'de yüz görünmez)
+    kb=ad.startswith(('Doseme','Ates_','Yan_Ic','Arka_Ic','Tavan_Ic','Gogus','Gosterge_Dip','Torpido_Kapak','Kapi_Ic','Kapi_CerceveIc','Paspas','kp'));ks_=ad.startswith(('Kasa_Ic','Kasa_On','Arka_Kapak_Ic'));mr=np.array((-1.25,0,1.35) if kb else (-2.85,0,1.0) if ks_ else (-1.7,0,.7));y_o=np.sum(N*(S-mr))
+    if (y_o>0)==(kb or ks_): N=-N
     f_=np.array(F);q=np.cross(S[f_[:,1]]-S[f_[:,0]],S[f_[:,2]]-S[f_[:,0]])
     if np.sum(q*N[f_[:,0]])<0: F=[f[::-1] for f in F]
     # dış yön: arabanın orta çizgisinden uzağa
@@ -79,7 +82,7 @@ def levha(ad,cev,yuz,mt,delik=(),e=.045,cizgi=(),kiv=.016,bosluk=.0,ayna=False,k
 px=lambda x,y:((303-x)/350.,(635-y)/350.)
 DB=2.92;RT=.346;RJ=.215
 Z_ALT,Z_OLUK,Z_SIRT=.343,.886,1.0
-PROF=[(.30,.885),(.343,.905),(.42,.938),(.55,.960),(.70,.970),(.84,.972),(.872,.970),(.880,.962),(.888,.947),(.900,.947),(.97,.972),(.99,.981),(1.0,.984),(1.012,.984),(1.05,.977),(1.09,.958),(1.13,.927),(1.165,.885),(1.20,.82),(1.24,.70)]
+PROF=[(.30,.885),(.343,.905),(.42,.938),(.55,.960),(.70,.970),(.84,.972),(.872,.971),(.880,.967),(.888,.958),(.900,.957),(.97,.974),(.99,.981),(1.0,.984),(1.012,.984),(1.05,.977),(1.09,.958),(1.13,.927),(1.165,.885),(1.20,.82),(1.24,.70)]
 EN=[(-4.05,.975),(-3.89,.985),(-3.4,.998),(-1.0,1.0),(-.3,.996),(.2,.985),(.5,.965),(.70,.935)]      # burna doğru daralır
 def yan(x,z): x,z=np.asarray(x,float),np.asarray(z,float);return np.c_[x,egri(PROF,z)*egri(EN,x),z]
 KASA_UST=1.143
@@ -183,12 +186,32 @@ def jant(ad):      # 15 inç basma çelik jant: kenar, çukur, kubbe, altı bijo
 if __name__=='__main__':
     bpy.ops.wm.read_factory_settings(use_empty=True);BO='MP_Boya';b=.0022
     # ön çamurluk (alt): burundan kapıya, hattın altı
-    al=[(.655,Z_OLUK-.004),(.655,.47)]+ON_KEMER+[(-.688,Z_ALT),(-.688,Z_OLUK-.004)];levha('Camurluk_L',kavis(al,[.01,.03]+[0]*len(ON_KEMER)+[.008,.006]),yan,BO,bosluk=b,ayna=True,cizgi=(.875,))
+    al=[(.655,Z_OLUK-.0006),(.655,.47)]+ON_KEMER+[(-.688,Z_ALT),(-.688,Z_OLUK-.0006)];levha('Camurluk_L',kavis(al,[.01,.03]+[0]*len(ON_KEMER)+[.008,.006]),yan,BO,bosluk=b,ayna=True,cizgi=(.875,))
     levha('Kaput',kavis([(-.402,-1),(-.402,1),(.655,1),(.690,.80),(.698,.4),(.700,0),(.698,-.4),(.690,-.80),(.655,-1)],[.01,.01,0,0,0,0,0,0,0]),kaput,BO,bosluk=b,e=.05,cizgi=(-.83,-.80,-.345,-.31,.31,.345,.80,.83))
-    ky=[(-.406,Z_OLUK+.004),(-.688,Z_OLUK+.004),(-.688,1.205),(-.60,1.205),(-.406,1.185)];levha('Torpido_L',kavis(ky,.006),lambda x,z:yanc(x,z),BO,bosluk=b,ayna=True,cizgi=(Z_SIRT,))
-    pc=[px(*q) for q in((604,211),(664,84),(818,84),(838,104),(857,211))];dis=[px(545,497),px(545,232),px(580,212),px(648,62),px(832,62),px(858,84),px(890,222),px(890,497)]
-    levha('Kapi_L',kavis(dis,[.05,.03,.02,.03,.03,.03,.03,.05]),yanc,BO,delik=[kavis(pc,[.012,.02,.02,.03,.02])],bosluk=b,ayna=True,e=.04,cizgi=(.872,.884,.895,Z_SIRT))
-    es=[(-.692,Z_ALT),(-1.776,Z_ALT),(-1.776,1.630),(-1.60,1.640)]+[px(*q) for q in((862,84),(894,222),(894,501),(545,501))];levha('Kabin_Yan_L',kavis(es,[0,.02,0,0,.02,.03,.05,0]),yanc,BO,bosluk=b,ayna=True,cizgi=(.872,.884,.895,Z_SIRT))
+    ky=[(-.406,Z_OLUK+.0006),(-.688,Z_OLUK+.0006),(-.688,1.205),(-.60,1.205),(-.406,1.185)];levha('Torpido_L',kavis(ky,.006),lambda x,z:yanc(x,z),BO,bosluk=b,ayna=True,cizgi=(Z_SIRT,))
+    # KAPI (resim 05 ve 09): tek çevre çizgisi hem kapıyı hem kasanın boşluğunu keser; aralık her yerde 4.4 mm
+    from shapely.geometry import Polygon as Pg
+    pc=[px(*q) for q in((604,211),(664,84),(836,84),(857,211))];PC=kavis(pc,[.016,.030,.060,.022],10)
+    dis=[px(545,497),px(545,232),px(580,212),px(648,60),px(850,60),px(890,222),px(890,497)];KD=kavis(dis,[.016,.05,.04,.022,.030,.10,.016],10)
+    levha('Kapi_L',KD,yanc,BO,delik=[PC],bosluk=b,ayna=True,e=.034,cizgi=(.872,.884,.895,Z_SIRT))
+    es=Pg([(-.691,Z_ALT),(-.691,1.19),(-.920,1.650),(-1.60,1.650),(-1.776,1.640),(-1.776,Z_ALT)]).difference(Pg(KD)).buffer(-b,join_style=2);es=[g for g in getattr(es,'geoms',[es]) if g.area>4e-4]
+    for k,g in enumerate(es):
+        ad='Kabin_Yan%s_L'%('' if k==0 else k);levha(ad,[tuple(q) for q in list(g.exterior.coords)[:-1]],yanc,BO,ayna=True,e=.034,cizgi=(.872,.884,.895,Z_SIRT))
+    def serit(ad,c,der,mt,ters=False):      # çevre boyunca derinliğe inen bant: der(x,z) -> dıştan içe y basamakları
+        c=sik(c,.022);n=len(c);P=[];F=[]
+        for x,z in c:
+            y0=float(yanc([x],[z])[0][1]);D_=der(x,z);m=len(D_);P+=[(x,y0-d,z) for d in D_]
+        for i in range(n): F+=[(i*m+k,i*m+k+1,((i+1)%n)*m+k+1,((i+1)%n)*m+k) for k in range(m-1)]
+        bit(ad,P,F,mt,aci=40);aynala(ad)
+    ic_d=lambda x,z:float(.112+(.046-.112)*yum(1.10,1.20,z))      # kapının kalınlığı: altta 11 cm, cam çerçevesinde 4.6 cm
+    serit('Kapi_Kenar_L',list(daralt(KD,b+.0016)),lambda x,z:(.010,.5*ic_d(x,z),ic_d(x,z)),BO)
+    serit('Kapi_CamYuva_L',PC,lambda x,z:(.010,.026,.046),BO)
+    serit('Kasa_Pervaz_L',list(daralt(KD,-.0030)),lambda x,z:(.010,.5*ic_d(x,z),ic_d(x,z)+.012),BO)
+    # pervazın basamağı: kapının arkasını kapatan sac ve üstündeki siyah kauçuk fitil
+    levha('Kasa_Basamak_L',list(daralt(KD,-.0035)),lambda x,z:yanc(x,z)-np.c_[0*np.asarray(x),np.array([ic_d(a_,b_)+.012 for a_,b_ in zip(np.atleast_1d(x),np.atleast_1d(z))]),0*np.asarray(x)],BO,delik=[kavis([tuple(q) for q in daralt(dis,.036)],[.05,.05,.04,.03,.04,.10,.05],8)],e=.05,kiv=0,ayna=True)
+    q=[(x,float(yanc([x],[z])[0][1])-ic_d(x,z)-.006,z) for x,z in sik(list(daralt(KD,.016)),.03)];boru('Kapi_Fitil_L',q+q[:1],.0065,'MP_Kaucuk',8,False);aynala('Kapi_Fitil_L')
+    # camın iç çerçevesi
+    levha('Kapi_CerceveIc_L',kavis([px(549,232),px(580,214),px(649,63),px(849,63),px(888,222),(px(888,222)[0],1.165),(px(549,232)[0],1.165)],[.02,.04,.02,.03,.08,0,0],8),lambda x,z:yanc(x,z)-np.c_[0*np.asarray(x),np.array([ic_d(a_,b_) for a_,b_ in zip(np.atleast_1d(x),np.atleast_1d(z))]),0*np.asarray(x)],BO,delik=[PC],e=.045,kiv=0,ayna=True)
     levha('OnCam_Cerceve',kavis([(-.80,1.185),(.80,1.185),(.735,1.655),(-.735,1.655)],.02),on_cam,BO,delik=[kavis([(-.725,1.225),(.725,1.225),(.675,1.615),(-.675,1.615)],.07)],e=.05)
     levha('Arka_Panel',kavis([(-.90,.60),(.90,.60),(.90,1.02),(.80,1.20),(.735,1.635),(-.735,1.635),(-.80,1.20),(-.90,1.02)],.02),arka,BO,delik=[kavis([(-.655,1.235),(.655,1.235),(.625,1.555),(-.625,1.555)],.07)],e=.06)
     levha('Tavan',kavis([(-.728,-.60),(-.722,0),(-.728,.60),(-.80,.755),(-1.70,.755),(-1.80,.66),(-1.812,0),(-1.80,-.66),(-1.70,-.755),(-.80,-.755)],[.05,0,.05,.09,.08,.06,0,.06,.08,.09]),tavan,BO,e=.05,kiv=.026)
@@ -229,9 +252,11 @@ if __name__=='__main__':
     # ---- camlar
     def cam(ad,c,yz,k=.006,e=.08): levha(ad,c,lambda a,b:yz(a,b)-np.array(k)*[[1,0,0]] if isinstance(k,tuple) else yz(a,b),'MP_Cam',e=e,kiv=0)
     levha('OnCam',kavis([(-.735,1.215),(.735,1.215),(.685,1.625),(-.685,1.625)],.06),lambda y,z:on_cam(y,z)-[[.010,0,0]],'MP_Cam',e=.09,kiv=0);levha('ArkaCam',kavis([(-.665,1.225),(.665,1.225),(.635,1.565),(-.635,1.565)],.06),lambda y,z:arka(y,z)+[[.010,0,0]],'MP_Cam',e=.09,kiv=0)
-    kc=[px(*q) for q in((676,216),(676,80),(822,80),(842,102),(861,216))];levha('YanCam_L',kavis(kc,.02),lambda x,z:yanc(x,z)-[[0,.014,0]],'MP_Cam',e=.09,kiv=0,ayna=True)
-    kk=[px(*q) for q in((602,214),(664,80),(668,80),(668,214))];levha('Kelebek_L',kavis(kk,.006),lambda x,z:yanc(x,z)-[[0,.010,0]],'MP_Cam',e=.09,kiv=0,ayna=True)
-    y_=lambda x,z,d=0.:tuple(yanc([x],[z])[0]-np.array((0,d,0)));xk=px(672,0)[0];boru('Kelebek_Dikme_L',[y_(xk,z,.006) for z in np.linspace(1.205,1.590,8)],.0085,'MP_Kaucuk',8);aynala('Kelebek_Dikme_L')
+    kc=[px(*q) for q in((676,213),(676,82),(838,82),(859,213))];levha('YanCam_L',kavis(kc,[.004,.004,.06,.02],8),lambda x,z:yanc(x,z)-[[0,.026,0]],'MP_Cam',e=.09,kiv=0,ayna=True)
+    kk=[px(*q) for q in((602,213),(664,82),(669,82),(669,213))];levha('Kelebek_L',kavis(kk,.006),lambda x,z:yanc(x,z)-[[0,.022,0]],'MP_Cam',e=.09,kiv=0,ayna=True)
+    y_=lambda x,z,d=0.:tuple(yanc([x],[z])[0]-np.array((0,d,0)));xk=px(672,0)[0]
+    q=[y_(x,z,.014) for x,z in sik(PC,.02)];boru('Cam_Fitil_L',q+q[:1],.0072,'MP_Kaucuk',8,False);aynala('Cam_Fitil_L')
+    boru('kd_a',[y_(xk,z,.016) for z in np.linspace(1.212,1.574,10)],.0075,'MP_Kaucuk',8);kq=[px(*q) for q in((612,207),(664,92),(667,92),(667,207))];q=[y_(x,z,.018) for x,z in sik(kavis(kq,.012),.02)];boru('kd_b',q+q[:1],.0042,'MP_Krom',8,False);boru('kd_c',[y_(xk+.020,1.255,.030),y_(xk+.045,1.262,.044),y_(xk+.075,1.262,.046)],[.005,.0055,.004],'MP_Krom',8);birles('Kelebek_Cerceve_L',['kd_a','kd_b','kd_c']);aynala('Kelebek_Cerceve_L')
     def fitil(ad,c,f,r=.010): q=[f(a,b) for a,b in sik(c,.05)];boru(ad,q+q[:1],r,'MP_Kaucuk',8,False)
     fitil('OnCam_Fitil',kavis([(-.725,1.225),(.725,1.225),(.675,1.615),(-.675,1.615)],.07),lambda a,b:tuple(on_cam([a],[b])[0]+(.002,0,0)),.013);fitil('ArkaCam_Fitil',kavis([(-.655,1.235),(.655,1.235),(.625,1.555),(-.625,1.555)],.07),lambda a,b:tuple(arka([a],[b])[0]),.012)
     # ---- KASA: iç saç, meşe taban, çelik şeritler, teker davlumbazı, ön duvar, arka direkler
@@ -286,7 +311,6 @@ if __name__=='__main__':
     levha('Yan_Ic_L',kavis([(-.655,ZD),(-.72,ZD),(-.72,1.17),(-.655,1.17)],0),lambda x,z:np.c_[x,.838-.02*np.clip((np.asarray(z)-1.0)/.2,0,1),z],BO,e=.07,kiv=0,ayna=True)
     levha('Arka_Ic',kavis([(-.83,ZD),(.83,ZD),(.84,1.05),(.775,1.20),(.715,1.61),(-.715,1.61),(-.775,1.20),(-.84,1.05)],.02),lambda y,z:arka(y,z)+[[.030,0,0]]-np.c_[.010*np.clip(np.sin(np.asarray(z)*2*math.pi/.14)*2,-1,1)*(np.asarray(z)<1.12),0*y,0*y],BO,delik=[kavis([(-.650,1.240),(.650,1.240),(.620,1.550),(-.620,1.550)],.07)],e=.05,kiv=.012)
     levha('Tavan_Ic',kavis([(-.80,-.68),(-.80,.68),(-1.735,.68),(-1.735,-.68)],.08),lambda x,y:np.c_[x,y,1.655-.030*(np.abs(y)/.70)**2-.02*((np.asarray(x)+1.25)/.5)**2-.004*np.clip(np.sin((np.asarray(x)+1.25)*2*math.pi/.23)*4,-1,1)*yum(.62,.55,np.abs(y))],BO,e=.05,kiv=0)
-    for o_ in('Tavan_Ic',): PAR[o_].data.flip_normals()
     kutu('mata',(-1.70,.24,0),(-1.69,.25,.01),'MP_Paspas',0);PAR.pop('mata').hide_render=True;bpy.data.objects.remove(bpy.data.objects['mata'])
     def paspas(x,y): p=taban(x,y);p[:,2]+=.006+.0022*np.clip(np.sin(np.asarray(y)*2*math.pi/.017)*3,-1,1);return p
     for ad,a,b_ in(('Sol',.235,.80),('Sag',-.80,-.235)): levha('Paspas_'+ad,kavis([(-1.42,a),(-1.42,b_),(-.70,b_),(-.70,a)],.03),paspas,'MP_Paspas',e=.030,kiv=.005)
@@ -389,6 +413,6 @@ if __name__=='__main__':
             for y in(.80,-.80): q=PAR['Teker'].copy();q.location=(x,y,RT);q.rotation_euler=(0,0,0 if y>0 else math.pi);s.collection.objects.link(q)
         PAR['Teker'].hide_render=True;bpy.ops.mesh.primitive_plane_add(size=40);bpy.context.object.data.materials.append(mal('MP_Yer'))
         for p,e,en in(((3,-6,5),900,4),((-6,5,4),500,5),((0,0,8),500,6)): l=bpy.data.lights.new('l','AREA');l.energy=e;l.size=en;q=bpy.data.objects.new('l',l);q.location=p;q.rotation_euler=(V((-1.6,0,.8))-V(p)).to_track_quat('-Z','Y').to_euler();s.collection.objects.link(q)
-        KAM=(((-1.62,.10,1.46),(-.80,.02,1.02)),((-1.35,-.55,1.30),(-1.1,.5,.80))) if 'ic' in sys.argv else (((-10.2,5.0,2.5),(-1.9,0,.8)),((5.,5.2,1.75),(-1.4,0,.8)))
-        c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);s.collection.objects.link(co);s.camera=co;s.render.engine='CYCLES';s.cycles.samples=12 if 'ic' not in sys.argv else 24;s.cycles.use_denoising=True;s.render.resolution_x=1000;s.render.resolution_y=480;c.lens=62 if 'ic' not in sys.argv else 20;c.clip_start=.02
+        KAM=(((-1.2,6.5,1.0),(-1.2,0,.98)),((1.1,3.4,1.5),(-1.15,.9,.95))) if 'kapi' in sys.argv else (((-1.62,.10,1.46),(-.80,.02,1.02)),((-1.35,-.55,1.30),(-1.1,.5,.80))) if 'ic' in sys.argv else (((-10.2,5.0,2.5),(-1.9,0,.8)),((5.,5.2,1.75),(-1.4,0,.8)))
+        c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);s.collection.objects.link(co);s.camera=co;s.render.engine='CYCLES';s.cycles.samples=12 if 'ic' not in sys.argv else 24;s.cycles.use_denoising=True;s.render.resolution_x=1000;s.render.resolution_y=480;c.lens=(20 if 'ic' in sys.argv else 75 if 'kapi' in sys.argv else 62);c.clip_start=.02
         for i,(p,h) in enumerate(KAM): co.location=p;co.rotation_euler=(V(h)-V(p)).to_track_quat('-Z','Y').to_euler();s.render.filepath='/tmp/mp%d.png'%i;bpy.ops.render.render(write_still=True)
