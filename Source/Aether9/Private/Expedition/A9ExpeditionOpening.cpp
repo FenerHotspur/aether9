@@ -142,9 +142,12 @@ FString AA9ExpeditionController::OpenUse() const
 	if (Op.Step == EOpen::Kitchen || Op.Step == EOpen::Phone)
 	{
 		if (WhichRoom() != 6) { return FString(); }
-		if (Op.Step == EOpen::Phone && Op.Beat == 0 && FVector2D::Distance(H, Phone) < 1.6) { return TEXT("Answer the telephone"); }
-		if (!Op.bFence && FVector2D::Distance(H, FVector2D(4.35, -4.97)) < 2.1) { return TEXT("Hit the radio"); }
-		if (!Op.bCoffee && FVector2D::Distance(H, Stove) < 1.5) { return TEXT("Pour the coffee"); }
+		// Yakın olmak yetmez, oyuncu ona bakıyor olmalı.
+		const double Look = FMath::DegreesToRadians(170.0 - WalkYaw);
+		auto At = [&](const FVector2D& P, double Reach) { const FVector2D To = P - H; return To.Size() < Reach && (To.Size() < 0.6 || FVector2D::DotProduct(To.GetSafeNormal(), FVector2D(FMath::Cos(Look), FMath::Sin(Look))) > 0.70); };
+		if (Op.Step == EOpen::Phone && Op.Beat == 0 && At(Phone, 1.7)) { return TEXT("Answer the telephone"); }
+		if (!Op.bFence && At(FVector2D(4.35, -4.97), 2.1)) { return TEXT("Hit the radio"); }
+		if (!Op.bCoffee && At(Stove, 2.0)) { return TEXT("Pour the coffee"); }
 	}
 	if (Op.Step == EOpen::Dish && Op.Beat >= 1 && Op.Beat < 4 && FVector2D::Distance(FVector2D(Me.X, Me.Y), Dish) < 7.4) { return TEXT("Hold: turn the dish"); }
 	return FString();

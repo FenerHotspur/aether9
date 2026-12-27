@@ -334,8 +334,8 @@ void AA9ExpeditionController::BuildIndoor()
 	{
 		int32 N = A9Papers::Find(Q.Id);
 		if (Q.Room != Inside || N < 0) { continue; }
-		// Açılış 8 Kasım 1968'dedir: 1969'un gazetesi yerine o sabahınki durur, daha yazılmamış not ve dosya masada olmaz.
-		if (InOpening() && A9Papers::All()[N].Date > 19681108) { N = FCString::Strcmp(Q.Id, TEXT("Courier69")) == 0 ? A9Papers::Find(TEXT("Courier68")) : -1; if (N < 0) { continue; } }
+		// Açılış 8 Kasım 1968'dedir: 1969'un gazetesi yerine o sabahınki durur (evde mutfak masasında), daha yazılmamış not ve dosya masada olmaz.
+		if (InOpening() && A9Papers::All()[N].Date > 19681108) { N = FCString::Strcmp(Q.Id, Inside == House ? TEXT("F_Home") : TEXT("Courier69")) == 0 ? A9Papers::Find(TEXT("Courier68")) : -1; if (N < 0) { continue; } }
 		UStaticMeshComponent* C = Add(*FPaths::GetBaseFilename(A9Papers::MeshPath(A9Papers::All()[N])), Q.At, Q.Yaw);
 		if (!C) { UE_LOG(LogA9Indoor, Error, TEXT("[A9] EKSIK MODEL: gazete %s"), Q.Id); continue; }
 		C->SetCustomPrimitiveDataFloat(0, FMath::Lerp(1.05f, 0.75f, Dawn));
