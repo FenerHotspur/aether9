@@ -65,10 +65,20 @@ UA9FloridaSave* UA9FloridaSave::Load()
 	{
 		if (!UGameplayStatics::DoesSaveGameExist(Slot(i), 0)) { continue; }
 		UA9FloridaSave* S = Cast<UA9FloridaSave>(UGameplayStatics::LoadGameFromSlot(Slot(i), 0));
-		if (!S || S->Version != Now) { UE_LOG(LogA9FlKayit, Warning, TEXT("[A9] FL KAYIT %d okunamadi, oteki kopya kullanilir"), i); continue; }
+		if (!S || S->Version < 1 || S->Version > Now) { UE_LOG(LogA9FlKayit, Warning, TEXT("[A9] FL KAYIT %d okunamadi, oteki kopya kullanilir"), i); continue; }
 		if (!Best || S->Count > Best->Count) { Best = S; }
 	}
+	if (Best && Best->Version < Now) { Best->Migrate(); }
 	return Best;
+}
+
+// Eski sürümle yazılmış kayıt atılmaz: her sürüm bir sonrakine burada çevrilir. Sürüm yükselince buraya bir satır eklenir.
+void UA9FloridaSave::Migrate()
+{
+	const int32 Was = Version;
+	// if (Version < 2) { yeni alanın eski kayıttaki değeri; Version = 2; }
+	Version = Now;
+	UE_LOG(LogA9FlKayit, Display, TEXT("[A9] FL KAYIT surum %d -> %d"), Was, Version);
 }
 
 void UA9FloridaSave::Store(bool bWait)

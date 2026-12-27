@@ -33,6 +33,8 @@ public:
 	bool Read(UWorld* World);
 	void Write(UWorld* World);
 	static UA9FloridaSave* Load();
+	/** Eski sürümün kaydını bugünküne çevirir; oyuncu güncellemeden sonra kaldığı yeri kaybetmez. */
+	void Migrate();
 	void Store(bool bWait);
 	static FString Key(const FVector& Born);
 };
