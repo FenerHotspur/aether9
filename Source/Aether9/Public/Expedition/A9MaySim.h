@@ -64,7 +64,7 @@ namespace A9MayCo
 	/** Duruş yeri. Bay: ana yoldan geri geri girilen cep (Along = Y, Side +1 batı). Kerb: üssün halkasında yol kenarı. AirBay: havaalanı yolundaki cep. Yard: çiftliğin avlusu. In: cebin yol ortasından arka dingile derinliği. */
 	struct FStop { EStop Kind; ELane On; double Along, Side, In; };
 
-	constexpr double RowE = -1.10, ColD = 97.30, RowW = -47.50, AirRow = 127.5, AirX = 112.0;
+	constexpr double RowE = -1.10, ColD = 97.30, RowW = -48.40, AirRow = 127.5, AirX = 112.0;
 	namespace Plan
 	{
 		constexpr double Rnd = 5.05, RndR = 12.0;
@@ -196,7 +196,7 @@ namespace A9MayCo
 	{
 		static const FClientSpec C[Clients] = {
 			{ "Halcyon filling station", Gasoline, 22000.0, 12500.0, false, { Bay, South, 413.0, -1.0, 11.6 }, 62.2, 409.0 },
-			{ "Halcyon clinic", Diesel, 9000.0, 2600.0, true, { Bay, South, 507.5, -1.0, 11.4 }, 61.6, 510.6 },
+			{ "Halcyon clinic", Diesel, 9000.0, 2600.0, true, { Bay, South, 508.3, -1.0, 11.4 }, 61.6, 510.6 },
 			{ "Halcyon fire house", Gasoline, 8000.0, 1500.0, true, { Bay, South, 527.5, -1.0, 11.4 }, 60.4, 530.8 },
 			{ "Future City builders", Diesel, 12000.0, 5200.0, false, { Bay, South, 1432.5, 1.0, 14.0 }, 36.4, 1437.6 },
 			{ "Marlow farm", Diesel, 6500.0, 500.0, false, { Yard, North, 2279.6, 0.0, 0.0 }, 53.6, 2285.5 },
