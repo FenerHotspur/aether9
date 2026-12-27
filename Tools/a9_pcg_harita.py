@@ -29,7 +29,7 @@ z[yap==0]=z[yap==0]*.4+np.float32((.55,.6,.95))*.6;cv2.imwrite(K+'Pcg/habitat_on
 # ---- ikinci harita: küçük şeyler. T_FL_Habitat2.png (4096², 0,49 m; R çakıl: yolun bankedi, G kabuk: gelgit çizgisi, B kuru dal: kumulun dibi ve ağaç altı)
 b=lambda m,s:cv2.GaussianBlur(m.astype('f'),(0,0),s)
 yk=cv2.resize(((Y[...,2]-Z[...,2])).astype('f'),(4096,4096),interpolation=cv2.INTER_CUBIC);yy4=(yk>.25).astype('uint8');d4=cv2.distanceTransform(1-yy4,cv2.DIST_L2,5)*2017/4096;h4=cv2.resize(h,(4096,4096),interpolation=cv2.INTER_CUBIC);p4=cv2.resize(dp,(4096,4096));u4=cv2.resize(du,(4096,4096));s4=cv2.resize(su,(4096,4096))
-cak=sm(0.,.25,d4)*sm(2.4,.5,d4)*(h4>.5)*(p4>.5);kab=np.exp(-((h4-.42)/.16)**2)*(u4<70)*(s4>1.)*(h4>.05)
+cak=sm(0.,.25,d4)*sm(2.4,.5,d4)*(h4>.5)*(p4>.5);kab=(np.exp(-((h4-.30)/.14)**2)+.55*np.exp(-((h4+.88)/.10)**2)).clip(0,1)*(u4<90)*(np.mgrid[0:4096,0:4096][1]*2017/4096-700>840)      # yüksek suyun bıraktığı çizgi ve suyun kenarı (oyundaki deniz -1,20 m'de durur)
 H4=cv2.resize(H,(4096,4096));dal=np.clip(.9*sm(26.,34.,u4)*sm(60.,44.,u4)+.8*H4[...,0]+.3*H4[...,1],0,1)*sm(1.,3.,d4)*(p4>1)*(h4>.7)
 cv2.imwrite(K+'Pcg/T_FL_Habitat2.png',(np.dstack([dal,kab,cak])*255+.5).clip(0,255).astype('uint8'))
 q=np.argwhere(kab>.5)*2017/4096;print('kabuk şeridi X %.0f..%.0f'%(q[:,1].min()-700,q[:,1].max()-700))

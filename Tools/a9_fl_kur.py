@@ -39,7 +39,7 @@ def _():
     mk=m.n('TextureSample',texture=t,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR);u=m.h('return (wp.xy*.01-float2(-700.,-1500.))/2017.;',unreal.CustomMaterialOutputType.CMOT_FLOAT2,wp=wp);mel.connect_material_expressions(u,'',mk,'UVs')
     # w: yaprak, kuru ot, çim, kum ağırlığı (maske 1976 ortofotosundan; karenin dışında yükseklikten)
     w=m.h(GUR+"""float2 p=wp.xy*.01;float z=wp.z*.01;float g1=q.b(float3(p*.021,1.)),g2=q.b(float3(p*.13,4.)),g3=q.b(float3(p*1.1,9.));float2 d=max(float2(-700.,-1500.)-p,p-float2(1316.,516.));float dis=smoothstep(-6.,30.,max(d.x,d.y));
-float4 m=lerp(k,float4(0.,smoothstep(.40,.60,g1),0.,smoothstep(.60,.40,g1)),dis);float n=(g2*.6+g3*.4-.5);float kum=max(smoothstep(.25,.75,m.b+n*.9),smoothstep(-.15,-.55,z+n*.7));
+float4 m=lerp(k.bgra,float4(0.,smoothstep(.40,.60,g1),0.,smoothstep(.60,.40,g1)),dis);float n=(g2*.6+g3*.4-.5);float kum=max(smoothstep(.25,.75,m.b+n*.9),smoothstep(-.15,-.55,z+n*.7));
 float of=smoothstep(.30,.70,m.g+n*.8);float isl=smoothstep(.2,.8,m.r+n*.5);float ac=smoothstep(.62,.80,g2*.55+g3*.45+g1*.12)*(1.-isl);kum=max(kum,ac*lerp(.75,.45,of));
 float cim=saturate(smoothstep(.42,.66,g1+n*.4)*.85+isl);float4 w=float4(of,(1.-of)*(1.-cim),(1.-of)*cim,0.)*(1.-kum);w.w=kum;return w/max(dot(w,1.),.001);""",unreal.CustomMaterialOutputType.CMOT_FLOAT4,wp=wp,k=(mk,'RGBA'))
     T_={k:(zemin_dokusu(k,0),zemin_dokusu(k,1)) for k in ZEMIN};OL=dict(Yaprak=(300.,.3),KuruOt=(340.,1.1),Cim=(230.,.7),Kum=(260.,.2));SR=('Yaprak','KuruOt','Cim','Kum');A={k:orn(T_[k][0],OL[k][0],OL[k][1],0) for k in SR};B={k:orn(T_[k][0],OL[k][0]*5.3,OL[k][1]+1.9,0) for k in SR};NO={k:orn(T_[k][1],OL[k][0],0.,1) for k in SR}
