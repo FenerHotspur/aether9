@@ -1,0 +1,231 @@
+{
+"Besik": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 1200,
+"mal": [
+"CK_Celik",
+"MP_Kaucuk"
+]
+},
+"Teker": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 10632,
+"mal": [
+"MP_Lastik",
+"CK_Jant",
+"MP_Pas"
+]
+},
+"Bayrak_L": {
+"pv": [
+-960.0,
+-126.2,
+154.0
+],
+"ust": "Govde",
+"ucgen": 80,
+"mal": [
+"CK_Bayrak"
+]
+},
+"Ayak_L": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 216,
+"mal": [
+"MP_Sase"
+]
+},
+"Stop0_L": {
+"pv": [
+-971.35,
+-62.0,
+102.0
+],
+"ust": "Govde",
+"ucgen": 192,
+"mal": [
+"MP_Pas",
+"MP_Kirmizi"
+]
+},
+"Stop1_L": {
+"pv": [
+-971.35,
+-80.0,
+102.0
+],
+"ust": "Govde",
+"ucgen": 192,
+"mal": [
+"MP_Pas",
+"MP_Kirmizi"
+]
+},
+"Stop2_L": {
+"pv": [
+-971.35,
+-98.0,
+102.0
+],
+"ust": "Govde",
+"ucgen": 192,
+"mal": [
+"MP_Pas",
+"MP_Turuncu"
+]
+},
+"Bayrak_R": {
+"pv": [
+-960.0,
+126.2,
+154.0
+],
+"ust": "Govde",
+"ucgen": 80,
+"mal": [
+"CK_Bayrak"
+]
+},
+"Ayak_R": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 216,
+"mal": [
+"MP_Sase"
+]
+},
+"Stop0_R": {
+"pv": [
+-971.35,
+62.0,
+102.0
+],
+"ust": "Govde",
+"ucgen": 192,
+"mal": [
+"MP_Pas",
+"MP_Kirmizi"
+]
+},
+"Stop1_R": {
+"pv": [
+-971.35,
+80.0,
+102.0
+],
+"ust": "Govde",
+"ucgen": 192,
+"mal": [
+"MP_Pas",
+"MP_Kirmizi"
+]
+},
+"Stop2_R": {
+"pv": [
+-971.35,
+98.0,
+102.0
+],
+"ust": "Govde",
+"ucgen": 192,
+"mal": [
+"MP_Pas",
+"MP_Turuncu"
+]
+},
+"Alt": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "Govde",
+"ucgen": 9420,
+"mal": [
+"MP_Sase",
+"MP_Dokum",
+"MP_Pas",
+"CK_DorseBoya"
+]
+},
+"Govde": {
+"pv": [
+0.0,
+-0.0,
+0.0
+],
+"ust": "",
+"ucgen": 18204,
+"mal": [
+"CK_DorseBoya",
+"MP_Pas",
+"MP_Turuncu",
+"MP_Kirmizi",
+"CK_Beyaz",
+"CK_Gres",
+"CK_Celik",
+"CK_Halat",
+"MP_Kara",
+"CK_KirmiziHortum",
+"CK_MaviHortum",
+"CK_Mese",
+"MP_Kaucuk"
+]
+},
+"_": {
+"dingil": [
+-660.0,
+-775.0,
+-890.0
+],
+"iz": [
+111.5,
+85.5
+],
+"yaricap": 42.0,
+"tabla": [
+-602,
+-242,
+103.6
+],
+"mal": [
+"CK_Bayrak",
+"CK_Beyaz",
+"CK_Celik",
+"CK_DorseBoya",
+"CK_Gres",
+"CK_Halat",
+"CK_Jant",
+"CK_KirmiziHortum",
+"CK_MaviHortum",
+"CK_Mese",
+"MP_Dokum",
+"MP_Kara",
+"MP_Kaucuk",
+"MP_Kirmizi",
+"MP_Lastik",
+"MP_Pas",
+"MP_Sase",
+"MP_Turuncu"
+]
+}
+}
