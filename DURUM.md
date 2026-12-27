@@ -20,3 +20,8 @@
 - 25 ARALIK 2026: Demo_v35 paketlendi (Aether9_Windows_Demo_v35\Windows\Aether9.exe). Dort gorev oynanir (SHADOWLINE-14, CASCADE-09, HELIOS-9, kuyruklu yildiz Nivis); Demo_v36 paketleniyor. Editor oz-testi 203/203. Dal feat/fsr = dev/aether9-ana. Ayrinti: Documentation/MILESTONES.md
 - 25 ARALIK 2026 (09:29): Demo_v37 paketlendi (Aether9_Windows_Demo_v37\Windows\Aether9.exe), paketli oz-test 204/204. Yeni: A9-NEO-442, ekip tulumu, Ay giysisi. ACIK: yuzey manzarasi v34'e gore ~3 ms yavas; kayip AfterDOF saydam katmaninda (ProfileGPU), kask/yansima/gunes/Dunya kapatilinca degismedi. Editorde bekleyen: carpma goruntusu (A9RockStrike), rampa alarmi.
 - 25 ARALIK 2026 (13:00): Demo_v40 paketlendi (Aether9_Windows_Demo_v40\Windows\Aether9.exe), paketli oz-test 209/209. v38: son goruntuler, alarm. v39: iki film. v40: koridor, cikis tuneli, gunesli ilk sabah. ACIK: tek tuk ~0,15 sn takilma (sebep bilinmiyor), istasyon 502 MB. Editorde bekleyen: brifing odasi, yangin dolabi, minibus, Kapi 3 sahasi.
+
+## 27 Aralık 2026 22:37, kaldığımız yer (sahibin kullanım limiti doldu)
+- İş 66 laptopta sürüyor (`FSR_Is66.bat`): harita MAY, motosiklet, bisiklet ve PCG bitkileriyle kuruluyor. Yedek: `Yedek_Florida_2712`. Bitince: `A9_Gece.txt` BITTI, `A9_PCG_Kur.json` hata/katman/kalan_pcg, `ozet_once` = `ozet_sonra`, `ge_ev1.tar` kareleri (EV_00-20), FPS. OYUNDA HENÜZ SINANMADI.
+- Lokantanın zemin ışığı yeniden pişti (levha 3 cm indi); iş 66'da YOK. Sıradaki kurulumda gider, sonra `ln1` ile zemin bakılır.
+- Sonra: v45 paketi, ardından Bakkal (sahibin 10 resmi). Benzinci için yeni resim İSTEME: sahibin verdiklerine bak (florida70/asil, Alet/Kaynak/aether9_fuel_*, yağ varili, Paketler_2612/2712), gerekirse uyarla.
