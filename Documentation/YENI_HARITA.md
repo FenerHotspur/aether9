@@ -67,3 +67,9 @@ Yol haritası: https://claude.ai/artifact/MvAHzdpTUzxcHe9PhKv89C
 ## Yer adayı (27 Aralık 2026 15:03, 2. aşama için)
 Port Canaveral'ın hemen güneyi, UTM 17N (EPSG:26917): batı 537950, doğu 539966, kuzey 3142700 (kare 2016 m; güney kenarı 3140684). Kuzey: liman kanalı; doğu: Atlantik; batı ve güney: kara (arazi sade biçimde devam eder, duvar yok).
 Kaynaklar (laptop `Saved/Cografya`): USGS Cape Canaveral 1:24000, 1951 (345394; mor = sonradan eklenen) ve 1976 (345395); USGS 3DEP yükseklik kareleri `y1_*` (1 m) ve `c10_*` (10 m). İndirme: `FSR_Cog1.bat`. Lisans: USGS kamu verisi; kaynak satırı: "USGS National Map 3D Elevation Program".
+
+## 27 Aralık 2026 15:04 ve 15:06, gerçek arazi ve doğa örtüsü (sahibin kuralı)
+"No artificially invented terrain. Confirm which areas use real elevation data and which are approximated."
+"Dress the entire real-world Florida terrain in Aether9 with geographically accurate, photorealistic vegetation, soil, forests, wetlands, lakes, rivers, roads and environmental details (1960–1978). Use real ecological and geographical data to determine exactly what belongs where. Create natural vegetation density and realistic transitions between environments. No random asset scattering, artificial hills, repetitive textures or generic landscapes. Use optimized Unreal Engine 5 assets, preserve performance, and fully finish each geographical area before moving to the next. Do not modify existing Moon or Mars maps."
+- Ölçülmüş: 2 × 2 km (USGS 3DEP, 1 m), çevresi (10 m). Yeniden kurulan: 1960'larda olmayan gölet, yığın ve yolların altı; deniz dibi (1956 ölçümleri henüz yok). Kurgusal: Earth Base, rampa tepesi, tesviye edilen yapı yerleri. Üçü ayrı maskede tutulur.
+- Yerleşim kaynağı: 1976 ortofoto paftası (orman, açıklık, yol, kumsal sınırı) + yükseklik (sırt / çukur) + toprak ve habitat verisi (alınacak). Aşama: zemin 2, yol 3, bitki 9.
