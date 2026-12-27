@@ -19,6 +19,15 @@
 **STRICT EXECUTION RULES (aynen):** Continue the work already in progress. Do not discard or unnecessarily rewrite completed work. · Stage 1 must be completed as a formal audit and backup, even if some tasks have already started. · The 2 × 2 km prototype is the first playable milestone. · Finish one building completely before starting another. · Every designed area must be physically explorable using appropriate transportation. · Preserve all working assets and systems. · Use existing UE Store/Fab assets first. Research alternatives, but never download or purchase without approval. · No random trees, decorative clutter or artificial invisible walls. · Test every major milestone in a packaged build. · Never expand to 4 × 4 km until I personally play and approve the 2 × 2 km prototype. · Report actual results. Never describe untested code as working.
 "Quality and genuine playability always take priority over speed."
 
+## Tam yetki (sahibin mesajı, 27 Aralık 2026 15:43)
+"Take full autonomous ownership of building and integrating the NEW Aether9 Earth Base." Tam metin: `Documentation/gorev_tam_otonom_2026-12-27.txt`.
+Nasıl uygulanıyor:
+- Olağan yapım kararları (yerleşim, varlık seçimi, teknik çözüm, sıradaki bina) sorulmaz; yapılır, sınanır, raporlanır.
+- Bir binadan ötekine geçmek için onay beklenmez, ama bina bitmeden (iç mekân, kapı, ışık, çarpışma, paketli sınama) ötekine geçilmez.
+- 12 aşamanın sırası değişmez; mesajdaki 10 adım bu sıranın içine oturur.
+- Kaldırılmayanlar: 4 × 4 km için onun oynayıp onaylaması; satın alma ve indirme onayı; Ay ve Mars haritalarına dokunulmaması; MAY'in "bitti" sayılması için onun sözü.
+- "Batch 1–40": projede bu numaralarla adlandırılmış paket yok. Elimizdeki karşılığı `Paketler_2412/2512/2612` içindeki 80 pakettir ve hepsi denetlenir.
+
 ## 1. aşama denetim listesi
 - [ ] Eski harita derleniyor (14:09 evet), sınandı, etiketlendi, donduruldu
 - [ ] Yedek: Content, Config, Kaynak_Varliklar, Source; ayrı diskte; geri okunarak doğrulandı

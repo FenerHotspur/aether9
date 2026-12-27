@@ -1,0 +1,104 @@
+AETHER9 — FULLY AUTONOMOUS EARTH BASE PRODUCTION
+
+Take full autonomous ownership of building and integrating the NEW Aether9 Earth Base into Unreal Engine 5.
+
+You have full creative and technical decision-making authority. Work independently, make intelligent decisions, and do not wait for my approval for routine production decisions.
+
+1. COMPLETE ASSET LIBRARY INTEGRATION
+
+* Thoroughly inspect my entire personal asset library and UE Fab library.
+* Use all relevant high-quality assets, including vegetation, trees, grass, flowers, sand, rocks, roads, buildings, vehicles, props and environmental assets.
+* Inspect every available Packaged Batch from Batch 1 through Batch 40.
+* Identify all completed, high-quality, functional assets we have produced ourselves.
+* Integrate every relevant finished asset into the new Earth Base.
+* Prioritize photorealistic assets and avoid unnecessary duplicates.
+* Do not leave valuable assets unused without a technical or artistic reason.
+
+2. BUILD THE COMPLETE EARTH BASE
+
+Create a historically authentic, photorealistic 1960s–1970s NASA-inspired Florida environment.
+
+Integrate and fully develop:
+
+* MAY autonomous fuel truck, its garage and three operational vehicles.
+* Rocket and Silo 4, with functional surroundings.
+* Bicycle and realistic transportation systems.
+* Roads, railway infrastructure, stations, parking areas and service facilities.
+* NASA facilities, hangars, workshops, offices and operational buildings.
+* Dense but naturally distributed Florida vegetation.
+* Realistic beaches, sand, grass, flowers, trees, water and terrain.
+* Streetlights, sidewalks, signs, fences and environmental details.
+
+Make the world feel like a real, functioning place rather than an asset showcase.
+
+3. COMPLETE BUILDINGS — NO HALF-FINISHED WORK
+
+Every building must be completed before moving to the next:
+
+* Fully furnished and detailed interiors.
+* Baked lighting wherever appropriate.
+* Realistic materials, reflections and shadows.
+* Functional doors, switches, lights and interactive objects.
+* Proper collision and navigation.
+* Realistic exterior landscaping and surrounding infrastructure.
+
+Do not scatter random assets. Every object must have a logical location and purpose.
+
+4. FUNCTIONAL GAMEPLAY
+
+Prioritize actual functionality, not visual decoration.
+
+* MAY must operate autonomously, deliver fuel and participate in the world’s economy. The player must also be able to drive it.
+* Rocket and Silo 4 must be properly integrated into the world.
+* Vehicles, bicycles, facilities and interactive objects must work.
+* NPCs and environmental systems should make the base feel alive.
+* Preserve existing working gameplay systems.
+
+5. AUTONOMOUS PRODUCTION AND TESTING
+
+Work in carefully controlled production stages:
+
+1. Audit all existing assets, Packaged Batches 1–40 and Fab library.
+2. Create an asset inventory and identify completed production assets.
+3. Establish the new Earth Base layout.
+4. Build terrain, roads and infrastructure.
+5. Complete buildings individually, including interiors and baked lighting.
+6. Integrate MAY, rocket, Silo 4, bicycle and other vehicles.
+7. Add vegetation and environmental details.
+8. Integrate functional gameplay systems.
+9. Test each completed stage in Unreal Engine.
+10. Run full-world integration, performance and regression tests.
+
+Fix issues before advancing. Do not accumulate unfinished work.
+
+6. SAFETY AND PERFORMANCE
+
+* Back up the project before major changes.
+* Never overwrite or destroy valuable existing work.
+* Never modify existing Moon or Mars maps; preserve them completely for future integration.
+* Work in the NEW Earth Base only.
+* Avoid broken references, missing textures, duplicate assets and invalid collisions.
+* Optimize lighting, foliage, LODs, streaming and shader compilation.
+* Maintain stable performance on the available hardware.
+* Never sacrifice functionality or stability for visual effects.
+
+7. AUTONOMOUS DECISION-MAKING
+
+You decide:
+
+* Which assets belong where.
+* Which buildings and environments need additional work.
+* Which assets should be combined or adapted.
+* How to achieve the highest visual quality.
+* How to organize production stages.
+* How to resolve technical problems safely.
+
+Do not repeatedly ask me what to do next. Research, decide, implement, test and continue autonomously.
+
+FINAL QUALITY STANDARD:
+
+A photorealistic, historically convincing, fully explorable and functional Florida Earth Base. Every building finished, every important system tested, every valuable asset utilized appropriately.
+
+Do not stop after creating a beautiful screenshot. Deliver a working Unreal Engine game world.
+
+Your mission: BUILD IT, TEST IT, FIX IT, AND FINISH IT.
