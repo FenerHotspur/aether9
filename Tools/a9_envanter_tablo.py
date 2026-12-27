@@ -85,5 +85,5 @@ for ad_,f,g in(('Taşıma listesi','TASIMA_LISTESI.csv',[9,44,40,18,34,48,38]),(
     k=list(csv.reader(open(KOK+'/Documentation/'+f,encoding='utf-8-sig')));ws=W.create_sheet(ad_);sayfa(ws,k[0],k[1:],g)
     for r in ws.iter_rows(min_row=2):
         for h in r: h.alignment=Alignment(wrap_text=True,vertical='top')
-W.move_sheet('Taşıma listesi',-(len(W.sheetnames)-2));W.move_sheet('Eksikler',-(len(W.sheetnames)-3))
+W._sheets=[W[k] for k in('Özet','Taşıma listesi','Eksikler','Envanter','Eksik bağımlılıklar','C++ sistemleri','Fab adayları')];W.active=0
 W.save(C);print(len(rows),'varlık;',len(eksik),'eksik;',collections.Counter(r[5] for r in rows),collections.Counter(r[7] for r in rows))
