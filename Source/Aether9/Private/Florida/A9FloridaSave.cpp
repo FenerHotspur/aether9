@@ -2,6 +2,7 @@
 
 #include "Florida/A9FloridaSave.h"
 #include "Florida/A9Car.h"
+#include "Florida/A9TwoWheel.h"
 #include "Florida/A9House.h"
 #include "Florida/A9Sky.h"
 #include "Florida/A9Walker.h"
@@ -34,7 +35,7 @@ bool UA9FloridaSave::Read(UWorld* W)
 	const APawn* P = PC ? PC->GetPawn() : nullptr;
 	const AA9Sky* Sky = AA9Sky::Get(W);
 	if (!P || !Sky) { return false; }
-	const AA9Car* In = Cast<AA9Car>(P);
+	const APawn* In = Cast<AA9Car>(P) || Cast<AA9TwoWheel>(P) ? P : nullptr;
 	if (const AA9Walker* X = Cast<AA9Walker>(P)) { if (!X->Resting() && !X->GetCharacterMovement()->IsMovingOnGround()) { return false; } }
 	else if (!In || In->GetVelocity().Size() > 1500.0 || In->GetActorUpVector().Z < 0.8) { return false; }
 	Version = Now; At = P->GetActorLocation(); Yaw = static_cast<float>(PC->GetControlRotation().Yaw);
@@ -43,6 +44,7 @@ bool UA9FloridaSave::Read(UWorld* W)
 	for (TActorIterator<AA9House> It(W); It; ++It) { It->Remember(Parts); }
 	for (TActorIterator<AA9Door> It(W); It; ++It) { if (It->IsOpen()) { Doors.Add(Key(It->GetActorLocation())); } }
 	for (TActorIterator<AA9Car> It(W); It; ++It) { Cars.Add(Key(It->Born), It->GetActorTransform()); if (*It == In) { Driving = Key(It->Born); Yaw = static_cast<float>(It->GetActorRotation().Yaw); } }
+	for (TActorIterator<AA9TwoWheel> It(W); It; ++It) { Cars.Add(Key(It->Born), It->GetActorTransform()); if (*It == In) { Driving = Key(It->Born); Yaw = static_cast<float>(It->GetActorRotation().Yaw); } }
 	return true;
 }
 
@@ -56,6 +58,7 @@ void UA9FloridaSave::Write(UWorld* W)
 	{
 		if (const FTransform* T = Cars.Find(Key(It->Born))) { It->SetActorLocationAndRotation(T->GetLocation() + FVector(0.0, 0.0, 8.0), T->GetRotation(), false, nullptr, ETeleportType::ResetPhysics); }
 	}
+	for (TActorIterator<AA9TwoWheel> It(W); It; ++It) { if (const FTransform* T = Cars.Find(Key(It->Born))) { It->Put(*T); } }
 }
 
 UA9FloridaSave* UA9FloridaSave::Load()

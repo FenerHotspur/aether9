@@ -1,0 +1,102 @@
+#include "Florida/A9PlantField.h"
+
+#include "Components/HierarchicalInstancedStaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "EngineUtils.h"
+#include "HAL/IConsoleManager.h"
+#include "PhysicsEngine/BodySetup.h"
+#include "StaticMeshResources.h"
+
+AA9PlantField::AA9PlantField()
+{
+	PrimaryActorTick.bCanEverTick = false;
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+	RootComponent->SetMobility(EComponentMobility::Static);
+}
+
+FIntPoint AA9PlantField::Absorb(AActor* Source, bool bSolid, const TArray<FVector4>& NoGo)
+{
+	FIntPoint Count(0, 0);
+	if (!Source) { return Count; }
+	Modify();
+	TInlineComponentArray<UInstancedStaticMeshComponent*> Parts(Source);
+	for (UInstancedStaticMeshComponent* S : Parts)
+	{
+		if (!S || !S->GetStaticMesh() || S->GetInstanceCount() == 0) { continue; }
+		TArray<FTransform> Keep;
+		Keep.Reserve(S->GetInstanceCount());
+		for (int32 i = 0; i < S->GetInstanceCount(); ++i)
+		{
+			FTransform T;
+			if (!S->GetInstanceTransform(i, T, true)) { continue; }
+			const FVector L = T.GetLocation();
+			const bool bOut = NoGo.ContainsByPredicate([&L](const FVector4& B) { return L.X > B.X && L.Y > B.Y && L.X < B.Z && L.Y < B.W; });
+			if (bOut) { ++Count.Y; } else { Keep.Add(T); }
+		}
+		if (Keep.Num() == 0) { continue; }
+		UHierarchicalInstancedStaticMeshComponent* C = NewObject<UHierarchicalInstancedStaticMeshComponent>(this, MakeUniqueObjectName(this, UHierarchicalInstancedStaticMeshComponent::StaticClass(), S->GetStaticMesh()->GetFName()), RF_Transactional);
+		C->CreationMethod = EComponentCreationMethod::Instance;
+		C->SetMobility(EComponentMobility::Static);
+		C->SetStaticMesh(S->GetStaticMesh());
+		C->InstanceStartCullDistance = S->InstanceStartCullDistance;
+		C->InstanceEndCullDistance = S->InstanceEndCullDistance;
+		C->WorldPositionOffsetDisableDistance = S->WorldPositionOffsetDisableDistance;
+		C->CastShadow = S->CastShadow;
+		C->bCastDynamicShadow = S->bCastDynamicShadow;
+		C->bReceivesDecals = false;
+		C->SetCanEverAffectNavigation(false);
+		C->SetCollisionProfileName(bSolid ? TEXT("BlockAll") : TEXT("NoCollision"));
+		C->SetupAttachment(RootComponent);
+		AddInstanceComponent(C);
+		C->RegisterComponent();
+		C->AddInstances(Keep, false, true);
+		Count.X += Keep.Num();
+	}
+	MarkPackageDirty();
+	return Count;
+}
+
+float AA9PlantField::FitTrunk(UStaticMesh* Mesh, float Height)
+{
+#if WITH_EDITOR
+	if (!Mesh || !Mesh->GetRenderData() || Mesh->GetRenderData()->LODResources.Num() == 0) { return 0.f; }
+	const FPositionVertexBuffer& P = Mesh->GetRenderData()->LODResources[0].VertexBuffers.PositionVertexBuffer;
+	// gövde: yerden 40-170 cm arasındaki köşelerden kök eksenine en yakın olanlar
+	TArray<float> D;
+	for (uint32 i = 0; i < P.GetNumVertices(); ++i)
+	{
+		const FVector3f V = P.VertexPosition(i);
+		if (V.Z > 40.f && V.Z < 170.f) { D.Add(FVector2f(V.X, V.Y).Size()); }
+	}
+	if (D.Num() < 6) { return 0.f; }
+	D.Sort();
+	const float Radius = FMath::Clamp(D[D.Num() / 2], 6.f, 60.f);
+	Mesh->Modify();
+	Mesh->CreateBodySetup();
+	UBodySetup* B = Mesh->GetBodySetup();
+	B->Modify();
+	B->RemoveSimpleCollision();
+	FKSphylElem E;
+	E.Center = FVector(0.f, 0.f, Height * .5f);
+	E.Radius = Radius;
+	E.Length = FMath::Max(1.f, Height - 2.f * Radius);
+	B->AggGeom.SphylElems.Add(E);
+	B->CollisionTraceFlag = CTF_UseSimpleAsComplex;
+	B->InvalidatePhysicsData();
+	B->CreatePhysicsMeshes();
+	Mesh->MarkPackageDirty();
+	return Radius;
+#else
+	return 0.f;
+#endif
+}
+
+static FAutoConsoleCommandWithWorldAndArgs GA9FlBitki(TEXT("a9.FlBitki"), TEXT("Florida bitki katmanı: 0 gizle, 1 göster"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		if (!World) { return; }
+		const bool bOn = Args.Num() == 0 || FCString::Atoi(*Args[0]) != 0;
+		int32 N = 0;
+		for (TActorIterator<AA9PlantField> It(World); It; ++It) { It->SetActorHiddenInGame(!bOn); It->SetActorEnableCollision(bOn); ++N; }
+		UE_LOG(LogTemp, Display, TEXT("[A9] FL BITKI %d katman %s"), N, bOn ? TEXT("acik") : TEXT("kapali"));
+	}));

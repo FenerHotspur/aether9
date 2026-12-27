@@ -1,10 +1,11 @@
 # PCG DENEMESİ (sahibin isteği, 27 Aralık 2026 20:54 ve 20:58): Unreal'ın Procedural Content Generation eklentisi ağacı, çalıyı, otu, çakılı, kabuğu, kuru dalı ve sokak lambasını KURALLA dizer.
-# Yalnız deneme kopyasında çalışır: /Game/Florida/Deneme/Harita/L_A9_FL_Pcg (a9_fl_kur.py -A9FLDeneme kurar). Asıl haritaya, Ay'a ve Mars'a dokunmaz.  Rapor: Saved/A9_PCG_Kur.json
+# -A9FLAsil: sahibin onayı (27 Aralık 22:17, "güvenli bir şekilde ana haritaya ekle") ile asıl Florida haritasına ekler: PCG dizer, sonuç AA9PlantField aktörlerine geçer, PCG'nin kendisi haritada kalmaz.
+# Bayraksız yalnız deneme kopyasında çalışır: /Game/Florida/Deneme/Harita/L_A9_FL_Pcg (a9_fl_kur.py -A9FLDeneme kurar). Asıl haritaya, Ay'a ve Mars'a dokunmaz.  Rapor: Saved/A9_PCG_Kur.json
 #   UnrealEditor.exe Aether9.uproject -EnablePlugins=PCG -ExecCmds="py C:/.../Tools/a9_pcg_kur.py"
 import unreal,traceback,os,json
 _q=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir());_k=open(_q+'Tools/a9_fl_kur.py',encoding='utf-8').read()
 exec(_k[:_k.index("@adim('Yol malzemeleri')")].replace('A9_FL_Kur','A9_PCG_Kur'))
-HAR='/Game/Florida/Deneme/Harita/L_A9_FL_Pcg';KP=KF+'Pcg/';DG='/Game/Florida/Deneme/Pcg'
+ASIL='-A9FLAsil' in unreal.SystemLibrary.get_command_line();HAR='/Game/Florida/Maps/L_A9_Florida' if ASIL else '/Game/Florida/Deneme/Harita/L_A9_FL_Pcg';R['asil']=ASIL;KP=KF+'Pcg/';DG='/Game/Florida/Deneme/Pcg'
 exec(compile(open(P+'Tools/a9_pcg_bitki.py',encoding='utf-8').read(),'a9_pcg_bitki','exec'),globals())
 def en(sinif,*adlar):      # sayılan türün adı sürümden sürüme değişir: bulunmazsa seçenekler rapora yazılır
     for a in adlar:
@@ -45,8 +46,8 @@ def dik(c,son,mod,uz,golge,y):
 # tür: harita ve kanal, metrekareye aday sayısı, noktanın yarı boyu (cm), modeller, boy, gömülme (cm), görüş (m), gölge, birbirine girmesin mi, yoğunluk çarpanı
 KIYI=(86000.,132000.,-150000.,51600.);KASABA=(-25000.,35000.,-32000.,32000.);HEP=(-70000.,131600.,-150000.,51600.)
 TUR=dict(
- Mese=dict(m=('T_FL_Habitat','B'),kutu=HEP,ppm=.012,ex=330.,mod=(('Mese0',2),('Mese1',2),('Elm09',2),('Elm10',2),('Maple10',2),('Maple11',2)),boy=(.55,.98),z=-12.,uz=1250.,golge=True,ayikla=True,egik=2.),
- Palmiye=dict(m=('T_FL_Habitat','A'),kutu=HEP,ppm=.014,ex=170.,mod=(('Palm',1),),boy=(.26,.52),z=-15.,uz=1250.,golge=True,ayikla=True,egik=4.),
+ Mese=dict(m=('T_FL_Habitat','B'),kutu=HEP,ppm=.012,ex=330.,mod=(('Mese0',2),('Mese1',2),('Elm09',2),('Elm10',2),('Maple10',2),('Maple11',2)),boy=(.55,.98),z=-12.,uz=900.,golge=True,ayikla=True,egik=2.),
+ Palmiye=dict(m=('T_FL_Habitat','A'),kutu=HEP,ppm=.014,ex=170.,mod=(('Palm',1),),boy=(.26,.52),z=-15.,uz=900.,golge=True,ayikla=True,egik=4.),
  Palmetto=dict(m=('T_FL_Habitat','G'),kutu=HEP,ppm=.10,ex=110.,mod=(('Palmetto1',3),('Palmetto2',3),('Cali',1),('Cali2',1)),boy=(.65,1.25),z=-8.,uz=140.,golge=True,ayikla=True,egik=6.),
  Egrelti=dict(m=('T_FL_Habitat','B'),kutu=HEP,ppm=.06,ex=60.,mod=(('Egrelti',1),),boy=(.7,1.3),z=-3.,uz=45.,golge=False,egik=8.),
  Ot=dict(m=('T_FL_Habitat','G'),kutu=HEP,ppm=.20,ex=60.,mod=(('Ot',1),),boy=(.6,1.2),z=-3.,uz=45.,golge=False,egik=8.),
@@ -99,6 +100,21 @@ def sayim(a):
         m=c.get_editor_property('static_mesh');ad9=m.get_name() if m else '?';n9=c.get_instance_count();t[ad9]=t.get(ad9,0)+n9
         for i in range(0,n9,max(1,n9//300)): z=c.get_instance_transform(i,True);z=z[1] if isinstance(z,tuple) else z;k9+=z.translation.z<-300.
     t['gomulu_ornek']=k9;return t
+GOV=dict(Mese0=420.,Mese1=420.,Elm09=420.,Elm10=420.,Maple10=420.,Maple11=420.,Palm=1500.,Lamba=900.)      # gövde kapsülünün boyu, cm: oyuncu ve araç gövdeye çarpar, yaprağa çarpmaz
+_e=json.load(open(KF+'ev_yer.json'));YASAK=[(x0*100.-300.,y0*100.-300.,x1*100.+300.,y1*100.+300.) for x0,x1,y0,y1 in((38,66,76,100),(112,128,70,101),(-2,26,-6,24),(-28,4,-126,-96),(30,190,165,228),(5,106,478,506),(88,104,404,430),(548,578,60,98),(560,640,410,470),(240,270,312,340),(-56,-26,425,452))]+[((_e['x']-26)*100.,(_e['y']-26)*100.,(_e['x']+26)*100.,(_e['y']+26)*100.)]      # KASABA_YERLESIM.md'deki parseller ve ev: harita zaten boş bırakır, bu ikinci emniyet
+def devral():
+    R['katman']={};yer={}
+    for ad,a,c,_d,_t in HAC:
+        w=ea.spawn_actor_from_class(unreal.A9PlantField,V(0.,0.,0.));w.set_actor_label('FL_Bitki_'+ad);w.set_editor_property('is_spatially_loaded',False);w.set_folder_path('Bitki');dolu=ad in('Mese','Palmiye','Lamba')
+        s=w.absorb(a,dolu,[] if ad=='Lamba' else [unreal.Vector4(*q) for q in YASAK]);R['katman'][ad]=[s.x,s.y]
+        if dolu:
+            L_=yer.setdefault(ad,[])
+            for m in w.get_components_by_class(unreal.InstancedStaticMeshComponent):
+                for i in range(m.get_instance_count()): z=m.get_instance_transform(i,True);z=z[1] if isinstance(z,tuple) else z;L_.append([round(z.translation.x/100.,2),round(z.translation.y/100.,2),round(z.translation.z/100.,2),round(z.scale3d.x,2)])
+    json.dump(yer,open(P+'Saved/A9_FL_agac.json','w'));HAC.clear()
+    for a in ea.get_all_level_actors():
+        if isinstance(a,(unreal.PCGVolume,unreal.A9Route)) or a.get_class().get_name()=='PCGWorldActor': ea.destroy_actor(a)
+    R['kalan_pcg']=[a.get_class().get_name() for a in ea.get_all_level_actors() if 'PCG' in a.get_class().get_name()];kaydet()
 def adimla(dt):
     D['bek']-=min(dt,.1);D['t']+=dt
     if D['bek']>0: return
@@ -106,8 +122,8 @@ def adimla(dt):
     if f==0: le.load_level(HAR);D['faz']=1;D['bek']=6.;return
     if f==1:
         for a in ea.get_all_level_actors():
-            if isinstance(a,(unreal.PCGVolume,unreal.A9Route)) or a.get_class().get_name()=='PCGWorldActor': ea.destroy_actor(a)
-        R['harita']=ue.get_editor_world().get_path_name();zemin_etiketle();modeller_kur();doku_yukle()
+            if isinstance(a,(unreal.PCGVolume,unreal.A9Route,unreal.A9PlantField)) or a.get_class().get_name()=='PCGWorldActor': ea.destroy_actor(a)
+        R['harita']=ue.get_editor_world().get_path_name();zemin_etiketle();modeller_kur();R['govde']={k:round(unreal.A9PlantField.fit_trunk(PB[k],h),1) for k,h in GOV.items() if PB.get(k)};[eal.save_loaded_asset(PB[k],False) for k in GOV if PB.get(k)];doku_yukle()
         for ad,T in TUR.items():
             try: hacim(ad,cizge(ad,T),T['kutu'])
             except Exception: R['hata'].append(ad+' '+traceback.format_exc()[-900:])
@@ -122,7 +138,8 @@ def adimla(dt):
         if (c.get_editor_property('generated') and not c.get_editor_property('generation_in_progress')) or sn>240: R.setdefault('dikilen',{})[ad]=dict(sayi=sayim(a),sn=round(sn,1),uretildi=bool(c.get_editor_property('generated')));kaydet();D['i']+=1;D['bek']=.5
         return
     if f==3:
-        eal.save_loaded_asset(MZ,False);eal.save_loaded_asset(MS,False);ic=[x for x in list(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())+list(unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages())];de=[x for x in ic if '/Florida/Deneme/' in str(x.get_path_name())];R['dokunulmayan']=[str(x.get_path_name()) for x in ic if x not in de][:30]      # yalnız deneme klasörü kaydedilir
+        if ASIL: devral()
+        eal.save_loaded_asset(MZ,False);eal.save_loaded_asset(MS,False);ic=[x for x in list(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())+list(unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages())];de=[x for x in ic if any(q in str(x.get_path_name()) for q in(('/Florida/Deneme/','/Florida/Bitki/','/Florida/Maps/') if ASIL else ('/Florida/Deneme/',)))];R['dokunulmayan']=[str(x.get_path_name()) for x in ic if x not in de][:30]      # yalnız deneme klasörü kaydedilir
         R['kayit']=bool(unreal.EditorLoadingAndSavingUtils.save_packages(de,True));R['kaydedilen']=len(de);R['bitti']=True;kaydet();D['faz']=4;D['bek']=3.;return
     unreal.unregister_slate_post_tick_callback(HH);unreal.SystemLibrary.quit_editor()
 def tik(dt):

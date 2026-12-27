@@ -22,6 +22,12 @@ struct FA9RideData
 	int32 Motor = 0;
 	bool bAir = false;
 	double Door = 1.0;
+	// Kabin: eski tablonun parçaları ve yerleri (sağ elli, metre).
+	FString Cab[3];
+	FVector CabAt[3] = { FVector::ZeroVector, FVector::ZeroVector, FVector::ZeroVector }, DialAt[5];
+	int32 Dial[5] = {};
+	float DialSize[5] = {}, Sweep[5] = { 1.f, 1.f, 1.f, 1.f, 1.f };
+	double Rake = 0.0, Dash = 0.0, Top = 80.0;
 };
 namespace A9Base { bool RideData(int32 Which, FA9RideData& Out); }
 
@@ -60,6 +66,10 @@ private:
 	void OnStick(const FInputActionValue& V);
 	void OnLeave();
 	void Sound(float Dt);
+	void Cabin(float Dt);
+	void Leaves(float Dt);
+	void OnHorn();
+	void Play(const TCHAR* Name, float Volume, float Pitch = 1.f) const;
 	UAudioComponent* Loop(const FString& Name);
 
 	FA9RideData R;
@@ -68,6 +78,12 @@ private:
 	UPROPERTY() TObjectPtr<UInputMappingContext> Keys;
 	UPROPERTY() TArray<TObjectPtr<UInputAction>> Acts;
 	UPROPERTY() TArray<TObjectPtr<UAudioComponent>> Motor;
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Cab;      // kabin, direksiyon, vites, beş ibre: yalnız içerideyken
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Leaf;     // MAY: iki kapı, iki kaput kapağı
+	float DoorNow = 0.f, DoorWant = 0.f, DoorSpeed = 0.f, EnterIn = -1.f, ShutIn = -1.f, Needle[5] = { -135.f, -60.f, -60.f, -60.f, -60.f }, Heat = 0.f;
+	FVector2D Lever = FVector2D::ZeroVector;
+	TWeakObjectPtr<AA9Walker> Waiting;
+	bool bBraked = false;
 	float Gas = 0.f, Turn = 0.f, Since = -1.f, Load = 0.f, LookYaw = 0.f, LookPitch = -4.f;
 	FVector2D Stick = FVector2D::ZeroVector;
 

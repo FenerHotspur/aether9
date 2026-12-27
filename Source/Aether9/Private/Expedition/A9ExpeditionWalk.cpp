@@ -464,6 +464,8 @@ bool A9Base::RideData(int32 i, FA9RideData& Out)
 	Out.Mesh = FString(TEXT("/Game/Aether9/EarthSide/Meshes/")) + R.Mesh; Out.Base = R.Base; Out.Mass = R.Mass; Out.Power = R.Power; for (int32 k = 0; k < 4; ++k) { Out.Pull[k] = R.Pull[k]; }
 	Out.Drag = R.Drag; Out.Grip = R.Grip; Out.Lock = R.Lock; Out.Nose = R.Nose; Out.Tail = R.Tail; Out.Half = R.Half; Out.Eye = R.Eye; Out.Door = R.Door;
 	Out.Shift = RideShift[i]; Out.Gearing = RideGearing[i]; Out.Low = RideLow[i]; Out.High = RideHigh[i]; Out.Motor = RideMotor[i]; Out.bAir = RideAir[i];
+	Out.Cab[0] = R.Cab; Out.Cab[1] = R.Wheel; Out.Cab[2] = R.Lever; Out.CabAt[1] = R.WheelAt; Out.CabAt[2] = R.LeverAt; Out.Rake = RideRake[i]; Out.Dash = RideDash[i]; Out.Top = R.Top;
+	for (int32 k = 0; k < 5; ++k) { Out.Dial[k] = static_cast<int32>(R.Dial[k]); Out.DialAt[k] = R.DialAt[k]; Out.DialSize[k] = R.DialSize[k]; Out.Sweep[k] = R.Sweep[k]; }
 	return true;
 }
 

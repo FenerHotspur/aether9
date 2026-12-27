@@ -19,6 +19,7 @@
 #include "EngineUtils.h"
 #include "Components/AudioComponent.h"
 #include "Florida/A9Car.h"
+#include "Florida/A9TwoWheel.h"
 #include "Florida/A9FloridaSave.h"
 #include "Florida/A9House.h"
 #include "Florida/A9Sky.h"
@@ -160,6 +161,7 @@ void AA9Walker::Use()
 	if (Home.IsValid() && HomePart >= 0) { Home->Use(HomePart, this); }
 	else if (AA9Door* D = Cast<AA9Door>(Look.Get())) { D->Use(this); }
 	else if (AA9Car* C = Cast<AA9Car>(Look.Get())) { C->Enter(this); }
+	else if (AA9TwoWheel* T = Cast<AA9TwoWheel>(Look.Get())) { T->Enter(this); }
 }
 
 void AA9Walker::Landed(const FHitResult& Hit)
@@ -243,7 +245,7 @@ void AA9Walker::Tick(float Dt)
 		if (Was && Was != Home.Get()) { Was->Focus(-1); }
 		if (Home.IsValid()) { Home->Focus(HomePart); }
 	}
-	for (const FHitResult& H : Hits) { if (H.GetActor() && (H.GetActor()->IsA<AA9Door>() || H.GetActor()->IsA<AA9Car>())) { Look = H.GetActor(); break; } }
+	for (const FHitResult& H : Hits) { if (H.GetActor() && (H.GetActor()->IsA<AA9Door>() || H.GetActor()->IsA<AA9Car>() || H.GetActor()->IsA<AA9TwoWheel>())) { Look = H.GetActor(); break; } }
 	if (!Look.IsValid()) { TArray<FOverlapResult> O; if (GetWorld()->OverlapMultiByObjectType(O, A + (B - A) * 0.5, FQuat::Identity, FCollisionObjectQueryParams(FCollisionObjectQueryParams::AllObjects), FCollisionShape::MakeSphere(70.f), Q)) { for (const FOverlapResult& H : O) { if (AA9Door* D = Cast<AA9Door>(H.GetActor())) { Look = D; break; } } } }
 }
 
@@ -429,6 +431,7 @@ void AA9FloridaMode::Settle(float Dt)
 	if (!Book->Driving.IsEmpty())
 	{
 		for (TActorIterator<AA9Car> It(GetWorld()); It; ++It) { if (UA9FloridaSave::Key(It->Born) == Book->Driving) { W->GetCharacterMovement()->SetMovementMode(MOVE_Walking); It->Enter(W); break; } }
+		for (TActorIterator<AA9TwoWheel> It(GetWorld()); It; ++It) { if (UA9FloridaSave::Key(It->Born) == Book->Driving) { W->GetCharacterMovement()->SetMovementMode(MOVE_Walking); It->Enter(W); break; } }
 	}
 	else
 	{
@@ -446,7 +449,7 @@ void AA9FloridaMode::Tick(float Dt)
 	if (Phase != 0) { Settle(Dt); return; }
 	Outside(Dt);
 	// Kayıt: 45 saniyede bir ve araçtan inince; oyuncu havadaysa iki saniye sonra yeniden denenir.
-	const bool bCar = Cast<AA9Car>(UGameplayStatics::GetPlayerPawn(this, 0)) != nullptr;
+	const APawn* Riding = UGameplayStatics::GetPlayerPawn(this, 0); const bool bCar = Cast<AA9Car>(Riding) || Cast<AA9TwoWheel>(Riding);
 	if (bWasCar && !bCar) { KeepIn = FMath::Min(KeepIn, 1.f); }
 	bWasCar = bCar; KeepIn -= Dt;
 	if (!bTest && KeepIn <= 0.f) { KeepIn = Keep(false) ? 45.f : 2.f; }
@@ -555,7 +558,7 @@ namespace
 		}
 		else if (A[0] == TEXT("kaydet") || A[0] == TEXT("yukle")) { if (AA9FloridaMode* M = W->GetAuthGameMode<AA9FloridaMode>()) { if (A[0] == TEXT("yukle")) { M->Recall(); } else { UE_LOG(LogA9Florida, Display, TEXT("[A9] FL KAYDET %d"), M->Keep(false) ? 1 : 0); } } }
 		else if (A[0] == TEXT("bak")) { PC->SetControlRotation(FRotator(F(2), F(1), 0.0)); }
-		else if (A[0] == TEXT("kullan")) { if (AA9Walker* X = Cast<AA9Walker>(P)) { X->Use(); } else if (AA9Car* C = Cast<AA9Car>(P)) { C->Leave(); } }
+		else if (A[0] == TEXT("kullan")) { if (AA9Walker* X = Cast<AA9Walker>(P)) { X->Use(); } else if (AA9Car* C = Cast<AA9Car>(P)) { C->Leave(); } else if (AA9TwoWheel* T = Cast<AA9TwoWheel>(P)) { T->Leave(); } }
 		else if (A[0] == TEXT("ev"))      // ev | ev parça: durum ya da parçayı kullan;  evbak parça: önüne geçip bak
 		{
 			for (AA9House* It : Closest(W, P, A[0] == TEXT("evgit") && A.IsValidIndex(6) ? FName(*A[6]) : NAME_None))
@@ -589,7 +592,7 @@ namespace
 			UE_LOG(LogA9Florida, Display, TEXT("[A9] FL TARAMA: %d nokta, %d delik, %d dik, %d su altinda;%s"), Points, Holes, Steep, Wet, *Where);
 		}
 		FString Said;
-		if (const AA9Walker* X = Cast<AA9Walker>(PC->GetPawn())) { Said = X->Report(); } else if (const AA9Car* C = Cast<AA9Car>(PC->GetPawn())) { Said = C->Report(); }
+		if (const AA9Walker* X = Cast<AA9Walker>(PC->GetPawn())) { Said = X->Report(); } else if (const AA9Car* C = Cast<AA9Car>(PC->GetPawn())) { Said = C->Report(); } else if (const AA9TwoWheel* T = Cast<AA9TwoWheel>(PC->GetPawn())) { Said = T->Report(); }
 		UE_LOG(LogA9Florida, Display, TEXT("[A9] FL %s: %s"), *A[0], *Said);
 	}
 	FAutoConsoleCommandWithWorldAndArgs GFl(TEXT("a9.Fl"), TEXT("Yeni açık dünya: durum | git x y yaw | bak yaw pitch | kullan"), FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Fl));

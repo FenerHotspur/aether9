@@ -77,7 +77,17 @@ void AA9Car::BeginPlay()
 	Super::BeginPlay();
 	Born = GetActorLocation();
 	Build();
-	if (!bReady) { UE_LOG(LogA9Car, Error, TEXT("[A9] ARAC %d tablosu yok"), Ride); }
+	if (!bReady) { UE_LOG(LogA9Car, Error, TEXT("[A9] ARAC %d tablosu yok"), Ride); return; }
+	Skin->bCastHiddenShadow = true;      // içerideyken dış kabuk çizilmez ama gölgesi kalır
+	if (Ride != 8) { return; }
+	for (const TCHAR* N : { TEXT("SM_DV_MayKapi_L"), TEXT("SM_DV_MayKapi_R"), TEXT("SM_DV_MayKaput_L"), TEXT("SM_DV_MayKaput_R") })      // MAY'ın kapıları ve kaputu ayrı parçadır
+	{
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *(FString(TEXT("/Game/Aether9/EarthSide/Meshes/")) + N), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!M) { UE_LOG(LogA9Car, Error, TEXT("[A9] EKSIK MODEL: %s"), N); }
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+		C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(M); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->bCastHiddenShadow = true; C->SetupAttachment(Skin); C->RegisterComponent();
+		Leaf.Add(C);
+	}
 }
 
 UAudioComponent* AA9Car::Loop(const FString& Name)
@@ -89,10 +99,84 @@ UAudioComponent* AA9Car::Loop(const FString& Name)
 	return C;
 }
 
+void AA9Car::Play(const TCHAR* Name, float Volume, float Pitch) const
+{
+	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *(FString(TEXT("/Game/Aether9/Expedition/Audio/")) + Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) { UGameplayStatics::PlaySound2D(this, S, Volume, Pitch); }
+}
+
+void AA9Car::OnHorn()
+{
+	Play(R.Motor == 6 ? TEXT("SW_MY_Korna") : *FString::Printf(TEXT("SW_DV_Korna_%d"), FMath::Clamp(R.Motor, 0, 1)), 0.9f);
+}
+
+/** MAY'ın kapısı: kol çekilir, kapı dışa açılır, oturunca kapanır; inince de öyle (A9ExpeditionMayDoors.cpp ile aynı menteşe). */
+void AA9Car::Leaves(float Dt)
+{
+	if (EnterIn >= 0.f && (EnterIn -= Dt) < 0.f) { EnterIn = -1.f; if (AA9Walker* W = Waiting.Get(); W && FVector::Dist2D(W->GetActorLocation(), GetActorLocation()) < 800.0) { Enter(W); } Waiting.Reset(); ShutIn = 0.25f; }
+	if (ShutIn >= 0.f && (ShutIn -= Dt) < 0.f) { ShutIn = -1.f; DoorWant = 0.f; DoorSpeed = 0.f; }
+	if (DoorWant > DoorNow) { DoorSpeed = FMath::Min(DoorSpeed + 9.f * Dt, FMath::Min(2.2f, 0.25f + 4.5f * (1.f - DoorNow))); DoorNow = FMath::Min(DoorNow + DoorSpeed * Dt, 1.f); }
+	else if (DoorWant < DoorNow) { DoorSpeed += 9.f * Dt; DoorNow -= DoorSpeed * Dt; if (DoorNow <= 0.f) { DoorNow = 0.f; Play(TEXT("SW_MY_KapiKapa"), 0.95f); } }
+	else { return; }
+	if (!Leaf.Num() || !Leaf[0]) { return; }
+	const FVector Hinge(-57.5, -95.0, 0.0);
+	const FQuat Q(FVector::ZAxisVector, FMath::DegreesToRadians(DoorNow * 62.0));
+	Leaf[0]->SetRelativeLocationAndRotation(Hinge - Q.RotateVector(Hinge), Q);
+}
+
+/** Direksiyon, vites kolu ve ibreler gerçek değerleri gösterir. Yakıt yeni haritada henüz harcanmaz: depo yarım durur. */
+void AA9Car::Cabin(float Dt)
+{
+	if (Cab.Num() < 3) { return; }
+	const double V = FMath::Abs(SeenV.load()), Rpm = SeenRpm.load(); const int32 G = SeenGear.load();
+	const bool bOn = Since > 1.f;
+	if (Cab[1]) { Cab[1]->SetRelativeRotation((FRotator(-R.Rake, 0.0, 0.0).Quaternion() * FRotator(0.0, 0.0, FMath::RadiansToDegrees(SeenSteer.load()) * 14.0).Quaternion()).Rotator()); }
+	static const FVector2D Slot[] = { FVector2D(-7, -9), FVector2D(8, -4), FVector2D(-8, -4), FVector2D(8, 5) };
+	Lever = FMath::Vector2DInterpTo(Lever, Slot[FMath::Clamp(G, 0, 3)], Dt, 9.f);
+	if (Cab[2]) { Cab[2]->SetRelativeRotation(FRotator(-Lever.X, 0.0, Lever.Y)); }
+	Heat = FMath::Min(Heat + (bOn ? Dt / 240.f : 0.f), 0.5f);
+	for (int32 i = 0; i < 5; ++i)      // 0 hız, 1 yakıt, 2 ısı, 3 yağ, 4 akım, 5 devir, 6 hava
+	{
+		float To = -60.f;
+		switch (R.Dial[i])
+		{
+		case 0: To = static_cast<float>(-135.0 + 270.0 * FMath::Min(V * 2.23694 / R.Top, 1.0)); break;
+		case 1: To = bOn ? 0.f : -60.f; break;
+		case 2: To = -60.f + 120.f * Heat; break;
+		case 3: To = -60.f + 120.f * (Rpm > 400.0 ? 0.45f + 0.1f * static_cast<float>(Rpm / 3000.0) : 0.f); break;
+		case 5: To = static_cast<float>(-135.0 + 270.0 * FMath::Clamp(Rpm / 4000.0, 0.0, 1.0)); break;
+		case 6: To = -60.f + 120.f * 0.75f; break;
+		default: To = -60.f + 120.f * (bOn ? 0.58f : 0.f); break;
+		}
+		Needle[i] = FMath::FInterpTo(Needle[i], To * R.Sweep[i], Dt, 6.f);
+		if (Cab.IsValidIndex(3 + i) && Cab[3 + i]) { Cab[3 + i]->SetRelativeRotation((FRotator(-R.Dash, 0.0, 0.0).Quaternion() * FRotator(0.0, 0.0, Needle[i]).Quaternion()).Rotator()); }
+	}
+	const bool bBrake = (Gas < -0.05f && SeenV.load() > 0.3) || (Gas > 0.05f && SeenV.load() < -0.3);
+	if (R.bAir && bBraked && !bBrake) { Play(R.Motor == 6 ? TEXT("SW_MY_Birak") : TEXT("SW_DV_Hava"), 0.62f, FMath::FRandRange(0.96f, 1.06f)); }
+	bBraked = bBrake;
+}
+
 void AA9Car::Enter(AA9Walker* Who)
 {
 	APlayerController* PC = Who ? Cast<APlayerController>(Who->GetController()) : nullptr;
 	if (!PC || !bReady || Driver) { return; }
+	if (Leaf.Num() && DoorNow < 0.5f)
+	{
+		if (EnterIn < 0.f) { Waiting = Who; EnterIn = 0.62f; ShutIn = -1.f; DoorWant = 1.f; DoorSpeed = 0.f; Play(TEXT("SW_MY_KapiAc"), 0.8f); }
+		return;
+	}
+	if (!Leaf.Num()) { Play(*FString::Printf(TEXT("SW_DV_KapiAc_%d"), R.Motor == 1 ? 1 : 0), 0.7f); }
+	for (int32 i = 0; i < 8; ++i)
+	{
+		const FString N = i < 3 ? R.Cab[i] : FString(TEXT("Ibre"));
+		UStaticMesh* M = N.IsEmpty() ? nullptr : LoadObject<UStaticMesh>(nullptr, *(TEXT("/Game/Aether9/EarthSide/Meshes/SM_DV_") + N), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!M) { UE_LOG(LogA9Car, Error, TEXT("[A9] EKSIK MODEL: SM_DV_%s"), *N); }
+		const FVector At = i < 3 ? R.CabAt[i] : R.DialAt[i - 3];
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+		C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(M); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetupAttachment(Skin);
+		C->SetRelativeLocation(FVector(At.X, -At.Y, At.Z) * 100.0); if (i > 2) { C->SetRelativeScale3D(FVector(R.DialSize[i - 3])); }
+		C->RegisterComponent(); Cab.Add(C);
+	}
+	if (Cab[0] && Cab[0]->GetStaticMesh()) { Skin->SetVisibility(false, false); for (UStaticMeshComponent* L : Leaf) { L->SetVisibility(false); } }
 	Driver = Who;
 	Who->SetActorHiddenInGame(true); Who->SetActorEnableCollision(false);
 	LookYaw = 0.f; LookPitch = -4.f; Since = 0.f;
@@ -122,6 +206,9 @@ bool AA9Car::Leave()
 		const FVector To = H.ImpactPoint + FVector(0, 0, Hi + 3.0);
 		if (GetWorld()->OverlapBlockingTestByChannel(To, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(Rad, Hi), Q)) { continue; }
 		AA9Walker* W = Driver; Driver = nullptr;
+		for (UStaticMeshComponent* C : Cab) { if (C) { C->DestroyComponent(); } }
+		Cab.Reset(); Skin->SetVisibility(true, false); for (UStaticMeshComponent* L : Leaf) { L->SetVisibility(true); }
+		if (Leaf.Num()) { DoorNow = 0.99f; DoorWant = 1.f; ShutIn = 0.52f; Play(TEXT("SW_MY_KapiAc"), 0.8f); }
 		W->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
 		W->SetActorLocationAndRotation(To, Yaw, false, nullptr, ETeleportType::TeleportPhysics);
 		W->SetActorHiddenInGame(false); W->SetActorEnableCollision(true);
@@ -158,6 +245,7 @@ void AA9Car::SetupPlayerInputComponent(UInputComponent* Input)
 		UInputAction* L = Make(TEXT("Bak"), EInputActionValueType::Axis2D); Keys->MapKey(L, EKeys::Mouse2D);
 		UInputAction* St = Make(TEXT("BakCubuk"), EInputActionValueType::Axis2D); { UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(this); Z->LowerThreshold = 0.14f; Keys->MapKey(St, EKeys::Gamepad_Right2D).Modifiers.Add(Z); }
 		UInputAction* Out = Make(TEXT("In"), EInputActionValueType::Boolean); Keys->MapKey(Out, EKeys::E); Keys->MapKey(Out, EKeys::Gamepad_FaceButton_Left);
+		UInputAction* Horn = Make(TEXT("Korna"), EInputActionValueType::Boolean); Keys->MapKey(Horn, EKeys::H); Keys->MapKey(Horn, EKeys::Gamepad_LeftThumbstick);
 	}
 	E->BindAction(Acts[0], ETriggerEvent::Triggered, this, &AA9Car::OnDrive); E->BindAction(Acts[0], ETriggerEvent::Completed, this, &AA9Car::OnDriveEnd);
 	E->BindAction(Acts[1], ETriggerEvent::Triggered, this, &AA9Car::OnTurn); E->BindAction(Acts[1], ETriggerEvent::Completed, this, &AA9Car::OnTurnEnd);
@@ -165,6 +253,7 @@ void AA9Car::SetupPlayerInputComponent(UInputComponent* Input)
 	E->BindAction(Acts[3], ETriggerEvent::Triggered, this, &AA9Car::OnLook);
 	E->BindAction(Acts[4], ETriggerEvent::Triggered, this, &AA9Car::OnStick);
 	E->BindAction(Acts[5], ETriggerEvent::Started, this, &AA9Car::OnLeave);
+	E->BindAction(Acts[6], ETriggerEvent::Started, this, &AA9Car::OnHorn);
 }
 
 void AA9Car::PawnClientRestart()
@@ -187,6 +276,7 @@ void AA9Car::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	if (!bReady) { return; }
+	if (Leaf.Num()) { Leaves(Dt); }
 	// Tekerlerin altındaki gerçek zemin: arazi, yol, köprü, bordür, ne varsa.
 	const FTransform T = Skin->GetComponentTransform();
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(A9Teker), true, this); if (Driver) { Q.AddIgnoredActor(Driver); }
@@ -213,7 +303,7 @@ void AA9Car::Tick(float Dt)
 		if (!Stick.IsNearlyZero()) { LookYaw = FMath::Clamp(LookYaw + static_cast<float>(Stick.X) * 120.f * Dt, -150.f, 150.f); LookPitch = FMath::Clamp(LookPitch + static_cast<float>(Stick.Y) * 80.f * Dt, -60.f, 60.f); Stick = FVector2D::ZeroVector; }
 		else if (FMath::Abs(SeenV.load()) > 3.0) { LookYaw = FMath::FInterpTo(LookYaw, 0.f, Dt, 1.1f); LookPitch = FMath::FInterpTo(LookPitch, -4.f, Dt, 1.1f); }      // giderken bakış yola döner
 		Eye->SetRelativeRotation(FRotator(LookPitch, LookYaw, 0.f));
-		Sound(Dt);
+		Sound(Dt); Cabin(Dt);
 	}
 }
 
