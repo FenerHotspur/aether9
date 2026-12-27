@@ -37,3 +37,7 @@ Enhanced Input, Python düzenleyici betikleri, World Partition, Niagara, gerçek
 
 ## Raporda güncel olmayan
 UE 5.9 için "Preview 1" yazıyor; 5.9 10 Aralık 2026'da çıktı. Proje 5.8.4'te kalıyor.
+
+## Fab kütüphanesi (27 Aralık 2026 19:55)
+Sahip kendi hesabıyla girdi; sayfada 194 ürün yazıyor, 186'sının adı okundu, eksik 8'in çoğu Epic uygulamasının yerel listesinden biliniyor (beş Edith Finch paketi). İşe yarayan 61 paket aşamasıyla `FAB_KUTUPHANE.csv`'dedir. Ayrım ada göredir: resmine ve lisansına bakılmadan hiçbiri "uygun" sayılmaz.
+Kalanı alınmaz: ortaçağ ve fantezi, soğuk iklim ağaçları, bilimkurgu, silahlar, çizgi biçimli olanlar. "FREE 4x4km Coastal Landscape" da alınmaz: arazimiz ölçülmüş gerçek yerdir.
