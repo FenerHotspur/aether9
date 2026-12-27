@@ -49,7 +49,13 @@ a=lerp(L(a).xxx,a,.28)*float3(.80,.76,.66);b=lerp(L(b).xxx,b,.55)*float3(1.02,1.
 float3 r=a*w.x+b*w.y+c*w.z+d*w.w;return max(r*(.80+.28*g1+.16*g2),0.);""",wp=wp,cam=cam,w=w,a1=A['Yaprak'],a2=B['Yaprak'],b1=A['KuruOt'],b2=B['KuruOt'],c1=A['Cim'],c2=B['Cim'],d1=A['Kum'],d2=B['Kum'])
     no=m.h("""float uz=saturate(1.-length(wp-cam)/6000.);float2 n=a.xy*w.x+b.xy*w.y+c.xy*w.z+d.xy*w.w*.8;return normalize(float3(n*uz*.9,1.));""",wp=wp,cam=cam,w=w,**{h_:(m.h('return %s;'%('k.xyz*2.-1.' if T_[k][1].get_editor_property('compression_settings')!=unreal.TextureCompressionSettings.TC_NORMALMAP else 'k.xyz'),k=NO[k])) for h_,k in zip('abcd',SR)})
     m.cik(no,'MP_NORMAL');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.h('return lerp(.93,.42,w.w*smoothstep(-.70,-1.10,wp.z*.01));',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,w=w),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.10),'MP_SPECULAR')
-    isikla(m,c,wp,cam,nw);m.bit();MZ=m.m
+    if EVLI:
+        tg=iceri(KF+'Bahce/T_FL_EvGolge.png','Textures','T_FL_EvGolge')
+        for k,v in dict(srgb=False,compression_settings=unreal.TextureCompressionSettings.TC_GRAYSCALE,never_stream=True,address_x=unreal.TextureAddress.TA_CLAMP,address_y=unreal.TextureAddress.TA_CLAMP).items(): tg.set_editor_property(k,v)
+        eal.save_loaded_asset(tg,False);import json as j_;EV_=j_.load(open(KF+'ev_yer.json'));go=m.n('TextureSample',texture=tg,sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE);u=m.h('return saturate((wp.xy*.01-float2(%.3f,%.3f))/44.);'%(EV_['x']-22.,EV_['y']-22.),unreal.CustomMaterialOutputType.CMOT_FLOAT2,wp=wp);mel.connect_material_expressions(u,'',go,'UVs')
+        isikla(m,c,wp,cam,nw,yan='am*=go.x*go.x;',go=(go,'RGB'))      # evin, çalının ve ağacın dibi: gökten gelen ışığın pişmiş payı
+    else: isikla(m,c,wp,cam,nw)
+    m.bit();MZ=m.m
     m=MatF('M_FL_Su','Materials',two_sided=True);wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');tm=m.n('Time')
     m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.12),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.35),'MP_SPECULAR')
     dal='float2 p=wp.xy*.01;float ya=saturate(1.-length(wp-cam)/60000.);float2 e=0.;float2 y[5]={float2(.9,.43),float2(-.5,.86),float2(.2,-.98),float2(-.97,-.2),float2(.7,-.71)};float l[5]={7.3,4.1,2.3,1.1,.53};float a[5]={.030,.028,.024,.018,.012};for(int i=0;i<5;i++){float k=6.283/l[i];float f=dot(p,y[i])*k-t*sqrt(9.81*k);e+=y[i]*k*l[i]*a[i]*.16*cos(f);}float3 n=normalize(float3(-e*ya,1.));'
@@ -70,13 +76,14 @@ def _():
             u=m.h('return %s/%.1f;'%(uv,b),unreal.CustomMaterialOutputType.CMOT_FLOAT2,wp=wp);mel.connect_material_expressions(u,'',s,'UVs');return (s,'RGBA'),nr
         (kum,_a),(kn,n1)=o(zemin_dokusu('Kum',0),260.),o(zemin_dokusu('Kum',1),260.)
         if ad!='ToprakYol': (a1,_a),(a2,_a),(an,n2),(ck,_a),(cn,n3)=o(zemin_dokusu('Asfalt',0),290.),o(zemin_dokusu('Asfalt',0),1130.),o(zemin_dokusu('Asfalt',1),290.),o(zemin_dokusu('Catlak',0),410.),o(zemin_dokusu('Catlak',1),410.)
+        KEN='float di=frac(52.9829189*frac(px.x*.06711056+px.y*.00583715)+float(View.StateFrameIndexMod8)*.618034);';pxl=m.h('return Parameters.SvPosition.xy;',unreal.CustomMaterialOutputType.CMOT_FLOAT2)
         ort=GUR+"""float2 p=wp.xy*.01;float g1=q.b(float3(p*.045,3.)),g2=q.b(float3(p*.35,7.)),g3=q.b(float3(p*2.6,11.));float ke=k1.x-abs(k0.x);"""
         if ad=='Asfalt':
             w=m.h(ort+"""float cat=smoothstep(.56,.70,g1*.6+g2*.4);float ser=k1.x*.5;float iz=exp(-pow((abs(abs(k0.x)-ser)-.72)/.26,2.))*step(k1.x,50.);float yag=exp(-pow((abs(k0.x)-ser)/.30,2.))*step(k1.x,50.);float ku=smoothstep(.75,-.05,ke+(g2-.5)*1.3+(g3-.5)*.5);return float4(cat,iz,yag,ku);""",unreal.CustomMaterialOutputType.CMOT_FLOAT4,wp=wp,k0=t0,k1=t1)
-            c=m.h("""float uz=smoothstep(8.,60.,length(wp-cam)*.01);float3 a=lerp(a1.rgb,a2.rgb,.25+.45*uz);a=lerp(a,ck.rgb,w.x*.85);float l=dot(a,float3(.3,.59,.11));a=lerp(l.xxx,a,.5)*float3(1.03,1.,.95);a=a*1.25+.045;a*=1.+.10*w.y-.22*w.z;return lerp(a,kum.rgb*float3(1.02,.98,.90),w.w*.72);""",wp=wp,cam=cam,a1=a1,a2=a2,ck=ck,kum=kum,w=w);ma=m.h(ort+'return ke+(g3-.5)*.34+(g2-.5)*.22+.02>0.?1.:0.;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,k0=t0,k1=t1)
+            c=m.h("""float uz=smoothstep(8.,60.,length(wp-cam)*.01);float3 a=lerp(a1.rgb,a2.rgb,.25+.45*uz);a=lerp(a,ck.rgb,w.x*.85);float l=dot(a,float3(.3,.59,.11));a=lerp(l.xxx,a,.5)*float3(1.03,1.,.95);a=a*1.25+.045;a*=1.+.10*w.y-.22*w.z;return lerp(a,kum.rgb*float3(1.02,.98,.90),w.w*.72);""",wp=wp,cam=cam,a1=a1,a2=a2,ck=ck,kum=kum,w=w);ma=m.h(ort+KEN+'return (ke+(g3-.5)*.34+(g2-.5)*.22+.02)/.22+.5>di?1.:0.;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,k0=t0,k1=t1,px=pxl)
             no=m.h("""float2 n=lerp(%s,%s,w.x)*(1.-.6*w.w)*saturate(1.-length(wp-cam)/4000.);return normalize(float3(n,1.));"""%('an.xy' if n2 else 'an.xy*2.-1.','cn.xy' if n3 else 'cn.xy*2.-1.'),wp=wp,cam=cam,an=an,cn=cn,w=w);ro=m.h('return lerp(.86,.70,w.z)+.06*w.w;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,w=w)
         elif ad=='ToprakYol':
-            c=m.h(ort+"""float iz=exp(-pow((abs(k0.x)-.78)/.30,2.));float3 a=kum.rgb*float3(1.0,.93,.80)*(.82+.30*g2);return a*lerp(.90,1.10,iz);""",wp=wp,k0=t0,k1=t1,kum=kum);ma=m.h(ort+'return ke-.35+(g3-.5)*.7+(g2-.5)*.8-.55*exp(-pow(k0.x/.28,2.))*step(.45,g2)>0.?1.:0.;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,k0=t0,k1=t1)
+            c=m.h(ort+"""float iz=exp(-pow((abs(k0.x)-.78)/.30,2.));float3 a=kum.rgb*float3(1.0,.93,.80)*(.82+.30*g2);return a*lerp(.90,1.10,iz);""",wp=wp,k0=t0,k1=t1,kum=kum);ma=m.h(ort+KEN+'float v=ke-.45+(g3-.5)*.7+(g2-.5)*.8-.40*exp(-pow(k0.x/.28,2.))*smoothstep(.35,.60,g2);return v/.75+.5>di?1.:0.;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,k0=t0,k1=t1,px=pxl)
             no=m.h('return normalize(float3((%s)*.8*saturate(1.-length(wp-cam)/4000.),1.));'%('kn.xy' if n1 else 'kn.xy*2.-1.'),wp=wp,cam=cam,kn=kn);ro=m.n('Constant',r=.93)
         else:
             c=m.h(ort+"""return lerp(float3(.62,.61,.56),a1.rgb*1.3+.05,smoothstep(.52,.78,g3*.6+g2*.4))*(.85+.2*g2);""",wp=wp,k0=t0,k1=t1,a1=a1);ma=m.h(ort+'return smoothstep(.80,.60,g3*.7+g1*.3)>.35?1.:0.;',unreal.CustomMaterialOutputType.CMOT_FLOAT1,wp=wp,k0=t0,k1=t1);no=m.h('return float3(0.,0.,1.);');ro=m.n('Constant',r=.75)
@@ -91,6 +98,34 @@ def _():
         for i,s_ in enumerate(x.get_editor_property('static_materials')):
             n=str(s_.get_editor_property('imported_material_slot_name')).split('.')[0];x.set_material(i,MY[dict(Asfalt='Asfalt',Toprak='ToprakYol',Cizgi='Cizgi')[n]])
         b=x.get_editor_property('body_setup');b.set_editor_property('collision_trace_flag',unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE);eal.save_loaded_asset(x,False)
+@adim('Bitki malzemeleri')
+def _():
+    global MBI,MCI;F1=unreal.CustomMaterialOutputType.CMOT_FLOAT1;LIF=dict(two_sided=True,shading_model=unreal.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE,used_with_instanced_static_meshes=True,tangent_space_normal=False)
+    # ağaç, çalı, eğrelti (kendi modellerimiz, sahibin resminden): güneşi gerçek ışıktan alır, yaprak ışığı geçirir; taçın içi gökten az ışık görür (UV1)
+    m=MatF('M_FL_Bitki','Bitki',blend_mode=unreal.BlendMode.BLEND_MASKED,**LIF);s=m.n('TextureSample',texture=eal.load_asset(ESK+'Textures/T_KB_Bitki'));wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');u1=m.n('TextureCoordinate',coordinate_index=1);tm=m.n('Time')
+    c=m.h('float l0=dot(s.rgb,float3(.3,.59,.11));float3 c=max(lerp(l0.xxx,s.rgb,1.12),0.);float ye=saturate((s.g-max(s.r*.94,s.b))*14.);return c*lerp(float3(1.05,1.05,1.03),float3(1.02,1.24,.80),ye)*.92;',s=(s,'RGBA'))
+    yk='float kb=step(uv.x,-.5);float yk=lerp(saturate(uv.x*5./9.),1.,kb);'
+    m.cik(m.h('return float3(0.,0.,1.);'),'MP_NORMAL');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.72),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.18),'MP_SPECULAR');m.cik(m.h('return s.a*1.25;',F1,s=(s,'RGBA')),'MP_OPACITY_MASK')
+    m.cik(m.h('float ye=saturate((s.g-max(s.r*.94,s.b))*14.);return c*float3(1.0,1.05,.42)*.75*ye*exp(-length(wp-cam)/bl2.z);',c=c,s=(s,'RGBA'),wp=wp,cam=cam),'MP_SUBSURFACE_COLOR')
+    isikla(m,c,wp,cam,m.h('return float3(0.,0.,.75);'),yan=yk+'am*=lerp(.30,1.,yk);',uv=u1)
+    m.cik(m.h('if(uv.x<-.5){float w=-uv.x-1.;float f=uv.y*6.28;float ac=sin(t*(19.+6.*uv.y)+f*9.)*saturate(.55+.9*sin(t*1.7+f));return float3(sin(t*.8+f)*90.+sin(t*2.1+f*3.)*26.,cos(t*.63+f*2.)*70.,sin(t*1.3+f*4.)*34.)+float3(0.,0.,ac*w*4.6);}float h=max(uv.x,0.);float e=(.35+.45*sin(t*.23+p.x*.0004+p.y*.0003)+.30)*gr.w*1.5;float a=sin(t*.9+uv.y*6.28+p.x*.002)*.6+sin(t*2.3+uv.y*17.+p.y*.004)*.25;float ti=sin(t*7.3+p.x*.05+p.z*.07)*.10;return float3(a+ti,a*.6-ti,-abs(a)*.08)*min(h*h*9.,h*16.)*e;',t=tm,p=wp,uv=u1),'MP_WORLD_POSITION_OFFSET');m.bit();eal.save_loaded_asset(m.m,False);MBI=m.m
+    # çim: her yaprak gerçek geometri; dibi koyu, ucu açık, biçilmiş uçta kuru iz
+    m=MatF('M_FL_CimYap','Bitki',**LIF);uv=m.n('TextureCoordinate');wp=m.n('WorldPosition');cam=m.n('CameraPositionWS');tm=m.n('Time')
+    c=m.h(GUR+'float v=1.-uv.y;float g=q.b(float3(wp.xy*.0042,3.));float3 a=lerp(float3(.050,.105,.022),float3(.125,.215,.050),uv.x);a=lerp(a,float3(.30,.27,.11),smoothstep(.60,.85,g*.7+uv.x*.35)*.55);a=lerp(a,float3(.33,.29,.15),smoothstep(.90,1.,v)*step(.45,uv.x)*.5);return a*lerp(.42,1.12,v);',uv=uv,wp=wp)
+    m.cik(m.h('return normalize(float3(0.,0.,1.));'),'MP_NORMAL');m.cik(m.n('Constant',r=0.),'MP_METALLIC');m.cik(m.n('Constant',r=.55),'MP_ROUGHNESS');m.cik(m.n('Constant',r=.20),'MP_SPECULAR');m.cik(m.h('return c*float3(1.05,1.05,.35)*.8;',c=c),'MP_SUBSURFACE_COLOR')
+    isikla(m,c,wp,cam,m.h('return float3(0.,0.,1.);'),yan='am*=lerp(.35,1.,1.-uv.y);',uv=uv)
+    m.cik(m.h('float v=1.-uv.y;float g=sin(t*1.3+p.x*.011+p.y*.007)*.6+sin(t*3.1+p.x*.031)*.3;return float3(g,g*.5,0.)*v*v*1.6*gr.w;',t=tm,p=wp,uv=uv),'MP_WORLD_POSITION_OFFSET');m.bit();eal.save_loaded_asset(m.m,False);MCI=m.m
+    if not EVLI: return
+    for ad in('SM_FL_Cim0','SM_FL_Cim1'):
+        x=iceri(KF+'Bahce/%s.fbx'%ad,'Bitki',ad);z=x.get_editor_property('nanite_settings');z.set_editor_property('enabled',False);x.set_editor_property('nanite_settings',z);x.set_material(0,MCI);eal.save_loaded_asset(x,False)
+def bahce_koy():
+    import json as j_;E=j_.load(open(KF+'ev_yer.json'));B=j_.load(open(KF+'Bahce/bahce.json'));zy=E['z']+B['yer']
+    for i,L in enumerate(B['cim']):
+        a=ea.spawn_actor_from_class(unreal.A9Planting,unreal.Vector(E['x']*100.,E['y']*100.,zy*100.));a.set_editor_property('mesh',eal.load_asset(G+'Bitki/SM_FL_Cim%d'%i));a.set_editor_property('spots',[unreal.Vector4((E['x']+x)*100.,(E['y']-y)*100.,zy*100.,-dn+360+(b if b<.99 else .99)) for x,y,dn,b in L]);a.set_actor_label('Bahce_Cim%d'%i);a.set_editor_property('is_spatially_loaded',False)
+    R['cim']=[len(L) for L in B['cim']]
+    for i,(ad,x,y,a_,b,_n) in enumerate(B['dikim']):
+        y9=G+'Bitki/SM_FL_'+ad;o=eal.load_asset(y9) if eal.does_asset_exist(y9) else eal.duplicate_asset(ESK+'Meshes/SM_KB_'+ad,y9);o.set_material(0,MBI);eal.save_loaded_asset(o,False)
+        z=zy if (ad[:4]=='Mese' or ad=='Ot' or y<-.5) else E['z']+(.30 if -.6<y<0 else -.02);k=koy(y9,E['x']+x,E['y']-y,z,-a_,ad='Bahce_%s_%d'%(ad,i),carp=ad[:4]=='Mese');k.set_actor_scale3d(unreal.Vector(b,b,b));k.set_editor_property('is_spatially_loaded',False)
 PE=P+'Kaynak_Varliklar/Paket/OyuncuEvi/'
 @adim('Oyuncunun evi')
 def _():
@@ -109,7 +144,7 @@ def _():
     # ışık haritası: rgb gün, alfa lambalar. Lambanın payı odadan odaya ayrılır (Lamba: salon, mutfak, yatak, banyo; Lamba5: giysi odası); buzdolabının içi kapağı açılınca yanar.
     # ışık haritası: R göğün payı, G doğudan, B batıdan gelen güneşin sekmesi (doğrudan güneşi gerçek ışık verir), A lambalar. Göz içeriye alışır: kazanç, yumuşak doyum.
     m.cik(m.h('''float3 d=wp-ey;float2 p=float2(d.x*en.x+d.y*en.y,d.x*en.y-d.y*en.x)*.01;float z=d.z*.01;
-float la=p.x>-2.6?(p.y<4.55?l0:l1):(p.y<4.25?l2:(p.x>-5.15?l3:l4));float3 k3=vk.rgb*vk.rgb;float3 lg=ga.xyz*k3.r*2.+(ir.xyz*float3(1.,.90,.76))*(k3.g*ev.x+k3.b*ev.y);lg*=5.2;lg/=1.+.34*dot(lg,float3(.3,.59,.11));
+float la=p.x>-2.6?(p.y<4.55?l0:l1):(p.y<4.25?l2:(p.x>-5.15?l3:l4));float3 k3=vk.rgb*vk.rgb;float3 lg=ga.xyz*k3.r+(ir.xyz*float3(1.,.90,.76))*(k3.g*ev.x+k3.b*ev.y);lg*=5.5*pow(max(dot(lg,float3(.3,.59,.11)),1e-5),-.4);lg/=1.+.34*dot(lg,float3(.3,.59,.11));
 float lk=lerp(.62,1.,ev.z);float3 l=max(lg+va*va*4.*la*1.30*lk*float3(1.,.93,.80),.0035);
 float bz=(p.x>2.69&&p.y>4.66&&p.y<5.42)?(z<1.05?i0:(z<1.57?i1*.4:0.)):0.;float fr=(p.x>2.70&&p.y>7.0&&p.y<7.77&&z>.13&&z<.74)?i2*.5:0.;l+=(bz+fr)*float3(1.,.93,.80)*.55;
 float3 V=normalize(wp-cam);float3 N=normalize(vg);float3 R=reflect(V,N);float nv=saturate(-dot(V,N));float met=step(.225,s.a)*step(s.a,.268);float r=saturate(s.a);float g=(1.-r)*(1.-r);
@@ -179,10 +214,11 @@ def kur2():
         if isinstance(a,unreal.LandscapeStreamingProxy): a.set_editor_property('is_spatially_loaded',False)
     if YOLLU:
         import json as j_
-        for ad,(x,y,z,n) in j_.load(open(KF+'yol_yer.json')).items(): koy('/Game/Florida/Yol/'+ad,x,y,z)
+        for ad,(x,y,z,n) in j_.load(open(KF+'yol_yer.json')).items(): koy('/Game/Florida/Yol/'+ad,x,y,z).static_mesh_component.set_cast_shadow(False)      # yer örtüsü: kendi kenarına kara çizgi düşürmesin
+       
         R['yol']=len(j_.load(open(KF+'yol_yer.json')))
     BX,BY=62.,70.
-    if EVLI: EV=ev_koy();BX,BY=EV['x']-1.6,EV['y']+4.5      # ön bahçe yolu, kapının önü
+    if EVLI: bahce_koy();EV=ev_koy();BX,BY=EV['x']-1.6,EV['y']+4.5      # ön bahçe yolu, kapının önü
     ps=ea.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(BX*100.,BY*100.,(yz(BX,BY)+1.2)*100.),unreal.Rotator(0.,0.,-90. if EVLI else 0.));ps.set_actor_label('Baslangic');R['baslangic']=[BX,BY,round(yz(BX,BY),2)]
     for r,x,y,yaw in(((3,EV['x']+5.45,EV['y']+4.2,90.),) if EVLI else ((3,70.,76.,0.),(0,70.,84.,0.),(8,70.,96.,0.))):      # evdeyken yalnız kendi kamyoneti, araba yolunda
         a=ea.spawn_actor_from_class(unreal.A9Car,unreal.Vector(x*100.,y*100.,(yz(x,y)+1.)*100.),unreal.Rotator(0.,0.,yaw));a.set_editor_property('ride',r);a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_%d'%r)

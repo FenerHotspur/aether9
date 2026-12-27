@@ -19,3 +19,10 @@ Aşama,Ne,Yer x (m),Yer y (m),Yön,Neden burada,Kaynak,Kesinlik
 6,Ay yüzeyi aletleri; eğitim takımı (A9_MOON_044; 047; 051),,,,6. aşama: yalnız Dünya'daki üssün eğitim odasında; mürettebat aletleri yolculuktan önce burada dener. Ay haritası KORUMALIDIR; oraya konmaz,sahibin resmi (Batch 45),yer odayla birlikte ölçülecek
 6,Ay aracı koltuğu ve kumandası; TV kamerası; örnek torbası rafı (A9_MOON_054; 057; 060),,,,6. aşama: yalnız Dünya'daki eğitim odası: sürüş eğitim düzeneği; kamera denemesi; torba takma. Ay haritası KORUMALIDIR; oraya konmaz,sahibin resmi (Batch 46),yer odayla birlikte ölçülecek
 6,Ay modülü eşya dolabı; merdiveni; itici takımı (A9_SPACE_051; 054; 057),,,,6. aşama: yalnız Dünya'daki eğitim bölümü: modül maketinin dolabı ve merdiveni; itici sergi ve bakım tezgâhında. Not: 057 resminin üç çeyrek görünüşünde altı lüle var; gerçek takımda dört olur; dört yapılacak. Ay haritası KORUMALIDIR; oraya konmaz,sahibin resmi (Batch 47),yer odayla birlikte ölçülecek
+4,Çim (St. Augustine; biçilmiş),688..712,87..112,,Evin parseli: ön; yan ve arka bahçe; parsel sınırında biter,Florida bahçelerinin olağan çimi (genel bilgi),tür GERÇEKÇİ; bu evin kaydı değil
+4,Canlı meşe 1,693.8,84,35,arka bahçenin gölgesi; ikindi güneşini yatak odasından keser,Brevard'ın doğal ağacı,yer TASARIM
+4,Canlı meşe 2,711.6,82.1,140,komşu parselle sınır,Brevard'ın doğal ağacı,yer TASARIM
+4,Üç eğrelti,696..697.3,102.1,,delikli blok perdenin ardı: gölgeli ve nemli giriş köşesi,tasarım,TASARIM
+4,Üç kutu çalı,693.6..695.5,103.2,,yatak odası penceresinin altı: temel çalısı,1960'lar bahçe evi düzeni,TASARIM
+4,Dört alçak çalı,700..702.6,103,,tuğla çiçeklik; resim penceresinin altı,evin kendi çiçekliği,TASARIM
+4,Dört ot kümesi,ev köşeleri,,,makinenin ulaşamadığı dipler,tasarım,TASARIM

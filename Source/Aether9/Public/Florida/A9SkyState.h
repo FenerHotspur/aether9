@@ -48,14 +48,14 @@ namespace A9Sun
 			{ const double Grey = Lum(Fs) * E0 * FillGain * Ks, W = 0.30 + 0.35 * Cover; O.Fill[I] = O.Fill[I] * (1 - W) + Grey * W * (I == 0 ? 1.03 : I == 1 ? 1.0 : 0.95); }      // gölge bütün gökten, buluttan ve havadan dolar: katıksız mavi değildir
 			O.Ground[I] = Soil[I] * (O.LightRgb[I] * std::fmax(L.Z, 0.0) * Veil + O.Fill[I]);
 		}
-		O.Sun[3] = Alt; O.Moon[3] = Lit; O.Light[3] = bSun ? 1 : 0; O.LightRgb[3] = O.Disc[3] = O.Fill[3] = O.Ground[3] = 0;
+		O.Sun[3] = Alt; O.Moon[3] = Lit; O.Light[3] = bSun ? 1 : 0; O.LightRgb[3] = O.Fill[3] = O.Ground[3] = 0;
 		O.Sky[0] = E0 * SkyGain * Ks * Smooth(-14.0, -6.0, Alt); O.Sky[1] = E0 * SkyGain * Km * MoonGain * 0.5; O.Sky[2] = O.Night; O.Sky[3] = Smooth(0.60, 0.98, Cover);
 		O.Cloud[0] = Cover; O.Cloud[1] = DriftX / 14000.0; O.Cloud[2] = DriftY / 14000.0; O.Cloud[3] = std::fmin(1.0, 0.35 + 1.1 * Cover);
 		O.Cloud2[0] = 0.6; O.Cloud2[1] = bSun ? Smooth(1.0, 8.0, Alt) : 0.8; O.Cloud2[2] = 1.9e6; O.Cloud2[3] = 0;
 		O.Star[0] = Sidereal(T, Lon) * Rad; O.Star[1] = Smooth(0.55, 0.98, O.Night) * (1 - 0.5 * Lit * Smooth(-2, 15, MAlt)); O.Star[2] = MAlt > -1.0 ? 0.55 + 0.35 * (1 - O.Night) * O.Eye : 0; O.Star[3] = 0;
 		O.Morning = std::fmax(L.X, 0.0) / 0.766; O.Evening = std::fmax(-L.X, 0.0) / 0.766;
 		O.Celsius = Heat(M, Hour) - 2.0 * Cover;
-		const double Sea = Smooth(9.0, 14.0, Hour) * (1 - Smooth(17.5, 21.0, Hour)); O.Wind = 1.6 + 4.2 * Sea; O.WindFrom = 100.0 * Sea + 230.0 * (1 - Sea);      // gündüz denizden, gece karadan
+		const double Sea = Smooth(9.0, 14.0, Hour) * (1 - Smooth(17.5, 21.0, Hour)); O.Wind = 1.6 + 4.2 * Sea; O.Disc[3] = O.Wind / 6.0; O.WindFrom = 100.0 * Sea + 230.0 * (1 - Sea);      // gündüz denizden, gece karadan
 		return O;
 	}
 }
