@@ -119,6 +119,9 @@ namespace A9Base
 	/** MAY'ın garajı (Tools/a9_mg_may_garaj.py): ön duvarın ortası; kapısı +Y'ye, helikopter pistine bakar. */
 	constexpr double MayX = 128.0, MayY = 115.5;
 	bool InMayGarage(double X, double Y);
+	/** MAY'ın şu anki yeri ve yönü (sürülürken de). */
+	FVector MayAt();
+	double MayFacing();
 	bool WalkOpen(double X, double Y);       // tünel ekseninde yürünebilir mi
 	FVector ToBase(const FVector& P);
 	FVector FromBase(const FVector& L);

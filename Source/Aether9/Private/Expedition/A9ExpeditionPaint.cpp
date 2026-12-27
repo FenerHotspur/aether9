@@ -22,7 +22,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogA9Paint, Log, All);
 
 namespace
 {
-	constexpr int32 MapW = 256, MapH = 384, MapN = MapW * MapH, TruckMay = 8, Colours = 6, Sander = 6;
+	constexpr int32 MapW = 256, MapH = 384, MapN = MapW * MapH, Colours = 6, Sander = 6;
 	constexpr float DrySec = 75.f;
 	// Doğrudan ekran rengi; sıra Tools/a9_boya_kit.py RENK ile aynıdır.
 	const FVector3f Shade[Colours] = { { 224, 214, 186 }, { 232, 208, 128 }, { 146, 152, 150 }, { 116, 164, 146 }, { 124, 166, 194 }, { 152, 72, 54 } };
@@ -166,8 +166,8 @@ void AA9ExpeditionController::DressMay()
 void AA9ExpeditionController::TickPaint(float Dt)
 {
 	if (!bWalk || !Tunnel || !Camera || Dt <= 0.f) { return; }
-	const FVector Me = bDriving ? VanAt : InTunnelFrame(WalkAt);
-	const double Far = FVector::Dist2D(Me, FVector(A9Base::MayX, A9Base::MayY - 5.0, 0.0)), ToMay = bDriving && RideNow == TruckMay ? 0.0 : FVector::Dist2D(Me, RideAt[TruckMay]);
+	const FVector Me = bDriving ? A9Base::CarAt() : InTunnelFrame(WalkAt), Truck = A9Base::MayAt();
+	const double Far = FVector::Dist2D(Me, FVector(A9Base::MayX, A9Base::MayY - 5.0, 0.0)), ToMay = FVector::Dist2D(Me, Truck);
 	if (FMath::Min(Far, ToMay) > 90.0 || !LoadMap()) { if (Pt.Tool >= 0) { Pt.Tool = -1; } return; }
 
 	// ---- görünüş: kaplama bir kez kurulur, kabin sonradan yüklenirse ona da takılır
@@ -208,7 +208,7 @@ void AA9ExpeditionController::TickPaint(float Dt)
 	double Reach = 9.0;
 	if (Pt.Flow > 0.05f)
 	{
-		auto ToTruck = [&](const FVector& World) { const FVector P = Frame.InverseTransformPosition(World) * 0.01; return FRotator(0.0, RideYaw[TruckMay], 0.0).UnrotateVector(FVector(P.X, -P.Y, P.Z) - FVector(RideAt[TruckMay].X, RideAt[TruckMay].Y, RideAt[TruckMay].Z)); };
+		auto ToTruck = [&](const FVector& World) { const FVector P = Frame.InverseTransformPosition(World) * 0.01; return FRotator(0.0, A9Base::MayFacing(), 0.0).UnrotateVector(FVector(P.X, -P.Y, P.Z) - Truck); };
 		const FVector3f Eye(ToTruck(EyeW)), Nozzle(bSand ? ToTruck(EyeW) : ToTruck(MuzzleW)), Aim(ToTruck(EyeW + Fwd * 110.0));
 		const FVector3f Dir = (Aim - Nozzle).GetSafeNormal();
 		// Önce en yakın yüzey: koni arkadaki yüzü boyamaz.
@@ -266,8 +266,7 @@ void AA9ExpeditionController::TickPaint(float Dt)
 				Pt.Rgb[To] = FMath::Lerp(Pt.Rgb[To], Pt.Rgb[i], Pt.Thick[To] < 0.05f ? 1.f : 0.6f); Pt.Thick[To] = FMath::Min(Pt.Thick[To] + Go, 2.2f); Pt.Thick[i] -= Go;
 				++Pt.Runs; Pt.bDirty = Pt.bUnsaved = true;
 			}
-			const FVector T = bDriving && RideNow == TruckMay ? VanAt : RideAt[TruckMay];
-			if (StormNow > 0.35f && !A9Base::InMayGarage(T.X, T.Y) && !A9Base::InGarage(T.X, T.Y))
+			if (StormNow > 0.35f && !A9Base::InMayGarage(Truck.X, Truck.Y) && !A9Base::InGarage(Truck.X, Truck.Y))
 			{
 				if (!Pt.bSpoiled) { Pt.bSpoiled = true; UE_LOG(LogA9Paint, Display, TEXT("[A9] BOYA kurumadan yagmura cikti")); }
 				for (int32 k = 0; k < 260; ++k) { const int32 i = Pt.Live[FMath::RandRange(0, Pt.Live.Num() - 1)]; if (Pt.Thick[i] > 0.1f) { Pt.Thick[i] *= FMath::FRandRange(0.35f, 0.8f); } }

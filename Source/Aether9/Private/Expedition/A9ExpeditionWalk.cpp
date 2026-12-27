@@ -300,6 +300,8 @@ namespace
 
 FVector& A9Base::CarAt() { return VanAt; }
 double& A9Base::CarYaw() { return VanYaw; }
+FVector A9Base::MayAt() { return RideAt[May]; }
+double A9Base::MayFacing() { return RideYaw[May]; }
 bool A9Base::InMayGarage(double X, double Y) { return FMath::Abs(X - MayX) < 3.25 && Y > MayY - 11.0 && Y < MayY + 0.1; }
 bool A9Base::InGarage(double X, double Y) { return FMath::Abs(X - GarageX) < 9.6 && FMath::Abs(Y - GarageY) < 5.75; }
 bool A9Base::WalkOpen(double X, double Y) { return Allowed(FromTunnel(FVector(X, Y, 0.0)), -2) && (Indoors() || !Walled(X, Y, 0.22)); }

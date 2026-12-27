@@ -11,6 +11,30 @@ def cik(o,f,ex,op=None):
     t=unreal.AssetExportTask()
     for k,v in dict(object=o,filename=f,automated=True,prompt=False,replace_identical=True,exporter=ex,**({'options':op} if op else {})).items(): t.set_editor_property(k,v)
     return unreal.Exporter.run_asset_export_task(t)
+# Yüzler: FBX dışa aktarımı motoru düşürüyor (MeshMergeUtilities, 9916). Köşe, üçgen, UV ve kemik ağırlığı GeometryScript ile okunur -> <ad>_LOD<n>.json      (editör -EnablePlugins=GeometryScripting ile açılır)
+GSF={}
+def gs(ad):
+    if ad not in GSF:
+        k=ad.replace('_','').lower()
+        for c in dir(unreal):
+            if c.startswith('GeometryScript_'):
+                for f in dir(getattr(unreal,c)):
+                    if f.replace('_','').lower()==k: GSF[ad]=getattr(getattr(unreal,c),f);return GSF[ad]
+        raise Exception('GeometryScript islevi yok: '+ad)
+    return GSF[ad]
+def yuz_oku(m,n,lod):
+    dm=unreal.DynamicMesh();rl=unreal.GeometryScriptMeshReadLOD();rl.set_editor_property('lod_index',lod);rl.set_editor_property('lod_type',unreal.GeometryScriptLODType.RENDER_DATA)
+    r=gs('copy_mesh_from_skeletal_mesh')(m,dm,unreal.GeometryScriptCopyMeshFromAssetOptions(),rl);R.setdefault('gs',[]).append([n,lod,str(r)[:160]]);dm=r[0] if isinstance(r,tuple) else r or dm
+    nv=gs('get_vertex_count')(dm);nt=gs('get_num_triangle_i_ds')(dm);D=dict(P=[],T=[],UV=[],mi=[],W=[],B=[]);son=lambda t:t[-1] if isinstance(t,tuple) else t
+    for b in son(gs('get_all_bones_info')(dm)): w=b.get_editor_property('world_transform').translation;D['B'].append([str(b.get_editor_property('name')),b.get_editor_property('parent_index'),round(w.x,4),round(w.y,4),round(w.z,4)])
+    for i in range(nv):
+        q=gs('get_vertex_position')(dm,i);q=next(v for v in(q if isinstance(q,tuple) else(q,)) if isinstance(v,unreal.Vector));D['P'].append([round(q.x,4),round(q.y,4),round(q.z,4)])
+        w=gs('get_vertex_bone_weights')(dm,i);w=next((v for v in w if isinstance(v,unreal.Array)),[]);D['W'].append([[b.get_editor_property('bone_index'),round(b.get_editor_property('weight'),4)] for b in w])
+    for i in range(nt):
+        q=gs('get_triangle_indices')(dm,i);q=next(v for v in(q if isinstance(q,tuple) else(q,)) if isinstance(v,unreal.IntVector));D['T'].append([q.x,q.y,q.z])
+        q=gs('get_triangle_u_vs')(dm,0,i);D['UV'].append([[round(v.x,5),round(v.y,5)] for v in q if isinstance(v,unreal.Vector2D)])
+        q=gs('get_triangle_material_id')(dm,i);D['mi'].append(next(v for v in(q if isinstance(q,tuple) else(q,)) if isinstance(v,int) and not isinstance(v,bool)))
+    json.dump(D,open(S+'%s_LOD%d.json'%(n,lod),'w'));return[nv,nt,len(D['B'])]
 def mat(i):
     if not i or i.get_name() in R['mat']: return
     D=dict(yol=i.get_path_name(),ust=None,doku={},vek={},ska={})
@@ -31,10 +55,11 @@ for a in sorted(ar.get_assets_by_path('/Game/CitySampleCrowd',recursive=True),ke
             m=unreal.load_asset(p)
             if os.path.exists(S+n+'.fbx'): R['mesh'].append([p,'var',[]]);[mat(q.material_interface) for q in m.materials];continue
             ILK=[(str(q.material_slot_name),q.material_interface) for q in m.materials]
-            if 'Face' in n:      # yüzün malzemesi dışa aktarımı düşürüyor: yalnız bellekte düz malzeme takılır, varlık kaydedilmez
-                D_=unreal.load_asset('/Engine/EngineMaterials/DefaultMaterial');Q=[]
-                for q in m.materials: mat(q.material_interface);q.material_interface=D_;Q.append(q)
-                m.set_editor_property('materials',Q)
+            if 'Face' in n:
+                for q in m.materials: mat(q.material_interface)
+                for l in(0,1,2):
+                    if not os.path.exists(S+'%s_LOD%d.json'%(n,l)): R['mesh'].append([p,l,yuz_oku(m,n,l),[a_+'='+(b_.get_name() if b_ else '-') for a_,b_ in ILK]]);yaz()
+                continue
             o=unreal.FbxExportOption();o.collision=False;o.level_of_detail=True
             for k in('export_morph_targets','export_source_mesh','vertex_color'):
                 try: o.set_editor_property(k,k=='vertex_color')
