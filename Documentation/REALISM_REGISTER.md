@@ -317,3 +317,9 @@ Every row marked wrong or decorative is work, not a feature.
 - Model: 1 W at 108 MHz, 15 dBi farm antenna, 10 Hz filter: path loss 184.8 dB, received -139.8 dBm, noise about -158 dBm. Audible only as very slow keying, only while the Moon is up and the transmitter is in sunlight.
 - FICTION: the transmitter, its flight in 1958 and everyone involved. No such mission existed.
 - Tests: see Documentation/SON_YAYIN.md.
+
+## 8 Kasım 1968 gazetesi (Courier68) ve gece göğü
+- Kaynak: Pioneer 9'un 8 Kasım 1968'de Cape'ten güneş yörüngesine kalkışı (en.wikipedia.org/wiki/November_1968); 5 Kasım seçiminin dar farkı (The Michigan Daily, 7 Kasım 1968). Apollo 8'in Ay kararı 12 Kasım'da açıklandı.
+- Kurgu: gazetenin adı, "radyoda uğultu" haberi. Sayfada RECONSTRUCTION yazar.
+- Gece göğü (`Tools/a9_ev_yildiz.py`): 55 parlak yıldız, Ay'ın yeri ve doğuş saati ephem ile hesaplandı. Sönük yıldızların yeri doldurmadır.
+- Sınır: gökyüzü 60 dereceye kadar çizilir; ev bütün gecelerde aynı yıldızları kullanır.
