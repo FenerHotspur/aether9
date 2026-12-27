@@ -131,7 +131,7 @@ int32 UA9MapTable::NativePaint(const FPaintArgs& Args, const FGeometry& G, const
 		const FPin& P = Pins()[i];
 		const bool bHere = i == Pin;
 		const float Up = bHere ? FMath::InterpEaseOut(0.f, 1.f, FMath::Min(Since * 5.f, 1.f), 2.f) : 0.f, X = P.At.X, Y = P.At.Y, Rise = 12.f * Up, Scale = 1.f + 0.35f * Up;
-		if (P.Id == TEXT("deniz")) { Disc(3, X, Y, 11.f, MapInk(0x9A, 0x78, 0x32, Ease)); Disc(4, X, Y, 6.5f, MapInk(0x1E, 0x18, 0x10, Ease)); }      // denizde maketin yuvası yok
+		if (P.Id == TEXT("deniz") || P.Id == TEXT("future")) { Disc(3, X, Y, 11.f, MapInk(0x9A, 0x78, 0x32, Ease)); Disc(4, X, Y, 6.5f, MapInk(0x1E, 0x18, 0x10, Ease)); }      // denizde maketin yuvası yok
 		if (P.bMission)
 		{
 			const float Top = Y - (46.f + Rise) * Scale;

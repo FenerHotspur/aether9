@@ -287,7 +287,7 @@ namespace
 FVector& A9Base::CarAt() { return VanAt; }
 double& A9Base::CarYaw() { return VanYaw; }
 bool A9Base::InGarage(double X, double Y) { return FMath::Abs(X - GarageX) < 9.6 && FMath::Abs(Y - GarageY) < 5.75; }
-bool A9Base::WalkOpen(double X, double Y) { return Allowed(FromTunnel(FVector(X, Y, 0.0)), -2); }
+bool A9Base::WalkOpen(double X, double Y) { return Allowed(FromTunnel(FVector(X, Y, 0.0)), -2) && (Indoors() || !Walled(X, Y, 0.22)); }
 FVector A9Base::ToBase(const FVector& P) { return ToTunnel(P); }
 FVector A9Base::FromBase(const FVector& L) { return FromTunnel(L); }
 
@@ -993,7 +993,7 @@ void AA9ExpeditionController::PoseTractor(double Steer)
 
 bool AA9ExpeditionController::AtVan() const { return bWalk && LiftSide < -1 && !bDriving && RideDoor(ToTunnel(WalkAt)) == 0; }
 bool AA9ExpeditionController::NearBike() const { return bWalk && LiftSide < -1 && !bDriving && !bCrane && AtBike(ToTunnel(WalkAt)); }
-bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::InHome(L.X, L.Y)) { return A9Base::HomeFree(L.X, L.Y, 0.25) && !InAnyRide(L, 0.22) && TrafficAt(L, 0.20) == INDEX_NONE; } if (A9Base::InTrail(L.X, L.Y)) { return A9Base::TrailFree(L.X, L.Y, 0.25); } if (A9Base::InRail(L.X, L.Y)) { return A9Base::RailFree(L.X, L.Y, 0.25); } if (A9Base::InSilo(L.X, L.Y)) { return A9Base::SiloFree(L.X, L.Y, 0.25) && A9Base::SiloUp(L.X, L.Y) < A9Base::SiloFloor + 0.12; } return L.X > 1.2 && (InYard(L) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
+bool AA9ExpeditionController::BikeFits(const FVector& L) const { if (A9Base::Walled(L.X, L.Y, 0.20) && !A9Base::Walled(BikeNow.X, BikeNow.Y, 0.20) && !A9Base::Walled(MotoNow.X, MotoNow.Y, 0.20)) { return false; } if (A9Base::InHome(L.X, L.Y)) { return A9Base::HomeFree(L.X, L.Y, 0.25) && !InAnyRide(L, 0.22) && TrafficAt(L, 0.20) == INDEX_NONE; } if (A9Base::InTrail(L.X, L.Y)) { return A9Base::TrailFree(L.X, L.Y, 0.25); } if (A9Base::InRail(L.X, L.Y)) { return A9Base::RailFree(L.X, L.Y, 0.25); } if (A9Base::InSilo(L.X, L.Y)) { return A9Base::SiloFree(L.X, L.Y, 0.25) && A9Base::SiloUp(L.X, L.Y) < A9Base::SiloFloor + 0.12; } return L.X > 1.2 && (InYard(L) || (LakeWalk(L) && !A9Base::OnDock(L.X, L.Y) && A9Base::Shore(L.X, L.Y) > 0.3) || (L.X < 5.0 && L.Y > -1.9 && L.Y < 3.6)) && !Hits(L, 0.22) && !A9Base::HitsCar(L, 0.22) && !InAnyRide(L, 0.22) && !HitsCrane(L, 0.22); }
 FVector AA9ExpeditionController::InTunnelFrame(const FVector& P) const { return ToTunnel(P); }
 FVector AA9ExpeditionController::FromTunnelFrame(const FVector& L) { return FromTunnel(L); }
 FVector AA9ExpeditionController::AtTunnel(const FVector& L) const { FVector P = FromTunnel(L); P.Z = Mouth.Z + GroundAt(P); return P; }
@@ -1802,7 +1802,8 @@ void AA9ExpeditionController::TickWalk(float Dt)
 	const FVector Was = WalkAt;
 	const bool bMoving = LiftSide == 0;
 	const bool bInCar = LiftSide < -1 && TrafficAt(ToTunnel(WalkAt), 0.28) != INDEX_NONE;
-	auto Try = [&](const FVector& N) { if (LiftSide < -1 && !bInCar && TrafficAt(ToTunnel(N), 0.28) != INDEX_NONE) { return false; } const double Gate = LiftSide < -1 ? ToTunnel(N).X : 0.0; const bool bShut = (HallDoor < 0.6f && Gate > -34.85 && Gate < -33.35) || (RoomDoor < 0.6f && Gate > -52.75 && Gate < -51.25) || (LiftSide < -1 && HoistBlocks(ToTunnel(N))); if (bMoving ? InCage(N) : Allowed(N, LiftSide) && !(LiftSide < -1 && HitsCrane(ToTunnel(N), 0.3)) && !bShut) { WalkAt = N; return true; } return false; };
+	const bool bStuck = LiftSide >= -1 || A9Base::Indoors() || A9Base::Walled(ToTunnel(WalkAt).X, ToTunnel(WalkAt).Y, 0.22);      // katı karenin içinde uyanan dışarı yürüyebilir
+	auto Try = [&](const FVector& N) { if (!bStuck && A9Base::Walled(ToTunnel(N).X, ToTunnel(N).Y, 0.22)) { return false; } if (LiftSide < -1 && !bInCar && TrafficAt(ToTunnel(N), 0.28) != INDEX_NONE) { return false; } const double Gate = LiftSide < -1 ? ToTunnel(N).X : 0.0; const bool bShut = (HallDoor < 0.6f && Gate > -34.85 && Gate < -33.35) || (RoomDoor < 0.6f && Gate > -52.75 && Gate < -51.25) || (LiftSide < -1 && HoistBlocks(ToTunnel(N))); if (bMoving ? InCage(N) : Allowed(N, LiftSide) && !(LiftSide < -1 && HitsCrane(ToTunnel(N), 0.3)) && !bShut) { WalkAt = N; return true; } return false; };
 	const FVector Go = WalkSpeed * Dt;
 	if (!Try(WalkAt + Go) && !Try(WalkAt + FVector(Go.X, 0, 0)) && !Try(WalkAt + FVector(0, Go.Y, 0))) { WalkSpeed = FVector::ZeroVector; }
 

@@ -111,6 +111,10 @@ namespace A9Base
 	double FloorUp(double X, double Y);
 	/** Yoldaki çukurun derinliği (0 ya da eksi, m). */
 	FString WalkGaps();                      // bütün yürünebilir alanlarda kopukluk
+	/** Modellerin yüzeyinden çıkarılmış katı kareler (A9SolidMap.cpp): dairenin değdiği kare doluysa true. */
+	constexpr double SolidStep = 0.2, SolidX = -13.0, SolidY = -76.0;
+	constexpr int32 SolidW = 604, SolidH = 3480;
+	bool Walled(double X, double Y, double Grow);
 	bool WalkOpen(double X, double Y);       // tünel ekseninde yürünebilir mi
 	FVector ToBase(const FVector& P);
 	FVector FromBase(const FVector& L);

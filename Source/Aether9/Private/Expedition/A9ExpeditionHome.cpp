@@ -35,6 +35,18 @@ namespace
 		{ 15.1, 18.9, -15.9, -12.1 },      // su kulesi: ayakların arası çapraz demirlidir, geçilmez
 		{ -9.4, -8.6, 18.6, 19.4 }, { -6.3, -5.7, 21.7, 22.3 }, { -45.4, -44.8, -6.2, -5.4 }, { -0.7, 4.8, -14.6, -11.9 } };
 	const double HomeTar[][2] = { { 0.0, 0.12 }, { 3.2, 0.07 }, { 4.5, 0.02 }, { 5.6, -0.05 }, { 6.9, -0.14 }, { 8.0, 0.0 } };
+	// FUTURE CITY (sahibin kararı, 27 Aralık 2026 03:14): şehirle çiftlik arasında, kır yolunun solunda deneme mahallesi. Sokak yola diktir.
+	// Açıklık Tools/a9_ev_tarla.py'deki MH ile aynıdır. Ev ve sokak parçası: Tools/a9_fc_ev.py; ön yüz sokağa bakar, sokağın ortası parçada y = -13,4.
+	constexpr double FutX0 = -934.0, FutX1 = -838.0, FutY1 = 152.0, FutMid = -886.0, FutStep = 24.0, FutFront = 13.4, FutFirst = 26.0;
+	struct FFutLot { double Side; int32 Row; bool bHouse; float Paint[3]; };      // Side +1: çiftlik yanı, -1: şehir yanı
+	const FFutLot FutLots[] = {
+		{ 1.0, 0, true, { 1.f, 1.f, 1.f } }, { 1.0, 1, true, { 1.50f, 1.08f, 0.86f } }, { 1.0, 2, false, { 1.f, 1.f, 1.f } }, { 1.0, 3, true, { 1.45f, 1.16f, 1.12f } }, { 1.0, 4, false, { 1.f, 1.f, 1.f } },
+		{ -1.0, 0, true, { 1.42f, 1.14f, 0.70f } }, { -1.0, 1, false, { 1.f, 1.f, 1.f } }, { -1.0, 2, true, { 1.48f, 1.20f, 1.18f } }, { -1.0, 3, true, { 1.10f, 0.98f, 1.10f } }, { -1.0, 4, false, { 1.f, 1.f, 1.f } } };
+	bool InFuture(const FVector2D& H) { return H.X > FutX0 && H.X < FutX1 && H.Y > 8.0 && H.Y < FutY1; }
+	/** Evin ekseninden parselin eksenine: x sokak boyunca, y ön duvardan geriye. */
+	FVector2D FutIn(const FFutLot& L, const FVector2D& H) { return FVector2D((FutFirst + L.Row * FutStep - H.Y) * L.Side, (H.X - FutMid) * L.Side - FutFront); }
+	const FHomeBlock FutSolid[] = {
+		{ -7.0, -2.55, 0.0, 8.0 }, { -2.55, -0.85, 1.1, 8.0 }, { -0.85, 3.5, 0.0, 8.0 }, { -0.40, 3.10, -0.82, 0.0 }, { -3.75, -2.80, -0.50, -0.34 }, { 4.2, 7.9, 6.1, 8.0 }, { 7.60, 7.90, -0.85, -0.65 }, { 7.60, 7.90, 3.5, 3.7 }, { -7.35, -7.0, 2.85, 3.55 } };
 	double HomeProfile(double W)
 	{
 		for (int32 i = 1; i < UE_ARRAY_COUNT(HomeTar); ++i) { if (W < HomeTar[i][0]) { return FMath::Lerp(HomeTar[i - 1][1], HomeTar[i][1], (W - HomeTar[i - 1][0]) / (HomeTar[i][0] - HomeTar[i - 1][0])); } }
@@ -53,6 +65,12 @@ namespace A9Base
 	{
 		if (InTown(X, Y)) { return TownUp(X, Y); }
 		const FVector2D H = HomeIn(X, Y);
+		if (InFuture(H))
+		{
+			const double W = FMath::Abs(H.X - FutMid);      // sokağın ortasından uzaklık: asfalt, bordür, çim şeridi, kaldırım, bahçe
+			const double Up = W < 3.3 ? 0.015 - 0.07 * FMath::Square(W / 3.3) : W < 3.75 ? -0.055 : W < 4.0 ? 0.11 : W < 5.3 ? 0.09 : W < 6.8 ? 0.11 : 0.09;
+			return HomeRaise + FMath::Lerp(HomeProfile(H.Y), Up, FMath::Clamp((H.Y - 8.0) / 6.0, 0.0, 1.0));
+		}
 		if (H.X < HomeYard) { return HomeRaise + HomeProfile(FMath::Abs(H.Y)); }
 		if (H.X > -2.75 && H.X < 0.2 && FMath::Abs(H.Y) < 5.55) { return HomeRaise + 0.75; }
 		if (H.X > -3.95 && H.X <= -2.75 && FMath::Abs(H.Y) < 1.1) { return HomeRaise + 0.75 * FMath::Clamp((H.X + 3.95) / 1.15, 0.0, 1.0); }
@@ -64,6 +82,19 @@ namespace A9Base
 		const FVector2D H = HomeIn(X, Y);
 		// Açık arazi (sahibin isteği, 27 Aralık): tarla modeli 1,8 x 3 km; içinde yürünür, mısırın arasından geçilir. Sınır, modelin bittiği yerin gerisidir.
 		if (H.X > 1000.0 || FMath::Abs(H.Y) > 850.0) { return false; }
+		if (InFuture(H))
+		{
+			for (const FFutLot& L : FutLots)
+			{
+				const FVector2D P = FutIn(L, H);
+				if (FMath::Abs(P.X) > 12.5) { continue; }
+				if (FMath::Abs(P.X - 3.35) < 0.10 + Grow && FMath::Abs(P.Y + 8.78) < 0.24 + Grow) { return false; }      // posta kutusu
+				if (P.X > -10.65 - Grow && P.X < -8.55 + Grow && FMath::Abs(P.Y + 5.22) < 0.06 + Grow) { return false; }      // tanıtım levhası
+				if (!L.bHouse) { continue; }
+				for (const FHomeBlock& B : FutSolid) { if (P.X > B.X0 - Grow && P.X < B.X1 + Grow && P.Y > B.Y0 - Grow && P.Y < B.Y1 + Grow) { return false; } }
+			}
+			return true;
+		}
 		for (const FHomeBlock& B : HomeSolid) { if (H.X > B.X0 - Grow && H.X < B.X1 + Grow && H.Y > B.Y0 - Grow && H.Y < B.Y1 + Grow) { return false; } }
 		// Veranda yerden 75 cm yüksektir: yanından girilmez, yalnız basamaktan.
 		return !(H.X > -2.75 - Grow && H.X < -2.45 && FMath::Abs(H.Y) > 1.12 - Grow && FMath::Abs(H.Y) < 5.5 + Grow);
@@ -72,10 +103,11 @@ namespace A9Base
 	{
 		if (InTown(X, Y)) { return TownKind(X, Y); }
 		const FVector2D H = HomeIn(X, Y);
+		if (InFuture(H)) { const double W = FMath::Abs(H.X - FutMid); return W < 3.7 || (W > 5.2 && W < 6.9) ? A9Bike::Asphalt : A9Bike::Grass; }
 		if (H.X < HomeYard) { const double A = FMath::Abs(H.Y); return A < 3.35 ? A9Bike::Asphalt : A < 4.4 ? A9Bike::Gravel : A9Bike::Grass; }
 		return FMath::Square((H.X + 24.0) / 15.5) + FMath::Square(H.Y / 13.0) < 1.0 ? A9Bike::Gravel : A9Bike::Grass;
 	}
-	bool HomeRoadAt(double X, double Y) { if (InTown(X, Y)) { return TownRoadAt(X, Y); } const FVector2D H = HomeIn(X, Y); return H.X < HomeYard + 2.0 && FMath::Abs(H.Y) < 3.4; }
+	bool HomeRoadAt(double X, double Y) { if (InTown(X, Y)) { return TownRoadAt(X, Y); } const FVector2D H = HomeIn(X, Y); return (H.X < HomeYard + 2.0 && FMath::Abs(H.Y) < 3.4) || (InFuture(H) && FMath::Abs(H.X - FutMid) < 3.4); }
 }
 
 void AA9ExpeditionController::BuildHome()
@@ -129,6 +161,19 @@ void AA9ExpeditionController::BuildHome()
 		Rim.Add(HomePlace(46.0, 48.0 - 24.0 * i, -90.0));
 		Rim.Add(HomePlace(-46.0, i < 2 ? 9.6 + 18.0 * i : -33.6 - 18.0 * (i - 2), 90.0));
 	}
+	// Future City'nin çevresindeki mısır kenarı, çimi, sokağı ve evleri
+	for (int32 i = 0; i < 4; ++i) { Rim.Add(HomePlace(FutX0 + 24.0 * i, FutY1)); }
+	for (int32 i = 0; i < 6; ++i) { Rim.Add(HomePlace(FutX1, 34.0 + 24.0 * i, -90.0)); Rim.Add(HomePlace(FutX0, 10.0 + 24.0 * i, 90.0)); }
+	One(TEXT("Mahalle"), HomePlace(0.0, 0.0), false);
+	for (const FFutLot& L : FutLots)
+	{
+		// İki yanın sokak parçası ortada üst üste biner: şehir yanı 1,2 cm aşağıdadır, titreme olmaz.
+		const FTransform T = HomePlace(FutMid + L.Side * FutFront, FutFirst + L.Row * FutStep, -90.0 * L.Side, 0.22 - (L.Side < 0.0 ? 0.012 : 0.0));
+		HomePart.Add(AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KB_FcYol"), Tunnel, T, false));
+		if (!L.bHouse) { continue; }
+		UStaticMeshComponent* C = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_KB_FcEv"), Tunnel, T, true);
+		if (C) { for (int32 k = 0; k < 3; ++k) { C->SetCustomPrimitiveDataFloat(k, L.Paint[k]); } C->SetCullDistance(60000.f); HomePart.Add(C); }
+	}
 	HomeRow[7]->AddInstances(Rim, false);
 	for (int32 i = 0; i < 3; ++i) { Rail.Add(HomePlace(-45.3, 7.2 + 12.0 * i, 90.0)); Rail.Add(HomePlace(-45.3, -19.2 - 12.0 * i, 90.0)); }
 	HomeRow[8]->AddInstances(Rail, false);
@@ -162,7 +207,7 @@ void AA9ExpeditionController::LayHome(double X)
 		const double A = HomeRoad + K * HomeTileLen;
 		const uint32 Seed = GetTypeHash(K * 7919 + 13);
 		At[0].Add(HomePlace(A, 0.0));
-		At[1 + Seed % 4].Add(HomePlace(A, 0.0));
+		if (A + HomeTileLen < FutX0 + 1.0 || A > FutX1 - 1.0) { At[1 + Seed % 4].Add(HomePlace(A, 0.0)); }      // Future City'nin önü açıktır
 		At[1 + (Seed / 4 + 1 + Seed % 4) % 4].Add(HomePlace(A + HomeTileLen, 0.0, 180.0));
 	}
 	// Tarlanın içi: yoldan çıkanın çevresinde mısır sıraları durur, uzağı tek yüzeydir (SM_EV_Tarla).
@@ -173,7 +218,7 @@ void AA9ExpeditionController::LayHome(double X)
 			for (int32 j = -7; j <= 7; ++j)
 			{
 				const double A = HomeRoad + (Now + i) * HomeTileLen, B = (Line + j) * HomeCorn;
-				if (A < HomeRoad || A > 1000.0 || (B < 12.4 && B + HomeCorn > -12.4) || (A + HomeTileLen > -47.0 && A < 47.0 && B + HomeCorn > -45.0 && B < 45.0)) { continue; }
+				if (A < HomeRoad || A > 1000.0 || (B < 12.4 && B + HomeCorn > -12.4) || (A + HomeTileLen > -47.0 && A < 47.0 && B + HomeCorn > -45.0 && B < 45.0) || (A + HomeTileLen > FutX0 + 1.0 && A < FutX1 - 1.0 && B + HomeCorn > 0.0 && B < FutY1)) { continue; }
 				At[1 + GetTypeHash((Now + i) * 7919 + (Line + j) * 104729) % 4].Add(HomePlace(A, B - 8.0));
 			}
 		}
@@ -218,7 +263,7 @@ float AA9ExpeditionController::HomeHour() const
 bool AA9ExpeditionController::TownNoon() const
 {
 	const int32 Set = CVarTownNoon.GetValueOnGameThread();
-	return (AtTown() || bMorning) && StormNow <= 0.f && (Set == 0 || (Set < 0 && HomeFor <= 0.f && CVarHomeHour.GetValueOnGameThread() < 0.f));
+	return (AtTown() || AtHome() || bMorning) && StormNow <= 0.f && (Set == 0 || (Set < 0 && HomeFor <= 0.f && CVarHomeHour.GetValueOnGameThread() < 0.f));
 }
 
 /** Kasabanın ve evin göğü: dört hava kuşağı (Tools/a9_ev_gok.py), fırtınada yağmur, şimşek ve uzaklığı kadar geç gelen gök gürültüsü. TickDawn'dan çağrılır. */

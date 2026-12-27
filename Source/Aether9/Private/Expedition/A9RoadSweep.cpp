@@ -10,6 +10,8 @@
 #include "EngineUtils.h"
 #include "Expedition/A9ExpeditionController.h"
 #include "HAL/IConsoleManager.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 #include "StaticMeshResources.h"
 #include "UObject/UObjectIterator.h"
 
@@ -32,8 +34,21 @@ namespace
 		return false;
 	}
 
-	void SweepRoads(UWorld* World)
+	/** Haritaya yalnız yerinden kalkmayan modeller girer: binalar, bahçeler, banklar, çitler, yükler. Araçlar ve kapılar girmez. */
+	bool SweepFixed(const FString& N)
 	{
+		if (N.StartsWith(TEXT("SM_KB_"))) { return !N.EndsWith(TEXT("Yol")) && !N.EndsWith(TEXT("ParkCim")); }
+		static const TCHAR* const Fixed[] = { TEXT("SM_EV_Kasaba"), TEXT("SM_DV_EvBahceA"), TEXT("SM_DV_EvBahceB"), TEXT("SM_DV_EvA"), TEXT("SM_DV_EvB"), TEXT("SM_DV_EvC"), TEXT("SM_DV_EvD"), TEXT("SM_DV_Bahce"), TEXT("SM_DV_Durak"), TEXT("SM_DV_Yuk1"),
+			TEXT("SM_DV_Yuk2"), TEXT("SM_DV_Yuk3"), TEXT("SM_DV_Santiye"), TEXT("SM_DV_Blok"), TEXT("SM_DV_VincAlt"), TEXT("SM_DV_Sokak"), TEXT("SM_OF_Dis") };
+		for (const TCHAR* F : Fixed) { if (N == F) { return true; } }
+		return false;
+	}
+
+	void SweepRoads(const TArray<FString>& Args, UWorld* World)
+	{
+		const bool bWrite = Args.Num() && Args[0] == TEXT("yaz");
+		TArray<uint8> Bits;
+		if (bWrite) { Bits.SetNumZeroed((A9Base::SolidW * A9Base::SolidH + 7) / 8); }
 		struct FHit { int32 N = 0; FVector At = FVector::ZeroVector; };
 		TMap<FString, FHit> Cut, Ghost;
 		int32 Meshes = 0, Blind = 0;
@@ -50,6 +65,7 @@ namespace
 			if (C->GetWorld() != World || !C->IsRegistered() || !C->IsVisible() || (C->GetOwner() && C->GetOwner()->IsHidden()) || !C->GetStaticMesh()) { continue; }
 			const FString Name = C->GetStaticMesh()->GetName();
 			if (SweepSoft(Name)) { continue; }
+			const bool bFixed = SweepFixed(Name);
 			const FStaticMeshRenderData* Data = C->GetStaticMesh()->GetRenderData();
 			if (!Data || !Data->LODResources.Num()) { continue; }
 			const FStaticMeshLODResources& L = Data->LODResources[0];
@@ -74,7 +90,7 @@ namespace
 					if (FMath::Max3(A.X, B.X, D.X) < SweepRoad - SweepNear || FMath::Min3(A.X, B.X, D.X) > SweepRoad + SweepNear) { continue; }
 					const FVector G = FVector::CrossProduct(B - A, D - A);
 					if (G.SizeSquared() < 1.0e-6) { continue; }
-					const int32 Steps = FMath::Clamp(FMath::CeilToInt32(FMath::Max3((B - A).Size(), (D - A).Size(), (D - B).Size()) / 0.35), 1, 40);
+					const int32 Steps = FMath::Clamp(FMath::CeilToInt32(FMath::Max3((B - A).Size(), (D - A).Size(), (D - B).Size()) / (bWrite && bFixed ? 0.15 : 0.35)), 1, bWrite && bFixed ? 160 : 40);
 					for (int32 a = 0; a <= Steps; ++a)
 					{
 						for (int32 b = 0; b <= Steps - a; ++b)
@@ -83,12 +99,25 @@ namespace
 							if (Q.Y < SweepFrom || Q.Y > SweepTo || FMath::Abs(Q.X - SweepRoad) > SweepNear) { continue; }
 							const double Up = Q.Z - A9Base::GroundUp(Q.X, Q.Y);
 							if (Up < 0.35 || Up > 2.4) { continue; }
+							if (bWrite && bFixed && Up < 1.6 && FMath::Abs(Q.X - SweepRoad) > SweepHalf + 0.3)
+							{
+								const int32 I = FMath::FloorToInt32((Q.X - A9Base::SolidX) / A9Base::SolidStep), J = FMath::FloorToInt32((Q.Y - A9Base::SolidY) / A9Base::SolidStep);
+								if (I >= 0 && J >= 0 && I < A9Base::SolidW && J < A9Base::SolidH) { const int32 K = J * A9Base::SolidW + I; Bits[K >> 3] |= 1 << (K & 7); }
+							}
 							if (FMath::Abs(Q.X - SweepRoad) < SweepHalf) { FHit& H = Cut.FindOrAdd(FString::Printf(TEXT("%s y %d"), *Name, FMath::RoundToInt32(Q.Y / 6.0) * 6)); if (!H.N++) { H.At = Q; } }
 							else if (Up < 1.6 && A9Base::WalkOpen(Q.X, Q.Y)) { FHit& H = Ghost.FindOrAdd(Name); if (!H.N++) { H.At = Q; } }
 						}
 					}
 				}
 			}
+		}
+		if (bWrite)
+		{
+			int32 Full = 0;
+			for (const uint8 B : Bits) { Full += FMath::CountBits(static_cast<uint64>(B)); }
+			const FString File = FPaths::ProjectSavedDir() / TEXT("A9_Engel.bin");
+			const bool bDone = FFileHelper::SaveArrayToFile(Bits, *File);
+			UE_LOG(LogA9Sweep, Display, TEXT("[A9] KATI HARITA %s: %d dolu kare"), bDone ? TEXT("yazıldı") : TEXT("YAZILAMADI"), Full);
 		}
 		Cut.ValueSort([](const FHit& A, const FHit& B) { return A.N > B.N; });
 		Ghost.ValueSort([](const FHit& A, const FHit& B) { return A.N > B.N; });
@@ -102,6 +131,6 @@ namespace
 		UE_LOG(LogA9Sweep, Display, TEXT("[A9] YOL TARAMASI: kesik %d, hayalet %d, duvar %d | %d model, okunamayan %d, %.1f sn"), Cut.Num(), Ghost.Num(), Walls, Meshes, Blind, FPlatformTime::Seconds() - Start);
 	}
 
-	FAutoConsoleCommandWithWorld GSweepCmd(TEXT("a9.YolTara"), TEXT("Yolu kesen, içinden geçilen ve görünmez duvar olan yerleri listeler."), FConsoleCommandWithWorldDelegate::CreateStatic(&SweepRoads));
+	FAutoConsoleCommandWithWorldAndArgs GSweepCmd(TEXT("a9.YolTara"), TEXT("Yolu kesen, içinden geçilen ve görünmez duvar olan yerleri listeler; yaz: katı yer haritasını Saved/A9_Engel.bin olarak üretir."), FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&SweepRoads));
 }
 #endif

@@ -102,7 +102,8 @@ def yuz(x0,x1,y0,y1,z=2.12):
     nx,ny=max(1,int((x1-x0)/60)),max(1,int(abs(y1-y0)/60));X=np.linspace(x0,x1,nx+1);Y_=np.linspace(y0,y1,ny+1)
     for a,b in zip(X,X[1:]):
         for c,d in zip(Y_,Y_[1:]): q([(a,c,z),(b,c,z),(b,d,z),(a,d,z)],[(p[0]/12.16,p[1]/12.16) for p in((a,c),(b,c),(b,d),(a,d))])
-yuz(-1690,AC[0]-1.6,11.6,900);yuz(-1690,AC[0]-1.6,-900,-11.6);yuz(AC[0]-1.6,AC[1]+1.6,AC[3]+1.6,900);yuz(AC[0]-1.6,AC[1]+1.6,-900,AC[2]-1.6);yuz(AC[1]+1.6,1100,-900,900);
+MH=(-934.,-838.,152.)      # FUTURE CITY (sahibin kararı, 27 Aralık 2026 03:14): kır yolunun solunda, şehirle ev arasında açıklık; aynı sayılar A9ExpeditionHome.cpp'de
+yuz(-1690,MH[0]-1.6,11.6,900);yuz(MH[0]-1.6,MH[1]+1.6,MH[2]+1.6,900);yuz(MH[1]+1.6,AC[0]-1.6,11.6,900);yuz(-1690,AC[0]-1.6,-900,-11.6);yuz(AC[0]-1.6,AC[1]+1.6,AC[3]+1.6,900);yuz(AC[0]-1.6,AC[1]+1.6,-900,AC[2]-1.6);yuz(AC[1]+1.6,1100,-900,900);
 MT[0]='EV_Saman'                                                                  # mısırın altındaki toprak ve kuru yaprak: tarlada yürünür (27 Aralık 2026)
 for s in(1,-1):
     for a in np.arange(-1690,1100,155.):
@@ -114,8 +115,21 @@ for i in range(23):                                                             
     x0,x1=-1702+72*i,-1702+72*(i+1);MT[0]='EV_Yol';q([(x0,4.5,-.03),(x0,-4.5,-.03),(x1,-4.5,-.03),(x1,4.5,-.03)],[(0,-x0/8),(1,-x0/8),(1,-x1/8),(0,-x1/8)]);MT[0]='EV_Cim'
     for s in(1,-1): P=[(x0,s*4.4,-.04),(x1,s*4.4,-.04),(x1,s*12.4,-.06),(x0,s*12.4,-.06)];P=P if s>0 else P[::-1];q(P,[(p[0]/3.,p[1]/3.) for p in P])
 yaz_('SM_EV_Tarla')
+# mahallenin çimi ve sokağın kır yoluna bağlandığı ağız. Eksen: evin ekseni
+def yer_(mt,x0,x1,Y_,nx,uv=lambda x,y:(x/3.,y/3.)):      # Y_: (y, z) kesiti
+    MT[0]=mt;X_=np.linspace(x0,x1,nx+1)
+    for a,b in zip(X_,X_[1:]):
+        for (c,z0),(d,z1) in zip(Y_,Y_[1:]): q([(a,c,z0),(b,c,z0),(b,d,z1),(a,d,z1)],[uv(a,c),uv(b,c),uv(b,d),uv(a,d)])
+OR=-886.;KS=[(8.,.02),(14.,.09)]+[(14.+11.64*i,.09) for i in range(1,13)]
+yer_('EV_Cim',MH[0]-1.6,OR-3.78,KS,4);yer_('EV_Cim',OR+3.78,MH[1]+1.6,KS,4)
+for x0,x1 in((-3.35,-1.12),(-1.12,1.12),(1.12,3.35)): yer_('EV_Yol',OR+x0,OR+x1,[(3.1,.075),(5.6,.05),(8.,.03),(11.,.022),(14.06,.018)],1,lambda x,y,x0=x0:(.5+(.62+(x-OR-x0))/9.,y/8.))
+for s_ in(-1,1): a_,b_=sorted((OR+s_*3.35,OR+s_*3.78));yer_('EV_Cakil',a_,b_,[(4.4,.03),(8.,.022),(14.06,.02)],1)
+yer_('EV_Cakil',OR-3.78,OR+3.78,[(133.9,-.02),(140.,.03),(153.68,.07)],2)
+yaz_('SM_EV_Mahalle')
 for s in(1,-1):
-    for i in range(207): dik('Sira1' if (i*7+s)%3 else 'Sira2',-1698+8*i,s*9.75,0,.97,0,1);V[-4:]=[(-1698+8*i+(v[0]-(-1698+8*i))*2.0,v[1],v[2]) for v in V[-4:]]      # uzak duvar: 8 m'de bir kart
+    for i in range(207):
+        if s==1 and MH[0]-9<-1698+8*i<MH[1]+9: continue
+        dik('Sira1' if (i*7+s)%3 else 'Sira2',-1698+8*i,s*9.75,0,.97,0,1);V[-4:]=[(-1698+8*i+(v[0]-(-1698+8*i))*2.0,v[1],v[2]) for v in V[-4:]]      # uzak duvar: 8 m'de bir kart
 yaz_('SM_EV_Duvar',U1);U1.clear()
 # avlu: çim, ortasında çakıl halka ve eve giden iz (a9_ev_ev.py ile aynı eksen)
 def disk(mt,f,z,n=40,uv=3.):

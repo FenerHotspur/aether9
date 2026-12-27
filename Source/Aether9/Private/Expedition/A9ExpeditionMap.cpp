@@ -99,6 +99,7 @@ void AA9ExpeditionController::GoToPin(int32 Pin)
 	bOnDuty = false; bMorning = false;
 	if (Id == TEXT("ev")) { StartAtHome(); Fade(1.f, 0.f, 1.4f); return; }
 	if (Id == TEXT("kasaba")) { PutInTown(101.0, 2.5); }
+	else if (Id == TEXT("future")) { PutAtHome(-887.5, 10.0); HomeFor = 0.f; WalkYaw = 80.f; }      // sokağın ağzı, evlere bakarak
 	else if (Id == TEXT("gol")) { PutWalker(FVector(65.55, -105.45, 0.0)); WalkYaw = 80.f; }
 	else if (Id == TEXT("us")) { PutWalker(FVector(121.0, 8.0, 0.0)); WalkYaw = 80.f; }
 	else if (Id == TEXT("silo")) { PassSilo(true); }
