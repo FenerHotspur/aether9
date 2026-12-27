@@ -84,3 +84,8 @@ No placeholder look, no asset-store look, quality over quantity.
 
 ## Free roam (owner's decision, 2026-12-27 01:27)
 "Ben görevi kendim seçmek istiyorum ... Tamamen özgür dolaşmak istiyorum şehirde." No mission starts by itself; the player picks it on the white map (M / D-pad down). Rules: `Documentation/SERBEST_DOLASMA.md`. Gameplay tests run at the default level (`a9.Kolay 2`) with real key input (`a9.Pad`).
+
+## NEW EARTH BASE MAP (owner's approval, 2026-12-27 14:06 and 14:09)
+"APPROVED — BEGIN THE NEW EARTH BASE MAP." A 2 × 2 km World Partition prototype with real terrain and real collision: home, town, Earth Base, launch ramp. Rules: `Documentation/YENI_HARITA.md`.
+**Most important rule:** do not expand to 4 × 4 km until he has played the 2 × 2 km prototype himself and approved it.
+Real doors and walkable interiors, no teleports or black-screen room changes. The old map is preserved and frozen, never deleted. No large-scale asset migration before the asset inventory and the backup are complete.

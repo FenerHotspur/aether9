@@ -54,8 +54,11 @@ public class Aether9 : ModuleRules
 			"RHI",
 			// Ay üssünün toprak setleri: araziye oturan ağ oyunda kurulur
 			"MeshDescription",
-			"StaticMeshDescription"
+			"StaticMeshDescription",
+			// Yeni açık dünya haritası (27 Aralık 2026): gerçek arazi
+			"Landscape"
 		});
+		if (Target.bBuildEditor) { PrivateDependencyModuleNames.AddRange(new string[] { "UnrealEd" }); }      // harita kurucu ve envanter resimleri; oyuna girmez
 
 		// Çevrimdışı konuşma tanıma (whisper.cpp, MIT). Başlık her zaman var; program ve model bilgisayarda varsa pakete girer.
 		PrivateIncludePaths.Add(Path.Combine(ModuleDirectory, "..", "ThirdParty", "Whisper", "include"));
