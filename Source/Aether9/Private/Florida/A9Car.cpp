@@ -335,7 +335,7 @@ void AA9Car::Sound(float Dt)
 double AA9Car::Drive(double Dt, const FOrder& O, double Speed)
 {
 	auto Curve = [](double Rpm) { static const double X[] = { 0, 400, 600, 1000, 1600, 2200, 3000, 3800, 4400, 5000 }, Y[] = { 0, 120, 190, 238, 261, 254, 232, 196, 140, 0 }; for (int32 i = 1; i < 10; ++i) { if (Rpm < X[i]) { return Y[i - 1] + (Y[i] - Y[i - 1]) * (Rpm - X[i - 1]) / (X[i] - X[i - 1]); } } return 0.0; };
-	const double Rpm = Spin * 9.5493, Gas = FMath::Abs(O.Gas);
+	const double Rpm = Spin * 9.5493, Foot2 = FMath::Abs(O.Gas);
 	if (!O.bOn || !O.bKey) { bStall = false; Hold = FMath::Max(Hold - Dt * 6.0, 0.0); Spin = FMath::Max(Spin - (Spin * 0.9 + 6.0) * Dt * 3.0, 0.0); if (!O.bManual) { Gear = NextGear = 2; } SeenClutch.store(1.0); return 0.0; }
 	if (Spin < 10.0 && !bStall) { Spin = 62.0; }      // marş bitti, motor tuttu
 
@@ -346,7 +346,7 @@ double AA9Car::Drive(double Dt, const FOrder& O, double Speed)
 	{
 		int32 To = Gear;
 		if (Speed < 0.4 && O.Gas < -0.05f) { To = 0; } else if (Gear == 0 && O.Gas > 0.05f && Speed > -0.4) { To = 2; }
-		else if (Gear >= 2) { const double Up = 1900.0 + 1300.0 * Gas, Dn = 1050.0 + 500.0 * Gas; if (Rpm > Up && Gear < 4 && Hold > 0.95) { To = Gear + 1; } else if (Rpm < Dn && Gear > 2 && Speed < 14.0) { To = Gear - 1; } }
+		else if (Gear >= 2) { const double Up = 1900.0 + 1300.0 * Foot2, Dn = 1050.0 + 500.0 * Foot2; if (Rpm > Up && Gear < 4 && Hold > 0.95) { To = Gear + 1; } else if (Rpm < Dn && Gear > 2 && Speed < 14.0) { To = Gear - 1; } }
 		if (To != Gear) { NextGear = To; ShiftT = 0.0; }
 	}
 	double Press = 0.0;      // pedal: 1 basılı
@@ -360,11 +360,11 @@ double AA9Car::Drive(double Dt, const FOrder& O, double Speed)
 	if (O.Clutch < 0.5f)      // debriyajı ayak kendi ayarlar: kalkışta yarım kavrama, dururken basılı
 	{
 		const double Bite = FMath::Clamp((Rpm - 620.0) / 700.0, 0.0, 1.0), Low = FMath::Clamp((FMath::Abs(In) * 9.5493 - 520.0) / 260.0, 0.0, 1.0);
-		Press = FMath::Max(Press, 1.0 - FMath::Max(Gas > 0.03 ? Bite * 0.75 : 0.0, Low));
+		Press = FMath::Max(Press, 1.0 - FMath::Max(Foot2 > 0.03 ? Bite * 0.75 : 0.0, Low));
 	}
 	Press = FMath::Max(Press, Foot);
 	Hold = FMath::FInterpConstantTo(Hold, 1.0 - Press, Dt, 7.0);
-	const double Slack = O.bManual || Gear == 0 ? Gas : FMath::Max(static_cast<double>(O.Gas), 0.0), Cut2 = ShiftT >= 0.0 && O.Clutch < 0.5f ? 0.12 : 1.0;
+	const double Slack = O.bManual || Gear == 0 ? Foot2 : FMath::Max(static_cast<double>(O.Gas), 0.0), Cut2 = ShiftT >= 0.0 && O.Clutch < 0.5f ? 0.12 : 1.0;
 	const double Idle = bStall ? 0.0 : FMath::Clamp((60.0 - Spin) * 9.0, 0.0, 150.0), Burn = bStall ? 0.0 : (O.bManual && O.Gas < 0.f && Gear != 0 ? 0.0 : Slack) * Cut2 * Curve(Rpm) * 1.0;
 	const double Rub = 14.0 + Spin * 0.115 + (Slack < 0.05 ? Spin * 0.09 : 0.0);
 	const double Max = Box.Clutch * FMath::Square(Hold), Tc = FMath::Clamp((Spin - In) * Box.J / Dt * 0.30, -Max, Max);

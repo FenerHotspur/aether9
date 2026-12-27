@@ -40,4 +40,11 @@ def _():
             except Exception as e: R['hata'].append('LOD %s %s'%(ad,str(e)[:90]))
         sm_.remove_collisions(o);eal.save_loaded_asset(o,False);b=o.get_bounding_box();R['model'][ad]=[J[ad]['ucgen'],[sm_.get_number_verts(o,i) for i in range(sm_.get_lod_count(o))],[round(v,1) for v in(b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z)]]
     shutil.copyfile(KT+'fbx/A9_MP08.json',P+'Content/Data/A9_MP08.json')
+@adim('Sesler')
+def _():
+    import glob as g2
+    for f in g2.glob(KT+'ses/SW_MP_*.wav'):
+        w=iceri(f,KU+'/Ses',os.path.basename(f)[:-4])
+        if os.path.basename(f)[6:-4] in('Motor_0','Motor_1','Motor_2','Motor_3','Yol','Ruzgar','Disli','CamKolu'): w.set_editor_property('looping',True)
+        eal.save_loaded_asset(w,False);R['ses']=R.get('ses',0)+1
 R['bitti']=True;kaydet();unreal.SystemLibrary.quit_editor()

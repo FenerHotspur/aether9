@@ -89,7 +89,7 @@ def kur2():
     R['parca']=say
     for g in L:
         if g['n'] not in ARAC: continue
-        t=donus(g['q']);a=ea.spawn_actor_from_class(unreal.A9Car,t.translation+V(0.,0.,190. if ARAC[g['n']] in(1,2,8) else 120.),t.rotation.rotator());a.set_editor_property('ride',ARAC[g['n']]);a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_%s_%d'%(g['n'],say));say+=1;R['arac']=R.get('arac',0)+1
+        t=donus(g['q']);a=ea.spawn_actor_from_class(unreal.A9MotorPool08 if ARAC[g['n']]==3 else unreal.A9Car,t.translation+V(0.,0.,190. if ARAC[g['n']] in(1,2,8) else 120.),t.rotation.rotator());a.set_editor_property('ride',ARAC[g['n']]);a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_%s_%d'%(g['n'],say));say+=1;R['arac']=R.get('arac',0)+1
     # kasabanın kaldırımı: asfaltı ve çimi atılmış hâli (Tools/blender/a9_es_yol.py), sokak artık toprak
     o=iceri(KE+'SM_ES_Kaldirim.fbx','EskiSehir/Modeller','SM_ES_Kaldirim');y0=eal.load_asset(ESK+'Meshes/SM_KB_Yol')
     if o:
