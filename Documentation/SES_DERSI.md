@@ -17,7 +17,8 @@ Kamyonetin kapısı geğirme gibi duyuluyordu (02:15). Gıcırtı 46-70 Hz vuru�
 10. Toplam yükseklik hedefi -24 LUFS, tepe -1 dBTP; oyunun içinden kaydedilip ölçülür.
 
 ## Uygulanmayan ya da bekleyen
-- Steam Audio, Sonniss, Freesound: indirme sahibin onayını ister. BBC arşivi kullanılmaz (ticari oyuna uygun değil).
+- **Karar (sahip 02:37: "Sen karar ver"):** gerçek kayıt olarak yalnız küçük, tek tek CC0 dosyalar alınır; adı, boyutu ve lisansı indirmeden önce sahibe yazılır ve `Kayit_CC0/KAYNAK.md`'ye girer. Dev paket ve üyelik yok. Genel ses ayarlarına dokunulmaz; ses sayısı Florida kodunda sınırlanır.
+- Steam Audio, Sonniss: kullanılmıyor. BBC arşivi kullanılmaz (ticari oyuna uygun değil).
 - REAPER ve öteki programlar: satın alma yok; sesler betikle hazırlanıyor.
 - Ses kanalı sayısı ve önbellek ayarı bütün oyunu, Ay ve Mars'ı da etkiler: korunan alan, onaysız değişmez.
 - Belgedeki alarm frekansları (750/2000 Hz, 3 kHz): kokpit onaylıdır, dokunulmaz; ileride kaynaktan doğrulanıp sorulur.
