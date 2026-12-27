@@ -31,7 +31,7 @@ def yurur(S):      # tek parçanın yeri dökümden döküme değişiyorsa o şe
     for a,R in S.items():
         for r in R:
             if len(r['yer'])==1 and not r['gizli']: Y.setdefault((r['c'],r['m']),set()).add(tuple(round(v/20) for v in r['yer'][0][:2]))
-    return {k for k,v in Y.items() if len(v)>1}
+    return {k for k,v in Y.items() if len(v)>1 and 'DV_Vagon' not in k[1]}      # vagonlar durur: aynı adlı üç parça üç ayrı yerdedir
 if __name__=='__main__':
     S,G=oku();Y=yurur(S);L=[g for g in G.values() if (g['c'],g['m']) not in Y];print('hareketli',sorted({k[1].split('.')[-1] for k in Y}));KY=[tuple(s_[0]['yer'][0][:2]) for s_ in [[r for r in S.get('kasaba',[]) if r['n']=='SM_KB_Yol']] if s_]
     for g in L:      # demiryolu ve istasyon yeni yerine
