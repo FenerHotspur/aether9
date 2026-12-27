@@ -289,7 +289,7 @@ class AETHER9_API AA9ExpeditionController : public AActor
 
 public:
 	/** Oyuncunun üste sürebildiği araçlar: 0 minibüs, 1 yakıt tankeri. */
-	static constexpr int32 RideCount = 8;
+	static constexpr int32 RideCount = 9;
 
 	AA9ExpeditionController();
 	virtual void BeginPlay() override;
@@ -709,6 +709,11 @@ private:
 		float HoldYaw = 0.f, HoldPitch = 0.f;
 	} Op;
 	void OpenStep(EOpen Step);
+	void TickCooling(float Dt);
+	float MetalHeat[RideCount] = {};      // egzozun havadan fazlası, derece
+	int32 CoolTicks = 0;
+	float OpenFocus = 0.f;
+	bool bMayPump = false;
 	void TickOpening(float Dt);
 	FString OpenUse() const;
 	bool UseOpen();

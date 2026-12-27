@@ -27,14 +27,14 @@ namespace
 	TAutoConsoleVariable<int32> CVarOpening(TEXT("a9.Acilis"), 1, TEXT("Yeni oyunun açılışı (Son Yayın, 8 Kasım 1968): 0 kapalı, 1 açık."));
 	const TCHAR* const OpenDone = TEXT("LastTransmission");
 	const FVector2D Dish(92.0, -62.0);                      // izleme çanağı (A9ExpeditionScene.cpp CanakTaban)
-	const FVector2D DishStand(86.6, -59.4), DishHolm(87.2, -57.4);
+	const FVector2D DishHolm(97.6, -59.6);
 	const FVector HomeAxis(47.25, 2318.5, 0.0);             // evin ekseni: X arkaya (kuzey), Y sola (batı)
 	FVector FromHome(double X, double Y, double Z = 0.0) { return FVector(HomeAxis.X - Y, HomeAxis.Y + X, Z); }
 	FVector2D IntoHome(const FVector& P) { return FVector2D(P.Y - HomeAxis.Y, HomeAxis.X - P.X); }
 	/** Pusula açısından dünya sapmasına: üssün kuzeyi 170 derecedir. */
 	double SkyYaw(double Azimuth) { return FRotator::NormalizeAxis(170.0 + Azimuth); }
 	const FVector2D Stove(10.32, -2.76), Phone(0.62, -4.85);      // Tools/a9_ei_ev_ici.py: demlik ve telefon
-	const FVector RadioOut(8.6, -12.4, 0.0);                      // akşam: kamyonetin kasasının ucunda
+	const FVector RadioOut(-1.4, -16.6, 0.0);                      // akşam: kamyonetin kasasının ucunda
 }
 
 void AA9ExpeditionController::OpenStep(EOpen Next)
@@ -65,9 +65,9 @@ void AA9ExpeditionController::OpenStep(EOpen Next)
 		Op.Hour = 0.86f; Op.MoonAz = 57.0; Op.MoonAlt = -0.6; Op.MoonRoll = -57.0;
 		if (bDriving) { LeaveVan(); }
 		if (WhichRoom() >= 0) { PassIndoor(-1); }
-		ParkRide(3, FromHome(6.4, -12.4, 0.05), -90.0);
-		PutAtHome(5.0, -9.2);
-		WalkYaw = static_cast<float>(SkyYaw(62.0)); WalkPitch = 1.f;
+		ParkRide(3, FromHome(-3.6, -16.6, 0.05), -90.0);
+		PutAtHome(-8.0, -13.6);
+		WalkYaw = static_cast<float>(SkyYaw(50.0)); WalkPitch = 1.f;
 		OpenRadio = AddMesh(TEXT("/Game/Aether9/EarthSide/Meshes/SM_MD_Radyo"), Tunnel, FTransform(FRotator(0.0, -(90.0 + 215.0), 0.0), FVector(FromHome(RadioOut.X, RadioOut.Y).X, -FromHome(RadioOut.X, RadioOut.Y).Y, 0.90) * 100.0), true);
 		Fade(1.f, 0.f, 3.0f);
 		break;
@@ -261,7 +261,7 @@ void AA9ExpeditionController::TickOpening(float Dt)
 	}
 	case EOpen::Dish:
 	{
-		PlaceHolm(Dt, FVector(DishHolm.X, DishHolm.Y, 0.0), 200.0);
+		PlaceHolm(Dt, FVector(DishHolm.X, DishHolm.Y, 0.0), 195.0);
 		const double Far = FVector2D::Distance(You, Dish);
 		if (Op.Beat == 0) { if (Far < 9.0) { Op.Beat = 1; UA9TomVoice::Play(this, TEXT("op_dish")); } break; }
 		// Ay'ın yönü sahnenin ekseninde: boyun ve baş ona göre döner.
@@ -342,6 +342,13 @@ void AA9ExpeditionController::TickOpening(float Dt)
 	if (Crank > 0.f && !OpenCrank) { OpenCrank = AddLoop(TEXT("/Game/Aether9/Expedition/Audio/SW_OP_Kol")); }
 	if (OpenCrank) { OpenCrank->SetVolumeMultiplier(FMath::Max(0.55f * Crank, 0.001f)); }
 	PlaceMoon();
+	// Gözün odaklanması: oyuncu Ay'a bakarsa görüş yavaşça daralır, başını çevirince açılır. Kamera hiç zorlanmaz.
+	if (Camera && !bDriving && (Op.Step == EOpen::Road || Op.Step == EOpen::Dish || Op.Step == EOpen::Rise) && Op.MoonAlt > 0.2)
+	{
+		const double Off = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(Camera->GetForwardVector(), FRotator(Op.MoonAlt, SkyYaw(Op.MoonAz), 0.0).Vector()), -1.0, 1.0)));
+		OpenFocus = FMath::FInterpTo(OpenFocus, !Op.bHold && Off < 9.0 ? 1.f : 0.f, Dt, 0.9f);
+	}
+	else { OpenFocus = FMath::FInterpTo(OpenFocus, 0.f, Dt, 2.f); }
 }
 
 /** Yeni oyunda açılış oynanmadıysa başlar. */

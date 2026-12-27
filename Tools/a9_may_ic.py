@@ -96,7 +96,7 @@ def ic_kur():
     don((-.90,0,0),'z',[(.105,1.19),(.100,1.215),(.075,1.222),(.082,1.240),(.060,1.248),(.066,1.264),(.044,1.274),(.047,1.288),(.022,1.300)],'i_siyah',24);kutu((-1.02,-.15,1.16),(.09,.05,.08),'i_celik',.008);yol([(-1.02,-.15,1.17),(-.98,-.15,1.36),(-.955,-.15,1.46)],.011,'i_celik',False);yol([(-.957,-.15,1.45),(-.935,-.15,1.56)],.017,'i_siyah',False,10)
     yol([(-.98,.10,1.16),(-.955,.10,1.32),(-.945,.10,1.40)],.008,'i_celik',False);don((-.945,.10,1.415),'z',[(.004,-.02),(.020,-.008),(.021,.006),(.012,.018),(.003,.021)],'i_siyah',16)
 def direksiyon():                                                             # sıfırda; tekerlek y-z düzleminde, sürücü -X'te: resimdeki üç kollu ince çember
-    n0=len(PAR);yol([(0,.262*math.sin(t_),.262*math.cos(t_)) for t_ in np.linspace(0,2*math.pi,57)[:-1]],.0145,'i_siyah',True,10)
+    n0=len(PAR);don((0,0,0),'x',[(.262+.0150*math.cos(t_),.0150*math.sin(t_)) for t_ in np.linspace(0,2*math.pi,10,endpoint=False)],'i_siyah',56,True)
     for t_ in(math.radians(-78),math.radians(66),math.radians(174)): u=np.array((0,math.sin(t_),math.cos(t_)));yol([tuple(u*r_+np.array((x_,0,0))) for r_,x_ in((.045,.012),(.11,.018),(.19,.010),(.250,0))],.0155,'i_siyah',False,8)
     don((0,0,0),'x',[(.030,.090),(.058,.060),(.062,.010),(.058,-.012),(.050,-.020)],'i_siyah',30);uvl(don((0,0,0),'x',[(.050,-.018),(.046,-.026),(.030,-.032),(.004,-.034)],'i_gobek',30),lambda c,n:('i_gobek',.5-c.y/.112,.5-c.z/.112));return PAR[n0:]
 def vites():
