@@ -58,10 +58,10 @@ n=len(rows)+1;ad=[p[1] for p in PROJ]
 oz.append(['Aether9 varlık envanteri']);oz['A1'].font=Font(name='Arial',size=14,bold=True)
 oz.append(['Sınıflar kuralla verildi; "Dayanak" sütunu kuralı yazar. Elle ve oyunda bakılmamış varlık "denenmedi" yazar.']);oz.append([])
 def blok(b,anah,sut):
-    r=oz.max_row+1;oz.append([b]+ad+['Toplam'])
+    r=oz._current_row+1;oz.append([b]+ad+['Toplam'])
     for h in oz[r]: h.font=HB;h.fill=HF
     for a in anah:
-        q=oz.max_row+1;oz.append([a]+[f"=COUNTIFS(Envanter!${sut}$2:${sut}${n},$A{q},Envanter!$D$2:$D${n},{L(i+2)}${r})" for i in range(len(ad))]+[f'=SUM(B{q}:{L(len(ad)+1)}{q})'])
+        q=oz._current_row+1;oz.append([a]+[f"=COUNTIFS(Envanter!${sut}$2:${sut}${n},$A{q},Envanter!$D$2:$D${n},{L(i+2)}${r})" for i in range(len(ad))]+[f'=SUM(B{q}:{L(len(ad)+1)}{q})'])
     oz.append([])
 blok('Sınıf',['KEEP','KEEP & OPTIMIZE','REPAIR','REBUILD','REPLACE'],'F')
 blok('Çalışma durumu',sorted({r[7] for r in rows}),'H')
