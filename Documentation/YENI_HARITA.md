@@ -63,3 +63,7 @@ Yol haritası: https://claude.ai/artifact/MvAHzdpTUzxcHe9PhKv89C
 - `arazi.r16` ÜRETİLMİŞ bir deneme arazisidir, gerçek yer değildir: yalnız yürüyüş, araç, ışık ve World Partition denemesinde kullanılır; 2. aşamada ölçülmüş veriyle değişir.
 - **Kararlar (27 Aralık 2026 14:48, sahibin sözü: "sen karar ver"):** yer A = gerçek Cape arazisi, üstünde açıkça kurgusal Earth Base, kasaba ve rampa. USGS ve NOAA kamu verisi indirilir (ücretsiz, küçük kareler).
 - Raporda düzeltilenler: mekik pisti 1974 yapım, 1976 açılış; VAB son kiriş 1965, iç yapı 1966; iki rampa da Temmuz 1975'ten sonra mekiğe uyarlandı. 39A üstü deniz seviyesinden 48 ft.
+
+## Yer adayı (27 Aralık 2026 15:03, 2. aşama için)
+Port Canaveral'ın hemen güneyi, UTM 17N (EPSG:26917): batı 537950, doğu 539966, kuzey 3142700 (kare 2016 m; güney kenarı 3140684). Kuzey: liman kanalı; doğu: Atlantik; batı ve güney: kara (arazi sade biçimde devam eder, duvar yok).
+Kaynaklar (laptop `Saved/Cografya`): USGS Cape Canaveral 1:24000, 1951 (345394; mor = sonradan eklenen) ve 1976 (345395); USGS 3DEP yükseklik kareleri `y1_*` (1 m) ve `c10_*` (10 m). İndirme: `FSR_Cog1.bat`. Lisans: USGS kamu verisi; kaynak satırı: "USGS National Map 3D Elevation Program".
