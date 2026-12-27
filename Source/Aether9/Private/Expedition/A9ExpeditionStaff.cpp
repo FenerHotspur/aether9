@@ -59,13 +59,13 @@ namespace
 			{ 60, TEXT("teknisyen iki"), nullptr, 1.0f, false, { InTownAt(10.6, -9.2, -90.0, 18.f), InTownAt(3.4, -9.2, -90.0, 24.f), InTownAt(20.0, -9.0, 80.0, 12.f) }, {}, true },
 			// FUTURE CITY (Tools/a9_cs_kisi.py, 1969 giyimi). Satıcı kadın örnek evin salonunda bekler; bir çift kaldırımdan eve bakar; ötekiler sokağın gündelik hayatıdır.
 			{ 75, TEXT("ev saticisi"), nullptr, 0.8f, false, { InFutureAt(15.5, 25.95, 0.0, 50.f), InFutureAt(16.3, 27.6, -60.0, 20.f) }, {}, true },
-			{ 77, TEXT("ev bakan koca"), nullptr, 0.9f, false, { InFutureAt(6.1, 28.4, 90.0, 900.f) }, { InFutureAt(8.6, 50.6, 180.0, 900.f) }, true },
-			{ 73, TEXT("ev bakan es"), nullptr, 0.9f, false, { InFutureAt(6.2, 29.7, 90.0, 900.f) }, { InFutureAt(8.7, 51.9, 0.0, 900.f) }, true },
-			{ 70, TEXT("isten gelen"), nullptr, 1.1f, false, { InFutureAt(6.0, 17.0, 180.0, 6.f), InFutureAt(5.9, 70.6, 90.0, 9.f), InFutureAt(6.1, 124.0, 180.0, 12.f), InFutureAt(6.3, 95.0, 0.0, 5.f) }, { InFutureAt(6.0, 60.0, 180.0, 12.f), InFutureAt(6.1, 110.0, 0.0, 10.f) }, true },
+			{ 77, TEXT("ev bakan koca"), nullptr, 0.9f, false, { InFutureAt(7.0, 28.4, 90.0, 900.f) }, { InFutureAt(8.6, 50.6, 180.0, 900.f) }, true },
+			{ 73, TEXT("ev bakan es"), nullptr, 0.9f, false, { InFutureAt(7.1, 29.7, 90.0, 900.f) }, { InFutureAt(8.7, 51.9, 0.0, 900.f) }, true },
+			{ 70, TEXT("isten gelen"), nullptr, 1.1f, false, { InFutureAt(5.7, 17.0, 180.0, 6.f), InFutureAt(5.7, 70.6, 90.0, 9.f), InFutureAt(5.7, 124.0, 180.0, 12.f), InFutureAt(5.7, 104.0, 0.0, 5.f) }, { InFutureAt(6.0, 60.0, 180.0, 12.f), InFutureAt(6.1, 110.0, 0.0, 10.f) }, true },
 			{ 74, TEXT("komsu"), nullptr, 1.0f, false, { InFutureAt(-6.0, 20.0, 180.0, 5.f), InFutureAt(-6.1, 77.4, -90.0, 14.f), InFutureAt(-5.9, 118.0, 180.0, 8.f), InFutureAt(-6.2, 48.0, -60.0, 7.f) }, { InFutureAt(-6.0, 30.0, 180.0, 10.f), InFutureAt(-6.1, 90.0, 0.0, 14.f) }, true },
 			{ 72, TEXT("emekli"), TEXT("Supurge"), 0.6f, false, { InFutureAt(-6.0, 34.0, 180.0, 18.f, D::Sweep), InFutureAt(-6.0, 38.5, 180.0, 16.f, D::Sweep), InFutureAt(-7.4, 41.5, 90.0, 22.f) }, { InFutureAt(-7.4, 41.5, 90.0, 600.f) }, true },
-			{ 71, TEXT("ogretmen"), nullptr, 0.95f, false, { InFutureAt(6.1, 92.4, 180.0, 900.f) }, { InFutureAt(-6.1, 66.0, 180.0, 900.f) }, true },
-			{ 76, TEXT("ogrenci"), nullptr, 0.95f, false, { InFutureAt(6.2, 93.7, 0.0, 900.f) }, { InFutureAt(-6.2, 67.3, 0.0, 900.f) }, true } };
+			{ 71, TEXT("ogretmen"), nullptr, 0.95f, false, { InFutureAt(7.0, 92.4, 180.0, 900.f) }, { InFutureAt(-6.1, 66.0, 180.0, 900.f) }, true },
+			{ 76, TEXT("ogrenci"), nullptr, 0.95f, false, { InFutureAt(7.1, 93.7, 0.0, 900.f) }, { InFutureAt(-6.2, 67.3, 0.0, 900.f) }, true } };
 		return J;
 	}
 	const TArray<FStaffStop>& StopsOf(const FStaffJob& J) { return J.bTown && bStaffEve ? J.Eve : J.Stops; }

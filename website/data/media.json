@@ -1234,6 +1234,42 @@
       "build": "Development build",
       "caption": "It waits in front of the barn. It never moves by itself.",
       "alt": "A green tractor in front of a grey wooden barn, with corn fields under an evening sky"
+    },
+    {
+      "id": "may-garage",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-27",
+      "build": "Development build",
+      "caption": "May in her own garage. The light is computed beforehand.",
+      "alt": "An old white fuel truck inside a block-walled garage with wooden roof trusses, a floor jack and a window with a wind sock outside"
+    },
+    {
+      "id": "may-paint",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-27",
+      "build": "Development build",
+      "caption": "Sea green so far. The brick red was a test.",
+      "alt": "The hood of a white 1960s fuel truck half painted green with a spray gun in the foreground"
+    },
+    {
+      "id": "future-city-people",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-27",
+      "build": "Development build",
+      "caption": "A couple looking at a model home.",
+      "alt": "Two people in 1960s clothes on a suburban sidewalk in front of a low house"
+    },
+    {
+      "id": "opening-kitchen",
+      "category": "Launch",
+      "kind": "In-game capture (editor build)",
+      "date": "2026-12-27",
+      "build": "Development build",
+      "caption": "Twenty past six. The coffee is the easy part.",
+      "alt": "A farmhouse kitchen with cream cabinets, an electric stove and a coffee pot"
     }
   ]
 }
