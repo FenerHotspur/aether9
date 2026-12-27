@@ -5,7 +5,7 @@
 
 namespace A9Sun
 {
-	constexpr double Lat = 28.6, Lon = -80.6;      // oyunun kıyısı
+	constexpr double Lat = 28.3957, Lon = -80.6016;      // evin ve kasabanın gerçek yeri (UTM 17N, 539000-539350 D, 3141100 K)
 	struct FState
 	{
 		double Sun[4], Moon[4];                     // yön; w: güneşin yüksekliği (derece), Ay'ın aydınlık payı

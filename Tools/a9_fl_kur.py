@@ -234,6 +234,14 @@ def kur2():
     for r,x,y,yaw in(((3,EV['x']+5.45,EV['y']+4.2,90.),) if EVLI else ((3,70.,76.,0.),(0,70.,84.,0.),(8,70.,96.,0.))):      # evdeyken yalnız kendi kamyoneti, araba yolunda
         a=ea.spawn_actor_from_class(unreal.A9Car,unreal.Vector(x*100.,y*100.,(yz(x,y)+1.)*100.),unreal.Rotator(0.,0.,yaw));a.set_editor_property('ride',r);a.set_editor_property('is_spatially_loaded',False);a.set_actor_label('Arac_%d'%r)
     ws=ue.get_editor_world().get_world_settings();ws.set_editor_property('default_game_mode',unreal.A9FloridaMode);ws.set_editor_property('force_no_precomputed_lighting',True);ws.set_editor_property('kill_z',-100000.)
+def cografya():      # motorun kendi GeoReferencing eklentisi (yalnız düzenleyicide): oyundaki yer gerçekten o enlem ve boylamda mı. Geçici aktör, haritaya kaydedilmez
+    try:
+        g=ea.spawn_actor_from_class(unreal.GeoReferencingSystem,unreal.Vector(0.,0.,0.));yaz=lambda k,v:g.set_editor_property(k,v)
+        yaz('planet_shape',unreal.PlanetShape.FLAT_PLANET);yaz('projected_crs','EPSG:26917');yaz('geographic_crs','EPSG:4326');yaz('origin_location_in_projected_crs',True)
+        yaz('origin_projected_coordinates_easting',538650.);yaz('origin_projected_coordinates_northing',3141200.);yaz('origin_projected_coordinates_up',0.);g.apply_settings();R['cografya']={}
+        for ad,x,y in(('ev',700.,102.6),('lokanta',57.5,89.)): c=g.engine_to_geographic(unreal.Vector(x*100.,y*100.,0.));R['cografya'][ad]=[round(c.get_editor_property('latitude'),7),round(c.get_editor_property('longitude'),7)]
+        ea.destroy_actor(g)
+    except Exception: R['cografya']='olmadi: '+traceback.format_exc()[-400:]
 def arazi_var(): return any(isinstance(a,unreal.LandscapeStreamingProxy) for a in ea.get_all_level_actors())
 def tik(dt):
     if D.get('ic'): return      # kaydetme penceresi yeni kare çalıştırır: iç içe çağrı düzenleyiciyi kilitler
@@ -251,7 +259,7 @@ def adimla(dt):
         f=D['faz'];D['faz']+=1;R['faz']=f;kaydet()
         if f==0: kur1();D['bek']=12.      # (a9.FlArazi sonraki karede çalışır)
         elif f==1:
-            kur2()
+            kur2();cografya()
             for m in(MZ,MS): eal.save_loaded_asset(m,False)
             if YOLLU: [eal.save_loaded_asset(m,False) for m in MY.values()]
             D['bek']=20.

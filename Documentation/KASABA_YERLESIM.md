@@ -19,4 +19,4 @@ Koordinat: oyunun metresi (X doğu, Y güney). İzden okunan yer ±3 m.
 | 13 | Karavan parkı | 160…930, -360…-235 | sekiz biçimli iki ilmek, sıra sıra karavan | karavan modeli gerekir | yapılacak | gerçek |
 
 **Kural:** biri bitmeden (dış, iç, ışık, ses, kapı, çarpışma, paketli sınama) ötekine geçilmez. Boş parsel boş kalır: 1976 paftasında ana caddenin iki yanı büyük ölçüde boştur, sırf dolu görünsün diye bina konmaz.
-1969 ile 1976 arasındaki fark bilinmiyor: 1951 paftasında (mor ekler 1970) bu izlerin çoğu vardır, tek tek bakılacak.
+1969 ile 1976 arasındaki fark bilinmiyor: 1951 paftasının mor renkli sonradan eklemelerinde bu izlerin çoğu vardır; eklemenin yılı paftanın kenar yazısından okunup tek tek bakılacak.
