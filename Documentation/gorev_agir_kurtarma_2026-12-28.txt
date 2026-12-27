@@ -1,0 +1,124 @@
+AETHER9 – OPERATION APOLLO: HEAVY RECOVERY
+
+FULLY AUTONOMOUS UE5 DEVELOPMENT DIRECTIVE
+
+You have full autonomous development authority for implementing this mission in Aether9 (Unreal Engine 5).
+
+Do not ask me questions, request routine approvals, or stop between development stages. Make sensible engineering and design decisions independently. Work continuously until the mission is implemented, integrated, tested and polished.
+
+MISSION DESIGN
+
+Create a fully playable, cinematic and realistic Apollo-era logistics operation at the Aether9 Earth Base, set within the 1960–1978 historical period.
+
+The player must personally participate in the recovery, transportation and delivery of enormous Apollo spacecraft components.
+
+COMPLETE GAMEPLAY SEQUENCE
+
+1. FIRST TRANSPORT TRUCK
+
+- Player travels to the logistics facility.
+- Enters a fully functional heavy-duty 1960s transport truck.
+- Functional steering, gearbox, pedals, dashboard, mirrors, doors and engine.
+- Drives to the Apollo component storage area.
+- A crane loads an enormous spacecraft component onto the trailer.
+- Cargo must have realistic weight, dimensions, attachment points and physics.
+
+2. UNEXPECTED VEHICLE FAILURE
+
+- During transportation, the engine overheats.
+- Dashboard warning indicators activate.
+- Engine loses power and the truck stops.
+- Player safely secures the vehicle and reports the problem through radio communication.
+- The mission system dynamically activates a recovery operation.
+
+3. SECOND TRUCK – RESCUE OPERATION
+
+- A second heavy-duty truck is dispatched from the Earth Base.
+- It travels to the disabled vehicle.
+- Both vehicles participate in a realistic cargo recovery and transfer operation.
+- The second truck transports the Apollo component to the main workshop.
+- The original vehicle remains available for later repair.
+
+4. HELICOPTER ARRIVAL – CINEMATIC EVENT
+
+- A second, separate oversized Apollo component is transported by heavy-lift helicopter.
+- The helicopter approaches the Earth Base with the component suspended underneath using realistic cargo slings.
+- Helicopter sound must be audible before it becomes visible.
+- When the arrival event is triggered, smoothly transition the camera from the player to the approaching helicopter.
+- Follow its flight and cargo movement cinematically.
+- Show its controlled landing and unloading operation.
+- Return camera control naturally to the player.
+
+The cinematic must feel like a premium AAA game sequence, not a pre-rendered video.
+
+5. APOLLO ASSEMBLY WORKSHOP
+
+- Deliver both components to the main aerospace workshop.
+- Use realistic industrial cranes and lifting equipment.
+- Introduce functional inspection and component delivery interactions.
+- Display the delivered components in their correct assembly positions.
+- Register both deliveries in the mission system.
+- Complete the mission with an authentic Mission Control radio announcement.
+
+VISUAL AND AUDIO QUALITY
+
+Use Gemini Nano Banana's generated 4K UHD photorealistic references and the existing Aether9 asset library.
+
+Every vehicle, Apollo component, helicopter, crane and workshop must have:
+
+- Historically accurate 1960–1978 engineering.
+- Production-quality geometry and materials.
+- Realistic metal, aluminium, rubber, glass and mechanical details.
+- Authentic lighting, reflections, shadows and surface wear.
+- Detailed interiors and functional interaction points.
+
+Develop sound and graphics together:
+
+- Truck engine and mechanical sounds.
+- Gearbox and hydraulic sounds.
+- Cargo chains and crane operations.
+- Helicopter rotor, wind and engine sounds.
+- Radio communication and environmental ambience.
+- Proper spatial audio and synchronized animation.
+
+TECHNICAL REQUIREMENTS
+
+- Unreal Engine 5 only.
+- Integrate with existing Aether9 architecture.
+- Functional gameplay, not decorative mockups.
+- No fake interactions or placeholder mission completion.
+- Realistic physics and collision.
+- Reliable mission-state management.
+- Proper save/load persistence.
+- Smooth camera transitions.
+- No unnecessary performance-heavy features.
+- Preserve existing Moon and Mars environments completely.
+- Protect existing working gameplay and UI systems.
+- Respect the project's existing hardware and performance constraints.
+
+AUTONOMOUS EXECUTION
+
+Work in logical development stages without waiting for my approval.
+
+1. Inspect the existing project and architecture.
+2. Identify reusable assets and systems.
+3. Implement the mission framework.
+4. Build and integrate every vehicle and interaction.
+5. Implement the cinematic helicopter sequence.
+6. Integrate graphics, animation and audio.
+7. Test each mission stage independently.
+8. Test the entire mission from beginning to end.
+9. Fix bugs, performance problems and broken interactions.
+10. Verify that all changes work together in the actual game.
+
+Do not claim something works unless it has been tested.
+
+Maintain a concise development log, document completed systems, unresolved issues and test results.
+
+FINAL OBJECTIVE:
+
+Deliver a complete, playable, historically credible and visually impressive Apollo heavy-recovery mission that makes the player feel like an actual member of a 1960s NASA ground operations team.
+
+Think and execute at Half-Life: Alyx quality standards for interaction, immersion, animation, sound and environmental detail.
+
+Do not stop at planning, research, documentation or prototypes. Build the actual working mission inside Aether9 and continue until all achievable objectives are completed.

@@ -1,0 +1,30 @@
+ * Rocketdyne F-1 Engine
+   > 1960s NASA Saturn V F-1 engine multi-angle digitization sheet on mid-grey studio cyclorama: front, rear, left/right profiles, bottom nozzle, top gimbal, 3/4 view. Close-ups: brazed Inconel cooling tubes, turbopump exhaust manifold, insulated LOX/RP-1 ducts, bolted flanges, hydraulic gimbal actuators, black thermal coating. Authentic welds, heat tint, oil patina, PBR lighting.
+   > 
+ * Rocketdyne J-2 Engine
+   > 1960s NASA Saturn V J-2 LH2 engine digitization sheet on mid-grey backdrop: side profiles, top gimbal, bottom nozzle, 3/4 view. Close-ups: corrugated stainless bell nozzle tubes, LH2/LOX turbopumps, braided cryogenic lines, valve manifolds, inspection plates. Authentic Rocketdyne welds, metallic wear, PBR lighting.
+   > 
+ * Apollo Command & Service Module (CSM)
+   > 1960s NASA Apollo CSM orthographic turnaround on mid-grey backdrop: front docking nose, rear SPS nozzle, left/right profiles, top, bottom, 3/4 view. Close-ups: Avcoat heat shield edge/hatch, probe docking ring, SM honeycomb radiator panels, quad RCS thrusters, umbilical connector. Realistic rivets, thermal wear, industrial lighting.
+   > 
+ * Apollo Lunar Module (LM)
+   > 1960s NASA Apollo Lunar Module orthographic sheet on mid-grey backdrop: front, rear, left/right profiles, top docking hatch, bottom descent engine, 3/4 view. Close-ups: crinkled gold Kapton MLI descent stage, Inconel panels, landing legs/footpads with probes, astronaut ladder, ascent stage windows, RCS quads, S-band antennas. Zero sci-fi styling.
+   > 
+ * Saturn V Stage Section & Interstage
+   > 1960s NASA Saturn V S-IC/S-II stage and interstage sheet on light-grey backdrop with human scale marker: front, sides, top internal LOX dome, bottom thrust structure, 3/4 view. Close-ups: white/black roll-pattern aluminum skin with "USA" lettering, corrugated stringers, ullage motor pods, bolted flanges, umbilical fairings. Rivets, light soot, PBR lighting.
+   > 
+ * Heavy-Duty Tractor & Low-Loader Trailer
+   > 1960s American NASA diesel tractor and oversized multi-axle low-loader trailer sheet on light-grey backdrop: side, front, rear, 3/4 view with steel cradle fixtures. Close-ups: cab interior (steering wheel, analog gauges, manual shifter, vinyl seat, pedals), dual-axle leaf-spring suspension, hydraulic gooseneck coupling, open diesel engine hood. Grease, rust, dust.
+   > 
+ * S-64 Skycrane / CH-54 Heavy-Lift Helicopter
+   > 1960s NASA S-64 Skycrane multi-angle sheet on mid-grey backdrop: side, front, rear, top-down rotor, 3/4 view carrying a cylindrical Apollo stage beneath on an external sling. Close-ups: glass-canopy cockpit/analog panel, twin turbine nacelles/rotor hub, tripod landing gear, belly cargo winch hook. Faded olive-grey/white/orange markings, hydraulic grime.
+   > 
+ * Industrial Cranes & Support Equipment
+   > 1960s NASA industrial lifting equipment sheet on mid-grey backdrop with 1.8m scale figure: (1) yellow/olive mobile lattice-boom crane, (2) blue-grey cylindrical aerospace assembly stand/cradle, (3) vintage warehouse forklift, (4) macro of securing chains, turnbuckles, shackles, lifting lugs. Chipped paint, grease, rust, sharp PBR lighting.
+   > 
+ * Apollo Assembly Workshop (High-Bay Hangar)
+   > 1960s NASA Apollo high-bay assembly hangar reference sheet: wide establishing view (riveted steel trusses, overhead yellow gantry crane, multi-level assembly platforms, mercury-vapor lights, roller bay door) plus 3 detail panels: concrete floor with yellow safety lines/oil stains, red tool cabinets/workbenches, electrical breaker wall/conduits. Atmospheric dust, cinematic PBR.
+   > 
+ * Apollo Aerospace PBR Material Library
+   > 2×5 UE5 PBR calibration grid (tiles + spheres) on dark charcoal backdrop: (1) brushed riveted aluminum, (2) heat-tinted stainless steel, (3) chipped olive-grey/yellow painted steel, (4) crinkled gold Kapton MLI foil, (5) charred Avcoat honeycomb heat shield, (6) cracked rubber, (7) steel-braided hydraulic hoses/AN fittings, (8) laced wiring harness, (9) dusty wired industrial glass, (10) oil-stained hangar concrete. High macro roughness/normal detail.
+   > 

@@ -118,3 +118,6 @@ The Sun has top priority: one global Sun, sky, weather and light system for the 
 
 ## Connie first, then the others from her (owner, 2026-12-28 00:36)
 "Connie kusursuz olmalı ... acelesi yok, bir kere yaptın mı NPC'lerde aynı modeli kopyala: farklı renk, elbise, göz, makyaj." Long-term work, no rush. Once she is finished the same body, materials and animation system carry every other person, with different hair, clothes, eyes, make-up and small differences in the face, so that nobody looks like her twin.
+
+## Heavy Recovery is the game's opening (owner, 2026-12-28 00:59)
+"Elden ele earth görevi, oyunun bu görev ile başlamasını istiyorum. Geliştirmek istersen yetki sende. Eski şehir bitince buna başla; truck'taki eforu buradaki araçlarda da yap." Order: old town first, then this. It is an ELDEN ELE mission: the player also becomes the other people of the job. Text: `Documentation/gorev_agir_kurtarma_2026-12-28.txt`; pictures and rulings: `Kaynak_Varliklar/Florida/AgirKurtarma/sahip/NOT.md`. It replaces "no mission starts by itself" only for the opening; afterwards free roam as decided on 27 Dec. Every vehicle gets the Motor Pool 08 treatment (each part separate, working, tested). Loads stay within what the real helicopter and trailer could carry, from published sources. No agency insignia. Moon and Mars untouched.
