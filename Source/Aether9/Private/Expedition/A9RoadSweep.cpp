@@ -45,6 +45,8 @@ namespace
 		return false;
 	}
 
+	void SweepReach();
+
 	void SweepRoads(const TArray<FString>& Args, UWorld* World)
 	{
 		if (Args.Num() && Args[0] == TEXT("eris")) { SweepReach(); return; }
