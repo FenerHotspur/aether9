@@ -94,7 +94,8 @@ def hacim(ad,g,k):
 D=dict(faz=0,bek=6.,t=0.,i=-1)
 def sayim(a):
     t={};k9=0
-    for c in a.get_components_by_class(unreal.InstancedStaticMeshComponent): m=c.get_editor_property('static_mesh');ad9=m.get_name() if m else '?';n9=c.get_instance_count();t[ad9]=t.get(ad9,0)+n9
+    for c in a.get_components_by_class(unreal.InstancedStaticMeshComponent):
+        m=c.get_editor_property('static_mesh');ad9=m.get_name() if m else '?';n9=c.get_instance_count();t[ad9]=t.get(ad9,0)+n9
         for i in range(0,n9,max(1,n9//300)): z=c.get_instance_transform(i,True);z=z[1] if isinstance(z,tuple) else z;k9+=z.translation.z<-300.
     t['gomulu_ornek']=k9;return t
 def adimla(dt):
